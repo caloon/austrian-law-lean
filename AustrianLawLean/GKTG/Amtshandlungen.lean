@@ -558,8 +558,8 @@ theorem teilakt_nie_teurer_als_verfahren (st : Stand) (hof : Bool) (b : Nat) (a 
 
 /-- § 19 GKTG: Mehrere Amtshandlungen der §§ 14 bis 17 eines Notars im Zuge des Verfahrens nach § 13 Abs 1 kosten zusammen
     höchstens die Gebühr nach § 13 (vorbehaltlich § 5, nicht modelliert). Für Akte außerhalb der §§ 14 bis 17 (§§ 18, 22)
-    gilt § 19 nach der **Lesart** des Modells nicht (§ 19 Satz 1 nennt „Amtshandlungen gemäß § 13 Abs. 1“, die Einschränkung auf
-    die §§ 14 bis 17 steht nicht im Wortlaut); `none` heißt hier „das Modell sagt es nicht“. -/
+    gilt § 19 nach der **Lesart** des Modells nicht (§ 19 Satz 1 sagt „im Zuge eines Verlassenschaftsverfahrens gemäß § 13 Abs. 1 mehrere
+    Amtshandlungen“, die Einschränkung auf die §§ 14 bis 17 steht nicht im Wortlaut); `none` heißt hier „das Modell sagt es nicht“. -/
 def gesamt (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt) : Option Nat :=
   if akte.all nach14bis17 then some (min ((akte.map (einzelgebuehr st hof b)).sum) (tarif13 st hof b)) else none
 
