@@ -1,4 +1,5 @@
 import AustrianLawLean.EPG.Begruendung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Nichtigkeit der eingetragenen Partnerschaft und ihre Folgen (§§ 19, 42 EPG)
@@ -64,6 +65,15 @@ abgefragt (Folge des § 19, dort ohne Treffer).
   (Z 5). Bei Doppelbindung (Z 3) und Verwandtenverbot (Z 4) steht keine Heilung im Gesetz.
 * **Ohne Urteil keine Nichtigkeit (`ohne_urteil_wirksam`):** Eine nichtige Partnerschaft wirkt bis zum Urteil
   weiter, auch wenn der Grund vorliegt; nach Heilung ist sie von Anfang an gültig (`geheilt_nie_nichtig`).
+* **Das Adoptionsverbot ist offen, das Verwandtenverbot nicht (`status_adoption_beispiele`, `status_monoton_exakt`):** Z 4
+  sagt „zwischen Verwandten“; ob sie auch den Verstoß gegen das Adoptionsverbot des § 5 Abs 1 (Z 2 neu, Z 3 alt) erfasst, ist eine
+  Auslegungsfrage ohne Entscheidung und ohne Aussage der Materialien. `Grund.adoption` führt sie als `Wertung`-Parameter
+  (`adoptionErfasst`, ohne Voreinstellung): `ja` gibt den Grund (`nichtigAberWirksam`), `nein` keinen (`gueltigKeinGrund`),
+  `offen` den Offen-Ausgang `Status.grundOffen`. Feststehendes schlägt Offenes: Ein rechtskräftiges Urteil gibt immer
+  `nichtigErklaert`, und ohne Urteil wirkt die Partnerschaft nach jeder Lesart weiter (`adoption_ohne_urteil_wirksam`);
+  für alle übrigen Gründe ist der Parameter ohne Wirkung (`status_ohne_adoption_unabhaengig`). Wer nach Z 4 klagen kann
+  und ob die Klage ginge, ist bei Adoption ebenso offen (`klageberechtigtW`). Vor Paket E2 (12. 12. 2026) rechnete das Modell die Adoption
+  in `Grund.verwandtschaft` mit und gab bei einem Urteil und ohne Heilung „nichtig“ aus.
 * **Nach der Auflösung nur die Staatsanwaltschaft (`nach_aufloesung_nur_staatsanwaltschaft`):** Ist die
   Partnerschaft aufgelöst (auch durch Tod eines Partners, § 13 Abs 1), kann nur die Staatsanwaltschaft klagen;
   der frühere Ehegatte nur bei Doppelbindung und nur, solange die Partnerschaft nicht aufgelöst ist
@@ -110,10 +120,14 @@ zurückgeht, die damals schon Verwandte in gerader Linie, Geschwister und Adopti
 eine ausdrückliche Aussage des Gesetzgebers oder eine Rechtsprechung zur Nichtigkeit fehlt). Ob
 ein Redaktionsversehen vorliegt, sagen die Materialien nicht („Redaktionsversehen“ nennen sie nur für § 45 Abs. 3 und 4).
 
-**Modell:** `Grund.verwandtschaft` meint das Verwandten- und Adoptionsverbot des geltenden § 5 Abs 1 Z 2 bzw.
-bei vor dem 1. August 2025 begründeten Partnerschaften des damaligen Z 3. Das ist eine Lesart, der Wortlaut
-verweist auf eine nicht mehr vorhandene Ziffer. Ob dem Gesetz nach auch das Adoptionsverbot gemeint ist
-(„zwischen Verwandten“), entscheidet der Wortlaut nicht.
+**Modell:** `Grund.verwandtschaft` meint das Verwandtenverbot des geltenden § 5 Abs 1 Z 2 (Verwandte in gerader Linie und bis zum
+vierten Grad der Seitenlinie) bzw. bei vor dem 1. August 2025 begründeten Partnerschaften des damaligen Z 3. Das ist eine Lesart,
+der Wortlaut verweist auf eine nicht mehr vorhandene Ziffer. Das **Adoptionsverbot** (`Grund.adoption`) führt das Modell nicht als
+gegeben: Dafür, dass Z 4 es erfasst, spricht § 197 Abs 1 ABGB (`NOR40154952`: mit der Annahme „entstehen mit diesem Zeitpunkt die
+gleichen Rechte, wie sie durch die Abstammung begründet werden“), dagegen der Wortlaut „zwischen Verwandten“ und die Parallele des
+§ 25 EheG, der nur Blutsverwandte nennt und das Adoptionsverbot nicht als Nichtigkeitsgrund führt (§ 20 EheG). Eine Entscheidung gibt es
+nicht (Abfragen `EPG §19` und `EPG §5`: keine Treffer). Das Modell lässt die Frage offen (`status` mit `adoptionErfasst`;
+`status_adoption_beispiele`).
 
 ## Nicht modelliert
 
@@ -130,6 +144,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EPG.Nichtigkeit
 
 open Grundlagen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton Exakt)
 
 /-! ## Nichtigkeitsgründe und Heilung (§ 19 Abs 1 und 2) -/
 
@@ -141,8 +157,12 @@ inductive Grund where
   | nichtPartnerschaftsfaehig
   /-- Z 3: Ein Partner lebte mit einer dritten Person in gültiger Ehe oder eingetragener Partnerschaft. -/
   | doppelbindung
-  /-- Z 4: Verwandtenverbot verletzt (Lesart: der geltende § 5 Abs 1 Z 2, siehe Spannungen). -/
+  /-- Z 4: Verwandtenverbot verletzt, also Verwandte in gerader Linie, Geschwister und (seit 1. 8. 2025) Verwandte bis zum
+      vierten Grad der Seitenlinie (Lesart: der geltende § 5 Abs 1 Z 2, siehe Spannungen). -/
   | verwandtschaft
+  /-- Z 4, Adoptionsverbot des § 5 Abs 1 (Adoptivkind und Adoptivelternteil, solange das Annahmeverhältnis besteht): Ob Z 4
+      („zwischen Verwandten“) auch das erfasst, ist offen (`status`, Parameter `adoptionErfasst`). -/
+  | adoption
   /-- Z 5: Zweck des Namens oder der Staatsangehörigkeit, ohne dass die Lebensgemeinschaft begründet werden
       soll. -/
   | scheinpartnerschaft
@@ -165,13 +185,13 @@ structure Lage where
 /-- § 19 Abs 2 Z 1, 2 und 5: Ist die Partnerschaft als von Anfang an gültig anzusehen? Z 1 und Z 5:
     mindestens fünf Jahre (bei Tod eines Partners bis zu dessen Tod mindestens drei Jahre) und keine Klage
     bei Ablauf der fünf Jahre oder zur Zeit des Todes; Z 2: Erklärung, fortsetzen zu wollen; Z 3 und Z 4:
-    das Gesetz sieht keine Heilung vor. -/
+    das Gesetz sieht keine Heilung vor (ebenso nicht beim Adoptionsverbot). -/
 def geheilt (g : Grund) (l : Lage) : Bool :=
   match g with
   | .formmangel | .scheinpartnerschaft =>
     !l.klageErhoben && (decide (5 ≤ l.jahreGelebt) || (l.einerVerstorben && decide (3 ≤ l.jahreGelebt)))
   | .nichtPartnerschaftsfaehig => l.fortsetzungErklaert
-  | .doppelbindung | .verwandtschaft => false
+  | .doppelbindung | .verwandtschaft | .adoption => false
 
 /-- Wie die Partnerschaft bei einem Nichtigkeitsgrund dasteht. -/
 inductive Status where
@@ -182,14 +202,28 @@ inductive Status where
   | nichtigAberWirksam
   /-- Durch gerichtliches Urteil für nichtig erklärt. -/
   | nichtigErklaert
+  /-- Der Verstoß ist nach der Lesart, dass Z 4 das Adoptionsverbot nicht erfasst, kein Nichtigkeitsgrund; die Partnerschaft
+      ist gültig, ohne dass sie „geheilt“ wäre. -/
+  | gueltigKeinGrund
+  /-- Der Offen-Ausgang: Ob der Verstoß gegen das Adoptionsverbot ein Nichtigkeitsgrund ist, ist nicht entschieden. Die
+      Partnerschaft wirkt ohne Urteil jedenfalls weiter. -/
+  | grundOffen
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 1 Satz 2 mit Abs 2: Status bei vorliegendem Grund `g`; `urteil`: die Partnerschaft ist durch
-    gerichtliches Urteil für nichtig erklärt. -/
-def status (g : Grund) (l : Lage) (urteil : Bool) : Status :=
+/-- Der Ergebnistyp ist flach: `grundOffen` ist der einzige Offen-Ausgang (Schnittstelle). -/
+instance : Verfeinerbar Status := Verfeinerbar.flach Status.grundOffen
+
+/-- § 19 Abs 1 Satz 2 mit Abs 2: Status bei vorliegendem Verstoß `g`; `urteil`: die Partnerschaft ist durch
+    gerichtliches Urteil für nichtig erklärt. `adoptionErfasst`: Rechtsfrage, ob Z 4 („zwischen Verwandten“) auch das
+    Adoptionsverbot erfasst (`ja`, `nein`, `offen`; ohne Voreinstellung; wirkt nur bei `Grund.adoption`). Reihenfolge:
+    Heilung, dann Urteil (ein Urteil steht fest und gilt nach jeder Lesart), dann der Grund; bei offener Lesart `grundOffen`. -/
+def status (adoptionErfasst : Wertung) (g : Grund) (l : Lage) (urteil : Bool) : Status :=
   if geheilt g l then .gueltigGeheilt
   else if urteil then .nichtigErklaert
-  else .nichtigAberWirksam
+  else match g, adoptionErfasst with
+    | .adoption, .nein => .gueltigKeinGrund
+    | .adoption, .offen => .grundOffen
+    | _, _ => .nichtigAberWirksam
 
 /-- Befund: Eine Heilung gibt es nur bei Formmangel, fehlender Partnerschaftsfähigkeit und
     Scheinpartnerschaft; bei Doppelbindung und Verwandtenverbot nie, in welcher Lage auch immer. -/
@@ -197,15 +231,17 @@ theorem heilung_nur_bei_drei_gruenden (g : Grund) (l : Lage) (h : geheilt g l = 
     g = .formmangel ∨ g = .nichtPartnerschaftsfaehig ∨ g = .scheinpartnerschaft := by
   cases g <;> simp_all [geheilt]
 
-/-- Befund: Ohne Urteil und ohne Heilung wirkt die Partnerschaft weiter (§ 19 Abs 1 Satz 2). -/
-theorem ohne_urteil_wirksam (g : Grund) (l : Lage) (h : geheilt g l = false) :
-    status g l false = .nichtigAberWirksam := by
-  simp [status, h]
+/-- Befund: Ohne Urteil und ohne Heilung wirkt die Partnerschaft weiter (§ 19 Abs 1 Satz 2); der Verstoß ist dann ein
+    Nichtigkeitsgrund (`nichtigAberWirksam`). Beim Adoptionsverbot ist offen, ob er einer ist (`adoption_ohne_urteil_wirksam`: die
+    Partnerschaft wirkt auch dort weiter). -/
+theorem ohne_urteil_wirksam (g : Grund) (l : Lage) (h : geheilt g l = false) (hg : g ≠ .adoption) (a : Wertung) :
+    status a g l false = .nichtigAberWirksam := by
+  cases g <;> simp_all [status]
 
 /-- Befund: Eine geheilte Partnerschaft ist nie nichtig, auch wenn ein Urteil beantragt wird
     (ausgewiesen: entfaltet `status`). -/
-theorem geheilt_nie_nichtig (g : Grund) (l : Lage) (u : Bool) (h : geheilt g l = true) :
-    status g l u = .gueltigGeheilt := by
+theorem geheilt_nie_nichtig (a : Wertung) (g : Grund) (l : Lage) (u : Bool) (h : geheilt g l = true) :
+    status a g l u = .gueltigGeheilt := by
   simp [status, h]
 
 /-- Beispiele: Fünf Jahre heilen den Formmangel, vier nicht; stirbt einer nach drei Jahren, genügt das;
@@ -218,8 +254,59 @@ example :
     geheilt .scheinpartnerschaft ⟨6, false, true, false⟩ = false ∧
     geheilt .nichtPartnerschaftsfaehig ⟨0, false, false, true⟩ = true ∧
     geheilt .doppelbindung ⟨30, false, false, true⟩ = false ∧
-    status .verwandtschaft ⟨30, false, false, true⟩ true = .nichtigErklaert := by
+    status .nein .verwandtschaft ⟨30, false, false, true⟩ true = .nichtigErklaert := by
   decide
+
+/-- **Satz (kein Offen-Ausgang außerhalb der Adoption):** Für jeden anderen Verstoß als das Adoptionsverbot ist der Status von
+    der Lesart zur Adoption unabhängig. -/
+theorem status_ohne_adoption_unabhaengig (a a' : Wertung) (g : Grund) (hg : g ≠ .adoption) (l : Lage) (u : Bool) :
+    status a g l u = status a' g l u := by
+  cases g <;> simp_all [status]
+
+/-- **Satz (feststehend schlägt offen):** Beim Adoptionsverbot wirkt die Partnerschaft ohne Urteil nach jeder Lesart weiter
+    (nie `nichtigErklaert`), und mit Urteil ist sie nach jeder Lesart für nichtig erklärt. Offen ist nur, ob der Grund besteht. -/
+theorem adoption_ohne_urteil_wirksam (a : Wertung) (l : Lage) :
+    status a .adoption l false ≠ .nichtigErklaert ∧ status a .adoption l true = .nichtigErklaert := by
+  cases a <;> simp [status, geheilt]
+
+/-- Beispiele: Das Adoptionsverbot ohne Urteil: `ja` gibt den Grund (nichtig, aber wirksam), `nein` keinen, `offen` den
+    Offen-Ausgang `grundOffen`; mit Urteil ist die Partnerschaft nichtig erklärt, in allen Lesarten. Beim Verwandtenverbot (Z 4
+    nach dem Wortlaut) bleibt die Lesart ohne Wirkung. -/
+theorem status_adoption_beispiele :
+    status .ja .adoption ⟨30, false, false, true⟩ false = .nichtigAberWirksam ∧
+    status .nein .adoption ⟨30, false, false, true⟩ false = .gueltigKeinGrund ∧
+    status .offen .adoption ⟨30, false, false, true⟩ false = .grundOffen ∧
+    status .offen .adoption ⟨30, false, false, true⟩ true = .nichtigErklaert ∧
+    status .offen .verwandtschaft ⟨30, false, false, true⟩ false = .nichtigAberWirksam ∧
+    status .offen .adoption ⟨0, false, false, false⟩ false = .grundOffen := by
+  decide
+
+/-- **Satz (Monotonie und Exaktheit in der Rechtsfrage):** Entscheidet man, ob Z 4 das Adoptionsverbot erfasst, ändert sich ein
+    entschiedener Status nicht (`Monoton`), und ein offener Status (`grundOffen`) hängt wirklich an der Lesart: `ja` und `nein`
+    geben verschiedene entschiedene Status (`Exakt`; `WertungSchnittstelle.offen_gdw`). -/
+theorem status_monoton_exakt (g : Grund) (l : Lage) (u : Bool) :
+    Monoton (fun a : Wertung => status a g l u) ∧ Exakt (fun a : Wertung => status a g l u) := by
+  refine ⟨?_, ?_⟩
+  · intro a a' h
+    have h' : Wertung.Verfeinert a a' := h
+    show (status a g l u = Status.grundOffen ∨ status a g l u = status a' g l u)
+    cases hgl : geheilt g l <;> cases g <;> cases a <;> cases a' <;> cases u <;> simp_all [status, geheilt, Wertung.Verfeinert]
+  · intro a ho
+    have ho' : status a g l u = .grundOffen := Classical.byContradiction ho
+    have key : g = .adoption ∧ a = .offen ∧ u = false := by
+      by_cases hg : g = .adoption
+      · subst hg
+        cases a <;> cases u <;> simp_all [status, geheilt]
+      · exfalso
+        have hne : status a g l u ≠ .grundOffen := by
+          unfold status
+          cases g <;> simp_all <;> split <;> (try split) <;> simp
+        exact hne ho'
+    obtain ⟨h1, h2, h4⟩ := key
+    subst h1; subst h2; subst h4
+    have h3 : geheilt .adoption l = false := rfl
+    refine ⟨.ja, .nein, Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, ?_, ?_, ?_⟩ <;>
+      simp [status, h3, Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert]
 
 /-! ## Wer klagen kann (§ 19 Abs 3) -/
 
@@ -233,7 +320,8 @@ inductive Klaeger where
   | fruehererEhegatteOderPartner
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 3: Klageberechtigung. `aufgeloest`: die Partnerschaft ist aufgelöst; `beideVerstorben`: beide
+/-- § 19 Abs 3: Klageberechtigung, **wenn der Nichtigkeitsgrund besteht** (sie sagt, wer die Klage erheben dürfte, nicht, ob
+    der Verstoß ein Nichtigkeitsgrund ist; bei `Grund.adoption` ist das offen, siehe `klageberechtigtW`). `aufgeloest`: die Partnerschaft ist aufgelöst; `beideVerstorben`: beide
     Partner sind verstorben. -/
 def klageberechtigt (g : Grund) (aufgeloest beideVerstorben : Bool) (k : Klaeger) : Bool :=
   if beideVerstorben then false
@@ -269,6 +357,53 @@ example :
     klageberechtigt .doppelbindung true false .fruehererEhegatteOderPartner = false ∧
     klageberechtigt .formmangel true true .staatsanwaltschaft = false := by
   decide
+
+/-- Z 4: Besteht der Nichtigkeitsgrund `g` (ob der Verstoß überhaupt ein Nichtigkeitsgrund ist)? Bei allen Gründen ja, beim
+    Adoptionsverbot die Rechtsfrage `adoptionErfasst`. -/
+def grundBesteht (adoptionErfasst : Wertung) (g : Grund) : Wertung :=
+  match g with
+  | .adoption => adoptionErfasst
+  | _ => .ja
+
+/-- § 19 Abs 3 mit Abs 2 Z 4: Kann der Kläger `k` die Nichtigkeitsklage erheben? Die Klageberechtigung nach Abs 3
+    (`klageberechtigt`) und der Bestand des Grundes (`grundBesteht`) müssen zusammenkommen. Feststehendes schlägt Offenes: Wer
+    nach Abs 3 nicht klagen dürfte, kann es nach jeder Lesart nicht (`nein`); sonst ist es beim Adoptionsverbot so offen wie die
+    Lesart (`adoptionErfasst`). -/
+def klageberechtigtW (adoptionErfasst : Wertung) (g : Grund) (aufgeloest beideVerstorben : Bool) (k : Klaeger) : Wertung :=
+  Wertung.und (Wertung.ofBool (klageberechtigt g aufgeloest beideVerstorben k)) (grundBesteht adoptionErfasst g)
+
+/-- Beispiele (jeder Ausgang): Der Partner einer nicht aufgelösten Partnerschaft kann beim Verwandtenverbot klagen (`ja`), beim
+    Adoptionsverbot je nach Lesart (`ja`, `nein`, `offen`); nach der Auflösung kann er es nie (`nein`, auch bei offener Lesart). -/
+theorem klageberechtigtW_beispiele :
+    klageberechtigtW .offen .verwandtschaft false false .partner = .ja ∧
+    klageberechtigtW .ja .adoption false false .partner = .ja ∧
+    klageberechtigtW .nein .adoption false false .partner = .nein ∧
+    klageberechtigtW .offen .adoption false false .partner = .offen ∧
+    klageberechtigtW .offen .adoption true false .partner = .nein ∧
+    klageberechtigtW .offen .adoption true false .staatsanwaltschaft = .offen := by
+  decide
+
+/-- **Satz (Monotonie und Exaktheit in der Rechtsfrage):** Die Klageberechtigung ist monoton in der Lesart, und ein offenes
+    Ergebnis hängt an der Lesart (`ja` und `nein` geben verschiedene entschiedene Ergebnisse). -/
+theorem klageberechtigtW_monoton_exakt (g : Grund) (aufgeloest beideVerstorben : Bool) (k : Klaeger) :
+    Monoton (fun a : Wertung => klageberechtigtW a g aufgeloest beideVerstorben k) ∧
+    Exakt (fun a : Wertung => klageberechtigtW a g aufgeloest beideVerstorben k) := by
+  refine ⟨?_, ?_⟩
+  · intro a a' h
+    have h' : Wertung.Verfeinert a a' := h
+    show Wertung.Verfeinert _ _
+    cases hk : klageberechtigt g aufgeloest beideVerstorben k <;> cases g <;> cases a <;> cases a' <;>
+      simp_all [klageberechtigtW, grundBesteht, Wertung.und, Wertung.ofBool, Wertung.Verfeinert]
+  · intro a ho
+    have ho' : klageberechtigtW a g aufgeloest beideVerstorben k = .offen := Classical.byContradiction ho
+    have key : g = .adoption ∧ a = .offen ∧ klageberechtigt g aufgeloest beideVerstorben k = true := by
+      cases hk : klageberechtigt g aufgeloest beideVerstorben k <;> cases g <;> cases a <;>
+        simp_all [klageberechtigtW, grundBesteht, Wertung.und, Wertung.ofBool]
+    obtain ⟨h1, h2, h3⟩ := key
+    subst h1; subst h2
+    refine ⟨.ja, .nein, Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, ?_, ?_, ?_⟩ <;>
+      simp [klageberechtigtW, grundBesteht, h3, Wertung.und, Wertung.ofBool, Verfeinerbar.Entschieden,
+        Verfeinerbar.Verfeinert, Wertung.Verfeinert]
 
 /-! ## Vermögensrechtliche Folgen (§ 42 Abs 2 und 3) -/
 

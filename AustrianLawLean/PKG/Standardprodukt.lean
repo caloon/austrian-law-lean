@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.PKG.Abfindung
 import AustrianLawLean.PKG.Ertrag
 
@@ -32,12 +33,12 @@ Materialien (Issue #323, teilweise): Die Erläuterungen zur Regierungsvorlage 59
 ## Befunde
 
 * **Erst ab 2028 (`vor_2028_nicht_in_kraft`, `pflicht_ab_2028`):** Vor dem 1. Jänner 2028 gibt es das Standardprodukt nicht. Ab da muss jede Pensionskasse entweder ein Standardprodukt führen oder mit einer überbetrieblichen Pensionskasse einen Kooperationsvertrag schließen.
-* **Rechtsanspruch auf die Übertragung nach dem BMSVG (`anspruch_uebertragung_stichtag`):** Der Anspruch auf kostenfreie Übertragung der Abfertigungsanwartschaft nach § 17 Abs 4 BMSVG besteht nach dem Modell für Beendigungen des Arbeitsverhältnisses ab dem 1. Jänner 2028 und nur außerhalb der Fälle des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig. **Lesart:** § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel; „bei Beendigung des Arbeitsverhältnisses“ liest das Modell als den Tag der Beendigung. Ob ein Anspruch auch bei einer Beendigung vor 2028 besteht, deren Verfügungsfrist (§ 17 Abs 2 BMSVG: sechs Monate) in das Jahr 2028 reicht, ist offen (Issue #323, teilweise: Weder Wortlaut noch Materialien regeln den Fall, siehe `## Rechtsprechung`; das Modell bleibt bei der Lesart „Tag der Beendigung“, `beendigung_2027_verfuegung_2028`).
+* **Rechtsanspruch auf die Übertragung nach dem BMSVG (`anspruchUebertragungW`, `anspruch_uebertragung_stichtag`, `beendigung_2027_verfuegung_2028`):** Der Anspruch auf kostenfreie Übertragung der Abfertigungsanwartschaft nach § 17 Abs 4 BMSVG besteht außerhalb der Fälle des § 14 Abs 2 BMSVG, wenn die Beendigung des Arbeitsverhältnisses und die Verfügung (das Verlangen der Übertragung, innerhalb der Frist des § 17 Abs 2 BMSVG von sechs Monaten) beide ab dem 1. Jänner 2028 liegen; die Übertragung ist freiwillig. § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel, „bei Beendigung des Arbeitsverhältnisses“ kann den Tag der Beendigung oder den der Verfügung meinen. Bei einer Beendigung vor 2028 mit Verfügung ab 2028 ist die Anknüpfung **offen** (Issue #323 und #179, teilweise: Weder Wortlaut noch Materialien regeln den Fall, siehe `## Rechtsprechung`); `anspruchUebertragungW` nimmt die Anknüpfung als `Wertung`-Parameter (`ja`: Verfügung, `nein`: Beendigung, `offen`: nicht entschieden) und gibt dort `offen` aus, nie „kein Anspruch“ (`anspruchUebertragungW_offen_gdw`). Die Rechtsfrage selbst bleibt bis 2028 abwartend (Issue #323 offen); das Landarbeitsgesetz hat dieselbe Frage zu § 95 Abs 5 LAG (`LAG.Abfertigung.fassungAm`, dort nimmt der Aufrufer den Stichtag).
 * **Bedingungen des Standardprodukts (`standard_vollstaendig`, `abweichungen_beispiele`):** Das Modell prüft die Bedingungen mit Zahlen oder Ja-Nein-Antworten (Z 1, 2, 6, 8) und nennt jede verletzte Bedingung; Z 3 bis 5 und 7 sind nicht modelliert. Der Sollwert von 10 vH liegt an der unteren Grenze des Rahmens von § 24 Abs 4 (`sollwert_spuev_zulaessig`).
 * **Verrentung über der Abfindungsgrenze (`verrentung_ueber_grenze`):** Eine Anwartschaft über der Abfindungsgrenze (ab 2028 20 000 Euro, ohne Eigenbeiträge; `PKG.Abfindung`) darf nicht abgefunden werden, sie wird verrentet.
 * **Informationspflicht (`information_vollstaendig`):** Vor der Übertragung muss die Pensionskasse vier Umstände nennen, ein standardisiertes Informationsblatt und die individualisierte Prognose zur Verfügung stellen; fehlt eines, nennt das Modell es.
 
-**Annahmen und Lesarten:** § 12b Abs 1 verpflichtet dem Wortlaut nach die **überbetriebliche** Pensionskasse (§ 4) zum Standardprodukt, sofern nicht Abs 4 angewendet wird; Abs 4 verlangt von jeder Pensionskasse ohne Standardprodukt einen Kooperationsvertrag. `pflicht` unterscheidet nicht zwischen betrieblichen und überbetrieblichen Pensionskassen (Lesart: Wer kein Standardprodukt anbietet, braucht den Kooperationsvertrag). Der Wortlaut „von diesem Anteil ausgehend 40 vH für Halbwaisen und 60 vH für Vollwaisen“ (Z 2) lässt offen, welche Bezugsgröße die Waisenanteile haben; das Modell prüft nur den Satz von 40 vH für Ehegatten und eingetragene Partner und die Obergrenze von 100 vH (Issue #326, keine Rechtsprechung, noch nicht in Kraft). Dass der Stichtag der Pflicht der 1. 1. 2028 ist, folgt aus § 51 Abs 47. Ob die Pflicht schon am 1. 1. 2028 erfüllt sein muss (Übergangsfrist für den Aufbau), sagt der Wortlaut nicht (Lesart: Der Wortlaut nennt keine Frist).
+**Annahmen und Lesarten:** Der Anspruch nach § 17 Abs 4 BMSVG hängt an der Anknüpfung (Beendigung oder Verfügung), die das Gesetz nicht entscheidet; das Modell entscheidet sie nicht (Pflichtparameter `anknuepfungVerfuegung`, keine Voreinstellung). Vor Paket E2 (12. 12. 2026) rechnete die Bool-Funktion „anspruchUebertragung“ still mit dem Tag der Beendigung und gab für eine Beendigung am 15. 12. 2027 „kein Anspruch“ aus. § 12b Abs 1 verpflichtet dem Wortlaut nach die **überbetriebliche** Pensionskasse (§ 4) zum Standardprodukt, sofern nicht Abs 4 angewendet wird; Abs 4 verlangt von jeder Pensionskasse ohne Standardprodukt einen Kooperationsvertrag. `pflicht` unterscheidet nicht zwischen betrieblichen und überbetrieblichen Pensionskassen (Lesart: Wer kein Standardprodukt anbietet, braucht den Kooperationsvertrag). Der Wortlaut „von diesem Anteil ausgehend 40 vH für Halbwaisen und 60 vH für Vollwaisen“ (Z 2) lässt offen, welche Bezugsgröße die Waisenanteile haben; das Modell prüft nur den Satz von 40 vH für Ehegatten und eingetragene Partner und die Obergrenze von 100 vH (Issue #326, keine Rechtsprechung, noch nicht in Kraft). Dass der Stichtag der Pflicht der 1. 1. 2028 ist, folgt aus § 51 Abs 47. Ob die Pflicht schon am 1. 1. 2028 erfüllt sein muss (Übergangsfrist für den Aufbau), sagt der Wortlaut nicht (Lesart: Der Wortlaut nennt keine Frist).
 
 **Issue #326, Frage zu den Waisenanteilen in § 12b Abs 1 Z 2, teilweise (Stand 10. 12. 2026):** Die Materialien (RV 592 BlgNR XXVIII. GP, Art 9 „Zu Z 5 (§ 12b PKG)“, www.parlament.gv.at/dokument/XXVIII/I/592/fname_1771075.pdf) sagen zu den Waisen nichts Eigenes, nur: „Die Versorgung von Hinterbliebenen soll in Anlehnung an die §§ 264 bis 266 ASVG geregelt sein und darf höchstens 100 vH der Leistung oder fiktiven Leistung betragen.“ Die Parallelnorm § 266 ASVG (NOR12093783) lautet: „Die Waisenpension beträgt für jedes einfach verwaiste Kind 40 vH, für jedes doppelt verwaiste Kind 60 vH einer nach dem verstorbenen Elternteil mit dem Hundertsatz 60 ermittelten Witwen(Witwer)pension nach § 264 Abs. 1.“ Bezugsgröße ist dort die Witwen(Witwer)pension, nicht die Pension des Verstorbenen selbst. Das spricht (als **Analogie**, die Materialien nennen nur die „Anlehnung“, und § 12b hat einen eigenen Satz von 40 vH für Ehegatten) für die Lesart, dass „von diesem Anteil ausgehend“ den Ehegattenanteil als Bezugsgröße meint: 40 vH von 40 vH sind 16 vH je Halbwaise und 60 vH von 40 vH sind 24 vH je Vollwaise der (fiktiven) Pensionsleistung; nach der Lesart, die auf die Pensionsleistung selbst abstellt, wären es 40 vH und 60 vH. Eine bindende Entscheidung gibt es nicht; das Modell prüft die Waisenanteile weiter nicht (nur die Obergrenze von 100 vH insgesamt, `hinterbliebene_grenze`), die Frage bleibt offen. Abgefragt (Issue #326, Stand 10. 12. 2026): ris.py ASVG § 260, § 264, § 265, § 266; ErläutRV 592 d.B. gelesen; keine Rechtsprechung (das Standardprodukt gilt erst ab 2028).
 
@@ -84,23 +85,109 @@ theorem pflicht_ab_2028 :
     pflicht ⟨2027, 12, 31⟩ true = .nochNichtInKraft ∧ pflicht ⟨2028, 1, 1⟩ true = .fuehrtStandardprodukt ∧
     pflicht ⟨2030, 6, 1⟩ false = .kooperationsvertragNoetig := by decide
 
-/-- § 17 Abs 4 BMSVG (ab 1. 1. 2028): Hat der Anwartschaftsberechtigte bei Beendigung des Arbeitsverhältnisses einen
-    Rechtsanspruch auf kostenfreie Übertragung seiner Abfertigungsanwartschaft in ein Standardprodukt? Der Stichtag
-    ist der der Beendigung, Ausnahmen: die Fälle des § 14 Abs 2 BMSVG (Parameter). -/
-def anspruchUebertragung (beendigung : Datum) (ausnahmeNachParagraph14Abs2 : Bool) : Bool :=
-  Datum.le inKraftAb beendigung && !ausnahmeNachParagraph14Abs2
+/-- Woran § 17 Abs 4 BMSVG für die Fassung anknüpft: der Tag der Beendigung des Arbeitsverhältnisses oder der Tag der Verfügung
+    (des Verlangens der Übertragung). Das Gesetz entscheidet das nicht (`## Rechtsprechung`). -/
+inductive Anknuepfung where
+  /-- „bei Beendigung des Arbeitsverhältnisses“ als der Tag der Beendigung. -/
+  | beendigung
+  /-- Maßgebend ist der Tag, an dem der Anwartschaftsberechtigte die Übertragung verlangt. -/
+  | verfuegung
+  deriving DecidableEq, Repr
 
-/-- Grenze beidseitig: Beendigung am 31. Dezember 2027: kein Anspruch nach dem neuen Absatz, am 1. Jänner 2028: Anspruch,
-    außer in den Fällen des § 14 Abs 2 BMSVG. -/
+/-- § 17 Abs 4 BMSVG (ab 1. 1. 2028) nach einer Anknüpfung: Hat der Anwartschaftsberechtigte einen Rechtsanspruch auf die
+    kostenfreie Übertragung seiner Abfertigungsanwartschaft in ein Standardprodukt? Maßgebend ist der Tag der Beendigung
+    oder der Verfügung, Ausnahmen: die Fälle des § 14 Abs 2 BMSVG (Parameter). -/
+def anspruchNach (a : Anknuepfung) (beendigung verfuegung : Datum) (ausnahmeNachParagraph14Abs2 : Bool) : Bool :=
+  Datum.le inKraftAb (match a with | .beendigung => beendigung | .verfuegung => verfuegung) && !ausnahmeNachParagraph14Abs2
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton Exakt)
+
+/-- § 17 Abs 4 BMSVG (ab 1. 1. 2028): Hat der Anwartschaftsberechtigte einen Rechtsanspruch auf kostenfreie Übertragung seiner
+    Abfertigungsanwartschaft in ein Standardprodukt? `anknuepfungVerfuegung`: Rechtsfrage, woran die Fassung anknüpft (`ja`: der
+    Tag der Verfügung, `nein`: der Tag der Beendigung, `offen`: nicht entschieden; kein Standardwert). Feststehend schlägt offen:
+    In den Fällen des § 14 Abs 2 BMSVG besteht der Anspruch nach jeder Anknüpfung nicht (`nein`); sonst ist das Ergebnis offen
+    genau dann, wenn die Anknüpfung offen ist und die beiden Tage verschieden ausgehen (Beendigung vor, Verfügung ab 2028).
+    Vorausgesetzt ist, dass die Verfügung nicht vor der Beendigung liegt (§ 17 Abs 1 BMSVG: „Nach Beendigung des Arbeitsverhältnisses“);
+    bei einer solchen Eingabe wäre auch der Fall Beendigung ab 2028 und Verfügung davor offen. -/
+def anspruchUebertragungW (anknuepfungVerfuegung : Wertung) (beendigung verfuegung : Datum)
+    (ausnahmeNachParagraph14Abs2 : Bool) : Wertung :=
+  if ausnahmeNachParagraph14Abs2 then .nein
+  else match anknuepfungVerfuegung with
+    | .ja => Wertung.ofBool (Datum.le inKraftAb verfuegung)
+    | .nein => Wertung.ofBool (Datum.le inKraftAb beendigung)
+    | .offen =>
+      if Datum.le inKraftAb beendigung = Datum.le inKraftAb verfuegung then Wertung.ofBool (Datum.le inKraftAb beendigung)
+      else .offen
+
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (wie bisher, wenn die Anknüpfung an die
+    Beendigung entschieden ist):** Mit `nein` (Beendigung) ist das Ergebnis der Wertung genau das frühere „Anspruch ja oder
+    nein“ (`anspruchNach .beendigung`); mit `ja` (Verfügung) genau `anspruchNach .verfuegung`. -/
+theorem anspruchUebertragungW_entschieden (beendigung verfuegung : Datum) (ausnahme : Bool) :
+    anspruchUebertragungW .nein beendigung verfuegung ausnahme = Wertung.ofBool (anspruchNach .beendigung beendigung verfuegung ausnahme) ∧
+    anspruchUebertragungW .ja beendigung verfuegung ausnahme = Wertung.ofBool (anspruchNach .verfuegung beendigung verfuegung ausnahme) := by
+  cases ausnahme <;> simp [anspruchUebertragungW, anspruchNach, Wertung.ofBool]
+
+/-- **Satz (offen genau dann, wenn zwei Anknüpfungen verschieden ausgehen):** Das Ergebnis ist bei offener Anknüpfung genau
+    dann offen, wenn kein Fall des § 14 Abs 2 BMSVG vorliegt und der Anspruch nach den beiden Anknüpfungen verschieden
+    ausgeht. -/
+theorem anspruchUebertragungW_offen_gdw (beendigung verfuegung : Datum) (ausnahme : Bool) :
+    anspruchUebertragungW .offen beendigung verfuegung ausnahme = .offen ↔
+      (ausnahme = false ∧ anspruchNach .beendigung beendigung verfuegung ausnahme ≠
+        anspruchNach .verfuegung beendigung verfuegung ausnahme) := by
+  cases ausnahme
+  · cases hb : Datum.le inKraftAb beendigung <;> cases hv : Datum.le inKraftAb verfuegung <;>
+      simp [anspruchUebertragungW, anspruchNach, hb, hv, Wertung.ofBool]
+  · simp [anspruchUebertragungW]
+
+/-- **Satz (Monotonie und Exaktheit in der Rechtsfrage):** Entscheidet man die Anknüpfung, ändert sich ein bereits
+    entschiedenes Ergebnis nicht (`Monoton`), und ein offenes Ergebnis hängt wirklich an der Anknüpfung: Es gibt zwei
+    Entscheidungen mit entschiedenen, verschiedenen Ergebnissen (`Exakt`). -/
+theorem anspruchUebertragungW_monoton_exakt (beendigung verfuegung : Datum) (ausnahme : Bool) :
+    Monoton (fun a : Wertung => anspruchUebertragungW a beendigung verfuegung ausnahme) ∧
+    Exakt (fun a : Wertung => anspruchUebertragungW a beendigung verfuegung ausnahme) := by
+  refine ⟨?_, ?_⟩
+  · intro a a' h
+    have h' : Wertung.Verfeinert a a' := h
+    show Wertung.Verfeinert _ _
+    cases ausnahme
+    · cases hb : Datum.le inKraftAb beendigung <;> cases hv : Datum.le inKraftAb verfuegung <;>
+        cases a <;> cases a' <;>
+        simp_all [anspruchUebertragungW, Wertung.Verfeinert, Wertung.ofBool]
+    · cases a <;> cases a' <;> simp_all [anspruchUebertragungW, Wertung.Verfeinert]
+  · intro a ho
+    have ho' : anspruchUebertragungW a beendigung verfuegung ausnahme = .offen := Classical.byContradiction ho
+    have key : ausnahme = false ∧ a = .offen ∧ Datum.le inKraftAb beendigung ≠ Datum.le inKraftAb verfuegung := by
+      cases ausnahme <;> cases a <;> cases hb : Datum.le inKraftAb beendigung <;>
+        cases hv : Datum.le inKraftAb verfuegung <;> simp_all [anspruchUebertragungW, Wertung.ofBool]
+    obtain ⟨h1, h2, h3⟩ := key
+    subst h1
+    subst h2
+    refine ⟨.ja, .nein, Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, ?_, ?_, ?_⟩ <;>
+      cases hb : Datum.le inKraftAb beendigung <;> cases hv : Datum.le inKraftAb verfuegung <;>
+      simp_all [anspruchUebertragungW, Wertung.ofBool, Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert,
+        Wertung.Verfeinert]
+
+/-- Grenze beidseitig: Beendigung und Verfügung am 31. Dezember 2027: nach jeder Anknüpfung kein Anspruch nach dem neuen
+    Absatz; Beendigung und Verfügung am 1. Jänner 2028: Anspruch, außer in den Fällen des § 14 Abs 2 BMSVG. -/
 theorem anspruch_uebertragung_stichtag :
-    anspruchUebertragung ⟨2027, 12, 31⟩ false = false ∧ anspruchUebertragung ⟨2028, 1, 1⟩ false = true ∧
-    anspruchUebertragung ⟨2028, 1, 1⟩ true = false := by decide
+    anspruchUebertragungW .offen ⟨2027, 12, 31⟩ ⟨2027, 12, 31⟩ false = .nein ∧
+    anspruchUebertragungW .offen ⟨2028, 1, 1⟩ ⟨2028, 1, 1⟩ false = .ja ∧
+    anspruchUebertragungW .offen ⟨2028, 1, 1⟩ ⟨2028, 1, 1⟩ true = .nein := by decide
 
-/-- Issue #323, Beispiel: Beendigung am 15. Dezember 2027, die Verfügungsfrist (§ 17 Abs 2 BMSVG, sechs Monate) liefe bis
-    15. Juni 2028. Nach der Lesart des Modells (Tag der Beendigung) besteht kein Anspruch nach Abs 4; bei Beendigung
-    am 15. Jänner 2028 besteht er. Ob der Anspruch auch im ersten Fall bestünde, regeln weder Wortlaut noch Materialien. -/
+/-- Issue #323 und #179, Beispiel (alle Ausgänge): Beendigung am 15. Dezember 2027, die Verfügungsfrist (§ 17 Abs 2 BMSVG,
+    sechs Monate) liefe bis 15. Juni 2028, Verlangen der Übertragung am 10. Februar 2028. Nach der Anknüpfung an die
+    Beendigung besteht kein Anspruch nach Abs 4, nach der an die Verfügung besteht er; das Ergebnis ist **offen**. Bei
+    Beendigung am 15. Jänner 2028 besteht er nach jeder Anknüpfung; verlangt der Anwartschaftsberechtigte die Übertragung
+    schon am 20. Dezember 2027, besteht er nach keiner. In den Fällen des § 14 Abs 2 BMSVG besteht er auch bei offener
+    Anknüpfung nicht (feststehend schlägt offen). -/
 theorem beendigung_2027_verfuegung_2028 :
-    anspruchUebertragung ⟨2027, 12, 15⟩ false = false ∧ anspruchUebertragung ⟨2028, 1, 15⟩ false = true := by decide
+    anspruchUebertragungW .offen ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false = .offen ∧
+    anspruchUebertragungW .nein ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false = .nein ∧
+    anspruchUebertragungW .ja ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false = .ja ∧
+    anspruchUebertragungW .offen ⟨2028, 1, 15⟩ ⟨2028, 2, 10⟩ false = .ja ∧
+    anspruchUebertragungW .offen ⟨2027, 12, 15⟩ ⟨2027, 12, 20⟩ false = .nein ∧
+    anspruchUebertragungW .offen ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ true = .nein := by decide
 
 /-! ## Bedingungen des Standardprodukts (§ 12b Abs 1) -/
 

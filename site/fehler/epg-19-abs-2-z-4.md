@@ -43,7 +43,7 @@ Rechtsprechung zu § 19 und § 5 EPG: keine gefunden (Justiz, VwGH, VfGH).
 
 ## Was das Modell tut
 
-`EPG.Nichtigkeit` liest den Verweis als das Verwandten- und Adoptionsverbot des geltenden § 5 Abs 1 Z 2, bei vor dem 1. August 2025 begründeten Partnerschaften das der damaligen Z 3 (`EPG.Nichtigkeit.Grund.verwandtschaft`). Das ist eine ausdrücklich genannte **Lesart**, der Wortlaut sagt es nicht. Ob auch das Adoptionsverbot gemeint ist, entscheidet das Modell nicht.
+`EPG.Nichtigkeit` liest den Verweis für das Verwandtenverbot als das des geltenden § 5 Abs 1 Z 2, bei vor dem 1. August 2025 begründeten Partnerschaften als das der damaligen Z 3 (`EPG.Nichtigkeit.Grund.verwandtschaft`). Das ist eine ausdrücklich genannte **Lesart**, der Wortlaut sagt es nicht. Ob Z 4 auch das Adoptionsverbot erfasst, entscheidet das Modell nicht: `EPG.Nichtigkeit.Grund.adoption` ist ein eigener Grund, dessen Nichtigkeit eine Wertung ist (`EPG.Nichtigkeit.status` mit dem Parameter `adoptionErfasst`, ohne Voreinstellung). Bei `offen` gibt das Modell den Offen-Ausgang `EPG.Nichtigkeit.Status.grundOffen`, nie „nichtig“; ohne Urteil wirkt die Partnerschaft nach jeder Lesart weiter, mit Urteil ist sie nichtig erklärt (`EPG.Nichtigkeit.adoption_ohne_urteil_wirksam`).
 
 Die Verweisprüfung `Grundlagen.Verweispruefung` zeigt den Unterschied mit dem Kernel: Für eine Partnerschaft vom 31. Juli 2025 trifft der Verweis (`Grundlagen.Verweispruefung.epg_verweis_alt_trifft`), für eine vom 1. August 2025 fehlt das Ziel (`Grundlagen.Verweispruefung.epg_verweis_neu_fehlt`), über die Begründungstage hinweg ist er teilweise leer (`Grundlagen.Verweispruefung.epg_verweis_teilweise_leer`). Im Register: `Befunde.Register.befund_epg_verweis`.
 

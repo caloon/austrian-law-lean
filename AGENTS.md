@@ -131,8 +131,12 @@ prüfbar und aussagekräftig** ist:
        Für bestehende Module gilt der Ratchet unten: kein Anstieg, bei jeder Berührung abbauen.
      * **Feststehend schlägt offen; Tat- und Rechtsfrage getrennt.** Feststehende Tatbestandsausschlüsse und Mängel werden **vor**
        offenen Wertungen ausgewertet: Steht aus den Tatsachen fest, dass ein Tatbestand ausscheidet oder eine Voraussetzung fehlt,
-       ist das Ergebnis „nein“ bzw. der Mangel, nie „offen“ (#780, #601, #777). Eine Tatfrage (aus den Eingaben berechenbar) und
-       eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in getrennten Feldern oder Schritten geführt.
+       ist das Ergebnis „nein“ bzw. der Mangel, nie „offen“ (#780, #601, #777; #601 und #777 betreffen die Antwort, nicht den
+       Grund). **Feststehend schlägt offen gilt für die praktische Antwort (die `…W`-Sicht); ein Ergebnistyp, der den Grund trägt,
+       darf offen sein, solange der Grund offen ist, und muss dann eine `…W`-Sicht haben** (Paket F, Bericht A1; Vorbilder:
+       `MarkSchG.hatVerbotsrecht`, `NAeG.Namensaenderung.bewilligtW`, `VbVG.Verantwortlichkeit.verantwortlichW`). Eine Tatfrage (aus
+       den Eingaben berechenbar) und eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in
+       getrennten Feldern oder Schritten geführt.
      * **Keine stille Projektion einer Wertung auf `Bool`.** Eine `Wertung` wird nie über `== .ja`, `= .nein`, `| .ja => true` o. ä.
        in ein `Bool` gepresst, wenn `.offen` ein anderes Ergebnis verlangt als `.nein` (#752, #629); dort bleibt der dreiwertige
        Ergebnistyp. Ausgenommen sind Funktionen, die ausdrücklich `…Festgestellt`, `…Feststehend` oder `…Entschieden` heißen.
@@ -199,6 +203,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_ris.py
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
+   verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b); nach einem Abbau: --aktualisieren
    ```
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
@@ -214,6 +219,26 @@ prüfbar und aussagekräftig** ist:
    stehen Zahlen und Daten nur, wo ein Satz sie beweist (etwa `beispiel_entwurf_maengel`); was nur die Ausgabe zeigt, wird in der Prosa
    nicht wiederholt, damit sie nach einem `--aktualisieren` nicht veraltet.
    Jede Art von Mangel soll in mindestens einem Bericht der Seite vorkommen (sonst fängt der Schnappschuss ihren Text nicht).
+   **3b. Keine großen Seiten (seit 12. 12. 2026, Haralds Vorgabe: „nie so große Seiten, stattdessen auf Unterseiten aufteilen“):** Eine Seite der
+   Webseite ist höchstens rund 60 KB HTML groß (etwa 400 Zeilen Markdown ohne erzeugte Tabellen). Wird sie größer, wird sie zu einer Übersicht
+   mit Unterseiten (Muster: Seite „Fehler“ mit `site/fehler/*.md`, Prüfungsseiten unter „Ausprobieren“, je Eintrag oder Katalog eine Seite,
+   Übersicht mit Kartenliste). Neue Seiten bleiben von Anfang an darunter. **Das Gate prüft das (Ratchet, seit 12. 12. 2026, #918):**
+   `verify/check_seitengroesse.sh` baut die Webseite (wie `verify/check_links.sh`, mit den Schnappschüssen der Prüfungsseiten) und misst
+   jede erzeugte HTML-Datei (ohne `docs/` und `leanviz/`); es läuft auch in `.github/workflows/docs.yml`. Eine Seite über 60 KB (61 440 Byte)
+   ist ein Fehler (Ausgang 1), es sei denn, sie steht mit ihrer Größe in der Ausnahmeliste `verify/seitengroesse.json`; für diese Seiten gilt:
+   nicht größer als der eingetragene Wert, nur schrumpfen. Die Ausgabe ist eine Liste „Seite | Größe | Grenze“, damit beim Zerlegen
+   der Fortschritt sichtbar wird. Schrumpft eine Seite oder fällt sie unter 60 KB, meldet das Gate einen Hinweis, und
+   `verify/check_seitengroesse.sh --aktualisieren` schreibt die Liste neu (nur Senken, Seiten fallen heraus, nie eine Aufnahme und nie
+   eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Gewollte Ausnahme:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` sind absichtlich groß (volle Beispiele, Haralds Entscheidung 12./13. 12. 2026, #922 „not planned“); sie bleiben mit ihrer Größe in der Liste und werden nicht zerlegt. **Sitzungsprotokoll `plan`:**
+   `plan.html` wächst mit jedem Eintrag in `PLAN.md`; ein harter Ratchet schlüge bei jeder Ergänzung an. Sie steht deshalb unter `"wachsend"`
+   in `verify/seitengroesse.json` mit einer **Obergrenze** (220 KB) und einer Begründung und darf bis dahin wachsen. Das Gate meldet, wenn die
+   Reserve unter 5 % liegt; dann erledigte Arbeitspakete nach `plan-archiv/` auslagern (Abschnitt 2, Quelle B Nr. 3) oder die Seite zerlegen
+   (#919). Die Obergrenze hebt nur ein Mensch oder Agent von Hand an (bewusst, mit neuer Begründung im selben Commit); `--aktualisieren` ändert
+   sie nie. Dieses Feld ist nur für Sitzungsprotokolle gedacht, nicht für Seiten, die Inhalt sammeln (Fälle, Fragen, Befunde: zerlegen). Zerlegt sind bisher
+   `grundrechte` (Übersicht mit einer Unterseite je Katalog, `grundrechte/<id>.html`, #917, erledigt am 12. 12. 2026). Noch in der Liste
+   (Stand 12. 12. 2026): `karte` mit eingebetteten Daten 1,7 MB, `befunde`, `faelle` und viele Seiten unter `fragen/`, `faelle/`,
+   `pruefungen/`, `steuern/` und `inhalt/` (Zerlegung der Seiten „Plan“, „Befunde“ und „Fälle“: #919). Beim Zerlegen darf nichts verloren gehen
+   (Zählungen, Querverweise, Inhaltsverzeichnis, Navigation, jeder Name in Code-Schrift weiter gegen die API aufgelöst).
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
    und muss am Ende der Sitzung `0 offen.` melden.

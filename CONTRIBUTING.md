@@ -39,11 +39,16 @@ lake env lean verify/Axioms.lean
 python3 verify/test_ris.py
 verify/check_snapshots.sh
 verify/check_links.sh
+verify/check_seitengroesse.sh
 ```
 
 `verify/check_snapshots.sh` vergleicht die Ausgaben der Prüfungsseiten unter „Ausprobieren“ mit `verify/snapshots/pruefungen/`. Ändert ein PR
 den Text eines Prüfberichts gewollt, bricht der Test mit einem Unterschied ab; dann `verify/check_snapshots.sh --aktualisieren`
 aufrufen, den Unterschied ansehen und die geänderten Schnappschüsse mitcommitten (`AGENTS.md`, Abschnitt 3a).
+
+`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite: neue Seiten sind höchstens 60 KB groß, die bekannten größeren
+(Liste in `verify/seitengroesse.json`) dürfen nicht wachsen (`AGENTS.md`, Abschnitt 3b). Wächst eine Seite über ihre Grenze, bitte die
+Seite zu einer Übersicht mit Unterseiten machen (Muster: „Fehler“, `site/fehler/`) oder im PR darauf hinweisen; wir helfen beim Zerlegen.
 
 `verify/check_sources.sh` prüft auch die Kernlogik-Regeln aus `AGENTS.md` (Abschnitt 3.2): keine stille Wertung als
 Voreinstellung (`: Wertung := .ja`/`.nein` ist ein Fehler, `.offen` ist erlaubt) und keine neuen stillen

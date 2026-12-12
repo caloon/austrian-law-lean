@@ -37,7 +37,10 @@ in eigener Form bewiesen (`DSG.Grundrecht.interesseBesteht_exakt`, `IFG.Geheimha
   (`tertium_vollstaendig`), die Konstante `offen` nicht (`konstante_offen_nicht_vollstaendig`).
 * **Exaktheit zusammensetzen:** Kombinatoren, mit denen ein Fach-Modul Exaktheit aus den Teilen folgert, statt sie je Modul
   neu zu beweisen. Sie gelten nur dort, wo sie wahr sind (Kleene ist nicht Supervaluation): `Exakt.nicht`;
-  `Exakt.ofBool_und` und `Exakt.ofBool_oder` (eine feststehende Tatsache links vor einem exakten Teil); `Exakt.prod_und` und
+  `Exakt.ofBool_und` und `Exakt.ofBool_oder` (eine feststehende Tatsache links vor einem exakten Teil);
+  `Monoton.nicht` und `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest` (dasselbe mit einer Tatsache, die von der Eingabe abhängt, aber unter
+  Verfeinerung gleich bleibt; Sichten `…W` der Fach-Module; ohne diese Bedingung falsch:
+  `ofBool_und_fest_braucht_hb_exakt` und `ofBool_und_fest_braucht_hb_monoton`); `Exakt.prod_und` und
   `Exakt.prod_oder` (zwei exakte Teile über getrennten Eingaben); `Exakt.fst` und `Exakt.snd` (ein Teil sieht nur eine
   Komponente des Paares); `Exakt.zerlegt` und `Monoton.zerlegt` (ein Ergebnis `g a (r a)`, in das die
   Wertungen nur über `r` eingehen); `flach_monoton_exakt` (ein flacher Ergebnistyp, der aus einer exakten Wertung `W` und zwei
@@ -404,6 +407,70 @@ theorem Exakt.ofBool_oder {α : Type} [Verfeinerbar α] {f : α → Wertung} (b 
     have h : Wertung.oder (Wertung.ofBool true) (f a) ≠ .offen := by
       generalize f a = x; cases x <;> decide
     exact absurd h ho
+
+/-- **Satz (Monotonie, Verneinung):** Ist `f` monoton, ist `nicht (f a)` monoton. -/
+theorem Monoton.nicht {α : Type} [Verfeinerbar α] {f : α → Wertung} (hf : Monoton f) :
+    Monoton (fun a => Wertung.nicht (f a)) :=
+  fun a a' h => Wertung.nicht_mono (hf a a' h)
+
+/-- **Satz (Monotonie, `und` mit einer festen Tatsache der Eingabe):** Ist `f` monoton und ändert die Verfeinerung die Tatsache
+    `b a` nicht (`hb`), ist `ofBool (b a) ∧ f a` monoton. Anders als `Exakt.ofBool_und` hängt die Tatsache von der Eingabe ab. -/
+theorem Monoton.ofBool_und_fest {α : Type} [Verfeinerbar α] {f : α → Wertung} (b : α → Bool)
+    (hb : ∀ a a', Verfeinert a a' → b a' = b a) (hf : Monoton f) :
+    Monoton (fun a => Wertung.und (Wertung.ofBool (b a)) (f a)) := by
+  intro a a' h
+  show Wertung.Verfeinert (Wertung.und (Wertung.ofBool (b a)) (f a)) (Wertung.und (Wertung.ofBool (b a')) (f a'))
+  rw [hb a a' h]
+  exact Wertung.und_mono (Wertung.verfeinert_refl _) (hf a a' h)
+
+/-- **Satz (Exaktheit, `und` mit einer festen Tatsache der Eingabe):** Ist `f` exakt und ändert die Verfeinerung die Tatsache
+    `b a` nicht (`hb`), ist `ofBool (b a) ∧ f a` exakt: Bei `b a = true` ist es `f a`, bei `b a = false` stets `nein`. Das ist
+    `Exakt.ofBool_und` für eine Tatsache, die von der Eingabe abhängt (aber nicht von ihren Wertungen). -/
+theorem Exakt.ofBool_und_fest {α : Type} [Verfeinerbar α] {f : α → Wertung} (b : α → Bool)
+    (hb : ∀ a a', Verfeinert a a' → b a' = b a) (hf : Exakt f) :
+    Exakt (fun a => Wertung.und (Wertung.ofBool (b a)) (f a)) := by
+  have ht : ∀ x : Wertung, Wertung.und (Wertung.ofBool true) x = x := by intro x; cases x <;> rfl
+  intro a ho
+  have ho' : Wertung.und (Wertung.ofBool (b a)) (f a) = .offen := Decidable.of_not_not ho
+  cases hba : b a
+  · exfalso
+    have hf' : ∀ x : Wertung, Wertung.und (Wertung.ofBool false) x ≠ .offen := by intro x; cases x <;> decide
+    rw [hba] at ho'
+    exact hf' _ ho'
+  · rw [hba, ht] at ho'
+    obtain ⟨a1, a2, h1, h2, e1, e2, hn⟩ := hf a (fun h => h ho')
+    refine ⟨a1, a2, h1, h2, ?_, ?_, ?_⟩
+    · show Wertung.und (Wertung.ofBool (b a1)) (f a1) ≠ .offen
+      rw [hb a a1 h1, hba, ht]; exact e1
+    · show Wertung.und (Wertung.ofBool (b a2)) (f a2) ≠ .offen
+      rw [hb a a2 h2, hba, ht]; exact e2
+    · show ¬ Wertung.Verfeinert (Wertung.und (Wertung.ofBool (b a1)) (f a1)) (Wertung.und (Wertung.ofBool (b a2)) (f a2))
+      rw [hb a a1 h1, hb a a2 h2, hba, ht, ht]; exact hn
+
+/-- **Gegenbeispiel (Exaktheit, die Bedingung `hb` von `Exakt.ofBool_und_fest` ist nötig):** Hängt die Tatsache von der Wertung selbst
+    ab (`w = offen`), bleibt sie bei Verfeinerung nicht gleich, und `ofBool (b w) ∧ w` ist nicht exakt: Bei `offen` ist es offen,
+    jede Verfeinerung ergibt aber `nein`. (Review Paket F1.) -/
+theorem ofBool_und_fest_braucht_hb_exakt :
+    ¬ Exakt (fun w : Wertung => Wertung.und (Wertung.ofBool (w == .offen)) w) := by
+  intro h
+  have ho : ¬ Entschieden (Wertung.und (Wertung.ofBool (Wertung.offen == .offen)) Wertung.offen) :=
+    show ¬ (Wertung.und (Wertung.ofBool (Wertung.offen == .offen)) Wertung.offen ≠ .offen) by decide
+  obtain ⟨a1, a2, _, _, e1, e2, hn⟩ := h .offen ho
+  have e1' : Wertung.und (Wertung.ofBool (a1 == .offen)) a1 ≠ .offen := e1
+  have e2' : Wertung.und (Wertung.ofBool (a2 == .offen)) a2 ≠ .offen := e2
+  have hn' : ¬ Wertung.Verfeinert (Wertung.und (Wertung.ofBool (a1 == .offen)) a1)
+      (Wertung.und (Wertung.ofBool (a2 == .offen)) a2) := hn
+  revert e1' e2' hn'
+  cases a1 <;> cases a2 <;> decide
+
+/-- **Gegenbeispiel (Monotonie, die Bedingung `hb` von `Monoton.ofBool_und_fest` ist nötig):** Hängt die Tatsache von der Wertung
+    selbst ab (`w ≠ offen`), ist `ofBool (b w) ∧ w` nicht monoton: Bei `offen` ist es `nein`, bei `ja` aber `ja`. (Review Paket F1.) -/
+theorem ofBool_und_fest_braucht_hb_monoton :
+    ¬ Monoton (fun w : Wertung => Wertung.und (Wertung.ofBool (w != .offen)) w) := by
+  intro h
+  have h1 : Wertung.Verfeinert (Wertung.und (Wertung.ofBool (Wertung.offen != .offen)) Wertung.offen)
+      (Wertung.und (Wertung.ofBool (Wertung.ja != .offen)) Wertung.ja) := h .offen .ja (Wertung.offen_verfeinert _)
+  exact absurd h1 (by decide)
 
 /-- Hilfssatz zu `Exakt.ja_nein`: Zwei entschiedene Wertungen, von denen die erste die zweite nicht verfeinert, sind `ja` und
     `nein` oder `nein` und `ja`. -/

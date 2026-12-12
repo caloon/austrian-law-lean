@@ -96,6 +96,14 @@ verantwortlich ist (kein Verband, kein Bezug, …), bleibt es dabei. Gröber als
 eines Mitarbeiters der Organisationsmangel, ist der Verband in jeder Verfeinerung nicht verantwortlich; der Ausgang bleibt trotzdem
 `anknuepfungstatOffen`, weil sich der Grund unterscheidet (`ergebnis_offen_beispiele`, Zeile mit Mitarbeiter und ohne Organisationsmangel).
 
+**Sicht ohne Grund `verantwortlichW` (Paket F1, `verantwortlichW_ja_gdw`, `verantwortlichW_monoton_exakt`, `verantwortlichW_beispiele`):**
+Neben `ergebnis` gibt es die Antwort auf die Frage, ob der Verband verantwortlich ist, als `Wertung`: `ja` bei `verantwortlichDurchEntscheidungstraeger` und
+`verantwortlichDurchMitarbeiter`, `nein` bei allen anderen entschiedenen Ausgängen und auch dort, wo `ergebnis` `anknuepfungstatOffen` sagt,
+aber in keiner Verfeinerung verantwortlich ist (Mitarbeiter ohne Organisationsmangel); `offen` nur, wenn die Antwort an einer der drei
+Wertungen hängt. Im Gitter des Pakets (acht Stellungen, sechs Tatsachen, drei Wertungen je dreiwertig, 13 824 Eingaben) ist `ergebnis`
+in 1 296 Fällen `anknuepfungstatOffen`; in 324 davon ist die Sicht `nein`, in 972 `offen`. Bestehende Ergebnisse ändern sich nicht. Regel dazu:
+AGENTS.md 3.2.
+
 **Annahmen:** (1) `zuGunsten` und `pflichtverletzung` sind Wertungen; es genügt eine (RS0132041).
 (2) Für Verbände, die Kapitalgesellschaften sind, gilt § 1 Abs 2 (juristische Person); für Vereine und
 Stiftungen ebenso. (3) Das Modell kennt je Tat nur eine Anknüpfungsperson.
@@ -245,7 +253,7 @@ inductive Ergebnis where
       weder als verantwortlich festgestellt noch als nicht verantwortlich. Früher `schuldOffen`. Bewusst grob: Bei einem Mitarbeiter ohne
       Organisationsmangel (`Tat.organisationsmangel` ist `false`) ist der Verband in jeder Verfeinerung nicht verantwortlich, nur der Grund
       unterscheidet sich (`anknuepfungstatFehlt` gegen `organisationsmangelFehlt`); der Ausgang bleibt dort `anknuepfungstatOffen`, weil der
-      Grund im Ergebnis steht (Monotonie und Exaktheit halten). -/
+      Grund im Ergebnis steht (Monotonie und Exaktheit halten; die Sicht `verantwortlichW` sagt dort `nein`). -/
   | anknuepfungstatOffen
   /-- § 3 Abs 1 und 2: Der Verband ist für die Tat eines Entscheidungsträgers verantwortlich. -/
   | verantwortlichDurchEntscheidungstraeger
@@ -645,6 +653,83 @@ theorem ergebnis_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig erg
         rw [← Wertung.gleich_wenn_bestimmt hr h1, ← Wertung.gleich_wenn_bestimmt hs h2,
           ← Wertung.gleich_wenn_bestimmt hm h3])
     ergebnis_exakt
+
+/-! ## Sicht ohne Grund: Ist der Verband verantwortlich? (Paket F1, Bericht A1) -/
+
+/-- Hilfsdefinition: Liegt die Anknüpfungstat vor, ist der Verband verantwortlich: beim Entscheidungsträger immer, beim Mitarbeiter nur
+    mit Organisationsmangel (§ 3 Abs 3 Z 2). Eine Tatsache der Tat, unabhängig von den Wertungen. -/
+def verantwortlichBeiAnknuepfung (t : Tat) : Bool := istEntscheidungstraeger t.taeter || t.organisationsmangel
+
+/-- **Sicht `…W` neben `ergebnis` (Paket F1):** Ist der Verband verantwortlich (§ 3 VbVG)? `ja` genau bei
+    `verantwortlichDurchEntscheidungstraeger` und `verantwortlichDurchMitarbeiter`, `nein` bei allen übrigen Ausgängen außer
+    `anknuepfungstatOffen`, `offen` nur, wenn die Antwort wirklich an einer der drei Wertungen hängt. Bei einem Mitarbeiter ohne
+    Organisationsmangel ist die Sicht `nein`, auch wenn die Anknüpfungstat offen ist (`ergebnis` sagt dort `anknuepfungstatOffen`, weil
+    sich der Grund unterscheidet: `anknuepfungstatFehlt` gegen `organisationsmangelFehlt`). Ändert kein bestehendes Ergebnis;
+    Kleene-`und` aus der festen Tatsache `verantwortlichBeiAnknuepfung` und der Anknüpfung (`anknuepfungW`). -/
+def verantwortlichW (t : Tat) : Wertung :=
+  Wertung.und (Wertung.ofBool (verantwortlichBeiAnknuepfung t)) (anknuepfungW t)
+
+/-- **Satz (Sicht und Ergebnis):** `verantwortlichW` ist `ja` genau dann, wenn `verantwortlichFestgestellt` gilt. -/
+theorem verantwortlichW_ja_gdw (t : Tat) : verantwortlichW t = .ja ↔ verantwortlichFestgestellt t = true := by
+  have hN : (ergebnisNein t == .verantwortlichDurchEntscheidungstraeger ||
+      ergebnisNein t == .verantwortlichDurchMitarbeiter) = false := by
+    unfold ergebnisNein
+    split <;> (try split) <;> (try split) <;> (try split) <;> simp
+  unfold verantwortlichFestgestellt verantwortlichW verantwortlichBeiAnknuepfung
+  rw [ergebnis_eq_match]
+  cases hw : anknuepfungW t
+  · simp [Wertung.und, Wertung.ofBool]
+    unfold ergebnisJa
+    cases hE : istEntscheidungstraeger t.taeter <;> cases hO : t.organisationsmangel <;> simp
+  · simp [hN]
+    cases istEntscheidungstraeger t.taeter <;> cases t.organisationsmangel <;> simp [Wertung.und, Wertung.ofBool]
+  · cases istEntscheidungstraeger t.taeter <;> cases t.organisationsmangel <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `verantwortlichW` offen, ist `ergebnis` `anknuepfungstatOffen`. Wo das
+    Ergebnis entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei den beiden Verantwortlich-Ausgängen, nach
+    `verantwortlichW_ja_gdw`). -/
+theorem verantwortlichW_offen_dann_anknuepfungstatOffen (t : Tat) (h : verantwortlichW t = .offen) :
+    ergebnis t = .anknuepfungstatOffen := by
+  revert h
+  unfold verantwortlichW
+  rw [ergebnis_eq_match]
+  cases hw : anknuepfungW t <;> cases verantwortlichBeiAnknuepfung t <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- **Satz (Monotonie und Exaktheit, `verantwortlichW`, Schnittstelle):** Entscheidet man Rechtswidrigkeit, Schuld oder
+    Sorgfaltswidrigkeit, verfeinert sich die Sicht, und sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest` und der Anknüpfung
+    (jede der drei Wertungen geht höchstens einmal ein). -/
+theorem verantwortlichW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton verantwortlichW ∧ Grundlagen.WertungSchnittstelle.Exakt verantwortlichW := by
+  obtain ⟨hm, he⟩ := anknuepfungW_monoton_exakt
+  have hb : ∀ t t' : Tat, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert t t' →
+      verantwortlichBeiAnknuepfung t' = verantwortlichBeiAnknuepfung t := by
+    rintro t _ ⟨r, s, m, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest verantwortlichBeiAnknuepfung hb hm,
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest verantwortlichBeiAnknuepfung hb he⟩
+
+/-- **Satz (Monotonie, `verantwortlichW`):** Aus `verantwortlichW_monoton_exakt`. -/
+theorem verantwortlichW_monoton : Grundlagen.WertungSchnittstelle.Monoton verantwortlichW := verantwortlichW_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `verantwortlichW`):** Aus `verantwortlichW_monoton_exakt`. -/
+theorem verantwortlichW_exakt : Grundlagen.WertungSchnittstelle.Exakt verantwortlichW := verantwortlichW_monoton_exakt.2
+
+/-- **Beispiel (Sicht `verantwortlichW`, jeder Ausgang):** Ein Entscheidungsträger mit Rechtswidrigkeit und Schuld `ja`: `ja`. Mit
+    Rechtswidrigkeit `nein`: `nein`. Mit der Voreinstellung (alle Wertungen offen): `offen`, wie `ergebnis`. Ein Mitarbeiter ohne
+    Organisationsmangel bei offener Anknüpfungstat: `ergebnis` ist `anknuepfungstatOffen`, die Sicht aber `nein` (in beiden
+    Verfeinerungen ist der Verband nicht verantwortlich). Mit Organisationsmangel bleibt die Sicht `offen`. -/
+theorem verantwortlichW_beispiele :
+    verantwortlichW { taeter := .vertretungsbefugt, zuGunsten := true, rechtswidrig := .ja, schuldhaft := .ja } = .ja ∧
+    verantwortlichW { taeter := .vertretungsbefugt, zuGunsten := true, rechtswidrig := .nein } = .nein ∧
+    verantwortlichW { taeter := .vertretungsbefugt, zuGunsten := true } = .offen ∧
+    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true } = .anknuepfungstatOffen ∧
+    verantwortlichW { taeter := .arbeitsverhaeltnis, zuGunsten := true } = .nein ∧
+    verantwortlichW { taeter := .arbeitsverhaeltnis, zuGunsten := true, organisationsmangel := true } = .offen ∧
+    verantwortlichW { taeter := .arbeitsverhaeltnis, zuGunsten := true, organisationsmangel := true, rechtswidrig := .ja,
+                      mitarbeiterSorgfaltswidrig := .ja } = .ja ∧
+    verantwortlichW { taeter := .vertretungsbefugt, zuGunsten := false } = .nein ∧
+    verantwortlichW { taeter := .dritter, zuGunsten := true } = .nein := by
+  decide
 
 /-- **Beispiel (offene Wertungen, AP 209c):** Mit der Voreinstellung (alle drei Wertungen offen) ist die Verantwortlichkeit bei
     Bezug zum Verband offen, beim Entscheidungsträger wie beim Mitarbeiter, bei Vorsatzdelikten des Mitarbeiters aber nur wegen der
