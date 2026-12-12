@@ -274,7 +274,7 @@ theorem deckel_beispiel :
 
 /-- **Die Grenze liegt näher, als man denkt:** Mit der Sommerpause des Beispiels (61 Tage, Parameter) und 25 Monaten Frist ab 12. Juni
     2027 zählt `endeMitHemmung` 800 Schritte und liefert den 20. August 2029, einen Tag in der Pause, genau 800 Tage nach dem Anfang
-    (`ende_monate_nie_in_der_pause` gilt dort nicht mehr: die Voraussetzung `frei ende = false` ist verletzt). Das Ergebnis ist zu
+    (`ende_monate_nie_in_der_pause` bleibt anwendbar und nennt als Ausnahme genau die erreichte Zählgrenze von 800 Schritten). Das Ergebnis ist zu
     früh: Die richtige Hemmung läge später. Aussage über das Modell. -/
 theorem deckel_mit_sommerpause :
     endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 25 = ⟨2029, 8, 20⟩ ∧

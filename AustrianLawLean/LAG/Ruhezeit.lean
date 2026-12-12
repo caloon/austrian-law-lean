@@ -69,8 +69,9 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 * **Wochenendruhe und Sonntag (Lesart, `wochenendruhe_36h_deckt_sonntag`):** Liest man „in die der Sonntag zu fallen hat“ als „der ganze Sonntag“,
   deckt eine Ruhe von genau 36 Stunden den Sonntag nur bei Beginn zwischen Samstag 12 Uhr und 18 Uhr; ein Beginn vor 12 Uhr erfüllt die
   Frist von 18 Uhr, aber nicht diese Lesart.
-* **Länder (Issue #180):** Ein Feiertag nach Abs 7 gilt überall (`istFeiertagImLand_abs7`); in Wien, Salzburg und Tirol ist ein Tag für jedes Datum genau dann
-  Feiertag, wenn Abs 7 ihn nennt (`istFeiertagImLand_ohne_zusatz`); außer in Vorarlberg antwortet das Modell nie mit `none` (`istFeiertagImLand_bestimmt`).
+* **Länder (Issue #180):** Ein Feiertag nach Abs 7 gilt überall (`istFeiertagImLand_abs7`); in Wien, Salzburg und Tirol ist ein Tag im Modell für jedes Datum genau dann
+  Feiertag, wenn Abs 7 ihn nennt (`istFeiertagImLand_ohne_zusatz`; die Karfreitagsregelung der Landarbeitsordnung und der Ersatztag durch Kollektivvertrag
+  sind nicht modelliert, das Modell antwortet dort `some false`); außer in Vorarlberg antwortet das Modell nie mit `none` (`istFeiertagImLand_bestimmt`; das ist keine Aussage, dass die Antwort rechtlich feststeht).
   Dass die fest datierten Landesfeiertage nie auf einen Feiertag des Abs 7 fallen, ist nur für 2027 bis 2056 geprüft (`sonstige_nie_abs7_2027_bis_2056`), nicht für alle Jahre bewiesen.
 
 ## Annahmen
@@ -191,7 +192,7 @@ theorem ruhepause_grenze :
 
 /-- Allaussage (§ 162 Satz 1, ohne Teilung nach Satz 2; Satz 3 ist nicht modelliert): Die Ruhepause genügt genau dann, wenn die Tagesarbeitszeit
     sechs Stunden nicht übersteigt oder eine einzelne Pause mindestens 30 Minuten dauert. **Lesart:** mehrere kürzere Pausen werden nicht
-    zusammengezählt (der Wortlaut „eine Ruhepause von mindestens einer halben Stunde“ nennt eine Pause; Rechtsprechung dazu nicht gesucht). -/
+    zusammengezählt (der Wortlaut „eine Ruhepause von mindestens einer halben Stunde“ nennt eine Pause; Rechtsprechung dazu: keine gefunden, siehe Dateikopf). -/
 theorem ruhepause_ohne_teilung_gdw (t : Nat) (pausen : List Nat) :
     ruhepauseGenuegt t false pausen = true ↔ t ≤ 360 ∨ ∃ p ∈ pausen, 30 ≤ p := by
   simp [ruhepauseGenuegt]
@@ -388,7 +389,7 @@ theorem istFeiertagImLand_ohne_zusatz (l : Bundesland) (k : Bool) (d : Datum)
     (hl : l = .wien ∨ l = .salzburg ∨ l = .tirol) : istFeiertagImLand l k d = some (istFeiertag d) := by
   rcases hl with rfl | rfl | rfl <;> cases k <;> cases h : istFeiertag d <;> simp [istFeiertagImLand, sonstigerFeiertag, h]
 
-/-- Allaussage (ehrlicher Ergebnistyp): Außer in Vorarlberg (Kirchenpatrons-Fest, Ort nicht modelliert) antwortet `istFeiertagImLand` für jedes
+/-- Allaussage (Aussage über das Modell, nicht über das Recht): Außer in Vorarlberg (Kirchenpatrons-Fest, Ort nicht modelliert) antwortet `istFeiertagImLand` für jedes
     Datum eindeutig, nie mit „weiß das Modell nicht“ (`none`). -/
 theorem istFeiertagImLand_bestimmt (l : Bundesland) (k : Bool) (d : Datum) (hl : l ≠ .vorarlberg) :
     (istFeiertagImLand l k d).isSome = true := by
