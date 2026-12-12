@@ -350,6 +350,10 @@ import AustrianLawLean.ABGB.TestamentForm
 import AustrianLawLean.ABGB.TestamentVermaechtnis
 import AustrianLawLean.ABGB.TestamentWiderruf
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
+import AustrianLawLean.Faelle.Verlassenschaftsgebuehr
+import AustrianLawLean.GKTG.Amtshandlungen
+import AustrianLawLean.GKTG.Tarif
+import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Faelle.HermannsTestament
 import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.EStG.Belastung
