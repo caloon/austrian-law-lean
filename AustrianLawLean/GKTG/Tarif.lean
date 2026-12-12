@@ -111,7 +111,7 @@ Gerichtskommissionstarifgesetz richtiggestellt.“ Die Vorlage gibt Z 8 in der h
   gehört damit zur berichtigten, geltenden Fassung (das Redaktionsversehen betraf die Kundmachung des 1. Euro-Umstellungsgesetzes). Kein anderer Rahmen des § 13 Abs 1 erhöht um mehr als
   70,50 Euro je Stufe (`groesste_einzelstufe`).
 * **Der land- und forstwirtschaftliche Tarif ist nie teurer** (`landwirtschaft_nie_teurer`), **aber nicht monoton**
-  (`landwirtschaft_nicht_monoton`): Über 1 090 090 Euro zieht § 13 Abs 2 Z 9 im Gesetzestext einen genau doppelt so hohen Betrag ab wie Z 8 (in den Fassungen mit Zuschlag nicht mehr genau das Doppelte). Ein
+  (`landwirtschaft_nicht_monoton`): Über 1 090 090 Euro zieht § 13 Abs 2 Z 9 einen fast doppelt so hohen Betrag ab wie Z 8 (im Gesetzestext 204,40 gegen 102,30 Euro, seit 1. 5. 2023 318,90 gegen 159,70 Euro). Ein
   Hof im Wert von 1 090 090,01 Euro kostet daher seit 1. 5. 2023 159,20 Euro weniger Gebühr als einer im Wert von
   1 090 090 Euro. Das folgt aus dem Wortlaut; eine Entscheidung dazu ist nicht bekannt (siehe Rechtsprechung).
 * **Die Verordnungen sind mit der Zuschlagsformel nachgerechnet, aber zweimal gerundet** (`vo2010_nachgerechnet`, `vo2023_nachgerechnet`,

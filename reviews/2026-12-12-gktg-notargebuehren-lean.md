@@ -66,3 +66,6 @@ Kein Fund. Geprüft in der Richtung: `sockel` (Tarif.lean, Z. 258–259, „bis 
 | Klasse 2.3 § 19 | Beschränkung auf §§ 14 bis 17 als Lesart gekennzeichnet, `none` als „Modell sagt es nicht“. |
 | Klasse 3.1 bis 3.7 | Befunde nennen ihre Annahmen (Definition statt Rechenergebnis, Lesart bei § 12a, Materialien statt Deutung, Analogie und Lesart im Fall). |
 | Klasse 4.1 bis 4.8 | Prosa angeglichen (nur im Gesetzestext genau doppelt; „mit der Zuschlagsformel nachgerechnet“; Unternehmensabzug; Fragen genauer). |
+
+Nachtrag der Schlussprüfung zu 4.1: Auch im Gesetzestext ist der Abzug der Z 9 nicht genau das Doppelte des Abzugs der Z 8
+(204,40 Euro gegen 2 × 102,30 = 204,60 Euro). Der Kopf von `Tarif.lean` sagt jetzt „fast doppelt so hoch“ und nennt die Beträge.

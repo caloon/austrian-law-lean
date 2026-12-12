@@ -2,8 +2,8 @@
 
 Gegenstand: `AustrianLawLean/GKTG/Tarif.lean`, `AustrianLawLean/GKTG/Amtshandlungen.lean`, `AustrianLawLean/Fragen/Notargebuehren.lean`,
 `AustrianLawLean/Faelle/Verlassenschaftsgebuehr.lean`, `site/befunde.md` (Zeile 331), `site/module.md` (Zeile 1078 bis 1080 und 1262).
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` gegen die RIS-Auszüge im Arbeitsverzeichnis (`gktg.txt`, `vo.txt`,
-`vfgh.txt`, `jud*.txt`, Entscheidungstexte in `/tmp/p2ris/`, OCR der RV 760). Nicht ausgeführt: RIS-Abfragen, `lake build`.
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` gegen die RIS-Texte (GKTG, beide Zuschlagsverordnungen,
+Rechtssätze, VfGH G 27/2014, Entscheidungstexte 2 Ob 67/25d und 1 Ob 25/98b) und die Texterkennung der RV 760. Nicht ausgeführt: RIS-Abfragen, `lake build`.
 Keine Datei außer diesem Bericht geändert. Die beiden früheren Reviews (`reviews/2026-12-12-gktg-notargebuehren.md` und
 `…-lean.md`) sind eingearbeitet; die Funde unten sind die, die dort nicht stehen.
 
@@ -144,8 +144,8 @@ Weitere Funde der Klasse 3: keine weiteren.
 
 ## Geprüft ohne Fund
 
-* **§ 13 Abs 1 Z 1 bis 14 und Abs 2 Z 1 bis 9:** Alle Beträge für Gesetz, 2010 und 2023 gegen gktg.txt (Anmerkungen 1 bis 20) und
-  vo.txt. Alle Klammergrenzen („über“ ausschließlich, „bis einschließlich“ einschließlich, „je angefangene“ als Aufrundung) stimmen,
+* **§ 13 Abs 1 Z 1 bis 14 und Abs 2 Z 1 bis 9:** Alle Beträge für Gesetz, 2010 und 2023 gegen den RIS-Text der §§ 13 und 14 (Anmerkungen 1 bis 20) und
+  die Verordnungen. Alle Klammergrenzen („über“ ausschließlich, „bis einschließlich“ einschließlich, „je angefangene“ als Aufrundung) stimmen,
   ebenso die Schritte (70, 180, 360, 730, 1 820, 3 630, 7 270 Euro) und die Obergrenze 3 633 640 Euro.
 * **§ 14 Abs 1 Z 1 bis 10, Abs 2 (75 vH, § 11 aufgerundet):** richtig; Obergrenze 1 816 820 Euro richtig.
 * **§ 12a:** Die Schwelle „weniger als 50 vH“ ist strikt richtig (`hoechstStufen`: `2r < s` zählt nicht). Sie wirkt nur in Z 4, 5, 6, 11,
@@ -160,7 +160,7 @@ Weitere Funde der Klasse 3: keine weiteren.
 * **Richtung der Theoreme:** `gebuehr13_monoton`, `gebuehr14_monoton`, `mit12a_nie_hoeher`, `landwirtschaft_nie_teurer`, `ersatz_hoechstens_gebuehr`,
   `teilakt_nie_teurer_als_verfahren` entsprechen den Prosasätzen.
 * **Rechtssätze und Entscheidungen:** RS0110031, RS0135467, RKL0000125, RES0000064, RES0000086 und der VfGH-Rechtssatz G 27/2014 sind
-  wörtlich zitiert (gegen `jud3text.txt` und `vfgh.txt`). Die Aussagen über den Entscheidungstext 2 Ob 67/25d (Vermächtnisnehmer,
+  wörtlich zitiert (gegen die Rechtssätze im RIS). Die Aussagen über den Entscheidungstext 2 Ob 67/25d (Vermächtnisnehmer,
   Rn [14] und [15]) und 1 Ob 25/98b stimmen. Der VfGH-Satz „relativ moderate stufenweise Erhöhung“ ist wörtlich.
 * **Materialien:** Die Zitate aus RV 760 (S. 6 und 7) stimmen mit der OCR überein, die Berichtigung der Z 8 ist richtig wiedergegeben.
 * **Fragen und Fall:** Alle Rechenergebnisse (1 394,30; 2 810,80; 202,10; 159,20; 175,70; 192; 585,50 und 55,40; 3 309,40 und 3 629,60;
@@ -180,4 +180,8 @@ Weitere Funde der Klasse 3: keine weiteren.
 | 3.3 Pflichtteilsberechtigte ohne Erbenstellung | Im Docstring von `Rolle.sonstige` als Abweichung vom zitierten Text benannt (offen gelassen, Lesart). |
 | 3.4 § 153 ohne Eintragungsvorbehalt | Befund nennt die Bedingung und die offene Klammerung. |
 | 4.1, 4.4, 4.5, 4.7 | Doppeltes Wort entfernt; Schlüsselsatz in `site/module.md` ersetzt; „seit der Novelle BGBl I Nr. 111/2007“ statt „seit 2008“; Befund der Startseite angeglichen. |
-| 4.2, 4.3, 4.6, 4.8 | Nicht geändert: Docstring von `sockel_mono` bleibt, `aufZehnCent` bleibt als Hilfsfunktion, Abrundung des Ersatzes ist als Lesart gekennzeichnet, die Z 8/Z 9-Verdopplung wird dem Maintainer als offene Frage genannt (kein Fehler des Textes belegt). |
+| 4.2, 4.3, 4.6, 4.8 | Nicht geändert: Docstring von `sockel_mono` bleibt, `aufZehnCent` bleibt als Hilfsfunktion, Abrundung des Ersatzes ist als Lesart gekennzeichnet, zur Z 8/Z 9-Verdopplung siehe den Nachtrag unten (kein Fehler des Textes belegt). |
+
+Nachtrag der Schlussprüfung zu 4.8: Der Ausgangspunkt stimmt nicht. Auch im Gesetzestext ist der Abzug der Z 9 nicht das Doppelte
+des Abzugs der Z 8 (204,40 Euro gegen 2 × 102,30 = 204,60 Euro). Der Kopf von `Tarif.lean` sagt jetzt „fast doppelt so hoch“ und nennt
+die Beträge; ein Fehler des Textes ist nicht belegt, daher kein Eintrag unter `site/fehler/`.

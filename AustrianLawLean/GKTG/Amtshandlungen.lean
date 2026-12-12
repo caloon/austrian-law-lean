@@ -256,7 +256,7 @@ theorem ueberschuldet_beispiel :
 
 /-- **VfGH G 27/2014 (Anwendung):** Ein Haus mit einem Einheitswert von 30 000 Euro zählt in der Regel mit 90 000 Euro, auf
     Antrag mit dem Schätzwert (etwa 400 000 Euro). Die Gebühr nach § 13 Abs 1 beträgt dann 2 755,40 Euro oder 5 144,80 Euro
-    (seit 2023). Der VfGH hielt den Unterschied für gleichheitskonform. -/
+    (seit 2023). Der VfGH hielt das Anknüpfen an den dreifachen Einheitswert (§ 167 Abs 2 AußStrG) für gleichheitskonform. -/
 theorem vfgh_einheitswert_beispiel :
     liegenschaftswert 3000000 none = 9000000 ∧ liegenschaftswert 3000000 (some 40000000) = 40000000 ∧
     gebuehr13 .vo2023 9000000 = 275540 ∧ gebuehr13 .vo2023 40000000 = 514480 := by decide
