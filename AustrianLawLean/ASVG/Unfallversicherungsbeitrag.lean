@@ -60,8 +60,8 @@ Keine aus Rechtsprechung oder Materialien belegt.
   (`dienstgeber_mindestens_selbstaendig_gdw`); bei jedem laufenden Entgelt eines Monats (ohne Sonderzahlungen, § 54 ASVG nicht modelliert) beträgt er höchstens 76,23 Euro,
   und genau dann 76,23 Euro, wenn das Entgelt mindestens 6 930 Euro beträgt (`dienstgeber_monat_hoechstens`). Der Betrag
   der Selbständigen 2027 ist genau bei der Aufwertungszahl 1,000 gleich dem von 2026 (`selbstaendig2027_gleich_gdw`),
-  wächst je Tausendstel um höchstens 2 Cent (`selbstaendig2027_schritt`); ein Jahr kostet mit höchstens zwölf Monaten
-  höchstens 155,40 Euro (`selbstaendig_jahr_hoechstens`). Alles unter den Annahmen 2 und 3 (Rundung), nicht aus dem
+  wächst je Tausendstel um höchstens 2 Cent (`selbstaendig2027_schritt`). Ein Jahr kostet 2026 (Monatsbetrag 12,95 Euro) mit
+  höchstens zwölf Monaten höchstens 155,40 Euro (`selbstaendig_jahr_hoechstens`); für 2027 gilt das nicht, schon bei 1,001 sind es 155,52 Euro. Alles unter den Annahmen 2 und 3 (Rundung), nicht aus dem
   Normtext.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die Aufwertung ab 2027 vervielfacht den Betrag des Vorjahres und rundet
@@ -74,8 +74,11 @@ kaufmännisch auf Cent (`§ 108 Abs 6 ASVG` sagt „unter Bedachtnahme“; Annah
 * Abs 2 und 2a (Satzung des Unfallversicherungsträgers), Abs 5 und 6 (Beiträge aus Mitteln des Familienlastenausgleichsfonds und
   des Bundes für andere Teilversicherte, Pauschbetrag 33 839,36 Euro 2026), Abs 4 (Fälligkeit, Verzugszinsen), die weiteren
   Teilversicherten des § 8.
-* **Sonderzahlungen (§ 54 ASVG):** Auf sie fällt ein Sonderbeitrag zur Unfallversicherung an (jährlich gedeckelt). Das Modell
-  rechnet nur das laufende Entgelt; „höchstens 76,23 Euro im Monat“ gilt daher nur ohne Sonderzahlung im Monat.
+* **Sonderzahlungen (§ 54 Abs 1 ASVG, `NOR40174282`):** Von ihnen sind „in der Kranken-, Unfall- und Pensionsversicherung
+  Sonderbeiträge“ zu entrichten, wobei die in einem Kalenderjahr fällig werdenden Sonderzahlungen „bis zum 60fachen Betrag“ der
+  Höchstbeitragsgrundlage zu berücksichtigen sind. Das Modell
+  rechnet nur das laufende Entgelt; die Obergrenze von 76,23 Euro im Monat (`dienstgeber_monat_hoechstens`) gilt daher nur ohne
+  Sonderzahlung im Monat.
 * **§ 51 Abs 6 ASVG:** Für Lehrlinge und für Personen ab 60 trägt den Unfallversicherungsbeitrag die Unfallversicherung
   selbst, nicht der Dienstgeber; `dienstgeber` gilt für die übrigen Dienstnehmer. Das Modell kennt diese Ausnahme nicht.
 * § 108a Abs 1 ASVG (NOR40114513): „Die Aufwertungszahl ist auf drei Dezimalstellen zu runden; sie darf den Wert 1 nicht unterschreiten.“ Daher gelten die Sätze mit `1000 ≤ az` im Rahmen des Gesetzes.

@@ -52,11 +52,12 @@ VfGH am 30. September 2002 (G 71/01 ua) behandelt; das Modell nimmt die geltende
 * **Von Preis zu Spanne gibt es keinen Rücksprung (`spanne_monoton_kvp`, Lesart: Normallänge bis 80 mm, Durchschnittspreis als Eingabe):** Ein höherer
   Kleinverkaufspreis macht die Handelsspanne je Zigarette nie niedriger, auch nicht dort, wo die Mindeststeuer in die Normalsteuer übergeht. Sie ist nie
   negativ (`spanne_nie_negativ`) und beim Fachgeschäft bei gleichem Preis und gleicher Steuer nie niedriger als bei der Verkaufsstelle (`spanne_fachgeschaeft_ge_verkaufsstelle`).
-* **Wo der Mindestbetrag bindet (`mindestspanne_bindet_fach`, `mindestspanne_bindet_verkaufsstelle`, `schwelle_beispiele`):** Im Dezember 2026 (Durchschnittspreis
+* **Wo der Mindestbetrag bindet (`mindestspanne_bindet_fach`, `mindestspanne_bindet_verkaufsstelle`, `schwelle_beispiele`; Lesart Abs 5 und 7, unten):** Im Dezember 2026 (Durchschnittspreis
   0,3126 Euro) bekommt das Fachgeschäft bis zu einem Kleinverkaufspreis von 0,3021 Euro je Stück genau 0,0369 Euro, die Verkaufsstelle bis 0,3020 Euro genau 0,020 Euro;
   eine Packung zu 6,04 Euro liegt noch darunter, eine zu 6,05 Euro darüber. Die Schwelle liegt über der Grenze der Mindeststeuer (0,3010 Euro).
 * **Mehr Tabaksteuer, weniger Spanne (`spanne_sinkt_mit_steuer`, `steuererhoehung_senkt_spanne`):** Bei gleichem Preis und gleichem Monat ist die Spanne bei höherer Steuer nie höher (`spanne_sinkt_mit_steuer`); im Beispiel der Packung zu 8,50 Euro ist sie niedriger; die höhere
-  Mindestspanne ab Februar 2027 (`mindestspanne_monoton`) schützt nur dort, wo sie bindet. Bei der Packung zu 8,50 Euro fällt die Spanne des Fachgeschäfts
+  Mindestspanne ab Februar 2027 (`mindestspanne_monoton`) ist nur eine Untergrenze (`spanne_mindestens_abs7`) und hebt die Spanne nur dort, wo sie
+  bindet; im Beispiel bindet sie nicht (`steuererhoehung_senkt_spanne`). Bei der Packung zu 8,50 Euro fällt die Spanne des Fachgeschäfts
   von Jänner auf Februar 2027 um 0,00106 Euro je Stück (Annahme: gleicher Durchschnittspreis).
 
 **Lesart (Abs 5 und 7):** Die Schwellen nehmen an, dass Abs 7 Z 1 die Untergrenze des Abs 5 Satz 1 ersetzt („Abweichend von Abs. 5“); würde Abs 5 (95 % der
@@ -72,7 +73,8 @@ Rundung bleibt; ein Betrag in Sechsteln ist durch 6 zu teilen.
 
 * Die Kette von Preis zu Spanne (`spanneAusKvp`) rechnet nur Zigaretten der Normallänge bis 80 mm; für längere Zigaretten (§ 4 Abs 2 TabStG) und für den
   Fall, dass die Spanne sich bei Überlänge ändert, sagt das Modell nichts. Der gewichtete Durchschnittspreis ist eine Eingabe; sein Kundmachungswert für die Zeit
-  ab Februar 2027 steht nicht im Modell.
+  ab Februar 2027 steht nicht im Modell, ebenso wenig Abs 6 (eine aus einem geänderten Durchschnittspreis folgende neue Mindesthandelsspanne gilt ab
+  1. Februar); die Beispiele für 2027 nehmen den Durchschnittspreis 2026 an.
 * Die Handelsspannen für Feinschnitt, Tabak zum Erhitzen und Nikotinbeutel (je Gramm) und die Mindestspannen nach Abs 7 Z 2 bis 4; Zigarren
   und andere Tabakerzeugnisse mit den Prozentsätzen des Abs 3 und 4 sind in `prozentBp` nur für Zigaretten und Zigarren eingetragen.
 * Das Verbot von Rabatt, Skonto und Zugaben (§ 5 Abs 6 TabStG), die Lieferung und die Tabakmonopolverwaltung; der Händler im Sinne der

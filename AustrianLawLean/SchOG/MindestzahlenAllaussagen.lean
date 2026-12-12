@@ -179,12 +179,13 @@ theorem deutschfoerderGruppe_mono {n n' : Nat} (h : n ≤ n') (hz : deutschfoerd
   rw [deutschfoerderGruppe_gdw] at hz ⊢
   omega
 
-/-- Kennzeichnung (ausgewiesen): Eine Deutschförderklasse darf nach `bisher` Besuchen noch einmal besucht werden genau dann,
-    wenn `bisher < 4` (höchstens vier Mal). -/
+/-- Kennzeichnung (ausgewiesen): Die Höchstzahl des § 8h Abs 2 („längstens jedoch vier Mal“) lässt nach `bisher` Besuchen einen
+    weiteren Besuch genau dann zu, wenn `bisher < 4`. Ob die Klasse wegen der Testergebnisse früher endet, ist nicht modelliert. -/
 theorem klasseNochMoeglich_gdw (b : Nat) : klasseNochMoeglich b = true ↔ b < 4 := by
   simp [klasseNochMoeglich]
 
-/-- Kennzeichnung (ausgewiesen): Ein Deutschförderkurs dauert zulässig genau ein oder zwei Unterrichtsjahre. -/
+/-- Kennzeichnung (ausgewiesen): Eine Dauer von `j` ganzen Unterrichtsjahren ist im Modell genau bei einem oder zwei Jahren zulässig
+    (`kursDauerZulaessig`); eine kürzere Dauer nach § 8h Abs 3 ist nicht modelliert. -/
 theorem kursDauerZulaessig_gdw (j : Nat) : kursDauerZulaessig j = true ↔ j = 1 ∨ j = 2 := by
   simp [kursDauerZulaessig]
   omega
