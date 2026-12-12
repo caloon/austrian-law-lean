@@ -12,6 +12,8 @@ hierher. Eine Übersicht in einer Zeile je Projekt:
 - Kanada: [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law), alle Bundesgesetze und Verordnungen.
 - Italien: [dg996/dvns-law](https://github.com/dg996/dvns-law), staatliches Recht seit 1861 und Regionalrecht.
 - Indien: [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan), die Verfassung mit allen Änderungen.
+- Türkei: [pCwOrM/lean-tr-law](https://github.com/pCwOrM/lean-tr-law), ausgewählte Gesetze, Normenhierarchie, Aufhebungen durch das Verfassungsgericht.
+- UN-Vertragsreihe: [aperswal/lean-treaty-law](https://github.com/aperswal/lean-treaty-law), Verweise zwischen Artikeln von 16 206 Verträgen.
 - Österreich: [Offenes Recht](https://offenesrecht.at/), Plattform mit Bereich „Law as Code“.
 - Weitere: [Catala](https://github.com/catalalang/catala), [L4 (Legalese)](https://legalese.com/l4), [lexifina/global-law](https://github.com/lexifina/global-law).
 - Schweiz, Fehler im Bundesrecht (über drei Sprachfassungen): [Birchler, Bericht](https://pascalbirchler.com/errors-in-swiss-federal-law/) und [swissspidy/lean-ch-law](https://github.com/swissspidy/lean-ch-law).
@@ -333,7 +335,8 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
 
 ## Weitere Projekte in Lean
 
-Stand 10. 12. 2026, nur nach Beschreibung und README der Repositorien, nicht im Code gelesen. Die Sammlung stammt zum
+Stand 10. 12. 2026 (lean-tr-law und lean-treaty-law: 12. 12. 2026), nur nach Beschreibung und README der Repositorien
+(bei lean-tr-law auch `WHAT_LEAN_PROVES.md`), nicht im Code gelesen. Die Sammlung stammt zum
 Teil aus der README von eu-law-lean.
 
 - [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean): EU-Recht in Lean 4, Vorschriften als Definitionen,
@@ -341,6 +344,22 @@ Teil aus der README von eu-law-lean.
   wie dieses Projekt; vom selben Beitragenden wie unsere PRs zu UIG, AbgEO und Fahrgastrechten.
 - [lexifina/awesome-formal-law](https://github.com/lexifina/awesome-formal-law): Verzeichnis von Projekten, die Recht
   maschinenprüfbar formalisieren, mit Entwurf gemeinsamer Standards.
+- Türkei: [pCwOrM/lean-tr-law](https://github.com/pCwOrM/lean-tr-law) (Apache-2.0, Lean 4 nur Core, entstanden am
+  10. 12. 2026; Zahlen unten laut Projekt, nicht nachgeprüft): handgeschriebene Modelle ausgewählter Vorschriften
+  (u. a. Verfassung, Datenschutz, Strafgesetzbuch, Arbeits-, Schuld-, Erb- und Handelsrecht), eine sechsstufige
+  Normenhierarchie, die Aufhebung durch das Verfassungsgericht mit Aufschubfrist samt Lücke danach und eine vierwertige
+  Logik (erfüllt, verletzt, unbestimmt mit drei Gründen, Widerspruch), in der offene Rechtsbegriffe und fehlende Tatsachen
+  nie als »verletzt« gelten. Dazu Prüfungen über Textmengen: Verweise zwischen Artikeln von sechs amtlichen
+  UN- und Europarat-PDFs gegen den Wortlaut, ein Verweisgraph von 5 144 türkischen Gesetzen mit 1 174 kaputten Verweisen,
+  amtliche Textauszüge mit SHA-256-Anker, 27 absichtlich falsche Aussagen, die der Kernel ablehnen muss, und ein
+  Vergleich mit unabhängigen Python-Rechnungen. Die Datei `WHAT_LEAN_PROVES.md` trennt, was der Kernel beweist, was nur
+  laufend geprüft wird und was Gerichten überlassen bleibt. **Was wir daraus mitnehmen können:** automatische Suche nach
+  Verweisen ins Leere in den RIS-Texten (Seite „Fehler“), Textanker für zitierte Fassungen, eine Leserseite »Was Lean hier
+  beweist«, dauerhafte Negativkontrollen und Vergleichsrechnungen für Fristen und Beträge.
+- [aperswal/lean-treaty-law](https://github.com/aperswal/lean-treaty-law) (Apache-2.0, entstanden am 10. 12. 2026): die
+  UN-Vertragsreihe in Lean 4; Lean prüft, welche Verweise von einem Artikel auf einen anderen ins Leere zeigen
+  (laut Beschreibung 16 206 Verträge, 8 bestätigte Fehler). Dasselbe Verfahren wie unsere Suche nach Verweisen ins Leere,
+  nur für Verträge.
 - Deutschland: [lukaskawerau/lean4germanlaw](https://github.com/lukaskawerau/lean4germanlaw), BGB-Normpakete mit
   Quellbindung und Gegenproben; [KarstenKreh/gesetz-lean](https://github.com/KarstenKreh/gesetz-lean), Normen als
   Definitionen, Rechtsfolgen als geprüfte Sätze.

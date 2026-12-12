@@ -208,6 +208,11 @@ Law as Code in Österreich:
   ([Projektseite](https://dovevannoinostrisoldi.com/studi/dvns-law))
 - [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (Indien): die Verfassung mit allen 106
   Änderungen als Lean-Text, Regeln mit Zitat, Gesetzentwürfe gegen 39 Tests ([Webseite](https://leanvidhan.kuber.studio))
+- [pCwOrM/lean-tr-law](https://github.com/pCwOrM/lean-tr-law) (Türkei): ausgewählte Gesetze und die Normenhierarchie in
+  Lean 4 (nur Core), vierwertige Logik für unbestimmte Rechtsbegriffe, Aufhebungen durch das Verfassungsgericht, amtliche
+  Textauszüge mit SHA-256-Anker; Stand 12. 12. 2026, Zahlen laut Projekt
+- [aperswal/lean-treaty-law](https://github.com/aperswal/lean-treaty-law) (UN-Vertragsreihe): 16 206 Verträge, Verweise
+  zwischen Artikeln mit Lean geprüft, 8 bestätigte Fehler (laut Projekt)
 - [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean) (EU): EU-Recht nach dem Muster dieses Projekts, Zitate
   gegen den amtlichen Text geprüft; deutsches Recht in [lukaskawerau/lean4germanlaw](https://github.com/lukaskawerau/lean4germanlaw)
   und [KarstenKreh/gesetz-lean](https://github.com/KarstenKreh/gesetz-lean); weitere im Verzeichnis
