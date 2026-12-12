@@ -118,7 +118,7 @@ example : unterschriftenNoetig 20 = some (2 * mitgliederzahl 20) ∧ unterschrif
   decide
 
 /-- **Satz (§ 55 Abs 4 Satz 2 bis 4, genau wann ein Wahlvorschlag gilt; für alle Betriebe von 5 bis 100 Arbeitnehmern):** Mit `m` Mitgliedern (`mitgliederzahl`)
-gilt der Wahlvorschlag genau dann, wenn mindestens `m` Unterschriften von anderen wahlberechtigten Arbeitnehmern kommen (Wahlwerber werden nur bis zur Hälfte
+gilt der Wahlvorschlag genau dann, wenn mindestens `m` Unterschriften von anderen Arbeitnehmern kommen (`u` zählt nur Unterschriften wahlberechtigter Arbeitnehmer; die Wahlberechtigung prüft der Satz nicht, das ist Eingabe-Annahme) (Wahlwerber werden nur bis zur Hälfte
 der nötigen `2 m` angerechnet) und alle Unterschriften zusammen mindestens `2 m` ergeben. Die Hälftezahl ist hier immer ganz (`2 m` ist gerade), die
 Abrundung des Gesetzes spielt für Betriebe bis 100 Arbeitnehmer keine Rolle. -/
 theorem wahlvorschlag_iff (a u w : Nat) (h1 : 5 ≤ a) (h2 : a ≤ 100) :
@@ -293,7 +293,8 @@ theorem endetVorzeitig_nein_iff (g : Beendigungsgruende) :
 `nein`. -/
 example :
     endetVorzeitig { keinGrund with ruecktritt := ja, enthoben := offen } = ja ∧
-    endetVorzeitig { keinGrund with enthoben := offen } ≠ ja ∧ endetVorzeitig { keinGrund with enthoben := offen } ≠ nein := by
+    endetVorzeitig { keinGrund with enthoben := offen } ≠ ja ∧ endetVorzeitig { keinGrund with enthoben := offen } ≠ nein ∧
+    endetVorzeitig keinGrund = nein := by
   decide
 
 /-- **Satz (§ 62 Z 2, wann das Indiz `ja` ist, für alle Zahlen):** Das Indiz `funktionsunfaehigkeitsIndiz` ist genau dann `ja`, wenn weniger als die Hälfte der
