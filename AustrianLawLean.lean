@@ -132,6 +132,7 @@ import AustrianLawLean.AngG.Entgeltfortzahlung
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.ArbVG.Betriebsrat
 import AustrianLawLean.ArbVG.Wahlrecht
+import AustrianLawLean.ArbVG.WahlrechtAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
@@ -205,6 +206,7 @@ import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Faelle.Altbauwohnung
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Betriebsrat
+import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.MRG.Abloese
 import AustrianLawLean.MRG.Anwendungsbereich
