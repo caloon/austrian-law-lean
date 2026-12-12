@@ -90,6 +90,8 @@ jobs:
           python3 site/build.py _site --api-docs docbuild/.lake/build/doc --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
             --ausprobieren "$RUNNER_TEMP/ausprobieren"
           du -sh _site
+      - name: Seitengröße prüfen (neue Seiten höchstens 60 KB, große Seiten nur schrumpfend, verify/seitengroesse.json)
+        run: verify/check_seitengroesse.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

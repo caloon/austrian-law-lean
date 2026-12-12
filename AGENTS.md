@@ -199,6 +199,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_ris.py
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
+   verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b); nach einem Abbau: --aktualisieren
    ```
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
@@ -217,9 +218,23 @@ prüfbar und aussagekräftig** ist:
    **3b. Keine großen Seiten (seit 12. 12. 2026, Haralds Vorgabe: „nie so große Seiten, stattdessen auf Unterseiten aufteilen“):** Eine Seite der
    Webseite ist höchstens rund 60 KB HTML groß (etwa 400 Zeilen Markdown ohne erzeugte Tabellen). Wird sie größer, wird sie zu einer Übersicht
    mit Unterseiten (Muster: Seite „Fehler“ mit `site/fehler/*.md`, Prüfungsseiten unter „Ausprobieren“, je Eintrag oder Katalog eine Seite,
-   Übersicht mit Kartenliste). Neue Seiten bleiben von Anfang an darunter. Bestehende größere Seiten (Stand 12. 12. 2026: `grundrechte` 181 KB,
-   `plan` 172 KB, `befunde` 88 KB, `faelle` 66 KB; `karte` mit eingebetteten Daten 1,7 MB) werden schrittweise zerlegt (Issues #917, #918, #919);
-   der Bau soll die Größe prüfen (#918). Beim Zerlegen darf nichts verloren gehen (Zählungen, Querverweise, Inhaltsverzeichnis, Navigation).
+   Übersicht mit Kartenliste). Neue Seiten bleiben von Anfang an darunter. **Das Gate prüft das (Ratchet, seit 12. 12. 2026, #918):**
+   `verify/check_seitengroesse.sh` baut die Webseite (wie `verify/check_links.sh`, mit den Schnappschüssen der Prüfungsseiten) und misst
+   jede erzeugte HTML-Datei (ohne `docs/` und `leanviz/`); es läuft auch in `.github/workflows/docs.yml`. Eine Seite über 60 KB (61 440 Byte)
+   ist ein Fehler (Ausgang 1), es sei denn, sie steht mit ihrer Größe in der Ausnahmeliste `verify/seitengroesse.json`; für diese Seiten gilt:
+   nicht größer als der eingetragene Wert, nur schrumpfen. Die Ausgabe ist eine Liste „Seite | Größe | Grenze“, damit beim Zerlegen
+   der Fortschritt sichtbar wird. Schrumpft eine Seite oder fällt sie unter 60 KB, meldet das Gate einen Hinweis, und
+   `verify/check_seitengroesse.sh --aktualisieren` schreibt die Liste neu (nur Senken, Seiten fallen heraus, nie eine Aufnahme und nie
+   eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Sitzungsprotokoll `plan`:**
+   `plan.html` wächst mit jedem Eintrag in `PLAN.md`; ein harter Ratchet schlüge bei jeder Ergänzung an. Sie steht deshalb unter `"wachsend"`
+   in `verify/seitengroesse.json` mit einer **Obergrenze** (220 KB) und einer Begründung und darf bis dahin wachsen. Das Gate meldet, wenn die
+   Reserve unter 5 % liegt; dann erledigte Arbeitspakete nach `plan-archiv/` auslagern (Abschnitt 2, Quelle B Nr. 3) oder die Seite zerlegen
+   (#919). Die Obergrenze hebt nur ein Mensch oder Agent von Hand an (bewusst, mit neuer Begründung im selben Commit); `--aktualisieren` ändert
+   sie nie. Dieses Feld ist nur für Sitzungsprotokolle gedacht, nicht für Seiten, die Inhalt sammeln (Fälle, Fragen, Befunde: zerlegen). Zerlegt sind bisher
+   `grundrechte` (Übersicht mit einer Unterseite je Katalog, `grundrechte/<id>.html`, #917, erledigt am 12. 12. 2026). Noch in der Liste
+   (Stand 12. 12. 2026): `karte` mit eingebetteten Daten 1,7 MB, `befunde`, `faelle` und viele Seiten unter `fragen/`, `faelle/`,
+   `pruefungen/`, `steuern/` und `inhalt/` (Zerlegung der Seiten „Plan“, „Befunde“ und „Fälle“: #919). Beim Zerlegen darf nichts verloren gehen
+   (Zählungen, Querverweise, Inhaltsverzeichnis, Navigation, jeder Name in Code-Schrift weiter gegen die API aufgelöst).
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
    und muss am Ende der Sitzung `0 offen.` melden.
