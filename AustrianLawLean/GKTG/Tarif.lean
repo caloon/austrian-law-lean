@@ -107,14 +107,14 @@ Gerichtskommissionstarifgesetz richtiggestellt.“ Die Vorlage gibt Z 8 in der h
 * **Ein Cent über 5 090 Euro erhöht die Gebühr um 202,10 Euro** (`sprung_5090`): § 13 Abs 1 Z 8 erhöht die Gebühr auf einen
   Schlag um 93,20 und 36,20 Euro (Gesetzestext; seit 1. 5. 2023 145,50 und 56,60 Euro). Die Materialien nennen die heutige
   Fassung der Z 8 die Berichtigung eines Redaktionsversehens, und schon die Schilling-Fassung war so gebaut (im RIS, Fassung
-  vom 1. 6. 2001: „8. über 70 000 S bis einschließlich 80 000 S um 1 283 S und 498 S mehr“); ein Versehen der Euro-Umstellung
-  ist der Sprung danach nicht. Kein anderer Rahmen des § 13 Abs 1 erhöht um mehr als
+  vom 1. 6. 2001: „8. über 70 000 S bis einschließlich 80 000 S um 1 283 S und 498 S mehr“); der Sprung
+  gehört damit zur berichtigten, geltenden Fassung (das Redaktionsversehen betraf die Kundmachung des 1. Euro-Umstellungsgesetzes). Kein anderer Rahmen des § 13 Abs 1 erhöht um mehr als
   70,50 Euro je Stufe (`groesste_einzelstufe`).
 * **Der land- und forstwirtschaftliche Tarif ist nie teurer** (`landwirtschaft_nie_teurer`), **aber nicht monoton**
-  (`landwirtschaft_nicht_monoton`): Über 1 090 090 Euro zieht § 13 Abs 2 Z 9 einen doppelt so hohen Betrag ab wie Z 8. Ein
+  (`landwirtschaft_nicht_monoton`): Über 1 090 090 Euro zieht § 13 Abs 2 Z 9 im Gesetzestext einen genau doppelt so hohen Betrag ab wie Z 8 (in den Fassungen mit Zuschlag nicht mehr genau das Doppelte). Ein
   Hof im Wert von 1 090 090,01 Euro kostet daher seit 1. 5. 2023 159,20 Euro weniger Gebühr als einer im Wert von
   1 090 090 Euro. Das folgt aus dem Wortlaut; eine Entscheidung dazu ist nicht bekannt (siehe Rechtsprechung).
-* **Die Verordnungen sind richtig gerechnet, aber zweimal gerundet** (`vo2010_nachgerechnet`, `vo2023_nachgerechnet`,
+* **Die Verordnungen sind mit der Zuschlagsformel nachgerechnet, aber zweimal gerundet** (`vo2010_nachgerechnet`, `vo2023_nachgerechnet`,
   `zweimal_gerundet`): Jeder der 34 Beträge der Verordnung 2010 ist der Gesetzesbetrag plus 20 vH, auf 10 Cent aufgerundet;
   jeder der Verordnung 2023 der Betrag von 2010 plus 30 vH, aufgerundet (§ 23 Satz 2). Weil die Verordnung 2023 ausdrücklich
   auf die gerundeten Beträge von 2010 aufschlägt, liegen 18 der 34 Beträge um 10 Cent über dem Gesetzesbetrag mal 1,56,

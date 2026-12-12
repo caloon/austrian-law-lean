@@ -30,7 +30,8 @@ open GKTG.Tarif GKTG.Amtshandlungen in
     wird vom Vermögen „ohne Abzug von Schulden“ ausgegangen; die Gebühr nach § 13 Abs 1 beträgt 1 394,30 Euro, als gäbe es
     keine Schulden. Ist das Vermögen schwer belastet und wäre die Gebühr für einen Zahlungspflichtigen eine besondere Härte,
     kann das Gericht sie nach § 6 für ihn bis auf die Hälfte herabsetzen (bei mir als einzigem Erben bis auf 697,20 Euro, die
-    aufgerundete Hälfte); ob das zutrifft, sind Wertungen. -/
+    aufgerundete Hälfte, *wenn* beide Wertungen, schwere Belastung und besondere Härte, zu bejahen sind); ob das zutrifft, sind
+    Wertungen. -/
 theorem frage_ueberschuldet :
     gebuehr13 .vo2023 (bemessungsgrundlage ⟨2000000, [], 5000000⟩) = 139430 ∧
     ermaessigung6 139430 .ja .ja = .spielraum ⟨69720, 139430⟩ := by decide
@@ -64,7 +65,7 @@ theorem frage_kleine_verlassenschaft :
 
 open GKTG.Tarif in
 /-- **Frage:** Kann die tarifmäßige Gebühr für das ganze Verlassenschaftsverfahren nach § 13 Abs 1 GKTG (Beträge seit
-    1. 5. 2023) je über 30 300 Euro steigen, wie groß das Vermögen auch ist? **Antwort:** Nein, höchstens 30 275,20 Euro,
+    1. 5. 2023) je über 30 275,20 Euro steigen, wie groß das Vermögen auch ist? **Antwort:** Nein, höchstens 30 275,20 Euro,
     erreicht schon über 3 627 590 Euro (die Höchstgrenze der Bemessungsgrundlage liegt bei 3 633 640 Euro). Das gilt für den
     Tarif: Bei einer ungewöhnlich aufwendigen Amtshandlung kann das Gericht die Gebühr auf Antrag des Notars nach § 5 Abs 1
     bis zum Doppelten erhöhen, und zu ungewöhnlichen Zeiten kommen Zuschläge nach § 5 Abs 2 und § 21 dazu. -/

@@ -123,12 +123,16 @@ Zitate:
 * **Schulden senken die Gebühr nicht** (`schulden_mindern_nicht`, `ueberschuldet_beispiel`): Bemessen wird das Vermögen ohne
   Abzug von Schulden (§ 3 Abs 1 Satz 2). Eine Verlassenschaft mit 20 000 Euro Aktiven und 50 000 Euro Schulden kostet so viel
   wie eine schuldenfreie mit 20 000 Euro (seit 2023: 1 394,30 Euro nach § 13 Abs 1). Nur für Unternehmen werden die zugehörigen
-  Schulden abgezogen, aber nie unter ein Viertel des Werts (`unternehmen_viertel`). Entlastung bringt nur § 6 (besondere
-  Härte, höchstens auf die Hälfte; Wertung, im Modell offen).
+  Schulden abgezogen, aber nie unter ein Viertel des Werts, bis auf höchstens einen Cent wegen der Abrundung
+  (`unternehmen_viertel`, **Lesart** der Rundung). Außer diesem Unternehmensabzug bringt nur § 6
+  Entlastung (besondere Härte, höchstens auf die Hälfte; Wertung, im Modell offen). Dass Schulden nicht mindern, ist der Wortlaut
+  von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
   Jeder dieser Hundertsätze bleibt trotz der Aufrundung auf 10 Cent (§ 11) höchstens bei der Gebühr nach § 13, weil diese
   selbst ein Vielfaches von 10 Cent ist (`gebuehr13_zehn_cent`, `gebuehr13Lw_zehn_cent`). Mehrere Akte der §§ 14 bis 17
-  zusammen begrenzt § 19 (`gesamt_hoechstens_13`, `paragraph19_beispiel`).
+  zusammen begrenzt § 19 (`gesamt_hoechstens_13`, `paragraph19_beispiel`); das Modell bildet die Regel ab (der Satz folgt aus dem
+  Minimum in der Definition), und die Beschränkung auf die §§ 14 bis 17 ist eine **Lesart** (§ 19 Satz 1 sagt „gemäß § 13
+  Abs. 1“).
 * **Ein Gläubiger oder mehrere:** Die Überlassung an Zahlungs statt an mehrere Gläubiger ist Teil der Tätigkeit nach § 13
   Abs 1 (volle Gebühr), an nur einen Gläubiger kostet sie 30 vH (§ 18; `ein_glaeubiger_beispiel`).
 * **Nachtragsabhandlung: Gesetz und Differenzmethode gehen in beide Richtungen auseinander**
@@ -300,7 +304,9 @@ theorem ersatz_beispiel :
 
 /-! ## § 5 und § 6: Erhöhung und Ermäßigung -/
 
-/-- Ein Spielraum für die Festsetzung durch das Gericht (Cent, beide Grenzen einschließlich). -/
+/-- Ein Spielraum für die Festsetzung durch das Gericht (Cent, beide Grenzen einschließlich). Wo der Wortlaut „höher als“ oder
+    „niedriger als“ den Tarif ausschließt (§ 5 Abs 1, § 6 Abs 1), nennt der Spielraum den Tarif trotzdem als Randpunkt: Das ist
+    eine Vereinfachung des Modells (**Lesart**), an dieser einen Grenze um höchstens einen Cent weiter als das Gesetz. -/
 structure Spielraum where
   /-- Untergrenze. -/
   von : Nat
@@ -318,7 +324,8 @@ inductive Festsetzung where
 
 /-- § 5 Abs 1 GKTG: Ist die Amtshandlung von ungewöhnlichem Umfang usw. (Wertung *aussergewoehnlich*, und ein Antrag des
     Notars liegt vor), ist die Gebühr „in einem höheren als dem tarifmäßigen Ausmaß, jedoch nicht mehr als mit dem Doppelten“
-    festzusetzen. Der Spielraum nennt den Tarif als Untergrenze nur als Grenze; die Wahl im Spielraum trifft das Gericht.
+    festzusetzen. Der Wortlaut „höheren als dem tarifmäßigen“ schließt den Tarif selbst aus; der Spielraum nennt ihn als Randpunkt
+    (einschließlich, **Lesart**, siehe `Spielraum`); die Wahl im Spielraum trifft das Gericht.
     Sonst gilt der Tarif. -/
 def erhoehung5 (tarif : Nat) (antrag : Bool) (aussergewoehnlich : Wertung) : Festsetzung :=
   if !antrag then .spielraum ⟨tarif, tarif⟩
@@ -387,7 +394,8 @@ def erhoehungUmHaelfte (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : 
 def umHaelfteErhoeht (tarif : Nat) : Nat := vH 150 tarif
 
 /-- § 5 Abs 1 beidseitig: ohne Antrag der Tarif, mit Antrag und außergewöhnlicher Amtshandlung bis zum Doppelten, bei offener
-    Wertung offen. § 6: bis auf die Hälfte; die Hälfte von 17,10 Euro sind 8,55 Euro, aufgerundet 8,60 Euro. -/
+    Wertung offen. § 6: bis auf die Hälfte; die Hälfte von 17,10 Euro sind 8,55 Euro, aufgerundet 8,60 Euro. Die Randpunkte sind einschließlich (Lesart, siehe
+    `Spielraum`). -/
 theorem erhoehung_ermaessigung_beispiele :
     erhoehung5 58550 false .ja = .spielraum ⟨58550, 58550⟩ ∧ erhoehung5 58550 true .ja = .spielraum ⟨58550, 117100⟩ ∧
     erhoehung5 58550 true .nein = .spielraum ⟨58550, 58550⟩ ∧ erhoehung5 58550 true .offen = .offen ∧
@@ -543,7 +551,8 @@ theorem teilakt_nie_teurer_als_verfahren (st : Stand) (hof : Bool) (b : Nat) (a 
 
 /-- § 19 GKTG: Mehrere Amtshandlungen der §§ 14 bis 17 eines Notars im Zuge des Verfahrens nach § 13 Abs 1 kosten zusammen
     höchstens die Gebühr nach § 13 (vorbehaltlich § 5, nicht modelliert). Für Akte außerhalb der §§ 14 bis 17 (§§ 18, 22)
-    gilt § 19 nicht: `none`. -/
+    gilt § 19 nach der **Lesart** des Modells nicht (§ 19 Satz 1 nennt „Amtshandlungen gemäß § 13 Abs. 1“, die Einschränkung auf
+    die §§ 14 bis 17 steht nicht im Wortlaut); `none` heißt hier „das Modell sagt es nicht“. -/
 def gesamt (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt) : Option Nat :=
   if akte.all nach14bis17 then some (min ((akte.map (einzelgebuehr st hof b)).sum) (tarif13 st hof b)) else none
 
@@ -558,8 +567,8 @@ theorem gesamt_hoechstens_13 (st : Stand) (hof : Bool) (b g : Nat) (akte : List 
 
 /-- **§ 19 an einem Beispiel (2023, 250 000 Euro, kein Hof):** Todesfallaufnahme 975,10, Inventar 1 589,70,
     Erbantrittserklärung und Vermögenserklärung je 1 192,30 Euro wären zusammen 4 949,40 Euro; § 19 begrenzt auf
-    3 974,20 Euro. Todesfallaufnahme und Inventar allein bleiben darunter (2 564,80 Euro). Mit einem Akt des § 18 ist § 19
-    nicht anwendbar. -/
+    3 974,20 Euro. Todesfallaufnahme und Inventar allein bleiben darunter (2 564,80 Euro). Mit einem Akt des § 18 sagt das
+    Modell nichts (`none`, Lesart zu § 19). -/
 theorem paragraph19_beispiel :
     gebuehr13 .vo2023 25000000 = 397420 ∧
     ([Einzelakt.todesfallaufnahme, .inventar, .sonstige, .sonstige].map (einzelgebuehr .vo2023 false 25000000)).sum = 494940 ∧
@@ -571,14 +580,15 @@ theorem paragraph19_beispiel :
     Todesfallaufnahme „im Regelfall“ gekürzt (Lesart: die tarifmäßige nach § 14, ohne Erhöhung nach § 5). -/
 def gekuerzt14Abs3 (st : Stand) (hof : Bool) (b : Nat) : Nat := tarif13 st hof b - tarif14 st hof b
 
-/-- § 21 GKTG: Zuschlag für eine Amtshandlung der §§ 14 bis 17 zu einer Zeit nach § 5 Abs 2 im Zug des Verfahrens: die Hälfte
+/-- § 21 GKTG: Zuschlag für eine Amtshandlung der §§ 14 bis 17 zu einer Zeit nach § 5 Abs 2 im Zug des Verfahrens (der Betrag,
+    *wenn* der Zuschlag greift; die Zeit prüft `erhoehungUmHaelfte`, sie ist nicht Eingabe dieser Funktion): die Hälfte
     der Gebühr, als wäre sie allein vorgenommen worden (auf 10 Cent aufgerundet, § 11). Für die Akte der §§ 18 und 22 gilt
     § 21 nicht: `none`. Ob die Zeit und die Voraussetzungen des § 5 Abs 2 vorliegen, sagt `erhoehungUmHaelfte`. -/
 def zuschlag21 (st : Stand) (hof : Bool) (b : Nat) (a : Einzelakt) : Option Nat :=
   if nach14bis17 a then some (vH 50 (einzelgebuehr st hof b a)) else none
 
 /-- § 14 Abs 3 und § 21 an einem Beispiel (2023, 250 000 Euro, kein Hof): Gekürzt um die Todesfallaufnahme bleiben
-    2 999,10 Euro; eine Todesfallaufnahme am Samstag im Zug des Verfahrens bringt 487,60 Euro zur Gebühr nach § 13 dazu (die
+    2 999,10 Euro; greift § 21 (etwa Todesfallaufnahme am Samstag auf Verlangen, `erhoehungUmHaelfte`), kommen 487,60 Euro zur Gebühr nach § 13 dazu (die
     Hälfte von 975,10 Euro, aufgerundet). Für die Vorbereitung eines Beschlusses nach § 153 AußStrG (§ 18) gibt § 21 nichts. -/
 theorem kuerzung_zuschlag_beispiel :
     gekuerzt14Abs3 .vo2023 false 25000000 = 299910 ∧ zuschlag21 .vo2023 false 25000000 .todesfallaufnahme = some 48760 ∧
