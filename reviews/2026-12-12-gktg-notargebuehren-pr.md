@@ -167,3 +167,17 @@ Weitere Funde der Klasse 3: keine weiteren.
   4 694,40 und 5 363,30; 1 733,70; 418,30; 731,40; 1 525,80; 2 999,10; 487,60; 3 974,20; 2 564,80; 4 949,40) stimmen mit den Lean-Sätzen.
 * **Kernlogik-Gate:** Keine `Bool := true/false` oder `Wertung := .ja/.nein` in Strukturen dieser Dateien; `hof`, `antrag` und die Zeit
   sind Tatsachen-Parameter ohne Default.
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| 1.1 Viertel abgerundet | `unternehmenswert` rundet das Viertel auf (`(wert + 3) / 4`); `unternehmen_viertel` sagt jetzt `w ≤ 4 * unternehmenswert w s`; Beispiel 280,01 Euro Wert, 280 Euro Schulden ergibt 70,01 Euro (`unternehmen_grenze`); Befund und Docstring angepasst. |
+| 2.1 Fall rechnet offene Wertung als „kein Zuschlag“ | `rechnung` bekommt die Wertung „gerechtfertigt“ als Eingabe und gibt `Option Nat` aus (`none` bei offener Erhöhung); Sätze für Samstag ohne Verlangen mit `.ja`, `.nein`, `.offen`; Fallprosa angepasst. |
+| 2.2 Befund zu Schulden | Startseite und Kopf nennen den Unternehmensabzug (höchstens bis auf ein Viertel). |
+| 3.1 § 21 neben § 19 | Im Fall als Lesart gekennzeichnet. |
+| 3.2 OGH unter Miterben | Fall und Kopf: entschieden für den Rückgriff gegen einen Vermächtnisnehmer, Miterben sind Lesart. |
+| 3.3 Pflichtteilsberechtigte ohne Erbenstellung | Im Docstring von `Rolle.sonstige` als Abweichung vom zitierten Text benannt (offen gelassen, Lesart). |
+| 3.4 § 153 ohne Eintragungsvorbehalt | Befund nennt die Bedingung und die offene Klammerung. |
+| 4.1, 4.4, 4.5, 4.7 | Doppeltes Wort entfernt; Schlüsselsatz in `site/module.md` ersetzt; „seit der Novelle BGBl I Nr. 111/2007“ statt „seit 2008“; Befund der Startseite angeglichen. |
+| 4.2, 4.3, 4.6, 4.8 | Nicht geändert: Docstring von `sockel_mono` bleibt, `aufZehnCent` bleibt als Hilfsfunktion, Abrundung des Ersatzes ist als Lesart gekennzeichnet, die Z 8/Z 9-Verdopplung wird dem Maintainer als offene Frage genannt (kein Fehler des Textes belegt). |
