@@ -89,8 +89,9 @@ Jeder Fund wurde gegen Code und RIS-Text nachgeprüft.
 * **2.2 (TabMG, Mindestspanne „schützt nur, wo sie bindet“):** zutreffend als Zuschreibung. Die Prosa nennt jetzt
   `spanne_mindestens_abs7` (Untergrenze) und `steuererhoehung_senkt_spanne` (im Beispiel bindet sie nicht) statt allein
   `mindestspanne_monoton`.
-* **2.3 (`steuer_uebersteigt_preis`):** betrifft Satz und Befund, die schon vor diesem Beitrag im Modul standen; nicht Gegenstand
-  dieses Beitrags, unverändert.
+* **2.3 (`steuer_uebersteigt_preis`):** zutreffend (Satz und Befund standen schon vor diesem Beitrag im Modul). Neu
+  `steuer_uebersteigt_preis_bis`: bei der Mindeststeuer von 1 818 214 `u` je Stück ist der Nettopreis für jeden Preis bis 0,2181 Euro
+  negativ und ab 0,2182 Euro positiv; der Befund nennt den Satz.
 * **3.1, 3.2:** Prosa vor diesem Beitrag (Teilversicherung nach § 8 Abs 1 Z 3 lit a steht im Kopf; das VwGH-Zitat und
   `selbstaendigJahr` rechnen ganze Versicherungsmonate). Unverändert.
 * **3.3 (§ 54 ASVG):** im RIS nachgelesen (`NOR40174282`) und unter „Nicht modelliert“ wörtlich zitiert („in der Kranken-, Unfall- und

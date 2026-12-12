@@ -45,7 +45,7 @@ VfGH am 30. September 2002 (G 71/01 ua) behandelt; das Modell nimmt die geltende
   mit 95 % der Spanne beim Durchschnittspreis.
 * **Bei sehr niedrigem Preis ist der Nettopreis negativ (`netto_negativ_bei_billigpreis`):** Liegt der Kleinverkaufspreis bei höchstens
   0,2181 Euro je Stück (4,36 Euro je 20er-Packung), übersteigen Mindest-Tabaksteuer (181,8214 Euro je 1 000 Stück) und Umsatzsteuer den Preis
-  (`steuer_uebersteigt_preis`); die Spanne ist dann der Mindestbetrag. Ob der Gesetzgeber solche Preise mit Spanne bedacht hat, sagt § 38 nicht.
+  (`steuer_uebersteigt_preis`, für jeden solchen Preis `steuer_uebersteigt_preis_bis`); die Spanne ist dann der Mindestbetrag. Ob der Gesetzgeber solche Preise mit Spanne bedacht hat, sagt § 38 nicht.
 * **Die Mindestspanne steigt am 1. Februar 2027 und 2028 (`mindestspanne_steigt`):** von 0,0369 über 0,0382 auf 0,0395 Euro je Stück
   (Fachgeschäft), von 0,020 über 0,0207 auf 0,0214 Euro (Verkaufsstelle).
 
@@ -156,6 +156,13 @@ theorem mindestspanne_steigt :
 theorem steuer_uebersteigt_preis :
     nettopreisSechstel 2181000 1818214 < 0 ∧ 0 < nettopreisSechstel 2182000 1818214 := by
   decide
+
+/-- Allgemeine Fassung von `steuer_uebersteigt_preis`: Bei der Mindeststeuer von 1 818 214 `u` je Stück ist der Nettopreis für jeden
+    Kleinverkaufspreis bis 0,2181 Euro je Stück (2 181 000 `u`) negativ und für jeden ab 0,2182 Euro positiv. -/
+theorem steuer_uebersteigt_preis_bis (kvpU : Nat) :
+    (kvpU ≤ 2181000 → nettopreisSechstel kvpU 1818214 < 0) ∧ (2182000 ≤ kvpU → 0 < nettopreisSechstel kvpU 1818214) := by
+  unfold nettopreisSechstel
+  omega
 
 /-- Bei Billigpreisen zahlt der Händler keine negative Spanne: die Handelsspanne ist dann der Mindestbetrag (0,0369 Euro). -/
 theorem netto_negativ_bei_billigpreis :
