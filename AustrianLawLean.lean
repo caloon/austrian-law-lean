@@ -1278,6 +1278,7 @@ import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.GOGNR.Anfragen
 import AustrianLawLean.GOGNR.Beschluesse
 import AustrianLawLean.GOGNR.Fristen
+import AustrianLawLean.GOGNR.FristenAllaussagen
 import AustrianLawLean.GOGNR.Gesetzgebungsverfahren
 import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Ordnungsruf
