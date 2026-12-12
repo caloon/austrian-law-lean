@@ -283,8 +283,10 @@ def Strafverfahren.schliesstAus (v : Strafverfahren) : Bool :=
 /-- § 2 Z 3 mit § 6 TilgG: Ausgeschlossen sind Personen, „die gerichtliche Verurteilungen aufweisen, die nicht der
     beschränkten Auskunft aus dem Strafregister unterliegen“. Im Modell: Im Monat `jetzt` gibt es eine noch nicht getilgte Verurteilung, über die die Auskunft nach
     § 6 TilgG (samt Abs 6 bei mehreren Verurteilungen) nicht beschränkt ist. Rechnet mit dem Modell `TilgG.Auskunft`. Eine
-    lebenslange Freiheitsstrafe wird nie getilgt (§ 5 Abs 1 TilgG) und fällt unter keinen Fall der beschränkten Auskunft; weil
-    `TilgG.Auskunft.beschraenktBei` sie nicht eigens abfängt, schließt sie hier ausdrücklich aus. -/
+    lebenslange Freiheitsstrafe wird nie getilgt (§ 5 Abs 1 TilgG) und fällt unter keinen Fall der beschränkten Auskunft
+    (`TilgG.Auskunft.lebenslang_nie_beschraenkt`, ohne Unterbringung); die ausdrückliche Prüfung hier ist seit der Berichtigung von
+    `TilgG.Auskunft.abs2` (12. 12. 2026) überflüssig (außer bei der Verbindung mit einer Unterbringung nach § 21 Abs 1 StGB, die es
+    dort nicht gibt), schadet aber nicht und hält den Satz `lebenslang_schliesst_aus` unabhängig davon. -/
 def verurteilungSchliesstAus (jetzt : Nat) (vs : List TilgG.Tilgungsfrist.Verurteilung) : Bool :=
   (TilgG.Auskunft.imRegister jetzt vs).any
     (fun v => v.lebenslang || !TilgG.Auskunft.beschraenktImRegister jetzt vs v)
@@ -757,12 +759,13 @@ theorem bewerte_monoton_exakt (mangel : Bool) :
 /-- **Satz:** Eine einzige Verurteilung zu höchstens drei Monaten (90 Tagen) Freiheits- und Ersatzfreiheitsstrafe schließt ab
     ihrer Rechtskraft nie nach § 2 Z 3 aus: Die Auskunft über sie ist nach § 6 Abs 2 Z 1 TilgG sofort beschränkt. Eine
     lebenslange Freiheitsstrafe ist keine solche Verurteilung (`TilgG.Tilgungsfrist.Verurteilung` führt sie als eigenes Feld,
-    `freiheitTage` ist dann 0); die Annahme `v.lebenslang = false` schließt sie aus, `lebenslang_schliesst_aus` zeigt die
+    `freiheitTage` ist dann 0); die Annahme `v.lebenslang = false` schließt sie aus (sie wird gebraucht, seit
+    `TilgG.Auskunft.abs2` die lebenslange Strafe nicht mehr als „höchstens 90 Tage“ rechnet), `lebenslang_schliesst_aus` zeigt die
     Gegenseite. -/
 theorem kurze_strafe_schliesst_nicht_aus (v : TilgG.Tilgungsfrist.Verurteilung) (jetzt : Nat)
     (h : TilgG.Tilgungsfrist.freiheitUndErsatz v ≤ 90) (hl : v.lebenslang = false) (hj : v.rechtskraft ≤ jetzt) :
     verurteilungSchliesstAus jetzt [v] = false := by
-  have hb := TilgG.Auskunft.kleine_strafe_sofort_beschraenkt v jetzt h hj
+  have hb := TilgG.Auskunft.kleine_strafe_sofort_beschraenkt v jetzt h hl hj
   have hr : TilgG.Auskunft.beschraenktImRegister jetzt [v] v = true := by
     have hlen : ((TilgG.Auskunft.imRegister jetzt [v]).filter (fun w => !w.unterbringung)).length ≤ 1 :=
       Nat.le_trans (List.length_filter_le _ _) (Nat.le_trans (List.length_filter_le _ _) (by simp))

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.MeldeG.Meldepflicht
 
 /-!
@@ -244,6 +245,11 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
   Antragstellung fest, gebührt nichts (Anwendung von 10 ObS 118/25p und 10 ObS 44/26g). Die Zahl der anteiligen
   Tage ist immer kleiner als die gewählte Dauer, für jeden Fall; ein voller Anspruch umfasst immer genau die gewählte
   Dauer, etwa wenn an allen 31 Tagen alle Voraussetzungen erfüllt sind (`beispiel_voll`).
+* **Offene Tage schlagen einen feststehenden Ausfall nicht** (`pruefen_nein_schlaegt_offen`,
+  `pruefen_offene_tage_beispiele`): Steht an einem Tag fest, dass kein Haushalt besteht, an einem anderen, dass einer besteht,
+  und ist das Fehlen nicht ungeplant, gebührt nichts, auch wenn an anderen Tagen die Wertung (etwa die Indikation eines
+  Krankenhausaufenthalts) offen ist; bis 12. 12. 2026 lieferte `pruefen` dann `offen` (Issue 824, `CORRECTIONS.md`). Fehlt der sichere Tag
+  mit oder ohne Haushalt, entscheidet der offene Tag zwischen verschiedenen Ausgängen, und das Ergebnis bleibt offen.
 * **„durchschnittlich zwei Stunden täglich“ heißt im Schnitt** (`durchschnitt_gleicht_aus`): Ein Besuch von
   einer Stunde an einem Tag und drei Stunden am nächsten reicht nach Abs 3a, obwohl der erste Tag allein die zwei
   Stunden nicht erreicht. Dass der Schnitt über den ganzen Aufenthalt gebildet wird, ist eine **Lesart** (das
@@ -287,14 +293,19 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 * `Fall.ungeplant` ist eine einzige Wertung für alle Tage ohne Haushalt; fehlen einige Tage geplant und andere
   ungeplant (etwa ein vorhersehbarer Krankenhausaufenthalt, der sich um einen Tag verlängert, wie in
   10 ObS 60/25h), kann das Modell das nicht ausdrücken.
-* **Der Offen-Ausgang von `pruefen` ist nicht exakt, und `Ergebnis` hat keine Schnittstelle** (Befund der
-  Prüfung des PR, Issue-Kandidat): `hindernis` wertet die offenen Wertungen (`mittelpunkt`, `Vorbeschaeftigung.erfuellt`,
-  `Familienzeit.pruefen`) aus, bevor `pruefen` die Tage mit Haushalt zählt. Steht an allen Tagen fest, dass kein Haushalt
-  besteht (`Tageslage.keinHaushalt`), und ist zugleich `mittelpunkt` offen, liefert `pruefen` `offen`, obwohl bei jeder
-  Entscheidung der Wertung kein Anspruch besteht (`keinTagMitHaushalt` oder `keinMittelpunkt`); ebenso bei
-  `AlvLeistung.andere` und bei einer offenen Familienzeit. Dasselbe gilt für einen festen Tag ohne Haushalt, `ungeplant`
-  gleich `nein` und einen weiteren Tag mit offener Wertung (jede Entscheidung gibt `keinAnspruch`). `Ergebnis` hat keine
-  Instanz `Verfeinerbar` und keinen Satz `Monoton` aus `Grundlagen.WertungSchnittstelle` (AGENTS.md 3.2).
+* **Der Offen-Ausgang von `pruefen` ist noch nicht für alle Wertungen als monoton und exakt bewiesen** (Issue 825):
+  `Ergebnis` hat die Instanz `Verfeinerbar` (`ergebnis_maximal`) und `pruefen` ist in der Wertung `ungeplant` monoton
+  (`pruefen_ungeplant_verfeinert`); der Satz `Monoton pruefen` über alle Wertungen des `Fall` gilt **nicht**:
+  In `mittelpunkt` und in der offenen Leistung `Vorbeschaeftigung.alv = andere` ist `pruefen` nicht monoton, weil `hindernis` bei
+  einer offenen Wertung nicht anhält und der Grund eines späteren Hindernisses dann vom früheren abweicht (`pruefen_nicht_monoton`).
+  `Exakt` fehlt ebenfalls. **Wo der Grund schwankt, bleibt `pruefen` offen** (`pruefen_grund_schwankt`): Ist `mittelpunkt` offen und fehlt an allen Tagen der Haushalt,
+  ergibt `nein` den Grund `keinMittelpunkt`, `ja` den Grund `keinTagMitHaushalt`; in beiden Entscheidungen besteht kein Anspruch,
+  aber der Ergebnistyp trägt den Grund. Ebenso bei `AlvLeistung.andere` und bei einer offenen Familienzeit. Eine Sicht ohne den
+  Grund (`…W`, Issue 824) ist nicht gebaut. Die Tage vor die offenen Hindernisse zu ziehen, löst das nicht: Bei offenem `mittelpunkt`
+  und fehlendem Haushalt an allen Tagen käme `keinTagMitHaushalt`, nach der Entscheidung mit `nein` aber `keinMittelpunkt` (die
+  Monotonie in `mittelpunkt` ist allerdings schon im jetzigen `pruefen` verletzt, `pruefen_nicht_monoton`); eine feste Rangfolge der
+  Gründe mit den Tagen zuerst bricht sie zusätzlich in `ungeplant` und in den Tagen und ändert entschiedene Ergebnisse (Nachrechnung
+  im Review zu Paket E1). Der saubere Weg ist die Sicht `…W` ohne den Grund.
 * Die Tatbestände „Mittelpunkt der Lebensinteressen“ (Z 2) und „rechtmäßiger Aufenthalt“ (Z 6) im Einzelnen; Z 2
   ist eine Wertung (`Wertung`), Z 6 eine festgestellte Tatsache; § 2 Abs 1 letzter Satz (Verweis auf § 2 Abs 1
   letzter Absatz KBGG).
@@ -772,7 +783,11 @@ def hindernis (f : Fall) : Option Hindernis :=
     (`hindernis`) müssen ganz erfüllt sein; der Haushalt (Z 4) wird je Tag geprüft. An allen Tagen erfüllt:
     Anspruch; an einem Teil: anteilig, wenn ein nachträgliches, ungeplantes Ereignis die Tage gekostet hat
     (RS0133955 mit Beisatz T3), kein Anspruch, wenn nicht, `anteiligOderKeiner`, wenn die Wertung offen ist
-    (`## Spannungen`). -/
+    (`## Spannungen`). Ist der Haushalt an einem Tag offen (`tageMitHaushalt` ist `none`), bleibt das Ergebnis offen,
+    **außer** es steht schon fest, dass jede Entscheidung der offenen Tage denselben Ausgang gibt: Fehlt an einem Tag
+    der Haushalt sicher, besteht er an einem anderen sicher, und ist das Fehlen nicht ungeplant (`ungeplant` ist `nein`), gebührt
+    in jeder Entscheidung nichts (`haushaltGeplantLueckenhaft`; feststehend schlägt offen,
+    `pruefen_nein_schlaegt_offen`). -/
 def pruefen (f : Fall) : Ergebnis :=
   match hindernis f with
   | some .nichtModelliert => .nichtModelliert
@@ -780,7 +795,10 @@ def pruefen (f : Fall) : Ergebnis :=
   | some .offen => .offen
   | none =>
     match tageMitHaushalt f.tage with
-    | none => .offen
+    | none =>
+      if f.ungeplant == .nein && f.tage.any (·.haushalt == .ja) && f.tage.any (·.haushalt == .nein) then
+        .keinAnspruch .haushaltGeplantLueckenhaft
+      else .offen
     | some 0 => .keinAnspruch .keinTagMitHaushalt
     | some (n + 1) =>
       if n + 1 = f.dauer then .anspruch (n + 1)
@@ -799,6 +817,37 @@ theorem tageMitHaushalt_le (ts : List Tageslage) (n : Nat) (h : tageMitHaushalt 
     cases ht : t.haushalt <;> cases hr : tageMitHaushalt ts <;> simp [ht, hr] at h
     · have := ih _ hr; simp; omega
     · have := ih _ hr; simp; omega
+
+/-- Hilfssatz: Steht an einem Tag der Haushalt sicher fest (`ja`) und sind alle Tage entschieden, ist die Zahl der Tage mit
+    Haushalt mindestens eins. -/
+theorem tageMitHaushalt_pos (ts : List Tageslage) (k : Nat) (h : tageMitHaushalt ts = some k)
+    (hj : ∃ t ∈ ts, t.haushalt = .ja) : 0 < k := by
+  induction ts generalizing k with
+  | nil => obtain ⟨t, ht, _⟩ := hj; simp at ht
+  | cons t ts ih =>
+    simp only [tageMitHaushalt] at h
+    cases ht : t.haushalt <;> cases hr : tageMitHaushalt ts <;> simp [ht, hr] at h
+    · omega
+    · obtain ⟨u, hu, hu'⟩ := hj
+      rcases List.mem_cons.mp hu with rfl | hu
+      · simp [ht] at hu'
+      · have := ih _ hr ⟨u, hu, hu'⟩; omega
+
+/-- Hilfssatz: Steht an einem Tag fest, dass kein Haushalt besteht (`nein`), und sind alle Tage entschieden, sind es weniger
+    Tage mit Haushalt als Tage der Liste. -/
+theorem tageMitHaushalt_lt (ts : List Tageslage) (k : Nat) (h : tageMitHaushalt ts = some k)
+    (hn : ∃ t ∈ ts, t.haushalt = .nein) : k < ts.length := by
+  induction ts generalizing k with
+  | nil => obtain ⟨t, ht, _⟩ := hn; simp at ht
+  | cons t ts ih =>
+    simp only [tageMitHaushalt] at h
+    cases ht : t.haushalt <;> cases hr : tageMitHaushalt ts <;> simp [ht, hr] at h
+    · obtain ⟨u, hu, hu'⟩ := hn
+      rcases List.mem_cons.mp hu with rfl | hu
+      · simp [ht] at hu'
+      · have := ih _ hr ⟨u, hu, hu'⟩; simp; omega
+    · have := tageMitHaushalt_le _ _ hr
+      simp; omega
 
 /-- Ohne Hindernis passt die Tagesliste zur Dauer. -/
 theorem hindernis_none_laenge (f : Fall) (h : hindernis f = none) : f.tage.length = f.dauer := by
@@ -819,7 +868,7 @@ theorem anteilig_hoechstens_dauer (f : Fall) (n : Nat) :
   | none =>
     have hl := hindernis_none_laenge f hh
     cases ht : tageMitHaushalt f.tage with
-    | none => simp
+    | none => simp; split <;> simp
     | some k =>
       have := tageMitHaushalt_le _ _ ht
       cases k with
@@ -905,7 +954,7 @@ theorem anteilig_nur_bei_ungeplantem_ereignis (f : Fall) (n : Nat) :
   | some x => cases x <;> simp
   | none =>
     cases tageMitHaushalt f.tage with
-    | none => simp
+    | none => simp; split <;> simp
     | some k =>
       cases k with
       | zero => simp
@@ -913,6 +962,185 @@ theorem anteilig_nur_bei_ungeplantem_ereignis (f : Fall) (n : Nat) :
         by_cases he : k + 1 = f.dauer
         · simp [he]
         · cases f.ungeplant <;> simp [he]
+
+/-- **Satz (feststehend schlägt offen, Haushalt):** Sind alle festen Voraussetzungen und die Wertungen von
+    Mittelpunkt, Vorbeschäftigung und Familienzeit entschieden (`hindernis f = none`), steht an einem Tag fest, dass kein
+    Haushalt besteht, an einem anderen, dass einer besteht, und ist das Fehlen nicht ungeplant (`ungeplant` ist `nein`),
+    gebührt nichts, gleich wie die übrigen Tage ausgehen, auch wenn an manchen die Wertung der Krankenhausaufenthalte
+    offen ist: Bei jeder Entscheidung der offenen Tage fehlt der Haushalt an mindestens einem Tag und besteht an mindestens
+    einem, also ist der Bezug lückenhaft (`haushaltGeplantLueckenhaft`). -/
+theorem pruefen_nein_schlaegt_offen (f : Fall) (h : hindernis f = none)
+    (hj : ∃ t ∈ f.tage, t.haushalt = .ja) (hn : ∃ t ∈ f.tage, t.haushalt = .nein)
+    (hu : f.ungeplant = .nein) : pruefen f = .keinAnspruch .haushaltGeplantLueckenhaft := by
+  have hl := hindernis_none_laenge f h
+  unfold pruefen
+  rw [h]
+  cases ht : tageMitHaushalt f.tage with
+  | none =>
+    obtain ⟨t, ht1, ht2⟩ := hj
+    obtain ⟨u, hu1, hu2⟩ := hn
+    have e1 : f.tage.any (·.haushalt == .ja) = true :=
+      List.any_eq_true.mpr ⟨t, ht1, by simp [ht2]⟩
+    have e2 : f.tage.any (·.haushalt == .nein) = true :=
+      List.any_eq_true.mpr ⟨u, hu1, by simp [hu2]⟩
+    simp [hu, e1, e2]
+  | some k =>
+    have h1 := tageMitHaushalt_pos _ _ ht hj
+    have h2 := tageMitHaushalt_lt _ _ ht hn
+    cases k with
+    | zero => omega
+    | succ k =>
+      have : ¬ (k + 1 = f.dauer) := by omega
+      simp [this, hu]
+
+/-- Beispiele zu `pruefen_nein_schlaegt_offen` (jede Fallunterscheidung von `pruefen` bei offenem Tag): `o` ist ein Tag mit offener
+    Krankenhauswertung. Ein Tag ohne Haushalt, ein Tag mit Haushalt, ein offener Tag: Ist `ungeplant` `nein`, gebührt nichts
+    (`haushaltGeplantLueckenhaft`), und das ist auch das Ergebnis, wenn man den offenen Tag mit `ja` oder mit `nein` entscheidet. Ist
+    `ungeplant` `offen` oder `ja`, bleibt das Ergebnis offen: Je nach Entscheidung des offenen Tages gebühren 30 oder 29 Tage
+    (anteilig oder `anteiligOderKeiner`) bzw. keine. Ohne einen sicheren Tag mit Haushalt (30 Tage ohne, ein offener) bleibt es
+    offen, denn der offene Tag entscheidet zwischen `keinTagMitHaushalt` und `haushaltGeplantLueckenhaft`; ohne einen sicheren Tag
+    ohne Haushalt (30 Tage mit, ein offener) ebenso, denn er entscheidet zwischen vollem Anspruch und Lücke. -/
+theorem pruefen_offene_tage_beispiele :
+    let o := Tageslage.mutterUndKindImKrankenhaus ⟨1, .offen, 240, 0⟩
+    let ja := Tageslage.gemeinsamerHaushalt
+    let nein := Tageslage.keinHaushalt
+    let tage (x : Tageslage) := nein :: ja :: x :: List.replicate 28 ja
+    o.haushalt = .offen ∧
+    pruefen { beispiel (tage o) with ungeplant := .nein } = .keinAnspruch .haushaltGeplantLueckenhaft ∧
+    pruefen { beispiel (tage ja) with ungeplant := .nein } = .keinAnspruch .haushaltGeplantLueckenhaft ∧
+    pruefen { beispiel (tage nein) with ungeplant := .nein } = .keinAnspruch .haushaltGeplantLueckenhaft ∧
+    pruefen { beispiel (tage o) with ungeplant := .offen } = .offen ∧
+    pruefen { beispiel (tage o) with ungeplant := .ja } = .offen ∧
+    pruefen { beispiel (tage ja) with ungeplant := .ja } = .anteilig 30 ∧
+    pruefen { beispiel (tage nein) with ungeplant := .ja } = .anteilig 29 ∧
+    pruefen { beispiel (List.replicate 30 nein ++ [o]) with ungeplant := .nein } = .offen ∧
+    pruefen { beispiel (List.replicate 30 nein ++ [ja]) with ungeplant := .nein } =
+      .keinAnspruch .haushaltGeplantLueckenhaft ∧
+    pruefen { beispiel (List.replicate 30 nein ++ [nein]) with ungeplant := .nein } =
+      .keinAnspruch .keinTagMitHaushalt ∧
+    pruefen { beispiel (List.replicate 30 ja ++ [o]) with ungeplant := .nein } = .offen ∧
+    pruefen { beispiel (List.replicate 30 ja ++ [ja]) with ungeplant := .nein } = .anspruch 31 ∧
+    pruefen { beispiel (List.replicate 30 ja ++ [nein]) with ungeplant := .nein } =
+      .keinAnspruch .haushaltGeplantLueckenhaft := by
+  decide
+
+/-- Wo der Grund schwankt, bleibt `pruefen` offen (**Lesart**, kein Verstoß gegen „feststehend schlägt offen“ im Sinn der Antwort,
+    nur im Sinn des Grundes): Ist `mittelpunkt` offen und fehlt an allen Tagen der Haushalt, gibt `mittelpunkt = nein` den Grund
+    `keinMittelpunkt`, `ja` den Grund `keinTagMitHaushalt`; das Ergebnis bleibt `offen`, weil der Ergebnistyp den Grund trägt und
+    verschiedene Gründe verschiedene Ergebnisse sind. Ebenso bei einer offenen Einordnung der Leistung (`andere`) oder einer offenen
+    Familienzeit. Dass in jeder Entscheidung kein Anspruch besteht, wäre eine Sicht ohne den Grund (Issue 824, Sicht `…W`,
+    `## Befunde`). -/
+theorem pruefen_grund_schwankt :
+    let v := beispiel (List.replicate 31 .keinHaushalt)
+    pruefen { v with mittelpunkt := .offen } = .offen ∧
+    pruefen { v with mittelpunkt := .nein } = .keinAnspruch .keinMittelpunkt ∧
+    pruefen { v with mittelpunkt := .ja } = .keinAnspruch .keinTagMitHaushalt ∧
+    pruefen { v with vorbeschaeftigung := ⟨0, false, .andere⟩ } = .offen ∧
+    pruefen { v with vorbeschaeftigung := ⟨0, false, .arbeitslosengeld⟩ } = .keinAnspruch .keineVorbeschaeftigung ∧
+    pruefen { v with vorbeschaeftigung := ⟨0, false, .bildungsteilzeitgeld⟩ } = .keinAnspruch .keinTagMitHaushalt ∧
+    pruefen { v with familienzeit := ⟨5, 37, false, .offen, .rueckkehr⟩ } = .offen ∧
+    pruefen { v with familienzeit := ⟨5, 30, false, .offen, .rueckkehr⟩ } = .keinAnspruch .keineFamilienzeit := by
+  decide
+
+/-- Die Ergebnisse als Ordnung der Information (Schnittstelle `Grundlagen.WertungSchnittstelle`): `offen` wird durch jedes
+    Ergebnis verfeinert; `anteiligOderKeiner n` durch `anteilig n` und durch `keinAnspruch .haushaltGeplantLueckenhaft`
+    (genau die beiden Ausgänge, die es offen lässt, `## Spannungen`); jedes andere Ergebnis nur durch sich. Entschieden heißt:
+    weder `offen` noch `anteiligOderKeiner`. Der Typ ist deshalb nicht flach (`Verfeinerbar.flach` reichte nicht, Issue 825). -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  ⟨fun a b => a = .offen ∨ a = b ∨
+      ∃ n, a = .anteiligOderKeiner n ∧ (b = .anteilig n ∨ b = .keinAnspruch .haushaltGeplantLueckenhaft),
+   fun a => a ≠ .offen ∧ ∀ n, a ≠ .anteiligOderKeiner n⟩
+
+/-- **Satz (Ordnung der Ergebnisse):** Die Ordnung ist reflexiv, und entschiedene Ergebnisse sind maximal (Voraussetzung für
+    `Grundlagen.WertungSchnittstelle.Monoton.bestimmt_bleibt` und `offen_gdw`). -/
+theorem ergebnis_maximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal Ergebnis := by
+  refine ⟨fun x => Or.inr (Or.inl rfl), fun x y hx hxy => ?_⟩
+  rcases hxy with h | h | ⟨n, hn, _⟩
+  · exact absurd h hx.1
+  · exact h.symm
+  · exact absurd hn (hx.2 n)
+
+/-- Beispiele zur Ordnung: `offen` wird durch jedes Ergebnis verfeinert, `anteiligOderKeiner 30` durch `anteilig 30` und durch
+    `keinAnspruch .haushaltGeplantLueckenhaft`, aber nicht durch `anteilig 29` und nicht durch `anspruch 30`; entschiedene
+    Ergebnisse verfeinern nur sich selbst. -/
+theorem ergebnis_ordnung_beispiele :
+    open Grundlagen.WertungSchnittstelle in
+    Verfeinerbar.Verfeinert Ergebnis.offen (Ergebnis.anspruch 31) ∧
+    Verfeinerbar.Verfeinert (Ergebnis.anteiligOderKeiner 30) (Ergebnis.anteilig 30) ∧
+    Verfeinerbar.Verfeinert (Ergebnis.anteiligOderKeiner 30) (Ergebnis.keinAnspruch .haushaltGeplantLueckenhaft) ∧
+    ¬ Verfeinerbar.Verfeinert (Ergebnis.anteiligOderKeiner 30) (Ergebnis.anteilig 29) ∧
+    ¬ Verfeinerbar.Verfeinert (Ergebnis.anteiligOderKeiner 30) (Ergebnis.anspruch 30) ∧
+    ¬ Verfeinerbar.Verfeinert (Ergebnis.keinAnspruch .keinTagMitHaushalt) (Ergebnis.keinAnspruch .keineFamilienzeit) ∧
+    ¬ Verfeinerbar.Entschieden Ergebnis.offen ∧ ¬ Verfeinerbar.Entschieden (Ergebnis.anteiligOderKeiner 3) ∧
+    Verfeinerbar.Entschieden (Ergebnis.anteilig 3) := by
+  open Grundlagen.WertungSchnittstelle in
+  refine ⟨Or.inl rfl, Or.inr (Or.inr ⟨30, rfl, Or.inl rfl⟩), Or.inr (Or.inr ⟨30, rfl, Or.inr rfl⟩), ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rintro (h | h | ⟨n, hn, h⟩) <;> simp_all <;> omega
+  · rintro (h | h | ⟨n, hn, h⟩) <;> simp_all
+  · rintro (h | h | ⟨n, hn, h⟩) <;> simp_all
+  · exact fun h => h.1 rfl
+  · exact fun h => h.2 3 rfl
+  · exact ⟨by simp, by simp⟩
+
+/-- **Satz (Monotonie in einer Richtung, Schnittstelle):** Entscheidet man die Wertung `ungeplant`, verfeinert sich das Ergebnis:
+    `anteiligOderKeiner n` wird zu `anteilig n` oder zu `keinAnspruch .haushaltGeplantLueckenhaft`, `offen` bleibt oder
+    entscheidet sich, Entschiedenes bleibt. (Die Monotonie in allen Wertungen des `Fall` ist nicht bewiesen, Issue 825.) -/
+theorem pruefen_ungeplant_verfeinert (f : Fall) (u : Wertung) (h : Wertung.Verfeinert f.ungeplant u) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert (pruefen f) (pruefen { f with ungeplant := u }) := by
+  have hh : hindernis { f with ungeplant := u } = hindernis f := rfl
+  have ht : ({ f with ungeplant := u } : Fall).tage = f.tage := rfl
+  have hd : ({ f with ungeplant := u } : Fall).dauer = f.dauer := rfl
+  rcases h with h | h
+  · -- `ungeplant` ist offen: nur `offen` und `anteiligOderKeiner n` hängen davon ab
+    unfold pruefen
+    rw [hh, ht, hd]
+    cases hindernis f with
+    | some x => cases x <;> exact Or.inr (Or.inl rfl)
+    | none =>
+      cases tageMitHaushalt f.tage with
+      | none => simp [h]; exact Or.inl rfl
+      | some k =>
+        cases k with
+        | zero => exact Or.inr (Or.inl rfl)
+        | succ k =>
+          by_cases he : k + 1 = f.dauer
+          · simp [he]; exact Or.inr (Or.inl rfl)
+          · simp only [he, ite_false, h]
+            cases u with
+            | ja => exact Or.inr (Or.inr ⟨k + 1, rfl, Or.inl rfl⟩)
+            | nein => exact Or.inr (Or.inr ⟨k + 1, rfl, Or.inr rfl⟩)
+            | offen => exact Or.inr (Or.inl rfl)
+  · rw [← h]
+    exact Or.inr (Or.inl rfl)
+
+/-- **Gegenbeispiel (im Review zu Paket E1 ergänzt): `pruefen` ist in `mittelpunkt` und in der offenen Leistung `andere` nicht
+    monoton.** `hindernis` prüft die Gründe der Reihe nach (Mittelpunkt, Vorbeschäftigung, Familienzeit) und hält bei einer
+    offenen Wertung nicht an: Ist der Mittelpunkt offen und fehlt wegen Arbeitslosengelds die Vorbeschäftigung, lautet der Grund
+    `keineVorbeschaeftigung`; entscheidet man den Mittelpunkt mit `nein`, lautet er `keinMittelpunkt`, das entschiedene Ergebnis
+    ändert sich also. Ebenso bei einer offenen Leistung `andere` und verneinter Familienzeit: `keineFamilienzeit`, nach der
+    Einordnung als Arbeitslosengeld `keineVorbeschaeftigung`. Der Satz `Monoton pruefen` (Issue 825) gilt daher nicht (anders als
+    `pruefen_ungeplant_verfeinert` für `ungeplant`); die Gründe müssten aus dem Ergebnistyp (Sicht `…W`, Issue 824) oder das
+    Ergebnis müsste bei einem offenen früheren Grund offen bleiben (das ändert entschiedene Ergebnisse, `## Spannungen`). -/
+theorem pruefen_nicht_monoton :
+    let v := beispiel (List.replicate 31 .gemeinsamerHaushalt)
+    let a := { v with mittelpunkt := .offen, vorbeschaeftigung := ⟨0, false, .arbeitslosengeld⟩ }
+    let b := { v with vorbeschaeftigung := ⟨0, false, .andere⟩, familienzeit := ⟨5, 35, true, .offen, .rueckkehr⟩ }
+    pruefen a = .keinAnspruch .keineVorbeschaeftigung ∧
+    pruefen { a with mittelpunkt := .nein } = .keinAnspruch .keinMittelpunkt ∧
+    pruefen b = .keinAnspruch .keineFamilienzeit ∧
+    pruefen { b with vorbeschaeftigung := ⟨0, false, .arbeitslosengeld⟩ } = .keinAnspruch .keineVorbeschaeftigung ∧
+    ¬ Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert (pruefen a) (pruefen { a with mittelpunkt := .nein }) ∧
+    ¬ Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert (pruefen b)
+        (pruefen { b with vorbeschaeftigung := ⟨0, false, .arbeitslosengeld⟩ }) := by
+  intro v a b
+  have h1 : pruefen a = .keinAnspruch .keineVorbeschaeftigung := by decide
+  have h2 : pruefen { a with mittelpunkt := .nein } = .keinAnspruch .keinMittelpunkt := by decide
+  have h3 : pruefen b = .keinAnspruch .keineFamilienzeit := by decide
+  have h4 : pruefen { b with vorbeschaeftigung := ⟨0, false, .arbeitslosengeld⟩ } =
+      .keinAnspruch .keineVorbeschaeftigung := by decide
+  refine ⟨h1, h2, h3, h4, ?_, ?_⟩
+  · rw [h1, h2]; rintro (h | h | ⟨n, hn, _⟩) <;> simp_all
+  · rw [h3, h4]; rintro (h | h | ⟨n, hn, _⟩) <;> simp_all
 
 /-- Ausgänge der Gesamtprüfung: verspäteter Antrag, Unterbrechung zu kurz, offene Indikation, kein Tag mit
     Haushalt, alte Geburt; dazu jeder weitere Grund und ein offenes Hindernis (`pruefen_gruende`). -/

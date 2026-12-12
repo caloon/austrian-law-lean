@@ -101,7 +101,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Studiums unmöglich macht). Im Modell steht es auf `offen`, bis es jemand entscheidet. Liegen Gründe nach
   Abs 1 vor und ist keine andere Ausnahme erfüllt, sind die Gründe dann offen (`gruende` ist `none`).
   Gibt es keinen Grund oder greift eine feststehende Ausnahme, bleibt der Wechsel unschädlich, auch wenn das
-  Ereignis offen ist (`gruende_feststehend_schlaegt_offen`).
+  Ereignis offen ist (`gruende_feststehend_schlaegt_offen`). Für die Beihilfe-Prüfung gilt dasselbe: Fehlt der Nachweis im
+  neuen Studium, scheitert Z 3 in jeder Entscheidung des Ereignisses, der Antrag steht fest
+  (`beihilfeAntragNachWechsel_ohne_erfolg_entschieden`); sonst ist er genau dann offen, wenn die Entscheidungen des
+  Ereignisses verschiedene Anträge ergeben (`beihilfeAntragNachWechsel_monoton_exakt`). Bis 12. 12. 2026 blieb der Antrag
+  auch ohne Nachweis offen (Issue 820, `CORRECTIONS.md`).
 
 **Annahmen:** (1) Die Semester des Vorstudiums sind die inskribierten Semester. (2) Die Umrechnung
 anerkannter Prüfungen in Semester nimmt 30 ECTS je Semester (§ 18 Abs 5, eigene Anwendung) und rundet
@@ -291,13 +295,21 @@ theorem eine_pruefung_verkuerzt (s e : Nat) (hs : 1 ≤ s) (he : 1 ≤ e) :
 /-- Wirkt der Studienwechsel auf die Studienbeihilfe? Die Voraussetzungen nach § 6 im neuen Studium:
     günstiger Studienerfolg nur, wenn `gruende` leer und der ECTS-Nachweis (hier als Parameter
     `erfolgImNeuenStudium`, in den ersten beiden Semestern genügt die Zulassung) erbracht ist. `none`, wenn `gruende` offen ist
-    (das unabwendbare Ereignis steht aus). -/
+    (das unabwendbare Ereignis steht aus) **und** der Nachweis im neuen Studium erbracht ist: Fehlt er, scheitert Z 3
+    in jeder Entscheidung des Ereignisses (`guenstigerStudienerfolg` ist `false`), und das Ereignis ändert den Antrag nicht
+    (feststehend schlägt offen, `beihilfeAntragNachWechsel_exakt`). -/
 def beihilfeAntragNachWechsel (w : Wechsel) (sozialBeduerftig altersgrenzeOk erfolgImNeuenStudium :
     Bool) : Option Antrag :=
-  (gruende w).map fun g =>
-    { sozialBeduerftig := sozialBeduerftig
-      guenstigerStudienerfolg := g.isEmpty && erfolgImNeuenStudium
-      altersgrenzeOk := altersgrenzeOk }
+  match gruende w with
+  | some g =>
+    some { sozialBeduerftig := sozialBeduerftig
+           guenstigerStudienerfolg := g.isEmpty && erfolgImNeuenStudium
+           altersgrenzeOk := altersgrenzeOk }
+  | none =>
+    if erfolgImNeuenStudium then none
+    else some { sozialBeduerftig := sozialBeduerftig
+                guenstigerStudienerfolg := false
+                altersgrenzeOk := altersgrenzeOk }
 
 /-- § 50 Abs 2 Z 3: Der Anspruch auf Studienbeihilfe erlischt mit dem Ende des Semesters, nach dem
     ein anderes Studium aufgenommen wird, außer die Voraussetzungen für den Anspruch liegen zum
@@ -471,21 +483,67 @@ theorem gruende_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig grue
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar (Option Antrag) :=
   Grundlagen.WertungSchnittstelle.Verfeinerbar.flach none
 
-/-- **Satz (Monotonie der Beihilfe-Prüfung):** `beihilfeAntragNachWechsel` ist monoton: Ein offener Antrag darf sich entscheiden,
-    ein entschiedener bleibt. Sie ist nicht exakt: Ist `erfolgImNeuenStudium` falsch, ergeben beide Verfeinerungen denselben
-    Antrag (`guenstigerStudienerfolg` ist ohnehin falsch), obwohl das Ergebnis `none` ist (siehe das Beispiel unten). -/
+/-- **Satz (Monotonie und Exaktheit der Beihilfe-Prüfung, Schnittstelle):** `beihilfeAntragNachWechsel` ist monoton (ein offener Antrag
+    darf sich entscheiden, ein entschiedener bleibt) und exakt: Der Antrag ist genau dann offen (`none`), wenn der Nachweis im neuen
+    Studium erbracht ist und zwei Entscheidungen des unabwendbaren Ereignisses verschiedene Anträge ergeben (`ja`: Z 3 erfüllt,
+    `nein`: die Gründe bleiben, Z 3 fehlt; `Grundlagen.WertungSchnittstelle.offen_gdw`). Ohne den Nachweis ist der Antrag nie
+    offen (`beihilfeAntragNachWechsel_ohne_erfolg_entschieden`). Aus `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
+theorem beihilfeAntragNachWechsel_monoton_exakt (s a e : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w => beihilfeAntragNachWechsel w s a e) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun w => beihilfeAntragNachWechsel w s a e) := by
+  cases e
+  · -- ohne Nachweis im neuen Studium: der Antrag steht immer fest
+    have hc : ∀ w : Wechsel, beihilfeAntragNachWechsel w s a false =
+        some { sozialBeduerftig := s, guenstigerStudienerfolg := false, altersgrenzeOk := a } := by
+      intro w
+      unfold beihilfeAntragNachWechsel
+      cases hg : gruende w <;> simp
+    refine ⟨?_, ?_⟩
+    · intro w w' _
+      show beihilfeAntragNachWechsel w s a false = none ∨
+        beihilfeAntragNachWechsel w s a false = beihilfeAntragNachWechsel w' s a false
+      right; rw [hc w, hc w']
+    · intro w hn
+      apply absurd _ hn
+      show beihilfeAntragNachWechsel w s a false ≠ none
+      rw [hc w]; simp
+  · obtain ⟨hm, he⟩ := unschaedlich_monoton_exakt
+    exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt (none : Option Antrag)
+      (fun w : Wechsel => Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty) w.ausnahmen.liegtVorW)
+      (fun _ => some { sozialBeduerftig := s, guenstigerStudienerfolg := true, altersgrenzeOk := a })
+      (fun _ => some { sozialBeduerftig := s, guenstigerStudienerfolg := false, altersgrenzeOk := a })
+      (fun w => by
+        unfold beihilfeAntragNachWechsel gruende
+        cases hE : (gruendeOhneAusnahme w).isEmpty <;> cases hl : w.ausnahmen.liegtVorW <;>
+          simp_all [Wertung.oder, Wertung.ofBool])
+      hm he (by rintro w _ ⟨c, rfl, _⟩; rfl) (by rintro w _ ⟨c, rfl, _⟩; rfl)
+      (fun _ => by simp) (fun _ => by simp)
+      (fun _ _ => by simp)
+
+/-- **Satz (Monotonie, Beihilfe-Prüfung):** Aus `beihilfeAntragNachWechsel_monoton_exakt`. -/
 theorem beihilfeAntragNachWechsel_monoton (s a e : Bool) :
-    Grundlagen.WertungSchnittstelle.Monoton (fun w => beihilfeAntragNachWechsel w s a e) := by
-  intro w w' h
-  show beihilfeAntragNachWechsel w s a e = none ∨ beihilfeAntragNachWechsel w s a e = beihilfeAntragNachWechsel w' s a e
-  rcases gruende_monoton w w' h with h' | h'
-  · left; simp [beihilfeAntragNachWechsel, h']
-  · right; simp [beihilfeAntragNachWechsel, h']
+    Grundlagen.WertungSchnittstelle.Monoton (fun w => beihilfeAntragNachWechsel w s a e) :=
+  (beihilfeAntragNachWechsel_monoton_exakt s a e).1
+
+/-- **Satz (Exaktheit, Beihilfe-Prüfung):** Aus `beihilfeAntragNachWechsel_monoton_exakt`. -/
+theorem beihilfeAntragNachWechsel_exakt (s a e : Bool) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun w => beihilfeAntragNachWechsel w s a e) :=
+  (beihilfeAntragNachWechsel_monoton_exakt s a e).2
+
+/-- **Satz (feststehend schlägt offen, Beihilfe-Prüfung):** Fehlt der Nachweis im neuen Studium, ist der Antrag nie offen, gleich wie
+    das unabwendbare Ereignis steht: Z 3 (günstiger Studienerfolg) scheitert in jeder Entscheidung des Ereignisses. -/
+theorem beihilfeAntragNachWechsel_ohne_erfolg_entschieden (w : Wechsel) (s a : Bool) :
+    beihilfeAntragNachWechsel w s a false =
+      some { sozialBeduerftig := s, guenstigerStudienerfolg := false, altersgrenzeOk := a } := by
+  unfold beihilfeAntragNachWechsel
+  cases hg : gruende w <;> simp
 
 /-- **Beispiel (offenes Ereignis, AP 209c):** Nach drei Semestern ohne weitere Ausnahme hängt der Studienerfolg am offenen
     Ereignis: `gruende` ist `none` (voreingestellt), mit `ja` leer, mit `nein` der Grund `zuSpaet`. Eine Tatsachen-Ausnahme
-    (Master) oder fehlende Gründe schlagen das Offene. Fehlt der Nachweis im neuen Studium, ist der Antrag in beiden
-    Entscheidungen gleich (daher ist `beihilfeAntragNachWechsel` nicht exakt). -/
+    (Master) oder fehlende Gründe schlagen das Offene. Der Antrag ist nur dann offen, wenn der Nachweis im neuen Studium
+    erbracht ist (`true`: `none`, die beiden Entscheidungen des Ereignisses ergeben verschiedene Anträge); fehlt er (`false`),
+    steht der Antrag mit `guenstigerStudienerfolg := false` fest, in beiden Entscheidungen gleich. Auch ohne Gründe (zwei
+    Semester) und mit entschiedenem Ereignis ist der Antrag entschieden, mit und ohne Nachweis. -/
 theorem gruende_offen_beispiele :
     ({ semesterImVorstudium := 3 } : Wechsel).ausnahmen.unabwendbaresEreignis = .offen ∧
     gruende { semesterImVorstudium := 3 } = none ∧
@@ -498,10 +556,19 @@ theorem gruende_offen_beispiele :
     gruende { semesterImVorstudium := 2 } = some [] ∧
     gruende { semesterImVorstudium := 2, fruehere := 2 } = none ∧
     gruende { semesterImVorstudium := 2, vorstudiumErfolg := false } = none ∧
-    beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true false = none ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true true = none ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .ja } } true true true
+      ≠ beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } true true
+        true ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true false =
+      some { sozialBeduerftig := true, guenstigerStudienerfolg := false, altersgrenzeOk := true } ∧
     beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .ja } } true true false
       = beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } true true
-        false := by
+        false ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true =
+      some { sozialBeduerftig := true, guenstigerStudienerfolg := true, altersgrenzeOk := true } ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true false =
+      some { sozialBeduerftig := true, guenstigerStudienerfolg := false, altersgrenzeOk := true } := by
   decide
 
 end AustrianLawLean.StudFG.Studienwechsel

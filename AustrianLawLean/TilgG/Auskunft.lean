@@ -122,6 +122,11 @@ vor. Zur Wirkung der Tilgung siehe `TilgG/Anschluss.lean`.
   Stelle, die nicht in § 6 Abs 1 aufgezählt ist, nicht.
 * **Sofort beschränkt (`kleine_strafe_sofort_beschraenkt`):** Bis zu drei Monaten (90 Tage) Freiheits-
   und Ersatzfreiheitsstrafe ist die Auskunft ab der Rechtskraft beschränkt (§ 6 Abs 2 Z 1).
+* **Lebenslang nie beschränkt (`lebenslang_nie_beschraenkt`, `lebenslang_beispiele`):** Abs 2 Z 1 und 2 verlangen
+  „keine strengere Strafe“ als drei bzw. sechs Monate, Abs 3 gilt nur „in den Fällen des Abs. 2“: Eine
+  lebenslange Freiheitsstrafe (`freiheitTage` 0, § 5 Abs 1) ist nie beschränkt und zeigt sich jeder Stelle. Sie
+  hebt nach Abs 6 Satz 2 die Beschränkung der anderen Verurteilungen auf. Bis 12. 12. 2026 rechnete das Modell
+  sie wegen `freiheitTage = 0` als „höchstens 90 Tage“ sofort beschränkt (Issue 860, `CORRECTIONS.md`).
 * **Die Beschränkung läuft nur vorwärts (`beschraenktBei_monoton`).**
 * **Besondere Bescheinigungen ignorieren § 6 (`besondere_bescheinigung_ignoriert_beschraenkung`):**
   Nach § 10 Abs 1a, 1c und 1e StRegG zeigen sie auch beschränkt auskunftspflichtige Verurteilungen,
@@ -241,16 +246,27 @@ def Empfaenger.mussAngeben (e : Empfaenger) : Option Bool :=
 
 /-- § 6 Abs 2 Z 1 bis 3: Die Beschränkung tritt sofort mit Rechtskraft ein. Freiheits- und
     Ersatzfreiheitsstrafe zusammen höchstens 90 Tage (Z 1); nur Taten vor 21 und höchstens 180 Tage
-    (Z 2); Unterbringung (Z 3). -/
+    (Z 2); Unterbringung (Z 3). Z 1 und Z 2 verlangen, dass „keine strengere Strafe“ als die genannte
+    Freiheitsstrafe verhängt worden ist: Eine lebenslange Freiheitsstrafe ist strenger als jede
+    zeitliche und erfüllt keine von beiden (`lebenslang_nie_beschraenkt`), obwohl ihr `freiheitTage`
+    0 ist. Z 3 hängt nur an der Unterbringung (Wortlaut „auf strafrechtliche Unterbringung … erkannt worden ist“, ohne die
+    Einschränkung „keine strengere Strafe“; Abs 6 Satz 1 behandelt sie ebenso unabhängig von anderen Verurteilungen, siehe
+    `beschraenktImRegister`); darum steht Z 3 vor der Schranke `!lebenslang`. Die Verbindung mit einer lebenslangen Strafe kommt bei
+    § 21 Abs 1 StGB nicht vor (die Unterbringung setzt dort voraus, dass der Täter nur wegen Zurechnungsunfähigkeit nicht bestraft
+    werden kann); sie ist Eingabe, die das Modell nicht ausschließt. -/
 def abs2 (v : Verurteilung) : Bool :=
-  decide (freiheitUndErsatz v ≤ 90) ||
-    (v.nurTatenVor21 && decide (freiheitUndErsatz v ≤ 180)) || v.unterbringung
+  v.unterbringung ||
+    (!v.lebenslang &&
+      (decide (freiheitUndErsatz v ≤ 90) ||
+        (v.nurTatenVor21 && decide (freiheitUndErsatz v ≤ 180))))
 
 /-- § 6 Abs 3: Mehr als drei, aber höchstens sechs Monate (Z 1) bzw. bei Taten vor 21 mehr als sechs,
-    aber höchstens zwölf Monate (Z 2): die Beschränkung tritt erst später ein (Annahme 2). -/
+    aber höchstens zwölf Monate (Z 2): die Beschränkung tritt erst später ein (Annahme 2). Abs 3
+    gilt nur „in den Fällen des Abs. 2“, also nie bei lebenslanger Freiheitsstrafe. -/
 def abs3 (v : Verurteilung) : Bool :=
-  (decide (90 < freiheitUndErsatz v) && decide (freiheitUndErsatz v ≤ 180)) ||
-    (v.nurTatenVor21 && decide (180 < freiheitUndErsatz v) && decide (freiheitUndErsatz v ≤ 360))
+  !v.lebenslang &&
+    ((decide (90 < freiheitUndErsatz v) && decide (freiheitUndErsatz v ≤ 180)) ||
+      (v.nurTatenVor21 && decide (180 < freiheitUndErsatz v) && decide (freiheitUndErsatz v ≤ 360)))
 
 /-- Zeitpunkt, ab dem die Auskunft über eine einzelne Verurteilung beschränkt ist. -/
 inductive Beschraenkungsbeginn where
@@ -374,6 +390,37 @@ example :
                            bedingtAb := some 7 } = .ab 43 := by
   decide
 
+/-- Die Grenzen von Abs 2 und 3 auf den Tag (im Review zu Paket E1 ergänzt): Z 1 bis 90 Tage sofort (`.ab 0`), darüber bis 180 Tage
+    erst drei Jahre nach der bedingten Nachsicht (`.ab 36`), darüber nie; Z 2 (nur Taten vor 21) bis 180 Tage sofort, darüber bis 360
+    Tage Abs 3, darüber nie; ohne bedingte Nachsicht zählt Abs 3 ab dem Beginn der Tilgungsfrist (hier die Rechtskraft im Monat 2);
+    die Unterbringung ist ab der Rechtskraft beschränkt, vorher nicht. -/
+theorem beschraenkung_grenzen :
+    let k (t : Nat) : Verurteilung := { rechtskraft := 0, freiheitTage := t, bedingtAb := some 0 }
+    let j (t : Nat) : Verurteilung := { k t with nurTatenVor21 := true }
+    beschraenkungsbeginn (k 90) = .ab 0 ∧ beschraenkungsbeginn (k 91) = .ab 36 ∧
+    beschraenkungsbeginn (k 180) = .ab 36 ∧ beschraenkungsbeginn (k 181) = .niemals ∧
+    beschraenkungsbeginn (j 180) = .ab 0 ∧ beschraenkungsbeginn (j 181) = .ab 36 ∧
+    beschraenkungsbeginn (j 360) = .ab 36 ∧ beschraenkungsbeginn (j 361) = .niemals ∧
+    beschraenkungsbeginn { rechtskraft := 2, freiheitTage := 120 } = .ab 38 ∧
+    beschraenktImRegister 0 [{ rechtskraft := 5, unterbringung := true }]
+      { rechtskraft := 5, unterbringung := true } = false ∧
+    beschraenktImRegister 5 [{ rechtskraft := 5, unterbringung := true }]
+      { rechtskraft := 5, unterbringung := true } = true := by
+  decide
+
+/-- Die Grenzen von Abs 6 Satz 2 auf den Tag (im Review zu Paket E1 ergänzt): bei höchstens vier Verurteilungen, die einzeln
+    beschränkt sind, bleibt es bei einer Summe von 270 Tagen (neun Monate) beschränkt, bei 271 nicht; sind alle nur wegen Taten vor 21
+    verurteilt, gilt 540 (achtzehn Monate) statt 270, sonst bleibt es bei 270. -/
+theorem summen_grenzen :
+    let k (t : Nat) : Verurteilung := { rechtskraft := 0, freiheitTage := t }
+    let j (t : Nat) : Verurteilung := { k t with nurTatenVor21 := true }
+    beschraenktImRegister 1 [k 90, k 90, k 90] (k 90) = true ∧
+    beschraenktImRegister 1 [k 90, k 90, k 90, k 1] (k 90) = false ∧
+    beschraenktImRegister 1 [j 180, j 180, j 180] (j 180) = true ∧
+    beschraenktImRegister 1 [j 180, j 180, j 180, j 1] (j 180) = false ∧
+    beschraenktImRegister 1 [j 180, k 90, k 90] (k 90) = false := by
+  decide
+
 /-- Anton im Monat 35, 107 und 125: im Monat 35 ist die erste Verurteilung noch nicht beschränkt (Abs 3,
     drei Jahre ab dem Monat 0); im Monat 107 sind beide beschränkt; im Monat 125 sind beide
     getilgt. Eine Behörde nach Z 3 sieht beide bis dahin, jede sonstige Stelle ab Monat 107 keine. -/
@@ -480,11 +527,56 @@ theorem sonstige_sieht_nichts_beschraenktes (jetzt : Nat) (vs : List Verurteilun
   exact h
 
 /-- § 6 Abs 2 Z 1: Bis zu drei Monaten Freiheits- und Ersatzfreiheitsstrafe ist die Auskunft ab der
-    Rechtskraft beschränkt (soweit keine weiteren Verurteilungen in Betracht kommen). -/
+    Rechtskraft beschränkt (soweit keine weiteren Verurteilungen in Betracht kommen); eine lebenslange
+    Freiheitsstrafe ist keine solche Strafe (`hl`, Gegenseite `lebenslang_nie_beschraenkt`). -/
 theorem kleine_strafe_sofort_beschraenkt (v : Verurteilung) (jetzt : Nat)
-    (h : freiheitUndErsatz v ≤ 90) (hj : v.rechtskraft ≤ jetzt) : beschraenktBei jetzt v = true := by
-  have h2 : abs2 v = true := by simp [abs2, h]
+    (h : freiheitUndErsatz v ≤ 90) (hl : v.lebenslang = false) (hj : v.rechtskraft ≤ jetzt) :
+    beschraenktBei jetzt v = true := by
+  have h2 : abs2 v = true := by simp [abs2, h, hl]
   simp [beschraenktBei, beschraenkungsbeginn, h2, hj]
+
+/-- § 6 Abs 2 und 3 („keine strengere Strafe“, „in den Fällen des Abs. 2“) mit § 5 Abs 1 TilgG: Eine
+    lebenslange Freiheitsstrafe ist nie nach Abs 2 oder 3 beschränkt, in keinem Monat, gleich wie ihr
+    `freiheitTage` und `ersatzTage` stehen. Ausgenommen ist nur Z 3 (Unterbringung, `hu`), die allein
+    an der Unterbringung hängt. -/
+theorem lebenslang_nie_beschraenkt (v : Verurteilung) (jetzt : Nat) (hl : v.lebenslang = true)
+    (hu : v.unterbringung = false) : beschraenktBei jetzt v = false := by
+  simp [beschraenktBei, beschraenkungsbeginn, abs2, abs3, hl, hu]
+
+/-- Beispiele zu `lebenslang_nie_beschraenkt` und den Fallunterscheidungen von `abs2` und `abs3`: Eine
+    lebenslange Strafe ist auch mit `freiheitTage := 0`, mit 30 Tagen (Z 1), mit 150 Tagen und Taten
+    vor 21 (Z 2) und mit 120 bzw. 300 Tagen (Abs 3 Z 1, Z 2) nie beschränkt, erscheint in der Auskunft jeder Stelle und
+    bleibt auch nach hundert Jahren ungetilgt im Register; die Ziffer 3 (Unterbringung) wirkt nach
+    dem Wortlaut allein. Dieselben Strafen ohne `lebenslang` sind beschränkt (Z 1, Z 2) bzw.
+    später beschränkt (Abs 3). Eine lebenslange Strafe neben einer kleinen: Die kleine ist nach Abs 6
+    Satz 2 nicht mehr beschränkt, weil nicht für jede Verurteilung Abs 2 oder 3 erfüllt ist. -/
+theorem lebenslang_beispiele :
+    let l : Verurteilung := { rechtskraft := 0, lebenslang := true }
+    let k : Verurteilung := { rechtskraft := 0, tagessaetze := 20, ersatzTage := 10 }
+    -- Strafmaß in Tagen ändert nichts
+    beschraenkungsbeginn l = .niemals ∧
+    beschraenkungsbeginn { l with freiheitTage := 30 } = .niemals ∧
+    beschraenkungsbeginn { l with freiheitTage := 150, nurTatenVor21 := true } = .niemals ∧
+    beschraenkungsbeginn { l with freiheitTage := 120, bedingtAb := some 0 } = .niemals ∧
+    beschraenkungsbeginn { l with freiheitTage := 300, nurTatenVor21 := true,
+                                  bedingtAb := some 0 } = .niemals ∧
+    -- dieselben Strafen ohne `lebenslang`
+    beschraenkungsbeginn { l with lebenslang := false, freiheitTage := 30 } = .ab 0 ∧
+    beschraenkungsbeginn { l with lebenslang := false, freiheitTage := 150, nurTatenVor21 := true }
+      = .ab 0 ∧
+    beschraenkungsbeginn { l with lebenslang := false, freiheitTage := 120, bedingtAb := some 0 }
+      = .ab 36 ∧
+    beschraenkungsbeginn { l with lebenslang := false, freiheitTage := 300, nurTatenVor21 := true,
+                                  bedingtAb := some 0 } = .ab 36 ∧
+    -- Ziffer 3 allein nach dem Wortlaut
+    beschraenkungsbeginn { l with unterbringung := true } = .ab 0 ∧
+    -- Auskunft: die lebenslange Strafe ist für jede Stelle sichtbar, auch nach 100 Jahren
+    inAuskunft 1200 [l] l .sonstige = true ∧
+    -- alles oder nichts (Abs 6 Satz 2): die kleine Verurteilung ist allein beschränkt, neben `l` nicht
+    beschraenktImRegister 1 [k] k = true ∧
+    beschraenktImRegister 1 [k, l] k = false ∧
+    inAuskunft 1 [k, l] k .sonstige = true := by
+  decide
 
 /-- § 6 Abs 3 und 2: Die Beschränkung der einzelnen Verurteilung bleibt bestehen. -/
 theorem beschraenktBei_monoton (v : Verurteilung) (jetzt jetzt' : Nat) (h : jetzt ≤ jetzt')
