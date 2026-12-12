@@ -167,7 +167,7 @@ inductive Stand where
   | vo2023
   deriving DecidableEq, Repr
 
-/-- Welcher Betragsstand gilt für eine Amtshandlung, die am Tag *beendet* beendet wird: Die Eurobeträge gelten für
+/-- Welcher Betragsstand gilt für eine Amtshandlung, die am Tag beendet wird: Die Eurobeträge gelten für
     Amtshandlungen, die nach dem 31. 12. 2001 beendet werden (Art. 96 Z 20 BGBl. I Nr. 98/2001, `NOR40021703`), die
     Verordnung 2010 für solche, die nach dem 31. 7. 2010 beendet werden, die Verordnung 2023 für solche nach dem 30. 4. 2023
     (je § 2 Abs 2). Vorher: *none* (Schilling, nicht modelliert). -/

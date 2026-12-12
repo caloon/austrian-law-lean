@@ -130,8 +130,8 @@ Zitate:
 * **Schulden senken die Gebühr nicht** (`schulden_mindern_nicht`, `ueberschuldet_beispiel`): Bemessen wird das Vermögen ohne
   Abzug von Schulden (§ 3 Abs 1 Satz 2). Eine Verlassenschaft mit 20 000 Euro Aktiven und 50 000 Euro Schulden kostet so viel
   wie eine schuldenfreie mit 20 000 Euro (seit 2023: 1 394,30 Euro nach § 13 Abs 1). Nur für Unternehmen werden die zugehörigen
-  Schulden abgezogen, aber nie unter ein Viertel des Werts, bis auf höchstens einen Cent wegen der Abrundung
-  (`unternehmen_viertel`, **Lesart** der Rundung). Außer diesem Unternehmensabzug bringt nur § 6
+  Schulden abgezogen, aber nie unter ein Viertel des Werts (`unternehmen_viertel`, aufgerundet auf den Cent;
+  an der Schwelle 70 Euro entscheidet der Bruchteil: 280,01 Euro Wert und 280 Euro Schulden zählen mit 70,01 Euro, `unternehmen_grenze`). Außer diesem Unternehmensabzug bringt nur § 6
   Entlastung (besondere Härte, höchstens auf die Hälfte; Wertung, im Modell offen). Dass Schulden nicht mindern, ist der Wortlaut
   von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
@@ -148,7 +148,8 @@ Zitate:
   Kommen nach 5 050 Euro 50 Euro hervor, ist es umgekehrt: 17,10 Euro nach dem Gesetz, 202,10 Euro nach der Differenzmethode
   (der Sprung bei 5 090 Euro, `GKTG.Tarif.sprung_5090`).
 * **Kleine Verlassenschaft** (`kleine_verlassenschaft`): Bei Aktiven bis 5 000 Euro unterbleibt die Abhandlung, wenn niemand
-  die Fortsetzung beantragt (§ 153 Abs 1 AußStrG, `AustrianLawLean.AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt`;
+  die Fortsetzung beantragt und (nach der Lesart `abhandlungUnterbleibt`, die Klammerung ist offen) keine Eintragung in
+  öffentliche Bücher nötig ist (§ 153 Abs 1 AußStrG, `AustrianLawLean.AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt`;
   im Beispiel nach beiden Lesarten der offenen Klammerung); der Gerichtskommissär bekommt dann 30 vH der Gebühr nach § 13,
   bei 4 800 Euro 175,70 statt 585,50 Euro, dazu 16,30 Euro für die Todesfallaufnahme, wenn der Beschluss nicht schon in
   ihrem Zuge vorbereitet werden kann.
@@ -189,11 +190,11 @@ open Grundlagen.Wertung
 /-! ## § 3: Bemessungsgrundlage -/
 
 /-- § 3 Abs 1 Satz 3 GKTG: der Wert eines Unternehmens oder Gesellschaftsanteils nach Abzug der darauf bezüglichen Schulden,
-    mindestens aber ein Viertel des Wertes ohne Abzug. Das Viertel ist auf ganze Cent abgerundet (**Lesart**, der Unterschied
-    ist kleiner als ein Cent). Bei einem börsenotierten Anteil ist der Wert der Verkehrswert (Satz 4); dass auch dort die
+    mindestens aber ein Viertel des Wertes ohne Abzug. Das Viertel ist auf ganze Cent aufgerundet, damit die Bemessung nie unter ein Viertel
+    fällt (`(wert + 3) / 4`). Bei einem börsenotierten Anteil ist der Wert der Verkehrswert (Satz 4); dass auch dort die
     darauf bezüglichen anteiligen Schulden mit der Untergrenze eines Viertels abgezogen werden, ist eine **Lesart** (Satz 4
     regelt nur den Wert). -/
-def unternehmenswert (wert schulden : Nat) : Nat := max (wert - schulden) (wert / 4)
+def unternehmenswert (wert schulden : Nat) : Nat := max (wert - schulden) ((wert + 3) / 4)
 
 /-- Ein Unternehmen oder Gesellschaftsanteil in der Verlassenschaft (Cent). -/
 structure Unternehmen where
@@ -233,17 +234,18 @@ def liegenschaftswert (einheitswert : Nat) (schaetzwert : Option Nat) : Nat :=
 theorem schulden_mindern_nicht (v : Verlassenschaft) (s : Nat) :
     bemessungsgrundlage { v with schulden := s } = bemessungsgrundlage v := rfl
 
-/-- **§ 3 Abs 1 Satz 3:** Der Wert eines Unternehmens liegt immer zwischen einem Viertel seines Werts und dem vollen Wert,
-    für alle Werte und Schulden. -/
-theorem unternehmen_viertel (w s : Nat) : w / 4 ≤ unternehmenswert w s ∧ unternehmenswert w s ≤ w := by
+/-- **§ 3 Abs 1 Satz 3:** Der Wert eines Unternehmens liegt immer zwischen einem Viertel seines Werts (ein Viertel ohne Rundungsrest:
+    `w ≤ 4 * …`) und dem vollen Wert, für alle Werte und Schulden. -/
+theorem unternehmen_viertel (w s : Nat) : w ≤ 4 * unternehmenswert w s ∧ unternehmenswert w s ≤ w := by
   unfold unternehmenswert; omega
 
 /-- Die Grenze des Viertels beidseitig: Ein Unternehmen mit 100 000 Euro Wert und 75 000 Euro Schulden zählt mit 25 000 Euro
     (genau ein Viertel), mit 75 000,01 Euro Schulden ebenfalls (das Viertel greift), mit 74 999,99 Euro Schulden mit
-    25 000,01 Euro (Abzug). -/
+    25 000,01 Euro (Abzug). Bei 280,01 Euro Wert und 280 Euro Schulden gilt das Viertel aufgerundet: 70,01 Euro, also über
+    70 Euro. -/
 theorem unternehmen_grenze :
     unternehmenswert 10000000 7500000 = 2500000 ∧ unternehmenswert 10000000 7500001 = 2500000 ∧
-    unternehmenswert 10000000 7499999 = 2500001 := by decide
+    unternehmenswert 10000000 7499999 = 2500001 ∧ unternehmenswert 28001 28000 = 7001 := by decide
 
 /-- **Überschuldet (Anwendung von § 3 Abs 1):** 20 000 Euro Aktiven, 50 000 Euro Schulden: Bemessungsgrundlage 20 000 Euro,
     Gebühr nach § 13 Abs 1 seit 2023 1 394,30 Euro, genau so viel wie ohne Schulden. -/
@@ -268,7 +270,9 @@ inductive Rolle where
   /-- Erbe, der zugleich pflichtteilsberechtigt ist (RS0110031). -/
   | pflichtteilsberechtigterErbe
   /-- Jemand anderer, dessen Stellung als unmittelbar Beteiligter das Modell nicht entscheidet (etwa ein Vermächtnisnehmer
-      oder ein Pflichtteilsberechtigter, der nicht Erbe ist). -/
+      oder ein Pflichtteilsberechtigter, der nicht Erbe ist). Zu Pflichtteilsberechtigten sagt 2 Ob 67/25d allgemein „jedenfalls …
+      auch die Pflichtteilsberechtigten“; das Modell lässt den Fall, dass sie nicht Erben sind, trotzdem offen (Vorsicht, **Lesart**:
+      der Rechtssatz RS0110031 nennt nur „Pflichtteilsberechtigte Erben“). -/
   | sonstige
   deriving DecidableEq, Repr
 

@@ -23,16 +23,17 @@ Sachverständige kommt auf 300 000 Euro.
   Viertel seines Werts: 15 000 Euro. Der Konsumkredit wird nicht abgezogen. Zusammen 165 000 Euro (`bemessung_fall`).
 * **Gebühr (§ 13 Abs 1 GKTG, Beträge der Verordnung 2023, weil das Verfahren nach dem 30. 4. 2023 endet, `stand_fall`):** 3 309,40 Euro für das ganze Verfahren; die Todesfallaufnahme ist
   darin enthalten (§ 13 Abs 3). Weil sie an einem Samstag auf Verlangen stattfand, kommt nach § 21 die Hälfte der Gebühr
-  dazu, die sie allein gekostet hätte (640,30 Euro, § 14 Abs 1): 320,20 Euro. Zusammen 3 629,60 Euro, dazu Umsatzsteuer
+  dazu, die sie allein gekostet hätte (640,30 Euro, § 14 Abs 1): 320,20 Euro. Zusammen 3 629,60 Euro (Lesart: der Zuschlag nach § 21 steht neben der Deckelung des § 19, `gesamt` schließt ihn nicht ein), dazu Umsatzsteuer
   und Barauslagen (§ 10, nicht gerechnet) (`gebuehr_fall`).
 * **Variante:** Mit dem Schätzwert ist die Bemessungsgrundlage 345 000 Euro, die Gebühr 4 694,40 Euro und mit dem
   Samstagszuschlag 5 363,30 Euro (`variante_schaetzwert`). Der VfGH hielt es für gleichheitskonform, dass die Gebühr in der
   Regel am dreifachen Einheitswert hängt (G 27/2014); wer die Schätzung beantragt, zahlt hier 1 733,70 Euro mehr Gebühr.
 * **Wer zahlt (§ 4 GKTG, § 24 Abs 2 GGG analog nach OGH 2 Ob 67/25d):** Die drei Kinder haften zur ungeteilten Hand; der
   Notar kann die ganze Gebühr von Kind B verlangen. Kind B kann von A und C je den Teil fordern, der auf ihr Erbteil entfällt,
-  nach der Lesart des Modells (Verhältnis der Werte) je ein Drittel, 1 209,86 Euro (`ersatz_fall`). Den Anspruch muss
-  Kind B nach dem OGH (der § 24 Abs 2 GGG hier **analog** anwendet) mit Klage geltend machen, nicht im Verlassenschaftsverfahren;
-  dass beide anderen Kinder zahlungspflichtige Erben sind, ist eine Lesart des Modells.
+  nach der Lesart des Modells (Verhältnis der Werte) je ein Drittel, 1 209,86 Euro (`ersatz_fall`). Nach dem OGH (der § 24 Abs 2 GGG **analog** anwendet,
+  entschieden für den Rückgriff eines Erben gegen einen Vermächtnisnehmer) ist der Anspruch mit Klage geltend zu machen, nicht
+  im Verlassenschaftsverfahren; dass er auch unter Miterben besteht und dass die anderen Kinder zahlungspflichtige Erben sind, ist
+  eine Lesart des Modells.
 
 ## Verwendete Normen
 
@@ -65,11 +66,14 @@ def verlassenschaftGeschaetzt : Verlassenschaft :=
   ⟨liegenschaftswert 4000000 (some 30000000) + 3000000, [⟨6000000, 5000000⟩], 2500000⟩
 
 /-- Die Gebühr samt Zuschlag nach § 21 für die Todesfallaufnahme: Der Zuschlag kommt nur dazu, wenn die Erhöhung nach § 5 Abs 2
-    feststeht (Beginn *beginnMinute* in Minuten nach Mitternacht, Samstag/Sonntag/Feiertag, Verlangen der Partei). -/
-def rechnung (v : Verlassenschaft) (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) : Nat :=
-  gebuehr13 .vo2023 (bemessungsgrundlage v) +
-    (if erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen .offen = .ja then
-      (zuschlag21 .vo2023 false (bemessungsgrundlage v) .todesfallaufnahme).getD 0 else 0)
+    feststeht (Beginn *beginnMinute* in Minuten nach Mitternacht, Samstag/Sonntag/Feiertag, Verlangen der Partei oder gerechtfertigte
+    Gründe als Wertung); ist die Erhöhung offen, ist es auch die Rechnung (`none`). -/
+def rechnung (v : Verlassenschaft) (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) (gerechtfertigt : Grundlagen.Wertung.Wertung) :
+    Option Nat :=
+  match erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen gerechtfertigt with
+  | .ja => (zuschlag21 .vo2023 false (bemessungsgrundlage v) .todesfallaufnahme).map (gebuehr13 .vo2023 (bemessungsgrundlage v) + ·)
+  | .nein => some (gebuehr13 .vo2023 (bemessungsgrundlage v))
+  | .offen => none
 
 /-- Das Verfahren endet im Jänner 2027: Es gelten die Beträge der Verordnung 2023. -/
 theorem stand_fall : standAm ⟨2027, 1, 15⟩ = some .vo2023 := by decide
@@ -81,25 +85,25 @@ theorem bemessung_fall :
     bemessungsgrundlage verlassenschaft = 16500000 := by decide
 
 /-- Die Gebühr: 3 309,40 Euro nach § 13 Abs 1; die Todesfallaufnahme allein hätte 640,30 Euro gekostet, die Hälfte
-    (aufgerundet) 320,20 Euro; zusammen 3 629,60 Euro. Die Samstagsregel greift, weil die Kinder es verlangt haben (ohne Samstag oder ohne Verlangen bleibt es bei 3 309,40 Euro). -/
+    (aufgerundet) 320,20 Euro; zusammen 3 629,60 Euro. Die Samstagsregel greift, weil die Kinder es verlangt haben (ohne Samstag bleibt es bei 3 309,40 Euro; am Samstag ohne Verlangen hängt es an den gerechtfertigten Gründen, einer Wertung, die der Fall offen lässt). -/
 theorem gebuehr_fall :
     gebuehr13 .vo2023 16500000 = 330940 ∧ gebuehr14 .vo2023 16500000 = 64030 ∧
-    zuschlag21 .vo2023 false 16500000 .todesfallaufnahme = some 32020 ∧ rechnung verlassenschaft 600 true true = 362960 ∧
-    erhoehungUmHaelfte 600 true true .offen = .ja ∧ rechnung verlassenschaft 600 false false = 330940 ∧
-    rechnung verlassenschaft 600 true false = 330940 := by decide
+    zuschlag21 .vo2023 false 16500000 .todesfallaufnahme = some 32020 ∧ rechnung verlassenschaft 600 true true .offen = some 362960 ∧
+    erhoehungUmHaelfte 600 true true .offen = .ja ∧ rechnung verlassenschaft 600 false false .offen = some 330940 ∧
+    rechnung verlassenschaft 600 true false .offen = none ∧ rechnung verlassenschaft 600 true false .ja = some 362960 ∧
+    rechnung verlassenschaft 600 true false .nein = some 330940 := by decide
 
 /-- Variante: Bemessungsgrundlage 345 000 Euro, Gebühr 4 694,40 Euro, mit Zuschlag 5 363,30 Euro, 1 733,70 Euro mehr als
     mit dem dreifachen Einheitswert. -/
 theorem variante_schaetzwert :
     bemessungsgrundlage verlassenschaftGeschaetzt = 34500000 ∧ gebuehr13 .vo2023 34500000 = 469440 ∧
-    rechnung verlassenschaftGeschaetzt 600 true true = 536330 ∧
-    rechnung verlassenschaftGeschaetzt 600 true true - rechnung verlassenschaft 600 true true = 173370 := by
+    rechnung verlassenschaftGeschaetzt 600 true true .offen = some 536330 ∧ 536330 - 362960 = 173370 := by
   decide
 
 /-- Ersatz: Kind B zahlt 3 629,60 Euro und fordert von A und C je ein Drittel, 1 209,86 Euro (abgerundet); alle drei Kinder
     sind als Erben zahlungspflichtig (Lesart des Modells, `zahlungspflichtig`). Das Ergebnis hängt nur am Verhältnis der Erbteile
     (ein Drittel); die Eingaben 10 000 000 und 30 000 000 Cent sind Erbteilswerte, nicht die Bemessungsgrundlage. -/
 theorem ersatz_fall :
-    ersatz (rechnung verlassenschaft 600 true true) 10000000 30000000 = 120986 ∧ zahlungspflichtig .erbe = .ja := by decide
+    (rechnung verlassenschaft 600 true true .offen).map (fun g => ersatz g 10000000 30000000) = some 120986 ∧ zahlungspflichtig .erbe = .ja := by decide
 
 end AustrianLawLean.Faelle.Verlassenschaftsgebuehr

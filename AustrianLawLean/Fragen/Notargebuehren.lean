@@ -48,7 +48,7 @@ open GKTG.Amtshandlungen in
     kannte; den Notar trifft kein Verschulden, kein Hof. Zahlen wir für die Nachtragsabhandlung nur den Unterschied der
     Gebühr für 105 000 und 100 000 Euro, also 55,40 Euro? **Antwort:** Nein. Bemessungsgrundlage ist nach § 12 Abs 1 GKTG
     allein das neu hervorgekommene Vermögen: 585,50 Euro. Die „Differenzmethode“ ist nach dem LG Klagenfurt (RKL0000125)
-    seit 2008 nicht mehr gedeckt; eine Entscheidung des OGH dazu ist nicht bekannt. Hätte der Notar das Sparbuch übersehen
+    seit der Novelle BGBl I Nr. 111/2007 nicht mehr gedeckt; eine Entscheidung des OGH dazu ist nicht bekannt. Hätte der Notar das Sparbuch übersehen
     müssen, dürften dem Erben nach dem LG Eisenstadt (RES0000064, zu einer Liegenschaft) keine Mehrkosten entstehen. -/
 theorem frage_nachtrag :
     nachtrag .vo2023 false 10000000 500000 = 58550 ∧ differenzmethode .vo2023 10000000 500000 = 5540 := by decide
