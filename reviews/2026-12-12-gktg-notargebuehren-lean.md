@@ -56,3 +56,13 @@ Kein Fund. Geprüft in der Richtung: `sockel` (Tarif.lean, Z. 258–259, „bis 
 * Keine versteckten Bool-Defaults in den Strukturen (`Betraege13`, `Betraege13Lw`, `Betraege14`, `Verlassenschaft`, `Unternehmen`, `Spielraum`). Bool-Parameter (`antrag`, `hof`, `verlangen`, `imZugeDerTodesfallaufnahme`, `samstagSonntagFeiertag`) sind Pflicht-Eingaben ohne Vorgabe. Kein Wertung→Bool-Projektionsfall; `entfaellt`, `nach13`, `nach14bis17`, `ungewoehnlicheZeit` sind Tatsachenfunktionen.
 * Monotonie-Befunde (`gebuehr13_monoton`, `gebuehr14_monoton`, `mit12a_nie_hoeher`) prüfen tatsächlich die beschriebene Richtung (ohne `≥`-Verdrehung).
 * Die Zahlen aller Grenzbeispiele in den Docstrings (Tarif.lean, Amtshandlungen.lean, Fragen, Fall) stimmen mit den jeweiligen `decide`-Aussagen überein; die Konsistenz mit dem Gesetzestext (RIS) ist nicht geprüft.
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2.1 Spielräume | Randpunkte als Lesart im Docstring von `Spielraum`, `erhoehung5`, `ermaessigung6` genannt. |
+| Klasse 2.2 Zuschlag § 21 | `zuschlag21` als Betrag „wenn der Zuschlag greift“ beschrieben; der Fall führt die Zeit über `erhoehungUmHaelfte` ein (`rechnung` mit Zeit, Verlangen, Wertung). |
+| Klasse 2.3 § 19 | Beschränkung auf §§ 14 bis 17 als Lesart gekennzeichnet, `none` als „Modell sagt es nicht“. |
+| Klasse 3.1 bis 3.7 | Befunde nennen ihre Annahmen (Definition statt Rechenergebnis, Lesart bei § 12a, Materialien statt Deutung, Analogie und Lesart im Fall). |
+| Klasse 4.1 bis 4.8 | Prosa angeglichen (nur im Gesetzestext genau doppelt; „mit der Zuschlagsformel nachgerechnet“; Unternehmensabzug; Fragen genauer). |
