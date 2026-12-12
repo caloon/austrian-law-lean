@@ -92,7 +92,7 @@ Zitate:
   Liegenschaften in der Regel den dreifachen Einheitswert (`liegenschaftswert`). Satz: `vfgh_einheitswert_beispiel`
   (**Anwendung**).
 * **OGH 9. 6. 1998, 1 Ob 25/98b** (RS0110031, `ECLI:AT:OGH0002:1998:RS0110031`): „Zu den am Verfahren unmittelbar
-  Beteiligten gehören auch Pflichtteilsberechtigte Erben.“ Satz: `pflichtteilsberechtigter_erbe_zahlt`.
+  Beteiligten gehören auch Pflichtteilsberechtigte Erben.“ Im Entscheidungstext: „Dazu gehören auch Pflichtteilsberechtigte […] und somit zweifelsfrei auch Erben.“ Satz: `pflichtteilsberechtigter_erbe_zahlt`.
 * **OGH 3. 6. 2025, 2 Ob 67/25d** (RS0135467, `ECLI:AT:OGH0002:2025:RS0135467`): „Der Anspruch des Erben nach § 24 Abs 2 GGG
   auf anteiligen Ersatz der von ihm entrichteten Gerichtsgebühren ist kein verfahrensrechtlicher Kostenersatzanspruch,
   sondern ein materiell-rechtlicher Regressanspruch, der im Klagsweg geltend zu machen ist. Aufgrund der identen
@@ -101,6 +101,13 @@ Zitate:
   Gebühr zahlt, kann von jedem anderen den Teil verlangen, der „auf das ihnen zustehende Vermögen entfällt“ (`ersatz`,
   `ersatz_beispiel`). Dass der Teil im Verhältnis der Werte zu berechnen ist, ist eine **Lesart** des Modells. Der
   Rechtssatz spricht vom Erben als Zahler; für andere Zahler (etwa Antragsteller) ist die Analogie nicht entschieden.
+  Gelesen im Entscheidungstext (RIS, 12. 12. 2026): Entschieden wurde der Rückgriff eines Erben gegen einen
+  **Vermächtnisnehmer**, nicht gegen einen Miterben; auf den Rückgriff unter Miterben überträgt das Modell die Regel nach
+  dem Wortlaut des § 24 Abs 2 GGG („von Erben, Vermächtnisnehmern und Pflichtteilsberechtigten“), das ist eine **Lesart**.
+  Der Entscheidungstext sagt zu § 4 GKTG: „Dazu gehören jedenfalls die Erben und auch die Pflichtteilsberechtigten (1 Ob
+  25/98b). Demgegenüber soll Vermächtnisnehmer nach dem Willen des Gesetzgebers keine Zahlungspflicht treffen (ErläutRV 316
+  BlgNR 12. GP 7).“ Das Modell lässt die Zahlungspflicht eines Vermächtnisnehmers gegenüber dem Gerichtskommissär offen
+  (`Rolle.sonstige`).
 * **LG Klagenfurt 30. 3. 2012, 1 R 40/12w** (RKL0000125, `ECLI:AT:LG00729:2012:RKL0000125`; Landesgericht als
   Rekursgericht, kein Höchstgericht): „Die Anwendung der sogenannten "Differenzmethode" zur Bestimmung der
   Gerichtskommissionsgebühr für die Nachtragsabhandlung ist seit der Novellierung des § 12 Abs 1 GKTG durch BGBl I 111/2007
