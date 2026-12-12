@@ -131,8 +131,12 @@ prüfbar und aussagekräftig** ist:
        Für bestehende Module gilt der Ratchet unten: kein Anstieg, bei jeder Berührung abbauen.
      * **Feststehend schlägt offen; Tat- und Rechtsfrage getrennt.** Feststehende Tatbestandsausschlüsse und Mängel werden **vor**
        offenen Wertungen ausgewertet: Steht aus den Tatsachen fest, dass ein Tatbestand ausscheidet oder eine Voraussetzung fehlt,
-       ist das Ergebnis „nein“ bzw. der Mangel, nie „offen“ (#780, #601, #777). Eine Tatfrage (aus den Eingaben berechenbar) und
-       eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in getrennten Feldern oder Schritten geführt.
+       ist das Ergebnis „nein“ bzw. der Mangel, nie „offen“ (#780, #601, #777; #601 und #777 betreffen die Antwort, nicht den
+       Grund). **Feststehend schlägt offen gilt für die praktische Antwort (die `…W`-Sicht); ein Ergebnistyp, der den Grund trägt,
+       darf offen sein, solange der Grund offen ist, und muss dann eine `…W`-Sicht haben** (Paket F, Bericht A1; Vorbilder:
+       `MarkSchG.hatVerbotsrecht`, `NAeG.Namensaenderung.bewilligtW`, `VbVG.Verantwortlichkeit.verantwortlichW`). Eine Tatfrage (aus
+       den Eingaben berechenbar) und eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in
+       getrennten Feldern oder Schritten geführt.
      * **Keine stille Projektion einer Wertung auf `Bool`.** Eine `Wertung` wird nie über `== .ja`, `= .nein`, `| .ja => true` o. ä.
        in ein `Bool` gepresst, wenn `.offen` ein anderes Ergebnis verlangt als `.nein` (#752, #629); dort bleibt der dreiwertige
        Ergebnistyp. Ausgenommen sind Funktionen, die ausdrücklich `…Festgestellt`, `…Feststehend` oder `…Entschieden` heißen.
@@ -225,7 +229,7 @@ prüfbar und aussagekräftig** ist:
    nicht größer als der eingetragene Wert, nur schrumpfen. Die Ausgabe ist eine Liste „Seite | Größe | Grenze“, damit beim Zerlegen
    der Fortschritt sichtbar wird. Schrumpft eine Seite oder fällt sie unter 60 KB, meldet das Gate einen Hinweis, und
    `verify/check_seitengroesse.sh --aktualisieren` schreibt die Liste neu (nur Senken, Seiten fallen heraus, nie eine Aufnahme und nie
-   eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Sitzungsprotokoll `plan`:**
+   eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Gewollte Ausnahme:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` sind absichtlich groß (volle Beispiele, Haralds Entscheidung 12./13. 12. 2026, #922 „not planned“); sie bleiben mit ihrer Größe in der Liste und werden nicht zerlegt. **Sitzungsprotokoll `plan`:**
    `plan.html` wächst mit jedem Eintrag in `PLAN.md`; ein harter Ratchet schlüge bei jeder Ergänzung an. Sie steht deshalb unter `"wachsend"`
    in `verify/seitengroesse.json` mit einer **Obergrenze** (220 KB) und einer Begründung und darf bis dahin wachsen. Das Gate meldet, wenn die
    Reserve unter 5 % liegt; dann erledigte Arbeitspakete nach `plan-archiv/` auslagern (Abschnitt 2, Quelle B Nr. 3) oder die Seite zerlegen
