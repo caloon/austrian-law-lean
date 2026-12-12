@@ -43140,7 +43140,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Schulorganisation.lean",
         "AustrianLawLean/SchOG/Grundsatz.lean",
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ]
     },
     {
@@ -43151,7 +43152,8 @@
       "dokumentnummer": "NOR40275485",
       "dateien": [
         "AustrianLawLean/SchOG/Grundsatz.lean",
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ]
     },
     {
@@ -43391,7 +43393,8 @@
       "dokumentnummer": "NOR40228131",
       "dateien": [
         "AustrianLawLean/SchOG/Festlegung.lean",
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ],
       "historisch": [
         "NOR40150855"
@@ -43534,7 +43537,8 @@
       "nummer": "130e",
       "dokumentnummer": "NOR40275500",
       "dateien": [
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ]
     },
     {
