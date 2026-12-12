@@ -214,6 +214,12 @@ prüfbar und aussagekräftig** ist:
    stehen Zahlen und Daten nur, wo ein Satz sie beweist (etwa `beispiel_entwurf_maengel`); was nur die Ausgabe zeigt, wird in der Prosa
    nicht wiederholt, damit sie nach einem `--aktualisieren` nicht veraltet.
    Jede Art von Mangel soll in mindestens einem Bericht der Seite vorkommen (sonst fängt der Schnappschuss ihren Text nicht).
+   **3b. Keine großen Seiten (seit 12. 12. 2026, Haralds Vorgabe: „nie so große Seiten, stattdessen auf Unterseiten aufteilen“):** Eine Seite der
+   Webseite ist höchstens rund 60 KB HTML groß (etwa 400 Zeilen Markdown ohne erzeugte Tabellen). Wird sie größer, wird sie zu einer Übersicht
+   mit Unterseiten (Muster: Seite „Fehler“ mit `site/fehler/*.md`, Prüfungsseiten unter „Ausprobieren“, je Eintrag oder Katalog eine Seite,
+   Übersicht mit Kartenliste). Neue Seiten bleiben von Anfang an darunter. Bestehende größere Seiten (Stand 12. 12. 2026: `grundrechte` 181 KB,
+   `plan` 172 KB, `befunde` 88 KB, `faelle` 66 KB; `karte` mit eingebetteten Daten 1,7 MB) werden schrittweise zerlegt (Issues #917, #918, #919);
+   der Bau soll die Größe prüfen (#918). Beim Zerlegen darf nichts verloren gehen (Zählungen, Querverweise, Inhaltsverzeichnis, Navigation).
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
    und muss am Ende der Sitzung `0 offen.` melden.
