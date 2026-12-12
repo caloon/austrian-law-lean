@@ -83,14 +83,22 @@ theorem frage_kostenbeitrag :
 open PKG.Standardprodukt in
 /-- **Frage:** Ab 1. Jänner 2028 gibt es ein Standardprodukt zur Übertragung von Vorsorgeansprüchen. Kann ich meine
     Abfertigung schon mit einer Beendigung meines Arbeitsverhältnisses am 31. Dezember 2027 kostenfrei dorthin übertragen?
-    **Antwort:** Nein, in der Lesart des Modells: der Rechtsanspruch nach § 17 Abs 4 BMSVG in der Fassung ab 2028 besteht bei einer
-    Beendigung ab dem 1. Jänner 2028 (und nicht in den Fällen des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig,
-    `anspruch_uebertragung_stichtag`). § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten, eine Übergangsregel
-    steht dort nicht; ob eine Beendigung am 31. Dezember 2027 mit Verfügungsfrist in 2028 erfasst ist, bleibt offen. Die
-    bis 2027 geltende Überweisung an eine Pensionskasse, bei der man schon Berechtigter ist (§ 17 Abs 1 Z 4 lit b BMSVG), bleibt
-    davon unberührt. -/
+    **Antwort:** Das hängt davon ab, wann ich die Übertragung verlange, und, wenn ich sie erst 2028 verlange, von einer offenen
+    Rechtsfrage. Verlange ich sie noch 2027 (etwa am 20. Dezember 2027), besteht der Rechtsanspruch nach § 17 Abs 4 BMSVG
+    in der Fassung ab 2028 nach keiner Anknüpfung, denn die Fassung gilt erst ab dem 1. Jänner 2028. Ist die Beendigung am
+    31. Dezember 2027 und verlange ich die Übertragung am 15. Jänner 2028, ist das Ergebnis **offen**: § 73 Abs 43 BMSVG nennt
+    nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel, und ob „bei Beendigung des Arbeitsverhältnisses“ den
+    Tag der Beendigung (dann nein) oder den der Verfügung (dann ja) meint, entscheiden Wortlaut und Materialien nicht
+    (`beendigung_2027_verfuegung_2028`). Beende ich das Arbeitsverhältnis ab dem 1. Jänner 2028, besteht der Anspruch (außer
+    in den Fällen des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig, `anspruch_uebertragung_stichtag`). Die bis 2027
+    geltende Überweisung an eine Pensionskasse, bei der man schon Berechtigter ist (§ 17 Abs 1 Z 4 lit b BMSVG), bleibt davon
+    unberührt. -/
 theorem frage_standardprodukt :
-    anspruchUebertragung ⟨2027, 12, 31⟩ false = false ∧ anspruchUebertragung ⟨2028, 1, 1⟩ false = true := by
+    anspruchUebertragungW .offen ⟨2027, 12, 31⟩ ⟨2027, 12, 20⟩ false = .nein ∧
+    anspruchUebertragungW .offen ⟨2027, 12, 31⟩ ⟨2028, 1, 15⟩ false = .offen ∧
+    anspruchUebertragungW .nein ⟨2027, 12, 31⟩ ⟨2028, 1, 15⟩ false = .nein ∧
+    anspruchUebertragungW .ja ⟨2027, 12, 31⟩ ⟨2028, 1, 15⟩ false = .ja ∧
+    anspruchUebertragungW .offen ⟨2028, 1, 1⟩ ⟨2028, 1, 15⟩ false = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Pensionskasse

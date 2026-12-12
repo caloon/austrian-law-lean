@@ -44,9 +44,11 @@ der Todeserklärung ihre Mutter überlebt, und was gilt für die beiden Ehen?
   Bergsteigerin 2029 lebend auftaucht, steht fest, dass sie die Mutter überlebt hat. Die Widerlegung selbst ist nicht
   modelliert: Der Satz nimmt statt des Todestags der Todeserklärung die bewiesene Reihenfolge als Eingabe. Die Folgen
   für die Verlassenschaft sind nicht modelliert.
-* **Die neue Ehe bleibt, die alte ist aufgelöst (`fall_ehen`).** Da weder der Ehemann noch seine neue Ehefrau wussten,
+* **Die neue Ehe bleibt, die alte ist aufgelöst (`fall_ehen`, `fall_ehen_ohne_aufhebung`).** Da weder der Ehemann noch seine neue Ehefrau wussten,
   dass die Bergsteigerin lebt, ist die neue Ehe nicht deshalb nichtig (§ 43 Abs 1 EheG); die frühere Ehe bleibt
-  aufgelöst, auch wenn die Todeserklärung aufgehoben wird (§ 43 Abs 2). Der Ehemann kann die Aufhebung der neuen Ehe
+  aufgelöst, auch wenn die Todeserklärung aufgehoben wird (§ 43 Abs 2; dann am 1. Juni 2028, dem Tag der Eheschließung).
+  Auch vor der Aufhebung ist sie aufgelöst; nur der Tag ist offen: der 14. Februar 2026 nach dem Entscheidungstext zu
+  RS0056367 (Tag der Todeserklärung) oder der 1. Juni 2028 nach dem Wortlaut. Der Ehemann kann die Aufhebung der neuen Ehe
   begehren (§ 44 Abs 1).
 
 ## Verwendete Normen
@@ -128,14 +130,19 @@ theorem fall_auftauchen :
     Todeserklärung), der Ehemann kann die Aufhebung der neuen Ehe begehren. -/
 theorem fall_ehen :
     neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
-    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = .ja ∧
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ = .ja ∧
+    aufloesung ⟨.todeserklaerung, true, false, false⟩ true ⟨2026, 2, 14⟩ ⟨2028, 6, 1⟩ = .am ⟨2028, 6, 1⟩ ∧
     aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true := by
   decide
 
-/-- **Satz (die frühere Ehe vor der Aufhebung der Todeserklärung; Ergänzung des Reviews zu PR #906):** Solange die
-    Todeserklärung nicht aufgehoben ist, liefert das Modell für die frühere Ehe `offen`, nicht `ja` (RS0056367). -/
+/-- **Satz (die frühere Ehe vor der Aufhebung der Todeserklärung; Ergänzung des Reviews zu PR #906, berichtigt in Paket E2):**
+    Solange die Todeserklärung nicht aufgehoben ist, ist die frühere Ehe aufgelöst (`ja`; der Wortlaut des § 43 Abs 2 Satz 1
+    mit der Eheschließung, der Entscheidungstext zu RS0056367 mit der Todeserklärung), der Tag ist offen: der vermutete
+    Todestag 14. 2. 2026 oder die Eheschließung am 1. 6. 2028. Vorher gab das Modell hier `offen` für die Auflösung selbst. -/
 theorem fall_ehen_ohne_aufhebung :
-    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ false = .offen := by
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ = .ja ∧
+    aufloesung ⟨.todeserklaerung, true, false, false⟩ false ⟨2026, 2, 14⟩ ⟨2028, 6, 1⟩ =
+      .tagOffen ⟨2026, 2, 14⟩ ⟨2028, 6, 1⟩ := by
   decide
 
 end AustrianLawLean.Faelle.Verschollen

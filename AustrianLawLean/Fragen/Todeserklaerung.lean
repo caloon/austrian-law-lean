@@ -69,14 +69,17 @@ open EheG.Wiederverheiratung in
 /-- **Frage:** Mein Mann wurde für tot erklärt, ich habe wieder geheiratet. Nun taucht er wieder auf, und das Gericht
     hebt die Todeserklärung auf. Ist meine neue Ehe nichtig? **Antwort:** Nein, nicht deshalb, solange nicht beide
     Ehegatten der neuen Ehe bei der Eheschließung wussten, dass er lebt (§ 43 Abs 1 EheG). Die frühere Ehe bleibt
-    aufgelöst (§ 43 Abs 2). Wusste ich es nicht, kann ich die Aufhebung der neuen Ehe begehren (§ 44 Abs 1). Solange die
-    Todeserklärung nicht aufgehoben ist, liefert das Modell für die frühere Ehe „offen“ (`fruehereEheAufgeloest` mit
-    `false`; Rechtssatz RS0056367, siehe `EheG/Wiederverheiratung.lean`). -/
+    aufgelöst (§ 43 Abs 2). Wusste ich es nicht, kann ich die Aufhebung der neuen Ehe begehren (§ 44 Abs 1). Auch solange die
+    Todeserklärung nicht aufgehoben ist, ist die frühere Ehe aufgelöst (Wortlaut des § 43 Abs 2 und Entscheidungstext
+    zu RS0056367, siehe `EheG/Wiederverheiratung.lean`); offen ist nur der Tag der Auflösung: der vom Gericht festgestellte
+    Todestag oder der Tag meiner Heirat (`aufloesung`). -/
 theorem frage_wiederverheiratung :
     neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
-    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = .ja ∧
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ = .ja ∧
     aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true ∧
-    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ false = .offen := by
+    aufloesung ⟨.todeserklaerung, true, false, false⟩ true ⟨2026, 2, 14⟩ ⟨2028, 6, 1⟩ = .am ⟨2028, 6, 1⟩ ∧
+    aufloesung ⟨.todeserklaerung, true, false, false⟩ false ⟨2026, 2, 14⟩ ⟨2028, 6, 1⟩ =
+      .tagOffen ⟨2026, 2, 14⟩ ⟨2028, 6, 1⟩ := by
   decide
 
 end AustrianLawLean.Fragen.Todeserklaerung
