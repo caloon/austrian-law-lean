@@ -58,7 +58,7 @@ Rechtssätze zu „AStG 1999“ (Ausländerbeschäftigung/Studienrecht, nicht di
   `Ergebnis.ausgenommen`), nie `Ergebnis.offen`.
 * **Offen nur an Z 3 (`anwendbarW_offen_gdw`):** `anwendbarW` ist genau dann offen, wenn alle Voraussetzungen vorliegen, keine
   Tatsachen-Ausnahme besteht und die Wertung zu Z 3 offen ist; die Monotonie und Exaktheit des Offen-Ausgangs hält
-  `pruefen_monoton_exakt` fest.
+  `pruefen_monoton_exakt` fest. Ja genau bei verneinter Z 3: `anwendbarW_ja_gdw`; jede Voraussetzung einzeln: `voraussetzungen_einzeln`.
 * **Auffangstelle ist exklusiv (`zustaendige_auffang_gdw`):** Die Schlichtung für Verbrauchergeschäfte ist genau dann zuständig,
   wenn keine der Fachstellen Z 1 bis 7 zuständig ist; `zustaendige_faelle` entfaltet die Definition (eine Fachstelle der Z 1 bis 7, sonst die Auffangstelle; je Beschwerde höchstens eine Fachstelle ist Annahme).
 
@@ -212,6 +212,16 @@ theorem anwendbarW_offen_gdw (s : Streit) :
   cases hf : festeAusnahme s <;> simp
   cases s.nichtwirtschaftlichAllgemeinesInteresse <;> simp
 
+/-- **Satz (anwendbar genau dann, wenn …):** `anwendbarW` ist genau dann `ja`, wenn alle Voraussetzungen vorliegen, keine
+    Tatsachen-Ausnahme besteht und Z 3 verneint ist. -/
+theorem anwendbarW_ja_gdw (s : Streit) :
+    anwendbarW s = .ja ↔
+      voraussetzungen s = true ∧ festeAusnahme s = none ∧ s.nichtwirtschaftlichAllgemeinesInteresse = .nein := by
+  unfold anwendbarW pruefen
+  cases hv : voraussetzungen s <;> simp
+  cases hf : festeAusnahme s <;> simp
+  cases s.nichtwirtschaftlichAllgemeinesInteresse <;> simp
+
 /-- Ist nichts feststehend ausgeschlossen, hängt das Ergebnis an Z 3 und nur dort: `ja` gibt `ausgenommen .nichtwirtschaftlich`,
     `nein` gibt `anwendbar`, `offen` gibt `offen`. -/
 theorem pruefen_ohne_feste (s : Streit) (hv : voraussetzungen s = true) (hf : festeAusnahme s = none) (w : Wertung) :
@@ -330,6 +340,18 @@ theorem pruefen_beispiele :
     pruefen { beispielOnlineKauf with kaufUnbeweglicheSache := true } = .ausgenommen .immobilienkauf ∧
     pruefen { beispielOnlineKauf with nichtwirtschaftlichAllgemeinesInteresse := .ja } = .ausgenommen .nichtwirtschaftlich ∧
     pruefen { beispielOnlineKauf with nichtwirtschaftlichAllgemeinesInteresse := .offen } = .offen := by decide
+
+/-- Jedes Merkmal des Abs 1 ist Voraussetzung, einzeln: Fehlt der Verbraucher, die Niederlassung des Unternehmers in Österreich, die
+    Entgeltlichkeit oder der Wohnsitz in Österreich oder im EWR, fehlt die Voraussetzung (Gegenprobe: `pruefen_beispiele`). Dazu die
+    praktische Antwort `anwendbarW` an allen Ausgängen (`ja`, `nein` bei fehlender Voraussetzung und bei Ausnahme, `offen`). -/
+theorem voraussetzungen_einzeln :
+    pruefen { beispielOnlineKauf with unternehmerInOesterreich := false } = .voraussetzungFehlt ∧
+    pruefen { beispielOnlineKauf with entgeltlich := false } = .voraussetzungFehlt ∧
+    anwendbarW beispielOnlineKauf = .ja ∧
+    anwendbarW { beispielOnlineKauf with verbraucher := false } = .nein ∧
+    anwendbarW { beispielOnlineKauf with kaufUnbeweglicheSache := true } = .nein ∧
+    anwendbarW { beispielOnlineKauf with nichtwirtschaftlichAllgemeinesInteresse := .ja } = .nein ∧
+    anwendbarW { beispielOnlineKauf with nichtwirtschaftlichAllgemeinesInteresse := .offen } = .offen := by decide
 
 /-- Feststehend schlägt offen, an einem Beispiel: Kaufvertrag über eine Wohnung mit offener Z 3 ist ausgenommen, nicht offen;
     ohne Verbraucher fehlt die Voraussetzung. -/

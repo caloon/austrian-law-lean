@@ -46,11 +46,21 @@ betroffenen Rechte und Ansprüche.“
 * **Einreichfrist (§ 6 Abs 6 Z 4, Lesart):** Eine Frist von `m` Monaten ab dem Vorbringen beim Unternehmer endet nach § 902 Abs 2
   ABGB (gleicher Tag des Zielmonats, fehlender Tag: Monatsletzter, `Datum.plusMonate`). Setzen die Verfahrensregeln eine Frist unter
   zwölf Monaten fest, ist das keine Frist „von zumindest einem Jahr“; das Modell lässt dann keine Ablehnung wegen der Frist zu (Lesart,
-  `unzulaessige_frist_nie_ablehnbar`).
+  `unzulaessige_frist_nie_ablehnbar`). **Vorbehalt:** § 6 Abs 6 letzter Satz („Ablehnungsgründe dürfen den Zugang der Verbraucher zu Verfahren
+  nicht erheblich beeinträchtigen.“) begrenzt auch eine zulässige Frist; `ablehnbarWegenFrist = true` heißt deshalb nur, dass die Frist
+  den Ablehnungsgrund der Z 4 trägt, nicht, dass die Ablehnung im Einzelfall zulässig ist (nicht modelliert).
 * **Löschzeitraum (§ 8 Abs 2, Lesart):** Der Ablauf der drei Jahre ab der Mitteilung ist der Tag, der durch seine Zahl dem Tag der
   Mitteilung entspricht (`Datum.plusJahre`); die drei Monate beginnen am Folgetag und enden mit dem entsprechenden Tag des
   dritten Monats (`Datum.plusMonate`). Ob eine frühere Löschung zulässig ist, sagt der Satz nicht; `nochNichtFaellig` heißt nur,
   dass die Pflicht zur Löschung noch nicht fällig ist.
+* **Hemmung (§ 18, Lesart):** Der Wortlaut nennt „Das Einbringen einer Beschwerde und die gehörige Fortsetzung eines Verfahrens“ als
+  Hemmungsgründe für „Anfang und Fortlauf“. Das Modell verlangt beides zusammen: Bleibt die gehörige Fortsetzung offen, bleibt auch die
+  Hemmung offen (`hemmung`). Eine andere Lesart lässt schon das Einbringen den Anfang hemmen und macht nur den Fortlauf von der gehörigen
+  Fortsetzung abhängig (`EisbBFG/Schlichtung.lean` bildet nur die Fortlaufshemmung ab). Die Rechtsprechung zu § 18 AStG fehlt;
+  der Begriff „gehörig fortgesetzt“ stammt aus § 1497 ABGB, dort **RS0034849**: „Eine gehörige Fortsetzung ist nicht anzunehmen, wenn der
+  Kläger eine ungewöhnliche Untätigkeit an den Tag legt und damit zum Ausdruck bringt, dass ihm an der Erreichung seines Prozesszieles
+  nichts gelegen ist.“ Das gilt für die Klage; die Übertragung auf die Schlichtung ist **Analogie**, kein Rechtssatz zu § 18 AStG
+  (Näheres in `ABGB/VerjaehrungHemmung.lean`).
 * **Verlängerung (§ 14 Abs 2, Lesart):** Der Wortlaut lässt die Verlängerung nur bei „hochkomplexen Streitigkeiten“ zu und nennt
   keine Höchstdauer. Ob eine Mitteilung nach Ablauf der 90 Tage bei einer Verlängerung noch rechtzeitig ist, hängt von der
   gewählten, im Gesetz nicht begrenzten Frist ab und bleibt deshalb ein eigener Ausgang (`verlaengerungOhneGrenze`).
@@ -85,8 +95,9 @@ Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
   (§ 12 Abs 2 Satz 3) sowie Form und Begründung der Verständigung über die Ablehnung (§ 6 Abs 7): Das Modell rechnet nur die Fristen.
 * Was als „vollständige Beschwerde“ gilt (§ 14 Abs 1) und wann Unterlagen „vollständig“ sind (§ 6 Abs 7); die Mitteilung gilt hier als
   Eingabe-Datum.
-* Der Fristablauf an freien Tagen (Samstag, Sonntag, Feiertag, Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen);
-  das Modell rechnet den Tag vor jeder Verschiebung.
+* Der Fristablauf an freien Tagen (Sonntag und Feiertag nach § 903 Satz 3 ABGB für die Abgabe einer Erklärung; Samstag, Sonntag, Feiertag nach
+  Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen); das Modell rechnet den Tag vor jeder Verschiebung.
+* § 6 Abs 6 letzter Satz (Zugang der Verbraucher nicht erheblich beeinträchtigen) bei der Ablehnung wegen der Einreichfrist.
 * Die Länge der Verjährung selbst und die Wirkung der Hemmung auf einzelne Verjährungsfristen (§ 18; Berechnung nach den
   allgemeinen Regeln, `ABGB/VerjaehrungHemmung.lean`); das Modell sagt nur, ob § 18 hemmt.
 * §§ 6 Abs 1 bis 6 (übrige Ablehnungsgründe), 6 Abs 5 und 13 (Kostenbeitrag), 7 (Informationspflichten der AS-Stellen), 9 (Tätigkeitsbericht),
@@ -231,7 +242,9 @@ def einreichfristZulaessig (monate : Nat) : Bool := 12 ≤ monate
     Monaten zulässig ist (`einreichfristZulaessig`: „zumindest“ ein Jahr; Lesart: eine kürzere Frist ist keine Frist im Sinn der Z 4 und trägt
     überhaupt keine Ablehnung, auch nicht nach Ablauf eines Jahres) und die
     Beschwerde nach dem Ende dieser Frist ab dem Vorbringen beim Unternehmer eingereicht wird (Lesart der Rechnung:
-    `Datum.plusMonate`). Dass die Verfahrensregeln die Ablehnung vorsehen, ist vorausgesetzt („kann vorgesehen werden“). -/
+    `Datum.plusMonate`). Dass die Verfahrensregeln die Ablehnung vorsehen, ist vorausgesetzt („kann vorgesehen werden“). `true` heißt nur,
+    dass die Frist den Grund der Z 4 trägt; der letzte Satz des Abs 6 („Ablehnungsgründe dürfen den Zugang der Verbraucher zu Verfahren nicht
+    erheblich beeinträchtigen“) ist nicht geprüft. -/
 def ablehnbarWegenFrist (vorgebracht eingereicht : Datum) (monate : Nat) : Bool :=
   einreichfristZulaessig monate && decide (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht)
 
@@ -357,6 +370,9 @@ theorem hemmung_monoton (b z : Bool) : Monoton (fun w : Wertung => hemmung b z w
 
 /-- Eingang am Mittwoch, 6. Jänner 2027. -/
 def eingangBsp : Datum := ⟨2027, 1, 6⟩
+
+/-- Das Beispieldatum ist ein gültiges Datum und ein Mittwoch (Tagesnummer 2 bei Wochentag ab Montag gleich 0). -/
+theorem eingangBsp_gueltig : eingangBsp.gueltig = true ∧ Datum.wochentag eingangBsp = 2 := by decide
 
 /-- Die 90 Tage nach dem 6. Jänner 2027 enden am Dienstag, 6. April 2027 (ein Werktag: die Frage einer Verschiebung über freie
     Tage stellt sich nicht); am 6. April noch rechtzeitig, am 7. April nicht mehr; mit Verlängerung bei offener Wertung offen, bei

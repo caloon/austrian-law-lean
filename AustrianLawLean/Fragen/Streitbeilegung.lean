@@ -52,7 +52,9 @@ theorem frage_neunzig_tage :
     Schlichtungsstelle. Darf sie meine Beschwerde wegen Fristversäumnis ablehnen?
     **Antwort:** Nein, wenn ihre Verfahrensregeln überhaupt eine Frist vorsehen: Sie muss „zumindest“ ein Jahr ab dem Vorbringen beim
     Unternehmer betragen (§ 6 Abs 6 Z 4 AStG), und die Beschwerde kommt am letzten Tag des Jahres. Einen Tag später (1. Februar 2028)
-    dürfte sie eine Frist von zwölf Monaten als versäumt behandeln, eine Frist von dreizehn Monaten nicht. -/
+    dürfte sie eine Frist von zwölf Monaten als versäumt behandeln, eine Frist von dreizehn Monaten nicht (ob die Ablehnung im Einzelfall
+    zulässig ist, hängt zusätzlich daran, dass sie den Zugang der Verbraucher zum Verfahren nicht erheblich beeinträchtigt, § 6 Abs 6 letzter
+    Satz; das Modell prüft das nicht). -/
 theorem frage_einreichfrist :
     Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ 12 = false ∧
     Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 12 = true ∧
@@ -73,9 +75,11 @@ theorem frage_hinweis_fehlt :
     Informationspflicht.geldstrafeZulaessig 75000 = true ∧ Informationspflicht.geldstrafeZulaessig 75001 = false := by decide
 
 /-- **Frage:** Hemmt meine Beschwerde bei der Schlichtungsstelle die Verjährung meiner Ansprüche?
-    **Antwort:** Offen, bis feststeht, dass das Verfahren „gehörig fortgesetzt“ wird: Das Einbringen der Beschwerde bei einer
-    zuständigen AS-Stelle und die gehörige Fortsetzung hemmen Anfang und Fortlauf der Verjährung (§ 18 AStG). Bei einer unzuständigen
-    Stelle hemmt § 18 nicht. Wie lange noch Verjährungszeit bleibt, rechnet das Modell nicht. -/
+    **Antwort:** Nach der Lesart des Modells offen, bis feststeht, dass das Verfahren „gehörig fortgesetzt“ wird: Das Einbringen der
+    Beschwerde bei einer zuständigen AS-Stelle und die gehörige Fortsetzung hemmen Anfang und Fortlauf der Verjährung (§ 18 AStG); das
+    Modell verlangt beides zusammen. Nach einer anderen Lesart hemmt schon das Einbringen den Anfang, und nur der Fortlauf hängt an der
+    gehörigen Fortsetzung. Bei einer unzuständigen Stelle hemmt § 18 nicht. Wie lange noch Verjährungszeit bleibt, rechnet das Modell
+    nicht. -/
 theorem frage_hemmung :
     Verfahren.hemmung true true .offen = .offen ∧ Verfahren.hemmung true true .ja = .ja ∧
     Verfahren.hemmung true false .ja = .nein := by decide

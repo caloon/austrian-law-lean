@@ -26,6 +26,12 @@ Geldstrafe bis zu 750 Euro zu bestrafen.“
 * **Pflichten (Lesart der Aufteilung):** Abs 1 trifft den Unternehmer, der sich verpflichtet hat oder verpflichtet ist, AS-Stellen
   einzuschalten (`eingebunden`); Abs 2 knüpft mit „Die in Abs. 1 genannten Informationen“ an dieselbe Lage an; Abs 3 gilt bei jeder
   Streitigkeit ohne Einigung, auch wenn Abs 1 nicht greift (der Wortlaut des Abs 3 nennt keine Einschränkung).
+* **Anwendungsbereich als Eingabe (Vorbehalt):** Das Feld `anwendung` ist das Ergebnis von `Anwendungsbereich.pruefen` für **eine**
+  Streitigkeit (Verbraucher, Wohnsitz, Entgeltlichkeit, Ausnahmen). Die Pflichten des Abs 1 und 2 sind allgemeine Informationspflichten
+  gegenüber „den Verbrauchern“ und hängen nicht von einer einzelnen Streitigkeit ab; das Modell verknüpft sie dennoch mit dem
+  Anwendungsbereich des § 1 (Lesart, gestützt auf den Wortlaut des § 1 Abs 2 „Dieses Bundesgesetz gilt nicht für …“). Für Abs 1 und 2
+  heißt `nein` wegen fehlender Voraussetzung also nur: nicht für diese Streitigkeit; ob der Unternehmer gegenüber anderen Verbrauchern
+  informieren muss, sagt das Modell damit nicht.
 * **Abs 2:** „sofern vorhanden“ bezieht das Modell auf die Website; „gegebenenfalls in den allgemeinen Geschäftsbedingungen“ auf die
   Verwendung allgemeiner Geschäftsbedingungen. Die Anforderung „in klarer, verständlicher und leicht zugänglicher Weise“ ist ein unbestimmter Rechtsbegriff und
   deshalb eine `Wertung` mit der Voreinstellung `offen`.
@@ -197,6 +203,21 @@ theorem darstellung_nur_mit_website_oder_agb :
     verstossW { beispielOhneSeiten with darstellungKlar := .nein } = .nein ∧
     verstossW { beispielOhneSeiten with darstellungKlar := .offen } = .nein ∧
     verstossW { beispielKorrekt with hatAgb := false, inAgb := false, darstellungKlar := .nein } = .ja := by decide
+
+/-- Abs 2 greift auch bei allgemeinen Geschäftsbedingungen allein (ohne Website): nicht klare Darstellung ist ein Verstoß, eine offene
+    Wertung bleibt offen. Falsche Angaben (§ 29) zählen nur in den gebotenen Informationen: beim eingebundenen Unternehmer (Abs 1 und 2) oder
+    ohne Einigung (Abs 3), je allein; ohne beides nicht. Ein nicht eingebundener Unternehmer verletzt Abs 1 und 2 auch dann nicht, wenn
+    Website und Geschäftsbedingungen keine Stelle nennen. -/
+theorem agb_allein_und_falsche_angaben :
+    verstossW { beispielKorrekt with hatWebsite := false, aufWebsite := false, darstellungKlar := .nein } = .ja ∧
+    verstossW { beispielKorrekt with hatWebsite := false, aufWebsite := false, darstellungKlar := .offen } = .offen ∧
+    verstossW { beispielKorrekt with hatAgb := false, inAgb := false, darstellungKlar := .offen } = .offen ∧
+    verstossW { beispielKorrekt with keineEinigung := false, falscheAngaben := true } = .ja ∧
+    verstossW { beispielKorrekt with eingebunden := false, hatWebsite := false, hatAgb := false, falscheAngaben := true } = .ja ∧
+    verstossW { beispielKorrekt with eingebunden := false, keineEinigung := false, hatWebsite := false, hatAgb := false,
+                                     falscheAngaben := true } = .nein ∧
+    verstossW { beispielKorrekt with eingebunden := false, stelleMitWebsiteAngegeben := false, aufWebsite := false,
+                                     inAgb := false } = .nein := by decide
 
 /-- Ein Unternehmer ohne Website und ohne allgemeine Geschäftsbedingungen, der nicht eingebunden ist, die Streitigkeit aber
     nicht beilegen konnte und weder hingewiesen noch seine Teilnahme angegeben hat. -/

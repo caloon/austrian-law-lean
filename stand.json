@@ -371,6 +371,7 @@
       "dokumentnummer": "NOR12018626",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/BTVG/Ruecktritt.lean",
         "AustrianLawLean/EAVG/Rechtsfolge.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
@@ -51944,8 +51945,8 @@
       "nummer": "31",
       "dokumentnummer": "NOR40202323",
       "dateien": [
-        "AustrianLawLean/AStG/Verfahren.lean",
-        "AustrianLawLean/AStG/Informationspflicht.lean"
+        "AustrianLawLean/AStG/Informationspflicht.lean",
+        "AustrianLawLean/AStG/Verfahren.lean"
       ]
     }
   ],

@@ -66,6 +66,8 @@ theorem fall_ergebnis :
     Verfahren.ergebnislage ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false .nein = .verspaetet ∧
     Verfahren.hemmung true true .offen = .offen ∧
     Informationspflicht.verstossW haendler = .ja ∧
-    Informationspflicht.verstossW { haendler with hinweisInForm := true, teilnahmeAngegeben := true } = .nein := by decide +kernel
+    Informationspflicht.verstossW { haendler with hinweisInForm := true, teilnahmeAngegeben := true } = .nein ∧
+    Informationspflicht.verstossW { haendler with hinweisInForm := true } = .ja ∧
+    Informationspflicht.verstossW { haendler with teilnahmeAngegeben := true } = .ja := by decide +kernel
 
 end AustrianLawLean.AStG.Beispielfall
