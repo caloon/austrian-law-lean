@@ -231,6 +231,7 @@ import AustrianLawLean.PSG.Grunderwerb
 import AustrianLawLean.PSG.Privatstiftung
 import AustrianLawLean.UStG.Vermietung
 import AustrianLawLean.Bauordnung
+import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.Faelle.Gartenhaus
 import AustrianLawLean.Fragen.Bauen
@@ -1238,6 +1239,7 @@ import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
 import AustrianLawLean.Faelle.Schulorganisation
 import AustrianLawLean.Fragen.Schulorganisation
+import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
@@ -1247,6 +1249,7 @@ import AustrianLawLean.SchOG.Mindestzahlen
 import AustrianLawLean.SchOG.Schulgeld
 import AustrianLawLean.SchOG.Schulstufen
 import AustrianLawLean.SchOG.Schulversuche
+import AustrianLawLean.SchOG.SchulversucheAllaussagen
 import AustrianLawLean.SchOG.Uebertritt
 import AustrianLawLean.SchOG.Zugang
 import AustrianLawLean.Faelle.Lebensmittel
@@ -1348,11 +1351,13 @@ import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Gutachten
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.Pruefung
+import AustrianLawLean.FSG.PruefungAllaussagen
 import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
 import AustrianLawLean.Fragen.Lenkberechtigung
+import AustrianLawLean.Fragen.Fahrpruefung
 import AustrianLawLean.Praxisfaelle.KontrollintervallDiabetes
 import AustrianLawLean.BVG.Altersgrenzen
 import AustrianLawLean.BVG.Gleichheit
