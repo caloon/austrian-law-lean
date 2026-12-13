@@ -16,3 +16,6 @@ Gegenstand: `AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean`, `AustrianLawL
 | 7 | 3 | SV: nur Einzelgrenzen; Rundung | Im Kopf ausdrücklich: Summe mit AVAB-Erstattung nicht bewiesen; Rundung abwärts genannt; Beispiel für jeden Zweig |
 | 8 | 3 | Beispiele PAB, SV | `example` für PAB (einfach, Grenzen) und SV (Deckel, negative Steuer, Steuer null, Rundung) ergänzt |
 | 9 | 4 | Doppelverneinung bei `uabMonatEuro_mono`; VAB/PAB getrennt | Formulierungen geändert |
+
+Nachtrag (Endprüfung): Die Sätze und die Frage zum Kindermehrbetrag (Zeilen 3 und 5 oben) sind entfernt; Begründung in
+`reviews/2026-12-13-allaussagen-estg-lmsvg-forstg-mschg-pr.md`, Abschnitt „Endprüfung (Nachtrag)“.

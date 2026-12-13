@@ -21,8 +21,6 @@ für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docst
   Zuschlag zusammen) und vom Pensionistenabsetzbetrag (erhöht und einfach) nie mehr, als das Einkommen steigt (Lesart des Einschleifens, Rundung nach Annahme des Moduls).
 * **Unterhaltsabsetzbetrag bei Teilzahlung (`uabErfuellteMonate_*`):** Die Zahl der erfüllten Monate ist höchstens zwölf, sinkt mit der Zahlung nie,
   ist null unter einem vollen Monatsbetrag (bei Monatsbetrag über null), zwölf ab zwölf vollen Monatsbeträgen und nie größer als die gezahlten vollen Monatsbeträge.
-* **Kindermehrbetrag (`kindermehrbetrag_*`):** Tarifsteuer und Kindermehrbetrag ergeben zusammen genau 700 Euro je Kind, solange der Anspruch
-  besteht, mindestens ein Kind da ist und die Tarifsteuer darunter liegt; ab 700 Euro je Kind Tarifsteuer ist er null.
 * **SV-Rückerstattung (`svRueckerstattung_*`):** Sie übersteigt weder den Deckel noch die negative Steuer, ist ohne negative Steuer null
   und sinkt mit den Beiträgen nie. Bewiesen sind nur diese Einzelgrenzen; dass Erstattung des Alleinverdienerabsetzbetrags und SV-Rückerstattung zusammen die
   negative Steuer nicht übersteigen, ist nicht bewiesen. Die Rückerstattung rundet ab (`p * sv / 100`).
@@ -31,6 +29,12 @@ für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docst
 
 Die Wertungen der Voraussetzungen (Alleinverdiener, Anspruch auf Pendlerpauschale, Familienbeihilfe) liegen in `EStG.Absetzbetraege` als
 Parameter; dieses Modul fügt dazu nichts hinzu.
+
+Kindermehrbetrag (§ 33 Abs 7): Dieses Modul enthält dazu keinen Satz. `Absetzbetraege.kindermehrbetragCent` lässt ihn bis zu einer Tarifsteuer
+von 700 Euro **je Kind** zu; der Wortlaut knüpft ihn an „eine Einkommensteuer unter 700 Euro“ und erhöht für jedes weitere Kind nur den Betrag
+(„Dieser Betrag erhöht sich für jedes weitere Kind (§ 106 Abs. 1) um den Betrag von 700 Euro.“, `NOR40279893`). Bei zwei Kindern und einer
+Tarifsteuer zwischen 700 und 1 400 Euro gehen Modell und Wortlaut auseinander; ob die Verwaltungspraxis die Schwelle je Kind rechnet, ist nicht
+geprüft. Allaussagen über das Modell würden diese Lesart festschreiben, bevor sie geklärt ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -258,43 +262,6 @@ theorem uabMonatEuro_mono (b : Betraege) (k : Nat) : uabMonatEuro b k ≤ uabMon
     cases k with
     | zero => simp [uabMonatEuro]
     | succ k => simp only [uabMonatEuro]; rw [Nat.add_mul, Nat.one_mul] ; omega
-
-/-! ## Kindermehrbetrag -/
-
-/-- **Satz (Kindermehrbetrag, Steuer plus Betrag konstant):** Besteht der Anspruch, und liegt die Tarifsteuer unter 700 Euro je Kind, ergeben
-Tarifsteuer und Kindermehrbetrag zusammen genau 700 Euro je Kind; die Tarifsteuer mindert ihn also Euro für Euro. -/
-theorem kindermehrbetrag_summe (kinder t : Nat) (hk : 0 < kinder) (ht : t < 70000 * kinder) :
-    t + kindermehrbetragCent true kinder t = 70000 * kinder := by
-  unfold kindermehrbetragCent
-  simp only [Bool.true_and, Bool.and_eq_true, decide_eq_true_eq, hk, ht, and_self, ite_true]
-  omega
-
-/-- **Satz (Kindermehrbetrag, Schranken):** höchstens 700 Euro je Kind; null ohne Anspruch, ohne Kind oder ab 700 Euro je Kind Tarifsteuer. -/
-theorem kindermehrbetrag_schranken (ber : Bool) (kinder t : Nat) :
-    kindermehrbetragCent ber kinder t ≤ 70000 * kinder ∧
-    (ber = false → kindermehrbetragCent ber kinder t = 0) ∧
-    (kinder = 0 → kindermehrbetragCent ber kinder t = 0) ∧
-    (70000 * kinder ≤ t → kindermehrbetragCent ber kinder t = 0) := by
-  unfold kindermehrbetragCent
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · split <;> omega
-  · intro h; simp [h]
-  · intro h; simp [h]
-  · intro h
-    have : ¬ (t < 70000 * kinder) := by omega
-    simp [this]
-
-/-- **Satz (Kindermehrbetrag wächst nie mit der Tarifsteuer):** Mehr Tarifsteuer ergibt nie mehr Kindermehrbetrag; wer weniger Tarifsteuer hat, bekommt nie weniger. -/
-theorem kindermehrbetrag_antiton (ber : Bool) (kinder t t' : Nat) (h : t ≤ t') :
-    kindermehrbetragCent ber kinder t' ≤ kindermehrbetragCent ber kinder t := by
-  unfold kindermehrbetragCent
-  split <;> split <;> simp_all <;> omega
-
-/-- Beispiel: Zwei Kinder, Tarifsteuer 0 Euro: 1 400 Euro; Tarifsteuer 500 Euro: 900 Euro; Tarifsteuer 1 400 Euro: nichts. -/
-example :
-    kindermehrbetragCent true 2 0 = 140000 ∧ kindermehrbetragCent true 2 50000 = 90000 ∧
-    kindermehrbetragCent true 2 139999 = 1 ∧ kindermehrbetragCent true 2 140000 = 0 := by
-  decide
 
 /-! ## SV-Rückerstattung -/
 

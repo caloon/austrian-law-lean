@@ -92,3 +92,15 @@ Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 3, Klasse 4: 6
 | Klasse 3 Nr. 3 (`frage_schutzende_februar`) | Antwort nennt `schutz_gdw_tageszahl` für die einschließliche Grenze und beschränkt `modul_gleich_tag` auf gültige Daten ab 2000. |
 | Klasse 4 Nr. 5 (EStG „wächst“) | „sinkt nie“, Voraussetzung Monatsbetrag über null im Kopf. |
 | Klasse 4 Nr. 1, 2, 3, 4, 6 | Prosa-Unschärfen ohne Einfluss auf eine Aussage (Fragen-Theorem prüft nur Einzelpunkt oberhalb; weitere Sätze sind Definitionsentfaltungen); nicht geändert. |
+
+## Endprüfung (Nachtrag)
+
+Bei der Endprüfung wurde § 33 Abs 7 EStG (`NOR40279893`) noch einmal im Wortlaut gelesen: „Ergibt sich […] nach Abs. 1 eine
+Einkommensteuer unter 700 Euro, gilt bei Vorhandensein eines Kindes (§ 106 Abs. 1) Folgendes: Die Differenz zwischen 700 Euro und der
+Einkommensteuer nach Abs. 1 ist als Kindermehrbetrag zu erstatten […]. Dieser Betrag erhöht sich für jedes weitere Kind (§ 106 Abs. 1) um
+den Betrag von 700 Euro.“ Die Schwelle ist danach eine Einkommensteuer unter 700 Euro; der Satz über jedes weitere Kind erhöht den Betrag,
+nicht die Schwelle. Die Begründung in Klasse 2 Nr. 1 oben („entsprechend § 33 Abs 7 Satz 3“) trägt die Schwelle von 700 Euro je Kind
+deshalb nicht. `Absetzbetraege.kindermehrbetragCent` im Ausgangsmodul rechnet mit 700 Euro je Kind; bei zwei Kindern und einer
+Tarifsteuer zwischen 700 und 1 400 Euro weichen Modell und Wortlaut voneinander ab. Die Sätze und die Frage zum Kindermehrbetrag sind
+deshalb aus diesem Beitrag entfernt (Hinweis unter „Nicht modelliert“ in `EStG.AbsetzbetraegeAllaussagen`); das Ausgangsmodul ist
+nicht geändert.
