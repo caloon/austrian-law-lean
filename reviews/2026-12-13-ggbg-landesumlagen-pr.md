@@ -38,3 +38,16 @@ Keine Funde der Klassen 1 bis 3. Keine Definition ist geändert: Die Dateien sin
 * **Fragen (`Fragen/Gemeindegrundabgabe.lean`, `Fragen/Landesumlagen.lean`):** Die Antworten stimmen mit den Sätzen und mit den Definitionen überein: 6,1 v.H. (61 Promille) unzulässig, 61 Cent bei 1000 Cent; Pauschale 125 000 Euro bei 2 Mio. Euro über der Höchstgrenze 120 000 Euro, 120 000 Euro im Rahmen; 50 v.H. nicht erfasst, 51 v.H. erfasst; Tirol nie über 7,66 % (für alle Jahre und Beträge, im Modell); Oberösterreich bei 400 Mio. Euro Ertragsanteilen über dem Rahmen, bei 2 Mrd. Euro im Rahmen, ab 2044 immer im Rahmen; Bezirksumlage 25 v. H. = 10 Mio. Euro, 26 v. H. = 10,4 Mio. Euro nur mit Verordnung. Fachbegriffe entsprechen dem Gesetz („Hundertsatz“, „mehr als 50 vH“, „Pauschalvereinbarungen“). Die Frage zur Pauschale nennt Wortlaut offen, Modell Nein.
 * **Offene Voraussetzung:** Die Angabe in `UmlagenAllaussagen`, die Oö. Normen seien am 13. Dezember 2026 gegen das RIS nachgelesen worden, konnte hier nicht überprüft werden (kein Netz). Die Zitate stimmen mit den Zitaten im Kopf von `LandesAbg/Umlagen.lean` überein.
 * **Beweise:** Nicht kompiliert. Aufbauend auf `omega`, `Nat.div_mul_le_self` und `decide` sind die Beweisansätze plausibel; Beweisfehler wären im Build sichtbar (`lake build --wfail`).
+
+## Erledigung
+
+| Nr | Was getan wurde |
+|----|-----------------|
+| 1 | Befund zur Landesumlage in `site/befunde.md`: „außer Oberösterreich“, Rundung statt „hin und her“, Vorbehalt zur Befristung des FAG 2024. |
+| 2 | Docstrings von `imRahmen_gdw`, `erfasst_gdw`, `hebesatz_ohne_verordnung_gdw`, `hebesatz_mit_verordnung` als Definitionssätze ausgewiesen. |
+| 3 | Kopf von `UmlagenAllaussagen`: Schwelle genau benannt, Unterschreitung mit der bewiesenen Schranke (41 095 890 273 Cent) statt „weit darunter“. |
+| 4 | Kopf: Vorbehalt zur Befristung des FAG 2024 beim ersten Punkt. |
+| 5 | Docstring von `landesumlage_mono`: „in den Ertragsanteilen nicht fallend“. |
+| 6 | `"Landesumlagen"` in `FRAGEN_GRUPPE` (`site/build.py`) eingetragen. |
+
+Zitate beider Module mit `tools/zitate.py` gegen das RIS geprüft (ein Fehlalarm: ein Zitat über einen Zeilenumbruch in § 3 Abs 2 K-GGBG, Wortlaut im Text vorhanden).

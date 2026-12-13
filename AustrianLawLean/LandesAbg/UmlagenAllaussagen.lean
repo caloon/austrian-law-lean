@@ -28,7 +28,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
   `kaernten_staffel_unter_gesetz`, `kaernten_ab_2029`).
 * **Oberösterreich, Festbetrag:** ab 2044 gibt es keinen Festbetrag, die Umlage liegt für jeden Betrag im Rahmen
   (`ooe_ab_2044_im_rahmen`). Bis 2043 hat die Rechnung ohne Rundung die Schwelle 3 Mio. Euro geteilt durch 0,73 Prozentpunkte
-  (410 958 904,11 Euro; in Cent 73 mal Betrag mindestens 3 · 10¹²): ab ihr ist der Rahmen eingehalten (`ooe_ab_schwelle_im_rahmen`); mit 73 mal Betrag + 9999 unter 3 · 10¹² (rund 137 Cent darunter) ist der Rahmen
+  (410 958 904,11 Euro; in Cent 73 mal Betrag mindestens 3 · 10¹²): ab ihr ist der Rahmen eingehalten (`ooe_ab_schwelle_im_rahmen`); mit 73 mal Betrag + 9999 unter 3 · 10¹² (höchstens 41 095 890 273 Cent, 138 Cent unter der Schwelle) ist der Rahmen
   überschritten (`ooe_unter_schwelle_ueber_rahmen`). Dazwischen (`ooe_rundung_nicht_monoton`) hängt das Ergebnis an der
   **Abrundung auf ganze Cent** (Annahme 1 in `Umlagen`, Lesart): Der Rahmen kann bei einem Cent mehr Ertragsanteilen wieder
   überschritten sein.
