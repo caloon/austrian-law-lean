@@ -36,7 +36,7 @@ Vorfrage ist der Versammlungsbegriff (`VersG.Begriff`).
   Auch nach der StVO braucht Frau Berger auf dem Gehsteig im Modell weder Bewilligung noch Anzeige. Das
   stützt sich auf VwGH 92/02/0204, der das Verteilen politischer Flugblätter durch eine einzelne Person
   betraf; für ein Schild ist es **Analogie** (keine Entscheidung gefunden), und es nimmt einen aktuellen Anlass
-  und eine nur ganz geringfügige Beeinträchtigung an (Eingaben `aktuellerAnlass`, `geringfuegig`).
+  und eine nur ganz geringfügige Beeinträchtigung an (Eingaben).
 * **Variante B: Fünf Personen sind noch keine Versammlung (`variante_b_keine_versammlung`):** Auf die
   Zahl kommt es nicht an, sondern auf das gemeinsame Wirken. Wer nur seine Meinung mitteilt, ohne mit
   anderen etwas zu erörtern oder zu tun, veranstaltet keine Versammlung (B706/89); die Strafe war
@@ -224,7 +224,7 @@ theorem teilnehmer_nie_strafbar :
     Anzeige genau dann rechtzeitig im Sinn von `VersG.Anzeige`, wenn Fall 7.2 (`angezeigtRechtzeitig`)
     sie als rechtzeitig wertet. -/
 theorem bruecke_fall_7_2 (a : Anzeige) (h : Nat) (hb : a.beginn = a.einlangen + 60 * h) :
-    rechtzeitig false a = Versammlung.angezeigtRechtzeitig { stundenVorherAngezeigt := h } := by
+    rechtzeitig false a = Versammlung.angezeigtRechtzeitig { stundenVorherAngezeigt := h, genanntesZiel := none } := by
   simp only [rechtzeitig, fristStunden, Versammlung.angezeigtRechtzeitig]
   have : (a.einlangen + 48 * 60 ≤ a.beginn) ↔ (48 ≤ h) := by omega
   exact decide_eq_decide.mpr this

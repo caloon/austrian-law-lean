@@ -29,6 +29,15 @@ mit Text gelesen). Das Modul rechnet nur den Ablauf nach dem Wortlaut; die Recht
 * **OGH RS0018340** (`ECLI:AT:OGH0002:1949:RS0018340`): „Der Ausdruck "festsetzen" ist nicht wörtlich zu nehmen. Dem Gesetze ist Genüge getan,
   wenn der nichtsäumige dem säumigen Vertragspartner eine angemessene Frist zur Nachholung seiner Leistung tatsächlich gewährt hat.“ Das Modell
   kennt die Nachfrist deshalb als Ereignis mit Anfang und Ende (`Ereignisart.nachfristGesetzt`), nicht als Förmlichkeit.
+* **Zur Frage, ob eine vor dem Ende der Leistungszeit gesetzte Nachfrist zählt (#740): kein Rechtssatz gefunden.** Abgefragt (Justiz, Norm `ABGB §918`)
+  mit den Suchworten »Nachfrist vor Fälligkeit«, »Nachfristsetzung Fälligkeit«, »Nachfrist Verzug Eintritt«, »Nachfristsetzung vorzeitig«,
+  »Nachfrist verfrüht«, »Nachfrist noch nicht fällig«: kein Rechtssatz sagt, ob eine Nachfrist genügt, die vor dem Ende der Leistungszeit endet oder gesetzt wird.
+  Gelesen (Rechtssatz im Volltext) und nur als Hinweise auf die Lesart verwendet, nicht als Entscheidung der Frage: **RS0018385** („Bei der Beurteilung der
+  Angemessenheit der Nachfrist kommt auch deren Verhältnis zur ursprünglichen Lieferzeit in Betracht. Die Nachfrist dient nur zur Beschleunigung und Vollendung der
+  bereits vorbereiteten Erfüllung, nicht aber zur Bewirkung einer noch gar nicht in Angriff genommenen Erfüllung.“) und **RS0018336** (sinngemäß: Befand sich der
+  Beklagte zur Zeit der Klagszustellung im Verzug, steht ihm eine von diesem Zeitpunkt an zu berechnende angemessene Nachfrist offen; sie knüpft an den Verzug an,
+  sagt aber nichts über eine Nachfrist vor dem Verzug). **RS0024465** betrifft nur den Rücktritt ohne Nachfrist, wenn der Schuldner schon vor der Fälligkeit zu
+  erkennen gibt, dass er nicht erfüllen will oder kann; das ist die nicht modellierte Ausnahme (siehe unten), nicht die vorzeitige Nachfrist.
 * **Nicht übernommen** (siehe „Nicht modelliert“): OGH RS0018371 (Nachfristsetzung kann unterbleiben, „da sie sinnlos wäre“, wenn der Vertragspartner die Erfüllung
   ausdrücklich verweigert oder durch sein Verhalten vereitelt hat), RS0018428 (keine Nachfristsetzung, wenn der Schuldner zur Erfüllung auf die bedungene Weise nicht
   bereit ist), RS0018400 (keine Nachfristsetzung, wenn der Beklagte offensichtlich nicht in der Lage war, die Erfüllung nachzuholen) und RS0018395 („Rücktritt ohne Nachfrist
@@ -44,7 +53,7 @@ Der Ablauf ist die Pflichten-Schablone (`Grundlagen/Pflichtschablone.lean`), zwe
    Setzung, Ende das Ende der Nachfrist).
 3. **Voraussetzungen des Rücktritts** (`Lage.ruecktrittsvoraussetzungen`, eine `Wertung`): entgeltlicher Vertrag (`entgeltlich`), die Leistung nicht
    zur gehörigen Zeit erfüllt (Zustand `nein`), die Rücktrittsandrohung (`androhung`), und eine **angemessene** Nachfrist (`nachfristAngemessen`),
-   die **fruchtlos** abgelaufen ist (Zustand der Nachholung `nein`). Die Verknüpfung ist das Kleene-Und: Eine offene Wertung macht das Ergebnis
+   die **fruchtlos** abgelaufen ist (Zustand der Nachholung `nein`) und **nach der Leistungszeit gesetzt** wurde (Lesart, `Lage.nachfristNachLeistungszeit`). Die Verknüpfung ist das Kleene-Und: Eine offene Wertung macht das Ergebnis
    offen, ein feststehendes `nein` macht es `nein`.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
@@ -61,9 +70,11 @@ Wer die Wertungen auf `ja` und `nein` setzt, nennt die Annahme dort, wo der Lese
 * **Wer in der Nachfrist leistet, beendet den Rücktritt (`nachholung_in_nachfrist_vermeidet_ruecktritt`):** Liegt die Leistung zwischen der Setzung und dem
   Ende der einzigen Nachfrist, sind die Voraussetzungen nie erfüllt. Eine Leistung nach dem Ende der Nachfrist heilt nichts (`beispiel_ablauf`).
 * **Genau die Merkmale entscheiden (`ruecktritt_ja_iff`):** `ja` genau dann, wenn Entgeltlichkeit, Androhung und Angemessenheit `ja` sind, die Leistung
-  verletzt ist und eine Nachfrist fruchtlos abgelaufen ist.
+  verletzt ist und eine nach der Leistungszeit gesetzte Nachfrist fruchtlos abgelaufen ist.
 * **Grenzen der Nachfrist (`ruecktritt_nach_fruchtloser_nachfrist`, `ruecktritt_am_letzten_tag_nicht`):** Am letzten Tag der Nachfrist sind die Voraussetzungen
   nie `ja` (je nach Wertungen `nein` oder `offen`); am Tag danach ohne Leistung (und mit allen Wertungen entschieden) sind sie erfüllt.
+* **Eine Nachfrist vor dem Ende der Leistungszeit gibt nie `ja` (`vorzeitige_nachfrist_nie_ja`, `ruecktritt_nach_fruchtloser_nachfrist`):** Wurde die Nachfrist
+  am oder vor dem letzten Tag der Leistungszeit gesetzt, sind die Voraussetzungen nie `ja` (Lesart, siehe unten); gesetzt nach dem Ende der Leistungszeit gilt `ruecktritt_ja_iff` wie bisher.
 * **Monotonie (`ruecktritt_mono`, `ruecktritt_bestimmt_bleibt`):** Entscheidet man offene Wertungen, verfeinert sich das Ergebnis; ein entschiedenes Ergebnis
   bleibt gleich (Anschluss an `Wertung.bestimmt_bleibt`).
 * **Das Diagramm zeigt den Zustand (`ablauf_diagramm_aufbau`):** sechs Knoten, genau einer markiert; Beispiel in `ablaufBeispiel`.
@@ -77,9 +88,13 @@ Wer die Wertungen auf `ja` und `nein` setzt, nennt die Annahme dort, wo der Lese
   Das Modell verlangt immer die Nachfrist und wertet ihr Ausbleiben als `nein`, nicht als „entbehrlich“.
 * Dass die Rücktrittserklärung die Nachfristsetzung begleitet, ist die Wertung `androhung`; wann genau (am selben Tag, im selben Schreiben) erklärt wird, rechnet
   das Modell nicht. Mehrere Nachfristen: Das Modell nimmt jede als Möglichkeit und wertet sie mit Kleene-Oder (`nachfristFruchtlos`).
-* Dass die Nachfrist **erst nach Ablauf der Leistungszeit** gesetzt wird: Das Modell verlangt es nicht. Eine Nachfrist, die vor dem Ende der Leistungszeit gesetzt und
-  fruchtlos abgelaufen ist, zählt wie jede andere (Probe: Leistungszeit bis 31. 3. 2027, Nachfrist 10. bis 20. 3. 2027, Stichtag 1. 4. 2027 ergibt `ja`). Abs 1 spricht von
-  einer Frist „zur Nachholung“; ob eine vorzeitig gesetzte Frist genügt, haben wir nicht untersucht (Issue-Kandidat im Review).
+* **Lesart zur vorzeitigen Nachfrist (#740, ersetzt die frühere Annahme »zählt wie jede andere«):** Abs 1 verlangt eine angemessene „Frist zur Nachholung“, und
+  »Nachholung« setzt eine Leistung voraus, die zur gehörigen Zeit nicht erbracht wurde (die erste Voraussetzung des Abs 1). Eine Nachfrist, die am oder vor dem letzten Tag der
+  Leistungszeit (`Lage.leistung`, Ende) gesetzt wird, holt nach dem Wortlaut noch nichts nach: Die Leistungszeit läuft noch. Das Modell zählt sie deshalb **nicht** als
+  Nachfrist des Rücktritts, sondern nennt das Ergebnis `offen` (`Lage.nachfristNachLeistungszeit`), nicht `nein`: Die Rechtsprechung entscheidet die Frage nicht (siehe oben), und
+  ein `nein` wäre eine Entscheidung ohne Beleg. Die frühere Probe (Leistungszeit bis 31. 3. 2027, Nachfrist 10. bis 20. 3. 2027, Stichtag 1. 4. 2027) ergab `ja`; sie ergibt jetzt `offen`
+  (`beispiel_vorzeitige_nachfrist`). Eine Nachfrist, die erst **am Tag nach** dem Ende der Leistungszeit gesetzt wird, zählt (`beispiel_grenze_leistungszeit`). Verwandt ist #741
+  (Gemini: ständige Rechtsprechung zur purgatio morae, ohne Fundstelle; im RIS nicht gefunden, bleibt offen); es ist nicht Gegenstand dieser Lesart.
 * Eine Leistung nach dem Ende der Leistungszeit, aber **vor** der Setzung der Nachfrist: Sie zählt für die Nachholung nicht (`vorzeitig` bleibt `offen`), das Ergebnis ist `offen`, nicht `nein`.
 * Eine Mahnung (kein Merkmal des Abs 1, deshalb keine Voraussetzung), Verzug im Sinn des Schuldnerverzugs und das Fristende bei Samstag, Sonntag oder Feiertag.
 
@@ -144,19 +159,36 @@ def nachfristen (evs : List (Ereignis Handlung)) (s : Datum) : List (Datum × Da
     | .nachfristGesetzt bis => if Datum.le e.tag s then some (e.tag, bis) else none
     | _ => none
 
-/-- Ist eine angemessene Nachfrist fruchtlos abgelaufen? Kleene-Oder über alle Nachfristen: `angemessen` und die Nachholung nicht erfüllt
-    (`nicht` des Zustands). Ohne Nachfrist `nein`. -/
+/-- **Lesart (#740):** Zählt eine am Tag `g` gesetzte Nachfrist als „Frist zur Nachholung“ im Sinn des Abs 1? `ja`, wenn sie **nach** dem letzten Tag der Leistungszeit
+    (`leistung.ende`) gesetzt wurde; sonst `offen`: Eine Nachfrist, die am oder vor dem letzten Tag der Leistungszeit gesetzt wird, holt nach dem Wortlaut noch nichts nach, und
+    ob sie trotzdem genügt, entscheidet die Rechtsprechung nicht (siehe Kopf). Nie `nein`: Dafür gibt es keinen Beleg. Das ist ein Tag-Vergleich (Tatsache), dessen Folge die
+    offene Rechtsfrage ist. -/
+def Lage.nachfristNachLeistungszeit (l : Lage) (g : Datum) : Wertung :=
+  if Datum.lt l.leistung.ende g then .ja else .offen
+
+/-- Ist eine angemessene Nachfrist fruchtlos abgelaufen? Kleene-Oder über alle Nachfristen: nach der Leistungszeit gesetzt (`nachfristNachLeistungszeit`),
+    `angemessen` und die Nachholung nicht erfüllt (`nicht` des Zustands). Ohne Nachfrist `nein`. -/
 def Lage.nachfristFruchtlos (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) : Wertung :=
   oderListe ((nachfristen evs s).map fun n =>
-    Wertung.und l.nachfristAngemessen (Wertung.nicht ((l.nachholung n.1 n.2).zustand evs s)))
+    Wertung.und (l.nachfristNachLeistungszeit n.1)
+      (Wertung.und l.nachfristAngemessen (Wertung.nicht ((l.nachholung n.1 n.2).zustand evs s))))
 
 /-- **Die Voraussetzungen des Rücktritts nach § 918 Abs 1 ABGB (im Modell):** Kleene-Und aus Entgeltlichkeit, Leistung nicht zur gehörigen Zeit
-    (Zustand `nein`), Androhung und fruchtlos abgelaufener angemessener Nachfrist. `ja` heißt: alle Merkmale des Modells sind erfüllt; `nein`: eines steht
+    (Zustand `nein`), Androhung und fruchtlos abgelaufener angemessener Nachfrist, die nach der Leistungszeit gesetzt wurde (Lesart #740). `ja` heißt: alle Merkmale des Modells sind erfüllt; `nein`: eines steht
     fest nicht; `offen`: das Modell entscheidet nicht (nie als „Rücktritt möglich“ zu lesen). -/
 def Lage.ruecktrittsvoraussetzungen (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) : Wertung :=
   Wertung.und l.entgeltlich
     (Wertung.und (Wertung.nicht (l.leistung.zustand evs s))
       (Wertung.und l.androhung (l.nachfristFruchtlos evs s)))
+
+/-- Die Lesart ist `ja` genau dann, wenn die Nachfrist nach dem letzten Tag der Leistungszeit gesetzt wurde; sonst `offen`, nie `nein`. -/
+theorem nachfristNachLeistungszeit_eq (l : Lage) (g : Datum) :
+    (l.nachfristNachLeistungszeit g = .ja ↔ Datum.lt l.leistung.ende g = true) ∧
+    (Datum.lt l.leistung.ende g = false → l.nachfristNachLeistungszeit g = .offen) := by
+  unfold Lage.nachfristNachLeistungszeit
+  constructor
+  · by_cases h : Datum.lt l.leistung.ende g = true <;> simp [h]
+  · intro h; simp [h]
 
 theorem mem_nachfristen {evs : List (Ereignis Handlung)} {s g bis : Datum} (h : (g, bis) ∈ nachfristen evs s) :
     (⟨g, .nachfristGesetzt bis⟩ : Ereignis Handlung) ∈ evs ∧ Datum.le g s = true := by
@@ -176,13 +208,14 @@ theorem mem_nachfristen {evs : List (Ereignis Handlung)} {s g bis : Datum} (h : 
 
 /-- **Satz (Merkmale):** Die Voraussetzungen sind `ja` genau dann, wenn der Vertrag entgeltlich ist, die Leistung nicht zur gehörigen Zeit
     erfüllt wurde (Zustand `nein`), die Androhung vorliegt und eine Nachfrist besteht, die angemessen ist und deren Nachholung verletzt
-    ist (Zustand `nein`). -/
+    ist (Zustand `nein`) und die nach dem letzten Tag der Leistungszeit gesetzt wurde (Lesart #740). -/
 theorem ruecktritt_ja_iff (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) :
     l.ruecktrittsvoraussetzungen evs s = .ja ↔
       l.entgeltlich = .ja ∧ l.leistung.zustand evs s = .nein ∧ l.androhung = .ja ∧
-      ∃ n ∈ nachfristen evs s, l.nachfristAngemessen = .ja ∧ (l.nachholung n.1 n.2).zustand evs s = .nein := by
+      ∃ n ∈ nachfristen evs s, Datum.lt l.leistung.ende n.1 = true ∧ l.nachfristAngemessen = .ja ∧
+        (l.nachholung n.1 n.2).zustand evs s = .nein := by
   unfold Lage.ruecktrittsvoraussetzungen Lage.nachfristFruchtlos
-  simp only [Pflicht.und_eq_ja, Pflicht.nicht_eq_ja, oderListe_eq_ja, List.mem_map]
+  simp only [Pflicht.und_eq_ja, Pflicht.nicht_eq_ja, oderListe_eq_ja, List.mem_map, (nachfristNachLeistungszeit_eq l _).1]
 
 /-- **Satz (Wer rechtzeitig leistet, gibt keinen Rücktrittsgrund):** Ist die Pflicht zur Erfüllung zum Stichtag erfüllt (`ja`), ist das Ergebnis `nein`,
     gleich wie die übrigen Wertungen ausfallen, auch wenn sie alle offen sind: ein feststehender Mangel schlägt Offen. -/
@@ -199,7 +232,7 @@ theorem nachholung_in_nachfrist_vermeidet_ruecktritt (l : Lage) (evs : List (Ere
     (h1 : Datum.le g t = true) (h2 : Datum.le t bis = true) (h3 : Datum.le t s = true) :
     l.ruecktrittsvoraussetzungen evs s ≠ .ja := by
   intro h
-  obtain ⟨_, _, _, n, hn', _, h5⟩ := (ruecktritt_ja_iff l evs s).1 h
+  obtain ⟨_, _, _, n, hn', _, _, h5⟩ := (ruecktritt_ja_iff l evs s).1 h
   rw [hn] at hn'
   simp only [List.mem_singleton] at hn'
   subst hn'
@@ -230,7 +263,11 @@ theorem ruecktritt_mono {l l' : Lage} (h : Lage.Verfeinert l l') (evs : List (Er
   refine Wertung.und_mono h.entgeltlich (Wertung.und_mono (Wertung.nicht_mono (Pflicht.zustand_mono h.leistung evs s))
     (Wertung.und_mono h.androhung (oderListe_map_mono _ _ _ ?_)))
   intro n _
-  refine Wertung.und_mono h.nachfristAngemessen (Wertung.nicht_mono (Pflicht.zustand_mono ?_ evs s))
+  have hz : l'.nachfristNachLeistungszeit n.1 = l.nachfristNachLeistungszeit n.1 := by
+    unfold Lage.nachfristNachLeistungszeit
+    rw [h.leistung.ende]
+  refine Wertung.und_mono (hz ▸ Wertung.verfeinert_refl _) (Wertung.und_mono h.nachfristAngemessen
+    (Wertung.nicht_mono (Pflicht.zustand_mono ?_ evs s)))
   exact ⟨rfl, rfl, rfl, Wertung.verfeinert_refl _, h.hinderungNachfrist⟩
 
 /-- **Satz (bestimmt bleibt bestimmt):** Ist das Ergebnis bei offenen Wertungen schon `ja` oder `nein`, bleibt es bei jeder Entscheidung der
@@ -260,14 +297,14 @@ structure Entschieden (l : Lage) : Prop where
   /-- Kein Hinderungsgrund bei der Nachfrist. -/
   hinderungNachfrist : l.hinderungNachfrist = .nein
 
-/-- **Grenze (Tag nach dem Ende der Nachfrist):** Ist die Leistungszeit vor dem Tag nach dem Ende der Nachfrist abgelaufen, wurde die Nachfrist am Tag `g`
-    gesetzt (`g` nicht nach `bis`) und nie geleistet, sind bei entschiedenen Wertungen die Voraussetzungen des Rücktritts am Tag nach dem Ende der
-    Nachfrist erfüllt (`ja`). -/
+/-- **Grenze (Tag nach dem Ende der Nachfrist):** Wurde die Nachfrist am Tag `g` **nach dem letzten Tag der Leistungszeit** gesetzt (`g` nicht nach `bis`; Lesart #740)
+    und nie geleistet, sind bei entschiedenen Wertungen die Voraussetzungen des Rücktritts am Tag nach dem Ende der Nachfrist erfüllt (`ja`). -/
 theorem ruecktritt_nach_fruchtloser_nachfrist (l : Lage) (hl : Entschieden l) (g bis : Datum) (hg : Datum.le g bis = true)
-    (hz : Datum.lt l.leistung.ende (Datum.folgetag bis) = true) :
+    (hv : Datum.lt l.leistung.ende g = true) :
     l.ruecktrittsvoraussetzungen [⟨g, .nachfristGesetzt bis⟩] (Datum.folgetag bis) = .ja := by
   have hs : Datum.le g (Datum.folgetag bis) = true := le_trans hg (le_of_lt (lt_folgetag bis))
-  refine (ruecktritt_ja_iff l _ _).2 ⟨hl.entgeltlich, ?_, hl.androhung, (g, bis), ?_, hl.nachfristAngemessen, ?_⟩
+  have hz : Datum.lt l.leistung.ende (Datum.folgetag bis) = true := lt_of_lt_of_le hv hs
+  refine (ruecktritt_ja_iff l _ _).2 ⟨hl.entgeltlich, ?_, hl.androhung, (g, bis), ?_, hv, hl.nachfristAngemessen, ?_⟩
   · exact (Pflicht.zustand_nein_iff _ _ _).2 ⟨hz, hl.hinderungLeistung, by simp⟩
   · rw [nachfristen_einzeln g bis _ hs]; simp
   · exact (Pflicht.zustand_nein_iff _ _ _).2 ⟨lt_folgetag bis, hl.hinderungNachfrist, by simp⟩
@@ -277,12 +314,23 @@ theorem ruecktritt_nach_fruchtloser_nachfrist (l : Lage) (hl : Entschieden l) (g
 theorem ruecktritt_am_letzten_tag_nicht (l : Lage) (g bis : Datum) (hg : Datum.le g bis = true) :
     l.ruecktrittsvoraussetzungen [⟨g, .nachfristGesetzt bis⟩] bis ≠ .ja := by
   intro h
-  obtain ⟨_, _, _, n, hn, _, h5⟩ := (ruecktritt_ja_iff l _ _).1 h
+  obtain ⟨_, _, _, n, hn, _, _, h5⟩ := (ruecktritt_ja_iff l _ _).1 h
   rw [nachfristen_einzeln g bis bis hg] at hn
   simp only [List.mem_singleton] at hn
   subst hn
   have := ((Pflicht.zustand_nein_iff _ _ _).1 h5).1
   simp [Lage.nachholung, lt_irrefl] at this
+
+/-- **Satz (Lesart zur vorzeitigen Nachfrist, #740):** Wurde keine der Nachfristen nach dem letzten Tag der Leistungszeit gesetzt (jede am oder vor `leistung.ende`),
+    sind die Voraussetzungen des Rücktritts nie `ja`, gleich wie die Wertungen ausfallen und wann der Stichtag liegt. Das ist die Lesart des Modells (siehe Kopf), keine
+    Entscheidung der Rechtsfrage: Das Ergebnis ist dann `nein` oder `offen`. -/
+theorem vorzeitige_nachfrist_nie_ja (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum)
+    (hv : ∀ n ∈ nachfristen evs s, Datum.lt l.leistung.ende n.1 = false) :
+    l.ruecktrittsvoraussetzungen evs s ≠ .ja := by
+  intro h
+  obtain ⟨_, _, _, n, hn, hlt, _⟩ := (ruecktritt_ja_iff l evs s).1 h
+  rw [hv n hn] at hlt
+  exact Bool.false_ne_true hlt
 
 /-! ### Beispiel (Nicht-Leerheit und Grenzen an Daten) -/
 
@@ -317,6 +365,29 @@ theorem beispiel_ablauf :
 theorem beispiel_nachholung :
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis, ⟨⟨2027, 4, 20⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .nein ∧
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis, ⟨⟨2027, 4, 21⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .ja := by decide +kernel
+
+/-- **Vorzeitige Nachfrist (#740):** Die Nachfrist wurde am 10. März 2027 gesetzt (bis 20. März), also vor dem Ende der Leistungszeit (31. März); am 1. April ist sie
+    abgelaufen, die Leistung nicht erbracht. Früher ergab das `ja`, jetzt `offen` (die Rechtsfrage ist offen, siehe Kopf), nie `ja` (`vorzeitige_nachfrist_nie_ja`). Eine
+    Nachfrist nach der Leistungszeit gibt `ja` (`beispiel_ablauf`). -/
+theorem beispiel_vorzeitige_nachfrist :
+    beispiel.ruecktrittsvoraussetzungen [⟨⟨2027, 3, 10⟩, .nachfristGesetzt ⟨2027, 3, 20⟩⟩] ⟨2027, 4, 1⟩ = .offen ∧
+    ({ beispiel with nachfristAngemessen := .nein } : Lage).ruecktrittsvoraussetzungen
+      [⟨⟨2027, 3, 10⟩, .nachfristGesetzt ⟨2027, 3, 20⟩⟩] ⟨2027, 4, 1⟩ = .nein := by
+  decide +kernel
+
+/-- **Grenze der Leistungszeit (#740), beidseitig:** Eine Nachfrist, die am letzten Tag der Leistungszeit (31. März 2027) gesetzt wird (bis 10. April), gibt am 11. April
+    `offen`; am Tag danach, dem 1. April, gesetzt (bis 10. April), gibt sie am 11. April `ja`. -/
+theorem beispiel_grenze_leistungszeit :
+    beispiel.ruecktrittsvoraussetzungen [⟨⟨2027, 3, 31⟩, .nachfristGesetzt ⟨2027, 4, 10⟩⟩] ⟨2027, 4, 11⟩ = .offen ∧
+    beispiel.ruecktrittsvoraussetzungen [⟨⟨2027, 4, 1⟩, .nachfristGesetzt ⟨2027, 4, 10⟩⟩] ⟨2027, 4, 11⟩ = .ja := by
+  decide +kernel
+
+/-- **Mehrere Nachfristen (#740):** Gibt es neben einer vorzeitigen auch eine nach der Leistungszeit gesetzte, fruchtlos abgelaufene Nachfrist, zählt diese (Kleene-Oder):
+    das Ergebnis ist `ja`. -/
+theorem beispiel_zwei_nachfristen :
+    beispiel.ruecktrittsvoraussetzungen
+      [⟨⟨2027, 3, 10⟩, .nachfristGesetzt ⟨2027, 3, 20⟩⟩, nachfristEreignis] ⟨2027, 4, 21⟩ = .ja := by
+  decide +kernel
 
 /-- **Nicht-Leerheit von `kein_ruecktritt_bei_rechtzeitiger_leistung`:** Die Leistung am 31. März ist rechtzeitig; das Ergebnis ist `nein`, auch wenn alle Wertungen offen
     sind (Lage mit nur der Leistungspflicht, Voreinstellung offen). -/

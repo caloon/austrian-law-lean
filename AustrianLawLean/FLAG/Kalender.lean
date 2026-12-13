@@ -1,5 +1,6 @@
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Familienbeihilfe nach dem Kalender: Altersstufen und Altersgrenzen im Monat (§§ 8 Abs 2, 10 Abs 2 FLAG 1967)
@@ -123,6 +124,23 @@ Monats, dann ein Monat), `lesarten_erster_maerz` (Stufe ab 3 und Altersgrenze 24
   genau `anspruch` mit dem Lebensalter am letzten Tag des Vormonats als `Kind.alter`; nach `mitAblaufVortag` mit dem am
   Monatsersten (`anspruchImMonat_wie_lebensalter_monatserster`). Für Geburtstage am 2. bis 31. eines Monats sind beide
   Stichtage dasselbe Alter, bei Geburt am Monatsersten nicht (`anspruchImMonat_erster_maerz`).
+
+## Sicht über beide Lesarten (Paket I)
+
+`amGeburtstag` bleibt die Lesart des Modells: Sie stützt sich auf VwGH 2601/77 (im RIS als »FamLAG 1967« geführt, dasselbe Gesetz wie das FLAG 1967
+in der damaligen Fassung; Entscheidungstext gelesen am 13. 12. 2026: ein am 1. Juli geborenes Kind, § 5 Abs 1 und § 10 Abs 2, der Geburtstag zählt noch
+zum Anspruch, also der Fall des Monatsersten bei einer Altersgrenze); VwGH 95/08/0240 gilt dem AlVG, nennt 2601/77 ausdrücklich als abweichend und hält das
+Abweichen ohne verstärkten Senat für zulässig, weil das Vorerkenntnis das Familienlastenausgleichsgesetz betraf (ebenfalls gelesen). Rechtsprechung zum FLAG
+für `mitAblaufVortag` gibt es nicht. Neben den
+unveränderten Funktionen stehen `vollendungsmonatLesarten`, `grundbetragImMonatLesarten`, `anspruchImMonatLesarten` (je ein
+`Grundlagen.Lesarten.Lesartergebnis`) und die Sicht `anspruchImMonatW` (`ja`, wenn beide Lesarten einen Anspruchsgrund im Modell sehen,
+`nein`, wenn beide keinen sehen, `offen`, wenn sie verschieden ausgehen; Satz `anspruchImMonatW_offen_gdw`). Die Lesarten gehen genau bei Geburt am
+Ersten eines Monats auseinander (`vollendungsmonatLesarten_einig_gdw`).
+Zahlen (Gitter in Lean, nachgerechnet, nicht als Satz im Repo): alle 730 Geburtstage der Jahre 2002 und 2003 (darunter 24 Monatserste), die 36 Monate
+von Jänner 2025 bis Dezember 2027, erheblich behindert ja oder nein, ohne Berufsausbildung oder im Studium (0 Semester Überschreitung, nicht im ersten
+Studienjahr, mit Leistungsnachweis): 105 120 Eingaben, davon 36 mit verschiedenen Lesarten; die Sicht ist 42 150 Mal `ja`, 62 934 Mal `nein` und
+36 Mal `offen`. Vollendungsmonat des 3., 10., 19. und 24. Lebensjahres für dieselben 730 Geburtstage: 2 920 Eingaben, 96 abhängig (24 Monatserste mal
+vier). Grundbetrag für alle 365 Geburtstage des Jahres 2023 in den 24 Monaten 2025 und 2026: 8 760 Eingaben, 12 abhängig.
 
 ## Nicht modelliert
 
@@ -669,6 +687,74 @@ theorem kuerzungsjahr_erster_jaenner :
     kuerzungEuro 18000 (nachJahrDerVollendung .amGeburtstag ⟨2007, 1, 1⟩ 19 2027) = 788 ∧
     kuerzungEuro 18000 (nachJahrDerVollendung .mitAblaufVortag ⟨2007, 1, 1⟩ 19 2026) = 788 ∧
     kuerzungEuro 18000 (nachJahrDerVollendung .mitAblaufVortag ⟨2007, 1, 2⟩ 19 2026) = 0 := by
+  decide
+
+/-! ## Sicht über beide Lesarten (Paket I)
+
+`amGeburtstag` bleibt die Lesart des Modells (VwGH 2601/77 zum FamLAG); die Funktionen hier ändern keine der bestehenden und wählen
+keine Lesart, sie zeigen nur, wo die Wahl etwas ändert (`Grundlagen.Lesarten`). -/
+
+open Grundlagen.Wertung (Wertung)
+
+/-- Der Vollendungsmonat des `n`-ten Lebensjahres nach beiden Lesarten: erste Lesart `amGeburtstag`, zweite `mitAblaufVortag`. Einig
+    außer bei Geburt am Ersten eines Monats (`vollendungsmonatLesarten_einig_gdw`). -/
+def vollendungsmonatLesarten (geb : Datum) (n : Nat) : Lesarten.Lesartergebnis Nat :=
+  Lesarten.vergleich (vollendungsmonat .amGeburtstag geb n) (vollendungsmonat .mitAblaufVortag geb n)
+
+/-- Der Grundbetrag im Monat `k` (`monatsnummer`) nach beiden Lesarten (erste `amGeburtstag`, zweite `mitAblaufVortag`). -/
+def grundbetragImMonatLesarten (geb : Datum) (k : Nat) : Lesarten.Lesartergebnis Nat :=
+  Lesarten.vergleich (grundbetragImMonat .amGeburtstag geb k) (grundbetragImMonat .mitAblaufVortag geb k)
+
+/-- `anspruchImMonat` nach beiden Lesarten (erste `amGeburtstag`, zweite `mitAblaufVortag`). -/
+def anspruchImMonatLesarten (geb : Datum) (behindert : Bool) (k : Nat) (ausbildung : Option Ausbildung) :
+    Lesarten.Lesartergebnis Anspruch :=
+  Lesarten.vergleich (anspruchImMonat .amGeburtstag geb behindert k ausbildung)
+    (anspruchImMonat .mitAblaufVortag geb behindert k ausbildung)
+
+/-- Sicht auf die Frage »besteht nach dem Modell ein Anspruchsgrund?« (`Anspruch.besteht`): `ja`, wenn beide Lesarten einen Grund
+    sehen, `nein`, wenn beide keinen sehen, `offen`, wenn die Lesarten verschieden ausgehen. `nein` heißt »kein Grund im Modell«
+    (wie bei `Anspruch.besteht`, das für `keinGrundImModell` `false` ist), nicht »kein Anspruch«. -/
+def anspruchImMonatW (geb : Datum) (behindert : Bool) (k : Nat) (ausbildung : Option Ausbildung) : Wertung :=
+  (anspruchImMonatLesarten geb behindert k ausbildung).sichtVon (fun a => Wertung.ofBool a.besteht)
+
+/-- **Satz (einig genau bei Geburt nicht am Monatsersten):** Der Vollendungsmonat ist nach beiden Lesarten genau dann derselbe,
+    wenn nicht am Ersten eines Monats geboren ist; für jedes gültige Geburtsdatum ab dem Jahr 1 und jedes Lebensjahr. -/
+theorem vollendungsmonatLesarten_einig_gdw (geb : Datum) (n : Nat) (hg : geb.gueltig = true) (hj : 1 ≤ geb.jahr) :
+    (vollendungsmonatLesarten geb n).istEinig = true ↔ geb.tag ≠ 1 := by
+  unfold vollendungsmonatLesarten
+  rw [Lesarten.vergleich_einig_gdw]
+  obtain ⟨h1, h2⟩ := lesarten_genau_am_ersten geb n hg hj
+  constructor
+  · intro h h3
+    have := h2 h3
+    omega
+  · intro h
+    exact (h1 h).symm
+
+/-- **Satz (Sicht offen ⇔ Lesarten verschieden):** Die Sicht `anspruchImMonatW` ist genau dann `offen`, wenn die beiden Lesarten
+    verschieden über einen Anspruchsgrund im Modell entscheiden. -/
+theorem anspruchImMonatW_offen_gdw (geb : Datum) (behindert : Bool) (k : Nat) (ausbildung : Option Ausbildung) :
+    anspruchImMonatW geb behindert k ausbildung = .offen ↔
+      (anspruchImMonat .amGeburtstag geb behindert k ausbildung).besteht ≠
+        (anspruchImMonat .mitAblaufVortag geb behindert k ausbildung).besteht := by
+  unfold anspruchImMonatW anspruchImMonatLesarten
+  rw [Lesarten.sichtVon_offen_gdw _ (fun a => by cases a.besteht <;> simp [Wertung.ofBool])]
+  cases (anspruchImMonat .amGeburtstag geb behindert k ausbildung).besteht <;>
+    cases (anspruchImMonat .mitAblaufVortag geb behindert k ausbildung).besteht <;> simp [Wertung.ofBool]
+
+/-- Beispiele zu den Sichten, jeder Ausgang: Geboren am 15. Mai 2002 sagen beide Lesarten dasselbe (Mai 2026 Anspruch, Juni 2026 `zuAlt`;
+    Sicht `ja` und `nein`); geboren am 1. März 2002 sagt `amGeburtstag` für März 2026 `berufsausbildung`, `mitAblaufVortag` `zuAlt` (die
+    Sicht ist `offen`, der Vollendungsmonat des 24. Lebensjahres Februar gegen März 2026). -/
+theorem lesarten_sicht_beispiele :
+    vollendungsmonatLesarten ⟨2002, 5, 15⟩ 24 = .einig (monatsnummer 2026 5) ∧
+    vollendungsmonatLesarten ⟨2002, 3, 1⟩ 24 = .abhaengig (monatsnummer 2026 3) (monatsnummer 2026 2) ∧
+    grundbetragImMonatLesarten ⟨2023, 3, 1⟩ (monatsnummer 2026 2) = .abhaengig 13840 14800 ∧
+    anspruchImMonatW ⟨2002, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 0, false, true⟩) = .ja ∧
+    anspruchImMonatW ⟨2002, 5, 15⟩ false (monatsnummer 2026 6) (some ⟨true, 0, false, true⟩) = .nein ∧
+    anspruchImMonatW ⟨2002, 3, 1⟩ false (monatsnummer 2026 3) (some ⟨true, 0, false, true⟩) = .offen ∧
+    anspruchImMonatLesarten ⟨2002, 3, 1⟩ false (monatsnummer 2026 3) (some ⟨true, 0, false, true⟩) =
+      .abhaengig .berufsausbildung .zuAlt ∧
+    anspruchImMonatLesarten ⟨2002, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 0, false, true⟩) = .einig .berufsausbildung := by
   decide
 
 end AustrianLawLean.FLAG.Kalender

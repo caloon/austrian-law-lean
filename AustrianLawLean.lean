@@ -1189,6 +1189,7 @@ import AustrianLawLean.EGovG.Verkehr
 import AustrianLawLean.Faelle.Digitales
 import AustrianLawLean.Fragen.Digitales
 import AustrianLawLean.KDDG.Strafen
+import AustrianLawLean.KDDG.StrafenAllaussagen
 import AustrianLawLean.NISG.Aufsicht
 import AustrianLawLean.NISG.Einstufung
 import AustrianLawLean.NISG.Meldung
@@ -1269,6 +1270,7 @@ import AustrianLawLean.LDG.Mehrdienst
 import AustrianLawLean.LDG.Ruhestand
 import AustrianLawLean.Faelle.Pensionskasse
 import AustrianLawLean.Fragen.Pensionskasse
+import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.PKG.Abfindung
 import AustrianLawLean.PKG.Berechtigte
 import AustrianLawLean.PKG.Ertrag
@@ -1278,6 +1280,7 @@ import AustrianLawLean.PKG.Kosten
 import AustrianLawLean.PKG.Kuendigung
 import AustrianLawLean.PKG.Standardprodukt
 import AustrianLawLean.PKG.Vertrag
+import AustrianLawLean.PKG.ErtragAllaussagen
 import AustrianLawLean.BezugeG.Anfall
 import AustrianLawLean.BezugeG.Fortzahlung
 import AustrianLawLean.BezugeG.Pensionsbeitrag
@@ -1311,8 +1314,10 @@ import AustrianLawLean.EisbG.Genehmigung
 import AustrianLawLean.EisbG.Kreuzung
 import AustrianLawLean.EisbG.Strafen
 import AustrianLawLean.EisbG.Verhalten
+import AustrianLawLean.EisbG.VerhaltenAllaussagen
 import AustrianLawLean.Faelle.Eisenbahn
 import AustrianLawLean.Fragen.Eisenbahn
+import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
 import AustrianLawLean.ABGB.Auslegung
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.BStMG.VignetteAuslegung
@@ -1322,6 +1327,7 @@ import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Grundlagen.Befund

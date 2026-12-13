@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.PKG.Abfindung
 import AustrianLawLean.PKG.Ertrag
 
@@ -33,7 +34,9 @@ Materialien (Issue #323, teilweise): Die Erläuterungen zur Regierungsvorlage 59
 ## Befunde
 
 * **Erst ab 2028 (`vor_2028_nicht_in_kraft`, `pflicht_ab_2028`):** Vor dem 1. Jänner 2028 gibt es das Standardprodukt nicht. Ab da muss jede Pensionskasse entweder ein Standardprodukt führen oder mit einer überbetrieblichen Pensionskasse einen Kooperationsvertrag schließen.
-* **Rechtsanspruch auf die Übertragung nach dem BMSVG (`anspruchUebertragungW`, `anspruch_uebertragung_stichtag`, `beendigung_2027_verfuegung_2028`):** Der Anspruch auf kostenfreie Übertragung der Abfertigungsanwartschaft nach § 17 Abs 4 BMSVG besteht außerhalb der Fälle des § 14 Abs 2 BMSVG, wenn die Beendigung des Arbeitsverhältnisses und die Verfügung (das Verlangen der Übertragung, innerhalb der Frist des § 17 Abs 2 BMSVG von sechs Monaten) beide ab dem 1. Jänner 2028 liegen; die Übertragung ist freiwillig. § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel, „bei Beendigung des Arbeitsverhältnisses“ kann den Tag der Beendigung oder den der Verfügung meinen. Bei einer Beendigung vor 2028 mit Verfügung ab 2028 ist die Anknüpfung **offen** (Issue #323 und #179, teilweise: Weder Wortlaut noch Materialien regeln den Fall, siehe `## Rechtsprechung`); `anspruchUebertragungW` nimmt die Anknüpfung als `Wertung`-Parameter (`ja`: Verfügung, `nein`: Beendigung, `offen`: nicht entschieden) und gibt dort `offen` aus, nie „kein Anspruch“ (`anspruchUebertragungW_offen_gdw`). Die Rechtsfrage selbst bleibt bis 2028 abwartend (Issue #323 offen); das Landarbeitsgesetz hat dieselbe Frage zu § 95 Abs 5 LAG (`LAG.Abfertigung.fassungAm`, dort nimmt der Aufrufer den Stichtag).
+* **Rechtsanspruch auf die Übertragung nach dem BMSVG (`anspruchUebertragungW`, `anspruch_uebertragung_stichtag`, `beendigung_2027_verfuegung_2028`):** Der Anspruch auf kostenfreie Übertragung der Abfertigungsanwartschaft nach § 17 Abs 4 BMSVG besteht außerhalb der Fälle des § 14 Abs 2 BMSVG, wenn die Beendigung des Arbeitsverhältnisses und die Verfügung (das Verlangen der Übertragung, innerhalb der Frist des § 17 Abs 2 BMSVG von sechs Monaten) beide ab dem 1. Jänner 2028 liegen; die Übertragung ist freiwillig. § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel, „bei Beendigung des Arbeitsverhältnisses“ kann den Tag der Beendigung oder den der Verfügung meinen. Bei einer Beendigung vor 2028 mit Verfügung ab 2028 ist die Anknüpfung **offen** (Issue #323 und #179, teilweise: Weder Wortlaut noch Materialien regeln den Fall, siehe `## Rechtsprechung`); `anspruchUebertragungW` nimmt die Anknüpfung als `Wertung`-Parameter (`ja`: Verfügung, `nein`: Beendigung, `offen`: nicht entschieden) und gibt dort `offen` aus, nie „kein Anspruch“ (`anspruchUebertragungW_offen_gdw`). Die Rechtsfrage selbst bleibt bis 2028 abwartend (Issue #323 offen); das Landarbeitsgesetz hat dieselbe Frage zu § 95 Abs 5 LAG (`LAG.Abfertigung.fassungAm`, dort nimmt der Aufrufer den Stichtag). **Sicht (Paket I):** `anspruchUebertragungW` bei offener Anknüpfung ist genau die Sicht des gemeinsamen Musters `Grundlagen.Lesarten.sichtBool`
+  auf die beiden Anknüpfungen (`anspruchUebertragungW_offen_eq_sichtBool`, daneben `anspruchUebertragungLesarten`); eine zweite Sicht ist nicht nötig. Zahlen (Gitter in Lean, nachgerechnet): neun Tage im
+  Abstand von 20 Tagen ab 1. 10. 2027 als Beendigung und Verfügung (Verfügung nicht vor der Beendigung, 45 Paare), mit und ohne Fall des § 14 Abs 2 BMSVG: 90 Eingaben, 10 Mal `ja`, 60 Mal `nein`, 20 Mal `offen`.
 * **Bedingungen des Standardprodukts (`standard_vollstaendig`, `abweichungen_beispiele`):** Das Modell prüft die Bedingungen mit Zahlen oder Ja-Nein-Antworten (Z 1, 2, 6, 8) und nennt jede verletzte Bedingung; Z 3 bis 5 und 7 sind nicht modelliert. Der Sollwert von 10 vH liegt an der unteren Grenze des Rahmens von § 24 Abs 4 (`sollwert_spuev_zulaessig`).
 * **Verrentung über der Abfindungsgrenze (`verrentung_ueber_grenze`):** Eine Anwartschaft über der Abfindungsgrenze (ab 2028 20 000 Euro, ohne Eigenbeiträge; `PKG.Abfindung`) darf nicht abgefunden werden, sie wird verrentet.
 * **Informationspflicht (`information_vollstaendig`):** Vor der Übertragung muss die Pensionskasse vier Umstände nennen, ein standardisiertes Informationsblatt und die individualisierte Prognose zur Verfügung stellen; fehlt eines, nennt das Modell es.
@@ -167,6 +170,34 @@ theorem anspruchUebertragungW_monoton_exakt (beendigung verfuegung : Datum) (aus
       cases hb : Datum.le inKraftAb beendigung <;> cases hv : Datum.le inKraftAb verfuegung <;>
       simp_all [anspruchUebertragungW, Wertung.ofBool, Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert,
         Wertung.Verfeinert]
+
+/-- Der Anspruch nach beiden Anknüpfungen (Paket I): erste die Beendigung, zweite die Verfügung (`anspruchNach`). Dieselbe Frage
+    wie `anspruchUebertragungW`, als Ergebnis `Lesartergebnis` (`Grundlagen.Lesarten`). -/
+def anspruchUebertragungLesarten (beendigung verfuegung : Datum) (ausnahme : Bool) : Lesarten.Lesartergebnis Bool :=
+  Lesarten.vergleich (anspruchNach .beendigung beendigung verfuegung ausnahme) (anspruchNach .verfuegung beendigung verfuegung ausnahme)
+
+/-- **Satz (die vorhandene Sicht ist das Muster):** `anspruchUebertragungW` bei offener Anknüpfung ist genau die Sicht `Lesarten.sichtBool`
+    auf die beiden Anknüpfungen. Eine eigene Sicht in `PKG` ist damit nicht nötig; der Wertungs-Parameter von `anspruchUebertragungW` bleibt
+    die Eingabe für Aufrufer, die eine Anknüpfung wählen. -/
+theorem anspruchUebertragungW_offen_eq_sichtBool (beendigung verfuegung : Datum) (ausnahme : Bool) :
+    anspruchUebertragungW .offen beendigung verfuegung ausnahme =
+      Lesarten.sichtBool (anspruchNach .beendigung beendigung verfuegung ausnahme)
+        (anspruchNach .verfuegung beendigung verfuegung ausnahme) := by
+  cases ausnahme
+  · cases hb : Datum.le inKraftAb beendigung <;> cases hv : Datum.le inKraftAb verfuegung <;>
+      simp [anspruchUebertragungW, anspruchNach, Lesarten.sichtBool, Lesarten.zusammen, hb, hv, Wertung.ofBool]
+  · simp [anspruchUebertragungW, anspruchNach, Lesarten.sichtBool, Lesarten.zusammen, Wertung.ofBool]
+
+
+/-- Beispiele zu `anspruchUebertragungLesarten`, jeder Ausgang: Beendigung 15. 12. 2027 und Verfügung 10. 2. 2028 hängen von der Anknüpfung ab
+    (kein Anspruch nach der Beendigung, Anspruch nach der Verfügung); beide 2028 sind einig `true`, beide 2027 einig `false`, und im Fall des § 14 Abs 2 BMSVG
+    ist es nach beiden Anknüpfungen `false`. -/
+theorem anspruchUebertragungLesarten_beispiele :
+    anspruchUebertragungLesarten ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false = .abhaengig false true ∧
+    anspruchUebertragungLesarten ⟨2028, 1, 1⟩ ⟨2028, 3, 1⟩ false = .einig true ∧
+    anspruchUebertragungLesarten ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ false = .einig false ∧
+    anspruchUebertragungLesarten ⟨2028, 1, 1⟩ ⟨2028, 3, 1⟩ true = .einig false := by
+  decide
 
 /-- Grenze beidseitig: Beendigung und Verfügung am 31. Dezember 2027: nach jeder Anknüpfung kein Anspruch nach dem neuen
     Absatz; Beendigung und Verfügung am 1. Jänner 2028: Anspruch, außer in den Fällen des § 14 Abs 2 BMSVG. -/

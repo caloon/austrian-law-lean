@@ -1,4 +1,5 @@
 import AustrianLawLean.LAG.Urlaub
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Landarbeitsgesetz 2021: Verlängerung der Urlaubsverjährung um die Karenz, in Kalendertagen (§ 100 Abs 7 LAG)
@@ -61,6 +62,15 @@ kennt keine Hemmung durch Krankenstand.
   Urlaubsjahr bis 1. 7. 2027, Karenz 1. 2. bis 2. 4. 2028 (62 Tage, keine ganzen Monate) endet nach Tagen genau wie mit zwei Monaten am
   1. 9. 2029 (`monatszahl_kann_treffen`).
 
+## Sicht über beide Lesarten (Paket I)
+
+`verjaehrtLesarten` stellt die Rechnung in ganzen Monaten (`LAG.Urlaub.verjaehrt`, erste Lesart) und die in Kalendertagen (`verjaehrtMitKarenz`
+mit `Karenzteil.ganzeMonate`, zweite) für dieselbe Karenz nebeneinander; `verjaehrtW` ist `ja`, wenn nach beiden verjährt, `nein`, wenn nach
+beiden nicht, und `offen`, wenn sie verschieden ausgehen (Satz `verjaehrtW_offen_gdw`). Zahlen (Gitter in Lean, nachgerechnet, nicht als Satz im Repo): Urlaubsjahr bis
+31. 12. 2026, Karenz von 2, 6, 12 oder 18 ganzen Monaten, beginnend am Ersten jedes der zwölf Monate des Jahres 2027, Stichtage an jedem Tag vom 1. 1. 2029 bis
+zum 1. 1. 2032 (1 096 Tage): 52 608 Eingaben, davon 84 mit verschiedenen Lesarten; die Sicht ist 38 712 Mal `ja`, 13 812 Mal `nein`, 84 Mal `offen`. Die
+Abweichung betrifft also nur wenige Tage um das Ende der Frist (`lesarten_abstand`).
+
 ## Annahmen und Lesarten
 
 1. **Zwei Jahre** wie in `LAG.Urlaub` (Annahme 3 dort): Die Frist endet mit Ablauf des Tages, der durch seine Benennung dem Ende des
@@ -92,6 +102,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.LAG.UrlaubKarenz
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ein Karenzteil nach den §§ 35 bis 39 LAG: erster und letzter Tag der Karenz (beide eingeschlossen). § 36 Abs 1 erlaubt, die Karenz
     „zweimal“ zu teilen; jeder Teil ist ein eigener `Karenzteil`. -/
@@ -528,6 +539,40 @@ theorem keine_monatszahl_trifft (k : Nat) :
 theorem monatszahl_kann_treffen :
     (Karenzteil.mk ⟨2028, 2, 1⟩ ⟨2028, 4, 2⟩).tage = 62 ∧ Karenzteil.ganzeMonate ⟨2028, 2, 1⟩ 2 = ⟨⟨2028, 2, 1⟩, ⟨2028, 3, 31⟩⟩ ∧
     fristende ⟨2027, 7, 1⟩ 62 = ⟨2029, 9, 1⟩ ∧ (⟨2027, 7, 1⟩ : Datum).plusMonate (24 + 2) = ⟨2029, 9, 1⟩ := by
+  decide +kernel
+
+/-! ## Sicht über beide Lesarten (Paket I) -/
+
+/-- Ist ein Urlaubsanspruch am `stichtag` verjährt, wenn die Karenz `k` ganze Monate ab `beginn` dauert (§ 100 Abs 7 LAG)? Nach beiden
+    Lesarten: erste in ganzen Monaten (`LAG.Urlaub.verjaehrt`), zweite in Kalendertagen (`verjaehrtMitKarenz` mit
+    `Karenzteil.ganzeMonate`). Der Abstand der Fristenden beträgt höchstens `monateObergrenze k - monateUntergrenze k` Tage
+    (`lesarten_abstand`); nur an diesen Tagen ist das Ergebnis abhängig. -/
+def verjaehrtLesarten (ende stichtag beginn : Datum) (k : Nat) : Grundlagen.Lesarten.Lesartergebnis Bool :=
+  Grundlagen.Lesarten.vergleich (Urlaub.verjaehrt ende stichtag k)
+    (verjaehrtMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k])
+
+/-- Sicht auf »verjährt?«: `ja`, wenn nach beiden Lesarten verjährt, `nein`, wenn nach beiden nicht, `offen`, wenn die Lesarten verschieden
+    ausgehen. Ob die Verjährung ohne Hinweis des Betriebs überhaupt eintritt, ist hier wie in `LAG.Urlaub` nicht modelliert (Issue #178);
+    `ja` heißt »die Frist ist abgelaufen«. -/
+def verjaehrtW (ende stichtag beginn : Datum) (k : Nat) : Wertung :=
+  Grundlagen.Lesarten.sichtBool (Urlaub.verjaehrt ende stichtag k) (verjaehrtMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k])
+
+/-- **Satz (Sicht offen ⇔ Lesarten verschieden):** `verjaehrtW` ist genau dann `offen`, wenn die Rechnung in ganzen Monaten und die in
+    Kalendertagen verschieden ausgehen. -/
+theorem verjaehrtW_offen_gdw (ende stichtag beginn : Datum) (k : Nat) :
+    verjaehrtW ende stichtag beginn k = .offen ↔
+      Urlaub.verjaehrt ende stichtag k ≠ verjaehrtMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k] :=
+  Grundlagen.Lesarten.sichtBool_offen_gdw _ _
+
+/-- Beispiel zu `verjaehrtW`, jeder Ausgang (Urlaubsjahr bis 31. 12. 2026, Karenz 1. 7. bis 31. 8. 2027, zwei Monate, 62 Tage): am 28. 2. 2029
+    ist nach beiden Lesarten noch nichts verjährt (`nein`), vom 1. bis zum 3. 3. 2029 nur nach Monaten (`offen`: die Frist in Tagen endet
+    erst mit Ablauf des 3. 3. 2029), ab dem 4. 3. 2029 nach beiden (`ja`). -/
+theorem verjaehrtW_beispiele :
+    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 2, 28⟩ ⟨2027, 7, 1⟩ 2 = .nein ∧
+    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 3, 1⟩ ⟨2027, 7, 1⟩ 2 = .offen ∧
+    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ ⟨2027, 7, 1⟩ 2 = .offen ∧
+    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ ⟨2027, 7, 1⟩ 2 = .ja ∧
+    verjaehrtLesarten ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ ⟨2027, 7, 1⟩ 2 = .abhaengig true false := by
   decide +kernel
 
 end AustrianLawLean.LAG.UrlaubKarenz
