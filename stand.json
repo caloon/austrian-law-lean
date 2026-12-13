@@ -84,6 +84,7 @@
       "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
         "AustrianLawLean/EStG/Tarif.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
@@ -386,6 +387,7 @@
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean"
       ]
@@ -1346,6 +1348,7 @@
       "dokumentnummer": "NOR40280617",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
         "AustrianLawLean/EStG/Belastung.lean",
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
         "AustrianLawLean/EStG/Veranlagung.lean",
@@ -5775,7 +5778,8 @@
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Entlassungsschutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean"
       ]
     },
     {
@@ -34876,7 +34880,8 @@
       "nummer": "1a",
       "dokumentnummer": "NOR40256546",
       "dateien": [
-        "AustrianLawLean/ForstG/Wald.lean"
+        "AustrianLawLean/ForstG/Wald.lean",
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
       ],
       "notiz": "Fassung seit 17.11.2023: Waldbegriff, Mindestgröße 1 000 m² und 10 m Breite, Ausnahmen"
     },
@@ -34887,7 +34892,8 @@
       "nummer": "4",
       "dokumentnummer": "NOR40054054",
       "dateien": [
-        "AustrianLawLean/ForstG/Wald.lean"
+        "AustrianLawLean/ForstG/Wald.lean",
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
       ],
       "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung"
     },
@@ -43691,7 +43697,8 @@
       "nummer": "62",
       "dokumentnummer": "NOR40259018",
       "dateien": [
-        "AustrianLawLean/LMSVG/Valorisierung.lean"
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279512"
@@ -43709,7 +43716,8 @@
       "nummer": "64",
       "dokumentnummer": "NOR40240883",
       "dateien": [
-        "AustrianLawLean/LMSVG/Valorisierung.lean"
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279513"
@@ -43726,7 +43734,8 @@
       "nummer": "66",
       "dokumentnummer": "NOR40259019",
       "dateien": [
-        "AustrianLawLean/LMSVG/Valorisierung.lean"
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279499"
@@ -43862,6 +43871,7 @@
       "dokumentnummer": "NOR40279515",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean",
         "AustrianLawLean/LMSVG/Verbote.lean"
       ]
     },
