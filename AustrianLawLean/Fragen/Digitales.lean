@@ -81,7 +81,7 @@ theorem frage_zwangsgeld_ganzes_jahr :
 
 open KDDG.Strafen in
 /-- **Frage:** Der Bescheid nennt den 1. März 2027 als Tag, von dem an Zwangsgeld für jeden Tag der Nichtbefolgung droht. Zählt der 1. März selbst als Tag der Nichtbefolgung, sodass am 3. März 2027 schon drei Tage zu rechnen sind?
-    **Antwort:** Im Modell ja: „von einem in diesem Bescheid genannten Datum an“ wird so gelesen, dass der genannte Tag mitzählt (Lesart, das Gesetz regelt das nicht ausdrücklich; keine Rechtsprechung zum KDD-G). Zählte der genannte Tag nicht mit, wären es am 3. März zwei Tage. -/
+    **Antwort:** Ja, im Modell: „von einem in diesem Bescheid genannten Datum an“ wird so gelesen, dass der genannte Tag mitzählt (Lesart, das Gesetz regelt das nicht ausdrücklich; keine Rechtsprechung zum KDD-G). Zählte der genannte Tag nicht mit, wären es am 3. März zwei Tage. -/
 theorem frage_zwangsgeld_tage :
     tageDerNichtbefolgung ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ = 3 := by
   decide +kernel

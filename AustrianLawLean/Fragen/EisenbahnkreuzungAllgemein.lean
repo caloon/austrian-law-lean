@@ -21,8 +21,8 @@ theorem frage_rot_blinkend :
     gebotNachRechtsprechung (some .rotBlinkendesLicht) true false false = .weiterfahren := by
   decide
 
-/-- **Frage:** Das Andreaskreuz steht nur 1,20 m vor dem nächsten Gleis. Wie weit davor muss ich anhalten?
-    **Antwort:** Mindestens 3 m vor der nächstgelegenen Schiene (§ 97 Abs 4 Z 2 EisbKrV 2012); das gilt in jedem Fall, in dem es ein Andreaskreuz, ein Lichtzeichen oder ein Bewachungsorgan gibt
+/-- **Frage:** Das Andreaskreuz steht nur 1,20 m vor dem nächsten Gleis. Genügt es, direkt vor dem Andreaskreuz anzuhalten?
+    **Antwort:** Nein. Anzuhalten ist mindestens 3 m vor der nächstgelegenen Schiene (§ 97 Abs 4 Z 2 EisbKrV 2012); das gilt in jedem Fall, in dem es ein Andreaskreuz, ein Lichtzeichen oder ein Bewachungsorgan gibt
     (`haltepunkt_mindestens_3m`). Gibt es zusätzlich eine Haltelinie, die mehr als 3 m vom Gleis entfernt ist (im Beispiel 6 m), ist vor dieser anzuhalten; eine Haltelinie näher als 3 m ändert nichts, es bleibt bei 3 m.
     Maßgeblich ist, was man zuerst erreicht (Lesart: die vom Gleis am weitesten entfernte Markierung, `haltepunkt_fernste_ueberall`). -/
 theorem frage_andreaskreuz :

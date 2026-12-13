@@ -119,3 +119,5 @@ Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 5, Klasse 4: 3
 | 4.1 | Ein weiteres `example` mit den fehlenden Fällen. |
 | 4.2 | Docstrings weisen die reine Entfaltung aus. |
 | 4.3 | Formulierungen korrigiert (Maximum aus Lage und 3 m; die Kreuzung ist gesichert; 6 m im Antworttext). |
+
+Nachtrag zur Erledigung: Die Zeile in `site/befunde.md` (3.2, 3.3) ist im Beitrag entfallen, weil die Seite „Befunde“ an der Größengrenze steht; die korrigierten Formulierungen (Lkw-Pflicht nur mit den drei Tatsachen, 4,00 m nur bei Oberleitung) stehen im Dateikopf von `EisbG/VerhaltenAllaussagen.lean`. Die Definitionen in `EisbG/Verhalten.lean`, die dem Reviewer nicht vorlagen, wurden in der Schlussprüfung Satz für Satz gegen die Aussagen gelesen (`gebot`, `gebotNachRechtsprechung`, `istSignal`, `haltepunkt`, `haltepflicht100m`, `uebersetzen`): Die Docstrings sagen, was die Sätze beweisen. In der Schlussprüfung außerdem: `frage_andreaskreuz` als Ja-Nein-Frage gefasst (Antwort beginnt mit „Nein“).

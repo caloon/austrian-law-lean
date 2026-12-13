@@ -364,8 +364,10 @@ theorem folge_zufall_nur_ohne_verfuegenden (z : Zerstoerung) :
   obtain ⟨d, n, b⟩ := z
   cases d <;> cases n <;> cases b <;> simp [folgeZerstoerung]
 
-/-- Wird die Urkunde nicht vom Verfügenden zerstört, wirkt sie nie als Widerruf, gleich wie
-    die übrigen Angaben lauten (§ 721 gilt nur für die Zerstörung durch den Verfügenden). -/
+/-- Wird die Urkunde nicht vom Verfügenden zerstört, wirkt das im Modell nie als Widerruf, gleich wie
+    die übrigen Angaben lauten. Das Modell kennt den Widerruf durch Zerstören nur, wenn der Verfügende
+    selbst zerstört (§ 721 Satz 1: „Wer seine letztwillige Verfügung zerstört“); eine Zerstörung durch
+    einen anderen in seinem Auftrag ist nicht modelliert. -/
 theorem zufall_nie_widerruf (t : Bool) (z : Zerstoerung) (h : z.durchVerfuegenden = false) :
     widerruft t (.zerstoerung z) = false := by
   cases hz : widerruft t (.zerstoerung z)
