@@ -1114,6 +1114,10 @@
 | [`BSpG/Begriffe.lean`](AustrianLawLean/BSpG/Begriffe.lean) | § 1 BSpG, OGH RS0119033 | `erfasst_nein_bei_fehlendem_bezug`, `erfasst_monoton`, `glaeubiger_unabhaengig` |
 | [`BSpG/Zinsen.lean`](AustrianLawLean/BSpG/Zinsen.lean) | § 7 Abs 3, § 4 Abs 2 und 3 BSpG | `abs3_ja_gdw`, `ohne_erhoehung_nein`, `abs3_monoton` |
 | [`BSpG/Sicherstellung.lean`](AustrianLawLean/BSpG/Sicherstellung.lean) | § 8 Abs 2 und 4, § 10 BSpG | `beleihung_grenze`, `ersatz_rest_nach_deckel`, `entnahme_grenze` |
+| [`AStG/Anwendungsbereich.lean`](AustrianLawLean/AStG/Anwendungsbereich.lean) | §§ 1, 4 AStG (keine Rechtsprechung im RIS) | `feststehend_schlaegt_offen`, `pruefen_monoton_exakt`, `zustaendige_faelle` |
+| [`AStG/Verfahren.lean`](AustrianLawLean/AStG/Verfahren.lean) | §§ 6, 8, 12, 14, 18 AStG (keine Rechtsprechung im RIS) | `mitteilung_rechtzeitig_gdw`, `ergebnislage_offen_gdw`, `einreichfrist_ein_jahr_nie_abgelehnt` |
+| [`AStG/Informationspflicht.lean`](AustrianLawLean/AStG/Informationspflicht.lean) | §§ 19, 29 AStG (keine Rechtsprechung im RIS) | `verstoss_feststehend`, `verstoss_monoton`, `verstoss_offen_gdw` |
+| [`AStG/Beispielfall.lean`](AustrianLawLean/AStG/Beispielfall.lean) | Fiktiver Fall zu §§ 1, 4, 12, 14, 18, 19, 29 AStG | `fall_ergebnis` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25` |

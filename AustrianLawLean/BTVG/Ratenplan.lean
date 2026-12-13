@@ -88,8 +88,19 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   Hinblick auf einen Ratenplan nach § 10 BTVG kann sich auch auf frühere als die letzte der Raten erstrecken.“ Das „kann“
   entscheidet nicht, wann; das Modell lässt frühere Raten bei unbehobenen Mängeln offen (`Verlangbar.offen`). Im Fall selbst
   (4 Ob 128/23m) ging es um einen Teil der Rate nach Bezugsfertigstellung (lit e), die nach der Übergabe noch offen war; der OGH
-  bejahte dort „das grundsätzliche Zurückbehaltungsrecht“ (Rz 15). Diese Lage ist also entschieden; das Modell lässt sie nur
-  offen, weil es nicht sagen kann, unter welchen Umständen eine frühere Rate allgemein erfasst ist.
+  bejahte dort „das grundsätzliche Zurückbehaltungsrecht“ (Rz 15). Dabei hält der 4. Senat fest, dass schon 1 Ob 121/14x
+  „Zurückbehaltungen von Beträgen sowohl von der letzten als auch von der vorletzten Rate zum Gegenstand hatte“ (Rz 11), und
+  gibt das Schrifttum wieder, wonach zum Übergabezeitpunkt noch nicht bezahlte frühere Baufortschrittsraten nach § 1052 ABGB
+  zurückbehalten werden können, weil ab der Übergabe die Gewährleistungs- und Zurückbehaltungsregeln des ABGB die Kriterien des
+  BTVG „überlagern“ (Rz 13). Der Volltext von 1 Ob 121/14x stützt diesen Hinweis über den Sachverhalt (Entscheidungsgründe): Die
+  Beklagten zahlten dort von der vertraglichen Rate nach Bezugsfertigstellung (Punkt III cd, 7 %) nur 5 %, „sodass ein restlicher
+  Betrag von 11.900 EUR offen blieb“ (neben 7 % der letzten Rate und 2 % Haftrücklass); der 1. Senat bestätigte die vollständige
+  Klagsabweisung, sprach in der rechtlichen Beurteilung aber nur pauschal von der letzten Rate und grenzte die vorletzte Rate
+  noch nicht ausdrücklich ab. Die Beklagten wandten ein, sie seien berechtigt, „das restliche Entgelt“ bis zur Behebung der
+  Mängel zurückzuhalten; der Sachverhalt sagt nicht gesondert, dass gerade der Restbetrag der Rate nach Bezugsfertigstellung
+  deshalb zurückbehalten wurde. Die Lage nach Übergabe ist durch 4 Ob 128/23m also entschieden; das Modell lässt frühere Raten
+  weiterhin offen, weil es die Übergabe nicht als eigene Bedingung führt und nicht abbildet, unter welchen Umständen eine frühere
+  Rate allgemein erfasst ist.
 * **OGH RS0129152** (3 Ob 123/13d, ECLI:AT:OGH0002:2013:RS0129152; zuletzt 7 Ob 177/25t): „Der Erwerber kann zwar das Kapital
   nicht mehr zurückverlangen, wenn die Fälligkeit inzwischen eingetreten ist, dann aber noch immer die bis zum Zeitpunkt der
   Fälligkeit aufgelaufenen Zinsen.“ Satz `rechtsprechung_nach_faelligkeit_nur_zinsen` (`rueckforderung`). Der Volltext von
@@ -199,7 +210,9 @@ Erwerber berechtigen, Teile des vereinbarten Entgelts zurückzubehalten“, und 
 Haftrücklassbetrag“.
 Für frühere Raten OGH RS0134756 (4 Ob 128/23m, `ECLI:AT:OGH0002:2024:RS0134756`): „Das Zurückbehaltungsrecht des Erwerbers
 nach § 1052 ABGB in Hinblick auf einen Ratenplan nach § 10 BTVG kann sich auch auf frühere als die letzte der Raten
-erstrecken.“
+erstrecken.“ In 4 Ob 128/23m (Rz 11, 13, 15) ging es um einen nach Übergabe noch offenen Teil der vorletzten Rate (lit e); Rz 11
+verweist zutreffend darauf, dass schon 1 Ob 121/14x im Sachverhalt auch einen offenen Restbetrag der Rate nach
+Bezugsfertigstellung betraf (in der rechtlichen Beurteilung von 1 Ob 121/14x noch nicht eigens abgegrenzt).
 
 **Modell:** Das Modell trennt Fälligkeit nach dem Ratenplan (`pruefen`) und Zahlbarkeit bei Mängeln (`zahlungVerlangbar`)
 und folgt der Rechtsprechung: Bei der letzten, nach lit f fälligen Rate eines Verbrauchers liefert `zahlungVerlangbar`

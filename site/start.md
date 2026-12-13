@@ -146,6 +146,10 @@ Jede Datei beginnt mit dem zitierten Wortlaut aus dem [RIS](https://www.ris.bka.
 
 ### Was dieses Projekt behauptet — und was nicht
 
+Eine ausführliche Einordnung in drei Ebenen (vom Kernel bewiesen, laufend geprüft, bewusst offen gelassen)
+mit aktuellen Zahlen aus dem Repository steht auf der Seite
+[Was Lean hier beweist (und was nicht)](was-lean-beweist.html).
+
 | Ebene | Behauptet | Ausdrücklich nicht behauptet |
 | --- | --- | --- |
 | **Quelle und Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder Geltung nach späteren Novellen ohne RIS-Abgleich. |
