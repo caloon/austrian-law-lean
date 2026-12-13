@@ -1488,3 +1488,7 @@ import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.KSchG.Reihenfolge
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
 import AustrianLawLean.GlBG.RahmenAllgemein
+import AustrianLawLean.Fragen.Gemeindegrundabgabe
+import AustrianLawLean.Fragen.Landesumlagen
+import AustrianLawLean.GemeindeAbg.GemeindegrundbenuetzungAllaussagen
+import AustrianLawLean.LandesAbg.UmlagenAllaussagen
