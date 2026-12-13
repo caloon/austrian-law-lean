@@ -200,7 +200,7 @@ THEMA_GESETZ = {
        "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG",
     3: "MRG RichtWG WEG BTVG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
-    4: "ABGB FAGG KSchG VGG PRG VKrG TNG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
+    4: "ABGB FAGG KSchG VGG PRG VKrG TNG AStG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG WRG ForstG Naturschutz AWG UVPG IGL LMSVG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
@@ -895,6 +895,7 @@ FRAGEN_GRUPPE = {
     "Monatsfrist": 6,  # AustrianLawLean/Fragen/Monatsfrist.lean
     "Bautraeger": 3,  # AustrianLawLean/Fragen/Bautraeger.lean
     "Teilzeitnutzung": 4,  # AustrianLawLean/Fragen/Teilzeitnutzung.lean
+    "Streitbeilegung": 4,  # AustrianLawLean/Fragen/Streitbeilegung.lean
     "Baurecht": 3,  # AustrianLawLean/Fragen/Baurecht.lean
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean
     # AustrianLawLean/Fragen/<Datei>.lean
