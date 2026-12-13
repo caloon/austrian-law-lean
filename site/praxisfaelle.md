@@ -1,4 +1,4 @@
-# Praxisfälle
+# Praxis: entschiedene Fälle
 
 Lean ist selbst ein großer Test: Ein Beweis, der durchgeht, gilt. Er sagt aber nur, dass das Modell in sich stimmt, nicht,
 dass es mit der Wirklichkeit übereinstimmt. Ein **Praxisfall** prüft das gegen die Welt. Er nimmt einen **entschiedenen Fall**

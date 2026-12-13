@@ -83,7 +83,7 @@ SEITEN = [
     ("site/fehler.md", "fehler.html", "Fehler"),
     ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
-    ("site/praxisfaelle.md", "praxisfaelle.html", "Praxisfälle"),
+    ("site/praxisfaelle.md", "praxisfaelle.html", "Praxis"),
     ("site/steuern.md", "steuern.html", "Steuern und Abgaben"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("site/ausprobieren.md", "ausprobieren.html", "Ausprobieren"),
@@ -1183,7 +1183,7 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
               '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
               'jeder Schritt bewiesen</span></a>',
-              '<a class="entry-card" href="praxisfaelle.html"><b>Praxisfälle</b>'
+              '<a class="entry-card" href="praxisfaelle.html"><b>Praxis</b>'
               '<span>entschiedene Fälle aus der echten Welt (OGH, VwGH, VfGH), im Modell nachgerechnet und mit '
               'dem Spruch verglichen</span></a>',
               '<a class="entry-card" href="steuern.html"><b>Steuern und Abgaben</b>'
