@@ -65,6 +65,13 @@ nach der Beschau, ist unzulässig. Eine Frist ab dem Tod würde 30 ≥ 24 zulass
 theorem anker_totenbeschau : erlaubtAbTotenbeschau 20 30 = false ∧ decide (24 ≤ 30) = true := by
   decide
 
+/-- Liegt die Bestattung vor der Totenbeschau, ist sie unzulässig (für alle Stunden). -/
+theorem vor_beschau_nie (beschau bestattung : Nat) (h : bestattung < beschau) :
+    erlaubtAbTotenbeschau beschau bestattung = false := by
+  unfold erlaubtAbTotenbeschau erlaubt
+  have h' : bestattung - beschau = 0 := by omega
+  simp [h']
+
 /-- Für jede Totenbeschau gibt es einen zulässigen Zeitpunkt: 24 Stunden danach. -/
 theorem zulaessig_nichtleer (beschau : Nat) : erlaubtAbTotenbeschau beschau (beschau + 24) = true := by
   unfold erlaubtAbTotenbeschau erlaubt

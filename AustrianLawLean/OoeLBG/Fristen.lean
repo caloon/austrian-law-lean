@@ -30,8 +30,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 ## Befunde
 
 * **Vor 48 Stunden nie im Regelfall (`vor_48_nie`, `untergrenze`):** Für jede Kühlung ist jede Stunde unter 48 unzulässig, die Stunde 48 zulässig.
-* **Ohne Kühlung endet der Zeitraum mit der Stunde 96 (`obergrenze_ohne_kuehlung`), mit Kühlung mit der Stunde 240
-  (`obergrenze_mit_kuehlung`).**
+* **Ohne Kühlung endet der Zeitraum mit der Stunde 96 (`obergrenze_ohne_kuehlung`, für alle Stunden `ab_96_ohne_kuehlung_nie`), mit
+  Kühlung mit der Stunde 240 (`obergrenze_mit_kuehlung`, `ab_240_nie`).** „Kühlung“ steht im Modell auch für die Konservierungsmöglichkeiten des Wortlauts.
 * **Kühlung macht nie weniger zulässig (`kuehlung_verlaengert`):** Jede Stunde, die ohne Kühlung zulässig ist, ist es mit
   Kühlung ebenso.
 
@@ -45,11 +45,13 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 namespace AustrianLawLean.OoeLBG.Fristen
 
 /-- § 15 Abs 1 OoeLBG im Regelfall: mindestens 48 Stunden nach dem Tod, und vor Ablauf von 96 Stunden
-bzw. mit geeigneter Kühlung vor Ablauf von zehn Tagen (240 Stunden) (Lesart, siehe Kopf). -/
+bzw. mit geeigneter Kühlung (der Wortlaut nennt „Kühl- oder Konservierungsmöglichkeiten“; `kuehlung` steht für beide)
+vor Ablauf von zehn Tagen (240 Stunden) (Lesart, siehe Kopf). -/
 def erlaubt (kuehlung : Bool) (stunden : Nat) : Bool :=
   decide (48 ≤ stunden) && decide (stunden < (if kuehlung then 240 else 96))
 
-/-- Vor 48 Stunden ist die Bestattung nie im Regelfall zulässig, mit und ohne Kühlung (für alle Stunden unter 48). -/
+/-- Vor 48 Stunden ist die Bestattung nie im Regelfall zulässig, mit und ohne Kühlung (für alle Stunden unter 48;
+ausgewiesen: Entfaltung der Definition `erlaubt`). -/
 theorem vor_48_nie (kuehlung : Bool) (stunden : Nat) (h : stunden < 48) :
     erlaubt kuehlung stunden = false := by
   unfold erlaubt
@@ -75,6 +77,18 @@ theorem kuehlung_verlaengert (stunden : Nat) (h : erlaubt false stunden = true) 
   unfold erlaubt at h ⊢
   simp at h ⊢
   omega
+
+/-- Ab der Stunde 96 ist die Bestattung ohne Kühlung nie im Regelfall zulässig (für alle Stunden). -/
+theorem ab_96_ohne_kuehlung_nie (stunden : Nat) (h : 96 ≤ stunden) : erlaubt false stunden = false := by
+  unfold erlaubt
+  have h' : ¬ (stunden < 96) := by omega
+  simp [h']
+
+/-- Ab der Stunde 240 ist die Bestattung auch mit Kühlung nie im Regelfall zulässig (für alle Stunden). -/
+theorem ab_240_nie (stunden : Nat) (h : 240 ≤ stunden) : erlaubt true stunden = false := by
+  unfold erlaubt
+  have h' : ¬ (stunden < 240) := by omega
+  simp [h']
 
 /-- Beispiel: Ein Verstorbener, der nach 200 Stunden (rund acht Tage) bestattet wird, ist nur mit Kühlung im Regelfall
 zulässig. -/

@@ -33,18 +33,22 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 ## Befunde
 
 * **Der Ehegatte geht den Kindern vor (`ehegatte_vor_kindern`):** Ist eine Ehegattin bzw. ein Ehegatte oder eine eingetragene
-  Partnerin bzw. ein eingetragener Partner vorhanden, bestimmt diese Person Art und Ort, gleichgültig, wer sonst da ist.
+  Partnerin bzw. ein eingetragener Partner vorhanden und sind sich die Berechtigten einig, bestimmt diese Person Art und Ort,
+  gleichgültig, wer sonst da ist (ohne Einigung gilt die Erdbestattung, `uneinig_erdbestattung`).
 * **Eltern nur ohne Vorrang (`eltern_nur_ohne_vorrang`, Notwendigkeit):** Bestimmen die Eltern, sind weder Ehegatte noch
-  volljährige Kinder da. Umgekehrt gilt: Sind weder Ehegatte noch Kinder da und die Berechtigten einig, bestimmen die Eltern
+  volljährige Kinder da. Umgekehrt gilt: Sind weder Ehegatte noch Kinder da, sind Eltern da und die Berechtigten einig, bestimmen die Eltern
   (`eltern_ohne_vorrang_bestimmen`, hinreichend).
 * **Ohne Berechtigten und ohne Einigung ist die Erdbestattung die Regel (`keiner_da_erdbestattung`, `uneinig_erdbestattung`).**
-* **Die Reihenfolge gilt nur ohne ausdrücklichen Willen (Lesart):** Der erste Satz des Abs 1 (Wille der oder des Verstorbenen)
+* **Die Reihenfolge gilt nur ohne erkennbaren Willen (Wortlaut):** Der erste Satz des Abs 1 (Wille der oder des Verstorbenen)
   geht vor. Das Modell beantwortet deshalb nur die Frage, wer nach dem Abs 1 zweiter Satz zu bestimmen hat.
+
+* **Ausgewiesen:** Die Sätze dieser Datei (`ehegatte_vor_kindern`, `eltern_ohne_vorrang_bestimmen`, `keiner_da_erdbestattung`,
+  `uneinig_erdbestattung`) entfalten die Definition `bestimmung`; sie halten die Reihenfolge des Gesetzes an allen Eingaben fest.
 
 ## Nicht modelliert
 
-* Der ausdrückliche Wille der oder des Verstorbenen (Abs 1 Satz 1) und die Anatomie (Abs 2, 72 Stunden).
-* Die Reihenfolge innerhalb der volljährigen Kinder und der Eltern (nach dem Alter bzw. der Nähe).
+* Der Wille der oder des Verstorbenen (Abs 1 Satz 1; die Reihenfolge gilt nach Satz 2 nur, wenn keine ausdrückliche Willenserklärung vorliegt und der Wille auch sonst nicht eindeutig erkennbar ist) und die Anatomie (Abs 2, 72 Stunden).
+* Die Reihenfolge innerhalb der volljährigen Kinder („dem Alter nach“). Für die Eltern und die Haushaltsperson nennt der Wortlaut keine Reihung.
 * Die Haushaltsgemeinschaft „bis zu ihrem Tode“ als Tatsache (als vorhanden angegeben).
 -/
 
@@ -114,6 +118,16 @@ theorem uneinig_erdbestattung (vorhanden : Gruppe → Bool) (g : Gruppe)
 /-- Beispiel: Keine Ehegattin, zwei volljährige Kinder und die Eltern sind da; die Kinder bestimmen (einig). -/
 example : bestimmung (fun g => g == .volljaehrigeKinder || g == .eltern) true =
     .gruppe .volljaehrigeKinder := by decide
+
+/-- Beispiel: Nur die Ehegattin ist da und einig: sie bestimmt; ohne Einigung gilt die Erdbestattung. -/
+example : bestimmung (fun g => g == .ehegatteOderPartner) true = .gruppe .ehegatteOderPartner ∧
+    bestimmung (fun g => g == .ehegatteOderPartner) false = .erdbestattungKraftGesetzes := by decide
+
+/-- Beispiel: Nur die Eltern sind da und einig: die Eltern bestimmen. -/
+example : bestimmung (fun g => g == .eltern) true = .gruppe .eltern := by decide
+
+/-- Beispiel: Nur eine nahestehende Person aus dem Haushalt ist da und einig: sie bestimmt. -/
+example : bestimmung (fun g => g == .haushaltsgemeinschaft) true = .gruppe .haushaltsgemeinschaft := by decide
 
 /-- Beispiel: Niemand ist da: Erdbestattung. -/
 example : bestimmung (fun _ => false) true = .erdbestattungKraftGesetzes := by decide

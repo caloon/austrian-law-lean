@@ -76,11 +76,18 @@ example : rechtzeitig ⟨2026, 12, 13⟩ ⟨2026, 12, 27⟩ = true := by decide
 
 example : rechtzeitig ⟨2026, 12, 13⟩ ⟨2026, 12, 28⟩ = false := by decide
 
-/-- Die Bestattung am Todestag selbst ist rechtzeitig (ob sie tatsächlich vor dem Schein möglich ist, regelt der
-Schein, nicht die Frist). -/
+/-- Die Bestattung am Todestag selbst ist rechtzeitig (für jeden Tag; ob sie tatsächlich vor dem Schein möglich ist, regelt
+der Schein, nicht die Frist). -/
+theorem todestag_rechtzeitig (d : Datum) : rechtzeitig d d = true := by
+  unfold rechtzeitig
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  omega
+
+/-- Beispiel zu `todestag_rechtzeitig`. -/
 example : erlaubt true ⟨2026, 12, 13⟩ ⟨2026, 12, 13⟩ = true := by decide
 
-/-- Ohne Totenbeschauschein ist die Bestattung nie zulässig, auch innerhalb der Frist. -/
+/-- Ohne Totenbeschauschein ist die Bestattung nie zulässig, auch innerhalb der Frist (ausgewiesen: Entfaltung der Definition
+`erlaubt`). -/
 theorem ohne_schein_nie (tod bestattung : Datum) : erlaubt false tod bestattung = false := by
   simp [erlaubt]
 
@@ -93,7 +100,14 @@ theorem erlaubt_fruehere_bestattung (tod b a : Datum)
   simp only [Bool.true_and, Bool.and_eq_true, decide_eq_true_eq] at hb ⊢
   omega
 
-/-- Vor dem Todestag ist die Bestattung nie rechtzeitig (der 12. Dezember 2026 liegt vor dem Tod am 13. Dezember). -/
+/-- Vor dem Todestag ist die Bestattung nie rechtzeitig (für alle Tage). -/
+theorem vor_tod_nie (tod bestattung : Datum) (h : bestattung.toTag < tod.toTag) :
+    rechtzeitig tod bestattung = false := by
+  unfold rechtzeitig
+  have h' : ¬ (tod.toTag ≤ bestattung.toTag) := by omega
+  simp [h']
+
+/-- Beispiel zu `vor_tod_nie`: der 12. Dezember 2026 liegt vor dem Tod am 13. Dezember. -/
 example : rechtzeitig ⟨2026, 12, 13⟩ ⟨2026, 12, 12⟩ = false := by decide
 
 /-- Beispiel: Der Tod am 13. Dezember 2026, der Schein liegt vor, die Bestattung am 27. Dezember (14. Tag) ist

@@ -19,8 +19,8 @@ die Gemeinde […] zu verständigen, damit diese für die Bestattung Sorge träg
 
 * **Rangfolge der Angehörigen:** Ehegatte bzw. eingetragener Partner, dann die volljährigen Nachkommen, dann die Vorfahren
   (Verwandte in gerader Linie), dann die volljährigen Geschwister. Die Verwandten in gerader Linie gehen den Geschwistern vor.
-  Innerhalb der Nachkommen und der Vorfahren wirkt der Grad der Verwandtschaft bzw. das Alter; das Modell bildet diese Feinreihung
-  nicht ab (`nicht modelliert`).
+  Innerhalb der Nachkommen (Verwandte in gerader Linie, dem Alter nach), der Vorfahren (nach dem Grad der Verwandtschaft) und der
+  Geschwister (dem Alter nach) bildet das Modell die Feinreihung nicht ab (`nicht modelliert`).
 * **Haushalt in Ermangelung:** Gibt es keine Angehörigen, trifft die Obsorge die Person, die im gemeinsamen Haushalt lebte.
 * **Gemeinde als Auffang (Abs 4):** Ist niemand da, besorgt die Gemeinde die Bestattung. Die Zuständigkeit nach Hauptwohnsitz
   und Sterbeort (Abs 4 Sätze 2 bis 3) wird nicht modelliert.
@@ -42,6 +42,10 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 
 * Feinreihung innerhalb der Nachkommen (dem Alter nach), der Vorfahren (nach dem Grad) und der Geschwister (dem Alter nach,
   Abs 3 Satz 2 „nach dem Alter gereihten Geschwistern“).
+* Minderjährige Nachkommen und Geschwister: Abs 3 Satz 1 nennt alle Verwandten in gerader Linie und alle Geschwister als Angehörige, Satz 2 reiht
+  nur die volljährigen; das Modell kennt nur die volljährigen Stufen. Sind nur Minderjährige da, liefert es den Haushalt bzw. die Gemeinde.
+* Gemeinde bei tatsächlich untätigen Angehörigen (Abs 4 Satz 1 „Trägt niemand für die Bestattung Sorge“): das Modell setzt die Gemeinde nur,
+  wenn keine Stufe vorhanden ist.
 * Abs 5 (Rückgriff der Gemeinde), Kostentragung (§ 5 Abs 3 des Kärntner Pflege- und Betreuungsgesetzes).
 * Die Wahl der Bestattungsart durch die Obsorgepflichtigen (§ 13 Abs 5, in `StmkLBG/Angehoerige.lean` ähnlich modelliert).
 -/
@@ -99,6 +103,9 @@ example : obsorge (fun s => s == .volljaehrigeNachkommen || s == .vorfahren) =
 
 example : obsorge (fun s => s == .vorfahren || s == .volljaehrigeGeschwister) =
     .stufe .vorfahren := by decide
+
+/-- Beispiel: Nur volljährige Geschwister sind da: sie haben die Obsorge. -/
+example : obsorge (fun s => s == .volljaehrigeGeschwister) = .stufe .volljaehrigeGeschwister := by decide
 
 /-- Beispiel: Ehegattin und Kinder sind da; die Ehegattin hat die Obsorge. -/
 example : obsorge (fun s => s == .ehegatteOderPartner || s == .volljaehrigeNachkommen) =

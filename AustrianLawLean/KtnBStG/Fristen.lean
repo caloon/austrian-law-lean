@@ -42,7 +42,8 @@ def fruehestensZulaessig (stunden : Nat) : Bool :=
 theorem untergrenze : fruehestensZulaessig 35 = false ∧ fruehestensZulaessig 36 = true := by
   decide
 
-/-- Keine Obergrenze: jede Stunde ab 36 ist nach § 14 Abs 1 nicht ausgeschlossen (Lesart, siehe Kopf). -/
+/-- Keine Obergrenze: jede Stunde ab 36 ist nach § 14 Abs 1 nicht ausgeschlossen (Lesart, siehe Kopf; ausgewiesen: Entfaltung der
+Definition `fruehestensZulaessig`, die Aussage liegt im Weglassen einer Obergrenze). -/
 theorem keine_obergrenze (stunden : Nat) (h : 36 ≤ stunden) :
     fruehestensZulaessig stunden = true := by
   unfold fruehestensZulaessig
