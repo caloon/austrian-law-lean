@@ -724,6 +724,7 @@ import AustrianLawLean.Faelle.Papamonat
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.MSchG.Entlassungsschutz
 import AustrianLawLean.MSchG.Schutzfristen
+import AustrianLawLean.MSchG.SchutzfristenAllgemein
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.StGB.Koerperverletzung
@@ -1007,6 +1008,8 @@ import AustrianLawLean.ForstG.Betreten
 import AustrianLawLean.ForstG.Rodung
 import AustrianLawLean.ForstG.Strafen
 import AustrianLawLean.ForstG.Wald
+import AustrianLawLean.ForstG.WaldAllaussagen
+import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.ForstG.Wiederbewaldung
 import AustrianLawLean.Fragen.WasserWald
 import AustrianLawLean.Naturschutz.Tabelle
@@ -1260,6 +1263,7 @@ import AustrianLawLean.LMSVG.Probenahme
 import AustrianLawLean.LMSVG.Registrierung
 import AustrianLawLean.LMSVG.Strafrahmen
 import AustrianLawLean.LMSVG.Valorisierung
+import AustrianLawLean.LMSVG.ValorisierungAllaussagen
 import AustrianLawLean.LMSVG.Verbote
 import AustrianLawLean.LMSVG.Verfolgung
 import AustrianLawLean.Faelle.Lehrerdienstrecht
@@ -1509,3 +1513,5 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
+import AustrianLawLean.Fragen.Absetzbetraege

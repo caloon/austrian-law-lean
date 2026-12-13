@@ -99,7 +99,8 @@ ob sie zur heutigen Fassung noch passen, ist nicht geprüft.
   Eigentum (`erwerb_ohne_pflichtbezug`: die Funktion `eigentum` kennt keine Pflichtverletzung); wer nie
   anzeigt, bei dem beginnt die Frist nie, und es gibt keinen Eigentumserwerb nach § 395. Ob die
   Rechtsprechung dennoch einschränkt, ist hier nicht abgefragt.
-* **Die Ausschlussgründe Z 2 und Z 3 sind Wertungen (`finderlohn_wertung_monoton`, `finderlohn_offen_beispiele`):** Ob der Finder
+* **Die Ausschlussgründe Z 2 und Z 3 sind Wertungen (`finderlohn_wertung_monoton`, `finderlohn_wertung_exakt`,
+  `entdeckerlohn_wertung_exakt`, `finderlohn_offen_beispiele`):** Ob der Finder
   die Anordnungen der §§ 390 und 391 „schuldhaft“ verletzt hat (§ 394 Z 2; Verschulden, auch „unverzüglich“) und ob die
   vergessene Sache „auch sonst ohne deren Gefährdung wiedererlangt worden wäre“ (§ 394 Z 3, § 396, § 397 Abs 2; hypothetischer
   Verlauf und Gefährdung), sind unbestimmte Rechtsbegriffe und daher `Wertung`en (`ja`, `nein`, `offen`; Voreinstellung `offen`,
@@ -666,6 +667,50 @@ theorem finderlohn_wertung_exakt : Grundlagen.WertungSchnittstelle.Exakt finderl
 theorem finderlohn_wertung_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton finderlohn ∧ Grundlagen.WertungSchnittstelle.Exakt finderlohn :=
   ⟨finderlohn_wertung_monoton, finderlohn_wertung_exakt⟩
+
+/-- **Satz (Exaktheit, `entdeckerlohn`, Schnittstelle):** Ist der Entdeckerlohn (§ 396) `ausschlussOffen`, gibt es zwei
+    Verfeinerungen der Wertungen mit entschiedenen, verschiedenen Ergebnissen: `ohneGefaehrdungSonstWiedererlangt` auf `ja`
+    ergibt `keiner`, auf `nein` Ermessen oder die Hälfte des Betrags. Die Wertung kommt in `entdeckerAusschlussW` genau
+    einmal vor (read-once); bewiesen über `Grundlagen.WertungSchnittstelle.flach_monoton_exakt` und
+    `Grundlagen.WertungSchnittstelle.Exakt.entscheide`. -/
+theorem entdeckerlohn_wertung_exakt (a w : Bool) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun f => entdeckerlohn f a w) := by
+  have hWe : Grundlagen.WertungSchnittstelle.Exakt (fun f => entdeckerAusschlussW f a w) :=
+    Grundlagen.WertungSchnittstelle.Exakt.entscheide
+      (fun pos f => { f with
+        ohneGefaehrdungSonstWiedererlangt :=
+          Grundlagen.WertungSchnittstelle.entscheideWertung f.ohneGefaehrdungSonstWiedererlangt
+            (Grundlagen.Wertung.Wertung.ofBool pos) })
+      (fun pos f => ⟨f.schuldhaftPflichtverletzung, _, rfl,
+        Grundlagen.Wertung.Wertung.verfeinert_refl _,
+        Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩)
+      (fun pos f => by
+        unfold entdeckerAusschlussW
+        simp only
+        cases (decide (f.art = .keinFund) || !a || !w || f.rettungspflicht) <;>
+          cases f.ohneGefaehrdungSonstWiedererlangt <;> cases pos <;>
+          rfl)
+  exact (Grundlagen.WertungSchnittstelle.flach_monoton_exakt
+    (F := fun f => entdeckerlohn f a w) Finderlohn.ausschlussOffen
+    (fun f => entdeckerAusschlussW f a w)
+    (fun _ => .keiner)
+    (fun f => if f.unschaetzbarOderBedeutend then .ermessen else .betrag (grundbetrag f.art f.wert / 2))
+    (fun f => by unfold entdeckerlohn; cases entdeckerAusschlussW f a w <;> rfl)
+    (by rintro f _ ⟨s, v, rfl, _, hv⟩; exact entdeckerAusschlussW_mono f a w s v hv)
+    hWe
+    (fun _ _ _ => rfl)
+    (by rintro f _ ⟨_, _, rfl, _, _⟩; rfl)
+    (fun _ => by decide)
+    (fun f => by by_cases h : f.unschaetzbarOderBedeutend <;> simp [h])
+    (fun f _ => by by_cases h : f.unschaetzbarOderBedeutend <;> simp [h])).2
+
+/-- **Satz (Monotonie und Exaktheit, `entdeckerlohn`, Schnittstelle):** `entdeckerlohn_wertung_monoton` und
+    `entdeckerlohn_wertung_exakt`; damit ist der Entdeckerlohn (§ 396) offen genau dann, wenn zwei Verfeinerungen der
+    Wertungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem entdeckerlohn_wertung_monoton_exakt (a w : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun f => entdeckerlohn f a w) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun f => entdeckerlohn f a w) :=
+  ⟨entdeckerlohn_wertung_monoton a w, entdeckerlohn_wertung_exakt a w⟩
 
 /-- **Beispiel (offene Ausschlussgründe, AP 209c):** Bei einem Fund mit offener schuldhafter Verletzung (die Voreinstellung)
     ist der Finderlohn `ausschlussOffen`, solange kein anderer Ausschluss feststeht; mit `ja` ist er `keiner`, mit `nein` bei
