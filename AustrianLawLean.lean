@@ -1492,3 +1492,7 @@ import AustrianLawLean.BauRG.Bestellung
 import AustrianLawLean.BauRG.Erloeschen
 import AustrianLawLean.BauRG.Wert
 import AustrianLawLean.Fragen.Baurecht
+import AustrianLawLean.Fragen.Gemeindegrundabgabe
+import AustrianLawLean.Fragen.Landesumlagen
+import AustrianLawLean.GemeindeAbg.GemeindegrundbenuetzungAllaussagen
+import AustrianLawLean.LandesAbg.UmlagenAllaussagen
