@@ -324,6 +324,17 @@ theorem pruefe_monoton_exakt (hbgTag : Nat) :
     Grundlagen.WertungSchnittstelle.Monoton (pruefe hbgTag) ∧ Grundlagen.WertungSchnittstelle.Exakt (pruefe hbgTag) :=
   ⟨pruefe_monoton hbgTag, pruefe_exakt hbgTag⟩
 
+/-- **Satz (Vollständigkeit, `pruefe`, Schnittstelle):** Ist `unbilligeErschwerung` entschieden, ist das Ergebnis von
+    `pruefe` nicht `offen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich `Entschieden`
+    der Instanz für `Klausel`. -/
+theorem pruefe_vollstaendig (hbgTag : Nat) : Grundlagen.WertungSchnittstelle.Vollstaendig (pruefe hbgTag) :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by
+      rintro k _ he ⟨u, rfl, hu⟩
+      have e := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hu he
+      rw [← e])
+    (pruefe_exakt hbgTag)
+
 /-- **Satz (feststehend schlägt offen):** Steht ein harter Mangel fest (Minderjährigkeit, Entgeltgrenze oder Geschäftszweig),
     ist das Ergebnis nicht `offen`, auch wenn die Unbilligkeit offen ist. -/
 theorem harter_mangel_schlaegt_offen (hbgTag : Nat) (k : Klausel)

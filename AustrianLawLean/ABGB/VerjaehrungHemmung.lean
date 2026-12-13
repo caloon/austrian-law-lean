@@ -777,6 +777,18 @@ theorem gehoerigW_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton Prozess.gehoerigW ∧ Grundlagen.WertungSchnittstelle.Exakt Prozess.gehoerigW :=
   ⟨gehoerigW_monoton, gehoerigW_exakt⟩
 
+/-- **Satz (Vollständigkeit, `gehoerigW`, Schnittstelle):** Sind beide Wertungen (`ungewoehnlicheUntaetigkeit` und
+    `grundTriftig`) entschieden, ist `gehoerigW` nicht `offen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`);
+    das bindet zugleich `Entschieden` der Instanz für `Prozess`. -/
+theorem gehoerigW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Prozess.gehoerigW :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by
+      rintro p _ ⟨he1, he2⟩ ⟨u, t, rfl, hu, ht⟩
+      have e1 := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hu he1
+      have e2 := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt ht he2
+      rw [← e1, ← e2])
+    gehoerigW_exakt
+
 /-- **Beispiel (offene Wertungen, AP 209c):** Ist die Untätigkeit oder die Triftigkeit offen (die Voreinstellung), kann die
     Fortsetzung offen sein: Ungewöhnliche Untätigkeit ohne bewiesenen Grund ist nicht gehörig, auch bei offener Triftigkeit (die
     Tatsache schlägt das Offene); mit bewiesenem Grund und offener Triftigkeit bleibt es offen, mit `ja` ist es gehörig, mit

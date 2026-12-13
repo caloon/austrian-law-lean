@@ -712,6 +712,27 @@ theorem entdeckerlohn_wertung_monoton_exakt (a w : Bool) :
     Grundlagen.WertungSchnittstelle.Exakt (fun f => entdeckerlohn f a w) :=
   ⟨entdeckerlohn_wertung_monoton a w, entdeckerlohn_wertung_exakt a w⟩
 
+/-- Hilfssatz: Ein entschiedener `Fund` wird von keiner Verfeinerung geändert. -/
+theorem Fund.verfeinert_gleich (f f' : Fund)
+    (he : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden f)
+    (hv : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f') : f' = f := by
+  rcases hv with ⟨s, w, rfl, hs, hw⟩
+  have e1 := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hs he.1
+  have e2 := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hw he.2
+  rw [← e1, ← e2]
+
+/-- **Satz (Vollständigkeit, `finderlohn`, Schnittstelle):** Sind beide Ausschluss-Wertungen entschieden, ist der
+    Finderlohn nicht `ausschlussOffen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich
+    `Entschieden` der Instanz für `Fund`. -/
+theorem finderlohn_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig finderlohn :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig Fund.verfeinert_gleich finderlohn_wertung_exakt
+
+/-- **Satz (Vollständigkeit, `entdeckerlohn`, Schnittstelle):** Wie `finderlohn_vollstaendig` für den Entdeckerlohn
+    (§ 396 ABGB). -/
+theorem entdeckerlohn_vollstaendig (a w : Bool) :
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun f => entdeckerlohn f a w) :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig Fund.verfeinert_gleich (entdeckerlohn_wertung_exakt a w)
+
 /-- **Beispiel (offene Ausschlussgründe, AP 209c):** Bei einem Fund mit offener schuldhafter Verletzung (die Voreinstellung)
     ist der Finderlohn `ausschlussOffen`, solange kein anderer Ausschluss feststeht; mit `ja` ist er `keiner`, mit `nein` bei
     einer verlorenen Sache ein Betrag (Z 3 gilt dort nicht, die offene Gefährdungsfrage ist ohne Belang). Bei einer
