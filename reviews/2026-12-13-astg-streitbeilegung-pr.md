@@ -5,7 +5,7 @@ Geprüfte Dateien:
 * `AustrianLawLean/AStG/Verfahren.lean` (§§ 6, 8, 12, 14, 18 AStG; § 902 ABGB)
 * `AustrianLawLean/AStG/Informationspflicht.lean` (§§ 19, 29 AStG)
 * `AustrianLawLean/Fragen/Streitbeilegung.lean`
-* `AustrianLawLean/Faelle/Verbraucherschlichtung.lean`
+* `AustrianLawLean/AStG/Beispielfall.lean`
 
 ## Gesamtbild zu den Schwerpunkten
 
@@ -34,7 +34,7 @@ Keine Funde.
 
 ### Klasse 4 — Kleinere Unschärfen
 
-1. **`AustrianLawLean/Faelle/Verbraucherschlichtung.lean`, Zeilen 9, 13, 18–19 und 53 (`fall_ergebnis`) — Klasse 4**
+1. **`AustrianLawLean/AStG/Beispielfall.lean`, Zeilen 9, 13, 18–19 und 53 (`fall_ergebnis`) — Klasse 4**
    * **Behauptung in `## Was der Fall zeigt`:** Für einen ausdrücklich als **Online-Kauf** geschilderten Sachverhalt („kauft am 15. Oktober 2026 online bei einem Händler mit Sitz in Graz eine Waschmaschine“) heißt es ohne Vorbehalt: „keine Fachstelle passt, also ist die Auffangstelle zuständig (§ 4 Abs 2)“, und `fall_ergebnis` wertet `Anwendungsbereich.zustaendige none = .verbrauchergeschaefte` aus.
    * **Tatsächliche Lage:** § 4 Abs 1 Z 6 AStG nennt ausdrücklich den **Internet Ombudsmann** als Fachstelle, der in Österreich gerade für Streitigkeiten aus Online-Verträgen zuständig ist. Zwar klammert `AustrianLawLean/AStG/Anwendungsbereich.lean` die Zuständigkeitsabgrenzung der einzelnen Fachstellen unter `## Nicht modelliert` aus und nimmt die Fachstelle als Eingabe entgegen; dennoch ist die unbedingte Sachverhaltsaussage „keine Fachstelle passt“ bei einem Online-Kauf irreführend (anders als in `AustrianLawLean/Fragen/Streitbeilegung.lean`, Zeile 17, wo ausdrücklich konditional „wenn keine Fachstelle … passt“ gefragt wird). Ein Kauf im stationären Handel oder ein expliziter Hinweis auf die Annahme `fachstelle = none` würde die Unschärfe beseitigen.
 
@@ -58,10 +58,11 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 1, Klasse 4: 2
 * Die Beispiele zur 90-Tage-Frist in `AStG/Verfahren.lean` (`ergebnislage_beispiele`) und die Frage `frage_neunzig_tage` endeten an
   einem Sonntag (4. April 2027), sagten aber ohne Vorbehalt, eine Mitteilung am Montag sei verspätet; gerade die Verschiebung über freie
   Tage modelliert das Modul nicht. Jetzt Eingang am Mittwoch, 6. Jänner 2027, Ende am Dienstag, 6. April 2027 (Werktag). Im Fall
-  `Faelle/Verbraucherschlichtung.lean` erfolgt die Mitteilung am Dienstag, 4. Mai 2027, und ist damit auch bei einer Verschiebung auf den
+  `AStG/Beispielfall.lean` erfolgt die Mitteilung am Dienstag, 4. Mai 2027, und ist damit auch bei einer Verschiebung auf den
   Montag verspätet.
 * Neu `ergebnislage_offen_gdw` (der Befund „offen genau dann, wenn …“ war nur Prosa) und `unzulaessige_frist_nie_ablehnbar`; dass eine
   Frist unter zwölf Monaten überhaupt keine Ablehnung trägt, ist jetzt als Lesart ausgewiesen.
 * Verweis auf `EisbBFG/Schlichtung.lean`, das §§ 1, 4, 6, 14, 18 und 19 AStG für die Agentur für Passagier- und Fahrgastrechte schon
   verwendet (dieselbe Rechnung der Fristen, dieselbe Lesart zur Auffangstelle).
 * Überschriften der als Entfaltung ausgewiesenen Sätze berichtigt.
+* Der Fall liegt jetzt in `AStG/Beispielfall.lean` statt unter `Faelle/` (er betrifft nur das AStG; Pfade in diesem Bericht nachgezogen).

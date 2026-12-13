@@ -5,7 +5,7 @@ Geprüfte Dateien:
 - `AustrianLawLean/AStG/Verfahren.lean` (§§ 6, 8, 12, 14, 18 AStG; § 902 ABGB)
 - `AustrianLawLean/AStG/Informationspflicht.lean` (§§ 19, 29 AStG)
 - `AustrianLawLean/Fragen/Streitbeilegung.lean`
-- `AustrianLawLean/Faelle/Verbraucherschlichtung.lean`
+- `AustrianLawLean/AStG/Beispielfall.lean`
 
 Quellenabgleich gegen `sources/NOR12018626.txt`, `NOR40173782.txt`, `NOR40173785.txt`, `NOR40173787.txt`, `NOR40173793.txt`, `NOR40173795.txt`, `NOR40173799.txt`, `NOR40173800.txt`, `NOR40173810.txt`, `NOR40202322.txt`, `NOR40202323.txt`.
 

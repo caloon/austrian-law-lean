@@ -5,7 +5,7 @@ Geprüfte Dateien:
 - `AustrianLawLean/AStG/Verfahren.lean`
 - `AustrianLawLean/AStG/Informationspflicht.lean`
 - `AustrianLawLean/Fragen/Streitbeilegung.lean`
-- `AustrianLawLean/Faelle/Verbraucherschlichtung.lean`
+- `AustrianLawLean/AStG/Beispielfall.lean`
 
 Geprüfte Gesetzestexte (`sources/`): `NOR40173782` (§ 1 AStG), `NOR40173785` (§ 4 AStG), `NOR40173787` (§ 6 AStG), `NOR40202322` (§ 8 AStG), `NOR40173793` (§ 12 AStG), `NOR40173795` (§ 14 AStG), `NOR40173799` (§ 18 AStG), `NOR40173800` (§ 19 AStG), `NOR40173810` (§ 29 AStG), `NOR40202323` (§ 31 AStG), `NOR12018626` (§ 902 ABGB).
 
@@ -82,7 +82,7 @@ Keine Funde.
 - **Begründung:** Die Antwort stützt das „Nein“ allgemein darauf, dass jede zulässige Einreichfrist „zumindest“ ein Jahr betragen muss (§ 6 Abs 6 Z 4 AStG). Der Satz beweist `Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ 12 = false` jedoch nur für den Einzelwert `12`, nicht für alle zulässigen Fristen (`∀ m, Verfahren.einreichfristZulaessig m = true → …`, wie in `Verfahren.einreichfrist_ein_jahr_nie_abgelehnt`).
 
 ### 4.7 `fall_ergebnis` isoliert im Fall nicht, dass die fehlenden Website-/AGB-Angaben folgenlos sind
-- **Datei / Ort:** `AustrianLawLean/Faelle/Verbraucherschlichtung.lean`, Z. 24–27 (`## Was der Fall zeigt`), Z. 48–59 (`fall_ergebnis`)
+- **Datei / Ort:** `AustrianLawLean/AStG/Beispielfall.lean`, Z. 24–27 (`## Was der Fall zeigt`), Z. 48–59 (`fall_ergebnis`)
 - **Klasse:** 4
 - **Begründung:** `## Was der Fall zeigt` hebt hervor: „Ob seine Angaben in den Geschäftsbedingungen und auf der Website fehlerhaft waren, ist nicht Gegenstand, weil er nicht eingebunden ist“, und der Docstring von `fall_ergebnis` sagt, der Tatbestand sei „durch das fehlende Hinweisen erfüllt“. Da `haendler` zugleich `aufWebsite := false`, `inAgb := false`, `darstellungKlar := .offen` und `hinweisInForm := false`, `teilnahmeAngegeben := false` trägt, belegt `Informationspflicht.verstossW haendler = .ja` allein nicht die Trennung zwischen Abs 2 und Abs 3; dafür fehlt eine Gegenprobe wie `Informationspflicht.verstossW { haendler with hinweisInForm := true, teilnahmeAngegeben := true } = .nein`.
 

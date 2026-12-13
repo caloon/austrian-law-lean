@@ -2,7 +2,7 @@ import AustrianLawLean.AStG.Informationspflicht
 import AustrianLawLean.AStG.Verfahren
 
 /-!
-# Fall: Die defekte Waschmaschine (fiktiver Fall)
+# Alternative-Streitbeilegung-Gesetz (AStG): Beispielfall „Die defekte Waschmaschine“ (fiktiv)
 
 ## Sachverhalt
 
@@ -12,6 +12,10 @@ nicht zustande. Der Händler verwendet allgemeine Geschäftsbedingungen und hat 
 Scheitern der Verhandlungen eine Schlichtungsstelle und gibt nicht an, ob er an einem Verfahren teilnähme. Er hat sich nicht
 verpflichtet, an Schlichtungen teilzunehmen. Die Käuferin beschwert sich am 1. Februar 2027 bei der Schlichtung für
 Verbrauchergeschäfte; die Beschwerde ist an diesem Tag vollständig. Die Stelle teilt das Ergebnis am Dienstag, 4. Mai 2027, mit.
+
+Ein fiktiver Sachverhalt, der die drei Module zum AStG zusammen anwendet (`AStG/Anwendungsbereich.lean`,
+`AStG/Verfahren.lean`, `AStG/Informationspflicht.lean`; Wortlaut, Fassung und Lesarten dort). Er betrifft nur dieses Gesetz und steht
+deshalb hier und nicht unter `Faelle/`.
 
 ## Was der Fall zeigt
 
@@ -31,7 +35,7 @@ Verbrauchergeschäfte; die Beschwerde ist an diesem Tag vollständig. Die Stelle
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.Faelle.Verbraucherschlichtung
+namespace AustrianLawLean.AStG.Beispielfall
 
 open AustrianLawLean.AStG
 
@@ -64,4 +68,4 @@ theorem fall_ergebnis :
     Informationspflicht.verstossW haendler = .ja ∧
     Informationspflicht.verstossW { haendler with hinweisInForm := true, teilnahmeAngegeben := true } = .nein := by decide +kernel
 
-end AustrianLawLean.Faelle.Verbraucherschlichtung
+end AustrianLawLean.AStG.Beispielfall
