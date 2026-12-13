@@ -67,8 +67,7 @@ ohne Leistung.
 Bewiesen sind unter anderem: Wer rechtzeitig leistet, gibt keinen Rücktrittsgrund (`kein_ruecktritt_bei_rechtzeitiger_leistung`); wer in der Nachfrist leistet, beendet
 den Rücktritt (`nachholung_in_nachfrist_vermeidet_ruecktritt`); eine Leistung nach dem Ende der Nachfrist heilt nichts (`beispiel_nachholung`); entscheidet man eine offene
 Wertung, bleibt ein entschiedenes Ergebnis gleich (`ruecktritt_bestimmt_bleibt`). Nicht modelliert ist, dass die Nachfrist entbehrlich sein kann (OGH RS0018371) und ein
-Rücktritt ohne Nachfrist (RS0018395); die Gründe stehen im Dateikopf. Das Modell verlangt auch nicht, dass die Nachfrist erst nach Ablauf der Leistungszeit gesetzt wird
-(eine zu früh gesetzte, fruchtlos abgelaufene Nachfrist zählt wie jede andere), und der Knoten „Nachfrist läuft“ steht auch nach ihrem Ende, solange der Hinderungsgrund offen ist.
+Rücktritt ohne Nachfrist (RS0018395); die Gründe stehen im Dateikopf. Eine vor dem Ende der Leistungszeit gesetzte Nachfrist gibt nie `ja`, nur `offen` (Lesart, Rechtsprechung fehlt), und der Knoten „Nachfrist läuft“ steht auch nach ihrem Ende, solange der Hinderungsgrund offen ist.
 
 <details><summary>DOT-Text (<a href="dot/abgb-verzug.dot">abgb-verzug.dot</a>)</summary>
 

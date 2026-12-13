@@ -28,6 +28,10 @@ jobs:
           # keine Threads anlegen. Auf dem Runner genügt eine große Grenze.
           BEGRENZT_MAX: 64G
         run: verify/check_snapshots.sh
+      - name: DOT-Dateien der Diagramme gegen die Ausgabe von Lean prüfen (site/dot/*.dot; der SVG-Vergleich entfällt, kein Graphviz nötig)
+        env:
+          BEGRENZT_MAX: 64G
+        run: tools/dot_export.sh --pruefen
       - name: Verweise der Webseite auf die API prüfen (jeder Name im Text existiert)
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0

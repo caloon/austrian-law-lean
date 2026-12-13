@@ -1,6 +1,7 @@
 import AustrianLawLean.PersFrBVG.Katalog
 import AustrianLawLean.PersFrBVG.Festnahme
 import AustrianLawLean.AHG.Haftung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Genugtuung bei rechtswidriger Festnahme oder Anhaltung (Art 7 PersFrBVG)
@@ -31,6 +32,13 @@ des Art 5 Abs 5 EMRK. **Das Modell überträgt diese Rechtsprechung auf Art 7 (S
 * **Rechtswidrigkeit** ist eine Wertung (Voreinstellung `offen`). Sie kann aus den Prüfungen der Module `Katalog` (`rechtswidrigAusKatalog`) und `Festnahme` (`rechtswidrigAusFrist`) kommen: Ein feststehender Mangel dort ergibt `ja`; ein
   `zulaessig`-Ergebnis dort ergibt nie `nein` (`katalog_zulaessig_nie_nein`), weil der Katalog allein die Rechtmäßigkeit nicht trägt (Befehl, Fristen, Rechte stehen daneben).
 * Ein feststehendes `nein` bei der Rechtswidrigkeit ergibt „kein Anspruch“; ein `offen` ergibt `offen`, nie „Anspruch“ (`offen_nie_anspruch`).
+  Der Ausgang ist monoton und exakt (`pruefe_monoton_exakt`): Er ist genau dann offen, wenn die Rechtswidrigkeit offen ist.
+* **Die Art des Mangels ist ein Summentyp (Paket H3, 13. 12. 2026, #619):** Bis dahin hatte die `Lage` zwei Felder, `rechtswidrig` und das Flag `nurNachtraeglichUngerechtfertigt`
+  (`Bool := false`), und `pruefe` prüfte das Flag zuerst: `rechtswidrig = ja` mit gesetztem Flag ergab still »kein Anspruch«, obwohl die Haft nach dem Flag zunächst gesetzmäßig
+  und nach `rechtswidrig` rechtswidrig sein sollte (ein Widerspruch). Jetzt ist die `Lage` entweder die Beurteilung der Rechtswidrigkeit (`Lage.rechtswidrigkeit`, Wertung) oder die zunächst
+  gesetzmäßige, nur nachträglich ungerechtfertigte Haft (`Lage.nurNachtraeglichUngerechtfertigt`); die Kombination aus beidem ist nicht mehr ausdrückbar. Die zweite Art ist nach
+  VfGH G235/2015 eine zunächst gesetzmäßige Haft und damit für ihre Dauer im Sinn des Art 7 nicht rechtswidrig; wurde die Haft erst später rechtswidrig, ist es die erste Art. Wer nur weiß, dass die Haft nachträglich als ungerechtfertigt erkannt wurde, aber nicht,
+  ob sie bei ihrer Anordnung und Dauer gesetzmäßig war, nimmt `Lage.rechtswidrigkeit .offen` (Ergebnis `offen`): Das Modell nimmt nicht still das Flag an.
 
 ## Befunde
 
@@ -57,12 +65,13 @@ namespace AustrianLawLean.PersFrBVG.Genugtuung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ABGB.Schadenersatz (Verschuldensgrad)
 
-/-- Die Lage für Art 7: War die Festnahme oder Anhaltung rechtswidrig, und ist es eine zunächst gesetzmäßige Haft, die nur nachträglich als ungerechtfertigt erkannt wurde (Freispruch)? -/
-structure Lage where
-  /-- Art 7: „rechtswidrig festgenommen oder angehalten“. -/
-  rechtswidrig : Wertung := .offen
+/-- Die Lage für Art 7: Entweder wird die Rechtswidrigkeit der Festnahme oder Anhaltung beurteilt, oder es ist eine zunächst gesetzmäßige Haft, die nur nachträglich
+    (Freispruch, Einstellung) als ungerechtfertigt erkannt wurde. Beides zugleich gibt es nicht: Für denselben Zeitraum ist eine Haft nicht zugleich gesetzmäßig und rechtswidrig. Eine Haft, die erst später rechtswidrig wurde (etwa nach Wegfall des Haftgrundes), ist `rechtswidrigkeit`. -/
+inductive Lage where
+  /-- Art 7: „rechtswidrig festgenommen oder angehalten“: Die Rechtswidrigkeit ist eine Wertung (`offen`: nicht entschieden). -/
+  | rechtswidrigkeit (w : Wertung)
   /-- Die Haft war zunächst gesetzmäßig und wurde nur nachträglich (Freispruch, Einstellung) als ungerechtfertigt erkannt (VfGH G235/2015). -/
-  nurNachtraeglichUngerechtfertigt : Bool := false
+  | nurNachtraeglichUngerechtfertigt
   deriving DecidableEq, Repr
 
 /-- Was der Anspruch umfasst: „volle Genugtuung einschließlich des Ersatzes nicht vermögensrechtlichen Schadens“. -/
@@ -95,33 +104,36 @@ inductive Ergebnis where
 def vollerUmfang : Umfang := ⟨true, true⟩
 
 /-- Art 7 mit VfGH G235/2015: Eine zunächst gesetzmäßige, nachträglich ungerechtfertigte Haft gibt keinen Anspruch; sonst entscheidet die Rechtswidrigkeit. Das Verschulden spielt keine Rolle (kein Parameter). -/
-def pruefe (l : Lage) : Ergebnis :=
-  if l.nurNachtraeglichUngerechtfertigt then .keinAnspruch .nurNachtraeglichUngerechtfertigt
-  else match l.rechtswidrig with
-    | .ja => .anspruch vollerUmfang
-    | .nein => .keinAnspruch .nichtRechtswidrig
-    | .offen => .offen
+def pruefe : Lage → Ergebnis
+  | .nurNachtraeglichUngerechtfertigt => .keinAnspruch .nurNachtraeglichUngerechtfertigt
+  | .rechtswidrigkeit .ja => .anspruch vollerUmfang
+  | .rechtswidrigkeit .nein => .keinAnspruch .nichtRechtswidrig
+  | .rechtswidrigkeit .offen => .offen
 
 /-- **Satz (Umfang):** Besteht der Anspruch, umfasst er den Vermögens- und den Nichtvermögensschaden. -/
 theorem anspruch_umfasst_nichtvermoegen (l : Lage) (u : Umfang) (h : pruefe l = .anspruch u) : u.vermoegen = true ∧ u.nichtVermoegen = true := by
-  unfold pruefe at h
-  cases hn : l.nurNachtraeglichUngerechtfertigt <;> cases hr : l.rechtswidrig <;> simp_all [vollerUmfang]
-  subst h; exact ⟨rfl, rfl⟩
+  cases l with
+  | nurNachtraeglichUngerechtfertigt => simp [pruefe] at h
+  | rechtswidrigkeit w =>
+    cases w <;> simp [pruefe] at h
+    subst h; exact ⟨rfl, rfl⟩
 
-/-- **Satz (Anspruch nur bei feststehender Rechtswidrigkeit):** Ein Anspruch besteht nur, wenn die Rechtswidrigkeit `ja` ist und die Haft nicht nur nachträglich ungerechtfertigt war. -/
+/-- **Satz (Anspruch nur bei feststehender Rechtswidrigkeit):** Ein Anspruch besteht genau dann, wenn die Rechtswidrigkeit `ja` ist (die zunächst gesetzmäßige Haft gibt keinen). -/
 theorem anspruch_iff (l : Lage) :
-    (∃ u, pruefe l = .anspruch u) ↔ l.rechtswidrig = .ja ∧ l.nurNachtraeglichUngerechtfertigt = false := by
-  unfold pruefe
-  cases hn : l.nurNachtraeglichUngerechtfertigt <;> cases hr : l.rechtswidrig <;> simp
+    (∃ u, pruefe l = .anspruch u) ↔ l = .rechtswidrigkeit .ja := by
+  cases l with
+  | nurNachtraeglichUngerechtfertigt => simp [pruefe]
+  | rechtswidrigkeit w => cases w <;> simp [pruefe]
 
-/-- **Satz (offen ist nicht Anspruch):** Ist die Rechtswidrigkeit offen und die Haft nicht nur nachträglich ungerechtfertigt, ist das Ergebnis `offen`. -/
-theorem offen_nie_anspruch (l : Lage) (hr : l.rechtswidrig = .offen) (hn : l.nurNachtraeglichUngerechtfertigt = false) : pruefe l = .offen := by
-  simp [pruefe, hr, hn]
+/-- **Satz (offen ist nicht Anspruch):** Ist die Rechtswidrigkeit offen, ist das Ergebnis `offen`, nie Anspruch und nie kein Anspruch; und `offen` kommt nur so zustande. -/
+theorem offen_nie_anspruch (l : Lage) : pruefe l = .offen ↔ l = .rechtswidrigkeit .offen := by
+  cases l with
+  | nurNachtraeglichUngerechtfertigt => simp [pruefe]
+  | rechtswidrigkeit w => cases w <;> simp [pruefe]
 
-/-- **Satz (nachträglich ungerechtfertigt, G235/2015):** Eine zunächst gesetzmäßige Haft gibt keinen Anspruch aus Art 7, gleich was die Rechtswidrigkeit ergibt. -/
-theorem nachtraeglich_kein_anspruch (l : Lage) (h : l.nurNachtraeglichUngerechtfertigt = true) :
-    pruefe l = .keinAnspruch .nurNachtraeglichUngerechtfertigt := by
-  simp [pruefe, h]
+/-- **Satz (nachträglich ungerechtfertigt, G235/2015):** Eine zunächst gesetzmäßige Haft gibt keinen Anspruch aus Art 7. -/
+theorem nachtraeglich_kein_anspruch :
+    pruefe .nurNachtraeglichUngerechtfertigt = .keinAnspruch .nurNachtraeglichUngerechtfertigt := rfl
 
 /-- Rechtswidrigkeit aus dem Katalog (`PersFrBVG.Katalog`): Ein feststehender Mangel ergibt `ja`; sonst `offen`, nie `nein`, weil der Katalog allein die Rechtmäßigkeit nicht trägt. -/
 def rechtswidrigAusKatalog : Katalog.EntzugsErgebnis → Wertung
@@ -132,9 +144,9 @@ def rechtswidrigAusKatalog : Katalog.EntzugsErgebnis → Wertung
 theorem katalog_zulaessig_nie_nein (e : Katalog.EntzugsErgebnis) : rechtswidrigAusKatalog e ≠ .nein := by
   cases e <;> simp [rechtswidrigAusKatalog]
 
-/-- **Satz (kein Grund begründet den Anspruch):** Fällt der Entzug unter keinen Grund des Art 2 Abs 1 PersFrBVG, ist die Rechtswidrigkeit aus dem Katalog `ja` und der Anspruch (soweit die Haft nicht nur nachträglich ungerechtfertigt war) besteht. -/
+/-- **Satz (kein Grund begründet den Anspruch):** Fällt der Entzug unter keinen Grund des Art 2 Abs 1 PersFrBVG, ist die Rechtswidrigkeit aus dem Katalog `ja` und der Anspruch besteht. -/
 theorem kein_grund_gibt_anspruch (l : Katalog.Entzugslage) (h : l.zuordnung = .keinGrund) :
-    pruefe { rechtswidrig := rechtswidrigAusKatalog (Katalog.pruefeEntzug l) } = .anspruch vollerUmfang := by
+    pruefe (.rechtswidrigkeit (rechtswidrigAusKatalog (Katalog.pruefeEntzug l))) = .anspruch vollerUmfang := by
   simp [pruefe, rechtswidrigAusKatalog, Katalog.kein_grund_verboten l h]
 
 /-- Rechtswidrigkeit aus der Frist (`PersFrBVG.Festnahme`): Eine Überschreitung der Höchstfrist oder ein unnötiger Aufschub ergibt `ja`; sonst `offen`, nie `nein`. -/
@@ -143,16 +155,36 @@ def rechtswidrigAusFrist : Festnahme.FristErgebnis → Wertung
   | .unnoetigerAufschub => .ja
   | _ => .offen
 
-/-- **Satz (Fristüberschreitung begründet den Anspruch):** Hat die Behörde die Höchstfrist des Art 4 überschritten, besteht der Anspruch auf Genugtuung (soweit die Haft nicht nur nachträglich ungerechtfertigt war). -/
+/-- **Satz (Fristüberschreitung begründet den Anspruch):** Hat die Behörde die Höchstfrist des Art 4 überschritten, besteht der Anspruch auf Genugtuung. -/
 theorem frist_ueberschritten_gibt_anspruch :
-    pruefe { rechtswidrig := rechtswidrigAusFrist .hoechstfristUeberschritten } = .anspruch vollerUmfang := by
+    pruefe (.rechtswidrigkeit (rechtswidrigAusFrist .hoechstfristUeberschritten)) = .anspruch vollerUmfang := by
   decide
 
 /-- **Satz (kein Verschulden nötig, Abgrenzung zu `AHG.Haftung`):** Es gibt einen Sachverhalt, bei dem Art 7 den Anspruch gibt (die Haft ist rechtswidrig) und `AHG.Haftung.pruefe` „kein Verschulden“ ergibt (das Organ handelte unverschuldet). -/
 theorem art7_ohne_verschulden :
-    pruefe { rechtswidrig := .ja } = .anspruch vollerUmfang ∧
+    pruefe (.rechtswidrigkeit .ja) = .anspruch vollerUmfang ∧
     AHG.Haftung.pruefe { vollziehung := true, rechtswidrig := true, verschulden := Verschuldensgrad.keines, schadenCent := 100000, abwendbarCent := 0,
                          rechtsmittelErgriffen := true } = AHG.Haftung.Ergebnis.keinVerschulden := by
+  decide
+
+open AustrianLawLean.Grundlagen.WertungSchnittstelle in
+/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Entscheidet man die Rechtswidrigkeit, verfeinert sich das Ergebnis (`offen` darf sich entscheiden, Entschiedenes bleibt), und
+    es ist genau dann offen, wenn die Rechtswidrigkeit `ja` und `nein` zuließe, die zu verschiedenen Ausgängen führen. Mit der flachen Ordnung des Ergebnistyps (`Verfeinerbar.flach`,
+    Offen-Ausgang `Ergebnis.offen`); aus `flach_monoton_exakt`. -/
+theorem pruefe_monoton_exakt :
+    letI := Verfeinerbar.flach Ergebnis.offen
+    Monoton (fun w : Wertung => pruefe (.rechtswidrigkeit w)) ∧ Exakt (fun w : Wertung => pruefe (.rechtswidrigkeit w)) :=
+  flach_monoton_exakt Ergebnis.offen (fun w : Wertung => w) (fun _ => .anspruch vollerUmfang) (fun _ => .keinAnspruch .nichtRechtswidrig)
+    (fun w => by cases w <;> rfl) (fun _ _ h => h) exakt_wertung (fun _ _ _ => rfl) (fun _ _ _ => rfl)
+    (fun _ => by simp) (fun _ => by simp) (fun _ _ => by simp)
+
+/-- **Beispiele (alle Lagen):** Die zunächst gesetzmäßige Haft gibt keinen Anspruch; wer die Rechtswidrigkeit nicht kennt, bekommt `offen`; ein feststehendes `nein` und `ja` geben
+    »kein Anspruch« und »Anspruch«. Den Widerspruch »zunächst gesetzmäßig und rechtswidrig« gibt es als Lage nicht. -/
+theorem beispiel_lagen :
+    pruefe .nurNachtraeglichUngerechtfertigt = .keinAnspruch .nurNachtraeglichUngerechtfertigt ∧
+    pruefe (.rechtswidrigkeit .nein) = .keinAnspruch .nichtRechtswidrig ∧
+    pruefe (.rechtswidrigkeit .offen) = .offen ∧
+    pruefe (.rechtswidrigkeit .ja) = .anspruch vollerUmfang := by
   decide
 
 end AustrianLawLean.PersFrBVG.Genugtuung

@@ -87,6 +87,17 @@ theorem frage_versammlung_stoerung :
   decide
 
 open Faelle.Versammlung in
+/-- **Frage:** Genügt es für die Untersagung, dass der Zweck einer Versammlung möglicherweise strafgesetzwidrig ist, es aber nicht feststeht?
+    **Antwort:** Nein. Ob der Zweck den Strafgesetzen zuwiderläuft (§ 6 Abs 1 erster Fall Versammlungsgesetz), ist eine Prognose: Der VfGH (E118/2025) hielt es für zulässig,
+    dass das Verwaltungsgericht „mit hinreichender Sicherheit zur Prognose gelangen“ durfte, dass er es tut. Im Modell ist das eine Wertung: Bleibt sie offen, bleibt auch der Grund
+    offen, solange die Gefährdung nicht bejaht ist (er gilt nicht still als „nein“); ist sie `ja`, trägt sie den Grund allein. -/
+theorem frage_versammlung_zweck_offen (v : Versammlung) (hz : v.zweckStrafgesetzwidrig = .offen) (hg : v.gefaehrdung ≠ .ja) :
+    untersagungsgrundParagraph6 v = .offen ∧ untersagungsgrundParagraph6 { v with zweckStrafgesetzwidrig := .ja } = .ja := by
+  unfold untersagungsgrundParagraph6
+  rw [hz]
+  cases h : v.gefaehrdung <;> simp_all [Grundlagen.Wertung.Wertung.oder]
+
+open Faelle.Versammlung in
 /-- **Frage:** Kann sich ein Drittstaatsangehöriger gegen die Untersagung seiner Versammlung auf das
     Versammlungsrecht des Staatsgrundgesetzes (Art 12 StGG) berufen?
     **Antwort:** Nein, Art 12 StGG gilt für „die österreichischen Staatsbürger“; auf Art 11 EMRK

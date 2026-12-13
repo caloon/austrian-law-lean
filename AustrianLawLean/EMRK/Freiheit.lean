@@ -174,9 +174,9 @@ def rechtswidrigAusEmrk : Eingriff.Ergebnis → Wertung
   | .verletzt _ => .ja
   | _ => .offen
 
-/-- **Satz (Art 5 Abs 5 EMRK und Art 7 PersFrBVG):** Ist Art 5 EMRK feststehend verletzt, besteht der Anspruch auf volle Genugtuung (soweit die Haft nicht nur nachträglich ungerechtfertigt war). -/
+/-- **Satz (Art 5 Abs 5 EMRK und Art 7 PersFrBVG):** Ist Art 5 EMRK feststehend verletzt, besteht der Anspruch auf volle Genugtuung. -/
 theorem emrk_verletzt_gibt_anspruch (m : Eingriff.Mangel) :
-    Genugtuung.pruefe { rechtswidrig := rechtswidrigAusEmrk (.verletzt m) } = .anspruch Genugtuung.vollerUmfang := by
+    Genugtuung.pruefe (.rechtswidrigkeit (rechtswidrigAusEmrk (.verletzt m))) = .anspruch Genugtuung.vollerUmfang := by
   simp [Genugtuung.pruefe, rechtswidrigAusEmrk]
 
 /-- **Satz (Art 1 des 4. Zusatzprotokolls = Art 2 Abs 2 PersFrBVG):** Wird jemand allein wegen einer nicht erfüllbaren vertraglichen Verpflichtung festgehalten (`alleinWegenVertragsschuld = ja`), ist der Entzug nach `Katalog.pruefeEntzug` nie zulässig: er scheitert entweder am Grund oder an der Stufe der Schuldhaft. -/
