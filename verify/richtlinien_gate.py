@@ -40,7 +40,25 @@ BEKANNTE_KUERZEL = frozenset({
     "VPR 2021",
     "UmgrStR 2002",
     "InvFR 2018",
+    "PV-Erlass",
 })
+
+KUERZEL_ALIASE: dict[str, str] = {
+    "EStR": "EStR 2000",
+    "UStR": "UStR 2000",
+    "KStR": "KStR 2013",
+    "LStR": "LStR 2002",
+    "VPR": "VPR 2021",
+    "UmgrStR": "UmgrStR 2002",
+    "InvFR": "InvFR 2018",
+    "Einkommensteuerrichtlinien 2000": "EStR 2000",
+    "Umsatzsteuerrichtlinien 2000": "UStR 2000",
+    "Körperschaftsteuerrichtlinien 2013": "KStR 2013",
+    "Lohnsteuerrichtlinien 2002": "LStR 2002",
+    "Verrechnungspreisrichtlinien 2021": "VPR 2021",
+    "Umgründungssteuerrichtlinien 2002": "UmgrStR 2002",
+    "Investmentfondsrichtlinien 2018": "InvFR 2018",
+}
 
 ERLAUBTE_STATUS = frozenset({
     "gilt",
@@ -71,25 +89,53 @@ def _url_host(url: object) -> str | None:
     return (parsed.hostname or "").lower() or None
 
 
-def _baue_fundstellen_muster(kuerzel: set[str]) -> re.Pattern[str]:
-    alt = "|".join(re.escape(k) for k in sorted(kuerzel, key=len, reverse=True))
-    # Erkennt `<Kürzel> Rz <Nr>` sowie Aufzählungen wie `InvFR 2018 Rz 149 und 154` oder `EStR 2000 Rz 6639, 6644`
+_RZ_LISTE_RE = (
+    r"\d+[a-z]*"
+    r"(?:(?:\s*,\s*(?:Rz\.?\s*)?|\s+und\s+(?:Rz\.?\s*)?)\d+[a-z]*(?!\.\s*\d|,\d|\s*%))*"
+)
+
+
+def _alle_namen_und_map(kuerzel: set[str]) -> tuple[list[str], dict[str, str]]:
+    """Verbindet Kürzel mit passenden Langformen/Kurznamen und liefert deren Kanonisierung."""
+    kanon: dict[str, str] = {k: k for k in kuerzel}
+    for alias, ziel in KUERZEL_ALIASE.items():
+        if ziel in kuerzel and alias not in kanon:
+            kanon[alias] = ziel
+    namen = sorted(kanon.keys(), key=len, reverse=True)
+    return namen, kanon
+
+
+def _baue_fundstellen_muster(kuerzel: set[str]) -> tuple[re.Pattern[str], re.Pattern[str], dict[str, str]]:
+    namen, kanon = _alle_namen_und_map(kuerzel)
+    alt = "|".join(re.escape(k) for k in namen)
+    # 1. Vorwärts: `<Kürzel/Langform> [des BMF] [sagen] [in] Rz <Nr>` (inkl. Aufzählungen mit `,` / `und`)
     # ohne Daten („12. 12. 2026“), Dezimalzahlen oder Prozentangaben einzusammeln.
-    return re.compile(
-        rf"(?<![A-Za-z0-9])({alt})\s+Rz\.?\s*"
-        rf"(\d+[a-z]*(?:(?:\s*,\s*(?:Rz\.?\s*)?|\s+und\s+(?:Rz\.?\s*)?)\d+[a-z]*(?!\.\s*\d|,\d|\s*%))*)"
+    vorwaerts = re.compile(
+        rf"(?<![A-Za-z0-9ÄÖÜäöüß])({alt})"
+        rf"(?:\s+des\s+BMF)?(?:\s+(?:sagen|führen|halten|sehen|nennen))?(?:\s+in)?"
+        rf"\s+Rz\.?\s*({_RZ_LISTE_RE})"
     )
+    # 2. Rückwärts: `Rz <Nr> der/des <Kürzel/Langform>` (z. B. `nach Rz 6639 der EStR 2000`)
+    rueckwaerts = re.compile(
+        rf"(?<![A-Za-z0-9ÄÖÜäöüß])Rz\.?\s*({_RZ_LISTE_RE})"
+        rf"\s+(?:der|des)\s+({alt})(?![A-Za-z0-9ÄÖÜäöüß])"
+    )
+    return vorwaerts, rueckwaerts, kanon
 
 
 def finde_fundstellen(text: str, kuerzel: set[str]) -> list[tuple[str, str]]:
     """Liefert sortierte eindeutige `(richtlinie, rz)`-Paare aus einem Lean-Quelltext."""
     if not kuerzel:
         return []
-    pat = _baue_fundstellen_muster(kuerzel)
+    pat_vor, pat_rueck, kanon = _baue_fundstellen_muster(kuerzel)
     gefunden: set[tuple[str, str]] = set()
-    for m in pat.finditer(text):
-        rl = m.group(1)
+    for m in pat_vor.finditer(text):
+        rl = kanon[m.group(1)]
         for rz in re.findall(r"\d+[a-z]*", m.group(2)):
+            gefunden.add((rl, rz.lower()))
+    for m in pat_rueck.finditer(text):
+        rl = kanon[m.group(2)]
+        for rz in re.findall(r"\d+[a-z]*", m.group(1)):
             gefunden.add((rl, rz.lower()))
     return sorted(gefunden)
 

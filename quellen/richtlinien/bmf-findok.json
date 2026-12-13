@@ -68,7 +68,152 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
+      "AustrianLawLean/EStG/Wertpapiere.lean",
+      "AustrianLawLean/Faelle/Wertpapierdepot.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6225a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6225a",
+      "kapitel": "20.3.3 Ausnahmen von den besonderen Steuersätzen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "74d972a1-ea27-48b1-b34d-dfb99459112f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=74d972a1-ea27-48b1-b34d-dfb99459112f#RZ_6225a",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:3906d107d9d7df42c23eb5c949c052846591d83df26efec82561d49e7810a658",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Einkünfte aus Kapitalvermögen, die nicht einem der besonderen Steuersätze von 25% bzw. 27,5%, sondern dem normalen Einkommen- bzw. Körperschaftsteuertarif unterliegen, sind in § 27a Abs. 2 EStG 1988 abschließend aufgezählt: Einkünfte aus Darlehen und nicht verbrieften sonstigen Forderungen, denen kein Bankgeschäft zu Grunde liegt (Z 1): Darunter fallen insbesondere Privatdarlehen und sonstige nicht verbriefte private Forderungen, wie zB nicht verbriefte obligationenähnliche Genussrechte; Einkünfte aus Darlehen von Privatdarlehensvermittlern (zB Onlineplattformen für Privatkredite) sind ebenso erfasst. Unter den Begriff Bankgeschäft fallen alle gewerblich durchgeführten aufsichtsrechtlich zulässigen Bankgeschäfte, auch wenn diese nicht von Kreditinstituten erbracht werden. Uneinbringliche private Darlehensforderungen stellen negative Einkünfte im Sinne des § 27 Abs. 3 EStG 1988 dar, deren Substanzanteil jedoch ebenfalls nicht unter den besonderen Steuersatz von 27,5% (vor 1.1.2016 von 25%) fällt (zum Nachlass einer Forderung siehe aber Rz 6143). Zum Verlustausgleich siehe Rz 6234. Auch Forderungen auf Kryptowährungen sind grundsätzlich vom Anwendungsbereich der Z 1 umfasst. Jedoch geht § 27a Abs. 2 Z 2 EStG 1988 - als lex specialis für sämtliche Einkünfte aus der Überlassung von Kryptowährungen (§ 27b Abs. 2 Z 1 EStG 1988) - der Anwendung von Z 1 vor; Einkünfte aus der Überlassung von Kryptowährungen unterliegen folglich nur dann nicht dem besonderen Steuersatz, wenn kein öffentliches Angebot vorliegt. Gemäß § 27a Abs. 2 Z 1 EStG 1988 sind somit andere - nicht von Z 2 umfasste - nicht verbriefte sonstige Forderungen auf Kryptowährungen vom besonderen Steuersatz ausgenommen. Dabei handelt es sich um Forderungen auf Kryptowährungen, die gerade keinen Rückzahlungsanspruch einer überlassenen Kryptowährung vorsehen und bei denen daraus erzielte Einkünfte folglich nicht § 27b Abs. 2 EStG 1988 unterliegen (siehe Rz 6178k). Praktisch könnten darunter zB bestimmte in Euro erworbene Genussrechte mit Verzinsungsanspruch in Kryptowährung fallen. Zu Einkünften aus Darlehen und nicht verbrieften sonstigen Forderungen, denen kein Bankgeschäft zu Grunde liegt, die über ein der Investmentfondsbesteuerung unterliegendes Gebilde bezogen werden, siehe Rz 6225b. Einkünfte aus nicht öffentlich begebenen Forderungswertpapieren und Anteilen an einem § 40 oder § 42 des Immobilien-Investmentfondsgesetzes unterliegenden Gebilde sowie Einkünfte aus der nicht öffentlich angebotenen Überlassung von Kryptowährungen (Z 2) Wertpapiere, die ein Forderungsrecht verbriefen, einschließlich verbriefte Derivate (insbesondere Indexzertifikate), sowie Anteile an einem § 40 oder § 42 des Immobilien-Investmentfondsgesetzes unterliegenden Gebilde, einschließlich der als ausgeschüttet geltenden Erträge, unterliegen nicht dem besonderen Steuersatz, wenn diese bei ihrer Begebung in rechtlicher oder tatsächlicher Hinsicht keinem unbestimmten Personenkreis angeboten werden (= öffentliches Angebot). Dies gilt ebenso für Entgelte aus der Überlassung von Kryptowährungen, wenn die zugrundeliegenden Überlassungsverträge in rechtlicher und tatsächlicher Hinsicht nicht öffentlich angeboten werden. Bei nicht öffentlich begebenen Forderungswertpapieren bzw. Anteilen an einem § 40 oder § 42 des Immobilien-Investmentfondsgesetzes unterliegenden Gebilde sowie bei Einkünften aus nicht öffentlich angebotenen Darlehensverträgen von Kryptowährungen kommt es somit zum Entfall des Kapitalertragsteuerabzugs; allerdings ist bei ausländischen Wertpapieren im Zweifel davon auszugehen, dass ein solches öffentliches Angebot gegeben ist und KESt einzubehalten ist (siehe Abschnitt 29.5.2.2). Ein öffentliches Angebot ist eine Mitteilung an das Publikum in jeglicher Form und auf jegliche Art und Weise, die ausreichende Informationen über die Bedingungen eines Angebots (oder einer Einladung zur Zeichnung) von Wertpapieren oder Veranlagungen und über die anzubietenden Wertpapiere oder Veranlagungen enthält, um einen Anleger in die Lage zu versetzen, sich für den Kauf oder die Zeichnung dieser Wertpapiere oder Veranlagungen zu entscheiden. Es handelt sich dabei um ein Angebot im Sinne des § 861 ABGB, das an einen unbestimmten Personenkreis gerichtet wird. Vom Publikum bzw. einer sich nicht an bestimmte Personen wendenden Willenserklärung kann jedenfalls dann ausgegangen werden, wenn der Anbieter die namentliche Identität jener Personen, an die sich ein Angebot richtet, nicht vor der Abgabe seiner Willenserklärung festgelegt hat. Richtet sich die Willenserklärung an einen Personenkreis von mehr als 100 Personen, gilt das Angebot als öffentlich. Der Anbieter kann diese Annahme widerlegen. Einem solchen Angebot ist eine sich nicht an bestimmte Personen wendende Aufforderung, auf den Erwerb von Wertpapieren oder Veranlagungen gerichtete Angebote zu stellen, gleichzuhalten. Von einem öffentlichen Angebot ist auszugehen, wenn die betroffenen Wertpapiere der Prospektpflicht gemäß § 2 KMG 2019 unterliegen oder bereits an geregelten Märkten gehandelt werden, oder es sich um allgemein angebotene Kassenobligationen handelt. Eine bei der Ausgabe des Forderungswertpapiers vereinbarte Nachrangigkeit in der Bedeckung des Forderungskapitals hat für sich auf das Vorliegen eines öffentlichen Angebots keinen Einfluss. Für die Vermutung eines öffentlichen Angebotes spricht, wenn die Forderungswertpapiere von einem oder mehreren in- oder ausländischen Kreditinstituten übernommen und vertrieben werden oder über Medien allgemein zur Zeichnung angeboten werden (APA, Fachpresse) oder über ein anerkanntes Handelssystem (zB Reuters, Bloomberg usw.) zur Zeichnung angeboten werden. Als Beweismittel für das Vorliegen eines öffentlichen Angebotes eignen sich insbesondere Übernahme- oder Syndikatsverträge, Informationsschreiben der Kreditinstitute an ihre Vertriebsorganisationen oder allgemeine Kundeninformationen (zB Zusendung von Zeichnungsprospekten an den präsumtiven Kundenkreis), Mitteilungen an Presseagenturen, Belegexemplare der Veröffentlichung, Eingabeprotokolle und -journale oder Ausdrucke anerkannter Handelssysteme. Eine Überprüfung des Vorliegens eines öffentlichen Angebots entfällt, wenn nachgewiesen werden kann, dass ein Forderungswertpapier innerhalb von sechs Monaten nach seiner Emission von mehr als 100 verschiedenen Käufern erworben wurde. Der Nachweis des Erwerbes der erforderlichen Anzahl der Käufer ist folgendermaßen zu erbringen: Bei Forderungswertpapieren, die bei Kreditinstituten hinterlegt sind, durch die Vorlage der Bestätigung des die Emission führenden Kreditinstitutes, dass die erforderliche Käuferanzahl innerhalb von sechs Monaten erreicht worden ist. Bei Forderungswertpapieren, die nicht bei Kreditinstituten hinterlegt sind, durch die Vorlage einer notariellen Bestätigung, dass die erforderliche Käuferanzahl innerhalb von sechs Monaten erreicht worden ist. Zu Einkünften gemäß § 27a Abs. 2 Z 2 EStG 1988, die über ein der Investmentfondsbesteuerung unterliegendes Gebilde bezogen werden, siehe Rz 6225b. Einkünfte aus der Beteiligung an einem Unternehmen als stiller Gesellschafter sowie aus der Beteiligung nach Art eines stillen Gesellschafters (Z 3) Dies umfasst sowohl Gewinnanteile als auch Abschichtungsüberschüsse und Veräußerungsgewinne. Im Anwendungsbereich des BBG 2011 kommt es somit zu einem Entfall des Kapitalertragsteuerabzugs bei stillen Beteiligungen. Allerdings wurde für beschränkt steuerpflichtige stille Beteiligte eine Abzugsteuer in § 99 Abs. 1 Z 7 EStG 1988 vorgesehen. Diskontbeträge von Wechseln und Anweisungen (Z 4) Ausgleichszahlungen und Leihgebühren, wenn es sich beim Entleiher (Pensionsnehmer) weder um ein Kreditinstitut noch um eine Zweigstelle im Sinne des § 95 Abs. 2 Z 1 lit. b EStG 1988 handelt (Z 5). Zusätzliches Erfordernis für die Anwendbarkeit des besonderen Steuersatzes ist, dass die weitergeleiteten Kapitalerträge bei direktem Bezug durch den Pensionsgeber/Verleiher dem besonderen Steuersatz unterliegen würden (siehe Abschnitt 20.2.1.11). Steuerpflichtige Versicherungsleistungen (Z 6) Unterschiedsbeträge zwischen der eingezahlten Versicherungsprämie und der Versicherungsleistung im Sinne des § 27 Abs. 5 Z 3 EStG 1988 oder die realisierte Wertsteigerung aus der Veräußerung des Anspruchs aus dem Versicherungsvertrag, unterliegen - sofern sie steuerpflichtig sind (siehe Abschnitt 20.2.1.10.1) - dem progressiven Tarif. Einkünfte aus nicht verbrieften Derivaten (Z 7) Zusätzlich ist bei verbrieften Derivaten ein öffentliches Angebot erforderlich (siehe oben, § 27a Abs. 2 Z 2 EStG 1988). Wird für unverbriefte Derivate eine der Kapitalertragsteuer entsprechende freiwillige Abzugsteuer von einer der in § 95 Abs. 2 Z 4 EStG 1988 genannten Einrichtungen einbehalten und abgeführt, gilt die Ausnahme vom besonderen Steuersatz nicht und § 95 Abs. 1 und § 97 EStG 1988 sind sinngemäß anzuwenden. Für alle bis zum 19. Juli 2022 über eine ausländische auszahlende Stelle zugeflossenen Einkünfte aus unverbrieften Derivaten steht jedoch aus unionsrechtlichen Gründen der besondere Steuersatz in Höhe von 27,5% im Wege der Veranlagung bei noch offenen Veranlagungsjahren zu (VwGH 8.3.2022, Ro 2019/15/0184). Dies gilt auch, wenn sich die auszahlende Stelle in einem Drittstaat befindet, sofern mit diesem eine umfassende Amtshilfe besteht. Sofern der besondere Steuersatz von 27,5% zur Anwendung kommt, entspricht die weitere steuerliche Behandlung (hinsichtlich Verlustausgleich, gleitendem Durchschnittspreis, Anschaffungsnebenkosten usw.) dieser Produkte jenen Produkten, die dem besonderen Steuersatz von 27,5% unterliegen. Zu Einkünften gemäß § 27a Abs. 2 Z 7 EStG 1988, die über ein der Investmentfondsbesteuerung unterliegendes Gebilde bezogen werden, siehe Rz 6225b.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
       "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6225b",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6225b",
+      "kapitel": "20.3.3 Ausnahmen von den besonderen Steuersätzen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "74d972a1-ea27-48b1-b34d-dfb99459112f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=74d972a1-ea27-48b1-b34d-dfb99459112f#RZ_6225b",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:ec426ece01b59cd97b7942deaca52ba164b8520b60985088b864f2c92935d48f",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "§ 27a Abs. 2a EStG 1988 sieht eine Sonderregelung für Einkünfte vor, die dem Grunde nach gemäß § 27a Abs. 2 EStG 1988 vom Anwendungsbereich des besonderen Steuersatzes ausgenommen wären, die aber im Rahmen von tatsächlichen Ausschüttungen oder ausschüttungsgleichen Erträgen von Investmentfonds erzielt werden. Dabei kann durch den Investmentfonds sowohl ein fehlendes öffentliches Angebot als auch eine fehlende Verbriefung der zugrundeliegenden Wirtschaftsgüter saniert werden. Ebenso kann das öffentliche Angebot bzw. eine fehlende Verbriefung über einen öffentlich angebotenen, verbrieften Dachfonds vermittelt werden, der in Zielfonds investiert, die nicht öffentlich angeboten werden. Handelt es sich somit bei den Einkünften gemäß § 27a Abs. 2 Z 2 EStG 1988 um tatsächlich ausgeschüttete oder als ausgeschüttet geltende Erträge aus Investmentfonds, Immobilieninvestmentfonds, AIF, AIF in Immobilien oder Wagniskapitalfonds, deren Anteile oder Anteilscheine bei ihrer Begebung in rechtlicher und tatsächlicher Hinsicht einem unbestimmten Personenkreis angeboten worden sind, gelten die diesen Einkünften zugrundeliegenden Wirtschaftsgüter im Rahmen der Besteuerung der Fondseinkünfte stets als an einen unbestimmten Personenkreis angeboten (§ 27a Abs. 2a EStG 1988). Das ist in der Regel nicht der Fall, wenn es sich um einen Spezialfonds oder um einen Fonds handelt, der für einen von vornherein eingeschränkten Personenkreis errichtet wird. Beispiel: Die Anteile an einem § 186 InvFG 2011 unterliegenden Gebilde wurden öffentlich angeboten. Im Fondsvermögen befindet sich ein Forderungswertpapier, das nicht öffentlich angeboten worden ist. Da die Anteile an dem § 186 InvFG 2011 unterliegenden Gebilde öffentlich angeboten worden sind, gilt das Forderungswertpapier für Zwecke der Fondsbesteuerung als öffentlich angeboten. Daher kommt auch dafür der besondere Steuersatz zur Anwendung. Ebenso gelten die solchen Einkünften zugrundeliegenden Wirtschaftsgüter als verbrieft, wenn die Anteile oder Anteilscheine an dem der Investmentfondsbesteuerung unterliegenden Gebilde verbrieft sind. Sind im Fondsvermögen somit Einkünfte aus nicht verbrieften Darlehen und nicht verbrieften Derivaten enthalten, ist aber der Anteilschein am Investmentfonds verbrieft und öffentlich begeben, kann der besondere Steuersatz beim Anteilinhaber zur Anwendung kommen. Im Falle ausländischer Investmentfonds kann dabei von einer Verbriefung ausgegangen werden, wenn das ausländische Gebilde über eine ISIN verfügt und keine tatsächlichen Anhaltspunkte vorliegen, die das Vorliegen einer Verbriefung ausschließen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6231",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6231",
+      "kapitel": "20.4 Verlustausgleich"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "cb0ef01e-69d5-4ce7-b7ba-2ef9948737f1"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=cb0ef01e-69d5-4ce7-b7ba-2ef9948737f1#RZ_6231",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e8318146d48b31a909df82febb725e3823043ffe38bd3d03a659210d8b9f3b84",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Soweit Verluste aus Kapitalvermögen nicht bereits durch die depotführende Stelle beim KESt-Abzug berücksichtigt wurden, können diese im Rahmen der Veranlagung geltend gemacht werden. Soweit Abgeltungswirkung besteht, steht es dem Steuerpflichtigen frei, seine Verluste aus Kapitalvermögen durch Ausübung der Verlustausgleichsoption gemäß § 97 Abs. 2 EStG 1988 geltend zu machen; eine Offenlegung sämtlicher der Abgeltungswirkung unterliegender Einkünfte aus Kapitalvermögen ist dazu nicht erforderlich (siehe Abschnitt 20.5.2). Verluste aus Kapitalvermögen können nicht vorgetragen werden, und der Verlustausgleich unterliegt gemäß § 27 Abs. 8 EStG 1988 mehreren Einschränkungen. Grundsätzlich gelten diese Einschränkungen unabhängig davon, ob die Regelbesteuerungsoption gemäß § 27a Abs. 5 EStG 1988 ausgeübt wird (siehe Abschnitt 20.3.4). Kommt es nachträglich zu einer Einkünfteminderung (zB ein rückgezahlter Kaufpreis), muss diese im Abflussjahr bis zum Betrag des ursprünglich erzielten Überschusses berücksichtigt werden (VwGH 16.12.2010, 2008/15/0274). Dabei sind 55% der Einkünfteminderung mit allen anderen Einkünften ausgleichsfähig (siehe auch Rz 6677). Wurde jedoch im Zuflussjahr der ursprünglichen Kapitaleinkünfte der erzielte Überschuss mit Verlusten verrechnet, ist insoweit im nachfolgenden Abflussjahr (das Jahr der Rückzahlung) ein Verlustausgleich mit anderen Einkünften nicht zulässig. Für Zwecke des Verlustausgleichs sind Veräußerungs- und Wiederbeschaffungsgeschäfte nicht als selbständige Rechtsgeschäfte anzuerkennen, wenn sie unter Einbindung der depotführenden Stelle zeitnah, miteinander verknüpft und ohne Kurs- bzw. Wiederbeschaffungsrisiko vorgenommen werden.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Verlustausgleich.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6620",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6620",
+      "kapitel": "Einkünftetatbestand"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2023-03-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "a6caf2e3-feae-4d04-ae9f-28e7a00b03bf"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a6caf2e3-feae-4d04-ae9f-28e7a00b03bf#RZ_6620",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:be8a07d1a640a6010e2120d429ee0fa429e32ad684c0204e063c10ef669b8221",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Private Grundstücksveräußerungen sind Veräußerungsgeschäfte von Grundstücken, soweit sie keinem Betriebsvermögen angehören. Damit sind grundsätzlich alle entgeltlichen Übertragungen von Grundstücken des Privatvermögens von der Steuerpflicht nach § 30 EStG 1988 umfasst. Die Veräußerung innerhalb bestimmter Fristen ist für die Steuerpflicht dem Grunde nach nicht mehr relevant. Für den Umfang der Steuerpflicht der Höhe nach ist jedoch die Steuerhängigkeit zum Stichtag 31.3.2012 (und damit grundsätzlich auch die Behaltedauer) wesentlich. Die Behaltedauer ist im Rahmen der Regeleinkünfteermittlung überdies für den Inflationsabschlag bei Veräußerungen vor dem 1.1.2016 bedeutsam. In Bezug auf ausländische Grundstücke siehe Rz 6631.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Unentgeltlich.lean"
     ]
   },
   {
@@ -101,6 +246,42 @@
     "hash": "sha256:8e8a8d9bf0b02ec49d3adc1a33fd90e4b400497c3df7fc6031d48c85533ba723",
     "hash_art": "rz-text-v1",
     "wortlaut": "Die Befreiung nach dem 1. Tatbestand setzt voraus, dass das Eigenheim (die Eigentumswohnung) von der Anschaffung (Erlangung der Verfügungsgewalt) oder Herstellung (Fertigstellung) bis zur Veräußerung (Vertragsabschluss) ununterbrochen (zur Toleranzfrist von jeweils einem Jahr vorher und nachher siehe Rz 6641) Hauptwohnsitz iSd Rz 6638 gewesen ist und nach Anschaffung bzw. Herstellung des Eigenheimes (der Eigentumswohnung) die tatsächliche Verwendung als Hauptwohnsitz zwischen Bezug des Eigenheimes (der Eigentumswohnung) und Veräußerung mindestens zwei Jahre betragen hat. Aus der Bezugnahme auf die \"Anschaffung\" und \"Veräußerung\" ist abzuleiten, dass der Steuerpflichtige das Hauptwohnsitzerfordernis als (zumindest wirtschaftlicher) Eigentümer und persönlich (siehe dazu Rz 6644) erfüllen muss. Da eine Anschaffung jedenfalls einen entgeltlichen Erwerb (siehe Rz 6623) erfordert, ergibt sich aus der Bezugnahme auf die Anschaffung auch, dass der 1. Tatbestand niemals bei einem unentgeltlichen Erwerb zur Anwendung kommen kann. Wurde das Eigenheim (die Eigentumswohnung) teilweise angeschafft bzw. hergestellt und teilweise unentgeltlich erworben, kann der 1. Tatbestand nur anteilig in Bezug auf den angeschafften bzw. hergestellten Teil zur Anwendung kommen. Wurde bei einem vor dem 31.3.2012 unentgeltlich erworbenen Grund und Boden ein Haus nach dem 31.3.2012 errichtet, ist die Einheitstheorie von Grund und Boden und Gebäude nicht mehr anwendbar (siehe dazu Rz 6654). Da die Hauptwohnsitzbefreiung grundsätzlich eine Gebäudebefreiung darstellt, liegen die Voraussetzungen des 1. Tatbestandes für das Gebäude vor, für den Grund und Boden mangels Anschaffung allerdings nicht. Daher kann die Befreiung nur für das Gebäude, nicht aber für den Grund und Boden-Anteil angewendet werden, es sei denn der 2. Tatbestand ist erfüllt. Eine (auch kurzfristige) Vermietung oder betriebliche Nutzung von mehr als 1/3 der Nutzfläche des Eigenheims oder der Eigentumswohnung ist im Rahmen des 1. Tatbestandes stets befreiungsschädlich; eine Vermietung oder betriebliche Nutzung innerhalb der Toleranzfrist von einem Jahr (siehe Rz 6643) ist aber unschädlich. Im Rahmen des 2. Tatbestandes (5 aus 10-Regelung) ist eine (auch kurzfristige) Vermietung oder betriebliche Nutzung befreiungsschädlich, wenn diese während der Nutzung als Hauptwohnsitz erfolgt. Erfolgt eine Vermietung oder betriebliche Nutzung des Grundstückes vor oder nach Aufgabe des Hauptwohnsitzes, ist diese unschädlich, solange die Vermietung oder betriebliche Nutzung nicht länger als 5 Jahre innerhalb der letzten 10 Jahre vor der Veräußerung des Grundstückes dauert. Erfolgt neben einer Nutzung des Gebäudes als Hauptwohnsitz eine Vermietung oder betriebliche Nutzung des Gebäudes in einem Umfang von mehr als 1/3 der Gesamtnutzfläche, ist dies für die Hauptwohnsitzbefreiung ebenfalls unschädlich, wenn das Gebäude für mindestens 5 Jahre innerhalb der letzten 10 Jahre vor der Veräußerung zu mindestens 2/3 als Hauptwohnsitz genutzt wurde.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6642",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6642",
+      "kapitel": "22.4.3.1.5 Fünfjahresfrist (2. Tatbestand)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-05-06",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "a72e77e9-a380-46e4-af7c-f2851922515f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a72e77e9-a380-46e4-af7c-f2851922515f#RZ_6642",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:da62cadaccfbf0deadcf7a1c9dd643dc9a87f40acee9dae472543e94c00a7ad5",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Neu für private Grundstücksveräußerungen ab 1.4.2012 ist der 2. Tatbestand der Hauptwohnsitzbefreiung. Dazu muss der Hauptwohnsitz nicht seit der Anschaffung (und bis zur Veräußerung), aber innerhalb der letzten 10 Jahre vor der Veräußerung für mindestens fünf Jahre durchgehend vorgelegen haben. Hat der Veräußerer das Eigenheim oder die Eigentumswohnung bereits vor dem Eigentumserwerb als Hauptwohnsitz genutzt, sind auch diese Hauptwohnsitzzeiten für die Beurteilung des Fristerfordernisses zu berücksichtigen (VwGH 24.1.2018, Ra 2017/13/0005). Bei der Ermittlung des Zeitraumes, in dem eine Eigentumswohnung als Hauptwohnsitz des Veräußerers genutzt wurde, ist es unerheblich, ob die Wohnung für den gesamten Zeitraum eine Eigentumswohnung iSd WEG 2002 darstellte; maßgebend ist lediglich, dass es sich beim Verkauf und bei der Aufgabe des Hauptwohnsitzes um eine Eigentumswohnung iSd WEG 2002 handelt (vgl. VwGH 24.1.2018, Ra 2017/13/0005). Beispiel 1: Ein Stpfl nutzt eine Mietwohnung in einem Zinshaus seit 01 als Hauptwohnsitz. Als die Wohnungen des Zinshauses im Jahr 06 in Eigentumswohnungen umgewandelt und verkauft werden, erwirbt er die bisher gemietete Wohnung. Im Jahr 07 verkauft er die Wohnung und gibt den Hauptwohnsitz auf. Unter Berücksichtigung der Hauptwohnsitzzeiten vor dem Eigentumserwerb steht die Hauptwohnsitzbefreiung zu. Beispiel 2: Das Wohnungseigentum der Eheleute wurde in 01 begründet, die Ehescheidung sowie die Aufteilung des ehelichen Gebrauchsvermögens erfolgen in 06. Dabei geht der Hälfteanteil des Ehemannes an der Eigentumswohnung auf die Ehefrau über, welche die Wohnung weiterhin als Hauptwohnsitz nutzt. Bei späterer Veräußerung der Wohnung kann sie (für die gesamte Wohnung) die Hauptwohnsitzbefreiung in Anspruch nehmen. Beispiel 3: Ein Wohnhaus mit 2 Wohnungen (Eigenheim) wird im Obergeschoß von den Eltern bewohnt (eigener Haushalt), im Erdgeschoß wohnt der Sohn seit mehr als 5 Jahren in einer eigenen Wohnung (eigener Haushalt). Nach dem Tod der Eltern verkauft der Sohn das Haus und möchte die Hauptwohnsitzbefreiung geltend machen. In diesem Fall steht ihm die Hauptwohnsitzbefreiung zu.",
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
@@ -141,6 +322,330 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-7751",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "7751",
+      "kapitel": "29.5.6 Verlustausgleich durch die depotführende Stelle"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-05-08",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "3d5a1aa2-1404-42fb-a330-137163d98ef2"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3d5a1aa2-1404-42fb-a330-137163d98ef2#RZ_7751",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:95ba1c84656660742472ed109adb97f5a6dae4ff0dec5fd80bc8fee94e0e7a68",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Gemäß § 93 Abs. 6 EStG 1988 hat eine depotführende Stelle den Verlustausgleich gemäß § 27 Abs. 8 EStG 1988 durchzuführen und beim Kapitalertragsteuerabzug zu berücksichtigen. Der Verweis auf § 27 Abs. 8 EStG 1988 bringt zum Ausdruck, dass die darin enthaltenen Einschränkungen auch bei Durchführung des Verlustausgleichs durch die depotführende Stelle zu berücksichtigen sind. Geht die depotführende Stelle bei ausländischen Forderungswertpapieren von einem öffentlichen Angebot aus und nimmt sie daher einen KESt-Abzug vor, können Kapitalerträge aus diesen Forderungswertpapieren in den Verlustausgleich einbezogen werden; eine allfällige Korrektur hat in der Veranlagung zu erfolgen. Weiters ist Folgendes zu beachten: Der Verlustausgleich ist übergreifend für sämtliche Depots des Steuerpflichtigen durchführen. Dabei darf die depotführende Stelle davon ausgehen, dass der jeweilige Depotinhaber auch der wirtschaftliche Eigentümer des Depots ist, außer der Depotinhaber hat angegeben, dass es sich um ein treuhändig gehaltenes Depot (vgl. Z 34 ABB, zB sogenannte Ander-Depots) handelt. Sämtliche kapitalertragsteuerpflichtige Einkünfte aus Kapitalvermögen (Früchte, Substanzgewinne und -verluste sowie Derivate, soweit nach § 27 Abs. 8 EStG 1988 zulässig) sind in den Verlustausgleich einzubeziehen. Dazu gehören auch die ausschüttungsgleichen Erträge aus Investmentfonds, unabhängig davon, ob es sich um Melde- oder Nichtmeldefonds handelt, sowie Dividenden inländischer Kapitalgesellschaften, die über das Kreditinstitut ausbezahlt werden. Fallen zunächst negative Einkünfte und zeitgleich oder später positive Einkünfte an, sind die negativen Einkünfte gegen die positiven Einkünfte zu verrechnen und der Kapitalertragsteuerabzug von einem allfälligen positiven Saldo vorgenommen werden (§ 93 Abs. 6 Z 1 EStG 1988). Dabei darf die Verrechnung derart vorgenommen werden, dass die Anrechnung ausländischer Quellensteuern möglichst erhalten bleibt (§ 3 Abs. 3 Z 2 SteuerreportingVO; siehe Rz 7752h). Beispiele: 1.A hat auf seinem Depot bei der X-Bank Aktien und Anleihen. Im Jänner des Jahres X3 veräußert er die Aktien mit einem Verlust von 50, im September des Jahres X3 macht er bei der Veräußerung der Anleihen einen Gewinn von 100. Der Verlust von 50 ist mit dem Gewinn zu verrechnen; die X-Bank zieht daher KESt in Höhe von 13,75 ab und führt diese bis 15. November ab. 2.A hat sowohl auf dem Depot 1, als auch auf dem Depot 2 der X-Bank Aktien an der Y-AG. Im September des Jahres X3 veräußert er gleichzeitig sämtliche Aktien an der Y-AG. Aufgrund der unterschiedlichen Anschaffungskosten macht er bei der Veräußerung der Aktien vom Depot 1 einen Gewinn in Höhe von 100, bei der Veräußerung der Aktien vom Depot 2 einen Verlust in Höhe von 50. Der Verlust von 50 ist mit dem Gewinn zu verrechnen; die X-Bank zieht daher KESt in Höhe von 13,75 ab und führt diese bis 15. November ab. Fallen dagegen zunächst positive Einkünfte und später negative Einkünfte an, soll die für die positiven Einkünfte einbehaltene Kapitalertragsteuer in jenem KESt-Vorauszahlungszeitraum, in den die negativen Einkünfte fallen, gutgeschrieben werden können. Die Gutschrift ist mit 27,5% der negativen Einkünfte gedeckelt (§ 93 Abs. 6 Z 2 EStG 1988). Beispiele: 1.B hat auf seinem Depot bei der X-Bank Aktien der Y-AG. Im Jänner des Jahres X3 erhält B eine Dividende von 72,5 gutgeschrieben, die Y-AG hat KESt in Höhe von 27,5 abgezogen und binnen einer Woche abgeführt. Im Juli des Jahres X3 erleidet B bei der Veräußerung der Aktien einen Verlust von 50. Dem Anleger kann KESt in Höhe von 13,75 gutgeschrieben werden; die X-Bank hat die Gutschrift im Rahmen der KESt-Vorauszahlung zum 15. September zu berücksichtigen. 2.C hat auf seinem Depot bei der X-Bank Aktien und Anleihen. Im Jänner des Jahres X3 veräußert er die Aktien mit einem Gewinn von 100, die Anleihen mit einem Verlust von 50. Die X-Bank zieht KESt in Höhe von 13,75 ab und führt diese bis 15. März ab. Verluste können immer nur einmal berücksichtigt werden: Soweit Verluste daher nach § 93 Abs. 6 Z 2 EStG 1988 zu einer KESt-Gutschrift geführt haben, können sie nicht mehr nach § 93 Abs. 6 Z 1 EStG 1988 mit später anfallenden positiven Einkünften verrechnet werden (§ 93 Abs. 6 Z 3 EStG 1988). Beispiel: D hat auf seinem Depot bei der X-Bank Aktien und Anleihen. Im Jänner des Jahres X3 veräußert er einen Teil der Aktien mit einem Gewinn von 100. Im Juli veräußert er die Anleihen mit einem Verlust von 200. Im September veräußert D die restlichen Aktien mit einem Gewinn von 150. Für die Veräußerung der Aktien im Jänner zieht die X-Bank KESt in Höhe von 27,5 ab und führt diese bis 15. März ab. Diese KESt kann dem Anleger aufgrund des Verlustes bei der Anleihenveräußerung wieder zur Gänze gutgeschrieben werden; die X-Bank hat die Gutschrift im Rahmen der KESt-Vorauszahlung zum 15. September zu berücksichtigen. Bei der Veräußerung der Aktien im September ist jener Teil der Verluste, der zu keiner KESt-Gutschrift geführt hat (100), gegen den Veräußerungsgewinn auszugleichen. Es ist daher KESt in Höhe von 13,75 ([150-100]*27,5%) einzubehalten und bis 15. November abzuführen. Neben den aus treuhändig gehaltenen Depots (siehe oben) sind verschiedene andere Einkünfte gänzlich vom Verlustausgleich durch das Kreditinstitut ausgeschlossen: Da § 6 Z 2 lit. c EStG 1988 eigenständige Bestimmungen bezüglich der Bewertung und des Verlustausgleichs für betrieblich gehaltenes Kapitalvermögen enthält (näher dazu Abschnitt 4.8), sind vom Depotinhaber gegenüber dem Kreditinstitut deklarierte Betriebsdepots nicht in den Verlustausgleich einzubeziehen. Dies soll erstens eine Vermischung betrieblicher und außerbetrieblicher Kapitaleinkünfte verhindern, und zweitens dafür sorgen, dass der Kapitalertragsteuerabzug auf betrieblich erzielte Früchte korrekt vorgenommen wird und somit Endbesteuerungswirkung entfalten kann. Werden betriebliche Depots nicht als solche deklariert und der Kapitalertragsteuerabzug daher auf Basis der Privatvermögensvermutung vorgenommen, entfaltet dieser keine Endbesteuerungswirkung (§ 97 Abs. 1 lit. b EStG 1988). Bei zum 31.12.2012 bereits bestehenden Konten und Depots bestehen keine Bedenken, wenn seitens der depotführenden Stelle Konten und Depots von Kapital- und Personengesellschaften und Genossenschaften sowie bei Depots, auf denen sich einem Betriebsvermögen zuzurechnende Wertpapiere befinden (zB gemischte Depots, unabhängig von der Anzahl der betrieblich gehaltenen Wertpapiere, § 10-Wertpapiere auf Privatdepot) für Zwecke des Verlustausgleichs grundsätzlich als betriebliche Depots behandelt werden. Für alle anderen zum 31.12.2012 bereits bestehenden Konten und Depots sind an Hand von öNACE-Codes 2008 typische Kundengruppen auf Grund der Branchenzuordnung zu identifizieren: Konten und Depots von typischen betrieblichen Kundengruppen sind im Zweifel (Fehlen abweichender Angaben) dem Betriebsvermögen zuzurechnen. Konten und Depots von typischen nichtbetrieblichen Kundengruppen dürfen in den Verlustausgleich einbezogen werden. Bei ab 1.1.2013 neu eröffneten Depots ist von den depotführenden Stellen bei Eröffnung eines Kontos oder Depots beim Kunden abzufragen, ob es sich um ein betriebliches oder privates Depot handelt; die entsprechenden Angaben des Kunden sind sodann für die Zuordnung des Kontos oder Depots seitens der depotführenden Stelle maßgeblich. Einkünfte, denen nach § 93 Abs. 4 EStG 1988 pauschal ermittelte Werte zu Grunde liegen, sind von der Endbesteuerung ausgeschlossen (näher dazu Abschnitt 29.5.1.1). Solche Einkünfte sind daher auch generell vom Verlustausgleich ausgeschlossen. Kapitaleinkünfte gemäß § 27 Abs. 2 EStG 1988 aus diesen Wirtschaftsgütern sind nicht vom automatischen Verlustausgleich ausgeschlossen (siehe auch Rz 7733a). Einkünfte aus Gemeinschaftsdepots (vgl. Z 35 ABB, sogenannte Und-/Oder-Depots) sind vom Verlustausgleich ausgeschlossen (§ 93 Abs. 6 Z 4 lit. d EStG 1988). KESt-freie Einkünfte (zB aus Wohnbauanleihen) sind nicht in den Verlustausgleich einzubeziehen; anteilige steuerfreie Stückzinsen erhöhen weder die steuerfreien Anschaffungskosten noch den Veräußerungserlös, und sind somit auch nicht für den Verlustausgleich beachtlich. Darüber hinausgehende, steuerwirksame Veräußerungsgewinne oder -verluste gehen dagegen in den Verlustausgleich ein. KESt-freie Einkünfte aus Altanleihen hinsichtlich derer der Steuerpflichtige einen Auftrag zum freiwilligen KESt-Abzug erteilt hat (KESt-Optionserklärung), können nicht in den automatischen Verlustausgleich einbezogen werden, soweit deren Anschaffung vor dem 1.4.2012 erfolgte, weil es sich dabei typenmäßig um Forderungswertpapiere iSd § 93 Abs. 3 Z 1-3 EStG 1988 idF vor BBG 2011 handelt. Hinsichtlich unterjähriger unentgeltlicher Übertragungen ist wie folgt vorzugehen: Der Verlustausgleich wird im Zeitpunkt der Inhaberänderung beendet. Ab diesem Zeitpunkt beginnt ein neuer Verlustausgleich für den Geschenknehmer. Bei der unentgeltlichen Übertragung von Todes wegen ist die Beendigung des automatischen Verlustausgleichs am Tag der Meldung über den Tod vorzunehmen. Bis zur späteren tatsächlichen Übertragung des Vermögens an die Erben wird kein automatischer Verlustausgleich durchgeführt. In beiden Fällen ist der Verlust nach dem Entstehungszeitpunkt den jeweiligen Inhabern zuzurechnen. Die Bescheinigung über den Verlustausgleich (siehe Rz 7752) ist für jeden Inhaber gesondert auszustellen und es werden nur die dem jeweiligen Inhaber zuzurechnenden Verluste ausgewiesen. Wird das Kapitalvermögen vom Betriebsvermögen ins Privatvermögen eines Steuerpflichtigen übertragen, kommt es im Zeitpunkt der Bekanntgabe dieses Umstandes an die depotführende Stelle zu einer Aufnahme des Vermögens in den Verlustausgleich. Wird Vermögen vom Privatvermögen ins Betriebsvermögen übertragen, kommt es ab dem Zeitpunkt der Bekanntgabe zu einem Ausschluss dieses Vermögens aus dem Verlustausgleich. In beiden Fällen sind von der depotführenden Stelle die ursprünglichen Anschaffungskosten für die Durchführung des Verlustausgleichs heranzuziehen. Wird für unverbriefte Derivate gemäß § 27a Abs. 2 Z 7 EStG 1988 eine der Kapitalertragsteuer entsprechende Steuer einbehalten, sind die Erträge aus diesen Derivaten in den Verlustausgleich einzubeziehen (siehe Rz 7752a). Sofern eine Person von der beschränkten Steuerpflicht zur unbeschränkten Steuerpflicht wechselt, hat die depotführende Stelle ab dem Zeitpunkt der Bekanntgabe dieses Umstandes einen Verlustausgleich für den Steuerpflichtigen durchzuführen. Als Anschaffungskosten für Zwecke des KESt-Abzuges gilt der gemeine Wert im Zeitpunkt der Meldung durch den Steuerpflichtigen. Wechselt eine Person von der unbeschränkten in die beschränkte Steuerpflicht, ist der Steuerpflichtige ab Bekanntgabe dieses Umstandes vom Verlustausgleich durch die depotführende Stelle ausgeschlossen. Auch beschränkt steuerpflichtige Körperschaften gemäß § 1 Abs. 3 Z 2 und 3 KStG 1988 sowie sonstige Körperschaften, bei denen keine Befreiung von der KESt-Abzugspflicht gemäß § 94 EStG 1988 zur Anwendung kommt (etwa Privatstiftungen, bei denen die Befreiungsbestimmung des § 94 Z 12 EStG 1988 nicht anwendbar ist), sind in den Verlustausgleich miteinzubeziehen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Verlustausgleich.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/invfr-2018/rz-149",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "InvFR 2018",
+    "titel": "Investmentfondsrichtlinien 2018",
+    "stelle": {
+      "rz": "149",
+      "kapitel": "3.1.1.1.2. Öffentliches Angebot"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2018-07-19",
+      "gz": "BMF-010200/0019-IV/1/2018, BMF-AV Nr. 106/2018",
+      "in_findok_seit": "2018-07-26"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2018-07-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "80e34638-fc3e-40aa-830a-605935044199",
+      "segment": "3388e08a-4e6f-4005-a2ad-6ca640f28c87"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3388e08a-4e6f-4005-a2ad-6ca640f28c87#RZ_149",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:a8158dca9134e0ad8b62ff5d9258f1b407d8bd076fdfd6e7f3a6858b7c404714",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Nach § 27a Abs. 2 Z 2 zweiter Teilstrich EStG 1988 gilt der besondere Steuersatz nicht für Einkünfte aus Anteilscheinen und Anteilen an einem Immobilien-Investmentfonds, wenn diese bei ihrer Begebung in rechtlicher oder tatsächlicher Hinsicht keinem unbestimmten Personenkreis angeboten werden. Diese Bestimmung ist für Investmentfonds (einschließlich AIF sowie Gebilde im Sinne des § 188 Abs. 1 Z 3 InvFG 2011) nicht anwendbar. Werden diese daher nicht öffentlich angeboten, unterliegen alle Kapitalerträge (Ausschüttungen und ausschüttungsgleiche Erträge) dem Sondersteuersatz gemäß § 27a Abs. 1 Z 2 EStG 1988. Enthält der Fonds allerdings nicht öffentlich angebotene Wirtschaftsgüter, muss der Fondsanteil zumindest in einer Weise angeboten werden, die einem öffentlichen Angebot gleichkommt. Zum Sondersteuersatz auf den Gewinn aus der Veräußerung eines Investmentfondsanteils siehe unten, Rz 154.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/invfr-2018/rz-154",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "InvFR 2018",
+    "titel": "Investmentfondsrichtlinien 2018",
+    "stelle": {
+      "rz": "154",
+      "kapitel": "3.1.1.1.5. Veräußerung von Investmentfondsanteilen"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2018-07-19",
+      "gz": "BMF-010200/0019-IV/1/2018, BMF-AV Nr. 106/2018",
+      "in_findok_seit": "2018-07-26"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2018-07-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "80e34638-fc3e-40aa-830a-605935044199",
+      "segment": "3388e08a-4e6f-4005-a2ad-6ca640f28c87"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3388e08a-4e6f-4005-a2ad-6ca640f28c87#RZ_154",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:766dc5e8f872c5bf2ee810098462349ed2b68c8fa89bd2b507c08b935daedc40",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Veräußerung von nach dem 31.12.2010 entgeltlich erworbenen Anteilen an Investmentfondsvermögen führt im außerbetrieblichen Bereich, unabhängig von der Behaltedauer, beim Anleger zu steuerpflichtigen Einkünften iSd § 27 Abs. 3 EStG 1988 zum besonderen Steuersatz in Höhe von 27,5% gemäß § 27a Abs. 1 Z 2 EStG 1988 (25% vor dem 1.1.2016). Erfolgte die Veräußerung eines nach dem 31.12.2010 entgeltlich erworbenen Investmentfondsanteils vor dem 1.4.2012, hatte die Besteuerung noch zum normalen Einkommensteuertarif zu erfolgen. Bis zum Inkrafttreten des § 27 Abs. 3 EStG 1988 idF BBG 2011 war die Veräußerung von Investmentfondsanteilen im außerbetrieblichen Bereich lediglich im Rahmen des § 30 Abs. 1 Z 1 lit. b EStG 1988 idF vor BBG 2011 steuerhängig. Soweit die Veräußerung von Fondsanteilen außerhalb der einjährigen Spekulationsfrist erfolgte, war ein Realisierungsvorgang steuerneutral.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-589",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "589",
+      "kapitel": "7.12.3.1 Viertelung"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-12-20",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "7f104f22-b084-42d2-b3ce-85eccd9cf502"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7f104f22-b084-42d2-b3ce-85eccd9cf502#RZ_589",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e7d5edfd6a5bb1b57f2596c6edba458f7f2839b7da919a64538c5057c38a0cd5",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Steuerwirksam ist bis zur Veranlagung für das Kalenderjahr 2020 höchstens ein Viertel der zu berücksichtigenden Beträge, also entweder ein Viertel der tatsächlich aufgewendeten Beträge oder bei Übersteigen des Höchstbetrages ein Viertel des Höchstbetrages.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Sonderausgaben.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-596",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "596",
+      "kapitel": "7.13 Sonderausgabenpauschale (nur bis 2020)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-12-20",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "daa3fd9f-97cb-45b9-846b-a437d1476dae"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=daa3fd9f-97cb-45b9-846b-a437d1476dae#RZ_596",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:6652245ec3b7aa7f66bee60f4c4e0202f7cdd05f5287e758e6cce1732a612cf9",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für Sonderausgaben, die gemäß Rz 580 ff in den \"Sonderausgabentopf\" fallen, ist bis 31.12.2020 ohne besonderen Nachweis ein Sonderausgabenpauschale von jährlich 60 Euro abzusetzen. Ein höherer Betrag wird nur berücksichtigt, wenn die Sonderausgabenzahlungen mehr als 240 Euro betragen. Beispiel 1: Ein allein stehender Steuerpflichtiger macht 200 Euro für die Versicherungsprämien als Sonderausgaben geltend. Da das abzusetzende Viertel dieser Ausgaben (das sind 50 Euro) das Sonderausgabenpauschale nicht übersteigt, sind 60 Euro zu berücksichtigen. Beispiel 2: Ein allein stehender Steuerpflichtiger macht 2.000 Euro für die Wohnraumsanierung als Sonderausgaben geltend. Da das abzusetzende Viertel dieser Ausgaben (das sind 500 Euro) das Sonderausgabenpauschale übersteigt, sind 500 Euro zu berücksichtigen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Sonderausgaben.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-602",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "602",
+      "kapitel": "7.14.1 Allgemeines"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-12-20",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "775ac81f-4548-467a-98f2-6fc9277850a7"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=775ac81f-4548-467a-98f2-6fc9277850a7#RZ_602",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:46b8466e52cf9d99be101be1f9f4f5440773dd74e79c465ef3273c9b764ea557",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Nachversteuerung unterliegen nur jene Beträge, die der Steuerpflichtige tatsächlich als Sonderausgaben abgesetzt hat. Sind für ein Kalenderjahr die gesamten geltend gemachten Sonderausgaben nachzuversteuern, dann ist vorher das Sonderausgabenpauschale (letztmalig im Kalenderjahr 2020) abzuziehen. Hat sich die Geltendmachung von Sonderausgaben steuerlich nicht ausgewirkt, ist nicht nachzuversteuern.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Sonderausgaben.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/pv-erlass/rz-14",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "PV-Erlass",
+    "titel": "Steuerliche Beurteilung von Photovoltaikanlagen und Energiegemeinschaften (Photovoltaikerlass)",
+    "stelle": {
+      "rz": "14",
+      "kapitel": "2.1.1.2. Steuerbefreiung"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2025-07-30",
+      "gz": "2025-0.461.257, BMF-AV Nr. 106/2025",
+      "in_findok_seit": "2025-08-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-07-30",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "8b62e945-baf1-4280-a99e-2ccdbab4fc82",
+      "segment": "5b0465e5-7c01-4045-b64e-759a38f85543"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=5b0465e5-7c01-4045-b64e-759a38f85543#RZ_14",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:abd105eaf773540aef4cb3dedf09fc4a5750cd89fe92e965e721a2951eced8f5",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Steuerfrei sind seit dem Abgabenänderungsgesetz 2022 (AbgÄG 2022) ab der Veranlagung 2022 Einkünfte natürlicher Personen aus der Einspeisung von bis zu 12.500 kWh elektrischer Energie aus Photovoltaikanlagen, wenn die Engpassleistung der jeweiligen Anlage die Grenze von 25 kWp nicht überschreitet (§ 3 Abs. 1 Z 39 EStG 1988). Ab der Veranlagung 2023 (AbgÄG 2023) bezieht sich die Begrenzung auf eine Engpassleistung von 35 kWp und eine Anschlussleistung von 25 kWp. Als Engpassleistung gilt gemäß § 5 Abs. 1 Z 14 EAG (Erneuerbaren-Ausbau-Gesetz) bei Photovoltaikanlagen die Modulspitzenleistung (Leistung in kWpeak); die Leistung des Wechselrichters ist nicht relevant. \"Anschlussleistung\" ist gemäß § 7 Abs. 1 Z 2 ElWOG 2010 die für die Netznutzung an der Übergabestelle vertraglich vereinbarte Leistung. Hinsichtlich der Einheitlichkeit einer Photovoltaikanlage ist auf den Zählpunkt abzustellen (§ 5 Abs. 1 Z 3 EAG). Die Befreiung gilt sowohl für Voll- als auch Überschusseinspeisung (vgl. Rz 41). Werden die bisher steuerpflichtigen Einkünfte aus einer Photovoltaikanlage durch die Einführung bzw. Erweiterung der Steuerbefreiung nunmehr steuerfrei, liegt keine Betriebsaufgabe iSd § 24 EStG 1988 vor. Als Einspeisung von elektrischer Energie gilt auch die (anteilige) Einräumung der Betriebs- und Verfügungsmacht an einer Photovoltaikanlage durch den zivilrechtlichen Eigentümer an eine Energiegemeinschaft, da es sich in wirtschaftlicher Betrachtungsweise um eine Energielieferung handelt (siehe Rz 133). Die Steuerbefreiung bezieht sich sowohl auf positive als auch negative Einkünfte.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EAG/Steuerfolgen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/pv-erlass/rz-15",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "PV-Erlass",
+    "titel": "Steuerliche Beurteilung von Photovoltaikanlagen und Energiegemeinschaften (Photovoltaikerlass)",
+    "stelle": {
+      "rz": "15",
+      "kapitel": "2.1.1.2. Steuerbefreiung"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2025-07-30",
+      "gz": "2025-0.461.257, BMF-AV Nr. 106/2025",
+      "in_findok_seit": "2025-08-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-07-30",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "8b62e945-baf1-4280-a99e-2ccdbab4fc82",
+      "segment": "5b0465e5-7c01-4045-b64e-759a38f85543"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=5b0465e5-7c01-4045-b64e-759a38f85543#RZ_15",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:1ca945e391a522b2ac56d4302043bd23b9e8e157c658c39e6747bfed3e371f01",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei Überschreiten der 12.500 kWh kommt eine anteilige Befreiung zur Anwendung (im Sinne eines Freibetrages). Für die übersteigende Menge ist grundsätzlich der darauf entfallende Preis heranzuziehen. Ist dieser aus der Abrechnung nicht ersichtlich, kann aus Vereinfachungsgründen auch der Durchschnittspreis des jeweiligen Kalenderjahres verwendet werden. Der Freibetrag bezieht sich auf den einzelnen Steuerpflichtigen. Steht eine Anlage im wirtschaftlichen Eigentum von mehreren Personen, steht der Freibetrag somit mehrmals zu. Die Einschränkung auf Anlagen mit einer Engpassleistung von 35 kWp gilt auch bei mehreren Eigentümern. Ist andererseits ein Steuerpflichtiger an mehreren Anlagen beteiligt, steht ihm der Freibetrag nur einmal zu. Die Befreiung bezieht sich auf sämtliche Einkünfte aus der Einspeisung, sofern die maximale Erzeugungsmenge der Anlage nicht überschritten wird; sie steht somit nicht betriebsbezogen zu. Werden Einkünfte aus der Einspeisung im Rahmen einer gemeinsamen kommerziellen Anlage erzielt, ist die Befreiung im Rahmen des Feststellungsverfahrens gemäß § 188 BAO (noch) nicht zu berücksichtigen. Der Gewinnanteil ist somit ungekürzt festzustellen und die Befreiung sodann im Rahmen des Einkommensteuerverfahrens des Beteiligten zu berücksichtigen. Ein Feststellungsverfahren ist aus Vereinfachungsgründen nicht durchzuführen, wenn eine Photovoltaikanlage insb. von einem (Ehe)Paar betrieben wird und das Vorliegen der Voraussetzungen der Steuerbefreiung bei allen Personen offensichtlich ist. Die Einkünfte aus der Photovoltaikanlage sind dem-/denjenigen zuzurechnen, dem/denen die Einkunftsquelle (also die Anlage) zuzurechnen ist (EStR 2000 Rz 104 ff). Nur für diese/n greift auch die Steuerbefreiung (eine \"Vervielfachung\" für sämtliche im gleichen Haushalt lebende Personen ist daher nicht möglich). Für die Frage der Einkünftezurechnung ist nicht maßgeblich, wer den Stromliefervertrag abgeschlossen hat. Beispiel 1 - Variante: Auf einem Gebäude wird eine netzgekoppelte 20 kWp-Anlage (Volleinspeisung) errichtet und damit 20.000 kWh Strom produziert. Der Kaufpreis beträgt 25.000 €, die Montagekosten betragen 2.000 €. Dafür wird eine staatliche Investitionsförderung iHv 2.000 € in Anspruch genommen. Kaufpreis 25.000,00 Investitionsförderung Kosten Herstellung Betriebsbereitschaft - 2.000,00 + 2.000,00 Steuerliche Anschaffungskosten 25.000,00 Eingespeiste Strommenge 20.000 kWh 100% Davon steuerfrei 12.500 kWh 62,5% Davon steuerpflichtig 7.500 kWh 37,5% Bei Einnahmen-Ausgaben-Rechnung und degressiver AfA ergibt sich im ersten Jahr folgende Beurteilung: Einspeistarif: 10,0 Cent pro kWh Steuerpflichtige Einspeisung 7.500 kWh à 10,0 Cent 750,00 - IFB (25.000 * 37,5% * 15%) - 1.406,25 - degressive AfA (25.000 * 37,5% * 30%) - 2.812,50 Ergebnis - 3.468,75 Aus dem Stromverkauf werden negative Einkünfte (Verluste) aus Gewerbebetrieb iHv 3.468,75 € erzielt. Im Folgejahr ergibt sich folgende Beurteilung: Steuerpflichtige Einspeisung 7.500 kWh à 11,0 Cent 825,00 - degressive AfA (Restbuchwert 17.500 * 37,5% * 30%) - 1.968,75 Ergebnis - 1.143,75 Aus dem Stromverkauf werden negative Einkünfte (Verluste) aus Gewerbebetrieb iHv 1.143,75 € erzielt. Bei Kleinunternehmerpauschalierung ergibt sich im ersten Jahr folgende Beurteilung: Einspeistarif: 10,0 Cent pro kWh Steuerpflichtige Einspeisung 7.500 kWh à 10,0 Cent 750,00 - pauschale Betriebsausgaben (750 * 45%) - 337,50 Zwischenergebnis 412,50 - Gewinnfreibetrag (412,5 * 15%) - 61,88 Ergebnis 350,62 Aus dem Stromverkauf werden positive Einkünfte (Gewinne) aus Gewerbebetrieb iHv 350,62 € erzielt. Im Folgejahr ergibt sich folgende Beurteilung: Steuerpflichtige Einspeisung 7.500 kWh à 11,0 Cent 825,00 - pauschale Betriebsausgaben (825 * 45%) - 371,25 Zwischenergebnis 453,75 - Gewinnfreibetrag (453,75 * 15%) - 68,06 Ergebnis 385,69 Aus dem Stromverkauf werden positive Einkünfte (Gewinne) aus Gewerbebetrieb iHv 385,69 € erzielt. Beispiel 2: Der Landwirt L installiert auf Dachflächen seines Betriebes eine Photovoltaikanlage mit 60 kWp. Da die Engpassleistung der Anlage die Grenze von 25 kWp übersteigt, steht die Befreiung nicht zu.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EAG/Steuerfolgen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-1055",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1055",
+      "kapitel": "3.6.4.4.4. Verletzung der Anwendungsvoraussetzungen"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "b5a9c121-a699-4a79-8672-c508983ad717"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b5a9c121-a699-4a79-8672-c508983ad717#RZ_1055",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:be6197bc80d2ee1849b19e420008c0862de4f47b5126bd397417455ef64000f2",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bare Zuzahlungen, die nicht neben der Gewährung neuer Anteile oder in einem das gesetzlich vorgegebene Ausmaß überschreitenden Ausmaß geleistet werden, stellen eine dem § 19 UmgrStG widersprechende Gegenleistung dar, sodass die Einbringung nicht unter Art. III UmgrStG fallen kann.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Einbringung.lean"
     ]
   }
 ]
