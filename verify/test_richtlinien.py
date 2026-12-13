@@ -8,6 +8,7 @@ Läuft ohne Netzwerkzugriff und ohne externe Abhängigkeiten:
 from __future__ import annotations
 
 import contextlib
+import datetime
 import io
 import json
 import os
@@ -22,9 +23,12 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "verify" / "fixtures" / "richtlinien"
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "verify"))
 
 import richtlinien  # noqa: E402
 import richtlinien_findok as findok  # noqa: E402
+import richtlinien_gate  # noqa: E402
+import zitate  # noqa: E402
 
 
 class TestNormalisierungUndSchnitt(unittest.TestCase):
@@ -367,6 +371,416 @@ class TestRegisterKonsistenz(unittest.TestCase):
             self.assertTrue(e["dateien"])
             for df in e["dateien"]:
                 self.assertTrue((ROOT / df).is_file(), f"Datei aus Register fehlt: {df}")
+
+
+class TestPruefenOffline(unittest.TestCase):
+    def setUp(self) -> None:
+        findok.reset_status()
+        self.toc_v24 = json.loads((FIXTURES / "toc_estr2000.json").read_text(encoding="utf-8"))
+        self.html_alt = (FIXTURES / "kapitel_beispiel.html").read_text(encoding="utf-8")
+        self.html_neu = (FIXTURES / "kapitel_beispiel_neue_fassung.html").read_text(encoding="utf-8")
+
+    def tearDown(self) -> None:
+        findok.reset_status()
+
+    def _mache_eintrag(self, rz: str, html: str, *, fsg_nr: int = 23, fsg_ab: str = "2025-05-08") -> dict:
+        wortlaut = findok.normalisiere(findok.schneide_randzahl(html, rz))
+        return {
+            "id": f"bmf-findok/estr-2000/rz-{rz.lower()}",
+            "gruppe": "bmf-findok",
+            "art": "richtlinie",
+            "richtlinie": "EStR 2000",
+            "titel": "Einkommensteuerrichtlinien 2000",
+            "stelle": {"rz": rz, "kapitel": "1.1 Beispielabschnitt"},
+            "fassung": {"nr": fsg_nr, "gilt_ab": fsg_ab, "gz": "2025-0.171.410", "in_findok_seit": "2025-05-16"},
+            "kapitelfassung": {"gilt_ab": fsg_ab, "korrektur": None},
+            "kennung": {"konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f", "segment": "seg-100"},
+            "url": f"https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_{rz}",
+            "abgerufen": "2026-12-01",
+            "abgerufen_ueber": "json",
+            "hash": findok.berechne_hash(wortlaut),
+            "hash_art": "rz-text-v1",
+            "wortlaut": wortlaut,
+            "wortlaut_vollstaendig": True,
+            "status": "gilt",
+            "dateien": ["AustrianLawLean/EStG/Wertpapiere.lean"],
+        }
+
+    def _fake_http(self, html_inhalt: str, *, toc: dict | None = None):
+        toc_bytes = json.dumps(toc if toc is not None else self.toc_v24).encode("utf-8")
+        seg_bytes = json.dumps({
+            "konsehId": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+            "dokumentId": "dok-24",
+            "segmentId": "seg-100",
+            "titel": "EStR 2000, Einkommensteuerrichtlinien\u00a02000",
+            "inkraftString": "gültig ab 21.04.2026",
+            "content": html_inhalt,
+        }).encode("utf-8")
+        abrufe: list[str] = []
+
+        def handler(url: str) -> bytes:
+            abrufe.append(url)
+            if "/volltext/abkz?" in url:
+                return toc_bytes
+            if "segmentId=seg-100" in url:
+                return seg_bytes
+            raise AssertionError(f"Unerwartete URL im pruefen-Test: {url}")
+
+        return handler, abrufe
+
+    def test_pruefen_unveraendert_gruppiert_kapitel(self) -> None:
+        """Zwei Rz im selben Kapitel (100 und 100a) in derselben Fassung: 1 TOC + 1 Segment = 2 Abfragen, Exit 0."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            reg = tmp_path / "bmf-findok.json"
+            reg.write_text(
+                json.dumps([
+                    self._mache_eintrag("100", self.html_alt, fsg_nr=24, fsg_ab="2026-04-21"),
+                    self._mache_eintrag("100a", self.html_alt, fsg_nr=24, fsg_ab="2026-04-21"),
+                ], ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            handler, abrufe = self._fake_http(self.html_neu)
+            out = io.StringIO()
+            with (
+                mock.patch.object(findok, "CACHE_DIR", tmp_path / "cache"),
+                mock.patch.object(findok, "_http_get", side_effect=handler),
+                contextlib.redirect_stdout(out),
+            ):
+                rc = richtlinien.main([
+                    "pruefen", "--gruppe", "bmf-findok", "--register", str(reg), "--heute", "2026-12-13",
+                ])
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(abrufe), 2)
+            text = out.getvalue()
+            self.assertIn("bmf-findok/estr-2000/rz-100 (EStR 2000 Rz 100): unverändert", text)
+            self.assertIn("bmf-findok/estr-2000/rz-100a (EStR 2000 Rz 100a): unverändert", text)
+            self.assertIn("2 unverändert", text)
+
+    def test_pruefen_neue_fassung_text_unveraendert_exit_0_und_speichern(self) -> None:
+        """Neuere Richtlinienfassung bei gleichem Hash: 'unverändert (neue Fassung ab ...)', Exit 0."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            reg = tmp_path / "bmf-findok.json"
+            ursprung = self._mache_eintrag("100", self.html_alt, fsg_nr=23, fsg_ab="2025-05-08")
+            reg.write_text(json.dumps([ursprung], ensure_ascii=False, indent=2), encoding="utf-8")
+            handler, _abrufe = self._fake_http(self.html_neu)
+            out = io.StringIO()
+            with (
+                mock.patch.object(findok, "CACHE_DIR", tmp_path / "cache"),
+                mock.patch.object(findok, "_http_get", side_effect=handler),
+                contextlib.redirect_stdout(out),
+            ):
+                rc = richtlinien.main([
+                    "pruefen", "--gruppe", "bmf-findok", "--register", str(reg),
+                    "--speichern", "--heute", "2026-12-13",
+                ])
+            self.assertEqual(rc, 0)
+            self.assertIn("unverändert (neue Fassung ab 2026-04-21)", out.getvalue())
+            neu = json.loads(reg.read_text(encoding="utf-8"))[0]
+            self.assertEqual(neu["status"], "fassung_neuer")
+            self.assertEqual(neu["abgerufen"], "2026-12-13")
+            self.assertEqual(neu["hash"], ursprung["hash"])
+            self.assertEqual(neu["fassung"]["nr"], 23)
+
+    def test_pruefen_geaendert_diff_exit_1_hash_nicht_ueberschrieben_und_uebernehmen(self) -> None:
+        """GEÄNDERT liefert Zeilen-Diff und Exit 1; --speichern behält alten Hash; erst --uebernehmen überschreibt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            reg = tmp_path / "bmf-findok.json"
+            ursprung = self._mache_eintrag("101", self.html_alt, fsg_nr=23, fsg_ab="2025-05-08")
+            reg.write_text(json.dumps([ursprung], ensure_ascii=False, indent=2), encoding="utf-8")
+            handler, _abrufe = self._fake_http(self.html_neu)
+
+            # 1. Lauf mit --speichern (ohne --uebernehmen): Exit 1, Diff sichtbar, Hash bleibt alt
+            out1 = io.StringIO()
+            with (
+                mock.patch.object(findok, "CACHE_DIR", tmp_path / "cache"),
+                mock.patch.object(findok, "_http_get", side_effect=handler),
+                contextlib.redirect_stdout(out1),
+            ):
+                rc1 = richtlinien.main([
+                    "pruefen", "--gruppe", "bmf-findok", "--register", str(reg),
+                    "--speichern", "--heute", "2026-12-13",
+                ])
+            self.assertEqual(rc1, 1)
+            text1 = out1.getvalue()
+            self.assertIn("GEÄNDERT", text1)
+            self.assertIn("-Ursprünglicher Inhalt der Randzahl 101.", text1)
+            self.assertIn("+Geänderter Inhalt der Randzahl 101.", text1)
+            gespeichert1 = json.loads(reg.read_text(encoding="utf-8"))[0]
+            self.assertEqual(gespeichert1["status"], "geaendert")
+            self.assertEqual(gespeichert1["abgerufen"], "2026-12-13")
+            self.assertEqual(gespeichert1["hash"], ursprung["hash"])
+            self.assertEqual(gespeichert1["wortlaut"], ursprung["wortlaut"])
+
+            # 2. Lauf mit --uebernehmen id: Hash, Wortlaut, Fassung und Status werden bewusst übernommen, Exit 0
+            out2 = io.StringIO()
+            with (
+                mock.patch.object(findok, "CACHE_DIR", tmp_path / "cache"),
+                mock.patch.object(findok, "_http_get", side_effect=AssertionError("Cache hätte greifen müssen")),
+                contextlib.redirect_stdout(out2),
+            ):
+                rc2 = richtlinien.main([
+                    "pruefen", "--gruppe", "bmf-findok", "--register", str(reg),
+                    "--uebernehmen", "bmf-findok/estr-2000/rz-101", "--heute", "2026-12-13",
+                ])
+            self.assertEqual(rc2, 0)
+            self.assertIn("übernommen", out2.getvalue())
+            gespeichert2 = json.loads(reg.read_text(encoding="utf-8"))[0]
+            self.assertEqual(gespeichert2["status"], "gilt")
+            self.assertEqual(gespeichert2["fassung"]["nr"], 24)
+            self.assertEqual(gespeichert2["fassung"]["gilt_ab"], "2026-04-21")
+            self.assertEqual(gespeichert2["wortlaut"], "Geänderter Inhalt der Randzahl 101.")
+            self.assertEqual(gespeichert2["hash"], findok.berechne_hash(gespeichert2["wortlaut"]))
+            self.assertEqual(gespeichert2["dateien"], ["AustrianLawLean/EStG/Wertpapiere.lean"])
+
+    def test_pruefen_entfallen_exit_1_und_unbekanntes_uebernehmen_scheitert(self) -> None:
+        """Nicht mehr vorhandene Randzahl liefert ENTFALLEN und Exit 1; --uebernehmen darauf scheitert."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            reg = tmp_path / "bmf-findok.json"
+            entfallen_eintrag = self._mache_eintrag("101", self.html_alt, fsg_nr=23, fsg_ab="2025-05-08")
+            entfallen_eintrag["id"] = "bmf-findok/estr-2000/rz-9999"
+            entfallen_eintrag["stelle"]["rz"] = "9999"
+            reg.write_text(json.dumps([entfallen_eintrag], ensure_ascii=False, indent=2), encoding="utf-8")
+            handler, abrufe = self._fake_http(self.html_neu)
+
+            out = io.StringIO()
+            err = io.StringIO()
+            with (
+                mock.patch.object(findok, "CACHE_DIR", tmp_path / "cache"),
+                mock.patch.object(findok, "_http_get", side_effect=handler),
+                contextlib.redirect_stdout(out),
+                contextlib.redirect_stderr(err),
+            ):
+                rc = richtlinien.main([
+                    "pruefen", "--gruppe", "bmf-findok", "--register", str(reg),
+                    "--speichern", "--heute", "2026-12-13",
+                ])
+            self.assertEqual(rc, 1)
+            self.assertEqual(len(abrufe), 1)  # nur TOC; kein Segment-Abruf nötig
+            self.assertIn("ENTFALLEN", out.getvalue())
+            self.assertIn("-Ursprünglicher Inhalt der Randzahl 101.", out.getvalue())
+            gespeichert = json.loads(reg.read_text(encoding="utf-8"))[0]
+            self.assertEqual(gespeichert["status"], "entfallen")
+            self.assertEqual(gespeichert["hash"], entfallen_eintrag["hash"])
+
+            # Unbekannte ID bei --uebernehmen liefert Exit 1
+            out2 = io.StringIO()
+            err2 = io.StringIO()
+            with (
+                mock.patch.object(findok, "CACHE_DIR", tmp_path / "cache"),
+                mock.patch.object(findok, "_http_get", side_effect=handler),
+                contextlib.redirect_stdout(out2),
+                contextlib.redirect_stderr(err2),
+            ):
+                rc2 = richtlinien.main([
+                    "pruefen", "--gruppe", "bmf-findok", "--register", str(reg),
+                    "--uebernehmen", "bmf-findok/estr-2000/rz-gibt-es-nicht", "--heute", "2026-12-13",
+                ])
+            self.assertEqual(rc2, 1)
+            self.assertIn("unbekannte", err2.getvalue())
+
+
+class TestRichtlinienGateOffline(unittest.TestCase):
+    def _baue_mini_repo(self, basis: Path, *, eintraege: list[dict] | None = None, lean_text: str | None = None, bestand: dict[str, int] | None = None) -> Path:
+        (basis / "quellen" / "richtlinien").mkdir(parents=True, exist_ok=True)
+        (basis / "verify").mkdir(parents=True, exist_ok=True)
+        (basis / "AustrianLawLean" / "EStG").mkdir(parents=True, exist_ok=True)
+
+        (basis / "quellen" / "richtlinien" / "gruppen.json").write_text(
+            json.dumps([
+                {
+                    "id": "bmf-findok",
+                    "name": "BMF-Richtlinien (Findok)",
+                    "quelle": "https://findok.bmf.gv.at/",
+                    "adapter": "findok",
+                }
+            ], ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        lean_pfad = basis / "AustrianLawLean" / "EStG" / "Probe.lean"
+        lean_pfad.write_text(
+            lean_text if lean_text is not None else "-- EStR 2000 Rz 100\n",
+            encoding="utf-8",
+        )
+        if eintraege is None:
+            wortlaut = "Beispieltext aus EStR 2000 Rz 100 für den positiven Gate-Test."
+            eintraege = [
+                {
+                    "id": "bmf-findok/estr-2000/rz-100",
+                    "gruppe": "bmf-findok",
+                    "art": "richtlinie",
+                    "richtlinie": "EStR 2000",
+                    "titel": "Einkommensteuerrichtlinien 2000",
+                    "stelle": {"rz": "100", "kapitel": "1.1 Beispiel"},
+                    "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+                    "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+                    "abgerufen": "2026-12-13",
+                    "hash": findok.berechne_hash(wortlaut),
+                    "hash_art": "rz-text-v1",
+                    "wortlaut": wortlaut,
+                    "status": "gilt",
+                    "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+                }
+            ]
+        (basis / "quellen" / "richtlinien" / "bmf-findok.json").write_text(
+            json.dumps(eintraege, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        (basis / "verify" / "richtlinien_bestand.json").write_text(
+            json.dumps(bestand if bestand is not None else {}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return basis
+
+    def test_gate_positiv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp))
+            rc, zeilen, warnungen = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc, 0, "\n".join(zeilen))
+            self.assertEqual(warnungen, [])
+
+    def test_gate_negativ_fundstelle_ohne_register(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(
+                Path(tmp),
+                lean_text="-- EStR 2000 Rz 100 und UStR 2000 Rz 42\n",
+            )
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("UStR 2000 Rz 42 fehlt in quellen/richtlinien/" in z for z in zeilen), zeilen)
+
+    def test_gate_negativ_pflichtfeld_fehlt_und_falscher_host(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp))
+            reg_pfad = repo / "quellen" / "richtlinien" / "bmf-findok.json"
+            daten = json.loads(reg_pfad.read_text(encoding="utf-8"))
+            del daten[0]["hash"]
+            del daten[0]["wortlaut"]
+            daten[0]["url"] = "https://evil.example/findok?segmentId=seg-100"
+            reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc, 1)
+            text = "\n".join(zeilen)
+            self.assertIn("Pflichtfeld 'hash' fehlt", text)
+            self.assertIn("Pflichtfeld 'wortlaut' oder 'wortlaut_ausschnitte' fehlt", text)
+            self.assertIn("passt nicht zum Host der Gruppe", text)
+
+    def test_gate_negativ_zukunftsdatum(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp))
+            reg_pfad = repo / "quellen" / "richtlinien" / "bmf-findok.json"
+            daten = json.loads(reg_pfad.read_text(encoding="utf-8"))
+            daten[0]["abgerufen"] = "2027-01-15"
+            reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("liegt in der Zukunft" in z for z in zeilen), zeilen)
+
+    def test_gate_alter_warnung_und_status_geaendert_fehler(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp))
+            reg_pfad = repo / "quellen" / "richtlinien" / "bmf-findok.json"
+            daten = json.loads(reg_pfad.read_text(encoding="utf-8"))
+            daten[0]["abgerufen"] = "2026-01-01"
+            reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+
+            # Alter >= 180 Tage -> Warnung, aber Exit 0
+            rc1, _zeilen1, warn1 = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc1, 0)
+            self.assertEqual(len(warn1), 1)
+            self.assertIn(">= 180 Tage", warn1[0])
+
+            # status = geaendert -> Exit 1
+            daten[0]["status"] = "geaendert"
+            reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+            rc2, zeilen2, _ = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc2, 1)
+            self.assertTrue(any("status ist 'geaendert'" in z for z in zeilen2), zeilen2)
+
+    def test_gate_ratchet_senken_und_aktualisieren(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(
+                Path(tmp),
+                lean_text="-- EStR 2000 Rz 100\n",
+                bestand={"AustrianLawLean/EStG/Probe.lean": 2},
+            )
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13)
+            )
+            self.assertEqual(rc, 0)
+            self.assertTrue(any("Bestand kann gesenkt werden" in z for z in zeilen), zeilen)
+
+            rc_akt, _z, _w = richtlinien_gate.pruefe_projekt(
+                repo, heute=datetime.date(2026, 12, 13), modus="--aktualisieren"
+            )
+            self.assertEqual(rc_akt, 0)
+            neu = json.loads((repo / "verify" / "richtlinien_bestand.json").read_text(encoding="utf-8"))
+            self.assertEqual(neu, {})
+
+
+class TestZitateRichtlinienOffline(unittest.TestCase):
+    def test_zitate_prueft_gegen_register_wortlaut_und_register_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            qdir = tmp_path / "quellen" / "richtlinien"
+            qdir.mkdir(parents=True)
+            lean_datei = tmp_path / "Probe.lean"
+            reg_eintrag = {
+                "id": "bmf-findok/estr-2000/rz-6103e",
+                "gruppe": "bmf-findok",
+                "richtlinie": "EStR 2000",
+                "wortlaut": "Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist grundsätzlich das FIFO-Verfahren anzuwenden.",
+                "wortlaut_ausschnitte": ["Zusätzlicher Ausschnitt zur Dokumentation durch Depotauszug."],
+                "dateien": [lean_datei.as_posix()],
+            }
+            (qdir / "bmf-findok.json").write_text(
+                json.dumps([reg_eintrag], ensure_ascii=False), encoding="utf-8"
+            )
+
+            # Treffer über `dateien` (ohne NOR-Nummer, komplett offline)
+            lean_datei.write_text(
+                "/-! EStR 2000 Rz 6103e: „Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist grundsätzlich das FIFO-Verfahren anzuwenden.“\n"
+                "Ausschnitt: „Zusätzlicher Ausschnitt zur Dokumentation durch Depotauszug.“ -/\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(zitate.pruefen(lean_datei, quellen_dir=qdir), 0)
+
+            # Treffer über Register-ID im Quelltext (auch wenn Datei nicht in `dateien` steht)
+            andere_datei = tmp_path / "Andere.lean"
+            andere_datei.write_text(
+                "/-! Register bmf-findok/estr-2000/rz-6103e: „Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist grundsätzlich das FIFO-Verfahren anzuwenden.“ -/\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(zitate.pruefen(andere_datei, quellen_dir=qdir), 0)
+
+            # Verfälschtes Zitat wird gemeldet
+            falsch_datei = tmp_path / "Falsch.lean"
+            falsch_datei.write_text(
+                "/-! Register bmf-findok/estr-2000/rz-6103e: „Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist grundsätzlich das LIFO-Verfahren anzuwenden.“ -/\n",
+                encoding="utf-8",
+            )
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                fehler = zitate.pruefen(falsch_datei, quellen_dir=qdir)
+            self.assertEqual(fehler, 1)
+            self.assertIn("nicht im RIS-Text gefunden", out.getvalue())
 
 
 if __name__ == "__main__":

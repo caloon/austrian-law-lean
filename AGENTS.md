@@ -174,6 +174,16 @@ prüfbar und aussagekräftig** ist:
    * **Befunde klar abgrenzen:** Ein Befund, der nur für die modellierten Grundregeln oder unter
      zusätzlichen Annahmen gilt (und nicht unbeschränkt für das gesamte Gesetz), muss diese Annahme
      ausdrücklich nennen.
+   * **Richtlinien und Erlässe (Abrufdatum und Register):** Verwaltungsrichtlinien (etwa aus der
+     BMF-Findok) sind Auslegungsbehelfe ohne Bindungswirkung für Gerichte und werden nie als Gesetz
+     dargestellt. Jede zitierte Richtlinienstelle (`<Kürzel> Rz <Nr>`) wird mit Fassung, **Abrufdatum**
+     und Hash über `python3 tools/richtlinien.py rz "<Kürzel>" <Nr> --speichern --datei <Datei>` im
+     Register (`quellen/richtlinien/<gruppe>.json`) eingetragen; `verify/check_sources.sh` prüft
+     Register, Pflichtfelder, Zukunftsdaten, Alter (Warnung ab 180 Tagen) und den Ratchet
+     `verify/richtlinien_bestand.json` offline, und `tools/zitate.py` gleicht Zitate auch gegen das
+     Register ab. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
+     Sitzung, nie im Gate oder CI; Hash und Wortlaut werden nur nach bewusster Prüfung mit
+     `--uebernehmen <id>` überschrieben).
    * **Bekannte Lean-4-Kniffe in diesem Repo:**
      * Vor jedem `lake`-Aufruf `source ~/scratch/lean/env.sh` (falls `lake` nicht im `PATH`).
      * **Speicher (seit 5. 12. 2026):** Die VM hat 18 GB, ein entgleister Beweis hat zweimal die ganze
@@ -201,6 +211,7 @@ prüfbar und aussagekräftig** ist:
    verify/check_sources.sh   # auch das Kernlogik-Gate (3.2); nach einem Abbau: python3 verify/kernlogik.py --aktualisieren
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
+   python3 verify/test_richtlinien.py
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
    verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b); nach einem Abbau: --aktualisieren
@@ -321,7 +332,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Sachverhalt oft nicht), Materialien (ErläutRV auf parlament.gv.at). Was die Suche findet, wird an der
    Quelle selbst nachgelesen (RIS, `ris.py`, PDF) und erst dann zitiert; Sekundärquellen (Kanzleien,
    Kammern, Zeitungen) sind nur Wegweiser. Erlässe binden Gerichte nicht und werden als Erlass
-   gekennzeichnet. In der Suchanfrage keine privaten Daten.
+   gekennzeichnet. Zitierte Richtlinienstellen werden mit Fassung, Abrufdatum und Hash im Register
+   (`quellen/richtlinien/<gruppe>.json`) geführt und sparsam über `python3 tools/richtlinien.py pruefen`
+   geprüft (Abschnitt 3.2). In der Suchanfrage keine privaten Daten.
 8. **Spannungen festhalten** (seit 5. 12. 2026). Fällt bei Paket, Review oder Issue auf, dass der
    Wortlaut allein anders ausgeht als die Rechtsprechung (oder Materialien und Rechtsprechung
    auseinandergehen, Gerichte verschieden entscheiden, Unionsrecht verdrängt), kommt ein Eintrag in den
@@ -335,11 +348,11 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    ## Spannungen
 
    ### <Titel als Aussage, z. B. „Kein Kündigungszwang bei Kenntnis erst nach dem Versicherungsfall“>
-   **Art:** Ergänzung | Einschränkung | Analogie | Unionsrecht | Höchstgericht | Materialien | Gerichte | Novelle
+   **Art:** Ergänzung | Einschränkung | Analogie | Unionsrecht | Höchstgericht | Materialien | Gerichte | Novelle | Verwaltungspraxis
 
    **Wortlaut:** § … „…“ (RIS-Nummer)
 
-   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl, Datum: „…“ (oder **Materialien:** …)
+   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl, Datum: „…“ (oder **Materialien:** … oder **Richtlinie:** EStR 2000 Rz … (Findok, Fassung ab …, abgerufen am …): „…“)
 
    **Modell:** welcher Lesart das Modell folgt; Satz in Lean, der den Unterschied an einem Beispiel zeigt
    (etwa `wortlaut x ≠ rechtsprechung x`), wo möglich.

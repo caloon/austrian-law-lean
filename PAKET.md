@@ -138,6 +138,12 @@ die Fragen.
 * Die Paragraphenliste im PLAN ist eine Kandidatenliste aus dem Gedächtnis. Was im RIS anders
   nummeriert ist, nicht gilt oder eine angekündigte neue Fassung hat, richtest du nach dem RIS und
   meldest es in der Übergabe. Künftige Fassungen: `--datum` mit einem Datum nach dem Inkrafttreten.
+* **Richtlinien und Erlässe:** Zitierte Verwaltungsrichtlinien (z. B. `EStR 2000 Rz …`) werden über
+  `python3 tools/richtlinien.py rz "<Kürzel>" <Nr>` aus der Quelle abgerufen (nie aus dem Gedächtnis),
+  im Dateikopf als Verwaltungspraxis ohne Bindungswirkung für Gerichte gekennzeichnet und mit Fassung
+  und Abrufdatum in `hinweise` für das Register (`quellen/richtlinien/<gruppe>.json`) übergeben
+  (`verify/check_sources.sh` verlangt den Registereintrag; `tools/zitate.py` prüft Zitate auch gegen
+  das Register).
 
 ## Übergabedatei `paket/AP<nn>.json`
 

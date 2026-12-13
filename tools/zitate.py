@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft wörtliche Zitate in Lean-Dateien gegen den RIS-Text.
+"""Prüft wörtliche Zitate in Lean-Dateien gegen den RIS-Text und das Richtlinienregister.
 
 Aufruf (aus dem Repo-Wurzelverzeichnis):
 
@@ -7,18 +7,21 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
 
 Für jede Datei werden alle zitierten Dokumentnummern (NOR… im Bundesrecht, LWI…, LNO… usw. im
 Landesrecht) gesammelt und deren Text einmal aus dem RIS geholt (Zwischenspeicher `.ris-cache/`,
-nicht im Repo). Dann wird jedes Zitat in „…“ gesucht; Auslassungen „[…]“ oder „…“ trennen
-Bruchstücke, die einzeln vorkommen müssen. Gemeldet werden Zitate (über 25 Zeichen), die in keinem
-der zitierten Dokumente der Datei stehen. Kürzere Zitate und Zitate aus Urteilen (die keine
-NOR-Nummer haben) prüft das Werkzeug nicht. Bindestriche innerhalb von Wörtern werden auf beiden
-Seiten entfernt, weil das RIS Silbentrennungen mitliefert („vorzuneh-men“). Eine Meldung bei einer
-Umschreibung in Anführungszeichen (kein Gesetzeszitat) ist ein Fehlalarm.
+nicht im Repo). Zusätzlich werden alle passenden Stellen aus `quellen/richtlinien/*.json` geladen
+(über `dateien` oder die Register-ID im Quelltext, offline). Dann wird jedes Zitat in „…“ gesucht;
+Auslassungen „[…]“ oder „…“ trennen Bruchstücke, die einzeln vorkommen müssen. Gemeldet werden
+Zitate (über 25 Zeichen), die in keinem der zitierten Dokumente der Datei stehen. Kürzere Zitate
+und Zitate aus Urteilen (die keine NOR-Nummer haben) prüft das Werkzeug nicht. Bindestriche
+innerhalb von Wörtern werden auf beiden Seiten entfernt, weil das RIS Silbentrennungen mitliefert
+(„vorzuneh-men“). Eine Meldung bei einer Umschreibung in Anführungszeichen (kein Gesetzes- oder
+Richtlinienzitat) ist ein Fehlalarm.
 
 Exit-Code 0, wenn alles gefunden wurde, sonst 1.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import time
@@ -29,6 +32,7 @@ import ris  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".ris-cache"
+RICHTLINIEN_DIR = ROOT / "quellen" / "richtlinien"
 
 LAND = {"LWI": "LrW", "LNO": "LrNO", "LOO": "LrOO", "LSB": "LrSbg", "LST": "LrStmk", "LTI": "LrT",
         "LVB": "LrVbg", "LKT": "LrK", "LBG": "LrBgld"}
@@ -50,6 +54,45 @@ def text(nr: str) -> str:
     return p.read_text(encoding="utf-8")
 
 
+def richtlinien_texte(datei: Path, src: str, quellen_dir: Path | None = None) -> list[str]:
+    """Lädt offline Wortlaut/Ausschnitte aller Registerstellen, die zu `datei` oder ihren Register-IDs passen."""
+    basis = quellen_dir if quellen_dir is not None else RICHTLINIEN_DIR
+    if not basis.is_dir():
+        return []
+    kandidaten = {datei.as_posix()}
+    try:
+        kandidaten.add(datei.resolve().relative_to(ROOT).as_posix())
+    except ValueError:
+        pass
+
+    texte: list[str] = []
+    for reg_pfad in sorted(basis.glob("*.json")):
+        if reg_pfad.name == "gruppen.json":
+            continue
+        try:
+            eintraege = json.loads(reg_pfad.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(eintraege, list):
+            continue
+        for e in eintraege:
+            if not isinstance(e, dict):
+                continue
+            eid = e.get("id")
+            dateien = set(e.get("dateien") or [])
+            if not ((dateien & kandidaten) or (isinstance(eid, str) and eid and eid in src)):
+                continue
+            wortlaut = e.get("wortlaut")
+            if isinstance(wortlaut, str) and wortlaut.strip():
+                texte.append(wortlaut)
+            ausschnitte = e.get("wortlaut_ausschnitte")
+            if isinstance(ausschnitte, list):
+                for a in ausschnitte:
+                    if isinstance(a, str) and a.strip():
+                        texte.append(a)
+    return texte
+
+
 def norm(s: str) -> str:
     s = s.replace(" ", " ").replace("–", "-").replace("‑", "-").replace("„", "").replace("“", "")
     s = re.sub(r"(\w)- ?(\w)", r"\1\2", s)  # Silbentrennung im RIS („vorzuneh-men“), beidseitig
@@ -57,12 +100,18 @@ def norm(s: str) -> str:
     return s.strip().lower()
 
 
-def pruefen(datei: Path) -> int:
+def pruefen(datei: Path, *, quellen_dir: Path | None = None) -> int:
     src = datei.read_text(encoding="utf-8")
     nummern = sorted(set(re.findall(r"(?:NOR|L[A-Z]{2})[0-9]{5,}", src)))
-    if not nummern:
+    rl_texte = richtlinien_texte(datei, src, quellen_dir=quellen_dir)
+    if not nummern and not rl_texte:
         return 0
-    alles = norm(" || ".join(text(n) for n in nummern))
+    alles = norm(" || ".join([text(n) for n in nummern] + rl_texte))
+    hinweis = (
+        "nicht im RIS-Text gefunden (auch nicht im Richtlinienregister)"
+        if rl_texte
+        else "nicht im RIS-Text gefunden"
+    )
     fehler = 0
     for m in re.finditer(r"„(.+?)“", src, re.S):
         q = re.sub(r"\s*(--|///|/--|-/)\s*", " ", m.group(1))
@@ -72,7 +121,7 @@ def pruefen(datei: Path) -> int:
         schlecht = [x for x in stuecke if norm(x).strip(" .,;") not in alles]
         if schlecht:
             zeile = src[:m.start()].count("\n") + 1
-            print(f"{datei}:{zeile}: nicht im RIS-Text gefunden: {q[:160]!r}")
+            print(f"{datei}:{zeile}: {hinweis}: {q[:160]!r}")
             fehler += 1
     return fehler
 
