@@ -35,7 +35,7 @@ theorem frage_wiederholung :
   decide +kernel
 
 /-- **Frage:** Ich habe den vorläufigen Führerschein am 10. Dezember 2026 bekommen. Gilt er auch noch am 7. Jänner 2027?
-    **Antwort:** Ja, wenn der Führerschein bis dahin nicht zugestellt ist und ich einen gültigen, amtlichen Lichtbildausweis dabeihabe: Er gilt längstens vier Wochen (§ 13 Abs 2 FSG; sonst innerhalb Österreichs), im Modell
+    **Antwort:** Ja, wenn der Führerschein bis dahin nicht zugestellt ist und ich einen gültigen, amtlichen Lichtbildausweis dabeihabe: Er gilt längstens vier Wochen (§ 13 Abs 2 FSG; und nur innerhalb Österreichs), im Modell
     bis zum 28. Tag nach der Aushändigung, am 8. Jänner 2027 nicht mehr. -/
 theorem frage_vorlaeufiger :
     vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2027, 1, 7⟩ false true = true ∧

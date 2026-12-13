@@ -130,8 +130,8 @@ theorem kleiner_bleibt_modelliert (land : Bundesland) (f h s f' h' s' : Nat) (d 
   | some r' => rw [h2, rang_some] at h1; exact ⟨r', rfl, h1⟩
 
 /-- Beispiel zu `kleiner_nie_strenger`: Gegenüber `gartenhaus10` (10 m², 2,50 m hoch, 3 m längste Seite) ist
-    ein Häuschen mit 6 m², 2,20 m und 2,50 m längster Seite in allen neun Ländern nicht strenger und
-    ist nicht strenger. Dass jedes eine Antwort hat, zeigt das nächste Beispiel. -/
+    ein Häuschen mit 6 m², 2,20 m und 2,50 m längster Seite in allen neun Ländern nicht strenger
+    behandelt. Dass jedes eine Antwort hat, zeigt das nächste Beispiel. -/
 example (land : Bundesland) :
     rang (verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       rang (verfahren land gartenhaus10 Lage.hausgarten) :=

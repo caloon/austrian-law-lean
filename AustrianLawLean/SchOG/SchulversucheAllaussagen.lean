@@ -53,8 +53,9 @@ Gesamtheit (`SchOG.Mindestzahlen.zweiDrittel`); wo es keine Schüler oder keine 
 
 ## Nicht modelliert
 
-Wie im Ausgangsmodul (Schulversuchsplan, Genehmigung, Überführung in das Regelschulwesen, Anhörung des Schulforums, Privatschulen,
-Berufsschulen (dort zählt die Zahl der zustimmenden Schüler statt der Erziehungsberechtigten, Annahme 4 des Ausgangsmoduls; das Modell rechnet in beiden Fällen mit der Zahl der Zustimmenden) mit der Zustimmung der Schüler statt der Erziehungsberechtigten als eigener Fall, nachträgliche Heilung der Zustimmung).
+Wie im Ausgangsmodul: Schulversuchsplan, Genehmigung, Überführung in das Regelschulwesen, Anhörung des Schulforums, Privatschulen,
+nachträgliche Heilung der Zustimmung. Berufsschulen (Abs 7 Satz 3: Zustimmung der Schüler statt der Erziehungsberechtigten) sind kein
+eigener Fall; das Modell rechnet nach Annahme 4 des Ausgangsmoduls in beiden Fällen mit der Zahl der Zustimmenden.
 
 Keine Rechtsauskunft. Siehe README.
 -/

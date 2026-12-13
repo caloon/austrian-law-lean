@@ -63,7 +63,7 @@ Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten 
   Zustellung des Führerscheins und gilt nur mit Lichtbildausweis (`vorlaeufig_tage` setzt beides voraus); die „vier Wochen“ enden am selben Wochentag (`vorlaeufig_wochentag`).
 * **Modellgrenzen, die als Sätze stehen:** Die Frist der Zulassung nach § 10 Abs 2, die Geltung der Theorie nach § 11 Abs 6 Satz 2 und die Antragsfrist nach § 10 Abs 4 prüfen nur das Ende, nicht den Beginn. Ein Prüfungstag vor dem
   Abschluss der Ausbildung (`zulassungPraxis_vor_abschluss`), ein Prüfungstag vor dem Bestehen der Theorie (`theorie_gilt_vor_bestehen`) und ein Antrag vor dem Erlöschen der Lenkberechtigung (`wiedererteilung_vor_erloeschen`) werden nicht abgelehnt (Beispiele, kein ∀). Der Modul-Kopf
-  von `Pruefung` nennt die Lesart der Wiedererteilung (die dritte) ausdrücklich (Issue-Kandidat im Review); die erste ist eine Voraussetzung der Eingabe (die Ausbildung ist abgeschlossen); die zweite ist wie die dritte eine Lücke des Modells.
+  von `Pruefung` nennt die Lesart der Wiedererteilung (die dritte) ausdrücklich; die erste ist eine Voraussetzung der Eingabe (die Ausbildung ist abgeschlossen); die zweite ist wie die dritte eine Lücke des Modells.
 
 ## Nicht modelliert
 
