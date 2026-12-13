@@ -1212,15 +1212,17 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     return f'<div class="entry">{"".join(karten)}</div>'
 
 
+# Zählung der bewiesenen Sätze: dieselbe wie in tools/paper_zahlen.py (auch `private theorem` und `@[simp] theorem`),
+# damit Startseite, die Seite „Was Lean hier beweist“ und das Paper dieselbe Zahl nennen.
+SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
+
+
 def kennzahlen() -> str:
     stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    saetze = sum(
-        len(re.findall(r"^\s*theorem\s+", f.read_text(encoding="utf-8"), re.M))
-        for f in lean_dateien
-    )
+    saetze = sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
     praxisfaelle = len(list((ROOT / "AustrianLawLean" / "Praxisfaelle").glob("*.lean")))
     return (
         f"{len(lean_dateien)} Lean-Module, {len(normen)} Bestimmungen aus "
@@ -1244,7 +1246,7 @@ def _zahl(n: int) -> str:
 def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
     """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen je Ebene direkt aus den Quellen gezählt."""
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    satz_re = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
+    satz_re = SATZ_RE
     beispiel_re = re.compile(r"^\s*example\b", re.M)
     def_re = re.compile(
         r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
@@ -1257,7 +1259,7 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
         saetze += len(satz_re.findall(t))
         beispiele += len(beispiel_re.findall(t))
         defs += len(def_re.findall(t))
-        if "Grundlagen.WertungSchnittstelle" in t:
+        if re.search(r"^import\s+\S*Grundlagen\.WertungSchnittstelle\b", t, re.M):
             schnittstelle_module += 1
     stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
     normen = stand.get("normen", [])
@@ -1268,21 +1270,21 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
     bool_dateien = len(bool_defaults)
     bool_felder = sum(bool_defaults.values())
     reviews = sorted((ROOT / "reviews").glob("*.md"))
-    mut_reviews = sum(1 for r in reviews if "Mutation" in r.read_text(encoding="utf-8"))
+    mut_reviews = sum(1 for r in reviews if re.search(r"Mutant|Mutation", r.read_text(encoding="utf-8")))
     zeilen = [
         "| Ebene | Kennzahl | Wert |",
         "|---|---|---:|",
         f"| 1 · Kernel | Lean-Module (`AustrianLawLean/`) | {_zahl(len(lean_dateien))} |",
-        f"| 1 · Kernel | Definitionen und Typen | {_zahl(defs)} |",
+        f"| 1 · Kernel | Definitionen, Typen und Instanzen | {_zahl(defs)} |",
         f"| 1 · Kernel | Bewiesene Sätze (`theorem` / `lemma`) | {_zahl(saetze)} |",
         f"| 1 · Kernel | Geprüfte Beispiele (`example`) | {_zahl(beispiele)} |",
-        f"| 1 · Kernel | Module mit `Grundlagen.WertungSchnittstelle` | {_zahl(schnittstelle_module)} |",
-        f"| 2 · Geprüft | Zitierte Bestimmungen in `stand.json` ({_zahl(len(gesetze))} Gesetze/VO) | {_zahl(len(normen))} |",
-        f"| 2 · Geprüft | Geprüfte Rechtsprechungs-Einträge in `stand.json` | {_zahl(len(judikatur))} |",
+        f"| 1 · Kernel | Module, die `Grundlagen.WertungSchnittstelle` importieren | {_zahl(schnittstelle_module)} |",
+        f"| 2 · Geprüft | Zitierte Bestimmungen in `stand.json` (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
+        f"| 2 · Geprüft | Überwachte Abfragen nach neuer Rechtsprechung (Norm und Gericht, in `stand.json`; Abgleich mit `tools/ris.py stand`) | {_zahl(len(judikatur))} |",
         f"| 2 · Geprüft | Schnappschüsse der Prüfungsseiten (`verify/snapshots/pruefungen/`) | {_zahl(snapshots)} |",
-        f"| 2 · Geprüft | Semantische Reviews (`reviews/`), davon mit Mutationstests | {_zahl(len(reviews))} ({_zahl(mut_reviews)}) |",
+        f"| 2 · Geprüft | Semantische Reviews (`reviews/`), davon mit Erwähnung von Mutationstests | {_zahl(len(reviews))} ({_zahl(mut_reviews)}) |",
         f"| 2 · Geprüft | Nachgerechnete Praxisfälle ([Praxisfälle](praxisfaelle.html)) | {_zahl(len(praxisfaelle))} |",
-        f"| 2 · Ratchet | Altbestands-`Bool`-Voreinstellungen (`verify/bool_defaults.json`) | {_zahl(bool_felder)} in {_zahl(bool_dateien)} Dateien |",
+        f"| 2 · Geprüft | Altlast: stille Ja/Nein-Voreinstellungen in Eingabefeldern (Obergrenze in `verify/bool_defaults.json`, darf nur sinken) | {_zahl(bool_felder)} in {_zahl(bool_dateien)} Dateien |",
         f"| 3 · Offen | Dokumentierte Spannungen ([Spannungen](spannungen.html)) | {_zahl(len(spannung_liste))} |",
         f"| 3 · Offen | Mutmaßliche Fehler im geltenden Text ([Fehler](fehler.html)) | {_zahl(len(fehler_liste))} |",
     ]

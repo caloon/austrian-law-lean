@@ -92,11 +92,13 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   „Zurückbehaltungen von Beträgen sowohl von der letzten als auch von der vorletzten Rate zum Gegenstand hatte“ (Rz 11), und
   gibt das Schrifttum wieder, wonach zum Übergabezeitpunkt noch nicht bezahlte frühere Baufortschrittsraten nach § 1052 ABGB
   zurückbehalten werden können, weil ab der Übergabe die Gewährleistungs- und Zurückbehaltungsregeln des ABGB die Kriterien des
-  BTVG „überlagern“ (Rz 13). Der Volltext von 1 Ob 121/14x bestätigt diesen Hinweis im Sachverhalt (Entscheidungsgründe): Die
+  BTVG „überlagern“ (Rz 13). Der Volltext von 1 Ob 121/14x stützt diesen Hinweis über den Sachverhalt (Entscheidungsgründe): Die
   Beklagten zahlten dort von der vertraglichen Rate nach Bezugsfertigstellung (Punkt III cd, 7 %) nur 5 %, „sodass ein restlicher
   Betrag von 11.900 EUR offen blieb“ (neben 7 % der letzten Rate und 2 % Haftrücklass); der 1. Senat bestätigte die vollständige
   Klagsabweisung, sprach in der rechtlichen Beurteilung aber nur pauschal von der letzten Rate und grenzte die vorletzte Rate
-  noch nicht ausdrücklich ab. Die Lage nach Übergabe ist durch 4 Ob 128/23m also entschieden; das Modell lässt frühere Raten
+  noch nicht ausdrücklich ab. Die Beklagten wandten ein, sie seien berechtigt, „das restliche Entgelt“ bis zur Behebung der
+  Mängel zurückzuhalten; der Sachverhalt sagt nicht gesondert, dass gerade der Restbetrag der Rate nach Bezugsfertigstellung
+  deshalb zurückbehalten wurde. Die Lage nach Übergabe ist durch 4 Ob 128/23m also entschieden; das Modell lässt frühere Raten
   weiterhin offen, weil es die Übergabe nicht als eigene Bedingung führt und nicht abbildet, unter welchen Umständen eine frühere
   Rate allgemein erfasst ist.
 * **OGH RS0129152** (3 Ob 123/13d, ECLI:AT:OGH0002:2013:RS0129152; zuletzt 7 Ob 177/25t): „Der Erwerber kann zwar das Kapital

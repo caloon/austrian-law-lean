@@ -19,8 +19,9 @@ juristischen Praxis überlassen bleibt. (Anregung: `WHAT_LEAN_PROVES.md` aus
 Alles auf dieser Ebene prüft der Kern (Kernel) von Lean 4 beim Bau der Bibliothek Schritt für Schritt.
 Einen fehlerhaften Beweis nimmt der Kernel nicht an.
 
-* **Typprüfung und Widerspruchsfreiheit im Modell:** Alle Definitionen, Einheiten (Geld in ganzen Cent,
-  Quoten, Stichtage) und Querverweise zwischen Modulen passen zusammen.
+* **Typprüfung:** Jede Definition ist wohlgetypt, jede Rechnung endet, und die Querverweise zwischen den
+  Modulen (Gesetzesverweise sind Importe) lösen sich auf. Das heißt nicht, dass die Regeln rechtlich
+  widerspruchsfrei sind; es heißt nur, dass das Programm in sich stimmig ist.
 * **Sätze und `decide`-Prüfungen:** Jeder `theorem`-Satz und jedes `example`-Beispiel wird vom Kernel
   vollständig geprüft — ob eine allgemeine Aussage für alle denkbaren Zahlen oder ein konkretes
   Zahlenbeispiel.
@@ -29,7 +30,8 @@ Einen fehlerhaften Beweis nimmt der Kernel nicht an.
   Lean (`propext`, `Classical.choice`, `Quot.sound`). Unbewiesene Lücken (`sorry`), eigene Axiome
   (`axiom`) und Rechnen am Kernel vorbei (`native_decide`) sind verboten und lassen den Bau scheitern.
 * **Eigenschaften der dreiwertigen Logik:** Wo Module an
-  `Grundlagen.WertungSchnittstelle` angeschlossen sind, beweist der Kernel
+  `Grundlagen.WertungSchnittstelle` angeschlossen sind (bisher ein Teil der Module, ältere ziehen bei
+  Gelegenheit nach), beweist der Kernel
   `Grundlagen.WertungSchnittstelle.Monoton` (was schon feststeht, kippt bei weiteren Wertungen nicht,
   `Grundlagen.WertungSchnittstelle.Monoton.bestimmt_bleibt`),
   `Grundlagen.WertungSchnittstelle.Exakt` (ein offener Ausgang bedeutet tatsächlich, dass zwei
@@ -48,7 +50,7 @@ Zwischen dem echten Gesetzestext und dem Lean-Modell liegen Prüfungen, die Fehl
 aber keinen mathematischen Beweis der inhaltlichen Richtigkeit liefern:
 
 * **Quellen- und Kernlogik-Prüfung ([verify/check_sources.sh](verify/check_sources.sh) und
-  [verify/kernlogik.py](verify/kernlogik.py)):** Prüft bei jedem Commit, dass kein `sorry`, `axiom` oder
+  [verify/kernlogik.py](verify/kernlogik.py)):** Prüft vor jedem Commit und bei jedem Push in der CI, dass kein `sorry`, `axiom` oder
   `native_decide` vorkommt, dass jede zitierte RIS-Dokumentnummer in [`stand.json`](stand.json)
   verzeichnet ist, dass Literatur-Module nicht in Normmodule importiert werden und dass keine neuen
   stillen Voreinstellungen auf `Bool`- oder `Wertung`-Feldern entstehen (Altbestands-Liste in
@@ -56,7 +58,8 @@ aber keinen mathematischen Beweis der inhaltlichen Richtigkeit liefern:
 * **Wortlaut- und Stand-Abgleich gegen das RIS ([tools/zitate.py](tools/zitate.py) und
   [tools/ris.py](tools/ris.py)):** Gleicht Gesetzeszitate gegen den Text aus dem Rechtsinformationssystem
   des Bundes (RIS) ab und meldet geänderte oder künftige Gesetzesfassungen sowie neue
-  Höchstgerichts-Rechtsprechung.
+  Höchstgerichts-Rechtsprechung. Diese Abgleiche werden bei der Arbeit an einem Modul und vor Aktualisierungen
+  angestoßen; sie laufen nicht bei jedem Push, und die Stichtage stehen in [`stand.json`](stand.json).
 * **Schnappschüsse der Prüfungsseiten und Webseite
   ([verify/check_snapshots.sh](verify/check_snapshots.sh),
   [verify/check_links.sh](verify/check_links.sh),
@@ -69,9 +72,10 @@ aber keinen mathematischen Beweis der inhaltlichen Richtigkeit liefern:
   Code-Änderungen (Mutanten), ob die Sätze und Beispiele Fehler in den Definitionen tatsächlich
   abfangen.
 * **Praxisfälle ([Praxisfälle](praxisfaelle.html)):** Entschiedene Fälle von OGH, VwGH und VfGH werden
-  mit dem festgestellten Sachverhalt im Modell nachgerechnet und mit dem Spruch verglichen. Geht ein
-  Fall nicht auf, wird nicht der Fall angepasst, sondern das Modell korrigiert oder die Abweichung als
-  Spannung festgehalten.
+  mit dem festgestellten Sachverhalt im Modell nachgerechnet und mit dem Spruch verglichen. Der Kernel prüft
+  die Rechnung; ob Sachverhalt und Wertungen richtig aus der Entscheidung übernommen sind, prüft ein
+  Mensch oder ein zweites Modell im Review. Geht ein Fall nicht auf, wird nicht der Fall angepasst, sondern
+  das Modell korrigiert oder die Abweichung als Spannung festgehalten.
 
 ## 3. Bewusst offen gelassen
 
@@ -84,14 +88,17 @@ offen:
   „sittenwidrig“ oder „schwerwiegend“ werden nicht erfunden, sondern als dreiwertige
   `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung `offen` geführt. **Offen ist
   nie erlaubt, wirksam oder ein Anspruch:** Fehlt eine Wertung, liefert die Prüfung einen eigenen
-  Offen-Ausgang; ebenso wird Nicht-Geregeltes oder Nicht-Modelliertes nie als „erlaubt“ ausgegeben.
+  Offen-Ausgang; ebenso soll Nicht-Geregeltes oder Nicht-Modelliertes nie als „erlaubt“ ausgegeben
+  werden. So lautet die Regel für neue und überarbeitete Module. Ältere Module haben noch stille
+  Ja/Nein-Voreinstellungen in Eingabefeldern; wie viele, zeigt die Tabelle unten, und die Zahl darf
+  nur sinken.
 * **Lesarten, Rechtsprechung und Spannungen:** Wo Wortlaut, Materialien und Höchstgerichte
   auseinandergehen oder eine Auslegungsfrage unentschieden ist, weist das Modell seine Lesart aus und
   dokumentiert den Unterschied unter [Spannungen](spannungen.html), ohne vorwegzunehmen, wie ein
   Gericht im Einzelfall entscheidet. Ausgewählte Entscheidungen (OGH, VwGH, VfGH, EGMR) sind mit
   Fundstelle zitiert, ersetzen aber keine vollständige Judikatur-Datenbank.
-* **Bewusste Lücken und Korrekturen:** Jedes Normmodul nennt im Kopf unter „Nicht modelliert“, was es
-  weglässt. Inhaltliche Korrekturen an bereits veröffentlichten Modellen stehen offen in
+* **Bewusste Lücken und Korrekturen:** Fast jedes Normmodul nennt im Kopf unter „Nicht modelliert“, was es
+  weglässt (Ausnahmen sind einzelne Beispiel- und Sammeldateien). Inhaltliche Korrekturen an bereits veröffentlichten Modellen stehen offen in
   [CORRECTIONS.md](CORRECTIONS.md); mutmaßliche Fehler im geltenden Gesetzestext selbst werden auf der
   Seite [Fehler](fehler.html) gesammelt.
 
@@ -101,6 +108,9 @@ Die folgende Tabelle wird beim Bau dieser Webseite automatisch aus dem Repositor
 <!-- STAND -->):
 
 <!-- WAS_LEAN_BEWEIST_ZAHLEN -->
+
+Das sind Zählungen im Repository, kein Maß für Richtigkeit: Viele bewiesene Sätze heißen nicht, dass das Modell das Gesetz
+trifft (siehe Ebene 3).
 
 ## Haftungsausschluss
 
