@@ -290,7 +290,7 @@ def zustaendige (fachstelle : Option Stelle) : Stelle :=
   | some s => s
   | none => .verbrauchergeschaefte
 
-/-- **Satz (Auffangstelle genau dann, wenn keine Fachstelle):** Die Schlichtung für Verbrauchergeschäfte ist zuständig genau
+/-- **Satz (Auffangstelle genau dann, wenn keine Fachstelle):, ausgewiesen: Entfaltung der Definition):** Die Schlichtung für Verbrauchergeschäfte ist zuständig genau
     dann, wenn keine der Stellen Z 1 bis 7 zuständig ist (§ 4 Abs 2). -/
 theorem zustaendige_auffang_gdw (f : Option Stelle) :
     zustaendige f = .verbrauchergeschaefte ↔ ∀ s, f = some s → s = .verbrauchergeschaefte := by

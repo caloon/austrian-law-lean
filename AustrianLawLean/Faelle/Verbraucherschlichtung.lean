@@ -16,7 +16,9 @@ Verbrauchergeschäfte; die Beschwerde ist an diesem Tag vollständig. Die Stelle
 ## Was der Fall zeigt
 
 * **Anwendungsbereich und Stelle (`AStG.Anwendungsbereich`):** Alle Voraussetzungen des § 1 Abs 1 liegen vor, keine Ausnahme greift;
-  keine Fachstelle passt, also ist die Auffangstelle zuständig (§ 4 Abs 2).
+  angenommen, keine Fachstelle der Z 1 bis 7 ist zuständig (bei einem Online-Kauf kommt möglicherweise der Internet Ombudsmann,
+  § 4 Abs 1 Z 6, in Betracht; das Modell nimmt die Fachstelle als Eingabe, `fachstelle = none`), ist die Auffangstelle zuständig
+  (§ 4 Abs 2).
 * **Teilnahme (`AStG.Verfahren.teilnahmeFrei`):** Der Händler ist nicht zur Teilnahme verpflichtet.
 * **Frist (`AStG.Verfahren.ergebnislage`):** 90 Tage nach dem 1. Februar 2027 enden am 2. Mai 2027, einem Sonntag; die Mitteilung am
   3. Mai 2027 ist nach der Rechnung des Modells verspätet, wenn die Stelle nicht verlängert hat (ob sich das Ende auf den Montag

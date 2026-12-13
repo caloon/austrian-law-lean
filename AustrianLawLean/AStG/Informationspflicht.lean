@@ -127,7 +127,7 @@ def hoechststrafeCent : Nat := 75000
 /-- **§ 29 AStG:** „Geldstrafe bis zu 750 Euro“ einschließlich der Grenze. -/
 def geldstrafeZulaessig (cent : Nat) : Bool := cent ≤ hoechststrafeCent
 
-/-- **Satz (ohne Anwendungsbereich kein Verstoß):** Ist das AStG nach § 1 nicht anwendbar, ist der Tatbestand für jede Lage
+/-- **Satz (ohne Anwendungsbereich kein Verstoß):, ausgewiesen: Entfaltung der Definition):** Ist das AStG nach § 1 nicht anwendbar, ist der Tatbestand für jede Lage
     nicht erfüllt, auch bei offener Wertung zur Darstellung. -/
 theorem verstoss_feststehend (l : Lage) (h : l.anwendung = .voraussetzungFehlt ∨ ∃ g, l.anwendung = .ausgenommen g) :
     verstossW l = .nein := by

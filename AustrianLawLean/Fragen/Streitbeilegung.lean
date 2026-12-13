@@ -32,7 +32,9 @@ theorem frage_schlichtung_online_kauf :
     Verbraucher ist nie verpflichtet. -/
 theorem frage_teilnahme_pflicht :
     Verfahren.teilnahmeFrei .unternehmer false = true ∧ Verfahren.teilnahmeFrei .unternehmer true = false ∧
-    Verfahren.teilnahmeFrei .verbraucher true = true := by decide
+    (∀ a, Verfahren.teilnahmeFrei .verbraucher a = true) := by
+  refine ⟨by decide, by decide, fun a => ?_⟩
+  exact Verfahren.verbraucher_stets_frei a
 
 /-- **Frage:** Die Schlichtungsstelle hat meine vollständige Beschwerde am 4. Jänner 2027 erhalten. Bis wann muss sie mir das
     Ergebnis mitteilen?
@@ -54,7 +56,11 @@ theorem frage_neunzig_tage :
 theorem frage_einreichfrist :
     Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ 12 = false ∧
     Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 12 = true ∧
-    Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 13 = false := by decide +kernel
+    Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 13 = false ∧
+    (∀ m, Verfahren.einreichfristZulaessig m = true →
+      Verfahren.ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ m = false) := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, fun m hm => ?_⟩
+  exact Verfahren.einreichfrist_ein_jahr_nie_abgelehnt _ _ m (by decide) (by decide) hm (by decide +kernel)
 
 /-- **Frage:** Der Händler hat uns nach dem gescheiterten Streit nicht auf die zuständige Schlichtungsstelle hingewiesen und nicht
     gesagt, ob er teilnimmt. Verstößt er gegen das Gesetz?

@@ -63,18 +63,22 @@ Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
 * **Neunzig Tage sind Tage (`ergebnisfristEnde_toTag`, `mitteilung_rechtzeitig_gdw`):** Für jedes Datum ab 2000 liegt das Ende der
   Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang; eine Mitteilung ist ohne Verlängerung genau dann rechtzeitig, wenn sie spätestens an
   diesem Tag erfolgt. Das Ende fällt auf den Wochentag, der dem des Eingangs vorangeht (`ergebnisfristEnde_wochentag`).
-* **Ohne Verlängerung ist die Antwort nie offen (`ohne_verlaengerung_nie_offen`):** Hat die AS-Stelle nicht verlängert, ist die
-  Mitteilung rechtzeitig oder verspätet, unabhängig von der Wertung „hochkomplex“; nur wer verlängert hat und dessen Streit
-  „hochkomplex“ offen ist, bekommt kein Ergebnis (`ergebnislage_monoton_exakt`).
+* **Ohne Verlängerung ist die Antwort nie offen (`ohne_verlaengerung_nie_offen`):** Hat die AS-Stelle nicht verlängert, ist das
+  Ergebnis für jede Wertung „hochkomplex“ dasselbe wie bei „nein“ und nicht offen (nach der Rechnung des Modells rechtzeitig oder
+  verspätet). Offen kann das Ergebnis nur sein, wenn die Frist abgelaufen ist, die Stelle verlängert hat und „hochkomplex“ offen ist;
+  `ergebnislage_monoton_exakt` beweist nur, dass das Entscheiden der Wertung das Ergebnis verfeinert und der Offen-Ausgang exakt ist.
 * **Ein Jahr ist das Minimum (`einreichfrist_ein_jahr_nie_abgelehnt`, `ablehnbar_mono_monate`):** Für jede zulässige Frist (mindestens
   zwölf Monate) und jedes Vorbringen ab 2000 darf eine Beschwerde, die höchstens ein Jahr nach dem Vorbringen eingeht, nicht wegen
-  Fristversäumnis abgelehnt werden; eine längere Frist lehnt nie mehr ab als eine kürzere.
+  Fristversäumnis abgelehnt werden; unter den zulässigen Fristen lehnt eine längere nie mehr ab als eine kürzere. Eine Frist unter
+  zwölf Monaten trägt in keinem Fall eine Ablehnung (`einreichfrist_beispiele`: sechs Monate).
 * **Drei Wochen enden am selben Wochentag (`verstaendigungsfrist_wochentag`).**
 * **Hemmung nur bei zuständiger Stelle (`hemmung_feststehend`):** Ohne Beschwerde oder bei unzuständiger Stelle steht fest, dass
   § 18 nicht hemmt, was immer die Wertung zur „gehörigen Fortsetzung“ ergibt.
 
 ## Nicht modelliert
 
+* Die Information der Parteien über eine Verlängerung (§ 14 Abs 2 Satz 2), die Information über die Möglichkeit des Abbruchs
+  (§ 12 Abs 2 Satz 3) sowie Form und Begründung der Verständigung über die Ablehnung (§ 6 Abs 7): Das Modell rechnet nur die Fristen.
 * Was als „vollständige Beschwerde“ gilt (§ 14 Abs 1) und wann Unterlagen „vollständig“ sind (§ 6 Abs 7); die Mitteilung gilt hier als
   Eingabe-Datum.
 * Der Fristablauf an freien Tagen (Samstag, Sonntag, Feiertag, Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen);
@@ -127,7 +131,7 @@ def ergebnislage (eingang mitteilung : Datum) (verlaengert : Bool) (hochkomplex 
     | .nein => .verspaetet
     | .offen => .offen
 
-/-- **Satz (neunzig Tage):** Für jedes Datum ab 2000 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
+/-- **Satz (neunzig Tage):, ausgewiesen: Entfaltung der Definition):** Für jedes Datum ab 2000 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
     (Tageszahlen, `Datum.toTag`). -/
 theorem ergebnisfristEnde_toTag (eingang : Datum) :
     Datum.toTag (ergebnisfristEnde eingang) = Datum.toTag eingang + 90 :=
@@ -203,11 +207,12 @@ theorem ergebnislage_monoton_exakt (eingang mitteilung : Datum) (v : Bool) :
     Monate, beträgt. -/
 def einreichfristZulaessig (monate : Nat) : Bool := 12 ≤ monate
 
-/-- **§ 6 Abs 6 Z 4 AStG:** Die Beschwerde darf wegen Versäumens der Einreichfrist abgelehnt werden, wenn sie nach dem Ende der
-    Frist von `monate` Monaten ab dem Vorbringen beim Unternehmer eingereicht wird (Lesart der Rechnung: `Datum.plusMonate`).
-    Dass die Verfahrensregeln die Ablehnung vorsehen, ist vorausgesetzt („kann vorgesehen werden“). -/
+/-- **§ 6 Abs 6 Z 4 AStG:** Die Beschwerde darf wegen Versäumens der Einreichfrist abgelehnt werden, wenn die Frist von `monate`
+    Monaten zulässig ist (`einreichfristZulaessig`: „zumindest“ ein Jahr; eine kürzere Frist trägt keine Ablehnung) und die
+    Beschwerde nach dem Ende dieser Frist ab dem Vorbringen beim Unternehmer eingereicht wird (Lesart der Rechnung:
+    `Datum.plusMonate`). Dass die Verfahrensregeln die Ablehnung vorsehen, ist vorausgesetzt („kann vorgesehen werden“). -/
 def ablehnbarWegenFrist (vorgebracht eingereicht : Datum) (monate : Nat) : Bool :=
-  Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht
+  einreichfristZulaessig monate && decide (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht)
 
 /-- **Satz (ein Jahr nie abgelehnt):** Ist die Einreichfrist zulässig, wird eine Beschwerde, die höchstens ein Jahr nach dem
     Vorbringen eingeht, nicht wegen der Frist abgelehnt (Daten ab 2000). -/
@@ -221,19 +226,19 @@ theorem einreichfrist_ein_jahr_nie_abgelehnt (vorgebracht eingereicht : Datum) (
   have hm := Datum.plusMonate_mono_monate vorgebracht 12 monate hd h2000 h12
   unfold ablehnbarWegenFrist
   have hein' : Datum.toTag eingereicht ≤ Datum.toTag (Datum.plusMonate vorgebracht 12) := hein
-  simp only [decide_eq_false_iff_not, Nat.not_lt]
-  omega
+  have hne : ¬ (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht) := by omega
+  simp [hne]
 
-/-- **Satz (längere Frist lehnt nie mehr ab):** Lehnt eine Frist von `m'` Monaten die Beschwerde ab, lehnt jede kürzere Frist
-    sie auch ab (Daten ab 2000). -/
+/-- **Satz (längere Frist lehnt nie mehr ab):** Lehnt eine Frist von `m'` Monaten die Beschwerde ab, lehnt jede kürzere
+    zulässige Frist (`m` mindestens zwölf Monate) sie auch ab (Daten ab 2000). -/
 theorem ablehnbar_mono_monate (vorgebracht eingereicht : Datum) (m m' : Nat)
-    (hd : vorgebracht.gueltig = true) (h2000 : 2000 ≤ vorgebracht.jahr) (h : m ≤ m')
+    (hd : vorgebracht.gueltig = true) (h2000 : 2000 ≤ vorgebracht.jahr) (hz : einreichfristZulaessig m = true) (h : m ≤ m')
     (hab : ablehnbarWegenFrist vorgebracht eingereicht m' = true) :
     ablehnbarWegenFrist vorgebracht eingereicht m = true := by
   have hm := Datum.plusMonate_mono_monate vorgebracht m m' hd h2000 h
   unfold ablehnbarWegenFrist at hab ⊢
-  have hab' := of_decide_eq_true hab
-  exact decide_eq_true (Nat.lt_of_le_of_lt hm hab')
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hab ⊢
+  exact ⟨hz, Nat.lt_of_le_of_lt hm hab.2⟩
 
 /-- **§ 6 Abs 7 AStG:** Letzter Tag der Frist von drei Wochen (21 Tage) ab dem Eingang der vollständigen Unterlagen, innerhalb
     derer die Parteien von der Ablehnung zu verständigen sind (Lesart der Rechnung wie bei § 14). -/
@@ -305,7 +310,7 @@ theorem verbraucher_stets_frei (a : Bool) : teilnahmeFrei .verbraucher a = true 
 def hemmung (beschwerdeEingebracht zustaendigeStelle : Bool) (gehoerigeFortsetzung : Wertung) : Wertung :=
   if beschwerdeEingebracht && zustaendigeStelle then gehoerigeFortsetzung else .nein
 
-/-- **Satz (Hemmung, feststehend schlägt offen):** Ohne Beschwerde oder bei unzuständiger Stelle hemmt § 18 für jede Wertung zur
+/-- **Satz (Hemmung, feststehend schlägt offen):, ausgewiesen: Entfaltung der Definition):** Ohne Beschwerde oder bei unzuständiger Stelle hemmt § 18 für jede Wertung zur
     Fortsetzung nicht. -/
 theorem hemmung_feststehend (b z : Bool) (h : b = false ∨ z = false) (w : Wertung) : hemmung b z w = .nein := by
   rcases h with rfl | rfl <;> simp [hemmung]
@@ -341,7 +346,8 @@ theorem einreichfrist_beispiele :
     ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 12 = true ∧
     ablehnbarWegenFrist ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ 12 = false ∧
     ablehnbarWegenFrist ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ 12 = true ∧
-    ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 13 = false := by decide +kernel
+    ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ 13 = false ∧
+    ablehnbarWegenFrist ⟨2027, 1, 31⟩ ⟨2027, 9, 1⟩ 6 = false := by decide +kernel
 
 /-- Der allgemeine Satz an Daten: Vorbringen am 15. März 2027, Einreichung am 15. März 2028 mit einer Frist von 12 und von 18
     Monaten: nicht ablehnbar. -/
