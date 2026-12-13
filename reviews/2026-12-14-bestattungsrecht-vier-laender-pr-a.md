@@ -82,5 +82,10 @@ Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 2, Klasse 4: 4
 | Klasse 4: Ktn Rechnung, Geschwister und „gerader Linie“ | Text berichtigt. |
 | Klasse 4: Konservierungsmöglichkeiten (Oö) | Docstring und Befund sagen, dass `kuehlung` beide meint. |
 | Zusätzlich (eigene Durchsicht): Stmk § 17 „bzw.“ zwischen Eltern und Haushaltsperson | Als Lesart gekennzeichnet (Rangfolge der Haushaltsperson nach den Eltern, gleicher Rang denkbar). |
+| Endprüfung (Claude, gegen den RIS-Text der Landesgesetze): `OoeLBG/Fristen.lean`, „Nicht modelliert“ sagte, das Gesetz nenne keine Rangfolge der Angehörigen | Falsch: § 15 Abs 4 Oö. LBG verweist auf § 10 Abs 5 und ordnet die Pflicht „in der im § 10 Abs. 5 angeführten Reihenfolge“ an. Kopf berichtigt; die Rangfolge ist als nicht modelliert genannt. Diesen Fund konnte der Prüfer nicht sehen, weil ihm die Landesgesetze fehlten. |
+| Endprüfung: `KtnBStG/Fristen.lean`, „sanitäre Interessen“ als § 14 Abs 1 Satz 2 bezeichnet | Es ist Satz 4; berichtigt. |
+| Endprüfung: `KtnBStG/Angehoerige.lean`, Rechnung, „(Verwandte in gerader Linie)“ stand noch bei den Vorfahren | Gestrichen (die Nachkommen sind ebenso Verwandte in gerader Linie, das steht im nächsten Satz). |
+| Endprüfung: `StmkLBG/Angehoerige.lean`, wer sich nach § 17 Abs 1 Satz 3 einigen muss („diese“) | Als Lesart ausgewiesen; dazu, dass die Einigung nach dem Wortlaut nur die Bestattungsart betrifft. |
+| Endprüfung: `BgldLBG/Fristen.lean`, `anker_totenbeschau` verglich mit `decide (24 ≤ 30)` | Vergleicht jetzt mit `erlaubt 30` (die Frist ab dem Tod gerechnet). |
 
 Hinweis: Die Landesgesetze lagen dem Prüfer nicht in `sources/`; die Zitate sind mit `tools/zitate.py` gegen das RIS geprüft (alle gefunden).

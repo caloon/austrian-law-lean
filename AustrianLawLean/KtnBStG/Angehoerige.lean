@@ -17,8 +17,8 @@ die Gemeinde […] zu verständigen, damit diese für die Bestattung Sorge träg
 
 ## Rechnung (Lesart)
 
-* **Rangfolge der Angehörigen:** Ehegatte bzw. eingetragener Partner, dann die volljährigen Nachkommen, dann die Vorfahren
-  (Verwandte in gerader Linie), dann die volljährigen Geschwister. Die Verwandten in gerader Linie gehen den Geschwistern vor.
+* **Rangfolge der Angehörigen:** Ehegatte bzw. eingetragener Partner, dann die volljährigen Nachkommen, dann die Vorfahren,
+  dann die volljährigen Geschwister. Die Verwandten in gerader Linie gehen den Geschwistern vor.
   Innerhalb der Nachkommen (Verwandte in gerader Linie, dem Alter nach), der Vorfahren (nach dem Grad der Verwandtschaft) und der
   Geschwister (dem Alter nach) bildet das Modell die Feinreihung nicht ab (`nicht modelliert`).
 * **Haushalt in Ermangelung:** Gibt es keine Angehörigen, trifft die Obsorge die Person, die im gemeinsamen Haushalt lebte.
