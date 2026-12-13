@@ -23,7 +23,9 @@ Jahr früher, im Schuljahr 2025/26 in der 9. Schulstufe, wenn die Bemessungsgrun
 * **Beides dem Grunde nach (`fall_grund`):** In der 10. Schulstufe einer höheren Schule, auswärts aus einem Grund
   des § 11 Abs 1 Z 1, stehen Schul- und Heimbeihilfe dem Grunde nach zu (§§ 1a, 2, 9, 11), die
   Fahrtkostenbeihilfe folgt der Heimbeihilfe (§ 11a). Annahme: Die Wertung „Weg nicht zumutbar“ ist `ja`; die
-  Bedürftigkeit folgt aus der Rechnung (`Anspruch.beduerftigNachRechnung`).
+  Bedürftigkeit folgt aus der Rechnung (`Anspruch.beduerftigNachRechnung`). Als österreichische Staatsbürgerin ist sie nach
+  § 1a Z 1 berechtigt; Z 3 braucht es nicht (im Modell steht dazu »keine fünf Jahre« und »Mittelpunkt offen«, das Ergebnis
+  ändert sich dadurch nicht).
 * **Höhe hängt an einer offenen Lesart (`fall_hoehe`, `fall_hoehe_jeVoll`):** Die zumutbare Unterhaltsleistung der
   Eltern bei 20 000 Euro ist 1 190,90 Euro (bis 18 212 Euro) plus 25 % von 1 788 Euro, also 1 637,90 Euro. Wie sie
   die beiden Grundbeträge mindert, wenn beide Beihilfen zustehen, sagt § 12 Abs 1 nicht ausdrücklich (siehe
@@ -60,7 +62,8 @@ open AustrianLawLean.SchBG
 /-- Die Schülerin dem Grunde nach, in der angegebenen Schulstufe, Bedürftigkeit aus der Rechnung mit den Beträgen des
     Schuljahres. -/
 def antrag (stufe : Nat) (b : Hoehe.Betraege) : Anspruch.Antrag :=
-  { stellung := .oesterreicher, elternteilFuenfJahre := false, schulart := .mittlereOderHoehere, schulstufe := stufe,
+  { stellung := .oesterreicher, fuenfJahreSteuerpflichtig := false, mittelpunktLebensbeziehungen := .offen,
+    schulart := .mittlereOderHoehere, schulstufe := stufe,
     ordentlicherSchueler := true, auswaerts := Anspruch.auswaertsNachZ1 .ja false,
     alter := ⟨15 * 12, false, 0, 0⟩,
     beduerftig := Anspruch.beduerftigNachRechnung

@@ -48,6 +48,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Nie schlechter als ohne Beihilfe (`nie_weniger_als_ams`):** Die Kürzung nimmt nie mehr als die Beihilfe.
 * **Betrag 2026/27 (`monatsbetrag_beispiel`):** verheiratet, Partner ohne Einkünfte, zwei Kinder: 1 200 + 561 +
   2 × 212 = 2 185 Euro monatlich, sechs Monate.
+* **Betrag 2025/26 (`monatsbetrag_bestandteile`, `betraege_nach_verordnung`):** mit den Beträgen der Verordnung 2025
+  1 168 + 546 + 2 × 206 = 2 126 Euro monatlich; die Verordnung 2026 wirkt nicht zurück.
 
 **Annahmen (Lesarten):** (1) Die Kürzungen nach Abs 4, 5 und 6 werden in dieser Reihenfolge abgezogen: erst
 Abs 5 (er rechnet mit der „nach Abs. 1 bis 1b zustehenden“ Beihilfe, also vor jeder Kürzung), dann Abs 6, dann
@@ -81,6 +83,14 @@ def betraege2025 : Betraege := ⟨1168, 546, 206⟩
 /-- Ab 1. September 2026 (Verordnung BGBl. II Nr. 305/2026, Art. 1 Z 3 bis 5). -/
 def betraege2026 : Betraege := ⟨1200, 561, 212⟩
 
+/-- **Die Beträge gegen den Text (ausgewiesen: Abschrift):** Grundbetrag, Ehepartner und Kind stehen so im Gesetzestext
+    (962, 450, 170 Euro), in der Verordnung 2025, Art. 1 Z 3 bis 5 („mit“ 1 168, 546, 206 Euro, abgefragt am 13. 12. 2026,
+    `NOR40271518`) und in der Verordnung 2026, Art. 1 Z 3 bis 5 (1 200, 561, 212 Euro). -/
+theorem betraege_nach_verordnung :
+    (betraegeGesetz.grund, betraegeGesetz.ehepartner, betraegeGesetz.kind) = (962, 450, 170) ∧
+    (betraege2025.grund, betraege2025.ehepartner, betraege2025.kind) = (1168, 546, 206) ∧
+    (betraege2026.grund, betraege2026.ehepartner, betraege2026.kind) = (1200, 561, 212) := by decide
+
 /-- § 10 Abs 1 (Tatsachen): höhere Schule für Berufstätige, Beurlaubung ohne Bezüge oder Einstellung jeder
     Berufstätigkeit zur Vorbereitung auf die abschließende Prüfung, mindestens ein Jahr Selbsterhalt durch
     Berufstätigkeit. `true` heißt nur: die Voraussetzungen des Abs 1 sind erfüllt; § 1a (wer anspruchsberechtigt
@@ -100,6 +110,18 @@ def monatsbetrag (b : Betraege) (ehepartnerOhneEinkuenfte : Bool) (kinder : Nat)
 /-- Beispiel 2026/27: verheiratet, Partner ohne Einkünfte, zwei Kinder: 2 185 Euro im Monat. -/
 theorem monatsbetrag_beispiel :
     monatsbetrag betraege2026 true 2 = 218500 ∧ monatsbetrag betraege2026 false 0 = 120000 := by decide
+
+/-- **Schuljahr 2025/26 gegen 2026/27 und jeder Bestandteil einzeln (§ 10 Abs 1a):** Mit den Beträgen der Verordnung 2025
+    bekommt, wer verheiratet ist (Partner ohne Einkünfte) und zwei Kinder unterhält, 1 168 + 546 + 2 × 206 = 2 126 Euro im
+    Monat, ohne Partner und Kinder 1 168 Euro; nur der Partner bringt 546, jedes Kind 206 Euro (2026/27: 561 und 212 Euro).
+    Die Verordnung 2026 wirkt nicht auf das frühere Schuljahr zurück (`Hoehe.stichtag_grundbetrag`). Der Satz benutzt
+    `betraege2025`. -/
+theorem monatsbetrag_bestandteile :
+    monatsbetrag betraege2025 true 2 = 212600 ∧ monatsbetrag betraege2025 false 0 = 116800 ∧
+    monatsbetrag betraege2025 true 0 = 171400 ∧ monatsbetrag betraege2025 false 1 = 137400 ∧
+    monatsbetrag betraege2026 true 0 = 176100 ∧ monatsbetrag betraege2026 false 1 = 141200 ∧
+    monatsbetrag betraegeGesetz true 2 = 175200 ∧
+    monatsbetrag betraege2025 false 0 ≠ monatsbetrag betraege2026 false 0 := by decide
 
 /-- § 10 Abs 5: Kürzung um die AMS-Leistung minus die Hälfte der Beihilfe (nach unten bei 0 abgeschnitten). Lesart:
     Die Hälfte eines ungeraden Cent-Betrags wird abgerundet; die Monatsbeträge nach Abs 1a sind volle Euro, der Fall

@@ -35,9 +35,9 @@ theorem frage_eltern_dreissigtausend :
 
 open SchBG.Anspruch in
 /-- **Frage:** Ich habe meinen Job aufgegeben, um die Abendschule (HAK für Berufstätige) zu machen. Mein Mann arbeitet weiter. Zählt sein Einkommen bei der Schulbeihilfe?
-    **Antwort:** Ja. Nach VwGH 98/10/0380 (zur Fassung 1994, für die geltende Fassung Anwendung) bleiben die Einkünfte des Ehegatten nur außer Betracht, wenn auch er seine Berufstätigkeit aufgegeben hat (§ 3 Abs 6 SchBG); die eigenen Erwerbseinkünfte der Schülerin oder des Schülers zählen nicht, wenn die Erwerbstätigkeit vor der ersten Zuerkennung von Schul- oder Heimbeihilfe für mindestens ein Jahr zur Aufnahme des Schulbesuchs aufgegeben wurde (Annahme: so war es, Zweck als Wertung `ja`). -/
+    **Antwort:** Ja. Nach VwGH 98/10/0380 (zur Fassung 1994, für die geltende Fassung Anwendung) bleiben die Einkünfte des Ehegatten nur außer Betracht, wenn auch er seine Berufstätigkeit aufgegeben hat (§ 3 Abs 6 SchBG); die eigenen Erwerbseinkünfte der Schülerin oder des Schülers zählen nicht, wenn die Erwerbstätigkeit vor der ersten Zuerkennung von Schul- oder Heimbeihilfe für mindestens ein Jahr zur Aufnahme des Schulbesuchs aufgegeben wurde (Annahme: so war es, Zweck und Dauer („mindestens ein Jahr“) als Wertung `ja`). -/
 theorem frage_ehegatte_arbeitet_weiter :
-    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨false, .nein, false⟩ = (.nein, .ja) := by decide
+    einkuenfteZaehlen ⟨true, .ja, .ja⟩ ⟨false, .nein, .nein⟩ = (.nein, .ja) := by decide
 
 open SchBG.Anspruch in
 /-- **Frage:** Ich habe mich acht volle Jahre selbst erhalten (Selbsterhalter nach § 12 Abs 2 Z 2 SchBG) und beginne mit 38 Jahren und 6 Monaten eine Schule. Bin ich zu alt für Schülerbeihilfe?

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.SchBG.Hoehe
 
 /-!
@@ -81,6 +82,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   insbesondere § 12 Abs 5 Z 1 SchBeihG -, als eines der Kriterien der Bedürftigkeit des Schülers - im Wege der
   Berücksichtigung des zumutbaren Unterhaltes - das Einkommen der Eltern heranzuziehen.“ Quelle für die Lesart,
   dass die Bedürftigkeit nach § 2 Z 1 an der Rechnung des § 12 hängt (siehe `SchBG/Hoehe.lean`).
+* **BVwG 29. 6. 2026, W128 2344811-2** (ECLI:AT:BVWG:2026:W128.2344811.2.00, Verwaltungsgericht, keine Revision zugelassen) zu
+  § 3 Abs 6 Satz 1: Wer seit Oktober 2024 durchgehend einer geringfügigen Tätigkeit nachgeht, hat die Berufstätigkeit nicht
+  aufgegeben: „Eine Einschränkung auf bloß geringfügige Einkommen ist damit ausgeschlossen.“ und „Damit wurde die
+  Berufstätigkeit nicht im Sinne des § 3 Abs. 6 SchBeihG aufgegeben.“ Das Gericht verweist auf ErläutRV 1593 BlgNR 18. GP 6
+  (so zitiert in der Entscheidung, hier nicht selbst gelesen). Zu „für mindestens ein Jahr“ als Prognose oder Tatsache sagt die
+  Entscheidung nichts. Im Modell ist `aufgegeben` eine Tatsache (`ausserBetracht_ausgaenge`: `aufgegeben = false` heißt
+  `nein`, gleich was Zweck und Dauer sind).
 * **BVwG 24. 3. 2026, W277 2316443-1** (ECLI:AT:BVWG:2026:W277.2316443.1.00, Verwaltungsgericht): „Entscheidendes
   Element hierbei ist, dass die Erwerbstätigkeit zur Aufnahme (oder Intensivierung) des Schulbesuchs aufgegeben
   werden muss.“ Wer aus gesundheitlichen Gründen schon über ein Jahr vor dem Schulbesuch aufgehört hat, fällt nicht
@@ -105,7 +113,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `SchBG/Hoehe.lean`).
 * Abfragen: `ris.py judikatur "SchBeihG 1983 §2" --gericht Vwgh` (11 Treffer zu älteren Fassungen, zehn zur
   Bedürftigkeit nach § 2 Abs 1 Z 1, einer, 96/10/0108, zu § 2 Abs 1 Z 3 alter Fassung), `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §11"` beim VwGH (0 Treffer), Volltext
-  „Schülerbeihilfengesetz“ beim VwGH (2 Treffer, 98/10/0380).
+  „Schülerbeihilfengesetz“ beim VwGH (2 Treffer, 98/10/0380). **Zu § 1a** (13. 12. 2026): `"SchBeihG 1983 §1a"` beim VwGH
+  0 Treffer, beim BVwG einer (W203 2309164-2, oben): Er gibt § 1a nur im Wortlaut wieder und entscheidet nichts zu Z 3. Zu
+  „den Mittelpunkt seiner Lebensbeziehungen hatte“ liefert die Abfrage keine Rechtsprechung. Zu § 3 (13. 12. 2026): `"SchBeihG 1983 §3"` beim BVwG
+  sechs Entscheidungen; fünf davon im Volltext auf „mindestens ein Jahr“ und „Intensivierung“ durchsucht (W128 2344811-2 und
+  W277 2316443-1 behandeln § 3 Abs 6, die übrigen drei nicht). Zur Bedeutung von „Mittelpunkt der Lebensbeziehungen“ in
+  anderen Gesetzen: § 1 Abs 7 und 8 MeldeG (Hauptwohnsitz: „bei einer Gesamtbetrachtung der beruflichen, wirtschaftlichen und
+  gesellschaftlichen Lebensbeziehungen“, Kriterien Aufenthaltsdauer, Arbeitsplatz, Wohnsitz der Familie) mit dem
+  Rechtssatz VwGH Ro 2016/01/0011 (ECLI:AT:VWGH:2017:RO2016010011.J05), der Aufenthalt und Absicht verlangt; § 2 Abs 8 FLAG
+  sagt „Mittelpunkt der Lebensinteressen“ („zu dem sie die engeren persönlichen und wirtschaftlichen Beziehungen hat“). Beides
+  steht nicht in § 1a SchBG und bindet dort nicht (Analogie); es stützt nur, dass der Mittelpunkt eine Gesamtbeurteilung ist,
+  also eine `Wertung`.
 
 ## Befunde
 
@@ -121,14 +139,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`, ausgewiesen):** ohne Heimbeihilfe
   keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
 * **§ 1a Z 3 fängt auf (`z3_faengt_auf`):** Wer nach Z 2 nicht berechtigt ist, kann es über einen Elternteil sein,
-  der fünf Jahre in Österreich einkommensteuerpflichtig war.
+  der fünf Jahre in Österreich einkommensteuerpflichtig war und dort den Mittelpunkt seiner Lebensbeziehungen hatte. Die
+  fünf Jahre sind eine Tatsache (`fuenfJahreSteuerpflichtig`), der Mittelpunkt eine Wertung
+  (`mittelpunktLebensbeziehungen`): Steht fest, dass die fünf Jahre fehlen, ist Z 3 `nein`, auch wenn der Mittelpunkt offen
+  ist; sonst entscheidet der Mittelpunkt (`anspruchsberechtigt_ausgaenge`).
+* **Offen heißt wirklich offen (`grund_monoton_exakt`, `ausserBetracht_monoton_exakt`):** Entscheidet man eine offene Wertung
+  des Antrags (Z 2, Mittelpunkt, auswärtiger Schulbesuch, Bedürftigkeit), verfeinert sich jede der drei Beihilfen, und eine
+  Beihilfe ist nur dann offen, wenn die Wertungen sie in die eine oder andere Richtung entscheiden können. Ebenso für die
+  Frage, ob die Erwerbseinkünfte einer Person außer Betracht bleiben.
 
 **Annahmen (Lesarten):** (1) Alter und Zeiten in ganzen Monaten; die Altersgrenze gilt als eingehalten, wenn das
 Alter bei Beginn des Schulbesuchs in vollendeten Monaten unter der Grenze liegt. Die Hälfte der Pflegezeit nach
 § 2 Z 2 lit. b wird in halben Monaten exakt gerechnet (Vergleich verdoppelt). Die fünf Jahre gelten für lit. a und
 b zusammen (Materialien oben). (2) „Bedürftig“ (§ 2 Z 1) ist eine `Wertung`; aus der Rechnung in
 `SchBG/Hoehe.lean` folgt sie mit `beduerftigNachRechnung`. Die Zumutbarkeit des Schulwegs (§ 11 Abs 1 Z 1) und der
-Zweck der Berufsaufgabe (§ 3 Abs 6) sind `Wertung`en. (3) § 11 Abs 1: „ab der 9. Schulstufe“ gilt für alle drei
+Zweck der Berufsaufgabe (§ 3 Abs 6) sind `Wertung`en, ebenso, ob die Berufstätigkeit „für mindestens ein Jahr“ aufgegeben
+wurde (Lesart: Der Wortlaut sagt nicht, ob das rückblickend oder vorausblickend gemeint ist; bei Antragstellung zu Beginn des
+Schulbesuchs kann das Jahr noch nicht vergangen sein, dann ist es eine Prognose, sonst eine Tatsache; zu dieser Frage keine
+Rechtsprechung gefunden). (3) § 11 Abs 1: „ab der 9. Schulstufe“ gilt für alle drei
 Schularten des ersten Satzteils (auch die Sonderschule), und die Bedingung „wenn der Schulbesuch außerhalb des
 Wohnortes der Eltern erfolgt“ gilt für beide Satzteile. Der Satzbau lässt auch zu, sie nur auf die Schulen nach § 9
 Abs 1 zu beziehen; das Modell folgt (eigene Lesart; Materialien zur Novelle BGBl. I 54/1999 gibt es nach BVwG
@@ -137,7 +165,13 @@ W203 2309164-1 nicht) dem Zweck der Heimbeihilfe und § 12 Abs 9 Z 4 („wenn di
 diesen Übereinkommen ergibt“ gilt im Modell auch für EWR- und EU-Staatsbürger (eine `Wertung`); der Satzbau lässt
 auch zu, ihn nur auf Drittstaatsangehörige zu beziehen. § 24a nennt als durch § 1a Z 2 umgesetzt auch die
 Richtlinie 2004/38/EG über das Recht der Unionsbürger, sich im Hoheitsgebiet der Mitgliedstaaten frei zu bewegen und
-aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen`, wo nicht entschieden).
+aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen`, wo nicht entschieden). (5) § 1a Z 3:
+Beide Merkmale („durch wenigstens fünf Jahre einkommensteuerpflichtig war“ und „den Mittelpunkt seiner Lebensbeziehungen
+hatte“) müssen bei **demselben** Elternteil vorliegen („zumindest ein Elternteil … war und … hatte“). Das Modell hat dafür
+eine Eingabe je Merkmal; sind die Eltern verschieden gelagert, gibt man die Angaben des Elternteils ein, bei dem beides am
+ehesten zutrifft (Lesart; mit zwei getrennten Eingaben ließe sich sonst die Steuerpflicht des einen mit dem Mittelpunkt des
+anderen verbinden). Auf welchen Zeitpunkt sich „war“ und „hatte“ beziehen und ob die fünf Jahre zusammenhängen müssen, sagt der Text nicht;
+das Modell nimmt die Angaben als gegeben.
 
 ## Nicht modelliert
 
@@ -146,7 +180,9 @@ aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen
   Halb- und Vollwaisen beim Wohnort (§ 11 Abs 1 letzter Satz).
 * Was „zur Gänze selbst erhalten“ heißt (§ 12 Abs 2 Z 2 und 3) und die Anrechnung von Präsenz-, Ausbildungs- und
   Zivildienst: Eingaben.
-* § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`; Z 3 als Tatsache.
+* § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`; Z 3: die fünf Jahre als Tatsache
+  (ob die Einkommensteuerpflicht nach § 1 EStG 1988 bestand, prüft das Modell nicht), der Mittelpunkt der Lebensbeziehungen als
+  `Wertung`.
 * Verfahren (§§ 13 bis 16), Meldungen (§ 19), Minderung nach Schätzung (§ 20), Rückzahlung (§ 21), Gebührenfreiheit
   (§ 22), Strafbestimmung (§ 23), Schulversuche zur neuen Oberstufe (§ 23b), Schlussbestimmungen (§§ 24 bis 26),
   außerordentliche Unterstützung (§ 20a, Privatwirtschaftsverwaltung, kein Anspruch).
@@ -202,31 +238,55 @@ inductive Stellung where
 /-- Wahr wird `ja`, falsch `nein`. -/
 def ausBool (b : Bool) : Wertung := if b then .ja else .nein
 
-/-- § 1a: anspruchsberechtigt (`ja`, `nein` oder `offen`, wo die Übereinkommen entscheiden). Z 3 gilt für jeden,
-    den Z 1 und 2 nicht erfassen: Ergibt sich nach Z 2 nichts, entscheidet elternteilFuenfJahre (ein Elternteil
-    mindestens fünf Jahre in Österreich einkommensteuerpflichtig, mit Mittelpunkt der Lebensbeziehungen hier;
-    Tatsache). Lesart: Flüchtlinge (Z 4) brauchen Z 3 nicht. -/
-def anspruchsberechtigt (s : Stellung) (elternteilFuenfJahre : Bool) : Wertung :=
+/-- `ausBool` ist `Wertung.ofBool` (Brücke zur Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem ausBool_eq_ofBool (b : Bool) : ausBool b = Wertung.ofBool b := by cases b <;> rfl
+
+/-- § 1a Z 3: Der Elternteil „durch wenigstens fünf Jahre einkommensteuerpflichtig war“ (Tatsache) „und in Österreich den
+    Mittelpunkt seiner Lebensbeziehungen hatte“ (Wertung). Beide Merkmale gelten für denselben Elternteil (Kopf,
+    Annahme 5). Steht fest, dass die fünf Jahre fehlen, ist das Ergebnis `nein`, auch wenn der Mittelpunkt offen ist
+    (Kleene-`und`: feststehend schlägt offen). -/
+def z3Elternteil (fuenfJahreSteuerpflichtig : Bool) (mittelpunktLebensbeziehungen : Wertung) : Wertung :=
+  Wertung.und (ausBool fuenfJahreSteuerpflichtig) mittelpunktLebensbeziehungen
+
+/-- § 1a: anspruchsberechtigt (`ja`, `nein` oder `offen`, wo die Übereinkommen oder der Mittelpunkt der Lebensbeziehungen
+    entscheiden). Z 3 gilt für jeden, den Z 1 und 2 nicht erfassen: Ergibt sich nach Z 2 nichts, entscheidet `z3Elternteil`
+    (ein Elternteil mindestens fünf Jahre in Österreich einkommensteuerpflichtig, `fuenfJahreSteuerpflichtig`: Tatsache, mit
+    Mittelpunkt der Lebensbeziehungen hier, `mittelpunktLebensbeziehungen`: Wertung). Lesart: Flüchtlinge (Z 4) brauchen
+    Z 3 nicht. -/
+def anspruchsberechtigt (s : Stellung) (fuenfJahreSteuerpflichtig : Bool)
+    (mittelpunktLebensbeziehungen : Wertung) : Wertung :=
   match s with
   | .oesterreicher => .ja
-  | .ewrOderEu w => Wertung.oder w (ausBool elternteilFuenfJahre)
-  | .drittstaatUebereinkommen w => Wertung.oder w (ausBool elternteilFuenfJahre)
-  | .sonst => ausBool elternteilFuenfJahre
+  | .ewrOderEu w => Wertung.oder w (z3Elternteil fuenfJahreSteuerpflichtig mittelpunktLebensbeziehungen)
+  | .drittstaatUebereinkommen w => Wertung.oder w (z3Elternteil fuenfJahreSteuerpflichtig mittelpunktLebensbeziehungen)
+  | .sonst => z3Elternteil fuenfJahreSteuerpflichtig mittelpunktLebensbeziehungen
   | .fluechtling => .ja
 
-/-- Jeder Ausgang von `anspruchsberechtigt`. -/
+/-- Jeder Ausgang von `anspruchsberechtigt`, und beide Seiten von Z 3: Ohne die fünf Jahre ist Z 3 `nein`, auch bei offenem
+    Mittelpunkt (feststehend schlägt offen); mit den fünf Jahren entscheidet der Mittelpunkt (`ja`, `nein`, `offen`). Z 1 und
+    Z 4 brauchen Z 3 nicht. -/
 theorem anspruchsberechtigt_ausgaenge :
-    anspruchsberechtigt .oesterreicher false = .ja ∧ anspruchsberechtigt .sonst false = .nein ∧
-    anspruchsberechtigt (.ewrOderEu .offen) false = .offen ∧ anspruchsberechtigt .fluechtling false = .ja := by
+    anspruchsberechtigt .oesterreicher false .nein = .ja ∧ anspruchsberechtigt .fluechtling false .nein = .ja ∧
+    anspruchsberechtigt .sonst false .ja = .nein ∧ anspruchsberechtigt .sonst false .offen = .nein ∧
+    anspruchsberechtigt .sonst true .ja = .ja ∧ anspruchsberechtigt .sonst true .nein = .nein ∧
+    anspruchsberechtigt .sonst true .offen = .offen ∧
+    anspruchsberechtigt (.ewrOderEu .offen) false .offen = .offen := by
   decide
 
 /-- § 1a Z 3 fängt auf, was Z 2 nicht trägt: Ein Drittstaatsangehöriger, für den sich aus den Übereinkommen nichts
-    ergibt, ist anspruchsberechtigt, wenn ein Elternteil fünf Jahre hier einkommensteuerpflichtig war; sonst nicht.
-    Bleibt Z 2 offen, entscheidet Z 3 mit `ja` schon allein. -/
+    ergibt, ist anspruchsberechtigt, wenn ein Elternteil fünf Jahre hier einkommensteuerpflichtig war und hier den
+    Mittelpunkt seiner Lebensbeziehungen hatte; fehlt eines von beiden, nicht; ist der Mittelpunkt offen, bleibt es offen.
+    Bleibt Z 2 offen, entscheidet Z 3 mit `ja` schon allein; sonst bleibt es bei Z 2 (`offen`). Ist Z 2 `ja`, genügt Z 2
+    (`ja`, auch ohne Z 3). -/
 theorem z3_faengt_auf :
-    anspruchsberechtigt (.drittstaatUebereinkommen .nein) true = .ja ∧
-    anspruchsberechtigt (.drittstaatUebereinkommen .nein) false = .nein ∧
-    anspruchsberechtigt (.ewrOderEu .offen) true = .ja := by decide
+    anspruchsberechtigt (.drittstaatUebereinkommen .nein) true .ja = .ja ∧
+    anspruchsberechtigt (.drittstaatUebereinkommen .nein) false .ja = .nein ∧
+    anspruchsberechtigt (.drittstaatUebereinkommen .nein) true .nein = .nein ∧
+    anspruchsberechtigt (.drittstaatUebereinkommen .nein) true .offen = .offen ∧
+    anspruchsberechtigt (.ewrOderEu .offen) true .ja = .ja ∧
+    anspruchsberechtigt (.ewrOderEu .offen) true .nein = .offen ∧
+    anspruchsberechtigt (.ewrOderEu .offen) false .ja = .offen ∧
+    anspruchsberechtigt (.ewrOderEu .ja) false .nein = .ja := by decide
 
 /-! ## Schulart und Schulstufe (§ 9 Abs 1, § 11 Abs 1) -/
 
@@ -357,14 +417,16 @@ structure Aufgabe where
   aufgegeben : Bool
   /-- … zur Aufnahme oder Intensivierung des Schulbesuchs (BVwG W277 2316443-1: Zweck entscheidet; Wertung). -/
   zurAufnahmeDesSchulbesuchs : Wertung
-  /-- … für mindestens ein Jahr (Prognose; Tatsache). -/
-  mindestensEinJahr : Bool
+  /-- … für mindestens ein Jahr (bei Antragstellung zu Beginn des Schulbesuchs eine Prognose, später eine Tatsache;
+      Wertung, kein Bool). -/
+  mindestensEinJahr : Wertung
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 6 Satz 1 für eine Person: Ihre Erwerbseinkünfte bleiben außer Betracht (`offen`, solange der Zweck
-    nicht gewertet ist). -/
+/-- § 3 Abs 6 Satz 1 für eine Person: Ihre Erwerbseinkünfte bleiben außer Betracht (`offen`, solange der Zweck oder die
+    Dauer von mindestens einem Jahr nicht gewertet ist; steht fest, dass die Berufstätigkeit nicht aufgegeben wurde, ist es
+    `nein`, auch wenn beides offen ist). -/
 def ausserBetracht (a : Aufgabe) : Wertung :=
-  Wertung.und (ausBool a.aufgegeben) (Wertung.und a.zurAufnahmeDesSchulbesuchs (ausBool a.mindestensEinJahr))
+  Wertung.und (ausBool a.aufgegeben) (Wertung.und a.zurAufnahmeDesSchulbesuchs a.mindestensEinJahr)
 
 /-- § 3 Abs 6 Satz 1: Ergebnis (Einkünfte des Schülers zählen, Einkünfte des Ehegatten zählen). Für den Ehegatten
     folgt das Modell VwGH 98/10/0380: seine Einkünfte bleiben „nur dann“ außer Betracht, wenn „(auch) der Ehegatte“
@@ -383,14 +445,14 @@ theorem vwgh_ehegatte_muss_selbst_aufgeben (schueler ehegatte : Aufgabe) (h : eh
 /-- Nicht-Leerheit: Die Schülerin gibt ihren Beruf für die Schule auf, ihre Einkünfte zählen nicht, die ihres
     Ehemanns zählen. Geben beide auf, zählt keines. Ist der Zweck nicht gewertet, bleibt es offen. -/
 theorem ehegatte_beispiel :
-    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨false, .nein, false⟩ = (.nein, .ja) ∧
-    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨true, .ja, true⟩ = (.nein, .nein) ∧
-    einkuenfteZaehlen ⟨true, .offen, true⟩ ⟨false, .nein, false⟩ = (.offen, .ja) := by decide
+    einkuenfteZaehlen ⟨true, .ja, .ja⟩ ⟨false, .nein, .nein⟩ = (.nein, .ja) ∧
+    einkuenfteZaehlen ⟨true, .ja, .ja⟩ ⟨true, .ja, .ja⟩ = (.nein, .nein) ∧
+    einkuenfteZaehlen ⟨true, .offen, .ja⟩ ⟨false, .nein, .nein⟩ = (.offen, .ja) := by decide
 
 /-- BVwG W277 2316443-1 (Anwendung): Aufgabe aus gesundheitlichen Gründen, nicht zur Aufnahme des Schulbesuchs
     (Wertung `nein`): Die eigenen Einkünfte zählen. -/
 theorem aufgabe_ohne_schulzweck :
-    einkuenfteZaehlen ⟨true, .nein, true⟩ ⟨false, .nein, false⟩ = (.ja, .ja) := by
+    einkuenfteZaehlen ⟨true, .nein, .ja⟩ ⟨false, .nein, .nein⟩ = (.ja, .ja) := by
   decide
 
 /-- Die vom VwGH verworfene Lesart des § 3 Abs 6 Satz 1 (der Wortlaut sagt nicht, wessen Berufstätigkeit aufgegeben
@@ -400,16 +462,101 @@ def einkuenfteNachSchuelerAufgabe (schueler : Aufgabe) : Wertung × Wertung :=
 
 /-- Spannung: Gibt nur die Schülerin auf, zählt der Ehemann nach dem VwGH, nach der anderen Lesart nicht. -/
 theorem andere_lesart_und_vwgh_verschieden :
-    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨false, .nein, false⟩ ≠
-      einkuenfteNachSchuelerAufgabe ⟨true, .ja, true⟩ := by decide
+    einkuenfteZaehlen ⟨true, .ja, .ja⟩ ⟨false, .nein, .nein⟩ ≠
+      einkuenfteNachSchuelerAufgabe ⟨true, .ja, .ja⟩ := by decide
+
+/-- § 3 Abs 6 Satz 1, jeder Ausgang von `ausserBetracht` und jedes Glied (BVwG W277 2316443-1: Zweck; „für mindestens ein
+    Jahr“: Dauer): Nur wer aufgegeben hat, und zwar zum Schulzweck und für mindestens ein Jahr, nimmt die eigenen Einkünfte
+    aus (`ja`). Fehlt eines davon sicher, zählen sie (`nein`), auch wenn ein anderes Glied offen ist; sonst bleibt es offen. -/
+theorem ausserBetracht_ausgaenge :
+    ausserBetracht ⟨true, .ja, .ja⟩ = .ja ∧ ausserBetracht ⟨true, .ja, .nein⟩ = .nein ∧
+    ausserBetracht ⟨true, .nein, .ja⟩ = .nein ∧ ausserBetracht ⟨false, .ja, .ja⟩ = .nein ∧
+    ausserBetracht ⟨true, .ja, .offen⟩ = .offen ∧ ausserBetracht ⟨true, .offen, .ja⟩ = .offen ∧
+    ausserBetracht ⟨true, .offen, .offen⟩ = .offen ∧ ausserBetracht ⟨true, .offen, .nein⟩ = .nein ∧
+    ausserBetracht ⟨true, .nein, .offen⟩ = .nein ∧ ausserBetracht ⟨false, .offen, .offen⟩ = .nein := by decide
+
+/-- Beispiel zu § 3 Abs 6 Satz 1: Wer die Berufstätigkeit nur für weniger als ein Jahr aufgegeben hat (Wertung `nein`),
+    nimmt die Einkünfte nicht aus; ist die Dauer offen, bleibt es offen (die Einkünfte des Ehegatten zählen nach dem VwGH
+    ohnehin, solange er nicht aufgegeben hat). -/
+theorem aufgabe_kuerzer_als_ein_jahr :
+    einkuenfteZaehlen ⟨true, .ja, .nein⟩ ⟨false, .nein, .nein⟩ = (.ja, .ja) ∧
+    einkuenfteZaehlen ⟨true, .ja, .offen⟩ ⟨false, .nein, .nein⟩ = (.offen, .ja) := by decide
+
+/-- Die Aufgabe als Eingabe der Schnittstelle: `b` verfeinert `a`, wenn `b` höchstens offene Wertungen von `a` entscheidet
+    (die Tatsache `aufgegeben` bleibt); entschieden heißt: weder Zweck noch Dauer sind offen. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Aufgabe :=
+  ⟨fun a b => a.aufgegeben = b.aufgegeben ∧ Wertung.Verfeinert a.zurAufnahmeDesSchulbesuchs b.zurAufnahmeDesSchulbesuchs ∧
+      Wertung.Verfeinert a.mindestensEinJahr b.mindestensEinJahr,
+   fun a => a.zurAufnahmeDesSchulbesuchs ≠ .offen ∧ a.mindestensEinJahr ≠ .offen⟩
+
+/-- **Satz (Monotonie, `ausserBetracht`, Schnittstelle):** Entscheidet man den Zweck oder die Dauer der Berufsaufgabe,
+    verfeinert sich das Ergebnis. -/
+theorem ausserBetracht_monoton : Grundlagen.WertungSchnittstelle.Monoton ausserBetracht := by
+  rintro a b ⟨h1, h2, h3⟩
+  show Wertung.Verfeinert (ausserBetracht a) (ausserBetracht b)
+  simp only [ausserBetracht, h1]
+  exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono h2 h3)
+
+/-- **Satz (Exaktheit, `ausserBetracht`, Schnittstelle):** Ist `ausserBetracht` offen, gibt es zwei Verfeinerungen, die es zu
+    `ja` und zu `nein` entscheiden: Zweck und Dauer werden einmal beide auf `ja`, einmal beide auf `nein` gesetzt
+    (`Grundlagen.WertungSchnittstelle.Exakt.entscheide`). Jede der beiden Wertungen kommt genau einmal vor (read-once). -/
+theorem ausserBetracht_exakt : Grundlagen.WertungSchnittstelle.Exakt ausserBetracht := by
+  open Grundlagen.WertungSchnittstelle in
+  refine Exakt.entscheide
+    (fun pos a => { a with
+      zurAufnahmeDesSchulbesuchs := entscheideWertung a.zurAufnahmeDesSchulbesuchs (Wertung.ofBool pos)
+      mindestensEinJahr := entscheideWertung a.mindestensEinJahr (Wertung.ofBool pos) }) ?_ ?_
+  · intro pos a
+    exact ⟨rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  · intro pos a
+    simp only [ausserBetracht, ausBool_eq_ofBool, Grundlagen.WertungSchnittstelle.entscheideWertung_und,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool]
+
+/-- **Satz (Monotonie und Exaktheit, `ausserBetracht`):** `ausserBetracht_monoton` und `ausserBetracht_exakt`; damit ist
+    `ausserBetracht` offen genau dann, wenn zwei Verfeinerungen verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem ausserBetracht_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton ausserBetracht ∧ Grundlagen.WertungSchnittstelle.Exakt ausserBetracht :=
+  ⟨ausserBetracht_monoton, ausserBetracht_exakt⟩
+
+/-- **Satz (Vollständigkeit, `ausserBetracht`, Schnittstelle):** Sind Zweck und Dauer der Berufsaufgabe entschieden, ist auch
+    `ausserBetracht` entschieden (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich `Entschieden`
+    der Instanz für `Aufgabe`. -/
+theorem ausserBetracht_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig ausserBetracht :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by
+      rintro ⟨a1, z1, e1⟩ ⟨a2, z2, e2⟩ ⟨hz, he⟩ ⟨h1, h2, h3⟩
+      have hz' := Wertung.gleich_wenn_bestimmt h2 hz
+      have he' := Wertung.gleich_wenn_bestimmt h3 he
+      subst h1 hz' he'
+      rfl)
+    ausserBetracht_exakt
+
+/-- **Satz (Exaktheit der Einkünfte des Schülers):** Ob die Einkünfte des Schülers zählen (`einkuenfteZaehlen`, erste
+    Komponente), ist offen genau dann, wenn es `ausserBetracht` ist (`Exakt.nicht`). -/
+theorem einkuenfte_schueler_exakt (ehegatte : Aufgabe) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun s : Aufgabe => (einkuenfteZaehlen s ehegatte).1) :=
+  Grundlagen.WertungSchnittstelle.Exakt.nicht ausserBetracht_exakt
+
+/-- **Satz (Exaktheit der Einkünfte des Ehegatten):** Ebenso für die zweite Komponente. -/
+theorem einkuenfte_ehegatte_exakt (schueler : Aufgabe) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun e : Aufgabe => (einkuenfteZaehlen schueler e).2) :=
+  Grundlagen.WertungSchnittstelle.Exakt.nicht ausserBetracht_exakt
 
 /-! ## Gesamtprüfung dem Grunde nach -/
 
-/-- Angaben für den Anspruch dem Grunde nach. -/
+/-- Angaben für den Anspruch dem Grunde nach. Alle Felder sind Pflichtfelder: eine nicht angegebene Tatsache zählt nicht
+    still als `false`, eine nicht angegebene Wertung nicht als `ja` oder `nein` (sie ist ausdrücklich `.offen`
+    einzugeben). -/
 structure Antrag where
   stellung : Stellung
-  /-- § 1a Z 3: ein Elternteil fünf Jahre in Österreich einkommensteuerpflichtig (Tatsache). -/
-  elternteilFuenfJahre : Bool
+  /-- § 1a Z 3: ein Elternteil war „durch wenigstens fünf Jahre einkommensteuerpflichtig“ (Tatsache; derselbe Elternteil wie
+      bei `mittelpunktLebensbeziehungen`, Kopf Annahme 5). -/
+  fuenfJahreSteuerpflichtig : Bool
+  /-- § 1a Z 3: derselbe Elternteil „in Österreich den Mittelpunkt seiner Lebensbeziehungen hatte“ (Wertung, keine
+      Voreinstellung). -/
+  mittelpunktLebensbeziehungen : Wertung
   schulart : Schulart
   schulstufe : Nat
   ordentlicherSchueler : Bool
@@ -440,7 +587,8 @@ theorem beduerftig_ausgaenge :
 
 /-- §§ 1a, 2, 9 Abs 1, 11 Abs 1, 11a Abs 1: Anspruch dem Grunde nach. -/
 def grund (a : Antrag) : Grund :=
-  let gemeinsam := Wertung.und (anspruchsberechtigt a.stellung a.elternteilFuenfJahre)
+  let gemeinsam := Wertung.und
+    (anspruchsberechtigt a.stellung a.fuenfJahreSteuerpflichtig a.mittelpunktLebensbeziehungen)
     (Wertung.und (ausBool (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter)) a.beduerftig)
   let heim := Wertung.und gemeinsam (Wertung.und (ausBool (schuleFuerHeimbeihilfe a.schulart a.schulstufe)) a.auswaerts)
   { schulbeihilfe := Wertung.und gemeinsam (ausBool (schuleFuerSchulbeihilfe a.schulart a.schulstufe))
@@ -452,10 +600,12 @@ def grund (a : Antrag) : Grund :=
 theorem fahrtkosten_nur_mit_heim (a : Antrag) : (grund a).fahrtkostenbeihilfe = (grund a).heimbeihilfe := rfl
 
 /-- Beispiel: Schülerin, 15 Jahre, 9. Schulstufe einer HAK, auswärts, bedürftig: Heimbeihilfe ja, Schulbeihilfe
-    nein. In der 10. Schulstufe beides. -/
+    nein. In der 10. Schulstufe beides. Österreichische Staatsbürgerin (Z 1): Z 3 wird nicht gebraucht, die Angaben dazu
+    sind ausdrücklich »keine fünf Jahre, Mittelpunkt nicht entschieden« und ändern das Ergebnis nicht. -/
 def hakSchuelerin (stufe : Nat) : Antrag :=
-  { stellung := .oesterreicher, elternteilFuenfJahre := false, schulart := .mittlereOderHoehere, schulstufe := stufe,
-    ordentlicherSchueler := true, auswaerts := .ja, alter := ⟨15 * 12, false, 0, 0⟩, beduerftig := .ja }
+  { stellung := .oesterreicher, fuenfJahreSteuerpflichtig := false, mittelpunktLebensbeziehungen := .offen,
+    schulart := .mittlereOderHoehere, schulstufe := stufe, ordentlicherSchueler := true, auswaerts := .ja,
+    alter := ⟨15 * 12, false, 0, 0⟩, beduerftig := .ja }
 
 theorem hak_neunte_und_zehnte :
     grund (hakSchuelerin 9) = ⟨.nein, .ja, .ja⟩ ∧ grund (hakSchuelerin 10) = ⟨.ja, .ja, .ja⟩ := by decide
@@ -469,9 +619,283 @@ theorem weg_offen :
 theorem nicht_beduerftig :
     grund { hakSchuelerin 10 with beduerftig := .nein } = ⟨.nein, .nein, .nein⟩ := by decide
 
-/-- Offene Anspruchsberechtigung (§ 1a Z 2 nicht gewertet, kein Elternteil nach Z 3): alles offen, auch die
-    Schulbeihilfe. -/
+/-- Offene Anspruchsberechtigung (§ 1a Z 2 nicht gewertet, kein Elternteil nach Z 3, weil die fünf Jahre fehlen): alles
+    offen, auch die Schulbeihilfe. -/
 theorem stellung_offen :
     grund { hakSchuelerin 10 with stellung := .ewrOderEu .offen } = ⟨.offen, .offen, .offen⟩ := by decide
+
+/-- **Beispiele (§§ 1a, 2, 9 Abs 1, 11 Abs 1: jede Bedingung allein, Einzelwerte weichen ab):** Von der Schülerin der
+    10. Schulstufe einer HAK (alles `ja`) fällt jeweils genau eine Bedingung weg. Kein ordentlicher Schüler: nichts
+    (obwohl das Alter passt); zu alt (35 Jahre, die Grenze des § 2 Z 2): nichts, mit 34 Jahren und 11 Monaten alles
+    (obwohl er ordentlicher Schüler ist). Heimbeihilfe braucht eine Schule nach § 11 Abs 1 (andere Schule: nichts;
+    Polytechnische Schule und Sonderschule erst ab der 9. Schulstufe: nur Heimbeihilfe), Schulbeihilfe eine Schule nach
+    § 9 Abs 1 (die medizinische Fachassistenz ab der ersten Schulstufe: beide). Heimbeihilfe und Fahrtkostenbeihilfe
+    brauchen den auswärtigen Schulbesuch, die Schulbeihilfe nicht. Ein feststehendes Fehlen (kein ordentlicher Schüler)
+    schlägt eine offene Wertung (Z 2). -/
+theorem grund_einzelwerte :
+    grund (hakSchuelerin 10) = ⟨.ja, .ja, .ja⟩ ∧
+    grund { hakSchuelerin 10 with ordentlicherSchueler := false } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 10 with alter := ⟨35 * 12, false, 0, 0⟩ } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 10 with alter := ⟨35 * 12 - 1, false, 0, 0⟩ } = ⟨.ja, .ja, .ja⟩ ∧
+    grund { hakSchuelerin 10 with schulart := .andere } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 9 with schulart := .polytechnisch } = ⟨.nein, .ja, .ja⟩ ∧
+    grund { hakSchuelerin 8 with schulart := .sonderschule } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 9 with schulart := .sonderschule } = ⟨.nein, .ja, .ja⟩ ∧
+    grund { hakSchuelerin 1 with schulart := .medizinischeFachassistenz } = ⟨.ja, .ja, .ja⟩ ∧
+    grund { hakSchuelerin 10 with auswaerts := .nein } = ⟨.ja, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 10 with ordentlicherSchueler := false, stellung := .ewrOderEu .offen } =
+      ⟨.nein, .nein, .nein⟩ := by
+  decide
+
+/-- Beispiel: dieselbe Schülerin, aber weder Z 1 noch Z 2 (`sonst`); ein Elternteil hat die fünf Jahre und den Mittelpunkt
+    der Lebensbeziehungen in Österreich (Z 3). -/
+def hakSonst : Antrag :=
+  { hakSchuelerin 10 with stellung := .sonst, fuenfJahreSteuerpflichtig := true, mittelpunktLebensbeziehungen := .ja }
+
+/-- **Beispiele (§ 1a Z 3 im Antrag):** Eine Schülerin, die weder nach Z 1 noch nach Z 2 berechtigt ist (`sonst`),
+    bekommt alles, wenn ein Elternteil die fünf Jahre hat und den Mittelpunkt der Lebensbeziehungen hier hatte; fehlen die
+    fünf Jahre oder ist der Mittelpunkt `nein`, nichts; ist der Mittelpunkt offen, ist alles offen, es sei denn, die fünf
+    Jahre fehlen (dann `nein`, feststehend schlägt offen). Ein Drittstaatsangehöriger ohne Berechtigung nach Z 2 steht
+    ebenso. -/
+theorem z3_im_antrag :
+    grund hakSonst = ⟨.ja, .ja, .ja⟩ ∧
+    grund { hakSonst with fuenfJahreSteuerpflichtig := false } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSonst with mittelpunktLebensbeziehungen := .nein } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSonst with mittelpunktLebensbeziehungen := .offen } = ⟨.offen, .offen, .offen⟩ ∧
+    grund { hakSonst with fuenfJahreSteuerpflichtig := false, mittelpunktLebensbeziehungen := .offen } =
+      ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSonst with stellung := .drittstaatUebereinkommen .nein } = ⟨.ja, .ja, .ja⟩ ∧
+    grund { hakSonst with stellung := .drittstaatUebereinkommen .nein, mittelpunktLebensbeziehungen := .nein } =
+      ⟨.nein, .nein, .nein⟩ := by
+  decide
+
+/-- **Beispiele (Schulart und Schulstufe, § 9 Abs 1, § 11 Abs 1):** Die medizinische Fachassistenz gibt Schul- und
+    Heimbeihilfe ab der ersten Schulstufe; die Sonderschule nur Heimbeihilfe, ab der 9. Schulstufe; eine andere Schule
+    nichts. -/
+theorem schulart_tabelle :
+    schuleFuerSchulbeihilfe .medizinischeFachassistenz 1 = true ∧ schuleFuerHeimbeihilfe .medizinischeFachassistenz 1 = true ∧
+    schuleFuerSchulbeihilfe .sonderschule 10 = false ∧ schuleFuerHeimbeihilfe .sonderschule 8 = false ∧
+    schuleFuerHeimbeihilfe .sonderschule 9 = true ∧ schuleFuerSchulbeihilfe .andere 10 = false ∧
+    schuleFuerHeimbeihilfe .andere 10 = false := by decide
+
+/-- **Beispiele (§ 2 Z 2 lit a und b, Erhöhung der Altersgrenze in halben Monaten):** Vier Jahre Selbsterhalt heben
+    nichts, fünf Jahre ein Jahr (24 halbe Monate), sechs zwei Jahre; ab neun Jahren greift die Höchstgrenze von fünf Jahren
+    (120 halbe Monate), auch zusammen mit der Pflegezeit (je zwei Monate Pflege ein Monat, im Beispiel 24 Monate: zwölf);
+    ohne Selbsterhalt gar nichts. -/
+theorem erhoehung_halbmonate_werte :
+    erhoehungHalbmonate ⟨0, true, 3, 0⟩ = 0 ∧ erhoehungHalbmonate ⟨0, true, 4, 0⟩ = 0 ∧
+    erhoehungHalbmonate ⟨0, true, 5, 0⟩ = 24 ∧ erhoehungHalbmonate ⟨0, true, 6, 0⟩ = 48 ∧
+    erhoehungHalbmonate ⟨0, true, 9, 0⟩ = 120 ∧ erhoehungHalbmonate ⟨0, true, 10, 0⟩ = 120 ∧
+    erhoehungHalbmonate ⟨0, true, 12, 0⟩ = 120 ∧ erhoehungHalbmonate ⟨0, true, 4, 24⟩ = 24 ∧
+    erhoehungHalbmonate ⟨0, true, 9, 24⟩ = 120 ∧ erhoehungHalbmonate ⟨0, false, 10, 24⟩ = 0 := by decide
+
+/-! ### Offene Wertungen entscheiden: Schnittstelle (Monotonie, Exaktheit) -/
+
+/-- Verfeinerung der Stellung: dieselbe Stellung, die Wertung der Z 2 darf entschieden werden. -/
+def Stellung.Verfeinert : Stellung → Stellung → Prop
+  | .oesterreicher, .oesterreicher => True
+  | .ewrOderEu w, .ewrOderEu w' => Wertung.Verfeinert w w'
+  | .drittstaatUebereinkommen w, .drittstaatUebereinkommen w' => Wertung.Verfeinert w w'
+  | .sonst, .sonst => True
+  | .fluechtling, .fluechtling => True
+  | _, _ => False
+
+/-- Die Stellung ist entschieden, wenn die Wertung der Z 2 (falls es eine gibt) nicht offen ist. -/
+def Stellung.Entschieden : Stellung → Prop
+  | .ewrOderEu w => w ≠ .offen
+  | .drittstaatUebereinkommen w => w ≠ .offen
+  | _ => True
+
+/-- Entscheidet die offene Wertung der Z 2 in Richtung `pos`, die Entschiedene bleibt (`entscheideWertung`). -/
+def Stellung.entscheide (pos : Bool) : Stellung → Stellung
+  | .ewrOderEu w => .ewrOderEu (Grundlagen.WertungSchnittstelle.entscheideWertung w (Wertung.ofBool pos))
+  | .drittstaatUebereinkommen w =>
+      .drittstaatUebereinkommen (Grundlagen.WertungSchnittstelle.entscheideWertung w (Wertung.ofBool pos))
+  | s => s
+
+/-- Der Antrag als Eingabe der Schnittstelle: `b` verfeinert `a`, wenn `b` höchstens die offenen Wertungen von `a` entscheidet
+    (Stellung Z 2, Mittelpunkt der Lebensbeziehungen, auswärtiger Schulbesuch, Bedürftigkeit); alle Tatsachen bleiben gleich.
+    Entschieden heißt: keine dieser vier Wertungen ist offen. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Antrag :=
+  ⟨fun a b => Stellung.Verfeinert a.stellung b.stellung ∧ a.fuenfJahreSteuerpflichtig = b.fuenfJahreSteuerpflichtig ∧
+      Wertung.Verfeinert a.mittelpunktLebensbeziehungen b.mittelpunktLebensbeziehungen ∧ a.schulart = b.schulart ∧
+      a.schulstufe = b.schulstufe ∧ a.ordentlicherSchueler = b.ordentlicherSchueler ∧
+      Wertung.Verfeinert a.auswaerts b.auswaerts ∧ a.alter = b.alter ∧ Wertung.Verfeinert a.beduerftig b.beduerftig,
+   fun a => Stellung.Entschieden a.stellung ∧ a.mittelpunktLebensbeziehungen ≠ .offen ∧ a.auswaerts ≠ .offen ∧
+      a.beduerftig ≠ .offen⟩
+
+/-- Das Ergebnis dem Grunde nach als Ausgang der Schnittstelle: komponentenweise verfeinert; entschieden heißt: keine der
+    drei Beihilfen ist offen. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Grund :=
+  ⟨fun g h => Wertung.Verfeinert g.schulbeihilfe h.schulbeihilfe ∧ Wertung.Verfeinert g.heimbeihilfe h.heimbeihilfe ∧
+      Wertung.Verfeinert g.fahrtkostenbeihilfe h.fahrtkostenbeihilfe,
+   fun g => g.schulbeihilfe ≠ .offen ∧ g.heimbeihilfe ≠ .offen ∧ g.fahrtkostenbeihilfe ≠ .offen⟩
+
+/-- Die Verfeinerung des Antrags, die alle offenen Wertungen in Richtung `pos` entscheidet. -/
+def Antrag.entscheide (pos : Bool) (a : Antrag) : Antrag :=
+  { a with
+    stellung := a.stellung.entscheide pos
+    mittelpunktLebensbeziehungen :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung a.mittelpunktLebensbeziehungen (Wertung.ofBool pos)
+    auswaerts := Grundlagen.WertungSchnittstelle.entscheideWertung a.auswaerts (Wertung.ofBool pos)
+    beduerftig := Grundlagen.WertungSchnittstelle.entscheideWertung a.beduerftig (Wertung.ofBool pos) }
+
+/-- `Antrag.entscheide` verfeinert den Antrag. -/
+theorem Antrag.entscheide_verfeinert (pos : Bool) (a : Antrag) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert a (a.entscheide pos) := by
+  refine ⟨?_, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _, rfl, rfl, rfl,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _, rfl,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  cases h : a.stellung <;>
+    simp [Antrag.entscheide, Stellung.entscheide, Stellung.Verfeinert, h,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert]
+
+/-- Hilfssatz: `anspruchsberechtigt` ist monoton in der Stellung und im Mittelpunkt. -/
+theorem anspruchsberechtigt_mono {s s' : Stellung} {f f' : Bool} {m m' : Wertung} (hs : Stellung.Verfeinert s s')
+    (hf : f = f') (hm : Wertung.Verfeinert m m') :
+    Wertung.Verfeinert (anspruchsberechtigt s f m) (anspruchsberechtigt s' f' m') := by
+  subst hf
+  cases s <;> cases s' <;> simp only [Stellung.Verfeinert] at hs <;> simp only [anspruchsberechtigt, z3Elternteil] <;>
+    first
+    | exact Wertung.verfeinert_refl _
+    | exact Wertung.oder_mono hs (Wertung.und_mono (Wertung.verfeinert_refl _) hm)
+    | exact Wertung.und_mono (Wertung.verfeinert_refl _) hm
+
+/-- **Satz (Monotonie, `grund`, Schnittstelle):** Entscheidet man offene Wertungen des Antrags (Z 2, Mittelpunkt der
+    Lebensbeziehungen, auswärtiger Schulbesuch, Bedürftigkeit), verfeinert sich das Ergebnis aller drei Beihilfen. -/
+theorem grund_monoton : Grundlagen.WertungSchnittstelle.Monoton grund := by
+  rintro a a' ⟨hs, hf, hm, hsa, hst, ho, hw, hal, hb⟩
+  have hg : Wertung.Verfeinert
+      (Wertung.und (anspruchsberechtigt a.stellung a.fuenfJahreSteuerpflichtig a.mittelpunktLebensbeziehungen)
+        (Wertung.und (ausBool (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter)) a.beduerftig))
+      (Wertung.und (anspruchsberechtigt a'.stellung a'.fuenfJahreSteuerpflichtig a'.mittelpunktLebensbeziehungen)
+        (Wertung.und (ausBool (a'.ordentlicherSchueler && altersgrenzeEingehalten a'.alter)) a'.beduerftig)) := by
+    rw [← ho, ← hal]
+    exact Wertung.und_mono (anspruchsberechtigt_mono hs hf hm)
+      (Wertung.und_mono (Wertung.verfeinert_refl _) hb)
+  have hh : Wertung.Verfeinert
+      (Wertung.und (ausBool (schuleFuerHeimbeihilfe a.schulart a.schulstufe)) a.auswaerts)
+      (Wertung.und (ausBool (schuleFuerHeimbeihilfe a'.schulart a'.schulstufe)) a'.auswaerts) := by
+    rw [← hsa, ← hst]
+    exact Wertung.und_mono (Wertung.verfeinert_refl _) hw
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [grund]
+    rw [← hsa, ← hst]
+    exact Wertung.und_mono hg (Wertung.verfeinert_refl _)
+  · exact Wertung.und_mono hg hh
+  · exact Wertung.und_mono hg hh
+
+/-- Hilfssatz: Entscheidet man in `anspruchsberechtigt` alle offenen Wertungen in Richtung `pos`, ist das Ergebnis die in
+    Richtung `pos` entschiedene Anspruchsberechtigung (read-once: Z 2 und Mittelpunkt kommen je einmal vor). -/
+theorem anspruchsberechtigt_entscheide (pos : Bool) (s : Stellung) (f : Bool) (m : Wertung) :
+    anspruchsberechtigt (s.entscheide pos) f
+        (Grundlagen.WertungSchnittstelle.entscheideWertung m (Wertung.ofBool pos)) =
+      Grundlagen.WertungSchnittstelle.entscheideWertung (anspruchsberechtigt s f m) (Wertung.ofBool pos) := by
+  cases s <;>
+    simp only [Stellung.entscheide, anspruchsberechtigt, z3Elternteil, ausBool_eq_ofBool,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_und, Grundlagen.WertungSchnittstelle.entscheideWertung_oder,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool] <;>
+    first | rfl | (cases pos <;> rfl)
+
+/-- Hilfssatz: Die in Richtung `pos` entschiedene Verfeinerung des Antrags rechnet jede der drei Beihilfen so wie die in
+    Richtung `pos` entschiedene Beihilfe des Antrags. -/
+theorem grund_entscheide (pos : Bool) (a : Antrag) :
+    (grund (a.entscheide pos)).schulbeihilfe =
+      Grundlagen.WertungSchnittstelle.entscheideWertung (grund a).schulbeihilfe (Wertung.ofBool pos) ∧
+    (grund (a.entscheide pos)).heimbeihilfe =
+      Grundlagen.WertungSchnittstelle.entscheideWertung (grund a).heimbeihilfe (Wertung.ofBool pos) ∧
+    (grund (a.entscheide pos)).fahrtkostenbeihilfe =
+      Grundlagen.WertungSchnittstelle.entscheideWertung (grund a).fahrtkostenbeihilfe (Wertung.ofBool pos) := by
+  have h1 := anspruchsberechtigt_entscheide pos a.stellung a.fuenfJahreSteuerpflichtig a.mittelpunktLebensbeziehungen
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [grund, Antrag.entscheide, h1, ausBool_eq_ofBool,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_und, Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool]
+
+/-- **Satz (Exaktheit der Schulbeihilfe, Schnittstelle):** Ist die Schulbeihilfe dem Grunde nach offen, gibt es zwei
+    Verfeinerungen des Antrags, die sie zu `ja` und zu `nein` entscheiden: alle offenen Wertungen einmal auf `ja`, einmal auf
+    `nein` (`Grundlagen.WertungSchnittstelle.Exakt.entscheide`). Jede Wertung kommt in der Schulbeihilfe genau einmal vor. -/
+theorem schulbeihilfe_exakt :
+    Grundlagen.WertungSchnittstelle.Exakt (fun a : Antrag => (grund a).schulbeihilfe) :=
+  Grundlagen.WertungSchnittstelle.Exakt.entscheide (fun pos a => a.entscheide pos) Antrag.entscheide_verfeinert
+    (fun pos a => (grund_entscheide pos a).1)
+
+/-- **Satz (Exaktheit der Heimbeihilfe, Schnittstelle):** ebenso für die Heimbeihilfe. -/
+theorem heimbeihilfe_exakt :
+    Grundlagen.WertungSchnittstelle.Exakt (fun a : Antrag => (grund a).heimbeihilfe) :=
+  Grundlagen.WertungSchnittstelle.Exakt.entscheide (fun pos a => a.entscheide pos) Antrag.entscheide_verfeinert
+    (fun pos a => (grund_entscheide pos a).2.1)
+
+/-- **Satz (Exaktheit der Fahrtkostenbeihilfe, Schnittstelle):** ebenso für die Fahrtkostenbeihilfe (sie folgt der
+    Heimbeihilfe, `fahrtkosten_nur_mit_heim`). -/
+theorem fahrtkostenbeihilfe_exakt :
+    Grundlagen.WertungSchnittstelle.Exakt (fun a : Antrag => (grund a).fahrtkostenbeihilfe) :=
+  Grundlagen.WertungSchnittstelle.Exakt.entscheide (fun pos a => a.entscheide pos) Antrag.entscheide_verfeinert
+    (fun pos a => (grund_entscheide pos a).2.2)
+
+/-- **Satz (Exaktheit, `grund`, Schnittstelle):** Ist irgendeine der drei Beihilfen offen, gibt es zwei Verfeinerungen des
+    Antrags mit entschiedenem Ergebnis, von denen die erste die zweite nicht verfeinert (eine Beihilfe geht einmal mit `ja`,
+    einmal mit `nein` aus). -/
+theorem grund_exakt : Grundlagen.WertungSchnittstelle.Exakt grund := by
+  intro a ho
+  obtain ⟨e1, e2, e3⟩ := grund_entscheide true a
+  obtain ⟨f1, f2, f3⟩ := grund_entscheide false a
+  have dec : ∀ (w : Wertung) (pos : Bool),
+      Grundlagen.WertungSchnittstelle.entscheideWertung w (Wertung.ofBool pos) ≠ .offen := by
+    intro w pos
+    exact Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by cases pos <;> decide)
+  refine ⟨a.entscheide true, a.entscheide false, Antrag.entscheide_verfeinert true a,
+    Antrag.entscheide_verfeinert false a, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_⟩
+  · show (grund (a.entscheide true)).schulbeihilfe ≠ .offen
+    rw [e1]; exact dec _ _
+  · show (grund (a.entscheide true)).heimbeihilfe ≠ .offen
+    rw [e2]; exact dec _ _
+  · show (grund (a.entscheide true)).fahrtkostenbeihilfe ≠ .offen
+    rw [e3]; exact dec _ _
+  · show (grund (a.entscheide false)).schulbeihilfe ≠ .offen
+    rw [f1]; exact dec _ _
+  · show (grund (a.entscheide false)).heimbeihilfe ≠ .offen
+    rw [f2]; exact dec _ _
+  · show (grund (a.entscheide false)).fahrtkostenbeihilfe ≠ .offen
+    rw [f3]; exact dec _ _
+  · intro ⟨v1, v2, v3⟩
+    apply ho
+    show (grund a).schulbeihilfe ≠ .offen ∧ (grund a).heimbeihilfe ≠ .offen ∧ (grund a).fahrtkostenbeihilfe ≠ .offen
+    rw [e1, f1] at v1
+    rw [e2, f2] at v2
+    rw [e3, f3] at v3
+    refine ⟨?_, ?_, ?_⟩ <;> intro h <;>
+      simp_all [Grundlagen.WertungSchnittstelle.entscheideWertung, Wertung.ofBool, Wertung.Verfeinert]
+
+/-- Hilfssatz: Eine entschiedene Stellung wird von keiner Verfeinerung geändert. -/
+theorem Stellung.verfeinert_gleich {s s' : Stellung} (he : Stellung.Entschieden s) (h : Stellung.Verfeinert s s') :
+    s' = s := by
+  cases s <;> cases s' <;> simp only [Stellung.Entschieden, Stellung.Verfeinert] at he h <;>
+    first
+    | rfl
+    | exact absurd h id
+    | (rw [Wertung.gleich_wenn_bestimmt h he])
+
+/-- **Satz (Vollständigkeit, `grund`, Schnittstelle):** Sind Z 2, der Mittelpunkt der Lebensbeziehungen, der auswärtige
+    Schulbesuch und die Bedürftigkeit entschieden, ist keine der drei Beihilfen dem Grunde nach offen
+    (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich `Entschieden` der Instanz für `Antrag`. -/
+theorem grund_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig grund :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by
+      rintro ⟨s, f, m, sa, st, o, aw, al, be⟩ ⟨s', f', m', sa', st', o', aw', al', be'⟩ ⟨hs, hm, haw, hbe⟩
+        ⟨hs', hf, hm', hsa, hst, ho, haw', hal, hbe'⟩
+      have e1 : s' = s := Stellung.verfeinert_gleich hs hs'
+      have e2 := Wertung.gleich_wenn_bestimmt hm' hm
+      have e3 := Wertung.gleich_wenn_bestimmt haw' haw
+      have e4 := Wertung.gleich_wenn_bestimmt hbe' hbe
+      subst e1 e2 e3 e4 hf hsa hst ho hal
+      rfl)
+    grund_exakt
+
+/-- **Satz (Monotonie und Exaktheit, `grund`):** `grund_monoton` und `grund_exakt`; damit ist eine Beihilfe dem Grunde nach
+    offen genau dann, wenn zwei Verfeinerungen des Antrags verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem grund_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton grund ∧ Grundlagen.WertungSchnittstelle.Exakt grund :=
+  ⟨grund_monoton, grund_exakt⟩
 
 end AustrianLawLean.SchBG.Anspruch
