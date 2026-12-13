@@ -3168,6 +3168,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean",
         "AustrianLawLean/Pruefungen/Gesellschaftsvertrag.lean"
       ]
     },
@@ -3179,7 +3180,8 @@
       "dokumentnummer": "NOR40258368",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/GmbHG/Gruendung.lean"
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
       ]
     },
     {
@@ -3190,7 +3192,8 @@
       "dokumentnummer": "NOR40098230",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/GmbHG/Gruendung.lean"
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
       ]
     },
     {
@@ -3211,7 +3214,8 @@
       "dokumentnummer": "NOR40258370",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/GmbHG/Gruendung.lean"
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
       ]
     },
     {
@@ -10034,6 +10038,17 @@
       "kurz": "FristenÜbk",
       "gesetzesnummer": "10000765",
       "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12010632",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
       "nummer": "4",
       "dokumentnummer": "NOR12010625",
       "dateien": [
@@ -10053,17 +10068,6 @@
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181, Issue #271"
-    },
-    {
-      "kurz": "FristenÜbk",
-      "gesetzesnummer": "10000765",
-      "art": "Art",
-      "nummer": "11",
-      "dokumentnummer": "NOR12010632",
-      "dateien": [
-        "AustrianLawLean/Grundlagen/Fristende.lean"
-      ],
-      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
     },
     {
       "kurz": "WaffG",
@@ -34869,9 +34873,10 @@
       "nummer": "13",
       "dokumentnummer": "NOR40029310",
       "dateien": [
+        "AustrianLawLean/Faelle/WasserWald.lean",
         "AustrianLawLean/ForstG/Wiederbewaldung.lean",
-        "AustrianLawLean/Fragen/WasserWald.lean",
-        "AustrianLawLean/Faelle/WasserWald.lean"
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean"
       ],
       "notiz": "Fassung seit 1.6.2002: Wiederbewaldung (fünftes Kalenderjahr, Verlängerung um zwei bzw. fünf Jahre)"
     },
@@ -34941,7 +34946,8 @@
       "nummer": "82",
       "dokumentnummer": "NOR12132213",
       "dateien": [
-        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean",
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
       ],
       "notiz": "Fassung seit 1.1.1976: Kahlhiebe, Großkahlhieb (50 m, 600 m, 2 ha)"
     },
@@ -44045,7 +44051,8 @@
       "nummer": "52",
       "dokumentnummer": "NOR40277182",
       "dateien": [
-        "AustrianLawLean/LDG/Berufsschule.lean"
+        "AustrianLawLean/LDG/Berufsschule.lean",
+        "AustrianLawLean/LDG/BerufsschuleAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40277202"
@@ -57873,6 +57880,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ForstG/Rodung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
       ]
     },
     {
