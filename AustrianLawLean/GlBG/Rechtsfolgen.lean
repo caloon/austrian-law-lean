@@ -31,6 +31,7 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §12"` (18 Rechtssätze), `"G
 * **OGH RS0111216** (ECLI:AT:OGH0002:1998:RS0111216, 9ObA264/98h u. a., zuletzt 9ObA9/23y; zu § 12 Abs 12 und § 26 Abs 12): „Der Nachweis, der Bewerber hätte die zu besetzende Position auch ohne Diskriminierung nicht erhalten, obliegt dem Arbeitgeber […]. Dieser Grundsatz beruht auf der Überlegung, dass nur der Arbeitgeber Überblick über die individuellen Voraussetzungen sämtlicher Bewerber haben kann.“
 * **OGH RS0123606** (ECLI:AT:OGH0002:2008:RS0123606, 8ObA27/08s u. a., zuletzt 8ObA42/25x; zu § 12 Abs 12): „Einen möglichen Diskriminierungstatbestand hat die Klägerin zu behaupten und glaubhaft zu machen.“
 * **OGH RS0123960** (ECLI:AT:OGH0002:2008:RS0123960, 9ObA177/07f u. a., zuletzt 6Ob38/17g): „Die Glaubhaftmachung von nach dem GlBG verpönten Motiven ist nur dem durch die Herabminderung des Beweismaßes erleichterten Indizienbeweis, nicht aber dem Anscheinsbeweis (prima facie-Beweis) zugänglich.“
+* **OGH 9 ObA 177/07f** (9. 7. 2008, Entscheidungstext, im RIS gelesen am 13. 12. 2026; die Entscheidung zu RS0123960): Zwei Stufen: »Erst wenn der klagenden Partei die Glaubhaftmachung von Umständen, die einen Zusammenhang zwischen Ablehnung der Bewerbung und dem Geschlecht oder dem Alter indizieren, gelungen ist, verlagert sich die [Beweislast] auf den Arbeitgeber.« Gelingt sie, liegt es am Arbeitgeber zu beweisen, dass er nicht diskriminiert hat; die Beweislastregeln gelten nur, wenn das Beweisverfahren ohne Ergebnis blieb. Das stützt die zwei Stufen von `beweislast`; ob ein gelungener Gegenbeweis bei noch offener Glaubhaftmachung schon zählt, sagt die Entscheidung nicht (Lesart, `GlBG.RahmenAllgemein`).
 * **OGH RS0130287** (ECLI:AT:OGH0002:2015:RS0130287, 9ObA87/15g; 9ObA49/16w; zu § 3 Z 7 und § 12 Abs 14): „Erste Anhaltspunkte für die Festlegung der Höhe der Entschädigung bei einer Beendigungsdiskriminierung bieten die im Gesetz für die Fälle einer Einstellungs- oder Beförderungsdiskriminierung und einer Belästigung vorgesehenen Beträge. Im Fall einer Beendigungsdiskriminierung ist eine Beeinträchtigung jedoch schon deshalb typischerweise massiver, weil sie mit dem Verlust der Stelle einhergeht, die der diskriminierte Arbeitnehmer bereits innehat.“ Dazu die Spannung unten.
 * **OGH RS0131200** (ECLI:AT:OGH0002:2016:RS0131200, 9ObA117/15v; zu §§ 12 und 26 Abs 13): Bei einer Mehrfachdiskriminierung gilt: „Damit ist klar gestellt, dass in diesem Fall die Ansprüche nicht kumulativ nebeneínander bestehen.“ (Schreibweise wie im RIS.) Das Modell rechnet die Mehrfachdiskriminierung nicht.
 * **OGH RS0131201** (ECLI:AT:OGH0002:2016:RS0131201, 9ObA117/15v; zu § 26 Abs 6): „Auf ein Verschulden kommt es im Rechtsfolgensystem des GlBG, soweit nicht Gegenteiliges normiert ist (zB für die Belästigung durch Unterlassen der Abhilfe nach § 21 Abs 1 Z 2 GlBG) grundsätzlich nicht an.“
@@ -55,10 +56,10 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §12"` (18 Rechtssätze), `"G
 * **Grenzen beidseitig (`einstellung_grenzen`, `aufstieg_grenzen`):** Zwei Monatsentgelte von 2 000 Euro sind 4 000 Euro, 3 999,99 Euro reichen nicht; 500 Euro sind der letzte Betrag, den die Z 2 zulässt, 500,01 Euro nicht mehr.
 * **Belästigung: mindestens 1 000 Euro (`belaestigung_mindestens_1000`, `belaestigung_grenzen`):** Soweit der Nachteil nicht nur in einer Vermögenseinbuße besteht, gebührt der angemessene Betrag, mindestens 1 000 Euro; die Rechnung stimmt mit `BEinstG.Diskriminierung.entschaedigungBelaestigungCent` überein (`belaestigung_wie_beinstg`).
 * **Beide Teile haben dieselben Rechtsfolgen (`Bereich.anspruch` hat kein Merkmal als Argument):** Der Anspruch hängt nur vom Bereich ab, nicht vom Merkmal; die Beweislast gilt für beide Teile gleich, nur die zulässigen Gegenbeweise unterscheiden sich (`unverzichtbares_geschlecht_nur_teil_eins`).
-* **Beweislast (`beweislast`):** Wird die Diskriminierung nicht glaubhaft gemacht, ist sie nicht festgestellt (`nichtFestgestellt`); wird sie glaubhaft gemacht, entscheidet der Gegenbeweis; ohne Entscheidung bleibt `offen` (nie „festgestellt“, nie „nicht festgestellt“).
+* **Beweislast (`beweislast`):** Wird die Diskriminierung nicht glaubhaft gemacht, ist sie nicht festgestellt (`nichtFestgestellt`); wird sie glaubhaft gemacht, entscheidet der Gegenbeweis; ein gelungener Gegenbeweis schließt die Feststellung auch bei offener Glaubhaftmachung aus (Lesart des Modells, `GlBG.RahmenAllgemein`: das Gesetz prüft in Satz 1 zuerst die Glaubhaftmachung); sonst bleibt `offen` (nie `festgestellt`, außer bei glaubhaft gemacht und gescheitertem Gegenbeweis).
 * **Das Modell stimmt mit dem des Moduls für Behinderung überein (`einstellung_wie_beinstg`):** Bei entschiedenen Wertungen liefert `einstellung` dasselbe wie `BEinstG.Diskriminierung.ersatzNichtbegruendung`.
 
-**Annahmen:** „Monatsentgelt“ ist ein Betrag in Cent, den der Aufrufer angibt (der Begriff ist im Gesetz nicht definiert; Rechtsprechung nicht gelesen). Wer die Stelle erhalten hätte und zugleich beweist, dass der Schaden nur in der Nichtberücksichtigung besteht, ist ein Widerspruch; das Modell lässt Z 1 vorgehen (wie `BEinstG.Diskriminierung.ersatzNichtbegruendung`). Nach RS0111216 obliegt dem Arbeitgeber der Nachweis, dass der Bewerber die Stelle auch ohne Diskriminierung nicht erhalten hätte; `haetteStelleErhalten := .nein` setzt daher voraus, dass dieser Nachweis geführt ist (sonst ist die Wertung `.offen` oder `.ja`). Der Fall „Stelle nicht zu erhalten gewesen, Schaden nur in der Nichtberücksichtigung nicht bewiesen“ ergibt `Rahmen.nichtBeziffert`; das folgt dem Wortlaut (keine Z passt), ob er praktisch vorkommt, ist nicht geprüft. Die Entschädigung für die persönliche Beeinträchtigung selbst ist keine Rechenregel des Gesetzes (Abs 14 verlangt, dass sie die Beeinträchtigung tatsächlich und wirksam ausgleicht und Diskriminierungen verhindert); das Modell rechnet nur die Grenzen.
+**Annahmen:** Bei `beweislast` schließt ein gelungener Gegenbeweis die Feststellung auch bei offener Glaubhaftmachung aus (Lesart, siehe Befunde). „Monatsentgelt“ ist ein Betrag in Cent, den der Aufrufer angibt (der Begriff ist im Gesetz nicht definiert; Rechtsprechung nicht gelesen). Wer die Stelle erhalten hätte und zugleich beweist, dass der Schaden nur in der Nichtberücksichtigung besteht, ist ein Widerspruch; das Modell lässt Z 1 vorgehen (wie `BEinstG.Diskriminierung.ersatzNichtbegruendung`). Nach RS0111216 obliegt dem Arbeitgeber der Nachweis, dass der Bewerber die Stelle auch ohne Diskriminierung nicht erhalten hätte; `haetteStelleErhalten := .nein` setzt daher voraus, dass dieser Nachweis geführt ist (sonst ist die Wertung `.offen` oder `.ja`). Der Fall „Stelle nicht zu erhalten gewesen, Schaden nur in der Nichtberücksichtigung nicht bewiesen“ ergibt `Rahmen.nichtBeziffert`; das folgt dem Wortlaut (keine Z passt), ob er praktisch vorkommt, ist nicht geprüft. Die Entschädigung für die persönliche Beeinträchtigung selbst ist keine Rechenregel des Gesetzes (Abs 14 verlangt, dass sie die Beeinträchtigung tatsächlich und wirksam ausgleicht und Diskriminierungen verhindert); das Modell rechnet nur die Grenzen.
 
 ## Nicht modelliert
 
@@ -187,11 +188,12 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 12 Satz 1 und 2, § 26 Abs 12: Die betroffene Person macht die Diskriminierung glaubhaft (`glaubhaftGemacht`); dem Beklagten obliegt der Beweis, dass es bei Abwägung aller Umstände
-    wahrscheinlicher ist, dass ein anderes glaubhaft gemachtes Motiv ausschlaggebend war oder eine Ausnahme vorliegt (`beklagterBeweist`). -/
+    wahrscheinlicher ist, dass ein anderes glaubhaft gemachtes Motiv ausschlaggebend war oder eine Ausnahme vorliegt (`beklagterBeweist`). Ein gelungener Gegenbeweis (`.ja`) schließt die Feststellung
+    aus, auch wenn die Glaubhaftmachung offen ist (Fehlen oder Entkräftung führen beide zu `nichtFestgestellt`; Reihenfolge der Fälle seit der Korrektur in `GlBG.RahmenAllgemein`). -/
 def beweislast (glaubhaftGemacht beklagterBeweist : Wertung) : Ausgang :=
   match glaubhaftGemacht, beklagterBeweist with
   | .nein, _ => .nichtFestgestellt
-  | .ja, .ja => .nichtFestgestellt
+  | _, .ja => .nichtFestgestellt
   | .ja, .nein => .festgestellt
   | _, _ => .offen
 
@@ -289,11 +291,11 @@ theorem einstellung_wie_beinstg (haette nur : Bool) (me : Nat) :
 /-- Plausibilitätstest (kein Praxisfall): Der Betrag des OLG Linz (2 000 Euro, RL0000098, Instanzgericht, nicht bindend) liegt über dem Mindestbetrag von 1 000 Euro. -/
 theorem olg_linz_ueber_mindestbetrag : imRahmen (belaestigung .ja) 200000 = .ja := by decide
 
-/-- **Die Beweislast in allen Ausgängen:** nicht glaubhaft gemacht: `nichtFestgestellt`; glaubhaft gemacht und Gegenbeweis misslungen: `festgestellt`; Gegenbeweis gelungen: `nichtFestgestellt`; sonst `offen`. -/
+/-- **Die Beweislast in allen Ausgängen:** nicht glaubhaft gemacht: `nichtFestgestellt`; glaubhaft gemacht und Gegenbeweis misslungen: `festgestellt`; Gegenbeweis gelungen (auch bei offener Glaubhaftmachung): `nichtFestgestellt`; sonst `offen`. -/
 theorem beweislast_ausgaenge :
     beweislast .nein .nein = .nichtFestgestellt ∧ beweislast .nein .ja = .nichtFestgestellt ∧ beweislast .nein .offen = .nichtFestgestellt ∧
     beweislast .ja .nein = .festgestellt ∧ beweislast .ja .ja = .nichtFestgestellt ∧ beweislast .ja .offen = .offen ∧
-    beweislast .offen .nein = .offen ∧ beweislast .offen .ja = .offen ∧ beweislast .offen .offen = .offen := by
+    beweislast .offen .nein = .offen ∧ beweislast .offen .ja = .nichtFestgestellt ∧ beweislast .offen .offen = .offen := by
   decide
 
 /-- Die Beweislastregel stimmt bei entschiedenen Wertungen mit `GlBG.Beendigung.diskriminierungFestgestellt` überein. -/

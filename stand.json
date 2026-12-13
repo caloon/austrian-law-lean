@@ -10038,17 +10038,6 @@
       "kurz": "FristenÜbk",
       "gesetzesnummer": "10000765",
       "art": "Art",
-      "nummer": "11",
-      "dokumentnummer": "NOR12010632",
-      "dateien": [
-        "AustrianLawLean/Grundlagen/Fristende.lean"
-      ],
-      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
-    },
-    {
-      "kurz": "FristenÜbk",
-      "gesetzesnummer": "10000765",
-      "art": "Art",
       "nummer": "4",
       "dokumentnummer": "NOR12010625",
       "dateien": [
@@ -10068,6 +10057,17 @@
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181, Issue #271"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12010632",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
     },
     {
       "kurz": "WaffG",
@@ -13500,6 +13500,7 @@
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/KSchG/Reihenfolge.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/KSchG/RuecktrittAblauf.lean"
       ]
