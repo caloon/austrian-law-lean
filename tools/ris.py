@@ -35,13 +35,20 @@ import argparse
 import datetime
 import html
 import json
+import os
 import re
 import sys
 import urllib.parse
-import urllib.request
+
+_TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+import hoeflich  # noqa: E402
 
 API = "https://data.bka.gv.at/ris/api/v2.6"
-USER_AGENT = "austrian-law-lean/0.1 (+https://github.com/haraldschilly/austrian-law-lean)"
+USER_AGENT = hoeflich.USER_AGENT
+PAUSE_SEKUNDEN = hoeflich.STANDARD_PAUSE
+MAX_ABFRAGEN: int | None = None
 
 # Gerichte, die die Judikatur-Schnittstelle kennt (Auswahl). Der BFG ist nicht dabei.
 GERICHTE = ["Justiz", "Vfgh", "Vwgh", "Bvwg", "Lvwg"]
@@ -57,14 +64,29 @@ META_ABSCHNITTE = {
 
 # Zähler für tatsächliche HTTP-Abfragen pro Lauf (Transparenz gegenüber OGD-FAQ des RIS)
 _ABFRAGEN = 0
+_CLIENT = hoeflich.HoeflicherClient(
+    pause=PAUSE_SEKUNDEN,
+    max_abfragen=MAX_ABFRAGEN,
+    quelle="RIS",
+)
+
+
+def reset_status() -> None:
+    """Setzt Zähler sowie Host-Pausen und Backoff-Zustand zurück (für Tests)."""
+    global _ABFRAGEN
+    _CLIENT.zuruecksetzen()
+    _ABFRAGEN = 0
 
 
 def get(url: str) -> bytes:
     global _ABFRAGEN
-    _ABFRAGEN += 1
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    _CLIENT.abfragen = _ABFRAGEN
+    _CLIENT.pause = PAUSE_SEKUNDEN
+    _CLIENT.max_abfragen = MAX_ABFRAGEN
+    try:
+        return _CLIENT.get(url)
+    finally:
+        _ABFRAGEN = _CLIENT.abfragen
 
 
 def abfrage(endpunkt: str, params: dict) -> tuple[int, list[dict]]:
@@ -467,6 +489,7 @@ def judikatur_meldung(jd: dict, gericht: str | None = None) -> str:
 def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
     global _ABFRAGEN
     _ABFRAGEN = 0
+    _CLIENT.abfragen = 0
     gefiltert = bool(normen or gerichte)
     if speichern and gefiltert:
         raise SystemExit("--speichern kann nicht mit --norm oder --gericht kombiniert werden")

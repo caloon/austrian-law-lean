@@ -142,7 +142,7 @@ class TestHoeflichkeitUndCache(unittest.TestCase):
         findok.reset_status()
 
     def test_http_get_user_agent_pause_und_limit(self) -> None:
-        """Prüft festen User-Agent, 3-Sekunden-Pause zwischen Abrufen und Obergrenze."""
+        """Prüft festen User-Agent, 1-Sekunden-Standardpause zwischen Abrufen und Obergrenze."""
         gesehen_ua: list[str] = []
         schlaefe: list[float] = []
         zeit = [100.0]
@@ -182,7 +182,7 @@ class TestHoeflichkeitUndCache(unittest.TestCase):
 
         self.assertEqual(gesehen_ua, [findok.USER_AGENT, findok.USER_AGENT])
         self.assertEqual(len(schlaefe), 1)
-        self.assertAlmostEqual(schlaefe[0], 2.5, places=3)
+        self.assertAlmostEqual(schlaefe[0], 0.5, places=3)
         self.assertEqual(findok.abfragen_anzahl(), 2)
 
     def test_tagescache_verhindert_doppelabruf(self) -> None:
