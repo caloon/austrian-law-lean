@@ -228,6 +228,8 @@ Reihenfolge nach dem Grundsatz „ein Paket pro Sitzung“. Aufwand in Sitzungen
 | **R3: Erste Anwendung** | `Grundlagen/Richtlinie.lean` (`Stelle`, `Beurteilung`, `Verhaeltnis`), dann `EStG/GeerbteWohnung`, `EStG/Wertpapiere` (FIFO und InvFR), `EStG/WegzugBetrieb`; je Modul „nach Gesetz / nach Richtlinie“, Satz zum Verhältnis, Spannung, Fragen, Review nach `semantische-pruefung`. | 1 bis 2 Sitzungen |
 | **R4 (später)** | Weitere Richtlinien (zuerst die, die Module schon nennen: UStR, LStR, KStR), Erlässe und Informationen mit Geschäftszahl, Meldung neuer Fassungen und Wartungserlässe in der Routine (`pruefen` neben `ris.py stand`), weitere Gruppen (BMJ u. a.). | je Gruppe 1 Sitzung |
 
+Nach R3: **Fragen und Praxisfälle zur Verwaltungspraxis** (Haralds Wunsch 13. 12. 2026), je Frage „nach Gesetz / nach Richtlinie“ und wo beides auseinanderläuft: Geerbte Wohnung (Hauptwohnsitzbefreiung), Wertpapiere (FIFO, Alt- und Neubestand), Wegzug mit Betrieb; weitere Fälle mit den Richtlinien, die R4 aufnimmt.
+
 Reihenfolge: **R0 → R1 → R2 → R3**. Die Seite aus R2 hat dank der Bestandsaufnahme in R1 schon Inhalt (rund zehn Stellen), und R3 kann sich auf die Seite stützen. Wer das Modell zuerst erproben will, kann R3 vor R2 ziehen; das Register aus R1 genügt dafür.
 
 **Risiken:**
