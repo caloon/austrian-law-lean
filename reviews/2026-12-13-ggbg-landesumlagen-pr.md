@@ -43,7 +43,7 @@ Keine Funde der Klassen 1 bis 3. Keine Definition ist geändert: Die Dateien sin
 
 | Nr | Was getan wurde |
 |----|-----------------|
-| 1 | Befund zur Landesumlage in `site/befunde.md`: „außer Oberösterreich“, Rundung statt „hin und her“, Vorbehalt zur Befristung des FAG 2024. |
+| 1 | Befund zur Landesumlage in `site/befunde.md`: „außer Oberösterreich“, Rundung statt „hin und her“, Vorbehalt zur Befristung des FAG 2024. Bei der Schlussprüfung sind beide Einträge aus `site/befunde.md` wieder entfernt worden: die Seite „Befunde“ steht in `verify/seitengroesse.json` und darf nicht wachsen (`verify/check_seitengroesse.sh`); die Befunde stehen im Kopf der beiden Module. |
 | 2 | Docstrings von `imRahmen_gdw`, `erfasst_gdw`, `hebesatz_ohne_verordnung_gdw`, `hebesatz_mit_verordnung` als Definitionssätze ausgewiesen. |
 | 3 | Kopf von `UmlagenAllaussagen`: Schwelle genau benannt, Unterschreitung mit der bewiesenen Schranke (41 095 890 273 Cent) statt „weit darunter“. |
 | 4 | Kopf: Vorbehalt zur Befristung des FAG 2024 beim ersten Punkt. |
