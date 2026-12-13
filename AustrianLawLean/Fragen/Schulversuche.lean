@@ -18,7 +18,7 @@ theorem frage_zustimmung_klasse :
   decide
 
 /-- **Frage:** Im Bundesland gibt es 39 Klassen an den betroffenen Schulen. Darf an zwei Klassen ein Schulversuch laufen?
-    **Antwort:** Nein: Die Zahl der Klassen mit Schulversuch darf 5 vH der Klassen der Bezugsmenge nicht übersteigen (§ 7 Abs 8 SchOG); das ist `20 · Versuchsklassen ≤ Klassen`, bei 39 Klassen also höchstens eine (39 / 20, abgerundet; Satz `klassenanteil_scharf`). Bei 40 Klassen sind zwei Klassen zulässig (genau 5 vH). Ob die Bezugsmenge das Bundesgebiet oder das Bundesland ist, hängt von der Schulart ab und ist im Modell eine Eingabe. -/
+    **Antwort:** Nein, wenn die 39 Klassen die ganze Bezugsmenge sind (nicht die Klassen einer einzelnen Schule) und die Lesart des Modells gilt: Die Zahl der Klassen mit Schulversuch darf 5 vH der Klassen der Bezugsmenge nicht übersteigen (§ 7 Abs 8 SchOG; der Wortlaut „Klassen an … Schulen, an denen Schulversuche durchgeführt werden“ lässt auch eine andere Zählung zu, siehe Kopf von `SchOG.SchulversucheAllaussagen`); das ist `20 · Versuchsklassen ≤ Klassen`, bei 39 Klassen also höchstens eine (39 / 20, abgerundet; Satz `klassenanteil_scharf`). Bei 40 Klassen sind zwei Klassen zulässig (genau 5 vH). Ob die Bezugsmenge das Bundesgebiet oder das Bundesland ist, hängt von der Schulart ab und ist im Modell eine Eingabe. -/
 theorem frage_zwanzigstel_der_klassen :
     klassenanteilZulaessig 1 39 = true ∧ klassenanteilZulaessig 2 39 = false ∧ klassenanteilZulaessig 2 40 = true := by
   decide

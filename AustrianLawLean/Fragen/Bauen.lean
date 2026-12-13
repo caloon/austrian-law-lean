@@ -91,8 +91,9 @@ open Grundlagen Grundlagen.Bauen in
     **Antwort:** Nein, im Modell der neun Bauordnungen nicht: Bei sonst gleichen Umständen (Hausgarten,
     Abstandsflächen eingehalten, gleiche Zugänglichkeit) ist ein Gartenhaus mit kleinerer oder gleicher Grundfläche, Höhe und
     längster Seite in keinem Land strenger behandelt, in der Reihenfolge frei, Mitteilung, Anzeige,
-    vereinfachte Bewilligung, Bewilligung (Lesart, `GartenhausMonoton.kleiner_nie_strenger`). Das Beispiel
-    zeigt es für ein Häuschen mit 6 m² gegenüber dem mit 10 m². -/
+    vereinfachte Bewilligung, Bewilligung (Lesart, `GartenhausMonoton.kleiner_nie_strenger`). Das gilt dort, wo das Modell
+    das größere Häuschen kennt; im Burgenland (über 20 m²) hat es für das größere keine Antwort, der Satz sagt dort nichts. Das Beispiel
+    zeigt es für ein Häuschen mit 6 m² gegenüber dem mit 10 m², für das jedes Land eine Antwort hat. -/
 theorem gartenhaus_kleiner_nicht_strenger (land : Bundesland) :
     Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land Bauordnung.gartenhaus10 Lage.hausgarten) :=

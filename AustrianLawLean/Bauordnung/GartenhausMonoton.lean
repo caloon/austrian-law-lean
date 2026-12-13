@@ -14,12 +14,17 @@ Köpfen der neun Querschnitte (`WrBO.Querschnitt`, `NOeBO.Querschnitt`, `OoeBauO
 `KBO.Querschnitt`, `BgldBauG.Querschnitt`); bewiesen wird eine Eigenschaft ihrer Modelle, nicht des
 Gesetzes selbst.
 
+Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026). Die Dokumentnummern der Bestimmungen zum Gartenhaus
+(Wien § 62a `LWI40018196`, Niederösterreich §§ 15 und 17 `LNO40085453` und `LNO40085455`, Oberösterreich §§ 25 und 26 `LOO40025038` und `LOO40025040`,
+Salzburg § 2 `LSB40029650`, Steiermark § 21 `LST40035841`, Tirol § 28 `LTI40055071`, Vorarlberg § 19 `LVB40009319`, Kärnten § 7 `LKT40020954`,
+Burgenland § 16 `LBG40020734`) waren am 13. Dezember 2026 unverändert.
+
 ## Lesart: die Ordnung der Strenge
 
 Das Gesetz ordnet die Verfahren nicht. Das Modul liest sie in dieser Reihenfolge von „frei“ bis
 „Baubewilligung“ (`strenge`): frei, Mitteilung, Anzeige, vereinfachte Baubewilligung, Baubewilligung.
 Das ist eine **Lesart** nach der Eingriffstiefe (steigender Aufwand für Bauherr und Behörde), keine
-Aussage eines Gesetzes. Ob eine Mitteilung wirklich milder ist als eine Anzeige, hängt vom Land ab; die
+Aussage eines Gesetzes (`strenge_ordnung` hält die Reihenfolge als Satz fest). Ob eine Mitteilung wirklich milder ist als eine Anzeige, hängt vom Land ab; die
 Sätze gelten für diese Reihenfolge. Kein Gartenhaus-Zweig eines Landes mischt Mitteilung und Anzeige; die Sätze hängen deshalb nicht an deren
 Rangfolge. Die Antwort `none` („das Modell weiß es nicht“) zählt in `rang`
 als größter Wert; ist sie für das kleinere Häuschen `none`, muss sie es also auch für das größere sein. Wo das größere
@@ -77,8 +82,18 @@ def strenge : Verfahren → Nat
   | .bewilligungVereinfacht => 3
   | .bewilligung => 4
 
+/-- Die Lesart als Satz festgehalten: Die fünf Verfahren sind streng aufsteigend geordnet, und `none` (Rang 5) liegt über allen.
+    Die Sätze unten brauchen davon nur schwächere Vergleiche (jede grobere Ordnung, die in den neun Querschnitten die Reihenfolge der
+    tatsächlich vorkommenden Verfahren beibehält, würde sie auch beweisen); dieser Satz sichert, dass die Zahlen oben wirklich die im
+    Kopf genannte Reihenfolge sind. -/
+theorem strenge_ordnung :
+    strenge .frei < strenge .mitteilung ∧ strenge .mitteilung < strenge .anzeige ∧
+    strenge .anzeige < strenge .bewilligungVereinfacht ∧ strenge .bewilligungVereinfacht < strenge .bewilligung ∧
+    strenge .bewilligung < 5 := by
+  decide
+
 /-- Rang einer Antwort des Modells: `none` („das Modell weiß es nicht“) zählt als Wert 5, über jeder
-    Strenge. Dient nur dazu, „nicht strenger und nicht unbekannter“ in einer Ungleichung zu sagen; `none`
+    Strenge. Dient nur dazu, in einer Ungleichung zu sagen, dass die Antwort weder strenger noch unbekannter ist; `none`
     ist damit nicht als „bewilligungspflichtig“ gedeutet. -/
 def rang (o : Option Verfahren) : Nat := o.elim 5 strenge
 

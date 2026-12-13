@@ -41,11 +41,13 @@ Folgetag); das Gesetz ordnet keine Berechnung an. Die Sätze hier sind Aussagen 
   (dem Tag der Aushändigung und den 28 folgenden, `vorlaeufig_tage`), am letzten Tag am selben Wochentag wie die Aushändigung (`vorlaeufig_wochentag`); bei einer Befristung,
   Beschränkung oder Auflage ist der Antrag auf Feststellung an genau 15 Kalendertagen möglich (`feststellungsantrag_tage`), sonst nie.
 * **Prüfungsfahrzeug:** Außer der angestrebten Klasse sind nur C für C1 und D für D1 zulässig (`pruefungsfahrzeug_nur_zwei_ausnahmen`); in beiden Ausnahmen ist
-  die Mindestdauer der Prüfungsfahrt gleich (`pruefungsfahrzeug_gleiche_mindestdauer`).
+  die Mindestdauer der Prüfungsfahrt gleich (`pruefungsfahrzeug_gleiche_mindestdauer`). **Vorbehalt:** Das ist die Aussage über `pruefungsfahrzeugKlasse`, das nur die
+  Klassenfrage prüft. § 12 Abs 2 Satz 1 nimmt die Klassen A1, A2, A und F ausdrücklich aus („ausgenommen für die Klassen A1, A2, A und F“); für sie verlangt das Gesetz
+  die angestrebte Klasse nicht, das Modell behandelt sie aber wie alle anderen. Der Satz sagt für diese vier Klassen nichts über das Gesetz.
 
 ## Rechtsprechung
 
-Keine eigene. Die Abfragen und Entscheidungen stehen im Kopf von `FSG/Pruefung.lean`; die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung mit
+Keine eigene. Die Abfragen und Entscheidungen stehen im Kopf von `FSG/Pruefung.lean` (ergänzt am 13. 12. 2026: Zur Erteilungsfiktion des § 13 Abs 1 Satz 1, auf der `gilt_als_erteilt_nur_klasse_c` und die übrigen Sätze zu `giltAlsErteilt` aufsetzen, sagen VwGH Ra 2015/11/0072 (`ECLI:AT:VWGH:2015:RA2015110072.L01`) und Ra 2025/11/0188 (15. 9. 2026, `ECLI:AT:VWGH:2026:RA2025110188.L02`) dasselbe wie der Wortlaut: gesetzliche Fiktion, der Führerschein ist nur die Bestätigung; sie ändern am Modell nichts); die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung mit
 Tageszahlen), keine Rechtsprechungssätze. Zur Frist des § 10 Abs 4 Z 1 siehe VwGH 2000/11/0081 (`ECLI:AT:VWGH:2000:2000110081.X01`, im Kopf von
 `Pruefung`): keine Wiedereinsetzung; dazu sagt dieses Modul nichts.
 
@@ -68,7 +70,7 @@ Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten 
 ## Nicht modelliert
 
 * Alles, was in `FSG/Pruefung.lean` unter „Nicht modelliert“ steht.
-* Die Verschiebung eines Fristendes, das auf einen Samstag, Sonntag oder Feiertag fällt (das FSG sagt dazu nichts; § 32 Abs 2 AVG ist nicht ausdrücklich für anwendbar erklärt).
+* Die Verschiebung eines Fristendes, das auf einen Samstag, Sonntag oder Feiertag fällt (das FSG sagt dazu nichts; § 33 Abs 2 AVG, der das Fristende dann auf den nächsten Tag verschiebt, der keiner dieser Tage ist, ist nicht ausdrücklich für anwendbar erklärt, und nach VwGH 2000/11/0081 ist die Frist des § 10 Abs 4 Z 1 keine verfahrensrechtliche Frist).
 * Eine Rundung oder Nachfrist; die Sätze zu den Wochentagen sind Rechnungen mit der Tageszahl, kein Recht des Prüfungstermins.
 
 Keine Rechtsauskunft. Siehe README.
@@ -427,7 +429,8 @@ theorem vorlaeufig_beispiele :
 
 /-! ## Prüfungsfahrzeug (§ 12 Abs 2) -/
 
-/-- § 12 Abs 2 Satz 2: Außer der angestrebten Klasse sind nur C für C1 und D für D1 zulässig (für alle Klassenpaare). -/
+/-- § 12 Abs 2 Satz 2: Außer der angestrebten Klasse sind nur C für C1 und D für D1 zulässig (für alle Klassenpaare des Modells `pruefungsfahrzeugKlasse`).
+    Vorbehalt: Für A1, A2, A und F verlangt § 12 Abs 2 Satz 1 die angestrebte Klasse nicht („ausgenommen für die Klassen A1, A2, A und F“); der Satz sagt dort nichts über das Gesetz. -/
 theorem pruefungsfahrzeug_nur_zwei_ausnahmen (a f : Klasse) (h : pruefungsfahrzeugKlasse a f = true) (hne : f ≠ a) :
     (a = .C1 ∧ f = .C) ∨ (a = .D1 ∧ f = .D) := by
   cases a <;> cases f <;> simp_all [pruefungsfahrzeugKlasse]
