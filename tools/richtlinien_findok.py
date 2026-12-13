@@ -159,7 +159,8 @@ def _gz_aus_dokumenttitel(dokument_titel: dict | str | None) -> str | None:
         text = dokument_titel.get("titel") or ""
     else:
         text = str(dokument_titel or "")
-    text = text.replace("\u00a0", " ").strip()
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"\s+", " ", text.replace("\u00a0", " ")).strip()
     m = re.search(r",\s*(?:GZ\s+)?(.+)$", text)
     return m.group(1).strip() if m else None
 

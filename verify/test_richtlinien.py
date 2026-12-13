@@ -344,25 +344,40 @@ class TestRegisterKonsistenz(unittest.TestCase):
         reg_pfad = richtlinien.register_pfad("bmf-findok")
         self.assertTrue(reg_pfad.is_file(), f"Register fehlt: {reg_pfad}")
         eintraege = richtlinien.lade_register(reg_pfad)
-        self.assertEqual(
-            [e["id"] for e in eintraege],
-            [
-                "bmf-findok/estr-2000/rz-2518b",
-                "bmf-findok/estr-2000/rz-6103e",
-                "bmf-findok/estr-2000/rz-6639",
-                "bmf-findok/estr-2000/rz-6644",
-            ],
-        )
+        erwartete_ids = [
+            "bmf-findok/estr-2000/rz-2518b",
+            "bmf-findok/estr-2000/rz-6103e",
+            "bmf-findok/estr-2000/rz-6225a",
+            "bmf-findok/estr-2000/rz-6225b",
+            "bmf-findok/estr-2000/rz-6231",
+            "bmf-findok/estr-2000/rz-6620",
+            "bmf-findok/estr-2000/rz-6639",
+            "bmf-findok/estr-2000/rz-6642",
+            "bmf-findok/estr-2000/rz-6644",
+            "bmf-findok/estr-2000/rz-7751",
+            "bmf-findok/invfr-2018/rz-149",
+            "bmf-findok/invfr-2018/rz-154",
+            "bmf-findok/lstr-2002/rz-589",
+            "bmf-findok/lstr-2002/rz-596",
+            "bmf-findok/lstr-2002/rz-602",
+            "bmf-findok/pv-erlass/rz-14",
+            "bmf-findok/pv-erlass/rz-15",
+            "bmf-findok/umgrstr-2002/rz-1055",
+        ]
+        self.assertEqual([e["id"] for e in eintraege], erwartete_ids)
 
+        erlaubte_rl = {"EStR 2000", "InvFR 2018", "LStR 2002", "PV-Erlass", "UmgrStR 2002"}
         iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
         hash_re = re.compile(r"^sha256:[0-9a-f]{64}$")
         for e in eintraege:
             self.assertEqual(e["gruppe"], "bmf-findok")
             self.assertEqual(e["art"], "richtlinie")
-            self.assertEqual(e["richtlinie"], "EStR 2000")
+            self.assertIn(e["richtlinie"], erlaubte_rl)
             self.assertRegex(e["abgerufen"], iso_re)
             self.assertRegex(e["fassung"]["gilt_ab"], iso_re)
             self.assertRegex(e["kapitelfassung"]["gilt_ab"], iso_re)
+            gz = e["fassung"].get("gz") or ""
+            self.assertNotIn("<", gz, f"HTML-Rest in fassung.gz bei {e['id']}: {gz!r}")
             self.assertTrue(e["url"].startswith("https://findok.bmf.gv.at/findok?segmentId="))
             self.assertEqual(e["hash_art"], "rz-text-v1")
             self.assertRegex(e["hash"], hash_re)
@@ -371,6 +386,18 @@ class TestRegisterKonsistenz(unittest.TestCase):
             self.assertTrue(e["dateien"])
             for df in e["dateien"]:
                 self.assertTrue((ROOT / df).is_file(), f"Datei aus Register fehlt: {df}")
+
+        bestand = richtlinien_gate.lies_bestand(ROOT / "verify" / "richtlinien_bestand.json")
+        self.assertEqual(bestand, {})
+
+    def test_gz_aus_dokumenttitel_entfernt_html_tags(self) -> None:
+        raw = {
+            "titel": 'Erlass des BMF vom 30.07.2025, 2025-0.461.257, <span class="inline-block">BMF-AV Nr. 106/2025</span>'
+        }
+        self.assertEqual(
+            findok._gz_aus_dokumenttitel(raw),
+            "2025-0.461.257, BMF-AV Nr. 106/2025",
+        )
 
 
 class TestPruefenOffline(unittest.TestCase):
@@ -733,6 +760,32 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             self.assertEqual(rc_akt, 0)
             neu = json.loads((repo / "verify" / "richtlinien_bestand.json").read_text(encoding="utf-8"))
             self.assertEqual(neu, {})
+
+    def test_finde_fundstellen_erweiterte_muster(self) -> None:
+        kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
+        text = (
+            "-- nach Rz 6639 der EStR 2000 und Rz 6642, 6644 der EStR 2000\n"
+            "-- EStR Rz 6103e; InvFR Rz 149 und 154\n"
+            "-- Die Umgründungssteuerrichtlinien 2002 des BMF sagen in Rz 1055: …\n"
+            "-- PV-Erlass Rz 14 und 15; Rz 16 des PV-Erlass\n"
+            "-- Keine Richtlinien-Fundstellen: VwGH Ro 2024/15/0001 Rz 15; 12. 12. 2026; 27,5 %\n"
+        )
+        gefunden = richtlinien_gate.finde_fundstellen(text, kuerzel)
+        self.assertEqual(
+            gefunden,
+            [
+                ("EStR 2000", "6103e"),
+                ("EStR 2000", "6639"),
+                ("EStR 2000", "6642"),
+                ("EStR 2000", "6644"),
+                ("InvFR 2018", "149"),
+                ("InvFR 2018", "154"),
+                ("PV-Erlass", "14"),
+                ("PV-Erlass", "15"),
+                ("PV-Erlass", "16"),
+                ("UmgrStR 2002", "1055"),
+            ],
+        )
 
 
 class TestZitateRichtlinienOffline(unittest.TestCase):
