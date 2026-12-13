@@ -238,6 +238,19 @@ theorem minderungEdv_hoechstens (anlagen klassen : Nat) (vb : Bool) :
 example : minderungEdv 26 21 false = 450 ∧ minderungEdv 26 21 true = 0 :=
   ⟨by decide, (minderungEdv_hoechstens 26 21 true).2 rfl⟩
 
+/-- Beispiel zu den Monotoniesätzen: Leitung bei 22 Abzugsstunden 1 Wochenstunde, bei 30 nicht mehr; Stellvertretung bei 30 Abzugsstunden mindestens 16, bei 40 mindestens 6 Wochenstunden;
+    weitere Personen bei 29 Abzugsstunden keine, bei 30 eine; je Fachgruppe 4 Anspruchsberechtigungen 1, 5 zwei Wochenstunden; EDV-Minderungen bei mehr Anlagen und Klassen nicht kleiner. -/
+example :
+    leiterLehrverpflichtung 30 ≤ leiterLehrverpflichtung 22 ∧ leiterLehrverpflichtung 22 = 1 ∧
+    stellvertretungMinimum 40 ≤ stellvertretungMinimum 30 ∧ stellvertretungMinimum 30 = 16 ∧ stellvertretungMinimum 40 = 6 ∧
+    weitereUnterstuetzung 29 ≤ weitereUnterstuetzung 30 ∧ weitereUnterstuetzung 29 = 0 ∧ weitereUnterstuetzung 30 = 1 ∧
+    minderungSchularbeiten 4 ≤ minderungSchularbeiten 5 ∧ minderungSchularbeiten 4 = 100 ∧ minderungSchularbeiten 5 = 200 ∧
+    gesamtminderung 1 4 false ≤ gesamtminderung 5 5 false ∧ gesamtminderung 1 4 false = 200 ∧
+    minderungEdvAnlagen 10 ≤ minderungEdvAnlagen 26 ∧ minderungEdvKlassen 10 ≤ minderungEdvKlassen 21 :=
+  ⟨leiterLehrverpflichtung_anti (by decide), by decide, stellvertretungMinimum_anti (by decide), by decide, by decide,
+   weitereUnterstuetzung_mono (by decide), by decide, by decide, minderungSchularbeiten_mono (by decide), by decide, by decide,
+   gesamtminderung_mono false (by decide) (by decide), by decide, minderungEdvAnlagen_mono (by decide), minderungEdvKlassen_mono (by decide)⟩
+
 /-! ## Mischverwendung (Abs 18) und Viertel-Minderung (Abs 3 letzter Satz) -/
 
 /-- Abs 18: Mehr Wochenstunden (in beiden Gruppen) erfüllen die Lehrverpflichtung nie schlechter. -/

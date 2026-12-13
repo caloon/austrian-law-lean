@@ -66,6 +66,10 @@ theorem rechtzeitig_beginn_mono (b b' v m : Nat) (h : b ≤ b') (e : rechtzeitig
   rw [rechtzeitig_gdw] at *
   omega
 
+/-- Beispiel zu `rechtzeitig_gdw` und `verspaetet_gdw`: Kahlfläche 2026, keine Verlängerung: 2031 ist rechtzeitig, 2032 zu spät. -/
+example : rechtzeitig 2026 0 2031 = true ∧ rechtzeitig 2026 0 2032 = false :=
+  ⟨(rechtzeitig_gdw 2026 0 2031).2 (by decide), (verspaetet_gdw 2026 0 2032).2 (by decide)⟩
+
 /-- Mit zulässiger Verlängerung wegen Notlage (Abs 5, höchstens zwei Jahre) ist eine Maßnahme spätestens im Jahr `b + 7` rechtzeitig (für alle `b`, `v`, `m`; Frist nach Abs 2 mit diesem einen
     Verlängerungsgrund, siehe Modellannahmen). -/
 theorem notlage_spaetestens_jahr_plus_7 (b v m : Nat) (hv : verlaengerungZulaessig .notlage v = true) (e : rechtzeitig b v m = true) : m ≤ b + 7 := by
@@ -107,11 +111,20 @@ theorem pflichtig_mono (u u' : Nat) (bewuchs : Bool) (h : u' ≤ u) (e : wiederb
   · exact Or.inl e
   · exact Or.inr (by omega)
 
+/-- Beispiel zu `pflichtig_gdw` und `pflichtig_mono`: Mit Bewuchs und 29 % Überschirmung ist wiederzubewalden, mit 30 % nicht; mit 20 % erst recht. -/
+example : wiederbewaldungspflichtig (waldzustand 29 true) = true ∧ wiederbewaldungspflichtig (waldzustand 30 true) = false ∧
+    wiederbewaldungspflichtig (waldzustand 20 true) = true :=
+  ⟨(pflichtig_gdw 29 true).2 (Or.inr (by decide)), by decide, pflichtig_mono 29 20 true (by decide) (by decide)⟩
+
 /-- § 13 Abs 8 ForstG: Mehr Wachstumsperioden machen eine gesicherte Verjüngung nie ungesichert (für alle Periodenzahlen). -/
 theorem gesichert_mono (p p' : Nat) (a g : Bool) (h : p ≤ p') (e : verjuengungGesichert p a g = true) : verjuengungGesichert p' a g = true := by
   unfold verjuengungGesichert at *
   simp only [Bool.and_eq_true, decide_eq_true_eq] at *
   exact ⟨⟨by omega, e.1.2⟩, e.2⟩
+
+/-- Beispiel zu `gesichert_mono`: Mit ausreichender Pflanzenzahl und ohne erkennbare Gefährdung ist eine Verjüngung nach zwei Wachstumsperioden nicht gesichert, nach drei schon, nach fünf also auch. -/
+example : verjuengungGesichert 2 true true = false ∧ verjuengungGesichert 5 true true = true :=
+  ⟨by decide, gesichert_mono 3 5 true true (by decide) (by decide)⟩
 
 /-! ## Großkahlhieb (§ 82 Abs 1 und 2) -/
 

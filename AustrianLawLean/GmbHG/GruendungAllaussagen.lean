@@ -132,6 +132,14 @@ theorem einzahlung_einlage_antitone (m m' : Nat) (e : Einlage) (hm : m ≤ m')
       simp only [h0, hm', hm2, ite_false, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
       omega
 
+/-- Beispiel zu `einzahlung_einlage_mono` und `einzahlung_einlage_antitone`: Auf eine Bareinlage von 10 000 Euro genügen 2 500 Euro (ein Viertel), also auch 3 000 Euro,
+    2 499,99 Euro nicht; eine Bareinlage von 50 Euro, voll eingezahlt, genügt mit dem Mindestbetrag 70 Euro und daher auch mit 1 Euro. -/
+example : einzahlungEinlageOk mindestStammeinlage (bareinlage 1000000 300000) = true ∧
+    einzahlungEinlageOk mindestStammeinlage (bareinlage 1000000 249999) = false ∧
+    einzahlungEinlageOk 100 (bareinlage 5000 5000) = true :=
+  ⟨einzahlung_einlage_mono mindestStammeinlage 1000000 0 false 250000 300000 (by decide) (by decide), by decide,
+   einzahlung_einlage_antitone 100 mindestStammeinlage _ (by decide) (by decide)⟩
+
 /-- **Satz (Einzelgründerin, genau):** Hat die einzige Einlage eine Bareinlage `B` von mindestens dem Mindestbetrag `m` (und mehr als null),
     so erfüllt die Einzahlung `x` § 10 Abs 1 (ohne Ausnahme) genau dann, wenn `x` mindestens `m` und 5 000 Euro (500 000 Cent)
     beträgt und `B ≤ 4 x` gilt. **Annahme des Modells:** `einzahlungOk` prüft keine Obergrenze `x ≤ B` (eine Einzahlung über den Nennbetrag der Einlage
