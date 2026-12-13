@@ -19,7 +19,7 @@ zitiert keinen neuen Wortlaut und verändert keine Definition. Es trifft keine A
   nie umgekehrt (`rechtsprechung_nie_strenger`).
 * **Haltepunkt (§ 97 Abs 4):** Gibt es mindestens eine Markierung, gibt es einen Haltepunkt (`haltepunkt_isSome_gdw`); er liegt für jede vorhandene Markierung mindestens so weit vom Gleis wie diese
   (`haltepunkt_fernste_ueberall`), für Andreaskreuz, Lichtzeichen und Bewachungsorgan mindestens 3 m (`haltepunkt_mindestens_3m`) und ist die Lage der Haltelinie oder des Schrankenbaums oder das Maximum aus Lage und 3 m bei den übrigen Markierungen
-  (`haltepunkt_ist_eine_marke`). Das ist die Lesart „je nachdem, was sie zuerst erreichen“ als „die vom Gleis am weitesten entfernte“ (Lesart des Moduls `EisbG.Verhalten`).
+  (`haltepunkt_ist_eine_marke`). Das ist die Lesart „je nachdem, was sie zuerst erreichen“ als die vom Gleis am weitesten entfernte Markierung (Lesart des Moduls `EisbG.Verhalten`).
 * **100 m vorher anhalten (§ 97 Abs 5):** für Lkw genau bei mehr als 7 500 kg und den drei übrigen Voraussetzungen (`haltepflicht_lkw_gdw`), monoton im Gewicht (`haltepflicht_lkw_mono`); Pkw und andere nie
   (`haltepflicht_sonstiges`); ohne eine der drei Tatsachen nie (`haltepflicht_braucht_tatsachen`).
 * **Länge und Höhe (§ 96 Abs 2 und 3):** `uebersetzen` ist genau dann ein Verbotsfall, wenn die Länge 20 m übersteigt oder bei Oberleitung die Höhe 4,00 m (`uebersetzen_verbot_gdw`); die Zustimmung
