@@ -64710,6 +64710,9 @@
       "art": "§",
       "nummer": "23",
       "dokumentnummer": "LST40035726",
+      "hash": "sha256:c707fc297e9674e640295b73ab766bfbc7d9d3b3c0066ccc53f21390ebc57b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
@@ -64722,6 +64725,9 @@
       "art": "§",
       "nummer": "17",
       "dokumentnummer": "LST40000218",
+      "hash": "sha256:1d1d322f4e63a312fa24c36938a2fe727b9ecfa76933b62bbb909470a70fe52a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/StmkLBG/Angehoerige.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
@@ -64734,6 +64740,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "LOO40024874",
+      "hash": "sha256:9bac9b6813371c60c2fd2a1b1967568ceb85d729d1383e07181d7c84aac9b32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/OoeLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
@@ -64746,6 +64755,9 @@
       "art": "§",
       "nummer": "14",
       "dokumentnummer": "LKT40017354",
+      "hash": "sha256:712b6a00f05c66be5619a9c1d95fb993dec23f5b6db79fa26a340ba7e791bf8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/KtnBStG/Fristen.lean",
         "AustrianLawLean/KtnBStG/Angehoerige.lean",
@@ -64759,6 +64771,9 @@
       "art": "§",
       "nummer": "19",
       "dokumentnummer": "LBG40020402",
+      "hash": "sha256:fef7fe8fcd83ea748e5d058d09c622c0a05abfa00dd58709a0a8a3358a4829d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
