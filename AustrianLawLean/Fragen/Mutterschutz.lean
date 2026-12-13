@@ -87,8 +87,8 @@ open MSchG.Schutzfristen in
     ist; die Kenntnis ist hier nicht Gegenstand, siehe `MSchG.Mutterschutz.kuendigung`), am 1. März nein. Der Schutz dauert „bis zum Ablauf von vier Monaten nach der Entbindung“ (§ 10
     Abs 1 MSchG); das Modell rechnet das Ende nach § 902 Abs 2 ABGB auf den entsprechenden Tag, im Februar auf
     dessen letzten Tag, also den 28. Februar 2027 (einschließlich). Ob die Gerichte den Tag so zählen oder einen
-    Tag früher enden lassen, ist offen (Issue #99). Dass das für jede Entbindung und jeden Tag gilt, beweist
-    `MSchG.SchutzfristenAllgemein.modul_gleich_tag`. -/
+    Tag früher enden lassen, ist offen (Issue #99). Dass beide Zählungen des Schutzendes im Modell für jede gültige Entbindung und jeden gültigen Tag ab 2000 übereinstimmen,
+    beweist `MSchG.SchutzfristenAllgemein.modul_gleich_tag`; dass die Grenze einschließlich ist, `MSchG.SchutzfristenAllgemein.schutz_gdw_tageszahl`. -/
 theorem frage_schutzende_februar :
     geschuetztNachEntbindungAm ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = true ∧
     geschuetztNachEntbindungAm ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = false := by

@@ -43,7 +43,7 @@ und ist dort im Parameter `angrenzendeWaldflaecheM2` umgesetzt; hier wird nur be
   halten sie aufrecht (`ausnahmeLitA_mono`). Der Kurzumtrieb trifft genau bei Umtriebszeit bis 30 Jahre, nicht auf Waldboden und fristgerechter Meldung zu; eine kürzere Umtriebszeit hält ihn aufrecht (`ausnahmeKurzumtrieb_mono`).
 * **Wald heißt: keine Ausnahme, Bewuchs, Mindestmaß (`waldeigenschaft_wald_gdw`, `waldeigenschaft_keinWald_gdw`):** Das Modell liefert genau dann „Wald“, wenn keine Ausnahme eingegeben ist, forstlicher Bewuchs vorliegt und das Mindestmaß erreicht ist;
   „kein Wald wegen einer Ausnahme“ genau dann, wenn diese Ausnahme eingegeben ist.
-* **Aufforstung: Frist und erster Tag (`aufforstung_gdw`, `aufforstung_erster_tag`, `aufforstung_monoton`):** Für jedes gültige Datum ab 2000 unterliegt die Aufforstung dem Gesetz genau an den Tagen nach dem Ende der Zehnjahresfrist; der Tag des
+* **Aufforstung: Frist und erster Tag (`aufforstung_gdw`, `aufforstung_erster_tag`, `aufforstung_monoton`):** Für jedes gültige Datum ab 2000 unterliegt die Aufforstung dem Gesetz (im Modell von `neubewaldungUnterliegt`, ohne die Vorverlagerung des IV. Abschnitts nach § 4 Abs 1 Satz 2, siehe „Nicht modelliert“) genau an den Tagen nach dem Ende der Zehnjahresfrist; der Tag des
   Fristendes selbst noch nicht, der Folgetag ja, und was einmal gilt, gilt an jedem späteren Tag. Das Fristende liegt im selben Monat zehn Jahre später, höchstens am selben Tag, und fällt bei einer Durchführung am 29. Februar auf den
   28. Februar, wenn das Zieljahr kein Schaltjahr ist (`aufforstung_fristende`, `aufforstung_fristende_gueltig`).
 * **Naturverjüngung genau bei 50 % und der Mindesthöhe (`naturverjuengung_gdw`, `naturverjuengung_mono`):** Beide Bedingungen sind „mindestens“; eine abweichend festgelegte, niedrigere Mindesthöhe (Abs 1a; der Wortlaut des Abs 1a ist hier nicht zitiert, der Satz setzt nur `m2 ≤ m1` voraus) lässt das Gesetz nie später gelten.
@@ -52,7 +52,7 @@ und ist dort im Parameter `angrenzendeWaldflaecheM2` umgesetzt; hier wird nur be
 
 ## Nicht modelliert
 
-Wie in `ForstG.Wald`. Zusätzlich: Ob die Zehnjahresfrist des Abs 1 Z 1 nach der Klemmregel gerechnet wird (Lesart, siehe Modellannahmen); Daten vor 2000 (Tageszählung).
+Wie in `ForstG.Wald`. Zusätzlich: § 4 Abs 1 Satz 2 ForstG (die Bestimmungen des IV. Abschnitts, Waldschutz, sind „jedoch bereits ab dem Vorhandensein des Bewuchses anzuwenden“): Die Sätze über das Ende der Zehnjahresfrist und die Naturverjüngung (`aufforstung_gdw`, `aufforstung_erster_tag`, `naturverjuengung_gdw`) betreffen nur den Eintritt der Anwendung des Gesetzes im Übrigen, nicht diese frühere Anwendung des IV. Abschnitts; ferner, ob die Zehnjahresfrist des Abs 1 Z 1 nach der Klemmregel gerechnet wird (Lesart, siehe Modellannahmen); Daten vor 2000 (Tageszählung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -188,7 +188,7 @@ example :
     Datum.plusJahre ⟨2096, 2, 29⟩ 10 = ⟨2106, 2, 28⟩ := by decide
 
 /-- § 4 Abs 1 Z 1 ForstG (Lesart der Frist, siehe Modellannahmen): Für gültige Daten ab 2000 unterliegt die Aufforstung dem Gesetz genau dann, wenn der Tag `heute` nach dem Ende der Zehnjahresfrist liegt
-    (Tageszählung: `toTag (plusJahre d 10) < toTag heute`). Die Höhe `mh` der Naturverjüngung spielt hier keine Rolle. -/
+    (Tageszählung: `toTag (plusJahre d 10) < toTag heute`). Die Höhe `mh` der Naturverjüngung spielt hier keine Rolle. Die Vorverlagerung des IV. Abschnitts (§ 4 Abs 1 Satz 2) ist nicht modelliert. -/
 theorem aufforstung_gdw (d heute : Datum) (mh : Nat) (hd : d.gueltig = true) (hh : heute.gueltig = true)
     (h2000 : 2000 ≤ d.jahr) (hh2000 : 2000 ≤ heute.jahr) :
     neubewaldungUnterliegt (.aufforstung d) mh heute = true ↔

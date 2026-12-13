@@ -19,12 +19,12 @@ für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docst
 * **Verkehrsabsetzbetrag und Pensionistenabsetzbetrag (`vab_nie_mehr_verlust_als_mehreinkommen`, `pab_nie_mehr_verlust_als_mehreinkommen`):**
   Für die Beträge 2026 und 2027 verliert man durch ein höheres Einkommen vom Verkehrsabsetzbetrag (mit Erhöhung und
   Zuschlag zusammen) und vom Pensionistenabsetzbetrag (erhöht und einfach) nie mehr, als das Einkommen steigt (Lesart des Einschleifens, Rundung nach Annahme des Moduls).
-* **Unterhaltsabsetzbetrag bei Teilzahlung (`uabErfuellteMonate_*`):** Die Zahl der erfüllten Monate ist höchstens zwölf, wächst mit der Zahlung,
-  ist null unter einem vollen Monatsbetrag, zwölf genau ab zwölf vollen Monatsbeträgen und nie größer als die gezahlten vollen Monatsbeträge.
+* **Unterhaltsabsetzbetrag bei Teilzahlung (`uabErfuellteMonate_*`):** Die Zahl der erfüllten Monate ist höchstens zwölf, sinkt mit der Zahlung nie,
+  ist null unter einem vollen Monatsbetrag (bei Monatsbetrag über null), zwölf ab zwölf vollen Monatsbeträgen und nie größer als die gezahlten vollen Monatsbeträge.
 * **Kindermehrbetrag (`kindermehrbetrag_*`):** Tarifsteuer und Kindermehrbetrag ergeben zusammen genau 700 Euro je Kind, solange der Anspruch
   besteht, mindestens ein Kind da ist und die Tarifsteuer darunter liegt; ab 700 Euro je Kind Tarifsteuer ist er null.
 * **SV-Rückerstattung (`svRueckerstattung_*`):** Sie übersteigt weder den Deckel noch die negative Steuer, ist ohne negative Steuer null
-  und wächst mit den Beiträgen. Bewiesen sind nur diese Einzelgrenzen; dass Erstattung des Alleinverdienerabsetzbetrags und SV-Rückerstattung zusammen die
+  und sinkt mit den Beiträgen nie. Bewiesen sind nur diese Einzelgrenzen; dass Erstattung des Alleinverdienerabsetzbetrags und SV-Rückerstattung zusammen die
   negative Steuer nicht übersteigen, ist nicht bewiesen. Die Rückerstattung rundet ab (`p * sv / 100`).
 
 ## Nicht modelliert

@@ -39,7 +39,7 @@ die Suchen dazu stehen in `MSchG.Schutzfristen`, Issue #99).
   Das trägt auch Monatsenden: Bei der Entbindung am 31. Oktober endet der Schutz am 28. Februar (29. im
   Schaltjahr: `modul_gleich_tag_schaltjahr`), nicht am 1. März (`modul_gleich_tag_beispiel`).
 * **Das Ende ist an der Tageszahl scharf (`schutz_gdw_tageszahl`):** Der Schutz besteht am Tag `k` genau dann,
-  wenn `toTag k ≤ toTag (plusMonate b 4)`; die Grenze ist also einschließlich.
+  wenn `toTag k ≤ toTag (plusMonate b 4)`; die Grenze ist also einschließlich. Gilt für gültige Daten ab 2000 und für Tage `k` nach der Entbindung (davor ist der Schutz nicht Gegenstand; ohne Dienstgeberkenntnis, Lesart des Fristendes: Issue #99).
 * **Kein Wiederaufleben, spätere Entbindung nicht früher (`schutz_endet_endgueltig`, `schutzende_mono`):** Wer
   an einem Tag nicht mehr geschützt ist, ist es an keinem späteren; für die spätere Entbindung
   liegt das Ende nicht früher: Ein Tag, an dem die frühere Entbindung noch geschützt ist, ist es auch für die
@@ -202,7 +202,9 @@ theorem modul_gleich_tag (b k : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.
     simp [h4]
 
 /-- **Das Ende ist an der Tageszahl scharf:** Der Schutz nach § 10 Abs 1 MSchG besteht am Tag `k` genau dann,
-    wenn die Tageszahl von `k` nicht größer ist als die des Tages `plusMonate b 4` (einschließlich). -/
+    wenn die Tageszahl von `k` nicht größer ist als die des Tages `plusMonate b 4` (einschließlich). Das Modell nimmt `k` nach der
+    Entbindung an: Für Tage vor der Entbindung liefert der Satz „geschützt“, was hier nicht Gegenstand ist; die Kenntnis des
+    Dienstgebers und die Lesart des Fristendes (Issue #99) stehen unter „Nicht modelliert“ bzw. im Kopf. -/
 theorem schutz_gdw_tageszahl (b k : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr)
     (hk : k.gueltig = true) (hk2 : 2000 ≤ k.jahr) :
     Schutzfristen.geschuetztNachEntbindungAm b k = true ↔ toTag k ≤ toTag (plusMonate b 4) := by
@@ -224,7 +226,7 @@ theorem schutz_endet_endgueltig (b k k' : Datum) (hb : b.gueltig = true) (h2 : 2
     rw [h] at this
     exact absurd this (by decide)
 
-/-- **Wer später entbindet, ist nicht kürzer geschützt:** Liegt die Entbindung `b` nicht nach `b'`, so ist jeder
+/-- **Wer später entbindet, hat ein nicht früheres Schutzende (nicht: eine nicht kürzere Schutzdauer):** Liegt die Entbindung `b` nicht nach `b'`, so ist jeder
     Tag, an dem die Entbindung `b` geschützt ist, auch für `b'` geschützt (das Ende `plusMonate b' 4` liegt nicht
     vor `plusMonate b 4`; mit der Klemmregel kann es gleich liegen, `Datum.plusMonate_nicht_streng`). Der Satz
     sagt nichts über Tage vor der Entbindung `b'` (das Modell nimmt `k` nach der Entbindung an). -/
