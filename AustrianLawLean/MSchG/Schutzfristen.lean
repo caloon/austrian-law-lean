@@ -434,6 +434,7 @@ theorem schutzfristen_randfaelle :
     schutzfristNachTage false 57 = 112 ∧
     karenzEnde ⟨⟨2026, 10, 14⟩, ⟨2026, 10, 14⟩, false, 0⟩
       (Mutterschutz.karenzEndeLebensmonat true false) = ⟨2028, 10, 13⟩ ∧
+    karenzEnde ⟨⟨2026, 10, 14⟩, ⟨2026, 10, 10⟩, false, 0⟩ 22 = ⟨2028, 8, 9⟩ ∧
     karenzEnde ⟨⟨2026, 4, 30⟩, ⟨2026, 4, 30⟩, false, 0⟩ 22 = ⟨2028, 2, 28⟩ ∧
     karenzEnde ⟨⟨2027, 4, 30⟩, ⟨2027, 4, 30⟩, false, 0⟩ 22 = ⟨2029, 2, 27⟩ ∧
     volleMonateSeit ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = 0 ∧

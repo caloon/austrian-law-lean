@@ -77,8 +77,8 @@ in eigener Form bewiesen (`DSG.Grundrecht.interesseBesteht_exakt`, `IFG.Geheimha
   (etwa `offen` je Stufe einer Schablone) ist nicht allgemein bewiesen.
 * Gesetze der Ordnung (reflexiv, transitiv) sind nicht Teil der Schnittstelle; `Grundlagen.Wertung` beweist sie für
   `Wertung` (`halbordnung`).
-* `Verfeinerbar.Entschieden` eines Eingabetyps (Lage, Paar, Belegung) benutzt nur `Vollstaendig`. Die älteren Fach-Module
-  (DSG, IFG, StGB, Fund und andere) haben die Instanz, aber noch keinen `Vollstaendig`-Satz; er wäre über `Exakt.vollstaendig`
+* `Verfeinerbar.Entschieden` eines Eingabetyps (Lage, Paar, Belegung) benutzt nur `Vollstaendig`. Nicht jedes ältere
+  Fach-Modul hat schon einen `Vollstaendig`-Satz (der Stand wandert, siehe Issue #948); er wäre über `Exakt.vollstaendig`
   zu haben, braucht aber je Modul den Nachweis, dass Entschiedenes bei Verfeinerung unverändert bleibt.
 * Die Kombinatoren decken nicht jede Verknüpfung: `Exakt.prod_und` und `Exakt.prod_oder` brauchen getrennte Eingaben. Teilen
   zwei Teile dieselbe Wertung, muss das Modul sie über `Exakt.zerlegt` oder von Hand zusammenführen.

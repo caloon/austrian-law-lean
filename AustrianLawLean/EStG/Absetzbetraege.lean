@@ -709,7 +709,10 @@ theorem beispiel_negativsteuer_2026 :
 /-- Grenz- und Zweigbeispiele für Jahreszahlen, Familienbonus-Aufteilungen (§ 33 Abs 3a),
     AVAB/AEAB-Anspruch (§ 33 Abs 4 Z 1 und 2), Pendlereuro (§ 33 Abs 5 Z 4), Abzugsreihenfolge
     (§ 33 Abs 2), AVAB-Erstattung (§ 33 Abs 8 Z 1), SV-Deckel (§ 33 Abs 8 Z 2) und
-    Kindermehrbetrag (§ 33 Abs 7 in der Modellformel; Auslegungsfrage siehe Issue #980). -/
+    Kindermehrbetrag (§ 33 Abs 7 in der Modellformel; Auslegungsfrage siehe Issue #980). *Vorbehalt:* Die Zwei-Kinder-Werte
+    (80 000 Cent ergibt 60 000, 139 999 ergibt 1) halten die Modellformel „700 Euro je Kind“ fest; der Wortlaut „Einkommensteuer
+    unter 700 Euro“ allein sagt das nicht, die ErläutRV 190 BlgNR XXVI. GP (Zu Z 11 lit f, Beispiel 2, damals 250 Euro) stützen es.
+    Wird #980 anders entschieden, ändern sich diese Werte, nicht die übrigen. -/
 theorem absetzbetraege_randfaelle :
     betraege2026.jahr = 2026 ∧
     betraege2027.jahr = 2027 ∧
@@ -746,6 +749,7 @@ theorem absetzbetraege_randfaelle :
     steuerNachAbsetzbetraegen 300000 200016 61200 = 38784 ∧
     steuerUmgekehrteReihenfolge 50000 200016 61200 = -11200 ∧
     steuerUmgekehrteReihenfolge 61200 200016 61200 = 0 ∧
+    steuerUmgekehrteReihenfolge 61201 200016 61200 = 0 ∧
     steuerUmgekehrteReihenfolge 300000 200016 61200 = 38784 ∧
     avabErstattungCent 0 61200 = 0 ∧
     avabErstattungCent (-1) 61200 = 1 ∧
