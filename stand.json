@@ -43164,7 +43164,8 @@
       "nummer": "7",
       "dokumentnummer": "NOR40264621",
       "dateien": [
-        "AustrianLawLean/SchOG/Schulversuche.lean"
+        "AustrianLawLean/SchOG/Schulversuche.lean",
+        "AustrianLawLean/SchOG/SchulversucheAllaussagen.lean"
       ]
     },
     {
@@ -47441,7 +47442,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40172239",
       "dateien": [
-        "AustrianLawLean/FSG/Pruefung.lean"
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
     },
     {
@@ -47451,7 +47453,8 @@
       "nummer": "11",
       "dokumentnummer": "NOR40277401",
       "dateien": [
-        "AustrianLawLean/FSG/Pruefung.lean"
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
     },
     {
@@ -47461,7 +47464,8 @@
       "nummer": "12",
       "dokumentnummer": "NOR40277338",
       "dateien": [
-        "AustrianLawLean/FSG/Pruefung.lean"
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
     },
     {
@@ -47471,7 +47475,8 @@
       "nummer": "13",
       "dokumentnummer": "NOR40277339",
       "dateien": [
-        "AustrianLawLean/FSG/Pruefung.lean"
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
     },
     {
@@ -61935,7 +61940,8 @@
       "norm": "FSG 1997 §10",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/FSG/Pruefung.lean"
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
     },
     {
@@ -61951,7 +61957,8 @@
       "norm": "FSG 1997 §13",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/FSG/Pruefung.lean"
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
     },
     {
