@@ -153,7 +153,7 @@ theorem kostenbeitrag_ub_monoton_hoechstbetrag (h1 h2 ub k1 k2 : Nat) (hh : h1 �
   simp [hoechstKostenbeitragUnverfallbarkeit] at e1 e2
   omega
 
-/-- Scharfe Stelle für jeden Höchstbetrag `h`: Ab einem Unverfallbarkeitsbetrag von `100 * h` Cent ist das Ergebnis `h`;
+/-- Scharfe Stelle für jeden Höchstbetrag `h` (ausgewiesen: entfaltet die Definition): Ab einem Unverfallbarkeitsbetrag von `100 * h` Cent ist das Ergebnis `h`;
     darunter ist es der abgerundete Prozentsatz. Der Höchstbetrag kürzt erst ab `100 * (h + 1)` Cent wirklich: von
     `100 * h` bis `100 * h + 99` ist der abgerundete Prozentsatz ebenfalls `h`. -/
 theorem kostenbeitrag_ub_scharf (h ub : Nat) :
@@ -162,7 +162,7 @@ theorem kostenbeitrag_ub_scharf (h ub : Nat) :
   constructor <;> intro hh <;> simp [hoechstKostenbeitragUnverfallbarkeit] <;> omega
 
 /-- Der Höchstbetrag ist der größte Cent-Betrag, der 1,0 vH nicht übersteigt und den Höchstbetrag einhält
-    (Abrundung als Lesart: „höchstens“ in ganzen Cent). -/
+    (Abrundung als Lesart: „höchstens“ in ganzen Cent; ausgewiesen: Kennzeichnung des Ergebnisses von `min` und Abrundung). -/
 theorem kostenbeitrag_ub_groesster (h ub k : Nat) (hk : hoechstKostenbeitragUnverfallbarkeit (some h) ub = some k) :
     k * 100 ≤ ub ∧ k ≤ h ∧ ∀ m, m * 100 ≤ ub → m ≤ h → m ≤ k := by
   simp [hoechstKostenbeitragUnverfallbarkeit] at hk
@@ -182,7 +182,7 @@ theorem beitragsfrei_halber_satz (h x : Nat) :
   have : 2 * x / 200 = x / 100 := by omega
   rw [this]
 
-/-- Beitragsfreie Anwartschaft (Abs 3): scharfe Stelle für jeden Höchstbetrag `h`; ab einer Deckungsrückstellung von
+/-- Beitragsfreie Anwartschaft (Abs 3): scharfe Stelle für jeden Höchstbetrag `h` (ausgewiesen: entfaltet die Definition); ab einer Deckungsrückstellung von
     `200 * h` Cent ist das Ergebnis `h` (gekürzt wird erst ab `200 * (h + 1)` Cent). -/
 theorem kostenbeitrag_beitragsfrei_scharf (h d : Nat) :
     (200 * h ≤ d → hoechstKostenbeitragBeitragsfrei (some h) d = some h) ∧

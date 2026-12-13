@@ -72,6 +72,7 @@ theorem frage_nachtruhe_unwetter :
 
 /-- **Frage:** Ich arbeite neun Stunden am Tag und habe zwei Pausen zu je 15 Minuten. Reicht das für die vorgeschriebene Ruhepause?
     **Antwort:** Nein, wenn kein Grund nach Satz 2 vorliegt und keine andere Teilung zugelassen ist. Ab mehr als sechs Stunden Tagesarbeitszeit ist eine Ruhepause von mindestens einer halben Stunde vorgeschrieben (§ 162 Satz 1 LAG).
+    Das Modell rechnet kürzere Pausen nicht zusammen (**Lesart**: Satz 1 nennt „eine Ruhepause von mindestens einer halben Stunde“, und Satz 2 lässt zwei Viertelstunden nur unter den dort genannten Bedingungen zu; Rechtsprechung dazu im RIS nicht gefunden).
     Zwei Pausen von je einer Viertelstunde lässt Satz 2 anstelle der halbstündigen Pause zu, wenn es im Interesse der Arbeitnehmerinnen und Arbeitnehmer des Betriebes gelegen oder aus betrieblichen Gründen notwendig ist (im zweiten Teil des Satzes unten als gegeben angenommen); dann genügen sie.
     Eine andere Teilung durch Kollektivvertrag oder Betriebsvereinbarung (Satz 3) ist nicht modelliert. -/
 theorem frage_ruhepause_zwei_mal_15 :

@@ -31,7 +31,7 @@ Abs 2 („binnen zwei Wochen“) und § 107 (Hemmung durch die tagungsfreie Zeit
   (`wochenfrist_wochentag`), ihre Länge in Tagen steht fest. Für die acht Wochen des § 26 Abs 7 gilt das nur in der Rechnung ohne
   § 107 (`vorberatungSpaetestens`); mit der Hemmung (`vorberatungSpaetestensGehemmt`, Lesart) nicht (`hemmung_wochentag_beispiel`).
 * **Volksbegehren (§ 24 Abs 2), Rechnung ohne § 107:** die zweistufige Rechnung (ein Monat, dann vier weitere) endet nie später und
-  höchstens zwei Tage früher als eine Gesamtfrist von fünf Monaten (`zweistufig_hoechstens_zwei_tage`). Das ersetzt die Aussage „höchstens zwei Tage“ im
+  höchstens zwei Tage früher als eine Gesamtfrist von fünf Monaten (`zweistufig_hoechstens_zwei_tage`). Das ersetzt die Aussage »höchstens zwei Tage« im
   Kommentar zu `zweistufig_gegen_fuenf_monate` (Einzelfall) durch einen Beweis. Beide Rechnungen sind Lesarten (siehe `Fristen`). Mit der
   Hemmung nach § 107 (`volksbegehrenBerichtGehemmt`) gilt das nicht: `zweistufig_gehemmt_spaeter` zeigt ein Datum, an dem die zweistufige
   Rechnung einen Tag nach der Gesamtfrist von fünf Monaten (ebenfalls gehemmt) endet.
@@ -50,9 +50,9 @@ dieses Moduls sind Aussagen über das Modell (Rechnung mit Tageszahlen), keine R
   gezählt oder tagungsfrei. Schon bei einer Frist von 25 Monaten mit einer Pause von 61 Tagen kann die Grenze erreicht werden:
   `endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 25` liefert den 20. August 2029, einen Tag mitten in der Sommerpause des Beispiels und zu früh
   (`deckel_mit_sommerpause`). Die Sätze `endeMitHemmung_nicht_frueher` und `ende_nie_in_der_pause` bleiben richtig, sie sagen es nur so:
-  „nie in der Pause“ gilt außerhalb der Grenze. Für die Fristen von sechs Monaten oder weniger, die das Modul `Fristen` in Beispielen
+  »nie in der Pause« gilt außerhalb der Grenze. Für die Fristen von sechs Monaten oder weniger, die das Modul `Fristen` in Beispielen
   rechnet, liegt die Grenze bei normalen Pausen weit entfernt (im Beispiel 6 Monate + 61 Tage ≈ 250 Schritte).
-* **Die „höchstens zwei Tage“ des Volksbegehrens stimmen in der Rechnung ohne § 107 für jedes Datum** (`zweistufig_hoechstens_zwei_tage`), nicht
+* **Die »höchstens zwei Tage« des Volksbegehrens stimmen in der Rechnung ohne § 107 für jedes Datum** (`zweistufig_hoechstens_zwei_tage`), nicht
   nur am 31. Jänner. Mit der Hemmung (Lesart des Moduls `Fristen`) kann die zweistufige Rechnung später enden als die Gesamtfrist
   (`zweistufig_gehemmt_spaeter`).
 
@@ -296,7 +296,9 @@ example :
 /-- **Der erste Tag, an dem nach § 26 Abs 7 verlangt werden kann,** ist für jede Zuweisung (gültiges Datum ab 2000) und jede
     tagungsfreie Zeit der Tag nach dem Ende der (gehemmten) Sechsmonatsfrist: Am Fristende selbst noch nicht, am Folgetag schon
     (jeweils ohne begonnene Vorberatung, `beginn = none`). Lesart des Moduls `Fristen` (der Tag der Zuweisung zählt nicht mit; das
-    Fristende ist noch Teil der Frist). -/
+    Fristende ist noch Teil der Frist). Das Fristende ist das von `endeMitHemmung`, also mit der Zählgrenze von 800 Schritten (bei so langen
+    tagungsfreien Zeiten, dass sie erreicht wird, ist es zu früh: `deckel_mit_sommerpause`); ob an einem Tag der tagungsfreien Zeit selbst
+    verlangt werden kann, sagt der Satz nicht. -/
 theorem vorberatung_erster_tag (frei : Datum → Bool) (zuweisung : Datum) (hz : Brauchbar zuweisung) :
     vorberatungVerlangbar frei zuweisung (Datum.folgetag (endeMitHemmung frei zuweisung 6)) none = true ∧
     vorberatungVerlangbar frei zuweisung (endeMitHemmung frei zuweisung 6) none = false := by

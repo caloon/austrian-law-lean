@@ -51,7 +51,7 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 ## Befunde
 
 * **Die Feiertage sind dieselben dreizehn wie im ARG (`feiertage_wie_arg`):** § 163 Abs 7 LAG und § 7 Abs 2 ARG nennen dieselben Tage;
-  das Modell verwendet `ARG.Feiertage.istFeiertag` (Delegation, kein eigener Beweis der Feiertagsliste). Der Karfreitag ist kein Feiertag (`karfreitag_kein_feiertag_lag`).
+  das Modell verwendet `ARG.Feiertage.istFeiertag` (Delegation, kein eigener Beweis der Feiertagsliste; `feiertage_abs7_2027` stellt die dreizehn Tage des Jahres 2027 gegen den Wortlaut des Abs 7). Der Karfreitag ist kein Feiertag (`karfreitag_kein_feiertag_lag`).
 * **Eine Verkürzung der Nachtruhe ist ausgleichspflichtig (`nachtruhe_verkuerzung_ausgleich`):** Wer nach dem Ausnahmegrund nur neun
   Stunden Nachtruhe hat, bekommt zwei Stunden mehr Ruhezeit in den folgenden Tagen (Lesart „entsprechend“ = in gleichem Ausmaß).
 * **Die Ruhepause von mindestens einer halben Stunde ist erst über sechs Stunden Tagesarbeitszeit nötig (`ruhepause_grenze`):** Bei
@@ -65,9 +65,9 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
   Nachtruhe und Ausgleich einander auf elf Stunden (`nachtruhe_ausreichend_gdw`, `nachtruhe_ausgleich_summe`, `nachtruhe_verletzt_gdw`).
   Bei mehr als sechs Stunden Tagesarbeitszeit zählt ohne erlaubte Teilung nur eine einzelne Pause von mindestens 30 Minuten (Lesart: kürzere Pausen werden nicht zusammengezählt), bis sechs Stunden genügt jede Pausenfolge; die Teilung und weitere Pausen schaden nie
   (`ruhepause_ohne_teilung_gdw`, `ruhepause_teilung_schadet_nicht`, `ruhepause_weitere_pause_schadet_nicht`). Beim Schichtplan (Abs 4 als gegeben) ist die Summe der Kürzungen unter
-  36 Stunden durch die Summe der Überschreitungen ausgeglichen (`schicht_ok_gdw`, `schicht_kuerzung_braucht_ausgleich`).
-  Die Sätze `…_gdw`, `schicht_laenge`, `istFeiertagImLand_abs7` und `sonstigerFeiertag_kvErsatz` sind ausgewiesen: Sie entfalten die Definitionen; die Folgerungen stehen in den Sätzen über Summen und Monotonie.
-* **Wochenendruhe und Sonntag (Lesart, `wochenendruhe_36h_deckt_sonntag`):** Liest man „in die der Sonntag zu fallen hat“ als „der ganze Sonntag“,
+  36 Stunden höchstens so groß wie die Summe der Überschreitungen (`schicht_ok_gdw`, `schicht_kuerzung_braucht_ausgleich`).
+  Die Sätze `…_gdw`, `nachtruhe_ausgleich_summe`, `ruhepause_halbe_stunde_genuegt`, `schicht_laenge`, `istFeiertagImLand_abs7`, `sonstigerFeiertag_kvErsatz` und `sonstigerFeiertag_tabelle` sind ausgewiesen: Sie entfalten die Definitionen; die Folgerungen stehen in den Sätzen über Summen und Monotonie.
+* **Wochenendruhe und Sonntag (Lesart, `wochenendruhe_36h_deckt_sonntag`):** Liest man „in die der Sonntag zu fallen hat“ als »der ganze Sonntag«,
   deckt eine Ruhe von genau 36 Stunden den Sonntag nur bei Beginn zwischen Samstag 12 Uhr und 18 Uhr; ein Beginn vor 12 Uhr erfüllt die
   Frist von 18 Uhr, aber nicht diese Lesart.
 * **Länder (Issue #180):** Ein Feiertag nach Abs 7 gilt überall (`istFeiertagImLand_abs7`); in Wien, Salzburg und Tirol ist ein Tag im Modell für jedes Datum genau dann
@@ -226,7 +226,7 @@ theorem ruhepause_weitere_pause_schadet_nicht (t : Nat) (b : Bool) (q pausen : L
     omega
 
 /-- Allaussage (§ 162 Satz 1): Bis zu sechs Stunden Tagesarbeitszeit ist keine Pause nötig, was auch immer geboten wird; darüber
-    genügt „keine Pause“ nie. -/
+    genügt »keine Pause« nie. -/
 theorem ruhepause_ohne_pause_gdw (t : Nat) (b : Bool) : ruhepauseGenuegt t b [] = true ↔ t ≤ 360 := by
   simp [ruhepauseGenuegt]
 
@@ -254,7 +254,7 @@ theorem wochenendruhe_gdw (d b : Nat) (s : Bool) :
   simp [wochenendruheGewaehrt, and_assoc]
 
 /-- Allaussage (§ 163 Abs 1 Satz 1, **Lesart**: „in die der Sonntag zu fallen hat“ heißt, der ganze Sonntag liegt in der Ruhezeit; der Wortlaut
-    sagt „zu fallen“, nicht „ganz“): Beginnt eine Ruhezeit von genau 36 Stunden spätestens Samstag um 18 Uhr (`b` in Minuten seit Samstag
+    sagt „zu fallen“, nicht »ganz«): Beginnt eine Ruhezeit von genau 36 Stunden spätestens Samstag um 18 Uhr (`b` in Minuten seit Samstag
     0 Uhr, Sonntag also von Minute 1440 bis 2880), so liegt der ganze Sonntag darin genau dann, wenn sie frühestens Samstag um 12 Uhr
     (Minute 720) beginnt. Eine 36-stündige Ruhe ab Samstag 6 Uhr deckt nur die ersten 18 Stunden des Sonntags (bis 24 Uhr fehlen 6), obwohl sie vor der Grenze von 18 Uhr beginnt
     (das Modell fragt deshalb `sonntagEnthalten` getrennt, es folgt nicht aus Dauer und Beginn). -/
@@ -337,6 +337,16 @@ theorem karfreitag_kein_feiertag_lag :
     istFeiertag ⟨2027, 3, 26⟩ = false ∧ istFeiertag ⟨2027, 3, 29⟩ = true ∧ istFeiertag ⟨2027, 5, 1⟩ = true ∧
     istFeiertag ⟨2027, 12, 26⟩ = true ∧ istFeiertag ⟨2027, 12, 27⟩ = false := by decide
 
+/-- Review PR #925: Die dreizehn Feiertage des § 163 Abs 7 LAG im Jahr 2027 (1. Jänner, 6. Jänner, Ostermontag 29. März, 1. Mai, Christi Himmelfahrt
+    6. Mai, Pfingstmontag 17. Mai, Fronleichnam 27. Mai, 15. August, 26. Oktober, 1. November, 8. Dezember, 25. und 26. Dezember) sind alle Feiertage im Modell,
+    und im ganzen Jahr 2027 gibt es genau diese dreizehn (beidseitig; die Delegation an `ARG.Feiertage.istFeiertag` ist kein eigener Beweis der Liste, siehe oben,
+    der Satz stellt aber den Wortlaut des Abs 7 für ein Jahr gegen das Modell). -/
+theorem feiertage_abs7_2027 :
+    [⟨2027, 1, 1⟩, ⟨2027, 1, 6⟩, ⟨2027, 3, 29⟩, ⟨2027, 5, 1⟩, ⟨2027, 5, 6⟩, ⟨2027, 5, 17⟩, ⟨2027, 5, 27⟩, ⟨2027, 8, 15⟩,
+      ⟨2027, 10, 26⟩, ⟨2027, 11, 1⟩, ⟨2027, 12, 8⟩, ⟨2027, 12, 25⟩, ⟨2027, 12, 26⟩].all istFeiertag = true ∧
+    ((List.range 365).filter fun i => istFeiertag (Datum.plusTage ⟨2027, 1, 1⟩ i)).length = 13 := by
+  decide +kernel
+
 /-- § 163 Abs 8 Satz 3 LAG: Ist der Tag ein „sonstiger Feiertag“, der in den Landarbeitsordnungen (Ausführungsgesetzen zum LAG 1984) bis 31. 12. 2019
     vorgesehen war und im Bundesland aufrecht bleibt? Burgenland 11. 11., Kärnten 19. 3. und 10. 10., Niederösterreich 15. 11., Oberösterreich 29. 6.,
     Steiermark 19. 3. und 29. 6.; Salzburg, Tirol, Wien keine (Quellen im Dateikopf). Vorarlberg: „das Fest des örtlichen Kirchenpatrones“
@@ -373,6 +383,32 @@ theorem sonstige_feiertage_je_land :
     istFeiertagImLand .vorarlberg false ⟨2027, 6, 29⟩ = none ∧ istFeiertagImLand .vorarlberg false ⟨2027, 5, 1⟩ = some true ∧
     istFeiertagImLand .wien false ⟨2027, 5, 1⟩ = some true := by decide
 
+/-- Allaussage (§ 163 Abs 8 Satz 3, ausgewiesen: entfaltet `sonstigerFeiertag`; Review PR #925): Ohne Ersatz durch Kollektivvertrag ist ein Tag in
+    Burgenland, Kärnten, Niederösterreich, Oberösterreich und Steiermark genau dann ein sonstiger Feiertag, wenn **Monat und Tag** beide zu einem
+    der oben genannten Daten passen (nicht schon der Monat oder schon der Tag allein), und in Wien, Salzburg und Tirol nie. -/
+theorem sonstigerFeiertag_tabelle (d : Datum) :
+    (sonstigerFeiertag .burgenland false d = some true ↔ d.monat = 11 ∧ d.tag = 11) ∧
+    (sonstigerFeiertag .kaernten false d = some true ↔ (d.monat = 3 ∧ d.tag = 19) ∨ (d.monat = 10 ∧ d.tag = 10)) ∧
+    (sonstigerFeiertag .niederoesterreich false d = some true ↔ d.monat = 11 ∧ d.tag = 15) ∧
+    (sonstigerFeiertag .oberoesterreich false d = some true ↔ d.monat = 6 ∧ d.tag = 29) ∧
+    (sonstigerFeiertag .steiermark false d = some true ↔ (d.monat = 3 ∧ d.tag = 19) ∨ (d.monat = 6 ∧ d.tag = 29)) ∧
+    (∀ l, (l = .wien ∨ l = .salzburg ∨ l = .tirol) → sonstigerFeiertag l false d = some false) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · intro l hl; rcases hl with rfl | rfl | rfl <;> simp [sonstigerFeiertag]
+
+/-- Beispiel zu `sonstigerFeiertag_tabelle` (Nachbartage, keine Feiertage nach Abs 7): Im Burgenland ist weder der 12. November noch der 11. Oktober 2027
+    ein Feiertag; in der Steiermark weder der 20. März noch der 30. Juni noch der 11. November; in Kärnten weder der 10. November noch der 11. Oktober. -/
+example :
+    istFeiertagImLand .burgenland false ⟨2027, 11, 12⟩ = some false ∧ istFeiertagImLand .burgenland false ⟨2027, 10, 11⟩ = some false ∧
+    istFeiertagImLand .steiermark false ⟨2027, 3, 20⟩ = some false ∧ istFeiertagImLand .steiermark false ⟨2027, 6, 30⟩ = some false ∧
+    istFeiertagImLand .steiermark false ⟨2027, 11, 11⟩ = some false ∧
+    istFeiertagImLand .kaernten false ⟨2027, 11, 10⟩ = some false ∧ istFeiertagImLand .kaernten false ⟨2027, 10, 11⟩ = some false := by decide
+
 /-- Allaussage (§ 163 Abs 7 und 8 Satz 3): Ein Feiertag nach Abs 7 gilt in jedem Bundesland und mit jedem Kollektivvertrag als Feiertag
     (`some true`); ein Kollektivvertrags-Ersatz nach Satz 4 betrifft nur die sonstigen Feiertage. -/
 theorem istFeiertagImLand_abs7 (l : Bundesland) (k : Bool) (d : Datum) (h : istFeiertag d = true) :
@@ -392,7 +428,7 @@ theorem istFeiertagImLand_ohne_zusatz (l : Bundesland) (k : Bool) (d : Datum)
   rcases hl with rfl | rfl | rfl <;> cases k <;> cases h : istFeiertag d <;> simp [istFeiertagImLand, sonstigerFeiertag, h]
 
 /-- Allaussage (Aussage über das Modell, nicht über das Recht): Außer in Vorarlberg (Kirchenpatrons-Fest, Ort nicht modelliert) antwortet `istFeiertagImLand` für jedes
-    Datum eindeutig, nie mit „weiß das Modell nicht“ (`none`). -/
+    Datum eindeutig, nie mit »weiß das Modell nicht« (`none`). -/
 theorem istFeiertagImLand_bestimmt (l : Bundesland) (k : Bool) (d : Datum) (hl : l ≠ .vorarlberg) :
     (istFeiertagImLand l k d).isSome = true := by
   cases h : istFeiertag d <;> cases l <;> cases k <;> simp_all [istFeiertagImLand, sonstigerFeiertag]
