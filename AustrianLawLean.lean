@@ -1492,3 +1492,11 @@ import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.GemeindeAbg.GemeindegrundbenuetzungAllaussagen
 import AustrianLawLean.LandesAbg.UmlagenAllaussagen
+import AustrianLawLean.Fragen.Jagdabgaben
+import AustrianLawLean.Fragen.Naturabgaben
+import AustrianLawLean.Fragen.Sonderabgaben
+import AustrianLawLean.Fragen.Verwaltungsabgaben
+import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
+import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
+import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
+import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
