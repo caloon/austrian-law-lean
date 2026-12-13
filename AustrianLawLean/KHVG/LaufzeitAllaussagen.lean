@@ -5,7 +5,7 @@ import AustrianLawLean.KHVG.Laufzeit
 
 Fassung: wie `KHVG/Laufzeit.lean` (RIS, geltende Fassung am 5. Dezember 2026, KHVG 1994, Gesetzesnummer 10012323: § 14 `NOR12154638`,
 § 14a `NOR40055764`, § 14b `NOR40088462`). Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition. Wortlaut der Bestimmungen,
-Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`; hier wird nichts davon neu behauptet. Die Sätze in
+Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`; hier wird nichts davon neu behauptet. Die Beispielsätze in
 `KHVG/Laufzeit.lean` prüfen einzelne Daten (`decide`); hier stehen Aussagen **für alle gültigen Daten ab dem Jahr 2000**
 (`Datum.gueltig`, `2000 ≤ jahr`, wie in `Grundlagen/Datum.lean`).
 
@@ -34,7 +34,7 @@ Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`;
 
 ## Nicht bewiesen
 
-* Die Werktagsverschiebung (die Modelle rechnen die Monatsfrist ohne Verschiebung; Annahme 1 in `KHVG/Laufzeit.lean`).
+* Die Werktagsverschiebung (die Modelle rechnen die Monatsfrist ohne Verschiebung; Annahme 2 in `KHVG/Laufzeit.lean`).
 * Ob die zu späte Kündigung in eine rechtzeitige zum nächsten Termin umzudeuten ist (`KHVG/Laufzeit.lean`: Analogie, nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
@@ -443,7 +443,7 @@ example : kuendigungWirksamAb ⟨2027, 1, 10⟩ (tagNr 2027 2 1) = tagNr 2027 2 
 example : (tagNr 2027 2 28 : Nat) = Grundlagen.Datum.toTag ⟨2027, 1, 31⟩ + 28 :=
   by decide
 
-/-- Anwendung von `anpassung_abstand` (scharf): Beginn am 29. Februar 2024; die Anpassung ist am 28. Februar 2025, 365 Tage später, zulässig,
+/-- Anwendung von `anpassung_abstand_beginn` und `anpassung_abstand` (scharf): Beginn am 29. Februar 2024; die Anpassung ist am 28. Februar 2025, 365 Tage später, zulässig,
     am 27. Februar 2025 nicht. Nach einer Erhöhung am 28. Februar 2025 ist die nächste am 28. Februar 2026 zulässig, am 27. nicht. -/
 theorem anpassung_abstand_scharf :
     anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = true ∧

@@ -35,7 +35,7 @@ auf beiden Seiten und für alle Werte.
 
 `beispiele_allaussagen` (unten) gibt Zahlenbeispiele zu den Sätzen mit Zahlengrenzen (auf beiden Seiten der Grenze, wo es zwei Seiten gibt) und zu `schutzweg_mit_licht`,
 `schutzweg_auf`, `haltestelle_ohne_betrieb`, `rad_nie`, `andere_nie`, `gehsteig_offen`; die reinen Monotonie- und Unabhängigkeitssätze (`kreuzung_monoton`,
-`fahrstreifen_monoton`, `fuss_quer_egal`) haben kein eigenes Beispiel. Die Sätze sind Aussagen über die **Definitionen des Moduls**; ob diese den Gesetzestext
+`schutzweg_monoton`, `haltestelle_monoton`, `fahrstreifen_monoton`, `fuss_quer_egal`) haben kein eigenes Beispiel. Die Sätze sind Aussagen über die **Definitionen des Moduls**; ob diese den Gesetzestext
 treffen, zeigen die Zitate in `StVO/HaltenParken.lean`.
 
 ## Nicht modelliert
@@ -311,7 +311,9 @@ theorem beispiele_allaussagen :
     pruefe .halten (lageNur .abs3d (zuWenigFahrstreifen .gegenverkehr (freibleibendeFahrstreifen true 460))) = .keinVerbotNachAbs1Und3 ∧
     pruefe .parken (lageNur .abs3d (zuWenigFahrstreifen .gegenverkehr (freibleibendeFahrstreifen true 460))) = .verboten .abs3d ∧
     pruefe .halten (lageNur .abs1e (haltestellenBereich 1499 true)) = .verboten .abs1e ∧
-    pruefe .halten (lageNur .abs1e (haltestellenBereich 1500 true)) = .offen := by
+    pruefe .halten (lageNur .abs1e (haltestellenBereich 1500 true)) = .offen ∧
+    pruefe .halten (lageNur .abs1e (haltestellenBereich 1501 true)) = .keinVerbotNachAbs1Und3 ∧
+    pruefe .parken (lageNur .abs3d (zuWenigFahrstreifen .gegenverkehr (freibleibendeFahrstreifen true 500))) = .keinVerbotNachAbs1Und3 := by
   decide
 
 end AustrianLawLean.StVO.HaltenParken

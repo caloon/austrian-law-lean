@@ -94,10 +94,11 @@ open KHVG.LaufzeitAllaussagen in
     Tag; für den 1. März 2027 siehe die nächste Frage. Allgemein (`kuendigung_zum_ablauf_gdw`): Beginnt der Vertrag nicht an einem Monatsersten,
     ist der letzte Tag das Ende des elften Monats nach dem Beginnmonat (Beginn im März 2026: Ende Februar 2027; Beginn im Jänner 2026: Ende
     Dezember 2026); beginnt er an einem Monatsersten, etwa am 1. März 2026, das Ende des zehnten Monats (31. Jänner 2027). Das Modell rechnet
-    ohne Werktagsverschiebung (Annahme 1 in `KHVG/Laufzeit.lean`); der 28. Februar 2027 ist ein Sonntag. -/
+    ohne Werktagsverschiebung (Annahme 2 in `KHVG/Laufzeit.lean`); der 28. Februar 2027 ist ein Sonntag. -/
 theorem frage_kuendigung_letzter_tag :
     ersteLaufzeitEnde ⟨2026, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = true ∧
+    kuendigungRechtzeitigMilde (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = true ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 3, 1⟩ true = false ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 1⟩) ⟨2027, 1, 31⟩ true = true ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 1⟩) ⟨2027, 2, 1⟩ true = false := by
@@ -134,7 +135,7 @@ open KHVG.LaufzeitAllaussagen in
 /-- **Frage:** Mein Vertrag hat am 29. Februar 2024 begonnen. Darf die Versicherung die Prämie nach einer Anpassungsklausel schon am
     28. Februar 2025 erhöhen? **Antwort:** Ja, im Modell: Das Jahr des § 14b Abs 2 KHVG ist ein Kalenderjahr mit Klemmregel; der
     29. Februar 2024 plus ein Jahr ist der 28. Februar 2025, 365 Tage später. Früher, am 27. Februar 2025, nicht; nie weniger als
-    365 Tage nach Beginn oder der letzten Erhöhung (`anpassung_abstand`, `anpassung_abstand_scharf`). -/
+    365 Tage nach Beginn (`anpassung_abstand_beginn`) oder der letzten Erhöhung (`anpassung_abstand`, `anpassung_abstand_scharf`). -/
 theorem frage_anpassung_schaltjahr :
     anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = true ∧
     anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 27⟩ = false := by
