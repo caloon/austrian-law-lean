@@ -761,6 +761,86 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             neu = json.loads((repo / "verify" / "richtlinien_bestand.json").read_text(encoding="utf-8"))
             self.assertEqual(neu, {})
 
+    STELLE_LEAN = (
+        "/-- Kommentar mit `: Stelle where` und `id := \"x\"` wird ignoriert. -/\n"
+        "def stelleRz100 : Richtlinie.Stelle where\n"
+        "  id := \"bmf-findok/estr-2000/rz-100\"\n"
+        "  richtlinie := \"EStR 2000\"\n"
+        "  rz := \"100\"\n"
+        "  fassung := \u27e82026, 4, 21\u27e9\n"
+        "  abgerufen := \u27e82026, 12, 13\u27e9\n"
+        "-- EStR 2000 Rz 100\n"
+    )
+
+    def _pruefe_stelle(self, lean_text: str, aendere_register=None) -> tuple[int, list[str]]:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), lean_text=lean_text)
+            if aendere_register is not None:
+                reg_pfad = repo / "quellen" / "richtlinien" / "bmf-findok.json"
+                daten = json.loads(reg_pfad.read_text(encoding="utf-8"))
+                aendere_register(daten)
+                reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            return rc, zeilen
+
+    def test_finde_stellen_liest_felder_und_ignoriert_kommentare(self) -> None:
+        stellen = richtlinien_gate.finde_stellen(self.STELLE_LEAN)
+        self.assertEqual(
+            stellen,
+            [{
+                "id": "bmf-findok/estr-2000/rz-100",
+                "richtlinie": "EStR 2000",
+                "rz": "100",
+                "fassung": "2026-04-21",
+                "abgerufen": "2026-12-13",
+            }],
+        )
+        # `structure Stelle where` (ohne Doppelpunkt davor) ist keine Stelle
+        self.assertEqual(richtlinien_gate.finde_stellen("structure Stelle where\n  id : String\n"), [])
+
+    def test_gate_stelle_stimmt_mit_register(self) -> None:
+        rc, zeilen = self._pruefe_stelle(self.STELLE_LEAN)
+        self.assertEqual(rc, 0, "\n".join(zeilen))
+        self.assertTrue(any("1 Stellen in Lean" in z for z in zeilen), zeilen)
+
+    def test_gate_stelle_abweichung_vom_register_ist_fehler(self) -> None:
+        falsch_datum = self.STELLE_LEAN.replace("\u27e82026, 12, 13\u27e9", "\u27e82026, 12, 9\u27e9")
+        rc, zeilen = self._pruefe_stelle(falsch_datum)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("abgerufen ist '2026-12-09', das Register hat '2026-12-13'" in z for z in zeilen), zeilen)
+
+        falsch_fassung = self.STELLE_LEAN.replace("\u27e82026, 4, 21\u27e9", "\u27e82021, 5, 6\u27e9")
+        rc, zeilen = self._pruefe_stelle(falsch_fassung)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("fassung ist '2021-05-06'" in z for z in zeilen), zeilen)
+
+        falsch_rz = self.STELLE_LEAN.replace('rz := "100"', 'rz := "101"')
+        rc, zeilen = self._pruefe_stelle(falsch_rz)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("rz ist '101'" in z for z in zeilen), zeilen)
+
+        falsch_kuerzel = self.STELLE_LEAN.replace('"EStR 2000"', '"UStR 2000"')
+        rc, zeilen = self._pruefe_stelle(falsch_kuerzel)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("richtlinie ist 'UStR 2000'" in z for z in zeilen), zeilen)
+
+    def test_gate_stelle_unbekannte_id_fehlendes_feld_und_falsche_datei(self) -> None:
+        rc, zeilen = self._pruefe_stelle(self.STELLE_LEAN.replace("rz-100", "rz-999"))
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("Register-Id steht nicht in quellen/richtlinien/" in z for z in zeilen), zeilen)
+
+        rc, zeilen = self._pruefe_stelle(self.STELLE_LEAN.replace('  rz := "100"\n', ""))
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("Feld(er) rz fehlen" in z for z in zeilen), zeilen)
+
+        # Datei fehlt in 'dateien': dieselbe Stelle steht auch in einer zweiten, nicht eingetragenen Datei
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), lean_text=self.STELLE_LEAN)
+            (repo / "AustrianLawLean" / "EStG" / "Zweite.lean").write_text(self.STELLE_LEAN, encoding="utf-8")
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("Zweite.lean steht nicht in 'dateien'" in z for z in zeilen), zeilen)
+
     def test_finde_fundstellen_erweiterte_muster(self) -> None:
         kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
         text = (
