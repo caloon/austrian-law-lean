@@ -94,7 +94,8 @@ open KHVG.LaufzeitAllaussagen in
     Tag; für den 1. März 2027 siehe die nächste Frage. Allgemein (`kuendigung_zum_ablauf_gdw`): Beginnt der Vertrag nicht an einem Monatsersten,
     ist der letzte Tag das Ende des elften Monats nach dem Beginnmonat (Beginn im März 2026: Ende Februar 2027; Beginn im Jänner 2026: Ende
     Dezember 2026); beginnt er an einem Monatsersten, etwa am 1. März 2026, das Ende des zehnten Monats (31. Jänner 2027). Das Modell rechnet
-    ohne Werktagsverschiebung (Annahme 2 in `KHVG/Laufzeit.lean`); der 28. Februar 2027 ist ein Sonntag. -/
+    ohne Werktagsverschiebung (Annahme 2 in `KHVG/Laufzeit.lean`); der 28. Februar 2027 ist ein Sonntag. Vorausgesetzt ist, dass die Kündigung dem Versicherer an diesem Tag zugeht
+    (das Modell setzt Erklärung und Zugang gleich) und keine kürzere Laufzeit als ein Jahr vereinbart ist (§ 14 Abs 1 am Ende). -/
 theorem frage_kuendigung_letzter_tag :
     ersteLaufzeitEnde ⟨2026, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = true ∧
@@ -122,7 +123,8 @@ open KHVG.LaufzeitAllaussagen in
 /-- **Frage:** Die Versicherung hat mir am 31. Jänner 2027 eine höhere Prämie mitgeteilt. Habe ich nach der Mitteilung immer mindestens
     vier Wochen Zeit zu kündigen? **Antwort:** Ja, im Modell: Die Monatsfrist des § 14a Abs 1 KHVG ist für jede Mitteilung mindestens
     28 Tage lang (`erhoehung_fenster_mind`) und höchstens 31 Tage (`erhoehung_fenster_hoechstens`); bei Mitteilung am 31. Jänner endet
-    sie am 28. Februar 2027, also nach 28 Tagen, bei Mitteilung am 16. Jänner am 16. Februar nach 31 Tagen. -/
+    sie am 28. Februar 2027, also nach 28 Tagen, bei Mitteilung am 16. Jänner am 16. Februar nach 31 Tagen. Vorausgesetzt ist, dass die Mitteilung die erhöhte Prämie und den Grund enthält und
+    zugegangen ist (§ 14a Abs 1 Satz 2); das Modell zählt den Mitteilungstag nicht mit. -/
 theorem frage_praemienerhoehung_vier_wochen :
     kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 28) = true ∧
     kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 29) = false ∧

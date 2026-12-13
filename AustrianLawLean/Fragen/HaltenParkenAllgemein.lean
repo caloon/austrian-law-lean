@@ -15,7 +15,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Ich habe mein Auto 4,80 m vor einer Kreuzung abgestellt; reicht es, wenn ich weiter wegrücke, und ab wie viel Metern wäre es kein Verbot mehr?
     **Antwort:** Ja: Ab genau 5 m (500 cm) trifft das Verbot des § 24 Abs 1 lit d nicht mehr zu; darunter gilt es für jeden Abstand (`StVO.HaltenParken.kreuzung_gdw`,
-    `kreuzung_nein_gdw`). 4,80 m sind verboten (hier als Halten geprüft, wie jede Abstellung nach lit d), 5,00 m nicht. Andere Verbote (etwa ein Zeichen) bleiben ungeprüft. -/
+    `kreuzung_nein_gdw`). 4,80 m sind verboten (hier als Halten geprüft, wie jede Abstellung nach lit d), 5,00 m nicht. Andere Verbote und Zeichen bleiben ungeprüft; nicht modelliert ist auch das kurze Anhalten von Taxis, Mietwagen und Krankentransporten nach § 23 Abs 3a. -/
 theorem frage_kreuzung :
     StVO.HaltenParken.pruefe .halten (StVO.HaltenParken.lageNur .abs1d (StVO.HaltenParken.kreuzungsBereich 480)) = .verboten .abs1d ∧
     StVO.HaltenParken.pruefe .halten (StVO.HaltenParken.lageNur .abs1d (StVO.HaltenParken.kreuzungsBereich 500)) = .keinVerbotNachAbs1Und3 ∧
@@ -52,7 +52,8 @@ theorem frage_laden :
 /-- **Frage:** Wie nah an einer Haltestellentafel darf ich während der Betriebszeit halten?
     **Antwort:** Offen bei genau 15 m: Unter 15 m ist es verboten, über 15 m nicht (§ 24 Abs 1 lit e, für jeden Abstand: `StVO.HaltenParken.haltestelle_betrieb`,
     `haltestelle_pruefe`); bei genau 15 m ordnet der Wortlaut „innerhalb von 15 m“ den Randpunkt nicht zu, das Modul lässt es offen (Lesart). Außerhalb der Betriebszeit
-    gilt lit e nie (`haltestelle_ohne_betrieb`). -/
+    gilt lit e nie (`haltestelle_ohne_betrieb`). Nicht modelliert ist, dass im Haltestellenbereich zum Aus- oder Einsteigen kurz gehalten werden darf (§ 24 Abs 2a) und dass eine Bodenmarkierung den Bereich anders
+    festlegen kann („sofern sich aus Bodenmarkierungen nichts anderes ergibt“). -/
 theorem frage_haltestelle :
     StVO.HaltenParken.haltestellenBereich 1499 true = ja ∧ StVO.HaltenParken.haltestellenBereich 1500 true = offen ∧
     StVO.HaltenParken.haltestellenBereich 1501 true = nein ∧ StVO.HaltenParken.haltestellenBereich 500 false = nein := by

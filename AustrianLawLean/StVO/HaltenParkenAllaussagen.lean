@@ -31,6 +31,7 @@ stützt sich auf VwGH 86/02/0056, 3. 7. 1986, `ECLI:AT:VWGH:1986:1986020056.X01`
 * **Hineinragen (§ 23 Abs 1):** Auf Radverkehrsflächen nie erlaubt (`rad_nie`); auf Fußgängerflächen unter 150 cm Querschnitt nie (`fuss_unter`), ab 150 cm hängt das
   Ergebnis nicht mehr vom Querschnitt ab (`fuss_quer_egal`) und ist `ja` genau dann, wenn die Ausnahme (geringfügig oder Ladetätigkeit bis 600 Sekunden) feststeht
   (`fuss_ja_gdw`).
+* **Zeichen und Bodenmarkierungen (§ 24 Abs 2):** Welche Verbote ein Zeichen aufheben kann, ist für jedes der 25 Verbote festgelegt (`zeichen_ausnahme_gdw`; Beispiele in der Prüfung: `zeichen_abs2_beispiele`).
 * **Gehsteig (§ 8 Abs 4, § 23 Abs 2 Satz 4):** Mit Bodenmarkierung ist es genau bis 3 500 kg zulässig (`gehsteig_gewicht`, Lesart des Moduls: siehe dort die Spannung)
   und genau darüber verboten (`gehsteig_verbot_gewicht`); ohne Markierung nie zulässig, für jedes Gewicht (`gehsteig_ohne`); offen bleibt offen (`gehsteig_offen`).
 
@@ -39,9 +40,25 @@ stützt sich auf VwGH 86/02/0056, 3. 7. 1986, `ECLI:AT:VWGH:1986:1986020056.X01`
 `schutzweg_monoton`, `haltestelle_monoton`, `fahrstreifen_monoton`, `fuss_quer_egal`) haben kein eigenes Beispiel. Die Sätze sind Aussagen über die **Definitionen des Moduls**; ob diese den Gesetzestext
 treffen, zeigen die Zitate in `StVO/HaltenParken.lean`.
 
-## Nicht modelliert
+**Was davon nur ausgewiesen ist:** Die `…_gdw`-Sätze zu den Zahlengrenzen (`art_halten_gdw`, `art_parken_gdw`, `kreuzung_gdw`, `kreuzung_nein_gdw`, `schutzweg_ohne_licht`, `haltestelle_betrieb`, `fahrstreifen_gdw`, `gegenverkehr_gdw`,
+`gegenverkehr_nein_gdw`, `einbahn_gdw`, `einbahn_nein_gdw`, `fuss_ja_gdw`, `gehsteig_gewicht`, `gehsteig_verbot_gewicht`) und die Fallsätze (`art_anhalten`, `schutzweg_mit_licht`, `schutzweg_auf`, `haltestelle_ohne_betrieb`, `rad_nie`,
+`andere_nie`, `gehsteig_ohne`, `gehsteig_offen`) entfalten je eine Definition für alle Eingaben: Sie sagen nicht mehr, als dort steht, und ersetzen die Einzelwerte der Befunde durch die Aussage für jeden Wert. Eigene Folgerungen
+(mehr als die Definition) sind die Monotoniesätze, `art_halten_oder_parken`, `fuss_quer_egal`, `kurvig_offen` und die `…_pruefe`-Sätze, die die Definitionen mit `pruefe` und `lageNur` verbinden.
 
-Wie in `StVO/HaltenParken.lean`; die Grenzen messen alle den Abstand des nächsten Fahrzeugteils in Zentimetern, wie dort angenommen.
+## Nicht modelliert, Vorbehalte
+
+Wie in `StVO/HaltenParken.lean`; die Grenzen messen alle den Abstand des nächsten Fahrzeugteils in Zentimetern, wie dort angenommen. Für die Sätze gelten zusätzlich:
+
+* **Die Sätze mit `pruefe` und `lageNur` (`kreuzung_pruefe`, `schutzweg_pruefe`, `haltestelle_pruefe`, `gegenverkehr_pruefe`)** sagen, wo nur das eine Verbot in Frage steht und
+  kein Straßenverkehrszeichen und keine Bodenmarkierung nach § 24 Abs 2 etwas anderes anordnet (`lageNur` setzt `zeichenAnders := nein`); „verboten nach lit …“ heißt dann nur, dass dieses Verbot der Abs 1 und 3 wirkt.
+  Nicht modelliert sind die Ausnahmen in § 24 Abs 2a (kurzes Halten zum Aus- oder Einsteigen im Haltestellenbereich, bei Ladezonen und Taxistandplätzen: es darf dort gehalten werden, obwohl
+  `haltestelle_pruefe` „verboten nach lit e“ liefert), in § 23 Abs 3a (kurzes Anhalten von Taxis, Mietwagen und Krankentransportfahrzeugen im Bereich unter 5 m von der Kreuzung außer auf dem Schutzweg und davor) und in § 24 Abs 5
+  (Arzt im Dienst).
+* **Ladetätigkeit (`art_halten_gdw`):** Das Modell nimmt an, dass die ganze Fahrtunterbrechung der Durchführung der Ladetätigkeit dient (`l = true`); steht das Fahrzeug nach dem Laden weiter, ist die Dauer ohne Ladetätigkeit zu rechnen.
+* **Einbahnstraße links (`einbahn_gdw`, `einbahn_nein_gdw`):** Der Rechtssatz VwGH 93/02/0042 (`ECLI:AT:VWGH:1993:1993020042.X04`) sagt zu § 24 Abs 3 lit e noch mehr als die 2,50 m: Das Parken am linken Fahrbahnrand sei nur zulässig, wenn
+  „ungeachtet des von der betreffenden Person am linken Fahrbahnrand geparkten Fahrzeuges und ungeachtet eines allenfalls am rechten Fahrbahnrand zulässigerweise abgestellten Fahrzeuges noch 2,50 m frei bleiben“
+  (Subsidiarität des Parkens am linken Fahrbahnrand). Das Modell kennt nur eine Restbreite; die Sätze gelten, wenn diese Restbreite so verstanden wird (auch bei einem rechts zulässig geparkten Fahrzeug). Sonst bleibt `einbahn_gdw` in Richtung „unter 250 cm: verboten“ richtig,
+  aber `einbahn_nein_gdw` (ab 250 cm trifft lit e sicher nicht zu) nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -160,7 +177,7 @@ theorem haltestelle_monoton (d d' : Nat) (h : d ≤ d') (h' : haltestellenBereic
   exact ((haltestelle_betrieb d).1).2 (by omega)
 
 /-- **Satz (Haltestelle in der Prüfung):** In der Betriebszeit und nur lit e in Frage: Halten ist für jeden Abstand unter 1500 cm nach lit e verboten, ab 1501 cm gilt kein
-    Verbot der Abs 1 und 3; bei genau 1500 cm bleibt das Ergebnis `offen`. -/
+    Verbot der Abs 1 und 3; bei genau 1500 cm bleibt das Ergebnis `offen`. Ausgenommen (nicht modelliert) ist das kurze Halten zum Aus- oder Einsteigen nach § 24 Abs 2a. -/
 theorem haltestelle_pruefe (d : Nat) :
     (pruefe .halten (lageNur .abs1e (haltestellenBereich d true)) = .verboten .abs1e ↔ d < 1500) ∧
     (pruefe .halten (lageNur .abs1e (haltestellenBereich d true)) = .offen ↔ d = 1500) ∧
@@ -197,7 +214,8 @@ theorem gegenverkehr_nein_gdw (r : Nat) : zuWenigFahrstreifen .gegenverkehr (fre
   simp [freibleibendeFahrstreifen, zuWenigFahrstreifen]
   try omega
 
-/-- **Satz (linke Seite einer Einbahnstraße):** Das Verbot des Abs 3 lit e trifft bei geradem Verlauf genau bei einer Restbreite unter 250 cm zu. -/
+/-- **Satz (linke Seite einer Einbahnstraße):** Das Verbot des Abs 3 lit e trifft bei geradem Verlauf genau bei einer Restbreite unter 250 cm zu. **Vorbehalt:** Nach dem Rechtssatz VwGH 93/02/0042 muss die
+    Restbreite auch bei einem rechts zulässig abgestellten Fahrzeug 2,50 m betragen (siehe Dateikopf, Abschnitt Nicht modelliert und Vorbehalte). -/
 theorem einbahn_gdw (r : Nat) : zuWenigFahrstreifen .einbahnLinks (freibleibendeFahrstreifen true r) = ja ↔ r < 250 := by
   simp [freibleibendeFahrstreifen, zuWenigFahrstreifen]
   try omega
@@ -208,7 +226,8 @@ theorem kurvig_offen (f : Fahrbahn) (h : f ≠ .andere) (r : Nat) :
     zuWenigFahrstreifen f (freibleibendeFahrstreifen false r) = offen := by
   cases f <;> simp_all [freibleibendeFahrstreifen, zuWenigFahrstreifen]
 
-/-- **Satz (Gegenseite, linke Seite einer Einbahnstraße):** Ab 250 cm Restbreite trifft lit e sicher nicht zu (`nein`, nie `offen`). -/
+/-- **Satz (Gegenseite, linke Seite einer Einbahnstraße):** Ab 250 cm Restbreite trifft lit e sicher nicht zu (`nein`, nie `offen`), wenn die Restbreite im Sinn des Dateikopfs (auch bei einem rechts zulässig geparkten
+    Fahrzeug, VwGH 93/02/0042) verstanden wird. -/
 theorem einbahn_nein_gdw (r : Nat) : zuWenigFahrstreifen .einbahnLinks (freibleibendeFahrstreifen true r) = nein ↔ 250 ≤ r := by
   simp [freibleibendeFahrstreifen, zuWenigFahrstreifen]
   try omega
@@ -282,6 +301,26 @@ theorem gehsteig_ohne (kg : Nat) : gehsteigAufstellen nein kg = .verbotenAbs8Abs
 
 /-- **Satz (offene Markierung):** Für jedes Gewicht bleibt das Ergebnis offen. -/
 theorem gehsteig_offen (kg : Nat) : gehsteigAufstellen offen kg = .offen := by simp [gehsteigAufstellen]
+
+/-! ## § 24 Abs 2: Zeichen und Bodenmarkierungen -/
+
+/-- **Satz (Abs 2, für jedes Verbot):** Ein Straßenverkehrszeichen oder eine Bodenmarkierung kann ein Verbot nur aufheben, wenn es in Abs 1 lit b bis n oder Abs 3 lit d steht (§ 24 Abs 2: „Die in Abs. 1 lit. b bis n und
+    Abs. 3 lit. d angeführten Verbote gelten nicht, wenn sich aus Straßenverkehrszeichen oder Bodenmarkierungen etwas anderes ergibt.“). Entfaltung der Definition `Verbot.zeichenAusnahmefaehig` für alle 25 Verbote (ausgewiesen). -/
+theorem zeichen_ausnahme_gdw (v : Verbot) :
+    v.zeichenAusnahmefaehig = true ↔
+      (v = .abs1b ∨ v = .abs1c ∨ v = .abs1d ∨ v = .abs1e ∨ v = .abs1f ∨ v = .abs1g ∨ v = .abs1h ∨ v = .abs1i ∨ v = .abs1j ∨
+        v = .abs1k ∨ v = .abs1l ∨ v = .abs1m ∨ v = .abs1n ∨ v = .abs3d) := by
+  cases v <;> decide
+
+/-- Beispiele zu `zeichen_ausnahme_gdw` in der Prüfung: Ordnet ein Zeichen etwas anderes an, entfällt das Verbot nach Abs 1 lit c und Abs 3 lit d (kein Verbot der Abs 1 und 3), nicht aber das nach Abs 1 lit o,
+    Abs 3 lit b (vor einer Einfahrt) und Abs 3 lit e (linke Seite einer Einbahnstraße). -/
+theorem zeichen_abs2_beispiele :
+    pruefe .parken { lageNur .abs1c ja with zeichenAnders := fun x => if x = .abs1c then ja else nein } = .keinVerbotNachAbs1Und3 ∧
+    pruefe .parken { lageNur .abs3d ja with zeichenAnders := fun x => if x = .abs3d then ja else nein } = .keinVerbotNachAbs1Und3 ∧
+    pruefe .parken { lageNur .abs1o ja with zeichenAnders := fun x => if x = .abs1o then ja else nein } = .verboten .abs1o ∧
+    pruefe .parken { lageNur .abs3b ja with zeichenAnders := fun x => if x = .abs3b then ja else nein } = .verboten .abs3b ∧
+    pruefe .parken { lageNur .abs3e ja with zeichenAnders := fun x => if x = .abs3e then ja else nein } = .verboten .abs3e := by
+  decide
 
 /-! ## Beispiele mit Zahlen -/
 

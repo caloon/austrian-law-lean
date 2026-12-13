@@ -13,7 +13,9 @@ Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`;
 
 * **Länge der ersten Laufzeit (§ 14 Abs 1):** Beginnt der Vertrag an einem Monatsersten, endet er 365 oder 366 Tage später
   (`laufzeit_monatserster`), sonst 366 bis 396 Tage später (`laufzeit_sonst`); beide Grenzen werden erreicht (`laufzeit_grenzen`).
-  Der Vertrag bindet also mindestens 365 Tage und höchstens 396 Tage (ein Schaltjahr von 366 Tagen plus die höchstens 30 Tage vom zweiten Tag eines 31-tägigen Monats bis zum nächsten Monatsersten).
+  Die erste Laufzeit nach der Regel des Abs 1 dauert also mindestens 365 und höchstens 396 Tage (ein Schaltjahr von 366 Tagen plus die höchstens 30 Tage vom zweiten Tag eines 31-tägigen Monats bis zum nächsten Monatsersten).
+  Das sagt nichts darüber, wie lange der Versicherungsnehmer gebunden ist: Eine vereinbarte kürzere Laufzeit (§ 14 Abs 1 am Ende, Abs 2 Satz 2) und das Kündigungsrecht bei Prämienerhöhung (§ 14a) bleiben unberührt, und ein Beginn an einem
+  Monatsersten gilt hier ohne Rücksicht auf die Uhrzeit (§ 14 Abs 1 Z 1 verlangt „0 Uhr“; beginnt der Vertrag an einem Monatsersten später am Tag, gilt Z 2 und das Ende liegt einen Monat später, die Uhrzeit ist nicht modelliert).
 * **Letzter Kündigungstag zum Ablauf (§ 14 Abs 2 Satz 1, strengere Lesart des Moduls `Laufzeit`):** Für jedes Ablaufende an einem
   Monatsersten ist die Kündigung genau dann rechtzeitig (und schriftlich), wenn der Erklärungsmonat mindestens zwei Monate vor
   dem Ablaufmonat liegt (`rechtzeitig_streng_gdw`): der letzte rechtzeitige Tag ist der letzte Tag des Monats vor dem Vormonat des Ablaufs, bei
@@ -26,7 +28,8 @@ Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`;
 * **Kündigung bei Prämienerhöhung (§ 14a Abs 1):** Wer binnen der ersten 28 Tage nach Mitteilung kündigt, ist immer rechtzeitig
   (`erhoehung_fenster_mind`), wer am 32. Tag oder später kündigt, nie (`erhoehung_fenster_hoechstens`); die Kündigung wirkt frühestens 28
   Tage nach Mitteilung, nie vor der Erhöhung und spätestens 31 Tage nach der Mitteilung, wenn die Erhöhung nicht später wirkt
-  (`wirksam_grenzen`).
+  (`wirksam_grenzen`; Lesart des Moduls `Laufzeit`, Annahme 3). Mitteilung heißt hier: die Mitteilung der erhöhten Prämie und des Grundes (Abs 1 Satz 2) ist dem Versicherungsnehmer zugegangen; ob die Frist auch läuft, wenn der Versicherer den Hinweis
+  auf das Kündigungsrecht nach Abs 2 Satz 2 unterlässt, sagt der Wortlaut nicht (nicht modelliert).
 * **Anpassungsklausel (§ 14b Abs 2):** Was an einem Tag zulässig ist, ist es auch an jedem späteren (`anpassung_monoton`); zwischen
   zwei Erhöhungen (`anpassung_abstand`) und nach dem Versicherungsbeginn (`anpassung_abstand_beginn`, auch für die erste Erhöhung) liegen
   mindestens 365 Tage; die Grenze ist scharf
@@ -34,6 +37,11 @@ Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`;
   (`KHVG.Laufzeit.anpassungZulaessig`): Das „Jahr“ des § 14b Abs 2 wird mit `Grundlagen.Datum.plusJahre` gerechnet, der Jahrestag selbst gilt
   schon als „nach einem Jahr“, und ein Beginn am 29. Februar hat seinen Jahrestag am 28. Februar des Folgejahres. Wer das Jahr ab dem 29. Februar erst mit dem
   28. Februar enden lässt, käme auf den 1. März; das sagt § 14b Abs 2 nicht ausdrücklich (RIS, Justiz, Norm „KHVG §14b“ und „KHVG 1994 §14b“ am 13. 12. 2026: keine Treffer).
+
+## Einordnung
+
+Die Sätze sind Folgerungen aus den Definitionen von `Laufzeit` und der Kalenderrechnung in `Grundlagen/Datum.lean` (Monatsklemme, Jahresfrist, Monatsfrist); keiner ist eine bloße Entfaltung. Keiner geht über das Modell hinaus: Die Lesarten (Issue #77, Annahmen
+2 und 3 in `KHVG/Laufzeit.lean`) sind vorausgesetzt und keine Aussage über Rechtsprechung (zu §§ 14, 14a, 14b KHVG gibt es im RIS keine).
 
 ## Nicht bewiesen
 

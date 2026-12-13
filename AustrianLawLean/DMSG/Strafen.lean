@@ -73,10 +73,12 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
   oder 2 verletzt ist; bei beiden Verstößen nennt es nur die Nachforschung (höherer Höchstbetrag; Vereinfachung
   des Modells: ob daneben die Verwendung des Geräts nach Abs 4 Z 5 gesondert zu bestrafen ist, § 22 VStG, oder
   darin aufgeht, entscheidet es nicht); der Verfall kommt nur bei einem Verstoß gegen Abs 1 in Betracht; mit
-  Bewilligung gibt es nie ein Delikt.
+  Bewilligung stellt es nie ein Delikt der Suche fest (die Berichtspflicht nach § 10 Abs 9, Abs 4 Z 6, und die
+  Fundmeldung bleiben davon unberührt und sind nicht modelliert).
   `hoechstCent_schranken` und `abs9_antiton` gelten für alle Delikte bzw. alle Zeiträume.
-* **Absolute Grenze (`nach_fuenf_jahren_nicht_mehr`):** Nach fünf Jahren (60 Monate) seit Beendigung der Tat
-  ist die Verfolgung nach Abs 9 jedenfalls ausgeschlossen; der Beginn der Frist ab Kenntnis des
+* **Absolute Grenze (`nach_fuenf_jahren_nicht_mehr`, `abs9_antiton`):** Nach fünf Jahren (60 Monate) seit Beendigung der Tat
+  ist die Verfolgung nach Abs 9 jedenfalls ausgeschlossen (Abs 9 nennt die Delikte der Abs 2 bis 5, nicht die Zerstörung
+  nach Abs 1; das Modell zählt in ganzen Monaten und gibt das Delikt nicht als Parameter); der Beginn der Frist ab Kenntnis des
   Bundesdenkmalamtes ist nicht modelliert.
 
 ## Nicht modelliert
@@ -263,7 +265,10 @@ theorem rahmen_beispiele :
 
 Die Beispielsätze oben prüfen einzelne Werte. Die folgenden gelten für jede Nachforschung und jede Dauer; sie
 sind Folgerungen aus den Definitionen des Modells (Lesart der Zuordnung in `deliktFuerSuche`), keine
-Aussagen über Rechtsprechung. -/
+Aussagen über Rechtsprechung. Eigene Folgerungen sind `delikt_gdw_verboten`, `suche_verfall_gdw_abs1` und
+`bewilligt_kein_delikt`; `hoechstCent_schranken` ist eine Fallunterscheidung über die acht Delikte (nur ausgewiesen:
+kein Satz über das Gesetz, die Schranken sind die kleinste und die größte Zahl in § 37), `abs9_antiton` entfaltet
+die Definition von `verfolgbarNachAbs9`. -/
 
 /-- Allgemein: Das Modell stellt zu einer Suche genau dann ein Delikt fest, wenn die Suche nach § 10
     Abs 1 oder 2 verboten ist. -/
@@ -275,16 +280,17 @@ theorem delikt_gdw_verboten (n : Bodenfunde.Nachforschung) :
 /-- Allgemein: Treffen Abs 1 und Abs 2 des § 10 zusammen, nennt `deliktFuerSuche` nur die Nachforschung
     ohne Bewilligung (§ 37 Abs 3 Z 2), also das Delikt mit dem höheren Höchstbetrag (25 400 gegen 5 000 Euro).
     Das ist eine Vereinfachung des Modells, keine Aussage über das Zusammentreffen: Ob daneben die Verwendung
-    des Metallsuchgeräts nach § 37 Abs 4 Z 5 gesondert zu bestrafen ist (§ 22 VStG) oder darin aufgeht,
-    entscheidet das Modell nicht. -/
+    des Metallsuchgeräts nach § 37 Abs 4 Z 5 gesondert zu bestrafen ist (§ 22 Abs 2 VStG: mehrere einander nicht
+    ausschließende Strafdrohungen, die Strafen sind nebeneinander zu verhängen) oder darin aufgeht, entscheidet das
+    Modell nicht. Die Voraussetzung `_h2` wird im Beweis nicht gebraucht (Abs 1 hat im Modell Vorrang); sie nennt den
+    Fall, für den der Satz gedacht ist. Der Satz ist mit `decide` an den Konstanten ausgewiesen, keine echte Allaussage
+    über den Vergleich der Strafrahmen. -/
 theorem beide_verbote_schwereres_delikt (n : Bodenfunde.Nachforschung)
     (h1 : Bodenfunde.verbotenAbs1 n = true) (_h2 : Bodenfunde.verbotenAbs2 n = true) :
     deliktFuerSuche n = some .nachforschungOhneBewilligung ∧
-    (500000 < 2540000) ∧
-    hoechstCent .metallsuchgeraetAufGeschuetztemGrund true = some 500000 ∧
-    hoechstCent .nachforschungOhneBewilligung true = some 2540000 := by
-  refine ⟨by simp [deliktFuerSuche, h1], by decide, ?_⟩
-  decide
+    ∃ a b, hoechstCent .metallsuchgeraetAufGeschuetztemGrund true = some a ∧
+      hoechstCent .nachforschungOhneBewilligung true = some b ∧ a < b := by
+  exact ⟨by simp [deliktFuerSuche, h1], 500000, 2540000, by decide, by decide, by decide⟩
 
 /-- Allgemein: Der Verfall nach Abs 3 Satz 2 kommt für eine Suche nur in Betracht, wenn Abs 1 des § 10
     verletzt ist; die bloße Verwendung des Geräts auf geschütztem Grund (Abs 2) genügt nicht. -/
@@ -312,7 +318,8 @@ theorem hoechstCent_schranken (d : Delikt) (c : Nat) (h : hoechstCent d true = s
   cases d <;> simp [hoechstCent, rahmen] at h <;> subst h <;> decide
 
 /-- Allgemein (§ 37 Abs 9): Einmal ausgeschlossen, bleibt die Verfolgung ausgeschlossen: Ist sie nach `m`
-    Monaten seit Beendigung der Tat ausgeschlossen, dann auch nach jeder längeren Zeit. -/
+    Monaten seit Beendigung der Tat ausgeschlossen, dann auch nach jeder längeren Zeit. Gilt im Modell für die
+    absolute Frist des Abs 9 (Delikte der Abs 2 bis 5; die Zerstörung nach Abs 1 nennt Abs 9 nicht). -/
 theorem abs9_antiton (m k : Nat) (h : verfolgbarNachAbs9 m = false) :
     verfolgbarNachAbs9 (m + k) = false := by
   simp [verfolgbarNachAbs9] at *
