@@ -578,4 +578,64 @@ theorem ohne_lenkberechtigung_unter_16 (v a : Nat) (h : a < 16) : ohneLenkberech
 example : ohneLenkberechtigungErlaubt 8 17 = true ∧ ohneLenkberechtigungErlaubt 5 18 = true ∧ ohneLenkberechtigungErlaubt 5 15 = false := by
   decide
 
+/-! ## Ergänzungen aus dem Review (Mutationstest)
+
+Die folgenden Sätze und Beispiele schließen Lücken, die der Mutationstest in den Definitionen oben zeigte (Mutanten, die kein Satz und kein Beispiel bemerkte): die Entsprechungen des Abs 3 Z 3 bis 5,
+die Schwellen der Klassen mit Anhänger, 200 W/kg bei A2, die Platzgrenze von D1, die Geschwindigkeitsgrenze von F, die Klasse AM und die Beschränkung des Abs 4. Sie ändern keine Definition. -/
+
+/-- § 2 Abs 3 Z 3 bis 5 (alle Entsprechungen der Tabelle `umfasst`, ohne Besitz von D) und einige Richtungen, die nicht gelten: C umfasst C1, CE umfasst C1E, D umfasst D1, DE umfasst D1E; C1 und C umfassen F;
+    C1E, CE, D1E und DE umfassen BE; nicht umgekehrt, und B, F und D1 umfassen nichts davon. Lesart: eine einzige Stufe (`umfasst`), also umfasst C nicht D1 und C1E nicht C1. -/
+theorem umfasst_z3_bis_z5 :
+    umfasst .C .C1 false = true ∧ umfasst .CE .C1E false = true ∧ umfasst .D .D1 false = true ∧ umfasst .DE .D1E false = true ∧
+    umfasst .C1 .F false = true ∧ umfasst .C .F false = true ∧
+    umfasst .C1E .BE false = true ∧ umfasst .CE .BE false = true ∧ umfasst .D1E .BE false = true ∧ umfasst .DE .BE false = true ∧
+    umfasst .C1 .C false = false ∧ umfasst .C1E .CE false = false ∧ umfasst .D1 .D false = false ∧ umfasst .D1E .DE false = false ∧
+    umfasst .C .D1 false = false ∧ umfasst .D .C1 false = false ∧ umfasst .C1E .C1 false = false ∧
+    umfasst .B .BE false = false ∧ umfasst .BE .B false = false ∧ umfasst .F .C1 false = false ∧ umfasst .D1 .F false = false := by
+  decide
+
+/-- § 2 Abs 1 Z 8, 9, 12, 14 mit Z 6: Die Schwellen der Klassen mit Anhänger (Beispiel, keine Allaussage): Anhänger über 750 kg bei CE, D1E und DE (750 kg nicht), bei C1E außerdem Kombination bis 12 000 kg
+    (12 001 kg nicht); Zugfahrzeug der Klasse B mit Anhänger über 3500 kg (3500 kg nicht, das ist BE) bis Kombination 12 000 kg. Ohne den Vorbehalt der Genehmigung (nicht modelliert). -/
+example :
+    let pkw : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 4, gesamtmasseKg := 1500 }
+    let c1 : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 2, gesamtmasseKg := 7500 }
+    let c : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 2, gesamtmasseKg := 20000 }
+    let d1 : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 16, gesamtmasseKg := 5000, gesamtlaengeCm := 800, fuerPersonenbefoerderung := true }
+    let d : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 30, gesamtmasseKg := 15000 }
+    inKlasseE .C1E ⟨c1, 751, 12000⟩ = true ∧ inKlasseE .C1E ⟨c1, 750, 12000⟩ = false ∧ inKlasseE .C1E ⟨c1, 751, 12001⟩ = false ∧
+    inKlasseE .C1E ⟨pkw, 3501, 12000⟩ = true ∧ inKlasseE .C1E ⟨pkw, 3500, 12000⟩ = false ∧ inKlasseE .C1E ⟨pkw, 3501, 12001⟩ = false ∧
+    inKlasseE .CE ⟨c, 751, 30000⟩ = true ∧ inKlasseE .CE ⟨c, 750, 30000⟩ = false ∧ inKlasseE .CE ⟨pkw, 751, 3000⟩ = false ∧
+    inKlasseE .D1E ⟨d1, 751, 9000⟩ = true ∧ inKlasseE .D1E ⟨d1, 750, 9000⟩ = false ∧
+    inKlasseE .DE ⟨d, 751, 20000⟩ = true ∧ inKlasseE .DE ⟨d, 750, 20000⟩ = false ∧
+    deckt_zug [.CE] ⟨pkw, 3500, 5000⟩ = true ∧ deckt_zug [.C1E] ⟨pkw, 3500, 5000⟩ = true := by
+  decide
+
+/-- § 2 Abs 1 Z 3 und Z 11, 15, 1: Die Grenze 0,2 kW/kg der Klasse A2 (34 900 W bei 174 kg sind mehr als 200 W/kg, bei 175 kg genau noch nicht); 16 Plätze noch D1, 17 Plätze nur D (D1 nur bei Eignung zur
+    Personenbeförderung und 800 cm); Klasse F bis 50 km/h bei Zugmaschinen, Sonderkraftfahrzeuge ohne diese Grenze; Klasse AM für Motorfahrräder und vierrädrige Leichtkraftfahrzeuge, nicht für Motorräder. -/
+example :
+    let m : Fahrzeug := { Fahrzeug.leer .motorrad with leistungWatt := 34900, eigengewichtKg := 174 }
+    let bus : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 16, gesamtmasseKg := 5000, gesamtlaengeCm := 800, fuerPersonenbefoerderung := true }
+    let t : Fahrzeug := { Fahrzeug.leer .zugmaschineOderArbeitsmaschine with bauartgeschwindigkeitKmh := 50 }
+    inA2 m = false ∧ inA2 { m with eigengewichtKg := 175 } = true ∧
+    klassenFuer bus = [.D1, .D] ∧ klassenFuer { bus with plaetze := 17 } = [.D] ∧
+    inF t = true ∧ inF { t with bauartgeschwindigkeitKmh := 51 } = false ∧ inF { Fahrzeug.leer .sonderkraftfahrzeug with bauartgeschwindigkeitKmh := 100 } = true ∧
+    inKlasse .AM (Fahrzeug.leer .motorfahrrad) = true ∧ inKlasse .AM (Fahrzeug.leer .leichtkraftfahrzeug) = true ∧ inKlasse .AM (Fahrzeug.leer .motorrad) = false := by
+  decide
+
+/-- § 2 Abs 1 Z 5 lit a, Z 6, 9, 11, 13 und Abs 3 Z 6 (Beispiel): Die Klassen B, BE und D1 verlangen einen Kraftwagen (ein Fahrzeug anderer Art ohne Merkmale fällt nicht in B, nicht in D1 und ein Zug nicht in BE);
+    Sonderkraftfahrzeuge fallen in C, D und F; die Äquivalenz CE umfasst DE gilt nur mit Besitz von D (nicht von DE oder D1), auch über `berechtigt`. -/
+example :
+    let lkw : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 2, gesamtmasseKg := 7500 }
+    inKlasse .B (Fahrzeug.leer .motorrad) = false ∧ inD1 { Fahrzeug.leer .sonst with fuerPersonenbefoerderung := true } = false ∧
+    inKlasseE .BE ⟨lkw, 3500, 11000⟩ = false ∧
+    klassenFuer (Fahrzeug.leer .sonderkraftfahrzeug) = [.C, .D, .F] ∧
+    berechtigt [.CE] .DE = false ∧ berechtigt [.CE, .D] .DE = true ∧ berechtigt [.CE, .DE] .DE = true ∧ berechtigt [.CE, .D1] .DE = false := by
+  decide
+
+/-- § 2 Abs 4: Nur in Österreich (und in anerkennenden Staaten) gelten die vier genannten Berechtigungen, nicht die übrigen Klassen (Beispiel zu `nurInOesterreichBeschraenkt`). -/
+example :
+    nurInOesterreichBeschraenkt .dreiradMitB = true ∧ nurInOesterreichBeschraenkt .vorgezogenBBis18 = true ∧ nurInOesterreichBeschraenkt .klasseF = true ∧
+    nurInOesterreichBeschraenkt .a1MitB = true ∧ nurInOesterreichBeschraenkt .sonstige = false := by
+  decide
+
 end AustrianLawLean.FSG.Klassen

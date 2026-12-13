@@ -14,11 +14,11 @@ keine Lenkberechtigung erteilt oder belassen werden.“
 ## Befunde
 
 * **Mehr Sehschärfe schadet nie** (`visus_monoton`): Genügt ein Visus, genügt auch jeder bessere, für jede Gruppe und alle drei Messwerte (Gesetzeswortlaut „mindestens“; Satz über das Modell).
-* **Mehr Gesichtsfeld schadet nie** (`gesichtsfeld_monoton`), und was Gruppe 2 genügt, genügt Gruppe 1 (`gesichtsfeld_gruppe2_genuegt_gruppe1`); die Gruppe-2-Grenzen liegen in jedem der drei Maße über denen der Gruppe 1.
-* **Beim Gesichtsfeld gibt es bei Gruppe 2 nie eine Ausnahme** (`gesichtsfeldTeil_gruppe2`) und ein genügendes Gesichtsfeld ist genau der Teil „erfüllt“ (`gesichtsfeldTeil_erfuellt_gdw`), für alle Messwerte, nicht nur an den Beispielen von `gesichtsfeld_teil_gruppen`.
+* **Mehr Gesichtsfeld schadet nie** (`gesichtsfeld_monoton`; ein zentraler Ausfall darf dabei nicht neu hinzukommen), und was Gruppe 2 genügt, genügt Gruppe 1 (`gesichtsfeld_gruppe2_genuegt_gruppe1`); die Gruppe-2-Grenzen liegen in jedem der drei Maße über denen der Gruppe 1.
+* **Beim Gesichtsfeld gibt es bei Gruppe 2 nie eine Ausnahme** (`gesichtsfeldTeil_gruppe2`) und ein genügendes Gesichtsfeld ist genau der Teil »erfüllt« (`gesichtsfeldTeil_erfuellt_gdw`), für alle Messwerte, nicht nur an den Beispielen von `gesichtsfeld_teil_gruppen`.
 * **Gläser:** die Grenzen sind spiegelsymmetrisch (rechtes und linkes Auge vertauschbar, `glaeserInnerhalb_tauschen`) und bleiben gleich, wenn **alle vier Vorzeichen zugleich** umgekehrt werden (`glaeserInnerhalb_negieren`); einzeln lassen sich Vorzeichen nicht umkehren, weil die Differenz zwischen den Augen zählt (+2 D rechts und +2 D links genügt, -2 D rechts und +2 D links nicht: Differenz 4 D).
 * **Bedenken schließen aus, in jedem Fall** (`korrekturGruppe2_nein`): Sind Bedenken auf Grund der bisherigen Verwendung von Sehbehelfen festgestellt, ist § 8 Abs 2 nie erfüllt, gleich welche Alternative vorliegt; ohne Bedenken genügt mindestens eine der drei Alternativen (`korrekturGruppe2_ja_gdw`).
-* **Einäugigkeit:** Ist sie festgestellt, ist der Teil nie „erfüllt“ (`einaeugigTeil_ja_nicht_erfuellt`); ist der Teil für Gruppe 2 „unter Bedingungen“, ist er es bei gleichen Messwerten auch für Gruppe 1 (`einaeugigTeil_gruppe2_hoechstens_gruppe1`; nur diese Richtung); innerhalb der Wartefrist nie erteilbar für beide Gruppen (`einaeugigTeil_wartefrist`).
+* **Einäugigkeit:** Ist sie festgestellt, ist der Teil nie »erfüllt« (`einaeugigTeil_ja_nicht_erfuellt`); ist der Teil für Gruppe 2 »unter Bedingungen«, ist er es bei gleichen Messwerten auch für Gruppe 1 (`einaeugigTeil_gruppe2_hoechstens_gruppe1`; nur diese Richtung); innerhalb der Wartefrist nie erteilbar für beide Gruppen (`einaeugigTeil_wartefrist`).
 * **Die Sechs-Monate-Frist ist 182 bis 185 Tage bis zum frühesten Erteilungstag** (`einaeugigkeit_frueheste_tage`, aus `Datum.monate_laenge`): Die sechs Monate selbst sind 181 bis 184 Tage, der Folgetag einen mehr.
   Darum ist die Wartefrist nach 185 Tagen jedenfalls, nach höchstens 181 Tagen nie abgelaufen (`wartefrist_abgelaufen_gdw`, `wartefrist_jedenfalls`, `wartefrist_nie_vor`), und sie bleibt abgelaufen (`wartefrist_mono`).
   Alles unter der **Lesart** von `Sehen.einaeugigkeitFruehestens` (Monatsfrist nach § 32 AVG, § 903 ABGB; im Gesetz steht nichts über die Berechnung), und für gültige Daten ab dem Jahr 2000 (Bereich von `Datum.toTag`).
@@ -90,7 +90,7 @@ example : gesichtsfeldTeil .zwei ⟨100, 70, 30, false⟩ .nein = .nichtErfuellt
 example : gesichtsfeldGenuegt .zwei ⟨160, 70, 30, false⟩ = true ∧ gesichtsfeldGenuegt .eins ⟨160, 70, 30, false⟩ = true := by
   decide
 
-/-- § 8 Abs 3: Der Teil ist genau dann „erfüllt“, wenn das Gesichtsfeld nach § 7 Abs 2 Z 2 genügt; die Wertung zum Überlappen ändert daran nichts. -/
+/-- § 8 Abs 3: Der Teil ist genau dann »erfüllt«, wenn das Gesichtsfeld nach § 7 Abs 2 Z 2 genügt; die Wertung zum Überlappen ändert daran nichts. -/
 theorem gesichtsfeldTeil_erfuellt_gdw (g : Gruppe) (f : Gesichtsfeld) (w : Wertung) :
     gesichtsfeldTeil g f w = .erfuellt ↔ gesichtsfeldGenuegt g f = true := by
   unfold gesichtsfeldTeil
@@ -149,17 +149,17 @@ example : korrekturGruppe2 .nein ⟨0, 0, 0, 0⟩ .ja .ja = .nein ∧ korrekturG
 
 /-! ## Einäugigkeit (§ 8 Abs 4) -/
 
-/-- § 8 Abs 4: Ist die Einäugigkeit festgestellt, ist der Teil nie „erfüllt“ (die Regel verlangt immer etwas: Wartefrist, Stellungnahme, Visus). -/
+/-- § 8 Abs 4: Ist die Einäugigkeit festgestellt, ist der Teil nie »erfüllt« (die Regel verlangt immer etwas: Wartefrist, Stellungnahme, Visus). -/
 theorem einaeugigTeil_ja_nicht_erfuellt (g : Gruppe) (r l : Nat) (w : Bool) :
     einaeugigTeil g .ja r l w ≠ .erfuellt := by
   cases g <;> cases w <;> simp [einaeugigTeil] <;> split <;> simp
 
-/-- § 8 Abs 4 Satz 6: Innerhalb der Sechs-Monate-Frist ist der Teil für beide Gruppen und alle Visuswerte „nicht erfüllt“. -/
+/-- § 8 Abs 4 Satz 6: Innerhalb der Sechs-Monate-Frist ist der Teil für beide Gruppen und alle Visuswerte »nicht erfüllt«. -/
 theorem einaeugigTeil_wartefrist (g : Gruppe) (r l : Nat) :
     einaeugigTeil g .ja r l false = .nichtErfuellt := by
   cases g <;> simp [einaeugigTeil]
 
-/-- § 8 Abs 4 Satz 1 und 2: Ist der Teil für Gruppe 2 „unter Bedingungen“, ist er es für Gruppe 1 auch (bei gleichen Messwerten). Nur diese Richtung ist bewiesen, keine Ordnung über alle Ausgänge von `Teil`. -/
+/-- § 8 Abs 4 Satz 1 und 2: Ist der Teil für Gruppe 2 »unter Bedingungen«, ist er es für Gruppe 1 auch (bei gleichen Messwerten). Nur diese Richtung ist bewiesen, keine Ordnung über alle Ausgänge von `Teil`. -/
 theorem einaeugigTeil_gruppe2_hoechstens_gruppe1 (e : Wertung) (r l : Nat) (w : Bool)
     (h : einaeugigTeil .zwei e r l w = .unterBedingungen) : einaeugigTeil .eins e r l w = .unterBedingungen := by
   cases e <;> cases w <;> simp [einaeugigTeil] at h ⊢
@@ -172,6 +172,12 @@ example : einaeugigTeil .eins .ja 100 100 false = .nichtErfuellt ∧ einaeugigTe
 /-- Beispiel: Gruppe 1 mit Einäugigkeit nach Ablauf der Frist: unter Bedingungen; Gruppe 2 mit 0,8 auf beiden Augen ebenfalls, mit 0,16 auf dem anderen Auge nicht. -/
 example : einaeugigTeil .eins .ja 100 16 true = .unterBedingungen ∧ einaeugigTeil .zwei .ja 100 80 true = .unterBedingungen ∧
     einaeugigTeil .zwei .ja 100 16 true = .nichtErfuellt := by
+  decide
+
+/-- Grenze 0,8 bei Gruppe 2 nach Ablauf der Frist (Lesart von `einaeugigTeil`: 0,8 auf beiden Augen), für jedes Auge einzeln: 0,8 rechts und links genügt, 0,79 auf einem der beiden Augen nicht (Mutationstest: die Grenze
+    stand sonst nur für das linke Auge in einem Beispiel). -/
+example : einaeugigTeil .zwei .ja 80 80 true = .unterBedingungen ∧ einaeugigTeil .zwei .ja 79 80 true = .nichtErfuellt ∧
+    einaeugigTeil .zwei .ja 80 79 true = .nichtErfuellt ∧ einaeugigTeil .zwei .ja 100 100 true = .unterBedingungen := by
   decide
 
 /-! ## Länge der Wartefrist nach Einäugigkeit -/
@@ -239,7 +245,7 @@ theorem folgetag_gueltig (d : Datum) (hd : d.gueltig = true) : (Datum.folgetag d
     · have := Datum.tageImMonat_pos (d.jahr + 1) 1 (by omega) (by omega)
       simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq]; omega
 
-/-- § 8 Abs 4 Satz 6: Die Wartefrist ist genau dann abgelaufen, wenn die Tageszahl von `heute` die des frühesten Erteilungstages erreicht. -/
+/-- (Gültige Daten ab 2000.) § 8 Abs 4 Satz 6: Die Wartefrist ist genau dann abgelaufen, wenn die Tageszahl von `heute` die des frühesten Erteilungstages erreicht. -/
 theorem wartefrist_abgelaufen_gdw (e h : Datum) (he : e.gueltig = true) (hh : h.gueltig = true)
     (he2 : 2000 ≤ e.jahr) (hh2 : 2000 ≤ h.jahr) :
     einaeugigkeitWartefristAbgelaufen e h = true ↔ Datum.toTag (einaeugigkeitFruehestens e) ≤ Datum.toTag h := by
