@@ -137,4 +137,16 @@ theorem hindernisse_beispiele :
     hindernisse { beispiel with schulautonomeAngelegenheit := true } = [.schulautonom] ∧
     hindernisse { beispiel with verlaengert := true, dauer := 12 } = [] := by decide
 
+/-- Alle sieben Zahlenwerte in `beispiel` liegen exakt an der jeweiligen gesetzlichen Schwelle (§ 7 Abs 3, 7, 8):
+    Jede Verschiebung um 1 in die strengere Richtung löst das jeweilige Hindernis aus (einschließlich der
+    Lehrkräfte-Zustimmung und der Nenner `schueler`, `lehrer`, `klassen`). -/
+theorem hindernisse_beispiel_scharf :
+    hindernisse { beispiel with dauer := beispiel.dauer + 1 } = [.dauerZuLang] ∧
+    hindernisse { beispiel with ebZustimmend := beispiel.ebZustimmend - 1 } = [.zustimmungFehlt] ∧
+    hindernisse { beispiel with schueler := beispiel.schueler + 1 } = [.zustimmungFehlt] ∧
+    hindernisse { beispiel with lehrerZustimmend := beispiel.lehrerZustimmend - 1 } = [.zustimmungFehlt] ∧
+    hindernisse { beispiel with lehrer := beispiel.lehrer + 1 } = [.zustimmungFehlt] ∧
+    hindernisse { beispiel with versuchsklassen := beispiel.versuchsklassen + 1 } = [.klassenanteilUeberschritten] ∧
+    hindernisse { beispiel with klassen := beispiel.klassen - 1 } = [.klassenanteilUeberschritten] := by decide
+
 end AustrianLawLean.SchOG.Schulversuche
