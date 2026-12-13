@@ -63,9 +63,10 @@ Rechtssätze zu § 4 und § 3:
   oder Auflösungsvereinbarungen zugunsten des Baurechtsnehmers sind mit dem Baurecht nur so weit vereinbar, als die
   vereinbarten Gründe an Gewicht den in § 4 Abs 2 BauRG normierten Erlöschungsgrund erreichen.“ Dieselbe Gewichtsschranke
   gilt danach auch für Vereinbarungen zugunsten des Baurechtsnehmers; `weitererBeendigungsgrund` meint beide.
-* **RS0134681** (OGH, 3 Ob 220/23h, 31. 1. 2024; ECLI:AT:OGH0002:2024:RS0134681), zu § 1 Abs 3: Gegenstand eines zulässigen
-  Baurechts muss ein selbständiges Gebäude sein; die Abgrenzung zum Gebäudeteil hängt von bautechnischen, nicht von
-  wirtschaftlichen Umständen ab (sinngemäß wiedergegeben, nicht im Volltext gelesen). `nurTeilEinesGebaeudes` ist das Ergebnis dieser
+* **RS0134681** (OGH, 3 Ob 220/23h, 31. 1. 2024; ECLI:AT:OGH0002:2024:RS0134681), zu § 1 Abs 3: „Gemäß § 1 Abs 3 BauRG muss
+  Gegenstand eines zulässigen Baurechts ein selbständiges Gebäude sein. Die Abgrenzung zwischen selbständigem Gebäude und
+  bloßem Gebäudeteil ist von bautechnischen und nicht von wirtschaftlichen Umständen abhängig.“ (Rechtssatz gelesen, der
+  Entscheidungstext nicht). `nurTeilEinesGebaeudes` ist das Ergebnis dieser
   Abgrenzung als Eingabe.
 
 ## Spannungen
