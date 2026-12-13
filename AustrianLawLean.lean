@@ -1469,3 +1469,5 @@ import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.ForstG.WiederbewaldungAllaussagen
+import AustrianLawLean.Fragen.GmbHGruendung
+import AustrianLawLean.GmbHG.GruendungAllaussagen
