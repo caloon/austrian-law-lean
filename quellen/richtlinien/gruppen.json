@@ -1,0 +1,15 @@
+[
+  {
+    "id": "bmf-findok",
+    "name": "BMF-Richtlinien (Findok)",
+    "herausgeber": "Bundesministerium für Finanzen",
+    "quelle": "https://findok.bmf.gv.at/",
+    "adapter": "findok",
+    "seite": "richtlinien/bmf.html",
+    "lizenz": "CC0 1.0",
+    "lizenz_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "namensnennung": "Quelle: Bundesministerium für Finanzen, Findok",
+    "lizenz_beleg": "https://www.data.gv.at/katalog/dataset/0a05c52d-f896-4eaf-a475-b914ab29c33a",
+    "lizenz_hinweis": "Datensatz „Finanzdokumentation (Findok)“ auf data.gv.at (alle sechs Verteilungen CC0 1.0, geprüft am 12. 12. 2026). Die Namensnennung „Quelle: Bundesministerium für Finanzen, Findok“ wird unabhängig davon stets angegeben."
+  }
+]

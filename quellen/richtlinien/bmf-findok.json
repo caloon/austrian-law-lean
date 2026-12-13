@@ -1,0 +1,146 @@
+[
+  {
+    "id": "bmf-findok/estr-2000/rz-2518b",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "2518b",
+      "kapitel": "6.13.5 Ratenzahlungskonzept ab dem 1.1.2016 (§ 6 Z 6 lit. c bis e EStG 1988 idF JStG 2018)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "6aaeb208-b807-4f24-9d81-9a26f810bd9a"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=6aaeb208-b807-4f24-9d81-9a26f810bd9a#RZ_2518b",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e9cf3de0ad609a0958dc5c092402d82aafe021acf1c8acf4ecb121eccccb4d9e",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Entsprechend der bisherigen Rechtslage (siehe Rz 2517c) ist die Möglichkeit der Entrichtung der Steuerschuld in Raten bei der Überführung von Wirtschaftsgütern oder Betriebsstätten auf Überführungen innerhalb eines einheitlichen Betriebes desselben Steuerpflichtigen (einschließlich der grenzüberschreitenden Verlegung des einheitlichen Betriebes als solchem) eingeschränkt.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/WegzugBetrieb.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6103e",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6103e",
+      "kapitel": "20.1.1.3 Abgrenzung Alt- und Neuvermögen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-05-08",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "d8dd19e6-b85f-4cdb-9dac-0ce795ef9fc9"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=d8dd19e6-b85f-4cdb-9dac-0ce795ef9fc9#RZ_6103e",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:9efa8c73abb69f8f5ab0b346e0a0e648e3c7f1db54a35312d706a9d8411eb9c0",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist für Zwecke der Abgrenzung von Alt- und Neuvermögen grundsätzlich davon auszugehen, dass die früher erworbenen Wertpapiere zuerst veräußert werden (FIFO-Verfahren). Kann der Steuerpflichtige dagegen den Bestand an Wertpapieren am 31.12.2010 bei Aktien und Anteilen an Investmentfonds am 31.3.2012 bei sonstigen Wirtschaftsgütern und Derivaten iSd § 27 Abs. 3 und 4 EStG 1988 anhand geeigneter Dokumente (insbesondere Depotauszug) dokumentieren, kann eine Zuordnung durch den Steuerpflichtigen erfolgen. Auch die Abgrenzung der ab dem 1.10.2011 entgeltlich erworbenen sonstigen Wirtschaftsgüter und Derivate, die gemäß § 124b Z 184 zweiter TS EStG 1988 ewig spekulationsverfangen sind, vom zuvor erworbenen Kapitalvermögen kann anhand der Dokumentation des Bestandes am 30.9.2011 erfolgen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6639",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6639",
+      "kapitel": "22.4.3.1.4 Zweijahresfrist (1. Tatbestand)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-05-06",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "4a98e096-29bd-4a09-b718-b498d1f512ae"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=4a98e096-29bd-4a09-b718-b498d1f512ae#RZ_6639",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:8e8a8d9bf0b02ec49d3adc1a33fd90e4b400497c3df7fc6031d48c85533ba723",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Befreiung nach dem 1. Tatbestand setzt voraus, dass das Eigenheim (die Eigentumswohnung) von der Anschaffung (Erlangung der Verfügungsgewalt) oder Herstellung (Fertigstellung) bis zur Veräußerung (Vertragsabschluss) ununterbrochen (zur Toleranzfrist von jeweils einem Jahr vorher und nachher siehe Rz 6641) Hauptwohnsitz iSd Rz 6638 gewesen ist und nach Anschaffung bzw. Herstellung des Eigenheimes (der Eigentumswohnung) die tatsächliche Verwendung als Hauptwohnsitz zwischen Bezug des Eigenheimes (der Eigentumswohnung) und Veräußerung mindestens zwei Jahre betragen hat. Aus der Bezugnahme auf die \"Anschaffung\" und \"Veräußerung\" ist abzuleiten, dass der Steuerpflichtige das Hauptwohnsitzerfordernis als (zumindest wirtschaftlicher) Eigentümer und persönlich (siehe dazu Rz 6644) erfüllen muss. Da eine Anschaffung jedenfalls einen entgeltlichen Erwerb (siehe Rz 6623) erfordert, ergibt sich aus der Bezugnahme auf die Anschaffung auch, dass der 1. Tatbestand niemals bei einem unentgeltlichen Erwerb zur Anwendung kommen kann. Wurde das Eigenheim (die Eigentumswohnung) teilweise angeschafft bzw. hergestellt und teilweise unentgeltlich erworben, kann der 1. Tatbestand nur anteilig in Bezug auf den angeschafften bzw. hergestellten Teil zur Anwendung kommen. Wurde bei einem vor dem 31.3.2012 unentgeltlich erworbenen Grund und Boden ein Haus nach dem 31.3.2012 errichtet, ist die Einheitstheorie von Grund und Boden und Gebäude nicht mehr anwendbar (siehe dazu Rz 6654). Da die Hauptwohnsitzbefreiung grundsätzlich eine Gebäudebefreiung darstellt, liegen die Voraussetzungen des 1. Tatbestandes für das Gebäude vor, für den Grund und Boden mangels Anschaffung allerdings nicht. Daher kann die Befreiung nur für das Gebäude, nicht aber für den Grund und Boden-Anteil angewendet werden, es sei denn der 2. Tatbestand ist erfüllt. Eine (auch kurzfristige) Vermietung oder betriebliche Nutzung von mehr als 1/3 der Nutzfläche des Eigenheims oder der Eigentumswohnung ist im Rahmen des 1. Tatbestandes stets befreiungsschädlich; eine Vermietung oder betriebliche Nutzung innerhalb der Toleranzfrist von einem Jahr (siehe Rz 6643) ist aber unschädlich. Im Rahmen des 2. Tatbestandes (5 aus 10-Regelung) ist eine (auch kurzfristige) Vermietung oder betriebliche Nutzung befreiungsschädlich, wenn diese während der Nutzung als Hauptwohnsitz erfolgt. Erfolgt eine Vermietung oder betriebliche Nutzung des Grundstückes vor oder nach Aufgabe des Hauptwohnsitzes, ist diese unschädlich, solange die Vermietung oder betriebliche Nutzung nicht länger als 5 Jahre innerhalb der letzten 10 Jahre vor der Veräußerung des Grundstückes dauert. Erfolgt neben einer Nutzung des Gebäudes als Hauptwohnsitz eine Vermietung oder betriebliche Nutzung des Gebäudes in einem Umfang von mehr als 1/3 der Gesamtnutzfläche, ist dies für die Hauptwohnsitzbefreiung ebenfalls unschädlich, wenn das Gebäude für mindestens 5 Jahre innerhalb der letzten 10 Jahre vor der Veräußerung zu mindestens 2/3 als Hauptwohnsitz genutzt wurde.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6644",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6644",
+      "kapitel": "22.4.3.1.7 Eigener Hauptwohnsitz des Veräußerers"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-05-06",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "a72e77e9-a380-46e4-af7c-f2851922515f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a72e77e9-a380-46e4-af7c-f2851922515f#RZ_6644",
+    "abgerufen": "2026-12-13",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:8ff0944d03e49c0b3aee1b9cd8ab907c1de3553a7fe6249bc347725bf7fdde6a",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Das Hauptwohnsitzerfordernis muss für Veräußerungen ab 1.4.2012 vom Veräußerer selbst erfüllt worden sein. Die Hauptwohnsitzbefreiung ist damit nicht im Erb- oder Schenkungsweg übertragbar. Der 2. Tatbestand kann jedoch beim Rechtsnachfolger anwendbar sein, wenn er die Fünfjahresfrist unter Einrechnung der Zeiträume vor einem unentgeltlichen Erwerb (siehe Rz 6642) erfüllt. Beispiel: K erbt die Eigentumswohnung der Eltern, aus der K bereits seit über fünf Jahren ausgezogen ist, und veräußert diese. Die Veräußerung ist nicht befreit. Wäre K innerhalb der letzten 10 Jahre mindestens fünf Jahre selbst Hauptwohnsitzer in dieser Wohnung (zB weil noch minderjährig), wäre die Befreiung anwendbar. Die Befreiung ist auch dann nicht anwendbar, wenn der Hauptwohnsitz des Verstorbenen (mit gerichtlicher Zustimmung) bereits aus der Verlassenschaft heraus veräußert wird, weil die Einkünfte ab dem Todestag grundsätzlich dem/den Erben (und nicht dem Verstorbenen) zuzurechnen sind, es sei denn, er/sie erfüll(t)/en selbst das Hauptwohnsitzerfordernis nach dem 2. Tatbestand. Wird allerdings das Verpflichtungsgeschäft abgeschlossen und verstirbt danach der Veräußerer, bevor der Kaufpreis zufließt, kann die Hauptwohnsitzbefreiung von den Erben, denen die Einkünfte zuzurechnen sind, in Anspruch genommen werden, wenn der Erblasser die Voraussetzungen erfüllt hat. Befindet sich ein Grundstück im Miteigentum einer Verlassenschaft und weiterer natürlicher Personen, die auch erbberechtigt sind, und wird dieses Grundstück sowohl durch die Verlassenschaft als auch durch die anderen Miteigentümer veräußert, können die anderen Miteigentümer für das gesamte Objekt die Hauptwohnsitzbefreiung in Anspruch nehmen, wenn sie selbst auch ihren Hauptwohnsitz in dem Eigenheim hatten und die übrigen Voraussetzungen für die Befreiung erfüllt sind (siehe dazu Rz 6642).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  }
+]

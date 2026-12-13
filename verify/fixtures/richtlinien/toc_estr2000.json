@@ -1,0 +1,84 @@
+{
+  "konsehId": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+  "dokumentId": "dok-24",
+  "titel": "EStR 2000, Einkommensteuerrichtlinien\u00a02000 - Inhaltsverzeichnis",
+  "inkraftString": "gültig ab 21.04.2026",
+  "dokumentTitel": {
+    "titel": "Richtlinie des BMF vom 21.04.2026, 2026-0.265.879",
+    "intern": false,
+    "internBeschreibung": ""
+  },
+  "zusatzinformationen": {
+    "inFindokVeroeffentlichtAm": "27.04.2026",
+    "systemdaten": [
+      "Findok-Nr: 19973.24",
+      "aufgenommen am: 27.04.2026 12:47:44",
+      "Dokument-ID: dok-24"
+    ]
+  },
+  "fassungenUebersicht": {
+    "hasMultipleFassungen": true,
+    "fassungen": [
+      {
+        "datum": "21.04.2026",
+        "changed": true,
+        "link": {"id": "dok-24", "typ": "DOKUMENT"},
+        "index": 23,
+        "current": true,
+        "dokumentId": "dok-24",
+        "appdatVon": "21.04.2026",
+        "appdatBis": "31.12.7999"
+      },
+      {
+        "datum": "08.05.2025",
+        "changed": true,
+        "link": {"id": "dok-23", "typ": "DOKUMENT"},
+        "index": 22,
+        "current": false,
+        "dokumentId": "dok-23",
+        "appdatVon": "08.05.2025",
+        "appdatBis": "20.04.2026"
+      }
+    ]
+  },
+  "inhaltsdokumentData": {
+    "ueberschriften": [
+      {
+        "deleted": false,
+        "linkText": "1 Beispielkapitel",
+        "randzahlen": "(Rz 100 - 101)",
+        "segmentId": "seg-ober",
+        "childrenUeberschrifte": [
+          {
+            "deleted": true,
+            "linkText": "1.1 Alt (gelöscht)",
+            "randzahlen": "(Rz 100 - 100a)",
+            "segmentId": "seg-geloescht",
+            "childrenUeberschrifte": []
+          },
+          {
+            "deleted": false,
+            "linkText": "1.1 Beispielabschnitt",
+            "randzahlen": "(Rz 100 - 100a)",
+            "segmentId": "seg-100",
+            "childrenUeberschrifte": []
+          },
+          {
+            "deleted": false,
+            "linkText": "1.2 Nächster Abschnitt",
+            "randzahlen": "(Rz 101)",
+            "segmentId": "seg-100",
+            "childrenUeberschrifte": []
+          }
+        ]
+      },
+      {
+        "deleted": false,
+        "linkText": "20.2.3a.2.2.2 Einkünfteermittlung",
+        "randzahlen": "(Rz 6178aa - 6178z)",
+        "segmentId": "seg-krypto",
+        "childrenUeberschrifte": []
+      }
+    ]
+  }
+}
