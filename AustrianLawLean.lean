@@ -1466,4 +1466,5 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen

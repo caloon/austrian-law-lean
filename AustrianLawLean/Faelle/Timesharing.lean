@@ -26,7 +26,7 @@ zurück?
   er nach dem 23. Februar 2011 geschlossen wurde, gilt das TNG 2011 (`anwendbar`).
 * **Frist:** Ohne Formblatt beginnt die Frist erst mit dessen Erhalt am 1. September 2027 und endet am 15. September
   2027. Der Brief vom 10. September ist rechtzeitig, denn es zählt das Absenden (§ 10 Abs 1). Ohne den Mangel hätte die
-  Frist am Samstag, 24. Juli 2027 geendet (ob sie sich auf den Montag verschiebt, entscheidet das Modell nicht); hätte
+  Frist am Samstag, 24. Juli 2027 geendet (nach Art 5 des Fristenübereinkommens rückt das Ende auf Montag, 26. Juli); hätte
   der Club das Formblatt nie geschickt, liefe sie bis Montag, 24. Juli 2028 (`frist`).
 * **Tauschbörse und Kredit:** Die Tauschbörse wurde gleichzeitig angeboten, ihre Frist richtet sich allein nach dem
   Teilzeitnutzungsvertrag (§ 8 Abs 3); der Rücktritt gilt für sie mit (§ 13) und für den Kredit der verbundenen Bank

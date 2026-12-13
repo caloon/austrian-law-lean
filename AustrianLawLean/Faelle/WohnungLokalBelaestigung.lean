@@ -50,7 +50,8 @@ namespace AustrianLawLean.Faelle.WohnungLokalBelaestigung
 open Grundlagen.Wertung
 open GlBG.Guetter (grundfall pruefe Anknuepfung Bereich)
 open GlBG.GueterRechtsfolgen
-open AVG.Fristen (kalender2026 tagNr)
+open AVG.Fristen (tagNr)
+open Grundlagen.Fristende (kalender2026)
 
 /-- Talgrunds Inserat „nur Inländer“: alle Voraussetzungen des Geltungsbereichs und des Tatbestands sind angenommen, keine Ausnahme; ob die Staatsangehörigkeit als ethnische Zugehörigkeit gilt, ist die Wertung `w`. -/
 def inserat (w : Wertung) : GlBG.Guetter.Sachverhalt :=

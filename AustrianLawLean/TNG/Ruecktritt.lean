@@ -1,5 +1,6 @@
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Teilzeitnutzungsgesetz 2011: Rücktrittsfrist, Informationsmängel und Erstreckung des Rücktritts
@@ -66,20 +67,22 @@ Entschädigungen oder Zinsen.“
   als `laeuft` (`rechtzeitig` gibt für ein Absenden am 5. Juli 2027 bei Abschluss am 10. Juli 2027 `some true`); anders
   als bei § 3 Abs 1 Satz 2 KSchG (`NOR40204682`: „bis zum Zustandekommen des Vertrags oder danach binnen 14 Tagen“) steht dafür im
   TNG kein Wortlaut. Ein Satz dazu fehlt (Issue-Kandidat im Review zu PR 739).
-* **Ende an einem freien Tag (offen):** Fällt das Ende auf einen Sonntag oder anerkannten Feiertag, tritt nach § 903
-  Satz 3 ABGB der nächstfolgende Werktag an seine Stelle (Wortlaut in `ABGB/VerjaehrungHemmung.lean`). Art 5 des
+* **Ende an einem freien Tag (Art 5 EuFrÜb, Karfreitag offen):** Fällt das Ende auf einen Sonntag oder anerkannten Feiertag, tritt nach § 903
+  Satz 3 ABGB der nächstfolgende Werktag an seine Stelle (Wortlaut in `ABGB/VerjaehrungHemmung.lean`); der Samstag steht dort nicht. Art 5 des
   Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983, Art 5: `NOR12010626`; Wortlaut mit
-  Art 1 Abs 1 und der Erklärung Österreichs in `PStG/Anzeige.lean`) verlängert eine Frist, deren letzter Tag auf einen
+  Art 1 Abs 1, der Erklärung und der Notifikation Österreichs in `Grundlagen/Fristende.lean`) verlängert eine Frist, deren letzter Tag auf einen
   Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag fällt, „der wie ein gesetzlicher Feiertag behandelt wird“; als
-  Feiertag hat Österreich bei der Ratifikation auch den Karfreitag notifiziert. Samstag und Karfreitag nannte früher auch § 1 Abs 1 des
+  Feiertag hat Österreich bei der Ratifikation auch den Karfreitag notifiziert. Das Modell wendet den Wortlaut von Art 1 und Art 5 an (Voreinstellung
+  des Zivilrechts, `Grundlagen.Fristende.Regel.zivilrecht`; eine Entscheidung zur Rücktrittsfrist des TNG gibt es nicht): Ein Ende am Samstag, Sonntag
+  oder Feiertag nach § 7 Abs 2 ARG rückt auf den nächsten Werktag (`verschobenesEnde`; `sofort_grenze`: Samstag, 24. Juli 2027, rückt auf Montag, den 26. Juli).
+  Samstag und Karfreitag nannte früher auch § 1 Abs 1 des
   Bundesgesetzes über die Hemmung des Fristenablaufes durch Samstage und den Karfreitag (BGBl. Nr. 37/1961, Wortlaut in
   `GlBG/Fristen.lean`); dieses ist nach BGBl. I Nr. 100/2011 Art 8 Abs 1 Z 2 und Abs 2 Z 2 mit Ablauf des 31. Dezember
-  2011 aufgehoben (so auch `ABGB/VerjaehrungHemmung.lean`; `GlBG/Fristen.lean` stellt es noch als geltend dar). Ob und wie eine Verlängerung für die Rücktrittsfrist und die Höchstgrenzen des § 9 gilt (und ob der
-  Karfreitag noch zählt, der seit BGBl. I Nr. 22/2019 kein Feiertag nach dem ARG ist,
-  `ARG.Feiertage.karfreitag_kein_feiertag`), entscheidet das Modell nicht. Es gibt deshalb für ein Absenden nach dem
-  Ende, aber spätestens am ersten Tag danach, der weder Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG noch Karfreitag ist
-  (`spaetestesEnde`), kein Ergebnis aus (`Stand.offen`, `rechtzeitig` gibt `none`); erst danach ist die Frist abgelaufen
-  (`sofort_grenze`, `werktag_grenze`).
+  2011 aufgehoben (so auch `ABGB/VerjaehrungHemmung.lean` und `GlBG/Fristen.lean`). Der Karfreitag ist seit BGBl. I Nr. 22/2019 kein Feiertag nach dem ARG
+  (`ARG.Feiertage.karfreitag_kein_feiertag`); ob die Notifikation für ihn noch gilt, ist **offen** (Issue #832, Wertung `Fristkalender.karfreitagNotifiziert`,
+  Voreinstellung `offen`). Fällt das Ende auf den Karfreitag, gibt das Modell für ein Absenden nach dem Karfreitag bis zum ersten Werktag danach (Dienstag nach
+  Ostern) kein Ergebnis aus (`Stand.offen`, `rechtzeitig` gibt `none`); erst danach ist die Frist abgelaufen (`karfreitag_grenze`, `karfreitag_ende_offen`).
+  Ob die Höchstgrenzen des § 9 (drei Monate und 14 Tage, ein Jahr und 14 Tage) ebenso verschoben werden, ist nicht entschieden; das Modell verschiebt auch sie (Annahme).
 * **Drei Monate und 14 Tage, ein Jahr und 14 Tage:** erst die Monate (`Grundlagen.Datum.plusMonate`; § 902 Abs 2 ABGB:
   „wenn aber dieser Tag in dem letzten Monat fehlt, auf den letzten Tag dieses Monats“), dann die 14 Tage (*Lesart* der
   Reihenfolge, wie `KSchG.Ruecktritt.LesartReihenfolge.monateZuerst`).
@@ -113,7 +116,8 @@ OGH 6 Ob 138/18i (31. 8. 2018, Rekursfrist nach dem AußStrG, im Volltext gelese
 auch nach Art 5, den er als unmittelbar anwendbar und auch für zivilverfahrensrechtliche Fristen geltend bezeichnet (mit
 Verweis auf Literatur); ob das Übereinkommen regelungsgleiche nationale Vorschriften verdrängt, lässt er offen (mit
 Verweis auf 3 Ob 40/99z). Das stützt, dass Art 5 für Fristen des Zivilrechts in Betracht kommt, entscheidet aber weder
-die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein_feiertag`).
+die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein_feiertag`). Weitere gelesene Entscheidungen
+(5 Ob 147/98y, RS0060996, VwGH 95/18/0786) stehen in `Grundlagen/Fristende.lean`.
 
 ## Befunde
 
@@ -139,9 +143,11 @@ die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein
   `getrennt` nie früher (für alle Tage). Nach der Lesart `kumulativ` kann ein zusätzlicher Informationsmangel die Frist
   verkürzen: mit rechtzeitigen Informationen und spätem Formblatt bis 15. März 2028, ohne Informationen nur bis
   24. Oktober 2027. Das spricht gegen diese Lesart, entscheidet die Frage aber nicht (keine Quelle).
-* **Ende an einem freien Tag (`sofort_grenze`, `werktag_grenze`, `freitag_grenze`):** Endet die Frist an einem Samstag, Sonntag,
-  Feiertag oder Karfreitag, gibt das Modell für die Tage bis zum nächsten Werktag kein Ergebnis aus, weil es die
-  Verschiebung nach § 903 Satz 3 ABGB nicht entscheidet; an einem gewöhnlichen Werktag ist der Tag danach verspätet.
+* **Ende an einem freien Tag (`sofort_grenze`, `werktag_grenze`, `freitag_grenze`, `karfreitag_grenze`):** Endet die Frist an einem Samstag, Sonntag
+  oder Feiertag nach § 7 Abs 2 ARG, rückt das Ende auf den nächsten Werktag (Art 5 des Fristenübereinkommens, Voreinstellung des Zivilrechts):
+  Ein Absenden bis dahin ist rechtzeitig, am Tag danach zu spät; an einem gewöhnlichen Werktag ist der Tag danach verspätet. Endet sie am Karfreitag, ist
+  das Ergebnis für die Tage bis zum nächsten Werktag nach Ostern `offen`, solange die Notifikation des Karfreitags offen ist
+  (`karfreitag_ende_offen`). Früher gab das Modell auch für ein Ende am Samstag oder Sonntag kein Ergebnis aus.
 * **Ob „innerhalb von drei Monaten“ den letzten Tag einschließt, ändert nichts (`nachholen_am_grenztag_gleich`):**
   Nachholen am letzten Tag der drei Monate und gar nicht nachholen ergeben dasselbe Fristende.
 * **Offen nur im Zusammentreffen (`offen_nur_bei_beiden_maengeln`):** Das Modell gibt für eine geordnete Lage nur dann
@@ -156,8 +162,7 @@ die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein
 
 ## Nicht modelliert
 
-* Ob sich das Fristende von einem freien Tag auf den nächsten Werktag verschiebt (nur als `offen`, siehe Rechnung der
-  Fristen); Zugang und Beweis der Rücktrittserklärung; Form des Rücktritts
+* Ob die Notifikation des Karfreitags noch gilt (offen, siehe Rechnung der Fristen); Landesfeiertage; Zugang und Beweis der Rücktrittserklärung; Form des Rücktritts
   (§ 10 Abs 1 Satz 1, Abs 2) nur als Feststellung (Parameter von `rechtzeitig`).
 * Was „nicht vollständig“ zur Verfügung gestellte Informationen sind (§ 9 Abs 1): Feststellung, eingegeben als Tag des
   vollständigen Erhalts.
@@ -256,53 +261,42 @@ inductive Fristende where
 def fristende (l : Lage) : Fristende :=
   if endeKumulativ l = endeGetrennt l then .am (endeGetrennt l) else .offen (endeKumulativ l) (endeGetrennt l)
 
-/-- Kann der Tag `t` das Fristende verschieben? Samstag oder Sonntag (`AVG.Fristen.wtNr`), Feiertag nach § 7 Abs 2 ARG
-    (`ARG.Feiertage.istFeiertag`) oder Karfreitag (zwei Tage vor `ARG.Feiertage.osterTag`): die Tage, die § 903 Satz 3
-    ABGB und Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen mit den von Österreich notifizierten
-    Feiertagen nennen (siehe Kopf). Ob sie hier verschieben, ist offen. -/
-def moeglichFrei (t : Nat) : Bool :=
-  decide (5 ≤ AVG.Fristen.wtNr t) || ARG.Feiertage.istFeiertag (Grundlagen.Datum.ofTag t) ||
-    t + 2 == ARG.Feiertage.osterTag (Grundlagen.Datum.ofTag t).jahr
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
-/-- Erster Tag ab `t`, der kein `moeglichFrei`-Tag ist (höchstens `n` Schritte): das späteste Fristende, das eine
-    Verschiebung nach § 903 Satz 3 ABGB oder Art 5 des Fristenübereinkommens ergeben könnte. -/
-def spaetestesEndeNach : Nat → Nat → Nat
-  | 0, t => t
-  | n + 1, t => if moeglichFrei t then spaetestesEndeNach n (t + 1) else t
-
-/-- Spätestes mögliches Fristende bei einem Ende am Tag `e` (sieben Schritte; längste Folge freier Tage in der Liste ist
-    Karfreitag bis Ostermontag, vier Tage). -/
-def spaetestesEnde (e : Nat) : Nat := spaetestesEndeNach 7 e
-
-/-- Hilfssatz: Das späteste Ende liegt nie vor dem Ende. -/
-theorem le_spaetestesEndeNach (n t : Nat) : t ≤ spaetestesEndeNach n t := by
-  induction n generalizing t with
-  | zero => exact Nat.le_refl t
-  | succ k ih =>
-    simp only [spaetestesEndeNach]
-    split
-    · exact Nat.le_trans (Nat.le_succ t) (ih (t + 1))
-    · exact Nat.le_refl t
+/-- Das Ende der Rücktrittsfrist nach der Verschiebung auf einen Werktag, wenn die Frist am Tag `e` rechnerisch endet: nach Art 5 des
+    Europäischen Übereinkommens über die Berechnung von Fristen, der Voreinstellung des Zivilrechts (`Grundlagen.Fristende.Regel.zivilrecht`;
+    Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG, `ARG.Feiertage.istFeiertag`, und der Karfreitag nach der Wertung `w` der Notifikation, siehe
+    Kopf). Das Ergebnis ist `Ende.offen`, wenn das Ende davon abhängt und `w` offen ist. -/
+def verschobenesEnde (w : Wertung.Wertung) (e : Nat) : Grundlagen.Fristende.Ende :=
+  Regel.zivilrecht.ende (argKalender w) e
 
 /-- Stand der Rücktrittsfrist an einem Tag. -/
 inductive Stand where
   /-- Die Frist läuft noch (der Tag liegt nicht nach dem Fristende). -/
   | laeuft
-  /-- Die Frist ist abgelaufen, auch wenn sich das Ende von einem freien Tag verschoben hätte. -/
+  /-- Die Frist ist abgelaufen, auch nach dem spätesten möglichen Ende (nach der Verschiebung von einem freien Tag). -/
   | abgelaufen
-  /-- Je nach Lesart des § 9 oder je nachdem, ob sich das Ende von einem freien Tag verschiebt, läuft sie noch oder ist
-      abgelaufen. -/
+  /-- Je nach Lesart des § 9 oder je nachdem, ob der Karfreitag als notifizierter Tag das Ende verschiebt (offene Wertung),
+      läuft sie noch oder ist abgelaufen. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- Stand der Rücktrittsfrist am Tag `tag`: bis zum Ende `laeuft`, nach dem spätesten möglichen Ende (`spaetestesEnde`)
-    `abgelaufen`, dazwischen `offen`. Gehen die Lesarten des § 9 auseinander, zählt für `laeuft` das frühere, für
-    `abgelaufen` das spätere Ende. -/
-def stand (l : Lage) (tag : Nat) : Stand :=
+/-- Stand der Rücktrittsfrist am Tag `tag` bei der Wertung `w` zur Notifikation des Karfreitags: bis zum Ende (nach der Verschiebung auf einen
+    Werktag, `verschobenesEnde`) `laeuft`, nach dem spätesten möglichen Ende `abgelaufen`, dazwischen `offen`. Gehen die Lesarten des § 9
+    auseinander, zählt für `laeuft` das frühere, für `abgelaufen` das spätere Ende. -/
+def standMit (w : Wertung.Wertung) (l : Lage) (tag : Nat) : Stand :=
   match fristende l with
-  | .am e => if tag ≤ e then .laeuft else if spaetestesEnde e < tag then .abgelaufen else .offen
+  | .am e =>
+    match (verschobenesEnde w e).rechtzeitig tag with
+    | .ja => .laeuft
+    | .nein => .abgelaufen
+    | .offen => .offen
   | .offen k g =>
-    if tag ≤ min k g then .laeuft else if spaetestesEnde (max k g) < tag then .abgelaufen else .offen
+    if tag ≤ (verschobenesEnde w (min k g)).frueh then .laeuft
+    else if (verschobenesEnde w (max k g)).spaet < tag then .abgelaufen else .offen
+
+/-- Stand der Rücktrittsfrist am Tag `tag` bei offener Wertung zur Notifikation des Karfreitags (Voreinstellung, Issue #832). -/
+def stand (l : Lage) (tag : Nat) : Stand := standMit .offen l tag
 
 /-- § 10 Abs 1: Der Rücktritt ist rechtzeitig, wenn die Erklärung in Papierform oder auf dauerhaftem Datenträger
     (`formGewahrt`) innerhalb der Frist abgesendet wird. `none`: je nach Lesart des § 9 oder weil das Ende auf einen
@@ -509,15 +503,16 @@ def sofort : Fristlage :=
   { abschluss := ⟨2027, 7, 10⟩, dokument := ⟨2027, 7, 10⟩, informationen := some ⟨2027, 7, 10⟩,
     ruecktrittsformular := some ⟨2027, 7, 10⟩ }
 
-/-- **Grenze an einem Samstag (§ 8 Abs 1, § 10 Abs 1):** Abschluss am 10. Juli 2027: Die Frist endet am Samstag,
-    24. Juli; Absenden an diesem Tag ist rechtzeitig. Am Sonntag, 25. und Montag, 26. Juli ist es offen (Verschiebung auf
-    den Montag nicht entschieden, siehe Kopf), am Dienstag, 27. Juli jedenfalls zu spät. -/
+/-- **Grenze an einem Samstag (§ 8 Abs 1, § 10 Abs 1; Gegenbeispiele auf beiden Seiten):** Abschluss am 10. Juli 2027: Die Frist endet rechnerisch am
+    Samstag, 24. Juli. Nach Art 5 des Fristenübereinkommens (Voreinstellung des Zivilrechts, `verschobenesEnde`) rückt das Ende auf Montag, den 26. Juli
+    (das Ergebnis steht fest, auch bei offener Notifikation des Karfreitags): Absenden am 24., 25. und 26. Juli ist rechtzeitig, am Dienstag, 27. Juli zu spät.
+    Vor der Prüfung des Samstags (Stand vor Paket G) waren der 25. und 26. Juli `none`. -/
 theorem sofort_grenze :
     fristende sofort.lage = .am (tag 2027 7 24) ∧ AVG.Fristen.wtNr (tag 2027 7 24) = 5 ∧
-    spaetestesEnde (tag 2027 7 24) = tag 2027 7 26 ∧
+    verschobenesEnde .offen (tag 2027 7 24) = .am (tag 2027 7 26) ∧
     rechtzeitig sofort.lage (tag 2027 7 24) true = some true ∧
-    rechtzeitig sofort.lage (tag 2027 7 25) true = none ∧
-    rechtzeitig sofort.lage (tag 2027 7 26) true = none ∧
+    rechtzeitig sofort.lage (tag 2027 7 25) true = some true ∧
+    rechtzeitig sofort.lage (tag 2027 7 26) true = some true ∧
     rechtzeitig sofort.lage (tag 2027 7 27) true = some false := by decide
 
 /-- § 8 Abs 2 Z 2: Kommt das Vertragsdokument erst am 20. Juli, beginnt die Frist erst dann (Ende 3. August). -/
@@ -527,7 +522,7 @@ theorem dokument_spaeter :
 /-- **Grenze beidseitig an einem Werktag (§ 8 Abs 1, § 10 Abs 1):** Die Frist ab dem 20. Juli endet am Dienstag,
     3. August 2027, keinem freien Tag: Absenden am 3. August rechtzeitig, am 4. August zu spät. -/
 theorem werktag_grenze :
-    spaetestesEnde (tag 2027 8 3) = tag 2027 8 3 ∧
+    verschobenesEnde .offen (tag 2027 8 3) = .am (tag 2027 8 3) ∧
     rechtzeitig { sofort with dokument := ⟨2027, 7, 20⟩ }.lage (tag 2027 8 3) true = some true ∧
     rechtzeitig { sofort with dokument := ⟨2027, 7, 20⟩ }.lage (tag 2027 8 4) true = some false := by decide
 
@@ -537,25 +532,76 @@ def freitagVertrag : Fristlage :=
     ruecktrittsformular := some ⟨2027, 7, 9⟩ }
 
 /-- **Grenze an einem Freitag (§ 8 Abs 1, § 10 Abs 1):** Abschluss am Freitag, 9. Juli 2027 mit allen Unterlagen: Die Frist
-    endet am Freitag, 23. Juli, der kein freier Tag ist (`moeglichFrei`): Absenden am 23. Juli ist rechtzeitig, am
+    endet am Freitag, 23. Juli, der kein freier Tag ist (`Regel.frei`): Absenden am 23. Juli ist rechtzeitig, am
     Samstag, 24. Juli zu spät (anders als bei einem Ende an einem Samstag, `sofort_grenze`). -/
 theorem freitag_grenze :
     fristende freitagVertrag.lage = .am (tag 2027 7 23) ∧ AVG.Fristen.wtNr (tag 2027 7 23) = 4 ∧
-    moeglichFrei (tag 2027 7 23) = false ∧
+    Regel.art5.frei (argKalender .offen) true (tag 2027 7 23) = false ∧
     rechtzeitig freitagVertrag.lage (tag 2027 7 23) true = some true ∧
     rechtzeitig freitagVertrag.lage (tag 2027 7 24) true = some false := by decide
 
-/-- Karfreitag bis Ostermontag (2027: 26. bis 29. März): Ein Ende am Karfreitag kann sich bis Dienstag, 30. März
-    verschieben. -/
-theorem spaetestesEnde_ostern : spaetestesEnde (tag 2027 3 26) = tag 2027 3 30 := by decide
+/-- Karfreitag bis Ostermontag (2027: 26. bis 29. März): Ein Ende am Karfreitag, 26. März, bleibt dort, wenn der Karfreitag nicht mehr als notifizierter Tag gilt,
+    und rückt auf Dienstag, den 30. März, wenn er gilt; ist das offen, ist das Ende `Ende.offen` (26. oder 30. März). -/
+theorem karfreitag_ende_offen :
+    verschobenesEnde .offen (tag 2027 3 26) = .offen (tag 2027 3 26) (tag 2027 3 30) ∧
+    verschobenesEnde .ja (tag 2027 3 26) = .am (tag 2027 3 30) ∧
+    verschobenesEnde .nein (tag 2027 3 26) = .am (tag 2027 3 26) := by decide
+
+/-- Beispiel: Vertrag am Freitag, 12. März 2027, alle Unterlagen sofort: Die Frist endet am Karfreitag, 26. März 2027. -/
+def karfreitagVertrag : Fristlage :=
+  { abschluss := ⟨2027, 3, 12⟩, dokument := ⟨2027, 3, 12⟩, informationen := some ⟨2027, 3, 12⟩,
+    ruecktrittsformular := some ⟨2027, 3, 12⟩ }
+
+/-- **Karfreitag als Fristende (Issue #832; Gegenbeispiele auf beiden Seiten):** Bei offener Notifikation ist ein Absenden am Karfreitag, 26. März,
+    rechtzeitig, am Samstag, 27. März bis Dienstag, 30. März `none` (je nachdem, ob der Karfreitag als notifizierter Tag verschiebt), am Mittwoch,
+    31. März zu spät. Gilt die Notifikation (`.ja`), ist das Absenden bis 30. März rechtzeitig; gilt sie nicht (`.nein`), schon am 27. März zu spät. -/
+theorem karfreitag_grenze :
+    fristende karfreitagVertrag.lage = .am (tag 2027 3 26) ∧
+    rechtzeitig karfreitagVertrag.lage (tag 2027 3 26) true = some true ∧
+    rechtzeitig karfreitagVertrag.lage (tag 2027 3 27) true = none ∧
+    rechtzeitig karfreitagVertrag.lage (tag 2027 3 30) true = none ∧
+    rechtzeitig karfreitagVertrag.lage (tag 2027 3 31) true = some false ∧
+    standMit .ja karfreitagVertrag.lage (tag 2027 3 30) = .laeuft ∧
+    standMit .ja karfreitagVertrag.lage (tag 2027 3 31) = .abgelaufen ∧
+    standMit .nein karfreitagVertrag.lage (tag 2027 3 26) = .laeuft ∧
+    standMit .nein karfreitagVertrag.lage (tag 2027 3 27) = .abgelaufen := by decide
+
+/-- Beispiel: Weder Informationen noch Rücktrittsformular erhalten, Vertrag am Tag `a`; dann gehen die Lesarten des § 9 auseinander (`Fristende.offen`). -/
+def beideMaengel (a : Grundlagen.Datum) : Fristlage :=
+  { abschluss := a, dokument := a, informationen := none, ruecktrittsformular := none }
+
+/-- **Lesarten des § 9 und Verschiebung (`standMit`, Zweig `Fristende.offen`; Gegenbeispiele auf beiden Seiten):** Bei einem Vertrag am 9. Juli 2027 endet die Frist nach
+    der kumulativen Lesart am Samstag, 23. Oktober 2027 (rückt auf Montag, 25. Oktober), nach der getrennten am Sonntag, 23. Juli 2028 (rückt auf Montag, 24. Juli): Bis 25. Oktober
+    `laeuft` sie, am 26. Oktober bis 24. Juli 2028 `offen`, am 25. Juli 2028 `abgelaufen`. Bei einem Vertrag am 31. Dezember 2027 endet sie kumulativ am Karfreitag, 14. April 2028:
+    bis dahin `laeuft` sie, danach (auch am Samstag, 15. und am Dienstag, 18. April) bleibt es `offen`; getrennt am Sonntag, 14. Jänner 2029 (rückt auf Montag, 15. Jänner):
+    am 15. Jänner `offen`, am 16. Jänner `abgelaufen`. Bei einem Vertrag am 16. März 2028 endet sie getrennt am Karfreitag, 30. März 2029: Am 31. März und am Dienstag,
+    3. April 2029 ist es `offen`, am 4. April `abgelaufen`. -/
+theorem lesarten_mit_kalender :
+    fristende (beideMaengel ⟨2027, 7, 9⟩).lage = .offen (tag 2027 10 23) (tag 2028 7 23) ∧
+    stand (beideMaengel ⟨2027, 7, 9⟩).lage (tag 2027 10 23) = .laeuft ∧
+    stand (beideMaengel ⟨2027, 7, 9⟩).lage (tag 2027 10 25) = .laeuft ∧
+    stand (beideMaengel ⟨2027, 7, 9⟩).lage (tag 2027 10 26) = .offen ∧
+    stand (beideMaengel ⟨2027, 7, 9⟩).lage (tag 2028 7 24) = .offen ∧
+    stand (beideMaengel ⟨2027, 7, 9⟩).lage (tag 2028 7 25) = .abgelaufen ∧
+    fristende (beideMaengel ⟨2027, 12, 31⟩).lage = .offen (tag 2028 4 14) (tag 2029 1 14) ∧
+    stand (beideMaengel ⟨2027, 12, 31⟩).lage (tag 2028 4 14) = .laeuft ∧
+    stand (beideMaengel ⟨2027, 12, 31⟩).lage (tag 2028 4 15) = .offen ∧
+    stand (beideMaengel ⟨2027, 12, 31⟩).lage (tag 2028 4 18) = .offen ∧
+    stand (beideMaengel ⟨2027, 12, 31⟩).lage (tag 2029 1 15) = .offen ∧
+    stand (beideMaengel ⟨2027, 12, 31⟩).lage (tag 2029 1 16) = .abgelaufen ∧
+    fristende (beideMaengel ⟨2028, 3, 16⟩).lage = .offen (tag 2028 6 30) (tag 2029 3 30) ∧
+    stand (beideMaengel ⟨2028, 3, 16⟩).lage (tag 2028 6 30) = .laeuft ∧
+    stand (beideMaengel ⟨2028, 3, 16⟩).lage (tag 2029 3 31) = .offen ∧
+    stand (beideMaengel ⟨2028, 3, 16⟩).lage (tag 2029 4 3) = .offen ∧
+    stand (beideMaengel ⟨2028, 3, 16⟩).lage (tag 2029 4 4) = .abgelaufen := by decide
 
 /-- § 9 Abs 1, Grenzen: Informationen nie erhalten, Rücktritt bis Sonntag, 24. Oktober 2027 (drei Monate bis
-    10. Oktober, dazu 14 Tage); am Montag, 25. Oktober offen (Verschiebung nach § 903 Satz 3 ABGB nicht entschieden), am
-    26. Oktober zu spät. Nachgeholt am 1. September: Ende 15. September. -/
+    10. Oktober, dazu 14 Tage), nach Art 5 bis Montag, 25. Oktober; am 26. Oktober zu spät. Nachgeholt am 1. September: Ende
+    15. September. -/
 theorem info_beispiele :
     fristende { sofort with informationen := none }.lage = .am (tag 2027 10 24) ∧
     rechtzeitig { sofort with informationen := none }.lage (tag 2027 10 24) true = some true ∧
-    rechtzeitig { sofort with informationen := none }.lage (tag 2027 10 25) true = none ∧
+    rechtzeitig { sofort with informationen := none }.lage (tag 2027 10 25) true = some true ∧
     rechtzeitig { sofort with informationen := none }.lage (tag 2027 10 26) true = some false ∧
     fristende { sofort with informationen := some ⟨2027, 9, 1⟩ }.lage = .am (tag 2027 9 15) := by decide
 
