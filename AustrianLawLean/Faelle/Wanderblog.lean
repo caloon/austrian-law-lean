@@ -56,13 +56,12 @@ Zitat (§ 42f), Bildnisschutz (§ 78), Offenlegung (MedienG §§ 24, 25), Inform
   MedienG (13 Os 127/95: Artikel vom 31. August 1993, Fristende 28. Februar 1994, der am 1. März 1994
   eingelangte Antrag war verspätet); für § 11 Abs 1 Z 10 ist das Anwendung (Annahme 1 im Dateikopf von
   `MedienG/Gegendarstellung.lean`). Die Lesart, nach der die Frist am 1. Jänner beginnt und am 1. März
-  2027 endet, hat dort keine Stütze. **Aber:** Der 28. Februar 2027 ist ein Sonntag. Dass Karls
-  Begehren, das am Montag, 1. März 2027 einlangt, verspätet ist, gilt nur unter der ausgewiesenen
-  Annahme des Moduls, dass ein Fristende am Sonntag nicht verschoben wird (Annahme 2). Mit § 903 Satz 3
-  ABGB, den der OGH auf alle materiellrechtlichen Fristen anwendet (RS0017537), rückte das Ende auf
-  Montag, 1. März 2027, und Karls Begehren wäre rechtzeitig; das OLG Wien hat für § 11 Abs 1 Z 10
-  beiläufig einen Sonntag als letzten Tag behandelt (19 Bs 472/97, Spannung im Modul). Ein Begehren,
-  das am 28. Februar 2027 einlangt, ist in jedem Fall rechtzeitig. Für die Website gilt der Termin des
+  2027 endet, hat dort keine Stütze. **Aber:** Der 28. Februar 2027 ist ein Sonntag. Das Modell verschiebt das Ende nach
+  der Voreinstellung des Zivilrechts (Annahme 2: Art 5 des Fristenübereinkommens; für den Sonntag ebenso § 903 Satz 3
+  ABGB, den der OGH auf alle materiellrechtlichen Fristen anwendet, RS0017537) auf Montag, 1. März 2027:
+  Karls Begehren, das an diesem Tag einlangt, ist rechtzeitig (früher, ohne Verschiebung: verspätet). Das OLG Wien hat für
+  § 11 Abs 1 Z 10 beiläufig einen Sonntag als letzten Tag behandelt (19 Bs 472/97, Spannung im Modul); nach dieser Rechnung
+  wäre das Begehren verspätet. Ein Begehren, das am 28. Februar 2027 einlangt, ist in jedem Fall rechtzeitig. Für die Website gilt der Termin des
   § 13 Abs 1 Z 1: spätestens am fünften Werktag. Der Fall zeigt außerdem, dass ein Ausschlussgrund des
   § 11 den Anspruch stets ausschließt (`ausschluss_nie_anspruch`; hier: Verspätung).
 
@@ -86,8 +85,8 @@ UrhG § 1 (`NOR12024402`), § 3 (`NOR12038391`), § 10 (`NOR12024411`), § 12 (`
 * Form und Inhalt der Gegendarstellung (§ 13 Abs 2 bis 8), das Verfahren bei Verweigerung (§ 14), Werktage
   (Feiertage), und ob Lena sofort eine gleichwertige Richtigstellung veröffentlichen könnte (§ 12
   Abs 2), was das Begehren erledigen würde.
-* Die Verschiebung des Fristendes vom Sonntag, 28. Februar 2027 auf Montag, 1. März 2027 nach § 903
-  Satz 3 ABGB (Annahme 2 des Moduls, siehe oben).
+* Ob das Fristenübereinkommen (Art 5) und § 903 Satz 3 ABGB auf die Frist des § 11 Abs 1 Z 10 MedienG anzuwenden sind, ist Anwendung des Wortlauts (Annahme 2 des Moduls,
+  siehe oben); entschieden ist es nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -143,17 +142,18 @@ def karlsMitteilung : Gegendarstellung.Mitteilung :=
   { periodischesMedium := true, pruefbar := true, nichtBlossMeinung := true,
     nichtBlossAllgemeinBetroffen := true }
 
-/-- Teil 5: Veröffentlichung am 31. Dezember 2026; Fristende 28. Februar 2027 (§ 902 Abs 2 ABGB, wie
-    OGH 13 Os 127/95 zu § 8a Abs 2 MedienG). Karls Begehren, das am 1. März 2027 einlangt, ist nur unter
-    der ausgewiesenen Annahme verspätet, dass ein Fristende am Sonntag nicht verschoben wird (§ 11 Abs 1
-    Z 10; Annahme 2 des Moduls): Der 28. Februar 2027 ist ein Sonntag (`Grundlagen.Datum.wochentag` 6).
-    Mit § 903 Satz 3 ABGB rückte das Ende auf Montag, 1. März 2027, und Karl wäre rechtzeitig. Ein
+/-- Teil 5: Veröffentlichung am 31. Dezember 2026; rechnerisches Fristende 28. Februar 2027 (§ 902 Abs 2 ABGB, wie
+    OGH 13 Os 127/95 zu § 8a Abs 2 MedienG). Der 28. Februar 2027 ist ein Sonntag (`Grundlagen.Datum.wochentag` 6): Das Ende rückt
+    auf Montag, 1. März 2027 (§ 11 Abs 1 Z 10; Annahme 2 des Moduls: Art 5 EuFrÜb, ebenso § 903 Satz 3 ABGB), und Karls Begehren
+    vom 1. März 2027 ist rechtzeitig; ohne Verschiebung (so rechnet das OLG Wien beiläufig) wäre es verspätet. Ein
     Begehren, das am 28. Februar 2027 einlangt, ist rechtzeitig. Eine Website hat den Termin nach § 13
     Abs 1 Z 1 (fünfter Werktag). -/
 theorem karl_gegendarstellung :
     Gegendarstellung.fristEnde ⟨2026, 12, 31⟩ = ⟨2027, 2, 28⟩ ∧
-    Gegendarstellung.pruefe karlsMitteilung ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ []
+    Gegendarstellung.pruefe karlsMitteilung ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ [] = .anspruch ∧
+    Gegendarstellung.pruefe karlsMitteilung ⟨2026, 12, 31⟩ ⟨2027, 3, 2⟩ []
       = .ausgeschlossen .verspaetet ∧
+    Gegendarstellung.rechtzeitigOhneVerschiebung ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false ∧
     Gegendarstellung.pruefe karlsMitteilung ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ [] = .anspruch ∧
     Datum.wochentag ⟨2027, 2, 28⟩ = 6 ∧
     Gegendarstellung.termin .taeglichOderStaendig 0 = .spaetestensFuenfterWerktag := by

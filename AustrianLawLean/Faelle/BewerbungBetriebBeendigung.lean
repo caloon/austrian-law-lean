@@ -51,7 +51,8 @@ namespace AustrianLawLean.Faelle.BewerbungBetriebBeendigung
 open Grundlagen.Wertung
 open GlBG.Fristen (Fristart rechtzeitig ende)
 open GlBG.Rechtsfolgen (einstellung imRahmen entschaedigungBelaestigung anspruchGegenArbeitgeber beweislast Ausgang)
-open AVG.Fristen (kalender2026 tagNr)
+open AVG.Fristen (tagNr)
+open Grundlagen.Fristende (kalender2026)
 
 /-- Brunos Bewerbung: Altersdiskriminierung bei der Begründung; die Wertungen des Falls sind die Annahmen der Erzählung (alle zugeständlich), die Rechtfertigung ist offen. -/
 def bruno : GlBG.Tatbestaende.Sachverhalt :=
@@ -76,8 +77,8 @@ theorem bruno_betrag :
 /-- Teil A: Die sechs Monate ab der Ablehnung am 15. Juni 2026 (Montag) enden mit Ablauf des 15. Dezember 2026 (Dienstag); der 16. Dezember ist zu spät. -/
 theorem bruno_frist :
     Fristart.bewerbungOderBefoerderung.frist = some (.monate 6) ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2026, 6, 15⟩ (tagNr 2026 12 15) = true ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2026, 6, 15⟩ (tagNr 2026 12 16) = false := by
+    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2026, 6, 15⟩ (tagNr 2026 12 15) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2026, 6, 15⟩ (tagNr 2026 12 16) = .nein := by
   decide
 
 /-- Teil A: Die Anzeige verstößt gegen das Ausschreibungsgebot (Annahme: keine Ausnahme); mit Antrag wird der Arbeitgeber beim ersten Verstoß ermahnt, bei weiteren mit Geldstrafe bis 360 Euro bestraft; ohne
@@ -105,10 +106,10 @@ theorem clara_belaestigung :
     (Dienstag). Jeweils am Tag danach zu spät. -/
 theorem clara_frist :
     (Fristart.belaestigung .sexuell).frist = some (.monate 36) ∧ (Fristart.belaestigung .andererGrund).frist = some (.monate 12) ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 36) ⟨2026, 10, 12⟩ (tagNr 2029 10 12) = true ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 36) ⟨2026, 10, 12⟩ (tagNr 2029 10 13) = false ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 12) ⟨2026, 10, 12⟩ (tagNr 2027 10 12) = true ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 12) ⟨2026, 10, 12⟩ (tagNr 2027 10 13) = false := by
+    rechtzeitig .abgb903 kalender2026 (.monate 36) ⟨2026, 10, 12⟩ (tagNr 2029 10 12) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 36) ⟨2026, 10, 12⟩ (tagNr 2029 10 13) = .nein ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 12) ⟨2026, 10, 12⟩ (tagNr 2027 10 12) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 12) ⟨2026, 10, 12⟩ (tagNr 2027 10 13) = .nein := by
   decide
 
 /-- Teil C: Doras Kündigung wegen des Alters: Anfechtung binnen 14 Tagen ab Zugang (3. Dezember 2026), also bis 17. Dezember 2026; der 18. Dezember ist zu spät. Macht Dora die Diskriminierung glaubhaft und gelingt der
@@ -116,8 +117,8 @@ theorem clara_frist :
 theorem dora_kuendigung :
     GlBG.Beendigung.rechtsbehelf .kuendigung true = .anfechtung ∧
     GlBG.Beendigung.anfechtungsfrist .alter .kuendigung true = some (.tage 14) ∧
-    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 17) = true ∧
-    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 18) = false ∧
+    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 17) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 18) = .nein ∧
     beweislast .ja .nein = Ausgang.festgestellt ∧ beweislast .nein .nein = Ausgang.nichtFestgestellt := by
   decide
 

@@ -10006,10 +10006,15 @@
       "nummer": "5",
       "dokumentnummer": "NOR12010626",
       "dateien": [
-        "AustrianLawLean/WaffG/Waffenverbot.lean",
-        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/GlBG/Fristen.lean",
+        "AustrianLawLean/Grundlagen/Fristende.lean",
+        "AustrianLawLean/LDG/Ernennung.lean",
         "AustrianLawLean/LDG/Ruhestand.lean",
-        "AustrianLawLean/LDG/Ernennung.lean"
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/WaffG/Waffenverbot.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
     },
@@ -10020,9 +10025,10 @@
       "nummer": "1",
       "dokumentnummer": "NOR12010622",
       "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean",
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
-      "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Verwaltungsrechts, durch Gesetz festgesetzt); Issue #181"
+      "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Zivil-, Handels- und Verwaltungsrechts, durch Gesetz festgesetzt; PStG: Verwaltungsrecht); Issue #181, Paket G"
     },
     {
       "kurz": "FristenÜbk",
@@ -10042,10 +10048,22 @@
       "nummer": "0",
       "dokumentnummer": "NOR40232557",
       "dateien": [
-        "AustrianLawLean/PStG/Anzeige.lean",
-        "AustrianLawLean/LDG/Ruhestand.lean"
+        "AustrianLawLean/Grundlagen/Fristende.lean",
+        "AustrianLawLean/LDG/Ruhestand.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181, Issue #271"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12010632",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
     },
     {
       "kurz": "WaffG",

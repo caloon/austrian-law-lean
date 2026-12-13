@@ -54,8 +54,8 @@ RS0132450, RS0132311. Wortlaut und Quellen in
 
 Die Höhe der Zinsen in Euro (der Basiszinssatz ist Eingabe); ob die Mängel ins Gewicht fallen und ob die Zurückbehaltung zur
 Schikane ausartet, ist die Wertung, die der Fall mit `ja` annimmt; wie viel zurückbehalten werden darf,
-ob sich ein Fristende von einem Samstag, Sonntag oder Feiertag verschiebt (§ 903 Satz 3 ABGB; das Modell lässt die vier
-Tage danach offen), die Folgen eines Rücktritts.
+ob sich ein Fristende von einem Samstag, Sonntag oder Feiertag verschiebt (§ 903 Satz 3 ABGB, Art 5 des Fristenübereinkommens; `pruefen` lässt die vier
+Tage danach ohne Kalender offen, `pruefenKalender` entscheidet nach Art 5), die Folgen eines Rücktritts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,7 +73,7 @@ theorem kaeuferin_btvg :
     anwendbar 37380000 8540 = true ∧ anwendbar 1281000 8540 = false ∧ anwendbar 1281001 8540 = true := by decide
 
 /-- § 5 Abs 1 und 2: vier Tage Vorlauf, Belehrung an Tag 20, Rücktritt an Tag 30 rechtzeitig, rechnerische Frist bis Tag 34;
-    Tag 35 offen (Verschiebung von einem freien Tag), Tag 39 verspätet. -/
+    Tag 35 offen (ohne Kalender weiß das Modell nicht, ob Tag 34 ein freier Tag ist; mit Kalender `BTVG.Ruecktritt.pruefenKalender`), Tag 39 verspätet. -/
 theorem kaeuferin_ruecktritt :
     BTVG.Ruecktritt.pruefen (some 4) (some 20) 30 = .rechtzeitig ∧
     BTVG.Ruecktritt.pruefen (some 4) (some 20) 34 = .rechtzeitig ∧

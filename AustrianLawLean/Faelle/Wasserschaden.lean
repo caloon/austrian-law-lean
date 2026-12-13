@@ -26,7 +26,8 @@ bringen die Vergleichsgespräche? Und wie steht es mit der Gewährleistung für 
   Frau Berger wäre seit 1. Oktober 2026 verjährt.
 * **Sonntag (`sonntag_rettet`):** Das Fristende fällt auf den Sonntag; die Klage am Montag, 7. Dezember 2026, ist
   nach der Rechtsprechung (RS0017550) rechtzeitig, nach dem Wortlaut des § 903 Satz 3 allein nicht. Ein
-  Samstag hätte nichts verschoben.
+  Samstag hätte nach dem bloßen Wortlaut des § 903 Satz 3 nichts verschoben (`endeRsp`); nach Art 5 des Fristenübereinkommens
+  (Voreinstellung des Zivilrechts, `ABGB.VerjaehrungHemmung.endeZivil`) rückte auch ein Ende am Samstag auf den Montag.
 * **Vergleichsgespräche (`vergleich_einrede_unwirksam`):** Sie hemmen den Fristlauf nicht (RS0034636). Käme die
   Klage erst am 20. Dezember 2026, wäre die Frist abgelaufen; weil die Gespräche aber bis kurz vor dem Fristende
   liefen (RS0034501) und die Klage zwei Wochen nach dem Abbruch am 5. Dezember kommt (im Fall als angemessen

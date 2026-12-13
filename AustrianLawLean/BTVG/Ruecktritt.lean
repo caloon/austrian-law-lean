@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bauträgervertrag: gesetzliche Rücktrittsrechte des Erwerbers (§ 5 BTVG)
@@ -59,15 +60,18 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
   folgt der für den Erwerber günstigeren Zählung nach § 902 ABGB; Rechtsprechung dazu fand die Abfrage nicht.
 * **Fristende an einem freien Tag:** Fällt das Ende auf einen Sonntag oder Feiertag, tritt nach § 903 Satz 3 ABGB der nächste
   Werktag an seine Stelle; das Fristenablauf-Hemmungsgesetz (Samstag und Karfreitag; Wortlaut und
-  Rechtsprechung dazu in `GlBG/Fristen.lean`) ist seit 1. 1. 2012 aufgehoben, Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983) nennt Samstag und notifizierte Feiertage. Ob und wie das für die 14 Tage und für das Erlöschen nach sechs Wochen gilt, entscheidet
-  das Modell nicht, und es kennt keine Wochentage (die Tage zählen ab dem Vertragsschluss). Es gibt deshalb für die ersten vier
-  Tage nach dem rechnerischen Ende kein Ergebnis aus (`Ergebnis.offen`) und erst danach `verspaetet` (`verschiebungHoechstens`).
+  Rechtsprechung dazu in `GlBG/Fristen.lean`) ist seit 1. 1. 2012 aufgehoben. Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983) nennt Samstag und
+  notifizierte Feiertage (der Karfreitag ist notifiziert, seit 2019 aber kein Feiertag nach dem ARG: offen, Issue #832); das Modell wendet dessen Wortlaut als
+  Voreinstellung des Zivilrechts an (`Grundlagen/Fristende.lean`, `Regel.zivilrecht`; eine Entscheidung zum BTVG fand sich nicht). **Ohne Kalender** (`pruefen`) kennt das
+  Modell keine Wochentage (die Tage zählen ab dem Vertragsschluss) und weiß deshalb nicht, ob das Ende auf einen freien Tag fällt; es gibt für die ersten vier
+  Tage nach dem rechnerischen Ende kein Ergebnis aus (`Ergebnis.offen`: der Kalender ist unbekannt, nicht die Rechtslage) und erst danach `verspaetet` (`verschiebungHoechstens`).
   Vier Tage sind die längste Folge von Tagen, die Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG oder Karfreitag sind
   (Karfreitag bis Ostermontag; 25. bis 28. Dezember, wenn der 25. ein Donnerstag ist; 23. bis 26. Dezember, wenn der 25. ein
   Montag ist); das ist nachgerechnet für die Jahre
-  2000 bis 2399, nicht in Lean bewiesen. Wer den Kalender kennt, kann im offenen Band selbst entscheiden. Ob § 903 Satz 3 ABGB
+  2000 bis 2399, nicht in Lean bewiesen. **Mit Kalender** (`pruefenKalender`, der Vertragsschluss als Tageszahl) entscheidet das Modell nach Art 5: Ein Ende am Samstag
+  rückt auf den Montag, nur ein Ende am Karfreitag bleibt wegen der offenen Notifikation offen. Ob § 903 Satz 3 ABGB
   auch für Ausschlussfristen gilt, beurteilen die Rechtssätze des OGH verschieden (RS0017546 gegen RS0017550, siehe die
-  Spannung in `GlBG/Fristen.lean`); für das Erlöschen nach sechs Wochen fand sich keine Entscheidung.
+  Spannung in `GlBG/Fristen.lean`); für das Erlöschen nach sechs Wochen fand sich keine Entscheidung. Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist.
 * **„eine Woche vor Abgabe“ (Abs 1):** Eine Information, die genau sieben Tage vor der Vertragserklärung einlangt, gilt als
   rechtzeitig (`vorlauf_grenze`).
 * **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß (nicht zitiert, nicht modelliert); das Modell nimmt den Tag,
@@ -78,7 +82,7 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
 * **Spätestens nach sechs Wochen ist Schluss** (`nie_nach_sechs_wochen`): Für jede Lage der Information ist ein Rücktritt nach
   Abs 1 und 2 nach Tag 42 nie sicher rechtzeitig, auch wenn der Erwerber nie belehrt wurde (`ohne_info_sechs_wochen`); nach
   Tag 46 ist er verspätet, wenn das Recht überhaupt bestand (`nie_nach_tag_46`). Dazwischen hängt es davon ab, ob sich das Ende von einem freien Tag
-  verschiebt (siehe Lesarten).
+  verschiebt (siehe Lesarten); mit Kalender entscheidet `pruefenKalender` (`kalender_grenze_samstag`).
 * **Die 14 Tage laufen frühestens ab Vertragsschluss** (`info_vor_vertrag_wie_bei_vertrag`): Ist die Information zwar vor dem
   Vertrag, aber zu spät (weniger als eine Woche vor der Erklärung) gekommen, endet die Frist rechnerisch an Tag 14, wie bei
   einer Information am Tag des Vertragsschlusses (`frist_grenze`).
@@ -98,7 +102,7 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
 * Welche Angaben vollständig sein müssen (§ 5 Abs 1 Z 1 bis 5, § 4): Eingabe ist nur, wann die vollständige Information
   einlangte (`vorlaufTage`, gezählt vor der Vertragserklärung) und an welchem Tag Information und Belehrung beide schriftlich
   vorlagen (`infoTag`, gezählt ab dem Zustandekommen des Vertrags).
-* Der Kalender (welcher Tag ein Samstag, Sonntag oder Feiertag ist, siehe Lesarten), § 3 Abs 4 KSchG, die Form der Erklärung und ihr Adressat (Abs 4).
+* Der Kalender in `pruefen` (welcher Tag ein Samstag, Sonntag oder Feiertag ist; mit Kalender: `pruefenKalender`), § 3 Abs 4 KSchG, die Form der Erklärung und ihr Adressat (Abs 4).
 * Folgen des Rücktritts, der Rücktritt vom Vertrag mit dem Dritten (Abs 5), andere Aufhebungsrechte (Abs 4 Satz 3).
 * Das vertragliche Rücktrittsrecht des Bauträgers (§ 6).
 
@@ -118,7 +122,8 @@ inductive Ergebnis where
   /-- Das Rücktrittsrecht bestand, ist aber erloschen oder die Frist ist abgelaufen. -/
   | verspaetet
   /-- Das Modell entscheidet nicht: eine Wertung ist offen, oder der Tag liegt bis zu vier Tage nach dem rechnerischen Ende,
-      das sich von einem freien Tag verschoben haben könnte (siehe Kopf, Lesarten). -/
+      das sich von einem freien Tag verschoben haben könnte, weil `pruefen` den Kalender nicht kennt (siehe Kopf, Lesarten);
+      mit Kalender (`pruefenKalender`) bleibt es nur beim Karfreitag offen. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -146,13 +151,13 @@ def letzterTag : Option Int → Int
   | none => 42
   | some i => min (fristbeginn i + 14) 42
 
-/-- Lesart (siehe Kopf): Um höchstens so viele Tage kann sich ein Fristende verschieben, das auf einen Samstag, Sonntag,
-    Feiertag oder Karfreitag fällt (längste Folge solcher Tage: vier). -/
+/-- Um höchstens so viele Tage kann sich ein Fristende verschieben, das auf einen Samstag, Sonntag,
+    Feiertag oder Karfreitag fällt (längste Folge solcher Tage: vier; siehe Kopf). Gilt nur für `pruefen` ohne Kalender. -/
 def verschiebungHoechstens : Nat := 4
 
 /-- § 5 Abs 1 und 2: Prüfung eines Rücktritts am Tag `tag` (negativ: vor dem Zustandekommen, dann „bis zum Zustandekommen“
-    jedenfalls möglich). Bis zum rechnerischen Ende `rechtzeitig`, in den vier Tagen danach `offen` (Verschiebung von einem
-    freien Tag, Lesart), danach `verspaetet`. -/
+    jedenfalls möglich), **ohne Kalender**. Bis zum rechnerischen Ende `rechtzeitig`, in den vier Tagen danach `offen` (das Ende könnte
+    auf einen freien Tag fallen und verschoben sein, der Kalender ist unbekannt), danach `verspaetet`. Mit Kalender: `pruefenKalender`. -/
 def pruefen (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Ergebnis :=
   if !rechtEntsteht vorlaufTage then .keinRecht
   else if tag ≤ letzterTag infoTag then .rechtzeitig
@@ -165,6 +170,54 @@ def pruefen (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Erge
 theorem frist_grenze :
     pruefen (some 2) (some 0) 14 = .rechtzeitig ∧ pruefen (some 2) (some 0) 15 = .offen ∧
     pruefen (some 2) (some 0) 18 = .offen ∧ pruefen (some 2) (some 0) 19 = .verspaetet := by decide
+
+/-- § 5 Abs 1 und 2: Prüfung eines Rücktritts am Tag `tag` **mit Kalender**. `schluss` ist die Tageszahl des Vertragsschlusses (Tag 0, `Grundlagen.Datum.toTag`), `w` die Wertung zur
+    Notifikation des Karfreitags. Das rechnerische Ende (`letzterTag`) rückt nach Art 5 des Fristenübereinkommens auf den nächsten Werktag, wenn es auf einen Samstag, Sonntag, Feiertag
+    nach § 7 Abs 2 ARG oder (nach der Wertung) den Karfreitag fällt (`Grundlagen.Fristende.Regel.zivilrecht`, `argKalender`): `rechtzeitig`, `verspaetet`, und nur `offen`, wenn es
+    vom Karfreitag abhängt und `w` offen ist. -/
+def pruefenKalender (w : Wertung) (schluss : Nat) (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Ergebnis :=
+  if !rechtEntsteht vorlaufTage then .keinRecht
+  else if tag ≤ letzterTag infoTag then .rechtzeitig
+  else
+    match (Grundlagen.Fristende.Regel.zivilrecht.ende (Grundlagen.Fristende.argKalender w) (schluss + (letzterTag infoTag).toNat)).rechtzeitig
+        (schluss + tag.toNat) with
+    | .ja => .rechtzeitig
+    | .nein => .verspaetet
+    | .offen => .offen
+
+/-- **Mit Kalender sicher rechtzeitig, wenn es ohne Kalender sicher rechtzeitig ist:** Das Ende rückt nie nach vorn (für alle Eingaben und Wertungen). -/
+theorem kalender_behaelt_rechtzeitig (w : Wertung) (schluss : Nat) (v : Option Nat) (i : Option Int) (t : Int)
+    (h : pruefen v i t = .rechtzeitig) : pruefenKalender w schluss v i t = .rechtzeitig := by
+  unfold pruefen at h
+  unfold pruefenKalender
+  split at h
+  · cases h
+  · rename_i hr
+    split at h
+    · rename_i ht; simp [hr, ht]
+    · split at h <;> cases h
+
+/-- **Samstag als Fristende, beidseitig, mit Kalender (Art 5):** Information und Belehrung am Tag des Vertragsschlusses (zu spät, das Recht entsteht), Vertragsschluss am Samstag,
+    10. Juli 2027: Tag 14 ist Samstag, 24. Juli; das Ende rückt auf Montag, 26. Juli (Tag 16). Tag 14 bis 16 rechtzeitig, Tag 17 verspätet (ohne Kalender: Tag 15 bis 18 offen,
+    `frist_grenze`). Ein Vertragsschluss am Montag, 12. Juli 2027: Tag 14 ist Montag, 26. Juli, Tag 15 verspätet. -/
+theorem kalender_grenze_samstag :
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 14 = .rechtzeitig ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 15 = .rechtzeitig ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 16 = .rechtzeitig ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 17 = .verspaetet ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 7, 12⟩) (some 2) (some 0) 14 = .rechtzeitig ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 7, 12⟩) (some 2) (some 0) 15 = .verspaetet := by decide
+
+/-- **Karfreitag als Fristende, mit Kalender (Issue #832):** Vertragsschluss am Freitag, 12. März 2027, Information und Belehrung am selben Tag: Tag 14 ist der Karfreitag, 26. März. Bei
+    offener Notifikation ist Tag 14 rechtzeitig, Tag 15 bis 18 (Samstag, Sonntag, Ostermontag, Dienstag, 30. März) `offen`, Tag 19 verspätet; gilt die Notifikation, ist Tag 18 rechtzeitig, gilt sie nicht,
+    schon Tag 15 verspätet. -/
+theorem kalender_grenze_karfreitag :
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 3, 12⟩) (some 2) (some 0) 14 = .rechtzeitig ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 3, 12⟩) (some 2) (some 0) 15 = .offen ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 3, 12⟩) (some 2) (some 0) 18 = .offen ∧
+    pruefenKalender .offen (Grundlagen.Datum.toTag ⟨2027, 3, 12⟩) (some 2) (some 0) 19 = .verspaetet ∧
+    pruefenKalender .ja (Grundlagen.Datum.toTag ⟨2027, 3, 12⟩) (some 2) (some 0) 18 = .rechtzeitig ∧
+    pruefenKalender .nein (Grundlagen.Datum.toTag ⟨2027, 3, 12⟩) (some 2) (some 0) 15 = .verspaetet := by decide
 
 /-- § 5 Abs 1: Lag die Information eine Woche vorher vor, gibt es kein Rücktrittsrecht nach § 5 Abs 1. -/
 theorem kein_recht_bei_rechtzeitiger_information : pruefen (some 7) (some (-7)) 3 = .keinRecht := by decide

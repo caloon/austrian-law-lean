@@ -48,15 +48,17 @@ theorem frage_beweislast :
 
 /-! ## Belästigung -/
 
+open Grundlagen.Fristende (kalender2026) in
+open AVG.Fristen (tagNr) in
 open GlBG.Fristen GlBG.Rechtsfolgen in
 /-- **Frage:** Ein Kollege hat mich am 10. Dezember 2026 sexuell belästigt. Bis wann kann ich klagen, und was bekomme ich mindestens, wenn der Schaden nicht nur Geld betrifft?
     **Antwort:** Ja, Sie können bis zum 10. Dezember 2029 klagen (drei Jahre, § 15 Abs 1 GlBG), bei geschlechtsbezogener Belästigung nur ein Jahr (bis 10. Dezember 2027); am Tag danach ist es zu spät. Soweit der Nachteil nicht nur in einer Vermögenseinbuße besteht, gebühren angemessen, mindestens aber 1 000 Euro (§ 12 Abs 11 GlBG); das Modell gibt für 999,99 Euro angemessene Entschädigung 1 000 Euro. -/
 theorem frage_belaestigung_frist :
     (Fristart.belaestigung .sexuell).frist = some (.monate 36) ∧ (Fristart.belaestigung .geschlechtsbezogen).frist = some (.monate 12) ∧
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 (.monate 36) ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2029 12 10) = true ∧
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 (.monate 36) ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2029 12 11) = false ∧
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 (.monate 12) ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2027 12 10) = true ∧
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 (.monate 12) ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2027 12 11) = false ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 36) ⟨2026, 12, 10⟩ (tagNr 2029 12 10) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 36) ⟨2026, 12, 10⟩ (tagNr 2029 12 11) = .nein ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 12) ⟨2026, 12, 10⟩ (tagNr 2027 12 10) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 12) ⟨2026, 12, 10⟩ (tagNr 2027 12 11) = .nein ∧
     entschaedigungBelaestigung 99999 = 100000 := by
   decide
 
@@ -116,13 +118,15 @@ theorem frage_belaestigung_kunde :
     Anspruchsgrundlage.belaestigung.schuldner = .belaestiger ∧ haftungAnbieter = .nichtGeregelt := by
   decide
 
+open Grundlagen.Fristende (kalender2026) in
+open AVG.Fristen (tagNr) in
 open GlBG.GueterRechtsfolgen in
 /-- **Frage:** Ich wurde am 10. Dezember 2026 in einem Geschäft belästigt. Bis wann muss ich klagen?
     **Antwort:** Offen. Der III. Teil des GlBG (§§ 30 bis 40c) nennt keine Klagefrist, obwohl § 38 Abs 4 und 5 von „den Fristen“ sprechen. Nach der **Lesart**, dass die allgemeine Verjährung des § 1489 ABGB gilt (drei Jahre ab Kenntnis von Schaden und Schädiger), wäre die Klage bis zum 10. Dezember 2029 rechtzeitig, am 11. Dezember 2029 nicht mehr; eine Entscheidung dazu wurde nicht gefunden. Beantragen Sie vorher eine Prüfung bei der Gleichbehandlungskommission, ist die Frist bis zur Zustellung des Ergebnisses gehemmt; danach bleiben nach § 38 Abs 5 mindestens drei Monate (bei kürzerer Frist nur diese). Bei Behinderung muss zuerst die Schlichtung stattfinden (§ 38 Abs 6). Wegen der Unsicherheit ist es sicherer, früh zu klagen. -/
 theorem frage_klagefrist_guetter :
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 .imGesetzNichtGenannt ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2029 12 10) = .offen ∧
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 .allgemeineVerjaehrung ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2029 12 10) = .ja ∧
-    rechtzeitig .abgb903 AVG.Fristen.kalender2026 .allgemeineVerjaehrung ⟨2026, 12, 10⟩ (AVG.Fristen.tagNr 2029 12 11) = .nein ∧
+    rechtzeitig .abgb903 kalender2026 .imGesetzNichtGenannt ⟨2026, 12, 10⟩ (tagNr 2029 12 10) = .offen ∧
+    rechtzeitig .abgb903 kalender2026 .allgemeineVerjaehrung ⟨2026, 12, 10⟩ (tagNr 2029 12 10) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 .allgemeineVerjaehrung ⟨2026, 12, 10⟩ (tagNr 2029 12 11) = .nein ∧
     restfristNachZustellung .allgemeineVerjaehrung = some (.monate 3) ∧
     klagbar .ja .nein = .nein ∧ klagbar .ja .ja = .ja := by
   decide
