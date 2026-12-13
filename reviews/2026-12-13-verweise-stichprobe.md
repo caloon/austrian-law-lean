@@ -238,3 +238,170 @@ python3 tools/verweise.py "StVO 1960" --json > stvo.json     # maschinenlesbar
 python3 tools/verweise.py --html datei.html                  # lokale Datei, keine Abfrage
 python3 verify/test_verweise.py                              # Tests, ohne Netz
 ```
+
+## 8. Schritt 2 (Issue #911): Fehlalarme senken und mit 30 anderen Gesetzen erneut prüfen
+
+Stand 13. 12. 2026, Hauptbaum, nichts committet. Geändert: `tools/verweise.py`, `verify/test_verweise.py` (jetzt 69 Tests, alle ohne Netz), dieser Bericht.
+Das Gate (`lean.yml`, `check_sources.sh`) ist unverändert; das Werkzeug bleibt Hinweisgeber, die Funde sind Hinweise, keine Rechtsaussagen.
+
+### 8.1 Was geändert wurde (Ursache, Maßnahme, Test)
+
+Jede Änderung hat einen Offline-Test mit einer verkleinerten Fixture aus einem echten Fehlalarm (Klasse `FehlalarmQuellen` aus Schritt 1, Klasse `FehlalarmQuellen2` aus der zweiten Stichprobe).
+Mit dem Werkzeugstand von Schritt 1 (Commit 668c0740) scheitern 38 der 69 Tests, mit dem neuen Stand laufen alle.
+
+1. **Gesetz am Ende einer Aufzählung oder im einleitenden Satz** (Schritt-1-Quelle Nr. 1, 36 Fehlalarme): das Gesetz hinter dem letzten Verweis gilt für die ganze Aufzählung (Lücken ohne Verb, Klammern ohne §),
+   das Gesetz aus dem Eingangssatz („Bestimmungen des AVG: …“) oder unmittelbar davor („das AVG mit Ausnahme der §§ …“, „dessen § 231“) wird erkannt; Gesetzesnamen mit Bindestrich („Unv-Transparenz-G“, „SchUG-BKV“),
+   „Z P. O.“, „E-Commerce–Gesetz“, „Art. XVII § 3“ (Änderungsgesetz), „in der bis zum … geltenden Fassung“, „in der Fassung der Dienstrechts-Novelle 2004“, „Anlage 3 zur Kundmachung“. Solche Zeilen werden „unsicher“ („Gesetz unklar“) oder übersprungen.
+2. **Relative Absatzverweise** (Quelle Nr. 2, 38 Fehlalarme): „§ 227 mit Ausnahme des Abs. 4“, „§ 342 … in Verbindung mit den Abs. 1a und 3“, Fortsetzungen „Abs. 2 Z 7 und 11, Abs. 5, Abs. 5a“ und „Art. 129 Abs. 1 Buchstabe c, Abs. 1a und 3“
+   gehören zum zuletzt genannten Paragraphen; neu: Absatz nach „mit der Maßgabe/Abweichung, dass …“ gehört zum Paragraphen am Satzanfang, auch wenn dieser im übergeordneten Text steht (BDG § 134a, GehG § 132);
+   nackte Zahlen vor „Abs.“ („…, 19d Abs. 3“) sind Paragraphen. Zwei Lesarten werden geprüft, nur wenn keine passt, bleibt „existiert nicht“.
+3. **Bilder und Tabellen** (Quelle Nr. 3): fehlt Z oder lit in einem Ziel mit Bild oder Tabelle, ist das „unsicher“ (StVO § 52 Z 17a, KFG § 49 Abs 4); „17a. „GEH- UND RADWEG“ a) b)“ wird als Ziffer mit Litera gelesen.
+4. Weitere Zerlegungsfehler: Paragraph mit Ziffer im Namen („§ 365m1“), „§§ 81f“, Litera „b)“ bis „d)“ in der Ebene der Ziffer (UmgrStG § 4 Z 1), „1. a)“ am Anfang des Absatzes ohne eigenen Ziffernknoten (GrEStG § 7 Abs 1),
+   „Abs. 2 und 22“ (Tippfehler für „§ 22“), „Z 2 bis 4 und 3b“, „zweiter Tatbestand“, „Buchstabe c“, „(Anm. 1)“ in Aufzählungen, Abs als Fließtext („….Abs. 2b In …“).
+
+Geprüft und **verworfen**, weil es echte Funde kostete: (a) „Abs. N meint Ziffer N“ bei Paragraphen ohne bezifferte Absätze (verliert AußStrG § 131c und StVO § 95), (b) Verweise auf Paragraphen, deren Außerkrafttreten das Gesetz selbst anordnet, zurückstufen
+(verliert 7 echte Funde in ASVG, MRG), (c) „derselbe Paragraph weiter vorn mit anderem Gesetz“ (trifft in den Daten nichts). Keine dieser drei Regeln steht im Quelltext.
+
+### 8.2 Regression: unveränderte Trefferquote
+
+* Erste 30 Gesetze (Schritt 1), offline mit demselben Zwischenspeicher: „existiert nicht“ **158 → 82**. Von den Zeilen der Handklassifikation bleiben **alle 3 bekannten, alle 48 neuen Funde (46 verschiedene Fundstelle-Ziel-Paare) und alle 30 Verweise auf aufgehobene Stellen**;
+  von den 77 Fehlalarmen bleiben 4 (StPO § 147 ×2, EheG § 59 Abs 1, KFG § 103a; die letzte Zeile ist bei genauem Lesen ein Verweis auf eine laut Anmerkung aufgehobene Stelle, § 103 Abs 6). Das sind 4 von 82 = 4,9 %,
+  **nicht unabhängig**, weil die Regeln an genau diesen Zeilen entwickelt wurden.
+* Die fünf Funde aus der Aufgabe werden weiter gefunden: TEG § 21 Abs 2 und § 23 Abs 2 (→ „§ 13 Abs. 2“), ArbVG § 237 Abs 6 (→ „Abs. 4 Z 2 bis 5“), AußStrG § 131c Abs 1 (→ „§ 131a Abs. 2“), StVO § 95 Abs 2 (→ „§ 94 Abs. 3“);
+  dafür gibt es eigene Tests (`BekannteFunde`).
+* Ein Eintrag „verloren“ in der Auswertung (StPO § 471 → „§ 286 Abs. 1 und 1a“) ist ein Schlüsselwechsel: der Fund „§ 286 Abs 1a ist laut Anmerkung aufgehoben“ steht weiter in der Liste, nur mit anderem Verweistext („1a , 287“).
+
+### 8.3 Neue Stichprobe: 30 andere Bundesgesetze
+
+Gesetze: GewO 1994, FPG, AsylG 2005, NAG, BDG 1979, GehG 1956, KStG 1988, GrEStG 1987, UmgrStG, BewG 1955, FLAG 1967, GSVG, AlVG 1977, AuslBG, AZG, UrlG, ASchG, AVRAG, JN, AktG, GenG, VersVG, BWG, SPG, WaffG, DSG, VwGVG, UWG, FinStrG, ZustG
+(keines davon in Schritt 1). **RIS-Anfragen: 52** (30 Gesamte Rechtsvorschrift, eine je Gesetz, dazu 22 Fassungsabfragen für die NOR der verweisenden Bestimmungen der echten Funde), nacheinander, 3 s Pause, Höchstgrenze 60 eingehalten.
+Gegenproben über die API für einzelne fehlende Ziele (wie in Schritt 1) wurden aus Budgetgründen nicht gemacht; die Aussage „fehlt“ gilt für den RIS-Text der Gesamten Rechtsvorschrift vom 13. 12. 2026.
+
+4.687 Bestimmungen, 40.474 Verweise, davon 33.654 auf dasselbe Gesetz.
+
+| Gesetz | Bestimmungen | Verweise auf dasselbe Gesetz | „existiert nicht“ Stand Schritt 1 | vor den Änderungen dieser Stichprobe | jetzt | davon A | echt (E) | Fehlalarm | Übergang |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GewO 1994 | 358 | 3413 | 42 | 33 | 16 | 7 | 6 | 3 | 0 |
+| FPG | 130 | 1128 | 3 | 3 | 3 | 1 | 2 | 0 | 0 |
+| AsylG 2005 | 61 | 643 | 1 | 1 | 1 | 0 | 1 | 0 | 0 |
+| NAG | 91 | 1173 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BDG 1979 | 517 | 3194 | 14 | 13 | 4 | 2 | 2 | 0 | 0 |
+| GehG 1956 | 314 | 5382 | 25 | 14 | 10 | 8 | 0 | 2 | 0 |
+| KStG 1988 | 52 | 579 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GrEStG 1987 | 21 | 206 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| UmgrStG | 59 | 262 | 6 | 5 | 1 | 1 | 0 | 0 | 0 |
+| BewG 1955 | 132 | 341 | 6 | 6 | 5 | 0 | 5 | 0 | 0 |
+| FLAG 1967 | 119 | 742 | 2 | 2 | 2 | 1 | 0 | 0 | 1 |
+| GSVG | 501 | 3765 | 9 | 5 | 4 | 1 | 1 | 2 | 0 |
+| AlVG 1977 | 93 | 1167 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AuslBG | 67 | 704 | 3 | 2 | 2 | 2 | 0 | 0 | 0 |
+| AZG | 79 | 660 | 10 | 10 | 9 | 1 | 6 | 2 | 0 |
+| UrlG | 24 | 84 | 1 | 1 | 1 | 0 | 1 | 0 | 0 |
+| ASchG | 137 | 789 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AVRAG | 48 | 293 | 5 | 3 | 3 | 0 | 0 | 0 | 3 |
+| JN | 160 | 130 | 4 | 2 | 1 | 0 | 1 | 0 | 0 |
+| AktG | 317 | 986 | 8 | 2 | 1 | 0 | 1 | 0 | 0 |
+| GenG | 96 | 112 | 4 | 3 | 2 | 0 | 0 | 1 | 1 |
+| VersVG | 258 | 425 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BWG | 276 | 3925 | 36 | 15 | 12 | 10 | 1 | 1 | 0 |
+| SPG | 137 | 897 | 3 | 3 | 1 | 0 | 1 | 0 | 0 |
+| WaffG | 82 | 729 | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
+| DSG | 77 | 398 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| VwGVG | 64 | 119 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| UWG | 67 | 184 | 5 | 2 | 0 | 0 | 0 | 0 | 0 |
+| FinStrG | 304 | 1011 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ZustG | 46 | 213 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **Summe** | **4.687** | **33.654** | **194** | **128** | **79** | **34** | **28** | **12** | **5** |
+
+„Stand Schritt 1“ = Werkzeug von Commit 668c0740; „vor den Änderungen dieser Stichprobe“ = Werkzeug nach den Änderungen aus 8.1, **bevor** diese Gesetze gelesen wurden (die unabhängige Messung); „jetzt“ = nach den Änderungen, die sich aus dem Lesen dieser Gesetze ergaben (nicht unabhängig).
+
+**Alle** „existiert nicht“-Treffer wurden am RIS-Text gelesen (Zielparagraph und Umgebung des Verweises in der Gesamten Rechtsvorschrift). Einteilung: **A** Verweis auf eine laut Anmerkung oder Schlussbestimmung aufgehobene Stelle (kein Fehlalarm),
+**E** echter Verweis ins Leere ohne Vermerk, **F** Fehlalarm, **Ü** Verweis auf einen Paragraphen, der laut Schlussbestimmung außer Kraft tritt und für Altfälle weitergilt (kein Fund; in der Rate wie ein Fehlalarm gezählt).
+
+| Werkzeugstand | „existiert nicht“ | echt (A+E) | F | Ü | Fehlalarmquote (F) | Fehlalarmquote (F+Ü) |
+|---|---:|---:|---:|---:|---:|---:|
+| Schritt 1 (668c0740) | 194 | 62 | 127 | 5 | 65,5 % | 68,0 % |
+| nach Schritt 2, vor Lesen dieser Gesetze (**unabhängig**) | 128 | 61 | 62 | 5 | **48,4 %** | **52,3 %** |
+| nach Schritt 2, nach Lesen dieser Gesetze (nicht unabhängig) | 79 | 62 | 12 | 5 | 15,2 % | 21,5 % |
+
+* **Das Ziel „unter 15 %“ ist nicht nachgewiesen.** Auf unbekannten Gesetzen blieb die Fehlalarmquote bei rund 50 % (Schritt 1: 48,7 % bei den ersten 30 Gesetzen, 65 % beim damaligen Werkzeug an den neuen). Die Änderungen
+  aus Schritt 2 haben die Zahl der Treffer an den neuen Gesetzen von 194 auf 128 gesenkt; erst die Korrekturen, die aus dem Lesen dieser Gesetze folgten (55 weitere Fehlalarme, 16 davon Gliederung, 19 Gesetz nicht erkannt, 20 Paragraphen mit Ziffer im Namen oder „§§ 81f“),
+  brachten 79 Treffer, und diese Zahl taugt nicht als Schätzung für das nächste Gesetz.
+* **Trefferquote der echten Funde unverändert:** alle 62 echten Treffer (34 A, 28 E in 22 Funden) stehen im Lauf von Schritt 1 und im jetzigen Lauf; ebenso bleiben in den ersten 30 Gesetzen alle echten Treffer (8.2). Im mittleren (unabhängigen) Lauf fehlte eine echte Zeile (JN § 17 Abs 4: „Abs. 2 Z 1 bis 3 und 6“ wurde dort durch eine zu großzügige Zweitlesung als vorhanden gewertet), sie ist nach der Korrektur wieder da.
+* 55 Fehlalarme, die in den Stufen wegfielen, und die 12 verbliebenen: Ursachen unten (8.5).
+
+### 8.4 Neue echte Funde (22, in 28 Zeilen)
+
+Jede Zeile: Fundstelle samt NOR der **verweisenden** Bestimmung (Fassung vom 13. 12. 2026), Zitat aus dem RIS-Text (jedes Zitat wurde als Zeichenkette gegen den RIS-Text geprüft), das Ziel.
+Übergangsrecht (AGENTS.md 3.4): keine der Fundstellen liegt in einer Inkrafttretens- oder Übergangsbestimmung (diese stuft das Werkzeug zurück); bei BDG § 152c Abs 9 und BWG § 41 ordnet das Gesetz für Altfälle frühere Fassungen an,
+das ist beim Lesen zu berücksichtigen. Die Stichwortsuche in `site/fehler.md`, `site/fehler/*.md` und in den Titeln von `gh issue list` ergab keinen dieser Funde (die Issues #1007 bis #1010 betreffen die Funde aus Schritt 1).
+
+1. GewO 1994 § 14 Abs 5 (NOR40204189): »Die Voraussetzungen für die Ausübung eines Gewerbes gemäß § 121 Abs. 1 Z 2 und 3, § 135 Abs. 3 Z 1 und 2 und § 151a Abs. 2 werden auch erfüllt, wenn« § 121 Abs 1 hat nur Z 1 und 2. Frühere Inkrafttretensbestimmungen der GewO nennen „§ 121 Abs. 1 Z 3“; heute hat Abs 1 nur zwei Ziffern.
+2. GewO 1994 § 50 Abs 1 Z 5 (NOR40140944): »in den Fällen des § 55 Abs. 2 zweiter Satz und Abs. 3 die dort bezeichneten Waren auch schon bei der Entgegennahme der Bestellung« § 55 fehlt (auf § 54 folgt § 57). Auch § 56 fehlt im Text.
+3. GewO 1994 § 288 Abs 1 (NOR40168102): »Die §§ 286 bis 294, 368 Z 13 sowie Z 14, soweit Z 14 die §§ 286 bis 294 betrifft, gelten auch für die von den Bestimmungen dieses Bundesgesetzes ausgenommenen Tätigkeiten.« § 368 ist ein einziger Satz ohne Ziffern. Eine weitere Nennung „§ 368 Z 13a bis 13d und Z 14“ steht in einer Übergangsbestimmung (dort zurückgestuft).
+4. GewO 1994 § 365a Abs 4 (NOR40263426): »gemäß § 37 Abs. 1, so hat die Partei der Behörde die Sozialversicherungsnummer« § 37 fehlt (auf § 34 folgt § 38).
+5. FPG § 39 Abs 3c Z 2 (NOR40278236): »ob der Fremde seiner Verpflichtung aus dem gelinderen Mittel gemäß § 39 Abs. 7a oder 7b nicht nachkommt;« § 39 hat Abs 7 und 7a, aber keinen Abs 7b. Die Fundstelle gilt in dieser Fassung seit 12. 6. 2026 (BGBl. I Nr. 39/2026).
+6. FPG § 57 Abs 4 Z 1 (NOR40278247): »die Rückkehrentscheidung gemäß § 59 Abs. 6 vorübergehend nicht durchführbar,« § 59 hat nur Abs 1 bis 4.
+7. AsylG 2005 § 67 Abs 2 (NOR40180799): »Wird ein Verfahren zur Erlassung einer Rückkehrentscheidung gemäß § 10 Abs. 1 Z 4 oder 5 eingeleitet« § 10 besteht aus einem Absatz ohne Ziffern. § 10 ist heute ein einziger Absatz („Ist gemäß Art. 37 der Verfahrensverordnung, § 52 Abs. 1 bis 3 oder § 61 Abs. 1 Z 1 FPG eine aufenthaltsbeendende Maßnahme zu erlassen, …“); die Fundstelle gilt in dieser Fassung seit 1. 6. 2016.
+8. BDG 1979 § 152c Abs 14 (NOR40250375): »mit einem im Abs. 9 Z 1 angeführten Arbeitsplatz angehört hat« § 152c Abs 9 hat keine Ziffern. Abs 9 nennt die Arbeitsplätze im Fließtext („Kompaniekommandant, Bataillonskommandant oder Regimentskommandant“); eine Übergangsbestimmung ordnet für Altfälle „§ 152c Abs. 9 in der Fassung des Bundesgesetzes BGBl. I Nr. 123/1998“ weiter an.
+9. BDG 1979 § 203d Abs 5 Z 4 (NOR40197722): »gemäß § 20 Abs. 1 Z 3, 3a, 3b oder 4 aufgelöst wurde.« § 20 Abs 1 kennt Z 3 und 3a, aber keine Z 3b.
+10. BewG 1955 § 20 Abs 3 (NOR12052947): »Hauptfeststellungszeitpunkten gemäß Abs. 1 Z 1 durchzuführen.« § 20 Abs 1 hat keine Ziffern. *(mit Vorbehalt: die Gliederung des RIS-Textes kann vom Gesetzblatt abweichen)*
+11. BewG 1955 § 59 Abs 2 (NOR12052944): »zum inländischen Betriebsvermögen gehören (§ 79 Abs. 2 Z 3).« § 79 Abs 2 hat keine Ziffern (die Aufzählung steht in Abs 1). Die Aufzählung des Inlandsvermögens steht in Abs 1 („das inländische Betriebsvermögen“ als dritter Posten); Abs 2 hat nur zwei Sätze. Naheliegend ist „§ 79 Abs. 1 Z 3“, das ist eine Vermutung. *(mit Vorbehalt: die Gliederung des RIS-Textes kann vom Gesetzblatt abweichen)*
+12. BewG 1955 § 65 Abs 1 (NOR12051367): »gilt der Stichtag, der sich nach § 71 ergibt.« § 71 fehlt (auf § 70 folgt § 76). Ebenso § 65 Abs 5 Z 2 (»Stichtages, der sich nach § 71 ergibt«). Im RIS-Text folgt auf § 70 sofort § 76; §§ 71 bis 75 fehlen ohne Anmerkung.
+13. BewG 1955 § 68 Abs 3 (NOR40168651): »in der jeweils geltenden Fassung, gilt § 72.« § 72 fehlt (auf § 70 folgt § 76). Auch hier folgt im RIS-Text auf § 70 der § 76.
+14. GSVG § 33a Abs 2 (NOR40049997): »nach dem Hochschulstudium (§ 116 Abs. 9 Z 2) betreffen« § 116 Abs 9 hat keine Ziffern. Abs 9 hat keine Gliederung; Abs 7 behandelt die Ersatzzeiten für Schul- und Hochschulbesuch. *(mit Vorbehalt: die Gliederung des RIS-Textes kann vom Gesetzblatt abweichen)*
+15. AZG § 15f Z 3 (NOR40090339): »oder des Abs. 4 Z 1 bis 3 genannten Bestimmungen« § 28 Abs 4 hat nur Z 1 und 2. Z 3 ist nicht als „aufgehoben“ vermerkt. *(mit Vorbehalt: die Gliederung des RIS-Textes kann vom Gesetzblatt abweichen)*
+16. AZG § 19a Abs 9 (NOR40243245): »Der Abs. 8 Z 1 zweiter Satz und Z 2 zweiter Satz sind nicht anzuwenden.« § 19a Abs 8 hat keine Ziffern. Abs 8 besteht aus zwei Sätzen; „Z 1“ und „Z 2“ könnten diese Sätze meinen (Vermutung), eine Gliederung nach Ziffern gibt es nicht. *(mit Vorbehalt: die Gliederung des RIS-Textes kann vom Gesetzblatt abweichen)*
+17. AZG § 28 Abs 2 Z 1 (NOR40269387): »§ 19a Abs. 2 oder 6 oder § 20a Abs. 2 Z 1 hinaus einsetzen« § 20a Abs 2 hat keine Ziffern. Abs 2 besteht aus zwei Sätzen, wieder vermutlich Sätze statt Ziffern. Dazu AZG § 28 Abs 2 Z 3 lit a und lit b mit demselben Ziel „§ 20a Abs. 2 Z 2“. *(mit Vorbehalt: die Gliederung des RIS-Textes kann vom Gesetzblatt abweichen)*
+18. UrlG § 10a Abs 2 (NOR40144615): »§ 3 Abs. 2 bis 4, §§ 9, 10 und 14 finden auf den Zusatzurlaub keine Anwendung.« § 9 fehlt (auf § 8 folgt § 10).
+19. JN § 17 Abs 4 (NOR40243722): »Über die Enthebung nach Abs. 2 Z 1 bis 3 und 6 hat das Gericht« § 17 Abs 2 hat Z 1 bis 5.
+20. AktG § 228 Abs 1 (NOR40109387): »Antragsberechtigt sind nur Aktionäre, die auch gemäß § 225c Abs. 3 Z 2 antragsberechtigt wären.« § 225c Abs 3 hat nur Z 1 (lit a, b).
+21. BWG § 3 Abs 3 Z 1 (NOR40278033): »mit Ausnahme von § 31 Abs. 2, § 38 Abs. 4, § 41 Abs. 1 bis 4, 6 und 7;« § 41 hat nur Abs 1 und 2. Frühere Inkrafttretensbestimmungen nennen „§ 41 Abs. 3, 3a und Abs. 4“ und „§ 41 Abs. 6“. Die Fassung der Fundstelle gilt bis 31. 12. 2027; eine spätere Fassung wurde nicht gelesen.
+22. SPG § 38b Abs 4 (NOR40185376): »eine wiederholte Anordnung ist zulässig. § 49e Abs. 2 gilt.« § 49e fehlt (auf § 49c folgt § 50). Die §§ 49d und 49e stehen in der Inkrafttretensbestimmung zu BGBl. I Nr. 61/2016, sind im Text heute aber nicht mehr enthalten (auf § 49c folgt § 50), ohne Anmerkung.
+
+**Verweise auf laut Anmerkung oder Schlussbestimmung aufgehobene Stellen (34 Zeilen, Klasse A; redaktionell bekannt, nicht als Fund gedacht):**
+
+- GewO 1994: § 69 Abs 2 Z 5 → § 94 Z 1; § 73 Abs 5 → Abs. 4; § 150 Abs 5 → § 94 Z 20
+- FPG: § 61 Abs 3 → Abs. 5
+- BDG 1979: § 104a Abs 3 Z 1 → § 125b Abs. 3; § 140 Abs 3 → Abs. 1 und 2
+- GehG 1956: § 12b Abs 3 Z 3 → §§ 49a, 105 und 160; § 57 Abs 3 → § 71 Abs. 4; § 59d → §§ 57 bis 59c, 71 und 71a; § 61 Abs 3 → § 59 Abs. 3 bis 12; § 77 Abs 8 → § 32; § 77 Abs 8 Z 6 → § 32 Abs. 4; § 117 → § 107; § 125 Z 4 → § 128
+- UmgrStG: § 38e Abs 2 → § 38d Abs. 3 und 4
+- FLAG 1967: § 3 Abs 5 → Abs. 4 letzter Satz
+- GSVG: § 50 Abs 5 → § 148
+- AuslBG: § 28a Abs 1 → § 28 Abs. 1 Z 1, 4 und 5; § 28a Abs 2 Z 1 → § 28 Abs. 1 Z 1, 4 und 5
+- AZG: § 27 Abs 3 → § 7 Abs. 4
+- BWG: § 20b Abs 1 Z 1 → § 5 Abs. 1 Z 6, 7 und 9; § 21 Abs 1a → Abs. 1 Z 1, 6 und 7; § 21 Abs 3 → Abs. 1 Z 1, 6 und 7; § 21b Abs 3 → Abs. 1 und 2; § 73a → Abs. 5; § 77 Abs 4 Z 15 → §§ 74 und 74a; § 98 Abs 3 Z 11a → § 35 Abs. 3; § 98 Abs 4 → § 78 Abs. 7; § 98 Abs 5b Z 8 → § 35 Abs. 3; § 98 Abs 5c Z 6 → § 35 Abs. 3
+
+**Ü** (5 Zeilen, kein Fund): AVRAG § 1 Abs 4, § 11 Abs 3a, § 11a Abs 3 → § 12 („§ 12 tritt mit Ablauf des 31. März 2025 mit der Maßgabe außer Kraft, dass diese Bestimmung weiter …“); FLAG § 39g Abs 6 → § 8a („§ 8a entfällt rückwirkend ab 1. Jänner 2019 mit folgenden Maßgaben“);
+GenG § 94 → § 93 („§ 93 tritt am 31. Dezember 1991 außer Kraft“, § 94a).
+
+### 8.5 Ursachen der Fehlalarme in der zweiten Stichprobe
+
+* **55 Fehlalarme, die durch die Korrekturen nach dem Lesen entfielen:** 20 Paragraphen mit Ziffer im Namen (GewO „§ 365m1“, „§ 365n1“) und „§§ 81f“; 19 Gesetz nicht erkannt (Gesetz hinter dem Verweis 13, früher Fassung 4, „Anlage 3 zur Kundmachung“ und „Art. XVII“ 2); 16 Gliederung (Maßgabe-Absätze 4, Litera in der Ebene der Ziffer 4, „1. a)“ im Absatz 1, Ketten 7: AZG § 9 „19a Abs. 2 und 6“, AktG „Abs. 2 und 22“, BWG Art. mit „Buchstabe“ 2, BWG § 99c, SPG „3b“, UWG „20 bis 26“).
+* **12 verbliebene Fehlalarme:** GewO § 365a Abs 1 Z 20 und § 365b Abs 1 Z 17 (3 Zeilen; „Abs. 1 Z 3a“ gehört zu § 87, der in § 91 genannt wird), GehG § 94 Abs 10 Z 3 (2; „§ 152b … BDG 1979“ steht in einem anderen Absatz), GSVG § 27c Abs 4 (ASVG § 30a, Gesetzesname fehlt am Verweis),
+  GSVG § 120 Abs 7 Z 2 (RIS-Restfassung eines aufgehobenen Abs 7, die Anmerkung dazu sagt das selbst), GenG § 48 Z 3 („Abs. 6“ meint die Ziffer 6, alte Schreibweise; die Regel „Abs. N = Ziffer N“ kostet echte Funde, siehe oben), BWG § 98 Abs 2 Z 7a („Abs. 7“ gehört zu § 30a BWG im selben Satz),
+  AZG § 20 Abs 1 (2; Aufzählung „18d 18e“ ohne Komma), WaffG § 45 Z 5 („50 Abs. 1 Z 3, Abs. 2 und 3“ nach eingeschobenem Halbsatz).
+* **Falsch bewertet, nach dem Lesen korrigiert:** BDG § 177 Abs 2 Z 2 → „Abs. 4 Z 1 und 5“ sah zunächst wie ein echter Fund aus; im Eingangssatz steht „§ 10 ist mit der Maßgabe anzuwenden, daß … die Kündigungsgründe des Abs. 4 Z 1 und 5 nicht gelten“, der Absatz gehört also zu § 10. Das ist die Maßgabe-Regel aus 8.1.
+
+### 8.6 Stichproben „existiert“ und „unsicher“
+
+* **„existiert“:** 2 zufällige Zeilen je Gesetz (60, Zufallssamen 20261213, nur Verweise mit Absatz, Ziffer oder Litera): Ziel und Zielstelle samt Anfang des Textes gelesen, in allen 60 passen Ziel und Sinn. Kein falsch-negativer Treffer
+  (Obergrenze des Anteils verfehlter Funde bei 60 fehlerfreien Proben etwa 5 % bei 95 % Sicherheit). Das Werkzeug unterscheidet weiter nicht zwischen „Stelle da, Inhalt passt“ und „Stelle da, Inhalt anders“.
+* **„unsicher“:** 4.377 Zeilen (Schritt 1: 3.741 bei weniger Verweisen); 20 zufällige Zeilen mit „fehlt“-Detail ohne Inkrafttretensvermerk gelesen: alle sind Unionsrecht („Art. 4 Abs. 1 der Verordnung (EU) Nr. 575/2013“), andere Gesetze („§ 83 Abs. 4 BAO“, „§ 186 BAO“)
+  oder Zuordnungsfragen; ein echter Fund war nicht darunter (SPG § 91c „§ 53 Abs. 3a Z 2 bis 4 und 3b“ ist als „Abs 3b“ vorhanden).
+
+### 8.7 Grenzen und Empfehlung
+
+* Das Werkzeug ist auf die Gesetze zugeschnitten, an denen es entwickelt wurde: An den ersten 30 Gesetzen liegt die Quote bei 5 %, an den zweiten 30 nach Anpassung bei 15 bis 22 %, vor der Anpassung bei 48 bis 52 %. Die neuen Gesetze brachten jeweils eine Reihe
+  eigener Schreibweisen (Paragraphen mit Ziffer, alte Schreibweise „Abs.“ für Ziffer, Aufzählungen ohne Komma, Maßgabe-Sätze). Ein weiterer Lauf über alle Bundesgesetze würde daher weiter etwa 50 % Fehlalarme in der Triage liefern, selbst wenn die bekannten Quellen behoben sind.
+* Was hilft: (1) den Treffer nicht als Fundliste, sondern als Triage-Warteschlange führen, A und Ü getrennt ausweisen (A: 55 % der echten Zeilen); (2) Tranchen zu etwa 30 Gesetzen, nach jeder Tranche die neuen Ursachen beheben und nur die Treffer lesen, die unter den Regeln bleiben;
+  (3) die echten Funde sind überwiegend alte Gliederungsfehler (Z/lit fehlt, Paragraph nicht mehr da); in dieser Stichprobe 22 Funde bei 79 Treffern, das ist von Hand tragbar.
+* Entscheidung für die Koordination: Soll Schritt 3 (alle Bundesgesetze) vorbereitet werden, dann nur mit der Zielgröße „unter 15 % in der laufenden Tranche“ nach Anpassung an die Tranche und nicht als Garantie. Haralds Freigabe für die Last der RIS-Abfragen steht aus.
+* Nicht geändert: Gate, `lean.yml`, `check_sources.sh`, `paper/`, `CORRECTIONS.md`, `PLAN.md`, `site/befunde.md`, `site/faelle.md`, Lean-Code. Keine Issues angelegt, nichts committet.
+
+### 8.8 Reproduktion Schritt 2
+
+```
+python3 verify/test_verweise.py      # 69 Tests, ohne Netz
+python3 tools/verweise.py "GewO 1994" FPG "AsylG 2005" NAG "BDG 1979" "GehG 1956" "KStG 1988" "GrEStG 1987" UmgrStG "BewG 1955" "FLAG 1967" GSVG "AlVG 1977" AuslBG AZG UrlG ASchG AVRAG JN AktG GenG VersVG BWG SPG WaffG DSG VwGVG UWG FinStrG ZustG --max-abfragen 30 --json
+```

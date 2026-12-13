@@ -68,6 +68,8 @@ class Knoten:
         self.ebene = ebene
         self.text = ""
         self.kinder: list[Knoten] = []
+        self.als_ueberschrift = False   # Ziffer als Überschrift „17a. „GEH- UND RADWEG““ gesetzt (Bildzeichen der StVO)
+        self.bild = False       # enthält ein Bild oder eine Tabelle (die Gliederung ist dann im Text nicht sichtbar)
 
     def finde(self, art: str, label: str) -> "Knoten | None":
         """Erster Nachkomme der Art mit dem Label (in beliebiger Tiefe)."""
@@ -113,7 +115,7 @@ def parse_bezeichnung(b: str) -> tuple[str | None, str | None, bool]:
     if re.match(r"(?i)anl", b):
         return None, None, True
     art = re.search(r"(?i)\bArt(?:ikel|\.)?\s*(\d+[a-z]*)", b)
-    par = re.search(r"§\s*(\d+[a-z]*)", b)
+    par = re.search(r"§\s*(\d+[a-z]*\d{0,2})", b)    # „§ 365m1“ (GewO)
     return (art.group(1).lower() if art else None, par.group(1).lower() if par else None, False)
 
 
@@ -175,6 +177,14 @@ class _RisParser(HTMLParser):
                 letzter = kandidat
                 continue
             break
+        if art == "lit" and letzter.art != "z":   # „17a. „GEH- UND RADWEG“ a) b)“: die Litera stehen auf derselben Ebene wie die Ziffer
+            z_davor = next((x for x in reversed(letzter.kinder) if x.art != "abs"), None)
+            if z_davor is not None and z_davor.art == "z" and z_davor.ebene == ebene and z_davor.als_ueberschrift:
+                letzter = z_davor
+            elif (z_davor is not None and z_davor.art == "z" and z_davor.ebene >= ebene and z_davor.kinder
+                  and z_davor.kinder[-1].art == "lit" and len(z_davor.kinder[-1].label) == 1 and len(label) == 1
+                  and ord(label) == ord(z_davor.kinder[-1].label) + 1):
+                letzter = z_davor   # UmgrStG § 4: „1. a)“ steht eingerückt, „b)“ bis „d)“ in der Ebene der Ziffer
         letzter.kinder.append(k)
         self.knoten = k
 
@@ -219,6 +229,8 @@ class _RisParser(HTMLParser):
             return
         if self.cur is None or not self.text_tiefe:
             return
+        if tag in ("img", "table") and self.knoten is not None:
+            self.knoten.bild = True
         if self.sammle == "absatzzahl" and tag == "span":
             self.span_tiefe += 1
         elif tag == "span" and "Absatzzahl" in cls:
@@ -245,6 +257,7 @@ class _RisParser(HTMLParser):
             z = re.match(r"(\d+[a-z]*)\.\s*(.*)", ueb) if self.h4_klasse.startswith("ErlUeberschrL") else None
             if z:   # „1a. „PARKEN““: Ziffer als Überschrift (Bildzeichen der StVO)
                 self._neue_aufzaehlung(1, label_norm(z.group(1)))
+                self.knoten.als_ueberschrift = True
                 self._anhaengen(z.group(2))
                 return
             self.cur.ueberschriften.append(ueb)
@@ -333,13 +346,13 @@ def zerlegen(roh: str) -> list[Bestimmung]:
 # --- Verweise erkennen --------------------------------------------------------------------------------------------
 
 ZAHL = r"\d+(?:[a-z]{1,2})?(?![a-zäöüß0-9])"
-ZAHL_PAR = r"\d+(?:\s[a-eg-tv-z](?![A-Za-zÄÖÜäöüß0-9])(?!\.\s*(?:ff?\b|b\.\s?G))|[a-z]{1,2}(?![a-zäöüß0-9]))?"   # „§ 212 a“ kommt vor (BAO)
+ZAHL_PAR = r"\d+(?:\s[a-eg-tv-z](?![A-Za-zÄÖÜäöüß0-9])(?!\.\s*(?:ff?\b|b\.\s?G))|[a-z]{1,2}\d{0,2}(?![a-zäöüß0-9]))?"   # „§ 212 a“ kommt vor (BAO), „§ 365m1“ (GewO)
 BUCHST = r"(?:" + "|".join(c + c for c in "abcdefghijklmnopqrstuvwxyz") + r"|[a-z])(?![a-zäöüß0-9])"   # Litera: a bis z, aa, bb, …
 _ORD = r"(?:erste[rn]?|zweite[rn]?|dritte[rn]?|vierte[rn]?|fünfte[rn]?|sechste[rn]?|letzte[rn]?|vorletzte[rn]?)"
 VERB = (r"(?:\s*,\s*(?:und\s+|oder\s+|sowie\s+)?|\s+und\s+|\s+oder\s+|\s+sowie\s+|\s+bzw\.\s+|"
         r"\s+in\s+Verbindung\s+mit\s+|\s+iVm\s+)")
 BIS = r"(?:\s+bis\s+(?:(?:Z|Abs\.?|lit\.?|§§?)\s*)?|\s*[–—]\s*|-(?=\d))"
-SATZ = (r"(?:\s+" + _ORD + r"(?:\s*(?:,|und|oder|bis)\s*" + _ORD + r")*\s+(?:Satz|Sätze|Halbsatz|Halbsätze|Teilstrich|Teilstriche|Gedankenstrich|Gedankenstriche|Spiegelstrich|Spiegelstriche|Fall|Fälle)"
+SATZ = (r"(?:\s+" + _ORD + r"(?:\s*(?:,|und|oder|bis)\s*" + _ORD + r")*\s+(?:Satz|Sätze|Halbsatz|Halbsätze|Teilstrich|Teilstriche|Gedankenstrich|Gedankenstriche|Spiegelstrich|Spiegelstriche|Fall|Fälle|Tatbestand|Tatbestände|Alternative)"
         r"|\s+Satz\s+\d+|\s+\d+\.\s+(?:Satz|Halbsatz|Teilstrich))")
 EBENEN = (("abs", 1), ("z", 2), ("lit", 3))
 
@@ -347,13 +360,29 @@ KOPF_RE = re.compile(r"(?P<par>§§?\.?)\s*(?P<pn>" + ZAHL_PAR + r")|(?P<art>\bA
 TOKEN_RE = {
     "abs": re.compile(r"\bAbs(?:\.|atz|ätze)?\s*(?P<n>" + ZAHL + r")"),
     "z": re.compile(r"\bZ(?:iffern?)?\.?\s*(?P<n>" + ZAHL + r")"),
-    "lit": re.compile(r"\blit(?:\.|era)?\s*(?P<n>" + BUCHST + r")"),
+    "lit": re.compile(r"\b(?:lit(?:\.|era)?|Buchstaben?)\s*(?P<n>" + BUCHST + r")"),
 }
 
 
-def liste_lesen(text: str, pos: int, zahl: str, einzeln: bool = False) -> tuple[list[tuple[str, str | None]], int]:
+ABS_DAHINTER_RE = re.compile(r"\s+Abs(?:\.|atz|ätze)?(?![a-zäöüß])")
+
+
+def beginnt_paragraph(text: str, ende: int, zahl: str, ebene: str | None) -> bool:
+    """Ist die Zahl, die bei `ende` endet, eher ein neuer Paragraph als ein weiteres Element der Liste?
+    „… Abs. 1, 2 und 4, 68 Abs. 1“ und „Z 2 oder 47 Abs. 1“: eine Zahl, hinter der „Abs.“ steht, ist ein Paragraph;
+    ein Absatz mit einer Zahl ab 30 kommt kaum vor („Abs. 3, 70 erster Satz“, „Abs. 1, 341 bis 343a“)."""
+    if ebene is None:
+        return False
+    if ABS_DAHINTER_RE.match(text, ende):
+        return True
+    m = re.match(r"\d+", zahl)
+    return ebene == "abs" and bool(m) and int(m.group()) >= 30
+
+
+def liste_lesen(text: str, pos: int, zahl: str, einzeln: bool = False, ebene: str | None = None) -> tuple[list[tuple[str, str | None]], int]:
     """Liest „1“, „1 und 2“, „1, 2 und 4“, „1 bis 3“ ab `pos`; gibt Elemente (von, bis) und das Ende zurück.
-    `einzeln`: nur ein Element (bei „§§ 5 Abs. 1 und 6“ gehört die 6 zu einem neuen Paragraphen)."""
+    `einzeln`: nur ein Element (bei „§§ 5 Abs. 1 und 6“ gehört die 6 zu einem neuen Paragraphen).
+    `ebene` ("abs", "z", "lit"): dann endet die Liste vor einer Zahl, die eher ein neuer Paragraph ist."""
     elemente: list[tuple[str, str | None]] = []
     zahl_re = re.compile(zahl)
     m = zahl_re.match(text, pos)
@@ -369,7 +398,7 @@ def liste_lesen(text: str, pos: int, zahl: str, einzeln: bool = False) -> tuple[
         else:
             elemente.append((von, None))
         v = re.compile(VERB + "(" + zahl + ")").match(text, ende)
-        if einzeln or not v:
+        if einzeln or not v or beginnt_paragraph(text, v.end(v.lastindex or 1), v.group(v.lastindex or 1), ebene):
             break
         m = zahl_re.match(text, v.start(v.lastindex or 1))
         ende = v.end()
@@ -392,6 +421,8 @@ class Verweis:
         self.relativ = False
         self.mehrdeutig = False
         self.alt_von: "Verweis | None" = None   # „§§ 54b Abs. 1, 1a“: die 1a kann ein Absatz des vorigen Paragraphen sein
+        self.bezug2: "Verweis | None" = None    # zweite Lesart: Paragraph am Satzanfang bei „mit der Maßgabe, dass in Abs. 2 …“
+        self.bezug: "Verweis | None" = None     # „§ 227 mit Ausnahme des Abs. 4“: relativer Absatz, der zum vorher genannten Paragraphen gehören kann
 
     def kopie_bis(self, ebene: int) -> "Verweis":
         v = Verweis()
@@ -403,21 +434,23 @@ class Verweis:
         return v
 
 
-def _lies_unter(text: str, pos: int, v: Verweis, einzeln: bool) -> int:
+def _lies_unter(text: str, pos: int, v: Verweis, einzeln: bool, komma_alt: bool = True) -> int:
     """Liest „Abs. n“, „Z n“, „lit. x“ (und Satzangaben) ab `pos`; gibt das Ende zurück."""
     stufe = 0
     while True:
         p2 = pos + len(text[pos:]) - len(text[pos:].lstrip())
-        if stufe == 0:   # alte Schreibweise „§ 366, Abs. 3“
-            kk = re.compile(r"\s*,\s*(?=Abs(?:\.|atz)\s*\d)").match(text, pos)
+        if stufe == 0 and komma_alt:   # alte Schreibweise „§ 366, Abs. 3“ (nicht bei „Z 7 und 11, Abs. 5“)
+            kk = re.compile(r"\s*,\s*(?:(Nr\.\s*\d+)\s*,\s*)?(?=Abs(?:\.|atz)\s*\d)").match(text, pos)
             if kk:
                 p2 = kk.end()
+                if kk.group(1):
+                    v.mehrdeutig = True   # „§ 706, Nr. 4, Abs. 2“: die Nummern stehen im RIS-Text meist ohne Bezifferung
         for name, ebene in EBENEN:
             if ebene <= stufe:
                 continue
             mm = TOKEN_RE[name].match(text, p2)
             if mm:
-                liste, ende = liste_lesen(text, mm.start("n"), BUCHST if name == "lit" else ZAHL, einzeln)
+                liste, ende = liste_lesen(text, mm.start("n"), BUCHST if name == "lit" else ZAHL, einzeln and name != "lit", name)
                 setattr(v, name, liste)
                 pos, stufe = ende, ebene
                 break
@@ -454,11 +487,11 @@ def _text(text: str, v: Verweis) -> str:
     return re.sub(r"(?:\s*,|\s+und|\s+oder|\s+sowie)\s*$", "", re.sub(r"\s+", " ", text[v.start:v.ende])).strip()
 
 
-def _par_gruppe(text: str, beginn: int, start: int, plural: bool) -> tuple[list[Verweis], int]:
+def _par_gruppe(text: str, beginn: int, start: int, plural: bool, komma_alt: bool = True) -> tuple[list[Verweis], int]:
     """Paragraphen-Aufzählung ab `beginn` samt Angaben dahinter (Abs, Z, lit); die Angabe gehört nur zum letzten Paragraphen."""
     v = Verweis(start, beginn)
     v.par, ende_liste = liste_lesen(text, beginn, ZAHL_PAR, einzeln=not plural)
-    pos = _lies_unter(text, ende_liste, v, plural)
+    pos = _lies_unter(text, ende_liste, v, plural, komma_alt)
     v.ende = pos
     out = [v]
     if pos > ende_liste and (len(v.par) > 1 or v.par[-1][1]):
@@ -495,15 +528,36 @@ def _lies_kopf(text: str, m: re.Match) -> list[Verweis]:
         v.ende = pos
         fort, pos = _fortsetzung(text, pos, v, False)
         out = [v] + fort
-    # „§§ 148 Abs. 3 und 152“, „§§ 21, 24, 147 Abs. 1 bis 3, 153“: nach einer Angabe geht die Aufzählung der Paragraphen weiter
-    while plural and (out[-1].abs or out[-1].z or out[-1].lit):
-        c = re.compile(VERB + "(" + ZAHL_PAR + ")").match(text, pos)
+    return _nachlauf(text, out, pos, plural)
+
+
+def _lies_kopf_nackt(text: str, start: int) -> list[Verweis]:
+    """Paragraph ohne „§“ mitten in einer Aufzählung: „…, 18 Abs. 3 (Betriebe) und 19a Abs. 2 und 6 (Apotheken)“."""
+    out, pos = _par_gruppe(text, start, start, True, False)
+    return _nachlauf(text, out, pos, True)
+
+
+def _nachlauf(text: str, out: list[Verweis], pos: int, plural: bool) -> list[Verweis]:
+    # „§§ 148 Abs. 3 und 152“, „§§ 21, 24, 147 Abs. 1 bis 3, 153“: nach einer Angabe geht die Aufzählung der Paragraphen weiter;
+    # auch bei „§ 46 Abs. 1 Z 2 oder 47 Abs. 1 Z 2“ und „§ 340 Abs. 1, 341 bis 343a“ (ausgelassenes „§“)
+    basis: Verweis | None = None    # letzter Verweis mit eigener Angabe: die folgenden bloßen Zahlen können dessen Absätze oder Ziffern sein
+    while True:
+        letzter = out[-1]
+        if letzter.abs or letzter.z or letzter.lit:
+            basis = letzter
+        elif not plural:
+            break
+        c = re.compile(r"(?:\s*\([^()§]{0,80}\))?" + VERB + "(" + ZAHL_PAR + ")").match(text, pos)   # „18 Abs. 3 (Betriebe) und 19a Abs. 2“
         if not c:
             break
-        vorige = out[-1]
-        mehr, pos = _par_gruppe(text, c.start(1), c.start(1), True)
-        if not (mehr[0].abs or mehr[0].z or mehr[0].lit) and vorige.abs and not vorige.z and not vorige.lit:
-            mehr[0].alt_von = vorige
+        if not plural and not beginnt_paragraph(text, c.end(1), c.group(1), "abs" if letzter.abs and not letzter.z and not letzter.lit else "z"):
+            break
+        mehr, pos = _par_gruppe(text, c.start(1), c.start(1), True, False)
+        if (basis is not None and not (mehr[0].abs or mehr[0].z or mehr[0].lit or mehr[0].alt_von)
+                and ((basis.abs and not basis.z and not basis.lit) or (basis.z and not basis.lit))):
+            for f in mehr:
+                if not (f.abs or f.z or f.lit) or f.par == mehr[0].par:   # auch die Fortsetzungen („2 erster Satz und Abs. 3“)
+                    f.alt_von = basis
         out += mehr
     for x in out:
         x.text = _text(text, x)
@@ -533,7 +587,14 @@ def verweise_in(text: str) -> list[Verweis]:
     while pos < len(text):
         m = KOPF_RE.search(text, pos)
         mabs = TOKEN_RE["abs"].search(text, pos)
-        if mabs and (m is None or mabs.start() < m.start()):
+        mnum = None
+        if mabs and (m is None or mabs.start() < m.start()) and out and (out[-1].par or out[-1].nur_artikel) and not out[-1].relativ:
+            mnum = re.search(r"(?<![\w§.])(" + ZAHL_PAR + r")\s+$", text[pos:mabs.start()])   # „…, 19d Abs. 3“: die Zahl vor „Abs.“ ist ein Paragraph
+            if mnum and not luecke_in_aufzaehlung(text[out[-1].ende:pos + mnum.start(1)]):
+                mnum = None
+        if mnum:
+            neu, kandidat = _lies_kopf_nackt(text, pos + mnum.start(1)), mabs
+        elif mabs and (m is None or mabs.start() < m.start()):
             neu, kandidat = _lies_relativ(text, mabs), mabs
         elif m:
             neu, kandidat = _lies_kopf(text, m), m
@@ -546,15 +607,59 @@ def verweise_in(text: str) -> list[Verweis]:
     # Aufzählung über Köpfe hinweg („§ 5 Abs. 1 und § 7 EStG“, „§§ 5 und 7 sowie des § 9 ABGB“): Das Gesetz dahinter gilt für alle
     for i in range(len(out) - 2, -1, -1):
         luecke = text[out[i].ende:out[i + 1].start]
-        if re.fullmatch(VERB + r"(?:des\s+|der\s+)?", luecke) or luecke.strip() == "":
+        if luecke_in_aufzaehlung(luecke):
             out[i].gesetz_ende = out[i + 1].gesetz_ende
+    # „§ 227 mit Ausnahme des Abs. 4“, „Z 2 und 3, Abs. 2, 3“: ein Absatz ohne Paragraph kann zum vorher genannten Paragraphen gehören
+    for i in range(1, len(out)):
+        x, vor = out[i], out[i - 1]
+        if not x.relativ:
+            continue
+        if vor.relativ:
+            x.bezug = vor.bezug
+            continue
+        luecke = text[vor.ende:x.start]
+        if (vor.par or vor.nur_artikel) and len(luecke.split()) <= 16 and not re.search(r"[;:§]|\.\s+[A-ZÄÖÜ]", luecke):
+            x.bezug = vor
+        # „§ 117 ist mit den Maßgaben anzuwenden, dass in Abs. 2 Z 1 ...“: der Absatz gehört zum Paragraphen am Satzanfang
+        for j in range(i - 1, -1, -1):
+            w = out[j]
+            if w.relativ or not (w.par or w.nur_artikel):
+                continue
+            luecke = text[w.ende:x.start]
+            if len(luecke.split()) > 70 or re.search(r"[;:]|\.\s+[A-ZÄÖÜ]", luecke):
+                break
+            if re.search(r"\b(?:Maßgaben?|Abweichung(?:en)?)\b", luecke, re.I):
+                if x.bezug is None:
+                    x.bezug = w
+                elif x.bezug is not w:
+                    x.bezug2 = w
+                break
     return out
+
+
+# Wörter in einer Lücke zwischen zwei Verweisen, die die Aufzählung nicht unterbrechen (keine Verben)
+LUECKE_VERBEN = {"ist", "sind", "gilt", "gelten", "hat", "haben", "wird", "werden", "kann", "können", "darf", "dürfen", "muss", "müssen",
+                 "soll", "sollen", "dass", "daß", "wenn", "so", "sind", "bleibt", "bleiben", "entfällt", "entfallen", "ergibt", "gebührt"}
+
+
+def luecke_in_aufzaehlung(luecke: str) -> bool:
+    """Gehören zwei Verweise zur selben Aufzählung („§ 5 und § 7“, „§ 119 (in Schulen), § 120 oder § 122a KFG“,
+    „§ 5 Z 1 oder ein Unternehmen im Sinne des § 5 Z 2 des VAG“)? Dann gilt das Gesetz dahinter für beide."""
+    if luecke.strip() == "":
+        return True
+    l2 = re.sub(r"\s*\([^()§]{0,80}\)", "", luecke)       # Erläuterungen in Klammern: „§ 119 (in Landwirtschaftsschulen), § 120“
+    if re.fullmatch(VERB + r"(?:des\s+|der\s+)?", l2) or re.fullmatch(r"\s*\(\s*", luecke):   # „§ 243b Abs. 10 (§ 267a Abs. 11) UGB“
+        return True
+    if not re.match(VERB, l2) or re.search(r"[;:]|\.\s+[A-ZÄÖÜ]", l2):
+        return False
+    wörter = re.findall(r"[\wäöüß]+", l2)
+    return len(wörter) <= 9 and not any(w.lower() in LUECKE_VERBEN for w in wörter)
 
 
 # --- Gesetzesbezug --------------------------------------------------------------------------------------------
 
 _GESETZ_ENDUNG_RE = re.compile(r"[\wäöüß\-]*?(?:gesetz(?:es|buch|buchs|buches)?|ordnung|verordnung|richtlinie|übereinkommens?|"
-                               r"konvention|charta|vertrags?|vertrages|abkommens?|statuts?|protokolls?|patentes?|verfassung|novelle|kodex|übereinkunft|norm)")
+                               r"konvention|charta|vertrags?|vertrages|abkommens?|statuts?|protokolls?|patentes?|verfassung|novelle|kodex|übereinkunft|norm|kundmachung)")
 
 
 def ist_gesetzwort(w: str) -> bool:
@@ -563,17 +668,18 @@ def ist_gesetzwort(w: str) -> bool:
         return False
     if w[0].isupper() and _GESETZ_ENDUNG_RE.fullmatch(w.lower()):
         return True
-    return bool(re.fullmatch(r"[A-ZÄÖÜ][\wäöüß\-–]*(?:vorschrift|gesetz)(?:en|es)?", w))     # „Reisegebührenvorschrift“, „E-Commerce–Gesetz“
+    return bool(re.fullmatch(r"[A-ZÄÖÜ][\wäöüß\-–]*(?i:vorschrift|gesetz)(?:en|es)?", w))     # „Reisegebührenvorschrift“, „E-Commerce–Gesetz“
 
 
-ABKUERZUNG_RE = re.compile(r"^(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*|[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*)$")
+ABKUERZUNG_RE = re.compile(r"^(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*|[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*"
+                           r"|[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*(?:-[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*)*-[A-ZÄÖÜ]{1,5})$")   # auch „Unv-Transparenz-G“, „SchUG-BKV“
 KEIN_GESETZ = {"BGBl", "ABl", "RGBl", "JGS", "StGBl", "dRGBl", "LGBl", "EU", "EG", "EWG", "NR", "BR", "GP", "AB", "RV", "ÖNORM",
                "NOR", "SR", "OGH", "VfGH", "VwGH", "VfSlg", "SZ", "EvBl", "RZ", "ZVR", "JBl", "EUR", "USD", "GmbH", "AG", "ASt",
                "UVS", "UFS", "BFG", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX",
                "XX", "II", "III", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX", "TEIL", "ZP"}
 # Wörter zwischen Verweis und Gesetz, die den Verweis nur näher bestimmen: „§ 5 Abs. 2 Satz 1 Z 3 lit. a der Richtlinie …“
 FUELL_RE = re.compile(r"^(?:\d+[a-z]{0,2}|[a-z]|[ivx]+|[IVX]+|[A-Z]|ff|f|Spalte|Anhang|Anlage|Teil|Buchstabe|Buchstaben|Unterabsatz|Absatz|Abs|Satz|Sätze|Halbsatz|Z|Ziffer|"
-                      r"lit|Teilstrich|Spiegelstrich|Tarifpost|Nr|Punkt|und|oder|sowie|bis|bzw|iVm|jeweils)$")
+                      r"lit|Teilstrich|Spiegelstrich|Tarifpost|Nr|Punkt|und|oder|sowie|bis|bzw|iVm|jeweils|sinngemäß|sublit|sub|gemäß)$")
 STOPP = {"ist", "sind", "gilt", "gelten", "hat", "haben", "wird", "werden", "kann", "können", "darf", "dürfen", "muss", "müssen",
          "soll", "sollen", "nicht", "nur", "wenn", "so", "dass", "daß", "die", "das", "dieser", "dieses"}
 QUAL_RE = re.compile(r"^(?:vom|über|gegen|betreffend|zur|zum|zu|für|mit|BGBl|Nr|\d)")
@@ -583,13 +689,19 @@ def nach_gesetz(text: str, ende: int) -> tuple[str, str]:
     """Wohin zeigt der Verweis? Gibt (art, hinweis) zurück: art in {"dasselbe", "anderes", "unklar"}."""
     if re.match(r"\W{0,3}(?:des\s+)?a\.\s?b\.\s?G\.\s?B\.", text[ende:ende + 30]):
         return "anderes", "a. b. G. B."
-    toks = re.findall(r"\S+", text[ende:ende + 260])
+    rest = text[ende:ende + 260]
+    if re.match(r"\W{0,3}(?:Z\.?\s+)?(?:[A-ZÄÖÜ]\.\s?){2,4}", rest):   # „Z P. O.“, „E. O.“, „G. B.“
+        return "anderes", "Abkürzung mit Punkten"
+    # „§ 243b Abs. 10 (§ 267a Abs. 11) UGB“, „§ 293 Abs. 1 lit. a sublit. bb ASVG“: Verweise und Untergliederungen in Klammern überspringen
+    rest = re.sub(r"^\s*\((?:[^()]*§[^()]*)\)", "", rest)
+    rest = re.sub(r"\bsublit\.?\s*[a-z]{1,2}\b", " ", rest)
+    toks = re.findall(r"\S+", rest)
 
     def rein(t: str) -> str:
         return t.strip(",;:()[]„“\"'.").rstrip(".")
 
     i = 0
-    while i < len(toks) and FUELL_RE.match(rein(toks[i])):
+    while i < len(toks) and (rein(toks[i]) == "" or FUELL_RE.match(rein(toks[i]))):
         i += 1
     if i >= len(toks):
         return "dasselbe", ""
@@ -648,6 +760,55 @@ def gesetz_im_satz_davor(text: str, start: int) -> str:
     return ""
 
 
+def gesetz_in_einleitung(text: str, start: int, ahnen: list[str]) -> str:
+    """Steht das Gesetz in der Einleitung einer Aufzählung („… folgender Bestimmungen des AVG nicht anzuwenden: § 18 …“,
+    „Übertretungen folgender Bestimmungen der StVO 1960: a) § 4 Abs. 1 …“)? Die Verweise dahinter meinen dann dieses Gesetz."""
+    for t in reversed(ahnen):
+        t = t.strip()
+        if t.endswith(":"):
+            g = gesetz_im_satz_davor(t, len(t))
+            if g:
+                return g
+    k = text.rfind(":", 0, start)
+    if k > 0 and not re.search(r"[;]|\.\s+[A-ZÄÖÜ]", text[k:start]):
+        return gesetz_im_satz_davor(text, k)
+    return ""
+
+
+def ist_gesetzname(w: str) -> bool:
+    """Kurzform eines Gesetzes („UGB“, „StVO“, „Unv-Transparenz-G“) oder ein Gesetzesname („Straßenverkehrsordnung“, „Gesetzbuches“)."""
+    if w in KEIN_GESETZ or w.lower() in GENERISCH or len(w) < 3:
+        return False
+    if ABKUERZUNG_RE.match(w) and len(w) <= 9 and not re.search(r"[a-zäöüß]{5}", w):
+        return True
+    return w[0].isupper() and bool(re.search(r"(?i)(?:gesetz|gesetzbuch|gesetzbuchs|gesetzes|ordnung|verordnung)$", w)) and not re.fullmatch(r"(?:Bundes)?[Gg]esetz(?:es)?", w)
+
+
+def gesetz_unmittelbar_davor(text: str, start: int) -> str:
+    """Nennt der Text dicht vor dem Verweis ein Gesetz („das AVG mit Ausnahme der §§ 2 bis 4“, „UGB, wobei § 267a“, „gilt dessen § 231“)?"""
+    vor = re.split(r"[;:]|(?<![A-Za-z0-9])(?<!Abs)(?<!Nr)(?<!lit)(?<!Z)(?<!bzw)(?<!vgl)(?<!idF)(?<!iVm)(?<!zB)(?<!ff)(?<!f)\.\s+(?=[A-ZÄÖÜ])", text[max(0, start - 400):start])[-1]
+    toks = re.findall(r"[^\s,;:()]+", vor)[-40:]
+    if toks and toks[-1].lower() in ("dessen", "deren"):
+        return toks[-1]
+    for w in reversed(toks):          # rückwärts bis zum nächsten Verb: „das AVG mit Ausnahme der §§ 2 bis 4, 12, 39 Abs. 2a, §§ 41“
+        w2 = w.strip(".")
+        if w2.lower() in LUECKE_VERBEN:
+            break
+        if ist_gesetzname(w2):
+            return w2
+    return ""
+
+
+def gesetz_im_satz_danach(text: str, ende: int) -> str:
+    """Nennt derselbe Satz hinter dem Verweis ein Gesetz mit Kurznamen („… Z 5 lit. a, b, d und g FSG der Antragsteller“)?"""
+    satz = re.split(r"[;:]|(?<![A-Za-z0-9])(?<!Abs)(?<!Nr)(?<!lit)(?<!Z)(?<!bzw)(?<!vgl)(?<!idF)(?<!iVm)(?<!zB)(?<!ff)(?<!f)\.\s+(?=[A-ZÄÖÜ])", text[ende:ende + 400])[0]
+    for w in re.findall(r"[^\s,;:()]+", satz)[:30]:
+        w2 = w.strip(".")
+        if ist_gesetzname(w2) and not w2.isdigit():
+            return w2
+    return ""
+
+
 # --- Prüfung gegen die Gliederung ----------------------------------------------------------------------------------
 
 ENTFALLEN_RE = re.compile(r"^\W*(?:entfällt|entfallen|aufgehoben|gegenstandslos|nicht mehr belegt)\b", re.I)
@@ -658,9 +819,14 @@ INKRAFT_RE = re.compile(r"(?i)(in kraft|außer kraft|inkrafttreten|ausserkrafttr
 UEBERGANG_DATUM_RE = re.compile(r"(?i)\b(?:vor|nach|ab|bis|seit|zum|mit)\s+(?:dem\s+|Ablauf\s+des\s+|Beginn\s+des\s+)?\d{1,2}\.\s*(?:Jänner|Februar|März|April|Mai|Juni|Juli|August|"
                                 r"September|Oktober|November|Dezember)\s+\d{4}")
 # Verweis auf eine frühere Fassung: „§ 4 Abs. 10 Z 3 lit. a in der Fassung vor dem 1. Stabilitätsgesetz“
-FRUEHERE_FASSUNG_RE = re.compile(r"(?i)^[^.;]{0,40}?(?:in\s+der\s+(?:\w+\s+){0,3}?Fassung|idF|i\.\s?d\.\s?F\.)\s+(?:vor\b|bis\b|des\s+Bundesgesetzes|BGBl|der\s+\d+\.|der\s+Novelle|vom\b)"
+FRUEHERE_FASSUNG_RE = re.compile(r"(?i)^[^.;]{0,40}?(?:in\s+der\s+(?:\w+\s+){0,3}?Fassung|idF|i\.\s?d\.\s?F\.)\s+(?:vor\b|bis\b|des\s+Bundesgesetzes|BGBl|der\s+\d+\.|der\s+Novelle|vom\b"
+                                 r"|(?:der|des)\s+[^.;,]{0,50}?(?:novelle|gesetz|gesetzes|verordnung)\b)"
+                                 r"|^[^.;]{0,20}?in\s+der\s+(?:bis|vor)\s+(?:zum|zur|dem|der)\b"
                                  r"|^[^.;]{0,40}?in\s+der\s+(?:am|zum|mit)\s+\d{1,2}\.\s*\w+\s+\d{4}\s+(?:geltenden|in\s+Kraft)")
 INKRAFT_UEBERSCHRIFT_RE = re.compile(r"(?i)(inkraft|schlu(?:ss|ß)bestimmung|übergangs|außerkraft|vollziehung|vollzug|anwendungsbestimmung|schlu(?:ss|ß)- und)")
+
+
+ENTFALLEN_HINWEIS = "Ziel ist als entfallen gekennzeichnet"
 
 
 class Befund:
@@ -718,8 +884,19 @@ def _wo(b: Bestimmung, abs_: str | None, z: str | None = None) -> str:
 def _anm_aufgehoben(b: Bestimmung, art: str, label: str) -> bool:
     """Steht in der Bestimmung eine Anmerkung „(Anm.: Abs. 4 aufgehoben durch …)“ / „lit. b aufgehoben“ für diese Stelle?"""
     wort = {"abs": r"Abs\.?", "z": r"Z\.?", "lit": r"lit\.?"}[art]
-    muster = r"\((?:Anm\.\s*\d*\s*:)?[^()]*?(?:\b|^)" + wort + r"\s*(?:[0-9a-z]+(?:\s*(?:,|und|bis)\s*)?)*?\b" + re.escape(label) + r"\b[^()]*?aufgehoben"
+    muster = r"\((?:Anm\.\s*\d*\s*:)?[^()]*?(?:\b|^)" + wort + r"\s*(?:[0-9a-z]+(?:\s*(?:,|und|bis)\s*)?)*?\b" + re.escape(label) + r"\b[^()]*?(?:aufgehoben|außer Kraft)"
     return bool(re.search(muster, b.gesamttext()))
+
+
+def _hat_bild(k: Knoten) -> bool:
+    return k.bild or any(x.bild for x in k.alle())
+
+
+def _abs_im_fliesstext(b: Bestimmung, label: str) -> bool:
+    """Manche Absätze stehen im RIS ohne Bezifferung „(2b)“ als Fließtext: „….Abs. 2b In börsenotierten Unternehmen …“."""
+    t = b.gesamttext()
+    return bool(re.search(r"[.)\]]\s*Abs\.\s*" + re.escape(label) + r"\s+(?=[A-ZÄÖÜ])", t)
+                or re.search(r"(?:^|[.;:)\]]\s*)\(\s*" + re.escape(label) + r"\s*\)\s+(?=[A-ZÄÖÜ„])", t))   # „(2) Einer …“ mitten im Text
 
 
 def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | None) -> tuple[str, str]:
@@ -730,6 +907,8 @@ def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | N
     if abs_ is not None:
         if not b.absaetze:
             if abs_ != "1":
+                if _abs_im_fliesstext(b, abs_):
+                    return ("ok", "") if z is None and lit is None else ("unsicher", f"{_wo(b, abs_)} steht ohne Bezifferung im Fließtext")
                 return "fehlt", f"{b.bezeichnung} hat keine bezifferten Absätze; Abs {abs_} fehlt"
             if z is None and lit is None:
                 return "unsicher", f"{b.bezeichnung} hat keine bezifferten Absätze"
@@ -739,14 +918,20 @@ def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | N
                 knoten = b.wurzel        # erster Absatz ohne Bezifferung „(1)“ im RIS-Text
             if knoten is None and _anm_aufgehoben(b, "abs", abs_):
                 return "entfallen", f"{_wo(b, abs_)} ist laut Anmerkung aufgehoben"
+            if knoten is None and _abs_im_fliesstext(b, abs_):
+                return ("ok", "") if z is None and lit is None else ("unsicher", f"{_wo(b, abs_)} steht ohne Bezifferung im Fließtext")
             if knoten is None:
                 return "fehlt", f"{b.bezeichnung} hat nur Abs {', '.join(dict.fromkeys(a.label for a in b.absaetze))}; Abs {abs_} fehlt"
             if entfallen(knoten.text):
                 return "entfallen", f"{_wo(b, abs_)} ist als entfallen gekennzeichnet"
     if z is not None:
         z_knoten = knoten.finde("z", z)
+        if z_knoten is None and knoten.art in ("abs", "wurzel") and re.match(rf"\s*{re.escape(z)}\.\s", knoten.text):
+            z_knoten = knoten   # GrEStG § 7 Abs. 1: die Ziffer 1 steht als „1. a)“ am Anfang des Absatzes, ohne eigenen Knoten
         if z_knoten is None and _anm_aufgehoben(b, "z", z):
             return "entfallen", f"{_wo(b, abs_)} Z {z} ist laut Anmerkung aufgehoben"
+        if z_knoten is None and _hat_bild(knoten):
+            return "unsicher", f"{_wo(b, abs_)}: Z {z} kann in einem Bild oder einer Tabelle stehen"
         if z_knoten is None:
             vorhanden = sorted({x.label for x in knoten.alle() if x.art == "z"}, key=_sortschluessel)
             return "fehlt", f"{_wo(b, abs_)} hat " + (f"Z {', '.join(vorhanden)}" if vorhanden else "keine Ziffern") + f"; Z {z} fehlt"
@@ -757,6 +942,8 @@ def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | N
         l_knoten = knoten.finde("lit", lit)
         if l_knoten is None and _anm_aufgehoben(b, "lit", lit):
             return "entfallen", f"{_wo(b, abs_, z)} lit {lit} ist laut Anmerkung aufgehoben"
+        if l_knoten is None and _hat_bild(knoten):
+            return "unsicher", f"{_wo(b, abs_, z)}: lit {lit} kann in einem Bild oder einer Tabelle stehen"
         if l_knoten is None:
             vorhanden = sorted({x.label for x in knoten.alle() if x.art == "lit"})
             return "fehlt", f"{_wo(b, abs_, z)} hat " + (f"lit {', '.join(vorhanden)}" if vorhanden else "keine Litera") + f"; lit {lit} fehlt"
@@ -779,10 +966,47 @@ def verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
     """Prüft ein Verweisgerüst gegen die Gliederung und fasst die Einzelziele zusammen."""
     bf = _verweis_pruefen(v, host, idx)
     if bf.status != "existiert" and v.alt_von is not None:
-        alt = v.alt_von.kopie_bis(0)
-        alt.par, alt.artikel, alt.abs = v.alt_von.par, v.alt_von.artikel, v.par   # „54b Abs. 1, 1a“: 1a als Absatz lesen
-        if _verweis_pruefen(alt, host, idx).status == "existiert":
-            return Befund("existiert", "", ["als Absatz des vorigen Paragraphen gelesen"])
+        # „§§ 286 Abs. 1 und 1a, 287“: jede Zahl ist ein Paragraph oder (dann zum vorigen Paragraphen gehörig) ein Absatz bzw. eine Ziffer
+        schlecht: Befund | None = None
+        for p in dict.fromkeys(x for x, _ in _flach(v.par)):
+            einzel = Verweis()
+            einzel.par, einzel.artikel, einzel.abs, einzel.z, einzel.lit = [(p, None)], v.artikel, v.abs, v.z, v.lit
+            b0 = _verweis_pruefen(einzel, host, idx)
+            if b0.status == "existiert":
+                continue
+            alt = v.alt_von.kopie_bis(0)
+            alt.par, alt.artikel = v.alt_von.par, v.alt_von.artikel
+            if v.abs or v.z or v.lit:               # „Abs. 2 Z 7 und 11, Abs. 5“: die Fortsetzung gehört zum Paragraphen des Ausgangsverweises
+                alt.abs, alt.z, alt.lit = v.abs, v.z, v.lit
+            elif v.alt_von.z and not v.alt_von.lit:   # „57 Abs. 3a Z 1, 3a und 4“: 3a und 4 als weitere Ziffern lesen
+                alt.abs, alt.z = v.alt_von.abs, v.alt_von.z + [(p, None)]
+            else:                                   # „54b Abs. 1, 1a“: 1a als Absatz lesen
+                alt.abs = v.alt_von.abs + [(p, None)]
+            b1 = _verweis_pruefen(alt, host, idx)
+            if b1.status == "existiert":
+                continue
+            erster = b1 if (b1.status == "existiert nicht" and ENTFALLEN_HINWEIS in b1.hinweise) else b0
+            schlecht = schlecht or erster
+        if schlecht is None:
+            return Befund("existiert", "", ["als Angabe des vorigen Paragraphen gelesen"])
+        return schlecht
+    if bf.status != "existiert" and v.relativ and (v.bezug is not None or v.bezug2 is not None):
+        b2 = None
+        if v.bezug is not None:
+            alt = v.bezug.kopie_bis(0)   # „§ 227 mit Ausnahme des Abs. 4“: der Absatz gehört zum vorher genannten Paragraphen
+            alt.par, alt.artikel, alt.nur_artikel, alt.relativ = v.bezug.par[-1:], v.bezug.artikel, v.bezug.nur_artikel[-1:], False
+            alt.abs, alt.z, alt.lit = v.abs, v.z, v.lit
+            b2 = _verweis_pruefen(alt, host, idx)
+            if b2.status == "existiert":
+                return Befund("existiert", "", ["Absatz des vorher genannten Paragraphen"])
+        if v.bezug2 is not None:
+            alt2 = v.bezug2.kopie_bis(0)
+            alt2.par, alt2.artikel, alt2.nur_artikel, alt2.relativ = v.bezug2.par[-1:], v.bezug2.artikel, v.bezug2.nur_artikel[-1:], False
+            alt2.abs, alt2.z, alt2.lit = v.abs, v.z, v.lit
+            if _verweis_pruefen(alt2, host, idx).status == "existiert":
+                return Befund("existiert", "", ["Absatz des Paragraphen am Satzanfang (mit der Maßgabe)"])
+        if b2 is not None and b2.status == "existiert nicht" and ENTFALLEN_HINWEIS in b2.hinweise:
+            return b2        # die Angabe gehört zum vorher genannten Paragraphen, dort ist die Stelle aufgehoben
     return bf
 
 
@@ -794,12 +1018,25 @@ def _verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
     lits = _flach(v.lit) or [(None, False)]
 
     def kombinationen(cands: list[Bestimmung], ende: bool):
-        for ab, e1 in abss:
-            for z, e2 in zs:
-                for li, e3 in lits:
+        for i_ab, (ab, e1) in enumerate(abss):
+            for li, e3 in lits:
+                # „Z 1 und 2 lit. a“, „Z 1 bis 5 lit. a“: die Litera gehört meist nur zu einer der Ziffern; es genügt eine
+                res_z = []
+                for i_z, (z, e2) in enumerate(zs):
                     res = [_stelle_pruefen(c, ab, z, li) for c in cands]
                     best = next((r for r in res if r[0] == "ok"), res[0])
-                    teile.append((best[0], best[1], ende or e1 or e2 or e3))
+                    if best[0] == "fehlt" and not v.relativ:
+                        # „Abs. 2 und 22“, „Z 2 bis 4 und 3b“: die spätere Zahl kann ein Paragraph bzw. ein Absatz sein
+                        if (ab and i_ab > 0 and not z and not li and re.match(r"\d{2}", ab)     # Absätze ab 10 sind selten
+                                and idx.kandidaten(ab, v.artikel, host)):
+                            best = ("unsicher", f"Abs {ab} fehlt, § {ab} gibt es: wohl ein Paragraph", False)
+                        elif (z and i_z > 0 and ab and not li and _sortschluessel(z) < _sortschluessel(zs[i_z - 1][0])   # Ziffern steigen: ein Rückschritt ist wohl ein Absatz
+                              and any(_stelle_pruefen(c, z, None, None)[0] == "ok" for c in cands)):
+                            best = ("unsicher", f"Z {z} fehlt, Abs {z} gibt es: wohl ein Absatz", False)
+                    res_z.append((best[0], best[1], ende or e1 or e2 or e3))
+                if li and len(zs) > 1 and any(t[0] == "ok" for t in res_z):
+                    res_z = [next(t for t in res_z if t[0] == "ok")]
+                teile.extend(res_z)
 
     if v.relativ:
         if host is not None:
@@ -821,6 +1058,10 @@ def _verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
         for p, ende in _flach(v.par):
             cands = idx.kandidaten(p, v.artikel, host)
             if not cands:
+                mf = re.fullmatch(r"(\d+)ff?", p)
+                if mf and idx.kandidaten(mf.group(1), v.artikel, host):   # „(§§ 81f)“: „81 f.“ = folgende
+                    teile.append(("ok", "", ende))
+                    continue
                 teile.append(("fehlt", f"§ {p} gibt es nicht" + (f" in Art. {v.artikel}" if v.artikel else ""), ende))
                 continue
             if len({c.artikel for c in cands}) > 1:
@@ -836,13 +1077,13 @@ def _verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
         if any(not t[2] for t in fehlt) and not v.mehrdeutig:
             ernst = [t for t in fehlt if not t[2]]
             if all(t[0] == "entfallen" for t in ernst):
-                hinweise.append("Ziel ist als entfallen gekennzeichnet")
+                hinweise.append(ENTFALLEN_HINWEIS)
             return Befund("existiert nicht", detail, hinweise)
         if any(t[2] for t in fehlt):
             hinweise.append("Bereichsende fehlt")
         return Befund("unsicher", detail, hinweise)
     if any(t[0] == "unsicher" for t in teile):
-        hinweise.append("Absatz nicht beziffert")
+        hinweise.append("Bild oder Tabelle im Ziel" if "Bild" in detail else "Absatz im Fließtext" if "Fließtext" in detail else "Absatz nicht beziffert")
         return Befund("unsicher", detail, hinweise)
     return Befund("existiert", "", hinweise)
 
@@ -872,6 +1113,8 @@ def maskieren(text: str) -> str:
     """Anmerkungen des RIS „(Anm.: Abs. 4 aufgehoben durch …)“ sind kein Normtext; sie werden durch Leerzeichen ersetzt
     (die Stellen im Text bleiben gleich)."""
     text = re.sub(r"\(Anm\.\s*\d*\s*:(?:[^()]|\([^()]*\))*\)", lambda m: " " * len(m.group()), text)
+    text = re.sub(r"\(Anm\.\s*\d+\)", lambda m: " " * len(m.group()), text)          # Verweiszeichen auf eine Anmerkung
+    text = re.sub(r"\(_{3,}\s*Anm\..*", lambda m: " " * len(m.group()), text)           # Fußnotentext am Ende
     # „(Abs. 6 aufgehoben durch VfGH, BGBl. I Nr. 1/2023)“ ohne „Anm.“
     return re.sub(r"\((?:Abs\.|Z|lit\.|§§?)[^()]{0,160}?\s(?:aufgehoben|außer Kraft|entfallen)[^()]*\)", lambda m: " " * len(m.group()), text)
 
@@ -899,17 +1142,43 @@ def pruefen(bestimmungen: list[Bestimmung]) -> list[dict]:
             inkraft = inkraft_ueb or bool(INKRAFT_RE.search(absatztext) or UEBERGANG_DATUM_RE.search(absatztext))
             for v in verweise_in(text):
                 art, g = nach_gesetz(text, v.gesetz_ende)
+                if art == "dasselbe" and re.search(r"Art(?:\.|ikel)?\s+[IVXL]+\s*,?\s*$", text[max(0, v.start - 20):v.start]):
+                    art, g = "anderes", "Artikel eines Änderungsgesetzes"     # „BGBl. Nr. 135/1983, Art. XVII § 3 Z 3“
                 fund = _fundstelle(b, pfad)
                 if art == "anderes":
                     zeilen.append({"fundstelle": fund, "verweis": v.text, "befund": "uebersprungen",
                                    "detail": f"anderes Gesetz: {g}", "einordnung": "", "kontext": ""})
                     continue
+                if v.relativ and v.bezug2 is None:     # „§ 100 ist mit der Abweichung anzuwenden, dass 1. …; 2. im Abs. 5 Z 1 …“ (GehG § 132)
+                    ahnen = ([maskieren(b.wurzel.text)] if knoten is not b.wurzel else []) + [maskieren(k.text) for k in pfad[:-1]]
+                    for t_ahn in reversed(ahnen):
+                        vs = [w for w in verweise_in(t_ahn) if not w.relativ and (w.par or w.nur_artikel)]
+                        if vs:
+                            if re.search(r"\b(?:Maßgaben?|Abweichung(?:en)?)\b", t_ahn[vs[-1].ende:], re.I):
+                                v.bezug2 = vs[-1]
+                            break
                 bf = verweis_pruefen(v, b, idx)
                 hinweise = list(bf.hinweise)
                 status = bf.status
                 anlagen_artikel = False
                 if art == "unklar":
                     hinweise.append(f"Gesetz unklar ({g})")
+                # ein bloßer „Abs. 9“ meint nie das Gesetz davor, außer er hängt in einer Aufzählung an einem Paragraphen („§ 268 Abs. 3 und Abs. 4“)
+                ref = v.bezug if (v.relativ and v.bezug is not None and luecke_in_aufzaehlung(text[v.bezug.ende:v.start])) else v
+                if (art == "dasselbe" and not g and (not v.relativ or ref is not v) and bf.status != "existiert"
+                        and ENTFALLEN_HINWEIS not in bf.hinweise):
+                    einl = gesetz_in_einleitung(text, ref.start, [maskieren(k.text) for k in pfad[:-1]] if pfad else [])
+                    davor_nah = "" if einl else gesetz_unmittelbar_davor(text, ref.start)
+                    danach = "" if (einl or davor_nah) else gesetz_im_satz_danach(text, ref.gesetz_ende)
+                    if einl:
+                        art, g = "unklar", f"Gesetz in der Einleitung: {einl}"
+                        hinweise.append(f"Gesetz unklar ({g})")
+                    elif davor_nah:
+                        art, g = "unklar", f"Gesetz unmittelbar davor: {davor_nah}"
+                        hinweise.append(f"Gesetz unklar ({g})")
+                    elif danach:
+                        art, g = "unklar", f"Gesetz im Satz danach: {danach}"
+                        hinweise.append(f"Gesetz unklar ({g})")
                 frueher = bool(FRUEHERE_FASSUNG_RE.match(text[v.gesetz_ende:v.gesetz_ende + 80]))
                 if status != "existiert":
                     if frueher:
@@ -935,8 +1204,7 @@ def pruefen(bestimmungen: list[Bestimmung]) -> list[dict]:
 def einordnung(status: str, hinweise: list[str]) -> str:
     if status == "existiert":
         return ""
-    entf = "Ziel ist als entfallen gekennzeichnet"
-    if hinweise == [entf]:
+    if hinweise == [ENTFALLEN_HINWEIS]:
         return "kein Fehlalarm-Verdacht: Verweis auf aufgehobene Stelle (von Hand lesen, Übergangsrecht prüfen)"
     if not hinweise:
         return "kein Fehlalarm-Verdacht (von Hand lesen, Übergangsrecht prüfen)"
