@@ -40,8 +40,8 @@ einzelnen Bausparer nur mittelbar.
 
 ## Befunde
 
-* **Beleihungsgrenze beidseitig** (`beleihung_grenze`): Bei einem Verkehrswert von 300 000 Euro darf das Pfandrecht
-  höchstens 240 000 Euro sichern, ein Cent mehr nicht (`beleihung_grenze`); die Grenze ist ganzzahlig ohne Rundung
+* **Beleihungsgrenze beidseitig** (`beleihung_grenze`): Bei einem Verkehrswert von 300 000 Euro darf die Beleihung (im Modell:
+  der Betrag des Darlehens, ohne vorrangige Pfandrechte) höchstens 240 000 Euro betragen, ein Cent mehr nicht; die Grenze ist ganzzahlig ohne Rundung
   gerechnet (`beleihungErlaubt` vergleicht 100 mal Darlehen mit 80 mal Verkehrswert).
 * **Der 20-Prozent-Deckel verdrängt Ersatzsicherheiten** (`ersatz_rest_nach_deckel`): Nutzt eine Bausparkasse die Ausnahme
   „geringe Höhe“ (Abs 4 Z 2) bis zur Grenze von 20 vH aus, bleiben für Ersatzsicherheiten nach Abs 3 Z 2, 3, 5, 7 bis 9
@@ -52,12 +52,14 @@ einzelnen Bausparer nur mittelbar.
   Mitgliedstaat oder Gemeinde (Z 4, 6) sind nicht eingerechnet.
 * **Fonds: nur der Überschuss über 3 vH ist entnehmbar** (`entnahme_grenze`): Bei Bauspareinlagen von 10 000 000 Euro ist
   300 000 Euro der Sockel. Bei einem Fonds von 350 000 Euro können 50 000 Euro entnommen werden, 50 000,01 Euro nicht.
-* **Die Zuführung von 70 vH ist nur mit einer Rundung erfüllbar** (`zufuehrung_erfuellbar`, `zufuehrung_genau_nur_bei_zehntel`):
-  Das Gesetz regelt die Rundung nicht. Das Modell liest „zu 70 vH“ als den auf einen Cent auf- oder abgerundeten Betrag
-  (Lesart); exakt 70 vH ist in ganzen Cent nur bei einem durch zehn teilbaren Mehrertrag möglich.
+* **Genau 70 vH gehen in ganzen Cent nur bei einem durch zehn teilbaren Mehrertrag auf** (`zufuehrung_genau_nur_bei_zehntel`,
+  `zufuehrung_erfuellbar`): Das Gesetz regelt die Rundung nicht. Das Modell liest „zu 70 vH“ als den auf einen Cent auf- oder
+  abgerundeten Betrag (Lesart); so ist die Pflicht für jeden Mehrertrag erfüllbar.
 
 ## Nicht modelliert
 
+* Ob vorrangige Pfandrechte auf derselben Liegenschaft in die „Beleihung“ einzurechnen sind: `beleihungErlaubt` vergleicht
+  nur den Betrag des Darlehens mit dem Verkehrswert.
 * Die Prüfung, ob ein Pfandrecht tatsächlich einverleibt ist, die Bewertung des Verkehrswertes und der „Beleihungswert“
   (§ 3 Abs 2 Z 4); die Eigenmittelgrenze des § 2 Abs 1 Z 2 lit. b, die Regelung des § 8 Abs 1 und 3 (Anlageformen,
   Vorsorge) sowie die Verordnungsermächtigung des § 11 (Höchstbeträge, Großbausparverträge).

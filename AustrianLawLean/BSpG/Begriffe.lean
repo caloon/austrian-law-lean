@@ -202,7 +202,6 @@ theorem erschliessung_stets_erfasst (b : Wertung) : erfasst ⟨.erschliessung, b
 
 /-- Was § 1 Abs 3 bis 5 nicht nennt, ist nicht erfasst, gleichgültig wie der Bezug ausfällt (Auswertung der Definition
     `erfasst`). -/
-
 theorem sonstiges_nie_erfasst (b : Wertung) : erfasst ⟨.sonstiges, b⟩ = .nein := rfl
 
 /-- Nach Abs 4 genügt die Ausgabe für Berufsausbildung oder berufliche Weiterbildung selbst: Der Bezug ändert nichts

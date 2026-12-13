@@ -29,9 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BSpG"`, `"BSpG §7"` und `"Bausparkassengesetz"`, Gericht `Justiz`: kein Rechtssatz zu § 7
-oder § 4 BSpG (der einzige Treffer, RS0119033, betrifft § 1 Abs 2, siehe `BSpG.Begriffe`). Der Gedanke, dass eine
-Zinsanpassungsklausel in beide Richtungen wirken muss, ist aus der Verbraucherrechtsprechung zu § 6 Abs 1 Z 5 KSchG
-bekannt; diese wurde hier nicht abgefragt und nicht übernommen.
+oder § 4 BSpG (der einzige Treffer, RS0119033, betrifft § 1 Abs 2, siehe `BSpG.Begriffe`). Rechtsprechung zu § 6 Abs 1
+Z 5 KSchG wurde nicht abgefragt und nicht übernommen.
 
 ## Befunde
 
@@ -58,6 +57,8 @@ bekannt; diese wurde hier nicht abgefragt und nicht übernommen.
   letzter Satz schließt § 6 Abs 2 Z 3 KSchG aus; das Modell wertet das nicht aus.
 * Wer Verbraucher ist (§ 1 Abs 1 Z 2 KSchG) und was ein „sachlich gerechtfertigter“ Maßstab ist: beides ist Eingabe
   (`sachlichGerechtfertigt` ist eine `Wertung`; der Verbraucherbegriff steht vor der Prüfung).
+* § 4 Abs 1 (Inhalt der Allgemeinen Bedingungen) und § 4 Abs 2 Satz 1 (Aushändigung der Tarifangebote auf Verlangen);
+  § 4 Abs 2 dient nur als Bezug für die „Effektivverzinsung gemäß Abs. 2“ in Abs 3.
 * Die Berechnung der Effektivverzinsung und die Form des „repräsentativen Beispiels“; Rechtsfolge eines Verstoßes gegen
   § 4 Abs 2 und 3 (Sanktion, Wettbewerbsrecht).
 
@@ -103,8 +104,8 @@ theorem abs3_monoton_unabhaengig (m : Bool) (s u u' : Wertung) (e h : Bool) (hu 
   cases s <;> cases u <;> cases u' <;> cases m <;> cases e <;> cases h <;>
     simp_all [abs3, Wertung.und, Wertung.ofBool, Wertung.Verfeinert]
 
-/-- Kurzform für Beispiele: Maßstab im Vertrag, sachlich gerechtfertigt, vom Willen unabhängig, Erhöhung und Herabsetzung
-    verpflichtend. -/
+/-- Kurzform für Beispiele: eine Klausel aus den fünf Feldern in der Reihenfolge der Struktur (Maßstab im Vertrag, sachlich
+    gerechtfertigt, vom Willen unabhängig, Erhöhung verpflichtend, Herabsetzung verpflichtend); ohne Voreinstellungen. -/
 def muster (m : Bool) (s u : Wertung) (e h : Bool) : Klausel := ⟨m, s, u, e, h⟩
 
 /-- **Feststehend schlägt offen:** Ist die Erhöhung nicht verpflichtend vorgesehen (Z 2), ist die Klausel nach Abs 3

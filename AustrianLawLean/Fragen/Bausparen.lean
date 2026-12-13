@@ -46,7 +46,8 @@ theorem frage_massstab_unabhaengig : abs3 (muster true .ja .offen true true) = .
 open BSpG.Sicherstellung in
 /-- **Frage:** Eine Wohnung hat den Verkehrswert 300 000 Euro. Darf die Bausparkasse ein Pfandrecht für ein Darlehen von
     240 000 Euro einverleiben, und für 240 000,01 Euro?
-    **Antwort:** Ja für 240 000 Euro (genau 80 vH des Verkehrswertes), Nein für 240 000,01 Euro (§ 10 Abs 1 BSpG). -/
+    **Antwort:** Nach der Grenze des § 10 Abs 1 Satz 2 BSpG: Ja für 240 000 Euro (genau 80 vH des Verkehrswertes), Nein für
+    240 000,01 Euro. Vorrangige Pfandrechte und die übrigen Voraussetzungen prüft das Modell nicht. -/
 theorem frage_beleihung :
     beleihungErlaubt 24000000 30000000 = true ∧ beleihungErlaubt 24000001 30000000 = false := by decide
 
