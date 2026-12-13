@@ -26,8 +26,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Keine eigene. Zur Kernbestimmung ist im Kopf von `NOeHHG.Fuehren` die Abfrage `ris.py judikatur
-"NÖ HundehalteG §8"` (VwGH und LVwG) dokumentiert; zu § 4 Abs 5 und 8 und zu den Folgerungen unten wurde nichts
-gefunden, was über den Wortlaut hinausgeht. Die Lesart zum Attest (§ 8 Abs 6) ist Issue #66.
+"NÖ HundehalteG §8"` (VwGH und LVwG) dokumentiert; zu § 4 Abs 5 und zu den Folgerungen unten wurde nichts
+gefunden, was über den Wortlaut hinausgeht (zu „junger Hund“ und zum Verhältnis der beiden Sätze des Abs 5 keine Entscheidung). Die Lesart zum Attest (§ 8 Abs 6) ist Issue #66.
+Nachgelesen (13. 12. 2026, Rechtssätze, nicht die Volltexte; nichts davon ändert eine Aussage dieses Moduls): VfGH G24/11 ua (6. 10. 2011) und G71/11 ua (11. 6. 2012) halten die Maulkorb- und
+Leinenpflicht beim Führen eines Hundes nach § 2 Abs 2 (damalige Fassung, § 8 Abs 4) sowie Anzeige, Sachkundenachweis und Haftpflichtversicherung für solche Hunde für nicht unsachlich; sie bestätigen die Geltung der Pflichten und tragen
+den Wortlaut, nicht die Lesarten. LVwG Niederösterreich LVwG-S-1455/001-2026 (13. 8. 2026): Ein Verstoß gegen die Meldepflicht des § 13 Abs 6 (Nachweis der Haftpflichtversicherung für Altbestand) fällt nicht unter
+§ 10 Abs 1 Z 7 in Verbindung mit § 4 Abs 8 (Einzelentscheidung eines Landesverwaltungsgerichts, nicht bindend); das betrifft die Strafbarkeit, nicht die Mindestversicherungssumme.
 
 ## Befunde
 
@@ -36,11 +40,15 @@ gefunden, was über den Wortlaut hinausgeht. Die Lesart zum Attest (§ 8 Abs 6) 
   schadet nie; in ganzen Euro (abgerundet) ist es 725 000 Euro. Das ist eine Folge der Definition
   (**ausgewiesen**, die Grenzwerte beidseitig stehen in `haftpflicht_grenze`).
 * **Sachkunde (`sachkunde_stunden_zerlegt`, `sachkunde_monoton`):** Die Stundenzahl ist für jeden Hund
-  mindestens drei und für einen Hund nach § 2 oder § 3 genau um zehn Stunden höher.
+  mindestens drei und für einen Hund nach § 2 oder § 3 genau um zehn Stunden höher. Das gilt für die
+  erste Haltung: Nach § 4 Abs 2 gilt der Erwerb der allgemeinen Sachkunde auch als Nachweis für weitere
+  Hundehaltungen, bei einem weiteren Hund desselben Halters entfallen die drei Stunden (nicht modelliert).
 * **Frist für den Nachweis der erweiterten Sachkunde (`frist_nicht_junger_hund`, `frist_junger_hund_geburtstag`,
-  `lesarten_unterscheiden_sich_gdw`):** Für einen nicht jungen Hund sind es immer sechs Monate. Für einen jungen
+  `lesarten_unterscheiden_sich_gdw`):** Für einen nicht jungen Hund sind es nach § 4 Abs 5 immer sechs Monate ab der Meldung
+  (die Fristen für auffällige Hunde nach § 3 Abs 2 und 3, sechs Monate ab Rechtskraft der Feststellung und nach
+  erneuter Feststellung drei Monate, sind nicht modelliert). Für einen jungen
   Hund endet die Frist nach dem Modell am ersten Geburtstag, gleich wann gemeldet wird (Alter bei Meldung plus
-  Frist gleich zwölf Monate). Der Wortlaut sagt nicht ausdrücklich, ob die Frist des ersten Lebensjahres die
+  Frist gleich zwölf Monate; das Modell rechnet in Monaten und sagt nicht, ob der Geburtstag selbst noch zur Frist gehört). Der Wortlaut sagt nicht ausdrücklich, ob die Frist des ersten Lebensjahres die
   Sechsmonatsfrist **ersetzt** (so das Modell) oder neben ihr gilt (dann die frühere von beiden): **Lesart,
   keine Rechtsprechung**. Beide Lesarten führen nur dann zu verschiedenen Fristen, wenn der junge Hund bei der
   Meldung jünger als sechs Monate ist (`lesarten_unterscheiden_sich_gdw`).
@@ -49,14 +57,21 @@ gefunden, was über den Wortlaut hinausgeht. Die Lesart zum Attest (§ 8 Abs 6) 
   Subtraktion), das ist keine Aussage des Gesetzes.
 * **Leine und Maulkorb (§ 8 Abs 3 bis 8) für alle Hunde, Orte und Ausstattungen:**
   `verletzt_nur_abs_3_4_5` (nur die Absätze 3, 4 und 5 kommen vor), `einsatzhund_nie_verletzt` (Abs 8),
-  `privat_nie_verletzt` (ohne öffentlichen Ort im Ortsbereich und ohne Ort nach Abs 5 keine Verletzung),
+  `getragen_nie_verletzt` (Abs 6 und 7: ständig getragene Hunde), `privat_nie_verletzt` (ohne öffentlichen Ort im Ortsbereich und ohne Ort nach Abs 5 keine Verletzung),
   `mehr_ausstattung_weniger_verletzungen` (wer mehr trägt, verletzt nie mehr), `abs3_verletzt_dann_abs4`
   (beim Listenhund im Ortsbereich schließt eine Verletzung des Abs 3 eine des Abs 4 ein),
   `ohne_leine_attest_ohne_wirkung` (Lesart zum Attest: ohne Leine und ohne Tragen ändert das Attest nichts) und
   `listenhund_ohne_leine_verletzt_abs4`.
-* **Verfall nur bei Abs 4 oder 5 (`verfall_nur_bei_abs4_oder_5`):** Von den Verstößen gegen § 8 Abs 3 bis 5
-  kommt Verfall (§ 10 Abs 3) nur bei den Absätzen 4 und 5 in Betracht (Modell der Zuordnung nach § 10 Abs 1 Z 14
+* **Verfall nur bei Abs 4 oder 5 (`verfall_nur_bei_abs4_oder_5`, `verfall_bei_abs4_und_5`):** Von den Verstößen gegen § 8 Abs 3 bis 5
+  kommt Verfall (§ 10 Abs 3) nur bei den Absätzen 4 und 5 in Betracht und bei diesen immer (Modell der Zuordnung nach § 10 Abs 1 Z 14
   und 15).
+
+**Reine Auflösungen von Definitionen (ausgewiesen, ohne eigene Aussage über das Gesetz):** `haftpflicht_gdw`,
+`frist_nicht_junger_hund`, `frist_ab_zwoelf_monaten_null`, `einsatzhund_nie_verletzt`, `getragen_nie_verletzt`, `privat_nie_verletzt`,
+`sachkunde_stunden_zerlegt`, `sachkunde_monoton`, `deliktZuAbsatz_gdw`; sie halten fest, dass das Modell dem Wortlaut folgt. Inhalt über die Definition hinaus haben
+`haftpflicht_monoton`, `haftpflicht_in_euro`, `frist_junger_hund_geburtstag`, `lesarten_unterscheiden_sich_gdw`, `verletzt_nur_abs_3_4_5`,
+`mehr_ausstattung_weniger_verletzungen`, `abs3_verletzt_dann_abs4`, `listenhund_ohne_leine_verletzt_abs4`, `ohne_leine_attest_ohne_wirkung`
+`verfall_nur_bei_abs4_oder_5` und `verfall_bei_abs4_und_5`.
 
 **Annahmen:** Die Sätze zur Haftpflicht gelten für die Summe; dass die Versicherung auf den Namen des Halters lautet,
 je Hund gilt, Personen- und Sachschäden deckt und aufrechterhalten wird (§ 4 Abs 8 Satz 1), ist vorausgesetzt und nicht
@@ -67,8 +82,8 @@ Auslegung des Gesetzes.
 ## Nicht modelliert
 
 * Wie in `NOeHHG.Fuehren`; zusätzlich die übrigen Voraussetzungen des Haftpflichtnachweises (Name, je Hund, Deckung,
-  Aufrechterhalten), die Bedeutung von „junger Hund“, der Beginn der Fristen bei Umzug (§ 4 Abs 9
-  und 10) und die Frage, ob Satz 2 des Abs 5 die Sechsmonatsfrist ersetzt oder ergänzt (nur als Lesart verglichen).
+  Aufrechterhalten; § 4 Abs 8 Satz 2: auch als Einschluss in eine Haushaltsversicherung möglich), die Bedeutung von „junger Hund“, der Beginn der Fristen bei Umzug (§ 4 Abs 9
+  und 10), die Wirkung des § 4 Abs 2 (allgemeine Sachkunde gilt für weitere Hunde), die Fristen für auffällige Hunde (§ 3 Abs 2 und 3) und die Frage, ob Satz 2 des Abs 5 die Sechsmonatsfrist ersetzt oder ergänzt (nur als Lesart verglichen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,30 +121,32 @@ theorem haftpflicht_grenze :
 /-! ## § 4 Abs 4 bis 6: Sachkunde -/
 
 /-- Befund: Jeder Hund braucht mindestens drei Stunden; ein Hund nach § 2 oder § 3 braucht genau zehn
-    Stunden mehr als ein anderer. -/
+    Stunden mehr als ein anderer (für die erste Haltung; § 4 Abs 2 ist nicht modelliert; ausgewiesen: entfaltet die Definition). -/
 theorem sachkunde_stunden_zerlegt (l : Bool) :
     3 ≤ sachkundeStunden l ∧ sachkundeStunden true = sachkundeStunden false + 10 := by
   cases l <;> decide
 
-/-- Befund: Ein Listenhund braucht nie weniger Sachkundestunden als ein anderer Hund. -/
+/-- Befund: Ein Listenhund braucht nie weniger Sachkundestunden als ein anderer Hund (ausgewiesen: Folge von `sachkunde_stunden_zerlegt`). -/
 theorem sachkunde_monoton (l : Bool) : sachkundeStunden false ≤ sachkundeStunden l := by
   cases l <;> decide
 
 /-! ## § 4 Abs 5: Frist für die erweiterte Sachkunde -/
 
-/-- Befund: Bei einem nicht jungen Hund sind es immer sechs Monate, gleich wie alt der Hund bei der Meldung ist. -/
+/-- Befund: Bei einem nicht jungen Hund sind es nach § 4 Abs 5 immer sechs Monate ab der Meldung, gleich wie alt der Hund bei der Meldung ist
+    (ausgewiesen: entfaltet die Definition; die Fristen nach § 3 Abs 2 und 3 sind nicht modelliert). -/
 theorem frist_nicht_junger_hund (alter : Nat) : fristErweiterteSachkunde false alter = 6 := by
   simp [fristErweiterteSachkunde]
 
-/-- Befund (§ 4 Abs 5 Satz 2): Bei einem jungen Hund, der bei der Meldung höchstens zwölf Monate alt ist, endet
-    die Frist am ersten Geburtstag: Alter bei der Meldung plus Frist sind zwölf Monate. -/
+/-- Befund (§ 4 Abs 5 Satz 2, Lesart: Satz 2 ersetzt Satz 1): Bei einem jungen Hund, der bei der Meldung höchstens zwölf Monate alt ist, endet
+    die Frist in Monaten gerechnet mit dem ersten Geburtstag: Alter bei der Meldung plus Frist sind zwölf Monate (ob der Geburtstag selbst
+    noch zur Frist gehört, sagt das Modell nicht). -/
 theorem frist_junger_hund_geburtstag (alter : Nat) (h : alter ≤ 12) :
     alter + fristErweiterteSachkunde true alter = 12 := by
   simp [fristErweiterteSachkunde]
   omega
 
 /-- Modellgrenze: Ab zwölf Monaten Alter bei der Meldung gibt die Rechnung null Monate (natürliche Subtraktion).
-    Das Gesetz sagt dazu nichts; was „junger Hund“ ist, ist nicht modelliert. -/
+    Das Gesetz sagt dazu nichts; was „junger Hund“ ist, ist nicht modelliert (ausgewiesen: entfaltet die Definition). -/
 theorem frist_ab_zwoelf_monaten_null (alter : Nat) (h : 12 ≤ alter) :
     fristErweiterteSachkunde true alter = 0 := by
   simp [fristErweiterteSachkunde]
@@ -172,13 +189,23 @@ theorem verletzt_nur_abs_3_4_5 (h : Hund) (o : Ort) (a : Ausstattung) (n : Nat)
     simp [verletzt] at hn <;> omega
 
 /-- Befund (§ 8 Abs 8): Ein Einsatzhund bei Ausbildung, Training oder bestimmungsgemäßer Verwendung verletzt
-    an keinem Ort und mit keiner Ausstattung einen Absatz. -/
+    an keinem Ort und mit keiner Ausstattung einen Absatz (ausgewiesen: entfaltet die Definition von `verletzt`, die Abs 8 so umsetzt). -/
 theorem einsatzhund_nie_verletzt (h : Hund) (o : Ort) (a : Ausstattung) (he : h.einsatz = true) :
     verletzt h o a = [] := by
   simp [verletzt, he]
 
+/-- Befund (§ 8 Abs 6 und 7): Ein Hund, der ständig am Arm oder in einem Behältnis getragen wird, verletzt an keinem Ort und mit keiner Ausstattung
+    einen Absatz, auch nicht als Hund nach § 2 oder § 3 oder an einem Ort nach Abs 5 (im Modell: Maulkorb- und Leinenpflicht entfallen beide;
+    ausgewiesen: entfaltet die Definition von `verletzt`). -/
+theorem getragen_nie_verletzt (h : Hund) (o : Ort) (a : Ausstattung) (hg : h.getragen = true) :
+    verletzt h o a = [] := by
+  cases h with | mk l g t e =>
+  cases o with | mk p q =>
+  cases a with | mk m le =>
+  cases l <;> cases t <;> cases e <;> cases p <;> cases q <;> cases m <;> cases le <;> simp_all [verletzt]
+
 /-- Befund (§ 8 Abs 3 bis 5): Ohne öffentlichen Ort im Ortsbereich und ohne Ort nach Abs 5 (etwa auf dem
-    eigenen Grundstück) verletzt kein Hund einen Absatz. -/
+    eigenen Grundstück) verletzt kein Hund einen Absatz (ausgewiesen: entfaltet die Definition von `verletzt`). -/
 theorem privat_nie_verletzt (h : Hund) (a : Ausstattung) :
     verletzt h { oeffentlichImOrtsbereich := false, abs5 := false } a = [] := by
   simp [verletzt]
@@ -251,6 +278,11 @@ def deliktZuAbsatz : Nat → Option Delikt
   | 5 => some .fuehrenAbs4Oder5
   | _ => none
 
+/-- Die Zuordnung `deliktZuAbsatz` kennt genau die Absätze 3, 4 und 5 (ausgewiesen: entfaltet die Definition). -/
+theorem deliktZuAbsatz_gdw (n : Nat) : (deliktZuAbsatz n).isSome = true ↔ (n = 3 ∨ n = 4 ∨ n = 5) := by
+  unfold deliktZuAbsatz
+  split <;> simp_all <;> omega
+
 /-- Befund (§ 10 Abs 3 Satz 1 mit Abs 1 Z 14 und 15): Verfall des Hundes kommt unter den Verstößen, die das Modell
     für einen Hund, einen Ort und eine Ausstattung feststellt, nur bei einem Verstoß gegen § 8 Abs 4 oder 5 in
     Betracht, nie bei Abs 3. -/
@@ -261,13 +293,24 @@ theorem verfall_nur_bei_abs4_oder_5 (h : Hund) (o : Ort) (a : Ausstattung) (n : 
   · exact Or.inl rfl
   · exact Or.inr rfl
 
-/-- Beispiel: Der Listenhund ohne Maulkorb und Leine verletzt Abs 3 und 4; bei Abs 3 kein Verfall,
-    bei Abs 4 möglich (bis 10 000 Euro). -/
+/-- Befund (§ 10 Abs 3 Satz 1 mit Abs 1 Z 15): Bei einem Verstoß gegen § 8 Abs 4 oder 5 ist Verfall möglich (die Umkehrung von
+    `verfall_nur_bei_abs4_oder_5`, im Modell der Zuordnung). -/
+theorem verfall_bei_abs4_und_5 (n : Nat) (hn : n = 4 ∨ n = 5) :
+    (deliktZuAbsatz n).map verfallMoeglich = some true := by
+  rcases hn with rfl | rfl <;> decide
+
+/-- Beispiel: Der Listenhund ohne Maulkorb und Leine verletzt Abs 3 und 4; bei Abs 3 kein Verfall und Höchststrafe 7 000 Euro,
+    bei Abs 4 Verfall möglich (bis 10 000 Euro); an einem Ort nach Abs 5 ebenso (Abs 5 gehört wie Abs 4 zu Z 15); ein getragener
+    Listenhund verletzt nichts. -/
 theorem verfall_beispiel :
     verletzt { listenhund := true } { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [3, 4] ∧
     (deliktZuAbsatz 3).map verfallMoeglich = some false ∧
     (deliktZuAbsatz 4).map verfallMoeglich = some true ∧
-    (deliktZuAbsatz 4).map hoechst = some 1000000 := by
+    (deliktZuAbsatz 4).map hoechst = some 1000000 ∧
+    (deliktZuAbsatz 3).map hoechst = some 700000 ∧
+    verletzt {} { oeffentlichImOrtsbereich := false, abs5 := true } ⟨false, false⟩ = [5] ∧
+    (deliktZuAbsatz 5).map hoechst = some 1000000 ∧
+    verletzt { listenhund := true, getragen := true } { oeffentlichImOrtsbereich := true, abs5 := true } ⟨false, false⟩ = [] := by
   decide
 
 end AustrianLawLean.NOeHHG.FuehrenAllaussagen

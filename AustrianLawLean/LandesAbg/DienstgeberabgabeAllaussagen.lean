@@ -16,7 +16,7 @@ und für jede Person, … um je weitere 10 v. H.“).
 ## Was bewiesen ist (Aussagen mit `∀`; die Beispiele stehen bei den Sätzen oder in den Fragen)
 
 * **Höhe (§ 5):** Die Abgabe eines Dienstverhältnisses ist entweder null oder genau 200 Cent je Woche; sie ist genau dann null, wenn keine Woche abgabepflichtig ist,
-  der Dienstgeber befreit ist oder das Dienstverhältnis nicht abgabepflichtig ist (Beschäftigungsort nicht in Wien oder Befreiung nach § 3; `abgabe_gleich_null_gdw`, Auflösung der Definition). Sie sinkt mit der Wochenzahl nie (`abgabe_monoton_wochen`) und steigt je Woche um höchstens 2 Euro
+  der Dienstgeber befreit ist oder das Dienstverhältnis nicht abgabepflichtig ist (Beschäftigungsort nicht in Wien oder Befreiung nach § 3 lit b bis f; die zeitabhängigen Befreiungen lit g und h stecken in der Wochenzahl; `abgabe_gleich_null_gdw`, Auflösung der Definition). Sie sinkt mit der Wochenzahl nie (`abgabe_monoton_wochen`) und steigt je Woche um höchstens 2 Euro
   (`abgabe_schritt`).
 * **Befreiung nach Alter (lit b):** Die Abgabe steigt mit dem Alter nie (`abgabe_antiton_alter`): Wer älter ist, zahlt nie mehr. Ab 55 vollendeten
   Lebensjahren ist sie für jede Ausgestaltung des übrigen Dienstverhältnisses null (`abgabe_ab_55_null`); unter 55 hängt sie nur an den übrigen Merkmalen (`abgabe_unter_55`).
@@ -24,10 +24,10 @@ und für jede Person, … um je weitere 10 v. H.“).
   null (`abgabe_bis_600_null`), ab 601 Minuten hängt sie nur an den übrigen Merkmalen (`abgabe_ab_601`).
 * **Dienstgeber (lit a):** Für einen befreiten Dienstgeber ist die Abgabe für jedes Dienstverhältnis und für jeden Betrieb null (`abgabe_befreiter_dienstgeber`,
   `abgabeBetrieb_befreiter_dienstgeber`).
-* **Betrieb:** Die Abgabe eines Betriebs ist additiv in den Dienstverhältnissen (`abgabeBetrieb_cons`, `abgabeBetrieb_append`) und nie größer als 200 Cent je abgabepflichtiger Woche, die insgesamt gemeldet ist (`abgabeBetrieb_le`).
+* **Betrieb:** Die Abgabe eines Betriebs ist additiv in den Dienstverhältnissen (`abgabeBetrieb_cons`, `abgabeBetrieb_append`) und nie größer als 200 Cent je gemeldeter Woche (`abgabeBetrieb_le`); die Schranke wird erreicht, wenn der Dienstgeber nicht befreit und jedes Dienstverhältnis abgabepflichtig ist (`abgabeBetrieb_scharf`).
 * **Angefangene Wochen (§ 5, Lesart: Wochen ab Beginn des Dienstverhältnisses):** `angefangeneWochen t` ist die kleinste Zahl `w` mit `t ≤ 7 * w`
   (`angefangeneWochen_kleinste`), nie kleiner als die vollen Wochen und höchstens eine mehr (`angefangeneWochen_grenzen`), sinkt mit den Tagen nie
-  (`angefangeneWochen_monoton`) und mit jeder vollen Woche um genau eins (`angefangeneWochen_add_sieben`).
+  (`angefangeneWochen_monoton`) und steigt mit sieben Tagen mehr, also mit jeder vollen Woche, um genau eins (`angefangeneWochen_add_sieben`).
 * **Rückerstattung (§ 7 Abs 1):** Bei erfüllter Einkommensbedingung gilt die Rückerstattung genau bis 21 801 Cent Monatsentgelt (`rueckerstattung_entgelt_gdw`), bei erfüllter Entgeltbedingung genau bis zur Einkommensgrenze
   (`rueckerstattung_einkommen_gdw`); beide Bedingungen zusammen sind `rueckerstattung_gdw`, und die Abrundung der Grenze ändert für ganze Cent keine Entscheidung (`rueckerstattung_exakt`). Die Einkommensgrenze sinkt mit jedem Unterhaltsberechtigten und mit dem Ehegatten nie (`einkommensGrenze_monoton`), ist nie kleiner als der Grundbetrag
   (`einkommensGrenze_ge_basis`), und die Abrundung auf ganze Cent weicht um weniger als einen Cent von der exakten Rechnung ab (`einkommensGrenze_rundung`). Wer die Rückerstattung bekommt, bekommt sie auch bei
@@ -218,6 +218,22 @@ theorem abgabeBetrieb_le (g : Dienstgeber) (dv : List (Dienstverhaeltnis × Nat)
       · exact Nat.zero_le _
       · split <;> omega
     omega
+
+/-- **Allgemein:** Die Schranke von `abgabeBetrieb_le` ist scharf: Ist der Dienstgeber nicht befreit und jedes Dienstverhältnis abgabepflichtig,
+    beträgt die Abgabe des Betriebs genau 2 Euro mal die Summe aller gemeldeten Wochen. -/
+theorem abgabeBetrieb_scharf (g : Dienstgeber) (hg : dienstgeberBefreit g = false) (dv : List (Dienstverhaeltnis × Nat))
+    (h : ∀ p ∈ dv, abgabepflichtig p.1 = true) :
+    abgabeBetrieb g dv = 200 * (dv.map (·.2)).foldl (· + ·) 0 := by
+  induction dv with
+  | nil => simp [abgabeBetrieb]
+  | cons p dv ih =>
+    rw [abgabeBetrieb_cons, abgabe_pflichtig g p.1 p.2 hg (h p (by simp)), ih (fun q hq => h q (by simp [hq]))]
+    simp only [List.map_cons, List.foldl_cons, Nat.zero_add]
+    rw [foldl_add_anfang (dv.map (·.2)) p.2]
+    omega
+
+/-- Beispiel zu `abgabeBetrieb_scharf` (erfundene Zahlen): zwei abgabepflichtige Dienstverhältnisse mit 52 und 26 Wochen: 78 Wochen mal 2 Euro sind 156 Euro. -/
+example : abgabeBetrieb unternehmen [(beispielNormal, 52), (beispielNormal, 26)] = 200 * 78 := by decide
 
 /-- Beispiel zu `abgabeBetrieb_append` (erfundene Zahlen): zwei Betriebsteile mit 104 Euro und 52 Euro ergeben 156 Euro; eine Gebietskörperschaft zahlt nichts. -/
 example :

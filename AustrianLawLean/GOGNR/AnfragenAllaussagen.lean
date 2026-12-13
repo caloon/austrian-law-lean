@@ -31,7 +31,12 @@ wo nichts anderes dabeisteht. Wortlaut und Zitate stehen im Kopf von `GOGNR/Anfr
   rechtzeitig (`aktuelle_stunde_nie_ohne_zaehltage`); ein Verlangen am Tag des Beginns genügt nie (`aktuelle_stunde_gleicher_tag`).
 
 **Lesarten und Grenzen dieser Sätze:** Die Fristenrechnung folgt der Klemmregel (`Grundlagen.Datum.plusMonate`, Lesart; das GOG-NR
-enthält keine eigene Fristenregel). Die Hemmung nach § 107 ist bei § 91 und § 92 hier nicht angewandt. ‚Ohne Voraussetzung an das
+enthält keine eigene Fristenregel). Die Hemmung durch die tagungsfreie Zeit nennt § 107 nur für § 92 Abs 2, nicht für § 91 Abs 4 (dort gibt es sie nicht);
+bei § 92 Abs 2 ist sie hier nicht angewandt (ein Beispiel dazu steht in `debatte_gehemmt`), die Sätze zum letzten Tag der Debatte
+gelten also nur außerhalb der tagungsfreien Zeit. § 92 Abs 1 Satz 3 und 4 (ein Verlangen mehrerer Klubs wird dem Klub des Erstunterzeichners angerechnet,
+sonst dem des Zweitunterzeichners) ist nicht modelliert: `bisherDesKlubs` ist die Zahl der Verlangen des Klubs, dem das Verlangen zuzurechnen ist. Die Redezeiten nach § 93 Abs 5
+(„steht … zu“, „kommt … zu“) liest das Modell als höchstens zulässige Redezeit; die Liste sind die Redner eines Klubs in der Debatte, ohne den Begründer (20 Minuten, nicht modelliert).
+‚Ohne Voraussetzung an das
 Datum‘ heißt: auch für ungültige Daten und Antworten vor der Übergabe, wo `rechtzeitig` trivial wahr ist. `debatteUeberBeantwortung`
 prüft nur die Obergrenze (zwei Monate nach dem Einlangen), keine Untergrenze (Verlangen vor dem Einlangen); `debatte_frueher` ist
 deshalb nur eine Aussage über die Obergrenze. Zum Beschluss nach § 93 Abs 3 (`NOR12015941`): „Auf Antrag von fünf
@@ -129,8 +134,12 @@ theorem debatte_frueher (v k : Nat) (e h h' : Datum) (hh : Datum.le h h' = true)
   simp only [debatteUeberBeantwortung, Bool.and_eq_true] at hz ⊢
   exact ⟨hz.1, le_trans' _ _ _ hh hz.2⟩
 
-/-- Der letzte zulässige Tag ist für jedes Einlangen der Tag, der zwei Monate danach (Klemmregel) endet; der Tag danach ist
-    verspätet (bei fünf Verlangenden und unverbrauchtem Verlangen des Klubs). -/
+/-- **Modellgrenze (keine Aussage des Gesetzes):** `debatteUeberBeantwortung` kennt keine Untergrenze. Ein Verlangen am 9. Oktober 2027 für eine erst am 10. Oktober 2027
+    eingelangte Beantwortung gilt im Modell als zulässig, obwohl die Beantwortung noch nicht „eingelangt“ ist (§ 92 Abs 2). `debatte_frueher` ist deshalb nur eine Aussage über die Obergrenze. -/
+example : debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 9⟩ = true := by decide
+
+/-- Der letzte zulässige Tag ist für jedes Einlangen der Tag, der zwei Monate danach (Klemmregel, Lesart) endet; der Tag danach ist
+    verspätet (bei fünf Verlangenden und unverbrauchtem Verlangen des Klubs; ohne die Hemmung nach § 107, siehe Kopf). -/
 theorem debatte_letzter_tag (e : Datum) :
     debatteUeberBeantwortung 5 0 e (Datum.plusMonate e 2) = true ∧
     debatteUeberBeantwortung 5 0 e (Datum.folgetag (Datum.plusMonate e 2)) = false := by

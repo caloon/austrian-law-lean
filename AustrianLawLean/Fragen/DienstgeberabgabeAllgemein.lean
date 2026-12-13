@@ -27,7 +27,7 @@ theorem frage_wochen :
 
 /-- **Frage:** Ein Dienstgeber beantragt die Rückerstattung. Das Monatsentgelt beträgt 218,01 Euro, das Jahreseinkommen 2.180,19 Euro. Reicht das? Und mit 218,02 Euro?
     **Antwort:** Ja bei 218,01 Euro (die Grenze von 218,02 Euro wird „nicht erreicht“); Nein bei 218,02 Euro, auch bei kleinem Einkommen (`rueckerstattung_gdw`: beide Bedingungen sind nötig; geprüft ist hier das Einkommen 2.180,19 Euro).
-    Das Einkommen von 2.180,19 Euro „nicht überstiegen“ genügt, 2.180,20 Euro nicht (ohne Ehegatten und Unterhaltsberechtigte; § 7 Abs 1). Zuschläge: Lesart des Moduls. -/
+    Das Einkommen von 2.180,19 Euro „nicht überstiegen“ genügt, 2.180,20 Euro nicht (ohne Ehegatten und Unterhaltsberechtigte; § 7 Abs 1). Zuschläge: Lesart des Moduls. Die Antragsfrist (§ 7 Abs 2: bis zum Ablauf des Folgejahres) ist nicht modelliert. -/
 theorem frage_rueckerstattung :
     rueckerstattung 21801 218019 false 0 = true ∧ rueckerstattung 21802 218019 false 0 = false ∧
     rueckerstattung 21801 218020 false 0 = false := by
