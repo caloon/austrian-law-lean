@@ -6,7 +6,7 @@ Geprüfte Dateien:
 - `AustrianLawLean/BSpG/Sicherstellung.lean`
 - `AustrianLawLean/Fragen/Bausparen.lean`
 
-Gegengeprüft gegen die Gesetzestexte in `sources/` (§ 1 BSpG `NOR40137551`, § 4 BSpG `NOR40239137`, § 7 BSpG `NOR40020804`, § 8 BSpG `NOR40137553`, § 10 BSpG `NOR40068129`). Alle Sätze wurden auf leere/unerfüllbare Voraussetzungen geprüft; hierzu ergaben sich keine Funde.
+Gegengeprüft gegen die Gesetzestexte aus dem RIS (§ 1 BSpG `NOR40137551`, § 4 BSpG `NOR40239137`, § 7 BSpG `NOR40020804`, § 8 BSpG `NOR40137553`, § 10 BSpG `NOR40068129`). Alle Sätze wurden auf leere/unerfüllbare Voraussetzungen geprüft; hierzu ergaben sich keine Funde.
 
 ---
 
