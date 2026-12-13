@@ -95,9 +95,9 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
 ]
-# Einzelne Leserseiten ohne eigenen Eintrag in der Kopfnavigation (über Startseite und Fließtext verlinkt).
+# Einzelne Leserseiten (Kopfnavigation: »Einordnung« steht von Hand in `seite()`, die übrigen über Startseite und Fließtext verlinkt).
 LESER_SEITEN = [
-    ("site/was-lean-beweist.md", "was-lean-beweist.html", "index.html"),
+    ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
@@ -1293,7 +1293,11 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
           basis: str = "") -> str:
-    nav = [f'<a href="{basis}{a}"{" class=current" if a == aktuell else ""}>{n}</a>' for _, a, n in SEITEN]
+    nav = []
+    for _, a, n in SEITEN:
+        nav.append(f'<a href="{basis}{a}"{" class=current" if a == aktuell else ""}>{n}</a>')
+        if a == "ausprobieren.html":  # Leserseite »Was Lean hier beweist«, kurzer Name in der Kopfnavigation
+            nav.append(f'<a href="{basis}was-lean-beweist.html"{" class=current" if aktuell == "was-lean-beweist.html" else ""}>Einordnung</a>')
     if hat_docs:
         nav.append(f'<a href="{basis}docs/index.html">API-Dokumentation</a>')
     if hat_leanviz:
