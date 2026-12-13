@@ -1470,3 +1470,5 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.KSchG.Reihenfolge
+import AustrianLawLean.Fragen.GleichbehandlungRahmen
+import AustrianLawLean.GlBG.RahmenAllgemein
