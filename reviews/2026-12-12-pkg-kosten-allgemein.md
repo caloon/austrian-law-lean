@@ -96,4 +96,4 @@ Im ersten Teil von `kostenbeitrag_ub_groesster` ist `have := Nat.div_mul_le_self
 | 3 | Docstrings von `kostenbeitrag_ub_scharf` und `kostenbeitrag_beitragsfrei_scharf`: „Ergebnis ist ab … gleich `h`“, kürzend erst ab `100 * (h + 1)` bzw. `200 * (h + 1)`. Die Befunde im Kopf nennen die Schwelle nicht als Kürzung (dort unverändert: „begrenzt“ bei über 30 000,00 Euro stimmt für Beträge ab 30 001,00 Euro). |
 | 4 | Beispiele heißen „Zu …“ statt „Anwendung“; Paar oberhalb der Schranke und ungerader Wert (25 000 001 Cent) ergänzt. |
 | 5 | Beweis von `kostenbeitrag_ub_groesster` gekürzt, `▸` im ersten Beispiel durch `by decide` ersetzt. |
-| Hinweis | Das Review wurde von einem zweiten Claude-Agenten erstellt, weil die GPT-Agenten nicht erreichbar waren. |
+| Hinweis | Das Review wurde von einem zweiten Claude-Agenten erstellt. |

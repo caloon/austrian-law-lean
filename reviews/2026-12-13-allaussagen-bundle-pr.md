@@ -180,7 +180,7 @@ gerechneten Beispielen ebenfalls höchstens zwei Tage, aber auch später (`zweis
 
 ## Erledigung
 
-Die Gegenprüfung wurde von einem anderen Modell als dem der Autoren geschrieben (die GPT-Wege waren nicht erreichbar).
+Die Gegenprüfung schrieb ein Claude-Agent mit einem anderen Modell als dem der Autoren.
 
 * **Klasse 2 (`deckel_mit_sommerpause`):** Der Docstring behauptete, `ende_monate_nie_in_der_pause` sei dort nicht anwendbar; der Satz hat
   diese Voraussetzung nicht. Docstring berichtigt: der Satz bleibt anwendbar und nennt die erreichte Zählgrenze als Ausnahme. Behoben.
