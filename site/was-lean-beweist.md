@@ -67,6 +67,11 @@ aber keinen mathematischen Beweis der inhaltlichen Richtigkeit liefern:
   [tools/dot_export.sh](tools/dot_export.sh)):** Prüft, dass die ausgegebenen Prüfberichte unter
   [Ausprobieren](ausprobieren.html) unverändert zur echten Lean-Ausgabe passen, jeder Name in Code-Schrift
   in der API existiert, die Ablaufdiagramme mit Lean übereinstimmen und Seiten überschaubar bleiben.
+* **Negativkontrollen ([verify/check_negative.sh](verify/check_negative.sh)):** Absichtlich falsche Aussagen, die Lean und
+  die Prüfungen ablehnen müssen (`NegativeControls/`: falsche Fristen, Beträge und Fallunterscheidungen, „offen“ als „ja“,
+  falsche Monotonie; dazu ein erfundenes Zitat, ein Verweis ins Leere und verbotene Quellen). Das Gate verlangt, dass jede
+  davon scheitert und die erwartete Meldung gibt. Das belegt nur, dass `decide` und diese Prüfungen nicht leer laufen und
+  bei einer aufgeweichten Prüfung anschlagen; dass das Modell das Recht richtig abbildet, belegt es nicht.
 * **Semantische Reviews und Mutationstests ([`reviews/`](https://github.com/haraldschilly/austrian-law-lean/tree/main/reviews)):** Inhaltliche Gegenprüfungen lesen
   RIS-Text, Rechtsprechung, Docstrings und Lean-Code gegeneinander und prüfen mit gezielten
   Code-Änderungen (Mutanten), ob die Sätze und Beispiele Fehler in den Definitionen tatsächlich

@@ -38,3 +38,7 @@ jobs:
           verify/check_links.sh
       - name: Seitengröße der Webseite prüfen (neue Seiten höchstens 60 KB, große Seiten nur schrumpfend)
         run: verify/check_seitengroesse.sh
+      - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)
+        env:
+          BEGRENZT_MAX: 64G
+        run: verify/check_negative.sh

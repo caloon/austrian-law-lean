@@ -205,6 +205,7 @@ prüfbar und aussagekräftig** ist:
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
    verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b); nach einem Abbau: --aktualisieren
    tools/dot_export.sh --pruefen   # site/dot/*.dot gegen die Ausgabe von Lean; nach gewollter Änderung: tools/dot_export.sh (SVG braucht Graphviz)
+   verify/check_negative.sh   # Negativkontrollen (#915): absichtlich falsche Aussagen unter NegativeControls/ und gefälschte Eingaben für die Prüfungen müssen scheitern; neue überlebende Mutanten aus Reviews als `NegativeControls/NCnn_….lean` mit `-- ERWARTET:`-Zeile ergänzen; etwa eine Minute, ändert keine Projektdatei
    ```
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
