@@ -15,11 +15,12 @@ namespace AustrianLawLean.Fragen.Baurecht
 open BauRG.Bestellung in
 /-- **Frage:** Ich will auf einem fremden Grundstück ab dem 1. März 2027 ein Haus bauen und bekomme dafür ein Baurecht auf
     acht Jahre. Geht das?
-    **Antwort:** Nein, nach § 3 Abs 1 BauRG kann das Baurecht nicht auf weniger als zehn Jahre bestellt werden; ab dem
-    1. März 2037 (zehn Jahre) wäre es zulässig, ebenso bis zum 1. März 2127 (hundert Jahre). -/
+    **Antwort:** Nein, nach § 3 Abs 1 BauRG kann das Baurecht nicht auf weniger als zehn Jahre bestellt werden; mit Ende am
+    1. März 2037 (zehn Jahre) wäre es zulässig, ebenso mit Ende am 1. März 2127 (hundert Jahre), mit Ende am 2. März 2127 nicht
+    mehr (im Modell: das Baurecht erlischt mit Beginn des Endtages). -/
 theorem frage_dauer :
     dauerZulaessig ⟨2027, 3, 1⟩ ⟨2035, 3, 1⟩ = false ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = true ∧
-    dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = true := by decide
+    dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = true ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 2⟩ = false := by decide
 
 open BauRG.Bestellung in
 /-- **Frage:** Der Bauzins in unserem Baurechtsvertrag soll jedes Jahr mit dem Wert von Grund und Boden steigen. Ist das
@@ -54,8 +55,10 @@ open BauRG.Wert in
 /-- **Frage:** Die Liegenschaft ist ohne Baurecht 300 000 € wert und das Baurecht läuft noch 60 Jahre. Wie viel davon wird
     für die Gebührenbemessung dem Baurecht, wie viel dem Grundstück zugerechnet?
     **Antwort:** Nach § 16 BauRG sind es so viele Hundertstel des Gesamtwerts, wie die Restdauer Jahre hat: 60 Hundertstel,
-    also 180 000 € für das Baurecht und 120 000 € für das Grundstück. Ob und wie diese Wertregel heute noch eine Gebühr
-    bemisst, sagt das Modell nicht. -/
+    also 180 000 € für das Baurecht und 120 000 € für das Grundstück, soweit nicht das bedungene Entgelt die Grundlage der
+    Gebührenbemessung bildet (§ 16 Satz 1, nicht modelliert). Ob und wie diese Wertregel heute noch eine Gebühr bemisst, sagt
+    das Modell nicht; für die Grunderwerbsteuer bewertete der VwGH den Bauzins nach dem Bewertungsgesetz (siehe
+    `BauRG/Wert.lean`). -/
 theorem frage_wert :
     wertBaurecht 30000000 720 = 18000000 ∧ wertGrundstueck 30000000 720 = 12000000 := by decide
 

@@ -51843,6 +51843,16 @@
       ]
     },
     {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160263",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",

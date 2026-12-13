@@ -39,8 +39,19 @@ anzunehmen.“
 ## Rechtsprechung
 
 Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG“ (39 Treffer, alle nach der Normenliste durchgesehen), „BauRG §3“ (7 Treffer), „BauRG §4“, „BauRG §9“.
-Kein Rechtssatz nennt die §§ 15 bis 18 (alle 39 Treffer der Abfrage „BauRG“ nach ihrer Normenliste durchgesehen, Review). Verwaltungsgerichtsbarkeit (VwGH) zu den Wertregeln wurde nicht abgefragt: ob und
-wie die §§ 16 bis 18 heute eine Gebühr oder Steuer bemessen, ist hier nicht geprüft (Nicht modelliert).
+Kein Rechtssatz nennt die §§ 15 bis 18 (alle 39 Treffer der Abfrage „BauRG“ nach ihrer Normenliste durchgesehen, Review).
+VwGH am 13. 12. 2026: „BauRG §16“ und „BauRG §17“ je 0 Treffer; Volltext „Bauzins“ 4 Treffer, darunter diese zwei zur
+Grunderwerbsteuer (keiner der vier nennt das BauRG in seinen Normen):
+
+* **VwGH 82/16/0047**, 1. 7. 1982 (ECLI:AT:VWGH:1982:1982160047.X01, Rechtssatz zum GrEStG 1955): „Die Bestellung
+  (Begründung) des Baurechtes unterliegt dem Grunde nach der Grunderwerbssteuer.“ und „Die als Gegenleistung zu bewertende
+  Bauzinsverpflichtung bestimmt sich demnach nach den Vorschriften des Bewertungsgesetzes aus dem Kapitalwert des
+  wiederkehrenden, auf bestimmte Zeit beschränkten Bauzinses“.
+* **VwGH 2005/16/0276**, 23. 2. 2006 (ECLI:AT:VWGH:2006:2005160276.X04, Rechtssatz zum GrEStG 1987): ein Bauzins von 1 Euro
+  im Jahr war keine Gegenleistung für die Grunderwerbsteuer.
+
+Der VwGH bewertete den Bauzins für die Grunderwerbsteuer also nach dem Bewertungsgesetz, ohne § 17 zu nennen. Ob und wie die §§ 16 bis 18 heute noch eine Gebühr
+bemessen, sagt keine der Entscheidungen; das Modell rechnet nur den Wortlaut (Nicht modelliert).
 
 ## Befunde
 
@@ -49,17 +60,17 @@ wie die §§ 16 bis 18 heute eine Gebühr oder Steuer bemessen, ist hier nicht g
   (für jede zulässige Restdauer bis 100 Jahre).
 * **Sechs Monate sind ein Jahr (`jahre_grenzen`):** 5 Monate zählen null, 6 Monate ein Jahr; 17 Monate ein, 18 Monate zwei Jahre
   (*Lesart:* Bruchteile in ganzen Monaten, ein angefangener Monat zählt nicht).
-* **Je länger, desto mehr (`wertBaurecht_mono`):** Bei gleichem Gesamtwert nimmt der Wert des Baurechts mit der Restdauer
-  nie ab, der des Grundstücks nie zu.
+* **Je länger, desto mehr (`wertBaurecht_mono`, `wertGrundstueck_anti`):** Bei gleichem Gesamtwert nimmt der Wert des
+  Baurechts mit der Restdauer nie ab, der des Grundstücks (für Restdauern bis hundert Jahre) nie zu.
 * **Sprung bei fünfundvierzig Jahren (`bauzins_sprung`):** Bei gleichbleibendem Bauzins ist der veranschlagte Wert bei
-  45 Jahren Restdauer das Zehnfache, bei 45 Jahren und einem Monat das Fünfzehnfache des Jahresbauzinses; die
-  Schwelle bei zehn Jahren ist stetig (9 Jahre und 11 Monate: Summe der Zinsen, 10 Jahre: Zehnfaches); kein Sprung nach unten: `bauzins_konstant_mono` (bei
+  45 Jahren Restdauer das Zehnfache, bei 45 Jahren und einem Monat das Fünfzehnfache des Jahresbauzinses; an der
+  Schwelle bei zehn Jahren ergeben 9 Jahre und 11 Monate die Summe der Zinsen, 10 Jahre das Zehnfache; kein Sprung nach unten: `bauzins_konstant_mono` (bei
   gleichbleibendem Bauzins und der Lesart für Z 1) zeigt, dass der Wert mit den Restmonaten nie abnimmt.
 * **Jahresdurchschnitt (`durchschnitt_konstant`):** Bei gleichbleibendem Jahresbauzins ergibt der Jahresdurchschnitt über
   die Gesamtdauer genau diesen Bauzins (kein Rundungsverlust).
 * **Längste mögliche Dauer (`massgebendesEnde_hoechstes`):** Hängt die Dauer von einer schwebenden Bedingung ab und
   nennt der Vertrag keine Höchstdauer, ist nach § 18 das Ende nach hundert Jahren anzunehmen; für jede zulässige Bestellung
-  liegt kein zulässiges Ende danach.
+  liegt kein zulässiges Ende danach (folgt aus der Definition von `dauerZulaessig`).
 
 ## Nicht modelliert
 
@@ -74,7 +85,11 @@ wie die §§ 16 bis 18 heute eine Gebühr oder Steuer bemessen, ist hier nicht g
   eingegeben gibt das Modell das Zehnfache; angebrochene Monate sind bei § 17 nicht geregelt (§ 16 rundet, § 17 nicht).
 * § 16 Satz 1 „soweit nicht das bedungene Entgelt die Grundlage der Gebührenbemessung bildet“: nicht modelliert (der Gesamtwert
   ist Eingabe, ob das Entgelt Grundlage ist, wird nicht geprüft).
-* Die Rundung der Beträge: Das Gesetz regelt sie nicht; das Modell rundet in Cent ab (*Lesart*).
+* Die Rundung der Beträge: Das Gesetz regelt sie nicht. `wertBaurecht`, `durchschnitt` und die Summe in `bauzinsKonstant`
+  runden auf ganze Cent ab (*Lesart*); `wertGrundstueck` zieht den abgerundeten Wert des Baurechts vom Gesamtwert ab
+  (§ 16 Satz 3) und liegt dadurch bei einem Rest um weniger als einen Cent über dem genauen Anteil (100 001 Cent, 33 Jahre:
+  33 000 und 67 001 Cent). Bei ungleichem Bauzins vervielfacht § 17 Z 2 und 3 den abgerundeten Durchschnitt (Abweichung
+  weniger als 15 Cent).
 * Wie § 18 (Dauer abhängig von einer schwebenden Bedingung) mit § 4 Abs 1 und RS0118459 (auflösende Bedingung, unbestimmter
   Endtermin laufen § 4 zuwider) zusammenpasst, ist nicht untersucht (Beobachtung, keine Spannung nach Quelle belegt).
 
@@ -148,11 +163,11 @@ theorem wertGrundstueck_anti (gesamtwert a b : Nat) (h : a ≤ b) (hb : b ≤ 12
 /-- **§ 16, genaue Werte:** Gesamtwert 300 000 € (30 000 000 Cent), Restdauer 60 Jahre (720 Monate): 60 Hundertstel, also
     180 000 € für das Baurecht und 120 000 € für das Grundstück. Bei 697 Monaten (58 Jahre und 1 Monat) zählen 58 Jahre: 174 000 €;
     bei 702 Monaten (58 Jahre und 6 Monate) zählen 59 Jahre: 177 000 €. Bei 100 001 Cent Gesamtwert und 396 Monaten (33
-    Jahre) ergibt die Abrundung auf ganze Cent 33 000 statt 33 000,33. -/
+    Jahre) ergibt die Abrundung auf ganze Cent 33 000 statt 33 000,33, für das Grundstück bleiben 67 001 Cent. -/
 theorem wertBaurecht_beispiele :
     wertBaurecht 30000000 720 = 18000000 ∧ wertGrundstueck 30000000 720 = 12000000 ∧
     wertBaurecht 30000000 697 = 17400000 ∧ wertBaurecht 30000000 702 = 17700000 ∧
-    wertBaurecht 100001 396 = 33000 := by decide
+    wertBaurecht 100001 396 = 33000 ∧ wertGrundstueck 100001 396 = 67001 := by decide
 
 /-! ## § 17: Wert des Bauzinses -/
 
@@ -168,7 +183,8 @@ def bauzinsWert (restMonate summeRest jahresDurchschnitt : Nat) : Nat :=
   if restMonate < 120 then summeRest else bauzinsWertLang restMonate jahresDurchschnitt
 
 /-- § 17 letzter Satz: Jahresdurchschnitt der Bauzinse über die Gesamtdauer in Jahren (`summeGesamt` in Cent).
-    *Lesart:* auf ganze Cent abgerundet, das Gesetz regelt es nicht. -/
+    *Lesart:* auf ganze Cent abgerundet, das Gesetz regelt es nicht. Vorausgesetzt ist eine Gesamtdauer von mindestens einem
+    Jahr (bei 0 liefert die Division 0). -/
 def durchschnitt (summeGesamt gesamtdauerJahre : Nat) : Nat := summeGesamt / gesamtdauerJahre
 
 /-- **Satz (gleichbleibender Bauzins):** Der Jahresdurchschnitt über jede Gesamtdauer von mindestens einem Jahr ist der
@@ -176,6 +192,11 @@ def durchschnitt (summeGesamt gesamtdauerJahre : Nat) : Nat := summeGesamt / ges
 theorem durchschnitt_konstant (z jahre : Nat) (h : 0 < jahre) : durchschnitt (z * jahre) jahre = z := by
   simp only [durchschnitt]
   exact Nat.mul_div_cancel z h
+
+/-- **§ 17 letzter Satz, Beispiel mit Rest:** 10 000 € Bauzins über 30 Jahre ergeben einen Jahresdurchschnitt von 33 333 Cent
+    (abgerundet); über 45 Restjahre (540 Monate) ist der Wert dann das Zehnfache, 333 330 Cent. -/
+theorem durchschnitt_beispiel :
+    durchschnitt 1000000 30 = 33333 ∧ bauzinsWert 540 0 (durchschnitt 1000000 30) = 333330 := by decide
 
 /-- Wert der Bauzinse bei gleichbleibendem Jahresbauzins `z` in Cent und `monate` Monaten Restdauer, wobei in Z 1 die
     Summe `z · monate / 12` (abgerundet, *Lesart*) ist. -/
@@ -214,7 +235,8 @@ inductive DauerAngabe where
 
 /-- § 18: das für §§ 16 und 17 anzunehmende Ende: bei Bestimmtheit das vertragliche, bei schwebender Bedingung die längste
     vertraglich mögliche Dauer, ohne vertragliche Höchstdauer die längste nach § 3 Abs 1 mögliche (hundert Jahre ab dem
-    Beginn). -/
+    Beginn). Eine vertragliche Höchstdauer übernimmt die Funktion ungeprüft; dass sie § 3 Abs 1 einhält, prüft
+    `Bestellung.dauerZulaessig`. -/
 def massgebendesEnde (beginn : Datum) : DauerAngabe → Datum
   | .bestimmt e => e
   | .bedingt (some h) => h

@@ -78,12 +78,12 @@ Rechtssätze zu § 4 und § 3:
 
 **Rechtsprechung:** RS0052489 (5 Ob 50/93): „Daher ist dies auch der einzige Grund, der für die Vereinbarung einer (außerordentlichen) Kündigungsmöglichkeit im Baurechtsvertrag in Frage kommt.“ Dagegen RS0118460 (5 Ob 152/03v, zuletzt 5 Ob 174/25m): „Damit ist aber nicht gesagt, dass nicht wichtige Auflösungsgründe die Bestandsgarantie des § 4 BauRG beseitigen können.“
 
-**Modell:** Das Feld `weitererBeendigungsgrund` folgt RS0118460 und RS0118461 (Gewicht entscheidet der Streitrichter, daher `Wertung`); Satz 1 von RS0118460 („zunächst einmal als unzulässig“) wird als Vermutung gelesen, nicht als feststehender Mangel (*Lesart*; eine Aufspaltung in Tatsache „Kündigung vereinbart“ und Wertung „Gewicht“ ist nicht gemacht).
+**Modell:** Das Feld `weitererBeendigungsgrund` folgt RS0118460 und RS0118461 (Gewicht entscheidet der Streitrichter, daher `Wertung`). Satz 1 von RS0118460 („zunächst einmal als unzulässig zu betrachten und verhindert damit die Verbücherung des Baurechts“) betrifft das Grundbuchsverfahren; das Modell bildet nicht die Eintragung ab, sondern die Gewichtsschranke der Sätze 2 und 3 (*Lesart*; eine Aufspaltung in Tatsache „Kündigung vereinbart“ und Wertung „Gewicht“ ist nicht gemacht).
 
 ## Befunde
 
-* **Dauer, beide Grenzen (`dauer_grenzen`):** Ein Baurecht ab 1. 3. 2027 ist bis zum 1. 3. 2037 (zehn Jahre) und von dort bis
-  zum 1. 3. 2127 (hundert Jahre) zulässig; ein Tag weniger oder mehr ist es nicht. Das Modell rechnet die Grenzen mit
+* **Dauer, beide Grenzen (`dauer_grenzen`):** Ein Baurecht ab 1. 3. 2027 mit Ende am 1. 3. 2037 (zehn Jahre) oder am
+  1. 3. 2127 (hundert Jahre) ist zulässig, mit Ende einen Tag früher bzw. einen Tag später nicht (Beispiele an den Grenzen). Das Modell rechnet die Grenzen mit
   `Datum.plusJahre` (*Lesart*: das Ende der Dauer ist der Tag, an dem das Baurecht erlischt; das Gesetz sagt nur „Jahre“).
 * **Zwei Jahre Rückstand (`verfall_grenze`):** Eine Verfallsklausel ist nur ab zwei vollen Jahren Bauzinsrückstand zulässig
   (*Lesart*: „wenigstens zwei aufeindanderfolgende Jahre“ als zwei aufeinanderfolgende volle Jahre); `verfall_mono` zeigt für alle Jahreszahlen, dass
@@ -94,14 +94,16 @@ Rechtssätze zu § 4 und § 3:
   entschiedenes Ergebnis nie (Monotonie in beiden Wertungen).
 * **Wertsicherung (`bauzins_wertsicherung`):** Eine Wertsicherung über einen allgemeinen Index ist zulässig, die Bindung des
   Ausmaßes an den Wert von Grund und Boden nicht; fehlen Ausmaß oder Fälligkeit, ist der Bauzins unzulässig.
-* **Bescheinigung (`bescheinigung_grenze`, `bescheinigung_spaeter_antrag`):** Die Bescheinigung nach § 13 ist am Tag drei
-  Monate nach ihrem Datum noch jung genug, am Tag danach nicht mehr; für jedes spätere Antragsdatum gilt: Ist die Bescheinigung
-  beim späteren Antrag noch aktuell, war sie es auch bei jedem früheren Antrag, an dem sie schon existierte.
+* **Bescheinigung (`bescheinigung_grenze`, `bescheinigung_spaeter_antrag`):** Die Bescheinigung nach § 13 ist im Beispiel am
+  Tag drei Monate nach ihrem Datum noch jung genug, am Tag danach nicht mehr; für alle gültigen Kalendertage gilt: Ist die
+  Bescheinigung bei einem Antrag noch aktuell, war sie es auch bei jedem früheren Antrag, an dem sie schon existierte.
 
 ## Nicht modelliert
 
 * § 1 Abs 1 und 2, § 2 (im RIS nicht als eigene Bestimmung geführt), § 5 Abs 1 (Entstehung durch bücherliche Eintragung) und
-  Abs 2 Sätze 2 bis 5 (Rang von Pfandrechten, eigene Grundbuchseinlage), §§ 6, 6a (Baurechtswohnungseigentum), 8, 10 bis 12.
+  Abs 2 Sätze 2 bis 4 (Rang von Pfandrechten, eigene Grundbuchseinlage), §§ 6, 6a (Baurechtswohnungseigentum), 8, 10 bis 12,
+  § 13 Satz 1 (welche Bescheinigungen beizulegen sind; nur die Frist des Satzes 2 ist modelliert), § 14 (nach § 21 mit Ablauf des
+  30. April 2012 außer Kraft) und § 20 (Vollziehung).
 * Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`. `nurTeilEinesGebaeudes` ist als Eingabe das Ergebnis der Abgrenzung nach RS0134681 (bautechnisch), keine eigene Wertung.
 * Verlängerung des Baurechts während des Bestehens (RS0103290) und Eigentümer-Baurecht (RS0108048).
 * Ob ein Vertragswortlaut eine auflösende Bedingung, einen unbestimmten Endtermin oder ein Kündigungsrecht enthält: Das
@@ -111,6 +113,10 @@ Rechtssätze zu § 4 und § 3:
   ist Eingabe. Ob ein Rückstand von zwei nicht aufeinanderfolgenden Jahren genügt, ist nicht modelliert.
 * Der Tag, an dem das Baurecht erlischt (mit Beginn oder Ablauf des Tages `ende`): `dauer_grenzen`, `frage_dauer` und der Befund zur Dauer gelten nur für die Lesart, dass das Baurecht mit dem Beginn des Tages `ende` erlischt; erlischt es erst mit dem Ablauf dieses Tages, verschieben sich beide Grenzen um einen Tag (28. 2. 2037 wäre dann genau zehn Jahre, 1. 3. 2127 hundert Jahre und einen Tag).
 * Die Zählung von Tagen im Fristbeginn (ABGB § 902) für die Dauer; die Dauer wird von Datum zu Datum gerechnet.
+* Übergangsrecht: Art. III der Novelle BGBl. Nr. 258/1990 (NOR12160263; Wertsicherungsvereinbarungen aus Verträgen vor dem
+  1. Juli 1990 sind ab diesem Tag wirksam, wenn sie § 3 Abs 2 in der neuen Fassung entsprechen; Anspruch auf Erhöhung des
+  Bauzinses, RS0052453) und § 21 (§ 13 in dieser Fassung für Anträge nach dem 30. April 2012). Das Modell prüft Verträge und
+  Anträge nach der geltenden Fassung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -158,7 +164,7 @@ structure Bestellung where
   /-- § 4 Abs 1 mit RS0118459 und RS0052476: Enthält der Vertrag eine auflösende Bedingung (oder einen unbestimmten
       Endtermin) im Sinn des § 4 Abs 1? Auslegung, daher `Wertung`. -/
   aufloesendeBedingung : Wertung
-  /-- RS0052489, RS0118459, RS0118460: Enthält der Vertrag eine Kündigungs- oder Verwirkungsmöglichkeit über § 4 Abs 2
+  /-- RS0052489, RS0118459, RS0118460, RS0118461: Enthält der Vertrag eine Kündigungs- oder Verwirkungsmöglichkeit über § 4 Abs 2
       hinaus, die das Gewicht des § 4 Abs 2 nicht erreicht? Nur der Streitrichter beurteilt das (RS0118460); `ja`:
       Möglichkeit ohne dieses Gewicht vereinbart, `nein`: keine solche Möglichkeit, `offen`: unentschieden. -/
   weitererBeendigungsgrund : Wertung
@@ -186,7 +192,8 @@ def verfallZulaessig : Option Nat → Bool
 
 /-- § 13 Satz 2: Die Bescheinigung ist im Zeitpunkt der Antragstellung nicht älter als drei Monate. *Lesart:* Sie ist es
     bis einschließlich zum Tag drei Monate nach ihrem Datum (`Datum.plusMonate`, mit Klemmregel); eine Bescheinigung,
-    die jünger als der Antrag ist (Datum nach dem Antrag), gibt es dem Antrag nicht bei. -/
+    die jünger als der Antrag ist (Datum nach dem Antrag), gibt es dem Antrag nicht bei. Die Daten müssen gültige Kalendertage
+    sein; die Funktion prüft das nicht. -/
 def bescheinigungAktuell (bescheinigung antrag : Datum) : Bool :=
   Datum.le bescheinigung antrag && Datum.le antrag (Datum.plusMonate bescheinigung 3)
 

@@ -39,8 +39,9 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 
 * **Ein Viertel des Bauwerts, abgerundet (`viertel_grenzen`, `entschaedigung_viertel`):** Mangels Vereinbarung gebührt für
   jeden Bauwert in Cent `bauwert / 4` (*Lesart* der Rundung: das Gesetz regelt sie nicht; abgerundet auf ganze Cent). Das
-  Ergebnis liegt nie über einem Viertel und weniger als einen Cent darunter; die Entschädigung wächst mit dem Bauwert
-  (`entschaedigung_mono`). Eine Vereinbarung geht vor (`vereinbarung_geht_vor`), auch eine Entschädigung von null.
+  Ergebnis liegt nie über einem Viertel und weniger als einen Cent darunter; die Entschädigung nimmt mit dem Bauwert nie ab
+  (`entschaedigung_mono`). Eine Vereinbarung geht vor (`vereinbarung_geht_vor`, folgt aus der Definition), auch eine
+  Entschädigung von null.
 * **Kein Titel unter zwei Jahren Rückstand (`kein_titel_unter_zwei_jahren`):** Für jede Verfallsklausel und jeden Rückstand
   von weniger als zwei vollen Jahren entsteht nie ein Löschungstitel (`verzugsfolge`); bei einer unzulässigen Klausel
   bleibt die Folge ausdrücklich unentschieden (`klauselUnzulaessig`: sie widerspricht § 4 Abs 2, RS0052489).
@@ -55,7 +56,7 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 * § 7: Der Wortlaut bindet nur die gleichmäßigen Raten an Zeitabschnitte von höchstens einem Jahr, nicht die Annuitäten; `pfandsicherheitErfuellt` wendet die Zwölf-Monats-Grenze auf beide an (strenger als der Wortlaut bei Annuitäten, *Lesart*).
 * § 7: Ob die Raten „gleichmäßig“ sind oder Annuitäten vereinbart sind, geht als Tatsache ein (`tilgungswieVorgeschrieben`); die
   Tagesgrenze des Erlöschens (mit Beginn oder Ablauf des Tages) ist nicht festgelegt: Je nach Zählweise ist eine der beiden
-  Lesarten an ihrer Grenze um einen Tag verschoben (Review, Punkt 4.5).
+  Lesarten an ihrer Grenze um einen Tag verschoben.
 * § 7: Wert des Baurechts (er ist eine Eingabe; die Bewertungsregeln der §§ 16 bis 18 gehören zur Gebühr, nicht hierher),
   Folgen der Mündelsicherheit.
 * § 9 Abs 1 (Anfall des Bauwerks, Übergang gesetzlicher Pfand- und Vorzugsrechte), §§ 8 und 10 (Pfandgläubiger und
@@ -158,7 +159,7 @@ inductive Lesart where
   deriving DecidableEq, Repr
 
 /-- § 7, letzter Teil: Die letzte Rate liegt (in der Lesart) rechtzeitig vor dem Erlöschen (`Datum.plusJahre` mit
-    Klemmregel). -/
+    Klemmregel). Die Daten müssen gültige Kalendertage sein; die Funktion prüft das nicht. -/
 def tilgungRechtzeitig (l : Lesart) (letzteRate erloschen : Datum) : Bool :=
   match l with
   | .lax => Datum.le (Datum.plusJahre letzteRate 4) erloschen
@@ -206,11 +207,13 @@ theorem pfand_grenzen :
     pfandsicherheitErfuellt .lax 10000000 20000000 12 false ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
 
 /-- **Satz (Zeitgrenze, beide Lesarten):** Letzte Rate am 1. 3. 2096, Erlöschen am 1. 3. 2100: laxe Lesart erfüllt (vier
-    Jahre vorher), strenge nicht (nur vier, nicht fünf Jahre); am 28. 2. 2100 ein Tag zu spät auch in der laxen Lesart;
-    letzte Rate 1. 3. 2095: beide erfüllt. Das ist die Stelle, an der die beiden Lesarten verschieden ausgehen. -/
+    Jahre vorher), strenge nicht (nur vier, nicht fünf Jahre); bei Erlöschen schon am 28. 2. 2100 ist dieselbe Rate auch in
+    der laxen Lesart einen Tag zu spät. Letzte Rate 1. 3. 2095: beide erfüllt; 2. 3. 2095: in der strengen Lesart einen Tag zu
+    spät. Das ist die Stelle, an der die beiden Lesarten verschieden ausgehen. -/
 theorem lesarten_unterscheiden_sich :
     tilgungRechtzeitig .lax ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧ tilgungRechtzeitig .streng ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
     tilgungRechtzeitig .lax ⟨2096, 3, 1⟩ ⟨2100, 2, 28⟩ = false ∧
-    tilgungRechtzeitig .streng ⟨2095, 3, 1⟩ ⟨2100, 3, 1⟩ = true := by decide
+    tilgungRechtzeitig .streng ⟨2095, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧ tilgungRechtzeitig .lax ⟨2095, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
+    tilgungRechtzeitig .streng ⟨2095, 3, 2⟩ ⟨2100, 3, 1⟩ = false := by decide
 
 end AustrianLawLean.BauRG.Erloeschen
