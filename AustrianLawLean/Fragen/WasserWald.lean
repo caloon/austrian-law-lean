@@ -85,7 +85,8 @@ open AustrianLawLean.ForstG.Wiederbewaldung AustrianLawLean.ForstG.Wiederbewaldu
     Kahlfläche aus, spätestens pflanzen? **Antwort:** Im Jahr des Entstehens plus 7, bei einer Kahlfläche von 2026 also bis Ende 2033: fünf Jahre Grundfrist und höchstens
     zwei Jahre Verlängerung wegen Notlage (§ 13 Abs 2 und 5 ForstG; allgemein `notlage_spaetestens_jahr_plus_7`). Angenommen sind: Kalenderjahre als Fristrechnung, eine
     erwiesene Notlage im land- und forstwirtschaftlichen Betrieb, die Bewilligung der Verlängerung und ein Wald, für den die Ausnahme des Abs 5 Satz 2 (§§ 21, 25
-    Abs 1, 27 Abs 1) nicht gilt. -/
+    Abs 1, 27 Abs 1) nicht gilt, keine großflächige Schadenssituation nach Abs 6 (ob deren Verlängerung mit der des Abs 5 zusammentreffen
+    kann, ist nicht modelliert) und Saat oder Pflanzung (Abs 2), keine Naturverjüngung (Abs 3 und 4). -/
 theorem frage_hoechstfrist_notlage :
     verlaengerungZulaessig .notlage 2 = true ∧ verlaengerungZulaessig .notlage 3 = false ∧
     rechtzeitig 2026 2 2033 = true ∧ rechtzeitig 2026 2 2034 = false := by

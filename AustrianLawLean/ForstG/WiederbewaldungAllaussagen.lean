@@ -25,12 +25,15 @@ Keine eigene Abfrage; die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfr
   und hier nicht entschieden.
 * **Anrechnung (Lesart):** Dass angrenzende Kahlflächen und nicht gesicherte Verjüngungen (Satz 2) Länge und Fläche nur vergrößern, ist die Lesart des Modells (`grosskahlhieb_anrechnung_mono`); wie das Maß dann gemessen wird, regelt das Gesetz nicht.
 * **Fristrechnung:** Wie in `ForstG.Wiederbewaldung` (Kalenderjahre, Verlängerung als Eingabe).
+* **Ein Verlängerungsgrund:** Die Sätze über die Höchstfrist nehmen die Frist nach Abs 2 (Saat oder Pflanzung) mit **einem** Verlängerungsgrund (Abs 5 oder Abs 6). Ob die
+  Verlängerung wegen Notlage (Abs 5, „die gemäß den Abs. 2 und 3 vorgeschriebenen Wiederbewaldungsfristen“) zu einer nach Abs 6 verlängerten Frist hinzutreten kann, sagt der Text nicht
+  ausdrücklich; das ist hier nicht entschieden. Die Naturverjüngung (Abs 3 und 4, Zeitraum von zehn Jahren) ist nicht modelliert.
 
 ## Befunde
 
 * **Das Fristende ist genau Jahr + 5 + Verlängerung (`rechtzeitig_gdw`):** Eine Maßnahme ist rechtzeitig genau dann, wenn ihr Jahr nicht nach Entstehungsjahr + 5 + Verlängerung liegt; das Jahr danach ist für jede Eingabe zu spät (`verspaetet_gdw`).
-* **Höchstens sieben bzw. zehn Jahre nach dem Beginnjahr (`notlage_spaetestens_jahr_plus_7`, `schaden_spaetestens_jahr_plus_10`):** Gemessen vom Beginnjahr Y der Frist endet sie mit zulässiger Verlängerung spätestens im Jahr Y + 7 (Notlage, Abs 5) bzw. Y + 10 (großflächiger Schaden, Abs 6); beide Grenzen werden erreicht. Y ist das Entstehungsjahr der Kahlfläche, bei Abs 6 aber das Jahr der Beendigung der Schadholzaufarbeitung (Abs 6 Satz 1); vom Jahr des Schadens aus kann es also später werden.
-* **Ein Großkahlhieb kann winzig sein, ein Hieb von 3 ha keiner (`grosskahlhieb_kleine_flaeche`, `kein_grosskahlhieb_flaeche_max`; die Beispiele stehen als `example`):** Für Rechtecke ist ein Streifen von 1 m mal 601 m (601 m²) ein Großkahlhieb, ein Rechteck von 50 m mal 600 m (30 000 m²) nicht. Die Fläche allein entscheidet bei einer Breite bis 50 m nicht
+* **Höchstens sieben bzw. zehn Jahre nach dem Beginnjahr (`notlage_spaetestens_jahr_plus_7`, `schaden_spaetestens_jahr_plus_10`; Frist nach Abs 2, ein Verlängerungsgrund, siehe Modellannahmen):** Gemessen vom Beginnjahr Y der Frist endet sie mit zulässiger Verlängerung spätestens im Jahr Y + 7 (Notlage, Abs 5) bzw. Y + 10 (großflächiger Schaden, Abs 6); beide Grenzen werden erreicht. Y ist das Entstehungsjahr der Kahlfläche, bei Abs 6 aber das Jahr der Beendigung der Schadholzaufarbeitung (Abs 6 Satz 1); vom Jahr des Schadens aus kann es also später werden.
+* **Ein Großkahlhieb kann klein sein, ein Hieb von 3 ha keiner (`grosskahlhieb_kleine_flaeche`, `kein_grosskahlhieb_flaeche_max`; die Beispiele stehen als `example`):** Für Rechtecke ist ein Streifen von 10 m mal 601 m (6 010 m²) ein Großkahlhieb, ein Rechteck von 50 m mal 600 m (30 000 m²) nicht. Die Fläche allein entscheidet bei einer Breite bis 50 m nicht
   (Wortlaut, nicht Lesart: lit a stellt auf die Länge ab). Für Rechtecke ist jede Länge über 600 m bei jeder Breite ein Großkahlhieb (`laenge_ueber_600`, Anwendung auf Rechtecke); bei einer unregelmäßigen Fläche mit angegebener Fläche unter 2 ha und Breite über 50 m gilt das nicht.
 * **Breiter wird nie besser (`grosskahlhieb_breite_mono`):** Für Rechtecke gleicher Länge macht eine größere Breite aus einem Großkahlhieb nie einen Nicht-Großkahlhieb, obwohl die Regel bei 50 m von der Länge auf die Fläche wechselt (Anwendung auf Rechtecke).
 
@@ -63,7 +66,8 @@ theorem rechtzeitig_beginn_mono (b b' v m : Nat) (h : b ≤ b') (e : rechtzeitig
   rw [rechtzeitig_gdw] at *
   omega
 
-/-- Mit zulässiger Verlängerung wegen Notlage (Abs 5, höchstens zwei Jahre) ist eine Maßnahme spätestens im Jahr `b + 7` rechtzeitig (für alle `b`, `v`, `m`). -/
+/-- Mit zulässiger Verlängerung wegen Notlage (Abs 5, höchstens zwei Jahre) ist eine Maßnahme spätestens im Jahr `b + 7` rechtzeitig (für alle `b`, `v`, `m`; Frist nach Abs 2 mit diesem einen
+    Verlängerungsgrund, siehe Modellannahmen). -/
 theorem notlage_spaetestens_jahr_plus_7 (b v m : Nat) (hv : verlaengerungZulaessig .notlage v = true) (e : rechtzeitig b v m = true) : m ≤ b + 7 := by
   simp only [verlaengerungZulaessig, hoechstverlaengerungJahre] at hv
   replace hv := of_decide_eq_true hv
@@ -71,7 +75,7 @@ theorem notlage_spaetestens_jahr_plus_7 (b v m : Nat) (hv : verlaengerungZulaess
   omega
 
 /-- Mit zulässiger Verlängerung wegen großflächigen Schadens (Abs 6, höchstens fünf Jahre) ist eine Maßnahme spätestens im Jahr `b + 10` rechtzeitig; dabei ist `b` das Beginnjahr der Frist,
-    bei Abs 6 das Jahr der Beendigung der Schadholzaufarbeitung (Satz 1). -/
+    bei Abs 6 das Jahr der Beendigung der Schadholzaufarbeitung (Satz 1). Ein Verlängerungsgrund; ob eine Verlängerung nach Abs 5 hinzutreten kann, ist nicht entschieden (siehe Modellannahmen). -/
 theorem schaden_spaetestens_jahr_plus_10 (b v m : Nat) (hv : verlaengerungZulaessig .grossflaechigerSchaden v = true) (e : rechtzeitig b v m = true) : m ≤ b + 10 := by
   simp only [verlaengerungZulaessig, hoechstverlaengerungJahre] at hv
   replace hv := of_decide_eq_true hv
@@ -154,9 +158,9 @@ theorem kein_grosskahlhieb_flaeche_max (b l : Nat) (e : istGrosskahlhieb b l (b 
       simp [e] at this
     omega
 
-/-- Die Beispiele zu den Rechtecksätzen: 1 m mal 601 m (601 m²) ist ein Großkahlhieb, 50 m mal 600 m (30 000 m²) nicht; 51 m mal 393 m (20 043 m²) ist einer, 51 m mal 392 m (19 992 m²) nicht; 400 m mal 51 m (20 400 m²) ist einer; genau 20 000 m² (100 m mal 200 m) sind keiner, 100 m mal 201 m (20 100 m²) einer. -/
+/-- Die Beispiele zu den Rechtecksätzen: 1 m mal 601 m (601 m²) und 10 m mal 601 m (6 010 m²) sind Großkahlhiebe, 50 m mal 600 m (30 000 m²) nicht; 51 m mal 393 m (20 043 m²) ist einer, 51 m mal 392 m (19 992 m²) nicht; 400 m mal 51 m (20 400 m²) ist einer; genau 20 000 m² (100 m mal 200 m) sind keiner, 100 m mal 201 m (20 100 m²) einer. -/
 example :
-    istGrosskahlhieb 1 601 (1 * 601) = true ∧ istGrosskahlhieb 50 600 (50 * 600) = false ∧
+    istGrosskahlhieb 1 601 (1 * 601) = true ∧ istGrosskahlhieb 10 601 (10 * 601) = true ∧ istGrosskahlhieb 50 600 (50 * 600) = false ∧
     istGrosskahlhieb 51 393 (51 * 393) = true ∧ istGrosskahlhieb 51 392 (51 * 392) = false ∧
     istGrosskahlhieb 400 51 (400 * 51) = true ∧ istGrosskahlhieb 100 200 (100 * 200) = false ∧ istGrosskahlhieb 100 201 (100 * 201) = true := by decide
 
