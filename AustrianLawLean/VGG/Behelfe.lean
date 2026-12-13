@@ -87,7 +87,9 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
   nicht entschieden ist, behauptet das Modell nicht. `behelfeW` gibt je Behelf ja, nein oder offen, `behelfeFeststehend`
   die Behelfe, die feststehen, `behelfeOffen` die, die von der Wertung abhängen. Die Unmöglichkeit bleibt eine Tatsache
   (`Bool`), und sie schlägt eine offene Unverhältnismäßigkeit: Eine unmögliche Abhilfe ist nicht wählbar,
-  gleichgültig wie die Aufwandsfrage ausgeht.
+  gleichgültig wie die Aufwandsfrage ausgeht. Verbesserung und Austausch sind auf der unabhängigen Eingabe (dem Paar der beiden Lagen)
+  exakt (`behelfeW_einzelabhilfe_exakt`, Paket H1, #851); dass die zwei Felder `unverhaeltnismaessigImVergleich` rechtlich nicht beide
+  `ja` sein können, ist in der Eingabe nicht ausgedrückt und macht `behelfeW` dort gröber als die Supervaluation (#806).
 * **Auch die Gründe des Abs 4 Z 1 und Z 3 sind Wertungen (AP 209c Gruppe 7; `Sekundaergruende.vorhanden`, `vorhanden_wie_bisher`,
   `vorhanden_monoton_exakt`, `behelfeW_gruende_monoton`, `behelfeW_gruende_exakt`):** „derart schwerwiegend, dass eine sofortige Preisminderung oder
   Vertragsauflösung gerechtfertigt ist“ (Z 1, `sofortWegenSchwere`) und „nach den Umständen offensichtlich ist, dass der Unternehmer
@@ -714,6 +716,25 @@ theorem behelfeW_gruende_exakt (mangel gf : Bool) (v a : Abhilfelage) :
   cases mangel
   · exact ⟨exakt_konstant_entschieden _ (by decide), exakt_konstant_entschieden _ (by decide)⟩
   · exact ⟨vorhanden_exakt, Grundlagen.WertungSchnittstelle.Exakt.ofBool_und (!gf) vorhanden_exakt⟩
+
+/-- **Satz (Exaktheit, Verbesserung und Austausch auf der unabhängigen Eingabe, Paket H1, Issue #851 Stufe 1):** Auf dem Paar der beiden
+    Abhilfelagen mit **unabhängigen** Wertungen (die `Verfeinerbar`-Instanz des Paares lässt jede Belegung zu) ist die Verbesserung
+    offen genau dann, wenn zwei Verfeinerungen verschieden ausgehen, ebenso der Austausch: Jeder Behelf liest nur seine eigene Lage
+    (`waehlbar_exakt`), die andere bleibt in beiden Verfeinerungen gleich. **Annahme:** Die Abhängigkeit der beiden Felder
+    `unverhaeltnismaessigImVergleich` (§ 12 Abs 2 Satz 2 VGG: „verglichen mit der anderen Abhilfe“; beide Abhilfen können nicht zugleich
+    gegenüber der anderen unverhältnismäßig aufwendig sein, also nicht beide `ja`) ist in der Eingabe nicht ausgedrückt. Mit ihr wäre das
+    Feld der einen Abhilfe `nein`, sobald das der anderen `ja` ist, und `behelfeW` bei offenem Feld gröber als die Supervaluation (offen
+    statt feststehend). Das Modell verlangt die Abhängigkeit nicht, sie liegt beim Aufrufer; eine Summe mit vier Werten ist nicht gebaut
+    (#806, bei einer Vertiefung des VGG). Preisminderung und Auflösung sind davon nicht betroffen (`behelfeW_gruende_exakt`). -/
+theorem behelfeW_einzelabhilfe_exakt (mangel gf : Bool) (g : Sekundaergruende) :
+    Grundlagen.WertungSchnittstelle.Exakt
+      (fun p : Abhilfelage × Abhilfelage => behelfeW mangel p.1 p.2 g gf .verbesserung) ∧
+    Grundlagen.WertungSchnittstelle.Exakt
+      (fun p : Abhilfelage × Abhilfelage => behelfeW mangel p.1 p.2 g gf .austausch) := by
+  cases mangel
+  · exact ⟨exakt_konstant_entschieden _ (by decide), exakt_konstant_entschieden _ (by decide)⟩
+  · exact ⟨Grundlagen.WertungSchnittstelle.Exakt.fst abhilfelage_verfeinert_refl waehlbar_exakt,
+      Grundlagen.WertungSchnittstelle.Exakt.snd abhilfelage_verfeinert_refl waehlbar_exakt⟩
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 

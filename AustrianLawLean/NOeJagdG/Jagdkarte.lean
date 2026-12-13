@@ -89,6 +89,16 @@ Norm heißt im RIS „JagdG NÖ 1974“, mit dem Titel „NÖ Jagdgesetz 1974“
 * **VwGH 2013/03/0071** (23. 10. 2013, ECLI:AT:VWGH:2013:2013030071.X01, Stammrechtssatz): Für die zweite Alternative der
   Z 12 reichten Bestrafungen wegen zweier selbständig zu beurteilender Straftaten aus. Das Modell setzt das nicht um,
   sondern nimmt das Ergebnis der Prüfung als Parameter `weidgerechtigkeitVerletzt`.
+* **Z 11 Satz 2, Höchstdauer bis zur Tilgung** (Paket H1, Entscheidung 13. 12. 2026, #844; `ris.py judikatur "JagdG NÖ 1974 §61"
+  --gericht Vwgh --anzahl 50 --text`, Rechtssätze gelesen): **VwGH 2007/03/0178** (15. 11. 2007; ECLI:AT:VWGH:2007:2007030178.X03,
+  Rechtssatz): Weil nach § 61 Abs 1 Z 11 „ausdrücklich vorgesehen ist, dass die Ausstellung der Jagdkarte bis zur Tilgung der Verurteilung
+  verweigert werden kann“, gelte für diesen Fall nicht die Höchstdauer von fünf Jahren (Z 13); das lasse sich „schon auf Grund der im
+  Tilgungsgesetz je nach Strafausmaß teilweise auch deutlich längeren Tilgungsfristen nicht nachvollziehen“. Im Rechtssatz
+  ECLI:AT:VWGH:2007:2007030178.X04 spricht der VwGH von der „höchstzulässigen Entzugsdauer nach § 61 Abs 1 Z 11 NÖ Jagdgesetz 1974“ und
+  ihrer Anknüpfung „an der Tilgungsfrist“; es könne erforderlich sein, die Ausstellung „während der gesamten Tilgungsfrist“ zu verweigern.
+  Satz 2 bestimmt also die **Höchstdauer** der Verweigerung nach Satz 1, nicht einen eigenen Grund. Ob Satz 2 ein eigenes Ermessen
+  ohne die Voraussetzung des Satzes 1 gibt, beantworten die Rechtssätze nicht; das Modell liest Satz 2 nur als Höchstdauer
+  (Annahme, unter „Nicht modelliert“ die Tilgungsfrist selbst).
 
 ## Befunde
 
@@ -114,6 +124,12 @@ Norm heißt im RIS „JagdG NÖ 1974“, mit dem Titel „NÖ Jagdgesetz 1974“
   setze „ausschließlich an der rechtskräftigen Verurteilung“ an, und grenzt sie damit von der Bindung an das Waffenverbot (Z 2) ab; zur
   Klausel „sofern und solange dies … erforderlich erscheint“ äußert er sich nicht, sie bleibt Teil des Wortlauts.
 
+* **Z 11 Satz 2 ist die Höchstdauer, nicht Teil von `ausstellbarW` (Paket H1, #844):** `z11W`, `grundW`, `ausstellbarW` und `entziehenW`
+  setzen Z 11 **Satz 1** um („sofern und solange dies wegen der Art der strafbaren Handlung und der Persönlichkeit des Verurteilten erforderlich
+  erscheint“). Satz 2 („kann bis zur Tilgung der Verurteilung verweigert werden“) sagt, wie lange die Verweigerung nach Satz 1 höchstens
+  dauern kann (VwGH 2007/03/0178, Rechtsprechung oben); die Tilgungsfrist (TilgG) ist nicht modelliert. `rechtskraeftigVerurteilt` ist ein
+  Pflichtfeld: Wer die Verurteilung nicht angibt, bekommt einen Fehler, nicht still »nicht verurteilt«.
+
 * **Die Gründe als Liste `(festgestellt, offen)` (Paket F2, Issue #843, `gruendeW`, `gruendeW_fest_gdw`, `gruendeW_monoton`,
   `gruendeW_exakt`, `gruendeW_beispiele`):** `gruendeOhneZ11` lässt den Wertungsgrund Z 11 weg; ob die Liste leer ist, sagt deshalb nicht,
   ob ein Verweigerungsgrund vorliegt. `gruendeW` ergänzt die Liste zu einem Paar: die festgestellten Gründe (`gruendeOhneZ11` und Z 11,
@@ -137,6 +153,8 @@ abgefragt). „Gerechnet vom Zeitpunkt der Ausfolgung“ (§ 59 Abs 3) ist als �
   Überprüfung alle fünf Jahre (§ 61 Abs 3), Wirkung für Ausländer (§ 58 Abs 7), Jagdgastkarten-Ausstellung durch den
   Landesjagdverband und Eintragungen (§ 59 Abs 2, 4).
 * Ob ein Verweigerungsgrund der Z 5 bis 14 vorliegt (Würdigung des Einzelfalls); Dauer innerhalb der Grenzen (Behörde).
+* Die Tilgungsfrist der Verurteilung als Höchstdauer der Verweigerung nach Z 11 (Satz 2; Tilgungsgesetz 1972, die Frist hängt vom Strafausmaß
+  ab) und ein eigenes Ermessen aus Satz 2 ohne die Voraussetzung des Satzes 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -153,8 +171,9 @@ def mindestalter : Nat := 16
 def zustimmungBis : Nat := 18
 
 /-- Angaben zur Bewerberin oder zum Bewerber. Wahr bedeutet jeweils: Der Umstand liegt vor. Die Voreinstellung
-    ist der unauffällige Bewerber mit bezahlter Abgabe und nachgewiesener Eignung, ohne Verurteilung; die Erforderlichkeit der
-    Verweigerung nach Z 11 ist eine Wertung und steht auf `offen`. -/
+    ist der unauffällige Bewerber mit bezahlter Abgabe und nachgewiesener Eignung; die rechtskräftige Verurteilung (Z 11) ist eine
+    Tatsache **ohne Voreinstellung** (Pflichtfeld, Paket H1), die Erforderlichkeit der Verweigerung nach Z 11 eine Wertung und steht auf
+    `offen`. -/
 structure Bewerber where
   /-- Geburtsdatum. -/
   geb : Datum
@@ -183,8 +202,9 @@ structure Bewerber where
   ueberlassung : Bool := false
   /-- Z 10: Die Jagdkarte wurde in Niederösterreich oder einem anderen Bundesland entzogen, Entziehungsdauer läuft. -/
   entzogen : Bool := false
-  /-- Z 11: wegen einer gerichtlich strafbaren Handlung rechtskräftig verurteilt (Tatsache). -/
-  rechtskraeftigVerurteilt : Bool := false
+  /-- Z 11 Satz 1: wegen einer gerichtlich strafbaren Handlung rechtskräftig verurteilt (Tatsache; Pflichtfeld ohne Voreinstellung). Die
+      Tilgung der Verurteilung (Satz 2, Höchstdauer) ist nicht modelliert: Wer getilgt ist, gibt `false` an. -/
+  rechtskraeftigVerurteilt : Bool
   /-- Z 11: Die Verweigerung erscheint wegen der Art der strafbaren Handlung und der Persönlichkeit des Verurteilten erforderlich.
       Eine Wertung, kein Faktum; Voreinstellung offen (ohne Verurteilung ohne Wirkung). -/
   verurteilungErforderlich : Wertung := .offen
@@ -233,9 +253,11 @@ def z11W (b : Bewerber) : Wertung :=
 def grundW (b : Bewerber) (stichtag : Datum) : Wertung :=
   Wertung.oder (Wertung.ofBool !(gruendeOhneZ11 b stichtag).isEmpty) (z11W b)
 
-/-- § 58 Abs 3 mit § 61 Abs 1: Die Jagdkarte darf ausgestellt werden, wenn kein Verweigerungsgrund vorliegt
+/-- § 58 Abs 3 mit § 61 Abs 1 **nach Satz 1 der Z 11**: Die Jagdkarte darf ausgestellt werden, wenn kein Verweigerungsgrund vorliegt
     (die Voraussetzungen des § 58 Abs 3 Z 1 und 2 sind Grund Z 1). `ja` ausstellbar, `nein` nicht, `offen` hängt an der
-    Erforderlichkeit der Z 11 (nie „ausstellbar“). -/
+    Erforderlichkeit der Z 11 (nie „ausstellbar“). Satz 2 der Z 11 („kann bis zur Tilgung der Verurteilung verweigert werden“) ist die
+    Höchstdauer der Verweigerung nach Satz 1 (VwGH 2007/03/0178) und nicht modelliert: Die Antwort gilt, solange die Verurteilung nicht
+    getilgt ist (`rechtskraeftigVerurteilt` ist dann `false`). -/
 def ausstellbarW (b : Bewerber) (stichtag : Datum) : Wertung := Wertung.nicht (grundW b stichtag)
 
 /-- § 62: Die Behörde hat die Jagdkarte einer Inhaberin oder eines Inhabers zu entziehen (für ungültig zu erklären und
@@ -252,7 +274,9 @@ def mindestdauer : Grund → Option Nat
   | _ => some 0
 
 /-- § 61 Abs 1 Z 12 und Z 13: Höchstdauer fünf Jahre (Z 12 ab Rechtskraft der letzten Bestrafung); die anderen Gründe
-    haben keine Höchstdauer im Gesetz (`none`; Z 2, 2a, 10 und 14: Dauer des Verbots, der Entziehung, des Ausschlusses). -/
+    haben keine Höchstdauer in Jahren im Gesetz (`none`; Z 2, 2a, 10 und 14: Dauer des Verbots, der Entziehung, des Ausschlusses; Z 11
+    Satz 2: bis zur Tilgung der Verurteilung, eine Frist nach dem Tilgungsgesetz, die vom Strafausmaß abhängt und hier nicht modelliert
+    ist; kein Wert von fünf Jahren: VwGH 2007/03/0178). -/
 def hoechstdauer : Grund → Option Nat
   | .z12 | .z13 => some 5
   | _ => none
@@ -316,7 +340,7 @@ def gastkarteGueltig (d : Dauer) (tage : Nat) : Bool := decide (tage < d.tage)
 def hoechstdauerUntersagung : Nat := 3
 
 /-- Ein unauffälliger Bewerber, geboren am 1. 1. 2000. -/
-def beispiel : Bewerber := { geb := ⟨2000, 1, 1⟩ }
+def beispiel : Bewerber := { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := false }
 
 /-- Stichtag der Beispiele. -/
 def stichtag : Datum := ⟨2026, 12, 5⟩
@@ -350,7 +374,7 @@ theorem unter_sechzehn_nie (b : Bewerber) (st : Datum)
     bietet, bekommt die Jagdkarte genau dann, wenn der gesetzliche Vertreter zustimmt oder eine waffenrechtliche
     Ausnahmebewilligung vorliegt. Geboren am 1. 6. 2010, Stichtag 5. 12. 2026: 16 Jahre. -/
 theorem jugendliche_zustimmung (z a : Bool) :
-    ausstellbarW { geb := ⟨2010, 6, 1⟩, zustimmungVertreter := z, ausnahmebewilligung := a } stichtag
+    ausstellbarW { geb := ⟨2010, 6, 1⟩, rechtskraeftigVerurteilt := false, zustimmungVertreter := z, ausnahmebewilligung := a } stichtag
       = Wertung.ofBool (z || a) := by
   cases z <;> cases a <;> decide
 
@@ -366,6 +390,24 @@ theorem waffenverbot_entzieht_immer (b : Bewerber) (st : Datum) (h : b.waffenver
 theorem mindestdauer_nie_ueber_hoechstdauer (g : Grund) (m h : Nat)
     (hm : mindestdauer g = some m) (hh : hoechstdauer g = some h) : m ≤ h := by
   cases g <;> simp_all [mindestdauer, hoechstdauer] <;> omega
+
+/-- Die Dauern nach dem Gesetz, Grund für Grund (§ 61 Abs 1 Z 12 und Z 13: höchstens fünf Jahre; Z 11 Satz 2: bis zur Tilgung, also **keine**
+    Höchstdauer in Jahren und vor allem nicht fünf, VwGH 2007/03/0178; Abs 2: Mindestdauer ein Jahr für Z 8, 9, 12 und 13, für Z 11 und die
+    anderen ausgenommenen Fälle keine). `none` heißt »nicht modelliert«, nicht »unbegrenzt«; Z 1 hat keine Mindestdauer im Modell. -/
+theorem dauern_beispiele :
+    hoechstdauer .z12 = some 5 ∧ hoechstdauer .z13 = some 5 ∧ hoechstdauer .z11 = none ∧ hoechstdauer .z8 = none ∧
+    hoechstdauer .z2 = none ∧ hoechstdauer .z10 = none ∧ hoechstdauer .z14 = none ∧
+    mindestdauer .z8 = some 1 ∧ mindestdauer .z9 = some 1 ∧ mindestdauer .z12 = some 1 ∧ mindestdauer .z13 = some 1 ∧
+    mindestdauer .z11 = some 0 ∧ mindestdauer .z10 = some 0 ∧ mindestdauer .z14 = some 0 ∧ mindestdauer .z1 = none := by
+  decide
+
+/-- Altersgrenze der Zustimmung beidseitig (§ 61 Abs 1 Z 4): Wer am Stichtag (5. 12. 2026) genau 18 Jahre alt ist (geboren am 5. 12. 2008),
+    braucht keine Zustimmung mehr; wer erst 17 ist (geboren am 6. 12. 2008), braucht sie (mit Zustimmung kein Grund). -/
+theorem zustimmung_grenze_achtzehn :
+    gruendeOhneZ11 { beispiel with geb := ⟨2008, 12, 5⟩ } stichtag = [] ∧
+    gruendeOhneZ11 { beispiel with geb := ⟨2008, 12, 6⟩ } stichtag = [.z4] ∧
+    gruendeOhneZ11 { beispiel with geb := ⟨2008, 12, 6⟩, zustimmungVertreter := true } stichtag = [] := by
+  decide
 
 /-- Beispiele für die Eignung: Prüfung vor 20 Jahren genügt, vor 21 nicht; Kartenbesitz vor 15 Jahren genügt dann. -/
 example :
@@ -482,15 +524,15 @@ theorem grundW_monoton_exakt (st : Datum) :
     Mit `ja` ist sie zu verweigern, mit `nein` nicht. Ohne Verurteilung spielt die Wertung keine Rolle (`ja`, auch bei offener
     Erforderlichkeit); ein anderer feststehender Grund (Waffenverbot) schlägt die offene Wertung (`nein`). -/
 theorem jagdkarte_offen_beispiele :
-    ({ geb := ⟨2000, 1, 1⟩ } : Bewerber).verurteilungErforderlich = .offen ∧
-    ausstellbarW { geb := ⟨2000, 1, 1⟩ } stichtag = .ja ∧
+    ({ geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := false } : Bewerber).verurteilungErforderlich = .offen ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := false } stichtag = .ja ∧
     ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .offen ∧
     entziehenW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .offen ∧
     ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .ja } stichtag = .nein ∧
     entziehenW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .ja } stichtag = .ja ∧
     ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .nein } stichtag = .ja ∧
     entziehenW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .nein } stichtag = .nein ∧
-    ausstellbarW { geb := ⟨2000, 1, 1⟩, verurteilungErforderlich := .ja } stichtag = .ja ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := false, verurteilungErforderlich := .ja } stichtag = .ja ∧
     ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = .nein ∧
     ausstellbarW { geb := ⟨2011, 6, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .nein := by
   decide
@@ -635,15 +677,15 @@ theorem gruendeW_offen_von_zwei (st : Datum) {b b1 b2 : Bewerber} {g : Grund}
     (`grundW` ist `ja`; `gruendeOhneZ11` allein zeigte nur Z 2). Mit `ja` steht Z 11 fest, mit `nein` fehlt er; ohne Verurteilung
     spielt die Wertung keine Rolle; unter 16 steht Z 3 fest. -/
 theorem gruendeW_beispiele :
-    gruendeW { geb := ⟨2000, 1, 1⟩ } stichtag = ([], []) ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := false } stichtag = ([], []) ∧
     gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = ([], [.z11]) ∧
     grundW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .offen ∧
     gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = ([.z2], [.z11]) ∧
     grundW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = .ja ∧
     gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .ja } stichtag = ([.z11], []) ∧
     gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .nein } stichtag = ([], []) ∧
-    gruendeW { geb := ⟨2000, 1, 1⟩, verurteilungErforderlich := .ja } stichtag = ([], []) ∧
-    gruendeW { geb := ⟨2011, 6, 1⟩ } stichtag = ([.z3], []) ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := false, verurteilungErforderlich := .ja } stichtag = ([], []) ∧
+    gruendeW { geb := ⟨2011, 6, 1⟩, rechtskraeftigVerurteilt := false } stichtag = ([.z3], []) ∧
     gruendeW { geb := ⟨2000, 1, 1⟩, abgabeEntrichtet := false, waffenverbot := true, rechtskraeftigVerurteilt := true,
                verurteilungErforderlich := .ja } stichtag = ([.z1, .z2, .z11], []) := by
   decide

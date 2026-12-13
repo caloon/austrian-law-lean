@@ -101,8 +101,8 @@ theorem max_gastkarte :
     Oberösterreich: Jagdkarte ja, aber allein jagen nicht; mit Begleitperson ja. Jagdgewehr der Kategorie B: Besitz verboten;
     Kategorie C mit Bewilligung nach § 11 Abs 2 WaffG nicht. -/
 theorem lukas_jagdkarte :
-    NOeJagdG.Jagdkarte.ausstellbarW { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := true } stichtag = .ja ∧
-    NOeJagdG.Jagdkarte.ausstellbarW { geb := ⟨2009, 3, 1⟩ } stichtag = .nein ∧
+    NOeJagdG.Jagdkarte.ausstellbarW { geb := ⟨2009, 3, 1⟩, rechtskraeftigVerurteilt := false, zustimmungVertreter := true } stichtag = .ja ∧
+    NOeJagdG.Jagdkarte.ausstellbarW { geb := ⟨2009, 3, 1⟩, rechtskraeftigVerurteilt := false } stichtag = .nein ∧
     OoeJagdG.Jagdkarte.ausstellbar { geb := ⟨2009, 3, 1⟩ } stichtag = true ∧
     OoeJagdG.Jagdkarte.darfJagen { legitimation := true, erlaubnisschein := true, volljaehrig := false } = false ∧
     OoeJagdG.Jagdkarte.darfJagen
@@ -119,10 +119,10 @@ theorem lukas_jagdkarte :
     Voreinstellung `offen` wäre der letzte Fall `offen` statt `nein`, der Waffenverbotsfall bliebe `ja`. -/
 theorem franz_waffenverbot :
     WaffG.Waffenverbot.mussVerbieten false [{ kategorie := .z1GewaltOderGemeingefahr }] = true ∧
-    NOeJagdG.Jagdkarte.entziehenW { geb := ⟨1975, 4, 12⟩, waffenverbot := true } stichtag = .ja ∧
+    NOeJagdG.Jagdkarte.entziehenW { geb := ⟨1975, 4, 12⟩, rechtskraeftigVerurteilt := false, waffenverbot := true } stichtag = .ja ∧
     OoeJagdG.Jagdkarte.zuEntziehen { geb := ⟨1975, 4, 12⟩, waffenverbot := true } stichtag = true ∧
     WaffG.Waffenverbot.mussVerbieten false [{ kategorie := .sonstiges }] = false ∧
-    NOeJagdG.Jagdkarte.entziehenW { geb := ⟨1975, 4, 12⟩ } stichtag = .nein := by
+    NOeJagdG.Jagdkarte.entziehenW { geb := ⟨1975, 4, 12⟩, rechtskraeftigVerurteilt := false } stichtag = .nein := by
   decide
 
 /-- Teil 5: Der Jagdschaden, den Max anrichtet: Franz ersetzt ihn nach § 101 Abs 1 Z 1 NÖ JG. Die Haftung für Besorgungsgehilfen

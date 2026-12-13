@@ -88,7 +88,7 @@ def laengsteGastkarteTage (land : Bundesland) : Option Nat :=
     entschieden; `ja` heißt ausgestellt. -/
 def jagdkarteAusstellbar (land : Bundesland) (geb stichtag : Datum) (waffenverbot : Bool) : Option Bool :=
   match land with
-  | .niederoesterreich => some (decide (NOeJagdG.Jagdkarte.ausstellbarW { geb := geb, waffenverbot := waffenverbot } stichtag = .ja))
+  | .niederoesterreich => some (decide (NOeJagdG.Jagdkarte.ausstellbarW { geb := geb, rechtskraeftigVerurteilt := false, waffenverbot := waffenverbot } stichtag = .ja))
   | .oberoesterreich => some (OoeJagdG.Jagdkarte.ausstellbar { geb := geb, waffenverbot := waffenverbot } stichtag)
   | _ => none
 
@@ -135,7 +135,7 @@ theorem waffenverbot_sperrt_beide (geb stichtag : Datum) :
     jagdkarteAusstellbar .niederoesterreich geb stichtag true = some false ∧
     jagdkarteAusstellbar .oberoesterreich geb stichtag true = some false := by
   refine ⟨?_, ?_⟩
-  · have := (NOeJagdG.Jagdkarte.waffenverbot_entzieht_immer { geb := geb, waffenverbot := true } stichtag rfl).1
+  · have := (NOeJagdG.Jagdkarte.waffenverbot_entzieht_immer { geb := geb, rechtskraeftigVerurteilt := false, waffenverbot := true } stichtag rfl).1
     simp [jagdkarteAusstellbar, this]
   · have := (OoeJagdG.Jagdkarte.waffenverbot_verweigert_immer { geb := geb, waffenverbot := true } stichtag rfl).1
     simp [jagdkarteAusstellbar, this]
