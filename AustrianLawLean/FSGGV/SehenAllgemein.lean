@@ -126,6 +126,10 @@ example : glaeserInnerhalb ⟨32, 24, 0, 0⟩ = true ∧ glaeserInnerhalb ⟨24,
     glaeserInnerhalb ⟨-32, -24, 0, 0⟩ = true := by
   decide
 
+/-- Ein einzelnes Vorzeichen lässt sich nicht umkehren (Grenze von `glaeserInnerhalb_negieren`): +2 D rechts und +2 D links genügt, -2 D rechts und +2 D links nicht (Differenz 4 D, in Viertel-Dioptrien). -/
+example : glaeserInnerhalb ⟨8, 8, 0, 0⟩ = true ∧ glaeserInnerhalb ⟨-8, 8, 0, 0⟩ = false := by
+  decide
+
 /-- § 8 Abs 2: Bei festgestellten Bedenken auf Grund der bisherigen Verwendung von Sehbehelfen gilt die Eignung nie als gegeben, gleich welche der drei Alternativen vorliegt. -/
 theorem korrekturGruppe2_nein (gl : Glaeser) (f k : Wertung) :
     korrekturGruppe2 .nein gl f k = .nein := by

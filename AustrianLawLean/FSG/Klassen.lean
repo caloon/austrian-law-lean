@@ -548,7 +548,7 @@ example :
     klasseBMitAbs1a 4000 24 v = true ∧ klasseBMitAbs1a 4000 23 v = false ∧ klasseBMitAbs1a 3800 30 v = true := by
   decide
 
-/-- § 2 Abs 1 Z 5 lit c (ausgewiesen: Entfaltung von `a1MitB`, Eigenschaft des Modells): Die A1-Berechtigung mit Klasse B ist in den Monaten des Besitzes monoton; fehlt eine der drei weiteren Voraussetzungen (in der Probezeit, ohne praktische Ausbildung, ohne Code 111), gibt es sie für keine Besitzdauer. Die Negativklauseln gelten für alle Werte der übrigen Parameter. -/
+/-- § 2 Abs 1 Z 5 lit c (ausgewiesen: Entfaltung von `a1MitB`, Eigenschaft des Modells): Die A1-Berechtigung mit Klasse B ist in den Monaten des Besitzes monoton. Dass sie ohne eine der drei weiteren Voraussetzungen für keine Besitzdauer besteht, sagt der eigene Satz `a1_mit_b_ohne_voraussetzung`. -/
 theorem a1_mit_b_allgemein (n n' : Nat) (p a c : Bool) (h : n ≤ n') (hh : a1MitB n p a c = true) :
     a1MitB n' p a c = true := by
   simp only [a1MitB] at hh ⊢
