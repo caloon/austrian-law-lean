@@ -231,7 +231,7 @@ prüfbar und aussagekräftig** ist:
    `verify/check_seitengroesse.sh --aktualisieren` schreibt die Liste neu (nur Senken, Seiten fallen heraus, nie eine Aufnahme und nie
    eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Gewollte Ausnahme:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` sind absichtlich groß (volle Beispiele, Haralds Entscheidung 12./13. 12. 2026, #922 „not planned“); sie bleiben mit ihrer Größe in der Liste und werden nicht zerlegt. **Sitzungsprotokoll `plan`:**
    `plan.html` wächst mit jedem Eintrag in `PLAN.md`; ein harter Ratchet schlüge bei jeder Ergänzung an. Sie steht deshalb unter `"wachsend"`
-   in `verify/seitengroesse.json` mit einer **Obergrenze** (220 KB) und einer Begründung und darf bis dahin wachsen. Das Gate meldet, wenn die
+   in `verify/seitengroesse.json` mit einer **Obergrenze** (182 KB, gesenkt am 13. 12. 2026, #921) und einer Begründung und darf bis dahin wachsen. Das Gate meldet, wenn die
    Reserve unter 5 % liegt; dann erledigte Arbeitspakete nach `plan-archiv/` auslagern (Abschnitt 2, Quelle B Nr. 3) oder die Seite zerlegen
    (#919). Die Obergrenze hebt nur ein Mensch oder Agent von Hand an (bewusst, mit neuer Begründung im selben Commit); `--aktualisieren` ändert
    sie nie. Dieses Feld ist nur für Sitzungsprotokolle gedacht, nicht für Seiten, die Inhalt sammeln (Fälle, Fragen, Befunde: zerlegen). Zerlegt sind bisher
