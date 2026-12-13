@@ -88,8 +88,8 @@ theorem frage_kuendigung_praemienerhoehung :
 
 open KHVG.Laufzeit in
 open KHVG.LaufzeitAllaussagen in
-/-- **Frage:** Mein Kfz-Haftpflichtvertrag hat am 15. März 2026 begonnen. Ist meine schriftliche Kündigung zum Vertragsende am
-    28. Februar 2027 noch rechtzeitig? **Antwort:** Ja, nach beiden Lesarten (Issue #77, `KHVG/Laufzeit.lean`, Annahme 2). Das Vertragsende ist
+/-- **Frage:** Mein Kfz-Haftpflichtvertrag hat am 15. März 2026 begonnen. Ist meine schriftliche Kündigung zum Vertragsende noch
+    rechtzeitig, wenn ich sie am 28. Februar 2027 erkläre? **Antwort:** Ja, nach beiden Lesarten (Issue #77, `KHVG/Laufzeit.lean`, Annahme 2). Das Vertragsende ist
     der 1. April 2027, 0 Uhr (§ 14 Abs 1 Z 2 KHVG); der 28. Februar 2027 ist nach der strengeren Lesart des Modells der letzte rechtzeitige
     Tag; für den 1. März 2027 siehe die nächste Frage. Allgemein (`kuendigung_zum_ablauf_gdw`): Beginnt der Vertrag nicht an einem Monatsersten,
     ist der letzte Tag das Ende des elften Monats nach dem Beginnmonat (Beginn im März 2026: Ende Februar 2027; Beginn im Jänner 2026: Ende
@@ -133,8 +133,9 @@ theorem frage_praemienerhoehung_vier_wochen :
 open KHVG.Laufzeit in
 open KHVG.LaufzeitAllaussagen in
 /-- **Frage:** Mein Vertrag hat am 29. Februar 2024 begonnen. Darf die Versicherung die Prämie nach einer Anpassungsklausel schon am
-    28. Februar 2025 erhöhen? **Antwort:** Ja, im Modell: Das Jahr des § 14b Abs 2 KHVG ist ein Kalenderjahr mit Klemmregel; der
-    29. Februar 2024 plus ein Jahr ist der 28. Februar 2025, 365 Tage später. Früher, am 27. Februar 2025, nicht; nie weniger als
+    28. Februar 2025 erhöhen? **Antwort:** Ja, nach der Lesart des Modells: Es rechnet das Jahr des § 14b Abs 2 KHVG mit `Grundlagen.Datum.plusJahre`; der
+    29. Februar 2024 plus ein Jahr ist der 28. Februar 2025, 365 Tage später. Ließe man das Jahr erst mit dem 28. Februar 2025 enden,
+    wäre die Erhöhung erst am 1. März 2025 zulässig; das Gesetz sagt es nicht ausdrücklich (`KHVG/LaufzeitAllaussagen.lean`, Dateikopf). Früher, am 27. Februar 2025, nicht; nie weniger als
     365 Tage nach Beginn (`anpassung_abstand_beginn`) oder der letzten Erhöhung (`anpassung_abstand`, `anpassung_abstand_scharf`). -/
 theorem frage_anpassung_schaltjahr :
     anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = true ∧

@@ -30,7 +30,10 @@ Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`;
 * **Anpassungsklausel (§ 14b Abs 2):** Was an einem Tag zulässig ist, ist es auch an jedem späteren (`anpassung_monoton`); zwischen
   zwei Erhöhungen (`anpassung_abstand`) und nach dem Versicherungsbeginn (`anpassung_abstand_beginn`, auch für die erste Erhöhung) liegen
   mindestens 365 Tage; die Grenze ist scharf
-  (`anpassung_abstand_scharf`: Beginn am 29. Februar 2024, Erhöhung am 28. Februar 2025).
+  (`anpassung_abstand_scharf`: Beginn am 29. Februar 2024, Erhöhung am 28. Februar 2025). Dabei folgt das Modell einer **Lesart**
+  (`KHVG.Laufzeit.anpassungZulaessig`): Das „Jahr“ des § 14b Abs 2 wird mit `Grundlagen.Datum.plusJahre` gerechnet, der Jahrestag selbst gilt
+  schon als „nach einem Jahr“, und ein Beginn am 29. Februar hat seinen Jahrestag am 28. Februar des Folgejahres. Wer das Jahr ab dem 29. Februar erst mit dem
+  28. Februar enden lässt, käme auf den 1. März; das sagt § 14b Abs 2 nicht ausdrücklich (RIS, Justiz, Norm „KHVG §14b“ und „KHVG 1994 §14b“ am 13. 12. 2026: keine Treffer).
 
 ## Nicht bewiesen
 
@@ -395,8 +398,9 @@ theorem anpassung_monoton (b : Datum) (l : Option Datum) (e e' : Datum) (h : e.t
     exact ⟨Nat.le_trans hz.1 h, Nat.le_trans hz.2 h⟩
 
 /-- **Mindestens 365 Tage (§ 14b Abs 2 KHVG):** Nach einer zulässigen Erhöhung an einem Tag `e`, der nach der letzten Erhöhung `l` und dem
-    Versicherungsbeginn `b` zulässig ist, liegen mindestens 365 Tage zwischen `l` und `e` und zwischen `b` und `e`. Das „Jahr“ des Gesetzes
-    ist ein Kalenderjahr mit Klemmregel (29. Februar zum 28. Februar) und daher nicht immer 366 Tage lang. -/
+    Versicherungsbeginn `b` zulässig ist, liegen mindestens 365 Tage zwischen `l` und `e` und zwischen `b` und `e`. Das „Jahr“ rechnet das
+    Modell mit `Grundlagen.Datum.plusJahre` (Lesart: der 29. Februar rückt auf den 28. Februar des Folgejahres, siehe Dateikopf); 365 Tage hat ein Jahr ohne
+    29. Februar, die Grenze wird erreicht (`anpassung_abstand_scharf`). -/
 theorem anpassung_abstand (b l e : Datum) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
     (hl : l.gueltig = true) (hl2 : 2000 ≤ l.jahr) (hz : anpassungZulaessig b (some l) e = true) :
     Grundlagen.Datum.toTag b + 365 ≤ e.toTag ∧ Grundlagen.Datum.toTag l + 365 ≤ e.toTag := by

@@ -70,8 +70,10 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
   geschütztem Grund zu einem anderen Zweck benutzt (§ 10 Abs 2), bis 5 000 Euro.
 * **Allgemeine Sätze zur Suche (`delikt_gdw_verboten`, `beide_verbote_schwereres_delikt`, `suche_verfall_gdw_abs1`,
   `bewilligt_kein_delikt`):** Für jede Nachforschung stellt das Modell genau dann ein Delikt fest, wenn § 10 Abs 1
-  oder 2 verletzt ist; bei beiden Verstößen wählt es (Lesart) die Nachforschung mit dem höheren Höchstbetrag; der
-  Verfall kommt nur bei einem Verstoß gegen Abs 1 in Betracht; mit Bewilligung gibt es nie ein Delikt.
+  oder 2 verletzt ist; bei beiden Verstößen nennt es nur die Nachforschung (höherer Höchstbetrag; Vereinfachung
+  des Modells: ob daneben die Verwendung des Geräts nach Abs 4 Z 5 gesondert zu bestrafen ist, § 22 VStG, oder
+  darin aufgeht, entscheidet es nicht); der Verfall kommt nur bei einem Verstoß gegen Abs 1 in Betracht; mit
+  Bewilligung gibt es nie ein Delikt.
   `hoechstCent_schranken` und `abs9_antiton` gelten für alle Delikte bzw. alle Zeiträume.
 * **Absolute Grenze (`nach_fuenf_jahren_nicht_mehr`):** Nach fünf Jahren (60 Monate) seit Beendigung der Tat
   ist die Verfolgung nach Abs 9 jedenfalls ausgeschlossen; der Beginn der Frist ab Kenntnis des
@@ -270,8 +272,11 @@ theorem delikt_gdw_verboten (n : Bodenfunde.Nachforschung) :
   unfold deliktFuerSuche Bodenfunde.verboten
   cases h1 : Bodenfunde.verbotenAbs1 n <;> cases h2 : Bodenfunde.verbotenAbs2 n <;> simp
 
-/-- Allgemein (Lesart): Treffen Abs 1 und Abs 2 des § 10 zusammen, wählt das Modell die Nachforschung
-    ohne Bewilligung (§ 37 Abs 3), also das Delikt mit dem höheren Höchstbetrag (25 400 gegen 5 000 Euro). -/
+/-- Allgemein: Treffen Abs 1 und Abs 2 des § 10 zusammen, nennt `deliktFuerSuche` nur die Nachforschung
+    ohne Bewilligung (§ 37 Abs 3 Z 2), also das Delikt mit dem höheren Höchstbetrag (25 400 gegen 5 000 Euro).
+    Das ist eine Vereinfachung des Modells, keine Aussage über das Zusammentreffen: Ob daneben die Verwendung
+    des Metallsuchgeräts nach § 37 Abs 4 Z 5 gesondert zu bestrafen ist (§ 22 VStG) oder darin aufgeht,
+    entscheidet das Modell nicht. -/
 theorem beide_verbote_schwereres_delikt (n : Bodenfunde.Nachforschung)
     (h1 : Bodenfunde.verbotenAbs1 n = true) (_h2 : Bodenfunde.verbotenAbs2 n = true) :
     deliktFuerSuche n = some .nachforschungOhneBewilligung ∧
@@ -306,8 +311,8 @@ theorem hoechstCent_schranken (d : Delikt) (c : Nat) (h : hoechstCent d true = s
     210000 ≤ c ∧ c ≤ 5080000 := by
   cases d <;> simp [hoechstCent, rahmen] at h <;> subst h <;> decide
 
-/-- Allgemein (§ 37 Abs 9): Die Verfolgbarkeit hört nie wieder auf zu enden: ist die Verfolgung nach `m`
-    Monaten ausgeschlossen, dann auch nach jeder längeren Zeit. -/
+/-- Allgemein (§ 37 Abs 9): Einmal ausgeschlossen, bleibt die Verfolgung ausgeschlossen: Ist sie nach `m`
+    Monaten seit Beendigung der Tat ausgeschlossen, dann auch nach jeder längeren Zeit. -/
 theorem abs9_antiton (m k : Nat) (h : verfolgbarNachAbs9 m = false) :
     verfolgbarNachAbs9 (m + k) = false := by
   simp [verfolgbarNachAbs9] at *

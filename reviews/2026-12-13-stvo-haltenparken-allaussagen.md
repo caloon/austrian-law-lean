@@ -145,3 +145,5 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 3, Klasse 4: 5
 | Lücke 4 (`art ja`) | `art_anhalten` ergänzt. |
 | Lücke 5 (`fuss_nein_gdw` / offen) | Nicht ergänzt: `fuss_ja_gdw` und `fuss_unter` decken die für Leser relevanten Fälle; das Offen-Ergebnis folgt aus der Wertung des Aufrufers. |
 | Lücke 6 (Monotonie Schutzweg, Haltestelle) | `schutzweg_monoton`, `haltestelle_monoton` ergänzt. |
+
+Nachtrag zur Erledigung (Endprüfung): Die Einträge in `site/befunde.md` sind im Beitrag entfallen, weil die Seite „Befunde“ an der Größengrenze steht (`verify/check_seitengroesse.sh`); die Aussagen stehen in den Dateiköpfen von `StVO/HaltenParkenAllaussagen.lean` und `KHVG/LaufzeitAllaussagen.lean` und in `site/module.md`. In der Endprüfung außerdem: Zusammentreffen von § 10 Abs 1 und 2 DMSG in `beide_verbote_schwereres_delikt` als Vereinfachung des Modells gekennzeichnet (§ 22 VStG offen), das „Jahr“ des § 14b Abs 2 KHVG in `anpassung_abstand` und `frage_anpassung_schaltjahr` als Lesart ausgewiesen, ECLI der VwGH 93/02/0042 und 86/02/0056 im Kopf des StVO-Moduls ergänzt.

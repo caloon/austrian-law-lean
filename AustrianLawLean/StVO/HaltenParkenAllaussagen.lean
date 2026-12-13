@@ -9,8 +9,9 @@ keine Definition. Die Befunde in `StVO/HaltenParken.lean` (`art_grenzen`, `schut
 `gehsteig_beispiele`) prüfen einzelne Werte mit `decide`; hier stehen die Aussagen **für jede Eingabe** (jede Dauer, jeden Abstand, jede Restbreite, jedes Gewicht).
 
 Es ist keine eigene Rechtsprechung nötig: Jeder Satz sagt nur, wo die Zahl des Wortlauts (10 Minuten, 5 m, 15 m, 1,5 m, 3 500 kg) und die Lesart des Moduls
-(Randpunkt „genau 5 m“ vor dem Schutzweg und „genau 15 m“ an der Haltestelle offen; 2,50 m je Fahrstreifen nach VwGH 93/02/0042) den Ausgang ändern, und zwar
-auf beiden Seiten und für alle Werte.
+(Randpunkt „genau 5 m“ vor dem Schutzweg und „genau 15 m“ an der Haltestelle offen; 2,50 m je Fahrstreifen nach VwGH 93/02/0042, 30. 6. 1993,
+`ECLI:AT:VWGH:1993:1993020042.X04`) den Ausgang ändern, und zwar auf beiden Seiten und für alle Werte. Das Verbot auf dem Schutzweg selbst (`schutzweg_auf`)
+stützt sich auf VwGH 86/02/0056, 3. 7. 1986, `ECLI:AT:VWGH:1986:1986020056.X01`; beide Rechtssätze stehen wörtlich im Kopf von `StVO/HaltenParken.lean`.
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 

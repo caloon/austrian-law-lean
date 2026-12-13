@@ -81,3 +81,5 @@ Geprüft wurde mit Gemini 4 Neon (medium); die Basismodule `StVO/HaltenParken.le
 * Klasse 4 Nr. 2: behoben. Der Dateikopf sagt „Beispielsätze“ statt „Sätze“.
 * Klasse 4 Nr. 3: behoben. Der Verweis lautet jetzt Annahme 2 (dort steht „keine Werktagsverschiebung“).
 * Klasse 4 Nr. 4: behoben. Die Aufzählung nennt auch `schutzweg_monoton` und `haltestelle_monoton`; `beispiele_allaussagen` prüft `haltestelle_pruefe` bei 1501 cm und `gegenverkehr_pruefe` bei 500 cm auf der Gegenseite.
+
+Nachtrag zur Erledigung (Endprüfung): Die Einträge in `site/befunde.md` sind im Beitrag entfallen, weil die Seite „Befunde“ an der Größengrenze steht (`verify/check_seitengroesse.sh`); die Aussagen stehen in den Dateiköpfen von `StVO/HaltenParkenAllaussagen.lean` und `KHVG/LaufzeitAllaussagen.lean` und in `site/module.md`. In der Endprüfung außerdem: Zusammentreffen von § 10 Abs 1 und 2 DMSG in `beide_verbote_schwereres_delikt` als Vereinfachung des Modells gekennzeichnet (§ 22 VStG offen), das „Jahr“ des § 14b Abs 2 KHVG in `anpassung_abstand` und `frage_anpassung_schaltjahr` als Lesart ausgewiesen, ECLI der VwGH 93/02/0042 und 86/02/0056 im Kopf des StVO-Moduls ergänzt.
