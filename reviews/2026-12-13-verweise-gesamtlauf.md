@@ -166,6 +166,8 @@ Die Zitate wurden maschinell gegen den RIS-Text der Stelle geprüft (stehen dort
 | W-BedG (Wien) | § 3 Abs 8 | LWI40017967 | Abs. 3a | § 3 hat nur Abs 1, 2, 3, 3b, 4, 5, 5a, 6, 6a, 7, 8, 9, 10, 11, 12; Abs 3a fehlt | »… auf einer Änderung der Rechts- und Verwaltungsvorschriften auf die gemäß Abs. 3a verwiesen wird, beruhen.« |
 | WWBG (Wien) | § 16 Abs 1 Z 5 | LWI40017481 | § 3 Abs. 2 Z 1 bis 5 | § 3 Abs 2 hat keine Ziffern; Z 1 fehlt; § 3 Abs 2 hat keine Ziffern; Z 5 fehlt | »aktuelle Staatsangehörigkeit, Aufenthaltsstatus gemäß § 3 Abs. 2 Z 1 bis 5;« |
 
+**Nachprüfung 14. 12. 2026 (Claude, Maschinenprüfung der Zielparagraphen):** In der Tabelle 3.1 stehen fünf Zeilen, bei denen der Zielparagraph selbst eine Anmerkung „aufgehoben“ trägt; sie gehören zu **A**, nicht zu E: ORF-G § 36 Abs 1 Z 3 lit b und § 39c (→ § 31 Abs 17a, „Abs. 13a … aufgehoben“ steht im Zielparagraphen, Abs 17a fehlt trotzdem; Einordnung noch von Hand zu lesen), StbG § 55 (→ §§ 53 oder 54), AÜG § 22c Abs 8 (→ § 17 Abs 3, „Abs. 2 bis 7 aufgehoben“; das Werkzeug erkennt den Bereich „2 bis 7“ in der Anmerkung nicht) und WRG § 32 Abs 1 (→ Abs 8). Die übrigen Zeilen haben im Zielparagraphen keine Aufhebungsanmerkung. Zwei davon am RIS-Text bestätigt: ErdgasAbgG § 3 hat nur Abs 1 und 2 (Verweis in § 6 Abs 6 auf Abs 3), IESG § 5 hat nur Abs 1 und 2 (Verweis in § 14a Abs 1 auf Abs 5).
+
 ### 3.2 E2: Ziffer oder Litera gibt es, aber in einem anderen Absatz (21 Stellen)
 
 Hier fehlt das Ziel nicht ganz: die Ziffer oder Litera steht in einem anderen Absatz derselben Bestimmung (in der Spalte „Befund“ der Absatz,
