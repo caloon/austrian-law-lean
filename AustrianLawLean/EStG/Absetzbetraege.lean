@@ -706,4 +706,65 @@ theorem beispiel_negativsteuer_2026 :
     svRueckerstattungCent (-191200) 55 240000 (svDeckelArbeitnehmerCent betraege2026 false true) = 130000 := by
   decide
 
+/-- Grenz- und Zweigbeispiele für Jahreszahlen, Familienbonus-Aufteilungen (§ 33 Abs 3a),
+    AVAB/AEAB-Anspruch (§ 33 Abs 4 Z 1 und 2), Pendlereuro (§ 33 Abs 5 Z 4), Abzugsreihenfolge
+    (§ 33 Abs 2), AVAB-Erstattung (§ 33 Abs 8 Z 1), SV-Deckel (§ 33 Abs 8 Z 2) und
+    Kindermehrbetrag (§ 33 Abs 7 in der Modellformel; Auslegungsfrage siehe Issue #980). *Vorbehalt:* Die Zwei-Kinder-Werte
+    (80 000 Cent ergibt 60 000, 139 999 ergibt 1) halten die Modellformel „700 Euro je Kind“ fest; der Wortlaut „Einkommensteuer
+    unter 700 Euro“ allein sagt das nicht, die ErläutRV 190 BlgNR XXVI. GP (Zu Z 11 lit f, Beispiel 2, damals 250 Euro) stützen es.
+    Wird #980 anders entschieden, ändern sich diese Werte, nicht die übrigen. -/
+theorem absetzbetraege_randfaelle :
+    betraege2026.jahr = 2026 ∧
+    betraege2027.jahr = 2027 ∧
+    fbpJahrCent false = 200016 ∧
+    fbpJahrCent true = 70008 ∧
+    aufteilungZulaessig2026 true .ganz .null = true ∧
+    aufteilungZulaessig2026 true .null .ganz = false ∧
+    aufteilungZulaessig2026 true .halb .halb = false ∧
+    aufteilungZulaessig2026 false .null .ganz = true ∧
+    aufteilungZulaessig2026 false .halb .halb = true ∧
+    aufteilungZulaessig2027 true false .ganz .null = true ∧
+    aufteilungZulaessig2027 true false .null .ganz = false ∧
+    aufteilungZulaessig2027 true false .dreiViertel .einViertel = false ∧
+    aufteilungZulaessig2027 false true .ganz .null = true ∧
+    aufteilungZulaessig2027 false true .null .ganz = true ∧
+    aufteilungZulaessig2027 false true .halb .halb = true ∧
+    aufteilungZulaessig2027 false true .dreiViertel .einViertel = false ∧
+    aufteilungZulaessig2027 false false .einViertel .dreiViertel = true ∧
+    aufteilungZulaessig2027 false false .halb .halb = true ∧
+    bereinigeAntrag .ganz .null = (.ganz, .null) ∧
+    bereinigeAntrag .ganz .einViertel = (.halb, .halb) ∧
+    avabAnspruch betraege2026 1 7 betraege2026.partnerGrenze = true ∧
+    avabAnspruch betraege2026 1 12 betraege2026.partnerGrenze = true ∧
+    avabAnspruch betraege2026 1 13 0 = false ∧
+    avabAnspruch betraege2026 1 7 (betraege2026.partnerGrenze + 1) = false ∧
+    aeabAnspruch 1 0 = true ∧
+    aeabAnspruch 1 5 = true ∧
+    aeabAnspruch 1 6 = false ∧
+    aeabAnspruch 1 13 = false ∧
+    pendlereuroCent true true 10 = 6000 ∧
+    pendlereuroCent true false 10 = 0 ∧
+    pendlereuroCent false true 10 = 0 ∧
+    pendlereuroCent false false 10 = 0 ∧
+    steuerNachAbsetzbetraegen 300000 200016 61200 = 38784 ∧
+    steuerUmgekehrteReihenfolge 50000 200016 61200 = -11200 ∧
+    steuerUmgekehrteReihenfolge 61200 200016 61200 = 0 ∧
+    steuerUmgekehrteReihenfolge 61201 200016 61200 = 0 ∧
+    steuerUmgekehrteReihenfolge 300000 200016 61200 = 38784 ∧
+    avabErstattungCent 0 61200 = 0 ∧
+    avabErstattungCent (-1) 61200 = 1 ∧
+    avabErstattungCent (-40000) 61200 = 40000 ∧
+    avabErstattungCent (-100000) 61200 = 61200 ∧
+    svDeckelArbeitnehmerCent betraege2026 false false = 49600 ∧
+    svDeckelArbeitnehmerCent betraege2026 true false = 75000 ∧
+    svDeckelArbeitnehmerCent betraege2026 true true = 155400 ∧
+    kindermehrbetragCent false 1 0 = 0 ∧
+    kindermehrbetragCent true 0 0 = 0 ∧
+    kindermehrbetragCent true 1 69999 = 1 ∧
+    kindermehrbetragCent true 1 70000 = 0 ∧
+    kindermehrbetragCent true 2 80000 = 60000 ∧
+    kindermehrbetragCent true 2 139999 = 1 ∧
+    kindermehrbetragCent true 2 140000 = 0 := by
+  decide
+
 end AustrianLawLean.EStG.Absetzbetraege

@@ -404,4 +404,45 @@ theorem lesart_vortag_unterschied :
     geschuetztNachEntbindungAm b ⟨2026, 7, 16⟩ = false ∧ vortagLesart ⟨2026, 7, 16⟩ = false := by
   decide +kernel
 
+/-- Grenzfälle der Schutzfristen-Definitionen:
+    - `ersterTagVerbot` bei extremer Frühgeburt vor Beginn der Achtwochenfrist (§ 3 Abs 2 Satz 2) sowie
+      am und einen Tag nach dem regulären Beginn (Termin 14. 10. 2026, Beginn 19. 8. 2026).
+    - `verkuerzungTage` an der Schwelle von 55 gegen 56 Tagen Freistellung (OGH RS0070615).
+    - `schutzfristNachTage` an der 112-Tage-Deckelung (16 Wochen, § 5 Abs 1 Satz 3).
+    - `karenzEnde` bei 24 Lebensmonaten sowie mit Monatsende-Klemmung (Schaltjahr 2028 und Normaljahr 2029).
+    - `volleMonateSeit` an den Rändern 0, 1, 11 und gedeckelt bei 12 Monaten. -/
+theorem schutzfristen_randfaelle :
+    let gFrueh : Geburt := ⟨⟨2026, 10, 14⟩, ⟨2026, 8, 18⟩, true, 0⟩
+    let gGrenz : Geburt := ⟨⟨2026, 10, 14⟩, ⟨2026, 8, 19⟩, true, 0⟩
+    let gDanach : Geburt := ⟨⟨2026, 10, 14⟩, ⟨2026, 8, 20⟩, true, 0⟩
+    let gFrei55 : Geburt := ⟨⟨2026, 11, 4⟩, ⟨2026, 10, 14⟩, false, 55⟩
+    let gFrei56 : Geburt := ⟨⟨2026, 11, 4⟩, ⟨2026, 10, 14⟩, false, 56⟩
+    ersterTagVerbot gFrueh = ⟨2026, 8, 18⟩ ∧
+    verbotAm gFrueh ⟨2026, 8, 17⟩ = false ∧
+    verbotAm gFrueh ⟨2026, 8, 18⟩ = true ∧
+    ersterTagVerbot gGrenz = ⟨2026, 8, 19⟩ ∧
+    ersterTagVerbot gDanach = ⟨2026, 8, 19⟩ ∧
+    tageVorEntbindung gDanach = 1 ∧
+    verkuerzungTage gFrei55 = 21 ∧
+    nachTage gFrei55 = 77 ∧
+    verkuerzungTage gFrei56 = 0 ∧
+    nachTage gFrei56 = 56 ∧
+    schutzfristNachTage true 27 = 111 ∧
+    schutzfristNachTage true 28 = 112 ∧
+    schutzfristNachTage true 29 = 112 ∧
+    schutzfristNachTage false 55 = 111 ∧
+    schutzfristNachTage false 57 = 112 ∧
+    karenzEnde ⟨⟨2026, 10, 14⟩, ⟨2026, 10, 14⟩, false, 0⟩
+      (Mutterschutz.karenzEndeLebensmonat true false) = ⟨2028, 10, 13⟩ ∧
+    karenzEnde ⟨⟨2026, 10, 14⟩, ⟨2026, 10, 10⟩, false, 0⟩ 22 = ⟨2028, 8, 9⟩ ∧
+    karenzEnde ⟨⟨2026, 4, 30⟩, ⟨2026, 4, 30⟩, false, 0⟩ 22 = ⟨2028, 2, 28⟩ ∧
+    karenzEnde ⟨⟨2027, 4, 30⟩, ⟨2027, 4, 30⟩, false, 0⟩ 22 = ⟨2029, 2, 27⟩ ∧
+    volleMonateSeit ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = 0 ∧
+    volleMonateSeit ⟨2026, 3, 15⟩ ⟨2026, 4, 15⟩ = 0 ∧
+    volleMonateSeit ⟨2026, 3, 15⟩ ⟨2026, 4, 16⟩ = 1 ∧
+    volleMonateSeit ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ = 11 ∧
+    volleMonateSeit ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ = 12 ∧
+    volleMonateSeit ⟨2026, 3, 15⟩ ⟨2027, 5, 1⟩ = 12 := by
+  decide +kernel
+
 end AustrianLawLean.MSchG.Schutzfristen
