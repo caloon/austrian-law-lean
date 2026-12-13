@@ -893,9 +893,30 @@ def main(argv: list[str]) -> int:
                             "schließt bei Rechtsprechung auch Untergliederungen wie 'Abs. 1 Z 4' ein); überspringt Abdeckung")
         p.add_argument("--gericht", action="append", choices=GERICHTE,
                        help="nur Rechtsprechung dieses Gerichts prüfen (wiederholbar; ohne --norm werden Normen und Abdeckung übersprungen)")
+        p.add_argument("--hash-nachtragen", action="store_true",
+                       help="Hash des Normtexts (norm-text-v1) je Norm in stand.json nachtragen (eine Abfrage je Gesetz; "
+                            "überschreibt nie einen vorhandenen Hash; Issue #912)")
+        p.add_argument("--hash-pruefen", action="store_true",
+                       help="Gesamtfassungen neu holen und Normen melden, deren Text nicht mehr zum gespeicherten Hash passt "
+                            "(GEÄNDERT; nur von Hand, nie im Gate)")
+        p.add_argument("--gesetz", metavar="KURZ", help="mit --hash-nachtragen/--hash-pruefen: nur dieses Gesetz (Kurzname aus stand.json)")
+        p.add_argument("--datum", help="mit --hash-…: Fassung vom (JJJJ-MM-TT; Standard: heute)")
+        p.add_argument("--max-abfragen", type=int, default=100, help="mit --hash-…: höchstens so viele RIS-Abfragen (Standard 100)")
+        p.add_argument("--pause", type=float, default=3.0, help="mit --hash-…: Sekunden zwischen zwei Abfragen (Standard 3)")
         a = p.parse_args(argv[1:])
         if a.speichern and (a.norm or a.gericht):
             p.error("--speichern kann nicht mit --norm oder --gericht kombiniert werden")
+        if a.hash_nachtragen or a.hash_pruefen:
+            if a.hash_nachtragen and a.hash_pruefen:
+                p.error("--hash-nachtragen und --hash-pruefen schließen sich aus")
+            if a.speichern or a.norm or a.gericht:
+                p.error("--hash-… kann nicht mit --speichern, --norm oder --gericht kombiniert werden")
+            import gesamtfassung
+            fn = gesamtfassung.hash_nachtragen if a.hash_nachtragen else gesamtfassung.hash_pruefen
+            r = fn(a.datei, a.gesetz, a.datum, a.max_abfragen, a.pause)
+            return (1 if r["fehler"] else 0) if a.hash_nachtragen else r
+        if a.gesetz or a.datum:
+            p.error("--gesetz und --datum gehören zu --hash-nachtragen oder --hash-pruefen")
         return stand(a.datei, a.speichern, normen=a.norm, gerichte=a.gericht)
 
     if argv[:1] == ["judikatur"]:

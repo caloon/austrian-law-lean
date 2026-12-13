@@ -364,6 +364,53 @@ class FehlalarmQuellen2(unittest.TestCase):
     def test_anlage_zur_kundmachung(self):   # BewG § 11
         self._ok("im Sinne des § 1 Abs. 1 Z 1 der Anlage 3 zur Kundmachung der Bundesregierung vom 13. Februar 1951, BGBl. Nr. 12")
 
+    def test_absatz_einer_tarifpost(self):   # GebG § 3, § 6, § 11 (Gesamtlauf: 70 Fehlalarme in einem Gesetz)
+        self._ok("abzüglich der im § 14 Tarifpost 6 Abs. 3 lit. d, Tarifpost 8 Abs. 10 und 11 angeführten Gebühren", par("14", ohne_absatzzahl("x")))
+        self._ok("Gebühren (§ 14 Tarifpost 2 und Tarifpost 7 Abs. 1 Z 4 und Z 5) unterliegen", par("14", ohne_absatzzahl("x")))
+        self._ok("der Tarifposten 5 Abs. 1 und Abs. 1a sowie 6 Abs. 1 und Abs. 2 des § 14 angeführten", par("14", ohne_absatzzahl("x")))
+        vs = vw.verweise_in("§ 33 TP 17 Abs. 1 Z 1, eine Erhöhung")
+        self.assertFalse(any(x.relativ for x in vs))
+        # ein Absatz im folgenden Satz gehört wieder zum Paragraphen
+        vs = vw.verweise_in("Gebühren nach Tarifpost 7 Abs. 1. Nach Abs. 2 gilt")
+        self.assertEqual([x.text for x in vs if x.relativ], ["Abs. 2"])
+
+    def test_tarif_paragraph_hat_absaetze_je_tarifpost(self):   # GebG § 14: „Abs. 1 Z 4“ meint den Absatz der Tarifpost
+        tarif = par("14", ohne_absatzzahl("Tarifpost 1 Schriften. Tarifpost 2 Zeugnisse. Tarifpost 3 Anträge nach Abs. 1 Z 4 und Abs. 2 Z 1."))
+        z = gesetz(tarif)
+        self.assertEqual(nicht_gefunden(z), [])
+        self.assertTrue(any(x["befund"] == "unsicher" and "Tarifpost" in x["detail"] for x in z))
+        # ein gewöhnlicher Paragraph bleibt streng
+        self.assertEqual(nicht_gefunden(gesetz(par("14", ohne_absatzzahl("Anträge nach Abs. 1 Z 4 sind frei.")))), ["§ 14: Abs. 1 Z 4"])
+
+    def test_ziffern_ohne_listenzeichen(self):   # GrStG § 1 Abs. 2, VoGrG § 4 Abs. 2: „1.“ und „a)“ als Textanfang eines p.Abs
+        html = par("1", absatz("2", "Steuergegenstände sind:")
+                   + '<p class="Abs AlignJustify"><span aria-hidden="true">1.</span> <span aria-hidden="true">die Betriebe;</span></p>'
+                   + '<p class="Abs AlignJustify"><span aria-hidden="true">2.</span> <span aria-hidden="true">die Grundstücke:</span></p>'
+                   + '<p class="Abs AlignJustify"><span aria-hidden="true">a)</span> <span aria-hidden="true">Wohnungen,</span></p>'
+                   + '<p class="Abs AlignJustify"><span aria-hidden="true">b)</span> <span aria-hidden="true">Gebäude.</span></p>')
+        (b,) = vw.zerlegen(html)
+        (a2,) = b.absaetze
+        self.assertEqual([(k.label, k.art) for k in a2.kinder], [("1", "z"), ("2", "z")])
+        self.assertEqual([(k.label, k.art) for k in a2.kinder[1].kinder], [("a", "lit"), ("b", "lit")])
+        self.assertEqual(nicht_gefunden(gesetz(html, par("2", ohne_absatzzahl("nach § 1 Abs. 2 Z 2 lit. b")))), [])
+        # „2. Mai“ am Anfang eines Absatzes ist keine Ziffer, wenn die Zählung nicht passt
+        (c,) = vw.zerlegen(par("1", absatz("1", "Text:") + '<p class="Abs AlignJustify">2. Mai ist ein Feiertag.</p>'))
+        self.assertEqual(c.absaetze[0].kinder, [])
+
+    def test_ziffern_im_fliesstext(self):   # ORF-G § 3 Abs. 5, KAKuG § 57 Abs. 4: „1. …, 2. …, 3. …“ im laufenden Absatz
+        ziel = par("3", absatz("5", "Zum Versorgungsauftrag zählt auch 1. die Veranstaltung von Teletext sowie 2. die Bereitstellung von "
+                               "Angeboten und 3. die Zugänglichmachung der Programme."))
+        z = gesetz(ziel, par("9", ohne_absatzzahl("nach § 3 Abs. 5 Z 2 und § 3 Abs. 5 Z 3 sowie § 3 Abs. 5 Z 4 und § 3 Abs. 5 Z 2 lit. b")))
+        self.assertEqual(nicht_gefunden(z), ["§ 9: § 3 Abs. 5 Z 4"])   # Z 4 steht nicht im Text: bleibt ein Fund
+        # eine Ziffer ohne die vorigen („2.“ ohne „1.“) ist keine Aufzählung im Fließtext
+        z = gesetz(par("3", absatz("5", "Text mit 2. Punkt und mehr.")), par("9", ohne_absatzzahl("nach § 3 Abs. 5 Z 2")))
+        self.assertEqual(nicht_gefunden(z), ["§ 9: § 3 Abs. 5 Z 2"])
+
+    def test_gesetz_eines_landes_mit_kuerzel(self):   # Oö. LVBG: „§ 55 Z 8 Oö. LBG“, „§ 46a Oö. GG 2001“ (Gesamtlauf: über 20 Fehlalarme)
+        self._ok("im Sinn des § 55 Z 8 Oö. LBG zur Kenntnis und der Pflicht des § 93 Oö. LBG und nach Maßgabe des § 46a Oö. GG 2001")
+        self._ok("auf der Plattform (§ 39a Abs. 2 Oö. NSchG 2001) bereitzustellen")
+        self.assertEqual(nicht_gefunden(gesetz(par("200", ohne_absatzzahl("nach § 55 Z 8 und § 93")))), ["§ 200: § 55 Z 8", "§ 200: § 93"])
+
     def test_dessen_paragraph(self):   # GSVG § 12
         self._ok("gilt dessen § 231, soweit dabei Versicherungszeiten nach dem Bauern-Sozialversicherungsgesetz zu berücksichtigen sind")
 

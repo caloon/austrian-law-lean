@@ -31,6 +31,11 @@ Der Befund ist ein Hinweis, keine Rechtsaussage. Jeder Fund muss am RIS-Text sel
 eine vorhandene Stelle inhaltlich das richtige Ziel ist (z. B. EPG § 5 Abs 2: „Z 2“ gibt es, ist seit 2025 aber ein
 anderes Verbot).
 
+Gesamtlauf (nicht im Gate, Issue #912/#911): `python3 tools/verweise.py --stand-alle --datum JJJJ-MM-TT --ausgabe DIR --von 0 --anzahl 100
+--max-abfragen 120 --pause 3` prüft alle Gesetze aus stand.json (Bund und Länder, je eine Abfrage, Zwischenspeicher `.ris-cache/`);
+je Gesetz entsteht eine JSON-Datei, ein erneuter Aufruf setzt dort fort. Danach trägt `python3 tools/ris.py stand
+--hash-nachtragen --datum JJJJ-MM-TT` aus demselben Zwischenspeicher (ohne neue Abfrage) die Hashes in stand.json nach.
+
 Abfragen: höchstens `--max-abfragen` (Standard 5) je Lauf, `--pause` Sekunden vor jeder Abfrage (Standard 2),
 nichts parallel. Nur Standardbibliothek.
 Exit-Code 0, wenn der Lauf gelungen ist (auch mit Funden), 2 bei Fehlern (Gesetz nicht gefunden, Abfragegrenze).
@@ -52,296 +57,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ris  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / ".ris-cache"
-GESAMT_URL = "https://ogd.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={nr}&FassungVom={datum}"
 
 
-# --- Zerlegung des RIS-Textes -----------------------------------------------------------------------------------
-
-
-class Knoten:
-    """Ein Absatz, eine Ziffer oder eine Litera mit ihrem eigenen Text."""
-
-    def __init__(self, art: str, label: str, ebene: int = 0):
-        self.art = art          # "abs", "z", "lit", "wurzel"
-        self.label = label      # "1", "3a", "a", "" (Wurzel)
-        self.ebene = ebene
-        self.text = ""
-        self.kinder: list[Knoten] = []
-        self.als_ueberschrift = False   # Ziffer als Überschrift „17a. „GEH- UND RADWEG““ gesetzt (Bildzeichen der StVO)
-        self.bild = False       # enthält ein Bild oder eine Tabelle (die Gliederung ist dann im Text nicht sichtbar)
-
-    def finde(self, art: str, label: str) -> "Knoten | None":
-        """Erster Nachkomme der Art mit dem Label (in beliebiger Tiefe)."""
-        for k in self.kinder:
-            if k.art == art and k.label == label:
-                return k
-            gefunden = k.finde(art, label)
-            if gefunden:
-                return gefunden
-        return None
-
-    def alle(self):
-        for k in self.kinder:
-            yield k
-            yield from k.alle()
-
-
-class Bestimmung:
-    """Ein Paragraph, ein Artikel oder eine Anlage."""
-
-    def __init__(self, bezeichnung: str):
-        self.bezeichnung = bezeichnung            # „§ 21“, „Art. 31“, „Art. 1 § 5“
-        self.artikel, self.par, self.anlage = parse_bezeichnung(bezeichnung)
-        self.wurzel = Knoten("wurzel", "")
-        self.absaetze: list[Knoten] = []
-        self.geerbte_ueberschrift = ""         # letzte Paragraphenüberschrift davor (für Bestimmungen ohne eigene)
-        self.ueberschriften: list[str] = []   # Überschriften unmittelbar vor und über der Bestimmung
-        self.abschnitt = ""                   # zuletzt gesehene Abschnittsüberschrift (gilt, bis eine neue kommt)
-
-    def abs_(self, label: str) -> "Knoten | None":
-        return next((a for a in self.absaetze if a.label == label), None)
-
-    def gesamttext(self) -> str:
-        return " ".join([self.wurzel.text] + [k.text for k in self.wurzel.alle()])
-
-
-def label_norm(s: str) -> str:
-    return re.sub(r"[\s().]", "", s).lower()
-
-
-def parse_bezeichnung(b: str) -> tuple[str | None, str | None, bool]:
-    b = b.replace("\xa0", " ").strip()
-    if re.match(r"(?i)anl", b):
-        return None, None, True
-    art = re.search(r"(?i)\bArt(?:ikel|\.)?\s*(\d+[a-z]*)", b)
-    par = re.search(r"§\s*(\d+[a-z]*\d{0,2})", b)    # „§ 365m1“ (GewO)
-    return (art.group(1).lower() if art else None, par.group(1).lower() if par else None, False)
-
-
-def bereinigen(roh: str) -> str:
-    """Wirft Vorlesefassung (sr-only), Skripte und Kopf weg; das spart Platz im Zwischenspeicher."""
-    roh = re.sub(r'(?s)<span class="sr-only">.*?</span>', "", roh)
-    roh = re.sub(r"(?s)<(style|script|head)[^>]*>.*?</\1>", " ", roh)
-    return roh
-
-
-INLINE_ABS_RE = re.compile(r"(?:§\s*\d+[a-z]*\.?\s*)?\(\s*(\d+[a-z]*)\s*\)\s*")
-INLINE_ABS_ANFANG_RE = re.compile(r"(?:§\s*\d*[a-z]*\.?\s*)?(?:\(\s*\d*[a-z]*\s*)?")
-
-
-class _RisParser(HTMLParser):
-    """Liest die Gesamte Rechtsvorschrift des RIS: je Bestimmung ein `documentContent`-Block mit einer
-    Überschrift `h2.onlyScreenreader` und dem Normtext in `…_TextContainer_…`. Absätze stehen als `span.Absatzzahl`,
-    als Listenelement „(3)“ oder als Textanfang „(1)“ eines Absatzes `p.Abs`; Ziffern und Litera als `div.SymE<n>`
-    oder (StVO § 53 usw.) als Überschrift `h4.ErlUeberschrL` mit „1a.“."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.bestimmungen: list[Bestimmung] = []
-        self.cur: Bestimmung | None = None
-        self.knoten: Knoten | None = None
-        self.sammle: str | None = None      # "h2", "h4", "absatzzahl", "sym"
-        self.puffer = ""
-        self.sym_ebene = 0
-        self.skip_tief = 0                  # Überschriften (h3, h5, h6) und Skripte überspringen
-        self.sym_div_tiefe = 0
-        self.span_tiefe = 0
-        self.h4_klasse = ""
-        self.abschnitt = ""
-        self.letzte_ueb = ""
-        self.text_tiefe = 0                 # > 0 innerhalb des Normtexts; „Beachte“-Hinweise u. a. bleiben draußen
-        self.para_offen = False             # Textanfang eines p.Abs: beginnt er mit „(1)“?
-        self.para_puffer = ""
-        self.abs_wartet = False             # Absatzzahl war nur „(“, die Ziffer kommt im nächsten Text
-
-    # Hilfsmittel -------------------------------------------------------------------------------------------
-    def _neuer_absatz(self, label: str):
-        if self.cur is None:
-            return
-        k = Knoten("abs", label)
-        self.cur.absaetze.append(k)
-        self.cur.wurzel.kinder.append(k)
-        self.knoten = k
-
-    def _neue_aufzaehlung(self, ebene: int, label: str):
-        if self.cur is None:
-            return
-        art = "lit" if re.fullmatch(r"[a-z]+", label) else "z" if label[:1].isdigit() else "strich"
-        k = Knoten(art, label, ebene)
-        # Elternteil: der letzte Knoten mit kleinerer Ebene innerhalb des aktuellen Absatzes
-        letzter = self.cur.absaetze[-1] if self.cur.absaetze else self.cur.wurzel
-        while True:
-            kandidat = next((x for x in reversed(letzter.kinder) if x.art != "abs"), None)
-            if kandidat is not None and kandidat.ebene < ebene:
-                letzter = kandidat
-                continue
-            break
-        if art == "lit" and letzter.art != "z":   # „17a. „GEH- UND RADWEG“ a) b)“: die Litera stehen auf derselben Ebene wie die Ziffer
-            z_davor = next((x for x in reversed(letzter.kinder) if x.art != "abs"), None)
-            if z_davor is not None and z_davor.art == "z" and z_davor.ebene == ebene and z_davor.als_ueberschrift:
-                letzter = z_davor
-            elif (z_davor is not None and z_davor.art == "z" and z_davor.ebene >= ebene and z_davor.kinder
-                  and z_davor.kinder[-1].art == "lit" and len(z_davor.kinder[-1].label) == 1 and len(label) == 1
-                  and ord(label) == ord(z_davor.kinder[-1].label) + 1):
-                letzter = z_davor   # UmgrStG § 4: „1. a)“ steht eingerückt, „b)“ bis „d)“ in der Ebene der Ziffer
-        letzter.kinder.append(k)
-        self.knoten = k
-
-    def _anhaengen(self, data: str):
-        if self.knoten is not None:
-            self.knoten.text += data
-
-    def _para_entscheiden(self, ende: bool = False):
-        """Textanfang eines p.Abs: „(1) Text“ beginnt einen Absatz, sonst läuft der Text im bisherigen Knoten weiter."""
-        s = self.para_puffer.lstrip()
-        m = INLINE_ABS_RE.match(s)
-        if m:
-            self.para_offen = False
-            self._neuer_absatz(label_norm(m.group(1)))
-            self._anhaengen(s[m.end():])
-        elif not ende and len(s) < 24 and INLINE_ABS_ANFANG_RE.fullmatch(s):
-            return   # noch unentschieden („§ 30b“ vor „(1)“)
-        else:
-            self.para_offen = False
-            self._anhaengen(self.para_puffer)
-        self.para_puffer = ""
-
-    # HTMLParser ---------------------------------------------------------------------------------------------
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        cls = a.get("class", "") or ""
-        if self.para_offen and tag in ("p", "div", "ol", "ul", "li", "h4", "br"):
-            self._para_entscheiden(ende=True)
-        if tag == "div":
-            if "TextContainer" in (a.get("id") or ""):
-                self.text_tiefe = 1
-            elif self.text_tiefe:
-                self.text_tiefe += 1
-        if tag == "h2" and "onlyScreenreader" in cls:
-            self.sammle, self.puffer = "h2", ""
-            return
-        if tag == "h4" and self.cur is not None and self.text_tiefe:
-            self.sammle, self.puffer, self.h4_klasse = "h4", "", cls
-            return
-        if tag in ("h1", "h3", "h4", "h5", "h6", "script", "style"):
-            self.skip_tief += 1
-            return
-        if self.cur is None or not self.text_tiefe:
-            return
-        if tag in ("img", "table") and self.knoten is not None:
-            self.knoten.bild = True
-        if self.sammle == "absatzzahl" and tag == "span":
-            self.span_tiefe += 1
-        elif tag == "span" and "Absatzzahl" in cls:
-            self.sammle, self.puffer, self.span_tiefe = "absatzzahl", "", 1
-        elif tag == "div" and re.search(r"\bSymE(\d)\b", cls):
-            self.sammle, self.puffer = "sym", ""
-            self.sym_ebene = int(re.search(r"\bSymE(\d)\b", cls).group(1))
-            self.sym_div_tiefe = 1
-        elif tag == "div" and self.sammle == "sym":
-            self.sym_div_tiefe += 1
-        elif tag == "p" and cls.startswith(("Abs", "Satznach")):
-            self.para_offen, self.para_puffer = True, ""
-        if tag in ("p", "br", "div", "li", "tr") and self.sammle is None and not self.para_offen:
-            self._anhaengen(" ")
-
-    def handle_endtag(self, tag):
-        if self.para_offen and tag in ("p", "div", "li", "ol"):
-            self._para_entscheiden(ende=True)
-        if tag == "div" and self.text_tiefe:
-            self.text_tiefe -= 1
-        if tag == "h4" and self.sammle == "h4":
-            ueb = re.sub(r"\s+", " ", self.puffer.replace("\xa0", " ")).strip()
-            self.sammle = None
-            z = re.match(r"(\d+[a-z]*)\.\s*(.*)", ueb) if self.h4_klasse.startswith("ErlUeberschrL") else None
-            if z:   # „1a. „PARKEN““: Ziffer als Überschrift (Bildzeichen der StVO)
-                self._neue_aufzaehlung(1, label_norm(z.group(1)))
-                self.knoten.als_ueberschrift = True
-                self._anhaengen(z.group(2))
-                return
-            self.cur.ueberschriften.append(ueb)
-            if self.h4_klasse.startswith("UeberschrPara"):
-                self.letzte_ueb = ueb
-            if self.h4_klasse.startswith("UeberschrG1"):
-                self.abschnitt = ueb
-            elif self.h4_klasse.startswith("UeberschrG2"):
-                self.abschnitt = (self.abschnitt + " " + ueb).strip()
-            self.cur.abschnitt = self.abschnitt
-            return
-        if tag in ("h1", "h3", "h4", "h5", "h6", "script", "style"):
-            self.skip_tief = max(0, self.skip_tief - 1)
-            return
-        if tag == "h2" and self.sammle == "h2":
-            bez = re.sub(r"\s+", " ", self.puffer.replace("\xa0", " ")).strip()
-            self.sammle = None
-            if re.match(r"(?i)^(§|art|anl)", bez):
-                self.cur = Bestimmung(bez)
-                self.cur.abschnitt = self.abschnitt
-                self.cur.geerbte_ueberschrift = self.letzte_ueb
-                self.bestimmungen.append(self.cur)
-                self.knoten = self.cur.wurzel
-            else:
-                self.cur, self.knoten = None, None
-            return
-        if tag == "span" and self.sammle == "absatzzahl":
-            self.span_tiefe -= 1
-            if self.span_tiefe > 0:
-                return
-            self.sammle = None
-            m = re.search(r"\(\s*(\d+\s*[a-z]*)\s*\)", self.puffer)
-            if m:
-                self._neuer_absatz(label_norm(m.group(1)))
-            elif self.puffer.strip() == "(":
-                self.abs_wartet = True       # „(“ und „1)“ stehen in getrennten spans
-            return
-        if tag == "div" and self.sammle == "sym":
-            self.sym_div_tiefe -= 1
-            if self.sym_div_tiefe <= 0:
-                self.sammle = None
-                label = label_norm(self.puffer)
-                m = re.fullmatch(r"\(\s*(\d+\s*[a-z]*)\s*\)\s*(\d+[a-z]*\.|[a-z]{1,2}\))?", self.puffer.replace("\xa0", " ").strip())
-                if m:   # „(3)“ oder „(2) 1.“ als Listenelement gesetzt (kommt im RIS vor): ein Absatz, ggf. mit seiner ersten Ziffer
-                    self._neuer_absatz(label_norm(m.group(1)))
-                    if m.group(2):
-                        self._neue_aufzaehlung(self.sym_ebene, label_norm(m.group(2)))
-                elif label:
-                    mz = re.fullmatch(r"(\d+[a-z]*\.)\s*([a-z]{1,2}\))", self.puffer.replace("\xa0", " ").strip())
-                    if mz:   # „2. a)“ in einer Marke: Ziffer mit erster Litera
-                        self._neue_aufzaehlung(self.sym_ebene, label_norm(mz.group(1)))
-                        self._neue_aufzaehlung(self.sym_ebene + 1, label_norm(mz.group(2)))
-                    else:
-                        self._neue_aufzaehlung(self.sym_ebene, label)
-
-    def handle_data(self, data):
-        if self.sammle is not None:
-            self.puffer += data
-            return
-        if self.skip_tief or self.knoten is None or not self.text_tiefe:
-            return
-        data = data.replace("\xa0", " ")
-        if self.abs_wartet:
-            self.abs_wartet = False
-            m = re.match(r"\s*(\d+[a-z]*)\)\s*", data)
-            if m:
-                self._neuer_absatz(label_norm(m.group(1)))
-                data = data[m.end():]
-        if self.para_offen:
-            self.para_puffer += data
-            self._para_entscheiden()
-            return
-        self._anhaengen(data)
-
-
-def zerlegen(roh: str) -> list[Bestimmung]:
-    p = _RisParser()
-    p.feed(bereinigen(roh))
-    p.close()
-    for b in p.bestimmungen:
-        for k in [b.wurzel, *b.wurzel.alle()]:
-            k.text = re.sub(r"\s+", " ", k.text).strip()
-    return p.bestimmungen
-
+from gesamtfassung import (CACHE, GESAMT_URL, LadeFehler, Bestimmung, Knoten, _RisParser, bereinigen, label_norm,  # noqa: E402,F401
+                          laden, maskieren, parse_bezeichnung, zerlegen)
 
 # --- Verweise erkennen --------------------------------------------------------------------------------------------
 
@@ -564,7 +283,16 @@ def _nachlauf(text: str, out: list[Verweis], pos: int, plural: bool) -> list[Ver
     return out
 
 
+def _nach_tarifpost(text: str, start: int) -> bool:
+    """„§ 14 Tarifpost 7 Abs. 1 Z 4 und Abs. 1a“, „TP 6 Abs. 3“ (GebG): Der Absatz gehört zur Tarifpost, nicht zum Paragraphen.
+    Gilt, solange im selben Satz weiter vorn „Tarifpost“, „Tarifposten“ oder „TP“ steht."""
+    fenster = re.split(r"[;:]|\.\s+[A-ZÄÖÜ]", text[max(0, start - 90):start])[-1]
+    return bool(re.search(r"\b(?:Tarifpost(?:en)?|TP)\b", fenster))
+
+
 def _lies_relativ(text: str, m: re.Match) -> list[Verweis]:
+    if _nach_tarifpost(text, m.start()):
+        return []
     vorn = text[max(0, m.start() - 30):m.start()]
     # „Anlage 1 Abs. 2“, „Teil 2 Abs. 1“: der Absatz gehört zu etwas anderem
     if re.search(r"(?i)(anlage|teil|abschnitt|tabelle|kapitel|hauptstück|spalte|zeile|art\.?|artikel|§§?)\s*[\dIVX]+[a-z]?\s*,?\s*$", vorn):
@@ -682,6 +410,7 @@ FUELL_RE = re.compile(r"^(?:\d+[a-z]{0,2}|[a-z]|[ivx]+|[IVX]+|[A-Z]|ff|f|Spalte|
                       r"lit|Teilstrich|Spiegelstrich|Tarifpost|Nr|Punkt|und|oder|sowie|bis|bzw|iVm|jeweils|sinngemäß|sublit|sub|gemäß)$")
 STOPP = {"ist", "sind", "gilt", "gelten", "hat", "haben", "wird", "werden", "kann", "können", "darf", "dürfen", "muss", "müssen",
          "soll", "sollen", "nicht", "nur", "wenn", "so", "dass", "daß", "die", "das", "dieser", "dieses"}
+LAND_KUERZEL = {"Oö", "OÖ", "Nö", "Stmk", "Sbg", "Vbg", "Bgld", "Wr", "Ktn", "Tir"}
 QUAL_RE = re.compile(r"^(?:vom|über|gegen|betreffend|zur|zum|zu|für|mit|BGBl|Nr|\d)")
 
 
@@ -706,6 +435,9 @@ def nach_gesetz(text: str, ende: int) -> tuple[str, str]:
     if i >= len(toks):
         return "dasselbe", ""
     w = rein(toks[i])
+    # „§ 55 Z 8 Oö. LBG“, „§ 46a Oö. GG 2001“, „§ 39a Abs. 2 Oö. NSchG 2001“: Gesetz eines anderen Landes mit Landeskürzel davor
+    if w in LAND_KUERZEL and i + 1 < len(toks) and rein(toks[i + 1])[:1].isupper():
+        return "anderes", f"{w}. {rein(toks[i + 1])}"
     if w in ("des", "der", "dem", "den"):
         for j in range(i + 1, min(i + 9, len(toks))):
             x = rein(toks[j])
@@ -899,6 +631,22 @@ def _abs_im_fliesstext(b: Bestimmung, label: str) -> bool:
                 or re.search(r"(?:^|[.;:)\]]\s*)\(\s*" + re.escape(label) + r"\s*\)\s+(?=[A-ZÄÖÜ„])", t))   # „(2) Einer …“ mitten im Text
 
 
+def _ziffer_im_fliesstext(text: str, z: str) -> bool:
+    """„Zum Versorgungsauftrag zählt auch 1. die Veranstaltung …, 2. die Bereitstellung …“ (ORF-G § 3 Abs. 5, KAKuG § 57 Abs. 4):
+    Die Ziffern stehen als „1.“, „2.“ im laufenden Text. Nur, wenn alle Ziffern von 1 bis zur gesuchten so vorkommen."""
+    m = re.fullmatch(r"(\d+)([a-z]?)", z)
+    if not m or m.group(2) or int(m.group(1)) > 40:
+        return False
+    return all(re.search(r"(?:^|[\s:;,(])" + str(i) + r"\.\s+\S", text) for i in range(1, int(m.group(1)) + 1))
+
+
+def _litera_im_fliesstext(text: str, lit: str) -> bool:
+    """Wie `_ziffer_im_fliesstext` für „a) …, b) …“ im laufenden Text."""
+    if not re.fullmatch(r"[a-z]", lit):
+        return False
+    return all(re.search(r"(?:^|[\s:;,(])" + chr(c) + r"\)\s+\S", text) for c in range(ord("a"), ord(lit) + 1))
+
+
 def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | None) -> tuple[str, str]:
     """(status, detail) für eine Stelle in einer Bestimmung: ok / fehlt / unsicher / entfallen."""
     if not (abs_ or z or lit) and entfallen(b.gesamttext()):
@@ -932,6 +680,8 @@ def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | N
             return "entfallen", f"{_wo(b, abs_)} Z {z} ist laut Anmerkung aufgehoben"
         if z_knoten is None and _hat_bild(knoten):
             return "unsicher", f"{_wo(b, abs_)}: Z {z} kann in einem Bild oder einer Tabelle stehen"
+        if z_knoten is None and _ziffer_im_fliesstext(_volltext(knoten), z):
+            return "unsicher", f"{_wo(b, abs_)}: Z {z} steht als Ziffer im Fließtext"
         if z_knoten is None:
             vorhanden = sorted({x.label for x in knoten.alle() if x.art == "z"}, key=_sortschluessel)
             return "fehlt", f"{_wo(b, abs_)} hat " + (f"Z {', '.join(vorhanden)}" if vorhanden else "keine Ziffern") + f"; Z {z} fehlt"
@@ -944,6 +694,8 @@ def _stelle_pruefen(b: Bestimmung, abs_: str | None, z: str | None, lit: str | N
             return "entfallen", f"{_wo(b, abs_, z)} lit {lit} ist laut Anmerkung aufgehoben"
         if l_knoten is None and _hat_bild(knoten):
             return "unsicher", f"{_wo(b, abs_, z)}: lit {lit} kann in einem Bild oder einer Tabelle stehen"
+        if l_knoten is None and _litera_im_fliesstext(_volltext(knoten), lit):
+            return "unsicher", f"{_wo(b, abs_, z)}: lit {lit} steht als Litera im Fließtext"
         if l_knoten is None:
             vorhanden = sorted({x.label for x in knoten.alle() if x.art == "lit"})
             return "fehlt", f"{_wo(b, abs_, z)} hat " + (f"lit {', '.join(vorhanden)}" if vorhanden else "keine Litera") + f"; lit {lit} fehlt"
@@ -1010,6 +762,13 @@ def verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
     return bf
 
 
+def _ist_tarif(b: Bestimmung) -> bool:
+    """GebG § 14: ein Paragraph, der aus Tarifposten besteht; „Abs. 1 Z 4“ darin meint den Absatz der Tarifpost."""
+    if not hasattr(b, "_tarif"):
+        b._tarif = len(re.findall(r"\bTarifpost\s*\d", b.gesamttext())) >= 3
+    return b._tarif
+
+
 def _verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
     teile: list[tuple[str, str, bool]] = []     # (status, detail, Bereichsende)
     hinweise: list[str] = []
@@ -1039,7 +798,9 @@ def _verweis_pruefen(v: Verweis, host: Bestimmung | None, idx: Index) -> Befund:
                 teile.extend(res_z)
 
     if v.relativ:
-        if host is not None:
+        if host is not None and _ist_tarif(host):
+            teile.append(("unsicher", "Absätze gehören zu Tarifposten, nicht zum Paragraphen", False))
+        elif host is not None:
             kombinationen([host], False)
     elif v.nur_artikel:
         for a, ende in _flach(v.nur_artikel):
@@ -1107,16 +868,6 @@ def _knoten_mit_pfad(k: Knoten, pfad: list[Knoten] | None = None):
 
 def _volltext(k: Knoten) -> str:
     return " ".join([k.text] + [x.text for x in k.alle()])
-
-
-def maskieren(text: str) -> str:
-    """Anmerkungen des RIS „(Anm.: Abs. 4 aufgehoben durch …)“ sind kein Normtext; sie werden durch Leerzeichen ersetzt
-    (die Stellen im Text bleiben gleich)."""
-    text = re.sub(r"\(Anm\.\s*\d*\s*:(?:[^()]|\([^()]*\))*\)", lambda m: " " * len(m.group()), text)
-    text = re.sub(r"\(Anm\.\s*\d+\)", lambda m: " " * len(m.group()), text)          # Verweiszeichen auf eine Anmerkung
-    text = re.sub(r"\(_{3,}\s*Anm\..*", lambda m: " " * len(m.group()), text)           # Fußnotentext am Ende
-    # „(Abs. 6 aufgehoben durch VfGH, BGBl. I Nr. 1/2023)“ ohne „Anm.“
-    return re.sub(r"\((?:Abs\.|Z|lit\.|§§?)[^()]{0,160}?\s(?:aufgehoben|außer Kraft|entfallen)[^()]*\)", lambda m: " " * len(m.group()), text)
 
 
 def pruefen(bestimmungen: list[Bestimmung]) -> list[dict]:
@@ -1248,25 +999,6 @@ def aufloesen(name: str, gesetzesnummer: str | None) -> tuple[str, str]:
     return kt or name, nr
 
 
-def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = True) -> tuple[str, bool]:
-    """Der bereinigte HTML-Text der Gesamten Rechtsvorschrift; (Text, aus_dem_Zwischenspeicher)."""
-    pfad = CACHE / f"GF_{nr}_{datum}.html"
-    if cache and pfad.exists():
-        return pfad.read_text(encoding="utf-8"), True
-    if ris._ABFRAGEN >= max_abfragen:
-        raise SystemExit(f"Abfragegrenze erreicht ({ris._ABFRAGEN} von {max_abfragen}); --max-abfragen erhöhen oder später weitermachen")
-    if ris._ABFRAGEN > 0 or pause > 0:
-        time.sleep(pause)
-    roh = ris.get(GESAMT_URL.format(nr=nr, datum=datum)).decode("utf-8", "replace")
-    if "documentContent" not in roh:
-        raise SystemExit(f"Gesetzesnummer {nr}: keine Gesamte Rechtsvorschrift im Ergebnis (Sperre oder falsche Nummer?)")
-    text = bereinigen(roh)
-    if cache:
-        CACHE.mkdir(exist_ok=True)
-        pfad.write_text(text, encoding="utf-8")
-    return text, False
-
-
 def lauf(roh: str) -> tuple[list[Bestimmung], list[dict]]:
     b = zerlegen(roh)
     return b, pruefen(b)
@@ -1278,6 +1010,55 @@ def zusammenfassung(zeilen: list[dict]) -> dict:
         z["verweise"] += 1 if r["befund"] != "uebersprungen" else 0
         z[r["befund"]] += 1
     return z
+
+
+def gesetze_aus_stand() -> list[tuple[str | None, str, str]]:
+    """Alle Gesetze (Land oder None, Gesetzesnummer, Kurzname) aus den Normen von stand.json, geordnet nach Land und Kurzname."""
+    d = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    gesehen: dict[tuple[str | None, str], str] = {}
+    for n in d.get("normen", []):
+        gesehen.setdefault((n.get("land"), n["gesetzesnummer"]), n["kurz"])
+    return sorted(((land, nr, kurz) for (land, nr), kurz in gesehen.items()), key=lambda x: (x[0] or "", x[2].lower(), x[1]))
+
+
+def stand_alle(a) -> int:
+    """Gesamtlauf: jedes Gesetz aus stand.json einmal laden (eine Abfrage, sonst Zwischenspeicher) und prüfen; je Gesetz eine
+    JSON-Datei in `--ausgabe` (vorhandene werden übersprungen, der Lauf lässt sich also fortsetzen). Stoppt, wenn das RIS
+    merklich langsam wird oder mehrere Abfragen hintereinander scheitern. Kein Teil des Gates."""
+    from gesamtfassung import DAUERN
+    ausgabe = Path(a.ausgabe)
+    ausgabe.mkdir(parents=True, exist_ok=True)
+    ziele = gesetze_aus_stand()[a.von:a.von + a.anzahl if a.anzahl else None]
+    hintereinander = 0
+    for i, (land, nr, kurz) in enumerate(ziele, a.von):
+        datei = ausgabe / f"{(land or 'Bund').replace(' ', '_')}_{nr}.json"
+        if datei.exists() or datei.with_suffix(".fehler").exists():   # schon geprüft (oder ohne Gesamtfassung; zum Wiederholen die .fehler-Datei löschen)
+            continue
+        try:
+            roh, aus_cache = laden(nr, a.datum, a.max_abfragen, a.pause, cache=not a.ohne_cache, land=land)
+        except LadeFehler as e:
+            if e.code is None or e.code >= 500:   # 404 heißt „keine Gesamtfassung“ (außer Kraft), nicht „RIS gestört“
+                hintereinander += 1
+            datei.with_suffix(".fehler").write_text(f"{kurz}: {e}\n", encoding="utf-8")
+            print(f"[{i}] FEHLER {kurz} ({land or 'Bund'} {nr}): {e}", flush=True)
+            if hintereinander >= 3:
+                print("Drei Fehler hintereinander: Lauf gestoppt (RIS gestört?)", flush=True)
+                return 3
+            continue
+        hintereinander = 0
+        bestimmungen, zeilen = lauf(roh)
+        erg = {"kurz": kurz, "land": land, "gesetzesnummer": nr, "datum": a.datum, "bestimmungen": len(bestimmungen),
+               "zusammenfassung": zusammenfassung(zeilen), "zeilen": zeilen}
+        datei.write_text(json.dumps(erg, ensure_ascii=False, indent=1), encoding="utf-8")
+        z = erg["zusammenfassung"]
+        print(f"[{i}] {kurz} ({land or 'Bund'} {nr}){' cache' if aus_cache else ''}: {erg['bestimmungen']} Best., {z['verweise']} Verweise, "
+              f"{z['existiert nicht']} nicht, {z['unsicher']} unsicher", flush=True)
+        letzte = DAUERN[-5:]
+        if len(letzte) == 5 and sorted(letzte)[2] > a.langsam:
+            print(f"RIS merklich langsam (Median der letzten 5 Abfragen {sorted(letzte)[2]:.1f} s > {a.langsam} s): Lauf gestoppt", flush=True)
+            return 4
+    print(f"({ris._ABFRAGEN} RIS-Abfragen)", flush=True)
+    return 0
 
 
 def main(argv: list[str]) -> int:
@@ -1292,7 +1073,16 @@ def main(argv: list[str]) -> int:
     p.add_argument("--max-abfragen", type=int, default=5, help="höchstens so viele RIS-Abfragen in diesem Lauf (Standard 5)")
     p.add_argument("--pause", type=float, default=2.0, help="Sekunden Pause vor jeder Abfrage (Standard 2)")
     p.add_argument("--ohne-cache", action="store_true", help="Zwischenspeicher nicht lesen und nicht schreiben")
+    p.add_argument("--stand-alle", action="store_true",
+                   help="Gesamtlauf über alle Gesetze aus stand.json (Bund und Länder), je Gesetz eine JSON-Datei in --ausgabe")
+    p.add_argument("--ausgabe", default="verweise-lauf", help="mit --stand-alle: Verzeichnis für die JSON-Dateien")
+    p.add_argument("--von", type=int, default=0, help="mit --stand-alle: ab dem wievielten Gesetz (Standard 0)")
+    p.add_argument("--anzahl", type=int, default=0, help="mit --stand-alle: so viele Gesetze (Standard: alle)")
+    p.add_argument("--langsam", type=float, default=10.0,
+                   help="mit --stand-alle: Lauf stoppen, wenn der Median der letzten 5 Abfragen länger dauert (Sekunden, Standard 10)")
     a = p.parse_args(argv)
+    if a.stand_alle:
+        return stand_alle(a)
     if not a.gesetz and not a.gesetzesnummer and not a.html:
         p.error("Gesetz angeben (Kurzname, Gesetzesnummer oder Titel)")
     ziele: list[tuple[str, str | None]] = [(g, None) for g in a.gesetz] or [("", a.gesetzesnummer)]
@@ -1303,7 +1093,10 @@ def main(argv: list[str]) -> int:
             nr = nr or "lokal"
         else:
             kurz, nr = aufloesen(name, a.gesetzesnummer if not a.gesetz else None)
-            roh, _ = laden(nr, a.datum, a.max_abfragen, a.pause, cache=not a.ohne_cache)
+            try:
+                roh, _ = laden(nr, a.datum, a.max_abfragen, a.pause, cache=not a.ohne_cache)
+            except LadeFehler as e:
+                raise SystemExit(str(e))
         bestimmungen, zeilen = lauf(roh)
         if not bestimmungen:
             print(f"{kurz}: keine Bestimmungen erkannt", file=sys.stderr)

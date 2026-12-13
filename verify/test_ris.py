@@ -766,5 +766,252 @@ class TestRisTools(unittest.TestCase):
         self.assertEqual(err.getvalue(), "")
 
 
+# --- Hash des Normtextes in stand.json (Issue #912): tools/gesamtfassung.py, verify/hash_gate.py ---------------------
+
+sys.path.insert(0, os.path.join(ROOT, "verify"))
+import gesamtfassung as gf  # noqa: E402
+import hash_gate  # noqa: E402
+
+
+def _teil(bez: str, inhalt: str) -> str:
+    """Ein documentContent-Block der Gesamten Rechtsvorschrift (Aufbau wie im RIS)."""
+    return (f'<div class="documentContent"><h2 class="onlyScreenreader"> {bez} </h2>'
+            f'<div id="M_TextContainer_x" class="p embeddedContent"><h3 class="onlyScreenreader">Text</h3>'
+            f'<div><div class="contentBlock"><h4 class="UeberschrPara AlignCenter">Überschrift</h4>{inhalt}</div></div></div></div>')
+
+
+def _abs(label: str, text: str) -> str:
+    return ('<ol class="wai-absatz-list"><li><div class="content"><div class="Abs AlignJustify">'
+            f'<span aria-hidden="true" class="Absatzzahl">({label})</span><span>{text}</span></div></div></li></ol>')
+
+
+def _gf(par1_text: str = "Das gilt\xa0für alle.", par2_text: str = "Zweiter Text.") -> str:
+    return "<html><body>" + "".join([
+        _teil("&#167; 1", _abs("1", par1_text) + _abs("2", "Absatz zwei.")),
+        _teil("&#167; 2", _abs("1", par2_text)),
+        _teil("Artikel 3", _abs("1", "Artikel drei.")),
+        _teil("Art. 4 &#167; 7", _abs("1", "Art vier Paragraph sieben.")),
+        _teil("Anlage 1", "<p class=\"Abs\">Tabelle.</p>"),
+    ]) + "</body></html>"
+
+
+def _norm(kurz: str, art: str, nummer: str, **extra) -> dict:
+    return {"kurz": kurz, "gesetzesnummer": "999", "art": art, "nummer": nummer, "dokumentnummer": "NOR1" + nummer.zfill(3),
+            "dateien": ["x.lean"], **extra}
+
+
+class TestNormHash(unittest.TestCase):
+    def test_normalisierung(self):
+        self.assertEqual(gf.normalisiere_text("  Ein\xa0Wort \u00adtrennung  –  und\u2011Strich \n Ende "),
+                         "Ein Wort trennung - und-Strich Ende")
+        self.assertEqual(gf.normalisiere_text("Text (Anm.: Abs. 4 aufgehoben durch BGBl. I Nr. 1/2020) weiter (Anm. 3) Ende"),
+                         "Text weiter Ende")
+        self.assertEqual(gf.normalisiere_text("e\u0301"), "\u00e9")   # NFC
+
+    def test_hash_unabhaengig_von_format_und_anmerkungen(self):
+        h1 = gf.norm_hash(gf.zerlegen(_gf())[0])
+        self.assertRegex(h1, r"^sha256:[0-9a-f]{64}$")
+        # anderer Umbruch, zusätzlicher Leerraum, Fußnotenzeichen: gleicher Hash
+        h2 = gf.norm_hash(gf.zerlegen(_gf("Das  gilt \n für alle. (Anm. 1)"))[0])
+        self.assertEqual(h1, h2)
+        # geänderter Wortlaut: anderer Hash; der andere Paragraph bleibt gleich
+        h3 = gf.norm_hash(gf.zerlegen(_gf("Das gilt nicht für alle."))[0])
+        self.assertNotEqual(h1, h3)
+        self.assertEqual(gf.norm_hash(gf.zerlegen(_gf())[1]), gf.norm_hash(gf.zerlegen(_gf("ganz anders"))[1]))
+
+    def test_text_enthaelt_absatzzahl_und_text_getrennt(self):
+        t = gf.norm_text(gf.zerlegen(_gf())[0])
+        self.assertEqual(t, "(1) Das gilt für alle. (2) Absatz zwei.")
+
+    def test_zuordnung_norm_zu_bestimmung(self):
+        bs = gf.zerlegen(_gf())
+        self.assertEqual(gf.bestimmung_zu_norm("§", "2", bs).bezeichnung, "§ 2")
+        self.assertEqual(gf.bestimmung_zu_norm("Art", "3", bs).bezeichnung, "Artikel 3")
+        self.assertEqual(gf.bestimmung_zu_norm("Art.", "3", bs).bezeichnung, "Artikel 3")
+        self.assertEqual(gf.bestimmung_zu_norm("Art. 4 §", "7", bs).bezeichnung, "Art. 4 § 7")
+        self.assertIsNone(gf.bestimmung_zu_norm("§", "99", bs))
+        self.assertIsNone(gf.bestimmung_zu_norm("Anl.", "1", bs))
+        self.assertIsNone(gf.bestimmung_zu_norm("Art. 5 §", "7", bs))
+        # „§ 7“ gibt es nur als „Art. 4 § 7“: eindeutig, also zugeordnet; kommt er in zwei Artikeln vor, nicht
+        self.assertEqual(gf.bestimmung_zu_norm("§", "7", bs).bezeichnung, "Art. 4 § 7")
+        zwei = gf.zerlegen("<html>" + _teil("Art. 4 &#167; 7", _abs("1", "a")) + _teil("Art. 5 &#167; 7", _abs("1", "b")) + "</html>")
+        self.assertIsNone(gf.bestimmung_zu_norm("§", "7", zwei))
+
+    def test_land_url_und_cache_pfad(self):
+        self.assertIn("Abfrage=LrW&Gesetzesnummer=20000267&FassungVom=2026-12-13", gf.gesamt_url("20000267", "2026-12-13", "Wien"))
+        self.assertIn("Abfrage=Bundesnormen&Gesetzesnummer=10001622", gf.gesamt_url("10001622", "2026-12-13"))
+        self.assertEqual(gf.cache_pfad("1", "d").name, "GF_1_d.html")
+        self.assertEqual(gf.cache_pfad("1", "d", "Tirol").name, "GF_LrT_1_d.html")
+        with self.assertRaises(gf.LadeFehler):
+            gf.gesamt_url("1", "d", "Atlantis")
+
+    def test_laden_wiederholt_bei_5xx_aber_nicht_bei_404(self):
+        import urllib.error
+        fehler503 = urllib.error.HTTPError("u", 503, "x", {}, io.BytesIO(b""))
+        antworten = [fehler503, TimeoutError("zu langsam"), _gf().encode("utf-8")]
+
+        def get(url):
+            ris._ABFRAGEN += 1
+            a = antworten.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(gf, "CACHE", gf.Path(tmp)), \
+                mock.patch.object(ris, "get", get), mock.patch.object(gf.time, "sleep") as schlaf:
+            ris._ABFRAGEN = 0
+            text, aus_cache = gf.laden("999", "2026-12-13", 10, 3.0)
+            self.assertFalse(aus_cache)
+            self.assertIn("documentContent", text)
+            self.assertEqual([c.args[0] for c in schlaf.call_args_list], [3.0, 20.0, 60.0])   # Pause, dann nie schneller
+            self.assertEqual(ris._ABFRAGEN, 3)
+            text2, aus_cache = gf.laden("999", "2026-12-13", 10, 3.0)          # zweites Mal aus dem Zwischenspeicher
+            self.assertTrue(aus_cache)
+            self.assertEqual(text, text2)
+            self.assertEqual(ris._ABFRAGEN, 3)
+            antworten[:] = [urllib.error.HTTPError("u", 404, "x", {}, io.BytesIO(b""))]
+            with self.assertRaises(gf.LadeFehler):
+                gf.laden("111", "2026-12-13", 10, 0.0)
+            self.assertEqual(antworten, [])   # genau ein Versuch
+
+    def test_laden_gibt_nach_den_wiederholungen_auf(self):
+        def get(url):
+            ris._ABFRAGEN += 1
+            raise TimeoutError("zu langsam")
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(gf, "CACHE", gf.Path(tmp)), \
+                mock.patch.object(ris, "get", get), mock.patch.object(gf.time, "sleep"):
+            ris._ABFRAGEN = 0
+            with self.assertRaises(gf.LadeFehler):
+                gf.laden("999", "2026-12-13", 10, 0.0, wiederholungen=2)
+            self.assertEqual(ris._ABFRAGEN, 3)
+
+
+class TestHashNachtragen(unittest.TestCase):
+    DATUM = "2026-12-13"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.pfad = os.path.join(self.tmp.name, "stand.json")
+        self.normen = [
+            _norm("G", "§", "1"), _norm("G", "§", "2"), _norm("G", "Art", "3"), _norm("G", "Art. 4 §", "7"),
+            _norm("G", "Anl.", "1"), _norm("G", "§", "5", gilt_ab="2027-01-01"), _norm("G", "§", "6", ausser_kraft="2020-01-01"),
+            _norm("G", "§", "8", bekannt=["NOR9"]), _norm("G", "§", "99"),
+            {**_norm("H", "§", "1"), "gesetzesnummer": "888"},
+        ]
+        self.cfg = {"hinweis": "x", "stand": "2026-12-09", "geprueft": "2026-12-09", "offen": [], "normen": self.normen,
+                    "judikatur": [], "abdeckung": []}
+        self._schreibe(self.cfg)
+        self.html = {"999": _gf(), "888": _gf("Anderes Gesetz.")}
+        self.geladen: list[str] = []
+
+        def laden(nr, datum, max_abfragen, pause, cache=True, land=None, **kw):
+            self.geladen.append(nr)
+            return gf.bereinigen(self.html[nr]), False
+
+        p = mock.patch.object(gf, "laden", laden)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def _schreibe(self, cfg):
+        with open(self.pfad, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
+    def _lade(self):
+        with open(self.pfad, encoding="utf-8") as f:
+            return json.load(f)
+
+    def _text(self) -> str:
+        with open(self.pfad, encoding="utf-8") as f:
+            return f.read()
+
+    def _nachtragen(self, **kw):
+        ausgabe: list[str] = []
+        z = gf.hash_nachtragen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append, **kw)
+        return z, ausgabe
+
+    def test_nachtragen_ergaenzt_nur_hashfelder_in_gleicher_reihenfolge(self):
+        vorher = self._text()
+        z, ausgabe = self._nachtragen()
+        self.assertEqual((z["neu"], z["ausgeschlossen"], z["nicht_gefunden"], z["gesetze"]), (5, 4, 1, 2))
+        self.assertEqual(self.geladen, ["888", "999"] if self.geladen[0] == "888" else ["999", "888"])
+        cfg = self._lade()
+        mit = [n for n in cfg["normen"] if "hash" in n]
+        self.assertEqual([(n["kurz"], n["art"], n["nummer"]) for n in mit],
+                         [("G", "§", "1"), ("G", "§", "2"), ("G", "Art", "3"), ("G", "Art. 4 §", "7"), ("H", "§", "1")])
+        for n in mit:
+            self.assertEqual((n["hash_art"], n["hash_stand"]), (gf.HASH_ART, self.DATUM))
+            self.assertRegex(n["hash"], r"^sha256:[0-9a-f]{64}$")
+            self.assertEqual(list(n)[:6], ["kurz", "gesetzesnummer", "art", "nummer", "dokumentnummer", "hash"])
+        self.assertNotEqual(mit[0]["hash"], mit[4]["hash"])
+        # ohne die drei Felder ist die Datei Zeichen für Zeichen die alte
+        for n in cfg["normen"]:
+            for k in ("hash", "hash_art", "hash_stand"):
+                n.pop(k, None)
+        self.assertEqual(cfg, self.cfg)
+        self.assertTrue(any("nicht gefunden: G § 99" in a for a in ausgabe))
+        nachher = self._text()
+        self.assertEqual([z_ for z_ in nachher.splitlines() if z_ not in vorher.splitlines()
+                          and not z_.strip().startswith('"hash')], [])
+
+    def test_zweiter_lauf_aendert_nichts_und_ueberschreibt_nie(self):
+        self._nachtragen()
+        erste = self._text()
+        z, _ = self._nachtragen()
+        self.assertEqual((z["neu"], z["gleich"], z["abweichend"]), (0, 5, 0))
+        self.assertEqual(self._text(), erste)
+        # der RIS-Text ändert sich still: der alte Hash bleibt stehen, der Lauf meldet es
+        self.html["999"] = _gf("Das gilt nicht mehr.")
+        z, ausgabe = self._nachtragen()
+        self.assertEqual((z["neu"], z["gleich"], z["abweichend"]), (0, 4, 1))
+        self.assertTrue(any(a.startswith("ABWEICHEND (nicht überschrieben): G § 1") for a in ausgabe))
+        self.assertEqual(self._text(), erste)
+
+    def test_nachtragen_nur_ein_gesetz(self):
+        z, _ = self._nachtragen(kurz="h")
+        self.assertEqual((z["neu"], z["gesetze"]), (1, 1))
+        self.assertEqual(self.geladen, ["888"])
+
+    def test_pruefen_meldet_geaenderte_normen(self):
+        self._nachtragen()
+        ausgabe: list[str] = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 0)
+        self.assertIn("0 geändert", ausgabe[-1])
+        self.html["999"] = _gf(par2_text="Zweiter Text, neu gefasst.")
+        ausgabe = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 1)
+        self.assertEqual([a for a in ausgabe if a.startswith("GEÄNDERT")][0].split(" (")[0], "GEÄNDERT: G § 2")
+        self.assertEqual(len([a for a in ausgabe if a.startswith("GEÄNDERT")]), 1)
+        self.assertIn("1 geändert", ausgabe[-1])
+
+
+class TestHashGate(unittest.TestCase):
+    H = "sha256:" + "ab" * 32
+
+    def test_gate_prueft_format_art_und_ratchet_zaehler(self):
+        gut = {"kurz": "G", "art": "§", "nummer": "1", "hash": self.H, "hash_art": "norm-text-v1", "hash_stand": "2026-12-13"}
+        ohne = {"kurz": "G", "art": "§", "nummer": "2"}
+        self.assertEqual(hash_gate.pruefe([gut, ohne], "2026-12-13"), ([], 1))
+        fehler, _ = hash_gate.pruefe([{**gut, "hash": "sha256:zz"}], "2026-12-13")
+        self.assertIn("Format", fehler[0])
+        fehler, _ = hash_gate.pruefe([{**gut, "hash_art": "md5"}], "2026-12-13")
+        self.assertIn("unbekannte hash_art", fehler[0])
+        fehler, _ = hash_gate.pruefe([{**gut, "hash_stand": "2099-01-01"}], "2026-12-13")
+        self.assertIn("hash_stand", fehler[0])
+        teil = {k: v for k, v in gut.items() if k != "hash_stand"}
+        fehler, _ = hash_gate.pruefe([teil], "2026-12-13")
+        self.assertIn("gehören zusammen", fehler[0])
+
+    def test_stand_json_im_repo_besteht_das_gate(self):
+        with open(os.path.join(ROOT, "stand.json"), encoding="utf-8") as f:
+            normen = json.load(f)["normen"]
+        fehler, ohne = hash_gate.pruefe(normen, "9999-12-31")
+        self.assertEqual(fehler, [])
+        with open(hash_gate.BESTAND, encoding="utf-8") as f:
+            self.assertLessEqual(ohne, json.load(f)["normen_ohne_hash"])
+
+
 if __name__ == "__main__":
     unittest.main()

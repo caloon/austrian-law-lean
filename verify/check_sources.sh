@@ -182,5 +182,10 @@ python3 verify/kernlogik.py || fail=1
 #    Abrufdatum nicht in der Zukunft, Alter >= 180 Tage als Warnung, status != geaendert/entfallen), Fundstellen
 #    `<Kürzel> Rz <Nr>` in Lean-Dateien gegen das Register und den Ratchet verify/richtlinien_bestand.json.
 python3 verify/richtlinien_gate.py || fail=1
+# 9. Hash des Normtextes (Issue #912, offline): jede Norm in stand.json mit `hash` hat Format `sha256:<64 Hex>`, eine bekannte
+#    `hash_art` (norm-text-v1) und ein `hash_stand`; die Zahl der Normen ohne Hash darf nur sinken (Ratchet
+#    verify/hash_bestand.json). Ob der Hash zum heutigen RIS-Text passt, prüft von Hand `python3 tools/ris.py stand --hash-pruefen`
+#    (Netz, nie im Gate).
+python3 verify/hash_gate.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"
