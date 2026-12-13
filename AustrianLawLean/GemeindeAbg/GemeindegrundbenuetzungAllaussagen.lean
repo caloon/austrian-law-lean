@@ -10,7 +10,7 @@ Satz nie über 6 v.H. liegt. Hier stehen Aussagen **für alle Hundertsätze und 
 
 Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `Gemeindegrundbenuetzung`): § 1 Abs 1 („mit mehr als 50 vH der Anteile bzw. des
 Kapitals beteiligt“), § 2 Abs 1 („Der Hundertsatz darf 6 v.H. der Bemessungsgrundlage jährlich nicht überschreiten. Pauschalvereinbarungen sind
-zulässig.“), § 3 Abs 2 („die Abgabe ist auch für diese Benützungen zu entrichten“).
+zulässig.“), § 3 Abs 2 („ist die Abgabe auch für diese Benützungen zu entrichten“).
 
 ## Was bewiesen ist (Aussagen mit `∀`; Zahlenbeispiele stehen bei den Sätzen und in den Fragen)
 
@@ -31,8 +31,14 @@ zulässig.“), § 3 Abs 2 („die Abgabe ist auch für diese Benützungen zu en
 
 ## Rechtsprechung
 
-Keine. Abfragen und Ergebnis stehen im Kopf von `Gemeindegrundbenuetzung` (VwGH, VfGH, Landesverwaltungsgerichte: je 0 Treffer). Die Sätze dieses Moduls sind
+Zum K-GGBG keine. Abfragen und Ergebnis stehen im Kopf von `Gemeindegrundbenuetzung` (VwGH, VfGH, Landesverwaltungsgerichte: je 0 Treffer). Die Sätze dieses Moduls sind
 Aussagen über das Modell, keine Rechtsprechungssätze.
+
+**Vergleichbares Landesgesetz (Analogie, nicht übertragen):** VfGH 3. 3. 2007, G152/06 ua (ECLI:AT:VFGH:2007:G152.2006), Rechtssatz zum Tiroler Gebrauchsabgabegesetz idF LGBl 110/2002 (gefunden am 13. 12. 2026 mit
+`ris.py judikatur "Tir GebrauchsabgabeG" --gericht Vfgh`; zum K-GGBG selbst ergibt keine Abfrage etwas): „Die Tiroler Gebrauchsabgabe bemisst sich nach den Entgelten für die von diesen Unternehmen erbrachten Leistungen (somit am Umsatz);
+sie darf 6 v H der Bemessungsgrundlage nicht übersteigen. Eine Gebrauchsabgabe dieses Ausmaßes ist für Unternehmen, bei denen der Gebrauch des öffentlichen Grundes eine erhebliche Rolle spielt, noch verhältnismäßig“; auch die Einbeziehung nicht gemeindeeigener
+Versorgungsunternehmen verletzte nach dem Leitsatz keine Verfassungsbestimmung. Das zeigt, dass ein Rahmen von 6 v.H. des Umsatzes beim Tiroler Gesetz hielt; es beantwortet keine der offenen Fragen des Moduls `Gemeindegrundbenuetzung` (Pauschale, Bemessungsgrundlage der
+Durchleitung) und sagt nichts zum K-GGBG. Die Sätze unten sind Rechenregeln des Modells, keine Aussage über die Verfassungsmäßigkeit.
 
 ## Befunde
 
@@ -66,6 +72,11 @@ theorem abgabe_scharf (s n : Nat) :
     1000 * abgabe s n ≤ n * s ∧ n * s < 1000 * (abgabe s n + 1) := by
   unfold abgabe
   omega
+
+/-- Beide Seiten von `abgabe_scharf` werden erreicht: Bei 1 Promille und 2000 Cent ist der genaue Betrag 2 Cent und die Abgabe 2 Cent (kein Verlust);
+    bei 1999 Cent sind es genau 1,999 Cent, die Abgabe ist 1 Cent, es fehlen 0,999 Cent (999 Tausendstel Cent, die größte mögliche Differenz). -/
+example : abgabe 1 2000 = 2 ∧ 1000 * abgabe 1 2000 = 2000 * 1 ∧ abgabe 1 1999 = 1 ∧ 1999 * 1 = 1000 * abgabe 1 1999 + 999 := by
+  decide
 
 /-- Beispiel zu `abgabe_scharf`: Bei 33 Promille und 1001 Cent Nettoerlösen ist der genaue Betrag 33,033 Cent, die Abgabe 33 Cent. -/
 example : abgabe 33 1001 = 33 ∧ 1000 * abgabe 33 1001 ≤ 1001 * 33 ∧ 1001 * 33 < 1000 * (abgabe 33 1001 + 1) := by

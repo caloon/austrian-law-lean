@@ -16,8 +16,10 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 
-* **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (Befristung des FAG 2024 ab 2029 nicht modelliert) (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
-  2026 und 2027. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:
+* **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
+  2026 und 2027. Vorbehalt: § 7 FAG 2024 gilt nach dem RIS nur vom 1. 1. 2024 bis zum 31. 12. 2028 (`NOR40258535`); die Befristung ist nicht modelliert, und für Oberösterreich (Gesetz ab 2017), Salzburg, die Steiermark und
+  Tirol hat das Modell keine Jahresgrenze, auch nicht nach unten. „Jedes Jahr“ heißt hier: jede natürliche Zahl, bei der `landesumlageSatz` einen Satz liefert, nicht: jedes Jahr, in dem das Gesetz so galt oder gilt. Die Sätze prüfen
+  die Tabelle des Modells (Konstanten, auch die Kärntner Staffel) gegen 7,66 %; für die Gesetzeslage sagen sie nur so viel, wie die Tabelle stimmt. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:
   ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, für das ein Satz gelesen ist, für jedes Jahr und jeden Ertragsanteil im Rahmen
   (`umlage_ohne_festbetrag_im_rahmen`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
   (`ohne_satz_keine_umlage`), nie „im Rahmen“.
@@ -36,7 +38,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
   ohne Verordnung ist genau einer bis 25 v. H. (`hebesatz_ohne_verordnung_gdw`) und dann ist die Umlage höchstens ein Viertel der
   Berechnungsgrundlage (`bezirksumlage_ohne_verordnung_hoechstens_viertel`); mit einer Verordnung ist jeder Hebesatz zulässig
   (`hebesatz_mit_verordnung`, Lesart: Das Modell setzt dem „höheren Hebesatz“ keine Grenze, der Wortlaut nennt keine Zahl).
-* **Aufteilung nach Finanzkraft** (Lesart: Das Gesetz sagt nur „richtet sich nach deren Finanzkraft“; Verhältnis zur Summe der Finanzkräfte und Abrundung je Gemeinde sind die Annahme des Modells, so rechnet `anteil`): jeder Anteil
+* **Aufteilung nach Finanzkraft** (Lesart: Die Gesetze von Oberösterreich und Kärnten sagen nur „richtet sich nach“ (Oö. § 2, K-LUG § 2 Abs 1), das Burgenländische § 3 Abs 1 und das Salzburger § 36 Abs 2 ALHG 2018 „im Verhältnis ihrer Finanzkraft“ (aufgeteilt); die Abrundung je Gemeinde und der Bruchteil der Summe aller Finanzkräfte sind die Annahme des Modells, so rechnet `anteil`): jeder Anteil
   ist in der Finanzkraft nicht fallend (`anteil_mono`), eine einzelne Gemeinde bekommt alles (`anteil_einzige_gemeinde`), und für **beliebig
   viele** Gemeinden verteilt die Rechnung nie mehr als den Gesamtbetrag (`anteile_summe_hoechstens`) und lässt höchstens
   (Zahl der Gemeinden − 1) Cent übrig (`anteile_rest_hoechstens`).
@@ -45,6 +47,11 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 
 Keine eigene. Die Rechtsprechung zur Landesumlage (VfGH A31/04, A6/83) steht im Kopf von `Umlagen`; sie sagt nichts zu den Rundungen
 und zur Summe der Anteile. Die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
+
+Ergänzend gefunden (`ris.py judikatur --suchworte "Landesumlage" --gericht Vfgh`, 13. 12. 2026: drei Rechtssätze, A31/04, A5/01, A6/83; beim VwGH keiner; „Bezirksumlage“ beim VfGH: kein Treffer): **VfGH 6. 12. 2001, A5/01** (ECLI:AT:VFGH:2001:A5.2001), Rechtssatz
+zu F-VG 1948 § 3 Abs 2 iVm § 21 Abs 1 FAG 1967 (Rechtslage 1997 bis 2001, nicht zum FAG 2024): eine Umlageberechtigung der Länder, „die sich nicht mehr an einem durch sonstige Einnahmen nicht gedeckten Bedarf orientiert“; ihre Grenzen ergeben sich aus § 2 und § 4 F-VG 1948,
+und die Rechtslage lasse die Erhebung der Landesumlage „unabhängig davon zu, ob nun der finanzielle Bedarf der beklagten Partei durch sonstige Einnahmen gedeckt ist oder nicht“. Das stimmt zum Modell der Landesumlage (Satz mal Ertragsanteile, keine Bedarfsprüfung). Es gilt nicht für die Bezirksumlage:
+Dort sind die Gemeinden nach § 1 Abs 1 Oö. Bezirksumlagegesetz 1960 „zur Bestreitung des durch sonstige Einzahlungen nicht gedeckten Finanzbedarfes“ zur Umlage verpflichtet, und § 3 Abs 4 den „unbedingt notwendigen Bedarf“; das Modell prüft beides nicht (siehe „Nicht modelliert“). Zur Höhe des Höchstsatzes sagt A5/01 nichts.
 
 ## Befunde
 
@@ -62,7 +69,7 @@ und zur Summe der Anteile. Die Sätze dieses Moduls sind Aussagen über das Mode
 ## Nicht modelliert
 
 Alles, was `Umlagen` unter „Nicht modelliert“ nennt (Befristung des FAG 2024, Einbehaltung in Teilbeträgen, Berechnungsgrundlage der
-Bezirksumlage als Eingabe), dazu: wie eine Landesregierung den Hebesatz nach § 3 Abs 4 Bezirksumlagegesetz festsetzt, und ob Rundungsreste
+Bezirksumlage als Eingabe), dazu: der Hebesatz der Bezirksumlage in ganzen v. H. (ein Hebesatz wie 24,5 v. H. ist im Modell nicht darstellbar), dass die Bezirksumlage nur die Gemeinden ohne die Städte mit eigenem Statut trifft (§ 1 Abs 1 Oö. Bezirksumlagegesetz 1960; die Landesumlage trifft sie), dass der Hebesatz im Kalenderjahr nur einmal geändert werden kann (§ 3 Abs 3), der „unbedingt notwendige Bedarf“ als Voraussetzung der Verordnung nach § 3 Abs 4 und der Bedarf der Bezirksgemeindeverbände überhaupt (§ 1 Abs 1, § 3 Abs 2 Satz 2), wie eine Landesregierung den Hebesatz nach § 3 Abs 4 Bezirksumlagegesetz festsetzt, und ob Rundungsreste
 verteilt werden (das Gesetz sagt es nicht). Der Zusammenhang von `finanzkraft` (Vorjahr) und `anteil` ist nicht bewiesen: `anteil` bekommt die Finanzkräfte als Eingabe. Die Berechnungsgrundlage der Bezirksumlage ist eine Eingabe in Cent.
 
 Keine Rechtsauskunft. Siehe README.
@@ -379,6 +386,16 @@ example : landesumlage .vorarlberg 2027 1000000000 = none ∧ imFagRahmen .vorar
 
 /-- Zu `ktnSatz_anti` und `kaernten_satz_nicht_fallend`: 4,2, 4,9, 5,6, 6,3 und 7,0 vH steigen von 2025 bis 2029. -/
 example : ktnSatz 40 < ktnSatz 30 ∧ ktnSatz 30 < ktnSatz 20 ∧ ktnSatz 20 < ktnSatz 10 ∧ ktnSatz 10 < 700 := by decide
+
+/-- Zu `ktnSatz_hoechstens`: Ohne Verminderung ist der Satz genau die 7,0 vH (700 Hundertstel Prozent), die Schranke wird erreicht; die Jahre 2025 bis 2029 zeigen die Staffel
+    bis dorthin. -/
+example : ktnSatz 0 = 700 ∧ landesumlageSatz .kaernten 2028 = .hundertstelProzent 630 ∧ landesumlageSatz .kaernten 2029 = .hundertstelProzent 700 := by decide
+
+/-- Zu `satz_hoechstens`: Burgenland hat 7,6 % für die Jahre 2024 bis 2028 (§ 2 Landesumlagegesetz Burgenland): beide Grenzjahre gehören dazu, 2023 und 2029 nicht
+    (dort ist im Modell kein Satz gelesen, `none` beim Rahmen). -/
+example : landesumlageSatz .burgenland 2024 = .hundertstelProzent 760 ∧ landesumlageSatz .burgenland 2028 = .hundertstelProzent 760 ∧
+    landesumlageSatz .burgenland 2023 = .geltenderWertNichtGelesen ∧ landesumlageSatz .burgenland 2029 = .geltenderWertNichtGelesen ∧
+    satzImRahmen .burgenland 2029 = none := by decide
 
 /-- Zu `ooe_ab_2044_im_rahmen`: Ab 2044 ist selbst bei null Ertragsanteilen nichts zu überschreiten; bis 2043 bleibt bei null Ertragsanteilen der
     Festbetrag von 3 Mio. Euro, und der überschreitet den Rahmen (der Rahmen ist dann 0, Lesart in `Umlagen`). -/

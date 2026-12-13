@@ -13,7 +13,7 @@ open LandesAbg.Umlagen
 
 /-- **Frage:** Kann die Landesumlage, die Tirol von seinen Gemeinden einhebt (7,46 v. H. der ungekürzten Ertragsanteile), je den Höchstsatz des
     Finanzausgleichs (7,66 %) übersteigen, wie hoch die Ertragsanteile auch sind?
-    **Antwort:** Nein, im Modell nie: Der Satz liegt unter dem Höchstsatz und die Abrundung auf ganze Cent kann die Umlage nur verkleinern. Im Modell gilt das für jedes Jahr (die Befristung des FAG 2024 ab 2029 ist nicht modelliert) und, mit der Annahme, dass der Betrag die Bemessungsgrundlage ohne die im Gesetz genannten Ausnahmen (Spielbankabgabe, Werbeabgabe, Selbstträgerschaft) ist, für alle gelesenen Sätze außer Oberösterreich (dort wegen des festen Zusatzbetrags nicht für jeden Betrag).
+    **Antwort:** Nein, im Modell nie: Der Satz liegt unter dem Höchstsatz und die Abrundung auf ganze Cent kann die Umlage nur verkleinern. Im Modell gilt das für jedes Jahr (das Modell hat für Tirol keine Jahresgrenze; § 7 FAG 2024 gilt nach dem RIS nur vom 1. 1. 2024 bis 31. 12. 2028, die Befristung ab 2029 ist nicht modelliert) und, mit der Annahme, dass der Betrag die Bemessungsgrundlage ohne die im Gesetz genannten Ausnahmen (Spielbankabgabe, Werbeabgabe, Selbstträgerschaft) ist, für alle gelesenen Sätze außer Oberösterreich (dort wegen des festen Zusatzbetrags nicht für jeden Betrag).
     Beispiel: bei Ertragsanteilen von 1.234.567,89 Euro liegt sie im Rahmen. -/
 theorem frage_tirol_rahmen :
     (∀ j ea, imFagRahmen .tirol j ea ≠ some false) ∧ imFagRahmen .tirol 2026 123456789 = some true :=
