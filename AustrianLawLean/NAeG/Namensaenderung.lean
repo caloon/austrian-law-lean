@@ -102,6 +102,9 @@ Auslegungshilfen, keine Modellsätze.
 * **Mehrere Namen nur bei Rückkehr oder Ehe- und Kindesnamen (`mehrere_namen_ausnahme`,
   `mehrere_namen_wunsch_versagt`):** Ein zusammengesetzter Name wird nach Z 11 versagt, nach Z 5 und 7 bis 9a
   nicht (§ 3 Abs 2 Z 1).
+* **Fremdes Ausschlussinteresse greift außer bei Z 5 und 7 bis 9 (`fremdes_interesse_ausnahme`,
+  `fremdes_interesse_beispiele`):** Das Hindernis des § 3 Abs 1 Z 3 gilt nicht in den Fällen des § 2 Abs 1 Z 5
+  und 7 bis 9, wohl aber in den übrigen Gründen einschließlich Z 9a (anders als § 3 Abs 2 Z 1) und Z 11.
 
 * **„Besonders gewichtige Gründe“ sind eine Wertung (`entscheide_wie_bisher`, `entscheide_monoton`, `entscheide_exakt`,
   `entscheide_offen_beispiele`):** Ob der Antragsteller aus besonders gewichtigen Gründen einen bestimmten Familiennamen wünscht
@@ -414,6 +417,39 @@ theorem mehrere_namen_ausnahme (g : Grund) (hg : g.mehrereNamenErlaubt = true) :
 theorem mehrere_namen_wunsch_versagt :
     versagungen .z11 { mehrereNamen := true } = some [Versagung.z4] := by
   simp [versagungen, versagungenBei, Grund.mehrereNamenErlaubt]
+
+/-- § 3 Abs 1 Z 3 letzter Halbsatz: Ein berechtigtes Interesse einer anderen Person am Ausschluss steht
+    der Namensänderung in den Fällen des § 2 Abs 1 Z 5 und 7 bis 9 nicht entgegen. Ausgewiesen: Der Satz
+    entfaltet `Grund.ohneFremdesInteresse` und `versagungen`; welche konkreten Gründe erfasst sind,
+    legt `fremdes_interesse_beispiele` fest. -/
+theorem fremdes_interesse_ausnahme (g : Grund) (hg : g.ohneFremdesInteresse = true) :
+    versagungen g { fremdesInteresse := true } = some [] := by
+  cases g <;> simp [Grund.ohneFremdesInteresse] at hg <;>
+    simp [versagungen, versagungenBei, Grund.ohneFremdesInteresse]
+
+/-- § 3 Abs 1 Z 3 (vollständige Abdeckung von `Grund.ohneFremdesInteresse`): Bei Z 5, 7, 8 und 9 greift
+    das Hindernis des fremden Ausschlussinteresses nicht (`some []`, Bewilligung bei Z 5); bei allen
+    übrigen Gründen des § 2 Abs 1 — einschließlich Z 9a (anders als bei § 3 Abs 2 Z 1) und Z 11 — führt es
+    zu `Versagung.z3`. -/
+theorem fremdes_interesse_beispiele :
+    versagungen .z5 { fremdesInteresse := true } = some [] ∧
+    versagungen .z7 { fremdesInteresse := true } = some [] ∧
+    versagungen .z8 { fremdesInteresse := true } = some [] ∧
+    versagungen .z9 { fremdesInteresse := true } = some [] ∧
+    versagungen .z1 { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen .z2 { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen (.z3 12) { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen .z4 { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen .z6 { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen .z9a { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen (.z10 true true) { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen (.z10a true) { fremdesInteresse := true } = some [Versagung.z3] ∧
+    versagungen .z11 { fremdesInteresse := true } = some [Versagung.z3] ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z5],
+                 hindernisse := { fremdesInteresse := true } } = .bewilligen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { fremdesInteresse := true } } = .versagt [Versagung.z3] := by
+  decide
 
 /-! ## Beispiele (Nicht-Leerheit: jeder Ausgang von `entscheide`) -/
 

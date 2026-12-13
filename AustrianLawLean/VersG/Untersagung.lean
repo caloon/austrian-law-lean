@@ -120,9 +120,8 @@ ist, wurde nicht untersucht.
   Maßnahmenbeschwerde gegen die Auflösung (Art 130 B-VG, nicht gelesen), die Wirkung einer verspäteten
   Untersagung.
 * Die Verhältnismäßigkeit der Untersagung (Wertung; Fall 7.2 und Fall 7.16), Teiluntersagung und Auflagen
-  (VfGH B1443/2012: das Gesetz sieht beides nicht vor). Fall 7.2 Variante B nennt eine „Auflage“ als gelinderes
-  Mittel; das passt nur zur Abwägung von Sicherheitsmaßnahmen, die B1443/2012 verlangt, nicht zu einer
-  behördlichen Auflage im Rechtssinn, die das VersG nicht kennt.
+  (VfGH B1443/2012: das Gesetz sieht beides nicht vor; Fall 7.2 Variante B stellt daher auf
+  Sicherheitsmaßnahmen als gelinderes Mittel ab).
 
 Keine Rechtsauskunft. Siehe README.
 -/
