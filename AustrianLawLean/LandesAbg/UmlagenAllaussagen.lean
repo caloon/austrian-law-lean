@@ -21,7 +21,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
   ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, für das ein Satz gelesen ist, für jedes Jahr und jeden Ertragsanteil im Rahmen
   (`umlage_ohne_festbetrag_im_rahmen`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
   (`ohne_satz_keine_umlage`), nie „im Rahmen“.
-* **Die Umlage wächst mit den Ertragsanteilen** (`landesumlage_mono`); ob ein Satz gelesen ist, hängt nicht vom Betrag ab
+* **Die Umlage ist in den Ertragsanteilen nicht fallend** (`landesumlage_mono`); ob ein Satz gelesen ist, hängt nicht vom Betrag ab
   (`landesumlage_gelesen_unabhaengig`).
 * **Kärnten:** der Satz nach Abschlag fällt mit dem Abschlag (`ktnSatz_anti`) und liegt nie über 7,0 % (`ktnSatz_hoechstens`); die
   Sätze fallen ab 2025 von Jahr zu Jahr nie (strenges Steigen zeigt nur das Beispiel zu `ktnSatz`) und bleiben 2025 bis 2028 unter 7,0 %, ab 2029 gilt 7,0 % (`kaernten_satz_nicht_fallend`,
@@ -32,12 +32,12 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
   überschritten (`ooe_unter_schwelle_ueber_rahmen`). Dazwischen (`ooe_rundung_nicht_monoton`) hängt das Ergebnis an der
   **Abrundung auf ganze Cent** (Annahme 1 in `Umlagen`, Lesart): Der Rahmen kann bei einem Cent mehr Ertragsanteilen wieder
   überschritten sein.
-* **Bezirksumlage:** wächst mit Grundlage und Hebesatz (`bezirksumlage_mono_grundlage`, `bezirksumlage_mono_hebesatz`); ein Hebesatz
+* **Bezirksumlage:** nicht fallend in Grundlage und Hebesatz (`bezirksumlage_mono_grundlage`, `bezirksumlage_mono_hebesatz`); ein Hebesatz
   ohne Verordnung ist genau einer bis 25 v. H. (`hebesatz_ohne_verordnung_gdw`) und dann ist die Umlage höchstens ein Viertel der
   Berechnungsgrundlage (`bezirksumlage_ohne_verordnung_hoechstens_viertel`); mit einer Verordnung ist jeder Hebesatz zulässig
   (`hebesatz_mit_verordnung`, Lesart: Das Modell setzt dem „höheren Hebesatz“ keine Grenze, der Wortlaut nennt keine Zahl).
 * **Aufteilung nach Finanzkraft** (Lesart: Das Gesetz sagt nur „richtet sich nach deren Finanzkraft“; Verhältnis zur Summe der Finanzkräfte und Abrundung je Gemeinde sind die Annahme des Modells, so rechnet `anteil`): jeder Anteil
-  wächst mit der Finanzkraft (`anteil_mono`), eine einzelne Gemeinde bekommt alles (`anteil_einzige_gemeinde`), und für **beliebig
+  ist in der Finanzkraft nicht fallend (`anteil_mono`), eine einzelne Gemeinde bekommt alles (`anteil_einzige_gemeinde`), und für **beliebig
   viele** Gemeinden verteilt die Rechnung nie mehr als den Gesamtbetrag (`anteile_summe_hoechstens`) und lässt höchstens
   (Zahl der Gemeinden − 1) Cent übrig (`anteile_rest_hoechstens`).
 
@@ -194,7 +194,8 @@ theorem kaernten_ab_2029 (j : Nat) (h : 2029 ≤ j) : landesumlageSatz .kaernten
 
 /-! ## Oberösterreich: der Festbetrag und der Rahmen -/
 
-/-- Ab 2044 gibt es in Oberösterreich keinen Festbetrag mehr; die Umlage liegt für jeden Betrag der Ertragsanteile im Rahmen (6,93 % ≤ 7,66 %). -/
+/-- Ab 2044 gibt es in Oberösterreich keinen Festbetrag mehr; die Umlage liegt für jeden Betrag der Ertragsanteile im Rahmen (6,93 % ≤ 7,66 %). Vorbehalt:
+    Der Rahmen von 7,66 % ist der des § 7 FAG 2024, das bis 31. 12. 2028 gilt; dass er später fortgilt, nimmt das Modell an (Befristung nicht modelliert). -/
 theorem ooe_ab_2044_im_rahmen (j ea : Nat) (h : 2044 ≤ j) : imFagRahmen .oberoesterreich j ea = some true := by
   have hf : ooeFestbetrag j = 0 := by simp [ooeFestbetrag]; omega
   simp only [imFagRahmen, landesumlage, landesumlageSatz, hf]
@@ -235,7 +236,7 @@ theorem ooe_unter_schwelle_ueber_rahmen (j ea : Nat) (hj : j ≤ 2043) (h : 73 *
   omega
 
 /-- Dazwischen hängt der Rahmen an der Rundung: bei Ertragsanteilen von 41 095 890 288 Cent liegt die Umlage 2026 im Rahmen, bei einem Cent
-    mehr nicht mehr (und bei einem weiteren wieder). Das ist ein Zahlenbeispiel zur Abrundung (Annahme 1 in `Umlagen`), nicht zum Gesetz. -/
+    mehr nicht mehr und erst zwölf Cent darüber, bei 41 095 890 301 Cent, wieder (dazwischen, von …289 bis …300 Cent, nicht). Das ist ein Zahlenbeispiel zur Abrundung (Annahme 1 in `Umlagen`), nicht zum Gesetz. -/
 theorem ooe_rundung_nicht_monoton :
     imFagRahmen .oberoesterreich 2026 41095890288 = some true ∧
     imFagRahmen .oberoesterreich 2026 41095890289 = some false ∧
@@ -244,12 +245,12 @@ theorem ooe_rundung_nicht_monoton :
 
 /-! ## Bezirksumlage (Oberösterreich) -/
 
-/-- Die Bezirksumlage wächst mit der Berechnungsgrundlage. -/
+/-- Die Bezirksumlage ist in der Berechnungsgrundlage nicht fallend (wegen der Abrundung nicht streng). -/
 theorem bezirksumlage_mono_grundlage (g g' h : Nat) (hg : g ≤ g') : bezirksumlage g h ≤ bezirksumlage g' h := by
   unfold bezirksumlage
   exact Nat.div_le_div_right (Nat.mul_le_mul_right _ hg)
 
-/-- Die Bezirksumlage wächst mit dem Hebesatz. -/
+/-- Die Bezirksumlage ist im Hebesatz nicht fallend (wegen der Abrundung nicht streng). -/
 theorem bezirksumlage_mono_hebesatz (g h h' : Nat) (hh : h ≤ h') : bezirksumlage g h ≤ bezirksumlage g h' := by
   unfold bezirksumlage
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ hh)
@@ -274,7 +275,7 @@ theorem bezirksumlage_ohne_verordnung_hoechstens_viertel (g h : Nat) (hz : bezir
 
 /-! ## Aufteilung nach Finanzkraft -/
 
-/-- Der Anteil einer Gemeinde wächst mit ihrer Finanzkraft (bei gleichem Gesamtbetrag und gleicher Summe). -/
+/-- Der Anteil einer Gemeinde ist in ihrer Finanzkraft nicht fallend (bei gleichem Gesamtbetrag und gleicher Summe; wegen der Abrundung nicht streng, bei Summe null immer null). -/
 theorem anteil_mono (g fk fk' s : Nat) (h : fk ≤ fk') : anteil g fk s ≤ anteil g fk' s := by
   unfold anteil
   split
@@ -365,7 +366,7 @@ example : imFagRahmen .salzburg 2035 123456789 = some true ∧ imFagRahmen .tiro
     imFagRahmen .kaernten 2029 123456789 = some true := by decide
 
 /-- Zu `landesumlage_ohne_festbetrag` und `landesumlage_gelesen_unabhaengig`: Steiermark 2030, 1 234 567,89 Euro Ertragsanteile, 7,66 %: abgerundet
-    94 567,90 Euro (9 456 790 Cent, genau 9 456 790,04 Cent); für Wien (Landesumlage nicht gefunden) rechnet das Modell bei keinem Betrag eine Umlage, für die Steiermark bei jedem. -/
+    94 567,90 Euro (9 456 790 Cent, genau 9 456 790,0374 Cent); für Wien (Landesumlage nicht gefunden) rechnet das Modell bei keinem Betrag eine Umlage, für die Steiermark bei jedem. -/
 example : landesumlage .steiermark 2030 123456789 = some (123456789 * 766 / 10000) ∧ 123456789 * 766 / 10000 = 9456790 ∧
     landesumlage .wien 2026 0 = none ∧ landesumlage .wien 2026 123456789 = none ∧ (landesumlage .steiermark 2030 0).isSome = true := by decide
 

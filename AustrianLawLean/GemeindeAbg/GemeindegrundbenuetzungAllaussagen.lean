@@ -71,7 +71,7 @@ theorem abgabe_scharf (s n : Nat) :
 example : abgabe 33 1001 = 33 ∧ 1000 * abgabe 33 1001 ≤ 1001 * 33 ∧ 1001 * 33 < 1000 * (abgabe 33 1001 + 1) := by
   decide
 
-/-- § 2 Abs 1, für alle Eingaben: Die Abgabe ist genau dann null, wenn Satz mal Nettoerlöse unter 1000 (Cent mal Promille) liegt. -/
+/-- § 2 Abs 1 (Annahme 2: abgerundet), für alle Eingaben: Die Abgabe ist genau dann null, wenn Satz mal Nettoerlöse unter 1000 (Cent mal Promille) liegt. -/
 theorem abgabe_null_gdw (s n : Nat) : abgabe s n = 0 ↔ n * s < 1000 := by
   unfold abgabe
   omega
@@ -111,9 +111,11 @@ theorem abgabe_ueber_rahmen (s k : Nat) (hs : hoechstsatzPromille < s) (hk : 0 <
   omega
 
 /-- Beispiel zu `abgabe_ueber_rahmen`: 61 Promille bei 1000 Cent: 61 Cent, mehr als 60 Cent (6 v.H.). Bei 100 Cent verschluckt die Abrundung die
-    Überschreitung (6 Cent, genau 6 v.H.); das Vielfache von 1000 Cent ist also nötig. -/
+    Überschreitung (6 Cent, genau 6 v.H.); eine Bedingung an die Nettoerlöse ist also nötig. Ein Vielfaches von 1000 Cent reicht, nötig ist es nicht
+    (auch bei 984 oder 1001 Cent liegt die Abgabe bei 61 Promille über 6 v.H.). -/
 theorem abgabe_ueber_rahmen_beispiel :
-    abgabe 61 1000 = 61 ∧ 100 * abgabe 61 1000 > 6 * 1000 ∧ abgabe 61 100 = 6 ∧ 100 * abgabe 61 100 = 6 * 100 := by
+    abgabe 61 1000 = 61 ∧ 100 * abgabe 61 1000 > 6 * 1000 ∧ abgabe 61 100 = 6 ∧ 100 * abgabe 61 100 = 6 * 100 ∧
+    100 * abgabe 61 984 > 6 * 984 ∧ 100 * abgabe 61 1001 > 6 * 1001 := by
   decide
 
 /-! ## Pauschale -/
@@ -145,7 +147,7 @@ example : pauschaleImRahmen 12000000 200000000 = true ∧ pauschaleImRahmen 1100
 
 /-! ## Durchleitung -/
 
-/-- § 3 Abs 2 (Lesart: derselbe Hundertsatz), für alle Eingaben: Eigene und fremde Nettoerlöse getrennt gerechnet und die Abgaben zusammengezählt
+/-- § 3 Abs 2 (Lesart: derselbe Hundertsatz; Annahme 2: abgerundet), für alle Eingaben: Eigene und fremde Nettoerlöse getrennt gerechnet und die Abgaben zusammengezählt
     sind nie mehr und höchstens einen Cent weniger als die Abgabe aus der Summe der Nettoerlöse. -/
 theorem durchleitung_getrennt_gemeinsam (s n f : Nat) :
     abgabe s n + durchleitung s f ≤ abgabe s (n + f) ∧ abgabe s (n + f) ≤ abgabe s n + durchleitung s f + 1 := by
