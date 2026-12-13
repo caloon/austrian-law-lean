@@ -86,4 +86,5 @@ Keine Rechtsauskunft. Siehe README.
 | L3-2 | Docstring von `wahlvorschlag_iff`: `u` zählt nur Wahlberechtigte (Eingabe-Annahme). |
 | L3-4 | Beispiel `endetVorzeitig keinGrund = nein` ergänzt. |
 | T4-8 | Antwort der dritten Frage: „Indiz „ja““. |
-| L3-1, L3-3, T4-1 bis T4-7 | Nicht geändert: L3-1 betrifft `Wahlrecht.lean` (nicht im Diff), L3-3 die dort schon vorhandenen Rechtssatzzitate (RS-Texte nicht im lokalen Cache, vom ersten Review im RIS gelesen), T4: Prosa. |
+| T4-1, T4-3, T4-5, T4-6 | In der Endprüfung nachgezogen (gleich den Funden 4.4, 4.3, 4.2 und 4.1 in `reviews/2026-12-13-arbvg-wahlrecht-allaussagen-pr.md`). |
+| L3-1, L3-3, T4-2, T4-4, T4-7 | Nicht geändert: L3-1 betrifft `Wahlrecht.lean` (nicht im Diff), L3-3 die dort schon vorhandenen Rechtssatzzitate (RS-Texte nicht im lokalen Cache, vom ersten Review im RIS gelesen), T4: Prosa. |

@@ -12,7 +12,7 @@ Fassung: wie `ArbVG.Wahlrecht` (RIS, geltende Fassung am 10. Dezember 2026; Arbe
 Aussagen für **alle** Eingaben:
 
 * **Aktives Wahlrecht (§ 52 Abs 1):** `aktiv_unter_sechzehn`, `aktiv_nicht_am_wahltag`, `aktiv_nicht_am_stichtag`, `aktiv_ab_sechzehn`.
-* **Unterstützungsunterschriften (§ 55 Abs 4 Satz 2 bis 4; Betriebe von 5 bis 100 Arbeitnehmern):** `unterschriften_doppelte_mitgliederzahl`, `unterschriften_mono`, `unterschriften_none_iff`;
+* **Unterstützungsunterschriften (§ 55 Abs 4 Satz 2, 4 und 5; Betriebe von 5 bis 100 Arbeitnehmern):** `unterschriften_doppelte_mitgliederzahl`, `unterschriften_mono`, `unterschriften_none_iff`;
   `wahlvorschlag_iff` (gültig genau dann, wenn mindestens so viele Nicht-Wahlwerber unterschrieben haben, wie Mitglieder zu wählen sind, und alle
   Unterschriften zusammen die doppelte Mitgliederzahl erreichen), `wahlvorschlag_wahlwerber_allein`, `wahlvorschlag_wahlwerber_deckel`,
   `wahlvorschlag_mono`.
@@ -23,8 +23,8 @@ Aussagen für **alle** Eingaben:
 * **Beendigung (§ 62):** `endetVorzeitig_ja_iff`, `endetVorzeitig_nein_iff` (Rechenregel der Verknüpfung), `indiz_ja_iff`, `indiz_sonst_offen`,
   `indiz_ab_drei_mitgliedern`, `indiz_ein_ausscheiden`.
 
-Alle Sätze betreffen die Funktionen von `ArbVG.Wahlrecht` und damit die dort genannten **Lesarten** (Stichtag der Sechsmonatsfrist, Gleichsetzung der
-Monatsrechnung mit § 32 Abs 2 AVG, Anwendung von RS0050976 auf § 62 Z 2). Was dort Lesart ist, bleibt es hier; ein Satz über `sechsMonateBeschaeftigt` sagt
+Alle Sätze betreffen die Funktionen von `ArbVG.Wahlrecht` und damit die dort genannten **Lesarten** (Stichtag der Sechsmonatsfrist; Datum sechs Monate
+nach Beginn wie in § 32 Abs 2 AVG, dieser Tag selbst gilt aber schon als erfüllt, nicht erst nach seinem Ablauf; Anwendung von RS0050976 auf § 62 Z 2). Was dort Lesart ist, bleibt es hier; ein Satz über `sechsMonateBeschaeftigt` sagt
 nichts darüber, ob das Gesetz die Frist so zählt.
 
 ## Nicht modelliert
@@ -92,7 +92,7 @@ theorem unterschriften_doppelte_mitgliederzahl (n : Nat) (h1 : 5 ≤ n) (h2 : n 
     · rfl
     · omega
 
-/-- **Satz (Bereich der Funktion):** `unterschriftenNoetig` hat genau dann keinen Wert, wenn unter fünf Arbeitnehmer (kein Betriebsrat) oder ab 101 Arbeitnehmern
+/-- **Ausgewiesen (Bereich der Funktion, entfaltet die Definition):** `unterschriftenNoetig` hat genau dann keinen Wert, wenn unter fünf Arbeitnehmer (kein Betriebsrat) oder ab 101 Arbeitnehmern
 (nicht modelliert) vorliegen. -/
 theorem unterschriften_none_iff (n : Nat) : unterschriftenNoetig n = none ↔ n < 5 ∨ 101 ≤ n := by
   unfold unterschriftenNoetig
@@ -117,7 +117,7 @@ example : unterschriftenNoetig 20 = some (2 * mitgliederzahl 20) ∧ unterschrif
     unterschriftenNoetig 100 = some (2 * mitgliederzahl 100) ∧ unterschriftenNoetig 100 = some 8 := by
   decide
 
-/-- **Satz (§ 55 Abs 4 Satz 2 bis 4, genau wann ein Wahlvorschlag gilt; für alle Betriebe von 5 bis 100 Arbeitnehmern):** Mit `m` Mitgliedern (`mitgliederzahl`)
+/-- **Satz (§ 55 Abs 4 Satz 2, 4 und 5, genau wann ein Wahlvorschlag gilt; für alle Betriebe von 5 bis 100 Arbeitnehmern):** Mit `m` Mitgliedern (`mitgliederzahl`)
 gilt der Wahlvorschlag genau dann, wenn mindestens `m` Unterschriften von anderen Arbeitnehmern kommen (`u` zählt nur Unterschriften wahlberechtigter Arbeitnehmer; die Wahlberechtigung prüft der Satz nicht, das ist Eingabe-Annahme) (Wahlwerber werden nur bis zur Hälfte
 der nötigen `2 m` angerechnet) und alle Unterschriften zusammen mindestens `2 m` ergeben. Die Hälftezahl ist hier immer ganz (`2 m` ist gerade), die
 Abrundung des Gesetzes spielt für Betriebe bis 100 Arbeitnehmer keine Rolle. -/
@@ -184,8 +184,8 @@ theorem sechsMonate_iff_tage (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = t
   exact AustrianLawLean.Grundlagen.Pflichtschablone.Pflicht.le_iff_toTag _ _ (Datum.plusMonate_klemmt _ _ h1).1 h2 (by have := jahr_plusMonate k.beschaeftigtSeit 6; omega) h4
 
 /-- **Satz (kürzer als 181 Tage reicht nie):** Liegt die Ausschreibung weniger als 181 Tage nach Beginn der Beschäftigung, ist die Sechsmonatsfrist
-(Lesart des Moduls `ArbVG.Wahlrecht`) nie erfüllt, für jedes gültige Datum ab 2000. 181 Tage kommen bei einem Beginn am 31. Jänner bis 31. Juli vor
-(`Grundlagen.Datum.monate_untergrenze_erreicht`). -/
+(Lesart des Moduls `ArbVG.Wahlrecht`) nie erfüllt, für jedes gültige Datum ab 2000. Genau 181 Tage liegen etwa zwischen einem Beginn am 31. Jänner und
+einer Ausschreibung am 31. Juli eines Gemeinjahres (`Grundlagen.Datum.monate_untergrenze_erreicht`). -/
 theorem sechsMonate_unter_181 (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = true) (h2 : k.ausschreibung.gueltig = true)
     (h3 : 2000 ≤ k.beschaeftigtSeit.jahr) (h4 : 2000 ≤ k.ausschreibung.jahr)
     (h : Datum.toTag k.ausschreibung < Datum.toTag k.beschaeftigtSeit + 181) : sechsMonateBeschaeftigt k = false := by
@@ -198,7 +198,7 @@ theorem sechsMonate_unter_181 (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = 
     omega
 
 /-- **Satz (184 Tage genügen immer):** Liegt die Ausschreibung mindestens 184 Tage nach Beginn der Beschäftigung, ist die Sechsmonatsfrist (Lesart) erfüllt,
-für jedes gültige Datum ab 2000. 184 Tage braucht es bei einem Beginn am 1. März (`Grundlagen.Datum.monate_obergrenze_erreicht`). -/
+für jedes gültige Datum ab 2000. 184 Tage braucht es etwa bei einem Beginn am 1. März (Ausschreibung 1. September, `Grundlagen.Datum.monate_obergrenze_erreicht`). -/
 theorem sechsMonate_ab_184 (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = true) (h2 : k.ausschreibung.gueltig = true)
     (h3 : 2000 ≤ k.beschaeftigtSeit.jahr) (h4 : 2000 ≤ k.ausschreibung.jahr)
     (h : Datum.toTag k.beschaeftigtSeit + 184 ≤ Datum.toTag k.ausschreibung) : sechsMonateBeschaeftigt k = true := by
@@ -235,8 +235,8 @@ example :
     Datum.toTag ⟨2027, 9, 1⟩ = Datum.toTag ⟨2027, 3, 1⟩ + 184 := by
   decide
 
-/-- Gegenbeispiel zur Schärfe von `sechsMonate_ab_184`: Beginn 1. März 2027, Ausschreibung am 31. August 2027 (183 Tage): noch nicht erfüllt, einen Tag
-später (184 Tage) erfüllt. -/
+/-- Gegenbeispiel zur Schärfe von `sechsMonate_ab_184`: Beginn 1. März 2027, Ausschreibung am 31. August 2027 (183 Tage): noch nicht erfüllt; einen Tag
+später (184 Tage) erfüllt, siehe das Beispiel davor (1. September 2027). -/
 example :
     sechsMonateBeschaeftigt { beispielKandidat with beschaeftigtSeit := ⟨2027, 3, 1⟩, ausschreibung := ⟨2027, 8, 31⟩ } = false ∧
     Datum.toTag ⟨2027, 8, 31⟩ = Datum.toTag ⟨2027, 3, 1⟩ + 183 := by
@@ -273,7 +273,7 @@ theorem oder_eq_ja (a b : Wertung) : oder a b = ja ↔ a = ja ∨ b = ja := by
 theorem oder_eq_nein (a b : Wertung) : oder a b = nein ↔ a = nein ∧ b = nein := by
   cases a <;> cases b <;> simp [oder]
 
-/-- **Satz (§ 62 Z 1 bis 7, für alle Sachverhalte):** Die Tätigkeitsdauer endet vorzeitig (`ja`) genau dann, wenn mindestens ein Beendigungsgrund
+/-- **Ausgewiesen (Rechenregel der Verknüpfung `oder`, § 62 Z 1 bis 7, für alle Sachverhalte):** Die Tätigkeitsdauer endet vorzeitig (`ja`) genau dann, wenn mindestens ein Beendigungsgrund
 feststeht. Ein offener Grund ändert daran nichts, wenn ein anderer feststeht („feststehend schlägt offen“). -/
 theorem endetVorzeitig_ja_iff (g : Beendigungsgruende) :
     endetVorzeitig g = ja ↔
@@ -281,7 +281,7 @@ theorem endetVorzeitig_ja_iff (g : Beendigungsgruende) :
       g.gleichstellungBeendet = ja ∨ g.nachAbweisungDerAnfechtung = ja := by
   simp [endetVorzeitig, oder_eq_ja]
 
-/-- **Satz (§ 62, für alle Sachverhalte):** Die Tätigkeitsdauer endet nicht vorzeitig (`nein`) genau dann, wenn alle sieben Gründe verneint sind; sonst
+/-- **Ausgewiesen (Rechenregel der Verknüpfung `oder`, § 62, für alle Sachverhalte):** Die Tätigkeitsdauer endet nicht vorzeitig (`nein`) genau dann, wenn alle sieben Gründe verneint sind; sonst
 ist das Ergebnis `ja` oder `offen`, nie `nein`. -/
 theorem endetVorzeitig_nein_iff (g : Beendigungsgruende) :
     endetVorzeitig g = nein ↔
@@ -297,7 +297,7 @@ example :
     endetVorzeitig keinGrund = nein := by
   decide
 
-/-- **Satz (§ 62 Z 2, wann das Indiz `ja` ist, für alle Zahlen):** Das Indiz `funktionsunfaehigkeitsIndiz` ist genau dann `ja`, wenn weniger als die Hälfte der
+/-- **Ausgewiesen (§ 62 Z 2, entfaltet die Bedingung der Definition; wann das Indiz `ja` ist, für alle Zahlen):** Das Indiz `funktionsunfaehigkeitsIndiz` ist genau dann `ja`, wenn weniger als die Hälfte der
 Sollzahl verbleibt (Wortlaut: `2 * verbleibend < soll`) oder bei zwei Sollmitgliedern weniger als zwei verbleiben (RS0050976, **Lesart** laut `ArbVG.Wahlrecht`). -/
 theorem indiz_ja_iff (soll v : Nat) :
     funktionsunfaehigkeitsIndiz soll v = ja ↔ 2 * v < soll ∨ (soll = 2 ∧ v < 2) := by
@@ -315,7 +315,7 @@ theorem indiz_ja_iff (soll v : Nat) :
     · intro h
       omega
 
-/-- **Satz (sonst `offen`):** In allen anderen Fällen ist das Ergebnis `offen`, nie `nein`: Die Zahl der Mitglieder allein verneint die Funktionsunfähigkeit nie. -/
+/-- **Ausgewiesen (sonst `offen`, entfaltet die Definition):** In allen anderen Fällen ist das Ergebnis `offen`, nie `nein`: Die Zahl der Mitglieder allein verneint die Funktionsunfähigkeit nie. -/
 theorem indiz_sonst_offen (soll v : Nat) (h : ¬ (2 * v < soll ∨ (soll = 2 ∧ v < 2))) :
     funktionsunfaehigkeitsIndiz soll v = offen := by
   unfold funktionsunfaehigkeitsIndiz
@@ -338,8 +338,9 @@ theorem indiz_ab_drei_mitgliedern (soll v : Nat) (h : 3 ≤ soll) :
   · rw [indiz_ja_iff]; omega
 
 /-- **Satz (ein einziges Ausscheiden):** Scheidet genau ein Mitglied aus (`verbleibend = soll - 1`), ist das Indiz bei einer Sollzahl von 1 und 2 `ja`, ab 3
-Mitgliedern nie. Nach der Lesart des Moduls `ArbVG.Wahlrecht` (RS0050976 auf § 62 Z 2 angewandt) liefert das Indiz also bei Betriebsräten mit einem Mitglied (5 bis 9
-Arbeitnehmer) und mit zwei Mitgliedern (10 bis 19 Arbeitnehmer) nach dem Ausscheiden eines Mitglieds `ja`, bei größeren Betriebsräten nicht allein deswegen
+Mitgliedern nie. Das Indiz liefert also bei Betriebsräten mit einem Mitglied (5 bis 9 Arbeitnehmer; nach dem Wortlaut, null ist unter der Hälfte) und mit zwei
+Mitgliedern (10 bis 19 Arbeitnehmer; nach der Lesart des Moduls `ArbVG.Wahlrecht`, RS0050976 auf § 62 Z 2 angewandt) nach dem Ausscheiden eines Mitglieds `ja`,
+bei größeren Betriebsräten nicht allein deswegen
 (der Satz selbst handelt von der Sollzahl; die Verbindung zur Arbeitnehmerzahl ist `ArbVG.Betriebsrat.mitgliederzahl`). -/
 theorem indiz_ein_ausscheiden (soll : Nat) (h : 1 ≤ soll) :
     funktionsunfaehigkeitsIndiz soll (soll - 1) = ja ↔ soll ≤ 2 := by
