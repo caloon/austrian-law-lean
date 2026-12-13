@@ -422,6 +422,52 @@ theorem Lage.istBeschraenkung_monoton_exakt :
       Grundlagen.WertungSchnittstelle.Exakt Lage.istBeschraenkung :=
   ⟨fun _ _ h => Lage.istBeschraenkung_monoton h, Lage.istBeschraenkung_exakt⟩
 
+/-- Hilfssatz: Eine entschiedene `Lage` wird von keiner Verfeinerung geändert. -/
+theorem Lage.verfeinert_gleich (l l' : Lage)
+    (he : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden l)
+    (hv : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert l l') : l' = l := by
+  rcases l with ⟨s, z, lb, g, zi, zv, u, m⟩
+  rcases l' with ⟨s', z', lb', g', zi', zv', u', m'⟩
+  rcases he with ⟨hs, hz, hlb, hg, hzv, hu, hm⟩
+  rcases hv with ⟨hs', hz', hlb', hg', hzi, hzv', hu', hm'⟩
+  have e1 := Wertung.gleich_wenn_bestimmt hs' hs
+  have e2 := Wertung.gleich_wenn_bestimmt hz' hz
+  have e3 := Wertung.gleich_wenn_bestimmt hlb' hlb
+  have e4 := Wertung.gleich_wenn_bestimmt hg' hg
+  have e5 := Wertung.gleich_wenn_bestimmt hzv' hzv
+  have e6 := Wertung.gleich_wenn_bestimmt hu' hu
+  have e7 := Wertung.gleich_wenn_bestimmt hm' hm
+  subst e1 e2 e3 e4 e5 e6 e7 hzi
+  rfl
+
+/-- **Satz (Vollständigkeit, `Lage.istBeschraenkung`, Schnittstelle):** Sind alle Wertungen der `Lage` entschieden, ist
+    `Lage.istBeschraenkung` nicht `offen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich
+    `Entschieden` der Instanz für `Lage`. -/
+theorem Lage.istBeschraenkung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Lage.istBeschraenkung :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig Lage.verfeinert_gleich Lage.istBeschraenkung_exakt
+
+/-- **Satz (Vollständigkeit, `beschraenkung`, Schnittstelle):** Sind alle sieben Wertungen der `Lage` entschieden, liefert
+    `beschraenkung` weder `offenBeschraenkung` noch `offen` an einer Stufe; das bindet zugleich `Entschieden` der
+    Instanzen für `Lage` und `Ergebnis`. -/
+theorem beschraenkung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig beschraenkung := by
+  intro l he
+  have hnb : l.istBeschraenkung ≠ .offen := Lage.istBeschraenkung_vollstaendig l he
+  rcases he with ⟨hs, _, _, hg, hzv, hu, hm⟩
+  have hvm : Wertung.und l.ueberwiegend l.gelindestesMittel ≠ .offen := by
+    cases h1 : l.ueberwiegend <;> cases h2 : l.gelindestesMittel <;> simp_all [Wertung.und]
+  have hpr : ∀ b : Bool, ∀ st, pruefe art8 (sachverhalt l b) ≠ .offen st := fun b st =>
+    EMRK.Eingriff.pruefe_entschieden_nie_offen art8 (sachverhalt l b) hs
+      (by cases b <;> simp [sachverhalt, Wertung.ofBool]) hg hzv hvm st
+  have hof : ∀ e : EMRK.Eingriff.Ergebnis, (∀ st, e ≠ .offen st) →
+      Ergebnis.ofSchablone e ≠ .offenBeschraenkung ∧ ∀ st, Ergebnis.ofSchablone e ≠ .offen st := by
+    rintro (_ | _ | _ | _ | _) h <;> simp_all [Ergebnis.ofSchablone]
+  show beschraenkung l ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l ≠ .offen st
+  unfold beschraenkung
+  cases h : l.istBeschraenkung with
+  | offen => exact absurd h hnb
+  | ja => cases l.schutzwuerdigesInteresse <;> exact hof _ (hpr true)
+  | nein => cases l.schutzwuerdigesInteresse <;> exact hof _ (hpr false)
+
 /-! ## Beispiele -/
 
 /-- Ein vollständig bejahter Fall einer Behörde (für die Beispiele): Gesetz, Ziel Verbrechensverhütung, Zielverfolgung, überwiegendes Interesse und gelindestes Mittel `ja`. -/

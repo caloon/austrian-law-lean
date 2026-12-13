@@ -454,6 +454,17 @@ theorem status_monoton_exakt (m : Nat) :
       Grundlagen.WertungSchnittstelle.Exakt (fun v => status v m) :=
   ⟨status_monoton m, status_exakt m⟩
 
+/-- **Satz (Vollständigkeit, `status`, Schnittstelle):** Ist `wissenschaftWesentlichGeaendert` entschieden, ist der Status
+    nicht `unwirksamkeitOffen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich `Entschieden`
+    der Instanz für `Verfuegung`. -/
+theorem status_vollstaendig (m : Nat) : Grundlagen.WertungSchnittstelle.Vollstaendig (fun v => status v m) :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by
+      rintro v _ he ⟨w, rfl, hw⟩
+      have e := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hw he
+      rw [← e])
+    (status_exakt m)
+
 /-- **Beispiel (offene Wissenschaftsänderung, AP 209c):** Ist `wissenschaftWesentlichGeaendert` offen (die Voreinstellung),
     ist der Status der sonst vollständigen Verfügung `unwirksamkeitOffen`; mit `ja` ist sie unwirksam, mit `nein` verbindlich
     (und nach Fristablauf beachtlich). Was feststeht, schlägt die offene Wertung: ein Widerruf, fehlende Freiheit, ein

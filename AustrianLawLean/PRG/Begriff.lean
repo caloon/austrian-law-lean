@@ -444,6 +444,18 @@ theorem einordnung_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton einordnung ∧ Grundlagen.WertungSchnittstelle.Exakt einordnung :=
   ⟨einordnung_monoton, einordnung_exakt⟩
 
+/-- **Satz (Vollständigkeit, `einordnung`, Schnittstelle):** Sind `erheblicherAnteil` und `wesentlichesMerkmal` entschieden,
+    ist die Einordnung nicht `ausnahmeOffen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet zugleich
+    `Entschieden` der Instanz für `Kombination`. -/
+theorem einordnung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig einordnung :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by
+      rintro k _ ⟨he1, he2⟩ ⟨e, w, rfl, he, hw⟩
+      have e1 := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt he he1
+      have e2 := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hw he2
+      rw [← e1, ← e2])
+    einordnung_exakt
+
 /-- **Beispiele (offene Wertungen, AP 209c):** Hotel und Skipass zum Gesamtpreis: Sind `erheblicherAnteil` und
     `wesentlichesMerkmal` offen (die Voreinstellung), ist die Einordnung `ausnahmeOffen`; mit erheblichem Anteil (`ja`) steht die
     Pauschalreise fest (die Ausnahme scheitert schon an einer Wertung), mit `nein` und offenem Merkmal bleibt es offen. Was feststeht,
