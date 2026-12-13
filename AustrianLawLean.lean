@@ -450,6 +450,11 @@ import AustrianLawLean.KSchG.Wiederkehrend
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.Ruecktritt
 import AustrianLawLean.TNG.Zahlung
+import AustrianLawLean.AStG.Anwendungsbereich
+import AustrianLawLean.AStG.Beispielfall
+import AustrianLawLean.AStG.Informationspflicht
+import AustrianLawLean.AStG.Verfahren
+import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Faelle.Timesharing
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
