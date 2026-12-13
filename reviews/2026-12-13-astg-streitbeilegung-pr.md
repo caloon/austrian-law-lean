@@ -52,3 +52,16 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 1, Klasse 4: 2
   § 4 Abs 1 Z 6 hin.
 * **Klasse 4, § 14 Abs 2 Satz 2:** Die Information der Parteien über die Verlängerung (auch § 12 Abs 2 Satz 3 und die Form der
   Verständigung nach § 6 Abs 7) steht jetzt unter „Nicht modelliert“.
+
+## Nachtrag (Endprüfung)
+
+* Die Beispiele zur 90-Tage-Frist in `AStG/Verfahren.lean` (`ergebnislage_beispiele`) und die Frage `frage_neunzig_tage` endeten an
+  einem Sonntag (4. April 2027), sagten aber ohne Vorbehalt, eine Mitteilung am Montag sei verspätet; gerade die Verschiebung über freie
+  Tage modelliert das Modul nicht. Jetzt Eingang am Mittwoch, 6. Jänner 2027, Ende am Dienstag, 6. April 2027 (Werktag). Im Fall
+  `Faelle/Verbraucherschlichtung.lean` erfolgt die Mitteilung am Dienstag, 4. Mai 2027, und ist damit auch bei einer Verschiebung auf den
+  Montag verspätet.
+* Neu `ergebnislage_offen_gdw` (der Befund „offen genau dann, wenn …“ war nur Prosa) und `unzulaessige_frist_nie_ablehnbar`; dass eine
+  Frist unter zwölf Monaten überhaupt keine Ablehnung trägt, ist jetzt als Lesart ausgewiesen.
+* Verweis auf `EisbBFG/Schlichtung.lean`, das §§ 1, 4, 6, 14, 18 und 19 AStG für die Agentur für Passagier- und Fahrgastrechte schon
+  verwendet (dieselbe Rechnung der Fristen, dieselbe Lesart zur Auffangstelle).
+* Überschriften der als Entfaltung ausgewiesenen Sätze berichtigt.

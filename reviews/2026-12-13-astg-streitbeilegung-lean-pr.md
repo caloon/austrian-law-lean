@@ -101,5 +101,5 @@ Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 1, Klasse 4: 7
   Aussage für den Leser lesbar machen.
 * **4.5, 4.6:** `frage_teilnahme_pflicht` und `frage_einreichfrist` beweisen jetzt die Allaussage (`verbraucher_stets_frei`,
   `einreichfrist_ein_jahr_nie_abgelehnt`).
-* **4.7:** Nicht geändert. Der Fall ist ein Gesamtfall; die Trennung der Abs 2 und 3 zeigen die Sätze `verstoss_beispiele` und `verstoss_offen_gdw`
-  in `Informationspflicht.lean`.
+* **4.7:** behoben in der Endprüfung: `fall_ergebnis` enthält die Gegenprobe (mit Hinweis und Angabe zur Teilnahme kein Verstoß, obwohl
+  Website und Geschäftsbedingungen keine Stelle nennen).

@@ -64,7 +64,9 @@ Rechtssätze zu „AStG 1999“ (Ausländerbeschäftigung/Studienrecht, nicht di
 
 ## Nicht modelliert
 
-* Welche Fachstelle für welche Streitigkeit zuständig ist (andere Gesetze); der Begriff „Verbraucher“ und „Unternehmer“ (KSchG);
+* Welche Fachstelle für welche Streitigkeit zuständig ist (andere Gesetze; für die Agentur für Passagier- und Fahrgastrechte, Z 4,
+  samt PFAG und den Fristen der §§ 6, 14 und 18 AStG im Bahnverkehr siehe `EisbBFG/Schlichtung.lean`, das dieselbe Lesart zur
+  Auffangstelle verwendet); der Begriff „Verbraucher“ und „Unternehmer“ (KSchG);
   die Auslegung von „Gesundheitsdienstleistung“, „öffentlicher Anbieter“ und „unbewegliche Sache“ im Einzelfall.
 * § 2 (Vorrang vor sektorspezifischen Regeln), § 3 (Begriffsbestimmungen), § 5 (AS-Stellen-Zeichen), § 24 (zuständige Behörden).
 * Das Online-Streitbeilegungsverfahren der Verordnung (EU) Nr. 524/2013 (§ 1 Abs 3).
@@ -290,7 +292,7 @@ def zustaendige (fachstelle : Option Stelle) : Stelle :=
   | some s => s
   | none => .verbrauchergeschaefte
 
-/-- **Satz (Auffangstelle genau dann, wenn keine Fachstelle):, ausgewiesen: Entfaltung der Definition):** Die Schlichtung für Verbrauchergeschäfte ist zuständig genau
+/-- **Satz (Auffangstelle genau dann, wenn keine Fachstelle; ausgewiesen: Entfaltung der Definition):** Die Schlichtung für Verbrauchergeschäfte ist zuständig genau
     dann, wenn keine der Stellen Z 1 bis 7 zuständig ist (§ 4 Abs 2). -/
 theorem zustaendige_auffang_gdw (f : Option Stelle) :
     zustaendige f = .verbrauchergeschaefte ↔ ∀ s, f = some s → s = .verbrauchergeschaefte := by

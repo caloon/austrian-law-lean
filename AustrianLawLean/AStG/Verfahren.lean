@@ -44,7 +44,9 @@ betroffenen Rechte und Ansprüche.“
   `TNG/Ruecktritt.lean`).
 * **Drei Wochen (§ 6 Abs 7, Lesart):** 21 Tage ab dem Eingang der vollständigen Unterlagen, gleich gerechnet.
 * **Einreichfrist (§ 6 Abs 6 Z 4, Lesart):** Eine Frist von `m` Monaten ab dem Vorbringen beim Unternehmer endet nach § 902 Abs 2
-  ABGB (gleicher Tag des Zielmonats, fehlender Tag: Monatsletzter, `Datum.plusMonate`).
+  ABGB (gleicher Tag des Zielmonats, fehlender Tag: Monatsletzter, `Datum.plusMonate`). Setzen die Verfahrensregeln eine Frist unter
+  zwölf Monaten fest, ist das keine Frist „von zumindest einem Jahr“; das Modell lässt dann keine Ablehnung wegen der Frist zu (Lesart,
+  `unzulaessige_frist_nie_ablehnbar`).
 * **Löschzeitraum (§ 8 Abs 2, Lesart):** Der Ablauf der drei Jahre ab der Mitteilung ist der Tag, der durch seine Zahl dem Tag der
   Mitteilung entspricht (`Datum.plusJahre`); die drei Monate beginnen am Folgetag und enden mit dem entsprechenden Tag des
   dritten Monats (`Datum.plusMonate`). Ob eine frühere Löschung zulässig ist, sagt der Satz nicht; `nochNichtFaellig` heißt nur,
@@ -65,12 +67,14 @@ Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
   diesem Tag erfolgt. Das Ende fällt auf den Wochentag, der dem des Eingangs vorangeht (`ergebnisfristEnde_wochentag`).
 * **Ohne Verlängerung ist die Antwort nie offen (`ohne_verlaengerung_nie_offen`):** Hat die AS-Stelle nicht verlängert, ist das
   Ergebnis für jede Wertung „hochkomplex“ dasselbe wie bei „nein“ und nicht offen (nach der Rechnung des Modells rechtzeitig oder
-  verspätet). Offen kann das Ergebnis nur sein, wenn die Frist abgelaufen ist, die Stelle verlängert hat und „hochkomplex“ offen ist;
+  verspätet). Offen ist das Ergebnis genau dann, wenn die Frist abgelaufen ist, die Stelle verlängert hat und „hochkomplex“ offen ist
+  (`ergebnislage_offen_gdw`);
   `ergebnislage_monoton_exakt` beweist nur, dass das Entscheiden der Wertung das Ergebnis verfeinert und der Offen-Ausgang exakt ist.
 * **Ein Jahr ist das Minimum (`einreichfrist_ein_jahr_nie_abgelehnt`, `ablehnbar_mono_monate`):** Für jede zulässige Frist (mindestens
   zwölf Monate) und jedes Vorbringen ab 2000 darf eine Beschwerde, die höchstens ein Jahr nach dem Vorbringen eingeht, nicht wegen
   Fristversäumnis abgelehnt werden; unter den zulässigen Fristen lehnt eine längere nie mehr ab als eine kürzere. Eine Frist unter
-  zwölf Monaten trägt in keinem Fall eine Ablehnung (`einreichfrist_beispiele`: sechs Monate).
+  zwölf Monaten trägt nach der Lesart des Modells in keinem Fall eine Ablehnung (`unzulaessige_frist_nie_ablehnbar`; ob eine zu kurze
+  Frist der Verfahrensregeln stattdessen als Frist von einem Jahr gilt, sagt der Wortlaut nicht).
 * **Drei Wochen enden am selben Wochentag (`verstaendigungsfrist_wochentag`).**
 * **Hemmung nur bei zuständiger Stelle (`hemmung_feststehend`):** Ohne Beschwerde oder bei unzuständiger Stelle steht fest, dass
   § 18 nicht hemmt, was immer die Wertung zur „gehörigen Fortsetzung“ ergibt.
@@ -131,7 +135,7 @@ def ergebnislage (eingang mitteilung : Datum) (verlaengert : Bool) (hochkomplex 
     | .nein => .verspaetet
     | .offen => .offen
 
-/-- **Satz (neunzig Tage):, ausgewiesen: Entfaltung der Definition):** Für jedes Datum ab 2000 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
+/-- **Satz (neunzig Tage; ausgewiesen: Entfaltung der Definition):** Für jedes Datum ab 2000 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
     (Tageszahlen, `Datum.toTag`). -/
 theorem ergebnisfristEnde_toTag (eingang : Datum) :
     Datum.toTag (ergebnisfristEnde eingang) = Datum.toTag eingang + 90 :=
@@ -164,6 +168,22 @@ theorem ohne_verlaengerung_nie_offen (eingang mitteilung : Datum) (w : Wertung) 
       ergebnislage eingang mitteilung false w ≠ .offen := by
   unfold ergebnislage
   split <;> simp
+
+/-- **Satz (wann offen):** Das Ergebnis ist genau dann offen, wenn die Mitteilung nach dem 90. Tag liegt, die AS-Stelle verlängert
+    hat und offen ist, ob die Streitigkeit hochkomplex ist. -/
+theorem ergebnislage_offen_gdw (eingang mitteilung : Datum) (v : Bool) (w : Wertung) :
+    ergebnislage eingang mitteilung v w = .offen ↔
+      Datum.toTag eingang + 90 < Datum.toTag mitteilung ∧ v = true ∧ w = .offen := by
+  unfold ergebnislage
+  rw [ergebnisfristEnde_toTag]
+  by_cases hle : Datum.toTag mitteilung ≤ Datum.toTag eingang + 90
+  · simp only [hle, ite_true]
+    constructor
+    · intro h; cases h
+    · intro h; omega
+  · have hlt : Datum.toTag eingang + 90 < Datum.toTag mitteilung := by omega
+    simp only [hle, ite_false, hlt, true_and]
+    cases v <;> cases w <;> simp
 
 /-- **Satz (Monotonie und Exaktheit):** Entscheidet man die Wertung zu „hochkomplex“, verfeinert sich das Ergebnis; ist es offen,
     gibt es zwei Entscheidungen mit verschiedenen Ergebnissen (`ja`: `verlaengerungOhneGrenze`, `nein`: `verspaetet`). -/
@@ -208,7 +228,8 @@ theorem ergebnislage_monoton_exakt (eingang mitteilung : Datum) (v : Bool) :
 def einreichfristZulaessig (monate : Nat) : Bool := 12 ≤ monate
 
 /-- **§ 6 Abs 6 Z 4 AStG:** Die Beschwerde darf wegen Versäumens der Einreichfrist abgelehnt werden, wenn die Frist von `monate`
-    Monaten zulässig ist (`einreichfristZulaessig`: „zumindest“ ein Jahr; eine kürzere Frist trägt keine Ablehnung) und die
+    Monaten zulässig ist (`einreichfristZulaessig`: „zumindest“ ein Jahr; Lesart: eine kürzere Frist ist keine Frist im Sinn der Z 4 und trägt
+    überhaupt keine Ablehnung, auch nicht nach Ablauf eines Jahres) und die
     Beschwerde nach dem Ende dieser Frist ab dem Vorbringen beim Unternehmer eingereicht wird (Lesart der Rechnung:
     `Datum.plusMonate`). Dass die Verfahrensregeln die Ablehnung vorsehen, ist vorausgesetzt („kann vorgesehen werden“). -/
 def ablehnbarWegenFrist (vorgebracht eingereicht : Datum) (monate : Nat) : Bool :=
@@ -228,6 +249,15 @@ theorem einreichfrist_ein_jahr_nie_abgelehnt (vorgebracht eingereicht : Datum) (
   have hein' : Datum.toTag eingereicht ≤ Datum.toTag (Datum.plusMonate vorgebracht 12) := hein
   have hne : ¬ (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht) := by omega
   simp [hne]
+
+/-- **Satz (unzulässige Frist trägt keine Ablehnung; ausgewiesen: Entfaltung der Definition, Lesart siehe `ablehnbarWegenFrist`):**
+    Ist die Frist der Verfahrensregeln kürzer als zwölf Monate, ist die Beschwerde nie wegen dieser Frist ablehnbar, gleich wann sie
+    eingeht. -/
+theorem unzulaessige_frist_nie_ablehnbar (vorgebracht eingereicht : Datum) (monate : Nat) (h : monate < 12) :
+    ablehnbarWegenFrist vorgebracht eingereicht monate = false := by
+  have hz : einreichfristZulaessig monate = false := by
+    unfold einreichfristZulaessig; exact decide_eq_false (by omega)
+  simp [ablehnbarWegenFrist, hz]
 
 /-- **Satz (längere Frist lehnt nie mehr ab):** Lehnt eine Frist von `m'` Monaten die Beschwerde ab, lehnt jede kürzere
     zulässige Frist (`m` mindestens zwölf Monate) sie auch ab (Daten ab 2000). -/
@@ -310,7 +340,7 @@ theorem verbraucher_stets_frei (a : Bool) : teilnahmeFrei .verbraucher a = true 
 def hemmung (beschwerdeEingebracht zustaendigeStelle : Bool) (gehoerigeFortsetzung : Wertung) : Wertung :=
   if beschwerdeEingebracht && zustaendigeStelle then gehoerigeFortsetzung else .nein
 
-/-- **Satz (Hemmung, feststehend schlägt offen):, ausgewiesen: Entfaltung der Definition):** Ohne Beschwerde oder bei unzuständiger Stelle hemmt § 18 für jede Wertung zur
+/-- **Satz (Hemmung, feststehend schlägt offen; ausgewiesen: Entfaltung der Definition):** Ohne Beschwerde oder bei unzuständiger Stelle hemmt § 18 für jede Wertung zur
     Fortsetzung nicht. -/
 theorem hemmung_feststehend (b z : Bool) (h : b = false ∨ z = false) (w : Wertung) : hemmung b z w = .nein := by
   rcases h with rfl | rfl <;> simp [hemmung]
@@ -325,18 +355,19 @@ theorem hemmung_monoton (b z : Bool) : Monoton (fun w : Wertung => hemmung b z w
 
 /-! ## Beispiele -/
 
-/-- Eingang am Montag, 4. Jänner 2027. -/
-def eingangBsp : Datum := ⟨2027, 1, 4⟩
+/-- Eingang am Mittwoch, 6. Jänner 2027. -/
+def eingangBsp : Datum := ⟨2027, 1, 6⟩
 
-/-- Die 90 Tage nach dem 4. Jänner 2027 enden am 4. April 2027; am 4. April noch rechtzeitig, am 5. April nicht mehr; mit
-    Verlängerung bei offener Wertung offen, bei `ja` ohne Grenze, bei `nein` verspätet. -/
+/-- Die 90 Tage nach dem 6. Jänner 2027 enden am Dienstag, 6. April 2027 (ein Werktag: die Frage einer Verschiebung über freie
+    Tage stellt sich nicht); am 6. April noch rechtzeitig, am 7. April nicht mehr; mit Verlängerung bei offener Wertung offen, bei
+    `ja` ohne Grenze, bei `nein` verspätet. -/
 theorem ergebnislage_beispiele :
-    ergebnisfristEnde eingangBsp = ⟨2027, 4, 4⟩ ∧
-    ergebnislage eingangBsp ⟨2027, 4, 4⟩ false .nein = .rechtzeitig ∧
-    ergebnislage eingangBsp ⟨2027, 4, 5⟩ false .offen = .verspaetet ∧
-    ergebnislage eingangBsp ⟨2027, 4, 5⟩ true .ja = .verlaengerungOhneGrenze ∧
-    ergebnislage eingangBsp ⟨2027, 4, 5⟩ true .nein = .verspaetet ∧
-    ergebnislage eingangBsp ⟨2027, 4, 5⟩ true .offen = .offen := by decide +kernel
+    ergebnisfristEnde eingangBsp = ⟨2027, 4, 6⟩ ∧
+    ergebnislage eingangBsp ⟨2027, 4, 6⟩ false .nein = .rechtzeitig ∧
+    ergebnislage eingangBsp ⟨2027, 4, 7⟩ false .offen = .verspaetet ∧
+    ergebnislage eingangBsp ⟨2027, 4, 7⟩ true .ja = .verlaengerungOhneGrenze ∧
+    ergebnislage eingangBsp ⟨2027, 4, 7⟩ true .nein = .verspaetet ∧
+    ergebnislage eingangBsp ⟨2027, 4, 7⟩ true .offen = .offen := by decide +kernel
 
 /-- Einreichfrist: Vorbringen am 31. Jänner 2027, Frist zwölf Monate: letzter Tag 31. Jänner 2028 (nicht ablehnbar), erster
     Tag danach ablehnbar; elf Monate sind unzulässig; Klemmregel: Vorbringen am 29. Februar 2028 endet am 28. Februar 2029. -/

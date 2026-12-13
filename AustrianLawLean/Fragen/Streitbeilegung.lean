@@ -36,17 +36,17 @@ theorem frage_teilnahme_pflicht :
   refine ⟨by decide, by decide, fun a => ?_⟩
   exact Verfahren.verbraucher_stets_frei a
 
-/-- **Frage:** Die Schlichtungsstelle hat meine vollständige Beschwerde am 4. Jänner 2027 erhalten. Bis wann muss sie mir das
+/-- **Frage:** Die Schlichtungsstelle hat meine vollständige Beschwerde am Mittwoch, 6. Jänner 2027, erhalten. Bis wann muss sie mir das
     Ergebnis mitteilen?
     **Antwort:** Binnen 90 Tagen nach Eingang (§ 14 Abs 1 AStG); der Eingangstag zählt nicht mit (§ 902 Abs 1 ABGB), die Frist endet
-    am 4. April 2027, einem Sonntag; ob sie sich auf den Montag verschiebt, sagt das Modell nicht. Eine Mitteilung am 5. April ist
-    ohne Verlängerung verspätet; bei einer „hochkomplexen Streitigkeit“ kann die Stelle verlängern (Abs 2), eine Höchstdauer nennt
+    am Dienstag, 6. April 2027. Eine Mitteilung am 7. April ist ohne Verlängerung verspätet (fiele das Ende auf einen Samstag, Sonntag
+    oder Feiertag, sagt das Modell nicht, ob es sich verschiebt); bei einer „hochkomplexen Streitigkeit“ kann die Stelle verlängern (Abs 2), eine Höchstdauer nennt
     das Gesetz nicht. -/
 theorem frage_neunzig_tage :
-    Verfahren.ergebnisfristEnde ⟨2027, 1, 4⟩ = ⟨2027, 4, 4⟩ ∧
-    Verfahren.ergebnislage ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ false .nein = .rechtzeitig ∧
-    Verfahren.ergebnislage ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ false .nein = .verspaetet ∧
-    Verfahren.ergebnislage ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ true .ja = .verlaengerungOhneGrenze := by decide +kernel
+    Verfahren.ergebnisfristEnde ⟨2027, 1, 6⟩ = ⟨2027, 4, 6⟩ ∧
+    Verfahren.ergebnislage ⟨2027, 1, 6⟩ ⟨2027, 4, 6⟩ false .nein = .rechtzeitig ∧
+    Verfahren.ergebnislage ⟨2027, 1, 6⟩ ⟨2027, 4, 7⟩ false .nein = .verspaetet ∧
+    Verfahren.ergebnislage ⟨2027, 1, 6⟩ ⟨2027, 4, 7⟩ true .ja = .verlaengerungOhneGrenze := by decide +kernel
 
 /-- **Frage:** Ich habe mich am 31. Jänner 2027 beim Händler beschwert und wende mich erst am 31. Jänner 2028 an die
     Schlichtungsstelle. Darf sie meine Beschwerde wegen Fristversäumnis ablehnen?
