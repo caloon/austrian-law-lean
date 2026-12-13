@@ -27,6 +27,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hoeflich  # noqa: E402
 import ris  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -414,8 +415,17 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
         elif ris._ABFRAGEN > 0 or pause > 0:
             time.sleep(pause)
         t0 = time.monotonic()
+        vorher_pause, vorher_max = ris.PAUSE_SEKUNDEN, ris.MAX_ABFRAGEN
+        ris.PAUSE_SEKUNDEN = pause
+        ris.MAX_ABFRAGEN = max_abfragen
         try:
             roh = ris.get(url).decode("utf-8", "replace")
+        except hoeflich.AbfragelimitFehler as e:
+            raise SystemExit(
+                f"Abfragegrenze erreicht ({ris._ABFRAGEN} von {max_abfragen}); --max-abfragen erhöhen oder später weitermachen"
+            ) from e
+        except hoeflich.AbrufFehler as e:
+            raise LadeFehler(f"Gesetzesnummer {nr}: {e}", e.status) from e
         except urllib.error.HTTPError as e:
             letzter = f"HTTP {e.code}"
             if e.code == 429 or e.code >= 500:
@@ -425,6 +435,7 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
             letzter = f"{type(e).__name__}: {e}"
             continue
         finally:
+            ris.PAUSE_SEKUNDEN, ris.MAX_ABFRAGEN = vorher_pause, vorher_max
             DAUERN.append(time.monotonic() - t0)
         if "documentContent" not in roh:
             raise LadeFehler(f"Gesetzesnummer {nr}: keine Gesamte Rechtsvorschrift im Ergebnis (Sperre oder falsche Nummer?)")
@@ -534,6 +545,7 @@ def hash_nachtragen(pfad: str, kurz: str | None = None, datum: str | None = None
     Eine Abfrage je Gesetz (Zwischenspeicher `.ris-cache/`). Gibt die Zähler zurück."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
+    ris._CLIENT.abfragen = 0
     with open(pfad, encoding="utf-8") as f:
         cfg = json.load(f)
     zaehler = {"neu": 0, "gleich": 0, "abweichend": 0, "ausgeschlossen": 0, "nicht_gefunden": 0, "gesetze": 0, "fehler": 0}
@@ -589,6 +601,7 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
     (nur von Hand, nie im Gate)."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
+    ris._CLIENT.abfragen = 0
     with open(pfad, encoding="utf-8") as f:
         cfg = json.load(f)
     geaendert = geprueft = 0

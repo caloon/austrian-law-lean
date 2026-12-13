@@ -54,6 +54,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hoeflich  # noqa: E402
 import ris  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1092,11 +1093,16 @@ def main(argv: list[str]) -> int:
             roh, kurz = bereinigen(Path(a.html).read_text(encoding="utf-8")), a.html
             nr = nr or "lokal"
         else:
-            kurz, nr = aufloesen(name, a.gesetzesnummer if not a.gesetz else None)
+            vorher_pause, vorher_max = ris.PAUSE_SEKUNDEN, ris.MAX_ABFRAGEN
+            ris.PAUSE_SEKUNDEN = a.pause
+            ris.MAX_ABFRAGEN = a.max_abfragen
             try:
+                kurz, nr = aufloesen(name, a.gesetzesnummer if not a.gesetz else None)
                 roh, _ = laden(nr, a.datum, a.max_abfragen, a.pause, cache=not a.ohne_cache)
-            except LadeFehler as e:
+            except (LadeFehler, hoeflich.AbrufFehler, hoeflich.AbfragelimitFehler) as e:
                 raise SystemExit(str(e))
+            finally:
+                ris.PAUSE_SEKUNDEN, ris.MAX_ABFRAGEN = vorher_pause, vorher_max
         bestimmungen, zeilen = lauf(roh)
         if not bestimmungen:
             print(f"{kurz}: keine Bestimmungen erkannt", file=sys.stderr)
