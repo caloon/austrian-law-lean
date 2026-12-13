@@ -43,8 +43,9 @@ bis zu 7 260 Euro zu bestrafen.“
 
 * **Fälligkeit „vor Ablauf der Rücktrittsfrist“:** Der Unternehmer darf frühestens am Tag nach dem letzten Tag der Frist
   (siehe `TNG.Ruecktritt.fristende`) fordern oder annehmen. Geht das Fristende nach den Lesarten auseinander oder fällt
-  es auf einen freien Tag (Verschiebung nach § 903 Satz 3 ABGB oder Art 5 des Fristenübereinkommens nicht entschieden, siehe `TNG.Ruecktritt.stand`), ist
-  die Annahme in der Zwischenzeit offen.
+  es auf den Karfreitag (Notifikation nach Art 5 des Fristenübereinkommens offen, siehe `TNG.Ruecktritt.stand`), ist
+  die Annahme in der Zwischenzeit offen. Fällt es auf einen Samstag, Sonntag oder Feiertag, ist die Annahme bis zum nächsten Werktag gesperrt
+  (Art 5, Voreinstellung des Zivilrechts, `TNG.Ruecktritt.verschobenesEnde`).
 * **„Spätestens 14 Tage vor jedem Fälligkeitstermin“:** Übermittlung am Tag `F - 14` ist noch rechtzeitig, am Tag `F - 13`
   nicht mehr. Ob es auf das Absenden oder den Zugang ankommt, sagt Abs 2 nicht („zu übermitteln“); das Modell nimmt den
   Tag, an dem der Verbraucher die Aufforderung erhält.
@@ -121,8 +122,8 @@ inductive Annahme where
   | gesperrt
   /-- § 12 steht nicht mehr entgegen. Andere Schranken (etwa § 15 Abs 3) bleiben. -/
   | freigegeben
-  /-- Je nach Lesart des Fristendes (siehe `TNG.Ruecktritt.Fristende.offen`) oder weil das Ende auf einen freien Tag
-      fällt (siehe `TNG.Ruecktritt.stand`). -/
+  /-- Je nach Lesart des Fristendes (siehe `TNG.Ruecktritt.Fristende.offen`) oder weil das Ende auf den Karfreitag
+      fällt und die Notifikation offen ist (siehe `TNG.Ruecktritt.stand`). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -155,12 +156,12 @@ theorem ruecktritt_oder_zahlung (art : Vertragsart) (hart : art ≠ .vermittlung
     cases stand l t <;> simp
 
 /-- **Grenze (§ 12 Abs 1):** Vertrag vom 10. Juli 2027 ohne Mängel: am Samstag, 24. Juli (letzter Tag der Frist) ist die
-    Annahme einer Anzahlung gesperrt, am 25. und 26. Juli offen (das Ende könnte sich auf den Montag verschieben), am
+    Annahme einer Anzahlung gesperrt, am 25. und 26. Juli ebenfalls (das Ende rückt nach Art 5 auf den Montag, 26. Juli), am
     27. Juli freigegeben. Bei einem Vermittlungsvertrag kommt es auf die Frist nicht an. -/
 theorem anzahlung_grenze :
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 24) false = .gesperrt ∧
-    annahme .teilzeitnutzung sofort.lage (tag 2027 7 25) false = .offen ∧
-    annahme .teilzeitnutzung sofort.lage (tag 2027 7 26) false = .offen ∧
+    annahme .teilzeitnutzung sofort.lage (tag 2027 7 25) false = .gesperrt ∧
+    annahme .teilzeitnutzung sofort.lage (tag 2027 7 26) false = .gesperrt ∧
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 27) false = .freigegeben ∧
     annahme .vermittlung sofort.lage (tag 2027 12 1) false = .gesperrt ∧
     annahme .vermittlung sofort.lage (tag 2027 7 11) true = .freigegeben := by decide

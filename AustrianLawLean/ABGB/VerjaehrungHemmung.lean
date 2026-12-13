@@ -1,10 +1,11 @@
 import AustrianLawLean.ABGB.Verjaehrung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Verjährung: Hemmung, Vergleichsgespräche, gehörige Fortsetzung, Feiertag, Judikatsschuld, Gewährleistung (§§ 903, 933, 1478, 1495, 1496, 1497 ABGB; §§ 10, 28 VGG)
 
-Fassung: RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. ABGB § 903 (`NOR12018627`), § 933
+Fassung: RIS, geltende Fassung am 6. Dezember 2026 (Art 5 EuFrÜb und Rechtsprechung dazu: 13. Dezember 2026), CC BY 4.0. ABGB § 903 (`NOR12018627`), § 933
 (`NOR40237220`), § 1478 (`NOR12019224`), § 1495 (`NOR40193085`), § 1496 (`NOR12019243`), § 1497
 (`NOR12019245`); VGG § 10 (`NOR40279639`), § 28 (`NOR40237889`), § 29 (`NOR40279642`). Eine Abfrage von §§ 903, 933, 1495 mit `--datum 2029-01-01`
 liefert dieselben Dokumentnummern; eine angekündigte Änderung gibt es im RIS nicht. Fristlauf, Anerkenntnis
@@ -65,15 +66,25 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   „gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art)“. **RS0017532**:
   „Die vereinbarte Befristung unterliegt einer Auslegung dahin, ob mit ihr die dispositive Regel des § 903,
   letzter Satz, ABGB abbedungen wurde oder nicht.“
-* **Samstag und Karfreitag:** Das Bundesgesetz BGBl Nr 37/1961 („Hemmung des Fristenlaufes durch Samstage und
+* **Samstag und Karfreitag, Hemmungsgesetz:** Das Bundesgesetz BGBl Nr 37/1961 („Hemmung des Fristenlaufes durch Samstage und
   den Karfreitag“, § 1 Abs 1: „Soweit auf Grund bundesgesetzlicher Vorschriften der Ablauf einer Frist durch
   einen Sonntag oder einen gesetzlichen Feiertag gehemmt wird, tritt diese Hemmung auch dann ein, wenn das
   Ende der Frist auf einen Samstag oder den Karfreitag fällt.“) wurde nach der RIS-Fassung des § 1 „aufgehoben
   durch BGBl. I Nr. 100/2011“ (Artikel 8 Abs 1 Z 2, Außerkrafttreten „mit Ablauf des 31. Dezember 2011“).
-  Das Modell kennt deshalb nur Sonntag und anerkannten Feiertag (§ 903 Satz 3 ABGB lautet am 31. Dezember 2011
-  und heute gleich). Eine Abfrage der OGH-Rechtsprechung (Suchworte Samstag, Fristende, Samstagsgesetz) fand am
-  6. Dezember 2026 keine Entscheidung, die seit 2012 für einen Samstag als Fristende eine Verschiebung
-  annimmt; RS0017537 und RS0038007 stützen sich für den Samstag auf das aufgehobene BGBl Nr 37/1961.
+  § 903 Satz 3 ABGB lautet am 31. Dezember 2011 und heute gleich und nennt den Samstag nicht. Das ist aber
+  nicht die ganze Antwort: **Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen** (BGBl. Nr. 254/1983,
+  `NOR12010626`) verlängert eine Frist, vor deren Ablauf eine Handlung vorzunehmen ist, die auf einen „Samstag, Sonntag,
+  gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird“ endet, auf den nächstfolgenden Werktag,
+  und Art 1 Abs 1 erfasst Fristen des „Zivil-, Handels- und Verwaltungsrechts“, auch Fristen „durch Gesetz“. Der OGH wendet das
+  Übereinkommen im Zivilrecht „unmittelbar“ an (5 Ob 147/98y zu Art 3 und 4 bei einer dreijährigen materiellrechtlichen Frist; RS0060996
+  zu Art 5 im Grundbuchsverfahren); eine Entscheidung, die Art 5 auf eine Verjährungsfrist des ABGB anwendet, fand sich nicht
+  (Abfrage 13. Dezember 2026). Das Modell wendet den Wortlaut von Art 1 und Art 5 an (Näheres und die gelesenen Entscheidungen in
+  `Grundlagen.Fristende`): Die Voreinstellung des Zivilrechts ist `Fristende.Regel.zivilrecht` = `art5`, das Ende auf einem Samstag
+  rückt auf den Montag (`endeZivil`, `samstag_wortlaut_und_art5`). Die frühere Aussage dieses Moduls, ein Samstag verschiebe nichts,
+  weil das Hemmungsgesetz aufgehoben sei, ist damit überholt; sie galt nur für den bloßen Wortlaut des § 903 Satz 3 (`endeMitFeiertag`).
+  RS0017537 und RS0038007 stützen sich für den Samstag auf das aufgehobene BGBl Nr 37/1961. Der Karfreitag ist von Österreich
+  zu Art 5 notifiziert worden, seit BGBl. I Nr. 22/2019 aber kein Feiertag nach dem ARG; ob die Notifikation noch gilt, ist offen
+  (Wertung `karfreitagNotifiziert`).
 * **Vergleichsverhandlungen, Ablaufhemmung:** **RS0034518** (seit 2 Ob 31/75): „Im Falle von
   Vergleichsverhandlungen über die Abwicklung von Schadenersatzansprüchen handelt es sich um einen von der
   Rechtsprechung herausgebildeten besonderen Fall einer Ablaufshemmung (§§ 7, 863, 914, 1494 ff ABGB).“
@@ -164,7 +175,16 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
 
 **Rechtsprechung:** RS0017550: „Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58 […])“; OGH 4 Ob 546/92, 10. November 1992 (dort nebenbei, tragend ist ein auf einen Samstag terminierter Verjährungsverzicht): „[…] § 903 Satz 3 ABGB auf alle materiellrechtlichen Fristen des Privatrechts, also auch die Verjährungsfristen, Anwendung findet.“ (RS0017546 trägt noch den überholten Text, siehe Rechtsprechung)
 
-**Modell:** Das Modell folgt der Rechtsprechung (`endeMitFeiertag`). Der Satz `feiertag_rettet_klage` zeigt: Endet die Frist an einem Sonntag, ist die Klage am folgenden Montag nach der Rechtsprechung rechtzeitig, nach dem Wortlaut allein (`Verjaehrung.ende`) verspätet.
+**Modell:** Das Modell folgt der Rechtsprechung (`endeMitFeiertag`: § 903 Satz 3 nach seinem Wortlaut, Sonntag und anerkannter Feiertag). Der Satz `feiertag_rettet_klage` zeigt: Endet die Frist an einem Sonntag, ist die Klage am folgenden Montag nach der Rechtsprechung rechtzeitig, nach dem Wortlaut allein (`Verjaehrung.ende`) verspätet. Für den Samstag und die Voreinstellung des Zivilrechts siehe die nächste Spannung (`endeZivil`).
+
+### Ein Fristende am Samstag: § 903 Satz 3 ABGB nennt ihn nicht, Art 5 EuFrÜb verschiebt
+**Art:** Unionsrecht
+
+**Wortlaut:** § 903 Satz 3 ABGB nennt „einen Sonntag oder anerkannten Feiertag“ (`NOR12018627`). Art 5 EuFrÜb: „Fällt jedoch der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt.“ (`NOR12010626`)
+
+**Rechtsprechung:** Das Hemmungsgesetz BGBl Nr 37/1961 ist seit 31. 12. 2011 aufgehoben. OGH 5 Ob 147/98y: Das Übereinkommen gilt im Zivilrecht „unmittelbar, unter Verdrängung entgegenstehender oder regelungsgleicher Vorschriften des innerstaatlichen Rechts“ (zu Art 3 und 4); OGH 3 Ob 40/99z und 6 Ob 138/18i lassen die Verdrängung „offen“, 6 Ob 138/18i rechnet Art 5 daneben; RS0060996 wendet Art 5 im Grundbuchsverfahren an. Keine Entscheidung zu Art 5 und der Verjährungsfrist des ABGB.
+
+**Modell:** Die Voreinstellung des Zivilrechts ist Art 5 (Anwendung des Wortlauts, `Grundlagen.Fristende`): `endeZivil` verschiebt ein Ende auf einem Samstag auf den Montag; `endeMitFeiertag` bleibt die Rechnung nach dem bloßen Wortlaut des § 903 Satz 3 (`samstag_wortlaut_und_art5`). Ein Ende am Karfreitag ist wegen der offenen Notifikation `offen` (`Ende.offen`).
 
 ### Vergleichsverhandlungen: Das Gesetz kennt keine Hemmung, die Rechtsprechung nimmt eine Ablaufhemmung an
 **Art:** Ergänzung
@@ -181,8 +201,10 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   Frist wegen der Hemmung nie früher als ohne sie. Eine Hemmung, die schon vor dem Fristbeginn läuft (Ehe),
   verschiebt den Beginn auf ihr Ende (`ehe_beispiel`).
 * **Feiertag verschiebt, aber nie nach vorn (`endeMitFeiertag_nie_frueher`, `feiertag_rettet_klage`):** Fällt das
-  Fristende auf einen Sonntag oder anerkannten Feiertag, endet die Frist am nächsten Werktag, ein Samstag
-  verschiebt nach dem Modell nichts (`samstag_verschiebt_nicht`).
+  Fristende auf einen Sonntag oder anerkannten Feiertag, endet die Frist am nächsten Werktag. Ein Samstag verschiebt nach dem
+  bloßen Wortlaut des § 903 Satz 3 nichts (`endeMitFeiertag`), nach Art 5 EuFrÜb, der Voreinstellung des Zivilrechts, auf den Montag
+  (`endeZivil`, `samstag_wortlaut_und_art5`). Was nach dem Wortlaut rechtzeitig ist, ist es auch nach Art 5
+  (`rsp_impliziert_zivil`); der Karfreitag macht das Ende `offen` (`endeZivil_karfreitag`).
 * **Vergleichsgespräche hemmen den Fristlauf nicht (`vergleich_aendert_ende_nicht`, `vergleich_einrede_unwirksam`):**
   Das Fristende ist von den Verhandlungen unabhängig; nach Fristende hilft nur die Klage in angemessener Frist
   nach dem Abbruch von Verhandlungen, die bis zum Fristende geführt wurden (Ablaufhemmung der Rechtsprechung,
@@ -207,14 +229,16 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
 nach Kalender gerechnet wird, regelt das Gesetz nicht und ist nicht geprüft. Eine Hemmung, die über den
 Beginn hinaus andauert, verschiebt den Beginn auf ihr Ende. (3) Feiertage kommen aus
 dem Kalender von `AVG.Fristen`; Karfreitag und der 24. Dezember sind dort keine Feiertage im Sinn des § 903 und
-werden hier nicht verschoben (Parameter `keineFeiertage`). (4) Daten ab dem Jahr 2000.
+werden von `endeMitFeiertag` nicht verschoben (Parameter `keineFeiertage`); `endeZivil` verschiebt unter Art 5 den Karfreitag
+nach der Wertung der Notifikation (offen, wenn nicht entschieden), den 24. Dezember nicht. (4) Daten ab dem Jahr 2000.
 
 ## Nicht modelliert
 
 * Ob das Hindernis nach § 1496 vorliegt, Moratorium und Stundung im Einzelnen (nur als Hemmungsgrund),
   Hemmung nach § 1495 Satz 2 (Abgeltung der Mitwirkung im Erwerb) nur als Grund, nicht Anspruchsprüfung.
-* Der Samstag (aufgehobenes BGBl Nr 37/1961, siehe oben), Prozessfristen (§ 125 ZPO, § 89 GOG), Postlauf und
-  Einlangen der Klage, abweichende Vereinbarung nach § 903 Satz 3 (Parameter wäre der Kalender).
+* Prozessfristen (§ 125 ZPO, § 89 GOG), Postlauf und Einlangen der Klage, abweichende Vereinbarung nach § 903 Satz 3
+  (Parameter wäre der Kalender). Der Samstag ist über `endeZivil` modelliert, nicht in den Rechnungen nach dem bloßen Wortlaut
+  (`endeMitFeiertag`, `rechtzeitigRsp`).
 * Viehmängel (§ 933 Abs 2), Verkürzung und Verlängerung nach Abs 4, Verjährung der Rechte nach § 933a, Rechtsmangel
   nur als Frist, VGG: Rechtsmängel (§ 28 Abs 2) und Einrede nach Anzeige (§ 28 Abs 3) nicht modelliert; ob § 933
   Abs 3 neben dem VGG gilt, ist nicht geprüft (für den Verbrauchervertrag über Waren gilt § 28 VGG).
@@ -312,8 +336,9 @@ def Prozess.gehoerigW (p : Prozess) : Grundlagen.Wertung.Wertung :=
 
 /-! ## § 903 Satz 3: Sonntag und Feiertag -/
 
-/-- Sonntag oder anerkannter Feiertag im Sinn des § 903 Satz 3: Tag 6 der Woche oder ein Tag der Feiertagsliste
-    des Kalenders, der nicht zu den `keineFeiertage` zählt (Karfreitag, 24. Dezember). Der Samstag zählt nicht. -/
+/-- Sonntag oder anerkannter Feiertag im Sinn des § 903 Satz 3 nach seinem Wortlaut: Tag 6 der Woche oder ein Tag der
+    Feiertagsliste des Kalenders, der nicht zu den `keineFeiertage` zählt (Karfreitag, 24. Dezember). Der Samstag zählt hier
+    nicht (Art 5 EuFrÜb: `endeZivil`). -/
 def feiertag (k : Kalender) (t : Tag) : Bool :=
   wtNr t == 6 || (k.freieTage.contains t && !k.keineFeiertage.contains t)
 
@@ -322,15 +347,25 @@ def naechsterWerktag (k : Kalender) : Nat → Tag → Tag
   | 0, t => t
   | n + 1, t => if feiertag k t then naechsterWerktag k n (t + 1) else t
 
-/-- Letzter Tag der Frist nach der Rechtsprechung: das Ende nach § 902 Abs 2, verschoben nach § 903 Satz 3 auf den
-    nächstfolgenden Werktag (auch für Verjährungsfristen, RS0017550). -/
+/-- Letzter Tag der Frist nach der Rechtsprechung zu § 903 Satz 3 (nur Sonntag und anerkannter Feiertag): das Ende nach
+    § 902 Abs 2, verschoben auf den nächstfolgenden Werktag (auch für Verjährungsfristen, RS0017550). Ein Ende am Samstag bleibt
+    hier, anders als unter Art 5 EuFrÜb (`endeZivil`, Voreinstellung des Zivilrechts). -/
 def endeMitFeiertag (k : Kalender) (t : Tag) : Tag := naechsterWerktag k 14 t
 
 /-- Klage rechtzeitig nach dem bloßen Wortlaut (ohne Verschiebung). -/
 def rechtzeitigWortlaut (ende klage : Tag) : Bool := decide (klage ≤ ende)
 
-/-- Klage rechtzeitig nach der Rechtsprechung (mit Verschiebung). -/
+/-- Klage rechtzeitig nach der Rechtsprechung zu § 903 Satz 3 (mit Verschiebung nur für Sonntag und Feiertag). -/
 def rechtzeitigRsp (k : Kalender) (ende klage : Tag) : Bool := decide (klage ≤ endeMitFeiertag k ende)
+
+/-- **Letzter Tag der Frist nach der Voreinstellung des Zivilrechts** (Art 5 EuFrÜb, `Fristende.Regel.zivilrecht`): das Ende nach
+    § 902 Abs 2, verschoben auf den nächstfolgenden Werktag, wenn es auf einen Samstag, Sonntag, Feiertag oder einen notifizierten
+    Tag fällt. Das Ergebnis ist `Ende.offen`, wenn es davon abhängt, ob der Karfreitag noch notifiziert ist (offene Wertung). -/
+def endeZivil (k : Grundlagen.Fristende.Fristkalender) (t : Tag) : Grundlagen.Fristende.Ende := Grundlagen.Fristende.Regel.zivilrecht.ende k t
+
+/-- Klage rechtzeitig nach der Voreinstellung des Zivilrechts: `ja`, `nein` oder `offen` (Karfreitag). -/
+def rechtzeitigZivil (k : Grundlagen.Fristende.Fristkalender) (ende klage : Tag) : Grundlagen.Wertung.Wertung :=
+  (endeZivil k ende).rechtzeitig klage
 
 /-! ## Judikatsschuld (§ 1478, § 1480; RS0085090) -/
 
@@ -563,8 +598,10 @@ theorem gehoerig_beispiele :
 
 /-- Beispiele zu § 903 Satz 3: Das Fristende am Sonntag, 6. Dezember 2026, geht auf Montag, den 7. Dezember. Nach
     dem Wortlaut allein ist die Klage am Montag verspätet, nach der Rechtsprechung rechtzeitig. Am Samstag, dem
-    5. Dezember, verschiebt sich nichts; der Feiertag 8. Dezember geht auf den 9.; Sonntag 26. Dezember 2027 (zugleich
-    Feiertag) auf den Montag; der Karfreitag 2026 (3. April) verschiebt nichts. -/
+    5. Dezember, verschiebt sich nach dem bloßen Wortlaut des § 903 Satz 3 nichts (unter Art 5 geht es auf den Montag, siehe
+    `samstag_wortlaut_und_art5`); der Feiertag 8. Dezember geht auf den 9.; Sonntag 26. Dezember 2027 (zugleich
+    Feiertag) auf den Montag; der Karfreitag 2026 (3. April) verschiebt nach dem Wortlaut nichts (keine Feiertagseigenschaft; unter Art 5
+    ist das Ende offen, `endeZivil_karfreitag`). -/
 theorem feiertag_rettet_klage :
     rechtzeitigWortlaut (tagNr 2026 12 6) (tagNr 2026 12 7) = false ∧
     rechtzeitigRsp kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 7) = true ∧
@@ -575,10 +612,70 @@ theorem feiertag_rettet_klage :
     endeMitFeiertag kalender2026 (tagNr 2026 4 3) = tagNr 2026 4 3 := by
   decide
 
-/-- Der Samstag verschiebt nach dem Modell nichts (das Samstagsgesetz BGBl Nr 37/1961 ist aufgehoben). -/
-theorem samstag_verschiebt_nicht :
-    feiertag kalender2026 (tagNr 2026 12 5) = false ∧ feiertag kalender2026 (tagNr 2026 12 6) = true := by
+/-- **Samstag, Wortlaut gegen Art 5 (Gegenbeispiele auf beiden Seiten):** Nach dem bloßen Wortlaut des § 903 Satz 3 (`feiertag`,
+    `endeMitFeiertag`) ist der Samstag, 5. 12. 2026, ein Werktag und das Ende bleibt; der Sonntag verschiebt. Unter der Voreinstellung
+    des Zivilrechts (Art 5, `endeZivil`) rückt das Ende vom Samstag und vom Sonntag auf den Montag, 7. 12.; eine Klage am Montag ist
+    dann rechtzeitig (`rechtzeitigZivil`), am Dienstag nicht. Nach dem Wortlaut allein wäre die Klage am Montag verspätet. -/
+theorem samstag_wortlaut_und_art5 :
+    feiertag kalender2026 (tagNr 2026 12 5) = false ∧ feiertag kalender2026 (tagNr 2026 12 6) = true ∧
+    endeMitFeiertag kalender2026 (tagNr 2026 12 5) = tagNr 2026 12 5 ∧
+    endeZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 12 5) = .am (tagNr 2026 12 7) ∧
+    endeZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 12 6) = .am (tagNr 2026 12 7) ∧
+    endeZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 12 4) = .am (tagNr 2026 12 4) ∧
+    endeZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 12 7) = .am (tagNr 2026 12 7) ∧
+    rechtzeitigRsp kalender2026 (tagNr 2026 12 5) (tagNr 2026 12 7) = false ∧
+    rechtzeitigZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 12 5) (tagNr 2026 12 7) = .ja ∧
+    rechtzeitigZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 12 5) (tagNr 2026 12 8) = .nein := by
   decide
+
+/-- **Karfreitag (Issue #832):** Fällt das Ende auf den Karfreitag 2026 (3. April), ist es bei offener Notifikation `offen` (3. oder
+    7. April, `Ende.offen`), bei gegebener der 7., bei nicht gegebener der 3. April; nach dem bloßen Wortlaut des § 903 Satz 3 bleibt es
+    am 3. April. Eine Klage am 7. April ist deshalb `offen`, am 3. April `ja`, am 8. April `nein`. -/
+theorem endeZivil_karfreitag :
+    endeZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 4 3) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    endeZivil (Grundlagen.Fristende.kalender2026Mit .ja) (tagNr 2026 4 3) = .am (tagNr 2026 4 7) ∧
+    endeZivil (Grundlagen.Fristende.kalender2026Mit .nein) (tagNr 2026 4 3) = .am (tagNr 2026 4 3) ∧
+    endeMitFeiertag kalender2026 (tagNr 2026 4 3) = tagNr 2026 4 3 ∧
+    rechtzeitigZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 4 3) (tagNr 2026 4 3) = .ja ∧
+    rechtzeitigZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 4 3) (tagNr 2026 4 7) = .offen ∧
+    rechtzeitigZivil Grundlagen.Fristende.kalender2026 (tagNr 2026 4 3) (tagNr 2026 4 8) = .nein := by
+  decide
+
+/-- Die Rechnung `endeMitFeiertag` ist die zentrale Regel `abgb903` (Sonntag und anerkannter Feiertag). -/
+theorem endeMitFeiertag_ist_abgb903 (k : Kalender) (kf : Bool) (t : Tag) :
+    endeMitFeiertag k t = Grundlagen.Fristende.Regel.abgb903.verschiebe { toKalender := k } kf t := by
+  have h : ∀ n t : Tag, naechsterWerktag k n t =
+      Grundlagen.Fristende.verschiebeP (Grundlagen.Fristende.Regel.abgb903.frei { toKalender := k } kf) n t := by
+    intro n
+    induction n with
+    | zero => intro t; rfl
+    | succ n ih =>
+      intro t
+      simp only [naechsterWerktag, Grundlagen.Fristende.verschiebeP, ih]
+      rfl
+  exact h 14 t
+
+/-- **Was nach der Rechtsprechung zu § 903 Satz 3 rechtzeitig ist, ist es auch unter Art 5:** `rechtzeitigRsp` (nach der Liste des Kalenders) heißt `rechtzeitigZivil = ja`,
+    auch bei offenem Karfreitag. -/
+theorem rsp_impliziert_zivil (k : Grundlagen.Fristende.Fristkalender) (ende klage : Tag)
+    (h : rechtzeitigRsp k.toKalender ende klage = true) : rechtzeitigZivil k ende klage = .ja := by
+  unfold rechtzeitigZivil
+  apply Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh
+  simp only [rechtzeitigRsp, decide_eq_true_eq] at h
+  rw [endeMitFeiertag_ist_abgb903 k.toKalender false ende] at h
+  have h2 : Grundlagen.Fristende.Regel.abgb903.verschiebe { toKalender := k.toKalender } false ende ≤
+      Grundlagen.Fristende.Regel.abgb903.verschiebe k false ende := by
+    refine Grundlagen.Fristende.verschiebeP_mono_frei _ _ (fun t ht => ?_) _ ende
+    simp only [Grundlagen.Fristende.Regel.frei, Grundlagen.Fristende.anerkannterFeiertag, Bool.or_eq_true,
+      Bool.false_or] at ht ⊢
+    rcases ht with ht | ht
+    · exact Or.inl ht
+    · exact Or.inr (Or.inr ht)
+  exact Nat.le_trans h (Nat.le_trans h2 (Grundlagen.Fristende.ende_abgb903_le_art5_frueh k false ende))
+
+/-- Das Fristende unter Art 5 liegt nie vor dem rechnerischen Ende. -/
+theorem endeZivil_nie_frueher (k : Grundlagen.Fristende.Fristkalender) (t : Tag) : t ≤ (endeZivil k t).frueh :=
+  Grundlagen.Fristende.ende_frueh_nie_frueher _ k t
 
 /-- Beispiele zur Judikatsschuld: Rechtskraft am 1. Juni 2020. Ein Exekutionsschritt am 15. Jänner 2023 lässt die
     30 Jahre neu beginnen (Ende 15. Jänner 2053), die Zinsen für die Zukunft die drei Jahre (15. Jänner 2026);

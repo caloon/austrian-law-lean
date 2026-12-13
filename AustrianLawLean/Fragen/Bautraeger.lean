@@ -28,7 +28,7 @@ theorem frage_ratenplan_b_rohbau :
 
 open BTVG.Ruecktritt in
 /-- **Frage:** Den Vertragsentwurf mit allen Angaben und die Belehrung über den Rücktritt habe ich erst 30 Tage nach Vertragsschluss schriftlich bekommen. Kann ich am 50. Tag nach Vertragsschluss noch zurücktreten?
-    **Antwort:** Nein. Die Rücktrittsfrist von 14 Tagen beginnt zwar erst mit dem Erhalt, aber das Recht erlischt spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Am 42. Tag ginge es noch (Zählung nach § 902 ABGB). Ob es am 43. bis 46. Tag noch geht, hängt davon ab, ob der 42. Tag ein Samstag, Sonntag oder Feiertag ist und ob sich das Ende dann verschiebt; das entscheidet das Modell nicht. -/
+    **Antwort:** Nein. Die Rücktrittsfrist von 14 Tagen beginnt zwar erst mit dem Erhalt, aber das Recht erlischt spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Am 42. Tag ginge es noch (Zählung nach § 902 ABGB). Ob es am 43. bis 46. Tag noch geht, hängt davon ab, ob der 42. Tag ein Samstag, Sonntag oder Feiertag ist (dann rückt das Ende nach Art 5 des Fristenübereinkommens auf den nächsten Werktag); ohne Kalender (`pruefen`) kennt das Modell den Wochentag nicht und sagt `offen`, mit Kalender entscheidet `BTVG.Ruecktritt.pruefenKalender`. -/
 theorem frage_ruecktritt_sechs_wochen :
     pruefen none (some 30) 50 = .verspaetet ∧ pruefen none (some 30) 43 = .offen ∧
     pruefen none (some 30) 42 = .rechtzeitig := by decide

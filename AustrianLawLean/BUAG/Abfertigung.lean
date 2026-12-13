@@ -53,7 +53,7 @@ Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein
 * **Lehrzeit (§ 13c Abs 6):** „364 Beschäftigungswochen beträgt“ wird als „erreicht mindestens 364“ gelesen.
 * **Monatsentgelt (§ 13d):** Stundenlohn mal 1,2 mal Stunden je Monat plus anteilige Sonderzahlungen, kaufmännisch gerundet auf Cent. Die Stunden je Monat (Abs 3) und die Sonderzahlungen (Abs 4) sind Parameter, weil das Gesetz sie nicht beziffert.
 * **Hälfte der Abfertigung (§ 13a Abs 2):** Die Hälfte wird kaufmännisch auf den Cent gerundet.
-* **Fristen (§ 13c Abs 8, § 13g):** Drei oder vier Jahre nach § 902 Abs 2 ABGB (`plusJahre`); die Verschiebung des Fristendes auf einen Werktag nach § 903 Satz 3 ABGB ist wie bei `DHG.Fristen` Lesart (`fristendeMitFeiertag`, Kalender als Parameter). Fristbeginn ist der Tag der Beendigung beziehungsweise der Fälligkeit selbst.
+* **Fristen (§ 13c Abs 8, § 13g):** Drei oder vier Jahre nach § 902 Abs 2 ABGB (`plusJahre`); die Verschiebung des Fristendes auf einen Werktag nach § 903 Satz 3 ABGB ist wie bei `DHG.Fristen` Lesart (`fristendeMitFeiertag`, Kalender als Parameter); sie rechnet nach dem bloßen Wortlaut (Sonntag und Feiertag, nicht Samstag), nicht nach Art 5 des Fristenübereinkommens (Voreinstellung des Zivilrechts, `Grundlagen/Fristende.lean`). Fristbeginn ist der Tag der Beendigung beziehungsweise der Fälligkeit selbst.
 
 ## Befunde
 

@@ -1,10 +1,11 @@
 import AustrianLawLean.GlBG.Rechtsfolgen
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Fristen zur Geltendmachung der Ansprüche (§ 15 und § 29 GlBG)
 
-Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Gleichbehandlungsgesetz (GlBG, Gesetzesnummer 20003395): § 15 (`NOR40151377`, in Kraft seit 1. 8. 2013), § 29 (`NOR40100145`, seit 1. 8. 2008). Eine künftige Fassung ist nicht kundgemacht.
+Fassung: RIS, geltende Fassung am 11. Dezember 2026 (Art 5 EuFrÜb: 13. Dezember 2026), CC BY 4.0. Gleichbehandlungsgesetz (GlBG, Gesetzesnummer 20003395): § 15 (`NOR40151377`, in Kraft seit 1. 8. 2013), § 29 (`NOR40100145`, seit 1. 8. 2008). Eine künftige Fassung ist nicht kundgemacht.
 
 Zitate:
 * **§ 15 Abs 1 GlBG:** „Ansprüche nach § 12 Abs. 1 und 5 sind binnen sechs Monaten gerichtlich geltend zu machen. Die Frist zur Geltendmachung der Ansprüche nach § 12 Abs. 1 und 5 beginnt mit der Ablehnung der Bewerbung oder Beförderung. Ansprüche nach § 12 Abs. 11 wegen geschlechtsbezogener Belästigung sind binnen eines Jahres, Ansprüche nach § 12 Abs. 11 wegen sexueller Belästigung sind binnen drei Jahren gerichtlich geltend zu machen. Für Ansprüche nach § 12 Abs. 2, 3, 4, 6, 8, 9 und 10 gilt die dreijährige Verjährungsfrist gemäß § 1486 des Allgemeinen Bürgerlichen Gesetzbuches.“
@@ -35,18 +36,18 @@ Keine Entscheidung zum GlBG nennt die Verschiebung des Fristendes bei Samstag, S
 * **OGH RS0017546** (3Ob348/58 bis 4Ob546/92): „§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“ Das widerspricht RS0017550; der Widerspruch ist im RIS nicht aufgelöst (siehe Spannungen).
 * **OGH RS0038007** (1Ob37/93): Das Übersehen von § 903 Satz 3 ABGB in Verbindung mit dem Fristenablauf-Hemmungsgesetz bei der Prüfung der Verjährung ist unvertretbar.
 
-Zu § 126 ZPO gibt es Rechtsprechung zu Verfahrensfristen; eine Entscheidung, die § 126 ZPO auf eine materiellrechtliche Klagefrist wie die des GlBG anwendet, wurde nicht gefunden. Die Wahl zwischen § 903 ABGB und § 126 ZPO ist im Modell ein Parameter (`Verschiebung`), nicht entschieden.
+Zu § 126 ZPO gibt es Rechtsprechung zu Verfahrensfristen; eine Entscheidung, die § 126 ZPO auf eine materiellrechtliche Klagefrist wie die des GlBG anwendet, wurde nicht gefunden. Die Wahl zwischen § 903 ABGB, Art 5 des Fristenübereinkommens und § 126 ZPO ist im Modell ein Parameter (`Verschiebung`, ohne Voreinstellung); die Voreinstellung des Zivilrechts ist Art 5 (`Grundlagen.Fristende`, dort die Rechtsprechung dazu, gelesen am 13. 12. 2026).
 
 ## Spannungen
 
-### Verschiebt sich das Ende einer Klagefrist des GlBG nach § 903 ABGB (mit Samstag und Karfreitag), nach § 126 ZPO oder gar nicht?
+### Verschiebt sich das Ende einer Klagefrist des GlBG nach § 903 ABGB, nach Art 5 des Fristenübereinkommens, nach § 126 ZPO oder gar nicht?
 **Art:** Gerichte
 
-**Wortlaut:** § 903 Satz 3 ABGB: „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ (`NOR12018627`); § 15 und § 29 GlBG nennen keine Verschiebung.
+**Wortlaut:** § 903 Satz 3 ABGB: „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ (`NOR12018627`); Art 5 EuFrÜb (`NOR12010626`): „Fällt jedoch der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt.“; § 15 und § 29 GlBG nennen keine Verschiebung.
 
-**Rechtsprechung:** OGH RS0017546 („§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“) gegen RS0017550 („Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58)“); dazu RS0058980 (das Fristenablauf-Hemmungsgesetz, heute aufgehoben, galt auch für materiellrechtliche Fristen). Ob die Klagefristen des GlBG (sechs Monate, ein Jahr, 14 Tage) Verjährungs- oder Ausschlussfristen sind und welche Linie auf sie passt, hat der OGH nach den gelesenen Rechtssätzen nicht entschieden.
+**Rechtsprechung:** OGH RS0017546 („§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“) gegen RS0017550 („Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58)“); dazu RS0058980 (das Fristenablauf-Hemmungsgesetz, heute aufgehoben, galt auch für materiellrechtliche Fristen). Ob die Klagefristen des GlBG (sechs Monate, ein Jahr, 14 Tage) Verjährungs- oder Ausschlussfristen sind und welche Linie auf sie passt, hat der OGH nach den gelesenen Rechtssätzen nicht entschieden. Zu Art 5 und einer Frist des GlBG fand sich nichts; der OGH wendet das Übereinkommen im Zivilrecht „unmittelbar“ an (5 Ob 147/98y zu Art 3 und 4, RS0060996 zu Art 5 im Grundbuchsverfahren; Einzelheiten in `Grundlagen.Fristende`).
 
-**Modell:** Ein Parameter `Verschiebung`: `abgb903` rechnet nur nach dem Wortlaut des § 903 (Sonntag und anerkannter Feiertag; der Samstag ist Werktag), `zpo126` nach § 126 Abs 2 ZPO (auch Samstag, Karfreitag). Das Fristenablauf-Hemmungsgesetz (Samstag und Karfreitag als Hemmungstage) ist seit 1. 1. 2012 aufgehoben und kein Teil der Rechnung; ob stattdessen Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983; Samstag, Sonntag, gesetzlicher oder notifizierter Feiertag, Österreich hat den Karfreitag notifiziert) auf die Klagefristen des GlBG anzuwenden ist, ist hier **nicht** entschieden und nicht modelliert; diese dritte Rechnung liefe, wenn sie gilt, auf dasselbe Fristende wie `zpo126` hinaus (außer am 24. Dezember). Dass `samstag_unterschied` einen Unterschied zeigt, gilt daher nur für die Lesart „§ 903 ABGB nach seinem Wortlaut“.
+**Modell:** Ein Parameter `Verschiebung` (`Grundlagen.Fristende.Regel`): `abgb903` rechnet nur nach dem Wortlaut des § 903 (Sonntag und anerkannter Feiertag; der Samstag ist Werktag), `art5` nach Art 5 des Übereinkommens (auch Samstag; Karfreitag nach der Wertung der Notifikation, offen), `zpo126` nach § 126 Abs 2 ZPO (auch Samstag, Karfreitag), `avg33` nach § 33 Abs 2 AVG. Das Fristenablauf-Hemmungsgesetz (Samstag und Karfreitag als Hemmungstage) ist seit 1. 1. 2012 aufgehoben und kein Teil der Rechnung. Welche Regel für Fristen des GlBG gilt, ist hier nicht entschieden; der Aufrufer wählt, die Voreinstellung des Zivilrechts ist `art5` (Anwendung des Wortlauts von Art 1 und Art 5). `samstag_unterschied` zeigt: Nur `abgb903` nach seinem Wortlaut lässt den Samstag als letzten Tag; wer „Samstag verschiebt nicht“ sagt, wählt diese Lesart.
 
 ## Befunde
 
@@ -54,7 +55,7 @@ Zu § 126 ZPO gibt es Rechtsprechung zu Verfahrensfristen; eine Entscheidung, di
 * **Der II. Teil kennt nur ein Jahr für Belästigung (`belaestigung_teil_zwei_ein_jahr`):** Eine sexuelle Belästigung im Sinn des § 6 gibt es nur im I. Teil; § 29 Abs 1 nennt nur „binnen eines Jahres“.
 * **Der Fristbeginn ist nur für Einstellung und Beförderung und die Beendigung bestimmt (`fristbeginnGeregelt`):** Für Belästigung und die dreijährige Verjährung nennt das Gesetz keinen Beginn; das Modell nimmt den Ereignistag als Parameter (kein Stand der Rechtsprechung zu § 15 GlBG für diese Beginne gelesen, nur die allgemeine Regel RS0034343).
 * **Das Fristende (`ende`) rechnet nach § 902 ABGB:** Tage ohne den Ereignistag, Monate und Jahre auf den gleichnamigen Tag, fehlt er, auf den letzten Tag des Monats (`AVG.Fristen`-Arithmetik, geteilt über `Grundlagen.Datum`). Beidseitig geprüft: Der letzte Tag ist rechtzeitig, der Tag danach nicht (`grenzen_ablehnung`, `grenzen_kuendigung`).
-* **Offen ist, ob § 903 ABGB oder § 126 ZPO die Frist verlängert, oder ob sie sich gar nicht verschiebt (`Verschiebung`):** Nach dem bloßen Wortlaut des § 903 verschiebt der Samstag nicht, nach § 126 ZPO schon (`samstag_unterschied`). Das Fristenablauf-Hemmungsgesetz (BGBl. Nr. 37/1961), das Samstag und Karfreitag zu Hemmungstagen machte, ist seit 1. 1. 2012 aufgehoben; ob § 903 auf Klagefristen anwendbar ist, entscheiden die einander widersprechenden Rechtssätze RS0017546 und RS0017550 nicht (siehe Spannungen), und ob Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983) sie verschiebt, ist ebenfalls nicht entschieden. Karfreitag und der 24. Dezember sind im Kalender des Aufrufers gekennzeichnet (der 24. Dezember zählt nach § 126 ZPO nicht). Das Modell verlangt vom Aufrufer die Wahl; die dritte Rechnung (Art 5 des Fristenübereinkommens) bildet es nicht ab.
+* **Welche Regel die Frist verlängert, ist ein Parameter (`Verschiebung`):** Nach dem bloßen Wortlaut des § 903 verschiebt der Samstag nicht, nach Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983), § 126 ZPO und § 33 Abs 2 AVG schon (`samstag_unterschied`); der 24. Dezember verschiebt nur nach § 33 Abs 2 AVG (`heiliger_abend`). Das Fristenablauf-Hemmungsgesetz (BGBl. Nr. 37/1961), das Samstag und Karfreitag zu Hemmungstagen machte, ist seit 1. 1. 2012 aufgehoben; ob § 903 auf Klagefristen anwendbar ist, entscheiden die einander widersprechenden Rechtssätze RS0017546 und RS0017550 nicht (siehe Spannungen). Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist (Wortlaut Art 1 Abs 1). Der Karfreitag ist notifiziert, seit 2019 aber kein Feiertag nach dem ARG: Ein Fristende am Karfreitag ist unter `art5` `offen` (Wertung `Fristkalender.karfreitagNotifiziert`, `Ende.offen`), unter `zpo126` und `avg33` entschieden verschoben. Die Regeln bilden eine Kette (`Grundlagen.Fristende.ende_abgb903_le_art5`, `ende_art5_le_avg33`).
 * **Hemmung (`endeMitHemmung`):** Nach Abs 2 hemmt der Antrag bei der Kommission die Frist, nach Abs 3 endet die Hemmung mit der Zustellung, danach steht mindestens eine Frist von drei Monaten offen (`Beendigung.mindestRestfrist`). Das Modell nimmt als **Lesart** an: Das Fristende rückt um die Dauer der Hemmung (Antrag bis Zustellung) hinaus; die längere von Restfrist und Mindestfrist gilt. Der Wortlaut sagt nur „Hemmung“ und die Mindestfrist; die Rechnung ist eine Lesart (nicht aus einer Entscheidung belegt).
 * **Schlichtung bei Behinderung (`klagbar`):** Wird der Anspruch auch auf Behinderung gestützt, ist die Klage erst nach dem Schlichtungsverfahren beim Sozialministeriumservice (BSB) zulässig (Abs 4); wer die Behinderung nicht mitstützt, ist frei; unentschieden bleibt `offen`.
 
@@ -72,7 +73,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.GlBG.Fristen
 
 open Grundlagen.Wertung
-open AVG.Fristen (Tag Kalender wtNr tagNr kalender2026)
+open AVG.Fristen (Tag wtNr tagNr)
+open Grundlagen.Fristende (Fristkalender Ende kalender2026 argKalender)
 open Belaestigung (Art)
 open Beendigung (Frist)
 
@@ -116,48 +118,37 @@ def rechnerischesEnde (f : Frist) (ereignis : Grundlagen.Datum) : Tag :=
   | .tage n => ereignis.toTag + n
   | .monate n => (Grundlagen.Datum.plusMonate ereignis n).toTag
 
-/-- Welche Verschiebung bei einem freien letzten Tag gilt: § 903 ABGB nach seinem Wortlaut (Sonntag oder anerkannter Feiertag; der Samstag nicht; das Fristenablauf-Hemmungsgesetz ist seit 2012 aufgehoben) oder
-    § 126 ZPO (Samstag, Sonntag, Feiertag oder Karfreitag). Ob eine Frist des GlBG nach der einen, der anderen oder gar nicht verschoben wird, ist nicht entschieden (siehe Spannungen): Der Aufrufer wählt. -/
-inductive Verschiebung where
-  | abgb903
-  | zpo126
-  deriving DecidableEq, Repr
+/-- Welche Verschiebung bei einem freien letzten Tag gilt: `abgb903` (§ 903 Satz 3 ABGB nach seinem Wortlaut: Sonntag oder anerkannter Feiertag), `art5` (Art 5 EuFrÜb: auch Samstag und notifizierter
+    Karfreitag), `zpo126` (§ 126 Abs 2 ZPO) oder `avg33` (§ 33 Abs 2 AVG); die zentrale Regel aus `Grundlagen.Fristende`. Ob eine Frist des GlBG nach der einen oder anderen verschoben wird, ist nicht
+    entschieden (siehe Spannungen): Der Aufrufer wählt; die Voreinstellung des Zivilrechts ist `Regel.zivilrecht` = `art5`. -/
+abbrev Verschiebung := Grundlagen.Fristende.Regel
 
-/-- Ist der Tag der 24. Dezember? Dieser Tag ist nach § 126 ZPO kein freier Tag (dort stehen nur Samstag, Sonntag, Feiertag und Karfreitag). -/
-def istHeiligerAbend (t : Tag) : Bool :=
-  let d := Grundlagen.Datum.ofTag t
-  d.monat == 12 && d.tag == 24
+/-- Das Ende der Frist `f` bei einem Ereignis am Tag `ereignis` nach der Verschiebung `v`, unter der Annahme `kf`, dass der Karfreitag als freier Tag zählt (Bool: nur für `art5` von Bedeutung). -/
+def endeKf (v : Verschiebung) (k : Fristkalender) (kf : Bool) (f : Frist) (ereignis : Grundlagen.Datum) : Tag :=
+  v.verschiebe k kf (rechnerischesEnde f ereignis)
 
-/-- Ist der Tag nach der Regel frei? `abgb903`: Sonntag oder gesetzlicher Feiertag (der Samstag, Karfreitag und der 24. Dezember zählen nicht, wenn sie keine Feiertage sind: dafür ist die Liste
-    `keineFeiertage` des Kalenders da). `zpo126`: Samstag, Sonntag, Feiertag oder Karfreitag, aber nicht der 24. Dezember. -/
-def Verschiebung.frei (v : Verschiebung) (k : Kalender) (t : Tag) : Bool :=
-  match v with
-  | .abgb903 => !(AVG.Fristen.werktagMoSa k t)
-  | .zpo126 => decide (5 ≤ wtNr t) || (k.freieTage.contains t && !istHeiligerAbend t)
+/-- Das Ende der Frist `f` bei einem Ereignis am Tag `ereignis`, nach der Verschiebung `v`: ein Tag (`Ende.am`) oder, wenn es vom Karfreitag abhängt und die Notifikation offen ist, `Ende.offen`. -/
+def ende (v : Verschiebung) (k : Fristkalender) (f : Frist) (ereignis : Grundlagen.Datum) : Ende :=
+  k.auswerten (fun kf => endeKf v k kf f ereignis)
 
-/-- Das Ende nach der Verschiebung: der nächste Tag, der nicht frei ist (obere Grenze: 14 Tage). -/
-def verschiebe (v : Verschiebung) (k : Kalender) : Nat → Tag → Tag
-  | 0, t => t
-  | n + 1, t => if v.frei k t then verschiebe v k n (t + 1) else t
+/-- Ist die Klage am Tag `klageTag` (Einlangen bei Gericht) rechtzeitig? `ja`, `nein` oder `offen` (Karfreitag). -/
+def rechtzeitig (v : Verschiebung) (k : Fristkalender) (f : Frist) (ereignis : Grundlagen.Datum) (klageTag : Tag) : Wertung :=
+  (ende v k f ereignis).rechtzeitig klageTag
 
-/-- Das Ende der Frist `f` bei einem Ereignis am Tag `ereignis`, nach der Verschiebung `v`. -/
-def ende (v : Verschiebung) (k : Kalender) (f : Frist) (ereignis : Grundlagen.Datum) : Tag :=
-  verschiebe v k 14 (rechnerischesEnde f ereignis)
-
-/-- Ist die Klage am Tag `klageTag` (Einlangen bei Gericht) rechtzeitig? -/
-def rechtzeitig (v : Verschiebung) (k : Kalender) (f : Frist) (ereignis : Grundlagen.Datum) (klageTag : Tag) : Bool :=
-  decide (klageTag ≤ ende v k f ereignis)
-
-/-- Das Ende mit Hemmung (§ 15 Abs 2 und 3, § 29 Abs 2 und 3), **Lesart**: Wird der Antrag am Tag `antragTag` gestellt und das Ergebnis am Tag `zustellTag` zugestellt, so läuft die Frist ab der
+/-- Das Ende mit Hemmung (§ 15 Abs 2 und 3, § 29 Abs 2 und 3) unter der Annahme `kf` zum Karfreitag, **Lesart**: Wird der Antrag am Tag `antragTag` gestellt und das Ergebnis am Tag `zustellTag` zugestellt, so läuft die Frist ab der
     Zustellung mit dem Rest weiter, der am Tag des Antrags noch offen war; mindestens aber bleibt die Mindestfrist (drei Monate, bei kürzerer ursprünglicher Frist diese) ab der Zustellung. Kommt der
     Antrag nach dem Fristende, hemmt er nichts mehr. -/
-def endeMitHemmung (v : Verschiebung) (k : Kalender) (f : Frist) (ereignis : Grundlagen.Datum) (antragTag zustellTag : Tag) : Tag :=
-  let e := ende v k f ereignis
+def endeMitHemmungKf (v : Verschiebung) (k : Fristkalender) (kf : Bool) (f : Frist) (ereignis : Grundlagen.Datum) (antragTag zustellTag : Tag) : Tag :=
+  let e := endeKf v k kf f ereignis
   if e < antragTag then e
   else
     let fortsetzung := zustellTag + (e - antragTag)
     let mindest := rechnerischesEnde (Beendigung.mindestRestfrist f) (Grundlagen.Datum.ofTag zustellTag)
-    verschiebe v k 14 (max fortsetzung mindest)
+    v.verschiebe k kf (max fortsetzung mindest)
+
+/-- Das Ende mit Hemmung, ein Tag oder `Ende.offen` (Karfreitag; `endeMitHemmungKf` unter beiden Annahmen). -/
+def endeMitHemmung (v : Verschiebung) (k : Fristkalender) (f : Frist) (ereignis : Grundlagen.Datum) (antragTag zustellTag : Tag) : Ende :=
+  k.auswerten (fun kf => endeMitHemmungKf v k kf f ereignis antragTag zustellTag)
 
 /-- § 15 Abs 4, § 29 Abs 4: Ist die Klage zulässig, wenn der Anspruch auch auf Behinderung gestützt wird? Nur nach dem Schlichtungsverfahren beim Sozialministeriumservice; ohne Behinderung unabhängig davon;
     unentschiedene Wertungen bleiben offen. -/
@@ -198,84 +189,121 @@ theorem laengere_fristen :
     Fristart.verjaehrung.tage = some 1080 := by
   decide
 
-/-- Die Verschiebung rückt das Ende nie vor. -/
-theorem verschiebe_nie_frueher (v : Verschiebung) (k : Kalender) : ∀ (n t : Nat), t ≤ verschiebe v k n t := by
-  intro n
-  induction n with
-  | zero => intro t; exact Nat.le_refl t
-  | succ n ih =>
-    intro t
-    unfold verschiebe
-    split
-    · exact Nat.le_trans (Nat.le_succ t) (ih (t + 1))
-    · exact Nat.le_refl t
+/-- Das Ende ist die zentrale Regel angewendet auf das rechnerische Ende. -/
+theorem ende_ist_regel (v : Verschiebung) (k : Fristkalender) (f : Frist) (e : Grundlagen.Datum) :
+    ende v k f e = v.ende k (rechnerischesEnde f e) := rfl
 
-/-- Das Ende liegt nie vor dem rechnerischen Ende. -/
-theorem ende_nicht_vor_rechnerischem (v : Verschiebung) (k : Kalender) (f : Frist) (e : Grundlagen.Datum) :
-    rechnerischesEnde f e ≤ ende v k f e := verschiebe_nie_frueher v k 14 _
+/-- Das früheste mögliche Ende liegt nie vor dem rechnerischen Ende (die Verschiebung rückt das Ende nie vor). -/
+theorem ende_nicht_vor_rechnerischem (v : Verschiebung) (k : Fristkalender) (f : Frist) (e : Grundlagen.Datum) :
+    rechnerischesEnde f e ≤ (ende v k f e).frueh :=
+  Grundlagen.Fristende.ende_frueh_nie_frueher v k _
 
 /-- **Beidseitige Grenze bei sechs Monaten (Einstellung):** Wird die Bewerbung am Montag, dem 15. März 2027, abgelehnt, endet die Frist mit Ablauf des 15. September 2027 (Mittwoch): Der Tag
-    selbst ist rechtzeitig, der Tag danach nicht. -/
+    selbst ist rechtzeitig, der Tag danach nicht, in jeder Regel. -/
 theorem grenzen_ablehnung :
-    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 15) = true ∧
-    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 16) = false ∧
-    rechtzeitig .zpo126 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 15) = true ∧
-    rechtzeitig .zpo126 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 16) = false := by
+    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 15) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 16) = .nein ∧
+    rechtzeitig .art5 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 15) = .ja ∧
+    rechtzeitig .art5 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 16) = .nein ∧
+    rechtzeitig .zpo126 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 15) = .ja ∧
+    rechtzeitig .zpo126 kalender2026 (.monate 6) ⟨2027, 3, 15⟩ (tagNr 2027 9 16) = .nein := by
   decide
 
 /-- **Beidseitige Grenze bei 14 Tagen (Anfechtung):** Wird die Kündigung am Donnerstag, dem 3. Dezember 2026, zugestellt, endet die Frist mit Ablauf des 17. Dezember 2026 (Donnerstag); der 18. Dezember
     ist zu spät. -/
 theorem grenzen_kuendigung :
-    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 17) = true ∧
-    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 18) = false := by
+    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 17) = .ja ∧
+    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 18) = .nein ∧
+    rechtzeitig .art5 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 17) = .ja ∧
+    rechtzeitig .art5 kalender2026 (.tage 14) ⟨2026, 12, 3⟩ (tagNr 2026 12 18) = .nein := by
   decide
 
 /-- **Monatsende:** Die sechs Monate ab dem 31. August 2026 enden am 28. Februar 2027 (kein 31. Februar: letzter Tag des Monats, § 902 Abs 2 ABGB); der 28. Februar 2027 ist ein Sonntag, daher
-    nach beiden Regeln am Montag, dem 1. März 2027. -/
+    nach jeder Regel am Montag, dem 1. März 2027. -/
 theorem monatsende_februar :
-    ende .abgb903 kalender2026 (.monate 6) ⟨2026, 8, 31⟩ = tagNr 2027 3 1 ∧
-    ende .zpo126 kalender2026 (.monate 6) ⟨2026, 8, 31⟩ = tagNr 2027 3 1 := by
+    ende .abgb903 kalender2026 (.monate 6) ⟨2026, 8, 31⟩ = .am (tagNr 2027 3 1) ∧
+    ende .art5 kalender2026 (.monate 6) ⟨2026, 8, 31⟩ = .am (tagNr 2027 3 1) ∧
+    ende .zpo126 kalender2026 (.monate 6) ⟨2026, 8, 31⟩ = .am (tagNr 2027 3 1) := by
   decide
 
-/-- **Der Samstag unterscheidet die Regeln:** Fällt das Ende einer 14-tägigen Frist auf Samstag, den 12. Dezember 2026 (Zugang am 28. November), gilt der Samstag nach § 903 ABGB als letzter Tag, nach
-    § 126 ZPO der Montag, 14. Dezember 2026. Der Unterschied gilt nur für § 903 nach seinem Wortlaut: Nach Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983), falls es auf die Frist anzuwenden ist, wäre ebenfalls der Montag der letzte Tag (das früher dafür einschlägige Fristenablauf-Hemmungsgesetz ist seit 2012 aufgehoben).
-    Welche Regel für Fristen des GlBG gilt, ist hier nicht entschieden. -/
+/-- **Der Samstag unterscheidet die Regeln:** Fällt das Ende einer 14-tägigen Frist auf Samstag, den 12. Dezember 2026 (Zugang am 28. November), gilt der Samstag nach § 903 ABGB nach seinem Wortlaut als letzter
+    Tag; nach Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983), § 126 ZPO und § 33 Abs 2 AVG ist es der Montag, 14. Dezember 2026. Wer „Samstag verschiebt nicht“ sagt, rechnet nur nach dem Wortlaut des
+    § 903. Welche Regel für Fristen des GlBG gilt, ist hier nicht entschieden. Eine Klage am Montag ist unter `abgb903` verspätet, unter `art5` rechtzeitig. -/
 theorem samstag_unterschied :
-    ende .abgb903 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ = tagNr 2026 12 12 ∧
-    ende .zpo126 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ = tagNr 2026 12 14 ∧
+    ende .abgb903 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ = .am (tagNr 2026 12 12) ∧
+    ende .art5 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ = .am (tagNr 2026 12 14) ∧
+    ende .zpo126 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ = .am (tagNr 2026 12 14) ∧
+    ende .avg33 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ = .am (tagNr 2026 12 14) ∧
+    rechtzeitig .abgb903 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ (tagNr 2026 12 14) = .nein ∧
+    rechtzeitig .art5 kalender2026 (.tage 14) ⟨2026, 11, 28⟩ (tagNr 2026 12 14) = .ja ∧
     wtNr (tagNr 2026 12 12) = 5 := by
   decide
 
-/-- **Der 24. Dezember verlängert nach § 126 ZPO nicht:** Ein Fristende am Donnerstag, dem 24. Dezember 2026, bleibt dort (§ 126 ZPO nennt den 24. Dezember nicht; Zugang am 10. Dezember, 14 Tage). Im
-    Kalender des Aufrufers ist der 24. Dezember zwar ein „freier Tag“, aber kein Feiertag. -/
+/-- **Der 24. Dezember verlängert nur nach § 33 Abs 2 AVG:** Ein Fristende am Donnerstag, dem 24. Dezember 2026, bleibt dort (§ 126 ZPO, Art 5 und § 903 nennen den 24. Dezember nicht; Zugang am 10. Dezember, 14 Tage);
+    nach § 33 Abs 2 AVG rückt es auf Montag, den 28. Dezember. Im Kalender des Aufrufers ist der 24. Dezember zwar ein „freier Tag“, aber kein Feiertag. -/
 theorem heiliger_abend :
-    ende .zpo126 kalender2026 (.tage 14) ⟨2026, 12, 10⟩ = tagNr 2026 12 24 ∧
-    ende .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 10⟩ = tagNr 2026 12 24 := by
+    ende .zpo126 kalender2026 (.tage 14) ⟨2026, 12, 10⟩ = .am (tagNr 2026 12 24) ∧
+    ende .abgb903 kalender2026 (.tage 14) ⟨2026, 12, 10⟩ = .am (tagNr 2026 12 24) ∧
+    ende .art5 kalender2026 (.tage 14) ⟨2026, 12, 10⟩ = .am (tagNr 2026 12 24) ∧
+    ende .avg33 kalender2026 (.tage 14) ⟨2026, 12, 10⟩ = .am (tagNr 2026 12 28) := by
   decide
 
-/-- **Die Hemmung verlängert nie:** Wird der Antrag vor dem Fristende gestellt und nach dem Antrag zugestellt, endet die Frist nie vor dem Ende ohne Hemmung. -/
-theorem hemmung_verlaengert (v : Verschiebung) (k : Kalender) (f : Frist) (e : Grundlagen.Datum) (a z : Nat)
-    (ha : a ≤ ende v k f e) (hz : a ≤ z) : ende v k f e ≤ endeMitHemmung v k f e a z := by
-  unfold endeMitHemmung
+/-- **Der Karfreitag macht das Ende offen (Issue #832):** Eine Frist von 14 Tagen ab dem 20. März 2026 endet am Karfreitag, 3. April 2026. Nach `art5` ist das Ende bei offener Notifikation `offen` (3. oder 7. April), nach
+    `zpo126` und `avg33` der 7. April, nach `abgb903` der 3. April; eine Klage am Dienstag, 7. April, ist nach `art5` `offen`, am Freitag, 3. April, `ja`, am Mittwoch, 8. April, `nein`. -/
+theorem karfreitag_offen :
+    ende .art5 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    ende .zpo126 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ = .am (tagNr 2026 4 7) ∧
+    ende .avg33 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ = .am (tagNr 2026 4 7) ∧
+    ende .abgb903 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ = .am (tagNr 2026 4 3) ∧
+    rechtzeitig .art5 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ (tagNr 2026 4 3) = .ja ∧
+    rechtzeitig .art5 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ (tagNr 2026 4 7) = .offen ∧
+    rechtzeitig .art5 kalender2026 (.tage 14) ⟨2026, 3, 20⟩ (tagNr 2026 4 8) = .nein := by
+  decide
+
+/-- **Monotonie und Exaktheit:** Die Rechtzeitigkeit verfeinert sich, wenn die Notifikation des Karfreitags entschieden wird, und ist nur offen, wenn zwei Entscheidungen verschieden ausgehen. -/
+theorem rechtzeitig_monoton_exakt (v : Verschiebung) (k : Fristkalender) (f : Frist) (e : Grundlagen.Datum) (tag : Tag) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => rechtzeitig v { k with karfreitagNotifiziert := w } f e tag) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (fun w : Wertung => rechtzeitig v { k with karfreitagNotifiziert := w } f e tag) :=
+  ⟨Grundlagen.Fristende.rechtzeitig_monoton v k (rechnerischesEnde f e) tag,
+    Grundlagen.Fristende.rechtzeitig_exakt v k (rechnerischesEnde f e) tag⟩
+
+/-- **Die Hemmung verlängert nie:** Wird der Antrag vor dem Fristende gestellt und nach dem Antrag zugestellt, endet die Frist (unter jeder Annahme zum Karfreitag) nie vor dem Ende ohne Hemmung. -/
+theorem hemmung_verlaengert (v : Verschiebung) (k : Fristkalender) (kf : Bool) (f : Frist) (e : Grundlagen.Datum) (a z : Nat)
+    (ha : a ≤ endeKf v k kf f e) (hz : a ≤ z) : endeKf v k kf f e ≤ endeMitHemmungKf v k kf f e a z := by
+  unfold endeMitHemmungKf
   dsimp only
-  obtain ⟨E, hE⟩ : ∃ E : Nat, E = ende v k f e := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E : Nat, E = endeKf v k kf f e := ⟨_, rfl⟩
   rw [← hE] at ha ⊢
   have h1 : ¬ (E < a) := Nat.not_lt.mpr ha
   simp only [h1, ite_false]
-  refine Nat.le_trans ?_ (verschiebe_nie_frueher v k 14 _)
+  refine Nat.le_trans ?_ (Grundlagen.Fristende.verschiebe_nie_frueher v k kf _)
   refine Nat.le_trans ?_ (Nat.le_max_left _ _)
   omega
 
 /-- **Hemmung, Beispiel:** Bewerbung am 1. März 2027 abgelehnt (Ende ohne Hemmung: 1. September 2027), Antrag bei der Kommission am 1. Juli 2027, Zustellung des Ergebnisses am 1. September 2027. Der Rest
     am Antragstag war 62 Tage; ab der Zustellung wären das 62 Tage (2. November 2027). Die Mindestfrist von drei Monaten (1. Dezember 2027, Mittwoch) ist länger und gilt. -/
 theorem hemmung_beispiel :
-    endeMitHemmung .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ (tagNr 2027 7 1) (tagNr 2027 9 1) = tagNr 2027 12 1 := by
+    endeMitHemmung .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ (tagNr 2027 7 1) (tagNr 2027 9 1) = .am (tagNr 2027 12 1) ∧
+    endeMitHemmung .art5 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ (tagNr 2027 7 1) (tagNr 2027 9 1) = .am (tagNr 2027 12 1) := by
+  decide
+
+/-- **Hemmung, Mindestfrist am Karfreitag (beide Annahmen zum Karfreitag, Gegenbeispiele auf beiden Seiten):** Bewerbung am 1. Jänner 2027 abgelehnt (Ende ohne Hemmung: 1. Juli 2027), Antrag am
+    28. Juni 2027, Zustellung am 14. Jänner 2028. Der Rest (3 Tage) ergäbe den 17. Jänner 2028; die Mindestfrist von drei Monaten endet am Karfreitag, 14. April 2028. Unter `abgb903` bleibt es dort,
+    unter `zpo126` rückt es auf Dienstag, 18. April (Ostermontag), unter `art5` ist es bei offener Notifikation offen (14. oder 18. April). -/
+theorem hemmung_mindestfrist_karfreitag :
+    endeMitHemmung .abgb903 (argKalender .offen) (.monate 6) ⟨2027, 1, 1⟩ (tagNr 2027 6 28) (tagNr 2028 1 14) = .am (tagNr 2028 4 14) ∧
+    endeMitHemmung .zpo126 (argKalender .offen) (.monate 6) ⟨2027, 1, 1⟩ (tagNr 2027 6 28) (tagNr 2028 1 14) = .am (tagNr 2028 4 18) ∧
+    endeMitHemmung .art5 (argKalender .offen) (.monate 6) ⟨2027, 1, 1⟩ (tagNr 2027 6 28) (tagNr 2028 1 14) = .offen (tagNr 2028 4 14) (tagNr 2028 4 18) ∧
+    endeMitHemmung .art5 (argKalender .ja) (.monate 6) ⟨2027, 1, 1⟩ (tagNr 2027 6 28) (tagNr 2028 1 14) = .am (tagNr 2028 4 18) ∧
+    endeMitHemmung .art5 (argKalender .nein) (.monate 6) ⟨2027, 1, 1⟩ (tagNr 2027 6 28) (tagNr 2028 1 14) = .am (tagNr 2028 4 14) := by
   decide
 
 /-- Ein Antrag nach dem Fristende hemmt nichts mehr. -/
 theorem antrag_zu_spaet :
     endeMitHemmung .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ (tagNr 2027 9 20) (tagNr 2027 12 1) =
-      ende .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ := by
+      ende .abgb903 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ ∧
+    endeMitHemmung .art5 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ (tagNr 2027 9 20) (tagNr 2027 12 1) =
+      ende .art5 kalender2026 (.monate 6) ⟨2027, 3, 1⟩ := by
   decide
 
 /-- **Schlichtung bei Behinderung:** ohne Behinderung frei; mit Behinderung nur nach der Schlichtung; unentschieden bleibt offen. -/

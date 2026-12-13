@@ -45,14 +45,14 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §n"` für die §§ 35, 36, 3
 
 **Modell:** Der Rahmen des Abs 1 ist `Rahmen.nichtBeziffert` (`abs1_ohne_betrag`): Das Gesetz nennt keinen Betrag, der Modellbetrag ist nicht „null“. Die 500 Euro stehen getrennt als Anhaltspunkt der Rechtsprechung (`anhaltspunktPersoenlicheBeeintraechtigungCent`), nicht als Rahmen; die Übertragung auf den III. Teil ist eine Analogie des Modells.
 
-### Verschiebt sich das Ende einer Klagefrist (Lesart des III. Teils) nach § 903 ABGB (mit Samstag und Karfreitag), nach § 126 ZPO oder gar nicht?
+### Verschiebt sich das Ende einer Klagefrist (Lesart des III. Teils) nach § 903 ABGB, nach Art 5 des Fristenübereinkommens, nach § 126 ZPO oder gar nicht?
 **Art:** Gerichte
 
 **Wortlaut:** § 903 Satz 3 ABGB: „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ (`NOR12018627`); § 38 GlBG nennt keine Verschiebung (und keine Frist).
 
 **Rechtsprechung:** OGH RS0017546 („§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“) gegen RS0017550 („Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58)“); dazu RS0058980 (das Fristenablauf-Hemmungsgesetz, heute aufgehoben, galt auch für materiellrechtliche Fristen). Ob die Lesart-Frist des III. Teils (drei Jahre) eine Verjährungsfrist ist und welche Linie auf sie passt, hat der OGH nach den gelesenen Rechtssätzen nicht entschieden. Dieselbe Darstellung wie in `GlBG.Fristen`.
 
-**Modell:** Wie dort ein Parameter `Fristen.Verschiebung` (`abgb903` nur nach dem Wortlaut des § 903, `zpo126` nach § 126 Abs 2 ZPO); die dritte Rechnung (Art 5 des Fristenübereinkommens; das Fristenablauf-Hemmungsgesetz ist seit 2012 aufgehoben) ist nicht modelliert. Die Beispiele in diesem Modul liegen an Werktagen, die Frage stellt sich dort nicht.
+**Modell:** Wie dort ein Parameter `Fristen.Verschiebung` (die zentrale Regel aus `Grundlagen.Fristende`: `abgb903` nur nach dem Wortlaut des § 903, `art5` nach Art 5 des Fristenübereinkommens mit offener Wertung zum Karfreitag, `zpo126` nach § 126 Abs 2 ZPO, `avg33`); das Fristenablauf-Hemmungsgesetz ist seit 2012 aufgehoben. Die Voreinstellung des Zivilrechts ist `art5` (`Grundlagen.Fristende`, Anwendung des Wortlauts von Art 1 und 5). Die Beispiele in diesem Modul liegen an Werktagen, die Frage stellt sich dort nicht.
 
 ## Befunde
 
@@ -82,7 +82,8 @@ open Grundlagen.Wertung
 open Tatbestaende (erstesProblem erstesProblem_none erstesProblem_some)
 open Rechtsfolgen (Rahmen imRahmen)
 open Beendigung (Frist)
-open AVG.Fristen (Tag Kalender kalender2026 tagNr)
+open AVG.Fristen (Tag tagNr)
+open Grundlagen.Fristende (Fristkalender Ende kalender2026)
 
 /-! ## Belästigung (§ 35) -/
 
@@ -222,14 +223,14 @@ def Klagefrist.frist : Klagefrist → Option Frist
 
 /-- Ist die Klage am Tag `klageTag` rechtzeitig? `offen`, wenn es keine Frist gibt (das heißt weder „rechtzeitig“ noch „verspätet“). `kenntnis` ist der Tag, an dem Schaden und Schädiger bekannt wurden
     (Lesart). -/
-def rechtzeitig (v : Fristen.Verschiebung) (k : Kalender) (kf : Klagefrist) (kenntnis : Grundlagen.Datum) (klageTag : Tag) : Wertung :=
+def rechtzeitig (v : Fristen.Verschiebung) (k : Fristkalender) (kf : Klagefrist) (kenntnis : Grundlagen.Datum) (klageTag : Tag) : Wertung :=
   match kf.frist with
   | none => .offen
-  | some f => Wertung.ofBool (Fristen.rechtzeitig v k f kenntnis klageTag)
+  | some f => Fristen.rechtzeitig v k f kenntnis klageTag
 
 /-- Das Ende der Frist bei Hemmung nach Abs 4 und 5 (Antrag an die Kommission am Tag `antragTag`, Zustellung am Tag `zustellTag`): dieselbe Rechnung wie im Arbeitsleben (`Fristen.endeMitHemmung`, Lesart); `none`, wenn es keine
     Frist gibt. -/
-def endeMitHemmung (v : Fristen.Verschiebung) (k : Kalender) (kf : Klagefrist) (kenntnis : Grundlagen.Datum) (antragTag zustellTag : Tag) : Option Tag :=
+def endeMitHemmung (v : Fristen.Verschiebung) (k : Fristkalender) (kf : Klagefrist) (kenntnis : Grundlagen.Datum) (antragTag zustellTag : Tag) : Option Ende :=
   kf.frist.map fun f => Fristen.endeMitHemmung v k f kenntnis antragTag zustellTag
 
 /-- Die Mindestfrist nach der Zustellung (Abs 5 Satz 2 und 3): drei Monate, bei kürzerer ursprünglicher Frist diese (`Beendigung.mindestRestfrist`); `none`, wenn es keine Frist gibt. -/
@@ -379,7 +380,7 @@ theorem unverzichtbares_geschlecht_kein_gegenbeweis :
   decide
 
 /-- **Ohne Frist im Gesetz ist die Rechtzeitigkeit offen:** Nach dem Wortlaut gibt es keine Klagefrist; `rechtzeitig` ist dann `offen`, nie „rechtzeitig“, auch nicht nach Jahren, und es gibt keine Mindestfrist. -/
-theorem ohne_frist_offen (v : Fristen.Verschiebung) (k : Kalender) (e : Grundlagen.Datum) (t : Tag) (a z : Tag) :
+theorem ohne_frist_offen (v : Fristen.Verschiebung) (k : Fristkalender) (e : Grundlagen.Datum) (t : Tag) (a z : Tag) :
     rechtzeitig v k .imGesetzNichtGenannt e t = .offen ∧ endeMitHemmung v k .imGesetzNichtGenannt e a z = none ∧
     restfristNachZustellung .imGesetzNichtGenannt = none := by
   refine ⟨rfl, rfl, rfl⟩
@@ -392,22 +393,22 @@ theorem grenzen_lesart_drei_jahre :
 
 /-- **Hemmung und Mindestfrist rechnen wie im Arbeitsleben:** Die Lesart verwendet `Fristen.endeMitHemmung` und `Beendigung.mindestRestfrist`; nach der Zustellung bleiben bei einer Frist von drei Jahren mindestens drei
     Monate. Ausgewiesen: Das Ende mit Hemmung ist die dortige Rechnung. -/
-theorem hemmung_wie_arbeitsleben (v : Fristen.Verschiebung) (k : Kalender) (e : Grundlagen.Datum) (a z : Tag) :
+theorem hemmung_wie_arbeitsleben (v : Fristen.Verschiebung) (k : Fristkalender) (e : Grundlagen.Datum) (a z : Tag) :
     endeMitHemmung v k .allgemeineVerjaehrung e a z = some (Fristen.endeMitHemmung v k (.monate 36) e a z) ∧
     restfristNachZustellung .allgemeineVerjaehrung = some (.monate 3) := by
   refine ⟨rfl, ?_⟩
   decide
 
-/-- **Die Hemmung verlängert nie (Lesart):** Wird der Antrag vor dem Fristende gestellt und danach zugestellt, endet die Frist nie vor dem Ende ohne Hemmung. -/
-theorem guetter_hemmung_verlaengert (v : Fristen.Verschiebung) (k : Kalender) (e : Grundlagen.Datum) (a z : Tag)
-    (ha : a ≤ Fristen.ende v k (.monate 36) e) (hz : a ≤ z) :
-    ∃ t, endeMitHemmung v k .allgemeineVerjaehrung e a z = some t ∧ Fristen.ende v k (.monate 36) e ≤ t :=
-  ⟨_, rfl, Fristen.hemmung_verlaengert v k (.monate 36) e a z ha hz⟩
+/-- **Die Hemmung verlängert nie (Lesart):** Wird der Antrag vor dem Fristende gestellt und danach zugestellt, endet die Frist (unter jeder Annahme zum Karfreitag) nie vor dem Ende ohne Hemmung. -/
+theorem guetter_hemmung_verlaengert (v : Fristen.Verschiebung) (k : Fristkalender) (kf : Bool) (e : Grundlagen.Datum) (a z : Tag)
+    (ha : a ≤ Fristen.endeKf v k kf (.monate 36) e) (hz : a ≤ z) :
+    Fristen.endeKf v k kf (.monate 36) e ≤ Fristen.endeMitHemmungKf v k kf (.monate 36) e a z :=
+  Fristen.hemmung_verlaengert v k kf (.monate 36) e a z ha hz
 
 /-- **Hemmung, Beispiel:** Kenntnis am 10. Dezember 2026 (Ende ohne Hemmung: 10. Dezember 2029), Antrag bei der Kommission am 1. Juli 2029, Zustellung des Ergebnisses am 1. Oktober 2029: Der Rest am Antragstag waren 162 Tage,
     ab der Zustellung wären das der 12. März 2030 (Dienstag); die Mindestfrist (1. Jänner 2030) ist kürzer, es gilt der Rest. (Lesart.) -/
 theorem guetter_hemmung_beispiel :
-    endeMitHemmung .abgb903 kalender2026 .allgemeineVerjaehrung ⟨2026, 12, 10⟩ (tagNr 2029 7 1) (tagNr 2029 10 1) = some (tagNr 2030 3 12) := by
+    endeMitHemmung .abgb903 kalender2026 .allgemeineVerjaehrung ⟨2026, 12, 10⟩ (tagNr 2029 7 1) (tagNr 2029 10 1) = some (.am (tagNr 2030 3 12)) := by
   decide
 
 /-- **Schlichtung bei Behinderung wie im Arbeitsleben:** Ohne Behinderung frei, mit Behinderung nur nach der Schlichtung, unentschieden bleibt offen. -/

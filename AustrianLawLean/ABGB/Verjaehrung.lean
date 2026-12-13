@@ -187,7 +187,7 @@ fest, und nach Fristende (`ende v < heute`) ergibt ein offenes `klageWirkt` `kla
   Modell wie die kurzen Fristen).
 * Feiertagsverschiebung des Endtags (§ 903 Satz 3 nennt nur Sonntag und anerkannten Feiertag, nicht den
   Samstag, und spricht von der Abgabe einer Erklärung oder einer Leistung; nach RS0017550 gilt er auch für
-  Verjährungsfristen, siehe `ABGB.VerjaehrungHemmung` (`endeMitFeiertag`); hier nicht angewendet), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
+  Verjährungsfristen, siehe `ABGB.VerjaehrungHemmung` (`endeMitFeiertag`; nach Art 5 des Fristenübereinkommens auch der Samstag, `endeZivil`); hier nicht angewendet), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
 * Mehrere Schuldner, Solidarität, Bürgschaft; Verzicht nach Eintritt der Verjährung nur als Bool.
 
 Keine Rechtsauskunft. Siehe README.
