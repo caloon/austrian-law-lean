@@ -396,6 +396,14 @@ theorem sperre_bei_wunschname (m : Nat) (hm : m < 120) :
     versagungen .z11 { monateSeitEigenerAenderung := some m } = some [Versagung.z8] := by
   simp [versagungen, versagungenBei, Grund.ohneZehnJahresSperre, hm]
 
+/-- § 3 Abs 1 Z 8 (Grenze der Zehn-Jahres-Sperre, Annahme 4 im Dateikopf: weniger als 120 Monate):
+    Nach 119 Monaten sperrt die eigene Änderung beim Wunschnamen (Z 11) noch (`Versagung.z8`), nach
+    genau 120 Monaten nicht mehr. -/
+theorem sperre_zehn_jahre_grenze :
+    versagungen .z11 { monateSeitEigenerAenderung := some 119 } = some [Versagung.z8] ∧
+    versagungen .z11 { monateSeitEigenerAenderung := some 120 } = some [] := by
+  decide
+
 /-- § 3 Abs 2 Z 1: Ein zusammengesetzter Name ist bei Rückkehr zum früheren Namen oder bei Ehe- und
     Kindesnamen kein Hindernis. -/
 theorem mehrere_namen_ausnahme (g : Grund) (hg : g.mehrereNamenErlaubt = true) :

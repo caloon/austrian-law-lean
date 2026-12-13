@@ -168,6 +168,47 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
 * **Zinsenlauf (§ 14 Abs 1 mit RS0129152):** Ohne Fälligkeit zählt das Modell die Zinstage vom Zahlungstag bis zum
   Rückzahlungstag; diesen Endpunkt nennt § 14 nicht ausdrücklich.
 
+## Spannungen
+
+### Fälligkeit nach dem Ratenplan schließt das Zurückbehaltungsrecht wegen Mängeln nicht aus
+**Art:** Ergänzung
+
+**Wortlaut:** § 10 Abs 1 BTVG: „Bei der Zahlung nach Ratenplan ist der vereinbarte Preis in Raten zu entrichten, die
+jeweils erst nach Abschluß der in Abs. 2 festgelegten Bauabschnitte fällig werden.“ (`NOR40097190`). § 10 Abs 2 legt
+die Höchstteile des Preises je Bauabschnitt fest (lit f: nach Fertigstellung der Gesamtanlage); zu einem
+Zurückbehaltungsrecht wegen Mängeln sagt der Wortlaut des § 10 nichts. Die Rechtsprechung stützt die Ergänzung auf § 1052
+ABGB; dessen Satz 2 (im RIS am 13. 12. 2026 gelesen) lautet: „Auch der zur Vorausleistung Verpflichtete kann seine Leistung
+bis zur Bewirkung oder Sicherstellung der Gegenleistung verweigern, wenn diese durch schlechte Vermögensverhältnisse des
+anderen Teiles gefährdet ist, die ihm zur Zeit des Vertragsabschlusses nicht bekannt sein mußten.“ Mängel nennt der
+Wortlaut des Satzes 2 nicht; die Rechtssätze nennen nur „§ 1052 ABGB“.
+
+**Rechtsprechung:** OGH RS0129938 (1 Ob 121/14x, 22. 10. 2014, `ECLI:AT:OGH0002:2014:RS0129938`; zuletzt 4 Ob 128/23m,
+4. 4. 2024): „Auch bei Vereinbarung der Zahlung nach Ratenplan gemäß § 10 BTVG kann jedenfalls ein Verbraucher die
+Zahlung der letzten, bei Fertigstellung der Gesamtanlage fälligen, Kaufpreisrate nach § 1052 ABGB verweigern, wenn der
+Bauträger die vorhandenen Mängel nicht behebt.“ Der Volltext von 1 Ob 121/14x
+(`ECLI:AT:OGH0002:2014:0010OB00121.14X.1022.000`) verlangt ins Gewicht fallende Mängel und nimmt Fälle aus, in denen der
+Übernehmer die angebotene Verbesserung verweigert oder aus unsachlichen Gründen unzumutbar verzögert; 4 Ob 128/23m
+(`ECLI:AT:OGH0002:2024:0040OB00128.23M.0404.000`, Rz 9, 17, 21) nennt den Rechtssatz „insoweit etwas verkürzend“ und
+begrenzt die Zurückbehaltung durch das Schikaneverbot und die nötige Mitwirkung des Erwerbers. 1 Ob 121/14x selbst: „Auch
+wenn das BTVG selbst dazu keine ausdrückliche Regelung enthält, ergibt sich schon aus dem klaren Regelungszweck der dem
+Schutz des Erwerbers dienenden Bestimmungen, dass seine Rechtsposition nicht gegenüber allgemeinen privatrechtlichen
+Vorschriften verschlechtert werden soll.“ Die Entscheidung gibt die Materialien (ErläutRV 312 BlgNR 20. GP 23) dahin
+wieder, dass „es den allgemeinen Bestimmungen (und der vertraglichen Vereinbarung) überlassen bleibe, inwieweit Mängel die
+Erwerber berechtigen, Teile des vereinbarten Entgelts zurückzubehalten“, und nennt „das Leistungsverweigerungsrecht nach
+§ 1052 Satz 2 ABGB“ (als in der Literatur „allgemein vertreten“). Die Zurückbehaltung betrifft die letzte Rate „abgesehen vom
+Haftrücklassbetrag“.
+Für frühere Raten OGH RS0134756 (4 Ob 128/23m, `ECLI:AT:OGH0002:2024:RS0134756`): „Das Zurückbehaltungsrecht des Erwerbers
+nach § 1052 ABGB in Hinblick auf einen Ratenplan nach § 10 BTVG kann sich auch auf frühere als die letzte der Raten
+erstrecken.“
+
+**Modell:** Das Modell trennt Fälligkeit nach dem Ratenplan (`pruefen`) und Zahlbarkeit bei Mängeln (`zahlungVerlangbar`)
+und folgt der Rechtsprechung: Bei der letzten, nach lit f fälligen Rate eines Verbrauchers liefert `zahlungVerlangbar`
+`Verlangbar.zurueckbehaltung`, wenn die Wertung für tragende Mängel (Voraussetzungen nach 1 Ob 121/14x und 4 Ob 128/23m)
+bejaht ist; ist sie bejaht, bleiben frühere Raten und Nicht-Verbraucher `Verlangbar.offen`. Der Haftrücklassbetrag und
+die Höhe der zurückbehaltenen Summe sind nicht modelliert. Der Unterschied am Beispiel:
+`rechtsprechung_faellig_heisst_nicht_zahlen` (Plan B, 400 000 €, Gesamtanlage fertig, 98 % verlangt: nach § 10
+`Ergebnis.eingehalten`, nach `zahlungVerlangbar` bei tragenden Mängeln `Verlangbar.zurueckbehaltung`).
+
 ## Nicht modelliert
 
 * § 7 Abs 4 „wenn und soweit“: eine teilweise Sicherung (das Modell kennt nur ganz oder gar nicht).

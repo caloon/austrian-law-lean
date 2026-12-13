@@ -163,6 +163,15 @@ open Grundlagen Grundlagen.Datum
     Verweis ist ein Import: `NRWO.Wahlrecht.wahlberechtigt` (§ 21 NRWO). Ausgewiesen: reine Weiterleitung. -/
 def wahlberechtigt (p : NRWO.Wahlrecht.Person) : Bool := NRWO.Wahlrecht.wahlberechtigt p
 
+/-- § 4 BPräsWG mit § 21 Abs 1 NRWO: Am Wahltag 16-jährige österreichische Staatsbürger ohne Ausschluss sind
+    wahlberechtigt, 15-jährige nicht; ebenso nicht ohne Staatsbürgerschaft oder bei Ausschluss. -/
+theorem wahlberechtigt_beispiele :
+    wahlberechtigt ⟨true, 16, false⟩ = true ∧
+    wahlberechtigt ⟨true, 15, false⟩ = false ∧
+    wahlberechtigt ⟨false, 18, false⟩ = false ∧
+    wahlberechtigt ⟨true, 18, true⟩ = false := by
+  decide
+
 /-- Was über einen Wahlwerber für die Wählbarkeit bekannt sein muss (§ 6 BPräsWG, § 41 NRWO). -/
 structure Wahlwerber where
   /-- Geburtsdatum (für die Vollendung des 35. Lebensjahres am Wahltag). -/
