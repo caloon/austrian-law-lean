@@ -391,6 +391,8 @@ import AustrianLawLean.Fragen.Hunde
 import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.Hundehaltung
 import AustrianLawLean.NOeHHG.Fuehren
+import AustrianLawLean.NOeHHG.FuehrenAllaussagen
+import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
 import AustrianLawLean.TSchG.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei
@@ -909,6 +911,8 @@ import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.Faelle.Landesabgaben2
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.LandesAbg.Dienstgeberabgabe
+import AustrianLawLean.LandesAbg.DienstgeberabgabeAllaussagen
+import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
 import AustrianLawLean.LandesAbg.JagdFischerei
 import AustrianLawLean.LandesAbg.Umlagen
 import AustrianLawLean.LandesAbg.Verwaltungsabgaben
@@ -1285,6 +1289,8 @@ import AustrianLawLean.BezugeG.Ruhebezug
 import AustrianLawLean.Faelle.Nationalrat
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.GOGNR.Anfragen
+import AustrianLawLean.GOGNR.AnfragenAllaussagen
+import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.GOGNR.Beschluesse
 import AustrianLawLean.GOGNR.Fristen
 import AustrianLawLean.GOGNR.FristenAllaussagen
