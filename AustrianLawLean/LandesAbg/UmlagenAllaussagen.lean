@@ -16,7 +16,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 
-* **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
+* **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (Befristung des FAG 2024 ab 2029 nicht modelliert) (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
   2026 und 2027. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:
   ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, jedes Jahr und jeden Ertragsanteil im Rahmen
   (`umlage_ohne_festbetrag_im_rahmen`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
@@ -27,8 +27,8 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
   Sätze fallen ab 2025 von Jahr zu Jahr nie (strenges Steigen zeigt nur das Beispiel zu `ktnSatz`) und bleiben 2025 bis 2028 unter 7,0 %, ab 2029 gilt 7,0 % (`kaernten_satz_nicht_fallend`,
   `kaernten_staffel_unter_gesetz`, `kaernten_ab_2029`).
 * **Oberösterreich, Festbetrag:** ab 2044 gibt es keinen Festbetrag, die Umlage liegt für jeden Betrag im Rahmen
-  (`ooe_ab_2044_im_rahmen`). Bis 2043 trägt die Rechnung ohne Rundung genau ab 3 Mio. Euro geteilt durch 0,73 Prozentpunkte
-  (410 958 904,11 Euro; in Cent 73 mal Betrag mindestens 3 · 10¹²) (`ooe_ab_schwelle_im_rahmen`); weit darunter ist der Rahmen
+  (`ooe_ab_2044_im_rahmen`). Bis 2043 hat die Rechnung ohne Rundung die Schwelle 3 Mio. Euro geteilt durch 0,73 Prozentpunkte
+  (410 958 904,11 Euro; in Cent 73 mal Betrag mindestens 3 · 10¹²): ab ihr ist der Rahmen eingehalten (`ooe_ab_schwelle_im_rahmen`); mit 73 mal Betrag + 9999 unter 3 · 10¹² (rund 137 Cent darunter) ist der Rahmen
   überschritten (`ooe_unter_schwelle_ueber_rahmen`). Dazwischen (`ooe_rundung_nicht_monoton`) hängt das Ergebnis an der
   **Abrundung auf ganze Cent** (Annahme 1 in `Umlagen`, Lesart): Der Rahmen kann bei einem Cent mehr Ertragsanteilen wieder
   überschritten sein.
@@ -137,7 +137,7 @@ theorem umlage_ohne_festbetrag_im_rahmen (l : Land) (j ea : Nat) (hl : l ≠ .ob
   | nichtGefunden =>
     simp [landesumlage, hs]
 
-/-- Die Landesumlage wächst nicht mit weniger Ertragsanteilen: für dasselbe Land und Jahr ist sie bei mehr Ertragsanteilen nie kleiner. -/
+/-- Die Landesumlage ist in den Ertragsanteilen nicht fallend: für dasselbe Land und Jahr ist sie bei mehr Ertragsanteilen nie kleiner. -/
 theorem landesumlage_mono (l : Land) (j ea ea' a b : Nat) (h : ea ≤ ea') (ha : landesumlage l j ea = some a)
     (hb : landesumlage l j ea' = some b) : a ≤ b := by
   unfold landesumlage at ha hb
@@ -254,11 +254,11 @@ theorem bezirksumlage_mono_hebesatz (g h h' : Nat) (hh : h ≤ h') : bezirksumla
   unfold bezirksumlage
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ hh)
 
-/-- Ohne Verordnung ist ein Hebesatz genau dann zulässig, wenn er höchstens 25 v. H. beträgt (§ 3 Abs 2 Bezirksumlagegesetz). -/
+/-- Ohne Verordnung ist ein Hebesatz genau dann zulässig, wenn er höchstens 25 v. H. beträgt (§ 3 Abs 2 Bezirksumlagegesetz; Definitionssatz, ausgewiesen: entfaltet `bezirksHebesatzZulaessig`). -/
 theorem hebesatz_ohne_verordnung_gdw (h : Nat) : bezirksHebesatzZulaessig h false = true ↔ h ≤ 25 := by
   simp [bezirksHebesatzZulaessig]
 
-/-- Mit einer Verordnung nach § 3 Abs 4 ist im Modell jeder Hebesatz zulässig (Lesart: Der Wortlaut nennt keine Zahl für den „höheren
+/-- Mit einer Verordnung nach § 3 Abs 4 ist im Modell jeder Hebesatz zulässig (Definitionssatz, ausgewiesen; Lesart: Der Wortlaut nennt keine Zahl für den „höheren
     Hebesatz“, das Modell setzt keine Grenze; es sagt nicht, welcher Hebesatz dem unbedingt notwendigen Bedarf entspricht). -/
 theorem hebesatz_mit_verordnung (h : Nat) : bezirksHebesatzZulaessig h true = true := by
   simp [bezirksHebesatzZulaessig]

@@ -82,7 +82,7 @@ example : abgabe 1 999 = 0 ∧ abgabe 1 1000 = 1 ∧ abgabe 60 16 = 0 ∧ abgabe
 
 /-! ## Rahmen von 6 v.H. -/
 
-/-- § 2 Abs 1, für alle Hundertsätze: Mit gegebenem Satz ist der Rahmen genau bei höchstens 60 Promille eingehalten. -/
+/-- § 2 Abs 1, für alle Hundertsätze: Mit gegebenem Satz ist der Rahmen genau bei höchstens 60 Promille eingehalten (Definitionssatz, ausgewiesen: entfaltet `imRahmen`). -/
 theorem imRahmen_gdw (s : Nat) : imRahmen (some s) = some true ↔ s ≤ 60 := by
   unfold imRahmen hoechstsatzPromille
   simp only [Option.map_some, Option.some.injEq, decide_eq_true_eq]
@@ -161,7 +161,7 @@ example : abgabe 50 10 = 0 ∧ durchleitung 50 10 = 0 ∧ abgabe 50 (10 + 10) = 
 /-! ## Gemeindeunternehmen -/
 
 /-- § 1 Abs 1, für alle Eingaben: Erfasst ist ein Unternehmen genau dann, wenn es nicht „sonstige“ Tätigkeit betreibt und entweder eigen
-    ist oder mit mehr als 500 Promille der Gemeinde gehört. -/
+    ist oder mit mehr als 500 Promille der Gemeinde gehört (Definitionssatz, ausgewiesen: entfaltet `erfasst`). -/
 theorem erfasst_gdw (art : Unternehmensart) (eigen : Bool) (b : Nat) :
     erfasst art eigen b = true ↔ art ≠ .sonstige ∧ (eigen = true ∨ 500 < b) := by
   cases art <;> cases eigen <;> simp [erfasst, istGemeindeunternehmen]
