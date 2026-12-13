@@ -149,7 +149,8 @@ WI6/2022, WI9/2022).
 * Der zweite Wahlgang liegt immer auf einem Sonntag, 28 bis 34 Tage nach dem ersten
   (`zweiter_wahlgang_sonntag`, für jede Tageszahl); die Briefwahl dafür ist frühestens am neunten Tag
   möglich, also nach jeder rechtzeitigen Anordnung (spätestens am achten Tag), und es bleiben mindestens 19 Tage
-  (`briefwahl_grenzen`, `briefwahl_nach_anordnung`).
+  (`briefwahl_grenzen`, `briefwahl_nach_anordnung`); nach oben (Lesart) endet sie mit dem Tag des zweiten Wahlgangs
+  (`briefwahl_obergrenze`).
 * Die Anfechtungsfrist endet am gleichen Wochentag der folgenden Woche (§ 125 Abs 2 ZPO über § 35 Abs 1 VfGG,
   VfGH WI6/2016 Rz 128; WI11/2022 und WI12/2016 rechnen ebenso), und nach VfGH WI11/2022 zählt das Einlangen beim VfGH: Wer am letzten Tag zur Post gibt, ist zu spät,
   wenn die Anfechtung erst danach einlangt (`vfgh_wi11_2022`). Nach dem Wortlaut des § 35 Abs 2 VfGG, für sich
@@ -279,7 +280,9 @@ theorem gewaehlt_beispiele :
   decide
 
 /-- § 17 Satz 1 BPräsWG (Schwelle bei ungerader und gerader Summe): Bei 101 gültigen Stimmen genügen 51
-    (mehr als die Hälfte), 50 nicht; bei Gleichstand 50 zu 50 ist niemand gewählt. -/
+    (mehr als die Hälfte), 50 nicht; bei Gleichstand 50 zu 50 ist niemand gewählt. Die Schwelle selbst steht schon in
+    `mehrheit_grenze`; dieser Satz zeigt sie an `gewaehlt` samt der Stelle in der Liste (der Gewählte steht an Stelle 0
+    oder 1) und mit drei Wahlwerbern. -/
 theorem gewaehlt_ungerade_grenze :
     gewaehlt [51, 50] = some 0 ∧ gewaehlt [50, 51] = some 1 ∧ gewaehlt [50, 50] = none ∧
     gewaehlt [51, 30, 20] = some 0 ∧ gewaehlt [50, 31, 20] = none := by
@@ -457,7 +460,10 @@ theorem briefwahl_grenzen (t : Nat) :
 
 /-- Obergrenze der Briefwahl für den zweiten Wahlgang (Lesart; vgl. § 10 Abs 3 und Abs 5 Z 5 BPräsWG:
     Einlangen spätestens am Wahltag): am Tag des zweiten Wahlgangs zeitlich nicht ausgeschlossen, einen Tag
-    danach nicht mehr (für jeden Tag des ersten Wahlgangs). -/
+    danach nicht mehr (für jeden Tag des ersten Wahlgangs). Ausgewiesen: Der Satz entfaltet die Definition
+    `briefwahlZweiterWahlgangMoeglich`, die die Obergrenze selbst setzt (Lesart), mit `zweiter_wahlgang_sonntag` (der Tag
+    des zweiten Wahlgangs liegt nicht vor dem neunten Tag). Die Grundlage, das Einlangen der Wahlkarte spätestens am
+    Wahltag um 17.00 Uhr (§ 10 Abs 3 und Abs 5 Z 5), bildet er nicht ab. -/
 theorem briefwahl_obergrenze (t : Nat) :
     briefwahlZweiterWahlgangMoeglich t (zweiterWahlgang t) = true ∧
     briefwahlZweiterWahlgangMoeglich t (zweiterWahlgang t + 1) = false := by
