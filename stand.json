@@ -51948,6 +51948,56 @@
         "AustrianLawLean/AStG/Informationspflicht.lean",
         "AustrianLawLean/AStG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40137551",
+      "dateien": [
+        "AustrianLawLean/BSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40239137",
+      "dateien": [
+        "AustrianLawLean/BSpG/Zinsen.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40020804",
+      "dateien": [
+        "AustrianLawLean/BSpG/Zinsen.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40137553",
+      "dateien": [
+        "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40068129",
+      "dateien": [
+        "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63739,6 +63789,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSpG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSpG/Begriffe.lean"
       ]
     }
   ],
