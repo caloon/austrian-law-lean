@@ -21,8 +21,8 @@ Keine eigene; die Aussagen folgen aus den Definitionen von `GmbHG.Gruendung` und
   vollständig im Sinn der Bedingungen, das Gesetz nennt keine Liste).
 * **Aus einem tauglichen Vertrag folgt (ohne Ausnahme des § 6a Abs 2 bis 4) (`tauglich_folgerungen`):** Stammkapital mindestens 10 000
   Euro, mindestens 5 000 Euro bar zu leisten, mindestens 5 000 Euro eingezahlt, und höchstens `Stammkapital / 70 Euro` Gesellschafter (bei
-  10 000 Euro Stammkapital höchstens 142).
-* **Wer mehr einzahlt, verschlechtert nichts (`einzahlung_einlage_mono`)** und **ein niedrigerer Mindestbetrag macht die Einzahlungsregel nicht
+  10 000 Euro Stammkapital höchstens 142; gezählt werden die Stammeinlagen, also die Gesellschafter nur unter der Annahme je Gesellschafter eine Einlage, § 6 Abs 3 GmbHG, ohne Mitberechtigung mehrerer an einer Einlage).
+* **Wer mehr einzahlt, verschlechtert nichts (`einzahlung_einlage_mono`; das Modell prüft keine Obergrenze `x ≤ B`)** und **ein niedrigerer Mindestbetrag macht die Einzahlungsregel nicht
   strenger (`einzahlung_einlage_antitone`)**.
 * **Einzelgründerin, genau (`einzahlung_einzeln_genau`):** Bei einer einzigen Bareinlage `B` (mindestens 70 Euro) genügt die Einzahlung `x` genau dann, wenn
   `x ≥ 5 000 Euro` und `4 x ≥ B` (das Modell kennt keine Obergrenze `x ≤ B`). Bis `B = 20 000 Euro` entscheidet allein die 5-000-Euro-Grenze, ab 20 000 Euro das Viertel
@@ -77,7 +77,8 @@ theorem summe_stammeinlage_ge (m : Nat) :
 
 /-- **Satz (Folgerungen aus einem tauglichen Vertrag), ohne Ausnahme des § 6a Abs 2 bis 4:** Ist ein Vertrag mängelfrei, so beträgt das
     Stammkapital mindestens 10 000 Euro, die Bareinlagen mindestens 5 000 Euro, die Einzahlung mindestens 5 000 Euro, und die Zahl der
-    Gesellschafter mal der Mindestbetrag überschreitet das Stammkapital nicht (bei 70 Euro also höchstens `Stammkapital / 70` Gesellschafter). -/
+    Gesellschafter mal der Mindestbetrag überschreitet das Stammkapital nicht (bei 70 Euro also höchstens `Stammkapital / 70` Gesellschafter). Gezählt werden die Stammeinlagen
+    (`v.einlagen.length`); sie sind die Gesellschafter nur bei je einer Einlage je Gesellschafter (§ 6 Abs 3 GmbHG) und ohne Mitberechtigung mehrerer an einer Einlage (§ 80 GmbHG). -/
 theorem tauglich_folgerungen (m : Nat) (v : Vertrag) (h : maengel m v = []) (ha : v.ausnahme6a = false) :
     mindestStammkapital ≤ stammkapital v.einlagen ∧
     mindestStammkapital ≤ 2 * summe Einlage.bar v.einlagen ∧
@@ -98,7 +99,8 @@ example : stammkapital beispielVertrag.einlagen = 1000000 ∧ summe Einlage.bar 
 
 /-! ## Einzahlung: Monotonie und genaue Grenze -/
 
-/-- **Satz (mehr einzahlen schadet nie):** Erfüllt eine Einlage § 10 Abs 1 mit dem Betrag `x`, so auch mit jedem größeren Betrag `x'`. -/
+/-- **Satz (mehr einzahlen schadet nie):** Erfüllt eine Einlage § 10 Abs 1 mit dem Betrag `x`, so auch mit jedem größeren Betrag `x'`. Modellannahme: `einzahlungEinlageOk`
+    prüft keine Obergrenze `x' ≤ b`; auch eine Überzahlung über die Bareinlage hinaus gilt im Modell als genügend. -/
 theorem einzahlung_einlage_mono (m b s : Nat) (sb : Bool) (x x' : Nat) (hx : x ≤ x')
     (h : einzahlungEinlageOk m { bar := b, sach := s, eingezahlt := x, sachBewirkt := sb } = true) :
     einzahlungEinlageOk m { bar := b, sach := s, eingezahlt := x', sachBewirkt := sb } = true := by

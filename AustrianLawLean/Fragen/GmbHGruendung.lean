@@ -16,15 +16,22 @@ open GmbHG.Gruendung in
     keine Ausnahme nach § 6a Abs 2 bis 4; das Modell prüft keine Obergrenze der Einzahlung. -/
 theorem frage_fuenftausend_bis_zwanzigtausend :
     einzahlungOk mindestStammeinlage false [bareinlage 2000000 500000] = true ∧
-    einzahlungOk mindestStammeinlage false [bareinlage 2000001 500000] = false := by
+    einzahlungOk mindestStammeinlage false [bareinlage 2000001 500000] = false ∧
+    einzahlungOk mindestStammeinlage false [bareinlage 2000001 500001] = true := by
   decide
 
 open GmbHG.Gruendung in
 /-- **Frage:** Wie viele Gesellschafter kann eine GmbH mit 10 000 Euro Stammkapital höchstens haben?
     **Antwort:** Höchstens 142: Jede Stammeinlage muss mindestens 70 Euro betragen (§ 6 Abs 1 GmbHG), und 143 mal 70 Euro sind 10 010 Euro, 142 mal 70 Euro sind 9 940 Euro; bei mehr Gesellschaftern
-    müsste das Stammkapital höher sein (`tauglich_folgerungen`). Annahme: Je Gesellschafter genau eine Einlage (§ 6 Abs 3). -/
+    müsste das Stammkapital höher sein (`tauglich_folgerungen`). Annahme: Je Gesellschafter genau eine Einlage (§ 6 Abs 3), ohne gemeinschaftliche Anteile mehrerer Personen (§ 80 GmbHG);
+    der Satz zählt die Stammeinlagen eines mängelfreien Vertrags ohne Ausnahme des § 6a Abs 2 bis 4 mit 10 000 Euro Stammkapital. -/
 theorem frage_gesellschafter_hoechstzahl :
-    mindestStammeinlage * 142 ≤ mindestStammkapital ∧ mindestStammkapital < mindestStammeinlage * 143 := by
-  decide
+    mindestStammeinlage * 142 ≤ mindestStammkapital ∧ mindestStammkapital < mindestStammeinlage * 143 ∧
+    (∀ v : Vertrag, maengel mindestStammeinlage v = [] → v.ausnahme6a = false →
+      stammkapital v.einlagen = mindestStammkapital → v.einlagen.length ≤ 142) := by
+  refine ⟨by decide, by decide, fun v h ha hs => ?_⟩
+  have := (tauglich_folgerungen mindestStammeinlage v h ha).2.2.2
+  simp only [mindestStammeinlage, mindestStammkapital] at this hs
+  omega
 
 end AustrianLawLean.Fragen.GmbHGruendung

@@ -70,7 +70,8 @@ theorem notlage_spaetestens_jahr_plus_7 (b v m : Nat) (hv : verlaengerungZulaess
   rw [rechtzeitig_gdw] at e
   omega
 
-/-- Mit zulässiger Verlängerung wegen großflächigen Schadens (Abs 6, höchstens fünf Jahre) ist eine Maßnahme spätestens im Jahr `b + 10` rechtzeitig. -/
+/-- Mit zulässiger Verlängerung wegen großflächigen Schadens (Abs 6, höchstens fünf Jahre) ist eine Maßnahme spätestens im Jahr `b + 10` rechtzeitig; dabei ist `b` das Beginnjahr der Frist,
+    bei Abs 6 das Jahr der Beendigung der Schadholzaufarbeitung (Satz 1). -/
 theorem schaden_spaetestens_jahr_plus_10 (b v m : Nat) (hv : verlaengerungZulaessig .grossflaechigerSchaden v = true) (e : rechtzeitig b v m = true) : m ≤ b + 10 := by
   simp only [verlaengerungZulaessig, hoechstverlaengerungJahre] at hv
   replace hv := of_decide_eq_true hv

@@ -76,7 +76,8 @@ open AustrianLawLean.ForstG.Wiederbewaldung in
     Metern Breite zählt die Fläche über 2 ha (lit b); bei 392 Metern (19 992 m²) nicht. Angenommen sind Rechtecke, keine anzurechnenden angrenzenden Kahlflächen
     oder nicht gesicherten Verjüngungen (Abs 2 Satz 2) und keine Ausnahmebewilligung (Abs 3). Andere Kahlhiebverbote (Abs 1 lit a) sind hier nicht geprüft. -/
 theorem frage_drei_hektar :
-    kahlhieb true 50 600 30000 false = .keinGrosskahlhieb ∧ kahlhieb true 51 393 (51 * 393) false = .verboten := by
+    kahlhieb true 50 600 30000 false = .keinGrosskahlhieb ∧ kahlhieb true 51 393 (51 * 393) false = .verboten ∧
+    kahlhieb true 51 392 (51 * 392) false = .keinGrosskahlhieb := by
   decide
 
 open AustrianLawLean.ForstG.Wiederbewaldung AustrianLawLean.ForstG.WiederbewaldungAllaussagen in

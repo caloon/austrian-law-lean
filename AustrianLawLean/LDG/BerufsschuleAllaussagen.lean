@@ -33,7 +33,7 @@ Alle Aussagen gelten für **jede** Schüler-, Abzugsstunden- oder Stundenzahl (H
 * **Monotonie (`abzugsstunden_mono`, `leiterLehrverpflichtung_anti`, `stellvertretungMinimum_anti`, `weitereUnterstuetzung_mono`):** Mehr Schüler bedeuten nie weniger Abzugsstunden, nie mehr Unterricht der Leitung und der Stellvertretung und nie weniger mögliche weitere Unterstützungspersonen.
 * **Stellvertretung (`stellvertretungNoetig_iff`, `stellvertretung_summe`):** Eine Stellvertretung ist genau ab 30 Abzugsstunden zu bestellen; zwischen 23 und 46 Abzugsstunden (rechtlich relevant ab 30) ergibt die Mindestlehrverpflichtung der Stellvertretung zusammen mit den über 23 hinausgehenden Abzugsstunden immer 23.
   Die Stellvertretung kann auf 0 vermindert sein genau ab 46 Abzugsstunden (`stellvertretungMinimum_null_iff`); dort setzt auch die Staffel der weiteren Personen auf drei (`weitereUnterstuetzung_drei_iff`).
-* **Abs 11 Satz 1 und Satz 3 stimmen überein (`weitere_gdw_stellvertretung`):** Weitere Unterstützungspersonen sind im Modell genau dann möglich, wenn eine Stellvertretung zu bestellen ist.
+* **Abs 11 Satz 1 und Satz 3 stimmen im Modell überein (`weitere_gdw_stellvertretung`):** Weitere Unterstützungspersonen sind im Modell genau dann möglich, wenn eine Stellvertretung zu bestellen ist (Lesart von `weitereUnterstuetzung`; beide Definitionen haben dieselbe Schwelle, kein Satz des Gesetzes über Abs 11 Satz 1 und 3 hinaus).
 * **Die Obergrenze von vier Wochenstunden bindet im Modell nie (`gesamtminderung_deckel_wirkungslos`):** Z 1 und Z 2 mindern je Fachgruppe höchstens um zwei Wochenstunden; zusammen sind das höchstens vier. Der Satzteil „daß die Gesamtminderung nicht mehr als vier Wochenstunden beträgt“ hat bei den im Modell abgebildeten
   Ziffern (Z 1 und Z 2, die der Abs 3 in dieser Fassung allein enthält) keine Wirkung. Ob der Deckel auch den Zuschlag von 0,25 Wochenstunden („Darüber hinaus“) einschließen soll, sagt der Text nicht; das Modell zählt ihn dazu (höchstens 4,25, `gesamtminderung_hoechstens`). **Lesart.**
 * **EDV-Minderung (`minderungEdv_hoechstens`, `minderungEdvAnlagen_mono`, `minderungEdvKlassen_mono`):** Sie wächst mit den Anlagen und Klassen nie ab und beträgt höchstens 4,5 Wochenstunden; mit Verwaltungsbedienstetem ist sie immer 0.
@@ -104,14 +104,14 @@ theorem leiterLehrverpflichtung_anti {a b : Nat} (h : a ≤ b) :
   unfold leiterLehrverpflichtung
   omega
 
-/-- Abs 10: Die Leitung unterrichtet bis 23 Abzugsstunden genau `23 − abzug` Wochenstunden, danach nicht mehr. -/
+/-- Abs 10: Die Leitung unterrichtet bis 23 Abzugsstunden genau `23 − abzug` Wochenstunden, danach nicht mehr (Definitionssatz, ausgewiesen: entfaltet `leiterLehrverpflichtung`). -/
 theorem leiterLehrverpflichtung_gleich (abzug : Nat) :
     leiterLehrverpflichtung abzug = if abzug ≤ 23 then 23 - abzug else 0 := by
   unfold leiterLehrverpflichtung
   repeat' split
   all_goals omega
 
-/-- Abs 11 Satz 1: Eine Stellvertretung ist genau ab 30 Abzugsstunden zu bestellen („mehr als 29“). -/
+/-- Abs 11 Satz 1: Eine Stellvertretung ist genau ab 30 Abzugsstunden zu bestellen („mehr als 29“; Definitionssatz, ausgewiesen: entfaltet `stellvertretungNoetig`). -/
 theorem stellvertretungNoetig_iff (abzug : Nat) :
     stellvertretungNoetig abzug = true ↔ 30 ≤ abzug := by
   unfold stellvertretungNoetig
@@ -144,14 +144,15 @@ theorem weitereUnterstuetzung_mono {a b : Nat} (h : a ≤ b) :
   repeat' split
   all_goals omega
 
-/-- Abs 11 Satz 3: Drei weitere Personen sind im Modell genau ab 46 Abzugsstunden („ab 46 Abzugsstunden […] bis zu drei weitere“). -/
+/-- Abs 11 Satz 3: Drei weitere Personen sind im Modell genau ab 46 Abzugsstunden („ab 46 Abzugsstunden […] bis zu drei weitere“; Definitionssatz, ausgewiesen: entfaltet `weitereUnterstuetzung`). -/
 theorem weitereUnterstuetzung_drei_iff (abzug : Nat) :
     weitereUnterstuetzung abzug = 3 ↔ 46 ≤ abzug := by
   unfold weitereUnterstuetzung
   repeat' split
   all_goals omega
 
-/-- Abs 11 Satz 1 und Satz 3 (Lesart): Weitere Unterstützungspersonen sind genau dann möglich, wenn eine Stellvertretung zu bestellen ist. -/
+/-- Abs 11 Satz 1 und Satz 3 (Lesart): Weitere Unterstützungspersonen sind genau dann möglich, wenn eine Stellvertretung zu bestellen ist (Definitionssatz, ausgewiesen: beide Definitionen
+    haben im Modell dieselbe Schwelle `29 < abzug`). -/
 theorem weitere_gdw_stellvertretung (abzug : Nat) :
     0 < weitereUnterstuetzung abzug ↔ stellvertretungNoetig abzug = true := by
   rw [stellvertretungNoetig_iff]
@@ -266,7 +267,7 @@ theorem erfuellt_gleiche_lv (lv a b : Nat) (hlv : 0 < lv) :
 example : erfuellt 2300 2425 1100 1266 = true ∧ erfuellt 2300 2425 1100 1300 = true ∧ erfuellt 2300 2425 1100 1265 = false :=
   ⟨by decide, erfuellt_mono (lvLow := 2300) (lvHigh := 2425) (Nat.le_refl 1100) (show 1266 ≤ 1300 by decide) (by decide), by decide⟩
 
-/-- Abs 3 letzter Satz: Die höchstmögliche Minderung ist nie größer als ein (abgerundetes) Viertel der Lehrverpflichtung, und in der Fassung ab 1. 9. 2029 immer 0. -/
+/-- Abs 3 letzter Satz: Die höchstmögliche Minderung ist nie größer als ein (abgerundetes) Viertel der Lehrverpflichtung, und in der Fassung ab 1. 9. 2029 immer 0 (Definitionssatz, ausgewiesen: entfaltet `hoechstminderungViertel`). -/
 theorem hoechstminderungViertel_le (f : Fassung) (lv : Nat) :
     hoechstminderungViertel f lv ≤ lv / 4 ∧ (f = .ohneViertel → hoechstminderungViertel f lv = 0) := by
   cases f <;> simp [hoechstminderungViertel] <;> omega
