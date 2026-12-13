@@ -201,4 +201,45 @@ example :
     maengel 100 vertragKleineEinlage = [] ∧ maengel mindestStammeinlage vertragKleineEinlage ≠ [] := by
   decide
 
+/-! ## Ergänzungen aus dem Review (Mutationstest) -/
+
+/-- Beispiel zu `tauglich_folgerungen` und `frage_gesellschafter_hoechstzahl` (Grenze der Stammeinlage): 141 Stammeinlagen zu genau 70 Euro und eine zu 130 Euro sind 142 Einlagen mit zusammen
+    10 000 Euro; mit dem Mindestbetrag 70 Euro ist der Vertrag mängelfrei, die Höchstzahl 142 wird also erreicht. Eine Stammeinlage von 69,99 Euro neben einer von 9 930,01 Euro ist zu gering. -/
+example :
+    maengel mindestStammeinlage { beispielVertrag with einlagen := List.replicate 141 (bareinlage 7000 7000) ++ [bareinlage 13000 13000] } = [] ∧
+    maengel mindestStammeinlage { beispielVertrag with einlagen := [bareinlage 6999 6999, bareinlage 993001 500000] } = [.stammeinlageZuGering] := by
+  set_option maxRecDepth 2000 in decide
+
+/-- Beispiel zur Hälfte in bar (§ 6a Abs 1) und zur Sacheinlage: Eine Einlage von 5 000 Euro bar und 5 000 Euro Sachwert (sofort voll bewirkt, die Bareinlage voll eingezahlt) ist mängelfrei, die Hälfte in bar
+    genügt; mit 4 999,99 Euro bar fehlt der Baranteil (und die Einzahlung von 5 000 Euro, weil weniger bar eingezahlt ist). Der Sachwert zählt zum Stammkapital (§ 6 Abs 1 Satz 2). -/
+example :
+    maengel mindestStammeinlage
+      { beispielVertrag with einlagen := [{ bar := 500000, sach := 500000, eingezahlt := 500000, sachBewirkt := true : Einlage }] } = [] ∧
+    maengel mindestStammeinlage
+      { beispielVertrag with einlagen := [{ bar := 499999, sach := 500001, eingezahlt := 499999, sachBewirkt := true : Einlage }] } =
+      [.barAnteilZuGering, .einzahlungZuGering] := by
+  decide
+
+/-- Beispiel zur Ausnahme des § 6a Abs 2 bis 4 (Parameter `ausnahme6a`, nicht ausdefiniert; die Sätze oben gelten für `ausnahme6a = false`): Mit der Ausnahme genügt eine Bareinlage von 3 000 Euro neben 7 000 Euro Sachwert, wenn
+    die Bareinlage voll eingezahlt ist (§ 10 Abs 1 Satz 2 zweiter Halbsatz); ohne die Ausnahme fehlen Baranteil und Einzahlung. Mit der Ausnahme genügen 2 999,99 Euro nicht. -/
+example :
+    maengel mindestStammeinlage
+      { beispielVertrag with ausnahme6a := true, einlagen := [{ bar := 300000, sach := 700000, eingezahlt := 300000, sachBewirkt := true : Einlage }] } = [] ∧
+    maengel mindestStammeinlage
+      { beispielVertrag with ausnahme6a := false, einlagen := [{ bar := 300000, sach := 700000, eingezahlt := 300000, sachBewirkt := true : Einlage }] } =
+      [.barAnteilZuGering, .einzahlungZuGering] ∧
+    maengel mindestStammeinlage
+      { beispielVertrag with ausnahme6a := true, einlagen := [{ bar := 300000, sach := 700000, eingezahlt := 299999, sachBewirkt := true : Einlage }] } =
+      [.einzahlungZuGering] := by
+  decide
+
+/-- Beispiel zur vereinfachten Gründung (§ 9a Abs 1 und 2, Definition `vereinfachtMoeglich`): Bei einer Einlage von 10 000 Euro mit 5 000 Euro Einzahlung ist sie möglich (mit den Voraussetzungen des Abs 1), mit 4 999,99 Euro Einzahlung oder
+    bei 9 000 Euro Stammkapital nicht; ohne die Voraussetzungen des Abs 1 nie. -/
+example :
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, einlagen := [bareinlage 1000000 500000] } = true ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, einlagen := [bareinlage 1000000 499999] } = false ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, einlagen := [bareinlage 900000 500000] } = false ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := false, einlagen := [bareinlage 1000000 500000] } = false := by
+  decide
+
 end AustrianLawLean.GmbHG.Gruendung

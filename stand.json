@@ -3168,6 +3168,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean",
         "AustrianLawLean/Pruefungen/Gesellschaftsvertrag.lean"
       ]
     },
@@ -3179,7 +3180,8 @@
       "dokumentnummer": "NOR40258368",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/GmbHG/Gruendung.lean"
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
       ]
     },
     {
@@ -3190,7 +3192,8 @@
       "dokumentnummer": "NOR40098230",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/GmbHG/Gruendung.lean"
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
       ]
     },
     {
@@ -3211,7 +3214,8 @@
       "dokumentnummer": "NOR40258370",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/GmbHG/Gruendung.lean"
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
       ]
     },
     {
@@ -57876,6 +57880,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ForstG/Rodung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
       ]
     },
     {

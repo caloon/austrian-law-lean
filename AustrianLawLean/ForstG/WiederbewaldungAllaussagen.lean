@@ -17,29 +17,33 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene Abfrage; die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfragen zu `ForstG.Wiederbewaldung` (VwGH, ForstG 1975 § 17 und § 1a) ergaben nichts zur Fristrechnung.
+Die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfragen zu `ForstG.Wiederbewaldung` (VwGH, ForstG 1975 § 17 und § 1a) ergaben nichts zur Fristrechnung. Zu § 82 (Review, `ris.py judikatur "ForstG 1975 §82" --gericht Vwgh --text`, drei Treffer):
+
+* **VwGH 2003/10/0223 (Rechtssatz, 3. 10. 2008, ECLI:AT:VWGH:2008:2003100223.X01):** Ein Großkahlhieb im Hochwald liegt nach § 82 Abs 2 nur bei der Bildung von Kahlflächen vor, die das nach § 174 Abs 1 lit a Z 30 in Verbindung mit § 85 Abs 1 lit a und b ForstG tatbildliche Flächenmaß von einem halben Hektar übersteigen (sinngemäß wiedergegeben). Das ist eine Untergrenze über den Wortlaut des Abs 2 hinaus (Rechtsprechung, kein Gesetzestext): Ein Streifen unter einem halben Hektar ist danach kein Großkahlhieb, auch wenn er länger als 600 m ist. Das Modell `istGrosskahlhieb` kennt diese Untergrenze nicht; die Sätze unten gelten im **Wortlaut-Modell** des Abs 2 (siehe Modellannahmen).
+* VwGH 87/10/0126 (Rechtssatz): Das Verbot gilt auch für hiebsunreife Bestände; ohne Einfluss auf die Sätze.
 
 ## Modellannahmen
 
 * **Rechteck (Anwendung):** Die Sätze über Rechtecke (`istGrosskahlhieb b l (b * l)`) wenden § 82 Abs 2 auf eine rechteckige Kahlfläche an, deren Fläche Breite mal Länge ist. Das Gesetz sagt nicht, wie bei unregelmäßigen Flächen „Breite“ und „Länge“ zu messen sind; das ist offen
   und hier nicht entschieden.
+* **Untergrenze von einem halben Hektar (Rechtsprechung, nicht modelliert):** Nach VwGH 2003/10/0223 (Rechtssatz, siehe oben) liegt ein Großkahlhieb nur bei einer Kahlfläche über einem halben Hektar (5 000 m²) vor. `istGrosskahlhieb` und alle Sätze unten rechnen nur nach dem Wortlaut des Abs 2: Sie nennen daher auch einen Streifen von 1 m mal 601 m (601 m²) einen Großkahlhieb, den die Rechtsprechung nicht erfasst. Wo das für ein Ergebnis zählt (nur bei Rechtecken mit höchstens 5 000 m², länger als 600 m, also höchstens 8 m breit), ist das hier nicht entschieden; die Beispiele und Fragen mit Streifen haben mehr als 5 000 m² (10 m mal 601 m: 6 010 m²).
 * **Anrechnung (Lesart):** Dass angrenzende Kahlflächen und nicht gesicherte Verjüngungen (Satz 2) Länge und Fläche nur vergrößern, ist die Lesart des Modells (`grosskahlhieb_anrechnung_mono`); wie das Maß dann gemessen wird, regelt das Gesetz nicht.
 * **Fristrechnung:** Wie in `ForstG.Wiederbewaldung` (Kalenderjahre, Verlängerung als Eingabe).
 * **Ein Verlängerungsgrund:** Die Sätze über die Höchstfrist nehmen die Frist nach Abs 2 (Saat oder Pflanzung) mit **einem** Verlängerungsgrund (Abs 5 oder Abs 6). Ob die
   Verlängerung wegen Notlage (Abs 5, „die gemäß den Abs. 2 und 3 vorgeschriebenen Wiederbewaldungsfristen“) zu einer nach Abs 6 verlängerten Frist hinzutreten kann, sagt der Text nicht
-  ausdrücklich; das ist hier nicht entschieden. Die Naturverjüngung (Abs 3 und 4, Zeitraum von zehn Jahren) ist nicht modelliert.
+  ausdrücklich; das ist hier nicht entschieden. Die Naturverjüngung (Abs 3 und 4, Zeitraum von zehn Jahren) ist nicht modelliert. Die Verlängerung wegen Notlage gilt nach Abs 5 Satz 2 nicht für Wälder, auf die die §§ 21, 25 Abs 1 und 27 Abs 1 anzuwenden sind (nicht modelliert, siehe `ForstG.Wiederbewaldung`); für sie ist `notlage_spaetestens_jahr_plus_7` nur eine nicht erreichbare Obergrenze, und »beide Grenzen werden erreicht« gilt im Modell.
 
 ## Befunde
 
 * **Das Fristende ist genau Jahr + 5 + Verlängerung (`rechtzeitig_gdw`):** Eine Maßnahme ist rechtzeitig genau dann, wenn ihr Jahr nicht nach Entstehungsjahr + 5 + Verlängerung liegt; das Jahr danach ist für jede Eingabe zu spät (`verspaetet_gdw`).
 * **Höchstens sieben bzw. zehn Jahre nach dem Beginnjahr (`notlage_spaetestens_jahr_plus_7`, `schaden_spaetestens_jahr_plus_10`; Frist nach Abs 2, ein Verlängerungsgrund, siehe Modellannahmen):** Gemessen vom Beginnjahr Y der Frist endet sie mit zulässiger Verlängerung spätestens im Jahr Y + 7 (Notlage, Abs 5) bzw. Y + 10 (großflächiger Schaden, Abs 6); beide Grenzen werden erreicht. Y ist das Entstehungsjahr der Kahlfläche, bei Abs 6 aber das Jahr der Beendigung der Schadholzaufarbeitung (Abs 6 Satz 1); vom Jahr des Schadens aus kann es also später werden.
 * **Ein Großkahlhieb kann klein sein, ein Hieb von 3 ha keiner (`grosskahlhieb_kleine_flaeche`, `kein_grosskahlhieb_flaeche_max`; die Beispiele stehen als `example`):** Für Rechtecke ist ein Streifen von 10 m mal 601 m (6 010 m²) ein Großkahlhieb, ein Rechteck von 50 m mal 600 m (30 000 m²) nicht. Die Fläche allein entscheidet bei einer Breite bis 50 m nicht
-  (Wortlaut, nicht Lesart: lit a stellt auf die Länge ab). Für Rechtecke ist jede Länge über 600 m bei jeder Breite ein Großkahlhieb (`laenge_ueber_600`, Anwendung auf Rechtecke); bei einer unregelmäßigen Fläche mit angegebener Fläche unter 2 ha und Breite über 50 m gilt das nicht.
+  (Wortlaut, nicht Lesart: lit a stellt auf die Länge ab). Für Rechtecke ist im Wortlaut-Modell jede Länge über 600 m bei jeder Breite ein Großkahlhieb (`laenge_ueber_600`, Anwendung auf Rechtecke; die Rechtsprechung verlangt mehr als einen halben Hektar, siehe Modellannahmen); bei einer unregelmäßigen Fläche mit angegebener Fläche unter 2 ha und Breite über 50 m gilt das nicht.
 * **Breiter wird nie besser (`grosskahlhieb_breite_mono`):** Für Rechtecke gleicher Länge macht eine größere Breite aus einem Großkahlhieb nie einen Nicht-Großkahlhieb, obwohl die Regel bei 50 m von der Länge auf die Fläche wechselt (Anwendung auf Rechtecke).
 
 ## Nicht modelliert
 
-* Unregelmäßige Kahlflächen, die Messung von Breite und Länge, der Begriff des Hochwalds, die Ausnahmebewilligung nach § 82 Abs 3 im Einzelnen, die Kahlhiebe nach Abs 1 lit a (siehe `ForstG.Wiederbewaldung`).
+* Die Untergrenze von einem halben Hektar (VwGH 2003/10/0223), unregelmäßige Kahlflächen, die Messung von Breite und Länge, der Begriff des Hochwalds, die Ausnahmebewilligung nach § 82 Abs 3 im Einzelnen, die Kahlhiebe nach Abs 1 lit a (siehe `ForstG.Wiederbewaldung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,7 +143,8 @@ theorem grosskahlhieb_breit (b l : Nat) (h : 50 < b) : istGrosskahlhieb b l (b *
   have : ¬ b ≤ 50 := by omega
   simp [this]
 
-/-- Jede Länge über 600 m ist bei jeder Breite ein Großkahlhieb (Rechteck). Bei Breite 0 gibt es keine Fläche; der Satz gilt dort trivial mit, weil lit a nur auf die Länge sieht. -/
+/-- Jede Länge über 600 m ist bei jeder Breite ein Großkahlhieb (Rechteck; Wortlaut-Modell des Abs 2). Bei Breite 0 gibt es keine Fläche; der Satz gilt dort trivial mit, weil lit a nur auf die Länge sieht. Die Rechtsprechung verlangt zusätzlich mehr als
+    einen halben Hektar (VwGH 2003/10/0223, siehe Rechtsprechung im Kopf): Für Rechtecke mit höchstens 5 000 m² (länger als 600 m, also höchstens 8 m breit) sagt der Satz mehr, als die Rechtsprechung gelten lässt. -/
 theorem laenge_ueber_600 (b l : Nat) (h : 600 < l) : istGrosskahlhieb b l (b * l) = true := by
   by_cases hb : b ≤ 50
   · exact (grosskahlhieb_schmal b l hb).2 h
@@ -171,7 +176,7 @@ theorem kein_grosskahlhieb_flaeche_max (b l : Nat) (e : istGrosskahlhieb b l (b 
       simp [e] at this
     omega
 
-/-- Die Beispiele zu den Rechtecksätzen: 1 m mal 601 m (601 m²) und 10 m mal 601 m (6 010 m²) sind Großkahlhiebe, 50 m mal 600 m (30 000 m²) nicht; 51 m mal 393 m (20 043 m²) ist einer, 51 m mal 392 m (19 992 m²) nicht; 400 m mal 51 m (20 400 m²) ist einer; genau 20 000 m² (100 m mal 200 m) sind keiner, 100 m mal 201 m (20 100 m²) einer. -/
+/-- Die Beispiele zu den Rechtecksätzen (Wortlaut-Modell; 1 m mal 601 m hat nur 601 m² und liegt unter der Untergrenze der Rechtsprechung von einem halben Hektar, siehe Kopf): 1 m mal 601 m (601 m²) und 10 m mal 601 m (6 010 m²) sind Großkahlhiebe, 50 m mal 600 m (30 000 m²) nicht; 51 m mal 393 m (20 043 m²) ist einer, 51 m mal 392 m (19 992 m²) nicht; 400 m mal 51 m (20 400 m²) ist einer; genau 20 000 m² (100 m mal 200 m) sind keiner, 100 m mal 201 m (20 100 m²) einer. -/
 example :
     istGrosskahlhieb 1 601 (1 * 601) = true ∧ istGrosskahlhieb 10 601 (10 * 601) = true ∧ istGrosskahlhieb 50 600 (50 * 600) = false ∧
     istGrosskahlhieb 51 393 (51 * 393) = true ∧ istGrosskahlhieb 51 392 (51 * 392) = false ∧
