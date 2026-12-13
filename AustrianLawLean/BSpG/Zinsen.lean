@@ -29,11 +29,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BSpG"`, `"BSpG §7"` und `"Bausparkassengesetz"`, Gericht `Justiz`: kein Rechtssatz zu § 7
-oder § 4 BSpG (der einzige Treffer, RS0119033, betrifft § 1 Abs 2, siehe `BSpG.Begriffe`). Rechtsprechung zu § 6 Abs 1
-Z 5 KSchG wurde nicht abgefragt und nicht übernommen.
+oder § 4 BSpG (der einzige Treffer, RS0119033, betrifft § 1 Abs 2, siehe `BSpG.Begriffe`). Die Volltextsuche nach „Bausparkasse“
+zeigt außerdem nur allgemeine Rechtssätze zum Konsumentenschutz. Zwei sind für die Lesart von Z 2 zu nennen, beide nur als
+Rechtssatz gelesen (die Entscheidungen zu RS0117365 nicht), keiner betrifft § 7 Abs 3 BSpG:
+* **OGH RS0117365** (u. a. 5 Ob 266/02g, KSchG § 6 Abs 1 Z 5), im Wortlaut: „§ 6 Abs 1 Z 5 KSchG idF der Novelle BGBl I 1997/6 sieht
+  die Zweiseitigkeit von Preisgleitklauseln vor, sodass der Unternehmer gegebenenfalls auch den Preis herabzusetzen hat. Eine
+  solche Verpflichtung muss bestehen, um eine ausgewogene Verteilung der Vor- und Nachteile zu gewährleisten und um Regelungen allein
+  zu Lasten des Verbrauchers auszuschließen. Nach dem Normzweck hat bei Zinsgleitklauseln eine Entgeltsenkung im gleichen Ausmaß
+  und in der gleichen zeitlichen Umsetzung wie eine Entgeltsteigerung zu erfolgen, um den Verbraucherschutz zu gewährleisten.“ Das
+  betrifft Entgeltklauseln nach § 6 Abs 1 Z 5 KSchG; ob diese Vorschrift auf den Einlagenzinssatz anwendbar ist, den die Bausparkasse schuldet, ist nicht geprüft. Als
+  **Analogie** stützt es die strenge Lesart der Z 2 (Zweiseitigkeit); ein Rechtssatz zu § 7 Abs 3 BSpG ist es nicht. Dass die
+  Änderung im gleichen Ausmaß und zur gleichen Zeit erfolgen muss, prüft das Modell nicht.
+* **OGH RS0124365** (1 Ob 188/08s, KSchG § 28): betrifft die Zinserhöhungsklausel einer Bausparkasse für Bauspardarlehen im
+  Verbandsprozess, nicht § 7 Abs 3 BSpG (Einlagenzinssatz); nicht übernommen.
 
 ## Befunde
 
+* **Der Ausgang `nein` für ‚Erhöhung verpflichtend, Herabsetzung nur möglich‘ hängt an der Lesart:** Der Wortlaut von Z 2 verlangt, dass
+  „nicht nur eine Herabsetzung, sondern auch eine Erhöhung“ verpflichtend vorgesehen ist; ob die Herabsetzung selbst verpflichtend sein muss,
+  sagt er nicht ausdrücklich. Das Modell liest es streng (`herabsetzungVerpflichtend`); ein Gericht könnte die Klausel bei bloß
+  möglicher Herabsetzung anders beurteilen (Beispiel unten, `abs3 (muster true .ja .ja true false) = .nein`).
 * **Eine nur nach unten wirkende Zinsklausel genügt nie** (`ohne_erhoehung_nein`, Beispiel mit nur verpflichtender Herabsetzung): Ist die
   Erhöhung des Einlagenzinssatzes bei steigendem Maßstab nicht verpflichtend vorgesehen, ist § 7 Abs 3 Z 2 feststehend
   nicht erfüllt, gleichgültig wie die Wertungen zum Maßstab ausfallen.
@@ -156,6 +171,10 @@ example : abs3 (muster true .ja .ja true true) = .ja := by decide
 
 /-- Nicht-Leerheit, Ausgang `nein`: Nur Herabsetzung. -/
 example : abs3 (muster true .ja .ja false true) = .nein := by decide
+
+/-- Lesart, siehe `abs3`: Ist die Erhöhung verpflichtend, die Herabsetzung aber nur möglich, ergibt das Modell `nein`. Das beruht auf der
+    strengen Lesart der Z 2; der Wortlaut sagt es nicht ausdrücklich. -/
+example : abs3 (muster true .ja .ja true false) = .nein := by decide
 
 /-- Nicht-Leerheit, Ausgang `nein` bei einer Wertung: Der Maßstab ist von der Bausparkasse abhängig. -/
 example : abs3 (muster true .ja .nein true true) = .nein := by decide

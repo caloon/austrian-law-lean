@@ -46804,47 +46804,6 @@
       ]
     },
     {
-      "kurz": "AStG",
-      "gesetzesnummer": "20009242",
-      "art": "§",
-      "nummer": "8",
-      "dokumentnummer": "NOR40202322",
-      "dateien": [
-        "AustrianLawLean/AStG/Verfahren.lean"
-      ]
-    },
-    {
-      "kurz": "AStG",
-      "gesetzesnummer": "20009242",
-      "art": "§",
-      "nummer": "12",
-      "dokumentnummer": "NOR40173793",
-      "dateien": [
-        "AustrianLawLean/AStG/Verfahren.lean"
-      ]
-    },
-    {
-      "kurz": "AStG",
-      "gesetzesnummer": "20009242",
-      "art": "§",
-      "nummer": "29",
-      "dokumentnummer": "NOR40173810",
-      "dateien": [
-        "AustrianLawLean/AStG/Informationspflicht.lean"
-      ]
-    },
-    {
-      "kurz": "AStG",
-      "gesetzesnummer": "20009242",
-      "art": "§",
-      "nummer": "31",
-      "dokumentnummer": "NOR40202323",
-      "dateien": [
-        "AustrianLawLean/AStG/Informationspflicht.lean",
-        "AustrianLawLean/AStG/Verfahren.lean"
-      ]
-    },
-    {
       "kurz": "StVO 1960",
       "gesetzesnummer": "10011336",
       "art": "§",
@@ -51947,6 +51906,47 @@
       "dokumentnummer": "NOR40013404",
       "dateien": [
         "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40202322",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40173793",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40173810",
+      "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40202323",
+      "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean",
+        "AustrianLawLean/AStG/Verfahren.lean"
       ]
     },
     {

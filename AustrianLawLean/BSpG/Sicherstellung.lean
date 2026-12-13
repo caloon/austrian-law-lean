@@ -1,5 +1,5 @@
 /-!
-# Bausparkassengesetz: Beleihungsgrenze, Ersatzsicherheiten und Zuteilungsmasse (§ 8 Abs 2 und 4, § 10 BSpG)
+# Bausparkassengesetz: Beleihungsgrenze, Ersatzsicherheiten, Trägheitsreserve und Fonds (§ 8 Abs 2 und 4, § 10 BSpG)
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026 (Bausparkassengesetz, BGBl. Nr. 532/1993). § 8 BSpG (`NOR40137553`, in
 Kraft seit 1. April 2012), § 10 BSpG (`NOR40068129`, in Kraft seit 1. September 2005).
@@ -54,7 +54,11 @@ einzelnen Bausparer nur mittelbar.
   300 000 Euro der Sockel. Bei einem Fonds von 350 000 Euro können 50 000 Euro entnommen werden, 50 000,01 Euro nicht.
 * **Genau 70 vH gehen in ganzen Cent nur bei einem durch zehn teilbaren Mehrertrag auf** (`zufuehrung_genau_nur_bei_zehntel`,
   `zufuehrung_erfuellbar`): Das Gesetz regelt die Rundung nicht. Das Modell liest „zu 70 vH“ als den auf einen Cent auf- oder
-  abgerundeten Betrag (Lesart); so ist die Pflicht für jeden Mehrertrag erfüllbar.
+  abgerundeten Betrag (Lesart); so ist die Pflicht für jeden Mehrertrag erfüllbar (`zufuehrung_gerundet`, `zufuehrung_gerundet_oben`:
+  Mehrertrag 1,01 und 1,09 Euro, jeweils beide Rundungsrichtungen).
+* **Vorbehalt zur Zuführung:** `zufuehrungKorrekt = false` heißt ‚entspricht nicht den 70 vH, auf einen Cent genau‘, nicht ‚verboten‘. Ob
+  eine höhere Zuführung als 70 vH zulässig ist, sagt § 8 Abs 4 Satz 2 nicht ausdrücklich („ist zu 70 vH … zuzuführen“); das Modell
+  entscheidet das nicht.
 
 ## Nicht modelliert
 
@@ -67,6 +71,9 @@ einzelnen Bausparer nur mittelbar.
 * Rundung bei Prozentwerten: Das Gesetz regelt sie nicht. Die Grenzen (80 vH, 60 vH, 40 vH, 20 vH, 3 vH) vergleicht das Modell
   ganzzahlig ohne Rundung; nur bei der Zuführung von 70 vH (§ 8 Abs 4 Satz 2) liest es „zu 70 vH“ als auf einen Cent genau
   (Lesart, siehe `zufuehrungKorrekt`).
+* Die Zusammensetzung der Zuteilungsmasse (§ 8 Abs 1), die Berechnung des „Mehrertrags“ „im Vergleich zu Bauspardarlehen“ (§ 8 Abs 4
+  Satz 2) und der „Bilanzstichtag“ in § 8 Abs 4 Satz 3: Mehrertrag, Fonds, Bauspareinlagen und Entnahme sind Eingaben, der Zeitpunkt
+  der Messung ist nicht Teil des Modells.
 * Die Rechtsfolgen eines Verstoßes (Aufsichtsmaßnahmen der FMA, Strafbestimmung des § 15).
 
 Keine Rechtsauskunft. Siehe README.
@@ -172,6 +179,10 @@ theorem ersatz_rest_nach_deckel (b : Bestand) (h : quoteOk b = true) (hv : b.ohn
 /-- Nicht-Leerheit: Gesamtbestand 1 000 000 Euro, 100 000 Euro mit Ersatz, 200 000 Euro ohne Besicherung. Beides erlaubt. -/
 example : quoteOk ⟨100000000, 10000000, 20000000⟩ = true := by decide
 
+/-- Satz 2 wirkt für sich: 300 000 Euro ohne Besicherung (30 vH) halten die 40 vH des Satzes 1 ein, überschreiten aber die 20 vH
+    des Satzes 2; `quoteOk` ist `false` (Satz 1 allein wäre erfüllt). -/
+example : gesamtQuoteOk ⟨100000000, 0, 30000000⟩ = true ∧ quoteOk ⟨100000000, 0, 30000000⟩ = false := by decide
+
 /-- Grenze beidseitig, Abs 5 Satz 2: 20 vH sind erlaubt, ein Cent mehr nicht. -/
 theorem ohne_besicherung_grenze :
     ohneBesicherungQuoteOk ⟨100000000, 0, 20000000⟩ = true ∧
@@ -185,7 +196,7 @@ theorem gesamtquote_grenze :
 /-- Beispiel zu `ersatz_rest_nach_deckel`: 20 vH ohne Besicherung, 21 vH mit Ersatz verletzen Satz 1 (zusammen 41 vH). -/
 example : quoteOk ⟨100000000, 21000000, 20000000⟩ = false := by decide
 
-/-! ## § 8 Abs 2 und 4: Zuteilungsmasse und Fonds -/
+/-! ## § 8 Abs 2 und 4: Trägheitsreserve und Fonds -/
 
 /-- **§ 8 Abs 2 BSpG:** Von der Trägheitsreserve dürfen bis zu 60 vH in Zwischendarlehen angelegt werden (Cent, ohne Rundung). -/
 def zwischendarlehenErlaubt (angelegt traegheitsreserve : Nat) : Bool :=
@@ -197,7 +208,9 @@ theorem zwischendarlehen_grenze :
 
 /-- **§ 8 Abs 4 Satz 2 BSpG:** Der Mehrertrag ist „zu 70 vH“ dem Fonds zuzuführen. **Lesart:** „zu 70 vH“ heißt 70 vH, auf einen
     Cent genau: Der zugeführte Betrag weicht um weniger als einen Cent von 70 vH des Mehrertrags ab (also der auf- oder
-    abgerundete Betrag). Das Gesetz regelt die Rundung nicht; die Lesart schließt weder die eine noch die andere Rundung aus. -/
+    abgerundete Betrag). Das Gesetz regelt die Rundung nicht; die Lesart schließt weder die eine noch die andere Rundung aus.
+    **Vorbehalt:** `false` heißt ‚entspricht nicht den 70 vH‘, nicht ‚verboten‘: Ob mehr als 70 vH zugeführt werden dürfen, sagt der
+    Wortlaut nicht ausdrücklich, das Modell entscheidet es nicht. -/
 def zufuehrungKorrekt (mehrertrag zufuehrung : Nat) : Bool :=
   zufuehrung * 100 ≤ mehrertrag * 70 + 99 && mehrertrag * 70 ≤ zufuehrung * 100 + 99
 
@@ -210,6 +223,12 @@ theorem zufuehrung_grenze :
 theorem zufuehrung_gerundet :
     zufuehrungKorrekt 101 70 = true ∧ zufuehrungKorrekt 101 71 = true ∧ zufuehrungKorrekt 101 69 = false ∧
     zufuehrungKorrekt 101 72 = false := by decide
+
+/-- Bei einem Mehrertrag von 1,09 Euro (70 vH sind 76,3 Cent) gelten 76 und 77 Cent, 75 und 78 Cent nicht (Aufrundung um bis zu
+    0,9 Cent). -/
+theorem zufuehrung_gerundet_oben :
+    zufuehrungKorrekt 109 76 = true ∧ zufuehrungKorrekt 109 77 = true ∧ zufuehrungKorrekt 109 75 = false ∧
+    zufuehrungKorrekt 109 78 = false := by decide
 
 /-- **Satz:** Für jeden Mehrertrag gibt es einen zulässigen Betrag (abgerundet). -/
 theorem zufuehrung_erfuellbar (m : Nat) : zufuehrungKorrekt m (m * 70 / 100) = true := by
@@ -232,6 +251,11 @@ def entnahmeErlaubt (fonds einlagen entnahme : Nat) : Bool :=
     ist 300 000 Euro (30 000 000 Cent): 50 000 Euro sind entnehmbar, ein Cent mehr nicht. -/
 theorem entnahme_grenze :
     entnahmeErlaubt 35000000 1000000000 5000000 = true ∧ entnahmeErlaubt 35000000 1000000000 5000001 = false := by decide
+
+/-- Gebrochener Sockel: Bei Bauspareinlagen von 67 Cent sind 3 vH gleich 2,01 Cent; bei einem Fonds von 10 Cent bleiben nach einer
+    Entnahme von 7 Cent noch 3 Cent (mindestens 2,01), nach 8 Cent nur 2 Cent (weniger als 2,01). -/
+theorem entnahme_grenze_gebrochen :
+    entnahmeErlaubt 10 67 7 = true ∧ entnahmeErlaubt 10 67 8 = false := by decide
 
 /-- Liegt der Fonds unter dem Sockel von 3 vH der Bauspareinlagen, ist keine Entnahme außer null erlaubt. -/
 theorem entnahme_unter_sockel (fonds einlagen e : Nat) (h : fonds * 100 < einlagen * 3) :

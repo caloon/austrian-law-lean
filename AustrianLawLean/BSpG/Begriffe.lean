@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung am 13. Dezember 2026 (Bausparkassengesetz, BGBl. 
 10004829). § 1 BSpG (`NOR40137551`, in Kraft seit 1. April 2012, Fassung ab 1. April 2012).
 
 Zitate:
-* **§ 1 Abs 1 BSpG:** „Bausparkassen sind Kreditinstitute, die auf Grund einer Konzession nach dem Bankwesengesetz
+* **§ 1 Abs 1 BSpG (Sätze 1 und 2; Satz 3 über sonstige Tätigkeiten ist nicht zitiert):** „Bausparkassen sind Kreditinstitute, die auf Grund einer Konzession nach dem Bankwesengesetz
   (BWG) berechtigt sind, Einlagen von Bausparern (Bauspareinlagen) entgegenzunehmen und aus den angesammelten
   Beträgen den Bausparern für wohnungswirtschaftliche Maßnahmen und für Maßnahmen der Bildung und Pflege
   Gelddarlehen (Bauspardarlehen) zu gewähren (Bauspargeschäft). Das Bauspargeschäft darf nur von Bausparkassen
@@ -69,6 +69,10 @@ Abgefragt: `ris.py judikatur "BSpG"` und `"BSpG §7"` sowie `"Bausparkassengeset
 * Ob das Vorhaben „überwiegend“ Wohnzwecken dient, „mittelbar“ Wohnzwecken dient oder zum Wohngebiet „beiträgt“, und
   wer ein „naher Angehöriger“ ist (das BSpG definiert den Begriff nicht): Diese Merkmale sind ein einziger Parameter
   `bezug` vom Typ `Wertung`, den der Aufrufer entscheidet.
+* Welche `Verwendung` ein Vorhaben ist, entscheidet der Aufrufer. Auch dort stecken unbestimmte Begriffe, die das Modell nicht prüft: ob eine
+  Ausgabe „Berufsausbildung“ oder „berufliche Weiterbildung“ ist (Abs 4: ein reiner Freizeitkurs wohl nicht), ob eine Maßnahme der „Erschließung“
+  oder „Förderung von Wohngebieten“ dient (Z 6). Bei `bildung` und `erschliessung` liefert `erfasst` deshalb nur dann `ja`, wenn der
+  Aufrufer die Verwendung richtig eingeordnet hat; das Modell lässt dort keine Wertung offen.
 * Der Anspruch auf das Bauspardarlehen selbst (Zuteilung, Wartezeit) und die Allgemeinen Bedingungen (siehe `BSpG.Zinsen`
   für § 4).
 * Welche Einzahlungen und Vermögenszuwendungen im Innenverhältnis wirksam sind (ABGB), und die Gläubigerstellung bei
