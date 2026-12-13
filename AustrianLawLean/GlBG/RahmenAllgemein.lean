@@ -20,7 +20,7 @@ Hier stehen dieselben Grenzen als Aussagen **für jedes Monatsentgelt und jeden 
 ## Befund
 
 * **Korrektur an `GlBG.Rechtsfolgen.beweislast` (Verhältnis zur Wertungsregel „Feststehend schlägt offen“):** Ist der Gegenbeweis des Beklagten gelungen (`beklagterBeweist = .ja`), steht die Diskriminierung nicht fest, gleich ob die Glaubhaftmachung noch offen ist: Sie ist entweder nicht erfolgt (Abs 12 Satz 1) oder durch den Gegenbeweis entkräftet (Satz 2). Die frühere Fassung gab bei `.offen .ja` `.offen` zurück, obwohl beide Verfeinerungen `nichtFestgestellt` ergeben; `beweislast_exakt` konnte so nicht bewiesen werden. Der Satz `beweislast_ausgaenge` in `GlBG.Rechtsfolgen` ist angepasst.
-  **Annahme:** Das gilt für das Modell der Beweislast in zwei Stufen (Glaubhaftmachung, Gegenbeweis), wie es in `GlBG.Rechtsfolgen.beweislast` steht; ob ein Gericht den Gegenbeweis ohne vorherige Glaubhaftmachung überhaupt prüft, ist nicht modelliert (Reading).
+  **Annahme:** Das gilt für das Modell der Beweislast in zwei Stufen (Glaubhaftmachung, Gegenbeweis), wie es in `GlBG.Rechtsfolgen.beweislast` steht; ob ein Gericht den Gegenbeweis ohne vorherige Glaubhaftmachung überhaupt prüft, ist nicht modelliert (Lesart).
 
 ## Nicht modelliert
 

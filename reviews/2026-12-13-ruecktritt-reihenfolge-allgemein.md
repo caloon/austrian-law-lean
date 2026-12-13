@@ -81,7 +81,7 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 0, Klasse 4: 3
 
 | Fund | Was geschah |
 |---|---|
-| Klasse 4, Nr. 1 (`site/befunde.md`) | Der Befund nennt jetzt auch `tage_monate_allgemein`, das die Größe „genau ein Tag“ beweist. |
+| Klasse 4, Nr. 1 (`site/befunde.md`) | Der Befund nannte danach auch `tage_monate_allgemein`, das die Größe „genau ein Tag“ beweist. Später entfiel die Zeile in `site/befunde.md` ganz (die Seite steht an ihrer Größengrenze); der Befund steht im Kopf von `KSchG/Reihenfolge.lean` mit allen Sätzen. |
 | Klasse 4, Nr. 2 (`KSchG/Ruecktritt.lean`) | Die Prosa verweist zusätzlich auf `KSchG.Reihenfolge.tage_monate_allgemein`. |
 | Klasse 4, Nr. 3 (Überschrift in `KSchG/Reihenfolge.lean`) | Überschrift ersetzt durch „Außerhalb des 15. bis 28. Februars oder ohne Schaltjahr keine Abweichung“; im selben Befund steht außerdem „gültigen Fristbeginn ab 2000“. |
 
