@@ -18,7 +18,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 
 * **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (Befristung des FAG 2024 ab 2029 nicht modelliert) (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
   2026 und 2027. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:
-  ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, jedes Jahr und jeden Ertragsanteil im Rahmen
+  ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, für das ein Satz gelesen ist, für jedes Jahr und jeden Ertragsanteil im Rahmen
   (`umlage_ohne_festbetrag_im_rahmen`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
   (`ohne_satz_keine_umlage`), nie „im Rahmen“.
 * **Die Umlage wächst mit den Ertragsanteilen** (`landesumlage_mono`); ob ein Satz gelesen ist, hängt nicht vom Betrag ab

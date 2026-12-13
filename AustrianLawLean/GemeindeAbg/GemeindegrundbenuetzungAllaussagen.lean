@@ -27,7 +27,7 @@ zulässig.“), § 3 Abs 2 („die Abgabe ist auch für diese Benützungen zu en
   und zusammenzählt, kommt nie auf mehr und höchstens einen Cent weniger als bei der Rechnung aus der Summe der Nettoerlöse.
 * **Gemeindeunternehmen (§ 1 Abs 1):** `erfasst_gdw`, `erfasst_beteiligung_scharf`, `erfasst_monoton`: erfasst ist ein Unternehmen genau dann, wenn
   es nicht „sonstige“ Tätigkeit betreibt und entweder eigen ist oder mehr als 500 Promille Beteiligung hat; für jedes fremde Unternehmen der
-  Versorgung oder des Verkehrs gilt die Grenze bei 501 Promille, von dort an bleibt es erfasst.
+  Versorgung oder des Verkehrs gilt die Grenze bei 501 Promille (Beteiligung in ganzen Promille, Annahme 4 des Moduls `Gemeindegrundbenuetzung`), von dort an bleibt es erfasst.
 
 ## Rechtsprechung
 
@@ -167,7 +167,7 @@ theorem erfasst_gdw (art : Unternehmensart) (eigen : Bool) (b : Nat) :
   cases art <;> cases eigen <;> simp [erfasst, istGemeindeunternehmen]
 
 /-- § 1 Abs 1, für alle Beteiligungen: Für ein fremdes (nicht eigenes) Unternehmen der Versorgung oder des Verkehrs liegt die Grenze genau bei 501
-    Promille: Mit 501 Promille ist es erfasst, mit 500 nicht. -/
+    Promille: Mit 501 Promille ist es erfasst, mit 500 nicht (Beteiligung in ganzen Promille, Annahme 4; eine Beteiligung wie 50,05 vH ist im Modell nicht darstellbar). -/
 theorem erfasst_beteiligung_scharf (art : Unternehmensart) (h : art ≠ .sonstige) (b : Nat) :
     erfasst art false b = true ↔ 501 ≤ b := by
   rw [erfasst_gdw]

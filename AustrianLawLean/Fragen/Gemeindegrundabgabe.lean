@@ -31,7 +31,7 @@ theorem frage_pauschale :
 open GemeindeAbg.Gemeindegrundbenuetzung GemeindeAbg.GemeindegrundbenuetzungAllaussagen in
 /-- **Frage:** Die Gemeinde hält 50 v.H. an einem Wasserversorgungsunternehmen. Darf sie die Abgabe erheben? Und bei 51 v.H.?
     **Antwort:** Bei genau 50 v.H. Nein, bei 51 v.H. Ja: Als Gemeindeunternehmen gelten Unternehmen, an denen die Gemeinde „mit mehr als 50 vH der Anteile bzw. des Kapitals beteiligt ist“ (§ 1 Abs 1 K-GGBG).
-    Für ein nicht gemeindeeigenes Unternehmen der Versorgung oder des Verkehrs liegt die Grenze im Modell bei 501 Promille (Satz `erfasst_beteiligung_scharf`); ein eigener Betrieb ist ohne Rücksicht auf eine
+    Für ein nicht gemeindeeigenes Unternehmen der Versorgung oder des Verkehrs liegt die Grenze im Modell, das die Beteiligung in ganzen Promille rechnet, bei 501 Promille (Satz `erfasst_beteiligung_scharf`); ein eigener Betrieb ist ohne Rücksicht auf eine
     Beteiligung erfasst. -/
 theorem frage_beteiligung :
     erfasst .versorgung false 500 = false ∧ erfasst .versorgung false 510 = true ∧ erfasst .versorgung false 501 = true := by
