@@ -46,7 +46,7 @@ VfGH am 30. September 2002 (G 71/01 ua) behandelt; das Modell nimmt die geltende
 * **Bei sehr niedrigem Preis ist der Nettopreis negativ (`netto_negativ_bei_billigpreis`):** Liegt der Kleinverkaufspreis bei höchstens
   0,2181 Euro je Stück (4,36 Euro je 20er-Packung), übersteigen Mindest-Tabaksteuer (181,8214 Euro je 1 000 Stück) und Umsatzsteuer den Preis
   (`steuer_uebersteigt_preis`, für jeden solchen Preis `steuer_uebersteigt_preis_bis`); die Spanne ist dann der Mindestbetrag. Ob der Gesetzgeber solche Preise mit Spanne bedacht hat, sagt § 38 nicht.
-* **Die Mindestspanne steigt am 1. Februar 2027 und 2028 (`mindestspanne_steigt`):** von 0,0369 über 0,0382 auf 0,0395 Euro je Stück
+* **Die Mindestspanne steigt am 1. Februar 2027 und 2028 (`mindestspanne_steigt`, an den Stichtagen beidseitig `mindestspanne_stichtage`):** von 0,0369 über 0,0382 auf 0,0395 Euro je Stück
   (Fachgeschäft), von 0,020 über 0,0207 auf 0,0214 Euro (Verkaufsstelle).
 
 * **Von Preis zu Spanne gibt es keinen Rücksprung (`spanne_monoton_kvp`, Lesart: Normallänge bis 80 mm, Durchschnittspreis als Eingabe):** Ein höherer
@@ -151,6 +151,25 @@ theorem mindestspanne_steigt :
     mindestspanneU (monat 2026 1) .tabakfachgeschaeft = none := by
   decide
 
+/-- Die Prozentsätze des Abs 3 und 4 für Zigaretten und Zigarren (53 %, 28,75 %, 45 %, 27 %) in Basispunkten; andere Waren sind nicht eingetragen.
+    (Definitionssatz, ausgewiesen: wertet `prozentBp` aus; die Zigarrensätze kommen in keiner anderen Aussage des Moduls vor.) -/
+theorem prozentsaetze_abs3_4 :
+    prozentBp .zigarette .tabakfachgeschaeft = some 5300 ∧ prozentBp .zigarette .tabakverkaufsstelle = some 2875 ∧
+    prozentBp .zigarre .tabakfachgeschaeft = some 4500 ∧ prozentBp .zigarre .tabakverkaufsstelle = some 2700 ∧
+    prozentBp .feinschnitt .tabakfachgeschaeft = none := by
+  decide
+
+/-- Beidseitig an den Stichtagen (Abs 7 Z 1 lit c bis e): Bis einschließlich Jänner 2027 gilt noch der Mindestbetrag von 2026, bis einschließlich
+    Jänner 2028 der von 2027; mit dem 1. Februar steigt er. (Definitionssatz, ausgewiesen: wertet die Definition aus; er sichert die
+    Stichtage, die `mindestspanne_steigt` nur mit Dezember und Februar berührt.) -/
+theorem mindestspanne_stichtage :
+    mindestspanneU (monat 2027 1) .tabakfachgeschaeft = some 369000 ∧
+    mindestspanneU (monat 2027 1) .tabakverkaufsstelle = some 200000 ∧
+    mindestspanneU (monat 2028 1) .tabakfachgeschaeft = some 382000 ∧
+    mindestspanneU (monat 2028 1) .tabakverkaufsstelle = some 207000 ∧
+    mindestspanneU (monat 2026 2) .tabakfachgeschaeft = some 369000 := by
+  decide
+
 /-- Liegt der Kleinverkaufspreis bei 0,2181 Euro je Stück (2 181 000 `u`), übersteigen Tabaksteuer (Mindeststeuer 1 818 214 `u` je Stück)
     und Umsatzsteuer (ein Sechstel) den Preis: der Nettopreis ist negativ; bei 0,2182 Euro ist er knapp positiv. -/
 theorem steuer_uebersteigt_preis :
@@ -241,7 +260,7 @@ theorem spanne_vorhanden (b : Betrieb) (k kvp avg c : Nat) (hs : satz .zigarette
   by_cases a2 : k < 202702 <;> by_cases a3 : k < 202802 <;>
     cases b <;> simp [prozentBp, mindestspanneU, Nat.not_lt.mpr hk, a2, a3]
 
-/-- Die Handelsspanne ist nie negativ, auch wenn der Nettopreis negativ ist (Abs 7 Z 1: Mindestbetrag je Stück). Für jede Eingabe: Das Wort „nie“ gilt für alle Kleinverkaufspreise und Steuerbeträge. Das ist die allgemeine Fassung von `netto_negativ_bei_billigpreis`. -/
+/-- Die Handelsspanne ist nie negativ, auch wenn der Nettopreis negativ ist (Abs 7 Z 1: Mindestbetrag je Stück). Für jede Eingabe: Das Wort »nie« gilt für alle Kleinverkaufspreise und Steuerbeträge. Das ist die allgemeine Fassung von `netto_negativ_bei_billigpreis`. -/
 theorem spanne_nie_negativ (b : Betrieb) (k kvpU steuerU : Nat) (s : Int)
     (hs : spanneSechzigtausendstel b k kvpU steuerU = some s) : 0 ≤ s := by
   unfold spanneSechzigtausendstel at hs

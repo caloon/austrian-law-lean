@@ -65,8 +65,10 @@ Keine aus Rechtsprechung oder Materialien belegt.
   Normtext.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die Aufwertung ab 2027 vervielfacht den Betrag des Vorjahres und rundet
-kaufmännisch auf Cent (`§ 108 Abs 6 ASVG` sagt „unter Bedachtnahme“; Annahme, stimmt mit der Verordnung 2026 überein:
-12,07 Euro mal 1,073 sind 12,95 Euro, `aufwertung_2026_stimmt`). (3) Der Beitrag des Dienstgebers rundet ab
+kaufmännisch auf Cent (§ 74 Abs 1 Satz 2 sagt „unter Bedachtnahme auf § 108 Abs. 6“; § 108 Abs 6 ASVG verlangt, den am 31. Dezember
+des Vorjahres geltenden festen Betrag zu vervielfachen und „auf Cent zu runden“; nur die Rundungsrichtung (kaufmännisch, auch bei genau
+einem halben Cent aufwärts) ist Annahme, sie stimmt mit der Verordnung 2026 überein:
+12,07 Euro mal 1,073 sind 12,95 Euro, `aufwertung_2026_stimmt`; der halbe Cent steht im Beispiel zu `selbstaendig2027_gleich_gdw`). (3) Der Beitrag des Dienstgebers rundet ab
 (`ASVG.Beitragsgrundlage.beitrag`, Annahme).
 
 ## Nicht modelliert
@@ -82,6 +84,10 @@ kaufmännisch auf Cent (`§ 108 Abs 6 ASVG` sagt „unter Bedachtnahme“; Annah
 * **§ 51 Abs 6 ASVG:** Für Lehrlinge und für Personen ab 60 trägt den Unfallversicherungsbeitrag die Unfallversicherung
   selbst, nicht der Dienstgeber; `dienstgeber` gilt für die übrigen Dienstnehmer. Das Modell kennt diese Ausnahme nicht.
 * § 108a Abs 1 ASVG (NOR40114513): „Die Aufwertungszahl ist auf drei Dezimalstellen zu runden; sie darf den Wert 1 nicht unterschreiten.“ Daher gelten die Sätze mit `1000 ≤ az` im Rahmen des Gesetzes.
+* **Freie Dienstnehmer (§ 4 Abs 4 ASVG):** Für sie gilt nach § 45 Abs 3 ASVG eine eigene monatliche Höchstbeitragsgrundlage (ohne
+  Sonderzahlungen das 35fache der täglichen, mit Sonderzahlungen das 30fache); der Höchstbetrag von 76,23 Euro im Monat
+  (`dienstgeber_monat_hoechstens`) gilt daher nur für Dienstnehmer mit der Grenze von 30 Tagen, nicht für freie Dienstnehmer (ohne
+  Sonderzahlung 35 mal 231 Euro, also 8 085 Euro, im Modell 88,93 Euro).
 * Der Beginn und das Ende der Teilversicherung, das Ruhen der Gewerbeberechtigung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -228,9 +234,10 @@ theorem selbstaendig2027_gleich_gdw (az : Nat) :
   omega
 
 /-- Beispiel (Anwendung von `selbstaendig2027_gleich_gdw`): Bei 1,000 bleibt es bei 12,95 Euro, bei 1,001 sind es 12,96 Euro,
-    bei 0,999 (Abwertung, kein Fall des Gesetzes) 12,94 Euro. -/
+    bei 0,999 (Abwertung, kein Fall des Gesetzes) 12,94 Euro. Bei 1,100 sind 1 295 Cent mal 1,100 genau 1 424,5 Cent: die
+    kaufmännische Rundung (Annahme 2) ergibt 1 425 Cent (14,25 Euro), Abrunden 1 424 Cent. -/
 example : selbstaendig2027 1000 = 1295 ∧ selbstaendig2027 1001 = 1296 ∧ selbstaendig2027 1002 = 1298 ∧
-    selbstaendig2027 999 = 1294 := by
+    selbstaendig2027 999 = 1294 ∧ selbstaendig2027 1100 = 1425 := by
   decide
 
 /-- Allaussage: Bei jeder Aufwertungszahl ab 1,000 (§ 108a Abs 1 ASVG) steigt der Betrag 2027 je Tausendstel höchstens um 2 Cent (1,295 Cent je

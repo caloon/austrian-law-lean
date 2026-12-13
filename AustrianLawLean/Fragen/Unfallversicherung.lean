@@ -94,7 +94,7 @@ open ASVG.Unfallversicherungsbeitrag in
     einem Monat ohne Sonderzahlung (im Modell; die Rundung auf Cent ist Annahme; auf Sonderzahlungen fällt nach § 54 ASVG
     ein Sonderbeitrag an, für Lehrlinge und Personen ab 60 gilt § 51 Abs 6, beides nicht modelliert). Das Modell rechnet
     nur den Dienstgeberbeitrag. Bei 1 177,28 Euro und mehr zahlt der Dienstgeber mindestens so viel wie ein
-    Selbständiger. -/
+    Selbständiger (im Modell mit abgerundetem Beitrag; bei kaufmännischer Rundung läge die Grenze schon bei 1 176,82 Euro). -/
 theorem frage_dienstgeberbeitrag :
     dienstgeber 300000 = 3300 ∧ ∀ bgl : Nat, selbstaendig2026 ≤ dienstgeber bgl ↔ 117728 ≤ bgl :=
   ⟨by decide, dienstgeber_mindestens_selbstaendig_gdw⟩

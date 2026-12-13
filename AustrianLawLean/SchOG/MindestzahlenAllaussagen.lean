@@ -29,7 +29,7 @@ Das Ausgangsmodul prüft die Grenzen an einzelnen Zahlen (`zweidrittel_grenze` f
   erreicht sind), `ethikGruppe_eigeneKlasse_unabhaengig`.
 
 Jeder Satz ist eine Aussage über das Modell (Lesart und Annahmen wie im Kopf von `AustrianLawLean.SchOG.Mindestzahlen`); die
-Sätze über die Kennzeichnung (`…_gdw`) sind als „ausgewiesen“ gemeint: sie entfalten die Definition, tragen aber die
+Sätze über die Kennzeichnung (`…_gdw`) sind als »ausgewiesen« gemeint: sie entfalten die Definition, tragen aber die
 allgemeinen Folgerungen (Monotonie, scharfe Grenze, Bereiche), die daneben stehen. Kein Satz ist ein Rechtsprechungssatz; die Lesarten und Annahmen des Ausgangsmoduls (Annahmen 1 bis 4) gelten unverändert; Rechtsprechung gibt es nach dem Kopf des Ausgangsmoduls zu diesen Zahlen nicht.
 
 ## Befunde
@@ -71,7 +71,7 @@ theorem zweiDrittel_mono {z z' : Nat} (g : Nat) (h : z ≤ z') (hz : zweiDrittel
   omega
 
 /-- Befund (scharfe Grenze, beidseitig, für jede nichtleere Gesamtheit): `(2 · gesamt + 2) / 3` Zustimmende genügen, eine
-    Zustimmende weniger genügt nicht. Das ist die „aufgerundete“ Zweidrittelgrenze. -/
+    Zustimmende weniger genügt nicht. Das ist die »aufgerundete« Zweidrittelgrenze. -/
 theorem zweiDrittel_scharf (g : Nat) (hg : 0 < g) :
     zweiDrittel ((2 * g + 2) / 3) g = true ∧ zweiDrittel ((2 * g + 2) / 3 - 1) g = false := by
   constructor
@@ -95,7 +95,7 @@ example : (2 * 22 + 2) / 3 = 15 := by decide
 
 /-! ## Verschränkte Führung (§ 8d Abs 1 Satz 3) -/
 
-/-- Kennzeichnung (ausgewiesen): Die in § 8d Abs 1 Satz 3 genannten Erfordernisse der verschränkten Führung sind erfüllt (das Modell nennt das „zulässig“; die Zahl der Anmeldungen nach Abs 2 ist nicht modelliert) genau dann, wenn alle ganze Woche angemeldet sind und
+/-- Kennzeichnung (ausgewiesen): Die in § 8d Abs 1 Satz 3 genannten Erfordernisse der verschränkten Führung sind erfüllt (das Modell nennt das »zulässig«; die Zahl der Anmeldungen nach Abs 2 ist nicht modelliert) genau dann, wenn alle ganze Woche angemeldet sind und
     beide Zweidrittelgrenzen erreicht sind. -/
 theorem verschraenkt_gdw (a : Bool) (e s l n : Nat) :
     verschraenktZulaessig a e s l n = true ↔ a = true ∧ zweiDrittel e s = true ∧ zweiDrittel l n = true := by
