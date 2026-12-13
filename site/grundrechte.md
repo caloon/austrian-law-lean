@@ -4,7 +4,8 @@ Diese Seite zeigt, **welche Grundrechte das Projekt wie weit modelliert hat**: d
 Menschenrechtskonvention mit ihren Zusatzprotokollen, die Grundrechte im B-VG und in Bundesverfassungsgesetzen, die
 Minderheitenrechte, den Datenschutz und die Gleichbehandlung. Zu jeder Bestimmung steht, welches Modul sie abbildet,
 mit welcher Prüfschablone, welchen Rang das Modul ihr zuschreibt, welche Einfachgesetze daran hängen und in welchen
-Fragen, Fällen und Praxisfällen sie vorkommt. **Lücken stehen offen da**: Was nicht modelliert ist, steht als „nicht
+Fragen, Fällen und Praxisfällen sie vorkommt. Die Tabellen stehen auf einer **eigenen Seite je Katalog** (Liste unter „Kataloge“;
+diese Übersicht bleibt kurz, damit sie auch auf dem Telefon lesbar ist). **Lücken stehen offen da**: Was nicht modelliert ist, steht als „nicht
 modelliert“ oder „nur im Wortlaut“, mit Grund.
 
 Die Seite ist **keine Rechtsauskunft** und keine Bewertung von Grundrechten (siehe
@@ -28,8 +29,9 @@ Schablone gilt und welche Funktionen sie ausführen.
 ## Wie die Karte gepflegt und geprüft wird
 
 * Die Karte steht in einer Tabelle, [`site/grundrechte.json`](https://github.com/haraldschilly/austrian-law-lean/blob/main/site/grundrechte.json).
-  Jede Zeile nennt Katalog, Artikel, Titel, Stand, Module und Prüfschablone, auf Wunsch Rang und Lücken. Die Seite
-  entsteht beim Bau aus dieser Tabelle; die Zählung oben wird aus ihr berechnet und nicht von Hand geführt.
+  Jede Zeile nennt Katalog, Artikel, Titel, Stand, Module und Prüfschablone, auf Wunsch Rang und Lücken. Die Übersicht
+  und die Seite je Katalog entstehen beim Bau aus dieser Tabelle; die Zählung oben wird aus ihr berechnet und nicht von Hand
+  geführt. Jede Seite bleibt unter 60 KB (`AGENTS.md` 3b; der Bau prüft es mit `verify/check_seitengroesse.sh`).
 * `python3 tools/grundrechte_karte.py --pruefen` prüft die Tabelle gegen die Dateien: Jedes genannte Modul existiert und
   ist in der Bibliothek importiert. Jeder genannte Name einer Schablone ist im Modul deklariert. Jede Textstelle, mit der
   ein Rang, eine Lücke oder ein Grund belegt wird, steht in der genannten Datei. Jedes Modul zitiert eine Norm des
@@ -48,4 +50,4 @@ Schablone gilt und welche Funktionen sie ausführen.
   Art 8 und Art 26) und das Informationsfreiheitsgesetz. Das Fehlen auf dieser Seite sagt nicht, dass es dazu nichts im
   Projekt gäbe.
 * Die Charta der Grundrechte der Europäischen Union, das Protokoll Nr. 12 zur EMRK und die Datenschutz-Grundverordnung
-  stehen nur als Hinweis unter den Katalogen, mit dem, was das Projekt dazu hat oder nicht hat.
+  stehen nur als Hinweis unter der Kartenliste der Kataloge, mit dem, was das Projekt dazu hat oder nicht hat.

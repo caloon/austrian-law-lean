@@ -65,6 +65,12 @@ Abfrage `ris.py judikatur "AÜG §16" --gericht Justiz` am 4. Dezember 2026 (1 T
   Steht ein Ausschlussgrund der Z 1 oder Z 2 fest, schlägt das Feststehende das Offene (`ausgeschlossen`). Bewusst grob: Fehlt
   zugleich eine Voraussetzung des Abs 4, ist in beiden Verfeinerungen nichts erteilbar (`ausgeschlossen` gegen
   `voraussetzungFehlt`), das Ergebnis bleibt dennoch `ausschlussOffen`, weil sich der Grund unterscheidet.
+* **Sicht ohne Grund `erteilbarW` (Paket F1, `erteilbarW_ja_gdw`, `erteilbarW_monoton_exakt`, `erteilbarW_beispiele`):** Neben
+  `pruefeBewilligung` gibt es die Antwort auf die Frage, ob die Bewilligung erteilt werden kann, als `Wertung`: `ja` bei `erteilbar`, `nein` bei
+  `ausgeschlossen` und `voraussetzungFehlt`, auch wo `pruefeBewilligung` `ausschlussOffen` sagt, aber keine Verfeinerung erteilbar ist
+  (Voraussetzung des Abs 4 fehlt); `offen` nur, wenn die Antwort an der erheblichen Verletzung hängt. Von den 8 offenen Ergebnissen des
+  96er-Gitters (fünf Tatsachen, drei Wertungen) ist die Sicht in 7 `nein` und in 1 `offen`. Bestehende Ergebnisse ändern sich nicht.
+  Regel dazu: AGENTS.md 3.2.
 
 ## Nicht modelliert
 
@@ -159,7 +165,7 @@ inductive Bewilligung where
       entschieden (Wertung), und kein anderer Ausschlussgrund steht fest: Mit `ja` ist es `ausgeschlossen`, mit `nein`
       `erteilbar` oder `voraussetzungFehlt`. Weder „erteilbar“ noch „nicht ausgeschlossen“. Bewusst grob: Fehlt zugleich eine
       Voraussetzung des Abs 4, wird in keiner Verfeinerung erteilt (`ausgeschlossen` gegen `voraussetzungFehlt`), das Ergebnis
-      bleibt trotzdem `ausschlussOffen`, weil sich der Grund unterscheidet. -/
+      bleibt trotzdem `ausschlussOffen`, weil sich der Grund unterscheidet (die Sicht `erteilbarW` sagt dort `nein`). -/
   | ausschlussOffen
   deriving DecidableEq, Repr
 
@@ -304,6 +310,74 @@ theorem pruefeBewilligung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollsta
   Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
     (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
     pruefeBewilligung_exakt
+
+/-! ## Sicht ohne Grund: Ist die Bewilligung erteilbar? (Paket F1, Bericht A1) -/
+
+/-- Hilfsdefinition: Die drei Voraussetzungen des Abs 4 liegen vor. Eine Tatsache des Antrags, unabhängig von der Wertung. -/
+def voraussetzungenAbs4 (a : Antrag) : Bool :=
+  a.qualifizierteFachkraefteNotwendig && a.nurDurchUeberlassungVerfuegbar && a.keineGefaehrdungInlaendischer
+
+/-- **Sicht `…W` neben `pruefeBewilligung` (Paket F1):** Kann die Bewilligung erteilt werden (`Bewilligung.erteilbar`; „kann“ ist
+    Ermessen, kein „wird erteilt“)? `ja` genau bei `erteilbar`, `nein` bei `ausgeschlossen` und `voraussetzungFehlt`, `offen` nur, wenn
+    die Antwort wirklich an der Wertung „erheblich verletzt“ hängt. Fehlt zugleich eine Voraussetzung des Abs 4, ist die Sicht `nein`,
+    auch bei offener Wertung (`pruefeBewilligung` sagt dort `ausschlussOffen`, weil sich der Grund unterscheidet: `ausgeschlossen` gegen
+    `voraussetzungFehlt`). Ändert kein bestehendes Ergebnis; Kleene-`und` aus der festen Tatsache und der Verneinung des Ausschlusses
+    (`ausschlussW`). -/
+def erteilbarW (a : Antrag) : Wertung :=
+  Wertung.und (Wertung.ofBool (voraussetzungenAbs4 a)) (Wertung.nicht (ausschlussW a))
+
+/-- **Satz (Sicht und Ergebnis):** `erteilbarW` ist `ja` genau dann, wenn `pruefeBewilligung` `erteilbar` sagt. -/
+theorem erteilbarW_ja_gdw (a : Antrag) : erteilbarW a = .ja ↔ pruefeBewilligung a = .erteilbar := by
+  unfold erteilbarW voraussetzungenAbs4 pruefeBewilligung
+  cases ausschlussW a <;> cases a.qualifizierteFachkraefteNotwendig <;> cases a.nurDurchUeberlassungVerfuegbar <;>
+    cases a.keineGefaehrdungInlaendischer <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `erteilbarW` offen, ist `pruefeBewilligung` `ausschlussOffen`. Wo das
+    Ergebnis entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei `erteilbar`, nach `erteilbarW_ja_gdw`). -/
+theorem erteilbarW_offen_dann_ausschlussOffen (a : Antrag) (h : erteilbarW a = .offen) :
+    pruefeBewilligung a = .ausschlussOffen := by
+  revert h
+  unfold erteilbarW voraussetzungenAbs4 pruefeBewilligung
+  cases ausschlussW a <;> cases a.qualifizierteFachkraefteNotwendig <;> cases a.nurDurchUeberlassungVerfuegbar <;>
+    cases a.keineGefaehrdungInlaendischer <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+
+/-- **Satz (Monotonie und Exaktheit, `erteilbarW`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich die Sicht, und sie
+    ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus
+    `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest` und der Verneinung des Ausschlusses nach Abs 5. -/
+theorem erteilbarW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton erteilbarW ∧ Grundlagen.WertungSchnittstelle.Exakt erteilbarW := by
+  obtain ⟨hm, he⟩ := ausschluss_monoton_exakt
+  have hb : ∀ a a' : Antrag, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert a a' →
+      voraussetzungenAbs4 a' = voraussetzungenAbs4 a := by
+    rintro a _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest voraussetzungenAbs4 hb
+      (Grundlagen.WertungSchnittstelle.Monoton.nicht hm),
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest voraussetzungenAbs4 hb
+      (Grundlagen.WertungSchnittstelle.Exakt.nicht he)⟩
+
+/-- **Satz (Monotonie, `erteilbarW`):** Aus `erteilbarW_monoton_exakt`. -/
+theorem erteilbarW_monoton : Grundlagen.WertungSchnittstelle.Monoton erteilbarW := erteilbarW_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `erteilbarW`):** Aus `erteilbarW_monoton_exakt`. -/
+theorem erteilbarW_exakt : Grundlagen.WertungSchnittstelle.Exakt erteilbarW := erteilbarW_monoton_exakt.2
+
+/-- **Beispiel (Sicht `erteilbarW`, jeder Ausgang):** Alle Voraussetzungen und die Wertung offen: `offen` (wie `pruefeBewilligung`:
+    `ausschlussOffen`). Fehlt eine Voraussetzung, ist die Sicht `nein`, obwohl `pruefeBewilligung` bei offener Wertung
+    `ausschlussOffen` sagt. Mit `nein` ist sie `ja`, mit `ja` und bei einem Verstoß gegen das AÜG `nein`. -/
+theorem erteilbarW_beispiele :
+    erteilbarW { qualifizierteFachkraefteNotwendig := true, nurDurchUeberlassungVerfuegbar := true,
+                 keineGefaehrdungInlaendischer := true } = .offen ∧
+    erteilbarW { qualifizierteFachkraefteNotwendig := true, nurDurchUeberlassungVerfuegbar := true,
+                 keineGefaehrdungInlaendischer := true, erheblicheVerletzung := .nein } = .ja ∧
+    pruefeBewilligung { qualifizierteFachkraefteNotwendig := false, nurDurchUeberlassungVerfuegbar := true,
+                        keineGefaehrdungInlaendischer := true } = .ausschlussOffen ∧
+    erteilbarW { qualifizierteFachkraefteNotwendig := false, nurDurchUeberlassungVerfuegbar := true,
+                 keineGefaehrdungInlaendischer := true } = .nein ∧
+    erteilbarW { qualifizierteFachkraefteNotwendig := true, nurDurchUeberlassungVerfuegbar := true,
+                 keineGefaehrdungInlaendischer := true, erheblicheVerletzung := .ja } = .nein ∧
+    erteilbarW { qualifizierteFachkraefteNotwendig := true, nurDurchUeberlassungVerfuegbar := true,
+                 keineGefaehrdungInlaendischer := true, verstossGegenAueG := true } = .nein := by
+  decide
 
 /-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (erhebliche Verletzung offen) ist die Bewilligung weder
     erteilbar noch ausgeschlossen (`ausschlussOffen`), auch wenn alle Voraussetzungen des Abs 4 vorliegen und auch wenn eine fehlt.

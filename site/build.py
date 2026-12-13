@@ -29,8 +29,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Liste in `site/pruefungen.json`, Gerüst `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`; die Eingabe liest
   der Bau aus der Lean-Datei, die Ausgabe aus dem Verzeichnis von `--ausprobieren`, erzeugt von `tools/pruefungen_ausgaben.sh`),
 * `<!-- GRUNDRECHTE_ZAEHLUNG -->`, `<!-- GRUNDRECHTE_SCHABLONEN -->`, `<!-- GRUNDRECHTE_KATALOGE -->`: Zählung und
-  Lückenliste, Prüfschablonen und die Tabellen je Katalog der Seite „Grundrechte“ aus `site/grundrechte.json`
-  (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`),
+  Lückenliste, Prüfschablonen und die Kartenliste der Kataloge (mit den Hinweisen) der Übersicht „Grundrechte“ aus
+  `site/grundrechte.json`; je Katalog eine Unterseite `grundrechte/<id>.html` mit der Tabelle seiner Einträge
+  (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`; Größe jeder Seite: `verify/check_seitengroesse.sh`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
@@ -1433,10 +1434,10 @@ def ausprobieren_tabelle(seiten: list[dict]) -> str:
     return "\n".join(zeilen)
 
 
-def grundrechte_bloecke(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> dict[str, str]:
-    """Die drei Blöcke der Seite „Grundrechte“ (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`).
-    Links auf Fragen, Fälle und Praxisfälle zeigen auf die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es
-    nicht gibt, bricht den Bau ab."""
+def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> tuple[dict[str, str], list[dict]]:
+    """Die drei Blöcke der Übersicht „Grundrechte“ und je Katalog eine Unterseite `grundrechte/<id>.html`
+    (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`). Links auf Fragen, Fälle und Praxisfälle zeigen auf
+    die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es nicht gibt, bricht den Bau ab."""
     sys.path.insert(0, str(ROOT / "tools"))
     import grundrechte_karte as gk
     ziele = {"fragen": {}, "faelle": {}, "praxisfaelle": {}}
@@ -1463,12 +1464,19 @@ def grundrechte_bloecke(fragen: list[dict], faelle: list[dict], praxisfaelle: li
     urls = BauUrls()
     bloecke = {"ZAEHLUNG": gk.seite_zaehlung(urls), "SCHABLONEN": gk.seite_schablonen(urls),
                "KATALOGE": gk.seite_kataloge(urls)}
+    unterseiten = gk.katalog_seiten(urls)
     vorhanden = {e["rel_url"] for liste in (fragen, faelle, praxisfaelle) for e in liste}
-    for text in bloecke.values():
+    for quelle, text in [("grundrechte.md", t) for t in bloecke.values()] + [(u["rel_url"], u["md"]) for u in unterseiten]:
         for h in re.findall(r'href="((?:fragen|faelle|praxisfaelle)/[^"#]+)', text):
             if h not in vorhanden:
+                API_FEHLER.append(f"{quelle}: Link auf eine Seite, die es nicht gibt: {h}")
+    ziele = {u["rel_url"] for u in unterseiten}
+    for text in bloecke.values():  # Verweise der Übersicht auf Einträge: die Unterseite muss es geben
+        for h in re.findall(r'href="(grundrechte/[^"#]+)', text):
+            if h not in ziele:
                 API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
-    return bloecke
+    return bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
+                      "quelle_datei": ""} for n, u in enumerate(unterseiten)]
 
 
 def umfang_karte_block() -> str:
@@ -1590,6 +1598,7 @@ def main() -> None:
                                           f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
+    grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
     inhalt_text, inhalt_liste = inhalt_seiten()
     for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
@@ -1611,9 +1620,8 @@ def main() -> None:
         text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
-        if "<!-- GRUNDRECHTE_" in text:
-            for name, block in grundrechte_bloecke(fragen, faelle, praxisfaelle).items():
-                text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
+        for name, block in grundrechte_bloecke.items():
+            text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         text = text.replace("<!-- AUSPROBIEREN_BEISPIELE -->", ausprobieren_tabelle(ausprobieren_liste))
@@ -1634,6 +1642,7 @@ def main() -> None:
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
                               (fehler_liste, "fehler.html"),
+                              (grundrechte_liste, "grundrechte.html"),
                               (ausprobieren_liste, "ausprobieren.html"),
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html"),

@@ -24382,6 +24382,7 @@
       "nummer": "108a",
       "dokumentnummer": "NOR40114513",
       "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "Aufwertungszahlen (Anmerkung 1)"
@@ -24404,6 +24405,7 @@
       "nummer": "54",
       "dokumentnummer": "NOR40174282",
       "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Sonderzahlungen bis zum 60fachen der Höchstbeitragsgrundlage, Issue #365)"
@@ -43140,7 +43142,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Schulorganisation.lean",
         "AustrianLawLean/SchOG/Grundsatz.lean",
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ]
     },
     {
@@ -43151,7 +43154,8 @@
       "dokumentnummer": "NOR40275485",
       "dateien": [
         "AustrianLawLean/SchOG/Grundsatz.lean",
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ]
     },
     {
@@ -43391,7 +43395,8 @@
       "dokumentnummer": "NOR40228131",
       "dateien": [
         "AustrianLawLean/SchOG/Festlegung.lean",
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ],
       "historisch": [
         "NOR40150855"
@@ -43534,7 +43539,8 @@
       "nummer": "130e",
       "dokumentnummer": "NOR40275500",
       "dateien": [
-        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
       ]
     },
     {

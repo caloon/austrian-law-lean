@@ -1,11 +1,12 @@
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.Dienstgeberhaftung
+import AustrianLawLean.ASVG.Unfallversicherungsbeitrag
 
 /-!
 # Fragen: Unfallversicherung
 
-Beispielfragen an die Module von AP 82. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an die Module von AP 82 und zum Unfallversicherungsbeitrag. Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -82,5 +83,44 @@ theorem frage_brille :
     ergebnis { schaden := .sache, arbeitsunfallOderBK := true, schaediger := .dienstgeber,
                verschulden := .leicht } 30000 0 0 = .allgemeineRegeln none := by
   decide
+
+/-! ## Beitrag zur Unfallversicherung -/
+
+open ASVG.Unfallversicherungsbeitrag in
+/-- **Frage:** Ich bin Dienstnehmer und verdiene 3 000 Euro laufendes Entgelt im Monat. Muss ich selbst etwas zur
+    Unfallversicherung zahlen?
+    **Antwort:** Nein, so der Wortlaut von § 51 Abs 3 ASVG (zur Gänze vom Dienstgeber; diese Aussage steht nur im
+    Gesetzestext, nicht im Lean-Satz). Der Beitrag beträgt 1,1 % der Beitragsgrundlage, bei 3 000 Euro also 33 Euro in
+    einem Monat ohne Sonderzahlung (im Modell; die Rundung auf Cent ist Annahme; auf Sonderzahlungen fällt nach § 54 ASVG
+    ein Sonderbeitrag an, für Lehrlinge und Personen ab 60 gilt § 51 Abs 6, beides nicht modelliert). Das Modell rechnet
+    nur den Dienstgeberbeitrag. Bei 1 177,28 Euro und mehr zahlt der Dienstgeber mindestens so viel wie ein
+    Selbständiger (im Modell mit abgerundetem Beitrag; bei kaufmännischer Rundung läge die Grenze schon bei 1 176,82 Euro). -/
+theorem frage_dienstgeberbeitrag :
+    dienstgeber 300000 = 3300 ∧ ∀ bgl : Nat, selbstaendig2026 ≤ dienstgeber bgl ↔ 117728 ≤ bgl :=
+  ⟨by decide, dienstgeber_mindestens_selbstaendig_gdw⟩
+
+open ASVG.Unfallversicherungsbeitrag in
+/-- **Frage:** Ich bin Dienstnehmer mit sehr hohem laufendem Entgelt (20 000 Euro im Monat). Kann der
+    Unfallversicherungsbeitrag meines Dienstgebers auf das laufende Entgelt im Monat über 76,23 Euro steigen?
+    **Antwort:** Nein (2026). Die allgemeine Beitragsgrundlage ist mit der Höchstbeitragsgrundlage von 6 930 Euro im
+    Monat (30 Tage zu 231 Euro) gedeckelt; 1,1 % davon sind 76,23 Euro. Das gilt im Modell für jedes laufende Entgelt;
+    ab 6 930 Euro ist es genau dieser Betrag. Nicht erfasst ist der Sonderbeitrag auf Sonderzahlungen (§ 54 ASVG): In
+    einem Monat mit Sonderzahlung kann der Gesamtbeitrag höher sein. -/
+theorem frage_hoechstbeitrag :
+    dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026
+      { laufend := 2000000 }) = 7623 ∧
+    ∀ e : ASVG.Beitragsgrundlage.Entgelt,
+      dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026 e) ≤ 7623 :=
+  ⟨by decide, fun e => (dienstgeber_monat_hoechstens e).1⟩
+
+open ASVG.Unfallversicherungsbeitrag in
+/-- **Frage:** Ich bin selbständig und war 2026 nur sieben Monate bei der Allgemeinen Unfallversicherungsanstalt
+    teilversichert. Zahle ich die vollen 155,40 Euro?
+    **Antwort:** Nein. Nach VwGH 2004/08/0180 wird der Jahresbeitrag nach den Versicherungsmonaten aufgeteilt: 7 mal
+    12,95 Euro, also 90,65 Euro; mit höchstens zwölf Monaten zahlen Sie nie mehr als 155,40 Euro. -/
+theorem frage_teiljahr :
+    selbstaendigJahr selbstaendig2026 7 = 9065 ∧
+    ∀ m : Nat, m ≤ 12 → selbstaendigJahr selbstaendig2026 m ≤ 15540 :=
+  ⟨by decide, fun m h => (selbstaendig_jahr_hoechstens m h).1⟩
 
 end AustrianLawLean.Fragen.Unfallversicherung

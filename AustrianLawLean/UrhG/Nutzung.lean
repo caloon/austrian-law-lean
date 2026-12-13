@@ -74,6 +74,13 @@ Treffer):
   „rechtmäßige Vorlage“). Bei offener Wertung ist das Ergebnis `abs5Offen`, nie „zulässig“: mit `ja` greift Abs 5 Satz 1, mit `nein`
   entscheiden Abs 1, 4 und 8. Steht schon das Zugänglichmachen fest, schlägt das Feststehende das Offene
   (`zugaenglichmachen_keine_privatkopie`).
+* **Sicht ohne Grund `schrankeW` (Paket F1, `schrankeW_ja_gdw`, `schrankeW_monoton_exakt`, `schrankeW_beispiele`):** Neben
+  `pruefePrivatkopie` gibt es die Antwort auf die Frage, ob eine Schranke die Kopie ohne Einwilligung trägt, als `Wertung`: `ja` bei `zulaessigAbs1` und
+  `zulaessigAbs4`, `nein` bei `keineSchrankeAbs5`, `nurMitEinwilligungAbs8` und `keineSchrankeImModell`, auch wo `pruefePrivatkopie`
+  `abs5Offen` sagt, aber in beiden Verfeinerungen keine Schranke trägt; `offen` nur, wenn die Antwort an der Wertung der Vorlage hängt.
+  Von 512 offenen Ergebnissen (Kopien ohne Zugänglichmachen, Wertung offen) ist die Sicht in 449 `nein` (davon 368 Fälle
+  `keineSchrankeImModell` gegen `keineSchrankeAbs5`, 81 mit Einwilligungspflicht nach Abs 8) und in 63 `offen`. Bestehende Ergebnisse
+  ändern sich nicht. Regel dazu: AGENTS.md 3.2.
 * **Ganzes Buch: zum eigenen oder privaten Gebrauch nur mit Einwilligung, in der Schule schon
   (`ganzes_buch_privat_vs_schule`):** Das ganze Buch darf nach Abs 8 Z 1 (auf Papier, Abs 1, auch bei
   privatem Gebrauch) nur mit Einwilligung kopiert werden; die Schule darf ein
@@ -160,7 +167,7 @@ inductive Privatkopie where
   /-- Ob die Vorlage „offensichtlich rechtswidrig“ ist (Abs 5 Satz 1), ist nicht entschieden: Mit `ja` greift Abs 5 Satz 1
       (`keineSchrankeAbs5`), mit `nein` entscheiden Abs 1, 4 und 8. Weder „zulässig“ noch „unzulässig“. Bewusst grob: Auch wo ohne Abs 5 ohnehin keine
       Schranke greift (kommerziell, juristische Person), bleibt es bei `abs5Offen`, weil sich der Grund unterscheidet (`keineSchrankeAbs5` gegen
-      `keineSchrankeImModell`). -/
+      `keineSchrankeImModell`; die Sicht `schrankeW` sagt dort `nein`). -/
   | abs5Offen
   deriving DecidableEq, Repr
 
@@ -462,6 +469,73 @@ theorem pruefePrivatkopie_vollstaendig : Grundlagen.WertungSchnittstelle.Vollsta
   Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
     (by rintro k _ hk ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hk])
     pruefePrivatkopie_exakt
+
+/-! ## Sicht ohne Grund: Greift die Schranke? (Paket F1, Issue #601 Teil, Bericht A1) -/
+
+/-- Hilfsdefinition: Abs 1 oder Abs 4 trägt die Kopie, und Abs 8 verlangt keine Einwilligung. Eine Tatsache der Kopie, unabhängig von
+    der Wertung der Vorlage. -/
+def schrankeOhneAbs5 (k : Kopie) : Bool := (abs1 k || abs4 k) && !abs8Einwilligung k
+
+/-- **Sicht `…W` neben `pruefePrivatkopie` (Paket F1):** Trägt eine Schranke die Kopie ohne Einwilligung, das heißt `zulaessigAbs1` oder
+    `zulaessigAbs4`? `ja` ist es dort, `nein` bei `keineSchrankeAbs5`, `nurMitEinwilligungAbs8` und `keineSchrankeImModell` (die
+    Schranke trägt die Kopie nicht oder nur mit Einwilligung), `offen` nur, wenn die Antwort wirklich an der Wertung der Vorlage hängt.
+    Wo `pruefePrivatkopie` bei offener Wertung `abs5Offen` sagt, weil sich nur der Grund unterscheidet (`keineSchrankeAbs5` gegen
+    `keineSchrankeImModell`, oder `nurMitEinwilligungAbs8`), sagt `schrankeW` `nein`. Ändert kein bestehendes Ergebnis; Kleene-`und`
+    aus der festen Tatsache und der Verneinung des Ausschlusses nach Abs 5 Satz 1 (`abs5AusschlussW`). -/
+def schrankeW (k : Kopie) : Wertung :=
+  Wertung.und (Wertung.ofBool (schrankeOhneAbs5 k)) (Wertung.nicht (abs5AusschlussW k))
+
+/-- **Satz (Sicht und Ergebnis):** `schrankeW` ist `ja` genau dann, wenn `pruefePrivatkopie` `zulaessigAbs1` oder `zulaessigAbs4` sagt. -/
+theorem schrankeW_ja_gdw (k : Kopie) :
+    schrankeW k = .ja ↔ pruefePrivatkopie k = .zulaessigAbs1 ∨ pruefePrivatkopie k = .zulaessigAbs4 := by
+  unfold schrankeW schrankeOhneAbs5 pruefePrivatkopie
+  cases abs5AusschlussW k <;> cases h1 : abs1 k <;> cases h4 : abs4 k <;> cases h8 : abs8Einwilligung k <;>
+    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `schrankeW` offen, ist `pruefePrivatkopie` `abs5Offen`. Wo
+    `pruefePrivatkopie` entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei `zulaessigAbs1` und `zulaessigAbs4`, nach
+    `schrankeW_ja_gdw`). -/
+theorem schrankeW_offen_dann_abs5Offen (k : Kopie) (h : schrankeW k = .offen) : pruefePrivatkopie k = .abs5Offen := by
+  revert h
+  unfold schrankeW schrankeOhneAbs5 pruefePrivatkopie
+  cases abs5AusschlussW k <;> cases h1 : abs1 k <;> cases h4 : abs4 k <;> cases h8 : abs8Einwilligung k <;>
+    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+
+/-- **Satz (Monotonie und Exaktheit, `schrankeW`, Schnittstelle):** Entscheidet man die Wertung der Vorlage, verfeinert sich die Sicht,
+    und sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen. Aus `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest`
+    und der Verneinung des Ausschlusses nach Abs 5 Satz 1. -/
+theorem schrankeW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton schrankeW ∧ Grundlagen.WertungSchnittstelle.Exakt schrankeW := by
+  obtain ⟨hm, he⟩ := abs5_monoton_exakt
+  have hb : ∀ k k' : Kopie, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert k k' →
+      schrankeOhneAbs5 k' = schrankeOhneAbs5 k := by
+    rintro k _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest schrankeOhneAbs5 hb
+      (Grundlagen.WertungSchnittstelle.Monoton.nicht hm),
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest schrankeOhneAbs5 hb
+      (Grundlagen.WertungSchnittstelle.Exakt.nicht he)⟩
+
+/-- **Satz (Monotonie, `schrankeW`):** Aus `schrankeW_monoton_exakt`. -/
+theorem schrankeW_monoton : Grundlagen.WertungSchnittstelle.Monoton schrankeW := schrankeW_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `schrankeW`):** Aus `schrankeW_monoton_exakt`. -/
+theorem schrankeW_exakt : Grundlagen.WertungSchnittstelle.Exakt schrankeW := schrankeW_monoton_exakt.2
+
+/-- **Beispiel (Sicht `schrankeW`, jeder Ausgang):** Digital und privat mit entschiedener Vorlage `nein`: die Schranke trägt (`ja`). Ist die
+    Vorlage offen und sonst alles wie dort, ist die Sicht `offen`. Bei kommerzieller Kopie ist `pruefePrivatkopie` bei offener Vorlage
+    `abs5Offen`, die Sicht aber `nein`: In beiden Verfeinerungen trägt keine Schranke (nur der Grund unterscheidet sich). Ebenso `nein` bei
+    entschiedener Vorlage `ja` und bei der Einwilligungspflicht nach Abs 8. -/
+theorem schrankeW_beispiele :
+    schrankeW { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein } = .ja ∧
+    schrankeW { traeger := .papier, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein } = .ja ∧
+    schrankeW { traeger := .andere, gebrauch := .privat } = .offen ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, kommerziell := true } = .abs5Offen ∧
+    schrankeW { traeger := .andere, gebrauch := .privat, kommerziell := true } = .nein ∧
+    schrankeW { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .ja } = .nein ∧
+    schrankeW { traeger := .andere, gebrauch := .privat, zumZugaenglichmachen := true } = .nein ∧
+    schrankeW { traeger := .andere, gebrauch := .privat, ganzesBuchZeitschriftNoten := true,
+                vorlageOffensichtlichRechtswidrig := .nein } = .nein := by
+  decide
 
 /-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Vorlage offen) ist die Privatkopie weder zulässig noch
     ausgeschlossen (`abs5Offen`), auf Papier wie digital. Mit `ja` greift Abs 5 Satz 1, mit `nein` entscheiden Abs 1, 4 und 8. Steht das

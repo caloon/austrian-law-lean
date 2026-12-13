@@ -111,6 +111,12 @@ Auslegungshilfen, keine Modellsätze.
   Rolle, etwa ohne Verwechslungsgefahr oder bei einem anderen Grund, der ohne Hindernis bewilligt), bleibt es dabei, sonst ist das Ergebnis
   `gewichtigeGruendeOffen` (weder bewilligt noch versagt). Das ist die Supervaluation der früheren Bool-Fassung; sie ist hier grob in
   dem Sinn, dass auch ein Unterschied nur in der Liste der Versagungsgründe (`versagt`) das Ergebnis offen lässt.
+* **Sicht ohne Grund `bewilligtW` (Paket F1, `bewilligtW_ja_gdw`, `bewilligtW_monoton_exakt`, `bewilligtW_beispiele`):** Neben
+  `entscheide` gibt es die Antwort auf die Frage, ob bewilligt wird, als `Wertung`: `nein` auch dort, wo `entscheide` `gewichtigeGruendeOffen` sagt, aber
+  keine der beiden Annahmen bewilligt (nur die Liste der Versagungsgründe unterscheidet sich); `offen` nur, wenn eine Annahme bewilligt und
+  die andere nicht. Im 42 048er-Gitter des Pakets (bis zu zwei von acht Gründen, sechs Tatsachen der Hindernisse, drei Monatswerte,
+  drei Wertungen; nachgerechnet mit z1, z2, z11, z5, z7, z9a, z3 mit 30 Monaten und z10 ohne Glaubhaftmachung) sind 3 078 Ergebnisse
+  offen; in 3 030 davon ist die Sicht `nein`, in 48 `offen`. Bestehende Ergebnisse ändern sich nicht. Regel dazu: AGENTS.md 3.2.
 
 **Annahmen:** (1) Nur der Familienname; Vornamen (§ 2 Abs 2, § 3 Abs 1 Z 7) sind nicht modelliert. (2) Die
 Tatsachen hinter einem Grund (etwa „lächerlich“) und die Hindernisse sind Parameter; „glaubhaft machen“ ist
@@ -302,7 +308,7 @@ inductive Entscheidung where
       gewichtigen Gründen (§ 3 Abs 2 Z 2): Mit `ja` fällt das Hindernis weg, mit `nein` bleibt es. Weder bewilligt noch versagt. Bewusst
       grob: Wird in beiden Verfeinerungen versagt und unterscheidet sich nur die Liste der Versagungsgründe (zusätzliches Hindernis, auch
       das Kindeswohl, `kindeswohl_keine_bewilligung`), steht das Ergebnis ebenfalls auf `gewichtigeGruendeOffen`: Dass nicht bewilligt wird,
-      steht dort fest, die Liste der Gründe nicht. -/
+      steht dort fest, die Liste der Gründe nicht (die Sicht `bewilligtW` sagt dort `nein`). -/
   | gewichtigeGruendeOffen
   deriving DecidableEq, Repr
 
@@ -550,6 +556,126 @@ theorem entscheide_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig e
   Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
     (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
     entscheide_exakt
+
+/-! ## Sicht ohne Grund: Wird bewilligt? (Paket F1, Bericht A1) -/
+
+/-- Hilfsdefinition: Die Antwort „ja“ oder „nein“ aus den beiden Annahmen über die besonders gewichtigen Gründe: `x` gilt unter der
+    Annahme `ja`, `y` unter `nein`. Ist die Wertung entschieden, zählt die zugehörige Annahme; ist sie offen, ist die Antwort
+    entschieden, wenn beide Annahmen dieselbe Antwort geben, sonst `offen`. -/
+def wahlW (w : Wertung) (x y : Bool) : Wertung :=
+  match w with
+  | .ja => Wertung.ofBool x
+  | .nein => Wertung.ofBool y
+  | .offen => if x = y then Wertung.ofBool x else .offen
+
+/-- **Sicht `…W` neben `entscheide` (Paket F1):** Wird die Namensänderung bewilligt (`Entscheidung.bewilligen`)? `ja` genau bei
+    `bewilligen`, `nein` bei allen anderen entschiedenen Ausgängen und auch dort, wo `entscheide` `gewichtigeGruendeOffen` sagt, aber
+    keine der beiden Annahmen bewilligt (nur die Liste der Versagungsgründe unterscheidet sich, grobe Stelle im Dateikopf), `offen`
+    nur, wenn die Antwort wirklich an den besonders gewichtigen Gründen hängt (eine Annahme bewilligt, die andere nicht). Ändert kein
+    bestehendes Ergebnis. -/
+def bewilligtW (a : Antrag) : Wertung :=
+  wahlW a.hindernisse.gewichtigeGruende (entscheideBei a true == .bewilligen) (entscheideBei a false == .bewilligen)
+
+/-- Hilfssatz: `wahlW` ist in der Wertung monoton. -/
+theorem wahlW_mono {w w' : Wertung} (h : Wertung.Verfeinert w w') (x y : Bool) :
+    Wertung.Verfeinert (wahlW w x y) (wahlW w' x y) := by
+  revert h
+  cases w <;> cases w' <;> cases x <;> cases y <;> decide
+
+/-- Hilfssatz: `wahlW` mit einer in der Richtung `pos` entschiedenen Wertung ist die in der Richtung `pos` entschiedene Antwort. Die
+    gewählte Verfeinerung ist `ofBool (x == pos)`: Ist die Antwort offen (`x ≠ y`), liefert sie in Richtung `ja` die Annahme, die `ja`
+    ergibt. -/
+theorem wahlW_entscheide (w : Wertung) (x y pos : Bool) :
+    wahlW (Grundlagen.WertungSchnittstelle.entscheideWertung w (Wertung.ofBool (x == pos))) x y =
+      Grundlagen.WertungSchnittstelle.entscheideWertung (wahlW w x y) (Wertung.ofBool pos) := by
+  cases w <;> cases x <;> cases y <;> cases pos <;> decide
+
+/-- Hilfssatz: `entscheide` in den beiden Annahmen `e1` (Wertung `ja`) und `e2` (Wertung `nein`) geschrieben. -/
+private theorem entscheide_eq (a : Antrag) :
+    entscheide a = (match a.hindernisse.gewichtigeGruende with
+      | .ja => entscheideBei a true
+      | .nein => entscheideBei a false
+      | .offen => if entscheideBei a true = entscheideBei a false then entscheideBei a true
+          else Entscheidung.gewichtigeGruendeOffen) := rfl
+
+/-- Hilfssatz: Die Antwort „bewilligt“ aus den beiden Annahmen `e1` und `e2`, ohne die Eingabe. -/
+private theorem wahlW_bewilligen (w : Wertung) (e1 e2 : Entscheidung) :
+    (wahlW w (e1 == .bewilligen) (e2 == .bewilligen) = .ja ↔
+      (match w with | .ja => e1 | .nein => e2 | .offen => if e1 = e2 then e1 else Entscheidung.gewichtigeGruendeOffen) =
+        .bewilligen) ∧
+    (wahlW w (e1 == .bewilligen) (e2 == .bewilligen) = .offen →
+      (match w with | .ja => e1 | .nein => e2 | .offen => if e1 = e2 then e1 else Entscheidung.gewichtigeGruendeOffen) =
+        .gewichtigeGruendeOffen) := by
+  have b1 : (e1 == Entscheidung.bewilligen) = decide (e1 = .bewilligen) := rfl
+  have b2 : (e2 == Entscheidung.bewilligen) = decide (e2 = .bewilligen) := rfl
+  rw [b1, b2]
+  by_cases h1 : e1 = .bewilligen <;> by_cases h2 : e2 = .bewilligen <;> by_cases h12 : e1 = e2 <;>
+    cases w <;> simp_all [wahlW, Wertung.ofBool]
+
+/-- **Satz (Sicht und Ergebnis):** `bewilligtW` ist `ja` genau dann, wenn `entscheide` `bewilligen` sagt. -/
+theorem bewilligtW_ja_gdw (a : Antrag) : bewilligtW a = .ja ↔ entscheide a = .bewilligen := by
+  rw [entscheide_eq]; exact (wahlW_bewilligen _ _ _).1
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `bewilligtW` offen, ist `entscheide` `gewichtigeGruendeOffen`. Wo das
+    Ergebnis entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei `bewilligen`, nach `bewilligtW_ja_gdw`). -/
+theorem bewilligtW_offen_dann_gewichtigeGruendeOffen (a : Antrag) (h : bewilligtW a = .offen) :
+    entscheide a = .gewichtigeGruendeOffen := by
+  rw [entscheide_eq]; exact (wahlW_bewilligen _ _ _).2 h
+
+/-- Hilfsdefinition: Die Verfeinerung der Wertung in die Richtung `pos` (Beweis der Exaktheit von `bewilligtW`): eine offene
+    Wertung wird so entschieden, dass die Antwort „bewilligt“ in die Richtung `pos` ausfällt. -/
+private def richtung (pos : Bool) (a : Antrag) : Antrag :=
+  let w := Grundlagen.WertungSchnittstelle.entscheideWertung a.hindernisse.gewichtigeGruende
+    (Wertung.ofBool ((entscheideBei a true == .bewilligen) == pos))
+  { a with hindernisse := { a.hindernisse with gewichtigeGruende := w } }
+
+/-- **Satz (Monotonie und Exaktheit, `bewilligtW`, Schnittstelle):** Entscheidet man die besonders gewichtigen Gründe, verfeinert sich
+    die Sicht, und sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`): eine bewilligt, die andere nicht. Die Exaktheit aus `Exakt.entscheide` mit der
+    Verfeinerung `ofBool (x == pos)` (`wahlW_entscheide`). -/
+theorem bewilligtW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton bewilligtW ∧ Grundlagen.WertungSchnittstelle.Exakt bewilligtW := by
+  have hP : ∀ (a : Antrag) (w : Wertung) (b : Bool),
+      entscheideBei { a with hindernisse := { a.hindernisse with gewichtigeGruende := w } } b = entscheideBei a b :=
+    fun _ _ _ => rfl
+  refine ⟨?_, ?_⟩
+  · rintro a _ ⟨w, rfl, hw⟩
+    show Wertung.Verfeinert (bewilligtW a) (bewilligtW { a with hindernisse := { a.hindernisse with gewichtigeGruende := w } })
+    unfold bewilligtW
+    simp only [hP]
+    exact wahlW_mono hw _ _
+  · refine Grundlagen.WertungSchnittstelle.Exakt.entscheide (richtung) (fun pos a => ⟨_, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩) ?_
+    intro pos a
+    unfold bewilligtW richtung
+    simp only [hP]
+    exact wahlW_entscheide _ _ _ _
+
+/-- **Satz (Monotonie, `bewilligtW`):** Aus `bewilligtW_monoton_exakt`. -/
+theorem bewilligtW_monoton : Grundlagen.WertungSchnittstelle.Monoton bewilligtW := bewilligtW_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `bewilligtW`):** Aus `bewilligtW_monoton_exakt`. -/
+theorem bewilligtW_exakt : Grundlagen.WertungSchnittstelle.Exakt bewilligtW := bewilligtW_monoton_exakt.2
+
+/-- **Beispiel (Sicht `bewilligtW`, jeder Ausgang):** Bei Verwechslungsgefahr (Z 11) mit besonders gewichtigen Gründen `ja` wird
+    bewilligt (`ja`), mit `nein` nicht (`nein`), bei offener Wertung hängt die Antwort daran (`offen`, wie `entscheide`). Kommt zur
+    Verwechslungsgefahr ein weiteres Hindernis (mehrere Namen, Kindeswohl) hinzu, wird in beiden Verfeinerungen nicht bewilligt:
+    `entscheide` sagt `gewichtigeGruendeOffen`, die Sicht aber `nein`. -/
+theorem bewilligtW_beispiele :
+    bewilligtW { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, gewichtigeGruende := .ja } } = .ja ∧
+    bewilligtW { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, gewichtigeGruende := .nein } } = .nein ∧
+    bewilligtW { zugehoerigkeit := .staatsbuerger, gruende := [.z11], hindernisse := { verwechslung := true } } = .offen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, mehrereNamen := true } } = .gewichtigeGruendeOffen ∧
+    bewilligtW { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, mehrereNamen := true } } = .nein ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, kindeswohlAbtraeglich := true } } = .gewichtigeGruendeOffen ∧
+    bewilligtW { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, kindeswohlAbtraeglich := true } } = .nein ∧
+    bewilligtW { zugehoerigkeit := .staatsbuerger, gruende := [.z11, .z5], hindernisse := { verwechslung := true } } = .ja := by
+  decide
 
 /-- **Beispiel (offene Wertung, AP 209c):** Bei Verwechslungsgefahr (Z 11) und der Voreinstellung (besonders gewichtige Gründe
     offen) ist die Entscheidung offen; mit `nein` wird versagt (Z 5), mit `ja` bewilligt. Ohne Verwechslungsgefahr spielt die Wertung
