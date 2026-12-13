@@ -26,6 +26,13 @@ theorem frage_ratenplan_b_rohbau :
     pruefen (gesichert .b 30000000 15000000 .rohbauDach) = .ueberschritten ∧
     pruefen (gesichert .b 30000000 12000000 .rohbauDach) = .eingehalten := by decide
 
+open BTVG.Ratenplan in
+/-- **Frage:** Wir kaufen eine Wohnung um 300 000 Euro nach Ratenplan B, die Sicherung liegt vor. Rohbau, Dach und Rohinstallationen sind fertig, die Fassade noch nicht. Der Bauträger verlangt, dass wir bis jetzt insgesamt 180 000 Euro gezahlt haben. Ist das zulässig?
+    **Antwort:** Ja. Nach Ratenplan B sind bis zur Fertigstellung der Rohinstallationen höchstens 10, 30 und 20, zusammen 60 vom Hundert des Preises fällig (§ 10 Abs 2 Z 2 lit a bis c BTVG), bei 300 000 Euro also genau 180 000 Euro; ein Cent mehr wäre verfrüht. Annahme: Die Abschnitte sind der Reihe nach abgeschlossen (Baubeginn auf Grund einer rechtskräftigen Baubewilligung eingeschlossen) und es gibt keine Garantie nach lit g (die betrifft nur den Rest). -/
+theorem frage_ratenplan_b_rohinstallationen :
+    pruefen (gesichert .b 30000000 18000000 .rohinstallationen) = .eingehalten ∧
+    pruefen (gesichert .b 30000000 18000001 .rohinstallationen) = .ueberschritten := by decide
+
 open BTVG.Ruecktritt in
 /-- **Frage:** Den Vertragsentwurf mit allen Angaben und die Belehrung über den Rücktritt habe ich erst 30 Tage nach Vertragsschluss schriftlich bekommen. Kann ich am 50. Tag nach Vertragsschluss noch zurücktreten?
     **Antwort:** Nein. Die Rücktrittsfrist von 14 Tagen beginnt zwar erst mit dem Erhalt, aber das Recht erlischt spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Am 42. Tag ginge es noch (Zählung nach § 902 ABGB). Ob es am 43. bis 46. Tag noch geht, hängt davon ab, ob der 42. Tag ein Samstag, Sonntag oder Feiertag ist (dann rückt das Ende nach Art 5 des Fristenübereinkommens auf den nächsten Werktag); ohne Kalender (`pruefen`) kennt das Modell den Wochentag nicht und sagt `offen`, mit Kalender entscheidet `BTVG.Ruecktritt.pruefenKalender`. -/

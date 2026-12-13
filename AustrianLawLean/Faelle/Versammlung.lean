@@ -25,13 +25,19 @@ Art 12 StGG („Die österreichischen Staatsbürger“, `StGG/Grundrechte.lean`)
 1953 liefert nur die gesetzliche Grundlage.
 
 **Wertungen (AGENTS.md 3.2, seit 10. 12. 2026).** Was eine Auslegung oder Abwägung verlangt, ist eine `Wertung` mit der Voreinstellung
-`offen`: ob die Versammlung friedlich ist (`friedlich`, Schutzbereich), ob sie die öffentliche Sicherheit oder das öffentliche Wohl
-gefährdet (`gefaehrdung`, § 6 Abs 1 VersG), ob die Untersagung das genannte Ziel tatsächlich verfolgt (`zielVerfolgt`) und ob sie
+`offen`: ob die Versammlung friedlich ist (`friedlich`, Schutzbereich), ob ihr Zweck den Strafgesetzen zuwiderläuft
+(§ 6 Abs 1 erster Fall VersG), ob sie die öffentliche Sicherheit oder das öffentliche Wohl
+gefährdet (`gefaehrdung`, § 6 Abs 1 zweiter Fall VersG), ob die Untersagung das genannte Ziel tatsächlich verfolgt (`zielVerfolgt`) und ob sie
 verhältnismäßig ist (`verhaeltnismaessig`). Die Fälle unten entscheiden diese Wertungen ausdrücklich nach dem Sachverhalt (siehe die
 Docstrings von `hauptfall`, `varianteB`); lässt man sie offen, ist auch das Ergebnis offen (`offene_wertungen`, `Ergebnis.offen`), nie
 „gerechtfertigt“. Ein feststehender Mangel schlägt dabei die offenen Wertungen: Ist die Untersagung unverhältnismäßig, steht die
 Verletzung auch bei offener Gefährdung fest. Mit den ausdrücklich gesetzten Wertungen liefern alle Sätze des Falls dasselbe wie vor der Umstellung
 (verglichen für alle 3360 Kombinationen der Eingaben mit je fünf Ergebnissen).
+
+**Keine stillen Voreinstellungen mehr (Paket H3, #573).** Der Zweck ist eine Wertung, das genannte Ziel hat keine Voreinstellung, das
+wirkungslose Feld für die Störung ist entfallen. Nach VfGH E118/2025 (Rechtssatz) durfte das Verwaltungsgericht „mit
+hinreichender Sicherheit zur Prognose gelangen, dass ihr Zweck den Strafgesetzen zuwidergelaufen wäre“, aus mehreren Umständen: eine Prognose, keine
+bloße Tatsache.
 
 * **Hauptfall: Störung allein trägt keine Untersagung (`stoerung_allein_genuegt_nicht`,
   `hauptfall_verletzt`):** § 6 Abs 1 VersG nennt zwei Gründe, nämlich Zweck gegen die Strafgesetze und
@@ -106,10 +112,6 @@ Judikatur (VfGH, abgefragt mit `ris.py judikatur "EMRK Art11" --gericht Vfgh`): 
 * Die Abwägung selbst (die Wertung `verhaeltnismaessig` ist eine Eingabe); die Prognose, ob eine Gefährdung der
   öffentlichen Sicherheit droht (die Wertung `gefaehrdung`); die Frage, ob eine Versammlung „friedlich“
   ist (Schutzbereich, die Wertung `friedlich`) und ob die Untersagung das genannte Ziel tatsächlich verfolgt (`zielVerfolgt`).
-  Der Zweck gegen die Strafgesetze (`zweckStrafgesetzwidrig`, Voreinstellung `false`) und das genannte Ziel (`genanntesZiel`, Voreinstellung `none`) sind
-  `Bool` bzw. `Option` mit Voreinstellung und **entscheiden still mit**: Wer sie nicht angibt, nimmt „kein strafgesetzwidriger Zweck“ und „kein Ziel genannt“ an, und ist
-  `friedlich` entschieden (`ja`), ergibt schon das `verletzt` (ohne genanntes Ziel: `keinLegitimesZiel`). Ob der Zweck strafgesetzwidrig ist, ist eine
-  Auslegung und müsste eine Wertung werden (Befund des Reviews vom 10. 12. 2026; Folgearbeit, siehe Issue-Kandidaten im Review).
 * Der Fall behandelt die Untersagung vor Beginn. Die Beschränkung während der Versammlung und die
   Auflösung sind ähnlich, hier aber nicht ausgeführt.
 
@@ -120,23 +122,20 @@ namespace AustrianLawLean.Faelle.Versammlung
 
 open EMRK.Eingriff StGG.Grundrechte Grundlagen.Wertung
 
-/-- Die geplante Versammlung. Die Wertungen (`gefaehrdung`, `friedlich`, `zielVerfolgt`, `verhaeltnismaessig`) haben die
+/-- Die geplante Versammlung. Die Wertungen (`gefaehrdung`, `friedlich`, `zielVerfolgt`, `verhaeltnismaessig` und der Zweck) haben die
     Voreinstellung `Wertung.offen`: Wer sie nicht angibt, entscheidet nichts. -/
 structure Versammlung where
   /-- Stunden zwischen dem Einlangen der Anzeige und dem Beginn (§ 2 Abs 1 VersG). -/
   stundenVorherAngezeigt : Nat
-  /-- Der Zweck läuft den Strafgesetzen zuwider (§ 6 Abs 1 erster Fall VersG): Tatsache aus dem Sachverhalt. -/
-  zweckStrafgesetzwidrig : Bool := false
+  /-- Der Zweck läuft den Strafgesetzen zuwider (§ 6 Abs 1 erster Fall VersG): Prognose, Wertung. -/
+  zweckStrafgesetzwidrig : Wertung := .offen
   /-- Die Abhaltung gefährdet die öffentliche Sicherheit oder das öffentliche Wohl (§ 6 Abs 1
       zweiter Fall VersG): unbestimmter Rechtsbegriff, Wertung. -/
   gefaehrdung : Wertung := .offen
-  /-- Die Versammlung stört (Verkehr, Lärm, Belästigung), ohne dass dies eine Gefährdung im Sinn
-      von § 6 ist. Dieses Merkmal hat in § 6 VersG keine Entsprechung. -/
-  stoerung : Bool := false
   /-- Die Versammlung ist friedlich (Art 11 Abs 1 EMRK): Schutzbereich, Wertung. -/
   friedlich : Wertung := .offen
-  /-- Das Ziel, auf das die Behörde die Untersagung stützt. -/
-  genanntesZiel : Option Ziel := none
+  /-- Das Ziel, auf das die Behörde die Untersagung stützt (`none`: keines). -/
+  genanntesZiel : Option Ziel
   /-- Dient die Untersagung tatsächlich dem genannten Ziel (legitimes Ziel; bei Art 12 StGG: öffentliches Interesse)? Wertung. -/
   zielVerfolgt : Wertung := .offen
   /-- Die Abwägung: die Untersagung ist zur Erreichung des Ziels zwingend notwendig (ultima ratio).
@@ -149,7 +148,7 @@ def angezeigtRechtzeitig (v : Versammlung) : Bool := decide (48 ≤ v.stundenVor
 /-- § 6 Abs 1 VersG: Untersagungsgrund (Zweck gegen die Strafgesetze oder Gefährdung); mit offener Gefährdung nur dann entschieden,
     wenn der Zweck strafgesetzwidrig ist (Kleene-„oder“). -/
 def untersagungsgrundParagraph6 (v : Versammlung) : Wertung :=
-  Wertung.oder (Wertung.ofBool v.zweckStrafgesetzwidrig) v.gefaehrdung
+  Wertung.oder v.zweckStrafgesetzwidrig v.gefaehrdung
 
 /-- § 13 Abs 1 VersG: die Versammlung wird gegen die Vorschriften des Gesetzes veranstaltet; im
     Modell nur die versäumte Anzeige (§ 2 Abs 1). -/
@@ -181,17 +180,16 @@ def pruefeArt12 (staatsbuerger : Bool) (v : Versammlung) : Ergebnis :=
 /-- Hauptfall: 72 Stunden vorher angezeigt, nur Störung, Behörde nennt die Ordnung als Ziel, Abwägung zugunsten der Versammlung
     (Untersagung nicht notwendig). **Angenommene Wertungen (Sachverhalt des Falls):** friedlich, keine Gefährdung der öffentlichen
     Sicherheit (der Fall sagt, die Behörde behaupte sie nicht; das Modell nimmt daraus an, dass sie nicht vorliegt), das genannte Ziel wird
-    tatsächlich verfolgt, die Untersagung ist nicht verhältnismäßig. **Angenommene Tatsache (Voreinstellung):** kein Zweck gegen die
-    Strafgesetze (`zweckStrafgesetzwidrig` hat die Voreinstellung `false`; der Fall sagt, ein solcher werde nicht behauptet). -/
+    tatsächlich verfolgt, die Untersagung ist nicht verhältnismäßig, kein Zweck gegen die Strafgesetze (nicht behauptet; angenommen: liegt nicht vor). -/
 def hauptfall : Versammlung :=
-  { stundenVorherAngezeigt := 72, stoerung := true, genanntesZiel := some .aufrechterhaltungDerOrdnung,
+  { stundenVorherAngezeigt := 72, zweckStrafgesetzwidrig := .nein, genanntesZiel := some .aufrechterhaltungDerOrdnung,
     gefaehrdung := .nein, friedlich := .ja, zielVerfolgt := .ja, verhaeltnismaessig := .nein }
 
 /-- Variante B: konkrete Gefährdung der öffentlichen Sicherheit; Untersagung als letztes Mittel. **Angenommene Wertungen:**
     friedlich, Gefährdung, das Ziel wird verfolgt, die Untersagung ist verhältnismäßig. Die erwartete Gewalt geht dabei **nicht von den
     Teilnehmern** aus: Sonst wäre die Versammlung nicht „friedlich“ im Sinn des Art 11 Abs 1 EMRK und der Schutzbereich entfiele (ein `nein` bei
-    `friedlich` gibt `nichtBetroffen`, siehe das Beispiel zur Nichtleerheit am Ende der Datei). Auch hier gilt die Voreinstellung `false` für
-    `zweckStrafgesetzwidrig`. -/
+    `friedlich` gibt `nichtBetroffen`, siehe das Beispiel zur Nichtleerheit am Ende der Datei). Der Zweck bleibt offen: Bei
+    entschiedener Gefährdung ist der Grund ohnehin `ja`. -/
 def varianteB : Versammlung :=
   { stundenVorherAngezeigt := 72, gefaehrdung := .ja, genanntesZiel := some .oeffentlicheSicherheit,
     friedlich := .ja, zielVerfolgt := .ja, verhaeltnismaessig := .ja }
@@ -205,7 +203,7 @@ def varianteC : Versammlung :=
     strafgesetzwidriger Zweck noch eine Gefährdung vor, fehlt die gesetzliche Grundlage, gleich ob die
     Versammlung stört, welches Ziel die Behörde nennt und wie die Abwägung ausfiele (auch wenn sie offen ist). Der Eingriff ist
     dann nach Art 11 EMRK verletzt. -/
-theorem stoerung_allein_genuegt_nicht (v : Versammlung) (hz : v.zweckStrafgesetzwidrig = false)
+theorem stoerung_allein_genuegt_nicht (v : Versammlung) (hz : v.zweckStrafgesetzwidrig = .nein)
     (hg : v.gefaehrdung = .nein) (ha : 48 ≤ v.stundenVorherAngezeigt) (hf : v.friedlich = .ja) :
     pruefeArt11 v = .verletzt .keineGesetzlicheGrundlage := by
   simp [pruefeArt11, pruefe, mangel?, sachverhaltEmrk, gesetzlicheGrundlage, untersagungsgrundParagraph6,
@@ -300,9 +298,11 @@ theorem offene_wertungen :
     pruefeArt12 true { hauptfall with gefaehrdung := .offen, verhaeltnismaessig := .ja } = .offen .gesetzlicheGrundlage := by
   decide
 
-/-- Nur mit den Voreinstellungen (alle Wertungen offen) entscheidet der Fall nichts: Der Schutzbereich ist offen. Das gilt nur, solange
-    `friedlich` offen ist: Die Voreinstellungen der Tatsachen (`genanntesZiel` ist `none`, `zweckStrafgesetzwidrig` ist `false`) entscheiden
-    mit: Ist `friedlich` entschieden (`ja`), ist das Ergebnis schon `verletzt` (kein Ziel genannt). -/
-example : pruefeArt11 { stundenVorherAngezeigt := 72 } = .offen .schutzbereich := by decide
+/-- Mit den Voreinstellungen der Wertungen und ohne genanntes Ziel entscheidet der Fall nichts: Der Schutzbereich ist offen. -/
+example : pruefeArt11 { stundenVorherAngezeigt := 72, genanntesZiel := none } = .offen .schutzbereich := by decide
+
+/-- **Der Zweck ist eine Wertung (#573):** Ist er `ja`, trägt er den Grund allein, auch bei verneinter Gefährdung. -/
+theorem zweck_ist_wertung : untersagungsgrundParagraph6 { hauptfall with zweckStrafgesetzwidrig := .ja } = .ja := by
+  decide
 
 end AustrianLawLean.Faelle.Versammlung

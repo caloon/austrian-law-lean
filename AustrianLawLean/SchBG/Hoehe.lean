@@ -206,6 +206,12 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
 * **Absetzbetrag und Freibetrag an ihren Grenzen (`absetzbetrag_grenze`, `freibetrag_gedeckelt`):** Ein Kind
   mit 2 425 Euro eigenem Einkommen behält den vollen Absetzbetrag, jeder Cent darüber mindert ihn; der
   Freibetrag nach Abs 10 ist durch die Einkünfte aus nichtselbständiger Arbeit gedeckelt.
+* **Die Beträge stehen Zeile für Zeile im Text (`betraege_nach_verordnung`, `erhoehungen_genau`, `bausteine_2025`):** Alle 22
+  Beträge des Gesetzes und der beiden Verordnungen sind gegen die Ziffern der Verordnungen abgeschrieben; die Erhöhungen
+  nach Abs 2 und 3 (1 965 und 2 176 Euro, 2025/26: 1 913 und 2 119 Euro) sind einzeln und zusammen festgehalten, mit einem
+  erheblich behinderten Kind rechnet das Modell die Hälfte von 2 176 Euro zusätzlich (`behindertes_kind_beihilfe`); Eltern
+  und Ehegatte mindern zugleich (`eltern_und_ehegatte`); die Bausteine der Verordnung 2025 sind je an ihrer Grenze
+  festgehalten.
 
 **Annahmen (Lesarten):** (1) Stehen Schul- und Heimbeihilfe zu, wird jede für sich gerechnet und gerundet, und
 jede trägt die Hälfte der Erhöhungen „insgesamt“ (Abs 2, 3; so rechnet BVwG W128 2235160-2). Wie die
@@ -391,6 +397,33 @@ def Betraege.staffelStimmig (b : Betraege) : Bool :=
 theorem staffel_stimmig :
     betraegeGesetz.staffelStimmig = true ∧ betraege2025.staffelStimmig = true ∧
     betraege2026.staffelStimmig = true := by decide +kernel
+
+/-- Die Beträge in der Reihenfolge der Ziffern der Verordnung 2026 und 2025 (Z 2, dann Z 6 bis 26 des Art. 1: Grundbetrag der
+    Schulbeihilfe, der Heimbeihilfe, Fahrtkostenbeihilfe, die beiden Erhöhungen, die Freigrenze der eigenen Bemessungsgrundlage,
+    die Staffel, die Freigrenze des Ehegatten, die fünf Absetzbeträge samt Einkommensgrenze, die drei Freibeträge).
+    Hilfsdefinition (ausgewiesen); die Zeilen Z 3 bis 5 (§ 10 Abs 1a) stehen in `SchBG/Besondere.lean`, Z 1 (§ 4 Abs 4) und
+    Z 27 (§ 20a) sind nicht modelliert. -/
+def Betraege.inVerordnungsreihenfolge (b : Betraege) : List Nat :=
+  [b.grundSchul, b.grundHeim, b.fahrtkosten, b.erhoehungAbs2, b.erhoehungAbs3, b.eigenFreigrenze, b.bis0, b.breite10,
+    b.bis10, b.breite15und20, b.bis15, b.bis20, b.ehegattenFreigrenze, b.absetzVorschule, b.absetzBis8, b.absetzNach8,
+    b.absetzAuswaertsOderStudium, b.absetzBehindert, b.absetzEinkommensgrenze, b.freiNichtselbst,
+    b.freiNichtselbstAllein, b.freiNurNichtselbst]
+
+/-- **Die Beträge gegen den Text (ausgewiesen: Abschrift, Z für Z):** Alle 22 Beträge von `betraegeGesetz` stehen so im Text
+    der §§ 9, 11, 11a, 12; alle von `betraege2025` sind die „mit“-Beträge der Verordnung 2025, Art. 1 Z 2, 6 bis 26, alle von
+    `betraege2026` die „mit“-Beträge der Verordnung 2026, Art. 1 Z 2, 6 bis 26 (jeweils im Kopf zitiert; die „statt“-Beträge
+    der Verordnung 2026 sind die der Verordnung 2025). Jede Vertauschung zweier Felder und jede Abweichung um einen Euro
+    fällt hier auf. -/
+theorem betraege_nach_verordnung :
+    betraegeGesetz.inVerordnungsreihenfolge =
+      [1520, 1856, 142, 1576, 1746, 2810, 8426, 1686, 10112, 2247, 12359, 14606, 5730, 3282, 4010, 5336, 6676, 2700, 1944,
+        2415, 3427, 2192] ∧
+    betraege2025.inVerordnungsreihenfolge =
+      [1845, 2254, 173, 1913, 2119, 3411, 10230, 2047, 12277, 2728, 15005, 17733, 6956, 3984, 4869, 6478, 8104, 3278, 2361,
+        2932, 4161, 2661] ∧
+    betraege2026.inVerordnungsreihenfolge =
+      [1895, 2315, 178, 1965, 2176, 3503, 10506, 2102, 12608, 2802, 15410, 18212, 7144, 4092, 5000, 6653, 8323, 3367, 2425,
+        3011, 4273, 2733] := by decide
 
 /-! ## Zumutbare Unterhaltsleistung der Eltern (§ 12 Abs 6)
 
@@ -720,6 +753,53 @@ theorem ehegatten_freigrenze :
     ehegattenVerminderung betraege2026 714400 = 0 ∧ ehegattenVerminderung betraege2026 714401 = 30 := by
   decide +kernel
 
+/-- **Die Erhöhungen genau (§ 12 Abs 2 und 3):** Die Erhöhung „insgesamt“ ist 1 576 Euro im Gesetzestext, 1 913 Euro (2025/26)
+    und 1 965 Euro (2026/27) bei einem Erhöhungsgrund, die für ein erheblich behindertes Kind 1 746, 2 119 und 2 176 Euro,
+    beide zusammen 3 322, 4 032 und 4 141 Euro; ohne Grund und ohne Behinderung nichts. Die Rundung der halbierten Erhöhung
+    (`halbe_erhoehung_gerundet`) verdeckt einen Euro, daher hier die Summe selbst. -/
+theorem erhoehungen_genau :
+    erhoehungEuro betraegeGesetz (ohneEinkommen .schul (some .elternVerstorben)) = 1576 ∧
+    erhoehungEuro betraegeGesetz { ohneEinkommen .schul none with behindert := true } = 1746 ∧
+    erhoehungEuro betraegeGesetz { ohneEinkommen .schul (some .elternVerstorben) with behindert := true } = 3322 ∧
+    erhoehungEuro betraege2025 (ohneEinkommen .schul (some .elternVerstorben)) = 1913 ∧
+    erhoehungEuro betraege2025 { ohneEinkommen .schul none with behindert := true } = 2119 ∧
+    erhoehungEuro betraege2025 { ohneEinkommen .schul (some .elternVerstorben) with behindert := true } = 4032 ∧
+    erhoehungEuro betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) = 1965 ∧
+    erhoehungEuro betraege2026 { ohneEinkommen .schul none with behindert := true } = 2176 ∧
+    erhoehungEuro betraege2026 { ohneEinkommen .schul (some .elternVerstorben) with behindert := true } = 4141 ∧
+    erhoehungEuro betraege2026 (ohneEinkommen .schul none) = 0 := by decide +kernel
+
+/-- **Erheblich behindertes Kind in der Beihilfe (§ 12 Abs 3, 2026/27):** Steht nur die Schulbeihilfe oder nur die
+    Heimbeihilfe zu und ist das Kind erheblich behindert (kein Erhöhungsgrund nach Abs 2), zählt die Hälfte von 2 176 Euro,
+    1 088 Euro: 1 895 + 1 088 = 2 983 Euro Schulbeihilfe und 2 315 + 1 088 = 3 403 Euro Heimbeihilfe. Mit einem Erhöhungsgrund
+    dazu die Hälfte von 4 141 Euro, 2 070,50 Euro, 3 965,50 Euro Schulbeihilfe, gerundet 3 966 Euro; stehen beide zu, ist es
+    die Summe der beiden je für sich gerundeten Beihilfen (3 966 + 4 386 Euro). -/
+theorem behindertes_kind_beihilfe :
+    betragEuro betraege2026 { ohneEinkommen .schul none with behindert := true } = 2983 ∧
+    betragEuro betraege2026 { ohneEinkommen .heim none with behindert := true } = 3403 ∧
+    betragEuro betraege2026 { ohneEinkommen .schul (some .elternVerstorben) with behindert := true } = 3966 ∧
+    betragEuro betraege2026 { ohneEinkommen (.beide .jeZurHaelfte) (some .elternVerstorben) with behindert := true } =
+      3966 + 4386 := by decide +kernel
+
+/-- **Die Bausteine mit den Beträgen der Verordnung 2025 (Schuljahr 2025/26, jede Grenze beidseitig):** Absetzbeträge der
+    vier Kategorien (3 984, 4 869, 6 478, 8 104 Euro) und für das behinderte Kind (3 984 + 3 278 Euro), Einkommensgrenze
+    2 361 Euro, Freigrenzen 3 411 Euro (doppelt 6 822) und 6 956 Euro, Freibeträge 2 932, 4 161 und 2 661 Euro samt Deckel,
+    Staffel bis 10 230 und über 17 733 Euro. Bindet die 2025er Felder, die der Fall 2025 (`fall_neunte_schulstufe` in
+    `Faelle/Schulbeihilfe.lean`) nicht berührt. -/
+theorem bausteine_2025 :
+    absetzbetrag betraege2025 .vorschule false 0 = 398400 ∧ absetzbetrag betraege2025 .bis8 false 0 = 486900 ∧
+    absetzbetrag betraege2025 .nach8 false 0 = 647800 ∧ absetzbetrag betraege2025 .auswaertsOderStudium false 0 = 810400 ∧
+    absetzbetrag betraege2025 .vorschule true 0 = 726200 ∧
+    absetzbetrag betraege2025 .nach8 false 236100 = 647800 ∧ absetzbetrag betraege2025 .nach8 false 236101 = 647799 ∧
+    eigeneVerminderung betraege2025 682200 = 0 ∧ eigeneVerminderung betraege2025 682201 = 50 ∧
+    ehegattenVerminderung betraege2025 695600 = 0 ∧ ehegattenVerminderung betraege2025 695601 = 30 ∧
+    freibetrag betraege2025 false 559300 false true = 559300 ∧ freibetrag betraege2025 false 559200 false true = 559200 ∧
+    freibetrag betraege2025 false 4000000 false true = 559300 ∧ freibetrag betraege2025 true 300000 false true = 266100 ∧
+    freibetrag betraege2025 false 4000000 true false = 416100 ∧ freibetrag betraege2025 false 4000000 false false = 293200 ∧
+    elternstaffel betraege2025 1023000 = 0 ∧ elternstaffel betraege2025 1023001 = 10 ∧
+    elternstaffel betraege2025 1773300 - elternstaffel betraege2025 1773299 = 20 ∧
+    elternstaffel betraege2025 1773301 - elternstaffel betraege2025 1773300 = 25 := by decide +kernel
+
 /-! ### Wirkung des Elterneinkommens -/
 
 /-- Fall mit Eltern in Wohngemeinschaft und sonst nichts. -/
@@ -745,6 +825,17 @@ theorem verminderungsFaktor_werte (a : Art) : verminderungsFaktor a = 1 ∨ verm
   · cases l
     · exact Or.inl rfl
     · exact Or.inr rfl
+
+/-- **Eltern und Ehegatte zugleich (§ 12 Abs 5 Z 1 und 3, Abs 8; 2026/27):** Lebt ein Schüler mit seinen Eltern (kein Grund
+    nach Abs 2 Z 2 bis 4) und hat einen Ehegatten mit Einkünften, mindern beide: Eltern mit 15 000 Euro Bemessungsgrundlage
+    569 Euro, Ehegatte mit 10 000 Euro 30 % von 2 856 Euro, 856,80 Euro; nur die Schulbeihilfe, jeweils die Hälfte:
+    1 895 − 284,50 − 428,40 = 1 182,10 Euro, gerundet 1 182 Euro. Ohne den Ehegatten wären es 1 610,50 Euro, gerundet
+    1 611 Euro, ohne die Eltern 1 466,60 Euro, gerundet 1 467 Euro. -/
+theorem eltern_und_ehegatte :
+    betragEuro betraege2026 { elternFall .schul 1500000 with ehegattenBemessungsgrundlage := 1000000 } = 1182 ∧
+    betragEuro betraege2026 (elternFall .schul 1500000) = 1611 ∧
+    betragEuro betraege2026 { elternFall .schul 0 with ehegattenBemessungsgrundlage := 1000000 } = 1467 := by
+  decide +kernel
 
 /-- **Satz (Grenzrate einer Beihilfe, Beträge 2026/27, nur Elterneinkommen):** Für jede Beihilfe und jede
     Bemessungsgrundlage der Eltern gilt: d Cent mehr senken das Doppelte der Beihilfe vor der Rundung um höchstens

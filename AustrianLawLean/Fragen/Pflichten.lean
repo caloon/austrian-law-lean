@@ -53,7 +53,8 @@ open ABGB.Verzug in
     § 918 Abs 1 ABGB vor?
     **Antwort:** Nein. Er hat in der Nachfrist geleistet; im Modell sind dann die Voraussetzungen nicht erfüllt (`nachholung_in_nachfrist_vermeidet_ruecktritt`). Leistet er
     erst am 21. April, ist die Nachfrist fruchtlos abgelaufen und die Voraussetzungen sind erfüllt (im Modell): Eine zu späte Leistung heilt nicht. Ob die Nachfrist
-    „angemessen“ war und ob der Rücktritt angedroht wurde, sind in diesem Beispiel angenommene Wertungen. -/
+    „angemessen“ war und ob der Rücktritt angedroht wurde, sind in diesem Beispiel angenommene Wertungen. Die Nachfrist wurde nach dem Ende der Leistungszeit gesetzt; eine
+    früher gesetzte zählt im Modell nicht (Ergebnis `offen`, `vorzeitige_nachfrist_nie_ja`). -/
 theorem frage_nachholung_in_nachfrist :
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis, ⟨⟨2027, 4, 20⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .nein ∧
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis, ⟨⟨2027, 4, 21⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .ja := by

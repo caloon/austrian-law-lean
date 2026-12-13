@@ -148,10 +148,10 @@ theorem haupt_beide_grundrechte :
   decide
 
 /-- Brücke zu Fall 7.2: Bei rechtzeitiger Anzeige, ohne strafgesetzwidrigen Zweck und ohne politische Tätigkeit von
-    Drittstaatsangehörigen stimmt die gesetzliche Grundlage der Untersagung in Fall 7.2 mit der Grundlage nach
+    Drittstaatsangehörigen stimmt die Grundlage der Untersagung in Fall 7.2 mit der Grundlage nach
     `Untersagung.untersagung` überein: Der Fall wiederholt keine Wertung, sondern nutzt die Bausteine. -/
 theorem bruecke_fall_7_2 (g : Wertung) :
-    Faelle.Versammlung.gesetzlicheGrundlage { stundenVorherAngezeigt := 72, gefaehrdung := g } =
+    Faelle.Versammlung.gesetzlicheGrundlage { Faelle.Versammlung.hauptfall with gefaehrdung := g } =
       (untersagung { zweckStrafgesetzwidrig := .nein, gefaehrdung := g,
                      politischeTaetigkeitDrittstaat := .nein }).alsGrundlage := by
   cases g <;> rfl

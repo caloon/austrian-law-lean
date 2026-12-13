@@ -160,7 +160,9 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
 * **Zusatzsicherheit in der Sicherung:** Das Modell zählt die Zusatzsicherheit des § 9 Abs 4 zu den „Sicherungen des Erwerbers“
   im Sinn des § 7 Abs 4; fehlt sie, wo sie erforderlich ist, ist `sicherungLiegtVor` falsch einzugeben.
 * **Vor Baubeginn (§ 10 Abs 3):** Ob der hohe Wert der Liegenschaft „eine ausreichende Sicherheit bietet“, ist eine Wertung
-  (`hoherWertReicht`), voreingestellt `offen`. Bei `ja` darf höchstens die erste Rate fällig werden.
+  (`hoherWertReicht`), voreingestellt `offen`. Bei `ja` darf höchstens die erste Rate fällig werden. Über der ersten
+  Rate ist es bei jeder Antwort `ueberschritten`, auch bei offener Wertung (feststehend schlägt offen,
+  `vor_baubeginn_feststehender_mangel`).
 * **Bezugspunkt der Prüfung:** `gezahltCent` kann verlangte oder schon gezahlte Beträge enthalten; „verfrüht“ im Sinn des § 14
   Abs 1 (RS0132450) ist nur eine Zahlung, die verlangte, aber nicht gezahlte Summe ist nur „nicht fällig“.
 * **Zinsenlauf (§ 14 Abs 1 mit RS0129152):** Ohne Fälligkeit zählt das Modell die Zinstage vom Zahlungstag bis zum
@@ -490,6 +492,19 @@ theorem vor_baubeginn :
     pruefen { muster .a 6000000 with erreicht := none, hoherWertReicht := .ja } = .eingehalten ∧
     pruefen { muster .a 6000001 with erreicht := none, hoherWertReicht := .ja } = .ueberschritten ∧
     pruefen { muster .a 1 with erreicht := none, hoherWertReicht := .nein } = .ueberschritten := by decide
+
+/-- **Feststehend schlägt offen (§ 10 Abs 3, Issue #777):** Vor Baubeginn und mit offener Wertung (`hoherWertReicht`) ist
+    jeder Betrag über der ersten Rate (Plan A: 15 %, Plan B: 10 % des Preises, bei 400 000 € also 60 000 € und 40 000 €)
+    `ueberschritten`, nicht `offen`: Mehr als die erste Rate ist vor Baubeginn nach beiden Antworten auf die Wertung nicht
+    fällig. Genau die erste Rate ist offen (je nach Wertung eingehalten oder überschritten), ein Cent mehr nicht mehr;
+    nichts zu zahlen ist eingehalten. -/
+theorem vor_baubeginn_feststehender_mangel :
+    pruefen { muster .a 6000001 with erreicht := none } = .ueberschritten ∧
+    pruefen { muster .a 6000000 with erreicht := none } = .offen ∧
+    pruefen { muster .b 4000001 with erreicht := none } = .ueberschritten ∧
+    pruefen { muster .b 4000000 with erreicht := none } = .offen ∧
+    pruefen { muster .b 1 with erreicht := none } = .offen ∧
+    pruefen { muster .b 0 with erreicht := none } = .eingehalten := by decide
 
 /-- Lesart zu § 10 Abs 2 lit g bei Garantie: zwischen 98 % und 100 % nach der Gesamtanlage entscheidet das Modell nicht (beide
     Kanten); vor der Gesamtanlage gilt auch mit Garantie der Höchstsatz (nach Bezugsfertigstellung in Plan B 89 %). -/

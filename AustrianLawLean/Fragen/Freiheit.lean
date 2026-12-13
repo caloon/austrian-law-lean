@@ -45,9 +45,9 @@ theorem frage_verwaltungsuebertretung_24_stunden :
     **Antwort:** Ja, wenn die Rechtswidrigkeit feststeht: Art 7 PersFrBVG gibt „Anspruch auf volle Genugtuung einschließlich des Ersatzes nicht vermögensrechtlichen Schadens“. Der Anspruch hängt nicht vom Verschulden ab, anders als § 1 Abs 1 AHG (OGH RS0037896 und RS0050017 sagen das zu Art 5 Abs 5 EMRK, im Amtshaftungsverfahren geltend zu machen; das Modell
     überträgt es auf Art 7, siehe die Spannung in `PersFrBVG.Genugtuung`). Ist die Rechtswidrigkeit noch offen, ist auch der Anspruch offen. Die Höhe rechnet das Modell nicht (Dauer und Intensität, RS0022442). -/
 theorem frage_rechtswidrige_festnahme :
-    PersFrBVG.Genugtuung.pruefe { rechtswidrig := .ja } = .anspruch PersFrBVG.Genugtuung.vollerUmfang ∧
+    PersFrBVG.Genugtuung.pruefe (.rechtswidrigkeit .ja) = .anspruch PersFrBVG.Genugtuung.vollerUmfang ∧
     PersFrBVG.Genugtuung.vollerUmfang.nichtVermoegen = true ∧
-    PersFrBVG.Genugtuung.pruefe { } = .offen ∧
+    PersFrBVG.Genugtuung.pruefe (.rechtswidrigkeit .offen) = .offen ∧
     AHG.Haftung.pruefe { vollziehung := true, rechtswidrig := true, verschulden := .keines, schadenCent := 100000, abwendbarCent := 0,
                          rechtsmittelErgriffen := true } = .keinVerschulden := by
   decide
@@ -56,8 +56,8 @@ theorem frage_rechtswidrige_festnahme :
     **Antwort:** Nein, wenn die Haft zunächst gesetzmäßig war und sich nur nachträglich als ungerechtfertigt herausstellt: Nach dem VfGH (G235/2015) ergibt sich weder aus Art 5 Abs 5 EMRK noch aus Art 7 PersFrBVG ein Anspruch auf Entschädigung nach einem Freispruch für eine zunächst gesetzmäßige Untersuchungshaft. Ein Anspruch nach dem Strafrechtlichen
     Entschädigungsgesetz ist davon getrennt und hier nicht modelliert. War die Haft schon rechtswidrig (etwa ohne Haftgrund), bleibt der Anspruch aus Art 7 (vorige Frage). -/
 theorem frage_freispruch_nach_uhaft :
-    PersFrBVG.Genugtuung.pruefe { rechtswidrig := .nein, nurNachtraeglichUngerechtfertigt := true } = .keinAnspruch .nurNachtraeglichUngerechtfertigt ∧
-    PersFrBVG.Genugtuung.pruefe { rechtswidrig := .ja } = .anspruch PersFrBVG.Genugtuung.vollerUmfang := by
+    PersFrBVG.Genugtuung.pruefe .nurNachtraeglichUngerechtfertigt = .keinAnspruch .nurNachtraeglichUngerechtfertigt ∧
+    PersFrBVG.Genugtuung.pruefe (.rechtswidrigkeit .ja) = .anspruch PersFrBVG.Genugtuung.vollerUmfang := by
   decide
 
 /-! ## Schulden und Haft -/

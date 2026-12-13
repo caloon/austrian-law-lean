@@ -155,9 +155,9 @@ theorem beschwerde_frist :
 
 /-- **Satz (verspätete Übergabe, Genugtuung):** Bei Variante B steht die Rechtswidrigkeit fest, der Anspruch auf volle Genugtuung besteht; bei Variante A bleibt die Rechtswidrigkeit aus der Frist offen (kein Anspruch aus diesem Grund). -/
 theorem verspaetet_genugtuung :
-    Genugtuung.pruefe { rechtswidrig := Genugtuung.rechtswidrigAusFrist (pruefeFrist uebergabeGericht festnahmeZeit uebergabeB .nein) } =
+    Genugtuung.pruefe (.rechtswidrigkeit (Genugtuung.rechtswidrigAusFrist (pruefeFrist uebergabeGericht festnahmeZeit uebergabeB .nein))) =
       .anspruch Genugtuung.vollerUmfang ∧
-    Genugtuung.pruefe { rechtswidrig := Genugtuung.rechtswidrigAusFrist (pruefeFrist uebergabeGericht festnahmeZeit uebergabeA .nein) } = .offen := by
+    Genugtuung.pruefe (.rechtswidrigkeit (Genugtuung.rechtswidrigAusFrist (pruefeFrist uebergabeGericht festnahmeZeit uebergabeA .nein))) = .offen := by
   decide
 
 end AustrianLawLean.Faelle.FestnahmeUndHaft

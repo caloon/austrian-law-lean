@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Verbot der Doppelbestrafung: Art 4 des 7. Zusatzprotokolls (mit VStG §§ 22 und 30)
@@ -38,6 +39,11 @@ Zitate:
 * **`verboten` genau dann, wenn alle Voraussetzungen `ja` und beide Ausnahmen `nein` sind** (`verboten_iff`). **Ein feststehendes `nein` bei einer Voraussetzung ergibt `nichtErfasst` und schlägt jedes `offen`** (`kein_voraussetzung_schlaegt_offen`); **eine feststehende Ausnahme schlägt `offen`** (`ausnahme_schlaegt_offen`). `offen` ist weder `verboten` noch „zulässig“.
 * **`nichtErfasst` und `ausgenommen` heißen nur:** Art 4 verbietet die zweite Verfolgung nicht; ob sie nach dem materiellen Recht und Art 6 EMRK zulässig ist, ist damit nicht gesagt. `zweiteVerfolgungZulaessig` ist eine Wertung: `ja` nur, wenn die VStG-Regel die Verfolgung erlaubt (`ja`) und Art 4 sie nicht verbietet (`nein`); **`offen` bleibt offen, nie `ja`** (`offen_nie_zulaessig`).
 * **`endgueltig` ist keine Wertung der Rechtsfrage, sondern eine Tatsachenregel** (`ja` oder `nein`): Eine Entscheidung ist endgültig, wenn keine ordentlichen Rechtsmittel mehr vorhanden sind, alle ergriffen wurden oder die Fristen ergebnislos verstrichen sind (E2917/2020); die Eingaben füllt der Aufrufer aus dem Fall.
+  **Bekannte und unbekannte Tatsachen (Paket H3, 13. 12. 2026, #629):** `endgueltig` rechnet mit drei `Bool` und ist für **bekannte** Tatsachen gedacht; ein `false` heißt dort »liegt nicht vor«
+  (etwa »die Rechtsmittelfrist läuft noch«), nicht »unbekannt«, und `endgueltig false false false` ergibt `nein` (damit `nichtErfasst`, das jedes `offen` schlägt). Wer eine der drei Tatsachen
+  nicht kennt, nimmt `endgueltigW` mit `Wertung`-Eingaben: Kleene-„oder“, `offen` bleibt `offen` (`endgueltigW_offen`), und bei bekannten Tatsachen gibt es dasselbe wie `endgueltig` (`endgueltigW_ofBool`).
+  Das Feld `Verfolgung.endgueltig` ist eine `Wertung` mit der Voreinstellung `offen` und nimmt beide Wege auf. Die Tatsachenregel selbst bleibt (kein `Wertung`-Feld für die Rechtsmittelumstände):
+  Sie ist eine Rechenregel nach VfGH E2917/2020, keine Auslegung.
 
 ## Befunde
 
@@ -119,6 +125,34 @@ theorem erklaerung_nicht_massgeblich :
 /-- Ist eine Entscheidung endgültig (res iudicata)? Nach VfGH E2917/2020: wenn keine ordentlichen Rechtsmittel mehr vorhanden sind, alle Rechtsmittel ergriffen wurden oder die Rechtsmittelfristen ergebnislos verstrichen sind. Die Revision an den VwGH und die Beschwerde an den VfGH zählen nicht als ordentliche Rechtsmittel. -/
 def endgueltig (keineOrdentlichenRechtsmittel alleErgriffen fristenVerstrichen : Bool) : Wertung :=
   Wertung.ofBool (keineOrdentlichenRechtsmittel || alleErgriffen || fristenVerstrichen)
+
+/-- Wie `endgueltig`, aber mit `Wertung` statt `Bool`: Ist eine der drei Tatsachen unbekannt (`offen`), bleibt die Endgültigkeit `offen`, solange keine andere sie schon begründet
+    (Kleene-„oder“: eine feststehende Tatsache genügt, VfGH E2917/2020). Für bekannte Tatsachen dasselbe wie `endgueltig` (`endgueltigW_ofBool`). -/
+def endgueltigW (keineOrdentlichenRechtsmittel alleErgriffen fristenVerstrichen : Wertung) : Wertung :=
+  Wertung.oder (Wertung.oder keineOrdentlichenRechtsmittel alleErgriffen) fristenVerstrichen
+
+/-- **Satz (Bool-Fassung und Wertungsfassung stimmen bei bekannten Tatsachen überein):** `endgueltigW` auf `Wertung.ofBool` der drei Eingaben ist `endgueltig`. -/
+theorem endgueltigW_ofBool (a b c : Bool) :
+    endgueltigW (Wertung.ofBool a) (Wertung.ofBool b) (Wertung.ofBool c) = endgueltig a b c := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-- **Satz (unbekannte Tatsache bleibt offen, beide Seiten):** Sind die beiden anderen Tatsachen `nein`, ist die Endgültigkeit bei unbekannter dritter `offen` (nicht `nein`, wie `endgueltig false false false`);
+    ist eine andere schon `ja`, ist sie `ja`, gleich wie die übrigen ausfallen (eine feststehende Tatsache schlägt `offen`); sind alle drei `nein`, ist sie `nein`. -/
+theorem endgueltigW_offen :
+    endgueltigW .nein .nein .offen = .offen ∧ endgueltigW .nein .offen .nein = .offen ∧ endgueltigW .offen .nein .nein = .offen ∧
+    endgueltigW .nein .offen .ja = .ja ∧ endgueltigW .offen .offen .ja = .ja ∧ endgueltigW .ja .offen .offen = .ja ∧
+    endgueltigW .nein .nein .nein = .nein := by decide
+
+open AustrianLawLean.Grundlagen.WertungSchnittstelle in
+/-- **Satz (Monotonie und Exaktheit, `endgueltigW`):** Entscheidet man unbekannte Tatsachen, verfeinert sich die Endgültigkeit, und sie ist genau dann offen, wenn zwei Entscheidungen der
+    unbekannten Tatsachen `ja` und `nein` ergeben (jede Eingabe kommt einmal vor: `Exakt.prod_oder`). -/
+theorem endgueltigW_monoton_exakt :
+    Monoton (fun p : (Wertung × Wertung) × Wertung => endgueltigW p.1.1 p.1.2 p.2) ∧
+    Exakt (fun p : (Wertung × Wertung) × Wertung => endgueltigW p.1.1 p.1.2 p.2) :=
+  ⟨fun _ _ h => Wertung.oder_mono (Wertung.oder_mono h.1.1 h.1.2) h.2,
+   Exakt.prod_oder (f := fun q : Wertung × Wertung => Wertung.oder q.1 q.2) (g := fun w : Wertung => w)
+     (fun _ => ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩) (fun _ => Wertung.verfeinert_refl _)
+     oder_exakt exakt_wertung⟩
 
 /-- **Satz (Grenze der Endgültigkeit, beide Seiten):** Mit offener Frist und ohne ergriffenes Rechtsmittel ist die Entscheidung nicht endgültig; sobald die Frist ergebnislos verstrichen ist, ist sie es. -/
 theorem endgueltig_grenze :

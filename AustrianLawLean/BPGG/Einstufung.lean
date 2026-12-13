@@ -1,6 +1,7 @@
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Pflegegeld: Hilfe, Erschwerniszuschlag und Mindesteinstufung (§§ 4, 4a BPGG, EinstV)
@@ -199,6 +200,11 @@ Kind von zwei Jahren: `mindestWortlaut` ergibt Stufe 4, `mindestAus` keine Minde
   Stufen 5 bis 7 aber fest Stufe 4 (`offen_beispiele`). In der Sprache von `Grundlagen.WertungSchnittstelle`: Die Einstufung
   ist monoton und exakt in den drei Wertungen (`einstufen_monoton`, `einstufen_exakt`), offen also genau dann, wenn zwei
   Entscheidungen der Wertungen verschiedene Stufen ergeben.
+* **Sicht über beide Lesarten der Blindheit (Paket I, `blindW`, `blindLesarten`, `sehNrLesarten`):** `blindW` ist `ja`, wenn Dezimalzahl und Bruch (`blind`, `blindBruch`) beide
+  »blind« sagen, `nein`, wenn beide nicht, `offen`, wenn sie verschieden ausgehen (`blindW_offen_gdw`); die Mindeststufe nach dem Sehen hängt genau dann an der Lesart, wenn die
+  Blindheit daran hängt (`sehNrLesarten_einig_gdw`). Zahlen (Gitter in Lean, nachgerechnet): Visus mit Zähler 0 bis 12 und Nenner 1 bis 120, die vier Gesichtsfelder:
+  6 240 Eingaben, `blindW` 1 754 Mal `ja`, 4 384 Mal `nein` und 102 Mal `offen` (nur bei `ohneEinschraenkung`, `quadrantenanopsie` und `hemianopsie`, nie bei
+  `roehrenfoermig`); mit `taub` ja oder nein 12 480 Befunde, davon 204 mit verschiedener Mindeststufe nach dem Sehen. Das Modell bleibt bei der Dezimalzahl (Annahme 6).
 
 **Annahmen:** (1) Der Grundbedarf (`Fall.bedarf`) ist das Ergebnis der Begutachtung nach § 4 und den
 Einstufungsverordnungen ohne Erschwerniszuschlag, in Minuten je Monat, bei Kindern schon nach Abzug des
@@ -998,5 +1004,56 @@ example (p : Wertung × Wertung × Wertung) :
         Verfeinerbar.Entschieden (einstufenNach (demenzFall .offen) p2) ∧
         einstufenNach (demenzFall .offen) p1 ≠ einstufenNach (demenzFall .offen) p2 :=
   offen_gdw ergebnis_maximal (einstufen_monoton _) (einstufen_exakt _) p
+
+/-! ## Sicht über beide Lesarten der Blindheit (Paket I) -/
+
+/-- Blind nach § 4a Abs 5 BPGG nach beiden Lesarten: erste die Dezimalzahl (`blind`, die Lesart des Modells, Annahme 6), zweite der Bruch
+    in Klammern (`blindBruch`). Keine wählt der Aufruf still; `abhaengig` zeigt, dass die Wahl das Ergebnis ändert. -/
+def blindLesarten (v : Visus) (g : Gesichtsfeld) : Grundlagen.Lesarten.Lesartergebnis Bool :=
+  Grundlagen.Lesarten.vergleich (blind v g) (blindBruch v g)
+
+/-- Sicht auf »blind?«: `ja`, wenn nach Dezimalzahl und Bruch blind, `nein`, wenn nach beiden nicht, `offen`, wenn die beiden Lesarten
+    verschieden ausgehen (der Streifen zwischen Dezimalzahl und Bruch: `blind_lesarten_verschieden`). -/
+def blindW (v : Visus) (g : Gesichtsfeld) : Wertung :=
+  Grundlagen.Lesarten.sichtBool (blind v g) (blindBruch v g)
+
+/-- Die Mindeststufe nach dem Sehen (`sehNr`) nach beiden Lesarten der Blindheit: erste Dezimalzahl (`sehNr`), zweite Bruch (`sehNrBruch`). -/
+def sehNrLesarten (b : Mindestbefund) : Grundlagen.Lesarten.Lesartergebnis Nat :=
+  Grundlagen.Lesarten.vergleich (sehNr b) (sehNrBruch b)
+
+/-- **Satz (Sicht offen ⇔ Lesarten verschieden):** `blindW` ist genau dann `offen`, wenn Dezimalzahl und Bruch verschieden
+    ausgehen. -/
+theorem blindW_offen_gdw (v : Visus) (g : Gesichtsfeld) : blindW v g = .offen ↔ blind v g ≠ blindBruch v g :=
+  Grundlagen.Lesarten.sichtBool_offen_gdw _ _
+
+/-- Hilfssatz: Wer nach dem Bruch blind ist, ist hochgradig sehbehindert (wie `blind_dann_sehbehindert` für die Dezimalzahl). -/
+theorem blindBruch_dann_sehbehindert (v : Visus) (g : Gesichtsfeld) (h : blindBruch v g = true) :
+    sehbehindert v g = true := by
+  cases g <;> simp_all [blindBruch, sehbehindert, Visus.hoechstens] <;> omega
+
+/-- **Satz (die Mindeststufe hängt genau dann an der Lesart, wenn die Blindheit daran hängt):** `sehNr` und `sehNrBruch` sind genau dann
+    gleich, wenn `blind` und `blindBruch` gleich sind (für jeden Befund; die Taubheit ändert daran nichts). -/
+theorem sehNrLesarten_einig_gdw (b : Mindestbefund) :
+    (sehNrLesarten b).istEinig = true ↔ blind b.visus b.gesichtsfeld = blindBruch b.visus b.gesichtsfeld := by
+  unfold sehNrLesarten
+  rw [Grundlagen.Lesarten.vergleich_einig_gdw]
+  have h1 := blind_dann_sehbehindert b.visus b.gesichtsfeld
+  have h2 := blindBruch_dann_sehbehindert b.visus b.gesichtsfeld
+  unfold sehNr sehNrBruch
+  cases hb : blind b.visus b.gesichtsfeld <;> cases hc : blindBruch b.visus b.gesichtsfeld <;>
+    cases b.taub <;> cases hs : sehbehindert b.visus b.gesichtsfeld <;> simp_all
+
+/-- Beispiele zu `blindW` und `sehNrLesarten`, jeder Ausgang: Visus 1/20 ohne Einschränkung ist nach beiden Lesarten nicht blind (`nein`),
+    Visus 1/100 nach beiden blind (`ja`), Visus 2/60 mit Quadrantenanopsie nur nach dem Bruch (`offen`); die Mindeststufe ist dort 3 (Dezimalzahl) oder 4
+    (Bruch), sonst einig. -/
+theorem blindW_beispiele :
+    blindW ⟨1, 20⟩ .ohneEinschraenkung = .nein ∧ blindW ⟨1, 100⟩ .ohneEinschraenkung = .ja ∧
+    blindW ⟨2, 60⟩ .quadrantenanopsie = .offen ∧ blindW ⟨1, 55⟩ .ohneEinschraenkung = .offen ∧
+    sehNrLesarten { keinBefund with visus := ⟨2, 60⟩, gesichtsfeld := .quadrantenanopsie } = .abhaengig 3 4 ∧
+    sehNrLesarten blinderBefund = .einig 4 ∧ sehNrLesarten keinBefund = .einig 0 ∧
+    blindLesarten ⟨1, 55⟩ .ohneEinschraenkung = .abhaengig true false ∧
+    blindLesarten ⟨2, 60⟩ .quadrantenanopsie = .abhaengig false true ∧
+    blindLesarten ⟨1, 100⟩ .ohneEinschraenkung = .einig true := by
+  decide
 
 end AustrianLawLean.BPGG.Einstufung

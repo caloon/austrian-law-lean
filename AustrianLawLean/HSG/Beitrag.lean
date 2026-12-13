@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Lesarten
+
 /-!
 # ÖH-Beitrag (§ 38 HSG 2014)
 
@@ -101,6 +103,13 @@ oben), für die Kette die Wendung „erhöht sich je Studienjahr“ in Satz 1. (
 110,1 sind 1101), also mit dem genauen Verhältnis statt einer auf eine Nachkommastelle verlautbarten Rate
 (Annahme). (4) Das Studienjahr, das im Herbst des Jahres j beginnt, rechnet mit dem Index für Juni
 j - 1 (Abs 3 Satz 2 und 5: Bekanntgabe bis 1. Mai j, „Juni des vorangegangenen Kalenderjahres“).
+
+## Sicht über beide Lesarten (Paket I)
+
+`beitragLesarten` stellt `beitragKette` (erste Lesart) und `beitragAusgangswert` (zweite) nebeneinander, ohne eine zu wählen
+(`Grundlagen.Lesarten.Lesartergebnis`; Satz `beitragLesarten_einig_gdw`). Für die Studienjahre 2010/11 bis 2030/31 (21 Jahre) gehen die Lesarten in
+zehn Jahren auseinander (2017/18 bis 2026/27; 2026/27: 28,00 gegen 25,50 Euro), in elf sind sie einig: zwei Jahre mit Betrag (2015/16 und 2016/17, eine einzige
+Anpassung) und neun, in denen beide »nicht erfasst« sagen. Eine Ja-Nein-Sicht gibt es hier nicht (die Frage ist ein Betrag).
 
 ## Nicht modelliert
 
@@ -369,7 +378,7 @@ def beitragAusgangswert (j : Nat) : Option Nat :=
     `none`, wenn ein Indexwert nicht erfasst ist. -/
 def beitragKette (j : Nat) : Option Nat := (reiheBis (j - 1)).map (ketteLesart vpiJuni2014)
 
-/-- Außerhalb der erfassten Indexjahre sagen beide Lesarten „nicht erfasst“ (`none`), keinen Betrag; im
+/-- Außerhalb der erfassten Indexjahre sagen beide Lesarten »nicht erfasst« (`none`), keinen Betrag; im
     ersten Jahr (2015/16, Index Juni 2014) ergeben beide 18,00 Euro. -/
 theorem nicht_erfasst_grenze :
     beitragKette 2014 = none ∧ beitragKette 2015 = some 1800 ∧ beitragKette 2026 = some 2800 ∧
@@ -476,5 +485,28 @@ example :
     ketteLesart vpiJuni2014 [1112] = 1850 ∧ ketteLesart vpiJuni2014 [1112] = ausgangswertLesart vpiJuni2014 1112 :=
   ⟨by decide, aufHalbeEuro_vielfaches _ _, aufHalbeEuro_hoechstens _ _ _ (by decide) (by decide),
    valorisiert_eq_aufHalbeEuro _ _, by decide, valorisiert_nie_kleiner _ _, by decide, eine_anpassung_gleich _ _⟩
+
+/-! ## Sicht über beide Lesarten (Paket I) -/
+
+/-- Der ÖH-Beitrag für das Studienjahr, das im Herbst `j` beginnt, nach beiden Lesarten: erste `beitragKette`, zweite
+    `beitragAusgangswert` (`Grundlagen.Lesarten`). Keine wählt der Aufruf still; `abhaengig` zeigt, dass die Wahl den Betrag ändert
+    (2026/27: 28,00 gegen 25,50 Euro). Außerhalb der erfassten Indexjahre sagen beide `none` und sind einig. -/
+def beitragLesarten (j : Nat) : Grundlagen.Lesarten.Lesartergebnis (Option Nat) :=
+  Grundlagen.Lesarten.vergleich (beitragKette j) (beitragAusgangswert j)
+
+/-- **Satz (einig genau bei gleichem Beitrag):** Die Sicht ist genau dann einig, wenn beide Lesarten denselben Betrag
+    (oder beide »nicht erfasst«) sagen. -/
+theorem beitragLesarten_einig_gdw (j : Nat) :
+    (beitragLesarten j).istEinig = true ↔ beitragKette j = beitragAusgangswert j :=
+  Grundlagen.Lesarten.vergleich_einig_gdw _ _
+
+/-- Beispiele zu `beitragLesarten`, jeder Ausgang: 2015/16 und 2016/17 sind einig (eine einzige Anpassung, `eine_anpassung_gleich`),
+    2024/25 und 2026/27 hängen von der Lesart ab (26,00 gegen 24,00 und 28,00 gegen 25,50 Euro), außerhalb der erfassten Jahre
+    (2014, 2027) sind beide »nicht erfasst«. -/
+theorem beitragLesarten_beispiele :
+    beitragLesarten 2015 = .einig (some 1800) ∧ beitragLesarten 2016 = .einig (some 1850) ∧
+    beitragLesarten 2024 = .abhaengig (some 2600) (some 2400) ∧ beitragLesarten 2026 = .abhaengig (some 2800) (some 2550) ∧
+    beitragLesarten 2014 = .einig none ∧ beitragLesarten 2027 = .einig none := by
+  decide
 
 end AustrianLawLean.HSG.Beitrag

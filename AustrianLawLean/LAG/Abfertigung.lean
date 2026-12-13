@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AngG.AbfertigungAlt
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Landarbeitsgesetz 2021: Abfertigung alt (§ 111) und Verfügung über die Abfertigung neu (§ 95 in zwei Fassungen)
@@ -81,6 +82,12 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
   * Die Materialien zu Art 11 (LAG): „Im Landarbeitsgesetz werden die Änderungen im 4. Abschnitt des 1. Teils des BMSVG nachvollzogen.“ Zu § 17 Abs 1 Z 4 lit. a BMSVG sprechen sie von einer „vom Arbeitnehmer im Verfügungszeitpunkt bereits nachweislich abgeschlossene (oder zum Anlass der Übertragung abgeschlossene) Lebensversicherung“ und der Übertragung „im Fall einer verfügungsbegründenden Beendigung des Arbeitsverhältnisses“; zum Zeitpunkt für die Fassung äußern sie sich nicht.
   * OGH 7 Ob 540/84, `RS0008715` (ECLI:AT:OGH0002:1984:RS0008715): „Nach § 5 ABGB sind nur die nach dem Inkrafttreten eines Gesetzes verwirklichten Sachverhalte nach dem neuen Gesetz zu beurteilen, vorher geschehene Handlungen und analog sonstige Sachverhalte aber wie vorher entstandene Rechte weiterhin dem alten Gesetz zu unterwerfen“. Das stützt die allgemeine Regel, entscheidet aber nicht, ob der „Sachverhalt“ die Beendigung (Entstehen des Verfügungsrechts) oder die Verfügungserklärung ist. Rechtsprechung zu § 95 LAG oder § 17 BMSVG dazu fehlt (RIS-Abfrage „BMSVG §17“, „LAG 2021 §95“: keine einschlägige Entscheidung).
   Beide Anknüpfungen sind Lesarten (für den Verfügungszeitpunkt spricht, dass § 95 Abs 1 Z 4 lit a ab 2028 selbst auf den „Verfügungszeitpunkt“ abstellt; für die Beendigung, dass das Verfügungsrecht mit ihr entsteht; beides eigene Überlegung). Wer der einen oder anderen folgt, ruft `verfuegungMoeglich` mit `fassungAm` am Tag der Verfügung oder am Tag der Beendigung auf. In `PKG.Standardprodukt` ist die Anknüpfung dagegen eine `Wertung` (`PKG.Standardprodukt.anspruchUebertragungW`); beide Module nehmen dieselbe Frage offen.
+* **Sicht über beide Anknüpfungen (Paket I, `verfuegungMoeglichW`, `verfuegungMoeglichLesarten`, `verfuegungMoeglichW_offen_gdw`):** Neben `fassungAm` und `verfuegungMoeglich`
+  (unverändert) steht eine Sicht, die `ja` ist, wenn die Verfügung nach der Anknüpfung an die Beendigung und nach der an den Verfügungstag möglich ist, `nein`, wenn sie nach beiden
+  nicht möglich ist, und `offen`, wenn die Anknüpfung das Ergebnis ändert. Zahlen (Gitter in Lean, nachgerechnet): neun Tage im Abstand von 20 Tagen ab 1. 10. 2027 (bis 9. 3. 2028)
+  als Beendigung und Verfügung (Verfügung nicht vor der Beendigung, 45 Paare), ohne Ausnahme nach § 93 Abs 2: Lebensversicherung und Standardprodukt je 10 Mal `ja`, 15 Mal `nein`,
+  20 Mal `offen` (die 20 sind die Paare mit Beendigung vor und Verfügung ab dem 1. 1. 2028); die Auszahlung ist in allen 45 Paaren `ja`. Die Sicht in `PKG.Standardprodukt` ist
+  dieselbe (`PKG.Standardprodukt.anspruchUebertragungW_offen_eq_sichtBool`).
 
 ## Annahmen und Lesarten
 
@@ -110,6 +117,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.LAG.Abfertigung
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ### § 111: Abfertigung alt -/
 
@@ -322,5 +330,46 @@ theorem beendigung_vor_verfuegung_nach :
     verfuegungMoeglich (fassungAm ⟨2027, 12, 15⟩) false .lebensversicherung = false ∧
     weiterZuVeranlagen ⟨2027, 12, 15⟩ none ⟨2028, 2, 10⟩ = false ∧
     weiterZuVeranlagen ⟨2027, 12, 15⟩ none ⟨2028, 6, 15⟩ = false ∧ weiterZuVeranlagen ⟨2027, 12, 15⟩ none ⟨2028, 6, 16⟩ = true := by decide +kernel
+
+/-! ### Sicht über beide Anknüpfungen (Paket I)
+
+Welche Fassung von § 95 gilt, wenn Beendigung und Verfügung auf verschiedenen Seiten des 1. 1. 2028 liegen, entscheidet das Gesetz nicht
+(Issue #179). `PKG.Standardprodukt.anspruchUebertragungW` führt dieselbe Frage als `Wertung`-Parameter; hier steht die Sicht daneben,
+ohne `fassungAm` oder `verfuegungMoeglich` zu ändern. -/
+
+/-- Ist die Verfügung `v` möglich, wenn die Fassung an die Beendigung anknüpft (erste Lesart) oder an den Tag der Verfügung (zweite
+    Lesart)? Keine wählt der Aufruf still; `abhaengig` zeigt, dass die Anknüpfung das Ergebnis ändert. -/
+def verfuegungMoeglichLesarten (beendigung verfuegung : Datum) (ausnahme93Abs2 : Bool) (v : Verfuegung) :
+    Lesarten.Lesartergebnis Bool :=
+  Lesarten.vergleich (verfuegungMoeglich (fassungAm beendigung) ausnahme93Abs2 v)
+    (verfuegungMoeglich (fassungAm verfuegung) ausnahme93Abs2 v)
+
+/-- Sicht auf »ist die Verfügung möglich?«: `ja`, wenn nach beiden Anknüpfungen möglich, `nein`, wenn nach beiden nicht, `offen`, wenn die
+    Anknüpfung das Ergebnis ändert. -/
+def verfuegungMoeglichW (beendigung verfuegung : Datum) (ausnahme93Abs2 : Bool) (v : Verfuegung) : Wertung :=
+  Lesarten.sichtBool (verfuegungMoeglich (fassungAm beendigung) ausnahme93Abs2 v)
+    (verfuegungMoeglich (fassungAm verfuegung) ausnahme93Abs2 v)
+
+/-- **Satz (Sicht offen ⇔ Lesarten verschieden):** `verfuegungMoeglichW` ist genau dann `offen`, wenn die beiden Anknüpfungen verschieden
+    ausgehen. -/
+theorem verfuegungMoeglichW_offen_gdw (beendigung verfuegung : Datum) (a : Bool) (v : Verfuegung) :
+    verfuegungMoeglichW beendigung verfuegung a v = .offen ↔
+      verfuegungMoeglich (fassungAm beendigung) a v ≠ verfuegungMoeglich (fassungAm verfuegung) a v :=
+  Lesarten.sichtBool_offen_gdw _ _
+
+/-- **Satz (offen nur beim Wechsel der Fassung):** Liegen Beendigung und Verfügung in derselben Fassung, ist die Sicht für jede Verfügung entschieden. -/
+theorem verfuegungMoeglichW_entschieden_gleiche_fassung (beendigung verfuegung : Datum) (a : Bool) (v : Verfuegung)
+    (h : fassungAm beendigung = fassungAm verfuegung) : verfuegungMoeglichW beendigung verfuegung a v ≠ .offen := by
+  rw [Ne, verfuegungMoeglichW_offen_gdw, h]; simp
+
+/-- Beispiele zu `verfuegungMoeglichW`, jeder Ausgang (Verfügung durch Lebensversicherung, keine Ausnahme nach § 93 Abs 2): Beendigung und Verfügung
+    2027 `nein`, beide 2028 `ja`, Beendigung 15. 12. 2027 und Verfügung 10. 2. 2028 `offen` (Issue #179); die Auszahlung ist in jeder Fassung möglich (`ja`). -/
+theorem verfuegungMoeglichW_beispiele :
+    verfuegungMoeglichW ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ false .lebensversicherung = .nein ∧
+    verfuegungMoeglichW ⟨2028, 2, 1⟩ ⟨2028, 3, 1⟩ false .lebensversicherung = .ja ∧
+    verfuegungMoeglichW ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false .lebensversicherung = .offen ∧
+    verfuegungMoeglichLesarten ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false .lebensversicherung = .abhaengig false true ∧
+    verfuegungMoeglichW ⟨2027, 12, 15⟩ ⟨2028, 2, 10⟩ false .auszahlung = .ja := by
+  decide +kernel
 
 end AustrianLawLean.LAG.Abfertigung
