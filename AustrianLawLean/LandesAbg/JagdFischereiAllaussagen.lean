@@ -28,6 +28,13 @@ Definitionen.
 Die Sätze sagen nichts darüber, ob das Gesetz so rundet; wo das Modell abrundet oder dem Rest einer Seite zuschlägt, ist das eine **Lesart** der
 Annahme 1 im Kopf von `LandesAbg.JagdFischerei`.
 
+## Rechtsprechung
+
+Die Sätze sind Aussagen über das Modell, keine Rechtsprechungssätze. Die Rechtsprechung steht im Kopf von `LandesAbg.JagdFischerei` (VfGH 29. 2. 2012, G36/11: der Landesgesetzgeber darf den Jagdwert aus dem vereinbarten Pachtentgelt ableiten, die Jagdabgabe ist
+„Steuer“, keine Gebühr; VfGH 25. 2. 1999, G212/98, V90/98: Durchschnittsbetrachtung für nicht verpachtete Jagden; beide Rechtssätze zur Kontrolle gegen das RIS gelesen). Zu den Zahlen, zur Rundung, zur Neubemessung nach § 4 Abs 2 Oö. Jagdabgabegesetz, zum Mindestjagdwert
+nach § 6a K-JAG und zur Verteilung nach § 8 Stmk. Jagdabgabegesetz liegt kein Rechtssatz vor (VfGH-Suche „Jagdabgabe“: drei Rechtssätze, davon einer zum Nationalpark Kalkalpen und den Bundesforsten, B229/05; „Fischereiabgabe“: ein Rechtssatz von 1962, nicht einschlägig).
+Die VwGH-Treffer zu „Jagdabgabe“ (176) wurden nicht durchgesehen.
+
 ## Nicht modelliert
 
 * Alles, was in `LandesAbg.JagdFischerei` unter „Nicht modelliert“ steht (Fälligkeit, Befreiungen, Jagdwert nicht verpachteter Jagden, der Antrag nach

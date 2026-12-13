@@ -21,8 +21,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene Abfrage in diesem Modul: Die Sätze sind Aussagen über die Definitionen von `LandesAbg.Sonderabgaben`, keine Rechtsprechungssätze. Die Rechtsprechung
+Die Sätze sind Aussagen über die Definitionen von `LandesAbg.Sonderabgaben`, keine Rechtsprechungssätze. Die Rechtsprechung
 (VwGH Ra 2022/13/0106 zur Seuchenvorsorgeabgabe, VwGH 2013/17/0137 zur Motorbootabgabe) und die Abfragen stehen im Kopf von `LandesAbg.Sonderabgaben`.
+Zur steirischen **Bauabgabe** liegt Rechtsprechung vor, die dort nicht steht (Review 13. 12. 2026, `ris.py judikatur "Stmk BauG §15" --gericht Vwgh --text`) und die das Modell **einschränkt**: Das Modell nimmt die Bruttogeschoßfläche
+als gegebene Eingabe. Nach VwGH 28. 8. 2007, 2007/17/0084 (Rechtssatz) ist darunter „bewilligte Bruttogeschoßfläche“ zu verstehen; Abgabentatbestand ist die Erteilung der Baubewilligung. Wird von ihr nicht oder nur zum Teil Gebrauch gemacht, ist die
+Bauabgabe nicht zu erstatten, sondern bei späteren Baubewilligungen anzurechnen (derselbe Rechtssatz; VwGH 26. 2. 2026, Ro 2023/13/0022, Rechtssatz); bei Zu- und Umbauten zählt nur die „neugewonnenen Bruttogeschoßfläche“ (§ 15 Abs 2 Stmk. BauG), und bei der Wiedererrichtung von Gebäuden für dasselbe Ausmaß und bei Nebengebäuden entfällt die Vorschreibung (§ 15 Abs 8).
+Die Sätze zur Bauabgabe (`bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge`, `bauabgabe_erdgeschoss_teurer`) sagen daher nichts darüber, welche Fläche anzusetzen ist, sondern nur, wie die Abgabe aus einer angesetzten Fläche folgt. Zu den anderen Abgaben dieses Moduls (Kurabgabe: VfGH kein Treffer, die VwGH-Treffer nur stichprobenartig durchgesehen; Sportförderungsbeitrag: VfGH und VwGH kein Treffer); ein Rechtssatz zur Höhe wurde nicht gelesen.
 
 ## Befunde
 
@@ -53,6 +57,7 @@ Aussagen über die Steigerung beim Wechsel 2027 gelten für diese Modellwerte, n
 
 Was `LandesAbg.Sonderabgaben` nicht modelliert (Deckelung und Aufteilung der ORF-Beitrag-Abgaben, Anrechnung bei der Umweltabgabe, Ausnahmen der Motorbootabgabe außer der Einnahmengrenze, Frist und
 Fälligkeit der Seuchenvorsorgeabgabe, Kurorte und Kurordnungen, Salzburger Rundfunkabgabe, Verringerung der Bauabgabe für Betriebsobjekte).
+Zusätzlich (Review): die weiteren Ausnahmen der Kurabgabe (§ 2 Abs 2 lit a zweiter Teil „deren unterhaltsberechtigte Familienangehörige“, lit c bis i) und die Ermäßigung nach § 2 Abs 3, die Bewilligung als Anknüpfung der Bauabgabe (bewilligte Fläche, Anrechnung, Zu- und Umbau, Entfall nach § 15 Abs 8, siehe Rechtsprechung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -167,6 +172,11 @@ theorem sport_neu_gt_alt_ab_40 (e b : Nat) (h : 40 ≤ sportGrundlage e b) :
 example : sportBeitrag .bisFebruar2026 false 40 0 = 4 ∧ sportBeitrag .abMaerz2026 false 40 0 = 5 ∧
     sportBeitrag .bisFebruar2026 false 30 0 = 3 ∧ sportBeitrag .abMaerz2026 false 30 0 = 3 := by decide
 
+/-- Beispiel zur genauen Schwelle von `sport_neu_gt_alt_ab_40` (Review): Die kleinste Grundlage, ab der der Beitrag beim vollen Satz für **jede** größere Grundlage höher ist als bisher, ist 32 Cent
+    (bei 31 Cent beidemal 3 Cent, bei 32 Cent bisher 3 und seither 4 Cent); der Satz mit 40 ist daher hinreichend, aber nicht scharf. -/
+example : sportBeitrag .bisFebruar2026 false 31 0 = 3 ∧ sportBeitrag .abMaerz2026 false 31 0 = 3 ∧
+    sportBeitrag .bisFebruar2026 false 32 0 = 3 ∧ sportBeitrag .abMaerz2026 false 32 0 = 4 := by decide
+
 /-- Wiener Umweltabgabe § 4: Der Rahmen von 120 % des Aufwands ist genau `5 · Ertrag ≤ 6 · Aufwand`. -/
 theorem umweltRahmen_gdw (ertrag aufwand : Nat) :
     umweltRahmenEingehalten ertrag aufwand = true ↔ 5 * ertrag ≤ 6 * aufwand := by
@@ -239,8 +249,8 @@ theorem motorboot_geltend_ge_grundbetrag (elektro : Bool) (k : Nat) :
   · simp only [h, ite_false]
     cases elektro <;> simp [betragCent] <;> omega
 
-/-- Der Wechsel zum 1. 1. 2027 macht die Abgabe für keine Leistung und keine Antriebsart niedriger: Der geltende Wert 2026 ist nie höher als jeder Wert 2027
-    (Grundbetrag oder geltend). -/
+/-- Der Wechsel zum 1. 1. 2027 macht die Abgabe für keine Leistung und keine Antriebsart niedriger: Jeder Wert 2026 (Grundbetrag oder geltender Wert) ist nie höher als jeder Wert 2027
+    (Grundbetrag oder geltend); die Frage dazu fragt nur nach dem geltenden Wert 2026. -/
 theorem motorboot_2027_nicht_niedriger (s s' : Stufe) (elektro : Bool) (k : Nat) :
     betragCent (motorboot .stichtag2026 s elektro k) ≤ betragCent (motorboot .ab2027 s' elektro k) := by
   unfold motorboot
@@ -363,7 +373,8 @@ theorem kurabgabe_befreit (satz naechte alter : Nat) (hw : Bool) (hs : satz ≤ 
   unfold kurabgabe
   simp [hs, hb]
 
-/-- Alle anderen (ab 15 Jahren, ohne Hauptwohnsitz im Kurort) zahlen bei jedem zulässigen Satz genau Satz mal Nächte. -/
+/-- Alle anderen (ab 15 Jahren, ohne Hauptwohnsitz im Kurort) zahlen bei jedem zulässigen Satz im Modell genau Satz mal Nächte. Aussage über das Modell: die übrigen Ausnahmen
+    des § 2 Abs 2 (unterhaltsberechtigte Familienangehörige, lit c bis i) und die Ermäßigung nach Abs 3 sind nicht modelliert, nach dem Gesetz zahlen auch solche Personen unter Umständen nichts oder weniger. -/
 theorem kurabgabe_voll (satz naechte alter : Nat) (hs : satz ≤ 100) (ha : 15 ≤ alter) :
     kurabgabe satz naechte alter false = some (satz * naechte) := by
   unfold kurabgabe

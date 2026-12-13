@@ -30698,7 +30698,8 @@
       "nummer": "1",
       "dokumentnummer": "LBG40013532",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Burgenland"
     },
@@ -30731,7 +30732,8 @@
       "nummer": "2",
       "dokumentnummer": "LBG40022449",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Burgenland"
     },
@@ -30893,7 +30895,8 @@
       "nummer": "6a",
       "dokumentnummer": "LKT12000312",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Kärnten"
     },
@@ -30904,7 +30907,8 @@
       "nummer": "4",
       "dokumentnummer": "LKT40011973",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Kärnten"
     },
@@ -30915,7 +30919,8 @@
       "nummer": "1",
       "dokumentnummer": "LKT40016143",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Kärnten"
     },
@@ -31020,7 +31025,8 @@
       "nummer": "3",
       "dokumentnummer": "LOO40001942",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Oberösterreich"
     },
@@ -31031,7 +31037,8 @@
       "nummer": "4",
       "dokumentnummer": "LOO40001943",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Oberösterreich"
     },
@@ -31075,7 +31082,8 @@
       "nummer": "1",
       "dokumentnummer": "LOO40021239",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Oberösterreich"
     },
@@ -31130,7 +31138,8 @@
       "nummer": "5",
       "dokumentnummer": "LSB12002025",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Salzburg"
     },
@@ -31141,7 +31150,8 @@
       "nummer": "50",
       "dokumentnummer": "LSB40011199",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Salzburg"
     },
@@ -31163,7 +31173,8 @@
       "nummer": "2",
       "dokumentnummer": "LSB40024865",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Salzburg"
     },
@@ -31214,7 +31225,8 @@
       "nummer": "3",
       "dokumentnummer": "LST40009800",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Steiermark"
     },
@@ -31225,7 +31237,8 @@
       "nummer": "8",
       "dokumentnummer": "LST40009805",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Steiermark"
     },
@@ -31320,7 +31333,8 @@
       "nummer": "1",
       "dokumentnummer": "LST40036614",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
       ],
       "land": "Steiermark"
     },
@@ -31364,7 +31378,8 @@
       "nummer": "5",
       "dokumentnummer": "LTI40004819",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Tirol"
     },
@@ -31386,7 +31401,8 @@
       "nummer": "6",
       "dokumentnummer": "LTI40009620",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Tirol"
     },
@@ -31474,7 +31490,8 @@
       "nummer": "4",
       "dokumentnummer": "LVB40004799",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Vorarlberg"
     },
@@ -50163,16 +50180,6 @@
       ]
     },
     {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "1374",
-      "dokumentnummer": "NOR40013404",
-      "dateien": [
-        "AustrianLawLean/BauRG/Erloeschen.lean"
-      ]
-    },
-    {
       "kurz": "TNG 2011",
       "gesetzesnummer": "20007145",
       "art": "§",
@@ -51867,6 +51874,16 @@
       "dokumentnummer": "NOR12160263",
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1374",
+      "dokumentnummer": "NOR40013404",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
     }
   ],

@@ -19,7 +19,7 @@ Aussagen für **alle** Eingaben:
   (dasselbe für jeden Betrag), `geltend_2027_nicht_unter_2026` (der Satz ab 2027 liegt im Modell nicht unter dem von 2026; gelesene 2027-Werte gibt es nur in Niederösterreich und Oberösterreich, sonst ist der Wert 2026 fortgeschrieben).
 * **Niederösterreich:** `noe_z1_z2_gleich`, `noe_z3_z4_gleich`, `noe_kalkzement_billiger` (die Ziffern 3 und 4 sind in jeder
   Fassung und Stufe niedriger als die Ziffern 1 und 2, jeweils mit gleichem Satz innerhalb des Paares).
-* **Vorarlberg:** `vbg_steine_halb_allgemein` (Steine zahlen für jede Menge die Hälfte von Sand und Kies, bis auf die Abrundung, beidseitig).
+* **Vorarlberg:** `vbg_steine_halb_allgemein` (Steine zahlen für jede Menge die Hälfte von Sand und Kies, bis auf die Abrundung, beidseitig; nur für die Gesetzesbeträge nach § 13 Abs 2, nicht für die jährlich nach Abs 4 angepassten Sätze, die das Modell nicht kennt).
 * **Tirol (Sportanlage):** `tirol_sport_grenze_geltend`, `tirol_sport_grenze_grund` (ab welcher Fläche die Höchstbeträge greifen,
   beidseitig), `tirol_sport_geltend_nicht_unter_grund`, `tirol_sport_mono`.
 * **Bagatellgrenzen:** `faelltAn_mono` (eine höhere Schuld lässt die Pflicht nie entfallen), `faelltAn_noe_gdw`,
@@ -43,8 +43,8 @@ regelt die Rundung des Betrags nicht; was hier über Cent gesagt wird, gilt für
   keinen Satz), ist der Satz der Verordnung oder Kundmachung mindestens so hoch wie der Grundbetrag im Gesetz.
 * **Niederösterreich: Kalkstein für Zement und bergfreie Rohstoffe zahlen weniger als Kies und Steine
   (`noe_kalkzement_billiger`):** in jeder Fassung und Stufe (Aussage über die Sätze; für die Beträge folgt daraus bei gleicher Menge, dass sie nicht höher sind, wegen der Monotonie der Division; kein eigener Satz).
-* **Vorarlberg: Steine zahlen die Hälfte (`vbg_steine_halb_allgemein`):** Der Betrag für Sand, Kies und Schutt liegt für jede Menge zwischen dem
-  Doppelten des Betrags für Steine und diesem Wert plus einem Cent (Abrundung).
+* **Vorarlberg: Steine zahlen die Hälfte (`vbg_steine_halb_allgemein`):** Beim Gesetzesbetrag (§ 13 Abs 2: 20,70 und 41,40 Cent je Tonne, Grundbetrag) liegt der Betrag für Sand, Kies und Schutt für jede Menge zwischen dem
+  Doppelten des Betrags für Steine und diesem Wert plus einem Cent (Abrundung). Der geltende Satz ändert sich nach Abs 4 jährlich mit dem Baukostenindex; dort ist der Satz für Steine „die Hälfte dieses abgerundeten Abgabensatzes“ für Sand, Kies und Schutt, der verlautbarte Wert steht nicht im gelesenen Landesrecht (`geltenderWertNichtGelesen`), der Satz gilt also für ihn nicht bewiesen.
 * **Tirol, Sportanlage (Fläche in ganzen m², wie im Modell): Höchstbetrag ab 40 000 m² (Gesetz) bzw. 40 014 m² (Verordnung 2026):** `tirol_sport_grenze_grund` und
   `tirol_sport_grenze_geltend`: unter der Grenze gilt Fläche mal Satz, ab der Grenze der Höchstbetrag.
 * **Die Bagatellgrenzen sind für jede Summe genau (`faelltAn_noe_gdw`, `faelltAn_ooe_gdw`, `faelltAn_sbg_gdw`):** Niederösterreich ab 30 Euro, Oberösterreich
@@ -146,9 +146,10 @@ theorem noe_kalkzement_billiger (f : Fassung) (s : Stufe) :
 
 /-! ## Vorarlberg -/
 
-/-- Vorarlberg (§ 13 Abs 4 zweiter Satz; im Ausgangsmodul nur als Paraphrase im Befund Vorarlberg wiedergegeben, nicht wörtlich zitiert): Steine zahlen für jede Menge die Hälfte des Betrags für Sand, Kies und
+/-- Vorarlberg, **Gesetzesbetrag** (§ 13 Abs 2: 20,70 Cent für Steine, 41,40 Cent für Sand, Kies und Schutt je Tonne; Abs 4 zweiter Satz verlangt für die angepassten Sätze dieselbe Hälfte, 
+    im Ausgangsmodul nur als Paraphrase im Befund Vorarlberg wiedergegeben, nicht wörtlich zitiert): Steine zahlen für jede Menge die Hälfte des Betrags für Sand, Kies und
     Schutt, bis auf die Abrundung auf ganze Cent: der Betrag für Sand liegt um höchstens einen Cent über dem Doppelten
-    des Betrags für Steine, nie darunter. -/
+    des Betrags für Steine, nie darunter. Bewiesen nur für `Stufe.grundbetrag`; der geltende Satz ist im Modell nicht gelesen. -/
 theorem vbg_steine_halb_allgemein (m : Nat) :
     ∃ x y, betrag .vorarlberg .stichtag2026 .grundbetrag .festgestein m = .cent x ∧
       betrag .vorarlberg .stichtag2026 .grundbetrag .lockergestein m = .cent y ∧
@@ -197,6 +198,13 @@ theorem tirol_sport_grenzbeispiele :
     tirolVorhaben .stichtag2026 .geltend .sportanlage 40014 = .cent 4681556 ∧
     tirolVorhaben .stichtag2026 .grundbetrag .sportanlage 39999 = .cent 4399890 ∧
     tirolVorhaben .stichtag2026 .grundbetrag .sportanlage 40000 = .cent 4400000 := by decide
+
+/-- Beispiele zu `tirol_sport_geltend_nicht_unter_grund` für die übrigen Tiroler Vorhaben (Verordnung LGBl. Nr. 84/2025 § 1 lit b, d, e; Gesetz § 19 Abs 3 lit b, d, e): Schneeanlage 1 000 m³ jährliche
+    Wasserentnahme 35,11 Euro (Gesetz 33 Euro), Stromerzeugung je Sekundenliter 1,17 Euro (Gesetz 1,10 Euro), Seilbahn je Meter Trasse 2,34 Euro (Gesetz 2,20 Euro). -/
+theorem tirol_vorhaben_sonstige_beispiele :
+    tirolVorhaben .stichtag2026 .geltend .schnee 1 = .cent 3511 ∧ tirolVorhaben .stichtag2026 .grundbetrag .schnee 1 = .cent 3300 ∧
+    tirolVorhaben .stichtag2026 .geltend .strom 1 = .cent 117 ∧ tirolVorhaben .stichtag2026 .grundbetrag .strom 1 = .cent 110 ∧
+    tirolVorhaben .stichtag2026 .geltend .seilbahn 1 = .cent 234 ∧ tirolVorhaben .stichtag2026 .grundbetrag .seilbahn 1 = .cent 220 := by decide
 
 /-! ## Bagatellgrenzen -/
 

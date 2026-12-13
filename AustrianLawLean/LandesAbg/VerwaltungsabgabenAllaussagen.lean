@@ -240,6 +240,13 @@ theorem geburt_allsatz_beispiele :
     geburtBefreit .steiermark .gemeinde .nachweis 6 = .nichtGeregelt ∧
     geburtBefreit .tirol .land .nachweis 6 = .nichtGefunden := by decide
 
+/-- Beispiele zur Reichweite der Befreiung (Review), je Land, das nur einen Teil der Gegenstände befreit: Salzburg befreit Bestätigungen, über den Staatsbürgerschaftsnachweis sagt der gelesene Wortlaut nichts
+    (`nichtGeregelt`); das Burgenland befreit Schriften (im Modell Bestätigungen) auf Landesebene mit 24, nicht mit 25 Monaten; die Steiermark nur den Nachweis (Bestätigungen: `nichtGeregelt`). -/
+theorem geburt_reichweite_beispiele :
+    geburtBefreit .salzburg .land .nachweis 6 = .nichtGeregelt ∧
+    geburtBefreit .burgenland .land .bestaetigung 24 = .befreit ∧ geburtBefreit .burgenland .land .bestaetigung 25 = .nichtBefreit ∧
+    geburtBefreit .steiermark .land .bestaetigung 6 = .nichtGeregelt := by decide
+
 /-! ## Höchstbetrag und Tarif (Modellkonsistenz) -/
 
 /-- Wo Grundbetrag und geltender Höchstbetrag beide gelesen sind, liegt der geltende nie unter dem Grundbetrag. Aussage über die
@@ -253,5 +260,12 @@ theorem geltend_nie_unter_grundbetrag (l : Land) (f : Fassung) (g h : Nat)
 theorem allgemeine_posten_im_grundbetrag (l : Land) (e : Ebene) (f : Fassung) (t : Tarifpost) (b g : Nat)
     (hb : tarifbetrag l e f t = .cent b) (hg : hoechstbetrag l f .grundbetrag = .cent g) : b ≤ g := by
   cases l <;> cases e <;> cases f <;> cases t <;> simp_all [tarifbetrag, hoechstbetrag] <;> omega
+
+/-- Beispiele zu `geltend_nie_unter_grundbetrag`: Die Zahlen, gegen die der Satz prüft (Wortlaut im Kopf von `Verwaltungsabgaben`): Höchstbetrag Wien 4.000 Euro, Oberösterreich 1.200 Euro,
+    Kärnten im Gesetz 872 Euro und geltend 1.567 Euro; Salzburg nennt im Gesetz keinen Höchstbetrag. -/
+theorem hoechstbetrag_beispiele :
+    hoechstbetrag .wien .stichtag2026 .grundbetrag = .cent 400000 ∧ hoechstbetrag .oberoesterreich .stichtag2026 .grundbetrag = .cent 120000 ∧
+    hoechstbetrag .kaernten .stichtag2026 .grundbetrag = .cent 87200 ∧ hoechstbetrag .kaernten .stichtag2026 .geltend = .cent 156700 ∧
+    hoechstbetrag .salzburg .stichtag2026 .grundbetrag = .nichtGeregelt := by decide
 
 end AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
