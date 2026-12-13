@@ -18,6 +18,9 @@ zuzuführen.“
   Gruppe), volljährige Kinder, Eltern, sonstige nahestehende Person im Haushalt. Jede Gruppe geht der folgenden vor; innerhalb
   einer Gruppe gilt: Die volljährigen Kinder sind „dem Alter nach“ gereiht, das Modell bildet diese Reihung nicht ab; für die
   Eltern und die Haushaltsperson sagt der Wortlaut nichts zur Reihung innerhalb der Gruppe.
+* **Eltern und Haushaltsperson als eigene Stufen (Lesart):** Der Wortlaut verbindet beide mit „bzw.“ („den Eltern der/des
+  Verstorbenen bzw. einer sonstigen … Person“). Das Modell liest „in dieser Reihenfolge“ so, dass die Haushaltsperson nach den
+  Eltern kommt; denkbar ist auch, beide als gleichrangig zu lesen. Das Modell entscheidet das nicht aus einer Quelle.
 * **Erdbestattung als Auffangregel:** Ist keine Gruppe vorhanden oder können sich die Berechtigten nicht einigen, ist die Leiche
   der Erdbestattung zuzuführen (`Bestimmung.erdbestattungKraftGesetzes`). Das ist eine gesetzlich festgelegte Art, keine
   Bestimmung durch eine Person.
