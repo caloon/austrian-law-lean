@@ -51,7 +51,7 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 ## Befunde
 
 * **Die Feiertage sind dieselben dreizehn wie im ARG (`feiertage_wie_arg`):** § 163 Abs 7 LAG und § 7 Abs 2 ARG nennen dieselben Tage;
-  das Modell verwendet `ARG.Feiertage.istFeiertag` (Delegation, kein eigener Beweis der Feiertagsliste). Der Karfreitag ist kein Feiertag (`karfreitag_kein_feiertag_lag`).
+  das Modell verwendet `ARG.Feiertage.istFeiertag` (Delegation, kein eigener Beweis der Feiertagsliste; `feiertage_abs7_2027` stellt die dreizehn Tage des Jahres 2027 gegen den Wortlaut des Abs 7). Der Karfreitag ist kein Feiertag (`karfreitag_kein_feiertag_lag`).
 * **Eine Verkürzung der Nachtruhe ist ausgleichspflichtig (`nachtruhe_verkuerzung_ausgleich`):** Wer nach dem Ausnahmegrund nur neun
   Stunden Nachtruhe hat, bekommt zwei Stunden mehr Ruhezeit in den folgenden Tagen (Lesart „entsprechend“ = in gleichem Ausmaß).
 * **Die Ruhepause von mindestens einer halben Stunde ist erst über sechs Stunden Tagesarbeitszeit nötig (`ruhepause_grenze`):** Bei
@@ -61,6 +61,19 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 * **Schichtbetrieb (`schicht_grenzen`):** Einzelne Wochenruhen dürfen auf 24 Stunden sinken, aber nur, wenn die Ruhezeiten von vier
   Wochen im Durchschnitt 36 Stunden ergeben. Eine Ruhe unter 24 Stunden lässt das Modell den ganzen Plan verwerfen (Lesart von Abs 5 Satz 3: „nur Ruhezeiten von mindestens 24 Stunden“ zählen; ob sie nur nicht
   mitzählt, sagt der Wortlaut nicht).
+* **Allaussagen (ergänzt, nicht nur Einzelwerte):** Die Nachtruhe ist genau ab elf Stunden `ausreichend`, und mit Ausnahmegrund ergänzen
+  Nachtruhe und Ausgleich einander auf elf Stunden (`nachtruhe_ausreichend_gdw`, `nachtruhe_ausgleich_summe`, `nachtruhe_verletzt_gdw`).
+  Bei mehr als sechs Stunden Tagesarbeitszeit zählt ohne erlaubte Teilung nur eine einzelne Pause von mindestens 30 Minuten (Lesart: kürzere Pausen werden nicht zusammengezählt), bis sechs Stunden genügt jede Pausenfolge; die Teilung und weitere Pausen schaden nie
+  (`ruhepause_ohne_teilung_gdw`, `ruhepause_teilung_schadet_nicht`, `ruhepause_weitere_pause_schadet_nicht`). Beim Schichtplan (Abs 4 als gegeben) ist die Summe der Kürzungen unter
+  36 Stunden höchstens so groß wie die Summe der Überschreitungen (`schicht_ok_gdw`, `schicht_kuerzung_braucht_ausgleich`).
+  Die Sätze `…_gdw`, `nachtruhe_ausgleich_summe`, `ruhepause_halbe_stunde_genuegt`, `schicht_laenge`, `istFeiertagImLand_abs7`, `sonstigerFeiertag_kvErsatz` und `sonstigerFeiertag_tabelle` sind ausgewiesen: Sie entfalten die Definitionen; die Folgerungen stehen in den Sätzen über Summen und Monotonie.
+* **Wochenendruhe und Sonntag (Lesart, `wochenendruhe_36h_deckt_sonntag`):** Liest man „in die der Sonntag zu fallen hat“ als »der ganze Sonntag«,
+  deckt eine Ruhe von genau 36 Stunden den Sonntag nur bei Beginn zwischen Samstag 12 Uhr und 18 Uhr; ein Beginn vor 12 Uhr erfüllt die
+  Frist von 18 Uhr, aber nicht diese Lesart.
+* **Länder (Issue #180):** Ein Feiertag nach Abs 7 gilt überall (`istFeiertagImLand_abs7`); in Wien, Salzburg und Tirol ist ein Tag im Modell für jedes Datum genau dann
+  Feiertag, wenn Abs 7 ihn nennt (`istFeiertagImLand_ohne_zusatz`; die Karfreitagsregelung der Landarbeitsordnung und der Ersatztag durch Kollektivvertrag
+  sind nicht modelliert, das Modell antwortet dort `some false`); außer in Vorarlberg antwortet das Modell nie mit `none` (`istFeiertagImLand_bestimmt`; das ist keine Aussage, dass die Antwort rechtlich feststeht).
+  Dass die fest datierten Landesfeiertage nie auf einen Feiertag des Abs 7 fallen, ist nur für 2027 bis 2056 geprüft (`sonstige_nie_abs7_2027_bis_2056`), nicht für alle Jahre bewiesen.
 
 ## Annahmen
 
@@ -101,7 +114,7 @@ gebührt (Lesart nach dem Wortlaut; zu § 166 LAG 2021 gibt es keine Entscheidun
 
 * Ausnahmen von der Wochenend- und Feiertagsruhe (§ 164), Ausgleichsruhe (§ 165), die Verkürzungen bei Almbewirtschaftung und Ernteübernahme
   (§ 163 Abs 3 und 6), Entgelt für Feiertage und Überstunden (siehe `LAG.Ueberstundenentgelt`), die „sonstigen Feiertage“ der Länder nach
-  § 163 Abs 8 Satz 3 sind nur als Datum und Land modelliert (`sonstigerFeiertag`); der Ersatztag nach Satz 4 und das Fest des örtlichen Kirchenpatrons in Vorarlberg sind es nicht (`none`/Parameter), die Unwirksamkeit der Karfreitagsregelungen
+  § 163 Abs 8 Satz 3 sind nur als Datum und Land modelliert (`sonstigerFeiertag`); der Ersatztag nach Satz 4 (bei Ersatz gibt das Modell `some false`, siehe `sonstigerFeiertag_kvErsatz`) und das Fest des örtlichen Kirchenpatrons in Vorarlberg sind es nicht (`none`/Parameter), die Unwirksamkeit der Karfreitagsregelungen
   (§ 163 Abs 9).
 
 Keine Rechtsauskunft. Siehe README.
@@ -139,6 +152,29 @@ theorem nachtruhe_ausgleich_ergaenzt (stunden : Nat) (h : stunden < 11) :
     nachtruhe stunden false = Nachtruhe.verletzt ∧ nachtruhe stunden true = Nachtruhe.verkuerztMitAusgleich (11 - stunden) := by
   simp [nachtruhe, Nat.not_le.mpr h]
 
+/-- Allaussage (§ 161 Abs 1): Die Nachtruhe ist genau dann `ausreichend`, wenn sie mindestens elf Stunden beträgt, mit oder ohne
+    Ausnahmegrund; ein Ausnahmegrund macht aus zu kurzer Nachtruhe nie eine ausreichende. -/
+theorem nachtruhe_ausreichend_gdw (s : Nat) (g : Bool) :
+    nachtruhe s g = Nachtruhe.ausreichend ↔ 11 ≤ s := by
+  unfold nachtruhe
+  by_cases h : 11 ≤ s <;> cases g <;> simp [h]
+
+/-- Allaussage (§ 161 Abs 3 Satz 2, Lesart der Ausgleichshöhe, Annahme 2): Bei einer Verkürzung mit Ausnahmegrund ergänzen Nachtruhe und
+    Ausgleich einander auf genau elf Stunden (`s + a = 11`), für jede Nachtruhe unter elf Stunden. -/
+theorem nachtruhe_ausgleich_summe (s : Nat) (h : s < 11) :
+    ∃ a, nachtruhe s true = Nachtruhe.verkuerztMitAusgleich a ∧ s + a = 11 :=
+  ⟨11 - s, by simp [nachtruhe, Nat.not_le.mpr h], by omega⟩
+
+/-- Allaussage (§ 161 Abs 1 und 3): `verletzt` ist die Nachtruhe genau dann, wenn sie unter elf Stunden liegt und kein Ausnahmegrund
+    vorliegt; mit Ausnahmegrund ist sie nie `verletzt` (der Ausnahmegrund selbst ist ein Parameter, kein Ergebnis des Modells). -/
+theorem nachtruhe_verletzt_gdw (s : Nat) (g : Bool) :
+    nachtruhe s g = Nachtruhe.verletzt ↔ s < 11 ∧ g = false := by
+  unfold nachtruhe; by_cases h : 11 ≤ s <;> cases g <;> simp [h] <;> omega
+
+/-- Beispiel (Anwendung der Allaussagen): Wer nur sieben Stunden Nachtruhe hatte, weil ein Unwetter die Erntearbeit verlangte
+    (Ausnahmegrund als gegeben angenommen), bekommt vier Stunden Ausgleich (7 + 4 = 11); ohne Ausnahmegrund ist die Nachtruhe verletzt. -/
+example : nachtruhe 7 true = Nachtruhe.verkuerztMitAusgleich 4 ∧ 7 + 4 = 11 ∧ nachtruhe 7 false = Nachtruhe.verletzt := by decide
+
 /-- § 162 LAG: Reicht die Ruhepause? Bis zu sechs Stunden (360 Minuten) Tagesarbeitszeit ist keine Pause vorgeschrieben; darüber
     ist die Arbeitszeit durch eine Pause von mindestens 30 Minuten zu unterbrechen, oder (Satz 2, wenn `teilungErlaubt`: im Interesse
     der Arbeitnehmerinnen und Arbeitnehmer oder aus betrieblichen Gründen notwendig) durch zwei Pausen von je mindestens 15 Minuten.
@@ -155,6 +191,50 @@ theorem ruhepause_grenze :
     ruhepauseGenuegt 480 true [15, 15] = true ∧ ruhepauseGenuegt 480 false [15, 15] = false ∧
     ruhepauseGenuegt 480 true [15, 14] = false := by decide
 
+/-- Allaussage (§ 162 Satz 1, ohne Teilung nach Satz 2; Satz 3 ist nicht modelliert): Die Ruhepause genügt genau dann, wenn die Tagesarbeitszeit
+    sechs Stunden nicht übersteigt oder eine einzelne Pause mindestens 30 Minuten dauert. **Lesart:** mehrere kürzere Pausen werden nicht
+    zusammengezählt (der Wortlaut „eine Ruhepause von mindestens einer halben Stunde“ nennt eine Pause; Rechtsprechung dazu: keine gefunden, siehe Dateikopf). -/
+theorem ruhepause_ohne_teilung_gdw (t : Nat) (pausen : List Nat) :
+    ruhepauseGenuegt t false pausen = true ↔ t ≤ 360 ∨ ∃ p ∈ pausen, 30 ≤ p := by
+  simp [ruhepauseGenuegt]
+
+/-- Allaussage (§ 162 Satz 2): Dass die Teilung in zwei Viertelstunden erlaubt ist, schadet nie: Was ohne Teilung genügt, genügt mit ihr. -/
+theorem ruhepause_teilung_schadet_nicht (t : Nat) (pausen : List Nat)
+    (h : ruhepauseGenuegt t false pausen = true) : ruhepauseGenuegt t true pausen = true := by
+  simp [ruhepauseGenuegt] at h ⊢
+  exact Or.inl h
+
+/-- Allaussage (§ 162 Satz 1): Eine Pause von mindestens einer halben Stunde genügt immer, mit oder ohne erlaubte Teilung. -/
+theorem ruhepause_halbe_stunde_genuegt (t p : Nat) (b : Bool) (pausen : List Nat)
+    (hp : p ∈ pausen) (h30 : 30 ≤ p) : ruhepauseGenuegt t b pausen = true := by
+  unfold ruhepauseGenuegt
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, List.any_eq_true]
+  exact Or.inl (Or.inr ⟨p, hp, h30⟩)
+
+/-- Allaussage (§ 162): Eine weitere Pause macht eine genügende Pausenfolge nie unzureichend (Monotonie; die Reihenfolge der Pausen
+    im Tag und ihre Lage zur Arbeitszeit modelliert das Gesetz nicht und das Modell auch nicht). -/
+theorem ruhepause_weitere_pause_schadet_nicht (t : Nat) (b : Bool) (q pausen : List Nat)
+    (h : ruhepauseGenuegt t b pausen = true) : ruhepauseGenuegt t b (q ++ pausen) = true := by
+  unfold ruhepauseGenuegt at h ⊢
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, List.any_eq_true, List.mem_append] at h ⊢
+  rcases h with (h | ⟨p, hp, h30⟩) | ⟨hb, hl⟩
+  · exact Or.inl (Or.inl h)
+  · exact Or.inl (Or.inr ⟨p, Or.inr hp, h30⟩)
+  · refine Or.inr ⟨hb, ?_⟩
+    have : (pausen.filter (fun p => decide (15 ≤ p))).length ≤ ((q ++ pausen).filter (fun p => decide (15 ≤ p))).length := by
+      rw [List.filter_append, List.length_append]; omega
+    omega
+
+/-- Allaussage (§ 162 Satz 1): Bis zu sechs Stunden Tagesarbeitszeit ist keine Pause nötig, was auch immer geboten wird; darüber
+    genügt »keine Pause« nie. -/
+theorem ruhepause_ohne_pause_gdw (t : Nat) (b : Bool) : ruhepauseGenuegt t b [] = true ↔ t ≤ 360 := by
+  simp [ruhepauseGenuegt]
+
+/-- Beispiel (Anwendung der Allaussagen): Bei neun Stunden (540 Minuten) Tagesarbeitszeit genügen zwei Pausen zu 15 Minuten ohne erlaubte Teilung
+    nicht (keine einzelne Pause von 30 Minuten), mit erlaubter Teilung (Satz 2) schon; eine einzelne Pause von 45 Minuten genügt immer. -/
+example : ruhepauseGenuegt 540 false [15, 15] = false ∧ ruhepauseGenuegt 540 true [15, 15] = true ∧
+    ruhepauseGenuegt 540 false [45] = true ∧ ruhepauseGenuegt 540 true [45] = true := by decide
+
 /-- § 163 Abs 1 LAG: Wochenendruhe: ununterbrochen 36 Stunden, in die der Sonntag fällt, beginnend spätestens am Samstag um 18 Uhr
     (`beginnSamstagMinute`: Minuten seit Mitternacht, 18 Uhr = 1080). -/
 def wochenendruheGewaehrt (dauerStunden beginnSamstagMinute : Nat) (sonntagEnthalten : Bool) : Bool :=
@@ -165,6 +245,25 @@ def wochenendruheGewaehrt (dauerStunden beginnSamstagMinute : Nat) (sonntagEntha
 theorem wochenendruhe_grenzen :
     wochenendruheGewaehrt 36 1080 true = true ∧ wochenendruheGewaehrt 35 1080 true = false ∧
     wochenendruheGewaehrt 36 1081 true = false ∧ wochenendruheGewaehrt 36 1080 false = false := by decide
+
+/-- Allaussage (§ 163 Abs 1): Die Wochenendruhe ist genau dann gewährt, wenn sie mindestens 36 Stunden dauert, spätestens Samstag
+    um 18 Uhr beginnt und den Sonntag enthält (alle drei Voraussetzungen unabhängig voneinander). Der Beginn `b` zählt in Minuten ab
+    Samstag 0 Uhr (ein Beginn vor Samstag, etwa am Freitag, ist als Zahl nicht darstellbar und fällt nicht unter die Aussage). -/
+theorem wochenendruhe_gdw (d b : Nat) (s : Bool) :
+    wochenendruheGewaehrt d b s = true ↔ 36 ≤ d ∧ b ≤ 1080 ∧ s = true := by
+  simp [wochenendruheGewaehrt, and_assoc]
+
+/-- Allaussage (§ 163 Abs 1 Satz 1, **Lesart**: „in die der Sonntag zu fallen hat“ heißt, der ganze Sonntag liegt in der Ruhezeit; der Wortlaut
+    sagt „zu fallen“, nicht »ganz«): Beginnt eine Ruhezeit von genau 36 Stunden spätestens Samstag um 18 Uhr (`b` in Minuten seit Samstag
+    0 Uhr, Sonntag also von Minute 1440 bis 2880), so liegt der ganze Sonntag darin genau dann, wenn sie frühestens Samstag um 12 Uhr
+    (Minute 720) beginnt. Eine 36-stündige Ruhe ab Samstag 6 Uhr deckt nur die ersten 18 Stunden des Sonntags (bis 24 Uhr fehlen 6), obwohl sie vor der Grenze von 18 Uhr beginnt
+    (das Modell fragt deshalb `sonntagEnthalten` getrennt, es folgt nicht aus Dauer und Beginn). -/
+theorem wochenendruhe_36h_deckt_sonntag (b : Nat) (hb : b ≤ 1080) :
+    (b ≤ 1440 ∧ 2880 ≤ b + 36 * 60) ↔ 720 ≤ b := by omega
+
+/-- Beispiel (Anwendung): Beginn Samstag 12 Uhr (720) bis Sonntag 24 Uhr passt genau; ein Beginn um 11.59 Uhr (719) lässt die letzte Minute
+    des Sonntags aus; Beginn Samstag 18 Uhr (1080) erfüllt die Frist und deckt den Sonntag. -/
+example : (720 ≤ 1440 ∧ 2880 ≤ 720 + 36 * 60) ∧ ¬ (2880 ≤ 719 + 36 * 60) ∧ (1080 ≤ 1440 ∧ 2880 ≤ 1080 + 36 * 60) := by decide
 
 /-- § 163 Abs 2 LAG: Wochenruhe: ununterbrochen 36 Stunden, die einen ganzen Wochentag einschließen. -/
 def wochenruheGewaehrt (dauerStunden : Nat) (ganzerWochentag : Bool) : Bool := decide (36 ≤ dauerStunden) && ganzerWochentag
@@ -185,6 +284,39 @@ theorem schicht_grenzen :
     schichtRuheOk [24, 24, 48, 47] = false ∧ schichtRuheOk [23, 49, 36, 36] = false ∧
     schichtRuheOk [36, 36, 36] = false := by decide
 
+/-- Allaussage (§ 163 Abs 5): Vier Wochenruhen `a`, `b`, `c`, `d` genügen genau dann, wenn jede mindestens 24 Stunden dauert und die
+    Summe mindestens 144 Stunden (Durchschnitt 36) beträgt (Lesart von Satz 3, siehe `schicht_grenzen`). -/
+theorem schicht_ok_gdw (a b c d : Nat) :
+    schichtRuheOk [a, b, c, d] = true ↔ 24 ≤ a ∧ 24 ≤ b ∧ 24 ≤ c ∧ 24 ≤ d ∧ 144 ≤ a + b + c + d := by
+  simp [schichtRuheOk, List.foldl]
+  omega
+
+/-- Allaussage (§ 163 Abs 5 Satz 2): Ein Plan mit einer anderen Zahl von Wochenruhen als vier wird nie als genügend angesehen
+    (der Durchrechnungszeitraum hat genau vier Wochen, Annahme 4). -/
+theorem schicht_laenge (l : List Nat) (h : l.length ≠ 4) : schichtRuheOk l = false := by
+  simp [schichtRuheOk, h]
+
+/-- Allaussage (§ 163 Abs 5): Eine längere Wochenruhe macht einen genügenden Plan nie ungenügend (Monotonie in der ersten Ruhe; die Reihenfolge
+    der vier Wochen spielt im Modell keine Rolle, siehe `schicht_ok_gdw`, die Summe ist vertauschbar). -/
+theorem schicht_ok_monoton (a b c d a' : Nat) (h : schichtRuheOk [a, b, c, d] = true) (ha : a ≤ a') :
+    schichtRuheOk [a', b, c, d] = true := by
+  rw [schicht_ok_gdw] at h ⊢; omega
+
+/-- Allaussage (§ 163 Abs 5 mit Abs 1, 2): Vier volle Wochenruhen von je mindestens 36 Stunden genügen dem Durchrechnungsplan immer. -/
+theorem schicht_36_genuegt (a b c d : Nat) (ha : 36 ≤ a) (hb : 36 ≤ b) (hc : 36 ≤ c) (hd : 36 ≤ d) :
+    schichtRuheOk [a, b, c, d] = true := by
+  rw [schicht_ok_gdw]; omega
+
+/-- Allaussage (§ 163 Abs 5 Satz 2): Jede Kürzung unter 36 Stunden ist in den vier Wochen durch Überschreitungen auszugleichen: die Summe der
+    Fehlstunden unter 36 ist höchstens die Summe der Stunden über 36 (Natürliche Subtraktion, Differenzen unter null als 0). -/
+theorem schicht_kuerzung_braucht_ausgleich (a b c d : Nat) (h : schichtRuheOk [a, b, c, d] = true) :
+    (36 - a) + (36 - b) + (36 - c) + (36 - d) ≤ (a - 36) + (b - 36) + (c - 36) + (d - 36) := by
+  rw [schicht_ok_gdw] at h; omega
+
+/-- Beispiel (Anwendung): Im Plan 24, 24, 48, 48 (genügt, siehe `schicht_grenzen`) betragen die Fehlstunden unter 36 zusammen 24 (12 + 12)
+    und die Überschreitungen ebenfalls 24 (12 + 12): genau ausgeglichen, die Ungleichung gilt mit Gleichheit. -/
+example : (36 - 24) + (36 - 24) + (36 - 48) + (36 - 48) = 24 ∧ (24 - 36) + (24 - 36) + (48 - 36) + (48 - 36) = 24 := by decide
+
 /-- § 163 Abs 8 LAG: Feiertagsruhe: ununterbrochene Ruhezeit von mindestens 24 Stunden (anders als § 7 Abs 1 ARG nennt das LAG
     keinen Beginn zwischen 0 und 6 Uhr). -/
 def feiertagsruheGewaehrt (dauerStunden : Nat) : Bool := decide (24 ≤ dauerStunden)
@@ -204,6 +336,16 @@ theorem feiertage_wie_arg (d : Datum) : istFeiertag d = ARG.Feiertage.istFeierta
 theorem karfreitag_kein_feiertag_lag :
     istFeiertag ⟨2027, 3, 26⟩ = false ∧ istFeiertag ⟨2027, 3, 29⟩ = true ∧ istFeiertag ⟨2027, 5, 1⟩ = true ∧
     istFeiertag ⟨2027, 12, 26⟩ = true ∧ istFeiertag ⟨2027, 12, 27⟩ = false := by decide
+
+/-- Review PR #925: Die dreizehn Feiertage des § 163 Abs 7 LAG im Jahr 2027 (1. Jänner, 6. Jänner, Ostermontag 29. März, 1. Mai, Christi Himmelfahrt
+    6. Mai, Pfingstmontag 17. Mai, Fronleichnam 27. Mai, 15. August, 26. Oktober, 1. November, 8. Dezember, 25. und 26. Dezember) sind alle Feiertage im Modell,
+    und im ganzen Jahr 2027 gibt es genau diese dreizehn (beidseitig; die Delegation an `ARG.Feiertage.istFeiertag` ist kein eigener Beweis der Liste, siehe oben,
+    der Satz stellt aber den Wortlaut des Abs 7 für ein Jahr gegen das Modell). -/
+theorem feiertage_abs7_2027 :
+    [⟨2027, 1, 1⟩, ⟨2027, 1, 6⟩, ⟨2027, 3, 29⟩, ⟨2027, 5, 1⟩, ⟨2027, 5, 6⟩, ⟨2027, 5, 17⟩, ⟨2027, 5, 27⟩, ⟨2027, 8, 15⟩,
+      ⟨2027, 10, 26⟩, ⟨2027, 11, 1⟩, ⟨2027, 12, 8⟩, ⟨2027, 12, 25⟩, ⟨2027, 12, 26⟩].all istFeiertag = true ∧
+    ((List.range 365).filter fun i => istFeiertag (Datum.plusTage ⟨2027, 1, 1⟩ i)).length = 13 := by
+  decide +kernel
 
 /-- § 163 Abs 8 Satz 3 LAG: Ist der Tag ein „sonstiger Feiertag“, der in den Landarbeitsordnungen (Ausführungsgesetzen zum LAG 1984) bis 31. 12. 2019
     vorgesehen war und im Bundesland aufrecht bleibt? Burgenland 11. 11., Kärnten 19. 3. und 10. 10., Niederösterreich 15. 11., Oberösterreich 29. 6.,
@@ -240,5 +382,73 @@ theorem sonstige_feiertage_je_land :
     istFeiertagImLand .steiermark false ⟨2027, 6, 29⟩ = some true ∧ istFeiertagImLand .tirol false ⟨2027, 6, 29⟩ = some false ∧
     istFeiertagImLand .vorarlberg false ⟨2027, 6, 29⟩ = none ∧ istFeiertagImLand .vorarlberg false ⟨2027, 5, 1⟩ = some true ∧
     istFeiertagImLand .wien false ⟨2027, 5, 1⟩ = some true := by decide
+
+/-- Allaussage (§ 163 Abs 8 Satz 3, ausgewiesen: entfaltet `sonstigerFeiertag`; Review PR #925): Ohne Ersatz durch Kollektivvertrag ist ein Tag in
+    Burgenland, Kärnten, Niederösterreich, Oberösterreich und Steiermark genau dann ein sonstiger Feiertag, wenn **Monat und Tag** beide zu einem
+    der oben genannten Daten passen (nicht schon der Monat oder schon der Tag allein), und in Wien, Salzburg und Tirol nie. -/
+theorem sonstigerFeiertag_tabelle (d : Datum) :
+    (sonstigerFeiertag .burgenland false d = some true ↔ d.monat = 11 ∧ d.tag = 11) ∧
+    (sonstigerFeiertag .kaernten false d = some true ↔ (d.monat = 3 ∧ d.tag = 19) ∨ (d.monat = 10 ∧ d.tag = 10)) ∧
+    (sonstigerFeiertag .niederoesterreich false d = some true ↔ d.monat = 11 ∧ d.tag = 15) ∧
+    (sonstigerFeiertag .oberoesterreich false d = some true ↔ d.monat = 6 ∧ d.tag = 29) ∧
+    (sonstigerFeiertag .steiermark false d = some true ↔ (d.monat = 3 ∧ d.tag = 19) ∨ (d.monat = 6 ∧ d.tag = 29)) ∧
+    (∀ l, (l = .wien ∨ l = .salzburg ∨ l = .tirol) → sonstigerFeiertag l false d = some false) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · simp [sonstigerFeiertag]
+  · intro l hl; rcases hl with rfl | rfl | rfl <;> simp [sonstigerFeiertag]
+
+/-- Beispiel zu `sonstigerFeiertag_tabelle` (Nachbartage, keine Feiertage nach Abs 7): Im Burgenland ist weder der 12. November noch der 11. Oktober 2027
+    ein Feiertag; in der Steiermark weder der 20. März noch der 30. Juni noch der 11. November; in Kärnten weder der 10. November noch der 11. Oktober. -/
+example :
+    istFeiertagImLand .burgenland false ⟨2027, 11, 12⟩ = some false ∧ istFeiertagImLand .burgenland false ⟨2027, 10, 11⟩ = some false ∧
+    istFeiertagImLand .steiermark false ⟨2027, 3, 20⟩ = some false ∧ istFeiertagImLand .steiermark false ⟨2027, 6, 30⟩ = some false ∧
+    istFeiertagImLand .steiermark false ⟨2027, 11, 11⟩ = some false ∧
+    istFeiertagImLand .kaernten false ⟨2027, 11, 10⟩ = some false ∧ istFeiertagImLand .kaernten false ⟨2027, 10, 11⟩ = some false := by decide
+
+/-- Allaussage (§ 163 Abs 7 und 8 Satz 3): Ein Feiertag nach Abs 7 gilt in jedem Bundesland und mit jedem Kollektivvertrag als Feiertag
+    (`some true`); ein Kollektivvertrags-Ersatz nach Satz 4 betrifft nur die sonstigen Feiertage. -/
+theorem istFeiertagImLand_abs7 (l : Bundesland) (k : Bool) (d : Datum) (h : istFeiertag d = true) :
+    istFeiertagImLand l k d = some true := by simp [istFeiertagImLand, h]
+
+/-- Allaussage (§ 163 Abs 8 Satz 4, Lesart „anstelle“ wie bei `sonstigerFeiertag`): Mit Ersatz durch Kollektivvertrag gibt es in keinem Bundesland und
+    an keinem Tag einen sonstigen Feiertag; das Modell antwortet auch für Vorarlberg eindeutig `some false`. -/
+theorem sonstigerFeiertag_kvErsatz (l : Bundesland) (d : Datum) : sonstigerFeiertag l true d = some false := by
+  cases l <;> simp [sonstigerFeiertag]
+
+/-- Allaussage (§ 163 Abs 7 und 8 Satz 3, Befund zu Issue #180): In Wien, Salzburg und Tirol enthalten die Landarbeitsordnungen keinen Feiertag
+    über Abs 7 hinaus (Quellen im Dateikopf); dort ist ein Tag im Modell für jedes Datum und jeden Kollektivvertrag genau dann Feiertag,
+    wenn er nach Abs 7 einer ist. Aussage über das Modell: Die Karfreitagsregelung (etwa § 61 Abs 1 Wr. LAO; ob sie fortgilt, ist offen,
+    siehe Kopf) ist nicht modelliert, am Karfreitag antwortet das Modell `some false`. -/
+theorem istFeiertagImLand_ohne_zusatz (l : Bundesland) (k : Bool) (d : Datum)
+    (hl : l = .wien ∨ l = .salzburg ∨ l = .tirol) : istFeiertagImLand l k d = some (istFeiertag d) := by
+  rcases hl with rfl | rfl | rfl <;> cases k <;> cases h : istFeiertag d <;> simp [istFeiertagImLand, sonstigerFeiertag, h]
+
+/-- Allaussage (Aussage über das Modell, nicht über das Recht): Außer in Vorarlberg (Kirchenpatrons-Fest, Ort nicht modelliert) antwortet `istFeiertagImLand` für jedes
+    Datum eindeutig, nie mit »weiß das Modell nicht« (`none`). -/
+theorem istFeiertagImLand_bestimmt (l : Bundesland) (k : Bool) (d : Datum) (hl : l ≠ .vorarlberg) :
+    (istFeiertagImLand l k d).isSome = true := by
+  cases h : istFeiertag d <;> cases l <;> cases k <;> simp_all [istFeiertagImLand, sonstigerFeiertag]
+
+/-- Prüfung an den Jahren 2027 bis 2056 (kein Beweis für alle Jahre, nur `decide` über diese 30 Jahre): Keiner der fünf fest datierten
+    sonstigen Feiertage der Länder (19. 3., 29. 6., 10. 10., 11. 11., 15. 11.) fällt auf einen Feiertag nach Abs 7; die Reihenfolge der
+    Prüfung in `istFeiertagImLand` (zuerst Abs 7, dann Land) ändert in diesen Jahren daher nichts. -/
+theorem sonstige_nie_abs7_2027_bis_2056 :
+    (List.range 30).all (fun i => [(3, 19), (6, 29), (10, 10), (11, 11), (11, 15)].all fun (m, t) =>
+      !(istFeiertag ⟨2027 + i, m, t⟩)) = true := by decide
+
+/-- Beispiele zu `ruhepause_weitere_pause_schadet_nicht`, `schicht_ok_monoton`, `schicht_36_genuegt`, `istFeiertagImLand_abs7` und
+    `istFeiertagImLand_bestimmt`: Eine Pause von 45 Minuten genügt auch mit einer weiteren Pause von 10 Minuten davor; mit erlaubter
+    Teilung genügen 10, 15 und 15 Minuten. Der Plan 24, 24, 48, 48 bleibt mit 30 statt 24 Stunden in der ersten Woche genügend; 36, 40,
+    36 und 50 Stunden genügen immer. Der 25. Dezember 2027 ist in Kärnten auch mit Ersatz durch Kollektivvertrag ein Feiertag; der
+    19. März 2027 ist in der Steiermark ohne Ersatz ein Feiertag, das Modell antwortet bestimmt. -/
+example :
+    ruhepauseGenuegt 540 false [10, 45] = true ∧ ruhepauseGenuegt 540 true [10, 15, 15] = true ∧
+    schichtRuheOk [30, 24, 48, 48] = true ∧ schichtRuheOk [36, 40, 36, 50] = true ∧
+    istFeiertagImLand .kaernten true ⟨2027, 12, 25⟩ = some true ∧
+    istFeiertagImLand .steiermark false ⟨2027, 3, 19⟩ = some true := by decide
 
 end AustrianLawLean.LAG.Ruhezeit
