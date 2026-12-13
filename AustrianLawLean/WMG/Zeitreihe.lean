@@ -731,7 +731,7 @@ theorem ueberExakt_gdw (ms basis promille : Nat) :
   simp only [ueberExakt, decide_eq_true_eq]
   rw [Nat.div_lt_iff_lt_mul (by decide)]
 
-/-- Befund (alle Beträge, folgt aus der Definition von `Mindeststandards.rund`): Der gerundete Vergleich liegt über dem
+/-- Ausgewiesen (alle Beträge, entfaltet `ueberGerundet`): Der gerundete Vergleich liegt über dem
     kaufmännisch gerundeten Anteil. -/
 theorem ueberGerundet_gdw (ms basis promille : Nat) :
     ueberGerundet ms basis promille = true ↔ rund basis promille < ms := by

@@ -43,7 +43,7 @@ die Zustimmung und die Fünf-Prozent-Grenze nicht).
   zustimmende Erziehungsberechtigte, 14 genügen nicht; zusammen mit den Lehrern gilt das für beide Gruppen unabhängig voneinander.
 * **Fünf von hundert heißt ein Zwanzigstel der Klassen (`klassenanteil_gdw`, `klassenanteil_scharf`):** `100 · v ≤ 5 · k` und `20 · v ≤ k`
   sind dieselbe Bedingung; bei 39 Klassen ist höchstens eine Versuchsklasse zulässig (zwei wären 5,13 vH), bei 40 bis 59 Klassen
-  zwei, ab 60 drei (`klassenanteil_grenzfaelle`).
+  zwei (`klassenanteil_grenzfaelle` prüft 39, 40 und 59; die allgemeine Formel ist `klassenanteil_scharf`, ab 60 drei).
 * **Kein Hindernis genau dann, wenn alle vier Voraussetzungen erfüllt sind (`hindernisse_leer_gdw`, ausgewiesen).** Das heißt nicht, dass der Schulversuch
   genehmigt ist (Genehmigung und Schulversuchsplan sind nicht modelliert).
 
@@ -84,8 +84,8 @@ theorem hoechstdauer_verlaengerung_hilft (n d : Nat) (h : d ≤ hoechstdauer n f
   simp [hoechstdauer] at *
   omega
 
-/-- Befund (scharfe Grenze, beidseitig, für jede Zahl von Schulstufen): Ohne Verlängerung ist `2n + 2` Schuljahre zulässig, `2n + 3` nicht;
-    mit ihr `2n + 4`, `2n + 5` nicht. (Die Gleichungen für die Höchstdauer sind *ausgewiesen*, sie entfalten `hoechstdauer`.) -/
+/-- Ausgewiesen (entfaltet `hoechstdauer`; scharfe Grenze, beidseitig, für jede Zahl von Schulstufen): Ohne Verlängerung ist `2n + 2` Schuljahre zulässig, `2n + 3` nicht;
+    mit ihr `2n + 4`, `2n + 5` nicht. -/
 theorem dauer_scharf (n : Nat) :
     2 * n + 2 ≤ hoechstdauer n false ∧ ¬ (2 * n + 3 ≤ hoechstdauer n false) ∧
     2 * n + 4 ≤ hoechstdauer n true ∧ ¬ (2 * n + 5 ≤ hoechstdauer n true) := by

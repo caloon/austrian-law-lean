@@ -30,7 +30,7 @@ Folgetag); das Gesetz ordnet keine Berechnung an. Die Sätze hier sind Aussagen 
   (`zulassungPraxis_vor_abschluss`; allgemein folgt es daraus, dass `zulassungPraxis_ja_gdw` keine Untergrenze verlangt).
 * **Wiederholung und Verfall der Theorie:** Der frühestens zulässige Tag liegt genau 13 Tage nach der Prüfung (`wiederholung_gdw`), der Wochentag ist der eine
   Tag vor dem Prüfungswochentag (`wiederholung_wochentag`); die Geltung der Theorie ist dieselbe 18-Monate-Rechnung wie die Zulassung zur Praxis
-  (`theorie_gilt_noch_gdw_zulassung`); die Sperre nach Täuschung endet 547 bis 551 Tage nach dem Abbruch (`taeuschung_laenge`).
+  (`theorie_gilt_noch_gdw_zulassung`); der früheste wieder zulässige Prüfungstag nach einer Täuschung (Folgetag des Sperrendes) liegt 547 bis 551 Tage nach dem Abbruch (`taeuschung_laenge`).
 * **Wiedererteilung ohne Gutachten:** Fehlt eine feststehende Voraussetzung, gilt „nein“ ohne Rücksicht auf die offene Befähigung (`wiedererteilung_nein`); die Antragsfrist
   deckt höchstens 550 und mindestens 546 Tage nach dem Erlöschen (`wiedererteilung_frist`). **Grenze des Modells (Beispiel, kein ∀):** Ein Antrag vor dem Erlöschen gilt als rechtzeitig
   (`wiedererteilung_vor_erloeschen`; allgemein folgt es aus `wiedererteilung_in_frist`). Dasselbe gilt für die Geltung der Theorie vor ihrem Bestehen
@@ -63,7 +63,7 @@ Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten 
   Zustellung des Führerscheins und gilt nur mit Lichtbildausweis (`vorlaeufig_tage` setzt beides voraus); die „vier Wochen“ enden am selben Wochentag (`vorlaeufig_wochentag`).
 * **Modellgrenzen, die als Sätze stehen:** Die Frist der Zulassung nach § 10 Abs 2, die Geltung der Theorie nach § 11 Abs 6 Satz 2 und die Antragsfrist nach § 10 Abs 4 prüfen nur das Ende, nicht den Beginn. Ein Prüfungstag vor dem
   Abschluss der Ausbildung (`zulassungPraxis_vor_abschluss`), ein Prüfungstag vor dem Bestehen der Theorie (`theorie_gilt_vor_bestehen`) und ein Antrag vor dem Erlöschen der Lenkberechtigung (`wiedererteilung_vor_erloeschen`) werden nicht abgelehnt (Beispiele, kein ∀). Der Modul-Kopf
-  von `Pruefung` nennt die zweite Lesart ausdrücklich (Issue-Kandidat im Review); die erste ist eine Voraussetzung der Eingabe (die Ausbildung ist abgeschlossen).
+  von `Pruefung` nennt die Lesart der Wiedererteilung (die dritte) ausdrücklich (Issue-Kandidat im Review); die erste ist eine Voraussetzung der Eingabe (die Ausbildung ist abgeschlossen); die zweite ist wie die dritte eine Lücke des Modells.
 
 ## Nicht modelliert
 
@@ -159,7 +159,7 @@ theorem grundqualifikation_ist_45_plus_45 (k : Klasse) (x : Nat) (h : pruefungsf
     pruefungsfahrtMinuten k = some 45 ∧ x = 45 + 45 := by
   cases k <;> simp_all [pruefungsfahrtMitGrundqualifikation, pruefungsfahrtMinuten]
 
-/-- Ausgewiesen (Beispiele): AM und F ohne Mindestdauer, B 25, C 45, C mit Grundqualifikation 90 (alle drei Zweige). -/
+/-- Ausgewiesen (Beispiele): AM ohne Mindestdauer (F deckt `pruefungsfahrt_ohne_mindestdauer` ab), B 25, C 45, C mit Grundqualifikation 90 (alle drei Zweige). -/
 example :
     pruefungsfahrtMinuten .AM = none ∧ pruefungsfahrtMinuten .B = some 25 ∧ pruefungsfahrtMinuten .C = some 45 ∧
     pruefungsfahrtMitGrundqualifikation .C = some 90 ∧ pruefungsfahrtGenuegt .B 26 = true ∧ pruefungsfahrtGenuegt .B 24 = false := by

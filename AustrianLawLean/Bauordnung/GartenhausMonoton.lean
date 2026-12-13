@@ -32,13 +32,14 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
   Seite und jedes kleinere oder gleich große Häuschen mit denselben Umständen (`Lage`, Zugänglichkeit)
   ist die Antwort des Modells für das kleinere Häuschen nicht strenger als für das größere. Voraussetzung
   ist, dass die Abstandsflächen eingehalten werden (die Annahme von `Lage.hausgarten`, siehe unten).
-  `Bauordnung.gartenhaus_10qm_nie_bewilligung` ist der Fall eines einzigen Häuschens; hier gilt es für alle.
+  `Bauordnung.gartenhaus_10qm_nie_bewilligung` zeigt dagegen nur, dass ein einziges Häuschen (10 m²) nirgends eine Bewilligung braucht; die Monotonie hier
+  sagt nichts darüber, ob ein bestimmtes Häuschen bewilligungsfrei ist (ein 13-m²-Häuschen in Wien ist es nicht).
 * **Wo das Modell das größere Häuschen kennt, kennt es das kleinere (`kleiner_bleibt_modelliert`):**
   Hat das größere Häuschen eine Antwort (`some`), hat auch das kleinere eine. Die Lücken (`none`) der
   Länder hängen von Widmung, Schutzzone und Angebautsein ab oder liegen oberhalb einer Größe; das ändert
   sich beim Verkleinern nicht zum Nachteil.
-* **Die Voraussetzung ist nur in der Steiermark nötig (`abstandsflaechen_voraussetzung`; sie steht trotzdem im
-  Satz für alle Länder, weil er für alle gelten soll):** Steiermark: Ein Gartenhaus mit
+* **Die Voraussetzung ist in der Steiermark nötig (`abstandsflaechen_voraussetzung`, Gegenbeispiel dort; ob sie in den übrigen Ländern
+  entbehrlich wäre, beweist das Modul nicht, sie steht im Satz für alle Länder):** Steiermark: Ein Gartenhaus mit
   41 m² ist dort im vereinfachten Verfahren zu bewilligen; ein Häuschen mit 40 m² wäre mitteilungspflichtig,
   aber nur, wenn die Abstandsflächen eingehalten werden. Sonst weiß das Modell für das kleinere
   Häuschen keine Antwort (`none`), für das größere weiter die vereinfachte Bewilligung: Das ist keine
@@ -46,7 +47,8 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
   die Aussage also falsch.
 * **Die Ordnung ist echt (`strenger_beispiel`):** An drei Grenzen (Wien, Salzburg, Kärnten) wird das
   Häuschen mit einem Quadratdezimeter (Salzburg: einem Zentimeter längste Seite) mehr strenger; im Burgenland
-  wird es über 20 m² nicht strenger, sondern `none`: Wien 12 m² frei, 12 m² und 1 dm² bewilligungspflichtig;
+  wird es über 20 m² nicht strenger, sondern `none`. Die Sätze selbst vergleichen nur den Rang (`strenger_beispiel`: `rang kleiner < rang größer`); die
+  Verfahrensarten stehen in den Querschnitten der Länder: Wien 12 m² frei, 12 m² und 1 dm² bewilligungspflichtig;
   Salzburg 10 m² und 4 m längste Seite frei, 4,01 m bewilligungspflichtig;
   Kärnten 25 m² und 3,50 m mitteilungspflichtig, 25 m² und 1 dm² bewilligungspflichtig.
 
