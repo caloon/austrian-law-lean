@@ -406,28 +406,6 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Namen in den ausgedachten Fällen (`Faelle/`) sind keine Privatpersonen. Ebenso wenig Behörden, Gerichte,
    Gesetzgeber und Autoren zitierter Literatur.
 
-### agy arbeitet Issues ab und schreibt PRs (Haralds Freigabe 13. 12. 2026)
-
-`agy` (Antigravity/Gemini-CLI) trägt Issues nicht nur zusammen, sondern arbeitet kleine Issues ab und öffnet dafür PRs.
-Der Rahmen:
-
-1. **Eigener Worktree** `~/p/austrian-law-lean-agy` (Basis `origin/main`, eigenes `.lake`-Verzeichnis unter
-   `~/scratch/lean/builds/austrian-law-lean-agy/`). Je Issue ein Branch `agy/issue-NNN` (oder `agy/gruppe-<thema>`), nie `main`.
-   Vor jedem neuen Branch: `git fetch origin && git switch -c agy/issue-NNN origin/main`.
-2. **Nie zwei agy gleichzeitig, nie in `~/p/austrian-law-lean`.** Lean nur über `tools/begrenzt.sh` mit `BEGRENZT_MAX=4G`
-   (`source ~/scratch/lean/env.sh`).
-3. **Ein PR je Issue oder je kleiner Gruppe** (höchstens einige hundert Zeilen), als **Draft**, Label `agy`. `agy` merged nicht,
-   pusht nicht auf `main`, schließt keine Issues, legt keine neuen Issues an, kommentiert nur in den eigenen PRs und im Issue,
-   das der PR behandelt. Der PR-Text endet mit „Inoffiziell, keine Rechtsauskunft.“.
-4. **Erlaubt** nur, was kein bestehendes Ergebnis ändert: Belege und Rechtsprechung in Köpfen und Docstrings, neue Sätze und
-   Beispiele, fehlende Fragen, Zitate in »…« berichtigen, Webseiten-Texte. **Nicht erlaubt**: Definitionen oder Ergebnisse ändern,
-   `CORRECTIONS.md`, `paper/`, `PLAN.md`, `site/befunde.md`, `site/faelle.md`, neue Gesetze. Solche Fälle bekommen nur ein Label
-   (`rechtsfrage-offen`, `modellarbeit`, `fehler-im-gesetz`) und einen Kommentar mit Vorschlag; entscheiden tun Harald oder Claude.
-5. **Vor dem PR das Gate** (Abschnitt 3.3), jede rechtliche Aussage gegen den RIS-Text (`tools/ris.py`, `tools/zitate.py`);
-   Gemini-Kommentare sind Wegweiser, keine Quelle.
-6. **Review wie bei jedem PR:** Claude holt den Branch, mergt `main` hinein, ein Review-Agent mit Mutationstest, Gate, Merge `--no-ff`.
-   Ein `agy`-PR gilt nicht als vertraut, nur weil er unter Haralds Konto läuft.
-
 ### Notizen zur Verbesserung der Arbeitsweise
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
