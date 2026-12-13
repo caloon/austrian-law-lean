@@ -9,7 +9,7 @@ ein Land oder den Bund zoomt hinein, ein Klick auf ein Gesetz zeigt Einzelheiten
 Die Karte zeigt **Umfang, nicht Qualität**. Ein Paragraph im Modell ist ein Versuch mit Beweisen im Modell und kein
 geprüftes Recht (siehe [Haftungsausschluss](index.html#haftungsausschluss)). Das Projekt wählt aus jedem Gesetz die
 Bestimmungen, die Alltagsfragen rechnen (Breite vor Tiefe), und deckt darum von sehr vielen Gesetzen nur einen kleinen
-Teil ab. Der Anteil an der Gesamtfläche ist deshalb klein, und das ist so gewollt.
+Teil ab. Der Anteil an der Gesamtfläche ist deshalb klein, das ist gewollt.
 
 <!-- UMFANG_KARTE -->
 
