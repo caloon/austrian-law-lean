@@ -1,4 +1,5 @@
 import AustrianLawLean.AMPFG.Arbeitslosenversicherung
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # IESG-Zuschlag zum Arbeitslosenversicherungsbeitrag (§ 12 IESG)
@@ -77,6 +78,12 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
 * **Wer 2027 neu zahlt (`neu_pflichtig`, ausgewiesen):** Von den Ausnahmen des § 12 Abs 2 her fallen 2027 genau die Personen neu unter den Zuschlag,
   die den Monat nach dem vollendeten 63. Lebensjahr erreicht haben und die weder zu § 1 Abs 6 IESG gehören noch Lehrlinge sind; ob für sie sonst
   ein Zuschlag anfällt (Arbeitslosenversicherungspflicht), prüft das Modell nicht (siehe „Nicht modelliert“).
+
+* **Sicht über beide Lesarten der Bezugsgröße (Paket I, `zuschlagLesarten`, `zuschlagLesarten_einig_gdw`):** Beide Lesarten sind genau dort einig, wo der
+  Zuschlag nach der Beitragsgrundlage 0 Cent beträgt; sonst ist der vom Dienstgeberanteil höchstens ein Zehntel und damit verschieden. Zahlen
+  (Gitter in Lean, nachgerechnet): Beitragsgrundlagen von 0 bis 20,00 Euro (je ein Cent) mit den Sätzen 0,1, 0,185 und 0,45 vH: 6 003 Eingaben,
+  davon 1 764 einig (1 000, 541 und 223 je Satz: die Beitragsgrundlagen unter 10,00, 5,41 und 2,23 Euro) und 4 239 abhängig. Eine Ja-Nein-Sicht gibt es nicht (die Frage ist ein
+  Betrag).
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Tausendstel Prozent (0,185 vH sind 185). (2) Der Zuschlag wird auf Cent abgerundet (der
 Normtext regelt die Rundung nicht, Annahme). (3) **Lesart:** „Zuschlag zu dem vom Dienstgeber zu leistenden Anteil des
@@ -330,6 +337,33 @@ theorem neu_pflichtig (abs6 lehrling ab63 : Bool) :
     bleibt in beiden Jahren frei. -/
 example : (frei2026 false false true = true ∧ frei2027 false false = false) ∧
     (frei2026 false true true = true ∧ frei2027 false true = true) := by
+  decide
+
+/-! ## Sicht über beide Lesarten der Bezugsgröße (Paket I) -/
+
+/-- Der Zuschlag in Cent nach beiden Lesarten der Bezugsgröße (Annahme 3): erste `zuschlag` (Satz von der Beitragsgrundlage, die Lesart des
+    Modells), zweite `zuschlagVomAnteil` (Satz vom Dienstgeberanteil). Keine wählt der Aufruf still; `abhaengig` zeigt, dass die Wahl den
+    Betrag ändert. -/
+def zuschlagLesarten (bgl satz : Nat) : Grundlagen.Lesarten.Lesartergebnis Nat :=
+  Grundlagen.Lesarten.vergleich (zuschlag bgl satz) (zuschlagVomAnteil bgl satz)
+
+/-- **Satz (einig genau dort, wo der Zuschlag ohnehin wegfällt):** Beide Lesarten sind genau dann einig, wenn der Zuschlag nach der
+    Beitragsgrundlage 0 Cent beträgt (dann auch der vom Dienstgeberanteil: `vomAnteil_klein`); sonst ist er nach der Lesart vom
+    Dienstgeberanteil höchstens ein Zehntel und damit verschieden. Für jeden Betrag und Satz. -/
+theorem zuschlagLesarten_einig_gdw (bgl satz : Nat) :
+    (zuschlagLesarten bgl satz).istEinig = true ↔ zuschlag bgl satz = 0 := by
+  unfold zuschlagLesarten
+  rw [Grundlagen.Lesarten.vergleich_einig_gdw]
+  have h := vomAnteil_klein bgl satz
+  constructor
+  · intro e; omega
+  · intro e; omega
+
+/-- Beispiele zu `zuschlagLesarten`, beide Ausgänge: Bei 3 000 Euro und 0,1 vH ist der Zuschlag 3,00 Euro oder 0,08 Euro; bei 9,99 Euro
+    (2026) fällt er nach beiden Lesarten weg, ebenso bei 0 Euro. -/
+theorem zuschlagLesarten_beispiele :
+    zuschlagLesarten 300000 satz2026 = .abhaengig 300 8 ∧ zuschlagLesarten 999 satz2026 = .einig 0 ∧
+    zuschlagLesarten 0 satz2027 = .einig 0 := by
   decide
 
 end AustrianLawLean.IESG.Zuschlag

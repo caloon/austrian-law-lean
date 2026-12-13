@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Wiederkehrende Begutachtung („Pickerl“, § 57a KFG)
@@ -194,6 +195,12 @@ Entscheidung gefunden; alle Treffer betreffen ältere Fassungen. Zu § 132 Abs 3
   30. November 2027 noch, ab 1. Dezember nicht mehr; beim Stichtag November keine Verlängerung. Die
   Grenzen der Übergangsregel auf beiden Seiten (Jänner/Februar, Jahr 2027, nur nach dem Stichtag):
   `grenzen_der_uebergangsregel`.
+* **Sicht über die Lesart zu Annahme 7 (Paket I, `fristgerecht2027Sicht`, `fristgerecht2027Sicht_gdw`):** Neben dem Stichtag im Jahr 2027 (Lesart des Modells)
+  rechnet `fristgerechtAmTagJahr` die Gegenlesart »jede Begutachtung im Kalenderjahr 2027«; `fristgerecht2027Sicht` ist `ja`, wenn alle vier Antworten (zwei
+  Lesarten von Satz 1 mal zwei von Annahme 7) »fristgerecht« sagen, `nein`, wenn alle vier »nicht fristgerecht«, sonst `offen`. Zahlen (Gitter in Lean, nachgerechnet): fünf
+  Kategorien, 27 Stichtage (Oktober 2026 bis Dezember 2028), 51 Tage (der 1., 15. und 28. jedes Monats von November 2026 bis März 2028): 6 885 Eingaben. `fristgerecht2027`
+  allein ist 1 499 Mal `ja`, 5 383 Mal `nein` und 3 Mal `offen`; die Sicht ist 1 427 Mal `ja`, 5 383 Mal `nein` und 75 Mal `offen`; in 72 Fällen gehen die beiden
+  Lesarten von Annahme 7 verschieden aus (`fristgerecht2027Lesarten`), und in allen 72 sagt `fristgerecht2027` allein `ja`, die Sicht `offen`.
 
 **Annahmen:** (1) Der ganze Begutachtungsmonat (Monat 0) ist zulässig. (2) Jede Begutachtung findet zum
 vorgesehenen Zeitpunkt statt; das Fenster ändert den Zeitpunkt der nächsten nicht (Wortlaut „ohne
@@ -218,7 +225,9 @@ Stichtag im Februar bis Juli 2028 (dann gälten für sie bis Ende 2027 die alten
 sagen, etwa für Stichtag Februar 2028 am 1. Oktober 2027);
 dagegen spricht, dass die Verlängerung „bis inklusive November 2027“ für Stichtage 2028 sinnlos wäre und die
 Materialien nur Stichtage 2027 nennen (Beispiel Juni). Eine Entscheidung dazu gibt es nicht
-(`stichtag_2028_frueh`).
+(`stichtag_2028_frueh`). Die Gegenlesart ist nicht die des Modells; sie wird daneben gerechnet (`fristgerechtAmTagJahr`, Sicht
+`fristgerecht2027Sicht`, siehe »Sicht über die Lesart zu Annahme 7« unten): Sie ändert nur Stichtage im Februar bis Juli 2028 und nur unter
+`LesartZ3.ersetzend` (`fristgerechtAmTagJahr_nur_2028`, `fristgerechtAmTagJahr_zusaetzlich`).
 
 ## Nicht modelliert
 
@@ -959,14 +968,110 @@ theorem grenzen_der_uebergangsregel :
     (vier Monate vorher, neue Fassung), am 30. September noch nicht, in beiden Lesarten des Satzes 1. Läse man „Begutachtung im Jahr 2027“ wörtlich
     als jede Begutachtung im Kalenderjahr 2027, gälten dafür noch die alten Fristen (Satz 1): Das Ergebnis wäre unter
     `LesartZ3.ersetzend` `nein` (nur ein Monat vorher), unter `LesartZ3.zusaetzlich` `ja` (alte und neue Fristen gälten
-    nebeneinander; vier Monate vorher bleiben erlaubt), `fristgerecht2027` hieße dort also `offen`, nicht `nein`; das Modell führt
-    diese Lesart nicht. Ein Stichtag im Jänner 2028 am 1. Dezember 2027 ist
+    nebeneinander; vier Monate vorher bleiben erlaubt), `fristgerecht2027` hieße dort also `offen`, nicht `nein`; das Modell wählt diese Lesart nicht, rechnet sie aber daneben
+    (`fristgerechtAmTagJahr`, `fristgerecht2027Sicht`, `lesarten_annahme_7_beispiele`). Ein Stichtag im Jänner 2028 am 1. Dezember 2027 ist
     ebenso `ja`, im Juni 2028 am 1. Dezember 2027 (sechs Monate vorher) `nein`. -/
 theorem stichtag_2028_frueh :
     fristgerecht2027 .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .ja ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 9, 30⟩ = .nein ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2028, 1⟩ ⟨2027, 12, 1⟩ = .ja ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2028, 6⟩ ⟨2027, 12, 1⟩ = .nein := by
+  decide
+
+/-! ## Sicht über die Lesart zu Annahme 7 (Paket I)
+
+Das Modell liest „für die Begutachtung im Jahr 2027“ als »der Stichtag liegt im Jahr 2027« (Annahme 7). Die Gegenlesart (jede Begutachtung im
+Kalenderjahr 2027) wird hier daneben gerechnet, ohne die Funktionen oben zu ändern; `fristgerecht2027` bleibt, was es war. -/
+
+/-- Die Gegenlesart zu Annahme 7: Z 3 Satz 1 („für die Begutachtung im Jahr 2027“) gilt für jede Begutachtung im Kalenderjahr 2027, auch für
+    eine vorgezogene für einen Stichtag im Februar bis Juli 2028 (die alten Fristen gelten dann `ersetzend` anstelle der neuen oder
+    `zusaetzlich` neben ihnen). Sonst wie `fristgerechtAmTag`. Satz 2 (August bis Oktober) ändert die Lesart für 2028 nicht, denn
+    die Verlängerung wirkt nur nach dem Stichtag (Annahme 5). -/
+def fristgerechtAmTagJahr (l : LesartZ3) (k : Kategorie) (s : Monat) (t : Tag) : Bool :=
+  if !t.vorNovelle && t.jahr = 2027 && s.jahr = 2028 && 2 ≤ s.monat && s.monat ≤ 7 then
+    match l with
+    | .ersetzend => fristgerecht .bis18Mai2027 k (t.index - s.index)
+    | .zusaetzlich => fristgerecht .bis18Mai2027 k (t.index - s.index) || fristgerecht .ab19Mai2027 k (t.index - s.index)
+  else fristgerechtAmTag l k s t
+
+/-- Wie `fristgerecht2027`, aber mit der Gegenlesart zu Annahme 7 (`fristgerechtAmTagJahr`): `ja` oder `nein`, wenn beide Lesarten von Satz 1
+    übereinstimmen, sonst `offen`. -/
+def fristgerecht2027Jahr (k : Kategorie) (s : Monat) (t : Tag) : Wertung :=
+  match fristgerechtAmTagJahr .ersetzend k s t, fristgerechtAmTagJahr .zusaetzlich k s t with
+  | true, true => .ja
+  | false, false => .nein
+  | _, _ => .offen
+
+/-- Die Antwort auf »fristgerecht?« nach beiden Lesarten von Annahme 7 (erste: Stichtag im Jahr 2027, `fristgerecht2027`, die Lesart des
+    Modells; zweite: Begutachtung im Jahr 2027, `fristgerecht2027Jahr`). -/
+def fristgerecht2027Lesarten (k : Kategorie) (s : Monat) (t : Tag) : Grundlagen.Lesarten.Lesartergebnis Wertung :=
+  Grundlagen.Lesarten.vergleich (fristgerecht2027 k s t) (fristgerecht2027Jahr k s t)
+
+/-- Die Sicht über alle vier Lesarten (die beiden Lesarten von Satz 1 mal die beiden Lesarten von Annahme 7): `ja`, wenn alle vier
+    »fristgerecht« sagen, `nein`, wenn alle vier »nicht fristgerecht« sagen, sonst `offen`. -/
+def fristgerecht2027Sicht (k : Kategorie) (s : Monat) (t : Tag) : Wertung :=
+  Grundlagen.Lesarten.zusammen (fristgerecht2027 k s t) (fristgerecht2027Jahr k s t)
+
+/-- Die vier Antworten, aus denen `fristgerecht2027Sicht` besteht: Stichtag im Jahr 2027 (ersetzend, zusätzlich), Begutachtung im
+    Jahr 2027 (ersetzend, zusätzlich). -/
+def fristgerecht2027Antworten (k : Kategorie) (s : Monat) (t : Tag) : List Bool :=
+  [fristgerechtAmTag .ersetzend k s t, fristgerechtAmTag .zusaetzlich k s t,
+   fristgerechtAmTagJahr .ersetzend k s t, fristgerechtAmTagJahr .zusaetzlich k s t]
+
+set_option linter.unusedSimpArgs false in
+/-- **Satz (Sicht ja, nein, offen):** `fristgerecht2027Sicht` ist `ja`, wenn alle vier Antworten `true` sind, `nein`, wenn alle `false` sind,
+    und sonst `offen`: genau dann, wenn zwei der vier verschieden ausgehen. -/
+theorem fristgerecht2027Sicht_gdw (k : Kategorie) (s : Monat) (t : Tag) :
+    (fristgerecht2027Sicht k s t = .ja ↔ ∀ x ∈ fristgerecht2027Antworten k s t, x = true) ∧
+    (fristgerecht2027Sicht k s t = .nein ↔ ∀ x ∈ fristgerecht2027Antworten k s t, x = false) ∧
+    (fristgerecht2027Sicht k s t = .offen ↔
+      ∃ x ∈ fristgerecht2027Antworten k s t, ∃ y ∈ fristgerecht2027Antworten k s t, x ≠ y) := by
+  unfold fristgerecht2027Sicht fristgerecht2027 fristgerecht2027Jahr fristgerecht2027Antworten
+  cases fristgerechtAmTag .ersetzend k s t <;> cases fristgerechtAmTag .zusaetzlich k s t <;>
+    cases fristgerechtAmTagJahr .ersetzend k s t <;> cases fristgerechtAmTagJahr .zusaetzlich k s t <;>
+    simp [Grundlagen.Lesarten.zusammen]
+
+/-- **Satz (die Gegenlesart ändert nur Stichtage im Februar bis Juli 2028):** Sie unterscheidet sich von `fristgerechtAmTag` höchstens für
+    eine Begutachtung nach dem 18. Mai 2027 im Jahr 2027 und einen Stichtag im Februar bis Juli 2028. -/
+theorem fristgerechtAmTagJahr_nur_2028 (l : LesartZ3) (k : Kategorie) (s : Monat) (t : Tag)
+    (h : fristgerechtAmTagJahr l k s t ≠ fristgerechtAmTag l k s t) :
+    t.vorNovelle = false ∧ t.jahr = 2027 ∧ s.jahr = 2028 ∧ 2 ≤ s.monat ∧ s.monat ≤ 7 := by
+  by_cases hc : (!t.vorNovelle && t.jahr = 2027 && s.jahr = 2028 && 2 ≤ s.monat && s.monat ≤ 7) = true
+  · simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hc
+    obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hc
+    exact ⟨h1, h2, h3, h4, h5⟩
+  · exact absurd (by unfold fristgerechtAmTagJahr; split <;> simp_all) h
+
+set_option linter.unusedSimpArgs false in
+/-- **Satz (unter `zusaetzlich` ändert die Gegenlesart nichts):** Gelten die alten Fristen neben den neuen, ist die Antwort für jede
+    Kategorie, jeden Stichtag und jeden Tag dieselbe: die alten Fenster reichen für eine so frühe Begutachtung (zwei bis 14 Monate vor dem
+    Stichtag) nicht über das neue Fenster (vier Monate vorher) hinaus; vorausgesetzt ist ein Monat des Tages bis 12 (das Modell prüft die Gültigkeit des
+    Datums nicht). Erst unter `ersetzend` hängt das Ergebnis an Annahme 7. -/
+theorem fristgerechtAmTagJahr_zusaetzlich (k : Kategorie) (s : Monat) (t : Tag) (ht : t.monat ≤ 12) :
+    fristgerechtAmTagJahr .zusaetzlich k s t = fristgerechtAmTag .zusaetzlich k s t := by
+  rw [Bool.eq_iff_iff]
+  cases k <;> simp only [fristgerechtAmTagJahr, fristgerechtAmTag] <;> repeat' split
+  all_goals try simp only [Bool.or_eq_true, Bool.and_eq_true, fristgerecht_iff, decide_eq_true_iff,
+    Tag.vorNovelle] at *
+  all_goals try simp only [fenster, Tag.index, Monat.index, iff_self, not_true_eq_false, false_iff,
+    iff_false, true_iff, not_false_eq_true, false_and, true_and] at *
+  all_goals omega
+
+/-- Beispiele zu den Lesarten von Annahme 7, jeder Ausgang der Sicht: Ein Pkw mit Stichtag Februar 2028 am 1. Oktober 2027 hat nach dem Modell
+    `ja` (`fristgerecht2027`); nach der Gegenlesart ist das unter `ersetzend` zu früh (nur ein Monat vorher), unter `zusaetzlich`
+    rechtzeitig, also `offen`, und die Sicht über alle vier Antworten ist `offen`. Am 30. September 2027 ist es nach dem Modell `nein` und
+    nach der Gegenlesart unter `ersetzend` `nein`, unter `zusaetzlich` `nein` (vier Monate vorher beginnt der 1. Oktober), die Sicht
+    ist `nein`; ein Pkw mit Stichtag Jänner 2028 am 1. Dezember 2027 (Jänner gehört nicht zu Satz 1) ist nach allen vier Lesarten `ja`. -/
+theorem lesarten_annahme_7_beispiele :
+    fristgerecht2027 .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .ja ∧
+    fristgerechtAmTagJahr .ersetzend .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = false ∧
+    fristgerechtAmTagJahr .zusaetzlich .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = true ∧
+    fristgerecht2027Jahr .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .offen ∧
+    fristgerecht2027Lesarten .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .abhaengig .ja .offen ∧
+    fristgerecht2027Sicht .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .offen ∧
+    fristgerecht2027Sicht .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 9, 30⟩ = .nein ∧
+    fristgerecht2027Sicht .z3PkwMotorrad ⟨2028, 1⟩ ⟨2027, 12, 1⟩ = .ja ∧
+    fristgerecht2027Lesarten .z3PkwMotorrad ⟨2028, 1⟩ ⟨2027, 12, 1⟩ = .einig .ja := by
   decide
 
 end AustrianLawLean.KFG.Begutachtung
