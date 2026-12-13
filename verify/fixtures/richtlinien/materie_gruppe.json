@@ -1,0 +1,95 @@
+[
+  {
+    "id": "steuer_etc_e",
+    "anzeigeText": "Steuer, Finanzstraf-/Verfahrensrecht",
+    "konsehs": [
+      {
+        "id": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+        "abkuerzung": null,
+        "titel": "EStR 2000, Einkommensteuerrichtlinien\u00a02000",
+        "aktuelleFassung": {
+          "fassungsnr": 24,
+          "inkraftBis": "31.12.7999",
+          "inkraftVon": "21.04.2026",
+          "dokumentId": "dok-24",
+          "pdfLink": "findok/resources/pdf/test/19973.24.1.pdf",
+          "verweisArtBezeichnung": "Wartungserlass",
+          "bezugDokumentId": "we-24"
+        },
+        "fassungen": [
+          {
+            "fassungsnr": 24,
+            "inkraftBis": "31.12.7999",
+            "inkraftVon": "21.04.2026",
+            "dokumentId": "dok-24"
+          },
+          {
+            "fassungsnr": 23,
+            "inkraftBis": "20.04.2026",
+            "inkraftVon": "08.05.2025",
+            "dokumentId": "dok-23"
+          }
+        ],
+        "gueltig": true,
+        "dokumentId": "dok-24",
+        "publizitaetBezeichnung": null
+      },
+      {
+        "id": "80e34638-fc3e-40aa-830a-605935044199",
+        "abkuerzung": null,
+        "titel": "InvFR 2018, Investmentfondsrichtlinien 2018",
+        "aktuelleFassung": {
+          "fassungsnr": 1,
+          "inkraftBis": "31.12.7999",
+          "inkraftVon": "19.07.2018",
+          "dokumentId": "dok-invfr-1",
+          "pdfLink": null,
+          "verweisArtBezeichnung": null,
+          "bezugDokumentId": null
+        },
+        "fassungen": [
+          {
+            "fassungsnr": 1,
+            "inkraftBis": "31.12.7999",
+            "inkraftVon": "19.07.2018",
+            "dokumentId": "dok-invfr-1"
+          }
+        ],
+        "gueltig": true,
+        "dokumentId": "dok-invfr-1",
+        "publizitaetBezeichnung": null
+      }
+    ]
+  },
+  {
+    "id": "Zoll",
+    "anzeigeText": "Zoll",
+    "konsehs": [
+      {
+        "id": "zoll-1",
+        "abkuerzung": null,
+        "titel": "AD-7001, Arbeitsrichtlinie Antidumping",
+        "aktuelleFassung": {
+          "fassungsnr": 16,
+          "inkraftBis": "31.12.7999",
+          "inkraftVon": "03.12.2026",
+          "dokumentId": "dok-ad-16",
+          "pdfLink": null,
+          "verweisArtBezeichnung": null,
+          "bezugDokumentId": null
+        },
+        "fassungen": [
+          {
+            "fassungsnr": 16,
+            "inkraftBis": "31.12.7999",
+            "inkraftVon": "03.12.2026",
+            "dokumentId": "dok-ad-16"
+          }
+        ],
+        "gueltig": true,
+        "dokumentId": "dok-ad-16",
+        "publizitaetBezeichnung": null
+      }
+    ]
+  }
+]

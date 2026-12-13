@@ -2,4 +2,5 @@
 __pycache__/
 _site
 .ris-cache/
+.richtlinien-cache/
 paket/
