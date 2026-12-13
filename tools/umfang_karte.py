@@ -208,7 +208,6 @@ var q='';
 function zeichneKreis(kn,x,y,w,h,gross){
  var l=kreise[kn].slice().sort(function(a,b){return b[3]-a[3]}),top=gross?0:(h>40&&w>90?15:0);
  var z=squarify(l.map(function(g){return g[3]}),x,y+top,w,h-top);
- var rest=[];
  l.forEach(function(g,i){var r=z[i];if(r[2]*r[3]<0.4)return;var c=g[4]>0,tr_=q&&(g[2]+' '+g[5]).toLowerCase().indexOf(q)>=0;
   var e=el('rect',{x:r[0].toFixed(1),y:r[1].toFixed(1),width:r[2].toFixed(1),height:r[3].toFixed(1),'class':(c?'zm':'zk')+(tr_?' zs':''),fill:c?farbe(Math.min(g[4],g[3])/g[3]):'var(--zelle)'});
   e.addEventListener('mousemove',function(ev){tip.style.display='block';tip.style.left=Math.min(ev.clientX+14,window.innerWidth-420)+'px';tip.style.top=(ev.clientY+14)+'px';

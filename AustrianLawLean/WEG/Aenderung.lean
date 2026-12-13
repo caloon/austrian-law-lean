@@ -138,7 +138,9 @@ der Aufrufer kennt sie. `z2Wertung` ist ein Kleene-„oder“ der Tatsachenseite
 `uebungDesVerkehrs`, `wichtigesInteresse` und (nur beim Rundfunkempfang) `anschlussUnzumutbar`; jede kommt genau einmal vor.
 Damit ist `ersetzbarW` ein read-once-Ausdruck von sechs Wertungen und exakt (`ersetzbarW_monoton_exakt`, Issue #807): Die
 Ersetzbarkeit ist genau dann offen, wenn zwei Verfeinerungen der Wertungen verschieden ausgehen (`Verfeinerbar`-Instanz auf
-`Aenderung`). Bei entschiedenen Wertungen rechnet `z2Wertung` wie die frühere Bool-Fassung (`z2Wertung_wie_bisher`). Die übrigen
+`Aenderung`). Auch `Zustimmung` trägt eine (zweistufige) `Verfeinerbar`-Instanz, und `zustimmung` ist monoton, exakt und
+vollständig (`zustimmung_monoton_exakt`, `zustimmung_offen_gdw`, `zustimmung_vollstaendig`, Issue #856). Bei entschiedenen
+Wertungen rechnet `z2Wertung` wie die frühere Bool-Fassung (`z2Wertung_wie_bisher`). Die übrigen
 Felder von `Aenderung` bleiben `Bool` mit Voreinstellung `false` (`allgemeineTeile` und `fremdeObjekte` als Tatsachen,
 konservativ gegen Ersetzbarkeit; Folgekandidaten). Bei `Verstaendigung` bleiben die Verfahrenstatsachen
 `uebersandt` und `rechtsfolgenGenannt` `Bool := true` (ohne gegenteilige Angabe in Richtung `zustimmungFingiert`), bei `Widerspruch`
@@ -599,6 +601,249 @@ theorem ersetzbarW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig e
     cases (!a.allgemeineTeile || jedenfallsNichtVerweigerbar a.art) <;>
     simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.nicht,
       Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Informationsordnung auf `Zustimmung` (Schnittstelle `Grundlagen.WertungSchnittstelle`, Issue #856):
+    `Zustimmung.erforderlichkeitOffen` ist ganz offen und wird durch jeden Ausgang verfeinert;
+    `erforderlichErsetzungOffen` legt die Erforderlichkeit fest und wird nur durch sich selbst,
+    `erforderlichErsetzbar` oder `erforderlichVerweigerbar` verfeinert (nie durch `nichtErforderlich`);
+    die drei entschiedenen Ausgänge verfeinern nur sich selbst. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Zustimmung :=
+  ⟨fun a b => a = .erforderlichkeitOffen ∨ a = b ∨
+      (a = .erforderlichErsetzungOffen ∧ (b = .erforderlichErsetzbar ∨ b = .erforderlichVerweigerbar)),
+   fun a => a ≠ .erforderlichkeitOffen ∧ a ≠ .erforderlichErsetzungOffen⟩
+
+/-- **Satz (Ordnung von `Zustimmung`):** Die Informationsordnung auf `Zustimmung` ist reflexiv, und die drei
+    entschiedenen Ausgänge (`nichtErforderlich`, `erforderlichErsetzbar`, `erforderlichVerweigerbar`) sind
+    maximal (Voraussetzung für `Grundlagen.WertungSchnittstelle.Monoton.bestimmt_bleibt` und `offen_gdw`). -/
+theorem zustimmung_maximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal Zustimmung := by
+  refine ⟨fun x => Or.inr (Or.inl rfl), fun x y hx hxy => ?_⟩
+  rcases hxy with h | h | ⟨h, _⟩
+  · exact absurd h hx.1
+  · exact h.symm
+  · exact absurd h hx.2
+
+/-- Beispiele zur Informationsordnung auf `Zustimmung`: `erforderlichkeitOffen` verfeinert zu jedem Ausgang;
+    `erforderlichErsetzungOffen` verfeinert zu `erforderlichErsetzbar` und `erforderlichVerweigerbar`, aber
+    weder zu `nichtErforderlich` noch zu `erforderlichkeitOffen`; entschiedene Ausgänge verfeinern nur sich
+    selbst. -/
+theorem zustimmung_ordnung_beispiele :
+    open Grundlagen.WertungSchnittstelle in
+    Verfeinerbar.Verfeinert Zustimmung.erforderlichkeitOffen .nichtErforderlich ∧
+    Verfeinerbar.Verfeinert Zustimmung.erforderlichkeitOffen .erforderlichErsetzungOffen ∧
+    Verfeinerbar.Verfeinert Zustimmung.erforderlichErsetzungOffen .erforderlichErsetzbar ∧
+    Verfeinerbar.Verfeinert Zustimmung.erforderlichErsetzungOffen .erforderlichVerweigerbar ∧
+    ¬ Verfeinerbar.Verfeinert Zustimmung.erforderlichErsetzungOffen .nichtErforderlich ∧
+    ¬ Verfeinerbar.Verfeinert Zustimmung.erforderlichErsetzungOffen .erforderlichkeitOffen ∧
+    ¬ Verfeinerbar.Verfeinert Zustimmung.nichtErforderlich .erforderlichErsetzbar := by
+  refine ⟨Or.inl rfl, Or.inl rfl, Or.inr (Or.inr ⟨rfl, Or.inl rfl⟩), Or.inr (Or.inr ⟨rfl, Or.inr rfl⟩),
+    ?_, ?_, ?_⟩ <;>
+    simp [Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert]
+
+/-- **Satz (Monotonie, `zustimmung`, Schnittstelle, Issue #856):** Verfeinert man offene Wertungen der
+    Änderung, verfeinert sich der Ausgang von `zustimmung` in der zweistufigen Informationsordnung
+    (insbesondere springt `erforderlichErsetzungOffen` nie auf `nichtErforderlich`). -/
+theorem zustimmung_monoton : Grundlagen.WertungSchnittstelle.Monoton zustimmung := by
+  intro a a' hv
+  have hm := ersetzbarW_mono hv
+  rcases hv with ⟨_, _, _, _, _, hbm, _, _, _, _⟩
+  cases hbm0 : a.beeintraechtigungMoeglich with
+  | offen =>
+    simp only [zustimmung, hbm0]
+    exact Or.inl rfl
+  | nein =>
+    have hbm' : a'.beeintraechtigungMoeglich = .nein :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+    simp only [zustimmung, hbm0, hbm']
+    exact Or.inr (Or.inl rfl)
+  | ja =>
+    have hbm' : a'.beeintraechtigungMoeglich = .ja :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+    cases he0 : ersetzbarW a with
+    | ja =>
+      have he' : ersetzbarW a' = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [he0] using hm) (by decide)).symm
+      simp only [zustimmung, hbm0, hbm', he0, he']
+      exact Or.inr (Or.inl rfl)
+    | nein =>
+      have he' : ersetzbarW a' = .nein :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [he0] using hm) (by decide)).symm
+      simp only [zustimmung, hbm0, hbm', he0, he']
+      exact Or.inr (Or.inl rfl)
+    | offen =>
+      simp only [zustimmung, hbm0, hbm', he0]
+      cases ersetzbarW a' with
+      | offen => exact Or.inr (Or.inl rfl)
+      | ja => exact Or.inr (Or.inr ⟨rfl, Or.inl rfl⟩)
+      | nein => exact Or.inr (Or.inr ⟨rfl, Or.inr rfl⟩)
+
+/-- **Satz (Exaktheit, `zustimmung`, Schnittstelle, Issue #856):** Ist `zustimmung a` offen
+    (`Zustimmung.erforderlichkeitOffen` oder `erforderlichErsetzungOffen`), gibt es zwei Verfeinerungen der
+    Änderung mit entschiedenen, unvergleichbaren (also verschiedenen) Ausgängen. Bei
+    `erforderlichkeitOffen` entscheidet eine Verfeinerung auf `nichtErforderlich` und eine auf
+    `erforderlichErsetzbar` oder `erforderlichVerweigerbar`; bei `erforderlichErsetzungOffen` greift
+    `ersetzbarW_exakt`. -/
+theorem zustimmung_exakt : Grundlagen.WertungSchnittstelle.Exakt zustimmung := by
+  intro a ho
+  cases hbm0 : a.beeintraechtigungMoeglich with
+  | nein =>
+    exfalso
+    exact ho (by simp [zustimmung, hbm0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden])
+  | offen =>
+    let a1 : Aenderung := { a with beeintraechtigungMoeglich := .nein }
+    have hv1 : a.Verfeinert a1 :=
+      ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+        rfl, by simp [a1, hbm0, Grundlagen.Wertung.Wertung.Verfeinert],
+        Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+        Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+    have hz1 : zustimmung a1 = .nichtErforderlich := by simp [zustimmung, a1]
+    cases he0 : ersetzbarW a with
+    | ja =>
+      let a2 : Aenderung := { a with beeintraechtigungMoeglich := .ja }
+      have hv2 : a.Verfeinert a2 :=
+        ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+          rfl, by simp [a2, hbm0, Grundlagen.Wertung.Wertung.Verfeinert],
+          Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+          Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+      have hz2 : zustimmung a2 = .erforderlichErsetzbar := by
+        have h : ersetzbarW a2 = .ja := he0
+        simp [zustimmung, a2, h]
+      refine ⟨a1, a2, hv1, hv2, ?_, ?_, ?_⟩
+      · simp [hz1, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+      · simp [hz2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+      · rw [hz1, hz2]
+        intro h; rcases h with h | h | ⟨h, _⟩ <;> cases h
+    | nein =>
+      let a2 : Aenderung := { a with beeintraechtigungMoeglich := .ja }
+      have hv2 : a.Verfeinert a2 :=
+        ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+          rfl, by simp [a2, hbm0, Grundlagen.Wertung.Wertung.Verfeinert],
+          Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+          Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+      have hz2 : zustimmung a2 = .erforderlichVerweigerbar := by
+        have h : ersetzbarW a2 = .nein := he0
+        simp [zustimmung, a2, h]
+      refine ⟨a1, a2, hv1, hv2, ?_, ?_, ?_⟩
+      · simp [hz1, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+      · simp [hz2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+      · rw [hz1, hz2]
+        intro h; rcases h with h | h | ⟨h, _⟩ <;> cases h
+    | offen =>
+      obtain ⟨b, _, hvb, _, hbe, _, _⟩ :=
+        ersetzbarW_exakt a (by simp [he0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden])
+      let a2 : Aenderung := { b with beeintraechtigungMoeglich := .ja }
+      have hv2 : a.Verfeinert a2 := by
+        rcases hvb with ⟨h1, h2, h3, h4, h5, _, h7, h8, h9, h10⟩
+        exact ⟨h1, h2, h3, h4, h5, by simp [a2, hbm0, Grundlagen.Wertung.Wertung.Verfeinert], h7, h8, h9, h10⟩
+      have hbe2 : ersetzbarW a2 = ersetzbarW b := rfl
+      cases hbw : ersetzbarW b with
+      | offen =>
+        exfalso
+        exact hbe (by simp [hbw])
+      | ja =>
+        have hz2 : zustimmung a2 = .erforderlichErsetzbar := by simp [zustimmung, a2, hbe2, hbw]
+        refine ⟨a1, a2, hv1, hv2, ?_, ?_, ?_⟩
+        · simp [hz1, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+        · simp [hz2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+        · rw [hz1, hz2]
+          intro h; rcases h with h | h | ⟨h, _⟩ <;> cases h
+      | nein =>
+        have hz2 : zustimmung a2 = .erforderlichVerweigerbar := by simp [zustimmung, a2, hbe2, hbw]
+        refine ⟨a1, a2, hv1, hv2, ?_, ?_, ?_⟩
+        · simp [hz1, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+        · simp [hz2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+        · rw [hz1, hz2]
+          intro h; rcases h with h | h | ⟨h, _⟩ <;> cases h
+  | ja =>
+    cases he0 : ersetzbarW a with
+    | ja =>
+      exfalso
+      exact ho (by simp [zustimmung, hbm0, he0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden])
+    | nein =>
+      exfalso
+      exact ho (by simp [zustimmung, hbm0, he0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden])
+    | offen =>
+      obtain ⟨a1, a2, hv1, hv2, he1, he2, hnv⟩ :=
+        ersetzbarW_exakt a (by simp [he0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden])
+      have hbm1 : a1.beeintraechtigungMoeglich = .ja := by
+        rcases hv1 with ⟨_, _, _, _, _, hbm, _, _, _, _⟩
+        exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+      have hbm2 : a2.beeintraechtigungMoeglich = .ja := by
+        rcases hv2 with ⟨_, _, _, _, _, hbm, _, _, _, _⟩
+        exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+      refine ⟨a1, a2, hv1, hv2, ?_, ?_, ?_⟩
+      · cases h1 : ersetzbarW a1 with
+        | offen => exact absurd h1 he1
+        | ja => simp [zustimmung, hbm1, h1, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+        | nein => simp [zustimmung, hbm1, h1, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+      · cases h2 : ersetzbarW a2 with
+        | offen => exact absurd h2 he2
+        | ja => simp [zustimmung, hbm2, h2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+        | nein => simp [zustimmung, hbm2, h2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+      · cases h1 : ersetzbarW a1 <;> cases h2 : ersetzbarW a2
+        all_goals
+          first
+          | exact absurd h1 he1
+          | exact absurd h2 he2
+          | (simp [h1, h2, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert,
+              Grundlagen.Wertung.Wertung.Verfeinert] at hnv; done)
+          | (simp only [zustimmung, hbm1, hbm2, h1, h2]
+             intro h; rcases h with h' | h' | ⟨h', _⟩ <;> cases h')
+
+/-- **Satz (Monotonie und Exaktheit, `zustimmung`, Schnittstelle, Issue #856):** `zustimmung` ist monoton und
+    exakt in der zweistufigen Informationsordnung auf `Zustimmung`. -/
+theorem zustimmung_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton zustimmung ∧ Grundlagen.WertungSchnittstelle.Exakt zustimmung :=
+  ⟨zustimmung_monoton, zustimmung_exakt⟩
+
+/-- **Satz (offen genau bei zwei verschiedenen Verfeinerungen, `zustimmung`, Issue #856):** `zustimmung a` ist
+    genau dann nicht entschieden (`erforderlichkeitOffen` oder `erforderlichErsetzungOffen`), wenn es zwei
+    Verfeinerungen von `a` mit entschiedenen, verschiedenen Ausgängen gibt. -/
+theorem zustimmung_offen_gdw (a : Aenderung) :
+    open Grundlagen.WertungSchnittstelle in
+    ¬ Verfeinerbar.Entschieden (zustimmung a) ↔
+      ∃ a1 a2 : Aenderung, Verfeinerbar.Verfeinert a a1 ∧ Verfeinerbar.Verfeinert a a2 ∧
+        Verfeinerbar.Entschieden (zustimmung a1) ∧ Verfeinerbar.Entschieden (zustimmung a2) ∧
+        zustimmung a1 ≠ zustimmung a2 :=
+  Grundlagen.WertungSchnittstelle.offen_gdw zustimmung_maximal zustimmung_monoton zustimmung_exakt a
+
+/-- **Satz (Vollständigkeit, `zustimmung`, Schnittstelle, Issue #856):** Sind alle sieben Wertungen der
+    Änderung entschieden, ist auch der Ausgang von `zustimmung` entschieden. -/
+theorem zustimmung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig zustimmung := by
+  intro a ha
+  have he := ersetzbarW_vollstaendig a ha
+  rcases ha with ⟨hbm, _, _, _, _, _, _⟩
+  cases hbm0 : a.beeintraechtigungMoeglich with
+  | offen => exact absurd hbm0 hbm
+  | nein => simp [zustimmung, hbm0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+  | ja =>
+    cases he0 : ersetzbarW a with
+    | offen => exact absurd he0 he
+    | ja => simp [zustimmung, hbm0, he0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+    | nein => simp [zustimmung, hbm0, he0, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden]
+
+/-- Nicht-Leerheit von `zustimmung_monoton`, `zustimmung_exakt` und `zustimmung_vollstaendig`: Konkrete
+    Anwendung auf offene und vollständig entschiedene Änderungen (einschließlich des Beispiels aus
+    `uebung_anschluss_offen_beispiele`). -/
+example :
+    open Grundlagen.WertungSchnittstelle in
+    Verfeinerbar.Verfeinert
+      (zustimmung { art := .ladestation false, allgemeineTeile := true, beeintraechtigungMoeglich := .ja,
+                    keineSchaedigung := .ja })
+      (zustimmung { art := .ladestation false, allgemeineTeile := true, beeintraechtigungMoeglich := .ja,
+                    keineSchaedigung := .ja, uebungDesVerkehrs := .ja }) :=
+  zustimmung_monoton _ _
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+
+example :
+    open Grundlagen.WertungSchnittstelle in
+    Verfeinerbar.Entschieden
+      (zustimmung { art := .sonstige, beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja,
+                    uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
+                    wesentlichUndDauernd := .nein, zumutbar := .ja, anschlussUnzumutbar := .nein }) :=
+  zustimmung_vollstaendig _ ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 /-- **Beispiel (offene Übung des Verkehrs und offene Zumutbarkeit des Anschlusses, AP 209c Gruppe 7):** Bei einer Schnellladestation
     an allgemeinen Teilen hängt die Ersetzbarkeit an Übung des Verkehrs und wichtigem Interesse: Sind beide offen, ist sie offen;

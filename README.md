@@ -34,8 +34,9 @@ English (*Austrian Law in Lean 4*, Harald Schilly, Claude Opus / Gemini) describ
 results: [austrian-law-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
 Austrian legal terms stay in German with an English explanation at first use.
 
-**Webseite:** <https://dev.harald.schil.ly/austrian-law-lean/>, mit Einführung, allen Modulen, Befunden und Fragen
-(Übersicht unter [Inhalt](#inhalt)).
+**Webseite:** <https://dev.harald.schil.ly/austrian-law-lean/>, mit Einführung, allen Modulen, Befunden, Fragen
+(Übersicht unter [Inhalt](#inhalt)) und der Einordnung
+[Was Lean hier beweist (und was nicht)](https://dev.harald.schil.ly/austrian-law-lean/was-lean-beweist.html).
 
 ## Worum es geht
 
