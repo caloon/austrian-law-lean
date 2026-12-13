@@ -2,8 +2,9 @@
 """Findok-Adapter (BMF) für tools/richtlinien.py.
 
 Nutzt die JSON-Schnittstelle der BMF-Findok (https://findok.bmf.gv.at/) sparsam,
-sequenziell, mit festem User-Agent, 3 Sekunden Pause je Anfrage, Obergrenze je Lauf
-(Standard: 40) und Tagescache in `.richtlinien-cache/findok/`.
+sequenziell, mit festem User-Agent, 1 Sekunde Pause je Anfrage (mit Backoff über
+`tools/hoeflich.py`), Obergrenze je Lauf (Standard: 40) und Tagescache in
+`.richtlinien-cache/findok/`.
 
 Quelle: Bundesministerium für Finanzen, Findok (Datensatz auf data.gv.at: CC0 1.0).
 Nur Standardbibliothek, keine externen Abhängigkeiten. Keine Rechtsauskunft.
@@ -15,6 +16,7 @@ import datetime
 import hashlib
 import json
 import re
+import sys
 import time
 import unicodedata
 import urllib.error
@@ -23,19 +25,28 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+_TOOLS_DIR = str(Path(__file__).resolve().parent)
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+import hoeflich  # noqa: E402
+
 BASE_URL = "https://findok.bmf.gv.at/findok"
 API_URL = f"{BASE_URL}/api"
-USER_AGENT = "austrian-law-lean/0.1 (+https://github.com/haraldschilly/austrian-law-lean)"
+USER_AGENT = hoeflich.USER_AGENT
 
-PAUSE_SEKUNDEN = 3.0
+PAUSE_SEKUNDEN = hoeflich.STANDARD_PAUSE
 MAX_ABFRAGEN = 40
 HASH_ART = "rz-text-v1"
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / ".richtlinien-cache" / "findok"
 
+_CLIENT = hoeflich.HoeflicherClient(
+    pause=PAUSE_SEKUNDEN,
+    max_abfragen=MAX_ABFRAGEN,
+    quelle="Findok",
+)
 _ABFRAGEN = 0
-_LETZTE_ABFRAGE: float | None = None
 
 _BLOCK_TAGS = frozenset({
     "p", "div", "li", "ul", "ol", "br", "tr", "td", "th", "table",
@@ -51,41 +62,25 @@ _VOID_TAGS = frozenset({
 
 def abfragen_anzahl() -> int:
     """Anzahl der tatsächlichen HTTP-Anfragen an die Findok in diesem Lauf."""
-    return _ABFRAGEN
+    return _CLIENT.abfragen
 
 
 def reset_status() -> None:
-    """Setzt Abfragezähler und Zeitstempel zurück (für Tests)."""
-    global _ABFRAGEN, _LETZTE_ABFRAGE
+    """Setzt Abfragezähler, Host-Pausen und Backoff-Zustand zurück (für Tests)."""
+    global _ABFRAGEN
+    _CLIENT.zuruecksetzen()
     _ABFRAGEN = 0
-    _LETZTE_ABFRAGE = None
 
 
 def _http_get(url: str) -> bytes:
-    """Einzelner höflicher HTTP-Abruf mit Pause, User-Agent und Obergrenze."""
-    global _ABFRAGEN, _LETZTE_ABFRAGE
-    if _ABFRAGEN >= MAX_ABFRAGEN:
-        raise RuntimeError(
-            f"Abfragelimit für Findok erreicht ({MAX_ABFRAGEN} Anfragen je Lauf)."
-        )
-    if _LETZTE_ABFRAGE is not None and PAUSE_SEKUNDEN > 0:
-        warte = PAUSE_SEKUNDEN - (time.monotonic() - _LETZTE_ABFRAGE)
-        if warte > 0:
-            time.sleep(warte)
-    _ABFRAGEN += 1
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-        },
-    )
+    """Einzelner höflicher HTTP-Abruf mit Pause, User-Agent, Obergrenze und Backoff."""
+    global _ABFRAGEN
+    _CLIENT.pause = PAUSE_SEKUNDEN
+    _CLIENT.max_abfragen = MAX_ABFRAGEN
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            daten = resp.read()
+        return _CLIENT.get(url, headers={"Accept": "application/json"})
     finally:
-        _LETZTE_ABFRAGE = time.monotonic()
-    return daten
+        _ABFRAGEN = _CLIENT.abfragen
 
 
 def _cache_schluessel_sicher(s: str) -> str:
@@ -409,7 +404,7 @@ def _lade_inhaltsverzeichnis(
         daten = _get_json(url, schluessel, cache_dir=cache_dir, heute=heute)
         if isinstance(daten, dict) and daten.get("inhaltsdokumentData"):
             return daten
-    except urllib.error.HTTPError:
+    except (urllib.error.HTTPError, hoeflich.AbrufFehler):
         pass
     # Fallback über Richtlinienverzeichnis -> dokumentId
     gesucht = richtlinie.strip().lower()

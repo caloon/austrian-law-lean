@@ -22,6 +22,8 @@ jobs:
         run: lake env lean verify/Axioms.lean
       - name: Offline-Tests für RIS-Werkzeug und stand.json
         run: python3 verify/test_ris.py -v
+      - name: Offline-Tests für die höfliche HTTP-Schicht (tools/hoeflich.py)
+        run: python3 verify/test_hoeflich.py -v
       - name: Ausgaben der Prüfungsseiten gegen die Schnappschüsse prüfen (verify/snapshots/pruefungen)
         env:
           # Ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher); eine kleine Grenze lässt Lean

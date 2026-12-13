@@ -212,6 +212,7 @@ prüfbar und aussagekräftig** ist:
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    python3 verify/test_richtlinien.py
+   python3 verify/test_hoeflich.py
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
    verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b); nach einem Abbau: --aktualisieren
