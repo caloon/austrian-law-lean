@@ -31,7 +31,7 @@ genießen. Diese Bescheinigungen dürfen im Zeitpunkt der Antragstellung nicht �
 ## Rechtsprechung
 
 Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG“ (39 Treffer), „BauRG §4“ (9), „BauRG §3“ (7), „BauRG §9“ (1). Gelesen sind die
-Rechtssätze zu § 4 und § 3:
+Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „BauRG“ nach ihrer Normenliste durchgesehen, Review):
 
 * **RS0052489** (OGH, 5 Ob 50/93; ECLI:AT:OGH0002:1993:RS0052489): „Das Erlöschen des Baurechts kann kraft ausdrücklicher
   gesetzlicher Anordnung in § 4 Abs 2 BauRG überhaupt nur für den Fall vereinbart werden, daß der Bauzins für wenigstens zwei
@@ -68,6 +68,22 @@ Rechtssätze zu § 4 und § 3:
   bloßem Gebäudeteil ist von bautechnischen und nicht von wirtschaftlichen Umständen abhängig.“ (Rechtssatz gelesen, der
   Entscheidungstext nicht). `nurTeilEinesGebaeudes` ist das Ergebnis dieser
   Abgrenzung als Eingabe.
+* **RS0052502** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052502): „Die Dauer des Baurechts darf auch nicht durch den
+  Vorbehalt einer Kündigungsmöglichkeit im Ungewissen bleiben.“ Das Modell nimmt das nur über die Wertung
+  `weitererBeendigungsgrund` auf, nicht als eigene Dauerregel.
+* **RS0052496** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052496): „Veräußerungsbeschränkungen bilden kein
+  Eintragungshindernis für das Baurecht, sofern ein Zuwiderhandeln des Baurechtsinhabers nicht die Rechtsfolge einer Auflösung des
+  Vertragsverhältnisses - sei es automatisch oder im Wege der Kündigung - auslöst.“ Ebenso **RS0110788** (OGH, 5 Ob 205/98b,
+  29. 9. 1998; ECLI:AT:OGH0002:1998:RS0110788): „Zulässig sind im Verhältnis zwischen Baurechtsgeber und Baurechtsnehmer vertragliche
+  Veräußerungsbeschränkungen, die die Veräußerlichkeit des Baurechts nicht schlechthin, sondern nur für eine bestimmte Zeit oder in
+  bestimmten Fällen aufheben.“ Das schränkt RS0118459 ein: Nur eine Veräußerungsbeschränkung, deren Verletzung das Erlöschen
+  nach sich zieht, läuft § 4 zuwider.
+* **RS0115311** (OGH, 5 Ob 31/01x, 29. 5. 2001; ECLI:AT:OGH0002:2001:RS0115311), zu § 5 Abs 2 Satz 1: „Es entspricht einhelliger
+  Auffassung, dass sich das Baurecht als Belastung des Grundstücks nur auf den ganzen Grundbuchskörper beziehen kann. Von dem auf der
+  ganzen Liegenschaft haftenden Baurecht ist die zwischen den Parteien vereinbarte Nutzungsbefugnis des Bauberechtigten, die räumlich
+  begrenzt auf Teile des Baurechtsgrundstückes eingeschränkt sein kann, zu unterscheiden.“ Folge für das Modell:
+  `nurTeilEinesGrundbuchskoerpers` ist nur wahr, wenn das Baurecht selbst an einem Teil begründet werden soll; eine räumlich begrenzte
+  Nutzungsbefugnis bei einem Baurecht an der ganzen Liegenschaft ist es nicht (Rechtssatz gelesen, der Entscheidungstext nicht).
 
 ## Spannungen
 
@@ -76,7 +92,7 @@ Rechtssätze zu § 4 und § 3:
 
 **Wortlaut:** § 4 Abs 2 „kann nur für den Fall vereinbart werden, daß der Bauzins für wenigstens zwei aufeindanderfolgende Jahre rückständig bleibt“ (NOR12035383)
 
-**Rechtsprechung:** RS0052489 (5 Ob 50/93): „Daher ist dies auch der einzige Grund, der für die Vereinbarung einer (außerordentlichen) Kündigungsmöglichkeit im Baurechtsvertrag in Frage kommt.“ Dagegen RS0118460 (5 Ob 152/03v, zuletzt 5 Ob 174/25m): „Damit ist aber nicht gesagt, dass nicht wichtige Auflösungsgründe die Bestandsgarantie des § 4 BauRG beseitigen können.“
+**Rechtsprechung:** RS0052489 (OGH 5 Ob 50/93, 15. 6. 1993): „Daher ist dies auch der einzige Grund, der für die Vereinbarung einer (außerordentlichen) Kündigungsmöglichkeit im Baurechtsvertrag in Frage kommt.“ und „Andere Interessen des Grundeigentümers, etwa die vertragsgemäße Errichtung und Nutzung des Gebäudes, können eine Verwirkungsklausel oder Kündigungsklausel nicht gültig machen.“ Dagegen RS0118460 (OGH 5 Ob 152/03v, 21. 10. 2003, zuletzt 5 Ob 174/25m): „Damit ist aber nicht gesagt, dass nicht wichtige Auflösungsgründe die Bestandsgarantie des § 4 BauRG beseitigen können.“
 
 **Modell:** Das Feld `weitererBeendigungsgrund` folgt RS0118460 und RS0118461 (Gewicht entscheidet der Streitrichter, daher `Wertung`). Satz 1 von RS0118460 („zunächst einmal als unzulässig zu betrachten und verhindert damit die Verbücherung des Baurechts“) betrifft das Grundbuchsverfahren; das Modell bildet nicht die Eintragung ab, sondern die Gewichtsschranke der Sätze 2 und 3 (*Lesart*; eine Aufspaltung in Tatsache „Kündigung vereinbart“ und Wertung „Gewicht“ ist nicht gemacht).
 
@@ -104,7 +120,7 @@ Rechtssätze zu § 4 und § 3:
   Abs 2 Sätze 2 bis 4 (Rang von Pfandrechten, eigene Grundbuchseinlage), §§ 6, 6a (Baurechtswohnungseigentum), 8, 10 bis 12,
   § 13 Satz 1 (welche Bescheinigungen beizulegen sind; nur die Frist des Satzes 2 ist modelliert), § 14 (nach § 21 mit Ablauf des
   30. April 2012 außer Kraft) und § 20 (Vollziehung).
-* Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`. `nurTeilEinesGebaeudes` ist als Eingabe das Ergebnis der Abgrenzung nach RS0134681 (bautechnisch), keine eigene Wertung.
+* Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`; Beschränkungen ohne diese Sanktion sind zulässig (RS0052496, RS0110788) und nicht modelliert. `nurTeilEinesGebaeudes` ist als Eingabe das Ergebnis der Abgrenzung nach RS0134681 (bautechnisch), keine eigene Wertung.
 * Verlängerung des Baurechts während des Bestehens (RS0103290) und Eigentümer-Baurecht (RS0108048).
 * Ob ein Vertragswortlaut eine auflösende Bedingung, einen unbestimmten Endtermin oder ein Kündigungsrecht enthält: Das
   ist Auslegung; das Modell nimmt die Wertungen als Eingabe.
@@ -159,7 +175,8 @@ structure Bestellung where
   verfallNachJahren : Option Nat
   /-- § 1 Abs 3: Das Baurecht ist auf einen Teil eines Gebäudes (Stockwerk) beschränkt. -/
   nurTeilEinesGebaeudes : Bool
-  /-- § 5 Abs 2 Satz 1: Das Baurecht soll an einem Teil eines Grundbuchskörpers begründet werden. -/
+  /-- § 5 Abs 2 Satz 1: Das Baurecht soll an einem Teil eines Grundbuchskörpers begründet werden (nicht: bloß eine räumlich
+      begrenzte Nutzungsbefugnis bei einem Baurecht an der ganzen Liegenschaft, RS0115311). -/
   nurTeilEinesGrundbuchskoerpers : Bool
   /-- § 4 Abs 1 mit RS0118459 und RS0052476: Enthält der Vertrag eine auflösende Bedingung (oder einen unbestimmten
       Endtermin) im Sinn des § 4 Abs 1? Auslegung, daher `Wertung`. -/
@@ -258,6 +275,17 @@ theorem zulaessig_ja_gdw (b : Bestellung) :
   cases h : tatsachenOk b <;> cases h1 : b.aufloesendeBedingung <;> cases h2 : b.weitererBeendigungsgrund <;>
     simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
 
+/-- **Satz (`offen` genau bei sauberen Tatsachen, keiner bejahten Wertung und mindestens einer offenen):** `zulaessig b = offen` gilt
+    genau dann, wenn `tatsachenOk b` gilt, keine der beiden Wertungen `ja` ist und mindestens eine `offen` ist. Mit `zulaessig_ja_gdw`
+    und `mangel_schlaegt_offen` ist damit jeder Ausgang der Prüfung beschrieben (alles andere ist `nein`). -/
+theorem zulaessig_offen_gdw (b : Bestellung) :
+    zulaessig b = Wertung.offen ↔
+      (tatsachenOk b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
+        (b.aufloesendeBedingung = Wertung.offen ∨ b.weitererBeendigungsgrund = Wertung.offen)) := by
+  unfold zulaessig
+  cases h : tatsachenOk b <;> cases h1 : b.aufloesendeBedingung <;> cases h2 : b.weitererBeendigungsgrund <;>
+    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+
 /-- **Satz (Monotonie):** Entscheidet man die offenen Wertungen (verfeinert man sie), verfeinert sich das Ergebnis; ein
     entschiedenes Ergebnis ändert sich nicht mehr. Die Tatsachen bleiben gleich. -/
 theorem zulaessig_monoton (b : Bestellung) (a1 a2 : Wertung)
@@ -289,6 +317,12 @@ theorem bescheinigung_spaeter_antrag (b a a' : Datum) (hb : b.gueltig = true) (h
   have e1 := (Datum.le_iff_schluessel a a' ha ha').1 haa'
   have e2 := (Datum.le_iff_schluessel a' _ ha' hp).1 h'.2
   exact (Datum.le_iff_schluessel a _ ha hp).2 (Nat.le_trans e1 e2)
+
+/-- **Satz (nur gültige Kalendertage):** Eine zulässige Dauer setzt voraus, dass Beginn und Ende gültige Kalendertage sind. -/
+theorem dauerZulaessig_gueltig (beginn ende : Datum) (h : dauerZulaessig beginn ende = true) :
+    beginn.gueltig = true ∧ ende.gueltig = true := by
+  simp only [dauerZulaessig, Bool.and_eq_true] at h
+  exact ⟨h.1.1.1, h.1.1.2⟩
 
 /-! ## Beispiele -/
 
@@ -325,6 +359,11 @@ theorem maengel_beispiele :
 theorem dauer_grenzen :
     dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = true ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 2, 28⟩ = false ∧
     dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = true ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 2⟩ = false := by decide
+
+/-- **§ 3 Abs 1, Nicht-Leerheit von `dauerZulaessig_gueltig`:** Ein Beginn am 30. 2. 2027 oder ein Ende am 32. 3. 2037 ist kein
+    Kalendertag; die Dauer gilt nicht als zulässig, obwohl sie (mit der Klemmregel gerechnet) zehn Jahre betrüge. -/
+theorem dauer_ungueltige_daten :
+    dauerZulaessig ⟨2027, 2, 30⟩ ⟨2037, 3, 1⟩ = false ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 3, 32⟩ = false := by decide
 
 /-- **§ 4 Abs 2, beide Seiten:** zwei Jahre Rückstand genügen, eines nicht; ohne Klausel ist nichts zu beanstanden. -/
 theorem verfall_grenze :

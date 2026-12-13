@@ -63635,6 +63635,22 @@
       "dateien": [
         "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
     }
   ],
   "abdeckung": [

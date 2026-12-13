@@ -50,7 +50,7 @@ Grunderwerbsteuer (keiner der vier nennt das BauRG in seinen Normen):
 * **VwGH 2005/16/0276**, 23. 2. 2006 (ECLI:AT:VWGH:2006:2005160276.X04, Rechtssatz zum GrEStG 1987): ein Bauzins von 1 Euro
   im Jahr war keine Gegenleistung für die Grunderwerbsteuer.
 
-Der VwGH bewertete den Bauzins für die Grunderwerbsteuer also nach dem Bewertungsgesetz, ohne § 17 zu nennen. Ob und wie die §§ 16 bis 18 heute noch eine Gebühr
+Der VwGH bewertete den Bauzins für die Grunderwerbsteuer also nach dem Bewertungsgesetz (der Rechtssatz zu 82/16/0047 endet beim 18fachen der Jahresleistung, nicht beim Zehn- oder Fünfzehnfachen des § 17), ohne § 17 zu nennen. Ob und wie die §§ 16 bis 18 heute noch eine Gebühr
 bemessen, sagt keine der Entscheidungen; das Modell rechnet nur den Wortlaut (Nicht modelliert).
 
 ## Befunde

@@ -197,6 +197,19 @@ theorem lesartStreng_impl_lax (letzteRate erloschen : Datum) (hl : letzteRate.gu
   have e2 := (Datum.le_iff_schluessel _ _ p5 he).1 h
   exact (Datum.le_iff_schluessel _ _ p4 he).2 (Nat.le_trans e1 e2)
 
+/-- **Satz (die vier Bedingungen, und nur sie):** Das Pfandrecht ist im Modell genau dann gesetzmäßig sicher, wenn die Belastung die
+    Hälfte des Wertes nicht übersteigt, die Raten höchstens zwölf Monate auseinanderliegen, die Tilgung wie vorgeschrieben vereinbart ist und die
+    letzte Rate in der gewählten Lesart rechtzeitig vor dem Erlöschen liegt. -/
+theorem pfandsicherheit_gdw (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (t : Bool) (letzteRate erloschen : Datum) :
+    pfandsicherheitErfuellt l belastung wert ratenAbstandMonate t letzteRate erloschen = true ↔
+      (2 * belastung ≤ wert ∧ ratenAbstandMonate ≤ 12 ∧ t = true ∧ tilgungRechtzeitig l letzteRate erloschen = true) := by
+  simp only [pfandsicherheitErfuellt, Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · intro h
+    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+  · intro h
+    exact ⟨⟨⟨h.1, h.2.1⟩, h.2.2.1⟩, h.2.2.2⟩
+
 /-- **Satz (Pfandsicherheit, Belastungsgrenze beidseitig):** Bei einem Baurecht im Wert von 200 000 € (20 000 000 Cent)
     genügt eine Belastung von 100 000 € (10 000 000 Cent), eine um einen Cent höhere nicht; Raten alle 12 Monate genügen, alle
     13 nicht (letzte Rate 1. 3. 2050, Erlöschen 1. 3. 2100: 50 Jahre). -/
@@ -205,6 +218,17 @@ theorem pfand_grenzen :
     pfandsicherheitErfuellt .lax 10000001 20000000 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
     pfandsicherheitErfuellt .lax 10000000 20000000 13 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
     pfandsicherheitErfuellt .lax 10000000 20000000 12 false ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
+
+/-- **Satz (Pfandsicherheit, ungerader Wert und späte Tilgung):** Bei einem Baurecht im Wert von 20 000 001 Cent genügt eine Belastung von
+    10 000 000 Cent, 10 000 001 Cent (mehr als die Hälfte) nicht; liegt die letzte Rate nur drei Jahre vor dem Erlöschen (1. 3. 2097, Erlöschen
+    1. 3. 2100), fehlt die Sicherheit in beiden Lesarten, bei vier Jahren (1. 3. 2096) nur in der strengen. -/
+theorem pfand_ungerade_und_spaet :
+    pfandsicherheitErfuellt .lax 10000000 20000001 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
+    pfandsicherheitErfuellt .lax 10000001 20000001 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 12 true ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    pfandsicherheitErfuellt .streng 10000000 20000000 12 true ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 12 true ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
+    pfandsicherheitErfuellt .streng 10000000 20000000 12 true ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
 
 /-- **Satz (Zeitgrenze, beide Lesarten):** Letzte Rate am 1. 3. 2096, Erlöschen am 1. 3. 2100: laxe Lesart erfüllt (vier
     Jahre vorher), strenge nicht (nur vier, nicht fünf Jahre); bei Erlöschen schon am 28. 2. 2100 ist dieselbe Rate auch in
