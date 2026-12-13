@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Offline-Gate für das Richtlinienregister (konzepte/bmf-richtlinien.md, Abschnitt 5c).
+
+Wird von `verify/check_sources.sh` aufgerufen (ohne Netzzugriff). Eigener Aufruf aus dem
+Repo-Wurzelverzeichnis:
+
+    python3 verify/richtlinien_gate.py                 prüfen (Exit 1 bei Fehlern)
+    python3 verify/richtlinien_gate.py --aktualisieren Ratchet-Bestand senken (nur Senken; nie Erhöhen)
+    python3 verify/richtlinien_gate.py --erzeugen      Ratchet-Datei einmalig anlegen (nur wenn sie fehlt)
+
+Prüfungen (alle offline):
+1. Gruppen (`quellen/richtlinien/gruppen.json`) und Register (`quellen/richtlinien/<gruppe>.json`):
+   Pflichtfelder (`id`, `gruppe` in `gruppen.json`, `richtlinie`, `abgerufen` als ISO-Datum nicht in
+   der Zukunft, `fassung.gilt_ab`, `hash`, `url` mit dem Host der Gruppe, `wortlaut` oder
+   `wortlaut_ausschnitte`, `status`, `dateien` existieren).
+2. Alter und Status: Warnung (kein Fehler) ab 180 Tagen seit `abgerufen`; Fehler bei
+   `status = geaendert` oder `entfallen`.
+3. Fundstellen in Lean-Dateien ↔ Register: jede Fundstelle `<Kürzel> Rz <Nr>` in
+   `AustrianLawLean/**/*.lean` (Kürzel aus dem Register und den bekannten BMF-Kürzeln) muss mit
+   dieser Datei in `dateien` im Register stehen.
+4. Ratchet (`verify/richtlinien_bestand.json`): ungeregistrierte Fundstellen im Altbestand dürfen
+   nur sinken; neue Dateien dürfen keine ungeregistrierte Fundstelle haben.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import sys
+import urllib.parse
+from pathlib import Path
+
+BEKANNTE_KUERZEL = frozenset({
+    "EStR 2000",
+    "UStR 2000",
+    "KStR 2013",
+    "LStR 2002",
+    "VPR 2021",
+    "UmgrStR 2002",
+    "InvFR 2018",
+})
+
+ERLAUBTE_STATUS = frozenset({
+    "gilt",
+    "fassung_neuer",
+    "geaendert",
+    "entfallen",
+    "unlesbar",
+})
+
+ALTER_WARNUNG_TAGE = 180
+ISO_DATUM_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HASH_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+
+
+def _parse_iso_datum(wert: object) -> datetime.date | None:
+    if not isinstance(wert, str) or not ISO_DATUM_RE.match(wert):
+        return None
+    try:
+        return datetime.date.fromisoformat(wert)
+    except ValueError:
+        return None
+
+
+def _url_host(url: object) -> str | None:
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return None
+    parsed = urllib.parse.urlparse(url)
+    return (parsed.hostname or "").lower() or None
+
+
+def _baue_fundstellen_muster(kuerzel: set[str]) -> re.Pattern[str]:
+    alt = "|".join(re.escape(k) for k in sorted(kuerzel, key=len, reverse=True))
+    # Erkennt `<Kürzel> Rz <Nr>` sowie Aufzählungen wie `InvFR 2018 Rz 149 und 154` oder `EStR 2000 Rz 6639, 6644`
+    # ohne Daten („12. 12. 2026“), Dezimalzahlen oder Prozentangaben einzusammeln.
+    return re.compile(
+        rf"(?<![A-Za-z0-9])({alt})\s+Rz\.?\s*"
+        rf"(\d+[a-z]*(?:(?:\s*,\s*(?:Rz\.?\s*)?|\s+und\s+(?:Rz\.?\s*)?)\d+[a-z]*(?!\.\s*\d|,\d|\s*%))*)"
+    )
+
+
+def finde_fundstellen(text: str, kuerzel: set[str]) -> list[tuple[str, str]]:
+    """Liefert sortierte eindeutige `(richtlinie, rz)`-Paare aus einem Lean-Quelltext."""
+    if not kuerzel:
+        return []
+    pat = _baue_fundstellen_muster(kuerzel)
+    gefunden: set[tuple[str, str]] = set()
+    for m in pat.finditer(text):
+        rl = m.group(1)
+        for rz in re.findall(r"\d+[a-z]*", m.group(2)):
+            gefunden.add((rl, rz.lower()))
+    return sorted(gefunden)
+
+
+def _pruefe_register(
+    root: Path,
+    heute: datetime.date,
+) -> tuple[list[str], list[str], dict[tuple[str, str], set[str]], set[str], int]:
+    """Prüft `gruppen.json` und alle `<gruppe>.json` unter `quellen/richtlinien/`."""
+    fehler: list[str] = []
+    warnungen: list[str] = []
+    registriert: dict[tuple[str, str], set[str]] = {}
+    kuerzel: set[str] = set(BEKANNTE_KUERZEL)
+    eintrag_anzahl = 0
+
+    quellen_dir = root / "quellen" / "richtlinien"
+    gruppen_pfad = quellen_dir / "gruppen.json"
+    if not gruppen_pfad.is_file():
+        fehler.append(f"Richtlinien-Gruppendatei fehlt: {gruppen_pfad.relative_to(root).as_posix()}")
+        return fehler, warnungen, registriert, kuerzel, 0
+
+    try:
+        gruppen_daten = json.loads(gruppen_pfad.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        fehler.append(f"quellen/richtlinien/gruppen.json nicht lesbar: {exc}")
+        return fehler, warnungen, registriert, kuerzel, 0
+
+    if not isinstance(gruppen_daten, list) or not gruppen_daten:
+        fehler.append("quellen/richtlinien/gruppen.json muss eine nichtleere JSON-Liste sein.")
+        return fehler, warnungen, registriert, kuerzel, 0
+
+    gruppen_hosts: dict[str, str] = {}
+    for i, g in enumerate(gruppen_daten):
+        wo = f"quellen/richtlinien/gruppen.json Eintrag {i + 1}"
+        if not isinstance(g, dict):
+            fehler.append(f"{wo}: kein JSON-Objekt.")
+            continue
+        gid = g.get("id")
+        if not isinstance(gid, str) or not gid.strip():
+            fehler.append(f"{wo}: Pflichtfeld 'id' fehlt.")
+            continue
+        if gid in gruppen_hosts:
+            fehler.append(f"{wo}: doppelte Gruppen-ID {gid!r}.")
+            continue
+        host = _url_host(g.get("quelle"))
+        if not host:
+            fehler.append(f"{wo} ({gid}): Pflichtfeld 'quelle' braucht eine gültige https-URL.")
+            continue
+        gruppen_hosts[gid] = host
+
+    gesehene_ids: set[str] = set()
+    for reg_pfad in sorted(quellen_dir.glob("*.json")):
+        if reg_pfad.name == "gruppen.json":
+            continue
+        rel_reg = reg_pfad.relative_to(root).as_posix()
+        datei_gruppe = reg_pfad.stem
+        if datei_gruppe not in gruppen_hosts:
+            fehler.append(f"{rel_reg}: Gruppe {datei_gruppe!r} steht nicht in quellen/richtlinien/gruppen.json.")
+        try:
+            eintraege = json.loads(reg_pfad.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            fehler.append(f"{rel_reg}: JSON nicht lesbar: {exc}")
+            continue
+        if not isinstance(eintraege, list):
+            fehler.append(f"{rel_reg}: Register muss eine JSON-Liste sein.")
+            continue
+
+        for idx, e in enumerate(eintraege):
+            eintrag_anzahl += 1
+            eid = e.get("id") if isinstance(e, dict) else None
+            wo = f"{rel_reg}[{idx}] ({eid or '?'})"
+            if not isinstance(e, dict):
+                fehler.append(f"{wo}: Eintrag ist kein JSON-Objekt.")
+                continue
+
+            if not isinstance(eid, str) or not eid.strip():
+                fehler.append(f"{wo}: Pflichtfeld 'id' fehlt.")
+            elif eid in gesehene_ids:
+                fehler.append(f"{wo}: doppelte Register-ID {eid!r}.")
+            else:
+                gesehene_ids.add(eid)
+
+            egruppe = e.get("gruppe")
+            if not isinstance(egruppe, str) or egruppe not in gruppen_hosts:
+                fehler.append(f"{wo}: Pflichtfeld 'gruppe' ({egruppe!r}) steht nicht in gruppen.json.")
+            elif egruppe != datei_gruppe:
+                fehler.append(f"{wo}: Feld 'gruppe' ({egruppe!r}) passt nicht zur Datei {rel_reg}.")
+
+            rl = e.get("richtlinie")
+            if not isinstance(rl, str) or not rl.strip():
+                fehler.append(f"{wo}: Pflichtfeld 'richtlinie' fehlt.")
+            else:
+                kuerzel.add(rl.strip())
+
+            # Abrufdatum (ISO, nicht in der Zukunft) + Alter >= 180 Tage
+            abgerufen_raw = e.get("abgerufen")
+            abgerufen_datum = _parse_iso_datum(abgerufen_raw)
+            if abgerufen_datum is None:
+                fehler.append(f"{wo}: Pflichtfeld 'abgerufen' fehlt oder ist kein gültiges ISO-Datum ({abgerufen_raw!r}).")
+            elif abgerufen_datum > heute:
+                fehler.append(
+                    f"{wo}: Abrufdatum 'abgerufen' ({abgerufen_raw}) liegt in der Zukunft (heute: {heute.isoformat()})."
+                )
+            else:
+                alter = (heute - abgerufen_datum).days
+                if alter >= ALTER_WARNUNG_TAGE:
+                    warnungen.append(
+                        f"Warnung: {eid or wo}: abgerufen am {abgerufen_raw} (vor {alter} Tagen, >= {ALTER_WARNUNG_TAGE} Tage; "
+                        f"erneut prüfen mit `python3 tools/richtlinien.py pruefen`)."
+                    )
+
+            # fassung.gilt_ab
+            fassung = e.get("fassung")
+            if not isinstance(fassung, dict) or _parse_iso_datum(fassung.get("gilt_ab")) is None:
+                fehler.append(f"{wo}: Pflichtfeld 'fassung.gilt_ab' fehlt oder ist kein gültiges ISO-Datum.")
+
+            # hash
+            hash_wert = e.get("hash")
+            if not isinstance(hash_wert, str) or not HASH_RE.match(hash_wert):
+                fehler.append(f"{wo}: Pflichtfeld 'hash' fehlt oder hat nicht das Format 'sha256:<64 Hex-Zeichen>'.")
+
+            # url mit dem Host der Gruppe
+            url_host = _url_host(e.get("url"))
+            erwarteter_host = gruppen_hosts.get(egruppe) if isinstance(egruppe, str) else None
+            if not url_host:
+                fehler.append(f"{wo}: Pflichtfeld 'url' fehlt oder ist keine gültige https-URL.")
+            elif erwarteter_host and url_host != erwarteter_host:
+                fehler.append(
+                    f"{wo}: 'url'-Host {url_host!r} passt nicht zum Host der Gruppe {egruppe!r} ({erwarteter_host!r})."
+                )
+
+            # wortlaut oder wortlaut_ausschnitte
+            wortlaut = e.get("wortlaut")
+            ausschnitte = e.get("wortlaut_ausschnitte")
+            hat_wortlaut = isinstance(wortlaut, str) and bool(wortlaut.strip())
+            hat_ausschnitte = (
+                isinstance(ausschnitte, list)
+                and bool(ausschnitte)
+                and all(isinstance(a, str) and bool(a.strip()) for a in ausschnitte)
+            )
+            if not (hat_wortlaut or hat_ausschnitte):
+                fehler.append(f"{wo}: Pflichtfeld 'wortlaut' oder 'wortlaut_ausschnitte' fehlt.")
+
+            # status
+            status = e.get("status")
+            if not isinstance(status, str) or status not in ERLAUBTE_STATUS:
+                fehler.append(f"{wo}: Pflichtfeld 'status' fehlt oder ist ungültig ({status!r}).")
+            elif status in ("geaendert", "entfallen"):
+                fehler.append(f"{wo}: status ist {status!r}; Richtlinienstelle muss bearbeitet werden.")
+            elif status == "unlesbar":
+                warnungen.append(f"Warnung: {eid or wo}: status ist 'unlesbar' (Abruf prüfen).")
+
+            # dateien
+            dateien = e.get("dateien")
+            gueltige_dateien: set[str] = set()
+            if not isinstance(dateien, list) or not dateien:
+                fehler.append(f"{wo}: Pflichtfeld 'dateien' fehlt oder ist leer.")
+            else:
+                for df in dateien:
+                    if not isinstance(df, str) or not df.strip():
+                        fehler.append(f"{wo}: leerer Eintrag in 'dateien'.")
+                        continue
+                    if not (root / df).is_file():
+                        fehler.append(f"{wo}: Datei aus 'dateien' existiert nicht: {df}")
+                    else:
+                        gueltige_dateien.add(df)
+
+            # Stelle für Fundstellen-Zuordnung registrieren
+            stelle = e.get("stelle")
+            rz = stelle.get("rz") if isinstance(stelle, dict) else None
+            if (e.get("art") or "richtlinie") == "richtlinie":
+                if not isinstance(rz, str) or not rz.strip():
+                    fehler.append(f"{wo}: Pflichtfeld 'stelle.rz' fehlt.")
+                elif isinstance(rl, str) and rl.strip():
+                    registriert.setdefault((rl.strip().lower(), rz.strip().lower()), set()).update(gueltige_dateien)
+
+    return fehler, warnungen, registriert, kuerzel, eintrag_anzahl
+
+
+def lies_bestand(pfad: Path) -> dict[str, int]:
+    if not pfad.is_file():
+        return {}
+    return {k: int(v) for k, v in json.loads(pfad.read_text(encoding="utf-8")).items()}
+
+
+def schreibe_bestand(pfad: Path, daten: dict[str, int]) -> None:
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    pfad.write_text(
+        json.dumps(dict(sorted(daten.items())), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def pruefe_projekt(
+    root: Path,
+    *,
+    heute: datetime.date | None = None,
+    bestand_pfad: Path | None = None,
+    modus: str = "",
+) -> tuple[int, list[str], list[str]]:
+    """Führt das gesamte Offline-Gate aus. Gibt `(exit_code, ausgabezeilen, warnungen)` zurück."""
+    stichtag = heute or datetime.date.today()
+    ratchet_pfad = bestand_pfad if bestand_pfad is not None else (root / "verify" / "richtlinien_bestand.json")
+    ausgabe: list[str] = []
+
+    fehler, warnungen, registriert, kuerzel, eintrag_anzahl = _pruefe_register(root, stichtag)
+
+    lean_dir = root / "AustrianLawLean"
+    ungeregistriert: dict[str, list[tuple[str, str]]] = {}
+    if lean_dir.is_dir():
+        for lean_pfad in sorted(lean_dir.rglob("*.lean")):
+            rel = lean_pfad.relative_to(root).as_posix()
+            src = lean_pfad.read_text(encoding="utf-8")
+            fundstellen = finde_fundstellen(src, kuerzel)
+            fehlend = [
+                (rl, rz)
+                for rl, rz in fundstellen
+                if rel not in registriert.get((rl.lower(), rz.lower()), set())
+            ]
+            if fehlend:
+                ungeregistriert[rel] = fehlend
+
+    zaehler = {datei: len(liste) for datei, liste in sorted(ungeregistriert.items())}
+
+    if modus == "--erzeugen":
+        if ratchet_pfad.exists():
+            ausgabe.append(
+                f"{ratchet_pfad.relative_to(root).as_posix() if ratchet_pfad.is_relative_to(root) else ratchet_pfad} "
+                "gibt es schon; --erzeugen legt nur neu an."
+            )
+            return 1, ausgabe, warnungen
+        schreibe_bestand(ratchet_pfad, zaehler)
+        ausgabe.append(
+            f"{ratchet_pfad.relative_to(root).as_posix() if ratchet_pfad.is_relative_to(root) else ratchet_pfad} "
+            f"angelegt: {sum(zaehler.values())} ungeregistrierte Fundstelle(n) in {len(zaehler)} Datei(en)."
+        )
+        return 0, ausgabe, warnungen
+
+    ratchet_rel = ratchet_pfad.relative_to(root).as_posix() if ratchet_pfad.is_relative_to(root) else str(ratchet_pfad)
+    if not ratchet_pfad.is_file():
+        fehler.append(f"{ratchet_rel} fehlt (einmalig `python3 verify/richtlinien_gate.py --erzeugen`).")
+        bestand: dict[str, int] = {}
+    else:
+        bestand = lies_bestand(ratchet_pfad)
+
+    senkbar: dict[str, int] = {}
+    for datei, liste in sorted(ungeregistriert.items()):
+        n = len(liste)
+        alt = bestand.get(datei)
+        stellen_text = ", ".join(f"{rl} Rz {rz}" for rl, rz in liste)
+        if alt is None:
+            for rl, rz in liste:
+                fehler.append(
+                    f"zitierte Richtlinienstelle {rl} Rz {rz} fehlt in quellen/richtlinien/ für {datei} "
+                    f"(Datei steht nicht in {ratchet_rel})."
+                )
+        elif n > alt:
+            fehler.append(
+                f"{datei}: {n} statt höchstens {alt} ungeregistrierte Richtlinienfundstelle(n) ({stellen_text}); "
+                "neue Fundstellen müssen in quellen/richtlinien/ eingetragen werden."
+            )
+        elif n < alt:
+            senkbar[datei] = n
+
+    for datei, alt in sorted(bestand.items()):
+        if datei not in ungeregistriert and alt > 0:
+            senkbar[datei] = 0
+
+    if modus == "--aktualisieren":
+        if fehler:
+            ausgabe.append("Bestand wird nur gesenkt, nie erhöht; erst die Fehler beheben:")
+            ausgabe.extend(fehler)
+            return 1, ausgabe, warnungen
+        neu = {k: v for k, v in bestand.items() if k not in senkbar}
+        neu.update({k: v for k, v in senkbar.items() if v > 0})
+        schreibe_bestand(ratchet_pfad, neu)
+        ausgabe.append(
+            f"{ratchet_rel} gesenkt: {sum(bestand.values())} -> {sum(neu.values())} Fundstellen, {len(neu)} Datei(en)."
+        )
+        return 0, ausgabe, warnungen
+
+    ausgabe.extend(fehler)
+    if senkbar and not fehler:
+        for datei, n in sorted(senkbar.items()):
+            ausgabe.append(f"Bestand kann gesenkt werden: {datei} ({bestand[datei]} -> {n})")
+        ausgabe.append(
+            f"  Liste neu schreiben: python3 verify/richtlinien_gate.py --aktualisieren  "
+            f"(nur Senken, dann {ratchet_rel} mitcommitten)"
+        )
+    elif senkbar:
+        for datei, n in sorted(senkbar.items()):
+            ausgabe.append(f"Bestand kann gesenkt werden: {datei} ({bestand[datei]} -> {n}) (erst die Fehler beheben)")
+
+    ausgabe.extend(warnungen)
+    ausgabe.append(
+        f"Richtlinien: {eintrag_anzahl} Registereinträge, "
+        f"{sum(zaehler.values())} ungeregistrierte Fundstellen in {len(zaehler)} Dateien "
+        f"(Bestand {sum(bestand.values())}), {len(fehler)} Fehler, {len(warnungen)} Warnungen"
+    )
+    return (1 if fehler else 0), ausgabe, warnungen
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="richtlinien_gate.py",
+        description="Offline-Gate für quellen/richtlinien/ und Richtlinienfundstellen in Lean-Dateien.",
+    )
+    gruppe = parser.add_mutually_exclusive_group()
+    gruppe.add_argument("--aktualisieren", action="store_true", help="Ratchet-Bestand senken (nie erhöhen)")
+    gruppe.add_argument("--erzeugen", action="store_true", help="Ratchet-Datei einmalig neu anlegen")
+    parser.add_argument("--wurzel", help=argparse.SUPPRESS)
+    parser.add_argument("--heute", help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+
+    root = Path(args.wurzel).resolve() if args.wurzel else Path.cwd().resolve()
+    heute = _parse_iso_datum(args.heute) if args.heute else None
+    if args.heute and heute is None:
+        print(f"Ungültiges Datum für --heute: {args.heute!r}", file=sys.stderr)
+        return 2
+
+    modus = "--aktualisieren" if args.aktualisieren else ("--erzeugen" if args.erzeugen else "")
+    rc, zeilen, _warnungen = pruefe_projekt(root, heute=heute, modus=modus)
+    for z in zeilen:
+        print(z)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

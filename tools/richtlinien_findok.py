@@ -471,6 +471,92 @@ def _waehle_fassung(fassungen_liste: list[dict], fassung: str) -> dict | None:
     return None
 
 
+def _toc_metadaten(toc: dict, richtlinie_fallback: str) -> tuple[str, str, dict, str | None]:
+    """Liest Kürzel, Titel, Fassungs-Metadaten und `konsehId` aus einem Inhaltsverzeichnis."""
+    kurz, volltitel = _teile_titel(toc.get("titel"))
+    if not kurz:
+        kurz = richtlinie_fallback.strip()
+    toc_zi = toc.get("zusatzinformationen") or {}
+    fassung_nr = _findok_nr_fassung(toc_zi.get("systemdaten"))
+    if fassung_nr is None:
+        for f in _fassungen_aus_toc(toc):
+            if f.get("dokument_id") == toc.get("dokumentId"):
+                fassung_nr = f.get("nr")
+                break
+    fassung = {
+        "nr": fassung_nr,
+        "gilt_ab": _inkraft_zu_iso(toc.get("inkraftString")),
+        "gz": _gz_aus_dokumenttitel(toc.get("dokumentTitel")),
+        "in_findok_seit": _datum_zu_iso(toc_zi.get("inFindokVeroeffentlichtAm")),
+    }
+    return kurz, volltitel, fassung, toc.get("konsehId")
+
+
+def _baue_ergebnis(
+    *,
+    kurz: str,
+    volltitel: str,
+    rz_norm: str,
+    kapitel_titel: str,
+    fassung: dict,
+    kap_gilt_ab: str | None,
+    konseh_id: str | None,
+    segment_id: str,
+    tag: str,
+    wortlaut: str,
+    hash_wert: str,
+) -> dict:
+    url_segment = f"{BASE_URL}?segmentId={segment_id}#RZ_{rz_norm}"
+    fassung_gilt_ab = fassung.get("gilt_ab")
+    fassung_kompakt = fassung_gilt_ab.replace("-", "") if fassung_gilt_ab else None
+    url_abkz = (
+        f"{BASE_URL}?abkz={urllib.parse.quote(kurz.lower())}"
+        + (f"&fassung={fassung_kompakt}" if fassung_kompakt else "")
+    )
+    return {
+        "art": "richtlinie",
+        "richtlinie": kurz,
+        "titel": volltitel,
+        "stelle": {
+            "rz": rz_norm,
+            "kapitel": kapitel_titel,
+        },
+        "fassung": dict(fassung),
+        "kapitelfassung": {
+            "gilt_ab": kap_gilt_ab,
+            "korrektur": None,
+        },
+        "kennung": {
+            "konseh": konseh_id,
+            "segment": segment_id,
+        },
+        "url": url_segment,
+        "url_fassung": url_abkz,
+        "abgerufen": tag,
+        "abgerufen_ueber": "json",
+        "hash": hash_wert,
+        "hash_art": HASH_ART,
+        "wortlaut": wortlaut,
+        "wortlaut_vollstaendig": True,
+        "status": "gilt",
+    }
+
+
+def _ist_fassung_neuer(alt: dict | None, neu: dict | None) -> bool:
+    """Prüft, ob `neu` eine neuere Richtlinienfassung ist als `alt`."""
+    alt = alt or {}
+    neu = neu or {}
+    alt_ab = alt.get("gilt_ab")
+    neu_ab = neu.get("gilt_ab")
+    if isinstance(alt_ab, str) and isinstance(neu_ab, str) and neu_ab > alt_ab:
+        return True
+    alt_nr = alt.get("nr")
+    neu_nr = neu.get("nr")
+    if isinstance(alt_nr, int) and isinstance(neu_nr, int) and neu_nr > alt_nr:
+        return True
+    return False
+
+
 def hole(
     richtlinie: str,
     rz: str,
@@ -521,60 +607,207 @@ def hole(
     wortlaut = normalisiere(roh_rz)
     hash_wert = berechne_hash(wortlaut)
 
-    kurz, volltitel = _teile_titel(toc.get("titel"))
-    if not kurz:
-        kurz = richtlinie.strip()
-
-    toc_zi = toc.get("zusatzinformationen") or {}
-    fassung_nr = _findok_nr_fassung(toc_zi.get("systemdaten"))
-    if fassung_nr is None:
-        for f in _fassungen_aus_toc(toc):
-            if f.get("dokument_id") == toc.get("dokumentId"):
-                fassung_nr = f.get("nr")
-                break
-    fassung_gilt_ab = _inkraft_zu_iso(toc.get("inkraftString"))
-    fassung_gz = _gz_aus_dokumenttitel(toc.get("dokumentTitel"))
-    in_findok_seit = _datum_zu_iso(toc_zi.get("inFindokVeroeffentlichtAm"))
-
+    kurz, volltitel, fassung_meta, toc_konseh = _toc_metadaten(toc, richtlinie)
     kap_gilt_ab = _inkraft_zu_iso(seg.get("inkraftString"))
-    konseh_id = toc.get("konsehId") or seg.get("konsehId")
+    konseh_id = toc_konseh or seg.get("konsehId")
 
-    url_segment = f"{BASE_URL}?segmentId={segment_id}#RZ_{rz_norm}"
-    fassung_kompakt = fassung_gilt_ab.replace("-", "") if fassung_gilt_ab else None
-    url_abkz = (
-        f"{BASE_URL}?abkz={urllib.parse.quote(kurz.lower())}"
-        + (f"&fassung={fassung_kompakt}" if fassung_kompakt else "")
+    return _baue_ergebnis(
+        kurz=kurz,
+        volltitel=volltitel,
+        rz_norm=rz_norm,
+        kapitel_titel=kapitel_titel,
+        fassung=fassung_meta,
+        kap_gilt_ab=kap_gilt_ab,
+        konseh_id=konseh_id,
+        segment_id=segment_id,
+        tag=tag,
+        wortlaut=wortlaut,
+        hash_wert=hash_wert,
     )
 
-    return {
-        "art": "richtlinie",
-        "richtlinie": kurz,
-        "titel": volltitel,
-        "stelle": {
-            "rz": rz_norm,
-            "kapitel": kapitel_titel,
-        },
-        "fassung": {
-            "nr": fassung_nr,
-            "gilt_ab": fassung_gilt_ab,
-            "gz": fassung_gz,
-            "in_findok_seit": in_findok_seit,
-        },
-        "kapitelfassung": {
-            "gilt_ab": kap_gilt_ab,
-            "korrektur": None,
-        },
-        "kennung": {
-            "konseh": konseh_id,
-            "segment": segment_id,
-        },
-        "url": url_segment,
-        "url_fassung": url_abkz,
-        "abgerufen": tag,
-        "abgerufen_ueber": "json",
-        "hash": hash_wert,
-        "hash_art": HASH_ART,
-        "wortlaut": wortlaut,
-        "wortlaut_vollstaendig": True,
-        "status": "gilt",
-    }
+
+def pruefe_eintraege(
+    eintraege: list[dict],
+    *,
+    cache_dir: Path | None = None,
+    heute: str | None = None,
+) -> list[dict]:
+    """Prüft Registereinträge gegen die aktuelle Findok-Fassung, gruppiert je Richtlinie und Kapitel.
+
+    Je Richtlinie wird das Inhaltsverzeichnis höchstens einmal abgerufen, je Kapitel-Segment
+    (`segmentId`) genau einmal. Gibt Ergebnisse in der Reihenfolge von `eintraege` zurück.
+    """
+    tag = heute or datetime.date.today().isoformat()
+    ergebnisse: list[dict | None] = [None] * len(eintraege)
+
+    nach_rl: dict[str, list[tuple[int, dict]]] = {}
+    for idx, eintrag in enumerate(eintraege):
+        rl = str(eintrag.get("richtlinie") or "").strip()
+        nach_rl.setdefault(rl, []).append((idx, eintrag))
+
+    for rl, gruppe in nach_rl.items():
+        if not rl:
+            for idx, eintrag in gruppe:
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": "unlesbar",
+                    "hat_neue_fassung": False,
+                    "aktuelle_fassung": None,
+                    "neu": None,
+                    "fehler": "Feld `richtlinie` fehlt im Registereintrag.",
+                }
+            continue
+        try:
+            toc = _lade_inhaltsverzeichnis(rl, cache_dir=cache_dir, heute=tag)
+        except RuntimeError as exc:
+            if "Abfragelimit" in str(exc):
+                raise
+            for idx, eintrag in gruppe:
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": "unlesbar",
+                    "hat_neue_fassung": False,
+                    "aktuelle_fassung": None,
+                    "neu": None,
+                    "fehler": str(exc),
+                }
+            continue
+        except (urllib.error.URLError, LookupError, ValueError, OSError) as exc:
+            for idx, eintrag in gruppe:
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": "unlesbar",
+                    "hat_neue_fassung": False,
+                    "aktuelle_fassung": None,
+                    "neu": None,
+                    "fehler": str(exc),
+                }
+            continue
+
+        kurz, volltitel, aktuelle_fassung, toc_konseh = _toc_metadaten(toc, rl)
+        ueberschriften = (toc.get("inhaltsdokumentData") or {}).get("ueberschriften") or []
+
+        nach_segment: dict[str, list[tuple[int, dict, str, dict, bool]]] = {}
+        for idx, eintrag in gruppe:
+            rz_raw = (eintrag.get("stelle") or {}).get("rz")
+            hat_neue_fassung = _ist_fassung_neuer(eintrag.get("fassung"), aktuelle_fassung)
+            if not isinstance(rz_raw, str) or not rz_raw.strip():
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": "unlesbar",
+                    "hat_neue_fassung": hat_neue_fassung,
+                    "aktuelle_fassung": aktuelle_fassung,
+                    "neu": None,
+                    "fehler": "Randzahl (`stelle.rz`) fehlt im Registereintrag.",
+                }
+                continue
+            rz_norm = rz_raw.strip()
+            try:
+                rz_schluessel(rz_norm)
+            except ValueError as exc:
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": "unlesbar",
+                    "hat_neue_fassung": hat_neue_fassung,
+                    "aktuelle_fassung": aktuelle_fassung,
+                    "neu": None,
+                    "fehler": str(exc),
+                }
+                continue
+
+            kapitel = suche_kapitel_fuer_rz(ueberschriften, rz_norm)
+            if not kapitel:
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": "entfallen",
+                    "hat_neue_fassung": hat_neue_fassung,
+                    "aktuelle_fassung": aktuelle_fassung,
+                    "neu": None,
+                    "fehler": f"Randzahl {rz_norm} im Inhaltsverzeichnis nicht mehr vorhanden.",
+                }
+                continue
+
+            seg_id = kapitel["segmentId"]
+            nach_segment.setdefault(seg_id, []).append((idx, eintrag, rz_norm, kapitel, hat_neue_fassung))
+
+        for seg_id, seg_items in nach_segment.items():
+            seg_url = f"{API_URL}/volltext?segmentId={urllib.parse.quote(seg_id)}"
+            try:
+                seg = _get_json(seg_url, f"segment_{seg_id}", cache_dir=cache_dir, heute=tag)
+                html_inhalt = seg.get("content") or ""
+                if not html_inhalt:
+                    raise RuntimeError(f"Kapitelsegment {seg_id} enthält keinen HTML-Inhalt.")
+            except RuntimeError as exc:
+                if "Abfragelimit" in str(exc):
+                    raise
+                for idx, eintrag, _rz, _kap, hat_neue_fassung in seg_items:
+                    ergebnisse[idx] = {
+                        "eintrag": eintrag,
+                        "status": "unlesbar",
+                        "hat_neue_fassung": hat_neue_fassung,
+                        "aktuelle_fassung": aktuelle_fassung,
+                        "neu": None,
+                        "fehler": str(exc),
+                    }
+                continue
+            except (urllib.error.URLError, ValueError, OSError) as exc:
+                for idx, eintrag, _rz, _kap, hat_neue_fassung in seg_items:
+                    ergebnisse[idx] = {
+                        "eintrag": eintrag,
+                        "status": "unlesbar",
+                        "hat_neue_fassung": hat_neue_fassung,
+                        "aktuelle_fassung": aktuelle_fassung,
+                        "neu": None,
+                        "fehler": str(exc),
+                    }
+                continue
+
+            kap_gilt_ab = _inkraft_zu_iso(seg.get("inkraftString"))
+            konseh_id = toc_konseh or seg.get("konsehId")
+
+            for idx, eintrag, rz_norm, kapitel, hat_neue_fassung in seg_items:
+                kapitel_titel = re.sub(
+                    r"\s+", " ", (kapitel.get("linkText") or "").replace("\u00a0", " ")
+                ).strip()
+                try:
+                    roh_rz = schneide_randzahl(html_inhalt, rz_norm)
+                except LookupError:
+                    ergebnisse[idx] = {
+                        "eintrag": eintrag,
+                        "status": "entfallen",
+                        "hat_neue_fassung": hat_neue_fassung,
+                        "aktuelle_fassung": aktuelle_fassung,
+                        "neu": None,
+                        "fehler": f"Randzahl RZ_{rz_norm} im Kapitel {seg_id} nicht mehr vorhanden.",
+                    }
+                    continue
+
+                wortlaut_neu = normalisiere(roh_rz)
+                hash_neu = berechne_hash(wortlaut_neu)
+                neu_daten = _baue_ergebnis(
+                    kurz=kurz,
+                    volltitel=volltitel,
+                    rz_norm=rz_norm,
+                    kapitel_titel=kapitel_titel,
+                    fassung=aktuelle_fassung,
+                    kap_gilt_ab=kap_gilt_ab,
+                    konseh_id=konseh_id,
+                    segment_id=seg_id,
+                    tag=tag,
+                    wortlaut=wortlaut_neu,
+                    hash_wert=hash_neu,
+                )
+                if hash_neu == eintrag.get("hash"):
+                    status = "fassung_neuer" if hat_neue_fassung else "gilt"
+                else:
+                    status = "geaendert"
+                ergebnisse[idx] = {
+                    "eintrag": eintrag,
+                    "status": status,
+                    "hat_neue_fassung": hat_neue_fassung,
+                    "aktuelle_fassung": aktuelle_fassung,
+                    "neu": neu_daten,
+                    "fehler": None,
+                }
+
+    return [e for e in ergebnisse if e is not None]
