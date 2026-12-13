@@ -97,6 +97,14 @@ Rechtsprechung abgefragt.
   festgesetzt. Auch bei einem Rückstand unter 2 500 Euro (Bagatelle) bleibt der Ausgang offen, obwohl dort in beiden Fällen kein
   Zuschlag festgesetzt wird: Er unterscheidet sich im Grund der Anzeige (`keinAufAntrag` oder `keinWegenBagatelle`), und die
   Reihenfolge der Gründe bleibt wie bisher.
+* **Sicht ohne Grund `zuschlagFestgesetztW` (Paket F2, `zuschlagFestgesetztW_ja_gdw`, `zuschlagFestgesetztW_monoton_exakt`,
+  `zuschlagFestgesetztW_beispiele`):** Neben `erster` gibt es die Antwort auf die Frage, ob der erste Zuschlag festgesetzt wird, als
+  `Wertung`: `ja` genau bei `Sz.festgesetzt`, `nein` bei jedem anderen entschiedenen Ausgang und auch dort, wo `erster`
+  `Sz.grobesVerschuldenOffen` sagt, aber in beiden Verfeinerungen nichts festgesetzt wird (Rückstand unter 2 500 Euro: `keinAufAntrag` gegen
+  `keinWegenBagatelle`); `offen` nur, wenn die Antwort am groben Verschulden hängt. Im Gitter des Pakets (Rückstand 1 000, 2 500 und
+  6 000 Euro; Entrichtung am Fälligkeitstag, nach drei, nach acht Werktagen; Aussetzung, pünktliche Vorgeschichte und Antrag je zwei Werte,
+  Verschulden dreiwertig: 216 Eingaben) ist `erster` in 9 Fällen `Sz.grobesVerschuldenOffen`; in 3 davon (Bagatelle) ist die Sicht `nein`,
+  in 6 `offen`. Bestehende Ergebnisse ändern sich nicht. Regel dazu: AGENTS.md 3.2.
 * **Stundung ist Ermessen, aber an zwei Voraussetzungen gebunden (`zahlungserleichterung_beispiele`):** Ohne
   erhebliche Härte oder bei gefährdeter Einbringlichkeit (die nicht glaubhaft entkräftet wird) gibt es
   keine Stundung; sonst entscheidet die Behörde.
@@ -200,7 +208,8 @@ inductive Sz where
   | festgesetzt (cent : Nat)
   /-- Offen: Es wurde ein Antrag auf Herabsetzung gestellt, und ob den Abgabepflichtigen ein grobes Verschulden trifft, ist nicht
       entschieden (Abs 7). Entfällt der Zuschlag, wenn kein grobes Verschulden vorliegt, ist das Ergebnis `keinAufAntrag`, sonst
-      `keinWegenBagatelle` oder `festgesetzt`. Kein anderer Grund ist feststehend (sonst steht er an seiner Stelle). -/
+      `keinWegenBagatelle` oder `festgesetzt`. Kein anderer Grund ist feststehend (sonst steht er an seiner Stelle). Bei einem Rückstand
+      unter 2 500 Euro wird in beiden Fällen nichts festgesetzt; die Sicht `zuschlagFestgesetztW` sagt dort `nein`. -/
   | grobesVerschuldenOffen
   deriving DecidableEq, Repr
 
@@ -493,6 +502,116 @@ theorem erster_offen_beispiele :
     erster kalender2026 { z with ausgesetzt := true } = .keinWegenAussetzung ∧
     erster kalender2026 { z with entrichtet := tagNr 2027 1 8, puenktlichSechsMonate := true } = .keinWegenFuenfTagen ∧
     erster kalender2026 { z with entrichtet := tagNr 2027 1 8 } = .grobesVerschuldenOffen := by
+  decide
+
+/-! ## Sicht ohne Grund: Wird der erste Zuschlag festgesetzt? (Paket F2, Bericht A1) -/
+
+/-- Hilfsdefinition: Kein fester Grund entfällt, und 2 Prozent des Betrags erreichen 50 Euro (Abs 10 Satz 1). Eine Tatsache der
+    Zahlung, unabhängig von der Wertung. -/
+def festsetzbar (k : Kalender) (z : Zahlung) : Bool :=
+  (festerGrund k z).isNone && !decide (zweiProzent z.betragCent < 5000)
+
+/-- **Sicht `…W` neben `erster` (Paket F2):** Wird der erste Säumniszuschlag festgesetzt (§ 217 Abs 1, 2, 7, 10)? `ja` genau bei
+    `Sz.festgesetzt`, `nein` bei jedem anderen Ausgang außer `Sz.grobesVerschuldenOffen` und auch dort, wo kein Zuschlag festgesetzt
+    werden kann, gleich wie das Verschulden ausgeht (Bagatelle: `keinAufAntrag` gegen `keinWegenBagatelle`); `offen` nur, wenn die
+    Antwort am groben Verschulden hängt. Ändert kein bestehendes Ergebnis; Kleene-`und` aus der festen Tatsache `festsetzbar` und der
+    Verneinung der Herabsetzung (`Zahlung.herabsetzungW`). -/
+def zuschlagFestgesetztW (k : Kalender) (z : Zahlung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool (festsetzbar k z))
+    (Grundlagen.Wertung.Wertung.nicht z.herabsetzungW)
+
+/-- Hilfssatz: Ein Grund aus den Tatsachen ist nie eine Festsetzung. -/
+private theorem festerGrund_ne_festgesetzt (k : Kalender) (z : Zahlung) (g : Sz) (h : festerGrund k z = some g) (c : Nat) :
+    g ≠ .festgesetzt c := by
+  unfold festerGrund at h
+  split at h
+  · injection h with h; subst h; simp
+  split at h
+  · injection h with h; subst h; simp
+  split at h
+  · injection h with h; subst h; simp
+  · simp at h
+
+/-- **Satz (Sicht und Ergebnis):** `zuschlagFestgesetztW` ist `ja` genau dann, wenn `erster` einen Zuschlag festsetzt. -/
+theorem zuschlagFestgesetztW_ja_gdw (k : Kalender) (z : Zahlung) :
+    zuschlagFestgesetztW k z = .ja ↔ ∃ c, erster k z = .festgesetzt c := by
+  unfold zuschlagFestgesetztW festsetzbar
+  rcases hfz : festerGrund k z with _ | g
+  · rw [erster_none k z hfz]
+    cases hw : z.herabsetzungW <;> by_cases hb : zweiProzent z.betragCent < 5000 <;>
+      simp [hb, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.nicht]
+  · rw [erster_some k z g hfz]
+    simp only [Option.isNone_some, Bool.false_and, Grundlagen.Wertung.Wertung.ofBool]
+    constructor
+    · intro h; simp [Grundlagen.Wertung.Wertung.und] at h
+    · rintro ⟨c, hc⟩; exact absurd hc (festerGrund_ne_festgesetzt k z g hfz c)
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `zuschlagFestgesetztW` offen, ist `erster` `grobesVerschuldenOffen`. Wo
+    das Ergebnis entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei `festgesetzt`, nach
+    `zuschlagFestgesetztW_ja_gdw`). -/
+theorem zuschlagFestgesetztW_offen_dann_grobesVerschuldenOffen (k : Kalender) (z : Zahlung)
+    (h : zuschlagFestgesetztW k z = .offen) : erster k z = .grobesVerschuldenOffen := by
+  revert h
+  unfold zuschlagFestgesetztW festsetzbar
+  rcases hfz : festerGrund k z with _ | g
+  · rw [erster_none k z hfz]
+    cases hw : z.herabsetzungW <;> by_cases hb : zweiProzent z.betragCent < 5000 <;>
+      simp [hb, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.nicht]
+  · simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- **Satz (Monotonie und Exaktheit, `zuschlagFestgesetztW`, Schnittstelle):** Entscheidet man das grobe Verschulden, verfeinert sich die
+    Sicht, und sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest`, `Exakt.nicht` und der
+    Herabsetzung (das Verschulden geht höchstens einmal ein). -/
+theorem zuschlagFestgesetztW_monoton_exakt (k : Kalender) :
+    Grundlagen.WertungSchnittstelle.Monoton (zuschlagFestgesetztW k) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (zuschlagFestgesetztW k) := by
+  have hb : ∀ z z' : Zahlung, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert z z' →
+      festsetzbar k z' = festsetzbar k z := by
+    rintro z _ ⟨w, rfl, _⟩; rfl
+  have hm : Grundlagen.WertungSchnittstelle.Monoton (fun z : Zahlung => Grundlagen.Wertung.Wertung.nicht z.herabsetzungW) := by
+    rintro z _ ⟨w, rfl, hw⟩
+    exact Grundlagen.Wertung.Wertung.nicht_mono
+      (Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hw)
+  have he : Grundlagen.WertungSchnittstelle.Exakt (fun z : Zahlung => Grundlagen.Wertung.Wertung.nicht z.herabsetzungW) :=
+    Grundlagen.WertungSchnittstelle.Exakt.nicht
+      (Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+        (g := fun (z : Zahlung) (c : Grundlagen.Wertung.Wertung) =>
+          Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool z.antragHerabsetzung) c)
+        (r := fun (z : Zahlung) => z.keinGrobesVerschulden)
+        (fun z => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und z.antragHerabsetzung
+          Grundlagen.WertungSchnittstelle.exakt_wertung)
+        (by rintro z _ ⟨w, rfl, _⟩; rfl)
+        (fun z c h => ⟨{ z with keinGrobesVerschulden := c }, ⟨c, rfl, h⟩, rfl⟩))
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (festsetzbar k) hb hm,
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (festsetzbar k) hb he⟩
+
+/-- **Satz (Monotonie, `zuschlagFestgesetztW`):** Aus `zuschlagFestgesetztW_monoton_exakt`. -/
+theorem zuschlagFestgesetztW_monoton (k : Kalender) :
+    Grundlagen.WertungSchnittstelle.Monoton (zuschlagFestgesetztW k) := (zuschlagFestgesetztW_monoton_exakt k).1
+
+/-- **Satz (Exaktheit, `zuschlagFestgesetztW`):** Aus `zuschlagFestgesetztW_monoton_exakt`. -/
+theorem zuschlagFestgesetztW_exakt (k : Kalender) :
+    Grundlagen.WertungSchnittstelle.Exakt (zuschlagFestgesetztW k) := (zuschlagFestgesetztW_monoton_exakt k).2
+
+/-- **Beispiel (Sicht `zuschlagFestgesetztW`, jeder Ausgang):** Fälligkeitstag Montag 4. Jänner 2027, Rückstand 6 000 Euro, entrichtet am
+    15. Jänner (acht Werktage), Antrag auf Herabsetzung. Mit `nein` beim Verschulden ist die Sicht `ja` (120 Euro), mit `ja` `nein`
+    (`keinAufAntrag`), mit der Voreinstellung `offen`, wie `erster`. Ohne Antrag `ja`. Bei 1 000 Euro Rückstand ist `erster`
+    `grobesVerschuldenOffen`, die Sicht aber `nein` (in beiden Verfeinerungen wird nichts festgesetzt). Rechtzeitige Zahlung,
+    Aussetzung und fünf Tage mit pünktlicher Vorgeschichte: `nein`. -/
+theorem zuschlagFestgesetztW_beispiele :
+    let f := tagNr 2027 1 4
+    let z : Zahlung := { betragCent := 600000, faellig := f, entrichtet := tagNr 2027 1 15, antragHerabsetzung := true }
+    zuschlagFestgesetztW kalender2026 { z with keinGrobesVerschulden := .nein } = .ja ∧
+    zuschlagFestgesetztW kalender2026 { z with keinGrobesVerschulden := .ja } = .nein ∧
+    zuschlagFestgesetztW kalender2026 z = .offen ∧
+    zuschlagFestgesetztW kalender2026 { z with antragHerabsetzung := false } = .ja ∧
+    erster kalender2026 { z with betragCent := 100000 } = .grobesVerschuldenOffen ∧
+    zuschlagFestgesetztW kalender2026 { z with betragCent := 100000 } = .nein ∧
+    zuschlagFestgesetztW kalender2026 { z with betragCent := 250000 } = .offen ∧
+    zuschlagFestgesetztW kalender2026 { z with entrichtet := f } = .nein ∧
+    zuschlagFestgesetztW kalender2026 { z with ausgesetzt := true } = .nein ∧
+    zuschlagFestgesetztW kalender2026 { z with entrichtet := tagNr 2027 1 8, puenktlichSechsMonate := true } = .nein := by
   decide
 
 /-! ## Zweiter und dritter Säumniszuschlag (§ 217 Abs 3) -/

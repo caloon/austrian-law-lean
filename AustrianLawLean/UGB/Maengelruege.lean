@@ -56,6 +56,15 @@ Abgefragt: `ris.py judikatur "UGB §377" --gericht Justiz` (16 Treffer, 10 geles
   Viehmangel hängt dann das ganze Ergebnis daran (`ruegeOffen`): mit `ja` entfällt die Obliegenheit, mit `nein`
   bleiben die Ansprüche erhalten oder gehen verloren. Ist die Obliegenheit aus Tatsachen schon ausgeschlossen
   (Verbraucherkauf, Viehmangel), schlägt das Feststehende das Offene (`folge_feststehend_schlaegt_offen`).
+* **Sicht ohne Grund `anspruecheBestehenW` (Paket F2, `anspruecheBestehenW_ja_gdw`, `anspruecheBestehenW_monoton_exakt`,
+  `anspruecheBestehenW_beispiele`):** Neben `folge` gibt es die Antwort auf die Frage, ob die Ansprüche des Käufers von § 377 unberührt
+  bleiben (nicht verloren gehen), als `Wertung`: `ja` bei `keineRuegeobliegenheit` und `ansprueche_erhalten`, `nein` bei `ansprueche_verloren`,
+  und bei `ruegeOffen` `ja`, wo die Anzeige rechtzeitig ist (mit `ja` zur Arglist gibt es keine Obliegenheit, mit `nein` bleiben die
+  Ansprüche erhalten: gleiche Antwort, anderer Grund), `offen` nur, wenn die Anzeige verspätet ist (mit `ja` bleiben die Ansprüche, mit `nein`
+  gehen sie verloren). Ob die Ansprüche sonst bestehen (Gewährleistung, Schadenersatz), ist hier nicht modelliert; die Sicht sagt nur, ob
+  § 377 sie vernichtet. Im Gitter des Pakets (zwölf Käufe: zwei Werte für Unternehmerkauf und Viehmangel, drei für die Wertung; Absendung
+  nach 10 und nach 20 Tagen bei einer Frist von 14 Tagen: 24 Eingaben) ist `folge` in 2 Fällen `ruegeOffen`; in 1 davon (rechtzeitig) ist die
+  Sicht `ja`, im anderen `offen`. Bestehende Ergebnisse ändern sich nicht. Regel dazu: AGENTS.md 3.2.
 
 ## Nicht modelliert
 
@@ -93,7 +102,8 @@ inductive Folge where
       Irrtumsanfechtung sind verloren (Abs 2, 3). -/
   | ansprueche_verloren
   /-- Ob die Obliegenheit besteht, hängt an der offenen Wertung `verkaeuferVorsatzOderGrobFahrlaessig`: Mit `ja` gibt es keine
-      Obliegenheit, mit `nein` gehen die Ansprüche bei verspäteter Anzeige verloren (Abs 2, 5). -/
+      Obliegenheit, mit `nein` gehen die Ansprüche bei verspäteter Anzeige verloren (Abs 2, 5). Bei rechtzeitiger Anzeige bleiben die
+      Ansprüche in beiden Fällen unberührt, nur der Grund unterscheidet sich; die Sicht `anspruecheBestehenW` sagt dort `ja`. -/
   | ruegeOffen
   deriving DecidableEq, Repr
 
@@ -330,6 +340,79 @@ theorem folge_offen_beispiele :
     folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 20 14 = .ansprueche_verloren ∧
     folge { beideUnternehmer := false } 20 14 = .keineRuegeobliegenheit ∧
     folge { beideUnternehmer := true, viehmangelMitVermutungsfrist := true } 20 14 = .keineRuegeobliegenheit := by
+  decide
+
+/-! ## Sicht ohne Grund: Bleiben die Ansprüche unberührt? (Paket F2, Bericht A1) -/
+
+/-- **Sicht `…W` neben `folge` (Paket F2):** Bleiben die Ansprüche des Käufers von § 377 unberührt, gehen sie nicht nach Abs 2 und 3
+    verloren? `ja` bei `keineRuegeobliegenheit` und `ansprueche_erhalten`, `nein` bei `ansprueche_verloren`; bei `ruegeOffen` `ja`, wenn
+    die Anzeige rechtzeitig ist (in beiden Verfeinerungen bleiben die Ansprüche, nur der Grund unterscheidet sich), sonst `offen`.
+    Ob die Ansprüche sonst bestehen, ist nicht modelliert. Ändert kein bestehendes Ergebnis; Verneinung des Kleene-`und` aus der
+    Tatsache der verspäteten Anzeige und `ruegeobliegenheitW`. -/
+def anspruecheBestehenW (k : Kauf) (tageBisAbsendung frist : Nat) : Wertung :=
+  Wertung.nicht (Wertung.und (Wertung.ofBool (!rechtzeitig tageBisAbsendung frist)) (ruegeobliegenheitW k))
+
+/-- **Satz (Sicht und Folge):** `anspruecheBestehenW` ist `ja` genau dann, wenn `folge` `keineRuegeobliegenheit` oder
+    `ansprueche_erhalten` ist, oder `ruegeOffen` bei rechtzeitiger Anzeige. -/
+theorem anspruecheBestehenW_ja_gdw (k : Kauf) (t f : Nat) :
+    anspruecheBestehenW k t f = .ja ↔
+      (folge k t f = .keineRuegeobliegenheit ∨ folge k t f = .ansprueche_erhalten ∨
+        (folge k t f = .ruegeOffen ∧ rechtzeitig t f = true)) := by
+  unfold anspruecheBestehenW folge
+  cases hw : ruegeobliegenheitW k <;> cases hr : rechtzeitig t f <;>
+    simp [Wertung.und, Wertung.ofBool, Wertung.nicht]
+
+/-- **Satz (Sicht und Folge, `nein`):** `anspruecheBestehenW` ist `nein` genau dann, wenn `folge` `ansprueche_verloren` ist. -/
+theorem anspruecheBestehenW_nein_gdw (k : Kauf) (t f : Nat) :
+    anspruecheBestehenW k t f = .nein ↔ folge k t f = .ansprueche_verloren := by
+  unfold anspruecheBestehenW folge
+  cases hw : ruegeobliegenheitW k <;> cases hr : rechtzeitig t f <;>
+    simp [Wertung.und, Wertung.ofBool, Wertung.nicht]
+
+/-- **Satz (die Sicht ist nie gröber als die Folge):** Ist `anspruecheBestehenW` offen, ist `folge` `ruegeOffen`. Wo die Folge
+    entschieden ist, ist also auch die Sicht entschieden. -/
+theorem anspruecheBestehenW_offen_dann_ruegeOffen (k : Kauf) (t f : Nat) (h : anspruecheBestehenW k t f = .offen) :
+    folge k t f = .ruegeOffen := by
+  revert h
+  unfold anspruecheBestehenW folge
+  cases hw : ruegeobliegenheitW k <;> cases hr : rechtzeitig t f <;>
+    simp [Wertung.und, Wertung.ofBool, Wertung.nicht]
+
+/-- **Satz (Monotonie und Exaktheit, `anspruecheBestehenW`, Schnittstelle):** Entscheidet man Vorsatz oder grobe Fahrlässigkeit,
+    verfeinert sich die Sicht, und sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus `ruegeobliegenheitW_exakt_monoton_vollstaendig`, `Monoton.ofBool_und_fest`,
+    `Exakt.ofBool_und`, `Monoton.nicht` und `Exakt.nicht`. -/
+theorem anspruecheBestehenW_monoton_exakt (t f : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun k => anspruecheBestehenW k t f) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (fun k => anspruecheBestehenW k t f) := by
+  obtain ⟨he, hm, _⟩ := ruegeobliegenheitW_exakt_monoton_vollstaendig
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.nicht
+      (Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (fun _ : Kauf => !rechtzeitig t f)
+        (fun _ _ _ => rfl) hm),
+    Grundlagen.WertungSchnittstelle.Exakt.nicht
+      (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und (!rechtzeitig t f) he)⟩
+
+/-- **Satz (Monotonie, `anspruecheBestehenW`):** Aus `anspruecheBestehenW_monoton_exakt`. -/
+theorem anspruecheBestehenW_monoton (t f : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun k => anspruecheBestehenW k t f) := (anspruecheBestehenW_monoton_exakt t f).1
+
+/-- **Satz (Exaktheit, `anspruecheBestehenW`):** Aus `anspruecheBestehenW_monoton_exakt`. -/
+theorem anspruecheBestehenW_exakt (t f : Nat) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun k => anspruecheBestehenW k t f) := (anspruecheBestehenW_monoton_exakt t f).2
+
+/-- **Beispiel (Sicht `anspruecheBestehenW`, jeder Ausgang):** Unternehmerkauf ohne Viehmangel, Frist 14 Tage. Mit `nein` bei Vorsatz
+    oder grober Fahrlässigkeit: Anzeige nach 10 Tagen `ja`, nach 20 Tagen `nein`. Mit `ja`: `ja` (keine Obliegenheit). Mit der
+    Voreinstellung (offen): bei Anzeige nach 20 Tagen `offen`, wie `folge`; nach 10 Tagen aber `ja`, obwohl `folge` `ruegeOffen` sagt (in
+    beiden Verfeinerungen bleiben die Ansprüche). Verbraucherkauf und Viehmangel: `ja`. -/
+theorem anspruecheBestehenW_beispiele :
+    anspruecheBestehenW { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 10 14 = .ja ∧
+    anspruecheBestehenW { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 20 14 = .nein ∧
+    anspruecheBestehenW { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .ja } 20 14 = .ja ∧
+    anspruecheBestehenW { beideUnternehmer := true } 20 14 = .offen ∧
+    folge { beideUnternehmer := true } 10 14 = .ruegeOffen ∧
+    anspruecheBestehenW { beideUnternehmer := true } 10 14 = .ja ∧
+    anspruecheBestehenW { beideUnternehmer := false } 20 14 = .ja ∧
+    anspruecheBestehenW { beideUnternehmer := true, viehmangelMitVermutungsfrist := true } 20 14 = .ja := by
   decide
 
 end AustrianLawLean.UGB.Maengelruege

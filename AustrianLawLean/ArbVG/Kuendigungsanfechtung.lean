@@ -151,6 +151,17 @@ Verständigung vom Ausspruch (`verstaendigung`) informiert; der Normalfall ist T
   Erfolglosigkeit, `Ausgang.GleichBisAufGrund`) sind in der Sprache von `Grundlagen.WertungSchnittstelle` bewiesen. `sozial`
   (der Grund) ist monoton und exakt (`sozial_monoton_exakt`, mit den drei Offen-Ausgängen von `Sozial`); die Exaktheit der
   Entscheidung (sozialwidrig oder nicht) steckt in `sozialwidrigW_exakt` und `ausgang_exakt`.
+* **Sicht ohne Grund `unwirksamW` (Paket F2, Issue #852, `unwirksamW_ja_gdw`, `unwirksamW_monoton_exakt`, `unwirksamW_beispiele`):**
+  Neben `ausgang` gibt es die Antwort auf die Frage, ob die Kündigung rechtsunwirksam ist (wegen eines verpönten Motivs oder wegen
+  Sozialwidrigkeit, also nach erfolgreicher Anfechtungsklage, Abs 7; `nein` heißt nicht, dass die Kündigung wirksam wäre: die
+  Unwirksamkeit einer vor Ablauf der Wochenfrist ausgesprochenen Kündigung nach Abs 2 Satz 2 und die Klagefrist gehören nicht dazu), als `Wertung`: `ja` bei `unwirksamWegenMotiv` und `unwirksamWegenSozialwidrigkeit` und auch bei `motivOffen`, wenn
+  die Sozialwidrigkeit feststeht (`sozialwidrigW` ist `ja`: ist das Motiv nicht erfolgreich, ist die Kündigung sozialwidrig unwirksam, sonst
+  wegen des Motivs; der Grund ist offen, die Unwirksamkeit steht fest), `nein` bei `ohneErfolgImModell`, `offen` sonst. Im Gitter des
+  Pakets (Motiv gegeben oder nicht, 72 Monate im Betrieb, keine Stellungnahme des Betriebsrats, fünf Wertungen je dreiwertig: 486 Eingaben)
+  ist `ausgang` in 165 Fällen offen, davon in 3 `motivOffen` mit feststehender Sozialwidrigkeit (wesentliche Interessen `ja`, Person und
+  Betrieb `nein`, Härtevergleich beliebig): dort ist die Sicht `ja`, in den übrigen 162 `offen`; einen offenen
+  Ausgang mit der Sicht `nein` gibt es nicht (`offen` oder `nein` ist nie `nein`). Bestehende Ergebnisse ändern sich nicht. Regel dazu:
+  AGENTS.md 3.2.
 
 ## Nicht modelliert
 
@@ -322,7 +333,8 @@ inductive Ausgang where
   | sozialwidrigkeitOffen
   /-- Ein verpöntes Motiv ist glaubhaft gemacht (`m`), aber ob ein anderes Motiv wahrscheinlicher ist
       (`anderesMotivWahrscheinlicher`, Abs 5 Satz 2), ist `offen` (AP 209c Gruppe 7): ob die Anfechtung wegen des Motivs Erfolg hat,
-      steht nicht fest (auch wenn die Kündigung wegen Sozialwidrigkeit unwirksam wäre, wäre dann nur der Grund ein anderer). -/
+      steht nicht fest (auch wenn die Kündigung wegen Sozialwidrigkeit unwirksam wäre, wäre dann nur der Grund ein anderer: die Sicht
+      `unwirksamW` sagt dort `ja`). -/
   | motivOffen (m : Motiv)
   deriving DecidableEq, Repr
 
@@ -1003,6 +1015,115 @@ theorem rechtfertigung_offen_beispiele :
     ausgang { k with motiv := some .sprecher, anderesMotivWahrscheinlicher := .ja } = .sozialwidrigkeitOffen ∧
     ausgang { k with anderesMotivWahrscheinlicher := .nein } = .sozialwidrigkeitOffen ∧
     ausgang { k with motiv := some .sprecher, brStellung := .zustimmung } = .motivOffen .sprecher := by
+  decide
+
+/-! ## Sicht ohne Grund: Ist die Kündigung unwirksam? (Paket F2, Bericht A1, Issue #852) -/
+
+/-- **Sicht `…W` neben `ausgang` (Paket F2):** Ist die Kündigung rechtsunwirksam (§ 105 Abs 3 Z 1 und 2, Abs 5 und 7), weil die
+    Anfechtungsklage Erfolg hat? `nein` heißt nicht „wirksam“: Abs 2 Satz 2 (verfrühte Kündigung) und die Klagefrist sind nicht Teil der
+    Sicht. Kleene-`oder` aus
+    dem Erfolg wegen eines verpönten Motivs (`motivErfolgreich`) und der Sozialwidrigkeit (`sozialwidrigW`). `ja` bei
+    `unwirksamWegenMotiv` und `unwirksamWegenSozialwidrigkeit`, `nein` bei `ohneErfolgImModell`, und bei `motivOffen` `ja`, wenn die
+    Sozialwidrigkeit feststeht (die Unwirksamkeit steht fest, nur der Grund ist offen), sonst `offen`; bei `sozialwidrigkeitOffen`
+    `offen`. Ändert kein bestehendes Ergebnis. -/
+def unwirksamW (k : Kuendigung) : Wertung := Wertung.oder (motivErfolgreich k) (sozialwidrigW k)
+
+/-- **Satz (Sicht und Ausgang, `ja`):** `unwirksamW` ist `ja` genau dann, wenn `ausgang` die Unwirksamkeit feststellt
+    (`unwirksamWegenMotiv`, `unwirksamWegenSozialwidrigkeit`) oder `motivOffen` ist, aber die Sozialwidrigkeit feststeht. -/
+theorem unwirksamW_ja_gdw (k : Kuendigung) :
+    unwirksamW k = .ja ↔
+      ((∃ m, ausgang k = .unwirksamWegenMotiv m) ∨ ausgang k = .unwirksamWegenSozialwidrigkeit ∨
+        (∃ m, ausgang k = .motivOffen m ∧ sozialwidrigW k = .ja)) := by
+  unfold unwirksamW ausgang sozialAusgang
+  cases hm : k.motiv <;> cases hA : k.anderesMotivWahrscheinlicher <;> cases hs : sozialwidrigW k <;>
+    simp [motivErfolgreich, hm, hA, Wertung.oder, Wertung.nicht]
+
+/-- **Satz (Sicht und Ausgang, `nein`):** `unwirksamW` ist `nein` genau dann, wenn `ausgang` `ohneErfolgImModell` ist. -/
+theorem unwirksamW_nein_gdw (k : Kuendigung) :
+    unwirksamW k = .nein ↔ ∃ g, ausgang k = .ohneErfolgImModell g := by
+  unfold unwirksamW ausgang sozialAusgang
+  cases hm : k.motiv <;> cases hA : k.anderesMotivWahrscheinlicher <;> cases hs : sozialwidrigW k <;>
+    simp [motivErfolgreich, hm, hA, Wertung.oder, Wertung.nicht]
+
+/-- **Satz (die Sicht ist nie gröber als der Ausgang):** Ist `unwirksamW` offen, ist `ausgang` offen (`sozialwidrigkeitOffen` oder
+    `motivOffen`). Wo der Ausgang entschieden ist, ist also auch die Sicht entschieden. -/
+theorem unwirksamW_offen_dann_ausgang_offen (k : Kuendigung) (h : unwirksamW k = .offen) : (ausgang k).IstOffen := by
+  revert h
+  unfold unwirksamW ausgang sozialAusgang
+  cases hm : k.motiv <;> cases hA : k.anderesMotivWahrscheinlicher <;> cases hs : sozialwidrigW k <;>
+    simp [motivErfolgreich, hm, hA, Wertung.oder, Wertung.nicht, Ausgang.IstOffen]
+
+/-- **Satz (Monotonie, `unwirksamW`, Schnittstelle):** Entscheidet man die Wertungen, verfeinert sich die Sicht. -/
+theorem unwirksamW_monoton : Monoton unwirksamW := by
+  intro k k' h
+  have hs := sozialwidrigW_mono h
+  obtain ⟨_, _, hmo, hA, _⟩ := h
+  show Wertung.Verfeinert (unwirksamW k) (unwirksamW k')
+  unfold unwirksamW
+  refine Wertung.oder_mono ?_ hs
+  unfold motivErfolgreich
+  rw [hmo]
+  cases k.motiv with
+  | none => exact Wertung.verfeinert_refl _
+  | some _ => exact Wertung.nicht_mono hA
+
+/-- Entscheidet alle fünf Wertungen in Richtung `pos`: wie `Kuendigung.entscheide`, dazu `anderesMotivWahrscheinlicher` in die
+    Gegenrichtung (es steht in `motivErfolgreich` unter „nicht“). -/
+def Kuendigung.entscheideAlle (pos : Bool) (k : Kuendigung) : Kuendigung :=
+  { k.entscheide pos with
+    anderesMotivWahrscheinlicher := entscheideWertung k.anderesMotivWahrscheinlicher (Wertung.ofBool (!pos)) }
+
+/-- `Kuendigung.entscheideAlle` verfeinert die Kündigung. -/
+theorem Kuendigung.entscheideAlle_verfeinert (pos : Bool) (k : Kuendigung) : k.Verfeinert (k.entscheideAlle pos) :=
+  ⟨rfl, rfl, rfl, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+    entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+
+/-- **Satz (read-once):** Das Entscheiden aller fünf Wertungen in Richtung `pos` entscheidet `unwirksamW` in Richtung `pos`: Jede der
+    fünf Wertungen kommt in `unwirksamW` genau einmal vor (`anderesMotivWahrscheinlicher` in `motivErfolgreich`, die übrigen in
+    `sozialwidrigW`). -/
+theorem unwirksamW_entscheide (pos : Bool) (k : Kuendigung) :
+    unwirksamW (k.entscheideAlle pos) = entscheideWertung (unwirksamW k) (Wertung.ofBool pos) := by
+  have hs : sozialwidrigW (k.entscheideAlle pos) = entscheideWertung (sozialwidrigW k) (Wertung.ofBool pos) :=
+    sozialwidrigW_entscheide pos k
+  have hm : motivErfolgreich (k.entscheideAlle pos) = entscheideWertung (motivErfolgreich k) (Wertung.ofBool pos) := by
+    unfold motivErfolgreich Kuendigung.entscheideAlle Kuendigung.entscheide
+    cases k.motiv with
+    | none => cases pos <;> rfl
+    | some _ => simp only [entscheideWertung_nicht]
+  unfold unwirksamW
+  rw [hs, hm, entscheideWertung_oder]
+
+/-- **Satz (Exaktheit, `unwirksamW`):** Ist die Sicht offen, gibt es zwei Verfeinerungen der fünf Wertungen, die sie zu `ja` und zu
+    `nein` entscheiden (`Grundlagen.WertungSchnittstelle.Exakt.entscheide`). -/
+theorem unwirksamW_exakt : Exakt unwirksamW :=
+  Grundlagen.WertungSchnittstelle.Exakt.entscheide Kuendigung.entscheideAlle Kuendigung.entscheideAlle_verfeinert
+    unwirksamW_entscheide
+
+/-- **Satz (Monotonie und Exaktheit, `unwirksamW`, Schnittstelle):** Die Sicht ist offen genau dann, wenn zwei Verfeinerungen der
+    Wertungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem unwirksamW_monoton_exakt : Monoton unwirksamW ∧ Exakt unwirksamW := ⟨unwirksamW_monoton, unwirksamW_exakt⟩
+
+/-- **Beispiel (Sicht `unwirksamW`, jeder Ausgang, Issue #852):** Arbeitnehmer mit 72 Monaten im Betrieb, keine Stellungnahme des
+    Betriebsrats, wesentliche Interessen beeinträchtigt, weder Person noch Betrieb rechtfertigen (die Kündigung ist sozialwidrig). Ohne
+    Motiv: `ja`. Mit glaubhaft gemachtem Motiv und offenem »anderes Motiv wahrscheinlicher« ist `ausgang` `motivOffen`, die Sicht aber
+    `ja` (unwirksam, nur der Grund ist offen); mit `nein` unwirksam wegen des Motivs (`ja`), mit `ja` wegen Sozialwidrigkeit (`ja`).
+    Ist die Sozialwidrigkeit nicht entschieden, bleibt die Sicht bei `motivOffen` `offen`. Die Voreinstellung (alle Wertungen offen):
+    `offen`. Mit `nein` bei den wesentlichen Interessen: `nein`, wie `ausgang`. Zustimmung des Betriebsrats mit überwogenem Motiv:
+    `nein`. -/
+theorem unwirksamW_beispiele :
+    let k : Kuendigung := { monateImBetrieb := 72, brStellung := .keineStellungnahme,
+                            wesentlicheInteressenBeeintraechtigt := .ja, personRechtfertigt := .nein, betriebRechtfertigt := .nein }
+    unwirksamW k = .ja ∧ ausgang k = .unwirksamWegenSozialwidrigkeit ∧
+    ausgang { k with motiv := some .sprecher } = .motivOffen .sprecher ∧
+    unwirksamW { k with motiv := some .sprecher } = .ja ∧
+    unwirksamW { k with motiv := some .sprecher, anderesMotivWahrscheinlicher := .nein } = .ja ∧
+    unwirksamW { k with motiv := some .sprecher, anderesMotivWahrscheinlicher := .ja } = .ja ∧
+    ausgang { k with motiv := some .sprecher, personRechtfertigt := .offen } = .motivOffen .sprecher ∧
+    unwirksamW { k with motiv := some .sprecher, personRechtfertigt := .offen } = .offen ∧
+    unwirksamW { monateImBetrieb := 72, brStellung := .keineStellungnahme } = .offen ∧
+    unwirksamW { monateImBetrieb := 72, brStellung := .keineStellungnahme, wesentlicheInteressenBeeintraechtigt := .nein } = .nein ∧
+    unwirksamW { monateImBetrieb := 72, brStellung := .zustimmung, motiv := some .sprecher,
+                 anderesMotivWahrscheinlicher := .ja } = .nein := by
   decide
 
 end AustrianLawLean.ArbVG.Kuendigungsanfechtung

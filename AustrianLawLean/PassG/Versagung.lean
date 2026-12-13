@@ -142,6 +142,18 @@ die Gründe Z 3 bis 5 behauptet, entscheidet die Prognose ausdrücklich (`ja`). 
 `prognose_offen_beispiele`). Die Tatsachenfelder `z3Sonstige`, `z4Sicherheit`, `z5Organisation` und `entziehungAbsicht` („Tatsachen
 rechtfertigen die Annahme“) bleiben `Bool` (Kandidaten von AP 209c).
 
+**Die Gründe als Liste `(festgestellt, offen)` (Paket F2, Issue #837, `gruendeW`, `gruendeW_fest_gdw`, `gruendeW_monoton`,
+`gruendeW_exakt`, `gruendeW_beispiele`):** `gruendeOhneZ2` lässt Z 2 und die Gründe Z 3 bis 5 bei offener Prognose weg; ob die Liste leer
+ist, sagt deshalb nicht, ob ein Versagungsgrund vorliegt. `gruendeW` ist das Paar aus den festgestellten Gründen (Z 1 aus Tatsachen, Z 2 bei
+beschränkter Freizügigkeit und erforderlicher Versagung, Z 3 bis 5 bei Tatsachen und tragfähiger Prognose) und den offenen (Z 2 bei offener
+Erforderlichkeit, Z 3 bis 5 bei Tatsachen und offener Prognose). `versagungsgrundW` ist `ja` genau dann, wenn die erste Liste nicht leer ist,
+`nein`, wenn beide leer sind, `offen`, wenn nur die zweite nicht leer ist (`versagungsgrundW_ja_gdw`). Im Gitter des Pakets (2304 Fälle:
+je zwei Werte für Identität, Mitwirkung, Freizügigkeit, `z3Sonstige`, `z4Sicherheit`, `z5Organisation`, Fingerabdruck-Hindernis und das
+Bündel aus Strafverfolgung, Strafdrohung von vier Jahren und Entziehungsabsicht (Z 3 lit a); Erforderlichkeit und Prognose je dreiwertig)
+ist `gruendeOhneZ2` in 396 Fällen leer; davon sind 66 `ja` (nur Z 2 steht fest), 144 `nein` und 186 `offen`. In den übrigen 1908
+Fällen steht ein Grund fest, und Sicht und Paar stimmen in allen 2304 Fällen überein (nachgerechnet gegen die Gründe in allen
+Verfeinerungen, Review F2). Die Form ist dieselbe wie in `NOeJagdG.Jagdkarte.gruendeW`. Regel dazu: AGENTS.md 3.2.
+
 **Annahmen:** (1) Alle Tatsachenfragen („Tatsachen die Annahme rechtfertigen“) sind Bool-Parameter (die Erforderlichkeit der
 Versagung nach Z 2 und die Tragfähigkeit der Prognose nach Z 3 bis 5 sind Wertungen, siehe oben);
 das Modell entscheidet nur, welche Folge aus den Gründen entsteht. (2) „Nicht länger als fünf Jahre
@@ -242,7 +254,7 @@ def z3bis5Tatsachen (f : Versagungsfakten) : Bool :=
 
 /-- Die **feststehenden** Versagungsgründe des § 14 Abs 1 aus Tatsachen (Z 1; Z 3, 4, 5 nur bei tragfähiger Prognose `ja`), ohne Z 2
     (Wertung, siehe `versagungZ2W`). Bei offener Prognose fehlen Z 3 bis 5 in dieser Liste; ob ein Grund vorliegt, sagt dann
-    `versagungsgrundW` (`offen`), nie die Leerheit der Liste. -/
+    `versagungsgrundW` (`offen`), nie die Leerheit der Liste. Die Gründe als Paar (festgestellt, offen) liefert `gruendeW`. -/
 def gruendeOhneZ2 (f : Versagungsfakten) : List Grund :=
   (if !f.identitaetNachgewiesen then [Grund.z1Identitaet] else []) ++
   (if f.mitwirkungVerweigert then [Grund.z1Mitwirkung] else []) ++
@@ -656,6 +668,209 @@ theorem prognose_offen_beispiele :
     versagungsgrundW { z3Sonstige := true, prognoseTragfaehig := .nein, freizuegigkeitBeschraenkt := true } = .offen ∧
     versagungsgrundW { z3Sonstige := true, prognoseTragfaehig := .nein, freizuegigkeitBeschraenkt := true,
                        versagungErforderlich := .nein } = .nein := by
+  decide
+
+/-! ## Die Gründe als Liste `(festgestellt, offen)` (Paket F2, Bericht A1, Issue #837) -/
+
+/-- Alle Versagungsgründe des § 14 Abs 1 in der Reihenfolge des Gesetzes. -/
+def alleGruende : List Grund := [.z1Identitaet, .z1Mitwirkung, .z2Freizuegigkeit, .z3, .z4, .z5]
+
+/-- Jeder Grund steht in `alleGruende`. -/
+theorem mem_alleGruende (g : Grund) : g ∈ alleGruende := by
+  cases g <;> simp [alleGruende]
+
+/-- Liegt der Versagungsgrund `g` vor (§ 14 Abs 1)? Z 1 sind Tatsachen, Z 2 ist die Wertung `versagungZ2W` (Freizügigkeit beschränkt und
+    Versagung erforderlich), Z 3 bis 5 sind Tatsachen mit der Wertung der Prognose (Kleene-`und`: ohne Tatsachen `nein`, auch bei offener
+    Prognose). -/
+def grundVorliegtW (f : Versagungsfakten) : Grund → Wertung
+  | .z1Identitaet => Wertung.ofBool !f.identitaetNachgewiesen
+  | .z1Mitwirkung => Wertung.ofBool f.mitwirkungVerweigert
+  | .z2Freizuegigkeit => versagungZ2W f
+  | .z3 => Wertung.und (Wertung.ofBool (z3LitA f || f.z3Sonstige)) f.prognoseTragfaehig
+  | .z4 => Wertung.und (Wertung.ofBool f.z4Sicherheit) f.prognoseTragfaehig
+  | .z5 => Wertung.und (Wertung.ofBool f.z5Organisation) f.prognoseTragfaehig
+
+/-- **Die Gründe als Paar `(festgestellt, offen)` (Paket F2):** Die festgestellten Versagungsgründe (`ja`) und die offenen (`offen`),
+    jeweils in der Reihenfolge des Gesetzes. Anders als `gruendeOhneZ2` enthält das Paar Z 2 und die Gründe Z 3 bis 5 bei offener Prognose
+    (als offen). Ändert kein bestehendes Ergebnis. -/
+def gruendeW (f : Versagungsfakten) : List Grund × List Grund :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen alleGruende grundVorliegtW f
+
+/-- **Satz (festgestellte Gründe):** Ein Grund steht fest genau dann, wenn er in `gruendeOhneZ2` steht oder Z 2 ist und `versagungZ2W`
+    `ja` ist. -/
+theorem gruendeW_fest_gdw (f : Versagungsfakten) (g : Grund) :
+    g ∈ (gruendeW f).1 ↔ g ∈ gruendeOhneZ2 f ∨ (g = .z2Freizuegigkeit ∧ versagungZ2W f = .ja) := by
+  unfold gruendeW
+  rw [Grundlagen.WertungSchnittstelle.mem_gruendeFestOffen_fest]
+  simp only [mem_alleGruende, true_and]
+  cases g
+  · cases hi : f.identitaetNachgewiesen <;> simp [grundVorliegtW, gruendeOhneZ2, hi, Wertung.ofBool]
+  · cases hm : f.mitwirkungVerweigert <;> simp [grundVorliegtW, gruendeOhneZ2, hm, Wertung.ofBool]
+  · simp [grundVorliegtW, gruendeOhneZ2]
+  · cases hp : f.prognoseTragfaehig <;> cases hl : z3LitA f <;> cases hs : f.z3Sonstige <;>
+      simp [grundVorliegtW, gruendeOhneZ2, z3Feststehend, hp, hl, hs, Wertung.und, Wertung.ofBool]
+  · cases hp : f.prognoseTragfaehig <;> cases hz : f.z4Sicherheit <;>
+      simp [grundVorliegtW, gruendeOhneZ2, hp, hz, Wertung.und, Wertung.ofBool]
+  · cases hp : f.prognoseTragfaehig <;> cases hz : f.z5Organisation <;>
+      simp [grundVorliegtW, gruendeOhneZ2, hp, hz, Wertung.und, Wertung.ofBool]
+
+/-- **Satz (offene Gründe):** Ein Grund ist offen genau dann, wenn er Z 2 ist und `versagungZ2W` `offen` ist, oder Z 3, Z 4 oder Z 5 ist,
+    Tatsachen dafür vorliegen und die Prognose `offen` ist. -/
+theorem gruendeW_offen_gdw (f : Versagungsfakten) (g : Grund) :
+    g ∈ (gruendeW f).2 ↔
+      ((g = .z2Freizuegigkeit ∧ versagungZ2W f = .offen) ∨
+        (g = .z3 ∧ (z3LitA f || f.z3Sonstige) = true ∧ f.prognoseTragfaehig = .offen) ∨
+        (g = .z4 ∧ f.z4Sicherheit = true ∧ f.prognoseTragfaehig = .offen) ∨
+        (g = .z5 ∧ f.z5Organisation = true ∧ f.prognoseTragfaehig = .offen)) := by
+  unfold gruendeW
+  rw [Grundlagen.WertungSchnittstelle.mem_gruendeFestOffen_offen]
+  simp only [mem_alleGruende, true_and]
+  cases g
+  · cases hi : f.identitaetNachgewiesen <;> simp [grundVorliegtW, hi, Wertung.ofBool]
+  · cases hm : f.mitwirkungVerweigert <;> simp [grundVorliegtW, hm, Wertung.ofBool]
+  · simp [grundVorliegtW]
+  · cases hp : f.prognoseTragfaehig <;> cases hl : z3LitA f <;> cases hs : f.z3Sonstige <;>
+      simp [grundVorliegtW, hp, hl, hs, Wertung.und, Wertung.ofBool]
+  · cases hp : f.prognoseTragfaehig <;> cases hz : f.z4Sicherheit <;>
+      simp [grundVorliegtW, hp, hz, Wertung.und, Wertung.ofBool]
+  · cases hp : f.prognoseTragfaehig <;> cases hz : f.z5Organisation <;>
+      simp [grundVorliegtW, hp, hz, Wertung.und, Wertung.ofBool]
+
+/-- **Satz (Sicht und Paar):** `versagungsgrundW` ist `ja` genau dann, wenn ein Grund festgestellt ist, `nein`, wenn weder ein Grund
+    festgestellt noch einer offen ist, und `offen`, wenn keiner festgestellt, aber einer offen ist. Die Leerheit von `gruendeOhneZ2`
+    allein sagt das nicht (sie lässt Z 2 und die offenen Gründe Z 3 bis 5 aus). -/
+theorem versagungsgrundW_ja_gdw (f : Versagungsfakten) :
+    (versagungsgrundW f = .ja ↔ (gruendeW f).1 ≠ []) ∧
+    (versagungsgrundW f = .nein ↔ (gruendeW f).1 = [] ∧ (gruendeW f).2 = []) ∧
+    (versagungsgrundW f = .offen ↔ (gruendeW f).1 = [] ∧ (gruendeW f).2 ≠ []) := by
+  unfold gruendeW
+  simp only [ne_eq, Grundlagen.WertungSchnittstelle.gruendeFestOffen_fest_leer,
+    Grundlagen.WertungSchnittstelle.gruendeFestOffen_offen_leer, alleGruende]
+  unfold versagungsgrundW versagungZ2W z3bis5W z3bis5Tatsachen z1Tatsache
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, grundVorliegtW, versagungZ2W]
+  generalize (z3LitA f || f.z3Sonstige) = A
+  cases f.prognoseTragfaehig <;> cases f.versagungErforderlich <;> cases f.identitaetNachgewiesen <;>
+    cases f.mitwirkungVerweigert <;> cases A <;> cases f.z4Sicherheit <;> cases f.z5Organisation <;>
+    cases f.freizuegigkeitBeschraenkt <;> simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- Hilfssatz: Die Prognose als Wertung der Tatsachen ist monoton. -/
+theorem prognose_monoton : Grundlagen.WertungSchnittstelle.Monoton (fun f : Versagungsfakten => f.prognoseTragfaehig) := by
+  rintro f _ ⟨w, v, rfl, _, hv⟩; exact hv
+
+/-- Hilfssatz: Die Prognose als Wertung der Tatsachen ist exakt: Ist sie offen, gibt es Verfeinerungen mit `ja` und mit `nein`. -/
+theorem prognose_exakt : Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => f.prognoseTragfaehig) := by
+  intro f ho
+  have h : f.prognoseTragfaehig = .offen := Decidable.of_not_not ho
+  exact ⟨{ f with prognoseTragfaehig := .ja }, { f with prognoseTragfaehig := .nein },
+    ⟨f.versagungErforderlich, .ja, rfl, Wertung.verfeinert_refl _, by rw [h]; exact Wertung.offen_verfeinert _⟩,
+    ⟨f.versagungErforderlich, .nein, rfl, Wertung.verfeinert_refl _, by rw [h]; exact Wertung.offen_verfeinert _⟩,
+    by show Wertung.ja ≠ Wertung.offen; decide, by show Wertung.nein ≠ Wertung.offen; decide,
+    by show ¬ (Wertung.ja = Wertung.offen ∨ Wertung.ja = Wertung.nein); decide⟩
+
+/-- Hilfssatz: Die Erforderlichkeit als Wertung der Tatsachen ist monoton. -/
+theorem erforderlich_monoton : Grundlagen.WertungSchnittstelle.Monoton (fun f : Versagungsfakten => f.versagungErforderlich) := by
+  rintro f _ ⟨w, v, rfl, hw, _⟩; exact hw
+
+/-- Hilfssatz: Die Erforderlichkeit als Wertung der Tatsachen ist exakt. -/
+theorem erforderlich_exakt : Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => f.versagungErforderlich) := by
+  intro f ho
+  have h : f.versagungErforderlich = .offen := Decidable.of_not_not ho
+  exact ⟨{ f with versagungErforderlich := .ja }, { f with versagungErforderlich := .nein },
+    ⟨.ja, f.prognoseTragfaehig, rfl, by rw [h]; exact Wertung.offen_verfeinert _, Wertung.verfeinert_refl _⟩,
+    ⟨.nein, f.prognoseTragfaehig, rfl, by rw [h]; exact Wertung.offen_verfeinert _, Wertung.verfeinert_refl _⟩,
+    by show Wertung.ja ≠ Wertung.offen; decide, by show Wertung.nein ≠ Wertung.offen; decide,
+    by show ¬ (Wertung.ja = Wertung.offen ∨ Wertung.ja = Wertung.nein); decide⟩
+
+/-- Hilfssatz: Jeder einzelne Grund ist monoton und exakt: Z 1 ist eine Tatsache (nie offen); Z 2 hängt allein an der Erforderlichkeit,
+    Z 3 bis 5 allein an der Prognose (aus `Monoton.ofBool_und_fest` und `Exakt.ofBool_und_fest`). -/
+theorem grundVorliegtW_monoton_exakt (g : Grund) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun f : Versagungsfakten => grundVorliegtW f g) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => grundVorliegtW f g) := by
+  have hfest : ∀ b : Versagungsfakten → Bool, (∀ f f' : Versagungsfakten,
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f' → b f' = b f) →
+      Grundlagen.WertungSchnittstelle.Monoton (fun f : Versagungsfakten => Wertung.ofBool (b f)) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => Wertung.ofBool (b f)) := by
+    intro b hb
+    refine ⟨fun f f' h => ?_, fun f ho => ?_⟩
+    · show Wertung.Verfeinert (Wertung.ofBool (b f)) (Wertung.ofBool (b f'))
+      rw [hb f f' h]; exact Wertung.verfeinert_refl _
+    · exfalso; apply ho
+      show Wertung.ofBool (b f) ≠ .offen
+      cases b f <;> simp [Wertung.ofBool]
+  have hinv : ∀ f f' : Versagungsfakten, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f' →
+      f'.identitaetNachgewiesen = f.identitaetNachgewiesen ∧ f'.mitwirkungVerweigert = f.mitwirkungVerweigert ∧
+      f'.freizuegigkeitBeschraenkt = f.freizuegigkeitBeschraenkt ∧ (z3LitA f' || f'.z3Sonstige) = (z3LitA f || f.z3Sonstige) ∧
+      f'.z4Sicherheit = f.z4Sicherheit ∧ f'.z5Organisation = f.z5Organisation := by
+    rintro f _ ⟨w, v, rfl, _, _⟩; exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  cases g
+  · exact hfest (fun f => !f.identitaetNachgewiesen) (fun f f' h => by rw [(hinv f f' h).1])
+  · exact hfest (fun f => f.mitwirkungVerweigert) (fun f f' h => (hinv f f' h).2.1)
+  · exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (fun f : Versagungsfakten => f.freizuegigkeitBeschraenkt)
+        (fun f f' h => (hinv f f' h).2.2.1) erforderlich_monoton,
+      Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (fun f : Versagungsfakten => f.freizuegigkeitBeschraenkt)
+        (fun f f' h => (hinv f f' h).2.2.1) erforderlich_exakt⟩
+  · exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (fun f : Versagungsfakten => z3LitA f || f.z3Sonstige)
+        (fun f f' h => (hinv f f' h).2.2.2.1) prognose_monoton,
+      Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (fun f : Versagungsfakten => z3LitA f || f.z3Sonstige)
+        (fun f f' h => (hinv f f' h).2.2.2.1) prognose_exakt⟩
+  · exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (fun f : Versagungsfakten => f.z4Sicherheit)
+        (fun f f' h => (hinv f f' h).2.2.2.2.1) prognose_monoton,
+      Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (fun f : Versagungsfakten => f.z4Sicherheit)
+        (fun f f' h => (hinv f f' h).2.2.2.2.1) prognose_exakt⟩
+  · exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (fun f : Versagungsfakten => f.z5Organisation)
+        (fun f f' h => (hinv f f' h).2.2.2.2.2) prognose_monoton,
+      Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (fun f : Versagungsfakten => f.z5Organisation)
+        (fun f f' h => (hinv f f' h).2.2.2.2.2) prognose_exakt⟩
+
+/-- **Satz (Monotonie der Gründe als Paar):** Entscheidet man die Erforderlichkeit und die Prognose, wächst die Liste der festgestellten
+    Gründe, jeder neu festgestellte Grund war offen, und die Liste der offenen Gründe schrumpft. -/
+theorem gruendeW_monoton {f f' : Versagungsfakten} (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f')
+    (g : Grund) :
+    (g ∈ (gruendeW f).1 → g ∈ (gruendeW f').1) ∧
+    (g ∈ (gruendeW f').1 → g ∈ (gruendeW f).1 ∨ g ∈ (gruendeW f).2) ∧
+    (g ∈ (gruendeW f').2 → g ∈ (gruendeW f).2) :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen_monoton alleGruende grundVorliegtW
+    (fun g => (grundVorliegtW_monoton_exakt g).1) h g
+
+/-- **Satz (Exaktheit der Gründe als Paar):** Ist ein Grund offen, gibt es zwei Verfeinerungen: in der einen steht er fest, in der
+    anderen liegt er nicht vor (er steht in keiner der beiden Listen). -/
+theorem gruendeW_exakt {f : Versagungsfakten} {g : Grund} (h : g ∈ (gruendeW f).2) :
+    ∃ f1 f2 : Versagungsfakten, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f1 ∧
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f2 ∧ g ∈ (gruendeW f1).1 ∧
+      g ∉ (gruendeW f2).1 ∧ g ∉ (gruendeW f2).2 :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen_exakt alleGruende grundVorliegtW
+    (fun g => (grundVorliegtW_monoton_exakt g).2) h
+
+/-- **Satz (offen, wenn zwei Verfeinerungen verschieden ausgehen):** Steht ein Grund in einer Verfeinerung fest, in einer anderen nicht,
+    ist er offen (die Umkehrung von `gruendeW_exakt`). -/
+theorem gruendeW_offen_von_zwei {f f1 f2 : Versagungsfakten} {g : Grund}
+    (h1 : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f1)
+    (h2 : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f2)
+    (hf1 : g ∈ (gruendeW f1).1) (hf2 : g ∉ (gruendeW f2).1) : g ∈ (gruendeW f).2 :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen_offen_von_zwei alleGruende grundVorliegtW
+    (fun g => (grundVorliegtW_monoton_exakt g).1) h1 h2 hf1 hf2
+
+/-- **Beispiel (die Gründe als Paar, jeder Ausgang):** Ohne Tatsachen (Voreinstellung): keine Gründe, `versagungsgrundW` ist `nein`.
+    Bei beschränkter Freizügigkeit und offener Erforderlichkeit ist Z 2 offen (`offen`); mit `ja` steht Z 2 fest, mit `nein` fehlt er.
+    Mit einer Tatsache für Z 3 und offener Prognose ist Z 3 offen, mit `ja` steht er fest, mit `nein` fehlt er. Ein feststehender Grund
+    (Z 1) schlägt die offenen Gründe: `versagungsgrundW` ist `ja`, die zweite Liste bleibt gefüllt (`gruendeOhneZ2` allein zeigte nur
+    Z 1 und ließe Z 2 und Z 3 aus). -/
+theorem gruendeW_beispiele :
+    gruendeW {} = ([], []) ∧
+    gruendeW { freizuegigkeitBeschraenkt := true } = ([], [.z2Freizuegigkeit]) ∧
+    versagungsgrundW { freizuegigkeitBeschraenkt := true } = .offen ∧
+    gruendeW { freizuegigkeitBeschraenkt := true, versagungErforderlich := .ja } = ([.z2Freizuegigkeit], []) ∧
+    gruendeW { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein } = ([], []) ∧
+    gruendeW { z3Sonstige := true } = ([], [.z3]) ∧
+    gruendeW { z3Sonstige := true, prognoseTragfaehig := .ja } = ([.z3], []) ∧
+    gruendeW { z3Sonstige := true, prognoseTragfaehig := .nein } = ([], []) ∧
+    gruendeW { z3Sonstige := true, z4Sicherheit := true, z5Organisation := true } = ([], [.z3, .z4, .z5]) ∧
+    gruendeW { identitaetNachgewiesen := false, freizuegigkeitBeschraenkt := true, z3Sonstige := true } =
+      ([.z1Identitaet], [.z2Freizuegigkeit, .z3]) ∧
+    versagungsgrundW { identitaetNachgewiesen := false, freizuegigkeitBeschraenkt := true, z3Sonstige := true } = .ja ∧
+    gruendeW { identitaetNachgewiesen := false, mitwirkungVerweigert := true, freizuegigkeitBeschraenkt := true,
+               versagungErforderlich := .ja, z4Sicherheit := true, prognoseTragfaehig := .ja } =
+      ([.z1Identitaet, .z1Mitwirkung, .z2Freizuegigkeit, .z4], []) := by
   decide
 
 end AustrianLawLean.PassG.Versagung

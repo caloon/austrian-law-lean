@@ -100,6 +100,15 @@ landtag-noe.at ist nicht freigegeben) nicht gelesen.
   ebenfalls unbestimmte Rechtsbegriffe („unzumutbare Belastung“, „nicht zugemutet“); sie bleiben hier Tatsachen-Parameter mit
   Voreinstellung `false` und sind in der Kandidatenliste von AP 209c.
 
+**Sicht ohne Grund `verpflichtetW` (Paket F2, `verpflichtetW_ja_gdw`, `verpflichtetW_monoton_exakt`, `verpflichtetW_beispiele`):**
+Neben `status` gibt es die Antwort auf die Frage, ob das Kind zum Kindergartenbesuch verpflichtet ist, als `Wertung`: `ja` genau bei
+`Status.verpflichtet`, `nein` bei allen entschiedenen Ausgängen außer `Status.verpflichtet` und auch dort, wo `status`
+`Status.ausnahmeOffen` sagt, aber in beiden Verfeinerungen nicht verpflichtet ist (offene Gefährdung bei gegebener Entfernung: Z 3 gegen
+Z 4); `offen` nur, wenn die Antwort an der Wertung der Z 3 hängt. Im Gitter des Pakets (ein Kind vom 15. März 2021 in den Jahren 2025 bis
+2027, zwei Werte je für Hauptwohnsitz, vorzeitige Volksschule, medizinische Gründe und Entfernung, drei für die Gefährdung: 144 Eingaben) ist
+`status` in 2 Fällen `Status.ausnahmeOffen`; in 1 davon (Entfernung gegeben) ist die Sicht `nein`, im anderen `offen`. Bestehende Ergebnisse ändern
+sich nicht. Regel dazu: AGENTS.md 3.2.
+
 **Annahmen:** (1) Kindergartenjahre werden mit dem Kalenderjahr bezeichnet, in dem sie im September
 beginnen („Jahr 2026“ ist das Kindergartenjahr 2026/27); innerhalb des Jahres wird nicht auf den
 ersten Montag im September oder den Beginn der Hauptferien geschaut. (2) Der fünfte Geburtstag ist
@@ -230,7 +239,7 @@ inductive Status where
       verpflichtet. Weder „verpflichtet“ noch „keine Pflicht“; wer den Status als Bool `status = .verpflichtet` weitergibt
       (etwa an `Strafe.beurteile`), darf dies bei `Status.ausnahmeOffen` nicht als „nicht verpflichtet“ lesen. Bewusst grob: Ist zugleich
       Z 4 gegeben, ist das Kind in beiden Verfeinerungen ausgenommen (Z 3 gegen Z 4), das Ergebnis bleibt `Status.ausnahmeOffen`, weil
-      sich der Grund unterscheidet. -/
+      sich der Grund unterscheidet (die Sicht `verpflichtetW` sagt dort `nein`). -/
   | ausnahmeOffen
   deriving DecidableEq, Repr
 
@@ -562,6 +571,86 @@ example :
     Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } = false ∧
     Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, vorzeitigVolksschule := true } = false ∧
     Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, medizinisch := true } = false := by
+  decide
+
+/-! ## Sicht ohne Grund: Ist das Kind verpflichtet? (Paket F2, Bericht A1) -/
+
+/-- Hilfsdefinition: Die feststehenden Tatsachen, unter denen das Kind im Jahr `y` überhaupt verpflichtet sein kann: Hauptwohnsitz,
+    im Pflichtalter, noch nicht schulpflichtig, weder Z 1 noch Z 2 noch Z 4 (Entfernung). Eine Tatsache des Kindes, unabhängig von
+    der Wertung der Z 3. -/
+def verpflichtbar (y : Nat) (k : Kind) : Bool :=
+  k.hauptwohnsitzNoe && !decide (schulbeginnJahr k.geb ≤ y) && !decide (y < ersterPflichtjahr k.geb) &&
+    !k.vorzeitigVolksschule && !k.medizinisch && !k.entfernung
+
+/-- **Sicht `…W` neben `status` (Paket F2):** Ist das Kind im Kindergartenjahr `y` zum Kindergartenbesuch verpflichtet (§ 19a Abs 1 und 3)?
+    `ja` genau bei `Status.verpflichtet`, `nein` bei jedem entschiedenen Status außer `verpflichtet` und auch bei
+    `Status.ausnahmeOffen`, wenn Z 4 (Entfernung) feststeht (in beiden Verfeinerungen der Wertung der Z 3 ausgenommen), `offen` nur, wenn die
+    Antwort an der Gefährdung (Z 3) hängt. Ändert kein bestehendes Ergebnis; Kleene-`und` aus der festen Tatsache `verpflichtbar` und
+    der Verneinung der Wertung. -/
+def verpflichtetW (y : Nat) (k : Kind) : Wertung :=
+  Wertung.und (Wertung.ofBool (verpflichtbar y k)) (Wertung.nicht k.gefaehrdung)
+
+/-- **Satz (Sicht und Status):** `verpflichtetW` ist `ja` genau dann, wenn der Status `verpflichtet` ist. -/
+theorem verpflichtetW_ja_gdw (y : Nat) (k : Kind) : verpflichtetW y k = .ja ↔ status k y = .verpflichtet := by
+  unfold verpflichtetW verpflichtbar status Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+  cases hh : k.hauptwohnsitzNoe <;> cases hv : k.vorzeitigVolksschule <;> cases hm : k.medizinisch <;>
+    cases hg : k.gefaehrdung <;> cases hn : k.entfernung <;>
+    by_cases h2 : schulbeginnJahr k.geb ≤ y <;> by_cases h3 : y < ersterPflichtjahr k.geb <;>
+    simp [Wertung.und, Wertung.ofBool, Wertung.nicht, h2, h3]
+
+/-- **Satz (die Sicht ist nie gröber als der Status):** Ist `verpflichtetW` offen, ist der Status `Status.ausnahmeOffen`. Wo der Status
+    entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei `verpflichtet`, nach `verpflichtetW_ja_gdw`). -/
+theorem verpflichtetW_offen_dann_ausnahmeOffen (y : Nat) (k : Kind) (h : verpflichtetW y k = .offen) :
+    status k y = .ausnahmeOffen := by
+  revert h
+  unfold verpflichtetW verpflichtbar status Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+  cases hh : k.hauptwohnsitzNoe <;> cases hv : k.vorzeitigVolksschule <;> cases hm : k.medizinisch <;>
+    cases hg : k.gefaehrdung <;> cases hn : k.entfernung <;>
+    by_cases h2 : schulbeginnJahr k.geb ≤ y <;> by_cases h3 : y < ersterPflichtjahr k.geb <;>
+    simp [Wertung.und, Wertung.ofBool, Wertung.nicht, h2, h3]
+
+/-- **Satz (Monotonie und Exaktheit, `verpflichtetW`, Schnittstelle):** Entscheidet man die Gefährdung, verfeinert sich die Sicht, und
+    sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus
+    `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest` und `Exakt.nicht`: Die Wertung geht höchstens einmal ein. -/
+theorem verpflichtetW_monoton_exakt (y : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (verpflichtetW y) ∧ Grundlagen.WertungSchnittstelle.Exakt (verpflichtetW y) := by
+  have hb : ∀ k k' : Kind, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert k k' →
+      verpflichtbar y k' = verpflichtbar y k := by
+    rintro k _ ⟨w, rfl, _⟩; rfl
+  have hm : Grundlagen.WertungSchnittstelle.Monoton (fun k : Kind => Wertung.nicht k.gefaehrdung) := by
+    rintro k _ ⟨w, rfl, hw⟩; exact Wertung.nicht_mono hw
+  have he : Grundlagen.WertungSchnittstelle.Exakt (fun k : Kind => Wertung.nicht k.gefaehrdung) :=
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt (g := fun (_ : Kind) (c : Wertung) => Wertung.nicht c)
+      (r := fun (k : Kind) => k.gefaehrdung) (fun _ => Grundlagen.WertungSchnittstelle.Exakt.nicht
+        Grundlagen.WertungSchnittstelle.exakt_wertung) (fun _ _ _ => rfl)
+      (fun k c h => ⟨{ k with gefaehrdung := c }, ⟨c, rfl, h⟩, rfl⟩)
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (verpflichtbar y) hb hm,
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (verpflichtbar y) hb he⟩
+
+/-- **Satz (Monotonie, `verpflichtetW`):** Aus `verpflichtetW_monoton_exakt`. -/
+theorem verpflichtetW_monoton (y : Nat) : Grundlagen.WertungSchnittstelle.Monoton (verpflichtetW y) :=
+  (verpflichtetW_monoton_exakt y).1
+
+/-- **Satz (Exaktheit, `verpflichtetW`):** Aus `verpflichtetW_monoton_exakt`. -/
+theorem verpflichtetW_exakt (y : Nat) : Grundlagen.WertungSchnittstelle.Exakt (verpflichtetW y) :=
+  (verpflichtetW_monoton_exakt y).2
+
+/-- **Beispiel (Sicht `verpflichtetW`, jeder Ausgang):** Kind vom 15. März 2021 im Jahr 2026: Mit `nein` bei der Gefährdung ist es
+    `ja`, mit `ja` `nein`, mit der Voreinstellung (offen) `offen`, wie `status`. Bei offener Gefährdung und gegebener Entfernung ist
+    `status` `Status.ausnahmeOffen`, die Sicht aber `nein` (in beiden Verfeinerungen ist das Kind nicht verpflichtet: Z 3 gegen Z 4).
+    Feststehendes: kein Hauptwohnsitz, noch nicht im Pflichtalter, schon schulpflichtig, Z 1, Z 2: `nein`. -/
+theorem verpflichtetW_beispiele :
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } = .ja ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, gefaehrdung := .ja } = .nein ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩ } = .offen ∧
+    status { geb := ⟨2021, 3, 15⟩, entfernung := true } 2026 = .ausnahmeOffen ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, entfernung := true } = .nein ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein, entfernung := true } = .nein ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, hauptwohnsitzNoe := false } = .nein ∧
+    verpflichtetW 2025 { geb := ⟨2021, 3, 15⟩ } = .nein ∧
+    verpflichtetW 2027 { geb := ⟨2021, 3, 15⟩ } = .nein ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, vorzeitigVolksschule := true } = .nein ∧
+    verpflichtetW 2026 { geb := ⟨2021, 3, 15⟩, medizinisch := true } = .nein := by
   decide
 
 end AustrianLawLean.NOeKGG.Pflichtjahr

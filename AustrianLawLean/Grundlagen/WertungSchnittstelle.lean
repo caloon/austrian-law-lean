@@ -44,7 +44,10 @@ in eigener Form bewiesen (`DSG.Grundrecht.interesseBesteht_exakt`, `IFG.Geheimha
   `Exakt.prod_oder` (zwei exakte Teile über getrennten Eingaben); `Exakt.fst` und `Exakt.snd` (ein Teil sieht nur eine
   Komponente des Paares); `Exakt.zerlegt` und `Monoton.zerlegt` (ein Ergebnis `g a (r a)`, in das die
   Wertungen nur über `r` eingehen); `flach_monoton_exakt` (ein flacher Ergebnistyp, der aus einer exakten Wertung `W` und zwei
-  Zweigen `X`, `Y` gebildet wird). Beispiele stehen in dieser Datei für `Exakt.nicht`, `Exakt.ofBool_und`, `Exakt.ofBool_oder`,
+  Zweigen `X`, `Y` gebildet wird); `gruendeFestOffen` (die Gründe eines Ergebnisses als Liste `(festgestellt, offen)`, aus einer
+  Wertung je Grund, mit `gruendeFestOffen_monoton`, `gruendeFestOffen_exakt` und `gruendeFestOffen_offen_von_zwei`, dazu die Gegenbeispiele
+  `gruendeFestOffen_braucht_monoton` und `gruendeFestOffen_braucht_exakt`; Paket F2,
+  `NOeJagdG.Jagdkarte.gruendeW`, `PassG.Versagung.gruendeW`). Beispiele stehen in dieser Datei für `Exakt.nicht`, `Exakt.ofBool_und`, `Exakt.ofBool_oder`,
   `Exakt.prod_und`, `Exakt.fst`, `Exakt.snd` und `flach_monoton_exakt` (`beispiel_kombinatoren`, `beispiel_ofBool_und`,
   `beispiel_projektion`, `beispiel_flach`); `Exakt.prod_oder`, `Exakt.zerlegt` und `Monoton.zerlegt` zeigen die Fach-Module
   (etwa `PRG.Gewaehrleistung.ersatz_monoton_exakt`).
@@ -695,6 +698,128 @@ theorem beispiel_ofBool_und :
     Exakt (fun w : Wertung => Wertung.und (Wertung.ofBool true) w) ∧ Exakt (fun w : Wertung => Wertung.und (Wertung.ofBool false) w) ∧
     Wertung.und (Wertung.ofBool true) .offen = .offen ∧ Wertung.und (Wertung.ofBool false) .offen = .nein :=
   ⟨Exakt.ofBool_und true exakt_wertung, Exakt.ofBool_und false exakt_wertung, by decide, by decide⟩
+
+/-! ## Gründe als Liste (festgestellt, offen) -/
+
+/-- **Gründe als Liste `(festgestellt, offen)` (Paket F2, Bericht A1):** Zu einer Liste `alle` von Gründen und einer Wertung
+    `w a g` je Eingabe `a` und Grund `g` (die Antwort auf die Frage, ob der Grund vorliegt) die Gründe, die feststehen (`ja`, erste Liste), und die Gründe, die
+    offen sind (`offen`, zweite Liste); ein Grund mit `nein` steht in keiner. -/
+def gruendeFestOffen {α γ : Type} (alle : List γ) (w : α → γ → Wertung) (a : α) : List γ × List γ :=
+  (alle.filter fun g => w a g == .ja, alle.filter fun g => w a g == .offen)
+
+/-- **Satz (Zugehörigkeit, festgestellt):** Ein Grund steht in der ersten Liste genau dann, wenn er in `alle` steht und die Wertung `ja`
+    ist. -/
+theorem mem_gruendeFestOffen_fest {α γ : Type} (alle : List γ) (w : α → γ → Wertung) (a : α) (g : γ) :
+    g ∈ (gruendeFestOffen alle w a).1 ↔ g ∈ alle ∧ w a g = .ja := by
+  simp [gruendeFestOffen]
+
+/-- **Satz (Zugehörigkeit, offen):** Ein Grund steht in der zweiten Liste genau dann, wenn er in `alle` steht und die Wertung `offen`
+    ist. -/
+theorem mem_gruendeFestOffen_offen {α γ : Type} (alle : List γ) (w : α → γ → Wertung) (a : α) (g : γ) :
+    g ∈ (gruendeFestOffen alle w a).2 ↔ g ∈ alle ∧ w a g = .offen := by
+  simp [gruendeFestOffen]
+
+/-- **Satz (Monotonie der Liste):** Ist jede Wertung `w · g` monoton, wächst bei Verfeinerung die Liste der festgestellten Gründe, jeder neu
+    festgestellte Grund war offen, und die Liste der offenen Gründe schrumpft. -/
+theorem gruendeFestOffen_monoton {α γ : Type} [Verfeinerbar α] (alle : List γ) (w : α → γ → Wertung)
+    (hw : ∀ g, Monoton (fun a => w a g)) {a a' : α} (h : Verfeinert a a') (g : γ) :
+    (g ∈ (gruendeFestOffen alle w a).1 → g ∈ (gruendeFestOffen alle w a').1) ∧
+    (g ∈ (gruendeFestOffen alle w a').1 → g ∈ (gruendeFestOffen alle w a).1 ∨ g ∈ (gruendeFestOffen alle w a).2) ∧
+    (g ∈ (gruendeFestOffen alle w a').2 → g ∈ (gruendeFestOffen alle w a).2) := by
+  simp only [mem_gruendeFestOffen_fest, mem_gruendeFestOffen_offen]
+  have hv : Wertung.Verfeinert (w a g) (w a' g) := hw g a a' h
+  refine ⟨fun ⟨hg, hj⟩ => ⟨hg, ?_⟩, fun ⟨hg, hj⟩ => ?_, fun ⟨hg, ho⟩ => ⟨hg, ?_⟩⟩
+  · rw [← hj]; exact (Wertung.gleich_wenn_bestimmt hv (by simp [hj])).symm
+  · cases hx : w a g
+    · exact Or.inl ⟨hg, rfl⟩
+    · exfalso; rw [hx] at hv; simp [Wertung.Verfeinert] at hv; rw [← hv] at hj; exact absurd hj (by decide)
+    · exact Or.inr ⟨hg, rfl⟩
+  · cases hx : w a g
+    · exfalso; rw [hx] at hv; simp [Wertung.Verfeinert] at hv; rw [← hv] at ho; exact absurd ho (by decide)
+    · exfalso; rw [hx] at hv; simp [Wertung.Verfeinert] at hv; rw [← hv] at ho; exact absurd ho (by decide)
+    · rfl
+
+/-- **Satz (Exaktheit der Liste):** Ist jede Wertung `w · g` exakt, gibt es zu jedem offenen Grund zwei Verfeinerungen: in der einen steht er
+    fest, in der anderen liegt er nicht vor (er steht in keiner der beiden Listen). -/
+theorem gruendeFestOffen_exakt {α γ : Type} [Verfeinerbar α] (alle : List γ) (w : α → γ → Wertung)
+    (he : ∀ g, Exakt (fun a => w a g)) {a : α} {g : γ} (h : g ∈ (gruendeFestOffen alle w a).2) :
+    ∃ a1 a2 : α, Verfeinert a a1 ∧ Verfeinert a a2 ∧ g ∈ (gruendeFestOffen alle w a1).1 ∧
+      g ∉ (gruendeFestOffen alle w a2).1 ∧ g ∉ (gruendeFestOffen alle w a2).2 := by
+  rw [mem_gruendeFestOffen_offen] at h
+  obtain ⟨aj, an, hj, hn, ej, en⟩ := Exakt.ja_nein (he g) (a := a) h.2
+  refine ⟨aj, an, hj, hn, ?_, ?_, ?_⟩
+  · rw [mem_gruendeFestOffen_fest]; exact ⟨h.1, ej⟩
+  · rw [mem_gruendeFestOffen_fest]; intro hh; rw [en] at hh; exact absurd hh.2 (by decide)
+  · rw [mem_gruendeFestOffen_offen]; intro hh; rw [en] at hh; exact absurd hh.2 (by decide)
+
+/-- **Satz (offen, wenn zwei Verfeinerungen verschieden ausgehen):** Ist jede Wertung `w · g` monoton und steht ein Grund in einer
+    Verfeinerung fest, in einer anderen aber nicht, ist er in der Eingabe offen (die Umkehrung von `gruendeFestOffen_exakt`). -/
+theorem gruendeFestOffen_offen_von_zwei {α γ : Type} [Verfeinerbar α] (alle : List γ) (w : α → γ → Wertung)
+    (hm : ∀ g, Monoton (fun a => w a g)) {a a1 a2 : α} {g : γ} (h1 : Verfeinert a a1) (h2 : Verfeinert a a2)
+    (hf1 : g ∈ (gruendeFestOffen alle w a1).1) (hf2 : g ∉ (gruendeFestOffen alle w a2).1) :
+    g ∈ (gruendeFestOffen alle w a).2 := by
+  rw [mem_gruendeFestOffen_fest] at hf1 hf2
+  rw [mem_gruendeFestOffen_offen]
+  refine ⟨hf1.1, Classical.byContradiction fun hne => ?_⟩
+  have hb1 := Monoton.bestimmt_bleibt wertung_maximal (hm g) h1 (show Entschieden (w a g) from hne)
+  have hb2 := Monoton.bestimmt_bleibt wertung_maximal (hm g) h2 (show Entschieden (w a g) from hne)
+  exact hf2 ⟨hf1.1, hb2.trans (hb1.symm.trans hf1.2)⟩
+
+/-- **Gegenbeispiel (die Bedingung `Monoton` von `gruendeFestOffen_monoton` und `gruendeFestOffen_offen_von_zwei` ist nötig):** Die
+    Wertung `w a _ = (ja, wenn a = ja, sonst nein)` ist nicht monoton (bei `offen` ist sie `nein`, in der Verfeinerung `ja` aber `ja`):
+    Der Grund steht bei `ja` fest, bei `nein` nicht und bei `offen` weder fest noch offen. Weder wächst die Liste der festgestellten
+    Gründe nur um offene, noch ist ein Grund, der in einer Verfeinerung feststeht und in einer anderen nicht, in der Eingabe offen.
+    (Review Paket F2.) -/
+theorem gruendeFestOffen_braucht_monoton :
+    let w : Wertung → Nat → Wertung := fun a _ => if a = .ja then .ja else .nein
+    Verfeinert Wertung.offen Wertung.ja ∧ Verfeinert Wertung.offen Wertung.nein ∧
+    0 ∈ (gruendeFestOffen [0] w .ja).1 ∧ 0 ∉ (gruendeFestOffen [0] w .nein).1 ∧
+    0 ∉ (gruendeFestOffen [0] w .offen).1 ∧ 0 ∉ (gruendeFestOffen [0] w .offen).2 := by
+  refine ⟨Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, ?_⟩
+  decide
+
+/-- **Gegenbeispiel (die Bedingung `Exakt` von `gruendeFestOffen_exakt` ist nötig):** Ist die Wertung des Grundes die Konstante `offen`
+    (nicht exakt, `konstante_offen_nicht_exakt`), steht der Grund in der Liste der offenen Gründe, steht aber in keiner Verfeinerung
+    fest. (Review Paket F2.) -/
+theorem gruendeFestOffen_braucht_exakt :
+    let w : Wertung → Nat → Wertung := fun _ _ => .offen
+    0 ∈ (gruendeFestOffen [0] w .offen).2 ∧ ∀ a : Wertung, 0 ∉ (gruendeFestOffen [0] w a).1 := by
+  refine ⟨by decide, fun a => ?_⟩
+  simp [gruendeFestOffen]
+
+/-- **Satz (Leerheit, festgestellt):** Die Liste der festgestellten Gründe ist genau dann leer, wenn kein Grund `ja` ist. -/
+theorem gruendeFestOffen_fest_leer {α γ : Type} (alle : List γ) (w : α → γ → Wertung) (a : α) :
+    (gruendeFestOffen alle w a).1 = [] ↔ ∀ g ∈ alle, w a g ≠ .ja := by
+  rw [List.eq_nil_iff_forall_not_mem]
+  constructor
+  · intro h g hg hj
+    exact h g ((mem_gruendeFestOffen_fest alle w a g).2 ⟨hg, hj⟩)
+  · intro h g hg
+    obtain ⟨hg, hj⟩ := (mem_gruendeFestOffen_fest alle w a g).1 hg
+    exact h g hg hj
+
+/-- **Satz (Leerheit, offen):** Die Liste der offenen Gründe ist genau dann leer, wenn kein Grund `offen` ist. -/
+theorem gruendeFestOffen_offen_leer {α γ : Type} (alle : List γ) (w : α → γ → Wertung) (a : α) :
+    (gruendeFestOffen alle w a).2 = [] ↔ ∀ g ∈ alle, w a g ≠ .offen := by
+  rw [List.eq_nil_iff_forall_not_mem]
+  constructor
+  · intro h g hg hj
+    exact h g ((mem_gruendeFestOffen_offen alle w a g).2 ⟨hg, hj⟩)
+  · intro h g hg
+    obtain ⟨hg, hj⟩ := (mem_gruendeFestOffen_offen alle w a g).1 hg
+    exact h g hg hj
+
+/-- Beispiel (`gruendeFestOffen`): Drei Gründe, der erste hängt an der Eingabe (`w a 1 = a`), der zweite steht fest (`ja`), der dritte
+    liegt nie vor (`nein`). Bei offener Eingabe steht der zweite fest und der erste ist offen; mit `ja` stehen beide fest, mit
+    `nein` nur der zweite; der dritte steht nie in einer Liste. Die Wertung der Eingabe ist exakt und monoton
+    (`gruendeFestOffen_exakt`, `gruendeFestOffen_monoton`). -/
+theorem beispiel_gruende :
+    let w : Wertung → Nat → Wertung := fun a g => if g = 1 then a else if g = 2 then .ja else .nein
+    gruendeFestOffen [1, 2, 3] w .offen = ([2], [1]) ∧ gruendeFestOffen [1, 2, 3] w .ja = ([1, 2], []) ∧
+    gruendeFestOffen [1, 2, 3] w .nein = ([2], []) := by
+  decide
+
+
 
 /-! ## Read-once-Ausdrücke sind exakt -/
 
