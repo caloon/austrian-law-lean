@@ -41,8 +41,8 @@ und ist dort im Parameter `angrenzendeWaldflaecheM2` umgesetzt; hier wird nur be
   Breite mindestens 10 m beträgt; fehlt der eigenen Fläche auch nur ein Quadratmeter an `1 000 - angrenzend`, fehlt das Mindestmaß. Es wird mit mehr Fläche, mehr angrenzender Fläche und mehr Breite nie schwerer erreicht.
 * **Ausnahmen genau an ihren Zahlen (`ausnahmeLitA_gdw`, `ausnahmeKurzumtrieb_gdw`; "gemeldet" ist nur ein `Bool`, die Frist von zehn Jahren ist nicht gerechnet, und kein Satz verbindet diese Funktionen mit `waldeigenschaft`, wo die Ausnahme Eingabe ist):** Lit a trifft genau bei anderer Nutzung, einem Bewuchsalter ab 60 Jahren und einer Überschirmung unter 30 % zu; älterer Bewuchs und geringere Überschirmung
   halten sie aufrecht (`ausnahmeLitA_mono`). Der Kurzumtrieb trifft genau bei Umtriebszeit bis 30 Jahre, nicht auf Waldboden und fristgerechter Meldung zu; eine kürzere Umtriebszeit hält ihn aufrecht (`ausnahmeKurzumtrieb_mono`).
-* **Wald heißt: keine Ausnahme, Bewuchs, Mindestmaß (`waldeigenschaft_wald_gdw`, `waldeigenschaft_keinWald_gdw`):** Das Modell liefert genau dann „Wald“, wenn keine Ausnahme eingegeben ist, forstlicher Bewuchs vorliegt und das Mindestmaß erreicht ist;
-  „kein Wald wegen einer Ausnahme“ genau dann, wenn diese Ausnahme eingegeben ist.
+* **Wald heißt: keine Ausnahme, Bewuchs, Mindestmaß (`waldeigenschaft_wald_gdw`, `waldeigenschaft_keinWald_gdw`):** Das Modell liefert genau dann „Wald“, wenn keine Ausnahme eingegeben ist, forstlicher Bewuchs vorliegt und das Mindestmaß erreicht ist (nicht modelliert: die Flächen, die nach Abs 2 und 3 auch Wald sind, ohne bestockt zu sein);
+  das Ergebnis `.keinWald` mit einer Ausnahme genau dann, wenn diese Ausnahme eingegeben ist.
 * **Aufforstung: Frist und erster Tag (`aufforstung_gdw`, `aufforstung_erster_tag`, `aufforstung_monoton`):** Für jedes gültige Datum ab 2000 unterliegt die Aufforstung dem Gesetz (im Modell von `neubewaldungUnterliegt`, ohne die Vorverlagerung des IV. Abschnitts nach § 4 Abs 1 Satz 2, siehe „Nicht modelliert“) genau an den Tagen nach dem Ende der Zehnjahresfrist; der Tag des
   Fristendes selbst noch nicht, der Folgetag ja, und was einmal gilt, gilt an jedem späteren Tag. Das Fristende liegt im selben Monat zehn Jahre später, höchstens am selben Tag, und fällt bei einer Durchführung am 29. Februar auf den
   28. Februar, wenn das Zieljahr kein Schaltjahr ist (`aufforstung_fristende`, `aufforstung_fristende_gueltig`).
@@ -149,7 +149,7 @@ theorem waldeigenschaft_wald_gdw (b : Bool) (e a w : Nat) (x : Option Ausnahme) 
       simp only [waldeigenschaft, Bool.and_eq_true] at *
       simp [h, h'] at *
 
-/-- „Kein Wald wegen der Ausnahme `g`“ liefert das Modell genau dann, wenn die Ausnahme `g` eingegeben ist, gleich welche Fläche und welches Mindestmaß. -/
+/-- Das Ergebnis `.keinWald g` (keine Waldeigenschaft wegen der Ausnahme `g`) liefert das Modell genau dann, wenn die Ausnahme `g` eingegeben ist, gleich welche Fläche und welches Mindestmaß. -/
 theorem waldeigenschaft_keinWald_gdw (b : Bool) (e a w : Nat) (x : Option Ausnahme) (g : Ausnahme) :
     waldeigenschaft b e a w x = .keinWald g ↔ x = some g := by
   cases x with
@@ -158,7 +158,7 @@ theorem waldeigenschaft_keinWald_gdw (b : Bool) (e a w : Nat) (x : Option Ausnah
     simp only [waldeigenschaft]
     split <;> simp
 
-/-- Beispiel: Eine 2 000 m² große, 20 m breite Bestockung ist Wald; mit der Eingabe `baumreihe` wird sie „kein Wald wegen einer Baumreihe“, ohne Bewuchs „kein Wald wegen Mindestmaß oder Bewuchs“. -/
+/-- Beispiel: Eine 2 000 m² große, 20 m breite Bestockung ist Wald; mit der Eingabe `baumreihe` wird sie `.keinWald .baumreihe` (Ausnahme Baumreihe), ohne Bewuchs `.keinWaldMindestmassOderBewuchs`. -/
 example :
     waldeigenschaft true 2000 0 20 none = .wald ∧
     waldeigenschaft true 2000 0 20 (some .baumreihe) = .keinWald .baumreihe ∧

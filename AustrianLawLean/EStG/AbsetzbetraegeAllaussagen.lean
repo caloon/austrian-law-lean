@@ -202,6 +202,36 @@ example :
     pensionistenabsetzbetragCent betraege2026 false true false false 0 2161401 ≤ 102000 := by
   decide
 
+/-- Beispiele zu den Zweigen (Zuschlag, erhöhter Pensionistenabsetzbetrag, 2027). Verkehrsabsetzbetrag 2026 ohne Pendlerpauschale: bis 19 761 Euro voller Zuschlag
+(496 plus 804 Euro), bei 25 000 Euro 898,77 Euro (der Zuschlag fällt auf 402,77 Euro), ab 30 259 Euro nur noch 496 Euro (bei 30 258,99 Euro ein Cent mehr, Rundung zugunsten des Steuerpflichtigen); ohne Dienstverhältnis steht er nicht zu.
+Pensionistenabsetzbetrag 2026: der erhöhte Betrag (1 502 Euro bis 24 616 Euro) gilt bei Partnereinkünften bis einschließlich 2 720 Euro, ohne Anspruch auf den Alleinverdienerabsetzbetrag, bei verheirateten Pensionisten;
+sonst gilt der einfache Betrag; ohne Pension oder mit Dienstverhältnis steht er nicht zu. Die Sätze `vab_nie_mehr_verlust_als_mehreinkommen` und `pab_nie_mehr_verlust_als_mehreinkommen` gelten auch für die Werte 2027. -/
+example :
+    verkehrsabsetzbetragCent betraege2026 true false 1976100 = 49600 + 80400 ∧
+    verkehrsabsetzbetragCent betraege2026 true false 2500000 = 89877 ∧
+    verkehrsabsetzbetragCent betraege2026 true false 3025899 = 49601 ∧
+    verkehrsabsetzbetragCent betraege2026 true false 3025900 = 49600 ∧
+    verkehrsabsetzbetragCent betraege2027 true true 1580000 = 155529 ∧
+    verkehrsabsetzbetragCent betraege2026 false true 1000000 = 0 ∧ verkehrsabsetzbetragCent betraege2026 false false 2500000 = 0 ∧
+    pensionistenabsetzbetragCent betraege2026 false true true false 2720 2461600 = 150200 ∧
+    pensionistenabsetzbetragCent betraege2026 false true true false 2721 2461600 = 71008 ∧
+    pensionistenabsetzbetragCent betraege2026 false true true true 2720 2461600 = 71008 ∧
+    pensionistenabsetzbetragCent betraege2026 false true false false 2720 2461600 = 71008 ∧
+    pensionistenabsetzbetragCent betraege2026 false true true false 2720 2800000 = 76302 ∧
+    pensionistenabsetzbetragCent betraege2026 false false true false 2720 2000000 = 0 ∧
+    pensionistenabsetzbetragCent betraege2026 true true true false 2720 2000000 = 0 ∧
+    pensionistenabsetzbetragCent betraege2027 false true false false 0 2800000 = 43480 := by
+  decide
+
+/-- Die beiden Sätze für die Werte 2027 (Verkehrsabsetzbetrag mit Pendlerpauschale zwischen 15 800 und 17 000 Euro, einfacher Pensionistenabsetzbetrag zwischen 22 000 und 28 000 Euro). -/
+example :
+    verkehrsabsetzbetragCent betraege2027 true true 1580000 ≤
+      verkehrsabsetzbetragCent betraege2027 true true 1700000 + (1700000 - 1580000) ∧
+    pensionistenabsetzbetragCent betraege2027 false true false false 0 2200000 ≤
+      pensionistenabsetzbetragCent betraege2027 false true false false 0 2800000 + (2800000 - 2200000) :=
+  ⟨vab_nie_mehr_verlust_als_mehreinkommen betraege2027 vab_ordnung_2026_2027.2 true true _ _ (by decide),
+   pab_nie_mehr_verlust_als_mehreinkommen betraege2027 (Or.inr rfl) false true false false 0 _ _ (by decide)⟩
+
 /-! ## Unterhaltsabsetzbetrag -/
 
 /-- **Satz (erfüllte Monate bei Teilzahlung, Obergrenze):** höchstens zwölf Monate. -/
@@ -285,6 +315,14 @@ example :
     svRueckerstattungCent (-50000) 55 240000 130000 = 50000 ∧
     svRueckerstattungCent 0 55 240000 130000 = 0 ∧
     svRueckerstattungCent (-200000) 55 3 130000 = 1 := by
+  decide
+
+/-- Beispiel: Der Prozentsatz bestimmt den Betrag, wenn weder Deckel noch negative Steuer greifen: 55 % von 1 000 Euro sind 550 Euro (Arbeitnehmer), 80 % von 500 Euro 400 Euro (Pensionisten, Deckel 723 Euro),
+80 % von 1 000 Euro wären 800 Euro, der Deckel 723 Euro gilt. -/
+example :
+    svRueckerstattungCent (-200000) 55 100000 130000 = 55000 ∧
+    svRueckerstattungCent (-200000) 80 50000 72300 = 40000 ∧
+    svRueckerstattungCent (-200000) 80 100000 72300 = 72300 := by
   decide
 
 /-- **Satz (Monotonie in den SV-Beiträgen):** Wer mehr SV-Beiträge gezahlt hat, bekommt nie weniger zurück. -/

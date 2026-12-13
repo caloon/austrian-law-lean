@@ -48,7 +48,8 @@ die Suchen dazu stehen in `MSchG.Schutzfristen`, Issue #99).
 ## Nicht modelliert
 
 * Alles, was `MSchG.Schutzfristen` nicht modelliert (Kenntnis des Dienstgebers, Fehlgeburt, Zustimmung des
-  Gerichts, Schutz während der Schwangerschaft). Die Sätze gelten für Daten ab dem 1. Jänner 2000
+  Gerichts, Schutz während der Schwangerschaft). Insbesondere gilt das Ende nach vier Monaten nur ohne Karenz: Wird Karenz nach § 15 Abs 1 und 3 MSchG in Anspruch genommen,
+  „so erstreckt sich der Kündigungs- und Entlassungsschutz nach den §§ 10 und 12 bis zum Ablauf von vier Wochen nach Beendigung der Karenz“ (§ 15 Abs 4 MSchG, `NOR40255811`). Die Sätze gelten für Daten ab dem 1. Jänner 2000
   (Tageszählung in `Grundlagen.Datum`).
 
 Keine Rechtsauskunft. Siehe README.

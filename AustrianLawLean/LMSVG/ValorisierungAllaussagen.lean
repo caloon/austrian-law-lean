@@ -41,7 +41,7 @@ abgefragt), daher kein Rechtsprechungssatz hier.
 ## Befunde
 
 * **Eine Anpassung kann den Basisindex verschieben, ohne den Betrag zu ändern (`basis_wandert_betrag_bleibt`):** Bei einem Betrag von
-  zehn Cent und einem Anstieg von 2,1 % rundet die Fassung bis 2026 auf zehn Cent zurück auf den alten Betrag; der Basisindex steht danach
+  zehn Cent und einem Anstieg von 2,1 % runden beide Fassungen (bis 2026 auf zehn Cent, ab 2027 auf den Cent) zurück auf den alten Betrag; der Basisindex steht danach
   trotzdem auf dem neuen Stand (Lesart des Modells, Annahme 3 des Ausgangsmoduls; bei den tatsächlichen Beträgen der Gebührentarife
   tritt das praktisch nicht auf, es zeigt eine Eigenschaft des Modells).
 * **Der Unterschied zwischen der Rundung bis 2026 und ab 2027 ist höchstens fünf Cent (`rundung_fassungen_hoechstens_fuenf_cent`; Lesart: kaufmännisch gerundet, Annahme 5 des Ausgangsmoduls)** und
@@ -185,10 +185,10 @@ theorem valorisiere_basis_wandert (f : Fassung) (s : Stand) (n : Nat) (hb : 0 < 
   rw [valorisiere_ueber_schwelle f s n hb h]
   rfl
 
-/-- Gegenbeispiel zu „der Betrag ändert sich mit der Basis“ (Lesart): Zehn Cent bei einem Anstieg von 2,1 % bleiben zehn Cent (Rundung auf zehn Cent),
+/-- Gegenbeispiel zu „der Betrag ändert sich mit der Basis“ (Lesart): Zehn Cent bei einem Anstieg von 2,1 % bleiben zehn Cent (10,21 Cent, in beiden Fassungen gerundet auf 10; bis 2026 auf zehn Cent, ab 2027 auf den Cent),
     der Basisindex steht danach auf 1021. -/
 theorem basis_wandert_betrag_bleibt :
-    valorisiere .bis2026 ⟨10, 1000⟩ 1021 = some ⟨10, 1021⟩ := by
+    valorisiere .bis2026 ⟨10, 1000⟩ 1021 = some ⟨10, 1021⟩ ∧ valorisiere .ab2027 ⟨10, 1000⟩ 1021 = some ⟨10, 1021⟩ := by
   decide
 
 /-- Befund (Lesart, Annahme 3, allgemein): Löst der Index des ersten Jahres nicht aus, rechnet das zweite Jahr gegen dieselbe Basis wie das erste
@@ -391,6 +391,13 @@ example :
     valorisierungsregel .paragraph62 ⟨2024, 2, 29⟩ = some false ∧ valorisierungsregel .paragraph62 ⟨2027, 7, 1⟩ = some true ∧
     valorisierungsregel .paragraph64 ⟨2015, 12, 31⟩ = some false ∧ valorisierungsregel .paragraph66 ⟨2016, 1, 1⟩ = some true ∧
     valorisierungsregel .paragraph66 ⟨2012, 6, 1⟩ = none ∧ valorisierungsregel .paragraph62 ⟨2016, 12, 31⟩ = none := by
+  decide
+
+/-- Beispiel (Grenze des Jahres 2017 für § 62, das die Sätze über Jahre auslassen): Am 24. April 2017 ist die Fassung nicht modelliert (`none`), am 25. April 2017 und am 31. Dezember 2017 gibt es noch keine Valorisierungsregel
+    (`some false`), am 1. Jänner 2017 ist die Fassung nicht modelliert. -/
+example :
+    valorisierungsregel .paragraph62 ⟨2017, 1, 1⟩ = none ∧ valorisierungsregel .paragraph62 ⟨2017, 4, 24⟩ = none ∧
+    valorisierungsregel .paragraph62 ⟨2017, 4, 25⟩ = some false ∧ valorisierungsregel .paragraph62 ⟨2017, 12, 31⟩ = some false := by
   decide
 
 /-! ## Bundestarif (§ 64 Abs 4) -/

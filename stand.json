@@ -387,6 +387,7 @@
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean"
       ]
@@ -1347,6 +1348,7 @@
       "dokumentnummer": "NOR40280617",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
         "AustrianLawLean/EStG/Belastung.lean",
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
         "AustrianLawLean/EStG/Veranlagung.lean",
@@ -43695,7 +43697,8 @@
       "nummer": "62",
       "dokumentnummer": "NOR40259018",
       "dateien": [
-        "AustrianLawLean/LMSVG/Valorisierung.lean"
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279512"
@@ -43713,7 +43716,8 @@
       "nummer": "64",
       "dokumentnummer": "NOR40240883",
       "dateien": [
-        "AustrianLawLean/LMSVG/Valorisierung.lean"
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279513"
@@ -43730,7 +43734,8 @@
       "nummer": "66",
       "dokumentnummer": "NOR40259019",
       "dateien": [
-        "AustrianLawLean/LMSVG/Valorisierung.lean"
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279499"
@@ -43866,6 +43871,7 @@
       "dokumentnummer": "NOR40279515",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/ValorisierungAllaussagen.lean",
         "AustrianLawLean/LMSVG/Verbote.lean"
       ]
     },
