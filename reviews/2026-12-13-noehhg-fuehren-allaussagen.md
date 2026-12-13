@@ -34,3 +34,5 @@ gegen die Definition von `verletzt` und `fristErweiterteSachkunde` nachgerechnet
 | 2 | Behoben: `frage_attest_ohne_leine` antwortet „Offen; im Modell (Lesart) nein“, Frage mit „öffentlicher Ort im Ortsbereich“ und den Annahmen (kein Hund nach § 2 oder § 3, nicht getragen, kein Einsatzhund). |
 | 3 | Behoben: Annahme „junger Hund“ in der Frage `frage_frist_junger_hund` genannt. |
 | 4 | Behoben: Überschrift des Punkts in `site/befunde.md` auf Leine, Maulkorb und Summe beschränkt, Frist an der Lesart. |
+
+Nachtrag bei der Zusammenstellung des Beitrags: Der Punkt in `site/befunde.md` entfällt (die Seite `befunde.html` steht auf der Ausnahmeliste der Seitengröße, #919); der Befund steht im Kopf von `NOeHHG/FuehrenAllaussagen.lean`.

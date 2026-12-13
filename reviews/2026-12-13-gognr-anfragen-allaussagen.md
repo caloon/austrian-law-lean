@@ -48,7 +48,7 @@ Keine Rechtsauskunft. Siehe README.
 | K1 Nr 1 (fehlende Untergrenze bei `debatteUeberBeantwortung`) | Definition unverändert (nur Sätze); `debatte_frueher` und Kopf von `AnfragenAllaussagen.lean` sagen ausdrücklich, dass nur die Obergrenze geprüft wird; offener Punkt im PR-Text. |
 | K3 Nr 1 | `frage_anfrage_letzter_tag` enthält jetzt das `∀` (`beantwortung_letzter_tag`). |
 | K3 Nr 2 | Antwort „Offen; Lesart“, Materialien als nicht bindend, ältere Fassung (16 Uhr), Analogie. |
-| K3 Nr 3 | Abs 3 als Lesart des Moduls `Anfragen` gekennzeichnet (Kopf, Frage); Wortlaut von Abs 3 nicht ergänzt, da kein RIS-Abruf in diesem Paket. |
+| K3 Nr 3 | Abs 3 als Lesart des Moduls `Anfragen` gekennzeichnet (Kopf, Frage); Wortlaut von Abs 3 nicht ergänzt, da kein RIS-Abruf in diesem Paket. Nachtrag der Endprüfung: Satz 1 von Abs 3 im zwischengespeicherten RIS-Text gelesen und im Kopf von `AnfragenAllaussagen.lean` zitiert; er nennt kein Kontingent und trägt die Lesart. |
 | K3 Nr 4 | Kopf nennt Klemmregel als Lesart und die nicht angewandte Hemmung nach § 107; Frage nennt die Klemmregel. |
 | K3 Nr 5 | Sachverhalt der Frage nennt zwei bisherige Klubverlangen. |
 | K4 Nr 1 bis 5 | Kopf präzisiert (Konjunktion, Monotonie, ungültige Daten), Beispiel 720/900/901 ergänzt, `aktuelle_stunde_nie_ohne_zaehltage` als Plausibilitätsprobe benannt, Frage zur Redezeit präzisiert. |

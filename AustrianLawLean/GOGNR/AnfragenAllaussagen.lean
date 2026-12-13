@@ -34,8 +34,10 @@ wo nichts anderes dabeisteht. Wortlaut und Zitate stehen im Kopf von `GOGNR/Anfr
 enthält keine eigene Fristenregel). Die Hemmung nach § 107 ist bei § 91 und § 92 hier nicht angewandt. ‚Ohne Voraussetzung an das
 Datum‘ heißt: auch für ungültige Daten und Antworten vor der Übergabe, wo `rechtzeitig` trivial wahr ist. `debatteUeberBeantwortung`
 prüft nur die Obergrenze (zwei Monate nach dem Einlangen), keine Untergrenze (Verlangen vor dem Einlangen); `debatte_frueher` ist
-deshalb nur eine Aussage über die Obergrenze. Der Beschluss nach § 93 Abs 3 ist im Modul `Anfragen` eine Lesart (Antrag von fünf
-Abgeordneten stets möglich), der Wortlaut von Abs 3 steht dort nicht.
+deshalb nur eine Aussage über die Obergrenze. Zum Beschluss nach § 93 Abs 3 (`NOR12015941`): „Auf Antrag von fünf
+Abgeordneten kann ohne Debatte vor Eingang in die Tagesordnung beschlossen werden, daß eine zum selben Zeitpunkt einzubringende
+schriftliche Anfrage“ dringlich behandelt wird; ein Kontingent nennt Abs 3 nicht. Im Modul `Anfragen` ist der Antrag deshalb ab fünf
+Abgeordneten stets ein Weg (Lesart); ob der Nationalrat ihn beschließt, regelt das Modell nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
