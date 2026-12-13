@@ -3,7 +3,7 @@ import AustrianLawLean.ForstG.Wald
 /-!
 # Forstgesetz 1975: Allaussagen zu Waldbegriff und Neubewaldung (§ 1a, § 4)
 
-Fassung: wie `ForstG.Wald` (RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0; ein erneuter Abgleich mit dem RIS am 13. Dezember 2026 ist nicht erfolgt). Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 1a (`NOR40256546`), § 4 (`NOR40054054`), unverändert gegenüber dem Modul
+Fassung: wie `ForstG.Wald` (RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0; am 13. Dezember 2026 erneut abgefragt: dieselben Dokumentnummern). Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 1a (`NOR40256546`), § 4 (`NOR40054054`), unverändert gegenüber dem Modul
 `ForstG.Wald`, auf dessen Definitionen dieses Modul aufbaut (keine Definition dort wird geändert). `ForstG.Wald` prüft nur einzelne Werte (999 und 1 000 m², 59 und 60 Jahre, ein Datum 2020/2030);
 hier stehen die Aussagen für **alle** Eingaben.
 
