@@ -364,6 +364,11 @@ example : satzImRahmen .kaernten 2040 = some true ∧ satzImRahmen .tirol 2100 =
 example : imFagRahmen .salzburg 2035 123456789 = some true ∧ imFagRahmen .tirol 2035 123456789 = some true ∧
     imFagRahmen .kaernten 2029 123456789 = some true := by decide
 
+/-- Zu `landesumlage_ohne_festbetrag` und `landesumlage_gelesen_unabhaengig`: Steiermark 2030, 1 234 567,89 Euro Ertragsanteile, 7,66 %: abgerundet
+    94 567,90 Euro (9 456 790 Cent, genau 9 456 790,04 Cent); für Wien (Landesumlage nicht gefunden) rechnet das Modell bei keinem Betrag eine Umlage, für die Steiermark bei jedem. -/
+example : landesumlage .steiermark 2030 123456789 = some (123456789 * 766 / 10000) ∧ 123456789 * 766 / 10000 = 9456790 ∧
+    landesumlage .wien 2026 0 = none ∧ landesumlage .wien 2026 123456789 = none ∧ (landesumlage .steiermark 2030 0).isSome = true := by decide
+
 /-- Zu `landesumlage_mono`: Tirol, Ertragsanteile 10 Mio. Euro gegen 20 Mio. Euro (erfundene Zahlen): 746 000 gegen 1 492 000 Euro. -/
 example : landesumlage .tirol 2026 1000000000 = some 74600000 ∧ landesumlage .tirol 2026 2000000000 = some 149200000 := by decide
 

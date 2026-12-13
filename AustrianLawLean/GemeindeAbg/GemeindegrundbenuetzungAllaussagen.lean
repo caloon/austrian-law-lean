@@ -193,4 +193,7 @@ example : erfasst .versorgung false 501 = true ∧ erfasst .versorgung false 500
 theorem faelligkeit_folgejahr (j : Nat) : (faelligkeit j).1 = j + 1 ∧ (faelligkeit j).2 = (1, 31) := by
   simp [faelligkeit]
 
+/-- Beispiel zu `faelligkeit_folgejahr`: Die Abgabe für 2026 ist am 31. Jänner 2027 fällig. -/
+example : (faelligkeit 2026).1 = 2027 ∧ (faelligkeit 2026).2 = (1, 31) := by decide
+
 end AustrianLawLean.GemeindeAbg.GemeindegrundbenuetzungAllaussagen
