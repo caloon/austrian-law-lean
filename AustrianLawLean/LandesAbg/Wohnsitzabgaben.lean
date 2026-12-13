@@ -98,7 +98,7 @@ Zitate (Wortlaut RIS):
 * **Vorarlberg: nur Grundbetrag.** Die Beträge ändern sich jährlich mit dem VPI 2020 (§ 5 Abs 3), und die Landesregierung veröffentlicht die Kategorie der Gemeinde auf ihrer
   Homepage (§ 5 Abs 2); beides steht nicht im RIS-Landesrecht. Für den geltenden Wert antwortet das Modell mit `geltenderWertNichtGelesen`.
 * **Steiermark: der Höchstbetrag wächst linear mit der Nutzfläche** („erhöht bzw. vermindert sich dieser Betrag entsprechend“): 10 Euro je m² (`stmk_linear`).
-* **Tirol Leerstandsabgabe: der Höchstsatz hängt vom Basismietwert der Gemeinde ab,** den die Verordnung LGBl. Nr. 47/2025 enthält; das Modell nimmt ihn als Eingabe. Fehlt die Eingabe (`basismietwert = 0`), antwortet es mit `geltenderWertNichtGelesen`
+* **Tirol Leerstandsabgabe: der Höchstsatz hängt vom Basismietwert der Gemeinde ab,** den die Verordnung LGBl. Nr. 47/2025 enthält; das Modell nimmt ihn als Eingabe. Fehlt die Eingabe (der Aufrufer gibt ausdrücklich `basismietwert = 0` an; das Feld hat seit Paket H1 keine Voreinstellung), antwortet es mit `geltenderWertNichtGelesen`
   (`tirol_leerstand_ohne_basismietwert`), nicht mit einem Höchstbetrag von null.
 
 * **Vertiefung: Stufen für jede Fläche (`tirol_stufen`, `sbg_stufen`, `ktn_stufen`).** Das Modell zählt die Stufengrenzen unter der Nutzfläche; für jede Fläche
@@ -188,14 +188,18 @@ inductive Kat where
 structure Wohnung where
   /-- Nutzfläche in ganzen m². -/
   nutzflaeche : Nat
-  /-- Kalendermonate, für die die Abgabe anfällt (zwölf bei vollem Jahr). -/
-  monate : Nat := 12
+  /-- Kalendermonate, für die die Abgabe anfällt (zwölf bei vollem Jahr). Pflichtfeld ohne Voreinstellung (Tatsache, AGENTS.md 3.2;
+      Paket H1): Es rechnet in Kärnten und im Tiroler Leerstand direkt in den Höchstbetrag ein, ein stilles `12` wäre eine Annahme über
+      den Sachverhalt. -/
+  monate : Nat
   /-- Neubauwohnung im Sinn von § 13 Abs 3 ZWAG (Salzburg). Pflichtfeld ohne Voreinstellung (Tatsache, AGENTS.md 3.2). -/
   neubau : Bool
   /-- Kategorie der Gemeinde (Vorarlberg). Pflichtfeld ohne Voreinstellung (Tatsache, AGENTS.md 3.2). -/
   kat : Kat
-  /-- Basismietwert der Gemeinde in Cent je m² und Monat (Tirol-Leerstand). -/
-  basismietwert : Nat := 0
+  /-- Basismietwert der Gemeinde in Cent je m² und Monat (Tirol-Leerstand). Pflichtfeld ohne Voreinstellung (Paket H1); `0` heißt
+      ausdrücklich »nicht angegeben« (`Ergebnis.geltenderWertNichtGelesen`), es gibt keinen Basismietwert von null. Nur der Tiroler
+      Leerstand liest das Feld, die anderen Rahmen ignorieren es. -/
+  basismietwert : Nat
   deriving DecidableEq, Repr
 
 /-- Der Rahmen für die Jahresabgabe in Cent. -/
@@ -210,7 +214,7 @@ structure Rahmen where
 inductive Ergebnis where
   /-- Der Rahmen der Jahresabgabe in Cent. -/
   | rahmen (r : Rahmen)
-  /-- Der geltende Wert steht nicht im gelesenen Landesrecht (Vorarlberg: VPI und Kategorie; Tirol-Leerstand: Basismietwert der Gemeinde nicht angegeben, `basismietwert = 0`). -/
+  /-- Der geltende Wert steht nicht im gelesenen Landesrecht (Vorarlberg: VPI und Kategorie; Tirol-Leerstand: Basismietwert der Gemeinde ausdrücklich nicht angegeben, `basismietwert = 0`). -/
   | geltenderWertNichtGelesen
   /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
   | nichtGefunden

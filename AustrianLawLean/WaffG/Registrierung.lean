@@ -95,8 +95,9 @@ heißt: mindestens das Doppelte der zuletzt gemeldeten Anzahl. (3) Ob eine „en
 zum Besitz“ (§ 33 Abs 5 Z 2) vorliegt, ist ein Parameter; für Kategorie C genügt nach § 11 Abs 1
 regelmäßig die Volljährigkeit (nicht modelliert). (4) „Geeignet“ in § 31 Abs 2 (Munition für die
 entsprechende Schusswaffe) wird als technische Passung gelesen (Tatsache, `munitionGeeignet : Bool`), nicht als Wertung; eine
-einschlägige Rechtsprechung des VwGH dazu gibt es nach der Abfrage oben nicht. Wer „geeignet“ als Wertung lesen will, stellt das
-Feld wie die Felder der Gruppe 6 in `WaffG.Dokumente` auf `Wertung` um.
+einschlägige Rechtsprechung des VwGH dazu gibt es nach der Abfrage oben nicht. Alle vier Felder von `MunitionErwerber` sind
+Pflichtfelder ohne Voreinstellung (Paket H1, Entscheidung 13. 12. 2026, #848), damit »nicht angegeben« nicht wie »nicht geeignet«
+aussieht. Wer „geeignet“ als Wertung lesen will, stellt das Feld wie die Felder der Gruppe 6 in `WaffG.Dokumente` auf `Wertung` um.
 
 ## Nicht modelliert
 
@@ -106,6 +107,7 @@ Feld wie die Felder der Gruppe 6 in `WaffG.Dokumente` auf `Wertung` um.
 * Die Pflichten des Gewerbetreibenden im Einzelnen (§ 33 Abs 2, 3, 4, 6), die Registrierung für
   juristische Personen, Wohnsitz in anderen Mitgliedstaaten, Verbringen aus dem Ausland (Abs 8) nur
   als Text, Nachregistrierung (§ 58).
+* Ein Ausgang »Eignung der Munition nicht festgestellt« (§ 31 Abs 2): `munitionGeeignet` ist eine Tatsache, die der Aufrufer angibt.
 * Die Lagerung während der Wartefrist (§ 41f Abs 3) und die Überlassung durch Gewerbetreibende (§ 18
   Abs 3c).
 
@@ -194,20 +196,28 @@ theorem registrierung_beispiele :
 
 /-! ### Munition für Kategorie C (§ 31) -/
 
-/-- Berechtigungen eines Menschen, der Munition für Kategorie C erwerben will. -/
+/-- Berechtigungen eines Menschen, der Munition für Kategorie C erwerben will. Alle vier Felder sind Tatsachen und Pflichtfelder
+    (keine Voreinstellung): Wer ein Feld nicht angibt, bekommt einen Fehler, nicht still »nein« (Paket H1, #848). -/
 structure MunitionErwerber where
   /-- Entsprechender Waffenpass oder entsprechende Waffenbesitzkarte (§ 31 Abs 1). -/
-  passOderWbk : Bool := false
+  passOderWbk : Bool
   /-- Gültige Jagdkarte (§ 31 Abs 1). -/
-  jagdkarte : Bool := false
+  jagdkarte : Bool
   /-- Waffenbesitzkarte oder Waffenpass für Kategorie A oder B, Bewilligung nach § 18 Abs 2 oder
       Registrierungsbestätigung für eine Schusswaffe der Kategorie C (§ 31 Abs 2). -/
-  andereUrkunde : Bool := false
+  andereUrkunde : Bool
   /-- Die Munition ist für die entsprechende Schusswaffe geeignet (§ 31 Abs 2). Eine technische Tatsache (Kaliber und Bauart passen),
       keine Wertung: Es gibt weder Ermessen noch Prognose noch Abwägung, die Passung ist am Gegenstand festzustellen. Darum bleibt das Feld
-      ein `Bool` (AP 209c, Gruppe 6, geprüft). Die Voreinstellung `false` heißt nur „nicht festgestellt“; `munitionCErlaubt` ist dann `false`. -/
-  munitionGeeignet : Bool := false
+      ein `Bool` (AP 209c, Gruppe 6, geprüft; Entscheidung 13. 12. 2026, Paket H1). Es hat keine Voreinstellung: der Aufrufer sagt die Eignung ausdrücklich;
+      `false` heißt »nicht geeignet«. Einen Ausgang »Eignung nicht festgestellt« gibt es nicht (unter „Nicht modelliert“); ohne Eignung ist
+      `munitionCErlaubt` für den Weg über `andereUrkunde` `false`. -/
+  munitionGeeignet : Bool
   deriving DecidableEq, Repr
+
+/-- Muster der Beispiele (Annahme des Beispiels): keine der Berechtigungen und keine geeignete Munition. Die Beispiele und Sätze
+    überschreiben, was sie brauchen. -/
+def ohneBerechtigung : MunitionErwerber :=
+  { passOderWbk := false, jagdkarte := false, andereUrkunde := false, munitionGeeignet := false }
 
 /-- § 31 Abs 1 und 2: Munition für Kategorie C darf überlassen und erworben werden, wenn ein
     Waffenpass, eine Waffenbesitzkarte oder eine Jagdkarte vorliegt, oder eine andere Urkunde nach
@@ -220,12 +230,21 @@ theorem munition_c_ohne_urkunde (e : MunitionErwerber) (h1 : e.passOderWbk = fal
     (h2 : e.jagdkarte = false) (h3 : e.andereUrkunde = false) : munitionCErlaubt e = false := by
   simp [munitionCErlaubt, h1, h2, h3]
 
-/-- Beispiele für beide Ausgänge. -/
+/-- Mit einer anderen Urkunde (§ 31 Abs 2) hängt die Erlaubnis an der Eignung der Munition; Pass, Waffenbesitzkarte und Jagdkarte
+    (§ 31 Abs 1) verlangen sie nicht. -/
+theorem munition_eignung_nur_bei_anderer_urkunde (e : MunitionErwerber)
+    (h : e.passOderWbk = true ∨ e.jagdkarte = true) : munitionCErlaubt e = true := by
+  rcases h with h | h <;> simp [munitionCErlaubt, h]
+
+/-- Beispiele für beide Ausgänge, jedes mit allen vier Feldern (jedes Feld kommt mit beiden Werten vor, wo es das Ergebnis bestimmt):
+    Pass oder Waffenbesitzkarte, Jagdkarte, andere Urkunde mit geeigneter und mit ungeeigneter Munition, keine Berechtigung. -/
 theorem munition_beispiele :
-    munitionCErlaubt { jagdkarte := true } = true ∧
-    munitionCErlaubt { andereUrkunde := true, munitionGeeignet := true } = true ∧
-    munitionCErlaubt { andereUrkunde := true } = false ∧
-    munitionCErlaubt {} = false := by
+    munitionCErlaubt { passOderWbk := true, jagdkarte := false, andereUrkunde := false, munitionGeeignet := false } = true ∧
+    munitionCErlaubt { passOderWbk := false, jagdkarte := true, andereUrkunde := false, munitionGeeignet := false } = true ∧
+    munitionCErlaubt { passOderWbk := false, jagdkarte := false, andereUrkunde := true, munitionGeeignet := true } = true ∧
+    munitionCErlaubt { passOderWbk := false, jagdkarte := false, andereUrkunde := true, munitionGeeignet := false } = false ∧
+    munitionCErlaubt { passOderWbk := false, jagdkarte := false, andereUrkunde := false, munitionGeeignet := true } = false ∧
+    munitionCErlaubt ohneBerechtigung = false := by
   decide
 
 /-! ### Wartefrist (§ 41f) -/
