@@ -16567,6 +16567,7 @@
       "dokumentnummer": "NOR12154638",
       "dateien": [
         "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean",
         "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
       ]
     },
@@ -16577,7 +16578,8 @@
       "nummer": "14a",
       "dokumentnummer": "NOR40055764",
       "dateien": [
-        "AustrianLawLean/KHVG/Laufzeit.lean"
+        "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean"
       ]
     },
     {
@@ -16587,7 +16589,8 @@
       "nummer": "14b",
       "dokumentnummer": "NOR40088462",
       "dateien": [
-        "AustrianLawLean/KHVG/Laufzeit.lean"
+        "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean"
       ]
     },
     {
@@ -46888,6 +46891,7 @@
       "dateien": [
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean",
         "AustrianLawLean/StVO/Ueberholvorgang.lean"
       ]
     },
@@ -46898,7 +46902,8 @@
       "nummer": "8",
       "dokumentnummer": "NOR40245667",
       "dateien": [
-        "AustrianLawLean/StVO/HaltenParken.lean"
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean"
       ]
     },
     {
@@ -46942,7 +46947,8 @@
       "dokumentnummer": "NOR40245674",
       "dateien": [
         "AustrianLawLean/Fragen/Parken.lean",
-        "AustrianLawLean/StVO/HaltenParken.lean"
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean"
       ]
     },
     {
@@ -46955,6 +46961,7 @@
         "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
         "AustrianLawLean/Fragen/Parken.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean",
         "AustrianLawLean/StVO/Strafen.lean"
       ]
     },
@@ -61703,6 +61710,7 @@
         "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
         "AustrianLawLean/Fragen/Parken.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean",
         "AustrianLawLean/StVO/Strafen.lean"
       ]
     },

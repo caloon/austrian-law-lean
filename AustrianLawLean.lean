@@ -50,6 +50,7 @@ import AustrianLawLean.StVO.Unfall
 import AustrianLawLean.StVO.Fahrordnung
 import AustrianLawLean.StVO.Ueberholen
 import AustrianLawLean.StVO.HaltenParken
+import AustrianLawLean.StVO.HaltenParkenAllaussagen
 import AustrianLawLean.StVO.Kurzparkzone
 import AustrianLawLean.StVO.Schutzweg
 import AustrianLawLean.StVO.Ueberholvorgang
@@ -565,6 +566,7 @@ import AustrianLawLean.Faelle.Kfzhaftpflicht
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
+import AustrianLawLean.KHVG.LaufzeitAllaussagen
 import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
 import AustrianLawLean.Faelle.Mietshaus
@@ -754,6 +756,7 @@ import AustrianLawLean.Faelle.Unfallflucht
 import AustrianLawLean.Faelle.KuendigungOhneBetriebsrat
 import AustrianLawLean.Fragen.Unfall
 import AustrianLawLean.Fragen.Parken
+import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Faelle.ParkenSchutzweg
 import AustrianLawLean.Fragen.Fahrregeln
 import AustrianLawLean.Fragen.KennzeichenMiete
