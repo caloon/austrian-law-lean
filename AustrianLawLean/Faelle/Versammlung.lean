@@ -14,7 +14,7 @@ Veranstalterin, Frau Aigner, ist österreichische Staatsbürgerin und beschwert 
 Landesverwaltungsgericht und dann beim VfGH.
 
 Varianten: (B) Die Behörde stützt sich auf eine konkrete Gefährdung der öffentlichen Sicherheit (zu
-erwartende Gewalt), eine Auflage reicht ihr nicht aus. (C) Die Anzeige langte nur 24 Stunden vor Beginn
+erwartende Gewalt), Sicherheitsmaßnahmen reichen ihr nicht. (C) Die Anzeige langte nur 24 Stunden vor Beginn
 ein, sonst wie im Hauptfall. (D) Der Veranstalter ist ein Drittstaatsangehöriger.
 
 ## Was der Fall zeigt
@@ -50,8 +50,8 @@ bloße Tatsache.
   `haengt_an_verhaeltnismaessigkeit`):** Mit Gesetzesgrundlage und legitimem Ziel (öffentliche
   Sicherheit) entscheidet allein die Abwägung. Der VfGH sagt: „Die Untersagung einer Versammlung ist nur
   zulässig, wenn sie zur Erreichung der in Art11 Abs2 EMRK genannten Ziele zwingend notwendig ist. Sie
-  kann stets nur ultima ratio sein.“ Ist ein gelinderes Mittel (Auflage) möglich, ist die Untersagung
-  unverhältnismäßig; das ist in der Wertung `verhaeltnismaessig` enthalten.
+  kann stets nur ultima ratio sein.“ Reichen Sicherheitsmaßnahmen aus (VfGH B1443/2012; Auflagen kennt das VersG
+  nicht), ist sie unverhältnismäßig (`verhaeltnismaessig`).
 * **Variante C: Auch die verspätete Anzeige gibt eine Grundlage (`variante_c`):** § 2 Abs 1 verlangt
   die Anzeige wenigstens 48 Stunden vorher. Wer sie versäumt, veranstaltet die Versammlung „gegen die
   Vorschriften dieses Gesetzes“ (§ 13 Abs 1). Die Grundlage liegt vor, aber ob die Untersagung oder
@@ -106,7 +106,7 @@ Judikatur (VfGH, abgefragt mit `ris.py judikatur "EMRK Art11" --gericht Vfgh`): 
 
 ## Nicht modelliert
 
-* Der Aufbau der Behörden (§ 16 VersG), Anzeige in anderer Form, Auflagen und Auflösung (§ 13 Abs 2),
+* Behörden (§ 16 VersG), andere Anzeigeform, Sicherheitsmaßnahmen und Auflösung (§ 13 Abs 2),
   § 6 Abs 2 (politische Tätigkeit von Drittstaatsangehörigen), § 7 (Bannmeile), Spontanversammlungen,
   Gegendemonstrationen, Rechtsmittel (Maßnahmenbeschwerde, Beschwerde nach Art 144 B-VG).
 * Die Abwägung selbst (die Wertung `verhaeltnismaessig` ist eine Eingabe); die Prognose, ob eine Gefährdung der
@@ -215,9 +215,8 @@ theorem hauptfall_verletzt :
     pruefeArt12 true hauptfall = .verletzt .keineGesetzlicheGrundlage := by
   decide
 
-/-- Bei Gefährdung der öffentlichen Sicherheit und Verhältnismäßigkeit (letztes Mittel):
-    gerechtfertigt; bei möglicher Auflage (nicht verhältnismäßig): verletzt; ist die Abwägung nicht entschieden:
-    offen (nie gerechtfertigt). -/
+/-- Gefährdung der öffentlichen Sicherheit und Verhältnismäßigkeit (letztes Mittel): gerechtfertigt;
+    reichen Sicherheitsmaßnahmen aus (unverhältnismäßig): verletzt; Abwägung offen: offen (nie gerechtfertigt). -/
 theorem variante_b :
     pruefeArt11 varianteB = .gerechtfertigt ∧
     pruefeArt11 { varianteB with verhaeltnismaessig := .nein } = .verletzt .unverhaeltnismaessig ∧
