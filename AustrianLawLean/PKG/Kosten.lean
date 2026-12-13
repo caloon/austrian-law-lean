@@ -227,4 +227,15 @@ example :
 example : hoechstVerguetungSicherheitsVRGCent 25000000 = 137500 ∧ 137501 * 10000 > 25000000 * 55 ∧
     hoechstVerguetungSicherheitsVRGCent 25000001 = 137500 := by decide
 
+/-- Zu `kostenbeitrag_ub_monoton`, `kostenbeitrag_ub_monoton_hoechstbetrag`, `kostenbeitrag_ub_groesster` und
+    `verguetung_sicherheits_vrg_monoton`: Beim Höchstbetrag von 300 Euro ergeben 12 345,67 Euro Unverfallbarkeitsbetrag 123,45 Euro und
+    20 000,00 Euro 200,00 Euro (mehr); beim Höchstbetrag von 100 Euro sind es für 20 000,00 Euro nur 100,00 Euro (weniger). 123,46 Euro
+    überstiegen 1,0 vH von 12 345,67 Euro. Die Vergütung nach Abs 4a ist bei 200,00 Euro Vermögen 1,10 Euro, bei 100,00 Euro 0,55 Euro. -/
+example :
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragUnverfallbarkeitCent) 1234567 = some 12345 ∧
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragUnverfallbarkeitCent) 2000000 = some 20000 ∧
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragBeitragsfreiCent) 2000000 = some 10000 ∧
+    12346 * 100 > 1234567 ∧
+    hoechstVerguetungSicherheitsVRGCent 10000 = 55 ∧ hoechstVerguetungSicherheitsVRGCent 20000 = 110 := by decide
+
 end AustrianLawLean.PKG.Kosten

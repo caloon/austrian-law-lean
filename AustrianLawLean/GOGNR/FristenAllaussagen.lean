@@ -492,4 +492,13 @@ theorem zweistufig_gehemmt_spaeter :
     endeMitHemmung sommerpause ⟨2027, 7, 10⟩ 5 = ⟨2028, 2, 9⟩ := by
   constructor <;> decide +kernel
 
+/-- Beispiel zu `verlangbar_mit_hemmung_ohne_hemmung` und `vorberatung_verlangbar_gdw`: Zuweisung am 12. Juni 2027; mit der Sommerpause
+    des Beispiels (Parameter) endet die Sechsmonatsfrist am 11. Februar 2028, am 12. Februar 2028 kann verlangt werden, und ohne
+    tagungsfreie Zeit (Fristende 12. Dezember 2027) ebenso. -/
+example :
+    vorberatungVerlangbar sommerpause ⟨2027, 6, 12⟩ ⟨2028, 2, 12⟩ none = true ∧
+    vorberatungVerlangbar sommerpause ⟨2027, 6, 12⟩ ⟨2028, 2, 11⟩ none = false ∧
+    vorberatungVerlangbar (fun _ => false) ⟨2027, 6, 12⟩ ⟨2028, 2, 12⟩ none = true := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
 end AustrianLawLean.GOGNR.FristenAllaussagen

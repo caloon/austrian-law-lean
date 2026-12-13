@@ -404,4 +404,15 @@ theorem sonstige_nie_abs7_2027_bis_2056 :
     (List.range 30).all (fun i => [(3, 19), (6, 29), (10, 10), (11, 11), (11, 15)].all fun (m, t) =>
       !(istFeiertag ⟨2027 + i, m, t⟩)) = true := by decide
 
+/-- Beispiele zu `ruhepause_weitere_pause_schadet_nicht`, `schicht_ok_monoton`, `schicht_36_genuegt`, `istFeiertagImLand_abs7` und
+    `istFeiertagImLand_bestimmt`: Eine Pause von 45 Minuten genügt auch mit einer weiteren Pause von 10 Minuten davor; mit erlaubter
+    Teilung genügen 10, 15 und 15 Minuten. Der Plan 24, 24, 48, 48 bleibt mit 30 statt 24 Stunden in der ersten Woche genügend; 36, 40,
+    36 und 50 Stunden genügen immer. Der 25. Dezember 2027 ist in Kärnten auch mit Ersatz durch Kollektivvertrag ein Feiertag; der
+    19. März 2027 ist in der Steiermark ohne Ersatz ein Feiertag, das Modell antwortet bestimmt. -/
+example :
+    ruhepauseGenuegt 540 false [10, 45] = true ∧ ruhepauseGenuegt 540 true [10, 15, 15] = true ∧
+    schichtRuheOk [30, 24, 48, 48] = true ∧ schichtRuheOk [36, 40, 36, 50] = true ∧
+    istFeiertagImLand .kaernten true ⟨2027, 12, 25⟩ = some true ∧
+    istFeiertagImLand .steiermark false ⟨2027, 3, 19⟩ = some true := by decide
+
 end AustrianLawLean.LAG.Ruhezeit
