@@ -96,8 +96,8 @@ siehe unten).
   wäre (VfGH V 11/2018), und Deutsch und Mathematik entfallen nie; für sie bleibt die Anerkennung (§ 8b).
 * **Anerkennung nur im „entsprechenden Fach“ (`anerkennung_nur_gleiches_fach`):** Gleichgültig, welche Quelle, ein
   anderes Fach als das der Quelle kann nie anerkannt werden (immer `nein`); standardisierte Klausurprüfungen der
-  Reife- und Diplomprüfung in Deutsch und Mathematik sind „jedenfalls“ anzuerkennen (`ja`, `reife_klausur_ja`), bei den
-  übrigen Fächern der Reifeprüfung entscheidet die Gleichwertigkeit (`offen`, `reife_fremdsprache_offen`).
+  Reife- und Diplomprüfung in Deutsch und Mathematik sind „jedenfalls“ anzuerkennen (`ja`, für jede Wertung `standardisierte_klausur_jedenfalls`, Beispiele `reife_klausur_ja`), bei den
+  übrigen Fächern der Reifeprüfung entscheidet die Gleichwertigkeit (Beispiele `reife_fremdsprache_offen`).
 * **Nach der Kompensation nie besser als „Befriedigend“ (`kompensation_nie_besser_als_befriedigend`):** Eine
   nachträglich kompensierte Mathematikklausur kann nie „Sehr gut“ oder „Gut“ ergeben; die Kompensationsprüfung gibt es
   nur für die Mathematikklausur (`kompensation_nur_mathematik`). Wie die Kommission aus beiden Teilbeurteilungen
@@ -298,6 +298,13 @@ theorem reife_klausur_ja :
     anerkennung (.abschliessendePruefung .mathematik true .offen) .mathematik = .ja ∧
     anerkennung (.studienberechtigung .mathematik) .mathematik = .ja ∧
     anerkennung (.studienberechtigung .mathematik) .deutsch = .nein := by decide
+
+/-- **„Jedenfalls“ (§ 8b Abs 2 Satz 2) für jede Wertung der Gleichwertigkeit:** Eine standardisierte Klausur der
+    Reife- bzw. Reife- und Diplomprüfung in Deutsch oder Mathematik ist im entsprechenden Fach `ja`, auch wenn
+    `inhaltUndDauer` `offen` oder `nein` ist (ausgewiesen: entfaltet `anerkennung`). -/
+theorem standardisierte_klausur_jedenfalls (f : Teilpruefung) (w : Wertung) (h : f = .deutsch ∨ f = .mathematik) :
+    anerkennung (.abschliessendePruefung f true w) f = .ja := by
+  rcases h with rfl | rfl <;> cases w <;> decide
 
 /-- Beispiele: Fremdsprache der Reifeprüfung `offen`, wenn die Gleichwertigkeit offen ist (auch bei standardisierter
     Klausur: „jedenfalls“ gilt nur für Deutsch und Mathematik); `nein`, wenn sie fehlt; nicht standardisierte

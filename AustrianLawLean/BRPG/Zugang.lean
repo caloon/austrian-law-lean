@@ -61,11 +61,12 @@ Rechtsprechungssatz zu den beiden Normen ist das alles nicht.
 * **Dienstprüfung nur mit drei Jahren Dienstzeit nach dem 18. Geburtstag (`dienstpruefung_grenzen`,
   `dienstpruefung_monoton`):** 36 Monate genügen, 35 nicht; mehr Dienstzeit schadet nie.
 * **Z 10 zweite Alternative ist offen, solange die Berufstätigkeit unter drei Jahren liegt
-  (`bhs_module_unter_drei_jahren_offen`):** Der Satz lässt offen, ob die „mindestens dreijährigen beruflichen
+  (`bhs_module_unter_drei_jahren_offen`, für jede Dauer `bhs_alternativen_allgemein`):** Der Satz lässt offen, ob die „mindestens dreijährigen beruflichen
   Tätigkeit“ (angehängt an „jeweils gemeinsam mit“) auch für den Abschluss der Module der ersten vier Semester einer BHS für
   Berufstätige verlangt wird. Das Modell entscheidet das nicht: ab drei Jahren ist Z 10 nach beiden Lesarten erfüllt
   (`ja`), darunter `offen`; die erste Alternative (Schulstufen 10 und 11) braucht die drei Jahre in jedem Fall (`nein`).
-* **Z 3 lit. a ist ohne Berufsberechtigung offen (`dauer_grenzen`):** Der Relativsatz zur Berufsberechtigung steht nach
+* **Z 3 lit. a ist bei mindestens 36 Monaten ohne Berufsberechtigung offen (`dauer_grenzen`,
+  für jede Dauer `mittlere_schule_allgemein`; unter 36 Monaten `nein`):** Der Relativsatz zur Berufsberechtigung steht nach
   lit. b; das Modell lässt offen, ob er auch die mittlere Schule (lit. a) erfasst (Annahme 5), die Schule nach
   Organisationsstatut (lit. b) braucht sie.
 * **Wer die Reifeprüfung hat, darf nicht antreten (`mit_reifepruefung_nie`):** auch nicht zu den ersten drei
@@ -157,7 +158,8 @@ def dreiJahre : Nat := 36
 def dreissigMonate : Nat := 30
 
 /-- § 1 Abs 1 Z 1 bis 15: Genügt die Vorbildung als Zugang? `ja` oder `nein` nach den Zahlen der Ziffern; `offen`
-    nur bei Z 10 zweite Alternative mit weniger als drei Jahren Berufstätigkeit (Lesart, siehe Kopf). -/
+    nur bei Z 10 zweite Alternative mit weniger als drei Jahren Berufstätigkeit und bei Z 3 lit. a mit mindestens
+    36 Monaten ohne Berufsberechtigung (beides Lesart, siehe Kopf). -/
 def genuegt : Vorbildung → Wertung
   | .lehrabschluss => .ja
   | .facharbeiter => .ja
@@ -216,7 +218,8 @@ theorem dienstpruefung_grenzen :
     genuegt (.dienstpruefung true 36) = .ja ∧ genuegt (.dienstpruefung true 35) = .nein ∧
     genuegt (.dienstpruefung false 600) = .nein := by decide
 
-/-- Ohne passende Einstufung genügt die Dienstprüfung bei jeder Dienstzeit nicht (Z 9). -/
+/-- Ohne passende Einstufung genügt die Dienstprüfung bei jeder Dienstzeit nicht (Z 9; ausgewiesen: entfaltet
+    `genuegt`). -/
 theorem dienstpruefung_ohne_einstufung (m : Nat) : genuegt (.dienstpruefung false m) = .nein := by
   simp [genuegt, Wertung.ofBool]
 
@@ -239,7 +242,7 @@ theorem bhs_module_unter_drei_jahren_offen :
     genuegt (.bhsModule 36) = .ja ∧ genuegt (.bhsModule 35) = .offen ∧
     genuegt (.bhsSchulstufen 36) = .ja ∧ genuegt (.bhsSchulstufen 35) = .nein := by decide
 
-/-- Z 10 für jede Dauer: ab 36 Monaten ist die zweite Alternative `ja`, darunter `offen`; die erste ab 36 `ja`,
+/-- Z 10 für jede Dauer (ausgewiesen: entfaltet `genuegt`): ab 36 Monaten ist die zweite Alternative `ja`, darunter `offen`; die erste ab 36 `ja`,
     darunter `nein`. -/
 theorem bhs_alternativen_allgemein (m : Nat) :
     (36 ≤ m → genuegt (.bhsModule m) = .ja ∧ genuegt (.bhsSchulstufen m) = .ja) ∧
@@ -249,6 +252,17 @@ theorem bhs_alternativen_allgemein (m : Nat) :
   · intro h
     have h' : ¬ (36 ≤ m) := by omega
     simp [genuegt, dreiJahre, h', Wertung.ofBool]
+
+/-- Z 3 lit. a für jede Dauer und jede Angabe zur Berufsberechtigung: ab 36 Monaten mit Berufsberechtigung `ja`,
+    ohne sie `offen` (Lesart, Kopf, Annahme 5), unter 36 Monaten `nein`. -/
+theorem mittlere_schule_allgemein (d : Nat) :
+    (36 ≤ d → genuegt (.mittlereSchule d true) = .ja ∧ genuegt (.mittlereSchule d false) = .offen) ∧
+    (d < 36 → ∀ b, genuegt (.mittlereSchule d b) = .nein) := by
+  constructor
+  · intro h; simp [genuegt, dreiJahre, h]
+  · intro h b
+    have h' : ¬ (36 ≤ d) := by omega
+    simp [genuegt, dreiJahre, h']
 
 /-- Beispiel (Nicht-Leerheit für `ausbildung_30_bis_35_monate`): 30 Monate Ausbildung nach dem MTF-SHD-G. -/
 example : zugang true (.medizinischTechnisch 30) = .ja := by decide
@@ -317,7 +331,7 @@ theorem letzte_vor_neunzehn_nie (a : Antritt) (hl : a.letzteTeilpruefung = true)
   rw [h]
   cases a.ohneReifepruefung <;> rfl
 
-/-- **Wer die Reifeprüfung hat, darf nicht antreten:** Gleich wie alt er ist, wie viele Teilprüfungen er schon
+/-- **Wer die Reifeprüfung hat, darf nicht antreten** (ausgewiesen: entfaltet `antrittZulaessig`): Gleich wie alt er ist, wie viele Teilprüfungen er schon
     hat und ob der Zugang erfüllt ist: § 1 Abs 1 Satz 1 („Personen ohne Reifeprüfung“) schließt ihn aus. -/
 theorem mit_reifepruefung_nie (a : Antritt) (h : a.ohneReifepruefung = false) : antrittZulaessig a = .nein := by
   simp [antrittZulaessig, h, Wertung.ofBool, Wertung.und]
