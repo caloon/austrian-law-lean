@@ -9,8 +9,10 @@ ab 1. 1. 2002), § 13 (`NOR40173196`, ab 17. 8. 2015), § 14 (`NOR40173197`, ab 
 1. 1. 2008); zum Vergleich § 13 in der Schilling-Fassung vom 1. 6. 2001 (`NOR12039986`, historisch). Beträge: Verordnung der Bundesministerin für Justiz über die Festsetzung eines Zuschlags zu den im
 Gerichtskommissionstarifgesetz angeführten festen Gebührenbeträgen, BGBl. II Nr. 217/2010 (Gesetzesnummer `20012553`, § 1
 `NOR40260874`, § 2 `NOR40260875`, Anlage `NOR40260876`), und die gleichnamige Verordnung BGBl. II Nr. 133/2023 (Gesetzesnummer
-`20012555`, § 1 `NOR40260882`, § 2 `NOR40260883`; ihre Anlage `NOR40260884` steht im RIS nur als PDF, die Beträge ab 1. 5. 2023
-sind den Anmerkungen der konsolidierten Fassung von § 13 und § 14 entnommen, „gemäß BGBl. II Nr. 133/2023 ab 1.5.2023“).
+`20012555`, § 1 `NOR40260882`, § 2 `NOR40260883`; ihre Anlage `NOR40260884` steht im RIS nur als PDF
+(https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260884/II_133_2023_Anlage.pdf); die Beträge ab 1. 5. 2023 stehen auch in den Anmerkungen
+der konsolidierten Fassung von § 13 und § 14, „gemäß BGBl. II Nr. 133/2023 ab 1.5.2023“, und sind gegen die PDF-Anlage geprüft
+(alle 34 gleich, Review 13. 12. 2026)).
 
 Zitate:
 * **§ 7 GKTG:** „Überschreitet der Wert des Gegenstandes der Amtshandlung 40 Euro nicht, so ist keine Gebühr zu entrichten.
@@ -57,20 +59,20 @@ Zitate:
   Gebührenbeträgen wird ein Zuschlag von 30 vH festgesetzt.“ „(1) Diese Verordnung tritt mit 1. Mai 2023 in Kraft. (2) Sie
   ist auf Amtshandlungen der Notare anzuwenden, die nach dem 30. April 2023 beendet werden.“
 
-**Materialien zu § 12a** (Regierungsvorlage 760 BlgNR XXI. GP, Erläuterungen, Besonderer Teil „Zu Art. II
-(Gerichtskommissionstarifgesetz) und III (Notariatstarifgesetz)“, S. 7 der Vorlage; auf parlament.gv.at nur als gescanntes
+**Materialien zu § 12a** (Regierungsvorlage 760 BlgNR XXI. GP, Erläuterungen, Besonderer Teil »Zu Art. II
+(Gerichtskommissionstarifgesetz) und III (Notariatstarifgesetz)«, S. 7 der Vorlage; auf parlament.gv.at nur als gescanntes
 Original, gelesen über eine Texterkennung am 12. 12. 2026; offensichtliche Erkennungsfehler wie „&“ für „§“ oder „Il“ für
-„II“ sind berichtigt): „Auch dort tritt im Bereich der betragsmäßig umgrenzten
+„II“ sind berichtigt; die Seite zusätzlich als Bild gelesen): »Auch dort tritt im Bereich der betragsmäßig umgrenzten
 Bemessungsgrundlagenrahmen, in denen eine Steigerung der Entlohnung in Abhängigkeit von einem angefangenen weiteren
 Eurobetrag angeordnet wird, teilweise der Fall ein, dass auf Grund der vorgenommenen "Glättung" der umgerechneten
-Eurobeträge die letzte Steigerungsstufe dieses Rahmens nicht mehr dem jeweiligen Steigerungsbetrag entspricht.“ „Auch diese
+Eurobeträge die letzte Steigerungsstufe dieses Rahmens nicht mehr dem jeweiligen Steigerungsbetrag entspricht.« »Auch diese
 allgemeinen Regelungen haben primär den Zweck, eine im Verhältnis zur bisherigen Rechtslage eintretende Erhöhung der
 Bemessungsgrundlagen-Steigerungsstufen, und damit eine ungewollte Erhöhung der Tarife zu vermeiden. Durch die gewählte
 Formulierung wird aber auf der anderen Seite auch verhindert, dass eine - ebenfalls ungewollte - Verringerung der
-Bemessungsgrundlagenstufen, und somit eine Honorarkürzung eintritt.“ Und: „Bei dieser Gelegenheit wird unter einem ein bei
+Bemessungsgrundlagenstufen, und somit eine Honorarkürzung eintritt.« Und: »Bei dieser Gelegenheit wird unter einem ein bei
 der Kundmachung des 1. Euro-Umstellungsgesetzes - Bund unterlaufenes Redaktionsversehen im § 13 Abs. 1 Z 8
-Gerichtskommissionstarifgesetz richtiggestellt.“ Die Vorlage gibt Z 8 in der heutigen Fassung wieder („um 93,20 Euro und
-36,20 Euro mehr“).
+Gerichtskommissionstarifgesetz richtiggestellt.« Die Vorlage gibt Z 8 in der heutigen Fassung wieder (»um 93,20 Euro und
+36,20 Euro mehr«).
 
 ## Modell
 
@@ -84,8 +86,8 @@ Gerichtskommissionstarifgesetz richtiggestellt.“ Die Vorlage gibt Z 8 in der h
 * **§ 12a** (`hoechstStufen`): Die letzte, rechnerisch angebrochene Stufe eines Rahmens zählt nur, wenn sie mindestens die
   Hälfte des Schritts ausmacht; sonst wird sie der vorletzten Stufe zugeschlagen. „Steigerungsbetrag“ ist danach der Schritt
   der Bemessungsgrundlage (etwa 70 Euro), nicht die Erhöhung der Gebühr (etwa 8,20 Euro). Das ist eine **Lesart**; die
-  Materialien stützen sie („die letzte Steigerungsstufe dieses Rahmens nicht mehr dem jeweiligen Steigerungsbetrag
-  entspricht“ kann nur eine Stufe der Bemessungsgrundlage meinen).
+  Materialien stützen sie (»die letzte Steigerungsstufe dieses Rahmens nicht mehr dem jeweiligen Steigerungsbetrag
+  entspricht« kann nur eine Stufe der Bemessungsgrundlage meinen).
 * **Erhöhungen zählen fort** (**Lesart**): „um … mehr“ in Z 4 bis 14 heißt, dass die Gebühr der vorigen Stufe um den Betrag
   steigt und die Erhöhung in allen höheren Stufen bleibt; so auch die einmaligen Erhöhungen der Z 7 und 8 (`rahmenAb4360`).
   Der Wortlaut „für je angefangene weitere“ und die Euro-Umstellung (gleich viele Stufen wie zuvor, Materialien) tragen das.
@@ -134,7 +136,8 @@ zur Z 8 und zum Abzug in § 13 Abs 2 Z 9 fand sich keine Entscheidung.
 
 * Die Beträge vor 2002 (Schilling) und die Verordnungen von 1978, 1985 und 1997 einzeln; der Gesetzestext enthält die Beträge
   nach der Verordnung von 1997, auf Euro umgestellt.
-* Die Anlage der Verordnung 2023 selbst (im RIS nur als PDF); die Beträge stammen aus den Anmerkungen des RIS.
+* Die Anlage der Verordnung 2023 als Text (im RIS nur als PDF); die Beträge stehen in den Anmerkungen des RIS und sind gegen die
+  PDF-Anlage geprüft.
 * Was „hauptsächlich Liegenschaften“ und „überwiegend vom Verstorbenen selbst bewirtschaftet“ heißt: Das Modell nimmt die
   Wahl des Tarifs (Abs 1 oder Abs 2) als Eingabe.
 * Die Ermittlung der Bemessungsgrundlage (§§ 3, 12) und die Einzelamtshandlungen (§§ 15 bis 22): `GKTG/Amtshandlungen.lean`.
@@ -645,6 +648,33 @@ theorem grenzen_aeltere_staende :
 theorem regel12a_schwelle :
     hoechstStufen 3500 7000 = 1 ∧ hoechstStufen 3499 7000 = 0 ∧
     hoechstStufen 10500 7000 = 2 ∧ hoechstStufen 10499 7000 = 1 := by decide
+
+/-- **Innere Stufengrenzen (2023):** In einem Rahmen mit mehreren Schritten steigt die Gebühr auch an der Grenze des zweiten
+    Schritts, nicht nur am Anfang und am Ende des Rahmens: bei 6 540 Euro (Z 9, 5 810 Euro und ein Schritt von 730 Euro), 9 090 Euro
+    (Z 10), 39 970 Euro (Z 11), 54 500 Euro (Z 12), 79 940 Euro (Z 13) und 370 630 Euro (Z 14) je auf der Grenze und einen Cent
+    darüber; die Erhöhung ist der Betrag des Rahmens (56,60, 70,50, 58,50, 54,40, 55,40 und 56,60 Euro). Ebenso § 14 Abs 1 Z 9 und 10
+    bei 21 800 und 370 630 Euro (27,90 und 14,10 Euro). -/
+theorem stufen_innen :
+    gebuehr13 .vo2023 654000 = 84420 ∧ gebuehr13 .vo2023 654001 = 84420 + 5660 ∧
+    gebuehr13 .vo2023 909000 = 97130 ∧ gebuehr13 .vo2023 909001 = 97130 + 7050 ∧
+    gebuehr13 .vo2023 3997000 = 208730 ∧ gebuehr13 .vo2023 3997001 = 208730 + 5850 ∧
+    gebuehr13 .vo2023 5450000 = 231720 ∧ gebuehr13 .vo2023 5450001 = 231720 + 5440 ∧
+    gebuehr13 .vo2023 7994000 = 264460 ∧ gebuehr13 .vo2023 7994001 = 264460 + 5540 ∧
+    gebuehr13 .vo2023 37063000 = 486180 ∧ gebuehr13 .vo2023 37063001 = 486180 + 5660 ∧
+    gebuehr14 .vo2023 2180000 = 8230 ∧ gebuehr14 .vo2023 2180001 = 8230 + 2790 ∧
+    gebuehr14 .vo2023 37063000 = 140770 ∧ gebuehr14 .vo2023 37063001 = 140770 + 1410 := by decide
+
+/-- **§ 11 GKTG genau:** `vH p b` ist das kleinste Vielfache von 10 Cent, das *p* vH von *b* nicht unterschreitet
+    (in Hundertsteln gerechnet: `p * b ≤ 100 * vH p b < p * b + 1000`). -/
+theorem vH_aufrunden (p b : Nat) : p * b ≤ 100 * vH p b ∧ 100 * vH p b < p * b + 1000 := by
+  unfold vH
+  generalize p * b = x
+  omega
+
+/-- Die Aufrundung auf volle 10 Cent (§ 11, § 23 Satz 2) ist der Sonderfall 100 vH von `vH`. -/
+theorem aufZehnCent_eq_vH (c : Nat) : aufZehnCent c = vH 100 c := by
+  unfold aufZehnCent vH
+  omega
 
 /-! ## Die Zuschlagsverordnungen nachgerechnet -/
 

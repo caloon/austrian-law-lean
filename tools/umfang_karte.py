@@ -214,14 +214,13 @@ function zeichneKreis(kn,x,y,w,h,gross){
   e.addEventListener('mousemove',function(ev){tip.style.display='block';tip.style.left=Math.min(ev.clientX+14,window.innerWidth-420)+'px';tip.style.top=(ev.clientY+14)+'px';
    tip.textContent=(g[5]||g[2]||g[1])+' — '+g[2]+' · '+fmt(g[3])+' Dokumente'+(c?' · '+g[4]+' im Modell ('+Math.round(100*Math.min(g[4],g[3])/g[3])+' %)':'')});
   e.addEventListener('mouseleave',function(){tip.style.display='none'});
-  e.addEventListener('click',function(ev){ev.stopPropagation();info.innerHTML='';var b=el('b',{},0);info.appendChild(document.createElement('b')).textContent=g[2]||g[1];
+  e.addEventListener('click',function(ev){ev.stopPropagation();info.innerHTML='';info.appendChild(document.createElement('b')).textContent=g[2]||g[1];
    info.appendChild(document.createElement('br'));info.appendChild(document.createTextNode(g[0]+' · Gesetzesnummer '+g[1]+' · '+fmt(g[3])+' geltende Dokumente im RIS · im Modell: '+(c?g[4]+' ('+(g[5]||'')+')':'nichts')+' · '));
    var a=document.createElement('a');a.href=rislink(g);a.textContent='Gesetz im RIS';a.target='_blank';a.rel='noopener';info.appendChild(a)});
   svg.appendChild(e);
   if((c||tr_)||(r[2]*r[3]>(gross?3200:5200))){var f=gross?12:10;if(r[2]>46&&r[3]>f+3){var t=kurz(c&&g[5]?g[5]:g[2],r[2]-4,f);if(t)svg.appendChild(el('text',{x:(r[0]+3).toFixed(1),y:(r[1]+f).toFixed(1),'font-size':f,'font-weight':c?700:400,'class':c?'':'sub'},t))}}});
  svg.appendChild(el('rect',{'class':'zg',x:x,y:y,width:w,height:h}));
  if(top)svg.appendChild(el('text',{x:x+4,y:y+11.5,'font-size':12,'font-weight':700},kn+' · '+fmt(sum(l))+' Dokumente'));
- var rr=svg.lastChild;
 }
 function neu(){while(svg.firstChild)svg.removeChild(svg.firstChild);q=such.value.trim().toLowerCase();tip.style.display='none';
  if(fokus){zeichneKreis(fokus,6,6,W-12,H-12,true);zur.hidden=false;pfad.textContent=fokus+' · '+fmt(sum(kreise[fokus]))+' Dokumente, '+cov(kreise[fokus])+' im Modell'}
@@ -231,7 +230,6 @@ function neu(){while(svg.firstChild)svg.removeChild(svg.firstChild);q=such.value
    var c=el('rect',{x:r[0],y:r[1],width:r[2],height:15,fill:'transparent',style:'cursor:zoom-in'});c.addEventListener('click',function(){fokus=k;neu()});svg.appendChild(c)})}
  var n=0;if(q)G.forEach(function(g){if((g[2]+' '+g[5]).toLowerCase().indexOf(q)>=0)n++});tr.textContent=q?n+' Treffer (rot umrandet)':''}
 zur.addEventListener('click',function(){fokus=null;neu()});such.addEventListener('input',neu);
-svg.addEventListener('click',function(ev){if(!fokus)return});
 var tot=sum(G),cv=cov(G),mg=G.filter(function(g){return g[4]>0}).length;
 document.getElementById('uk-info').insertAdjacentHTML('afterend','<p><b>Im Modell: '+fmt(cv)+' von '+fmt(tot)+' Dokumenten ('+(100*cv/tot).toFixed(2).replace('.',',')+' %) in '+mg+' von '+fmt(G.length)+' Gesetzen.</b> Stand RIS '+D.stand+'. Umfang, nicht Qualität.</p>');
 neu()})();

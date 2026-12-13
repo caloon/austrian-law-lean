@@ -92,7 +92,7 @@ Zitate:
   Liegenschaften in der Regel den dreifachen Einheitswert (`liegenschaftswert`). Satz: `vfgh_einheitswert_beispiel`
   (**Anwendung**).
 * **OGH 9. 6. 1998, 1 Ob 25/98b** (RS0110031, `ECLI:AT:OGH0002:1998:RS0110031`): „Zu den am Verfahren unmittelbar
-  Beteiligten gehören auch Pflichtteilsberechtigte Erben.“ Im Entscheidungstext: „Dazu gehören auch Pflichtteilsberechtigte […] und somit zweifelsfrei auch Erben.“ Satz: `pflichtteilsberechtigter_erbe_zahlt`.
+  Beteiligten gehören auch Pflichtteilsberechtigte Erben.“ Im Entscheidungstext: »Dazu gehören auch Pflichtteilsberechtigte […] und somit zweifelsfrei auch Erben.« Satz: `pflichtteilsberechtigter_erbe_zahlt`.
 * **OGH 3. 6. 2025, 2 Ob 67/25d** (RS0135467, `ECLI:AT:OGH0002:2025:RS0135467`): „Der Anspruch des Erben nach § 24 Abs 2 GGG
   auf anteiligen Ersatz der von ihm entrichteten Gerichtsgebühren ist kein verfahrensrechtlicher Kostenersatzanspruch,
   sondern ein materiell-rechtlicher Regressanspruch, der im Klagsweg geltend zu machen ist. Aufgrund der identen
@@ -104,9 +104,9 @@ Zitate:
   Gelesen im Entscheidungstext (RIS, 12. 12. 2026): Entschieden wurde der Rückgriff eines Erben gegen einen
   **Vermächtnisnehmer**, nicht gegen einen Miterben; auf den Rückgriff unter Miterben überträgt das Modell die Regel nach
   dem Wortlaut des § 24 Abs 2 GGG („von Erben, Vermächtnisnehmern und Pflichtteilsberechtigten“), das ist eine **Lesart**.
-  Der Entscheidungstext sagt zu § 4 GKTG: „Dazu gehören jedenfalls die Erben und auch die Pflichtteilsberechtigten (1 Ob
+  Der Entscheidungstext sagt zu § 4 GKTG: »Dazu gehören jedenfalls die Erben und auch die Pflichtteilsberechtigten (1 Ob
   25/98b). Demgegenüber soll Vermächtnisnehmer nach dem Willen des Gesetzgebers keine Zahlungspflicht treffen (ErläutRV 316
-  BlgNR 12. GP 7).“ Das Modell lässt die Zahlungspflicht eines Vermächtnisnehmers gegenüber dem Gerichtskommissär offen
+  BlgNR 12. GP 7).« Das Modell lässt die Zahlungspflicht eines Vermächtnisnehmers gegenüber dem Gerichtskommissär offen
   (`Rolle.sonstige`).
 * **LG Klagenfurt 30. 3. 2012, 1 R 40/12w** (RKL0000125, `ECLI:AT:LG00729:2012:RKL0000125`; Landesgericht als
   Rekursgericht, kein Höchstgericht): „Die Anwendung der sogenannten "Differenzmethode" zur Bestimmung der
@@ -148,9 +148,9 @@ Zitate:
   Kommen nach 5 050 Euro 50 Euro hervor, ist es umgekehrt: 17,10 Euro nach dem Gesetz, 202,10 Euro nach der Differenzmethode
   (der Sprung bei 5 090 Euro, `GKTG.Tarif.sprung_5090`).
 * **Kleine Verlassenschaft** (`kleine_verlassenschaft`): Bei Aktiven bis 5 000 Euro unterbleibt die Abhandlung, wenn niemand
-  die Fortsetzung beantragt und (nach der Lesart `abhandlungUnterbleibt`, die Klammerung ist offen) keine Eintragung in
-  öffentliche Bücher nötig ist (§ 153 Abs 1 AußStrG, `AustrianLawLean.AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt`;
-  im Beispiel nach beiden Lesarten der offenen Klammerung); der Gerichtskommissär bekommt dann 30 vH der Gebühr nach § 13,
+  die Fortsetzung beantragt (§ 153 Abs 1 AußStrG, `AustrianLawLean.AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt`);
+  ob dafür bei der Wertgrenze auch keine Eintragung in öffentliche Bücher nötig sein darf, ist offen (die Klammerung des
+  Gesetzestextes; die strengere Lesart ist `abhandlungUnterbleibtStreng`); im Beispiel trifft die Wertgrenze nach beiden Lesarten zu; der Gerichtskommissär bekommt dann 30 vH der Gebühr nach § 13,
   bei 4 800 Euro 175,70 statt 585,50 Euro, dazu 16,30 Euro für die Todesfallaufnahme, wenn der Beschluss nicht schon in
   ihrem Zuge vorbereitet werden kann.
 
@@ -270,8 +270,8 @@ inductive Rolle where
   /-- Erbe, der zugleich pflichtteilsberechtigt ist (RS0110031). -/
   | pflichtteilsberechtigterErbe
   /-- Jemand anderer, dessen Stellung als unmittelbar Beteiligter das Modell nicht entscheidet (etwa ein Vermächtnisnehmer
-      oder ein Pflichtteilsberechtigter, der nicht Erbe ist). Zu Pflichtteilsberechtigten sagt 2 Ob 67/25d allgemein „jedenfalls …
-      auch die Pflichtteilsberechtigten“; das Modell lässt den Fall, dass sie nicht Erben sind, trotzdem offen (Vorsicht, **Lesart**:
+      oder ein Pflichtteilsberechtigter, der nicht Erbe ist). Zu Pflichtteilsberechtigten sagt 2 Ob 67/25d allgemein »jedenfalls …
+      auch die Pflichtteilsberechtigten«; das Modell lässt den Fall, dass sie nicht Erben sind, trotzdem offen (Vorsicht, **Lesart**:
       der Rechtssatz RS0110031 nennt nur „Pflichtteilsberechtigte Erben“). -/
   | sonstige
   deriving DecidableEq, Repr
@@ -559,6 +559,18 @@ theorem teilakt_nie_teurer_als_verfahren (st : Stand) (hof : Bool) (b : Nat) (a 
     einzelgebuehr st hof b a ≤ tarif13 st hof b := by
   have hz := tarif13_zehn_cent st hof b
   cases a <;> simp [nach13] at h <;> simp only [einzelgebuehr] <;> exact vH_le_bei_zehn (by decide) hz
+
+/-- **Jeder Einzelakt an einem Beispiel (2023, 250 000 Euro, kein Hof):** Die Gebühr nach § 13 ist 3 974,20 Euro, nach § 14
+    975,10 Euro. Daraus: Sperre oder Versiegelung (§ 15, das Doppelte) 1 950,20 Euro; Übernahmeprotokoll oder Amtsbestätigung
+    (§ 16, 30 vH der Gebühr nach § 14) 292,60 Euro (aufgerundet von 292,53); sonstige Amtshandlung (§ 17, 30 vH), Unterbleiben
+    der Abhandlung und Überlassung an einen Gläubiger (§ 18, 30 vH) und Sicherung bei ausländischer Zuständigkeit (§ 22 Abs 2,
+    30 vH) je 1 192,30 Euro (aufgerundet von 1 192,26); Inventar (40 vH) 1 589,70 Euro; Prüfung einer Rechnung (§ 22 Abs 1 Z 3,
+    15 vH) 596,20 Euro (aufgerundet von 596,13). -/
+theorem einzelakte_beispiel :
+    let e := einzelgebuehr .vo2023 false 25000000
+    e .todesfallaufnahme = 97510 ∧ e .sperre = 195020 ∧ e .bestaetigung = 29260 ∧ e .sonstige = 119230 ∧
+    e .inventar = 158970 ∧ e .unterbleiben = 119230 ∧ e .ueberlassungEinGlaeubiger = 119230 ∧
+    e .pruefungRechnung = 59620 ∧ e .sicherungAusland = 119230 := by decide
 
 /-- § 19 GKTG: Mehrere Amtshandlungen der §§ 14 bis 17 eines Notars im Zuge des Verfahrens nach § 13 Abs 1 kosten zusammen
     höchstens die Gebühr nach § 13 (vorbehaltlich § 5, nicht modelliert). Für Akte außerhalb der §§ 14 bis 17 (§§ 18, 22)

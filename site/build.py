@@ -841,6 +841,8 @@ def sammlung_eintraege(hat_docs: bool, ordner: str, unterordner: str, nach_absch
         eintraege.append({
             "sort_key": sortier_schluessel(titel),
             "titel": titel,
+            # Auf der Übersicht „Fälle“ steht der Zusatz „Fall: “ vor jedem unnummerierten Titel doppelt (Seitentitel, Größenwächter 3b)
+            "karte_titel": re.sub(r"^Fall: ", "", titel) if ordner == "Faelle" else titel,
             "kurz": kurz,
             "rel_url": rel_url,
             "md": seite_md,
@@ -964,7 +966,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
 def uebersicht_karten_html(eintraege: list[dict]) -> str:
     karten = [
         f'<a class="entry-card" href="{html.escape(e["rel_url"])}">'
-        f'<b>{html.escape(e["titel"])}</b>'
+        f'<b>{html.escape(e.get("karte_titel", e["titel"]))}</b>'
         f'<span>{html.escape(e["kurz"])}</span></a>'
         for e in eintraege
     ]
