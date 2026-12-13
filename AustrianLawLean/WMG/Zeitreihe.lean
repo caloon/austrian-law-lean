@@ -790,6 +790,16 @@ example :
     122989 * 700 / 1000 = 86092 ∧ rund 122989 700 = 86092 := by
   decide
 
+/-- Anwendung von `ueber_mono`: 809,09 Euro liegen bei Basis 1 155,84 Euro und 700 Promille exakt über dem Höchstsatz, also auch 809,50 Euro. -/
+example : ueberExakt 80950 115584 700 = true := (ueber_mono 80909 80950 115584 700 (by decide)).2 (by decide)
+
+/-- Anwendung von `rundungsfenster`: Bei derselben Basis ist 809,10 Euro nicht im Fenster; dort gehen beide Rechnungen gleich aus. -/
+example : ¬ (ueberExakt 80910 115584 700 = true ∧ ueberGerundet 80910 115584 700 = false) := by
+  intro h
+  have h1 := ((rundungsfenster _ _ _).1 h).1
+  have h2 : rund 115584 700 = 80909 := by decide
+  omega
+
 /-! ## Kundmachung -/
 
 /-- Das Kundmachungsdatum der Verordnung für das Jahr (JJJJMMTT; im RIS-Kopf der Verordnung angegeben): 10. Oktober 2017,

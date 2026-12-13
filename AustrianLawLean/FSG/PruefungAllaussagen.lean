@@ -447,4 +447,45 @@ example : pruefungsfahrzeugKlasse .C1 .C = true ∧ pruefungsfahrzeugKlasse .D1 
     pruefungsfahrzeugKlasse .C .C1 = false ∧ pruefungsfahrzeugKlasse .B .C = false := by
   decide
 
+/-! ## Anwendungen der Allaussagen auf konkrete Daten -/
+
+/-- Anwendung von `zulassungTheorie_nein`: Ein „nein“ in der zweiten Voraussetzung entscheidet, auch wenn die anderen offen sind. -/
+example : zulassungTheorie .offen .nein .offen = .nein := zulassungTheorie_nein _ _ _ (Or.inr (Or.inl rfl))
+
+/-- Anwendung von `pruefungsfahrt_25_oder_45` auf die Klasse C1 (sie ist weder AM noch F). -/
+example : pruefungsfahrtMinuten .C1 = some 25 ∨ pruefungsfahrtMinuten .C1 = some 45 :=
+  pruefungsfahrt_25_oder_45 .C1 (by intro h; cases h) (by intro h; cases h)
+
+/-- Anwendung von `pruefungsfahrzeug_nur_zwei_ausnahmen`: Die Prüfung für B auf einem Fahrzeug der Klasse C ist nicht zulässig. -/
+example : pruefungsfahrzeugKlasse .B .C ≠ true := fun h => by
+  rcases pruefungsfahrzeug_nur_zwei_ausnahmen .B .C h (by intro h; cases h) with ⟨h1, _⟩ | ⟨h1, _⟩ <;> cases h1
+
+/-- Anwendung von `wiederholung_monoton`: Nach der Prüfung am 10. Dezember 2026 ist die Wiederholung ab dem 23. Dezember erlaubt, also
+    auch am 15. Jänner 2027. -/
+example : wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2027, 1, 15⟩ = true :=
+  wiederholung_monoton ⟨2026, 12, 10⟩ ⟨2026, 12, 23⟩ ⟨2027, 1, 15⟩ ⟨by decide, by decide⟩ ⟨by decide, by decide⟩
+    ⟨by decide, by decide⟩ (by decide +kernel) (by decide +kernel)
+
+/-- Anwendung von `theorie_gilt_frueher`: Theorie am 1. Februar 2026 bestanden, gilt am 1. August 2027 noch, also auch am 10. Dezember 2026. -/
+example : theorieGiltNoch ⟨2026, 2, 1⟩ ⟨2026, 12, 10⟩ = true :=
+  theorie_gilt_frueher ⟨2026, 2, 1⟩ ⟨2026, 12, 10⟩ ⟨2027, 8, 1⟩ ⟨by decide, by decide⟩ ⟨by decide, by decide⟩
+    ⟨by decide, by decide⟩ (by decide +kernel) (by decide +kernel)
+
+/-- Anwendung von `wiedererteilung_zu_spaet`: Lenkberechtigung am 12. Juli 2023 erloschen, Antrag am 13. Jänner 2025 (ein Tag nach dem Ende
+    der 18 Monate): „nein“, auch bei offener Befähigung. -/
+example : ohneGutachtenWiedererteilung true ⟨2023, 7, 12⟩ ⟨2025, 1, 13⟩ true .offen = .nein :=
+  wiedererteilung_zu_spaet true true ⟨2023, 7, 12⟩ ⟨2025, 1, 13⟩ .offen ⟨by decide, by decide⟩ ⟨by decide, by decide⟩
+    (by decide +kernel)
+
+/-- Anwendung von `wiedererteilung_nein`: Nicht durch Fristablauf oder Verzicht erloschen: „nein“, auch bei offener Befähigung und rechtzeitigem Antrag. -/
+example : ohneGutachtenWiedererteilung false ⟨2023, 7, 12⟩ ⟨2023, 8, 1⟩ true .offen = .nein :=
+  wiedererteilung_nein _ _ _ _ _ (Or.inl rfl)
+
+/-- Anwendung von `vorlaeufig_nie_ohne`: Nach der Zustellung des Führerscheins gilt der vorläufige nicht mehr, auch innerhalb der vier Wochen. -/
+example : vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2026, 12, 20⟩ true true = false := vorlaeufig_nie_ohne _ _ _ _ (Or.inl rfl)
+
+/-- Anwendung von `gilt_als_erteilt_nur_klasse_c`: In Klasse B ist es gleich, ob ein Lehrling mit 17 oder jemand anderer mit 30 Jahren die Prüfung besteht. -/
+example : giltAlsErteilt .B true 17 true false = giltAlsErteilt .B true 30 false false :=
+  gilt_als_erteilt_nur_klasse_c .B true 17 30 true false false (by intro h; cases h)
+
 end AustrianLawLean.FSG.PruefungAllaussagen

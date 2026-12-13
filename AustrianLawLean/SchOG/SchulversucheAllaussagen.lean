@@ -97,6 +97,11 @@ theorem dauer_scharf (n : Nat) :
 example : hoechstdauer 6 false = 14 ∧ hoechstdauer 6 true = 16 ∧ ¬ (15 ≤ hoechstdauer 6 false) ∧
     hoechstdauer 4 false ≤ hoechstdauer 6 false := by decide
 
+/-- Anwendung von `dauerZulaessig_gdw` auf Zahlen: Bei vier Schulstufen sind zwölf Schuljahre nur mit der Verlängerung zulässig. -/
+example : 12 ≤ hoechstdauer 4 true ∧ ¬ (12 ≤ hoechstdauer 4 false) :=
+  ⟨(dauerZulaessig_gdw 4 12 true).2 (Or.inr ⟨rfl, by decide⟩),
+   fun h => by rcases (dauerZulaessig_gdw 4 12 false).1 h with h | ⟨h, _⟩ <;> simp_all⟩
+
 /-! ## Zustimmung (§ 7 Abs 7) -/
 
 /-- Kennzeichnung (ausgewiesen): Die Zustimmung ist erreicht genau dann, wenn beide Zweidrittelgrenzen erreicht sind. -/
@@ -137,6 +142,10 @@ theorem zustimmung_ohne_lehrer_nie (e s l : Nat) : zustimmung e s l 0 = false :=
 
 /-- Beispiel zu `zustimmung_scharf` (22 Schüler, 7 Lehrer: `(2 · 22 + 2) / 3 = 15`, `(2 · 7 + 2) / 3 = 5`). -/
 example : zustimmung 15 22 5 7 = true ∧ zustimmung 14 22 5 7 = false ∧ zustimmung 15 22 4 7 = false := by decide
+
+/-- Anwendung von `zustimmung_scharf` auf 22 Schüler und 7 Lehrer: dieselben drei Aussagen, aus dem allgemeinen Satz. -/
+example : zustimmung 15 22 5 7 = true ∧ zustimmung 14 22 5 7 = false ∧ zustimmung 15 22 4 7 = false :=
+  zustimmung_scharf 22 7 (by decide) (by decide)
 
 /-- Beispiel zu `zustimmung_mono_eb` und `zustimmung_mono_lehrer`: von 15 auf 22 zustimmende Erziehungsberechtigte, von 5 auf 7 Lehrer. -/
 example : zustimmung 22 22 7 7 = true :=
@@ -181,6 +190,10 @@ theorem klassenanteil_grenzfaelle :
     klassenanteilZulaessig 1 39 = true ∧ klassenanteilZulaessig 2 39 = false ∧
     klassenanteilZulaessig 2 40 = true ∧ klassenanteilZulaessig 3 40 = false ∧
     klassenanteilZulaessig 2 59 = true ∧ klassenanteilZulaessig 3 59 = false := by decide
+
+/-- Anwendung von `klassenanteil_mono_klassen`: Eine Versuchsklasse ist bei 20 Klassen zulässig (genau 5 vH), also auch bei 39. -/
+example : klassenanteilZulaessig 1 39 = true :=
+  klassenanteil_mono_klassen 1 (by decide : 20 ≤ 39) (by decide)
 
 /-! ## Hindernisse (§ 7 Abs 1, 3, 7, 8) -/
 
