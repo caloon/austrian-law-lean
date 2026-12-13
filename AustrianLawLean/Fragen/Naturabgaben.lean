@@ -15,8 +15,8 @@ open LandesAbg.NaturabgabenAllaussagen
 
 /-! ## Schottergrube in Niederösterreich: mehrere Vorschreibungen -/
 
-/-- **Frage:** Zwei Abbaubetreiber in Niederösterreich fördern zusammen 300 Tonnen Kies; zahlen sie, wenn sie getrennt abrechnen (zwei Mengen), mehr als bei gemeinsamer Abrechnung?
-    **Antwort:** Nein, nach dem Modell nie mehr, höchstens einen Cent weniger bei einer Teilung in zwei Mengen (die Wahl der Vorschreibungseinheit ist nicht modelliert, in Wirklichkeit entsteht die Schuld je Betreiber im Vierteljahr): Der Betrag für eine Menge ist Menge mal Satz, abgerundet auf ganze Cent (Annahme 2 des Ausgangsmoduls; das Gesetz regelt die Rundung des Betrags nicht). Bei 24,6 Cent je Tonne (Landschaftsabgabeverordnung 2024) sind 300 Tonnen 73,80 Euro; eine Tonne allein 24 Cent. Beispiel: 2 × 1 Tonne kosten 24 + 24 = 48 Cent, zusammen 49 Cent; bewiesen ist die Grenze von einem Cent für zwei Teile. -/
+/-- **Frage:** Ein Abbaubetreiber in Niederösterreich fördert 300 Tonnen Kies. Ergibt die Rechnung mehr, wenn die Menge auf zwei Teilmengen aufgeteilt und jede für sich gerechnet wird?
+    **Antwort:** Nein, nach dem Modell nie mehr, höchstens einen Cent weniger bei einer Teilung in zwei Mengen (wie die Menge auf Vorschreibungen verteilt wird, ist nicht modelliert; die Schuld entsteht je Betreiber im Kalendervierteljahr, und die Bagatellgrenze von 30 Euro gilt je Vierteljahr): Der Betrag für eine Menge ist Menge mal Satz, abgerundet auf ganze Cent (Annahme 2 des Ausgangsmoduls; das Gesetz regelt die Rundung des Betrags nicht). Bei 24,6 Cent je Tonne (Landschaftsabgabeverordnung 2024) sind 300 Tonnen 73,80 Euro; eine Tonne allein 24 Cent. Beispiel: 2 × 1 Tonne kosten 24 + 24 = 48 Cent, zusammen 49 Cent; bewiesen ist die Grenze von einem Cent für zwei Teile. -/
 theorem frage_noe_aufteilen :
     betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 300 = .cent 7380 ∧
     betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 1 = .cent 24 ∧

@@ -1,5 +1,7 @@
 # Semantische Prüfung: Landesabgaben-Allaussagen und Fragen
 
+Review durch Gemini (ein anderes Modell als das der Autoren) über den ganzen Diff.
+
 Geprüft wurden die vier neuen Allaussagen-Module (`AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean`, `AustrianLawLean/LandesAbg/NaturabgabenAllaussagen.lean`, `AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean`, `AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean`), die vier zugehörigen Fragen-Dateien (`AustrianLawLean/Fragen/Sonderabgaben.lean`, `AustrianLawLean/Fragen/Naturabgaben.lean`, `AustrianLawLean/Fragen/Verwaltungsabgaben.lean`, `AustrianLawLean/Fragen/Jagdabgaben.lean`), die Zitatkorrektur im Kopf von `AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean` sowie die zugehörige Änderung in `site/module.md` nach `.agents/skills/semantische-pruefung/SKILL.md`.
 
 Die Richtungstests aller übrigen Ungleichungen, Rundungsabschätzungen, Inklusiv-/Exklusivgrenzen, Quantoren und Rechenbeispiele sind ohne Beanstandung; leere Voraussetzungen wurden nicht gefunden.
@@ -67,4 +69,6 @@ Funde: Klasse 1: 1, Klasse 2: 0, Klasse 3: 2, Klasse 4: 6
 * Fund 3 (Klasse 3, Oberösterreich): Erstreckung der Verleihung und der damit zusammenhängende Nachweis stehen jetzt unter „Nicht modelliert“ in `VerwaltungsabgabenAllaussagen`. Der Wortlaut (`LOO40021239`, § 1 Abs 2 lit e) wurde im RIS nachgelesen.
 * Funde 7 und 8 (Klasse 4): Docstring von `prozent_gefunden_iff` auf den bewiesenen Teil beschränkt; Kopf von `JagdFischereiAllaussagen` nennt den nicht modellierten Antrag nach § 6a Abs 2 K-JAG.
 * Fund 9 (Klasse 4): Die Tabellenzeile von `LandesAbg/Naturabgaben.lean` in `site/module.md` war durch ein Ersetzen im ganzen Text versehentlich verändert worden; zurückgesetzt. Der Bezeichner `vbg_steine_halb_allgemein` steht nur in der Zeile des neuen Moduls.
-* Funde 4, 5, 6 (Klasse 4): nicht geändert. Die Sätze, die `if`-Zweige entfalten, sind als Aussagen über das Modell im Kopf so benannt; die Zusatzaussagen in den Fragen sind in den Sätzen der Module bewiesen.
+* Fund 4 (Klasse 4): Befund nennt jetzt „bei einem Volumen über null“.
+* Fund 5 (Klasse 4): Docstring von `motorboot_befreit_gdw` weist die Entfaltung der Definition aus und nennt, dass nur die Befreiung nach der Antriebsleistung modelliert ist (ebenso der Befund); die Sätze zur Kurabgabe sind im Kopf als Aussagen über das Modell benannt, nicht geändert.
+* Fund 6 (Klasse 4): Die Zusatzaussagen in den Fragen nennen jetzt die Sätze, die sie beweisen (`orf_tirol_le_kaernten`, `motorboot_befreit_gdw`).

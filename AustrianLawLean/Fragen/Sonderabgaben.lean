@@ -15,7 +15,7 @@ open LandesAbg.Sonderabgaben LandesAbg.SonderabgabenAllaussagen
 
 /-- **Frage:** Kann ein Haushalt mit einem oder mehreren ORF-Beiträgen in der Steiermark weniger an Landesabgabe zum ORF-Beitrag zahlen als in Kärnten?
     **Antwort:** Nein, im Modell nicht: Für jede Zahl von mindestens einem ORF-Beitrag ist die steirische Abgabe (4,70 Euro je Beitrag) höher als die Kärntner (30 vH von 15,30 Euro, auf zehn Cent gerundet).
-    Beispiel: ein Beitrag 4,70 gegen 4,60 Euro, hundert Beiträge 470 gegen 459 Euro. In Tirol (20 vH) ist sie für jede Zahl nie höher als in Kärnten. -/
+    Beispiel: ein Beitrag 4,70 gegen 4,60 Euro, hundert Beiträge 470 gegen 459 Euro. In Tirol (20 vH) ist sie für jede Zahl nie höher als in Kärnten (`orf_tirol_le_kaernten`). -/
 theorem frage_orf_steiermark_kaernten :
     (∀ n, 1 ≤ n → prozentAbgabe 30 (n * ORFBeitrG.Beitragspflicht.beitragMonat) < n * 470) ∧
     orfLandesabgabe .steiermark 1 = some 470 ∧ orfLandesabgabe .kaernten 1 = some 460 ∧
@@ -26,7 +26,7 @@ theorem frage_orf_steiermark_kaernten :
 
 /-- **Frage:** Wird die Kärntner Motorbootabgabe mit dem Jahreswechsel 2027 für ein Boot (jede Leistung, jede Antriebsart) niedriger?
     **Antwort:** Nein, im Modell nicht: Für jede Leistung und jede Antriebsart ist der Monatsbetrag 2027 nicht niedriger als der geltende Wert 2026 (Verordnung LGBl. Nr. 93/2024), und zwar bei jeder der beiden Stufen 2027 (Betrag des Gesetzes oder geltender Wert; Lesart: das Gesetz nennt die Beträge ab 2027 selbst, eine spätere Verordnung wurde nicht gefunden).
-    Beispiel: 20 kW ohne Elektroantrieb 49,80 Euro 2026, 74,80 Euro ab 2027. Befreit bleibt, wer unter 1 kW (E-Antrieb unter 4,4 kW) hat, in beiden Jahren. -/
+    Beispiel: 20 kW ohne Elektroantrieb 49,80 Euro 2026, 74,80 Euro ab 2027. Befreit bleibt, wer unter 1 kW (E-Antrieb unter 4,4 kW) hat, in beiden Jahren (`motorboot_befreit_gdw`). -/
 theorem frage_motorboot_2027 :
     (∀ s elektro k, betragCent (motorboot .stichtag2026 .geltend elektro k) ≤ betragCent (motorboot .ab2027 s elektro k)) ∧
     betragCent (motorboot .stichtag2026 .geltend false 200) = 4980 ∧ betragCent (motorboot .ab2027 .geltend false 200) = 7480 := by

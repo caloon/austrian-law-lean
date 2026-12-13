@@ -35,11 +35,11 @@ Alle Aussagen gelten für **jede** Anzahl, jeden Betrag (Cent), jede Fläche und
   Der Satz ab 1. 3. 2026 ist für jedes Entgelt und jeden Bruttonutzen nie niedriger als der bisherige und beim vollen Satz ab einer Bemessungsgrundlage von 40 Cent höher; ermäßigt ist nie mehr als voll (`sport_ermaessigt_le`).
   Ein Euro Bruttonutzen aus Speisen und Getränken wirkt nie stärker als ein Euro Entgelt (`sport_bruttonutzen_le_entgelt`).
 * **Wiener Umweltabgabe (`umweltRahmen_gdw`, `umweltRahmen_scharf`):** Der Rahmen ist genau `5 · Ertrag ≤ 6 · Aufwand`; der höchste zulässige Ertrag ist `⌊6 · Aufwand / 5⌋` Cent.
-* **Kärntner Motorbootabgabe (`motorboot_befreit_gdw`, `motorboot_kw_mono`, `motorboot_elektro_pauschal`, `motorboot_2027_nicht_niedriger`):** Befreit ist genau unter 1 kW oder bei E-Antrieb unter 4,4 kW. Ohne E-Antrieb wächst die Abgabe
+* **Kärntner Motorbootabgabe (`motorboot_befreit_gdw`, `motorboot_kw_mono`, `motorboot_elektro_pauschal`, `motorboot_2027_nicht_niedriger`):** Nach der Antriebsleistung befreit ist genau unter 1 kW oder bei E-Antrieb unter 4,4 kW (die übrigen Ausnahmen des § 3 sind nicht Teil von `motorboot`). Ohne E-Antrieb wächst die Abgabe
   mit der Leistung nie ab; mit E-Antrieb ist sie ab 4,4 kW ein fester Betrag. Die Abgabe wird mit dem Wechsel zum 1. 1. 2027 für keine Leistung niedriger (bezogen auf den geltenden Wert 2026 und den Betrag des Gesetzes
   oder den geltenden Wert 2027, jeweils in der Lesart von `Sonderabgaben`). Die Einnahmengrenze der Gewerbsmäßigkeit (`gewerbsmaessig_ab2027_dann_2026`, `gewerbsmaessig_geltend_dann_grundbetrag`) ist ab 2027 strenger:
   Wo die (notwendige) Bedingung einer ausschließlich gewerbsmäßigen Verwendung nach der Fassung 2027 erfüllt ist, ist sie es auch nach der Fassung 2026 (wegen der höheren Grenze, nicht umgekehrt).
-* **Niederösterreichische Seuchenvorsorgeabgabe (`seuche_mono_liter`, `seuche_bis_3500`, `seuche_schritt`, `seuche_2027_nicht_niedriger`):** Mehr Restmüllvolumen kostet nie weniger; bis 3.500 Liter gilt der Sockel; über 3.500 Liter
+* **Niederösterreichische Seuchenvorsorgeabgabe (`seuche_mono_liter`, `seuche_bis_3500`, `seuche_schritt`, `seuche_2027_nicht_niedriger`):** Mehr Restmüllvolumen kostet nie weniger; bei einem Volumen über null bis 3.500 Liter gilt der Sockel; über 3.500 Liter
   steigt der Betrag je weitere 1.000 Liter um denselben Steigerungsbetrag; der Wechsel zum 1. 1. 2027 macht für kein Volumen niedriger.
 * **Steiermark, Kurabgabe (`kurabgabe_none_gdw`, `kurabgabe_befreit`, `kurabgabe_voll`, `kurabgabe_hoechstens`):** Ein Satz über einem Euro ergibt für jede Nächtezahl `none`; ein Kind unter 15 und eine Person mit Hauptwohnsitz im Kurort zahlen nie etwas;
   alle anderen zahlen im Modell genau Satz mal Nächte (weitere Befreiungen und Ermäßigungen des Gesetzes, etwa Aufenthalt über ein Jahr, sind nicht modelliert), nie mehr als einen Euro je Nacht.
@@ -192,7 +192,8 @@ def betragCent : Motorboot → Nat
   | .befreit => 0
   | .cent c => c
 
-/-- Befreit ist für jede Fassung und Stufe genau unter 1 kW (10 Zehntel kW) oder bei Elektroantrieb unter 4,4 kW (44 Zehntel kW). -/
+/-- Befreit ist für jede Fassung und Stufe genau unter 1 kW (10 Zehntel kW) oder bei Elektroantrieb unter 4,4 kW (44 Zehntel kW); Entfaltung der Definition `motorboot`,
+    die nur die Befreiung nach der Antriebsleistung kennt (die übrigen Ausnahmen des § 3 K-MBAG sind nicht modelliert). -/
 theorem motorboot_befreit_gdw (f : Fassung) (s : Stufe) (elektro : Bool) (k : Nat) :
     motorboot f s elektro k = .befreit ↔ (k < 10 ∨ (elektro = true ∧ k < 44)) := by
   unfold motorboot
