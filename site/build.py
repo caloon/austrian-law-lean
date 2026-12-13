@@ -95,6 +95,10 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
 ]
+# Einzelne Leserseiten ohne eigenen Eintrag in der Kopfnavigation (über Startseite und Fließtext verlinkt).
+LESER_SEITEN = [
+    ("site/was-lean-beweist.md", "was-lean-beweist.html", "index.html"),
+]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
@@ -111,6 +115,9 @@ def link(href: str, basis: str = "") -> str:
     if pfad in ("dot.md", "dot.html"):
         return basis + "diagramme/ablaeufe.html" + anker
     for quelle, ausgabe in DIAGRAMM_SEITEN:
+        if pfad in (quelle, Path(quelle).name):
+            return basis + ausgabe + anker
+    for quelle, ausgabe, _ in LESER_SEITEN:
         if pfad in (quelle, Path(quelle).name):
             return basis + ausgabe + anker
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
@@ -1189,7 +1196,10 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<span>Arbeitsplan, Ringe, offene Pakete und Stand der Reviews</span></a>',
               '<a class="entry-card" href="verwandte.html"><b>Verwandte Projekte</b>'
               '<span>Vergleich mit anderen Formalisierungen (USA, Kanada, Italien, Indien, Offenes Recht, Catala, '
-              'L4)</span></a>']
+              'L4)</span></a>',
+              '<a class="entry-card" href="was-lean-beweist.html"><b>Was Lean beweist</b>'
+              '<span>drei Ebenen: vom Kernel bewiesen, laufend geprüft und bewusst offen gelassen — mit '
+              'aktuellen Zahlen</span></a>']
     if hat_docs:
         karten.append('<a class="entry-card" href="docs/AustrianLawLean.html"><b>API-Dokumentation</b>'
                       '<span>jede Datei, Definition und jeder Satz mit Aussage und Erläuterung, '
@@ -1224,6 +1234,58 @@ def rechtsstand() -> str:
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
     return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
+
+
+def _zahl(n: int) -> str:
+    return f"{n:,}".replace(",", " ")
+
+
+def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
+    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen je Ebene direkt aus den Quellen gezählt."""
+    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
+    satz_re = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
+    beispiel_re = re.compile(r"^\s*example\b", re.M)
+    def_re = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
+        r"(?:def|structure|inductive|abbrev|instance|class)\s",
+        re.M,
+    )
+    saetze = beispiele = defs = schnittstelle_module = 0
+    for f in lean_dateien:
+        t = f.read_text(encoding="utf-8")
+        saetze += len(satz_re.findall(t))
+        beispiele += len(beispiel_re.findall(t))
+        defs += len(def_re.findall(t))
+        if "Grundlagen.WertungSchnittstelle" in t:
+            schnittstelle_module += 1
+    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    normen = stand.get("normen", [])
+    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
+    judikatur = stand.get("judikatur", [])
+    snapshots = len(list((ROOT / "verify" / "snapshots" / "pruefungen").glob("*.txt")))
+    bool_defaults = json.loads((ROOT / "verify" / "bool_defaults.json").read_text(encoding="utf-8"))
+    bool_dateien = len(bool_defaults)
+    bool_felder = sum(bool_defaults.values())
+    reviews = sorted((ROOT / "reviews").glob("*.md"))
+    mut_reviews = sum(1 for r in reviews if "Mutation" in r.read_text(encoding="utf-8"))
+    zeilen = [
+        "| Ebene | Kennzahl | Wert |",
+        "|---|---|---:|",
+        f"| 1 · Kernel | Lean-Module (`AustrianLawLean/`) | {_zahl(len(lean_dateien))} |",
+        f"| 1 · Kernel | Definitionen und Typen | {_zahl(defs)} |",
+        f"| 1 · Kernel | Bewiesene Sätze (`theorem` / `lemma`) | {_zahl(saetze)} |",
+        f"| 1 · Kernel | Geprüfte Beispiele (`example`) | {_zahl(beispiele)} |",
+        f"| 1 · Kernel | Module mit `Grundlagen.WertungSchnittstelle` | {_zahl(schnittstelle_module)} |",
+        f"| 2 · Geprüft | Zitierte Bestimmungen in `stand.json` ({_zahl(len(gesetze))} Gesetze/VO) | {_zahl(len(normen))} |",
+        f"| 2 · Geprüft | Geprüfte Rechtsprechungs-Einträge in `stand.json` | {_zahl(len(judikatur))} |",
+        f"| 2 · Geprüft | Schnappschüsse der Prüfungsseiten (`verify/snapshots/pruefungen/`) | {_zahl(snapshots)} |",
+        f"| 2 · Geprüft | Semantische Reviews (`reviews/`), davon mit Mutationstests | {_zahl(len(reviews))} ({_zahl(mut_reviews)}) |",
+        f"| 2 · Geprüft | Nachgerechnete Praxisfälle ([Praxisfälle](praxisfaelle.html)) | {_zahl(len(praxisfaelle))} |",
+        f"| 2 · Ratchet | Altbestands-`Bool`-Voreinstellungen (`verify/bool_defaults.json`) | {_zahl(bool_felder)} in {_zahl(bool_dateien)} Dateien |",
+        f"| 3 · Offen | Dokumentierte Spannungen ([Spannungen](spannungen.html)) | {_zahl(len(spannung_liste))} |",
+        f"| 3 · Offen | Mutmaßliche Fehler im geltenden Text ([Fehler](fehler.html)) | {_zahl(len(fehler_liste))} |",
+    ]
+    return "\n".join(zeilen)
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
@@ -1670,6 +1732,20 @@ def main() -> None:
             ziel = aus / ausgabe
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+    # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
+    for quelle, ausgabe, aktuell in LESER_SEITEN:
+        l_text = (ROOT / quelle).read_text(encoding="utf-8")
+        l_text = l_text.replace("<!-- KENNZAHLEN -->", kennzahlen())
+        l_text = l_text.replace("<!-- STAND -->", rechtsstand())
+        if "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->" in l_text:
+            l_text = l_text.replace(
+                "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->",
+                was_lean_beweist_zahlen(praxisfaelle, spannung_liste, fehler_liste),
+            )
+        l_titel, l_body = md_zu_html(l_text, toc=True, seite=ausgabe)
+        if not CHECK_ONLY:
+            assert aus is not None
+            (aus / ausgabe).write_text(seite(l_titel, l_body, aktuell, hat_docs, hat_leanviz), encoding="utf-8")
     if not CHECK_ONLY:
         assert aus is not None
         # Weiterleitung für bisherige Links auf dot.html
