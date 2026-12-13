@@ -52,6 +52,7 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 
 ## Nicht modelliert
 
+* § 7: Der Wortlaut bindet nur die gleichmäßigen Raten an Zeitabschnitte von höchstens einem Jahr, nicht die Annuitäten; `pfandsicherheitErfuellt` wendet die Zwölf-Monats-Grenze auf beide an (strenger als der Wortlaut bei Annuitäten, *Lesart*).
 * § 7: Ob die Raten „gleichmäßig“ sind oder Annuitäten vereinbart sind, geht als Tatsache ein (`tilgungswieVorgeschrieben`); die
   Tagesgrenze des Erlöschens (mit Beginn oder Ablauf des Tages) ist nicht festgelegt: Je nach Zählweise ist eine der beiden
   Lesarten an ihrer Grenze um einen Tag verschoben (Review, Punkt 4.5).

@@ -87,7 +87,7 @@ Rechtssätze zu § 4 und § 3:
   `Datum.plusJahre` (*Lesart*: das Ende der Dauer ist der Tag, an dem das Baurecht erlischt; das Gesetz sagt nur „Jahre“).
 * **Zwei Jahre Rückstand (`verfall_grenze`):** Eine Verfallsklausel ist nur ab zwei vollen Jahren Bauzinsrückstand zulässig
   (*Lesart*: „wenigstens zwei aufeindanderfolgende Jahre“ als zwei aufeinanderfolgende volle Jahre); `verfall_mono` zeigt für alle Jahreszahlen, dass
-  ein längerer Rückstand nie wieder unzulässig macht.
+  eine Verfallsklausel mit höherer Schwelle (in vollen Jahren) nie wieder unzulässig wird, wenn die Klausel mit niedrigerer Schwelle zulässig war.
 * **Feststehende Mängel schlagen offene Wertungen (`mangel_schlaegt_offen`, `zulaessig_monoton`):** Steht ein Mangel aus den
   Tatsachen fest (zum Beispiel neun Jahre Dauer), ist die Bestellung unzulässig, auch wenn die Frage der auflösenden Bedingung
   oder des Gewichts eines Kündigungsgrundes noch offen ist. Entscheidet man eine offene Wertung, ändert sich ein
@@ -102,13 +102,14 @@ Rechtssätze zu § 4 und § 3:
 
 * § 1 Abs 1 und 2, § 2 (im RIS nicht als eigene Bestimmung geführt), § 5 Abs 1 (Entstehung durch bücherliche Eintragung) und
   Abs 2 Sätze 2 bis 5 (Rang von Pfandrechten, eigene Grundbuchseinlage), §§ 6, 6a (Baurechtswohnungseigentum), 8, 10 bis 12.
+* Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`. `nurTeilEinesGebaeudes` ist als Eingabe das Ergebnis der Abgrenzung nach RS0134681 (bautechnisch), keine eigene Wertung.
 * Verlängerung des Baurechts während des Bestehens (RS0103290) und Eigentümer-Baurecht (RS0108048).
 * Ob ein Vertragswortlaut eine auflösende Bedingung, einen unbestimmten Endtermin oder ein Kündigungsrecht enthält: Das
   ist Auslegung; das Modell nimmt die Wertungen als Eingabe.
 * Die Aufspaltung der Kündigungsvereinbarung in Tatsache und Gewicht (siehe Spannungen) und Verfallsklauseln, die nicht auf
   aufeinanderfolgende Jahre abstellen: `verfallNachJahren` zählt aufeinanderfolgende volle Jahre; ob die Klausel das verlangt,
   ist Eingabe. Ob ein Rückstand von zwei nicht aufeinanderfolgenden Jahren genügt, ist nicht modelliert.
-* Der Tag, an dem das Baurecht erlischt (mit Beginn oder Ablauf des Tages `ende`): `dauer_grenzen` ist mit beiden Zählweisen vereinbar.
+* Der Tag, an dem das Baurecht erlischt (mit Beginn oder Ablauf des Tages `ende`): `dauer_grenzen`, `frage_dauer` und der Befund zur Dauer gelten nur für die Lesart, dass das Baurecht mit dem Beginn des Tages `ende` erlischt; erlischt es erst mit dem Ablauf dieses Tages, verschieben sich beide Grenzen um einen Tag (28. 2. 2037 wäre dann genau zehn Jahre, 1. 3. 2127 hundert Jahre und einen Tag).
 * Die Zählung von Tagen im Fristbeginn (ABGB § 902) für die Dauer; die Dauer wird von Datum zu Datum gerechnet.
 
 Keine Rechtsauskunft. Siehe README.

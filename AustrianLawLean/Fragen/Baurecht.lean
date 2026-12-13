@@ -34,8 +34,9 @@ theorem frage_bauzins_wertsicherung :
 open BauRG.Bestellung in
 /-- **Frage:** Im Vertrag steht, dass der Grundeigentümer das Baurecht beenden kann, wenn ich den Bauzins ein Jahr lang nicht
     zahle. Gilt das?
-    **Antwort:** Nein, nach § 4 Abs 2 BauRG kann das Erlöschen wegen Verzugs nur für den Fall vereinbart werden, dass der
-    Bauzins für wenigstens zwei aufeinanderfolgende Jahre rückständig bleibt (im Modell: in vollen Jahren gezählt). -/
+    **Antwort:** Nach § 4 Abs 2 BauRG kann das Erlöschen wegen Verzugs nur für den Fall vereinbart werden, dass der
+    Bauzins für wenigstens zwei aufeinanderfolgende Jahre rückständig bleibt (im Modell: in vollen Jahren gezählt); eine
+    Klausel mit einem Jahr entspricht dem nicht. Welche Folge das für den Vertrag hat, entscheidet das Modell nicht. -/
 theorem frage_verzug :
     verfallZulaessig (some 1) = false ∧ verfallZulaessig (some 2) = true := by decide
 
@@ -45,7 +46,7 @@ open BauRG.Erloeschen in
 /-- **Frage:** Das Baurecht ist abgelaufen, das Haus hat einen Bauwert von 240 000 €, im Vertrag steht nichts über eine
     Entschädigung. Was bekomme ich?
     **Antwort:** Mangels anderer Vereinbarung ein Viertel des vorhandenen Bauwertes (§ 9 Abs 2 BauRG), also 60 000 €; das
-    Haus fällt an den Grundeigentümer (§ 9 Abs 1). Steht eine andere Entschädigung im Vertrag, gilt diese. -/
+    Haus fällt an den Grundeigentümer (§ 9 Abs 1, nicht modelliert). Steht eine andere Entschädigung im Vertrag, geht sie vor (modelliert am Beispiel null). -/
 theorem frage_entschaedigung :
     entschaedigung none 24000000 = 6000000 ∧ entschaedigung (some 0) 24000000 = 0 := by decide
 
