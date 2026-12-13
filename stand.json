@@ -10034,17 +10034,6 @@
       "kurz": "FristenÜbk",
       "gesetzesnummer": "10000765",
       "art": "Art",
-      "nummer": "11",
-      "dokumentnummer": "NOR12010632",
-      "dateien": [
-        "AustrianLawLean/Grundlagen/Fristende.lean"
-      ],
-      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
-    },
-    {
-      "kurz": "FristenÜbk",
-      "gesetzesnummer": "10000765",
-      "art": "Art",
       "nummer": "4",
       "dokumentnummer": "NOR12010625",
       "dateien": [
@@ -10064,6 +10053,17 @@
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181, Issue #271"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12010632",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
     },
     {
       "kurz": "WaffG",
@@ -47494,7 +47494,8 @@
       "nummer": "7",
       "dokumentnummer": "NOR40216795",
       "dateien": [
-        "AustrianLawLean/FSGGV/Sehen.lean"
+        "AustrianLawLean/FSGGV/Sehen.lean",
+        "AustrianLawLean/FSGGV/SehenAllgemein.lean"
       ]
     },
     {
@@ -47504,7 +47505,8 @@
       "nummer": "8",
       "dokumentnummer": "NOR40131378",
       "dateien": [
-        "AustrianLawLean/FSGGV/Sehen.lean"
+        "AustrianLawLean/FSGGV/Sehen.lean",
+        "AustrianLawLean/FSGGV/SehenAllgemein.lean"
       ]
     },
     {
