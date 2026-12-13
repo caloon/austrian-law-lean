@@ -84,6 +84,7 @@
       "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
         "AustrianLawLean/EStG/Tarif.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
@@ -5775,7 +5776,8 @@
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Entlassungsschutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean"
       ]
     },
     {
@@ -34876,7 +34878,8 @@
       "nummer": "1a",
       "dokumentnummer": "NOR40256546",
       "dateien": [
-        "AustrianLawLean/ForstG/Wald.lean"
+        "AustrianLawLean/ForstG/Wald.lean",
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
       ],
       "notiz": "Fassung seit 17.11.2023: Waldbegriff, Mindestgröße 1 000 m² und 10 m Breite, Ausnahmen"
     },
@@ -34887,7 +34890,8 @@
       "nummer": "4",
       "dokumentnummer": "NOR40054054",
       "dateien": [
-        "AustrianLawLean/ForstG/Wald.lean"
+        "AustrianLawLean/ForstG/Wald.lean",
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
       ],
       "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung"
     },
