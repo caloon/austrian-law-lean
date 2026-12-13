@@ -62,8 +62,9 @@ einzelnen Bausparer nur mittelbar.
   (§ 3 Abs 2 Z 4); die Eigenmittelgrenze des § 2 Abs 1 Z 2 lit. b, die Regelung des § 8 Abs 1 und 3 (Anlageformen,
   Vorsorge) sowie die Verordnungsermächtigung des § 11 (Höchstbeträge, Großbausparverträge).
 * Was „gering“ in Abs 4 Z 2 heißt (die Grenze setzt die FMA durch Verordnung nach § 11 Abs 2 Z 5; hier nicht abgefragt).
-* Rundung bei Prozentwerten: Das Gesetz regelt sie nicht; das Modell vergleicht Cent-Beträge ohne Rundung und führt
-  keinen gerundeten Wert ein.
+* Rundung bei Prozentwerten: Das Gesetz regelt sie nicht. Die Grenzen (80 vH, 60 vH, 40 vH, 20 vH, 3 vH) vergleicht das Modell
+  ganzzahlig ohne Rundung; nur bei der Zuführung von 70 vH (§ 8 Abs 4 Satz 2) liest es „zu 70 vH“ als auf einen Cent genau
+  (Lesart, siehe `zufuehrungKorrekt`).
 * Die Rechtsfolgen eines Verstoßes (Aufsichtsmaßnahmen der FMA, Strafbestimmung des § 15).
 
 Keine Rechtsauskunft. Siehe README.
@@ -113,10 +114,16 @@ def zaehltAufQuote : Ersatzsicherheit → Bool
   | .z2 | .z3 | .z5 | .z7 | .z8 | .z9 => true
   | .z1 | .z4 | .z6 => false
 
-/-- Genau die Ziffern 2, 3, 5, 7, 8 und 9 zählen auf die Quote. -/
+/-- Genau die Ziffern 2, 3, 5, 7, 8 und 9 zählen auf die Quote (folgt aus der Definition `zaehltAufQuote`; das Beispiel danach
+    zeigt beide Ausgänge). -/
 theorem zaehlt_auf_quote_gdw (e : Ersatzsicherheit) :
     zaehltAufQuote e = true ↔ (e = .z2 ∨ e = .z3 ∨ e = .z5 ∨ e = .z7 ∨ e = .z8 ∨ e = .z9) := by
   cases e <;> simp [zaehltAufQuote]
+
+/-- Beispiel: Die Bankgarantie (Z 1) und die Haftungsübernahme einer Gemeinde (Z 6) zählen nicht auf die Quote, die Abtretung
+    von Lebensversicherungsansprüchen (Z 5) schon. -/
+example : zaehltAufQuote .z1 = false ∧ zaehltAufQuote .z6 = false ∧ zaehltAufQuote .z4 = false ∧
+    zaehltAufQuote .z5 = true := by decide
 
 /-- **§ 10 Abs 3 Z 5 BSpG:** Die Abtretung von Ansprüchen aus Lebensversicherungen ist als Ersatzsicherheit bis zu 80 vH des
     Rückkaufwertes möglich. Cent; ohne Rundung. -/

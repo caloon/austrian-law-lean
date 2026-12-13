@@ -17,7 +17,7 @@ open BSpG.Begriffe in
 /-- **Frage:** Ich möchte mit dem Bauspardarlehen eine berufliche Weiterbildung bezahlen. Nennt das Bausparkassengesetz das als
     Zweck?
     **Antwort:** Ja, Ausgaben für die berufliche Weiterbildung sind „Maßnahmen der Bildung“ (§ 1 Abs 4 BSpG); eine weitere
-    Bedingung hat das Modell dafür nicht. -/
+    Bedingung hat das Modell dafür nicht (`bildung_stets_erfasst`). -/
 theorem frage_weiterbildung : erfasst ⟨.bildung, .offen⟩ = .ja := by decide
 
 open BSpG.Begriffe in

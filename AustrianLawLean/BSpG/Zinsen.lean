@@ -38,7 +38,7 @@ bekannt; diese wurde hier nicht abgefragt und nicht übernommen.
 * **Eine nur nach unten wirkende Zinsklausel genügt nie** (`ohne_erhoehung_nein`, Beispiel mit nur verpflichtender Herabsetzung): Ist die
   Erhöhung des Einlagenzinssatzes bei steigendem Maßstab nicht verpflichtend vorgesehen, ist § 7 Abs 3 Z 2 feststehend
   nicht erfüllt, gleichgültig wie die Wertungen zum Maßstab ausfallen.
-* **Alle vier Voraussetzungen sind nötig und genügen** (`abs3_ja_gdw`): Die Klausel besteht die Prüfung nach § 7 Abs 3
+* **Alle fünf Bedingungen des Modells sind nötig und genügen** (`abs3_ja_gdw`): Die Klausel besteht die Prüfung nach § 7 Abs 3
   genau dann, wenn der Maßstab im Vertrag angeführt ist, sachlich gerechtfertigt und vom Willen der Bausparkasse
   unabhängig ist und Erhöhung und Herabsetzung verpflichtend vorgesehen sind (unter der Lesart, dass auch die
   Herabsetzung verpflichtend vorgesehen sein muss).
@@ -118,7 +118,7 @@ theorem ohne_massstab_nein (k : Klausel) (h : k.massstabImVertrag = false) : abs
   cases hs : k.sachlichGerechtfertigt <;> cases hu : k.unabhaengigVomWillen <;> cases k.erhoehungVerpflichtend <;>
     cases k.herabsetzungVerpflichtend <;> simp [abs3, h, hs, hu, Wertung.und, Wertung.ofBool]
 
-/-- **Satz:** Die Voraussetzungen von § 7 Abs 3 sind erfüllt (`ja`) genau dann, wenn alle vier Voraussetzungen erfüllt sind. -/
+/-- **Satz:** Die Voraussetzungen von § 7 Abs 3 sind erfüllt (`ja`) genau dann, wenn alle fünf Bedingungen des Modells erfüllt sind (Z 1: Maßstab im Vertrag, sachlich gerechtfertigt, vom Willen unabhängig; Z 2: Erhöhung und, nach der Lesart, Herabsetzung verpflichtend). -/
 theorem abs3_ja_gdw (k : Klausel) :
     abs3 k = .ja ↔ (k.massstabImVertrag = true ∧ k.sachlichGerechtfertigt = .ja ∧ k.unabhaengigVomWillen = .ja ∧
       k.erhoehungVerpflichtend = true ∧ k.herabsetzungVerpflichtend = true) := by
@@ -135,9 +135,9 @@ theorem abs3_offen_wenn (s u : Wertung) (hs : s ≠ .nein) (hu : u ≠ .nein) (h
 example : abs3 (muster true .ja .offen true true) = .offen := by decide
 
 /-- Verneint eine Wertung, ist das Ergebnis `nein`, auch wenn die andere offen ist (feststehend schlägt offen). -/
-theorem abs3_nein_bei_verneinung (s u : Wertung) (h : s = .nein ∨ u = .nein) :
-    abs3 (muster true s u true true) = .nein := by
-  cases s <;> cases u <;> simp_all [abs3, muster, Wertung.und, Wertung.ofBool]
+theorem abs3_nein_bei_verneinung (m e h : Bool) (s u : Wertung) (hn : s = .nein ∨ u = .nein) :
+    abs3 (muster m s u e h) = .nein := by
+  cases m <;> cases e <;> cases h <;> cases s <;> cases u <;> simp_all [abs3, muster, Wertung.und, Wertung.ofBool]
 
 /-- Beispiel zu `abs3_nein_bei_verneinung`: Der Maßstab ist nicht sachlich gerechtfertigt, seine Unabhängigkeit ist offen. -/
 example : abs3 (muster true .nein .offen true true) = .nein := by decide
@@ -170,13 +170,13 @@ example : abs3 (muster false .offen .offen false false) = .nein := by decide
 def werbungErfuelltPflicht (nenntZinssatz nenntEffektivverzinsung : Bool) : Bool :=
   !nenntZinssatz || nenntEffektivverzinsung
 
-/-- Werbung ohne Zahlenangabe zum Zinssatz löst die Pflicht nicht aus. -/
+/-- Werbung ohne Zahlenangabe zum Zinssatz löst die Pflicht nicht aus (Auswertung der Definition `werbungErfuelltPflicht`). -/
 theorem werbung_ok_ohne_zahl (e : Bool) : werbungErfuelltPflicht false e = true := rfl
 
-/-- Mit Zinszahl und Effektivverzinsung ist die Pflicht erfüllt. -/
+/-- Mit Zinszahl und Effektivverzinsung ist die Pflicht erfüllt (Auswertung der Definition). -/
 theorem werbung_ok_mit_effektiv : werbungErfuelltPflicht true true = true := rfl
 
-/-- Mit Zinszahl, aber ohne Effektivverzinsung liegt ein Verstoß gegen § 4 Abs 3 vor. -/
+/-- Mit Zinszahl, aber ohne Effektivverzinsung liegt ein Verstoß gegen § 4 Abs 3 vor (Auswertung der Definition). -/
 theorem werbung_verstoss : werbungErfuelltPflicht true false = false := rfl
 
 end AustrianLawLean.BSpG.Zinsen

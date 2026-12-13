@@ -52,13 +52,13 @@ Abgefragt: `ris.py judikatur "BSpG"` und `"BSpG §7"` sowie `"Bausparkassengeset
 ## Befunde
 
 * **Wer Gläubiger ist, hängt nicht vom Innenverhältnis ab** (`glaeubiger_unabhaengig`): Nach RS0119033 bleibt der
-  Minderjährige als Vertragspartner Gläubiger, ob die erziehungsberechtigte Person im Namen des Minderjährigen oder als Drittzahler einzahlt und ob die Zuwendung wirksam war (ausgewiesen: folgt aus der Definition `glaeubiger`). Das Modell
+  Minderjährige als Vertragspartner Gläubiger, ob die erziehungsberechtigte Person im Namen des Minderjährigen oder als Drittzahler einzahlt und ob die Zuwendung wirksam war (ausgewiesen: folgt aus der Definition `glaeubiger`; das Modell unterscheidet „im Namen des Minderjährigen“ und „als Drittzahler“ nicht). Das Modell
   gibt dem Satz die Form: Der Vertragspartner bleibt Gläubiger; Aussagen über die Zuwendung selbst (Schenkung,
   Genehmigung) macht es nicht.
 * **Der Bezug entscheidet, wo die Ziffer ihn verlangt** (`erfasst_nein_bei_fehlendem_bezug`,
   `erfasst_offen_bei_offenem_bezug`): Bei den Verwendungen nach Z 1 bis 5 und Z 7 und bei der Pflege ist das Vorhaben
   nicht erfasst, wenn der Bezug feststehend fehlt, und offen, wenn er offen ist. Bei Verwendungen ohne Bezugsbedingung ist die
-  Wertung gleichgültig (`sonstiges_nie_erfasst`, `erschliessung_stets_erfasst`).
+  Wertung gleichgültig (`sonstiges_nie_erfasst`, `erschliessung_stets_erfasst`, `bildung_stets_erfasst`; alle drei sind Auswertungen der Definition `erfasst`).
 * **Erschließung braucht keine weitere Wertung** (`erschliessung_stets_erfasst`): Nach Z 6 genügt die Maßnahme selbst;
   das Modell lässt hier keine Wertung offen.
 * **Monotonie** (`erfasst_monoton`): Entscheidet man den Bezug, ändert das Ergebnis nur ein offenes `offen` ab, nie ein
@@ -178,7 +178,9 @@ structure Einzahlung where
 def glaeubiger (e : Einzahlung) : Person := e.vertragspartner
 
 /-- **Rechtsprechungssatz (OGH RS0119033, ECLI:AT:OGH0002:2004:RS0119033):** Für jede Einzahlung ändert weder die Person
-    des Zahlers noch die Wirksamkeit der Zuwendung, wer Gläubiger gegenüber der Bausparkasse ist. -/
+    des Zahlers noch die Wirksamkeit der Zuwendung, wer Gläubiger gegenüber der Bausparkasse ist. Der Beweis ist `rfl`: Der
+    Satz folgt aus der Definition `glaeubiger`, die dem Rechtssatz die Form gibt. Ob die erziehungsberechtigte Person „im
+    Namen des Minderjährigen“ oder „als Drittzahler“ zahlt, unterscheidet das Modell nicht (kein Feld dafür). -/
 theorem glaeubiger_unabhaengig (e : Einzahlung) (z : Person) (w : Wertung) :
     glaeubiger { e with zahler := z, zuwendungWirksam := w } = glaeubiger e := rfl
 
@@ -189,13 +191,26 @@ example : glaeubiger ⟨.minderjaehriger, .erziehungsberechtigter, .offen⟩ = .
 /-- Beispiel: Zahlt der Minderjährige selbst ein, ändert das nichts. -/
 example : glaeubiger ⟨.minderjaehriger, .minderjaehriger, .ja⟩ = .minderjaehriger := by decide
 
+/-- Beispiel: Ist die erziehungsberechtigte Person selbst Vertragspartner, ist sie Gläubiger (zweiter Ausgang von `glaeubiger`). -/
+example : glaeubiger ⟨.erziehungsberechtigter, .minderjaehriger, .offen⟩ = .erziehungsberechtigter := by decide
+
 /-! ## Sätze zu § 1 Abs 3 bis 5 -/
 
-/-- Nach Z 6 genügt die Maßnahme selbst: kein Bezug ist zu bewerten, auch bei offenem Bezug ist das Ergebnis `ja`. -/
+/-- Nach Z 6 genügt die Maßnahme selbst: kein Bezug ist zu bewerten, auch bei offenem Bezug ist das Ergebnis `ja`
+    (Auswertung der Definition `erfasst`). -/
 theorem erschliessung_stets_erfasst (b : Wertung) : erfasst ⟨.erschliessung, b⟩ = .ja := rfl
 
-/-- Was § 1 Abs 3 bis 5 nicht nennt, ist nicht erfasst, gleichgültig wie der Bezug ausfällt. -/
+/-- Was § 1 Abs 3 bis 5 nicht nennt, ist nicht erfasst, gleichgültig wie der Bezug ausfällt (Auswertung der Definition
+    `erfasst`). -/
+
 theorem sonstiges_nie_erfasst (b : Wertung) : erfasst ⟨.sonstiges, b⟩ = .nein := rfl
+
+/-- Nach Abs 4 genügt die Ausgabe für Berufsausbildung oder berufliche Weiterbildung selbst: Der Bezug ändert nichts
+    (Auswertung der Definition `erfasst`). -/
+theorem bildung_stets_erfasst (b : Wertung) : erfasst ⟨.bildung, b⟩ = .ja := rfl
+
+/-- Beispiel zu `bildung_stets_erfasst`: auch bei verneintem Bezug ist die Weiterbildung erfasst. -/
+example : erfasst ⟨.bildung, .nein⟩ = .ja := by decide
 
 /-- Fehlt der Bezug feststehend, ist das Vorhaben bei den Verwendungen, die ihn brauchen (Z 1 bis 5 und Z 7, Pflege), nicht
     erfasst. -/
