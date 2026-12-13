@@ -300,12 +300,24 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
   einer offenen Wertung nicht anhält und der Grund eines späteren Hindernisses dann vom früheren abweicht (`pruefen_nicht_monoton`).
   `Exakt` fehlt ebenfalls. **Wo der Grund schwankt, bleibt `pruefen` offen** (`pruefen_grund_schwankt`): Ist `mittelpunkt` offen und fehlt an allen Tagen der Haushalt,
   ergibt `nein` den Grund `keinMittelpunkt`, `ja` den Grund `keinTagMitHaushalt`; in beiden Entscheidungen besteht kein Anspruch,
-  aber der Ergebnistyp trägt den Grund. Ebenso bei `AlvLeistung.andere` und bei einer offenen Familienzeit. Eine Sicht ohne den
-  Grund (`…W`, Issue 824) ist nicht gebaut. Die Tage vor die offenen Hindernisse zu ziehen, löst das nicht: Bei offenem `mittelpunkt`
+  aber der Ergebnistyp trägt den Grund. Ebenso bei `AlvLeistung.andere` und bei einer offenen Familienzeit. Die Sicht ohne den
+  Grund ist `anspruchW` (Paket F2, unten). Die Tage vor die offenen Hindernisse zu ziehen, löst das nicht: Bei offenem `mittelpunkt`
   und fehlendem Haushalt an allen Tagen käme `keinTagMitHaushalt`, nach der Entscheidung mit `nein` aber `keinMittelpunkt` (die
   Monotonie in `mittelpunkt` ist allerdings schon im jetzigen `pruefen` verletzt, `pruefen_nicht_monoton`); eine feste Rangfolge der
   Gründe mit den Tagen zuerst bricht sie zusätzlich in `ungeplant` und in den Tagen und ändert entschiedene Ergebnisse (Nachrechnung
-  im Review zu Paket E1). Der saubere Weg ist die Sicht `…W` ohne den Grund.
+  im Review zu Paket E1). Der saubere Weg ist die Sicht `…W` ohne den Grund: `anspruchW` (Paket F2, `anspruchW_wie_pruefen`,
+  `anspruchK_monoton`, `anspruchK_exakt`, `anspruchW_beispiele`). Sie fragt nur, ob ein Anspruch besteht (voll oder anteilig, `ja`),
+  nicht, aus welchem Grund nicht (`nein`), und ist die Kleene-Verknüpfung von festen Voraussetzungen, Mittelpunkt, Vorbeschäftigung,
+  Familienzeit und dem Haushalt (`haushaltW`, mit der Wertung `ungeplant`); jede dieser Wertungen geht genau einmal ein. Sie ist
+  monoton und exakt in diesen Wertungen (`anspruchK_monoton`, `anspruchK_exakt`, auf der Eingabe `Komp`; auch im Mittelpunkt, wo
+  `pruefen` nicht monoton ist: `anspruchW_mittelpunkt_verfeinert`) und stimmt mit `pruefen` überein, wo dieses entscheidet; wo `pruefen`
+  offen ist, ist sie `ja`, `nein` oder `offen` (`anspruchW_offen_dann`). Im Gitter des Pakets (2 916 Fälle: Mittelpunkt dreiwertig, Leistung `keine` oder
+  `andere`, Familienzeit mit Überhang und Wertung `ja` oder `offen`, `ungeplant` dreiwertig, 31 Tage mit vier frei gewählten Tagen
+  (Haushalt, kein Haushalt, offen) und 27 Tagen mit Haushalt; jede Verfeinerung der Wertungen, der Leistung, der Familienzeit und der
+  offenen Tage nachgerechnet, Review F2) ist `pruefen` in 1 861 Fällen offen oder `anteiligOderKeiner`; davon ist die Sicht in 65 Fällen
+  `ja`, in 455 `nein` und in 1 341 `offen`; sie weicht in keinem Fall von dem ab, was in allen Verfeinerungen gilt. Die Exaktheit gilt auf den Wertungen, nicht auf dem `Fall`: Eine offene Tageslage oder ein offener Überhang der
+  Familienzeit, den keine Wertung des `Fall` entscheidet, bleibt offen (Review zu Paket E1). Eine Geburt vor dem 1. November 2023 ist
+  `offen` (nicht modelliert). Regel dazu: AGENTS.md 3.2.
 * Die Tatbestände „Mittelpunkt der Lebensinteressen“ (Z 2) und „rechtmäßiger Aufenthalt“ (Z 6) im Einzelnen; Z 2
   ist eine Wertung (`Wertung`), Z 6 eine festgestellte Tatsache; § 2 Abs 1 letzter Satz (Verweis auf § 2 Abs 1
   letzter Absatz KBGG).
@@ -1177,6 +1189,467 @@ theorem pruefen_offen_vorbeschaeftigung :
     let v := beispiel (List.replicate 31 .gemeinsamerHaushalt)
     pruefen { v with vorbeschaeftigung := ⟨0, false, .andere⟩ } = .offen ∧
     pruefen { v with vorbeschaeftigung := ⟨15, false, .andere⟩ } = .keinAnspruch .keineVorbeschaeftigung := by
+  decide
+
+/-! ## Sicht ohne Grund `anspruchW` (Paket F2, Issues 824 und 825) -/
+
+/-- Der Haushalt über alle Tage als Wertung, aus drei Abstraktionen der Tageswertungen: `pa` (mindestens ein Tag `ja`), `pb`
+    (mindestens ein Tag `nein`), `pc` (mindestens ein Tag `offen`) und der Wertung `u` (`Fall.ungeplant`). Ohne offenen Tag (`pc` falsch)
+    entscheidet `pruefen`: kein Tag `ja` heißt kein Anspruch, kein Tag `nein` voller Anspruch, beides anteilig oder nicht je nach `u`. Mit
+    offenen Tagen steht nur fest, was in jeder Entscheidung dieser Tage gilt: Ein Tag `ja` und ein Tag `nein` heißt in jeder Entscheidung
+    ein Teil der Tage (also `u`); nur Tage `ja` und offene heißt voller Anspruch oder `u`, also `ja` nur bei `u = ja`; nur Tage `nein`
+    und offene heißt kein Tag mit Haushalt oder `u`, also `nein` nur bei `u = nein`; nur offene Tage lassen alles offen. -/
+def haushaltAb (pa pb pc : Bool) (u : Wertung) : Wertung :=
+  if pc then
+    (if pa then (if pb then u else (if u = .ja then .ja else .offen))
+     else (if pb then (if u = .nein then .nein else .offen) else .offen))
+  else
+    (if pa then (if pb then u else .ja) else .nein)
+
+/-- **Die Tage als Wertung (Paket F2):** Besteht für die Tage `ws` (der Haushalt je Tag, `Tageslage.haushalt`) mit der Wertung `u`
+    (`Fall.ungeplant`) ein Anspruch, voll oder anteilig, als `Wertung`? Gleich dem Ausgang von `pruefen`, wo alle Tage entschieden sind;
+    mit offenen Tagen genau das, was in jeder Entscheidung dieser Tage gilt (`haushaltAb`). -/
+def haushaltW (ws : List Wertung) (u : Wertung) : Wertung :=
+  haushaltAb (decide (Wertung.ja ∈ ws)) (decide (Wertung.nein ∈ ws)) (decide (Wertung.offen ∈ ws)) u
+
+/-- Hilfssatz: Die Abstraktionen verfeinern sich: Was `ja` oder `nein` ist, bleibt es, ein offener Tag wird entschieden (`pc` wird
+    falsch, `pa` oder `pb` wahr), sonst ändert sich nichts. Dann verfeinert sich `haushaltAb`. -/
+theorem haushaltAb_mono (pa pb pc pa' pb' pc' : Bool) (u u' : Wertung)
+    (ha : pa = true → pa' = true) (hb : pb = true → pb' = true) (hc : pc' = true → pc = true)
+    (ha' : pa' = true → pa = true ∨ pc = true) (hb' : pb' = true → pb = true ∨ pc = true)
+    (hu : Wertung.Verfeinert u u') :
+    Wertung.Verfeinert (haushaltAb pa pb pc u) (haushaltAb pa' pb' pc' u') := by
+  unfold Wertung.Verfeinert at hu ⊢
+  cases pa <;> cases pb <;> cases pc <;> cases pa' <;> cases pb' <;> cases pc' <;> cases u <;> cases u' <;>
+    simp_all [haushaltAb]
+
+/-- Hilfssatz: Ist `haushaltAb` offen, gibt es zwei Entscheidungen der offenen Tage und der Wertung `u` (jeweils die offenen Tage alle
+    mit `x`, `u` mit `y`), die `ja` und `nein` ergeben. -/
+private theorem ab_exakt : ∀ (pa pb pc : Bool) (u : Wertung), haushaltAb pa pb pc u = .offen →
+    ∃ x1 y1 x2 y2 : Wertung,
+      (x1 ≠ .offen ∧ y1 ≠ .offen ∧ x2 ≠ .offen ∧ y2 ≠ .offen) ∧ (u = .offen ∨ u = y1) ∧ (u = .offen ∨ u = y2) ∧
+      haushaltAb (pa || (pc && decide (x1 = .ja))) (pb || (pc && decide (x1 = .nein))) false y1 = .ja ∧
+      haushaltAb (pa || (pc && decide (x2 = .ja))) (pb || (pc && decide (x2 = .nein))) false y2 = .nein := by
+  intro pa pb pc u h
+  cases pa <;> cases pb <;> cases pc <;> cases u <;>
+  first
+    | exact absurd h (by decide)
+    | exact ⟨.ja, .ja, .ja, .ja, by decide⟩
+    | exact ⟨.ja, .ja, .ja, .nein, by decide⟩
+    | exact ⟨.ja, .ja, .nein, .ja, by decide⟩
+    | exact ⟨.ja, .ja, .nein, .nein, by decide⟩
+    | exact ⟨.ja, .nein, .ja, .ja, by decide⟩
+    | exact ⟨.ja, .nein, .ja, .nein, by decide⟩
+    | exact ⟨.ja, .nein, .nein, .ja, by decide⟩
+    | exact ⟨.ja, .nein, .nein, .nein, by decide⟩
+    | exact ⟨.nein, .ja, .ja, .ja, by decide⟩
+    | exact ⟨.nein, .ja, .ja, .nein, by decide⟩
+    | exact ⟨.nein, .ja, .nein, .ja, by decide⟩
+    | exact ⟨.nein, .ja, .nein, .nein, by decide⟩
+    | exact ⟨.nein, .nein, .ja, .ja, by decide⟩
+    | exact ⟨.nein, .nein, .ja, .nein, by decide⟩
+    | exact ⟨.nein, .nein, .nein, .ja, by decide⟩
+    | exact ⟨.nein, .nein, .nein, .nein, by decide⟩
+
+/-- Die Tage (Wertungen je Tag) als Eingabe der Sicht: punktweise verfeinert. -/
+inductive TageVerfeinert : List Wertung → List Wertung → Prop
+  | nil : TageVerfeinert [] []
+  | cons {w w' : Wertung} {ws ws' : List Wertung} :
+      Wertung.Verfeinert w w' → TageVerfeinert ws ws' → TageVerfeinert (w :: ws) (w' :: ws')
+
+/-- Die Verfeinerung der Tage ist reflexiv. -/
+theorem TageVerfeinert.refl : ∀ ws : List Wertung, TageVerfeinert ws ws
+  | [] => .nil
+  | w :: ws => .cons (Wertung.verfeinert_refl w) (TageVerfeinert.refl ws)
+
+/-- Die Tage als Eingabe der Sicht: punktweise verfeinert, entschieden heißt keine Wertung offen. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar (List Wertung) :=
+  ⟨TageVerfeinert, fun l => ∀ w ∈ l, w ≠ .offen⟩
+
+/-- Die offenen Tage mit `x` entscheiden. -/
+def fuelle (x : Wertung) (ws : List Wertung) : List Wertung :=
+  ws.map (fun w => if w = .offen then x else w)
+
+/-- Das Entscheiden der offenen Tage ist eine Verfeinerung. -/
+theorem fuelle_verfeinert (x : Wertung) (ws : List Wertung) : TageVerfeinert ws (fuelle x ws) := by
+  induction ws with
+  | nil => exact .nil
+  | cons w ws ih =>
+    refine .cons ?_ ih
+    by_cases hw : w = .offen
+    · simp [hw, Wertung.Verfeinert]
+    · simp [hw, Wertung.Verfeinert]
+
+/-- Hilfssatz: Nach dem Entscheiden mit `x` steht `y` (nicht offen) in der Liste, wenn es schon darin stand oder `x` gleich `y` ist und es
+    offene Tage gab. -/
+theorem mem_fuelle (x y : Wertung) (hy : y ≠ .offen) (ws : List Wertung) :
+    y ∈ fuelle x ws ↔ y ∈ ws ∨ (x = y ∧ Wertung.offen ∈ ws) := by
+  induction ws with
+  | nil => simp [fuelle]
+  | cons w ws ih =>
+    have ih' : y ∈ ws.map (fun w => if w = .offen then x else w) ↔ y ∈ ws ∨ (x = y ∧ Wertung.offen ∈ ws) := ih
+    simp only [fuelle, List.map_cons, List.mem_cons, ih']
+    by_cases hw : w = .offen
+    · subst hw; simp only [ite_true]; grind
+    · simp only [hw, ite_false]; grind
+
+/-- Hilfssatz: Nach dem Entscheiden ist kein Tag mehr offen. -/
+theorem offen_nicht_mem_fuelle (x : Wertung) (hx : x ≠ .offen) (ws : List Wertung) :
+    Wertung.offen ∉ fuelle x ws := by
+  induction ws with
+  | nil => simp [fuelle]
+  | cons w ws ih =>
+    have ih' : Wertung.offen ∉ ws.map (fun w => if w = .offen then x else w) := ih
+    simp only [fuelle, List.map_cons, List.mem_cons, not_or]
+    refine ⟨?_, ih'⟩
+    by_cases hw : w = .offen
+    · simp [hw, Ne.symm hx]
+    · simp [hw, Ne.symm hw]
+
+/-- Hilfssatz: Jeder Tag der verfeinerten Liste verfeinert einen Tag der ursprünglichen. -/
+theorem TageVerfeinert.mem_vor {ws ws' : List Wertung} (h : TageVerfeinert ws ws') (w' : Wertung) (hw' : w' ∈ ws') :
+    ∃ w ∈ ws, Wertung.Verfeinert w w' := by
+  induction h with
+  | nil => simp at hw'
+  | cons hv _ ih =>
+    rcases List.mem_cons.mp hw' with rfl | hm
+    · exact ⟨_, List.mem_cons_self, hv⟩
+    · obtain ⟨w, hw, hv'⟩ := ih hm
+      exact ⟨w, List.mem_cons_of_mem _ hw, hv'⟩
+
+/-- Hilfssatz: Jeder Tag der ursprünglichen Liste wird zu einem Tag der verfeinerten. -/
+theorem TageVerfeinert.mem_nach {ws ws' : List Wertung} (h : TageVerfeinert ws ws') (w : Wertung) (hw : w ∈ ws) :
+    ∃ w' ∈ ws', Wertung.Verfeinert w w' := by
+  induction h with
+  | nil => simp at hw
+  | cons hv _ ih =>
+    rcases List.mem_cons.mp hw with rfl | hm
+    · exact ⟨_, List.mem_cons_self, hv⟩
+    · obtain ⟨w', hw', hv'⟩ := ih hm
+      exact ⟨w', List.mem_cons_of_mem _ hw', hv'⟩
+
+/-- **Satz (Monotonie, Tage):** Entscheidet man offene Tage und `u`, verfeinert sich `haushaltW`. -/
+theorem haushaltW_mono {ws ws' : List Wertung} {u u' : Wertung} (h : TageVerfeinert ws ws')
+    (hu : Wertung.Verfeinert u u') : Wertung.Verfeinert (haushaltW ws u) (haushaltW ws' u') := by
+  unfold haushaltW
+  apply haushaltAb_mono _ _ _ _ _ _ u u'
+  · intro ha
+    have := of_decide_eq_true ha
+    obtain ⟨w', hw', hv⟩ := h.mem_nach _ this
+    have : w' = .ja := by rcases hv with hv | hv <;> simp_all
+    simpa [this] using hw'
+  · intro ha
+    have := of_decide_eq_true ha
+    obtain ⟨w', hw', hv⟩ := h.mem_nach _ this
+    have : w' = .nein := by rcases hv with hv | hv <;> simp_all
+    simpa [this] using hw'
+  · intro ha
+    have := of_decide_eq_true ha
+    obtain ⟨w, hw, hv⟩ := h.mem_vor _ this
+    have : w = .offen := by rcases hv with hv | hv <;> simp_all
+    simpa [this] using hw
+  · intro ha
+    have := of_decide_eq_true ha
+    obtain ⟨w, hw, hv⟩ := h.mem_vor _ this
+    rcases hv with hv | hv
+    · subst hv; right; simpa using hw
+    · subst hv; left; simpa using hw
+  · intro ha
+    have := of_decide_eq_true ha
+    obtain ⟨w, hw, hv⟩ := h.mem_vor _ this
+    rcases hv with hv | hv
+    · subst hv; right; simpa using hw
+    · subst hv; left; simpa using hw
+  · exact hu
+
+/-- Hilfssatz: `haushaltW` nach dem Entscheiden der offenen Tage mit `x`, in den Abstraktionen. -/
+theorem haushaltW_fuelle (x : Wertung) (hx : x ≠ .offen) (ws : List Wertung) (y : Wertung) :
+    haushaltW (fuelle x ws) y =
+      haushaltAb (decide (Wertung.ja ∈ ws) || (decide (Wertung.offen ∈ ws) && decide (x = .ja)))
+        (decide (Wertung.nein ∈ ws) || (decide (Wertung.offen ∈ ws) && decide (x = .nein))) false y := by
+  unfold haushaltW
+  have h1 := mem_fuelle x .ja (by decide) ws
+  have h2 := mem_fuelle x .nein (by decide) ws
+  have h3 := offen_nicht_mem_fuelle x hx ws
+  simp [h1, h2, h3, Bool.and_comm]
+
+/-- **Satz (Exaktheit, Tage):** Ist `haushaltW` offen, gibt es zwei Entscheidungen der Tage und von `u` mit `ja` und mit `nein`. -/
+theorem haushaltW_exakt : Grundlagen.WertungSchnittstelle.Exakt (fun q : List Wertung × Wertung => haushaltW q.1 q.2) := by
+  rintro ⟨ws, u⟩ ho
+  have h : haushaltW ws u = .offen := Decidable.of_not_not ho
+  obtain ⟨x1, y1, x2, y2, ⟨hx1, hy1, hx2, hy2⟩, hu1, hu2, e1, e2⟩ :=
+    ab_exakt _ _ _ _ h
+  refine ⟨(fuelle x1 ws, y1), (fuelle x2 ws, y2), ⟨fuelle_verfeinert x1 ws, hu1⟩, ⟨fuelle_verfeinert x2 ws, hu2⟩, ?_, ?_, ?_⟩
+  · show haushaltW (fuelle x1 ws) y1 ≠ .offen
+    rw [haushaltW_fuelle x1 hx1, e1]; decide
+  · show haushaltW (fuelle x2 ws) y2 ≠ .offen
+    rw [haushaltW_fuelle x2 hx2, e2]; decide
+  · show ¬ Wertung.Verfeinert (haushaltW (fuelle x1 ws) y1) (haushaltW (fuelle x2 ws) y2)
+    rw [haushaltW_fuelle x1 hx1, e1, haushaltW_fuelle x2 hx2, e2]; decide
+
+/-- Die Eingabe der Sicht als Wertungen: Mittelpunkt (Z 2), Vorbeschäftigung (Z 5), Familienzeit (Z 3), Haushalt je Tag und `ungeplant`;
+    jede geht genau einmal ein. -/
+abbrev Komp : Type := Wertung × Wertung × Wertung × (List Wertung × Wertung)
+
+/-- **Die Sicht auf den Wertungen (Paket F2):** Anspruch, wenn die festen Voraussetzungen (`fest`) erfüllt sind und Mittelpunkt,
+    Vorbeschäftigung, Familienzeit und der Haushalt ja sind (Kleene-`und`; jede der Wertungen geht einmal ein). -/
+def anspruchK (fest : Bool) (p : Komp) : Wertung :=
+  Wertung.und (Wertung.ofBool fest)
+    (Wertung.und p.1 (Wertung.und p.2.1 (Wertung.und p.2.2.1 (haushaltW p.2.2.2.1 p.2.2.2.2))))
+
+/-- **Satz (Monotonie):** Entscheidet man eine der Wertungen (oder offene Tage), verfeinert sich die Sicht. -/
+theorem anspruchK_monoton (fest : Bool) : Grundlagen.WertungSchnittstelle.Monoton (anspruchK fest) := by
+  rintro ⟨m, v, z, ws, u⟩ ⟨m', v', z', ws', u'⟩ ⟨hm, hv, hz, hw, hu⟩
+  exact Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.und_mono hm (Wertung.und_mono hv (Wertung.und_mono hz (haushaltW_mono hw hu))))
+
+/-- **Satz (Exaktheit):** Ist die Sicht offen, gibt es zwei Entscheidungen der Wertungen mit `ja` und mit `nein`. Aus
+    `Exakt.prod_und`, `Exakt.ofBool_und` und `haushaltW_exakt`. -/
+theorem anspruchK_exakt (fest : Bool) : Grundlagen.WertungSchnittstelle.Exakt (anspruchK fest) := by
+  have hW : ∀ w : Wertung, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert w w := Wertung.verfeinert_refl
+  have hL : ∀ q : List Wertung × Wertung, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert q q :=
+    fun q => ⟨TageVerfeinert.refl _, Wertung.verfeinert_refl _⟩
+  have hP : ∀ p : Wertung × (List Wertung × Wertung),
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert p p := fun p => ⟨hW _, hL _⟩
+  have hQ : ∀ p : Wertung × Wertung × (List Wertung × Wertung),
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert p p := fun p => ⟨hW _, hP _⟩
+  have h3 : Grundlagen.WertungSchnittstelle.Exakt
+      (fun p : Wertung × (List Wertung × Wertung) => Wertung.und p.1 (haushaltW p.2.1 p.2.2)) :=
+    Grundlagen.WertungSchnittstelle.Exakt.prod_und hW hL Grundlagen.WertungSchnittstelle.exakt_wertung haushaltW_exakt
+  have h2 : Grundlagen.WertungSchnittstelle.Exakt
+      (fun p : Wertung × Wertung × (List Wertung × Wertung) =>
+        Wertung.und p.1 (Wertung.und p.2.1 (haushaltW p.2.2.1 p.2.2.2))) :=
+    Grundlagen.WertungSchnittstelle.Exakt.prod_und hW hP Grundlagen.WertungSchnittstelle.exakt_wertung h3
+  have h1 : Grundlagen.WertungSchnittstelle.Exakt
+      (fun p : Wertung × Wertung × Wertung × (List Wertung × Wertung) =>
+        Wertung.und p.1 (Wertung.und p.2.1 (Wertung.und p.2.2.1 (haushaltW p.2.2.2.1 p.2.2.2.2)))) :=
+    Grundlagen.WertungSchnittstelle.Exakt.prod_und hW hQ
+      Grundlagen.WertungSchnittstelle.exakt_wertung h2
+  exact Grundlagen.WertungSchnittstelle.Exakt.ofBool_und fest h1
+
+/-- **Satz (Vollständigkeit, Tage):** Sind alle Tage und `u` entschieden (`Entschieden` der Instanz `Verfeinerbar (List Wertung)` und
+    des Paares), ist `haushaltW` entschieden. Das hält auch das `Entschieden` der Instanz fest. (Review Paket F2.) -/
+theorem haushaltW_vollstaendig :
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun q : List Wertung × Wertung => haushaltW q.1 q.2) := by
+  rintro ⟨ws, u⟩ ⟨hw, hu⟩
+  have hc : decide (Wertung.offen ∈ ws) = false := by
+    simp only [decide_eq_false_iff_not]
+    exact fun h => hw _ h rfl
+  show haushaltW ws u ≠ .offen
+  have hu' : u ≠ .offen := hu
+  unfold haushaltW
+  rw [hc]
+  cases decide (Wertung.ja ∈ ws) <;> cases decide (Wertung.nein ∈ ws) <;> cases u <;> simp_all [haushaltAb]
+
+/-- **Satz (Vollständigkeit):** Sind alle Wertungen und alle Tage entschieden, ist die Sicht auf den Wertungen entschieden. -/
+theorem anspruchK_vollstaendig (fest : Bool) : Grundlagen.WertungSchnittstelle.Vollstaendig (anspruchK fest) := by
+  rintro ⟨m, v, z, ws, u⟩ ⟨hm, hv, hz, hws, hu⟩
+  have hh : haushaltW ws u ≠ .offen := haushaltW_vollstaendig (ws, u) ⟨hws, hu⟩
+  show anspruchK fest (m, v, z, ws, u) ≠ .offen
+  have hm' : m ≠ .offen := hm
+  have hv' : v ≠ .offen := hv
+  have hz' : z ≠ .offen := hz
+  unfold anspruchK
+  cases fest <;> cases m <;> cases v <;> cases z <;> cases hx : haushaltW ws u <;> simp_all [Wertung.und, Wertung.ofBool]
+
+/-- Die festen Voraussetzungen, die `hindernis` nach Länge der Tagesliste und Geburt prüft (Dauer, Rahmen, Antrag, Abs 2, Z 1, Z 6):
+    Tatsachen, nie offen. -/
+def festerRest (f : Fall) : Bool :=
+  dauerZulaessig f.dauer && imRahmen f.beginn f.dauer && antragRechtzeitig f.einlangen && !f.schonBezogen &&
+    !f.kinderbetreuungsgeld && f.familienbeihilfe && f.aufenthalt
+
+/-- Die Wertungen eines Falls als Eingabe der Sicht. -/
+def komponenten (f : Fall) : Komp :=
+  (f.mittelpunkt, f.vorbeschaeftigung.erfuellt, f.familienzeit.pruefen f.beginn f.dauer,
+    (f.tage.map Tageslage.haushalt, f.ungeplant))
+
+/-- **Sicht ohne Grund `anspruchW` (Paket F2, Issue 824 und 825):** Besteht ein Anspruch auf den Familienzeitbonus, voll oder anteilig,
+    als `Wertung`, ohne den Grund. `ja` bei `anspruch` und `anteilig`, `nein` bei `keinAnspruch`, auch wo `pruefen` wegen eines
+    offenen Mittelpunkts, einer offenen Vorbeschäftigung oder offener Tage `offen` sagt, aber in jeder Entscheidung kein Anspruch
+    besteht; `offen` bei `anteiligOderKeiner` und, wenn die Entscheidung der Wertungen verschieden ausgehen kann. Bei einer Geburt
+    vor dem 1. November 2023 ist die Sicht `offen` (nicht modelliert); eine falsche Länge der Tagesliste ist `nein` (Eingabefehler,
+    wie in `hindernis`). Ändert kein bestehendes Ergebnis. Anders als `pruefen` ist sie monoton in allen Wertungen, auch im
+    Mittelpunkt und in der Leistung `andere` (`anspruchK_monoton`, `anspruchW_mittelpunkt_verfeinert`), weil der Grund nicht im
+    Ergebnis steht. -/
+def anspruchW (f : Fall) : Wertung :=
+  if f.tage.length ≠ f.dauer then .nein
+  else if !f.geburtNachOktober2023 then .offen
+  else anspruchK (festerRest f) (komponenten f)
+
+/-- Hilfssatz: `tageMitHaushalt` und die Abstraktionen der Tageswertungen: `none` genau bei einem offenen Tag; sonst gibt es genau dann einen Tag
+    mit Haushalt, wenn die Zahl positiv ist, und einen Tag ohne, wenn sie unter der Länge liegt. -/
+theorem tage_link (ts : List Tageslage) :
+    (tageMitHaushalt ts = none ↔ Wertung.offen ∈ ts.map Tageslage.haushalt) ∧
+    ∀ k, tageMitHaushalt ts = some k →
+      (Wertung.ja ∈ ts.map Tageslage.haushalt ↔ 0 < k) ∧ (Wertung.nein ∈ ts.map Tageslage.haushalt ↔ k < ts.length) := by
+  induction ts with
+  | nil => simp [tageMitHaushalt]
+  | cons t ts ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    constructor
+    · cases ht : t.haushalt <;> cases hr : tageMitHaushalt ts <;> simp [tageMitHaushalt, ht, hr] at ih1 ⊢ <;> grind
+    · intro k hk
+      cases ht : t.haushalt <;> cases hr : tageMitHaushalt ts <;> simp [tageMitHaushalt, ht, hr] at hk
+      all_goals
+        obtain ⟨a, b⟩ := ih2 _ hr
+        subst hk
+        simp only [List.map_cons, List.mem_cons, List.length_cons, ht, reduceCtorEq, false_or, true_or]
+        first
+          | exact ⟨by simp, by rw [b]; constructor <;> intro h <;> omega⟩
+          | exact ⟨a, by have := tageMitHaushalt_le ts _ hr; simp; omega⟩
+
+/-- Hilfssatz: Kein Hindernis genau dann, wenn alle festen Voraussetzungen erfüllt sind und Mittelpunkt, Vorbeschäftigung und Familienzeit `ja` sind. -/
+theorem hindernis_none_iff (f : Fall) : hindernis f = none ↔
+    (f.tage.length = f.dauer ∧ f.geburtNachOktober2023 = true ∧ festerRest f = true ∧ f.mittelpunkt = .ja ∧
+      f.vorbeschaeftigung.erfuellt = .ja ∧ f.familienzeit.pruefen f.beginn f.dauer = .ja) := by
+  unfold hindernis festerRest
+  cases hm : f.mittelpunkt <;> cases hv : f.vorbeschaeftigung.erfuellt <;>
+    cases hz : f.familienzeit.pruefen f.beginn f.dauer <;> grind
+
+/-- Hilfssatz: Ohne Hindernis ist die Sicht der Haushalt (alle anderen Voraussetzungen sind entschieden `ja`). -/
+theorem anspruchW_none (f : Fall) (h : hindernis f = none) :
+    anspruchW f = haushaltW (f.tage.map Tageslage.haushalt) f.ungeplant := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := (hindernis_none_iff f).1 h
+  unfold anspruchW anspruchK komponenten
+  simp only [h1, h2, h3, h4, h5, h6, ne_eq, not_true_eq_false, Bool.not_true, ite_false, Wertung.ofBool]
+  generalize haushaltW (List.map Tageslage.haushalt f.tage) f.ungeplant = x
+  cases x <;> rfl
+
+/-- Hilfssatz: Bei einem festen Grund (auch einem entschiedenen `nein` der Wertungen) ist die Sicht `nein`. -/
+theorem anspruchW_grund (f : Fall) (g : Grund) (h : hindernis f = some (.grund g)) : anspruchW f = .nein := by
+  unfold hindernis at h
+  unfold anspruchW anspruchK komponenten festerRest
+  cases hm : f.mittelpunkt <;> cases hv : f.vorbeschaeftigung.erfuellt <;>
+    cases hz : f.familienzeit.pruefen f.beginn f.dauer <;> grind [Wertung.und, Wertung.ofBool]
+
+/-- Hilfssatz: Bei einer Geburt vor dem 1. November 2023 ist die Sicht offen. -/
+theorem anspruchW_nichtModelliert (f : Fall) (h : hindernis f = some .nichtModelliert) : anspruchW f = .offen := by
+  unfold hindernis at h
+  unfold anspruchW
+  grind
+
+/-- **Satz (Sicht und Ergebnis):** Wo `pruefen` entscheidet, sagt die Sicht dasselbe: `ja` bei `anspruch` und `anteilig`, `nein` bei `keinAnspruch`.
+    Bei `anteiligOderKeiner` und `nichtModelliert` ist sie `offen`. Wo `pruefen` `offen` sagt, kann die Sicht `ja`, `nein` oder `offen`
+    sein. Die Sicht ist also nie gröber als das Ergebnis. -/
+theorem anspruchW_wie_pruefen (f : Fall) :
+    (∀ n, pruefen f = .anspruch n → anspruchW f = .ja) ∧
+    (∀ n, pruefen f = .anteilig n → anspruchW f = .ja) ∧
+    (∀ g, pruefen f = .keinAnspruch g → anspruchW f = .nein) ∧
+    (∀ n, pruefen f = .anteiligOderKeiner n → anspruchW f = .offen) ∧
+    (pruefen f = .nichtModelliert → anspruchW f = .offen) := by
+  unfold pruefen
+  cases hh : hindernis f with
+  | some x =>
+    cases x with
+    | nichtModelliert => simp [anspruchW_nichtModelliert f hh]
+    | grund g => simp [anspruchW_grund f g hh]
+    | offen => simp
+  | none =>
+    have hw := anspruchW_none f hh
+    have hl := hindernis_none_laenge f hh
+    obtain ⟨hn, hk⟩ := tage_link f.tage
+    simp only [hw, haushaltW]
+    cases ht : tageMitHaushalt f.tage with
+    | none =>
+      have hoff : Wertung.offen ∈ f.tage.map Tageslage.haushalt := hn.1 ht
+      by_cases hc : f.ungeplant == .nein && f.tage.any (·.haushalt == .ja) && f.tage.any (·.haushalt == .nein)
+      · have hc' : (f.ungeplant == .nein && f.tage.any (·.haushalt == .ja) && f.tage.any (·.haushalt == .nein)) = true := hc
+        obtain ⟨hu, hja, hnein⟩ : f.ungeplant = .nein ∧ Wertung.ja ∈ f.tage.map Tageslage.haushalt ∧
+            Wertung.nein ∈ f.tage.map Tageslage.haushalt := by
+          simp only [Bool.and_eq_true, beq_iff_eq, List.any_eq_true] at hc'
+          obtain ⟨⟨hu, ⟨t1, ht1, h1⟩⟩, ⟨t2, ht2, h2⟩⟩ := hc'
+          refine ⟨hu, List.mem_map.2 ⟨t1, ht1, ?_⟩, List.mem_map.2 ⟨t2, ht2, ?_⟩⟩
+          · simpa using h1
+          · simpa using h2
+        simp only [hc, ↓reduceIte]
+        refine ⟨fun n h => by simp at h, fun n h => by simp at h, fun g _ => ?_, fun n h => by simp at h,
+          fun h => by simp at h⟩
+        simp [hu, hja, hnein, hoff, haushaltAb]
+      · simp [hc]
+    | some k =>
+      obtain ⟨hja, hnein⟩ := hk k ht
+      have hoff : Wertung.offen ∉ f.tage.map Tageslage.haushalt := fun h => by
+        have := hn.2 h; rw [ht] at this; cases this
+      have hle := tageMitHaushalt_le f.tage k ht
+      simp only [decide_eq_false hoff]
+      cases k with
+      | zero =>
+        have h1 : ¬ Wertung.ja ∈ f.tage.map Tageslage.haushalt := by rw [hja]; omega
+        simp [h1, haushaltAb]
+      | succ k =>
+        have h1 : Wertung.ja ∈ f.tage.map Tageslage.haushalt := by rw [hja]; omega
+        by_cases he : k + 1 = f.dauer
+        · have h2 : ¬ Wertung.nein ∈ f.tage.map Tageslage.haushalt := by rw [hnein]; omega
+          simp [h1, h2, he, haushaltAb]
+        · have h2 : Wertung.nein ∈ f.tage.map Tageslage.haushalt := by rw [hnein]; omega
+          cases hu : f.ungeplant <;> simp [h1, h2, he, haushaltAb]
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `anspruchW` offen, ist `pruefen` `offen`, `nichtModelliert` oder
+    `anteiligOderKeiner`. Wo `pruefen` entschieden ist (Anspruch, anteilig, kein Anspruch), ist auch die Sicht entschieden. -/
+theorem anspruchW_offen_dann (f : Fall) (h : anspruchW f = .offen) :
+    pruefen f = .offen ∨ pruefen f = .nichtModelliert ∨ ∃ n, pruefen f = .anteiligOderKeiner n := by
+  obtain ⟨h1, h2, h3, _, _⟩ := anspruchW_wie_pruefen f
+  cases hp : pruefen f with
+  | anspruch n => have := h1 n hp; rw [h] at this; cases this
+  | anteilig n => have := h2 n hp; rw [h] at this; cases this
+  | anteiligOderKeiner n => exact Or.inr (Or.inr ⟨n, rfl⟩)
+  | keinAnspruch g => have := h3 g hp; rw [h] at this; cases this
+  | offen => exact Or.inl rfl
+  | nichtModelliert => exact Or.inr (Or.inl rfl)
+
+/-- **Satz (Monotonie in `ungeplant`, Fall):** Entscheidet man die Wertung `ungeplant`, verfeinert sich die Sicht (wie
+    `pruefen_ungeplant_verfeinert` für `pruefen`). -/
+theorem anspruchW_ungeplant_verfeinert (f : Fall) (u : Wertung) (h : Wertung.Verfeinert f.ungeplant u) :
+    Wertung.Verfeinert (anspruchW f) (anspruchW { f with ungeplant := u }) := by
+  unfold anspruchW
+  dsimp only
+  split
+  · exact Wertung.verfeinert_refl _
+  · split
+    · exact Wertung.verfeinert_refl _
+    · exact anspruchK_monoton _ _ _
+        ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, TageVerfeinert.refl _, h⟩
+
+/-- **Satz (Monotonie im Mittelpunkt, Fall):** Entscheidet man die Wertung `mittelpunkt`, verfeinert sich die Sicht. Das ist der Satz,
+    den `pruefen` verfehlt (`pruefen_nicht_monoton`), weil dessen Ergebnis den Grund trägt. -/
+theorem anspruchW_mittelpunkt_verfeinert (f : Fall) (m : Wertung) (h : Wertung.Verfeinert f.mittelpunkt m) :
+    Wertung.Verfeinert (anspruchW f) (anspruchW { f with mittelpunkt := m }) := by
+  unfold anspruchW
+  dsimp only
+  split
+  · exact Wertung.verfeinert_refl _
+  · split
+    · exact Wertung.verfeinert_refl _
+    · exact anspruchK_monoton _ _ _
+        ⟨h, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, TageVerfeinert.refl _, Wertung.verfeinert_refl _⟩
+
+/-- **Beispiel (Sicht `anspruchW`, jeder Ausgang):** Alle 31 Tage mit Haushalt: `ja` (`anspruch 31`). Alle ohne Haushalt: `nein`. Ein Tag
+    ohne Haushalt und offen, ob das ungeplant war: `offen` (`anteiligOderKeiner 30`). Ergebnis offen, Sicht `nein`: Der Mittelpunkt ist
+    offen, aber an allen Tagen fehlt der Haushalt (in jeder Entscheidung besteht kein Anspruch; `pruefen` sagt wegen des offenen Mittelpunkts
+    `offen`). Ergebnis offen, Sicht `ja`: Ein Tag ohne Haushalt, ein offener Tag (Krankenhaus, offene Indikation), 29 Tage mit Haushalt,
+    und das Fehlen war ungeplant: in jeder Entscheidung des offenen Tages gebühren 30 oder 31 Tage. Ergebnis offen, Sicht offen: 30 Tage
+    mit Haushalt und ein offener Tag, Fehlen nicht ungeplant (voller Anspruch oder nichts). Eine Geburt vor dem 1. November 2023 ist nicht
+    modelliert (`offen`). Im Gegensatz zu `pruefen` (`pruefen_nicht_monoton`) bleibt die Sicht `nein`, wenn man den Mittelpunkt
+    entscheidet. -/
+theorem anspruchW_beispiele :
+    let o := Tageslage.mutterUndKindImKrankenhaus ⟨1, .offen, 240, 0⟩
+    let ja := Tageslage.gemeinsamerHaushalt
+    let nein := Tageslage.keinHaushalt
+    let v := beispiel (List.replicate 31 ja)
+    let a := { v with mittelpunkt := .offen, vorbeschaeftigung := ⟨0, false, .arbeitslosengeld⟩ }
+    anspruchW (beispiel (List.replicate 31 ja)) = .ja ∧ pruefen (beispiel (List.replicate 31 ja)) = .anspruch 31 ∧
+    anspruchW (beispiel (List.replicate 31 nein)) = .nein ∧
+    pruefen (beispiel (List.replicate 31 nein)) = .keinAnspruch .keinTagMitHaushalt ∧
+    anspruchW { beispiel (nein :: List.replicate 30 ja) with ungeplant := .offen } = .offen ∧
+    pruefen { beispiel (nein :: List.replicate 30 ja) with ungeplant := .offen } = .anteiligOderKeiner 30 ∧
+    pruefen { beispiel (List.replicate 31 nein) with mittelpunkt := .offen } = .offen ∧
+    anspruchW { beispiel (List.replicate 31 nein) with mittelpunkt := .offen } = .nein ∧
+    pruefen { beispiel (nein :: o :: List.replicate 29 ja) with ungeplant := .ja } = .offen ∧
+    anspruchW { beispiel (nein :: o :: List.replicate 29 ja) with ungeplant := .ja } = .ja ∧
+    pruefen { beispiel (o :: List.replicate 30 ja) with ungeplant := .nein } = .offen ∧
+    anspruchW { beispiel (o :: List.replicate 30 ja) with ungeplant := .nein } = .offen ∧
+    anspruchW { beispiel (List.replicate 31 ja) with geburtNachOktober2023 := false } = .offen ∧
+    anspruchW a = .nein ∧ anspruchW { a with mittelpunkt := .nein } = .nein := by
   decide
 
 end AustrianLawLean.FamZeitbG.Anspruch

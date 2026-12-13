@@ -114,6 +114,16 @@ Norm heißt im RIS „JagdG NÖ 1974“, mit dem Titel „NÖ Jagdgesetz 1974“
   setze „ausschließlich an der rechtskräftigen Verurteilung“ an, und grenzt sie damit von der Bindung an das Waffenverbot (Z 2) ab; zur
   Klausel „sofern und solange dies … erforderlich erscheint“ äußert er sich nicht, sie bleibt Teil des Wortlauts.
 
+* **Die Gründe als Liste `(festgestellt, offen)` (Paket F2, Issue #843, `gruendeW`, `gruendeW_fest_gdw`, `gruendeW_monoton`,
+  `gruendeW_exakt`, `gruendeW_beispiele`):** `gruendeOhneZ11` lässt den Wertungsgrund Z 11 weg; ob die Liste leer ist, sagt deshalb nicht,
+  ob ein Verweigerungsgrund vorliegt. `gruendeW` ergänzt die Liste zu einem Paar: die festgestellten Gründe (`gruendeOhneZ11` und Z 11,
+  wenn `z11W` `ja` ist) und die offenen (Z 11, wenn `z11W` `offen` ist). `grundW` ist `ja` genau dann, wenn die erste Liste nicht leer ist, `nein`,
+  wenn beide leer sind, `offen`, wenn nur die zweite nicht leer ist (`grundW_ja_gdw`). Im Gitter des Pakets (Geburtsjahr 2000 oder 2011, zwei
+  Werte je für Abgabe, Waffenverbot, Gebrechen, Entziehung, Disziplinarausschluss und Verurteilung, drei für die Erforderlichkeit: 384
+  Eingaben) ist Z 11 in 64 Fällen offen; in 63 davon steht daneben ein anderer Grund fest (`grundW` ist `ja`, die Liste der offenen
+  Gründe enthält Z 11 trotzdem), in 1 ist `grundW` `offen`, in keinem `nein`.
+  Regel dazu: AGENTS.md 3.2; dieselbe Form in `PassG.Versagung.gruendeW`.
+
 **Annahmen:** Alle Tatsachen der Z 5 bis 9, 11 bis 14 (Gebrechen, Sucht, Verhalten, Verurteilung, Bestrafung usw.) sind
 Parameter des Sachverhalts; „solange keine Heilung nachgewiesen ist“ steckt im Parameter (wahr = Zustand liegt vor und
 Heilung ist nicht nachgewiesen). Die Lebensjahre folgen § 903 ABGB (`Lebensalter`, Analogie; keine Rechtsprechung dazu
@@ -483,6 +493,159 @@ theorem jagdkarte_offen_beispiele :
     ausstellbarW { geb := ⟨2000, 1, 1⟩, verurteilungErforderlich := .ja } stichtag = .ja ∧
     ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = .nein ∧
     ausstellbarW { geb := ⟨2011, 6, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .nein := by
+  decide
+
+/-! ## Die Gründe als Liste `(festgestellt, offen)` (Paket F2, Bericht A1, Issue #843) -/
+
+/-- Alle Verweigerungsgründe des § 61 Abs 1 in der Reihenfolge des Gesetzes. -/
+def alleGruende : List Grund := [.z1, .z2, .z2a, .z3, .z4, .z5, .z6, .z7, .z8, .z9, .z10, .z11, .z12, .z13, .z14]
+
+/-- Jeder Grund steht in `alleGruende`. -/
+theorem mem_alleGruende (g : Grund) : g ∈ alleGruende := by
+  cases g <;> simp [alleGruende]
+
+/-- Liegt der Verweigerungsgrund `g` vor (§ 61 Abs 1)? Z 11 ist eine Wertung (`z11W`), alle anderen Gründe sind Tatsachen
+    (`gruendeOhneZ11`). -/
+def grundVorliegtW (b : Bewerber) (st : Datum) (g : Grund) : Wertung :=
+  if g = .z11 then z11W b else Wertung.ofBool (decide (g ∈ gruendeOhneZ11 b st))
+
+/-- **Die Gründe als Paar `(festgestellt, offen)` (Paket F2):** Die festgestellten Verweigerungsgründe (`ja`) und die offenen (`offen`),
+    jeweils in der Reihenfolge des Gesetzes. Anders als `gruendeOhneZ11` enthält das Paar den Wertungsgrund Z 11: festgestellt bei
+    `z11W = ja`, offen bei `z11W = offen`. Ändert kein bestehendes Ergebnis. -/
+def gruendeW (b : Bewerber) (st : Datum) : List Grund × List Grund :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen alleGruende (fun b g => grundVorliegtW b st g) b
+
+/-- **Satz (festgestellte Gründe):** Ein Grund steht fest genau dann, wenn er in `gruendeOhneZ11` steht oder Z 11 ist und `z11W` `ja`
+    ist. -/
+theorem gruendeW_fest_gdw (b : Bewerber) (st : Datum) (g : Grund) :
+    g ∈ (gruendeW b st).1 ↔ g ∈ gruendeOhneZ11 b st ∨ (g = .z11 ∧ z11W b = .ja) := by
+  unfold gruendeW
+  rw [Grundlagen.WertungSchnittstelle.mem_gruendeFestOffen_fest]
+  simp only [grundVorliegtW, mem_alleGruende, true_and]
+  by_cases h : g = .z11
+  · subst h
+    have : Grund.z11 ∉ gruendeOhneZ11 b st := by simp [gruendeOhneZ11]
+    simp [this]
+  · by_cases hm : g ∈ gruendeOhneZ11 b st <;> simp [h, hm, Wertung.ofBool]
+
+/-- **Satz (offene Gründe):** Ein Grund ist offen genau dann, wenn er Z 11 ist und `z11W` `offen` ist. -/
+theorem gruendeW_offen_gdw (b : Bewerber) (st : Datum) (g : Grund) :
+    g ∈ (gruendeW b st).2 ↔ (g = .z11 ∧ z11W b = .offen) := by
+  unfold gruendeW
+  rw [Grundlagen.WertungSchnittstelle.mem_gruendeFestOffen_offen]
+  simp only [grundVorliegtW, mem_alleGruende, true_and]
+  by_cases h : g = .z11
+  · subst h; simp
+  · by_cases hm : g ∈ gruendeOhneZ11 b st <;> simp [h, hm, Wertung.ofBool]
+
+/-- Hilfssatz: Die Liste der festgestellten Gründe ist genau dann leer, wenn keine Tatsache einen Grund liefert und `z11W` nicht `ja` ist. -/
+theorem gruendeW_fest_leer (b : Bewerber) (st : Datum) :
+    (gruendeW b st).1 = [] ↔ gruendeOhneZ11 b st = [] ∧ z11W b ≠ .ja := by
+  rw [List.eq_nil_iff_forall_not_mem, List.eq_nil_iff_forall_not_mem]
+  constructor
+  · intro h
+    exact ⟨fun g hg => h g ((gruendeW_fest_gdw b st g).2 (Or.inl hg)),
+      fun hz => h .z11 ((gruendeW_fest_gdw b st .z11).2 (Or.inr ⟨rfl, hz⟩))⟩
+  · rintro ⟨h1, h2⟩ g hg
+    rcases (gruendeW_fest_gdw b st g).1 hg with h | ⟨_, h⟩
+    · exact h1 g h
+    · exact h2 h
+
+/-- Hilfssatz: Die Liste der offenen Gründe ist genau dann leer, wenn `z11W` nicht `offen` ist. -/
+theorem gruendeW_offen_leer (b : Bewerber) (st : Datum) : (gruendeW b st).2 = [] ↔ z11W b ≠ .offen := by
+  rw [List.eq_nil_iff_forall_not_mem]
+  constructor
+  · intro h hz
+    exact h .z11 ((gruendeW_offen_gdw b st .z11).2 ⟨rfl, hz⟩)
+  · intro h g hg
+    exact h ((gruendeW_offen_gdw b st g).1 hg).2
+
+/-- **Satz (Sicht und Paar):** `grundW` ist `ja` genau dann, wenn ein Grund festgestellt ist, `nein`, wenn weder ein Grund festgestellt
+    noch einer offen ist, und `offen`, wenn keiner festgestellt, aber einer offen ist. Die Leerheit von `gruendeOhneZ11` allein sagt das
+    nicht (sie lässt Z 11 aus). -/
+theorem grundW_ja_gdw (b : Bewerber) (st : Datum) :
+    (grundW b st = .ja ↔ (gruendeW b st).1 ≠ []) ∧
+    (grundW b st = .nein ↔ (gruendeW b st).1 = [] ∧ (gruendeW b st).2 = []) ∧
+    (grundW b st = .offen ↔ (gruendeW b st).1 = [] ∧ (gruendeW b st).2 ≠ []) := by
+  simp only [ne_eq, gruendeW_fest_leer, gruendeW_offen_leer]
+  unfold grundW
+  cases hl : gruendeOhneZ11 b st <;> cases hz : z11W b <;> simp [Wertung.oder, Wertung.ofBool]
+
+/-- Hilfssatz: Jeder einzelne Grund ist monoton: Entscheidet man die Erforderlichkeit, verfeinert sich die Antwort, ob er vorliegt. -/
+theorem grundVorliegtW_monoton (st : Datum) (g : Grund) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun b : Bewerber => grundVorliegtW b st g) := by
+  rintro b _ ⟨w, rfl, hw⟩
+  show Wertung.Verfeinert (grundVorliegtW b st g) (grundVorliegtW { b with verurteilungErforderlich := w } st g)
+  unfold grundVorliegtW
+  by_cases h : g = .z11
+  · simp only [h, ↓reduceIte]
+    exact Wertung.und_mono (Wertung.verfeinert_refl _) hw
+  · simp only [h, ↓reduceIte]
+    exact Wertung.verfeinert_refl _
+
+/-- Hilfssatz: Jeder einzelne Grund ist exakt: Ist die Antwort offen (nur Z 11), gibt es zwei Verfeinerungen mit `ja` und `nein`. -/
+theorem grundVorliegtW_exakt (st : Datum) (g : Grund) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun b : Bewerber => grundVorliegtW b st g) := by
+  by_cases h : g = .z11
+  · have hz : Grundlagen.WertungSchnittstelle.Exakt (fun b : Bewerber => z11W b) :=
+      Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+        (g := fun (b : Bewerber) (c : Wertung) => Wertung.und (Wertung.ofBool b.rechtskraeftigVerurteilt) c)
+        (r := fun (b : Bewerber) => b.verurteilungErforderlich)
+        (fun b => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)
+        (by rintro b _ ⟨w, rfl, _⟩; rfl) (fun b c h => ⟨{ b with verurteilungErforderlich := c }, ⟨c, rfl, h⟩, rfl⟩)
+    subst h
+    simpa [grundVorliegtW] using hz
+  · intro b ho
+    exfalso
+    apply ho
+    simp only [grundVorliegtW, h, ↓reduceIte]
+    show (Wertung.ofBool _) ≠ .offen
+    cases decide (g ∈ gruendeOhneZ11 b st) <;> simp [Wertung.ofBool]
+
+/-- **Satz (Monotonie der Gründe als Paar):** Entscheidet man die Erforderlichkeit der Z 11, wächst die Liste der festgestellten Gründe,
+    jeder neu festgestellte Grund war offen, und die Liste der offenen Gründe schrumpft. -/
+theorem gruendeW_monoton (st : Datum) {b b' : Bewerber} (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert b b')
+    (g : Grund) :
+    (g ∈ (gruendeW b st).1 → g ∈ (gruendeW b' st).1) ∧
+    (g ∈ (gruendeW b' st).1 → g ∈ (gruendeW b st).1 ∨ g ∈ (gruendeW b st).2) ∧
+    (g ∈ (gruendeW b' st).2 → g ∈ (gruendeW b st).2) :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen_monoton alleGruende (fun b g => grundVorliegtW b st g)
+    (grundVorliegtW_monoton st) h g
+
+/-- **Satz (Exaktheit der Gründe als Paar):** Ist ein Grund offen (nur Z 11), gibt es zwei Verfeinerungen: in der einen steht er fest, in
+    der anderen liegt er nicht vor (er steht in keiner der beiden Listen). -/
+theorem gruendeW_exakt (st : Datum) {b : Bewerber} {g : Grund} (h : g ∈ (gruendeW b st).2) :
+    ∃ b1 b2 : Bewerber, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert b b1 ∧
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert b b2 ∧ g ∈ (gruendeW b1 st).1 ∧
+      g ∉ (gruendeW b2 st).1 ∧ g ∉ (gruendeW b2 st).2 :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen_exakt alleGruende (fun b g => grundVorliegtW b st g)
+    (grundVorliegtW_exakt st) h
+
+/-- **Satz (offen, wenn zwei Verfeinerungen verschieden ausgehen):** Steht ein Grund in einer Verfeinerung fest, in einer anderen nicht,
+    ist er offen (die Umkehrung von `gruendeW_exakt`). -/
+theorem gruendeW_offen_von_zwei (st : Datum) {b b1 b2 : Bewerber} {g : Grund}
+    (h1 : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert b b1)
+    (h2 : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert b b2)
+    (hf1 : g ∈ (gruendeW b1 st).1) (hf2 : g ∉ (gruendeW b2 st).1) : g ∈ (gruendeW b st).2 :=
+  Grundlagen.WertungSchnittstelle.gruendeFestOffen_offen_von_zwei alleGruende (fun b g => grundVorliegtW b st g)
+    (grundVorliegtW_monoton st) h1 h2 hf1 hf2
+
+/-- **Beispiel (die Gründe als Paar, jeder Ausgang):** Wer rechtskräftig verurteilt ist (Erforderlichkeit offen), hat keinen
+    festgestellten, aber einen offenen Grund (Z 11): `grundW` ist `offen`. Mit einem Waffenverbot steht Z 2 fest und Z 11 bleibt offen
+    (`grundW` ist `ja`; `gruendeOhneZ11` allein zeigte nur Z 2). Mit `ja` steht Z 11 fest, mit `nein` fehlt er; ohne Verurteilung
+    spielt die Wertung keine Rolle; unter 16 steht Z 3 fest. -/
+theorem gruendeW_beispiele :
+    gruendeW { geb := ⟨2000, 1, 1⟩ } stichtag = ([], []) ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = ([], [.z11]) ∧
+    grundW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .offen ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = ([.z2], [.z11]) ∧
+    grundW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = .ja ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .ja } stichtag = ([.z11], []) ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .nein } stichtag = ([], []) ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, verurteilungErforderlich := .ja } stichtag = ([], []) ∧
+    gruendeW { geb := ⟨2011, 6, 1⟩ } stichtag = ([.z3], []) ∧
+    gruendeW { geb := ⟨2000, 1, 1⟩, abgabeEntrichtet := false, waffenverbot := true, rechtskraeftigVerurteilt := true,
+               verurteilungErforderlich := .ja } stichtag = ([.z1, .z2, .z11], []) := by
   decide
 
 end AustrianLawLean.NOeJagdG.Jagdkarte

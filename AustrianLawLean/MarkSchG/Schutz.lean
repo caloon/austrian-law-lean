@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Marke: Eintragung, Schutzdauer, Löschung, Verwirkung (§§ 1, 2, 4, 19, 33a, 34, 58 MSchG 1970)
@@ -121,6 +122,15 @@ Offen-Ausgang (`unterscheidungseignungOffen`, `darstellbarkeitOffen`, `eintragun
 `registrierung_verkehr_offen_nie_durchsetzung`, `unterscheidungsgeeignet_bestimmt_bleibt`,
 `darstellbar_bestimmt_bleibt`).
 
+**Sicht ohne Grund `Zeichen.eintragbarW` (Paket F2, Issue #601, `eintragbarW_ja_gdw`, `eintragbarW_monoton_exakt`,
+`eintragbarW_beispiele`):** Neben `registrierung` gibt es die Antwort auf die Frage, ob das Zeichen eintragbar ist (nach § 1 und § 4
+Abs 1 und 2), als `Wertung` (die Verneinung von `Zeichen.ausgeschlossenW`): `ja` bei `eintragbar` und `eintragbarWegenVerkehrsdurchsetzung`
+und bei `ausschlussgruendeOffen`, wo die Eintragbarkeit selbst feststeht (die sieben Fälle des Hinweises bei `registrierung`: `heilbarW`
+offen, aber `verkehrsdurchgesetzt = ja`); `nein` genau bei `ausgeschlossen`; `offen` sonst. Im Gitter des Pakets (neun Wertungen je dreiwertig:
+19 683 Eingaben) ist `registrierung` in 1 962 Fällen offen; davon ist die Sicht in 7 `ja` (alle `ausschlussgruendeOffen`), in 0 `nein`
+(ein offenes Ergebnis ist nicht `ausgeschlossen`: `eintragbarW_nein_gdw`) und in 1 955 `offen`. Bestehende Ergebnisse ändern sich nicht. Mit dieser Sicht
+und `hatVerbotsrecht` (Verletzung) ist Issue #601 vollständig erledigt. Regel dazu: AGENTS.md 3.2.
+
 **Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
 * `Zeichen` enthält kein `Bool`-Feld mehr.
 * `Benutzung.nachKenntnisVorbereitet : Bool := false` (Tatsachenparameter zu § 33a Abs 3: Vorbereitung
@@ -172,7 +182,7 @@ inductive Registrierung where
       In den 7 Fällen mit `nichtHeilbarW = .nein`, `heilbarW = .offen` und `verkehrsdurchgesetzt = .ja` steht
       die Eintragbarkeit selbst bereits fest (`ausgeschlossenW = .nein`); offen ist dort nur der
       Konstruktor/das Etikett (`eintragbar` gegenüber `eintragbarWegenVerkehrsdurchsetzung`), weil ein festes
-      Etikett gegen die Verfeinerungs-Monotonie verstieße. -/
+      Etikett gegen die Verfeinerungs-Monotonie verstieße; die Sicht `Zeichen.eintragbarW` sagt dort `ja`. -/
   | ausschlussgruendeOffen
   /-- § 1 ist erfüllt, kein nicht heilbarer Grund liegt vor, ein heilbarer Grund nach § 4 Abs 1 Z 3, 4
       oder 5 liegt vor, aber die Verkehrsdurchsetzung nach § 4 Abs 2 (`verkehrsdurchgesetzt`) ist offen
@@ -687,6 +697,149 @@ example : registrierung { darstellbar := .nein, unterscheidungsgeeignet := .ja }
 example : registrierung { unterscheidungsgeeignet := .nein, darstellbar := .ja } =
     registrierung { unterscheidungsgeeignet := .nein } :=
   darstellbar_bestimmt_bleibt { unterscheidungsgeeignet := .nein } .ja rfl (by decide)
+
+/-! ## Sicht ohne Grund: Ist das Zeichen eintragbar? (Paket F2, Bericht A1, Issue #601) -/
+
+/-- **Sicht `…W` neben `registrierung` (Paket F2):** Ist das Zeichen nach § 1 und § 4 Abs 1 und 2 eintragbar? Die Verneinung von
+    `Zeichen.ausgeschlossenW`. `ja` bei `eintragbar` und `eintragbarWegenVerkehrsdurchsetzung` und bei `ausschlussgruendeOffen`, wo die
+    Eintragbarkeit selbst feststeht (`heilbarW` offen, aber durch `verkehrsdurchgesetzt = ja` geheilt); `nein` genau bei `ausgeschlossen`;
+    `offen` sonst. Ändert kein bestehendes Ergebnis. -/
+def Zeichen.eintragbarW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.nicht z.ausgeschlossenW
+
+/-- Das Zeichen als Eingabe (Schnittstelle `Grundlagen.WertungSchnittstelle`): `z'` verfeinert `z`, wenn jede der neun Wertungen
+    verfeinert wird (`Zeichen.Verfeinert`); entschieden heißt: keine der neun ist `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Zeichen :=
+  ⟨Zeichen.Verfeinert, fun z =>
+    z.unterscheidungsgeeignet ≠ .offen ∧ z.darstellbar ≠ .offen ∧ z.ohneUnterscheidungskraft ≠ .offen ∧
+    z.beschreibend ≠ .offen ∧ z.ueblich ≠ .offen ∧ z.sittenwidrig ≠ .offen ∧ z.taeuschend ≠ .offen ∧
+    z.sonstigerAusschluss ≠ .offen ∧ z.verkehrsdurchgesetzt ≠ .offen⟩
+
+/-- **Satz (Sicht und Ergebnis):** `Zeichen.eintragbarW` ist `ja` genau dann, wenn `registrierung` `eintragbar` oder
+    `eintragbarWegenVerkehrsdurchsetzung` ist, oder `ausschlussgruendeOffen`, aber ein Ausschluss ist fest verneint
+    (`ausgeschlossenW = nein`). -/
+theorem eintragbarW_ja_gdw (z : Zeichen) :
+    z.eintragbarW = .ja ↔
+      (registrierung z = .eintragbar ∨ registrierung z = .eintragbarWegenVerkehrsdurchsetzung ∨
+        (registrierung z = .ausschlussgruendeOffen ∧ z.ausgeschlossenW = .nein)) := by
+  unfold registrierung Zeichen.eintragbarW Zeichen.ausgeschlossenW Zeichen.eintragungsfaehigW
+  generalize z.nichtHeilbarW = N
+  generalize z.heilbarW = H
+  cases z.unterscheidungsgeeignet <;> cases z.darstellbar <;> cases N <;> cases H <;> cases z.verkehrsdurchgesetzt <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.nicht]
+
+/-- **Satz (Sicht und Ergebnis, `nein`):** `Zeichen.eintragbarW` ist `nein` genau dann, wenn `registrierung` `ausgeschlossen` ist. -/
+theorem eintragbarW_nein_gdw (z : Zeichen) : z.eintragbarW = .nein ↔ registrierung z = .ausgeschlossen := by
+  unfold registrierung Zeichen.eintragbarW Zeichen.ausgeschlossenW Zeichen.eintragungsfaehigW
+  generalize z.nichtHeilbarW = N
+  generalize z.heilbarW = H
+  cases z.unterscheidungsgeeignet <;> cases z.darstellbar <;> cases N <;> cases H <;> cases z.verkehrsdurchgesetzt <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.nicht]
+
+/-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `Zeichen.eintragbarW` offen, ist `registrierung` offen
+    (`Registrierung.istOffen`). Wo das Ergebnis entschieden ist, ist also auch die Sicht entschieden. -/
+theorem eintragbarW_offen_dann_istOffen (z : Zeichen) (h : z.eintragbarW = .offen) : (registrierung z).istOffen := by
+  revert h
+  unfold registrierung Zeichen.eintragbarW Zeichen.ausgeschlossenW Zeichen.eintragungsfaehigW
+  generalize z.nichtHeilbarW = N
+  generalize z.heilbarW = H
+  cases z.unterscheidungsgeeignet <;> cases z.darstellbar <;> cases N <;> cases H <;> cases z.verkehrsdurchgesetzt <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.nicht,
+      Registrierung.istOffen]
+
+/-- **Satz (Monotonie, `Zeichen.eintragbarW`, Schnittstelle):** Entscheidet man Wertungen, verfeinert sich die Sicht. -/
+theorem eintragbarW_monoton : Grundlagen.WertungSchnittstelle.Monoton Zeichen.eintragbarW :=
+  fun _ _ h => Grundlagen.Wertung.Wertung.nicht_mono (ausgeschlossenW_mono h)
+
+/-- Entscheidet alle neun Wertungen in Richtung `pos` für `Zeichen.eintragbarW`: die Eignung nach § 1 und die Verkehrsdurchsetzung in
+    Richtung `pos`, alle Ausschlussgründe in die Gegenrichtung (sie stehen unter „nicht“). -/
+def Zeichen.entscheide (pos : Bool) (z : Zeichen) : Zeichen :=
+  { unterscheidungsgeeignet :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.unterscheidungsgeeignet (Grundlagen.Wertung.Wertung.ofBool pos)
+    darstellbar :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.darstellbar (Grundlagen.Wertung.Wertung.ofBool pos)
+    ohneUnterscheidungskraft :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.ohneUnterscheidungskraft (Grundlagen.Wertung.Wertung.ofBool (!pos))
+    beschreibend :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.beschreibend (Grundlagen.Wertung.Wertung.ofBool (!pos))
+    ueblich := Grundlagen.WertungSchnittstelle.entscheideWertung z.ueblich (Grundlagen.Wertung.Wertung.ofBool (!pos))
+    sittenwidrig :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.sittenwidrig (Grundlagen.Wertung.Wertung.ofBool (!pos))
+    taeuschend := Grundlagen.WertungSchnittstelle.entscheideWertung z.taeuschend (Grundlagen.Wertung.Wertung.ofBool (!pos))
+    sonstigerAusschluss :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.sonstigerAusschluss (Grundlagen.Wertung.Wertung.ofBool (!pos))
+    verkehrsdurchgesetzt :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.verkehrsdurchgesetzt (Grundlagen.Wertung.Wertung.ofBool pos) }
+
+/-- `Zeichen.entscheide` verfeinert das Zeichen. -/
+theorem Zeichen.entscheide_verfeinert (pos : Bool) (z : Zeichen) : z.Verfeinert (z.entscheide pos) :=
+  ⟨Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+
+/-- **Satz (read-once):** Das Entscheiden aller neun Wertungen in Richtung `pos` entscheidet `Zeichen.eintragbarW` in Richtung `pos`:
+    Jede der neun Wertungen kommt in `Zeichen.eintragbarW` genau einmal vor. -/
+theorem eintragbarW_entscheide (pos : Bool) (z : Zeichen) :
+    (z.entscheide pos).eintragbarW =
+      Grundlagen.WertungSchnittstelle.entscheideWertung z.eintragbarW (Grundlagen.Wertung.Wertung.ofBool pos) := by
+  unfold Zeichen.eintragbarW Zeichen.ausgeschlossenW Zeichen.eintragungsfaehigW Zeichen.nichtHeilbarW Zeichen.heilbarW
+    Zeichen.entscheide
+  dsimp only
+  simp only [Grundlagen.WertungSchnittstelle.entscheideWertung_und, Grundlagen.WertungSchnittstelle.entscheideWertung_oder,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_nicht, Bool.not_not]
+
+/-- **Satz (Exaktheit, `Zeichen.eintragbarW`):** Ist die Sicht offen, gibt es zwei Verfeinerungen der neun Wertungen, die sie zu `ja`
+    und zu `nein` entscheiden (`Grundlagen.WertungSchnittstelle.Exakt.entscheide`). -/
+theorem eintragbarW_exakt : Grundlagen.WertungSchnittstelle.Exakt Zeichen.eintragbarW :=
+  Grundlagen.WertungSchnittstelle.Exakt.entscheide Zeichen.entscheide Zeichen.entscheide_verfeinert eintragbarW_entscheide
+
+/-- **Satz (Monotonie und Exaktheit, `Zeichen.eintragbarW`, Schnittstelle):** Die Sicht ist offen genau dann, wenn zwei Verfeinerungen
+    der Wertungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem eintragbarW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton Zeichen.eintragbarW ∧ Grundlagen.WertungSchnittstelle.Exakt Zeichen.eintragbarW :=
+  ⟨eintragbarW_monoton, eintragbarW_exakt⟩
+
+/-- **Satz (Vollständigkeit, `Zeichen.eintragbarW`, Schnittstelle):** Ist keine der neun Wertungen offen (`Entschieden` der Instanz
+    `Verfeinerbar Zeichen`), ist die Sicht entschieden. Das hält auch das `Entschieden` der Instanz fest. (Review Paket F2.) -/
+theorem eintragbarW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Zeichen.eintragbarW := by
+  have hu : ∀ x y : Grundlagen.Wertung.Wertung, x ≠ .offen → y ≠ .offen → Grundlagen.Wertung.Wertung.und x y ≠ .offen := by
+    intro x y; cases x <;> cases y <;> simp [Grundlagen.Wertung.Wertung.und]
+  have ho : ∀ x y : Grundlagen.Wertung.Wertung, x ≠ .offen → y ≠ .offen → Grundlagen.Wertung.Wertung.oder x y ≠ .offen := by
+    intro x y; cases x <;> cases y <;> simp [Grundlagen.Wertung.Wertung.oder]
+  have hn : ∀ x : Grundlagen.Wertung.Wertung, x ≠ .offen → Grundlagen.Wertung.Wertung.nicht x ≠ .offen := by
+    intro x; cases x <;> simp [Grundlagen.Wertung.Wertung.nicht]
+  rintro ⟨a, b, c, d, e, f, g, h, i⟩ ⟨ha, hb, hc, hd, he, hf, hg, hh, hi⟩
+  exact hn _ (ho _ _ (hn _ (hu _ _ ha hb)) (ho _ _ (ho _ _ hf (ho _ _ hg hh)) (hu _ _ (ho _ _ hc (ho _ _ hd he)) (hn _ hi))))
+
+/-- **Beispiel (Sicht `Zeichen.eintragbarW`, jeder Ausgang):** Ohne Angaben (alles offen): `offen`, wie `registrierung`. Ein
+    ausdrücklich unbedenkliches Zeichen: `ja`. Mit beschreibender Angabe und Verkehrsdurchsetzung: `ja`. Mit täuschender Angabe oder
+    fehlender Darstellbarkeit: `nein`. Sind § 1 erfüllt, nicht heilbare Gründe verneint, die heilbaren Gründe offen und
+    `verkehrsdurchgesetzt = ja`, ist `registrierung` `ausschlussgruendeOffen`, die Sicht aber `ja` (ein heilbarer Grund ist in jeder
+    Verfeinerung geheilt). Ist die Verkehrsdurchsetzung `nein` (bei offenen heilbaren Gründen) oder offen (bei einem bejahten
+    heilbaren Grund), bleibt es bei `offen`. -/
+theorem eintragbarW_beispiele :
+    let keinNichtHeilbar : Zeichen :=
+      { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+        sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein }
+    ({} : Zeichen).eintragbarW = .offen ∧
+    registrierung {} = .eintragungsfaehigkeitOffen ∧
+    ({ keinNichtHeilbar with ohneUnterscheidungskraft := .nein, beschreibend := .nein, ueblich := .nein } : Zeichen).eintragbarW
+      = .ja ∧
+    ({ keinNichtHeilbar with beschreibend := .ja, verkehrsdurchgesetzt := .ja } : Zeichen).eintragbarW = .ja ∧
+    ({ taeuschend := .ja } : Zeichen).eintragbarW = .nein ∧
+    ({ unterscheidungsgeeignet := .ja, darstellbar := .nein } : Zeichen).eintragbarW = .nein ∧
+    ({ keinNichtHeilbar with beschreibend := .ja, verkehrsdurchgesetzt := .nein } : Zeichen).eintragbarW = .nein ∧
+    registrierung { keinNichtHeilbar with verkehrsdurchgesetzt := .ja } = .ausschlussgruendeOffen ∧
+    ({ keinNichtHeilbar with verkehrsdurchgesetzt := .ja } : Zeichen).eintragbarW = .ja ∧
+    registrierung { keinNichtHeilbar with beschreibend := .nein, ueblich := .nein, verkehrsdurchgesetzt := .ja } =
+      .ausschlussgruendeOffen ∧
+    ({ keinNichtHeilbar with beschreibend := .nein, ueblich := .nein, verkehrsdurchgesetzt := .ja } : Zeichen).eintragbarW = .ja ∧
+    ({ keinNichtHeilbar with verkehrsdurchgesetzt := .nein } : Zeichen).eintragbarW = .offen ∧
+    registrierung { keinNichtHeilbar with beschreibend := .ja } = .verkehrsdurchsetzungOffen ∧
+    ({ keinNichtHeilbar with beschreibend := .ja } : Zeichen).eintragbarW = .offen := by
+  decide
 
 /-- § 2 Abs 1 und § 19 Abs 1 Satz 1: Das Markenrecht besteht erst mit der Eintragung. -/
 def markenrechtBesteht (eingetragen : Bool) : Bool := eingetragen

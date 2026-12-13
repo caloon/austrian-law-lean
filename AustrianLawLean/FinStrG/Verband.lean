@@ -62,6 +62,18 @@ Treffer, die ersten zwei gesichtet).
 * **Mitarbeitertat ohne Organisationsmangel (`mitarbeitertat_ohne_mangel`):** Der Verband ist nicht
   verantwortlich; es gibt keine Verbandsgeldbuße (`folge`).
 
+* **Sicht ohne Grund `verantwortlichW` (Paket F2, `verantwortlichW_ja_gdw`, `folge_geldbusse_gdw`, `verantwortlichW_monoton_exakt`,
+  `verantwortlichW_beispiele`):** Die praktische Frage »gibt es eine Verbandsgeldbuße?« beantwortet die Sicht `VbVG.Verantwortlichkeit.verantwortlichW`
+  (mit `finanzvergehen := false`), als `Wertung`: `folge` ist genau dann eine `geldbusse`, wenn sie `ja` ist, und `verantwortlichkeitOffen`
+  überall, wo sie `offen` ist. `folge` selbst bleibt unverändert: Bei einem Mitarbeiter ohne Organisationsmangel und offener Anknüpfungstat sagt
+  `folge` `verantwortlichkeitOffen`, die Sicht aber `nein`; `folge` schaltet dort nicht auf `nichtVerantwortlich` um, weil sich der Grund
+  unterscheidet (`organisationsmangelFehlt` gegen `anknuepfungstatFehlt`) und sich sonst ein bestehendes Ergebnis änderte. `folge` überbewertet
+  also nicht selbst (es benutzt `verantwortlichFestgestellt` und `verantwortlichkeit`), es gibt hier nichts zu ersetzen; die Sicht steht daneben
+  und bringt dort dieselben Zahlen wie `VbVG.Verantwortlichkeit.verantwortlichW`: Im Gitter des Pakets (acht Stellungen, fünf Tatsachen
+  ohne `finanzvergehen`, das hier nichts ändert, drei Wertungen je dreiwertig: 6 912 Eingaben) ist `folge` in 1 296 Fällen
+  `verantwortlichkeitOffen`, davon die Sicht in 324 `nein` und in 972 `offen` (nachgerechnet, Review F2).
+  Regel dazu: AGENTS.md 3.2.
+
 **Annahmen:** Die Voraussetzung „unter den Voraussetzungen des § 15 Abs 2“ ist ein Parameter (Freiheitsstrafe nach
 den Zwecken der Strafe geboten). Das 1,5-fache wird auf ganze Cent abgerundet. Wertbetrag ist der einfache
 Verkürzungsbetrag (OGH RS0134460).
@@ -131,7 +143,7 @@ inductive Folge where
   /-- Die Verantwortlichkeit hängt an der nicht entschiedenen Anknüpfungstat (Rechtswidrigkeit, Schuld oder Sorgfaltswidrigkeit,
       `VbVG.Verantwortlichkeit.Ergebnis.anknuepfungstatOffen`, AP 177, AP 209c): weder eine Geldbuße noch „nicht verantwortlich“. Gröber als die
       Frage „Geldbuße ja oder nein“: Bei einem Mitarbeiter ohne Organisationsmangel gibt es in jeder Verfeinerung keine Geldbuße, nur der Grund
-      unterscheidet sich. -/
+      unterscheidet sich (die Sicht `verantwortlichW` sagt dort `nein`). -/
   | verantwortlichkeitOffen
   deriving DecidableEq, Repr
 
@@ -219,6 +231,92 @@ theorem mitarbeitertat_ohne_mangel :
     folge { gf with zuGunsten := false } .hinterziehung 10000000 .gericht true
       = .nichtVerantwortlich .keinBezugZumVerband ∧
     folge { gf with schuldhaft := .offen } .hinterziehung 10000000 .gericht true = .verantwortlichkeitOffen := by
+  decide
+
+/-! ## Sicht ohne Grund `verantwortlichW` (Paket F2) -/
+
+/-- **Sicht ohne Grund (Paket F2):** Ist der Verband für das Finanzvergehen verantwortlich, als `Wertung`: `ja` genau dann, wenn
+    `verantwortlichFestgestellt` gilt (`folge` ist dann eine Geldbuße), `nein` auch dort, wo `folge` `verantwortlichkeitOffen` sagt, aber in
+    keiner Verfeinerung verantwortlich ist (Mitarbeiter ohne Organisationsmangel), `offen` nur, wenn die Antwort an einer der drei
+    Wertungen hängt. Das ist `VbVG.Verantwortlichkeit.verantwortlichW` mit `finanzvergehen := false` (§ 28a). Ändert kein bestehendes
+    Ergebnis. -/
+def verantwortlichW (t : VbVG.Verantwortlichkeit.Tat) : Grundlagen.Wertung.Wertung :=
+  VbVG.Verantwortlichkeit.verantwortlichW { t with finanzvergehen := false }
+
+/-- **Satz (Sicht und Feststellung):** `verantwortlichW` ist `ja` genau dann, wenn `verantwortlichFestgestellt` gilt. -/
+theorem verantwortlichW_ja_gdw (t : VbVG.Verantwortlichkeit.Tat) :
+    verantwortlichW t = .ja ↔ verantwortlichFestgestellt t = true :=
+  VbVG.Verantwortlichkeit.verantwortlichW_ja_gdw _
+
+/-- **Satz (Sicht und Folge):** Die Folge ist genau dann die Verbandsgeldbuße (mit dem Höchstmaß), wenn die Sicht `ja` ist. -/
+theorem folge_geldbusse_gdw (t : VbVG.Verantwortlichkeit.Tat) (d : Delikt) (w : Nat) (o : Organ) (g : Bool) :
+    folge t d w o g = .geldbusse (verbandsgeldbusseHoechst d w o g) ↔ verantwortlichW t = .ja := by
+  rw [verantwortlichW_ja_gdw]
+  unfold folge
+  by_cases h : verantwortlichFestgestellt t = true
+  · simp [h]
+  · have hf : verantwortlichFestgestellt t = false := by simpa using h
+    simp only [hf, Bool.false_eq_true, ↓reduceIte]
+    split <;> simp
+
+/-- **Satz (die Sicht ist nie gröber als die Folge):** Ist `verantwortlichW` offen, ist `folge` `verantwortlichkeitOffen`. Wo die Folge
+    entschieden ist (Geldbuße oder nicht verantwortlich), ist auch die Sicht entschieden. -/
+theorem verantwortlichW_offen_dann_folge_offen (t : VbVG.Verantwortlichkeit.Tat) (d : Delikt) (w : Nat) (o : Organ) (g : Bool)
+    (h : verantwortlichW t = .offen) : folge t d w o g = .verantwortlichkeitOffen := by
+  have hE : verantwortlichkeit t = .anknuepfungstatOffen :=
+    VbVG.Verantwortlichkeit.verantwortlichW_offen_dann_anknuepfungstatOffen _ h
+  have hF : verantwortlichFestgestellt t = false := by
+    cases hf : verantwortlichFestgestellt t
+    · rfl
+    · have := (verantwortlichW_ja_gdw t).2 hf
+      rw [h] at this
+      exact absurd this (by decide)
+  unfold folge
+  simp [hF, hE]
+
+/-- Hilfssatz: `finanzvergehen := false` setzen vertauscht mit dem Verfeinern der Tat. -/
+private theorem verfeinert_ohneFinanzvergehen {t t' : VbVG.Verantwortlichkeit.Tat}
+    (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert t t') :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert { t with finanzvergehen := false }
+      { t' with finanzvergehen := false } := by
+  obtain ⟨r, s, m, rfl, hr, hs, hm⟩ := h
+  exact ⟨r, s, m, rfl, hr, hs, hm⟩
+
+/-- **Satz (Monotonie und Exaktheit, `verantwortlichW`, Schnittstelle):** Aus `VbVG.Verantwortlichkeit.verantwortlichW_monoton_exakt`:
+    Das Setzen von `finanzvergehen := false` ändert nur eine Tatsache, nie eine der drei Wertungen. -/
+theorem verantwortlichW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton verantwortlichW ∧ Grundlagen.WertungSchnittstelle.Exakt verantwortlichW := by
+  obtain ⟨hm, he⟩ := VbVG.Verantwortlichkeit.verantwortlichW_monoton_exakt
+  refine ⟨fun t t' h => hm _ _ (verfeinert_ohneFinanzvergehen h), fun t ho => ?_⟩
+  obtain ⟨a1, a2, h1, h2, e1, e2, hn⟩ := he { t with finanzvergehen := false } ho
+  obtain ⟨r1, s1, m1, rfl, hr1, hs1, hm1⟩ := h1
+  obtain ⟨r2, s2, m2, rfl, hr2, hs2, hm2⟩ := h2
+  exact ⟨{ t with rechtswidrig := r1, schuldhaft := s1, mitarbeiterSorgfaltswidrig := m1 },
+    { t with rechtswidrig := r2, schuldhaft := s2, mitarbeiterSorgfaltswidrig := m2 },
+    ⟨r1, s1, m1, rfl, hr1, hs1, hm1⟩, ⟨r2, s2, m2, rfl, hr2, hs2, hm2⟩, e1, e2, hn⟩
+
+/-- **Satz (Monotonie, `verantwortlichW`):** Aus `verantwortlichW_monoton_exakt`. -/
+theorem verantwortlichW_monoton : Grundlagen.WertungSchnittstelle.Monoton verantwortlichW := verantwortlichW_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `verantwortlichW`):** Aus `verantwortlichW_monoton_exakt`. -/
+theorem verantwortlichW_exakt : Grundlagen.WertungSchnittstelle.Exakt verantwortlichW := verantwortlichW_monoton_exakt.2
+
+/-- **Beispiel (Sicht `verantwortlichW`, jeder Ausgang):** Ein Entscheidungsträger mit Rechtswidrigkeit und Schuld `ja`: `ja` (Geldbuße).
+    Mit Schuld `nein`: `nein`. Mit offener Schuld: `offen` (`verantwortlichkeitOffen`). Ein Mitarbeiter ohne Organisationsmangel bei
+    offener Rechtswidrigkeit: `folge` sagt `verantwortlichkeitOffen`, die Sicht aber `nein` (Ergebnis offen, Sicht `nein`). -/
+theorem verantwortlichW_beispiele :
+    let gf : VbVG.Verantwortlichkeit.Tat :=
+      { taeter := .vertretungsbefugt, zuGunsten := true, finanzvergehen := true, vorsatzdelikt := true,
+        rechtswidrig := .ja, schuldhaft := .ja }
+    let ohne : VbVG.Verantwortlichkeit.Tat :=
+      { taeter := .arbeitsverhaeltnis, zuGunsten := true, finanzvergehen := true, vorsatzdelikt := true,
+        mitarbeiterVorsatz := true }
+    verantwortlichW gf = .ja ∧
+    verantwortlichW { gf with schuldhaft := .nein } = .nein ∧
+    verantwortlichW { gf with schuldhaft := .offen } = .offen ∧
+    folge { gf with schuldhaft := .offen } .hinterziehung 10000000 .gericht true = .verantwortlichkeitOffen ∧
+    folge ohne .hinterziehung 10000000 .gericht true = .verantwortlichkeitOffen ∧
+    verantwortlichW ohne = .nein := by
   decide
 
 end AustrianLawLean.FinStrG.Verband
