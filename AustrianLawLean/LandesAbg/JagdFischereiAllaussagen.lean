@@ -259,7 +259,7 @@ theorem bgld_grundbetrag_jahresunabhaengig (j j' : Nat) (k : JagdKarte) (f : Fis
   · cases f <;> rfl
 
 /-- **Satz (Burgenland, Verordnungen steigen):** Für jede Kartenart, die das Land kennt, liegt der Betrag 2026 über dem Grundbetrag und der Betrag 2027
-über dem von 2026 (die Verordnung passt „unter Berücksichtigung der Lebenshaltungskosten“ bzw. der Preissteigerungsrate an, § 68 Abs 1 Bgld. JagdG 2017,
+über dem von 2026 (die Verordnung setzt die Höhe nach den Lebenshaltungskosten (Jagd) bzw. der Preissteigerungsrate (Fischerei) fest, § 68 Abs 1 Bgld. JagdG 2017,
 § 31 Abs 2 Bgld. FischG 2022; dass sie nie sinkt, sagt das Gesetz nicht, es zeigt nur diese Tabelle). -/
 theorem bgld_verordnung_steigt :
     (∀ k, k = .jahreskarte ∨ k = .gastKurz ∨ k = .gastLang →

@@ -13,7 +13,7 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `Verwaltungsabgab
   Verwaltungsabgabe nur einmal, und zwar mit dem höchsten Satz einzuheben.“
 * **Salzburg, § 5 Abs 2 (`LSB12002025`):** „Macht die Behandlung eines Geschäftsfalles mehrere Amtshandlungen erforderlich, so sind
   alle in Betracht kommenden Verwaltungsabgaben nebeneinander zu entrichten.“
-* **Befreiung bei Geburt:** Kärnten § 1 Abs 5 Z 1 (`LKT40016143`), Burgenland § 2 Abs 4 (`LBG40022449`), Oberösterreich § 1 Abs 1 lit e
+* **Befreiung bei Geburt:** Kärnten § 1 Abs 5 Z 1 (`LKT40016143`), Burgenland § 2 Abs 4 (`LBG40022449`), Oberösterreich § 1 Abs 2 lit e
   (`LOO40021239`), Salzburg § 2 Abs 1 Z 8 (`LSB40024865`), Steiermark § 1 Abs 5a (`LST40036614`): jeweils „innerhalb von zwei Jahren ab
   der Geburt“ (Steiermark: „innerhalb von zwei Jahren nach der Geburt“).
 
@@ -51,9 +51,8 @@ kein Rechtssatz zu den Landes-Verwaltungsabgabengesetzen). Die Sätze dieses Mod
 * **Die Befreiung bei Geburt endet bei 24 Monaten, in jedem der fünf Länder** (`geburt_grenze_scharf`, `geburt_grenze_je_land`); `monate` zählt ganze Monate, die Tagesgrenze ist nicht modelliert. Annahme: Lesart „innerhalb von zwei
   Jahren ab der Geburt“ als bis einschließlich 24 Monate (Annahme 5 in `Verwaltungsabgaben`); die Rechnung nach Tagen steht nicht im Modell.
 * **Im Modell ist die Verleihung der Staatsbürgerschaft nie `befreit`** (`verleihung_nie_befreit`). In Kärnten ist sie ausdrücklich
-  ausgenommen (Wortlaut zitiert), für Oberösterreich setzt das Modell `nichtBefreit`, ohne dass die Ausnahme im zitierten Wortlaut steht
-  (offen, im RIS nachzulesen); in Burgenland, Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (Ergebnis
-  `nichtGeregelt`; weite Klauseln „im Zusammenhang stehende Amtshandlungen“ in Burgenland und Steiermark), in den übrigen Ländern wurde keine Befreiung gefunden (`nichtGefunden`).
+  ausgenommen (Wortlaut zitiert), ebenso Oberösterreich (§ 1 Abs 2 lit e Oö. VerwAbgG, im Kopf von `Verwaltungsabgaben` zitiert; das Modell setzt dort `nichtBefreit`); in Burgenland, Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (Ergebnis
+  `nichtGeregelt`; weite Klauseln wie „alle damit im Zusammenhang stehenden Amtshandlungen“ in der Steiermark und eine entsprechende in Burgenland), in den übrigen Ländern wurde keine Befreiung gefunden (`nichtGefunden`).
 
 ## Nicht modelliert
 
@@ -199,7 +198,7 @@ theorem geburt_grenze_scharf (l : Land) (e : Ebene) (g : Gegenstand)
   cases l <;> cases e <;> cases g <;> simp_all [geburtBefreit]
 
 /-- Die Verleihung der Staatsbürgerschaft ist im gelesenen Wortlaut in keinem Land, auf keiner Ebene und nach keiner Monatszahl
-    befreit (Kärnten nimmt sie ausdrücklich aus; Oberösterreich: Ausnahme im zitierten Wortlaut nicht belegt; sonst steht sie nicht im Wortlaut). -/
+    befreit (Kärnten nimmt sie ausdrücklich aus; Oberösterreich nimmt sie ebenso ausdrücklich aus; sonst steht sie nicht im Wortlaut). -/
 theorem verleihung_nie_befreit (l : Land) (e : Ebene) (m : Nat) : geburtBefreit l e .verleihung m ≠ .befreit := by
   cases l <;> cases e <;> simp [geburtBefreit]
 

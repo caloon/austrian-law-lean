@@ -33,8 +33,8 @@ theorem frage_tirol_geburt_offen :
 
 /-- **Frage:** Ist die Verleihung der Staatsbürgerschaft an ein Kind innerhalb von zwei Jahren nach der Geburt in irgendeinem Land von der
     Verwaltungsabgabe befreit?
-    **Antwort:** Offen, im Modell in keinem Land `befreit` (`verleihung_nie_befreit`): Kärnten nimmt sie ausdrücklich aus; in Burgenland,
-    Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (`nichtGeregelt`, das ist kein „nicht befreit“); in den vier übrigen
+    **Antwort:** Im Modell in keinem Land `befreit` (`verleihung_nie_befreit`): Kärnten und Oberösterreich nehmen sie ausdrücklich aus; in Burgenland,
+    Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (`nichtGeregelt`, das ist kein „nicht befreit“); in den übrigen
     Ländern wurde keine Befreiung gefunden. -/
 theorem frage_verleihung_nie_befreit :
     geburtBefreit .kaernten .land .verleihung 6 = .nichtBefreit ∧
