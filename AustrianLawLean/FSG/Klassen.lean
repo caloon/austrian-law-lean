@@ -525,7 +525,7 @@ example :
     deckt [.B] pkw = true ∧ deckt [.B, .C] pkw = true ∧ deckt [.B] lkw = false ∧ deckt [.B, .C] lkw = true := by
   decide
 
-/-- § 2 Abs 1a, scharfe Grenzen für alle Eingaben (Lesart: das Modell prüft die fünf Voraussetzungen und 24 Monate als Tatsachen): Die Klasse B deckt nie mehr als 4250 kg; oberhalb von 3500 kg nur
+/-- § 2 Abs 1a, scharfe Grenzen für alle Eingaben (ausgewiesen: Entfaltung von `klasseBMitAbs1a`; Lesart: das Modell prüft die fünf Voraussetzungen und 24 Monate als Tatsachen): Die Klasse B deckt nie mehr als 4250 kg; oberhalb von 3500 kg nur
     mit allen fünf Voraussetzungen und mindestens 24 Monaten Besitz; bis 3500 kg hängt `klasseBMitAbs1a` von keiner Voraussetzung des Abs 1a ab (Plätze und Art des Fahrzeugs prüft die Funktion nicht, ebenso wenig, dass der Besitz „ununterbrochen“ war: das steckt in der Eingabe `monate`; die Beschränkung auf Österreich, Abs 1a Satz 3, ist nicht modelliert). -/
 theorem abs1a_allgemein (masseKg monate : Nat) (v : Abs1a) :
     (klasseBMitAbs1a masseKg monate v = true → masseKg ≤ 4250) ∧
@@ -536,7 +536,7 @@ theorem abs1a_allgemein (masseKg monate : Nat) (v : Abs1a) :
   rcases v with ⟨a, b, c, d, e⟩
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp [klasseBMitAbs1a] <;> omega
 
-/-- Monotonie von § 2 Abs 1a: Mehr Besitzmonate und weniger Masse verschlechtern die Deckung nie. -/
+/-- Monotonie von § 2 Abs 1a (ausgewiesen: Entfaltung von `klasseBMitAbs1a`): Mehr Besitzmonate und weniger Masse verschlechtern die Deckung nie. -/
 theorem abs1a_mono (m m' n n' : Nat) (v : Abs1a) (hm : m' ≤ m) (hn : n ≤ n')
     (h : klasseBMitAbs1a m n v = true) : klasseBMitAbs1a m' n' v = true := by
   rcases v with ⟨a, b, c, d, e⟩
@@ -548,13 +548,13 @@ example :
     klasseBMitAbs1a 4000 24 v = true ∧ klasseBMitAbs1a 4000 23 v = false ∧ klasseBMitAbs1a 3800 30 v = true := by
   decide
 
-/-- § 2 Abs 1 Z 5 lit c (Entfaltung von `a1MitB`, Eigenschaft des Modells): Die A1-Berechtigung mit Klasse B ist in den Monaten des Besitzes monoton; fehlt eine der drei weiteren Voraussetzungen (in der Probezeit, ohne praktische Ausbildung, ohne Code 111), gibt es sie für keine Besitzdauer. Die Negativklauseln gelten für alle Werte der übrigen Parameter. -/
+/-- § 2 Abs 1 Z 5 lit c (ausgewiesen: Entfaltung von `a1MitB`, Eigenschaft des Modells): Die A1-Berechtigung mit Klasse B ist in den Monaten des Besitzes monoton; fehlt eine der drei weiteren Voraussetzungen (in der Probezeit, ohne praktische Ausbildung, ohne Code 111), gibt es sie für keine Besitzdauer. Die Negativklauseln gelten für alle Werte der übrigen Parameter. -/
 theorem a1_mit_b_allgemein (n n' : Nat) (p a c : Bool) (h : n ≤ n') (hh : a1MitB n p a c = true) :
     a1MitB n' p a c = true := by
   simp only [a1MitB] at hh ⊢
   simp_all <;> omega
 
-/-- Zu `a1_mit_b_allgemein`: Ohne eine der drei weiteren Voraussetzungen gibt es die A1-Berechtigung mit Klasse B für keine Besitzdauer (für alle Werte der übrigen Parameter). -/
+/-- Zu `a1_mit_b_allgemein` (ausgewiesen, Entfaltung von `a1MitB`): Ohne eine der drei weiteren Voraussetzungen gibt es die A1-Berechtigung mit Klasse B für keine Besitzdauer (für alle Werte der übrigen Parameter). -/
 theorem a1_mit_b_ohne_voraussetzung :
     (∀ k a c, a1MitB k true a c = false) ∧ (∀ k p c, a1MitB k p false c = false) ∧ (∀ k p a, a1MitB k p a false = false) := by
   refine ⟨?_, ?_, ?_⟩ <;> intros <;> simp [a1MitB]
@@ -563,14 +563,14 @@ theorem a1_mit_b_ohne_voraussetzung :
 example : a1MitB 72 false true true = true ∧ a1MitB 600 false true true = true ∧ a1MitB 600 true true true = false ∧ a1MitB 600 false false true = false := by
   decide
 
-/-- § 1 Abs 5 (Entfaltung von `ohneLenkberechtigungErlaubt`, Eigenschaft des Modells): Die Befreiung von der Lenkberechtigung ist in der Bauartgeschwindigkeit antiton und im Alter monoton. -/
+/-- § 1 Abs 5 (ausgewiesen: Entfaltung von `ohneLenkberechtigungErlaubt`, Eigenschaft des Modells): Die Befreiung von der Lenkberechtigung ist in der Bauartgeschwindigkeit antiton und im Alter monoton. -/
 theorem ohne_lenkberechtigung_allgemein (v v' a a' : Nat) (hv : v' ≤ v) (ha : a ≤ a')
     (h : ohneLenkberechtigungErlaubt v a = true) :
     ohneLenkberechtigungErlaubt v' a' = true := by
   simp only [ohneLenkberechtigungErlaubt, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   omega
 
-/-- Zu `ohne_lenkberechtigung_allgemein`: Unter 16 Jahren gibt es die Befreiung nie, bei jeder Bauartgeschwindigkeit. -/
+/-- Zu `ohne_lenkberechtigung_allgemein` (ausgewiesen, Entfaltung von `ohneLenkberechtigungErlaubt`): Unter 16 Jahren gibt es die Befreiung nie, bei jeder Bauartgeschwindigkeit. -/
 theorem ohne_lenkberechtigung_unter_16 (v a : Nat) (h : a < 16) : ohneLenkberechtigungErlaubt v a = false := by
   simp [ohneLenkberechtigungErlaubt, show ¬ 16 ≤ a by omega]
 
