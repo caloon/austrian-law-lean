@@ -15,7 +15,7 @@ open AustrianLawLean.EisbG.VerhaltenAllaussagen
 /-- **Frage:** Ich fahre auf eine Eisenbahnkreuzung zu, das rote Licht beginnt zu blinken (es ist das erste Zeichen, das ich wahrnehme), und ich kann nicht mehr sicher anhalten. Muss ich trotzdem anhalten?
     **Antwort:** Offen im Verhältnis von Wortlaut und Rechtsprechung. Nach dem Wortlaut des § 99 Abs 1 EisbKrV 2012 ja: nur beim gelben Licht steht der Satz, dass weiterzufahren ist, wenn ein sicheres Anhalten nicht
     mehr möglich ist; für jedes andere Zeichen bleibt das Gebot anzuhalten (`gebot_ausser_gelb_anhalten`). Nach VwGH Ra 2022/03/0229 hat, wer beim ersten Signal nicht mehr anhalten kann, die Kreuzung zu übersetzen;
-    das Modell wendet das auf das erste Signal an (Lesart). Beide Lesarten weichen in diesem Fall ab (war es nicht das erste Zeichen, wäre die Antwort Ja: beide verlangen das Anhalten), nur in diese Richtung (`rechtsprechung_weicht_ab_gdw`, `rechtsprechung_nie_strenger`). -/
+    das Modell wendet das auf das erste Signal an (Lesart; der VwGH hat es für eine Anlage entschieden, bei der nur das rote Blinklicht Halt gebietet, Volltext Rn 16). Beide Lesarten weichen in diesem Fall ab (war es nicht das erste Zeichen, wäre die Antwort Ja: beide verlangen das Anhalten), nur in diese Richtung (`rechtsprechung_weicht_ab_gdw`, `rechtsprechung_nie_strenger`). -/
 theorem frage_rot_blinkend :
     gebot (some .rotBlinkendesLicht) false false = .anhalten ∧
     gebotNachRechtsprechung (some .rotBlinkendesLicht) true false false = .weiterfahren := by

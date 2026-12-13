@@ -13,10 +13,11 @@ zitiert keinen neuen Wortlaut und verändert keine Definition. Es trifft keine A
 * **Gebot (§ 99 Abs 1 und 2):** `gebot` ist genau dann `weiterfahren`, wenn das Zeichen das gelbe Licht ist, das Anhalten nicht mehr sicher möglich ist und das Fahrzeug noch nicht auf der Kreuzung steht
   (`gebot_weiterfahren_gdw`); `anhalten` genau dann, wenn es ein Zeichen gibt, das Fahrzeug nicht auf der Kreuzung steht und nicht der Gelb-Fall vorliegt (`gebot_anhalten_gdw`). Gibt es ein Zeichen
   und steht das Fahrzeug schon auf der Kreuzung, ist das Gebot nie `anhalten` oder `weiterfahren` (`gebot_auf_kreuzung`, reine Entfaltung der Definition). Ist `anhalten` geboten, bleibt es geboten, wenn ein sicheres Anhalten
-  möglich ist (`gebot_anhalten_bleibt`; über die übrigen Gebote sagt der Satz nichts).
+  möglich ist (`gebot_anhalten_bleibt`; über die übrigen Gebote sagt der Satz nichts). Wer schon auf der Kreuzung ist, hat sie genau bei gelbem Licht, rot blinkendem Licht, akustischen Zeichen und rotierenden
+  Warnsignalen zu verlassen (`gebot_auf_kreuzung_verlassen_gdw`).
 * **Rechtsprechung gegen Wortlaut (Ra 2022/03/0229, Lesart nach Annahme 6 des Moduls `EisbG.Verhalten`):** `gebotNachRechtsprechung` weicht vom Wortlautmodell `gebot` genau in einem Fall ab:
   erstes Zeichen, Signal außer Gelb, Anhalten nicht mehr möglich, Fahrzeug noch nicht auf der Kreuzung (`rechtsprechung_weicht_ab_gdw`). Die Abweichung geht nur in eine Richtung: aus `anhalten` wird `weiterfahren`,
-  nie umgekehrt (`rechtsprechung_nie_strenger`).
+  nie umgekehrt (`rechtsprechung_nie_strenger`). Welche fünf Zeichen als erstes Zeichen zum Weiterfahren führen können, legt `rechtsprechung_erstes_signal_gdw` fest.
 * **Haltepunkt (§ 97 Abs 4):** Gibt es mindestens eine Markierung, gibt es einen Haltepunkt (`haltepunkt_isSome_gdw`); er liegt für jede vorhandene Markierung mindestens so weit vom Gleis wie diese
   (`haltepunkt_fernste_ueberall`), für Andreaskreuz, Lichtzeichen und Bewachungsorgan mindestens 3 m (`haltepunkt_mindestens_3m`) und ist die Lage der Haltelinie oder des Schrankenbaums oder das Maximum aus Lage und 3 m bei den übrigen Markierungen
   (`haltepunkt_ist_eine_marke`). Das ist die Lesart „je nachdem, was sie zuerst erreichen“ als die vom Gleis am weitesten entfernte Markierung (Lesart des Moduls `EisbG.Verhalten`).
@@ -25,6 +26,16 @@ zitiert keinen neuen Wortlaut und verändert keine Definition. Es trifft keine A
 * **Länge und Höhe (§ 96 Abs 2 und 3):** `uebersetzen` ist genau dann ein Verbotsfall, wenn die Länge 20 m übersteigt oder bei Oberleitung die Höhe 4,00 m (`uebersetzen_verbot_gdw`); die Zustimmung
   ändert nur, welcher Verbotsfall es ist (`uebersetzen_zustimmung`), und macht aus einem Nicht-Verbotsfall keinen (`uebersetzen_zustimmung_kein_verbot`); längere und höhere Fahrzeuge bleiben Verbotsfälle (`uebersetzen_mono_laenge`, `uebersetzen_mono_hoehe`); ohne Oberleitung zählt die Höhe nie
   (`uebersetzen_ohne_oberleitung`).
+
+## Rechtsprechung
+
+Der Rechtssatz zu VwGH Ra 2022/03/0229 steht im Kopf von `EisbG.Verhalten`. Der Volltext der Entscheidung (am 13. Dezember 2026 gelesen, Rn 14 bis 17) trägt die Anwendung auf das erste
+Signal so weit: Der VwGH hob auf, weil das Verwaltungsgericht die Bedeutung der Art der Sicherung der Kreuzung verkannt hatte; ob es darauf ankommt, dass der Lenker beim Aufleuchten des Zeichens nicht mehr hätte
+anhalten können, hänge zunächst von der Art der Sicherung ab; erheblich sei es jedenfalls, wenn die Lichtzeichen allein rotes blinkendes Licht zeigen (Anlagen nach § 8 Abs 5 und 6 EisbKrV 1961, die nach § 102 Abs 1 und 3 EisbKrV 2012 beibehalten
+werden können, nach Abs 3 längstens bis 1. September 2034). Für diesen Fall (Rot oder rot blinkendes Licht als erstes Zeichen) ist die Abweichung vom Wortlaut also getragen; die
+Übertragung auf jedes andere Signal des Modells (rotierende Warnsignale, akustische Zeichen) folgt dem allgemein gefassten Rechtssatz und ist Lesart (Annahme 6 in `EisbG.Verhalten`). Beim gelben
+Licht regelt § 99 Abs 1 Satz 2 den Fall ausdrücklich. `rechtsprechung_weicht_ab_gdw` und `rechtsprechung_nie_strenger` sagen deshalb nur etwas über das Modell mit dem Parameter »erstes Zeichen«,
+nicht, dass der Rechtssatz bei Anlagen gilt, bei denen Rot nie das erste Zeichen ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -40,6 +51,14 @@ open AustrianLawLean.EisbG.Verhalten
 theorem gebot_auf_kreuzung (z : Zeichen) (m : Bool) :
     gebot (some z) m true = (if verlassenBeiZeichen z then Gebot.kreuzungRaschVerlassen else Gebot.nichtGeregelt) := by
   simp [gebot]
+
+/-- § 99 Abs 2 Z 1 bis 4: Wer bei Beginn des Zeichens schon auf der Kreuzung ist, hat sie genau bei diesen vier Zeichen so rasch wie möglich zu verlassen: gelbes Licht, rot blinkendes Licht, akustische Zeichen,
+    rotierende Warnsignale (Z 1 bis 4 des Abs 2); bei jedem der sieben übrigen Zeichen regelt § 99 Abs 2 nichts (`nichtGeregelt`), auch beim roten Licht. Für alle elf Zeichen und beide Werte
+    von `sicheresAnhaltenMoeglich`. -/
+theorem gebot_auf_kreuzung_verlassen_gdw (z : Zeichen) (m : Bool) :
+    gebot (some z) m true = .kreuzungRaschVerlassen ↔
+      (z = .gelbesLicht ∨ z = .rotBlinkendesLicht ∨ z = .akustischesZeichen ∨ z = .rotierendesWarnsignal) := by
+  cases z <;> simp [gebot, verlassenBeiZeichen]
 
 /-- § 99 Abs 1 Satz 2: `weiterfahren` kommt in `gebot` genau im Fall des gelben Lichts vor, wenn ein sicheres Anhalten nicht mehr möglich ist und das Fahrzeug nicht schon auf der Kreuzung steht. Alle Eingaben. -/
 theorem gebot_weiterfahren_gdw (z : Option Zeichen) (m s : Bool) :
@@ -96,6 +115,15 @@ theorem rechtsprechung_nie_strenger (z : Option Zeichen) (e m s : Bool)
   obtain ⟨z', hz, hsig, hne, he, hm, hs⟩ := (rechtsprechung_weicht_ab_gdw z e m s).1 h
   subst hz hs hm he
   exact ⟨gebot_ausser_gelb_anhalten z' hne false, by simp [gebotNachRechtsprechung, hsig]⟩
+
+/-- Auf welche Zeichen das Modell Ra 2022/03/0229 bezieht (Lesart, Annahme 6 in `EisbG.Verhalten`): Beim ersten Zeichen, wenn ein sicheres Anhalten nicht mehr möglich ist und das Fahrzeug noch nicht
+    auf der Kreuzung steht, ist `weiterfahren` nach `gebotNachRechtsprechung` genau für diese fünf Zeichen geboten: gelbes Licht (so schon der Wortlaut), rotes Licht, rot blinkendes Licht, rotierende Warnsignale,
+    akustische Zeichen. Für die übrigen sechs Zeichen (Schrankenbäume senken sich, sind geschlossen oder nicht vollständig geschlossen, Anhaltegebot eines Bewachungsorgans, Vorschriftszeichen „Halt“, stehendes Schienenfahrzeug) bleibt es beim Anhalten des Wortlauts.
+    Für alle elf Zeichen. -/
+theorem rechtsprechung_erstes_signal_gdw (z : Zeichen) :
+    gebotNachRechtsprechung (some z) true false false = .weiterfahren ↔
+      (z = .gelbesLicht ∨ z = .rotesLicht ∨ z = .rotBlinkendesLicht ∨ z = .rotierendesWarnsignal ∨ z = .akustischesZeichen) := by
+  cases z <;> simp [gebotNachRechtsprechung, gebot, istSignal]
 
 /-- **Beispiel zu `rechtsprechung_weicht_ab_gdw`:** Rotlicht als erstes Zeichen, Anhalten nicht mehr möglich: Wortlaut `anhalten`, Rechtsprechung `weiterfahren`; ist es nicht das erste Zeichen, stimmen beide überein. -/
 example : gebot (some .rotesLicht) false false = .anhalten ∧

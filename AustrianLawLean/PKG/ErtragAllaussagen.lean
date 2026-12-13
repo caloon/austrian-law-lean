@@ -24,8 +24,8 @@ Keine eigene Abfrage; die Aussagen folgen aus den Zahlen des Wortlauts und den D
 
 ## Modellannahmen
 
-* **Lesart der Schwelle (übernommen aus `PKG.Ertrag`):** „die Hälfte der … Rendite … abzüglich 0,75 Prozentpunkte“ wird als „(Rendite : 2) − 0,75“ gelesen, nicht als „(Rendite − 0,75) : 2“. Alle Sätze über die Schwelle gelten in dieser Lesart; der Wortlaut gliedert den Ausdruck nicht eindeutig.
-* **Basispunkte:** Renditen und Erträge sind ganze Hundertstel Prozentpunkte (`Int`); die Rechnung steht ohne Bruch („zweifach“), wie in `PKG.Ertrag`. Die Rundung der FMA-Verordnung nach § 2 Abs 4 ist nicht modelliert.
+* **Lesart der Schwelle (übernommen aus `PKG.Ertrag`):** „die Hälfte der … Rendite … abzüglich 0,75 Prozentpunkte“ wird als »(Rendite : 2) − 0,75« gelesen, nicht als »(Rendite − 0,75) : 2«. Alle Sätze über die Schwelle gelten in dieser Lesart; der Wortlaut gliedert den Ausdruck nicht eindeutig.
+* **Basispunkte:** Renditen und Erträge sind ganze Hundertstel Prozentpunkte (`Int`); die Rechnung steht ohne Bruch (»zweifach«), wie in `PKG.Ertrag`. Die Rundung der FMA-Verordnung nach § 2 Abs 4 ist nicht modelliert.
 * **Ganze Cent (Modellartefakt):** `PKG.Ertrag.sollwertZulaessig` rechnet in ganzen Cent. Dass für ein winziges Vermögen kein ganzzahliger Sollwert im Band liegt (`sollwert_vorhanden_gdw`), folgt aus dieser Rechenweise, nicht aus dem Gesetz.
 
 ## Befunde
@@ -41,7 +41,7 @@ Keine eigene Abfrage; die Aussagen folgen aus den Zahlen des Wortlauts und den D
 
 ## Nicht modelliert
 
-* Alles, was `PKG.Ertrag` als „Nicht modelliert“ nennt: die Höhe des Fehlbetrags, die Verrentung, die Aufzinsung der garantierten Pension über fünf Jahre, die Gliederung und Dotierung der Schwankungsrückstellung (§ 24 Abs 2, § 24a), die Folge des Rückwechsels (§ 12a Abs 7), das Schriftlichkeitserfordernis der Erklärung und die Erklärung mit dem Abruf einer Hinterbliebenenpension (§ 12a Abs 2 Satz 1 und 3).
+* Alles, was `PKG.Ertrag` als »Nicht modelliert« nennt: die Höhe des Fehlbetrags, die Verrentung, die Aufzinsung der garantierten Pension über fünf Jahre, die Gliederung und Dotierung der Schwankungsrückstellung (§ 24 Abs 2, § 24a), die Folge des Rückwechsels (§ 12a Abs 7), das Schriftlichkeitserfordernis der Erklärung und die Erklärung mit dem Abruf einer Hinterbliebenenpension (§ 12a Abs 2 Satz 1 und 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -67,12 +67,12 @@ theorem kein_fehlbetrag_gdw (e r : Int) : fehlbetragFestgestellt e r = false ↔
   have h := fehlbetrag_gdw e r
   cases hf : fehlbetragFestgestellt e r <;> simp [hf] at h ⊢ <;> omega
 
-/-- Ein höherer Ertrag macht aus „kein Fehlbetrag“ nie einen Fehlbetrag (für jede Rendite). -/
+/-- Ein höherer Ertrag macht aus »kein Fehlbetrag« nie einen Fehlbetrag (für jede Rendite). -/
 theorem fehlbetrag_mono_ertrag (e e' r : Int) (h : e ≤ e') :
     fehlbetragFestgestellt e' r = true → fehlbetragFestgestellt e r = true := by
   rw [fehlbetrag_gdw, fehlbetrag_gdw]; omega
 
-/-- Eine höhere Rendite macht aus einem Fehlbetrag nie „keinen Fehlbetrag“ (für jeden Ertrag): die Schwelle steigt mit
+/-- Eine höhere Rendite macht aus einem Fehlbetrag nie »keinen Fehlbetrag« (für jeden Ertrag): die Schwelle steigt mit
     der Rendite. -/
 theorem fehlbetrag_mono_rendite (e r r' : Int) (h : r ≤ r') :
     fehlbetragFestgestellt e r = true → fehlbetragFestgestellt e r' = true := by

@@ -54,6 +54,17 @@ Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
 * **OGH RS0012770** (`ECLI:AT:OGH0002:1977:RS0012770`): „Die Bestimmungen der §§ 713 ff ABGB gelten auch
   für wechselseitige Testamente von Ehegatten.“
 
+Zum Widerruf durch Zerstören (Abfrage `ris.py judikatur "ABGB §721" --gericht Justiz --text` am 13. Dezember 2026 (12 Treffer);
+sinngemäß wiedergegeben, die Rechtssätze sind nicht im Modell):
+* **OGH RS0012774** (ECLI:AT:OGH0002:1981:RS0012774): Ein stillschweigender (konkludenter) Widerruf liegt nur vor, wenn die Handlung des Erblassers den
+  unzweideutigen Schluss zulässt, dass er die frühere Anordnung außer Kraft setzen will. Das Modell kennt den Widerrufswillen nicht: Zerstört der
+  Verfügende die Urkunde (ohne dass nur eine von mehreren zerstört wurde), gilt sie als widerrufen.
+* **OGH RS0153228** (2 Ob 111/26a, 15. 9. 2026, ECLI:AT:OGH0002:2026:RS0153228): Die Irrtumsregeln der §§ 570 bis 572 ABGB gelten auch für den Widerruf einer
+  letztwilligen Verfügung. Ein Widerruf im Irrtum ist im Modell nicht abgebildet.
+* **OGH RS0120603** (4 Ob 17/06p, 14. 3. 2006, ECLI:AT:OGH0002:2006:RS0120603): Trotz Vernichtung nur eines von zwei Originalen ist auf einen Widerruf zu
+  schließen, wenn der Wille des Erblassers klar auf die Vernichtung des Testaments gerichtet war und die Vernichtung des zweiten Originals nur aus einem
+  Irrtum unterblieben ist. Das ist der Ausnahmefall zu § 721 Satz 2 („im Zweifel“); das Modell nimmt den Regelfall an (siehe Annahmen).
+
 ## Befunde
 
 * **Testament gegen Kodizill (`kodizill_nicht_durch_teilverfuegung`):** Ein späteres Testament hebt
@@ -75,14 +86,14 @@ Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
   Verfügung aufgehoben (§ 584 Abs 2 Satz 2); das frühere Testament gilt dann wieder, wenn es nicht
   anders zerstört wurde.
 
-* **Allaussagen (Abschnitt „Allaussagen“):** `aufhebung_ganz_gdw`, `aufhebung_keine_gdw`,
+* **Allaussagen (Abschnitt »Allaussagen«):** `aufhebung_ganz_gdw`, `aufhebung_keine_gdw`,
   `widerruft_ausdruecklich_gdw`, `widerruft_zerstoerung_gdw`, `fruehere_lebt_auf_gdw`,
   `fruehere_nach_nottestament_gdw`, `widerruf_vermutet_gdw` (dazu `aufhebung_kodizill_nie_ganz`,
   `zufall_nie_widerruf`, `fruehere_nach_nottestament_ab_drei_monaten`) kennzeichnen für alle Eingaben genau, wann
   das Modell aufhebt, widerrufen sieht oder wieder aufleben lässt. Sie sagen nur etwas über das Modell
   (Lesart der Normen), nicht über Rechtsprechung.
 
-**Annahmen:** „Im Zweifel“ ist als Regelfall modelliert (es gibt keinen Parameter `zweifel`), kein Beweisregelmodell. Ist erkennbar, dass das
+**Annahmen:** „Im Zweifel“ ist als Regelfall modelliert (es gibt keinen Parameter `zweifel`), kein Beweisregelmodell. Der Widerrufswille und ein Irrtum beim Widerruf (RS0012774, RS0153228, RS0120603 oben) sind nicht modelliert: Die Sätze des Abschnitts „Allaussagen“ sagen, was das Modell ohne sie ausgibt, nicht, dass jede Zerstörung durch den Verfügenden ein wirksamer Widerruf ist. Ist erkennbar, dass das
 frühere Testament „zum Teil“ weiter bestehen soll (§ 713 Abs 1), gibt `aufhebung` bei `fortbestandErkennbar`
 nur `.keine` aus; die Teilaufhebung ist nicht ausdifferenziert. „Testament“ heißt
 Verfügung mit Erbeinsetzung, „Kodizill“ ohne (§ 552 Abs 2). Wer das spätere Testament und den
@@ -95,7 +106,7 @@ Fortbestand erkennbar lässt, ist der Parameter `fortbestandErkennbar`.
   §§ 716, 720 (weitere Einzelfälle des Widerrufs).
 * Die Voraussetzung, dass das spätere Testament gültig ist: Der Aufrufer übergibt das Ergebnis von
   `TestamentForm.wirksam`.
-* Auslegung des Parteiwillens (Wille zur Aufhebung eines Kodizills, RS0012768), Beweislast.
+* Auslegung des Parteiwillens (Wille zur Aufhebung eines Kodizills, RS0012768), Beweislast, Widerrufswille und Irrtum beim Widerruf durch Zerstören (RS0012774, RS0153228, RS0120603).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -343,9 +354,9 @@ theorem widerruft_ausdruecklich_gdw (t : Bool) (f : Pruefung) :
     widerruft t (.ausdruecklich f) = true ↔ t = true ∧ f = .formgueltig := by
   cases t <;> cases f <;> simp [widerruft, Pruefung.istGueltig]
 
-/-- § 721 Satz 1 und 2, § 718: Ein Widerruf durch Zerstören wirkt genau dann, wenn der Verfügende
+/-- § 721 Satz 1 und 2, § 718: Im Modell wirkt ein Widerruf durch Zerstören genau dann, wenn der Verfügende
     testierfähig ist, die Urkunde selbst zerstört hat und nicht nur eine von mehreren gleichlautenden
-    zerstört wurde. -/
+    zerstört wurde. Widerrufswille und Irrtum (RS0012774, RS0153228) kennt das Modell nicht. -/
 theorem widerruft_zerstoerung_gdw (t : Bool) (z : Zerstoerung) :
     widerruft t (.zerstoerung z) = true ↔
       t = true ∧ z.durchVerfuegenden = true ∧ z.nurEineVonMehreren = false := by

@@ -55,7 +55,7 @@ Modell (Rechnung in Cent mit Tageszahlen), keine Rechtsprechungssätze.
 
 ## Nicht modelliert
 
-* Alles, was in `KDDG/Strafen.lean` unter „Nicht modelliert“ steht (Tatbestände des § 5, Bemessung nach § 6 Abs 4, Schätzung nach Abs 3, Haftung nach Abs 5).
+* Alles, was in `KDDG/Strafen.lean` unter »Nicht modelliert« steht (Tatbestände des § 5, Bemessung nach § 6 Abs 4, Schätzung nach Abs 3, Haftung nach Abs 5).
 * Die Alternative „durchschnittlichen weltweiten Tageseinnahmen“ in § 6 Abs 2 (das Modell rechnet nur mit dem Umsatz) und die Unionsobergrenzen (Art 52, 74 der
   Verordnung (EU) 2022/2065).
 * Die Frage, ob die Zwangsgeld-Tageszahl in einem 366-Tage-Jahr mit 366 gerechnet wird: Das Modell nimmt die Tage des vorangegangenen Geschäftsjahrs als Parameter.

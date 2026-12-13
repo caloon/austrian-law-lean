@@ -93,8 +93,10 @@ open ABGB.TestamentWiderruf in
     **Antwort:** Nein, im Zweifel (Regelfall des Modells). Von mehreren gleichlautenden Urkunden genügt die Zerstörung
     einer im Zweifel nicht für einen Widerruf (§ 721 Satz 2 ABGB); das Modell nimmt den Regelfall an
     („im Zweifel“ ist kein Parameter) und nimmt an, dass der Verfügende testierfähig ist (§ 718).
-    Steht ein anderer Wille des Verfügenden fest, kann es anders sein; das bildet das Modell nicht ab.
-    Hat er die einzige Urkunde selbst zerrissen, ist es widerrufen. -/
+    Steht ein anderer Wille des Verfügenden fest, kann es anders sein; das bildet das Modell nicht ab
+    (nach OGH RS0120603 ist trotz Vernichtung nur eines von zwei Originalen auf einen Widerruf zu schließen, wenn der Wille klar
+    auf die Vernichtung des Testaments gerichtet war und die zweite Vernichtung nur aus einem Irrtum unterblieb).
+    Hat er die einzige Urkunde selbst zerrissen, ist es im Modell widerrufen. -/
 theorem frage_eine_von_zwei_urkunden :
     widerruft true (.zerstoerung { durchVerfuegenden := true, nurEineVonMehreren := true }) = false ∧
     widerruft true (.zerstoerung { durchVerfuegenden := true }) = true := by
@@ -105,7 +107,8 @@ open ABGB.TestamentWiderruf in
     Gilt wieder das erste, das schriftlich und unversehrt im Schrank liegt?
     **Antwort:** Ja, im Zweifel lebt die frühere Verfügung wieder auf (§ 723 ABGB), wenn der Widerruf des
     zweiten wirksam war; Annahme des Modells (Verknüpfung mit § 718, nicht im Wortlaut des § 723): Der
-    Verfügende war testierfähig. Eine frühere bloß mündliche Verfügung lebt nicht wieder auf, außer sie
+    Verfügende war testierfähig. Nicht modelliert: Das Zerreißen gilt nur bei klarem Widerrufswillen als Widerruf (OGH RS0012774),
+    und die Irrtumsregeln der §§ 570 bis 572 ABGB gelten auch für den Widerruf (OGH RS0153228, 2 Ob 111/26a). Eine frühere bloß mündliche Verfügung lebt nicht wieder auf, außer sie
     war mündlich notariell (§ 723 Satz 2; bewiesen ist hier nur der Fall der bloß mündlichen Verfügung, nicht die Ausnahme der mündlichen notariellen). -/
 theorem frage_zweites_testament_zerrissen :
     widerruft true (.zerstoerung { durchVerfuegenden := true }) = true ∧
