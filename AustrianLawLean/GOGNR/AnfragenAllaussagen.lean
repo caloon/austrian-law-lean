@@ -19,11 +19,11 @@ wo nichts anderes dabeisteht. Wortlaut und Zitate stehen im Kopf von `GOGNR/Anfr
   (`debatte_frueher`).
 * **Dringliche Anfrage (§ 93 Abs 1 bis 3):** welcher Weg offen ist, entscheidet genau eine Bedingung (eine Konjunktion) je Weg
   (`weg_beschluss_gdw`, `weg_verlangen_gdw`, `weg_klub_gdw`), jeder Weg ist höchstens einmal genannt (`wege_ohne_doppelte`).
-* **Zeitfenster der Begründung (§ 93 Abs 1):** `begruendungMoeglich` ist genau „frühestens drei Stunden nach Eingang, spätestens
-  15 Uhr“ (`begruendung_gdw`); das Fenster ist genau dann nicht leer, wenn der Eingang höchstens um 12:00 Uhr liegt
+* **Zeitfenster der Begründung (§ 93 Abs 1):** `begruendungMoeglich` ist genau frühestens drei Stunden nach Eingang und spätestens
+  15 Uhr (Paraphrase der Lesart, kein Wortlaut) (`begruendung_gdw`); das Fenster ist genau dann nicht leer, wenn der Eingang höchstens um 12:00 Uhr liegt
   (`begruendung_fenster_gdw`), und es schrumpft mit späterem Eingang (`begruendung_spaeter_eingang`). Das ist die Lesart des Moduls
   `Anfragen` (beide Grenzen gelten zugleich), keine Aussage über das Gesetz darüber hinaus.
-* **Redezeit (§ 93 Abs 5):** `redezeitZulaessig` ist genau „jeder höchstens zehn, zusammen höchstens 25 Minuten“
+* **Redezeit (§ 93 Abs 5):** `redezeitZulaessig` ist genau jeder höchstens zehn und zusammen höchstens 25 Minuten (Paraphrase)
   (`redezeit_gdw`); mit einem Redner weniger bleibt sie zulässig (`redezeit_weniger_redner`); drei Redner mit je zehn Minuten
   sind nie zulässig, wer sonst noch spricht (`redezeit_drei_zehner`).
 * **Aktuelle Stunde (§ 97a Abs 1):** je mehr Feiertage, desto weniger gezählte Zeit: Was bei einer Feiertagsmenge rechtzeitig
@@ -31,8 +31,8 @@ wo nichts anderes dabeisteht. Wortlaut und Zitate stehen im Kopf von `GOGNR/Anfr
   rechtzeitig (`aktuelle_stunde_nie_ohne_zaehltage`); ein Verlangen am Tag des Beginns genügt nie (`aktuelle_stunde_gleicher_tag`).
 
 **Lesarten und Grenzen dieser Sätze:** Die Fristenrechnung folgt der Klemmregel (`Grundlagen.Datum.plusMonate`, Lesart; das GOG-NR
-enthält keine eigene Fristenregel). Die Hemmung nach § 107 ist bei § 91 und § 92 hier nicht angewandt. „Ohne Voraussetzung an das
-Datum“ heißt: auch für ungültige Daten und Antworten vor der Übergabe, wo `rechtzeitig` trivial wahr ist. `debatteUeberBeantwortung`
+enthält keine eigene Fristenregel). Die Hemmung nach § 107 ist bei § 91 und § 92 hier nicht angewandt. ‚Ohne Voraussetzung an das
+Datum‘ heißt: auch für ungültige Daten und Antworten vor der Übergabe, wo `rechtzeitig` trivial wahr ist. `debatteUeberBeantwortung`
 prüft nur die Obergrenze (zwei Monate nach dem Einlangen), keine Untergrenze (Verlangen vor dem Einlangen); `debatte_frueher` ist
 deshalb nur eine Aussage über die Obergrenze. Der Beschluss nach § 93 Abs 3 ist im Modul `Anfragen` eine Lesart (Antrag von fünf
 Abgeordneten stets möglich), der Wortlaut von Abs 3 steht dort nicht.
@@ -176,7 +176,7 @@ example :
     Weg.klubKontingent ∈ dringlicheWeg 5 true true 3 ∧ Weg.klubKontingent ∉ dringlicheWeg 5 true true 4 ∧
     Weg.verlangen ∈ dringlicheWeg 5 true false 0 ∧ Weg.verlangen ∉ dringlicheWeg 5 false true 0 := by decide
 
-/-- `begruendungMoeglich` ist genau „frühestens drei Stunden (180 Minuten) nach Eingang, spätestens 15 Uhr (900 Minuten)“. -/
+/-- `begruendungMoeglich` ist genau frühestens drei Stunden (180 Minuten) nach Eingang und spätestens 15 Uhr (900 Minuten), Paraphrase der Lesart. -/
 theorem begruendung_gdw (eingang beginn : Nat) :
     begruendungMoeglich eingang beginn = true ↔ eingang + 180 ≤ beginn ∧ beginn ≤ 900 := by
   simp [begruendungMoeglich]
