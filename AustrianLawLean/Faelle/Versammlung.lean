@@ -50,8 +50,9 @@ bloße Tatsache.
   `haengt_an_verhaeltnismaessigkeit`):** Mit Gesetzesgrundlage und legitimem Ziel (öffentliche
   Sicherheit) entscheidet allein die Abwägung. Der VfGH sagt: „Die Untersagung einer Versammlung ist nur
   zulässig, wenn sie zur Erreichung der in Art11 Abs2 EMRK genannten Ziele zwingend notwendig ist. Sie
-  kann stets nur ultima ratio sein.“ Reichen Sicherheitsmaßnahmen aus (VfGH B1443/2012; Auflagen kennt das VersG
-  nicht), ist sie unverhältnismäßig (`verhaeltnismaessig`).
+  kann stets nur ultima ratio sein.“ B1443/2012: abzuwägen, „inwieweit
+  Sicherheitsmaßnahmen ausreichen würden“ (keine Auflagen im VersG); genügen sie, ist die Untersagung
+  unverhältnismäßig (`verhaeltnismaessig`).
 * **Variante C: Auch die verspätete Anzeige gibt eine Grundlage (`variante_c`):** § 2 Abs 1 verlangt
   die Anzeige wenigstens 48 Stunden vorher. Wer sie versäumt, veranstaltet die Versammlung „gegen die
   Vorschriften dieses Gesetzes“ (§ 13 Abs 1). Die Grundlage liegt vor, aber ob die Untersagung oder
