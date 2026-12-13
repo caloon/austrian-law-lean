@@ -783,6 +783,7 @@ import AustrianLawLean.Grundlagen.Unionsrecht
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
 import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
 import AustrianLawLean.Grundlagen.Auslegungsquellen
+import AustrianLawLean.Grundlagen.Richtlinie
 import AustrianLawLean.Praxisfaelle.BAOVerjaehrung1
 import AustrianLawLean.Praxisfaelle.BestandvertragGebuehr
 import AustrianLawLean.Praxisfaelle.EntziehungMindestdauer

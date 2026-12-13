@@ -157,6 +157,10 @@ EOF
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "richtlinien_gate.py: Abrufdatum in Zukunft" "liegt in der Zukunft" "$?" "$TMP/aus.txt"; zurueck
 
+  printf '\ndef negativeStelle : Richtlinie.Stelle where\n  id := "bmf-findok/estr-2000/rz-6639"\n  richtlinie := "EStR 2000"\n  rz := "6639"\n  fassung := ⟨2026, 4, 21⟩\n  abgerufen := ⟨2020, 1, 1⟩\n' >> "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "richtlinien_gate.py: Stelle weicht vom Register ab" "abgerufen ist '2020-01-01', das Register hat" "$?" "$TMP/aus.txt"; zurueck
+
   # 2c. Verweis ins Leere: Bau der Webseite wie in verify/check_links.sh, mit einem Namen in Code-Schrift, den es nicht gibt.
   timeout 300 tools/begrenzt.sh lake env lean --run verify/ApiIndex.lean > "$TMP/api-index.tsv" 2> "$TMP/aus.txt"
   if [ "$?" != 0 ]; then

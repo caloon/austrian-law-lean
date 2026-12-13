@@ -20,6 +20,10 @@ Prüfungen (alle offline):
    dieser Datei in `dateien` im Register stehen.
 4. Ratchet (`verify/richtlinien_bestand.json`): ungeregistrierte Fundstellen im Altbestand dürfen
    nur sinken; neue Dateien dürfen keine ungeregistrierte Fundstelle haben.
+5. `Stelle`-Werte in Lean (`def x : Richtlinie.Stelle where` mit `id`, `richtlinie`, `rz`, `fassung`,
+   `abgerufen`, siehe `Grundlagen/Richtlinie.lean`): Register-Id muss existieren, Richtlinie, Randzahl,
+   Fassung (`fassung.gilt_ab`) und Abrufdatum müssen mit dem Registereintrag übereinstimmen, und die
+   Lean-Datei muss in `dateien` des Eintrags stehen.
 """
 
 from __future__ import annotations
@@ -315,6 +319,92 @@ def _pruefe_register(
     return fehler, warnungen, registriert, kuerzel, eintrag_anzahl
 
 
+_BLOCKKOMMENTAR_RE = re.compile(r"/-.*?-/", re.S)
+_ZEILENKOMMENTAR_RE = re.compile(r"--[^\n]*")
+_STELLE_BLOCK_RE = re.compile(r":\s*(?:[\w.]+\.)?Stelle\s+where[ \t]*\n((?:[ \t]+[^\n]*(?:\n|$))+)")
+_STELLE_FELD_RE = re.compile(r"^[ \t]+(id|richtlinie|rz|fassung|abgerufen)[ \t]*:=[ \t]*(.+?)[ \t]*$", re.M)
+_ZEICHENKETTE_RE = re.compile(r'^"([^"]*)"$')
+_DATUM_RE = re.compile(r"^⟨\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*⟩$")
+
+
+def _lade_register_nach_id(root: Path) -> dict[str, dict]:
+    """Alle Registereinträge unter `quellen/richtlinien/` nach Id (unlesbare Dateien übergeht das Register-Gate)."""
+    ergebnis: dict[str, dict] = {}
+    quellen_dir = root / "quellen" / "richtlinien"
+    for reg_pfad in sorted(quellen_dir.glob("*.json")):
+        if reg_pfad.name == "gruppen.json":
+            continue
+        try:
+            eintraege = json.loads(reg_pfad.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(eintraege, list):
+            for e in eintraege:
+                if isinstance(e, dict) and isinstance(e.get("id"), str):
+                    ergebnis.setdefault(e["id"], e)
+    return ergebnis
+
+
+def finde_stellen(text: str) -> list[dict[str, str]]:
+    """Liest `Stelle`-Werte (`: Stelle where` mit eingerückten Feldern) aus einem Lean-Quelltext ohne Kommentare.
+
+    Zeichenketten werden unverändert geliefert, Daten `⟨J, M, T⟩` als ISO-Datum `JJJJ-MM-TT`; ein nicht lesbarer Wert bleibt roh stehen."""
+    ohne = _ZEILENKOMMENTAR_RE.sub("", _BLOCKKOMMENTAR_RE.sub("", text))
+    stellen: list[dict[str, str]] = []
+    for m in _STELLE_BLOCK_RE.finditer(ohne):
+        felder: dict[str, str] = {}
+        for fm in _STELLE_FELD_RE.finditer(m.group(1)):
+            name, roh = fm.group(1), fm.group(2)
+            zk = _ZEICHENKETTE_RE.match(roh)
+            dm = _DATUM_RE.match(roh)
+            if name in ("fassung", "abgerufen") and dm:
+                felder[name] = f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"
+            elif name in ("id", "richtlinie", "rz") and zk:
+                felder[name] = zk.group(1)
+            else:
+                felder[name] = roh
+        stellen.append(felder)
+    return stellen
+
+
+def pruefe_stellen(root: Path) -> tuple[list[str], int]:
+    """Gleicht jede `Stelle` in `AustrianLawLean/**/*.lean` mit dem Register ab. Liefert `(Fehler, Anzahl der Stellen)`."""
+    fehler: list[str] = []
+    anzahl = 0
+    lean_dir = root / "AustrianLawLean"
+    if not lean_dir.is_dir():
+        return fehler, anzahl
+    register = _lade_register_nach_id(root)
+    for lean_pfad in sorted(lean_dir.rglob("*.lean")):
+        rel = lean_pfad.relative_to(root).as_posix()
+        for felder in finde_stellen(lean_pfad.read_text(encoding="utf-8")):
+            anzahl += 1
+            sid = felder.get("id")
+            wo = f"{rel}: Stelle {sid or '?'}"
+            fehlt = [n for n in ("id", "richtlinie", "rz", "fassung", "abgerufen") if n not in felder]
+            if fehlt:
+                fehler.append(f"{wo}: Feld(er) {', '.join(fehlt)} fehlen.")
+                continue
+            e = register.get(sid)
+            if e is None:
+                fehler.append(f"{wo}: Register-Id steht nicht in quellen/richtlinien/.")
+                continue
+            stelle = e.get("stelle") if isinstance(e.get("stelle"), dict) else {}
+            fassung = e.get("fassung") if isinstance(e.get("fassung"), dict) else {}
+            erwartet = {
+                "richtlinie": e.get("richtlinie"),
+                "rz": stelle.get("rz"),
+                "fassung": fassung.get("gilt_ab"),
+                "abgerufen": e.get("abgerufen"),
+            }
+            for name, soll in erwartet.items():
+                if felder[name] != soll:
+                    fehler.append(f"{wo}: {name} ist {felder[name]!r}, das Register hat {soll!r}.")
+            if rel not in (e.get("dateien") or []):
+                fehler.append(f"{wo}: {rel} steht nicht in 'dateien' des Registereintrags.")
+    return fehler, anzahl
+
+
 def lies_bestand(pfad: Path) -> dict[str, int]:
     if not pfad.is_file():
         return {}
@@ -342,6 +432,8 @@ def pruefe_projekt(
     ausgabe: list[str] = []
 
     fehler, warnungen, registriert, kuerzel, eintrag_anzahl = _pruefe_register(root, stichtag)
+    stellen_fehler, stellen_anzahl = pruefe_stellen(root)
+    fehler.extend(stellen_fehler)
 
     lean_dir = root / "AustrianLawLean"
     ungeregistriert: dict[str, list[tuple[str, str]]] = {}
@@ -431,7 +523,7 @@ def pruefe_projekt(
 
     ausgabe.extend(warnungen)
     ausgabe.append(
-        f"Richtlinien: {eintrag_anzahl} Registereinträge, "
+        f"Richtlinien: {eintrag_anzahl} Registereinträge, {stellen_anzahl} Stellen in Lean, "
         f"{sum(zaehler.values())} ungeregistrierte Fundstellen in {len(zaehler)} Dateien "
         f"(Bestand {sum(bestand.values())}), {len(fehler)} Fehler, {len(warnungen)} Warnungen"
     )
