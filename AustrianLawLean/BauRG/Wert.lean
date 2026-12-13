@@ -193,7 +193,7 @@ theorem durchschnitt_konstant (z jahre : Nat) (h : 0 < jahre) : durchschnitt (z 
   simp only [durchschnitt]
   exact Nat.mul_div_cancel z h
 
-/-- **§ 17 letzter Satz, Beispiel mit Rest:** 10 000 € Bauzins über 30 Jahre ergeben einen Jahresdurchschnitt von 33 333 Cent
+/-- **§ 17 letzter Satz, Beispiel mit Rest:** Insgesamt 10 000 € Bauzins über 30 Jahre ergeben einen Jahresdurchschnitt von 33 333 Cent
     (abgerundet); über 45 Restjahre (540 Monate) ist der Wert dann das Zehnfache, 333 330 Cent. -/
 theorem durchschnitt_beispiel :
     durchschnitt 1000000 30 = 33333 ∧ bauzinsWert 540 0 (durchschnitt 1000000 30) = 333330 := by decide

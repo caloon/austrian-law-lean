@@ -115,7 +115,7 @@ Rechtssätze zu § 4 und § 3:
 * Die Zählung von Tagen im Fristbeginn (ABGB § 902) für die Dauer; die Dauer wird von Datum zu Datum gerechnet.
 * Übergangsrecht: Art. III der Novelle BGBl. Nr. 258/1990 (NOR12160263; Wertsicherungsvereinbarungen aus Verträgen vor dem
   1. Juli 1990 sind ab diesem Tag wirksam, wenn sie § 3 Abs 2 in der neuen Fassung entsprechen; Anspruch auf Erhöhung des
-  Bauzinses, RS0052453) und § 21 (§ 13 in dieser Fassung für Anträge nach dem 30. April 2012). Das Modell prüft Verträge und
+  Bauzinses; RS0052453, OGH 7 Ob 546/90, 7. 6. 1990, ECLI:AT:OGH0002:1990:RS0052453) und § 21 (§ 13 in dieser Fassung für Anträge nach dem 30. April 2012). Das Modell prüft Verträge und
   Anträge nach der geltenden Fassung.
 
 Keine Rechtsauskunft. Siehe README.
