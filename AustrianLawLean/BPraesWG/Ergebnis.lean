@@ -278,6 +278,13 @@ theorem gewaehlt_beispiele :
     gewaehlt [20, 59, 21] = some 1 := by
   decide
 
+/-- § 17 Satz 1 BPräsWG (Schwelle bei ungerader und gerader Summe): Bei 101 gültigen Stimmen genügen 51
+    (mehr als die Hälfte), 50 nicht; bei Gleichstand 50 zu 50 ist niemand gewählt. -/
+theorem gewaehlt_ungerade_grenze :
+    gewaehlt [51, 50] = some 0 ∧ gewaehlt [50, 51] = some 1 ∧ gewaehlt [50, 50] = none ∧
+    gewaehlt [51, 30, 20] = some 0 ∧ gewaehlt [50, 31, 20] = none := by
+  decide
+
 /-- Bei genau zwei Wahlwerbern mit verschieden vielen Stimmen hat immer einer die Mehrheit; bei Gleichstand
     keiner (für alle Stimmenzahlen). -/
 theorem zwei_wahlwerber_mehrheit (a b : Nat) :
@@ -433,8 +440,9 @@ def anordnungRechtzeitig (erster anordnung : Nat) : Bool := anordnung ≤ erster
 
 /-- § 10 Abs 4: Die Briefwahl für den zweiten Wahlgang ist frühestens am neunten Tag nach dem Wahltag des
     ersten Wahlgangs möglich (und, Lesart, längstens bis zum Tag des zweiten Wahlgangs). `true` heißt nur: zeitlich
-    nicht ausgeschlossen. Das Gesetz nennt nur die Untergrenze; den Erhalt der Wahlkarte und die übrigen
-    Voraussetzungen bildet das Modell nicht ab, und die Obergrenze (Lesart) ist in keinem Satz festgelegt. -/
+    nicht ausgeschlossen. § 10 Abs 4 nennt nur die Untergrenze (vgl. § 10 Abs 3 und Abs 5 Z 5 für das Einlangen
+    spätestens am Wahltag); den Erhalt der Wahlkarte und die übrigen Voraussetzungen bildet das Modell nicht ab,
+    die Obergrenze (Lesart) hält `briefwahl_obergrenze` fest. -/
 def briefwahlZweiterWahlgangMoeglich (erster tag : Nat) : Bool :=
   erster + 9 ≤ tag && tag ≤ zweiterWahlgang erster
 
@@ -446,6 +454,22 @@ theorem briefwahl_grenzen (t : Nat) :
     briefwahlZweiterWahlgangMoeglich t (t + 9) = true := by
   have h := (zweiter_wahlgang_sonntag t).2.1
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [anordnungRechtzeitig, briefwahlZweiterWahlgangMoeglich] <;> omega
+
+/-- Obergrenze der Briefwahl für den zweiten Wahlgang (Lesart; vgl. § 10 Abs 3 und Abs 5 Z 5 BPräsWG:
+    Einlangen spätestens am Wahltag): am Tag des zweiten Wahlgangs zeitlich nicht ausgeschlossen, einen Tag
+    danach nicht mehr (für jeden Tag des ersten Wahlgangs). -/
+theorem briefwahl_obergrenze (t : Nat) :
+    briefwahlZweiterWahlgangMoeglich t (zweiterWahlgang t) = true ∧
+    briefwahlZweiterWahlgangMoeglich t (zweiterWahlgang t + 1) = false := by
+  have h := (zweiter_wahlgang_sonntag t).2.1
+  refine ⟨?_, ?_⟩ <;> simp [briefwahlZweiterWahlgangMoeglich] <;> omega
+
+/-- Beispiel zu `briefwahl_obergrenze`: Erster Wahlgang am 25. April 2027, zweiter am 23. Mai 2027; am 23. Mai
+    zeitlich nicht ausgeschlossen, am 24. Mai nicht mehr. -/
+example :
+    briefwahlZweiterWahlgangMoeglich (AVG.Fristen.tagNr 2027 4 25) (AVG.Fristen.tagNr 2027 5 23) = true ∧
+    briefwahlZweiterWahlgangMoeglich (AVG.Fristen.tagNr 2027 4 25) (AVG.Fristen.tagNr 2027 5 24) = false := by
+  decide
 
 /-- § 19 Abs 1 und § 10 Abs 4 zusammen: Jede rechtzeitige Anordnung liegt vor jedem Tag, an dem die Briefwahl
     für den zweiten Wahlgang möglich ist; an keinem solchen Tag könnte die Anordnung noch rechtzeitig ergehen; bis
