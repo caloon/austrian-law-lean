@@ -148,7 +148,8 @@ structure Behandlung where
   /-- Die nicht entscheidungsfähige Person hat die Behandlung in einer verbindlichen
       Patientenverfügung abgelehnt (§ 253 Abs 4). -/
   verbindlichAbgelehnt : Bool := false
-  /-- Es gibt Hinweise auf die Unwirksamkeit der Patientenverfügung (§ 253 Abs 4). -/
+  /-- Es gibt Hinweise auf die Unwirksamkeit der Patientenverfügung (§ 253 Abs 4). Bei offener Wirksamkeit (`Status.unwirksamkeitOffen`)
+      setzt `Behandlung.mitVerfuegung` es auf `true` (Annahme des Modells über das Wort „Hinweise“, siehe dort). -/
   hinweiseUnwirksam : Bool := false
   /-- Mit der Verzögerung wären eine Gefährdung des Lebens, die Gefahr einer schweren Schädigung der
       Gesundheit oder starke Schmerzen verbunden (§ 253 Abs 3, § 254 Abs 3). Wertung. -/
@@ -177,9 +178,66 @@ def Behandlung.zustimmung (b : Behandlung) : Zustimmung :=
 /-- Es steht fest, dass die Ablehnung in einer Patientenverfügung eine verbindliche ist; das bestimmt `PatVG`: Nur der
     Status `verbindlich` zählt, nicht `beachtlich`. `false` heißt **nicht** „nicht verbindlich“: Beim Status
     `unwirksamkeitOffen` (die Wertung nach § 10 Abs 1 Z 3 PatVG ist offen, AP 209c) ist es auch `false`, obwohl weder
-    Verbindlichkeit noch Unverbindlichkeit feststeht; einen Offen-Ausgang der Zustimmung kennt dieses Modul nicht. -/
+    Verbindlichkeit noch Unverbindlichkeit feststeht; einen Offen-Ausgang der Zustimmung kennt dieses Modul nicht. Wer eine Verfügung
+    mit Status in den Behandlungsfall nimmt, nutzt `Behandlung.mitVerfuegung`; dort steht die Annahme zu „Hinweisen“. -/
 def verbindlicheAblehnungFeststehend (s : PatVG.Patientenverfuegung.Status) : Bool :=
   decide (s = .verbindlich)
+
+/-- Der Behandlungsfall mit einer Patientenverfügung, die diese Behandlung ablehnt und deren Status `s` ist (`PatVG`). Setzt
+    `verbindlichAbgelehnt` genau dann, wenn die Ablehnung verbindlich ist (`verbindlicheAblehnungFeststehend`) oder ihre Unwirksamkeit
+    offen ist, und bei `Status.unwirksamkeitOffen` zugleich `hinweiseUnwirksam := true`; die übrigen Felder bleiben.
+
+    **Anwendung des Wortlauts »Hinweise«** (§ 253 Abs 4 ABGB: „und gibt es keine Hinweise auf die Unwirksamkeit der
+    Patientenverfügung“): Das Gesetz knüpft an Hinweise, nicht an Gewissheit. Ist die Wirksamkeit offen (die Wertung nach § 10 Abs 1 Z 3
+    PatVG), gibt es einen Anlass, also einen Hinweis; die Behandlung unterbleibt dann nicht nach Abs 4, und es gilt die Zustimmung
+    des Vertreters (Abs 1, Abs 3 und § 254). Das ist eine Annahme des Modells über das Wort „Hinweise“ (weder Rechtsprechung noch Lehre dazu gelesen:
+    das RIS Justiz nennt zu »ABGB §253« nur RS0117813 und RS0048965, beide zu älteren Fassungen
+    (Sachwalter, Vormund) und nicht zu Abs 4), kein Ergebnis aus den Tatsachen. Das Ergebnis ist dasselbe wie mit `verbindlichAbgelehnt := verbindlicheAblehnungFeststehend s`
+    (`mitVerfuegung_wie_feststehend`); der Unterschied liegt in der ausgewiesenen Annahme. Eine eigene Antwort »Verfügung offen« gibt
+    es nicht (Paket H1, Entscheidung 13. 12. 2026, #810). -/
+def Behandlung.mitVerfuegung (b : Behandlung) (s : PatVG.Patientenverfuegung.Status) : Behandlung :=
+  { b with
+    verbindlichAbgelehnt := verbindlicheAblehnungFeststehend s || decide (s = .unwirksamkeitOffen)
+    hinweiseUnwirksam := b.hinweiseUnwirksam || decide (s = .unwirksamkeitOffen) }
+
+/-- Mit `mitVerfuegung` ändert sich gegenüber `verbindlichAbgelehnt := verbindlicheAblehnungFeststehend s` kein Ergebnis: Bei offener
+    Wirksamkeit unterbleibt die Behandlung nicht (Hinweis auf die Unwirksamkeit), ebenso wenn die Ablehnung nicht feststeht. -/
+theorem mitVerfuegung_wie_feststehend (b : Behandlung) (s : PatVG.Patientenverfuegung.Status) :
+    (b.mitVerfuegung s).zustimmung = { b with verbindlichAbgelehnt := verbindlicheAblehnungFeststehend s }.zustimmung := by
+  cases s <;> simp [Behandlung.mitVerfuegung, Behandlung.zustimmung, Behandlung.vertreterZustaendig, verbindlicheAblehnungFeststehend]
+
+/-- Bei offener Wirksamkeit der Verfügung unterbleibt die Behandlung nie nach § 253 Abs 4 (Hinweis auf die Unwirksamkeit), was immer sonst
+    gilt. Dass sie bei feststehender Verbindlichkeit unterbleibt, zeigt `mitVerfuegung_beispiele` (und allgemein
+    `patientenverfuegung_geht_vor`). -/
+theorem mitVerfuegung_offen_unterbleibt_nicht (b : Behandlung) :
+    (b.mitVerfuegung .unwirksamkeitOffen).zustimmung ≠ .unterbleibt := by
+  simp [Behandlung.mitVerfuegung, Behandlung.zustimmung]
+  repeat' split
+  all_goals simp
+
+/-- Beispiele: Eine nicht entscheidungsfähige Person, Vertreter für Medizin bestellt, lehnt die Behandlung in einer Patientenverfügung
+    ab. Je nach Status der Verfügung: `verbindlich` unterbleibt, `unwirksamkeitOffen` (Hinweis auf die Unwirksamkeit),
+    `beachtlich`, `unwirksam` und `keinePatientenverfuegung` führen zum Vertreter. -/
+theorem mitVerfuegung_beispiele :
+    let b : Behandlung := { entscheidungsfaehig := false, vertreterBereiche := [.medizin], verbindlichAbgelehnt := false,
+                            hinweiseUnwirksam := false, notfall := false, lehntAb := false }
+    (b.mitVerfuegung .verbindlich).zustimmung = .unterbleibt ∧
+    (b.mitVerfuegung .unwirksamkeitOffen).zustimmung = .vertreter ∧
+    (b.mitVerfuegung .unwirksamkeitOffen).hinweiseUnwirksam = true ∧
+    (b.mitVerfuegung .verbindlich).hinweiseUnwirksam = false ∧
+    (b.mitVerfuegung .beachtlich).zustimmung = .vertreter ∧
+    (b.mitVerfuegung .unwirksam).zustimmung = .vertreter ∧
+    (b.mitVerfuegung .keinePatientenverfuegung).zustimmung = .vertreter ∧
+    -- die Felder je Status: `verbindlichAbgelehnt` bei verbindlich und offen, `hinweiseUnwirksam` nur bei offen
+    (b.mitVerfuegung .verbindlich).verbindlichAbgelehnt = true ∧
+    (b.mitVerfuegung .unwirksamkeitOffen).verbindlichAbgelehnt = true ∧
+    (b.mitVerfuegung .beachtlich).verbindlichAbgelehnt = false ∧
+    (b.mitVerfuegung .unwirksam).verbindlichAbgelehnt = false ∧
+    (b.mitVerfuegung .keinePatientenverfuegung).verbindlichAbgelehnt = false ∧
+    (b.mitVerfuegung .beachtlich).hinweiseUnwirksam = false ∧
+    (b.mitVerfuegung .unwirksam).hinweiseUnwirksam = false ∧
+    (b.mitVerfuegung .keinePatientenverfuegung).hinweiseUnwirksam = false := by
+  decide
 
 /-- Befund (§ 252 Abs 1): Wer entscheidungsfähig ist, willigt nur selbst ein; ein Vertreter, eine
     Patientenverfügung oder ein Notfall ändern daran nichts. -/

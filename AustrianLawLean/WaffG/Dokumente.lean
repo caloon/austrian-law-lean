@@ -146,6 +146,19 @@ Abfrage: `ris.py judikatur "WaffG §21" --gericht Vwgh --text` (die ersten zehn 
   (`Grundlagen.WertungSchnittstelle`): offen genau dann, wenn zwei Entscheidungen der Wertungen verschieden ausgehen. Ob der Nachweis der
   Erforderlichkeit „erbracht“ ist, wird nicht von der Erforderlichkeit selbst getrennt: Das Feld ist die Beurteilung des Nachweises
   (Annahme 4).
+* **Der Bedarf zum Führen ist ebenfalls eine Wertung (Paket H1, Entscheidung 13. 12. 2026, #846; `waffenpass_wie_bisher`,
+  `waffenpass_unabhaengig_von_erforderlichkeit`, `waffenpass_monoton_exakt`, `altersgrenzen_mit_wertungen`):** § 21 Abs 3 lässt den
+  Waffenpass im Ermessen ausstellen für verlässliche Menschen ab 18, die „den Nachweis erbringen, daß sie entweder beruflichen oder als
+  Inhaber einer gültigen Jagdkarte jagdlichen Bedarf zum Führen von Schusswaffen der Kategorie B haben“. Wer „den Nachweis erbringt“ und
+  was „Bedarf“ ist, beurteilt die Behörde, wie bei der Erforderlichkeit nach Abs 1 Satz 2; `berufsbedarfFuehren` und `jagdbedarfFuehren`
+  waren `Bool := false` (still: nicht nachgewiesen, also `versagt`) und sind jetzt `Wertung` mit der Voreinstellung `offen`. Der Waffenpass
+  rechnet die Supervaluation über die drei Wertungen Verfassungsgefährdung, beruflicher und jagdlicher Bedarf
+  (`Antragsteller.wertungenPass`): monoton, exakt und vollständig wie die Waffenbesitzkarte. **Ergebnisse ändern sich** für Aufrufer,
+  die die zwei Felder nicht angaben: Bei verlässlichen Antragstellern ab 18 Jahren, bei denen vorher `versagt` herauskam (weder Anspruch noch
+  Ermessen nach Abs 2), kommt jetzt `offen`, solange der berufliche Bedarf offen ist (Ermessen nach Abs 3 möglich); sonst bleibt das
+  Ergebnis. Mit entschiedenen Feldern (`.ja` für `true`, `.nein` für `false`) rechnet `waffenpass` wie vorher (in einem Gitter von
+  3 840 Eingaben: 0 Abweichungen; mit der Voreinstellung 240 von 960 Eingaben `versagt` zu `offen`, sonst keine Abweichung). Die Rechtfertigungsfelder des § 22 Abs 1 und 2
+  („glaubhaft macht“) und `verlaesslich := true` bleiben Tatsachenfelder (#846, offen).
 
 **Annahmen:** (1) „Andere verlässliche Menschen“ in § 21 Abs 1 Satz 2 sind alle, die Satz 1 nicht
 erfüllen, auch EWR-Bürger, bei denen Tatsachen für einen verfassungsgefährdenden Angriff sprechen
@@ -156,11 +169,14 @@ modelliert. (4) „Den Nachweis erbringen, dass der Besitz erforderlich ist“ (
 (`berufErforderlich`, `jagdErforderlich`): `ja` heißt, der Nachweis der Erforderlichkeit gilt als erbracht, `nein`, er gilt als nicht
 erbracht. Eine Trennung von Beweis (Tatsache) und Erforderlichkeit (Wertung) ist nicht modelliert. (5) Die Voreinstellung der drei
 Wertungen ist `offen`; die Beispiele und Fälle in diesem Modul und in `Fragen.Waffen` und `Faelle.Jungjaeger` nennen ihre Annahme
-(`verfassungsgefaehrdung := .nein`, `jagdErforderlich := .ja`, `berufErforderlich := .nein`) ausdrücklich.
+(`verfassungsgefaehrdung := .nein`, `jagdErforderlich := .ja`, `berufErforderlich := .nein`) ausdrücklich. (6) „Den Nachweis erbringen, daß
+sie … Bedarf zum Führen … haben“ (§ 21 Abs 3) ist wie in Annahme 4 ein einziges Feld je Bedarf (`berufsbedarfFuehren`,
+`jagdbedarfFuehren`; die Voreinstellung ist `offen`): `ja` heißt, der Nachweis gilt als erbracht, `nein`, nicht. Der „Bedarf“ nach
+§ 22 Abs 2 (Anspruch, `bedarf`: besondere Gefahren, Berufsgruppe, sonstiger Bedarf) ist davon verschieden und bleibt ein Parameter.
 
 ## Nicht modelliert
 
-* Ob eine Rechtfertigung oder ein Bedarf glaubhaft gemacht wurde (Parameter), die Prüfung der
+* Ob eine Rechtfertigung oder ein Bedarf nach § 22 glaubhaft gemacht wurde (Parameter; die Felder bleiben `Bool`, Issue #846 teilweise offen), die Prüfung der
   Verfassungsgefährdung (§ 6 Abs 3 SNG) im Einzelnen, Verlässlichkeit (siehe `WaffG.Verlaesslichkeit`).
 * § 21 Abs 1a Satz 2 und Abs 3 Satz 2 (Vermerk: Faustfeuerwaffen bis 25 nicht), § 20 Abs 3 bis 5
   (Wohnsitz in anderem EU-Staat, Europäischer Feuerwaffenpass), § 22 Abs 3 (Rechtfertigung bei
@@ -268,8 +284,8 @@ theorem volljaehrig_nie_verboten (alter : Nat) (h : 18 ≤ alter) (k : Kategorie
 
 /-! ### Rechtfertigung, Bedarf (§ 22) und Ausstellung (§ 21) -/
 
-/-- Antragsteller auf Waffenbesitzkarte oder Waffenpass für Kategorie B. Die Verfassungsgefährdung und die Erforderlichkeit für Beruf
-    und Jagd sind Wertungen und stehen auf `offen`. -/
+/-- Antragsteller auf Waffenbesitzkarte oder Waffenpass für Kategorie B. Die Verfassungsgefährdung, die Erforderlichkeit für Beruf
+    und Jagd (Abs 1 Satz 2, Abs 1a) und der nachgewiesene Bedarf zum Führen (Abs 3) sind Wertungen und stehen auf `offen`. -/
 structure Antragsteller where
   /-- Alter in vollendeten Jahren. -/
   alter : Nat
@@ -304,10 +320,13 @@ structure Antragsteller where
   besondereGefahren : Bool := false
   /-- Anderer nachgewiesener Bedarf zum Führen (§ 22 Abs 2 sagt „jedenfalls“). -/
   sonstigerBedarf : Bool := false
-  /-- § 21 Abs 3: beruflicher Bedarf zum Führen nachgewiesen. -/
-  berufsbedarfFuehren : Bool := false
-  /-- § 21 Abs 3: jagdlicher Bedarf zum Führen nachgewiesen (nur mit Jagdkarte). -/
-  jagdbedarfFuehren : Bool := false
+  /-- § 21 Abs 3: Der Nachweis, dass beruflicher Bedarf zum Führen besteht, ist erbracht. Eine Wertung („den Nachweis erbringen“, „Bedarf“;
+      wie `berufErforderlich` bei § 21 Abs 1 Satz 2), kein Faktum; Voreinstellung offen (früher stillschweigend `Bool := false`: nicht
+      nachgewiesen; Paket H1, #846). -/
+  berufsbedarfFuehren : Wertung := .offen
+  /-- § 21 Abs 3: Der Nachweis, dass jagdlicher Bedarf zum Führen besteht, ist erbracht (nur mit Jagdkarte wirksam). Eine Wertung wie
+      `berufsbedarfFuehren`, Voreinstellung offen (früher `Bool := false`; Paket H1, #846). -/
+  jagdbedarfFuehren : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1: Rechtfertigung für den Besitz. -/
@@ -327,7 +346,7 @@ inductive Entscheidung where
   /-- Weder Anspruch noch Ermessen nach den modellierten Tatbeständen: nicht auszustellen. -/
   | versagt
   /-- Ob Anspruch, Ermessen oder Versagung gilt, ist nicht entschieden, weil eine Wertung offen ist (Verfassungsgefährdung,
-      Erforderlichkeit für Beruf oder Jagd) und je nach ihrer Entscheidung verschiedene Ausgänge folgen. Weder Anspruch noch Ermessen
+      Erforderlichkeit für Beruf oder Jagd, Bedarf zum Führen) und je nach ihrer Entscheidung verschiedene Ausgänge folgen. Weder Anspruch noch Ermessen
       noch Versagung und nie eine Ausstellung. -/
   | offen
   deriving DecidableEq, Repr
@@ -359,15 +378,16 @@ def waffenbesitzkarteBool (a : Antragsteller) (keinVg berufErf jagdErf : Bool) :
   else if 18 ≤ a.alter && berufErf then .ermessen
   else .versagt
 
-/-- § 21 Abs 2 und 3: Waffenpass, **Bool-Fassung** mit entschiedener Wertung (`keinVg` wie bei `waffenbesitzkarteBool`). Anspruch:
-    verlässlicher EWR-Bürger ab 25 mit nachgewiesenem Bedarf, bei dem (außer bei den Berufsgruppen) keine Tatsachen für einen
-    verfassungsgefährdenden Angriff sprechen. Ermessen: sonstige verlässliche Menschen ab 25 ohne solche Tatsachen (auch ohne Bedarf);
-    verlässliche Menschen ab 18 mit beruflichem oder (mit Jagdkarte) jagdlichem Bedarf. -/
-def waffenpassBool (a : Antragsteller) (keinVg : Bool) : Entscheidung :=
+/-- § 21 Abs 2 und 3: Waffenpass, **Bool-Fassung** mit entschiedenen Wertungen (`keinVg` wie bei `waffenbesitzkarteBool`; `berufB` und
+    `jagdB` heißen, der Nachweis des beruflichen und des jagdlichen Bedarfs zum Führen ist erbracht). Anspruch: verlässlicher EWR-Bürger
+    ab 25 mit nachgewiesenem Bedarf, bei dem (außer bei den Berufsgruppen) keine Tatsachen für einen verfassungsgefährdenden Angriff
+    sprechen. Ermessen: sonstige verlässliche Menschen ab 25 ohne solche Tatsachen (auch ohne Bedarf); verlässliche Menschen ab 18 mit
+    nachgewiesenem beruflichem oder (mit Jagdkarte) jagdlichem Bedarf. Die drei Wertungen gehen über `waffenpass` ein. -/
+def waffenpassBool (a : Antragsteller) (keinVg berufB jagdB : Bool) : Entscheidung :=
   if !a.verlaesslich then .versagt
   else if a.ewr && 25 ≤ a.alter && bedarf a && (keinVg || a.berufsgruppe) then .anspruch
   else if 25 ≤ a.alter && keinVg then .ermessen
-  else if 18 ≤ a.alter && (a.berufsbedarfFuehren || (a.jagdkarte && a.jagdbedarfFuehren)) then .ermessen
+  else if 18 ≤ a.alter && (berufB || (a.jagdkarte && jagdB)) then .ermessen
   else .versagt
 
 /-! ### Offene Wertungen entscheiden: Intervall der Entscheidungen
@@ -408,6 +428,11 @@ theorem intervall_ne_anspruch (f : Bool → Bool → Bool → Entscheidung) (p :
 def Antragsteller.wertungen (a : Antragsteller) : Wertung × Wertung × Wertung :=
   (Wertung.nicht a.verfassungsgefaehrdung, a.berufErforderlich, a.jagdErforderlich)
 
+/-- Die drei Wertungen des Waffenpasses als Tripel, so geordnet, dass mehr `ja` günstiger ist: die Verneinung der Verfassungsgefährdung, der
+    Nachweis des beruflichen Bedarfs zum Führen und der des jagdlichen (§ 21 Abs 2 und 3). -/
+def Antragsteller.wertungenPass (a : Antragsteller) : Wertung × Wertung × Wertung :=
+  (Wertung.nicht a.verfassungsgefaehrdung, a.berufsbedarfFuehren, a.jagdbedarfFuehren)
+
 /-- § 21 Abs 1 und 1a: Waffenbesitzkarte für Kategorie B. Die Bool-Fassung `waffenbesitzkarteBool` über die drei Wertungen: keine
     Verfassungsgefährdung (`Wertung.nicht verfassungsgefaehrdung`), Nachweis der Erforderlichkeit für den Beruf und für die Jagd.
     Sind sie entschieden, rechnet das Modell wie die Bool-Fassung (`waffenbesitzkarte_wie_bisher`); ist eine offen, gilt der
@@ -416,11 +441,12 @@ def Antragsteller.wertungen (a : Antragsteller) : Wertung × Wertung × Wertung 
 def waffenbesitzkarte (a : Antragsteller) : Entscheidung :=
   intervall (waffenbesitzkarteBool a) a.wertungen
 
-/-- § 21 Abs 2 und 3: Waffenpass. Die Bool-Fassung `waffenpassBool` über die Wertung der Verfassungsgefährdung; Beruf und Jagd
-    (Erforderlichkeit des Besitzes) gehen hier nicht ein, der Bedarf zum Führen ist in `berufsbedarfFuehren` und
-    `jagdbedarfFuehren` geführt (Tatsachenparameter, nicht in AP 209c Gruppe 6). Ausgang wie bei `waffenbesitzkarte`. -/
+/-- § 21 Abs 2 und 3: Waffenpass. Die Bool-Fassung `waffenpassBool` über die drei Wertungen `wertungenPass`: keine Verfassungsgefährdung,
+    Nachweis des beruflichen und des jagdlichen Bedarfs zum Führen (`berufsbedarfFuehren`, `jagdbedarfFuehren`, seit Paket H1, #846
+    Wertungen). Die Erforderlichkeit des Besitzes (`berufErforderlich`, `jagdErforderlich`) geht hier nicht ein
+    (`waffenpass_unabhaengig_von_erforderlichkeit`). Ausgang wie bei `waffenbesitzkarte`. -/
 def waffenpass (a : Antragsteller) : Entscheidung :=
-  intervall (fun k _ _ => waffenpassBool a k) a.wertungen
+  intervall (waffenpassBool a) a.wertungenPass
 
 /-- **Satz (Verhalten wie bisher, Waffenbesitzkarte):** Sind die drei Wertungen entschieden, rechnet `waffenbesitzkarte` wie die frühere
     Bool-Fassung (`Bool := false` für „keine Verfassungsgefährdung“ usw., `ja` als `true`). -/
@@ -446,16 +472,17 @@ theorem waffenbesitzkarte_wie_bisher (a : Antragsteller) (h1 : a.verfassungsgefa
   rw [e3]
   rfl
 
-/-- **Satz (Verhalten wie bisher, Waffenpass):** Sind alle drei Wertungen des Antragstellers entschieden, rechnet `waffenpass` wie die
-    frühere Bool-Fassung. Dass die Wertungen für Beruf und Jagd in den Waffenpass nicht eingehen und es darauf nicht ankommt, steht
-    erst in `waffenpass_wie_bisher_vg` (nur die Verfassungsgefährdung muss entschieden sein). -/
+/-- **Satz (Verhalten wie bisher, Waffenpass):** Sind die drei Wertungen des Waffenpasses entschieden (Verfassungsgefährdung, Nachweis des
+    beruflichen und des jagdlichen Bedarfs), rechnet `waffenpass` wie die frühere Bool-Fassung (`ja` als `true`, `nein` als `false`;
+    früher waren die beiden Bedarfsfelder `Bool`). Dass die Wertungen für die Erforderlichkeit des Besitzes nicht eingehen, steht in
+    `waffenpass_unabhaengig_von_erforderlichkeit`. -/
 theorem waffenpass_wie_bisher (a : Antragsteller) (h1 : a.verfassungsgefaehrdung ≠ .offen)
-    (h2 : a.berufErforderlich ≠ .offen) (h3 : a.jagdErforderlich ≠ .offen) :
+    (h2 : a.berufsbedarfFuehren ≠ .offen) (h3 : a.jagdbedarfFuehren ≠ .offen) :
     waffenpass a =
       (if !a.verlaesslich then .versagt
        else if a.ewr && 25 ≤ a.alter && bedarf a && (!decide (a.verfassungsgefaehrdung = .ja) || a.berufsgruppe) then .anspruch
        else if 25 ≤ a.alter && !decide (a.verfassungsgefaehrdung = .ja) then .ermessen
-       else if 18 ≤ a.alter && (a.berufsbedarfFuehren || (a.jagdkarte && a.jagdbedarfFuehren)) then .ermessen
+       else if 18 ≤ a.alter && (decide (a.berufsbedarfFuehren = .ja) || (a.jagdkarte && decide (a.jagdbedarfFuehren = .ja))) then .ermessen
        else .versagt) := by
   have e3 : untenFeststehend (Wertung.nicht a.verfassungsgefaehrdung) = !decide (a.verfassungsgefaehrdung = .ja) := by
     cases hv : a.verfassungsgefaehrdung <;> rw [hv] at h1 <;> try exact absurd rfl h1
@@ -465,31 +492,16 @@ theorem waffenpass_wie_bisher (a : Antragsteller) (h1 : a.verfassungsgefaehrdung
     all_goals simp [Wertung.nicht]
   unfold waffenpass
   rw [intervall_entschieden _ _ h1' h2 h3]
-  show waffenpassBool a (untenFeststehend (Wertung.nicht a.verfassungsgefaehrdung)) = _
+  show waffenpassBool a (untenFeststehend (Wertung.nicht a.verfassungsgefaehrdung)) (untenFeststehend a.berufsbedarfFuehren)
+    (untenFeststehend a.jagdbedarfFuehren) = _
   rw [e3]
   rfl
 
-/-- **Satz (Verhalten wie bisher, Waffenpass, nur die Verfassungsgefährdung entschieden):** Ist die Verfassungsgefährdung entschieden,
-    rechnet `waffenpass` wie die frühere Bool-Fassung, auch wenn die Wertungen für Beruf und Jagd offen sind: Sie gehen in den
-    Waffenpass nicht ein. (Die rechte Seite ist die von `waffenpass_wie_bisher`.) -/
-theorem waffenpass_wie_bisher_vg (a : Antragsteller) (h1 : a.verfassungsgefaehrdung ≠ .offen) :
-    waffenpass a =
-      (if !a.verlaesslich then .versagt
-       else if a.ewr && 25 ≤ a.alter && bedarf a && (!decide (a.verfassungsgefaehrdung = .ja) || a.berufsgruppe) then .anspruch
-       else if 25 ≤ a.alter && !decide (a.verfassungsgefaehrdung = .ja) then .ermessen
-       else if 18 ≤ a.alter && (a.berufsbedarfFuehren || (a.jagdkarte && a.jagdbedarfFuehren)) then .ermessen
-       else .versagt) := by
-  have e3 : untenFeststehend (Wertung.nicht a.verfassungsgefaehrdung) = !decide (a.verfassungsgefaehrdung = .ja) := by
-    cases hv : a.verfassungsgefaehrdung <;> rw [hv] at h1 <;> try exact absurd rfl h1
-    all_goals simp [untenFeststehend, Wertung.nicht]
-  have e4 : oben (Wertung.nicht a.verfassungsgefaehrdung) = untenFeststehend (Wertung.nicht a.verfassungsgefaehrdung) := by
-    cases hv : a.verfassungsgefaehrdung <;> rw [hv] at h1 <;> try exact absurd rfl h1
-    all_goals simp [untenFeststehend, oben, Wertung.nicht]
-  unfold waffenpass intervall
-  simp only [Antragsteller.wertungen, e4, ite_true]
-  show waffenpassBool a (untenFeststehend (Wertung.nicht a.verfassungsgefaehrdung)) = _
-  rw [e3]
-  rfl
+/-- **Satz (der Waffenpass liest die Erforderlichkeit des Besitzes nicht):** Ändert man `berufErforderlich` und `jagdErforderlich`
+    (§ 21 Abs 1 Satz 2, Abs 1a: Besitz), ändert sich der Waffenpass nicht; er hängt an der Verfassungsgefährdung und am Bedarf zum
+    Führen (Abs 2 und 3). Vor Paket H1 galt zusätzlich, dass nur die Verfassungsgefährdung eingeht (`waffenpass_wie_bisher_vg`, entfallen). -/
+theorem waffenpass_unabhaengig_von_erforderlichkeit (a : Antragsteller) (b j : Wertung) :
+    waffenpass { a with berufErforderlich := b, jagdErforderlich := j } = waffenpass a := rfl
 
 /-- Hilfssatz: Die Bool-Fassung der Waffenbesitzkarte gibt keinen Anspruch aus, wenn die Verlässlichkeit, die Rechtfertigung, das
     Mindestalter oder die EWR-Bürgerschaft fehlt. -/
@@ -559,23 +571,30 @@ theorem ausstellung_beispiele :
                         berufsgruppe := true } = .anspruch ∧
     waffenpass { alter := 30, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .nein } = .anspruch ∧
     waffenpass { alter := 30, ewr := true, verfassungsgefaehrdung := .nein } = .ermessen ∧
-    waffenpass { alter := 30, ewr := true, verfassungsgefaehrdung := .ja } = .versagt ∧
-    waffenpass { alter := 19, ewr := true, jagdkarte := true, jagdbedarfFuehren := true }
-      = .ermessen ∧
-    waffenpass { alter := 19, ewr := true, jagdbedarfFuehren := true } = .versagt ∧
+    waffenpass { alter := 30, ewr := true, sonstigerBedarf := true, verfassungsgefaehrdung := .nein } = .anspruch ∧
+    waffenpass { alter := 30, ewr := true, verfassungsgefaehrdung := .ja, berufsbedarfFuehren := .nein,
+                 jagdbedarfFuehren := .nein } = .versagt ∧
+    waffenpass { alter := 19, ewr := true, jagdkarte := true, verfassungsgefaehrdung := .nein, berufsbedarfFuehren := .nein,
+                 jagdbedarfFuehren := .ja } = .ermessen ∧
+    waffenpass { alter := 19, ewr := true, verfassungsgefaehrdung := .nein, berufsbedarfFuehren := .nein,
+                 jagdbedarfFuehren := .ja } = .versagt ∧
     waffenpass { alter := 30, ewr := true, verlaesslich := false, besondereGefahren := true }
       = .versagt := by
   decide
 
 /-! ### Offene Wertungen: Verfassungsgefährdung (§ 21) und Erforderlichkeit für Beruf und Jagd (§ 21 Abs 1 Satz 2, Abs 1a) -/
 
-/-- Die Antragsteller als Eingabe: `a'` verfeinert `a`, wenn es sich nur in den Wertungen `verfassungsgefaehrdung`, `berufErforderlich`
-    und `jagdErforderlich` unterscheidet und diese verfeinert; entschieden heißt: keine von den dreien ist `offen`. -/
+/-- Die Antragsteller als Eingabe: `a'` verfeinert `a`, wenn es sich nur in den Wertungen `verfassungsgefaehrdung`, `berufErforderlich`,
+    `jagdErforderlich`, `berufsbedarfFuehren` und `jagdbedarfFuehren` unterscheidet und diese verfeinert; entschieden heißt: keine von
+    den fünf ist `offen`. -/
 instance : WertungSchnittstelle.Verfeinerbar Antragsteller :=
-  ⟨fun a a' => ∃ v b j, a' = { a with verfassungsgefaehrdung := v, berufErforderlich := b, jagdErforderlich := j } ∧
+  ⟨fun a a' => ∃ v b j bb jb, a' = { a with verfassungsgefaehrdung := v, berufErforderlich := b, jagdErforderlich := j,
+                                            berufsbedarfFuehren := bb, jagdbedarfFuehren := jb } ∧
       Wertung.Verfeinert a.verfassungsgefaehrdung v ∧ Wertung.Verfeinert a.berufErforderlich b ∧
-      Wertung.Verfeinert a.jagdErforderlich j,
-   fun a => a.verfassungsgefaehrdung ≠ .offen ∧ a.berufErforderlich ≠ .offen ∧ a.jagdErforderlich ≠ .offen⟩
+      Wertung.Verfeinert a.jagdErforderlich j ∧ Wertung.Verfeinert a.berufsbedarfFuehren bb ∧
+      Wertung.Verfeinert a.jagdbedarfFuehren jb,
+   fun a => a.verfassungsgefaehrdung ≠ .offen ∧ a.berufErforderlich ≠ .offen ∧ a.jagdErforderlich ≠ .offen ∧
+      a.berufsbedarfFuehren ≠ .offen ∧ a.jagdbedarfFuehren ≠ .offen⟩
 
 /-- Die Entscheidung als flacher Ergebnistyp mit dem Offen-Ausgang `Entscheidung.offen`. -/
 instance : WertungSchnittstelle.Verfeinerbar Entscheidung :=
@@ -598,9 +617,9 @@ theorem waffenbesitzkarteBool_monotonGuenstig (a : Antragsteller) : MonotonGuens
   all_goals simp_all [Entscheidung.rang]
   all_goals omega
 
-/-- Hilfssatz: Die Bool-Fassung des Waffenpasses ist in der günstigen Wertung monoton. -/
-theorem waffenpassBool_monotonGuenstig (a : Antragsteller) : MonotonGuenstig (fun k _ _ => waffenpassBool a k) := by
-  intro x x' y y' z z' hx _ _
+/-- Hilfssatz: Die Bool-Fassung des Waffenpasses ist in den drei günstigen Wertungen monoton. -/
+theorem waffenpassBool_monotonGuenstig (a : Antragsteller) : MonotonGuenstig (waffenpassBool a) := by
+  intro x x' y y' z z' hx hy hz
   simp only [waffenpassBool]
   repeat' split
   all_goals simp_all [Entscheidung.rang]
@@ -611,7 +630,7 @@ theorem waffenbesitzkarteBool_ne_offen (a : Antragsteller) (x y z : Bool) : waff
   split <;> (try split) <;> (try split) <;> (try split) <;> simp
 
 /-- Hilfssatz: Der Waffenpass der Bool-Fassung liefert nie den Offen-Ausgang. -/
-theorem waffenpassBool_ne_offen (a : Antragsteller) (x : Bool) : waffenpassBool a x ≠ .offen := by
+theorem waffenpassBool_ne_offen (a : Antragsteller) (x y z : Bool) : waffenpassBool a x y z ≠ .offen := by
   unfold waffenpassBool
   split <;> (try split) <;> (try split) <;> (try split) <;> simp
 
@@ -681,18 +700,18 @@ theorem intervall_monoton_exakt (f : Bool → Bool → Bool → Entscheidung) (h
   show intervall f (x, y, z) ≠ .offen
   simp [intervall, e _ hx, e _ hy, e _ hz, ho]
 
-/-- Die Bool-Fassungen hängen von den Feldern nur außerhalb der drei Wertungen ab: Verfeinern ändert sie nicht. -/
+/-- Die Bool-Fassungen hängen von den Feldern nur außerhalb der fünf Wertungen ab: Verfeinern ändert sie nicht. -/
 theorem fest_unter_verfeinerung (a a' : Antragsteller) (h : WertungSchnittstelle.Verfeinerbar.Verfeinert a a') :
     waffenbesitzkarteBool a' = waffenbesitzkarteBool a ∧ waffenpassBool a' = waffenpassBool a := by
-  obtain ⟨v, b, j, rfl, _⟩ := h
+  obtain ⟨v, b, j, bb, jb, rfl, _⟩ := h
   exact ⟨rfl, rfl⟩
 
-/-- Hilfssatz: Das Tripel der Wertungen ist monoton in der Verfeinerung des Antragstellers. -/
+/-- Hilfssatz: Das Tripel der Wertungen der Waffenbesitzkarte ist monoton in der Verfeinerung des Antragstellers. -/
 theorem wertungen_monoton : WertungSchnittstelle.Monoton Antragsteller.wertungen := by
-  rintro a _ ⟨v, b, j, rfl, hv, hb, hj⟩
+  rintro a _ ⟨v, b, j, bb, jb, rfl, hv, hb, hj, _, _⟩
   exact ⟨Wertung.nicht_mono hv, hb, hj⟩
 
-/-- Hilfssatz: Jede Verfeinerung des Tripels der Wertungen kommt von einer Verfeinerung des Antragstellers. -/
+/-- Hilfssatz: Jede Verfeinerung des Tripels der Wertungen der Waffenbesitzkarte kommt von einer Verfeinerung des Antragstellers. -/
 theorem wertungen_heben (a : Antragsteller) (c : Wertung × Wertung × Wertung)
     (h : WertungSchnittstelle.Verfeinerbar.Verfeinert a.wertungen c) :
     ∃ a', WertungSchnittstelle.Verfeinerbar.Verfeinert a a' ∧ a'.wertungen = c := by
@@ -700,34 +719,64 @@ theorem wertungen_heben (a : Antragsteller) (c : Wertung × Wertung × Wertung)
   obtain ⟨hx, hy, hz⟩ := h
   have hx : Wertung.Verfeinert (Wertung.nicht a.verfassungsgefaehrdung) x := hx
   refine ⟨{ a with verfassungsgefaehrdung := Wertung.nicht x, berufErforderlich := y, jagdErforderlich := z },
-    ⟨Wertung.nicht x, y, z, rfl, ?_, hy, hz⟩, ?_⟩
+    ⟨Wertung.nicht x, y, z, a.berufsbedarfFuehren, a.jagdbedarfFuehren, rfl, ?_, hy, hz,
+      Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩, ?_⟩
   · have := Wertung.nicht_mono hx
     rwa [Wertung.nicht_nicht] at this
   · simp [Antragsteller.wertungen, Wertung.nicht_nicht]
 
-/-- **Satz (Intervall auf dem Antragsteller):** Hängt die Bool-Fassung `f a` von den Feldern nur über die drei Wertungen ab (Verfeinern
-    ändert sie nicht), ist in den günstigen Wertungen monoton und liefert nie den Offen-Ausgang, ist `intervall (f a)` auf den
-    Wertungen des Antragstellers monoton, exakt und vollständig (aus `intervall_monoton_exakt` mit `Monoton.zerlegt` und
-    `Exakt.zerlegt`). -/
-theorem intervall_antragsteller (f : Antragsteller → Bool → Bool → Bool → Entscheidung)
+/-- Hilfssatz: Das Tripel der Wertungen des Waffenpasses ist monoton in der Verfeinerung des Antragstellers. -/
+theorem wertungenPass_monoton : WertungSchnittstelle.Monoton Antragsteller.wertungenPass := by
+  rintro a _ ⟨v, b, j, bb, jb, rfl, hv, _, _, hbb, hjb⟩
+  exact ⟨Wertung.nicht_mono hv, hbb, hjb⟩
+
+/-- Hilfssatz: Jede Verfeinerung des Tripels der Wertungen des Waffenpasses kommt von einer Verfeinerung des Antragstellers. -/
+theorem wertungenPass_heben (a : Antragsteller) (c : Wertung × Wertung × Wertung)
+    (h : WertungSchnittstelle.Verfeinerbar.Verfeinert a.wertungenPass c) :
+    ∃ a', WertungSchnittstelle.Verfeinerbar.Verfeinert a a' ∧ a'.wertungenPass = c := by
+  obtain ⟨x, y, z⟩ := c
+  obtain ⟨hx, hy, hz⟩ := h
+  have hx : Wertung.Verfeinert (Wertung.nicht a.verfassungsgefaehrdung) x := hx
+  refine ⟨{ a with verfassungsgefaehrdung := Wertung.nicht x, berufsbedarfFuehren := y, jagdbedarfFuehren := z },
+    ⟨Wertung.nicht x, a.berufErforderlich, a.jagdErforderlich, y, z, rfl, ?_, Wertung.verfeinert_refl _,
+      Wertung.verfeinert_refl _, hy, hz⟩, ?_⟩
+  · have := Wertung.nicht_mono hx
+    rwa [Wertung.nicht_nicht] at this
+  · simp [Antragsteller.wertungenPass, Wertung.nicht_nicht]
+
+/-- Hilfssatz: Wer entschieden ist, wird von keiner Verfeinerung mehr verändert (alle fünf Wertungen sind bestimmt). -/
+theorem antragsteller_entschieden_maximal (a a' : Antragsteller) (ha : WertungSchnittstelle.Verfeinerbar.Entschieden a)
+    (h : WertungSchnittstelle.Verfeinerbar.Verfeinert a a') : a' = a := by
+  obtain ⟨v, b, j, bb, jb, rfl, hv, hb, hj, hbb, hjb⟩ := h
+  rw [← Wertung.gleich_wenn_bestimmt hv ha.1, ← Wertung.gleich_wenn_bestimmt hb ha.2.1,
+    ← Wertung.gleich_wenn_bestimmt hj ha.2.2.1, ← Wertung.gleich_wenn_bestimmt hbb ha.2.2.2.1,
+    ← Wertung.gleich_wenn_bestimmt hjb ha.2.2.2.2]
+
+/-- **Satz (Intervall auf dem Antragsteller):** Hängt die Bool-Fassung `f a` von den Feldern nur über das Tripel `r a` der Wertungen ab
+    (Verfeinern ändert sie nicht), ist in den günstigen Wertungen monoton und liefert nie den Offen-Ausgang, ist `intervall (f a)` auf
+    den Wertungen `r` des Antragstellers monoton, exakt und vollständig (aus `intervall_monoton_exakt` mit `Monoton.zerlegt` und
+    `Exakt.zerlegt`). `r` ist `Antragsteller.wertungen` (Waffenbesitzkarte) oder `Antragsteller.wertungenPass` (Waffenpass); verlangt
+    sind `r` monoton und jede Verfeinerung von `r a` hebbar. -/
+theorem intervall_antragsteller (r : Antragsteller → Wertung × Wertung × Wertung)
+    (hrm : WertungSchnittstelle.Monoton r)
+    (hrh : ∀ (a : Antragsteller) (c : Wertung × Wertung × Wertung), WertungSchnittstelle.Verfeinerbar.Verfeinert (r a) c →
+      ∃ a', WertungSchnittstelle.Verfeinerbar.Verfeinert a a' ∧ r a' = c)
+    (f : Antragsteller → Bool → Bool → Bool → Entscheidung)
     (hfix : ∀ a a' : Antragsteller, WertungSchnittstelle.Verfeinerbar.Verfeinert a a' → f a' = f a)
     (hm : ∀ a, MonotonGuenstig (f a)) (ho : ∀ a x y z, f a x y z ≠ .offen) :
-    WertungSchnittstelle.Monoton (fun a : Antragsteller => intervall (f a) a.wertungen) ∧
-    WertungSchnittstelle.Exakt (fun a : Antragsteller => intervall (f a) a.wertungen) ∧
-    WertungSchnittstelle.Vollstaendig (fun a : Antragsteller => intervall (f a) a.wertungen) := by
+    WertungSchnittstelle.Monoton (fun a : Antragsteller => intervall (f a) (r a)) ∧
+    WertungSchnittstelle.Exakt (fun a : Antragsteller => intervall (f a) (r a)) ∧
+    WertungSchnittstelle.Vollstaendig (fun a : Antragsteller => intervall (f a) (r a)) := by
   have hfix' : ∀ a a' : Antragsteller, WertungSchnittstelle.Verfeinerbar.Verfeinert a a' →
       intervall (f a') = intervall (f a) := by
     intro a a' h; rw [hfix a a' h]
-  have hex : WertungSchnittstelle.Exakt (fun a : Antragsteller => intervall (f a) a.wertungen) :=
+  have hex : WertungSchnittstelle.Exakt (fun a : Antragsteller => intervall (f a) (r a)) :=
     WertungSchnittstelle.Exakt.zerlegt (g := fun (a : Antragsteller) (p : Wertung × Wertung × Wertung) => intervall (f a) p)
-      (r := Antragsteller.wertungen) (fun a => (intervall_monoton_exakt (f a) (hm a) (ho a)).2.1) hfix' wertungen_heben
-  refine ⟨WertungSchnittstelle.Monoton.zerlegt
+      (r := r) (fun a => (intervall_monoton_exakt (f a) (hm a) (ho a)).2.1) hfix' hrh
+  exact ⟨WertungSchnittstelle.Monoton.zerlegt
       (g := fun (a : Antragsteller) (p : Wertung × Wertung × Wertung) => intervall (f a) p)
-      (r := Antragsteller.wertungen) (fun a => (intervall_monoton_exakt (f a) (hm a) (ho a)).1) hfix' wertungen_monoton,
-    hex, WertungSchnittstelle.Exakt.vollstaendig ?_ hex⟩
-  rintro a _ ha ⟨v, b, j, rfl, hv, hb, hj⟩
-  rw [← Wertung.gleich_wenn_bestimmt hv ha.1, ← Wertung.gleich_wenn_bestimmt hb ha.2.1,
-    ← Wertung.gleich_wenn_bestimmt hj ha.2.2]
+      (r := r) (fun a => (intervall_monoton_exakt (f a) (hm a) (ho a)).1) hfix' hrm,
+    hex, WertungSchnittstelle.Exakt.vollstaendig antragsteller_entschieden_maximal hex⟩
 
 /-- **Satz (Monotonie, Exaktheit und Vollständigkeit, Waffenbesitzkarte, Schnittstelle):** Entscheidet man die
     Wertungen, verfeinert sich die Entscheidung (`anspruch`, `ermessen` und `versagt` bleiben), ist sie `Entscheidung.offen`, gibt es zwei
@@ -738,25 +787,28 @@ theorem intervall_antragsteller (f : Antragsteller → Bool → Bool → Bool �
 theorem waffenbesitzkarte_monoton_exakt :
     WertungSchnittstelle.Monoton waffenbesitzkarte ∧ WertungSchnittstelle.Exakt waffenbesitzkarte ∧
       WertungSchnittstelle.Vollstaendig waffenbesitzkarte :=
-  intervall_antragsteller waffenbesitzkarteBool (fun a a' h => (fest_unter_verfeinerung a a' h).1)
-    waffenbesitzkarteBool_monotonGuenstig waffenbesitzkarteBool_ne_offen
+  intervall_antragsteller Antragsteller.wertungen wertungen_monoton wertungen_heben waffenbesitzkarteBool
+    (fun a a' h => (fest_unter_verfeinerung a a' h).1) waffenbesitzkarteBool_monotonGuenstig waffenbesitzkarteBool_ne_offen
 
-/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, Waffenpass, Schnittstelle):** wie `waffenbesitzkarte_monoton_exakt`; nur die
-    Verfassungsgefährdung geht ein. -/
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, Waffenpass, Schnittstelle):** wie `waffenbesitzkarte_monoton_exakt`; es gehen die
+    Verfassungsgefährdung und der Nachweis des Bedarfs zum Führen (Beruf, Jagd) ein (`Antragsteller.wertungenPass`), seit Paket H1
+    (#846) nicht mehr nur die Verfassungsgefährdung. -/
 theorem waffenpass_monoton_exakt :
     WertungSchnittstelle.Monoton waffenpass ∧ WertungSchnittstelle.Exakt waffenpass ∧
       WertungSchnittstelle.Vollstaendig waffenpass :=
-  intervall_antragsteller (fun a k _ _ => waffenpassBool a k) (fun a a' h => by
-      have := (fest_unter_verfeinerung a a' h).2; funext k y z; rw [this])
-    waffenpassBool_monotonGuenstig (fun a _ _ _ => waffenpassBool_ne_offen a _)
+  intervall_antragsteller Antragsteller.wertungenPass wertungenPass_monoton wertungenPass_heben waffenpassBool
+    (fun a a' h => (fest_unter_verfeinerung a a' h).2) waffenpassBool_monotonGuenstig
+    (fun a x y z => waffenpassBool_ne_offen a x y z)
 
 /-- Die Waffenbesitzkarte wird bei offenen Wertungen nie als Anspruch oder Ermessen ausgegeben, wenn die Entscheidung davon abhängt:
     Mit der Voreinstellung (alle Wertungen offen) ist der Ausgang je nach Tatsachen `offen` oder feststehend. -/
 theorem ausstellung_offen_beispiele :
-    -- Voreinstellung: alle drei Wertungen offen
+    -- Voreinstellung: alle fünf Wertungen offen
     ({ alter := 30, ewr := true } : Antragsteller).verfassungsgefaehrdung = .offen ∧
     ({ alter := 30, ewr := true } : Antragsteller).berufErforderlich = .offen ∧
     ({ alter := 30, ewr := true } : Antragsteller).jagdErforderlich = .offen ∧
+    ({ alter := 30, ewr := true } : Antragsteller).berufsbedarfFuehren = .offen ∧
+    ({ alter := 30, ewr := true } : Antragsteller).jagdbedarfFuehren = .offen ∧
     -- Waffenbesitzkarte: Anspruch oder Ermessen, je nach Verfassungsgefährdung
     waffenbesitzkarte { alter := 30, ewr := true, sammelt := true } = .offen ∧
     waffenbesitzkarte { alter := 30, ewr := true, sammelt := true, verfassungsgefaehrdung := .nein } = .anspruch ∧
@@ -783,28 +835,48 @@ theorem ausstellung_offen_beispiele :
     waffenbesitzkarte { alter := 17, ewr := true } = .versagt ∧
     -- Unverlässlich: nie, auch bei allen Wertungen offen
     waffenbesitzkarte { alter := 30, ewr := true, sammelt := true, verlaesslich := false } = .versagt ∧
-    -- Waffenpass: nur die Verfassungsgefährdung geht ein
+    -- Waffenpass: die Verfassungsgefährdung und der Nachweis des Bedarfs zum Führen gehen ein (Paket H1)
     waffenpass { alter := 30, ewr := true, besondereGefahren := true } = .offen ∧
     waffenpass { alter := 30, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .nein } = .anspruch ∧
-    waffenpass { alter := 30, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .ja } = .versagt ∧
+    waffenpass { alter := 30, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .ja } = .offen ∧
+    waffenpass { alter := 30, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .ja,
+                 berufsbedarfFuehren := .nein, jagdbedarfFuehren := .nein } = .versagt ∧
     waffenpass { alter := 30, ewr := true, besondereGefahren := true, berufsgruppe := true } = .anspruch ∧
     waffenpass { alter := 30, ewr := false } = .offen ∧
-    waffenpass { alter := 30, ewr := false, berufsbedarfFuehren := true } = .ermessen ∧
-    waffenpass { alter := 24, ewr := true } = .versagt := by
+    waffenpass { alter := 30, ewr := false, berufsbedarfFuehren := .ja } = .ermessen ∧
+    waffenpass { alter := 24, ewr := true } = .offen ∧
+    waffenpass { alter := 24, ewr := true, berufsbedarfFuehren := .nein, jagdbedarfFuehren := .nein } = .versagt := by
   decide
 
 /-- Altersgrenzen beidseitig, auch bei der Wertung: Die Berufserforderlichkeit (§ 21 Abs 1 Satz 2) wirkt ab 18 (mit 17 gilt sie nie, auch
-    nicht mit `ja`), der Waffenpass im Ermessen (§ 21 Abs 2 Satz 2) und der Anspruch erst ab 25 (mit 24 nie, auch mit `nein` für die
-    Verfassungsgefährdung). Mit offener Wertung ist der Ausgang an der Grenze `offen`, darunter feststehend `versagt`. -/
+    nicht mit `ja`), ebenso der nachgewiesene Bedarf zum Führen (§ 21 Abs 3: ab 18 im Ermessen, mit 17 nie, auch nicht mit `ja`), der
+    Waffenpass im Ermessen (§ 21 Abs 2 Satz 2) und der Anspruch erst ab 25 (mit 24 nie, auch mit `nein` für die Verfassungsgefährdung).
+    Mit offener Wertung ist der Ausgang an der Grenze `offen`, darunter feststehend `versagt`, **wenn auch der Bedarf zum Führen
+    entschieden ist** (mit der Voreinstellung `offen` ist er es mit 18 bis 24 Jahren nicht). -/
 theorem altersgrenzen_mit_wertungen :
     waffenbesitzkarte { alter := 17, ewr := true, berufErforderlich := .ja } = .versagt ∧
     waffenbesitzkarte { alter := 18, ewr := true, berufErforderlich := .ja } = .ermessen ∧
     waffenbesitzkarte { alter := 18, ewr := true, berufErforderlich := .nein } = .versagt ∧
     waffenbesitzkarte { alter := 18, ewr := true } = .offen ∧
-    waffenpass { alter := 24, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .nein } = .versagt ∧
+    -- Mindestalter 25 der Waffenbesitzkarte (Abs 1 Satz 2), beide Seiten (entschieden: weder Beruf noch Jagd erforderlich)
+    waffenbesitzkarte { alter := 24, ewr := true, sammelt := true, verfassungsgefaehrdung := .nein, berufErforderlich := .nein,
+                        jagdErforderlich := .nein } = .versagt ∧
+    waffenbesitzkarte { alter := 25, ewr := true, sammelt := true, verfassungsgefaehrdung := .nein, berufErforderlich := .nein,
+                        jagdErforderlich := .nein } = .anspruch ∧
+    waffenpass { alter := 24, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .nein,
+                 berufsbedarfFuehren := .nein, jagdbedarfFuehren := .nein } = .versagt ∧
     waffenpass { alter := 25, ewr := true, besondereGefahren := true, verfassungsgefaehrdung := .nein } = .anspruch ∧
     waffenpass { alter := 25, ewr := true, besondereGefahren := true } = .offen ∧
-    waffenpass { alter := 24, ewr := true, besondereGefahren := true } = .versagt := by
+    waffenpass { alter := 24, ewr := true, besondereGefahren := true, berufsbedarfFuehren := .nein,
+                 jagdbedarfFuehren := .nein } = .versagt ∧
+    -- Bedarf zum Führen (Abs 3): 17 nie, 18 im Ermessen, mit `nein` nie; bei offener Wertung `offen`
+    waffenpass { alter := 17, ewr := true, berufsbedarfFuehren := .ja } = .versagt ∧
+    waffenpass { alter := 18, ewr := true, berufsbedarfFuehren := .ja } = .ermessen ∧
+    waffenpass { alter := 18, ewr := true, berufsbedarfFuehren := .nein, jagdbedarfFuehren := .nein } = .versagt ∧
+    waffenpass { alter := 18, ewr := true } = .offen ∧
+    -- jagdlicher Bedarf nur mit Jagdkarte
+    waffenpass { alter := 18, ewr := true, jagdkarte := true, berufsbedarfFuehren := .nein, jagdbedarfFuehren := .ja } = .ermessen ∧
+    waffenpass { alter := 18, ewr := true, berufsbedarfFuehren := .nein, jagdbedarfFuehren := .ja } = .versagt := by
   decide
 
 /-! ### Beschränkungsvermerk (§ 21 Abs 4) -/
