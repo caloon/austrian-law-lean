@@ -135,7 +135,7 @@ Zitate:
   Mehrere Unternehmen werden **exakt summiert und erst die Summe aufgerundet** (**Lesart**, `bemessungsgrundlage_vergleich`: gegen jede
   Stufengrenze in ganzen Cent entscheidet die Summe wie der exakte Wert): 35,01 Euro Aktiven und zwei Unternehmen mit je 69,97 Euro Wert
   und gleich hohen Schulden ergeben genau 69,995 Euro, also Z 1, nicht Z 2 (`bemessung_summe_beispiel`); aufgerundet je Unternehmen
-  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige, und `bemessungsgrundlage_einzeln_abstand`: höchstens drei Viertel Cent je Unternehmen mehr). Außer diesem Unternehmensabzug bringt nur § 6
+  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige, und `bemessungsgrundlage_einzeln_abstand`: höchstens drei Viertel Cent je Unternehmen mehr; bei höchstens einem Unternehmen gibt es keinen Unterschied, `bemessungsgrundlage_hoechstens_ein_unternehmen`). Außer diesem Unternehmensabzug bringt nur § 6
   Entlastung (besondere Härte, höchstens auf die Hälfte; Wertung, im Modell offen). Dass Schulden nicht mindern, ist der Wortlaut
   von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
@@ -328,16 +328,29 @@ theorem bemessungsgrundlage_einzeln_abstand (v : Verlassenschaft) :
   unfold bemessungsgrundlage bemessungViertelcent
   omega
 
+/-- **Bei höchstens einem Unternehmen ändert sich nichts gegen das frühere Verfahren:** Hat die Verlassenschaft kein oder ein
+    Unternehmen, ist die Bemessungsgrundlage gleich den übrigen Aktiven plus dem (aufgerundeten) Wert nach Satz 3, für jede
+    Verlassenschaft. Unterschiede gegen die Einzelrundung gibt es erst ab zwei Unternehmen (`bemessung_summe_beispiel`);
+    der Fall `Faelle/Verlassenschaftsgebuehr` (ein Unternehmen) ist deshalb unberührt. Folgt aus den beiden Sätzen davor. -/
+theorem bemessungsgrundlage_hoechstens_ein_unternehmen (v : Verlassenschaft) (h : v.unternehmen.length ≤ 1) :
+    bemessungsgrundlage v = v.aktiven + (v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden)).sum := by
+  have h1 := bemessungsgrundlage_hoechstens_einzeln v
+  have h2 := bemessungsgrundlage_einzeln_abstand v
+  omega
+
 /-- **Gegenbeispiel zur Einzelrundung (Anwendung von § 3 Abs 1 Satz 3, § 13 Abs 1 Z 1 und 2):** 35,01 Euro übrige Aktiven und
     zwei Unternehmen mit je 69,97 Euro Wert, deren Schulden den Wert erreichen (das Viertel greift). Je Unternehmen ein Viertel
     von 69,97 Euro ist 17,4925 Euro; zusammen mit den Aktiven sind es genau 69,995 Euro, also nicht über 70 Euro, und die
     Bemessungsgrundlage ist aufgerundet 70,00 Euro: Z 1 (seit 2023: 17,10 Euro). Rundete man jedes Unternehmen einzeln auf
-    (17,50 Euro), kämen 70,01 Euro heraus und Z 2 (25,70 Euro). -/
+    (17,50 Euro), kämen 70,01 Euro heraus und Z 2 (25,70 Euro). Die andere Seite der Grenze: mit 35,02 Euro übrigen Aktiven
+    sind es genau 70,005 Euro, also über 70 Euro, aufgerundet 70,01 Euro und Z 2. -/
 theorem bemessung_summe_beispiel :
     bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ = 7000 ∧
     gebuehr13 .vo2023 (bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 1710 ∧
     3501 + unternehmenswert 6997 6997 + unternehmenswert 6997 6997 = 7001 ∧
-    gebuehr13 .vo2023 7001 = 2570 := by decide
+    gebuehr13 .vo2023 7001 = 2570 ∧
+    bemessungsgrundlage ⟨3502, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ = 7001 ∧
+    gebuehr13 .vo2023 (bemessungsgrundlage ⟨3502, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 2570 := by decide
 
 /-- **Überschuldet (Anwendung von § 3 Abs 1):** 20 000 Euro Aktiven, 50 000 Euro Schulden: Bemessungsgrundlage 20 000 Euro,
     Gebühr nach § 13 Abs 1 seit 2023 1 394,30 Euro, genau so viel wie ohne Schulden. -/
