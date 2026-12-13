@@ -32,7 +32,7 @@ Alle Aussagen gelten für **jede** Anzahl, jeden Betrag (Cent), jede Fläche und
   höchstens fünf Cent vom genauen Prozentwert ab (bei genau fünf Cent über dem Vielfachen wird aufgerundet). Für jede Zahl `n ≥ 1` von ORF-Beiträgen zahlt man in der Steiermark mehr als in Kärnten
   (4,70 Euro je Beitrag gegen 30 vH von 15,30 Euro, auf zehn Cent gerundet), und in Kärnten nie weniger als in Tirol (`orf_tirol_le_kaernten`).
 * **Wien, Sportförderungsbeitrag (`sportBeitrag_nah`, `sport_neu_ge_alt`, `sport_neu_gt_alt_ab_40`):** Der Beitrag ist abgerundet, die Abweichung vom genauen Wert beträgt weniger als einen Cent.
-  Der Satz ab 1. 3. 2026 ist für jedes Entgelt und jeden Bruttonutzen nie niedriger als der bisherige und ab einer Bemessungsgrundlage von 40 Cent höher; ermäßigt ist nie mehr als voll (`sport_ermaessigt_le`).
+  Der Satz ab 1. 3. 2026 ist für jedes Entgelt und jeden Bruttonutzen nie niedriger als der bisherige und beim vollen Satz ab einer Bemessungsgrundlage von 40 Cent höher; ermäßigt ist nie mehr als voll (`sport_ermaessigt_le`).
   Ein Euro Bruttonutzen aus Speisen und Getränken wirkt nie stärker als ein Euro Entgelt (`sport_bruttonutzen_le_entgelt`).
 * **Wiener Umweltabgabe (`umweltRahmen_gdw`, `umweltRahmen_scharf`):** Der Rahmen ist genau `5 · Ertrag ≤ 6 · Aufwand`; der höchste zulässige Ertrag ist `⌊6 · Aufwand / 5⌋` Cent.
 * **Kärntner Motorbootabgabe (`motorboot_befreit_gdw`, `motorboot_kw_mono`, `motorboot_elektro_pauschal`, `motorboot_2027_nicht_niedriger`):** Befreit ist genau unter 1 kW oder bei E-Antrieb unter 4,4 kW. Ohne E-Antrieb wächst die Abgabe
@@ -406,7 +406,7 @@ theorem bauabgabe_geltend_ge (e u : Nat) : bauabgabe .grundbetrag e u ≤ bauabg
   decide
 
 /-- Fläche im Erdgeschoss (zur Gänze berechnet) ist nie billiger als dieselbe Fläche in einem übrigen Geschoss (zur Hälfte berechnet):
-    Verlegt man `x` m² vom übrigen Geschoss ins Erdgeschoss, steigt die Abgabe nie. -/
+    Verlegt man `x` m² vom übrigen Geschoss ins Erdgeschoss, sinkt die Abgabe nie. -/
 theorem bauabgabe_erdgeschoss_teurer (s : Stufe) (e u x : Nat) : bauabgabe s e (u + x) ≤ bauabgabe s (e + x) u := by
   unfold bauabgabe
   apply Nat.div_le_div_right

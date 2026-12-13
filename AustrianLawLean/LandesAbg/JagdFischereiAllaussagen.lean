@@ -13,7 +13,7 @@ Definitionen.
 * **Kärnten, Mindestjagdwert (§ 6a Abs 1 K-JAG; Lesart der Rundung: abgerundet auf ganze Cent):** `ktn_mindestjagdwert_rundung` (der Wert liegt
   höchstens bei 75 vH des Hektarproduktes und weniger als einen Cent darunter), `ktnJagdwert_eq_pachtzins_iff` (der Pachtzins gilt genau dann, wenn er den
   Mindestjagdwert erreicht; die Grenze gehört zum Pachtzins), `ktnJagdwert_unter_mindest`, `ktnJagdwert_mono`, `ktn_abgabe_untergrenze` (auch bei
-  niedrigem Pachtzins zahlt jede Schuldnergruppe mindestens 22 vH des Mindestjagdwerts).
+  niedrigem Pachtzins zahlt jede Schuldnergruppe des Modells mindestens 22 vH des Mindestjagdwerts; der Antrag nach § 6a Abs 2 K-JAG ist nicht modelliert).
 * **Jagdabgabe allgemein:** `jagdabgabe_isSome_iff` (nur in den fünf Ländern mit gefundenem Satz), `jagdabgabe_hoechstens_35_vh`, `jagdabgabe_mono`,
   `ktn_andere_nie_weniger`, `vbg_andere_nie_weniger`.
 * **Oberösterreich, Neubemessung (§ 4 Abs 2 Oö. Jagdabgabegesetz; Lesart: Änderung nach oben und unten):** `ooeNeubemessung_iff`, `ooeNeubemessung_symmetrisch`,
@@ -85,7 +85,7 @@ theorem ktn_abgabe_untergrenze (s : Schuldner) (p d h : Nat) :
 
 /-! ## Jagdabgabe allgemein -/
 
-/-- Hilfssatz: Kein Satz des Modells liegt über 35 vH, und ein Satz wird genau in den fünf Ländern gefunden. -/
+/-- Hilfssatz: Ein Satz wird genau in den fünf Ländern gefunden (dass keiner über 35 vH liegt, steht in `prozent_hoechstens_35`). -/
 theorem prozent_gefunden_iff (l : Land) (s : Schuldner) :
     jagdabgabeProzent l s ≠ .nichtGefunden ↔
       (l = .kaernten ∨ l = .oberoesterreich ∨ l = .steiermark ∨ l = .tirol ∨ l = .vorarlberg) := by

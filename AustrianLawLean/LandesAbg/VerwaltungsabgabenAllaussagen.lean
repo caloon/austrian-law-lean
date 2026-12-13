@@ -56,7 +56,7 @@ kein Rechtssatz zu den Landes-Verwaltungsabgabengesetzen). Die Sätze dieses Mod
 
 ## Nicht modelliert
 
-* Alles, was in `LandesAbg/Verwaltungsabgaben.lean` unter „Nicht modelliert“ steht.
+* Alles, was in `LandesAbg/Verwaltungsabgaben.lean` unter „Nicht modelliert“ steht, dazu in Oberösterreich die Erstreckung der Verleihung der Staatsbürgerschaft und ein damit im Zusammenhang stehender Staatsbürgerschaftsnachweis (nach § 1 Abs 2 lit e nicht befreit; gegenüber `Gegenstand.verleihung` hat das Modell dafür keinen eigenen Fall).
 * Eine Aussage über die Tarifposten des Besonderen Teils, Sonderhöchstbeträge und die Valorisierung für 2027 (Wert nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
