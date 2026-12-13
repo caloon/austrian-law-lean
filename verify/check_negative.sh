@@ -118,10 +118,11 @@ EOF
   # 2b. Kopie des Projekts im Temp-Verzeichnis für Quellen-, Kernlogik- und Verweisprüfung (die Projektdateien bleiben unberührt).
   K="$TMP/kopie"
   mkdir "$K"
-  tar --exclude=./.git --exclude=./.lake --exclude=./paket --exclude=./.ris-cache --exclude=./.claude --exclude=./NegativeControls \
+  tar --exclude=./.git --exclude=./.lake --exclude=./paket --exclude=./.ris-cache --exclude=./.richtlinien-cache --exclude=./.claude --exclude=./NegativeControls \
       -cf - . | tar -xf - -C "$K"
   W="AustrianLawLean/Grundlagen/Wertung.lean"
-  zurueck() { cp "$WURZEL/$W" "$K/$W"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean"; }
+  R="quellen/richtlinien/bmf-findok.json"
+  zurueck() { cp "$WURZEL/$W" "$K/$W"; cp "$WURZEL/$R" "$K/$R"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean"; }
 
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   if [ "$?" != 0 ]; then
@@ -147,6 +148,14 @@ EOF
   printf '\nstructure NegativeKontrolle where\n  b : Bool := true\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "kernlogik.py: neue Bool := true-Voreinstellung" "neue stille \`Bool := true/false\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
+
+  printf '\n-- zitiert EStR 2000 Rz 9999\n' >> "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "richtlinien_gate.py: Fundstelle ohne Register" "zitierte Richtlinienstelle EStR 2000 Rz 9999 fehlt in quellen/richtlinien/" "$?" "$TMP/aus.txt"; zurueck
+
+  python3 -c 'import pathlib, re; p=pathlib.Path("'"$K/$R"'"); p.write_text(re.sub(r"\"abgerufen\":\s*\"[^\"]+\"", "\"abgerufen\": \"2099-01-01\"", p.read_text(encoding="utf-8"), count=1), encoding="utf-8")'
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "richtlinien_gate.py: Abrufdatum in Zukunft" "liegt in der Zukunft" "$?" "$TMP/aus.txt"; zurueck
 
   # 2c. Verweis ins Leere: Bau der Webseite wie in verify/check_links.sh, mit einem Namen in Code-Schrift, den es nicht gibt.
   timeout 300 tools/begrenzt.sh lake env lean --run verify/ApiIndex.lean > "$TMP/api-index.tsv" 2> "$TMP/aus.txt"
