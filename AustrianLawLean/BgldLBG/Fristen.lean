@@ -61,8 +61,8 @@ theorem untergrenze : erlaubt 23 = false ∧ erlaubt 24 = true := by decide
 theorem obergrenze : erlaubt 192 = true ∧ erlaubt 193 = false := by decide
 
 /-- Der Anker ist die Totenbeschau: Beschau 20 Stunden nach dem Tod, Bestattung 30 Stunden nach dem Tod, also 10 Stunden
-nach der Beschau, ist unzulässig. Eine Frist ab dem Tod würde 30 ≥ 24 zulassen. -/
-theorem anker_totenbeschau : erlaubtAbTotenbeschau 20 30 = false ∧ decide (24 ≤ 30) = true := by
+nach der Beschau, ist unzulässig. Eine Frist ab dem Tod würde die Stunde 30 zulassen (`erlaubt 30`). -/
+theorem anker_totenbeschau : erlaubtAbTotenbeschau 20 30 = false ∧ erlaubt 30 = true := by
   decide
 
 /-- Liegt die Bestattung vor der Totenbeschau, ist sie unzulässig (für alle Stunden). -/

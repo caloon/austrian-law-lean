@@ -28,7 +28,7 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 
 ## Nicht modelliert
 
-* Die Wahl des Zeitpunkts nach dem Maßstab „sanitäre Interessen“ (§ 14 Abs 1 Satz 2).
+* Die Wahl des Zeitpunkts nach dem Maßstab „sanitäre Interessen“ (§ 14 Abs 1 Satz 4).
 * Obsorge und Reihenfolge der Angehörigen (§ 14 Abs 2 bis 4): `KtnBStG/Angehoerige.lean`.
 -/
 

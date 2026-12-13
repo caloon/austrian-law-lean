@@ -25,6 +25,10 @@ zuzuführen.“
   der Erdbestattung zuzuführen (`Bestimmung.erdbestattungKraftGesetzes`). Das ist eine gesetzlich festgelegte Art, keine
   Bestimmung durch eine Person.
 * **Tatsachen als Eingabe:** Welche Gruppen vorhanden sind und ob eine Einigung besteht, sind Pflichtangaben (keine Vorgabe).
+* **Wer sich einigen muss (Lesart):** Der Wortlaut sagt „können sich diese über die Bestattungsart nicht einigen“, ohne
+  festzulegen, ob „diese“ alle genannten Personen oder nur die Berechtigten der ersten vorhandenen Gruppe meint. Das Modell
+  nimmt die Einigung als eine Eingabe (`einig`) und entscheidet diese Frage nicht. Die Einigung betrifft nach dem Wortlaut
+  nur die Bestattungsart; die Auffangregel legt nur die Art fest (Erdbestattung), nicht den Ort.
 
 ## Rechtsprechung
 

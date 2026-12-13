@@ -38,8 +38,10 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 ## Nicht modelliert
 
 * Ausnahmen nach § 15 Abs 1 Satz 3 (Universitätsinstitut, Bewilligung) und die Auflagen der Bewilligung.
-* Wer bestattet (§ 15 Abs 2 Satz 1: „die nächsten Angehörigen“) und die Bestattungsart (§ 17): das Gesetz nennt keine
-  Rangfolge der Angehörigen, das Modell bildet deshalb keine ab (anders als `StmkLBG/Angehoerige.lean`).
+* Wer für die Bestattung sorgt (§ 15 Abs 2 Satz 1: „die nächsten Angehörigen“, sonst die Gemeinde) und in welcher
+  Reihenfolge: Nach § 15 Abs 4 gelten als nächste Angehörige die Personen nach § 10 Abs 5, und die Verpflichtung obliegt
+  ihnen „in der im § 10 Abs. 5 angeführten Reihenfolge“. Diese Rangfolge bildet das Modell nicht ab (anders als
+  `StmkLBG/Angehoerige.lean` und `KtnBStG/Angehoerige.lean`). Ebenso nicht die Bestattungsart (§ 17).
 -/
 
 namespace AustrianLawLean.OoeLBG.Fristen
