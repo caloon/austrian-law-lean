@@ -21,7 +21,8 @@ Abs 2 („binnen zwei Wochen“) und § 107 (Hemmung durch die tagungsfreie Zeit
   Tage zusammen. Dass diese Grenze eine Grenze des Modells ist und nicht des Gesetzes, zeigen `deckel_beispiel` (jeder Tag
   tagungsfrei) und `deckel_mit_sommerpause` (die Sommerpause des Beispiels mit 61 Tagen und 25 Monate Frist).
 * **Verlangen nach § 26 Abs 7:** der erste Tag, an dem verlangt werden kann, ist für jede Zuweisung und für jede tagungsfreie Zeit der
-  Tag nach dem Ende der (gehemmten) Sechsmonatsfrist (`vorberatung_erster_tag`); die Hemmung verschiebt das Verlangen nie nach vorn
+  Tag nach dem Ende der (gehemmten) Sechsmonatsfrist, solange die Vorberatung nicht begonnen hat (`vorberatung_erster_tag`,
+  `vorberatung_verlangbar_gdw`); die Hemmung verschiebt das Verlangen nie nach vorn
   (`verlangbar_mit_hemmung_ohne_hemmung`).
 * **Verlangen nach § 26 Abs 8:** `berichtsverlangenZulaessig` ist genau dann wahr, wenn alle drei Voraussetzungen erfüllt sind
   (`berichtsverlangen_gdw`, nur die Auflösung der Definition); der letzte rechtzeitige Tag ist für jede Zuweisung der Tag gleicher Benennung nach sechs Monaten
@@ -239,7 +240,7 @@ theorem endeMitHemmung_nicht_frueher (frei : Datum → Bool) (start : Datum) (mo
   unfold endeMitHemmung
   omega
 
-/-- Ebenso für Fristen in Tagen (`endeTageMitHemmung`, etwa die acht Wochen des § 26 Abs 7): nie vor dem Ende ohne Hemmung. -/
+/-- Ebenso für Fristen in Tagen bis zu 800 Tagen (`endeTageMitHemmung`, etwa die acht Wochen des § 26 Abs 7): nie vor dem Ende ohne Hemmung. -/
 theorem endeTageMitHemmung_nicht_frueher (frei : Datum → Bool) (start : Datum) (tage : Nat) (hs : Brauchbar start)
     (ht : tage ≤ 800) :
     Datum.toTag start + tage ≤ Datum.toTag (endeTageMitHemmung frei start tage) := by
@@ -311,6 +312,18 @@ theorem vorberatung_erster_tag (frei : Datum → Bool) (zuweisung : Datum) (hz :
     · have := (lt_iff_toTag _ _ he he).1 h
       omega
 
+/-- **Ab wann nach § 26 Abs 7 verlangt werden kann, für jeden Tag:** Ohne begonnene Vorberatung (`beginn = none`) kann an einem Tag
+    `heute` (gültiges Datum ab 2000) genau dann verlangt werden, wenn er nach dem Ende der (gehemmten) Sechsmonatsfrist liegt. Mit
+    `vorberatung_erster_tag` ist der Tag nach dem Fristende damit der erste Tag. -/
+theorem vorberatung_verlangbar_gdw (frei : Datum → Bool) (zuweisung heute : Datum) (hz : Brauchbar zuweisung)
+    (hh : Brauchbar heute) :
+    vorberatungVerlangbar frei zuweisung heute none = true ↔
+      Datum.toTag (endeMitHemmung frei zuweisung 6) < Datum.toTag heute := by
+  have he : Brauchbar (endeMitHemmung frei zuweisung 6) := zaehleBis_brauchbar frei _ 800 zuweisung hz
+  unfold vorberatungVerlangbar
+  simp only [Bool.and_true]
+  exact lt_iff_toTag _ _ he hh
+
 /-- **Die Hemmung verschiebt das Verlangen nie nach vorn:** Kann mit tagungsfreier Zeit `frei` zu einem Tag `heute` verlangt werden
     (bei beliebigem Beginn der Vorberatung `beginn`, dessen Datum gültig ist), dann auch ohne tagungsfreie Zeit. -/
 theorem verlangbar_mit_hemmung_ohne_hemmung (frei : Datum → Bool) (zuweisung heute : Datum) (beginn : Option Datum)
@@ -336,7 +349,7 @@ theorem verlangbar_mit_hemmung_ohne_hemmung (frei : Datum → Bool) (zuweisung h
       have := (lt_iff_toTag _ _ he hb').1 h2
       exact (lt_iff_toTag _ _ hpb hb').2 (by omega)
 
-/-- **§ 26 Abs 8, Wahrheitstafel:** Das Verlangen ist genau dann zulässig, wenn es innerhalb der sechs Monate überreicht ist, von
+/-- **§ 26 Abs 8, Wahrheitstafel** (ausgewiesen: entfaltet die Definition): Das Verlangen ist genau dann zulässig, wenn es spätestens am Ende der sechs Monate überreicht ist (eine untere Grenze hat das Modell nicht, siehe `berichtsverlangen_frueher`), von
     mindestens fünf Abgeordneten unterstützt wird und kein Unterstützer schon zwei solche Verlangen im Jahr unterstützt hat. -/
 theorem berichtsverlangen_gdw (zuweisung ueberreicht : Datum) (unterstuetzer hoechstBisher : Nat) :
     berichtsverlangenZulaessig zuweisung ueberreicht unterstuetzer hoechstBisher = true ↔
@@ -363,7 +376,7 @@ theorem berichtsverlangen_letzter_tag (zuweisung : Datum) (hz : Brauchbar zuweis
 
 /-- **Früher überreichen schadet nie:** Ist ein Berichtsverlangen an einem Tag zulässig, dann auch an jedem früheren Tag
     (gültige Daten ab 2000), bei gleicher Zahl der Unterstützer. Grenze des Modells: `berichtsverlangenZulaessig` hat keine untere
-    Grenze, auch Tage vor der Zuweisung gelten als rechtzeitig. Beispiel: siehe `frage_berichtsverlangen_schalttag` (Fragen). -/
+    Grenze, auch Tage vor der Zuweisung gelten als rechtzeitig. Beispiel unten: am 29. Februar 2028 zulässig, also auch am 1. Februar 2028. -/
 theorem berichtsverlangen_frueher (zuweisung u u' : Datum) (n h : Nat) (hz : Brauchbar zuweisung) (hu : Brauchbar u)
     (hu' : Brauchbar u') (hle : Datum.toTag u' ≤ Datum.toTag u)
     (hzl : berichtsverlangenZulaessig zuweisung u n h = true) :
@@ -375,8 +388,9 @@ theorem berichtsverlangen_frueher (zuweisung u u' : Datum) (n h : Nat) (hz : Bra
 
 /-- Beispiele zu den Sätzen dieses Abschnitts: Zuweisung am 31. August 2027: sechs Monate enden am 29. Februar 2028 (Schaltjahr,
     Klemmregel), der erste Tag zum Verlangen nach § 26 Abs 7 ist ohne tagungsfreie Zeit der 1. März 2028, das Berichtsverlangen ist am
-    29. Februar 2028 noch zulässig, am 1. März nicht. -/
+    29. Februar 2028 noch zulässig (und daher nach `berichtsverlangen_frueher` auch am 1. Februar 2028), am 1. März nicht. -/
 example :
+    berichtsverlangenZulaessig ⟨2027, 8, 31⟩ ⟨2028, 2, 1⟩ 5 0 = true ∧
     vorberatungVerlangbar (fun _ => false) ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ none = true ∧
     vorberatungVerlangbar (fun _ => false) ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ none = false ∧
     berichtsverlangenZulaessig ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ 5 0 = true ∧

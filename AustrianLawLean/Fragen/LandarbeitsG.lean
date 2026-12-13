@@ -71,8 +71,9 @@ theorem frage_nachtruhe_unwetter :
   decide
 
 /-- **Frage:** Ich arbeite neun Stunden am Tag und habe zwei Pausen zu je 15 Minuten. Reicht das für die vorgeschriebene Ruhepause?
-    **Antwort:** Nein, wenn die Teilung nicht erlaubt ist. Ab mehr als sechs Stunden Tagesarbeitszeit ist eine Ruhepause von mindestens einer halben Stunde vorgeschrieben (§ 162 Satz 1 LAG); zwei Pausen zu je 15 Minuten zählen
-    nicht zusammen (Lesart des Modells). Zwei Pausen von je einer Viertelstunde gehen nur, wenn es im Interesse der Arbeitnehmerinnen und Arbeitnehmer liegt oder aus betrieblichen Gründen notwendig ist (Satz 2, als gegeben angenommen); dann genügen sie. -/
+    **Antwort:** Nein, wenn kein Grund nach Satz 2 vorliegt und keine andere Teilung zugelassen ist. Ab mehr als sechs Stunden Tagesarbeitszeit ist eine Ruhepause von mindestens einer halben Stunde vorgeschrieben (§ 162 Satz 1 LAG).
+    Zwei Pausen von je einer Viertelstunde lässt Satz 2 anstelle der halbstündigen Pause zu, wenn es im Interesse der Arbeitnehmerinnen und Arbeitnehmer des Betriebes gelegen oder aus betrieblichen Gründen notwendig ist (im zweiten Teil des Satzes unten als gegeben angenommen); dann genügen sie.
+    Eine andere Teilung durch Kollektivvertrag oder Betriebsvereinbarung (Satz 3) ist nicht modelliert. -/
 theorem frage_ruhepause_zwei_mal_15 :
     LAG.Ruhezeit.ruhepauseGenuegt 540 false [15, 15] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [15, 15] = true := by
   decide

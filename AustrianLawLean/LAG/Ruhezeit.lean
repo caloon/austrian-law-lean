@@ -66,6 +66,7 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
   Bei mehr als sechs Stunden Tagesarbeitszeit zählt ohne erlaubte Teilung nur eine einzelne Pause von mindestens 30 Minuten (Lesart: kürzere Pausen werden nicht zusammengezählt), bis sechs Stunden genügt jede Pausenfolge; die Teilung und weitere Pausen schaden nie
   (`ruhepause_ohne_teilung_gdw`, `ruhepause_teilung_schadet_nicht`, `ruhepause_weitere_pause_schadet_nicht`). Beim Schichtplan (Abs 4 als gegeben) ist die Summe der Kürzungen unter
   36 Stunden durch die Summe der Überschreitungen ausgeglichen (`schicht_ok_gdw`, `schicht_kuerzung_braucht_ausgleich`).
+  Die Sätze `…_gdw`, `schicht_laenge`, `istFeiertagImLand_abs7` und `sonstigerFeiertag_kvErsatz` sind ausgewiesen: Sie entfalten die Definitionen; die Folgerungen stehen in den Sätzen über Summen und Monotonie.
 * **Wochenendruhe und Sonntag (Lesart, `wochenendruhe_36h_deckt_sonntag`):** Liest man „in die der Sonntag zu fallen hat“ als „der ganze Sonntag“,
   deckt eine Ruhe von genau 36 Stunden den Sonntag nur bei Beginn zwischen Samstag 12 Uhr und 18 Uhr; ein Beginn vor 12 Uhr erfüllt die
   Frist von 18 Uhr, aber nicht diese Lesart.
@@ -262,7 +263,7 @@ theorem wochenendruhe_36h_deckt_sonntag (b : Nat) (hb : b ≤ 1080) :
 
 /-- Beispiel (Anwendung): Beginn Samstag 12 Uhr (720) bis Sonntag 24 Uhr passt genau; ein Beginn um 11.59 Uhr (719) lässt die letzte Minute
     des Sonntags aus; Beginn Samstag 18 Uhr (1080) erfüllt die Frist und deckt den Sonntag. -/
-example : (720 ≤ 720 ∧ 2880 ≤ 720 + 36 * 60) ∧ ¬ (2880 ≤ 719 + 36 * 60) ∧ (1080 ≤ 1440 ∧ 2880 ≤ 1080 + 36 * 60) := by decide
+example : (720 ≤ 1440 ∧ 2880 ≤ 720 + 36 * 60) ∧ ¬ (2880 ≤ 719 + 36 * 60) ∧ (1080 ≤ 1440 ∧ 2880 ≤ 1080 + 36 * 60) := by decide
 
 /-- § 163 Abs 2 LAG: Wochenruhe: ununterbrochen 36 Stunden, die einen ganzen Wochentag einschließen. -/
 def wochenruheGewaehrt (dauerStunden : Nat) (ganzerWochentag : Bool) : Bool := decide (36 ≤ dauerStunden) && ganzerWochentag
@@ -383,8 +384,9 @@ theorem sonstigerFeiertag_kvErsatz (l : Bundesland) (d : Datum) : sonstigerFeier
   cases l <;> simp [sonstigerFeiertag]
 
 /-- Allaussage (§ 163 Abs 7 und 8 Satz 3, Befund zu Issue #180): In Wien, Salzburg und Tirol enthalten die Landarbeitsordnungen keinen Feiertag
-    über Abs 7 hinaus (Quellen im Dateikopf); dort ist ein Tag für jedes Datum und jeden Kollektivvertrag genau dann Feiertag, wenn er
-    nach Abs 7 einer ist. -/
+    über Abs 7 hinaus (Quellen im Dateikopf); dort ist ein Tag im Modell für jedes Datum und jeden Kollektivvertrag genau dann Feiertag,
+    wenn er nach Abs 7 einer ist. Aussage über das Modell: Die Karfreitagsregelung (etwa § 61 Abs 1 Wr. LAO; ob sie fortgilt, ist offen,
+    siehe Kopf) ist nicht modelliert, am Karfreitag antwortet das Modell `some false`. -/
 theorem istFeiertagImLand_ohne_zusatz (l : Bundesland) (k : Bool) (d : Datum)
     (hl : l = .wien ∨ l = .salzburg ∨ l = .tirol) : istFeiertagImLand l k d = some (istFeiertag d) := by
   rcases hl with rfl | rfl | rfl <;> cases k <;> cases h : istFeiertag d <;> simp [istFeiertagImLand, sonstigerFeiertag, h]

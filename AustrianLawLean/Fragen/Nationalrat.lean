@@ -103,7 +103,8 @@ open Grundlagen GOGNR.Fristen GOGNR.FristenAllaussagen in
     (§ 24 Abs 2 GOG-NR) ein Bericht zu erstatten, und kann das Ergebnis je um mehr als zwei Tage davon abhängen, ob man einen Monat
     und dann vier Monate rechnet oder fünf Monate auf einmal? **Antwort:** Nein, der Unterschied beträgt für
     jedes Zuweisungsdatum höchstens zwei Tage, und die zweistufige Rechnung endet nie später (`zweistufig_hoechstens_zwei_tage`), wenn man
-    die Hemmung nach § 107 außer Acht lässt; mit ihr kann die zweistufige Rechnung später enden (`zweistufig_gehemmt_spaeter`). Im Beispiel: zweistufig bis
+    die Hemmung nach § 107 außer Acht lässt; mit ihr kann die zweistufige Rechnung später enden (`zweistufig_gehemmt_spaeter`), und ob der Unterschied
+    dann je mehr als zwei Tage beträgt, ist im Modell nicht allgemein bewiesen. Im Beispiel: zweistufig bis
     28. Juni 2027, fünf Monate auf einmal bis 30. Juni 2027. Beides sind Lesarten (das Gesetz sagt nur „nach weiteren vier Monaten“; eine
     dritte Lesart zählt die vier Monate ab dem tatsächlichen Beginn der Beratungen, wie es die Fachinformation der Parlamentsdirektion
     nahelegt, keine bindende Quelle). -/

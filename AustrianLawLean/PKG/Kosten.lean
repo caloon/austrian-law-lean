@@ -133,8 +133,8 @@ theorem sonstige_kosten_nicht_belastbar :
 /-! ### Für alle Beträge (Tiefe)
 
 Die Sätze oben prüfen einzelne Werte. Die folgenden gelten für jeden Höchstbetrag `h` und jeden Betrag in Cent; die
-Beispiele danach wenden sie auf den Grundbetrag an. Gesetzessatz bleibt es bei „höchstens“: Das Modell rechnet den
-Höchstbetrag in ganzen Cent abgerundet (Lesart, siehe Annahmen). -/
+Beispiele danach wenden sie auf Beispielzahlen an (die Grundbeträge des Gesetzes als Höchstbetrag `h`). Das Gesetz sagt „höchstens“;
+das Modell rechnet den Höchstbetrag in ganzen Cent abgerundet (Lesart, siehe Annahmen). -/
 
 /-- Der Höchstbetrag des Kostenbeitrags (Abs 2) wächst mit dem Unverfallbarkeitsbetrag, ohne zu fallen: Wer mehr
     übertragen lässt, hat keinen niedrigeren Höchstbetrag. -/
@@ -145,7 +145,7 @@ theorem kostenbeitrag_ub_monoton (h ub1 ub2 k1 k2 : Nat) (hub : ub1 ≤ ub2)
   have : ub1 / 100 ≤ ub2 / 100 := Nat.div_le_div_right hub
   omega
 
-/-- Der Höchstbetrag wächst auch mit dem Höchstbetrag `h` selbst: Ist der Betrag höher, ist es auch das Ergebnis (Abs 5
+/-- Der Höchstbetrag wächst auch mit dem Höchstbetrag `h` selbst: Ist der Betrag höher, ist das Ergebnis nicht niedriger (Abs 5
     ist nicht modelliert; ob ein kundgemachter Betrag steigt, sagt dieser Satz nicht). -/
 theorem kostenbeitrag_ub_monoton_hoechstbetrag (h1 h2 ub k1 k2 : Nat) (hh : h1 ≤ h2)
     (e1 : hoechstKostenbeitragUnverfallbarkeit (some h1) ub = some k1)
