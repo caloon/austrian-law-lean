@@ -510,6 +510,7 @@
 | [`ASVG/Krankengeld.lean`](AustrianLawLean/ASVG/Krankengeld.lean) | §§ 138, 139, 141, 143 ASVG, OGH RS0083975, RS0106773 | `efzg_voll_ruht_ganz`, `efzg_halb_ruht_haelfte`, `krankengeld_antiton_in_fortzahlung`, `krankengeld_nach_ende_der_fortzahlung` |
 | [`ASVG/Kostenerstattung.lean`](AustrianLawLean/ASVG/Kostenerstattung.lean) | § 131 ASVG, OGH RS0113972 | `selbstbehalt_mindestens_20_prozent`, `prozent_nur_mit_luecke` |
 | [`ASVG/Rezeptgebuehr.lean`](AustrianLawLean/ASVG/Rezeptgebuehr.lean) | § 136 ASVG | `befreiung_senkt_nie`, `billig_nicht_auf_rechnung` |
+| [`ASVG/RezeptgebuehrAufwertung.lean`](AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean) | § 136 Abs 3, § 108 Abs 6 ASVG (Aufwertung, Rundung) | `kundgemacht_nachgerechnet`, `fortschreibung_mono_az`, `fortschreibung_nie_unter_vorjahr`, `gebuehr2027_schwelle` |
 | [`ASVG/Arbeitsunfall.lean`](AustrianLawLean/ASVG/Arbeitsunfall.lean) | §§ 175, 176, 177 ASVG, OGH RS0084229, RS0084838, RS0084858, RS0124749, RS0085020, RS0133633 | `arbeitsunfall_gdw`, `privates_wegstueck_ungeschuetzt`, `kinderWeg_ohne_aufsicht`, `verbotswidrig_egal` |
 | [`ASVG/Versehrtenrente.lean`](AustrianLawLean/ASVG/Versehrtenrente.lean) | §§ 178 Abs 2, 203, 205 ASVG, OGH RS0084203, RS0106723 | `anspruch_gdw`, `teilrente_le_vollrente`, `vollrente_zwei_drittel`, `schwerversehrt_gdw_summe` |
 | [`ASVG/Dienstgeberhaftung.lean`](AustrianLawLean/ASVG/Dienstgeberhaftung.lean) | § 333 ASVG, OGH RS0085236, RS0031306, RS0085140 | `personenschaden_nur_bei_vorsatz`, `sachschaden_bleibt`, `verkehrsmittel_begrenzt_ohne_vorsatz` |
