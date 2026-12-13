@@ -19,7 +19,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.ArbVG.Wahlrecht AustrianLawLean.
     als erfüllt (der Beginntag zählt mit). § 32 Abs 2 AVG lässt Monatsfristen aber erst „mit dem Ablauf“ dieses Tages enden; wendet man das streng an, wäre der Kandidat erst am
     1. August wählbar und die Schranken lägen bei 182 und 185 Tagen. Das Modell folgt dieser strengeren Lesart nicht; § 53 Abs 1 Z 2 nennt keine Zählregel, und ob § 32 AVG
     (über § 169 ArbVG) für eine Beschäftigungsdauer gilt, ist nicht belegt. Kürzer als 181 Tage reicht für niemanden, 184 Tage genügen immer
-    (`sechsMonate_unter_181`, `sechsMonate_ab_184`). Im neuerrichteten Betrieb und im Saisonbetrieb entfällt die Frist (§ 53 Abs 5). -/
+    (`sechsMonate_unter_181`, `sechsMonate_ab_184`; bewiesen für gültige Daten ab dem Jahr 2000). Im neuerrichteten Betrieb und im Saisonbetrieb entfällt die Frist (§ 53 Abs 5). -/
 theorem frage_kandidatur_sechs_monate :
     wahlbar { beispielKandidat with beschaeftigtSeit := ⟨2026, 1, 31⟩, ausschreibung := ⟨2026, 7, 30⟩ } = nein ∧
     wahlbar { beispielKandidat with beschaeftigtSeit := ⟨2026, 1, 31⟩, ausschreibung := ⟨2026, 7, 31⟩ } = ja ∧
@@ -40,8 +40,8 @@ theorem frage_wahlvorschlag_kandidaten_unterschreiben :
 open AustrianLawLean.ArbVG.Wahlrecht AustrianLawLean.ArbVG.WahlrechtAllaussagen AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Unser Betriebsrat hat zwei Mitglieder, eines ist ausgetreten. Ist er jetzt funktionsunfähig? Und wie wäre es bei vier Mitgliedern, von denen eines ausgetreten ist? (Kein Ersatzmitglied rückt nach, § 64 ist nicht modelliert.)
     **Antwort:** Ja bei zwei Mitgliedern (das Indiz des Modells ist `ja`), offen bei vier; ob dadurch die Tätigkeitsdauer endet, beantwortet der Satz nicht (er prüft nur das Indiz des § 62 Z 2, nicht `endetVorzeitig`; ob das Indiz „dauernd funktionsunfähig“ trifft, ist die Lesart unten). Der OGH sagt in RS0050976: „Scheidet bei einem Betriebsrat mit nur zwei Mitgliedern ein Mitglied aus, wird der Betriebsrat
-    funktionsunfähig.“ Dass das auch die „dauernde“ Funktionsunfähigkeit des § 62 Z 2 ArbVG ist, ist eine **Lesart** des Modells (Spannungen in `ArbVG.Wahlrecht`). Bei vier
-    Mitgliedern ist nach dem Wortlaut („unter die Hälfte“) mit drei verbleibenden Mitgliedern die Hälfte nicht unterschritten (erst bei einem verbleibenden: ja); das Modell sagt dann nicht „nein“, sondern „offen“,
+    funktionsunfähig.“ Dass das auch die »dauernde« Funktionsunfähigkeit des § 62 Z 2 ArbVG ist, ist eine **Lesart** des Modells (Spannungen in `ArbVG.Wahlrecht`). Bei vier
+    Mitgliedern ist nach dem Wortlaut („unter die Hälfte“) mit drei verbleibenden Mitgliedern die Hälfte nicht unterschritten (erst bei einem verbleibenden: ja); das Modell sagt dann nicht »nein«, sondern »offen«,
     weil die Aufzählung des § 62 Z 2 („insbesondere“) nicht abschließt (`indiz_ab_drei_mitgliedern`, `indiz_ein_ausscheiden`). -/
 theorem frage_betriebsrat_ein_mitglied_weg :
     funktionsunfaehigkeitsIndiz 2 1 = ja ∧ funktionsunfaehigkeitsIndiz 4 3 = offen ∧ funktionsunfaehigkeitsIndiz 4 1 = ja := by

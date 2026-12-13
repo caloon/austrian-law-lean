@@ -16,10 +16,10 @@ Aussagen für **alle** Eingaben:
   `wahlvorschlag_iff` (gültig genau dann, wenn mindestens so viele Nicht-Wahlwerber unterschrieben haben, wie Mitglieder zu wählen sind, und alle
   Unterschriften zusammen die doppelte Mitgliederzahl erreichen), `wahlvorschlag_wahlwerber_allein`, `wahlvorschlag_wahlwerber_deckel`,
   `wahlvorschlag_mono`.
-* **Sechs Monate (§ 53 Abs 1 Z 2, Lesart des Moduls `ArbVG.Wahlrecht`):** `sechsMonate_iff_tage` (Tageszahlen), `sechsMonate_mono_ausschreibung`,
+* **Sechs Monate (§ 53 Abs 1 Z 2, Lesart des Moduls `ArbVG.Wahlrecht`; alle Sätze für gültige Daten ab dem Jahr 2000):** `sechsMonate_iff_tage` (Tageszahlen), `sechsMonate_mono_ausschreibung`,
   `sechsMonate_mono_beginn`, `sechsMonate_unter_181`, `sechsMonate_ab_184`; die Schranken 181 und 184 Tage folgen aus `Grundlagen.Datum.monate_laenge`,
   sind dort für sechs Monate scharf (`Grundlagen.Datum.monate_untergrenze_erreicht`, `Grundlagen.Datum.monate_obergrenze_erreicht`).
-* **Wählbarkeit (§ 53 Abs 1 Z 1 und Abs 3):** `wahlbar_unter_achtzehn`, `wahlbar_ausgeschlossen`.
+* **Wählbarkeit (§ 53 Abs 1 und Abs 3):** `wahlbar_unter_achtzehn`, `wahlbar_ausgeschlossen`, `wahlbar_kein_arbeitnehmer`, `wahlbar_arbeitnehmer_offen_nie_ja`.
 * **Beendigung (§ 62):** `endetVorzeitig_ja_iff`, `endetVorzeitig_nein_iff` (Rechenregel der Verknüpfung), `indiz_ja_iff`, `indiz_sonst_offen`,
   `indiz_ab_drei_mitgliedern`, `indiz_ein_ausscheiden`.
 
@@ -29,7 +29,7 @@ nichts darüber, ob das Gesetz die Frist so zählt.
 
 ## Nicht modelliert
 
-* Alles, was in `ArbVG.Wahlrecht` unter „Nicht modelliert“ steht (Unterschriftenzahl ab 101 Arbeitnehmern, Ersatzmitglieder, Wahlverfahren).
+* Alles, was in `ArbVG.Wahlrecht` unter »Nicht modelliert« steht (Unterschriftenzahl ab 101 Arbeitnehmern, Ersatzmitglieder, Wahlverfahren).
 * Sätze über Unterschriften ab 101 Arbeitnehmern: `unterschriftenNoetig` gibt dort `none`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -76,7 +76,7 @@ example :
 /-! ## Unterstützungsunterschriften (§ 55 Abs 4) -/
 
 /-- **Satz (§ 55 Abs 4 Satz 2, für alle Betriebe von 5 bis 100 Arbeitnehmern):** Nötig sind doppelt so viele Unterschriften, wie Betriebsratsmitglieder zu
-wählen sind, also 2 bis 8, immer eine gerade Zahl. -/
+wählen sind, also 2 bis 8, immer eine gerade Zahl. Das erste Glied entfaltet die Definition `unterschriftenNoetig` (**ausgewiesen**), neu sind die Schranken 2 und 8. -/
 theorem unterschriften_doppelte_mitgliederzahl (n : Nat) (h1 : 5 ≤ n) (h2 : n ≤ 100) :
     unterschriftenNoetig n = some (2 * mitgliederzahl n) ∧
     2 ≤ 2 * mitgliederzahl n ∧ 2 * mitgliederzahl n ≤ 8 := by
@@ -256,11 +256,29 @@ theorem wahlbar_ausgeschlossen (k : Kandidat)
     (h : k.angehoerigerDesBetriebsinhabers = true ∨ k.angehoerigerEinesOrganmitglieds = true ∨ k.heimarbeiter = true) : wahlbar k = nein := by
   rcases h with h | h | h <;> simp [wahlbar, h, ofBool, und]
 
+/-- **Satz (§ 53 Abs 1, Arbeitnehmereigenschaft; im Review ergänzt):** Wer nicht Arbeitnehmer ist, ist nicht wählbar, gleich was sonst zutrifft. -/
+theorem wahlbar_kein_arbeitnehmer (k : Kandidat) (h : k.arbeitnehmer = nein) : wahlbar k = nein := by
+  unfold wahlbar
+  rw [h]
+  cases (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter) <;>
+    simp [ofBool, und]
+
+/-- **Satz (§ 53 Abs 1, offene Arbeitnehmereigenschaft; im Review ergänzt):** Ist die Arbeitnehmereigenschaft offen, ist die Wählbarkeit nie `ja`
+(sie ist `nein`, wenn ein Ausschlussgrund feststeht, sonst `offen`). -/
+theorem wahlbar_arbeitnehmer_offen_nie_ja (k : Kandidat) (h : k.arbeitnehmer = offen) : wahlbar k ≠ ja := by
+  unfold wahlbar
+  rw [h]
+  cases (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter) <;>
+    cases sechsMonateBeschaeftigt k <;> cases k.neuerrichtetOderSaisonbetrieb <;> simp [ofBool, und, oder]
+
 /-- Beispiel zu `wahlbar_unter_achtzehn` und `wahlbar_ausgeschlossen`: Ein 17-Jähriger mit offener Arbeitnehmereigenschaft ist nicht wählbar; eine
-Heimarbeiterin im neuerrichteten Betrieb auch nicht. -/
+Heimarbeiterin im neuerrichteten Betrieb auch nicht. Zu `wahlbar_kein_arbeitnehmer` und `wahlbar_arbeitnehmer_offen_nie_ja`: Wer sonst alles erfüllt, aber kein
+Arbeitnehmer ist, ist nicht wählbar; bei offener Arbeitnehmereigenschaft ist die Wählbarkeit offen. -/
 example :
     wahlbar { beispielKandidat with alterAmTagDerAusschreibung := 17, arbeitnehmer := offen } = nein ∧
-    wahlbar { beispielKandidat with heimarbeiter := true, neuerrichtetOderSaisonbetrieb := ja } = nein := by
+    wahlbar { beispielKandidat with heimarbeiter := true, neuerrichtetOderSaisonbetrieb := ja } = nein ∧
+    wahlbar { beispielKandidat with arbeitnehmer := nein } = nein ∧
+    wahlbar { beispielKandidat with arbeitnehmer := offen } = offen := by
   decide
 
 /-! ## Beendigung der Tätigkeitsdauer (§ 62) -/
@@ -274,7 +292,7 @@ theorem oder_eq_nein (a b : Wertung) : oder a b = nein ↔ a = nein ∧ b = nein
   cases a <;> cases b <;> simp [oder]
 
 /-- **Ausgewiesen (Rechenregel der Verknüpfung `oder`, § 62 Z 1 bis 7, für alle Sachverhalte):** Die Tätigkeitsdauer endet vorzeitig (`ja`) genau dann, wenn mindestens ein Beendigungsgrund
-feststeht. Ein offener Grund ändert daran nichts, wenn ein anderer feststeht („feststehend schlägt offen“). -/
+feststeht. Ein offener Grund ändert daran nichts, wenn ein anderer feststeht (»feststehend schlägt offen«). -/
 theorem endetVorzeitig_ja_iff (g : Beendigungsgruende) :
     endetVorzeitig g = ja ↔
       g.betriebEingestellt = ja ∨ g.funktionsunfaehig = ja ∨ g.enthoben = ja ∨ g.ruecktritt = ja ∨ g.wahlFuerUngueltig = ja ∨
