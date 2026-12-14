@@ -1624,3 +1624,10 @@ import AustrianLawLean.ABGB.Schenkung
 import AustrianLawLean.ABGB.SchenkungRueckforderung
 import AustrianLawLean.ABGB.Verwahrung
 import AustrianLawLean.ABGB.VerwahrungHaftung
+import AustrianLawLean.ABGB.GeschaeftsfuehrungOhneAuftrag
+import AustrianLawLean.ABGB.KaufPflichten
+import AustrianLawLean.ABGB.KaufPreis
+import AustrianLawLean.ABGB.Tausch
+import AustrianLawLean.ABGB.VerwendungAufopferung
+import AustrianLawLean.ABGB.VollmachtVermutung
+import AustrianLawLean.ABGB.Wiederkauf
