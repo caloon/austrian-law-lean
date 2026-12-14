@@ -153,8 +153,10 @@ fällt, ist bei `Regel.art5` dann `Ende.offen` (frühestens der Karfreitag selbs
   Entscheidet man die Notifikation des Karfreitags, verfeinert sich das Fristende; es ist offen genau dann, wenn zwei Entscheidungen verschieden
   ausgehen. Dasselbe gilt für die Rechtzeitigkeit (`Ende.rechtzeitig`): Ein Tag bis zum frühesten Ende ist `ja`, einer nach dem spätesten `nein`,
   dazwischen `offen`.
-* **Kalender des ARG (`kalender2026_wie_arg`):** Die Liste `kalender2026` aus `AVG.Fristen` besteht für 2026 und 2027 genau aus den Feiertagen des
-  § 7 Abs 2 ARG (`ARG.Feiertage.feiertage`), dem Karfreitag (zwei Tage vor `ARG.Feiertage.osterTag`) und dem 24. Dezember.
+* **Kalender des ARG (`kalender2026_wie_arg`, `ende_kalender2026_eq_argKalender`):** Die Liste `kalender2026` aus `AVG.Fristen` besteht für 2026 und 2027 genau aus den Feiertagen des
+  § 7 Abs 2 ARG (`ARG.Feiertage.feiertage`), dem Karfreitag (zwei Tage vor `ARG.Feiertage.osterTag`) und dem 24. Dezember. Für jedes rechnerische Ende in
+  den Jahren 2026 und 2027 liefern `kalender2026Mit w` und `argKalender w` (und damit auch `kalender2026` und `argKalender .offen`) unter jeder Regel dasselbe
+  Fristende; außerhalb von 2026/2027 enthält `kalender2026` keine gesetzlichen Feiertage mehr, dort ist `argKalender` zu verwenden (`ende_ausserhalb_der_liste`).
 
 **Annahmen:** (1) Zeiten sind ganze Tage; Fristen laufen bis zum Ablauf des Endtags (Art 3 Abs 1, § 33 Abs 1 AVG). (2) Die Feiertage kommen aus dem
 Kalender des Aufrufers (`AVG.Fristen.Kalender`: `freieTage` mit den Feiertagen, dem Karfreitag und dem 24. Dezember; `keineFeiertage` mit den
@@ -291,10 +293,13 @@ def Ende.rechtzeitig (e : Ende) (tag : Tag) : Wertung :=
   | .am t => Wertung.ofBool (decide (tag ≤ t))
   | .offen f s => if tag ≤ f then .ja else if s < tag then .nein else .offen
 
-/-- Der Beispielkalender 2026 und 2027 (`AVG.Fristen.kalender2026`) mit offener Notifikation des Karfreitags. -/
+/-- Der Beispielkalender 2026 und 2027 (`AVG.Fristen.kalender2026`) mit offener Notifikation des Karfreitags. Deckt nur die Feiertage der Jahre
+    2026 und 2027 ab (dort äquivalent zu `argKalender .offen`, `ende_kalender2026_eq_argKalender_offen`); für allgemeine Jahre und Fristen über
+    2027 hinaus ist `argKalender` zu verwenden (`ende_ausserhalb_der_liste`). -/
 def kalender2026 : Fristkalender := { toKalender := AVG.Fristen.kalender2026 }
 
-/-- Der Beispielkalender mit entschiedener Notifikation. -/
+/-- Der Beispielkalender 2026 und 2027 mit entschiedener Notifikation. Deckt nur die Feiertage der Jahre 2026 und 2027 ab
+    (`ende_kalender2026_eq_argKalender`); für allgemeine Jahre und Fristen über 2027 hinaus ist `argKalender` zu verwenden. -/
 def kalender2026Mit (w : Wertung) : Fristkalender := { toKalender := AVG.Fristen.kalender2026, karfreitagNotifiziert := w }
 
 /-- Der Kalender für jedes Jahr: die Feiertage des § 7 Abs 2 ARG (`ARG.Feiertage.istFeiertag`) statt einer Liste, mit der Wertung `w` zur Notifikation
@@ -867,6 +872,250 @@ theorem kalender2026_wie_arg :
     AVG.Fristen.kalender2026.keineFeiertage.all (fun t => istKarfreitag t || istHeiligerAbend t) = true ∧
     AVG.Fristen.kalender2026.freieTage.length = 30 := by
   decide
+
+private theorem ofTag_jahr_2026_2027 (t : Tag) (h1 : tagNr 2026 1 1 ≤ t) (h2 : t ≤ tagNr 2027 12 31) :
+    (t < tagNr 2027 1 1 ∧ (Datum.ofTag t).jahr = 2026) ∨
+    (tagNr 2027 1 1 ≤ t ∧ (Datum.ofTag t).jahr = 2027) := by
+  have h26 : tagNr 2026 1 1 = Datum.tageVorJahr 2026 := by decide
+  have h27 : tagNr 2027 1 1 = Datum.tageVorJahr 2027 := by decide
+  have h28 : tagNr 2027 12 31 + 1 = Datum.tageVorJahr 2028 := by decide
+  have ht1 : Datum.tageVorJahr 2026 ≤ t := by rw [← h26]; exact h1
+  have ht2 : t < Datum.tageVorJahr 2028 := by rw [← h28]; exact Nat.lt_succ_of_le h2
+  obtain ⟨hj2000, hlo, hhi⟩ := Datum.ofTagJahr_spec t
+  have hj_eq : (Datum.ofTag t).jahr = Datum.ofTagJahr t := rfl
+  rw [hj_eq]
+  generalize Datum.ofTagJahr t = j at hj2000 hlo hhi
+  have hge : 2026 ≤ j := by
+    by_cases hlt : j < 2026
+    · have hm := Datum.tageVorJahr_mono (j + 1) 2026 (by omega) (by omega)
+      omega
+    · omega
+  have hle : j ≤ 2027 := by
+    by_cases hgt : 2027 < j
+    · have hm := Datum.tageVorJahr_mono 2028 j (by omega) (by omega)
+      exact absurd (Nat.lt_of_le_of_lt (Nat.le_trans hm hlo) ht2) (Nat.lt_irrefl _)
+    · omega
+  by_cases hlt27 : t < tagNr 2027 1 1
+  · left
+    refine ⟨hlt27, ?_⟩
+    have hlt27' : t < Datum.tageVorJahr 2027 := by rw [← h27]; exact hlt27
+    by_cases hj26 : j = 2026
+    · exact hj26
+    · have hj27 : j = 2027 := by omega
+      subst hj27
+      exact absurd hlt27' (Nat.not_lt.mpr hlo)
+  · right
+    have hge27 : tagNr 2027 1 1 ≤ t := Nat.le_of_not_lt hlt27
+    refine ⟨hge27, ?_⟩
+    have hge27' : Datum.tageVorJahr 2027 ≤ t := by rw [← h27]; exact hge27
+    by_cases hj27 : j = 2027
+    · exact hj27
+    · have hj26 : j = 2026 := by omega
+      subst hj26
+      exact absurd hhi (Nat.not_lt.mpr hge27')
+
+private theorem kalender2026_feiertage_listen :
+    AVG.Fristen.kalender2026.freieTage.all
+      (fun t => AVG.Fristen.kalender2026.keineFeiertage.contains t ||
+        (ARG.Feiertage.feiertage 2026 ++ ARG.Feiertage.feiertage 2027).contains t) = true ∧
+    (ARG.Feiertage.feiertage 2026).all (fun t => decide (t < tagNr 2027 1 1)) = true ∧
+    (ARG.Feiertage.feiertage 2027).all (fun t => decide (tagNr 2027 1 1 ≤ t)) = true ∧
+    (ARG.Feiertage.feiertage 2026 ++ ARG.Feiertage.feiertage 2027).all (fun t => !istHeiligerAbend t) = true := by
+  decide
+
+private theorem arg_feiertag_eq_kalender2026 (t : Tag) (h1 : tagNr 2026 1 1 ≤ t) (h2 : t ≤ tagNr 2027 12 31) :
+    ARG.Feiertage.istFeiertag (Datum.ofTag t) =
+      (AVG.Fristen.kalender2026.freieTage.contains t && !AVG.Fristen.kalender2026.keineFeiertage.contains t) := by
+  unfold ARG.Feiertage.istFeiertag
+  dsimp only [AVG.Fristen.Datum.toTag]
+  rw [Datum.toTag_ofTag]
+  have hJahr := ofTag_jahr_2026_2027 t h1 h2
+  have hL := kalender2026_feiertage_listen
+  have hW := kalender2026_wie_arg
+  apply Bool.eq_iff_iff.mpr
+  constructor
+  · intro hArg
+    have hIn : (ARG.Feiertage.feiertage 2026 ++ ARG.Feiertage.feiertage 2027).contains t = true := by
+      rcases hJahr with ⟨_, hj⟩ | ⟨_, hj⟩
+      · rw [hj] at hArg
+        rw [List.contains_iff_exists_mem_beq] at hArg ⊢
+        obtain ⟨x, hx, heq⟩ := hArg
+        exact ⟨x, List.mem_append_left _ hx, heq⟩
+      · rw [hj] at hArg
+        rw [List.contains_iff_exists_mem_beq] at hArg ⊢
+        obtain ⟨x, hx, heq⟩ := hArg
+        exact ⟨x, List.mem_append_right _ hx, heq⟩
+    rw [List.contains_iff_exists_mem_beq] at hIn
+    obtain ⟨x, hx, heq⟩ := hIn
+    have hxt : t = x := beq_iff_eq.mp heq
+    subst hxt
+    exact List.all_eq_true.mp hW.1 t hx
+  · intro hKal
+    simp only [Bool.and_eq_true, Bool.not_eq_true'] at hKal
+    have hMem : t ∈ AVG.Fristen.kalender2026.freieTage := by
+      have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hKal.1
+      have hxt : t = x := beq_iff_eq.mp heq
+      rwa [hxt]
+    have hOr := List.all_eq_true.mp hL.1 t hMem
+    simp only [hKal.2, Bool.false_or] at hOr
+    have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hOr
+    have hxt : t = x := beq_iff_eq.mp heq
+    subst hxt
+    rcases List.mem_append.mp hx with h26 | h27
+    · have hlt : t < tagNr 2027 1 1 := of_decide_eq_true (List.all_eq_true.mp hL.2.1 t h26)
+      rcases hJahr with ⟨_, hj⟩ | ⟨hge, _⟩
+      · rw [hj]
+        exact List.contains_iff_exists_mem_beq.mpr ⟨t, h26, beq_self_eq_true t⟩
+      · exact absurd hlt (Nat.not_lt.mpr hge)
+    · have hge : tagNr 2027 1 1 ≤ t := of_decide_eq_true (List.all_eq_true.mp hL.2.2.1 t h27)
+      rcases hJahr with ⟨hlt, _⟩ | ⟨_, hj⟩
+      · exact absurd hlt (Nat.not_lt.mpr hge)
+      · rw [hj]
+        exact List.contains_iff_exists_mem_beq.mpr ⟨t, h27, beq_self_eq_true t⟩
+
+private theorem frei_kalender2026_eq_argKalender (r : Regel) (w : Wertung) (kf : Bool) (t : Tag)
+    (h1 : tagNr 2026 1 1 ≤ t) (h2 : t ≤ tagNr 2027 12 31) :
+    r.frei (kalender2026Mit w) kf t = r.frei (argKalender w) kf t := by
+  have hF := arg_feiertag_eq_kalender2026 t h1 h2
+  have hW := kalender2026_wie_arg
+  have hL := kalender2026_feiertage_listen
+  cases r with
+  | abgb903 =>
+    simp only [Regel.frei, anerkannterFeiertag, kalender2026Mit, argKalender, List.contains_nil,
+      Bool.false_or, Bool.false_and, Bool.or_false, hF]
+  | art5 =>
+    simp only [Regel.frei, anerkannterFeiertag, kalender2026Mit, argKalender, List.contains_nil,
+      Bool.false_or, Bool.false_and, Bool.or_false, hF]
+  | avg33 =>
+    simp only [Regel.frei, kalender2026Mit, argKalender, List.contains_nil, Bool.or_false, hF]
+    apply Bool.eq_iff_iff.mpr
+    simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true']
+    constructor
+    · rintro (((hw | hft) | hkf) | hha)
+      · exact Or.inl (Or.inl (Or.inl hw))
+      · by_cases hnf : AVG.Fristen.kalender2026.keineFeiertage.contains t = false
+        · exact Or.inl (Or.inl (Or.inr ⟨hft, hnf⟩))
+        · have hkfMem : t ∈ AVG.Fristen.kalender2026.keineFeiertage := by
+            have hkt : AVG.Fristen.kalender2026.keineFeiertage.contains t = true := by
+              cases h : AVG.Fristen.kalender2026.keineFeiertage.contains t <;> simp_all
+            have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hkt
+            have hxt : t = x := beq_iff_eq.mp heq
+            rwa [hxt]
+          have hkh := Bool.or_eq_true _ _ |>.mp (List.all_eq_true.mp hW.2.2.1 t hkfMem)
+          rcases hkh with hk | hh
+          · exact Or.inl (Or.inr hk)
+          · exact Or.inr hh
+      · exact Or.inl (Or.inr hkf)
+      · exact Or.inr hha
+    · rintro (((hw | ⟨hft, _⟩) | hkf) | hha)
+      · exact Or.inl (Or.inl (Or.inl hw))
+      · exact Or.inl (Or.inl (Or.inr hft))
+      · exact Or.inl (Or.inr hkf)
+      · exact Or.inr hha
+  | zpo126 =>
+    simp only [Regel.frei, kalender2026Mit, argKalender, List.contains_nil, Bool.false_and,
+      Bool.or_false, hF]
+    apply Bool.eq_iff_iff.mpr
+    simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true']
+    constructor
+    · rintro ((hw | ⟨hft, hnha⟩) | hkf)
+      · exact Or.inl (Or.inl hw)
+      · by_cases hnf : AVG.Fristen.kalender2026.keineFeiertage.contains t = false
+        · exact Or.inl (Or.inr ⟨hft, hnf⟩)
+        · have hkfMem : t ∈ AVG.Fristen.kalender2026.keineFeiertage := by
+            have hkt : AVG.Fristen.kalender2026.keineFeiertage.contains t = true := by
+              cases h : AVG.Fristen.kalender2026.keineFeiertage.contains t <;> simp_all
+            have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hkt
+            have hxt : t = x := beq_iff_eq.mp heq
+            rwa [hxt]
+          have hkh := Bool.or_eq_true _ _ |>.mp (List.all_eq_true.mp hW.2.2.1 t hkfMem)
+          rcases hkh with hk | hh
+          · exact Or.inr hk
+          · rw [hh] at hnha; cases hnha
+      · exact Or.inr hkf
+    · rintro ((hw | ⟨hft, hnf⟩) | hkf)
+      · exact Or.inl (Or.inl hw)
+      · have hMem : t ∈ AVG.Fristen.kalender2026.freieTage := by
+          have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hft
+          have hxt : t = x := beq_iff_eq.mp heq
+          rwa [hxt]
+        have hOr := List.all_eq_true.mp hL.1 t hMem
+        simp only [hnf, Bool.false_or] at hOr
+        have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hOr
+        have hxt : t = x := beq_iff_eq.mp heq
+        subst hxt
+        have hnha : istHeiligerAbend t = false := by
+          have := List.all_eq_true.mp hL.2.2.2 t hx
+          simpa using this
+        exact Or.inl (Or.inr ⟨hft, hnha⟩)
+      · exact Or.inr hkf
+
+private theorem verschiebeP_congr_bis (fr1 fr2 : Tag → Bool) (a b : Nat)
+    (heq : ∀ t, a ≤ t → t ≤ b → fr1 t = fr2 t)
+    (hb1 : fr1 b = false) (hb2 : fr2 b = false) :
+    ∀ (n t : Nat), a ≤ t → t ≤ b → verschiebeP fr1 n t = verschiebeP fr2 n t := by
+  intro n
+  induction n with
+  | zero => intro t _ _; rfl
+  | succ n ih =>
+    intro t ha hb
+    by_cases htb : t = b
+    · subst htb
+      simp [verschiebeP, hb1, hb2]
+    · have hft : fr1 t = fr2 t := heq t ha hb
+      simp only [verschiebeP, hft]
+      split
+      · exact ih (t + 1) (by omega) (by omega)
+      · rfl
+
+private theorem silvester_2027_werktag (r : Regel) (w : Wertung) (kf : Bool) :
+    r.frei (kalender2026Mit w) kf (tagNr 2027 12 31) = false ∧
+    r.frei (argKalender w) kf (tagNr 2027 12 31) = false := by
+  cases r <;> cases w <;> cases kf <;> decide
+
+/-- **Äquivalenz von `kalender2026Mit` und `argKalender` in den Jahren 2026 und 2027:** Für jedes rechnerische
+    Fristende vom 1. Jänner 2026 bis zum 31. Dezember 2027 liefern der Listenkalender `kalender2026Mit w` und der
+    allgemeine Kalender `argKalender w` unter jeder Regel (`abgb903`, `art5`, `avg33`, `zpo126`) und jeder
+    Wertung `w` dasselbe Fristende. Der Beweis nutzt `kalender2026_wie_arg` und den Umstand, dass der 31. Dezember
+    2027 ein Werktag (Freitag) ist, sodass keine Verschiebung über das Jahresende 2027 hinausläuft. Für Fristen ab
+    2028 ist `argKalender` zu verwenden (`ende_ausserhalb_der_liste`). -/
+theorem ende_kalender2026_eq_argKalender (r : Regel) (w : Wertung) (t : Tag)
+    (h1 : tagNr 2026 1 1 ≤ t) (h2 : t ≤ tagNr 2027 12 31) :
+    r.ende (kalender2026Mit w) t = r.ende (argKalender w) t := by
+  have hVerschiebe : ∀ kf, r.verschiebe (kalender2026Mit w) kf t = r.verschiebe (argKalender w) kf t := by
+    intro kf
+    have ⟨hb1, hb2⟩ := silvester_2027_werktag r w kf
+    exact verschiebeP_congr_bis _ _ (tagNr 2026 1 1) (tagNr 2027 12 31)
+      (fun u hu1 hu2 => frei_kalender2026_eq_argKalender r w kf u hu1 hu2)
+      hb1 hb2 maxVerschiebung t h1 h2
+  have hTrue := hVerschiebe true
+  have hFalse := hVerschiebe false
+  unfold Regel.ende
+  cases w with
+  | ja => dsimp only [kalender2026Mit, argKalender] at hTrue ⊢; rw [hTrue]
+  | nein => dsimp only [kalender2026Mit, argKalender] at hFalse ⊢; rw [hFalse]
+  | offen => dsimp only [kalender2026Mit, argKalender] at hTrue hFalse ⊢; rw [hFalse, hTrue]
+
+/-- **Folgerung (`kalender2026` mit offener Notifikation):** Für jedes rechnerische Fristende in 2026 oder 2027
+    stimmt `kalender2026` unter jeder Regel mit `argKalender .offen` überein. -/
+theorem ende_kalender2026_eq_argKalender_offen (r : Regel) (t : Tag)
+    (h1 : tagNr 2026 1 1 ≤ t) (h2 : t ≤ tagNr 2027 12 31) :
+    r.ende kalender2026 t = r.ende (argKalender .offen) t :=
+  ende_kalender2026_eq_argKalender r .offen t h1 h2
+
+/-- Nicht-Leerheit von `ende_kalender2026_eq_argKalender`: Karfreitag 2026 (3. 4., `art5`), Mariä Empfängnis
+    (8. 12. 2026, `abgb903`), 24. Dezember 2027 (`avg33` und `zpo126`) und 31. Dezember 2027 (`art5`). -/
+example :
+    Regel.art5.ende kalender2026 (tagNr 2026 4 3) = Regel.art5.ende (argKalender .offen) (tagNr 2026 4 3) ∧
+    Regel.abgb903.ende (kalender2026Mit .ja) (tagNr 2026 12 8) = Regel.abgb903.ende (argKalender .ja) (tagNr 2026 12 8) ∧
+    Regel.avg33.ende kalender2026 (tagNr 2027 12 24) = Regel.avg33.ende (argKalender .offen) (tagNr 2027 12 24) ∧
+    Regel.zpo126.ende kalender2026 (tagNr 2027 12 24) = Regel.zpo126.ende (argKalender .offen) (tagNr 2027 12 24) ∧
+    Regel.art5.ende kalender2026 (tagNr 2027 12 31) = Regel.art5.ende (argKalender .offen) (tagNr 2027 12 31) :=
+  ⟨ende_kalender2026_eq_argKalender_offen .art5 (tagNr 2026 4 3) (by decide) (by decide),
+   ende_kalender2026_eq_argKalender .abgb903 .ja (tagNr 2026 12 8) (by decide) (by decide),
+   ende_kalender2026_eq_argKalender_offen .avg33 (tagNr 2027 12 24) (by decide) (by decide),
+   ende_kalender2026_eq_argKalender_offen .zpo126 (tagNr 2027 12 24) (by decide) (by decide),
+   ende_kalender2026_eq_argKalender_offen .art5 (tagNr 2027 12 31) (by decide) (by decide)⟩
 
 /-- **Die Regeln unterscheiden sich am Samstag:** Am Samstag, 5. 12. 2026, endet eine Frist unter `art5` am 7. 12., unter `abgb903` am 5. 12.
     Wer „Samstag verschiebt nicht“ sagt, rechnet nach dem Wortlaut des § 903 Satz 3 ABGB, nicht nach der Voreinstellung des Zivilrechts. -/
