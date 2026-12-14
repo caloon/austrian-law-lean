@@ -94,8 +94,9 @@ Siehe auch die Hinweise in `Geheimhaltung.lean`, `Zugang.lean` und `Verfahren.le
 * **Offene Geheimhaltungswertung (§ 4 Abs 1 mit § 6 Abs 1 Z 7 lit a IFG, § 1 Abs 1 DSG):** Bleibt
   `Geheimhaltung.geheim i.geheim` wegen einer offenen Wertung in `DSG.Grundrecht.Datum` offen
   (`Geheimhaltung.Ergebnis.offen`), liefert `pflicht` den eigenen Offen-Ausgang `Pflicht.offenGeheimhaltung`,
-  nie `Pflicht.pflicht`. Monotonie, Bestimmtheitserhalt und Exaktheit über `Geheimhaltung.Lage.Verfeinert`
-  sind bewiesen (`pflicht_monoton`, `pflicht_bestimmt_bleibt`, `pflicht_exakt`).
+  nie `Pflicht.pflicht`. Verhaltenserhalt auf entschiedenen Eingaben, Monotonie, Bestimmtheitserhalt und
+  Exaktheit über `Geheimhaltung.Lage.Verfeinert` sind bewiesen (`pflicht_entschieden`, `pflicht_monoton`,
+  `pflicht_bestimmt_bleibt`, `pflicht_exakt`).
 * **Offene Annahme des allgemeinen Interesses (AP 208, Issue #750; `vertrag_ohne_entscheidung_offen`, `pflicht_exakt_interesse`):**
   „solange ein allgemeines Interesse daran angenommen werden kann“ (§ 4 Abs 1) ist eine Wertung
   (`Information.interesseAngenommen`, Voreinstellung `Wertung.offen`, vorher `Bool := true`). Ist die Information frei und
@@ -431,6 +432,84 @@ theorem pflicht_exakt_interesse (s : Stelle) (i : Information) (ho : pflicht s i
     ⟨i.geheim.verfeinere_entschieden true, by simp⟩, ⟨i.geheim.verfeinere_entschieden false, by simp⟩, ?_, ?_⟩
   · rw [h1, hg1, hai.1]; simp [Pflicht.nachGeheimhaltung, Pflicht.nachInteresse]
   · rw [h1, hg2, hai.1]; simp [Pflicht.nachGeheimhaltung, Pflicht.nachInteresse]
+
+/-- **Satz (Verhaltenserhalt auf entschiedenen Eingaben, `pflicht`, AP 177 / #751):** Sind alle Wertungsfelder
+    einer `Information` entschieden (`i.entschieden`), liefert `pflicht s i` keinen Offen-Ausgang und stimmt mit
+    der Bool-Auswertung überein (Geheimhaltung ohne `offen` nach `Geheimhaltung.geheim_entschieden`, allgemeines
+    Interesse über `i.allgemeinesInteresse && (i.interesseAngenommen == .ja)`). -/
+theorem pflicht_entschieden (s : Stelle) (i : Information) (he : i.entschieden) :
+    pflicht s i ≠ .offenGeheimhaltung ∧ pflicht s i ≠ .offenInteresse ∧
+    pflicht s i =
+      (match s with
+        | .selbstverwaltung | .privat _ => .nichtAdressat
+        | s =>
+          let kleineGemeinde : Bool := match s with
+            | .verwaltung (some n) => decide (n < gemeindeGrenze)
+            | _ => false
+          if kleineGemeinde then .freiwillig
+          else if i.entstehung < stichtag then .freiwillig
+          else match Geheimhaltung.geheim i.geheim with
+            | .geheim => .geheim
+            | .teilweise => .teilweiseGeheim
+            | _ =>
+              if i.allgemeinesInteresse && (i.interesseAngenommen == .ja) then .pflicht
+              else .keinAllgemeinesInteresse) := by
+  have hgn : Geheimhaltung.geheim i.geheim ≠ .offen := (Geheimhaltung.geheim_entschieden i.geheim he.1).1
+  have hia : i.interesseAngenommen ≠ .offen := he.2
+  have hnach :
+      Pflicht.nachGeheimhaltung (Geheimhaltung.geheim i.geheim) i.allgemeinesInteresse i.interesseAngenommen =
+        (match Geheimhaltung.geheim i.geheim with
+          | .geheim => .geheim
+          | .teilweise => .teilweiseGeheim
+          | _ =>
+            if i.allgemeinesInteresse && (i.interesseAngenommen == .ja) then .pflicht
+            else .keinAllgemeinesInteresse) := by
+    cases hg : Geheimhaltung.geheim i.geheim with
+    | offen => exact absurd hg hgn
+    | geheim => rfl
+    | teilweise => rfl
+    | frei =>
+        unfold Pflicht.nachGeheimhaltung Pflicht.nachInteresse
+        cases i.allgemeinesInteresse <;> cases hi : i.interesseAngenommen
+        · simp
+        · simp
+        · exact absurd hi hia
+        · simp
+        · simp
+        · exact absurd hi hia
+  have hne :
+      Pflicht.nachGeheimhaltung (Geheimhaltung.geheim i.geheim) i.allgemeinesInteresse i.interesseAngenommen ≠
+          .offenGeheimhaltung ∧
+      Pflicht.nachGeheimhaltung (Geheimhaltung.geheim i.geheim) i.allgemeinesInteresse i.interesseAngenommen ≠
+          .offenInteresse := by
+    rw [hnach]
+    cases Geheimhaltung.geheim i.geheim <;>
+      cases (i.allgemeinesInteresse && (i.interesseAngenommen == .ja)) <;> decide
+  cases s with
+  | selbstverwaltung => simp [pflicht]
+  | privat p => simp [pflicht]
+  | gericht =>
+      unfold pflicht
+      by_cases hst : i.entstehung < stichtag
+      · simp [hst]
+      · simp only [Bool.false_eq_true, ↓reduceIte, hst]
+        exact ⟨hne.1, hne.2, hnach⟩
+  | verwaltung n =>
+      cases n with
+      | none =>
+          unfold pflicht
+          by_cases hst : i.entstehung < stichtag
+          · simp [hst]
+          · simp only [Bool.false_eq_true, ↓reduceIte, hst]
+            exact ⟨hne.1, hne.2, hnach⟩
+      | some n =>
+          unfold pflicht
+          by_cases hkg : n < gemeindeGrenze
+          · simp [hkg]
+          · by_cases hst : i.entstehung < stichtag
+            · simp [hkg, hst]
+            · simp only [hkg, decide_false, Bool.false_eq_true, ↓reduceIte, hst]
+              exact ⟨hne.1, hne.2, hnach⟩
 
 /-- Befund: Private und Selbstverwaltungskörper sind keine Adressaten der Veröffentlichungspflicht
     nach § 4 Abs 1. -/
