@@ -465,6 +465,18 @@ theorem erster_vollstaendig (k : Kalender) : Grundlagen.WertungSchnittstelle.Vol
         rw [← this])
     (erster_exakt k)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Zahlung` (`erster_vollstaendig`). -/
+example (k : Kalender) :
+    let z : Zahlung := { betragCent := 1000000, faellig := 100, entrichtet := 120,
+                         antragHerabsetzung := true, keinGrobesVerschulden := .ja }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden z ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (erster k z) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ betragCent := 1000000, faellig := 100, entrichtet := 120,
+         antragHerabsetzung := true, keinGrobesVerschulden := .ja } : Zahlung) := by
+    intro h; cases h
+  exact ⟨h, erster_vollstaendig k _ h⟩
+
 /-- **Satz (Monotonie und Exaktheit, `erster`, Schnittstelle):** `erster_monoton` und `erster_exakt`; damit ist das Ergebnis
     offen genau dann, wenn zwei Verfeinerungen des groben Verschuldens verschieden ausgehen
     (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/

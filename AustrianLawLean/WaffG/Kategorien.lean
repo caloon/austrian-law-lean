@@ -457,6 +457,23 @@ theorem ausnahmeKM_vollstaendig : WertungSchnittstelle.Vollstaendig ausnahmeKM :
     (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
     ausnahmeKM_monoton_exakt.2
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `AntragA` und `AntragKM` (`ausnahmeA_vollstaendig`,
+    `ausnahmeKM_vollstaendig`). -/
+example :
+    let a : AntragA := { alter := 30, verlaesslich := true, interesse := true, verfassungsgefaehrdung := .nein }
+    let km : AntragKM := { alter := 30, verlaesslich := true, interesse := true, gewichtigeGegeninteressen := .nein }
+    WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    WertungSchnittstelle.Verfeinerbar.Entschieden (ausnahmeA a) ∧
+    WertungSchnittstelle.Verfeinerbar.Entschieden km ∧
+    WertungSchnittstelle.Verfeinerbar.Entschieden (ausnahmeKM km) := by
+  have ha : WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ alter := 30, verlaesslich := true, interesse := true, verfassungsgefaehrdung := .nein } : AntragA) := by
+    intro h; cases h
+  have hkm : WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ alter := 30, verlaesslich := true, interesse := true, gewichtigeGegeninteressen := .nein } : AntragKM) := by
+    intro h; cases h
+  exact ⟨ha, ausnahmeA_vollstaendig _ ha, hkm, ausnahmeKM_vollstaendig _ hkm⟩
+
 /-- **Beispiel (offene Wertungen, AP 209c Gruppe 6):** Mit der Voreinstellung (Wertung offen) und erfüllten Tatsachen ist die
     Ausnahme weder „im Ermessen“ noch „ausgeschlossen“ (`Ausnahme.offen`). Mit `nein` ist sie im Ermessen, mit `ja` ausgeschlossen.
     Eine fehlende Tatsache (unter 25, nicht verlässlich, Schießsport allein bei Z 2 bis 4) schlägt die offene Wertung

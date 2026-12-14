@@ -789,6 +789,17 @@ theorem gehoerigW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Pr
       rw [← e1, ← e2])
     gehoerigW_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Prozess` (`gehoerigW_vollstaendig`). -/
+example :
+    let p : Prozess := { ungewoehnlicheUntaetigkeit := .nein, grundVorgebrachtUndBewiesen := false,
+                         grundTriftig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden p ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden p.gehoerigW := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ ungewoehnlicheUntaetigkeit := .nein, grundVorgebrachtUndBewiesen := false,
+         grundTriftig := .nein } : Prozess) := ⟨by decide, by decide⟩
+  exact ⟨h, gehoerigW_vollstaendig _ h⟩
+
 /-- **Beispiel (offene Wertungen, AP 209c):** Ist die Untätigkeit oder die Triftigkeit offen (die Voreinstellung), kann die
     Fortsetzung offen sein: Ungewöhnliche Untätigkeit ohne bewiesenen Grund ist nicht gehörig, auch bei offener Triftigkeit (die
     Tatsache schlägt das Offene); mit bewiesenem Grund und offener Triftigkeit bleibt es offen, mit `ja` ist es gehörig, mit

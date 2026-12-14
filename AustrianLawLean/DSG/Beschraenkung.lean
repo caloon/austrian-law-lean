@@ -468,6 +468,21 @@ theorem beschraenkung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendi
   | ja => cases l.schutzwuerdigesInteresse <;> exact hof _ (hpr true)
   | nein => cases l.schutzwuerdigesInteresse <;> exact hof _ (hpr false)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Lage` (`Lage.istBeschraenkung_vollstaendig`, `beschraenkung_vollstaendig`). -/
+example :
+    let l : Lage := { schutzwuerdigesInteresse := .ja, zustimmung := .nein, lebenswichtig := .nein,
+                      gesetz := .ja, ziel := some .verbrechensverhuetung, zielVerfolgt := .ja,
+                      ueberwiegend := .ja, gelindestesMittel := .ja }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden l ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden l.istBeschraenkung ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (beschraenkung l) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ schutzwuerdigesInteresse := .ja, zustimmung := .nein, lebenswichtig := .nein,
+         gesetz := .ja, ziel := some .verbrechensverhuetung, zielVerfolgt := .ja,
+         ueberwiegend := .ja, gelindestesMittel := .ja } : Lage) :=
+    ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  exact ⟨h, Lage.istBeschraenkung_vollstaendig _ h, beschraenkung_vollstaendig _ h⟩
+
 /-! ## Beispiele -/
 
 /-- Ein vollständig bejahter Fall einer Behörde (für die Beispiele): Gesetz, Ziel Verbrechensverhütung, Zielverfolgung, überwiegendes Interesse und gelindestes Mittel `ja`. -/

@@ -335,6 +335,18 @@ theorem pruefe_vollstaendig (hbgTag : Nat) : Grundlagen.WertungSchnittstelle.Vol
       rw [← e])
     (pruefe_exakt hbgTag)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Klausel` (`pruefe_vollstaendig`). -/
+example :
+    let k : Klausel := { grundlage := .angG, minderjaehrigBeiAbschluss := false, dauerMonate := 12,
+                         imGeschaeftszweig := true, unbilligeErschwerung := .nein, entgeltLetzterMonat := 500000 }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden k ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pruefe 23100 k) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ grundlage := .angG, minderjaehrigBeiAbschluss := false, dauerMonate := 12,
+         imGeschaeftszweig := true, unbilligeErschwerung := .nein, entgeltLetzterMonat := 500000 } : Klausel) := by
+    intro h; cases h
+  exact ⟨h, pruefe_vollstaendig 23100 _ h⟩
+
 /-- **Satz (feststehend schlägt offen):** Steht ein harter Mangel fest (Minderjährigkeit, Entgeltgrenze oder Geschäftszweig),
     ist das Ergebnis nicht `offen`, auch wenn die Unbilligkeit offen ist. -/
 theorem harter_mangel_schlaegt_offen (hbgTag : Nat) (k : Klausel)

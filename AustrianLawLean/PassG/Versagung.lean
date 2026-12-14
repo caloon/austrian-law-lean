@@ -630,6 +630,17 @@ theorem versagenMitAusnahmeW_monoton_exakt (nurEinreise : Bool) :
         rintro f _ hf ⟨w, v, rfl, hw, hv⟩
         rw [← Wertung.gleich_wenn_bestimmt hw hf.1, ← Wertung.gleich_wenn_bestimmt hv hf.2]) hex⟩
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Versagungsfakten` (`versagenMitAusnahmeW_monoton_exakt`). -/
+example :
+    let f : Versagungsfakten := { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein,
+                                  prognoseTragfaehig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden f ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (versagenMitAusnahmeW f false) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein,
+         prognoseTragfaehig := .nein } : Versagungsfakten) := ⟨by decide, by decide⟩
+  exact ⟨h, (versagenMitAusnahmeW_monoton_exakt false).2.2 _ h⟩
+
 /-- **Beispiel (offene Wertungen, AP 209c):** Bei beschränkter Freizügigkeit und der Voreinstellung (Erforderlichkeit offen) ist
     die Versagung offen, weder „zu versagen“ noch „nicht zu versagen“. Mit `ja` ist zu versagen, mit `nein` nicht. Ein Grund aus
     Tatsachen schlägt die offene Wertung (`ja`); ohne Beschränkung der Freizügigkeit spielt sie keine Rolle (`nein`). Für den

@@ -800,6 +800,22 @@ theorem waffenpass_monoton_exakt :
     (fun a a' h => (fest_unter_verfeinerung a a' h).2) waffenpassBool_monotonGuenstig
     (fun a x y z => waffenpassBool_ne_offen a x y z)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Antragsteller` (`waffenbesitzkarte_monoton_exakt`,
+    `waffenpass_monoton_exakt`). -/
+example :
+    let a : Antragsteller := { alter := 30, ewr := true, verfassungsgefaehrdung := .nein,
+                               berufErforderlich := .nein, jagdErforderlich := .nein,
+                               berufsbedarfFuehren := .nein, jagdbedarfFuehren := .nein }
+    WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    WertungSchnittstelle.Verfeinerbar.Entschieden (waffenbesitzkarte a) ∧
+    WertungSchnittstelle.Verfeinerbar.Entschieden (waffenpass a) := by
+  have h : WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ alter := 30, ewr := true, verfassungsgefaehrdung := .nein,
+         berufErforderlich := .nein, jagdErforderlich := .nein,
+         berufsbedarfFuehren := .nein, jagdbedarfFuehren := .nein } : Antragsteller) :=
+    ⟨by decide, by decide, by decide, by decide, by decide⟩
+  exact ⟨h, waffenbesitzkarte_monoton_exakt.2.2 _ h, waffenpass_monoton_exakt.2.2 _ h⟩
+
 /-- Die Waffenbesitzkarte wird bei offenen Wertungen nie als Anspruch oder Ermessen ausgegeben, wenn die Entscheidung davon abhängt:
     Mit der Voreinstellung (alle Wertungen offen) ist der Ausgang je nach Tatsachen `offen` oder feststehend. -/
 theorem ausstellung_offen_beispiele :

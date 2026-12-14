@@ -967,6 +967,18 @@ theorem pruefeKuendigung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstae
   · simp only [hf, Bool.false_eq_true, ↓reduceIte]
     cases h : grundLiegtVorW k <;> simp_all
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Kuendigung` (`pruefeKuendigung_vollstaendig`). -/
+example :
+    let k : Kuendigung := { grund := .stoerung, kuendigungsMonat := 1, abhilfeErgriffen := true,
+                            unzumutbar := .ja, gleichwertig := .ja, abhilfeZumutbar := .ja }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden k ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pruefeKuendigung k) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ grund := .stoerung, kuendigungsMonat := 1, abhilfeErgriffen := true,
+         unzumutbar := .ja, gleichwertig := .ja, abhilfeZumutbar := .ja } : Kuendigung) :=
+    ⟨by decide, by decide, by decide⟩
+  exact ⟨h, pruefeKuendigung_vollstaendig _ h⟩
+
 /-- **Beispiel (offene Zumutbarkeit, AP 209c):** Bei einer Störung mit ordnungsgemäßer Ermahnung und ergriffener, ausdrücklich
     als zumutbar gewerteter Abhilfe (`abhilfeZumutbar := .ja`, Annahme dieses Beispiels) ist der Ausgang `wichtigerGrundOffen`, solange `unzumutbar` offen ist (auch ohne Angabe: Voreinstellung `offen`); mit `ja` ist
     die Kündigung zulässig, mit `nein` nicht. Was feststeht, schlägt die offene Zumutbarkeit: ohne Abhilfe oder ohne Ermahnung

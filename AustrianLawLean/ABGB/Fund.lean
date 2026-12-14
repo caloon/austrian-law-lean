@@ -733,6 +733,18 @@ theorem entdeckerlohn_vollstaendig (a w : Bool) :
     Grundlagen.WertungSchnittstelle.Vollstaendig (fun f => entdeckerlohn f a w) :=
   Grundlagen.WertungSchnittstelle.Exakt.vollstaendig Fund.verfeinert_gleich (entdeckerlohn_wertung_exakt a w)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Fund` (`finderlohn_vollstaendig`, `entdeckerlohn_vollstaendig`). -/
+example :
+    let f : Fund := { art := .verloren, wert := 30000, schuldhaftPflichtverletzung := .nein,
+                      ohneGefaehrdungSonstWiedererlangt := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden f ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (finderlohn f) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (entdeckerlohn f false false) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ art := .verloren, wert := 30000, schuldhaftPflichtverletzung := .nein,
+         ohneGefaehrdungSonstWiedererlangt := .nein } : Fund) := ⟨by decide, by decide⟩
+  exact ⟨h, finderlohn_vollstaendig _ h, entdeckerlohn_vollstaendig false false _ h⟩
+
 /-- **Beispiel (offene Ausschlussgründe, AP 209c):** Bei einem Fund mit offener schuldhafter Verletzung (die Voreinstellung)
     ist der Finderlohn `ausschlussOffen`, solange kein anderer Ausschluss feststeht; mit `ja` ist er `keiner`, mit `nein` bei
     einer verlorenen Sache ein Betrag (Z 3 gilt dort nicht, die offene Gefährdungsfrage ist ohne Belang). Bei einer
