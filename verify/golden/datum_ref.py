@@ -19,7 +19,7 @@ Rechtsgrundlagen (Wortlaut im RIS, abgerufen am 14. 12. 2026 mit `python3 tools/
   vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag."
 * Art 5 EuFrÜb (BGBl. Nr. 254/1983, NOR12010626): "Samstage, Sonntage und gesetzliche Feiertage werden ... mitgezählt. Fällt jedoch
   der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag
-  oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlaengert, daß sie den nächstfolgenden
+  oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß sie den nächstfolgenden
   Werktag einschließt." Notifiziert hat Österreich (NOR40232557) unter anderem den Karfreitag; ob die Notifikation seit der
   Abschaffung des Karfreitags als Feiertag (BGBl. I Nr. 22/2019) fortgilt, ist offen (Issue #832): beide Annahmen werden gerechnet.
 * § 33 Abs 2 AVG (NOR40254631): "Fällt das Ende einer Frist auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder
