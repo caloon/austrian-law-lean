@@ -69152,6 +69152,526 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1072",
+      "dokumentnummer": "NOR12018801",
+      "hash": "sha256:bef22bdb4e630340b4d13fe8592bd4b14ccdd98beb6aac24dcc92e890d92c834",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1073",
+      "dokumentnummer": "NOR12018802",
+      "hash": "sha256:0da9d161b729cf256652a94f8cc67ee86576cebd608c08ccf03ab228d51f4bef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1074",
+      "dokumentnummer": "NOR12018803",
+      "hash": "sha256:b82b922c53e154736eda95f63341addb03f63eba86adfbe420925e08019e712b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1075",
+      "dokumentnummer": "NOR12018804",
+      "hash": "sha256:05807bdd90246c25877e46344bf49da0828b61e19ae3261122ac791cdd2719cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1076",
+      "dokumentnummer": "NOR12018805",
+      "hash": "sha256:53c3cd32f2607a226ecad56f6a4193e020e14af323a510a5bffe57e24451a2e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1077",
+      "dokumentnummer": "NOR12018806",
+      "hash": "sha256:999433f567087b5ac0900cef57b031194fb1aa9f7d7474e53742b37fdca92b67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1078",
+      "dokumentnummer": "NOR12018807",
+      "hash": "sha256:390f2cc3219e27fc32df3512e9f48cd5da9c513f05d10b6398e0bff861b02a8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1079",
+      "dokumentnummer": "NOR12018808",
+      "hash": "sha256:7405102bcff74d5e387534c4664d58db54aafd93a822ebebb083be0db9bb2bd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1080",
+      "dokumentnummer": "NOR12018809",
+      "hash": "sha256:2d8995703059118eed33b18f6b9fa84f96c4874c5ab50b4e82d3b71f73f833d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufAufProbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1081",
+      "dokumentnummer": "NOR12018810",
+      "hash": "sha256:4a522fc285afb49f084074f5d9f1d977f887abfc8f2b51b910611fff7e5d7ae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufAufProbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1082",
+      "dokumentnummer": "NOR40070128",
+      "hash": "sha256:e72f5b32035fcb5b60b202f0f334411724ba67c6a72c2bd79d19e4d7fb105bc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufAufProbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1083",
+      "dokumentnummer": "NOR12018812",
+      "hash": "sha256:1225b666f2618c3fd056cbb385170acd8eaa2e4be1faf4400e33a32839a2685f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1084",
+      "dokumentnummer": "NOR12018813",
+      "hash": "sha256:f0eb3082327c49e756ef1d7a9ab3c686cd3fb28e47ce0c8394dbe444b08a458c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1085",
+      "dokumentnummer": "NOR12018814",
+      "hash": "sha256:b2d8f1410d3523af080d806075f7b1e623972c373520db9d8770487ccff49a93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1086",
+      "dokumentnummer": "NOR12018815",
+      "hash": "sha256:f194787f2106ab961df23ccf04ccee33d10831e8fe275b52468fd4385026afa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1087",
+      "dokumentnummer": "NOR12018816",
+      "hash": "sha256:3905946086588f2d8cb4f1cddc5dacbe3a6395c7ad1601d7b60ded8e2d68a819",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1088",
+      "dokumentnummer": "NOR12018817",
+      "hash": "sha256:683e9712dfeab1c3985aa70e5f49e0b3f1ab023ab3d73147f37347d3c881fdc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1089",
+      "dokumentnummer": "NOR12018818",
+      "hash": "sha256:79848fec4821396c859c43e1fb472dae58746ab0e104d9d1d9cd237495d4976c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1090",
+      "dokumentnummer": "NOR12018819",
+      "hash": "sha256:f6558fab3d7b6a17ddfbdebfbab713cdfafebb3c0e1b6fd3a7923fbedf3529a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1091",
+      "dokumentnummer": "NOR12018820",
+      "hash": "sha256:4fe11586e9753f6f4ed2c9dbbff7d643a64b870ad335e4e892343f09245d6a98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1092",
+      "dokumentnummer": "NOR12018821",
+      "hash": "sha256:f096db6f8138981b40b643ffc44e2a7b828509e70b9f916cb30be27c6431c4dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1093",
+      "dokumentnummer": "NOR12018822",
+      "hash": "sha256:9257947d5ecee6a837cb776f6adbf4424ef2314bcd4b8a995c0de94eef21f8e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1094",
+      "dokumentnummer": "NOR12018823",
+      "hash": "sha256:959d6b63d05265ff736ac025b002d7fbd332abdabaf8c3f7115af514eb6b2a61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1095",
+      "dokumentnummer": "NOR12018824",
+      "hash": "sha256:74f3a4ae3a77639a8992e37b6107fe48245b6bbb47ad7c5f235900409f3cda25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1097",
+      "dokumentnummer": "NOR12018826",
+      "hash": "sha256:7ee5341b45514ac014c4d1ac5a4055b465c1a1a0692368ea9792bbbcae856e19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1098",
+      "dokumentnummer": "NOR12018827",
+      "hash": "sha256:d301a3437a77f522f96bc9be49db4f97ce802f7629f262aca1baabed4b78d64f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1110",
+      "dokumentnummer": "NOR12018839",
+      "hash": "sha256:6824e0c41cbda3aff5754fcd403280e8c33b4cb86519fd49531d50e9ec3eae35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1111",
+      "dokumentnummer": "NOR12018840",
+      "hash": "sha256:9f1a7f6170c09cb05555244e4c9597d740118668b7845ef9264e73b3b95ca500",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1099",
+      "dokumentnummer": "NOR12018828",
+      "hash": "sha256:31af521eded9e2b669a8d63986657b927439bd89599d25f52c48e13f82839274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1100",
+      "dokumentnummer": "NOR40148658",
+      "hash": "sha256:70275c3829074460c76e0fd2394443e836c6756e2a75fb557bf59ce2213c8580",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1101",
+      "dokumentnummer": "NOR12018830",
+      "hash": "sha256:342643829eabd54deace05bf8612e225b86ce3d91306f7188ac981b8d1f1d397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1102",
+      "dokumentnummer": "NOR12018831",
+      "hash": "sha256:3400772b91bfb85572035032199be700b7829426312e0c44f95d5b03d90767cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1103",
+      "dokumentnummer": "NOR12018832",
+      "hash": "sha256:7d6c73f49d165ed794ac43fec202a972fc1b26e88fad9dd6a94a43eebe08ffb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1104",
+      "dokumentnummer": "NOR12018833",
+      "hash": "sha256:7377ff0c7616b0ce40006d70c7ee1f4870a3fb599c15bdc626bbf7a4462be115",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1105",
+      "dokumentnummer": "NOR12018834",
+      "hash": "sha256:d3eca3f21bd31f5f530567183ec836646906048ad539f6bad3faad903c492ee6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1106",
+      "dokumentnummer": "NOR12018835",
+      "hash": "sha256:f847bfe6a15cc04895d164ab665eddbbc59aa24492c0efa2ead45db9aeca87d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1107",
+      "dokumentnummer": "NOR12018836",
+      "hash": "sha256:2d5a243b1f643e346e60aef9e2bda56affcb20d4a82929ed0ae26c37a59cb8b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1108",
+      "dokumentnummer": "NOR12018837",
+      "hash": "sha256:0936ff80005c9de9e387922f277ec256989c8b43ffbbb9e72f245ca9eb5a7c27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1112",
+      "dokumentnummer": "NOR12018841",
+      "hash": "sha256:151c7e854f75ae99e528078a2be34d4fa1770b589b794c8f3a8ce2056e456bf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1113",
+      "dokumentnummer": "NOR12018842",
+      "hash": "sha256:f7c3ffa92749269e17bb92bb89db5fefc1bb266d30819865153caf2c46ae41aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
@@ -83379,6 +83899,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1072",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1073",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1074",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1075",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1076",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1077",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1078",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1079",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorkaufsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1080",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufAufProbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1081",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufAufProbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1082",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufAufProbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1083",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1084",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1085",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1086",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1087",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1088",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1089",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verkaufsauftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1090",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1091",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1092",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1093",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1094",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1095",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bestandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1097",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1098",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1110",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1111",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandGebrauch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1099",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1100",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1101",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1102",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1103",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZins.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1104",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1105",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1106",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1107",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1108",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandZinsErlass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1112",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1113",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandEnde.lean"
       ]
     }
   ],
