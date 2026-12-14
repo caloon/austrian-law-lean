@@ -128,3 +128,10 @@ Funde: Klasse 1: 1, Klasse 2: 2, Klasse 3: 7, Klasse 4: 4
 | 11 | Beispiel `haft_verfolgung_anerkannt` setzt `mdeProzent` und `monateMde50` auf 0, damit `anerkannt` allein über Abs 2 lit b wahr ist. |
 | 12 bis 13 | Form, nicht geändert. |
 | 14 | Frage zur Pocken-Impfung nennt das Jahr 1975 statt 1978 (`frage_impfung_pocken_1975`). |
+
+### Nachtrag der Schlussprüfung (15. 12. 2026)
+
+* 1 und 4: Der Grund ist jetzt nach Absätzen getrennt: `kampf` (§ 1 Abs 1 Eingangssatz mit „hiefür“, bei lit e „nachweisbar aus politischen Gründen“) für lit d und e, `verfolgung` (§ 1 Abs 2 Eingangssatz) für Abs 2 lit b und c. Ein nur nach Abs 2 Verfolgter ist kein Opfer nach Abs 1 lit e (`verfolgung_ohne_kampf`). Die Lesart, dass lit e das „hiefür“ in der Wertung `kampf` trägt und `kausal` nicht eigens abfragt, steht jetzt als Annahme 4 im Kopf von `OFG/Anspruch.lean`; die Frage bleibt offen.
+* 7: `Ort.vergleichbar` für die vergleichbaren und entsprechenden Einrichtungen des § 1 Abs 1 und 4 HOG; ob eine Einrichtung dazugehört, entscheidet der Aufrufer. `Ort.sonstige` ist nur noch, was nicht dazugehört.
+* Zusätzlich: ImpfSchG § 1 Z 4 ist eine eigene Grundlage (`pockenAusnahmen1977bis1980`, Wortlaut im Kopf), statt unter `keine` ausgeschlossen zu sein; das Merkmal „im Bundesgebiet“ des § 1a ist ein Tatsachenfeld (`impfgesetz_nur_im_bundesgebiet`), statt eine Impfung im Ausland zu Unrecht zu erfassen.
+* 13: `HOG/Rente.lean` hat jetzt den Abschnitt „Nicht modelliert“.

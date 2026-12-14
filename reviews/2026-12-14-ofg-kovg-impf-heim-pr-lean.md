@@ -133,3 +133,13 @@ Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 5, Klasse 4: 13
 ## Erledigung
 
 Die Klasse-2-Funde 2.1 (`frage_zehn_monate_haft`) und 2.2 (`haft_verfolgung_anerkannt`) sind behoben: Die Beispiele setzen die Tatsachen, die `beispielGesund` mitbringt (`mdeProzent`, `monateMde50`), so, dass der geprüfte Zweig allein trägt, bzw. prüfen `abs2b` unmittelbar. Die Funde 3.1 bis 3.5 und die Klasse-4-Funde betreffen Prosa und Form der Dateiköpfe und Docstrings und sind, soweit sie Aussagen über Lücken waren, in den Abschnitten „Nicht modelliert“ der Module festgehalten (OFG § 11 Abs 13, KOVG Obergrenze 100 vH, HOG § 2 Abs 2 Satz 3); die übrigen sind als Hinweise zur Kenntnis genommen, ohne Änderung der Sätze.
+
+### Nachtrag der Schlussprüfung (15. 12. 2026)
+
+* 3.1: Docstring von `ausnahme_hebt_ausschluss` als Entfaltung ausgewiesen; neuer Allsatz `ausnahme_kausalitaet_entscheidet` (mit Ausnahmefall entscheidet die Kausalität).
+* 3.2: neuer Allsatz `feststehend_schlaegt_offen_allgemein` (Staatsbürgerschaft fehlt oder Ausschluss nach § 5, für jeden Sachverhalt); Befund nennt beide Alternativen des § 5 Satz 1.
+* 3.3: neue Allsätze `haft_zwoelf_genuegt` und `haft_unter_zwoelf_ohne_leiden`; der Befund sagt nur noch, was sie beweisen.
+* 3.4: neuer Allsatz `vermutung_mindestens_30`; `vermutetMde_mindestens` und `vermutetMde_mono` als Entfaltung ausgewiesen (4.3).
+* 3.5: `frage_heim_nachweis_erwerbstaetig` prüft jetzt auch den Weg über § 1 Abs 4 (`Ort.klinikAlsKind`).
+* 4.8: Beispiel für den Zweig außerhalb des Dezembers (`erhoehung_mitten_im_jahr`). Dabei fiel auf, dass `erhoehungBeginn` bei einer Geburt am Monatsersten einen Monat zu spät begann (gegen die Konvention in `Grundlagen/Lebensalter.lean`, Vollendung mit Ablauf des Vortags nach VwGH 95/08/0240); behoben, Satz `erhoehung_erster_des_monats`.
+* Die übrigen Funde der Klasse 4 (fehlende Einzelbeispiele, Ausweisung weiterer Entfaltungen) bleiben Hinweise.
