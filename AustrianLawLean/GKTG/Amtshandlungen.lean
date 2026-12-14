@@ -504,6 +504,70 @@ def erhoehungUmHaelfte (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : 
   else if verlangen then .ja
   else gerechtfertigt
 
+open Grundlagen.WertungSchnittstelle in
+/-- **§ 5 Abs 2, Monotonie (`erhoehungUmHaelfte`):** Das Ergebnis ist in der Wertung `gerechtfertigt` monoton
+    (feststehende Zeit- und Verlangensfälle bleiben konstant, im offenen Zweig wird `gerechtfertigt` unverändert
+    durchgereicht). -/
+theorem erhoehungUmHaelfte_monoton (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) :
+    Monoton (erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen) := by
+  intro w w' hw
+  unfold erhoehungUmHaelfte
+  split
+  · exact Wertung.verfeinert_refl _
+  · split
+    · exact Wertung.verfeinert_refl _
+    · exact hw
+
+open Grundlagen.WertungSchnittstelle in
+/-- **§ 5 Abs 2, Exaktheit (`erhoehungUmHaelfte`):** Das Ergebnis ist in `gerechtfertigt` genau dann offen, wenn die
+    beiden Verfeinerungen (`.ja` und `.nein`) zu verschiedenen Ergebnissen führen. Außerhalb der ungewöhnlichen Zeit oder
+    auf Verlangen der Partei ist das Ergebnis stets entschieden. -/
+theorem erhoehungUmHaelfte_exakt (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) :
+    Exakt (erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen) := by
+  intro w hno
+  unfold erhoehungUmHaelfte at hno ⊢
+  split at hno
+  · exact absurd (by simp [Verfeinerbar.Entschieden]) hno
+  · split at hno
+    · exact absurd (by simp [Verfeinerbar.Entschieden]) hno
+    · rename_i h1 h2
+      obtain ⟨y₁, y₂, h1', h2', he1, he2, hnv⟩ := exakt_wertung w hno
+      exact ⟨y₁, y₂, h1', h2', by simp [h1, h2, he1], by simp [h1, h2, he2], by simp [h1, h2, hnv]⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- **§ 5 Abs 2, Schnittstelle (`erhoehungUmHaelfte`):** Monotonie und Exaktheit in der Wertung `gerechtfertigt`. -/
+theorem erhoehungUmHaelfte_monoton_exakt (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) :
+    Monoton (erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen) ∧
+    Exakt (erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen) :=
+  ⟨erhoehungUmHaelfte_monoton beginnMinute samstagSonntagFeiertag verlangen,
+   erhoehungUmHaelfte_exakt beginnMinute samstagSonntagFeiertag verlangen⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- **§ 5 Abs 2, Vollständigkeit (`erhoehungUmHaelfte`):** Ist `gerechtfertigt` entschieden, ist auch das Ergebnis
+    entschieden. -/
+theorem erhoehungUmHaelfte_vollstaendig (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) :
+    Vollstaendig (erhoehungUmHaelfte beginnMinute samstagSonntagFeiertag verlangen) := by
+  intro w hw
+  unfold erhoehungUmHaelfte
+  split
+  · simp [Verfeinerbar.Entschieden]
+  · split
+    · simp [Verfeinerbar.Entschieden]
+    · exact hw
+
+open Grundlagen.WertungSchnittstelle in
+/-- Nicht-Leerheit von `erhoehungUmHaelfte_monoton_exakt` und `erhoehungUmHaelfte_vollstaendig`: um 18:00 Uhr ohne
+    Verlangen der Partei ist `.offen` offen und verfeinert zu `.ja` bzw. `.nein`, eine entschiedene Wertung (`.ja`)
+    liefert ein entschiedenes Ergebnis. -/
+example :
+    Verfeinerbar.Entschieden (Wertung.ja) ∧
+    Verfeinerbar.Entschieden (erhoehungUmHaelfte 1080 false false .ja) ∧
+    erhoehungUmHaelfte 1080 false false .offen = .offen ∧
+    erhoehungUmHaelfte 1080 false false .ja ≠ erhoehungUmHaelfte 1080 false false .nein := by
+  refine ⟨by simp [Verfeinerbar.Entschieden],
+    erhoehungUmHaelfte_vollstaendig 1080 false false .ja (by simp [Verfeinerbar.Entschieden]),
+    by decide, by decide⟩
+
 /-- Die um die Hälfte erhöhte Gebühr (§ 5 Abs 2, aufgerundet nach § 11) einer Amtshandlung, die allein vorgenommen wird. Im
     Zug eines Verlassenschaftsverfahrens gilt stattdessen § 21: zur Gebühr nach § 13 kommt die Hälfte der Gebühr der
     einzelnen Amtshandlung dazu (`zuschlag21`). -/
