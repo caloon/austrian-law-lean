@@ -72,6 +72,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **LStR 2002 Rz 912** (BMF-Findok, Fassung 26 ab 18. 12. 2025, GZ 2025-0.951.634; Abschnitt 13.2.1, Kapitelfassung ab 4. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/lstr-2002/rz-912`; Quelle: Bundesministerium für Finanzen, Findok): „Der Antrag auf Veranlagung kann innerhalb von fünf Jahren ab dem Ende des Veranlagungszeitraumes gestellt werden. Die Frist für die Antragstellung ist eine unerstreckbare gesetzliche Frist.“ Und: „Er führt zu keiner Bindung für spätere Jahre.“ Verhältnis zum modellierten Gesetz (§ 41 Abs 2 EStG 1988, `NOR40274881`; Wortlaut des Satzes 1 mit `--datum 2024-12-04` abgefragt, gleich dem heutigen): **deckt** die Frist von fünf Jahren ab dem Ende des Veranlagungszeitraums (`antrag_frist_beispiel`) und **ergänzt** die Einordnung als unerstreckbare Frist, die Form (Antrag mit der Erklärung zur ArbeitnehmerInnenveranlagung nach § 133 Abs. 2 BAO) und die fehlende Bindung für spätere Jahre. Das Modell rechnet nur in Kalenderjahren und lässt Verlängerungen des Fristendes (siehe „Nicht modelliert“) offen; dass die Frist nicht erstreckbar ist, widerspricht dem nicht.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §41" --gericht Vwgh` (54 Treffer) und

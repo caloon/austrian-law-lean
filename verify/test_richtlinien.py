@@ -347,10 +347,15 @@ class TestRegisterKonsistenz(unittest.TestCase):
         eintraege = richtlinien.lade_register(reg_pfad)
         erwartete_ids = [
             "bmf-findok/estr-2000/rz-2518b",
+            "bmf-findok/estr-2000/rz-3711",
+            "bmf-findok/estr-2000/rz-4102",
+            "bmf-findok/estr-2000/rz-4139k",
             "bmf-findok/estr-2000/rz-6103e",
+            "bmf-findok/estr-2000/rz-6178ab",
             "bmf-findok/estr-2000/rz-6225a",
             "bmf-findok/estr-2000/rz-6225b",
             "bmf-findok/estr-2000/rz-6231",
+            "bmf-findok/estr-2000/rz-6443a",
             "bmf-findok/estr-2000/rz-6620",
             "bmf-findok/estr-2000/rz-6632",
             "bmf-findok/estr-2000/rz-6633",
@@ -359,18 +364,28 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-6642",
             "bmf-findok/estr-2000/rz-6643",
             "bmf-findok/estr-2000/rz-6644",
+            "bmf-findok/estr-2000/rz-684",
             "bmf-findok/estr-2000/rz-7751",
             "bmf-findok/gebr-2025/rz-1346",
             "bmf-findok/gebr-2025/rz-1355",
             "bmf-findok/gebr-2025/rz-1492",
             "bmf-findok/gebr-2025/rz-435",
             "bmf-findok/gebr-2025/rz-440",
+            "bmf-findok/gebr-2025/rz-536",
             "bmf-findok/invfr-2018/rz-149",
             "bmf-findok/invfr-2018/rz-154",
+            "bmf-findok/kfzbstr-2021/rz-1419",
+            "bmf-findok/kfzbstr-2021/rz-1420",
+            "bmf-findok/kfzbstr-2021/rz-1427",
+            "bmf-findok/kfzbstr-2021/rz-665",
+            "bmf-findok/kfzbstr-2021/rz-926",
             "bmf-findok/kstr-2013/rz-1514",
             "bmf-findok/kstr-2013/rz-1563",
             "bmf-findok/kstr-2013/rz-1567",
             "bmf-findok/kstr-2013/rz-399",
+            "bmf-findok/lrl-2012/rz-58",
+            "bmf-findok/lrl-2012/rz-77",
+            "bmf-findok/lrl-2012/rz-90a",
             "bmf-findok/lstr-2002/rz-1057",
             "bmf-findok/lstr-2002/rz-250",
             "bmf-findok/lstr-2002/rz-320",
@@ -378,24 +393,35 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/lstr-2002/rz-596",
             "bmf-findok/lstr-2002/rz-602",
             "bmf-findok/lstr-2002/rz-769",
+            "bmf-findok/lstr-2002/rz-912",
             "bmf-findok/pv-erlass/rz-14",
             "bmf-findok/pv-erlass/rz-15",
             "bmf-findok/rae/rz-224",
             "bmf-findok/rae/rz-232",
             "bmf-findok/rae/rz-240",
             "bmf-findok/rae/rz-291",
+            "bmf-findok/stiftr-2009/rz-20",
+            "bmf-findok/stiftr-2009/rz-312",
+            "bmf-findok/stiftr-2009/rz-317",
+            "bmf-findok/stiftr-2009/rz-327",
             "bmf-findok/umgrstr-2002/rz-1055",
             "bmf-findok/umgrstr-2002/rz-1334",
+            "bmf-findok/umgrstr-2002/rz-1737",
             "bmf-findok/umgrstr-2002/rz-213",
             "bmf-findok/umgrstr-2002/rz-494",
             "bmf-findok/umgrstr-2002/rz-774",
             "bmf-findok/umgrstr-2002/rz-775",
+            "bmf-findok/ustr-2000/rz-1625",
             "bmf-findok/ustr-2000/rz-1819",
             "bmf-findok/ustr-2000/rz-1828",
             "bmf-findok/ustr-2000/rz-1875",
             "bmf-findok/ustr-2000/rz-899a",
             "bmf-findok/ustr-2000/rz-995",
             "bmf-findok/ustr-2000/rz-996",
+            "bmf-findok/vereinsr-2001/rz-106",
+            "bmf-findok/vereinsr-2001/rz-108",
+            "bmf-findok/vereinsr-2001/rz-115",
+            "bmf-findok/vereinsr-2001/rz-2",
         ]
         self.assertEqual([e["id"] for e in eintraege], erwartete_ids)
 
@@ -403,12 +429,16 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "EStR 2000",
             "GebR 2025",
             "InvFR 2018",
+            "KfzBStR 2021",
             "KStR 2013",
+            "LRL 2012",
             "LStR 2002",
             "PV-Erlass",
             "RAE",
+            "StiftR 2009",
             "UmgrStR 2002",
             "UStR 2000",
+            "VereinsR 2001",
         }
         iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
         hash_re = re.compile(r"^sha256:[0-9a-f]{64}$")
@@ -942,6 +972,33 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             ],
         )
 
+    def test_finde_fundstellen_lrl_vereinsr_stiftr_kfzbstr(self) -> None:
+        """LRL 2012, VereinsR 2001, StiftR 2009 und KfzBStR 2021 samt Aliasen werden erkannt."""
+        kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
+        text = (
+            "-- LRL 2012 Rz 58 und LRL Rz 77; Liebhabereirichtlinien 2012 Rz 90a\n"
+            "-- VereinsR 2001 Rz 2, VereinsR Rz 106; nach Rz 108 der Vereinsrichtlinien 2001\n"
+            "-- StiftR 2009 Rz 20 und StiftR Rz 327; Stiftungsrichtlinien 2009 Rz 312\n"
+            "-- KfzBStR 2021 Rz 665, KfzBStR Rz 926; Kraftfahrzeugbesteuerungsrichtlinien 2021 Rz 1419\n"
+        )
+        self.assertEqual(
+            richtlinien_gate.finde_fundstellen(text, kuerzel),
+            [
+                ("KfzBStR 2021", "1419"),
+                ("KfzBStR 2021", "665"),
+                ("KfzBStR 2021", "926"),
+                ("LRL 2012", "58"),
+                ("LRL 2012", "77"),
+                ("LRL 2012", "90a"),
+                ("StiftR 2009", "20"),
+                ("StiftR 2009", "312"),
+                ("StiftR 2009", "327"),
+                ("VereinsR 2001", "106"),
+                ("VereinsR 2001", "108"),
+                ("VereinsR 2001", "2"),
+            ],
+        )
+
 
 class TestZitateRichtlinienOffline(unittest.TestCase):
     def test_zitate_prueft_gegen_register_wortlaut_und_register_id(self) -> None:
@@ -1068,13 +1125,13 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 50)
+        self.assertEqual(len(register["bmf-findok"]), 76)
 
         # Gruppen-Übersichtstabelle
         self.assertIn("[BMF-Richtlinien (Findok)](richtlinien/bmf.html)", uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("| 50 |", uebersicht_md)
+        self.assertIn("| 76 |", uebersicht_md)
         self.assertIn("2026-12-14", uebersicht_md)
 
         nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
@@ -1084,12 +1141,16 @@ class TestRichtlinienWebseite(unittest.TestCase):
                 "richtlinien/bmf-estr-2000.html",
                 "richtlinien/bmf-gebr-2025.html",
                 "richtlinien/bmf-invfr-2018.html",
+                "richtlinien/bmf-kfzbstr-2021.html",
                 "richtlinien/bmf-kstr-2013.html",
+                "richtlinien/bmf-lrl-2012.html",
                 "richtlinien/bmf-lstr-2002.html",
                 "richtlinien/bmf-pv-erlass.html",
                 "richtlinien/bmf-rae.html",
+                "richtlinien/bmf-stiftr-2009.html",
                 "richtlinien/bmf-umgrstr-2002.html",
                 "richtlinien/bmf-ustr-2000.html",
+                "richtlinien/bmf-vereinsr-2001.html",
                 "richtlinien/bmf.html",
             ],
         )

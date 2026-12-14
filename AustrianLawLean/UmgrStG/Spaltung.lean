@@ -22,6 +22,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **UmgrStR 2002 Rz 1737** (BMF-Findok, Fassung 15 ab 16. 12. 2025, GZ 2025-0.981.373; Abschnitt 6.5.3.3, Kapitelfassung ab 16. 12. 2025; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/umgrstr-2002/rz-1737`; Quelle: Bundesministerium für Finanzen, Findok): „Eine Zuzahlung ist nicht wesentlich, solange sie ein Drittel des gemeinen Wertes, somit des Verkehrswertes, der vom Zuzahlungsempfänger erhaltenen Anteile nicht übersteigt.“ Und, zur wesentlichen Zuzahlung: „als der Anteilstausch von einer verhältniswahrenden Spaltung abweicht (anteilige Tauschbesteuerung)“. Verhältnis zum modellierten Gesetz (§ 37 Abs 2 und 4 UmgrStG, `NOR40254350`): **deckt** die Drittelgrenze und die Behandlung der nicht wesentlichen Zuzahlung (Veräußerungsentgelt beim Empfänger, zusätzliche Anschaffungskosten beim Zahlenden; `zuzahlung_drittel`) und **ergänzt** drei Punkte: Die Zuzahlung selbst zählt nicht zur Bemessungsgrundlage der Drittelgrenze; eine Zuzahlung eines Dritten, der nicht Anteilsinhaber ist, macht den Anteilstausch unabhängig von ihrer Höhe zum Tausch außerhalb des Art VI UmgrStG (das Gesetz regelt nur Zuzahlungen „von Anteilsinhabern“); bei wesentlicher Zuzahlung ist der Tausch nur anteilig zu besteuern. Das konkretisiert die Lesart des Modells zur wesentlichen Zuzahlung (Tausch mit Gewinnverwirklichung, in den Annahmen) um den Umfang; die Rechtsfolgen der Tauschbesteuerung sind nicht modelliert.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §32"` und `"UmgrStG §37"` (Vwgh): jeweils kein Treffer, also kein Rechtssatz, auf den sich das Modell stützt. Die Rechtssätze zum Einbringungsvorgang gelten über
