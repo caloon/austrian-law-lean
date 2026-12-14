@@ -8690,6 +8690,20 @@
       "notiz": "Abs 2w (Inkrafttreten und Übergang)"
     },
     {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12049298",
+      "hash": "sha256:a0663b9e689774e1e555303d61c1d33af3815b14b65f2174e416c816b0381715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ],
+      "notiz": "Abs 2 Z 1 zitiert (Gleichstellung von Baurechten mit Grundstücken)"
+    },
+    {
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
       "art": "§",
@@ -31803,6 +31817,20 @@
         "AustrianLawLean/GebG/Eingaben.lean"
       ],
       "notiz": "Abs 1 Z 1: Gebührenschuldner bei Eingaben und Beilagen"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40105812",
+      "hash": "sha256:9729370ce4d3f85789350cdec7dac5155878c8f1888568de0178b6c9a95abc5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ],
+      "notiz": "Abs 3 zitiert (Ausnahme für Rechtsgeschäfte unter dem GrEStG)"
     },
     {
       "kurz": "AVG 1991",
@@ -76593,6 +76621,17 @@
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
       ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2019160163_20191009L02@2026-12-14"
+      ],
+      "norm": "GGG 1984 §26 Abs3 Z2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ],
+      "notiz": "1 Treffer: VwGH 9. 10. 2019, Ra 2019/16/0163 (ECLI:AT:VWGH:2019:RA2019160163.L03; Bewertung des Bauzinses nach § 15 Abs 1 BewG 1955 mit dem 18-fachen statt § 17 BauRG)"
     },
     {
       "gesichtet": [],

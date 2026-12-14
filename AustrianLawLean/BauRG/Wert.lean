@@ -49,9 +49,31 @@ Grunderwerbsteuer (keiner der vier nennt das BauRG in seinen Normen):
   wiederkehrenden, auf bestimmte Zeit beschränkten Bauzinses“.
 * **VwGH 2005/16/0276**, 23. 2. 2006 (ECLI:AT:VWGH:2006:2005160276.X04, Rechtssatz zum GrEStG 1987): ein Bauzins von 1 Euro
   im Jahr war keine Gegenleistung für die Grunderwerbsteuer.
+* **VwGH Ra 2019/16/0163**, 9. 10. 2019 (ECLI:AT:VWGH:2019:RA2019160163.L03, Dokumentnummer JWR_2019160163_20191009L02,
+  Normen: BewG 1955 § 15 Abs 1, GGG 1984 § 26 Abs 3 Z 2; abgefragt am 14. 12. 2026): „Der Wert der Gegenleistung bei
+  Einräumung eines Baurechtes für die Zeit von 30 Jahren gegen Leistung eines jährlichen Bauzinses ist mit dem 18-fachen des
+  Jahreswertes des Bauzinses zu ermitteln (vgl. VwGH 26.4.2018, Ra 2018/16/0047).“
 
-Der VwGH bewertete den Bauzins für die Grunderwerbsteuer also nach dem Bewertungsgesetz (der Rechtssatz zu 82/16/0047 endet beim 18fachen der Jahresleistung, nicht beim Zehn- oder Fünfzehnfachen des § 17), ohne § 17 zu nennen. Ob und wie die §§ 16 bis 18 heute noch eine Gebühr
-bemessen, sagt keine der Entscheidungen; das Modell rechnet nur den Wortlaut (Nicht modelliert).
+**Einordnung im geltenden Abgaben- und Gebührenrecht:** Die §§ 15 bis 18 BauRG gelten formell unverändert seit
+15. Juni 1912 und knüpften an die damalige Immobiliargebühr nach dem Gebührengesetz vom 9. Februar 1850, RGBl. Nr. 50 an
+(in § 16 letzter Satz ausdrücklich genannt: „die Anwendung der in den §§ 50 ff. des Gesetzes vom 9. Februar 1850,
+R. G. Bl. Nr. 50, angeführten Arten der Bewertung“). In den drei heutigen Hauptregimen greifen sie nach den geprüften
+Quellen nicht:
+
+* **Grunderwerbsteuer (GrEStG 1987):** Nach § 2 Abs 2 Z 1 GrEStG 1987 (NOR12049298) gilt: „Den Grundstücken stehen
+  gleich: 1. Baurechte“. Der VwGH bewertet die Bauzinsverpflichtung nach § 15 Abs 1 BewG 1955 (gedeckelt mit dem
+  18-fachen der Jahresleistung, VwGH 82/16/0047), ohne § 17 BauRG (Zehn- oder Fünfzehnfaches) zu nennen.
+* **Rechtsgeschäftsgebühren (GebG 1957):** Nach § 15 Abs 3 GebG 1957 (NOR40105812) gilt: „Rechtsgeschäfte, die unter
+  das Erbschafts- und Schenkungssteuergesetz, Grunderwerbsteuergesetz, Kapitalverkehrsteuergesetz (I. Teil
+  Gesellschaftsteuer und II. Teil Wertpapiersteuer) oder Versicherungssteuergesetz fallen, sind von der Gebührenpflicht
+  ausgenommen“. Soweit Einräumung oder Übertragung des Baurechts dem GrEStG unterliegen, greifen Rechtsgeschäftsgebühren
+  nach dem GebG 1957 nicht.
+* **Grundbuchseintragungsgebühr (GGG 1984):** Auch bei der Gerichtsgebühr nach § 26 Abs 3 Z 2 GGG ermittelt der VwGH
+  bei einer Baurechtsdauer von 30 Jahren den Wert der Gegenleistung mit dem 18-fachen des jährlichen Bauzinses nach
+  § 15 Abs 1 BewG 1955 (VwGH Ra 2019/16/0163, vgl. Ra 2018/16/0047) statt mit dem Zehnfachen des § 17 Z 2 BauRG.
+
+Das Modell rechnet daher den formell unverändert im RIS stehenden Wortlaut der §§ 16 bis 18 BauRG; ob in einem
+sonstigen Randbereich noch eine Abgabe oder Gebühr an diese Vorschriften anknüpft, ist offen.
 
 ## Befunde
 
@@ -76,8 +98,8 @@ bemessen, sagt keine der Entscheidungen; das Modell rechnet nur den Wortlaut (Ni
 
 * Die „allgemeinen Vorschriften der Gebührengesetze“ für den Gesamtwert der Liegenschaft (der Gesamtwert ist eine Eingabe in
   Cent); § 16 letzter Satz (andere Bewertungsarten nach dem Gesetz vom 9. Februar 1850, RGBl. Nr. 50), § 19 (Begünstigungen
-  gemeinnütziger Bauvereinigungen, Verordnung), die Frage, welche Gebühr oder Steuer die Werte heute bemisst (Verhältnis zum
-  Grunderwerbsteuergesetz und zum Gebührengesetz), und das Gebührenäquivalent.
+  gemeinnütziger Bauvereinigungen, Verordnung), die Abgabenbemessung nach GrEStG 1987, GebG 1957 und GGG 1984 (siehe oben
+  unter Rechtsprechung und Einordnung) sowie das historische Gebührenäquivalent.
 * Der Bauzins in einem Zeitraum von weniger als zehn Jahren (§ 17 Z 1): Die Summe der „bedungenen Bauzinse“ ist Eingabe, das
   Gesetz sagt nichts über Teiljahre.
 * Der Zeitpunkt, der „für die Bemessung der Gebühr maßgebend“ ist; die Restdauer geht in ganzen Monaten ein. Für § 17 kippt das
