@@ -75376,7 +75376,7 @@
       "dateien": [
         "AustrianLawLean/EMRK/Freiheit.lean"
       ],
-      "notiz": "RS0037896, RS0050017 (Art 5 Abs 5 EMRK: Anspruch auf Schadenersatz ohne Verschulden)"
+      "notiz": "RS0037896, RS0050017 (Art 5 Abs 5 EMRK: Schadenersatz ohne Verschulden); EGMR/OGH RS0127935, RS0128084, RS0117311, RS0119882 (Freiheitsentziehung vs. Freiheitsbeschränkung), RS0122443, RS0122442 (Katalog/lit f), RS0122329, RS0126710, RS0134269, RS0121851 (Abs 3); VwGH Ra 2025/21/0082, Ra 2020/21/0378, Ra 2020/21/0492"
     },
     {
       "gesichtet": [],
@@ -75454,7 +75454,7 @@
         "AustrianLawLean/EMRK/FairesVerfahren.lean",
         "AustrianLawLean/Fragen/FairesVerfahren.lean"
       ],
-      "notiz": "VfGH G1743/2023 (Verfahrensdauer, keine feste Zahl), B4/01, B304/04, G407/2016, G299/2022: Katalog der Garantien, Öffentlichkeit, Frist"
+      "notiz": "VfGH G1743/2023 (Verfahrensdauer, keine feste Zahl), B4/01, B304/04, G407/2016, G299/2022, B413/2013 (Engel-Kriterien): Katalog der Garantien, Öffentlichkeit, Frist"
     },
     {
       "gesichtet": [],
@@ -75493,7 +75493,7 @@
         "AustrianLawLean/Praxisfaelle/Doppelverfolgung.lean",
         "AustrianLawLean/Fragen/FairesVerfahren.lean"
       ],
-      "notiz": "VfGH E3995/2024 (Praxisfall 21), E2917/2020 (endgültig), E507/2017, E1698/2017 (komplementäre Verfahren), G9/96 und G275/96 (Erklärung Österreichs ungültig), G45/2025 (zivilrechtlicher Charakter), G609/2023"
+      "notiz": "VfGH E3995/2024 (Praxisfall 21), E2917/2020 (endgültig), E507/2017, E1698/2017 (komplementäre Verfahren), G9/96 (Gradinger) und G275/96 (Erklärung Österreichs ungültig), B559/08 (Zolotukhin), G45/2025 (zivilrechtlicher Charakter), G609/2023"
     },
     {
       "gesichtet": [],
@@ -76603,6 +76603,15 @@
     },
     {
       "gesichtet": [],
+      "norm": "GGG §24 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ],
+      "notiz": "RS0135467 (OGH 2 Ob 67/25d, 3. 6. 2025): analoge Anwendung des § 24 Abs 2 GGG auf den Regress von Gerichtskommissionsgebühren"
+    },
+    {
+      "gesichtet": [],
       "norm": "BauRG §4",
       "gericht": "Justiz",
       "dateien": [
@@ -76671,6 +76680,24 @@
         "AustrianLawLean/TNG/Zahlung.lean"
       ],
       "notiz": "RS0115410 (6Ob104/01i), RS0111258 (8Ob286/98m)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "7.ZPMRK Art4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "EGMR / OGH (RIS-Justiz): RS0127286 (Zolotukhin, Bsw14939/03), RS0133161 und RS0133197 (A und B gegen Norwegen, Bsw24130/11), RS0124159"
+    },
+    {
+      "gesichtet": [],
+      "norm": "4.ZPMRK Art4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "EGMR (RIS-Justiz): RS0125331 (Čonka gegen Belgien, Bsw51564/99), RS0129577 und RS0129578 (Hirsi Jamaa gegen Italien, Bsw27765/09), RS0131176, RS0132395"
     }
   ],
   "abdeckung": [
