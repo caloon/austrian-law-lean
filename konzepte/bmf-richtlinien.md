@@ -1,6 +1,7 @@
 # Richtlinien und Erlässe im Projekt: Machbarkeits- und Konzeptbericht (BMF-Findok als erste Gruppe)
 
-> **Stand der Entscheidungen (13. Dezember 2026):** Umgesetzt ist noch nichts (R1 bis R4 stehen in der Warteschlange von `PLAN.md`).
+> **Stand der Umsetzung (14. Dezember 2026):** R1 (Werkzeug, Register, Gate), R2 (Webseite „Richtlinien“) und R3 (`Grundlagen/Richtlinie.lean`, Anwendung auf geerbte Wohnung, Wertpapiere und Wegzug samt Fragen) sind umgesetzt; das Register hat 22 Stellen aus fünf Richtlinien. Offen sind weitere Richtlinien und Randzahlen, die `--xml`-Gegenprobe und weitere Fragen zur Verwaltungspraxis.
+> **Stand der Entscheidungen (13. Dezember 2026):**
 > Entschieden: Die Richtlinien kommen als eigene, gekennzeichnete Ebene auf eine Seite „Richtlinien“, die BMF-Findok ist darauf eine Unterseite
 > (weitere Gruppen sollen ohne Umbau dazukommen). Lizenz: Der Datensatz „Finanzdokumentation (Findok)“ auf data.gv.at (alle sechs Verteilungen CC0 1.0,
 > geprüft am 12. 12. 2026) trägt die Nutzung; die Namensnennung „Quelle: Bundesministerium für Finanzen, Findok“ geben wir trotzdem an. Die in Abschnitt 5f
