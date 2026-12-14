@@ -67181,6 +67181,526 @@
       "dateien": [
         "AustrianLawLean/IVFFondsG/Anspruch.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "939",
+      "dokumentnummer": "NOR12018665",
+      "hash": "sha256:cea91c97cfb6a27ce0c4de47a4cebe34e2f8155e2ecaed2171b8a9641f5e7dfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "940",
+      "dokumentnummer": "NOR12018666",
+      "hash": "sha256:298c7a83c4201cd404ff847302d10eb80891e83842817b8264827365275e5fd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "941",
+      "dokumentnummer": "NOR12018667",
+      "hash": "sha256:e84af95c72ac5e9e89ea8ddf03867ae2f16725646e136fb9f8ffd9ed26933b03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "942",
+      "dokumentnummer": "NOR12018668",
+      "hash": "sha256:f419bc9b3279ef663a1bc0eb3e9f2acea35e86e29a05f5bbdc21c5420d5a52af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "943",
+      "dokumentnummer": "NOR12018669",
+      "hash": "sha256:45f27ffd25a3e653271a3108c3e4632796a17decd2a9c8187c48132aa7b86dd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "944",
+      "dokumentnummer": "NOR12018670",
+      "hash": "sha256:6c732da74fc77a5f045a661df0a35f347e817dbb830d88b2a5e66507e770e650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "945",
+      "dokumentnummer": "NOR12018671",
+      "hash": "sha256:5d581572f86025cfc6292ad389c879bbe5a772d22331033f5da1f4a7074a48e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "946",
+      "dokumentnummer": "NOR12018672",
+      "hash": "sha256:be00a8a4daa8e83cf01e8e833576d660ab9d1e0f7bfa50d85251fc19d1bb8a8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "947",
+      "dokumentnummer": "NOR12018673",
+      "hash": "sha256:3678a3d93dd91cd31085d0985b37b8d6c562329f7786ea79b3bff4f9c21f4f83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "950",
+      "dokumentnummer": "NOR12018676",
+      "hash": "sha256:ede501b55c58c21fc35cd32e4898441b4f3efe1013fdd3fede9de6ce6bf413b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "953",
+      "dokumentnummer": "NOR12018679",
+      "hash": "sha256:0bae9fc53e5876ef98e0c55e9c054744c901ec15cf47f8c5363c64ea83af7103",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "954",
+      "dokumentnummer": "NOR12018680",
+      "hash": "sha256:015a19e2998046616e6912f6bd0cc93dabebe1d31c4bbe9f21f4a65b0ff4c179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "955",
+      "dokumentnummer": "NOR12018681",
+      "hash": "sha256:c21e242df6585d0fbac339e0d33bc8405e8f0f84247efb467ab6164a50ee73b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "957",
+      "dokumentnummer": "NOR12018683",
+      "hash": "sha256:11765a567b21c11bab5bb4aeefa3a79ed3e4141654de547684da2943929470f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "958",
+      "dokumentnummer": "NOR12018684",
+      "hash": "sha256:ecb4663d55f8394ed9038458ad1ab0ac3f005e1740ba02f24e67f03e648e6b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "959",
+      "dokumentnummer": "NOR12018685",
+      "hash": "sha256:c4c84c513e6c69d2f10f35d9f3a68fcc825d17439e49b95f7fc83b93a747bcb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "960",
+      "dokumentnummer": "NOR12018686",
+      "hash": "sha256:e3b328451eb08b49d10b1fe6dd6c19c7ad8ab759c1eab4974a0df17c9ebd5f86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "968",
+      "dokumentnummer": "NOR12018694",
+      "hash": "sha256:0faffdaae2c7f6424c57597f6154a22fa2f89c37e7e10c6483a01ae927325bc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "969",
+      "dokumentnummer": "NOR12018695",
+      "hash": "sha256:af989e141520e29681935214ee734383cd56eb8592333ae7368ed4fc799b3828",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "961",
+      "dokumentnummer": "NOR12018687",
+      "hash": "sha256:8ce72fd41ed1c52bf1670de421e3a23f5b6c147a8f275d55e262e8f6b75b38dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "962",
+      "dokumentnummer": "NOR12018688",
+      "hash": "sha256:c3c58d2d12d7b1a80cbb156a1f316540c609b674ed33603521e51b912ae2581a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "963",
+      "dokumentnummer": "NOR12018689",
+      "hash": "sha256:907965e47ae7ad3d764bd942691bf285c89742e49eb664a4ef90fab372414204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "964",
+      "dokumentnummer": "NOR12018690",
+      "hash": "sha256:903b68016eba8d6c0ab04b06fad0f9688af5608dd03c477e8209c5912af61fa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "965",
+      "dokumentnummer": "NOR12018691",
+      "hash": "sha256:19f120ae31bd19a71274514fd9410b5595c7c885d07414a74935045cf1de1a5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "966",
+      "dokumentnummer": "NOR12018692",
+      "hash": "sha256:79fcbe3389866497b292436a4dd9cb1cb69fdbcf183706ef7d739d3cd1941140",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "967",
+      "dokumentnummer": "NOR12018693",
+      "hash": "sha256:2f2a31dcaebfdb61f4b93cd67094738b7230a60ee2494044108b7d7e90b0d3a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "970",
+      "dokumentnummer": "NOR12018696",
+      "hash": "sha256:ff277bffa1c6729f6a92a315f560f107b25bca95ee72a947a4ff02c6dd4a4fc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "970a",
+      "dokumentnummer": "NOR40021285",
+      "hash": "sha256:7c70b1e77df9034ee7286400fd7d66028820db5ebdb8cbf66dbe7c63c5f65365",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "970b",
+      "dokumentnummer": "NOR12018698",
+      "hash": "sha256:2d8c5d13de54c0f66f2ec5880e824aa170809355b73c49add25503da5bb3ea83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "970c",
+      "dokumentnummer": "NOR12018699",
+      "hash": "sha256:590af1419663d723cae73f67dd3c53bd2843a316855ea3602424ada0f189de87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "971",
+      "dokumentnummer": "NOR12018700",
+      "hash": "sha256:9b9ab12c29a041de0ddb66e957a12eeed517378faac2a17265d1bdd6c2ab9c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "972",
+      "dokumentnummer": "NOR12018701",
+      "hash": "sha256:296f63df87e5cbff690308d5c0d5a08c0976da76b700dab06658c99c78b2aebd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "973",
+      "dokumentnummer": "NOR12018702",
+      "hash": "sha256:6082f7b96873fd3a91fbdcf9ce7a4d74b49a6a05835cf93ff47b91fb873dfe54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "974",
+      "dokumentnummer": "NOR12018703",
+      "hash": "sha256:04c1ac0ab9e1cb8cf3d9689f548f0294b96168902fd62b3d26335111ac5ce3b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "975",
+      "dokumentnummer": "NOR12018704",
+      "hash": "sha256:3e04a68d4568366a2a9fd47612b529542853792e3c7766d02480a4b439fd182f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "976",
+      "dokumentnummer": "NOR12018705",
+      "hash": "sha256:e9acbd9e63dc8c547881fb4e8e3ddf101843f47d8f69905f2c78aa43f2e4c99f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "977",
+      "dokumentnummer": "NOR12018706",
+      "hash": "sha256:d4e896cd6ae374c7daabd929ce62c6555d1c6823453afaf0d14a7f61963da132",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "978",
+      "dokumentnummer": "NOR12018707",
+      "hash": "sha256:f3575fe370dcc393e8d2eec4c549026a51d1647697da28f940d6f755066d28e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "979",
+      "dokumentnummer": "NOR12018708",
+      "hash": "sha256:20a40686bc13b43216202d01a44524c60e99d169a0e400589b62bb5739664891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "980",
+      "dokumentnummer": "NOR12018709",
+      "hash": "sha256:06316be9a68998f7763db61a3c86bb3a734124b3bc3d3fefe8c64de5a496e0e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -79716,6 +80236,326 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §939",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §940",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §941",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §942",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §943",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §944",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §945",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §946",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §947",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §950",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §953",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §954",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §955",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungRueckforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §957",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §958",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §959",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §960",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §968",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §969",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwahrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §961",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §962",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §963",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §964",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §965",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §966",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §967",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwahrungHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §970",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §970a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §970b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §970c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gastaufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §971",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §972",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §973",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §974",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §975",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §976",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §977",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §978",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §979",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §980",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leihvertrag.lean"
       ]
     }
   ],

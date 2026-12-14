@@ -1595,3 +1595,9 @@ import AustrianLawLean.ABGB.Vertragsform
 import AustrianLawLean.ABGB.Teilschuld
 import AustrianLawLean.ABGB.Solidarschuld
 import AustrianLawLean.ABGB.Verweisnormen
+import AustrianLawLean.ABGB.Gastaufnahme
+import AustrianLawLean.ABGB.Leihvertrag
+import AustrianLawLean.ABGB.Schenkung
+import AustrianLawLean.ABGB.SchenkungRueckforderung
+import AustrianLawLean.ABGB.Verwahrung
+import AustrianLawLean.ABGB.VerwahrungHaftung
