@@ -1,0 +1,12 @@
+# Review PR #1071 (Fachhochschulgesetz, Studentenheimgesetz, Tiroler Schischulgesetz, 15. 12. 2026)
+
+`caterpillr` (vertrauter Committer) formalisiert drei Gebiete: das Fachhochschulgesetz (Studienbeitrag, Zugang, Anerkennung, Prüfungen: `FHG/Beitrag`, `FHG/Zugang`, `FHG/Anerkennung`, `FHG/Pruefungen`, `Faelle/Fachhochschulstudium`), das Studentenheimgesetz (Vertragsdauer, Verlängerung, Kündigung, Heimvertretung, Kaution: `StudHG/Vertrag`, `StudHG/Verlaengerung`, `StudHG/Heimbetrieb`) und das Tiroler Schischulgesetz 1995 (Bewilligung, Betrieb, Lehrkräfte, Vorbehalte: `TSchischG/*`); dazu `Fragen/Fachhochschule`, `Fragen/Studentenheim`, `Fragen/Schischulen`. 4 501 Zeilen, 25 Dateien. Eigene Berichte des Autors liegen bei (`reviews/2026-12-13-*` und `reviews/2026-12-14-bildung-fhg-studhg-schischulen-*`).
+
+## Eigene Prüfung
+* **Gate:** alle 15 Schritte grün (nach dem Merge mit `main`; Konflikt in `stand.json` per Dreiwege-Merge gelöst, `AustrianLawLean.lean` und `site/module.md` ohne Konflikt).
+* **Gesetzestext am RIS** (Abfrage am 15. 12. 2026 mit `tools/ris.py`, Landesrecht mit `--land Tirol`): FHG § 2 Abs 2 (Studienbeitrag höchstens 363,36 Euro je Semester, Drittstaaten nur kostendeckend), FHG § 12 Abs 3 (60 ECTS Prüfungen, 60 ECTS Kompetenzen, insgesamt höchstens 90), StudHG § 5a (12 Monate, 24 Monate für Studienanfänger auf Verlangen, Verlängerung um 12 Monate) und § 12 (Kündigung zum Ablauf des nächstfolgenden Kalendermonats, Semesterfristen 30. November und 30. April, Rückstand von mindestens zwei Monaten), Tiroler Schischulgesetz § 8 Abs 1 und 4 (Betriebszeit 15. Dezember bis 20. März, Gruppe höchstens zwölf, kurzfristig um höchstens drei mehr) stimmen mit den Zahlen der Module überein.
+* **Mutationstests auf Kopien** (3, alle abgelehnt): Höchstbetrag 36337 statt 36336 Cent (4 Fehler), Gruppengröße 13 statt 12 (7 Fehler), Grenze der Heimvertretung `< 30` statt `≤ 30` (1 Fehler).
+* **Nicht geprüft:** die übrigen Paragraphen (StudHG §§ 6 bis 8, 14, 15, 17a, Tiroler Schischulgesetz §§ 1 bis 3, 5, 9 bis 11a, 18 bis 57) Satz für Satz am RIS, die Fragen-Dateien und die Lesarten des Autors.
+
+## Grenzen
+* Die Lesarten des Autors (Zählung der „12 Monate“, Fristende nach dem Folgemonat, Wertungen bei „zwingenden Gründen“) sind in den Modulen gekennzeichnet und nicht entschieden. Zu StudHG § 12 und § 1117 ABGB nennt das Modul OGH RS0133964; ich habe das nicht nachgeprüft.
