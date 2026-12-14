@@ -832,7 +832,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "wert",
+      "norm": "§ 30 Abs 4 EStG",
+      "hinweis": "Richtlinie: pauschale Anschaffungskosten 86 % (Umwidmung ab 1. 1. 1988: 40 %); Gesetz seit 30. 7. 2026: 80 % (Z 2) und 30 % (Z 1); bis 29. 7. 2026 86 % und 40 %.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/estr-2000/rz-6682",
@@ -3016,7 +3022,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/PSG/Grunderwerb.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "regel",
+      "norm": "§ 1 Abs 6 Z 5 StiftEG; § 7 Abs 2 GrEStG",
+      "hinweis": "Richtlinie (2009): Grundstücksübertragungen, die unter das StiftEG fallen, sind von der Grunderwerbsteuer zur Gänze ausgenommen; Gesetz seit 1. 1. 2012: Grundstückszuwendungen sind nach dem StiftEG steuerfrei, es fällt Grunderwerbsteuer an, erhöht um 3,5 % des Unterschiedsbetrags (Stiftungseingangssteueräquivalent).",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/umgrstr-2002/rz-1055",
