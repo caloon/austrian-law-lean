@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prüft die Größe jeder Seite der Webseite (AGENTS.md 3b, #918): neue Seiten höchstens 60 KB, die bekannten großen Seiten
+# Prüft die Größe jeder Seite der Webseite (AGENTS.md 3b, #918): neue Seiten höchstens 100 KB, die bekannten großen Seiten
 # (verify/seitengroesse.json) dürfen nur schrumpfen. Baut dazu die Seiten wie verify/check_links.sh (mit API-Index und den
 # Schnappschüssen der Prüfungsseiten, ohne API-Dokumentation und Deklarationskarte), damit lokal und in docs.yml dieselben Größen
 # herauskommen, und ruft verify/check_seitengroesse.py auf. Voraussetzung: `lake build AustrianLawLean` ist durch.

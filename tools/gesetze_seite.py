@@ -12,7 +12,7 @@ Quellen (alles offline, nur Standardbibliothek):
 Erzeugt werden: die Karten und die Tabelle für `site/gesetze.md`, je Gesetz mit Detailseite eine Seite
 `gesetze/<kürzel>.html` (Gliederung mit Anteilsbalken) und je Einheit der Gliederung (Teil, Hauptstück, Abschnitt;
 große Einheiten werden weiter geteilt) eine Seite `gesetze/<kürzel>/<name>.html` mit der Tabelle aller Paragraphen,
-dazu `gesetze/alle-<n>.html` mit der Tabelle aller Gesetze im Modell. Jede Seite bleibt unter 60 KB (AGENTS.md 3b).
+dazu `gesetze/alle-<n>.html` mit der Tabelle aller Gesetze im Modell. Jede Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
 
 Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt):
 
@@ -36,7 +36,7 @@ import gesetze_gliederung as gg  # noqa: E402
 from umfang_karte import farbe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SEITEN_GRENZE = 46000   # Byte je Seite für Tabellenzeilen (die Seite selbst muss unter 61 440 Byte bleiben)
+SEITEN_GRENZE = 46000   # Byte je Seite für Tabellenzeilen (die Seite selbst bleibt so unter 60 KB, Grenze nach AGENTS.md 3b: 100 KB)
 TEILEN_AB = 22000       # eine Einheit mit Untereinheiten wird schon darüber geteilt (je Hauptstück oder Abschnitt eine Seite)
 KOPF_MAX = 8            # so viele Zeilen vor der ersten Untereinheit hängen an der ersten Seite
 RIS_GESETZ = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage={kreis}&Gesetzesnummer={nr}"

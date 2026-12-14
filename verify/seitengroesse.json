@@ -1,17 +1,10 @@
 {
- "hinweis": "Ausnahmeliste des Größenwächters verify/check_seitengroesse.py (AGENTS.md 3b, #918): Seiten der Webseite über 60 KB (61 440 Byte) mit ihrer Größe in Byte (Stand 12. 12. 2026, Bau wie verify/check_seitengroesse.sh). Ratchet: nur schrumpfen, keine neue Seite aufnehmen. Seiten unter \"wachsend\" (Sitzungsprotokolle wie plan.html) dürfen bis zu einer Obergrenze wachsen; die Obergrenze hebt nur ein Mensch oder Agent von Hand an, mit Begründung. Neu schreiben (nur Senken): verify/check_seitengroesse.sh --aktualisieren. Einmalig angehoben am 13. 12. 2026: Navigationseintrag „Einordnung“ in jeder Seite (47 bis 53 Byte). Einmalig angehoben am 14. 12. 2026: Navigationseintrag „Richtlinien“ in jeder Seite (netto 37 bis 40 Byte nach Kürzung „Praxisfälle“ -> „Praxis“).",
+ "hinweis": "Ausnahmeliste des Größenwächters verify/check_seitengroesse.py (AGENTS.md 3b, #918): Seiten der Webseite über 100 KB (102 400 Byte; bis 14. 12. 2026: 60 KB) mit ihrer Größe in Byte (Stand 12. 12. 2026, Bau wie verify/check_seitengroesse.sh). Ratchet: nur schrumpfen, keine neue Seite aufnehmen. Seiten unter \"wachsend\" (Sitzungsprotokolle wie plan.html) dürfen bis zu einer Obergrenze wachsen; die Obergrenze hebt nur ein Mensch oder Agent von Hand an, mit Begründung. Neu schreiben (nur Senken): verify/check_seitengroesse.sh --aktualisieren. Einmalig angehoben am 13. 12. 2026: Navigationseintrag „Einordnung“ in jeder Seite (47 bis 53 Byte). Einmalig angehoben am 14. 12. 2026: Navigationseintrag „Richtlinien“ in jeder Seite (netto 37 bis 40 Byte nach Kürzung „Praxisfälle“ -> „Praxis“).",
  "seiten": {
-  "befunde.html": 87220,
-  "faelle.html": 65468,
-  "faelle/prothese.html": 87981,
   "inhalt/faelle.html": 206308,
   "karte.html": 1752488,
-  "pruefungen/arbeitsvertrag.html": 64794,
   "pruefungen/arbeitsvertragscheck.html": 294387,
   "pruefungen/mietvertragscheck.html": 358301,
-  "pruefungen/mietzins.html": 61533,
-  "pruefungen/umlaufbeschluss.html": 67966,
-  "pruefungen/vereinsstatuten.html": 68990,
   "steuern/gemeindeabgaben.html": 165379,
   "steuern/landesabgaben.html": 165037
  },

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import gesetze_gliederung as gg  # noqa: E402
 import gesetze_seite as gs  # noqa: E402
 
-# Eine Seite der Webseite ist höchstens 61 440 Byte groß (AGENTS.md 3b); das HTML-Gerüst um den Text braucht rund 2 KB.
+# Die Gesetzesseiten bleiben unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB); das HTML-Gerüst um den Text braucht rund 2 KB.
 MD_MAX = 58000
 NOR_LINK = re.compile(r'href="https://www\.ris\.bka\.gv\.at/Dokumente/Bundesnormen/(NOR\d{8})/')
 
