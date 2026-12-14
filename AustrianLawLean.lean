@@ -1633,7 +1633,6 @@ import AustrianLawLean.ABGB.Schenkung
 import AustrianLawLean.ABGB.SchenkungRueckforderung
 import AustrianLawLean.ABGB.Verwahrung
 import AustrianLawLean.ABGB.VerwahrungHaftung
-<<<<<<< HEAD
 import AustrianLawLean.ABGB.GeschaeftsfuehrungOhneAuftrag
 import AustrianLawLean.ABGB.KaufPflichten
 import AustrianLawLean.ABGB.KaufPreis
@@ -1641,7 +1640,6 @@ import AustrianLawLean.ABGB.Tausch
 import AustrianLawLean.ABGB.VerwendungAufopferung
 import AustrianLawLean.ABGB.VollmachtVermutung
 import AustrianLawLean.ABGB.Wiederkauf
-=======
 import AustrianLawLean.ABGB.Vorkaufsrecht
 import AustrianLawLean.ABGB.KaufAufProbe
 import AustrianLawLean.ABGB.BessererKaeufer
@@ -1651,4 +1649,3 @@ import AustrianLawLean.ABGB.BestandGebrauch
 import AustrianLawLean.ABGB.BestandZins
 import AustrianLawLean.ABGB.BestandZinsErlass
 import AustrianLawLean.ABGB.BestandEnde
->>>>>>> g1-abgb-06
