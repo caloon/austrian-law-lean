@@ -9,6 +9,10 @@ Darunter steht die Tabelle aller Gesetze, aus denen das Modell etwas führt.
 
 <!-- GESETZE_KARTEN -->
 
+## Alle Gesetze im Modell
+
+<!-- GESETZE_TABELLE -->
+
 ## Wie gezählt wird
 
 * Gezählt wird jedes **geltende Dokument des [RIS](https://www.ris.bka.gv.at)** (Paragraph, Artikel, Anlage; das Kopfdokument
@@ -21,7 +25,3 @@ Darunter steht die Tabelle aller Gesetze, aus denen das Modell etwas führt.
 * Überschriften und Gliederung der Gesetze stammen aus den RIS-Dokumenten selbst (`tools/gesetze_gliederung.py`, einmal
   abgeholt und im Repository abgelegt). Die Zahl zeigt **Umfang, nicht Qualität**: Ein erfasster Paragraph ist ein Versuch
   mit Beweisen im Modell und kein geprüftes Recht.
-
-## Alle Gesetze im Modell
-
-<!-- GESETZE_TABELLE -->

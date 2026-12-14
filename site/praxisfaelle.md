@@ -1,5 +1,12 @@
 # Praxis: entschiedene Fälle
 
+Ein **Praxisfall** setzt eine Entscheidung von OGH, VwGH oder VfGH in das Modell ein und vergleicht das Ergebnis mit dem Spruch.
+[Wozu das gut ist und wann ein Fall taugt](#wozu-praxisfalle), steht unter der Liste.
+
+<!-- PRAXISFAELLE -->
+
+## Wozu Praxisfälle
+
 Lean ist selbst ein großer Test: Ein Beweis, der durchgeht, gilt. Er sagt aber nur, dass das Modell in sich stimmt, nicht,
 dass es mit der Wirklichkeit übereinstimmt. Ein **Praxisfall** prüft das gegen die Welt. Er nimmt einen **entschiedenen Fall**
 mit bekanntem Ergebnis, setzt den Sachverhalt, wie das Gericht ihn festgestellt hat, und die Wertungen, wie das Gericht sie
@@ -39,5 +46,3 @@ eingesetzte Sachverhalt als Definition und die Sätze, die das Ergebnis des Mode
 
 Die Praxisfälle gelten **im Modell**, keine Rechtsauskunft. Was ein Praxisfall aufdeckt (ein Modellfehler, eine Spannung),
 steht bei dem Fall und in den [Befunden](befunde.html).
-
-<!-- PRAXISFAELLE -->
