@@ -225,7 +225,6 @@ function neu(){while(svg.firstChild)svg.removeChild(svg.firstChild);q=such.value
  if(fokus){zeichneKreis(fokus,6,6,W-12,H-12,true);zur.hidden=false;pfad.textContent=fokus+' · '+fmt(sum(kreise[fokus]))+' Dokumente, '+cov(kreise[fokus])+' im Modell'}
  else{zur.hidden=true;pfad.textContent='Gesamtbild';var z=squarify(reihe.map(function(k){return sum(kreise[k])}),6,6,W-12,H-12);
   reihe.forEach(function(k,i){var r=z[i];zeichneKreis(k,r[0],r[1],r[2],r[3],false);
-   var s=el('rect',{x:r[0],y:r[1],width:r[2],height:r[3],fill:'transparent',style:'cursor:zoom-in'});s.addEventListener('click',function(){fokus=k;neu()});
    var c=el('rect',{x:r[0],y:r[1],width:r[2],height:15,fill:'transparent',style:'cursor:zoom-in'});c.addEventListener('click',function(){fokus=k;neu()});svg.appendChild(c)})}
  var n=0;if(q)G.forEach(function(g){if((g[2]+' '+g[5]).toLowerCase().indexOf(q)>=0)n++});tr.textContent=q?n+' Treffer (rot umrandet)':''}
 zur.addEventListener('click',function(){fokus=null;neu()});such.addEventListener('input',neu);
