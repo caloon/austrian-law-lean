@@ -11,7 +11,8 @@ Rechtsform aufheben können, nicht aber von diesen aufgehoben werden können“.
 Diese Seite erklärt das Modell des Projekts in [`Grundlagen/Stufenbau.lean`](AustrianLawLean/Grundlagen/Stufenbau.lean) in Bildern: wer über wem steht, wer
 bei einem Widerspruch gewinnt und was gilt, solange eine rangwidrige Norm noch nicht aufgehoben ist. **Das Unionsrecht gehört eigentlich nicht zum Umfang des
 Projekts** (es modelliert österreichisches Recht), steht aber im Bild, weil der Stufenbau ohne es unvollständig wäre. Alles auf dieser Seite steht im
-Modul oder in den dort zitierten Quellen; was nur eine Lesart oder Annahme ist, ist so gekennzeichnet.
+Modul oder in den dort zitierten Quellen, für die Erlässe und Richtlinien in [`Grundlagen/Auslegungsquellen.lean`](AustrianLawLean/Grundlagen/Auslegungsquellen.lean) und
+[`Grundlagen/Unionsrecht.lean`](AustrianLawLean/Grundlagen/Unionsrecht.lean); was nur eine Lesart oder Annahme ist, ist so gekennzeichnet.
 
 Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)). Die Diagramme zeigen, was das Modell rechnet, nicht,
 wie ein Gericht entscheiden würde.
@@ -26,7 +27,7 @@ So ist das Bild zu lesen:
   ergibt sich, indem man den Pfeilen folgt (die Rangordnung `AustrianLawLean.Grundlagen.Stufenbau.hoeherB` ist der Abschluss). Die **Höhe im Bild ist keine Rangangabe**, nur die Pfeile zählen.
 * An jedem Pfeil steht der **Beleg** aus dem Dateikopf des Moduls (Artikel des B-VG, wo nichts anderes steht). „Lesart“ heißt: Der Wortlaut sagt es nicht
   ausdrücklich, das Modell liest es so (siehe unten).
-* Die **punktierten Linien** ohne Pfeilspitze verbinden Stufen, die im Modell **unvergleichbar** sind: Bundes- und Landesgesetz stehen nebeneinander, keines
+* Die **grauen punktierten Linien** ohne Pfeilspitze verbinden Stufen, die im Modell **unvergleichbar** sind: Bundes- und Landesgesetz stehen nebeneinander, keines
   über dem anderen, ebenso Bundes- und Landesverordnung. Es gibt weitere unvergleichbare Paare (etwa Landesverfassungsrecht und Bundesgesetz); gezeichnet sind die zwei,
   die das Modul ausdrücklich nennt.
 * Der **gestrichelte blaue Pfeil** ist der Anwendungsvorrang des Unionsrechts. Er geht von einem Rahmen zum anderen und gilt für jede nationale Stufe, nicht nur
@@ -40,9 +41,10 @@ Export wie bei den [Abläufen](diagramme/ablaeufe.html)). Bewiesen ist, dass die
 für die Erlässe und Richtlinien (`AustrianLawLean.Grundlagen.StufenbauDiagramm.knoten_zahl`), jede unmittelbare Rangbeziehung ist ein Pfeil (`AustrianLawLean.Grundlagen.StufenbauDiagramm.direkt_kante`)
 und jeder Rang-Pfeil kommt von einer solchen Beziehung (`AustrianLawLean.Grundlagen.StufenbauDiagramm.rangkante_direkt`, neun Pfeile). Kein Rang-Pfeil verbindet Unionsrecht und nationales Recht
 (`AustrianLawLean.Grundlagen.StufenbauDiagramm.direkt_nicht_ueber_die_grenze`); der blaue und der graue Rahmen sind genau die Unionsstufen und die nationalen Stufen, und der gestrichelte Pfeil verbindet sie
-in der Richtung, in der das Modell Anwendungsvorrang kennt (`AustrianLawLean.Grundlagen.StufenbauDiagramm.anwendungsvorrang_zwischen_den_gruppen`); die punktierten Linien
-verbinden Stufen ohne Rangbeziehung (`AustrianLawLean.Grundlagen.StufenbauDiagramm.unvergleichbar_passt`). Kein Rang-Pfeil führt zu den Erlässen und Richtlinien oder von
-ihnen weg (`AustrianLawLean.Grundlagen.StufenbauDiagramm.keine_rangkante_zu_erlaessen`, `AustrianLawLean.Grundlagen.StufenbauDiagramm.erlass_linien_ohne_rang`).
+in der Richtung, in der das Modell Anwendungsvorrang kennt (`AustrianLawLean.Grundlagen.StufenbauDiagramm.anwendungsvorrang_zwischen_den_gruppen`); die grauen punktierten Linien
+verbinden Stufen ohne Rangbeziehung (`AustrianLawLean.Grundlagen.StufenbauDiagramm.unvergleichbar_passt`). Jede Linie an den Erlässen und Richtlinien
+ist punktiert und ohne Pfeilspitze (`AustrianLawLean.Grundlagen.StufenbauDiagramm.erlass_linien_ohne_rang`), und im braunen Rahmen steht nur ihr Knoten
+(`AustrianLawLean.Grundlagen.StufenbauDiagramm.verwaltungsgruppe_nur_erlass`). Den Text an den Linien prüft kein Satz.
 
 <!-- LEAN:AustrianLawLean/Grundlagen/Stufenbau.lean#direkt -->
 
@@ -87,7 +89,8 @@ Gesetze ausgeübt werden.“ Was einzelne Richtlinien des Finanzministeriums sag
 OGH sagt über solche generellen Weisungen, sie binden »zwar die untergeordneten Behörden bzw Verwaltungsorgane; sie stellen jedoch keine für Gerichte verbindliche Rechtsquelle dar«
 (RS0109975, Beisatz T1, 9 ObA 96/22s). Der VwGH sagt zu den Einkommensteuerrichtlinien, es handle sich »mangels Kundmachung im Bundesgesetzblatt um keine für den VwGH beachtliche
 Rechtsquelle«, und: »Erlässe der Finanzverwaltung begründen keine Rechte und Pflichten der Steuerpflichtigen« (97/15/0005, Rechtssatz). Darum führt im Bild die Linie „bindet
-Verwaltungsorgane, nicht Gerichte“ zum Einzelakt: Sie betrifft den Bescheid, nicht das Urteil (`AustrianLawLean.Grundlagen.StufenbauDiagramm.erlass_passt_zum_modell`).
+Verwaltungsorgane, nicht Gerichte“ zum Einzelakt: Gemeint ist der Bescheid, nicht das Urteil. Im Modell bindet eine solche Weisung das nachgeordnete Organ, nicht das Gericht
+(`AustrianLawLean.Grundlagen.StufenbauDiagramm.erlass_passt_zum_modell`).
 
 **Eine EU-Richtlinie ist etwas ganz anderes.** Nur der Name ist gleich:
 
@@ -96,9 +99,10 @@ Verwaltungsorgane, nicht Gerichte“ zum Einzelakt: Sie betrifft den Bescheid, n
 | **Was sie ist** | Rechtsakt der Union, im Bild Teil des Unionssekundärrechts | Auslegungsbehelf der Verwaltung, im Bild im braunen Rahmen |
 | **Wen sie bindet** | Die Mitgliedstaaten, Art 288 Abs 3 AEUV: „Die Richtlinie ist für jeden Mitgliedstaat, an den sie gerichtet wird, hinsichtlich des zu erreichenden Ziels verbindlich […]“ | Höchstens Verwaltungsorgane, soweit sie eine Weisung ist |
 
-**Wann ein Erlass doch eine Verordnung ist.** Es zählt der Inhalt, nicht die Überschrift. VfGH V 95/2021: »Für die Qualität als Verordnung ist nicht der formelle Adressatenkreis, sondern
+**Wann ein Erlass doch eine Verordnung ist.** Es zählt der Inhalt, nicht, an wen er sich der Form nach richtet. VfGH V 95/2021: »Für die Qualität als Verordnung ist nicht der formelle Adressatenkreis, sondern
 der Inhalt des Verwaltungsaktes maßgeblich.« Dort hatten Teile zweier Erlässe die Beschäftigungsbewilligungen für Asylwerber enger gefasst als das Gesetz; diese Teile waren Verordnungen und mangels
-Kundmachung im Bundesgesetzblatt »gesetzwidrig«. Das Gegenbeispiel ist VfGH V 27/2024, ein Erlass über anstößige Wunschkennzeichen: keine Verordnung, »weil damit insgesamt keine über die
+Kundmachung im Bundesgesetzblatt »gesetzwidrig«. Der VfGH stützte sich auch darauf, dass die Erlässe bekannt waren: Sie hatten »durch die Verbreitung und Anwendung durch Behörden
+und in der Gerichtsbarkeit auch ein solches Maß an Publizität erreicht, dass sie Eingang in die Rechtsordnung gefunden haben«. Das Modell prüft diese Publizität nicht. Das Gegenbeispiel ist VfGH V 27/2024, ein Erlass über anstößige Wunschkennzeichen: keine Verordnung, »weil damit insgesamt keine über die
 gesetzlichen Regelungen hinausgehenden Anordnungen und damit keine Außenwirkung für Rechtsunterworfene getroffen werden«, sondern »eine bloße Auslegungshilfe«. Ist ein Erlass seinem Inhalt
 nach eine Verordnung, gehört er im Modell zur Stufe der Bundesverordnung (`AustrianLawLean.Grundlagen.Auslegungsquellen.aussenwirkung_ist_verordnung`,
 `AustrianLawLean.Grundlagen.Auslegungsquellen.alsNorm_stufe`), und der VfGH kann ihn nach Art 139 B-VG prüfen. Belege und Grenzen stehen in

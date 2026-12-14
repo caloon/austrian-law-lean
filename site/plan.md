@@ -52,7 +52,7 @@ Hashes der Normtexte, Mutationstests, Seitengrößen, Referenzwerte aus einer un
 ## Wie es weitergeht
 
 * Mehr große Gesetze mit Detailseite (Gliederung und Status je Paragraph), das ABGB zuerst im Vertragsrecht.
-* Weitere Richtlinien und Erlässe, eigene Ebene im [Stufenbau](diagramme/stufenbau.html).
+* Weitere Richtlinien und Erlässe (im [Stufenbau](diagramme/stufenbau.html) stehen sie ohne Rang neben den Stufen).
 * Ausbau der Fälle aus der Praxis ([Fälle](faelle.html), [Praxis](praxisfaelle.html)) und der [Prüfungen](pruefungen.html) von Dokumenten.
 * Laufende Aktualisierung gegen das RIS bei Gesetzesänderungen.
 
