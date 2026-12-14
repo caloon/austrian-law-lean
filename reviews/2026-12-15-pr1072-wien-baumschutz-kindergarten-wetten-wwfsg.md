@@ -1,0 +1,12 @@
+# Review PR #1072 (Wiener Baumschutzgesetz, Kindergartengesetz, Wettengesetz, WWFSG, 15. 12. 2026)
+
+`caterpillr` (vertrauter Committer) formalisiert vier Wiener Landesgesetze: das Baumschutzgesetz (Schutz, Bewilligung, Ersatzpflanzung, Ausgleichsabgabe, Strafen: `WrBaumSchG/*`), das Kindergartengesetz (Gruppen, Personal, Betrieb: `WrKGG/*`), das Wettengesetz (Bewilligung, Spielerschutz: `WrWettG/*`) und das Wohnbauförderungs- und Wohnhaussanierungsgesetz (Begünstigte, Eigenmittelersatz, Finanzierungsbeitrag: `WWFSG/*`), dazu Fragen-Dateien. 6 178 Zeilen, 30 Dateien. Eigene Berichte des Autors liegen bei.
+
+## Eigene Prüfung
+* **Gate:** alle 15 Schritte grün (nach dem Merge mit `main`; Konflikte in `stand.json` (Dreiwege-Merge), `AustrianLawLean.lean`, `site/module.md`, `site/befunde.md` und `site/build.py` gelöst, in `site/build.py` von Hand, damit die Listen von #1071 und #1072 je einmal vorkommen).
+* **Gesetzestext am RIS** (Abfrage am 15. 12. 2026 mit `tools/ris.py --land Wien`): Baumschutzgesetz § 1 (Stammumfang mindestens 40 cm in 1 m Höhe, Obstbaumliste), § 5 Abs 5 und 6, § 6 Abs 2 (je angefangene 15 cm ein Ersatzbaum), § 7 Abs 3 (zehn Jahre), § 9 (Einheitssatz 5.000 Euro in der Fassung bis 31. 12. 2026); Wettengesetz § 12 Abs 1 (Bankgarantie 75.000 Euro, ab fünfzig Betriebsstätten 125.000 Euro, je weitere fünfzig plus 50.000 Euro); Kindergartengesetz § 3a Abs 4 und 5 (Leitungsstunden 10/15/25/30/40, Kürzung um bis zu 30 %, ab sieben Gruppen Vollzeit) stimmen mit den Zahlen der Module überein.
+* **Mutationstests auf Kopien** (4, alle abgelehnt): 21 statt 20 Prozent bei der Entfernungsgrenze (1 Fehler), erste Stufe der Bankgarantie bei 51 statt 50 Betriebsstätten (2 Fehler), gerichtliche Zuständigkeit ab 22 statt 21 Bäumen (1 Fehler), Schutzgrenze 41 statt 40 cm (11 Fehler).
+* **Nicht geprüft:** der Einheitssatz ab 1. 1. 2027 (5.230 Euro, nach dem Modul schon kundgemacht), das WWFSG (Einkommensgrenzen, Finanzierungsbeitrag) und die übrigen Paragraphen Satz für Satz am RIS, die Fragen-Dateien und die Lesarten.
+
+## Grenzen
+* Die Lesarten des Autors (Wertungen bei Frühaufnahme und Kindeswohl, „für jeweils fünfzig“ bei der Bankgarantie, lineare Verminderung des Finanzierungsbeitrags in vollen Jahren) sind in den Modulen gekennzeichnet und nicht entschieden. Aufwertung der WWFSG-Einkommensgrenzen nach dem Verbraucherpreisindex steht nicht im RIS-Text und ist im Modell ein Parameter.
