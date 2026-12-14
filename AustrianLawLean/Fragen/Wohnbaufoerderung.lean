@@ -16,8 +16,8 @@ namespace AustrianLawLean.Fragen.Wohnbaufoerderung
 /-! ## Geförderte Wohnung in Wien -/
 
 open WWFSG.Beguenstigte in
-/-- **Frage:** Wir sind zu zweit und wollen eine geförderte Mietwohnung in Wien. Unser Haushaltseinkommen beträgt genau 53 200 Euro im Jahr. Sind wir begünstigte Personen?
-    **Antwort:** Ja, nach den Grundbeträgen des Gesetzes ohne Aufwertung: Bei zwei Personen sind es 38 000 Euro, bei einer Mietwohnung 140 vH davon, also 53 200 Euro, und die Grenze ist eingehalten, wenn das Einkommen sie nicht übersteigt (§ 11 Abs 1 Z 2, Abs 2 und 3 WWFSG). Mit einem Cent mehr nicht. Annahme: Sie wollen die Wohnung zur Befriedigung Ihres dringenden Wohnbedürfnisses regelmäßig verwenden (Wertung `ja`, § 11 Abs 1 Z 1); die Aufwertung der Beträge ist hier nicht berücksichtigt. -/
+/-- **Frage:** Im Gesetz steht für zwei Personen ein höchstzulässiges Jahreseinkommen von 38 000 Euro. Welche Einkommensgrenze ergibt das für eine geförderte Mietwohnung, und gilt diese Zahl heute?
+    **Antwort:** Nach den Grundbeträgen 53 200 Euro: Bei einer Mietwohnung sind es 140 vH des Betrags nach § 11 Abs 2, und die Grenze ist eingehalten, wenn das Haushaltseinkommen sie nicht übersteigt (§ 11 Abs 1 Z 2, Abs 2 und 3 WWFSG); nach den Grundbeträgen wären 53 200 Euro noch begünstigt, ein Cent mehr nicht. Heute gilt diese Zahl aber nicht: Die Beträge des Abs 2 werden seit 1. 1. 2006 jährlich nach dem Verbraucherpreisindex aufgewertet (Abs 2 Satz 2 bis 4), die geltende Grenze ist daher höher; das Modell nimmt die Indexwerte als Parameter (hier ohne Aufwertung). Annahme: Die Wohnung soll zur Befriedigung des dringenden Wohnbedürfnisses regelmäßig verwendet werden (Wertung `ja`, § 11 Abs 1 Z 1). -/
 theorem frage_miete_grenze :
     pruefen none (beispielMiete 5320000 .ja) = .beguenstigt ∧
     pruefen none (beispielMiete 5320001 .ja) = .einkommenUeberGrenze := by decide

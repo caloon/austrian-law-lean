@@ -36435,7 +36435,7 @@
         "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien",
-      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026) im RIS kundgemacht; im Modell noch nicht nachgezogen (offener Punkt Jahreswechsel 2027).",
+      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026, Einheitssatz 5.230 Euro) im RIS kundgemacht; in WrBaumSchG/Bewilligung nachgezogen (einheitssatz), GemeindeAbg/Ausgleichsabgaben nimmt den Einheitssatz als Eingabe und zitiert den Wortlaut bis 31. 12. 2026.",
       "bekannt": [
         "LWI40018471"
       ]
