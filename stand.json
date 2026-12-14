@@ -65497,6 +65497,25 @@
     },
     {
       "gesichtet": [],
+      "norm": "ABGB §187",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean",
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "OGH RS0047754, RS0047958, RS0048068, RS0047981, RS0133550 (Kontaktrecht und Kindeswohl; 10 von 22 Treffern gelesen am 14. 12. 2026, Issue #687)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §146a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "OGH RS0047967, RS0047973, RS0106311 (Gewaltverbot, Vorgängerbestimmung des § 137 Abs 2 ABGB; alle 4 Treffer gelesen am 14. 12. 2026, Issue #687)"
+    },
+    {
+      "gesichtet": [],
       "norm": "MSchG §10",
       "gericht": "Justiz",
       "dateien": [
