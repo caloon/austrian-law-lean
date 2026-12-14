@@ -27,6 +27,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UmgrStR 2002 Rz 1334 (BMF-Findok, Fassung 15 ab 16. 12. 2025, GZ 2025-0.981.373; Abschnitt 4.1.8.2, Kapitelfassung ab 16. 12. 2025; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/umgrstr-2002/rz-1334`; Quelle: Bundesministerium für Finanzen, Findok): „Für die Fristenberechnung ist in abgabenrechtlicher Sicht sowohl bei Zuständigkeit des Firmenbuches als auch bei jener des Finanzamtes § 108 BAO maßgebend. Der Fristenlauf wird mit dem gewählten Zusammenschlussstichtag in Gang gesetzt.“ Und: „Sollte eine abgabenrechtlich rechtzeitige Anmeldung eines Zusammenschlusses vom Firmenbuchgericht zurückgewiesen werden, ist ein Zusammenschluss im Sinne des Art. IV UmgrStG auch abgabenrechtlich nicht zustande gekommen.“ Verhältnis zum modellierten Gesetz (§ 24 Abs 1 Z 1 iVm § 13 Abs 1 UmgrStG): **deckt** die Fristberechnung nach § 108 BAO und **ergänzt** sie um den faktischen Nachrang im Firmenbuchverfahren (dort Maßgeblichkeit des § 902 Abs 2 ABGB nach OGH 6 Ob 124/97x).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §23"` und `"UmgrStG §29"` (Vwgh, Volltext).

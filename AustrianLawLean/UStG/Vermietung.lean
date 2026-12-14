@@ -51,6 +51,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UStR 2000 Rz 899a (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitt 6.1.16.9, Kapitelfassung ab 25. 11. 2026; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/ustr-2000/rz-899a`; Quelle: Bundesministerium für Finanzen, Findok): „Der leistende Unternehmer kann für jeden baulich abgeschlossenen, selbständigen Grundstücksteil, an dem Wohnungseigentum begründet werden könnte, auf die Anwendung der Steuerbefreiung verzichten, wenn der Mieter/Pächter das Grundstück/diesen Grundstücksteil nahezu ausschließlich (dh. zu mindestens 95%) für Umsätze verwendet, die dessen Berechtigung zum Vorsteuerabzug nicht ausschließen.“ Und: „Ein einmaliges Unterschreiten der 95%-Grenze auf bis zu 92,5% innerhalb eines Zeitraumes von 5 Jahren ist unbeachtlich.“ Verhältnis zum modellierten Gesetz (§ 6 Abs 2 UStG 1994): **ergänzt** — der Wortlaut des § 6 Abs 2 nennt für „nahezu ausschließlich“ keinen Prozentsatz (im Modell ist das Eingabe); die Richtlinie konkretisiert ihn mit 95 % samt einmaliger Toleranz bis 92,5 %.
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "UStG 1994 §6 Abs1 Z16" --gericht Vwgh` (35 Treffer, die ersten zehn

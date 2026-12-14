@@ -45,6 +45,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** LStR 2002 Rz 1057 (BMF-Findok, Fassung 26 ab 18. 12. 2025, GZ 2025-0.951.634; Abschnitt 19.2.2, Kapitelfassung ab 19. 12. 2022; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/lstr-2002/rz-1057`; Quelle: Bundesministerium für Finanzen, Findok): „Bei jeder Auszahlung von sonstigen Bezügen ist das Jahressechstel neu zu berechnen. Wird die Sechstelgrenze überschritten, sind die übersteigenden Teile des sonstigen Bezuges dem laufenden Bezug des Lohnzahlungszeitraumes zuzurechnen, in dem sie ausgezahlt werden. Dabei ist derjenige laufende Bezug, der zusammen mit dem sonstigen Bezug ausgezahlt wird, bereits zu berücksichtigen.“ Verhältnis zum modellierten Gesetz (§ 67 Abs 2 EStG 1988): **deckt** die Anrechnung des gleichzeitig ausgezahlten laufenden Bezugs sowie die Tarifbesteuerung des übersteigenden Teils im Auszahlungsmonat und **ergänzt** die Neuberechnung des Jahressechstels bei jeder einzelnen Auszahlung (das Modell nimmt den bereits auf das Jahr umgerechneten laufenden Bezug als Eingabe).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §67 Abs1" --gericht Vwgh` (41 Treffer, die ersten zehn

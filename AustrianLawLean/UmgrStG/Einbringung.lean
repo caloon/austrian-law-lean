@@ -45,6 +45,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UmgrStR 2002 Rz 774 und 775 (BMF-Findok, Fassung 15 ab 16. 12. 2025, GZ 2025-0.981.373; Abschnitt 3.2.2.3, Kapitelfassung ab 16. 12. 2025; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/umgrstr-2002/rz-774` und `bmf-findok/umgrstr-2002/rz-775`; Quelle: Bundesministerium für Finanzen, Findok; zusätzlich ist Rz 1055 unten bei den Annahmen zitiert, Register-Id `bmf-findok/umgrstr-2002/rz-1055`):
+* **UmgrStR 2002 Rz 774:** „Für die Fristenberechnung ist in abgabenrechtlicher Sicht sowohl bei Zuständigkeit des Firmenbuches als auch bei jener des Finanzamtes § 108 BAO maßgebend.“ Und: „Bei elektronischen strukturierten Meldungen kommt der Regelung zum Postenlauf gemäß § 108 Abs. 4 BAO hingegen keine Bedeutung zu. Im Falle einer elektronischen Meldung hat daher eine Übermittlung über FinanzOnline spätestens bis zum Ablauf des letzten Tages der Neunmonatsfrist zu erfolgen“. Verhältnis zum modellierten Gesetz (§ 13 Abs 1 Satz 3 UmgrStG): **deckt** die Anwendung des § 108 BAO (einschließlich Abs 3 für Wochenenden und Feiertage auch bei elektronischer Meldung) und **ergänzt** die Abgrenzung zum Postenlauf sowie das Verhältnis zu einer Zurückweisung durch das Firmenbuchgericht.
+* **UmgrStR 2002 Rz 775:** „Aus der Maßgeblichkeit der BAO ergeben sich für Umgründungsstichtage zu einem Monatsende steuerlich folgende Fristen:“ (Tabelle u. a.: „31.5. 28.2. des Folgejahres (Normaljahr) bzw. 29.2. des Folgejahres (Schaltjahr)“ und „31.12. 30.9. des Folgejahres“). Verhältnis zum modellierten Gesetz (§ 13 Abs 1 Satz 3 UmgrStG iVm § 108 Abs 2 BAO): **deckt** die im Modell verwendete Lesart der Monatsfrist mit Klemmung am Monatsende (z. B. 31. Dezember auf 30. September des Folgejahres).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §13" --gericht Vwgh --text` (7 Treffer) und `"UmgrStG §12"` (39 Treffer, die ersten zehn gelesen).
