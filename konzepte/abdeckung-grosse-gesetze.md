@@ -32,8 +32,9 @@ Die Seiten werden beim Bau erzeugt (Quellen: `stand.json`, die Gliederung und Ü
 
 1. **Seiten und Werkzeug (Paket G0):** Gliederung und Überschriften der fünf Gesetze aus dem RIS ablegen, Generator, Seiten, Navigation, Prüfung im Gate (Seitengröße, Links, Zahl stimmt mit `stand.json`).
 2. **Kleine Gesetze vollständig (G1):** ZustG (39 fehlende Paragraphen), KSchG (60), AVG (101): Ziel je Gesetz alle Paragraphen erfasst.
-3. **StGB (G2):** Allgemeiner Teil vollständig, Besonderer Teil nach Abschnitten (Delikte nach dem Muster der vorhandenen Module).
-4. **ABGB (G3), in Paketen nach Hauptstücken**, mit Priorität auf das Vertragsrecht: Vertragsabschluss und Willensmängel (§§ 859 bis 879), Kauf, Tausch, Schenkung, Bestandvertrag, Werkvertrag, Dienstvertrag (§§ 1151 ff), Darlehen, Bürgschaft und weitere; danach Sachenrecht, Familienrecht, Erbrecht (Rest), Schadenersatz (Rest), Gemeinsame Bestimmungen.
+3. **B-VG und MRG (G1b):** als weitere Gesetze mit Detailseite, weil sie viele Menschen betreffen (Entscheidung des Maintainers 14. 12. 2026); zuerst Gliederung und Seiten, dann die Lücken schließen.
+4. **StGB (G2):** Allgemeiner Teil vollständig, Besonderer Teil nach Abschnitten (Delikte nach dem Muster der vorhandenen Module).
+5. **ABGB (G3), in Paketen nach Hauptstücken**, mit Priorität auf das Vertragsrecht: Vertragsabschluss und Willensmängel (§§ 859 bis 879), Kauf, Tausch, Schenkung, Bestandvertrag, Werkvertrag, Dienstvertrag (§§ 1151 ff), Darlehen, Bürgschaft und weitere; danach Sachenrecht, Familienrecht, Erbrecht (Rest), Schadenersatz (Rest), Gemeinsame Bestimmungen.
 
 Jedes Paket: höchstens etwa 40 Paragraphen, ein Modul je zusammenhängender Gruppe, Wortlaut zitiert, Modellierung nur, soweit der Text es hergibt (sonst „zitiert, nicht modelliert“ mit Grund), Lesarten bei Mehrdeutigkeit, Rechtsprechung am RIS gegenprüfen, Mutationstest je bewiesenem Satz.
 
