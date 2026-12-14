@@ -553,7 +553,7 @@ def karten_html(detail: list[dict], hervorgehoben: set[str]) -> str:
     return '<div class="entry">' + "".join(karten) + "</div>"
 
 
-TOP = 40  # so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle.html`
+TOP = 40  # (auch in der Überschrift in site/gesetze.md) so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle.html`
 
 
 def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
@@ -572,20 +572,20 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
         seiten += s
         detail.append(z)
     zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
-    # Die ganze Liste auf einer Seite (Haralds Vorgabe; Obergrenze unter `wachsend` in verify/seitengroesse.json)
+    # Die ganze Liste auf einer Seite (Haralds Vorgabe; ohne Größengrenze, verify/check_seitengroesse.py)
     seiten.append({"rel_url": "gesetze/alle.html", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
                    f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet. "
-                   "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS.\n\n"
+                   "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. "
+                   f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
+                   "(wie auf der [Karte](karte.html)).\n\n"
                    + tabelle_rahmen([tabellenzeile(z) for z in zeilen]) + "\n"})
     hervor = {g["kurz"] for g in liste if g.get("hervorgehoben")}
     tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
-    weiter = (f'<p>Die {TOP} Gesetze mit den meisten erfassten Dokumenten. <b>Alle {len(zeilen)} Gesetze im Modell:</b> '
-              '<a href="gesetze/alle.html">die ganze Liste</a>. '
-              f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-              "(wie auf der Karte).</p>")
+    weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
+              f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>')
     zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb}
-    return karten_html(detail, hervor), tabelle + weiter, seiten, zahlen
+    return karten_html(detail, hervor), weiter + tabelle, seiten, zahlen
 
 
 if __name__ == "__main__":

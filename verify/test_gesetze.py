@@ -208,7 +208,7 @@ class TestSeiten(unittest.TestCase):
 
     def test_seitengroesse(self) -> None:
         for s in self.seiten:
-            if s["rel_url"] != "gesetze/alle.html":  # gewollt eine große Seite, Obergrenze in verify/seitengroesse.json
+            if s["rel_url"] != "gesetze/alle.html":  # gewollt eine große Seite ohne Grenze
                 self.assertLess(len(s["md"].encode("utf-8")), MD_MAX, s["rel_url"])
         urls = [s["rel_url"] for s in self.seiten]
         self.assertEqual(len(set(urls)), len(urls), "Seitenname doppelt")

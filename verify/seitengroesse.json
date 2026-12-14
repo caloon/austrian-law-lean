@@ -8,13 +8,9 @@
   "steuern/landesabgaben.html": 165037
  },
  "wachsend": {
-  "gesetze/alle.html": {
-   "grenze": 300000,
-   "grund": "Liste aller Gesetze im Modell, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026); wächst mit jedem neuen Gesetz um rund 300 Byte."
-  },
   "karte.html": {
-   "grenze": 2000000,
-   "grund": "Umfangskarte mit eingebetteten Daten aller Gesetze; wächst mit jedem neuen Gesetz im Modell, auch ohne Änderung an der Seite (am 14. 12. 2026 waren noch 2 Byte frei). Auslagern der Daten: #919."
+   "grenze": 4000000,
+   "grund": "Umfangskarte mit eingebetteten Daten aller Gesetze, viel Information auf wenig Raum; wächst mit jedem neuen Gesetz. Darf mindestens doppelt so groß werden (Haralds Entscheidung 14. 12. 2026; damals 1,75 MB)."
   }
  }
 }
