@@ -66,8 +66,8 @@ Keine Rechtsauskunft. Siehe README.
   Siehe `HOG/Rente.lean` für Betrag und Ruhen.
 * Die Mitwirkungspflicht und die Folgen ihrer Verweigerung (§ 5 Abs 4 und 5) sowie der Beginn der Leistung
   nach § 5 Abs 1 Satz 2 und 3 (Antragsmonat; nicht modelliert, auch nicht in `HOG/Rente.lean`).
-* Die Einrichtungen „vergleichbarer Art“ (§ 1 Abs 1) sind nicht modelliert: `Ort.sonstige` ist ausgeschlossen.
-  Das ist eine Lesart (Engführung), keine Aussage des Gesetzes.
+* Welche Einrichtungen „vergleichbar“ oder „entsprechend“ sind (§ 1 Abs 1 und 4), prüft das Modell nicht: Der Aufrufer
+  wählt `Ort.vergleichbar`, wenn er die Einrichtung dazu zählt; `Ort.sonstige` ist eine Einrichtung, die nicht dazugehört.
 * Die Tatsachenfrage „wahrscheinlich gemacht“ (Abs 2 und 4) ist ein Eingabefeld, keine Beweiswürdigung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -79,11 +79,15 @@ namespace AustrianLawLean.HOG.Anspruch
 abbrev Datum := Nat
 
 /-- Ort der Unterbringung. `klinikAlsKind` steht für Kranken-, Psychiatrie- oder Heilanstalten
-als Kind oder Jugendlicher (§ 1 Abs 1 und 4); `sonstige` für alles, was nicht genannt ist. -/
+als Kind oder Jugendlicher (§ 1 Abs 1 und 4); `vergleichbar` für die diesen vergleichbaren oder entsprechenden
+Einrichtungen des § 1 Abs 1 und 4 (der Gebietskörperschaften, Gemeindeverbände oder Kirchen, private Einrichtungen nur,
+sofern sie funktional für einen Jugendwohlfahrtsträger tätig wurden; ob eine Einrichtung dazugehört, ist eine Wertung,
+die der Aufrufer trifft); `sonstige` für alles, was nicht genannt ist. -/
 inductive Ort where
   | heim
   | pflegefamilie
   | klinikAlsKind
+  | vergleichbar
   | sonstige
   deriving DecidableEq, Repr
 
@@ -119,6 +123,7 @@ def ortErfasst : Ort → Bool
   | .heim => true
   | .pflegefamilie => true
   | .klinikAlsKind => true
+  | .vergleichbar => true
   | .sonstige => false
 
 /-- Pensionsvoraussetzung (§ 1 Abs 1 Satz 1 und Abs 3; Rechtssatz RS0143764 auch für Abs 4). -/
@@ -179,6 +184,10 @@ example : anspruchDemGrunde (fall 19600101 .sonstige .eigenpension true true) = 
 
 /-- Klinikunterbringung als Kind mit Nachweis (§ 1 Abs 4), Pensionsstatus nach § 1 Abs 3 (gleichgestellt). -/
 example : anspruchDemGrunde (fall 19600101 .klinikAlsKind .gleichgestellt false true) = true := by
+  decide
+
+/-- Eine vergleichbare Einrichtung (§ 1 Abs 1 und 4), die der Aufrufer als solche einordnet, ist erfasst. -/
+example : anspruchDemGrunde (fall 19700101 .vergleichbar .eigenpension false true) = true := by
   decide
 
 /-- Erwerbstätig ohne Pensionsstatus: auch der Nachweis hilft nicht (RS0143764). -/
