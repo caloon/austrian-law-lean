@@ -66878,7 +66878,9 @@
       "norm": "KSchG §15",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/KSchG/Wiederkehrend.lean"
+        "AustrianLawLean/KSchG/Wiederkehrend.lean",
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/TNG/Zahlung.lean"
       ]
     },
     {
@@ -76579,6 +76581,17 @@
       "dateien": [
         "AustrianLawLean/BSpG/Begriffe.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TNG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ],
+      "notiz": "RS0115410 (6Ob104/01i), RS0111258 (8Ob286/98m)"
     }
   ],
   "abdeckung": [
