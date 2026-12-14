@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Kriegsopfer
 /-! ## Kriegsopferversorgung und Opferfürsorge -/
 
 open AustrianLawLean.KOVG.Rente in
-/-- **Frage:** Bei meinem Präsenzdienst habe ich eine Gesundheitsschädigung erlitten, die als Dienstbeschädigung anerkannt
+/-- **Frage:** Im Kriegsdienst habe ich eine Gesundheitsschädigung erlitten, die als Dienstbeschädigung nach dem KOVG anerkannt
 ist. Die Minderung der Erwerbsfähigkeit beträgt 15 vH. Bekomme ich deshalb Grundrente?
 **Antwort:** Nein. Nach § 9 Abs 1 KOVG gilt 15 vH als Stufe 20 vH, aber diese Mitumfassung gilt nicht für den
 Grundrentenanspruch; die Grundrente beginnt bei 20 vH (§ 7 Abs 1). -/
@@ -40,11 +40,11 @@ open AustrianLawLean.OFG.Anspruch in
 /-- **Frage:** Ich war 1944 zehn Monate aus politischen Gründen in Haft, ohne besonders schwere körperliche oder seelische
 Leiden. Bin ich deshalb als Opfer anerkannt?
 **Antwort:** Ja, als Opfer der politischen Verfolgung nach § 1 Abs 2 lit b OFG (Verlust der Freiheit von mindestens drei
-Monaten, wenn die Haft als Verfolgungsmaßnahme gilt); dann gibt es einen Opferausweis (§ 4 Abs 3). Als Kampfopfer nach
+Monaten, wenn die Haft als Verfolgungsmaßnahme gilt). Als Kampfopfer nach
 § 1 Abs 1 lit e mit Amtsbescheinigung reichen zehn Monate ohne schwere Leiden nicht. -/
 theorem frage_zehn_monate_haft :
     lit1e { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 10, schwereLeiden := .nein } = .nein ∧
-    anerkannt { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 10, freiheitsverlustMonate := 10, schwereLeiden := .nein } = .ja := by
+    abs2b { beispielGesund with ereignis := ⟨1944, 1, 1⟩, freiheitsverlustMonate := 10 } = .ja := by
   decide
 
 open AustrianLawLean.OFG.Leistungen in

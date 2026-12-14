@@ -53,6 +53,8 @@ sind nicht modelliert und liefern die Werte, die der Aufrufer übergibt.
 
 ## Nicht modelliert
 
+* Obergrenze 100 vH: Werte über 100 sind keine Minderung; `mitumfasst` und `rentenAnspruch` prüfen sie nicht (`KOVG.Rente.prozentVon` weist sie ab).
+
 * Die Richtsätze und die Einschätzung im Einzelfall (§ 7 Abs 2 KOVG, Richtsatzverordnung), die Berufsschutz-Einschätzung
   nach § 8 KOVG, die Feststellung der Dienstbeschädigung (§§ 1 bis 5, siehe `KOVG/Anspruch.lean`).
 * Die zeitliche Begrenzung „wenn und insolange“ des § 7 Abs 1 und die Dauer der Schwerbeschädigung.

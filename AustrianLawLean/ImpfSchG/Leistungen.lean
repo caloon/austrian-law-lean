@@ -76,7 +76,8 @@ example : pauschaleMitAnstalt 30 30000 = 118356 := by decide
 /-- Beispiel: ein Tag bei einer Pflegezulage von 300 € ist 10 €, also 893,56 €. -/
 example : pauschaleMitAnstalt 1 30000 = 89356 := by decide
 
-/-- Heilkosten (§ 2a Abs 1): mit Dauerfolgen immer, ohne Dauerfolgen nur bei schwerer Körperverletzung
+/-- Heilkosten (§ 2a Abs 1, Entschädigung nach § 2 Abs 1 lit a; die Rehabilitation nach lit b ist nicht modelliert; der Grundanspruch
+nach §§ 1 bis 1b ist hier vorausgesetzt): mit Dauerfolgen immer, ohne Dauerfolgen nur bei schwerer Körperverletzung
 im Sinne des § 84 Abs 1 StGB. -/
 def heilkostenAnspruch (dauerfolgen schwereKoerperverletzung : Bool) : Bool :=
   dauerfolgen || schwereKoerperverletzung

@@ -45,12 +45,12 @@ theorem frage_heim_nach_1999 :
 /-! ## Impfschaden -/
 
 open ImpfSchG.Anspruch in
-/-- **Frage:** Ich habe mich 1978 gegen Pocken impfen lassen müssen. Danach hatte ich eine schwere
+/-- **Frage:** Ich habe mich 1975 gegen Pocken impfen lassen müssen. Danach hatte ich eine schwere
     Nervenschädigung. Bekomme ich eine Entschädigung?
     **Antwort:** Ja, die Impfung erfolgte auf Grund des Pockengesetzes 1948, das bis zum 31. Dezember 1980 galt
     (§ 1 Z 2 ImpfSchG), der Schaden ist durch die Impfung verursacht. -/
-theorem frage_impfung_pocken_1978 :
-    entschaedigt (fall .pockenGesetz1948 19780315 true) = true := by
+theorem frage_impfung_pocken_1975 :
+    entschaedigt (fall .pockenGesetz1948 19750315 true) = true := by
   decide
 
 open ImpfSchG.Anspruch ImpfSchG.Leistungen in

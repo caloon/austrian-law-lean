@@ -157,7 +157,7 @@ der politischen Verfolgung (Lesart: die Haft ist Freiheitsverlust). Die Kampf-Sc
 theorem haft_verfolgung_anerkannt :
     lit1e { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 10, schwereLeiden := .nein } = .nein ∧
     abs2b { beispielGesund with ereignis := ⟨1944, 1, 1⟩, freiheitsverlustMonate := 10 } = .ja ∧
-    anerkannt { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 10, freiheitsverlustMonate := 10, schwereLeiden := .nein } = .ja := by
+    anerkannt { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 10, freiheitsverlustMonate := 10, schwereLeiden := .nein, mdeProzent := 0, monateMde50 := 0 } = .ja := by
   decide
 
 /-- § 1 Abs 2 lit c OFG, Stufen: 35 vH (Stufe 40) reicht nicht, 40 vH nicht, 45 vH (Stufe 50) reicht; 49 vH ist keine Stufe

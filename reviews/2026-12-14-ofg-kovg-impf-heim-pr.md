@@ -110,3 +110,21 @@ Geprüft wurden alle neun neuen Gesetzesmodule (`AustrianLawLean/OFG/Anspruch.le
 ---
 
 Funde: Klasse 1: 1, Klasse 2: 2, Klasse 3: 7, Klasse 4: 4
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| 1 (Klasse 1, `lit1e` ohne `kausal`) | Keine Änderung. Das „hiefür“ des Eingangssatzes bezieht sich auf den Kampf; bei lit e ist der Zusammenhang („nachweisbar aus politischen Gründen … in Haft“) im Merkmal `grund` enthalten, und `kausal` ist laut Feldkommentar für lit c, d und Abs 2 vorgesehen. Wortlaut (`NOR40067003`) gelesen; die Lesart steht im Dateikopf. Kein Rechtssatz verlangt mehr. |
+| 2 | `Fragen/Kriegsopfer.lean`: Frage spricht jetzt von Kriegsdienst und Dienstbeschädigung nach dem KOVG, nicht von Präsenzdienst. |
+| 3 | Satz zu `frage_zehn_monate_haft` beweist jetzt `lit1e = .nein` und `abs2b = .ja` (ohne den verdeckten Zweig über `beispielGesund`); der Satz über den Opferausweis ist aus der Antwort gestrichen. |
+| 4 | Keine Änderung: Die gemeinsame Wertung `grund` ist im Feldkommentar als „Kampf, politisch“ bzw. Verfolgungsgrund gekennzeichnet; die Unterscheidung für den Ausweis (§ 4) ist nicht modelliert. |
+| 5 | § 11 Abs 13 OFG unter „Nicht modelliert“ in `OFG/Leistungen.lean` aufgenommen; Docstring von `ohne_amtsbescheinigung_keine` auf „im Modell“ eingeschränkt. |
+| 6 | Obergrenze 100 vH unter „Nicht modelliert“ in `KOVG/Minderung.lean` genannt. |
+| 7 | Keine Änderung: `Ort.sonstige` ist im Kopf als Engführung unter „Nicht modelliert“ genannt. |
+| 8 | § 2 Abs 2 Satz 3 HOG (Basis der Anpassung) und Nenner 0 unter „Nicht modelliert“ in `HOG/Rente.lean`. |
+| 9 | Keine Änderung: Die Betragsanpassungen sind im Kopf als ungeprüft genannt. |
+| 10 | Docstring von `heilkostenAnspruch` nennt lit a (lit b nicht modelliert) und den vorausgesetzten Grundanspruch. |
+| 11 | Beispiel `haft_verfolgung_anerkannt` setzt `mdeProzent` und `monateMde50` auf 0, damit `anerkannt` allein über Abs 2 lit b wahr ist. |
+| 12 bis 13 | Form, nicht geändert. |
+| 14 | Frage zur Pocken-Impfung nennt das Jahr 1975 statt 1978 (`frage_impfung_pocken_1975`). |

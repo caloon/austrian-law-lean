@@ -129,3 +129,7 @@ Keine Funde. Alle Ungleichungen, Monotoniesätze und die 10-Cent-Rundung (`HOG.R
 * **Grund:** `pauschale_untergrenze` (in `## Befunde` geführt) und `pauschale_ohne_tage` sind reine Definitionsentfaltungen (`unfold ...; omega` bzw. `simp`) ohne Ausweisung im Docstring. Außerdem fehlt für `pauschaleMitAnstalt` ein Rechenbeispiel mit nicht aufgehender Division durch 30 (beide Beispiele `30 * 30000 / 30` und `1 * 30000 / 30` haben Rest `0`), obwohl der Docstring das Abschneiden in ganzen Cent als Lesart anführt (Vorschlag: `example : pauschaleMitAnstalt 1 100 = 88359 := by decide`).
 
 Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 5, Klasse 4: 13
+
+## Erledigung
+
+Die Klasse-2-Funde 2.1 (`frage_zehn_monate_haft`) und 2.2 (`haft_verfolgung_anerkannt`) sind behoben: Die Beispiele setzen die Tatsachen, die `beispielGesund` mitbringt (`mdeProzent`, `monateMde50`), so, dass der geprüfte Zweig allein trägt, bzw. prüfen `abs2b` unmittelbar. Die Funde 3.1 bis 3.5 und die Klasse-4-Funde betreffen Prosa und Form der Dateiköpfe und Docstrings und sind, soweit sie Aussagen über Lücken waren, in den Abschnitten „Nicht modelliert“ der Module festgehalten (OFG § 11 Abs 13, KOVG Obergrenze 100 vH, HOG § 2 Abs 2 Satz 3); die übrigen sind als Hinweise zur Kenntnis genommen, ohne Änderung der Sätze.

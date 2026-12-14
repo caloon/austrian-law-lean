@@ -49,6 +49,8 @@ festgestellten Wert stets; das Modell folgt ihr nicht, weil es dem Opfer schaden
 
 ## Nicht modelliert
 
+* § 11 Abs 13 OFG: Der Anspruch auf Rentenfürsorge besteht auch, wenn die Amtsbescheinigung nur wegen fehlender österreichischer
+  Staatsbürgerschaft nach dem 27. April 1945 nicht zusteht; das Modell verlangt die Amtsbescheinigung ausnahmslos.
 * Ausweise für Hinterbliebene (§ 1 Abs 3 lit a bis d, § 4 Abs 1 und 3 für sie): nur Opfer nach § 1 Abs 1 und Abs 2 sind im Modell.
 * Die Hinterbliebenenrente (§ 11 Abs 3), die Unterhaltsrente (§ 11 Abs 5) und die Zulage für Haft nach § 11 Abs 2
   (38,59 € und Valorisierung), die Rentenfürsorge nach § 11 Abs 6 ff.
@@ -120,7 +122,7 @@ theorem vermutung_ab_75 :
 /-- § 11 Abs 2 Satz 2, Lesart „zu seinen Gunsten“: Eine höhere festgestellte Minderung bleibt, die Vermutung senkt nie. -/
 theorem vermutung_nur_guenstig : vermutetMde 80 60 = 60 ∧ vermutetMde 80 10 = 30 ∧ vermutetMde 70 10 = 10 := by decide
 
-/-- Ohne Amtsbescheinigung keine Opferrente, auch nicht mit Vermutung. -/
+/-- Im Modell: ohne Amtsbescheinigung keine Opferrente, auch nicht mit Vermutung (Ausnahme des § 11 Abs 13 OFG nicht modelliert). -/
 theorem ohne_amtsbescheinigung_keine :
     opferrentenProzent 80 90 false = none ∧ opferrentenProzent 80 90 true = some 100 := by decide
 
