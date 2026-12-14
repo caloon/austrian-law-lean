@@ -172,6 +172,7 @@ SEITE_HTML = r"""<div id="umfang-karte" class="umfang">
 .umfang text{fill:var(--text);pointer-events:none;font-family:inherit}.umfang .sub{fill:var(--sub)}
 .umfang .tip{position:fixed;z-index:10;max-width:26rem;padding:.4rem .6rem;background:#111;color:#fff;font-size:.85rem;border-radius:4px;display:none;pointer-events:none}
 .umfang .info{margin:.6rem 0;padding:.5rem .8rem;border-left:4px solid var(--kreis);background:var(--zelle)}
+.umfang .lg{display:inline-block;padding:0 .45rem;margin:0 .15rem;color:#111;border-radius:3px}
 </style>
 <div class="leiste"><button id="uk-zurueck" hidden>← Gesamtbild</button><span id="uk-pfad"></span>
 <input id="uk-suche" type="search" placeholder="Gesetz suchen (Titel, Kürzel)" size="28"><span id="uk-treffer" class="sub"></span></div>
@@ -217,7 +218,8 @@ function zeichneKreis(kn,x,y,w,h,gross){
   e.addEventListener('mouseleave',function(){tip.style.display='none'});
   e.addEventListener('click',function(ev){ev.stopPropagation();info.innerHTML='';info.appendChild(document.createElement('b')).textContent=g[2]||g[1];
    info.appendChild(document.createElement('br'));info.appendChild(document.createTextNode(g[0]+' · Gesetzesnummer '+g[1]+' · '+fmt(g[3])+' geltende Dokumente im RIS · im Modell: '+(c?g[4]+' ('+(g[5]||'')+')':'nichts')+' · '));
-   var a=document.createElement('a');a.href=rislink(g);a.textContent='Gesetz im RIS';a.target='_blank';a.rel='noopener';info.appendChild(a)});
+   var a=document.createElement('a');a.href=rislink(g);a.textContent='Gesetz im RIS';a.target='_blank';a.rel='noopener';info.appendChild(a);
+   var s=D.d&&D.d[g[1]];if(g[0]==='Bund'&&s){info.appendChild(document.createTextNode(' · '));var b=document.createElement('a');b.href=s;b.textContent='Paragraph für Paragraph';info.appendChild(b)}});
   svg.appendChild(e);
   if((c||tr_)||(r[2]*r[3]>(gross?3200:5200))){var f=gross?12:10;if(r[2]>46&&r[3]>f+3){var t=kurz(c&&g[5]?g[5]:g[2],r[2]-4,f);if(t)svg.appendChild(el('text',{x:(r[0]+3).toFixed(1),y:(r[1]+f).toFixed(1),'font-size':f,'font-weight':c?700:400,'class':c?'':'sub'},t))}}});
  svg.appendChild(el('rect',{'class':'zg',x:x,y:y,width:w,height:h}));
@@ -246,8 +248,7 @@ def legende_html() -> str:
     """Farbstufen der Karte als kleine Kästchen mit Prozentangabe."""
     stufen = [0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
     teile = [
-        f'<span style="display:inline-block;padding:0 .45rem;margin:0 .15rem;background:{farbe(s)};'
-        f'color:#111;border-radius:3px">{s:.0%}</span>'
+        f'<span class="lg" style="background:{farbe(s)}">{s:.0%}</span>'
         for s in stufen
     ]
     return " ".join(teile)
@@ -279,7 +280,7 @@ def rangliste_html(umfang: dict, stand: dict, n: int = 20, mindest: int = 30) ->
     )
 
 
-def interaktiv(umfang: dict, stand: dict) -> str:
+def interaktiv(umfang: dict, stand: dict, seiten: dict[str, str] | None = None) -> str:
     """Block für die Webseite: Treemap mit Hover, Klick-Zoom und Suche, in reinem HTML/JS ohne Fremdbibliothek."""
     gesetze = umfang["gesetze"]
     vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
@@ -287,7 +288,10 @@ def interaktiv(umfang: dict, stand: dict) -> str:
     zeilen = [[g["kreis"], g["gesetzesnummer"], kurztitel(g["titel"] or ""), g["dokumente"],
                deckung.get((g["kreis"], g["gesetzesnummer"]), 0), namen.get((g["kreis"], g["gesetzesnummer"]), "")]
               for g in gesetze]
-    daten = json.dumps({"stand": umfang.get("stand"), "gesetze": zeilen}, ensure_ascii=False, separators=(",", ":"))
+    kopf = {"stand": umfang.get("stand"), "gesetze": zeilen}
+    if seiten:  # Gesetze mit Detailseite (Bund): Gesetzesnummer -> Seite, für den Link „Paragraph für Paragraph“
+        kopf["d"] = seiten
+    daten = json.dumps(kopf, ensure_ascii=False, separators=(",", ":"))
     seite = SEITE_HTML.replace("__LEGENDE__", legende_html()).replace("__DATEN__", daten.replace("</", "<\\/"))
     return seite + rangliste_html(umfang, stand)
 
