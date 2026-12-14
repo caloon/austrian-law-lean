@@ -164,6 +164,10 @@ legt nach dem Wortlaut nur fest, welche Prüfungen das sind.
   Abschlussprüfung eines Lehrgangs, BVwG W111 2294156-2).
 * Wie die Kommission die Note nach der Kompensationsprüfung setzt (§ 7 Abs 5), die Beurteilungsgrundlagen (§ 7 Abs 1),
   die Leistungsbeurteilungsverordnung (§ 8a Abs 4b).
+* § 1 Abs 2 und 3 (die Berechtigungen; Externistenprüfung nach § 42 SchUG), § 2 (personenbezogene Bezeichnungen), § 7
+  Abs 2 (kein Rücktritt nach Entgegennahme der Aufgabenstellung; die Teilprüfung ist zu beurteilen), § 8b Abs 3
+  (Aufbewahrung der Unterlagen), § 11a (Verweise in der jeweils geltenden Fassung), § 12 (Inkrafttreten), § 13
+  (Vollziehung) und die Anlagen (Formulare).
 
 Keine Rechtsauskunft. Siehe README.
 -/
