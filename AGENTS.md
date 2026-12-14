@@ -219,6 +219,7 @@ prüfbar und aussagekräftig** ist:
    tools/dot_export.sh --pruefen   # site/dot/*.dot gegen die Ausgabe von Lean; nach gewollter Änderung: tools/dot_export.sh (SVG braucht Graphviz)
    verify/check_negative.sh   # Negativkontrollen (#915): absichtlich falsche Aussagen unter NegativeControls/ und gefälschte Eingaben für die Prüfungen müssen scheitern; neue überlebende Mutanten aus Reviews als `NegativeControls/NCnn_….lean` mit `-- ERWARTET:`-Zeile ergänzen; etwa eine Minute, ändert keine Projektdatei
    verify/check_golden.sh   # Vergleichsrechnungen (#914): Lean-Tabellen (`verify/golden/*.lean`, per `lake env lean --run`) gegen UNABHÄNGIGE Python-Rechnungen (`verify/golden/*_ref.py`, aus dem Gesetzestext, nie aus dem Lean-Code übersetzt): Datum/Fristen/Fristende (`DatumJahre`), Valorisierung PartG (`GeldPartG`), AMPFG-Beiträge (`GeldAMPFG`); exakt gleich, sonst Ausgang 1 (erst die Norm im RIS lesen, dann entscheiden); belegte Lesarten nur in `verify/golden/ausnahmen.tsv` (Schlüssel mit Modulkürzel); etwa 15 Sekunden, ändert keine Projektdatei
+   python3 tools/grundrechte_karte.py --pruefen   # Karte „Grundrechte“ (`site/grundrechte.json`) gegen die Dateien: Module, Schablonen, Zitate, Zuordnung jeder Schablone zu ihrem Artikel (#729); Ausgang 1 bei Fehlern
    ```
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst

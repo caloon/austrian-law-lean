@@ -48,3 +48,5 @@ jobs:
         env:
           BEGRENZT_MAX: 64G
         run: verify/check_golden.sh
+      - name: Karte Grundrechte prüfen (site/grundrechte.json gegen die Dateien, Schablone zu Artikel)
+        run: python3 tools/grundrechte_karte.py --pruefen
