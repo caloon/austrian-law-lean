@@ -1,5 +1,7 @@
 # Semantische Prüfung: HOG, ImpfSchG und Fragen (`OpferImpfHeim`)
 
+> **Hinweis (15. 12. 2026):** Das Impfschadengesetz ist nicht mehr Teil dieses Beitrags, weil es zu einem offenen Paket in `PLAN.md` gehört (AP 184, Epidemiegesetz 1950 und Impfschadengesetz). Die Funde zum ImpfSchG unten sind damit gegenstandslos; die Fragen zum HOG stehen jetzt in `AustrianLawLean/Fragen/Heimopfer.lean`.
+
 Geprüfte Dateien:
 - `AustrianLawLean/HOG/Anspruch.lean`
 - `AustrianLawLean/HOG/Rente.lean`

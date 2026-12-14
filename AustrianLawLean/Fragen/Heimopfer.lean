@@ -1,16 +1,14 @@
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
-import AustrianLawLean.ImpfSchG.Anspruch
-import AustrianLawLean.ImpfSchG.Leistungen
 
 /-!
-# Fragen: Heimopferrente und Impfschaden
+# Fragen: Heimopferrente
 
-Beispielfragen an die Module zu HOG und ImpfSchG. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an die Module zum HOG. Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.Fragen.OpferImpfHeim
+namespace AustrianLawLean.Fragen.Heimopfer
 
 /-! ## Heimopferrente -/
 
@@ -43,24 +41,4 @@ theorem frage_heim_nach_1999 :
     anspruchDemGrunde (fall 20030301 .heim .eigenpension false true) = false := by
   decide
 
-/-! ## Impfschaden -/
-
-open ImpfSchG.Anspruch in
-/-- **Frage:** Ich habe mich 1975 gegen Pocken impfen lassen müssen. Danach hatte ich eine schwere
-    Nervenschädigung. Bekomme ich eine Entschädigung?
-    **Antwort:** Ja, die Impfung erfolgte auf Grund des Pockengesetzes 1948, das bis zum 31. Dezember 1980 galt
-    (§ 1 Z 2 ImpfSchG), der Schaden ist durch die Impfung verursacht. -/
-theorem frage_impfung_pocken_1975 :
-    entschaedigt (fall .pockenGesetz1948 19750315 true) = true := by
-  decide
-
-open ImpfSchG.Anspruch ImpfSchG.Leistungen in
-/-- **Frage:** Ich habe nach einer Impfung, die im Mutter-Kind-Paß stand, eine Gehörschädigung behalten, die
-    bleibt. Bekomme ich die Heilkosten?
-    **Antwort:** Ja, die Impfung ist nach § 1b Abs 3 ImpfSchG erfasst, und mit Dauerfolgen gibt es Heilkosten
-    (§ 2a Abs 1 ImpfSchG). -/
-theorem frage_dauerfolge_heilkosten :
-    entschaedigt (fall .mutterKindPass 20200101 true) = true ∧ heilkostenAnspruch true false = true := by
-  decide
-
-end AustrianLawLean.Fragen.OpferImpfHeim
+end AustrianLawLean.Fragen.Heimopfer

@@ -1,5 +1,7 @@
 # Semantische Prüfung: OFG, KOVG, HOG, ImpfSchG und Fragen
 
+> **Hinweis (15. 12. 2026):** Das Impfschadengesetz ist nicht mehr Teil dieses Beitrags, weil es zu einem offenen Paket in `PLAN.md` gehört (AP 184, Epidemiegesetz 1950 und Impfschadengesetz). Die Funde zum ImpfSchG unten sind damit gegenstandslos; die Fragen zum HOG stehen jetzt in `AustrianLawLean/Fragen/Heimopfer.lean`.
+
 Geprüft wurden alle neun neuen Gesetzesmodule (`AustrianLawLean/OFG/Anspruch.lean`, `AustrianLawLean/OFG/Leistungen.lean`, `AustrianLawLean/KOVG/Anspruch.lean`, `AustrianLawLean/KOVG/Minderung.lean`, `AustrianLawLean/KOVG/Rente.lean`, `AustrianLawLean/HOG/Anspruch.lean`, `AustrianLawLean/HOG/Rente.lean`, `AustrianLawLean/ImpfSchG/Anspruch.lean`, `AustrianLawLean/ImpfSchG/Leistungen.lean`) sowie die beiden Fragendateien (`AustrianLawLean/Fragen/Kriegsopfer.lean`, `AustrianLawLean/Fragen/OpferImpfHeim.lean`) gegen die zitierten RIS-Normtexte (`sources/NOR*.txt`) nach dem Standard aus `SKILL.md`.
 
 ---

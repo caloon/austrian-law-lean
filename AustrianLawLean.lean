@@ -1704,8 +1704,6 @@ import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Leistungen
-import AustrianLawLean.Fragen.OpferImpfHeim
+import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
-import AustrianLawLean.ImpfSchG.Anspruch
-import AustrianLawLean.ImpfSchG.Leistungen
