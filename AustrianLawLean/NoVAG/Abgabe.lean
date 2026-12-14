@@ -63,6 +63,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **KfzBStR 2021 Rz 665** (BMF-Findok, Fassung 2 ab 19. 6. 2024, GZ 2024-0.450.492; Abschnitt B.3.4.2, Kapitelfassung ab 1. 7. 2021; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/kfzbstr-2021/rz-665`; Quelle: Bundesministerium für Finanzen, Findok): „Die Zulassung auf den Fahrzeughändler darf nicht länger als drei Monate dauern. Wird dieser Zeitraum überschritten, entsteht die Pflicht zur Leistung der Normverbrauchsabgabe gemäß § 1 Z 3 NoVAG 1991 mit dem Tag der Überschreitung.“ Und: „Im Unterschied zu einem Vorführkraftfahrzeug werden Kraftfahrzeuge mit einer Tageszulassung nicht auf Straßen des öffentlichen Verkehrs verwendet und dienen daher auch keinem Vorführzweck.“ Verhältnis zum modellierten Gesetz (§ 3 Abs 1 Z 2 NoVAG, `NOR40273766`): **deckt** die Dreimonatsgrenze und den Beginn der Steuerpflicht nach § 1 Z 3 „mit dem Tag der Überschreitung“ (Wortlaut mit `--datum 2024-06-19` abgefragt, gleich dem heutigen) und **ergänzt** die Abgrenzung der Tageszulassung vom Vorführkraftfahrzeug. Den Tag der Überschreitung bildet das Modell nicht ab (siehe „Nicht modelliert“): insoweit **offen**.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NoVAG 1991 §6" --gericht Vwgh` (14 Treffer, zehn gesichtet). Zu § 6 Abs 9

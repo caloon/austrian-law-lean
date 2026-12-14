@@ -36,6 +36,8 @@ Zitate (Tarifpost 9, Abs 1 und 2 mit Auslassungen):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **GebR 2025 Rz 536** (BMF-Findok, Fassung 2 ab 17. 4. 2025, GZ 2025-0.288.445; Abschnitt 10.8.2, Kapitelfassung ab 1. 4. 2025; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/gebr-2025/rz-536`; Quelle: Bundesministerium für Finanzen, Findok): „Z 1 gewöhnlicher Reisepass, Fremdenpass, Konventionsreisepass 75,90 Euro“ und „Z 2 Reisepass gemäß § 17 Abs. 2 erster Satz Passgesetz 1992 (Expresspass) 100 Euro“ (die Tabelle nennt ebenso für Z 3 30 Euro, für Z 8 und für den Personalausweis nach Abs 2 Z 1 je 61,50 Euro). Verhältnis zum modellierten Gesetz (§ 14 TP 9 Abs 1 und 2 GebG 1957, `NOR40278450`): **weicht ab (überholt)**. Die Beträge der Richtlinie sind genau die Beträge des Gesetzes bis 30. Juni 2025 (Fassung mit `--datum 2025-06-30` abgefragt: 75,90, 100, 220, 30, 45, 165, 66, 28,50 und 61,50 Euro; auch die Pauschalbeträge 59,10 und 85,07 Euro der zweiten Spalte stehen dort in Abs 5 Z 3). Seit 1. Juli 2025 gelten die höheren Beträge des Gesetzes (`--datum 2025-07-01`: 112, 148, 326, 44, 67, 245, 98, 42 und 91 Euro; § 14 in der Fassung BGBl. I Nr. 20/2025, § 37 Abs 52 GebG), mit denen das Modul rechnet. Die Kapitelfassung der Richtlinie (ab 1. April 2025) ist älter als diese Erhöhung; für Anträge ab dem 1. Juli 2025 darf das Modul diese Randzahl nicht als Betrag verwenden.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GebG §14 TP9" --gericht Vwgh` (ein Treffer, betrifft andere

@@ -46,6 +46,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **KfzBStR 2021 Rz 926** (BMF-Findok, Fassung 2 ab 19. 6. 2024, GZ 2024-0.450.492; Abschnitt B.6.1.7, Kapitelfassung ab 19. 6. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/kfzbstr-2021/rz-926`; Quelle: Bundesministerium für Finanzen, Findok): „Beginnend mit 1. Jänner 2022 und letztmalig mit 1. Jänner 2024 werden bei Personen und Kombinationskraftwagen (Klasse M1), der CO2-Abzugsposten, der Malusgrenzwert, der Malusbetrag und der Höchststeuersatz, wie in der folgenden Tabelle dargestellt, abgeändert“; die Tabelle nennt für 1. Juli 2021, 1. Jänner 2022, 2023 und 2024 den CO2-Abzugsbetrag 112, 107, 102 und 97 g/km, den Malus-Grenzwert 200, 185, 170 und 155 g/km, den Malusbetrag 50, 60, 70 und 80 Euro und den Höchststeuersatz 50, 60, 70 und 80 %. Verhältnis zum modellierten Gesetz (§ 6 Abs 2 mit Abs 7 NoVAG, `NOR40279854`; Wortlaut mit `--datum 2024-06-19` abgefragt, gleich dem heutigen bis auf den inzwischen aufgehobenen Abs 3): **deckt** die Jahreswerte 2022 bis 2024, die das Modell aus den Schritten des Abs 7 rechnet (`abzugPkw`, `malusgrenzePkw`, `malusbetragPkw`, `hoechstsatzPkw`; per Definition 107, 185, 60, 60 für 2022, 102, 170, 70, 70 für 2023 und 97, 155, 80, 80 für 2024). Damit ist der Vorbehalt in den Befunden (die Werte seien gegen eine amtliche Jahrestabelle zu prüfen) für 2022 bis 2024 erledigt. Für die Jahre ab 2025 (Absenkung um 3 je Jahr, `pkw_jahreswerte`) und für Krafträder regelt die Randzahl nichts: insoweit **offen**.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NoVAG 1991 §6" --gericht Vwgh` (14 Treffer, zehn gesichtet). Die

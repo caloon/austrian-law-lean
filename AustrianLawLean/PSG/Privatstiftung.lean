@@ -60,6 +60,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **StiftR 2009 Rz 20** (BMF-Findok, Fassung 1 ab 16. 11. 2009, GZ BMF-010200/0011-VI/6/2009; Abschnitt 2.1, Kapitelfassung ab 16. 11. 2009; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/stiftr-2009/rz-20`; Quelle: Bundesministerium für Finanzen, Findok): „Privatstiftungen sind als inländische eigentümerlose juristische Personen des privaten Rechts Körperschaftsteuersubjekte und Zurechnungssubjekte für die von ihnen erzielten Einkünfte (Trennungsprinzip)“. Verhältnis zum modellierten Gesetz (§ 1 Abs 1 PSG, `NOR40070515`): **deckt** den Inlandssitz und die Rechtspersönlichkeit der Privatstiftung sowie ihre Trennung vom Stifter (siehe RS0115134 unten). „Eigentümerlos“ ist ein Begriff der Richtlinie, der im Wortlaut des § 1 PSG nicht steht. Die steuerliche Folge (Körperschaftsteuersubjekt nach § 1 Abs 2 Z 1 KStG 1988, „Inländische juristische Personen des privaten Rechts“, `NOR40254333`) **ergänzt** das Gesetz; die Besteuerung ist im Modul nicht modelliert (siehe „Nicht modelliert“): insoweit **offen**.
+
 ## Rechtsprechung
 
 Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG §5"` (4 Treffer).

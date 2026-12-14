@@ -17,6 +17,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **KfzBStR 2021 Rz 1427** (BMF-Findok, Fassung 2 ab 19. 6. 2024, GZ 2024-0.450.492; Abschnitt C.2.3, Kapitelfassung ab 1. 7. 2021; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/kfzbstr-2021/rz-1427`; Quelle: Bundesministerium für Finanzen, Findok): „Wird Kraftfahrzeugen ein Wechselkennzeichen gemäß § 48 Abs. 2 KFG 1967 zugewiesen, so ist die Kraftfahrzeugsteuer nur für das Kraftfahrzeug zu entrichten, das der höchsten Steuer unterliegt. Kraftfahrzeuge, die gemäß § 2 Abs. 1 KfzStG 1992 steuerbefreit sind, sind dabei nicht zu berücksichtigen.“ Verhältnis zum modellierten Gesetz (§ 2 Abs 2 Satz 1 und 3 KfzStG 1992, `NOR40268866`): **deckt** beide Sätze (`wechsel_hoechstens_einzeln`, `wechsel_befreit_nicht_beruecksichtigt`; Wortlaut des § 2 Abs 2 mit `--datum 2021-07-01` und `--datum 2024-06-19` abgefragt, bis auf die Verweisung auf das VersStG 1953 gleich dem heutigen). Zu den Sätzen 2 und 4 (Einbeziehung der Fahrzeuge mit motorbezogener Versicherungssteuer, Anrechnung der entrichteten Versicherungssteuer; Lesart 1 unten) sagt die Richtlinie nichts: insoweit **offen**.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KfzStG 1992 §2 Abs2"`, `"§2 Abs3"`, `"§5"` und `"§6"` (Vwgh): jeweils 0 Treffer. Für § 1 Abs 2 (überzählige Anhänger) siehe `KfzStG.Steuerpflicht` (VwGH 2005/16/0282, 2010/16/0056): Die dort
