@@ -10653,7 +10653,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ZustG/Zustellung.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
       ],
       "historisch": [
         "NOR12060678"
@@ -10669,7 +10670,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ZustG/Zustellung.lean"
+        "AustrianLawLean/ZustG/Zustellung.lean",
+        "AustrianLawLean/ZustG/Ersatzzustellung.lean"
       ]
     },
     {
@@ -10697,7 +10699,8 @@
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/ZustG/Zustellung.lean"
+        "AustrianLawLean/ZustG/Zustellung.lean",
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
       ],
       "historisch": [
         "NOR40050292"
@@ -10715,7 +10718,8 @@
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/ZustG/Zustellung.lean"
+        "AustrianLawLean/ZustG/Zustellung.lean",
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
       ],
       "notiz": "Abs 6 zitiert (Gegenschluss zu § 26 Abs 2)",
       "historisch": [
@@ -57186,7 +57190,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/ZustG/Empfaenger.lean"
+        "AustrianLawLean/ZustG/Empfaenger.lean",
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
       ],
       "notiz": "Abs 3 zitiert (Zustellungsbevollmächtigter als Empfänger)"
     },
@@ -57201,7 +57206,8 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
-        "AustrianLawLean/ZustG/Empfaenger.lean"
+        "AustrianLawLean/ZustG/Empfaenger.lean",
+        "AustrianLawLean/ZustG/Ersatzzustellung.lean"
       ]
     },
     {
@@ -65188,6 +65194,437 @@
         "AustrianLawLean/ABGB/MuendelsichereLiegenschaften.lean"
       ],
       "notiz": "Anlegung von Mündelgeld, Verweis im Modulkopf"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40050288",
+      "hash": "sha256:bf49b985b592aa8cb68ff27936a87308a52244d04a421c79e5853c883d4bf508",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40096021",
+      "hash": "sha256:53c4a10f81e335700c398524b12ad8ba5f163e31ce9e93a6135a4d9704242900",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40096022",
+      "hash": "sha256:06d9f8ba94537087c31f4b016086323b95b1f882069063a85de7eeaf58bc90c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40096023",
+      "hash": "sha256:9e48eee4838a4bfe939411f0752e25f07241b4f9be30c5fda0c29d334f9a391c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40096024",
+      "hash": "sha256:8a8d4e0ca7d533d15007c6396e37a94109e77b69599ff034efac6d8c5f609473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40211382",
+      "hash": "sha256:638ebc6d6abcbfc4cf04fae88fbf859dfd61d4ba5d4ba7e28bbf2246e14c2e81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean",
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40211382 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12066873",
+      "hash": "sha256:6f6e2e5b14a5a3cd4c01f38deb37c3744848b080141337823aed8b95859b90dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ersatzzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40096029",
+      "hash": "sha256:f38071a964a3bca193b411ec2b7262c2013fb9df9eb96b49cce6172d92420266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ersatzzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40096030",
+      "hash": "sha256:734385d8d2d3a05ad54b08f0f5cd2b95d49d1f248dc6898e92665e45547cd0b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ersatzzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40096034",
+      "hash": "sha256:a342b6468a65656ab96c9e41da6a19723e548c7b445435092a49b9aff370599b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40096037",
+      "hash": "sha256:4d8111d566e2b5ae1a3facfe3c69559e4d73fbbc46315649ca1a68390ad62bf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40096039",
+      "hash": "sha256:d340a5d53e72c68b66051b7de1cfff4831dcd5cddfe97b76a232deb7e860f3b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40148258",
+      "hash": "sha256:81a7485db9c7d92b50c1d2f6fc4b6e5866ba5b231f75f291e0f18abf5a2803c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40148259",
+      "hash": "sha256:3c179448e45bbb1976369187652341a0fdd411cd989cb16e1e75dc74051a5fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40096027",
+      "hash": "sha256:f71a4fc4fb89e607a1bae56c3366d00ce72d27d1ffa2827d54d8878f5d847de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40192230",
+      "hash": "sha256:4870bbefa8012bbc3e28d0d820ccf07cbef1d5963917232abc206fa6f6c6f3a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40096053",
+      "hash": "sha256:bfcac6dbb1a38ac244baeb248f49c8908606dec002cd026a8360147436d4fbf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40211389",
+      "hash": "sha256:85cdd25158fa0137b88e24c192eb9d9b1963d25fbc09d1d740c3678f5300eb1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40211390",
+      "hash": "sha256:b8d6be0ab11c4896d51417cc031c521e0337353338020bf53aaec8e81ff4773a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "28b",
+      "dokumentnummer": "NOR40211395",
+      "hash": "sha256:8c3ec9493640816ed722074338efa85aa0f4aecaaf358a1800dbf4c08648e758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40249211",
+      "hash": "sha256:07a5b0e155e184d26c347b31050eb966e19d21a8da68a0a0a980e276d041d037",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40249212",
+      "hash": "sha256:2a9b46bde42611ae35082e051f46eba98921071eb0164f1674654b6d57e71012",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40211384",
+      "hash": "sha256:1ef8efc16bd0fb3cbee8b7fad867d5e4a0fc6986780522906a0f02b478674e4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustelldienste.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40211385",
+      "hash": "sha256:b2758bee960f82f1c12bcf3521556eb3d6eb3675a946162b963ccd83a43a2191",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustelldienste.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40211386",
+      "hash": "sha256:4d6b262ae9d4eaf659fb39161319cef50e2e57c2225cd75117cac48245c9c000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustelldienste.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40211394",
+      "hash": "sha256:2c20ba9e19063c1e76f85f7650c5523e3747f6f805037225a61a4ac744aa735b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustelldienste.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "NOR40249213",
+      "hash": "sha256:e00799ae9167bcc3218c164b059b38cfd643a2f8fc96cfc65de819983b9e55c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustelldienste.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40096055",
+      "hash": "sha256:5fad41d30845498811ce471c094c8dd619a7e60c554d6ae7f68c52613e77d705",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40096058",
+      "hash": "sha256:8867b8e257aa889a3095bb00060a149e9aabc3a5abcd3d4881cc6eca279ba22f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40096059",
+      "hash": "sha256:67f93430b60997aa1258229cdce58464836edcd2cbee6616e27f7f49cb840047",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40148262",
+      "hash": "sha256:e010e9131e2c8dda68f2e670e44910e0f15e07287f4c3f586cbb643daff6fa4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40211392",
+      "hash": "sha256:7bf7913e075d3a5819f1e223cf430c7bf0eee32f54dde405b28a9b6cac8d0979",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40249214",
+      "hash": "sha256:fad158699abe16daf20a5b751d0228250d1802ca08390d2d8f309554051298ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -77079,6 +77516,110 @@
         "AustrianLawLean/EMRK/Ausweisung.lean"
       ],
       "notiz": "EGMR (RIS-Justiz): RS0125331 (Čonka gegen Belgien, Bsw51564/99), RS0129577 und RS0129578 (Hirsi Jamaa gegen Italien, Bsw27765/09), RS0131176, RS0132395"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Grundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ausland.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Ersatzzustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §24a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Sonderzustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §28b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/ElektronischeZustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustelldienste.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
+      ]
     }
   ],
   "abdeckung": [
