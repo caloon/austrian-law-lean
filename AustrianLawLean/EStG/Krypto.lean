@@ -83,6 +83,9 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** EStR 2000 Rz 6178ab (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 20.2.3a.2.2.2, Kapitelfassung ab 21. 4. 2026; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/estr-2000/rz-6178ab`; Quelle: Bundesministerium für Finanzen, Findok):
+* **EStR 2000 Rz 6178ab:** „Gemäß § 27b Abs. 3 Z 2 zweiter Satz EStG 1988 stellt der Tausch einer Kryptowährung gegen eine andere Kryptowährung keine Realisierung dar. In diesem Fall sind die Anschaffungskosten der eingetauschten Kryptowährung auf die erhaltene Kryptowährung zu übertragen; die gesamte Wertsteigerung wird dadurch erst im Rahmen einer späteren Realisierung der erhaltenen Kryptowährung erfasst. Dies gilt jedoch nur, soweit sowohl die hingegebene als auch die erhaltene Kryptowährung die Voraussetzungen des § 27b Abs. 4 EStG 1988 erfüllen.“ Verhältnis zum modellierten Gesetz (§ 27b Abs 3 Satz 2 und Abs 4 EStG 1988, `NOR40254900`): **deckt** die Steuerneutralität des Krypto-zu-Krypto-Tausches und **ergänzt** den Wortlaut um die ausdrückliche Übertragung der Anschaffungskosten sowie die Ausgrenzung von Nicht-Kryptowährungen (wie NFTs) und baren Zuzahlungen.
+
 ## Rechtsprechung
 
 Abfragen: `ris.py judikatur "EStG 1988 §27b" --gericht Vwgh` (0 Treffer) und `"EStG 1988 §31"` (55

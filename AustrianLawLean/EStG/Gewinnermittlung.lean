@@ -29,6 +29,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** EStR 2000 Rz 684 und 3711 (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitte 4.4.5, Kapitelfassung ab 5. 6. 2013, und 9.1.1.3, Kapitelfassung ab 13. 3. 2024; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/estr-2000/rz-684` und `bmf-findok/estr-2000/rz-3711`; Quelle: Bundesministerium für Finanzen, Findok):
+* **EStR 2000 Rz 684:** „Durchlaufende Posten sind ertragsteuerlich unbeachtlich. Beispiele: Gerichtsgebühren, Stempelkosten, Vollzugskosten oder Fremdgelder eines Rechtsanwalts, auch dann wenn sie nicht gesondert verwahrt werden, Einnahmen eines Hausverwalters für den Hauseigentümer.“ Verhältnis zum modellierten Gesetz (§ 4 Abs 3 Satz 2 EStG 1988, `NOR40279886`): **deckt** das Ausscheiden durchlaufender Posten und **ergänzt** den Gesetzeswortlaut um Fallgruppen aus der Praxis.
+* **EStR 2000 Rz 3711:** „Tätigt der Steuerpflichtige keine Investitionen, steht ihm jedenfalls ein Grundfreibetrag in Höhe von 15% (vor 1.1.2022 beginnende Wirtschaftsjahre: 13%) des Gewinnes, höchstens aber in Höhe von 15% (vor 1.1.2022 beginnende Wirtschaftsjahre: 13%) von 33.000 Euro (vor 1.1.2024 beginnende Wirtschaftsjahre: 30.000 Euro) zu. Der Grundfreibetrag kann daher höchstens 4.950 Euro (vor 1.1.2024 beginnende Wirtschaftsjahre: 4.500 Euro; vor 1.1.2022 beginnende Wirtschaftsjahre: 3.900 Euro) betragen.“ Und: „Der Grundfreibetrag steht dem Steuerpflichtigen pro Veranlagungsjahr nur einmal zu.“ Verhältnis zum modellierten Gesetz (§ 10 Abs 1 Z 2 und 3 EStG 1988, `NOR40279887`): **deckt** Satz (15 %), Bemessungsgrundlage (33 000 Euro) und Höchstbetrag (4 950 Euro) und **ergänzt** Regeln für mehrere Betriebe und Rumpfwirtschaftsjahre (im Modell nicht abgebildet).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §4 Abs3" --gericht Vwgh` (127 Treffer, 10 gelesen).
