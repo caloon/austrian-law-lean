@@ -1,4 +1,5 @@
-<section class="abstimmung" id="abstimmung" data-ergebnis="ja">
+<div class="beispiele" id="beispiele">
+<section class="abstimmung" id="abstimmung" data-reiter="Nationalrat: Verfassungsgesetz" data-ergebnis="ja">
 <div class="gesetz">
 <h2>Wann beschließt der Nationalrat ein Verfassungsgesetz?</h2>
 <blockquote>„… nur in Anwesenheit von mindestens der Hälfte der Mitglieder und mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen …“ <cite>Art 44 Abs 1 B-VG</cite></blockquote>
@@ -11,7 +12,7 @@
 </div>
 <div class="beweis">
 <h2>Dieselbe Regel in Lean</h2>
-<!-- LEAN beschlossen -->
+<!-- LEAN BVG/Verfassungsgesetz.lean#beschlossen -->
 <p>Mit den gewählten Stimmen eingesetzt (wer nicht abstimmt, gilt hier als abwesend):</p>
 <ul class="probe">
 <li><code>2 * 183 ≥ 183</code><span>die Hälfte ist anwesend</span></li>
@@ -22,7 +23,37 @@
 <div class="highlight beispiel"><pre><b class="k">example</b> : beschlossen 183 <b class="j">122</b> <b class="n">61</b> := <b class="k">by</b> decide</pre></div>
 <p class="womit">Lean rechnet diesen einen Fall aus.</p>
 <h2>Und ein Beweis für alle Fälle</h2>
-<!-- LEAN sperrminoritaet -->
+<!-- LEAN BVG/Verfassungsgesetz.lean#sperrminoritaet -->
 <p>Ist mehr als ein Drittel der abgegebenen Stimmen Nein, scheitert der Beschluss, egal wie viele abstimmen.</p>
 </div>
 </section>
+<section class="abstimmung" id="umlaufbeschluss" data-reiter="Wohnhaus: Umlaufbeschluss" data-ergebnis="ja">
+<div class="gesetz">
+<h2>Wann kommt im Wohnhaus ein Umlaufbeschluss zustande?</h2>
+<blockquote>„… entweder die Mehrheit aller Miteigentumsanteile oder die Mehrheit von zwei Dritteln der abgegebenen Stimmen … Im zweitgenannten Fall muss die Mehrheit überdies zumindest ein Drittel aller Miteigentumsanteile erreichen.“ <cite>§ 24 Abs 4 WEG 2002</cite></blockquote>
+<div class="bogen" aria-hidden="true"></div>
+<p class="anleitung">Für Weg 1 muss das Ja über die Hälfte aller Anteile reichen, für Weg 2 bis zum <b>blauen Strich</b> (zwei Drittel der abgegebenen) und bis zum Drittel aller Anteile.</p>
+<p class="anleitung">21 Eigentümer mit je 30 bis 130 Anteilen. Anklicken wechselt: Ja, Nein, Enthaltung.</p>
+<div class="haus"></div>
+<p class="ergebnis" role="status"><b>Beschlossen.</b> Weg 2: 640 der 870 abgegebenen Anteile sind mindestens zwei Drittel und auch mindestens ein Drittel aller 1680.</p>
+</div>
+<div class="beweis">
+<h2>Dieselbe Regel in Lean</h2>
+<!-- LEAN WEG/Beschluss.lean#mehrheitAller,zweiDrittel,beschlossen -->
+<p>Zwei Wege führen zum Ja, einer genügt. Mit den gewählten Anteilen eingesetzt:</p>
+<ul class="probe">
+<li class="weg nein"><b>Weg 1: Mehrheit aller Anteile</b></li>
+<li class="nein"><code>1680 &lt; 2 * 640</code><span>mehr als die Hälfte aller Anteile</span></li>
+<li class="weg"><b>Weg 2: zwei Drittel der abgegebenen Stimmen</b></li>
+<li><code>2 * (640 + 230) ≤ 3 * 640</code><span>zwei Drittel der abgegebenen</span></li>
+<li><code>1680 ≤ 3 * 640</code><span>ein Drittel aller Anteile</span></li>
+</ul>
+<div class="highlight beispiel"><pre><b class="k">example</b> : beschlossen 1680 <b class="j">640</b> <b class="n">230</b> = true := <b class="k">by</b> decide</pre></div>
+<p class="womit">Lean rechnet diesen einen Fall aus.</p>
+<h2>Und ein Beweis für alle Fälle</h2>
+<!-- LEAN WEG/Beschluss.lean#mindestens_ein_drittel -->
+<p>Ohne ein Drittel aller Anteile gibt es nie einen Beschluss, gleich welcher Weg und wie viele sich enthalten.</p>
+<p class="annahme">Eine Enthaltung zählt hier wie eine nicht abgegebene Stimme; ausdrücklich sagt das Gesetz dazu nichts. Vorausgesetzt ist, dass alle Gelegenheit zur Äußerung hatten (§ 24 Abs 1).</p>
+</div>
+</section>
+</div>

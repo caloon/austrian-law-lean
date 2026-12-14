@@ -119,9 +119,90 @@
     });
   }
 
-  // Startseite: 183 Sitze, die Regel aus BVG/Verfassungsgesetz.lean (`beschlossen`)
+  // Startseite: mehrere Beispiele, je ein Reiter; ohne JavaScript stehen sie untereinander
+  const rahmen = document.getElementById('beispiele');
+  if (!rahmen) return;
+  const felder = [...rahmen.children], leiste = document.createElement('div');
+  leiste.className = 'reiter'; leiste.setAttribute('role', 'tablist'); leiste.setAttribute('aria-label', 'Beispiele');
+  const reiter = felder.map(f => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'reiter-' + f.id; b.textContent = f.dataset.reiter; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', f.id);
+    f.setAttribute('role', 'tabpanel'); f.setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', () => waehlen(f));
+    leiste.append(b); return b;
+  });
+  function waehlen(feld) {
+    felder.forEach((f, i) => { f.hidden = f !== feld; reiter[i].setAttribute('aria-selected', f === feld); reiter[i].tabIndex = f === feld ? 0 : -1; });
+  }
+  leiste.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = (reiter.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1) + reiter.length) % reiter.length;
+    waehlen(felder[i]); reiter[i].focus();
+  });
+  rahmen.prepend(leiste);
+  const ausAdresse = () => felder.find(f => '#' + f.id === location.hash);
+  waehlen(ausAdresse() || felder[0]);
+  addEventListener('hashchange', () => { const f = ausAdresse(); if (f) { waehlen(f); f.scrollIntoView(); } });
+  umlauf(document.getElementById('umlaufbeschluss'));
+
+  // Wohnhaus: die Regel aus WEG/Beschluss.lean (`mehrheitAller`, `zweiDrittel`, `ergebnis`), gezählt nach Anteilen
+  function umlauf(um) {
+    // je Stockwerk drei Wohnungen mit zusammen 240 Anteilen: So ist die Breite (und die Fläche) jeder Wohnung ihr Anteil
+    const haus = [[130, 'j', 70, '', 40, 'j'], [85, '', 95, 'j', 60, 'n'], [120, 'n', 45, '', 75, ''], [65, '', 105, 'j', 70, ''],
+      [90, 'j', 30, '', 120, ''], [55, '', 100, 'j', 85, ''], [110, '', 80, 'j', 50, 'n']];
+    const wohnungen = [], G = 1680, worte = { j: 'Ja', n: 'Nein', '': 'Enthaltung' }, weiter = { j: 'n', n: '', '': 'j' };
+    haus.forEach((stock, i) => {
+      const reihe = document.createElement('div');
+      for (let k = 0; k < 6; k += 2) {
+        const b = document.createElement('button'), w = { anteil: stock[k], stimme: stock[k + 1], top: (6 - i) * 3 + k / 2 + 1, knopf: b };
+        b.type = 'button'; b.style.flexGrow = w.anteil;
+        b.addEventListener('click', () => { w.stimme = weiter[w.stimme]; rechnen(); });
+        wohnungen.push(w); reihe.append(b);
+      }
+      um.querySelector('.haus').append(reihe);
+    });
+    const P = (teil, r) => [100 - r * Math.cos(Math.PI * teil), 100 - r * Math.sin(Math.PI * teil)].map(x => x.toFixed(2)).join(' ');
+    const strich = (teil, r1, r2, art) => `<path class="${art}" d="M${P(teil, r1)}L${P(teil, r2)}"/>`;
+    const text = (teil, r, s) => { const [x, y] = P(teil, r).split(' '); return `<text x="${x}" y="${y}" text-anchor="${teil < .42 ? 'end' : teil > .58 ? 'start' : 'middle'}">${s}</text>`; };
+    const zeilen = um.querySelectorAll('.probe li'), code = um.querySelector('.beispiel pre');
+    function rechnen() {
+      const summe = s => wohnungen.filter(w => w.stimme === s).reduce((a, w) => a + w.anteil, 0);
+      const j = summe('j'), n = summe('n'), da = j + n;
+      wohnungen.forEach(w => {
+        w.knopf.className = { j: 'ja', n: 'nein', '': '' }[w.stimme]; w.knopf.textContent = w.anteil;
+        w.knopf.setAttribute('aria-label', `Top ${w.top}, ${w.anteil} Anteile: ${worte[w.stimme]}`); w.knopf.title = `Top ${w.top}: ${worte[w.stimme]}`;
+      });
+      // der Halbkreis ist das ganze Haus: links die Ja-Anteile, rechts die Nein-Anteile, je Wohnung eine Stufe
+      let von = 0;
+      const stufen = ['j', '', 'n'].flatMap(s => wohnungen.filter(w => w.stimme === s)).map(w => {
+        const bis = von + w.anteil / G, a = von + .0012, b = bis - .0012; von = bis;
+        return `<path class="${{ j: 'ja', n: 'nein', '': '' }[w.stimme]}" d="M${P(a, 88)}A88 88 0 0 1 ${P(b, 88)}L${P(b, 58)}A58 58 0 0 0 ${P(a, 58)}Z"/>`;
+      });
+      um.querySelector('.bogen').innerHTML = '<svg viewBox="-12 -6 224 110">' + stufen.join('') + strich(1 / 3, 56, 92, 'marke') + text(1 / 3, 95, '⅓ aller')
+        + strich(1 / 2, 56, 92, 'marke') + text(1 / 2, 95, '½ aller') + (da ? strich(2 / 3 * da / G, 50, 66, 'marke zwei') : '')
+        + `<text class="zahl" x="100" y="84" text-anchor="middle">${j}</text><text x="100" y="97" text-anchor="middle">Ja von ${G} Anteilen</text></svg>`;
+      const haelfte = G < 2 * j, zweidrittel = 2 * da <= 3 * j, drittel = G <= 3 * j, weg2 = zweidrittel && drittel;
+      const gericht = !haelfte && !weg2 && j === n && j > 0, art = haelfte || weg2 ? 'beschlossen' : gericht ? 'gericht' : 'abgelehnt';
+      um.dataset.ergebnis = { beschlossen: 'ja', gericht: 'offen', abgelehnt: 'nein' }[art];
+      const grund = haelfte && weg2 ? `Beide Wege führen zum Ja: ${j} Anteile sind mehr als die Hälfte aller ${G} und mindestens zwei Drittel der ${da} abgegebenen.`
+        : haelfte ? `Weg 1: ${j} Anteile sind mehr als die Hälfte aller ${G}.`
+        : weg2 ? `Weg 2: ${j} der ${da} abgegebenen Anteile sind mindestens zwei Drittel und auch mindestens ein Drittel aller ${G}.`
+        : gericht ? `${j} Anteile dafür, ebenso viele dagegen. Jeder Wohnungseigentümer kann das Gericht entscheiden lassen.`
+        : !da ? 'Niemand hat abgestimmt.'
+        : !drittel ? `${j} Anteile sind weniger als ein Drittel aller ${G}. Das reicht auf keinem Weg.`
+        : `${j} Anteile sind nicht mehr als die Hälfte aller ${G} und weniger als zwei Drittel der ${da} abgegebenen.`;
+      um.querySelector('.ergebnis').innerHTML = `<b>${{ beschlossen: 'Beschlossen.', gericht: 'Stimmengleichheit.', abgelehnt: 'Nicht beschlossen.' }[art]}</b> ${grund}`;
+      [[haelfte], [haelfte, `${G} < 2 * ${j}`], [weg2], [zweidrittel, `2 * (${j} + ${n}) ≤ 3 * ${j}`], [drittel, `${G} ≤ 3 * ${j}`]].forEach(([gilt, formel], i) => {
+        zeilen[i].classList.toggle('nein', !gilt); if (formel) zeilen[i].firstChild.textContent = formel;
+      });
+      code.innerHTML = `<b class="k">example</b> : ${gericht ? 'ergebnis' : 'beschlossen'} ${G} <b class="j">${j}</b> <b class="n">${n}</b> = ${gericht ? '.gericht' : art === 'beschlossen'} := <b class="k">by</b> decide`;
+      um.querySelector('.womit').textContent = gericht ? 'Im Modell ist das Gericht bei Stimmengleichheit ein eigener Ausgang, neben beschlossen und abgelehnt.' : 'Lean rechnet diesen einen Fall aus.';
+    }
+    rechnen();
+  }
+
+  // Nationalrat: 183 Sitze, die Regel aus BVG/Verfassungsgesetz.lean (`beschlossen`)
   const ab = document.getElementById('abstimmung');
-  if (!ab) return;
   const N = 183, [ja, nein] = ab.querySelectorAll('input'), [aja, anein] = ab.querySelectorAll('output');
   const reihen = 7, r0 = 46, dr = 13, laengen = Array.from({ length: reihen }, (_, i) => r0 + i * dr);
   const summe = laengen.reduce((a, b) => a + b);
