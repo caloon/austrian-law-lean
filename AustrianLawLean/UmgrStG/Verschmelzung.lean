@@ -57,6 +57,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UmgrStR 2002 Rz 213 (BMF-Findok, Fassung 15 ab 16. 12. 2025, GZ 2025-0.981.373; Abschnitt 1.4.2.2, Kapitelfassung ab 20. 6. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/umgrstr-2002/rz-213`; Quelle: Bundesministerium für Finanzen, Findok): „Voraussetzung für den Übergang des Verlustvortragsrechtes ist ua., dass das verlustverursachende Vermögen am Umgründungsstichtag tatsächlich vorhanden ist. Was mit diesem Vermögen nach dem Verschmelzungsstichtag passiert, hat auf den Verlustübergang nach § 4 Z 1 UmgrStG keine Auswirkung“. Verhältnis zum modellierten Gesetz (§ 4 Z 1 lit a UmgrStG): **deckt** das Stichtagserfordernis und **ergänzt** die Klarstellung, dass spätere Änderungen nach dem Verschmelzungsstichtag den Verlustübergang nach § 4 Z 1 (unbeschadet § 4 Z 2) nicht ausschließen.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §3" --gericht Vwgh --text` und `"UmgrStG §2"` (Vwgh).

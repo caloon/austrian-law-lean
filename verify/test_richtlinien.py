@@ -360,18 +360,56 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-6643",
             "bmf-findok/estr-2000/rz-6644",
             "bmf-findok/estr-2000/rz-7751",
+            "bmf-findok/gebr-2025/rz-1346",
+            "bmf-findok/gebr-2025/rz-1355",
+            "bmf-findok/gebr-2025/rz-1492",
+            "bmf-findok/gebr-2025/rz-435",
+            "bmf-findok/gebr-2025/rz-440",
             "bmf-findok/invfr-2018/rz-149",
             "bmf-findok/invfr-2018/rz-154",
+            "bmf-findok/kstr-2013/rz-1514",
+            "bmf-findok/kstr-2013/rz-1563",
+            "bmf-findok/kstr-2013/rz-1567",
+            "bmf-findok/kstr-2013/rz-399",
+            "bmf-findok/lstr-2002/rz-1057",
+            "bmf-findok/lstr-2002/rz-250",
+            "bmf-findok/lstr-2002/rz-320",
             "bmf-findok/lstr-2002/rz-589",
             "bmf-findok/lstr-2002/rz-596",
             "bmf-findok/lstr-2002/rz-602",
+            "bmf-findok/lstr-2002/rz-769",
             "bmf-findok/pv-erlass/rz-14",
             "bmf-findok/pv-erlass/rz-15",
+            "bmf-findok/rae/rz-224",
+            "bmf-findok/rae/rz-232",
+            "bmf-findok/rae/rz-240",
+            "bmf-findok/rae/rz-291",
             "bmf-findok/umgrstr-2002/rz-1055",
+            "bmf-findok/umgrstr-2002/rz-1334",
+            "bmf-findok/umgrstr-2002/rz-213",
+            "bmf-findok/umgrstr-2002/rz-494",
+            "bmf-findok/umgrstr-2002/rz-774",
+            "bmf-findok/umgrstr-2002/rz-775",
+            "bmf-findok/ustr-2000/rz-1819",
+            "bmf-findok/ustr-2000/rz-1828",
+            "bmf-findok/ustr-2000/rz-1875",
+            "bmf-findok/ustr-2000/rz-899a",
+            "bmf-findok/ustr-2000/rz-995",
+            "bmf-findok/ustr-2000/rz-996",
         ]
         self.assertEqual([e["id"] for e in eintraege], erwartete_ids)
 
-        erlaubte_rl = {"EStR 2000", "InvFR 2018", "LStR 2002", "PV-Erlass", "UmgrStR 2002"}
+        erlaubte_rl = {
+            "EStR 2000",
+            "GebR 2025",
+            "InvFR 2018",
+            "KStR 2013",
+            "LStR 2002",
+            "PV-Erlass",
+            "RAE",
+            "UmgrStR 2002",
+            "UStR 2000",
+        }
         iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
         hash_re = re.compile(r"^sha256:[0-9a-f]{64}$")
         for e in eintraege:
@@ -884,6 +922,26 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             [("EStR 2000", "6639"), ("EStR 2000", "6642"), ("EStR 2000", "6644")],
         )
 
+    def test_finde_fundstellen_gebr_und_rae(self) -> None:
+        """GebR 2025 und RAE samt Kurz- und Langformen werden im Gate erkannt und kanonisiert."""
+        kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
+        text = (
+            "-- GebR 2025 Rz 435 und GebR Rz 440; Gebührenrichtlinien 2025 Rz 1346\n"
+            "-- RAE Rz 224, 232 und 291; nach Rz 240 der Richtlinien für die Abgabeneinhebung\n"
+        )
+        self.assertEqual(
+            richtlinien_gate.finde_fundstellen(text, kuerzel),
+            [
+                ("GebR 2025", "1346"),
+                ("GebR 2025", "435"),
+                ("GebR 2025", "440"),
+                ("RAE", "224"),
+                ("RAE", "232"),
+                ("RAE", "240"),
+                ("RAE", "291"),
+            ],
+        )
+
 
 class TestZitateRichtlinienOffline(unittest.TestCase):
     def test_zitate_prueft_gegen_register_wortlaut_und_register_id(self) -> None:
@@ -1010,13 +1068,13 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 22)
+        self.assertEqual(len(register["bmf-findok"]), 50)
 
         # Gruppen-Übersichtstabelle
         self.assertIn("[BMF-Richtlinien (Findok)](richtlinien/bmf.html)", uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("| 22 |", uebersicht_md)
+        self.assertIn("| 50 |", uebersicht_md)
         self.assertIn("2026-12-14", uebersicht_md)
 
         nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
@@ -1024,10 +1082,14 @@ class TestRichtlinienWebseite(unittest.TestCase):
             sorted(nach_url),
             [
                 "richtlinien/bmf-estr-2000.html",
+                "richtlinien/bmf-gebr-2025.html",
                 "richtlinien/bmf-invfr-2018.html",
+                "richtlinien/bmf-kstr-2013.html",
                 "richtlinien/bmf-lstr-2002.html",
                 "richtlinien/bmf-pv-erlass.html",
+                "richtlinien/bmf-rae.html",
                 "richtlinien/bmf-umgrstr-2002.html",
+                "richtlinien/bmf-ustr-2000.html",
                 "richtlinien/bmf.html",
             ],
         )

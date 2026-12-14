@@ -54,6 +54,10 @@ Zitate (Tarifpost 5, Beilagen; Auslassungen mit […]):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** GebR 2025 Rz 435 und 440 (BMF-Findok, Fassung 2 ab 17. 4. 2025, GZ 2025-0.288.445; Abschnitte 10.5.8 und 10.5.10.1, Kapitelfassung ab 1. 4. 2025; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/gebr-2025/rz-435` und `bmf-findok/gebr-2025/rz-440`; Quelle: Bundesministerium für Finanzen, Findok):
+* **GebR 2025 Rz 435:** „Unterliegt die Eingabe der erhöhten Eingabengebühr, ist diese nur für die erste Ausfertigung zu entrichten; für die zweite und jede weitere Ausfertigung ist nur die einfache Eingabengebühr zu entrichten“. Verhältnis zum modellierten Gesetz (§ 14 TP 6 Abs 4 GebG 1957): **deckt** die Lesart 1 des Modells (nur die erste Ausfertigung trägt die erhöhte Gebühr, jede weitere Gleichschrift die einfache Eingabengebühr).
+* **GebR 2025 Rz 440:** „Die einfache Eingabengebühr beträgt 14,30 Euro“. Verhältnis zum modellierten Gesetz (§ 14 TP 6 Abs 1 GebG 1957, `NOR40278450`): **weicht ab** (überholter Stand vom 17. 4. 2025 vor der Gebührenerhöhung durch BGBl. I Nr. 20/2025 ab 1. Juli 2025 auf 21 Euro) und **ergänzt** die Zuordnung „pro Antragsteller […] und pro Antrag“.
+
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "GebG 1957 §14 TP6" --gericht Vwgh --anzahl 20 --text` (285 Treffer, die ersten zwanzig gesichtet):

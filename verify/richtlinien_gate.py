@@ -45,6 +45,8 @@ BEKANNTE_KUERZEL = frozenset({
     "UmgrStR 2002",
     "InvFR 2018",
     "PV-Erlass",
+    "GebR 2025",
+    "RAE",
 })
 
 KUERZEL_ALIASE: dict[str, str] = {
@@ -55,6 +57,7 @@ KUERZEL_ALIASE: dict[str, str] = {
     "VPR": "VPR 2021",
     "UmgrStR": "UmgrStR 2002",
     "InvFR": "InvFR 2018",
+    "GebR": "GebR 2025",
     "Einkommensteuerrichtlinien 2000": "EStR 2000",
     "Umsatzsteuerrichtlinien 2000": "UStR 2000",
     "Körperschaftsteuerrichtlinien 2013": "KStR 2013",
@@ -62,6 +65,8 @@ KUERZEL_ALIASE: dict[str, str] = {
     "Verrechnungspreisrichtlinien 2021": "VPR 2021",
     "Umgründungssteuerrichtlinien 2002": "UmgrStR 2002",
     "Investmentfondsrichtlinien 2018": "InvFR 2018",
+    "Gebührenrichtlinien 2025": "GebR 2025",
+    "Richtlinien für die Abgabeneinhebung": "RAE",
 }
 
 ERLAUBTE_STATUS = frozenset({

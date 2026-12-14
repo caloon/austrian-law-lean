@@ -52,6 +52,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UmgrStR 2002 Rz 494 (BMF-Findok, Fassung 15 ab 16. 12. 2025, GZ 2025-0.981.373; Abschnitt 2.3.5.1.1, Kapitelfassung ab 20. 6. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/umgrstr-2002/rz-494`; Quelle: Bundesministerium für Finanzen, Findok): „Die Rechtsnachfolger haben die zum Umgründungsstichtag für die übertragende Gesellschaft maßgebenden Buchwerte laut Umwandlungsbilanz im Sinne des § 8 UmgrStG fortzuführen. Dabei handelt es sich um eine zwingende steuerrechtliche Bewertungsvorschrift, die auch dann zur Anwendung kommt, wenn unternehmensrechtlich nicht vom Wahlrecht des § 202 Abs. 2 UGB (Buchwertfortführung) Gebrauch gemacht sondern der beizulegende Wert im Sinne des § 202 Abs. 1 UGB angesetzt wird.“ Verhältnis zum modellierten Gesetz (§ 9 Abs 1 Z 1 UmgrStG): **deckt** die zwingende steuerliche Buchwertfortführung und **ergänzt** ihr Verhältnis zum Unternehmensrecht (Durchbrechung des Maßgeblichkeitsprinzips).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §9" --gericht Vwgh --text` (14 Treffer, die ersten zehn gelesen) und `"UmgrStG §7"` (Vwgh).
