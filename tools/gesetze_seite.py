@@ -1,0 +1,605 @@
+#!/usr/bin/env python3
+"""Erzeugt die Seiten „Gesetze“ beim Bau der Webseite (Konzept: konzepte/abdeckung-grosse-gesetze.md, Abschnitt 1).
+
+Quellen (alles offline, nur Standardbibliothek):
+
+* `site/gesetze/liste.json`: die Gesetze mit Detailseite (Kürzel, Gesetzesnummer, Titel, „hervorgehoben“),
+* `site/gesetze/<kürzel>.json`: Liste aller geltenden Dokumente mit Überschrift und Gliederung
+  (`tools/gesetze_gliederung.py abholen`),
+* `stand.json`: welche Bestimmungen das Modell erfasst, mit Hash und Lean-Modulen,
+* `site/umfang.json`: Zahl der geltenden Dokumente aller Gesetze im RIS (für die Tabelle aller Gesetze).
+
+Erzeugt werden: die Karten und die Tabelle für `site/gesetze.md`, je Gesetz mit Detailseite eine Seite
+`gesetze/<kürzel>.html` (Gliederung mit Anteilsbalken) und je Einheit der Gliederung (Teil, Hauptstück, Abschnitt;
+große Einheiten werden weiter geteilt) eine Seite `gesetze/<kürzel>/<name>.html` mit der Tabelle aller Paragraphen,
+dazu `gesetze/alle-<n>.html` mit der Tabelle aller Gesetze im Modell. Jede Seite bleibt unter 60 KB (AGENTS.md 3b).
+
+Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt):
+
+* **erfasst**: steht in `stand.json` mit Hash, und mindestens ein Lean-Modul zitiert ihn (`dateien`),
+* **nicht erfasst**: sonst.
+
+„Modelliert“ (Definition oder Satz zum Paragraphen) lässt sich nicht sauber maschinell feststellen: `stand.json`
+kennt nur, welche Module einen Paragraphen zitieren, nicht, ob dazu eine Rechenregel steht. Die Seiten behaupten
+darum nicht mehr, als die Daten tragen.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gesetze_gliederung as gg  # noqa: E402
+from umfang_karte import farbe  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+SEITEN_GRENZE = 46000   # Byte je Seite für Tabellenzeilen (die Seite selbst muss unter 61 440 Byte bleiben)
+TEILEN_AB = 22000       # eine Einheit mit Untereinheiten wird schon darüber geteilt (je Hauptstück oder Abschnitt eine Seite)
+KOPF_MAX = 8            # so viele Zeilen vor der ersten Untereinheit hängen an der ersten Seite
+RIS_GESETZ = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage={kreis}&Gesetzesnummer={nr}"
+LAND_KREIS = {"Burgenland": "LrBgld", "Kärnten": "LrK", "Niederösterreich": "LrNO", "Oberösterreich": "LrOO",
+              "Salzburg": "LrSbg", "Steiermark": "LrStmk", "Tirol": "LrT", "Vorarlberg": "LrVbg", "Wien": "LrW"}
+# Art des Moduls aus seinem Pfad (nur für die Anzeige „dazu gibt es …“)
+MODUL_ART = (("Faelle/", "Fall", "Fälle"), ("Praxisfaelle/", "Praxisfall", "Praxisfälle"),
+             ("Fragen/", "Frage", "Fragen"), ("Fragen.lean", "Frage", "Fragen"),
+             ("Pruefungen/", "Prüfung", "Prüfungen"), ("Befunde/", "Befund", "Befunde"))
+# Rang eines Gliederungsworts (kleiner = höher in der Gliederung)
+SAMMEL = ("artikel", "anhang", "anlage")
+RANG = (("buch", 1), ("teil", 1), ("theil", 1), ("abtheilung", 2), ("hauptstück", 3), ("hauptstueck", 3),
+        ("unterabschnitt", 5), ("abschnitt", 4), ("titel", 5), ("kapitel", 4))
+PUNKT_RANG = 6   # „I. Begriffe“, „a) Allgemeines“: Gliederungspunkt unterhalb der Abschnitte
+PUNKT = re.compile(r"^(?:[IVXLC]+\.|\d+\.|[a-z]\))\s")
+
+
+def e(s: object) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def zahl(n: int) -> str:
+    return f"{n:,}".replace(",", " ")
+
+
+def prozent(x: int, y: int) -> str:
+    if y <= 0 or x <= 0:
+        return "0 %"
+    p = 100 * x / y
+    if p >= 10 or abs(p - round(p)) < 0.05:
+        return f"{round(p)} %"
+    return f"{p:.1f}".replace(".", ",") + " %"
+
+
+def slug(text: str) -> str:
+    t = text.strip().lower()
+    for alt, neu in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(alt, neu)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def ris_url(nor: str) -> str:
+    """Wie `ris_url` in `site/build.py`: der Text des Dokuments im RIS."""
+    return f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
+
+
+def balken(x: int, y: int) -> str:
+    breite = 100 * x / y if y else 0
+    f = farbe(x / y) if y and x else "#ccc"
+    stil = f"width:{breite:.1f}%;background:{f}"
+    return f'<span class="balken"><i style="{stil}"></i></span>'
+
+
+def zaehlung(x: int, y: int, was: str = "Paragraphen") -> str:
+    return f"{zahl(x)} von {zahl(y)} {was} erfasst ({prozent(x, y)})"
+
+
+# --- Zuordnung: Dokumente des RIS und stand.json ---------------------------------------------------
+
+
+def erfasst_ist(n: dict) -> bool:
+    return bool(n.get("hash")) and bool(n.get("dateien"))
+
+
+def zuordnen(eintraege: list[dict], normen: list[dict]) -> tuple[dict[str, dict], list[dict]]:
+    """Ordnet die Normen von `stand.json` den Dokumenten des RIS über die Dokumentnummer zu (`ris.py stand` hält sie
+    aktuell). Ergebnis: (Dokumentnummer -> Norm, Normen ohne Dokument in der geltenden Fassung, etwa aufgehobene)."""
+    nach_nor = {n["dokumentnummer"]: n for n in normen}
+    nors = {d["nor"] for d in eintraege}
+    return ({d["nor"]: nach_nor[d["nor"]] for d in eintraege if d["nor"] in nach_nor},
+            [n for n in normen if n["dokumentnummer"] not in nors])
+
+
+# --- Gliederung ------------------------------------------------------------------------------------
+
+
+def rang_von(text: str) -> int | None:
+    """Rang einer Gliederungsüberschrift („I. HAUPTSTÜCK“ -> 3, „1. Abschnitt: Behörden“ -> 4, „I. Begriffe“ -> 6), `None`,
+    wenn sie keine Bezeichnung einer Einheit ist (dann ist sie ein Titel wie „Verbandsklage“). Das Wort („Teil“,
+    „Hauptstück“, „Abschnitt“, …) steht unter den ersten zwei Wörtern, bei zusammengesetzten Zahlwörtern („Ein u.
+    zwanzigstes Hauptstück“) bis zum vierten."""
+    wörter = re.findall(r"[^\s:.,;]+", text.lower())[:4]
+    for i, w in enumerate(wörter):
+        if i >= 2 and not any(v in ("u", "und") for v in wörter[:i]):
+            break
+        for wort, rang in RANG:
+            if w == wort:
+                return rang
+    return PUNKT_RANG if PUNKT.match(text.strip()) else None
+
+
+class Knoten:
+    def __init__(self, nr: int, rang: int, label: str, titel: str, eltern: "Knoten | None") -> None:
+        self.nr, self.rang, self.label, self.titel, self.eltern = nr, rang, label, titel, eltern
+        self.kinder: list[Knoten] = []
+        self.zeilen: list[dict] = []   # Einträge, die direkt unter diesem Knoten stehen (vor dem ersten Kind)
+
+    @property
+    def name(self) -> str:
+        titel = self.titel if len(self.titel) <= 90 else self.titel[:89].rstrip() + "…"
+        teile = [t.rstrip(".") if t != titel or titel == self.titel else t for t in (self.label, titel) if t]
+        return " · ".join(teile) if teile else "Kopf des Gesetzes"
+
+    def alle(self) -> list[dict]:
+        aus = list(self.zeilen)
+        for k in self.kinder:
+            aus += k.alle()
+        return aus
+
+    def pfad(self) -> list["Knoten"]:
+        p, k = [], self
+        while k is not None and k.eltern is not None:
+            p.append(k)
+            k = k.eltern
+        return p[::-1]
+
+
+def gliederung_bauen(eintraege: list[dict]) -> Knoten:
+    """Baut den Baum der Gliederung aus den Überschriften der Dokumente (`g1`, `g2`, `g1min`, …).
+
+    Eine Überschrift mit „Teil“, „Hauptstück“, „Abschnitt“ usw. beginnt eine Einheit dieses Rangs; sie schließt alle
+    offenen Einheiten desselben oder niedrigeren Rangs. Eine Überschrift ohne solches Wort direkt danach ist der Titel
+    dieser Einheit („I. HAUPTSTÜCK“ + „Verbandsklage“). Gibt es eine Überschrift ohne Bezeichnung zuerst, so beginnt
+    sie selbst eine Einheit (ABGB: „Einleitung“). Anmerkungen (`typ="art"`, „(Anm.: aus BGBl. …)“) gehören nicht dazu."""
+    wurzel = Knoten(0, 0, "", "", None)
+    aktuell = wurzel
+    sonder: Knoten | None = None   # Sammelknoten für Artikel und Anhänge (Übergangsbestimmungen, Anmerkungen des RIS)
+    zaehler = 0
+    for d in eintraege:
+        letzter: Knoten | None = None
+        for typ, text in d["g"]:
+            if typ == "art" or text.startswith("(Anm."):
+                continue
+            rang = rang_von(text)
+            erstes = (re.findall(r"[^\s:.,;]+", text.lower()) or [""])[0]
+            if erstes in SAMMEL:
+                if sonder is None:
+                    zaehler += 1
+                    sonder = Knoten(zaehler, 1, "Anhänge und Artikel", "", wurzel)
+                    wurzel.kinder.append(sonder)
+                aktuell, letzter = sonder, None
+                continue
+            if sonder is not None and aktuell is sonder:
+                if rang is None:
+                    continue          # Überschrift mitten in den Anhängen („Personenbezogene Bezeichnungen“)
+                aktuell = wurzel      # eine echte Einheit nach den Anhängen
+            if rang is None:
+                if letzter is not None:   # weitere Zeile derselben Überschrift
+                    if text.lower().rstrip(".") not in ("des", "bürgerlichen gesetzbuches"):  # Zeilen von „Dritter Theil des …“
+                        letzter.titel = f"{letzter.titel} {text}".strip()
+                    continue
+                # allein am Anfang: Gliederungspunkt neben dem vorigen („Medizinische Behandlung“), sonst oberste Einheit
+                rang = aktuell.rang if aktuell.rang >= PUNKT_RANG else 1
+                label, titel = text, ""
+            else:
+                label, _, titel = text.partition(": ")
+            while aktuell.eltern is not None and aktuell.rang >= rang:
+                aktuell = aktuell.eltern
+            vorher = aktuell.kinder[-1] if aktuell.kinder else None
+            if vorher is not None and vorher.rang == rang and vorher.label.lower().rstrip(".") == label.lower().rstrip(".") and rang < PUNKT_RANG:
+                aktuell = letzter = vorher     # dieselbe Einheit noch einmal („Zweyter Theil.“ vor der zweiten Abtheilung)
+                if titel:
+                    letzter.titel = f"{letzter.titel} {titel}".strip()
+                continue
+            zaehler += 1
+            k = Knoten(zaehler, rang, label, titel, aktuell)
+            aktuell.kinder.append(k)
+            aktuell = k
+            letzter = k
+        aktuell.zeilen.append(d)
+        d["knoten"] = aktuell
+
+    def leer_entfernen(k: Knoten) -> None:
+        for kind in k.kinder:
+            leer_entfernen(kind)
+        k.kinder = [kind for kind in k.kinder if kind.alle()]
+
+    leer_entfernen(wurzel)  # Einheiten, die nur eine Überschrift waren (etwa vor einem Artikel), entfallen
+    return wurzel
+
+
+# --- Zeilen und Seiten -------------------------------------------------------------------------------
+
+
+def modul_zelle(dateien: list[str]) -> str:
+    links, tags = [], {}
+    for p in dateien:
+        rest = p.removeprefix("AustrianLawLean/")
+        for vor, einzahl, mehrzahl in MODUL_ART:
+            if rest.startswith(vor):
+                tags.setdefault((einzahl, mehrzahl), []).append(rest)
+                break
+        else:
+            links.append(f'<a href="{e(p)}">{e(rest.removesuffix(".lean"))}</a>')
+    teile = [", ".join(links)] if links else []
+    zusatz = [f"{len(v)} {k[0] if len(v) == 1 else k[1]}" for k, v in tags.items()]
+    if zusatz:
+        teile.append("<small>dazu " + ", ".join(zusatz) + "</small>")
+    return "<br>".join(teile)
+
+
+def zeile_html(d: dict, norm: dict | None) -> str:
+    u = d["u"] or ("Kopf des Gesetzes (Titel)" if d["typ"] == "Norm" else "")
+    ist = norm is not None and erfasst_ist(norm)
+    status = '<td class="ja">erfasst</td>' if ist else '<td class="nein">nicht erfasst</td>'
+    module = modul_zelle(norm["dateien"]) if ist else ""
+    return (f'<tr><td><a class="ris" href="{ris_url(d["nor"])}">{e(d["nr"])}</a></td><td>{e(u)}</td>'
+            f"{status}<td>{module}</td></tr>")
+
+
+def gruppenzeile(k: Knoten, kurz: str, anzahl: int, erfasst: int) -> str:
+    return (f'<tr id="g{k.nr}" class="gruppe"><th colspan="4">{e(k.name)} '
+            f'<span class="zahl">({zahl(erfasst)} von {zahl(anzahl)})</span></th></tr>')
+
+
+class Seite:
+    def __init__(self, knoten: Knoten, zeilen: list[dict], titel_zusatz: str = "") -> None:
+        self.knoten, self.zeilen, self.titel_zusatz = knoten, zeilen, titel_zusatz
+        self.rel_url = ""
+
+
+def kosten(d: dict, stand_map: dict[str, dict]) -> int:
+    return len(zeile_html(d, stand_map.get(d["nor"]))) + 40
+
+
+def seiten_planen(wurzel: Knoten, stand_map: dict[str, dict]) -> list[Seite]:
+    """Teilt die Einträge in Seiten: je Kind der Wurzel eine Seite; ist eine Einheit zu groß, wird sie nach ihren
+    Untereinheiten geteilt, und ist eine Einheit ohne Untereinheiten zu groß, nach Zeilen (Teil 1, Teil 2, …)."""
+    def summe(zs: list[dict]) -> int:
+        return sum(kosten(d, stand_map) for d in zs)
+
+    def teile(k: Knoten) -> list[Seite]:
+        alle = k.alle()
+        if summe(alle) <= (TEILEN_AB if k.kinder else SEITEN_GRENZE):
+            return [Seite(k, alle)]
+        if not k.kinder:
+            return zeilenweise(k, alle)
+        aus: list[Seite] = []
+        if k.zeilen:
+            aus += zeilenweise(k, k.zeilen, " (Vorspann)") if len(k.zeilen) > KOPF_MAX or True else []
+        for kind in k.kinder:
+            aus += teile(kind)
+        return aus
+
+    def zeilenweise(k: Knoten, zs: list[dict], zusatz: str = "") -> list[Seite]:
+        gruppen: list[list[dict]] = [[]]
+        gewicht = 0
+        for d in zs:
+            c = kosten(d, stand_map)
+            if gewicht + c > SEITEN_GRENZE and gruppen[-1]:
+                gruppen.append([])
+                gewicht = 0
+            gruppen[-1].append(d)
+            gewicht += c
+        if len(gruppen) == 1:
+            return [Seite(k, gruppen[0], zusatz)]
+        return [Seite(k, g, f"{zusatz} ({g[0]['nr']} bis {g[-1]['nr']})") for g in gruppen]
+
+    seiten: list[Seite] = []
+    if not wurzel.kinder:
+        return zeilenweise(wurzel, wurzel.zeilen)
+    kopf = wurzel.zeilen
+    for i, kind in enumerate(wurzel.kinder):
+        neu = teile(kind)
+        if i == 0 and kopf:
+            if len(kopf) <= KOPF_MAX and summe(kopf) + summe(neu[0].zeilen) <= SEITEN_GRENZE:
+                neu[0].zeilen = kopf + neu[0].zeilen
+            else:
+                seiten += zeilenweise(wurzel, kopf)
+        seiten += neu
+    return seiten
+
+
+def seitenname(s: Seite, belegt: set[str]) -> str:
+    basis = slug(s.knoten.name + s.titel_zusatz)
+    if len(basis) > 48:
+        basis = basis[:48].rsplit("-", 1)[0]
+    basis = basis or "kopf"
+    name, i = basis, 2
+    while name in belegt:
+        name = f"{basis}-{i}"
+        i += 1
+    belegt.add(name)
+    return name
+
+
+def tabelle_html(s: Seite, stand_map: dict[str, dict]) -> str:
+    """Tabelle einer Seite; vor jeder Untereinheit eine Zeile mit ihrem Namen und Anteil."""
+    basis = len(s.knoten.pfad())
+    reihen = []
+    letzter: list[Knoten] = s.knoten.pfad()
+    zaehl_cache: dict[int, tuple[int, int]] = {}
+
+    def anteil(k: Knoten) -> tuple[int, int]:
+        if k.nr not in zaehl_cache:
+            zs = k.alle()
+            zaehl_cache[k.nr] = (len(zs), sum(1 for d in zs if erfasst_ist_d(d, stand_map)))
+        return zaehl_cache[k.nr]
+
+    for d in s.zeilen:
+        pfad = d["knoten"].pfad()
+        if pfad != letzter:
+            gemeinsam = 0
+            while gemeinsam < min(len(pfad), len(letzter)) and pfad[gemeinsam] is letzter[gemeinsam]:
+                gemeinsam += 1
+            for k in pfad[max(gemeinsam, basis):]:
+                n, x = anteil(k)
+                reihen.append(gruppenzeile(k, "", n, x))
+            letzter = pfad
+        reihen.append(zeile_html(d, stand_map.get(d["nor"])))
+    return ('<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Überschrift</th>'
+            "<th>Status</th><th>Lean-Module</th></tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
+
+
+def erfasst_ist_d(d: dict, stand_map: dict[str, dict]) -> bool:
+    n = stand_map.get(d["nor"])
+    return n is not None and erfasst_ist(n)
+
+
+# --- Seite je Gesetz -----------------------------------------------------------------------------------
+
+
+def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
+    """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, md, tiefe}, Zahlen für Karte und Tabelle)."""
+    kurz, slg = g["kurz"], g["kurz"].lower()
+    eintraege = daten["eintraege"]
+    normen = [n for n in stand["normen"] if n["gesetzesnummer"] == g["gesetzesnummer"] and not n.get("land")]
+    stand_map, ausserhalb = zuordnen(eintraege, normen)
+    wurzel = gliederung_bauen(eintraege)
+    seiten = seiten_planen(wurzel, stand_map)
+    belegt: set[str] = set()
+    for s in seiten:
+        s.rel_url = f"gesetze/{slg}/{seitenname(s, belegt)}.html"
+    gesamt = len(eintraege)
+    erfasst = sum(1 for d in eintraege if erfasst_ist_d(d, stand_map))
+    out: list[dict] = []
+    # Seiten mit den Tabellen
+    for s in seiten:
+        n_s = len(s.zeilen)
+        x_s = sum(1 for d in s.zeilen if erfasst_ist_d(d, stand_map))
+        pfad = " › ".join(k.name for k in s.knoten.pfad()) or s.knoten.name
+        titel = f"{kurz}: {pfad}{s.titel_zusatz}"
+        md = (f'<p class="quelle"><a href="gesetze.html">← Gesetze</a> · <a href="gesetze/{slg}.html">← {e(kurz)}</a></p>\n\n'
+              f"# {e(titel)}\n\n"
+              f'<p class="gz">{balken(x_s, n_s)} {zaehlung(x_s, n_s)}. Fassung vom {e(daten["stand"])}; '
+              f'<a href="gesetze/{slg}.html">Gliederung und Anteile</a>.</p>\n\n'
+              + tabelle_html(s, stand_map) + "\n")
+        out.append({"rel_url": s.rel_url, "md": md, "tiefe": 2})
+    # Gliederungsseite: Seitenknoten und, soweit Platz ist, die Untereinheiten darin (Sprung zur Zeile in der Tabelle)
+    seite_von: dict[int, list[Seite]] = {}
+    seite_der: dict[str, Seite] = {}
+    for sp in seiten:
+        seite_von.setdefault(sp.knoten.nr, []).append(sp)
+        for d in sp.zeilen:
+            seite_der.setdefault(d["nor"], sp)
+    mit_seite_unten: dict[int, bool] = {}
+
+    def hat_seite_unten(k: Knoten) -> bool:
+        if k.nr not in mit_seite_unten:
+            mit_seite_unten[k.nr] = any(x.nr in seite_von for x in _nachfahren(k))
+        return mit_seite_unten[k.nr]
+
+    def tiefe_unter_seite(k: Knoten) -> int | None:
+        n, x = 0, k
+        while x.eltern is not None and x.nr not in seite_von:
+            x, n = x.eltern, n + 1
+        return n if x.nr in seite_von and x.eltern is not None else None
+
+    def link_zu(k: Knoten) -> str:
+        sp = seite_der[k.alle()[0]["nor"]]
+        anker = f"#g{k.nr}" if sp.knoten is not k and sp.knoten in k.pfad() else ""   # Zeile im Inneren der Seite
+        return e(sp.rel_url) + anker
+
+    def gliederung(maxtief: int) -> list[str]:
+        zeilen: list[str] = []
+
+        def zeigen(k: Knoten, tiefe: int) -> None:
+            if k.eltern is not None:
+                zs = k.alle()
+                n_k, x_k = len(zs), sum(1 for d in zs if erfasst_ist_d(d, stand_map))
+                ss = seite_von.get(k.nr, [])
+                name = e(k.name)
+                if n_k and len(ss) <= 1:
+                    name = f'<a href="{link_zu(k)}">{name}</a>'
+                zeilen.append(f'<div class="gl" style="margin-left:{(tiefe - 1) * 1.4:.1f}rem"><b>{name}</b> '
+                              f'<span class="zahl">{zahl(x_k)} von {zahl(n_k)} ({prozent(x_k, n_k)})</span>'
+                              f"{balken(x_k, n_k)}</div>")
+                if len(ss) > 1:
+                    teile = []
+                    for sp in ss:
+                        n_s = len(sp.zeilen)
+                        x_s = sum(1 for d in sp.zeilen if erfasst_ist_d(d, stand_map))
+                        bez = sp.titel_zusatz.strip(" ()") or "Seite"
+                        teile.append(f'<a href="{e(sp.rel_url)}">{e(bez)}</a> '
+                                     f'<span class="zahl">{zahl(x_s)} von {zahl(n_s)}</span>')
+                    zeilen.append('<div class="gl-teile">' + " · ".join(teile) + "</div>")
+            for kind in k.kinder:
+                if not kind.alle():
+                    continue
+                if kind.nr in seite_von or hat_seite_unten(kind):
+                    zeigen(kind, tiefe + 1)
+                else:
+                    u = tiefe_unter_seite(kind)
+                    if u is not None and u <= maxtief:
+                        zeigen(kind, tiefe + 1)
+
+        zeigen(wurzel, 0)
+        return zeilen
+
+    for tiefe_max in (4, 3, 2, 1, 0):
+        zeilen = gliederung(tiefe_max)
+        if sum(len(z) for z in zeilen) <= 34000:
+            break
+    for sp in seite_von.get(0, []):
+        n_s = len(sp.zeilen)
+        x_s = sum(1 for d in sp.zeilen if erfasst_ist_d(d, stand_map))
+        zeilen.insert(0, f'<div class="gl"><b><a href="{e(sp.rel_url)}">Kopf des Gesetzes</a></b> '
+                         f'<span class="zahl">{zahl(x_s)} von {zahl(n_s)}</span>{balken(x_s, n_s)}</div>')
+    md = [f'<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n',
+          f"# {e(kurz)}: {e(g['titel'])}\n",
+          f'<p class="gz">{balken(erfasst, gesamt)} <b>{zaehlung(erfasst, gesamt)}</b>. Fassung vom {e(daten["stand"])}. '
+          f'Gesetz im RIS: <a class="ris" href="{RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"])}">'
+          f'Gesetzesnummer {e(g["gesetzesnummer"])}</a>.</p>\n',
+          "Gezählt wird jedes geltende Dokument des RIS (Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem "
+          "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash, und "
+          "mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein "
+          "Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS "
+          "(`tools/gesetze_gliederung.py`).\n",
+          "## Gliederung\n", "\n".join(zeilen) + "\n"]
+    if ausserhalb:
+        md.append("## Im Modell, aber nicht in der geltenden Fassung\n")
+        md.append(f"Diese {len(ausserhalb)} Bestimmungen stehen in `stand.json`, haben aber in der geltenden Fassung vom "
+                  f"{e(daten['stand'])} kein Dokument im RIS (aufgehoben oder durch eine andere Dokumentnummer ersetzt); "
+                  "sie zählen oben nicht mit.\n")
+        reihen = "".join(
+            f'<tr><td><a class="ris" href="{ris_url(n["dokumentnummer"])}">{e(n["art"])} {e(n["nummer"])}</a></td>'
+            f'<td>{e(n.get("notiz", "")[:140])}</td><td>{modul_zelle(n["dateien"])}</td></tr>'
+            for n in ausserhalb)
+        md.append('<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Hinweis</th>'
+                  f"<th>Lean-Module</th></tr></thead><tbody>{reihen}</tbody></table></div>\n")
+    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "md": "\n".join(md), "tiefe": 1})
+    zahlen = {"kurz": kurz, "gesetzesnummer": g["gesetzesnummer"], "titel": g["titel"], "gesamt": gesamt,
+              "erfasst": erfasst, "ausserhalb": len(ausserhalb), "seiten": len(seiten),
+              "stand_map": stand_map, "rel_url": f"gesetze/{slg}.html"}
+    return out, zahlen
+
+
+def _nachfahren(k: Knoten) -> list[Knoten]:
+    aus = [k]
+    for x in k.kinder:
+        aus += _nachfahren(x)
+    return aus
+
+
+# --- Übersicht: alle Gesetze im Modell --------------------------------------------------------------------
+
+
+def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict]) -> tuple[list[dict], int]:
+    """Alle Gesetze, aus denen `stand.json` etwas führt, mit der Zahl der Dokumente im RIS (`site/umfang.json`).
+    Ergebnis: (Zeilen, Zahl der Normen ohne Gesetz in der geltenden Fassung des RIS)."""
+    im_ris = {(g["kreis"], g["gesetzesnummer"]): g for g in umfang["gesetze"]}
+    nach_gesetz: dict[tuple[str, str], dict] = {}
+    ausserhalb = 0
+    for n in stand["normen"]:
+        k = (n.get("land") or "Bund", n["gesetzesnummer"])
+        if k not in im_ris:
+            ausserhalb += 1
+            continue
+        z = nach_gesetz.setdefault(k, {"kurz": n["kurz"], "nors": set()})
+        if erfasst_ist(n):
+            z["nors"].add(n["dokumentnummer"])
+    zeilen = []
+    for (kreis, nr), z in nach_gesetz.items():
+        r = im_ris[(kreis, nr)]
+        gesamt = r["dokumente"]
+        x = min(len(z["nors"]), gesamt)
+        d = detail.get(nr) if kreis == "Bund" else None
+        if d:
+            x, gesamt = d["erfasst"], d["gesamt"]
+        zeilen.append({"kreis": kreis, "nr": nr, "kurz": z["kurz"], "titel": r["titel"], "gesamt": gesamt, "x": x,
+                       "detail": d["rel_url"] if d else None})
+    zeilen.sort(key=lambda z: (-z["x"], -(z["x"] / z["gesamt"] if z["gesamt"] else 0), z["kurz"]))
+    return zeilen, ausserhalb
+
+
+def tabellenzeile(z: dict) -> str:
+    if z["detail"]:
+        name = f'<a href="{e(z["detail"])}">{e(z["kurz"])}</a>'
+    else:
+        k = "Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], "")
+        name = f'<a class="ris" href="{RIS_GESETZ.format(kreis=k, nr=z["nr"])}">{e(z["kurz"])}</a>'
+    return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}</td><td>{e(z['kreis'])}</td>"
+            f'<td class="zahl">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
+            f'<td class="zahl">{prozent(z["x"], z["gesamt"])}</td></tr>')
+
+
+def tabelle_rahmen(reihen: list[str]) -> str:
+    return ('<div class="table-wrap"><table class="gesetze"><thead><tr><th>Kürzel</th><th>Gesetz</th><th>Rechtskreis</th>'
+            "<th>Im Modell</th><th>Anteil</th></tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
+
+
+def karten_html(detail: list[dict], hervorgehoben: set[str]) -> str:
+    karten = []
+    for d in detail:
+        if d["kurz"] not in hervorgehoben:
+            continue
+        karten.append(
+            f'<a class="entry-card" href="{e(d["rel_url"])}"><b>{e(d["kurz"])}</b>'
+            f'<span>{e(d["titel"])}</span>{balken(d["erfasst"], d["gesamt"])}'
+            f'<span>{zahl(d["erfasst"])} von {zahl(d["gesamt"])} Paragraphen erfasst ({prozent(d["erfasst"], d["gesamt"])})</span></a>')
+    return '<div class="entry">' + "".join(karten) + "</div>"
+
+
+TOP = 40  # so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle-<n>.html`
+
+
+def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
+    """Ergebnis: (Karten, Tabelle für `gesetze.md`, weitere Seiten, Zahlen). Fehlt etwas, bricht `ValueError` ab."""
+    verz = root / "site" / "gesetze"
+    liste = gg.gesetze_liste(verz / "liste.json")
+    stand = json.loads((root / "stand.json").read_text(encoding="utf-8"))
+    umfang = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))
+    seiten: list[dict] = []
+    detail: list[dict] = []
+    for g in liste:
+        fehler = gg.pruefe(g["kurz"], verz, root / "site" / "umfang.json")
+        if fehler:
+            raise ValueError("; ".join(fehler))
+        s, z = gesetz_seiten(g, stand, gg.laden(g["kurz"], verz))
+        seiten += s
+        detail.append(z)
+    zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
+    # Seiten mit der ganzen Liste (nach Zahl der erfassten Dokumente), jede unter der Grenze
+    gruppen: list[list[dict]] = [[]]
+    gewicht = 0
+    for z in zeilen:
+        c = len(tabellenzeile(z))
+        if gewicht + c > SEITEN_GRENZE and gruppen[-1]:
+            gruppen.append([])
+            gewicht = 0
+        gruppen[-1].append(z)
+        gewicht += c
+    for i, gr in enumerate(gruppen, 1):
+        nav = " · ".join(f'<a href="gesetze/alle-{j}.html">{"<b>" if j == i else ""}Seite {j}{"</b>" if j == i else ""}</a>'
+                         for j in range(1, len(gruppen) + 1))
+        md = ('<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n'
+              f"# Alle Gesetze im Modell, Seite {i} von {len(gruppen)}\n\n"
+              f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet (Seiten: {nav}). "
+              "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS.\n\n"
+              + tabelle_rahmen([tabellenzeile(z) for z in gr]) + "\n")
+        seiten.append({"rel_url": f"gesetze/alle-{i}.html", "md": md, "tiefe": 1})
+    hervor = {g["kurz"] for g in liste if g.get("hervorgehoben")}
+    tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
+    weiter = (f'<p>Die {TOP} Gesetze mit den meisten erfassten Dokumenten. <b>Alle {len(zeilen)} Gesetze im Modell:</b> '
+              + " · ".join(f'<a href="gesetze/alle-{j}.html">Seite {j}</a>' for j in range(1, len(gruppen) + 1))
+              + f". Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
+              "(wie auf der Karte).</p>")
+    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb}
+    return karten_html(detail, hervor), tabelle + weiter, seiten, zahlen
+
+
+if __name__ == "__main__":
+    k, t, s, z = baue()
+    print(f"{len(s)} Seiten, {len(z['alle'])} Gesetze")
+    for x in z["detail"]:
+        print(x["kurz"], x["erfasst"], x["gesamt"], x["ausserhalb"], x["seiten"])
