@@ -1,5 +1,7 @@
 import AustrianLawLean.EStG.Altbestand
 import AustrianLawLean.EStG.Kapitalertraege
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Richtlinie
 
 /-!
 # Wertpapiere: realisierte Wertsteigerungen, Derivate, Anschaffungskosten (§§ 27, 27a EStG 1988)
@@ -78,17 +80,32 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   Sinne des § 27 Abs. 3 und 4“, also über den Neubestand (**Anwendung**: der Altbestand ist nach
   § 124b Z 185 nicht erfasst); wie ein Verkauf auf Alt- und Neubestand aufgeteilt wird, regeln die
   §§ 27, 27a nicht (anders als § 3 KryptowährungsVO bei Krypto). **Verwaltungspraxis (Richtlinie, bindet
-  keine Gerichte):** EStR 2000 Rz 6103e (eingefügt durch den EStR-Wartungserlass 2013, BMF-010203/0252-VI/6/2013 vom 5. Juni
-  2013, Findok; in den Wartungserlässen 2018 und 2024 bis 2026 nicht geändert):
+  keine Gerichte):** EStR 2000 Rz 6103e (Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 20.1.1.3
+  (Abgrenzung Alt- und Neuvermögen), Kapitelfassung ab 8. 5. 2025; abgerufen am 13. 12. 2026; Register-Id
+  `bmf-findok/estr-2000/rz-6103e`, im Lean-Code `stelleRz6103e`; frühere Fassungen sind nicht verglichen, die frühere Angabe in diesem
+  Kopf, die Randzahl sei durch den EStR-Wartungserlass 2013 eingefügt worden, steht nicht im Register):
   „Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist für Zwecke der Abgrenzung von Alt- und
   Neuvermögen grundsätzlich davon auszugehen, dass die früher erworbenen Wertpapiere zuerst veräußert
   werden (FIFO-Verfahren).“ Kann der Steuerpflichtige den Bestand am 31. 12. 2010 (Aktien, Investmentfonds)
   bzw. 31. 3. 2012 (sonstige Wirtschaftsgüter, Derivate) „anhand geeigneter Dokumente (insbesondere
   Depotauszug) dokumentieren, kann eine Zuordnung durch den Steuerpflichtigen erfolgen“. Das Modell folgt
   dem als Voreinstellung (`fifo_aus_altbestand`: zuerst der Altbestand), **gestützt nur auf eine Auslegungsquelle** (Richtlinie ohne Rang, siehe
-  `Grundlagen.Auslegungsquellen`; weder Wortlaut noch Rechtsprechung); die Zuordnung bleibt Parameter
+  `Grundlagen.Auslegungsquellen`; weder Wortlaut noch Rechtsprechung; als Annahme mit ihrer Fundstelle `annahmeFifo`,
+  `annahme_fifo_nur_auslegung`); die Zuordnung bleibt Parameter
   (`verkaufteAusAltbestand` im Fall 5.12), weil der Steuerpflichtige sie belegen kann. Eine Entscheidung
   eines Gerichts dazu fand sich nicht (RIS-Volltextsuche).
+* **Nach Gesetz und nach Richtlinie nebeneinander (`beurteileTeilverkauf`, `Teilverkauf`, `Zuordnung`):** Für die Frage, welche
+  Stücke bei einem Teilverkauf aus Alt- und Neubestand als verkauft gelten, sagt das Gesetz nichts (`Zuordnung.ungeregelt`, Wortlaut
+  von § 27a Abs 4 Z 3 und § 27 Abs 3 und 4 oben), die Richtlinie sagt FIFO oder die dokumentierte Zuordnung des Steuerpflichtigen
+  (Rz 6103e). Das Verhältnis ist `ergaenzt`, wo die Richtlinie die Frage beantwortet, sonst `offen`; es ist nie `deckt`, weil es nichts
+  gibt, mit dem die Richtlinie übereinstimmen könnte (`praxis_ergaenzt_oder_offen`, `praxis_ergaenzt_iff`). Die Antwort der Richtlinie
+  ist immer eine mögliche Aufteilung des Depots (`richtlinie_zuordnung_zulaessig`), ohne Dokumentation FIFO
+  (`richtlinie_ohne_dokumentation_fifo`, `richtlinie_altbestand_zuerst`). Der gleitende Durchschnittspreis (Z 3) betrifft nur den
+  Neubestandsanteil: Solange der Altbestand reicht, bleiben die Anschaffungskosten des Neubestands unberührt
+  (`fifo_schont_durchschnitt_neubestand`), bei einer dokumentierten Zuordnung aus dem Neubestand nicht
+  (`beispiel_zuordnung_aendert_kosten`). Nicht modelliert: die Abgrenzung des ab 1. 10. 2011 erworbenen, ewig spekulationsverfangenen
+  Bestands (Rz 6103e Satz 3, Stichtag 30. 9. 2011). Die InvFR 2018 (Rz 149 und 154) sagen nichts zur Verkaufsreihenfolge; sie betreffen
+  den Steuersatz (unten).
 * **Aktien und Investmentfonds haben 27,5 %, Anleihen und Immobilienfonds nur, wenn sie einem unbestimmten
   Personenkreis angeboten wurden (`satz_oeffentlich_27_5`)**; sonst gilt der Tarif
   (`satz_privat_platziert_tarif`, nach § 27a Abs 2 Z 2 und Abs 2a). Der Wortlaut nennt als Fondsanteile in
@@ -107,13 +124,21 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   Veräußerung von nach dem 31.12.2010 entgeltlich erworbenen Anteilen an Investmentfondsvermögen führt im
   außerbetrieblichen Bereich, unabhängig von der Behaltedauer, beim Anleger zu steuerpflichtigen
   Einkünften iSd § 27 Abs. 3 EStG 1988 zum besonderen Steuersatz in Höhe von 27,5% gemäß § 27a Abs. 1 Z
-  2 EStG 1988“. Zu Abs 2a der EStR-Wartungserlass 2024 (BMF-AV Nr. 40/2024, GZ 2023-0.871.819 vom 13.
-  März 2024, Rz 6225a, S. 100; https://findok.bmf.gv.at/findok/resources/pdf/6d60018f-8fa6-4153-90ed-c99e2f01fe06/82676.1.1.pdf):
-  Abs 2a gelte für ausgeschüttete oder als ausgeschüttet geltende Erträge aus Fonds, deren Anteile einem
-  unbestimmten Personenkreis angeboten wurden; „Das ist in der Regel nicht der Fall, wenn es sich um
-  einen Spezialfonds oder um einen Fonds handelt, der für einen von vornherein eingeschränkten
-  Personenkreis errichtet wird.“ Das stützt die Modellannahme (InvFG-Fonds immer 27,5 %) für Verkauf und
-  Ausschüttung in der Verwaltungspraxis. **Lesart:** Für Ausschüttungen aus einem Fonds mit
+  2 EStG 1988“. (Fassung beider InvFR-Stellen: InvFR 2018, Fassung 1 ab 19. 7. 2018, BMF-AV Nr. 106/2018; Register-Ids
+  `bmf-findok/invfr-2018/rz-149` und `…/rz-154`, abgerufen am 13. 12. 2026; im Lean-Code `stelleInvFrRz149`, `stelleInvFrRz154`.)
+  Zu Abs 2a: EStR 2000 Rz 6225b (Findok, Fassung 24 ab 21. 4. 2026, Abschnitt 20.3.3 (Ausnahmen von den besonderen Steuersätzen),
+  abgerufen am 13. 12. 2026; Register-Id `bmf-findok/estr-2000/rz-6225b`, im Lean-Code `stelleRz6225b`). Abs 2a gelte für
+  ausgeschüttete oder als ausgeschüttet geltende Erträge aus Fonds, deren Anteile einem unbestimmten Personenkreis angeboten wurden;
+  „Das ist in der Regel nicht der Fall, wenn es sich um einen Spezialfonds oder um einen Fonds handelt, der für einen von
+  vornherein eingeschränkten Personenkreis errichtet wird.“ Dieselben Sätze standen im EStR-Wartungserlass 2024 (BMF-AV Nr. 40/2024,
+  GZ 2023-0.871.819 vom 13. März 2024, S. 100, im Original gelesen;
+  https://findok.bmf.gv.at/findok/resources/pdf/6d60018f-8fa6-4153-90ed-c99e2f01fe06/82676.1.1.pdf) noch unter der Randzahl 6225a;
+  in Fassung 24 der EStR ist daraus die Rz 6225b geworden, und die Rz 6225a der Fassung 24 behandelt die Ausnahmen von Abs 2 im
+  Ganzen (Register-Id `bmf-findok/estr-2000/rz-6225a`, `stelleRz6225a`). Rz 149 und 154 der InvFR stützen die Modellannahme (InvFG-Fonds
+  immer 27,5 %) für Ausschüttung und Verkauf in der Verwaltungspraxis; Rz 6225b begrenzt die Fiktion des Abs 2a auf Fonds mit
+  öffentlich angebotenen Anteilen. Was ein öffentliches Angebot ist, sagt Rz 6225a: „Richtet sich die Willenserklärung an einen
+  Personenkreis von mehr als 100 Personen, gilt das Angebot als öffentlich. Der Anbieter kann diese Annahme widerlegen.“ Das Modell
+  nimmt `unbestimmterPersonenkreis` weiter als Parameter (Rz 6225a ist Verwaltungspraxis, kein Gesetz). **Lesart:** Für Ausschüttungen aus einem Fonds mit
   eingeschränktem Personenkreis, der nicht öffentlich angebotene Forderungswertpapiere hält, ist die
   Anwendung des Abs 2 Z 2 auf die Fondseinkünfte nicht belegt (Rz 149 verlangt ein einem öffentlichen
   Angebot gleichkommendes Angebot des Fondsanteils). Eine VwGH-Entscheidung dazu wurde nicht gefunden;
@@ -212,7 +237,7 @@ example : fifoAusAltbestand 100 150 = (100, 50) := by decide
     InvFG (§§ 186, 188) nennt Abs 2 Z 2 zweiter Teilstrich nicht (nur § 40 und § 42 ImmoInvFG), für sie
     gilt im Wortlaut immer 27,5 % (Erlasslage: InvFR 2018 Rz 149 und 154). **Lesart:** Ein nicht öffentlich
     angebotener Fonds mit eingeschränktem Personenkreis, der nicht öffentlich angebotene
-    Forderungswertpapiere hält, ist für Ausschüttungen nicht belegt (Abs 2a, Erlass Rz 6225a); das Modell
+    Forderungswertpapiere hält, ist für Ausschüttungen nicht belegt (Abs 2a, EStR 2000 Rz 6225b); das Modell
     gibt auch dafür 27,5 % (Issue 84). -/
 def satz (g : Gegenstand) (unbestimmterPersonenkreis : Bool) : Besteuerung :=
   match g with
@@ -390,5 +415,228 @@ theorem anrechnung_hoechstens (q h : Nat) : anrechnung q h ≤ h ∧ anrechnung 
 theorem beispiel_auslandsdividende :
     restsSteuerAuslandsdividende 100000 15000 15000 = 12500 ∧
     restsSteuerAuslandsdividende 100000 30000 15000 = 12500 := by decide
+
+/-! ## Verwaltungspraxis: Teilverkauf aus Alt- und Neubestand, nach Gesetz und nach Richtlinie (EStR 2000 Rz 6103e; Richtlinie, bindet kein Gericht)
+
+Die Richtlinie steht neben dem Gesetz, nicht in ihm: `fifoAusAltbestand` und die Sätze oben bleiben unverändert. Hier steht, was das
+Gesetz und was die Richtlinie zur Verkaufsreihenfolge sagen, getrennt (`Grundlagen.Richtlinie`). -/
+
+/-- Die Fundstelle EStR 2000 Rz 6103e (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 13. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6103e`): Bei sukzessiv erworbenen Wertpapieren ist „grundsätzlich davon auszugehen, dass die früher
+    erworbenen Wertpapiere zuerst veräußert werden (FIFO-Verfahren)“. -/
+def stelleRz6103e : Grundlagen.Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6103e"
+  richtlinie := "EStR 2000"
+  rz := "6103e"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 13⟩
+
+/-- Die Fundstelle EStR 2000 Rz 6225a (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 13. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6225a`): die Ausnahmen von den besonderen Steuersätzen nach § 27a Abs 2, darunter was ein „öffentliches
+    Angebot“ ist. Das Modell nimmt `unbestimmterPersonenkreis` als Parameter. -/
+def stelleRz6225a : Grundlagen.Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6225a"
+  richtlinie := "EStR 2000"
+  rz := "6225a"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 13⟩
+
+/-- Die Fundstelle EStR 2000 Rz 6225b (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 13. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6225b`): die Sonderregelung des § 27a Abs 2a für Fondseinkünfte (im Wartungserlass 2024 noch als Teil der
+    Rz 6225a). -/
+def stelleRz6225b : Grundlagen.Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6225b"
+  richtlinie := "EStR 2000"
+  rz := "6225b"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 13⟩
+
+/-- Die Fundstelle InvFR 2018 Rz 149 (Findok, Fassung 1 ab 19. 7. 2018, abgerufen 13. 12. 2026; Register
+    `bmf-findok/invfr-2018/rz-149`): nicht öffentlich angebotene Investmentfonds, Steuersatz auf Kapitalerträge. -/
+def stelleInvFrRz149 : Grundlagen.Richtlinie.Stelle where
+  id := "bmf-findok/invfr-2018/rz-149"
+  richtlinie := "InvFR 2018"
+  rz := "149"
+  fassung := ⟨2018, 7, 19⟩
+  abgerufen := ⟨2026, 12, 13⟩
+
+/-- Die Fundstelle InvFR 2018 Rz 154 (Findok, Fassung 1 ab 19. 7. 2018, abgerufen 13. 12. 2026; Register
+    `bmf-findok/invfr-2018/rz-154`): Veräußerung von Investmentfondsanteilen, besonderer Steuersatz. -/
+def stelleInvFrRz154 : Grundlagen.Richtlinie.Stelle where
+  id := "bmf-findok/invfr-2018/rz-154"
+  richtlinie := "InvFR 2018"
+  rz := "154"
+  fassung := ⟨2018, 7, 19⟩
+  abgerufen := ⟨2026, 12, 13⟩
+
+/-- Wie ein Teilverkauf gleicher Wertpapiere auf Altbestand und Neubestand verteilt wird. -/
+inductive Zuordnung where
+  /-- `alt` Stück stammen aus dem Altbestand, `neu` Stück aus dem Neubestand. -/
+  | stueck (alt neu : Nat)
+  /-- Die Quelle sagt dazu nichts. -/
+  | ungeregelt
+  deriving DecidableEq, Repr
+
+/-- Ein Teilverkauf gleicher Wertpapiere (eine Wertpapierkennnummer, ein Depot), in Stück. -/
+structure Teilverkauf where
+  /-- Stück im Altbestand (vor dem Stichtag erworben, siehe `Altbestand`). -/
+  alt : Nat
+  /-- Stück im Neubestand. -/
+  neu : Nat
+  /-- Verkaufte Stück. -/
+  verkauft : Nat
+  /-- Die Zuordnung des Steuerpflichtigen, wenn er den Bestand am Stichtag „anhand geeigneter Dokumente“ dokumentiert hat (Rz 6103e
+      Satz 2): die Stück, die er dem Altbestand zuordnet, der Rest kommt aus dem Neubestand. `none`: nicht dokumentiert (eine Tatsache,
+      Eingabe). Das Modell prüft nur, ob die Zuordnung zum Depot passt, nicht, ob die Dokumentation genügt. -/
+  dokumentiertAlt : Option Nat
+  deriving DecidableEq, Repr
+
+/-- Was die EStR 2000 zur Zuordnung eines Teilverkaufs sagen (Rz 6103e; Richtlinie, kein Gesetz, bindet kein Gericht):
+
+    * Ohne Dokumentation des Bestands gilt „grundsätzlich“ FIFO: zuerst der Altbestand (`fifoAusAltbestand`).
+    * Mit Dokumentation „kann eine Zuordnung durch den Steuerpflichtigen erfolgen“: Das Modell nimmt sie als Eingabe
+      (`Teilverkauf.dokumentiertAlt`), sofern sie zum Depot passt (nicht mehr Stück als vorhanden, Altbestand und Neubestand je für sich).
+    * Wird mehr verkauft, als im Depot liegt, oder passt die Zuordnung nicht zum Depot: `none`; die Richtlinie sagt dazu nichts.
+
+    Nicht abgebildet ist die Abgrenzung der ab 1. 10. 2011 erworbenen sonstigen Wirtschaftsgüter und Derivate (Rz 6103e Satz 3). -/
+def nachRichtlinie (t : Teilverkauf) : Option Zuordnung :=
+  if t.alt + t.neu < t.verkauft then none
+  else
+    match t.dokumentiertAlt with
+    | none => some (.stueck (fifoAusAltbestand t.alt t.verkauft).1 (fifoAusAltbestand t.alt t.verkauft).2)
+    | some a =>
+      if a ≤ t.alt ∧ a ≤ t.verkauft ∧ t.verkauft - a ≤ t.neu then some (.stueck a (t.verkauft - a)) else none
+
+/-- Die Beurteilung eines Teilverkaufs, getrennt nach Gesetz und Richtlinie: Das Gesetz regelt die Zuordnung auf Alt- und Neubestand
+    nicht (§ 27a Abs 4 Z 3 bildet den Durchschnitt nur über den Neubestand, die §§ 27, 27a nennen keine Verkaufsreihenfolge; im
+    Dateikopf), also `Zuordnung.ungeregelt`. Regelt die Richtlinie die Frage, ist das Verhältnis `ergaenzt` (sie sagt, was das Gesetz
+    offen lässt; ein Urteil des Moduls, `Richtlinie.Beurteilung.aus` liefert es nicht), sonst `offen`. -/
+def beurteileTeilverkauf (t : Teilverkauf) : Grundlagen.Richtlinie.Beurteilung Zuordnung where
+  nachGesetz := .ungeregelt
+  nachRichtlinie := nachRichtlinie t
+  verhaeltnis :=
+    match nachRichtlinie t with
+    | none => .offen
+    | some _ => .ergaenzt
+
+/-- Die Annahme, dass ein Teilverkauf aus Alt- und Neubestand zuerst den Altbestand verbraucht, mit ihrer Stütze: allein die Richtlinie
+    Rz 6103e (`stelleRz6103e`), also eine Auslegungsquelle ohne Rang (`Grundlagen.Auslegungsquellen.Stuetze.auslegung`). -/
+def annahmeFifo : Grundlagen.Auslegungsquellen.Annahme where
+  bezeichnung := "Wertpapiere: Ein Teilverkauf aus Alt- und Neubestand verbraucht zuerst den Altbestand (FIFO)"
+  stuetzen := [.auslegung stelleRz6103e.quelle.art]
+
+/-- Die Anschaffungskosten (Cent) des Neubestands, die ein Teilverkauf nach dem gleitenden Durchschnittspreis (Z 3) verbraucht: nur der
+    Neubestandsanteil geht in den Durchschnitt des Neubestands-`Posten` ein. `none`: keine Zuordnung oder mehr verkauft, als im Posten
+    liegt. -/
+def verbrauchteNeukosten (neuPosten : Posten) : Zuordnung → Option Nat
+  | .stueck _ n => (verkauf neuPosten n).map (·.1)
+  | .ungeregelt => none
+
+/-- **Satz (die Annahme FIFO steht nur auf der Richtlinie):** `annahmeFifo` beruht ausschließlich auf einer Auslegungsquelle und wird
+    deshalb ausgewiesen. -/
+theorem annahme_fifo_nur_auslegung :
+    annahmeFifo.gruendung = .nurAuslegung ∧
+    Grundlagen.Auslegungsquellen.ausgewiesen [annahmeFifo] = [annahmeFifo.bezeichnung] := by
+  decide
+
+/-- **Satz (das Gesetz regelt die Zuordnung nicht):** Nach dem Gesetz ist die Zuordnung eines Teilverkaufs auf Alt- und Neubestand in
+    jedem Fall `ungeregelt` (Annahme des Moduls laut Dateikopf: Wortlaut der §§ 27, 27a; eine Entscheidung dazu gibt es nicht). -/
+theorem gesetz_regelt_zuordnung_nicht (t : Teilverkauf) : (beurteileTeilverkauf t).nachGesetz = .ungeregelt := rfl
+
+/-- **Satz (Ergänzung oder offen, nie „deckt“):** Das Verhältnis von Richtlinie und Gesetz ist `ergaenzt` oder `offen`, nie `deckt`,
+    `enger`, `weiter` oder `weichtAb`: Es gibt keine Regelung im Gesetz, mit der sich die Richtlinie vergleichen ließe. -/
+theorem praxis_ergaenzt_oder_offen (t : Teilverkauf) :
+    (beurteileTeilverkauf t).verhaeltnis = .ergaenzt ∨ (beurteileTeilverkauf t).verhaeltnis = .offen := by
+  unfold beurteileTeilverkauf
+  cases nachRichtlinie t <;> simp
+
+/-- **Satz (wann ergänzt die Richtlinie):** `ergaenzt` genau dann, wenn die Richtlinie die Frage beantwortet; sonst `offen`. -/
+theorem praxis_ergaenzt_iff (t : Teilverkauf) :
+    (beurteileTeilverkauf t).verhaeltnis = .ergaenzt ↔ nachRichtlinie t ≠ none := by
+  unfold beurteileTeilverkauf
+  cases nachRichtlinie t <;> simp
+
+/-- **Satz (die Antwort der Richtlinie passt zum Depot):** Sagt die Richtlinie, `a` Stück kämen aus dem Altbestand und `n` aus dem
+    Neubestand, dann sind das zusammen die verkauften Stück, und es sind nicht mehr als Alt- und Neubestand je für sich enthalten. -/
+theorem richtlinie_zuordnung_zulaessig (t : Teilverkauf) (a n : Nat) (h : nachRichtlinie t = some (.stueck a n)) :
+    a + n = t.verkauft ∧ a ≤ t.alt ∧ n ≤ t.neu := by
+  unfold nachRichtlinie at h
+  split at h
+  · simp at h
+  · rename_i hle
+    split at h
+    · simp only [fifoAusAltbestand, Option.some.injEq, Zuordnung.stueck.injEq] at h
+      omega
+    · split at h
+      · rename_i a0 hc
+        simp only [Option.some.injEq, Zuordnung.stueck.injEq] at h
+        omega
+      · simp at h
+
+/-- **Satz (ohne Dokumentation FIFO):** Ist der Bestand nicht dokumentiert und liegt im Depot, was verkauft wird, ist die Antwort der
+    Richtlinie FIFO (`fifoAusAltbestand`). -/
+theorem richtlinie_ohne_dokumentation_fifo (t : Teilverkauf) (hd : t.dokumentiertAlt = none) (hv : t.verkauft ≤ t.alt + t.neu) :
+    nachRichtlinie t = some (.stueck (fifoAusAltbestand t.alt t.verkauft).1 (fifoAusAltbestand t.alt t.verkauft).2) := by
+  have hn : ¬ (t.alt + t.neu < t.verkauft) := by omega
+  unfold nachRichtlinie
+  simp only [hn, ↓reduceIte, hd]
+
+/-- **Satz (Altbestand zuerst):** Ohne Dokumentation kommt nach der Richtlinie aus dem Neubestand erst etwas, wenn der Altbestand
+    aufgebraucht ist (`fifo_aus_altbestand`). -/
+theorem richtlinie_altbestand_zuerst (t : Teilverkauf) (hd : t.dokumentiertAlt = none) (a n : Nat)
+    (h : nachRichtlinie t = some (.stueck a n)) : n = 0 ∨ a = t.alt := by
+  unfold nachRichtlinie at h
+  split at h
+  · simp at h
+  · rw [hd] at h
+    simp only [Option.some.injEq, Zuordnung.stueck.injEq] at h
+    obtain ⟨h1, h2⟩ := h
+    subst h1; subst h2
+    exact (fifo_aus_altbestand t.alt t.verkauft).2
+
+/-- **Satz (mit Dokumentation entscheidet der Steuerpflichtige):** Ist der Bestand dokumentiert und passt die Zuordnung `a` zum Depot,
+    ist die Antwort der Richtlinie genau diese Zuordnung, nicht FIFO. -/
+theorem richtlinie_dokumentiert_zuordnung (t : Teilverkauf) (a : Nat) (hd : t.dokumentiertAlt = some a)
+    (hv : t.verkauft ≤ t.alt + t.neu) (h1 : a ≤ t.alt) (h2 : a ≤ t.verkauft) (h3 : t.verkauft - a ≤ t.neu) :
+    nachRichtlinie t = some (.stueck a (t.verkauft - a)) := by
+  have hn : ¬ (t.alt + t.neu < t.verkauft) := by omega
+  unfold nachRichtlinie
+  simp only [hn, ↓reduceIte, hd]
+  simp [h1, h2, h3]
+
+/-- **Satz (Durchschnittspreis und FIFO):** Solange der Altbestand für den Verkauf reicht, verbraucht FIFO keine Anschaffungskosten
+    des Neubestands (Z 3 wirkt nur auf den Neubestandsanteil). Gilt für jeden nicht leeren Neubestands-`Posten`. -/
+theorem fifo_schont_durchschnitt_neubestand (p : Posten) (hp : 0 < p.stueck) (alt verkauft : Nat) (h : verkauft ≤ alt) :
+    verbrauchteNeukosten p (.stueck (fifoAusAltbestand alt verkauft).1 (fifoAusAltbestand alt verkauft).2) = some 0 := by
+  have h2 : (fifoAusAltbestand alt verkauft).2 = 0 := by simp only [fifoAusAltbestand]; omega
+  simp [verbrauchteNeukosten, h2, verkauf, hp]
+
+/-- Nicht-Leerheit (Fall 5.12, Alpha-Aktien, Cent): 100 Stück Altbestand (2009), 100 Stück Neubestand zu 3 000 Euro (2015), 100 Stück
+    verkauft. Ohne Dokumentation gilt FIFO: alle 100 aus dem Altbestand, die Anschaffungskosten des Neubestands bleiben
+    unberührt. Mit Dokumentation, die alles dem Neubestand zuordnet, werden 3 000 Euro Anschaffungskosten verbraucht. In beiden Fällen
+    ergänzt die Richtlinie das Gesetz, das nichts sagt. -/
+theorem beispiel_zuordnung_aendert_kosten :
+    let t : Teilverkauf := { alt := 100, neu := 100, verkauft := 100, dokumentiertAlt := none }
+    let d : Teilverkauf := { t with dokumentiertAlt := some 0 }
+    nachRichtlinie t = some (.stueck 100 0) ∧ nachRichtlinie d = some (.stueck 0 100) ∧
+    (beurteileTeilverkauf t).nachGesetz = .ungeregelt ∧ (beurteileTeilverkauf t).verhaeltnis = .ergaenzt ∧
+    (beurteileTeilverkauf d).verhaeltnis = .ergaenzt ∧
+    verbrauchteNeukosten ⟨100, 300000⟩ (.stueck 100 0) = some 0 ∧
+    verbrauchteNeukosten ⟨100, 300000⟩ (.stueck 0 100) = some 300000 := by
+  decide
+
+/-- Nicht-Leerheit (die Fälle ohne Antwort der Richtlinie): Wird mehr verkauft, als im Depot liegt (251 von 200 Stück), und passt die
+    dokumentierte Zuordnung nicht zum Depot (150 Stück aus dem Altbestand von 100), ist `nachRichtlinie = none`, das Verhältnis
+    `offen` und das Ergebnis nach dem Gesetz weiter `ungeregelt`. Teilverkauf über den Altbestand hinaus (150 von 200, davon 100 alt):
+    FIFO gibt 100 alt und 50 neu. -/
+theorem beispiel_ohne_antwort :
+    let t : Teilverkauf := { alt := 100, neu := 100, verkauft := 251, dokumentiertAlt := none }
+    let d : Teilverkauf := { alt := 100, neu := 100, verkauft := 150, dokumentiertAlt := some 150 }
+    let f : Teilverkauf := { alt := 100, neu := 100, verkauft := 150, dokumentiertAlt := none }
+    nachRichtlinie t = none ∧ (beurteileTeilverkauf t).verhaeltnis = .offen ∧
+    nachRichtlinie d = none ∧ (beurteileTeilverkauf d).verhaeltnis = .offen ∧
+    (beurteileTeilverkauf d).nachGesetz = .ungeregelt ∧
+    nachRichtlinie f = some (.stueck 100 50) := by
+  decide
 
 end AustrianLawLean.EStG.Wertpapiere
