@@ -44,7 +44,7 @@ jobs:
         env:
           BEGRENZT_MAX: 64G
         run: verify/check_negative.sh
-      - name: Vergleichsrechnung prüfen (Lean-Tabelle gegen unabhängige Python-Rechnung für Fristen und Fristende, verify/golden)
+      - name: Vergleichsrechnung prüfen (Lean-Tabellen gegen unabhängige Python-Rechnungen für Fristen, Fristende, PartG-Valorisierung und AMPFG, verify/golden)
         env:
           BEGRENZT_MAX: 64G
         run: verify/check_golden.sh

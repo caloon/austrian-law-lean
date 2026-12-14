@@ -1,5 +1,5 @@
 # Belegte Ausnahmen der Vergleichsrechnung (verify/check_golden.sh). Eine Zeile je Abweichung, Spalten durch Tabulator:
-#   Schlüssel (die Zeile ohne Ergebnis, Spalten durch | verbunden, z. B. F|2026-04-03|art5_kf_ja)
+#   Schlüssel (Modulkürzel datum, partg oder ampfg und die Zeile ohne Ergebnis, Spalten durch | verbunden, z. B. datum|F|2026-04-03|art5_kf_ja)
 #   Lean-Ergebnis, Python-Ergebnis (beide genau so, wie die Tabellen sie ausgeben)
 #   Begründung mit Fundstelle (die dokumentierte Lesart, die den Unterschied erklärt; nur Belegtes, sonst ein Issue)
 # Eine Ausnahme veraltet, sobald die Abweichung verschwindet oder sich ändert: das Gate meldet das als Fehler.
