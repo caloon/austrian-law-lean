@@ -37,11 +37,12 @@ Modell passt.
 * **Die Gruppen sind genau die Stufen (`unionsgruppe_genau_union`, `nationalgruppe_genau_national`) und der Pfeil des Anwendungsvorrangs verbindet sie
   (`vorrang_kante_passt`, `anwendungsvorrang_zwischen_den_gruppen`):** Jede Unionsstufe hat Anwendungsvorrang vor jeder nationalen Stufe und sonst gibt es
   keinen Anwendungsvorrang.
-* **Die punktierten Linien verbinden unvergleichbare Stufen (`unvergleichbar_passt`).**
-* **Erlässe und Richtlinien haben keinen Rang (`keine_rangkante_zu_erlaessen`, `erlass_linien_ohne_rang`, `erlass_keine_stufe`, `erlass_passt_zum_modell`):**
-  Kein Rang-Pfeil beginnt oder endet an ihrem Knoten; jede Linie dort ist punktiert und ohne Pfeilspitze; der Knoten ist keine Stufe und liegt in keinem der
-  beiden anderen Rahmen. Die Beschriftung „bindet Verwaltungsorgane, nicht Gerichte“ ist das Ergebnis von `Auslegungsquellen.bindung` für einen Erlass, der
-  eine Weisung ohne Außenwirkung ist.
+* **Die grauen punktierten Linien verbinden unvergleichbare Stufen (`unvergleichbar_passt`).**
+* **Erlässe und Richtlinien haben keinen Rang (`erlass_linien_ohne_rang`, `verwaltungsgruppe_nur_erlass`, `keine_rangkante_zu_erlaessen`,
+  `erlass_keine_stufe`, `erlass_passt_zum_modell`):** Jede Linie an ihrem Knoten ist punktiert und ohne Pfeilspitze; er steht allein in einem eigenen Rahmen. Dass
+  er keine Stufe ist und kein Pfeil aus `rangKanten` zu ihm führt, folgt schon aus den Definitionen (eigene Kennung; `rangKanten` läuft nur über `Stufe.alle`); die
+  beiden Sätze halten das fest und belegen das Recht nicht. `erlass_passt_zum_modell` rechnet `Auslegungsquellen.bindung` für einen Erlass aus, der eine Weisung
+  ohne Außenwirkung ist: Er bindet das nachgeordnete Organ, nicht das Gericht. Dass die Beschriftung der Linie dasselbe sagt, prüft kein Satz.
 * **Der Konfliktablauf endet dort, wo `entscheide` endet (`konfliktWeg_endet`)** und hat drei Endknoten (die Ausgänge von `Stufenbau.Ausgang`,
   `konfliktDiagramm_zaehlen`); der markierte Weg des Beispiels ist der, den die Entscheidung nimmt (`konfliktBeispiel_weg`).
 * **Der Weg des Fehlerkalküls endet im Ergebnis von `anwendbar` (`fehlerkalkuelWeg_endet`, `anwendbar_iff_weg`)** und folgt den Kanten des Diagramms
@@ -277,7 +278,7 @@ theorem anwendungsvorrang_zwischen_den_gruppen (a b : Stufe) :
   rw [unionsgruppe_genau_union, nationalgruppe_genau_national]
   simp [anwendungsvorrang]
 
-/-- **Satz (die punktierten Linien verbinden unvergleichbare Stufen):** Für beide Paare steht keine Stufe über der anderen, und die Linien stehen im Diagramm. -/
+/-- **Satz (die grauen punktierten Linien verbinden unvergleichbare Stufen):** Für beide Paare steht keine Stufe über der anderen, und die Linien stehen im Diagramm. -/
 theorem unvergleichbar_passt :
     (∀ p ∈ unvergleichbarPaare, hoeherB p.1 p.2 = false ∧ hoeherB p.2 p.1 = false) ∧
     (∀ p ∈ unvergleichbarPaare, unvergleichbarKante p ∈ stufenbau.kanten) := by
@@ -290,7 +291,7 @@ theorem unvergleichbar_passt :
 /-! ## Erlässe und Richtlinien der Verwaltung: ohne Rang -/
 
 /-- **Satz (Erlässe sind keine Stufe):** Der Knoten der Erlässe und Richtlinien ist nicht der Knoten einer Stufe und liegt weder im Rahmen des Unionsrechts noch
-    in dem des österreichischen Rechts. -/
+    in dem des österreichischen Rechts. Folgt aus der Definition (eigene Kennung `erlassId`); der Satz hält die Modellentscheidung fest. -/
 theorem erlass_keine_stufe :
     (∀ s : Stufe, kennung s ≠ erlassId) ∧ erlassId ∉ unionsgruppe.knoten ∧ erlassId ∉ nationalgruppe.knoten := by
   refine ⟨fun s => ?_, ?_, ?_⟩
@@ -298,7 +299,8 @@ theorem erlass_keine_stufe :
   · decide
   · decide
 
-/-- **Satz (keine Rangkante zu den Erlässen):** Kein Rang-Pfeil beginnt oder endet am Knoten der Erlässe und Richtlinien. -/
+/-- **Satz (keine Rangkante zu den Erlässen):** Kein Rang-Pfeil beginnt oder endet am Knoten der Erlässe und Richtlinien. Folgt aus der
+    Definition (`rangKanten` läuft nur über `Stufe.alle`); über alle Kanten des Diagramms spricht `erlass_linien_ohne_rang`. -/
 theorem keine_rangkante_zu_erlaessen (k : Kante) (h : k ∈ rangKanten) : k.von ≠ erlassId ∧ k.nach ≠ erlassId := by
   obtain ⟨a, b, _, rfl⟩ := rangkante_direkt k h
   exact ⟨erlass_keine_stufe.1 a, erlass_keine_stufe.1 b⟩
@@ -310,8 +312,15 @@ theorem erlass_linien_ohne_rang :
     (stufenbau.kanten.filter fun k => k.von == erlassId || k.nach == erlassId).length = 3 := by
   decide +kernel
 
-/-- **Satz (die Beschriftung passt zum Modell der Auslegungsquellen):** Ein Erlass, der eine Weisung ohne Außenwirkung ist, hat keine Stufe, bindet ein
-    nachgeordnetes Verwaltungsorgan (ohne Ablehnungsgrund) und bindet kein Gericht (`Auslegungsquellen.bindung`). -/
+/-- **Satz (der Rahmen „ohne Rang“ enthält nur die Erlässe):** Der Rahmen der Verwaltung steht im Diagramm und enthält genau den Knoten der Erlässe und
+    Richtlinien, also keine Stufe. -/
+theorem verwaltungsgruppe_nur_erlass :
+    verwaltungsgruppe ∈ stufenbau.gruppen ∧ erlassKnoten ∈ stufenbau.knoten ∧ verwaltungsgruppe.knoten = [erlassId] := by
+  refine ⟨by simp [stufenbau], by simp [stufenbau], rfl⟩
+
+/-- **Satz (was `Auslegungsquellen` für die gezeichnete Weisung rechnet):** Ein Erlass, der eine Weisung ohne Außenwirkung ist, hat keine Stufe, bindet ein
+    nachgeordnetes Verwaltungsorgan (ohne Ablehnungsgrund) und bindet kein Gericht (`Auslegungsquellen.bindung`). Der Satz rechnet nur dieses Beispiel aus;
+    den Text an der Linie (`erlassKanten`) prüft er nicht. -/
 theorem erlass_passt_zum_modell :
     let q : Auslegungsquellen.Quelle := { art := .erlass, weisung := true }
     (Auslegungsquellen.Grundlage.auslegung q).rang? = none ∧

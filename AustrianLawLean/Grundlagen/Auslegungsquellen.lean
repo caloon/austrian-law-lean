@@ -140,7 +140,8 @@ bindet auch das nachgeordnete Organ im Modell nicht. (2) Eine Informationsseite 
 Gesetzesmaterialien sind es nie (`materialien_auslegungshilfe`). (3) Der Test auf Außenwirkung folgt dem VfGH („Inhalt des
 Verwaltungsaktes“, imperativ und rechtsgestaltend); er ist dort an Erlässen von Bundesministern belegt. V 243/2025 und V 282/2021 stellen
 zusätzlich darauf ab, dass der Erlass durch die Veröffentlichung im Verlautbarungsblatt des Ministeriums „ein solches Maß an Publizität
-erreicht“ hat, „Eingang in die Rechtsordnung gefunden haben“; V 95/2021 (Rechtssatz) nennt das nicht.
+erreicht“ hat, „Eingang in die Rechtsordnung gefunden haben“; V 95/2021 (Rechtssatz) stellt dafür auf „die Verbreitung und Anwendung
+durch Behörden und in der Gerichtsbarkeit“ ab.
 Das Modell macht die Veröffentlichung nicht zur Voraussetzung (kein Parameter): Ein nicht veröffentlichter Erlass mit Außenwirkung
 gilt im Modell trotzdem als Verordnung. (4) Die Sätze (1), (2) und (4) (`auslegung_ohne_rang`, `auslegung_siegt_nie`,
 `auslegung_derogiert_nie`, `weder_gericht_noch_privatperson`) und (3) (`aussenwirkung_ist_verordnung`, `erlass_ohne_aussenwirkung`) folgen

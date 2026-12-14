@@ -60,9 +60,9 @@ Rechtsverletzungen bekannt werden, entferne ich die betreffenden Links umgehend.
 Verantwortlich für diese Website ist Harald Schilly, erreichbar unter [harald@schil.ly](mailto:harald@schil.ly).
 
 **Keine Cookies, keine Konten, kein Tracking.** Diese Website setzt keine Cookies, verwendet keine Analysedienste und
-lädt beim Öffnen einer Seite keine Inhalte von fremden Servern. Die Suche läuft in Ihrem Browser, Suchbegriffe werden
+lädt beim Öffnen einer Seite keine Inhalte von fremden Servern; die einzige Ausnahme ist die Deklarationskarte (siehe unten). Die Suche läuft in Ihrem Browser, Suchbegriffe werden
 nicht übertragen. Wer oben rechts „Hell“ oder „Dunkel“ wählt, dessen Wahl merkt sich nur der eigene Browser (lokaler
-Speicher). Ich selbst erhalte und werte keine Zugriffsdaten aus.
+Speicher); dort steht auch das Farbschema der API-Dokumentation. Ich selbst erhalte und werte keine Zugriffsdaten aus.
 
 **Hosting.** Die Seiten liegen bei GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA;
 in Europa GitHub B.V., Amsterdam). Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten und speichert
@@ -72,7 +72,9 @@ Betrieb (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach eigenen Angaben nach dem E
 Näheres in der
 [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Deklarationskarte.** Wenn Sie dort den Quelltext eines Satzes anzeigen lassen, lädt Ihr Browser die Datei von GitHub.
+**Deklarationskarte.** Dieses Werkzeug lädt Daten direkt von GitHub, wenn Sie den Quelltext eines Satzes anzeigen lassen oder die Seite
+„add your own project“ öffnen. Es merkt sich in Ihrem Browser die zuletzt angesehenen Deklarationen und speichert besuchte Dateien
+dort zwischen, damit sie schneller laden. Diese Angaben bleiben in Ihrem Browser.
 
 **E-Mail und GitHub.** Wer mir eine E-Mail schreibt, dessen Adresse und Nachricht verwende ich nur, um zu antworten
 (Art. 6 Abs. 1 lit. f DSGVO). E-Mails an diese Domain werden über Google Workspace zugestellt und gespeichert. Issues
