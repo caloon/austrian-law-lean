@@ -265,6 +265,63 @@ def pruefeZustellung (pflicht : Bool) (beginn : Zeitpunkt) (zugestellt : Option 
 theorem offen_nie_zulaessig (l : Lage) (h : pruefe l = .offen) : (pruefe l).zulaessigFestgestellt = false := by
   rw [h]; rfl
 
+/-- **Satz (Soundness: Zulässigkeit verlangt Schutzbereich und Befehl oder Ausnahmeweg, §§ 1 bis 3 HausrechtsG):**
+    `zulaessigFestgestellt` ist genau dann `true`, wenn der Schutzbereich (`raum.geschuetzt` und `durchsuchung`)
+    bejaht ist und entweder ein begründeter richterlicher Befehl (`befehl`) oder einer der drei gesetzlichen
+    Ausnahmewege (`wegGefahr`, `wegEigeneMacht`, `wegAufsicht`) feststehend `ja` ist. -/
+theorem zulaessigFestgestellt_iff (l : Lage) :
+    (pruefe l).zulaessigFestgestellt = true ↔
+      schutzbereich l = .ja ∧
+      (befehl l = .ja ∨ wegGefahr l = .ja ∨ wegEigeneMacht l = .ja ∨ wegAufsicht l = .ja) := by
+  unfold pruefe
+  cases hs : schutzbereich l <;> simp [Ergebnis.zulaessigFestgestellt]
+  cases hb : befehl l <;> cases h1 : wegGefahr l <;> cases h2 : wegEigeneMacht l <;>
+    cases h3 : wegAufsicht l <;> simp
+
+/-- **Satz (Soundness auf Feldebene, §§ 1 bis 3 HausrechtsG):** Steht die Zulässigkeit fest, so sind geschützter Raum
+    und Durchsuchung `ja`, und es liegen die konkreten Voraussetzungen des richterlichen Befehls (§ 1) oder eines der
+    drei Ausnahmewege (§ 2 Satz 1, § 2 Satz 3, § 3) feststehend `ja` vor. -/
+theorem zulaessig_voraussetzungen (l : Lage) (h : (pruefe l).zulaessigFestgestellt = true) :
+    l.raum.geschuetzt = .ja ∧ l.durchsuchung = .ja ∧
+    ((l.anordnung = .richter ∧ l.begruendet = .ja) ∨
+     (l.zweck = .strafgerichtspflege ∧ l.anordnung.gefahrAnordnender = true ∧
+      l.gefahrAmVerzug = .ja ∧ l.ermaechtigt = .ja) ∨
+     (∃ g, l.anordnung = .sicherheitsorgan g ∧ l.zweck = .strafgerichtspflege ∧ l.eigeneMachtGegeben = .ja) ∨
+     (l.zweck = .aufsicht ∧ l.aufsichtGesetzlich = .ja ∧ l.ermaechtigt = .ja)) := by
+  rw [zulaessigFestgestellt_iff] at h
+  obtain ⟨hs, hw⟩ := h
+  have hs' : l.raum.geschuetzt = .ja ∧ l.durchsuchung = .ja := by
+    unfold schutzbereich at hs
+    cases hr : l.raum.geschuetzt <;> cases hd : l.durchsuchung <;> simp [hr, hd, Wertung.und] at hs
+    exact ⟨rfl, rfl⟩
+  refine ⟨hs'.1, hs'.2, ?_⟩
+  rcases hw with hb | hg | he | ha
+  · left
+    unfold befehl at hb
+    cases hA : l.anordnung <;> simp [hA] at hb
+    exact ⟨rfl, hb⟩
+  · right; left
+    unfold wegGefahr at hg
+    split at hg
+    · rename_i hc
+      cases h1 : l.gefahrAmVerzug <;> cases h2 : l.ermaechtigt <;> simp [h1, h2, Wertung.und] at hg
+      exact ⟨hc.1, hc.2, rfl, rfl⟩
+    · simp at hg
+  · right; right; left
+    unfold wegEigeneMacht at he
+    cases hA : l.anordnung <;> simp [hA] at he
+    rename_i g
+    split at he
+    · exact ⟨g, rfl, by assumption, he⟩
+    · simp at he
+  · right; right; right
+    unfold wegAufsicht at ha
+    split at ha
+    · rename_i hc
+      cases h1 : l.aufsichtGesetzlich <;> cases h2 : l.ermaechtigt <;> simp [h1, h2, Wertung.und] at ha
+      exact ⟨hc, rfl, rfl⟩
+    · simp at ha
+
 /-- **Satz (kein Befehl und keine Ausnahme ist ein Verstoß, auch wenn andere Wertungen offen sind):** Ist der Schutzbereich `ja` und kann weder ein Befehl noch einer der drei Wege vorliegen (anderer Zweck, keine Sicherheitsorgane, kein Richter), ist das Ergebnis `fehlt`, gleich wie `begruendet`, `gefahrAmVerzug`, `ermaechtigt` ausfallen. -/
 theorem ohne_ausnahme_fehlt (l : Lage) (hs : schutzbereich l = .ja) (hz : l.zweck = .sonstiger)
     (ha : l.anordnung = .keine) : pruefe l = .fehlt := by

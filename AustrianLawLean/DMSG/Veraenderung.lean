@@ -427,6 +427,16 @@ theorem bewilligbarW_zerstoerung_monoton_exakt (u b : Bool) :
     Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
       (by rintro z _ hz ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hz]) hex⟩
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Zerstoerungsgrund` (`bewilligbarW_zerstoerung_monoton_exakt`). -/
+example :
+    let z : Zerstoerungsgrund := { wirtschaftlichUnzumutbar := .ja }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden z ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (bewilligbarW .zerstoerung true z true) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ wirtschaftlichUnzumutbar := .ja } : Zerstoerungsgrund) := by
+    intro h; cases h
+  exact ⟨h, (bewilligbarW_zerstoerung_monoton_exakt true true).2.2 _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Wirtschaftlichkeit offen) ist die Zerstörung ohne feststehenden
     Grund offen, die Veränderung davon unabhängig bewilligbar. Mit `ja` liegt Z 2 vor, mit `nein` nicht. Ein anderer Grund
     (hier Z 1) schlägt die offene Wirtschaftlichkeit (`ja`); ohne Beirat oder ohne überwiegende Gründe ist die Zerstörung

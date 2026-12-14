@@ -311,6 +311,18 @@ theorem pruefeBewilligung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollsta
     (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
     pruefeBewilligung_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Antrag` (`pruefeBewilligung_vollstaendig`). -/
+example :
+    let a : Antrag := { qualifizierteFachkraefteNotwendig := true, nurDurchUeberlassungVerfuegbar := true,
+                        keineGefaehrdungInlaendischer := true, erheblicheVerletzung := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pruefeBewilligung a) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ qualifizierteFachkraefteNotwendig := true, nurDurchUeberlassungVerfuegbar := true,
+         keineGefaehrdungInlaendischer := true, erheblicheVerletzung := .nein } : Antrag) := by
+    intro h; cases h
+  exact ⟨h, pruefeBewilligung_vollstaendig _ h⟩
+
 /-! ## Sicht ohne Grund: Ist die Bewilligung erteilbar? (Paket F1, Bericht A1) -/
 
 /-- Hilfsdefinition: Die drei Voraussetzungen des Abs 4 liegen vor. Eine Tatsache des Antrags, unabhängig von der Wertung. -/

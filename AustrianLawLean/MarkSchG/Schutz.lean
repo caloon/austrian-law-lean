@@ -813,6 +813,22 @@ theorem eintragbarW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig 
   rintro ⟨a, b, c, d, e, f, g, h, i⟩ ⟨ha, hb, hc, hd, he, hf, hg, hh, hi⟩
   exact hn _ (ho _ _ (hn _ (hu _ _ ha hb)) (ho _ _ (ho _ _ hf (ho _ _ hg hh)) (hu _ _ (ho _ _ hc (ho _ _ hd he)) (hn _ hi))))
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Zeichen` (`eintragbarW_vollstaendig`). -/
+example :
+    let z : Zeichen := { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+                         ohneUnterscheidungskraft := .nein, beschreibend := .nein, ueblich := .nein,
+                         sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein,
+                         verkehrsdurchgesetzt := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden z ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden z.eintragbarW := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ unterscheidungsgeeignet := .ja, darstellbar := .ja,
+         ohneUnterscheidungskraft := .nein, beschreibend := .nein, ueblich := .nein,
+         sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein,
+         verkehrsdurchgesetzt := .nein } : Zeichen) :=
+    ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  exact ⟨h, eintragbarW_vollstaendig _ h⟩
+
 /-- **Beispiel (Sicht `Zeichen.eintragbarW`, jeder Ausgang):** Ohne Angaben (alles offen): `offen`, wie `registrierung`. Ein
     ausdrücklich unbedenkliches Zeichen: `ja`. Mit beschreibender Angabe und Verkehrsdurchsetzung: `ja`. Mit täuschender Angabe oder
     fehlender Darstellbarkeit: `nein`. Sind § 1 erfüllt, nicht heilbare Gründe verneint, die heilbaren Gründe offen und

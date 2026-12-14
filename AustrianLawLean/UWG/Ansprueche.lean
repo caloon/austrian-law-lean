@@ -643,6 +643,15 @@ theorem verbraucherersatzW_monoton_exakt_vollstaendig (e : Bool) :
     (Grundlagen.WertungSchnittstelle.Monoton.zerlegt (g := g) (r := fun p => (p.sonstWesentlichesFehlt, p.sorgfaltswidrig))
       hgm hfix hr p p' h)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Praktik` (`verbraucherersatzW_monoton_exakt_vollstaendig`). -/
+example :
+    let p : Praktik := { sonstWesentlichesFehlt := .nein, sorgfaltswidrig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden p ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (verbraucherersatzW p true) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ sonstWesentlichesFehlt := .nein, sorgfaltswidrig := .nein } : Praktik) := ⟨by decide, by decide⟩
+  exact ⟨h, (verbraucherersatzW_monoton_exakt_vollstaendig true).2.2 _ h⟩
+
 /-- § 16 Abs 2: Welche Zuwiderhandlungen einen Unternehmer berechtigen, Schadenersatz und den
     entgangenen Gewinn zu verlangen: §§ 1 bis 2a, 7, 9, 13 (§§ 21 Abs 3, 34 Abs 3 nicht modelliert). -/
 def unternehmerersatz : Vorschrift → Bool

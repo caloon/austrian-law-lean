@@ -533,6 +533,16 @@ theorem ausserBetracht_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaend
       rfl)
     ausserBetracht_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Aufgabe` (`ausserBetracht_vollstaendig`). -/
+example :
+    let a : Aufgabe := { aufgegeben := true, zurAufnahmeDesSchulbesuchs := .ja, mindestensEinJahr := .ja }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (ausserBetracht a) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ aufgegeben := true, zurAufnahmeDesSchulbesuchs := .ja, mindestensEinJahr := .ja } : Aufgabe) :=
+    ⟨by decide, by decide⟩
+  exact ⟨h, ausserBetracht_vollstaendig _ h⟩
+
 /-- **Satz (Exaktheit der Einkünfte des Schülers):** Ob die Einkünfte des Schülers zählen (`einkuenfteZaehlen`, erste
     Komponente), ist offen genau dann, wenn es `ausserBetracht` ist (`Exakt.nicht`). -/
 theorem einkuenfte_schueler_exakt (ehegatte : Aufgabe) :
@@ -890,6 +900,25 @@ theorem grund_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig grund 
       subst e1 e2 e3 e4 hf hsa hst ho hal
       rfl)
     grund_exakt
+
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Antrag` (`grund_vollstaendig`). -/
+example :
+    let a : Antrag := { stellung := .oesterreicher, fuenfJahreSteuerpflichtig := false,
+                        mittelpunktLebensbeziehungen := .ja, schulart := .mittlereOderHoehere,
+                        schulstufe := 10, ordentlicherSchueler := true, auswaerts := .nein,
+                        alter := { alterBeginnMonate := 192, selbsterhalter := false,
+                                   jahreSelbsterhalt := 0, pflegeMonate := 0 },
+                        beduerftig := .ja }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (grund a) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ stellung := .oesterreicher, fuenfJahreSteuerpflichtig := false,
+         mittelpunktLebensbeziehungen := .ja, schulart := .mittlereOderHoehere,
+         schulstufe := 10, ordentlicherSchueler := true, auswaerts := .nein,
+         alter := { alterBeginnMonate := 192, selbsterhalter := false,
+                    jahreSelbsterhalt := 0, pflegeMonate := 0 },
+         beduerftig := .ja } : Antrag) := ⟨trivial, by decide, by decide, by decide⟩
+  exact ⟨h, grund_vollstaendig _ h⟩
 
 /-- **Satz (Monotonie und Exaktheit, `grund`):** `grund_monoton` und `grund_exakt`; damit ist eine Beihilfe dem Grunde nach
     offen genau dann, wenn zwei Verfeinerungen des Antrags verschieden ausgehen

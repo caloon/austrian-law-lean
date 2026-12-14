@@ -542,6 +542,16 @@ theorem status_vollstaendig (y : Nat) : Grundlagen.WertungSchnittstelle.Vollstae
     (by rintro k _ hk ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hk])
     (status_exakt y)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Kind` (`status_vollstaendig`). -/
+example :
+    let k : Kind := { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden k ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (status k 2026) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } : Kind) := by
+    intro h; cases h
+  exact ⟨h, status_vollstaendig 2026 _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Gefährdung offen) ist ein Kind im Pflichtjahr weder
     „verpflichtet“ noch ausgenommen (`Status.ausnahmeOffen`). Mit `nein` ist es verpflichtet, mit `ja` nach Z 3 ausgenommen. Gilt zugleich
     Z 4 (Entfernung), bleibt es bei der offenen Wertung (Z 3 gegen Z 4). Feststehendes schlägt Offenes: kein Hauptwohnsitz, noch nicht

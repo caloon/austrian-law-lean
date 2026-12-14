@@ -960,6 +960,20 @@ theorem grobW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Sachve
   revert ha hg
   cases s.auffallendSorgfaltswidrig <;> cases s.geradezuWahrscheinlich <;> simp [Grundlagen.Wertung.Wertung.und]
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Sachverhalt` (`grobW_vollstaendig`). -/
+example :
+    let s : Sachverhalt := { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+                             befaehigtUndZumutbar := .ja, auffallendSorgfaltswidrig := .nein,
+                             geradezuWahrscheinlich := .nein, taetigkeitVorhersehbar := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden s ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden s.grobW := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+         befaehigtUndZumutbar := .ja, auffallendSorgfaltswidrig := .nein,
+         geradezuWahrscheinlich := .nein, taetigkeitVorhersehbar := .nein } : Sachverhalt) :=
+    ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  exact ⟨h, grobW_vollstaendig _ h⟩
+
 /-- **Satz (Monotonie und Exaktheit, `grobW`, Schnittstelle):** `grobW_monoton` und `grobW_exakt`; damit ist `grobW` offen
     genau dann, wenn zwei Verfeinerungen der Sorgfaltswidrigkeit verschieden ausgehen
     (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/

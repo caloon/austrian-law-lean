@@ -188,6 +188,68 @@ def Ergebnis.zulaessigFestgestellt : Ergebnis → Bool
 theorem offen_nie_zulaessig (l : Lage) (h : pruefe l = .offen) : (pruefe l).zulaessigFestgestellt = false := by
   rw [h]; rfl
 
+/-- **Satz (Soundness: Zulässigkeit verlangt Staatsakt, geschützte Datenart und Befehl oder Ausnahmeweg, Art 10 und 10a StGG):**
+    `zulaessigFestgestellt` ist genau dann `true`, wenn ein Staatsorgan handelt, die Datenart geschützt ist (`ja`)
+    und mindestens einer der drei Wege (`befehlsweg`, `verhaftungsweg`, `kriegsweg`) feststehend `ja` ist. -/
+theorem zulaessigFestgestellt_iff (l : Lage) :
+    (pruefe l).zulaessigFestgestellt = true ↔
+      l.akteur = .staat ∧ l.daten.schutz = .ja ∧
+      (befehlsweg l = .ja ∨ verhaftungsweg l = .ja ∨ kriegsweg l = .ja) := by
+  unfold pruefe
+  cases ha : l.akteur <;> simp [Ergebnis.zulaessigFestgestellt]
+  cases hs : l.daten.schutz <;> simp
+  cases hb : befehlsweg l <;> cases hv : verhaftungsweg l <;> cases hk : kriegsweg l <;>
+    simp
+
+/-- **Satz (Soundness auf Feldebene, Art 10 und 10a StGG):** Ist der Eingriff auf dem Weg `w` zulässig, handelt ein
+    Staatsorgan bei geschützter Datenart, und es liegen die Voraussetzungen des jeweiligen Weges feststehend vor
+    (richterlicher Befehl mit gesetzlicher Grundlage; oder nur beim Brief nach Art 10: gesetzliche Verhaftung bzw.
+    Haussuchung oder Kriegsfall). -/
+theorem zulaessig_voraussetzungen (l : Lage) (w : Weg) (h : pruefe l = .zulaessig w) :
+    l.akteur = .staat ∧ l.daten.schutz = .ja ∧
+    ((w = .richterlicherBefehl ∧ l.richterlicherBefehl = true ∧ l.gesetzlicheGrundlage = .ja) ∨
+     (w = .verhaftungOderHaussuchung ∧ l.daten = .brief ∧ l.verhaftungOderHaussuchung = true ∧
+      l.verhaftungGesetzlich = .ja) ∨
+     (w = .krieg ∧ l.daten = .brief ∧ l.kriegsfall = true)) := by
+  have hb_of : befehlsweg l = .ja → l.richterlicherBefehl = true ∧ l.gesetzlicheGrundlage = .ja := by
+    intro h'; unfold befehlsweg at h'; split at h'
+    · exact ⟨by assumption, h'⟩
+    · simp at h'
+  have hv_of : verhaftungsweg l = .ja →
+      l.daten = .brief ∧ l.verhaftungOderHaussuchung = true ∧ l.verhaftungGesetzlich = .ja := by
+    intro h'; unfold verhaftungsweg at h'; split at h'
+    · rename_i hc; exact ⟨hc.1, hc.2, h'⟩
+    · simp at h'
+  have hk_of : kriegsweg l = .ja → l.daten = .brief ∧ l.kriegsfall = true := by
+    intro h'; unfold kriegsweg at h'; split at h'
+    · rename_i hc; exact ⟨hc.1, hc.2⟩
+    · simp at h'
+  unfold pruefe at h
+  cases ha : l.akteur <;> simp [ha] at h
+  cases hs : l.daten.schutz <;> simp [hs] at h
+  refine ⟨rfl, rfl, ?_⟩
+  cases hb : befehlsweg l <;> cases hv : verhaftungsweg l <;> cases hk : kriegsweg l <;>
+    simp [hb, hv, hk] at h <;> subst h
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inl ⟨rfl, hb_of hb⟩
+  · exact Or.inr (Or.inl ⟨rfl, hv_of hv⟩)
+  · exact Or.inr (Or.inl ⟨rfl, hv_of hv⟩)
+  · exact Or.inr (Or.inl ⟨rfl, hv_of hv⟩)
+  · exact Or.inr (Or.inr ⟨rfl, hk_of hk⟩)
+  · exact Or.inr (Or.inr ⟨rfl, hk_of hk⟩)
+  · exact Or.inr (Or.inl ⟨rfl, hv_of hv⟩)
+  · exact Or.inr (Or.inl ⟨rfl, hv_of hv⟩)
+  · exact Or.inr (Or.inl ⟨rfl, hv_of hv⟩)
+  · exact Or.inr (Or.inr ⟨rfl, hk_of hk⟩)
+  · exact Or.inr (Or.inr ⟨rfl, hk_of hk⟩)
+
 /-- **Satz (kein Befehl, keine Ausnahme: verletzt):** Ist die Datenart geschützt (`ja`) und gibt es weder einen Befehl noch eine Verhaftung oder Haussuchung noch einen Kriegsfall, ist das Brief- oder Fernmeldegeheimnis verletzt, auch wenn die gesetzliche Grundlage `offen` ist. -/
 theorem ohne_befehl_fehlt (l : Lage) (ha : l.akteur = .staat) (hs : l.daten.schutz = .ja) (hb : l.richterlicherBefehl = false)
     (hv : l.verhaftungOderHaussuchung = false) (hk : l.kriegsfall = false) : pruefe l = .verletzt := by

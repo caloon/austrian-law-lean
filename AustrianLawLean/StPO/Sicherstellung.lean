@@ -247,6 +247,49 @@ theorem daten_offen_nicht_zulaessig (l : DatenLage) (h : pruefeDaten l = .offen)
     (∀ w, pruefeDaten l ≠ .zulaessig w) ∧ (∀ m, pruefeDaten l ≠ .unzulaessig m) := by
   rw [h]; exact ⟨fun w => by simp, fun m => by simp⟩
 
+/-- Hilfssatz: `verbinde w f v = zulaessig w'` gilt genau dann, wenn `f = ja`, `v = ja` und `w' = w`. -/
+private theorem verbinde_zulaessig_iff (w w' : Weg) (f v : Wertung) :
+    verbinde w f v = .zulaessig w' ↔ f = .ja ∧ v = .ja ∧ w' = w := by
+  cases f <;> cases v <;> simp [verbinde, eq_comm]
+
+/-- **Satz (Soundness: Sicherstellung von Sachen, § 110 Abs 1 bis 3 StPO):** Die Sicherstellung ist auf dem Weg `w`
+    genau dann zulässig, wenn sie erforderlich ist (`erforderlich = ja`) und entweder die Staatsanwaltschaft sie
+    angeordnet hat (`angeordnet`) oder ohne Anordnung ein genannter Fall eigener Befugnis der Kriminalpolizei
+    feststehend vorliegt (`vonSichAus`). -/
+theorem pruefeSache_zulaessig_iff (l : SacheLage) (w : Weg) :
+    pruefeSache l = .zulaessig w ↔
+      l.erforderlich = .ja ∧
+      ((w = .angeordnet ∧ l.angeordnet = true) ∨
+       (w = .vonSichAus ∧ l.angeordnet = false ∧ l.befugnis.isSome = true ∧ l.befugnisGegeben = .ja)) := by
+  unfold pruefeSache
+  cases ha : l.angeordnet
+  · cases hb : l.befugnis
+    · simp
+    · simp only [Bool.false_eq_true, ↓reduceIte, verbinde_zulaessig_iff, Option.isSome_some, and_false, false_or, true_and]
+      exact ⟨fun ⟨h1, h2, h3⟩ => ⟨h2, h3, h1⟩, fun ⟨h2, h3, h1⟩ => ⟨h1, h2, h3⟩⟩
+  · simp [verbinde_zulaessig_iff]
+
+/-- **Satz (Soundness: Beschlagnahme von Datenträgern und Daten, § 115f Abs 1 bis 4 StPO):** Die Beschlagnahme ist
+    auf dem Weg `w` genau dann zulässig, wenn beide Voraussetzungen des Abs 1 feststehen (`erforderlich = ja` und
+    `tatsachen = ja`) und entweder Anordnung samt gerichtlicher Bewilligung vorliegt (`angeordnet`) oder ohne diese
+    ein genannter Gefahrfall des Abs 4 samt Gefahr im Verzug feststeht (`vonSichAus`). -/
+theorem pruefeDaten_zulaessig_iff (l : DatenLage) (w : Weg) :
+    pruefeDaten l = .zulaessig w ↔
+      l.erforderlich = .ja ∧ l.tatsachen = .ja ∧
+      ((w = .angeordnet ∧ l.angeordnet = true ∧ l.bewilligt = true) ∨
+       (w = .vonSichAus ∧ ¬ (l.angeordnet = true ∧ l.bewilligt = true) ∧
+        l.gefahrFall.isSome = true ∧ l.gefahrImVerzug = .ja ∧ l.fallGegeben = .ja)) := by
+  have hund : ∀ a b : Wertung, Wertung.und a b = .ja ↔ a = .ja ∧ b = .ja := by
+    intro a b; cases a <;> cases b <;> simp [Wertung.und]
+  unfold pruefeDaten
+  by_cases hab : l.angeordnet = true ∧ l.bewilligt = true
+  · simp [hab, verbinde_zulaessig_iff, hund, and_assoc]
+  · cases hgf : l.gefahrFall
+    · simp [hab]
+    · simp only [hab, ↓reduceIte, verbinde_zulaessig_iff, hund, Option.isSome_some, and_false, false_or, true_and, not_false_eq_true]
+      exact ⟨fun ⟨⟨h1, h2⟩, ⟨h3, h4⟩, h5⟩ => ⟨h3, h4, h5, h1, h2⟩,
+             fun ⟨h3, h4, h5, h1, h2⟩ => ⟨⟨h1, h2⟩, ⟨h3, h4⟩, h5⟩⟩
+
 /-- **Satz (Handy ohne Bewilligung nur bei Gefahr im Verzug):** Fehlt die Bewilligung und nennt die Kriminalpolizei keinen der drei Fälle des Abs 4, ist die Beschlagnahme des Datenträgers unzulässig, auch wenn Erforderlichkeit und Tatsachen offen sind. -/
 theorem daten_ohne_bewilligung_nur_gefahr (l : DatenLage) (hb : l.bewilligt = false) (hf : l.gefahrFall = none) :
     pruefeDaten l = .unzulaessig .keineBewilligungKeineGefahr := by

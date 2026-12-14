@@ -465,6 +465,16 @@ theorem status_vollstaendig (m : Nat) : Grundlagen.WertungSchnittstelle.Vollstae
       rw [← e])
     (status_exakt m)
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Verfuegung` (`status_vollstaendig`). -/
+example :
+    let v : Verfuegung := { wissenschaftWesentlichGeaendert := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden v ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (status v 12) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ wissenschaftWesentlichGeaendert := .nein } : Verfuegung) := by
+    intro h; cases h
+  exact ⟨h, status_vollstaendig 12 _ h⟩
+
 /-- **Beispiel (offene Wissenschaftsänderung, AP 209c):** Ist `wissenschaftWesentlichGeaendert` offen (die Voreinstellung),
     ist der Status der sonst vollständigen Verfügung `unwirksamkeitOffen`; mit `ja` ist sie unwirksam, mit `nein` verbindlich
     (und nach Fristablauf beachtlich). Was feststeht, schlägt die offene Wertung: ein Widerruf, fehlende Freiheit, ein

@@ -601,6 +601,18 @@ theorem entscheide_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig e
     (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
     entscheide_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Antrag` (`entscheide_vollstaendig`). -/
+example :
+    let a : Antrag := { zugehoerigkeit := .staatsbuerger, gruende := [],
+                        hindernisse := { gewichtigeGruende := .nein } }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (entscheide a) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ zugehoerigkeit := .staatsbuerger, gruende := [],
+         hindernisse := { gewichtigeGruende := .nein } } : Antrag) := by
+    intro h; cases h
+  exact ⟨h, entscheide_vollstaendig _ h⟩
+
 /-! ## Sicht ohne Grund: Wird bewilligt? (Paket F1, Bericht A1) -/
 
 /-- Hilfsdefinition: Die Antwort „ja“ oder „nein“ aus den beiden Annahmen über die besonders gewichtigen Gründe: `x` gilt unter der

@@ -654,6 +654,18 @@ theorem ergebnis_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig erg
           ← Wertung.gleich_wenn_bestimmt hm h3])
     ergebnis_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Tat` (`ergebnis_vollstaendig`). -/
+example :
+    let t : Tat := { taeter := .vertretungsbefugt, zuGunsten := true,
+                     rechtswidrig := .ja, schuldhaft := .ja, mitarbeiterSorgfaltswidrig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden t ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (ergebnis t) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ taeter := .vertretungsbefugt, zuGunsten := true,
+         rechtswidrig := .ja, schuldhaft := .ja, mitarbeiterSorgfaltswidrig := .nein } : Tat) :=
+    ⟨by decide, by decide, by decide⟩
+  exact ⟨h, ergebnis_vollstaendig _ h⟩
+
 /-! ## Sicht ohne Grund: Ist der Verband verantwortlich? (Paket F1, Bericht A1) -/
 
 /-- Hilfsdefinition: Liegt die Anknüpfungstat vor, ist der Verband verantwortlich: beim Entscheidungsträger immer, beim Mitarbeiter nur

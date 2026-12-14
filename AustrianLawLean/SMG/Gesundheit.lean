@@ -367,6 +367,16 @@ theorem vorgehen_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig vor
     (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
     vorgehen_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Anlass` (`vorgehen_vollstaendig`). -/
+example :
+    let a : Anlass := { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (vorgehen a) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := .nein } : Anlass) := by
+    intro h; cases h
+  exact ⟨h, vorgehen_vollstaendig _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Verdacht offen) ist das Vorgehen der Schule weder
     „keine Regelung“ noch „Untersuchung“ (`verdachtOffen`), auch wenn die Eltern die Untersuchung verweigern. Mit `ja` greift
     Abs 1, mit `nein` ordnet § 13 Abs 1 nichts an. Behörde und Kriminalpolizei lesen die Wertung nicht. -/

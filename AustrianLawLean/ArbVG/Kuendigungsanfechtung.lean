@@ -962,6 +962,22 @@ theorem ausgang_vollstaendig : Vollstaendig ausgang := by
     | ja => simp [motivErfolgreich, hm, hq, Wertung.nicht]; exact hs
     | nein => simp [motivErfolgreich, hm, hq, Wertung.nicht, Ausgang.IstOffen]
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Kuendigung` (`sozialwidrigW_vollstaendig`, `ausgang_vollstaendig`). -/
+example :
+    let k : Kuendigung := { monateImBetrieb := 72, brStellung := .keineStellungnahme,
+                            anderesMotivWahrscheinlicher := .nein, wesentlicheInteressenBeeintraechtigt := .ja,
+                            personRechtfertigt := .nein, betriebRechtfertigt := .nein,
+                            sozialvergleichHaerter := .nein }
+    Verfeinerbar.Entschieden k ∧ Verfeinerbar.Entschieden (sozialwidrigW k) ∧
+    Verfeinerbar.Entschieden (ausgang k) := by
+  have h : Verfeinerbar.Entschieden
+      ({ monateImBetrieb := 72, brStellung := .keineStellungnahme,
+         anderesMotivWahrscheinlicher := .nein, wesentlicheInteressenBeeintraechtigt := .ja,
+         personRechtfertigt := .nein, betriebRechtfertigt := .nein,
+         sozialvergleichHaerter := .nein } : Kuendigung) :=
+    ⟨by decide, by decide, by decide, by decide, by decide⟩
+  exact ⟨h, sozialwidrigW_vollstaendig _ h, ausgang_vollstaendig _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Ohne Angabe der Wertungen (Voreinstellung `offen`) ist bei einem Arbeitnehmer mit
     72 Monaten im Betrieb und ohne Zustimmung des Betriebsrats die Sozialwidrigkeit offen (`wesentlicheInteressenOffen`,
     `sozialwidrigkeitOffen`); mit `ja` und ohne Rechtfertigung ist die Kündigung unwirksam, mit `nein` ohne Erfolg. Was feststeht,

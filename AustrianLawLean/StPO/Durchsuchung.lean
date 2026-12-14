@@ -151,6 +151,31 @@ theorem zulaessig_iff (l : Lage) (w : Weg) :
   obtain ⟨w', f⟩ := p
   cases f <;> cases l.tatsachen <;> simp
 
+/-- **Satz (Soundness auf Feldebene, §§ 119 Abs 1, 120 Abs 1 und 2 StPO):** Ist die Durchsuchung auf dem Weg `w`
+    zulässig, liegen bestimmte Tatsachen (`tatsachen = ja`) vor und der jeweilige Weg ist nach § 120 Abs 1 oder 2
+    erfüllt (nicht allgemein zugänglicher Ort von sich aus; oder hausrechtsgeschützter Ort mit Anordnung und
+    Bewilligung bzw. ohne diese nur bei feststehender Gefahr im Verzug). -/
+theorem zulaessig_voraussetzungen (l : Lage) (w : Weg) (h : pruefe l = .zulaessig w) :
+    l.tatsachen = .ja ∧
+    ((w = .vonSichAus ∧ l.ort = .nichtAllgemeinZugaenglich) ∨
+     (w = .angeordnet ∧ l.ort = .hausrechtGeschuetzt ∧ l.angeordnet = true ∧ l.bewilligt = true) ∨
+     (w = .gefahrImVerzug ∧ l.ort = .hausrechtGeschuetzt ∧
+      ¬ (l.angeordnet = true ∧ l.bewilligt = true) ∧ l.gefahrImVerzug = .ja)) := by
+  rw [zulaessig_iff] at h
+  obtain ⟨hf, ht, hw⟩ := h
+  refine ⟨ht, ?_⟩
+  cases ho : l.ort
+  · left
+    simp [formal, ho] at hw
+    exact ⟨hw.symm, rfl⟩
+  · by_cases ha : l.angeordnet = true ∧ l.bewilligt = true
+    · right; left
+      simp [formal, ho, ha] at hw
+      exact ⟨hw.symm, rfl, ha.1, ha.2⟩
+    · right; right
+      simp [formal, ho, ha] at hf hw
+      exact ⟨hw.symm, rfl, ha, hf⟩
+
 /-- **Satz (Mangel schlägt Offen):** Fehlen Anordnung und Gefahr im Verzug feststehend (Wohnung, nicht angeordnet), ist die Durchsuchung unzulässig, auch wenn die bestimmten Tatsachen offen sind. -/
 theorem mangel_schlaegt_offen (l : Lage) (ho : l.ort = .hausrechtGeschuetzt) (ha : ¬ (l.angeordnet = true ∧ l.bewilligt = true))
     (hg : l.gefahrImVerzug = .nein) : pruefe l = .unzulaessig .keineAnordnungKeineGefahr := by

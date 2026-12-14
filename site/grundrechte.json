@@ -3134,9 +3134,9 @@
       ]
      },
      "rang": {
-      "text": "§ 1 Abs 1: Verfassungsbestimmung; übrige Absätze: im Modulkopf nicht genannt",
+      "text": "§ 1 Abs 1: Verfassungsbestimmung; § 1 Abs 2, 2a, 3 sowie §§ 2, 4, 9, 9a: einfaches Bundesgesetz",
       "datei": "VoGrG/Volksgruppen.lean",
-      "beleg": "§ 1 Abs 1 (Verfassungsbestimmung)"
+      "beleg": "§ 1 Abs 2, 2a und 3 sowie §§ 2, 4, 9 und 9a tragen im RIS-Wortlaut keine Verfassungsbestimmungs-Kennzeichnung (einfaches Bundesgesetz)"
      },
      "luecken": [
       {
@@ -3274,6 +3274,11 @@
        "DSG.Grundrecht.beurteile"
       ]
      },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 1 § 1 DSG)",
+      "datei": "DSG/Grundrecht.lean",
+      "beleg": "Artikel 1 (Verfassungsbestimmung) Grundrecht auf Datenschutz"
+     },
      "luecken": [
       {
        "text": "Welche Daten „besonders schutzwürdig“ sind (Art 9 DSGVO) und die Abwägung selbst: nicht modelliert",
@@ -3305,6 +3310,11 @@
       "namen": [
        "DSG.Grundrecht.beschwerdeRechtzeitig"
       ]
+     },
+     "rang": {
+      "text": "einfaches Bundesgesetz (Art 2 § 24 DSG)",
+      "datei": "DSG/Grundrecht.lean",
+      "beleg": "Art. 2 § 24 DSG (`NOR40262693`) trägt keine Verfassungsbestimmungs-Kennzeichnung (einfaches Bundesgesetz)"
      },
      "luecken": [
       {
@@ -3347,9 +3357,9 @@
       ]
      ],
      "rang": {
-      "text": "Rang im Modul nicht angegeben; das GlBG bindet Private (Arbeitgeber, Anbieter)",
+      "text": "einfaches Bundesgesetz; das GlBG bindet Private (Arbeitgeber, Anbieter)",
       "datei": "GlBG/Verfassung.lean",
-      "beleg": "das GlBG bindet **Private** (Arbeitgeber, Anbieter)"
+      "beleg": "einfaches Bundesgesetz (ohne Verfassungsbestimmung)"
      },
      "luecken": [
       {
