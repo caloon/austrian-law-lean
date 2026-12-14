@@ -1535,3 +1535,6 @@ import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
+import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
+import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
