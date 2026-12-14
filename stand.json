@@ -36402,35 +36402,6 @@
       "land": "Wien"
     },
     {
-      "kurz": "Wr. BaumschutzG",
-      "gesetzesnummer": "20000294",
-      "art": "§",
-      "nummer": "6",
-      "dokumentnummer": "LWI40016881",
-      "hash": "sha256:541f803998a1432203ab465dc887153bfb93f35574a7d7b1b3e9ff70dcf8869e",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
-      "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
-      ],
-      "land": "Wien"
-    },
-    {
-      "kurz": "Wr. BaumschutzG",
-      "gesetzesnummer": "20000294",
-      "art": "§",
-      "nummer": "9",
-      "dokumentnummer": "LWI40016883",
-      "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
-      ],
-      "land": "Wien",
-      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026) im RIS kundgemacht; im Modell noch nicht nachgezogen (offener Punkt Jahreswechsel 2027).",
-      "bekannt": [
-        "LWI40018471"
-      ]
-    },
-    {
       "kurz": "Stmk. BaumschutzG 1989",
       "gesetzesnummer": "20000912",
       "art": "§",
@@ -71349,6 +71320,549 @@
       "dateien": [
         "AustrianLawLean/TSchischG/Bewilligung.lean"
       ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40016881",
+      "hash": "sha256:541f803998a1432203ab465dc887153bfb93f35574a7d7b1b3e9ff70dcf8869e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016883",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026, Einheitssatz 5.230 Euro) im RIS kundgemacht; in WrBaumSchG/Bewilligung nachgezogen (einheitssatz), GemeindeAbg/Ausgleichsabgaben nimmt den Einheitssatz als Eingabe und zitiert den Wortlaut bis 31. 12. 2026.",
+      "bekannt": [
+        "LWI40018471"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005402",
+      "hash": "sha256:ee7a4332a392156adcecff691fe0f285d47bcc6be1ad4e503a80b9a832529aef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "notiz": "nur im Kopf zitiert (Erhaltungspflicht)",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016878",
+      "hash": "sha256:d87804c9d4dd1c32bf29740aa07cbdf939a6342323cb37d3182fa76cd70cca93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40005403",
+      "hash": "sha256:adfc02c5462d668e9467c804029902e0bb09bb1f427cbd5b249a0bc43f72fbc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016879",
+      "hash": "sha256:b6f56f346084a8c40179609a116cadc8f7397c925afa82bcb44290a0675ec106",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016880",
+      "hash": "sha256:a647950bcc9ccb903829877c1db20b570fe987fd04adee376a38bedc4b87fc7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40016882",
+      "hash": "sha256:168ceccefa60eb88715515f5df0e14d6ee0ff7f9380650c5a4eac2d51a1dec25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean",
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LWI40005413",
+      "hash": "sha256:41f486386a2a1819e861a4f55b40fe8ea493a05e7e0203d3d59297963829ed20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40016888",
+      "hash": "sha256:596b00a9c0061f1b5ff79fa0bc4a8866a30479bd7094116b8dd6d73b25f07d33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017500",
+      "hash": "sha256:867ddee81441cb353de782517dc85f86810f74f7ce97dc803e6203c0c9fe2e15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LWI40013484",
+      "hash": "sha256:f68889ade7af1531208540e54b0529c612e57f9b2d6e05836ab15214f6544041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean",
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LWI40015685",
+      "hash": "sha256:e7cac29635fa2704fb749bdd3f440690c703289594427ffe494ed60d5be2ae38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LWI40016940",
+      "hash": "sha256:2cd86c97d5cac027c33e9241a97c80c62749d266108a33afa3bd7a5f83d3a637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015677",
+      "hash": "sha256:3183fbab09ca7c6233e01cb030406bdefd47a8f68ec5da9713cc3a17ca7fbdb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean",
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LWI40016942",
+      "hash": "sha256:689ff9ac294c7f494c23f7b0744928a2b88241510f764b8d198ae952e4aa8222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40015683",
+      "hash": "sha256:b79734693558279fadc3a49b52459db7d7cce501c687b1cba4c2371f5898012c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40004978",
+      "hash": "sha256:24ca05f58ef577b2ca974c3d642da6cbf7585b9f469c91f6f952114d4ce49954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40012696",
+      "hash": "sha256:73f1952ac90d22f2a39c10d8917f566f8f343d278a816a094bec08b54d7764e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40013598",
+      "hash": "sha256:ae1714505e6ecd8eae0275619b6b46b86bfd9c9b5f1338e7b9deaca9402de906",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Z 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40014284",
+      "hash": "sha256:04dca22f721ff2342468166571a203f6b04caf7ad5b3e4f38c64910dee0eb336",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 3 und 4 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40013600",
+      "hash": "sha256:6c038acae557056d3266cf7084ec5242340fb2decea19cfab66d96188ac5f470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 2 lit d und e zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40012703",
+      "hash": "sha256:a07ee1d4d99b1d78de9d2999c4bb1a58b13bac9fc9d0292bca2d90e125d52d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40012676",
+      "hash": "sha256:dfa5e105eb8e52ca6f2d3d6c5cfca1653fffe7b8209ae6fb39995c3e7c90ed67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40014285",
+      "hash": "sha256:63ee534186188116c081da5eb84fc5a8e854462c0438c1b693dc3772cc25e180",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LWI40012695",
+      "hash": "sha256:c630f138a1a9baf8b70931de4c527b38a5f281509ef5d95da3d724dc9e3dff37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40012704",
+      "hash": "sha256:a465d9835ebd149edaa8422e0b8acab9c9ae740d41b25ecf0f44f9ce8a51e453",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40012705",
+      "hash": "sha256:24150a8a8bed57e1fc2111083a5f9a6b8008ee263642451217f71e54b8784730",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1, 2, 5, 6, 8 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "LWI40014288",
+      "hash": "sha256:abc82d7bdec7391485de03c2d094fa159e937e880abf5054eb622b7580259775",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 lit b zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40014291",
+      "hash": "sha256:9b4a97c1df346425755f21c2193a18a5509a1b98c600c3070a4b2622edcdde94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40012683",
+      "hash": "sha256:c110117823cb1946c0ef77f53ceb9db93bdcb375e764738c14b4379614118ec6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Z 1 und 4 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017738",
+      "hash": "sha256:2587d89f9f0f32fa8f28482db222021f10ae47eeb5654b38dc613a8e289b085d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz; Z 12 (Jungfamilie) zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017123",
+      "hash": "sha256:5b4280983ff2c5bf9d6afaad77d2c8309c9dc21e577665ba147c646a1b75d56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean",
+        "AustrianLawLean/Faelle/GefoerderteMietwohnung.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5, 6 zitiert; Abs 4 entfallen"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40017125",
+      "hash": "sha256:ff5a95d954235d637b29288f5ed8e4714ecde87da4e1f39f3368fcab6ac1b23b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 1a, 3, 4, 5 Satz 2 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017126",
+      "hash": "sha256:0771985b013752a28abd6519c27ccba1396ced079e223201095ee5bd70d1d081",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 3 Satz 1, 4 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40017127",
+      "hash": "sha256:13d47b4a686b74ee8cb1ca2dc6969a73a4463cf2cf21493d5b991e7094973b32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LWI40016733",
+      "hash": "sha256:2b64daa236fd7b84b084f1013d376aae196d44711514f6c1c63537e240ec9e29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
     }
   ],
   "judikatur": [
@@ -85884,6 +86398,55 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wiener Baumschutzgesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KindergartenG Wien 2019 §14 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettenG Wr",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean",
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
       ]
     }
   ],
