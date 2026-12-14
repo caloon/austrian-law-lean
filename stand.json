@@ -64943,6 +64943,26 @@
       "notiz": "WI11/2022, WI9/2022, WI6/2022, WI14/2016, WI12/2016, WI6/2016, WI5/2016, WI-6/04, WI-15/92"
     },
     {
+      "gesichtet": [],
+      "norm": "NRWO §123",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "WI11/2022 (§ 123 NRWO über § 24 Abs 1 BPräsWG; Postlauf und Wochenende)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art60",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "WI10/2022, WI9/2022, WI6/2016"
+    },
+    {
       "norm": "EStG 1988 §33",
       "gericht": "Vfgh",
       "dateien": [
