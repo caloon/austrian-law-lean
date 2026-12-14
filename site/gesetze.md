@@ -5,11 +5,11 @@
 Diese Seite zeigt, **welche Paragraphen eines Gesetzes das Projekt erfasst hat**, und zwar Paragraph für Paragraph. Oben
 stehen die Gesetze, die das Projekt besonders breit abdecken will, mit Anteil im Modell; ein Klick führt zur Gliederung
 des Gesetzes mit Anteilsbalken und von dort zu den Tabellen aller Paragraphen mit Überschrift, Status und Lean-Modul.
-Darunter steht die Tabelle aller Gesetze, aus denen das Modell etwas führt.
+Darunter stehen die 40 Gesetze mit den meisten erfassten Dokumenten und der Link zur Liste aller Gesetze im Modell.
 
 <!-- GESETZE_KARTEN -->
 
-## Alle Gesetze im Modell
+## Die Top 40
 
 <!-- GESETZE_TABELLE -->
 
