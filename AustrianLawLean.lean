@@ -1614,3 +1614,9 @@ import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.StmkVAG.Anzeige
+import AustrianLawLean.ABGB.Gastaufnahme
+import AustrianLawLean.ABGB.Leihvertrag
+import AustrianLawLean.ABGB.Schenkung
+import AustrianLawLean.ABGB.SchenkungRueckforderung
+import AustrianLawLean.ABGB.Verwahrung
+import AustrianLawLean.ABGB.VerwahrungHaftung
