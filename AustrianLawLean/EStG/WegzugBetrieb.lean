@@ -1,5 +1,6 @@
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Richtlinie
 
 /-!
 # Wegzug des Betriebs: Überführung ins Ausland und Ratenzahlung (§ 6 Z 6 EStG 1988)
@@ -60,15 +61,19 @@ Abfrage: `ris.py judikatur "EStG 1988 §6 Z6" --gericht Vwgh` (3 Rechtssätze, a
 
 ## Verwaltungspraxis (Richtlinie, bindet keine Gerichte)
 
-EStR 2000 Rz 2518b (eingefügt durch den EStR-Wartungserlass 2018, BMF-010203/0171-IV/6/2018 vom 7. Mai
-2018, Findok; im Wartungserlass 2024 nicht geändert; Abschnitt 6.13.5
-„Ratenzahlungskonzept ab dem 1.1.2016 (§ 6 Z 6 lit. c bis e EStG 1988 idF JStG 2018)“): „Entsprechend der
-bisherigen Rechtslage (siehe Rz 2517c) ist die Möglichkeit der Entrichtung der Steuerschuld in Raten bei der
-Überführung von Wirtschaftsgütern oder Betriebsstätten auf Überführungen innerhalb eines einheitlichen
-Betriebes desselben Steuerpflichtigen (einschließlich der grenzüberschreitenden Verlegung des einheitlichen
-Betriebes als solchem) eingeschränkt.“ Das entspricht dem Wortlaut von lit c erster Teilstrich. Eine
-Entscheidung eines Gerichts dazu fand sich nicht (VwGH-Rechtssätze zu § 6 Z 6 nur zur Altfassung, RIS
-5. 12. 2026).
+EStR 2000 Rz 2518b (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 6.13.5 (Ratenzahlungskonzept ab dem 1.1.2016,
+§ 6 Z 6 lit. c bis e EStG 1988 idF JStG 2018), Kapitelfassung ab 21. 4. 2026; abgerufen am 13. 12. 2026; Register-Id
+`bmf-findok/estr-2000/rz-2518b`, im Lean-Code `stelleRz2518b`; die frühere Angabe in diesem Kopf, die Randzahl sei durch den
+EStR-Wartungserlass 2018 eingefügt worden und im Wartungserlass 2024 nicht geändert, steht nicht im Register; nach
+`konzepte/bmf-richtlinien.md` (Abschnitt 1.2) ist der Text in allen acht Fassungen seit 2018 derselbe):
+„Entsprechend der bisherigen Rechtslage (siehe Rz 2517c) ist die Möglichkeit der Entrichtung der Steuerschuld in Raten bei der
+Überführung von Wirtschaftsgütern oder Betriebsstätten auf Überführungen innerhalb eines einheitlichen Betriebes desselben
+Steuerpflichtigen (einschließlich der grenzüberschreitenden Verlegung des einheitlichen Betriebes als solchem) eingeschränkt.“ Das
+entspricht dem Wortlaut von lit c erster Teilstrich. Die Randzahl sagt nichts zu EU/EWR-Staaten, zum Antrag oder zu lit b; das Modell
+bildet sie deshalb nur für die Überführung an einen anderen Rechtsträger ab (`beurteileRaten`): Dort sagen Gesetz und Richtlinie dasselbe
+(Verhältnis `deckt`, `rz_2518b_deckt_verbundenen`), sonst regelt die Randzahl den Fall nicht (`none`, Verhältnis `offen`). Eine
+Entscheidung eines Gerichts dazu fand sich nicht (VwGH-Rechtssätze zu § 6 Z 6 nur zur Altfassung, RIS 5. 12. 2026). Eine Richtlinie
+bindet kein Gericht.
 
 ## Befunde
 
@@ -83,7 +88,9 @@ Entscheidung eines Gerichts dazu fand sich nicht (VwGH-Rechtssätze zu § 6 Z 6 
   (`verbundener_keine_raten`):** Ein Einzelunternehmer, der ein Wirtschaftsgut an eine EU-Kapitalgesellschaft
   überführt, an der er zu mehr als 25 % beteiligt ist, löst den Tatbestand aus (lit a, dritter Teilstrich),
   bekommt aber keine Raten: lit c nennt nur die Überführung „innerhalb eines Betriebes desselben
-  Steuerpflichtigen“ und die Verlegung von Betrieben oder Betriebsstätten, und EStR 2000 Rz 2518b sagt dasselbe.
+  Steuerpflichtigen“ und die Verlegung von Betrieben oder Betriebsstätten, und EStR 2000 Rz 2518b sagt dasselbe
+  (nach Gesetz und nach Richtlinie nebeneinander: `beurteileRaten`, Verhältnis `deckt`, `rz_2518b_deckt_verbundenen`; in allen anderen Lagen
+  regelt die Randzahl den Fall nicht, Verhältnis `offen`, `rz_2518b_deckt_oder_offen`).
 * **Anlagevermögen fünf, Umlaufvermögen zwei Jahre** (`ratenAnzahl`); die Raten sind gleichmäßig auf den
   Cent (`raten_gleichmaessig`) und ergeben zusammen die Schuld (`raten_summe`). Die erste Rate ist einen
   Monat nach dem Bescheid fällig, die weiteren am 30. Juni der Folgejahre (`ratenTermine`).
@@ -325,5 +332,100 @@ theorem schuld_beispiel : 0 < schuld Tarif.tarif2027 8000000 5000000 := by decid
 theorem wiedereintritt_werte :
     wiedereintrittWert true 5000000 7000000 = 5000000 ∧ wiedereintrittWert true 5000000 3000000 = 3000000 ∧
     wiedereintrittWert false 5000000 3000000 = 3000000 := by decide
+
+/-! ## Verwaltungspraxis: Raten nach lit c, nach Gesetz und nach Richtlinie (EStR 2000 Rz 2518b; Richtlinie, bindet kein Gericht)
+
+Die Richtlinie steht neben dem Gesetz, nicht in ihm: `ratenMoeglich` und die Sätze oben bleiben unverändert (`Grundlagen.Richtlinie`). -/
+
+/-- Die Fundstelle EStR 2000 Rz 2518b (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 13. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-2518b`): Die Möglichkeit der Entrichtung in Raten ist bei der Überführung auf Überführungen „innerhalb eines
+    einheitlichen Betriebes desselben Steuerpflichtigen“ eingeschränkt. -/
+def stelleRz2518b : Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-2518b"
+  richtlinie := "EStR 2000"
+  rz := "2518b"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 13⟩
+
+/-- Ob die Abgabenschuld in Raten entrichtet werden kann (lit c). -/
+inductive Ratenzahlung where
+  | moeglich
+  | ausgeschlossen
+  deriving DecidableEq, Repr
+
+/-- Die Ratenzahlung aus dem Ergebnis von `ratenMoeglich`. -/
+def Ratenzahlung.ofBool : Bool → Ratenzahlung
+  | true => .moeglich
+  | false => .ausgeschlossen
+
+/-- Wirkungsordnung: `a` gewährt mindestens so viel wie `b`, wenn aus „`b` ist möglich“ folgt „`a` ist möglich“. -/
+def Ratenzahlung.gewaehrtMindestens (a b : Ratenzahlung) : Prop := b = .moeglich → a = .moeglich
+
+instance : DecidableRel Ratenzahlung.gewaehrtMindestens := fun a b =>
+  inferInstanceAs (Decidable (b = .moeglich → a = .moeglich))
+
+/-- Was EStR 2000 Rz 2518b zur Ratenzahlung sagt (Richtlinie, kein Gesetz, bindet kein Gericht): Die Möglichkeit der Entrichtung in Raten ist bei
+    der Überführung auf Überführungen „innerhalb eines einheitlichen Betriebes desselben Steuerpflichtigen“ (einschließlich der Verlegung
+    des einheitlichen Betriebes als solchem) eingeschränkt. Die Überführung an einen anderen Rechtsträger gehört nicht dazu: `some
+    .ausgeschlossen`. Zu allen anderen Lagen sagt die Randzahl nichts (nichts zum EU/EWR-Staat, zum Antrag, zu lit b): `none`. Dass die
+    Überführung innerhalb eines Betriebes Raten *gibt*, steht in der Randzahl nicht (sie sagt nur, dass nur diese Raten geben können). -/
+def nachRichtlinie : Lage → Option Ratenzahlung
+  | .ueberfuehrtAnVerbundenen _ => some .ausgeschlossen
+  | _ => none
+
+/-- Die Ratenzahlung nach Gesetz (`ratenMoeglich`, lit c) und nach Richtlinie (`nachRichtlinie`) nebeneinander; das Verhältnis wird in der
+    Wirkungsordnung `Ratenzahlung.gewaehrtMindestens` berechnet (`Richtlinie.Beurteilung.aus`), ohne Regelung der Richtlinie ist es `offen`. -/
+def beurteileRaten (l : Lage) (antrag : Bool) : Richtlinie.Beurteilung Ratenzahlung :=
+  Richtlinie.Beurteilung.aus Ratenzahlung.gewaehrtMindestens (Ratenzahlung.ofBool (ratenMoeglich l antrag)) (nachRichtlinie l)
+
+/-- **Satz (Rz 2518b deckt den Wortlaut bei der Überführung an einen Verbundenen):** Bei der Überführung an einen anderen Rechtsträger mit
+    Verbindung nach lit a (in jeden Zielstaat, mit und ohne Antrag) sagen Gesetz und Richtlinie dasselbe, Verhältnis `deckt`: keine
+    Raten. -/
+theorem rz_2518b_deckt_verbundenen (z : Zielstaat) (antrag : Bool) :
+    (beurteileRaten (.ueberfuehrtAnVerbundenen z) antrag).nachGesetz = .ausgeschlossen ∧
+    (beurteileRaten (.ueberfuehrtAnVerbundenen z) antrag).nachRichtlinie = some .ausgeschlossen ∧
+    (beurteileRaten (.ueberfuehrtAnVerbundenen z) antrag).verhaeltnis = .deckt := by
+  cases antrag <;> cases z <;> decide
+
+/-- **Satz (sonst regelt die Randzahl den Fall nicht):** In jeder anderen Lage (kein Verbundener) ist `nachRichtlinie = none` und das
+    Verhältnis `offen`, nie `deckt`: Rz 2518b bestätigt weder die Beschränkung auf EU/EWR-Staaten noch den Antrag noch lit b. -/
+theorem rz_2518b_schweigt_sonst (l : Lage) (antrag : Bool) (h : ∀ z, l ≠ .ueberfuehrtAnVerbundenen z) :
+    nachRichtlinie l = none ∧ (beurteileRaten l antrag).verhaeltnis = .offen := by
+  cases l with
+  | ueberfuehrtAnVerbundenen z => exact absurd rfl (h z)
+  | bleibtImInland => exact ⟨rfl, rfl⟩
+  | ueberfuehrt z => exact ⟨rfl, rfl⟩
+  | sonstigerUmstand z => exact ⟨rfl, rfl⟩
+
+/-- **Satz (deckt oder offen):** Das Verhältnis der Richtlinie zum Gesetz ist in jeder Lage und mit oder ohne Antrag `deckt` oder `offen`: Wo die
+    Randzahl etwas sagt, sagt sie dasselbe wie das Gesetz (nie `enger`, `weiter` oder `weichtAb`). -/
+theorem rz_2518b_deckt_oder_offen (l : Lage) (antrag : Bool) :
+    (beurteileRaten l antrag).verhaeltnis = .deckt ∨ (beurteileRaten l antrag).verhaeltnis = .offen := by
+  cases l with
+  | ueberfuehrtAnVerbundenen z => exact Or.inl (rz_2518b_deckt_verbundenen z antrag).2.2
+  | bleibtImInland => exact Or.inr rfl
+  | ueberfuehrt z => exact Or.inr rfl
+  | sonstigerUmstand z => exact Or.inr rfl
+
+/-- **Satz (die Richtlinie gewährt nie mehr Raten als das Gesetz):** Sagt die Richtlinie etwas, dann gewährt das Gesetz mindestens so viel
+    (Wirkungsordnung `Ratenzahlung.gewaehrtMindestens`). -/
+theorem rz_2518b_nicht_weiter (l : Lage) (antrag : Bool) (r : Ratenzahlung) (h : nachRichtlinie l = some r) :
+    Ratenzahlung.gewaehrtMindestens (Ratenzahlung.ofBool (ratenMoeglich l antrag)) r := by
+  cases l <;> simp only [nachRichtlinie, Option.some.injEq, reduceCtorEq] at h
+  subst h
+  intro hm
+  cases hm
+
+/-- Nicht-Leerheit: Überführung an einen Verbundenen in den EU/EWR-Raum mit Antrag: keine Raten nach Gesetz und nach Richtlinie
+    (`deckt`). Überführung innerhalb des Betriebes in den EU/EWR-Raum mit Antrag: Raten nach Gesetz, die Richtlinie sagt dazu nichts
+    (`offen`), ebenso lit b und der Fall, dass der Betrieb im Inland bleibt. -/
+theorem rz_2518b_beispiele :
+    (beurteileRaten (.ueberfuehrtAnVerbundenen .euEwr) true).verhaeltnis = .deckt ∧
+    (beurteileRaten (.ueberfuehrt .euEwr) true).nachGesetz = .moeglich ∧
+    (beurteileRaten (.ueberfuehrt .euEwr) true).nachRichtlinie = none ∧
+    (beurteileRaten (.ueberfuehrt .euEwr) true).verhaeltnis = .offen ∧
+    (beurteileRaten (.sonstigerUmstand .euEwr) true).verhaeltnis = .offen ∧
+    (beurteileRaten .bleibtImInland true).verhaeltnis = .offen := by
+  decide
 
 end AustrianLawLean.EStG.WegzugBetrieb
