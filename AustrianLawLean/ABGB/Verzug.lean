@@ -501,15 +501,30 @@ theorem ablauf_diagramm_aufbau (l : Lage) (g bis : Datum) (evs : List (Ereignis 
 def ablaufBeispiel : Diagramm :=
   ablaufDiagramm beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 4, 21⟩
 
-/-- **Das Diagramm zeigt den Zustand an Daten:** Am 21. April 2027 ist der Knoten `fruchtlos` markiert, am 10. April `nachfristLaeuft`, am 20. April
-    mit Erfüllung `nachgeholt`; die Voraussetzungen sind im ersten Fall `ja`, im zweiten `offen`, im dritten `nein`. -/
+/-- **Das Diagramm zeigt den Zustand an Daten:** Am 21. April 2027 ist der Knoten `fruchtlos` markiert, am 10. April und schon am Tag der
+    Nachfristsetzung (6. April) `nachfristLaeuft`, am 5. April noch `nachfristFehlt`, am 20. April mit Erfüllung `nachgeholt`; die
+    Voraussetzungen sind im ersten Fall `ja`, im zweiten `offen`, im dritten `nein`. -/
 theorem beispiel_phasen :
     phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 4, 21⟩ = .nachfristFruchtlos ∧
     phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 4, 10⟩ = .nachfristLaeuft ∧
+    phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 4, 6⟩ = .nachfristLaeuft ∧
+    phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 4, 5⟩ = .nachfristFehlt ∧
     phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis, ⟨⟨2027, 4, 20⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .nachgeholt ∧
     phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 4, 1⟩ = .nachfristFehlt ∧
     phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [nachfristEreignis] ⟨2027, 3, 31⟩ = .leistungOffen ∧
     phase beispiel ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ [⟨⟨2027, 3, 31⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .rechtzeitigErfuellt := by
   decide +kernel
+
+/-- **Am Tag der Nachfristsetzung gilt die Nachfrist bereits:** Ist die Leistung am Tag der Nachfristsetzung nicht zur gehörigen Zeit
+    erfüllt (`nein`), liefert `phase` an genau diesem Tag nicht mehr `Phase.nachfristFehlt`, sondern wertet bereits die Nachholung aus
+    (Grenze `Datum.le`). -/
+theorem phase_am_tag_der_nachfristsetzung (l : Lage) (g bis : Datum) (evs : List (Ereignis Handlung))
+    (hl : l.leistung.zustand evs g = .nein) :
+    phase l g bis evs g ≠ .nachfristFehlt := by
+  have hle : Datum.le g g = true := by
+    unfold Datum.le
+    simp
+  simp only [phase, hl, hle, ↓reduceIte]
+  cases (l.nachholung g bis).zustand evs g <;> simp
 
 end AustrianLawLean.ABGB.Verzug
