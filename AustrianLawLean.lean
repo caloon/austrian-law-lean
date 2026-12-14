@@ -1614,6 +1614,15 @@ import AustrianLawLean.ABGB.Viehmangel
 import AustrianLawLean.ABGB.MangelSchadenersatz
 import AustrianLawLean.ABGB.VerkuerzungUeberHaelfte
 import AustrianLawLean.ABGB.Vorvertrag
+import AustrianLawLean.ABGB.LeiheKosten
+import AustrianLawLean.ABGB.Darlehen
+import AustrianLawLean.ABGB.Kreditvertrag
+import AustrianLawLean.ABGB.Zinsen
+import AustrianLawLean.ABGB.Bevollmaechtigung
+import AustrianLawLean.ABGB.GewalthaberPflichten
+import AustrianLawLean.ABGB.GewaltgeberPflichten
+import AustrianLawLean.ABGB.Vertretungswirkung
+import AustrianLawLean.ABGB.VollmachtEnde
 import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.NOeVAG.Anzeige
