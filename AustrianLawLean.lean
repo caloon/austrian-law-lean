@@ -1595,3 +1595,7 @@ import AustrianLawLean.ABGB.Vertragsform
 import AustrianLawLean.ABGB.Teilschuld
 import AustrianLawLean.ABGB.Solidarschuld
 import AustrianLawLean.ABGB.Verweisnormen
+import AustrianLawLean.Fragen.LandesVeranstaltungen
+import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.NOeVAG.Anzeige
+import AustrianLawLean.StmkVAG.Anzeige
