@@ -75569,6 +75569,553 @@
       "dateien": [
         "AustrianLawLean/BgldWFG/Grundsaetze.lean"
       ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12096137",
+      "hash": "sha256:11004e87945f2e5dd68f3aaa7d6d9717bc02e4ac291badd32825b9567fbd8db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12096138",
+      "hash": "sha256:016097e730924696051f3449c0c7ccda85fe7d92aa225465927bce0cc739f4a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ],
+      "notiz": "nur Z 1 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40124809",
+      "hash": "sha256:66f0558ee08f4f27987b84f590d51544f8f997a0c69b3717c5e24a444484e880",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40124800",
+      "hash": "sha256:3b3abf18c2c409d6c92d9680262f47570eb03c1e90d4643af56142280c6694c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40157318",
+      "hash": "sha256:99fa3b2c45003813ac91e029ecc1c64bfa63e9cd46c93209176143a68f5996a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40124806",
+      "hash": "sha256:baa825499b7eddb1b60842b8ab3833546a1eeff0592148466675ecb5973cc42f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12096153",
+      "hash": "sha256:0334596e3f95086e6f02f26b00d657d2eb8236066bf8fdbc4a78d35da9430846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12096149",
+      "hash": "sha256:dc5d54ce127af9a5dea33e0a5eaef76a40be8c5b387d7d3f93a1574ba1d537df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12096156",
+      "hash": "sha256:c2f23cf3ff961f6718a73a53b22214bcf8bfab84161557660d83bc90f6d009cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12096157",
+      "hash": "sha256:1c935aa023081657b0f0c1cc67085aa4d4c1ce07374f2fb6b67c989fa3d38d0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12096158",
+      "hash": "sha256:afcee106ecb69f293e959ba8793d5b23672469ca967023aefcf9a7b23bd5cc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "nur genannt"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12096159",
+      "hash": "sha256:13ef3f709ade1a2b2a7b999effcc935d98617a47d8af0da653fc420513a27a16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "nur genannt"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12096160",
+      "hash": "sha256:bbf262e8398b907f078136f3b29af86a282e42ed79105c875b512c0bd1beca64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12096161",
+      "hash": "sha256:9f07505bf98ce47cfe0b51f271a893921a201dfdff13c5bb8d3c91238ef277ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12096162",
+      "hash": "sha256:db04e4ee98509bf707fe282582531fdecd1c3c0e4125cf0f52418b464d50bbb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "Abs 2 bis 4 zitiert"
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12094749",
+      "hash": "sha256:b003b29c5f6a9347a1049c68ee5121d0c50c8cd260f3ef6f6eaaaf7b68fe163d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40108516",
+      "hash": "sha256:560753d7812de44b85059e78647b757918b0cf8d58093975eb54addfbca82656",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12094760",
+      "hash": "sha256:78d26c2bc73ba93da43ed1dbfb5f38a792c7abf1a6dc8d6de23af62fa4dd98d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40009485",
+      "hash": "sha256:e75c9032030e3d9a2b563e53451cf8fab4a68c15bd19ed6f7c9d848bd9fa9405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40108528",
+      "hash": "sha256:81a7f286308789227a0e921c9daa8f02793f1c2d40621d22102ef219c347e2de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR12094767",
+      "hash": "sha256:a3400a7b2026096d5c6110fad588ea8e1de42ce670359b64411becb82e71ed91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40108518",
+      "hash": "sha256:71321bfaaaf26d590220864127466e0bdd358d9fdc48e261c2f3a2ba7db7b238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR12094757",
+      "hash": "sha256:5b38933d5a1c7c78882f65dafb50ea16f2c3e156f7f5f77be1626a56286100ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12094758",
+      "hash": "sha256:05aa08df03511eb2664ae512cd457e331c7b75d272449ff0c3ee223f47ed61f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR12094761",
+      "hash": "sha256:cbb54b77008459b25bc64b86e31d15fd68f8515aa7e3250e661352cb9d8d9925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40181302",
+      "hash": "sha256:23a9bd532fa03d592e8795b9316eafeee7ac5a3ee29df7da217d2bd616765e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12094748",
+      "hash": "sha256:9294785357ae3c47d2f1386efe6cca6b5bb09a189da0f8873e76e6c4dd52eecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40108512",
+      "hash": "sha256:ba3d4700248207ac9fded97a49d9a6e4e15efb4ab29e5cb5bd016650ceb14dea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40181304",
+      "hash": "sha256:d21f6a5f4e660abec5320433596e4029e81fc76aee5393ad99dc87087ba7149e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR12094768",
+      "hash": "sha256:376dec25fda8cfd2153aab37f540d664d21b675c3982bb971dac86540039ed4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40181308",
+      "hash": "sha256:a0ba5bfeac563075c013b8f182f4594b9538908ed7f080c5057d3507c14075bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279684",
+      "hash": "sha256:d2093e32c211dc4a97550639e646e174b6bf20068973a4fde48843e6a71e3fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 1, 4, 5, 6 Satz 1"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263567",
+      "hash": "sha256:2a3c72d1a21daa8762e690fb1c6574b3ac8df16b434386d2a0831706867e2d5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40185940",
+      "hash": "sha256:ec49624d1a5f6e2b400a0e669139d664ccf8395ee45a3a61674a45984e5e0ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279685",
+      "hash": "sha256:e4a95da9d36ceb4cfde0d7f875f046bd33e952a6e915fe097473b19f7d0899fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40163642",
+      "hash": "sha256:ffe10236f7e9afb837bd3ee91a1d102dfd75ec3cfa1bbc9f42ff88f06df79cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 2 und 4"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40163643",
+      "hash": "sha256:955ce721b013f3950a985b540079c378340ca91c91b750baa89eea1f0d0c9326",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40053760",
+      "hash": "sha256:c88d13c7de0b78b6a617d1d463f5a9153ffe8c62f7d5efd1f44ed82057bf279e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40163644",
+      "hash": "sha256:689cd4ec3bac0e96522b3d462c95eb4c24fcb252c5cbb71df492d4710e0952a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279686",
+      "hash": "sha256:80660f1ac00d027db71f70ee9f00557e9f178f2f3d91f81106a8fd2eefd496a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean"
+      ],
+      "notiz": "Abs 2 und 6"
     }
   ],
   "judikatur": [
@@ -92079,6 +92626,97 @@
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abfrage am 14. 12. 2026: Treffer Vorarlberg und Tirol; keiner zu Oberösterreich"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimarbG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/Urlaub.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/BSchEG/Hoehe.lean"
+      ]
     }
   ],
   "abdeckung": [
