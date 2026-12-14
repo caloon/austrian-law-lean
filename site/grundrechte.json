@@ -1,6 +1,6 @@
 {
  "hinweis": "Einzige gepflegte Tabelle der Seite „Grundrechte“ (site/grundrechte.md). Geprüft und ausgewertet von tools/grundrechte_karte.py; die Zählung entsteht daraus. Jede Zeile verweist auf vorhandene Lean-Dateien, jede Aussage zu Rang, Lücke oder „nur Wortlaut“ nennt Datei und Textstelle (Feld beleg), die das Skript im Modulkopf sucht. Neue Grundrechte oder Module hier eintragen, nicht in der Seite.",
- "stand": "2026-12-11",
+ "stand": "2026-12-14",
  "schablonen": {
   "eingriff": {
    "titel": "Eingriffsprüfung",
@@ -1727,7 +1727,7 @@
   {
    "id": "bvg",
    "titel": "B-VG und Bundesverfassungsgesetze",
-   "text": "Gleichheit, Kinderrechte, persönliche Freiheit, gesetzlicher Richter und die Wege zum Verfassungsgerichtshof. Das Grundrechtsbeschwerde-Gesetz ist ein einfaches Bundesgesetz und steht hier, weil es die persönliche Freiheit schützt.",
+   "text": "Gleichheit, Kinderrechte, Informationsfreiheit, Wahlrecht, persönliche Freiheit, gesetzlicher Richter und die Wege zum Verfassungsgerichtshof. Das Grundrechtsbeschwerde-Gesetz ist ein einfaches Bundesgesetz und steht hier, weil es die persönliche Freiheit schützt.",
    "eintraege": [
     {
      "id": "bvg-7-1",
@@ -2376,6 +2376,93 @@
        "datei": "BVG/SchuleNeutralitaet.lean",
        "beleg": "Es sagt **nie**, ob eine bestimmte Regelung"
       }
+     ]
+    },
+    {
+     "id": "bvg-22a",
+     "artikel": "Art 22a B-VG",
+     "titel": "Informationsfreiheit (Veröffentlichungspflicht und Zugang zu Informationen)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "22a"
+      ]
+     ],
+     "module": [
+      "IFG/Pflicht.lean",
+      "IFG/Geheimhaltung.lean",
+      "IFG/Zugang.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "IFG.Pflicht.pflicht",
+       "IFG.Geheimhaltung.geheim",
+       "IFG.Zugang.entscheide"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "ris": "NOR40260260",
+      "zitat": "Artikel 22a. (1) Die mit der Besorgung von Geschäften der Bundesverwaltung oder der Landesverwaltung betrauten Organe, die Organe der ordentlichen Gerichtsbarkeit, die Verwaltungsgerichte, der Verwaltungsgerichtshof und der Verfassungsgerichtshof haben Informationen von allgemeinem Interesse in einer für jedermann zugänglichen Art und Weise zu veröffentlichen, soweit und solange diese nicht gemäß Abs. 2 geheim zu halten sind.",
+      "gelesen": "14. 12. 2026 (tools/ris.py, B-VG Art 22a)"
+     },
+     "luecken": [
+      {
+       "text": "Die Abwägung selbst (Wertung), die Dauer („soweit und solange“: nur Momentaufnahme) und die Abgrenzung der Teile einer Information: nicht modelliert",
+       "datei": "IFG/Geheimhaltung.lean",
+       "beleg": "Die Abwägung selbst (Wertung, Ermessen ist es nicht: unbestimmter Rechtsbegriff), die Dauer („soweit und solange“: nur Momentaufnahme), die Abgrenzung der Teile einer Information."
+      },
+      {
+       "text": "Die Form der Information (§ 9 Abs 1 IFG), die Verweisung auf bereits Veröffentlichtes und die Zuständigkeit im Einzelfall: nicht modelliert",
+       "datei": "IFG/Zugang.lean",
+       "beleg": "Die Form der Information (§ 9 Abs 1), die Verweisung auf bereits Veröffentlichtes"
+      }
+     ],
+     "verzeichnisse": [
+      "IFG"
+     ]
+    },
+    {
+     "id": "bvg-26",
+     "artikel": "Art 26 B-VG",
+     "titel": "Wahlrecht und Wählbarkeit zum Nationalrat",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "26"
+      ]
+     ],
+     "module": [
+      "NRWO/Wahlrecht.lean",
+      "Landesverfassung/Wahlrecht.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "NRWO.Wahlrecht.wahlberechtigt",
+       "NRWO.Wahlrecht.waehlbar"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "ris": "NOR40188240",
+      "zitat": "Artikel 26. (1) Der Nationalrat wird vom Bundesvolk auf Grund des gleichen, unmittelbaren, persönlichen, freien und geheimen Wahlrechtes der Männer und Frauen, die am Wahltag das 16. Lebensjahr vollendet haben, nach den Grundsätzen der Verhältniswahl gewählt.",
+      "gelesen": "14. 12. 2026 (tools/ris.py, B-VG Art 26)"
+     },
+     "luecken": [
+      {
+       "text": "Der Ausschluss vom Wahlrecht (§ 22 NRWO, gerichtliches Ermessen), ein eigener Ausschluss von der Wählbarkeit (Art 26 Abs 5 B-VG), die Eintragung ins Wählerverzeichnis sowie Stichtag und Wahltag: nicht modelliert",
+       "datei": "NRWO/Wahlrecht.lean",
+       "beleg": "Der Ausschluss vom Wahlrecht (§ 22 NRWO) ist eine Entscheidung des Gerichts"
+      }
+     ],
+     "verzeichnisse": [
+      "NRWO"
      ]
     },
     {
