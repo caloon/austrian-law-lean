@@ -49,8 +49,8 @@ Modell liest § 10 (wie der VwGH) so, dass alle übrigen Merkmale des § 1 Abs 1
 ## Befunde
 
 * **Die Frist läuft bis zum Ende des Folgemonats (`beispiel_frist`):** Wer den Scheck am 31. Jänner 2026 erhält, muss ihn bis
-  28. Februar 2026 einreichen (28 Tage), wer ihn am 1. Dezember 2026 erhält, bis 31. Jänner 2027 (61 Tage). Der Tag der
-  Einreichung spielt innerhalb eines Monats keine Rolle (`frist_gleich_im_monat`).
+  28. Februar 2026 einreichen (28 Tage), wer ihn am 1. Dezember 2026 erhält, bis 31. Jänner 2027 (61 Tage). Der Tag des
+  Erhalts der Schecks spielt innerhalb eines Monats für das Fristende keine Rolle (`frist_gleich_im_monat`).
 * **Die Frist ist inklusive (`rechtzeitig_grenze`):** Am letzten Tag des Folgemonats ist es noch rechtzeitig, am nächsten Tag
   nicht mehr (Lesart: „Ablauf des nächsten Kalendermonates“ endet mit dem letzten Tag).
 * **Beim ersten Mal nur Ermahnung, danach bis 200 Euro (`beispiel_folgen`):** Wer erstmals einen nicht arbeitsberechtigten
@@ -73,6 +73,8 @@ Modell liest § 10 (wie der VwGH) so, dass alle übrigen Merkmale des § 1 Abs 1
 
 * Die Mitwirkungsfrist von 14 Tagen (§ 8), weil das Gesetz den Beginn der Frist nicht nennt; die Prüfung der
   Arbeitsberechtigung durch das AMS (§ 9) und die übrigen Pflichten des Arbeitgebers (§ 2 Abs 1, 2, 4 bis 7).
+* Die übrigen Pflichten des Arbeitnehmers nach § 3: Vorlage der e-card und Nachweis der Arbeitsberechtigung (Abs 1), Beiblatt
+  (Abs 3) und Daten für die e-card (Abs 4); modelliert ist nur § 3 Abs 2.
 * Die Höhe der Geldstrafe im Einzelfall (Ermessen bis 200 Euro), das Verwaltungsstrafverfahren (VStG), die Zuständigkeit.
 * Der Fall mehrerer Arbeitnehmer in einer Übertretung und das Zusammentreffen mit § 28 AuslBG bei Arbeitnehmern außerhalb des § 1.
 
@@ -115,7 +117,8 @@ theorem beispiel_frist :
     am 1. Mai 2026 nicht mehr; vor dem Ende des Erhaltsmonats ist sie es ebenso. -/
 theorem rechtzeitig_grenze :
     rechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 4, 30⟩ = true ∧ rechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 1⟩ = false ∧
-    rechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 16⟩ = true := by
+    rechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 16⟩ = true ∧
+    rechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = true ∧ rechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ = false := by
   decide
 
 /-! ## Verwaltungsübertretung (§ 10) -/
@@ -160,11 +163,11 @@ theorem folge_monoton (b : Bool) (n : Nat) : Monoton (fun w : Wertung => folge b
     · exact Or.inr (by simp [folge])
   · exact Or.inr rfl
 
-/-- **Satz (feststehend schlägt offen):** Bei arbeitsberechtigtem Arbeitnehmer liegt keine Übertretung vor, gleich wie die
+/-- Ausgewiesen (entfaltet die Definition `folge`). **Satz (feststehend schlägt offen):** Bei arbeitsberechtigtem Arbeitnehmer liegt keine Übertretung vor, gleich wie die
     Wertung ausgeht, auch bei offener. -/
 theorem arbeitsberechtigt_keine_uebertretung (w : Wertung) (n : Nat) : folge true w n = .keineUebertretung := rfl
 
-/-- **Rechtsprechungssatz (VwGH Ro 2018/09/0007, J02):** Fällt das Arbeitsverhältnis nicht unter § 1 Abs 1 (Wertung
+/-- Ausgewiesen (entfaltet die Definition `folge`). **Rechtsprechungssatz (VwGH Ro 2018/09/0007, J02):** Fällt das Arbeitsverhältnis nicht unter § 1 Abs 1 (Wertung
     `nein`), ist auch bei fehlender Arbeitsberechtigung weder Ermahnung noch Geldstrafe nach § 10 die Folge, sondern
     § 28 AuslBG zu prüfen. -/
 theorem ausserhalb_abs1_ist_auslbg (n : Nat) : folge false .nein n = .auslbgPruefen := rfl

@@ -55,8 +55,9 @@ Abfragen: `ris.py judikatur "Dienstleistungsscheckgesetz"` (Justiz und VwGH: 0 T
   desselben Arbeitnehmers beim selben Arbeitgeber im Kalendermonat (Zuordnung zu Arbeitgeber und Monat ist Sache des Aufrufers,
   nicht modelliert; `entgelteImMonat` darf leer sein, dann gilt die Grenze als eingehalten). Liegt die Summe mehrerer Einsätze in
   der Grenze, liegt auch jede Teilmenge darin; mehrere Einsätze (§ 1 Abs 3) werden nicht einzeln geprüft.
-* **Feststehend schlägt offen (`erfasst_nein_bei_feststehendem_ausschluss`):** Fehlt eine feststehende Voraussetzung, ist das
-  Ergebnis `nein`, auch wenn die Wertung „haushaltstypisch“ offen ist. Das Ergebnis ist monoton in der Wertung
+* **Feststehend schlägt offen (`erfasst_nein_bei_feststehendem_ausschluss`):** Fehlt die Arbeitsberechtigung (bewiesen), ist das
+  Ergebnis `nein`, auch wenn die Wertung „haushaltstypisch“ offen ist; für die übrigen feststehenden Voraussetzungen zeigt es
+  `beispiel_erfasst_und_gegenproben` an Einzelwerten. Das Ergebnis ist monoton in der Wertung
   (`erfasst_monoton`).
 * **Die Grenze gilt inklusive (`grenze_genau`):** „nicht überschritten“ heißt: ein Entgelt genau in Höhe der Grenze ist noch
   im Gesetz, ein Cent mehr nicht mehr. Die Grenze 2026 und 2027 beträgt im Modell 551,10 Euro (`ASVG.Pflichtversicherung.grenze2026`).
@@ -205,8 +206,9 @@ theorem entgeltgrenze_ohne_zuschlaege (grenze : Nat) (es : List Scheckentgelt) (
   simp [innerhalbGrenze, this]
 
 /-- **Satz (§ 1 Abs 4 Satz 2, Abs 3):** Liegt die Summe der Entgelte aus mehreren Einsätzen beim selben Arbeitgeber in der
-    Grenze, liegt jede Teilmenge (hier: jeder der beiden Teile einer Aufteilung) in der Grenze. Umgekehrt rettet das
-    Zerteilen einer überschrittenen Summe keinen Teil (Folgerung aus der Summenbildung, Ausgewiesen: entfaltet die Summe). -/
+    Grenze, liegt jede Teilmenge (hier: jeder der beiden Teile einer Aufteilung) in der Grenze. Kontraposition: Überschreitet ein Teil
+    die Grenze, überschreitet auch die Summe sie. Die Umkehrung gilt nicht: zwei Teile je in der Grenze können zusammen darüber
+    liegen (`beispiel_zwei_arbeitgeber` mit einem Arbeitgeber). Ausgewiesen: entfaltet die Summe. -/
 theorem entgeltgrenze_teilmenge (grenze : Nat) (xs ys : List Scheckentgelt)
     (h : innerhalbGrenze grenze (xs ++ ys) = true) :
     innerhalbGrenze grenze xs = true ∧ innerhalbGrenze grenze ys = true := by
@@ -232,7 +234,7 @@ def musterEinsatz : Einsatz :=
 
 /-- Ausgewiesen (Rechnung, kein Befund): Der Muster-Einsatz ist erfasst; jede einzelne Voraussetzung gegenprobiert
     ergibt `nein` (nicht arbeitsberechtigt, juristische Person, nicht im Privathaushalt, Scheck nicht vereinbart, Grenze,
-    zwei Monate) oder `offen` (Wertung offen). -/
+    Ende über einen Monat nach dem Beginn) oder `offen` (Wertung offen). -/
 theorem beispiel_erfasst_und_gegenproben :
     erfasst ASVG.Pflichtversicherung.grenze2026 musterEinsatz = .ja ∧
     erfasst ASVG.Pflichtversicherung.grenze2026 { musterEinsatz with arbeitsberechtigt := false } = .nein ∧

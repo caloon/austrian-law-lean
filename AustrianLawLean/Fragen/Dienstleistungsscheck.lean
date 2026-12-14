@@ -51,13 +51,15 @@ open DLSG.Geltungsbereich in
     Dateikopf von `DLSG/Geltungsbereich.lean` genannt. -/
 theorem frage_ueber_einen_monat :
     hoechstensEinMonat ⟨2026, 5, 5⟩ ⟨2026, 6, 6⟩ = .nein ∧
+      hoechstensEinMonat ⟨2026, 5, 5⟩ ⟨2026, 6, 5⟩ = .offen ∧
       hoechstensEinMonat ⟨2026, 5, 5⟩ ⟨2026, 6, 4⟩ = .ja := by
   decide
 
 open DLSG.Geltungsbereich in
 /-- **Frage:** Ich lasse mit dem Dienstleistungsscheck den Hausanbau außen verputzen. Ist das ein Fall für das Gesetz?
     **Antwort:** Nein. Bauarbeiten an der Außenseite eines Hauses sind nach dem VwGH keine einfachen haushaltstypischen
-    Dienstleistungen (Ro 2018/09/0007); der Einsatz fällt nicht unter das Gesetz, auch wenn alles andere passt. -/
+    Dienstleistungen (Ro 2018/09/0007); mit dieser Entscheidung der Wertung (als Eingabe gesetzt, nicht aus der Tätigkeit hergeleitet) fällt der Einsatz im Modell nicht
+    unter das Gesetz, auch wenn alles andere passt. -/
 theorem frage_hausanbau_verputzen :
     erfasst ASVG.Pflichtversicherung.grenze2026 { musterEinsatz with haushaltstypisch := .nein } = .nein := by
   decide
