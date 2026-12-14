@@ -231,9 +231,9 @@
       const ae = allein.checked && kinder ? [61200, 82800, 110100][kinder - 1] : 0;
       const zuschlag = x <= 19761 ? 80400 : x >= 30259 ? 0 : 80400 - Math.floor(80400 * (x - 19761) / (30259 - 19761));
       const va = arbeit.checked ? 49600 + zuschlag : 0, S = T - wirkt - ae - va;
-      const a = bis(wirkt), b = bis(wirkt + ae + va);
+      const a = bis(wirkt), b = Math.min(bis(wirkt + ae + va), x);  // Streifen nur, wo Steuer ist
       bild.innerHTML = '<svg viewBox="0 0 400 172">' + fest + flaeche(0, x)
-        + (wirkt ? flaeche(0, a, 'weg') + flaeche(0, a, 'bonus') : '') + (ae + va ? flaeche(a, Math.min(b, x), 'weg') + flaeche(a, b, 'absetz') : '')
+        + (wirkt ? flaeche(0, a, 'weg') + flaeche(0, a, 'bonus') : '') + (ae + va ? flaeche(a, b, 'weg') + flaeche(a, b, 'absetz') : '')
         + `<path class="griff" d="M${X(x).toFixed(1)} 6V154"/><circle class="griff" cx="${X(x).toFixed(1)}" cy="6" r="5"/></svg>`;
       schieber.value = x; schieber.setAttribute('aria-valuetext', zahl(x) + ' Euro');
       const stufe = saetze.findIndex((p, i) => x < grenzen[i + 1] || i === 4), satz = x < grenzen[0] ? 0 : saetze[stufe];  // Satz für den nächsten Euro
@@ -246,7 +246,7 @@
       klein[2].textContent = va && zuschlag ? 'Verkehrsabsetzbetrag mit Zuschlag' + (x > 19761 ? ', der mit dem Einkommen sinkt' : '') : 'Verkehrsabsetzbetrag';
       est.querySelector('.ergebnis').innerHTML = S > 0 ? `<b>${euro(S)} Euro Steuer.</b> ` + (T > S ? `Die Absetzbeträge nehmen ${euro(T - S)} Euro von der Steuer weg. Das Einkommen bleibt bei ${zahl(x)} Euro.`
           : `${saetze[oben]} % gelten nur für den Teil über ${zahl(grenzen[oben])} Euro (${zahl(x - grenzen[oben])} Euro), nicht für das ganze Einkommen.`)
-        : S < 0 ? `<b>Keine Steuer.</b> Rechnerisch liegt sie ${euro(S)} Euro unter null (Streifen rechts vom Strich). Ob davon etwas ausbezahlt wird, regelt § 33 Abs 8; das rechnet dieses Bild nicht.`
+        : S < 0 ? `<b>Keine Steuer.</b> Rechnerisch liegt sie ${euro(S)} Euro unter null. Ob davon etwas ausbezahlt wird, regelt § 33 Abs 8; das rechnet dieses Bild nicht.`
         : '<b>Keine Steuer.</b> ' + (T ? ae + va ? 'Die Absetzbeträge sind genau so hoch wie die Steuer nach dem Tarif.' : 'Der Familienbonus Plus drückt sie auf null, aber nicht darunter.' : `Die ersten ${zahl(grenzen[0])} Euro sind frei${bonus ? ', da hat der Familienbonus Plus nichts abzuziehen' : ''}.`);
       // rechts: die Summanden von `steuerGenau` und der Satz, den Lean für genau diese Wahl prüft
       saetze.forEach((p, i) => {
