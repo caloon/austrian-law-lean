@@ -4,7 +4,7 @@
   const menue = document.getElementById('menue');
   const breit = matchMedia('(min-width: 72rem)');
 
-  // Inhaltsverzeichnis: neben dem Text offen, darüber (schmal) zugeklappt
+  // Inhaltsverzeichnis: kommt offen aus dem Bau; über dem Text (schmal) zugeklappt
   const toc = document.querySelector('details.toc');
   const platz = matchMedia('(min-width: 80rem)');
   const tocStellen = () => { if (toc) toc.open = platz.matches; };
@@ -48,25 +48,30 @@
   const flach = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
   let seiten, wahl = -1;
   const laden = () => seiten ||= fetch(basis + 'suche.json').then(r => r.json())
-    .then(l => l.map(([titel, pfad, bereich]) => ({ titel, pfad, bereich, flach: flach(titel + ' ' + bereich), kopf: flach(titel) })));
+    .then(l => l.map(([titel, pfad, bereich]) => ({ titel, pfad, bereich, flach: flach(titel + ' ' + bereich), kopf: flach(titel) })))
+    .catch(() => { seiten = undefined; return null; });  // beim nächsten Tippen neu versuchen
+  const hinweis = text => Object.assign(document.createElement('li'), { className: 'leer', textContent: text });
   async function suchen() {
-    const worte = flach(ein.value).split(/\s+/).filter(Boolean);
+    const eingabe = ein.value, worte = flach(eingabe).split(/\s+/).filter(Boolean);
     wahl = -1;
     if (!worte.length) { liste.hidden = true; return; }
-    const alle = (await laden()).filter(s => worte.every(w => s.flach.includes(w)));
+    const verzeichnis = await laden();
+    if (ein.value !== eingabe) return;  // inzwischen weitergetippt oder geleert
+    if (!verzeichnis) { liste.replaceChildren(hinweis('Das Verzeichnis der Seiten ließ sich nicht laden. Bitte noch einmal tippen.')); liste.hidden = false; return; }
+    const alle = verzeichnis.filter(s => worte.every(w => s.flach.includes(w)));
     const rang = s => (s.kopf.startsWith(worte[0]) ? 0 : s.kopf.includes(worte[0]) ? 1 : 2) + (s.pfad.includes('/') ? .5 : 0);
     alle.sort((a, b) => rang(a) - rang(b));
     liste.replaceChildren(...(alle.length ? alle.slice(0, 12).map(s => {
       const li = document.createElement('li'), a = document.createElement('a'), k = document.createElement('small');
       a.href = basis + s.pfad; a.textContent = s.titel; k.textContent = s.bereich; a.append(k); li.append(a); return li;
-    }) : [Object.assign(document.createElement('li'), { className: 'leer', textContent: 'Keine Seite mit diesem Titel. Versuchen Sie ein Gesetz (ABGB) oder ein Thema (Miete).' })]));
-    if (alle.length > 12) liste.append(Object.assign(document.createElement('li'), { className: 'leer', textContent: `${alle.length - 12} weitere, bitte genauer suchen` }));
+    }) : [hinweis('Keine Seite mit diesem Titel. Versuchen Sie ein Gesetz (ABGB) oder ein Thema (Miete).')]));
+    if (alle.length > 12) liste.append(hinweis(`${alle.length - 12} weitere, bitte genauer suchen`));
     liste.hidden = false;
   }
   ein.addEventListener('input', suchen);
   ein.addEventListener('focus', () => { laden(); if (ein.value) suchen(); });
   ein.addEventListener('keydown', e => {
-    const a = [...liste.querySelectorAll('a')];
+    const a = liste.hidden ? [] : [...liste.querySelectorAll('a')];
     if (e.key === 'Escape') { liste.hidden = true; return; }
     if (e.key === 'Enter' && a.length) { location.href = a[Math.max(wahl, 0)].href; return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' || !a.length) return;
