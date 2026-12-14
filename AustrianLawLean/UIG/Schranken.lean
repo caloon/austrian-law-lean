@@ -310,6 +310,8 @@ sowie alle drei Felder von `Teilbarkeit` (`nurTeilBetroffen`, `vonVornhereinTren
 `TeilmitteilungErgebnis.offenTeilmitteilung`) und kollabieren
 bei offenen Wertungen niemals still zu einer Freigabe oder Ablehnung. Monotonie und Bestimmtheit sind bewiesen
 (`pruefeSchranken_mono`, `pruefeSchranken_bestimmt_bleibt`, `pruefeInterneMitteilung_bestimmt_bleibt`,
+`pruefeDatenschutzNebenUIG_entschieden`, `pruefeDatenschutzNebenUIG_monoton`,
+`pruefeDatenschutzNebenUIG_bestimmt_bleibt`, `pruefeDatenschutzNebenUIG_exakt`,
 `pruefeMitAussonderung_mono`, `pruefeMitAussonderung_bestimmt_bleibt`).
 
 Bewusst als `Bool` verbleiben reine Sachverhalts- und Verfahrensfragen: die Tatsachen- und Verfahrensfelder in
@@ -1295,6 +1297,285 @@ theorem datenschutz_offen_bei_offener_lage (e : Grundrecht.Eingriff) (a4 : Wertu
   refine ⟨rfl, by simp [pruefeDatenschutzNebenUIG, hd], ?_⟩
   intro h
   simp [pruefeDatenschutzNebenUIG, h]
+
+/-- Alle Wertungsfelder einer `PersonenDatenLage` sind entschieden (`keine` oder `betroffen d` mit `d.entschieden`). -/
+def PersonenDatenLage.entschieden : PersonenDatenLage → Prop
+  | .offen => False
+  | .keine => True
+  | .betroffen d => d.entschieden
+
+/-- Die `KernDatenLage` ist entschieden (nicht `KernDatenLage.offen`). -/
+def KernDatenLage.entschieden (k : KernDatenLage) : Prop := k ≠ .offen
+
+/-- Informationsordnung auf `DatenschutzErgebnis`: `offenDatenschutz` wird durch jedes Ergebnis verfeinert,
+    und `z3AbwaegungUIG a` durch `z3AbwaegungUIG a'` bei Verfeinerung der Abwägung nach § 6 Abs 4 UIG. -/
+def DatenschutzErgebnis.Verfeinert (r r' : DatenschutzErgebnis) : Prop :=
+  r = .offenDatenschutz ∨ r = r' ∨
+    ∃ a a' : Wertung, r = .z3AbwaegungUIG a ∧ r' = .z3AbwaegungUIG a' ∧ Wertung.Verfeinert a a'
+
+private def eingriffEntscheide (e : Grundrecht.Eingriff) : Grundrecht.Eingriff :=
+  { eingreifer := e.eingreifer,
+    lebenswichtigesInteresse := Grundlagen.WertungSchnittstelle.entscheideWertung e.lebenswichtigesInteresse .ja,
+    zustimmung := Grundlagen.WertungSchnittstelle.entscheideWertung e.zustimmung .ja,
+    ueberwiegendesInteresseEinesAnderen :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung e.ueberwiegendesInteresseEinesAnderen .ja,
+    gesetzNachArt8Emrk := Grundlagen.WertungSchnittstelle.entscheideWertung e.gesetzNachArt8Emrk .ja,
+    besondersSchutzwuerdigeDaten := Grundlagen.WertungSchnittstelle.entscheideWertung e.besondersSchutzwuerdigeDaten .nein,
+    wichtigesOeffentlichesInteresseMitGarantien :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung e.wichtigesOeffentlichesInteresseMitGarantien .ja,
+    gelindestesMittel := Grundlagen.WertungSchnittstelle.entscheideWertung e.gelindestesMittel .ja }
+
+private theorem eingriffEntscheide_verfeinert (e : Grundrecht.Eingriff) :
+    e.Verfeinert (eingriffEntscheide e) :=
+  ⟨rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+
+private theorem eingriffEntscheide_entschieden (e : Grundrecht.Eingriff) :
+    (eingriffEntscheide e).entschieden :=
+  ⟨Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide),
+    Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide),
+    Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide),
+    Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide),
+    Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide),
+    Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide),
+    Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide)⟩
+
+private theorem datum_verfeinert_refl (d : Grundrecht.Datum) : d.Verfeinert d :=
+  ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩
+
+/-- **Satz (Verhaltenserhalt auf entschiedenen Eingaben, `pruefeDatenschutzNebenUIG`, AP 177 / #751):**
+    Sind Kerndatenlage (`k ≠ .offen`), Personenbezug (`Datum` aus `Bool`), Eingriff (`Eingriff` aus `Bool`)
+    und §-6-Abs-4-Abwägung (`a4 : Bool`) entschieden, liefert `pruefeDatenschutzNebenUIG` weder
+    `offenDatenschutz` noch `z3AbwaegungUIG .offen` und stimmt exakt mit der Bool-Auswertung überein. -/
+theorem pruefeDatenschutzNebenUIG_entschieden (k : KernDatenLage) (hk : k.entschieden)
+    (s a n : Bool) (er : Grundrecht.Eingreifer) (l z u g b w m : Bool) (a4 : Bool) :
+    let d : Grundrecht.Datum :=
+      { schutzwuerdigesInteresse := Wertung.ofBool s,
+        allgemeinVerfuegbar := Wertung.ofBool a,
+        nichtRueckfuehrbar := Wertung.ofBool n }
+    let e : Grundrecht.Eingriff :=
+      { eingreifer := er,
+        lebenswichtigesInteresse := Wertung.ofBool l,
+        zustimmung := Wertung.ofBool z,
+        ueberwiegendesInteresseEinesAnderen := Wertung.ofBool u,
+        gesetzNachArt8Emrk := Wertung.ofBool g,
+        besondersSchutzwuerdigeDaten := Wertung.ofBool b,
+        wichtigesOeffentlichesInteresseMitGarantien := Wertung.ofBool w,
+        gelindestesMittel := Wertung.ofBool m }
+    pruefeDatenschutzNebenUIG k (.betroffen d) e (Wertung.ofBool a4) ≠ .offenDatenschutz ∧
+    pruefeDatenschutzNebenUIG k (.betroffen d) e (Wertung.ofBool a4) ≠ .z3AbwaegungUIG .offen ∧
+    pruefeDatenschutzNebenUIG k (.betroffen d) e (Wertung.ofBool a4) =
+      (if !(s && !a && !n) then .keinSchutzwuerdigesInteresse
+       else match k with
+         | .keine => .z3AbwaegungUIG (Wertung.ofBool a4)
+         | .kern kk =>
+           if l || z || (m && u && (er == .privat || (g && (!b || w)))) then .kerndatenFreiNachDsg
+           else match kk with
+             | .emissionen => .emissionenOffenRlGegenDsg
+             | _ => .kerndatenOffenDsgVorbehalt
+         | .offen => .offenDatenschutz) := by
+  dsimp only
+  simp only [pruefeDatenschutzNebenUIG]
+  rw [Grundrecht.interesseBesteht_entschieden, Grundrecht.beurteile_entschieden]
+  cases k with
+  | offen => exact absurd rfl hk
+  | keine =>
+      cases (s && !a && !n) <;> cases a4 <;> simp [Wertung.ofBool]
+  | kern kk =>
+      cases (s && !a && !n)
+      · simp [Wertung.ofBool]
+      · cases kk <;> cases l <;> cases z <;>
+          cases (m && u && (er == .privat || (g && (!b || w)))) <;> simp [Wertung.ofBool]
+
+/-- **Satz (Monotonie, `pruefeDatenschutzNebenUIG`, AP 177 / #751):** Verfeinern der Kerndatenlage, der
+    PersonenDatenLage, des DSG-Eingriffs und der Abwägung nach § 6 Abs 4 UIG verfeinert das Ergebnis. -/
+theorem pruefeDatenschutzNebenUIG_monoton {k k' : KernDatenLage} {p p' : PersonenDatenLage}
+    {e e' : Grundrecht.Eingriff} {a a' : Wertung}
+    (hk : k.Verfeinert k') (hp : p.Verfeinert p') (he : e.Verfeinert e') (ha : Wertung.Verfeinert a a') :
+    DatenschutzErgebnis.Verfeinert
+      (pruefeDatenschutzNebenUIG k p e a) (pruefeDatenschutzNebenUIG k' p' e' a') := by
+  cases p with
+  | offen => exact Or.inl rfl
+  | keine =>
+      rcases hp with h | h | ⟨_, _, h, _, _⟩
+      · cases h
+      · subst h; exact Or.inr (Or.inl rfl)
+      · cases h
+  | betroffen d =>
+      have ⟨d', hp', hd⟩ : ∃ d', p' = .betroffen d' ∧ d.Verfeinert d' := by
+        rcases hp with h | h | ⟨d1, d2, h1, h2, hd⟩
+        · cases h
+        · exact ⟨d, h.symm, datum_verfeinert_refl d⟩
+        · injection h1 with h1'; subst h1'; exact ⟨d2, h2, hd⟩
+      subst hp'
+      simp only [pruefeDatenschutzNebenUIG]
+      cases hi : Grundrecht.interesseBesteht d with
+      | offen => exact Or.inl rfl
+      | nein =>
+          have hi' := Grundrecht.interesseBesteht_bestimmt_bleibt hd (by rw [hi]; decide)
+          rw [hi] at hi'
+          simp only [hi']
+          exact Or.inr (Or.inl rfl)
+      | ja =>
+          have hi' := Grundrecht.interesseBesteht_bestimmt_bleibt hd (by rw [hi]; decide)
+          rw [hi] at hi'
+          simp only [hi']
+          cases k with
+          | offen => exact Or.inl rfl
+          | keine =>
+              rcases hk with h | h
+              · cases h
+              · subst h; exact Or.inr (Or.inr ⟨a, a', rfl, rfl, ha⟩)
+          | kern kk =>
+              rcases hk with h | h
+              · cases h
+              · subst h
+                cases hb : Grundrecht.beurteile d e with
+                | offen => exact Or.inl rfl
+                | zulaessig | keinGeheimhaltungsanspruch | unzulaessig =>
+                    have hb' := Grundrecht.beurteile_bestimmt_bleibt hd he (by rw [hb]; decide)
+                    rw [hb] at hb'
+                    simp only [hb']
+                    exact Or.inr (Or.inl rfl)
+
+/-- **Satz (bestimmt bleibt bestimmt, `pruefeDatenschutzNebenUIG`, AP 177 / #751):** Ist das Ergebnis
+    weder `offenDatenschutz` noch `z3AbwaegungUIG .offen`, ändert keine Verfeinerung der Eingaben es. -/
+theorem pruefeDatenschutzNebenUIG_bestimmt_bleibt {k k' : KernDatenLage} {p p' : PersonenDatenLage}
+    {e e' : Grundrecht.Eingriff} {a a' : Wertung}
+    (hk : k.Verfeinert k') (hp : p.Verfeinert p') (he : e.Verfeinert e') (ha : Wertung.Verfeinert a a')
+    (hb1 : pruefeDatenschutzNebenUIG k p e a ≠ .offenDatenschutz)
+    (hb2 : pruefeDatenschutzNebenUIG k p e a ≠ .z3AbwaegungUIG .offen) :
+    pruefeDatenschutzNebenUIG k' p' e' a' = pruefeDatenschutzNebenUIG k p e a := by
+  rcases pruefeDatenschutzNebenUIG_monoton hk hp he ha with ho | heq | ⟨w, w', hr, hr', hw⟩
+  · exact absurd ho hb1
+  · exact heq.symm
+  · have hwn : w ≠ .offen := by intro h; subst h; exact hb2 hr
+    have hweq := Wertung.gleich_wenn_bestimmt hw hwn
+    rw [hr, hr', hweq]
+
+/-- **Satz (Exaktheit, `pruefeDatenschutzNebenUIG`, AP 177 / #751):** Liefert `pruefeDatenschutzNebenUIG` den
+    Ausgang `offenDatenschutz`, existieren zwei vollständig entschiedene Verfeinerungen der Eingaben mit
+    verschiedenen Ergebnissen. -/
+theorem pruefeDatenschutzNebenUIG_exakt (k : KernDatenLage) (p : PersonenDatenLage)
+    (e : Grundrecht.Eingriff) (a : Wertung)
+    (ho : pruefeDatenschutzNebenUIG k p e a = .offenDatenschutz) :
+    ∃ k1 k2 : KernDatenLage, ∃ p1 p2 : PersonenDatenLage,
+      ∃ e1 e2 : Grundrecht.Eingriff, ∃ a1 a2 : Wertung,
+      k.Verfeinert k1 ∧ k.Verfeinert k2 ∧ p.Verfeinert p1 ∧ p.Verfeinert p2 ∧
+      e.Verfeinert e1 ∧ e.Verfeinert e2 ∧ Wertung.Verfeinert a a1 ∧ Wertung.Verfeinert a a2 ∧
+      k1.entschieden ∧ k2.entschieden ∧ p1.entschieden ∧ p2.entschieden ∧
+      e1.entschieden ∧ e2.entschieden ∧ a1 ≠ .offen ∧ a2 ≠ .offen ∧
+      pruefeDatenschutzNebenUIG k1 p1 e1 a1 ≠ pruefeDatenschutzNebenUIG k2 p2 e2 a2 := by
+  let kDec : KernDatenLage := match k with | .offen => .keine | x => x
+  have hkDecV : k.Verfeinert kDec := by cases k <;> simp [kDec, KernDatenLage.Verfeinert]
+  have hkDecE : kDec.entschieden := by cases k <;> simp [kDec, KernDatenLage.entschieden]
+  let aDec : Wertung := Grundlagen.WertungSchnittstelle.entscheideWertung a .ja
+  have haDecV : Wertung.Verfeinert a aDec := Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _
+  have haDecE : aDec ≠ .offen := Grundlagen.WertungSchnittstelle.entscheideWertung_ne_offen _ _ (by decide)
+  cases p with
+  | keine => simp [pruefeDatenschutzNebenUIG] at ho
+  | offen =>
+      let dNein : Grundrecht.Datum :=
+        { schutzwuerdigesInteresse := .nein, allgemeinVerfuegbar := .nein, nichtRueckfuehrbar := .nein }
+      refine ⟨kDec, kDec, .keine, .betroffen dNein,
+        eingriffEntscheide e, eingriffEntscheide e, aDec, aDec,
+        hkDecV, hkDecV, Or.inl rfl, Or.inl rfl,
+        eingriffEntscheide_verfeinert e, eingriffEntscheide_verfeinert e, haDecV, haDecV,
+        hkDecE, hkDecE, trivial, ⟨by decide, by decide, by decide⟩,
+        eingriffEntscheide_entschieden e, eingriffEntscheide_entschieden e, haDecE, haDecE, ?_⟩
+      simp [pruefeDatenschutzNebenUIG, dNein, Grundrecht.interesseBesteht, Wertung.und]
+  | betroffen d =>
+      cases hi : Grundrecht.interesseBesteht d with
+      | nein => simp [pruefeDatenschutzNebenUIG, hi] at ho
+      | offen =>
+          obtain ⟨d1, d2, hd1, hd2, hed1, hed2, hi1, hi2⟩ := Grundrecht.interesseBesteht_exakt d hi
+          refine ⟨kDec, kDec, .betroffen d1, .betroffen d2,
+            eingriffEntscheide e, eingriffEntscheide e, aDec, aDec,
+            hkDecV, hkDecV,
+            Or.inr (Or.inr ⟨d, d1, rfl, rfl, hd1⟩), Or.inr (Or.inr ⟨d, d2, rfl, rfl, hd2⟩),
+            eingriffEntscheide_verfeinert e, eingriffEntscheide_verfeinert e, haDecV, haDecV,
+            hkDecE, hkDecE, hed1, hed2,
+            eingriffEntscheide_entschieden e, eingriffEntscheide_entschieden e, haDecE, haDecE, ?_⟩
+          simp only [pruefeDatenschutzNebenUIG, hi1, hi2]
+          cases hk : kDec with
+          | offen => rw [hk] at hkDecE; exact absurd rfl hkDecE
+          | keine => intro h; cases h
+          | kern kk =>
+              cases Grundrecht.beurteile d1 (eingriffEntscheide e) <;> cases kk <;> intro h <;> cases h
+      | ja =>
+          have hd1V := d.verfeinere_verfeinert true
+          have hd1E := d.verfeinere_entschieden true
+          have hi1 : Grundrecht.interesseBesteht (d.verfeinere true) = .ja := by
+            have := Grundrecht.interesseBesteht_bestimmt_bleibt hd1V (by rw [hi]; decide)
+            rw [hi] at this; exact this
+          cases k with
+          | keine => simp [pruefeDatenschutzNebenUIG, hi] at ho
+          | offen =>
+              refine ⟨.keine, .kern .emissionen, .betroffen (d.verfeinere true), .betroffen (d.verfeinere true),
+                eingriffEntscheide e, eingriffEntscheide e, aDec, aDec,
+                Or.inl rfl, Or.inl rfl,
+                Or.inr (Or.inr ⟨d, d.verfeinere true, rfl, rfl, hd1V⟩),
+                Or.inr (Or.inr ⟨d, d.verfeinere true, rfl, rfl, hd1V⟩),
+                eingriffEntscheide_verfeinert e, eingriffEntscheide_verfeinert e, haDecV, haDecV,
+                (by intro h; cases h), (by intro h; cases h), hd1E, hd1E,
+                eingriffEntscheide_entschieden e, eingriffEntscheide_entschieden e, haDecE, haDecE, ?_⟩
+              simp only [pruefeDatenschutzNebenUIG, hi1]
+              cases Grundrecht.beurteile (d.verfeinere true) (eingriffEntscheide e) <;> intro h <;> cases h
+          | kern kk =>
+              have hbo : Grundrecht.beurteile d e = .offen := by
+                simp only [pruefeDatenschutzNebenUIG, hi] at ho
+                cases hb : Grundrecht.beurteile d e with
+                | offen => rfl
+                | zulaessig | keinGeheimhaltungsanspruch => simp [hb] at ho
+                | unzulaessig => cases kk <;> simp [hb] at ho
+              have hbz : e.beschraenkungZulaessig = .offen := by
+                unfold Grundrecht.beurteile at hbo
+                rw [hi] at hbo
+                cases h : e.beschraenkungZulaessig <;> simp_all
+              obtain ⟨e1, e2, he1, he2, hee1, hee2, hb1, hb2⟩ := Grundrecht.Eingriff.beschraenkungZulaessig_exakt e hbz
+              refine ⟨.kern kk, .kern kk, .betroffen (d.verfeinere true), .betroffen (d.verfeinere true),
+                e1, e2, aDec, aDec,
+                Or.inr rfl, Or.inr rfl,
+                Or.inr (Or.inr ⟨d, d.verfeinere true, rfl, rfl, hd1V⟩),
+                Or.inr (Or.inr ⟨d, d.verfeinere true, rfl, rfl, hd1V⟩),
+                he1, he2, haDecV, haDecV,
+                (by intro h; cases h), (by intro h; cases h), hd1E, hd1E, hee1, hee2, haDecE, haDecE, ?_⟩
+              simp only [pruefeDatenschutzNebenUIG, hi1, Grundrecht.beurteile, hb1, hb2]
+              cases kk <;> intro h <;> cases h
+
+/-- **Satz (Exaktheit der §-6-Abs-4-Abwägung in `pruefeDatenschutzNebenUIG`, AP 177 / #751):** Liefert
+    `pruefeDatenschutzNebenUIG` den Ausgang `z3AbwaegungUIG .offen`, ergeben die Entscheidungen `ja` und `nein`
+    für `abs4Ueberwiegt` zwei verschiedene entschiedene Ergebnisse (`z3AbwaegungUIG .ja ≠ z3AbwaegungUIG .nein`). -/
+theorem pruefeDatenschutzNebenUIG_exakt_abs4 (k : KernDatenLage) (p : PersonenDatenLage)
+    (e : Grundrecht.Eingriff) (a : Wertung)
+    (ho : pruefeDatenschutzNebenUIG k p e a = .z3AbwaegungUIG .offen) :
+    ∃ a1 a2 : Wertung, Wertung.Verfeinert a a1 ∧ Wertung.Verfeinert a a2 ∧ a1 ≠ .offen ∧ a2 ≠ .offen ∧
+      pruefeDatenschutzNebenUIG k p e a1 = .z3AbwaegungUIG .ja ∧
+      pruefeDatenschutzNebenUIG k p e a2 = .z3AbwaegungUIG .nein := by
+  cases p with
+  | keine | offen => simp [pruefeDatenschutzNebenUIG] at ho
+  | betroffen d =>
+      cases hi : Grundrecht.interesseBesteht d with
+      | nein | offen => simp [pruefeDatenschutzNebenUIG, hi] at ho
+      | ja =>
+          cases k with
+          | offen => simp [pruefeDatenschutzNebenUIG, hi] at ho
+          | kern kk =>
+              simp only [pruefeDatenschutzNebenUIG, hi] at ho
+              cases hb : Grundrecht.beurteile d e <;> cases kk <;> simp [hb] at ho
+          | keine =>
+              simp only [pruefeDatenschutzNebenUIG, hi] at ho
+              injection ho with ha
+              subst ha
+              exact ⟨.ja, .nein, Wertung.offen_verfeinert _, Wertung.offen_verfeinert _,
+                by decide, by decide,
+                by simp [pruefeDatenschutzNebenUIG, hi],
+                by simp [pruefeDatenschutzNebenUIG, hi]⟩
 
 /-! ## Vertiefung § 5 Abs 3 UIG: Teilmitteilung und Aussonderung (richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346, Ra 2019/05/0078) -/
 

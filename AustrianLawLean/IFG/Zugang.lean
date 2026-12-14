@@ -107,7 +107,7 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   gebietet das Unterbleiben (§ 10 Abs 2).
 * **Weiterleiten statt entscheiden (`unzustaendig_wird_weitergeleitet`):** Ein unzuständiges Organ
   entscheidet nie in der Sache, sofern ein Recht besteht (§ 7 Abs 3).
-* **Offene Datenschutz-Wertung (`entscheide_monoton`, `entscheide_bestimmt_bleibt`, `entscheide_exakt`):**
+* **Offene Datenschutz-Wertung (`entscheide_entschieden`, `entscheide_monoton`, `entscheide_bestimmt_bleibt`, `entscheide_exakt`):**
   Bleibt die Geheimhaltungsprüfung nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG offen
   (`Geheimhaltung.Ergebnis.offen`), gibt `entscheide` den eigenen Offen-Ausgang `Ausgang.offenGeheimhaltung`
   zurück, nie `Ausgang.voll`.
@@ -467,6 +467,98 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           simp only [b1, b2, hz, hmb, hres1, hres2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
           cases b.geheim.nurTeil <;> cases b.teilauskunftMoeglich <;> decide
       | _ => rw [hr] at ho; cases ho
+
+/-- **Satz (Verhaltenserhalt auf entschiedenen Eingaben, `entscheide`, AP 177 / #751):** Sind alle Wertungsfelder
+    eines `Begehren` entschieden (`b.entschieden`), liefert `entscheide s b` niemals `Ausgang.offenGeheimhaltung`
+    und stimmt mit der Bool-Auswertung überein (`geheim_entschieden`, Wettbewerbsschutz über `b.wettbewerb == .ja`). -/
+theorem entscheide_entschieden (s : Stelle) (b : Begehren) (he : b.entschieden) :
+    entscheide s b ≠ .offenGeheimhaltung ∧
+    entscheide s b =
+      (match recht s b with
+        | .besteht =>
+          if !b.zustaendig then .weiterleiten
+          else if (match s with | .privat _ => !privatFormErfuellt b | _ => false) then .formmangelPrivat
+          else if b.missbraeuchlich || b.beeintraechtigt then .verweigertAbs3
+          else
+            let g : Ergebnis := match s with
+              | .privat _ =>
+                if b.wettbewerb == Wertung.ja then (if b.geheim.nurTeil then Ergebnis.teilweise else Ergebnis.geheim)
+                else geheim b.geheim
+              | _ => geheim b.geheim
+            match g with
+            | .geheim => .verweigertGeheimhaltung
+            | .teilweise => if b.teilauskunftMoeglich then .teilweise else .teilauskunftNichtGeschuldet
+            | _ => .voll
+        | r => .keinRecht r) := by
+  have hgn : geheim b.geheim ≠ .offen := (geheim_entschieden b.geheim he.1).1
+  have hwn : b.wettbewerb ≠ .offen := he.2
+  have hgp : geheimPrivat b.geheim b.wettbewerb =
+      (if b.wettbewerb == .ja then (if b.geheim.nurTeil then .teilweise else .geheim) else geheim b.geheim) := by
+    cases hw : b.wettbewerb with
+    | offen => exact absurd hw hwn
+    | ja => simp [geheimPrivat]
+    | nein => simp [geheimPrivat]
+  have hgpn : geheimPrivat b.geheim b.wettbewerb ≠ .offen := by
+    rw [hgp]
+    cases (b.wettbewerb == .ja)
+    · simpa using hgn
+    · cases b.geheim.nurTeil <;> simp
+  have hstep : ∀ (z f mb tm : Bool) (g : Ergebnis), g ≠ .offen →
+      (if !z then Ausgang.weiterleiten
+       else if f then .formmangelPrivat
+       else if mb then .verweigertAbs3
+       else match g with
+         | .frei => .voll
+         | .geheim => .verweigertGeheimhaltung
+         | .teilweise => if tm then .teilweise else .teilauskunftNichtGeschuldet
+         | .offen => .offenGeheimhaltung) ≠ .offenGeheimhaltung ∧
+      (if !z then Ausgang.weiterleiten
+       else if f then .formmangelPrivat
+       else if mb then .verweigertAbs3
+       else match g with
+         | .frei => .voll
+         | .geheim => .verweigertGeheimhaltung
+         | .teilweise => if tm then .teilweise else .teilauskunftNichtGeschuldet
+         | .offen => .offenGeheimhaltung) =
+      (if !z then Ausgang.weiterleiten
+       else if f then .formmangelPrivat
+       else if mb then .verweigertAbs3
+       else match g with
+         | .geheim => .verweigertGeheimhaltung
+         | .teilweise => if tm then .teilweise else .teilauskunftNichtGeschuldet
+         | _ => .voll) := by
+    intro z f mb tm g hg
+    cases g with
+    | offen => exact absurd rfl hg
+    | frei | geheim | teilweise =>
+        cases z <;> cases f <;> cases mb <;> cases tm <;> decide
+  unfold entscheide
+  cases s with
+  | privat p =>
+      cases recht (.privat p) b with
+      | besteht =>
+          have hs := hstep b.zustaendig (!privatFormErfuellt b) (b.missbraeuchlich || b.beeintraechtigt)
+            b.teilauskunftMoeglich (geheimPrivat b.geheim b.wettbewerb) hgpn
+          simpa [hgp] using hs
+      | _ => simp
+  | verwaltung n =>
+      cases recht (.verwaltung n) b with
+      | besteht =>
+          exact hstep b.zustaendig false (b.missbraeuchlich || b.beeintraechtigt)
+            b.teilauskunftMoeglich (geheim b.geheim) hgn
+      | _ => simp
+  | gericht =>
+      cases recht .gericht b with
+      | besteht =>
+          exact hstep b.zustaendig false (b.missbraeuchlich || b.beeintraechtigt)
+            b.teilauskunftMoeglich (geheim b.geheim) hgn
+      | _ => simp
+  | selbstverwaltung =>
+      cases recht .selbstverwaltung b with
+      | besteht =>
+          exact hstep b.zustaendig false (b.missbraeuchlich || b.beeintraechtigt)
+            b.teilauskunftMoeglich (geheim b.geheim) hgn
+      | _ => simp
 
 /-- Befund (§ 7 Abs 1): Gegenüber einem Verwaltungsorgan ist der Ausgang von den Formvoraussetzungen
     des § 13 Abs 4 unabhängig. -/

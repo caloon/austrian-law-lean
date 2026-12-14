@@ -67,7 +67,8 @@ Rechtsprechung zu den Klassen 1 und 2, zum Alter des Betreibers oder zum Einflug
   Lärm unbedenklich sind; fehlt eines, nennt das Ergebnis den Mangel.
 * `betrieb_entbindet_nicht`: Ein nach §§ 24f bis 24k zulässiger Betrieb ist nicht automatisch datenschutzrechtlich zulässig (§ 24l); das
   Modell zeigt es mit `DSG.Grundrecht.verwendungZulaessig` als Beispiel (das Gesetz verweist auf Art 5 ff DSGVO, nicht auf § 1 DSG; siehe unten).
-  Monotonie, Bestimmtheitserhalt und Exaktheit von `aufnahme` über `Datum` und `Eingriff` sind bewiesen (`aufnahme_monoton`,
+  Verhaltenserhalt auf entschiedenen Eingaben, Monotonie, Bestimmtheitserhalt und Exaktheit von `aufnahme`
+  über `Datum` und `Eingriff` sind bewiesen (`aufnahme_entschieden`, `aufnahme_monoton`,
   `aufnahme_bestimmt_bleibt`, `aufnahme_exakt`).
 * `einflug_oesterreichisch`: Einflüge mit österreichischer Staatszugehörigkeit brauchen nie eine Bewilligung nach § 24k.
 
@@ -337,6 +338,37 @@ theorem aufnahme_exakt (betriebZulaessig : Bool) (d : DSG.Grundrecht.Datum) (e :
       DSG.Grundrecht.verwendungZulaessig_exakt d e hvo
     exact ⟨d1, d2, e1, e2, hd1, hd2, he1, he2, hed1, hed2, hee1, hee2,
       by simp [aufnahme, hv1], by simp [aufnahme, hv2]⟩
+
+/-- **Satz (Verhaltenserhalt auf entschiedenen Eingaben, `aufnahme`, AP 177 / #751):** Sind alle Wertungen in
+    `DSG.Grundrecht.Datum` und `DSG.Grundrecht.Eingriff` entschieden (`Wertung.ofBool`), liefert `aufnahme`
+    niemals `Aufnahme.datenschutzOffen` und stimmt exakt mit der früheren Bool-Auswertung überein. -/
+theorem aufnahme_entschieden (betriebZulaessig : Bool) (s a n : Bool)
+    (er : DSG.Grundrecht.Eingreifer) (l z u g b w m : Bool) :
+    let d : DSG.Grundrecht.Datum :=
+      { schutzwuerdigesInteresse := Grundlagen.Wertung.Wertung.ofBool s,
+        allgemeinVerfuegbar := Grundlagen.Wertung.Wertung.ofBool a,
+        nichtRueckfuehrbar := Grundlagen.Wertung.Wertung.ofBool n }
+    let e : DSG.Grundrecht.Eingriff :=
+      { eingreifer := er,
+        lebenswichtigesInteresse := Grundlagen.Wertung.Wertung.ofBool l,
+        zustimmung := Grundlagen.Wertung.Wertung.ofBool z,
+        ueberwiegendesInteresseEinesAnderen := Grundlagen.Wertung.Wertung.ofBool u,
+        gesetzNachArt8Emrk := Grundlagen.Wertung.Wertung.ofBool g,
+        besondersSchutzwuerdigeDaten := Grundlagen.Wertung.Wertung.ofBool b,
+        wichtigesOeffentlichesInteresseMitGarantien := Grundlagen.Wertung.Wertung.ofBool w,
+        gelindestesMittel := Grundlagen.Wertung.Wertung.ofBool m }
+    aufnahme betriebZulaessig d e ≠ .datenschutzOffen ∧
+    aufnahme betriebZulaessig d e =
+      (if !betriebZulaessig then .betriebUnzulaessig
+       else if !(s && !a && !n) || (l || z || (m && u && (er == .privat || (g && (!b || w)))))
+         then .zulaessig
+       else .persoenlichkeitsrechteVerletzt) := by
+  dsimp only
+  unfold aufnahme
+  rw [DSG.Grundrecht.verwendungZulaessig_entschieden]
+  cases betriebZulaessig <;>
+    cases (!(s && !a && !n) || (l || z || (m && u && (er == .privat || (g && (!b || w)))))) <;>
+    decide
 
 /-- Befund (§ 24l): Ein zulässiger Betrieb schließt eine Verletzung der Persönlichkeitsrechte nicht aus. -/
 theorem betrieb_entbindet_nicht :
