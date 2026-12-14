@@ -32,6 +32,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Lückenliste, Prüfschablonen und die Kartenliste der Kataloge (mit den Hinweisen) der Übersicht „Grundrechte“ aus
   `site/grundrechte.json`; je Katalog eine Unterseite `grundrechte/<id>.html` mit der Tabelle seiner Einträge
   (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`; Größe jeder Seite: `verify/check_seitengroesse.sh`),
+* `<!-- RICHTLINIEN_GRUPPEN -->` und `<!-- RICHTLINIEN <gruppe> -->`: Gruppenübersicht und Stellentabelle je Gruppe
+  aus `quellen/richtlinien/gruppen.json` und `quellen/richtlinien/<gruppe>.json` (`tools/richtlinien_seite.py`,
+  Gruppenseiten und Unterseiten je Richtlinie unter `richtlinien/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
@@ -85,6 +88,7 @@ SEITEN = [
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/praxisfaelle.md", "praxisfaelle.html", "Praxis"),
     ("site/steuern.md", "steuern.html", "Steuern und Abgaben"),
+    ("site/richtlinien.md", "richtlinien.html", "Richtlinien"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("site/ausprobieren.md", "ausprobieren.html", "Ausprobieren"),
     ("PLAN.md", "plan.html", "Plan"),
@@ -100,7 +104,7 @@ LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
-                          "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
+                          "praxisfaelle.html", "steuern.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
 
@@ -1189,6 +1193,9 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               'dem Spruch verglichen</span></a>',
               '<a class="entry-card" href="steuern.html"><b>Steuern und Abgaben</b>'
               '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, nach Gruppen aufgeteilt</span></a>',
+              '<a class="entry-card" href="richtlinien.html"><b>Richtlinien</b>'
+              '<span>Verwaltungsrichtlinien (erste Gruppe: BMF-Findok) getrennt vom Gesetz, mit Fassung, '
+              'Abrufdatum und Hash</span></a>',
               '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
               '<span>ein Dokument (etwa Mietvertrag, Arbeitsvertrag oder Vereinsstatuten) auf Vollständigkeit und '
               'Rechtskonformität geprüft</span></a>',
@@ -1673,6 +1680,14 @@ def main() -> None:
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
     grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
+    sys.path.insert(0, str(ROOT / "tools"))
+    import richtlinien_seite
+    try:
+        richtlinien_gruppen_md, richtlinien_gruppen_map, richtlinien_register, richtlinien_liste = (
+            richtlinien_seite.baue_richtlinien_seiten(ROOT)
+        )
+    except ValueError as exc:
+        raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
     inhalt_text, inhalt_liste = inhalt_seiten()
     for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
@@ -1703,6 +1718,15 @@ def main() -> None:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:
             text = text.replace("<!-- FEHLER -->", fehler_md(fehler_liste))
+        if "<!-- RICHTLINIEN_GRUPPEN -->" in text:
+            text = text.replace("<!-- RICHTLINIEN_GRUPPEN -->", richtlinien_gruppen_md)
+        if "<!-- RICHTLINIEN " in text:
+            try:
+                text = richtlinien_seite.ersetze_richtlinien_platzhalter(
+                    text, richtlinien_gruppen_map, richtlinien_register, quelle_name=quelle
+                )
+            except ValueError as exc:
+                raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)
         if not CHECK_ONLY:
             assert aus is not None
@@ -1720,7 +1744,8 @@ def main() -> None:
                               (ausprobieren_liste, "ausprobieren.html"),
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html"),
-                              (steuer_liste, "steuern.html")):
+                              (steuer_liste, "steuern.html"),
+                              (richtlinien_liste, "richtlinien.html")):
         for e in sammlung:
             titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"],
                                      eigenes_modul=modul_aus_datei(e.get("quelle_datei", "")),
