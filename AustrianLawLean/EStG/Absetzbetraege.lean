@@ -81,6 +81,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **VfGH VfSlg 19.517/2011** (G 27/11, 29.9.2011, `ECLI:AT:VFGH:2011:G27.2011`): Bestätigt als Quelle
   die Verfassungsmäßigkeit des gesetzlichen Ausschlusses kinderloser Paare vom AVAB.
 
+## Spannungen
+
+### Kindermehrbetrag bei mehreren Kindern: vervielfachte Schwelle statt fester 700-Euro-Grenze
+**Art:** Materialien
+
+**Wortlaut:** § 33 Abs 7 EStG 1988 (`NOR40279893`): „Ergibt sich bei Steuerpflichtigen, die“ […] „nach Abs. 1 eine Einkommensteuer unter 700 Euro, gilt bei Vorhandensein eines Kindes (§ 106 Abs. 1) Folgendes: Die Differenz zwischen 700 Euro und der Einkommensteuer nach Abs. 1 ist als Kindermehrbetrag zu erstatten“ […] „Dieser Betrag erhöht sich für jedes weitere Kind (§ 106 Abs. 1) um den Betrag von 700 Euro.“
+
+**Materialien:** ErläutRV 190 BlgNR XXVI. GP (Jahressteuergesetz 2018, Zu Z 11 lit f, <https://www.parlament.gv.at/dokument/XXVI/I/190/fnameorig_698480.html>, damals mit dem Ursprungsbetrag von 250 Euro): „Bei Vorhandensein von mehreren Kindern gemäß § 106 Abs. 1 ist der Betrag von 250 Euro entsprechend zu vervielfachen. Beispiel 2: Ein nichtselbständiger Alleinerzieher bezieht für zwei in Österreich lebende Kinder für mehr als sechs Monate im Kalenderjahr Familienbeihilfe. Seine Tarifsteuer vor Berücksichtigung des Familienbonus Plus und sonstiger Absetzbeträge beträgt 300 Euro. Dem Steuerpflichtigen steht ein Kindermehrbetrag von 200 Euro zu (Differenz zwischen 500 Euro und der Steuer gemäß Abs. 1 in Höhe von 300 Euro).“ Eine VwGH-Entscheidung zu dieser Mehrkinder-Schwelle wurde nicht gefunden.
+
+**Modell:** `kindermehrbetragCent` folgt den Materialien und vervielfacht auch die Einkommensteuerschwelle mit der Kinderzahl (`70000 * kinder`). Die isolierte Wortlautlesart mit fester 700-Euro-Eingangsschwelle (`kindermehrbetragFesteSchwelleCent`) ergibt bei zwei Kindern ab 700 Euro Tarifsteuer 0 Euro statt der Differenz zu 1 400 Euro (`kindermehrbetrag_lesarten_unterschied`: bei zwei Kindern und 800 Euro Tarifsteuer 600 Euro gegen 0 Euro, sowie ein Sprung von 700,01 Euro auf 0 Euro an der 700-Euro-Grenze). Bei einem Kind stimmen beide Lesarten für jede Tarifsteuer überein (`kindermehrbetrag_lesarten_ein_kind`). Die Partner-Schwelle nach lit b ist im Parameter `berechtigt` gekapselt und nicht eigens ausmodelliert.
+
 ## Befunde
 
 * **Die Reihenfolge in § 33 Abs 2 spart bares Geld (`gesetzliche_reihenfolge_nie_schlechter`,
@@ -677,11 +688,40 @@ def svDeckelArbeitnehmerCent (b : Betraege) (pendlerpauschale hatZuschlag : Bool
   basis + bonus
 
 /-- § 33 Abs 7: Kindermehrbetrag in Cent (700 € pro Kind abzüglich Tarifsteuer nach Abs 1, sofern
-    Anspruchsvoraussetzungen erfüllt und Tarifsteuer darunter liegt). Nicht inflationsangepasst. -/
+    Anspruchsvoraussetzungen erfüllt und Tarifsteuer unter `700 € × kinder` liegt — Materialien-Lesart
+    nach ErläutRV 190 BlgNR XXVI. GP, Zu Z 11 lit f, Beispiel 2; siehe Spannungen und
+    `kindermehrbetragFesteSchwelleCent`). Nicht inflationsangepasst. -/
 def kindermehrbetragCent (berechtigt : Bool) (kinder tarifSteuerCent : Nat) : Nat :=
   if berechtigt && 0 < kinder && tarifSteuerCent < 70000 * kinder then
     70000 * kinder - tarifSteuerCent
   else 0
+
+/-- Gegenlesart zu § 33 Abs 7 (isolierter Wortlaut „nach Abs. 1 eine Einkommensteuer unter 700 Euro“):
+    feste Eingangsschwelle von 700 € unabhängig von der Kinderzahl; darunter Erstattung der Differenz
+    zu `700 € × kinder`. Dient dem Vergleich in den Spannungen (`kindermehrbetrag_lesarten_unterschied`). -/
+def kindermehrbetragFesteSchwelleCent (berechtigt : Bool) (kinder tarifSteuerCent : Nat) : Nat :=
+  if berechtigt && 0 < kinder && tarifSteuerCent < 70000 then
+    70000 * kinder - tarifSteuerCent
+  else 0
+
+/-- **Spannung (§ 33 Abs 7, Materialien vs. isolierter Wortlaut):** Bei zwei Kindern und 800 €
+    Tarifsteuer ergibt das Modell (ErläutRV 190 BlgNR XXVI. GP, Beispiel 2) 600 €, die isolierte
+    Wortlautlesart mit fester 700-€-Schwelle 0 €; letztere erzeugt an der 700-€-Grenze einen
+    Sprung von 700,01 € (bei 699,99 € Steuer) auf 0 € (bei 700,00 € Steuer). -/
+theorem kindermehrbetrag_lesarten_unterschied :
+    kindermehrbetragCent true 2 80000 = 60000 ∧
+    kindermehrbetragFesteSchwelleCent true 2 80000 = 0 ∧
+    kindermehrbetragCent true 2 80000 ≠ kindermehrbetragFesteSchwelleCent true 2 80000 ∧
+    kindermehrbetragFesteSchwelleCent true 2 69999 = 70001 ∧
+    kindermehrbetragFesteSchwelleCent true 2 70000 = 0 := by
+  decide
+
+/-- Bei einem Kind stimmen Materialien-Lesart (`kindermehrbetragCent`) und feste 700-€-Schwelle
+    (`kindermehrbetragFesteSchwelleCent`) für jede Tarifsteuer überein. -/
+theorem kindermehrbetrag_lesarten_ein_kind (berechtigt : Bool) (tarifSteuerCent : Nat) :
+    kindermehrbetragCent berechtigt 1 tarifSteuerCent =
+    kindermehrbetragFesteSchwelleCent berechtigt 1 tarifSteuerCent := by
+  simp [kindermehrbetragCent, kindermehrbetragFesteSchwelleCent]
 
 /-- Die Erstattung nach § 33 Abs 8 Z 1 überschreitet nie die negative Steuer (Z 5) und nie den AVAB. -/
 theorem avab_erstattung_schranken (steuerCent : Int) (avabCent : Nat) :

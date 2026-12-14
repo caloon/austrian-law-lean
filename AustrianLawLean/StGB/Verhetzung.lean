@@ -20,7 +20,10 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen selbst nicht):
 * **OGH RS0132087:** „Aufstacheln ist mehr als Auffordern und entspricht dem Begriff des Hetzens (§ 283 Abs 2 StGB idF BGBl I 2011/103). Hetze ist eine in einem Appell an Gefühle und Leidenschaften bestehende tendenziöse Aufreizung zu Hass und Verachtung. Hass ist eine menschliche Emotion scharfer und anhaltender Antipathie. Bloß abfällige Herabsetzungen, aber auch beleidigende und verletzende Äußerungen, die nicht auf die Erweckung von Hassgefühlen gegen andere abzielen, genügen nicht.“
 * **OGH RS0131994:** „Die Menschenwürde wird verletzt, wenn durch die Tathandlung den Angehörigen der angegriffenen Gruppe unmittelbar oder mittelbar das Recht auf Menschsein schlechthin abgesprochen wird, indem etwa das Lebensrecht als gleichwertige Bürger bestritten wird oder sie als minderwertige oder wertlose Teile der Gesamtbevölkerung dargestellt oder wenn sie sonst einer unmenschlichen oder erniedrigenden Behandlung unterworfen werden.“ „Verächtlich macht derjenige, der den anderen als der Achtung seiner Mitmenschen unwert oder unwürdig hinstellt, ihn also deren Verachtung aussetzt.“
 * **OGH RS0118413** (§ 115 und § 117 Abs 3 StGB): Eine Beschimpfung nach § 115 StGB, bei der der Betroffene wegen der Zugehörigkeit zu einer Gruppe nach § 283 Abs 1 „als ethnisch, kulturell oder moralisch schlechthin minderwertig abqualifiziert wird“, fällt unter § 117 Abs 3 StGB (siehe `StGB.Ehre.verfolgung`).
-* Weitere Rechtssätze zu § 283 (RS0131433 geschützte Gruppen, RS0131770 Dauerdelikt, RS0079817 und RS0133817 Verfahrensfragen) sind im RIS vorhanden, hier nicht ausgewertet. Rechtsprechung des EGMR zu Hassrede ist nicht gelesen.
+* **OGH RS0131770** (15 Os 129/17k, 15 Os 100/24f, 13. 11. 2024, `ECLI:AT:OGH0002:2017:RS0131770`, gelesen am 14. 12. 2026 — betrifft ausdrücklich auch **Abs 4**): „§ 283 Abs 1 (und Abs 2; sowie auch Abs 4) StGB ist in den Fällen einer über den Veröffentlichungszeitpunkt hinausreichenden Publizität (eines über das erstmalige Zugänglichmachen hinausgehenden Zugänglichbleibens der Äußerung) als Dauerdelikt konzipiert.“
+* **OGH RS0080034** (12 Os 123/88, 12 Os 127/88, 14 Os 55/17w, 4. 7. 2017, `ECLI:AT:OGH0002:1988:RS0080034`, gelesen am 14. 12. 2026): „Verwirklicht ein und dieselbe Tathandlung sowohl den Tatbestand des § 3 g Abs 1 VerbotsG als auch jene des § 283 (Abs 1 oder 2) StGB, so kommt nur § 3 g Abs 1 VerbotsG (als lex specialis) zur Anwendung.“ Entsprechend für § 3f VerbotsG: **OGH RS0079757** (12 Os 127/88, 19. 1. 1989, `ECLI:AT:OGH0002:1989:RS0079757`, „scheinbare Konkurrenz aus dem Rechtsgrund der Spezialität“).
+* **OGH RS0131433** (15 Os 25/17s, 15 Os 33/18v, 23. 5. 2018, `ECLI:AT:OGH0002:2017:RS0131433`, gelesen am 14. 12. 2026): „Infolge Fehlens der Staatsangehörigkeit sind sowohl „Ausländer“ als auch „Asylwerber“ (vgl § 2 Abs 1 Z 14, 15, 20a AsylG, § 2 Abs 4 Z 1 FPG; § 1 deutsches AsylG) gegen Verhetzung geschützte Gruppen iSd § 283 Abs 1 Z 1 StGB.“
+* **Prüfbefund zu Abs 1 Z 3 und Abs 4 (RIS Justiz, 14. 12. 2026):** Alle 16 Rechtssätze zur Norm „StGB §283“ sowie gezielte Abfragen zu „StGB §283 Abs1 Z3“ (0 Treffer), „StGB §283 Abs4“ (0 Treffer) und entsprechende Suchwortabfragen wurden durchgesehen. Zu **Abs 4** liegt im RIS-Rechtssatzindex nur RS0131770 (Dauerdelikt) vor; zu **Abs 1 Z 3** wurde kein eigener OGH-Rechtssatz gefunden. Weitere im RIS vorhandene Rechtssätze betreffen Verfahrens- und Strafzumessungsfragen (RS0130193 Doppelverwertungsverbot, RS0079817 und RS0133817 Geschwornen- und Urteilsfeststellungen, RS0111485 Idealkonkurrenz mit § 126 StGB, RS0087248 Menschenwürde) und sind hier nicht weiter ausgewertet. Rechtsprechung des EGMR zu Hassrede ist nicht gelesen.
 
 ## Modell
 
@@ -39,6 +42,7 @@ Die Strafrahmen sind Daten mit beidseitigen Grenzen (`Strafrahmen`, Abs 3 mit Un
 
 * **Bloße Beleidigung genügt nicht (`ohne_hassweckung_kein_tatbestand`):** Fehlt bei Z 1 die Handlung des Auffordern oder Aufstachelns (`nein`), ist § 283 Abs 1 nicht erfüllt, auch bei beleidigender Äußerung (RS0132087); in Betracht kommt dann etwa § 115 (`StGB.Ehre.Beleidigung`).
 * **Z 2 verlangt eine Absicht (`ohne_absicht_kein_tatbestand_z2`):** Ohne die Absicht, die Menschenwürde zu verletzen, ist Z 2 nicht erfüllt.
+* **Z 3 verlangt gerichtliche Feststellung und Aufstachelungseignung (`ohne_feststellung_kein_tatbestand_z3`, `ohne_eignung_kein_tatbestand_z3`):** Fehlt bei Z 3 die rechtskräftige Feststellung des Verbrechens durch ein inländisches oder internationales Gericht oder die Eignung, zu Gewalt oder Hass aufzustacheln (`nein`), ist der Tatbestand nicht erfüllt.
 * **Der Rahmen steigt mit Abs 2 und hat bei Abs 3 eine Untergrenze (`rahmen_grenzen`, `abs3_mindeststrafe`):** Abs 1 bis 24, Abs 2 bis 36, Abs 3 von 6 bis 60 Monaten; Abs 4 bis 12 Monate oder 720 Tagessätze.
 * **Nur wer in Abs 1 bis 3 nicht strenger bedroht ist, wird nach Abs 4 bestraft:** Abs 4 ist nicht modelliert; der Rahmen steht als `rahmenAbs4`.
 
@@ -85,7 +89,7 @@ theorem katalog_geschlossen : Merkmal.anderes.imKatalog = false ∧ Merkmal.rass
     Merkmal.sexuelleAusrichtung.imKatalog = true ∧ Merkmal.kircheOderReligionsgesellschaft.imKatalog = true := by
   decide
 
-/-- Die drei Ziffern des Abs 1: Z 1 Auffordern zu Gewalt oder Aufstacheln zu Hass; Z 2 Beschimpfen in Verletzungsabsicht; Z 3 Billigen, Leugnen, gröbliches Verharmlosen oder Rechtfertigen festgestellter Verbrechen (Wortlaut). RS0131087 nennt für Z 1 und 2 drei Tatbestandsvarianten (Auffordern, Aufstacheln, Beschimpfen); zu Z 3 wurde kein Rechtssatz gelesen. -/
+/-- Die drei Ziffern des Abs 1: Z 1 Auffordern zu Gewalt oder Aufstacheln zu Hass; Z 2 Beschimpfen in Verletzungsabsicht; Z 3 Billigen, Leugnen, gröbliches Verharmlosen oder Rechtfertigen festgestellter Verbrechen (Wortlaut). RS0131087 nennt für Z 1 und 2 drei Tatbestandsvarianten (Auffordern, Aufstacheln, Beschimpfen); zu Z 3 wurde im RIS (Justiz, 14. 12. 2026) kein eigener OGH-Rechtssatz gefunden (zur Spezialität des VerbotsG vgl. RS0080034, RS0079757). -/
 inductive Variante where
   | z1
   | z2
@@ -158,7 +162,7 @@ def rahmenAbs2 : Strafrahmen := ⟨0, 36, none⟩
 /-- Abs 3: sechs Monate bis fünf Jahre. -/
 def rahmenAbs3 : Strafrahmen := ⟨6, 60, none⟩
 
-/-- Abs 4 (Tatbestand nicht modelliert): bis zu einem Jahr oder bis zu 720 Tagessätzen. -/
+/-- Abs 4 (Tatbestand nicht modelliert; Dauerdelikt bei fortdauernder Publizität laut OGH RS0131770): bis zu einem Jahr oder bis zu 720 Tagessätzen. -/
 def rahmenAbs4 : Strafrahmen := ⟨0, 12, some 720⟩
 
 /-- **Satz (Grenzen beidseitig):** Obergrenze im Rahmen, eine Einheit mehr nicht; bei Abs 3 auch die Untergrenze (fünf Monate nicht, sechs ja). -/
@@ -261,6 +265,34 @@ theorem ohne_absicht_kein_tatbestand_z2 (s : Verhetzung) (hv : s.variante = .z2)
   rw [keinTatbestand_nur_bei_nein]
   simp [tatbestand, variantenmerkmale, hv, h, und]
   cases gruppenbezug s <;> cases s.oeffentlich <;> cases s.vielenZugaenglich <;> cases s.handlung <;> simp
+
+/-- **Satz (Z 3 verlangt die rechtskräftige gerichtliche Feststellung):** Steht fest, dass das Verbrechen nicht von einem inländischen oder internationalen Gericht rechtskräftig festgestellt wurde (`nein`), ist Z 3 nicht erfüllt (auch wenn die übrigen Merkmale offen sind). -/
+theorem ohne_feststellung_kein_tatbestand_z3 (s : Verhetzung) (hv : s.variante = .z3) (h : s.rechtskraeftigFestgestellt = .nein) :
+    beurteile s = .keinTatbestand := by
+  rw [keinTatbestand_nur_bei_nein]
+  simp [tatbestand, variantenmerkmale, hv, h, und]
+  cases gruppenbezug s <;> cases s.oeffentlich <;> cases s.vielenZugaenglich <;> cases s.handlung <;> cases s.eignung <;> simp
+
+/-- **Satz (Z 3 verlangt Aufstachelungseignung):** Fehlt bei Z 3 die Eignung, zu Gewalt oder Hass aufzustacheln (`nein`), ist Z 3 nicht erfüllt. -/
+theorem ohne_eignung_kein_tatbestand_z3 (s : Verhetzung) (hv : s.variante = .z3) (h : s.eignung = .nein) :
+    beurteile s = .keinTatbestand := by
+  rw [keinTatbestand_nur_bei_nein]
+  simp [tatbestand, variantenmerkmale, hv, h, und]
+  cases gruppenbezug s <;> cases s.oeffentlich <;> cases s.vielenZugaenglich <;> cases s.handlung <;> cases s.rechtskraeftigFestgestellt <;> simp
+
+/-- Ein vollständig bejahter Sachverhalt der Variante Z 3 (Beispiel): rechtskräftig festgestelltes Verbrechen, Aufstachelungseignung bejaht. -/
+def beispielZ3 : Verhetzung :=
+  { variante := .z3, merkmal := .abstammungOderHerkunft, oeffentlich := .ja, vielenZugaenglich := .ja,
+    ausdruecklichWegenZugehoerigkeit := .ja, handlung := .ja, rechtskraeftigFestgestellt := .ja,
+    eignung := .ja, breiteOeffentlichkeit := .nein, bewirktGewalt := .nein }
+
+/-- Variante Z 3 am Beispiel: strafbar bei allen Merkmalen `ja`, offen bei offener gerichtlicher Feststellung, `keinTatbestand` ohne Feststellung oder Eignung. -/
+example :
+    beurteile beispielZ3 = .strafbar rahmenAbs1 ∧
+    beurteile { beispielZ3 with rechtskraeftigFestgestellt := .offen } = .offen ∧
+    beurteile { beispielZ3 with rechtskraeftigFestgestellt := .nein } = .keinTatbestand ∧
+    beurteile { beispielZ3 with eignung := .nein } = .keinTatbestand := by
+  decide
 
 end Verhetzung
 
