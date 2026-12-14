@@ -26553,6 +26553,7 @@
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean"
       ]
