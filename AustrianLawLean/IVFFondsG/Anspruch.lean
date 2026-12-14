@@ -62,9 +62,11 @@ Zitate:
   verlangt in § 4 Abs 4 Z 2 die Leistungszuständigkeit „sowohl für die Frau als auch den Mann“; zwischen den Fassungen von
   2003 und 2004 liegt nach § 0 nur die IVF-Fonds-Gesetz-Novelle 2004 (BGBl. I Nr. 42/2004). Der Rechtssatz nennt als dritte
   Entscheidung 9Ob56/12v (29. 1. 2013), also rund neun Jahre nach dieser Änderung. Das Modell folgt dem geltenden Wortlaut;
-  die Rechnung des Rechtssatzes steht als `leistungszustaendigFassung2003` daneben (`fassung2003_weicht_ab`). Ob 9Ob56/12v
-  den Rechtssatz auf die neue Fassung angewandt hat (dann wäre es eine Spannung), sagt der Rechtssatz nicht; der
-  Entscheidungstext ist nicht gelesen (offener Punkt).
+  die Rechnung des Rechtssatzes steht als `leistungszustaendigFassung2003` daneben (`fassung2003_weicht_ab`). Den
+  Volltext von 9Ob56/12v (Unterhalt, IVF-Kosten; RIS-Seite gelesen am 14. 12. 2026) nennt weder den Rechtssatz noch
+  § 4 Abs 4: er erwähnt das IVF-Fonds-Gesetz nur allgemein („vgl 10 ObS 172/03x mwN“, Voraussetzungen der Übernahme von
+  70 % der Kosten) und stützt sich auf RS0111045. Eine Anwendung auf die Fassung seit 2004 liegt darin nicht; eine
+  Spannung ist daher nicht belegt.
 * **VwGH Ro 2025/13/0034** (29. 1. 2026, `ECLI:AT:VWGH:2026:RO2025130034.J03`, Normen: „EStG 1988 §34 Abs3; FMedG 1992“):
   „Als außergewöhnliche Belastungen sind daher Kosten für eine künstliche Befruchtung nur dann zu berücksichtigen, wenn die
   aufwandsbegründende Behandlung im Wesentlichen im Einklang mit dem FMedG steht.“ (`belastung_ausgeschlossen_wenn_unzulaessig`).

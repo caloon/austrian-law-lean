@@ -72,8 +72,10 @@ Zitate:
   Frau und Mann (**Anwendung** auf die geltende Fassung, `paarungsteil`, `z3_nennt_ehe_nicht`).
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2"`, `"FMedG §3"` (Justiz: RS0106728 und RS0126638, der
   Gesetzesprüfungsantrag des OGH zur Fassung 2009; zu § 3 kein Treffer), `"FortpflanzungsmedizinG"` (VfGH: 12 Rechtssätze,
-  davon G14/10, G16/2013, G230/2021, G52/2024 gelesen), VwGH: nur Ro 2025/13/0034 (siehe `IVFFondsG/Anspruch.lean`). Nur
-  Rechtssätze gelesen, die Entscheidungstexte nicht.
+  davon G14/10, G16/2013, G230/2021, G52/2024 gelesen), VwGH: nur Ro 2025/13/0034 (siehe `IVFFondsG/Anspruch.lean`). Die
+  Volltexte von 1Ob2259/96d, G16/2013, G52/2024 und Ro 2025/13/0034 sind gelesen (RIS-Seiten vom 14. 12. 2026): die
+  zitierten Aussagen stehen dort; Abfragen nach Norm „FMedG“ und „FMedG §2“ (Justiz, 14. 12. 2026) nennen keine
+  Entscheidung nach 2014.
 
 ## Befunde
 
