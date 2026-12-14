@@ -1649,3 +1649,9 @@ import AustrianLawLean.ABGB.BestandGebrauch
 import AustrianLawLean.ABGB.BestandZins
 import AustrianLawLean.ABGB.BestandZinsErlass
 import AustrianLawLean.ABGB.BestandEnde
+import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.Fragen.Buschenschank
+import AustrianLawLean.KtnBuG.Ausschank
+import AustrianLawLean.NOeBuG.Ausschank
+import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.WrBuG.Ausschank
