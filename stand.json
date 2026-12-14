@@ -65599,9 +65599,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
+        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean",
+        "AustrianLawLean/ABGB/Zinsen.lean"
       ],
-      "notiz": "nur als Verweis des KSchG-Moduls wörtlich zitiert, nicht modelliert"
+      "notiz": "im KSchG-Modul nur als Verweis wörtlich zitiert, nicht modelliert; Abs 2 und 3 modelliert in ABGB/Zinsen.lean"
     },
     {
       "kurz": "ZustG",
@@ -67842,6 +67843,513 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "981",
+      "dokumentnummer": "NOR12018710",
+      "hash": "sha256:7627f7d8282d2f4b895d2425997326f4ec0f7d270b79635ea1945ae76c50fad3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/LeiheKosten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "982",
+      "dokumentnummer": "NOR12018711",
+      "hash": "sha256:c8ef401f621afe6e8e928628899487050a015d507a7a67feaab03c38d1d8c0b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/LeiheKosten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "983",
+      "dokumentnummer": "NOR40117753",
+      "hash": "sha256:a056f51e94a7d8094cabc22b3284542c71a3c1d18e802317194f0d527ec7da1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "984",
+      "dokumentnummer": "NOR40117754",
+      "hash": "sha256:894e5af8483198646cf712a49da1db276f485fe80277ba8877945cabc407cad5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "985",
+      "dokumentnummer": "NOR40117755",
+      "hash": "sha256:7d881062c6fff1dacd12390bfc08d7fb71f0942252fd1d408b73feddc80dbf48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "986",
+      "dokumentnummer": "NOR40117756",
+      "hash": "sha256:a3f8d12413d1e47e23dae95a29eb93dea873219162d063c4cccf6bf416dd595f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "987",
+      "dokumentnummer": "NOR40117757",
+      "hash": "sha256:2f317b5e5d72a47d07a2cf12d953a5807cb01fc8ba211da700ee9ad1d4ecbae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "988",
+      "dokumentnummer": "NOR40117758",
+      "hash": "sha256:02c024c7e921feb1ed3404a8d0b196f4141e78850d62544c3fed942f97f599eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "989",
+      "dokumentnummer": "NOR40117759",
+      "hash": "sha256:986b63f00cb48486c6e6a7da695296367d2456b8521b920fb0f35d0715a94f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "990",
+      "dokumentnummer": "NOR40117760",
+      "hash": "sha256:101a84e268015c3d6af8fa709fcf8670ebf9b9bae88f9c3f6b3e1f1d8d152544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "991",
+      "dokumentnummer": "NOR40117761",
+      "hash": "sha256:a223b61402a6ffbf956a86d5e3536db597fd32761017e9f80318ef7caacb9f88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1002",
+      "dokumentnummer": "NOR12018731",
+      "hash": "sha256:bf2fe76ed1155275a0437bca4c2f6969bbecaa903c96b0cfdb5080ee8bc4fff8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1003",
+      "dokumentnummer": "NOR12018732",
+      "hash": "sha256:852bfd75d861639baa32b518a3f4d4af034d310b007493a836220a5c24acec46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1004",
+      "dokumentnummer": "NOR12018733",
+      "hash": "sha256:334bdce0e62f96fb7e9a58968b1a694b24443f2790523c4e191d40b4da524565",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1005",
+      "dokumentnummer": "NOR12018734",
+      "hash": "sha256:a42a7852aecc562b3610005ee8858c7aa4fb75659b56c3fd3335b75847f4ce41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1006",
+      "dokumentnummer": "NOR12018735",
+      "hash": "sha256:2de3d7771fa09c08d5585bcefdf194ecb70f5cd45509f356c43a1632895e3672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1007",
+      "dokumentnummer": "NOR12018736",
+      "hash": "sha256:9f67b7b6782b40bb29c9c90f15dddd9b2d8e89eb869294a885e383fc7e771b56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1008",
+      "dokumentnummer": "NOR12018737",
+      "hash": "sha256:82af57c9102c2ecaa04bc2551f49f7364c906423fed5ebc22bc0f3dd28bf2cae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1009",
+      "dokumentnummer": "NOR12018738",
+      "hash": "sha256:32e7a9fb7ff0643c5ddb24061205b5568666dae4d09bb1129b09c141e18013e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1010",
+      "dokumentnummer": "NOR12018739",
+      "hash": "sha256:f1a87aaf166b0e60b0004a9171813d16c7e0ff201635107996ba0213965748b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1011",
+      "dokumentnummer": "NOR12018740",
+      "hash": "sha256:0404efb0cf5618c74f0e891c840c4811b048154f3d1f92e8ea22d205c7562440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1012",
+      "dokumentnummer": "NOR12018741",
+      "hash": "sha256:b167b10a229b692e82388f58f5a4fa9e880a9041c9393056cc1fb91c3f91f614",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1013",
+      "dokumentnummer": "NOR12018742",
+      "hash": "sha256:19ec2b13e34e7f35b1fb5f4949cdae10d90f427c9eacb9eb39b002ff8f39de02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1014",
+      "dokumentnummer": "NOR12018743",
+      "hash": "sha256:d122d0f3f9f686f2860014dc2222010c72993f78ccd56b2b1f2651581d40ef75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaltgeberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1015",
+      "dokumentnummer": "NOR12018744",
+      "hash": "sha256:3376ab1ea21eedbbe664cdab13c95ee6f248c45bcae0bcfa170618dcce3a1fde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaltgeberPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1016",
+      "dokumentnummer": "NOR12018745",
+      "hash": "sha256:9f7790d04db6041bb5b7ea9d6ff928f612755d790a22b8bd98b9d9bc5da0306d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1017",
+      "dokumentnummer": "NOR12018746",
+      "hash": "sha256:a6dfb88c9d249ac1c9e2de20a94c5c0592404c4fbdca5f7382f8c2bb16abea30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1018",
+      "dokumentnummer": "NOR12018747",
+      "hash": "sha256:2c7b5fd501d3f1878ac07ee787847590e01baaa993bb23d8a34fd189c32f7ec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1019",
+      "dokumentnummer": "NOR40070124",
+      "hash": "sha256:99258a004d6aac3b3ca4029ffc592ab885e98a19b9f2874387c782449b5e421d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1020",
+      "dokumentnummer": "NOR12018749",
+      "hash": "sha256:ace1e0d663ba31f97961565f1a0f9d3a4af6bfffeafe6f83816e16797656ec78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1021",
+      "dokumentnummer": "NOR12018750",
+      "hash": "sha256:958616456ad26d3d0314f701269328ffb00e563184716ddac051a09e38c2efa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1022",
+      "dokumentnummer": "NOR12018751",
+      "hash": "sha256:86324aca62c848bffafe8ad8cb8dba13ecddf64f8a7d944ce054a348fb58eac6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1023",
+      "dokumentnummer": "NOR12018752",
+      "hash": "sha256:b8b12d01c0e871b8ef9df42fdda25a60ad9f26e6b1de5e369b5a930b30d51a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1024",
+      "dokumentnummer": "NOR40120164",
+      "hash": "sha256:84c92c84c3a8107c9d39e711c51eb651cc8ec46127bb7f91aa821b7fc28f1bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1025",
+      "dokumentnummer": "NOR12018754",
+      "hash": "sha256:23e30c0070de8962d7e83d0d1b3d53307d8e1aaddadb63831d17520f599084dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1026",
+      "dokumentnummer": "NOR12018755",
+      "hash": "sha256:1ceac9aaa71ae14f9fdc57efdc1995d92f8fe55c3d562ee88f5339c3aa7836dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1027",
+      "dokumentnummer": "NOR12018756",
+      "hash": "sha256:a5b419cff0276ac6b27e2fd6a1a9563329bc28c3dce1428b6b1d9c2cb2c1b156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1028",
+      "dokumentnummer": "NOR12018757",
+      "hash": "sha256:cfccd5c365f8f1903706b38d33c18b971fca6a830401a68991942a9c36881a8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1029",
+      "dokumentnummer": "NOR40070125",
+      "hash": "sha256:f706eeb10c8486322a7ee3d0c91b6fdf6c49115c8e7f432461caa3d6116f36ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
       ]
     }
   ],
@@ -80762,6 +81270,326 @@
         "AustrianLawLean/NOeVAG/Anzeige.lean"
       ],
       "notiz": "VwGH 23. 4. 2010, 2008/02/0416 (Feuerwehrfeste nicht ausgenommen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §981",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LeiheKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §982",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LeiheKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §983",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §984",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §985",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §986",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §987",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Darlehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §988",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §989",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §990",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §991",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kreditvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1000",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zinsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1002",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1003",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1004",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1005",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1006",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1007",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1008",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1009",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1010",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1011",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1012",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1013",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewalthaberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1014",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaltgeberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1015",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaltgeberPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1016",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1017",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1018",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1019",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertretungswirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1020",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1021",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1022",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1023",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1024",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1025",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1026",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1027",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1028",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1029",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
     }
   ],
   "abdeckung": [
