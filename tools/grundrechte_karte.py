@@ -15,7 +15,10 @@ Stand der Modellierung, Modulen, Prüfschablone, Rang und den Lücken. Alles Wei
 * die Zählung und die Lückenliste.
 
 Geprüft wird (Fehler, sonst Ausgang 1): Jede genannte Datei existiert und ist in `AustrianLawLean.lean` importiert (sonst
-gibt es keine API-Seite). Jeder Name einer Schablone ist in seinem Modul deklariert. Jede Norm gibt es in `stand.json`, und
+gibt es keine API-Seite). Jeder Name einer Schablone ist in seinem Modul deklariert; mehrfach verwendete Schablonen
+stehen mit ihren erlaubten Einträgen unter `geteilte_schablonen`, und jede nicht geteilte Schablone aus einem
+Sammelmodul muss durch Namen, Docstring, Abschnittsüberschrift oder `schablone.belege` an den Artikel gebunden sein
+(Issue #729, Mutation m6). Jede Norm gibt es in `stand.json`, und
 jedes Modul eines Eintrags zitiert mindestens eine davon. Jede Aussage zu Rang, Lücke, „nur Wortlaut“ oder „nicht
 modelliert“ nennt eine Datei und eine Textstelle (`beleg`), die dort steht; der Stand „modelliert“ verlangt eine Schablone.
 Keine Datei in den Grundrechte-Verzeichnissen fehlt in der Tabelle (außer sie steht unter `kein_grundrecht`).
@@ -224,6 +227,60 @@ def deklariert(datei: str, name: str) -> bool:
                           rf"instance|class)\s+(?:[A-Za-z0-9_'.]+\.)?{re.escape(letzter)}\b", text, re.M))
 
 
+def dekl_kontext(datei: str, name: str) -> tuple[str, str]:
+    """Unmittelbar vorangehender `/-- … -/`-Docstring und umschließende `/-! ## … -/`-Überschrift einer Deklaration."""
+    zeilen = (LEAN / datei).read_text(encoding="utf-8").splitlines()
+    letzter = name.split(".")[-1]
+    muster = re.compile(
+        rf"^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:def|theorem|lemma|structure|inductive|abbrev|opaque|"
+        rf"instance|class)\s+(?:[A-Za-z0-9_'.]+\.)?{re.escape(letzter)}\b"
+    )
+    abschnitt = ""
+    for idx, zeile in enumerate(zeilen):
+        ms = re.search(r"/-!\s*##\s*(.*?)-/", zeile)
+        if ms:
+            abschnitt = ms.group(1).strip()
+        if muster.search(zeile):
+            j = idx - 1
+            while j >= 0 and (zeilen[j].strip() == "" or zeilen[j].strip().startswith("@[")):
+                j -= 1
+            doc = ""
+            if j >= 0 and "-/" in zeilen[j]:
+                ende = j
+                while j >= 0 and "/--" not in zeilen[j]:
+                    j -= 1
+                if j >= 0:
+                    doc = norm(" ".join(zeilen[j:ende + 1]))
+            return doc, abschnitt
+    return "", ""
+
+
+def artikel_passt(eintrag: dict, name: str, text: str) -> bool:
+    """Prüft, ob Deklarationsname oder Kontext (Docstring/Abschnitt/Beleg) den Artikel (bzw. Absatz/Ziffer) nennt."""
+    heu = f"{name} {text}"
+    art_str = eintrag.get("artikel", "")
+    mz = re.search(r"\bZ\s+(\d+[a-z]?)\b", art_str)
+    if mz:
+        z = mz.group(1)
+        return bool(re.search(rf"(?:\bZ\.?\s*{re.escape(z)}\b|\bz{re.escape(z)}\b)", heu, re.I))
+    ma = re.search(r"\bAbs\s+(\d+[a-z]?)\b", art_str)
+    if ma:
+        a = ma.group(1)
+        return bool(re.search(rf"(?:\bAbs\.?\s*{re.escape(a)}\b|\babs{re.escape(a)}\b)", heu, re.I))
+    for n in eintrag.get("norm", []):
+        if len(n) >= 3:
+            art, nr = n[1], n[2]
+            if art == "Art":
+                if re.search(rf"(?:\bArt\.?\s*{re.escape(nr)}\b|\bart{re.escape(nr)}\b|\bArtikel\s*{re.escape(nr)}\b)", heu, re.I):
+                    return True
+            elif art == "§":
+                if re.search(rf"(?:§\s*{re.escape(nr)}\b|Paragraph{re.escape(nr)}\b)", heu, re.I):
+                    return True
+            elif nr in heu:
+                return True
+    return False
+
+
 def modul_von_name(name: str) -> tuple[str | None, str]:
     """`StGG.Grundrechte.art5` → (`StGG/Grundrechte.lean`, `art5`): das längste Präfix, das ein Modul ist."""
     teile = name.split(".")
@@ -262,6 +319,8 @@ def pruefen(daten: dict | None = None) -> tuple[list[str], list[str]]:
     for _, e in alle_eintraege(daten):
         alle_module |= set(e["module"])
     haeufig = haeufigkeit_der_module(daten)
+    geteilte = daten.get("geteilte_schablonen", {})
+    schablonen_verwendung: dict[str, list[str]] = defaultdict(list)
     for k in daten["kataloge"]:
         if "rang" in k:
             beleg_pruefen(k["rang"], f"Katalog {k['id']} (Rang)", fehler)
@@ -303,6 +362,10 @@ def pruefen(daten: dict | None = None) -> tuple[list[str], list[str]]:
         if sch:
             if sch["art"] not in daten["schablonen"]:
                 fehler.append(f"{wo}: unbekannte Schablonenart {sch['art']}")
+            belege = sch.get("belege", {})
+            for bname in belege:
+                if bname not in sch["namen"]:
+                    fehler.append(f"{wo}: schablone.belege nennt {bname}, steht aber nicht in schablone.namen")
             for name in sch["namen"]:
                 d, rest = modul_von_name(name)
                 if d is None:
@@ -311,6 +374,22 @@ def pruefen(daten: dict | None = None) -> tuple[list[str], list[str]]:
                     fehler.append(f"{wo}: {name}: Modul {d} steht nicht in den Modulen des Eintrags")
                 elif not deklariert(d, rest):
                     fehler.append(f"{wo}: {name}: nicht in {d} deklariert")
+                else:
+                    schablonen_verwendung[name].append(wo)
+                    if name in belege:
+                        btext = belege[name]
+                        t = datei_text(d)
+                        if not isinstance(btext, str) or not btext.strip() or t is None or norm(btext) not in t:
+                            fehler.append(f"{wo}: schablone.belege[{name}]: Textstelle nicht in {d}")
+                        elif not artikel_passt(e, name, btext):
+                            fehler.append(f"{wo}: schablone.belege[{name}]: Textstelle nennt Artikel {e['artikel']} nicht")
+                    elif haeufig.get(d, 0) > 1 and name not in geteilte:
+                        doc, abschnitt = dekl_kontext(d, rest)
+                        if not artikel_passt(e, name, f"{abschnitt} {doc}"):
+                            fehler.append(
+                                f"{wo}: Schablone {name} aus Sammelmodul {d} nennt Artikel {e['artikel']} "
+                                f"weder in Name/Docstring/Abschnitt noch in schablone.belege (Issue #729)"
+                            )
         # Belege
         for feld in ("rang", "grund"):
             if feld in e and e[feld]:
@@ -335,6 +414,28 @@ def pruefen(daten: dict | None = None) -> tuple[list[str], list[str]]:
         d, rest = modul_von_name(s["api"])
         if d != s["datei"] or not deklariert(d, rest):
             fehler.append(f"Schablonenart {sid}: {s['api']} nicht in {s['datei']} deklariert")
+    # Geteilte Schablonen und Eindeutigkeit (Issue #729, Mutation m6)
+    for name, erlaubte in geteilte.items():
+        d, rest = modul_von_name(name)
+        if d is None or not deklariert(d, rest):
+            fehler.append(f"geteilte_schablonen: {name} ist nicht deklariert")
+        if not isinstance(erlaubte, list) or len(set(erlaubte)) < 2:
+            fehler.append(f"geteilte_schablonen: {name} braucht mindestens zwei verschiedene Einträge")
+            continue
+        for eid in erlaubte:
+            if eid not in ids:
+                fehler.append(f"geteilte_schablonen: {name} nennt unbekannten Eintrag {eid}")
+        tatsaechlich = set(schablonen_verwendung.get(name, []))
+        erwartet = set(erlaubte)
+        if tatsaechlich != erwartet:
+            fehler.append(
+                f"geteilte_schablonen: {name}: erlaubt für {sorted(erwartet)}, verwendet in {sorted(tatsaechlich)}"
+            )
+    for name, verwendung in sorted(schablonen_verwendung.items()):
+        if len(verwendung) > 1 and name not in geteilte:
+            fehler.append(
+                f"Schablone {name}: mehrfach verwendet in {verwendung}, aber nicht unter geteilte_schablonen erlaubt (Issue #729)"
+            )
     # Dateien in den Grundrechte-Verzeichnissen, die in der Tabelle fehlen
     ausnahmen = set(daten.get("kein_grundrecht", {}))
     for d in ausnahmen:
