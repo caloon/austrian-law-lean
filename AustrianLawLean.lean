@@ -1572,3 +1572,9 @@ import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Auslandsbezug
 import AustrianLawLean.KSchG.Interzession
 import AustrianLawLean.KSchG.Verbesserungsort
+import AustrianLawLean.FMedG.Spende
+import AustrianLawLean.FMedG.Verfahren
+import AustrianLawLean.FMedG.Zulaessigkeit
+import AustrianLawLean.Faelle.Kinderwunsch
+import AustrianLawLean.Fragen.Kinderwunsch
+import AustrianLawLean.IVFFondsG.Anspruch
