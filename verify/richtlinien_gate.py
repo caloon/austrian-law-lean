@@ -117,7 +117,7 @@ def _baue_fundstellen_muster(kuerzel: set[str]) -> tuple[re.Pattern[str], re.Pat
     vorwaerts = re.compile(
         rf"(?<![A-Za-z0-9ÄÖÜäöüß])({alt})"
         rf"(?:\s+des\s+BMF)?(?:\s+(?:sagen|führen|halten|sehen|nennen))?(?:\s+in)?"
-        rf"\s+Rz\.?\s*({_RZ_LISTE_RE})"
+        rf"(?:\s*[(,]\s*|\s+)Rz\.?\s*({_RZ_LISTE_RE})"
     )
     # 2. Rückwärts: `Rz <Nr> der/des <Kürzel/Langform>` (z. B. `nach Rz 6639 der EStR 2000`)
     rueckwaerts = re.compile(

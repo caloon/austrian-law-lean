@@ -872,6 +872,18 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             ],
         )
 
+    def test_finde_fundstellen_klammer_und_komma(self) -> None:
+        """Issue #1020: „EStR 2000 (Rz 6639, Fassung ab 21. 4. 2026)“ und „EStR 2000, Rz 6639, 6642“ zählen als Fundstellen."""
+        kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
+        text = (
+            "Die EStR 2000 (Rz 6639, Fassung ab 21. 4. 2026) lassen lit a nie zu.\n"
+            "Fundstellen: EStR 2000, Rz 6642, 6644\n"
+        )
+        self.assertEqual(
+            richtlinien_gate.finde_fundstellen(text, kuerzel),
+            [("EStR 2000", "6639"), ("EStR 2000", "6642"), ("EStR 2000", "6644")],
+        )
+
 
 class TestZitateRichtlinienOffline(unittest.TestCase):
     def test_zitate_prueft_gegen_register_wortlaut_und_register_id(self) -> None:

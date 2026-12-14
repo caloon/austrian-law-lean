@@ -32,7 +32,8 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
-      "AustrianLawLean/EStG/WegzugBetrieb.lean"
+      "AustrianLawLean/EStG/WegzugBetrieb.lean",
+      "AustrianLawLean/Fragen/VerwaltungspraxisWegzug.lean"
     ]
   },
   {
@@ -69,7 +70,8 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Wertpapiere.lean",
-      "AustrianLawLean/Faelle/Wertpapierdepot.lean"
+      "AustrianLawLean/Faelle/Wertpapierdepot.lean",
+      "AustrianLawLean/Fragen/VerwaltungspraxisWertpapiere.lean"
     ]
   },
   {
@@ -321,7 +323,8 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
-      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+      "AustrianLawLean/EStG/GeerbteWohnung.lean",
+      "AustrianLawLean/Fragen/VerwaltungspraxisWohnung.lean"
     ]
   },
   {
@@ -393,7 +396,8 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
-      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+      "AustrianLawLean/EStG/GeerbteWohnung.lean",
+      "AustrianLawLean/Fragen/VerwaltungspraxisWohnung.lean"
     ]
   },
   {
@@ -429,7 +433,8 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
-      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+      "AustrianLawLean/EStG/GeerbteWohnung.lean",
+      "AustrianLawLean/Fragen/VerwaltungspraxisWohnung.lean"
     ]
   },
   {
@@ -465,7 +470,8 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
-      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+      "AustrianLawLean/EStG/GeerbteWohnung.lean",
+      "AustrianLawLean/Fragen/VerwaltungspraxisWohnung.lean"
     ]
   },
   {
