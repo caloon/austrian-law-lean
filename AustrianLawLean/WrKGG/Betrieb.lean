@@ -165,7 +165,7 @@ def beispiel : Inklusion :=
 set_option maxRecDepth 100000 in
 /-- Beide Seiten jeder Grenze der Voraussetzungen und jeder Ausgang: das Beispiel ist bei `ja` erfüllt, bei `nein` nicht erfüllt, bei
     `offen` offen; mit zwei Kindern noch, mit drei nicht (und mit keinem: Lesart 4); in der Hortgruppe nicht; ohne Diagnose, ohne Konzept und mit Anzeige am
-    16. September (15. Tag nach der Kenntnis) nicht erfüllt, gleich wie die Wertung ausgeht. -/
+    16. September (15. Tag nach der Kenntnis) nicht erfüllt, jeweils für jede Wertung (`ja`, `nein`, `offen`). -/
 theorem inklusion_grenzen :
     inklusionPruefung beispiel .ja = .erfuellt ∧ inklusionPruefung beispiel .nein = .nichtErfuellt ∧
     inklusionPruefung beispiel .offen = .offen ∧
@@ -174,10 +174,11 @@ theorem inklusion_grenzen :
     inklusionPruefung { beispiel with kinderInGruppe := 0 } .ja = .nichtErfuellt ∧
     inklusionPruefung { beispiel with art := .hort } .ja = .nichtErfuellt ∧
     inklusionPruefung { beispiel with art := .familie3bis10 } .ja = .erfuellt ∧
-    inklusionPruefung { beispiel with diagnose := false } .offen = .nichtErfuellt ∧
-    inklusionPruefung { beispiel with inklusionskonzept := false } .offen = .nichtErfuellt ∧
-    inklusionPruefung { beispiel with anzeige := ⟨2026, 9, 16⟩ } .offen = .nichtErfuellt := by
-  decide
+    (∀ w : Wertung, inklusionPruefung { beispiel with diagnose := false } w = .nichtErfuellt) ∧
+    (∀ w : Wertung, inklusionPruefung { beispiel with inklusionskonzept := false } w = .nichtErfuellt) ∧
+    (∀ w : Wertung, inklusionPruefung { beispiel with anzeige := ⟨2026, 9, 16⟩ } w = .nichtErfuellt) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+    fun w => ?_, fun w => ?_, fun w => ?_⟩ <;> cases w <;> decide
 
 set_option maxRecDepth 100000 in
 /-- Beide Seiten der Anzeigefrist (§ 3c Abs 2): Kenntnis am 1. September 2026, Anzeige am 15. September rechtzeitig, am
@@ -243,7 +244,8 @@ inductive Uebertretung where
   | hoechstzahlUeberschritten
   /-- Abs 2 Z 4: Anzeige- und Meldepflichten nicht rechtzeitig erfüllt. -/
   | meldepflichtVersaeumt
-  /-- Abs 3: Pflichten nach § 4 (Zusammenarbeit mit den Erziehungsberechtigten) nicht erfüllt. -/
+  /-- Abs 3: Der Träger kommt den ihm in § 4 auferlegten Verpflichtungen nicht nach (Zusammenarbeit mit den Erziehungsberechtigten;
+      ob die Pflicht der Leiterin nach § 4 Abs 4 dazugehört, sagt der Wortlaut nicht). -/
   | elternpflichtVerletzt
   deriving DecidableEq, Repr
 
@@ -256,15 +258,16 @@ def hoechststrafeEuro : Uebertretung → Nat
 /-- § 13 Abs 4: Der Versuch ist strafbar (für jede Übertretung). -/
 def versuchStrafbar (_ : Uebertretung) : Bool := true
 
-/-- Ausgewiesen (folgt aus der Definition): die drei Höchstbeträge, und dass der Betrieb ohne Bewilligung nie milder bestraft wird
-    als eine andere Übertretung. Rechenbeispiel: Wer eine Gruppe über der Höchstzahl führt, riskiert bis zu 3000 Euro, wer ohne
+/-- Ausgewiesen (folgt aus der Definition): die Höchstbeträge (auch der verspäteten Meldung), und dass der Betrieb ohne Bewilligung
+    nie milder, die Verletzung der Elternrechte nie schwerer bestraft wird als eine andere Übertretung. Rechenbeispiel: Wer eine Gruppe über der Höchstzahl führt, riskiert bis zu 3000 Euro, wer ohne
     Bewilligung betreibt, bis zu 5000 Euro. -/
 theorem strafen_grenzen :
     hoechststrafeEuro .betriebOhneBewilligung = 5000 ∧ hoechststrafeEuro .hoechstzahlUeberschritten = 3000 ∧
+    hoechststrafeEuro .meldepflichtVersaeumt = 3000 ∧
     hoechststrafeEuro .elternpflichtVerletzt = 500 ∧ (∀ u, hoechststrafeEuro u ≤ hoechststrafeEuro .betriebOhneBewilligung) ∧
+    (∀ u, hoechststrafeEuro .elternpflichtVerletzt ≤ hoechststrafeEuro u) ∧
     (∀ u, versuchStrafbar u = true) := by
-  refine ⟨rfl, rfl, rfl, fun u => ?_, fun _ => rfl⟩
-  cases u <;> decide
+  refine ⟨rfl, rfl, rfl, rfl, fun u => ?_, fun u => ?_, fun _ => rfl⟩ <;> cases u <;> decide
 
 /-! ## Anerkennung von Ausbildungen (§ 14 Abs 2 Z 1 und Abs 3) -/
 
@@ -276,8 +279,9 @@ theorem strafen_grenzen :
 def z1Erfasst (zumErwerb zurEntscheidung : Bool) : Wertung :=
   if zumErwerb then .ja else if zurEntscheidung then .offen else .nein
 
-/-- **Rechtsprechungssatz (VwGH Ra 2022/10/0174, Rechtssatz):** War der Staat zum Zeitpunkt des Erwerbs Vertragsstaat, ist die
-    Ausbildung erfasst, auch wenn er es zum Zeitpunkt der Entscheidung nicht mehr ist. -/
+/-- **Rechtsprechungssatz (VwGH Ra 2022/10/0174, Rechtssatz; ausgewiesen: der Satz entfaltet den ersten Zweig von `z1Erfasst`):**
+    War der Staat zum Zeitpunkt des Erwerbs Vertragsstaat, ist die Ausbildung erfasst, auch wenn er es zum Zeitpunkt der
+    Entscheidung nicht mehr ist. -/
 theorem z1_unabhaengig_vom_entscheidungszeitpunkt (e : Bool) : z1Erfasst true e = .ja := by
   simp [z1Erfasst]
 

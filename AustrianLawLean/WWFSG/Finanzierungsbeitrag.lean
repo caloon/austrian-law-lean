@@ -62,7 +62,7 @@ Treffer (VGW-241/070/14242/2015/VOR vom 26. 8. 2016; nach den Normen zur Wohnbei
 * **Das Land bekommt zuerst** (`aufteilen_summe`, `aufteilen_mieter`): Von der Rückzahlung geht die Aushaftung des
   Eigenmittelersatzdarlehens ans Land, der Rest an die Mieterin oder den Mieter; übersteigt die Aushaftung die Rückzahlung, bleibt
   der Rest des Darlehens offen (`aufteilen_rest`).
-* **Gemeinnützige Bauvereinigung: kein Anspruch nach Abs 2** (`anspruch_wgg`): Gilt das Wohnungsgemeinnützigkeitsgesetz, kennt
+* **Gemeinnützige Bauvereinigung: kein Anspruch nach Abs 2** (`anspruch_wgg`, ausgewiesen: entfaltet `anspruch`): Gilt das Wohnungsgemeinnützigkeitsgesetz, kennt
   Abs 2 bis 4 keinen Anspruch; das Ergebnis ist „nicht nach Abs 2“, nicht „null Euro“.
 
 **Lesarten und Annahmen:** (1) *Lesart:* „vermindert um 1 vH pro Jahr“ bedeutet 1 vH des geleisteten Finanzierungsbeitrags je
@@ -181,7 +181,7 @@ theorem rueckzahlung_beispiele :
     rueckzahlung 2000000 100 = 0 ∧
     rueckzahlung 3333 7 = 3100 := by decide
 
-/-- **Satz (Wohnungsgemeinnützigkeit):** Bei einem Förderungswerber nach dem Wohnungsgemeinnützigkeitsgesetz gibt es nach Abs 2
+/-- **Satz (Wohnungsgemeinnützigkeit; ausgewiesen: entfaltet die Definition von `anspruch`):** Bei einem Förderungswerber nach dem Wohnungsgemeinnützigkeitsgesetz gibt es nach Abs 2
     keinen Anspruch (und nicht „0 Euro“); sonst den Rückzahlungsbetrag. -/
 theorem anspruch_wgg (b j : Nat) : anspruch true b j = .keinNachAbs2 ∧ anspruch false b j = .betrag (rueckzahlung b j) :=
   ⟨rfl, rfl⟩

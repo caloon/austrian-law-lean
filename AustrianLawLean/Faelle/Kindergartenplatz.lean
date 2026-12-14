@@ -35,7 +35,9 @@ Was ist zulässig?
   bis 31. August 2026 zulässig, die Behörde hat nichts zu untersagen. Weil aber in zwei von vier Gruppen schon so besetzt ist (die
   Hälfte), ist eine weitere Anzeige für die dritte Gruppe nach § 3b Abs 6 nicht mehr zulässig.
 * **Elternabend (`fall_elternabend`):** Sechs von 24 Kindern sind genau ein Viertel; die Leiterin muss einberufen, der Termin liegt
-  in den nächsten drei Betriebswochen. Unterbleibt es, droht dem Träger eine Geldstrafe bis zu 500 Euro (§ 13 Abs 3).
+  in den nächsten drei Betriebswochen (§ 4 Abs 4 nennt die Leiterin, nicht den Träger). § 13 Abs 3 droht dem Träger eine Geldstrafe bis
+  zu 500 Euro an, wenn er „den ihr/ihm in § 4 auferlegten Verpflichtungen“ nicht nachkommt; ob und wie das die Pflicht der Leiterin aus
+  Abs 4 erfasst, sagt der Wortlaut nicht (offen, nicht modelliert).
 
 ## Verwendete Normen
 
@@ -80,10 +82,11 @@ theorem fall_leitung :
 theorem fall_personal :
     Personal.untersagungsPflicht .elementar Personal.nurAssistenz = false ∧
     Personal.kindergartenjahrEnde ⟨2026, 6, 15⟩ = ⟨2026, 8, 31⟩ ∧
-    Personal.weitereAnzeigeZulaessig 4 2 false = false ∧ Personal.weitereAnzeigeZulaessig 4 1 false = true := by
+    Personal.weitereAnzeigeZulaessig 4 2 false = some false ∧ Personal.weitereAnzeigeZulaessig 4 1 false = some true := by
   decide
 
-/-- Sechs von 24 Kindern sind ein Viertel: Der Elternabend ist einzuberufen; die Strafe bei Verletzung ist höchstens 500 Euro. -/
+/-- Sechs von 24 Kindern sind ein Viertel: Der Elternabend ist einzuberufen. Der Höchstbetrag 500 Euro ist der des § 13 Abs 3
+    (Pflichten des Trägers nach § 4); dass er auch bei Verletzung der Pflicht der Leiterin nach Abs 4 gilt, ist hier nicht entschieden. -/
 theorem fall_elternabend :
     Betrieb.elternabendPflicht 24 6 = true ∧ Betrieb.elternabendPflicht 24 5 = false ∧ Betrieb.elternabendRechtzeitig 3 = true ∧
     Betrieb.hoechststrafeEuro .elternpflichtVerletzt = 500 := by

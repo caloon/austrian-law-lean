@@ -87,7 +87,7 @@ und 19 keinen Treffer, bei der Justiz keinen. Zu den hier modellierten Regeln ha
   offen sind; keine Entscheidung einer Wertung macht ein entschiedenes Ergebnis anders.
 * **Acht Wochen sind 56 Tage** (`rueckzahlung_grenze`): Am 56. Tag nach der Räumung ist die Rückzahlung noch rechtzeitig, am
   57. nicht mehr (Lesart zur Fristberechnung, siehe unten).
-* **Insolvenz schließt aus und macht fällig** (`insolvenz_schliesst_aus`, `insolvenz_macht_faellig`): Ein offenes
+* **Insolvenz schließt aus und macht fällig** (`insolvenz_schliesst_aus`, ausgewiesen: entfaltet `voraussetzung`; `insolvenz_macht_faellig`): Ein offenes
   Insolvenzverfahren schließt eine Gewährung aus (Abs 1a) und macht ein bestehendes Darlehen fällig (§ 19 Abs 1 Z 6).
 
 **Lesarten und Annahmen:** (1) *Lesart:* Fristen nach Jahren, Monaten und Wochen enden an dem Tag, der dem Anfangstag
@@ -97,7 +97,7 @@ Fertigstellungsanzeige liegt. Ob „Ende des 25. Jahres“ so zu lesen ist, ist 
 Eigenmittel und die Berechnungsgrundlage in Abs 4 sind Beträge in Cent, die Rundung ist abgerundet. (3) *Annahme:* Die
 Jungfamilie (§ 2 Z 12) ist eine Tatsache (Eingabe), nicht modelliert. (4) *Lesart:* In Abs 3 zählen die „erste im gemeinsamen
 Haushalt lebende Person“ und „jede weitere“ zusätzlich zur ersten Person (also 70 m² bei zwei Personen); eine Haushaltsgröße 0
-wird wie eine Person behandelt. (5) Die Zinsen nach Abs 3 stehen als Jahresbetrag (`jahreszinsen`), abgerundet auf einen Cent; die Zählung der Tage
+wird wie eine Person behandelt. (5) Die Zinsen nach § 19 Abs 3 stehen als Jahresbetrag (`jahreszinsen`), abgerundet auf einen Cent; die Zählung der Tage
 innerhalb eines Jahres und die Zinseszinsen sind nicht modelliert.
 
 ## Nicht modelliert
@@ -162,7 +162,7 @@ theorem voraussetzung_monoton (insolvenz : Bool) :
   · cases insolvenz <;> simp [voraussetzung]
   · right; rfl
 
-/-- **Satz (Insolvenz schließt aus):** Bei offenem Insolvenzverfahren wird kein Eigenmittelersatzdarlehen gewährt, gleich, wie die
+/-- **Satz (Insolvenz schließt aus; ausgewiesen: entfaltet den Insolvenz-Zweig von `voraussetzung`):** Bei offenem Insolvenzverfahren wird kein Eigenmittelersatzdarlehen gewährt, gleich, wie die
     Zumutbarkeit ausfällt. -/
 theorem insolvenz_schliesst_aus (w : Wertung) : voraussetzung true w = .ausgeschlossenInsolvenz := by
   cases w <;> rfl

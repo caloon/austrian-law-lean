@@ -260,9 +260,9 @@ theorem aufnahme_grenzen :
     aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ .offen = .offen ∧
     aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ .ja = .zulaessig ∧
     aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ .nein = .unzulaessig ∧
-    aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 14⟩ .ja = .unzulaessig ∧
-    aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 11, 15⟩ .nein = .zulaessig := by
-  decide
+    (∀ w : Wertung, aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 14⟩ w = .unzulaessig) ∧
+    (∀ w : Wertung, aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 11, 15⟩ w = .zulaessig) := by
+  refine ⟨by decide, by decide, by decide, fun w => ?_, fun w => ?_⟩ <;> cases w <;> decide
 
 /-- **Satz (der offene Ausgang kommt nur aus der Frühaufnahme):** Ist die Aufnahme offen, ist die Wertung offen, das Alter passt
     nicht nach § 3 Abs 1 Z 1 und die Frühaufnahme nach Z 3 ist möglich (bewiesen für jede Gruppenart und alle Daten). -/
@@ -279,7 +279,7 @@ theorem aufnahme_offen_nur_frueh (art : Gruppenart) (geb stichtag : Datum) (w : 
       cases w <;> simp_all [entscheide]
 
 /-- Beispiel zu `aufnahme_offen_nur_frueh`: Steht das Ergebnis aus dem Alter fest, ist es für jede Wertung dasselbe (ein
-    zweijähriges Kind passt immer für lit a, ein fünfjähriges nie). -/
+    zweijähriges Kind passt immer für lit a, ein sechsjähriges nie). -/
 theorem aufnahme_alter_geht_vor :
     (∀ w : Wertung, aufnahme .kleinkind ⟨2024, 6, 1⟩ ⟨2026, 9, 1⟩ w = .zulaessig) ∧
     (∀ w : Wertung, aufnahme .kleinkind ⟨2020, 6, 1⟩ ⟨2026, 9, 1⟩ w = .unzulaessig) := by

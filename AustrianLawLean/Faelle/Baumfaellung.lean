@@ -71,8 +71,8 @@ theorem fall_ersatz :
 /-- Neun gefordert, fünf gepflanzt: vier fehlen; Ausgleichsabgabe 20.000 Euro (Fassung bis 31. 12. 2026) oder
     20.920 Euro (ab 1. 1. 2027), in Cent. -/
 theorem fall_abgabe :
-    Bewilligung.abgabe (Bewilligung.einheitssatz ⟨2026, 3, 20⟩) 9 5 = 2000000 ∧
-    Bewilligung.abgabe (Bewilligung.einheitssatz ⟨2027, 1, 1⟩) 9 5 = 2092000 := by
+    (Bewilligung.einheitssatz ⟨2026, 3, 20⟩).map (Bewilligung.abgabe · 9 5) = some 2000000 ∧
+    (Bewilligung.einheitssatz ⟨2027, 1, 1⟩).map (Bewilligung.abgabe · 9 5) = some 2092000 := by
   decide
 
 /-- Am 12. März 2026 ist die am 10. März 2026 rechtskräftig gewordene Bewilligung zulässig (Lage), aber die Baubeginnsanzeige

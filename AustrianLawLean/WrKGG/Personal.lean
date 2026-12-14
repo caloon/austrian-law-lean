@@ -64,11 +64,12 @@ Modelle dieser Datei sind Gesetzeswortlaut; wo er nicht ausrechnet, was gemeint 
   `fortbildung_grenze`):** Für jede der vier Stellen und jede Vorerfahrung verlangt § 3b Abs 2 und 3 beides; 16 Einheiten genügen,
   15 nicht.
 * **Eine Assistenzpädagogin braucht nur die 16 Einheiten (`assistenz_genuegt`):** Wer nach § 3 Abs 2 Z 7 ausgebildet ist, kann
-  an Stelle einer Elementar- oder Hortpädagogin eingesetzt werden, an Stelle einer inklusiven Fachkraft nicht (Z 2 und 4 verlangen
-  die Ausbildung zur Elementar- bzw. Hortpädagogin).
+  an Stelle einer Elementar- oder Hortpädagogin eingesetzt werden (`assistenz_genuegt`). An Stelle einer inklusiven
+  Fachkraft genügt sie nicht (Z 2 und 4 verlangen die Ausbildung zur Elementar- bzw. Hortpädagogin); das zeigt das Beispiel
+  `nurAssistenz_beispiel` (nur Assistenzausbildung und 16 Einheiten), nicht ein allgemeiner Satz.
 * **Die Zwölfmonatsgrenze ist scharf (`erfahrung_grenze`):** 12 Monate Erfahrung in einer Gruppe genügen, 11 nicht (für die
   Stelle der Elementarpädagogin: Erfahrung mit Kindern bis zum Beginn der Schulpflicht; für die Hortpädagogin mit schulpflichtigen).
-* **Das Ende des Einsatzes liegt immer am 31. August (`einsatzEnde_august`, `einsatzEnde_grenze`):** Wer am 31. August 2026
+* **Das Ende des Einsatzes liegt immer am 31. August (`einsatzEnde_august`, ausgewiesen: entfaltet die Definition; `einsatzEnde_grenze`):** Wer am 31. August 2026
   angezeigt wird, darf bis 31. August 2026 eingesetzt werden, wer am 1. September 2026 angezeigt wird, bis 31. August 2027;
   nie vor dem Tag der Anzeige (`einsatzEnde_nach_anzeige`).
 * **Die Hälfte-Regel beginnt bei genau der Hälfte (`weitereAnzeige_grenzen`):** Bei zehn Gruppen ist die fünfte Gruppe mit nicht
@@ -157,18 +158,20 @@ theorem leiter_monoton_exakt (a : LeiterAngaben) :
 
 /-- Beide Seiten der Grenzen, jeder Ausgang: Fachkraft mit 60 Monaten Erfahrung: 100 Einheiten geeignet, 99 mit Wertung `ja`
     und 12 Monaten berufsbegleitend, mit Wertung `nein` ungeeignet, mit offener Wertung offen; mit 13 Monaten oder mit 49
-    Einheiten ungeeignet, gleich wie die Wertung ausgeht; 59 Monate Erfahrung nie geeignet. -/
+    Einheiten ungeeignet, gleich wie die Wertung ausgeht; mit 59 Monaten Erfahrung (bei 100 Einheiten) nie geeignet, ebenso
+    ohne Fachausbildung (gleich wie die Wertung ausgeht). -/
 theorem leiter_grenzen :
     leiterStand ⟨true, 60, 100, 36⟩ .nein = .geeignet ∧
     leiterStand ⟨true, 60, 99, 12⟩ .ja = .berufsbegleitendLaufend ∧
     leiterStand ⟨true, 60, 99, 12⟩ .nein = .ungeeignet ∧
     leiterStand ⟨true, 60, 99, 12⟩ .offen = .offen ∧
-    leiterStand ⟨true, 60, 99, 13⟩ .ja = .ungeeignet ∧
-    leiterStand ⟨true, 60, 49, 1⟩ .ja = .ungeeignet ∧
+    (∀ w : Wertung, leiterStand ⟨true, 60, 99, 13⟩ w = .ungeeignet) ∧
+    (∀ w : Wertung, leiterStand ⟨true, 60, 49, 1⟩ w = .ungeeignet) ∧
     leiterStand ⟨true, 60, 50, 1⟩ .ja = .berufsbegleitendLaufend ∧
-    leiterStand ⟨true, 59, 100, 1⟩ .ja = .ungeeignet ∧
-    leiterStand ⟨false, 120, 100, 1⟩ .ja = .ungeeignet := by
-  decide
+    (∀ w : Wertung, leiterStand ⟨true, 59, 100, 1⟩ w = .ungeeignet) ∧
+    (∀ w : Wertung, leiterStand ⟨false, 120, 100, 1⟩ w = .ungeeignet) := by
+  refine ⟨by decide, by decide, by decide, by decide, fun w => ?_, fun w => ?_, by decide, fun w => ?_, fun w => ?_⟩ <;>
+    cases w <;> decide
 
 /-- § 3a Abs 2: Jährliche Fortbildung der Leitung im Ausmaß von mindestens 8 Unterrichtseinheiten. -/
 def leiterFortbildungOk (unterrichtseinheiten : Nat) : Bool := decide (8 ≤ unterrichtseinheiten)
@@ -302,7 +305,8 @@ theorem untersagungsfrist_beispiel :
 def kindergartenjahrEnde (anzeige : Datum) : Datum :=
   if 9 ≤ anzeige.monat then ⟨anzeige.jahr + 1, 8, 31⟩ else ⟨anzeige.jahr, 8, 31⟩
 
-/-- **Satz (Ende immer am 31. August):** Das Ende ist immer ein 31. August. -/
+/-- **Satz (Ende immer am 31. August; ausgewiesen: entfaltet die Definition von `kindergartenjahrEnde`):** Das Ende ist immer
+    ein 31. August. -/
 theorem einsatzEnde_august (d : Datum) : (kindergartenjahrEnde d).monat = 8 ∧ (kindergartenjahrEnde d).tag = 31 := by
   unfold kindergartenjahrEnde
   split <;> simp
@@ -321,17 +325,18 @@ theorem einsatzEnde_grenze :
   decide
 
 /-- § 3b Abs 6: Ist eine weitere Anzeige noch zulässig? Nein, wenn schon in der Hälfte aller Gruppen (Lesart 4: in mindestens der
-    Hälfte) nicht entsprechend ausgebildetes Personal eingesetzt ist; für Sonderformgruppen (Lesart 5) gilt das nicht. -/
-def weitereAnzeigeZulaessig (gruppenGesamt gruppenBetroffen : Nat) (sonderform : Bool) : Bool :=
-  sonderform || decide (2 * gruppenBetroffen < gruppenGesamt)
+    Hälfte) nicht entsprechend ausgebildetes Personal eingesetzt ist; für Sonderformgruppen (Lesart 5) gilt das nicht. Ein Kindergarten
+    ohne Gruppen ist vom Wortlaut nicht geregelt: `none`. -/
+def weitereAnzeigeZulaessig (gruppenGesamt gruppenBetroffen : Nat) (sonderform : Bool) : Option Bool :=
+  if gruppenGesamt = 0 then none else some (sonderform || decide (2 * gruppenBetroffen < gruppenGesamt))
 
 /-- Beide Seiten der Hälfte-Regel: bei zehn Gruppen mit vier betroffenen noch zulässig, mit fünf nicht mehr; bei drei Gruppen mit
-    einer betroffenen zulässig, mit zwei nicht (zwei von drei sind mehr als die Hälfte); Sonderform immer zulässig (auch in einem
-    Randfall mit null Gruppen, den der Wortlaut nicht regelt). -/
+    einer betroffenen zulässig, mit zwei nicht (zwei von drei sind mehr als die Hälfte); Sonderform immer zulässig; ohne Gruppen
+    liefert das Modell `none`. -/
 theorem weitereAnzeige_grenzen :
-    weitereAnzeigeZulaessig 10 4 false = true ∧ weitereAnzeigeZulaessig 10 5 false = false ∧
-    weitereAnzeigeZulaessig 3 1 false = true ∧ weitereAnzeigeZulaessig 3 2 false = false ∧
-    weitereAnzeigeZulaessig 10 10 true = true := by
+    weitereAnzeigeZulaessig 10 4 false = some true ∧ weitereAnzeigeZulaessig 10 5 false = some false ∧
+    weitereAnzeigeZulaessig 3 1 false = some true ∧ weitereAnzeigeZulaessig 3 2 false = some false ∧
+    weitereAnzeigeZulaessig 10 10 true = some true ∧ weitereAnzeigeZulaessig 0 0 true = none := by
   decide
 
 /-- § 3b Abs 7: Darf eine Gruppe, die bisher `bisherInFolge` Kindergartenjahre in Folge mit nicht entsprechend ausgebildetem Personal

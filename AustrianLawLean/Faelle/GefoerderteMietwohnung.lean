@@ -45,6 +45,8 @@ Ob die Bauträgerin gemeinnützig ist (§ 69 Abs 5; im Fall angenommen: nein, `w
 und der Rückzahlungsraten (§ 19a), die Gleichsetzung von Benützungsbewilligung und Fertigstellungsanzeige, der Anspruch gegen
 den nachfolgenden Mieter im Einzelnen.
 
+Bewerbung und Einzug liegen im Jahr 2014; die Module bilden die Fassung ab 1. Jänner 2025 (LGBl. Nr. 42/2024) ab, und diese wird auch für den Einzug 2014 zugrunde gelegt. Die verwendeten Grundbeträge galten schon vor 2006; ob frühere Fassungen im Einzelnen anders lauteten, ist nicht geprüft.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

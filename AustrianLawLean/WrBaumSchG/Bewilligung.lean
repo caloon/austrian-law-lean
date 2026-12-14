@@ -83,7 +83,7 @@ gekennzeichnet.
 * **Der Einheitssatz hat zwei Fassungen (`einheitssatz_wechsel`):** 5.000 Euro bis 31. 12. 2026, 5.230 Euro ab
   1. 1. 2027 (zwei RIS-Dokumente). Das Modell wendet auf einen Stichtag den Wortlaut dieses Tages an; ob der
   Bescheid mit einem anderen Betrag zu rechnen ist, hängt von der Kundmachung (Abs 3c) und dem Bescheid ab.
-* **Die Valorisierung rundet zweimal (`aufrunden10_*`, `valorisiert_beispiel`):** Der Betrag in Cent wird auf zwei
+* **Die Valorisierung rundet zweimal (`aufrunden10_eigenschaften`, `valorisiert_beispiel`):** Der Betrag in Cent wird auf zwei
   Dezimalstellen (ganze Cent) abgeschnitten und auf volle 10 Cent aufgerundet (Lesart).
 * **Der Schwellenwert gilt für beide Richtungen und ist inklusive (`schwelle_grenze`):** Bei einem Index von 1.000
   genügen 1.030 (+3 %) oder 970 (−3 %), nicht 1.029 oder 971.
@@ -185,11 +185,13 @@ instance : Verfeinerbar Gruende :=
 def innerhalbZwanzigProzent (entfernt gesamt : Nat) : Bool := decide (100 * entfernt ≤ 20 * gesamt)
 
 /-- Befund: Jeder Grund allein gibt den Anspruch, auch wenn alle anderen offen sind. -/
-theorem ein_grund_genuegt (g : Gruende) (h : g.z4 = .ja) : anspruch g = .anspruch := by
+theorem ein_grund_genuegt (g : Gruende)
+    (h : g.z1 = .ja ∨ g.z2 = .ja ∨ g.z3 = .ja ∨ g.z4 = .ja ∨ g.z5 = .ja ∨ g.z6 = .ja) :
+    anspruch g = .anspruch := by
   obtain ⟨a, b, c, d, e, f⟩ := g
   simp only at h
-  subst h
-  cases a <;> cases b <;> cases c <;> cases e <;> cases f <;> decide
+  revert h
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
 
 /-- Befund: `anspruch` ist monoton: Wer einen offenen Grund entscheidet, ändert kein entschiedenes Ergebnis
     (Schnittstelle `WertungSchnittstelle.Monoton`). -/
@@ -254,8 +256,9 @@ def nachAbs2a (n : Nat) : Nat := n / 2 + n % 2
 /-- Befund: Bei Z 4 und Z 5 ist die Zahl der Ersatzbäume die Zahl der angefangenen 15 cm: Ein Baum mit Umfang `u ≥ 1` braucht
     `n` Ersatzbäume mit `15 · (n − 1) < u ≤ 15 · n`. -/
 theorem ersatz_angefangene_15 (u : Nat) (hu : 1 ≤ u) :
-    ∃ n, ersatz .z4 u = .genau n ∧ 15 * n - 15 < u ∧ u ≤ 15 * n := by
-  refine ⟨(u + 14) / 15, rfl, ?_, ?_⟩ <;> omega
+    (∃ n, ersatz .z4 u = .genau n ∧ 15 * n - 15 < u ∧ u ≤ 15 * n) ∧
+    (∃ n, ersatz .z5 u = .genau n ∧ 15 * n - 15 < u ∧ u ≤ 15 * n) := by
+  exact ⟨⟨(u + 14) / 15, rfl, by omega, by omega⟩, ⟨(u + 14) / 15, rfl, by omega, by omega⟩⟩
 
 /-- Befund: Genau auf der Grenze: 15 cm einen Ersatzbaum, 16 cm zwei; 30 cm zwei, 31 cm drei; die Schutzgrenze von 40 cm
     verlangt drei. -/
@@ -270,10 +273,11 @@ theorem ersatz_z4_wie_gemeindeabg (u : Nat) :
 
 /-- Befund: Ab 1 cm Stammumfang verlangt das Verhältnis 1:1 (Z 1, 3, 6) nie mehr Ersatzbäume als die Staffel (Z 4, 5). -/
 theorem z1_nie_mehr_als_z4 (u : Nat) (hu : 1 ≤ u) :
-    (ersatz .z1 u).hoechstzahl ≤ (ersatz .z4 u).hoechstzahl ∧
-    (ersatz .z6 u).hoechstzahl ≤ (ersatz .z4 u).hoechstzahl := by
-  simp [ersatz, Ersatz.hoechstzahl]
-  omega
+    (∀ g, g = .z1 ∨ g = .z3 ∨ g = .z6 → ∀ h, h = .z4 ∨ h = .z5 →
+      (ersatz g u).hoechstzahl ≤ (ersatz h u).hoechstzahl) := by
+  intro g hg h hh
+  rcases hg with rfl | rfl | rfl <;> rcases hh with rfl | rfl <;>
+    simp [ersatz, Ersatz.hoechstzahl] <;> omega
 
 /-- Befund: Die Staffel wächst mit dem Umfang. -/
 theorem ersatz_monoton (u v : Nat) (h : u ≤ v) :
@@ -297,9 +301,12 @@ theorem abs2a_beispiel_und_grenze :
 /-! ## § 9: Ausgleichsabgabe -/
 
 /-- § 9 Abs 3: Einheitssatz in Cent nach dem Wortlaut der am Stichtag geltenden Fassung: 5.000 Euro bis zum 31. 12. 2026
-    (`LWI40016883`), 5.230 Euro ab 1. 1. 2027 (`LWI40018471`). Spätere Valorisierungen (Abs 3a, 3b) sind nicht enthalten. -/
-def einheitssatz (stichtag : Datum) : Nat :=
-  if Datum.lt stichtag ⟨2027, 1, 1⟩ then 500000 else 523000
+    (`LWI40016883`, Fassung LGBl. Nr. 19/2024, in Kraft ab 15. 1. 2024), 5.230 Euro ab 1. 1. 2027 (`LWI40018471`). Für Stichtage vor
+    dem 15. 1. 2024 ist die damalige Fassung nicht modelliert: `none` (nicht „5.000 Euro“). Spätere Valorisierungen (Abs 3a, 3b) sind
+    nicht enthalten. -/
+def einheitssatz (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag ⟨2024, 1, 15⟩ then none
+  else if Datum.lt stichtag ⟨2027, 1, 1⟩ then some 500000 else some 523000
 
 /-- § 9 Abs 3: Ausgleichsabgabe in Cent: Einheitssatz mal Zahl der Bäume, um die die Ersatzpflanzungen hinter der
     geforderten Zahl zurückbleiben. -/
@@ -307,7 +314,8 @@ def abgabe (satz gefordert gepflanzt : Nat) : Nat := satz * (gefordert - gepflan
 
 /-- Befund: Die Fassungen wechseln mit dem 1. 1. 2027: Am 31. 12. 2026 gelten 5.000 Euro, am 1. 1. 2027 5.230 Euro. -/
 theorem einheitssatz_wechsel :
-    einheitssatz ⟨2026, 12, 31⟩ = 500000 ∧ einheitssatz ⟨2027, 1, 1⟩ = 523000 := by
+    einheitssatz ⟨2026, 12, 31⟩ = some 500000 ∧ einheitssatz ⟨2027, 1, 1⟩ = some 523000 ∧
+    einheitssatz ⟨2024, 1, 14⟩ = none ∧ einheitssatz ⟨2024, 1, 15⟩ = some 500000 := by
   decide
 
 /-- Befund: Der Betrag wächst mit der Zahl der geforderten Bäume. -/
@@ -326,7 +334,8 @@ theorem abgabe_null_bei_voller_ersatzpflanzung (satz g p : Nat) (h : g ≤ p) : 
   simp [Nat.sub_eq_zero_of_le h]
 
 /-- Beispiel: Ein Baum mit 80 cm Umfang (Z 4) braucht 6 Ersatzbäume; fehlen 2, kostet das 2 mal 5.230 Euro ab 2027. -/
-example : abgabe (einheitssatz ⟨2027, 3, 1⟩) 6 4 = 1046000 ∧ abgabe (einheitssatz ⟨2026, 3, 1⟩) 6 4 = 1000000 := by
+example : (einheitssatz ⟨2027, 3, 1⟩).map (abgabe · 6 4) = some 1046000 ∧
+    (einheitssatz ⟨2026, 3, 1⟩).map (abgabe · 6 4) = some 1000000 := by
   decide
 
 /-- § 9 Abs 3a: Ist die Änderung des Index zwischen Basis `alt` und Stichtag-Wert `neu` mindestens 3 % (Erhöhung oder
@@ -416,7 +425,8 @@ theorem ersatz_erfuellt_grenze :
     ersatzStand ⟨2026, 4, 1⟩ ⟨2030, 1, 1⟩ true = .nochmaligVorzuschreiben := by
   decide
 
-/-- § 9 Abs 5 Satz 2: Erstattung nach Verzicht spätestens bis zum Ablauf des Kalenderjahres, das auf den Verzicht folgt. -/
+/-- § 9 Abs 5 Satz 2: Erstattung nach Verzicht spätestens bis zum Ablauf des Kalenderjahres, das auf den Verzicht folgt.
+    Das Modell prüft nur die Obergrenze; dass der Antrag nicht vor dem Verzicht liegt, setzt es voraus (Eingabe, nicht geprüft). -/
 def erstattungRechtzeitig (verzicht geltendGemacht : Datum) : Bool := decide (geltendGemacht.jahr ≤ verzicht.jahr + 1)
 
 /-- Befund: Bei Verzicht im Jahr 2026 ist der Antrag am 31. 12. 2027 rechtzeitig, am 1. 1. 2028 nicht. -/

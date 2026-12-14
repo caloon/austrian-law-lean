@@ -5,7 +5,7 @@ import AustrianLawLean.WrWettG.Spielerschutz
 # Fall 6.24: Ein Wettlokal-Netz in Wien: Bankgarantie, Bewilligung, Zuverlässigkeit und Kundschaft (fiktiver Fall)
 
 **Dieser Fall ist erfunden.** Unternehmen, Personen und Zahlen sind angenommen; es gibt keine Aktenzahl und keinen Bescheid dazu. Er zeigt nur,
-wie `WrWettG.Bewilligung` (§§ 6, 11, 12 Wiener Wettengesetz) und `WrWettG.Spielerschutz` (§§ 19, 21d, 25) an einem Sachverhalt zusammenspielen.
+wie `WrWettG.Bewilligung` (§§ 2, 3, 6, 11, 12 Wiener Wettengesetz) und `WrWettG.Spielerschutz` (§§ 19, 21d, 25) an einem Sachverhalt zusammenspielen.
 
 ## Sachverhalt
 
@@ -35,7 +35,7 @@ Ist eine Handicapwette während des Spiels erlaubt?
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 13. Dezember 2026. Der Wortlaut steht in den importierten Modulen: Wiener Wettengesetz §§ 6, 11, 12, 19, 21d, 25.
+RIS, geltende Fassung am 13. Dezember 2026. Der Wortlaut steht in den importierten Modulen: Wiener Wettengesetz §§ 2, 3, 6, 11, 12, 19, 21d, 25.
 
 ## Nicht modelliert
 

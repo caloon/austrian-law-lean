@@ -115,7 +115,8 @@ inductive Zustaendig where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 1 und Abs 2 Z 3: Wer ohne vorherige Bewilligung `anzahl` Bäume entfernt: bei mehr als 20 das Gericht, sonst
-    (Z 3) der Magistrat. Nur für die Entfernung ohne Bewilligung (Annahme: keine andere gerichtlich strafbare Handlung liegt vor, Abs 2). -/
+    (Z 3) der Magistrat. Nur für die Entfernung ohne Bewilligung (Annahme: keine andere gerichtlich strafbare Handlung liegt vor, Abs 2).
+    Vorbedingung: mindestens ein Baum (`1 ≤ anzahl`); bei `0` liegt keine Übertretung vor, der Wert `.magistrat` sagt dann nichts. -/
 def zustaendigBeiEntfernung (anzahl : Nat) : Zustaendig :=
   if 20 < anzahl then .gericht else .magistrat
 
@@ -124,25 +125,30 @@ theorem gericht_grenze :
     zustaendigBeiEntfernung 20 = .magistrat ∧ zustaendigBeiEntfernung 21 = .gericht := by
   decide
 
-/-- Befund: Rahmen der Z 3: 1.000 bis 70.000 Euro, sechs Wochen Ersatzfreiheitsstrafe. -/
+/-- Befund (ausgewiesen: entfaltet die Definition von `rahmen`): Rahmen der Z 3: 1.000 bis 70.000 Euro, sechs Wochen Ersatzfreiheitsstrafe. -/
 theorem rahmen_z3 : rahmen .entfernungOhneBewilligung = ⟨100000, 7000000, 6⟩ := by decide
 
-/-- Befund: Rahmen der Z 5: bis 12.000 Euro, zwei Wochen Ersatzfreiheitsstrafe. -/
+/-- Befund (ausgewiesen: entfaltet die Definition von `rahmen`): Rahmen der Z 5: bis 12.000 Euro, zwei Wochen Ersatzfreiheitsstrafe. -/
 theorem rahmen_z5 : rahmen .anzeigepflicht = ⟨0, 1200000, 2⟩ := by decide
 
-/-- Befund: Jede Strafe der Z 1 bis 4 liegt, wenn zulässig, nie unter 1.000 und nie über 70.000 Euro, und beidseitig an der
-    Grenze: 99.999 Cent nicht, 100.000 Cent ja; 7.000.000 Cent ja, 7.000.001 nicht. -/
+/-- Befund: Jede Strafe der Z 1 bis 4 liegt, wenn zulässig, nie unter 1.000 und nie über 70.000 Euro (allgemein, für jede
+    schwere Übertretung), und beidseitig an der Grenze (für `.verbotenerEingriff`): 99.999 Cent nicht, 100.000 Cent ja;
+    7.000.000 Cent ja, 7.000.001 nicht. -/
 theorem zulaessig_schwer_grenzen :
+    (∀ (u : Uebertretung) (c : Nat), u.schwer = true → zulaessig u c = true → 100000 ≤ c ∧ c ≤ 7000000) ∧
     zulaessig .verbotenerEingriff 99999 = false ∧ zulaessig .verbotenerEingriff 100000 = true ∧
     zulaessig .verbotenerEingriff 7000000 = true ∧ zulaessig .verbotenerEingriff 7000001 = false := by
-  decide
+  refine ⟨?_, by decide, by decide, by decide, by decide⟩
+  intro u c hu h
+  simp [zulaessig, rahmen, hu] at h
+  omega
 
 /-- Befund: Bei Z 5 bis 8 sind 12.000 Euro zulässig, 12.000,01 Euro nicht. -/
 theorem zulaessig_leicht_grenzen :
     zulaessig .zutrittAuskunft 1200000 = true ∧ zulaessig .zutrittAuskunft 1200001 = false := by
   decide
 
-/-- Befund: Der Rahmen der schwereren Gruppe reicht in jedem Fall höher als der der leichteren, und die Ersatzfreiheitsstrafe
+/-- Befund (ausgewiesen: entfaltet die Fallunterscheidung und die Konstanten von `rahmen`): Der Rahmen der schwereren Gruppe reicht in jedem Fall höher als der der leichteren, und die Ersatzfreiheitsstrafe
     ist länger. -/
 theorem schwer_hoeher (u v : Uebertretung) (hu : u.schwer = true) (hv : v.schwer = false) :
     (rahmen v).hoechst < (rahmen u).hoechst ∧ (rahmen v).ersatzfreiheitWochen < (rahmen u).ersatzfreiheitWochen := by
@@ -156,7 +162,7 @@ theorem schwer_hoeher (u v : Uebertretung) (hu : u.schwer = true) (hv : v.schwer
 def verjaehrungBeginn (_entfernung : Grundlagen.Datum) (ersatzpflanzung : Option Grundlagen.Datum) :
     Option Grundlagen.Datum := ersatzpflanzung
 
-/-- Befund: Ohne Ersatzpflanzung läuft die Verjährung nicht; mit Ersatzpflanzung beginnt sie an deren Tag, nicht am Tag der
+/-- Befund (ausgewiesen: das Beispiel entfaltet die Definition von `verjaehrungBeginn`): Ohne Ersatzpflanzung läuft die Verjährung nicht; mit Ersatzpflanzung beginnt sie an deren Tag, nicht am Tag der
     Entfernung. -/
 theorem verjaehrung_beginn :
     verjaehrungBeginn ⟨2026, 3, 1⟩ none = none ∧

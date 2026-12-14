@@ -83,13 +83,13 @@ Volltexte der Entscheidungen.
 
 ## Befunde
 
-* **Feststehend schlägt offen (`feststehend_schlaegt_offen`, `ohne_grund_offen`, `zuverlaessig_monoton`):** Steht ein Versagungsgrund
+* **Feststehend schlägt offen (`feststehend_schlaegt_offen`, `ohne_grund_offen`, `zuverlaessig_monoton`; die beiden ersten ausgewiesen: sie entfalten `zuverlaessig`):** Steht ein Versagungsgrund
   des Abs 2 oder 3 aus den Tatsachen fest, ist die Zuverlässigkeit `nein`, auch wenn die allgemeine Wertung des Abs 1 offen ist;
   ohne solchen Grund bleibt das Ergebnis offen, solange die Wertung offen ist, und folgt ihr monoton.
 * **Grenzen beidseitig:** Freiheitsstrafe genau drei Monate genügt nicht, drei Monate und ein Tag schon; 180 Tagessätze genügen
   nicht, 181 schon; Geldstrafe 800 Euro genügt nicht, 800,01 Euro schon; eine Bestrafung genügt für lit c nicht, zwei schon
   (Beispiele zu `Verurteilung.versagungsgrund`, `Finanzstrafe.versagungsgrund`, `Wiederholung.versagungsgrund`).
-* **Die Bankgarantie wächst gleichmäßig (`grundgarantie_gleichmaessig`, `grundgarantie_mono`, `je_terminal_zehntausend`):** Der
+* **Die Bankgarantie wächst gleichmäßig (`grundgarantie_gleichmaessig`, `grundgarantie_mono`, `je_terminal_zehntausend`, letzterer ausgewiesen: entfaltet die Definition):** Der
   Grundbetrag ist 75 000 Euro plus 50 000 Euro je volle fünfzig Betriebsstätten, auch der Sprung von 75 000 auf 125 000 Euro bei der
   fünfzigsten Betriebsstätte ist dieselbe Stufe. Jedes Wettterminal kostet 10 000 Euro mehr (Lesart des Abs 1 Satz 3).
 * **Dauer (`dauer_schranken`):** Die erste Bewilligung dauert höchstens 36, jede höchstens 120 Monate und nie länger als die
@@ -156,7 +156,7 @@ theorem grundgarantie_gleichmaessig (n : Nat) : grundgarantieCent n = 7500000 + 
 example : grundgarantieCent 49 = 7500000 ∧ grundgarantieCent 50 = 12500000 ∧
     grundgarantieCent 99 = 12500000 ∧ grundgarantieCent 100 = 17500000 := by decide
 
-/-- Jedes Wettterminal erhöht die Mindestgarantie um genau 10 000 Euro. -/
+/-- Ausgewiesen (entfaltet die Definition von `bankgarantieMindestCent`): Jedes Wettterminal erhöht die Mindestgarantie um genau 10 000 Euro. -/
 theorem je_terminal_zehntausend (b t : Nat) :
     bankgarantieMindestCent b (t + 1) = bankgarantieMindestCent b t + 1000000 := by
   unfold bankgarantieMindestCent
@@ -308,12 +308,12 @@ def Lage.versagungsgrundFeststehend (l : Lage) : Bool :=
 def zuverlaessig (l : Lage) : Wertung :=
   if l.versagungsgrundFeststehend then .nein else Wertung.nicht l.zweifelAnVertrauenswuerdigkeit
 
-/-- Befund: Mit feststehendem Versagungsgrund ist die Person nicht zuverlässig, gleich wie die Wertung ausfällt. -/
+/-- Befund (ausgewiesen: entfaltet `zuverlaessig`): Mit feststehendem Versagungsgrund ist die Person nicht zuverlässig, gleich wie die Wertung ausfällt. -/
 theorem feststehend_schlaegt_offen (l : Lage) (h : l.versagungsgrundFeststehend = true) :
     zuverlaessig l = .nein := by
   simp [zuverlaessig, h]
 
-/-- Befund: Ohne feststehenden Grund bleibt das Ergebnis offen, solange die Wertung des Abs 1 offen ist. -/
+/-- Befund (ausgewiesen: entfaltet `zuverlaessig`): Ohne feststehenden Grund bleibt das Ergebnis offen, solange die Wertung des Abs 1 offen ist. -/
 theorem ohne_grund_offen (l : Lage) (h : l.versagungsgrundFeststehend = false)
     (w : l.zweifelAnVertrauenswuerdigkeit = .offen) : zuverlaessig l = .offen := by
   simp [zuverlaessig, h, w, Wertung.nicht]
@@ -417,7 +417,8 @@ def entziehungLesartSumme (bestrafungenJePerson : List Nat) : Bool :=
 /-- Beispiel: Eine Bestrafung der Geschäftsführerin und eine der verantwortlichen Person genügen nur nach
     Lesart B; zwei gegen dieselbe Person nach beiden. -/
 example : entziehungLesartJePerson [1, 1] = false ∧ entziehungLesartSumme [1, 1] = true ∧
-    entziehungLesartJePerson [2, 0] = true ∧ entziehungLesartSumme [2, 0] = true := by decide
+    entziehungLesartJePerson [2, 0] = true ∧ entziehungLesartSumme [2, 0] = true ∧
+    entziehungLesartJePerson [1, 0] = false ∧ entziehungLesartSumme [1, 0] = false := by decide
 
 /-- Befund: Was nach Lesart A genügt, genügt nach Lesart B erst recht (B ist die weitere Lesart). -/
 theorem lesart_a_impliziert_b (xs : List Nat) (h : entziehungLesartJePerson xs = true) :
@@ -461,12 +462,13 @@ def entziehungWegenFehlenderAnzeige (ausgeschieden : Datum) (anzeige : Option Da
     | some a => Datum.lt (anzeigefristEnde ausgeschieden) a
 
 /-- Beispiele: Ausgeschieden am 31. Dezember 2025: Fristende 28. Februar 2026 (Klemmregel). Am Fristende ohne
-    Anzeige noch kein Grund, am Tag danach ohne Anzeige ein Grund; mit rechtzeitiger Anzeige nie. -/
+    Anzeige noch kein Grund, am Tag danach ohne Anzeige ein Grund; mit rechtzeitiger Anzeige nie, mit verspäteter (Lesart) ja. -/
 example :
     anzeigefristEnde ⟨2025, 12, 31⟩ = ⟨2026, 2, 28⟩ ∧
     entziehungWegenFehlenderAnzeige ⟨2025, 12, 31⟩ none ⟨2026, 2, 28⟩ = false ∧
     entziehungWegenFehlenderAnzeige ⟨2025, 12, 31⟩ none ⟨2026, 3, 1⟩ = true ∧
-    entziehungWegenFehlenderAnzeige ⟨2025, 12, 31⟩ (some ⟨2026, 2, 28⟩) ⟨2026, 3, 1⟩ = false := by decide
+    entziehungWegenFehlenderAnzeige ⟨2025, 12, 31⟩ (some ⟨2026, 2, 28⟩) ⟨2026, 3, 1⟩ = false ∧
+    entziehungWegenFehlenderAnzeige ⟨2025, 12, 31⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = true := by decide
 
 /-! ## § 2 Z 1 bis 3, § 3: Bewilligung je Art der Tätigkeit -/
 

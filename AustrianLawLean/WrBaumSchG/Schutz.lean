@@ -57,7 +57,7 @@ den Wortlaut; was unten als „Lesart“ steht, ist durch keine Entscheidung ged
   Verschönerungs-, Veredelungs- oder Pflegezwecken“); die zweite („aus zwingenden öffentlichen Interessen
   notwendig“) steht für sich. Der Wortlaut lässt beide Lesarten zu; keine Entscheidung dazu gefunden.
 * *Lesart (Abs 1 Z 3 mit Abs 2):* Ein Schnitt, der nicht unter Abs 2 fällt, ist nur verboten, wenn er zugleich den
-  Baum im Sinn der Z 3 beschädigt oder im Wuchs hemmt (`Eingriff.geschnitten`); aus „nicht verboten“ in Abs 2 folgt
+  Baum im Sinn der Z 3 beschädigt oder im Wuchs hemmt (`Eingriff.schneiden`); aus „nicht verboten“ in Abs 2 folgt
   nicht, dass jeder andere Schnitt verboten wäre.
 * Ob ein Wald, eine Baumschule, eine Wasserrechtsanordnung, ein landwirtschaftlicher Zweck oder eine Kleingartenanlage
   vorliegt, ist eine Wertung (`Wertung`, Pflichtfelder von `Ausnahmen`, keine Voreinstellung); das Modell entscheidet
@@ -278,11 +278,21 @@ theorem verboten_monoton (g g' : Wertung) (h : Wertung.Verfeinert g g') (e : Ein
 
 /-- Beispiele, die jeden Ausgang erreichen: Ein reiner Pflegeschnitt ist nicht verboten, auch wenn die Beschädigung offen
     ist; ein Schnitt ohne Pflegezweck und ohne öffentliches Interesse, der den Baum beschädigt, ist verboten; ein
-    Schnitt mit offenem Pflegezweck und offener Beschädigung ist `offen`. -/
+    Schnitt mit offenem Pflegezweck, der den Baum beschädigt, ist `offen`. -/
 example :
     verboten .ja (.schneiden ⟨.ja, .ja, .nein⟩ .offen) = .nein ∧
     verboten .ja (.schneiden ⟨.ja, .nein, .nein⟩ .ja) = .ja ∧
     verboten .ja (.schneiden ⟨.ja, .offen, .nein⟩ .ja) = .offen := by
+  decide
+
+/-- Weitere Zweige: Die zweite Alternative des Abs 2 (zwingendes öffentliches Interesse) macht den Schnitt nicht verboten;
+    ohne Gefährdungsfreiheit ist ein bloßer Pflegeschnitt, der beschädigt, verboten; die Eingriffe nach Z 1 und Z 3 sind bei
+    geschütztem Baum und zutreffendem Tatbestand verboten. -/
+example :
+    verboten .ja (.schneiden ⟨.nein, .nein, .ja⟩ .ja) = .nein ∧
+    verboten .ja (.schneiden ⟨.nein, .ja, .nein⟩ .ja) = .ja ∧
+    verboten .ja (.lebensraum .ja) = .ja ∧
+    verboten .ja (.beschaedigen .ja) = .ja := by
   decide
 
 end AustrianLawLean.WrBaumSchG.Schutz

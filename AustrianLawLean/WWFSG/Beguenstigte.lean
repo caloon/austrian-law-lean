@@ -65,12 +65,12 @@ dazu) ist hier ein Eingabewert in Cent und nicht modelliert.
 * **Einzelrundung oder Summenrundung** (`lesart_summe_unterscheidet_sich`): Rundet man jeden Betrag einzeln (Lesart des
   Moduls) oder erst die Summe, kommt bei bestimmten Indexwerten bei fünf Personen eine andere Grenze heraus; das Gesetz sagt
   nur „Diese Beträge“ und „bei der Neuberechnung“ (siehe Lesarten).
-* **Die Grenzen sind ganze Zehn-Euro-Beträge** (`grenzeAbs2_zehn_euro`, `hoechstzulaessig_ohne_rest`): Auch nach dem
-  Aufschlag von 40 oder 60 vH ist die Grenze kein gebrochener Betrag (140 vH und 160 vH eines Vielfachen von zehn Euro sind
-  glatt).
+* **Die Grenzen des Abs 2 sind ganze Zehn-Euro-Beträge** (`grenzeAbs2_zehn_euro`): Nach dem Aufschlag von 40 oder 60 vH
+  (`hoechstzulaessig_ohne_rest`) bleibt die Grenze ein ganzer Betrag ohne Rest (140 vH bzw. 160 vH eines Vielfachen von zehn Euro
+  sind ein Vielfaches von 14 bzw. 16 Euro), aber nicht mehr ein Vielfaches von zehn Euro.
 * **Genau an der Grenze begünstigt** (`grenze_beidseitig`): Ein Haushaltseinkommen genau in Höhe der Grenze erfüllt
   Abs 1 Z 2 („nicht übersteigt“), ein Cent mehr nicht.
-* **Feststehend schlägt offen** (`ueber_grenze_schlaegt_offen`): Liegt das Einkommen über der Grenze, ist das Ergebnis
+* **Feststehend schlägt offen** (`ueber_grenze_schlaegt_offen`, ein Beispiel am Mietwohnungsfall): Liegt das Einkommen über der Grenze, ist das Ergebnis
   `einkommenUeberGrenze`, auch wenn die Absicht (Abs 1 Z 1) offen ist.
 * **Offen ist wirklich offen** (`pruefen_monoton`, `pruefen_exakt`): Eine Entscheidung der Wertung ändert das Ergebnis nur
   von „offen“ zu „begünstigt“ oder „kein Wohnbedürfnis“; und das offene Ergebnis hängt tatsächlich an dieser Wertung.
@@ -451,11 +451,15 @@ theorem grenze_beidseitig_eigentum :
     pruefen none { beispielMiete 6080000 .ja with wohnform := .eigentumswohnung } = .beguenstigt ∧
     pruefen none { beispielMiete 6080001 .ja with wohnform := .eigentumswohnung } = .einkommenUeberGrenze := by decide
 
-/-- **Satz (feststehend schlägt offen):** Liegt das Einkommen über der Grenze, ist das Ergebnis `einkommenUeberGrenze`, auch wenn
-    die Absicht offen ist; liegt es darunter und die Absicht ist offen, ist das Ergebnis offen. Mit entschiedener Absicht ändert
-    sich nichts an der Überschreitung. -/
+/-- **Beispiel (feststehend schlägt offen, am Mietwohnungsbeispiel mit Grenze 53 200 Euro; kein allgemeiner Satz):** Liegt das
+    Einkommen über der Grenze, ist das Ergebnis `einkommenUeberGrenze`, auch wenn die Absicht offen ist; liegt es darunter und die
+    Absicht ist offen, ist das Ergebnis offen. Mit entschiedener Absicht (`ja`, `nein`) ändert sich nichts an der Überschreitung. -/
 theorem ueber_grenze_schlaegt_offen :
     pruefen none (beispielMiete 5320001 .offen) = .einkommenUeberGrenze ∧
+    pruefen none (beispielMiete 5320001 .nein) = .einkommenUeberGrenze ∧
+    pruefen none (beispielMiete 5320001 .ja) = .einkommenUeberGrenze ∧
+    (pruefen none (beispielMiete 5320000 .ja)).beguenstigtW = .ja ∧
+    (pruefen none { beispielMiete 0 .ja with wohnform := .geschaeftsraum }).beguenstigtW = .nein ∧
     pruefen none (beispielMiete 5320000 .offen) = .wohnbeduerfnisOffen ∧
     pruefen none (beispielMiete 5320000 .nein) = .keinWohnbeduerfnis ∧
     (pruefen none (beispielMiete 5320000 .offen)).beguenstigtW = .offen ∧

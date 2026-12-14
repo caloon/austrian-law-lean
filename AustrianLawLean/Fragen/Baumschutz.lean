@@ -49,8 +49,8 @@ open WrBaumSchG.Bewilligung in
     nach § 6 Abs 5 ist vorausgesetzt): Die Ausgleichsabgabe ist der Einheitssatz mal die fehlenden Bäume: zwei mal 5.000 Euro nach der
     Fassung bis 31. 12. 2026, zwei mal 5.230 Euro nach der Fassung ab 1. 1. 2027 (§ 9 Abs 3). -/
 theorem frage_ausgleichsabgabe :
-    abgabe (einheitssatz ⟨2026, 11, 1⟩) 6 4 = 1000000 ∧ abgabe (einheitssatz ⟨2027, 2, 1⟩) 6 4 = 1046000 ∧
-    abgabe (einheitssatz ⟨2026, 11, 1⟩) 6 4 < abgabe (einheitssatz ⟨2027, 2, 1⟩) 6 4 := by
+    (einheitssatz ⟨2026, 11, 1⟩).map (abgabe · 6 4) = some 1000000 ∧
+    (einheitssatz ⟨2027, 2, 1⟩).map (abgabe · 6 4) = some 1046000 := by
   decide
 
 /-! ## Strafen -/

@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.Wetten
 
 open WrWettG.Spielerschutz in
 /-- **Frage:** Ich werde in Wien am 14. Juni 2026 achtzehn und möchte an dem Tag in einem Wettlokal wetten. Darf ich?
-    **Antwort:** Ja, das Gesetz verbietet die Wette nur Personen, die das 18. Lebensjahr noch nicht vollendet haben (§ 25 Abs 1 Z 1 Wiener Wettengesetz);
+    **Antwort:** Ja, das Gesetz verbietet die Wette Personen, die das 18. Lebensjahr noch nicht vollendet haben (§ 25 Abs 1 Z 1 Wiener Wettengesetz), und selbstgesperrten Personen (§ 19 Abs 1; hier angenommen: keine Selbstsperre);
     nach dem Modell (Vollendung mit Beginn des Geburtstags) sind Sie an Ihrem 18. Geburtstag volljährig, am Tag davor nicht.
     Ob das Lokal Sie einlässt, hängt zusätzlich von der Ausweiskontrolle (§ 19 Abs 2) ab. -/
 theorem frage_geburtstag :
