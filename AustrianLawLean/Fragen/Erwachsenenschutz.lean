@@ -59,11 +59,11 @@ open ABGB.ErwachsenenschutzBehandlung PatVG.Patientenverfuegung in
     unterbleiben (§ 253 Abs 4 ABGB, § 7 Abs 1 PatVG), wenn es keine Hinweise auf ihre Unwirksamkeit
     gibt. **Annahme:** Die medizinische Wissenschaft hat sich im Hinblick auf den Inhalt nicht wesentlich geändert
     (§ 10 Abs 1 Z 3 PatVG, `wissenschaftWesentlichGeaendert := .nein`); bei offener Wertung wäre der Status
-    `unwirksamkeitOffen`. -/
+    `unwirksamkeitOffen`, den `Behandlung.mitVerfuegung` nach der Modellannahme zu „Hinweise“ (§ 253 Abs 4 ABGB)
+    als Hinweis auf die Unwirksamkeit ansetzt. -/
 theorem beatmung_nach_sechs_jahren :
-    ({ entscheidungsfaehig := false, vertreterBereiche := [.medizin],
-       verbindlichAbgelehnt := verbindlicheAblehnungFeststehend (status vollstaendig 72) } : Behandlung).zustimmung
-      = .unterbleibt := by
+    (({ entscheidungsfaehig := false, vertreterBereiche := [.medizin] } : Behandlung).mitVerfuegung
+      (status vollstaendig 72)).zustimmung = .unterbleibt := by
   decide
 
 open PatVG.Patientenverfuegung in

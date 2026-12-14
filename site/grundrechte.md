@@ -47,7 +47,7 @@ Schablone gilt und welche Funktionen sie ausführen.
   rechnen, ohne ihn im Wortlaut zu nennen.
 * **Titel** der Artikel stammen aus den Köpfen der Module und sind Kurztitel des Projekts, nicht die amtlichen Überschriften.
 * **Nicht untersucht** sind Grundrechte außerhalb dieser Kataloge, etwa weitere Bestimmungen des B-VG (zum Beispiel
-  Art 8 und Art 26) und das Informationsfreiheitsgesetz. Das Fehlen auf dieser Seite sagt nicht, dass es dazu nichts im
-  Projekt gäbe.
+  Art 8 als Sprach- und Staatszielbestimmung) sowie die Grundrechtsbestimmungen der neun Landesverfassungen. Das Fehlen
+  auf dieser Seite sagt nicht, dass es dazu nichts im Projekt gäbe.
 * Die Charta der Grundrechte der Europäischen Union, das Protokoll Nr. 12 zur EMRK und die Datenschutz-Grundverordnung
   stehen nur als Hinweis unter der Kartenliste der Kataloge, mit dem, was das Projekt dazu hat oder nicht hat.
