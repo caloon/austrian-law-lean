@@ -38,7 +38,10 @@ Modell.
 
 * **Notar ja, Notariatsakt nein** (`ep_notar_ohne_notariatsakt`): Eingetragene Partner brauchen nach § 7 Abs 4 immer die
   Beratung durch einen Notar, die Zustimmung aber nur dann in Form eines Notariatsakts, wenn Samen oder Eizellen einer dritten
-  Person verwendet werden (§ 8 Abs 1 Satz 2 nennt nur Lebensgefährten und Keimzellen Dritter). Lebensgefährten brauchen beides
+  Person verwendet werden (§ 8 Abs 1 Satz 2 nennt nur Lebensgefährten und Keimzellen Dritter). Praktisch betrifft das
+  eingetragene Partner verschiedenen Geschlechts: Die Erläuterungen zur Regierungsvorlage (445 BlgNR 25. GP, zu § 8) gehen
+  noch davon aus, die Zustimmung bedürfe „bei eingetragenen Partnern stets der Form eines Notariatsakts, weil immer der
+  Samen einer dritten Person verwendet wird“. Lebensgefährten brauchen beides
   immer, Ehegatten beides nur mit Keimzellen Dritter (`form_und_notar_ehe_lebensgemeinschaft`).
 * **Zwei Frauen brauchen stets den Notariatsakt** (`zwei_frauen_notariatsakt`): Weil zwei Frauen den Samen einer dritten
   Person verwenden müssen, verlangt § 8 Abs 1 Satz 2 bei ihnen den Notariatsakt, auch in eingetragener Partnerschaft (der Satz setzt `keimzellenDritter`
@@ -46,7 +49,8 @@ Modell.
 * **Vierzehn Tage, beidseitig** (`beratung_frist_grenze`, `beratung_frueher_genuegt`): Eine Beratung genau 14 Tage vor dem
   Beginn genügt, 13 Tage nicht; jede frühere Beratung genügt auch. Das Gesetz sagt „spätestens 14 Tage vor einer medizinisch
   unterstützten Fortpflanzung“; das Modell zählt ganze Kalendertage bis zum Beginn der ersten Methode nach § 1 Abs 2
-  (**Lesart** für den Bezugspunkt und die Zählung: kein Wochenend- oder Feiertagsaufschub).
+  (**Lesart** für den Bezugspunkt und die Zählung: kein Wochenend- oder Feiertagsaufschub). Die Erläuterungen (445 BlgNR
+  25. GP, zu § 7) nennen die 14 Tage eine „Bedenkfrist“ im Anschluss an die Beratungen.
 * **Die ältere Zustimmung zählt** (`aeltere_zustimmung_zaehlt`): § 8 Abs 5 verlangt, dass die Zustimmung „beider“ nicht älter
   als zwei Jahre ist; ist nur die Erklärung eines Partners zu alt, ist das ein Mangel.
 * **Zwei Jahre, Schalttag** (`zustimmung_zwei_jahre_grenze`, `zustimmung_schalttag`): Eine Zustimmung vom 15. 3. 2025 trägt

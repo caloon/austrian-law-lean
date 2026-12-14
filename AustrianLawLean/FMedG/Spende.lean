@@ -50,15 +50,20 @@ Zitate:
   zweiter Halbsatz FMedG vorliegt.“ Und: „Das ausnahmslose Verbot der Methode der medizinisch nicht indizierten
   Eizellentnahme und -aufbewahrung ist jedoch […] zur Erreichung solcher Ziele nicht erforderlich“. Der Wortlaut des Abs 1
   ist als Erlaubnis gefasst („dürfen auch […] wenn“); dass er die Entnahme von **Eizellen** ohne Indikation verbietet, sagt
-  der VfGH (`vorsorge_vor_april_2027`). Für Samen, Hoden- und Eierstockgewebe sagt der Rechtssatz das nicht; das Modell liest
-  Abs 1 für sie ebenso als Verbot (Umkehrschluss aus „dürfen auch […] wenn“, **Lesart**). Zum Umfang der Aufhebung: „Die
+  der VfGH (`vorsorge_vor_april_2027`). Der Volltext (Rn 26) sagt dasselbe für Eierstockgewebe: „Die Entnahme und Lagerung von
+  Eizellen oder von Eierstockgewebe für eine künftige medizinisch unterstützte Fortpflanzung ohne einen solchen medizinischen
+  Grund ("Social Egg Freezing") ist demnach unzulässig.“ Für Samen und Hodengewebe sagt er es nicht; das Modell liest Abs 1
+  für sie ebenso als Verbot (Umkehrschluss aus „dürfen auch […] wenn“, **Lesart**). Zum Umfang der Aufhebung: „Die
   Formulierung der Bestimmung des §2b Abs1 FMedG lässt es im vorliegenden Kontext nicht zu, bei der Abgrenzung des
   Aufhebungsumfanges zwischen der Entnahme und Aufbewahrung von Eizellen und Eierstockgewebe einerseits und der Entnahme und
   Aufbewahrung von Samen und Hodengewebe andererseits zu differenzieren.“ Aufgehoben ist also der ganze Abs 1. Der VfGH nennt außerdem den Zweck des Abs 2: „um einerseits die Entscheidungsfähigkeit der
   Spenderin und andererseits die Erfolgsaussichten einer In-vitro-Fertilisation mit den gespendeten Eizellen zu wahren“.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2b"`, `"FMedG §14"`, `"FMedG §20"` (Justiz): kein Treffer;
   `"FortpflanzungsmedizinG"` (VfGH): G52/2024 nennt §§ 2b Abs 1, 3, 17; G230/2021 und G8/2016 nennen §§ 14 und 20 nur als
-  Gegenstand der Anträge.
+  Gegenstand der Anträge. Landesverwaltungsgerichte (14. 12. 2026): Verwaltungsgericht Wien VGW-101/092/6960/2024
+  (5. 8. 2024) zu § 20 Abs 2: Das Auskunftsrecht richtet sich gegen den, der die Aufzeichnungen besitzt; für Spenden vor dem
+  Inkrafttreten des FMedG (1. Juli 1992) bestand keine Pflicht zu Aufzeichnungen. Beides ist nicht modelliert (`kindAuskunft`
+  prüft nur das Alter).
 
 ## Spannungen
 
@@ -76,8 +81,8 @@ Halbsatz FMedG vorliegt.“ und „Aufhebung des §2b Abs1 FMedG idF BGBl I 35/2
 mit Ablauf des 31.03.2027.“
 
 **Modell:** Bis 31. 3. 2027 liest das Modell Abs 1 wie der VfGH als Verbot ohne Indikation (`Vorsorge.unzulaessig`; für
-Samen und Gewebe als Lesart), ab
-1. 4. 2027 gibt es `Vorsorge.keineSchrankeIn2b` aus: § 2b begrenzt die Entnahme dann nicht mehr; ob ein anderes oder ein neues
+Samen und Hodengewebe als Lesart), ab dem 1. April 2027 gibt es `Vorsorge.keineSchrankeIn2b` aus: § 2b begrenzt die Entnahme
+für die eigene künftige Fortpflanzung dann nicht mehr (die Altersgrenzen des Abs 2 für Eizellspenderinnen gelten weiter); ob ein anderes oder ein neues
 Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_2026_ne_2027`.
 
 ## Befunde
@@ -139,13 +144,13 @@ def abs1Gilt (d : Datum) : Bool := Datum.le d ⟨2027, 3, 31⟩
 inductive Vorsorge where
   /-- Bis 31. 3. 2027: medizinische Indikation nach § 2b Abs 1 gegeben. -/
   | zulaessig
-  /-- Bis 31. 3. 2027: keine Indikation; für Eizellen nach VfGH G52/2024 unzulässig, für Samen und Gewebe nach dem
-      Umkehrschluss aus dem Wortlaut (**Lesart**). -/
+  /-- Bis 31. 3. 2027: keine Indikation; für Eizellen und Eierstockgewebe nach VfGH G52/2024 unzulässig, für Samen und Hodengewebe nach
+      dem Umkehrschluss aus dem Wortlaut (**Lesart**). -/
   | unzulaessig
   /-- Bis 31. 3. 2027: Die Indikation ist offen und entscheidet das Ergebnis. -/
   | offen
-  /-- Ab 1. 4. 2027: § 2b enthält keine Schranke für die Entnahme mehr (Abs 1 aufgehoben). Nicht „erlaubt“: andere Regeln
-      sind nicht modelliert. -/
+  /-- Ab 1. 4. 2027: § 2b enthält keine Schranke für die Entnahme zur eigenen künftigen Fortpflanzung mehr (Abs 1
+      aufgehoben; Abs 2 zur Spende von Eizellen gilt weiter). Nicht „erlaubt“: andere Regeln sind nicht modelliert. -/
   | keineSchrankeIn2b
   deriving DecidableEq, Repr
 
@@ -159,8 +164,8 @@ def vorsorge (l : VorsorgeLage) : Vorsorge :=
     | .offen => .offen
 
 /-- **Rechtsprechungssatz (VfGH G52/2024), für Eizellen:** Bis 31. 3. 2027 ist die Entnahme ohne medizinische Indikation
-    unzulässig. Der Wortlaut ist als Erlaubnis gefasst; das Verbot liest der VfGH aus ihm („ausnahmslos“). Für Samen, Hoden-
-    und Eierstockgewebe gilt der Satz im Modell ebenso, dort als **Lesart**. Ausgewiesen: Die Lesart steckt in `vorsorge`. -/
+    unzulässig. Der Wortlaut ist als Erlaubnis gefasst; das Verbot liest der VfGH aus ihm („ausnahmslos“), ebenso für
+    Eierstockgewebe. Für Samen und Hodengewebe gilt der Satz im Modell auch, dort als **Lesart**. Ausgewiesen: Die Lesart steckt in `vorsorge`. -/
 theorem vorsorge_vor_april_2027 (l : VorsorgeLage) (hd : abs1Gilt l.entnahme = true) (h : l.ernsteGefahr = .nein) :
     vorsorge l = .unzulaessig := by
   simp [vorsorge, hd, h]
@@ -314,9 +319,10 @@ def strafrahmen22 (ziffer : Nat) : Option (Nat × Nat) :=
 
 /-- Ausgewiesen: Die entgeltliche Überlassung (§ 22 Abs 1 Z 4) kostet bis zu 50 000 Euro, das Zurverfügungstellen entgegen
     § 11 zweiter Satz oder § 14 Abs 1 (Z 2, etwa an eine zweite Krankenanstalt) bis zu 10 000 Euro; eine Ziffer 5 gibt es
-    nicht. -/
+    nicht; für die Z 1 und 3 gilt derselbe Rahmen wie für die Z 4. -/
 theorem strafrahmen_beispiele :
-    strafrahmen22 4 = some (50000, 14) ∧ strafrahmen22 2 = some (10000, 7) ∧ strafrahmen22 5 = none := by
+    strafrahmen22 4 = some (50000, 14) ∧ strafrahmen22 2 = some (10000, 7) ∧ strafrahmen22 5 = none ∧
+    strafrahmen22 1 = strafrahmen22 4 ∧ strafrahmen22 3 = strafrahmen22 4 := by
   decide
 
 /-! ## Aufbewahrung (§ 17 Abs 1) und Auskunft an das Kind (§ 20 Abs 2) -/

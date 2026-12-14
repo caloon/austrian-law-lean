@@ -66,10 +66,18 @@ Zitate:
   Fortpflanzungsmedizinrechts-Änderungsgesetz 2015 (BGBl. I Nr. 35/2015, § 26 Abs 2 FMedG). Quelle für die Geschichte, kein
   eigener Satz.
 * **VfGH G14/10 ua** (2. 10. 2012, `ECLI:AT:VFGH:2012:G14.2010`, Rechtssatz, zu § 2 Abs 2 in der Fassung BGBl. I Nr. 135/2009,
-  dessen Z 1 und Z 2 gleich lauteten): „Jede medizinisch unterstützte Fortpflanzung gemäß §2 Abs2 FMedG unterliegt einer
+  der die beiden Fälle der heutigen Z 1 und Z 2 noch ohne Ziffern enthielt, den ersten ohne die Worte „den Ehegatten oder
+  Lebensgefährten“): „Jede medizinisch unterstützte Fortpflanzung gemäß §2 Abs2 FMedG unterliegt einer
   allgemeinen Zulässigkeitsvoraussetzung, die nach Wortlaut und Zweck der Norm offenkundig nur von Partnern in
   heterosexuellen Lebensgemeinschaften erfüllt werden kann“. Das Modell liest die Wertungen der Z 1 und Z 2 daher nur für
   Frau und Mann (**Anwendung** auf die geltende Fassung, `paarungsteil`, `z3_nennt_ehe_nicht`).
+* **VfGH G230/2021** (30. 6. 2022, `ECLI:AT:VFGH:2022:G230.2021`, Aufhebung in § 144 ABGB, Volltext): „Demgegenüber gilt
+  gemäß §144 Abs2 Z1 ABGB bei Verbindungen zweier Frauen in Form der Ehe oder eingetragenen Partnerschaft die Partnerin der
+  Mutter nur unter der Voraussetzung einer medizinisch unterstützten Fortpflanzung als "anderer Elternteil".“ Der Gesetzgeber
+  dürfe die Mutter, „will sie gemeinsam mit ihrer Partnerin den Schutz der sozialen Familie in einer gleichgeschlechtlichen
+  Ehe oder (eingetragenen) Partnerschaft verwirklichen“, nicht „zu einer medizinisch unterstützten Fortpflanzung nach dem
+  FMedG“ zwingen. Der VfGH geht also davon aus, dass auch zwei verheirateten Frauen die Behandlung nach dem FMedG offensteht;
+  § 2 Abs 2 Z 3 und § 3 Abs 2 legt er dabei nicht aus.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2"`, `"FMedG §3"` (Justiz: RS0106728 und RS0126638, der
   Gesetzesprüfungsantrag des OGH zur Fassung 2009; zu § 3 kein Treffer), `"FortpflanzungsmedizinG"` (VfGH: 12 Rechtssätze,
   davon G14/10, G16/2013, G230/2021, G52/2024 gelesen), VwGH: nur Ro 2025/13/0034 (siehe `IVFFondsG/Anspruch.lean`). Die
@@ -89,10 +97,13 @@ Zitate:
   Wortlaut der Z 3 die Zulässigkeit nicht, und die Z 1 und Z 2 können sie nach VfGH G14/10 nicht erfüllen (Anwendung). Ob
   Z 3 entsprechend gilt, führt das Modell als eigene Wertung (`Lage.z3EntsprechendFuerEhe`, Voreinstellung `offen`): offen
   gelassen ist das Ergebnis `offen`, bejaht `zulaessig`, verneint (bei verneinter Z 4) `keineIndikation`. Für den Samen
-  eines Dritten gibt § 3 Abs 2 dort `Fremdsamen.nichtGenannt` aus. Keine Entscheidung gefunden (Abfrage oben).
+  eines Dritten gibt § 3 Abs 2 dort `Fremdsamen.nichtGenannt` aus. Keine Entscheidung gefunden, die Z 3 selbst so oder
+  anders auslegt (Abfrage oben). Für die entsprechende Geltung spricht VfGH G230/2021 (oben); die Fassung von Z 3 ist außerdem
+  älter (BGBl. I Nr. 35/2015) als die Ehe zweier Frauen in Österreich (VfGH G258/2017 ua, 4. 12. 2017).
 * **Eingetragene Partner verschiedenen Geschlechts:** § 2 Abs 2 Z 1 und Z 2, § 3 Abs 2 und § 4 Abs 2 sprechen von „Ehegatten
   oder Lebensgefährten“, § 2 Abs 1 und § 3 Abs 1 nennen auch die eingetragenen Partner. Das Modell wendet Z 1, Z 2 und § 4
-  Abs 2 auf eingetragene Partner verschiedenen Geschlechts entsprechend an (**Analogie**, `paarungsteil`, `ort`), lässt
+  Abs 2 auf eingetragene Partner verschiedenen Geschlechts entsprechend an (**Analogie**, `paarungsteil`, `ort`; zu § 4 Abs 2
+  sprechen die Erläuterungen zur Regierungsvorlage 445 BlgNR 25. GP von der „Insemination mit dem Samen des Partners“), lässt
   aber die Ausnahme des § 3 Abs 2 offen (`Fremdsamen.nichtGenannt`), weil sie eine Ausnahme („ausnahmsweise“) vom Grundsatz
   des Abs 1 ist (**Lesart**). Keine Entscheidung gefunden.
 * **Feststehend schlägt offen** (`nach_tod_oder_trennung_unzulaessig`, `pid_feststehend_unzulaessig`): Fehlt die Beziehung
@@ -185,7 +196,8 @@ structure Lage where
       Infektionskrankheit auf Dauer nicht zumutbar. Gelesen nur für Frau und Mann. -/
   infektionsgefahr : Wertung := .offen
   /-- Offene Auslegungsfrage (Wertung): Gilt § 2 Abs 2 Z 3 entsprechend für zwei Frauen, die miteinander verheiratet sind?
-      Gelesen nur in dieser Konstellation; der Wortlaut nennt sie nicht, eine Entscheidung wurde nicht gefunden. -/
+      Gelesen nur in dieser Konstellation; der Wortlaut nennt sie nicht, eine Entscheidung zu Z 3 wurde nicht gefunden; für `ja` spricht
+      VfGH G230/2021 (siehe Kopf). -/
   z3EntsprechendFuerEhe : Wertung := .offen
   deriving DecidableEq, Repr
 
@@ -598,8 +610,8 @@ inductive Ort where
 
 /-- § 4 Abs 2 und § 11 Satz 1: Die Ordination kommt nur für die Methode der Z 1 mit dem Samen des Partners in Frage; mit
     Samen oder Eizellen Dritter immer die zugelassene Krankenanstalt. § 4 Abs 2 nennt den Samen „des Ehegatten oder
-    Lebensgefährten“; für den eingetragenen Partner wendet das Modell die Bestimmung entsprechend an (**Analogie**, kein Beleg
-    gefunden). -/
+    Lebensgefährten“; für den eingetragenen Partner wendet das Modell die Bestimmung entsprechend an (**Analogie**, siehe
+    Kopf). -/
 def ort (m : Methode) (h : Herkunft) : Ort :=
   if m == .samenEinbringen && h == .desPaares then .auchOrdination
   else .nurZugelasseneKrankenanstalt

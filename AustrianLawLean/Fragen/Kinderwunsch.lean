@@ -38,7 +38,7 @@ open FMedG.Zulaessigkeit in
     Samen eines Spenders behandeln lassen? **Antwort:** Ja, wenn auch das Verfahren eingehalten ist. § 2 Abs 2 Z 3 FMedG lässt
     die Behandlung bei einer von zwei Frauen in eingetragener Partnerschaft oder Lebensgemeinschaft ohne weitere Indikation
     zu, § 3 Abs 2 den Samen eines Dritten. Dafür braucht es eine zugelassene Krankenanstalt (§ 11), die Beratung durch einen
-    Notar und die Zustimmung als Notariatsakt (§ 7 Abs 4, § 8 Abs 1) sowie die ärztliche Beratung 14 Tage vorher (§ 7 Abs 1).
+    Notar und die Zustimmung als Notariatsakt (§ 7 Abs 4, § 8 Abs 1) sowie die ärztliche Beratung spätestens 14 Tage vorher (§ 7 Abs 1).
     Der IVF-Fonds zahlt aber nur bei einer in § 4 Abs 1 IVF-Fonds-Gesetz genannten Sterilität. -/
 theorem frage_zwei_frauen :
     pruefen { beziehung := .eingetragenePartnerschaft, paarung := .zweiFrauen, beziehungAufrecht := true } = .zulaessig ∧
@@ -62,8 +62,8 @@ theorem frage_spende_alter :
 open FMedG.Spende in
 /-- **Frage:** Ich möchte im Februar 2027 ohne medizinischen Grund Eizellen einfrieren lassen. Geht das, und ab wann ist es
     anders? **Antwort:** Nein im Februar 2027: Bis zum 31. März 2027 ist die Entnahme ohne medizinische Indikation nach
-    § 2b Abs 1 FMedG in der Lesart des VfGH unzulässig. Ab 1. April 2027 ist Abs 1 aufgehoben (VfGH G52/2024); dann begrenzt
-    § 2b die Entnahme nicht mehr. Ob der Gesetzgeber bis dahin neue Regeln erlässt, sagt das Modell nicht. -/
+    § 2b Abs 1 FMedG in der Lesart des VfGH unzulässig. Ab dem 1. April 2027 ist Abs 1 aufgehoben (VfGH G52/2024); dann begrenzt
+    § 2b die Entnahme für die eigene spätere Behandlung nicht mehr. Ob der Gesetzgeber bis dahin neue Regeln erlässt, sagt das Modell nicht. -/
 theorem frage_social_egg_freezing :
     vorsorge { entnahme := ⟨2027, 2, 15⟩, ernsteGefahr := .nein } = .unzulaessig ∧
     vorsorge { entnahme := ⟨2027, 4, 1⟩, ernsteGefahr := .nein } = .keineSchrankeIn2b := by

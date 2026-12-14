@@ -70,10 +70,12 @@ Zitate:
 * **VwGH Ro 2025/13/0034** (29. 1. 2026, `ECLI:AT:VWGH:2026:RO2025130034.J03`, Normen: „EStG 1988 §34 Abs3; FMedG 1992“):
   „Als außergewöhnliche Belastungen sind daher Kosten für eine künstliche Befruchtung nur dann zu berücksichtigen, wenn die
   aufwandsbegründende Behandlung im Wesentlichen im Einklang mit dem FMedG steht.“ (`belastung_ausgeschlossen_wenn_unzulaessig`).
-  Das Modell nimmt „im Wesentlichen im Einklang“ als Wertung; den Sachverhalt der Entscheidung gibt der Rechtssatz nicht an,
-  das Beispiel ist **Anwendung**.
+  Im entschiedenen Fall ging es um die Kosten einer Leihmutterschaft in den Vereinigten Staaten; der VwGH verneint die
+  Zwangsläufigkeit: „Denn eine nach nationalem Recht verbotene Behandlung kann keinen zwangsläufigen Aufwand im Sinn des § 34
+  Abs. 3 EStG 1988 begründen.“ (Rn 15). Das Modell nimmt „im Wesentlichen im Einklang“ als Wertung; das Beispiel mit den
+  Eizellen einer dritten Person ist **Anwendung**.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "IVF-Fonds-Gesetz"` (Justiz: RS0102743; VwGH: kein Treffer; VfGH:
-  E1617/2022, nennt § 4 Abs 4a Z 6 nur in der Normenzeile, nicht gelesen), Suchworte „IVF-Fonds“ (Justiz: RS0102743,
+  E1617/2022, nennt § 4 Abs 4a Z 6 nur beiläufig), Suchworte „IVF-Fonds“ (Justiz: RS0102743,
   RS0111045 zur Krankenbehandlung nach § 133 Abs 2 ASVG, nicht modelliert).
 
 ## Befunde
@@ -88,7 +90,14 @@ Zitate:
   Abs 2 zahlt der Fonds höchstens vier Versuche; der fünfte ist dann nicht gedeckt (allgemein bewiesen in `hoechstens_vier_ohne_schwangerschaft`, Beispiel `fuenfter_versuch_grenze`). Nach einem
   erfolgreichen Versuch beginnt die Zählung neu (**Lesart** von „ab diesem Versuch […] für vier weitere Versuche“: der
   erfolgreiche Versuch zählt zu den ersten vier, die vier weiteren folgen ihm). Eine Schwangerschaft aus einem selbst
-  bezahlten Versuch setzt die Zählung nur zurück, wenn das Paar die IVF-Methode nachweist.
+  bezahlten Versuch setzt die Zählung nur zurück, wenn das Paar die IVF-Methode nachweist. Auch ein Erfolg in der zweiten
+  Reihe setzt sie im Modell wieder zurück (**Lesart**: „einer dieser Versuche“ meint dann auch die vier weiteren). Die
+  Erläuterungen zur Novelle 2004 (369 BlgNR 22. GP) bestätigen, „dass die Zählung weiterer vier Versuche ab jenem Versuch
+  beginnt, der in der vorangegangenen Reihe erfolgreich war“.
+* **Eileiterschwangerschaft** (nicht modelliert): Nach denselben Erläuterungen hat das Paar bei einer dokumentierten
+  Eileiterschwangerschaft „wie bei Vorliegen einer erfolgreich herbeigeführten Schwangerschaft“ wieder Anspruch auf vier
+  weitere Versuche. Der Wortlaut sagt das nicht: § 1a Abs 2 verlangt eine „intakte Schwangerschaft“, § 1a Abs 4 nennt die
+  Eileiterschwangerschaft daneben als eigenes Ende eines Versuchs. Das Modell folgt dem Wortlaut (**Lesart**).
 * **Altersgrenzen beidseitig** (`alter_frau_grenze`, `alter_partner_grenze`): Beginnt der Versuch am Tag vor dem 40.
   Geburtstag der Frau, ist er gedeckt, am Geburtstag nicht mehr; ebenso der 50. Geburtstag des Mannes oder der Partnerin
   (Konvention `Grundlagen.Datum.vollendetAmAnfang`, **Lesart** für den Geburtstag selbst). Maßgeblich ist der Beginn des
@@ -112,8 +121,14 @@ Zitate:
   bzw. die eingetragene Partnerin oder Lebensgefährtin“, nicht die Ehefrau; das Modell wendet die 50 Jahre auch auf sie an
   (**Analogie**).
 * Bei zwei Frauen: bei welcher von beiden eine Sterilität nach § 4 Abs 1 Z 1 („der Frau“) vorliegen muss. Das Modell lässt jede
-  der beiden genügen (**Lesart**) und lässt die Sterilität „des Mannes“ (Z 2) bei zwei Frauen nicht gelten
+  der beiden genügen (**Lesart**). Die Broschüre des Sozialministeriums zum IVF-Fonds („Wir möchten ein Baby“, Stand
+  25. Juli 2025) sieht es enger: gleichgeschlechtliche Paare sind danach anspruchsberechtigt, „wenn die nachfolgenden
+  Voraussetzungen bei der Frau, die beabsichtigt das Kind auszutragen, bestehen“. Ist nur die andere Partnerin steril, sagt
+  das Modell also `anspruch`, wo der Fonds nach der Broschüre nicht zahlt. Das Modell lässt die Sterilität „des Mannes“ (Z 2) bei zwei Frauen nicht gelten
   (`Sterilitaet.genanntFuer`).
+* Mehrere Ursachen der Sterilität, von denen nur eine gewünscht war (§ 4 Abs 3): `Antrag.gewuenschteFolge` gilt für den ganzen
+  Antrag. Nach derselben Broschüre besteht der Anspruch, „wenn bei der anderen Person eine anspruchsbegründende Indikation
+  vorliegt“; dann ist `false` einzusetzen und nur die andere Ursache anzugeben.
 * § 1a Abs 1 (Paar: Ehe, eingetragene Partnerschaft oder eheähnliche Lebensgemeinschaft): `Antrag` hat kein Feld für die
   Beziehungsform; das Modell nimmt das Paar als Tatsache.
 * Die Arten der Leistungszuständigkeit (lit a bis d) einzeln: im Modell eine Tatsache je Partner.
@@ -156,6 +171,10 @@ theorem anteil_genau (k : Nat) (h : k % 10 = 0) : fondsanteil k * 10 = 7 * k := 
 
 /-- Beispiel: Kosten 3 000 € ergeben 2 100 € Fonds- und 900 € Eigenanteil. -/
 theorem anteil_beispiel : fondsanteil 300000 = 210000 ∧ eigenanteil 300000 = 90000 := by decide
+
+/-- **Satz (Rundung, Lesart):** Bei Kosten von 3 456,78 € sind 70 % rechnerisch 2 419,746 €; der Fondsanteil ist im Modell
+    2 419,74 €, den Rest von 1 037,04 € trägt das Paar. -/
+theorem anteil_rundung : fondsanteil 345678 = 241974 ∧ eigenanteil 345678 = 103704 := by decide
 
 /-! ## Erfolgreiche Schwangerschaft und Versuche (§ 1a Abs 2, § 4 Abs 2) -/
 
@@ -280,9 +299,10 @@ def Sterilitaet.genanntFuer (p : Paarung) : Sterilitaet → Bool
 /-- Die Tatsachen eines Antrags auf Kostentragung für den nächsten Versuch. -/
 structure Antrag where
   paarung : Paarung
-  /-- Festgestellte Ursachen der Sterilität. -/
+  /-- Festgestellte Ursachen der Sterilität (bei zwei Frauen: bei welcher, siehe Kopf „Nicht modelliert“). -/
   sterilitaet : List Sterilitaet
-  /-- § 4 Abs 3: Die Sterilität ist die beabsichtigte Folge eines gewünschten Eingriffs. -/
+  /-- § 4 Abs 3: Die Sterilität ist die beabsichtigte Folge eines gewünschten Eingriffs (`true` nur, wenn das für jede in
+      `sterilitaet` angegebene Ursache gilt, siehe Kopf). -/
   gewuenschteFolge : Bool
   /-- Geburtstag der Frau, die das Kind austragen will. -/
   geburtFrau : Datum
