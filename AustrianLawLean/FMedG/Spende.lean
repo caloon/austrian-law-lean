@@ -312,8 +312,9 @@ def strafrahmen22 (ziffer : Nat) : Option (Nat × Nat) :=
   | 2 => some (10000, 7)
   | _ => none
 
-/-- Ausgewiesen: Die entgeltliche Überlassung (§ 22 Abs 1 Z 4) kostet bis zu 50 000 Euro, die Überlassung an eine zweite
-    Krankenanstalt (Z 2) bis zu 10 000 Euro; eine Ziffer 5 gibt es nicht. -/
+/-- Ausgewiesen: Die entgeltliche Überlassung (§ 22 Abs 1 Z 4) kostet bis zu 50 000 Euro, das Zurverfügungstellen entgegen
+    § 11 zweiter Satz oder § 14 Abs 1 (Z 2, etwa an eine zweite Krankenanstalt) bis zu 10 000 Euro; eine Ziffer 5 gibt es
+    nicht. -/
 theorem strafrahmen_beispiele :
     strafrahmen22 4 = some (50000, 14) ∧ strafrahmen22 2 = some (10000, 7) ∧ strafrahmen22 5 = none := by
   decide

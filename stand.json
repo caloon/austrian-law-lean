@@ -66220,10 +66220,10 @@
       "dateien": [
         "AustrianLawLean/FMedG/Spende.lean"
       ],
-      "kuenftig": [
+      "bekannt": [
         "NOR40272353"
       ],
-      "notiz": "Abs 1 aufgehoben durch VfGH G52/2024 (BGBl. I Nr. 61/2025) mit Ablauf des 31. 3. 2027; künftige Fassung ab 1. 4. 2027: NOR40272353 (in FMedG/Spende.lean zitiert; Feld `kuenftig` statt `bekannt`, weil Normen mit `bekannt` keinen Hash bekommen und das Hash-Gate keine weitere Norm ohne Hash zulässt)"
+      "notiz": "Abs 1 aufgehoben durch VfGH G52/2024 (BGBl. I Nr. 61/2025) mit Ablauf des 31. 3. 2027; NOR40272353 ist die künftige Fassung ab 1. 4. 2027 (in FMedG/Spende.lean zitiert); der Hash betrifft die geltende Fassung NOR40168513"
     },
     {
       "kurz": "FMedG",
