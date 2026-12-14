@@ -4,6 +4,10 @@ Eine [Frage an das Gesetz](fragen.html) prüft eine einzelne Regel. Ein **Fall**
 Prüfung im Jusstudium: Mehrere Personen tun nacheinander mehrere Dinge, und die Lösung braucht Regeln aus
 verschiedenen Gesetzen, die ineinandergreifen. Hier wird jeder Schritt der Lösung zu einem Satz, den Lean prüft.
 
+[Wie ein Fall aufgebaut ist](#wie-ein-fall-aufgebaut-ist), steht unter der Liste.
+
+<!-- FAELLE -->
+
 ## Wie ein Fall aufgebaut ist
 
 1. **Der Sachverhalt wird zu Daten.** Personen und Sachen sind Aufzählungen, die Ereignisse eine Folge von
@@ -21,5 +25,3 @@ verschiedenen Gesetzen, die ineinandergreifen. Hier wird jeder Schritt der Lösu
 
 Die Fälle sind ausgedacht, im Stil von Prüfungsfällen, aber keine echten Prüfungsangaben. Die Antworten gelten
 **im Modell**, keine Rechtsauskunft. Was nicht modelliert ist, steht bei jedem Fall.
-
-<!-- FAELLE -->

@@ -3,6 +3,13 @@
 Wer Regeln eines Gesetzes in Lean aufgeschrieben hat, kann ihnen Fragen stellen. Die Antwort kommt nicht aus einer
 Schätzung, sondern aus einem **Beweis**, den Lean prüft.
 
+Die Fragen sind nach Themen geordnet, jedes Thema hat eine eigene Seite. Sie stammen aus
+[`Fragen.lean`](AustrianLawLean/Fragen.lean) und den Dateien unter `AustrianLawLean/Fragen/` und werden bei jeder
+Änderung des Projekts neu geprüft. Die Antworten gelten im Modell. Keine Rechtsauskunft. Wie aus einer Frage ein
+Beweis wird, steht [unter der Liste](#die-idee).
+
+<!-- FRAGEN -->
+
 ## Die Idee
 
 1. **Das Gesetz wird zu Definitionen.** § 21 NRWO etwa wird zu einer Funktion `wahlberechtigt`, die für eine Person
@@ -35,14 +42,6 @@ Sätze aus dem jeweiligen Modul. Dafür gilt sie dann ausnahmslos.
 Das Formalisieren zwingt zu genauen Fragen. „Mein Kind ist 16“ reicht nicht: Das Wahlalter zählt am Wahltag, die
 Staatsbürgerschaft am Stichtag (§ 21 Abs 2 NRWO). Wer am Tag *nach* der Wahl 16 wird, darf nicht wählen. Eine
 Frage, die man nicht genau stellen kann, kann auch das Gesetz nicht beantworten.
-
-## Beispiele
-
-Die Fragen sind nach Themen geordnet, jedes Thema hat eine eigene Seite. Sie stammen aus
-[`Fragen.lean`](AustrianLawLean/Fragen.lean) und den Dateien unter `AustrianLawLean/Fragen/` und werden bei jeder
-Änderung des Projekts neu geprüft. Die Antworten gelten im Modell. Keine Rechtsauskunft.
-
-<!-- FRAGEN -->
 
 ## Selbst eine Frage stellen
 

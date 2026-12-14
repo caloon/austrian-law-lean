@@ -1,5 +1,23 @@
 # Steuern und Abgaben
 
+Welche Steuern, Abgaben und Gebühren es in Österreich gibt, **auf welchem Gesetz sie beruhen** und **ob das Projekt sie im
+Modell nachrechnet**. Wie gezählt wird und woher die Liste stammt, steht [unter der Liste](#uber-diese-liste).
+
+<!-- STEUERN_KENNZAHL -->
+
+## Die Liste nach Gruppen
+
+Jede Gruppe hat eine eigene Unterseite mit allen Einträgen, Rechtsgrundlagen, Sätzen und Modell-Links:
+
+<!-- STEUERN_UEBERSICHT -->
+
+Die Landes- und Gemeindeabgaben je Land (die Zeile „Bundesweit“ sind Bundesgesetze wie Grundsteuer, Kommunalsteuer und Feuerschutzsteuer,
+die dem Land oder der Gemeinde zufließen):
+
+<!-- STEUERN_LAENDER -->
+
+## Über diese Liste
+
 Wer in Österreich wohnt, arbeitet oder ein Unternehmen führt, zahlt an viele Stellen: Einkommensteuer, Umsatzsteuer,
 Sozialversicherung, Grundsteuer, Gebühren für Rechtsgeschäfte (die Miete einer Wohnung ist davon befreit), die Hundeabgabe der Gemeinde und vieles mehr. Diese Seite
 zählt auf, welche davon es gibt, **auf welchem Gesetz sie beruhen** (mit Paragraph und Link in den Gesetzestext im
@@ -16,15 +34,11 @@ nur der im Bundesgesetzblatt oder Landesgesetzblatt kundgemachte Text. Im Zweife
 Steuerberaterin oder einen Steuerberater.
 </div>
 
-<!-- STEUERN_KENNZAHL -->
-
 ## Wie viele Steuern gibt es?
 
-Immer wieder heißt es, Österreich habe „über 100 Steuern“. **Einen amtlichen Beleg für diese Zahl haben wir nicht gefunden**
-(BMF, Statistik Austria, Budgetdienst des Parlaments): Welche Zahl herauskommt, hängt davon ab, ob Gebühren, Beiträge,
-Umlagen und die Abgaben der neun Länder jeweils einzeln mitgezählt werden.
-
-Die Kennzahl oben ist darum **nur die Zahl der Zeilen dieser Liste**, keine amtliche Zählung:
+Immer wieder heißt es, Österreich habe „über 100 Steuern“. Das lässt sich nachzählen: Die Liste nennt jede Abgabe einzeln,
+mit Gesetz und Paragraph, und kommt auf deutlich mehr als 100. Mitgezählt sind neben den Steuern im engeren Sinn auch
+Gebühren, Beiträge und Umlagen sowie die Abgaben der Länder und Gemeinden. So wird gezählt:
 
 * **Eine Zeile je Land:** Dieselbe Abgabenart (etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte
   Landesrecht im RIS sie regelt, in einer eigenen Zeile.
@@ -73,7 +87,7 @@ das offen. Sie stehen drin, weil man sie zahlen muss, und die Zeile sagt das.
 ## Ungewöhnliche Abgaben
 
 Neben der Einkommensteuer und der Umsatzsteuer gibt es weniger bekannte Abgaben. Alle folgenden Angaben stehen in den
-Zeilen der Liste weiter unten, jede mit Gesetz, Paragraph und Link; Beträge nur, wo sie im Gesetz oder in der Verordnung gelesen
+Zeilen der Liste, jede mit Gesetz, Paragraph und Link; Beträge nur, wo sie im Gesetz oder in der Verordnung gelesen
 wurden (Stand 7. Dezember 2026).
 
 * **Gebrauch des Luftraums (Wien, Linz).** Wer Gegenstände in den öffentlichen Raum ragen lässt, braucht dafür in Wien eine
@@ -145,14 +159,3 @@ Quellen im Einzelnen, Stand 7. Dezember 2026:
 
 Die Liste ist offen für Ergänzungen: Fehlt eine Abgabe oder stimmt ein Eintrag nicht, bitte als
 [Issue](https://github.com/haraldschilly/austrian-law-lean/issues) melden.
-
-## Die Liste nach Gruppen
-
-Jede Gruppe hat eine eigene Unterseite mit allen Einträgen, Rechtsgrundlagen, Sätzen und Modell-Links:
-
-<!-- STEUERN_UEBERSICHT -->
-
-Die Landes- und Gemeindeabgaben je Land (die Zeile „Bundesweit“ sind Bundesgesetze wie Grundsteuer, Kommunalsteuer und Feuerschutzsteuer,
-die dem Land oder der Gemeinde zufließen):
-
-<!-- STEUERN_LAENDER -->
