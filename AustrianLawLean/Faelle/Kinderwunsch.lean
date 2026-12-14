@@ -32,8 +32,9 @@ Ist die Behandlung jeweils zulässig, welche Form braucht die Zustimmung, wo dar
   (§ 1) noch eine spätere In-vitro-Fertilisation, weil keine in § 4 Abs 1 genannte Sterilität vorliegt.
 * **Verheiratet statt verpartnert** (`mira_anna_verheiratet`): Für zwei verheiratete Frauen nennt der Wortlaut weder die Z 3
   des § 2 Abs 2 noch die Ausnahme des § 3 Abs 2. Ob Z 3 entsprechend gilt, bleibt im Modell eine offene Wertung; solange sie
-  offen ist, ist das Ergebnis `offen`, für den Samen eines Dritten `nichtGenannt` (siehe `FMedG/Zulaessigkeit.lean`,
-  Befunde).
+  offen ist, ist das Ergebnis `offen`, für den Samen eines Dritten `nichtGenannt`. Für die entsprechende Geltung spricht
+  VfGH G230/2021, der beiläufig davon ausgeht, dass auch Ehefrauen die Behandlung offensteht (siehe
+  `FMedG/Zulaessigkeit.lean`, Befunde).
 
 ## Verwendete Normen
 
