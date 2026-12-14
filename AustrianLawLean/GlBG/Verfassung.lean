@@ -16,6 +16,8 @@ Wertung zu entscheiden. Der Wortlaut der verglichenen Normen steht in den Module
   Minderheit, im Vermögen, in der Geburt oder im sonstigen Status“.
 * **GlBG** (§ 3 und § 17 für das Arbeitsleben, § 30 und § 31 für Güter und Dienstleistungen): Geschlecht, ethnische Zugehörigkeit, Religion oder Weltanschauung, Alter, sexuelle Orientierung (siehe `GlBG.Tatbestaende`, `GlBG.Guetter`).
 
+**Rang:** Das GlBG (BGBl. I Nr. 66/2004, Gesetzesnummer 20003395) ist ein einfaches Bundesgesetz (ohne Verfassungsbestimmung) und bindet Private (Arbeitgeber, Anbieter); Art 7 B-VG, das BVG gegen rassische Diskriminierung und Art 14 EMRK stehen im Verfassungsrang.
+
 ## Rechtsprechung
 
 * **LG für ZRS Wien als Berufungsgericht, 34R217/23y** (18. 3. 2025, ECLI:AT:LG00003:2025:03400R00217.23Y.0318.000; Rechtssatz RWZ0000235, abgefragt mit `ris.py judikatur "B-VG Art7"`; das RIS führt ihn auch unter 34R30/25a, 34R25/25s und 34R23/25x, nicht gelesen): „Einer nur durch den Hauptwohnsitz der Kunden bestimmte unterschiedliche Preisgestaltung für öffentliche Verkehrsmittel mangelt es an einer sachlichen Rechtfertigung; die
