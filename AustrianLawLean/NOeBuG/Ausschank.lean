@@ -25,8 +25,8 @@ und Baubewilligungen). Keine Entscheidung legt Ausschankzeit, Dauer oder Fristen
 
 * **Die Gemeinde hat nur sieben Tage, der Anmelder zwei Wochen Zeit.** Wer rechtzeitig anmeldet, ist
   nach sieben Tagen vor dem Termin frei (`rechtzeitig_schliesst_frist`).
-* **Eine Pause von vier Wochen ist nur innerhalb derselben Gemeinde Pflicht.** Die Zahl 28 Tage gilt
-  für zwei Ausschankzeiten in derselben Gemeinde (`pause_grenzen`); andere Gemeinden sind nicht erfasst.
+* **Eine Pause von vier Wochen ist nur innerhalb derselben Gemeinde Pflicht.** Das Modell rechnet nur die Zahl (28 Tage, `pause_grenzen`); dass sie nur für zwei Ausschankzeiten in derselben
+  Gemeinde gilt, steht im Wortlaut von § 7 Abs 2, das Modell hat dafür keinen Parameter.
 
 ## Nicht modelliert
 

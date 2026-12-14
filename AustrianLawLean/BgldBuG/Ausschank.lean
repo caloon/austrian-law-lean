@@ -26,9 +26,10 @@ Ausnahmen nach § 6 Abs 2 (Ausstellungen, Silvester, Fasching, Fremdenverkehrssa
 * **Zwei Grenzen für die Dauer.** Sechs Monate am Stück und insgesamt neun im Kalenderjahr: Wer sechs
   Monate am Stück offen hat, darf im Jahr höchstens drei weitere Monate dazu nehmen (`dauer_sechs_monate`,
   `dauer_drei_weitere`).
-* **Gleiche Fristen wie in Niederösterreich, andere Ausschankzeit.** Zwei Wochen Anmeldung und eine Woche
-  Untersagung sind wie in Niederösterreich (`fristen_wie_noe`); der Unterschied liegt bei 24 Uhr, wo das
-  Burgenland noch offen ist und Niederösterreich nicht mehr (`zeit_unterschied_noe`).
+* **Gleiche Fristen und gleicher Zeitrahmen wie in Niederösterreich.** Zwei Wochen Anmeldung und eine Woche
+  Untersagung sind wie in Niederösterreich (`fristen_wie_noe`); beide Gesetze sagen 6 bis 24 Uhr. Der Unterschied
+  im Modell bei 24:00 (`zeit_unterschied_noe`) kommt nur von der Lesart der Endpunkte (hier eingeschlossen, in
+  Niederösterreich ausgeschlossen), nicht vom Gesetzestext.
 
 ## Nicht modelliert
 
@@ -70,9 +71,9 @@ def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
 
 /-! ## Beispiele und Sätze -/
 
-/-- § 6 Abs 1: 5:59 ist verboten, 6:00 und 24:00 erlaubt, 24:01 gibt es nicht (Minuten bis 1440). -/
+/-- § 6 Abs 1: 5:59 ist verboten, 6:00 und 24:00 erlaubt, 24:01 nicht mehr. -/
 theorem zeit_grenzen : ausschankErlaubt (uhr 5 59) = false ∧ ausschankErlaubt (uhr 6 0) = true ∧
-    ausschankErlaubt (uhr 24 0) = true :=
+    ausschankErlaubt (uhr 24 0) = true ∧ ausschankErlaubt (uhr 24 1) = false :=
   by decide
 
 /-- § 6 Abs 3: sechs Monate am Stück und neun im Jahr sind zulässig, sieben am Stück nicht. -/
@@ -95,7 +96,8 @@ theorem fristen_wie_noe : anmeldefristTage = NOeBuG.anmeldefristTage ∧
     untersagungsfristTage = NOeBuG.untersagungsfristTage :=
   ⟨rfl, rfl⟩
 
-/-- Das Burgenland hat um 24:00 noch Ausschank, Niederösterreich nicht mehr. Lesart wie in beiden Dateiköpfen. -/
+/-- Nur Lesart der Endpunkte, kein Unterschied der Gesetze: Das Modell lässt im Burgenland um 24:00 noch Ausschank zu,
+    in Niederösterreich nicht mehr (beide Gesetze sagen 6 bis 24 Uhr; siehe beide Dateiköpfe). -/
 theorem zeit_unterschied_noe : ausschankErlaubt (uhr 24 0) = true ∧
     NOeBuG.ausschankErlaubt (uhr 24 0) = false :=
   by decide

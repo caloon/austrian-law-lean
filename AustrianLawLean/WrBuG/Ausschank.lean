@@ -4,8 +4,7 @@
 Quelle: RIS, Landesrecht konsolidiert Wien, Fassung vom 14. Dezember 2026, Gesetzesnummer 20000297
 (Wiener Buschenschankgesetz, StF LGBl. Nr. 4/1976, zuletzt geändert LGBl. Nr. 13/2023). Die Verordnung
 „Ausschankzeit in Buschenschankbetrieben; Festsetzung“ (Gesetzesnummer 20000298, Fassung vom 14. Dezember
-2026) setzt nach § 7 Abs 1 die Ausschankzeit fest. Dokumentnummern der einzelnen Paragraphen stehen auf
-den RIS-Seiten „Gesamte Rechtsvorschrift“ nicht; geprüft wurde der Wortlaut der ganzen Gesetze.
+2026) setzt nach § 7 Abs 1 die Ausschankzeit fest. Die Dokumentnummern der einzelnen Paragraphen stehen in `stand.json`.
 
 § 7 Abs 1: „Die Ausübung des Buschenschankes darf nur während der täglichen Ausschankzeit erfolgen.“
 
@@ -117,7 +116,8 @@ theorem ausschank_24_dezember_grenzen : ausschankErlaubt 12 24 (uhr 7 59) = fals
     ausschankErlaubt 12 24 (uhr 14 1) = false :=
   by decide
 
-/-- § 7 Abs 1 mit VO § 1 Abs 1: Nach Mitternacht (24:01) ist der Ausschank nie erlaubt. -/
+/-- § 7 Abs 1 mit VO § 1 Abs 1: An einem gewöhnlichen Tag (hier 5. Mai) ist der Ausschank um 24:01 nicht erlaubt;
+    der 1. Jänner (VO § 1 Abs 3) ist ausgenommen. -/
 theorem nach_24_uhr_verboten : ausschankErlaubt 5 5 (uhr 24 1) = false :=
   by decide
 

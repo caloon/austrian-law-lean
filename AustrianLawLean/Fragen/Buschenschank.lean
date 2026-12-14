@@ -30,8 +30,8 @@ theorem frage_wien_heiligabend : ausschankErlaubt 12 24 (uhr 15 0) = false := by
 
 open AustrianLawLean.NOeBuG in
 /-- **Frage:** Ich melde in Niederösterreich zwei Wochen vor dem Termin an. Die Gemeinde untersagt nichts. Darf ich am Termin beginnen?
-    **Antwort:** Ja, die Gemeinde kann nur innerhalb einer Woche nach Einlangen untersagen; danach darf zum angemeldeten Termin begonnen werden. -/
-theorem frage_noe_beginn_ohne_untersagung : untersagungsfristAbgelaufen 14 = true := by decide
+    **Antwort:** Ja. Die Anmeldung ist mit 14 Tagen rechtzeitig (§ 8 Abs 1) und die Untersagungsfrist von einer Woche ist abgelaufen (§ 9 Abs 1); eine spätere Untersagung bei einem neu hervorkommenden Hindernis nach § 9 Abs 2 bleibt möglich (nicht modelliert). -/
+theorem frage_noe_beginn_ohne_untersagung : beginnZulaessig 14 = true := by decide
 
 open AustrianLawLean.NOeBuG in
 /-- **Frage:** In Niederösterreich, zwischen zwei Ausschankzeiten in derselben Gemeinde liegen drei Wochen. Ist das genug?

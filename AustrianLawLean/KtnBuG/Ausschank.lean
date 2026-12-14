@@ -25,8 +25,8 @@ Offenhaltezeit, Tageszahl oder Untersagungsfrist des K-BuG aus.
 
 ## Befunde
 
-* **Die Tageszahl ist auf 200 im Jahr gedeckelt.** Die Offenhaltezeit von 9 bis 23 Uhr gilt an jedem dieser
-  Tage (`tage_grenzen`, `zeit_grenzen`); das Gesetz setzt keine Kürzung für Wochenenden oder Feiertage.
+* **Die Tageszahl ist auf 200 im Jahr gedeckelt.** Die Offenhaltezeit von 9 bis 23 Uhr (`tage_grenzen`, `zeit_grenzen`)
+  ist im Wortlaut nicht nach Wochentagen oder Feiertagen gestaffelt; das Modell kennt keine Tage und beweist das nicht.
 * **Ohne Kenntnisnahmebescheid wie in Steiermark: keine Anmeldefrist, vier Wochen Frist.** Wer zwei Wochen
   vor dem Termin anmeldet und keinen Bescheid bekommt, darf am Termin noch nicht ausschenken
   (`ohne_bescheid_beginn_braucht_vier_wochen`). Ein positiver Kenntnisnahmebescheid nach § 3 Abs 1 kann früher
@@ -61,7 +61,8 @@ def tageOk (tageImJahr : Nat) : Bool := decide (tageImJahr ≤ 200)
 def untersagungsfristTage : Nat := 28
 
 /-- § 3 Abs 2: Ist die Frist ohne Bescheid vor dem Beginn abgelaufen, darf der Anmeldende beginnen.
-    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. -/
+    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. Lesart: „nach Ablauf dieser Frist“ ist
+    mit dem Tag des Fristablaufs (28 Tage) bereits erfüllt; das Gesetz sagt es nicht näher. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 

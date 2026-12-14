@@ -26,8 +26,8 @@ Abgefragt am 14. Dezember 2026: VwGH-Suche nach „Buschenschank“ (101 Treffer
   wohl aber eine Untersagungsfrist von vier Wochen. Wer erst zwei Wochen vor dem Termin anmeldet, darf
   am Termin noch nicht ausschenken (`beginn_braucht_vier_wochen`, `zu_spaet_angemeldet`).
   Das gilt nach dem Wortlaut („nach Ablauf dieser Frist“).
-* **Die Offenhaltezeit ist starr.** Eine Verlängerung der Zeit von 8 bis 24 Uhr ist „unzulässig“; es gibt
-  keine Ausnahme im Gesetz (`zeit_grenzen`).
+* **Die Offenhaltezeit ist starr.** Eine Verlängerung der Zeit von 8 bis 24 Uhr ist „unzulässig“; das Modell
+  kennt keine Ausnahme (`zeit_grenzen` zeigt nur die Randpunkte; der Wortlaut „unzulässig“ ist die Quelle).
 
 ## Nicht modelliert
 
@@ -56,7 +56,8 @@ def untersagungsfristTage : Nat := 28
 def anmeldefristTage? : Option Nat := none
 
 /-- § 3 Abs 2: Ist die Frist ohne Untersagungsbescheid vor dem Beginn abgelaufen, darf der Anmeldende am Termin beginnen.
-    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. -/
+    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. Lesart: „nach Ablauf dieser Frist“ ist
+    mit dem Tag des Fristablaufs (28 Tage) bereits erfüllt; das Gesetz sagt es nicht näher. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 
