@@ -1569,3 +1569,16 @@ import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Auslandsbezug
 import AustrianLawLean.KSchG.Interzession
 import AustrianLawLean.KSchG.Verbesserungsort
+import AustrianLawLean.ABGB.Auslobung
+import AustrianLawLean.ABGB.Vertragsschluss
+import AustrianLawLean.ABGB.Willenserklaerung
+import AustrianLawLean.ABGB.UngewoehnlicheKlauseln
+import AustrianLawLean.ABGB.Irrtum
+import AustrianLawLean.ABGB.ListFurcht
+import AustrianLawLean.ABGB.Unmoeglichkeit
+import AustrianLawLean.ABGB.Wertsicherung
+import AustrianLawLean.ABGB.VertragZugunstenDritter
+import AustrianLawLean.ABGB.Vertragsform
+import AustrianLawLean.ABGB.Teilschuld
+import AustrianLawLean.ABGB.Solidarschuld
+import AustrianLawLean.ABGB.Verweisnormen
