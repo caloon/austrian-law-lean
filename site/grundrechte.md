@@ -1,5 +1,12 @@
 # Karte Grundrechte
 
+Welche Grundrechte das Projekt wie weit modelliert hat, vom Staatsgrundgesetz über die EMRK bis zum Datenschutz.
+[Was die Karte zeigt und was nicht](#was-die-karte-zeigt), steht unter den Katalogen.
+
+<!-- GRUNDRECHTE_KATALOGE -->
+
+## Was die Karte zeigt
+
 Diese Seite zeigt, **welche Grundrechte das Projekt wie weit modelliert hat**: das Staatsgrundgesetz, die Europäische
 Menschenrechtskonvention mit ihren Zusatzprotokollen, die Grundrechte im B-VG und in Bundesverfassungsgesetzen, die
 Minderheitenrechte, den Datenschutz und die Gleichbehandlung. Zu jeder Bestimmung steht, welches Modul sie abbildet,
@@ -23,8 +30,6 @@ Die Module rechnen Grundrechte nach den Schablonen dieser Tabelle. Jede Zeile de
 Schablone gilt und welche Funktionen sie ausführen.
 
 <!-- GRUNDRECHTE_SCHABLONEN -->
-
-<!-- GRUNDRECHTE_KATALOGE -->
 
 ## Wie die Karte gepflegt und geprüft wird
 

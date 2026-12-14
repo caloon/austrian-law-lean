@@ -1,5 +1,20 @@
 # Dokumentenprüfungen
 
+Mietvertrag, Arbeitsvertrag oder Vereinsstatuten als Daten, geprüft auf Vollständigkeit und gegen zwingendes Recht.
+[Wie eine Prüfung funktioniert](#wie-eine-prufung-funktioniert), steht unter der Liste.
+
+<!-- PRUEFUNGEN -->
+
+## Selbst ausführen
+
+Die Prüfungen mit einem Bericht als Text kann man selbst ausführen. Die Seite [Ausprobieren](ausprobieren.html) zeigt je
+Prüfung das Dokument als Eingabe, den Befehl und den vollständigen Prüfbericht; die Ausgabe erzeugt Lean bei jedem Bau
+der Webseite neu:
+
+<!-- AUSPROBIEREN_BEISPIELE -->
+
+## Wie eine Prüfung funktioniert
+
 Eine [Frage an das Gesetz](fragen.html) prüft eine einzelne Regel, ein [Fall](faelle.html) einen
 Sachverhalt über mehrere Gesetze. Eine **Dokumentenprüfung** nimmt ein konkretes rechtliches Dokument
 (etwa Vereinsstatuten oder einen Mietvertrag), bildet dessen Bestimmungen als Datenstruktur ab — wie
@@ -16,11 +31,3 @@ gelten für *jedes* denkbare Dokument. Wo Wertungsfragen bleiben (etwa ob ein Ve
 stehen sie ausdrücklich als Parameter.
 
 Die Beispieldokumente sind frei erfunden. Die Prüfungen gelten **im Modell**, keine Rechtsauskunft.
-
-Die Prüfungen mit einem Bericht als Text kann man selbst ausführen. Die Seite [Ausprobieren](ausprobieren.html) zeigt je
-Prüfung das Dokument als Eingabe, den Befehl und den vollständigen Prüfbericht; die Ausgabe erzeugt Lean bei jedem Bau
-der Webseite neu:
-
-<!-- AUSPROBIEREN_BEISPIELE -->
-
-<!-- PRUEFUNGEN -->

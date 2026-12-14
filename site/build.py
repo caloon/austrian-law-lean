@@ -75,38 +75,78 @@ REPO = "https://github.com/haraldschilly/austrian-law-lean"
 TITEL = "Österreichisches Recht in Lean 4"
 
 SEITEN = [
-    # (Quelle, Ausgabe, Navigation)
-    ("site/start.md", "index.html", "Start"),
-    ("site/inhalt.md", "inhalt.html", "Inhalt"),
-    ("site/karte.md", "karte.html", "Karte"),
-    ("site/gesetze.md", "gesetze.html", "Gesetze"),
-    ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
-    ("site/diagramme.md", "diagramme.html", "Diagramme"),
-    ("site/befunde.md", "befunde.html", "Befunde"),
-    ("site/spannungen.md", "spannungen.html", "Spannungen"),
-    ("site/fehler.md", "fehler.html", "Fehler"),
-    ("site/fragen.md", "fragen.html", "Fragen"),
-    ("site/faelle.md", "faelle.html", "Fälle"),
-    ("site/praxisfaelle.md", "praxisfaelle.html", "Praxis"),
-    ("site/steuern.md", "steuern.html", "Steuern und Abgaben"),
-    ("site/richtlinien.md", "richtlinien.html", "Richtlinien"),
-    ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
-    ("site/ausprobieren.md", "ausprobieren.html", "Ausprobieren"),
-    ("site/plan.md", "plan.html", "Plan"),
-    ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
+    # (Quelle, Ausgabe); Name und Platz im Menü stehen in MENUE
+    ("site/start.md", "index.html"),
+    ("site/inhalt.md", "inhalt.html"),
+    ("site/karte.md", "karte.html"),
+    ("site/gesetze.md", "gesetze.html"),
+    ("site/grundrechte.md", "grundrechte.html"),
+    ("site/diagramme.md", "diagramme.html"),
+    ("site/befunde.md", "befunde.html"),
+    ("site/spannungen.md", "spannungen.html"),
+    ("site/fehler.md", "fehler.html"),
+    ("site/fragen.md", "fragen.html"),
+    ("site/faelle.md", "faelle.html"),
+    ("site/praxisfaelle.md", "praxisfaelle.html"),
+    ("site/steuern.md", "steuern.html"),
+    ("site/richtlinien.md", "richtlinien.html"),
+    ("site/pruefungen.md", "pruefungen.html"),
+    ("site/ausprobieren.md", "ausprobieren.html"),
+    ("site/plan.md", "plan.html"),
+    ("site/verwandte.md", "verwandte.html"),
+    ("site/ueber.md", "ueber.html"),
+    ("site/impressum.md", "impressum.html"),
+]
+# Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
+# Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite).
+# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz.
+MENUE = [
+    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
+        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
+        ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
+        ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
+        ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
+        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
+    ]),
+    ("Gesetze", "Was erfasst ist und was noch fehlt.", [
+        ("inhalt.html", "Nach Themen", "Alle Gesetze, Bestimmungen und wichtigsten Sätze, nach Lebensbereichen."),
+        ("gesetze.html", "Nach Paragraphen", "ABGB, StGB, AVG und andere, Paragraph für Paragraph."),
+        ("grundrechte.html", "Grundrechte", "StGG, EMRK, B-VG und Datenschutz, mit Prüfschablonen und Lücken."),
+        ("steuern.html", "Steuern und Abgaben", "Jede Steuer, Abgabe und Gebühr mit Gesetz und Paragraph."),
+        ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
+        ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
+    ]),
+    ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
+        ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
+        ("spannungen.html", "Spannungen", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
+        ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
+        ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
+    ]),
+    ("Lean", "Der Code und was er beweist.", [
+        ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
+        ("docs/AustrianLawLean.html", "API-Dokumentation", "Jede Definition und jeder Satz, erzeugt mit doc-gen4."),
+        ("leanviz/", "Deklarationskarte", "Was jeder Satz verwendet und wo er verwendet wird."),
+    ]),
+    ("Projekt", "Worum es geht und wie man mitmacht.", [
+        ("ueber.html", "Über das Projekt", "Idee, Arbeitsweise, Papers und Lizenz. With a summary in English."),
+        ("plan.html", "Plan", "Ziel, Stand und woran gerade gearbeitet wird."),
+        ("verwandte.html", "Verwandte Projekte", "Vergleich mit Catala, L4, Offenes Recht und anderen."),
+        ("impressum.html", "Impressum", "Offenlegung, Urheberrecht und Datenschutz."),
+        (REPO, "GitHub", "Quellcode, Issues und Beiträge."),
+    ]),
 ]
 # Unterseiten unter „Diagramme“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Diagramme“.
 DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
 ]
-# Einzelne Leserseiten (Kopfnavigation: »Einordnung« steht von Hand in `seite()`, die übrigen über Startseite und Fließtext verlinkt).
+# Einzelne Leserseiten (im Menü unter „Lean“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
-                          "verwandte.html")
+                          "verwandte.html", "ueber.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -127,7 +167,7 @@ def link(href: str, basis: str = "") -> str:
             return basis + ausgabe + anker
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
         return (basis + href) if not href.startswith("../") else href
-    for quelle, ausgabe, _ in SEITEN:
+    for quelle, ausgabe in SEITEN:
         if pfad in (quelle, Path(quelle).name):
             return basis + ausgabe + anker
     m = re.fullmatch(r"(AustrianLawLean(?:/[A-Za-z0-9_]+)*)\.lean", pfad)
@@ -454,12 +494,16 @@ def lean_html(code: str) -> str:
     return highlight(code, LEAN_LEXER, LEAN_FORMAT)
 
 
-def highlight_css() -> str:
-    """Farben für die Hervorhebung, hell und (bei dunklem Farbschema) dunkel."""
-    hell = HtmlFormatter(style="default", nobackground=True).get_style_defs(".highlight")
-    dunkel = HtmlFormatter(style="github-dark", nobackground=True).get_style_defs(".highlight")
-    return ("\n/* Syntaxhervorhebung (Pygments) */\n" + hell
-            + "\n@media (prefers-color-scheme: dark) {\n" + dunkel + "\n}\n")
+# Pygments umschließt jedes Zeichen mit einem <span>. Farben hat nur, was `site/style.css` (Abschnitt „Lean-Code“) nennt
+# (Schlüsselwörter k…, Kommentare c…, Texte s…, Zahlen m…, Sorten wie `Prop` kt); der Rest wäre nur Ballast.
+SPAN_OHNE_FARBE = re.compile(r'<span class="(?!k|c|s|m)[a-z0-9]+">([^<]*)</span>')
+
+
+def ohne_ballast(body: str) -> str:
+    """Entfernt die <span> ohne Farbe aus den Codeblöcken (nach `api_links`, das die Klassen der Namen noch braucht) und die
+    Zeilenumbrüche zwischen den Zellen der Tabellen."""
+    body = re.sub(r"(</?(?:table|thead|tbody|tr|td|th)(?: [^>]*)?>)\n(?=</?(?:table|thead|tbody|tr|td|th)\b)", r"\1", body)
+    return re.sub(r'<div class="highlight"><pre>.*?</pre>', lambda m: SPAN_OHNE_FARBE.sub(r"\1", m.group(0)), body, flags=re.S)
 
 
 # RIS-Dokumentnummern: NOR… (Bundesrecht) und L??… (Landesrecht), wie in tools/zitate.py
@@ -732,13 +776,13 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
                            extension_configs={"toc": {"toc_depth": "2-2"}})
     body = md.convert(listen_trennen(text))
     if toc and md.toc_tokens:
-        body = re.sub(r"(</h1>)", r'\1<nav class="toc"><p>Auf dieser Seite</p>' + md.toc + "</nav>",
+        body = re.sub(r"(</h1>)", r'\1<details class="toc"><summary>Auf dieser Seite</summary>' + md.toc + "</details>",
                       body, count=1)
     body = re.sub(r'(href|src)="([^"]*)"',
                   lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
     body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
     body = ris_links(body)
-    body = api_links(body, basis, seite, eigenes_modul, importe)
+    body = ohne_ballast(api_links(body, basis, seite, eigenes_modul, importe))
     m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     titel = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else TITEL
     return titel, body
@@ -981,7 +1025,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
 
 def uebersicht_karten_html(eintraege: list[dict]) -> str:
     karten = [
-        f'<a class="entry-card" href="{html.escape(e["rel_url"])}">'
+        f'<a href="{html.escape(e["rel_url"])}">'
         f'<b>{html.escape(e.get("karte_titel", e["titel"]))}</b>'
         f'<span>{html.escape(e["kurz"])}</span></a>'
         for e in eintraege
@@ -1038,10 +1082,9 @@ def steuern_kennzahl(zeilen: list[dict]) -> str:
     alle, abgeschafft, modelliert = steuern_zahlen(zeilen)
     land = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN)
     bund = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN and z["land"] == "Bundesweit")
-    return (f'<p class="kennzahl"><b>{alle}</b> Einträge, davon <b>{abgeschafft}</b> abgeschaffte Abgaben und '
-            f"<b>{land}</b> Landes- und Gemeindeabgaben (davon {bund} Bundesgesetze, die übrigen aus den neun Ländern). "
-            f"<b>Modelliert: {modelliert} von {alle}.</b> Die Zahl ist die Zahl der Zeilen dieser Liste, keine amtliche "
-            f"Zählung (siehe unten).</p>")
+    return (f'<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu {abgeschafft} abgeschaffte. '
+            f"{land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die übrigen aus den neun Ländern, "
+            f"je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>")
 
 
 def steuern_uebersicht(zeilen: list[dict]) -> str:
@@ -1092,7 +1135,7 @@ def kuerze_satz(text: str, grenze: int = 60) -> str:
 
 def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
     """Eine Tabelle: Name (mit „auch genannt“), Rechtsgrundlage, Satz, Erhebung, im Modell.
-    Auf schmalen Bildschirmen stapelt `style.css` die Zellen (Beschriftung aus `data-label`)."""
+    Auf schmalen Bildschirmen stapelt `style.css` die Zellen (die Beschriftung steht dort je Spalte)."""
     e = html.escape
     reihen = []
     for z in sorted(drin, key=lambda x: x["name"]):
@@ -1123,11 +1166,11 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
                   f'{belege}'
                   f'<p class="quelle">Aufnahme in die Liste: {e(z["quelle"])}</p></details>')
         reihen.append(
-            f'<tr><td data-label="Name"><b>{e(z["name"])}</b>{auch}{detail}</td>'
-            f'<td data-label="Rechtsgrundlage">{grundlage}</td>'
-            f'<td data-label="Satz oder Betrag">{satz}</td>'
-            f'<td data-label="Erhebung und Ertrag">{erhebung}</td>'
-            f'<td data-label="Im Modell">{modell}</td></tr>')
+            f'<tr><td><b>{e(z["name"])}</b>{auch}{detail}</td>'
+            f'<td>{grundlage}</td>'
+            f'<td>{satz}</td>'
+            f'<td>{erhebung}</td>'
+            f'<td>{modell}</td></tr>')
     return ('<table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
             '<th>Satz oder Betrag</th><th>Erhebung und Ertrag</th><th>Im Modell</th></tr></thead><tbody>'
             + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
@@ -1164,64 +1207,27 @@ def steuern_seiten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dic
 # --- Gerüst ----------------------------------------------------------------------------------------
 
 
+def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[str, str, str]]]]:
+    """`MENUE` ohne die Seiten, die in diesem Bau fehlen (API-Dokumentation, Deklarationskarte)."""
+    def da(ziel: str) -> bool:
+        return (hat_docs or not ziel.startswith("docs/")) and (hat_leanviz or not ziel.startswith("leanviz/"))
+    return [(g, satz, [e for e in eintraege if da(e[0])]) for g, satz, eintraege in MENUE]
+
+
+def menue_pruefen() -> None:
+    """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
+    ziele = [z for _, _, eintraege in MENUE for z, _, _ in eintraege]
+    for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
+        if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
+            raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
+
+
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
-    karten = ['<a class="entry-card" href="inhalt.html"><b>Inhalt</b>'
-              '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
-              '<a class="entry-card" href="karte.html"><b>Karte</b>'
-              '<span>Umfangskarte der Bibliothek nach Rechtsgebieten: was abgedeckt ist und was noch fehlt</span></a>',
-              '<a class="entry-card" href="gesetze.html"><b>Gesetze</b>'
-              '<span>Paragraph für Paragraph: welche Bestimmungen der großen Gesetze (ABGB, StGB, AVG, …) erfasst sind, '
-              'mit Gliederung, Anteil und Lean-Modul; dazu alle Gesetze im Modell</span></a>',
-              '<a class="entry-card" href="grundrechte.html"><b>Grundrechte</b>'
-              '<span>Karte der österreichischen Grundrechte (StGG, EMRK, B-VG, Minderheiten, Datenschutz) mit '
-              'Prüfschablonen und Lücken</span></a>',
-              '<a class="entry-card" href="diagramme.html"><b>Diagramme</b>'
-              '<span>grafische Abläufe aus Lean-Modulen (Graphviz DOT): Pflichten-Schablone, Fristen und '
-              'Eingriffsprüfung</span></a>',
-              '<a class="entry-card" href="befunde.html"><b>Befunde</b>'
-              '<span>was beim Formalisieren sichtbar wird: Stichtage, Rundungen, Grenzfälle, nach Themen '
-              'geordnet</span></a>',
-              '<a class="entry-card" href="spannungen.html"><b>Spannungen</b>'
-              '<span>wo Wortlaut, Materialien und Rechtsprechung auseinandergehen, und welcher Lesart das '
-              'Modell folgt</span></a>',
-              '<a class="entry-card" href="fehler.html"><b>Fehler</b>'
-              '<span>mutmaßliche Fehler im geltenden Gesetz: Verweise ins Leere, Zahlen, die sich widersprechen, '
-              'falsche Einheiten; jeder Fund mit Wortlaut und Beleg</span></a>',
-              '<a class="entry-card" href="fragen.html"><b>Fragen</b>'
-              '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
-              '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
-              '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
-              'jeder Schritt bewiesen</span></a>',
-              '<a class="entry-card" href="praxisfaelle.html"><b>Praxis</b>'
-              '<span>entschiedene Fälle aus der echten Welt (OGH, VwGH, VfGH), im Modell nachgerechnet und mit '
-              'dem Spruch verglichen</span></a>',
-              '<a class="entry-card" href="steuern.html"><b>Steuern und Abgaben</b>'
-              '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, nach Gruppen aufgeteilt</span></a>',
-              '<a class="entry-card" href="richtlinien.html"><b>Richtlinien</b>'
-              '<span>Verwaltungsrichtlinien (erste Gruppe: BMF-Findok) getrennt vom Gesetz, mit Fassung, '
-              'Abrufdatum und Hash</span></a>',
-              '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
-              '<span>ein Dokument (etwa Mietvertrag, Arbeitsvertrag oder Vereinsstatuten) auf Vollständigkeit und '
-              'Rechtskonformität geprüft</span></a>',
-              '<a class="entry-card" href="ausprobieren.html"><b>Ausprobieren</b>'
-              '<span>Prüfungen selbst ausführen: Dokument, Befehl und echte Ausgabe in Lean 4</span></a>',
-              '<a class="entry-card" href="plan.html"><b>Plan</b>'
-              '<span>Ziel, Stand und woran gerade gearbeitet wird</span></a>',
-              '<a class="entry-card" href="verwandte.html"><b>Verwandte Projekte</b>'
-              '<span>Vergleich mit anderen Formalisierungen (USA, Kanada, Italien, Indien, Offenes Recht, Catala, '
-              'L4)</span></a>',
-              '<a class="entry-card" href="was-lean-beweist.html"><b>Was Lean beweist</b>'
-              '<span>drei Ebenen: vom Kernel bewiesen, laufend geprüft und bewusst offen gelassen — mit '
-              'aktuellen Zahlen</span></a>']
-    if hat_docs:
-        karten.append('<a class="entry-card" href="docs/AustrianLawLean.html"><b>API-Dokumentation</b>'
-                      '<span>jede Datei, Definition und jeder Satz mit Aussage und Erläuterung, '
-                      'erzeugt mit doc-gen4</span></a>')
-    if hat_leanviz:
-        karten.append('<a class="entry-card" href="leanviz/"><b>Deklarationskarte</b>'
-                      '<span>alle Definitionen und Sätze als Karte: was jede verwendet und was sie verwendet, '
-                      'erzeugt mit LeanViz</span></a>')
-    return f'<div class="entry">{"".join(karten)}</div>'
+    """Die Übersicht der Startseite: je Gruppe des Menüs ein Abschnitt mit ihren Seiten."""
+    return '<div class="wege">' + "".join(
+        f'<section><h2>{g}</h2><p>{satz}</p><ul>'
+        + "".join(f'<li><a href="{z}">{n}</a> <span>{kurz}</span></li>' for z, n, kurz in eintraege)
+        + "</ul></section>" for g, satz, eintraege in menue(hat_docs, hat_leanviz)) + "</div>"
 
 
 # Zählung der bewiesenen Sätze: dieselbe wie in tools/paper_zahlen.py (auch `private theorem` und `@[simp] theorem`),
@@ -1303,28 +1309,82 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
     return "\n".join(zeilen)
 
 
+# Suchverzeichnis (`suche.json`): [Titel, Pfad, Menüname] je erzeugter Seite, in der Reihenfolge des Baus.
+SUCHE: list[list[str]] = []
+
+
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
-          basis: str = "") -> str:
+          basis: str = "", pfad: str = "") -> str:
+    """Das Gerüst jeder Seite. `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst (Standard: `aktuell`)."""
     nav = []
-    for _, a, n in SEITEN:
-        nav.append(f'<a href="{basis}{a}"{" class=current" if a == aktuell else ""}>{n}</a>')
-        if a == "ausprobieren.html":  # Leserseite »Was Lean hier beweist«, kurzer Name in der Kopfnavigation
-            nav.append(f'<a href="{basis}was-lean-beweist.html"{" class=current" if aktuell == "was-lean-beweist.html" else ""}>Einordnung</a>')
-    if hat_docs:
-        nav.append(f'<a href="{basis}docs/index.html">API-Dokumentation</a>')
-    if hat_leanviz:
-        nav.append(f'<a href="{basis}leanviz/">Deklarationskarte</a>')
-    nav.append(f'<a href="{REPO}">GitHub</a>')
+    bereich = ""
+    for gruppe, _, eintraege in menue(hat_docs, hat_leanviz):
+        links = []
+        for z, n, _ in eintraege:
+            hier = z == aktuell
+            if hier:
+                bereich = n
+            ziel = z if z.startswith("https:") else basis + z
+            links.append(f'<a href="{ziel}"{" class=hier" if hier else ""}>{n}</a>')
+        nav.append(f'<details name="m"><summary>{gruppe}</summary><div>{"".join(links)}</div></details>')
+    SUCHE.append([titel, pfad or aktuell, bereich])
     kopf = TITEL if titel == TITEL else f"{titel} · {TITEL}"
+    start = " class=start" if aktuell == "index.html" else ""
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{html.escape(kopf)}</title><link rel="stylesheet" href="{basis}style.css"></head><body>'
-            f'<header><a class="brand" href="{basis}index.html">{TITEL}</a><nav>{"".join(nav)}</nav></header>'
+            f'<title>{html.escape(kopf)}</title><link rel="icon" href="{basis}favicon.svg">'
+            f'<link rel="stylesheet" href="{basis}style.css"><script src="{basis}modus.js"></script>'
+            f'<script src="{basis}seite.js" data-basis="{basis}" defer></script></head>'
+            f'<body{start}><a class="sprung" href="#text">Zum Inhalt</a>'
+            f'<header><a class="brand" href="{basis}index.html">{TITEL}</a>'
+            f'<nav id="menue" popover aria-label="Menü">{"".join(nav)}</nav>'
+            f'<button class="menue-knopf" popovertarget="menue">Menü</button></header>'
             f'<div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft. '
-            f'<a href="{basis}index.html#haftungsausschluss">Haftungsausschluss</a></div>\n<main>\n{body}\n</main>\n'
-            f'<footer>Inoffiziell, keine Rechtsauskunft. Rechtsstand {rechtsstand()}. Erzeugt aus dem Repository '
-            f'<a href="{REPO}">haraldschilly/austrian-law-lean</a>, Apache-2.0. Gesetzestexte: RIS, CC BY 4.0. '
-            f'· <a href="https://harald.schil.ly/impressum/">Impressum</a></footer>\n</body></html>\n')
+            f'<a href="{basis}index.html#haftungsausschluss">Haftungsausschluss</a></div>\n<main id="text">\n{body}\n</main>\n'
+            f'<footer>Rechtsstand {rechtsstand()}. Gesetzestexte: RIS, CC BY 4.0. Code: '
+            f'<a href="{REPO}">GitHub</a>, Apache-2.0. '
+            f'<a href="{basis}impressum.html">Impressum und Datenschutz</a></footer>\n</body></html>\n')
+
+
+# --- API-Dokumentation ohne fremde Server ------------------------------------------------------------
+
+# doc-gen4 bindet MathJax, ein Polyfill und zwei Schriften von CDNs ein. Der Datenschutzabschnitt (site/impressum.md) sagt
+# aber: Beim Öffnen einer Seite wird nichts von fremden Servern geladen. `docs_lokal` ersetzt sie und prüft das Ergebnis.
+DOCS_MATHJAX = re.compile(r'<script([^>]*) src="https://cdn\.jsdelivr\.net/npm/mathjax@3/es5/tex-mml-chtml\.js">')
+DOCS_POLYFILL = re.compile(r'<script[^>]* src="https://cdnjs\.cloudflare\.com/polyfill/[^"]*">\s*</script>')
+DOCS_WURZEL = re.compile(r'<link rel="stylesheet" href="([^"]*)style\.css"')
+DOCS_IMPORT = re.compile(r"@import url\('https://cdnjs\.cloudflare\.com/ajax/libs/(?:lato-font|juliamono)/[^']*'\);\s*")
+DOCS_FREMD = re.compile(r"""<(?:script|img|iframe|source|video|audio)\b[^>]*\bsrc="(?:https?:)?//[^"]*"|<link\b[^>]*\bhref="(?:https?:)?//[^"]*\"""")
+CSS_FREMD = re.compile(r"""(?:@import\s+(?:url\()?|url\()\s*['"]?(?:https?:)?//[^'")]*""")
+DOCS_SCHRIFTEN = """@font-face { font-family: 'Lato Medium'; src: url(../schriften/source-sans-3.woff2) format('woff2'); font-weight: 200 900; }
+@font-face { font-family: 'JuliaMono'; src: url(../schriften/lean-mono.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'JuliaMono'; src: url(../schriften/lean-mono-fett.woff2) format('woff2'); font-weight: 700; }
+"""
+
+
+def docs_lokal(docs: Path, mathjax: Path | None) -> None:
+    """Ersetzt in der kopierten API-Dokumentation alles, was von fremden Servern käme. Bleibt etwas übrig, bricht der Bau ab."""
+    if mathjax is not None:
+        shutil.copytree(mathjax, docs / "mathjax", dirs_exist_ok=True)
+    rest: list[str] = []
+    for f in docs.rglob("*.html"):
+        alt = f.read_text(encoding="utf-8")
+        t = DOCS_POLYFILL.sub("", alt)
+        wurzel = DOCS_WURZEL.search(t)
+        if mathjax is not None and wurzel:
+            t = DOCS_MATHJAX.sub(lambda m: f'<script{m.group(1)} src="{wurzel.group(1)}mathjax/tex-mml-chtml.js">', t)
+        rest += [f"{f.relative_to(docs)}: {m}" for m in DOCS_FREMD.findall(t)]
+        if t != alt:
+            f.write_text(t, encoding="utf-8")
+    for f in docs.rglob("*.css"):
+        alt = f.read_text(encoding="utf-8")
+        t, anzahl = DOCS_IMPORT.subn("", alt)
+        if anzahl:
+            f.write_text(DOCS_SCHRIFTEN + t, encoding="utf-8")
+        rest += [f"{f.relative_to(docs)}: {m}" for m in CSS_FREMD.findall(t)]
+    if rest:
+        raise SystemExit(f"FEHLER: Die API-Dokumentation lädt {len(rest)}-mal von fremden Servern (docs_lokal in site/build.py anpassen; "
+                         "für MathJax: tools/mathjax_holen.sh und --mathjax):\n  " + "\n  ".join(rest[:20]))
 
 
 # --- Ausprobieren: eine Seite je Prüfung mit Eingabe, Befehl und echter Ausgabe (site/pruefungen.json) ---------
@@ -1616,6 +1676,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("ausgabe", type=Path, nargs="?")
     p.add_argument("--api-docs", type=Path, default=None)
+    p.add_argument("--mathjax", type=Path, default=None,
+                   help="Verzeichnis aus tools/mathjax_holen.sh; die API-Dokumentation lädt MathJax dann von der eigenen Seite")
     p.add_argument("--leanviz", type=Path, default=None)
     p.add_argument("--ausprobieren", type=Path, default=None,
                    help="Verzeichnis mit den Ausgaben von `lake env lean` für die Seiten unter „Ausprobieren“ "
@@ -1632,6 +1694,7 @@ def main() -> None:
     if a.api_index is not None:
         API = ApiIndex(a.api_index, a.api_docs)
         API_AUSNAHMEN = api_ausnahmen_laden()
+    menue_pruefen()
     aus: Path | None = a.ausgabe
     hat_docs = a.api_docs is not None
     hat_leanviz = a.leanviz is not None
@@ -1640,10 +1703,12 @@ def main() -> None:
         aus.mkdir(parents=True, exist_ok=True)
         if hat_docs:
             shutil.copytree(a.api_docs, aus / "docs", dirs_exist_ok=True)
+            docs_lokal(aus / "docs", a.mathjax)
         if hat_leanviz:
             shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
-        (aus / "style.css").write_text((ROOT / "site" / "style.css").read_text(encoding="utf-8") + highlight_css(),
-                                       encoding="utf-8")
+        for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "seite.js"):
+            shutil.copy(ROOT / "site" / datei, aus / datei)
+        shutil.copytree(ROOT / "site" / "schriften", aus / "schriften", dirs_exist_ok=True)
         shutil.copy(ROOT / "stand.json", aus / "stand.json")
         if (ROOT / "site" / "umfang.svg").exists():
             shutil.copy(ROOT / "site" / "umfang.svg", aus / "umfang.svg")
@@ -1691,7 +1756,7 @@ def main() -> None:
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
     steuer_liste = steuern_seiten(steuer_zeilen, modul_seiten)
 
-    for quelle, ausgabe, _ in SEITEN:
+    for quelle, ausgabe in SEITEN:
         text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
         text = text.replace("<!-- INHALT -->", inhalt_text)
         text = text.replace("<!-- PRUEFUNGEN -->", themen_karten_md(pruefungen, ("Prüfung", "Prüfungen")))
@@ -1726,6 +1791,12 @@ def main() -> None:
         if not CHECK_ONLY:
             assert aus is not None
             body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
+            if "<!-- ABSTIMMUNG -->" in body:  # Beispiel der Startseite; der Code kommt aus der Lean-Datei
+                beispiel = (ROOT / "site" / "abstimmung.html").read_text(encoding="utf-8")
+                for name in ("beschlossen", "sperrminoritaet"):
+                    code = ohne_ballast(lean_auszug(f"AustrianLawLean/BVG/Verfassungsgesetz.lean#{name}"))
+                    beispiel = beispiel.replace(f"<!-- LEAN {name} -->", code)
+                body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
             if "<!-- UMFANG_KARTE -->" in body:
                 body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
             (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
@@ -1749,7 +1820,7 @@ def main() -> None:
                 assert aus is not None
                 ziel = aus / e["rel_url"]
                 ziel.parent.mkdir(parents=True, exist_ok=True)
-                ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+                ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../", pfad=e["rel_url"]), encoding="utf-8")
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:
@@ -1759,7 +1830,7 @@ def main() -> None:
             assert aus is not None
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis), encoding="utf-8")
+            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis, pfad=e["rel_url"]), encoding="utf-8")
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN: Abläufe aus site/dot.md, Stufenbau aus site/stufenbau.md)
     for quelle, ausgabe in DIAGRAMM_SEITEN:
@@ -1769,7 +1840,7 @@ def main() -> None:
             assert aus is not None
             ziel = aus / ausgabe
             ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+            ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
     # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
     for quelle, ausgabe, aktuell in LESER_SEITEN:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
@@ -1786,6 +1857,7 @@ def main() -> None:
             (aus / ausgabe).write_text(seite(l_titel, l_body, aktuell, hat_docs, hat_leanviz), encoding="utf-8")
     if not CHECK_ONLY:
         assert aus is not None
+        (aus / "suche.json").write_text(json.dumps(SUCHE, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         # Weiterleitung für bisherige Links auf dot.html
         (aus / "dot.html").write_text(
             '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'

@@ -162,8 +162,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 
 SEITE_HTML = r"""<div id="umfang-karte" class="umfang">
 <style>
-.umfang{--zelle:#e4e6ea;--rand:#fff;--text:#1c1f24;--sub:#555b66;--kreis:#2a2f38;margin:1rem 0}
-@media (prefers-color-scheme: dark){.umfang{--zelle:#2b3038;--rand:#14171c;--text:#e8eaee;--sub:#a4abb8;--kreis:#d6dae2}}
+.umfang{--zelle:light-dark(#e4e6ea,#2b3038);--rand:light-dark(#fff,#14171c);--text:light-dark(#1c1f24,#e8eaee);--sub:light-dark(#555b66,#a4abb8);--kreis:light-dark(#2a2f38,#d6dae2);margin:1rem 0}
 .umfang .leiste{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.5rem}
 .umfang button,.umfang input{font:inherit;padding:.25rem .6rem}
 .umfang svg{width:100%;height:auto;display:block;border:1px solid var(--zelle)}

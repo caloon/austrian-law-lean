@@ -87,7 +87,8 @@ jobs:
           lake env lean --run verify/ApiIndex.lean > "$RUNNER_TEMP/api-index.tsv"
           # Seiten unter „Ausprobieren“: echte Ausgabe der Prüfer (Liste: site/pruefungen.json; lokal derselbe Aufruf)
           tools/pruefungen_ausgaben.sh "$RUNNER_TEMP/ausprobieren"
-          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
+          tools/mathjax_holen.sh "$RUNNER_TEMP/mathjax"
+          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --mathjax "$RUNNER_TEMP/mathjax" --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
             --ausprobieren "$RUNNER_TEMP/ausprobieren"
           du -sh _site
       - name: Seitengröße prüfen (neue Seiten höchstens 60 KB, große Seiten nur schrumpfend, verify/seitengroesse.json)
