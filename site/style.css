@@ -264,3 +264,16 @@ tr:target { background: rgba(154, 103, 0, 0.12); }
     text-transform: uppercase; letter-spacing: 0.03em; }
   table.grundrechte td:first-child::before { display: none; }
 }
+
+/* Seite „Richtlinien“ */
+table.richtlinien td { font-size: 0.9rem; }
+table.richtlinien td code { white-space: nowrap; }
+@media (max-width: 720px) {
+  table.richtlinien, table.richtlinien tbody, table.richtlinien tr, table.richtlinien td { display: block; width: 100%; }
+  table.richtlinien thead { display: none; }
+  table.richtlinien tr { border: 1px solid var(--rule); border-radius: 4px; margin: 0.8rem 0; padding: 0.3rem 0.5rem; }
+  table.richtlinien td { border-bottom: none; padding: 0.25rem 0; }
+  table.richtlinien td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.03em; }
+  table.richtlinien td:first-child::before { display: none; }
+}
