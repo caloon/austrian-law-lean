@@ -69,6 +69,8 @@ und 2).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** LStR 2002 Rz 769 (BMF-Findok, Fassung 26 ab 18. 12. 2025, GZ 2025-0.951.634; Abschnitt 11.3, Kapitelfassung ab 4. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/lstr-2002/rz-769`; Quelle: Bundesministerium für Finanzen, Findok): „Der Familienbonus Plus steht unbeschränkt Steuerpflichtigen für ein Kind zu, für das Familienbeihilfe nach dem FLAG 1967 gewährt wird. Nicht erforderlich ist, dass für das Kind für mehr als sechs Monate im Kalenderjahr Familienbeihilfe zusteht. Der Familienbonus Plus ist ein Monatsbetrag und steht nur auf Antrag zu.“ Und zu den Beträgen ab 2024: „166,68 Euro […] bis zu dem Monat, in dem das Kind den 18. Geburtstag hat, und 58,34 Euro […] ab dem Monat nach dem 18. Geburtstag, so lange für das Kind Familienbeihilfe gewährt wird.“ Verhältnis zum modellierten Gesetz (§ 33 Abs 3a Z 1 EStG 1988): **deckt** die Monatsbeträge und die altersabhängige Umstellung und **ergänzt** die Klarstellung, dass keine Sechs-Monats-Mindestdauer des Familienbeihilfenbezugs erforderlich ist (die im Gesetz ab 1. Jänner 2027 geltende Fassung `NOR40279911` liegt nach dem Fassungsdatum der LStR).
+
 ## Rechtsprechung
 
 * **VwGH 19.10.2023, Ro 2023/13/0017** (`ECLI:AT:VWGH:2023:RO2023130017.J09` und `.J06`): Der

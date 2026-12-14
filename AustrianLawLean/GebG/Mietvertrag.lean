@@ -39,6 +39,10 @@ Zitate (Tarifpost 5, mit Auslassungen):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** GebR 2025 Rz 1346 und 1355 (BMF-Findok, Fassung 2 ab 17. 4. 2025, GZ 2025-0.288.445; Abschnitte 27.3.2.2.4 und 27.3.4.1, Kapitelfassung ab 1. 4. 2025; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/gebr-2025/rz-1346` und `bmf-findok/gebr-2025/rz-1355`; Quelle: Bundesministerium für Finanzen, Findok):
+* **GebR 2025 Rz 1346:** „Auf unbestimmte Dauer abgeschlossene Bestandverträge, bei denen zunächst für eine bestimmte Zeit ein beiderseitiger Kündigungsverzicht vereinbart wurde, sind für die Zeit des Kündigungsverzichtes als Verträge mit bestimmter Dauer und für die anschließende unbestimmte Zeit als solche von unbestimmter Vertragsdauer zu vergebühren.“ Verhältnis zum modellierten Gesetz (§ 33 TP 5 Abs 3 GebG 1957): **deckt** die im Modell nach VwGH Ro 2025/16/0004 abgebildete Kombination aus bestimmter und unbestimmter Dauer und **ergänzt** sie um die Behandlung unterschiedlich langer einseitiger Kündigungsverzichte (maßgeblich ist der gemeinsame kürzere Zeitraum; zum 18-fachen Deckel bei über 18 Jahren äußert sich Rz 1346 nicht).
+* **GebR 2025 Rz 1355:** „Unter "Wohnräumen" sind Gebäude oder Gebäudeteile zu verstehen, die überwiegend Wohnzwecken dienen, einschließlich sonstiger selbständiger Räume und anderer Teile der Liegenschaft (wie Keller- und Dachbodenräume, Abstellplätze und Hausgärten, die typischerweise Wohnräumen zugeordnet sind/zuzuordnen sind).“ Verhältnis zum modellierten Gesetz (§ 33 TP 5 Abs 4 Z 1 GebG 1957): **ergänzt** den unbestimmten Begriff „Wohnräume“ (im Modell Eingabe) um das Kriterium „überwiegend Wohnzwecken“ samt typischerweise zugeordneten Nebenflächen wie Abstellplätzen und Hausgärten.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GebG §33 TP5" --gericht Vwgh` (485 Treffer, gelesen die ersten zehn) und

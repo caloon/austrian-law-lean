@@ -30,6 +30,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UStR 2000 Rz 995 und 996 (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitte 6.1.27.1.2 und 6.1.27.1.3, Kapitelfassung ab 9. 12. 2024; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/ustr-2000/rz-995` und `bmf-findok/ustr-2000/rz-996`; Quelle: Bundesministerium für Finanzen, Findok):
+* **UStR 2000 Rz 995:** „Es ist auf den Zeitpunkt der Ausführung der Umsätze abzustellen, auf die Vereinnahmung der Zahlung kommt es hingegen nicht an.“ Und: „Anders als bei der bis 31.12.2024 geltenden Kleinunternehmerregelung ist jedoch bei der Berechnung der Kleinunternehmergrenze nicht auf eine unterstellte Steuerpflicht abzustellen“. Verhältnis zum modellierten Gesetz (§ 6 Abs 1 Z 27 UStG 1994): **deckt** den gesetzlichen Maßstab der ausgeführten Umsätze ohne Herausrechnung fiktiver Umsatzsteuer und **ergänzt** um die Klarstellung, dass der Ausführungszeitpunkt (nicht die Zahlungsvereinnahmung) maßgeblich ist.
+* **UStR 2000 Rz 996:** „Wird die Kleinunternehmergrenze um nicht mehr als 10% überschritten, so kann die Befreiung noch bis zum Ende des Kalenderjahres in Anspruch genommen werden (Toleranzregelung). Wird die Kleinunternehmergrenze um mehr als 10% überschritten, so entfällt die Befreiung mit diesem Zeitpunkt sofort. Dh. für jenen Umsatz, mit dem die 10% Toleranzgrenze überschritten wird, sowie für alle danach ausgeführten Umsätze ist die Befreiung nicht mehr anwendbar.“ Verhältnis zum modellierten Gesetz (§ 6 Abs 1 Z 27 UStG 1994): **deckt** die 10-%-Toleranzgrenze und **ergänzt** die Wendung „ab diesem Zeitpunkt“ dahin, dass bereits der die Grenze überschreitende Einzelumsatz steuerpflichtig ist.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UStG 1994 §6 Abs1 Z27" --gericht Vwgh` (18 Treffer).

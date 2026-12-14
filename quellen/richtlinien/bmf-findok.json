@@ -511,6 +511,186 @@
     ]
   },
   {
+    "id": "bmf-findok/gebr-2025/rz-1346",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "GebR 2025",
+    "titel": "Gebührenrichtlinien 2025",
+    "stelle": {
+      "rz": "1346",
+      "kapitel": "27.3.2.2.4. Kombination von bestimmter und unbestimmter Dauer"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2025-04-17",
+      "gz": "2025-0.288.445",
+      "in_findok_seit": "2025-04-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-04-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "f9076c6f-7469-4690-a17b-afefc00f0014",
+      "segment": "80ad6bb5-1ed3-4e94-a968-54c874e9836f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=80ad6bb5-1ed3-4e94-a968-54c874e9836f#RZ_1346",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:dcbbaa29f77bb837342a80ada45640f2aa7ece451a6dbf9598180014c6cd6d0e",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Auf unbestimmte Dauer abgeschlossene Bestandverträge, bei denen zunächst für eine bestimmte Zeit ein beiderseitiger Kündigungsverzicht vereinbart wurde, sind für die Zeit des Kündigungsverzichtes als Verträge mit bestimmter Dauer und für die anschließende unbestimmte Zeit als solche von unbestimmter Vertragsdauer zu vergebühren. Beispiel: Verzichten der Bestandgeber innerhalb der ersten neun Jahre und die Bestandnehmerin innerhalb der ersten vier Jahre auf ein Kündigungsrecht, so ist der Bestandvertrag gebührenrechtlich so zu beurteilen, als wäre er zunächst auf bestimmte Dauer von vier Jahren abgeschlossen und danach, aufgrund der jederzeitigen Kündigungsmöglichkeit, als Vertrag auf unbestimmte Zeit zu sehen. Bemessungsgrundlage ist somit der siebenfache Jahreswert.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/GebG/Mietvertrag.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/gebr-2025/rz-1355",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "GebR 2025",
+    "titel": "Gebührenrichtlinien 2025",
+    "stelle": {
+      "rz": "1355",
+      "kapitel": "27.3.4.1. Miete von Wohnräumen"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2025-04-17",
+      "gz": "2025-0.288.445",
+      "in_findok_seit": "2025-04-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-04-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "f9076c6f-7469-4690-a17b-afefc00f0014",
+      "segment": "89b3125a-ef4b-4a0d-836d-6364be68068a"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=89b3125a-ef4b-4a0d-836d-6364be68068a#RZ_1355",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:63f7179c7616a4198b83389d744562a637345459c96e6d07881ca824d9f485fe",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Unter \"Wohnräumen\" sind Gebäude oder Gebäudeteile zu verstehen, die überwiegend Wohnzwecken dienen, einschließlich sonstiger selbständiger Räume und anderer Teile der Liegenschaft (wie Keller- und Dachbodenräume, Abstellplätze und Hausgärten, die typischerweise Wohnräumen zugeordnet sind/zuzuordnen sind).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/GebG/Mietvertrag.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/gebr-2025/rz-1492",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "GebR 2025",
+    "titel": "Gebührenrichtlinien 2025",
+    "stelle": {
+      "rz": "1492",
+      "kapitel": "27.7.2.2. Bemessungsgrundlage und Gebührensatz"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2025-04-17",
+      "gz": "2025-0.288.445",
+      "in_findok_seit": "2025-04-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-04-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "f9076c6f-7469-4690-a17b-afefc00f0014",
+      "segment": "71833b23-a83f-4830-ab4b-106faaf6f288"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=71833b23-a83f-4830-ab4b-106faaf6f288#RZ_1492",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:7df3dc58fa08f4a4db7468e1bf631985ad7167327d39f271167a37272b5635cf",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Gebührensatz für die verschiedenen Rechtsgeschäfte gemäß § 33 TP 17 Abs. 1 Z 1 und Z 2 GebG beträgt einheitlich 2% von der Bemessungsgrundlage. Die Bemessungsgrundlage ist: bei der Wette gemäß § 33 TP 17 Abs. 1 Z 1 GebG der Wetteinsatz und, wenn die Wetteinsätze verschieden sind, vom höheren Wetteinsatz; beim Hoffnungskauf der für den Erwerb der beweglichen Sachen vereinbarte Kaufpreis.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/GebG/Wettgebuehr.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/gebr-2025/rz-435",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "GebR 2025",
+    "titel": "Gebührenrichtlinien 2025",
+    "stelle": {
+      "rz": "435",
+      "kapitel": "10.5.8. Mehrere Ausfertigungen von Eingaben"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2025-04-17",
+      "gz": "2025-0.288.445",
+      "in_findok_seit": "2025-04-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-04-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "f9076c6f-7469-4690-a17b-afefc00f0014",
+      "segment": "49a05c01-e7a6-4be9-b7cf-4a8b64283364"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=49a05c01-e7a6-4be9-b7cf-4a8b64283364#RZ_435",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:df4ccda47182ba10b398ebb653ef33218cc5126558147c0f38c9d9ee49d8aff3",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Wird eine Eingabe in mehreren Ausfertigungen bei der Behörde überreicht, ist die Gebühr für jede unterfertigte Ausfertigung (siehe Rz 404) zu entrichten. Unterliegt die Eingabe der erhöhten Eingabengebühr, ist diese nur für die erste Ausfertigung zu entrichten; für die zweite und jede weitere Ausfertigung ist nur die einfache Eingabengebühr zu entrichten (siehe Rz 441).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/GebG/Eingaben.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/gebr-2025/rz-440",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "GebR 2025",
+    "titel": "Gebührenrichtlinien 2025",
+    "stelle": {
+      "rz": "440",
+      "kapitel": "10.5.10.1. Einfache Eingabengebühr"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2025-04-17",
+      "gz": "2025-0.288.445",
+      "in_findok_seit": "2025-04-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-04-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "f9076c6f-7469-4690-a17b-afefc00f0014",
+      "segment": "88f5a1e2-a174-4273-95b7-5b9eecc5bea2"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=88f5a1e2-a174-4273-95b7-5b9eecc5bea2#RZ_440",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:9883520536b08ef6b737e4e7a964cbe5cb52aeb883b6e50a350ee28dbab47fb4",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die einfache Eingabengebühr beträgt 14,30 Euro (pro Antragsteller - siehe Rz 112 - und pro Antrag - siehe Rz 437 ff).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/GebG/Eingaben.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/invfr-2018/rz-149",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -580,6 +760,258 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kstr-2013/rz-1514",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KStR 2013",
+    "titel": "Körperschaftsteuerrichtlinien 2013",
+    "stelle": {
+      "rz": "1514",
+      "kapitel": "28.1 Allgemeiner Steuersatz (§ 22 Abs. 1 KStG 1988)"
+    },
+    "fassung": {
+      "nr": 9,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-11-05",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c97a5257-d40f-47e0-8f9e-41057b92f322",
+      "segment": "b2e8b717-abfc-42fb-8d97-e44780f06801"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b2e8b717-abfc-42fb-8d97-e44780f06801#RZ_1514",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:931d0b2aa99c299e1e143b864cce592b09bdd8d2294ea9f875fcb83ee5986e38",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der allgemeine Einheitssteuersatz des KStG 1988 ist in Verbindung mit den einkommensteuerlichen Bestimmungen des § 27a Abs. 1 (besonderer Steuersatz) bzw. § 97 Abs. 1 EStG 1988 zu sehen. Der Grundsatz der Einfachbesteuerung der von Körperschaften erzielten Gewinne wird dadurch erreicht, dass das KStG 1988 in der ersten Ebene die Besteuerung des Einkommens der Körperschaft selbst mit einem fixen Steuersatz von 25% unabhängig davon erfasst, ob der Gewinn ausgeschüttet oder thesauriert wird. Auf der Gesellschafterebene stellt § 10 KStG 1988 sicher, dass im Ausschüttungsfall, so lange keine Empfängerbesteuerung erfolgt, die Ausschüttungsbeträge im Bereich von Körperschaften verbleiben. Erst wenn der Gewinn an natürliche Personen (durch offene oder verdeckte Ausschüttung) weitergegeben wird, findet auf Ebene der natürlichen Personen die Besteuerung durch KESt - Abzug statt. Die nach § 93 Abs. 1 in Verbindung mit § 93 Abs. 2 und § 95 EStG 1988 durch die ausschüttende Körperschaft einzubehaltende Kapitalertragsteuer führt einkommensteuerlich beim Dividendenempfänger zur Steuerabgeltung nach § 97 Abs. 1 EStG 1988. Für den Bereich der Körperschaften wird die Wirkung des § 10 KStG 1988 bzw. anderer Befreiungen durch § 94 EStG 1988 hergestellt. Diese Systematik führt zu einer Steuerbelastung der körperschaftsteuerlichen Gewinne, die insgesamt im Wesentlichen dem Einkommensteuertarif entspricht.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kstr-2013/rz-1563",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KStR 2013",
+    "titel": "Körperschaftsteuerrichtlinien 2013",
+    "stelle": {
+      "rz": "1563",
+      "kapitel": "29.2.2.3.1 Neu gegründete Gesellschaften mit beschränkter Haftung"
+    },
+    "fassung": {
+      "nr": 9,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-11-05",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c97a5257-d40f-47e0-8f9e-41057b92f322",
+      "segment": "6d7dcef5-0e32-4717-87e2-701b5a6f7a0a"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=6d7dcef5-0e32-4717-87e2-701b5a6f7a0a#RZ_1563",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:060d751f135522ef7e2dd91f6a10d02ef6edefbfb8467c3852b5e695b19dff3a",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "In § 24 Abs. 4 Z 3 KStG 1988 ist ein ermäßigter Mindestkörperschaftsteuersatz für nach dem 30.6.2013 neu gegründete Gesellschaften mit beschränkter Haftung vorgesehen. Für die ersten fünf Jahre ab Eintritt in die unbeschränkte Steuerpflicht beträgt die Mindestkörperschaftsteuer 500 Euro, also pro volles Kalendervierteljahr 125 Euro. Für die folgenden fünf Jahre beträgt die Mindestkörperschaftsteuer 1.000 Euro, also pro volles Kalendervierteljahr 250 Euro. Bezogen auf das Kalenderjahr ergibt sich dabei vielfach ein Mischsatz, wenn die Neugründung unterjährig vorgenommen wird. Beispiel 1: Die Neugründung einer GmbH erfolgt zum 14.4.2014. Das erste volle Kalendervierteljahr der unbeschränkten Steuerpflicht ist das dritte Kalendervierteljahr des Jahres 2014. Im Jahr 2014 beträgt die Mindestkörperschaftsteuer somit für zwei Kalenderviertel je 125 Euro, also in Summe 250 Euro. In den Jahren 2015 bis 2018 beträgt die Mindestkörperschaftsteuer pro Kalendervierteljahr je 125 Euro, also in Summe pro Kalenderjahr 500 Euro. Im Jahr 2019 setzt sich die Mindestkörperschaftsteuer aus den ersten beiden Kalendervierteln zu je 125 Euro sowie zwei weiteren Kalendervierteln zu je 250 Euro zusammen. In Summe beträgt die Mindestkörperschaftsteuer im Jahr 2019 somit 750 Euro. In den Jahren 2020 bis 2023 beträgt die Mindestkörperschaftsteuer pro Kalendervierteljahr je 250 Euro, also in Summe pro Kalenderjahr 1.000 Euro. Im Jahr 2024 setzt sich die Mindestkörperschaftsteuer aus den ersten beiden Kalendervierteln zu je 250 Euro sowie zwei weiteren Kalendervierteln zu je 437,50 Euro zusammen. In Summe beträgt die Mindestkörperschaftsteuer im Jahr 2024 somit 1.375 Euro. Der ermäßigte Mindestkörperschaftsteuersatz für Neugründungen kommt unabhängig davon zum Tragen, ob eine neu gegründete Unternehmenseinheit vorliegt oder ob ein bereits bestehendes Unternehmen durch eine neu gegründete GmbH fortgeführt wird. Auch beim Wegfall einer persönlichen Steuerbefreiung besteht bei Beginn der unbeschränkten Steuerpflicht eine finanzielle Belastungssituation und ist die Einschleifregelung des § 24 Abs. 4 Z 3 KStG 1988 zur Mindestkörperschaftsteuer daher gleichermaßen anwendbar (VwGH 28.05.2009, 2008/15/0193). Beispiel 2: In eine am 15.05.2014 gegründete GmbH wird am 30.08.2014 ein bereits seit 10 Jahren existierender Betrieb mit Stichtag 31.12.2013 gemäß Art. III UmgrStG eingebracht. Die Mindestkörperschaftsteuer fällt ab dem ersten Kalendervierteljahr des Jahres 2014 an und - da die neu gegründete GmbH in die unbeschränkte Steuerpflicht eintritt - beträgt für die vier Kalendervierteljahre des Jahres 2014 je 125 Euro. Die ermäßigte Mindestkörperschaftsteuer gemäß § 24 Abs. 4 Z 3 KStG 1988 gilt ausschließlich für nach dem 30.6.2013 neu gegründete GmbHs sowie für diesen vergleichbare unbeschränkt steuerpflichtige ausländische Körperschaften (zB eine deutsche GmbH mit Ort der Geschäftsleitung in Österreich). Sie gilt auch für in der Rechtsform der GmbH neu gegründete Kreditinstitute und Versicherungsunternehmen. Sie gilt daher nicht für eine in der Rechtsform einer AG gegründete Körperschaft, die später formwechselnd in eine GmbH umgewandelt wird.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kstr-2013/rz-1567",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KStR 2013",
+    "titel": "Körperschaftsteuerrichtlinien 2013",
+    "stelle": {
+      "rz": "1567",
+      "kapitel": "29.2.2.5.1 Allgemeines"
+    },
+    "fassung": {
+      "nr": 9,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-11-05",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c97a5257-d40f-47e0-8f9e-41057b92f322",
+      "segment": "8d272d26-1f0d-434f-abca-16bf34c2563a"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=8d272d26-1f0d-434f-abca-16bf34c2563a#RZ_1567",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:74ee3f08d41ec64bd6bd3cc32433a65109c5f17a24620f7da9ebd531ce95418a",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Mindestkörperschaftsteuer ist zeitlich unbegrenzt auf die tatsächliche Körperschaftsteuer späterer Jahre wie eine Vorauszahlung im Sinne des § 45 EStG 1988 anzurechnen. Die Anrechnung ist allerdings nach mehreren Richtungen betraglich begrenzt. Die Mindestkörperschaftsteuer ist nur in dem Umfang, in dem sie die tatsächliche Körperschaftsteuerschuld übersteigt, wie eine Vorauszahlung anzurechnen. Es handelt sich dabei um eine Begrenzung, die vom \"Mindestkörperschaftsteuerjahr\" her bemessen wird. Dies bedeutet, dass zunächst eine vom tatsächlichen Einkommen berechnete Steuer (Tarifsteuer) ermittelt wird. Nur der Betrag, mit dem die Mindestkörperschaftsteuer die auf das tatsächliche Einkommen entfallende Tarifsteuer übersteigt, wird wie eine Vorauszahlung behandelt. Beispiel: Die Mindestkörperschaftsteuer einer vor dem 1.7.2013 gegründeten GmbH beträgt 1.750 Euro. Das tatsächliche Einkommen beläuft sich auf 3.600 Euro. Die darauf entfallende Tarifsteuer beträgt 900 Euro. Auf die Steuer späterer Jahre ist ein Betrag von 850 Euro wie eine Vorauszahlung anzurechnen. Die Anrechnung ist auch im Anrechnungsjahr selbst begrenzt und darf nur insoweit erfolgen, als im Anrechnungsjahr eine die Mindestkörperschaftsteuer übersteigende Körperschaftsteuer anfällt. Im Übrigen gilt für die Anrechnung folgende Reihenfolge: Ansatz der Vorauszahlung in Höhe der (potentiellen) Mindestkörperschaftsteuer des laufenden Jahres offene Mindestkörperschaftsteuerbeträge aus Vorjahren Restvorauszahlung des laufenden Jahres (inklusive allfälliger KESt). Diese Reihenfolge stellt sicher, dass Vorauszahlungen des laufenden Jahres, soweit sie die Mindestkörperschaftsteuer übersteigen, durch Ansatz als letzter Betrag gutschriftsfähig werden. Beispiel: Eine GmbH ist am 1.1.2014 neu gegründet worden. Jahr 01, Einkommen: 7.000 Euro Verlust; Vorauszahlung 500 Euro. Jahr 02, Einkommen: 1.500 Euro Gewinn, Vorauszahlung 500 Euro. Jahr 03, Einkommen: 3.000 Euro Gewinn, Vorauszahlung 500 Euro. Jahr 04, Einkommen: 4.000 Euro Gewinn, Vorauszahlung 780 Euro. Jahr Voraus-Zahlung Jahres-Ergebnis Jahres-Steuer Anrechnung Nachford./ Gutschrift \"Schwebende\" KÖSt für Folgejahre 01 500 Euro -7.000 Euro 500 Euro 500 Euro 0 500 Euro 02 500 Euro 1.500 Euro 500 Euro 500 Euro 0 625 Euro (500+125*) 03 500 Euro 3.000 Euro 750 Euro 500 Euro Jahr 03 250 Euro Jahr 01 0 375 Euro (625-250) 04 780 Euro 4.000 Euro 1.000 Euro 500 Euro Jahr 04 375 Euro Jahr 01/02 280 Euro Jahr 04 -155 Euro**) 0 Euro *) Die Schwebesteuer des Jahres 02 in Höhe von 125 Euro errechnet sich als Differenz zwischen der Mindestkörperschaftsteuer von 500 Euro und der Tarifsteuer von 375 Euro (25% von 1.500 Euro). **) Im Jahr 04 ergibt sich aus der Reihenfolge der Verrechnung eine Gutschrift in Höhe von 155 Euro.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kstr-2013/rz-399",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KStR 2013",
+    "titel": "Körperschaftsteuerrichtlinien 2013",
+    "stelle": {
+      "rz": "399",
+      "kapitel": "3.3.1 Körperschaften, die nach UGB rechnungslegungspflichtig sind"
+    },
+    "fassung": {
+      "nr": 9,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-11-05",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c97a5257-d40f-47e0-8f9e-41057b92f322",
+      "segment": "b0f7485e-3127-4d32-987a-e1f122ed71bd"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b0f7485e-3127-4d32-987a-e1f122ed71bd#RZ_399",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:155fdf52ddba4ff8565056c2da07fdbb4d5e5fe704a4554c643f3b64066636fd",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei Körperschaften, die auf Grund ihrer Rechtsform nach unternehmensrechtlichen Vorschriften zur Rechnungslegung verpflichtet sind (siehe EStR 2000 Rz 403), sind gemäß § 7 Abs. 3 KStG 1988 alle Einkünfte im Sinne des EStG 1988 den Einkünften aus dem Gewerbebetrieb zuzurechnen. Dies gilt unabhängig davon, ob die Körperschaften operativ oder nur vermögensverwaltend tätig sind. Auf Grund der Rechtsform sind zur unternehmensrechtlichen Buchführung verpflichtet: AG (§§ 3, 125 ff AktG, §§ 189 ff UGB) GmbH (§§ 22, 23 GmbHG, §§ 189 ff UGB) SE (§ 2 UGB, §§ 189 ff UGB) Sparkassen (§ 1 Abs. 1, § 23 SpG) Versicherungsvereine auf Gegenseitigkeit (§ 2 UGB)",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-1057",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1057",
+      "kapitel": "19.2.2 Jahressechstel (§ 67 Abs. 2 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2022-12-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "294cd76b-5122-4ab2-b317-c620800787b2"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=294cd76b-5122-4ab2-b317-c620800787b2#RZ_1057",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:62a57c7dcb1fef54847a28bdb7fb37bd2a9a60f1de53d48245a9f98de60a48f9",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei jeder Auszahlung von sonstigen Bezügen ist das Jahressechstel neu zu berechnen. Wird die Sechstelgrenze überschritten, sind die übersteigenden Teile des sonstigen Bezuges dem laufenden Bezug des Lohnzahlungszeitraumes zuzurechnen, in dem sie ausgezahlt werden. Dabei ist derjenige laufende Bezug, der zusammen mit dem sonstigen Bezug ausgezahlt wird, bereits zu berücksichtigen. Wird ein sonstiger Bezug in einem Kalenderjahr vor Fälligkeit des ersten laufenden Bezuges ausgezahlt, ist dieser erste laufende Bezug in seiner voraussichtlichen Höhe auf das Kalenderjahr umzurechnen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Sonderzahlungen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-250",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "250",
+      "kapitel": "5.4.1.1 Pendlerpauschale"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-18",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "90b2516e-80f3-4b9d-9232-91e1ea725cee"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=90b2516e-80f3-4b9d-9232-91e1ea725cee#RZ_250",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:b4cb454893d9d6a22880c6c89c679f546b3947edea529ef13e10ea10e5707af2",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Ein volles Pendlerpauschale steht im betreffenden Ausmaß dann zu, wenn der Arbeitnehmer im Kalendermonat an mindestens elf Tagen von der Wohnung zur Arbeitsstätte fährt. Legt der Arbeitnehmer diese einfache Fahrstrecke an mindestens acht Tagen, aber an nicht mehr als zehn Tagen im Kalendermonat zurück, steht das jeweilige Pendlerpauschale zu zwei Drittel zu. Legt der Arbeitnehmer diese Entfernung an mindestens vier, aber an nicht mehr als sieben Tagen im Kalendermonat zurück, steht das jeweilige Pendlerpauschale zu einem Drittel zu (betreffend Kalendertag als Lohnzahlungszeitraum siehe Rz 250a). Anzahl der Fahrten von der Wohnung zur Arbeitsstätte pro Kalendermonat Pendlerpauschale steht in folgendem Ausmaß zu 1 - 3 kein 4 - 7 1/3 8 - 10 2/3 ab 11 voll Das Pendlerpauschale ist auch für Feiertage, für Krankenstandstage und für Urlaubstage zu berücksichtigen. Steht daher das Pendlerpauschale im Regelfall zu, tritt durch derartige Zeiträume keine Änderung ein (bei Karenz siehe Rz 263). Lediglich bei ganzjährigem Krankenstand liegt während des gesamten Kalenderjahres kein Aufwand für Fahrten zwischen Wohnung und Arbeitsstätte vor, sodass ganzjährig kein Pendlerpauschale zusteht. Hat im Vormonat ein Anspruch auf Pendlerpauschale bestanden, ergibt sich der Anspruch auf das Pendlerpauschale im laufenden Kalendermonat indem die Summe der Tage, an denen Fahrten von der Wohnung zur Arbeitsstätte tatsächlich erfolgen und die Anzahl der Urlaubs- bzw. Krankenstandstage sowie Feiertage - insofern diese grundsätzlich Arbeitstage gewesen wären und der Arbeitnehmer auch von seinem Wohnort zur Arbeitsstätte gefahren wäre - ermittelt wird. Ist im Vormonat kein Pendlerpauschale zugestanden, besteht im laufenden Monat nur dann ein Anspruch auf ein entsprechendes Pendlerpauschale, wenn die Summe der Tage, an denen Fahrten von der Wohnung zur Arbeitsstätte erfolgen, mindestens vier beträgt. Beispiel: Die Strecke Wohnung (W) - Arbeitsstätte (A) beträgt 30 km, die Voraussetzungen für das kleine Pendlerpauschale (PP) sind dem Grunde nach gegeben. Krankenstandstage (K) und Urlaubstage (U) fallen an. Die Krankenstandstage und Urlaubstage wären grundsätzlich Arbeitstage gewesen. Monat Anzahl W - A Anzahl K/U PP Anmerkung März 13 - ja Anzahl W - A > 10 April 8 5 ja PP steht im Vormonat zu und 8 + 5 > 10 Mai 0 15 ja PP steht im Vormonat zu und 0 + 15 > 10 Juni 7 1 ja (2/3) PP steht im Vormonat zu, 7 + 1 = 8 Juli 7 2 ja (2/3) PP steht im Vormonat zu, 7 + 2 = 9 August 1 2 nein PP steht im Vormonat zu, aber 1 + 2 = 3 September 7 1 ja (1/3) PP steht im Vormonat nicht zu und Anzahl W - A = 7",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Werbungskosten.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-320",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "320",
+      "kapitel": "5.8 Werbungskostenpauschbetrag (§ 16 Abs. 3 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2015-12-11",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "e4a4f456-95fa-4a91-a279-f44baf878c2b"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=e4a4f456-95fa-4a91-a279-f44baf878c2b#RZ_320",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:88288e128852078c758d167f5a224de247aa7fa87b78877b14c1b3822954bb52",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der allgemeine Werbungskostenpauschbetrag steht aktiven Arbeitnehmern im vollen Umfang von 132 Euro jährlich zu, auch wenn eine nichtselbständige Tätigkeit nicht ganzjährig ausgeübt wird oder die unbeschränkte Steuerpflicht nicht ganzjährig besteht oder neben Pensionseinkünften auch (geringfügige) Einkünfte als aktiver Arbeitnehmer oder nachträgliche Einkünfte aus aktiver nichtselbständiger Tätigkeit bezogen werden. Siehe auch Beispiel Rz 10320.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Werbungskosten.lean"
     ]
   },
   {
@@ -691,6 +1123,42 @@
     ]
   },
   {
+    "id": "bmf-findok/lstr-2002/rz-769",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "769",
+      "kapitel": "11.3 Familienbonus Plus (§ 33 Abs. 3a EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-04",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "fdd62c1f-b7ac-4b1f-a6f6-8b4e36e000b6"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=fdd62c1f-b7ac-4b1f-a6f6-8b4e36e000b6#RZ_769",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:890b2de1617a72ea3773d65fa9c2f00f73c5c58716497a840f32e419e5de2e92",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Familienbonus Plus steht unbeschränkt Steuerpflichtigen für ein Kind zu, für das Familienbeihilfe nach dem FLAG 1967 gewährt wird. Nicht erforderlich ist, dass für das Kind für mehr als sechs Monate im Kalenderjahr Familienbeihilfe zusteht. Der Familienbonus Plus ist ein Monatsbetrag und steht nur auf Antrag zu. Der Familienbonus Plus beträgt für Kinder, die sich ständig in Österreich, in einem anderen Mitgliedstaat der Europäischen Union, in Staaten des Europäischen Wirtschaftsraumes oder in der Schweiz aufhalten, monatlich: 166,68 Euro (bis 2021: 125 Euro) bis zu dem Monat, in dem das Kind den 18. Geburtstag hat, und 58,34 Euro (bis 2023: 54,18 Euro; bis 2021: 41,68 Euro) ab dem Monat nach dem 18. Geburtstag, so lange für das Kind Familienbeihilfe gewährt wird. Der EuGH hat mit Urteil vom 16. Juni 2022, C-328/20, ausgesprochen, dass die ab 1. Jänner 2019 geltende Indexierung der familienbezogenen Absetzbeträge (Familienbonus Plus, Kindermehrbetrag, Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag) für Kinder, die sich ständig in einem anderen Mitgliedstaat der EU oder im Hoheitsgebiet einer anderen Vertragspartei des Abkommens über den Europäischen Wirtschaftsraum oder der Schweiz aufgehalten haben oder aufhalten, nicht dem EU-Recht entspricht. Für Kinder, die sich ständig in Bulgarien, Deutschland, Estland, Griechenland, Italien, Kroatien, Lettland, Litauen, Malta, Polen, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Tschechien, Ungarn oder Zypern (nach unten indexierte Länder) aufhalten, gilt Folgendes: Ab der Veranlagung für das Kalenderjahr 2019 sind rückwirkend die nicht indexierten familienbezogenen Absetzbeträge anzuwenden (§ 124b Z 410 lit. a EStG 1988). Bereits ergangene Bescheide werden rückwirkend abgeändert und die sich daraus ergebenden Gutschriften auf das Abgabenkonto überwiesen. Für Kinder, die sich ständig in Belgien, Dänemark, Finnland, Frankreich, Irland, Island, Luxemburg, Niederlande, Norwegen, Schweden, Schweiz oder dem Vereinigten Königreich (nach oben indexierte Länder) aufhalten, gilt Folgendes: Die familienbezogenen Absetzbeträge in der (nach oben) indexierten Höhe sind für die Kalenderjahre 2019 bis 2021 weiterhin anzuwenden. Bei der Veranlagung für das Kalenderjahr 2022 ist zwischen Monats- (Familienbonus Plus, Unterhaltsabsetzbetrag) und Jahresbeträgen (Alleinverdiener-, Alleinerzieherabsetzbetrag, Kindermehrbetrag) zu unterscheiden. Beim Familienbonus Plus und beim Unterhaltsabsetzbetrag (Monatsbeträge) sind für die Kalendermonate Jänner bis Juli 2022 die höher indexierten Beträge und für die Kalendermonate August bis Dezember 2022 die nicht indexierten Beträge heranzuziehen (siehe § 124b Z 410 lit. c EStG 1988). Beim Alleinverdiener- und Alleinerzieherabsetzbetrag sowie beim Kindermehrbetrag (Jahresbeträge) ist in der Veranlagung 2022 für die Kalendermonate Jänner bis Juli 2022 jeweils ein Zwölftel der höher indexierten Beträge und für die Kalendermonate August bis Dezember 2022 ein Zwölftel der einheitlich nicht indexierten Beträge heranzuziehen (§ 124b Z 410 lit. c EStG 1988). Die genauen Beträge ergeben sich aus § 4 Abs. 7 und 8 Familienbonus Plus-Absetzbeträge-EU-Anpassungsverordnung, welche mit 1. Jänner 2023 außer Kraft tritt. Ab dem Kalenderjahr 2023 sind die einheitlich nicht indexierten Beträge erstmalig ganzjährig anzuwenden (§ 124b Z 410 lit. b EStG 1988).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Absetzbetraege.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/pv-erlass/rz-14",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -763,6 +1231,150 @@
     ]
   },
   {
+    "id": "bmf-findok/rae/rz-224",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "RAE",
+    "titel": "Richtlinien für die Abgabeneinhebung",
+    "stelle": {
+      "rz": "224",
+      "kapitel": "3.6. Erhebliche Härte"
+    },
+    "fassung": {
+      "nr": 3,
+      "gilt_ab": "2024-03-26",
+      "gz": "2024-0.234.994",
+      "in_findok_seit": "2024-04-03"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-26",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "530095b0-dd3c-4d72-8fd9-f4134b7b2aa6",
+      "segment": "7bb316cd-c56d-459f-9a87-89e910382488"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7bb316cd-c56d-459f-9a87-89e910382488#RZ_224",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:64ab67e59a951bf9de7f2f8288bcc691f2726d35b5c555da5e81e17547088eea",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der deutlichste Fall einer \"erheblichen Härte\" ist die wirtschaftliche Notlage oder finanzielle Bedrängnis des Abgabepflichtigen (VwGH 18.6.1993, 91/17/0041). Das Tatbestandsmerkmal der erheblichen Härte ist schon dann anzunehmen, wenn die sofortige Entrichtung dem Abgabepflichtigen, gemessen an seinen sonstigen Verbindlichkeiten und unter Berücksichtigung seiner anzuerkennenden berechtigten Interessen an der Erhaltung und am Bestand der ihm zur Verfügung stehenden Erwerbsquellen, nicht zugemutet werden kann (VwGH 18.6.1993, 91/17/0041; VwGH 20.9.2001, 2001/15/0056). Das Vorhandensein ausreichender flüssiger Mittel (VwGH 5.4.1957, 0975/55) oder auch nur veräußerbaren oder belastungsfähigen Vermögens kann zur Verneinung der \"erheblichen Härte\" führen. Dieses Ergebnis wird selbst dann vertreten, wenn Zinsverluste zu endgültigen Vermögenseinbußen führen. Eine Verschleuderung des Vermögens darf nicht verlangt werden (VwGH 18.6.1993, 91/17/0041; VwGH 4.9.2008, 2007/17/0118).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/BAO/Saeumnis.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/rae/rz-232",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "RAE",
+    "titel": "Richtlinien für die Abgabeneinhebung",
+    "stelle": {
+      "rz": "232",
+      "kapitel": "3.7. Gefährdung der Einbringlichkeit"
+    },
+    "fassung": {
+      "nr": 3,
+      "gilt_ab": "2024-03-26",
+      "gz": "2024-0.234.994",
+      "in_findok_seit": "2024-04-03"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-26",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "530095b0-dd3c-4d72-8fd9-f4134b7b2aa6",
+      "segment": "7bb316cd-c56d-459f-9a87-89e910382488"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7bb316cd-c56d-459f-9a87-89e910382488#RZ_232",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:5aa26f19b051d4e880750160aec846b4b9188342d791119581ca5bdfb0032e40",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Besteht bereits eine Gefährdung der Einbringlichkeit, dann ist für die Bewilligung einer Zahlungserleichterung ebenso kein Raum, wie wenn die Einbringlichkeit erst durch die Zahlungserleichterung selbst gefährdet würde (VwGH 20.9.2001, 2001/15/0056; VwGH 22.4.2004, 2003/15/0112).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/BAO/Saeumnis.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/rae/rz-240",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "RAE",
+    "titel": "Richtlinien für die Abgabeneinhebung",
+    "stelle": {
+      "rz": "240",
+      "kapitel": "3.8. Ermessen"
+    },
+    "fassung": {
+      "nr": 3,
+      "gilt_ab": "2024-03-26",
+      "gz": "2024-0.234.994",
+      "in_findok_seit": "2024-04-03"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-26",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "530095b0-dd3c-4d72-8fd9-f4134b7b2aa6",
+      "segment": "7bb316cd-c56d-459f-9a87-89e910382488"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7bb316cd-c56d-459f-9a87-89e910382488#RZ_240",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:44faff2d45e76a2c83c97901c8a3c2cc6112e7bd1ad61a96cbb8d497d70a61de",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei Ermessensentscheidungen ist unter Berücksichtigung aller in Betracht kommenden Umstände (§ 20 BAO) sowohl auf Erwägungen der Billigkeit (berechtigte Interessen des Abgabepflichtigen) als auch auf solche der Zweckmäßigkeit (öffentliches Interesse insbesondere an der zeitnahen Abstattung der Abgaben) Bedacht zu nehmen; die Gründe, warum im Einzelfall Erwägungen der Zweckmäßigkeit oder solchen der Billigkeit Vorrang eingeräumt wird, sind in der Bescheidbegründung entsprechend darzustellen, es sei denn, dass dem Ansuchen vollinhaltlich entsprochen wird.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/BAO/Saeumnis.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/rae/rz-291",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "RAE",
+    "titel": "Richtlinien für die Abgabeneinhebung",
+    "stelle": {
+      "rz": "291",
+      "kapitel": "3.15. Stundungszinsen (§ 212 Abs. 2 BAO)"
+    },
+    "fassung": {
+      "nr": 3,
+      "gilt_ab": "2024-03-26",
+      "gz": "2024-0.234.994",
+      "in_findok_seit": "2024-04-03"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-26",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "530095b0-dd3c-4d72-8fd9-f4134b7b2aa6",
+      "segment": "2414610f-660c-4aa7-801d-0298f8167e02"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=2414610f-660c-4aa7-801d-0298f8167e02#RZ_291",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0763fdcc817e855159936b48bdd3babc98e2a35f59a82f165e00ee557ec5422e",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Ob eine Verpflichtung zur Entrichtung von Stundungszinsen dem Grunde nach gegeben ist, richtet sich danach, ob nach Einbringung eines zeitgerechten Ansuchens um Zahlungserleichterung bzw. nach einer Zahlungserleichterungsbewilligung Abgabenbeträge, die Gegenstand des Ansuchens bzw. der Zahlungserleichterungsbewilligung sind, 750 Euro übersteigen und nicht bis zum jeweiligen Fälligkeitstag oder dem bisher maßgeblich gewesenen davon abweichenden Zahlungstermin entrichtet wurden. Die Stundungszinsen sind tageweise unter Zugrundelegung des jeweils maßgeblichen Rückstandsbetrages in Höhe von viereinhalb Prozent über dem jeweils geltenden Basiszinssatz pro Jahr zu berechnen. Stundungszinsen, die den Betrag von 50 Euro nicht erreichen, sind nicht festzusetzen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/BAO/Saeumnis.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/umgrstr-2002/rz-1055",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -796,6 +1408,402 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UmgrStG/Einbringung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-1334",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1334",
+      "kapitel": "4.1.8.2. Rückwirkungsfrist"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "28a687f6-5674-4132-a6a0-90c5c60d3033"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=28a687f6-5674-4132-a6a0-90c5c60d3033#RZ_1334",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:37aa98b8533a1ddfa806373ca6b27840061b26e151338a68ff7f5296243ba7e7",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "§ 24 Abs. 1 UmgrStG in Verbindung mit § 13 Abs. 1 UmgrStG erlaubt die Rückbeziehung des Zusammenschlusses auf einen Stichtag, der vor der Unterfertigung des Zusammenschlussvertrages liegt. Für die Fristenberechnung ist in abgabenrechtlicher Sicht sowohl bei Zuständigkeit des Firmenbuches als auch bei jener des Finanzamtes § 108 BAO maßgebend. Der Fristenlauf wird mit dem gewählten Zusammenschlussstichtag in Gang gesetzt. Die Tage des Postenlaufs werden in die Neunmonatsfrist nicht eingerechnet. Im Hinblick auf die Tatsache, dass in Fällen der Zuständigkeit des Firmenbuchgerichts (Rz 1337) § 902 Abs. 2 ABGB als maßgeblich angesehen wird (OGH 17.7.1997, 6 Ob 124/97x), hat die abgabenrechtliche Fristenregelung Nachrang. Sollte eine abgabenrechtlich rechtzeitige Anmeldung eines Zusammenschlusses vom Firmenbuchgericht zurückgewiesen werden, ist ein Zusammenschluss im Sinne des Art. IV UmgrStG auch abgabenrechtlich nicht zustande gekommen. Sollte ein abgabenrechtlich nicht rechtzeitig angemeldeter Zusammenschluss vom Firmenbuchgericht nicht zurückgewiesen werden, kommt die Ersatzstichtagsregelung zur Anwendung; siehe dazu Rz 1341.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-213",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "213",
+      "kapitel": "1.4.2.2. Vorhandensein des Vermögens am Stichtag"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-20",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "cefb0c69-c2c2-4d81-a0f5-d52b4ce2d7d0"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=cefb0c69-c2c2-4d81-a0f5-d52b4ce2d7d0#RZ_213",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:6ef541282af544529a60b14265f803eccff4d6b8a64402e71e8df86229fbd0ce",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Voraussetzung für den Übergang des Verlustvortragsrechtes ist ua., dass das verlustverursachende Vermögen am Umgründungsstichtag tatsächlich vorhanden ist. Was mit diesem Vermögen nach dem Verschmelzungsstichtag passiert, hat auf den Verlustübergang nach § 4 Z 1 UmgrStG keine Auswirkung (möglicherweise aber nach § 4 Z 2 UmgrStG, siehe Rz 223 ff).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-494",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "494",
+      "kapitel": "2.3.5.1.1. Buchwertfortführung"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-20",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "732bd703-6e00-4557-9a20-59a0c823539f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=732bd703-6e00-4557-9a20-59a0c823539f#RZ_494",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:96836cdf87d2033af293467bf5b87a5c175bc5aa65e044c9d18e63df80d11787",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Rechtsnachfolger haben die zum Umgründungsstichtag für die übertragende Gesellschaft maßgebenden Buchwerte laut Umwandlungsbilanz im Sinne des § 8 UmgrStG fortzuführen. Dabei handelt es sich um eine zwingende steuerrechtliche Bewertungsvorschrift, die auch dann zur Anwendung kommt, wenn unternehmensrechtlich nicht vom Wahlrecht des § 202 Abs. 2 UGB (Buchwertfortführung) Gebrauch gemacht sondern der beizulegende Wert im Sinne des § 202 Abs. 1 UGB angesetzt wird. In diesem Fall wird das Maßgeblichkeitsprinzip im Sinne des § 5 Abs. 1 EStG 1988 durchbrochen. Nur dadurch kann gewährleistet werden, dass die bei der übertragenden Kapitalgesellschaft noch nicht steuerwirksamen stillen Reserven und Lasten bei den Rechtsnachfolgern steuerhängig bleiben. Ergibt sich beim Rechtsnachfolger keine Änderung in der Gewinnermittlungsart, gelten die Aussagen in Rz 120 ff auch für Umwandlungen. Die mit der Umwandlung zusammenhängenden Kosten, wie Rechtsanwalts-, Notars-, Wirtschaftstreuhand-, Firmenbuchkosten oder umwandlungsveranlasste Gebühren oder Verkehrsteuern sind abzugsfähige Aufwendungen. Dies gilt in sinngemäßer Anwendung des § 11 Abs. 1 Z 1 KStG 1988 auch für eine Körperschaft als Rechtsnachfolger.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Umwandlung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-774",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "774",
+      "kapitel": "3.2.2.3. Ende der Rückwirkungsfrist"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "4987a9bf-681b-403b-af9a-c5ce56bc7bc3"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=4987a9bf-681b-403b-af9a-c5ce56bc7bc3#RZ_774",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:6c6117799d41fcaea745201db79e167bef2d86893febe0b1dcedcc4124ffd3f4",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für die Fristenberechnung ist in abgabenrechtlicher Sicht sowohl bei Zuständigkeit des Firmenbuches als auch bei jener des Finanzamtes § 108 BAO maßgebend. Das bedeutet unter anderem, dass es sich bei der Neunmonatsfrist um eine verfahrensrechtliche Frist handelt und die Tage des Postenlaufs gemäß § 108 Abs. 4 BAO (weiterhin auch im Falle einer schriftlichen strukturierten Meldung nach dem 30.6.2025) daher nicht eingerechnet werden. Bei elektronischen strukturierten Meldungen kommt der Regelung zum Postenlauf gemäß § 108 Abs. 4 BAO hingegen keine Bedeutung zu. Im Falle einer elektronischen Meldung hat daher eine Übermittlung über FinanzOnline spätestens bis zum Ablauf des letzten Tages der Neunmonatsfrist zu erfolgen (siehe auch Rz 785c zum Einlangen bei der zuständigen Abgabenbehörde). § 108 Abs. 3 BAO (Wochenend-/Feiertagsregelung) findet dabei jedoch auch für elektronische Meldungen Anwendung. Bei Zuständigkeit des Firmenbuchs ist für die Anmeldung der Einbringung (vgl. Rz 776) daher hinsichtlich der Rechtzeitigkeit der Anmeldung wie folgt zu differenzieren: Sollte eine innerhalb der nach § 108 BAO berechneten Neunmonatsfrist erstattete aber nach Firmenbuchrecht verspätete Anmeldung einer Einbringung vom Firmenbuchgericht zurückgewiesen werden, ist eine Einbringung im Sinne des Art. III UmgrStG auch abgabenrechtlich nicht zustandegekommen. Sollte eine innerhalb der nach § 108 BAO berechneten Neunmonatsfrist erstattete, aber nach Firmenbuchrecht verspätet angemeldete Einbringung vom Firmenbuchgericht nicht zurückgewiesen werden, ist die Einbringung im Sinne des Art. III UmgrStG wirksam geworden. Sollte eine außerhalb der in § 108 BAO vorgesehenen Frist angemeldete Einbringung und auch nach Firmenbuchrecht verspätet angemeldete Einbringung vom Firmenbuch nicht zurückgewiesen werden, kommt die Ersatzstichtagsregelung des § 13 Abs. 1 fünfter Satz UmgrStG zur Anwendung (Rz 792 ff).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Einbringung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-775",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "775",
+      "kapitel": "3.2.2.3. Ende der Rückwirkungsfrist"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "4987a9bf-681b-403b-af9a-c5ce56bc7bc3"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=4987a9bf-681b-403b-af9a-c5ce56bc7bc3#RZ_775",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:c299847db25c514ffdbf14fb67d2eae0105d925e1e722c812433067eb2ad7676",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Aus der Maßgeblichkeit der BAO ergeben sich für Umgründungsstichtage zu einem Monatsende steuerlich folgende Fristen: Umgründungsstichtag letzter Postaufgabetag 31.1. 31.10. 28.2. (Normaljahr) 28.11. 29.2. (Schaltjahr) 29.11. 31.3. 31.12. 30.4. 30.1. des Folgejahres 31.5. 28.2. des Folgejahres (Normaljahr) bzw. 29.2. des Folgejahres (Schaltjahr) 30.6. 30.3. des Folgejahres 31.7. 30.4. des Folgejahres 31.8. 31.5. des Folgejahres 30.9. 30.6. des Folgejahres 31.10. 31.7. des Folgejahres 30.11. 30.8. des Folgejahres 31.12. 30.9. des Folgejahres",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Einbringung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-1819",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "1819",
+      "kapitel": "12.1.2.1. Rechnung mit gesondertem Steuerausweis"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "d5b41e2a-2dfa-4a20-b0c0-60a0dc7af9db"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=d5b41e2a-2dfa-4a20-b0c0-60a0dc7af9db#RZ_1819",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e046634c39122fe4745203b846f7a08bef9b6186da59c94fb05b5bb51960e544",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für Umsätze an Istbesteuerer gilt als zusätzliche Voraussetzung für den Vorsteuerabzug, dass die Zahlung geleistet worden ist. Ausgenommen davon sind: Versorgungsunternehmen im Sinne des § 17 Abs. 1 zweiter Satz UStG 1994, Unternehmer, deren Umsätze nach § 1 Abs. 1 Z 1 und 2 UStG 1994 im vorangegangenen Veranlagungszeitraum 2.000.000 Euro überstiegen haben. Bei der Berechnung dieser Grenze bleiben die Umsätze aus Hilfsgeschäften einschließlich der Geschäftsveräußerungen außer Ansatz, und Umsätze, bei denen eine Überrechnung gemäß § 215 Abs. 4 BAO in Höhe der gesamten auf die Lieferung oder die sonstige Leistung entfallenden Umsatzsteuer auf das Abgabenkonto des Leistungserbringers stattfindet (siehe näher Rz 1819a). Wird eine Lieferung oder eine sonstige Leistung von einem der von § 12 Abs. 1 Z 1 lit. a zweiter Satz UStG 1994 erfassten Istbesteuerer in Raten bezahlt, steht der Vorsteuerabzug entsprechend der bereits entrichteten Teilzahlungen zu. Zum Vorsteuerabzug bei Überrechnung gemäß § 215 BAO siehe Rz 1819a. Beispiel: Der Unternehmer A erwirbt einen zum Vorsteuerabzug berechtigenden Kleinbus um 36.000 Euro inkl. USt, zahlbar in 30 Monatsraten je 1.200 Euro. Die Rechnung erhält der Unternehmer bei Übergabe des Fahrzeugs. A kann im Voranmeldungszeitraum der Bezahlung der jeweiligen Monatsrate den Vorsteuerabzug in Höhe von 200 Euro geltend machen. Zur Auswirkung des Wechsels der Besteuerungsart auf den Vorsteuerabzug siehe Rz 2481.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Vorsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-1828",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "1828",
+      "kapitel": "12.1.2.1. Rechnung mit gesondertem Steuerausweis"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "d5b41e2a-2dfa-4a20-b0c0-60a0dc7af9db"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=d5b41e2a-2dfa-4a20-b0c0-60a0dc7af9db#RZ_1828",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:cb69fc458d4cd32b9f6915dfbc21e508ca6f662444b562f702702dbc2417e1cd",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Wurde für eine an den Unternehmer bewirkte Lieferung oder sonstige Leistung ein Beleg ausgestellt, der grundsätzlich als Rechnung zu qualifizieren ist, aber Mängel (zB unvollständige Angabe des Abnehmers) aufweist, so berechtigt diese Abrechnung nur nach entsprechender Rechnungsberichtigung durch den Leistenden, oder wenn die Finanzverwaltung aus vom Leistungsempfänger beigebrachten Unterlagen über alle notwendigen Informationen für den Nachweis der materiellen Voraussetzungen verfügt, zum Vorsteuerabzug (vgl. EuGH 29.9.2022, C-235/21, Raiffeisen Leasing, EuGH 15.9.2016, C-516/14, Barlis 06, Rn 46, sowie VwGH 19.5.2020, Ro 2019/13/0030). Eine eigenmächtige Änderung der Angaben in der Rechnung durch den Empfänger ist nicht zulässig. Der Vorsteuerabzug darf im Fall der Rechnungsberichtigung erst in dem Veranlagungs-(Voranmeldungs-)zeitraum vorgenommen werden, in dem die Berichtigung der mangelhaften Rechnung erfolgt (keine Rückwirkung).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Vorsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-1875",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "1875",
+      "kapitel": "12.1.4. Übergang der Steuerschuld"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "080f9312-492c-42a6-8b26-165acd2e606e"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=080f9312-492c-42a6-8b26-165acd2e606e#RZ_1875",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:249e695184443b7446d3bbb5d8172461358c77c74242d15a0ff13fcd63d9a790",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Beim Übergang der Steuerschuld schuldet der Leistungsempfänger die Umsatzsteuer (siehe Rz 2606 bis Rz 2624). Der Leistungsempfänger darf - bei Vorliegen der weiteren Voraussetzungen - zum selben Zeitpunkt (für denselben Voranmeldungszeitraum, in dem die Steuerschuld entsteht) diese Umsatzsteuer als Vorsteuer abziehen, sodass es bei zu vollem Vorsteuerabzug berechtigten Unternehmern zu keiner (auch nicht zu einer vorübergehenden) Umsatzsteuerbelastung kommt. Dies gilt auch, wenn die Steuer nachträglich, zB im Zuge einer finanzbehördlichen Prüfung, festgesetzt wird. In den Fällen des Übergangs der Steuerschuld steht auch bei Versteuerung nach vereinnahmten Entgelten (§ 17 UStG 1994) der Vorsteuerabzug für denselben Voranmeldungszeitraum zu, in dem die Steuerschuld entsteht, unabhängig vom Zeitpunkt der Bezahlung der Leistung.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Vorsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-899a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "899a",
+      "kapitel": "6.1.16.9. Option zur Steuerpflicht"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "a5f3804b-d61d-4765-9c81-0e0d008b424a"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a5f3804b-d61d-4765-9c81-0e0d008b424a#RZ_899a",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:ebc92ebc21571f97cb4b4e9b3690e1fb7914ac21ed3b8c4fde8fc19153d05525",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Allgemeines Der leistende Unternehmer kann für jeden baulich abgeschlossenen, selbständigen Grundstücksteil, an dem Wohnungseigentum begründet werden könnte, auf die Anwendung der Steuerbefreiung verzichten, wenn der Mieter/Pächter das Grundstück/diesen Grundstücksteil nahezu ausschließlich (dh. zu mindestens 95%) für Umsätze verwendet, die dessen Berechtigung zum Vorsteuerabzug nicht ausschließen. Beispiel 1: V errichtet ein zweigeschossiges Gebäude und vermietet es wie folgt: die Räume des Erdgeschosses an einen Arzt; die Räume im 1. Obergeschoss an einen Rechtsanwalt. Die Vermietungsumsätze des V sind von der Umsatzsteuer befreit (§ 6 Abs. 1 Z 16 UStG 1994). Die Geschosse des Gebäudes sind baulich abgeschlossene, selbständige Grundstücksteile. Die Frage der Option nach § 6 Abs. 2 UStG 1994 ist für jeden Grundstücksteil gesondert zu prüfen. Erdgeschoss: V kann auf die Steuerbefreiung nicht verzichten, weil der Arzt den Gebäudeteil für steuerfreie Umsätze verwendet, die den Vorsteuerabzug ausschließen. Die laufenden Mietentgelte sind steuerbefreit. 1. Obergeschoss: V kann auf die Steuerbefreiung verzichten, weil der Rechtsanwalt den Gebäudeteil für Umsätze verwendet, die zum Vorsteuerabzug berechtigen. In diesem Fall sind die laufenden Mietentgelte steuerpflichtig. Nutzt der Rechtsanwalt einen Teil des 1. Obergeschosses für private Wohnzwecke, unterliegt dieser gemäß § 10 Abs. 2 Z 3 lit. a UStG 1994 (bis 31.12.2015: § 10 Abs. 2 Z 4 lit. a UStG 1994) dem ermäßigten Steuersatz. Beispiel 2: V errichtet ein mehrgeschossiges Gebäude und vermietet es wie folgt: die Räume des Erdgeschosses an eine KöR zum Betrieb einer Schule; die Räume im 1. Obergeschoss an dieselbe KöR zum Betrieb eines steuerpflichtigen Kindergartens; die Räume im 2. Obergeschoss an dieselbe KöR zur Nutzung als Amtsgebäude. In diesem wird auch ein Raum durch den steuerpflichtige Umsätze erzielenden Abwasserverband genutzt. Die Vermietungsumsätze des V sind von der Umsatzsteuer befreit (§ 6 Abs. 1 Z 16 UStG 1994). Die Geschosse des Gebäudes sind baulich abgeschlossene, selbständige Grundstücksteile. Die Frage der Option nach § 6 Abs. 2 UStG 1994 ist für jeden Grundstücksteil gesondert zu prüfen. Erdgeschoss: V kann auf die Steuerbefreiung nicht verzichten, weil die KöR den Gebäudeteil für hoheitliche Zwecke verwendet. Die laufenden Mietentgelte sind steuerbefreit. 1. Obergeschoss: V kann auf die Steuerbefreiung verzichten, weil die KöR den Gebäudeteil für Umsätze verwendet, die zum Vorsteuerabzug berechtigen. In diesem Fall sind die laufenden Mietentgelte steuerpflichtig. 2. Obergeschoss: V kann auf die Steuerbefreiung nicht verzichten, weil die KöR den Gebäudeteil nicht nahezu ausschließlich für Umsätze verwendet, die zum Vorsteuerabzug berechtigen. Ein einmaliges Unterschreiten der 95%-Grenze auf bis zu 92,5% innerhalb eines Zeitraumes von 5 Jahren ist unbeachtlich. Hierbei ist vom Veranlagungszeitraum auszugehen. Für die Vorsteueraufteilung durch den Leistungsempfänger (Mieter) gelten die allgemeinen Grundsätze. Bei Aufteilung der Vorsteuerbeträge gemäß § 12 Abs. 5 UStG 1994 können zur Berechnung der 95%-Grenze jedoch Umsätze, die nach § 15 UStG 1994 nicht einzurechnen sind, außer Ansatz gelassen werden. Beispiel: Ein Rechtsanwalt mietet seine Kanzleiräumlichkeiten vom Vermieter V. Der Anwalt veräußert eine seinem Unternehmen zugeordnete Liegenschaft (Zweitkanzleisitz) unecht steuerfrei (§ 6 Abs. 1 Z 9 lit. a UStG 1994) um 800.000 Euro. Seine Umsätze als Rechtsanwalt betragen 1.600.000 Euro. Nach § 15 Abs. 3 UStG 1994 müssen bei der Aufteilung der Vorsteuerbeträge nach § 12 Abs. 5 Z 2 UStG 1994 auch steuerfreie Umsätze nach § 6 Abs. 1 Z 9 lit. a UStG 1994, wenn sie vom Unternehmer nur als Hilfsgeschäfte bewirkt werden, nicht in den Umsatzschlüssel einbezogen werden. Obwohl die Umsätze des Rechtsanwalts zu einem Drittel vom Vorsteuerabzug ausgeschlossen sind, kann der Vermieter weiterhin die Option nach § 6 Abs. 2 UStG 1994 in Anspruch nehmen. Der Vermieter hat nachzuweisen, dass der Mieter/Pächter die gesetzlichen Voraussetzungen erfüllt. Dieser Nachweis ist an keine besondere Form gebunden. Er kann sich aus einer Bestätigung des Mieters, aus Bestimmungen des Mietvertrages oder aus anderen Unterlagen ergeben. Ständig wiederholte Bestätigungen des Mieters über die Verwendung des Grundstückes bzw. des Grundstücksteiles sind nicht erforderlich, solange beim Mieter keine Änderungen bei der Verwendung des Grundstückes zu erwarten sind. Eine Option zur Steuerpflicht ist jedenfalls möglich, wenn der Leistungsempfänger das Grundstück für Umsätze verwendet, die ihn zum Bezug einer Beihilfe nach § 1, § 2 oder § 3 Abs. 2 des Gesundheits- und Sozialbereich-Beihilfengesetzes, BGBl. Nr. 746/1996, berechtigen (§ 28 Abs. 38 Z 1 UStG 1994 idF 1. Stabilitätsgesetz 2012).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Vermietung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-995",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "995",
+      "kapitel": "6.1.27.1.2. Ermittlung der Kleinunternehmergrenze"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-09",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "3ed4b4d7-cccf-4144-9214-b53b157b6136"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3ed4b4d7-cccf-4144-9214-b53b157b6136#RZ_995",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0e2a3bf53e1278a8bb9aa7c735acef7d73ac70007977a5302d99ed79ad96ea86",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei der Prüfung, ob die Kleinunternehmergrenze überschritten wird, sind alle Umsätze gemäß § 1 Abs. 1 Z 1 und 2 UStG 1994 - außer Hilfsgeschäfte (vgl. EuGH 9.7.2020, Rs C-716/18, CT) einschließlich Geschäftsveräußerungen - miteinzubeziehen, die im Kalenderjahr ausgeführt wurden. Es sind daher sämtliche an Unternehmer und Nichtunternehmer ausgeführte Umsätze miteinzubeziehen, die im Inland steuerbar sind. Umfasst sind daher auch innergemeinschaftliche Lieferungen sowie diesen gleichgestellte Verbringungen. Es ist auf den Zeitpunkt der Ausführung der Umsätze abzustellen, auf die Vereinnahmung der Zahlung kommt es hingegen nicht an. Dazu gehören auch die Umsätze, die unter die landwirtschaftliche Durchschnittssatzbesteuerung gemäß § 22 UStG 1994 fallen. Im Falle einer Schätzung können diese Umsätze mit 150% des Wertes des land- und forstwirtschaftlichen Betriebes (im Sinne von § 125 Abs. 1 lit. b BAO idF vor dem 1.1.2020) angesetzt werden. Ebenfalls miteinzubeziehen ist eine als Liebhaberei qualifizierte kleine Vermietung gemäß § 1 Abs. 2 LVO, die verpflichtend steuerfrei ist (vgl. VwGH 30.4.2015, Ra 2014/15/0015). Außer Ansatz bleiben Umsätze, die nach § 6 Abs. 1 Z 8 lit. d und j, Z 9 lit. b und d, Z 10 bis 15, Z 17 bis 26 und Z 28 UStG 1994 steuerfrei sind. Umsätze, für die der Kleinunternehmer auf Grund eines Übergangs der Steuerschuld Steuerschuldner geworden ist, und innergemeinschaftliche Erwerbe sind nicht zu berücksichtigen (siehe auch Rz 994). Bei der Ermittlung der Kleinunternehmergrenze ist hinsichtlich der differenzbesteuerten Umsätze nicht von der nach § 24 Abs. 4 und 5 UStG 1994 errechneten Bemessungsgrundlage, sondern von der nach den allgemeinen Vorschriften des § 4 UStG 1994 zu ermittelnden Bemessungsgrundlage auszugehen (EuGH 29.7.2019, Rs C-388/18, B). Die Kleinunternehmergrenze beinhaltet sämtliche der oben angeführten Umsätze, die innerhalb des Kalenderjahres ausgeführt wurden. Anders als bei der bis 31.12.2024 geltenden Kleinunternehmerregelung ist jedoch bei der Berechnung der Kleinunternehmergrenze nicht auf eine unterstellte Steuerpflicht abzustellen (siehe dazu Rz 1004). Beispiel: Ein Frisör führt im Veranlagungszeitraum Gesamtumsätze in Höhe von 56.000 Euro aus. Lösung: Für die Berechnung der Umsätze gemäß § 6 Abs. 1 Z 27 UStG 1994 ist auf die im Kalenderjahr ausgeführten Umsätze abzustellen. Für die Berechnung der Grenze ist somit von einem Umsatz iHv 56.000 Euro auszugehen. Daher wurde die Kleinunternehmergrenze überschritten.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Kleinunternehmer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-996",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "996",
+      "kapitel": "6.1.27.1.3. Überschreiten der Kleinunternehmergrenze und Toleranzregelung von 10%"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-09",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "3ed4b4d7-cccf-4144-9214-b53b157b6136"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3ed4b4d7-cccf-4144-9214-b53b157b6136#RZ_996",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:585968f28c96a0291e71e362f1d8c175896e01adbc435b9cb98d9400e31c043f",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Wird die Kleinunternehmergrenze um nicht mehr als 10% überschritten, so kann die Befreiung noch bis zum Ende des Kalenderjahres in Anspruch genommen werden (Toleranzregelung). Wird die Kleinunternehmergrenze um mehr als 10% überschritten, so entfällt die Befreiung mit diesem Zeitpunkt sofort. Dh. für jenen Umsatz, mit dem die 10% Toleranzgrenze überschritten wird, sowie für alle danach ausgeführten Umsätze ist die Befreiung nicht mehr anwendbar. Beispiel 1: Unternehmer B betreibt sein Unternehmen im Inland und ist als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG 1994 von der Steuer befreit. Im Jahr 2025 führt er von Jänner bis Oktober Umsätze iHv 54.800 Euro aus. Bis zum Ablauf des Kalenderjahres führt er noch Umsätze in Höhe von insgesamt 700 Euro und somit einen Jahresumsatz iHv 55.500 Euro aus. Lösung: Der Unternehmer kann die Steuerbefreiung für alle im Jahr 2025 ausgeführten Umsätze in Anspruch nehmen. Für ab 1.1.2026 ausgeführte Umsätze kann er die Befreiung in § 6 Abs. 1 Z 27 UStG 1994 nicht mehr anwenden. Beispiel 2: Unternehmer C betreibt sein Unternehmen im Inland und ist als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG 1994 von der Steuer befreit. Im Jahr 2025 führt C von Jänner bis Oktober Umsätze iHv 54.800 Euro aus. Am 1. November verkauft C eine Ware iHv 7.000 Euro. Lösung: Für den Verkauf der Ware am 1. November sowie für alle danach ausgeführten Umsätze kann die Steuerbefreiung gemäß § 6 Abs. 1 Z 27 UStG 1994 nicht angewandt werden. Zur Berichtigung des Vorsteuerabzugs bei Änderung der Verhältnisse iZm der Kleinunternehmerregelung siehe Rz 2073.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Kleinunternehmer.lean"
     ]
   }
 ]
