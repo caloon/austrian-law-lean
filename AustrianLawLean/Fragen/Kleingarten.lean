@@ -29,7 +29,7 @@ theorem frage_balkon :
 
 open WKlG.Bebauung WKlG.Verfahren in
 /-- **Frage:** Ich stelle in meinen Kleingarten einen Holzschuppen ohne Aufenthaltsraum, 3 m mal 3,60 m (10,80 m²), 2,50 m hoch. Er braucht keine Baubewilligung. Ist er deshalb erlaubt?
-    **Antwort:** Nein. Ein Gebäude ohne Aufenthaltsraum darf im Kleingarten nur ein Nebengebäude mit höchstens 5 m² sein (§ 2 Abs 9, § 7 Abs 1); so der VwGH zu einem Gebäude mit 10,87 m² (4. 3. 2008, 2005/05/0316). Dass der Schuppen keine Bewilligung braucht, ist eine Lesart des Modells (§ 8 Abs 1 Satz 2: „Alle anderen Bauführungen“); erlaubt macht ihn das nicht. Mit 5 m² und höchstens 3 m Höhe wäre er ein Nebengebäude (in die bebaute Fläche eingerechnet), als fensterlose, freistehende, nicht unterkellerte Hütte bis 2,20 m sogar frei von der Flächenrechnung (§ 12 Abs 4). -/
+    **Antwort:** Nein. Ein Gebäude ohne Aufenthaltsraum darf im Kleingarten nur ein Nebengebäude mit höchstens 5 m² sein (§ 2 Abs 9, § 7 Abs 1); so misst der VwGH einen Holzanbau mit 10,87 m² (4. 3. 2008, 2005/05/0316, dort nicht als Schuppen, sondern als Anbau an ein Kleingartenhaus; die Übertragung auf den freistehenden Schuppen ist Lesart). Dass der Schuppen keine Bewilligung braucht, ist eine Lesart des Modells (§ 8 Abs 1 Satz 2: „Alle anderen Bauführungen“); erlaubt macht ihn das nicht. Mit 5 m² und höchstens 3 m Höhe wäre er ein Nebengebäude (in die bebaute Fläche eingerechnet), als fensterlose, freistehende, nicht unterkellerte Hütte bis 2,20 m sogar frei von der Flächenrechnung (§ 12 Abs 4). -/
 theorem frage_schuppen :
     verfahren .kleingartengebiet (.gebaeude ⟨false, false, 108000, 250, 27000⟩) = .wederBewilligungNochAnzeige ∧
     art .kleingartengebiet ⟨false, false, 108000, 250, 27000⟩ = .keineZulaessigeArt ∧

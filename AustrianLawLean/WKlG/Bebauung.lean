@@ -111,8 +111,10 @@ sind nur Rechtssätze, die über den Wortlaut hinausgehen (die Sätze stehen bei
   KlGG 1996 widerspricht, ist er unzulässig und von der Behörde gemäß § 8 Abs. 6 Wr KlGG 1996 zu untersagen“. Satz:
   `grenzen_reichen_nicht`; deshalb ist das Gesamtergebnis `zulaessigkeit` eine `Wertung` und nie bloß „Grenzen
   eingehalten“.
-* **VwGH 4. 3. 2008, 2005/05/0316** (`ECLI:AT:VWGH:2008:2005050316.X01`) zum 10,87 m² großen Gebäude ohne
-  Aufenthaltsraum: „Entscheidend ist allein, dass die 5 m2-Grenze jedenfalls überschritten wird, sodass, auch wenn
+* **VwGH 4. 3. 2008, 2005/05/0316** (`ECLI:AT:VWGH:2008:2005050316.X01`) zu einem Holzanbau von 10,87 m² an der
+  Nordseite eines Kleingartenhauses (nach dem Vorbringen der Beschwerdeführerin teils offene Fahrradunterstellung, teils
+  etwa 5 m² große Holzhütte ohne Strom und Heizung; das Gericht prüfte den Anbau am Maßstab der Nebengebäude und hielt
+  fest, dass er nicht zwei selbstständige Nebengebäude sei und die Zwischenwand daher ohne Belang): „Entscheidend ist allein, dass die 5 m2-Grenze jedenfalls überschritten wird, sodass, auch wenn
   Nebengebäude und Nebengebäude zur Unterbringung von Fahrrädern auf Grund Nichtaufzählung in § 8 Wr KlGG nicht
   bewilligungspflichtig sind, eine Unzulässigkeit […] gegeben ist“. Satz: `schuppen_1087`; *bewilligungsfrei heißt nicht
   zulässig* steht in `WKlG.Verfahren`.
@@ -528,7 +530,8 @@ theorem nebengebaeude_grenzen :
     istNebengebaeude ⟨true, false, quadratmeter 4, 250, 10000⟩ = false := by
   decide
 
-/-- **Rechtsprechungssatz (VwGH 4. 3. 2008, 2005/05/0316):** Ein 10,87 m² großes Gebäude ohne Aufenthaltsraum überschreitet
+/-- **Anwendung (angelehnt an VwGH 4. 3. 2008, 2005/05/0316; der Fall betraf einen Holzanbau, der Satz überträgt den
+    Maßstab auf ein Gebäude ohne Aufenthaltsraum, **Lesart**):** Ein 10,87 m² großes Gebäude ohne Aufenthaltsraum überschreitet
     die 5-m²-Grenze; es ist kein Nebengebäude und im Kleingarten auch kein Kleingartenhaus (kein Aufenthaltsraum), also
     keine der Arten des § 7 Abs 1, gleich in welcher Kleingartenwidmung. Auf einer vorübergehend genutzten Fläche wäre es
     nach dem Wortlaut des § 2 Abs 7 ein Kleingartenhaus (Anwendung). -/

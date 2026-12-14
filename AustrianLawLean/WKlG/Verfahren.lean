@@ -65,7 +65,7 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 
   Kleingärten sind nämlich, wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig“; ebenso VwGH 13. 4. 2010,
   2008/05/0133 (`ECLI:AT:VWGH:2010:2008050133.X03`): „Auch bewilligungsfreie Bauführungen können das Größenausmaß des
   § 12 Abs. 1 Wr KlGG 1996 überschreiten und zu einem bauvorschriftswidrigen Zustand führen“, und VwGH 4. 3. 2008,
-  2005/05/0316 (`ECLI:AT:VWGH:2008:2005050316.X01`, Schuppen mit 10,87 m²; der Rechtssatz nennt Nebengebäude „auf Grund
+  2005/05/0316 (`ECLI:AT:VWGH:2008:2005050316.X01`, Holzanbau mit 10,87 m², als Nebengebäude geprüft; der Rechtssatz nennt Nebengebäude „auf Grund
   Nichtaufzählung in § 8 Wr KlGG nicht bewilligungspflichtig“). Satz: `bewilligungsfrei_aber_unzulaessig`.
 
 ## Befunde
@@ -80,7 +80,8 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 
   erteilt (`ausgang_grenzen`).
 * **Bewilligungsfrei ist nicht zulässig (`bewilligungsfrei_aber_unzulaessig`, VwGH 2008/05/0024):** Ein Nebengebäude, das
   die Fläche überschreitet, braucht keine Bewilligung und ist doch unzulässig; ebenso, nach der Lesart in `verfahren`, ein
-  Schuppen ohne Aufenthaltsraum mit 10,87 m² (VwGH 2005/05/0316: unzulässig).
+  Schuppen ohne Aufenthaltsraum mit 10,87 m² (Anwendung der Lesart auf VwGH 2005/05/0316, der einen Holzanbau dieser Größe
+  als unzulässig beurteilt).
 * **Zwei Jahre für den Beginn, zwei für die Vollendung (`einreichung_grenzen`):** Wer am 15. 3. 2027 vollständig vorlegt, muss
   spätestens am 15. 3. 2029 beginnen; ein Beginn am 16. 3. 2029 macht die Einreichung unwirksam (**Lesart** für „binnen zwei
   Jahren“: Ende am gleichnamigen Tag wie bei § 32 Abs 2 AVG).
@@ -146,8 +147,7 @@ def verfahren (g : Gebiet) : Baufuehrung → Verfahren
 /-- **Rechtsprechungssatz (VwGH 15. 3. 2011, 2008/05/0024: „Auch bewilligungsfreie Bauführungen in Kleingärten sind nämlich,
     wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig“):** Ein Nebengebäude von 5 m² neben dem
     Mustervorhaben (dessen bebaute Fläche schon 35 m² ist) braucht weder Bewilligung noch Bauanzeige und ist doch unzulässig,
-    bei jeder Wertung der übrigen Anforderungen. Ebenso (Anwendung, mit der Lesart in `verfahren`; unzulässig nach VwGH
-    2005/05/0316) der Schuppen mit 10,87 m² ohne Aufenthaltsraum. -/
+    bei jeder Wertung der übrigen Anforderungen. Ebenso (Anwendung, mit der Lesart in `verfahren`) der Schuppen mit 10,87 m² ohne Aufenthaltsraum (Übertragung des Maßstabs von 2005/05/0316, Lesart). -/
 theorem bewilligungsfrei_aber_unzulaessig (w : AustrianLawLean.Grundlagen.Wertung.Wertung) :
     let neben : Gebaeude := ⟨false, false, quadratmeter 5, 250, 12500⟩
     let schuppen : Gebaeude := ⟨false, false, 108700, 250, 27000⟩
