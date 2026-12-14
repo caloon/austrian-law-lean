@@ -43418,7 +43418,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WRG/Anlagen.lean"
+        "AustrianLawLean/WRG/Anlagen.lean",
+        "AustrianLawLean/ABGB/Uferbefestigung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
       ],
       "notiz": "Fassung seit 1.10.1997: Schutz- und Regulierungswasserbauten"
     },
@@ -48955,7 +48957,9 @@
       "dateien": [
         "AustrianLawLean/BewHG/Anordnung.lean",
         "AustrianLawLean/Fragen/Strafvollzug.lean",
-        "AustrianLawLean/Faelle/Strafvollzug.lean"
+        "AustrianLawLean/Faelle/Strafvollzug.lean",
+        "AustrianLawLean/StGB/Bewaehrungshilfe.lean",
+        "AustrianLawLean/Befunde/Register.lean"
       ],
       "notiz": "Weisungen und Anordnung der Bewährungshilfe"
     },
@@ -48970,7 +48974,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BewHG/Anordnung.lean",
-        "AustrianLawLean/Faelle/Strafvollzug.lean"
+        "AustrianLawLean/Faelle/Strafvollzug.lean",
+        "AustrianLawLean/StGB/Bewaehrungshilfe.lean"
       ],
       "notiz": "Bewährungshilfe; Abs 3 (Jahresprüfung) modelliert"
     },
@@ -65028,6 +65033,161 @@
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 90a zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "NOR40193012",
+      "hash": "sha256:461574120af464ef4326094f922c0c082e23b29c82162ba95c26289f22fddf98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelsichereLiegenschaften.lean",
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Fragen/Befunde.lean"
+      ],
+      "notiz": "Mündelsichere Anlage, Pfand für Kredit (Wertungsvergleich zu § 219)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "219",
+      "dokumentnummer": "NOR40193013",
+      "hash": "sha256:2d4e9f98c8b1314bc9919bacd95a4148ea6199d1fa91da61315251653dba9ad3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelsichereLiegenschaften.lean",
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Fragen/Befunde.lean"
+      ],
+      "notiz": "Geeignete Liegenschaften, Abs 1 'oder' der Ausschlussgründe; bis 31.1.2013 als § 230d (NOR40013367), Fassung bis 30.6.2001 mit 'und' (NOR12017957) im Modul zitiert",
+      "historisch": [
+        "NOR40013367",
+        "NOR12017957"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "345",
+      "dokumentnummer": "NOR12018071",
+      "hash": "sha256:ecb0d211cb83b76e96ef29e5656ed4f919543cf440fb5325c40faa9144b75daa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnechterBesitz.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "notiz": "Unechter Besitz: Eindringen, heimliches Einschleichen, Verwandeln"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "413",
+      "dokumentnummer": "NOR12018141",
+      "hash": "sha256:a7891cabb1f3403ff546ab2446d9a481673493f5dd766e93369003fcd6ea370d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Uferbefestigung.lean",
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Fragen/Befunde.lean"
+      ],
+      "notiz": "Anlagen am Ufer, 'Überhaupt'; Ergänzung durch § 41 Abs 3 WRG (OGH 1 Ob 31/79)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1464",
+      "dokumentnummer": "NOR12019210",
+      "hash": "sha256:19ea305458831b6e355977cc6e0fd7eed41fb2bf7e172ae873ffc371774e013f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnechterBesitz.lean"
+      ],
+      "notiz": "Echter Besitz für die Ersitzung: Gewalt oder List, heimliches Einschleichen, bittweise"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1468",
+      "dokumentnummer": "NOR12019214",
+      "hash": "sha256:f47a79ad75c4bb6edb9fa23c2851ade0760bfce70b13a8f99d8f22f70cf3f48e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungDreissigJahre.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "notiz": "Ersitzung in dreißig Jahren; 'und' und 'oder wenn'. NOR12019213 (§ 1467, aufgehoben durch RGBl. 69/1916 Art I § 201) ist im Modul als weggefallene Gegenstelle zitiert.",
+      "historisch": [
+        "NOR12019213"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1470",
+      "dokumentnummer": "NOR12019216",
+      "hash": "sha256:48e82f83d128f85364ee8d51d83280a0c09e362eab5acd7e88a5d8bb2773a505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungDreissigJahre.lean"
+      ],
+      "notiz": "Ersitzung in vierzig Jahren (Parallelbau)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1472",
+      "dokumentnummer": "NOR12019218",
+      "hash": "sha256:6b000b975fffee95bdb282747f797b8b9dc104aecf5128259b670639fe914eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungDreissigJahre.lean"
+      ],
+      "notiz": "Ersitzung gegen Eingetragene (vierzig Jahre)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "346",
+      "dokumentnummer": "NOR12018072",
+      "hash": "sha256:273ec3284be2fd11c8a96aa843a29d4cc5af4f8219b756e3a4102305aa06aac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnechterBesitz.lean"
+      ],
+      "notiz": "Folgen des unechten Besitzes"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR40193014",
+      "hash": "sha256:bf77d0ea84ac4561f0c8678198ce04aec18e73052c3c28f0b912019a34eb6d81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelsichereLiegenschaften.lean"
+      ],
+      "notiz": "Anlegung von Mündelgeld, Verweis im Modulkopf"
     }
   ],
   "judikatur": [

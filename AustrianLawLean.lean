@@ -1543,3 +1543,8 @@ import AustrianLawLean.StGB.Ersatzfreiheitsstrafe
 import AustrianLawLean.AVG.Entscheidungsfrist
 import AustrianLawLean.StGB.Erschwerungsgruende
 import AustrianLawLean.ZustG.OeffentlicheBekanntmachung
+import AustrianLawLean.StGB.Bewaehrungshilfe
+import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
+import AustrianLawLean.ABGB.UnechterBesitz
+import AustrianLawLean.ABGB.Uferbefestigung
+import AustrianLawLean.ABGB.ErsitzungDreissigJahre
