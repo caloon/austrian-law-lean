@@ -1155,11 +1155,13 @@ class TestRichtlinienWebseite(unittest.TestCase):
             ],
         )
 
-        # Gruppenseite BMF: Platzhalter ersetzt, 12-Zeichen-Hash, ehrlicher Status, Findok- und Modullinks
+        # Gruppenseite BMF: Platzhalter ersetzt, weder Hash- noch Status-Spalte, Findok- und Modullinks
         bmf_md = nach_url["richtlinien/bmf.html"]
         self.assertNotIn("<!-- RICHTLINIEN", bmf_md)
-        self.assertIn(">9efa8c73abb6</code>", bmf_md)
-        self.assertIn("seit Abruf nicht erneut geprüft", bmf_md)
+        self.assertNotIn("9efa8c73abb6", bmf_md)
+        self.assertNotIn("<th>Hash</th>", bmf_md)
+        self.assertNotIn("<th>Status</th>", bmf_md)
+        self.assertNotIn("seit Abruf nicht erneut geprüft", bmf_md)
         self.assertNotIn(">aktuell<", bmf_md)
         self.assertIn("https://findok.bmf.gv.at/findok?segmentId=", bmf_md)
         self.assertIn('href="AustrianLawLean/EStG/Wertpapiere.lean"', bmf_md)

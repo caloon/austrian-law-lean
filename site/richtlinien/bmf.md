@@ -12,10 +12,9 @@ Register [`quellen/richtlinien/bmf-findok.json`](quellen/richtlinien/bmf-findok.
 
 ## Verwendete Stellen
 
-Der Hash zeigt die ersten 12 Hexadezimalzeichen (SHA-256 des normalisierten Randzahl-Textes; der volle Hash steht im
-Register und im Tooltip). Ein Klick auf das Kürzel der Richtlinie führt zur jeweiligen Unterseite mit Kapitelangaben
-(Kurztiteln) und Fassungsdaten; „Findok“ öffnet die Stelle im Original. Ohne erneuten Online-Prüflauf mit
-`tools/richtlinien.py pruefen` zeigt die Spalte „Status“ ehrlich „seit Abruf nicht erneut geprüft“.
+Ein Klick auf das Kürzel der Richtlinie führt zur jeweiligen Unterseite mit Kapitelangaben (Kurztiteln) und
+Fassungsdaten; „Findok“ öffnet die Stelle im Original. Der Hash des Randzahl-Textes (zur Erkennung späterer
+Änderungen) steht im Register und wird mit `tools/richtlinien.py pruefen` online geprüft; die Tabelle zeigt ihn nicht.
 
 <!-- RICHTLINIEN bmf-findok -->
 

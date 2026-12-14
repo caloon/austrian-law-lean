@@ -55,8 +55,8 @@ normalisierten Textes im maschinenlesbaren Register unter
 * Der **Hash** macht spätere Textänderungen (einschließlich nachträglicher Korrekturen innerhalb derselben Fassung)
   bei einer gezielten Prüfung mit [`tools/richtlinien.py`](tools/richtlinien.py) sichtbar.
 * Das Offline-Gate ([`verify/check_sources.sh`](verify/check_sources.sh)) prüft Pflichtfelder, existierende
-  Moduldateien und die Übereinstimmung von Lean-Zitaten mit dem Register, fragt aber nie das Netz ab. Ohne erneuten
-  Prüflauf zeigen die Tabellen daher ehrlich „seit Abruf nicht erneut geprüft“ — nie ein stilles „aktuell“.
+  Moduldateien und die Übereinstimmung von Lean-Zitaten mit dem Register, fragt aber nie das Netz ab. Das Abrufdatum
+  in den Tabellen ist daher der Stand der letzten Prüfung am Original; ein „aktuell“ behauptet die Seite nie.
 
 ## Gruppen
 

@@ -274,10 +274,6 @@ def gruppe_tabelle_html(
         rz_zelle = f"<span{rz_attr}>{esc(rz)}</span>"
         fassung_zelle = esc(_fassung_kurz(e))
         abgerufen_zelle = esc(str(e["abgerufen"]))
-        h_voll = str(e["hash"])
-        h_kurz = hash_kurz(h_voll)
-        hash_zelle = f'<code title="{esc(h_voll)}">{esc(h_kurz)}</code>'
-        st_zelle = esc(status_text(e))
         findok_zelle = f'<a href="{esc(str(e["url"]))}">{esc(quelle_name)}</a>'
         mod_links = [
             f'<a href="{esc(df)}">{esc(_modul_kurzname(df))}</a>'
@@ -290,8 +286,6 @@ def gruppe_tabelle_html(
             f'<td data-label="Rz">{rz_zelle}</td>'
             f'<td data-label="Fassung">{fassung_zelle}</td>'
             f'<td data-label="Abrufdatum">{abgerufen_zelle}</td>'
-            f'<td data-label="Hash">{hash_zelle}</td>'
-            f'<td data-label="Status">{st_zelle}</td>'
             f'<td data-label="{esc(quelle_name)}">{findok_zelle}</td>'
             f'<td data-label="Lean-Module">{module_zelle}</td>'
             "</tr>"
@@ -299,7 +293,7 @@ def gruppe_tabelle_html(
     return (
         '<table class="richtlinien"><thead><tr>'
         "<th>Richtlinie</th><th>Rz</th><th>Fassung</th><th>Abrufdatum</th>"
-        f"<th>Hash</th><th>Status</th><th>{esc(quelle_name)}</th><th>Lean-Module</th>"
+        f"<th>{esc(quelle_name)}</th><th>Lean-Module</th>"
         "</tr></thead><tbody>"
         + "".join(reihen)
         + "</tbody></table>\n"
@@ -378,7 +372,7 @@ def richtlinie_unterseite_md(gruppe: dict, richtlinie: str, eintraege: list[dict
         "## Verwendete Randzahlen",
         "",
         "Diese Übersicht nennt je Stelle Fundstelle, Kapitel (Kurztitel aus dem Register), Fassungsangabe, "
-        "Abrufdatum, gekürzten SHA-256-Hash, Prüfstatus und die verweisenden Lean-Module. Sie gibt bewusst "
+        "Abrufdatum und die verweisenden Lean-Module. Sie gibt bewusst "
         "**keinen Volltext** der Randzahlen wieder; der vollständige Wortlaut steht jeweils unter dem Link in "
         f"der {quelle_name}.",
         "",
@@ -390,8 +384,6 @@ def richtlinie_unterseite_md(gruppe: dict, richtlinie: str, eintraege: list[dict
         kapitel = str(stelle.get("kapitel") or "").strip()
         f = e.get("fassung") or {}
         kap = e.get("kapitelfassung") or {}
-        h_voll = str(e["hash"])
-        h_kurz = hash_kurz(h_voll)
         mod_md = ", ".join(f"[{_modul_kurzname(df)}]({df})" for df in (e.get("dateien") or []))
         f_details = _fassung_kurz(e)
         if f.get("gz"):
@@ -405,8 +397,7 @@ def richtlinie_unterseite_md(gruppe: dict, richtlinie: str, eintraege: list[dict
             "",
             f"* **Fundstelle:** {richtlinie} Rz {rz} ([in der {quelle_name} öffnen]({e['url']}))",
             f"* **Fassung:** {f_details}",
-            f"* **Abruf und Hash:** abgerufen am {e['abgerufen']}, SHA-256 "
-            f'<code title="{html.escape(h_voll)}">{html.escape(h_kurz)}</code>, Status: {status_text(e)}',
+            f"* **Abgerufen:** am {e['abgerufen']}",
             f"* **Lean-Module:** {mod_md}",
             "",
         ])
