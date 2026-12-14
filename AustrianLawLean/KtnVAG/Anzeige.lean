@@ -41,7 +41,7 @@ Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen zu § 15 oder �
 ## Annahmen und Lesarten
 
 1. **Lesart Monat:** Für die Rechnung „in Tagen“ zählt jeder Monat mit 28 Tagen (`tageMindest`). Das ist die
-   kürzeste mögliche Dauer und damit die für die Behörde ungünstigste Annahme. Ob Monatsfristen nach § 32 AVG
+   kürzeste mögliche Dauer (ein Monat hat mindestens 28 Tage); sie ist für den Satz `versagung_in_antragszeit` die ungünstigste Annahme. Ob Monatsfristen nach § 32 AVG
    zu rechnen sind, ist hier nicht modelliert.
 2. **Gruppen als Eingabe:** Welche Buchstaben des § 6 Abs 1 eine Veranstaltung erfüllt, ist eine Tatfrage und
    wird als `Kategorie` eingegeben. Die Gruppen a bis c, d bis h und i bis j sind nach § 15 zusammengefasst.
@@ -53,7 +53,10 @@ Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen zu § 15 oder �
 * § 6 Abs 2 bis § 6 Abs 8 (Bewilligungsvoraussetzungen, Genehmigungsfiktion nach § 15 Abs 7 und Abs 8),
   § 9 bis § 14 (Veranstaltungsstätten und -einrichtungen), § 15 Abs 2 und Abs 5 (Genehmigung der Stätten).
 * § 19 bis § 26 (Behördenzuständigkeit, Organbefugnisse, Register).
-* § 30 Abs 1 lit b bis n. Der Strafrahmen wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
+* § 15 Abs 1 letzter Satz (die Behörde darf einen verspäteten Antrag zurückweisen oder trotzdem behandeln), § 15 Abs 6 und
+  § 16 Abs 4 (Beginn der Entscheidungsfristen): das Modell zählt die Versagungsfrist ab Einlangen, wie § 15 Abs 4
+  es sagt; verschiebt § 16 Abs 4 den Beginn, ändert sich der Befund zur Versagungsfrist.
+* § 30 Abs 1 lit b bis n und Abs 3 (Versuch strafbar). Der Strafrahmen wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -62,6 +62,10 @@ Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen (Lvwg, VwGH) zu
   nicht eingeordnet; die Einordnung nach Größe gilt nur für die Fälle ohne diese Zusatzmerkmale.
 * § 8 Abs 3 bis § 8 Abs 9 (Inhalt der Anzeige, Auflagen, Untersagung, Bestätigung vier Tage vor Beginn).
 * § 9 Abs 3 bis § 9 Abs 9 (Verfahren der Großveranstaltung), § 15 bis § 22 (Veranstaltungsstätten), § 29 Abs 1.
+* § 2 Z 9 lit b, zweite Alternative: In Gastgewerbebetrieben genügen die gewerberechtlich zulässigen Betriebszeiten
+  statt der Zeit zwischen 8 und 23 Uhr. Das Modell kennt nur die Zeit zwischen 8 und 23 Uhr (`kleinveranstaltung`);
+  eine Veranstaltung in einem Gastgewerbebetrieb außerhalb dieser Zeit wird daher als nicht klein gewertet, obwohl
+  das Gesetz sie als klein zuließe. Das Ergebnis `.anzeigen` ist dort nicht belastbar.
 * Die Strafhöhe wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -95,7 +99,8 @@ structure Veranstaltung where
 def grossveranstaltung (v : Veranstaltung) : Prop :=
   20000 < v.gesamtPersonen ∨ 20000 < v.gleichzeitig
 
-/-- § 2 Z 9: Kleinveranstaltung (Lesart: beide Zahlen höchstens 300, Zeit 8 bis 23 Uhr, höchstens drei Tage). -/
+/-- § 2 Z 9: Kleinveranstaltung (Lesart: beide Zahlen höchstens 300, Zeit 8 bis 23 Uhr, höchstens drei Tage).
+Die Gastgewerbe-Alternative der lit b (Betriebszeiten statt 8 bis 23 Uhr) ist nicht modelliert (siehe Dateikopf). -/
 def kleinveranstaltung (v : Veranstaltung) : Prop :=
   v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ v.gefaehrdungZuErwarten = false ∧ 8 ≤ v.beginnStunde ∧
     v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
