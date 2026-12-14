@@ -52,6 +52,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **EStR 2000 Rz 7709d** (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 29.2.2a, Kapitelfassung ab 13. 3. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/estr-2000/rz-7709d`; Quelle: Bundesministerium für Finanzen, Findok): „Gemäß § 93 Abs. 2 Z 3 EStG 1988 liegen inländische Einkünfte aus Kryptowährungen vor, wenn bei laufenden Einkünften aus Kryptowährungen ein inländischer Schuldner oder ein inländischer Dienstleister gemäß § 95 Abs. 2 Z 3 EStG 1988 vorliegt, der die Kryptowährungen oder sonstigen Entgelte gutschreibt und bei Einkünften aus realisierten Wertsteigerungen ein inländischer Dienstleister gemäß § 95 Abs. 2 Z 3 EStG 1988 vorliegt, der die Realisierung abwickelt.“ Verhältnis zum modellierten Gesetz (§ 93 Abs 2 Z 3 lit a und b EStG 1988, `NOR40254915`): **deckt** beide Fälle; die Randzahl gibt den Wortlaut des Gesetzes wieder und fügt nichts hinzu. Das Modell bildet sie in `inlaendisch` ab (`inland_laufend_schuldner_genuegt`, `inland_realisiert_nur_dienstleister`).
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §93" --gericht Vwgh` (134 Treffer, zwei gesehen: Rechtssätze zu

@@ -48,6 +48,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** RAE Rz 1839 und 1841 (BMF-Findok, Fassung 3 ab 26. 3. 2024, GZ 2024-0.234.994; Abschnitt 21.4, Kapitelfassung ab 7. 11. 2014; abgerufen am 14. 12. 2026; Quelle: Bundesministerium für Finanzen, Findok):
+* **RAE Rz 1839** (Register-Id `bmf-findok/rae/rz-1839`): „Mit der Bestimmung im § 238 Abs. 1 BAO, wonach das Recht, eine fällige Abgabe einzuheben und zwangsweise einzubringen, keinesfalls früher verjährt als das Recht zur Festsetzung der Abgabe, wird verhindert, dass zB bei hinterzogenen Selbstbemessungsabgaben zwar noch die Festsetzung, nicht aber die Einhebung möglich ist“. Und: „Eine nach Fälligkeit der Abgabe erfolgende Verlängerung der Festsetzungsverjährung kann somit ein Hinausschieben des Eintritts der Einhebungsverjährung bewirken.“ Verhältnis zum modellierten Gesetz (§ 238 Abs 1 BAO, `NOR40246314`): **deckt** den Halbsatz, dass die Einhebungsverjährung keinesfalls früher eintritt als die Festsetzungsverjährung (`einhebungEnde`, `einhebung_nie_vor_festsetzung`); dass eine spätere Verlängerung der Festsetzungsfrist die Einhebungsfrist hinausschiebt, folgt im Modell aus dem Parameter `festsetzungEnde`.
+* **RAE Rz 1841** (Register-Id `bmf-findok/rae/rz-1841`): „Die Einhebungsverjährungsfrist des § 238 Abs. 1 BAO gilt ausnahmslos für alle Abgaben.“ Und: „Hinsichtlich der Einhebungsverjährung ist im Gegensatz zur Festsetzungsverjährung eine absolute Verjährung (siehe § 209 Abs. 3 BAO) nicht vorgesehen“. Verhältnis zum modellierten Gesetz (§ 238 BAO, `NOR40246314`): **deckt**: § 238 Abs 1 bis 6 enthält keine absolute Grenze, das Modell kennt für die Einhebung keine (`einhebung_mind_fuenf_jahre`, keine Obergrenze); die absolute Grenze des § 209 Abs 3 gilt im Modell nur für die Festsetzung (`festsetzung_nie_nach_absoluter_grenze`). Ob die Aussage „ausnahmslos“ zu Hemmung (Abs 3) und Unterbrechung (Abs 2) passt, sagt die Randzahl nicht (**offen**).
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "BAO §207" --gericht Vwgh` (347 Treffer, die ersten zehn gelesen) und

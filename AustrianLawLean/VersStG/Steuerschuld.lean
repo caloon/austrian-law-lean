@@ -29,6 +29,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **KfzBStR 2021 Rz 1730** (BMF-Findok, Fassung 2 ab 19. 6. 2024, GZ 2024-0.450.492; Abschnitt D.5, Kapitelfassung ab 1. 7. 2021; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/kfzbstr-2021/rz-1730`; Quelle: Bundesministerium für Finanzen, Findok): „Steuerschuldner ist der Versicherungsnehmer, auch wenn er nicht Zulassungsbesitzer ist.“ Verhältnis zum modellierten Gesetz (§ 7 Abs 1 VersStG 1953, `NOR40254578`): **deckt** den Satz „Steuerschuldner ist der Versicherungsnehmer.“ und **ergänzt** ihn um den Fall, dass der Versicherungsnehmer nicht Zulassungsbesitzer ist; der zweite Satz der Randzahl (der Versicherungsnehmer hat dem Versicherer die für Bestand und Umfang der Abgabepflicht bedeutsamen Umstände darzulegen) steht nicht im Gesetzestext und ist nicht modelliert (**offen**). Zur Rechtsprechung, dass der Versicherer nur haftet, siehe unten (VwGH 2012/17/0151).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "VersStG 1953 §7"` (7 Treffer), `"§8"` (0), `"§9"` (3), jeweils Vwgh.

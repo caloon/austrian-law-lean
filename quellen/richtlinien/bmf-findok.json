@@ -145,6 +145,42 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-6103",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6103",
+      "kapitel": "20.1.1.3 Abgrenzung Alt- und Neuvermögen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-05-08",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "d8dd19e6-b85f-4cdb-9dac-0ce795ef9fc9"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=d8dd19e6-b85f-4cdb-9dac-0ce795ef9fc9#RZ_6103",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:18ac0b25c0d32345f44e11af19aa36839f8cc39ac413cef8063e76504ae6f5ae",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "§ 27 EStG 1988 sowie die darauf aufbauenden §§ 27a und 93 bis 97 EStG 1988 in der Fassung des Budgetbegleitgesetzes 2011 bzw. des Abgabenänderungsgesetzes 2011 treten grundsätzlich mit 1. April 2012 in Kraft. Zu beachten ist jedoch, dass die generelle Besteuerung von Substanzgewinnen und Derivaten nur nach einem bestimmten Stichtag entgeltlich erworbenes \"Neuvermögen\" betrifft. Für die Abgrenzung von Alt- und Neuvermögen ist nach der Vermögensart zu unterscheiden: Vermögensart Altvermögen Entgeltlicher Erwerb bis Neuvermögen Entgeltlicher Erwerb ab Anteile an Körperschaften 31.12.2010 1.1.2011 Nach Maßgabe des § 30 EStG 1988 steuerpflichtig. Bei Veräußerung vor dem 1.4.2012 stets2) nach § 30 EStG 1988 steuerpflichtig, ab 1.4.2012 nach § 27 Abs. 3 EStG 1988 steuerpflichtig. Sonderregelung für Beteiligungen gemäß § 31 EStG 19881) Bei Veräußerung ab 1.4.2012 generell nach § 27 Abs. 3 EStG 1988 steuerpflichtig. Beträgt die Beteiligung am 31.3.2012 weniger als 1%, ist sie nur bei Veräußerung innerhalb der Frist des § 31 Abs. 1 EStG 1988 (Fünfjahresfrist) oder einer durch das UmgrStG verlängerten Frist steuerhängig. Anteilscheine an Investmentfonds und Immobilieninvestmentfonds 31.12.2010 1.1.2011 Nach Maßgabe des § 30 EStG 1988 steuerpflichtig. Bei Veräußerung vor dem 1.4.2012 stets2) nach § 30 EStG 1988 steuerpflichtig, ab 1.4.2012 nach § 27 Abs. 3 EStG 1988 steuerpflichtig. Sonstiges Kapitalvermögen (Anleihen, Derivate,) 31.3.2012 1.4.2012 Nach Maßgabe des § 30 EStG 1988 steuerpflichtig. Bei entgeltlichem Erwerb ab 1.10.2011 stets3) nach § 30 EStG 1988 steuerpflichtig. Nach § 27 Abs. 3 bzw. Abs. 4 EStG 1988 steuerpflichtig. 1) Beteiligungen, die am 31.3.2012 die Voraussetzungen des § 31 EStG 1988 erfüllen; dies umfasst auch Beteiligungen, deren Veräußerung zum 31.3.2011 aufgrund der Behaltedauer noch nach § 30 EStG 1988 zu erfassen wäre, sowie Beteiligungen, die nach dem UmgrStG als Beteiligungen nach § 31 EStG 1988 gelten. 2) Die Spekulationsfrist läuft gemäß § 124b Z 184 erster TS EStG 1988 bei diesen Anteilen stets bis zum 31.3.2012. 3) Die Veräußerung oder sonstige Abwicklung gilt gemäß § 124b Z 184 zweiter TS EStG 1988 bei diesen Anteilen ewig als Spekulationsgeschäft.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Altbestand.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-6103e",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -183,6 +219,78 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-6153",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6153",
+      "kapitel": "20.2.2.4.6 Wertzuwachs als Bemessungsgrundlage"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2019-05-14",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "02d8541f-cec5-462b-af61-c7cc1370dc63"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=02d8541f-cec5-462b-af61-c7cc1370dc63#RZ_6153",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:1159850cd3f5c5755608f10c53fecd94cace5213426b47128feffb39f8cdac3a",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Steuerpflicht unterliegt der Wertzuwachs der Wirtschaftsgüter und Derivate während der Dauer der inländischen Ansässigkeit (inklusive allfälliger Stückzinsen). Es ist dies der Unterschiedsbetrag zwischen dem gemeinen Wert zum Zeitpunkt der Einschränkung des Besteuerungsrechts (inklusive allfälliger Stückzinsen) und den Anschaffungskosten (§ 27a Abs. 3 Z 2 lit. b EStG 1988). Im Fall eines vorhergehenden Zuzuges nach Österreich oder eines sonstigen vorhergehenden Eintrittes in die unbeschränkte Steuerpflicht hinsichtlich eines Wirtschaftsgutes oder Derivates im Sinne des § 27 Abs. 3 und 4 EStG 1988 (zB Erwerb einer Beteiligung an einer ausländischen Gesellschaft im Erbweg) soll der vor der Verstrickung angefallene Wertzuwachs nicht in die Steuerpflicht einbezogen werden. Dies wird gemäß § 27 Abs. 6 Z 1 lit. e EStG 1988 durch Ansatz des gemeinen Wertes anlässlich des Zuzuges als Anschaffungskosten erreicht (siehe aber Abschnitt 20.2.2.4.9 bei vorhergehendem Wegzug mit Unterbleiben der Steuerfestsetzung). Findet vor dem Eintritt in die inländische unbeschränkte Steuerpflicht im Ausland eine Entstrickungsbesteuerung statt, besteht - sofern sich nicht aus einem Doppelbesteuerungsabkommen anderes ergibt - keine Bindung an den im Ausland als fiktiven Entstrickungsgewinn angesetzten Wert.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Wegzug.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6156",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6156",
+      "kapitel": "20.2.2.4.9 Nichtfestsetzung der entstandenen Steuerschuld"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "8e2650c8-5d8b-4021-8d3c-569867e60309"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=8e2650c8-5d8b-4021-8d3c-569867e60309#RZ_6156",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:4911cbcb9833510760ea48cb8183c270bb54a56052bfb382c9a616fb0f2e9763",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei Wegzug einer natürlichen Person in einen Staat der Europäischen Union oder des Europäischen Wirtschaftsraumes ist auf Grund eines Antrages (siehe sogleich in Rz 6156a) über die durch den Wegzug entstandene Steuerschuld im Abgabenbescheid nur abzusprechen, die Steuerschuld jedoch bis zur tatsächlichen Veräußerung der Beteiligung nicht festzusetzen (§ 27 Abs. 6 Z 1 lit. a EStG 1988). Das Antragsrecht steht dabei für jedes im Zeitpunkt des Wegzugs vorhandene Wirtschaftsgut oder Derivat gesondert zu. Ein Antrag auf Nichtfestsetzung kann außerdem bei unentgeltlicher Übertragung von Wirtschaftsgütern iSd § 27 Abs. 3 EStG 1988 und Derivaten iSd § 27 Abs. 4 EStG 1988 an eine andere natürliche Person gestellt werden, die in einem Staat der Europäischen Union oder des Europäischen Wirtschaftsraumes ansässig ist (zB Schenkung oder Übergang der Wirtschaftsgüter oder Derivate von Todes wegen auf eine natürliche Person). Es steht der Anwendung des Nichtfestsetzungskonzepts in Bezug auf diese Wirtschaftsgüter oder Derivate nicht entgegen, wenn es für diese zu einer Einschränkung des Besteuerungsrechts aufgrund einer unentgeltlichen Übertragung von anderen Wirtschaftsgütern oder Derivaten zwischen natürlichen Personen kommt. Beispiel 6: Eine in Bulgarien ansässige natürliche Person hält 90% der Anteile an einer inländischen GmbH. Ihr ebenfalls in Bulgarien ansässiger Sohn hält die restlichen 10% der Anteile an dieser GmbH. Österreich hat aufgrund von § 98 Abs. 1 Z 5 lit. e EStG 1988 iVm Art. 13 Abs. 4 lit. a DBA Österreich-Bulgarien an den Anteilen des Sohnes ein Besteuerungsrecht. Eine unentgeltliche Übertragung der Anteile durch den Vater bewirkt, dass es hinsichtlich dieser vom Sohn bereits vor der Übertragung gehaltenen Anteile zu einer Einschränkung des Besteuerungsrechts der Republik Österreich im Verhältnis zu Bulgarien aufgrund von Art. 13 Abs. 4 lit. b DBA Österreich-Bulgarien kommt. Der Sohn kann einen Antrag auf Nichtfestsetzung hinsichtlich der stillen Reserven in den bereits bestehenden Anteilen stellen. Die Nichtfestsetzung der Steuerschuld gilt im Verhältnis zu einem Staat der Europäischen Union oder des Europäischen Wirtschaftsraumes (Norwegen, Liechtenstein und Island). Zur Schweiz siehe oben Abschnitt 20.2.2.4.1. Da mit dem Wegzug bzw. der unentgeltlichen Übertragung die Steuerschuld zwar entsteht, aber nicht festgesetzt wird, steht der späteren Erhebung der Steuer kein DBA entgegen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/WegzugFolgen.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-6178ab",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -216,6 +324,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Krypto.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6223",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6223",
+      "kapitel": "20.3.1 Allgemeines"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "b6dc5d96-e83f-4c45-ac90-5b4cfda518a8"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b6dc5d96-e83f-4c45-ac90-5b4cfda518a8#RZ_6223",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:427c62d4530e886efa62b4a7990a335fc8cecbf9cf99afd99234dbd58231d4ce",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Mit dem BBG 2011 wurde die Anwendung des besonderen Steuersatzes von 25% auf Kapitaleinkünfte, unabhängig davon, ob im Abzugsweg oder im Zuge der Veranlagung erhoben, vorgesehen. Dies machte die bis dahin geltenden entsprechenden Regelungen des § 37 Abs. 8 und des § 93 EStG 1988 in der Fassung vor dem BBG 2011 obsolet. Ausnahmen vom besonderen Steuersatz enthält § 27a Abs. 2 EStG 1988 (siehe Abschnitt 20.3.3). Der zweite Halbsatz des § 27a Abs. 1 EStG 1988 übernahm den Inhalt des bis zum BBG 2011 geltenden § 97 Abs. 3 EStG 1988: Mit dem besonderen Steuersatz besteuerte Einkünfte sind weder beim Gesamtbetrag der Einkünfte, noch beim Einkommen zu berücksichtigen, das bedeutet, dass es - unabhängig von der Erhebungsform - bei der Besteuerung mit 25% bleibt. Diese \"Abgeltungswirkung\" der 25%-Besteuerung ergibt sich daher schon direkt aus § 27a EStG 1988; die in § 97 EStG 1988 vorgesehene \"Steuerabgeltung\" hat daher gegenüber der Rechtslage vor dem BBG 2011 nur mehr für die Frage Bedeutung, ob Kapitaleinkünfte, bei denen Kapitalertragsteuer abgezogen wurde, in die Veranlagung (zum besonderen Steuersatz) aufzunehmen sind (siehe Abschnitt 20.5.1). Die Formulierung wurde insoweit präzisiert, als nun im Falle der Regelbesteuerung ausdrücklich auch die an sich endbesteuerungsfähigen Kapitalerträge zum Gesamtbetrag der Einkünfte und zum Einkommen zählen. Dies entspricht einerseits der tatsächlichen Steuerberechnung unter Einbeziehung dieser Einkünfte und stellt andererseits ein klares Bescheidbild sicher. Mit dem StRefG 2015/2016 wurde die Höhe des besonderen Steuersatzes für Kapitalerträge von 25% auf 27,5% angehoben. Mit einem besonderen Steuersatz in Höhe von 25% werden weiterhin Einkünfte aus Geldeinlagen und nicht verbrieften sonstigen Geldforderungen bei Kreditinstituten besteuert, wenn es sich nicht um Ausgleichszahlungen und Leihgebühren gemäß § 27 Abs. 5 Z 4 EStG 1988 handelt (§ 27a Abs. 1 Z 1 EStG 1988). Insbesondere Zinsen aus Sparbüchern und Girokonten sind daher nicht von der Anhebung des Steuersatzes erfasst. Sämtliche sonstigen Einkünfte aus der Überlassung von Kapital, aus realisierten Wertsteigerungen und aus Derivaten unterliegen hingegen einem besonderen Steuersatz von 27,5%, sofern keine Ausnahme des § 27a Abs. 2 EStG 1988 die Tarifbesteuerung anordnet. Daher unterliegen auch sämtliche Einkünfte (Zinsen als auch Einkünfte aus realisierten Wertsteigerungen) aus aufsichtsrechtlich zulässigen Einlagengeschäften im Sinne des § 1 Abs. 1 Z 1 BWG, die jedoch keine Geldeinlagen und nicht verbrieften sonstigen Geldforderungen bei Kreditinstituten darstellen, dem besonderen Steuersatz in Höhe von 27,5% (zB Einlagen bei Wertpapierfirmen gemäß § 3 Abs. 1 WAG 2018). Mit dem ÖkoStRefG 2022 Teil I wurden die Einkünfte aus Kapitalvermögen um Einkünfte aus Kryptowährungen erweitert. Hierbei unterliegen sowohl die laufenden Einkünfte aus Kryptowährungen als auch die Einkünfte aus realisierten Wertsteigerungen aus Kryptowährungen dem besonderen Steuersatz von 27,5%, sofern keine Ausnahme des § 27a Abs. 2 EStG 1988 die Tarifbesteuerung anordnet.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Kapitalertraege.lean"
     ]
   },
   {
@@ -655,6 +799,78 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-6668",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6668",
+      "kapitel": "22.4.4.6.1 Allgemeines, Höhe der Einkünfte"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "fa81927c-0966-4ef2-877b-5012cce41b06"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=fa81927c-0966-4ef2-877b-5012cce41b06#RZ_6668",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:c7fb6cee605761c9bbc955172c0403191496e10f0456ccc4e7d4d645a71ac7ff",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die pauschale Einkünfteermittlung ist die grundsätzliche Einkünfteermittlung für Altgrundstücke (siehe Rz 6654). Sie ist für Neugrundstücke nicht zulässig. Der Veräußerungserlös ist dabei wie bei Regeleinkünfteermittlung in tatsächlicher Höhe anzusetzen; eine allfällig vereinnahmte und abzuführende USt ist nicht Teil des Veräußerungserlöses. Vom Veräußerungserlös sind nach § 30 Abs. 4 EStG 1988 pauschale Anschaffungskosten abzuleiten. Dies gilt auch für jene Fälle, in denen im Zuge einer Entnahme oder Betriebsaufgabe vor dem 1.4.2012 stille Reserven steuerlich erfasst oder steuerfrei gestellt wurden. Der Veräußerungserlös ist um diese stillen Reserven nicht zu kürzen; eine Doppelerfassung von stillen Reserven kann allerdings durch eine Regeleinkünfteermittlung vermieden werden (siehe dazu Rz 709a und Rz 5714b). Die Einkünfte nach § 30 Abs. 4 EStG 1988 ermitteln sich danach wie folgt: Veräußerungserlös - pauschale Anschaffungskosten + Hälfte der Abschreibungen nach § 28 Abs. 3 EStG 1988 in den letzten 15 Jahren vor der Veräußerung = Einkünfte nach § 30 Abs. 4 EStG 1988 Weitere Abzugsbeträge (Herstellungs- oder Instandsetzungskosten, Kosten der Mitteilung oder Selbstberechnung nach § 30c EStG 1988) kommen nicht in Betracht. Die pauschalen Anschaffungskosten betragen grundsätzlich 86% des Veräußerungserlöses (daher sind 14% des Veräußerungserlöses als Einkünfte anzusetzen und - abgesehen von einer Veräußerung gegen Rente - mit 25% bzw. mit 30% bei Veräußerungen nach dem 31.12.2015 zu versteuern, was den Steuerbetrag von 3,5% bzw. 4,2% des Veräußerungserlöses ergibt), im Fall einer Umwidmung von Grünland in Bauland ab dem 1.1.1988 mit 40% des Veräußerungserlöses (daher sind 60% des Veräußerungserlöses als Einkünfte anzusetzen und - abgesehen von einer Veräußerung gegen Rente - mit 25% bzw. mit 30% bei Veräußerungen nach dem 31.12.2015 zu versteuern, was den Steuerbetrag von 15% bzw. 18% des Veräußerungserlöses ergibt). Die Umwidmung selbst löst noch keine Steuerpflicht aus. Die pauschale Einkünfteermittlung differenziert nicht nach dem Anschaffungszeitpunkt. Von einer Anschaffung ist jedenfalls auch dann auszugehen, wenn der Anschaffungszeitpunkt überhaupt nicht mehr bestimmbar ist. Der Tatbestand des § 30 EStG 1988 verdrängt auch für Altgrundstücke die bisherige Steuerpflicht nach § 29 Z 1 EStG 1988 (Kaufpreisrente). Auch die Einkünfteberechnung ist damit anders. Bisher war Steuerpflicht nach § 29 Z 1 EStG 1988 gegeben, sobald der nach § 16 Abs. 2 BewG 1955 kapitalisierte Rentenbarwert überschritten ist. § 30 EStG 1988 stellt hingegen auf das Überschreiten der Anschaffungskosten ab. Sofern bei Altgrundstücken nicht die Regeleinkünfteermittlung nach § 30 Abs. 3 EStG 1988 beantragt wird, muss die Rente auf den Veräußerungszeitpunkt nach § 16 Abs. 2 BewG 1955 kapitalisiert und aus diesem Betrag der Anschaffungswert mit grundsätzlich 86% abgeleitet werden. Steuerpflicht entsteht dann, sobald dieser Wert überschritten ist. Beispiel: Ein vor dem 1.4.2002 angeschafftes Grundstück wird am 1.10.2012 gegen eine Jahresrente von 12.000 veräußert. Der kapitalisierte Rentenbarwert beträgt angenommen 150.000. Als pauschale Anschaffungskosten können 86% von 150.000 angesetzt werden, das sind 129.000. Sobald die Rentenzahlungen diesen Betrag überschreiten, tritt Steuerpflicht nach § 30 EStG 1988 ein. Der Sonderausgabenabzug des Erwerbers ist hingegen erst bei Überschreiten des vollen Rentenbarwerts von 150.000 möglich.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6682",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6682",
+      "kapitel": "22.4.8 Besonderer Steuersatz, Regelbesteuerungsoption, Ausnahmen vom besonderen Steuersatz (§ 30a EStG 1988)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-05-08",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "1f4d1fd3-97ae-48c1-8421-87184c264448"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=1f4d1fd3-97ae-48c1-8421-87184c264448#RZ_6682",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:923933dee57a0ca5b7183f8207a5a18abd90206f6f9ae27a059d884839fcc56e",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Dem besonderen Steuersatz nach § 30a Abs. 1 EStG 1988 unterliegen - soweit nicht in § 30a Abs. 3 Z 1 bis 4 oder Abs. 4 EStG 1988 Ausnahmen vorsehen oder eine Regelbesteuerung beantragt wird - folgende Tatbestände: Einkünfte aus privaten Grundstückveräußerungen, betriebliche Einkünfte aus der Veräußerung, Zuschreibung oder Entnahme von Grundstücken, eine (im betrieblichen Bereich) steuerpflichtige Versicherungsentschädigung, die für die Grundstücksentwertung aufgrund eines Schadensfalles geleistet wird (Analogie zu § 30a Abs. 3 erster Satz EStG 1988; VwGH 22.9.2021, Ra 2020/15/0003; vgl. Rz 765). Der besondere Steuersatz von 25% bzw. 30% bei Veräußerungen nach dem 31.12.2015 kommt sowohl beim Abzug der Immobilienertragsteuer als auch bei einer Festsetzung im Rahmen der Veranlagung zum Tragen. Sofern auf Einkünfte der besondere Steuersatz anzuwenden ist, bleiben diese Einkünfte bei der Ermittlung des Gesamtbetrags der Einkünfte und des Einkommens außer Ansatz. Dies hat für alle Anknüpfungen an den Gesamtbetrag der Einkünfte (vgl. zB § 18 Abs. 1 Z 7 und Abs. 3 Z 2 EStG 1988) oder das Einkommen (vgl. zB § 33 Abs. 1, § 34 Abs. 4 EStG 1988) Bedeutung. Dies gilt jedoch nur für die Berechnung der Einkommensteuer des Steuerpflichtigen. Mit dem besonderen Steuersatz besteuerte Einkünfte des Ehepartners sind hingegen für die Einkunftsgrenze für den Alleinverdienerabsetzbetrag gemäß § 33 Abs. 4 Z 1 EStG 1988 zu berücksichtigen (der Betrag unterliegt der jährlichen Indexierung gemäß § 33 Abs. 1a EStG 1988 iVm § 33a EStG 1988; siehe die Tabelle in Rz 6224d).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-684",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -691,6 +907,78 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-7703",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "7703",
+      "kapitel": "29.2 Inländische Kapitalerträge"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-05-08",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "55b51ff2-d687-4efd-8a2e-3d3878fa9eb1"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=55b51ff2-d687-4efd-8a2e-3d3878fa9eb1#RZ_7703",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0d5e438079510e96dc3daec2b6ab443eed43ef6cb8b904e1c57f3fc829f631c8",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei inländischen Einkünften aus Kapitalvermögen wird gemäß § 93 Abs. 1 EStG 1988 die Einkommensteuer durch Kapitalertragsteuerabzug erhoben, sofern es sich nicht um in § 27a Abs. 2 EStG 1988 genannte Einkünfte handelt. Wann inländische Einkünfte aus Kapitalvermögen vorliegen, wird in § 93 Abs. 2 EStG 1988 definiert.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Kapitalertraege.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-7709d",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "7709d",
+      "kapitel": "29.2.2a Inländischer Schuldner oder inländischer Dienstleister bei Einkünften aus Kryptowährungen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-13",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "2c200737-9b7d-462f-b3c9-a34dc99f1638"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=2c200737-9b7d-462f-b3c9-a34dc99f1638#RZ_7709d",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0d0391014d84f735a2c941d967d6c9dd4310dee83252f75f04667db1a67ca58e",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Gemäß § 93 Abs. 2 Z 3 EStG 1988 liegen inländische Einkünfte aus Kryptowährungen vor, wenn bei laufenden Einkünften aus Kryptowährungen ein inländischer Schuldner oder ein inländischer Dienstleister gemäß § 95 Abs. 2 Z 3 EStG 1988 vorliegt, der die Kryptowährungen oder sonstigen Entgelte gutschreibt und bei Einkünften aus realisierten Wertsteigerungen ein inländischer Dienstleister gemäß § 95 Abs. 2 Z 3 EStG 1988 vorliegt, der die Realisierung abwickelt.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/KryptoAbzug.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-7751",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -724,6 +1012,114 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Verlustausgleich.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-7778",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "7778",
+      "kapitel": "29.7 Abgeltungswirkung"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2023-03-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "a6aabf62-a70c-4c35-a9a5-cb05cbc907d5"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a6aabf62-a70c-4c35-a9a5-cb05cbc907d5#RZ_7778",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:71a752fa0e852172d2e515cc406a3cdf31b4e6994f8d834f65b9f83db641d8b6",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Begriff \"Steuerabgeltung\" bedeutet im Anwendungsbereich des BBG 2011 lediglich, dass die davon erfassten, dem Kapitalertragsteuerabzug unterliegenden Einkünfte - von der Regelbesteuerungsoption nach § 27a Abs. 5 EStG 1988 und der Verlustausgleichsoption nach § 97 Abs. 2 EStG 1988 abgesehen - grundsätzlich nicht in der Steuererklärung zu deklarieren sind. Dass die den besonderen Steuersätzen unterliegenden Einkünfte bei der Berechnung der Einkommensteuer weder beim Gesamtbetrag der Einkünfte noch beim Einkommen zu berücksichtigen sind, ergibt sich bereits aus § 27a Abs. 1 EStG 1988.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Kapitalertraege.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-8006",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "8006",
+      "kapitel": "30.2.2.4 Abzug, Höhe und Einbehaltung der Steuer"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-13",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "99086699-018e-4485-998d-6ed900675c71"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=99086699-018e-4485-998d-6ed900675c71#RZ_8006",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:9717302c6a6999b503b606b6734ae85bf8dd7e1a2b0c01b74206d498ca7a6342",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Abzugsteuer gemäß § 99 EStG 1988 beträgt 20% der Einnahmen ohne Berücksichtigung von Ausgaben (Bruttobesteuerung). Für Einkünfte aus nicht öffentlich angebotenen Anteilen an Immobilienfonds (§ 99 Abs. 1 Z 6 EStG 1988) und Gewinnanteilen aus stillen Beteiligungen an inländischen Unternehmen (§ 99 Abs. 1 Z 7 EStG 1988) beträgt der Steuersatz jedoch 27,5% (für Zuflüsse ab dem 1.1.2016; BGBl. I Nr. 118/2015; davor 25%). Allerdings kann in diesen beiden Fällen aus Vereinfachungsgründen eine Abzugsteuer in Höhe von 24% im Kalenderjahr 2023 und in Höhe von 23% ab dem Kalenderjahr 2024 einbehalten werden, wenn der Einkünfteempfänger eine Körperschaft iSd § 1 Abs. 1 KStG 1988 ist und damit ohnedies mit diesen Einkünften lediglich mit 24% bzw. 23% Körperschaftsteuer besteuert würde (§ 100 Abs. 1a Z 2 EStG 1988; BGBl. I Nr. 110/2023; davor 25%). Es besteht in bestimmten Fällen neben der Bruttobesteuerung eine Nettobesteuerung (Berücksichtigung von mit den Einnahmen unmittelbar zusammenhängenden Ausgaben, siehe Rz 8006a ff). In diesem Fall beträgt die Abzugsteuer für natürliche Personen ebenfalls 20%, soweit die zugeflossenen Einkünfte den Betrag von 20.000 Euro im Kalenderjahr nicht übersteigen; für den übersteigenden Teil beträgt die Abzugsteuer 25% (für Zuflüsse nach dem 30.6.2023, BGBl. I Nr. 110/2023; davor 25% in sämtlichen Fällen der Anwendung der Nettobesteuerung). Ist der Einkünfteempfänger eine Körperschaft iSd § 1 Abs. 1 KStG 1988, beträgt der Steuersatz 23% (ab 1.1.2024; 24% für im Kalenderjahr 2023 zugeflossene Einkünfte, davor 25%). Sofern die Einkünfte 20.000 Euro nicht übersteigen und abziehbare Ausgaben vorliegen, führt die Nettobesteuerung im Vergleich zur Bruttobesteuerung jedenfalls zu einer geringeren Abzugsteuer. Übersteigen die Einkünfte 20.000 Euro, hängt es von der Höhe der Einkünfte ab, ab welchem Betrag an abziehbaren Ausgaben die Nettobesteuerung günstiger ist.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Abzugsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-8007",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "8007",
+      "kapitel": "30.2.2.4 Abzug, Höhe und Einbehaltung der Steuer"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-13",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "99086699-018e-4485-998d-6ed900675c71"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=99086699-018e-4485-998d-6ed900675c71#RZ_8007",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e0cb2aaba41c156df279ac35d191e4d80a878f2018ffbc94fc516e67ad6e3be0",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Vom Schuldner übernommene Abzugsteuer unterliegt als weiterer Vorteil ebenfalls dem Steuerabzug. Beispiele: 1. Bruttobesteuerung: Einem ausländischen Vortragenden wird für eine Vortragsreihe im Inland ein Betrag von 10.000 Euro vertraglich zugesichert. Fall 1 - die Abzugsteuer wird vom Einkünfteempfänger getragen: Dem Vortragenden verbleiben nach Abzug von 20% Abzugsteuer 8.000 Euro. Fall 2 - die Abzugsteuer wird vereinbarungsgemäß vom Veranstalter getragen: Sollen dem Vortragenden 10.000 Euro verbleiben, dh. der Veranstalter trägt vereinbarungsgemäß die Abzugsteuer, beträgt diese rechnerisch 25% des ausbezahlten Betrages, nämlich 2.500 Euro. 2. Nettobesteuerung: Einem ausländischen Vortragenden werden für eine Vortragsreihe im Inland 4.000 Euro vertraglich zugesichert. Die mit den Einnahmen unmittelbar zusammenhängenden und vom Veranstalter übernommenen Ausgaben betragen 6.000 Euro. Fall 1 - die Abzugsteuer wird vom Einkünfteempfänger getragen: Ohne besondere Vereinbarung verbleibt dem Vortragenden nach Abzug einer Abzugsteuer in Höhe von 800 Euro (20% von 4.000 Euro) ein Betrag von 3.200 Euro (4.000 Euro abzüglich der 20-prozentigen Abzugsteuer von 800 Euro). Fall 2 - die Abzugsteuer wird vereinbarungsgemäß vom Veranstalter getragen: Sollen dem Vortragenden 4.000 Euro verbleiben, dh. der Veranstalter trägt vereinbarungsgemäß die Abzugsteuer, stellt der Auszahlungsbetrag von 4.000 Euro für die Ermittlung der Höhe der Abzugsteuer 80% der Bemessungsgrundlage dar. In diesem Fall beträgt die Abzugsteuer rechnerisch 25% des ausbezahlten Betrages, das sind hier 1.000 Euro: Auszahlungsbetrag 4.000 Abzugsteuer (25%) 1.000 Bemessungsgrundlage Abzugsteuer 20% 5.000 Bruttobetrag (inkl. vom Veranstalter getragener Abzugsteuer) 11.000 - Betriebsausgaben - 6.000 - Abzugsteuer 20% von 5.000 - 1.000 Auszahlungsbetrag 4.000",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Abzugsteuer.lean"
     ]
   },
   {
@@ -1120,6 +1516,186 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/KfzStG/Berechnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1513",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1513",
+      "kapitel": "C.5.2.2.2. Erstmalige Zulassung nach dem 30. September 2020 und Ermittlung der CO2-Emissionen gemäß Verordnung (EU) 2017/1151"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "26bf13f6-3968-4a7d-9b1d-6bdbfdfe18cc"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=26bf13f6-3968-4a7d-9b1d-6bdbfdfe18cc#RZ_1513",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:7b1fffefcad9cc2f2ff2c0156f7be7ae54ff6a0b0748a2b437f182c7c73de2e1",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Wird für Kraftfahrzeuge der Klasse M1 (seit 1. Jänner 2023: ausgenommen Wohnmobile bis 3,5 t hzGG mit Basisfahrzeug der Klasse N), die nach dem 30. September 2020 erstmalig zugelassen wurden, der CO2-Ausstoß in g/km nach der Worldwide harmonized Light vehicles Test Procedure (WLTP) ermittelt, bildet die Leistung des Verbrennungsmotors und der CO2-Ausstoß in g/km die Bemessungsgrundlage für die Kraftfahrzeugsteuer. Die Steuer beträgt pro Monat 0,72 Euro je Kilowatt der um 65 Kilowatt verringerten Leistung des Verbrennungsmotors sowie 0,72 Euro je Gramm des um 115 Gramm pro Kilometer verringerten Wertes der CO2-Emissionen in Gramm pro Kilometer. Es sind mindestens 5 Kilowatt und mindestens 5 Gramm pro Kilometer anzusetzen. Es gilt der kombinierte WLTP-Wert der CO2-Emissionen in Gramm pro Kilometer. Die CO2-Emissionen werden gemäß der Verordnung (EU) Nr. 2017/1151 zur Ergänzung der Verordnung (EG) Nr. 715/2007 über die Typgenehmigung von Kraftfahrzeugen hinsichtlich der Emissionen von leichten Personenkraftwagen und Nutzfahrzeugen (Euro 5 und Euro 6) und über den Zugang zu Fahrzeugreparatur- und -wartungsinformationen, zur Änderung der Richtlinie 2007/46/EG, der Verordnung (EG) Nr. 692/2008 sowie der Verordnung (EU) Nr. 1230/2012 und zur Aufhebung der Verordnung (EG) Nr. 692/2008, ABl. Nr. L 175 vom 7. Juli 2017 S. 1, zuletzt geändert durch Verordnung (EU) Nr. 2020/49, ABl. Nr. L 17 vom 22. Jänner 2020 S. 1, zuletzt berichtigt durch ABl. Nr. L 48 vom 11. Februar 2021 S. 23, nach dem Worldwide harmonized Light vehicles Test Procedure (WLTP) ermittelt. Berechnungsformel: Kfz-Steuer = (Leistung [kW] - 65) x 0,72 Euro + (CO2-Emissionen [g/km] - 115) x 0,72 Euro",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KfzStG/Steuersatz.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1517",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1517",
+      "kapitel": "C.5.2.2.3. Erstmalige Zulassung nach dem 30. September 2020 und keine Ermittlung der CO2-Emissionen gemäß Verordnung (EU) 2017/1151"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "26bf13f6-3968-4a7d-9b1d-6bdbfdfe18cc"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=26bf13f6-3968-4a7d-9b1d-6bdbfdfe18cc#RZ_1517",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:401d3a9bc78a2c62a18449fc464e6f2ae19d87340d6d38576a315b06802b4ea4",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für Kraftfahrzeuge der Klasse M1 mit einem höchsten zulässigen Gesamtgewicht bis 3,5 Tonnen (seit 1. Jänner 2023: ausgenommen Wohnmobile mit Basisfahrzeug der Klasse N), die nach dem 30. September 2020 erstmalig zugelassen wurden und für die kein CO2-Ausstoß nach der Worldwide harmonized Light vehicles Test Procedure (WLTP) ermittelt wurde, beträgt die Steuer pro Monat je Kilowatt der um 24 Kilowatt verringerten Leistung des Verbrennungsmotors für die ersten 66 Kilowatt 0,682 Euro, für die weiteren 20 Kilowatt 0,726 Euro und für die darüber hinausgehenden Kilowatt 0,825 Euro, mindestens 6,82 Euro.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KfzStG/Steuersatz.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1620",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1620",
+      "kapitel": "D.1. Steuergegenstand (§ 1 VersStG 1953)"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "20a7b9ab-0bb9-4feb-bc92-d7aabfbff433"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=20a7b9ab-0bb9-4feb-bc92-d7aabfbff433#RZ_1620",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e5ccc211ae2d0c3281cde653be2c4a4926d1708d9a3f22b08e636879435913ee",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der motorbezogenen Versicherungssteuer unterliegen in einem inländischen Zulassungsverfahren zum Verkehr zugelassene Krafträder, Personenkraftwagen sowie alle übrigen Arten von Kraftfahrzeugen mit einem höchsten zulässigen Gesamtgewicht bis 3,5 Tonnen (ausgenommen Zugmaschinen und Motorkarren), welche haftpflichtversichert sind.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VersStG/Motorbezogen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1690",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1690",
+      "kapitel": "D.4.1. Allgemeines"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "0680aee5-5a14-4901-8fa9-d1d0a100a4a6"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=0680aee5-5a14-4901-8fa9-d1d0a100a4a6#RZ_1690",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:333eae66509a8d6700fe9836c44ff39a50275f9c2f4f196a3df8e3db21c54fe6",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Steuersatz hängt einerseits von der Art des Kraftfahrzeuges, andererseits vom Zeitraum, für den die Versicherungsprämie geleistet wird (monatliche, vierteljährliche, halbjährliche oder jährliche Prämienzahlung), ab. Die Erhöhung bei unterjähriger Zahlung besteht nunmehr ausschließlich für Kraftfahrzeuge, die vor dem 30. September 2020 erstmalig zugelassen wurden. Eine Erhöhung der motorbezogenen Versicherungssteuer bei unterjähriger Entrichtung besteht für Kraftfahrzeuge, die nach dem 1. Oktober 2020 erstmalig zugelassen wurden, nicht.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VersStG/Motorbezogen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1730",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1730",
+      "kapitel": "D.5. Steuerschuldner (§ 7 VersStG 1953)"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-07-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "f3fe2f6e-6b84-49e2-b59a-dd09da38d700"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=f3fe2f6e-6b84-49e2-b59a-dd09da38d700#RZ_1730",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:24936ffe0d2c951bba2de49585d73536fadd9ca3f35c9554cad657c4241de684",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Steuerschuldner ist der Versicherungsnehmer, auch wenn er nicht Zulassungsbesitzer ist. Der Versicherungsnehmer hat dem Versicherer alle für den Bestand und Umfang der Abgabepflicht bedeutsamen Umstände vollständig und wahrheitsgemäß darzulegen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VersStG/Steuerschuld.lean"
     ]
   },
   {
@@ -1663,6 +2239,78 @@
     ]
   },
   {
+    "id": "bmf-findok/lstr-2002/rz-767",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "767",
+      "kapitel": "11.1 Steuersätze (§ 33 Abs. 1 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-18",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "a8304b52-62cf-46f5-b024-d1efda44d3ee"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a8304b52-62cf-46f5-b024-d1efda44d3ee#RZ_767",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:a00eeffca848fecb0f9422173d18e629063bf697b3d16c59ef68bf86611e5afd",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Einkommensteuer beträgt im Jahr 2022 für die ersten 11.000 Euro 0% für Einkommensteile über 11.000 Euro bis 18.000 Euro 20% für Einkommensteile über 18.000 Euro bis 31.000 Euro 32,5% für Einkommensteile über 31.000 Euro bis 60.000 Euro 42% für Einkommensteile über 60.000 Euro bis 90.000 Euro 48% für Einkommensteile über 90.000 Euro 50% Die Einkommensteuer beträgt im Jahr 2023 für die ersten 11.693 Euro 0% für Einkommensteile über 11.693 Euro bis 19.134 Euro 20% für Einkommensteile über 19.134 Euro bis 32.075 Euro 30% für Einkommensteile über 32.075 Euro bis 62.080 Euro 41% für Einkommensteile über 62.080 Euro bis 93.120 Euro 48% für Einkommensteile über 93.120 Euro 50% Die Einkommensteuer beträgt im Jahr 2024 für die ersten 12.816 Euro 0% für Einkommensteile über 12.816 Euro bis 20.818 Euro 20% für Einkommensteile über 20.818 Euro bis 34.513 Euro 30% für Einkommensteile über 34.513 Euro bis 66.612 Euro 40% für Einkommensteile über 66.612 Euro bis 99.266 Euro 48% für Einkommensteile über 99.266 Euro 50% Die Einkommensteuer beträgt im Jahr 2025 für die ersten 13.308 Euro 0% für Einkommensteile über 13.308 Euro bis 21.617 Euro 20% für Einkommensteile über 21.617 Euro bis 35.836 Euro 30% für Einkommensteile über 35.836 Euro bis 69.166 Euro 40% für Einkommensteile über 69.166 Euro bis 103.072 Euro 48% für Einkommensteile über 103.072 Euro 50% Die Einkommensteuer beträgt im Jahr 2026 für die ersten 13.539 Euro 0% für Einkommensteile über 13.539 Euro bis 21.992 Euro 20% für Einkommensteile über 21.992 Euro bis 36.458 Euro 30% für Einkommensteile über 36.458 Euro bis 70.365 Euro 40% für Einkommensteile über 70.365 Euro bis 104.859 Euro 48% für Einkommensteile über 104.859 Euro 50% Einkommensteile über 1 Million Euro werden in den Kalenderjahren 2016 bis 2029 mit 55% besteuert.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Tarif.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-767a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "767a",
+      "kapitel": "11.1a Inflationsanpassung (§ 33 Abs. 1a und § 33a EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-18",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "033c1ad4-729a-48c2-b5f7-5e9828c45414"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=033c1ad4-729a-48c2-b5f7-5e9828c45414#RZ_767a",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:cfcda52551b65d8fe48e5f7ac851f3ab93202685cb3142114ea424d6d9f4c59d",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Ab dem Kalenderjahr 2023 werden folgende in § 33 Abs. 1a EStG 1988 aufgezählte Beträge im Rahmen der Inflationsanpassung nach § 33a EStG 1988 erhöht: Grenzbeträge, die für die Anwendung der Steuersätze für Einkommensteile bis 1 Million Euro maßgebend sind (§ 33 Abs. 1 EStG 1988), der Alleinverdiener- und Alleinerzieherabsetzbetrag sowie der Unterhaltsabsetzbetrag (§ 33 Abs. 4 EStG 1988), der Verkehrsabsetzbetrag, der erhöhte Verkehrsabsetzbetrag und der Zuschlag zum Verkehrsabsetzbetrag samt Einschleifgrenzen (§ 33 Abs. 5 Z 1 bis 3 EStG 1988), die Pensionistenabsetzbeträge samt Einschleifgrenzen (§ 33 Abs. 6 EStG 1988), die Erstattung des Alleinverdiener- und Alleinerzieherabsetzbetrages, die SV-Rückerstattung und der SV-Bonus (§ 33 Abs. 8 EStG 1988), der in § 1 Abs. 4 EStG 1988 normierte Grenzbetrag der nicht der österreichischen Einkommensteuer unterliegenden Einkünfte für den Antrag auf Behandlung als unbeschränkt steuerpflichtig, der in § 34 Abs. 4 zweiter Teilstrich und § 35 Abs. 1 dritter Teilstrich EStG 1988 normierte Grenzbetrag für die Partnereinkünfte, die in § 42 Abs. 1 Z 3 und Abs. 2 EStG 1988 normierten Grenzbeträge für die Steuererklärungspflicht, der in § 99 Abs. 2 Z 2 EStG 1988 genannte Grenzbetrag betreffend die Abzugsteuer bei beschränkter Steuerpflicht, der in § 102 Abs. 3 EStG 1988 genannte Hinzurechnungsbetrag für beschränkt Steuerpflichtige, der in § 4 Abs. 4 Z 8 lit. b EStG 1988 genannte Grenzbetrag für Einkünfte aus einer aktiven Erwerbstätigkeit für die Anwendung des Arbeitsplatzpauschales, ab 2026 die Freigrenze für das Jahressechstel gemäß § 67 Abs. 1 zweiter und dritter Satz, § 41 Abs. 4 zweiter Satz und § 77 Abs. 4 erster Satz EStG 1988 sowie die Grenze für die Anwendung der 30% gemäß § 41 Abs. 4 vierter Satz und § 77 Abs. 4 letzter Satz EStG 1988. Von der Erhöhung sind nur Betragswerte und keine Prozentwerte umfasst. Die ermittelten Beträge sind auf ganze Euro aufzurunden.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Tarif.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/lstr-2002/rz-769",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -1696,6 +2344,78 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Absetzbetraege.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-835",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "835",
+      "kapitel": "12.3.6 Wirtschaftliche Leistungsfähigkeit und Selbstbehalt (§ 34 Abs. 4 und 5 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-04",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "a47f17fb-725d-4df1-91fd-20f5ba4a23d4"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a47f17fb-725d-4df1-91fd-20f5ba4a23d4#RZ_835",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:50eba15a7f1ff71f31fa316a78882cc08014c068e4dd96b4fde9b1705753ef8f",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Höhe des Selbstbehaltes wird durch Anwendung des jeweils zutreffenden Prozentsatzes nach § 34 Abs. 4 EStG 1988 auf die Bemessungsgrundlage ermittelt. Danach beträgt der Selbstbehalt bei einem Einkommen von höchstens 7.300,00 Euro 6% mehr als 7.300,00 Euro bis 14.600,00 Euro 8% mehr als 14.600,00 Euro bis 36.400,00 Euro 10% mehr als 36.400,00 Euro 12% Der Selbstbehalt vermindert sich um je einen Prozentpunkt, wenn dem Steuerpflichtigen der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zusteht, und/oder für jedes Kind (§ 106 EStG 1988) oder wenn dem Steuerpflichtigen kein Alleinverdiener- oder Alleinerzieherabsetzbetrag zusteht, er aber mehr als sechs Monate im Kalenderjahr verheiratet oder eingetragener Partner ist und vom (Ehe)Partner nicht dauernd getrennt lebt und die Einkünfte des (Ehe-)Partners den jährlichen Höchstbetrag gemäß § 33 Abs. 4 Z 1 EStG 1988 nicht übersteigen (siehe Rz 773 und 774).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Belastung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-873",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "873",
+      "kapitel": "12.7.1 Allgemeines"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-04",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "98a766fc-3958-49de-be38-8b41a3b0762b"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=98a766fc-3958-49de-be38-8b41a3b0762b#RZ_873",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0dbe9522e8ee29422bf4e469afa27f7b18138ea2c80e267cc4580726640f46f9",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Aufwendungen für eine Berufsausbildung eines Kindes außerhalb des Wohnortes gelten dann als außergewöhnliche Belastung, wenn im Einzugsbereich des Wohnortes keine entsprechende Ausbildungsmöglichkeit besteht. Voraussetzung ist ferner, dass die Absicht besteht, durch ernsthaftes und zielstrebiges Bemühen das Ausbildungsziel zu erreichen und die vorgeschriebenen Prüfungen abzulegen (vgl. dazu VwGH 20.06.2000, 98/15/0001). Bei Vorliegen dieser Voraussetzungen wird die außergewöhnliche Belastung durch einen Pauschbetrag von 110 Euro monatlich (1.320 Euro jährlich) berücksichtigt. Die Berücksichtigung höherer tatsächlich nachgewiesener Kosten ist unzulässig (vgl. dazu VwGH 24.02.2000, 96/15/0187). Der Pauschbetrag ist nicht um den Selbstbehalt zu kürzen (vgl. dazu VwGH 31.10.2000, 95/15/0196; siehe dazu auch Rz 836). § 34 Abs. 8 EStG 1988 stellt eine Spezialnorm gegenüber den allgemeinen Bestimmungen des § 34 Abs. 7 EStG 1988 dar, sodass die Gewährung des Freibetrages gemäß § 34 Abs. 8 EStG 1988 nicht auf Kinder im Sinne des § 106 EStG 1988 eingeschränkt wird (also nicht eingeschränkt auf die Zeit des Bezuges von Familienbeihilfe; vgl. VwGH 26.06.2013, 2012/13/0076). Sofern mit einem erfolgreichen Abschluss innerhalb der doppelten durch Gesetz oder Verordnung festgelegten Studiendauer gerechnet werden kann, bestehen gegen die Gewährung des Freibetrages keine Bedenken.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Belastung.lean"
     ]
   },
   {
@@ -1804,6 +2524,78 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EAG/Steuerfolgen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/rae/rz-1839",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "RAE",
+    "titel": "Richtlinien für die Abgabeneinhebung",
+    "stelle": {
+      "rz": "1839",
+      "kapitel": "21.4. Einhebungsverjährung endet nicht früher als Festsetzungsverjährung"
+    },
+    "fassung": {
+      "nr": 3,
+      "gilt_ab": "2024-03-26",
+      "gz": "2024-0.234.994",
+      "in_findok_seit": "2024-04-03"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2014-11-07",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "530095b0-dd3c-4d72-8fd9-f4134b7b2aa6",
+      "segment": "0956dd3a-6691-42b7-8989-0429325e421c"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=0956dd3a-6691-42b7-8989-0429325e421c#RZ_1839",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:8a19f3f16e324001fe09001e7da7be74d329f1ce0924e70e81c7175f12aed262",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Mit der Bestimmung im § 238 Abs. 1 BAO, wonach das Recht, eine fällige Abgabe einzuheben und zwangsweise einzubringen, keinesfalls früher verjährt als das Recht zur Festsetzung der Abgabe, wird verhindert, dass zB bei hinterzogenen Selbstbemessungsabgaben zwar noch die Festsetzung, nicht aber die Einhebung möglich ist (Bedachtnahme auf die Festsetzungsverjährung im Einhebungsrecht). Eine nach Fälligkeit der Abgabe erfolgende Verlängerung der Festsetzungsverjährung kann somit ein Hinausschieben des Eintritts der Einhebungsverjährung bewirken. Ein weiterer Fall der Bedachtnahme auf die Festsetzungsverjährung im Einhebungsrecht ist jener des § 224 Abs. 3 BAO, wonach die erstmalige Geltendmachung eines Abgabenanspruches anlässlich der Erlassung eines Haftungsbescheides nach Eintritt der Verjährung des Rechtes zur Festsetzung der Abgabe nicht mehr zulässig ist.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/BAO/Verjaehrung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/rae/rz-1841",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "RAE",
+    "titel": "Richtlinien für die Abgabeneinhebung",
+    "stelle": {
+      "rz": "1841",
+      "kapitel": "21.4. Einhebungsverjährung endet nicht früher als Festsetzungsverjährung"
+    },
+    "fassung": {
+      "nr": 3,
+      "gilt_ab": "2024-03-26",
+      "gz": "2024-0.234.994",
+      "in_findok_seit": "2024-04-03"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2014-11-07",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "530095b0-dd3c-4d72-8fd9-f4134b7b2aa6",
+      "segment": "0956dd3a-6691-42b7-8989-0429325e421c"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=0956dd3a-6691-42b7-8989-0429325e421c#RZ_1841",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e2cdfbdaa90ece0ec92542c370b2e80b704e46a247c4772127aee408e05ec8ac",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Einhebungsverjährungsfrist des § 238 Abs. 1 BAO gilt ausnahmslos für alle Abgaben. Hinsichtlich der Einhebungsverjährung ist im Gegensatz zur Festsetzungsverjährung eine absolute Verjährung (siehe § 209 Abs. 3 BAO) nicht vorgesehen (VwGH 19.12.1996, 95/16/0204; VwGH 16.2.2000, 95/15/0054).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/BAO/Verjaehrung.lean"
     ]
   },
   {
@@ -2023,6 +2815,42 @@
     ]
   },
   {
+    "id": "bmf-findok/stiftr-2009/rz-316",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "StiftR 2009",
+    "titel": "Stiftungsrichtlinien 2009",
+    "stelle": {
+      "rz": "316",
+      "kapitel": "11.4 Entstehen der Steuerschuld und Fälligkeit"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2009-11-16",
+      "gz": "BMF-010200/0011-VI/6/2009",
+      "in_findok_seit": "2009-11-16"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2009-11-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "2eeb5749-69e6-45ae-9e64-b5b93e28aa4b",
+      "segment": "06f29ace-7620-4fbb-84e7-901aad5e1a8c"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=06f29ace-7620-4fbb-84e7-901aad5e1a8c#RZ_316",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:6c7199369a4c3b1c1663549677f5af113c188916b695bd3f9816c1851a791ab3",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Steuerschuld bei Zuwendungen an Privatstiftungen unter Lebenden entsteht mit der Ausführung der Zuwendung. Somit ist der Zeitpunkt des Übergangs des Vermögens ausschlaggebend für die Ermittlung der Wertverhältnisse. Die Errichtung der Stiftungsurkunde und die bloße Widmung von Vermögen löst noch keine Steuerpflicht aus. Entscheidend für das Entstehen der Stiftungseingangssteuerschuld ist die tatsächliche Übergabe des Vermögensgegenstandes an das zur Vertretung der Privatstiftung befugte Organ. Da die Privatstiftung auch vor der Eintragung im Firmenbuch als Vorstiftung bereits rechts- und handlungsfähig ist, kann sie bereits in diesem Stadium durch ihre vertretungsbefugten Organe Verträge abschließen und Vermögen erwerben. Nach- oder Zustiftungen setzen als zweiseitig verbindliche Verträge die Zustimmung der vertretungsbefugten Organe der Privatstiftung voraus. Beispiel: Die Stiftungsurkunde wird am 30.12.2009 errichtet. Der Stiftung wird ua. eine GmbH-Beteiligung gewidmet. Der Notariatsakt für die Übertragung der GmbH-Beteiligung wird am 30.03.2010 errichtet. Am 05.04.2010 wird die Privatstiftung im Firmenbuch eingetragen. In diesem Fall hat die Vorstiftung am 30.03.2010 Eigentum an der Beteiligung erworben und ist in diesem Zeitpunkt die Stiftungseingangssteuerschuld entstanden. Bemessungsgrundlage ist daher der gemeine Wert der GmbH-Beteiligung zum 30.03.2010. Im Gegensatz dazu entsteht bei Zuwendungen an eine Privatstiftung von Todes wegen und bei Zuwendungen von Todes wegen an eine Privatstiftung für Zwecke der Bemessung die Steuerschuld im Zeitpunkt des Todes des Erblassers. Daher sind bei Privatstiftungen von Todes wegen und bei Zuwendungen von Todes wegen an Privatstiftungen die Verhältnisse im Todeszeitpunkt für die Bewertung der übergehenden Vermögensgegenstände maßgeblich. Hingegen kommt es für den Zeitpunkt der Fälligkeit darauf an, ab wann die Privatstiftung über die Vermögenswerte verfügen kann. Die Steuerschuld wird mit 15. des auf die Zuwendung zweitfolgenden Monates fällig.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/StiftEG/Fassungen.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/stiftr-2009/rz-317",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -2092,6 +2920,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/stiftr-2009/rz-335",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "StiftR 2009",
+    "titel": "Stiftungsrichtlinien 2009",
+    "stelle": {
+      "rz": "335",
+      "kapitel": "13. Grunderwerbsteuer"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2009-11-16",
+      "gz": "BMF-010200/0011-VI/6/2009",
+      "in_findok_seit": "2009-11-16"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2009-11-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "2eeb5749-69e6-45ae-9e64-b5b93e28aa4b",
+      "segment": "3f816894-ab13-494f-8a12-4b5cd8ff7432"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3f816894-ab13-494f-8a12-4b5cd8ff7432#RZ_335",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:ad916eec00dd11a623d902a1947c115efd84b10f26e4715764b8a40ae8211c3b",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Mit dem Schenkungsmeldegesetz wurde auch ein neuer Grunderwerbsteuertatbestand eingeführt, der unentgeltliche Grundstücksübertragungen grundsätzlich grunderwerbsteuerpflichtig macht. Davon zur Gänze ausgenommen sind Grundstücksübertragungen, die unter das Stiftungseingangssteuergesetz fallen. Grundstücksübertragungen sind vom Stiftungseingangssteuergesetz umfasst, sofern sie unentgeltlich an privatrechtliche Stiftungen oder vergleichbare Vermögensmassen erfolgen. Für die Beurteilung, ob eine Grundstücksübertragung entgeltlich oder unentgeltlich erfolgt, ist bei gemischten Schenkungen die mitübertragene Schuld oder Last dem gemeinen Wert des Grundstückes gegenüber zu stellen. Liegt der Betrag der Schuld oder Last unter 50 Prozent des gemeinen Wertes des Grundstückes, ist die Grundstücksübertragung unentgeltlich und somit eine Vermögensübertragung, die zur Gänze unter das Stiftungseingangssteuergesetz fällt. Auch der entgeltliche Teil (mitübertragene Schuld oder Last) fällt nicht unter das Grunderwerbsteuergesetz, selbst dann nicht, wenn der Betrag der mitübertragenen Schuld oder Last den dreifachen Einheitswert des Grundstückes überschreitet. Liegt der Betrag über 50 Prozent des gemeinen Wertes des Grundstückes, ist die Grundstücksübertragung entgeltlich und unterliegt somit dem Grunderwerbsteuergesetz und nicht dem Stiftungseingangssteuergesetz.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/PSG/Grunderwerb.lean"
     ]
   },
   {
@@ -2203,6 +3067,78 @@
     ]
   },
   {
+    "id": "bmf-findok/umgrstr-2002/rz-1899",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1899",
+      "kapitel": "7.5.1. Anzeigepflicht"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "73c71c1a-2c0e-4c65-8808-799032bb7289"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=73c71c1a-2c0e-4c65-8808-799032bb7289#RZ_1899",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:2c86fb2d0959d93cb0564dc4b82dda53bef7ce51f249386a3845693bf205aece",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Anzeigeverpflichtung gemäß § 43 Abs. 1 UmgrStG betrifft zunächst alle jene, die Vermögen im Rahmen des UmgrStG übertragen (Übertragende) oder übernehmen (Übernehmende). Von der Anzeigepflicht sind auch Übertragende erfasst, die allfälliges in Zusammenhang mit einer Umgründung nicht begünstigtes Vermögen übertragen (zB ein Grundstück des Privatvermögens im Zuge eines Zusammenschlusses gemäß Art. IV UmgrStG). Nimmt an einer Umgründung ein reiner Arbeitsgesellschafter teil (zB im Rahmen eines Zusammenschlusses gemäß Art. IV UmgrStG), ist dieser für sich genommen nicht anzeigepflichtig gemäß § 43 Abs. 1 UmgrStG, weil er kein \"Vermögen\" überträgt, sondern seine Arbeitsleistung zur Verfügung stellt. Allerdings ist der an der Umgründung teilnehmende Arbeitsgesellschafter von den anderen (Vermögen übertragenden/übernehmenden und damit anzeigepflichtigen) Umgründungspartnern im Rahmen ihrer (gegebenenfalls kombinierten) Anzeige (siehe Rz 1902) dennoch als \"Übertragender\" anzugeben. Unabhängig davon spricht jedoch aus verwaltungsökonomischen Gründen nichts dagegen, wenn der Arbeitsgesellschafter selbst die kombinierte Anzeige für die anderen anzeigepflichtigen, Vermögen übertragenden/übernehmenden Umgründungspartner vornimmt, wodurch deren Anzeigepflicht erfüllt wird. Übertragungen außerhalb des UmgrStG sind generell nicht von der Anzeigepflicht gemäß § 43 Abs. 1 UmgrStG betroffen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Allgemein.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-1900",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1900",
+      "kapitel": "7.5.1. Anzeigepflicht"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "73c71c1a-2c0e-4c65-8808-799032bb7289"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=73c71c1a-2c0e-4c65-8808-799032bb7289#RZ_1900",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:f4a8801b50af0d84e1cfea186e5243ecd2fa8be7abbe91900aa669be2b8142d2",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Anzeige gemäß § 43 Abs. 1 UmgrStG muss innerhalb von neun Monaten ab dem Umgründungsstichtag beim zuständigen FA einlangen. Diese Frist ist gemäß § 110 Abs. 1 BAO nicht verlängerbar; § 108 BAO kommt zur Anwendung. Die rechtzeitige Anzeige stellt zwar keine Anwendungsvoraussetzung für das UmgrStG dar, allerdings kann das Unterbleiben einer rechtzeitigen Anzeige eine Finanzordnungswidrigkeit im Sinne des § 51 Abs. 1 lit. a FinStrG begründen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Allgemein.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/umgrstr-2002/rz-213",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -2236,6 +3172,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-337",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "337",
+      "kapitel": "1.6.5.2. Bemessungsgrundlage"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "7aef88d4-d786-4f53-9833-19cea626c0ac"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7aef88d4-d786-4f53-9833-19cea626c0ac#RZ_337",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:c97420b406b791cc81c91d58bd36c37c3f64d4dfd050d996e274c3c84bed7cb3",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Bemessungsgrundlage - Grundstückswert (bei nicht land- und forstwirtschaftlichen Grundstücken) oder einfacher Einheitswert (bei land- und forstwirtschaftlichen Grundstücken) - gilt unabhängig davon, ob eine Verschmelzung mit einer grunderwerbsteuerlichen Gegenleistung (zB Anteilsgewährung) oder ohne eine solche erfolgt.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
     ]
   },
   {
@@ -2344,6 +3316,78 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UmgrStG/Einbringung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-1161",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "1161",
+      "kapitel": "10.1. Normalsteuersatz"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "f6588472-c5a4-4f01-a7e1-44c6049e3e8d"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=f6588472-c5a4-4f01-a7e1-44c6049e3e8d#RZ_1161",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:a63fbff6e291ee4edc7cda0cd602ff0f540a83a7f8e0625c43078a28f550de7d",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Normalsteuersatz beträgt 20% und gilt für Lieferungen, sonstige Leistungen, Einfuhr, Eigenverbrauch und innergemeinschaftliche Erwerbe. Der Normalsteuersatz ist immer dann anzuwenden, wenn nicht Sondervorschriften wie Steuerbefreiung (zB § 6 UStG 1994), Steuerermäßigung (zB § 10 Abs. 2 UStG 1994) oder sonstige Ausnahmeregelungen (zB § 22 UStG 1994) in Betracht kommen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Steuersatz.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-1162",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "1162",
+      "kapitel": "10.1a. Ermäßigter Steuersatz von 4,9%"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "f6588472-c5a4-4f01-a7e1-44c6049e3e8d"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=f6588472-c5a4-4f01-a7e1-44c6049e3e8d#RZ_1162",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:02fa8d445292f42451a222939f10bf6ebc57888ab0d5ac73e696b8688c46cb22",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Seit 1.7.2026 unterliegen Lieferungen und Einfuhren von ausgewählten Nahrungsmitteln dem ermäßigten Steuersatz von 4,9% (bis 30.6.2026: § 10 Abs. 2 Z 1 lit. a iVm Anlage 1 UStG 1994). Der ermäßigte Steuersatz findet für sonstige Leistungen (zB Restaurationsumsatz, Catering vgl. Abschnitt 28.2.1. Gastronomie Rz 3542) keine Anwendung. Die Ausführungen in Rz 1167 und Rz 1476 gelten entsprechend.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Steuersatz.lean"
     ]
   },
   {

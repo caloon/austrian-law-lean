@@ -41,6 +41,8 @@ Zitate (alle wörtlich):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **StiftR 2009 Rz 316** (BMF-Findok, Fassung 1 ab 16. 11. 2009, GZ BMF-010200/0011-VI/6/2009; Abschnitt 11.4, Kapitelfassung ab 16. 11. 2009; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/stiftr-2009/rz-316`; Quelle: Bundesministerium für Finanzen, Findok): „Die Steuerschuld bei Zuwendungen an Privatstiftungen unter Lebenden entsteht mit der Ausführung der Zuwendung.“ Und: „Die Errichtung der Stiftungsurkunde und die bloße Widmung von Vermögen löst noch keine Steuerpflicht aus.“ Verhältnis zum modellierten Gesetz (§ 1 Abs 4 und § 5 Z 1 StiftEG, `NOR40099503`, `NOR40099507`): **deckt** § 1 Abs 4 („Die Steuerschuld entsteht im Zeitpunkt der Zuwendung.“) und **ergänzt** ihn: Maßgebend ist die tatsächliche Übergabe an das vertretungsbefugte Organ der Stiftung (auch der Vorstiftung); bei Zuwendungen von Todes wegen entsteht die Steuerschuld nach der Randzahl im Zeitpunkt des Todes des Erblassers. Das Modell nimmt den Zeitpunkt der Zuwendung als Eingabe; bei Zuwendungen von Todes wegen entscheidet nach § 5 Z 1 der Todestag, wie die Randzahl bestätigt. Die Richtlinie ist die Fassung von 2009 (Gesetzesstand vor den Änderungen ab 2012, siehe oben).
+
 ## Rechtsprechung
 
 Zu den Fassungen vor 2026 wurde keine Entscheidung gefunden, die den Satz oder den Grundstückszuschlag

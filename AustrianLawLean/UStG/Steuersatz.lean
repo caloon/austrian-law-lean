@@ -28,6 +28,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** UStR 2000 Rz 1161 und 1162 (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitte 10.1 und 10.1a, Kapitelfassung jeweils ab 25. 11. 2026; abgerufen am 14. 12. 2026; Quelle: Bundesministerium für Finanzen, Findok):
+* **UStR 2000 Rz 1161** (Register-Id `bmf-findok/ustr-2000/rz-1161`): „Der Normalsteuersatz beträgt 20% und gilt für Lieferungen, sonstige Leistungen, Einfuhr, Eigenverbrauch und innergemeinschaftliche Erwerbe.“ Verhältnis zum modellierten Gesetz (§ 10 Abs 1 UStG 1994, `NOR40278068`): **deckt** den Satz von 20 % (`Satz.normal`); die Richtlinie zählt die Umsatzarten auf, die das Gesetz allgemein als steuerpflichtige Umsätze erfasst.
+* **UStR 2000 Rz 1162** (Register-Id `bmf-findok/ustr-2000/rz-1162`): „Seit 1.7.2026 unterliegen Lieferungen und Einfuhren von ausgewählten Nahrungsmitteln dem ermäßigten Steuersatz von 4,9%“. Und: „Der ermäßigte Steuersatz findet für sonstige Leistungen (zB Restaurationsumsatz, Catering vgl. Abschnitt 28.2.1. Gastronomie Rz 3542) keine Anwendung.“ Verhältnis zum modellierten Gesetz (§ 10 Abs 1a UStG 1994, `NOR40278068`): **deckt** den Satz von 4,9 % und den Beginn am 1. 7. 2026 (RIS-Fassung vom 30. 6. 2026 ohne Abs 1a, vom 1. 7. 2026 mit Abs 1a, mit `--datum` abgefragt) sowie den Ausschluss sonstiger Leistungen (Abs 1a erfasst nur Lieferungen und Einfuhr). Die Richtlinie spricht allgemein von ausgewählten Nahrungsmitteln, das Gesetz verweist auf die Gegenstände der Anlage 3; die Anlage ist nicht modelliert (**offen**).
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "UStG 1994 §10" --gericht Vwgh` (99 Treffer, die ersten zehn gesehen).

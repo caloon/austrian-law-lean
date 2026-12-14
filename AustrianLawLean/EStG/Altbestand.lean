@@ -36,6 +36,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **EStR 2000 Rz 6103** (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 20.1.1.3, Kapitelfassung ab 8. 5. 2025; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/estr-2000/rz-6103`; Quelle: Bundesministerium für Finanzen, Findok): „Zu beachten ist jedoch, dass die generelle Besteuerung von Substanzgewinnen und Derivaten nur nach einem bestimmten Stichtag entgeltlich erworbenes "Neuvermögen" betrifft. Für die Abgrenzung von Alt- und Neuvermögen ist nach der Vermögensart zu unterscheiden“. Die Tabelle der Randzahl nennt als letzten Tag des entgeltlichen Erwerbs von Altvermögen den 31. 12. 2010 für Anteile an Körperschaften und Investmentfondsanteile und den 31. 3. 2012 für sonstiges Kapitalvermögen (Anleihen, Derivate), Neuvermögen ab 1. 1. 2011 beziehungsweise 1. 4. 2012. Verhältnis zum modellierten Gesetz (§ 124b Z 185 lit a EStG 1988, `NOR40280839`): **deckt** die drei Stichtage (`stichtagAnteile`, `stichtagSonstige`, `anleihe_stichtag_2012`) und die Sonderregel für Beteiligungen nach § 31 alt (Parameter `wesentlich`). Die Randzahl **ergänzt** die Fußnote 3 zu § 124b Z 184 (bei entgeltlichem Erwerb von sonstigem Kapitalvermögen ab 1. 10. 2011 bleibt es für die Veräußerung vor dem 1. 4. 2012 bei § 30 alt, „ewig“ als Spekulationsgeschäft); die Z 184 ist im Modul nicht modelliert (**offen**).
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §124b Z185" --gericht Vwgh` (2 Treffer).
