@@ -1610,3 +1610,7 @@ import AustrianLawLean.ABGB.Viehmangel
 import AustrianLawLean.ABGB.MangelSchadenersatz
 import AustrianLawLean.ABGB.VerkuerzungUeberHaelfte
 import AustrianLawLean.ABGB.Vorvertrag
+import AustrianLawLean.Fragen.LandesVeranstaltungen
+import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.NOeVAG.Anzeige
+import AustrianLawLean.StmkVAG.Anzeige
