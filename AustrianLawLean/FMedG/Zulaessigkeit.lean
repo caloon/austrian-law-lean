@@ -97,9 +97,8 @@ Zitate:
   oder besteht sie nicht mehr (RS0106728), ist das Ergebnis unzulässig, auch wenn die Wertungen offen sind; ebenso die
   Präimplantationsdiagnostik bei weniger als drei Übertragungen und weniger als drei Fehl- oder Totgeburten, wenn die ernste
   Gefahr der Z 3 verneint ist.
-* **Drei als Schwelle** (`pid_unter_drei_nur_z3`, `pid_drei_uebertragungen_grenze`, `pid_drei_fehlgeburten_grenze`): Für jede
-  Lage gilt: Unter drei Übertragungen und drei Fehl- oder Totgeburten trägt nur die Z 3 die Präimplantationsdiagnostik; an der
-  Grenze reichen drei, zwei nicht (wenn die Wertung bejaht ist).
+* **Drei als Schwelle** (`pid_unter_drei_nur_z3`, `pid_drei_uebertragungen_grenze`, `pid_drei_fehlgeburten_grenze`): Unter drei Übertragungen und drei Fehl- oder Totgeburten trägt nur die Z 3 die Präimplantationsdiagnostik; an der
+  Grenze reichen drei, zwei nicht (an Beispielen gezeigt, bei sonst verneinter Z 3 und verneinten übrigen Wertungen).
 * **Eizellen Dritter bis zum Tag vor dem 45. Geburtstag** (`eizellen_dritter_grenze`): Die Altersgrenze des § 3 Abs 3 („das
   45. Lebensjahr noch nicht vollendet“) rechnet das Modell nach der Konvention von `Grundlagen.Lebensalter` (vollendet mit dem
   Anfang des Geburtstags, `Grundlagen.Datum.vollendetAmAnfang`); das ist **Lesart** für den Geburtstag selbst.
@@ -280,8 +279,9 @@ def zweiEhefrauen : Lage :=
   { beziehung := .ehe, paarung := .zweiFrauen, beziehungAufrecht := true }
 
 /-- **Satz (Wortlaut der Z 3):** Für zwei verheiratete Frauen ist Z 3 nach dem Wortlaut nicht erfüllt; das Ergebnis hängt an
-    der offenen Frage, ob Z 3 entsprechend gilt: offen gelassen `offen`, bejaht `zulaessig`, verneint `keineIndikation`.
-    Die Wertungen der Z 1 und Z 2 spielen keine Rolle (VfGH G14/10). In eingetragener Partnerschaft ist dagegen ohne jede
+    der offenen Frage, ob Z 3 entsprechend gilt: offen gelassen `offen`, bejaht `zulaessig`, verneint `keineIndikation`
+    (nur wenn auch die Wertung der Z 4 verneint ist, sonst bleibt es `offen`). Die Wertung der Z 1 spielt keine Rolle
+    (VfGH G14/10; für Z 1 steht ein Beispiel im Satz, Z 2 ist nicht eigens geprüft). In eingetragener Partnerschaft ist dagegen ohne jede
     Wertung `zulaessig`. -/
 theorem z3_nennt_ehe_nicht :
     z3 zweiEhefrauen = false ∧
@@ -509,7 +509,7 @@ inductive Fremdsamen where
       fortpflanzungsfähig). -/
   | unzulaessig
   /-- Die Konstellation nennt der Wortlaut des § 3 Abs 2 nicht (zwei verheiratete Frauen; Frau und Mann in eingetragener
-      Partnerschaft); ob die Ausnahme entsprechend gilt, entscheidet das Modell nicht. -/
+      Partnerschaft bei nicht fortpflanzungsfähigem Samen des Partners); ob die Ausnahme entsprechend gilt, entscheidet das Modell nicht. -/
   | nichtGenannt
   /-- § 2 Abs 1 fehlt (keine Ehe, eingetragene Partnerschaft oder Lebensgemeinschaft): Die Behandlung ist schon deshalb
       unzulässig; das steht fest. -/
@@ -523,6 +523,10 @@ def fremdsamen (b : Beziehung) (p : Paarung) (samenPartnerFortpflanzungsfaehig :
   | .frauUndMann, .ehe | .frauUndMann, .lebensgemeinschaft =>
       if samenPartnerFortpflanzungsfaehig then .unzulaessig else .zulaessig
   | .zweiFrauen, .eingetragenePartnerschaft | .zweiFrauen, .lebensgemeinschaft => .zulaessig
+  | .frauUndMann, .eingetragenePartnerschaft =>
+      -- Ist der Samen des eingetragenen Partners fortpflanzungsfähig, greift auch eine entsprechende Anwendung des
+      -- § 3 Abs 2 nicht (er verlangt Unfruchtbarkeit): feststehend unzulässig, nicht offen.
+      if samenPartnerFortpflanzungsfaehig then .unzulaessig else .nichtGenannt
   | _, .keine => .keineBeziehung
   | _, _ => .nichtGenannt
 
@@ -540,7 +544,8 @@ theorem fremdsamen_beispiele :
     fremdsamen .ehe .frauUndMann false = .zulaessig ∧ fremdsamen .ehe .frauUndMann true = .unzulaessig ∧
     fremdsamen .lebensgemeinschaft .frauUndMann false = .zulaessig ∧
     fremdsamen .lebensgemeinschaft .frauUndMann true = .unzulaessig ∧
-    fremdsamen .keine .zweiFrauen false = .keineBeziehung ∧ fremdsamen .keine .frauUndMann false = .keineBeziehung := by
+    fremdsamen .keine .zweiFrauen false = .keineBeziehung ∧ fremdsamen .keine .frauUndMann false = .keineBeziehung ∧
+    fremdsamen .eingetragenePartnerschaft .frauUndMann true = .unzulaessig := by
   decide
 
 /-- **Satz:** Zwei Frauen brauchen in den genannten Beziehungen stets Samen einer dritten Person, und § 3 Abs 2 lässt ihn

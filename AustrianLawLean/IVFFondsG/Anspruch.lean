@@ -83,7 +83,7 @@ Zitate:
   `insemination_nie_gefoerdert`).
 * **Vier Versuche, dann vier weitere nach einer Schwangerschaft** (`hoechstens_vier_ohne_schwangerschaft`,
   `nach_schwangerschaft_vier_weitere`): Für jede regelgerechte Folge von Versuchen ohne Schwangerschaft im Sinn des § 1a
-  Abs 2 zahlt der Fonds höchstens vier Versuche; der fünfte ist nie gedeckt (`fuenfter_versuch_grenze`). Nach einem
+  Abs 2 zahlt der Fonds höchstens vier Versuche; der fünfte ist dann nicht gedeckt (allgemein bewiesen in `hoechstens_vier_ohne_schwangerschaft`, Beispiel `fuenfter_versuch_grenze`). Nach einem
   erfolgreichen Versuch beginnt die Zählung neu (**Lesart** von „ab diesem Versuch […] für vier weitere Versuche“: der
   erfolgreiche Versuch zählt zu den ersten vier, die vier weiteren folgen ihm). Eine Schwangerschaft aus einem selbst
   bezahlten Versuch setzt die Zählung nur zurück, wenn das Paar die IVF-Methode nachweist.
@@ -112,6 +112,8 @@ Zitate:
 * Bei zwei Frauen: bei welcher von beiden eine Sterilität nach § 4 Abs 1 Z 1 („der Frau“) vorliegen muss. Das Modell lässt jede
   der beiden genügen (**Lesart**) und lässt die Sterilität „des Mannes“ (Z 2) bei zwei Frauen nicht gelten
   (`Sterilitaet.genanntFuer`).
+* § 1a Abs 1 (Paar: Ehe, eingetragene Partnerschaft oder eheähnliche Lebensgemeinschaft): `Antrag` hat kein Feld für die
+  Beziehungsform; das Modell nimmt das Paar als Tatsache.
 * Die Arten der Leistungszuständigkeit (lit a bis d) einzeln: im Modell eine Tatsache je Partner.
 
 Keine Rechtsauskunft. Siehe README.

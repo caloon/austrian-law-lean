@@ -41,7 +41,8 @@ Modell.
   Person verwendet werden (§ 8 Abs 1 Satz 2 nennt nur Lebensgefährten und Keimzellen Dritter). Lebensgefährten brauchen beides
   immer, Ehegatten beides nur mit Keimzellen Dritter (`form_und_notar_ehe_lebensgemeinschaft`).
 * **Zwei Frauen brauchen stets den Notariatsakt** (`zwei_frauen_notariatsakt`): Weil zwei Frauen den Samen einer dritten
-  Person verwenden müssen, verlangt § 8 Abs 1 Satz 2 bei ihnen immer den Notariatsakt, auch in eingetragener Partnerschaft.
+  Person verwenden müssen, verlangt § 8 Abs 1 Satz 2 bei ihnen den Notariatsakt, auch in eingetragener Partnerschaft (der Satz setzt `keimzellenDritter`
+  als wahr ein; zwei verheiratete Frauen deckt er nicht ab).
 * **Vierzehn Tage, beidseitig** (`beratung_frist_grenze`, `beratung_frueher_genuegt`): Eine Beratung genau 14 Tage vor dem
   Beginn genügt, 13 Tage nicht; jede frühere Beratung genügt auch. Das Gesetz sagt „spätestens 14 Tage vor einer medizinisch
   unterstützten Fortpflanzung“; das Modell zählt ganze Kalendertage bis zum Beginn der ersten Methode nach § 1 Abs 2
@@ -52,7 +53,7 @@ Modell.
   ein Einbringen bis einschließlich 15. 3. 2027, am 16. 3. 2027 nicht mehr. Eine Zustimmung vom 29. 2. 2024 trägt bis
   28. 2. 2026. Das Ende rechnet das Modell nach § 902 Abs 2 ABGB (`Grundlagen.Datum.plusJahre`, Klemmregel); dass „nicht
   älter als zwei Jahre“ am Jahrestag noch erfüllt ist, ist **Lesart**.
-* **Verzicht ohne Wirkung** (`verzicht_aendert_nichts`): Die Prüfung liest den Verzicht auf die Aufklärung, er ändert das
+* **Verzicht ohne Wirkung** (`verzicht_aendert_nichts`): Die Prüfung liest den Verzicht auf die Aufklärung nicht; er ändert das
   Ergebnis nie (§ 7 Abs 1 letzter Satz). Ausgewiesen: Der Satz entfaltet nur die Definition.
 
 ## Nicht modelliert
@@ -61,6 +62,10 @@ Modell.
 * Höchstpersönlichkeit und Entscheidungsfähigkeit (§ 8 Abs 2), Form des Widerrufs und seine Bestätigung (§ 8 Abs 4 Satz 2).
 * Der Zeitraum nach § 8 Abs 3 Z 4: Das Modell prüft nur, dass er in der Erklärung steht, nicht, ob das Einbringen in ihn
   fällt.
+* Reihenfolge der Tage: `zustimmungAktuell` prüft nur die Obergrenze von zwei Jahren; dass die Zustimmung nicht nach dem
+  Einbringen liegt, nimmt das Modell als Tatsache (ebenso bei `aufbewahrungZulaessig`, `Spende`, und `meldungRechtzeitig`,
+  `IVFFondsG`).
+* Aufklärung der Eizellspenderin 14 Tage vor der Behandlung (§ 7 Abs 1): nicht modelliert.
 * Uhrzeiten (Widerruf am Tag des Einbringens): Das Modell nimmt die Reihenfolge als Tatsache.
 
 Keine Rechtsauskunft. Siehe README.

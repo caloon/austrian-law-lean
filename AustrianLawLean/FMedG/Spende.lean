@@ -83,8 +83,9 @@ Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_20
 ## Befunde
 
 * **Ein Tag Unterschied** (`vorsorge_2026_ne_2027`): Ohne medizinische Indikation ist die Entnahme am 31. 3. 2027 noch
-  unzulässig, am 1. 4. 2027 begrenzt sie § 2b nicht mehr; bei bejahter Indikation ist sie an beiden Tagen ohne Schranke aus
-  § 2b (vorher `zulaessig`, nachher `keineSchrankeIn2b`).
+  unzulässig, am 1. 4. 2027 begrenzt sie § 2b nicht mehr; bei bejahter Indikation ist sie vor der
+  Aufhebung `zulaessig` (`vorsorge_beispiele`, 12. 12. 2026), ab 1. 4. 2027 gilt `keineSchrankeIn2b` für jede Wertung
+  (`vorsorge_ab_april_2027`).
 * **Altersgrenze nur für Eizellen** (`altersgrenze_nur_eizellen`, `samenspender_grenze`): Eine Spenderin von Eizellen muss
   bei der Entnahme 18 bis 29 Jahre alt sein (§ 2b Abs 2; „29“ nach der Lesart zum 30. Geburtstag unten), ein Spender von Samen
   nur das 18. Lebensjahr vollendet haben (§ 13 Abs 1; das Modell prüft das am Tag der Verwendung, **Lesart** nach „dürfen
