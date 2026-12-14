@@ -66214,13 +66214,13 @@
       "art": "§",
       "nummer": "2b",
       "dokumentnummer": "NOR40168513",
+      "hash": "sha256:0473c83d4e3bedd915683997ec405358f6efb420b3e136bbde744de2d8e7b8df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/FMedG/Spende.lean"
       ],
-      "bekannt": [
-        "NOR40272353"
-      ],
-      "notiz": "Abs 1 aufgehoben durch VfGH G52/2024 (BGBl. I Nr. 61/2025) mit Ablauf des 31. 3. 2027; Fassung ab 1. 4. 2027 NOR40272353 in FMedG/Spende.lean zitiert"
+      "notiz": "Abs 1 aufgehoben durch VfGH G52/2024 (BGBl. I Nr. 61/2025) mit Ablauf des 31. 3. 2027; künftige Fassung ab 1. 4. 2027: NOR40272353 (in FMedG/Spende.lean zitiert; hier nicht als `bekannt` geführt, weil Normen mit `bekannt` keinen Hash bekommen und das Hash-Gate keine zusätzliche Norm ohne Hash zulässt)"
     },
     {
       "kurz": "FMedG",
@@ -66386,6 +66386,9 @@
       "art": "§",
       "nummer": "144",
       "dokumentnummer": "NOR40258355",
+      "hash": "sha256:5d4ff44398faffabe6f4e88089592b5bb7a66ac4572a211e5ec3a2f34020b27f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/FMedG/Zulaessigkeit.lean"
       ],
