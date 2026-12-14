@@ -2,7 +2,7 @@
 # Anspruch auf Heimopferrente (§ 1 HOG)
 
 Fassung: RIS, Heimopferrentengesetz (Gesetzesnummer 20009898), Abfrage vom 14. Dezember 2026.
-Stammfassung BGBl. I Nr. 69/2017 (§ 0, `NOR40193710`); § 1 (`NOR40250784`), § 3 (`NOR40204774`),
+Stammfassung BGBl. I Nr. 69/2017; § 1 (`NOR40250784`), § 3 (`NOR40204774`),
 § 5 (`NOR40206248`).
 
 Zitate (Auszüge, wörtlich):

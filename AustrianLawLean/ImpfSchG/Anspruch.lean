@@ -2,7 +2,7 @@
 # Anspruch auf Impfschadenentschädigung (§ 1, § 1a, § 1b ImpfSchG)
 
 Fassung: RIS, Impfschadengesetz (Gesetzesnummer 10010356), Abfrage vom 14. Dezember 2026.
-Stammfassung 1973 (§ 0, `NOR11010575`); § 1 (`NOR40241673`), § 1a (`NOR12131775`), § 1b (`NOR12131776`).
+Stammfassung 1973; § 1 (`NOR40241673`), § 1a (`NOR12131775`), § 1b (`NOR12131776`).
 
 Zitate (wörtlich, Auszüge):
 * **§ 1 ImpfSchG:** „Der Bund hat für Schäden, die durch eine Schutzimpfung auf Grund 1. des Bundesgesetzes
