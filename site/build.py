@@ -1791,11 +1791,10 @@ def main() -> None:
         if not CHECK_ONLY:
             assert aus is not None
             body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
-            if "<!-- ABSTIMMUNG -->" in body:  # Beispiel der Startseite; der Code kommt aus der Lean-Datei
+            if "<!-- ABSTIMMUNG -->" in body:  # Beispiele der Startseite; der Code kommt aus den Lean-Dateien
                 beispiel = (ROOT / "site" / "abstimmung.html").read_text(encoding="utf-8")
-                for name in ("beschlossen", "sperrminoritaet"):
-                    code = ohne_ballast(lean_auszug(f"AustrianLawLean/BVG/Verfassungsgesetz.lean#{name}"))
-                    beispiel = beispiel.replace(f"<!-- LEAN {name} -->", code)
+                beispiel = re.sub(r"<!-- LEAN (\S+) -->",
+                                  lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
                 body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
             if "<!-- UMFANG_KARTE -->" in body:
                 body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
