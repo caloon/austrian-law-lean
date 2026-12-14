@@ -64,9 +64,9 @@ theorem frage_kompensation :
     kompensationMoeglich .deutsch .nichtGenuegend = false := by decide
 
 open AustrianLawLean.BRPG.Pruefung in
-/-- **Frage:** Ich habe als Tischler die Prüfung im Fachbereich abgelegt, die nach meiner Auffassung ebenso
-    anspruchsvoll ist wie die Fachbereichsprüfung der Berufsreifeprüfung. Entfällt sie, wenn die Prüfung nicht in
-    der Verordnung des Bundesministers genannt ist? **Antwort:** Nein; ob eine Prüfung zum Entfall führt, entscheidet
+/-- **Frage:** Ich bin Tischler und habe eine Prüfung in meinem Beruf abgelegt, die nach meiner Auffassung ebenso
+    anspruchsvoll ist wie die Fachbereichsprüfung der Berufsreifeprüfung. Entfällt der Fachbereich, wenn meine
+    Prüfung nicht in der Verordnung des Bundesministers genannt ist? **Antwort:** Nein; ob eine Prüfung zum Entfall führt, entscheidet
     die Verordnung, nicht eine Prüfung der Gleichwertigkeit im Einzelfall (§ 3 Abs 2 BRPG, VfGH V 11/2018). -/
 theorem frage_entfall_ohne_verordnung : entfallBerechtigt .fachbereich false = false := by decide
 

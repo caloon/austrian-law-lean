@@ -124,7 +124,11 @@ Prüfungskommission (§ 5) abzulegen“ sind; der Wortlaut nennt nur die Anerken
 fällt auf den Tag desselben Datums fünf Jahre nach der Zulassung (`plusJahre`, § 902 Abs 2 ABGB); der Vorbehalt der
 Ausnahmen für die Mathematikklausur und § 6 Abs 1 ist nicht modelliert. (5) Die Quelle `studienberechtigung` ist nur zu
 wählen, wenn die Prüfung in den Pflichtfächern „Mathematik 3“ bzw. „Lebende Fremdsprache 2“ abgelegt wurde (Eingabe);
-niedrigere Stufen sind nach § 8b Abs 2a keine Quelle.
+niedrigere Stufen sind nach § 8b Abs 2a keine Quelle. (6) Der Nachsatz des § 8b Abs 2a „sofern diese dem
+Anforderungsniveau der Reife- bzw. Reife- und Diplomprüfung entsprechen“ wird nur auf die zweite Gruppe (Pflichtfächer
+nach UG, HG 2005, FHG, SchOG) bezogen; die Prüfungen „Mathematik 3“ und „Lebende Fremdsprache 2“ der
+Studienberechtigungsprüfung sind ohne diese Bedingung anzuerkennen (`ja`). Bezieht man „diese“ auf beide Gruppen, wäre
+auch dort das Niveau eine Wertung (Lesart).
 
 ## Spannungen
 
@@ -257,7 +261,7 @@ inductive Quelle where
       des § 3 Abs 1 entsprechen (Wertung). -/
   | abschliessendePruefung (fach : Teilpruefung) (standardisiert : Bool) (inhaltUndDauer : Wertung)
   /-- Abs 2a: Studienberechtigungsprüfung in „Mathematik 3“ (Fach Mathematik) oder „Lebende Fremdsprache 2“ (Fach
-      Fremdsprache); niedrigere Stufen sind keine Quelle (Eingabe). -/
+      Fremdsprache); niedrigere Stufen sind keine Quelle (Eingabe). Ohne Niveau-Bedingung (Lesart, Kopf, Annahme 6). -/
   | studienberechtigung (fach : Teilpruefung)
   /-- Abs 2a: Pflichtfach „Mathematik“ oder „Lebende Fremdsprache“ nach UG, HG 2005, FHG oder SchOG, sofern das
       Anforderungsniveau der Reifeprüfung entspricht (Wertung). -/

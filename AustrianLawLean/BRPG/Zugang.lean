@@ -72,8 +72,9 @@ Rechtsprechungssatz zu den beiden Normen ist das alles nicht.
 * **Wer die Reifeprüfung hat, darf nicht antreten (`mit_reifepruefung_nie`):** auch nicht zu den ersten drei
   Teilprüfungen vor dem Zugang.
 * **Die Zahl der Teilprüfungen vor dem Zugang ist begrenzt (`vierte_ohne_zugang_nie`):** Wer die Zugangsprüfung nach
-  § 1 Abs 1 noch nicht abgelegt hat, darf höchstens drei Teilprüfungen antreten; steht fest, dass der Zugang fehlt, ist
-  der vierte Antritt immer `nein` (auch am Tag des 19. Geburtstags).
+  § 1 Abs 1 noch nicht abgelegt hat, darf höchstens zu drei Teilprüfungen antreten; steht fest, dass der Zugang fehlt,
+  ist der Antritt zu einer vierten Teilprüfung immer `nein` (auch am Tag des 19. Geburtstags). Gezählt werden
+  Teilprüfungen, nicht Antritte: Die Wiederholung einer dieser drei Teilprüfungen ist keine vierte.
 * **Die letzte Teilprüfung erst ab 19 (`letzte_vor_neunzehn_nie`, `neunzehn_grenzen`):** Vor dem 19. Geburtstag ist
   der Antritt zur letzten Teilprüfung nie zulässig, gleich wie der Zugang steht; am Geburtstag selbst gilt das Lebensjahr
   nach der Konvention des Repositories als vollendet (Lesart, siehe `Grundlagen/Lebensalter.lean`).
@@ -81,12 +82,18 @@ Rechtsprechungssatz zu den beiden Normen ist das alles nicht.
 **Annahmen (Lesarten):** (1) „Jeweils gemeinsam mit einer … Dienstzeit“ (Z 9) wird als Bedingung für die Dienstprüfung
 gelesen, die Einstufung in die genannten Gruppen ist eine Tatsache der Eingabe. (2) Dauer von Ausbildungen in ganzen
 Monaten; „dreijährig“ heißt 36 Monate (die Schulform „dreijährig“ ist eine Gliederung nach Schulstufen; Unterbrechungen
-und Wiederholungen sind nicht modelliert). (3) „Zur letzten Teilprüfung“ ist die Teilprüfung, mit der die Berufsreifeprüfung
+und Wiederholungen sind nicht modelliert). Bei Schulen (Z 3) ist die Eingabe die Dauer der Schulform (drei Schuljahre
+gleich 36 Monate), nicht die Zeit vom ersten bis zum letzten Schultag. (3) „Zur letzten Teilprüfung“ ist die Teilprüfung, mit der die Berufsreifeprüfung
 vervollständigt wird; die Zahl der Teilprüfungen, die tatsächlich zu absolvieren sind, hängt von Entfall und Anerkennung
 ab (siehe `BRPG/Pruefung.lean`). (4) Altersgrenze nach der Konvention des Repositories: Das Lebensjahr ist am Anfang des
 Geburtstags vollendet (§ 903 Satz 1 ABGB, `vollendetAmAnfang`). (5) Z 3: Der Relativsatz „mit deren erfolgreichem Abschluss zumindest eine Berufsberechtigung für
 ein […] Berufsbild verbunden ist“ steht nach lit. b und kann sich auf beide Buchstaben beziehen; bei lit. a ohne
 Berufsberechtigung ist das Ergebnis deshalb `offen` (mit Berufsberechtigung `ja` nach beiden Lesarten), bei lit. b `nein`.
+(6) Z 10: „sowie erfolgreicher Abschluss aller Module …“ wird als zweite, gleichrangige Vorbildung gelesen (die Module der
+ersten vier Semester einer Schule für Berufstätige entsprechen den Schulstufen 10 und 11), nicht als zusätzliche
+Voraussetzung neben der ersten (Lesart). (7) § 4 Abs 3 Satz 2 zählt
+Teilprüfungen: Das Feld der bisherigen Antritte ohne Zugang zählt die anderen Teilprüfungen, zu denen der Kandidat schon ohne den Zugang
+angetreten ist; die Wiederholung einer davon ist keine weitere.
 
 ## Nicht modelliert
 
@@ -136,8 +143,9 @@ inductive Vorbildung where
   /-- Z 10 erste Alternative: sämtliche Pflichtgegenstände der 10. und 11. Schulstufe einer BHS oder höheren Anstalt
       der Lehrer- und Erzieherbildung, gemeinsam mit beruflicher Tätigkeit in Monaten. -/
   | bhsSchulstufen (berufstaetigkeitMonate : Nat)
-  /-- Z 10 zweite Alternative: alle Module der ersten vier Semester einer BHS (HLA) für Berufstätige; die berufliche
-      Tätigkeit in Monaten wird nur gebraucht, wenn der Satz sie auch hier verlangt (offen, siehe Kopf). -/
+  /-- Z 10 zweite Alternative (Lesart „sowie“, Kopf, Annahme 6): alle Module der ersten vier Semester einer BHS (HLA)
+      für Berufstätige; die berufliche Tätigkeit in Monaten wird nur gebraucht, wenn der Satz sie auch hier verlangt
+      (offen, siehe Kopf). -/
   | bhsModule (berufstaetigkeitMonate : Nat)
   /-- Z 11: Hauptstudiengang an einem Konservatorium, der durch Verordnung nach § 5 Abs 3 StudFG genannt ist. -/
   | konservatorium (inVerordnung : Bool)
@@ -281,7 +289,9 @@ structure Antritt where
   /-- Ob der Kandidat am Tag des Antritts eine der Ausbildungen bzw. Prüfungen des § 1 Abs 1 erfolgreich
       abgelegt hat (aus `genuegt`; `offen` bleibt offen). -/
   zugangErfuellt : Wertung
-  /-- Zu wie vielen Teilprüfungen der Kandidat schon vor diesem Antritt ohne den Zugang angetreten ist. -/
+  /-- Zu wie vielen **anderen** Teilprüfungen (nicht der dieses Antritts) der Kandidat schon vor diesem Antritt ohne
+      den Zugang angetreten ist. Wiederholungen zählen nicht gesondert: Wer eine seiner drei Teilprüfungen wiederholt,
+      gibt hier die beiden anderen an (Kopf, Annahme 7). -/
   vorherOhneZugangAngetreten : Nat
   /-- Ob dies die letzte Teilprüfung ist, die zur Berufsreifeprüfung fehlt. -/
   letzteTeilpruefung : Bool
@@ -291,7 +301,7 @@ structure Antritt where
 def alterOk (a : Antritt) : Bool :=
   !a.letzteTeilpruefung || Datum.vollendetAmAnfang a.geburt a.tag 19
 
-/-- § 4 Abs 3 Satz 2: Ohne den Zugang höchstens drei Teilprüfungen: Dieser Antritt ist der
+/-- § 4 Abs 3 Satz 2: Ohne den Zugang höchstens drei Teilprüfungen: Die Teilprüfung dieses Antritts ist die
     `vorherOhneZugangAngetreten + 1`-te und darf nicht über drei hinausgehen. -/
 def hoechstDreiOhneZugang (a : Antritt) : Bool := decide (a.vorherOhneZugangAngetreten + 1 ≤ 3)
 
@@ -312,9 +322,9 @@ def antritt (geburt tag : Datum) (ohneReifepruefung : Bool) (zugang : Wertung) (
 /-- Muster für Beispiele: am 19. Geburtstag, ohne Reifeprüfung, Zugang erfüllt, letzte Teilprüfung. -/
 def muster : Antritt := antritt ⟨2000, 6, 15⟩ ⟨2019, 6, 15⟩ true .ja 0 true
 
-/-- **Der vierte Antritt ohne Zugang ist nie zulässig:** Steht fest, dass der Zugang fehlt, und ist der Kandidat
-    schon zu drei Teilprüfungen ohne Zugang angetreten (oder öfter), so ist der Antritt `nein`, gleich wie alt er
-    ist und ob es die letzte Teilprüfung ist (§ 4 Abs 3 Satz 2). -/
+/-- **Eine vierte Teilprüfung ohne Zugang ist nie zulässig:** Steht fest, dass der Zugang fehlt, und ist der
+    Kandidat schon zu drei anderen Teilprüfungen ohne Zugang angetreten (oder mehr), so ist der Antritt `nein`, gleich
+    wie alt er ist und ob es die letzte Teilprüfung ist (§ 4 Abs 3 Satz 2). -/
 theorem vierte_ohne_zugang_nie (a : Antritt) (hz : a.zugangErfuellt = .nein)
     (hv : 3 ≤ a.vorherOhneZugangAngetreten) : antrittZulaessig a = .nein := by
   have h : hoechstDreiOhneZugang a = false := by simp [hoechstDreiOhneZugang]; omega
@@ -348,8 +358,8 @@ theorem neunzehn_grenzen :
 def musterOhneZugang (z : Wertung) (v : Nat) (l : Bool) : Antritt :=
   antritt ⟨2000, 6, 15⟩ ⟨2019, 6, 15⟩ true z v l
 
-/-- Beispiele für die Höchstzahl (§ 4 Abs 3 Satz 2): der dritte Antritt ohne Zugang ja, der vierte nein; `offen`, wo
-    der Zugang offen ist und die Höchstzahl überschritten. -/
+/-- Beispiele für die Höchstzahl (§ 4 Abs 3 Satz 2): die dritte Teilprüfung ohne Zugang ja, die vierte nein; `offen`,
+    wo der Zugang offen ist und die Höchstzahl überschritten. -/
 theorem hoechstzahl_grenzen :
     antrittZulaessig (musterOhneZugang .nein 2 false) = .ja ∧
     antrittZulaessig (musterOhneZugang .nein 3 false) = .nein ∧
