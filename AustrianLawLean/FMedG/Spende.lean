@@ -357,4 +357,24 @@ theorem kind_auskunft_grenze :
     kindAuskunft ⟨2013, 5, 3⟩ ⟨2027, 5, 2⟩ = false ∧ kindAuskunft ⟨2013, 5, 3⟩ ⟨2027, 5, 3⟩ = true := by
   decide
 
+/-! ## Anwendungen der allgemeinen Sätze auf Beispieldaten -/
+
+/-- `vorsorge_vor_april_2027`: Entnahme am 15. 1. 2027 ohne Indikation. -/
+example : vorsorge { entnahme := ⟨2027, 1, 15⟩, ernsteGefahr := .nein } = .unzulaessig :=
+  vorsorge_vor_april_2027 _ (by decide) rfl
+
+/-- `vorsorge_ab_april_2027`: Entnahme am 2. 5. 2028 bei offener Indikation. -/
+example : vorsorge { entnahme := ⟨2028, 5, 2⟩ } = .keineSchrankeIn2b :=
+  vorsorge_ab_april_2027 _ (by decide)
+
+/-- `eizellen_strenger`: Eine 25-jährige Spenderin darf Eizellen spenden, also auch Samen spenden (im Modell). -/
+example : spendeZulaessig .samen ⟨2001, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ true = true :=
+  eizellen_strenger _ _ _ _ (by decide)
+
+/-- `ohne_zustimmung_nie`, `entgeltlich_gdw_anteil` und `nach_widerruf_nie` an Beispieldaten. -/
+example : spendeZulaessig .samen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ false = false ∧
+    (entgeltlich 50000 41250 = true ↔ 0 < entgeltanteil 50000 41250) ∧
+    aufbewahrungZulaessig .keimzellenOderGewebe ⟨2017, 2, 1⟩ ⟨2020, 1, 1⟩ true = false :=
+  ⟨ohne_zustimmung_nie _ _ _ _, entgeltlich_gdw_anteil _ _, nach_widerruf_nie _ _ _⟩
+
 end AustrianLawLean.FMedG.Spende

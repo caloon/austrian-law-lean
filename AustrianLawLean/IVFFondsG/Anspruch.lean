@@ -472,4 +472,23 @@ theorem belastung_ausgeschlossen_wenn_unzulaessig :
     belastungAusgeschlossenFestgestellt .offen = false ∧ belastungAusgeschlossenFestgestellt .ja = false := by
   decide
 
+/-! ## Anwendungen der allgemeinen Sätze auf Beispieldaten -/
+
+/-- `hoechstens_vier_ohne_schwangerschaft`: drei erfolglose Fondsversuche, regelgerecht. -/
+example : anzahlFonds [erfolglos, erfolglos, erfolglos] ≤ 4 :=
+  hoechstens_vier_ohne_schwangerschaft _
+    (by simp [Regelgerecht, versuchGedeckt, verbraucht, erfolglos, eroeffnetNeu]) (by decide)
+
+/-- `anteile_summe` und `anteil_genau`: Kosten 3 456,70 € (durch zehn Cent teilbar). -/
+example : fondsanteil 345670 + eigenanteil 345670 = 345670 ∧ fondsanteil 345670 * 10 = 7 * 345670 :=
+  ⟨(anteile_summe 345670).1, anteil_genau 345670 (by decide)⟩
+
+/-- `ohne_genannte_sterilitaet_nie`: der Musterantrag mit einer nicht genannten Ursache. -/
+example : pruefen { muster with sterilitaet := [.andere, .andere] } = .keinAnspruch .keineGenannteSterilitaet :=
+  ohne_genannte_sterilitaet_nie _ rfl
+
+/-- `anspruch_voraussetzungen` und `geltend_strenger` am Musterantrag. -/
+example : muster.leistungFrau = true ∧ leistungszustaendigFassung2003 muster = true :=
+  ⟨(anspruch_voraussetzungen muster (by decide)).1, geltend_strenger muster rfl⟩
+
 end AustrianLawLean.IVFFondsG.Anspruch

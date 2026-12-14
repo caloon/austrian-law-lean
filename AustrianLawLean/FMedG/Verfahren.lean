@@ -276,4 +276,20 @@ theorem aeltere_zustimmung_zaehlt :
       beginn := ⟨2027, 5, 30⟩, einbringen := ⟨2027, 6, 1⟩ } := by
   decide
 
+/-! ## Anwendungen der allgemeinen Sätze auf Beispieldaten -/
+
+/-- `zwei_frauen_notariatsakt`: zwei Frauen in Lebensgemeinschaft. -/
+example : notariatsaktNoetig .lebensgemeinschaft true = true ∧ notarBeratungNoetig .lebensgemeinschaft true = true :=
+  zwei_frauen_notariatsakt .lebensgemeinschaft false rfl
+
+/-- `beratung_frueher_genuegt`: Genügt eine Beratung am 1. 3. 2027 für einen Eingriff am 15. 3. 2027, genügt auch eine am
+    10. 2. 2027. -/
+example : beratungRechtzeitig ⟨2027, 2, 10⟩ ⟨2027, 3, 15⟩ = true :=
+  beratung_frueher_genuegt ⟨2027, 3, 1⟩ _ _ (by decide) (by decide)
+
+/-- `widerruf_stets_mangel` und `verzicht_aendert_nichts` am Musterablauf. -/
+example : Mangel.widerrufen ∈ maengel { muster with widerrufen := true } ∧
+    maengel { muster with verzichtErklaert := true } = maengel muster :=
+  ⟨widerruf_stets_mangel _ rfl, verzicht_aendert_nichts muster true⟩
+
 end AustrianLawLean.FMedG.Verfahren

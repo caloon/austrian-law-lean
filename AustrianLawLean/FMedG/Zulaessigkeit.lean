@@ -618,4 +618,52 @@ theorem ort_beispiel :
     ort .samenEinbringen .desPaares = .auchOrdination ∧ ort .samenEinbringen .dritte = .nurZugelasseneKrankenanstalt := by
   decide
 
+/-! ## Anwendungen der allgemeinen Sätze auf Beispieldaten -/
+
+/-- Beispiel: Lebensgemeinschaft aus Frau und Mann, Z 2 bejaht, Z 1 und Z 4 verneint. -/
+def beispielInfektion : Lage :=
+  { beziehung := .lebensgemeinschaft, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
+    andereBehandlungenErfolglos := .nein, infektionsgefahr := .ja }
+
+/-- `nach_tod_oder_trennung_unzulaessig`: Ehe aus Frau und Mann, der Mann ist gestorben, Z 1 bejaht. -/
+example : pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := false,
+                    andereBehandlungenErfolglos := .ja } = .keineBeziehung :=
+  nach_tod_oder_trennung_unzulaessig _ rfl
+
+/-- `ohne_beziehung_unzulaessig`: eine alleinstehende Frau, Z 1 bejaht. -/
+example : pruefen { beziehung := .keine, paarung := .frauUndMann, beziehungAufrecht := true,
+                    andereBehandlungenErfolglos := .ja } = .keineBeziehung :=
+  ohne_beziehung_unzulaessig _ rfl
+
+/-- `zwei_frauen_ohne_wertung`: zwei Frauen in Lebensgemeinschaft, alle Wertungen offen. -/
+example : pruefen { beziehung := .lebensgemeinschaft, paarung := .zweiFrauen, beziehungAufrecht := true } = .zulaessig :=
+  zwei_frauen_ohne_wertung _ rfl (Or.inr rfl) rfl
+
+/-- `frau_mann_braucht_wertung`: In `beispielInfektion` trägt die Wertung der Z 2 die Behandlung. -/
+example : beispielInfektion.andereBehandlungenErfolglos = .ja ∨ beispielInfektion.infektionsgefahr = .ja :=
+  frau_mann_braucht_wertung beispielInfektion rfl (by decide) (by decide)
+
+/-- `pid_feststehend_unzulaessig`: zwei Übertragungen, eine Fehlgeburt, ernste Gefahr verneint, Z 1 und Z 2 offen. -/
+example : pid { uebertragungenOhneSchwangerschaft := 2, fehlOderTotgeburten := 1, ernsteGefahr := .nein } = .unzulaessig :=
+  pid_feststehend_unzulaessig _ (by decide) (by decide) rfl
+
+/-- `pid_unter_drei_nur_z3`: Ist die Präimplantationsdiagnostik bei einer Übertragung und keiner Fehlgeburt zulässig, ist die
+    ernste Gefahr der Z 3 bejaht. -/
+example (p : PidLage) (h1 : p.uebertragungenOhneSchwangerschaft = 1) (h2 : p.fehlOderTotgeburten = 0)
+    (h : pid p = .zulaessig) : p.ernsteGefahr = .ja :=
+  pid_unter_drei_nur_z3 p (by omega) (by omega) h
+
+/-- `zwei_frauen_fremdsamen`: eingetragene Partnerschaft, Samen „fortpflanzungsfähig“ eingesetzt. -/
+example : fremdsamen .eingetragenePartnerschaft .zweiFrauen true = .zulaessig :=
+  zwei_frauen_fremdsamen _ true (Or.inl rfl)
+
+/-- `eizellen_dritter_ab_45_nie`: geboren am 10. 3. 1982, Behandlungsbeginn am 1. 6. 2027. -/
+example : eizellenDritterZulaessig false ⟨1982, 3, 10⟩ ⟨2027, 6, 1⟩ = false :=
+  eizellen_dritter_ab_45_nie false _ _ (by decide)
+
+/-- `dritte_nur_krankenanstalt` und `ivf_nur_krankenanstalt` an je einer Methode. -/
+example : ort .zellenEinbringen .dritte = .nurZugelasseneKrankenanstalt ∧
+    ort .vereinigungAusserhalb .desPaares = .nurZugelasseneKrankenanstalt :=
+  ⟨dritte_nur_krankenanstalt _, ivf_nur_krankenanstalt _⟩
+
 end AustrianLawLean.FMedG.Zulaessigkeit
