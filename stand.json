@@ -66063,6 +66063,716 @@
       ]
     },
     {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40001398",
+      "hash": "sha256:5497f1b6b6dbca9c2a475c23114f9e16f2f6e2d0b441106fbbe05ab29e42c067",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40016492",
+      "hash": "sha256:595575bcdc37e2629c1bcfe22920a1cea77ae6b669486ca35d5f546b281740dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40001400",
+      "hash": "sha256:dfaa51ba02d7743ee6fc536549b7f5112adba4aebc30d376c451e127f6fd58ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40013150",
+      "hash": "sha256:c8de97e534838dad5960d57c69b057ce686cebc7706750a7758025177d75a108",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40001402",
+      "hash": "sha256:8d765b15c8385863b2c2d903f75fb9011ec78461c4347ba82148a49c31456b29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40001404",
+      "hash": "sha256:69d9c3054a4b621324e3a1a178521d592a5cfc96e315df7358c83a782aec3270",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016493",
+      "hash": "sha256:a7454a60767b964c1f33775d8e247dede8bc7a2aae15e6205fd8de4c3ce5959d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40001408",
+      "hash": "sha256:eab8156dee43bbc9126cc414bb44ad1e3bce6d386cf4b8156ae90a52620dbbd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40016494",
+      "hash": "sha256:135da57bd5b19c58727ffc6ce4cfe99ca62466988a6db2450c5d6523b8d91aa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40001410",
+      "hash": "sha256:f7a64ceccc8fd21eba0b8730268b879275eb07305d4528190e48f81ae77a356a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40001411",
+      "hash": "sha256:de9529a0e9e02e2c6009e1c698b4b117cec3ed9876b6151f4960a75625057a87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40013152",
+      "hash": "sha256:58a1f20dcbb42c653cfb1a90f836fd5620a800c7fc4bf6bf22a124c060affc6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40016495",
+      "hash": "sha256:de40196cca5d22af15716010f71a5f0aa8ab107f8bb54a07f90d9dc0dcafbdf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "860",
+      "dokumentnummer": "NOR12018580",
+      "hash": "sha256:c3f8b689b6d50b6c2b8fc39d1c39adb71ea3a030b622c0ca807d0e93cf9fd7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslobung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "860a",
+      "dokumentnummer": "NOR12018581",
+      "hash": "sha256:9645404eba28ced4497391cda2effd9eae10ddf7d236739bf32a48c8b9b0e26b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslobung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "860b",
+      "dokumentnummer": "NOR12018582",
+      "hash": "sha256:be33aed3b240ef1c05c48b8370180b24505995f2920748a890a440d87dd0f06e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslobung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "859",
+      "dokumentnummer": "NOR12018579",
+      "hash": "sha256:6c015febd513b099477360fab13efad2fd9a393c237ee024a7e8788e1484a6ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "861",
+      "dokumentnummer": "NOR12018583",
+      "hash": "sha256:8cf5a5157d85931312628aeef8f17157d03e421d5bcb4ba9f745499cd6c66da7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "862",
+      "dokumentnummer": "NOR12018584",
+      "hash": "sha256:dd84908631d9374079635537635469822f60932435867aa31d09785cf4c00204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "862a",
+      "dokumentnummer": "NOR12019269",
+      "hash": "sha256:b30bb86598fa19d979395eddaacaf62b42acf5e65a5733447758383c38234a0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "863",
+      "dokumentnummer": "NOR12018585",
+      "hash": "sha256:7c9c0e8b4719b176b7b1310a065f69edc1124d4f2942320b16a6eba417083439",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Willenserklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "864",
+      "dokumentnummer": "NOR12039263",
+      "hash": "sha256:8b82d742e319b99d2940852325a8f26a7942aceb68231602fd231343223770b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Willenserklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "869",
+      "dokumentnummer": "NOR12018592",
+      "hash": "sha256:946d1bf37db331f4fbae96c4b56f02021a8782bb5ece987cebafc25f8e79d2fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Willenserklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "864a",
+      "dokumentnummer": "NOR12018587",
+      "hash": "sha256:6fde8c0b5421865b30ae678e2b9f993592acfd473f82db8d01326386eb7ed4f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/UngewoehnlicheKlauseln.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "871",
+      "dokumentnummer": "NOR12018594",
+      "hash": "sha256:09a04033be6f711468f79b8b27c1b54043d7781fca0ff39776d808d0d3cf0ccd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Irrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "872",
+      "dokumentnummer": "NOR12018595",
+      "hash": "sha256:c940003f081f919ef6a57530d17b6d20a9e7d06ca6eaa69119e117f3b7cf49f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Irrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "873",
+      "dokumentnummer": "NOR12018596",
+      "hash": "sha256:c2e61db927a5ef92f74f81f6d321e3cb7f20f7a204dd906bf5b9125b546f0431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Irrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "870",
+      "dokumentnummer": "NOR12018593",
+      "hash": "sha256:c99064629ca9d2694e245a4174e0a639d8e95b52526d1b2a41ff9c8348df7351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "874",
+      "dokumentnummer": "NOR12018597",
+      "hash": "sha256:51b56309d76203b83220b38de413d7b2b34c8c16b2a79fae7ffec40be1072a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "875",
+      "dokumentnummer": "NOR12018598",
+      "hash": "sha256:168d12760654679d8581f26bc27d8ac2bcf028c11945856ccba168a2ae0d0773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "876",
+      "dokumentnummer": "NOR12018599",
+      "hash": "sha256:3c092c9da55d898cc202ce27e9ee60b4fb92c89ef450692812de0f05104345d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "877",
+      "dokumentnummer": "NOR12018600",
+      "hash": "sha256:0ce0a515cafe106f7b077515833f7f81d2806f4f3765d37b20db1397bef5bb9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "878",
+      "dokumentnummer": "NOR12018601",
+      "hash": "sha256:c0a5e9f7b62b786c3f0e65b22b4c1b3590e42c955b0cdf48b485d9b8840d42ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unmoeglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "880",
+      "dokumentnummer": "NOR12018603",
+      "hash": "sha256:7e5c8eb7e7077d20f39d14d685febc6ab7b254fa8b01e9aa413d37003916349e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unmoeglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "880a",
+      "dokumentnummer": "NOR12018604",
+      "hash": "sha256:04980717d1474ee212e529d8aafacff6e82b598615aad4e1aa2c4a264bc73316",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unmoeglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "879a",
+      "dokumentnummer": "NOR40274259",
+      "hash": "sha256:5be0654bff13a88d6155a7ff6acb7b8bf7b453e97645803c87dca56b53f82c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wertsicherung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "881",
+      "dokumentnummer": "NOR12018605",
+      "hash": "sha256:94edaf1f2c30eda2f8e3d3eb6e6be5665dfb4e794c7e4e63a62b88994f95eb19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VertragZugunstenDritter.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "882",
+      "dokumentnummer": "NOR12018606",
+      "hash": "sha256:ddb996c20b4d18d5d1f64b71b93c2da1ba68d2e521e6280cf0d4479f981b6f18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VertragZugunstenDritter.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "883",
+      "dokumentnummer": "NOR12018607",
+      "hash": "sha256:2549ca7cfd5642e23bda3e265958b986af2988b8cb0a5285ba708745239df493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "884",
+      "dokumentnummer": "NOR12018608",
+      "hash": "sha256:2db9944948d0551f15ef765347be0a18159166cfe0c4be357b44397e6166e182",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "885",
+      "dokumentnummer": "NOR12018609",
+      "hash": "sha256:fa93d1950dfd6ef9b86298b2ebc3b9f9340edc5ced0207f23dd36e43cee3d422",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "886",
+      "dokumentnummer": "NOR12018610",
+      "hash": "sha256:b893ccd0d0ab3b0e76ff0e9ebbe7a3dc93d7cbcc060fe44f4d15220c26b33c5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "888",
+      "dokumentnummer": "NOR12018612",
+      "hash": "sha256:9a6c7be73b463a10c0e3b0faea8e8281f9a316a0f9f4dfa606a190c7a048159e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Teilschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "889",
+      "dokumentnummer": "NOR12018613",
+      "hash": "sha256:5baafc01ef87d20a50060815f22236801814cea01c9e62624c205855aade026b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Teilschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "890",
+      "dokumentnummer": "NOR12018614",
+      "hash": "sha256:9364547d2ce965b707ed812d2a8121c357cf81e3a3a1daec1cd84c23fa0463cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Teilschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "891",
+      "dokumentnummer": "NOR12018615",
+      "hash": "sha256:ab66b2ac4736665424e850aff3e35475f21b262092c5250720a21c3aa9f25cae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "892",
+      "dokumentnummer": "NOR12018616",
+      "hash": "sha256:29414424a77e149decfba1a615cbc75045fab84c0432f8c3a027a86959d385b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "893",
+      "dokumentnummer": "NOR12018617",
+      "hash": "sha256:d289a3e11af03804fc94c439d585d8166a50c14376bc41a5d99460a67bb09048",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "894",
+      "dokumentnummer": "NOR12018618",
+      "hash": "sha256:16e8237e7264878b67ac0c3eba0a19653aba18a6cb1b77b31e325d316cb72a5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "895",
+      "dokumentnummer": "NOR12018619",
+      "hash": "sha256:3e8288ff0f3dcbe79ce3627a1ecb5a556c95717c6ac7814fc87df68cadba3d89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "896",
+      "dokumentnummer": "NOR12018620",
+      "hash": "sha256:9fff0152fc44d0b3acfea4ba6f1190bb6a23999720d97791f3e255b00cd93d6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "867",
+      "dokumentnummer": "NOR12018590",
+      "hash": "sha256:535fe56c0913466e7181a52c99d857ee4f481d19bf2875c9cdf3199f1ef5c232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verweisnormen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "897",
+      "dokumentnummer": "NOR12018621",
+      "hash": "sha256:d21d49b7b7c5e9db931c838907f96af67d1a6d8715878c23ef619d952d60be3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verweisnormen.lean"
+      ]
+    },
+    {
       "kurz": "BRPG",
       "gesetzesnummer": "10010064",
       "art": "§",
@@ -78596,6 +79306,358 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KSchG/Werkleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §860",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslobung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §860a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslobung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §860b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslobung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §859",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §861",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §862",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §862a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §863",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Willenserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §864",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Willenserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §869",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Willenserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §864a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/UngewoehnlicheKlauseln.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §871",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Irrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §872",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Irrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §873",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Irrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §870",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §874",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §875",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §876",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §877",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ListFurcht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §878",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unmoeglichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §880",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unmoeglichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §880a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unmoeglichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §879a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wertsicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §881",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VertragZugunstenDritter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §882",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VertragZugunstenDritter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §883",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §884",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §885",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §886",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsform.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §888",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Teilschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §889",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Teilschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §890",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Teilschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §891",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §892",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §893",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §894",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §895",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §896",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Solidarschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §867",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verweisnormen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §897",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verweisnormen.lean"
       ]
     },
     {
