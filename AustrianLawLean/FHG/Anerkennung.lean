@@ -124,7 +124,7 @@ theorem grenze_gesamt :
 /-- 60 und 60 zusammen ergeben 120 und sind unzulässig: Die Summengrenze von 90 greift. -/
 theorem beispiel_sechzig_sechzig : zulaessig 60 60 = false := by decide
 
-/-- Satz (`gesamt_hoechstens_90`): Was zulässig ist, ist insgesamt höchstens 90 ECTS und je Art höchstens 60. -/
+/-- Ausgewiesen (liest die Konjunktionsglieder von `zulaessig` zurück) (`gesamt_hoechstens_90`): Was zulässig ist, ist insgesamt höchstens 90 ECTS und je Art höchstens 60. -/
 theorem gesamt_hoechstens_90 (s k : Nat) (h : zulaessig s k = true) :
     s + k ≤ 90 ∧ s ≤ 60 ∧ k ≤ 60 := by
   simp [zulaessig] at h
@@ -160,17 +160,17 @@ example :
     liegtImRahmen [⟨.konservatorium, 100⟩, ⟨.ahsMusischSportlich, 30⟩] 60 = true ∧
     liegtImRahmen [⟨.konservatorium, 100⟩, ⟨.ahsMusischSportlich, 31⟩] 60 = false := by decide
 
-/-- Befund: Prüfungen aus lit a ändern die Rechnung nach Abs 3 nicht (lit d: `konservatorium_zaehlt_nicht`). -/
+/-- Ausgewiesen (folgt aus der Definition `zaehltFuerDeckel`): Prüfungen aus lit a ändern die Rechnung nach Abs 3 nicht (lit d: `konservatorium_zaehlt_nicht`). -/
 theorem postsekundaer_zaehlt_nicht (n : Nat) (l : List Anerkennung) :
     schulpruefungenEcts (⟨.postsekundaer, n⟩ :: l) = schulpruefungenEcts l := by
   simp [schulpruefungenEcts, zaehltFuerDeckel]
 
-/-- Befund: Konservatoriumsprüfungen (lit d) ändern die Rechnung nach Abs 3 ebenfalls nicht. -/
+/-- Ausgewiesen (folgt aus der Definition `zaehltFuerDeckel`): Konservatoriumsprüfungen (lit d) ändern die Rechnung nach Abs 3 ebenfalls nicht. -/
 theorem konservatorium_zaehlt_nicht (n : Nat) (l : List Anerkennung) :
     schulpruefungenEcts (⟨.konservatorium, n⟩ :: l) = schulpruefungenEcts l := by
   simp [schulpruefungenEcts, zaehltFuerDeckel]
 
-/-- Befund: Eine Prüfung aus einer HTL (lit b) zählt mit ihren ECTS. -/
+/-- Ausgewiesen (folgt aus der Definition `zaehltFuerDeckel`): Eine Prüfung aus einer HTL (lit b) zählt mit ihren ECTS. -/
 theorem bhs_zaehlt (n : Nat) (l : List Anerkennung) :
     schulpruefungenEcts (⟨.bhs, n⟩ :: l) = n + schulpruefungenEcts l := by
   simp [schulpruefungenEcts, zaehltFuerDeckel]

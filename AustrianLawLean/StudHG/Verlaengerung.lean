@@ -66,6 +66,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 
 ## Nicht modelliert
 
+* Die Vertragsart, auf die sich § 5a Abs 6 Satz 1 bezieht: Der Anspruch besteht nur „nach Ablauf des Zeitraums nach Abs. 1, 2, 3 oder 4“; verkürzte Verträge auf Wunsch der oder des Studierenden (§ 5a Abs 5) und Gastverträge (§ 5b) fallen nicht darunter. `anspruch` prüft das nicht, die Eingabe muss einen Vertrag der Abs 1 bis 4 voraussetzen.
 * § 5a Abs 6 Satz 2 und 3 (schriftlicher Verlängerungswunsch, Frist im Heimstatut), die Länge der Verlängerung (12 Monate)
   und der Beginn des Verlängerungszeitraums; Abs 8 Satz 4 (Verlängerung über die Studienzeit, wenn der Abschluss absehbar ist: „kann“).
 * Was die studienrechtlich vorgesehene Studiendauer in einem bestimmten Studium ist, was „sozial bedürftig“ und „ernsthaft und

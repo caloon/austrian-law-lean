@@ -233,19 +233,24 @@ inductive Handlung where
   deriving DecidableEq, Repr
 
 /-- § 57 Abs 1 lit a: Verwaltungsübertretung, wenn die Tätigkeit nur im Rahmen bewilligter Schischulen zulässig ist und nicht in deren Rahmen
-    erfolgt. `imRahmenBewilligterSchischule` ist eine Tatsache der Eingabe (die Bewilligung ist Voraussetzung); die Handlung (Ausüben oder
-    Anbieten) ändert das Ergebnis nicht, weil das Anbieten gleichgehalten ist. `nein` auch bei nicht erfassten oder ausgenommenen Tätigkeiten;
+    erfolgt. `imRahmenBewilligterSchischule` ist eine Tatsache der Eingabe (die Bewilligung ist Voraussetzung). Das Anbieten ist nach dem
+    Wortlaut nur für „die Erteilung von Schiunterricht“ gleichgehalten: Für `Art.unterricht` ändert die Handlung das Ergebnis nicht; für das
+    Anbieten des Führens im freien Schiraum regelt § 57 Abs 1 lit a nichts, das Ergebnis ist dort `offen` (nicht `nein`), wo es für das Ausüben `ja` wäre. `nein` auch bei nicht erfassten oder ausgenommenen Tätigkeiten;
     `offen`, solange die Einordnung offen ist und die Tätigkeit nicht im Rahmen einer bewilligten Schischule erfolgt (dann steht `nein` fest). Das `ja` für das Führen im freien Schiraum hängt an der Lesart zu `befreitNachParagraph3`. **Lesart:** Das Ergebnis sagt nur, dass der Tatbestand nach dem Modell erfüllt ist, nicht,
     dass bestraft wird (Verschulden, Strafzumessung und Verjährung bleiben außen). -/
-def tatbestandLitA (e : Eingabe) (_h : Handlung) (imRahmenBewilligterSchischule : Bool) : Wertung :=
+def tatbestandLitA (e : Eingabe) (h : Handlung) (imRahmenBewilligterSchischule : Bool) : Wertung :=
   match einordnung e with
   | .nichtErfasst | .ausgenommen | .befugtOhneSchischule => .nein
-  | .nurImRahmenBewilligterSchischule => if imRahmenBewilligterSchischule then .nein else .ja
+  | .nurImRahmenBewilligterSchischule =>
+    if imRahmenBewilligterSchischule then .nein
+    else if h = .anbieten ∧ e.art = .fuehrenFreierSchiraum then .offen else .ja
   | .offen => if imRahmenBewilligterSchischule then .nein else .offen
 
-/-- **Satz (§ 57 Abs 1 lit a, Anbieten gleich Ausüben):** Das Anbieten und das Ausüben ergeben dasselbe Ergebnis. -/
-theorem anbieten_gleich_ausueben (e : Eingabe) (b : Bool) :
-    tatbestandLitA e .anbieten b = tatbestandLitA e .ausueben b := rfl
+/-- **Satz (§ 57 Abs 1 lit a, Anbieten gleich Ausüben beim Schiunterricht):** Für `Art.unterricht` ergeben das Anbieten und das Ausüben dasselbe
+    Ergebnis. (Ausgewiesen: folgt aus der Definition von `tatbestandLitA`.) -/
+theorem anbieten_gleich_ausueben (e : Eingabe) (b : Bool) (h : e.art = .unterricht) :
+    tatbestandLitA e .anbieten b = tatbestandLitA e .ausueben b := by
+  simp [tatbestandLitA, h]
 
 /-- § 57 Abs 1: Höchstbetrag der Geldstrafe in Cent (3.000,– Euro). -/
 def hoechststrafeCent : Nat := 300000
@@ -277,6 +282,11 @@ theorem einordnung_alle_ausgaenge :
     eines Mitgesellschafters deckt die Tätigkeit nicht (`imRahmenBewilligterSchischule := false`). Das ist eine Anwendung der Begründung des
     Gerichts auf die Eingabe, keine Aussage über jede Gesellschaft. -/
 theorem lvwg_gesbr_gesellschafter : tatbestandLitA beispielUnterricht .ausueben false = .ja := by decide
+
+/-- **Beispiel:** Das Anbieten des Führens im freien Schiraum ist von § 57 Abs 1 lit a nicht gleichgehalten: `offen`, während das Ausüben `ja` ergibt. -/
+theorem anbieten_fuehren_offen :
+    tatbestandLitA { beispielUnterricht with art := .fuehrenFreierSchiraum } .anbieten false = .offen ∧
+    tatbestandLitA { beispielUnterricht with art := .fuehrenFreierSchiraum } .ausueben false = .ja := by decide
 
 /-- Gegenprobe: Im Rahmen einer bewilligten Schischule gibt es keine Verwaltungsübertretung nach lit a. -/
 theorem im_rahmen_keine_uebertretung : tatbestandLitA beispielUnterricht .ausueben true = .nein := by decide

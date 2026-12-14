@@ -24,7 +24,7 @@ Zitate:
 * **§ 5b Abs 1 Satz 1 und 2 StudHG:** „Wenn ein Studentenheim nicht ausgelastet ist, können kurzfristige Gastverträge mit Personen
   abgeschlossen werden, die keine Studierenden gemäß § 4 Abs. 1 sind. Die Vertragsdauer ist längstens bis zum Ablauf des
   Studentenheimjahres zu beschränken.“
-* **§ 12 Abs 1 StudHG** (Einleitung und Z 2 bis 4): „Der Benützungsvertrag kann vor Ablauf der Vertragsdauer durch den
+* **§ 12 Abs 1 StudHG** (Einleitung, Z 2 bis 4 und Z 6): „Der Benützungsvertrag kann vor Ablauf der Vertragsdauer durch den
   Studentenheimbetreiber frühestens zum Ablauf des nächstfolgenden Kalendermonats gekündigt werden, wenn […] 2. der Heimbewohner
   den Heimplatz nicht selbst in Anspruch nimmt; 3. der Heimbewohner eine andere Person entgegen den Festlegungen im Heimstatut in
   seinem Heimplatz wohnen lässt; 4. der Heimbewohner mit der Bezahlung des Benützungsentgelts trotz schriftlicher Mahnung und

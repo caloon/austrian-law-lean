@@ -35,13 +35,16 @@ zu § 5 und § 57 (siehe `TSchischG.Vorbehalt`), keiner zu § 8 oder § 11 (13. 
 * **Die Saison ist 96 oder 97 Tage lang (`betriebszeit_tage_beispiele`):** vom 15. Dezember bis 20. März sind es 96 Tage, wenn der Februar 28
   Tage hat (Saison 2026/27), und 97 Tage bei einem Schaltjahr-Februar (Saison 2027/28). Gezeigt an den zwei Saisonen, nicht für alle Jahre.
 * **Gruppengröße: 12, in zwingenden Fällen kurzfristig höchstens 15 (`gruppe_grenzen`, `gruppe_ueber_fuenfzehn_nie`):** Bei mehr als 15 Personen
-  ist die Gruppe unzulässig, gleichgültig, wie die Wertungen zu den zwingenden Gründen und zur Kurzfristigkeit ausfallen. Zwischen 13 und 15 hängt alles an dieser
-  Wertung (`gruppe_dreizehn_haengt_an_wertung`).
+  ist die Gruppe unzulässig, gleichgültig, wie die Wertungen zu den zwingenden Gründen und zur Kurzfristigkeit ausfallen. Für jede Größe von 13 bis 15 hängt alles an
+  den beiden Wertungen (`gruppe_dreizehn_haengt_an_wertung`, `gruppe_dreizehn_offen_beispiele`).
 * **Eine kleinere Gruppe ist nie das Problem (`gruppe_kleiner_bleibt_zulaessig`):** Ist eine Gruppe zulässig, ist jede kleinere es auch.
 * **Wer in der Betriebszeit stirbt, dessen Erben dürfen die laufende Saison zu Ende führen (`fortbetrieb_deckt_laufende_saison`):** Das Ende der
   Frist (15. Mai des nächstfolgenden Jahres) liegt für jeden Todestag zwischen 15. Dezember und 20. März nicht vor dem Saisonende. Auch nach
   einem Tod vor dem 15. Dezember reicht die Frist über die ganze Saison, die in demselben Jahr beginnt (`fortbetrieb_deckt_naechste_saison`).
-  **Nur** die jeweilige Saison ist gedeckt, nicht die übernächste (`fortbetrieb_nicht_uebernaechste_saison`, ein Beispiel).
+  Nach einem Tod im Dezember reicht die Frist nicht mehr bis zur nächsten Saison, die am 15. Dezember des Folgejahres beginnt
+  (`fortbetrieb_endet_im_mai`, ein Beispiel). Folge der Lesart von `fortbetriebEnde` („nächstfolgendes Jahr“ ist das Kalenderjahr nach dem
+  Todesjahr): Nach einem Tod im Jänner bis 20. März reicht die Frist bis 15. Mai des Folgejahres und deckt damit auch die ganze nächste Saison
+  (zweites Beispiel desselben Satzes); ob das Gesetz das so will, sagt der Wortlaut nicht.
 * **Ruhen mitten in der Saison ist nicht zulässig (`ruhen_mitten_in_saison_unzulaessig`):** Ein Ruhen, das innerhalb der Betriebszeit beginnt und
   endet, ist (bei gültigen Monatsnummern) unzulässig, außer es umfasst die gesamte Betriebszeit.
 
@@ -135,8 +138,14 @@ theorem gruppe_ueber_fuenfzehn_nie (n : Nat) (h : 15 < n) (z k : Wertung) : grup
   have h2 : ¬ n ≤ 15 := by omega
   simp [h1, h2]
 
-/-- **Satz (§ 8 Abs 4):** Zwischen 13 und 15 Personen entscheidet allein die Wertung: Sind beide offen, ist das Ergebnis offen. -/
-theorem gruppe_dreizehn_haengt_an_wertung : gruppeZulaessig 13 .offen .offen = .offen ∧ gruppeZulaessig 14 .ja .offen = .offen := by decide
+/-- **Satz (§ 8 Abs 4):** Für jede Gruppengröße von 13 bis 15 Personen ist das Ergebnis die Verknüpfung (`Wertung.und`) der beiden Wertungen, also allein von ihnen abhängig (sind beide offen, ist es offen). -/
+theorem gruppe_dreizehn_haengt_an_wertung (n : Nat) (h1 : 13 ≤ n) (h2 : n ≤ 15) (z k : Wertung) :
+    gruppeZulaessig n z k = Wertung.und z k := by
+  have h3 : ¬ n ≤ 12 := by omega
+  simp [gruppeZulaessig, h3, h2]
+
+/-- **Beispiel (§ 8 Abs 4):** Beide Wertungen offen: 13 Personen bleiben offen; 14 Personen mit feststehendem zwingendem Grund, aber offener Kurzfristigkeit auch. -/
+theorem gruppe_dreizehn_offen_beispiele : gruppeZulaessig 13 .offen .offen = .offen ∧ gruppeZulaessig 14 .ja .offen = .offen := by decide
 
 /-- **Satz (§ 8 Abs 4):** Ist eine Gruppe zulässig, ist jede kleinere es auch (mit denselben Wertungen). -/
 theorem gruppe_kleiner_bleibt_zulaessig (n m : Nat) (hm : m ≤ n) (z k : Wertung) (h : gruppeZulaessig n z k = .ja) :
@@ -226,10 +235,12 @@ theorem fortbetrieb_deckt_naechste_saison (tod : Datum) (h2 : Datum.lt tod ⟨to
   omega
 
 /-- **Beispiel (Grenze der Wirkung):** Stirbt der Inhaber am 20. Dezember 2026 (in der Saison 2026/27), dauert das Fortbetriebsrecht bis zum
-    15. Mai 2027; der Beginn der übernächsten Saison (15. Dezember 2027) liegt nicht mehr darin. -/
-theorem fortbetrieb_nicht_uebernaechste_saison :
+    15. Mai 2027; der Beginn der nächsten Saison (15. Dezember 2027) liegt nicht mehr darin. Stirbt er dagegen am 10. Jänner 2027, reicht das Recht
+    nach der Lesart von `fortbetriebEnde` bis 15. Mai 2028 und deckt auch die ganze nächste Saison 2027/28. -/
+theorem fortbetrieb_endet_im_mai :
     fortbetriebBerechtigt ⟨2026, 12, 20⟩ (betriebszeitEnde 2026) = true ∧
     fortbetriebBerechtigt ⟨2026, 12, 20⟩ ⟨2027, 5, 15⟩ = true ∧ fortbetriebBerechtigt ⟨2026, 12, 20⟩ ⟨2027, 5, 16⟩ = false ∧
-    fortbetriebBerechtigt ⟨2026, 12, 20⟩ (betriebszeitBeginn 2027) = false := by decide
+    fortbetriebBerechtigt ⟨2026, 12, 20⟩ (betriebszeitBeginn 2027) = false ∧
+    fortbetriebBerechtigt ⟨2027, 1, 10⟩ (betriebszeitEnde 2027) = true := by decide
 
 end AustrianLawLean.TSchischG.Betrieb

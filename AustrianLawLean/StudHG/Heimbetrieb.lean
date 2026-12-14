@@ -46,7 +46,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
   (`entgelt`) und vergleicht die Kaution mit dem Doppelten dieses Betrags.
 * **Zwei Monate nach Beginn (§ 8 Abs 2):** Das Modell lässt das Recht des Betreibers an dem Tag beginnen, der zwei Monate nach
   dem Beginntag des Studentenheimjahres liegt (Monatsfrist wie `Grundlagen.Datum.plusMonate`); das Wort „spätestens“ wird so
-  gelesen, dass bis zu diesem Tag die Heimvertretung noch eingerichtet werden kann.
+  gelesen, dass die Heimvertretung bis zum Vortag dieses Tages eingerichtet sein muss; an diesem Tag selbst darf der Betreiber ohne sie handeln.
 * **Übernächstes Studentenheimjahr (§ 15 Abs 3):** Gezählt vom laufenden Studentenheimjahr, in dem die Änderung des Heimstatuts
   zustande kommt: Das Studentenheimjahr, das auf das nächste folgt. Der Beginn ist der Beginntag des laufenden Jahres plus 24 Monate.
 * **Gefahr (§ 6 Abs 1 Z 2 Satz 4):** `zuGewaehren` bei Gefahr ist Lesart: Satz 4 nimmt der Gefahr nur die Pflicht zur Ankündigung; dass
@@ -68,7 +68,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 ## Nicht modelliert
 
 * § 6 Abs 1 Z 1, 3 und 4, Abs 2 und 3, § 7 Abs 3 und 4 (Heimvertretungsordnung, Unterstützung durch den Betreiber), § 8 Abs 1 und
-  3 bis 6, § 8 Abs 2 Satz 2 (Maßnahmen bei Gefahr in Verzug oder ohne Heimvertretung nach § 7 Abs 2 „auch vor Ablauf des ersten
+  3 bis 6, § 8 Abs 2 Satz 3 (das Anhörungsrecht der Ombudsstelle für Studierende nach § 12 Abs 2 bleibt unberührt), § 8 Abs 2 Satz 2 (Maßnahmen bei Gefahr in Verzug oder ohne Heimvertretung nach § 7 Abs 2 „auch vor Ablauf des ersten
   Monats“; der Wortlaut nennt hier den „ersten Monat“, Satz 1 dagegen zwei Monate, ein Widerspruch im Text, den das Modell nicht
   auflöst), § 13 (Entgelt), § 14 Abs 2 und 3 (Veranlagung der Kaution nach § 16b MRG, Verbot nachteiliger Abweichungen von den
   §§ 1109, 1096 und 1111 ABGB), § 15 Abs 1, 2, 3 Satz 1, 2 und 4 (Heimstatut: Einvernehmen, Inhalt, frühere Vereinbarung, Mitteilung vor Vertragsverlängerung), § 17 und § 17b, § 18 (Schlichtung), § 20 (kirchliche Heime).

@@ -27,7 +27,7 @@ open TSchischG.Vorbehalt in
 /-- **Frage:** Ein Alpinverein bringt seinen Mitgliedern im Rahmen seines satzungsmäßigen Zwecks das Schifahren bei, nur Mitglieder unterrichten nur Mitglieder, der Verein verlangt
     nicht mehr als seinen Aufwand, die Mitgliedschaft besteht unabhängig vom Kurs und der Verein ist nicht gegründet worden, um das Gesetz zu
     umgehen. Braucht er eine Schischulbewilligung? **Antwort:** Nein. Nach § 2 Abs 1 lit d TSchischG gilt das Gesetz für diese Tätigkeit nicht,
-    wenn alle vier Merkmale vorliegen; dann ist sie ausgenommen. (Für den Aufwand sind nach § 2 Abs 2 trotzdem § 8 Abs 4 und § 9 Abs 5 und 6
+    wenn alle vier Merkmale vorliegen; dann ist sie ausgenommen. (Für die Ausübung sind nach § 2 Abs 2 trotzdem § 8 Abs 4 und § 9 Abs 5 und 6
     sinngemäß einzuhalten, das prüft das Modell nicht.) -/
 theorem frage_verein :
     einordnung { beispielUnterricht with verein := some ⟨true, true, true, .ja⟩ } = .ausgenommen := by decide
@@ -45,7 +45,7 @@ open TSchischG.Betrieb in
     Jahres, also bis 15. Mai 2027 (Lesart: einschließlich); das Saisonende am 20. März 2027 liegt davor, die nächste Saison ab 15. Dezember 2027
     nicht mehr. -/
 theorem frage_tod_in_der_saison :
-    fortbetriebBerechtigt ⟨2026, 12, 20⟩ (betriebszeitEnde 2026) = true ∧ fortbetriebBerechtigt ⟨2026, 12, 20⟩ ⟨2027, 5, 16⟩ = false ∧
+    fortbetriebBerechtigt ⟨2026, 12, 20⟩ (betriebszeitEnde 2026) = true ∧ fortbetriebBerechtigt ⟨2026, 12, 20⟩ ⟨2027, 5, 15⟩ = true ∧ fortbetriebBerechtigt ⟨2026, 12, 20⟩ ⟨2027, 5, 16⟩ = false ∧
     fortbetriebBerechtigt ⟨2026, 12, 20⟩ (betriebszeitBeginn 2027) = false := by decide
 
 open TSchischG.Lehrkraefte in

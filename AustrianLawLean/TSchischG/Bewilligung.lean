@@ -148,8 +148,8 @@ theorem fortbildung_grenze_beidseitig :
 /-- **Satz (§ 5 Abs 6 Satz 2):** Fehlt bei einer mehr als fünf Jahre alten Prüfung die Fortbildungsbestätigung, ist die Befähigung nicht
     nachgewiesen; mit der Bestätigung ist sie es. -/
 theorem fortbildung_noetig_aber_fehlt :
-    befaehigt ⟨some ⟨2020, 3, 1⟩, some ⟨2026, 1, 11⟩, some ⟨2026, 1, 12⟩, some ⟨2026, 1, 13⟩, true, 25, false⟩ ⟨2025, 3, 2⟩ = false ∧
-    befaehigt ⟨some ⟨2020, 3, 1⟩, some ⟨2026, 1, 11⟩, some ⟨2026, 1, 12⟩, some ⟨2026, 1, 13⟩, true, 25, true⟩ ⟨2025, 3, 2⟩ = true := by decide
+    befaehigt ⟨some ⟨2020, 3, 1⟩, some ⟨2024, 1, 11⟩, some ⟨2024, 1, 12⟩, some ⟨2024, 1, 13⟩, true, 25, false⟩ ⟨2025, 3, 2⟩ = false ∧
+    befaehigt ⟨some ⟨2020, 3, 1⟩, some ⟨2024, 1, 11⟩, some ⟨2024, 1, 12⟩, some ⟨2024, 1, 13⟩, true, 25, true⟩ ⟨2025, 3, 2⟩ = true := by decide
 
 /-! ## Die Voraussetzungen im Ganzen (§ 5 Abs 2) -/
 
@@ -222,7 +222,7 @@ def alle : List (Voraussetzung × Wertung) → Wertung
   | [] => .ja
   | x :: xs => Wertung.und x.2 (alle xs)
 
-/-- § 5 Abs 2: Ist die Bewilligung zu erteilen? `ja`: alle Voraussetzungen stehen fest. `nein`: mindestens eine fehlt sicher. `offen`: keine fehlt
+/-- § 5 Abs 2: Ist die Bewilligung zu erteilen? `ja`: alle im Modell geprüften Voraussetzungen stehen fest (die Verlässlichkeit nur im Rahmen der Regelfälle des Abs 4 Satz 1, also kein „ja“ im Rechtssinn: andere Gründe der Unverlässlichkeit prüft das Modell nicht). `nein`: mindestens eine fehlt sicher. `offen`: keine fehlt
     sicher, aber eine ist nicht entschieden. -/
 def erteilung (a : Antrag) : Wertung := alle (voraussetzungen a)
 
@@ -262,7 +262,7 @@ def beispielAntrag : Antrag :=
     haftpflicht := true, bueroGeeignet := .ja, nurInhaberUnterrichtet := false, besitztBereitsBewilligung := false,
     fremdsprachig := false, deutschAusreichend := .nein, nameEntspricht := true }
 
-/-- Beispiele für jeden Ausgang der Erteilung: `ja` (alles erfüllt), `nein` (bereits eine Bewilligung in Tirol; auch bei offener Eignung), `offen`
+/-- Beispiele für jeden Ausgang der Erteilung: `ja` (alles Modellierte erfüllt, Verlässlichkeit nur im Rahmen von `verlaesslich`), `nein` (bereits eine Bewilligung in Tirol; auch bei offener Eignung), `offen`
     (Eignung offen, sonst alles erfüllt). Und die Volljährigkeitsgrenze: am Tag des 18. Geburtstags erfüllt, am Vortag nicht. -/
 theorem erteilung_alle_ausgaenge :
     erteilung beispielAntrag = .ja ∧

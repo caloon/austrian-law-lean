@@ -54,7 +54,7 @@ diesem Modul.
   Qualifikation, Fach, Gelände und Verfügbarkeit gilt: Ist eine Anwärterin oder ein Anwärter nach § 9 Abs 1 vorgesehen, dann im alpinen Schilauf
   und im Snowboarden nur auf der Piste, im Langlauf auf der Loipe oder der Piste; im freien Schiraum nie.
 * **Die Vertretung ist eng (`diplomschilehrer_fremdes_fach_nur_vertretung`):** Ein Diplomschilehrer darf Snowboard oder Langlauf nur unterrichten,
-  wenn die dafür vorgesehene Lehrkraft nicht zur Verfügung steht; im alpinen Fach unbeschränkt.
+  wenn die dafür vorgesehene Lehrkraft nicht zur Verfügung steht; der Satz sagt nur, dass Snowboard und Langlauf an diese Bedingung gebunden sind, nichts über das alpine Fach.
 * **Das Führen auf Schitouren ist den Führern vorbehalten (`tour_nur_fuehrer`):** Für das Führen und Begleiten sind nur Schiführer,
   Snowboardführer sowie Berg- und Schiführer vorgesehen; umgekehrt sind diese drei nirgends sonst vorgesehen (`fuehrer_nur_tour`). Ein
   Diplomschilehrer kann also nach § 9 Abs 1 nie Gäste auf einer Schitour führen.
@@ -70,6 +70,7 @@ diesem Modul.
 
 ## Nicht modelliert
 
+* Die „vorübergehende“ Dauer einer Vertretung (§ 9 Abs 1, Verfügbarkeit der vorrangigen Lehrkraft): `vorgesehen` nimmt die Verfügbarkeit als Tatsache der Eingabe und misst keine Dauer.
 * § 10 (Kinderbetreuungspersonen): „bis zum 7. Lebensjahr“ lässt mehrere Lesarten zu (Kinder unter sechs, unter sieben oder bis zum siebenten
   Geburtstag); das Modell entscheidet das nicht, ohne dass eine Quelle es klärt.
 * § 22 Abs 1 Satz 2 und 3 (Diplomschilehrerprüfung im Bereich Snowboard, Tätigkeit dann als Snowboardlehrer): `Pruefung.diplomschilehrer` meint die alpine Fassung. Die Lehrgänge der einzelnen Prüfungen unterscheidet `Bewerber.lehrgangBesucht` nicht (gemeint ist der für die jeweilige Prüfung vorgesehene). Für Anwärter, die nach § 40 Abs 2 keine Fortbildungspflicht trifft, ist `fortbildungNachgekommen` mit `true` anzugeben.
@@ -133,7 +134,7 @@ inductive Gelaende where
 /-- § 9 Abs 1: Ist die Qualifikation `q` für `fach` auf `gelaende` vorgesehen? `fachkraftVerfuegbar` ist die Tatsache, ob die in der jeweiligen
     Ziffer genannte vorrangige Lehrkraft (zu lit a Z 2: ein Diplomschilehrer oder Landesschilehrer, zu lit b Z 2: ein Diplomsnowboardlehrer
     oder Snowboardlehrer, zu lit c Z 2: ein Diplomlanglauflehrer oder Langlauflehrer) zur Verfügung steht; die „vorübergehende“ Dauer der
-    Vertretung ist dabei nicht gemessen (siehe `Nicht modelliert` in `Betrieb`). -/
+    Vertretung ist dabei nicht gemessen (siehe `Nicht modelliert` in diesem Modul). -/
 def vorgesehen (q : Qualifikation) (fach : Fach) (g : Gelaende) (fachkraftVerfuegbar : Bool) : Bool :=
   match fach with
   | .alpin =>
@@ -178,7 +179,7 @@ theorem anwaerter_nur_auf_pisten_und_loipen (q : Qualifikation) (fach : Fach) (g
   cases q <;> cases fach <;> cases g <;> cases v <;> simp [vorgesehen] at h ⊢
 
 /-- **Satz (§ 9 Abs 1 lit b Z 2, lit c Z 2):** Ein Diplomschilehrer ist für Snowboard und Langlauf nur vorgesehen, wenn die vorrangige Lehrkraft
-    nicht zur Verfügung steht. Im alpinen Fach ist er stets vorgesehen. -/
+    nicht zur Verfügung steht. (Der Satz sagt nur das; wann er im alpinen Fach vorgesehen ist, zeigt `vorgesehen`, nicht dieser Satz.) -/
 theorem diplomschilehrer_fremdes_fach_nur_vertretung (fach : Fach) (g : Gelaende) (v : Bool)
     (h : vorgesehen .diplomSchilehrer fach g v = true) :
     fach = .alpin ∨ ((fach = .snowboard ∨ fach = .langlauf) ∧ v = false) := by
@@ -363,5 +364,13 @@ theorem zulassung_beispiele :
     zugelassen .diplomschilehrer ⟨⟨2010, 3, 12⟩, true, false, .wochen 13⟩ ⟨2028, 3, 12⟩ = .offen ∧
     zugelassen .landesschilehrer ⟨⟨2010, 3, 12⟩, false, true, .wochen 3⟩ ⟨2027, 3, 12⟩ = .ja ∧
     zugelassen .schifuehrer ⟨⟨2010, 3, 12⟩, true, false, .wochen 0⟩ ⟨2027, 1, 1⟩ = .ja := by decide
+
+/-- **Satz (§§ 18, 22, Grenzen 16 und 18 Jahre beidseitig):** Die Anwärterprüfung ist ab dem 16. Geburtstag zugelassen, am Vortag nicht; die
+    Diplomschilehrerprüfung ab dem 18. Geburtstag, am Vortag nicht. -/
+theorem alter_grenzen_16_18 :
+    zugelassen .schilehrerAnwaerter ⟨⟨2010, 3, 12⟩, true, false, .wochen 0⟩ ⟨2026, 3, 11⟩ = .nein ∧
+    zugelassen .schilehrerAnwaerter ⟨⟨2010, 3, 12⟩, true, false, .wochen 0⟩ ⟨2026, 3, 12⟩ = .ja ∧
+    zugelassen .diplomschilehrer ⟨⟨2010, 3, 12⟩, true, false, .monate 3⟩ ⟨2028, 3, 11⟩ = .nein ∧
+    zugelassen .diplomschilehrer ⟨⟨2010, 3, 12⟩, true, false, .monate 3⟩ ⟨2028, 3, 12⟩ = .ja := by decide
 
 end AustrianLawLean.TSchischG.Lehrkraefte

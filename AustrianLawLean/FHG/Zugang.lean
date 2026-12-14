@@ -71,7 +71,7 @@ der Wortlaut des Rechtssatzes wurde nicht gelesen und wird nicht zitiert. Keine 
   das Modell führt sie als Wertung beziehungsweise Eingabe.
 * Ergänzungsprüfungen vor der Zulassung bei nicht gleichwertigen ausländischen Zeugnissen (Abs 6): Sie sind vor der Zulassung abzulegen (anders als die Zusatzprüfungen
   nach Abs 7 und 8); dieser Unterschied ist nicht eigens modelliert.
-* Beschränkung des Zugangs auf eine Zielgruppe bei berufserfahrungsbasierten Studiengängen und Sprachnachweise (Abs 4 Satz 5 und 6), Aufnahmeverfahren (§ 3 Abs 2 Z 5, § 2 Abs 2a).
+* Beschränkung des Zugangs auf eine Zielgruppe bei berufserfahrungsbasierten Studiengängen und Sprachnachweise (Abs 4 Satz 4 und 5), Aufnahmeverfahren (§ 3 Abs 2 Z 5, § 2 Abs 2a).
 * Diploma Supplement, Mitgliedschaft in der Hochschülerschaft, Matrikelnummer (Abs 9 bis 11).
 * Die Echtheitsprüfung selbst (Abs 5a Satz 1).
 
@@ -142,7 +142,7 @@ def ohneUrkunde : Urkunden where
   auslaendischGleichwertig := .nein
   postsekundaerAbschluss := false
 
-/-- Befund: Jede der Urkunden Z 1, 2, 4 genügt für die Reife. Dass sie ohne Urkunde und ohne ausländisches Zeugnis fehlt, zeigt nur `reife_beispiele`. -/
+/-- Ausgewiesen (folgt aus der Definition `universitaetsreife`): Jede der Urkunden Z 1, 2, 4 genügt für die Reife. Dass sie ohne Urkunde und ohne ausländisches Zeugnis fehlt, zeigt nur `reife_beispiele`. -/
 theorem reife_ja (u : Urkunden) (h : (u.reifezeugnis || u.studienberechtigung || u.postsekundaerAbschluss) = true) :
     universitaetsreife u = .ja := by
   simp [universitaetsreife, h, Wertung.ofBool, Wertung.oder]
@@ -153,7 +153,7 @@ theorem reife_beispiele :
     universitaetsreife { ohneUrkunde with auslaendischGleichwertig := .offen } = .offen ∧
     universitaetsreife { ohneUrkunde with auslaendischGleichwertig := .ja } = .ja := by decide
 
-/-- Befund: Steht die Reife fest, ist der Zugang gegeben, gleich wie die Wertung der beruflichen Qualifikation ausfällt
+/-- Ausgewiesen (erster Zweig der Definition `bachelor`): Steht die Reife fest, ist der Zugang gegeben, gleich wie die Wertung der beruflichen Qualifikation ausfällt
     (feststehend schlägt offen), und es gibt keine Zusatzprüfungen. -/
 theorem bachelor_reife_ja (b : Wertung) (z : Bool) : bachelor .ja b z = .ohneAuflage := by
   cases b <;> rfl
@@ -236,7 +236,7 @@ def master (fhBachelor : Wertung) (alt : MasterZugang) : MasterZugang :=
   | .offen, .ohneAuflage => .ohneAuflage
   | .offen, _ => .offen
 
-/-- Befund: Ein abgeschlossener facheinschlägiger Fachhochschul-Bachelor genügt, ohne dass das andere Studium eine Rolle spielt. -/
+/-- Ausgewiesen (erster Zweig der Definition `master`): Ein abgeschlossener facheinschlägiger Fachhochschul-Bachelor genügt, ohne dass das andere Studium eine Rolle spielt. -/
 theorem master_fh_bachelor_ja (a : MasterZugang) : master .ja a = .ohneAuflage := by
   cases a <;> rfl
 
@@ -282,7 +282,7 @@ theorem zusatz_frist_berufsbegleitend :
     innerhalbHoechstfrist true true 3 = true ∧ innerhalbHoechstfrist true true 4 = false ∧
     innerhalbHoechstfrist true false 3 = false ∧ innerhalbHoechstfrist false true 3 = false := by decide
 
-/-- Satz (`zusatz_frist_hoechstens_drittes_semester`): Für jede Eingabe liegt das letzte Semester der Höchstfrist zwischen zwei und drei: Die Verlängerung
+/-- Ausgewiesen (liest die beiden Werte von `letztesSemester` zurück) (`zusatz_frist_hoechstens_drittes_semester`): Für jede Eingabe liegt das letzte Semester der Höchstfrist zwischen zwei und drei: Die Verlängerung
     geht nie über das dritte Semester hinaus, und die Höchstfrist der Grundregel reicht bis zum zweiten Semester (eine kürzere Frist des Curriculums ist nicht modelliert). -/
 theorem zusatz_frist_hoechstens_drittes_semester (b v : Bool) :
     2 ≤ letztesSemester b v ∧ letztesSemester b v ≤ 3 := by
@@ -301,7 +301,8 @@ theorem kaution_grenze : kautionZulaessig 50000 = true ∧ kautionZulaessig 5000
 
 /-- § 4 Abs 5a FHG: Die Kaution ist rückzuerstatten, wenn die Überprüfung die Echtheit und Richtigkeit der Unterlagen ergeben hat und die
     Person die Zugangsvoraussetzungen erfüllt. Die Funktion heißt `…Pflicht`: `false` heißt nur, dass diese Pflicht nach Abs 5a nicht
-    besteht, nicht, dass der Erhalter die Kaution behalten dürfte (das sagt die Bestimmung nicht). -/
+    besteht, nicht, dass der Erhalter die Kaution behalten dürfte (das sagt die Bestimmung nicht). `zugangserfuellt` ist die bereits entschiedene
+    Frage (`ja` nach `bachelor`/`master`); bei offenem Zugang (Wertung) ist die Funktion nicht anzuwenden, die Wertung wird hier nicht modelliert. -/
 def rueckerstattungPflicht (echtUndRichtig zugangserfuellt : Bool) : Bool := echtUndRichtig && zugangserfuellt
 
 /-- Beispiele: Nur wenn beides vorliegt, besteht die Pflicht. -/
