@@ -31,7 +31,7 @@ Zitate:
 * **VwGH 2013/09/0136** (ECLI:AT:VWGH:2014:2013090136.X01, 24. 1. 2014), Rechtssatz zu § 1 Abs 2 OFG: Die Anerkennung als
   Opfer der politischen Verfolgung setzt drei Tatsachen voraus, einen Verfolgungsgrund, eine Maßnahme einer Behörde oder
   einen Eingriff der NSDAP und eine hiedurch eingetretene Schädigung in erheblichem Ausmaße, „zwischen diesen drei zwingend
-  notwendigen Voraussetzungen“ muss ein Kausalzusammenhang bestehen. Das Modell trennt Grund (`grund`) und Kausalität
+  notwendigen Voraussetzungen“ muss ein Kausalzusammenhang bestehen. Das Modell trennt Grund (`verfolgung`) und Kausalität
   (`kausal`) so, wie der Satz es verlangt; die Maßnahme einer Behörde ist im Grund enthalten.
 * **VwGH 2009/09/0062** (ECLI:AT:VWGH:2010:2009090062.X01, 25. 3. 2010), Rechtssatz zu § 1 Abs 2 lit c OFG: Kausalität,
   wenn die Verfolgung typischerweise den Erfolg nach sich zieht („adäquate Kausalität“). Dieser Satz geht über den Wortlaut
@@ -52,9 +52,16 @@ Zitate:
   Modell zählt ganze Monate, in denen die MdE mindestens 50 vH betrug (Lesart: Zeiten innerhalb eines Monats werden nicht
   anteilig gezählt).
 
+* **Kampf und Verfolgung sind getrennte Gründe (`verfolgung_ohne_kampf`):** Wer nur nach Abs 2 verfolgt war (etwa aus
+  Gründen der Abstammung) und nicht nach Abs 1 gekämpft hat, ist auch nach zwölf Monaten Haft kein Opfer nach Abs 1
+  lit e; anerkannt ist er nach Abs 2 lit b.
+
 **Annahmen:** (1) Die Monatszahlen sind ganze Monate; (2) die MdE nach § 1 Abs 2 lit c ist der Wert nach dem
 KOVG-Maßstab (§ 7 und § 9 Abs 1 KOVG, siehe `KOVG/Minderung.lean`); (3) Wer die Grundsätze einer Wertung nicht entschieden
-hat, gibt `offen` an, nicht `ja`.
+hat, gibt `offen` an, nicht `ja`. (4) Lesart zu § 1 Abs 1 lit e: Das „hiefür“ des Eingangssatzes (der Schaden ist für den
+Kampf oder Einsatz erlitten) und das „nachweisbar aus politischen Gründen“ der lit e sind in der Wertung `kampf`
+enthalten; lit e fragt die Kausalität `kausal` nicht eigens ab. Bei lit d steht die Kausalität der Gesundheitsschädigung
+(„infolge einer der in lit. c angeführten Ursachen“) daneben in `kausal`.
 
 ## Nicht modelliert
 
@@ -84,9 +91,14 @@ def inZeitraum (d : Grundlagen.Datum) : Bool :=
 structure Tatsachen where
   /-- Datum des Ereignisses (Haft, Verletzung, Maßnahme), für den Zeitraum des § 1 Abs 1 und Abs 2. -/
   ereignis : Grundlagen.Datum
-  /-- § 1 Abs 1 Eingangssatz (Kampf, politisch) und § 1 Abs 2 (Verfolgungsgrund, Maßnahme einer Behörde oder Eingriff
-  der NSDAP): Wertung, weil der Grund nicht über Zahlen festgelegt ist. -/
-  grund : Wertung
+  /-- § 1 Abs 1 Eingangssatz: Kampf mit der Waffe oder rückhaltloser Einsatz in Wort oder Tat für ein freies Österreich,
+  und der Schaden „hiefür“ erlitten (bei lit e: „nachweisbar aus politischen Gründen“ in Haft). Wertung, weil der Grund
+  nicht über Zahlen festgelegt ist. Gilt nur für lit d und e. -/
+  kampf : Wertung
+  /-- § 1 Abs 2 Eingangssatz: Verfolgungsgrund (politische Gründe, NS-Militärjustiz, Abstammung, Religion, Nationalität
+  und die übrigen genannten Gründe) und Maßnahme eines Gerichtes, einer Verwaltungsbehörde oder Eingriff der NSDAP.
+  Wertung. Gilt nur für Abs 2 lit b und c. -/
+  verfolgung : Wertung
   /-- § 1 Abs 1 lit c und d, Abs 2 Kausalität: Gesundheitsschädigung oder Schaden infolge dieses Grundes. Wertung nach
   dem Maßstab in den Rechtssätzen (siehe Rechtsprechung). -/
   kausal : Wertung
@@ -109,21 +121,21 @@ structure Tatsachen where
 def lit1d (t : Tatsachen) : Wertung :=
   if !inZeitraum t.ereignis then .nein
   else if decide (t.monateMde50 < 6) then .nein
-  else und t.grund t.kausal
+  else und t.kampf t.kausal
 
 /-- § 1 Abs 1 lit e OFG: Haft oder Freiheitsbeschränkung. Mindestens zwölf Monate genügen; sechs bis elf Monate nur mit
 schweren Leiden; darunter nicht. -/
 def lit1e (t : Tatsachen) : Wertung :=
   if !inZeitraum t.ereignis then .nein
-  else if decide (12 ≤ t.haftMonate) || decide (12 ≤ t.freiheitsbeschraenkungMonate) then t.grund
-  else if decide (6 ≤ t.haftMonate) then und t.schwereLeiden t.grund
+  else if decide (12 ≤ t.haftMonate) || decide (12 ≤ t.freiheitsbeschraenkungMonate) then t.kampf
+  else if decide (6 ≤ t.haftMonate) then und t.schwereLeiden t.kampf
   else .nein
 
 /-- § 1 Abs 2 lit b OFG: Freiheitsverlust durch mindestens drei Monate. -/
 def abs2b (t : Tatsachen) : Wertung :=
   if !inZeitraum t.ereignis then .nein
   else if decide (t.freiheitsverlustMonate < 3) then .nein
-  else und t.grund t.kausal
+  else und t.verfolgung t.kausal
 
 /-- § 1 Abs 2 lit c OFG: Gesundheitsschädigung, MdE mindestens 50 vH. Die Stufe kommt aus `KOVG.Minderung.mitumfasst`
 (Lesart, siehe Dateikopf). Ist der Wert keine Stufe, ist die Minderung nicht geregelt: dann `offen`, nie `nein`. -/
@@ -131,7 +143,7 @@ def abs2c (t : Tatsachen) : Wertung :=
   if !inZeitraum t.ereignis then .nein
   else match AustrianLawLean.KOVG.Minderung.mitumfasst t.mdeProzent with
     | none => .offen
-    | some s => if decide (s < 50) then .nein else und t.grund t.kausal
+    | some s => if decide (s < 50) then .nein else und t.verfolgung t.kausal
 
 /-- Anerkennung als Opfer nach den betrachteten Buchstaben (ein Tatbestand genügt): lit d, lit e, Abs 2 lit b, Abs 2 lit c. -/
 def anerkannt (t : Tatsachen) : Wertung :=
@@ -140,9 +152,9 @@ def anerkannt (t : Tatsachen) : Wertung :=
 
 /-! ## Beispiele, Grenzen und Nicht-Leerheit -/
 
-/-- Ein Beispiel, das die Tatbestände erfüllt: Ereignis 1940, Verfolgungsgrund und Kausalität festgestellt. -/
+/-- Ein Beispiel, das die Tatbestände erfüllt: Ereignis 1940, Grund nach Abs 1 und Abs 2 und Kausalität festgestellt. -/
 def beispielGesund : Tatsachen :=
-  { ereignis := ⟨1940, 6, 1⟩, grund := .ja, kausal := .ja, mdeProzent := 60, monateMde50 := 6,
+  { ereignis := ⟨1940, 6, 1⟩, kampf := .ja, verfolgung := .ja, kausal := .ja, mdeProzent := 60, monateMde50 := 6,
     haftMonate := 0, freiheitsbeschraenkungMonate := 0, schwereLeiden := .nein, freiheitsverlustMonate := 0 }
 
 theorem beispiel_anerkannt : anerkannt beispielGesund = .ja := by decide
@@ -197,6 +209,13 @@ theorem schwere_leiden_offen :
 /-- Die Monatsschwelle für lit d: fünf Monate reichen nicht, sechs schon. -/
 theorem lit_d_sechs_monate :
     lit1d { beispielGesund with monateMde50 := 5 } = .nein ∧ lit1d { beispielGesund with monateMde50 := 6 } = .ja := by
+  decide
+
+/-- Kampf und Verfolgung getrennt: Eine Person, die nur nach § 1 Abs 2 verfolgt war (`kampf := .nein`), ist nach zwölf
+Monaten Haft kein Opfer nach § 1 Abs 1 lit e, aber nach § 1 Abs 2 lit b anerkannt. -/
+theorem verfolgung_ohne_kampf :
+    lit1e { beispielGesund with ereignis := ⟨1944, 1, 1⟩, kampf := .nein, haftMonate := 12 } = .nein ∧
+    anerkannt { beispielGesund with ereignis := ⟨1944, 1, 1⟩, kampf := .nein, haftMonate := 12, freiheitsverlustMonate := 12, mdeProzent := 0, monateMde50 := 0 } = .ja := by
   decide
 
 /-- Feststehend außerhalb des Zeitraums: keine Anerkennung nach den betrachteten Buchstaben, egal wie die Wertungen stehen. -/

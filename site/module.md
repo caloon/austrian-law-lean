@@ -1219,7 +1219,7 @@
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
 | [`KOVG/Rente.lean`](AustrianLawLean/KOVG/Rente.lean) | §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat` |
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
-| [`OFG/Anspruch.lean`](AustrianLawLean/OFG/Anspruch.lean) | § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend` |
+| [`OFG/Anspruch.lean`](AustrianLawLean/OFG/Anspruch.lean) | § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend`, `verfolgung_ohne_kampf` |
 | [`OFG/Leistungen.lean`](AustrianLawLean/OFG/Leistungen.lean) | §§ 4, 11 Abs 2 OFG | `ausweis_nach_buchstabe`, `vermutung_ab_75`, `vermutetMde_mono` |
 | [`HOG/Anspruch.lean`](AustrianLawLean/HOG/Anspruch.lean) | § 1 HOG, OGH RS0143764, RS0133504, RS0133915 | `anspruchDemGrunde`, `nachweis_genuegt_ohne_entschaedigung`, `zeitraum_grenzen` |
 | [`HOG/Rente.lean`](AustrianLawLean/HOG/Rente.lean) | § 2 und § 5 Abs 6 HOG | `rund_grenze`, `rente_mono_faktor`, `ruht_nicht_bei_hausarrest` |
