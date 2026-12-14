@@ -65,7 +65,7 @@ sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe 
 
 **Dieselben Fragen, unabhängig gefunden.** Am Vormittag des ersten Tages standen im Register von Offenes Recht drei Befunde, alle der Art
 „Mehrdeutigkeit“ und alle zur Kalenderrechnung: einer zu einer Frist, zwei zum Zeitpunkt einer Zustellung (zu § 10 ZustG schreibt Offenes Recht
-selbst: „eine Zustellfiktion, keine Frist“). Befund 4 bis 8 (ebenfalls Mehrdeutigkeit, am 10. 12. 2026 eingestellt) haben wir einzeln gegen
+selbst: „eine Zustellfiktion, keine Frist“). Befund 4 bis 13 (ebenfalls Mehrdeutigkeit, bis 14. 12. 2026 eingestellt) haben wir einzeln gegen
 RIS, Rechtsprechung und Materialien geprüft; die Behauptungen eines Dritten haben wir nicht übernommen, die Ergebnisse stehen in den Modulen:
 
 - [§ 26 Abs 2 ZustG](https://offenesrecht.at/#/code/befund/2): Zählt der Samstag beim „dritten Werktag“ mit? Die Frage steht hier
@@ -102,8 +102,30 @@ RIS, Rechtsprechung und Materialien geprüft; die Behauptungen eines Dritten hab
   erst am Tag danach? Echte Mehrdeutigkeit: Die Lesarten in `ZustG.OeffentlicheBekanntmachung` unterscheiden sich immer um genau einen
   Tag (`lesarten_weichen_ab`), und das schlägt auf Folgefristen durch (`folgefrist_verschieden`), außer das Ende liegt auf einem
   freien Tag (`folgefrist_gleich_am_wochenende`). Eine Entscheidung zu dieser Frage fand sich im RIS nicht.
+- [§ 50 Abs 2 StGB](https://offenesrecht.at/#/code/befund/9): Reicht „In den Fällen der Z 1 bis 2“ (Absehen von der Bewährungshilfe) auch
+  bis Z 2a (Sexualdelikte)? Keine echte Mehrdeutigkeit mehr, geklärt durch OGH 11 Os 154/17g (Nichtigkeitsbeschwerde zur Wahrung des Gesetzes,
+  30. 1. 2018): Für Z 2a sieht das Gesetz kein Absehen vor, anders als bei Z 1 und Z 2; die Materialien zum 2. Gewaltschutzgesetz sprechen von
+  „obligatorisch anzuordnender Bewährungshilfe“. `StGB.Bewaehrungshilfe` führt die Gegenlesart nur als Gegenprobe
+  (`StGB.Bewaehrungshilfe.lesarten_weichen_ab_gdw`, `StGB.Bewaehrungshilfe.ogh_z2a_zwingend`).
+- [§ 219 Abs 1 ABGB](https://offenesrecht.at/#/code/befund/10): Sind die beiden Ausschlussgründe (Abbaubetrieb, gewerbliche Nutzung) Alternativen
+  oder müssen beide vorliegen? Im Wortlaut offen. Bis 30. 6. 2001 stand dort „und“ (§ 230d ABGB), das Kindschaftsrechts-Änderungsgesetz 2001 machte
+  „oder“ daraus, ohne dass die Erläuterungen die Änderung erwähnen; sie nennen die Ausnahmen „weiterhin“. Das spricht für die kumulative
+  Lesart (`ABGB.MuendelsichereLiegenschaften.kumulativ_wie_fassung_bis_2001`); eine Entscheidung fand sich nicht. Ein Vergleich mit § 218 stützt sie nur
+  beim Abbaubetrieb (`ABGB.MuendelsichereLiegenschaften.alternativ_widerspricht_218`), nicht bei der gewerblichen Nutzung.
+- [§ 345 ABGB](https://offenesrecht.at/#/code/befund/11): Sind Eindringen, heimliches Einschleichen und Verwandeln Alternativen oder alle
+  zugleich nötig? Im Wortlaut offen, einseitig belegt: § 1464 ABGB führt Gewalt oder List, heimliches Einschleichen und bittweisen Besitz mit „oder“
+  (`ABGB.UnechterBesitz.alternativ_wie_1464`), und die Lehre liest vier Varianten; eine Entscheidung zur Satzstruktur fand sich nicht (nur zur Redlichkeit
+  des unechten Besitzers).
+- [§ 413 ABGB](https://offenesrecht.at/#/code/befund/12): Braucht die Befestigung des eigenen Ufers die Erlaubnis, die § 413 für ähnliche Anlagen verlangt?
+  Keine echte Mehrdeutigkeit mehr, geklärt durch OGH 1 Ob 31/79 (SZ 53/11): § 41 Abs 3 WRG ergänzt § 413 und lässt die Ufersicherung ohne Bewilligung zu; „Anlage“ erfasst auch die Entfernung
+  (1 Ob 13/84). Die Folgerung „Befestigung braucht keine Erlaubnis“ ist unsere, kein wörtlicher Rechtssatz; auf Strecken mit Schiff- oder Floßfahrt gilt Abs 3 nicht
+  (`ABGB.Uferbefestigung.rechtsprechung_wie_wrg41abs3`, `ABGB.Uferbefestigung.schiffbar_nicht_erfasst`).
+- [§ 1468 ABGB](https://offenesrecht.at/#/code/befund/13): Gilt die dreißigjährige Ersitzungsfrist bei ordentlichen öffentlichen Büchern nur,
+  wenn die Erwerbung aus den Akten zu erweisen ist, oder auch ohne Eintrag auf den Namen des Ausübenden? Im Wortlaut offen; die Anwendung durch den OGH (8 Ob 645/93, RS0045838: bei
+  Ersitzung gegen das Grundbuch) ist nur mit der zweiten Lesart vereinbar, ausgelegt hat ihn der OGH aber nicht, und § 1470 ist parallel gebaut
+  (`ABGB.ErsitzungDreissigJahre.zweiAlternativen_wie_1470`).
 
-Dass beide Projekte zuerst an der Kalenderrechnung hängen bleiben (auch Befund 5 bis 8 sind Frist- und Zählfragen), ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
+Dass beide Projekte zuerst an der Kalenderrechnung hängen bleiben (auch Befund 5 bis 8 sind Frist- und Zählfragen; Befund 9 bis 13 sind dagegen Fragen nach „und“ und „oder“), ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
 Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, #41, #141, #146, #181, #400).
 
 **Was wir mitnehmen können.**
@@ -112,8 +134,8 @@ Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, 
    (Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Zirkelverweis, Schwellensprung) als Lean-Aussagen.
    Widerspruch, Lücke und Leerlauf haben dieselbe Form wie im Basismodul von Offenes Recht, Redundanz ist gleichwertig
    (`redundanz_iff_basis`); die übrigen sind eigene Definitionen.
-   `Befunde.Register` führt sechzehn bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
-   „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Acht Einträge verweisen auf die Befunde von
+   `Befunde.Register` führt einundzwanzig bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
+   „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Dreizehn Einträge verweisen auf die Befunde von
    Offenes Recht.
 2. **Ein Schlüssel je Stelle im RIS.** Trägt jede Definition die Dokumentnummer und die Stelle (Absatz, Ziffer), lässt sich die
    Abdeckung je Paragraph maschinell zählen (siehe Punkt 4 unten). Unsere Docstrings nennen die Stelle, aber nicht in
