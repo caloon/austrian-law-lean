@@ -3,6 +3,9 @@ import AustrianLawLean.ZustG.Uebersendung
 import AustrianLawLean.ZustG.OeffentlicheBekanntmachung
 import AustrianLawLean.StGB.Ersatzfreiheitsstrafe
 import AustrianLawLean.StGB.Erschwerungsgruende
+import AustrianLawLean.StGB.Bewaehrungshilfe
+import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
+import AustrianLawLean.ABGB.Uferbefestigung
 
 /-!
 # Fragen: Befunde und Register, Zustellung durch Übersendung, weitere Mehrdeutigkeiten
@@ -25,11 +28,11 @@ theorem frage_ein_fall_genuegt :
   Befunde.Register.befund_vignette
 
 /-- **Frage:** Was heißt es, dass ein Befund im Register formal belegt ist: Ist er belegt, wenn die Aussage in der Form seiner Art bewiesen ist?
-    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der sechzehn Einträge des Registers trägt den Beweis seiner Aussage (elf Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
-    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; acht Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
+    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der einundzwanzig Einträge des Registers trägt den Beweis seiner Aussage (sechzehn Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
+    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; dreizehn Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
 theorem frage_formal_belegt :
-    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 16 ∧
-    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 8 :=
+    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 21 ∧
+    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 13 :=
   ⟨Befunde.Register.register_belegt, Befunde.Register.register_laenge, Befunde.Register.register_offenes_recht.1⟩
 
 open Grundlagen.Befund Grundlagen.Stufenbau in
@@ -97,6 +100,35 @@ theorem frage_amtstafel :
     zustellung .amTagDanach beispielLage (tagNr 2026 12 7) = .zugestellt (tagNr 2026 12 22) ∧
     beschwerdefristEnde kalender2026 (zugestelltAm .amFristende (tagNr 2026 12 7)) = tagNr 2027 1 18 ∧
     beschwerdefristEnde kalender2026 (zugestelltAm .amTagDanach (tagNr 2026 12 7)) = tagNr 2027 1 19 := by
+  decide
+
+/-! ## Weitere Mehrdeutigkeiten: Bewährungshilfe, Mündelsicherheit, Uferbefestigung -/
+
+open StGB.Bewaehrungshilfe in
+/-- **Frage:** Ein Rechtsbrecher wird nach einer Verurteilung wegen eines Sexualdelikts (§ 50 Abs 2 Z 2a StGB) bedingt entlassen, die Prognose ist günstig. Darf das Gericht von der Bewährungshilfe absehen, weil der Satz nur „in den Fällen der Z 1 bis 2“ ein Absehen vorsieht?
+    **Antwort:** Nein, nach der Rechtsprechung (OGH 11 Os 154/17g, Nichtigkeitsbeschwerde zur Wahrung des Gesetzes): Das Gesetz sieht ein Absehen nur in den Fällen der Z 1 und Z 2 vor, nicht bei Z 2a. Die zweite Lesart (der Satz reicht bis Z 2a) bleibt als Gegenprobe im Modell;
+    keine echte Mehrdeutigkeit mehr. Offenes Recht hat die Frage als Befund 9 gemeldet (`StGB.Bewaehrungshilfe`). -/
+theorem frage_bewaehrungshilfe_sexualdelikt :
+    bewaehrungshilfe rechtsprechung .z2a .ja = .anzuordnen ∧ bewaehrungshilfe .bisZ2a .z2a .ja = .abzusehen ∧
+    bewaehrungshilfe rechtsprechung .z1 .ja = .abzusehen := by
+  decide
+
+open ABGB.MuendelsichereLiegenschaften in
+/-- **Frage:** Ist eine inländische Liegenschaft, die ausschließlich gewerblich genutzt wird und keinen Abbaubetrieb hat, nach § 219 Abs 1 ABGB (Vermögensverwaltung für das Kind) „geeignet“?
+    **Antwort:** Offen: Verbindet „oder“ die beiden Ausschlussgründe als Alternativen, ist sie geeignet; verlangt man beide zugleich (kumulativ), ist sie nicht genannt. Für die kumulative Lesart spricht die Fassung bis 30. Juni 2001 („und“), die Erläuterungen zum Kindschaftsrechts-Änderungsgesetz 2001
+    erwähnen die Änderung nicht; eine Entscheidung fand sich nicht (`ABGB.MuendelsichereLiegenschaften`). Offenes Recht hat die Frage unabhängig gemeldet (Befund 10). -/
+theorem frage_gewerbehalle :
+    eignung .alternativ ⟨true, false, true⟩ = .geeignet ∧ eignung .kumulativ ⟨true, false, true⟩ = .nichtGenannt ∧
+    eignung .kumulativ ⟨true, false, true⟩ = eignungBis2001 ⟨true, false, true⟩ := by
+  decide
+
+open ABGB.Uferbefestigung in
+/-- **Frage:** Braucht ein Grundbesitzer für die Befestigung seines Ufers an einem nicht schiffbaren Gewässer eine Erlaubnis nach § 413 ABGB („Überhaupt“ Anlagen, die ...)?
+    **Antwort:** Nein: Nach OGH 1 Ob 31/79 (SZ 53/11) ist § 41 Abs 3 WRG eine Ergänzung des § 413 und lässt die Ufersicherung ohne Bewilligung zu; die Lesart „nur ähnliche Anlagen“ ist die der Rechtsprechung (Folgerung, kein wörtlicher Rechtssatz), keine echte Mehrdeutigkeit mehr.
+    Auf Strecken mit Schiff- oder Floßfahrt gilt Abs 3 nicht (`ABGB.Uferbefestigung`). Offenes Recht hat die Frage als Befund 12 gemeldet. -/
+theorem frage_uferbefestigung :
+    erlaubnisNoetig .nurAehnliche .uferbefestigung = false ∧ erlaubnisNoetig .auchBefestigung .uferbefestigung = true ∧
+    wrg41Abs3 .nichtSchiffbar = .ohneBewilligungBefugt ∧ wrg41Abs3 .schiffOderFloss = .nichtErfasst := by
   decide
 
 end AustrianLawLean.Fragen.Befunde
