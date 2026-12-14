@@ -832,7 +832,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/GebG/Wettgebuehr.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "wert",
+      "norm": "§ 33 TP 17 Abs 1 GebG",
+      "hinweis": "Richtlinie: einheitlich 2 %; Gesetz: Wetten 5 vH (Z 2 und 3: 2 vH).",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/gebr-2025/rz-435",
@@ -904,7 +910,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/GebG/Eingaben.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "wert",
+      "norm": "§ 14 TP 6 Abs 1 GebG",
+      "hinweis": "Richtlinie: einfache Eingabengebühr 14,30 Euro; Gesetz: 21 Euro ab 1. 7. 2025.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/gebr-2025/rz-536",
@@ -940,7 +952,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/GebG/Reisedokumente.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "wert",
+      "norm": "§ 14 TP 9 GebG",
+      "hinweis": "Richtlinie: Passgebühren vor BGBl. I Nr. 20/2025 (z. B. 75,90 Euro); Gesetz: seit 1. 7. 2025 z. B. 112 Euro für den gewöhnlichen Reisepass.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/invfr-2018/rz-149",
@@ -1048,7 +1066,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/KfzStG/Steuerpflicht.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "regel",
+      "norm": "§ 2 Abs 1 Z 9 KfzStG",
+      "hinweis": "Richtlinie: Befreiung nach CO2-Emissionswert 0 g/km; Gesetz seit 1. 4. 2025 (BGBl. I Nr. 7/2025): „Elektrisch angetriebene Kraftfahrzeuge“ mit höchstens 4 Kilowatt Höchstleistung.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/kfzbstr-2021/rz-1420",
@@ -1228,7 +1252,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "wert",
+      "norm": "§ 22 Abs 1 KStG",
+      "hinweis": "Richtlinie: fixer Steuersatz von 25 %; Gesetz: 23 % ab 2024 (2023: 24 %).",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/kstr-2013/rz-1563",
@@ -1264,7 +1294,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "regel",
+      "norm": "§ 24 Abs 4 Z 3 KStG",
+      "hinweis": "Richtlinie: ermäßigte Mindest-KöSt (500/1 000 Euro); Gesetz: Z 3 aufgehoben durch BGBl. I Nr. 200/2023, einheitlich 5 % eines Viertels des Mindeststammkapitals je Quartal.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/kstr-2013/rz-1567",
@@ -1300,7 +1336,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "regel",
+      "norm": "§ 24 Abs 4 Z 3 KStG",
+      "hinweis": "Richtlinie: Beispiele mit 25 % und 1 750 Euro nach dem ermäßigten Staffelmodell; Gesetz: Z 3 aufgehoben durch BGBl. I Nr. 200/2023.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/kstr-2013/rz-399",
@@ -1948,7 +1990,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/BAO/Saeumnis.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "regel",
+      "norm": "§ 212 Abs 2 BAO",
+      "hinweis": "Richtlinie: Stundungszinsen nur bei Abgabenbeträgen über 750 Euro; Gesetz heute: keine 750-Euro-Grenze, nur Beträge unter 50 Euro werden nicht festgesetzt.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/stiftr-2009/rz-20",
@@ -2056,7 +2104,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/StiftEG/Eingangssteuer.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "regel",
+      "norm": "§ 1 Abs 5 StiftEG",
+      "hinweis": "Richtlinie (zweiter Satz): Schuldenabzug bis zum dreifachen Einheitswert; Gesetz seit 1. 1. 2012: Bewertung nach dem Ersten Teil des BewG.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/stiftr-2009/rz-327",
@@ -2092,7 +2146,13 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/StiftEG/Eingangssteuer.lean"
-    ]
+    ],
+    "ueberholt": {
+      "art": "wert",
+      "norm": "§ 2 Abs 1 StiftEG",
+      "hinweis": "Richtlinie: 2,5 Prozent; Gesetz seit 1. 1. 2026: 3,5 vH.",
+      "geprueft": "2026-12-14"
+    }
   },
   {
     "id": "bmf-findok/umgrstr-2002/rz-1055",

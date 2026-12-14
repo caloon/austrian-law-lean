@@ -12,7 +12,9 @@ Prüfungen (alle offline):
 1. Gruppen (`quellen/richtlinien/gruppen.json`) und Register (`quellen/richtlinien/<gruppe>.json`):
    Pflichtfelder (`id`, `gruppe` in `gruppen.json`, `richtlinie`, `abgerufen` als ISO-Datum nicht in
    der Zukunft, `fassung.gilt_ab`, `hash`, `url` mit dem Host der Gruppe, `wortlaut` oder
-   `wortlaut_ausschnitte`, `status`, `dateien` existieren).
+   `wortlaut_ausschnitte`, `status`, `dateien` existieren). Optional `ueberholt` (Richtlinie hinkt dem
+   Gesetz nach): `art` = `wert` (nur Zahl, Satz oder Betrag veraltet) oder `regel` (Regel selbst geändert),
+   `norm`, `hinweis`, `geprueft` (ISO-Datum).
 2. Alter und Status: Warnung (kein Fehler) ab 180 Tagen seit `abgerufen`; Fehler bei
    `status = geaendert` oder `entfallen`.
 3. Fundstellen in Lean-Dateien ↔ Register: jede Fundstelle `<Kürzel> Rz <Nr>` in
@@ -308,6 +310,22 @@ def _pruefe_register(
                 fehler.append(f"{wo}: status ist {status!r}; Richtlinienstelle muss bearbeitet werden.")
             elif status == "unlesbar":
                 warnungen.append(f"Warnung: {eid or wo}: status ist 'unlesbar' (Abruf prüfen).")
+
+            # ueberholt (optional): Richtlinie hinkt dem geltenden Gesetz nach
+            ueberholt = e.get("ueberholt")
+            if ueberholt is not None:
+                if not isinstance(ueberholt, dict):
+                    fehler.append(f"{wo}: 'ueberholt' muss ein Objekt sein.")
+                else:
+                    if ueberholt.get("art") not in ("wert", "regel"):
+                        fehler.append(f"{wo}: 'ueberholt.art' muss 'wert' oder 'regel' sein.")
+                    for feld in ("norm", "hinweis"):
+                        v = ueberholt.get(feld)
+                        if not isinstance(v, str) or not v.strip():
+                            fehler.append(f"{wo}: 'ueberholt.{feld}' fehlt oder ist leer.")
+                    gp = _parse_iso_datum(ueberholt.get("geprueft"))
+                    if gp is None:
+                        fehler.append(f"{wo}: 'ueberholt.geprueft' fehlt oder ist kein gültiges ISO-Datum.")
 
             # dateien
             dateien = e.get("dateien")

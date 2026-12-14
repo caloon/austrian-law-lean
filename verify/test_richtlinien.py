@@ -814,6 +814,31 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             self.assertEqual(rc2, 1)
             self.assertTrue(any("status ist 'geaendert'" in z for z in zeilen2), zeilen2)
 
+    def test_gate_ueberholt_feld(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp))
+            reg_pfad = repo / "quellen" / "richtlinien" / "bmf-findok.json"
+            daten = json.loads(reg_pfad.read_text(encoding="utf-8"))
+            heute = datetime.date(2026, 12, 13)
+
+            daten[0]["ueberholt"] = {
+                "art": "wert", "norm": "§ 22 Abs 1 KStG", "hinweis": "23 statt 25 Prozent", "geprueft": "2026-12-13",
+            }
+            reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=heute)
+            self.assertEqual(rc, 0, zeilen)
+
+            for kaputt in (
+                {"art": "irgendwas", "norm": "x", "hinweis": "y", "geprueft": "2026-12-13"},
+                {"art": "regel", "norm": "", "hinweis": "y", "geprueft": "2026-12-13"},
+                {"art": "regel", "norm": "x", "hinweis": "y", "geprueft": "gestern"},
+            ):
+                daten[0]["ueberholt"] = kaputt
+                reg_pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+                rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=heute)
+                self.assertEqual(rc, 1, kaputt)
+                self.assertTrue(any("ueberholt" in z for z in zeilen), zeilen)
+
     def test_gate_ratchet_senken_und_aktualisieren(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = self._baue_mini_repo(
@@ -1162,6 +1187,7 @@ class TestRichtlinienWebseite(unittest.TestCase):
         self.assertNotIn("<th>Hash</th>", bmf_md)
         self.assertNotIn("<th>Status</th>", bmf_md)
         self.assertNotIn("seit Abruf nicht erneut geprüft", bmf_md)
+        self.assertIn("(überholt)</span>", bmf_md)
         self.assertNotIn(">aktuell<", bmf_md)
         self.assertIn("https://findok.bmf.gv.at/findok?segmentId=", bmf_md)
         self.assertIn('href="AustrianLawLean/EStG/Wertpapiere.lean"', bmf_md)

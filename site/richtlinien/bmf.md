@@ -15,6 +15,9 @@ Register [`quellen/richtlinien/bmf-findok.json`](quellen/richtlinien/bmf-findok.
 Ein Klick auf das Kürzel der Richtlinie führt zur jeweiligen Unterseite mit Kapitelangaben (Kurztiteln) und
 Fassungsdaten; „Findok“ öffnet die Stelle im Original. Der Hash des Randzahl-Textes (zur Erkennung späterer
 Änderungen) steht im Register und wird mit `tools/richtlinien.py pruefen` online geprüft; die Tabelle zeigt ihn nicht.
+„(überholt)“ hinter der Randzahl heißt: Die Richtlinie hinkt dem geltenden Gesetz nach (Tooltip und Unterseite nennen
+Norm und Unterschied). Das Gesetz bleibt die Grundlage; die Unterseite sagt, ob nur ein Wert (Satz, Betrag) veraltet ist
+oder die Regel selbst geändert wurde.
 
 <!-- RICHTLINIEN bmf-findok -->
 

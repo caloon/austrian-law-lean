@@ -49,6 +49,11 @@ def hash_kurz(hash_wert: str, laenge: int = 12) -> str:
     return wert[:laenge]
 
 
+def _ueberholt_text(ue: dict) -> str:
+    """Kurztext zu `ueberholt` eines Registereintrags: Norm, Hinweis, Prüfdatum."""
+    return f"{ue.get('norm', '')}: {ue.get('hinweis', '')} (geprüft am {ue.get('geprueft', '')})"
+
+
 def status_text(eintrag: dict) -> str:
     """Ehrlicher Hash-Status einer Registerstelle (ohne Lauf von `pruefen` nie ein stilles „aktuell“)."""
     status = str(eintrag.get("status") or "").strip()
@@ -272,6 +277,9 @@ def gruppe_tabelle_html(
             rl_zelle = esc(rl)
         rz_attr = f' title="{esc(kapitel)}"' if kapitel else ""
         rz_zelle = f"<span{rz_attr}>{esc(rz)}</span>"
+        ue = e.get("ueberholt")
+        if ue:
+            rz_zelle += f' <span class="ueberholt" title="{esc(_ueberholt_text(ue))}">(überholt)</span>'
         fassung_zelle = esc(_fassung_kurz(e))
         abgerufen_zelle = esc(str(e["abgerufen"]))
         findok_zelle = f'<a href="{esc(str(e["url"]))}">{esc(quelle_name)}</a>'
@@ -398,6 +406,8 @@ def richtlinie_unterseite_md(gruppe: dict, richtlinie: str, eintraege: list[dict
             f"* **Fundstelle:** {richtlinie} Rz {rz} ([in der {quelle_name} öffnen]({e['url']}))",
             f"* **Fassung:** {f_details}",
             f"* **Abgerufen:** am {e['abgerufen']}",
+            *( [f"* **Überholt ({'nur Wert' if e['ueberholt'].get('art') == 'wert' else 'Regel geändert'}):** "
+                f"{_ueberholt_text(e['ueberholt'])}"] if e.get("ueberholt") else [] ),
             f"* **Lean-Module:** {mod_md}",
             "",
         ])
