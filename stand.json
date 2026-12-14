@@ -68630,6 +68630,528 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1030",
+      "dokumentnummer": "NOR12018759",
+      "hash": "sha256:df8c4eb7d04ea6b494204edda4847c883234b5cdb07f33efad1f5da10858d9fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1031",
+      "dokumentnummer": "NOR12018760",
+      "hash": "sha256:687cd5fe6844fb020edaeb5da40b64efb880c329e39fc8dfd1f683fa8428fa2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1032",
+      "dokumentnummer": "NOR12018761",
+      "hash": "sha256:9273638d4f384efc4f2dceac7240dd28a98e481a1cf33bf1493d5c361fd3ff88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1033",
+      "dokumentnummer": "NOR12018762",
+      "hash": "sha256:8ef8efc6ef72220070795154391516df875c159ad26290478a0647d07fe9e12f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1034",
+      "dokumentnummer": "NOR40193078",
+      "hash": "sha256:b25c3df78605bf70cd1c2d05e35925fa5d770cba9fe6b36f1dfc362624f017fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1035",
+      "dokumentnummer": "NOR12018764",
+      "hash": "sha256:c0ec51cf1048e12758bbc88512db23f34e0142d0f057765c0e43c8b37eea76a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1036",
+      "dokumentnummer": "NOR12018765",
+      "hash": "sha256:cc465c5a5292d9a5e547e44a25630c569aa204e1ff540f47c2bfb08c04237bc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1037",
+      "dokumentnummer": "NOR12018766",
+      "hash": "sha256:807c22247ba105ef4806bd365f84392f5d90037be3ea209d01d2451919860248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1038",
+      "dokumentnummer": "NOR12018767",
+      "hash": "sha256:338472aadda7965ede0d58b4c7a9e20dc3b69f834b4953cd535dafb5c172de10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1039",
+      "dokumentnummer": "NOR12018768",
+      "hash": "sha256:ff418f983f48288d13aa64da3dc1feb9fd6be614a78ede42fc2ebcb0e0527d71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1040",
+      "dokumentnummer": "NOR12018769",
+      "hash": "sha256:1d8510cd3b674b4f6f1f08cef60fe85c366b90cfa0ff2e8374865a34dc1059e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1041",
+      "dokumentnummer": "NOR12018770",
+      "hash": "sha256:7be960b2c769776d5ce763dc76e9648b88684d9225929feb354a663b373335bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1042",
+      "dokumentnummer": "NOR12018771",
+      "hash": "sha256:32da932b8de88f8c7e15d8d567ca1618ac0fdc31cc86316543012ceee0af3564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1043",
+      "dokumentnummer": "NOR12018772",
+      "hash": "sha256:38f2b86b6177e7b53cddc35302efa65e8234bef8e9670914ac687970494bb816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1044",
+      "dokumentnummer": "NOR12018773",
+      "hash": "sha256:f568e27e1d47cc992654df8cdf70da709041228b5b3925c072ec54f17846951e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1045",
+      "dokumentnummer": "NOR12018774",
+      "hash": "sha256:77847fa238f7e111f24cb4db900b8c572d957e875b613ce58197bfa6cde697ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1046",
+      "dokumentnummer": "NOR12018775",
+      "hash": "sha256:fbc9a027656ab4c4e6ecb2cc3025a7ecb499563d3ca5562ead0153dc1f7a395b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1047",
+      "dokumentnummer": "NOR12018776",
+      "hash": "sha256:fc64a969156258e2f127c42c774a5b98c7d68054b3ec26bf9a61aaccc3f8f75d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1048",
+      "dokumentnummer": "NOR12018777",
+      "hash": "sha256:60aeedaca53124a4217adc92a6b9a963364494aed67535949bb242fed7bc6bc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1049",
+      "dokumentnummer": "NOR12018778",
+      "hash": "sha256:05093a6cb06b70a6e1b184eee637fc48f97b34b2346f7fe7143cbd50fd6310cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1050",
+      "dokumentnummer": "NOR12018779",
+      "hash": "sha256:ecc7120d61c335cd4092f994faa1b9defd8420bb9b2bbe602810ef7db1c2d88a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1051",
+      "dokumentnummer": "NOR12018780",
+      "hash": "sha256:0bdf63d123da6dc4695d5db9ea4380f469b37e81871651f2e4f86e2605817127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1052",
+      "dokumentnummer": "NOR12018781",
+      "hash": "sha256:d1ecfd56a91be63615707bfd493170e4535c0c50481d9ccc17885df2b2179e70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1056",
+      "dokumentnummer": "NOR12018785",
+      "hash": "sha256:de8cc804fc0a9d00080c4d4a45fb026b74cd43c4145f9b91959064f4dd9336e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1057",
+      "dokumentnummer": "NOR12018786",
+      "hash": "sha256:9d4655850a979e5d68e43fec9e880311f9ba7ac7954d21e0a1ae90c6e8894765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1058",
+      "dokumentnummer": "NOR12018787",
+      "hash": "sha256:6f25149db3b7b12a727862b70ea157889be880c970467046602265bd836165ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1059",
+      "dokumentnummer": "NOR12018788",
+      "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ],
+      "notiz": "aufgehoben durch § 33 Z 7 BGBl. Nr. 140/1979 (im RIS ab 1979-10-01 nur die Anmerkung, die als RIS-Anmerkung kein Normtext ist; daher der Hash des leeren Textes); nur zitiert, nicht modelliert",
+      "ausser_kraft": "1979-09-30"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1060",
+      "dokumentnummer": "NOR12018789",
+      "hash": "sha256:bb9e4f6a571598619bd4b7e3a458ede49d63a87cdaad474f884a7d3aa8ca8d22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1061",
+      "dokumentnummer": "NOR12018790",
+      "hash": "sha256:3dcd87ae7a826f562d72a0c95c0a861f0e6a54d89352a96b8ba45ccdadf6bace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1063",
+      "dokumentnummer": "NOR12018792",
+      "hash": "sha256:b0b00b6794a1299bb245d6a297e28a532b849051264ef416cb587a805ba1517b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1063a",
+      "dokumentnummer": "NOR40070126",
+      "hash": "sha256:08dbbedbccc2264ff164e04dd274d9caabf2cb0e8cab81492f5ec1318a58ca9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1063b",
+      "dokumentnummer": "NOR40070127",
+      "hash": "sha256:7c1f6b967bb770bf47126d42da25f7aff9aec24caaf052178b946f79e71d671c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1064",
+      "dokumentnummer": "NOR12018793",
+      "hash": "sha256:f6f1b12ae10ed5dbf5736180780a9b37a3d541f3b89895f900fe5a1eedc44a0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1065",
+      "dokumentnummer": "NOR12018794",
+      "hash": "sha256:0e70fbca361d3855efaa9300810be8bbf7af080d9b99f9e8b0d6b2ef1632236e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1066",
+      "dokumentnummer": "NOR12018795",
+      "hash": "sha256:ffcdb23337a779ee855d889a2fe86986f5bbfb410947d8565b931952fa3599dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1067",
+      "dokumentnummer": "NOR12018796",
+      "hash": "sha256:8e78b47f9f2d42d0caeef7ae241355467ea6ef4f430bd530d6798e312a51e919",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1068",
+      "dokumentnummer": "NOR12018797",
+      "hash": "sha256:944d0b91859591303e242fe5010643a08b793749d0bce316dcc1c859135b75ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1069",
+      "dokumentnummer": "NOR12018798",
+      "hash": "sha256:a7a8cedbbc1b092af52d3196486b3185ab623b4253b6799fa807b4f0f235c65b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1070",
+      "dokumentnummer": "NOR12018799",
+      "hash": "sha256:8f0ce726fbd709c2b352ff743a32427ccdcab58b43df6d66afa6ddf9745c9b2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1071",
+      "dokumentnummer": "NOR12018800",
+      "hash": "sha256:d4fbdd1383f72bce69a9fb632f8c455b197dade98e983bf5b302aaf8979e0846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
@@ -82537,6 +83059,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Bevollmaechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1030",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1031",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1032",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1033",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1034",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VollmachtVermutung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1035",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1036",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1037",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1038",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1039",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1040",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GeschaeftsfuehrungOhneAuftrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1041",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1042",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1043",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1044",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerwendungAufopferung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1045",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1046",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1047",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1048",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1049",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1050",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1051",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1052",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Tausch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1056",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1057",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1058",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1059",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1060",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPreis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1061",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1063",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1063a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1063b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1064",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1065",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1066",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1067",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KaufPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1068",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1069",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1070",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1071",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wiederkauf.lean"
       ]
     }
   ],
