@@ -1,4 +1,4 @@
-# Abdeckung der großen Gesetze: ABGB, StGB, AVG, ZustG, KSchG
+# Abdeckung der großen, wichtigen Gesetze (zuerst ABGB, StGB, AVG, ZustG, KSchG)
 
 *Inoffiziell, keine Rechtsauskunft.* Stand: 14. Dezember 2026. Entscheidung des Maintainers: Die Abdeckung der Gesetze, auf die „von außen“ geschaut wird, soll drastisch steigen, zuerst beim ABGB.
 
@@ -14,13 +14,13 @@
 
 Das ABGB ist nach Teilen ungleich abgedeckt (Paragraphen im Modell, Stand 14. 12. 2026): Personenrecht §§ 1 bis 284: 61, Sachenrecht §§ 285 bis 530: 42, Erbrecht §§ 531 bis 824: 86, Gemeinschaft des Eigentums §§ 825 bis 858: 12, Vertragsrecht §§ 859 bis 1292: nur 28, Schadenersatz §§ 1293 bis 1341: 14, Gemeinsame Bestimmungen §§ 1342 bis 1503: 19. Das Vertragsrecht ist die größte Lücke.
 
-Zum Vergleich hat die Plattform offenesrecht.at (Bereich „Law as Code“) dieselben fünf Gesetze weit tiefer codiert (ABGB 1 286 von 1 380 Paragraphen, StGB und ZustG vollständig; „ok“ heißt dort nur, dass der Code kompiliert). Wir wählen weiter Qualität vor Menge: Jede Norm wird am RIS-Text gelesen, jede rechtliche Aussage belegt (Wortvergleich, Rechtssatz), Unklarheiten als Lesarten ausgewiesen. Ziel ist, bei diesen fünf Gesetzen jeden Paragraphen mindestens zu **erfassen**, das heißt: Wortlaut zitiert, Aussage im Modell oder ausdrücklich als nicht modelliert begründet.
+Die fünf Gesetze sind der Anfang, nicht die Grenze: Das Projekt deckt bereits mehr als 600 Gesetze teilweise ab, und die Auswahl richtet sich nach Bedeutung und Nutzen, nicht nach anderen Projekten. Weitere große Gesetze (etwa BAO, EStG, UStG, UGB, ZPO, ASVG, B-VG, MRG) kommen nach demselben Muster dazu. Wir wählen weiter Qualität vor Menge: Jede Norm wird am RIS-Text gelesen, jede rechtliche Aussage belegt (Wortvergleich, Rechtssatz), Unklarheiten als Lesarten ausgewiesen. Ziel ist, bei den hervorgehobenen Gesetzen jeden Paragraphen mindestens zu **erfassen**, das heißt: Wortlaut zitiert, Aussage im Modell oder ausdrücklich als nicht modelliert begründet.
 
 ## 1. Webseite: wo die erfassten Regeln breit sichtbar werden
 
 Empfehlung: ein Einstieg **„Gesetze“** (ein Wort im Menü) mit je einer Seite pro Gesetz und Unterseiten je Teil oder Hauptstück:
 
-* **Gesetze (Übersicht):** fünf große Karten (ABGB, StGB, AVG, ZustG, KSchG) mit Anteil im Modell, wie bei „Richtlinien“; später weitere Gesetze.
+* **Gesetze (Übersicht):** oben große Karten für die hervorgehobenen, wichtigen Gesetze (anfangs ABGB, StGB, AVG, ZustG, KSchG) mit Anteil im Modell, darunter eine Tabelle aller Gesetze, die im Modell vorkommen. Die Liste der Gesetze mit Detailseite steht in einer Datei; ein weiteres Gesetz aufzunehmen heißt Eintrag plus einmaliges Abholen der Gliederung, ohne Codeänderung.
 * **Seite je Gesetz** (z. B. ABGB): Gliederung nach Teilen und Hauptstücken des Gesetzes, je Eintrag ein Farbbalken mit dem Anteil der erfassten Paragraphen, dazu der Gesamtanteil und der Link ins RIS.
 * **Unterseite je Hauptstück:** Tabelle aller Paragraphen: Nummer, Überschrift, Status (modelliert / zitiert / nicht erfasst), Link zum Lean-Modul und zur API-Dokumentation, Link ins RIS, Hinweis auf Fragen, Fälle, Spannungen und Befunde, die den Paragraphen berühren. Die Seiten bleiben unter den 60 KB (AGENTS.md 3b); bei großen Hauptstücken wird in Unterseiten geteilt.
 * **Karte:** Ein Klick auf ein Gesetz führt zur Seite des Gesetzes (für die fünf Gesetze) statt nur zum Info-Feld.
