@@ -1640,3 +1640,9 @@ import AustrianLawLean.ABGB.Tausch
 import AustrianLawLean.ABGB.VerwendungAufopferung
 import AustrianLawLean.ABGB.VollmachtVermutung
 import AustrianLawLean.ABGB.Wiederkauf
+import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.Fragen.Buschenschank
+import AustrianLawLean.KtnBuG.Ausschank
+import AustrianLawLean.NOeBuG.Ausschank
+import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.WrBuG.Ausschank
