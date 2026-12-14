@@ -314,26 +314,29 @@ def strafausgang (rahmen : Strafrahmen) (tat gericht : Wertung) : Strafausgang :
 /-- § 6 Abs 4 WEviG: Mutwillige Berichtigungsanträge (Tatbestand „offensichtlich mutwillig“ ist eine Wertung). -/
 def strafeMutwillig (mutwillig gericht : Wertung) : Strafausgang := strafausgang rahmenAntrag mutwillig gericht
 
-/-- § 6 Abs 5 WEviG: Wissentlich unwahre Angaben im Wähleranlageblatt (die Wissentlichkeit ist hier eine
-    feststehende Tatsache). -/
-def strafeUnwahreAngabe (wissentlichUnwahr : Bool) (gericht : Wertung) : Strafausgang :=
-  strafausgang rahmenAntrag (Wertung.ofBool wissentlichUnwahr) gericht
+/-- § 6 Abs 5 WEviG: Wissentlich unwahre Angaben im Wähleranlageblatt (ob die Angabe wissentlich unwahr war, ist eine
+    Wertung und kann offen sein). -/
+def strafeUnwahreAngabe (wissentlichUnwahr gericht : Wertung) : Strafausgang :=
+  strafausgang rahmenAntrag wissentlichUnwahr gericht
 
-/-- § 4 Abs 4 WEviG: Zweckwidrige Verwendung von Daten des ZeWaeR (feststehende Tatsache). -/
-def strafeZeWaeR (zweckwidrigVerwendet : Bool) (gericht : Wertung) : Strafausgang :=
-  strafausgang rahmenZeWaeR (Wertung.ofBool zweckwidrigVerwendet) gericht
+/-- § 4 Abs 4 WEviG: Zweckwidrige Verwendung von Daten des ZeWaeR (ob die Verwendung durch einen Bundesgesetz
+    festgelegten Zweck gedeckt ist, ist eine Wertung und kann offen sein). -/
+def strafeZeWaeR (zweckwidrigVerwendet gericht : Wertung) : Strafausgang :=
+  strafausgang rahmenZeWaeR zweckwidrigVerwendet gericht
 
 /-- Jeder Ausgang jeder Entscheidungsfunktion wird erreicht (Nicht-Leerheit). -/
 example :
     strafeMutwillig .ja .nein = .verwaltungsstrafe ⟨21800, 2⟩ ∧ strafeMutwillig .nein .ja = .keinTatbestand ∧
     strafeMutwillig .ja .ja = .gerichtlichZuBestrafen ∧ strafeMutwillig .offen .nein = .offen ∧
     strafeMutwillig .ja .offen = .offen ∧
-    strafeUnwahreAngabe true .nein = .verwaltungsstrafe ⟨21800, 2⟩ ∧
-    strafeUnwahreAngabe true .ja = .gerichtlichZuBestrafen ∧
-    strafeUnwahreAngabe false .offen = .keinTatbestand ∧
-    strafeZeWaeR true .nein = .verwaltungsstrafe ⟨2500000, 6⟩ ∧
-    strafeZeWaeR true .ja = .gerichtlichZuBestrafen ∧
-    strafeZeWaeR false .nein = .keinTatbestand := by
+    strafeUnwahreAngabe .ja .nein = .verwaltungsstrafe ⟨21800, 2⟩ ∧
+    strafeUnwahreAngabe .ja .ja = .gerichtlichZuBestrafen ∧
+    strafeUnwahreAngabe .nein .offen = .keinTatbestand ∧
+    strafeUnwahreAngabe .ja .offen = .offen ∧
+    strafeZeWaeR .ja .nein = .verwaltungsstrafe ⟨2500000, 6⟩ ∧
+    strafeZeWaeR .ja .ja = .gerichtlichZuBestrafen ∧
+    strafeZeWaeR .nein .nein = .keinTatbestand ∧
+    strafeZeWaeR .ja .offen = .offen := by
   decide
 
 /-- Der Strafrahmen für Berichtigungsanträge und das Wähleranlageblatt ist 218 Euro und zwei Wochen; der für die

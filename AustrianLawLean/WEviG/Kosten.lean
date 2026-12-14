@@ -38,7 +38,7 @@ Anpassungen.
 ## Rechtsprechung
 
 Abgefragt (12. 12. 2026): `ris.py judikatur "WählerevidenzG 2018 §2"` bei VfGH, VwGH, BVwG und LVwG (nur ein
-Rechtssatz des VfGH, zu §§ 1, 2). Zu § 14 WEviG 2018 gibt es im RIS keine Entscheidung (Volltextsuche
+Rechtssatz des VfGH, zu §§ 1, 2). Zu § 14 WEviG 2018 fand sich mit diesen Abfragen keine Entscheidung (Volltextsuche
 „Wählerevidenz Berichtigungsantrag“ beim VfGH: 3 Rechtssätze, keiner zu den Kosten). Keine Rechtsprechung
 zu § 14 gefunden.
 
@@ -55,7 +55,9 @@ zu § 14 gefunden.
   Beispiel).
 * **Zwei Jahre (`anweisungsfrist_beispiel`):** Die Pauschale für das Jahr `J` ist spätestens bis zum Ablauf
   des 31. Dezember des Jahres `J + 1` anzuweisen (§ 14 Abs 3 Satz 1; Abs 1 nennt den 31. Dezember des Vorjahres
-  als Zeitpunkt), bei einem freien Tag am Fristende der nächste Werktag.
+  als Zeitpunkt). Bewiesen sind nur die Beispiele für 2025 und 2026 (beide Fristenden Werktage, keine Verschiebung);
+  die Verschiebung bei einem freien Tag am Fristende ist die allgemeine Regel des § 33 Abs 2 AVG, hier nicht
+  eigens gezeigt.
 
 ## Lesarten und Annahmen
 
@@ -63,8 +65,8 @@ zu § 14 gefunden.
   dieses Jahres in Geltung gewesene Vergütungssatz“. Das Modell versteht „dieses Jahres“ als das Kalenderjahr,
   für das die Pauschale gezahlt wird. Dann gilt für 2023 der Satz von 49 Cent, obwohl er erst ab 1. April 2023
   gilt. Der Wortlaut sagt nicht ausdrücklich, ob „dieses Jahres“ das Jahr der Erfassung (31. Dezember des
-  Vorjahres) oder das der Zahlung meint; das ist eine **Lesart**, keine Entscheidung. Eine Rechtsprechung dazu gibt
-  es nicht (Abfrage oben).
+  Vorjahres) oder das der Zahlung meint; das ist eine **Lesart**, keine Entscheidung. Mit den Abfragen oben
+  fand sich dazu keine Rechtsprechung.
 * **Indexrechnung (Abs 2):** Das Modell enthält die Schwellenregel und die Rundung, nicht die Indexzahlen des
   Verbraucherpreisindex 2015 und nicht die Kundmachungen. Es rechnet den neuen Satz als
   `Satz in Abs 1 × aktuelle Indexzahl / Indexzahl Jänner 2018`, kaufmännisch auf ganze Cent gerundet

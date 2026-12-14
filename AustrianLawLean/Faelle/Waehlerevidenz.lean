@@ -58,6 +58,7 @@ open WEviG Eintragung Berichtigung Kosten
 /-- Mira im Inland: Februar 2024 noch nicht, Februar 2025 ja, auch mit Auskunftssperre. -/
 theorem mira_inland :
     eintragbarImInland musterPerson ⟨2024, 2, 2⟩ = false ∧
+    eintragbarImInland musterPerson ⟨2024, 6, 1⟩ = false ∧
     eintragbarImInland musterPerson ⟨2025, 2, 2⟩ = true ∧
     eintragbarImInland { musterPerson with melderechtlicheAuskunftssperre := false } ⟨2025, 2, 2⟩ = true := by
   decide

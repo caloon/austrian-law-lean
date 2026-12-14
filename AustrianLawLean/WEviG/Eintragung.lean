@@ -87,7 +87,7 @@ davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
 * **Zehn Jahre (`erklaerungsfrist_zehn_jahre`, `streichung_nach_fristablauf`):** Die Frist für die Erklärung
   endet mit dem Ablauf des Tages, der dem Tag der Eintragung nach zehn Jahren entspricht
   (§ 32 Abs 2 AVG, nach § 13 Abs 1 WEviG), und rückt nach § 33 Abs 2 AVG über Wochenenden und Feiertage. Die
-  Information drei Monate vor der Streichung ist ein Datumsvergleich (`information_grenze`): am letzten
+  Information drei Monate vor der Streichung ist ein Datumsvergleich (`erklaerungsfrist_beispiel`): am letzten
   rechtzeitigen Tag eine Monatsfrist von drei Monaten, einen Tag später nicht mehr.
 
 ## Lesarten und Annahmen
@@ -413,7 +413,7 @@ theorem geburtsort_vor_ehegatte (g h : Nat) :
   have hne : (Lebensbeziehung.geburtsort == Lebensbeziehung.ehegatte) = false := by decide
   simp [eintragungsort, Lebensbeziehung.reihenfolge, List.lookup, hne]
 
-/-- Die Reihenfolge des § 3 Abs 2 für jedes benachbarte Paar (Z 1 bis 7): Liegen die frühere und die spätere
+/-- Die Reihenfolge des § 3 Abs 2 für die benachbarten Paare Z 2/Z 3 bis Z 6/Z 7 und Z 7 allein (Z 1/Z 2 steht in `geburtsort_vor_ehegatte`): Liegen die frühere und die spätere
     Lebensbeziehung beide vor, gilt die frühere, in jeder Reihenfolge im Antrag. -/
 theorem reihenfolge_benachbart :
     eintragungsort ⟨none, none, none, [(.ehegatte, 2), (.verwandte, 3)]⟩ = some (2, .beziehung .ehegatte) ∧
