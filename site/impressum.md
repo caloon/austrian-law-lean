@@ -20,7 +20,7 @@ Angaben nach § 25 Mediengesetz:
 | **Wohnort** | Wien, Österreich |
 | **Kontakt** | [harald@schil.ly](mailto:harald@schil.ly) |
 | **Inhalt** | Offenes, nicht kommerzielles Gemeinschaftsprojekt: österreichisches Recht als Programm in Lean 4, mit bewiesenen Sätzen, Beispielen und Befunden. |
-| **Grundlegende Richtung** | Information über die Formalisierung von Rechtsvorschriften, unabhängig von Parteien, Behörden und Interessenvertretungen. |
+| **Grundlegende Richtung** | Information über die Formalisierung von Rechtsvorschriften in Österreich, unabhängig von Parteien, Behörden und Interessenvertretungen. |
 
 Fehler im Modell oder im Text bitte als [Issue auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues)
 oder per E-Mail melden.
