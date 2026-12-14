@@ -89,6 +89,7 @@ Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen geg
 - [Befunde](https://dev.harald.schil.ly/austrian-law-lean/befunde.html): was die Formalisierung über das Recht zeigt
 - [Spannungen](https://dev.harald.schil.ly/austrian-law-lean/spannungen.html): wo Wortlaut, Rechtsprechung und Materialien auseinandergehen
 - [Fehler](https://dev.harald.schil.ly/austrian-law-lean/fehler.html): mutmaßliche Fehler im geltenden Gesetz (Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten), je Fund mit Wortlaut und Beleg
+- [Richtlinien](https://dev.harald.schil.ly/austrian-law-lean/richtlinien.html): Verwaltungsrichtlinien (erste Gruppe: BMF-Findok) als eigene Ebene getrennt vom Gesetz, mit Fassung, Abrufdatum und Hash
 - [Diagramme / Abläufe](https://dev.harald.schil.ly/austrian-law-lean/diagramme/ablaeufe.html): die Pflichten-Schablone (Frist, Ereignisse, erfüllt, verletzt oder offen) und ihr Export als Diagramm (DOT, SVG), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung
 - [Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html), [Fälle](https://dev.harald.schil.ly/austrian-law-lean/faelle.html) und [Prüfungen](https://dev.harald.schil.ly/austrian-law-lean/pruefungen.html) von Dokumenten
 - [Plan](https://dev.harald.schil.ly/austrian-law-lean/plan.html), [API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4), [Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz)
@@ -169,6 +170,10 @@ Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wi
 - **Zitierte Gesetzestexte**: Quelle Rechtsinformationssystem des Bundes (RIS), <https://www.ris.bka.gv.at>,
   Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Die OGD-Daten des RIS sind nicht die
   authentische Fassung. Gesetzestexte selbst sind nach § 7 UrhG frei, die Zitate sind teilweise gekürzt.
+- **Verwaltungsrichtlinien (BMF-Findok)**: Quelle: Bundesministerium für Finanzen, Findok (<https://findok.bmf.gv.at/>),
+  Lizenz [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) laut Datensatz „Finanzdokumentation (Findok)“ auf
+  [data.gv.at](https://www.data.gv.at/katalog/dataset/0a05c52d-f896-4eaf-a475-b914ab29c33a); Auslegungsbehelfe ohne
+  Bindungswirkung für Gerichte (Übersicht: [Richtlinien](https://dev.harald.schil.ly/austrian-law-lean/richtlinien.html)).
 
 ## Links: Österreich
 

@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "verify"))
 import richtlinien  # noqa: E402
 import richtlinien_findok as findok  # noqa: E402
 import richtlinien_gate  # noqa: E402
+import richtlinien_seite  # noqa: E402
 import zitate  # noqa: E402
 
 
@@ -914,6 +915,262 @@ class TestZitateRichtlinienOffline(unittest.TestCase):
                 fehler = zitate.pruefen(falsch_datei, quellen_dir=qdir)
             self.assertEqual(fehler, 1)
             self.assertIn("nicht im RIS-Text gefunden", out.getvalue())
+
+
+class TestRichtlinienWebseite(unittest.TestCase):
+    def _baue_mini_web_repo(
+        self,
+        basis: Path,
+        *,
+        gruppen: list[dict] | None = None,
+        register_nach_gruppe: dict[str, list[dict]] | None = None,
+        gruppen_md: dict[str, str] | None = None,
+        lean_dateien: list[str] | None = None,
+    ) -> Path:
+        (basis / "quellen" / "richtlinien").mkdir(parents=True, exist_ok=True)
+        (basis / "site" / "richtlinien").mkdir(parents=True, exist_ok=True)
+        for df in (lean_dateien if lean_dateien is not None else ["AustrianLawLean/EStG/Probe.lean"]):
+            p = basis / df
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("-- Probe\n", encoding="utf-8")
+
+        if gruppen is None:
+            gruppen = [
+                {
+                    "id": "bmf-findok",
+                    "name": "BMF-Richtlinien (Findok)",
+                    "herausgeber": "Bundesministerium für Finanzen",
+                    "quelle": "https://findok.bmf.gv.at/",
+                    "adapter": "findok",
+                    "seite": "richtlinien/bmf.html",
+                    "lizenz": "CC0 1.0",
+                    "lizenz_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "namensnennung": "Quelle: Bundesministerium für Finanzen, Findok",
+                    "lizenz_beleg": "https://www.data.gv.at/katalog/dataset/0a05c52d-f896-4eaf-a475-b914ab29c33a",
+                }
+            ]
+        (basis / "quellen" / "richtlinien" / "gruppen.json").write_text(
+            json.dumps(gruppen, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+        if register_nach_gruppe is None:
+            register_nach_gruppe = {
+                "bmf-findok": [
+                    {
+                        "id": "bmf-findok/estr-2000/rz-100",
+                        "gruppe": "bmf-findok",
+                        "art": "richtlinie",
+                        "richtlinie": "EStR 2000",
+                        "titel": "Einkommensteuerrichtlinien 2000",
+                        "stelle": {"rz": "100", "kapitel": "1.1 Beispielkapitel"},
+                        "fassung": {"nr": 24, "gilt_ab": "2026-04-21", "gz": "2026-0.265.879"},
+                        "kapitelfassung": {"gilt_ab": "2026-04-21", "korrektur": None},
+                        "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+                        "abgerufen": "2026-12-13",
+                        "hash": "sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+                        "hash_art": "rz-text-v1",
+                        "wortlaut": "SEHR LANGER VOLLTEXT DER RANDZAHL 100 DARF NICHT AUF DER UNTERSEITE STEHEN.",
+                        "status": "gilt",
+                        "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+                    }
+                ]
+            }
+        for gid, eintraege in register_nach_gruppe.items():
+            (basis / "quellen" / "richtlinien" / f"{gid}.json").write_text(
+                json.dumps(eintraege, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+        if gruppen_md is None:
+            gruppen_md = {
+                "richtlinien/bmf.md": "# BMF-Richtlinien (Findok)\n\n<!-- RICHTLINIEN bmf-findok -->\n"
+            }
+        for rel_md, inhalt in gruppen_md.items():
+            p = basis / "site" / rel_md
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(inhalt, encoding="utf-8")
+
+        return basis
+
+    def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
+        uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
+        self.assertIn("bmf-findok", gruppen_map)
+        self.assertEqual(len(register["bmf-findok"]), 18)
+
+        # Gruppen-Übersichtstabelle
+        self.assertIn("[BMF-Richtlinien (Findok)](richtlinien/bmf.html)", uebersicht_md)
+        self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
+        self.assertIn("CC0 1.0", uebersicht_md)
+        self.assertIn("| 18 |", uebersicht_md)
+        self.assertIn("2026-12-13", uebersicht_md)
+
+        nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
+        self.assertEqual(
+            sorted(nach_url),
+            [
+                "richtlinien/bmf-estr-2000.html",
+                "richtlinien/bmf-invfr-2018.html",
+                "richtlinien/bmf-lstr-2002.html",
+                "richtlinien/bmf-pv-erlass.html",
+                "richtlinien/bmf-umgrstr-2002.html",
+                "richtlinien/bmf.html",
+            ],
+        )
+
+        # Gruppenseite BMF: Platzhalter ersetzt, 12-Zeichen-Hash, ehrlicher Status, Findok- und Modullinks
+        bmf_md = nach_url["richtlinien/bmf.html"]
+        self.assertNotIn("<!-- RICHTLINIEN", bmf_md)
+        self.assertIn(">9efa8c73abb6</code>", bmf_md)
+        self.assertIn("seit Abruf nicht erneut geprüft", bmf_md)
+        self.assertNotIn(">aktuell<", bmf_md)
+        self.assertIn("https://findok.bmf.gv.at/findok?segmentId=", bmf_md)
+        self.assertIn('href="AustrianLawLean/EStG/Wertpapiere.lean"', bmf_md)
+        self.assertIn('href="richtlinien/bmf-estr-2000.html"', bmf_md)
+
+        # Unterseite EStR 2000: Fundstelle und Kapitel vorhanden, kein Volltext der langen Randzahlen
+        estr_md = nach_url["richtlinien/bmf-estr-2000.html"]
+        self.assertIn("20.1.1.3 Abgrenzung Alt- und Neuvermögen", estr_md)
+        self.assertIn("EStR 2000 Rz 6103e", estr_md)
+        self.assertIn("Nr. 24 (ab 2026-04-21)", estr_md)
+        self.assertNotIn("Uneinbringliche private Darlehensforderungen stellen negative Einkünfte", estr_md)
+
+    def test_status_text_ehrlich_und_hash_kurz(self) -> None:
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "gilt", "abgerufen": "2026-12-13"}),
+            "seit Abruf nicht erneut geprüft",
+        )
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "gilt", "abgerufen": "2026-12-13", "geprueft": "2026-12-13"}),
+            "seit Abruf nicht erneut geprüft",
+        )
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "gilt", "abgerufen": "2026-12-10", "geprueft": "2026-12-13"}),
+            "unverändert bei Prüfung am 2026-12-13",
+        )
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "fassung_neuer"}),
+            "neuere Fassung, Text unverändert",
+        )
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "geaendert"}),
+            "geändert, Prüfung offen",
+        )
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "entfallen"}),
+            "entfallen, Prüfung offen",
+        )
+        self.assertEqual(
+            richtlinien_seite.status_text({"status": "unlesbar"}),
+            "Abruf fehlgeschlagen",
+        )
+        self.assertEqual(
+            richtlinien_seite.hash_kurz("sha256:9efa8c73abb69f8f5ab0b346e0a0e648"),
+            "9efa8c73abb6",
+        )
+
+    def test_negativ_nicht_existierende_datei_im_register_laesst_bau_scheitern(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_web_repo(Path(tmp), lean_dateien=[])
+            with self.assertRaises(ValueError) as ctx:
+                richtlinien_seite.baue_richtlinien_seiten(repo)
+            self.assertIn("existiert nicht", str(ctx.exception))
+            self.assertIn("AustrianLawLean/EStG/Probe.lean", str(ctx.exception))
+
+    def test_negativ_platzhalter_unbekannte_gruppe_laesst_bau_scheitern(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_web_repo(
+                Path(tmp),
+                gruppen_md={"richtlinien/bmf.md": "# BMF\n\n<!-- RICHTLINIEN gibt-es-nicht -->\n"},
+            )
+            with self.assertRaises(ValueError) as ctx:
+                richtlinien_seite.baue_richtlinien_seiten(repo)
+            self.assertIn("gibt-es-nicht", str(ctx.exception))
+            self.assertIn("ohne Eintrag", str(ctx.exception))
+
+    def test_negativ_kaputter_registereintrag_ohne_pflichtfeld_scheitert(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_web_repo(Path(tmp))
+            reg = repo / "quellen" / "richtlinien" / "bmf-findok.json"
+            daten = json.loads(reg.read_text(encoding="utf-8"))
+            del daten[0]["hash"]
+            reg.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(ValueError) as ctx:
+                richtlinien_seite.baue_richtlinien_seiten(repo)
+            self.assertIn("Pflichtfeld 'hash' fehlt", str(ctx.exception))
+
+    def test_neue_gruppe_braucht_nur_eintrag_und_textdatei(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            gruppen = [
+                {
+                    "id": "bmf-findok",
+                    "name": "BMF-Richtlinien (Findok)",
+                    "herausgeber": "Bundesministerium für Finanzen",
+                    "quelle": "https://findok.bmf.gv.at/",
+                    "adapter": "findok",
+                    "seite": "richtlinien/bmf.html",
+                    "lizenz": "CC0 1.0",
+                    "namensnennung": "Quelle: Bundesministerium für Finanzen, Findok",
+                },
+                {
+                    "id": "bmj-erlaesse",
+                    "name": "BMJ-Erlässe",
+                    "herausgeber": "Bundesministerium für Justiz",
+                    "quelle": "https://www.ris.bka.gv.at/",
+                    "adapter": "ris",
+                    "seite": "richtlinien/bmj.html",
+                    "lizenz": "CC BY 4.0",
+                    "namensnennung": "Quelle: Bundesministerium für Justiz",
+                },
+            ]
+            register = {
+                "bmf-findok": [
+                    {
+                        "id": "bmf-findok/estr-2000/rz-100",
+                        "gruppe": "bmf-findok",
+                        "art": "richtlinie",
+                        "richtlinie": "EStR 2000",
+                        "titel": "Einkommensteuerrichtlinien 2000",
+                        "stelle": {"rz": "100", "kapitel": "1.1 Beispiel"},
+                        "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+                        "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+                        "abgerufen": "2026-12-13",
+                        "hash": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                        "wortlaut": "Kurztext",
+                        "status": "gilt",
+                        "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+                    }
+                ],
+                "bmj-erlaesse": [
+                    {
+                        "id": "bmj-erlaesse/stpo-rl/rz-5",
+                        "gruppe": "bmj-erlaesse",
+                        "art": "richtlinie",
+                        "richtlinie": "StPO-RL",
+                        "titel": "Beispiel-Richtlinie",
+                        "stelle": {"rz": "5", "kapitel": "2. Abschnitt"},
+                        "fassung": {"nr": 1, "gilt_ab": "2026-01-01"},
+                        "url": "https://www.ris.bka.gv.at/beispiel#RZ_5",
+                        "abgerufen": "2026-12-14",
+                        "hash": "sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+                        "wortlaut": "Volltext BMJ",
+                        "status": "gilt",
+                        "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+                    }
+                ],
+            }
+            gruppen_md = {
+                "richtlinien/bmf.md": "# BMF\n\n<!-- RICHTLINIEN bmf-findok -->\n",
+                "richtlinien/bmj.md": "# BMJ\n\n<!-- RICHTLINIEN bmj-erlaesse -->\n",
+            }
+            repo = self._baue_mini_web_repo(
+                Path(tmp), gruppen=gruppen, register_nach_gruppe=register, gruppen_md=gruppen_md
+            )
+            uebersicht_md, _, _, unterseiten = richtlinien_seite.baue_richtlinien_seiten(repo)
+            self.assertIn("[BMJ-Erlässe](richtlinien/bmj.html)", uebersicht_md)
+            urls = {s["rel_url"] for s in unterseiten}
+            self.assertIn("richtlinien/bmj.html", urls)
+            self.assertIn("richtlinien/bmj-stpo-rl.html", urls)
+            bmj_unter = next(s["md"] for s in unterseiten if s["rel_url"] == "richtlinien/bmj-stpo-rl.html")
+            self.assertNotIn("Volltext BMJ", bmj_unter)
 
 
 if __name__ == "__main__":
