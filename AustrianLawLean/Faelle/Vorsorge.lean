@@ -62,7 +62,9 @@ ABGB § 242 (`NOR40193048`), § 245 (`NOR40193051`), § 246 (`NOR40269688`), § 
 * Ob Anton entscheidungsfähig ist (hier angenommen: nein), ob die Verfügung die Lungenentzündung und die
   Beatmung konkret erfasst und die Folgen zutreffend einschätzt (angenommen), ob es Hinweise auf ihre
   Unwirksamkeit gibt (angenommen: nein), ob sich die medizinische Wissenschaft im Hinblick auf den Inhalt wesentlich
-  geändert hat (§ 10 Abs 1 Z 3 PatVG, angenommen: nein; bei offener Wertung wäre der Status `unwirksamkeitOffen`).
+  geändert hat (§ 10 Abs 1 Z 3 PatVG, angenommen: nein; bei offener Wertung wäre der Status `unwirksamkeitOffen`,
+  den `Behandlung.mitVerfuegung` nach der ausgewiesenen Modellannahme zu „Hinweise“ in § 253 Abs 4 ABGB als Hinweis
+  auf die Unwirksamkeit ansetzt).
 * Das Verfahren der Eintragung, die Erwachsenenvertreter-Verfügung, Gerichtsverfahren, Pflichten des
   Vertreters, Entschädigung. Die Abfolge nach dem Notfall (§ 253 Abs 3 Satz 2) nur als Pflicht.
 
@@ -109,9 +111,8 @@ theorem vorsorgevollmacht_und_alltag :
     § 10 Abs 1 Z 3 PatVG; `vollstaendig` setzt `wissenschaftWesentlichGeaendert := .nein`.) -/
 theorem beatmung_unterbleibt :
     status antonsVerfuegung 91 = .verbindlich ∧
-    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
-       verbindlichAbgelehnt := verbindlicheAblehnungFeststehend (status antonsVerfuegung 91) } : Behandlung).zustimmung
-      = .unterbleibt := by
+    (({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche } : Behandlung).mitVerfuegung
+      (status antonsVerfuegung 91)).zustimmung = .unterbleibt := by
   decide
 
 /-- Teil 3: Nach 110 Monaten wäre die Verfügung bei einem Patienten, der noch hätte erneuern können, nur
@@ -120,15 +121,12 @@ theorem beatmung_unterbleibt :
     (§ 7 Abs 5 PatVG); verlor er sie erst im Monat 100, ist sie nur beachtlich. -/
 theorem verfuegung_nach_neun_jahren :
     status antonsVerfuegung 110 = .beachtlich ∧
-    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
-       verbindlichAbgelehnt := verbindlicheAblehnungFeststehend (status antonsVerfuegung 110) } : Behandlung).zustimmung
-      = .vertreter ∧
+    (({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche } : Behandlung).mitVerfuegung
+      (status antonsVerfuegung 110)).zustimmung = .vertreter ∧
     status { antonsVerfuegung with verlustMonat := some 80 } 110 = .verbindlich ∧
     status { antonsVerfuegung with verlustMonat := some 100 } 110 = .beachtlich ∧
-    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
-       verbindlichAbgelehnt :=
-         verbindlicheAblehnungFeststehend (status { antonsVerfuegung with verlustMonat := some 80 } 110) } :
-        Behandlung).zustimmung = .unterbleibt := by
+    (({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche } : Behandlung).mitVerfuegung
+      (status { antonsVerfuegung with verlustMonat := some 80 } 110)).zustimmung = .unterbleibt := by
   decide
 
 /-- Teil 4: Blinddarm. Ohne Ablehnung stimmt Berta zu. Lehnt Anton ab, braucht sie die Genehmigung des
