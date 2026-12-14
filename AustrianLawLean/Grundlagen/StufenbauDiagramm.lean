@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Auslegungsquellen
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Stufenbau
 
@@ -5,8 +6,9 @@ import AustrianLawLean.Grundlagen.Stufenbau
 # Der Stufenbau als Diagramm (Seite „Stufenbau“)
 
 Dieses Modul zitiert keine Norm und keine Entscheidung. Alle Belege stehen in `Grundlagen/Stufenbau.lean` (Dateikopf: Belege, Rechtsprechung,
-Spannungen); hier kommt keine Rechtsaussage hinzu. Das Modul zeichnet das dortige Modell als Diagramm (DOT, `Grundlagen/Diagramm.lean`) für die Seite
-„Stufenbau“ der Webseite und beweist, dass die Zeichnung zum Modell passt.
+Spannungen) und, für die Erlässe und Richtlinien der Verwaltung, in `Grundlagen/Auslegungsquellen.lean`; hier kommt keine Rechtsaussage hinzu. Das Modul
+zeichnet die dortigen Modelle als Diagramm (DOT, `Grundlagen/Diagramm.lean`) für die Seite „Stufenbau“ der Webseite und beweist, dass die Zeichnung zum
+Modell passt.
 
 ## Was modelliert ist
 
@@ -15,7 +17,9 @@ Spannungen); hier kommt keine Rechtsaussage hinzu. Das Modul zeichnet das dortig
   zwei Gruppen (Unionsrecht; österreichisches Recht), ein gestrichelter blauer Pfeil für den Anwendungsvorrang vom Unionsrecht zu jeder nationalen Stufe
   und zwei punktierte Linien ohne Pfeilspitze für die dort genannten Unvergleichbarkeiten (Bundes- und Landesgesetz; Bundes- und Landesverordnung). Die
   Höhe im Bild ist keine Rangangabe; nur Pfeile zählen. Nicht gezeichnet ist die transitive Hülle (`Stufenbau.hoeherB`): Wer über wem steht, folgt aus
-  den Pfeilen durch Weiterverfolgen.
+  den Pfeilen durch Weiterverfolgen. Dazu ein dritter, gestrichelter Rahmen „Verwaltungsintern, ohne Rang“ mit einem Knoten für die Erlässe und Richtlinien
+  der Verwaltung (`erlassKnoten`). Er ist **keine** `Stufe`; von ihm gehen nur punktierte Linien ohne Pfeilspitze aus (`erlassKanten`): „legt aus“ zu
+  Bundesgesetz und Bundesverordnung und „als Weisung: bindet Verwaltungsorgane, nicht Gerichte“ zum Einzelakt.
 * **`konfliktDiagramm`:** Der Ablauf von `Stufenbau.entscheide` für eine `Stufenbau.Metaregel`: Die Regeln der Metaregel werden der Reihe nach befragt;
   die erste Regel, die nicht offen lässt, entscheidet (die erste Norm geht vor, die zweite geht vor); lässt keine Regel eine Entscheidung zu, ist das
   Ergebnis offen. Die Metaregel ist ein Parameter; gezeichnet wird eine Reihenfolge (`konfliktBeispiel`: lex superior, lex specialis, lex posterior)
@@ -34,6 +38,10 @@ Spannungen); hier kommt keine Rechtsaussage hinzu. Das Modul zeichnet das dortig
   (`vorrang_kante_passt`, `anwendungsvorrang_zwischen_den_gruppen`):** Jede Unionsstufe hat Anwendungsvorrang vor jeder nationalen Stufe und sonst gibt es
   keinen Anwendungsvorrang.
 * **Die punktierten Linien verbinden unvergleichbare Stufen (`unvergleichbar_passt`).**
+* **Erlässe und Richtlinien haben keinen Rang (`keine_rangkante_zu_erlaessen`, `erlass_linien_ohne_rang`, `erlass_keine_stufe`, `erlass_passt_zum_modell`):**
+  Kein Rang-Pfeil beginnt oder endet an ihrem Knoten; jede Linie dort ist punktiert und ohne Pfeilspitze; der Knoten ist keine Stufe und liegt in keinem der
+  beiden anderen Rahmen. Die Beschriftung „bindet Verwaltungsorgane, nicht Gerichte“ ist das Ergebnis von `Auslegungsquellen.bindung` für einen Erlass, der
+  eine Weisung ohne Außenwirkung ist.
 * **Der Konfliktablauf endet dort, wo `entscheide` endet (`konfliktWeg_endet`)** und hat drei Endknoten (die Ausgänge von `Stufenbau.Ausgang`,
   `konfliktDiagramm_zaehlen`); der markierte Weg des Beispiels ist der, den die Entscheidung nimmt (`konfliktBeispiel_weg`).
 * **Der Weg des Fehlerkalküls endet im Ergebnis von `anwendbar` (`fehlerkalkuelWeg_endet`, `anwendbar_iff_weg`)** und folgt den Kanten des Diagramms
@@ -45,6 +53,9 @@ Spannungen); hier kommt keine Rechtsaussage hinzu. Das Modul zeichnet das dortig
 * Was `Stufenbau.lean` nicht modelliert, bleibt weg; die Farben nach Ebene (Verfassung, Gesetz, Verordnung, Einzelakt) sind Gestaltung, keine Aussage.
 * Der Anwendungsvorrang ist als ein Pfeil von Gruppe zu Gruppe gezeichnet; dass für Verfassungsrecht nur eine Annahme dahintersteht, steht in der
   Beschriftung und im Dateikopf von `Stufenbau.lean`.
+* Erlässe und Richtlinien legen auch Landesgesetze und Landesverordnungen aus (Erlässe der Länder); gezeichnet sind nur die Linien zum Bundesrecht. Ein Erlass
+  mit Außenwirkung ist nach seinem Inhalt eine Verordnung (`Auslegungsquellen.aussenwirkung_ist_verordnung`) und gehört dann zum Knoten der Verordnung; das
+  Bild zeigt diesen Übergang nicht.
 * Das Fehlerkalkül-Diagramm zeigt nur `anwendbar`; es verbindet die Konfliktentscheidung nicht mit der Anwendbarkeit, denn `Stufenbau.lean` tut das ausdrücklich
   nicht (`entscheide` sagt nicht, welche Norm das Gericht anzuwenden hat).
 
@@ -167,31 +178,55 @@ def vorrangKante : Kante :=
     beschriftung := "Anwendungsvorrang\nvor jeder nationalen Stufe\n(für Verfassungsrecht: Annahme)",
     linie := .gestrichelt, farbe := some "#2b6cb0", halt := .lose, vonGruppe := some "union", nachGruppe := some "national" }
 
-/-- Das Diagramm des Stufenbaus: Knoten je Stufe, Pfeil je `direkt`, die zwei Gruppen, der Pfeil des Anwendungsvorrangs, die punktierten Linien. -/
+/-- Kennung des Knotens der Erlässe und Richtlinien (keine `Stufe`). -/
+def erlassId : String := "erlass"
+
+/-- Der Knoten der Erlässe und Richtlinien der Verwaltung (`Auslegungsquellen.Auslegungsart.erlass` und `.richtlinie`), grau: ohne Ebene. -/
+def erlassKnoten : Knoten :=
+  { id := erlassId, beschriftung := "Erlässe und Richtlinien\n(Auslegungsbehelf)", art := .zwischen }
+
+/-- Der Rahmen der Erlässe und Richtlinien (gestrichelt wie beim Unionsrecht: außerhalb der Rangordnung). -/
+def verwaltungsgruppe : Gruppe :=
+  { id := "verwaltung", beschriftung := "Verwaltungsintern, ohne Rang", knoten := [erlassId], farbe := "#8a5a00", rahmen := .gestrichelt }
+
+/-- Eine Linie vom Knoten der Erlässe zu einer Stufe: punktiert und ohne Pfeilspitze, also keine Rangangabe. -/
+def erlassKante (s : Stufe) (text : String) (halt : Halt) : Kante :=
+  { von := erlassId, nach := kennung s, beschriftung := text, linie := .punktiert, spitze := .ohne, farbe := some "#8a5a00", halt := halt }
+
+/-- Die drei Linien der Erlässe und Richtlinien: Auslegung von Gesetz und Verordnung, Bindung nur der Verwaltungsorgane (nicht der Gerichte) beim Einzelakt.
+    Nur die letzte Linie bestimmt die Höhe des Knotens im Bild mit. -/
+def erlassKanten : List Kante :=
+  [ erlassKante .bundesgesetz "legt aus" .lose,
+    erlassKante .verordnungBund "legt aus" .lose,
+    erlassKante .einzelakt "als Weisung: bindet\nVerwaltungsorgane,\nnicht Gerichte" .haltend ]
+
+/-- Das Diagramm des Stufenbaus: Knoten je Stufe und der Knoten der Erlässe, Pfeil je `direkt`, die drei Rahmen, der Pfeil des Anwendungsvorrangs, die
+    punktierten Linien. -/
 def stufenbau : Diagramm :=
   { titel := "Stufenbau der Rechtsordnung"
     richtung := .obenUnten
-    knoten := Stufe.alle.map stufeKnoten
-    gruppen := [unionsgruppe, nationalgruppe]
-    kanten := rangKanten ++ [vorrangKante] ++ unvergleichbarPaare.map unvergleichbarKante }
+    knoten := Stufe.alle.map stufeKnoten ++ [erlassKnoten]
+    gruppen := [unionsgruppe, nationalgruppe, verwaltungsgruppe]
+    kanten := rangKanten ++ [vorrangKante] ++ unvergleichbarPaare.map unvergleichbarKante ++ erlassKanten }
 
 /-- **Satz (wohlgeformt):** Die Kennungen sind verschieden, und jede Kante verbindet vorhandene Knoten. -/
 theorem stufenbau_wohlgeformt : stufenbau.Wohlgeformt := by
   decide +kernel
 
-/-- **Satz (ein Knoten je Stufe):** Das Diagramm hat so viele Knoten wie `Stufe.alle` Stufen. -/
-theorem knoten_zahl : stufenbau.knoten.length = Stufe.alle.length := by
+/-- **Satz (ein Knoten je Stufe und einer für die Erlässe):** Das Diagramm hat so viele Knoten wie `Stufe.alle` Stufen, dazu den Knoten der Erlässe und
+    Richtlinien. -/
+theorem knoten_zahl : stufenbau.knoten.length = Stufe.alle.length + 1 := by
   simp [stufenbau]
 
 /-- **Satz (jede Stufe ist ein Knoten):** Der Knoten jeder Stufe steht im Diagramm. -/
 theorem knoten_je_stufe (s : Stufe) : stufeKnoten s ∈ stufenbau.knoten := by
-  simp only [stufenbau, List.mem_map]
-  exact ⟨s, mem_alle s, rfl⟩
+  simp only [stufenbau, List.mem_append, List.mem_map]
+  exact Or.inl ⟨s, mem_alle s, rfl⟩
 
 /-- **Satz (jede unmittelbare Rangbeziehung ist ein Pfeil):** Gilt `direkt a b`, steht der Rang-Pfeil von `a` nach `b` im Diagramm. -/
 theorem direkt_kante (a b : Stufe) (h : direkt a b = true) : rangKante a b ∈ stufenbau.kanten := by
   simp only [stufenbau, List.mem_append, rangKanten, List.mem_flatMap, List.mem_map, List.mem_filter]
-  exact Or.inl (Or.inl ⟨a, mem_alle a, b, ⟨mem_alle b, h⟩, rfl⟩)
+  exact Or.inl (Or.inl (Or.inl ⟨a, mem_alle a, b, ⟨mem_alle b, h⟩, rfl⟩))
 
 /-- **Satz (jeder Rang-Pfeil kommt von `direkt`):** Jeder Pfeil in `rangKanten` ist der Pfeil einer unmittelbaren Rangbeziehung. -/
 theorem rangkante_direkt (k : Kante) (h : k ∈ rangKanten) : ∃ a b, direkt a b = true ∧ k = rangKante a b := by
@@ -250,7 +285,39 @@ theorem unvergleichbar_passt :
   · decide
   · intro p hp
     simp only [stufenbau, List.mem_append, List.mem_map]
-    exact Or.inr ⟨p, hp, rfl⟩
+    exact Or.inl (Or.inr ⟨p, hp, rfl⟩)
+
+/-! ## Erlässe und Richtlinien der Verwaltung: ohne Rang -/
+
+/-- **Satz (Erlässe sind keine Stufe):** Der Knoten der Erlässe und Richtlinien ist nicht der Knoten einer Stufe und liegt weder im Rahmen des Unionsrechts noch
+    in dem des österreichischen Rechts. -/
+theorem erlass_keine_stufe :
+    (∀ s : Stufe, kennung s ≠ erlassId) ∧ erlassId ∉ unionsgruppe.knoten ∧ erlassId ∉ nationalgruppe.knoten := by
+  refine ⟨fun s => ?_, ?_, ?_⟩
+  · cases s <;> decide
+  · decide
+  · decide
+
+/-- **Satz (keine Rangkante zu den Erlässen):** Kein Rang-Pfeil beginnt oder endet am Knoten der Erlässe und Richtlinien. -/
+theorem keine_rangkante_zu_erlaessen (k : Kante) (h : k ∈ rangKanten) : k.von ≠ erlassId ∧ k.nach ≠ erlassId := by
+  obtain ⟨a, b, _, rfl⟩ := rangkante_direkt k h
+  exact ⟨erlass_keine_stufe.1 a, erlass_keine_stufe.1 b⟩
+
+/-- **Satz (jede Linie der Erlässe ist ohne Rang gezeichnet):** Jede Kante des ganzen Diagramms, die am Knoten der Erlässe und Richtlinien beginnt oder endet, ist
+    punktiert und hat keine Pfeilspitze; es gibt genau drei davon. Ein Rang-Pfeil zu oder von diesem Knoten, wo immer er im Diagramm stünde, bräche den Satz. -/
+theorem erlass_linien_ohne_rang :
+    (∀ k ∈ stufenbau.kanten, k.von = erlassId ∨ k.nach = erlassId → k.linie = .punktiert ∧ k.spitze = .ohne) ∧
+    (stufenbau.kanten.filter fun k => k.von == erlassId || k.nach == erlassId).length = 3 := by
+  decide +kernel
+
+/-- **Satz (die Beschriftung passt zum Modell der Auslegungsquellen):** Ein Erlass, der eine Weisung ohne Außenwirkung ist, hat keine Stufe, bindet ein
+    nachgeordnetes Verwaltungsorgan (ohne Ablehnungsgrund) und bindet kein Gericht (`Auslegungsquellen.bindung`). -/
+theorem erlass_passt_zum_modell :
+    let q : Auslegungsquellen.Quelle := { art := .erlass, weisung := true }
+    (Auslegungsquellen.Grundlage.auslegung q).rang? = none ∧
+    Auslegungsquellen.bindung q .nachgeordnetesOrgan false false = .bindet ∧
+    Auslegungsquellen.bindung q .gericht false false = .bindetNicht := by
+  decide
 
 /-! ## Der Ablauf bei einem Normkonflikt -/
 
