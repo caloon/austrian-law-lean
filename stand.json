@@ -67019,6 +67019,20 @@
       "land": "Kärnten",
       "gesetzesnummer": "20000230",
       "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40012733",
+      "hash": "sha256:e69b2f9b13c1435e203e99d52052b449c7c9bd09462f7972e61f478346d3714e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
       "nummer": "30",
       "dokumentnummer": "LKT40020973",
       "hash": "sha256:0dacd76a21f45ef83379c1c079eb606b1004faf1f0025379395f7d4b665ce5cb",
@@ -79530,6 +79544,69 @@
       "dateien": [
         "AustrianLawLean/BRPG/Zugang.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §4",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ],
+      "notiz": "LVwG-S-2478/001-2023 (Volksbrauchtum) und LVwG-S-1809/001-2021 (wer Veranstalter ist); § 4 Abs 1 (Reihenfolge der Stellen) nicht entschieden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ],
+      "notiz": "VwGH 27. 5. 2009, 2007/05/0180 (verspätete Unterlagen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Stmk 2012 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ],
+      "notiz": "VwGH 13. 8. 2024, Ra 2022/02/0217 (verspätete Anzeige ist zu behandeln)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Stmk 2012 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ],
+      "notiz": "keine Entscheidung zum „oder“ in Z 9 gefunden (14. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Stmk 2012 §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ],
+      "notiz": "keine Entscheidung zum „oder“ in Z 9 gefunden (14. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Krnt 2010 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ],
+      "notiz": "0 Treffer (14. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ],
+      "notiz": "VwGH 23. 4. 2010, 2008/02/0416 (Feuerwehrfeste nicht ausgenommen)"
     }
   ],
   "abdeckung": [

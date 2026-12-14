@@ -34,12 +34,24 @@ Behörde schriftlich zu beantragen“.
 
 § 29 Abs 2: „Verwaltungsübertretungen nach Abs. 1 sind […] mit Geldstrafen bis zu 15.000 Euro zu bestrafen.“
 
-Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „Steiermärkisches
-Veranstaltungsgesetz 2012“): Lvwg ohne Treffer; VwGH ohne Treffer nach der Norm, aber ein Beschluss nach Suchwort. VwGH
-13. 8. 2024, Ra 2022/02/0217 (ECLI:AT:VWGH:2024:RA2022020217.L00), Zurückweisung einer Amtsrevision, zitiert § 8 Abs 2
-StVAG wörtlich („spätestens sechs Wochen vor ihrem Beginn der Behörde schriftlich anzuzeigen“) und § 8 Abs 7: Er bestätigt
-den Wortlaut und geht nicht darüber hinaus; er ist Quelle, kein Rechtsprechungssatz dieses Moduls. Weitere Treffer der
-Suchwortabfrage (Lustbarkeitsabgabe, andere Länder) wurden nicht geöffnet. Schlussbestimmungen gelesen: § 29 Abs 2 und
+Das Gesetz gilt nur für **öffentliche** Veranstaltungen (§ 1 Abs 1), also für allgemein zugängliche oder allgemein beworbene
+(§ 2 Z 5). Das setzt das Modell voraus und prüft es nicht.
+
+Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (OGD-API) nach dem Normkürzel des RIS, `VeranstaltungsG Stmk 2012`
+(unter dem Gesetzestitel findet die Suche nichts): VwGH 12, LVwG Steiermark 12 Dokumente. Zum „oder“ in § 2 Z 9 (Annahme 1)
+wurde keine Entscheidung gefunden. Gelesen und einschlägig:
+
+* VwGH 13. 8. 2024, Ra 2022/02/0217 (ECLI:AT:VWGH:2024:RA2022020217.L00), Zurückweisung einer Amtsrevision, zu § 8 Abs 2 und
+  Abs 7 und § 29 Abs 1 Z 5: Auch eine verspätete oder mangelhafte Anzeige hat die Behörde zu behandeln. Erst wenn sie die
+  Anzeige zurückweist, gilt die Veranstaltung als ohne vorherige Anzeige durchgeführt; ohne Zurückweisung ist eine
+  Bestrafung nach § 29 Abs 1 Z 5 nicht zulässig. Eine versäumte Frist (`frist`) heißt also noch nicht „ohne Anzeige“.
+* LVwG Steiermark 5. 2. 2024, LVwG 30.15-3633/2023: Eine Veranstaltung mit rund 600 Personen ist nach ihrer Größe keine
+  Kleinveranstaltung (ohne Aussage zum Fall, dass nur eine der beiden Zahlen über 300 liegt).
+
+Verordnung: Steiermärkische Veranstaltungsverordnung 2026, LGBl. Nr. 72/2026 (in Kraft seit 30. Juli 2026), mit Formularen für
+Meldung und Anzeige; für die Verfahrensart hier nur wegen Annahme 1 herangezogen.
+
+Schlussbestimmungen gelesen: § 29 Abs 2 und
 § 2 Z 9 haben Novellenregeln (LGBl. Nr. 22/2013, 156/2013), die Übergangsbestimmungen betreffen anhängige Verfahren und
 Altbewilligungen von 2012.
 
@@ -56,15 +68,24 @@ Altbewilligungen von 2012.
 * **Fristen sind verschieden lang:** Meldung zwei Wochen, Anzeige sechs Wochen, Großveranstaltung drei Monate
   (in Tagen nicht gerechnet, siehe `frist`). Die Anzeige ist also früher zu erstatten als die Meldung
   (`fristen_stufen`, ausgewiesen).
-* **Grenzen beidseitig:** 300 Personen und 20 000 Personen (`klein_grenze_300`, `gross_grenze_20000`).
-  Die Kleinveranstaltung verlangt die Zeit zwischen 8 und 23 Uhr und höchstens drei Veranstaltungstage.
+* **Grenzen beidseitig:** 300 Personen und 20 000 Personen (`klein_grenze_300`, `gross_grenze_20000`), bei 300 in der
+  Lesart des Modells, dass beide Zahlen passen müssen (Annahme 1, offen).
+* **Ein „oder“, zwei Verfahren:** Die beiden Lesarten des § 2 Z 9 unterscheiden sich genau dann, wenn nur eine der beiden
+  Zahlen über 300 liegt und Zeit und Dauer passen (`lesarten_klein_verschieden_gdw`). Dann heißt das Ergebnis `.anzeigen`
+  nur: nach der strengeren Lesart.
+* Die Kleinveranstaltung verlangt die Zeit zwischen 8 und 23 Uhr und höchstens drei Veranstaltungstage.
 
 ## Annahmen und Lesarten
 
 1. **Lesart „oder“ in § 2 Z 8 und Z 9:** Großveranstaltung, wenn die Gesamtzahl ODER die gleichzeitige Zahl über
-   20 000 liegt (Alternative). Kleinveranstaltung nur, wenn BEIDE Zahlen nicht über 300 liegen (das Modell
-   wählt die strengere Lesart; die Alternative „Gesamtzahl genügt“ würde eine Veranstaltung mit mehr als 300
-   gleichzeitigen Besuchern als klein einstufen. Das ist offen und in den Fragen angesprochen).
+   20 000 liegt (Alternative). Kleinveranstaltung nur, wenn BEIDE Zahlen nicht über 300 liegen (`kleinTatsachen`). Das ist
+   die strengere Lesart und **offen**. Die Gegenlesart, eine der beiden Zahlen genügt (`kleinTatsachenEineZahl`), steht
+   näher am Wortlaut („oder“, in Z 8 ebenso gelesen). Für sie spricht die Verwaltung: Das Formular für die Meldung der
+   Kleinveranstaltung (Anlage 3 der Verordnung LGBl. Nr. 72/2026) nennt (mit dem Wort „insbesondere“) nur, dass „nicht mehr als 300 Personen erwartet
+   werden“, nicht die gleichzeitige Zahl; der Veranstaltungsleitfaden für Vereine auf der Website der Stadt Graz
+   (Stand 11. Juni 2014) lässt die Gesamtzahl genügen, bei eintägigen Veranstaltungen auch die gleichzeitige Zahl. Für die strengere
+   Lesart spricht, dass sonst eine Veranstaltung zugleich klein und groß sein kann
+   (`klein_eine_zahl_und_gross`). Materialien und Rechtsprechung dazu wurden nicht gefunden.
 2. **Lesart Monate:** Drei Monate werden nicht in Tagen umgerechnet; `frist` liefert für die Bewilligung `none`.
 3. **Tatsachen als Eingabe:** Gesamtzahl, gleichzeitige Zahl, Beginn- und Endstunde und Dauer in Tagen sind
    Pflichtfelder.
@@ -73,7 +94,9 @@ Altbewilligungen von 2012.
 
 ## Nicht modelliert
 
-* § 1 (Ausnahmen: Gastgewerbe, Lichtspielgesetz, Tanzschulgesetz, Schischulgesetz, Wettgesetz, Brauchtum).
+* § 1 Abs 1 (Öffentlichkeit, siehe oben) und die Ausnahmen des § 1 Abs 2 (etwa Schulen, Gastgewerbebetriebe auf eigene
+  Rechnung, andere Landesgesetze). Nach Z 15 und Z 16 sind auch manche Kleinveranstaltungen ganz ausgenommen, etwa
+  Laternenfeste und Maibaum-Aufstellen: Dort ist nichts zu melden, auch wenn das Modell `.melden` ausgibt.
 * § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): hier
   nicht eingeordnet; die Einordnung nach Größe gilt nur für die Fälle ohne diese Zusatzmerkmale.
 * § 8 Abs 3 bis § 8 Abs 9 (Inhalt der Anzeige, Auflagen, Untersagung, Bestätigung vier Tage vor Beginn).
@@ -108,9 +131,10 @@ structure Veranstaltung where
   gesamtPersonen : Nat
   /-- § 2 Z 8 und Z 9: Zahl der Personen, die an einem Tag gleichzeitig besucht werden können. -/
   gleichzeitig : Nat
-  /-- § 2 Z 9: Beginn der Veranstaltungszeit (volle Stunde). -/
+  /-- § 2 Z 9: Beginn der Veranstaltungszeit an jedem Tag (volle Stunde, eine angebrochene abgerundet: 7.30 Uhr ist 7). -/
   beginnStunde : Nat
-  /-- § 2 Z 9: Ende der Veranstaltungszeit (volle Stunde). -/
+  /-- § 2 Z 9: Ende der Veranstaltungszeit an jedem Tag (volle Stunde, eine angebrochene aufgerundet: 23.30 Uhr ist 24).
+  Nach Mitternacht wird weitergezählt: 2 Uhr des nächsten Tages ist 26, nicht 2. -/
   endeStunde : Nat
   /-- § 2 Z 9: Dauer in Veranstaltungstagen. -/
   dauerTage : Nat
@@ -128,6 +152,12 @@ def kleinTatsachen (v : Veranstaltung) : Prop :=
   v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ 8 ≤ v.beginnStunde ∧
     v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
 
+/-- § 2 Z 9 ohne lit a in der Gegenlesart (Annahme 1): Eine der beiden Zahlen höchstens 300 genügt; Zeit und Dauer wie in
+`kleinTatsachen`. Das Modell rechnet nicht damit, es zeigt nur, wo die Lesarten auseinandergehen. -/
+def kleinTatsachenEineZahl (v : Veranstaltung) : Prop :=
+  (v.gesamtPersonen ≤ 300 ∨ v.gleichzeitig ≤ 300) ∧ 8 ≤ v.beginnStunde ∧
+    v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
+
 /-- § 2 Z 9: feststehende Kleinveranstaltung: die Tatsachen (`kleinTatsachen`) und die Wertung, ob eine
 Gefährdung zu erwarten ist (lit a), mit `nein` entschieden. -/
 def kleinveranstaltung (v : Veranstaltung) : Prop :=
@@ -139,12 +169,16 @@ instance (v : Veranstaltung) : Decidable (grossveranstaltung v) := by
 instance (v : Veranstaltung) : Decidable (kleinTatsachen v) := by
   unfold kleinTatsachen; infer_instance
 
+instance (v : Veranstaltung) : Decidable (kleinTatsachenEineZahl v) := by
+  unfold kleinTatsachenEineZahl; infer_instance
+
 instance (v : Veranstaltung) : Decidable (kleinveranstaltung v) := by
   unfold kleinveranstaltung; infer_instance
 
 /-- Verfahrensart: Großveranstaltung bewilligen (§ 9), Kleinveranstaltung melden (§ 7 Abs 1 Z 4),
 sonst anzeigen (§ 8 Abs 1). Feststehendes zuerst: Großveranstaltung und fehlende Tatsachen der Kleinveranstaltung
-entscheiden ohne die Wertung; sonst entscheidet die Wertung Gefährdung (lit a), offen bleibt offen. -/
+entscheiden ohne die Wertung; sonst entscheidet die Wertung Gefährdung (lit a), offen bleibt offen.
+Lesart: Liegt nur eine der beiden Zahlen über 300, gilt `.anzeigen` nur nach der strengeren Lesart (Annahme 1). -/
 def verfahren (v : Veranstaltung) : Verfahren :=
   if grossveranstaltung v then .bewilligen
   else if kleinTatsachen v then
@@ -168,6 +202,21 @@ theorem klein_nicht_gross (v : Veranstaltung) (h : kleinveranstaltung v) :
     ¬ grossveranstaltung v := by
   unfold kleinveranstaltung kleinTatsachen at h
   unfold grossveranstaltung
+  omega
+
+/-- § 2 Z 9 („oder“, Annahme 1): Die beiden Lesarten unterscheiden sich genau dann, wenn nur eine der beiden Zahlen über
+300 liegt und Zeit und Dauer passen. -/
+theorem lesarten_klein_verschieden_gdw (v : Veranstaltung) :
+    (kleinTatsachenEineZahl v ∧ ¬ kleinTatsachen v) ↔
+      ((v.gesamtPersonen ≤ 300 ∧ 300 < v.gleichzeitig ∨ 300 < v.gesamtPersonen ∧ v.gleichzeitig ≤ 300) ∧
+        8 ≤ v.beginnStunde ∧ v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3) := by
+  unfold kleinTatsachenEineZahl kleinTatsachen
+  omega
+
+/-- § 2 Z 9: Was nach der strengeren Lesart klein ist, ist es auch nach der Gegenlesart. -/
+theorem klein_beide_dann_eine (v : Veranstaltung) (h : kleinTatsachen v) : kleinTatsachenEineZahl v := by
+  unfold kleinTatsachen at h
+  unfold kleinTatsachenEineZahl
   omega
 
 /-- § 2 Z 9: Grenze bei 300 Personen. Mit 300 gleichzeitigen Besuchern (und sonst passend) ist es klein,
@@ -204,6 +253,19 @@ theorem klein_gefaehrdung (v : Veranstaltung) (h : v.gefaehrdung = .ja) :
     by_cases hk : kleinTatsachen v
     · simp [hg, hk, h]
     · simp [hg, hk]
+
+/-- § 2 Z 8 und Z 9: In der Gegenlesart kann eine Veranstaltung zugleich klein und groß sein (etwa über drei Tage 20 001
+Personen, nie mehr als 300 gleichzeitig). Das spricht für die strengere Lesart (Annahme 1). -/
+theorem klein_eine_zahl_und_gross :
+    kleinTatsachenEineZahl { beispielKlein with gesamtPersonen := 20001, dauerTage := 3 } ∧
+      grossveranstaltung { beispielKlein with gesamtPersonen := 20001, dauerTage := 3 } := by
+  decide
+
+/-- Anwendung von `lesarten_klein_verschieden_gdw` und `klein_beide_dann_eine`: eine eintägige Ausstellung mit 2 000 Personen,
+höchstens 300 gleichzeitig, ist nur nach der Gegenlesart klein; das Beispiel ist es nach beiden. -/
+example : (kleinTatsachenEineZahl { beispielKlein with gesamtPersonen := 2000 } ∧
+      ¬ kleinTatsachen { beispielKlein with gesamtPersonen := 2000 }) ∧ kleinTatsachenEineZahl beispielKlein :=
+  ⟨(lesarten_klein_verschieden_gdw _).2 (by decide), klein_beide_dann_eine _ (by decide)⟩
 
 example : kleinveranstaltung beispielKlein := by decide
 
@@ -273,9 +335,11 @@ example : verfahren { beispielKlein with gefaehrdung := .offen } = .offen ∧
     verfahren { beispielKlein with gefaehrdung := .nein } = .melden ∧
     verfahren { beispielKlein with gefaehrdung := .ja } = .anzeigen := by decide
 
-/-- § 2 Z 9 lit b: Eine Nachtveranstaltung von 22 bis 2 Uhr liegt nicht zwischen 8 und 23 Uhr. -/
+/-- § 2 Z 9 lit b: Eine Nachtveranstaltung von 22 bis 2 Uhr liegt nicht zwischen 8 und 23 Uhr, gleich ob das Ende als 26
+(weitergezählt) oder als 2 eingegeben wird. -/
 theorem klein_nacht_nicht :
-    ¬ kleinveranstaltung { beispielKlein with beginnStunde := 22, endeStunde := 2 } := by
+    ¬ kleinveranstaltung { beispielKlein with beginnStunde := 22, endeStunde := 26 } ∧
+      ¬ kleinveranstaltung { beispielKlein with beginnStunde := 22, endeStunde := 2 } := by
   decide
 
 /-- § 2 Z 8: Grenze bei 20 000 Personen, gesamt und gleichzeitig, beidseitig. -/
@@ -301,9 +365,10 @@ theorem klein_dauer_grenze :
       ¬ kleinveranstaltung { beispielKlein with dauerTage := 4 } := by
   decide
 
-/-- § 7 Abs 2 (zwei Wochen, 14 Tage) und § 8 Abs 2 (sechs Wochen, 42 Tage) als Werte; die Meldung ist die kürzere Frist. Definitionsentfaltung (ausgewiesen). -/
+/-- § 7 Abs 2 (zwei Wochen, 14 Tage) und § 8 Abs 2 (sechs Wochen, 42 Tage) als Werte; die Meldung ist die
+kürzere Frist, Bewilligung und offene Verfahrensart haben hier keine Zahl. Definitionsentfaltung (ausgewiesen). -/
 theorem fristen_stufen :
-    frist .melden = some 14 ∧ frist .anzeigen = some 42 ∧ frist .bewilligen = none := by
+    frist .melden = some 14 ∧ frist .anzeigen = some 42 ∧ frist .bewilligen = none ∧ frist .offen = none := by
   decide
 
 /-- Drei Verfahrensarten, je ein Beispiel, damit keine leer ist. -/

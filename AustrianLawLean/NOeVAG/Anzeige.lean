@@ -25,8 +25,26 @@ nicht spätestens vier Wochen vor der Veranstaltung vollständig nachgereicht we
 § 14 (Strafbestimmungen): Verwaltungsübertretung, „mit einer Geldstrafe bis zu € 7000,-, im Fall der
 Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu 6 Wochen“.
 
-Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „NÖ Veranstaltungsgesetz“): Lvwg
-und VwGH ohne Treffer. Keine Entscheidung zu § 4, § 12 oder § 14 gefunden; es gibt daher keinen Rechtsprechungssatz.
+Das Gesetz gilt nur für **öffentliche** Veranstaltungen (§ 1 Abs 1), also für allgemein zugängliche (§ 1 Abs 2), und nimmt
+viele Arten ganz aus (§ 1 Abs 4). Beides setzt das Modell voraus und prüft es nicht.
+
+Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (OGD-API) nach dem Normkürzel des RIS, `VeranstaltungsG NÖ 2007`
+(unter dem Gesetzestitel findet die Suche nichts): VwGH 12, LVwG Niederösterreich 37 Dokumente. Gelesen und einschlägig:
+
+* VwGH 27. 5. 2009, 2007/05/0180 (ECLI:AT:VWGH:2009:2007050180.X00), zu § 4 Abs 2 und § 12 Abs 1 Z 1: Unterlagen, die erst
+  innerhalb der letzten vier Wochen vor der Veranstaltung einlangen, sind verspätet. Die Fristen sollen der Behörde genug
+  Zeit zur Prüfung geben; wer sie versäumt, trägt die Folgen. Einen Anspruch auf Bewilligung unter Auflagen trotz
+  unvollständiger Anmeldung gibt es nicht.
+* VwGH 23. 4. 2010, 2008/02/0416 (ECLI:AT:VWGH:2010:2008020416.X02): Veranstaltungen Freiwilliger Feuerwehren sind nicht
+  nach § 1 Abs 4 Z 1 ausgenommen.
+* LVwG Niederösterreich 18. 9. 2023, LVwG-S-2024/001-2022: Strafe nach § 14 Abs 1 für ein Fest in einem Weinkeller, das über
+  soziale Netzwerke für jedermann beworben und nicht angemeldet war. LVwG Niederösterreich 16. 5. 2023,
+  LVwG-AV-1260/001-2022: Persönliche, namentliche Einladungen ohne Einlass für andere schließen die Öffentlichkeit aus.
+* LVwG Niederösterreich 4. 2. 2025, LVwG-S-2478/001-2023: Für eine Krampus- und Nikolausveranstaltung gilt keine Pflicht zur
+  Anmeldung (Volksbrauchtum, § 1 Abs 4 Z 12).
+
+Zur Reihenfolge der drei Stellen (Annahme 1) wurde keine Entscheidung gefunden. Die Entscheidungen der
+Landesverwaltungsgerichte binden andere Gerichte nicht.
 Schlussbestimmungen gelesen: § 18 Abs 2 setzt § 4 Abs 1 und § 14 Abs 1 in der Fassung LGBl. Nr. 104/2025 mit
 1. Jänner 2026 in Kraft; die Übergangsbestimmungen des § 19 betreffen den Übergang zur Stammfassung (2007) und das
 Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modellierten Fristen und Schwellen.
@@ -36,7 +54,7 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
 * **Die Zuständigkeit steigt mit der Größe, aber nicht überall gleich.** Eine Veranstaltung mit mehr als 3 000
   gleichzeitigen Besuchern ist nie mehr bei der Gemeinde anzumelden (`ueber_3000_nicht_gemeinde`). Die
   Landesregierung ist zuständig, sobald sich die Veranstaltung über mehrere Bezirke erstreckt, ein Motorsport
-  außerhalb der StVO oder ein Freizeitpark hinzukommt (`landesregierung_bedingungen`) oder ein Musikfestival
+  außerhalb der StVO, ein Freizeitpark oder gefährliche Tiere hinzukommen (`landesregierung_bedingungen`) oder ein Musikfestival
   über 50 000 Besucher hat (`musikfestival_landesregierung`, `musikfestival_grenze`); die Grenze zur Bezirksverwaltungsbehörde ist `besucher_grenze`.
 * **Die Nachreichung liegt näher am Beginn als die Anmeldung.** Für jede Stelle endet die Nachreichungsfrist
   später als die Anmeldefrist, also näher am Veranstaltungsbeginn (`nachreichung_spaeter_als_anmeldung`).
@@ -47,9 +65,11 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
 
 1. **Lesart Zuständigkeit:** Die Gemeinde ist zuständig, wenn keine höhere Stelle zuständig ist. Die Bedingungen
    einer Stelle sind Alternativen („wenn …“). Die Landesregierung geht vor, dann die Bezirksverwaltungsbehörde.
-   Das Gesetz sagt das nicht ausdrücklich; es folgt aus der Reihenfolge der Abs 1 Z 1 bis Z 3.
+   Das Gesetz sagt das nicht ausdrücklich. Für die Lesart spricht: Z 1 trifft auf jede Veranstaltung in nur einer Gemeinde
+   zu; ginge die Gemeinde vor, hätten Z 2 lit b und c und Z 3 lit b bis d bei solchen Veranstaltungen keinen Anwendungsfall.
 2. **Lesart Wochen:** Eine Woche ist sieben Kalendertage; gezählt werden ganze Tage vor Veranstaltungsbeginn.
-   Ob Wochenfristen nach § 32 AVG auf den nächsten Werktag fallen, ist hier nicht modelliert.
+   Ob § 33 Abs 2 AVG (Ende der Frist an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember) auf diese vom
+   Beginn zurückgerechneten Fristen wirkt, ist hier nicht modelliert.
 3. **Tatsachen als Eingabe:** Die Eingabe-Felder (Gemeinden, Bezirke, Besucherzahl, Tanz mit Schaumstoffen,
    Motorsport, Freizeitpark, Musikfestival) sind Pflichtfelder ohne Voreinstellung.
 
@@ -59,7 +79,9 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
 * § 5 (Inhalt der Anmeldung), § 6 (Verfahren, Stellungnahmen, Auflagen), § 7 (Bewilligung im Umherziehen,
   einschließlich der Verlässlichkeit nach § 7 Abs 4), § 8 bis § 8c (Tanzschulen und Anerkennung von Berufsqualifikationen).
 * § 10 (Veranstaltungsbetriebsstätte), § 11, § 13, § 15 bis § 17a. § 14 Abs 2 (Verfall) nur dem Namen nach.
-* Die Ausnahmen des § 1 Abs 4 (etwa Gastgewerbe, Schulen, Brauchtum).
+* § 1 Abs 1 und 2 (Öffentlichkeit, siehe oben) und die Ausnahmen des § 1 Abs 4 (etwa genehmigte Gastgewerbebetriebe, Schulen,
+  Volksbrauchtum, Sportveranstaltungen ohne zu erwartende Gefährdung der Zuschauer): Trifft eine Ausnahme zu, ist nicht
+  anzumelden, auch wenn das Modell eine Stelle nennt.
 * Die Strafhöhe wird nur als Zahl festgehalten (`hoechstStrafeEuro`), nicht nach Tatbestand bemessen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -154,6 +176,13 @@ theorem nachreichung_spaeter_als_anmeldung (s : Stelle) :
     nachreichungsfristTage s < anmeldefristTage s := by
   cases s <;> decide
 
+/-- § 12 Abs 1 Z 1: die Werte der Nachreichungsfrist je Stelle, zwei Wochen und vier Wochen (Definitionsentfaltung,
+ausgewiesen). -/
+theorem nachreichungsfrist_werte :
+    nachreichungsfristTage .gemeinde = 14 ∧ nachreichungsfristTage .bezirksverwaltungsbehoerde = 28 ∧
+      nachreichungsfristTage .landesregierung = 28 := by
+  decide
+
 /-- Anwendung auf die Gemeinde: Nachreichung bis 14 Tage, Anmeldung bis 28 Tage vor Beginn. -/
 example : 14 < 28 := nachreichung_spaeter_als_anmeldung .gemeinde
 
@@ -228,6 +257,13 @@ example : zustaendigkeit { beispielBasis with mehrereGemeinden := true } =
 
 example : zustaendigkeit { beispielBasis with mehrereBezirke := true, besucherGleichzeitig := 10 } =
     .landesregierung := by
+  decide
+
+/-- § 4 Abs 1 Z 2 lit c: eine Schaumparty in einer Gemeinde gehört zur Bezirksverwaltungsbehörde; ein Musikfestival unter der
+Schwelle der Z 3 lit d bleibt bei der Gemeinde. -/
+example : zustaendigkeit { beispielBasis with tanzMitSchaumStoffen := true } = .bezirksverwaltungsbehoerde ∧
+    zustaendigkeit { beispielBasis with musikfestival := true } = .gemeinde ∧
+    zustaendigkeit { beispielBasis with besucherGleichzeitig := 50001 } = .bezirksverwaltungsbehoerde := by
   decide
 
 /-- § 14: Geldstrafe bis zu 7 000 Euro. -/

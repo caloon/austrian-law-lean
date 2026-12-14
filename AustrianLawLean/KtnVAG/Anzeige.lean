@@ -12,8 +12,9 @@ Wortlaut (Auszug, RIS):
 
 § 6 Abs 1: „Einer Bewilligung bedürfen, sofern sie nicht vom Anwendungsbereich dieses Gesetzes ausgenommen
 sind, folgende Veranstaltungen:“, etwa lit b „Veranstaltungen, zu denen während des gesamten
-Veranstaltungszeitraums der jeweiligen Veranstaltung mehr als 20.000 Besucher oder Teilnehmer erwartet werden“
-(lit h ist entfallen). Die Buchstaben a bis j werden hier nicht einzeln modelliert; die Einordnung nach Gruppe ist Eingabe.
+Veranstaltungszeitraums der jeweiligen Veranstaltung mehr als 20.000 Besucher oder Teilnehmer erwartet werden“ oder die
+gleichzeitig „von 20.000 Besuchern oder Teilnehmern innerhalb der Veranstaltungsstätte besucht werden können“ (hier ohne
+„mehr als“, anders als in der ersten Alternative und in § 2 Z 8 des Steiermärkischen Veranstaltungsgesetzes) (lit h ist entfallen). Die Buchstaben a bis j werden hier nicht einzeln modelliert; die Einordnung nach Gruppe ist Eingabe.
 
 § 15 Abs 1: Der Antrag muss „bei Veranstaltungen nach § 6 Abs. 1 lit. i und j spätestens vierzehn Tage, […]
 bei Veranstaltungen nach § 6 Abs. 1 lit. d, e, f, g und h spätestens einen Monat […] bei Veranstaltungen nach
@@ -25,16 +26,23 @@ sie“ lit a „die Bewilligung von Anträgen nach § 6 Abs. 1 lit. i und j inne
 von drei Wochen und“ lit c „[…] innerhalb von sechs Wochen ab Einlangen des Antrages mit Bescheid zu versagen.“
 
 § 16 Abs 4 (nicht modelliert, ändert den Beginn; Gesamtansicht des Gesetzes im RIS, 14. Dezember 2026): Die Fristen nach
-§ 15 beginnen erst mit dem rechtzeitigen Einlangen eines mängelfreien und vollständigen Antrags; die Behörde darf die
+§ 15 beginnen erst mit dem rechtzeitigen Einlangen eines mängelfreien und vollständigen Antrags, und ordnet die Behörde
+weitere Unterlagen an (§ 16 Abs 3), erst mit deren Vorlage; die Behörde darf die
 Entscheidungsfrist nach § 15 einmal angemessen verlängern.
 
 § 30 Abs 1 lit a: Verwaltungsübertretung, wer „bewilligungspflichtige Veranstaltungen ohne Bewilligung oder
 abweichend von dieser durchführt“; § 30 Abs 2: „mit Geldstrafe bis zu 7260 Euro zu bestrafen.“
 
-Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „Kärntner Veranstaltungsgesetz
-2010“): Lvwg und VwGH ohne Treffer. Ein VwGH-Beschluss nach Suchwort (13. 2. 2024, Ra 2024/02/0025,
-ECLI:AT:VWGH:2024:RA2024020025.L00) betrifft § 8 Abs 3 (Veranstaltungsverbot am Karfreitag) und § 33 Abs 7 (Weitergeltung von
-Altbewilligungen) und keinen modellierten Paragraphen. Schlussbestimmungen gelesen: § 33 betrifft das Inkrafttreten der
+Das Gesetz gilt nur für **öffentliche** Veranstaltungen (§ 1 Abs 1) und nimmt viele Arten ganz aus (§ 1 Abs 2). Beides
+setzt das Modell voraus und prüft es nicht.
+
+Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (OGD-API) nach dem Normkürzel des RIS, `VeranstaltungsG Krnt 2010`
+(unter dem Gesetzestitel findet die Suche nichts): VwGH 3 Dokumente zu einem Beschluss, LVwG keines. Zu § 6, § 15 und § 30
+Abs 2 wurde keine Entscheidung gefunden. Der Beschluss (VwGH 13. 2. 2024, Ra 2024/02/0025,
+ECLI:AT:VWGH:2024:RA2024020025.L00) betrifft § 33 Abs 7 (Weitergeltung von Altbewilligungen) und das Verbot am Karfreitag nach
+§ 8 Abs 3 in der damaligen Fassung. Dieses ausnahmslose Verbot hat der VfGH mit Ablauf des 31. Dezember 2025 aufgehoben
+(11. 12. 2024, G 110/2024, ECLI:AT:VFGH:2024:G110.2024); seit LGBl. Nr. 14/2026 gilt am Karfreitag ein eingeschränktes Verbot (§ 8 Abs 4).
+Schlussbestimmungen gelesen: § 33 betrifft das Inkrafttreten der
 Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in der Fassung LGBl. Nr. 65/2017 bzw. 14/2026.
 
 ## Befunde
@@ -42,8 +50,9 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
 * **Die Frist richtet sich nach der Gruppe, nicht nach der Größe allein:** Für die Gruppen a bis c ist der Antrag
   zwei Monate, für d bis h einen Monat und für i und j vierzehn Tage vorher einzureichen (`antragsfrist`).
 * **Die Versagungsfrist ist für jede Gruppe kürzer als die Antragszeit:** Langt ein vollständiger, mängelfreier
-  Antrag rechtzeitig ein und verlängert die Behörde die Frist nicht (§ 16 Abs 4), endet die Versagungsfrist vor dem
-  Beginn (`versagung_in_antragszeit`, mit der kürzesten Länge der Monate, Annahme 1).
+  Antrag rechtzeitig ein, ordnet die Behörde keine weiteren Unterlagen an und verlängert sie die Frist nicht (§ 16 Abs 3
+  und Abs 4), endet die Versagungsfrist vor dem Beginn (`versagung_in_antragszeit`, mit der kürzesten Länge der Monate, ohne
+  Verschiebung des Fristendes, Annahmen 1 und 3).
 * **Keine Monatsfrist ist in Tagen festgelegt:** Die Fristen nach Monaten bleiben als `Frist.monate`, die
   Umrechnung ist nur eine Untergrenze (Annahme 1): ein Monat mindestens 28 Tage, zwei Monate mindestens 59 Tage.
 
@@ -58,11 +67,19 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
    Monatsfristen nach § 32 AVG zu rechnen sind, ist hier nicht modelliert.
 2. **Gruppen als Eingabe:** Welche Buchstaben des § 6 Abs 1 eine Veranstaltung erfüllt, ist eine Tatfrage und
    wird als `Kategorie` eingegeben. Die Gruppen a bis c, d bis h und i bis j sind nach § 15 zusammengefasst.
+3. **Keine Verschiebung des Fristendes:** Nach § 33 Abs 2 AVG verschiebt sich ein Fristende an einem Samstag, Sonntag,
+   Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag. Das Modell rechnet ohne diese Regel. Gilt sie auch
+   für die Versagungsfrist, trägt der Befund zur Versagungsfrist für lit i und j nicht immer: Langt der Antrag für den
+   2. April 2024 am 19. März ein, fällt der zehnte Tag auf den Karfreitag und das Fristende auf den Dienstag nach Ostern,
+   also auf den Tag des Beginns. Für die beiden anderen Gruppen reicht der Abstand immer. Offen (Issue #934 fragt dasselbe für
+   andere Verwaltungsfristen).
 
 ## Nicht modelliert
 
 * Die Tatbestände des § 6 Abs 1 lit a bis j im Einzelnen (Tourneebetrieb, Motorsport, Peep-Shows, Tierschauen,
   Pratermäßige Veranstaltungen, freie Veranstaltungen nach § 7).
+* § 1 (Öffentlichkeit, Ausnahmen), § 7 (freie Veranstaltungen, ohne Bewilligung) und § 8 (verbotene Veranstaltungen, etwa am
+  24. Dezember).
 * § 6 Abs 2 bis § 6 Abs 8 (Bewilligungsvoraussetzungen, Genehmigungsfiktion nach § 15 Abs 7 und Abs 8),
   § 9 bis § 14 (Veranstaltungsstätten und -einrichtungen), § 15 Abs 2 und Abs 5 (Genehmigung der Stätten).
 * § 19 bis § 26 (Behördenzuständigkeit, Organbefugnisse, Register).
@@ -135,7 +152,8 @@ theorem antrag_sicher_verspaetet_grenzen :
   decide
 
 /-- Die Versagungsfrist ist in jeder Gruppe kürzer als die kürzeste Antragszeit: Läuft sie ab dem Einlangen eines
-rechtzeitigen Antrags (vollständig und mängelfrei, ohne Verlängerung nach § 16 Abs 4), endet sie vor dem Beginn. -/
+rechtzeitigen Antrags (vollständig und mängelfrei, ohne Verlängerung nach § 16 Abs 4 und ohne Verschiebung nach § 33 Abs 2
+AVG, Annahme 3), endet sie vor dem Beginn. -/
 theorem versagung_in_antragszeit (k : Kategorie) :
     tageMindest (versagungsfrist k) < tageMindest (antragsfrist k) := by
   cases k <;> decide
@@ -151,6 +169,13 @@ Tage (ij), ein Monat mindestens 28 Tage (defgh), zwei Monate mindestens 59 Tage 
 theorem antragsfrist_werte :
     tageMindest (antragsfrist .ij) = 14 ∧ tageMindest (antragsfrist .defgh) = 28 ∧
       tageMindest (antragsfrist .abc) = 59 := by
+  decide
+
+/-- § 15 Abs 4: die Versagungsfristen in Tagen (Definitionsentfaltung, ausgewiesen): zehn Tage (ij), drei Wochen (defgh),
+sechs Wochen (abc). -/
+theorem versagungsfrist_werte :
+    tageMindest (versagungsfrist .ij) = 10 ∧ tageMindest (versagungsfrist .defgh) = 21 ∧
+      tageMindest (versagungsfrist .abc) = 42 := by
   decide
 
 /-- Beispiel: die Gruppe abc hat sechs Wochen (42 Tage) Versagungszeit; kam der Antrag 59 Tage vor Beginn (die
