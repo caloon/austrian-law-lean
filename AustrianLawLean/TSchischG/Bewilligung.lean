@@ -45,7 +45,9 @@ Kein Rechtsprechungssatz in diesem Modul (13. 12. 2026).
   Erteilt wird nur, wenn jede feststeht (`erteilung_ja_gdw_alle_ja`).
 * **Die Regelfälle der Unverlässlichkeit sind berechenbar (`verlaesslich`, nur Abs 4 Satz 1):** Nicht verlässlich ist, wer (vorsätzliche Handlung mit mehr als einem Jahr Strafdrohung
   oder Vermögens- oder Sittlichkeitsdelikt) verurteilt wurde, es sei denn die Verurteilung ist getilgt oder beschränkt
-  (`getilgte_verurteilung_schadet_nicht`, `ungetilgte_vermoegensstraftat_unverlaesslich`).
+  (`getilgte_verurteilung_schadet_nicht`, `ungetilgte_vermoegensstraftat_unverlaesslich`). Liegt kein solcher Fall vor, ist die
+  Verlässlichkeit damit nicht bejaht: Sie bleibt eine Wertung des Aufrufers (`Antrag.verlaesslichSonst`), deren `offen` die Erteilung offen lässt
+  (`ohne_regelfall_bleibt_verlaesslichkeit_wertung`).
 * **Die Fortbildung wird nach fünf Jahren Pflicht (`fortbildung_grenze_beidseitig`):** Eine Prüfung vom 1. März 2020 verlangt bei einem Antrag
   am 1. März 2025 noch keine Fortbildungsbestätigung („mehr als fünf Jahre“), am 2. März 2025 schon (Lesart: gerechnet über den Jahrestag,
   `Datum.plusJahre`).
@@ -58,7 +60,9 @@ Kein Rechtsprechungssatz in diesem Modul (13. 12. 2026).
   Begünstigten selbst (Abs 2a) und die Prüfung der Dokumente (Abs 4 Satz 2 bis 5, Abs 5, Abs 8, Abs 10, einschließlich der dreimonatigen
   Höchstdauer der Unterlagen). `Antrag.beguenstigt` und `Antrag.gegenseitigkeitNachgewiesen` sind Tatsachen der Eingabe.
 * Ob die Prüfungen (§§ 22, 24, 28, 32, 33) im Einzelnen erfolgreich waren: das Modell nimmt `Option Datum` (Datum der erfolgreichen Ablegung).
-* **Verlässlichkeit:** Abs 4 Satz 1 nennt Fälle der Unverlässlichkeit; `verlaesslich` prüft nur diese Regelfälle, nicht, ob jemand aus anderen Gründen unverlässlich ist (Lücke, kein „ja“ im Rechtssinn).
+* **Verlässlichkeit:** Abs 4 Satz 1 nennt Fälle, in denen jemand „als nicht verläßlich“ anzusehen ist; ob diese Aufzählung abschließend ist, sagt der
+  Wortlaut nicht. `verlaesslich` prüft nur diese Regelfälle; liegt keiner vor, entscheidet die Wertung `Antrag.verlaesslichSonst` (andere Gründe
+  der Unverlässlichkeit, nicht modelliert).
 * `Befaehigung.fortbildungBestaetigt` ist ein einziges Bool für „eine entsprechende Fortbildungsveranstaltung“ (Annahme: eine Bestätigung genügt für alle alten Prüfungen); `Antrag.haftpflicht` heißt „ausreichend“ nach der Mindestversicherungssumme der Verordnung nach § 8 Abs 6, nicht geprüft.
 * Bescheid, Verfahren und Name der Schischule außerhalb des Bool-Felds `nameEntspricht` (Abs 9) und die Verhältnisse nach der Erteilung
   (§ 6 bis § 11).
@@ -182,6 +186,9 @@ structure Antrag where
   gegenseitigkeitNachgewiesen : Bool
   /-- Abs 4: Verurteilungen, die das Strafregister zeigt. -/
   verurteilungen : List Verurteilung
+  /-- lit c: verlässlich, soweit kein Regelfall des Abs 4 Satz 1 vorliegt (Wertung; andere Gründe der Unverlässlichkeit prüft das Modell
+      nicht). -/
+  verlaesslichSonst : Wertung
   /-- lit c: körperlich und geistig geeignet (Wertung auf Grundlage des ärztlichen Zeugnisses, Abs 5). -/
   geeignet : Wertung
   /-- lit c, Abs 6: die Nachweise der fachlichen Befähigung. -/
@@ -202,13 +209,14 @@ structure Antrag where
   nameEntspricht : Bool
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2 mit Abs 3, 3a und 9: jede Voraussetzung mit ihrem Stand. **Lesart:** „volljährig“ nach der zivilrechtlichen Regel
+/-- § 5 Abs 2 mit Abs 3, 3a und 9: jede Voraussetzung mit ihrem Stand. Die Verlässlichkeit ist `nein`, wenn ein Regelfall des Abs 4 Satz 1
+    vorliegt, sonst die Wertung `verlaesslichSonst`. **Lesart:** „volljährig“ nach der zivilrechtlichen Regel
     (`Datum.vollendetAmAnfang`, 18. Lebensjahr am Tag des Geburtstags vollendet). -/
 def voraussetzungen (a : Antrag) : List (Voraussetzung × Wertung) :=
   [ (.volljaehrig, Wertung.ofBool (Datum.vollendetAmAnfang a.geburt a.antragstag 18)),
     (.entscheidungsfaehig, a.entscheidungsfaehig),
     (.beguenstigt, Wertung.ofBool (a.beguenstigt || a.gegenseitigkeitNachgewiesen)),
-    (.verlaesslich, Wertung.ofBool (verlaesslich a.verurteilungen)),
+    (.verlaesslich, if verlaesslich a.verurteilungen then a.verlaesslichSonst else .nein),
     (.geeignet, a.geeignet),
     (.fachlichBefaehigt, Wertung.ofBool (befaehigt a.befaehigung a.antragstag)),
     (.haftpflichtversichert, Wertung.ofBool a.haftpflicht),
@@ -222,7 +230,8 @@ def alle : List (Voraussetzung × Wertung) → Wertung
   | [] => .ja
   | x :: xs => Wertung.und x.2 (alle xs)
 
-/-- § 5 Abs 2: Ist die Bewilligung zu erteilen? `ja`: alle im Modell geprüften Voraussetzungen stehen fest (die Verlässlichkeit nur im Rahmen der Regelfälle des Abs 4 Satz 1, also kein „ja“ im Rechtssinn: andere Gründe der Unverlässlichkeit prüft das Modell nicht). `nein`: mindestens eine fehlt sicher. `offen`: keine fehlt
+/-- § 5 Abs 2: Ist die Bewilligung zu erteilen? `ja`: alle Voraussetzungen stehen fest (die Verlässlichkeit über die Regelfälle des Abs 4
+    Satz 1 hinaus nur, wenn der Aufrufer sie mit `verlaesslichSonst` bejaht). `nein`: mindestens eine fehlt sicher. `offen`: keine fehlt
     sicher, aber eine ist nicht entschieden. -/
 def erteilung (a : Antrag) : Wertung := alle (voraussetzungen a)
 
@@ -253,16 +262,17 @@ theorem allein_kein_buero_noetig (a : Antrag) (h : a.nurInhaberUnterrichtet = tr
     (Voraussetzung.bueroUndSammelplatz, Wertung.ja) ∈ voraussetzungen a := by
   simp [voraussetzungen, h]
 
-/-- Ein vollständig und eindeutig erfüllter Antrag (Beispiel): volljährig, begünstigt, unbescholten, geeignet, befähigt, versichert,
+/-- Ein vollständig und eindeutig erfüllter Antrag (Beispiel): volljährig, begünstigt, unbescholten und (Annahme des Beispiels) auch sonst
+    verlässlich, geeignet, befähigt, versichert,
     Büro geeignet, nicht fremdsprachig, Name zulässig. -/
 def beispielAntrag : Antrag :=
   { geburt := ⟨1990, 5, 20⟩, antragstag := ⟨2026, 12, 1⟩, entscheidungsfaehig := .ja, beguenstigt := true, gegenseitigkeitNachgewiesen := false,
-    verurteilungen := [], geeignet := .ja,
+    verurteilungen := [], verlaesslichSonst := .ja, geeignet := .ja,
     befaehigung := ⟨some ⟨2026, 1, 10⟩, some ⟨2026, 1, 11⟩, some ⟨2026, 1, 12⟩, some ⟨2026, 1, 13⟩, true, 25, false⟩,
     haftpflicht := true, bueroGeeignet := .ja, nurInhaberUnterrichtet := false, besitztBereitsBewilligung := false,
     fremdsprachig := false, deutschAusreichend := .nein, nameEntspricht := true }
 
-/-- Beispiele für jeden Ausgang der Erteilung: `ja` (alles Modellierte erfüllt, Verlässlichkeit nur im Rahmen von `verlaesslich`), `nein` (bereits eine Bewilligung in Tirol; auch bei offener Eignung), `offen`
+/-- Beispiele für jeden Ausgang der Erteilung: `ja` (alles erfüllt, die Verlässlichkeit als Annahme des Beispiels bejaht), `nein` (bereits eine Bewilligung in Tirol; auch bei offener Eignung), `offen`
     (Eignung offen, sonst alles erfüllt). Und die Volljährigkeitsgrenze: am Tag des 18. Geburtstags erfüllt, am Vortag nicht. -/
 theorem erteilung_alle_ausgaenge :
     erteilung beispielAntrag = .ja ∧
@@ -270,5 +280,12 @@ theorem erteilung_alle_ausgaenge :
     erteilung { beispielAntrag with geeignet := .offen } = .offen ∧
     erteilung { beispielAntrag with geburt := ⟨2008, 12, 1⟩ } = .ja ∧
     erteilung { beispielAntrag with geburt := ⟨2008, 12, 2⟩ } = .nein := by decide
+
+/-- **Satz (§ 5 Abs 4 Satz 1, Lücke ehrlich offen):** Liegt kein Regelfall der Unverlässlichkeit vor und ist die übrige Verlässlichkeit nicht
+    entschieden, ist die Erteilung bei sonst erfüllten Voraussetzungen `offen`, nicht `ja`; ein ungetilgtes Vermögensdelikt ergibt `nein`, auch wenn
+    die Wertung `ja` lautet. -/
+theorem ohne_regelfall_bleibt_verlaesslichkeit_wertung :
+    erteilung { beispielAntrag with verlaesslichSonst := .offen } = .offen ∧
+    erteilung { beispielAntrag with verurteilungen := [⟨false, true, false, false⟩] } = .nein := by decide
 
 end AustrianLawLean.TSchischG.Bewilligung

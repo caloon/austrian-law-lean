@@ -50,6 +50,16 @@ bindet nur den entschiedenen Fall.
   selbst prüft, steht unter „Nicht modelliert“. Das Gericht legte § 5 Abs 2 lit a in der damaligen Fassung („eigenberechtigt“) zugrunde; heute
   lautet die Bestimmung „volljährig und im Hinblick auf den Betrieb einer Schischule entscheidungsfähig“.
 
+Die Abfrage oben war eine Normabfrage. Eine Volltextsuche nach „Schischulgesetz“ beim Landesverwaltungsgericht (14. 12. 2026) ergibt 35 Treffer;
+die zehn ersten wurden angesehen. Zwei davon wenden § 57 Abs 1 lit a auf das Anbieten an, beide ebenfalls nur als Anwendung, die Revision jeweils
+nicht zulässig:
+
+* **LVwG Tirol LVwG-2019/27/2220-7, 23. 7. 2020 (`ECLI:AT:LVWGTI:2020:LVwG.2019.27.2220.7`)** und **LVwG-2020/48/0554-4, 31. 7. 2020
+  (`ECLI:AT:LVWGTI:2020:LVwG.2020.48.0554.4`):** Wer ohne Schischulbewilligung im Internet entgeltliches Langlauf-Gruppentraining anbietet, bietet
+  die Erteilung von Schiunterricht an; die Strafen nach § 57 Abs 1 lit a in Verbindung mit § 3 Abs 1 wurden bestätigt (im zweiten Verfahren
+  herabgesetzt). Im Modell entspricht das `anbieten_gleich_ausueben` mit `Art.unterricht`; ob ein Training Unterricht im Sinn des § 1 Abs 2 ist,
+  bleibt eine Tatsache der Eingabe.
+
 ## Befunde
 
 * **Ohne Erwerbsmäßigkeit kein Anwendungsbereich (`unentgeltlich_nicht_erfasst`):** Entgelt und sonstiger wirtschaftlicher Vorteil sind die zwei
@@ -65,6 +75,11 @@ bindet nur den entschiedenen Fall.
 
 ## Nicht modelliert
 
+* **Lesart zu § 1 Abs 1 lit b:** Der Wortlaut nennt das Führen und Begleiten im freien Schiraum „im Rahmen des Betriebes von Schischulen“. Das
+  Modell liest diese Worte als Beschreibung der Art der Tätigkeit und nicht als Einschränkung auf Tätigkeiten, die bereits in einer Schischule
+  ausgeübt werden; sonst liefe der Vorbehalt des § 3 Abs 2 für das Führen außerhalb von Schischulen leer. Ebenso ist es Lesart, dass das Führen
+  eine „Tätigkeit als Schilehrer“ im Sinn des § 57 Abs 1 lit a ist (§ 9 Abs 1 lit d zählt die Führer zu den Lehrkräften einer Schischule).
+  Rechtsprechung dazu wurde nicht gefunden.
 * Der Ausflugsverkehr aus anderen Ländern und Staaten (§§ 4a, 4b): `Eingabe.ausflugsverkehr` ist eine Wertung des Aufrufers; welche Meldungen
   und Voraussetzungen dazugehören, steht nicht im Modell. Dass § 3 Abs 2 (Führen im freien Schiraum) den Ausflugsverkehr nicht nennt, wird
   wörtlich genommen (Lesart): Er befreit im Modell nur den Unterricht; ein Führer im Ausflugsverkehr kommt daher auf „Tatbestand erfüllt“, was ein

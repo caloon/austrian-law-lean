@@ -93,3 +93,7 @@ Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 6, Klasse 4: 6
 * 3.3: `rueckerstattungPflicht` dokumentiert, dass `zugangserfuellt` die bereits entschiedene Frage ist.
 * 3.4: wie 2.1 des anderen Berichts. 3.5, 3.6, 4.5: Sätze, die nur Definitionen entfalten, heißen jetzt „Ausgewiesen“ statt „Befund“ (FHG); in `TSchischG/Bewilligung` bleibt der Hinweis in den Docstrings der Sätze als einfache Beispiele.
 * 4.1, 4.2, 4.4, 4.6: Grenzsätze 16/18 Jahre, Beispieldaten, Verweis, Randfall 15. Mai 2027 in `frage_tod_in_der_saison`. 4.3 (Docstring-Überschuss in `vereinsausnahme_nein_trotz_umgehung_offen`) bleibt unverändert, klasse 4.
+
+## Erledigung (Endprüfung)
+
+* 3.4 (und 2.1 des anderen Berichts) jetzt im Code behoben: `TSchischG.Bewilligung.voraussetzungen` setzt die Verlässlichkeit außerhalb der Regelfälle auf die Wertung `Antrag.verlaesslichSonst` statt auf `ja`; Satz `ohne_regelfall_bleibt_verlaesslichkeit_wertung`.

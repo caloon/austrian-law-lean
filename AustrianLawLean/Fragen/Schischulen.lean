@@ -33,7 +33,7 @@ theorem frage_verein :
     einordnung { beispielUnterricht with verein := some ⟨true, true, true, .ja⟩ } = .ausgenommen := by decide
 
 open TSchischG.Betrieb in
-/-- **Frage:** Eine Gruppe von Gästen einer bewilligten Schischule hat 14 Personen. Ist das zulässig? **Antwort:** Nur mit Wertung: Bis zwölf Personen ja; zwischen 13 und
+/-- **Frage:** Eine Gruppe von Gästen einer bewilligten Schischule hat 14 Personen. Ist das zulässig? **Antwort:** Offen, es hängt an zwei Wertungen: Bis zwölf Personen ja; zwischen 13 und
     15 nur, wenn zwingende Gründe die Überschreitung rechtfertigen und sie kurzfristig ist (§ 8 Abs 4 TSchischG); 16 und mehr nie. Ohne
     zwingenden Grund sind 14 nicht zulässig, bei zwingendem, kurzfristigem Grund ja. -/
 theorem frage_gruppe_vierzehn :

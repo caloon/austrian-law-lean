@@ -67,8 +67,11 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 * **„Vertragsdauer von 12 Monaten ab Vertragsabschluss“ (Abs 4):** gezählt ab dem Tag des Vertragsabschlusses.
 * **„Erfolgt“ (Abs 3, Semesterfrist):** Maßgeblich ist der Tag der Kündigungserklärung; ein Hinweis auf den Zugang fehlt im Gesetz.
   Ein Semesterende, das das Heimstatut festlegt, ist Eingabe.
-* **Semesterende vor dem Ablauf des Folgemonats:** Das Gesetz nennt das nicht; das Modell wendet das Semesterende nur an, wenn es
-  nicht vor dem Ablauf des Folgemonats liegt (eine Kündigung wirkt nicht rückwirkend), sonst bleibt es beim anderen Ende.
+* **Semesterende vor dem Ablauf des Folgemonats:** Das Gesetz nennt den Fall nicht. Das Modell wendet das Semesterende nur an, wenn es
+  nicht vor dem Ablauf des Folgemonats liegt, sonst bleibt es beim anderen Ende (Lesart: Satz 2 verkürzt eine vereinbarte längere Frist,
+  unterschreitet aber die Frist des Satzes 1 nicht). Liegt ein Semesterende zwischen dem Tag der Kündigung und dem Ablauf des Folgemonats,
+  ergibt das Modell daher das vereinbarte Ende (Beispiel in `wirksamesEnde_beispiele`); ob das Semesterende dann „jedenfalls“ wirkt, sagt der
+  Wortlaut nicht. Bei den üblichen Semesterenden (Ende Jänner, Ende Juni und später) tritt der Fall nicht ein.
 * **Gefahr (§ 6, siehe `Heimbetrieb`) und Anhörung:** Das Modell verlangt die Anhörung bei Z 2, 3 und 6 stets; die Ausnahme des
   Abs 6 (Gefahr in Verzug, wenn die Heimvertretung nicht zusammentreten kann) ist nicht modelliert.
 * **Z 6 mischt Tat- und Rechtsfrage:** `grundLiegtVor` fasst bei Z 1, 2, 3, 5 und 6 Tatsachenfeststellung und Wertung („grob“) in
