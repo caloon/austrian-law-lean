@@ -97,8 +97,9 @@ def aufwertungszahl : Nat → Option Nat
 7,55 Euro (§ 809 Abs 3, § 108 Abs 6 Satz 1), nicht der aufgewertete Rechenwert 8,10 Euro. -/
 def gebuehr2027 (az : Nat) : Nat := fortschreibung ASVG.Rezeptgebuehr.gebuehr2026 az
 
-/-- **Satz (Nachrechnung der Kundmachungen 2021 bis 2025):** Für jedes Jahr, für das Vorjahresbetrag, Aufwertungszahl und kundgemachter Betrag vorliegen,
-stimmt `fortschreibung` mit der Kundmachung überein. -/
+/-- **Satz (Nachrechnung der Kundmachungen 2021 bis 2025):** Für die fünf Jahre 2021 bis 2025 (Zahlenpaare aus den Anmerkungen zu § 136 und § 108a ASVG, hier
+von Hand eingesetzt; die Anbindung an die Tabellen folgt in `kundgemacht_tabellen`) stimmt `fortschreibung` mit der Kundmachung überein. Für 2026 gilt das
+nicht (`ohne_809_waere_2026_810`). -/
 theorem kundgemacht_nachgerechnet :
     fortschreibung 630 1033 = 650 ∧ fortschreibung 650 1021 = 665 ∧ fortschreibung 665 1031 = 685 ∧
     fortschreibung 685 1035 = 710 ∧ fortschreibung 710 1063 = 755 := by
@@ -128,7 +129,8 @@ aufgerundet; das ist die kaufmännische **Lesart**, der Wortlaut sagt zum Halbfa
 theorem auf5Runden_halbfall : auf5Runden 2499 = 0 ∧ auf5Runden 2500 = 5 ∧ auf5Runden 7499 = 5 ∧ auf5Runden 7500 = 10 := by
   decide
 
-/-- **Satz (Vielfaches von fünf Cent, ∀):** Jede Fortschreibung ist ein Vielfaches von fünf Cent. -/
+/-- **Satz (Vielfaches von fünf Cent, ∀):** Jede Fortschreibung ist ein Vielfaches von fünf Cent. Das folgt schon aus der Form der Rundung
+(`auf5Runden` endet mit „mal 5“); der Satz hält es fest, ist aber keine eigene Einsicht über das Gesetz. -/
 theorem fortschreibung_vielfaches (v az : Nat) : fortschreibung v az % 5 = 0 := by
   unfold fortschreibung auf5Runden
   omega
