@@ -79,6 +79,7 @@ SEITEN = [
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/karte.md", "karte.html", "Karte"),
+    ("site/gesetze.md", "gesetze.html", "Gesetze"),
     ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
     ("site/diagramme.md", "diagramme.html", "Diagramme"),
     ("site/befunde.md", "befunde.html", "Befunde"),
@@ -103,7 +104,7 @@ DIAGRAMM_SEITEN = [
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -1168,6 +1169,9 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
               '<a class="entry-card" href="karte.html"><b>Karte</b>'
               '<span>Umfangskarte der Bibliothek nach Rechtsgebieten: was abgedeckt ist und was noch fehlt</span></a>',
+              '<a class="entry-card" href="gesetze.html"><b>Gesetze</b>'
+              '<span>Paragraph für Paragraph: welche Bestimmungen der großen Gesetze (ABGB, StGB, AVG, …) erfasst sind, '
+              'mit Gliederung, Anteil und Lean-Modul; dazu alle Gesetze im Modell</span></a>',
               '<a class="entry-card" href="grundrechte.html"><b>Grundrechte</b>'
               '<span>Karte der österreichischen Grundrechte (StGG, EMRK, B-VG, Minderheiten, Datenschutz) mit '
               'Prüfschablonen und Lücken</span></a>',
@@ -1312,33 +1316,15 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
         nav.append(f'<a href="{basis}leanviz/">Deklarationskarte</a>')
     nav.append(f'<a href="{REPO}">GitHub</a>')
     kopf = TITEL if titel == TITEL else f"{titel} · {TITEL}"
-    return f"""<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(kopf)}</title>
-<link rel="stylesheet" href="{basis}style.css">
-</head>
-<body>
-<header>
-  <a class="brand" href="{basis}index.html">{TITEL}</a>
-  <nav>{' '.join(nav)}</nav>
-</header>
-<div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft.
-  <a href="{basis}index.html#haftungsausschluss">Haftungsausschluss</a></div>
-<main>
-{body}
-</main>
-<footer>
-  Inoffiziell, keine Rechtsauskunft. Rechtsstand {rechtsstand()}. Erzeugt aus dem Repository
-  <a href="{REPO}">haraldschilly/austrian-law-lean</a>, Apache-2.0.
-  Gesetzestexte: RIS, CC BY 4.0.
-  · <a href="https://harald.schil.ly/impressum/">Impressum</a>
-</footer>
-</body>
-</html>
-"""
+    return (f'<!doctype html><html lang="de"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{html.escape(kopf)}</title><link rel="stylesheet" href="{basis}style.css"></head><body>'
+            f'<header><a class="brand" href="{basis}index.html">{TITEL}</a><nav>{"".join(nav)}</nav></header>'
+            f'<div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft. '
+            f'<a href="{basis}index.html#haftungsausschluss">Haftungsausschluss</a></div>\n<main>\n{body}\n</main>\n'
+            f'<footer>Inoffiziell, keine Rechtsauskunft. Rechtsstand {rechtsstand()}. Erzeugt aus dem Repository '
+            f'<a href="{REPO}">haraldschilly/austrian-law-lean</a>, Apache-2.0. Gesetzestexte: RIS, CC BY 4.0. '
+            f'· <a href="https://harald.schil.ly/impressum/">Impressum</a></footer>\n</body></html>\n')
 
 
 # --- Ausprobieren: eine Seite je Prüfung mit Eingabe, Befehl und echter Ausgabe (site/pruefungen.json) ---------
@@ -1569,7 +1555,10 @@ def umfang_karte_block() -> str:
     import umfang_karte
     umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
     stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
-    return umfang_karte.interaktiv(umfang, stand)
+    liste = json.loads((ROOT / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
+    seiten = {g["gesetzesnummer"]: f"gesetze/{g['kurz'].lower()}.html" for g in liste
+              if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
+    return umfang_karte.interaktiv(umfang, stand, seiten)
 
 
 
@@ -1688,6 +1677,11 @@ def main() -> None:
         )
     except ValueError as exc:
         raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
+    import gesetze_seite
+    try:
+        gesetze_karten, gesetze_tabelle, gesetze_liste, _ = gesetze_seite.baue(ROOT)
+    except ValueError as exc:
+        raise SystemExit(f"FEHLER (Gesetze): {exc}") from exc
     inhalt_text, inhalt_liste = inhalt_seiten()
     for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
@@ -1706,6 +1700,7 @@ def main() -> None:
         text = text.replace("<!-- PRAXISFAELLE -->", themen_karten_md(praxisfaelle, ("Praxisfall", "Praxisfälle")))
         if "<!-- DOT:" in text or "<!-- LEAN:" in text:
             text = dot_platzhalter(text)
+        text = text.replace("<!-- GESETZE_KARTEN -->", gesetze_karten).replace("<!-- GESETZE_TABELLE -->", gesetze_tabelle)
         text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
@@ -1755,6 +1750,16 @@ def main() -> None:
                 ziel = aus / e["rel_url"]
                 ziel.parent.mkdir(parents=True, exist_ok=True)
                 ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+
+    # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
+    for e in gesetze_liste:
+        basis = "../" * e["tiefe"]
+        titel, body = md_zu_html(e["md"], toc=False, basis=basis, seite=e["rel_url"])
+        if not CHECK_ONLY:
+            assert aus is not None
+            ziel = aus / e["rel_url"]
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis), encoding="utf-8")
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN: Abläufe aus site/dot.md, Stufenbau aus site/stufenbau.md)
     for quelle, ausgabe in DIAGRAMM_SEITEN:

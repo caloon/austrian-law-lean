@@ -213,6 +213,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_ris.py
    python3 verify/test_richtlinien.py
    python3 verify/test_hoeflich.py
+   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand.json, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
    verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b); nach einem Abbau: --aktualisieren

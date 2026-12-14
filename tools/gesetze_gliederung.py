@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Holt Gliederung und Überschriften der großen Gesetze aus dem RIS für die Webseite „Gesetze“.
+
+    python3 tools/gesetze_gliederung.py abholen [--gesetz ABGB] [--datum JJJJ-MM-TT] [--cache VERZ]
+    python3 tools/gesetze_gliederung.py pruefen [--gesetz ABGB]
+
+`abholen` holt je Gesetz aus `site/gesetze/liste.json` (Standard: alle; `--gesetz` wählt eines) die Liste aller an `--datum` geltenden Dokumente
+(OGD-API v2.6, `tools/ris.py geltende_bestimmungen`) und danach je Dokument einmal das Xml (`NOR….xml`): Die
+Metadaten der Suche enthalten weder die Überschrift eines Paragraphen noch die Gliederung, beide stehen nur im Text
+(`<ueberschrift typ="para">` für die Überschrift, `typ="g1"`, `"g2"`, … für Teil, Hauptstück, Abschnitt; sie stehen
+im Dokument des ersten Paragraphen der Einheit). Jede Abfrage geht über die höfliche HTTP-Schicht (`tools/hoeflich.py`,
+1 s Pause, nie parallel). Der Lauf ist wiederaufnehmbar: Je Dokument liegt eine kleine Datei im Zwischenspeicher
+(Standard `.ris-cache/gesetze/`, nicht im Repo); nur fehlende Dokumente werden geholt. Das Ergebnis ist
+`site/gesetze/<kurz>.json` (eine Zeile je Dokument). Nie im Gate und nie in der CI: rund eine Abfrage je Dokument (ABGB, StGB, AVG,
+ZustG, KSchG zusammen rund 2 100), also einmal und mit Zwischenspeicher.
+
+`pruefen` ist die Offline-Prüfung dieser Dateien (Aufbau, eindeutige Dokumentnummern, Zahl gleich dem Kopf, Zahl
+gleich `site/umfang.json`); sie läuft im Gate über `verify/test_gesetze.py`.
+
+Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel, hervorgehoben), danach
+`python3 tools/gesetze_gliederung.py abholen --gesetz <kurz>`; Seiten und Tabelle entstehen beim Bau (`tools/gesetze_seite.py`).
+Nur Bundesrecht.
+
+Quelle: RIS, https://www.ris.bka.gv.at, CC BY 4.0. Nur Standardbibliothek.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ris  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+AUSGABE = ROOT / "site" / "gesetze"
+CACHE = ROOT / ".ris-cache" / "gesetze"
+QUELLE = "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom"
+NS = "{http://www.bka.gv.at}"
+LISTE = AUSGABE / "liste.json"
+
+
+def gesetze_liste(datei: Path = LISTE) -> list[dict]:
+    """Die Gesetze mit Detailseite aus `site/gesetze/liste.json` (Reihenfolge = Reihenfolge der Seite)."""
+    return json.loads(datei.read_text(encoding="utf-8"))["gesetze"]
+
+
+def gesetze_dict(datei: Path = LISTE) -> dict[str, tuple[str, str]]:
+    """Kurzname -> (Gesetzesnummer, Titel)."""
+    return {g["kurz"]: (g["gesetzesnummer"], g["titel"]) for g in gesetze_liste(datei)}
+
+
+GLIEDERUNG_TYP = re.compile(r"^(g\d+|art|ueber\d*)$")
+
+
+def doc_url(nor: str) -> str:
+    return f"https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.xml"
+
+
+def leer_zu_text(s: str) -> str:
+    return re.sub(r"\s+", " ", s.replace("\xa0", " ")).strip()
+
+
+def text_aus_xml(raw: bytes) -> tuple[str, list[list[str]]]:
+    """Überschrift des Paragraphen und Gliederungsüberschriften aus dem Xml eines RIS-Dokuments.
+
+    Nach der Zeile „Text“ (`<ueberschrift typ="titel">`) und vor der nächsten `typ="titel"`-Überschrift (Anmerkung,
+    Datum, …) stehen die Gliederungsüberschriften (`g1`, `g2`, … sowie `art` für „Artikel 15“) und die Überschrift
+    des Paragraphen (`para`). Eine Überschrift gibt es nicht überall (viele Paragraphen des ABGB haben keine);
+    mehrere `para`-Überschriften (etwa Hinweise „(Anm.: …)“) werden mit „ | “ verbunden."""
+    wurzel = ET.fromstring(raw)
+    drin = False
+    gliederung: list[list[str]] = []
+    para: list[str] = []
+    for el in wurzel.iter(NS + "ueberschrift"):
+        t = leer_zu_text("".join(el.itertext()))
+        typ = el.get("typ") or ""
+        if typ == "titel":
+            drin = t == "Text"
+            continue
+        if not drin or not t:
+            continue
+        if typ == "para":
+            para.append(t)
+        else:
+            gliederung.append([typ, t])
+    return " | ".join(para), gliederung
+
+
+def liste_holen(gesetzesnummer: str, datum: str) -> list[dict]:
+    """Alle geltenden Dokumente eines Gesetzes: Bezeichnung, Dokumentnummer, Dokumenttyp, Kurztitel."""
+    docs = ris.geltende_bestimmungen(gesetzesnummer, datum, None)
+    aus = []
+    for d in docs:
+        allg, k = ris.meta(d)
+        aus.append({"nr": ris.bezeichnung(d), "nor": d["Data"]["Metadaten"]["Technisch"]["ID"],
+                    "typ": k.get("Dokumenttyp", ""), "titel": (allg.get("Kurztitel") or "").strip()})
+    return aus
+
+
+def dokument_holen(nor: str, cache: Path) -> dict:
+    """Überschrift und Gliederung eines Dokuments, aus dem Zwischenspeicher oder (einmal) aus dem RIS."""
+    f = cache / f"{nor}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    ueberschrift, gliederung = text_aus_xml(ris.get(doc_url(nor)))
+    ergebnis = {"u": ueberschrift, "g": gliederung}
+    f.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return ergebnis
+
+
+def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
+    nummer, titel = gesetze_dict()[kurz]
+    cache.mkdir(parents=True, exist_ok=True)
+    lf = cache / f"{kurz}-liste-{datum}.json"
+    if lf.exists():
+        liste = json.loads(lf.read_text(encoding="utf-8"))
+    else:
+        liste = liste_holen(nummer, datum)
+        lf.write_text(json.dumps(liste, ensure_ascii=False), encoding="utf-8")
+    fehlend = [d for d in liste if not (cache / f"{d['nor']}.json").exists()]
+    print(f"{kurz}: {len(liste)} Dokumente, {len(fehlend)} noch zu holen", flush=True)
+    for i, d in enumerate(liste):
+        dokument_holen(d["nor"], cache)
+        if (i + 1) % 100 == 0:
+            print(f"  {kurz}: {i + 1}/{len(liste)}", flush=True)
+    zeilen = []
+    for d in liste:
+        x = dokument_holen(d["nor"], cache)
+        zeilen.append(json.dumps([d["nr"], d["nor"], d["typ"], x["u"], x["g"]], ensure_ascii=False,
+                                 separators=(",", ":")))
+    kopf = {"kurz": kurz, "gesetzesnummer": nummer, "titel": titel, "stand": datum, "quelle": QUELLE,
+            "anzahl": len(liste)}
+    text = json.dumps(kopf, ensure_ascii=False)[:-1] + ',"eintraege":[\n' + ",\n".join(zeilen) + "\n]}\n"
+    aus.mkdir(parents=True, exist_ok=True)
+    (aus / f"{kurz}.json").write_text(text, encoding="utf-8")
+    print(f"{kurz}: site/gesetze/{kurz}.json geschrieben ({len(text)} Byte)", flush=True)
+
+
+# --- Lesen und Prüfen (offline, auch von site/build.py genutzt) ---------------------------------------
+
+
+def laden(kurz: str, verzeichnis: Path = AUSGABE) -> dict:
+    """Liest `site/gesetze/<kurz>.json`; jeder Eintrag wird ein Wörterbuch (`nr`, `nor`, `typ`, `u`, `g`)."""
+    d = json.loads((verzeichnis / f"{kurz}.json").read_text(encoding="utf-8"))
+    d["eintraege"] = [dict(zip(("nr", "nor", "typ", "u", "g"), e)) for e in d["eintraege"]]
+    return d
+
+
+def pruefe(kurz: str, verzeichnis: Path = AUSGABE, umfang: Path | None = ROOT / "site" / "umfang.json") -> list[str]:
+    """Fehlerliste der Datei eines Gesetzes (leer = in Ordnung)."""
+    fehler: list[str] = []
+    datei = verzeichnis / f"{kurz}.json"
+    if not datei.exists():
+        return [f"{datei.name}: fehlt"]
+    try:
+        d = laden(kurz, verzeichnis)
+    except (ValueError, TypeError, KeyError) as e:
+        return [f"{datei.name}: nicht lesbar ({e})"]
+    nummer, _ = gesetze_dict().get(kurz, (None, None))
+    if d.get("kurz") != kurz or d.get("gesetzesnummer") != nummer:
+        fehler.append(f"{kurz}: Kopf (kurz, gesetzesnummer) passt nicht")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d.get("stand", ""))):
+        fehler.append(f"{kurz}: stand fehlt oder ist kein Datum")
+    es = d["eintraege"]
+    if d.get("anzahl") != len(es):
+        fehler.append(f"{kurz}: anzahl {d.get('anzahl')} ≠ {len(es)} Einträge")
+    nors = [e["nor"] for e in es]
+    if len(set(nors)) != len(nors):
+        fehler.append(f"{kurz}: Dokumentnummern nicht eindeutig")
+    for e in es:
+        if not re.fullmatch(r"NOR\d{8}", str(e["nor"])):
+            fehler.append(f"{kurz}: ungültige Dokumentnummer {e['nor']!r}")
+        if not isinstance(e["g"], list) or any(not (isinstance(g, list) and len(g) == 2) for g in e["g"]):
+            fehler.append(f"{kurz} {e['nor']}: Gliederung ist keine Liste von Paaren")
+        if not e["nr"]:
+            fehler.append(f"{kurz} {e['nor']}: Bezeichnung (§ oder Artikel) fehlt")
+    if umfang is not None and umfang.exists():
+        u = json.loads(umfang.read_text(encoding="utf-8"))
+        soll = next((g["dokumente"] for g in u["gesetze"]
+                     if g["kreis"] == "Bund" and g["gesetzesnummer"] == nummer), None)
+        # Die Zählung der Karte (site/umfang.json) und die Liste können an verschiedenen Tagen geholt sein;
+        # eine kleine Abweichung ist erlaubt, eine große (mehr als 2 %) nicht.
+        if soll is not None and abs(soll - len(es)) > max(3, soll // 50):
+            fehler.append(f"{kurz}: {len(es)} Einträge, aber site/umfang.json zählt {soll}")
+    return fehler
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("befehl", choices=["abholen", "pruefen"])
+    ap.add_argument("--gesetz", help="nur dieses Gesetz (Kürzel aus site/gesetze/liste.json; Standard: alle)")
+    ap.add_argument("--datum", default=date.today().isoformat(), help="Fassung vom (Standard: heute)")
+    ap.add_argument("--cache", default=str(CACHE))
+    ap.add_argument("--aus", default=str(AUSGABE))
+    a = ap.parse_args()
+    bekannt = list(gesetze_dict(Path(a.aus) / "liste.json"))
+    if a.gesetz and a.gesetz not in bekannt:
+        ap.error(f"{a.gesetz} steht nicht in {Path(a.aus) / 'liste.json'} ({', '.join(bekannt)})")
+    welche = [a.gesetz] if a.gesetz else bekannt
+    if a.befehl == "abholen":
+        for kurz in welche:
+            abholen_gesetz(kurz, a.datum, Path(a.cache), Path(a.aus))
+        return 0
+    fehler = [f for kurz in welche for f in pruefe(kurz, Path(a.aus))]
+    for f in fehler:
+        print("FEHLER:", f, file=sys.stderr)
+    if not fehler:
+        print(f"OK: {', '.join(welche)}")
+    return 1 if fehler else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
