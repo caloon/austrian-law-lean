@@ -241,6 +241,7 @@
       schnitt[0].textContent = satz + ' %'; schnitt[1].textContent = (x ? T / x : 0).toFixed(1).replace('.', ',') + ' %';
       const minus = c => c ? '− ' + euro(c) : '0,00';
       [euro(T), minus(wirkt), minus(ae), minus(va), (S < 0 ? '− ' : '') + euro(S)].forEach((t, i) => { betraege[i].textContent = t; });
+      betraege[5].textContent = (x && S > 0 ? S / x : 0).toFixed(1).replace('.', ',') + ' %';  // Cent je Euro = Prozent
       est.querySelector('.summe div').textContent = S < 0 ? 'Steuer, rechnerisch' : 'Steuer';
       klein[0].textContent = wirkt < bonus ? `Familienbonus Plus: ${euro(bonus)}, aber nie unter null` : 'Familienbonus Plus';
       klein[2].textContent = va && zuschlag ? 'Verkehrsabsetzbetrag mit Zuschlag' + (x > 19761 ? ', der mit dem Einkommen sinkt' : '') : 'Verkehrsabsetzbetrag';

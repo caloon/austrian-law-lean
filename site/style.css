@@ -265,7 +265,8 @@ details > summary { cursor: pointer; }
 .abzug li::before { content: ""; height: 1.1rem; border-radius: 2px; background: color-mix(in srgb, var(--accent) 56%, var(--code-bg)); }
 .abzug .bonus::before { background: repeating-linear-gradient(-45deg, var(--accent) 0 1px, transparent 1px 4px); }
 .abzug .absetz::before { background: repeating-linear-gradient(45deg, var(--accent) 0 1px, transparent 1px 4px); }
-.abzug .summe { font-weight: 700; border-top: 2px solid var(--fg); } .abzug .summe::before { background: none; }
+.abzug .summe { font-weight: 700; border-top: 2px solid var(--fg); } .abzug :is(.summe, .effektiv)::before { background: none; }
+.abzug .effektiv { font-weight: 700; } .abzug .effektiv small { font-weight: 400; }
 .abzug output { font-variant-numeric: tabular-nums; } .abzug small { display: block; color: var(--muted); }
 .abzug input { margin-left: 0; accent-color: var(--accent); } .abzug label:has(:disabled) { color: var(--muted); }
 .abzug fieldset { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; border: 0; } .abzug legend { float: left; margin-right: .6rem; padding: 0; }
