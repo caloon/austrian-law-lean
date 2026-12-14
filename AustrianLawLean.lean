@@ -1640,3 +1640,12 @@ import AustrianLawLean.ABGB.Tausch
 import AustrianLawLean.ABGB.VerwendungAufopferung
 import AustrianLawLean.ABGB.VollmachtVermutung
 import AustrianLawLean.ABGB.Wiederkauf
+import AustrianLawLean.ABGB.BestandErneuerung
+import AustrianLawLean.ABGB.BestandAufhebung
+import AustrianLawLean.ABGB.DienstvertragBegriff
+import AustrianLawLean.ABGB.DienstvertragEntgelt
+import AustrianLawLean.ABGB.DienstvertragVerhinderung
+import AustrianLawLean.ABGB.DienstvertragAufloesung
+import AustrianLawLean.ABGB.DienstvertragPflichten
+import AustrianLawLean.ABGB.Werkvertrag
+import AustrianLawLean.ABGB.WerkvertragEntgelt
