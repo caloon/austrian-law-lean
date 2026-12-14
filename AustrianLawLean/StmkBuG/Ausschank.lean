@@ -56,10 +56,13 @@ def untersagungsfristTage : Nat := 28
 def anmeldefristTage? : Option Nat := none
 
 /-- § 3 Abs 2: Ist die Frist ohne Untersagungsbescheid vor dem Beginn abgelaufen, darf der Anmeldende am Termin beginnen.
-    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. Lesart: „nach Ablauf dieser Frist“ ist
-    mit dem Tag des Fristablaufs (28 Tage) bereits erfüllt; das Gesetz sagt es nicht näher. -/
+    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. Berechtigt ist der Anmeldende „nach Ablauf
+    dieser Frist“; nach § 32 Abs 2 AVG endet die Frist mit dem Ablauf des Tages, der nach seiner Benennung dem Tag des
+    Einlangens entspricht (28 Tage später); abgelaufen ist sie vor dem Beginn also erst, wenn mehr als 28 Tage
+    zwischen Einlangen und Beginn liegen (frühestens am Tag nach dem Fristende, wie in `VerG/Gruendung.lean`).
+    Annahme: Das Fristende fällt auf einen Werktag; eine Verschiebung nach § 33 Abs 2 AVG ist nicht modelliert. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
-  decide (untersagungsfristTage ≤ tageVorBeginn)
+  decide (untersagungsfristTage < tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
 
@@ -68,12 +71,13 @@ theorem zeit_grenzen : ausschankErlaubt (uhr 7 59) = false ∧ ausschankErlaubt 
     ausschankErlaubt (uhr 24 0) = true ∧ ausschankErlaubt (uhr 24 1) = false :=
   by decide
 
-/-- § 3 Abs 2: 28 Tage vor Beginn ist die Frist abgelaufen, 27 Tage vorher nicht. -/
-theorem beginn_grenze : untersagungsfristAbgelaufen 28 = true ∧ untersagungsfristAbgelaufen 27 = false :=
+/-- § 3 Abs 2 mit § 32 Abs 2 AVG: Liegen 29 Tage zwischen Anmeldung und Beginn, ist die Frist vor dem Beginn
+    abgelaufen; bei 28 Tagen endet sie erst mit dem Ablauf des Tages, an dem der Ausschank beginnen soll. -/
+theorem beginn_grenze : untersagungsfristAbgelaufen 29 = true ∧ untersagungsfristAbgelaufen 28 = false :=
   by decide
 
-/-- § 3 Abs 2 (ausgewiesen: Entfaltung der Definition): Ohne Untersagungsbescheid beginnt man frühestens 28 Tage nach der Anmeldung. -/
-theorem beginn_braucht_vier_wochen (d : Nat) (h : untersagungsfristAbgelaufen d = true) : 28 ≤ d := by
+/-- § 3 Abs 2 (ausgewiesen: Entfaltung der Definition): Ohne Untersagungsbescheid beginnt man frühestens am Tag nach dem Ende der vier Wochen (mehr als 28 Tage nach der Anmeldung). -/
+theorem beginn_braucht_vier_wochen (d : Nat) (h : untersagungsfristAbgelaufen d = true) : 28 < d := by
   unfold untersagungsfristAbgelaufen untersagungsfristTage at h
   simpa using h
 

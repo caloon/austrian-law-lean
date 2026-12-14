@@ -54,7 +54,7 @@ theorem frage_bgld_sechs_und_neun : dauerOk 6 9 = true := by decide
 
 open AustrianLawLean.StmkBuG in
 /-- **Frage:** In der Steiermark melde ich zwei Wochen vor dem Termin an. Darf ich am Termin ausschenken?
-    **Antwort:** Nein, ohne Untersagungsbescheid darf erst vier Wochen nach der Anmeldung begonnen werden; die Frist ist nicht abgelaufen. -/
+    **Antwort:** Nein, ohne Untersagungsbescheid darf erst nach Ablauf der vier Wochen ab der Anmeldung begonnen werden (§ 3 Abs 2); die Frist ist nicht abgelaufen. -/
 theorem frage_stmk_zwei_wochen : untersagungsfristAbgelaufen 14 = false := by decide
 
 open AustrianLawLean.StmkBuG in

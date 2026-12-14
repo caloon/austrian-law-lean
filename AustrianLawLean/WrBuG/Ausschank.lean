@@ -29,7 +29,7 @@ Aufteilungsverfahren) betrifft das Familienrecht und ist hier nicht modelliert.
 ## Befunde
 
 * **Die Anmeldefrist ist länger als die Untersagungsfrist.** Wer drei Wochen vorher anmeldet, hat die
-  zwei Wochen der Behörde schon hinter sich, wenn der Termin näher rückt
+  zwei Wochen der Behörde (nach § 32 Abs 2 AVG gerechnet) vor dem Termin hinter sich
   (`rechtzeitig_schliesst_frist`).
 * **Der 24. Dezember ist kürzer als ein gewöhnlicher Tag, der 1. Jänner hat keine Grenze.** Das beweisen
   `ausschank_24_dezember_echt_kuerzer` und `neujahr_immer`. Die Verordnung setzt die Zeiten, das Gesetz
@@ -74,10 +74,12 @@ def anmeldungRechtzeitig (tageVorBeginn : Nat) : Bool :=
   decide (anmeldefristTage ≤ tageVorBeginn)
 
 /-- § 11 Abs 3, dritter Satz: Ist die Untersagungsfrist abgelaufen, bevor der Termin beginnt,
-    darf zum angemeldeten Termin begonnen werden (Lesart: Die Frist endet am Tag des Beginns noch
-    vor dem Ausschank). -/
+    darf zum angemeldeten Termin begonnen werden. Nach § 32 Abs 2 AVG endet die Frist mit dem Ablauf des Tages, der nach seiner Benennung dem Tag des
+    Einlangens entspricht (14 Tage später); abgelaufen ist sie vor dem Beginn also erst, wenn mehr als 14 Tage
+    zwischen Einlangen und Beginn liegen (frühestens am Tag nach dem Fristende, wie in `VerG/Gruendung.lean`).
+    Annahme: Das Fristende fällt auf einen Werktag; eine Verschiebung nach § 33 Abs 2 AVG ist nicht modelliert. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
-  decide (untersagungsfristTage ≤ tageVorBeginn)
+  decide (untersagungsfristTage < tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
 
@@ -133,8 +135,9 @@ theorem ausschank_24_dezember_kuerzer (t : Nat) (h : ausschankErlaubt 12 24 t = 
 theorem anmeldung_grenze : anmeldungRechtzeitig 21 = true ∧ anmeldungRechtzeitig 20 = false :=
   by decide
 
-/-- § 11 Abs 3 Grenze: 14 Tage vor Beginn ist die Frist abgelaufen, 13 Tage vorher nicht. -/
-theorem beginn_grenze : untersagungsfristAbgelaufen 14 = true ∧ untersagungsfristAbgelaufen 13 = false :=
+/-- § 11 Abs 3 mit § 32 Abs 2 AVG, Grenze: Liegen 15 Tage zwischen Einlangen und Beginn, ist die Frist vor dem
+    Beginn abgelaufen; bei 14 Tagen endet sie erst mit dem Ablauf des Tages, an dem der Ausschank beginnen soll. -/
+theorem beginn_grenze : untersagungsfristAbgelaufen 15 = true ∧ untersagungsfristAbgelaufen 14 = false :=
   by decide
 
 /-- Eine rechtzeitige Anmeldung schließt die Untersagungsfrist immer vor dem Beginn ab.
@@ -145,7 +148,9 @@ theorem rechtzeitig_schliesst_frist (d : Nat) (h : anmeldungRechtzeitig d = true
   simp only [decide_eq_true_eq] at *
   omega
 
-/-- Zulässig zum Termin ist der Ausschank nur mit rechtzeitiger Anmeldung und abgelaufener Untersagungsfrist. -/
+/-- § 11 Abs 1 und 3: Zum Termin beginnen darf nur, wer rechtzeitig angemeldet hat und dessen Untersagungsfrist
+    abgelaufen ist (Lesart: dass die verspätete Anmeldung den Beginn hindert, stützt sich auf § 11 Abs 4, der die
+    Ausübung ohne Anmeldung im Sinne des Abs 1 verbietet; Hindernisse und eine Untersagung sind nicht modelliert). -/
 def beginnZulaessig (tageVorBeginn : Nat) : Bool :=
   anmeldungRechtzeitig tageVorBeginn && untersagungsfristAbgelaufen tageVorBeginn
 

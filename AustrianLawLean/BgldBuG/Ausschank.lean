@@ -65,9 +65,13 @@ def untersagungsfristTage : Nat := 7
 def anmeldungRechtzeitig (tageVorBeginn : Nat) : Bool :=
   decide (anmeldefristTage ≤ tageVorBeginn)
 
-/-- § 9 Abs 1, dritter Satz: Erfolgt innerhalb der Untersagungsfrist keine Untersagung, darf begonnen werden. -/
+/-- § 9 Abs 1, dritter Satz: Erfolgt innerhalb der Untersagungsfrist keine Untersagung, darf begonnen werden.
+    Nach § 32 Abs 2 AVG endet die Frist mit dem Ablauf des Tages, der nach seiner Benennung dem Tag des
+    Einlangens entspricht (7 Tage später); abgelaufen ist sie vor dem Beginn also erst, wenn mehr als 7 Tage
+    zwischen Einlangen und Beginn liegen (frühestens am Tag nach dem Fristende, wie in `VerG/Gruendung.lean`).
+    Annahme: Das Fristende fällt auf einen Werktag; eine Verschiebung nach § 33 Abs 2 AVG ist nicht modelliert. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
-  decide (untersagungsfristTage ≤ tageVorBeginn)
+  decide (untersagungsfristTage < tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
 
@@ -106,8 +110,9 @@ theorem zeit_unterschied_noe : ausschankErlaubt (uhr 24 0) = true ∧
 theorem anmeldung_grenze : anmeldungRechtzeitig 14 = true ∧ anmeldungRechtzeitig 13 = false :=
   by decide
 
-/-- § 9 Abs 1: 7 Tage vor Beginn ist die Untersagungsfrist abgelaufen, 6 Tage vorher nicht. -/
-theorem beginn_grenze : untersagungsfristAbgelaufen 7 = true ∧ untersagungsfristAbgelaufen 6 = false :=
+/-- § 9 Abs 1 mit § 32 Abs 2 AVG: Liegen 8 Tage zwischen Einlangen und Beginn, ist die Untersagungsfrist vor dem
+    Beginn abgelaufen; bei 7 Tagen endet sie erst mit dem Ablauf des Tages, an dem der Ausschank beginnen soll. -/
+theorem beginn_grenze : untersagungsfristAbgelaufen 8 = true ∧ untersagungsfristAbgelaufen 7 = false :=
   by decide
 
 /-- Eine rechtzeitige Anmeldung schließt die Untersagungsfrist vor dem Beginn ab. -/

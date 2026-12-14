@@ -23,8 +23,8 @@ und Baubewilligungen). Keine Entscheidung legt Ausschankzeit, Dauer oder Fristen
 
 ## Befunde
 
-* **Die Gemeinde hat nur sieben Tage, der Anmelder zwei Wochen Zeit.** Wer rechtzeitig anmeldet, ist
-  nach sieben Tagen vor dem Termin frei (`rechtzeitig_schliesst_frist`).
+* **Die Gemeinde hat eine Woche, der Anmelder muss zwei Wochen vorher anmelden.** Wer rechtzeitig anmeldet,
+  bei dem endet die Untersagungsfrist (nach § 32 Abs 2 AVG gerechnet) vor dem Termin (`rechtzeitig_schliesst_frist`).
 * **Eine Pause von vier Wochen ist nur innerhalb derselben Gemeinde Pflicht.** Das Modell rechnet nur die Zahl (28 Tage, `pause_grenzen`); dass sie nur für zwei Ausschankzeiten in derselben
   Gemeinde gilt, steht im Wortlaut von § 7 Abs 2, das Modell hat dafür keinen Parameter.
 
@@ -65,9 +65,12 @@ def anmeldungRechtzeitig (tageVorBeginn : Nat) : Bool :=
   decide (anmeldefristTage ≤ tageVorBeginn)
 
 /-- § 9 Abs 1, dritter Satz: Erfolgt innerhalb der Frist keine Untersagung, darf begonnen werden
-    (Lesart: Gilt nur für die Untersagung nach Satz 2, § 9 Abs 2 bleibt ausgenommen). -/
+    (die Untersagung „jederzeit“ nach § 9 Abs 2 bleibt außer Betracht). Nach § 32 Abs 2 AVG endet die Frist mit dem Ablauf des Tages, der nach seiner Benennung dem Tag des
+    Einlangens entspricht (7 Tage später); abgelaufen ist sie vor dem Beginn also erst, wenn mehr als 7 Tage
+    zwischen Einlangen und Beginn liegen (frühestens am Tag nach dem Fristende, wie in `VerG/Gruendung.lean`).
+    Annahme: Das Fristende fällt auf einen Werktag; eine Verschiebung nach § 33 Abs 2 AVG ist nicht modelliert. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
-  decide (untersagungsfristTage ≤ tageVorBeginn)
+  decide (untersagungsfristTage < tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
 
@@ -88,8 +91,9 @@ theorem pause_grenzen : pauseOk 28 = true ∧ pauseOk 27 = false :=
 theorem anmeldung_grenze : anmeldungRechtzeitig 14 = true ∧ anmeldungRechtzeitig 13 = false :=
   by decide
 
-/-- § 9 Abs 1: 7 Tage vor Beginn ist die Untersagungsfrist abgelaufen, 6 Tage vorher nicht. -/
-theorem beginn_grenze : untersagungsfristAbgelaufen 7 = true ∧ untersagungsfristAbgelaufen 6 = false :=
+/-- § 9 Abs 1 mit § 32 Abs 2 AVG: Liegen 8 Tage zwischen Einlangen und Beginn, ist die Untersagungsfrist vor dem
+    Beginn abgelaufen; bei 7 Tagen endet sie erst mit dem Ablauf des Tages, an dem der Ausschank beginnen soll. -/
+theorem beginn_grenze : untersagungsfristAbgelaufen 8 = true ∧ untersagungsfristAbgelaufen 7 = false :=
   by decide
 
 /-- Eine rechtzeitige Anmeldung lässt der Gemeinde immer genug Zeit zur Untersagung:
@@ -100,7 +104,9 @@ theorem rechtzeitig_schliesst_frist (d : Nat) (h : anmeldungRechtzeitig d = true
   simp only [decide_eq_true_eq] at *
   omega
 
-/-- Zulässig zum Termin ist der Ausschank nur mit rechtzeitiger Anmeldung und abgelaufener Untersagungsfrist. -/
+/-- § 8 Abs 1 und § 9 Abs 1: Zum Termin beginnen darf nur, wer rechtzeitig angemeldet hat und dessen
+    Untersagungsfrist abgelaufen ist (Lesart: dass die verspätete Anmeldung den Beginn hindert, sagt das Gesetz nicht
+    ausdrücklich; Hindernisse und eine Untersagung sind nicht modelliert). -/
 def beginnZulaessig (tageVorBeginn : Nat) : Bool :=
   anmeldungRechtzeitig tageVorBeginn && untersagungsfristAbgelaufen tageVorBeginn
 

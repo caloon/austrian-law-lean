@@ -30,7 +30,7 @@ Offenhaltezeit, Tageszahl oder Untersagungsfrist des K-BuG aus.
 * **Ohne Kenntnisnahmebescheid wie in Steiermark: keine Anmeldefrist, vier Wochen Frist.** Wer zwei Wochen
   vor dem Termin anmeldet und keinen Bescheid bekommt, darf am Termin noch nicht ausschenken
   (`ohne_bescheid_beginn_braucht_vier_wochen`). Ein positiver Kenntnisnahmebescheid nach § 3 Abs 1 kann früher
-  wirken; das Modell hat dafür keinen Parameter und beweist nur den Fall ohne Bescheid.
+  wirken (Lesart: ab wann er zur Ausübung berechtigt, sagt § 3 nicht ausdrücklich); das Modell hat dafür keinen Parameter und beweist nur den Fall ohne Bescheid.
 
 ## Nicht modelliert
 
@@ -61,10 +61,13 @@ def tageOk (tageImJahr : Nat) : Bool := decide (tageImJahr ≤ 200)
 def untersagungsfristTage : Nat := 28
 
 /-- § 3 Abs 2: Ist die Frist ohne Bescheid vor dem Beginn abgelaufen, darf der Anmeldende beginnen.
-    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. Lesart: „nach Ablauf dieser Frist“ ist
-    mit dem Tag des Fristablaufs (28 Tage) bereits erfüllt; das Gesetz sagt es nicht näher. -/
+    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. Berechtigt ist der Anmeldende „nach Ablauf
+    dieser Frist“; nach § 32 Abs 2 AVG endet die Frist mit dem Ablauf des Tages, der nach seiner Benennung dem Tag des
+    Einlangens entspricht (28 Tage später); abgelaufen ist sie vor dem Beginn also erst, wenn mehr als 28 Tage
+    zwischen Einlangen und Beginn liegen (frühestens am Tag nach dem Fristende, wie in `VerG/Gruendung.lean`).
+    Annahme: Das Fristende fällt auf einen Werktag; eine Verschiebung nach § 33 Abs 2 AVG ist nicht modelliert. -/
 def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
-  decide (untersagungsfristTage ≤ tageVorBeginn)
+  decide (untersagungsfristTage < tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
 
@@ -77,12 +80,13 @@ theorem zeit_grenzen : ausschankErlaubt (uhr 8 59) = false ∧ ausschankErlaubt 
 theorem tage_grenzen : tageOk 200 = true ∧ tageOk 201 = false :=
   by decide
 
-/-- § 3 Abs 2: 28 Tage vor Beginn ist die Frist abgelaufen, 27 Tage vorher nicht. -/
-theorem beginn_grenze : untersagungsfristAbgelaufen 28 = true ∧ untersagungsfristAbgelaufen 27 = false :=
+/-- § 3 Abs 2 mit § 32 Abs 2 AVG: Liegen 29 Tage zwischen Anmeldung und Beginn, ist die Frist vor dem Beginn
+    abgelaufen; bei 28 Tagen endet sie erst mit dem Ablauf des Tages, an dem der Ausschank beginnen soll. -/
+theorem beginn_grenze : untersagungsfristAbgelaufen 29 = true ∧ untersagungsfristAbgelaufen 28 = false :=
   by decide
 
-/-- § 3 Abs 2 (ausgewiesen: Entfaltung der Definition): Ohne Bescheid innerhalb der Frist beginnt man frühestens 28 Tage nach der Anmeldung. -/
-theorem ohne_bescheid_beginn_braucht_vier_wochen (d : Nat) (h : untersagungsfristAbgelaufen d = true) : 28 ≤ d := by
+/-- § 3 Abs 2 (ausgewiesen: Entfaltung der Definition): Ohne Bescheid innerhalb der Frist beginnt man frühestens am Tag nach dem Ende der vier Wochen (mehr als 28 Tage nach der Anmeldung). -/
+theorem ohne_bescheid_beginn_braucht_vier_wochen (d : Nat) (h : untersagungsfristAbgelaufen d = true) : 28 < d := by
   unfold untersagungsfristAbgelaufen untersagungsfristTage at h
   simpa using h
 

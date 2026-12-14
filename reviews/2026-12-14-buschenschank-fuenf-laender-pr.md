@@ -117,3 +117,20 @@ Funde: Klasse 1: 2, Klasse 2: 5, Klasse 3: 5, Klasse 4: 3
 * 3.1 bis 3.5: Sätze, die eine Definition entfalten, sind in den Docstrings teils schon ausgewiesen; die Befunde stützen sich auf den Wortlaut und die Grenzbeispiele. Keine weitere Änderung.
 * 4.2: `24:01` im Burgenland ergänzt. 4.1 und 4.3: Wien-Grenzen und Frage bleiben (die Aussage ist richtig und die Grenzen 14 und 21 sind belegt).
 * Zusätzlich: Lesart „nach Ablauf dieser Frist“ (28 Tage) in der Steiermark und in Kärnten im Docstring gekennzeichnet.
+
+## Nachtrag: Fristende der Untersagungsfristen (Endkontrolle)
+
+* **Fund (Klasse 2, Grenze um einen Tag verschoben):** In allen fünf Modulen galt `untersagungsfristAbgelaufen` schon,
+  wenn zwischen Einlangen der Anmeldung und Beginn genau die Frist lag (14, 7, 7, 28, 28 Tage). Nach § 32 Abs 2 AVG
+  endet eine nach Wochen bestimmte Frist aber erst mit dem Ablauf des gleichnamigen Tages der letzten Woche; bei genau
+  vier Wochen könnte die Behörde am Tag des Beginns noch untersagen. Steiermark und Kärnten sagen ausdrücklich „nach
+  Ablauf dieser Frist“. Dieselbe Rechnung verwendet `VerG/Gruendung.lean` (der Verein entsteht frühestens am Tag nach
+  dem Fristende).
+* **Erledigung:** `untersagungsfristAbgelaufen` verlangt jetzt mehr als die Frist (`<` statt `≤`); `beginn_grenze`
+  zeigt in jedem Modul beide Seiten (15/14, 8/7, 8/7, 29/28, 29/28), `beginn_braucht_vier_wochen` und
+  `ohne_bescheid_beginn_braucht_vier_wochen` lauten `28 < d`. Die Annahme, dass das Fristende auf einen Werktag fällt
+  (keine Verschiebung nach § 33 Abs 2 AVG), steht im Docstring. Die Sätze `rechtzeitig_schliesst_frist` und alle Fragen
+  bleiben richtig, weil die Anmeldefristen (21 bzw. 14 Tage) länger sind als die Untersagungsfristen.
+* Zusätzlich als Lesart gekennzeichnet: `beginnZulaessig` in Wien (gestützt auf § 11 Abs 4 WrBuG) und Niederösterreich
+  (das Gesetz sagt nicht ausdrücklich, dass eine verspätete Anmeldung den Beginn hindert) sowie die frühere Wirkung eines
+  positiven Kenntnisnahmebescheids in Kärnten.
