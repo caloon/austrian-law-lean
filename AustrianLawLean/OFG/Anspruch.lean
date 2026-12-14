@@ -40,9 +40,10 @@ Zitate:
 
 ## Befunde
 
-* **Die Haftschwelle hängt an den Leiden (`haft_ohne_schwere_12`):** Nach § 1 Abs 1 lit e genügen zwölf Monate Haft
-  aus politischen Gründen ohne weitere Voraussetzung. Sechs bis elf Monate genügen nur, wenn die Haft mit besonders
-  schweren Leiden verbunden war. Elf Monate ohne solche Leiden reichen nicht, zwölf schon.
+* **Die Haftschwelle hängt an den Leiden (`haft_zwoelf_genuegt`, `haft_unter_zwoelf_ohne_leiden`, am Beispiel
+  `haft_ohne_schwere_12`):** Nach § 1 Abs 1 lit e entscheidet bei zwölf Monaten Haft im Zeitraum allein die Wertung
+  `kampf`, ohne weitere Voraussetzung. Unter zwölf Monaten (und ohne Freiheitsbeschränkung von zwölf Monaten) genügt
+  die Haft nur, wenn sie mit besonders schweren Leiden verbunden war: Sind diese verneint, ist das Ergebnis „nein“.
 * **Offen bleibt offen (`schwere_leiden_offen`):** Sind die schweren Leiden nicht geklärt, ist das Ergebnis bei sechs
   Monaten Haft „offen“, nicht „ja“ und nicht „nein“.
 * **Der Zeitraum ist eine harte Grenze (`zeitraum_zwingend`):** Außerhalb des 6. März 1933 bis 9. Mai 1945 gibt es keine
@@ -200,6 +201,22 @@ theorem haft_ohne_schwere_12 :
     lit1e { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 11, schwereLeiden := .nein } = .nein ∧
     lit1e { beispielGesund with ereignis := ⟨1944, 1, 1⟩, haftMonate := 12, schwereLeiden := .nein } = .ja := by
   decide
+
+/-- § 1 Abs 1 lit e, für alle Tatsachen: Bei mindestens zwölf Monaten Haft im Zeitraum entscheidet allein der Grund nach
+Abs 1 (`kampf`). -/
+theorem haft_zwoelf_genuegt (t : Tatsachen) (hz : inZeitraum t.ereignis = true) (hh : 12 ≤ t.haftMonate) :
+    lit1e t = t.kampf := by
+  simp [lit1e, hz, hh]
+
+/-- § 1 Abs 1 lit e, für alle Tatsachen: Unter zwölf Monaten Haft und Freiheitsbeschränkung reicht die Haft ohne
+besonders schwere Leiden nie. -/
+theorem haft_unter_zwoelf_ohne_leiden (t : Tatsachen) (hh : t.haftMonate < 12)
+    (hf : t.freiheitsbeschraenkungMonate < 12) (hl : t.schwereLeiden = .nein) : lit1e t = .nein := by
+  unfold lit1e
+  have h1 : ¬ 12 ≤ t.haftMonate := by omega
+  have h2 : ¬ 12 ≤ t.freiheitsbeschraenkungMonate := by omega
+  simp only [h1, h2, decide_false, Bool.or_false, Bool.false_eq_true, ↓reduceIte, hl]
+  split <;> (try split) <;> rfl
 
 /-- Sechs Monate Haft mit ungeklärten schweren Leiden: das Ergebnis ist offen, nicht ja. -/
 theorem schwere_leiden_offen :

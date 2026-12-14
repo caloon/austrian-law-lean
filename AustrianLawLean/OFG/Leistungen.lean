@@ -34,8 +34,8 @@ und § 11 Abs 6 OFG und wird hier nicht verwendet. Die Kausalität der Gesundhei
   lit c erhalten eine Amtsbescheinigung, die übrigen Verfolgten einen Opferausweis. Nur die Schädigung im Ausmaß der lit d
   oder e (§ 4 Abs 5) bringt Verfolgte zur Amtsbescheinigung. Die Amtsbescheinigung ist das Stärkere: Sie bringt die
   Opferrente (§ 11 Abs 2) mit sich, der Opferausweis nur eine Empfehlung (§ 4 Abs 4).
-* **Die Vermutung wirkt ab dem 75. Geburtstag, nur zugunsten (`vermutung_ab_75`):** Ab Vollendung des 75. Lebensjahres
-  gilt eine Minderung von mindestens 30 vH. Mit 74 Jahren wird nichts vermutet, 10 vH liegen unter der Schwelle von
+* **Die Vermutung wirkt ab dem 75. Geburtstag, nur zugunsten (`vermutung_mindestens_30`, am Beispiel `vermutung_ab_75`):**
+  Ab Vollendung des 75. Lebensjahres gilt im Modell eine Minderung von mindestens 30 vH. Mit 74 Jahren wird nichts vermutet, 10 vH liegen unter der Schwelle von
   20 vH für die Grundrente; mit 75 Jahren erreicht die Vermutung 30 vH und damit die Grundrente zu 20 Prozent.
 * **Die Vermutung kann nicht senken (`vermutetMde_mindestens`):** Der Wert nach der Vermutung ist nie niedriger als der
   festgestellte Wert. Das folgt aus der Lesart „zu seinen Gunsten“; siehe Annahme 2. Sie ist auch monoton
@@ -126,12 +126,18 @@ theorem vermutung_nur_guenstig : vermutetMde 80 60 = 60 ∧ vermutetMde 80 10 = 
 theorem ohne_amtsbescheinigung_keine :
     opferrentenProzent 80 90 false = none ∧ opferrentenProzent 80 90 true = some 100 := by decide
 
-/-- Die Vermutung senkt nie: Der Wert nach der Vermutung ist mindestens der festgestellte Wert. -/
+/-- § 11 Abs 2 Satz 2, Lesart „zu seinen Gunsten“, für alle Werte: Ab 75 Jahren ist die Minderung mindestens 30 vH. -/
+theorem vermutung_mindestens_30 (alter m : Nat) (h : 75 ≤ alter) : 30 ≤ vermutetMde alter m := by
+  unfold vermutetMde
+  simp [h]
+  omega
+
+/-- Ausweisen (Entfaltung der Definition `vermutetMde`): Die Vermutung senkt nie: Der Wert nach der Vermutung ist mindestens der festgestellte Wert. -/
 theorem vermutetMde_mindestens (alter m : Nat) : m ≤ vermutetMde alter m := by
   unfold vermutetMde
   split <;> omega
 
-/-- Die Vermutung ist monoton in der festgestellten Minderung: Ein höherer Wert ergibt nie einen niedrigeren Wert nach der
+/-- Ausweisen (Entfaltung der Definition `vermutetMde`): Die Vermutung ist monoton in der festgestellten Minderung: Ein höherer Wert ergibt nie einen niedrigeren Wert nach der
 Vermutung. -/
 theorem vermutetMde_mono (alter m n : Nat) (h : m ≤ n) : vermutetMde alter m ≤ vermutetMde alter n := by
   unfold vermutetMde

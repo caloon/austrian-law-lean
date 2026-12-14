@@ -134,6 +134,9 @@ theorem erhoehung_erster_des_monats :
     erhoeht ⟨1966, 12, 2⟩ ⟨2026, 12, 31⟩ true true = false ∧
     erhoeht ⟨1966, 12, 2⟩ ⟨2027, 1, 1⟩ true true = true := by decide
 
+/-- § 11 Abs 2, Geburtstag mitten im Jahr: Geburt am 15. 5. 1966 (Mann), Erhöhung ab 1. 6. 2026. -/
+theorem erhoehung_mitten_im_jahr : erhoehungBeginn ⟨1966, 5, 15⟩ true = ⟨2026, 6, 1⟩ := by decide
+
 /-- § 11 Abs 2 für Frauen ab dem 55. Lebensjahr: Geburt am 31. 12. 1971; erhöht ab 1. 1. 2027. -/
 theorem erhoehung_frau_beispiel :
     erhoeht ⟨1971, 12, 31⟩ ⟨2026, 12, 31⟩ false true = false ∧

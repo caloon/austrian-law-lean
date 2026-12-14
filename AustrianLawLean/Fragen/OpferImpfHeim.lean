@@ -31,7 +31,8 @@ open HOG.Anspruch in
     **Antwort:** Nein. Der Nachweis der Gewalt (§ 1 Abs 2) ersetzt die Entschädigung, nicht die Pension: wer
     im Erwerbsleben steht, bekommt die Rente nicht, auch nicht über Abs 2 oder Abs 4 (OGH RS0143764). -/
 theorem frage_heim_nachweis_erwerbstaetig :
-    anspruchDemGrunde (fall 19750301 .heim .keine false true) = false := by
+    anspruchDemGrunde (fall 19750301 .heim .keine false true) = false ∧
+    anspruchDemGrunde (fall 19750301 .klinikAlsKind .keine false true) = false := by
   decide
 
 open HOG.Anspruch in

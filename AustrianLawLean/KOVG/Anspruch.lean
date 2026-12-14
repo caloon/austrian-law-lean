@@ -34,12 +34,13 @@ Kausalität eine Wertung (`ursaechlich`) und kein Rechenschritt.
 
 ## Befunde
 
-* **Eine feststehende Tatsache schlägt eine offene Wertung (`feststehend_schlaegt_offen`):** Fehlt die österreichische
-  Staatsbürgerschaft (§ 3 Abs 1) oder ist der Vorsatz rechtskräftig festgestellt und keine Ausnahme nach § 5 gegeben,
+* **Eine feststehende Tatsache schlägt eine offene Wertung (`feststehend_schlaegt_offen_allgemein`, am Beispiel
+  `feststehend_schlaegt_offen`):** Fehlt die österreichische Staatsbürgerschaft (§ 3 Abs 1) oder greift eine der beiden
+  Alternativen des § 5 Satz 1 und ist keine Ausnahme nach § 5 Z 1 bis 4 gegeben,
   ist das Ergebnis „nein“, auch wenn die Kausalität offen ist. Die Kausalität bleibt im Feld stehen und wird nicht gefragt.
 * **Vorsatz schließt aus, Ausnahme hebt auf (`ausnahme_hebt_ausschluss`, `vorsatz_schlaegt_offen`):** Vorsätzliches
   Herbeiführen oder die Veranlassung mit rechtskräftigem Strafurteil schließt aus; der Ausnahmefall nach § 5 Z 1 bis 4
-  kehrt das um. Ein vorsätzliches Herbeiführen ohne Strafurteil schließt also ebenfalls aus (`beispielHerbeigefuehrt`). Ob ein Ausnahmefall vorliegt, ist ein Tatsachenfeld
+  kehrt das um; dann entscheidet die Kausalität (`ausnahme_kausalitaet_entscheidet`). Ein vorsätzliches Herbeiführen ohne Strafurteil schließt also ebenfalls aus (`beispielHerbeigefuehrt`). Ob ein Ausnahmefall vorliegt, ist ein Tatsachenfeld
   (Pflichtfeld), das Modell prüft die Voraussetzungen der Z 1 bis 4 nicht selbst.
 * **Ein offener Kausalitätsbefund ergibt nie „ja“ (`offen_bleibt_offen`):** Wer bei allen Tatsachen erfüllt, aber bei der
   Kausalität offen ist, hat das Ergebnis „offen“, nicht „ja“.
@@ -124,9 +125,23 @@ Kausalität offen ist. -/
 theorem feststehend_schlaegt_offen :
     anspruch { beispielErfuellt with staatsbuerger := false, ursaechlich := .offen } = .nein := by decide
 
-/-- Die Ausnahme nach § 5 hebt den Vorsatzausschluss auf: mit Ausnahme bleibt die Wertung der Kausalität maßgeblich. -/
+/-- Ausweisen (Entfaltung der Definition `ausgeschlossen`): Liegt ein Ausnahmefall nach § 5 Z 1 bis 4 vor, greift der
+Vorsatzausschluss nicht. Dass dann die Kausalität entscheidet, zeigt `ausnahme_kausalitaet_entscheidet`. -/
 theorem ausnahme_hebt_ausschluss (s : Sachverhalt) (h : s.ausnahme = true) : ausgeschlossen s = false := by
   simp [ausgeschlossen, h]
+
+/-- Mit Ausnahmefall und erfüllten Voraussetzungen des § 1 Abs 1 und § 3 Abs 1 entscheidet allein die Kausalität
+(§ 4 Abs 1), für jeden Sachverhalt. -/
+theorem ausnahme_kausalitaet_entscheidet (s : Sachverhalt) (h1 : s.dienst = true) (h2 : s.gesundheitsschaden = true)
+    (h3 : s.staatsbuerger = true) (h : s.ausnahme = true) : anspruch s = s.ursaechlich := by
+  simp [anspruch, ausgeschlossen, h1, h2, h3, h]
+
+/-- Feststehendes schlägt Offenes, für jeden Sachverhalt: Fehlt die Staatsbürgerschaft oder greift der Ausschluss nach
+§ 5, ist das Ergebnis „nein“, wie immer die Kausalität steht. -/
+theorem feststehend_schlaegt_offen_allgemein (s : Sachverhalt)
+    (h : s.staatsbuerger = false ∨ ausgeschlossen s = true) : anspruch s = .nein := by
+  unfold anspruch
+  rcases h with h | h <;> simp [h]
 
 /-- Ausweisen (Entfaltung der Definition `ausgeschlossen`): Ein Ausschluss nach § 5 setzt eine der beiden Alternativen voraus. -/
 theorem ausschluss_braucht_vorsatz (s : Sachverhalt) (h : ausgeschlossen s = true) :
