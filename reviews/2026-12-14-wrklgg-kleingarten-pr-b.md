@@ -108,3 +108,5 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 6, Klasse 4: 5
 ## Erledigung
 
 Klasse 1 und 2: keine Funde. Die Klasse-3-Funde (3.1 bis 3.5) betreffen Sätze, die an einem Beispielwert statt für alle Eingaben beweisen („nie“ im Docstring): Die Docstrings nennen jeweils das Beispiel, die Sätze sind als Grenzbeispiele gedacht; `plan_erhoeht_nie` ist ausdrücklich als ausgewiesen gekennzeichnet. Bewusst nicht geändert, sie behaupten nicht mehr als sie zeigen; 3.6 (Zustimmung ohne Nachbar in `frage_abstand`) ist in `zustimmung_grenzen` für Breite 999 bewiesen. Keine offene Klasse-1- oder -2-Frage.
+
+Nachtrag bei der Schlussprüfung: 3.1, 3.2 und 3.5 doch angepasst. Die Docstrings der Grenzbeispiele sagen jetzt „am Beispiel“ statt „nie“, und `zustimmung_am_fristende` gilt für jede Einreichung, der die Zustimmung bei der Vorlage oder am Fristende fehlt (mit Beispiel). 3.3 und 3.4: `grenzen_reichen_nicht` und `aufschuettung_hilft_nie` sind als ausgewiesen gekennzeichnet; die Rechtsaussage steckt in `zulaessigkeit` bzw. `hoeheEingehalten`. 3.6 bleibt: Bei 1,50 m Abstand ist nicht angebaut, und § 14 Abs 3 Satz 3 fragt die Zustimmung nur beim Anbauen.
