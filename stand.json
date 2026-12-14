@@ -70301,6 +70301,555 @@
       "hash": "sha256:3001c417341a02368e1f7cfa4d37a289b7646b2bdcf58eb2cd6577f0453a432b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278441",
+      "hash": "sha256:5b30a4e560626b1492ae9ab3f94206378a17b7b2337aada450ad993fedb29626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Beitrag.lean"
+      ],
+      "notiz": "Abs 2 und 4"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40278442",
+      "hash": "sha256:7fbbaea3e1873c048d23425ad9e6fad3b1ea8be2450565c6d57eada9d99073ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Anerkennung.lean"
+      ],
+      "notiz": "nur Abs 2 Z 2 zitiert"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40278443",
+      "hash": "sha256:0c666989fe6ab22106cfb79d22aee7e217b0510229e601af7a3d76050f76956a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Zugang.lean"
+      ],
+      "notiz": "Abs 4, 5, 5a, 7, 8"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40278446",
+      "hash": "sha256:cdfd8b695ff1f54e90e75112210b6cb93767c7d762c03c5b5ce6609bb5bc468e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Anerkennung.lean"
+      ],
+      "notiz": "Abs 1 und 3"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40261609",
+      "hash": "sha256:a8e311b6df1d3bfe64a64be448d5b3e22271a0549f070e0345518eb4dd933b29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ],
+      "notiz": "Abs 6 und 7"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40129978",
+      "hash": "sha256:056eaccf8e0f87f253c1a3bffce81d4d1714d53a45d0bf9954ec217a930c68f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ],
+      "notiz": "nur in Nicht modelliert genannt"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40129979",
+      "hash": "sha256:71454eaa8cbc73bac232596e58e5f6cd37f5f276378592c072b94d7b9c11703e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ],
+      "notiz": "Abs 2 und 3"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40225392",
+      "hash": "sha256:af3643eaa920d0eef42cf7ce752b458b3df742312dbf69d90ac698aaa04b7c80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ],
+      "notiz": "Abs 4"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40225393",
+      "hash": "sha256:78570d4f8d0bc4121069a5b06f82b979455e1dd674b390c7ce20442dde82b059",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ],
+      "notiz": "Abs 1, 3, 4; Fassung ab 2021-01-01",
+      "historisch": [
+        "NOR40129982"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40129985",
+      "hash": "sha256:ce92111b886417cb8a03889ac136a9fd5e70a24af141fb9882ccb0c58977cebf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ],
+      "notiz": "Satz 1 und 2"
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40269711",
+      "hash": "sha256:2e3418194fc8103bcb3448ef46af0e4d2d2bd74c61ea52a4c497c7b261faf422",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Anerkennung.lean"
+      ],
+      "notiz": "Abs 1 Z 2 zitiert (Verweis aus § 12 Abs 3 FHG)"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40212076",
+      "hash": "sha256:1a464d224aa47da4b00230f33d99ef896b6beadd6b1b86017343c2795947fe5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean",
+        "AustrianLawLean/StudHG/Verlaengerung.lean"
+      ],
+      "notiz": "Abs 1 bis 6 in Vertrag, Abs 6 bis 8 in Verlaengerung zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40212094",
+      "hash": "sha256:0bc370862769dba988dc33aca3a8d834f08ac1dabf2e0d6c289aa9641b13e8bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und 2 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40212083",
+      "hash": "sha256:d5bbbf04892497bc77e05d96e4c8ffb0c14fca319889b76d5d89743a8fdb1007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean"
+      ],
+      "notiz": "Abs 1 (Z 2 bis 4, 6), Abs 2 Satz 1, Abs 3, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40212077",
+      "hash": "sha256:26de73f0d1d13a966f0acd3d3cf222e6e867b7aff9be91749c0479bf26eadc19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 1 Z 2 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40212078",
+      "hash": "sha256:94be51d216f0e42fb922f1a51b4d35616ff49646700100562855b4742339438f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40212079",
+      "hash": "sha256:f8bc7c0cf8aa461e0ff273715d30c18dcf50908ab11e3bde2aa00826f457b905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40212085",
+      "hash": "sha256:c33c152551070283434d3bdb4fd2089b64693a375017955989bf806b8fdf7337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40212086",
+      "hash": "sha256:6e4526c208e40a55a057a7ae8f3ed971b1d33e27973680384d3b4528dc08cd54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 3 und 4 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40212088",
+      "hash": "sha256:5c06aff8cca106feee2cd6515d9b50ed260470ee2426e8949934147ca9ba487c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40029379",
+      "hash": "sha256:d6124abeca99ffceb7c9ca1738304e67901575cf863081aee6cce58ab231a49a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40053632",
+      "hash": "sha256:2ef8f92e60f12521350cb0985cb2c4ccf5e104a3aa047498f93f16669da5b6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40029381",
+      "hash": "sha256:5163aa32de50bfb80deac2322c99925b67f3da636b4310890670ffe1c2b7229a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LTI40043251",
+      "hash": "sha256:64d6fb4973ebd54624b77e592f81d454d8431c03f513c8df0a8be0290d278125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40029388",
+      "hash": "sha256:bab877d6d4bee200dacd10f03a7cdea27e289e64bd8c41f833c95ad3933bfd95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40035718",
+      "hash": "sha256:55eb042abd5c983527c8588eb2b663b1e43471e651c4619030b8bb4630290f01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LTI40029392",
+      "hash": "sha256:40e192286b6eff61f0673eba0999e746dffb419d7a3d87bf79f26f8c55dd4a07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40041911",
+      "hash": "sha256:3ece8cc5d4bf65fead27feed8ce70558177941108d04f33e70ccc59b852e335b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40029394",
+      "hash": "sha256:b1ed9afbcdd466535ea28ece13f31edd1d3c5402e0c752df6437fdbab62778ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40029396",
+      "hash": "sha256:c8e0aec5a09e397f4253ae75a13c08e6f20a11214200bb93d4935f6039816a63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40029398",
+      "hash": "sha256:6d2322d54e298bdd538e9ad8b9938dbf358fea4a8531b914e3fd54d1dac2d806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40029400",
+      "hash": "sha256:7945bf02cb45b32276140b3fe5bd74b60934d59b09e88b75b703ef1c89efcde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40029402",
+      "hash": "sha256:d1e9841e62302c59ee3e4f3e37d5b68b15ae642423382a302e8d303a9075744f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40029404",
+      "hash": "sha256:327d3038240cafaa3e051f4f00a7ab5f223ca55aa4db36b261f88fa9f662ac07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40029406",
+      "hash": "sha256:3be5ec54bd9ff9243fdc9c4ff9d17ad088e12c04b3b71343359d70f705f8213b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40029408",
+      "hash": "sha256:2b8661135e9bf1b8b828b5cef43c0dead1a956738b0af2d34108d47fe718a7f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "LTI40029410",
+      "hash": "sha256:b820677fae8a64ac714733cd643ba4971e5e314510e532f5b0d3726e03f0a8b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40029417",
+      "hash": "sha256:5f19940bf2080ea22629403888d1b0d6b343e85e3a126172011e0dc025e1ed95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40049729",
+      "hash": "sha256:062e6f9b0cbe29e9404ba85621a40fcb4e2c08473f7eb11020b0640595027780",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Bewilligung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -84499,6 +85048,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FHStG 1993 §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FHStG 1993 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StudHG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Schischulgesetz 1995, Tiroler §5",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
       ]
     }
   ],
