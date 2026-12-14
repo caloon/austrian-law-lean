@@ -1655,3 +1655,12 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.WrBuG.Ausschank
+import AustrianLawLean.ABGB.BestandErneuerung
+import AustrianLawLean.ABGB.BestandAufhebung
+import AustrianLawLean.ABGB.DienstvertragBegriff
+import AustrianLawLean.ABGB.DienstvertragEntgelt
+import AustrianLawLean.ABGB.DienstvertragVerhinderung
+import AustrianLawLean.ABGB.DienstvertragAufloesung
+import AustrianLawLean.ABGB.DienstvertragPflichten
+import AustrianLawLean.ABGB.Werkvertrag
+import AustrianLawLean.ABGB.WerkvertragEntgelt

@@ -3059,28 +3059,6 @@
       ]
     },
     {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "1159",
-      "dokumentnummer": "NOR40273789",
-      "bekannt": [
-        "NOR40198684",
-        "NOR40273790"
-      ],
-      "notiz": "Altfassung NOR40198684 (bis 30.6.2025, mit Saisonbranchen-KV-Ausnahme) und Zwischenfassung NOR40273790 (1.7.-31.12.2025) als Vorher-Vergleich in Aenderungen.lean dokumentiert; ab 1.1.2026 neu Abs 6 für freie Dienstnehmer (§ 4 Abs 4 ASVG).",
-      "dateien": [
-        "AustrianLawLean/Aenderungen.lean",
-        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
-      ],
-      "historisch": [
-        "NOR12018892",
-        "NOR40273790"
-      ]
-    },
-    {
       "kurz": "UrlG",
       "gesetzesnummer": "10008376",
       "art": "§",
@@ -65576,20 +65554,6 @@
       "notiz": "nur als Verweis des KSchG-Moduls wörtlich zitiert, nicht modelliert"
     },
     {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "1168",
-      "dokumentnummer": "NOR12018908",
-      "hash": "sha256:8c9bf10de45bac57ca3b323ba47a3e6252748c8d5bd5ee35a6c7bccaf2afcb84",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14",
-      "dateien": [
-        "AustrianLawLean/KSchG/Werkleistungen.lean"
-      ],
-      "notiz": "nur als Verweis des KSchG-Moduls wörtlich zitiert, nicht modelliert"
-    },
-    {
       "kurz": "ZustG",
       "gesetzesnummer": "10005522",
       "art": "§",
@@ -69669,6 +69633,541 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1159",
+      "dokumentnummer": "NOR40273789",
+      "hash": "sha256:1ac2608e5b31a7f72d2868197400fd3d700895ba2b2548f038fca6c9b5a4f966",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "bekannt": [
+        "NOR40198684",
+        "NOR40273790"
+      ],
+      "notiz": "Altfassung NOR40198684 (bis 30.6.2025, mit Saisonbranchen-KV-Ausnahme) und Zwischenfassung NOR40273790 (1.7.-31.12.2025) als Vorher-Vergleich in Aenderungen.lean dokumentiert; ab 1.1.2026 neu Abs 6 für freie Dienstnehmer (§ 4 Abs 4 ASVG).",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ],
+      "historisch": [
+        "NOR12018892",
+        "NOR40273790"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1168",
+      "dokumentnummer": "NOR12018908",
+      "hash": "sha256:8c9bf10de45bac57ca3b323ba47a3e6252748c8d5bd5ee35a6c7bccaf2afcb84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Werkleistungen.lean",
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ],
+      "notiz": "Abs 1 nur als Verweis des KSchG-Moduls wörtlich zitiert; Abs 2 (Nachfrist, Aufhebung) in ABGB/WerkvertragEntgelt modelliert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1114",
+      "dokumentnummer": "NOR12018843",
+      "hash": "sha256:7108f6ddf9afb3aed31352ce5409857b952985e979cbfa06720d94e411eef189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1115",
+      "dokumentnummer": "NOR12018844",
+      "hash": "sha256:893b3a9b3e21b8f1bc5811378a564ab192611cae33544027a439a37bf3d73a2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1116",
+      "dokumentnummer": "NOR12018845",
+      "hash": "sha256:e0f8b5a4e07571bfa62331fc0a7505b9580a433abe4b1d802d74764201e76d59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1116a",
+      "dokumentnummer": "NOR12018846",
+      "hash": "sha256:4b913806bd545ca3fd8e3da96bbc590a051eff5963414255932d37e4d2239398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1117",
+      "dokumentnummer": "NOR12018847",
+      "hash": "sha256:022a3172a5cd6beec2099f0d0c09b8b7960b299fe9979590b5318e56a23c5a2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1118",
+      "dokumentnummer": "NOR12018848",
+      "hash": "sha256:51904d1fb4c7b98331b22646ec0e9f2427684bc77bcc2f056ed568a42d0f442c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1119",
+      "dokumentnummer": "NOR12019270",
+      "hash": "sha256:86e604099a938b206fb73c0da4456ec43eccab7d47af781f9dad45771187f102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1120",
+      "dokumentnummer": "NOR12018849",
+      "hash": "sha256:c0ccdfde197ba1adb03c52ecd138190bf74bed77893e75a2c2c879725004fc13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1121",
+      "dokumentnummer": "NOR12018850",
+      "hash": "sha256:27843fd261bc4b5a4fc866ec208528f45d849b17ec25db314978bfc42efc94e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1151",
+      "dokumentnummer": "NOR12018880",
+      "hash": "sha256:6984c474157fd24d9edc8a65badca2b97f1c655d7ec6d1331ee65ba74d498396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1152",
+      "dokumentnummer": "NOR12018881",
+      "hash": "sha256:c96347d3e2ad8354c0db14e1ccb57de4eed361e6b336d5c04a078389c33cb0cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1153",
+      "dokumentnummer": "NOR12018882",
+      "hash": "sha256:53d0a580a4ab4683eda813ed767261aebb817d3421c18ec0eff299741a19cb6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1154",
+      "dokumentnummer": "NOR12018883",
+      "hash": "sha256:c81a84dd99d8454df111ec6c59e1b0c595c334bcd3c95d2d61f87d6e8eb82e59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1154a",
+      "dokumentnummer": "NOR12018884",
+      "hash": "sha256:38dbb7e500e078854514365f0cd7a8aac17dccd9a4d708dc7778f5a00a689cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1155",
+      "dokumentnummer": "NOR40221526",
+      "hash": "sha256:add04213b674174c9c86e4cf9dc9c752990a893162947427c1188cd510975776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1154b",
+      "dokumentnummer": "NOR40255840",
+      "hash": "sha256:699e37824b1a0cb0ec78c195c4af3ffcfcc55a486e405e672a00ab7c57b7435e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragVerhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1156",
+      "dokumentnummer": "NOR40009451",
+      "hash": "sha256:660f0a757f7b1d58ec6e577b13c29286dc7733057408758684bcf489756ec1b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragVerhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1160",
+      "dokumentnummer": "NOR40210623",
+      "hash": "sha256:a82f6be6919a412ee38243e29150660171f4050ae1bb47914461ad0841104a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1161",
+      "dokumentnummer": "NOR40120165",
+      "hash": "sha256:55ac28c3e63ae05d31adaccd9d5218264e7744a84c04a9f7a78feea3ae114854",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1162",
+      "dokumentnummer": "NOR12018898",
+      "hash": "sha256:29e0fa9cb644db051a79cd137a4d16a5564a254c6e94546a11fe508c050470ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1162a",
+      "dokumentnummer": "NOR12018899",
+      "hash": "sha256:7b78c112e1c2d2ce07569ca840b88bfab5c962c961d020f54fd1623b0e1ff8d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1162b",
+      "dokumentnummer": "NOR12018900",
+      "hash": "sha256:5ba1079994962606b324ecde7fdb0b3e482178162996072abc618a5c7ca065bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1162c",
+      "dokumentnummer": "NOR12018901",
+      "hash": "sha256:d6ec6774853810eaa1600e301aac933f32cf6cb10fa2055df78f1bcfd8288493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1162d",
+      "dokumentnummer": "NOR12018902",
+      "hash": "sha256:a2ebec72ef9a91dae7c85cbd5a65627b87405c14ab16269603c987c7413daa62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1157",
+      "dokumentnummer": "NOR12018890",
+      "hash": "sha256:d1bd870cb027831c6d22833015947508e7c9e8838d42cfadf617f48248432c9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1163",
+      "dokumentnummer": "NOR12018903",
+      "hash": "sha256:223bba6ee56016c64ce245efb4e973277546b0d5b3a49d6b591171ea43f86d88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1164",
+      "dokumentnummer": "NOR40216915",
+      "hash": "sha256:338ea83776f88906df2d3f583e82d7a18031a98e7be074ad412c4e9a2494820b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1164a",
+      "dokumentnummer": "NOR40272239",
+      "hash": "sha256:684c02b064ab37b2c1315b087406a031ccceb67fbcc089c849d47bacfc4386c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1165",
+      "dokumentnummer": "NOR12018905",
+      "hash": "sha256:949e4f1ec1fc7a0269df11845d2344bf8f90a6e8485213b74526294e8c31638a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1166",
+      "dokumentnummer": "NOR12018906",
+      "hash": "sha256:228fd3375b80b1030e05120bdaeb93b8e6aa2ad7c5802f4741129bf04ecb3798",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1167",
+      "dokumentnummer": "NOR40018134",
+      "hash": "sha256:2eb59cc1e83190ac2fd723198b18294839255b8ac6407d00e559bfc6672ec86e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1169",
+      "dokumentnummer": "NOR12018910",
+      "hash": "sha256:d9414061feb75b0bb62a6f8c8fbfd4bf21919d32db981d9c51e91a836c5600ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1171",
+      "dokumentnummer": "NOR12018913",
+      "hash": "sha256:aad3007363534e5e03cbb9665f5d30e30ff3949afb1dde6f7eb0e2ba232b5b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1172",
+      "dokumentnummer": "NOR12018914",
+      "hash": "sha256:cec375268b180dd75ece6ff8b5f80aa41a36d425bb68fb09cb0d1fedfb32c0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1168a",
+      "dokumentnummer": "NOR12018909",
+      "hash": "sha256:fa1bc2447c79c9a96af0df09177036aabac3d01fdb9bfc866c2d0afc11671193",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1170",
+      "dokumentnummer": "NOR12018911",
+      "hash": "sha256:ade3a61ebb08c1515dc1cd4c4d957f1e38da488cae85480a2ba609ee73aa13bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1170a",
+      "dokumentnummer": "NOR12018912",
+      "hash": "sha256:156256bea4f0bf46494a9c0de88a44bbbcf8438ecdbf4ad76a21840c6b99f500",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1170b",
+      "dokumentnummer": "NOR40070129",
+      "hash": "sha256:1a1d9e0ebc65a943a300f82aafc9ae8cbe86e35ed3cea9f39276c5835811c514",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
       ]
     },
     {
@@ -81777,14 +82276,6 @@
     },
     {
       "gesichtet": [],
-      "norm": "ABGB §1118",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
       "norm": "BTVG §10",
       "gericht": "Justiz",
       "dateien": [
@@ -84499,6 +84990,319 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1114",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1116",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1116a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandErneuerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1117",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1120",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1121",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1151",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragBegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1152",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragBegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1153",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragBegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1154",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1154a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1155",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1154b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragVerhinderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1156",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragVerhinderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1160",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1161",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1162",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1162a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1162b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1162c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1162d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1157",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1163",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1164",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1164a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstvertragPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1165",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1166",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1167",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1169",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1171",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1172",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Werkvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1168",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1168a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1170",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1170a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1170b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WerkvertragEntgelt.lean"
       ]
     }
   ],
