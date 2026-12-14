@@ -81,8 +81,9 @@ Beim Bundesverwaltungsgericht gibt es schon viele Erkenntnisse zu § 6 (Abfrage 
   kein anderer Geheimhaltungsgrund erfüllt, aber `ueberwiegt` und `erforderlichUndVerhaeltnismaessig`
   bejaht (ohne `gesetzlichAnderes`), liefert `geheim` den eigenen Offen-Ausgang `Ergebnis.offen`, nie
   `Ergebnis.frei`. Verhaltenserhalt auf entschiedenen Eingaben, Monotonie, Bestimmtheitserhalt und
-  Exaktheit sind bewiesen (`geheim_entschieden`, `geheim_monoton`, `geheim_bestimmt_bleibt`,
-  `geheim_exakt`; in der Sprache von `Grundlagen.WertungSchnittstelle`: `geheim_monoton_exakt`, `geheim_offen_gdw`).
+  Exaktheit und Vollständigkeit sind bewiesen (`geheim_entschieden`, `geheim_monoton`, `geheim_bestimmt_bleibt`,
+  `geheim_exakt`; in der Sprache von `Grundlagen.WertungSchnittstelle`: `geheim_monoton_exakt`, `geheim_offen_gdw`,
+  `geheim_vollstaendig`, `geheimPrivat_vollstaendig`).
 
 * **Offene Abwägung (AP 208, Issue #750; `erforderlichkeit_offen_nie_frei`, `beispiele_abwaegung_offen`, `geheim_monoton`):** Die Abwägung
   nach § 6 Abs 1 Z 7 („im überwiegenden berechtigten Interesse“, `Z7.ueberwiegt`), die Erforderlichkeit und
@@ -673,6 +674,75 @@ theorem geheimPrivat_monoton_exakt :
     rw [r2]; decide
   · show ¬ (geheimPrivat l1 w1 = .offen ∨ geheimPrivat l1 w1 = geheimPrivat l2 w2)
     rw [r1, r2]; cases l.nurTeil <;> decide
+
+private theorem datum_verfeinert_gleich {d d' : Grundrecht.Datum} (he : d.entschieden) (hv : d.Verfeinert d') :
+    d' = d := by
+  cases d with
+  | mk s a n =>
+    cases d' with
+    | mk s' a' n' =>
+      rcases he with ⟨h1, h2, h3⟩
+      rcases hv with ⟨v1, v2, v3⟩
+      have e1 : s = s' := Wertung.gleich_wenn_bestimmt v1 h1
+      have e2 : a = a' := Wertung.gleich_wenn_bestimmt v2 h2
+      have e3 : n = n' := Wertung.gleich_wenn_bestimmt v3 h3
+      subst e1; subst e2; subst e3; rfl
+
+private theorem z7_verfeinert_gleich {z z' : Z7} (he : z.entschieden) (hv : z.Verfeinert z') :
+    z' = z := by
+  cases z with
+  | mk pb gg bg rg ge uw =>
+    cases z' with
+    | mk pb' gg' bg' rg' ge' uw' =>
+      rcases he with ⟨hpb, huw⟩
+      rcases hv with ⟨vpb, hgg, hbg, hrg, hge, vuw⟩
+      have euw : uw = uw' := Wertung.gleich_wenn_bestimmt vuw huw
+      have epb : pb' = pb := by
+        cases pb <;> cases pb'
+        · rfl
+        · cases vpb
+        · cases vpb
+        · exact congrArg some (datum_verfeinert_gleich hpb vpb)
+      simp_all
+
+/-- Hilfssatz: Eine entschiedene `Lage` wird von keiner Verfeinerung geändert. -/
+theorem Lage.verfeinert_gleich (l l' : Lage)
+    (he : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden l)
+    (hv : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert l l') : l' = l := by
+  cases l; cases l'
+  rcases he with ⟨hz, hev⟩
+  rcases hv with ⟨h1, h2, h3, h4, h5, h6, hz', hev', h9, h10⟩
+  have ez := z7_verfeinert_gleich hz hz'
+  have eev := Wertung.gleich_wenn_bestimmt hev' hev
+  simp_all
+
+/-- **Satz (Vollständigkeit, `geheim`, Schnittstelle):** Sind alle Wertungsfelder einer `Lage` entschieden,
+    ist `geheim l` nicht `Ergebnis.offen` (`Grundlagen.WertungSchnittstelle.Exakt.vollstaendig`); das bindet
+    zugleich `Entschieden` der Instanz für `Lage`. -/
+theorem geheim_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig geheim :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig Lage.verfeinert_gleich geheim_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `geheimPrivat`, Schnittstelle):** Sind alle Wertungsfelder einer `Lage` und der
+    Wettbewerbsschutz entschieden, ist `geheimPrivat` nicht `Ergebnis.offen`. -/
+theorem geheimPrivat_vollstaendig :
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun p : Lage × Wertung => geheimPrivat p.1 p.2) := by
+  refine Grundlagen.WertungSchnittstelle.Exakt.vollstaendig ?_ geheimPrivat_monoton_exakt.2
+  rintro ⟨l, w⟩ ⟨l', w'⟩ ⟨hl, hw⟩ ⟨hvl, hvw⟩
+  exact Prod.ext (Lage.verfeinert_gleich l l' hl hvl) (Wertung.gleich_wenn_bestimmt hvw hw).symm
+
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Lage` (mit und ohne personenbezogene Daten) und
+    `Lage × Wertung`, sodass `geheim_vollstaendig` und `geheimPrivat_vollstaendig` nicht leerlaufen. -/
+example :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ z7 := { personenbezogen := some { schutzwuerdigesInteresse := .ja, allgemeinVerfuegbar := .nein,
+                                           nichtRueckfuehrbar := .nein },
+                 ueberwiegt := .ja },
+         erforderlichUndVerhaeltnismaessig := .ja } : Lage) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      (({ z7 := { geschaeftsgeheimnis := true, ueberwiegt := .ja },
+          erforderlichUndVerhaeltnismaessig := .ja } : Lage), Wertung.nein) := by
+  refine ⟨⟨⟨⟨by decide, by decide, by decide⟩, by decide⟩, by decide⟩,
+    ⟨⟨⟨trivial, by decide⟩, by decide⟩, by intro h; cases h⟩⟩
 
 /-! ### Beispiele (alle Ausgänge) -/
 
