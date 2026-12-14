@@ -66061,6 +66061,196 @@
       "dateien": [
         "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
       ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40001398",
+      "hash": "sha256:5497f1b6b6dbca9c2a475c23114f9e16f2f6e2d0b441106fbbe05ab29e42c067",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40016492",
+      "hash": "sha256:595575bcdc37e2629c1bcfe22920a1cea77ae6b669486ca35d5f546b281740dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40001400",
+      "hash": "sha256:dfaa51ba02d7743ee6fc536549b7f5112adba4aebc30d376c451e127f6fd58ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40013150",
+      "hash": "sha256:c8de97e534838dad5960d57c69b057ce686cebc7706750a7758025177d75a108",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40001402",
+      "hash": "sha256:8d765b15c8385863b2c2d903f75fb9011ec78461c4347ba82148a49c31456b29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40001404",
+      "hash": "sha256:69d9c3054a4b621324e3a1a178521d592a5cfc96e315df7358c83a782aec3270",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016493",
+      "hash": "sha256:a7454a60767b964c1f33775d8e247dede8bc7a2aae15e6205fd8de4c3ce5959d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40001408",
+      "hash": "sha256:eab8156dee43bbc9126cc414bb44ad1e3bce6d386cf4b8156ae90a52620dbbd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40016494",
+      "hash": "sha256:135da57bd5b19c58727ffc6ce4cfe99ca62466988a6db2450c5d6523b8d91aa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40001410",
+      "hash": "sha256:f7a64ceccc8fd21eba0b8730268b879275eb07305d4528190e48f81ae77a356a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40001411",
+      "hash": "sha256:de9529a0e9e02e2c6009e1c698b4b117cec3ed9876b6151f4960a75625057a87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40013152",
+      "hash": "sha256:58a1f20dcbb42c653cfb1a90f836fd5620a800c7fc4bf6bf22a124c060affc6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40016495",
+      "hash": "sha256:de40196cca5d22af15716010f71a5f0aa8ab107f8bb54a07f90d9dc0dcafbdf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -78186,6 +78376,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KSchG/Werkleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
       ]
     }
   ],
