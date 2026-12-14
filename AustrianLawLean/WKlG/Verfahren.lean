@@ -222,6 +222,9 @@ example : untersagungsfristEnde ⟨2027, 3, 15⟩ = ⟨2027, 6, 15⟩ ∧ einwen
     Ereignisses, `none`, wenn es (noch) nicht eingetreten ist. **Lesart:** „binnen zwei Jahren“ endet am gleichnamigen Tag
     (`plusJahre`). -/
 def einreichungWirksam (vorlage stichtag : Datum) (baubeginn vollendung : Option Datum) : Bool :=
+  -- Ereignisse nach dem `stichtag` sind an diesem Tag noch nicht eingetreten.
+  let baubeginn := baubeginn.filter (fun b => le b stichtag)
+  let vollendung := vollendung.filter (fun v => le v stichtag)
   match baubeginn with
   | none => le stichtag (plusJahre vorlage 2)
   | some b =>
@@ -240,6 +243,13 @@ theorem einreichung_grenzen :
     einreichungWirksam ⟨2027, 3, 15⟩ ⟨2029, 3, 16⟩ none none = false ∧
     einreichungWirksam ⟨2027, 3, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2027, 4, 1⟩) (some ⟨2029, 4, 1⟩) = true ∧
     einreichungWirksam ⟨2027, 3, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2027, 4, 1⟩) (some ⟨2029, 4, 2⟩) = false := by
+  decide
+
+/-- Eine erst später eintretende Fristüberschreitung wirkt nicht auf frühere Stichtage zurück: Vollendung erst am 1. 5. 2029
+    (nach zwei Jahren ab Baubeginn 1. 4. 2027) lässt die Einreichung am 1. 8. 2027 wirksam, am 1. 5. 2029 unwirksam. -/
+example :
+    einreichungWirksam ⟨2027, 3, 15⟩ ⟨2027, 8, 1⟩ (some ⟨2027, 4, 1⟩) (some ⟨2029, 5, 1⟩) = true ∧
+    einreichungWirksam ⟨2027, 3, 15⟩ ⟨2029, 5, 1⟩ (some ⟨2027, 4, 1⟩) (some ⟨2029, 5, 1⟩) = false := by
   decide
 
 /-! ## Ausgang des Verfahrens (§ 8 Abs 6, 8, 10, 11, 13) -/

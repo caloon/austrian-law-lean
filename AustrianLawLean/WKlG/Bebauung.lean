@@ -132,7 +132,7 @@ sind nur Rechtssätze, die über den Wortlaut hinausgehen (die Sätze stehen bei
   ganz aus Abs 4 und ist auch kein Nebengebäude nach § 2 Abs 9 mehr: Ohne Aufenthaltsraum ist sie in einem Kleingarten dann
   keine der zulässigen Gebäudearten (`schuppen_1087`). Verfehlt eine Hütte bis 5 m² und 3 m Abs 4 nur wegen Fenster, Keller oder
   Höhe über 2,20 m, bleibt sie ein zulässiges Nebengebäude und zählt in die bebaute Fläche
-  (`huette_mit_fenster_ist_nebengebaeude`).
+  (am Beispiel mit Fenster: `huette_mit_fenster_ist_nebengebaeude`; Keller und Höhe über 2,20 m sind nicht gesondert bewiesen).
 * **Sprung bei 10 m Gartenbreite (`abstand_sprung_10m`):** Ein freistehendes Kleingartenhaus braucht in einem 9,99 m breiten
   Garten 1 m Abstand zur Nachbargrenze, in einem 10 m breiten 2 m. Dazwischen (1 m bis unter 2 m) ist es im breiteren Garten
   unzulässig.
@@ -482,8 +482,13 @@ def bebauteFlaeche (v : Vorhaben) : Nat :=
   (v.gebaeude.map Gebaeude.flaeche).foldr (· + ·) 0
   + (v.bauteile.map Bauteil.zugerechnet).foldr (· + ·) 0
 
-/-- Die bebaute Fläche des Hauses selbst (Bezug für § 16 Abs 2), `0` ohne Haus. -/
-def Vorhaben.hausflaeche (v : Vorhaben) : Nat := match v.haus with | none => 0 | some x => x.flaeche
+/-- Die bebaute Fläche des Hauses selbst (Bezug für § 16 Abs 2: „Kleingartenhauses oder Kleingartenwohnhauses“), `0` ohne
+    Haus und `0`, wenn das als Haus Angegebene nach `art` weder Kleingartenhaus noch Kleingartenwohnhaus ist (ein
+    Nebengebäude ist kein Bezug für Terrassen). -/
+def Vorhaben.hausflaeche (g : Gebiet) (v : Vorhaben) : Nat :=
+  match v.haus with
+  | none => 0
+  | some x => if art g x == .kleingartenhaus || art g x == .kleingartenwohnhaus then x.flaeche else 0
 
 /-- **Satz (Balkon mit Freibetrag):** Jeder Zentimeter Ausladung mehr bringt höchstens die Länge des Bauteils in die bebaute
     Fläche, an der Grenze nichts: Es gibt keinen Sprung. Für jeden Bauteil. -/
@@ -594,7 +599,7 @@ def maengel (k : Kleingarten) (v : Vorhaben) : List Mangel :=
         && (v.zustimmungNachbar || !(v.abstaende.any (fun a => zustimmungNoetig k.breite a v.hoeheStreifen)))
       then [] else [.abstand])
   ++ (if drittelEingehalten k.flaeche v.gaertnerisch v.unversiegelt then [] else [.gaertnerischeFlaeche])
-  ++ (if nebenflaechenEingehalten v.hausflaeche v.terrasse v.ueberdachung v.wasserbecken then [] else [.nebenflaechen])
+  ++ (if nebenflaechenEingehalten (v.hausflaeche k.gebiet) v.terrasse v.ueberdachung v.wasserbecken then [] else [.nebenflaechen])
   ++ (if v.einfriedungen.all einfriedungEingehalten then [] else [.einfriedung])
 
 /-- Steht fest, dass keine der modellierten Grenzen verletzt ist? *Ausgewiesen:* entfaltet `maengel`. -/
@@ -654,7 +659,7 @@ theorem grenzen_reichen_nicht :
     zulaessigkeit mustergarten mustervorhaben .ja = .ja := by
   decide
 
-/-- Jeder Mangel wird erreicht, jeweils durch einen Schritt über die Grenze: zu großes Haus (161 m³); ein Schuppen ohne
+/-- Jeder Mangel wird erreicht, jeweils durch einen Schritt über die Grenze: zu großes Haus (160 m³ und ein dm³); ein Schuppen ohne
     Aufenthaltsraum mit 10,87 m²; ein Balkon 1 cm über der Grenze; eine Hütte mit Fenster (sie wird zum Nebengebäude und
     zählt mit 5 m² in die schon ausgeschöpfte Fläche); 1,99 m Abstand; im Grenzstreifen 3,01 m ohne Zustimmung; 1 cm²
     weniger gärtnerisch; 1 cm² mehr Terrasse; Haupteinfriedung 2,01 m. -/
@@ -802,5 +807,13 @@ theorem passt_ohne_aufschuettung (grenze oberkante vorher nachher : Nat) (w : We
     (h : oberkante - vorher ≤ grenze) : hoeheEingehalten grenze oberkante vorher nachher w = .ja := by
   have h2 : oberkante - nachher ≤ grenze := by omega
   simp [hoeheEingehalten, h, h2, Wertung.ofBool]
+
+/-- Ein Nebengebäude ist kein Bezug für Terrassen (§ 16 Abs 2 Satz 2: „Kleingartenhauses oder Kleingartenwohnhauses“): als
+    `haus` angegeben, ergibt es die Fläche `0`, ein Kleingartenhaus mit Aufenthaltsraum seine Fläche. -/
+example :
+    ({ mustervorhaben with haus := some ⟨false, false, quadratmeter 5, 250, 12500⟩ } : Vorhaben).hausflaeche .kleingartengebiet = 0 ∧
+    ({ mustervorhaben with haus := some ⟨true, false, quadratmeter 30, 400, 100000⟩ } : Vorhaben).hausflaeche .kleingartengebiet
+      = quadratmeter 30 := by
+  decide
 
 end AustrianLawLean.WKlG.Bebauung
