@@ -1555,3 +1555,17 @@ import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.UnechterBesitz
 import AustrianLawLean.ABGB.Uferbefestigung
 import AustrianLawLean.ABGB.ErsitzungDreissigJahre
+import AustrianLawLean.KSchG.Gesetzeskopf
+import AustrianLawLean.KSchG.Ruecktrittsfolgen
+import AustrianLawLean.KSchG.Verzug
+import AustrianLawLean.KSchG.Angeld
+import AustrianLawLean.KSchG.Werkleistungen
+import AustrianLawLean.KSchG.Informationspflichten
+import AustrianLawLean.KSchG.Reparaturinformation
+import AustrianLawLean.KSchG.Gewinnzusagen
+import AustrianLawLean.KSchG.Zusatzzahlungen
+import AustrianLawLean.KSchG.Vertretungsmacht
+import AustrianLawLean.KSchG.Sicherungsverbote
+import AustrianLawLean.KSchG.Auslandsbezug
+import AustrianLawLean.KSchG.Interzession
+import AustrianLawLean.KSchG.Verbesserungsort
