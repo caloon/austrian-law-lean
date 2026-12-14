@@ -30,14 +30,15 @@ from pathlib import Path
 LISTE = Path(__file__).resolve().parent / "seitengroesse.json"
 GRENZE = 100 * 1024  # 102 400 Byte
 UEBERSPRINGEN = ("docs", "leanviz")
+OHNE_GRENZE = ("gesetze/alle.html", "inhalt/faelle.html")  # vollständige Listen, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026)
 
 
 def messen(ausgabe: Path) -> dict[str, int]:
-    """Seite (Pfad relativ zu AUSGABE) → Größe in Byte, für jede HTML-Datei außer `docs/` und `leanviz/`."""
+    """Seite (Pfad relativ zu AUSGABE) → Größe in Byte, für jede HTML-Datei außer `docs/`, `leanviz/` und `OHNE_GRENZE`."""
     groessen = {}
     for p in sorted(ausgabe.rglob("*.html")):
         rel = p.relative_to(ausgabe)
-        if rel.parts[0] in UEBERSPRINGEN:
+        if rel.parts[0] in UEBERSPRINGEN or rel.as_posix() in OHNE_GRENZE:
             continue
         groessen[rel.as_posix()] = p.stat().st_size
     return groessen

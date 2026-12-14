@@ -12,7 +12,7 @@ Quellen (alles offline, nur Standardbibliothek):
 Erzeugt werden: die Karten und die Tabelle für `site/gesetze.md`, je Gesetz mit Detailseite eine Seite
 `gesetze/<kürzel>.html` (Gliederung mit Anteilsbalken) und je Einheit der Gliederung (Teil, Hauptstück, Abschnitt;
 große Einheiten werden weiter geteilt) eine Seite `gesetze/<kürzel>/<name>.html` mit der Tabelle aller Paragraphen,
-dazu `gesetze/alle-<n>.html` mit der Tabelle aller Gesetze im Modell. Jede Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
+dazu `gesetze/alle.html` mit der Tabelle aller Gesetze im Modell. Jede andere Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
 
 Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt):
 
@@ -523,6 +523,9 @@ def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict]) -> tuple[li
 
 
 def tabellenzeile(z: dict) -> str:
+    """Eine Zeile der Tabelle aller Gesetze; den Balken neben dem Anteil zeichnet `site/style.css` aus `--a` und `--f`."""
+    anteil = z["x"] / z["gesamt"] if z["gesamt"] else 0
+    stil = f' style="--a:{100 * anteil:.1f}%;--f:{farbe(anteil)}"' if anteil else ""
     if z["detail"]:
         name = f'<a href="{e(z["detail"])}">{e(z["kurz"])}</a>'
     else:
@@ -530,7 +533,7 @@ def tabellenzeile(z: dict) -> str:
         name = f'<a class="ris" href="{RIS_GESETZ.format(kreis=k, nr=z["nr"])}">{e(z["kurz"])}</a>'
     return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}</td><td>{e(z['kreis'])}</td>"
             f'<td class="zahl">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
-            f'<td class="zahl">{prozent(z["x"], z["gesamt"])}</td></tr>')
+            f'<td class="zahl anteil"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
 
 
 def tabelle_rahmen(reihen: list[str]) -> str:
@@ -550,7 +553,7 @@ def karten_html(detail: list[dict], hervorgehoben: set[str]) -> str:
     return '<div class="entry">' + "".join(karten) + "</div>"
 
 
-TOP = 40  # so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle-<n>.html`
+TOP = 40  # (auch in der Überschrift in site/gesetze.md) so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle.html`
 
 
 def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
@@ -569,33 +572,20 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
         seiten += s
         detail.append(z)
     zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
-    # Seiten mit der ganzen Liste (nach Zahl der erfassten Dokumente), jede unter der Grenze
-    gruppen: list[list[dict]] = [[]]
-    gewicht = 0
-    for z in zeilen:
-        c = len(tabellenzeile(z))
-        if gewicht + c > SEITEN_GRENZE and gruppen[-1]:
-            gruppen.append([])
-            gewicht = 0
-        gruppen[-1].append(z)
-        gewicht += c
-    for i, gr in enumerate(gruppen, 1):
-        nav = " · ".join(f'<a href="gesetze/alle-{j}.html">{"<b>" if j == i else ""}Seite {j}{"</b>" if j == i else ""}</a>'
-                         for j in range(1, len(gruppen) + 1))
-        md = ('<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n'
-              f"# Alle Gesetze im Modell, Seite {i} von {len(gruppen)}\n\n"
-              f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet (Seiten: {nav}). "
-              "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS.\n\n"
-              + tabelle_rahmen([tabellenzeile(z) for z in gr]) + "\n")
-        seiten.append({"rel_url": f"gesetze/alle-{i}.html", "md": md, "tiefe": 1})
+    # Die ganze Liste auf einer Seite (Haralds Vorgabe; ohne Größengrenze, verify/check_seitengroesse.py)
+    seiten.append({"rel_url": "gesetze/alle.html", "tiefe": 1, "md":
+                   '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
+                   f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet. "
+                   "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. "
+                   f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
+                   "(wie auf der [Karte](karte.html)).\n\n"
+                   + tabelle_rahmen([tabellenzeile(z) for z in zeilen]) + "\n"})
     hervor = {g["kurz"] for g in liste if g.get("hervorgehoben")}
     tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
-    weiter = (f'<p>Die {TOP} Gesetze mit den meisten erfassten Dokumenten. <b>Alle {len(zeilen)} Gesetze im Modell:</b> '
-              + " · ".join(f'<a href="gesetze/alle-{j}.html">Seite {j}</a>' for j in range(1, len(gruppen) + 1))
-              + f". Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-              "(wie auf der Karte).</p>")
+    weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
+              f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>')
     zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb}
-    return karten_html(detail, hervor), tabelle + weiter, seiten, zahlen
+    return karten_html(detail, hervor), weiter + tabelle, seiten, zahlen
 
 
 if __name__ == "__main__":
