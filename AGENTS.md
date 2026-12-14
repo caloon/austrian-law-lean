@@ -101,7 +101,7 @@ prüfbar und aussagekräftig** ist:
      ausgelagert (z. B. `plan-archiv/ringe-16-20.md` oder `plan-archiv/ring-16.md`, ca. 200–400 Zeilen je
      Datei — keine einzelne endlos wachsende Archivdatei).
    * In `PLAN.md` bleibt unter „Erledigte Ringe (Archiv)“ ein einzeiliger Link auf die neue Archivdatei,
-     damit `PLAN.md` und `plan.html` kurz und auf offene Arbeiten fokussiert bleiben.
+     damit `PLAN.md` kurz und auf offene Arbeiten fokussiert bleiben.
    * Die historische Änderungsgeschichte bleibt zusätzlich über `git log` nachvollziehbar; die Auslagerung
      bewahrt insbesondere die „Offen:“-Notizen der erledigten Arbeitspakete.
 
@@ -246,12 +246,7 @@ prüfbar und aussagekräftig** ist:
    nicht größer als der eingetragene Wert, nur schrumpfen. Die Ausgabe ist eine Liste „Seite | Größe | Grenze“, damit beim Zerlegen
    der Fortschritt sichtbar wird. Schrumpft eine Seite oder fällt sie unter 60 KB, meldet das Gate einen Hinweis, und
    `verify/check_seitengroesse.sh --aktualisieren` schreibt die Liste neu (nur Senken, Seiten fallen heraus, nie eine Aufnahme und nie
-   eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Gewollte Ausnahme:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` sind absichtlich groß (volle Beispiele, Haralds Entscheidung 12./13. 12. 2026, #922 „not planned“); sie bleiben mit ihrer Größe in der Liste und werden nicht zerlegt. **Sitzungsprotokoll `plan`:**
-   `plan.html` wächst mit jedem Eintrag in `PLAN.md`; ein harter Ratchet schlüge bei jeder Ergänzung an. Sie steht deshalb unter `"wachsend"`
-   in `verify/seitengroesse.json` mit einer **Obergrenze** (182 KB, gesenkt am 13. 12. 2026, #921) und einer Begründung und darf bis dahin wachsen. Das Gate meldet, wenn die
-   Reserve unter 5 % liegt; dann erledigte Arbeitspakete nach `plan-archiv/` auslagern (Abschnitt 2, Quelle B Nr. 3) oder die Seite zerlegen
-   (#919). Die Obergrenze hebt nur ein Mensch oder Agent von Hand an (bewusst, mit neuer Begründung im selben Commit); `--aktualisieren` ändert
-   sie nie. Dieses Feld ist nur für Sitzungsprotokolle gedacht, nicht für Seiten, die Inhalt sammeln (Fälle, Fragen, Befunde: zerlegen). Zerlegt sind bisher
+   eine höhere Grenze; die Datei gehört in denselben Commit). Eine Seite, die wachsen soll, wird stattdessen zerlegt. **Gewollte Ausnahme:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` sind absichtlich groß (volle Beispiele, Haralds Entscheidung 12./13. 12. 2026, #922 „not planned“); sie bleiben mit ihrer Größe in der Liste und werden nicht zerlegt. **Plan-Seite:** `plan.html` ist seit 14. 12. 2026 eine kurze Übersicht aus `site/plan.md` (Ziel, Stand, Schwerpunkte, Verweis auf den Issue-Tracker), ohne Namen und ohne Sitzungsprotokoll; die ausführliche Arbeitsdatei `PLAN.md` (Pakete, Warteschlange, Sitzungseinträge) bleibt im Repository, steht aber nicht auf der Webseite. Das Feld `"wachsend"` in `verify/seitengroesse.json` ist dafür nicht mehr nötig und derzeit leer. Es ist nur für Sitzungsprotokolle gedacht, nicht für Seiten, die Inhalt sammeln (Fälle, Fragen, Befunde: zerlegen). Zerlegt sind bisher
    `grundrechte` (Übersicht mit einer Unterseite je Katalog, `grundrechte/<id>.html`, #917, erledigt am 12. 12. 2026). Noch in der Liste
    (Stand 12. 12. 2026): `karte` mit eingebetteten Daten 1,7 MB, `befunde`, `faelle` und viele Seiten unter `fragen/`, `faelle/`,
    `pruefungen/`, `steuern/` und `inhalt/` (Zerlegung der Seiten „Plan“, „Befunde“ und „Fälle“: #919). Beim Zerlegen darf nichts verloren gehen

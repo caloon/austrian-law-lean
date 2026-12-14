@@ -92,7 +92,7 @@ SEITEN = [
     ("site/richtlinien.md", "richtlinien.html", "Richtlinien"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("site/ausprobieren.md", "ausprobieren.html", "Ausprobieren"),
-    ("PLAN.md", "plan.html", "Plan"),
+    ("site/plan.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
 # Unterseiten unter „Diagramme“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Diagramme“.
@@ -1206,7 +1206,7 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<a class="entry-card" href="ausprobieren.html"><b>Ausprobieren</b>'
               '<span>Prüfungen selbst ausführen: Dokument, Befehl und echte Ausgabe in Lean 4</span></a>',
               '<a class="entry-card" href="plan.html"><b>Plan</b>'
-              '<span>Arbeitsplan, Ringe, offene Pakete und Stand der Reviews</span></a>',
+              '<span>Ziel, Stand und woran gerade gearbeitet wird</span></a>',
               '<a class="entry-card" href="verwandte.html"><b>Verwandte Projekte</b>'
               '<span>Vergleich mit anderen Formalisierungen (USA, Kanada, Italien, Indien, Offenes Recht, Catala, '
               'L4)</span></a>',

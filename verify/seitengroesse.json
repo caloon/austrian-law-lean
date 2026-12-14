@@ -45,10 +45,5 @@
   "steuern/gemeindeabgaben.html": 176181,
   "steuern/landesabgaben.html": 176371
  },
- "wachsend": {
-  "plan.html": {
-   "grenze": 186368,
-   "grund": "Wächst mit jedem Eintrag in PLAN.md (Sitzungsprotokoll der Pakete), darum eine Obergrenze (182 KB) statt des harten Ratchets. Gesenkt am 13. 12. 2026 (#921): erledigte Pakete von Ring 16 und ältere Sitzungseinträge liegen jetzt in plan-archiv/ring-16-erledigt.md und plan-archiv/sitzung-11-12-dezember-2026.md; plan.html hat 155 877 Byte, die Grenze liegt rund 30 KB darüber. Zum Kürzen: erledigte Arbeitspakete nach plan-archiv/ auslagern (AGENTS.md 2, Quelle B Nr. 3), die Seite zerlegen (#919). Anheben nur bewusst, mit neuer Begründung."
-  }
- }
+ "wachsend": {}
 }

@@ -5,5 +5,7 @@
   {"kurz": "AVG", "gesetzesnummer": "10005768", "titel": "Allgemeines Verwaltungsverfahrensgesetz 1991", "hervorgehoben": true},
   {"kurz": "ZustG", "gesetzesnummer": "10005522", "titel": "Zustellgesetz", "hervorgehoben": true},
   {"kurz": "KSchG", "gesetzesnummer": "10002462", "titel": "Konsumentenschutzgesetz", "hervorgehoben": true},
+  {"kurz": "B-VG", "gesetzesnummer": "10000138", "titel": "Bundes-Verfassungsgesetz", "hervorgehoben": true},
+  {"kurz": "MRG", "gesetzesnummer": "10002531", "titel": "Mietrechtsgesetz", "hervorgehoben": true},
   {"kurz": "EPG", "gesetzesnummer": "20006586", "titel": "Eingetragene Partnerschaft-Gesetz", "hervorgehoben": false}
  ]}
