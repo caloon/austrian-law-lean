@@ -30,7 +30,7 @@ from pathlib import Path
 LISTE = Path(__file__).resolve().parent / "seitengroesse.json"
 GRENZE = 100 * 1024  # 102 400 Byte
 UEBERSPRINGEN = ("docs", "leanviz")
-OHNE_GRENZE = ("gesetze/alle.html",)  # Liste aller Gesetze, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026)
+OHNE_GRENZE = ("gesetze/alle.html", "inhalt/faelle.html")  # vollständige Listen, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026)
 
 
 def messen(ausgabe: Path) -> dict[str, int]:
