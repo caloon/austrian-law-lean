@@ -36419,7 +36419,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien"
     },
@@ -36430,7 +36431,8 @@
       "nummer": "9",
       "dokumentnummer": "LWI40016883",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien",
       "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026) im RIS kundgemacht; im Modell noch nicht nachgezogen (offener Punkt Jahreswechsel 2027).",
@@ -70301,6 +70303,412 @@
       "hash": "sha256:3001c417341a02368e1f7cfa4d37a289b7646b2bdcf58eb2cd6577f0453a432b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005402",
+      "notiz": "nur im Kopf zitiert (Erhaltungspflicht)",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016878",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40005403",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016879",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016880",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40016882",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LWI40005413",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40016888",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017500",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LWI40013484",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean",
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LWI40015685",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LWI40016940",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015677",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean",
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LWI40016942",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40015683",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40004978",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40012696",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40013598",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Z 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40014284",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 3 und 4 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40013600",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 2 lit d und e zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40012703",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40012676",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40014285",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LWI40012695",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40012704",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40012705",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1, 2, 5, 6, 8 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "LWI40014288",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 lit b zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40014291",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40012683",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Z 1 und 4 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017738",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz; Z 12 (Jungfamilie) zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017123",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean",
+        "AustrianLawLean/Faelle/GefoerderteMietwohnung.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5, 6 zitiert; Abs 4 entfallen"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40017125",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 1a, 3, 4, 5 Satz 2 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017126",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 3 Satz 1, 4 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40017127",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LWI40016733",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
     }
   ],
   "judikatur": [
@@ -84499,6 +84907,55 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wiener Baumschutzgesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KindergartenG Wien 2019 §14 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettenG Wr",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean",
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
       ]
     }
   ],
