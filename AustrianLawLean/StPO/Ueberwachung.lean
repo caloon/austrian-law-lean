@@ -161,6 +161,37 @@ theorem offen_nicht_zulaessig (l : Lage) (h : pruefe l = .offen) :
     pruefe l ≠ .zulaessig ∧ (∀ m, pruefe l ≠ .unzulaessig m) := by
   rw [h]; exact ⟨by simp, fun m => by simp⟩
 
+/-- **Satz (Soundness: Zulässigkeit genau bei gewahrter Form und erfüllter Voraussetzung, §§ 135, 137 Abs 1 StPO):**
+    Die Maßnahme ist genau dann zulässig, wenn die Form des § 137 Abs 1 gewahrt (`formGewahrt = true`) und die
+    Voraussetzung (`voraussetzung`) feststehend `ja` ist. -/
+theorem zulaessig_iff (l : Lage) :
+    pruefe l = .zulaessig ↔ formGewahrt l = true ∧ voraussetzung l = .ja := by
+  unfold pruefe
+  cases hf : formGewahrt l <;> cases hv : voraussetzung l <;> simp
+
+/-- **Satz (Soundness auf Feldebene, §§ 135, 137 Abs 1 StPO):** Ist die Maßnahme zulässig, ist die Form des
+    § 137 Abs 1 gewahrt, `erforderlich` steht auf `ja`, und bei der Beschlagnahme von Briefen (§ 135 Abs 1) liegt eine
+    vorsätzliche Straftat mit einer Strafdrohung von mehr als zwölf Monaten vor. -/
+theorem zulaessig_voraussetzungen (l : Lage) (h : pruefe l = .zulaessig) :
+    formGewahrt l = true ∧ l.erforderlich = .ja ∧
+    (l.massnahme = .briefBeschlagnahme → l.vorsaetzlich = true ∧ 12 < l.strafdrohungMonate) := by
+  rw [zulaessig_iff] at h
+  obtain ⟨hf, hv⟩ := h
+  refine ⟨hf, ?_, ?_⟩
+  · unfold voraussetzung at hv
+    cases hm : l.massnahme <;> simp [hm] at hv
+    · split at hv
+      · exact hv
+      · simp at hv
+    all_goals exact hv
+  · intro hm
+    unfold voraussetzung at hv
+    simp [hm] at hv
+    split at hv
+    · rename_i hc
+      exact ⟨hc.1, by simpa [mehrAlsEinJahr] using hc.2⟩
+    · simp at hv
+
 /-- **Satz (Form-Mangel schlägt Offen):** Fehlt die Form (etwa die gerichtliche Bewilligung), ist die Maßnahme unzulässig, auch wenn die Voraussetzung offen ist. -/
 theorem form_mangel_schlaegt_offen (l : Lage) (h : formGewahrt l = false) : pruefe l = .unzulaessig .formFehlt := by
   simp [pruefe, h]
