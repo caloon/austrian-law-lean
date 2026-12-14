@@ -50,6 +50,8 @@ Z 1 bis 4 zusammen, ohne sie einzeln zu prüfen.
 
 ## Nicht modelliert
 
+* § 2 KOVG (Gesundheitsschädigung ohne Zusammenhang mit einem Dienst durch unverschuldete Verwicklung in militärische
+  Handlungen oder durch die Besetzung, „wie eine Dienstbeschädigung“ entschädigt).
 * Die Gleichstellungen des § 1 Abs 2 Z 1 bis 4 (Arbeits- und Dienstleistungen, Entschädigung nach Invalidenentschädigungsgesetz,
   Wehrmachtsfürsorge, Reichsarbeitsdienst) und die Hinterbliebenen (§ 1 Abs 1 Satz 2).
 * Die Feststellung der Ursachen der Gesundheitsschädigung und die Beweisregeln (§ 4 Abs 2 Glaubhaftmachung).

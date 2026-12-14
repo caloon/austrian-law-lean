@@ -37,6 +37,9 @@ Keine Rechtsauskunft. Siehe README.
 * **Lesart:** Die Euro-Beträge stehen in Cent. Der Bruch `z/n` wird am Ende ganzzahlig abgeschnitten;
   das ändert die Rundung nicht (ein Rest unter einem Cent kann die Grenze von 5 Cent nicht überschreiten,
   weil diese Grenze ganzzahlig ist).
+
+## Nicht modelliert
+
 * Anrechnung des VOG-Ersatzes und Neubemessung (§ 2 Abs 1 Satz 2), Steuer- und Sozialversicherungsfreiheit
   (§ 2 Abs 1 Satz 3 bis 5), Übergenüsse (§ 2 Abs 1 Satz 3), Rückforderung (§ 9).
 * § 2 Abs 2 Satz 3: Der gerundete Betrag ist die Basis der Anpassung für das Folgejahr; das Modell rechnet jede Anpassung
