@@ -65565,34 +65565,6 @@
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
-      "nummer": "908",
-      "dokumentnummer": "NOR12018632",
-      "hash": "sha256:23ea9e2265541706b306f3b03611febd9f4bf73587ff438e359d98b779fd149c",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14",
-      "dateien": [
-        "AustrianLawLean/KSchG/Angeld.lean"
-      ],
-      "notiz": "nur als Verweis des KSchG-Moduls wörtlich zitiert, nicht modelliert"
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "909",
-      "dokumentnummer": "NOR12018633",
-      "hash": "sha256:b3e185d561dfb44ea1bc0df0cf16a0c191585545a3f89446dc3bb4df44b5e107",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14",
-      "dateien": [
-        "AustrianLawLean/KSchG/Angeld.lean"
-      ],
-      "notiz": "nur als Verweis des KSchG-Moduls wörtlich zitiert, nicht modelliert"
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
       "nummer": "1336",
       "dokumentnummer": "NOR40070132",
       "hash": "sha256:4000e6da0830b7a77954b485f446d08fba9f613c7a3283926975e6ae67825a01",
@@ -67106,6 +67078,528 @@
         "AustrianLawLean/FMedG/Zulaessigkeit.lean"
       ],
       "notiz": "nur Abs 1 Z 1 und Abs 2 Z 1 zum Vergleich zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "908",
+      "dokumentnummer": "NOR12018632",
+      "hash": "sha256:23ea9e2265541706b306f3b03611febd9f4bf73587ff438e359d98b779fd149c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Angeld.lean",
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "909",
+      "dokumentnummer": "NOR12018633",
+      "hash": "sha256:b3e185d561dfb44ea1bc0df0cf16a0c191585545a3f89446dc3bb4df44b5e107",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Angeld.lean",
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "898",
+      "dokumentnummer": "NOR12018622",
+      "hash": "sha256:efc0c6d99751a9e64be5ad4f9f9fbfee47d4267ff1cbc4c668cb2a6199008d39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "899",
+      "dokumentnummer": "NOR12018623",
+      "hash": "sha256:30bfdb7198b933172ab235ff8b18d941205286c4be4f96c8e6e36353887fa798",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "900",
+      "dokumentnummer": "NOR12018624",
+      "hash": "sha256:49e3e2973c316e6ecefeb39baf8859d2f10cfa1ab4ff9ea6fc30a89ee16197c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "901",
+      "dokumentnummer": "NOR12018625",
+      "hash": "sha256:0aaa92e1ef27fd0837dc5396388f57ff566179e7bca853fc1786dc9ab55168e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "904",
+      "dokumentnummer": "NOR12018628",
+      "hash": "sha256:8b5f3822d89f808cb8b9c2d1e34be016d2212b8e3d21a401ea69b9c438e9375c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErfuellungZeitOrt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "905",
+      "dokumentnummer": "NOR40162131",
+      "hash": "sha256:46f1efe966c90c212de1f3c65d8446cb603e0c67af5e980ccaa4c2fb2c2ae703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErfuellungZeitOrt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "905a",
+      "dokumentnummer": "NOR40148657",
+      "hash": "sha256:1c7c265e6a5033ec9fd3c2a0feeb99d9ca77f9c3e1e8a9946ff7cdefafb4d417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wahlschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "906",
+      "dokumentnummer": "NOR40070123",
+      "hash": "sha256:2443d092bcc64cb21b78b15b16ca7d24d327bbeb81c546f40ffff5c424d553a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wahlschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "907",
+      "dokumentnummer": "NOR12018631",
+      "hash": "sha256:7c29dc5921c302f22cd30b96d8525ba1635f12733952ba2ef0e7678ab464c45a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wahlschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "907a",
+      "dokumentnummer": "NOR40148659",
+      "hash": "sha256:590f7d01ce5cd8ab92118f08128b5ca1a011844f91b216c4eea0f66f1cb383b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geldschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "907b",
+      "dokumentnummer": "NOR40148656",
+      "hash": "sha256:04c32adcd8198a71a69e918ff4dd6b4c83003ab7e69acffc6ed61927dfb6d347",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geldschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "910",
+      "dokumentnummer": "NOR12018634",
+      "hash": "sha256:e343d0102dbfecfc4a89f1092fd727f0353b89bf695a456bf68292d216e78d4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "911",
+      "dokumentnummer": "NOR12018635",
+      "hash": "sha256:26209a6a340b28b164301010267b2a5abf9fcfc6d42574aadc93f6f145ee94f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "912",
+      "dokumentnummer": "NOR12018636",
+      "hash": "sha256:ee7ca1e570175c2de4efd0911b216b6a25c607083fc57d9bf17300ea0cadae06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "913",
+      "dokumentnummer": "NOR12018637",
+      "hash": "sha256:b4804fc882496fc060f0f4a55ff9fb9ed20ede4ef77bf23bec5590d411e08950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "914",
+      "dokumentnummer": "NOR12018638",
+      "hash": "sha256:8e7963fd40a0ca647aadd349308bf7706fbe49b455bf29c35c6f27b248180435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsauslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "915",
+      "dokumentnummer": "NOR12018639",
+      "hash": "sha256:337f743c147b01f93d1934ef8c4a9ab28a31a5c1f0b27eb019c82023151709a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsauslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "916",
+      "dokumentnummer": "NOR12018640",
+      "hash": "sha256:934cad4afc3ef94394e4ed0cb57142dae5fdb175aaf7c64618fcb35c0d42368a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Scheingeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "917",
+      "dokumentnummer": "NOR12018641",
+      "hash": "sha256:0a801da51b0efdcdac7c86ad19908c4e9abdfffd08f727932ee74a754db8e5ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "917a",
+      "dokumentnummer": "NOR12018642",
+      "hash": "sha256:54d2f3c39175e3c2c6f9e1ed4ef7b01e99309565b127a03e8fbbab1468243bbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "919",
+      "dokumentnummer": "NOR12018644",
+      "hash": "sha256:103fdf27e9ba330aea1e5f3be68c5fadd1fec777550b8fb65afcf449bbcbdc80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/RuecktrittVereitelung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "920",
+      "dokumentnummer": "NOR12018645",
+      "hash": "sha256:af663256c26fd5dd39b2751cae0650446c04711a536ba012921e8b9d0ef2d75b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/RuecktrittVereitelung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "921",
+      "dokumentnummer": "NOR12018646",
+      "hash": "sha256:15df13a5259d4803b9302960ea4d00c687bf51d96f114f2b32871c1a9dcffca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/RuecktrittVereitelung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "923",
+      "dokumentnummer": "NOR12018648",
+      "hash": "sha256:19261b181b8490b72c99eaf8d040e0b1fb4dad043327744eab24e2744d1d861f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "925",
+      "dokumentnummer": "NOR12018650",
+      "hash": "sha256:fe1856cda56ed1114c406473ce5958c36d905f630ef87ac41eeb72bd98eea870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "926",
+      "dokumentnummer": "NOR12018651",
+      "hash": "sha256:fd99d45247afb6cedb4ede1a8b84d5e1fa3e84412a6859d5d345ebde360db5f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "927",
+      "dokumentnummer": "NOR12018652",
+      "hash": "sha256:542ffc15eaa5f926b0b7decc18c37ada88546cc939a5c673695dc50940307c8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "928",
+      "dokumentnummer": "NOR12018653",
+      "hash": "sha256:f803dbf041ae6ece92137de8fdc6dcc680062f54d3aa7e2e6b058288403eee39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "929",
+      "dokumentnummer": "NOR12018654",
+      "hash": "sha256:9c0d913f1cfa1c2bc4d01cd38a7b341eb094710380bd9033ed1ebc2e58277af0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "930",
+      "dokumentnummer": "NOR12018655",
+      "hash": "sha256:7f3dd568737b23475b427f098696f87678a9103d764eb966510ca30c6d5df667",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "931",
+      "dokumentnummer": "NOR12018656",
+      "hash": "sha256:a4de8e02a3f9dd25b732a90990640c6678143c716350faeeae516ea19dd48fda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "932a",
+      "dokumentnummer": "NOR12018658",
+      "hash": "sha256:e41ed29d7c09f0309428bdbc1f433925bd8410f74f75041bee36979995d47dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "933a",
+      "dokumentnummer": "NOR40018132",
+      "hash": "sha256:79d28d104545b4a2d4dc6181b1dcfb99025ec7c85174485e0f952998cce8e66d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/MangelSchadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "934",
+      "dokumentnummer": "NOR12018660",
+      "hash": "sha256:542756c6d835ddb5f8bbad2d2c5084b7456c2dae15f25b33ec3c0b9e4c3bbf07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerkuerzungUeberHaelfte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "935",
+      "dokumentnummer": "NOR12018661",
+      "hash": "sha256:429b69efde9a3d1dfe3e6d938d6d591ea4825cba5ebeeefac1b0b336b0eeebeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerkuerzungUeberHaelfte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "936",
+      "dokumentnummer": "NOR12018662",
+      "hash": "sha256:781692a4cc4bb35a983a7d91b5dc2dd6d087bf2d50784d8b2aa92004573abfa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "937",
+      "dokumentnummer": "NOR12018663",
+      "hash": "sha256:ea2fe4dc5e442e61b7dd1e7d380e136cbd91292aa577d118794e4daf0a98244c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "938",
+      "dokumentnummer": "NOR12018664",
+      "hash": "sha256:17d7be000c2250d5b818ae4e0eb39c1e9840f17e5f49c1fbc737a0dd6e4096a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ABGB/Entgelt.lean"
+      ]
     },
     {
       "kurz": "IVF-Fonds-Gesetz",
@@ -79716,6 +80210,326 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §898",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §899",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §900",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §901",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Bedingung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §904",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErfuellungZeitOrt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §905",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErfuellungZeitOrt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §905a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wahlschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §906",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wahlschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §907",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Wahlschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §907a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geldschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §907b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geldschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §908",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §909",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §910",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §911",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AngeldReugeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §912",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §913",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §914",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsauslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §915",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vertragsauslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §916",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Scheingeschaeft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §917",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §917a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §919",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/RuecktrittVereitelung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §920",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/RuecktrittVereitelung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §921",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/RuecktrittVereitelung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §923",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §925",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §926",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §927",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §928",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §929",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §930",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §931",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GewaehrleistungFaelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §932a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehmangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §933a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/MangelSchadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §934",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerkuerzungUeberHaelfte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §935",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerkuerzungUeberHaelfte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §936",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §937",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vorvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §938",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Entgelt.lean"
       ]
     }
   ],
