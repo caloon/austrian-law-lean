@@ -71,8 +71,8 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
    Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag. Das Modell rechnet ohne diese Regel. Gilt sie auch
    für die Versagungsfrist, trägt der Befund zur Versagungsfrist für lit i und j nicht immer: Langt der Antrag für den
    2. April 2024 am 19. März ein, fällt der zehnte Tag auf den Karfreitag und das Fristende auf den Dienstag nach Ostern,
-   also auf den Tag des Beginns. Für die beiden anderen Gruppen reicht der Abstand immer. Offen (Issue #934 fragt dasselbe für
-   andere Verwaltungsfristen).
+   also auf den Tag des Beginns. Für die beiden anderen Gruppen reicht der Abstand immer. Offen ist auch, ob statt § 33
+   Abs 2 AVG Art 5 des Europäischen Fristenübereinkommens gilt (Issue #934 fragt das für andere Verwaltungsfristen).
 
 ## Nicht modelliert
 
