@@ -251,6 +251,17 @@ prüfbar und aussagekräftig** ist:
    (Stand 12. 12. 2026): `karte` mit eingebetteten Daten 1,7 MB, `befunde`, `faelle` und viele Seiten unter `fragen/`, `faelle/`,
    `pruefungen/`, `steuern/` und `inhalt/` (Zerlegung der Seiten „Plan“, „Befunde“ und „Fälle“: #919). Beim Zerlegen darf nichts verloren gehen
    (Zählungen, Querverweise, Inhaltsverzeichnis, Navigation, jeder Name in Code-Schrift weiter gegen die API aufgelöst).
+   **3c. Aufbau und Gestaltung der Webseite (seit 14. 12. 2026, Haralds Vorgaben):**
+   * **Menü:** `MENUE` in `site/build.py` ist die einzige Quelle für das Menü im Kopf und die Übersicht der Startseite. Jede Hauptseite steht
+     dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
+   * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
+     Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
+   * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
+   * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
+     ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.
+   * **Nichts von fremden Servern:** keine CDNs, Schriften, Bilder oder Skripte von außen, keine Cookies, keine Analyse. Das Impressum
+     (`site/impressum.md`, Abschnitt „Datenschutz“) sagt das zu; `docs_lokal` in `site/build.py` setzt es für die API-Dokumentation durch.
+     Wer daran etwas ändert, ändert im selben Commit auch den Datenschutzabschnitt. Als Wohnort steht dort nur „Wien“, nie eine Adresse.
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
    und muss am Ende der Sitzung `0 offen.` melden.
@@ -291,7 +302,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
-   (stand.json, Importe, Tabelle der Module in `site/module.md`), PLAN abhaken, Befund auf die Startseite, ganzer Gate
+   (stand.json, Importe, Tabelle der Module in `site/module.md`), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
    (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und

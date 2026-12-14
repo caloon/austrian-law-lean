@@ -8,7 +8,11 @@ Rechnung passt. Diese Seite sammelt solche Stellen im **geltenden Text**. Jede h
 dem Wortlaut vorher und nachher (mit Dokumentnummern aus dem RIS), dem, was ungereimt ist, der Aussage der Materialien und dem,
 was das Modell tut.
 
-Was hier steht und was nicht:
+[Was hier steht und was nicht](#was-hier-steht-und-was-nicht), ist unter der Liste erklärt.
+
+<!-- FEHLER -->
+
+## Was hier steht und was nicht
 
 * **Aufgenommen** wird nur, was sich am Text belegen lässt: ein Redaktionsversehen, ein Verweis ins Leere oder auf das falsche
   Ziel, ein Einheitenfehler, Zahlen, die sich widersprechen, eine Lücke zwischen zwei Zahlenbereichen.
@@ -23,5 +27,3 @@ Was hier steht und was nicht:
 Die Funde sind nach denselben Themen geordnet wie [Befunde](befunde.html), [Fragen](fragen.html) und
 [Spannungen](spannungen.html). Hinweise auf weitere Stellen sind willkommen, gerne als
 [Issue auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues).
-
-<!-- FEHLER -->
