@@ -31,7 +31,14 @@ Behörde schriftlich zu beantragen“.
 
 § 29 Abs 2: „Verwaltungsübertretungen nach Abs. 1 sind […] mit Geldstrafen bis zu 15.000 Euro zu bestrafen.“
 
-Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen (Lvwg, VwGH) zu den §§ 2, 7 bis 9 sind nicht gesucht.
+Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „Steiermärkisches
+Veranstaltungsgesetz 2012“): Lvwg ohne Treffer; VwGH ohne Treffer nach der Norm, aber ein Beschluss nach Suchwort. VwGH
+13. 8. 2024, Ra 2022/02/0217 (ECLI:AT:VWGH:2024:RA2022020217.L00), Zurückweisung einer Amtsrevision, zitiert § 8 Abs 2
+StVAG wörtlich („spätestens sechs Wochen vor ihrem Beginn der Behörde schriftlich anzuzeigen“) und § 8 Abs 7: Er bestätigt
+den Wortlaut und geht nicht darüber hinaus; er ist Quelle, kein Rechtsprechungssatz dieses Moduls. Weitere Treffer der
+Suchwortabfrage (Lustbarkeitsabgabe, andere Länder) wurden nicht geöffnet. Schlussbestimmungen gelesen: § 29 Abs 2 und
+§ 2 Z 9 haben Novellenregeln (LGBl. Nr. 22/2013, 156/2013), die Übergangsbestimmungen betreffen anhängige Verfahren und
+Altbewilligungen von 2012.
 
 ## Befunde
 

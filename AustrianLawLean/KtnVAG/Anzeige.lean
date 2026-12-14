@@ -26,7 +26,11 @@ versagen.“
 § 30 Abs 1 lit a: Verwaltungsübertretung, wer „bewilligungspflichtige Veranstaltungen ohne Bewilligung oder
 abweichend von dieser durchführt“; § 30 Abs 2: „mit Geldstrafe bis zu 7260 Euro zu bestrafen.“
 
-Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen zu § 15 oder § 30 sind nicht gesucht.
+Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „Kärntner Veranstaltungsgesetz
+2010“): Lvwg und VwGH ohne Treffer. Ein VwGH-Beschluss nach Suchwort (13. 2. 2024, Ra 2024/02/0025,
+ECLI:AT:VWGH:2024:RA2024020025.L00) betrifft § 8 Abs 3 (Veranstaltungsverbot am Karfreitag) und § 33 Abs 7 (Weitergeltung von
+Altbewilligungen) und keinen modellierten Paragraphen. Schlussbestimmungen gelesen: § 33 betrifft das Inkrafttreten der
+Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in der Fassung LGBl. Nr. 65/2017 bzw. 14/2026.
 
 ## Befunde
 

@@ -25,7 +25,10 @@ nicht spätestens vier Wochen vor der Veranstaltung vollständig nachgereicht we
 § 14 (Strafbestimmungen): Verwaltungsübertretung, „mit einer Geldstrafe bis zu € 7000,-, im Fall der
 Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu 6 Wochen“.
 
-Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen (Lvwg, VwGH) zu § 4 oder § 12 sind nicht gesucht.
+Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „NÖ Veranstaltungsgesetz“): Lvwg
+und VwGH ohne Treffer. Keine Entscheidung zu § 4, § 12 oder § 14 gefunden; es gibt daher keinen Rechtsprechungssatz.
+Schlussbestimmungen gelesen: § 18 Abs 2 setzt § 4 Abs 1 und § 14 Abs 1 in der Fassung LGBl. Nr. 104/2025 mit
+1. Jänner 2026 in Kraft; die Übergangsbestimmungen des § 19 betreffen nur das Inkrafttreten der Stammfassung (2007).
 
 ## Befunde
 
