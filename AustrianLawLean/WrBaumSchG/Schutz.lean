@@ -66,8 +66,8 @@ den Wortlaut; was unten als „Lesart“ steht, ist durch keine Entscheidung ged
 
 ## Nicht modelliert
 
-* **§ 7 Abs 2 und § 8 Abs 2:** Bäume, die im Zuge von Ersatzpflanzungen gepflanzt wurden (16 bis 18 cm, § 6 Abs 2), „gelten als
-  Baumbestand im Sinne des § 1“, auch unter 40 cm; `geschuetzt` beantwortet nur § 1 für einen Bestandsbaum und sagt über
+* **§ 7 Abs 2** (`LWI40016882`; für Umpflanzungen nach § 8 Abs 2 sinngemäß): Bäume, die im Zuge von Ersatzpflanzungen gepflanzt
+  wurden (16 bis 18 cm, § 6 Abs 2), „gelten als Baumbestand im Sinne des § 1“, auch unter 40 cm; `geschuetzt` beantwortet nur § 1 für einen Bestandsbaum und sagt über
   Ersatzbäume nichts.
 * **§ 4 Abs 3 Satz 1:** Bäume, die nach dem Wiener Pflanzenschutzgesetz oder der Unionsliste invasiver Arten entfernt werden
   müssen, brauchen keine Bewilligung; `Eingriff.entfernen` kennt nur die Bewilligung nach § 4 als Bool (ein noch nicht

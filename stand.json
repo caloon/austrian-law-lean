@@ -70386,7 +70386,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean",
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
       ]
     },
     {
