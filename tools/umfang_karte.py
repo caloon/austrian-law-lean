@@ -176,6 +176,8 @@ SEITE_HTML = r"""<div id="umfang-karte" class="umfang">
 <div class="leiste"><button id="uk-zurueck" hidden>← Gesamtbild</button><span id="uk-pfad"></span>
 <input id="uk-suche" type="search" placeholder="Gesetz suchen (Titel, Kürzel)" size="28"><span id="uk-treffer" class="sub"></span></div>
 <svg id="uk-svg" viewBox="0 0 1200 720"></svg>
+<p class="uk-legende" style="margin:.4rem 0;font-size:.9rem"><b>Farbe = Anteil der Dokumente des Gesetzes im Modell:</b>
+__LEGENDE__ (grau: nicht im Modell; die Skala wächst wie die Wurzel, damit auch kleine Anteile sichtbar sind)</p>
 <div id="uk-info" class="info">Klick auf die Überschrift eines Landes (oder des Bundes) zoomt hinein, Klick auf ein Gesetz zeigt Einzelheiten, Fahren über einen Kasten den Titel.</div>
 <div class="tip" id="uk-tip"></div>
 <script type="application/json" id="uk-daten">__DATEN__</script>
@@ -235,16 +237,59 @@ neu()})();
 </div>"""
 
 
+def kurztitel(titel: str, laenge: int = 90) -> str:
+    """Titel für Tooltip und Suche, auf `laenge` Zeichen gekürzt (hält die Seite klein)."""
+    return titel if len(titel) <= laenge else titel[: laenge - 1].rstrip() + "…"
+
+
+def legende_html() -> str:
+    """Farbstufen der Karte als kleine Kästchen mit Prozentangabe."""
+    stufen = [0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
+    teile = [
+        f'<span style="display:inline-block;padding:0 .45rem;margin:0 .15rem;background:{farbe(s)};'
+        f'color:#111;border-radius:3px">{s:.0%}</span>'
+        for s in stufen
+    ]
+    return " ".join(teile)
+
+
+def rangliste_html(umfang: dict, stand: dict, n: int = 20, mindest: int = 30) -> str:
+    """Tabelle der am weitesten abgedeckten Gesetze (mindestens `mindest` Dokumente im RIS), nach Anteil sortiert."""
+    gesetze = umfang["gesetze"]
+    vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
+    deckung, namen, _ = abgedeckt(stand, vorhanden)
+    zeilen = []
+    for g in gesetze:
+        k = (g["kreis"], g["gesetzesnummer"])
+        if k in deckung and g["dokumente"] >= mindest:
+            d = min(deckung[k], g["dokumente"])
+            zeilen.append((d / g["dokumente"], d, g, namen[k]))
+    zeilen.sort(key=lambda z: (-z[0], -z[2]["dokumente"]))
+    reihen = "".join(
+        f'<tr><td>{escape(name)}</td><td>{escape((g["titel"] or "")[:70])}</td>'
+        f'<td style="text-align:right">{d} von {g["dokumente"]}</td>'
+        f'<td style="background:{farbe(anteil)};text-align:right">{anteil:.0%}</td></tr>'
+        for anteil, d, g, name in zeilen[:n]
+    )
+    return (
+        f'<h2>Am weitesten abgedeckt</h2><p>Gesetze mit mindestens {mindest} Dokumenten im RIS, nach Anteil der Dokumente im '
+        'Modell. Gezählt wird wie oben; ein Anteil sagt nichts über die Qualität (siehe Hinweis oben).</p>'
+        '<div class="table-wrap"><table><thead><tr><th>Kürzel</th><th>Gesetz</th><th>Dokumente im Modell</th><th>Anteil</th></tr></thead>'
+        f'<tbody>{reihen}</tbody></table></div>'
+    )
+
+
 def interaktiv(umfang: dict, stand: dict) -> str:
     """Block für die Webseite: Treemap mit Hover, Klick-Zoom und Suche, in reinem HTML/JS ohne Fremdbibliothek."""
     gesetze = umfang["gesetze"]
     vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
     deckung, namen, _ = abgedeckt(stand, vorhanden)
-    zeilen = [[g["kreis"], g["gesetzesnummer"], (g["titel"] or "")[:110], g["dokumente"],
+    zeilen = [[g["kreis"], g["gesetzesnummer"], kurztitel(g["titel"] or ""), g["dokumente"],
                deckung.get((g["kreis"], g["gesetzesnummer"]), 0), namen.get((g["kreis"], g["gesetzesnummer"]), "")]
               for g in gesetze]
     daten = json.dumps({"stand": umfang.get("stand"), "gesetze": zeilen}, ensure_ascii=False, separators=(",", ":"))
-    return SEITE_HTML.replace("__DATEN__", daten.replace("</", "<\\/"))
+    seite = SEITE_HTML.replace("__LEGENDE__", legende_html()).replace("__DATEN__", daten.replace("</", "<\\/"))
+    return seite + rangliste_html(umfang, stand)
 
 
 def main() -> int:
