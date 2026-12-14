@@ -621,6 +621,19 @@ theorem pruefe_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pruef
         rw [← Wertung.gleich_wenn_bestimmt hw ha.1, ← Wertung.gleich_wenn_bestimmt hv ha.2])
     pruefe_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Antrag` (`pruefe_vollstaendig`). -/
+example :
+    let a : Antrag := { alter := 40,
+                        fakten := { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein,
+                                    prognoseTragfaehig := .nein } }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pruefe a) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ alter := 40,
+         fakten := { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein,
+                     prognoseTragfaehig := .nein } } : Antrag) := ⟨by decide, by decide⟩
+  exact ⟨h, pruefe_vollstaendig _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Bei beschränkter Freizügigkeit und offener Erforderlichkeit ist das Ergebnis
     `versagungsgrundOffen` (nicht `ausgestellt`), auch für ein Kind (die Genehmigungsfragen sind nachrangig). Mit `ja` wird
     nach § 14 versagt, mit `nein` entscheiden §§ 8. Fehlende Staatsbürgerschaft, ein Grund aus Tatsachen und der Einreisepass

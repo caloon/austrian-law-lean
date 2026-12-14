@@ -327,6 +327,17 @@ theorem ruegeobliegenheitW_exakt_monoton_vollstaendig :
       (fun (k : Kauf) (c c' : Wertung) h => Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.nicht_mono h)) hfix hr,
     Grundlagen.WertungSchnittstelle.Exakt.vollstaendig kauf_entschieden_stabil hex⟩
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Kauf` (`folge_vollstaendig`, `ruegeobliegenheitW_exakt_monoton_vollstaendig`). -/
+example :
+    let k : Kauf := { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden k ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (folge k 10 14) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (ruegeobliegenheitW k) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } : Kauf) := by
+    intro h; cases h
+  exact ⟨h, folge_vollstaendig 10 14 _ h, ruegeobliegenheitW_exakt_monoton_vollstaendig.2.2 _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Beim Unternehmerkauf ohne Viehmangel ist die Folge bei offener Wertung (der
     Voreinstellung) offen, gleich nach wie vielen Tagen angezeigt wird. Mit `ja` gibt es keine Obliegenheit, mit `nein` kommt es
     auf die Frist an. Beim Verbraucherkauf und beim Viehmangel ist die Folge trotz offener Wertung entschieden (feststehend

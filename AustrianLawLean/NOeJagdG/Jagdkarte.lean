@@ -519,6 +519,21 @@ theorem grundW_monoton_exakt (st : Datum) :
   exact ⟨hm, he, Grundlagen.WertungSchnittstelle.Exakt.vollstaendig hα he,
     fun b b' h => Wertung.nicht_mono (hm b b' h), hne, Grundlagen.WertungSchnittstelle.Exakt.vollstaendig hα hne⟩
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Bewerber` (`grundW_monoton_exakt`). -/
+example :
+    let b : Bewerber := { geb := ⟨1990, 5, 1⟩, rechtskraeftigVerurteilt := false,
+                          verurteilungErforderlich := .nein }
+    let st : Datum := ⟨2026, 6, 1⟩
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden b ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (grundW b st) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (ausstellbarW b st) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ geb := ⟨1990, 5, 1⟩, rechtskraeftigVerurteilt := false,
+         verurteilungErforderlich := .nein } : Bewerber) := by
+    intro h; cases h
+  have hg := grundW_monoton_exakt ⟨2026, 6, 1⟩
+  exact ⟨h, hg.2.2.1 _ h, hg.2.2.2.2.2 _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Wer rechtskräftig verurteilt ist und dessen Erforderlichkeit (Voreinstellung) offen
     ist, bekommt die Karte weder sicher noch sicher nicht (`offen`), die Karte wird weder sicher entzogen noch sicher behalten.
     Mit `ja` ist sie zu verweigern, mit `nein` nicht. Ohne Verurteilung spielt die Wertung keine Rolle (`ja`, auch bei offener

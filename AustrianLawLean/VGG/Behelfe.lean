@@ -542,6 +542,18 @@ theorem waehlbar_verweigerbar_vollstaendig :
     cases a.moeglich <;> cases a.unverhaeltnismaessigAbsolut <;>
       simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder]
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Abhilfelage` (`waehlbar_verweigerbar_vollstaendig`). -/
+example :
+    let a : Abhilfelage := { moeglich := true, unverhaeltnismaessigImVergleich := .nein,
+                             unverhaeltnismaessigAbsolut := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a.waehlbar ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a.verweigerbar := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ moeglich := true, unverhaeltnismaessigImVergleich := .nein,
+         unverhaeltnismaessigAbsolut := .nein } : Abhilfelage) := ⟨by decide, by decide⟩
+  exact ⟨h, waehlbar_verweigerbar_vollstaendig.1 _ h, waehlbar_verweigerbar_vollstaendig.2 _ h⟩
+
 /-- **Satz (Monotonie, `herstellungVerweigerbar`):** Entscheidet man den Aufwand der beiden Abhilfen, verfeinert sich die
     Verweigerbarkeit der Herstellung. -/
 theorem herstellungVerweigerbar_monoton :
@@ -669,6 +681,22 @@ theorem vorhanden_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Se
     cases g.unternehmerVerweigert <;> cases g.nichtImEinklangHergestellt <;> cases g.nochNichtHergestellt <;>
     cases g.mangelTrotzHerstellungsversuch <;>
     simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
+
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Sekundaergruende` (`vorhanden_vollstaendig`). -/
+example :
+    let g : Sekundaergruende := { sofortWegenSchwere := .nein, unternehmerVerweigert := false,
+                                  offensichtlichErfolglos := .nein, nichtImEinklangHergestellt := false,
+                                  nochNichtHergestellt := false, fristAngemessenAbgelaufen := .nein,
+                                  mangelTrotzHerstellungsversuch := false }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden g ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden g.vorhanden := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ sofortWegenSchwere := .nein, unternehmerVerweigert := false,
+         offensichtlichErfolglos := .nein, nichtImEinklangHergestellt := false,
+         nochNichtHergestellt := false, fristAngemessenAbgelaufen := .nein,
+         mangelTrotzHerstellungsversuch := false } : Sekundaergruende) :=
+    ⟨by decide, by decide, by decide⟩
+  exact ⟨h, vorhanden_vollstaendig _ h⟩
 
 /-- **Satz (Monotonie, `behelfeW`, Schnittstelle):** Entscheidet man den Aufwand beider Abhilfen, verfeinert sich für jeden
     Behelf die Wertung, ob er besteht (`Monoton.bestimmt_bleibt`: Was feststeht, bleibt). -/

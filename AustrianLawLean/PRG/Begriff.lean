@@ -456,6 +456,17 @@ theorem einordnung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig e
       rw [← e1, ← e2])
     einordnung_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Kombination` (`einordnung_vollstaendig`). -/
+example :
+    let k : Kombination := { arten := [.unterbringung, .befoerderung], gesamtpreis := true,
+                             erheblicherAnteil := .ja, wesentlichesMerkmal := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden k ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (einordnung k) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ arten := [.unterbringung, .befoerderung], gesamtpreis := true,
+         erheblicherAnteil := .ja, wesentlichesMerkmal := .nein } : Kombination) := ⟨by decide, by decide⟩
+  exact ⟨h, einordnung_vollstaendig _ h⟩
+
 /-- **Beispiele (offene Wertungen, AP 209c):** Hotel und Skipass zum Gesamtpreis: Sind `erheblicherAnteil` und
     `wesentlichesMerkmal` offen (die Voreinstellung), ist die Einordnung `ausnahmeOffen`; mit erheblichem Anteil (`ja`) steht die
     Pauschalreise fest (die Ausnahme scheitert schon an einer Wertung), mit `nein` und offenem Merkmal bleibt es offen. Was feststeht,

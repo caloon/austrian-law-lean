@@ -295,6 +295,15 @@ theorem opferAusgeschlossenW_monoton_exakt (l : Leistung) :
     Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
       (by rintro v _ hv ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hv]) hex⟩
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Verhalten` (`opferAusgeschlossenW_monoton_exakt`). -/
+example :
+    let v : Verhalten := { grobAusgesetzt := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden v ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (opferAusgeschlossenW v .orthopaedischeVersorgung) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden ({ grobAusgesetzt := .nein } : Verhalten) := by
+    intro h; cases h
+  exact ⟨h, (opferAusgeschlossenW_monoton_exakt .orthopaedischeVersorgung).2.2 _ h⟩
+
 /-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (grobe Fahrlässigkeit offen) ist der Ausschluss offen, weder
     ausgeschlossen noch nicht ausgeschlossen. Ein feststehender Grund schlägt die offene Wertung (`ja`); die Weigerung nach Abs 4 trifft
     nur die vier Gruppen, bei den übrigen bleibt es offen. Hinterbliebene sind von der Wertung unabhängig. -/

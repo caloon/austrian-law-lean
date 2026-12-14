@@ -479,6 +479,16 @@ theorem gruende_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig grue
         rw [← this])
     gruende_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Wechsel` (`gruende_vollstaendig`). -/
+example :
+    let w : Wechsel := { semesterImVorstudium := 2, ausnahmen := { unabwendbaresEreignis := .nein } }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden w ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (gruende w) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ semesterImVorstudium := 2, ausnahmen := { unabwendbaresEreignis := .nein } } : Wechsel) := by
+    intro h; cases h
+  exact ⟨h, gruende_vollstaendig _ h⟩
+
 /-- Der Beihilfe-Antrag als flacher Ergebnistyp: `none` ist der Offen-Ausgang. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar (Option Antrag) :=
   Grundlagen.WertungSchnittstelle.Verfeinerbar.flach none

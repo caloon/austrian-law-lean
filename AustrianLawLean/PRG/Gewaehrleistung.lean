@@ -521,6 +521,17 @@ theorem ersatz_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig ersat
         rw [← Wertung.gleich_wenn_bestimmt ha h1, ← Wertung.gleich_wenn_bestimmt hb h2])
     ersatz_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Vertragswidrigkeit` (`ersatz_vollstaendig`). -/
+example :
+    let v : Vertragswidrigkeit := { erheblich := true, wederVorhersehbarNochVermeidbar := .nein,
+                                    unvermeidbarAussergewoehnlich := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden v ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (ersatz v) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ erheblich := true, wederVorhersehbarNochVermeidbar := .nein,
+         unvermeidbarAussergewoehnlich := .nein } : Vertragswidrigkeit) := ⟨by decide, by decide⟩
+  exact ⟨h, ersatz_vollstaendig _ h⟩
+
 /-- **Beispiel (offene Wertungen, AP 209c):** Bei der Voreinstellung (beide Wertungen offen) und ohne feststehenden Ausschluss
     ist der Schadenersatz offen. Zurechnung an den Reisenden schließt aus, auch bei offenen Wertungen. Ist der Dritte beteiligt,
     entscheidet allein Z 3. Ist er nicht beteiligt, entscheidet Z 2 (`ja`: ausgeschlossen; `nein`: Z 3 entscheidet). Jede

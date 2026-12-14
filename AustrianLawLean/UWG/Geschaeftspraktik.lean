@@ -852,6 +852,19 @@ theorem schadenersatzanspruchW_monoton_exakt_vollstaendig (v : Bool) :
   exact ⟨fun p p' h => Wertung.und_mono (Wertung.verfeinert_refl _) (hm p p' h), hex,
     Grundlagen.WertungSchnittstelle.Exakt.vollstaendig praktik_entschieden_stabil hex⟩
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Praktik` (`einordnung_vollstaendig`,
+    `unterlassungsanspruchW_monoton_exakt_vollstaendig`, `schadenersatzanspruchW_monoton_exakt_vollstaendig`). -/
+example :
+    let p : Praktik := { sonstWesentlichesFehlt := .nein, sorgfaltswidrig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden p ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (einordnung p) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (unterlassungsanspruchW p) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (schadenersatzanspruchW p true) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ sonstWesentlichesFehlt := .nein, sorgfaltswidrig := .nein } : Praktik) := ⟨by decide, by decide⟩
+  exact ⟨h, einordnung_vollstaendig _ h, unterlassungsanspruchW_monoton_exakt_vollstaendig.2.2 _ h,
+    (schadenersatzanspruchW_monoton_exakt_vollstaendig true).2.2 _ h⟩
+
 /-- **Beispiel (offene Wertungen, AP 209c):** Eine Aufforderung zum Kauf ohne Versandkosten ist irreführend, auch bei offenem
     `sonstWesentlichesFehlt` (feststehend schlägt offen). Eine Praktik, die veranlasst und sonst nichts auslässt, hängt an der
     offenen Wertung: die Einordnung ist offen, die Unlauterkeit ist `ja`, wenn sie aggressiv ist, und sonst offen. Die

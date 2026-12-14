@@ -1452,6 +1452,21 @@ theorem anspruchK_vollstaendig (fest : Bool) : Grundlagen.WertungSchnittstelle.V
   unfold anspruchK
   cases fest <;> cases m <;> cases v <;> cases z <;> cases hx : haushaltW ws u <;> simp_all [Wertung.und, Wertung.ofBool]
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `List Wertung` (`haushaltW_vollstaendig`, `anspruchK_vollstaendig`). -/
+example :
+    let ws : List Wertung := [.ja]
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden ws ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (haushaltW ws .nein) ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (anspruchK true (.ja, .ja, .ja, ws, .nein)) := by
+  have hws : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden ([Wertung.ja] : List Wertung) := by
+    intro w hw; simp at hw; subst hw; decide
+  have hq : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (([Wertung.ja] : List Wertung), Wertung.nein) :=
+    ⟨hws, (fun h => by cases h)⟩
+  have hk : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ((Wertung.ja, Wertung.ja, Wertung.ja, ([Wertung.ja] : List Wertung), Wertung.nein)) :=
+    ⟨(fun h => by cases h), (fun h => by cases h), (fun h => by cases h), hws, (fun h => by cases h)⟩
+  exact ⟨hws, haushaltW_vollstaendig _ hq, anspruchK_vollstaendig true _ hk⟩
+
 /-- Die festen Voraussetzungen, die `hindernis` nach Länge der Tagesliste und Geburt prüft (Dauer, Rahmen, Antrag, Abs 2, Z 1, Z 6):
     Tatsachen, nie offen. -/
 def festerRest (f : Fall) : Bool :=

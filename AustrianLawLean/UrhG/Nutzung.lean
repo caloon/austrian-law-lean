@@ -470,6 +470,16 @@ theorem pruefePrivatkopie_vollstaendig : Grundlagen.WertungSchnittstelle.Vollsta
     (by rintro k _ hk ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hk])
     pruefePrivatkopie_exakt
 
+/-- Nicht-Leerheit von `Verfeinerbar.Entschieden` für `Kopie` (`pruefePrivatkopie_vollstaendig`). -/
+example :
+    let k : Kopie := { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein }
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden k ∧
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pruefePrivatkopie k) := by
+  have h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+      ({ traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein } : Kopie) := by
+    intro h; cases h
+  exact ⟨h, pruefePrivatkopie_vollstaendig _ h⟩
+
 /-! ## Sicht ohne Grund: Greift die Schranke? (Paket F1, Issue #601 Teil, Bericht A1) -/
 
 /-- Hilfsdefinition: Abs 1 oder Abs 4 trägt die Kopie, und Abs 8 verlangt keine Einwilligung. Eine Tatsache der Kopie, unabhängig von
