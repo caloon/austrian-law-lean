@@ -41,10 +41,12 @@ Zitate (alle wörtlich):
 Quelle der Gesetzestexte: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Richtlinie (Verwaltungspraxis, bindet kein Gericht):** EStR 2000 Rz 6639, 6642 und 6644 (BMF-Findok, Fassung 24 ab 21. 4. 2026,
-GZ 2026-0.265.879; Abschnitte 22.4.3.1.4, 22.4.3.1.5 und 22.4.3.1.7, Kapitelfassung ab 6. 5. 2021; abgerufen am 13. 12. 2026).
-Register `quellen/richtlinien/bmf-findok.json`, Ids `bmf-findok/estr-2000/rz-6639`, `bmf-findok/estr-2000/rz-6642` und
-`bmf-findok/estr-2000/rz-6644` (im Lean-Code `stelleRz6639`, `stelleRz6642`, `stelleRz6644`). Quelle: Bundesministerium für Finanzen,
-Findok. Die wörtlichen Zitate zur Richtlinie unten stehen so im Register.
+GZ 2026-0.265.879; Abschnitte 22.4.3.1.4, 22.4.3.1.5 und 22.4.3.1.7, Kapitelfassung ab 6. 5. 2021; abgerufen am 13. 12. 2026) und, am
+14. 12. 2026 dazugekommen, Rz 6632 und 6633 (Abschnitt 22.4.3.1.1, Kapitelfassung ab 13. 3. 2024), Rz 6641 (22.4.3.1.4) und Rz 6643
+(22.4.3.1.6, Kapitelfassung ab 6. 5. 2021). Register `quellen/richtlinien/bmf-findok.json`, Ids `bmf-findok/estr-2000/rz-6639`, `…/rz-6642`,
+`…/rz-6644`, `…/rz-6632`, `…/rz-6633`, `…/rz-6641` und `…/rz-6643` (im Lean-Code `stelleRz6639`, `stelleRz6642`, `stelleRz6644`,
+`stelleRz6632`, `stelleRz6633`, `stelleRz6641`, `stelleRz6643`). Quelle: Bundesministerium für Finanzen, Findok. Die wörtlichen Zitate zur
+Richtlinie unten stehen so im Register.
 
 ## Rechtsprechung
 
@@ -90,6 +92,17 @@ und andere Fragen. Die Einkommensteuerrichtlinien (EStR 2000) sind unten aus Fin
   * **Rz 6642 (Fassung 2021):** zählt für lit b nur die eigene Hauptwohnsitznutzung des Veräußerers vor dem
     Eigentumserwerb (mit Verweis auf VwGH 24. 1. 2018, Ra 2017/13/0005); von einer Wohn- oder Besitzzeit des
     Erblassers ist nirgends die Rede.
+  * **Rz 6643 (seit 14. 12. 2026):** „Der Hauptwohnsitz muss mit der Veräußerung oder grundsätzlich spätestens ein Jahr nach der
+    Veräußerung (Toleranzfrist) aufgegeben werden.“ Die Randzahl gilt nach ihrer Überschrift für „beide Tatbestände“ und nennt als
+    Beispiel: „Die Hauptwohnsitzbefreiung ist nicht anwendbar, weil der Hauptwohnsitz nicht aufgegeben wird.“ Beim 2. Tatbestand
+    „kann der Hauptwohnsitz bereits früher aufgegeben worden sein, längstens aber fünf Jahre vor der Veräußerung“.
+  * **Rz 6641 (seit 14. 12. 2026):** Die Toleranzfrist von einem Jahr („Für die Frage der Nutzung seit der Anschaffung ist es nicht
+    befreiungsschädlich, wenn das Eigenheim (die Eigentumswohnung) erst nach einem Zeitraum von höchstens einem Jahr ab der Anschaffung als
+    Hauptwohnsitz bezogen wird.“) betrifft die Nutzung seit der Anschaffung, also den 1. Tatbestand; beim unentgeltlichen Erwerb kommt
+    er nach Rz 6639 nie zur Anwendung.
+  * **Rz 6632 und 6633 (seit 14. 12. 2026):** Rz 6632 fasst die Befreiung für „Eigenheime und Eigentumswohnungen samt Grund und Boden“
+    zusammen, Rz 6633 legt die Begriffe „nach der Legaldefinition des § 18 Abs. 1 Z 3 lit. b EStG 1988“ aus. Was folgt, wenn die
+    Eigenschaft fehlt, sagen beide nicht ausdrücklich.
   Folge für das Modell: Nach dem Erlass zählt die Erblasserzeit nicht (das ist Lesart B), und die lit a kommt
   beim Erben gar nicht zur Anwendung; der Erbe kann nur nach lit b (fünf Jahre eigener Hauptwohnsitz) befreit
   sein. Das Modell lässt in Lesart B die lit a beim Erben noch zu (24 Monate seit dem Erbfall genügen); es
@@ -123,9 +136,13 @@ befreit B nach lit a, die Richtlinie nicht.
 ## Befunde
 
 * **Die Richtlinie steht neben den Lesarten, nicht in ihnen (`nachRichtlinie`, `beurteileMitPraxis`):** `beurteile` ist unverändert.
-  `nachRichtlinie` gibt die Antwort der EStR 2000 (Rz 6639, 6642, 6644) für den Erben, der eine ganz von Todes wegen erworbene Wohnung
-  verkauft, und `none`, wo die gelesenen Randzahlen den Fall nicht regeln (altes Recht, Eigenheimeigenschaft, Aufgabe des Hauptwohnsitzes);
-  `beurteileMitPraxis` stellt beide gegenüber, ohne Regelung ist das Verhältnis `offen` (`praxis_beispiele`).
+  `nachRichtlinie` gibt die Antwort der EStR 2000 (Rz 6639, 6642, 6643, 6644) für den Erben, der eine ganz von Todes wegen erworbene
+  Wohnung verkauft, und `none`, wo die gelesenen Randzahlen den Fall nicht regeln (altes Recht; fehlende Eigenheimeigenschaft bei Aufgabe
+  des Hauptwohnsitzes; genau das sagt `nachRichtlinie_none_iff`); `beurteileMitPraxis` stellt beide gegenüber, ohne Regelung ist das
+  Verhältnis `offen` (`praxis_beispiele`).
+* **Ohne Aufgabe des Hauptwohnsitzes sagt auch die Richtlinie „nicht befreit“ (`richtlinie_ohne_aufgabe_nicht_befreit`):** Rz 6643 verlangt
+  die Aufgabe für beide Tatbestände; das Verhältnis zum Gesetz ist in jeder Lesart `deckt` (`neues_recht_verlangt_aufgabe`). Vorher war
+  dieser Fall `none`.
 * **Die Richtlinie befreit nie mehr als Lesart B und nie mehr als Lesart A (`richtlinie_nicht_weiter_als_lesart_b`,
   `richtlinie_nicht_weiter`):** Wo sie regelt, ist ihr Verhältnis zum Gesetz `deckt` oder `enger` (`praxis_deckt_oder_enger`).
 * **Der Unterschied zu B ist allein lit a (`richtlinie_enger_nur_wegen_lit_a`, `richtlinie_enger_beispiel`):** B befreit auch nach 24 bis
@@ -151,7 +168,8 @@ befreit B nach lit a, die Richtlinie nicht.
 **Annahmen:** Zeiten in Monaten. Die Besitzzeit des Erblassers wird als Zahl eingegeben (von der Anschaffung bis zum
 Erbfall). Der Hauptwohnsitz des Erblassers selbst wird nicht verlangt, nur sein Eigentum (alt: „Besitzzeiten“,
 nach Lesart A: „Anschaffungszeitpunkt“); das ist Auslegung, nicht Wortlaut. Der Erbe muss in allen Fällen ab dem
-Erbfall durchgehend dort wohnen (lit a). Bei lit b zählt nur seine eigene Wohnzeit.
+Erbfall durchgehend dort wohnen (lit a). Bei lit b zählt nur seine eigene Wohnzeit. `aufgegeben` heißt bei der Richtlinie: rechtzeitig
+aufgegeben im Sinn der Rz 6643 (Eingabe, siehe „Nicht modelliert“).
 
 ## Nicht modelliert
 
@@ -165,8 +183,14 @@ befreit, außer die Erben erfüllen selbst den zweiten Tatbestand), das Verpflic
 (Rz 6644: Die Erben können die Befreiung in Anspruch nehmen, wenn der Erblasser die Voraussetzungen erfüllt hat), das Miteigentum von
 Verlassenschaft und weiteren Erbberechtigten (Rz 6644), der teilweise entgeltliche Erwerb (Rz 6639: erster Tatbestand nur anteilig),
 ein nach dem 31. 3. 2012 errichtetes Haus auf unentgeltlich erworbenem Grund und Boden (Rz 6639: Befreiung nur für das Gebäude),
-Vermietung und betriebliche Nutzung (Rz 6639). Nicht gelesen und nicht im Register: die Toleranzfrist (Rz 6641, 6643) und die Randzahlen
-der Richtlinie zur Eigenheimeigenschaft und zur Aufgabe des Hauptwohnsitzes; für diese Fälle ist `nachRichtlinie` `none`.
+Vermietung und betriebliche Nutzung (Rz 6639). Seit dem 14. 12. 2026 gelesen und im Register: Rz 6643 (Aufgabe des Hauptwohnsitzes, geht
+in `nachRichtlinie` ein), Rz 6641 (Toleranzfrist beim 1. Tatbestand, ohne Wirkung auf `nachRichtlinie`, weil lit a beim Erben nie greift) sowie
+Rz 6632 und 6633 (Eigenheim und Eigentumswohnung). Zur Eigenheimeigenschaft ist `nachRichtlinie` `none`: Die Randzahlen legen den Begriff
+aus, sagen aber nicht ausdrücklich, was folgt, wenn er fehlt (Umkehrschluss, den das Modell nicht zieht); ob ein Eigenheim vorliegt,
+bleibt Eingabe (`eigenheimOderWohnung`). Auch zur Frist der Aufgabe kennt das Modell nur den Wahrheitswert `aufgegeben`: Er steht für
+„rechtzeitig aufgegeben“ im Sinn der Rz 6643 (mit der Veräußerung oder binnen der Toleranzfrist, im Einzelfall auch länger; beim
+2. Tatbestand längstens fünf Jahre vor der Veräußerung). Die Sonderfälle der Rz 6643 (Verkauf eines Hälfteanteils eines Zweiwohnungshauses,
+Wechsel in die bisher vermietete Wohnung, Abriss durch einen Bauträger) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -360,6 +384,46 @@ def stelleRz6644 : Richtlinie.Stelle where
   fassung := ⟨2026, 4, 21⟩
   abgerufen := ⟨2026, 12, 13⟩
 
+/-- Die Fundstelle EStR 2000 Rz 6643 (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 14. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6643`). Der Hauptwohnsitz muss „mit der Veräußerung oder grundsätzlich spätestens ein Jahr nach der
+    Veräußerung (Toleranzfrist) aufgegeben werden“, bei beiden Tatbeständen. -/
+def stelleRz6643 : Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6643"
+  richtlinie := "EStR 2000"
+  rz := "6643"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 14⟩
+
+/-- Die Fundstelle EStR 2000 Rz 6641 (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 14. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6641`): die Toleranzfrist von einem Jahr beim ersten Tatbestand. Sie betrifft nur lit a, die beim
+    unentgeltlichen Erwerb nach Rz 6639 nie zur Anwendung kommt, und geht deshalb nicht in `nachRichtlinie` ein. -/
+def stelleRz6641 : Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6641"
+  richtlinie := "EStR 2000"
+  rz := "6641"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 14⟩
+
+/-- Die Fundstelle EStR 2000 Rz 6632 (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 14. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6632`): Überblick über die Hauptwohnsitzbefreiung für Eigenheime und Eigentumswohnungen. Geht nicht in
+    `nachRichtlinie` ein (Eigenheimeigenschaft: Eingabe). -/
+def stelleRz6632 : Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6632"
+  richtlinie := "EStR 2000"
+  rz := "6632"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 14⟩
+
+/-- Die Fundstelle EStR 2000 Rz 6633 (Findok, Fassung 24 ab 21. 4. 2026, abgerufen 14. 12. 2026; Register
+    `bmf-findok/estr-2000/rz-6633`): Auslegung der Begriffe Eigenheim und Eigentumswohnung nach § 18 Abs 1 Z 3 lit b. Geht nicht in
+    `nachRichtlinie` ein (Eigenheimeigenschaft: Eingabe). -/
+def stelleRz6633 : Richtlinie.Stelle where
+  id := "bmf-findok/estr-2000/rz-6633"
+  richtlinie := "EStR 2000"
+  rz := "6633"
+  fassung := ⟨2026, 4, 21⟩
+  abgerufen := ⟨2026, 12, 14⟩
+
 /-- Wirkungsordnung der Befreiung: `a` gewährt mindestens so viel wie `b`, wenn aus „`b` ist befreit“ folgt „`a` ist befreit“
     (gleichgültig, auf welcher Grundlage; `.befreit .litA` und `.befreit .litB` gewähren gleich viel). -/
 def Ergebnis.gewaehrtMindestens (a b : Ergebnis) : Prop := b ≠ .nichtBefreit → a ≠ .nichtBefreit
@@ -367,13 +431,17 @@ def Ergebnis.gewaehrtMindestens (a b : Ergebnis) : Prop := b ≠ .nichtBefreit �
 instance : DecidableRel Ergebnis.gewaehrtMindestens := fun a b =>
   inferInstanceAs (Decidable (b ≠ .nichtBefreit → a ≠ .nichtBefreit))
 
-/-- Was die EStR 2000 für den Erben sagen, der die ganz von Todes wegen erworbene Wohnung veräußert (Rz 6639, 6642, 6644; Richtlinie,
+/-- Was die EStR 2000 für den Erben sagen, der die ganz von Todes wegen erworbene Wohnung veräußert (Rz 6639, 6642, 6643, 6644; Richtlinie,
     kein Gesetz, bindet kein Gericht):
 
     * Veräußerungen bis 31. 3. 2012 (altes Recht): `none`; Rz 6644 spricht von „Veräußerungen ab 1.4.2012“, zum alten Recht trägt das
       Register nichts.
-    * Eigenheimeigenschaft und Aufgabe des Hauptwohnsitzes: `none`; Rz 6639 und 6644 sagen dazu nichts (die Voraussetzungen stehen im
-      Gesetz), diese Fälle regelt die Richtlinie in den hier gelesenen Randzahlen nicht.
+    * Ohne Aufgabe des Hauptwohnsitzes: `some .nichtBefreit`. Rz 6643 verlangt für beide Tatbestände, dass der Hauptwohnsitz „mit der
+      Veräußerung oder grundsätzlich spätestens ein Jahr nach der Veräußerung (Toleranzfrist) aufgegeben werden“ muss, und nennt den Fall, dass
+      er nicht aufgegeben wird, als Beispiel für „nicht anwendbar“. `aufgegeben` heißt hier rechtzeitig aufgegeben (die Frist im Einzelfall,
+      auch über ein Jahr, ist eine Wertung des Einzelfalls und Eingabe).
+    * Ohne Eigenheim oder Eigentumswohnung bei Aufgabe des Hauptwohnsitzes: `none`. Rz 6632 und 6633 legen den Begriff nach der
+      Legaldefinition aus, sagen aber nicht ausdrücklich, was folgt, wenn er nicht erfüllt ist; ob ein Eigenheim vorliegt, ist Eingabe.
     * Sonst (neues Recht, Eigenheim, Aufgabe): Der erste Tatbestand (lit a) kommt bei unentgeltlichem Erwerb „niemals“ zur Anwendung
       (Rz 6639), die Zeit des Erblassers zählt nicht (Rz 6644: Das Hauptwohnsitzerfordernis muss „vom Veräußerer selbst erfüllt worden
       sein“). Der zweite Tatbestand (lit b) kann beim Rechtsnachfolger anwendbar sein, wenn er die Fünfjahresfrist erfüllt, auch unter
@@ -381,10 +449,12 @@ instance : DecidableRel Ergebnis.gewaehrtMindestens := fun a b =>
       `some (.befreit .litB)`, sonst `some .nichtBefreit`.
 
     Die Erblasserzeit und die Zeit seit dem Erbfall (lit a) gehen nicht ein (`richtlinie_ohne_erblasserzeit`). Nicht abgebildet sind die
-    Sonderfälle der Rz 6644 (Verkauf aus der Verlassenschaft, Verpflichtungsgeschäft vor dem Tod, Miteigentum, siehe „Nicht modelliert“). -/
+    Sonderfälle der Rz 6644 (Verkauf aus der Verlassenschaft, Verpflichtungsgeschäft vor dem Tod, Miteigentum, siehe „Nicht modelliert“)
+    und die Toleranzfrist der Rz 6641 (nur lit a). -/
 def nachRichtlinie (s : Sachverhalt) : Option Ergebnis :=
   if altesRecht s.veraeusserung then none
-  else if s.eigenheimOderWohnung && s.aufgegeben then
+  else if !s.aufgegeben then some .nichtBefreit
+  else if s.eigenheimOderWohnung then
     if 60 ≤ s.erbeLaengsterIn10Jahren then some (.befreit .litB) else some .nichtBefreit
   else none
 
@@ -406,17 +476,21 @@ theorem richtlinie_nicht_weiter_als_lesart_b (s : Sachverhalt) (r : Ergebnis)
   by_cases hv : altesRecht v = true
   · simp [nachRichtlinie, hv] at h
   · have hv' : altesRecht v = false := by simpa using hv
-    by_cases hea : (e && a) = true
-    · have he : e = true := by simpa using (Bool.and_eq_true_iff.mp hea).1
-      have ha : a = true := by simpa using (Bool.and_eq_true_iff.mp hea).2
-      subst he; subst ha
-      by_cases h60 : 60 ≤ l
-      · simp [beurteile, zuHauptwohnsitz, hv', h60]
-        split <;> simp
-      · simp [nachRichtlinie, hv', h60] at h
-        subst h
-        exact absurd rfl hr
-    · simp [nachRichtlinie, hv', hea] at h
+    cases a with
+    | false =>
+      simp [nachRichtlinie, hv'] at h
+      subst h
+      exact absurd rfl hr
+    | true =>
+      cases e with
+      | false => simp [nachRichtlinie, hv'] at h
+      | true =>
+        by_cases h60 : 60 ≤ l
+        · simp [beurteile, zuHauptwohnsitz, hv', h60]
+          split <;> simp
+        · simp [nachRichtlinie, hv', h60] at h
+          subst h
+          exact absurd rfl hr
 
 /-- **Satz (nicht weiter als jede Lesart):** Die Richtlinie befreit nie mehr als Lesart A und nie mehr als Lesart B: Wo sie befreit,
     befreit auch das Gesetz in der Lesart `l` (`Ergebnis.gewaehrtMindestens`). -/
@@ -453,16 +527,20 @@ theorem richtlinie_enger_nur_wegen_lit_a (s : Sachverhalt) (h : nachRichtlinie s
   by_cases hv : altesRecht v = true
   · simp [nachRichtlinie, hv] at h
   · have hv' : altesRecht v = false := by simpa using hv
-    by_cases hea : (e && a) = true
-    · have he : e = true := by simpa using (Bool.and_eq_true_iff.mp hea).1
-      have ha : a = true := by simpa using (Bool.and_eq_true_iff.mp hea).2
-      subst he; subst ha
-      by_cases h60 : 60 ≤ l
-      · simp [nachRichtlinie, hv', h60] at h
-      · simp only [beurteile, zuHauptwohnsitz, hv', h60] at hb ⊢
-        simp at hb ⊢
-        exact hb
-    · simp [nachRichtlinie, hv', hea] at h
+    cases a with
+    | false =>
+      exact absurd (neues_recht_verlangt_aufgabe .nurErbe
+        { veraeusserung := v, eigenheimOderWohnung := e, erblasserBesitzMonate := b, erbeDurchgehendSeitErbfall := d,
+          erbeMonateSeitErbfall := m, erbeLaengsterIn10Jahren := l, aufgegeben := false } hv' rfl) hb
+    | true =>
+      cases e with
+      | false => simp [nachRichtlinie, hv'] at h
+      | true =>
+        by_cases h60 : 60 ≤ l
+        · simp [nachRichtlinie, hv', h60] at h
+        · simp only [beurteile, zuHauptwohnsitz, hv', h60] at hb ⊢
+          simp at hb ⊢
+          exact hb
 
 /-- Nicht-Leerheit: Das Gesetz (B) befreit, die Richtlinie nicht. Die Mutter besaß die Wohnung 20 Jahre. Der Sohn zieht nach dem
     Erbfall ein, wohnt 36 Monate dort, gibt den Hauptwohnsitz auf und verkauft am 1. 6. 2023. Lesart B (und A) befreit nach lit a, die
@@ -481,8 +559,10 @@ theorem richtlinie_enger_beispiel :
       befreit (`enger`).
     * 72 Monate Wohnzeit: Richtlinie (lit b) und Lesart B (lit a) befreien beide, auf verschiedener Grundlage (`deckt`: gleiche
       Wirkung).
-    * Ohne Aufgabe des Hauptwohnsitzes und bei Veräußerung nach altem Recht: die Richtlinie regelt den Fall in diesen Randzahlen nicht
-      (`nachRichtlinie = none`), das Verhältnis ist `offen`, nie `deckt`, auch wo Lesart B „nicht befreit“ sagt. -/
+    * Ohne Aufgabe des Hauptwohnsitzes: Die Richtlinie sagt nach Rz 6643 „nicht befreit“ (`some .nichtBefreit`), wie das Gesetz in jeder
+      Lesart (`deckt`, `richtlinie_ohne_aufgabe_nicht_befreit`).
+    * Veräußerung nach altem Recht und kein Eigenheim bei Aufgabe des Hauptwohnsitzes: Die Richtlinie regelt den Fall in den gelesenen
+      Randzahlen nicht (`nachRichtlinie = none`), das Verhältnis ist `offen`, nie `deckt`, auch wo Lesart B „nicht befreit“ sagt. -/
 theorem praxis_beispiele :
     let s : Sachverhalt := { veraeusserung := ⟨2023, 6, 1⟩, erblasserBesitzMonate := 240,
                              erbeDurchgehendSeitErbfall := true, erbeMonateSeitErbfall := 12,
@@ -492,11 +572,40 @@ theorem praxis_beispiele :
     (beurteileMitPraxis .erblasserZaehlt s).verhaeltnis = .enger ∧
     beurteile .nurErbe lang = .befreit .litA ∧ nachRichtlinie lang = some (.befreit .litB) ∧
     (beurteileMitPraxis .nurErbe lang).verhaeltnis = .deckt ∧
-    (beurteileMitPraxis .nurErbe { lang with aufgegeben := false }).nachRichtlinie = none ∧
-    (beurteileMitPraxis .nurErbe { lang with aufgegeben := false }).verhaeltnis = .offen ∧
+    (beurteileMitPraxis .nurErbe { lang with aufgegeben := false }).nachRichtlinie = some .nichtBefreit ∧
+    (beurteileMitPraxis .nurErbe { lang with aufgegeben := false }).verhaeltnis = .deckt ∧
+    (beurteileMitPraxis .nurErbe { lang with eigenheimOderWohnung := false }).nachRichtlinie = none ∧
+    (beurteileMitPraxis .nurErbe { lang with eigenheimOderWohnung := false }).verhaeltnis = .offen ∧
     (beurteileMitPraxis .nurErbe { lang with veraeusserung := ⟨2011, 6, 1⟩ }).nachRichtlinie = none ∧
     (beurteileMitPraxis .nurErbe { lang with veraeusserung := ⟨2011, 6, 1⟩ }).verhaeltnis = .offen := by
   decide
+
+/-- **Satz (ohne Aufgabe des Hauptwohnsitzes, Rz 6643):** Bei einer Veräußerung nach neuem Recht ohne Aufgabe des Hauptwohnsitzes sagt die
+    Richtlinie „nicht befreit“, und ihr Verhältnis zum Gesetz ist in jeder Lesart `deckt` (das Gesetz verlangt die Aufgabe ebenfalls,
+    `neues_recht_verlangt_aufgabe`). -/
+theorem richtlinie_ohne_aufgabe_nicht_befreit (l : Lesart) (s : Sachverhalt) (h : altesRecht s.veraeusserung = false)
+    (ha : s.aufgegeben = false) :
+    nachRichtlinie s = some .nichtBefreit ∧ (beurteileMitPraxis l s).verhaeltnis = .deckt := by
+  have h1 : nachRichtlinie s = some .nichtBefreit := by simp [nachRichtlinie, h, ha]
+  refine ⟨h1, ?_⟩
+  have h2 := neues_recht_verlangt_aufgabe l s h ha
+  unfold beurteileMitPraxis
+  rw [Richtlinie.aus_deckt_iff]
+  refine ⟨.nichtBefreit, h1, ?_, ?_⟩
+  · intro hx
+    exact absurd h2 hx
+  · intro hx
+    exact absurd rfl hx
+
+/-- **Satz (wo die Richtlinie schweigt):** `nachRichtlinie` ist genau dann `none`, wenn nach altem Recht veräußert wird oder wenn der
+    Hauptwohnsitz aufgegeben wird, die Sache aber kein Eigenheim oder keine Eigentumswohnung ist. Für alles andere antwortet die Richtlinie
+    (Rz 6639, 6642, 6643, 6644). -/
+theorem nachRichtlinie_none_iff (s : Sachverhalt) :
+    nachRichtlinie s = none ↔
+      altesRecht s.veraeusserung = true ∨ (s.aufgegeben = true ∧ s.eigenheimOderWohnung = false) := by
+  unfold nachRichtlinie
+  cases hv : altesRecht s.veraeusserung <;> cases ha : s.aufgegeben <;> cases he : s.eigenheimOderWohnung <;> simp <;>
+    (try split) <;> simp
 
 /-- Nicht-Leerheit am Beispiel der Rz 6644: K erbt die Eigentumswohnung der Eltern, aus der K seit über fünf Jahren ausgezogen ist, und
     veräußert sie. Ohne fünf Jahre eigenen Hauptwohnsitz in den letzten zehn Jahren ist die Veräußerung nicht befreit; mit fünf Jahren

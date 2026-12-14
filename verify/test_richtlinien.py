@@ -352,8 +352,12 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-6225b",
             "bmf-findok/estr-2000/rz-6231",
             "bmf-findok/estr-2000/rz-6620",
+            "bmf-findok/estr-2000/rz-6632",
+            "bmf-findok/estr-2000/rz-6633",
             "bmf-findok/estr-2000/rz-6639",
+            "bmf-findok/estr-2000/rz-6641",
             "bmf-findok/estr-2000/rz-6642",
+            "bmf-findok/estr-2000/rz-6643",
             "bmf-findok/estr-2000/rz-6644",
             "bmf-findok/estr-2000/rz-7751",
             "bmf-findok/invfr-2018/rz-149",
@@ -994,14 +998,14 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 18)
+        self.assertEqual(len(register["bmf-findok"]), 22)
 
         # Gruppen-Übersichtstabelle
         self.assertIn("[BMF-Richtlinien (Findok)](richtlinien/bmf.html)", uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("| 18 |", uebersicht_md)
-        self.assertIn("2026-12-13", uebersicht_md)
+        self.assertIn("| 22 |", uebersicht_md)
+        self.assertIn("2026-12-14", uebersicht_md)
 
         nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
         self.assertEqual(
