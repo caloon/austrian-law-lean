@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. DSG Art. 1 § 1 (`NOR40139563`), Art. 2 § 24
 (`NOR40262693`).
 
+**Rang:** Art. 1 § 1 DSG trägt im RIS-Wortlaut die Überschrift „Artikel 1 (Verfassungsbestimmung)
+Grundrecht auf Datenschutz“ (`NOR40139563`, Verfassungsbestimmung); Art. 2 § 24 DSG (`NOR40262693`)
+trägt keine Verfassungsbestimmungs-Kennzeichnung (einfaches Bundesgesetz).
+
 Zitate:
 * **§ 1 Abs 1 DSG:** „Jedermann hat, insbesondere auch im Hinblick auf die Achtung seines Privat-
   und Familienlebens, Anspruch auf Geheimhaltung der ihn betreffenden personenbezogenen Daten, soweit
