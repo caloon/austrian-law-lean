@@ -103,7 +103,7 @@ def grossveranstaltung (v : Veranstaltung) : Prop :=
 Die Gastgewerbe-Alternative der lit b (Betriebszeiten statt 8 bis 23 Uhr) ist nicht modelliert (siehe Dateikopf). -/
 def kleinveranstaltung (v : Veranstaltung) : Prop :=
   v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ v.gefaehrdungZuErwarten = false ∧ 8 ≤ v.beginnStunde ∧
-    v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
+    v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
 
 instance (v : Veranstaltung) : Decidable (grossveranstaltung v) := by
   unfold grossveranstaltung; infer_instance
@@ -154,10 +154,21 @@ theorem klein_ende_grenze :
       ¬ kleinveranstaltung { beispielKlein with endeStunde := 24 } := by
   decide
 
-/-- § 2 Z 9 lit a: eine zu erwartende Gefährdung schließt die Kleinveranstaltung aus. -/
-theorem klein_gefaehrdung :
-    kleinveranstaltung beispielKlein ∧
-      ¬ kleinveranstaltung { beispielKlein with gefaehrdungZuErwarten := true } := by
+/-- § 2 Z 9 lit a: eine zu erwartende Gefährdung schließt jede Kleinveranstaltung aus; das Beispiel zeigt,
+dass die Voraussetzungen sonst erfüllbar sind. -/
+theorem klein_gefaehrdung (v : Veranstaltung) (h : v.gefaehrdungZuErwarten = true) :
+    ¬ kleinveranstaltung v := by
+  unfold kleinveranstaltung
+  intro hk
+  have h2 := hk.2.2.1
+  rw [h] at h2
+  exact Bool.noConfusion h2
+
+example : kleinveranstaltung beispielKlein := by decide
+
+/-- § 2 Z 9 lit b: Eine Nachtveranstaltung von 22 bis 2 Uhr liegt nicht zwischen 8 und 23 Uhr. -/
+theorem klein_nacht_nicht :
+    ¬ kleinveranstaltung { beispielKlein with beginnStunde := 22, endeStunde := 2 } := by
   decide
 
 /-- § 2 Z 8: Grenze bei 20 000 Personen, gesamt und gleichzeitig, beidseitig. -/

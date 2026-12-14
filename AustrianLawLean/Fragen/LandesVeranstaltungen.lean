@@ -15,12 +15,12 @@ namespace AustrianLawLean.Fragen.LandesVeranstaltungen
 /-! ## Veranstaltungsgesetze der Länder -/
 
 /-- **Frage:** Ich organisiere in Niederösterreich ein Konzert mit 3 500 gleichzeitigen Besuchern, das nur in
-einer Gemeinde stattfindet. Muss ich bei der Gemeinde anmelden?
+einer Gemeinde stattfindet (sonst ohne Besonderheiten). Muss ich bei der Gemeinde anmelden?
     **Antwort:** Nein: Über 3 000 gleichzeitige Besucher ist die Bezirksverwaltungsbehörde zuständig (§ 4 Abs 1
-    Z 2 lit b NÖ Veranstaltungsgesetz). Bei 3 000 Besuchern genau bliebe es bei der Gemeinde. -/
+    Z 2 lit b NÖ Veranstaltungsgesetz). Bei 3 000 Besuchern genau bliebe es bei der Gemeinde (`besucher_grenze`). -/
 theorem frage_noe_konzert_nicht_gemeinde :
-    NOeVAG.Anzeige.zustaendigkeit { NOeVAG.Anzeige.beispielBasis with besucherGleichzeitig := 3500 } ≠
-      NOeVAG.Anzeige.Stelle.gemeinde := by
+    NOeVAG.Anzeige.zustaendigkeit { NOeVAG.Anzeige.beispielBasis with besucherGleichzeitig := 3500 } =
+      NOeVAG.Anzeige.Stelle.bezirksverwaltungsbehoerde := by
   decide
 
 /-- **Frage:** Ich reiche in Niederösterreich meine Anmeldung bei der Gemeinde 21 Tage vor dem Fest ein. Ist das
@@ -32,18 +32,21 @@ theorem frage_noe_anmeldung_zu_spaet :
   decide
 
 /-- **Frage:** Mein Kinderfest in der Steiermark hat höchstens 250 Gäste, auch gleichzeitig, dauert einen Tag
-und läuft von 10 bis 20 Uhr. Genügt eine Meldung?
+und läuft von 10 bis 20 Uhr; eine Gefährdung im Sinn des § 4 Abs 2 Z 1 ist nicht zu erwarten, ein
+Gastgewerbebetrieb ist es nicht. Genügt eine Meldung?
     **Antwort:** Ja: Das ist eine Kleinveranstaltung (§ 2 Z 9 Stmk. Veranstaltungsgesetz). Die Meldung ist
-    spätestens zwei Wochen vor Beginn zu erstatten (§ 7 Abs 2). -/
+    spätestens zwei Wochen vor Beginn zu erstatten (§ 7 Abs 2; Frist: `frist`). -/
 theorem frage_stmk_kinderfest_melden :
     StmkVAG.Anzeige.verfahren ⟨250, 250, 10, 20, 1, false⟩ = StmkVAG.Anzeige.Verfahren.melden := by
   decide
 
 /-- **Frage:** Bei meinem Sommerfest in der Steiermark kommen insgesamt 250 Gäste, aber 350 können gleichzeitig
-dort sein. Genügt wieder eine Meldung?
-    **Antwort:** Nein: Nach dem Modell (Lesart: beide Zahlen müssen höchstens 300 sein) ist das keine
-    Kleinveranstaltung. Es ist eine Anzeige spätestens sechs Wochen vor Beginn (§ 8 Abs 2). Ob die Gesamtzahl allein
-    genügt, ist offen (siehe Dateikopf von `StmkVAG/Anzeige.lean`). -/
+dort sein (sonst wie beim Kinderfest). Genügt wieder eine Meldung?
+    **Antwort:** Offen: Der Wortlaut des § 2 Z 9 („nicht mehr als 300 Personen erwartet werden oder … gleichzeitig …“)
+    lässt zwei Lesarten zu. Nach der strengeren Lesart des Modells (beide Zahlen höchstens 300) ist das keine
+    Kleinveranstaltung, sondern eine Anzeige spätestens sechs Wochen vor Beginn (§ 8 Abs 2); genügt die Gesamtzahl
+    allein, wäre es eine Meldung (siehe Dateikopf von `StmkVAG/Anzeige.lean`). Der Satz zeigt nur das Ergebnis der
+    Lesart des Modells. -/
 theorem frage_stmk_fest_anzeigen :
     StmkVAG.Anzeige.verfahren ⟨250, 350, 10, 20, 1, false⟩ = StmkVAG.Anzeige.Verfahren.anzeigen := by
   decide

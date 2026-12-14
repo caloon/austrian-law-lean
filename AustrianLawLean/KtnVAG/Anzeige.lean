@@ -54,7 +54,8 @@ Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen zu § 15 oder �
   § 9 bis § 14 (Veranstaltungsstätten und -einrichtungen), § 15 Abs 2 und Abs 5 (Genehmigung der Stätten).
 * § 19 bis § 26 (Behördenzuständigkeit, Organbefugnisse, Register).
 * § 15 Abs 1 letzter Satz (die Behörde darf einen verspäteten Antrag zurückweisen oder trotzdem behandeln), § 15 Abs 6 und
-  § 16 Abs 4 (Beginn der Entscheidungsfristen): das Modell zählt die Versagungsfrist ab Einlangen, wie § 15 Abs 4
+  § 16 Abs 4 (Beginn der Entscheidungsfristen), § 15 Abs 7 (Genehmigungsfiktion; Mitteilung, dass die
+  Entscheidungsfrist verlängert wird): das Modell zählt die Versagungsfrist ab Einlangen, wie § 15 Abs 4
   es sagt; verschiebt § 16 Abs 4 den Beginn, ändert sich der Befund zur Versagungsfrist.
 * § 30 Abs 1 lit b bis n und Abs 3 (Versuch strafbar). Der Strafrahmen wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
@@ -104,16 +105,18 @@ Definitionsentfaltung (ausgewiesen). -/
 theorem abc_fristen : tageMindest (antragsfrist .abc) = 56 ∧ tageMindest (versagungsfrist .abc) = 42 := by
   decide
 
-/-- Lesart (Annahme 1): Ein Antrag, der `tage` Tage vor Beginn einlangt, ist rechtzeitig, wenn die Mindestfrist
-der Gruppe eingehalten ist (§ 15 Abs 1). -/
-def antragRechtzeitigMindest (k : Kategorie) (tage : Nat) : Bool :=
-  decide (tageMindest (antragsfrist k) ≤ tage)
+/-- § 15 Abs 1: Ein Antrag, der `tage` Tage vor Beginn einlangt, ist **sicher verspätet**, wenn er auch die
+Mindestdauer der Frist (Annahme 1: Monat mindestens 28 Tage) unterschreitet. Das Gegenteil heißt nicht „rechtzeitig“:
+ein Monat kann länger als 28 Tage sein, das Modell rechnet die Monate nach dem Kalender nicht aus. -/
+def antragSicherVerspaetet (k : Kategorie) (tage : Nat) : Bool :=
+  decide (tage < tageMindest (antragsfrist k))
 
-/-- § 15 Abs 1 beidseitig: die Grenzen 14/13 (ij), 28/27 (defgh), 56/55 (abc). -/
-theorem antrag_grenzen :
-    antragRechtzeitigMindest .ij 14 = true ∧ antragRechtzeitigMindest .ij 13 = false ∧
-      antragRechtzeitigMindest .defgh 28 = true ∧ antragRechtzeitigMindest .defgh 27 = false ∧
-      antragRechtzeitigMindest .abc 56 = true ∧ antragRechtzeitigMindest .abc 55 = false := by
+/-- § 15 Abs 1: die Grenzen der sicheren Verspätung beidseitig: 13/14 (ij), 27/28 (defgh), 55/56 (abc). Ab der
+Mindestdauer ist das Modell nicht mehr sicher (Kalendermonate). -/
+theorem antrag_sicher_verspaetet_grenzen :
+    antragSicherVerspaetet .ij 13 = true ∧ antragSicherVerspaetet .ij 14 = false ∧
+      antragSicherVerspaetet .defgh 27 = true ∧ antragSicherVerspaetet .defgh 28 = false ∧
+      antragSicherVerspaetet .abc 55 = true ∧ antragSicherVerspaetet .abc 56 = false := by
   decide
 
 /-- Die Versagungsfrist ist in jeder Gruppe kürzer als die kürzeste Antragszeit: Wer rechtzeitig beantragt
@@ -122,7 +125,7 @@ theorem versagung_in_antragszeit (k : Kategorie) :
     tageMindest (versagungsfrist k) < tageMindest (antragsfrist k) := by
   cases k <;> decide
 
-/-- § 15 Abs 1: die Antragsfristen in Tagen, mit der Lesart aus Annahme 1: vierzehn Tage (ij), ein Monat
+/-- § 15 Abs 1: die Antragsfristen in Tagen (Definitionsentfaltung, ausgewiesen), mit der Lesart aus Annahme 1: vierzehn Tage (ij), ein Monat
 als 28 Tage (defgh), zwei Monate als 56 Tage (abc). -/
 theorem antragsfrist_werte :
     tageMindest (antragsfrist .ij) = 14 ∧ tageMindest (antragsfrist .defgh) = 28 ∧

@@ -33,7 +33,7 @@ Rechtsprechung: nicht abgefragt. Landesrechtliche Entscheidungen (Lvwg, VwGH) zu
   gleichzeitigen Besuchern ist nie mehr bei der Gemeinde anzumelden (`ueber_3000_nicht_gemeinde`). Die
   Landesregierung ist zuständig, sobald sich die Veranstaltung über mehrere Bezirke erstreckt, ein Motorsport
   außerhalb der StVO oder ein Freizeitpark hinzukommt (`landesregierung_bedingungen`) oder ein Musikfestival
-  über 50 000 Besucher hat (`musikfestival_grenze`); die Grenze zur Bezirksverwaltungsbehörde ist `besucher_grenze`.
+  über 50 000 Besucher hat (`musikfestival_landesregierung`, `musikfestival_grenze`); die Grenze zur Bezirksverwaltungsbehörde ist `besucher_grenze`.
 * **Die Nachreichung liegt näher am Beginn als die Anmeldung.** Für jede Stelle endet die Nachreichungsfrist
   später als die Anmeldefrist, also näher am Veranstaltungsbeginn (`nachreichung_spaeter_als_anmeldung`).
 * **Grenzen beidseitig:** 28 Tage bei der Gemeinde, 56 Tage bei den übrigen Stellen (`gemeinde_frist_grenze`,
@@ -162,8 +162,33 @@ theorem ueber_3000_nicht_gemeinde (v : Veranstaltung) (h : 3000 < v.besucherGlei
 def beispielBasis : Veranstaltung :=
   ⟨false, false, 0, false, false, false, false⟩
 
-/-- § 4 Abs 1 Z 3 lit a bis c: jede dieser Bedingungen allein führt zur Landesregierung. -/
-theorem landesregierung_bedingungen :
+/-- § 4 Abs 1 Z 3 lit a bis c: jede dieser Bedingungen führt für jede Veranstaltung zur Landesregierung
+(Lesart: die Landesregierung geht vor). -/
+theorem landesregierung_bedingungen (v : Veranstaltung) :
+    (v.mehrereBezirke = true ∨ v.motorsportAusserhalbStvo = true ∨
+      v.freizeitparkOderGefaehrlicheTiere = true) → zustaendigkeit v = .landesregierung := by
+  intro h
+  unfold zustaendigkeit
+  have hl : landesregierungZustaendig v := by
+    unfold landesregierungZustaendig
+    rcases h with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+  simp [hl]
+
+/-- § 4 Abs 1 Z 3 lit d: Ein Musikfestival mit mehr als 50 000 gleichzeitigen Besuchern führt für jede
+Veranstaltung zur Landesregierung. -/
+theorem musikfestival_landesregierung (v : Veranstaltung) (h1 : v.musikfestival = true)
+    (h2 : 50000 < v.besucherGleichzeitig) : zustaendigkeit v = .landesregierung := by
+  unfold zustaendigkeit
+  have hl : landesregierungZustaendig v := by
+    unfold landesregierungZustaendig
+    exact Or.inr (Or.inr (Or.inr ⟨h1, h2⟩))
+  simp [hl]
+
+/-- Die Voraussetzungen sind erfüllbar: ein Beispiel je Bedingung. -/
+example :
     zustaendigkeit { beispielBasis with mehrereBezirke := true } = .landesregierung ∧
       zustaendigkeit { beispielBasis with motorsportAusserhalbStvo := true } = .landesregierung ∧
       zustaendigkeit { beispielBasis with freizeitparkOderGefaehrlicheTiere := true } = .landesregierung := by
