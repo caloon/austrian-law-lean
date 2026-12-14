@@ -24,7 +24,7 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen im Volltext, so
 ## Modell
 
 * **Anschluss an die Schablone (`sachverhalt`):** Ein Eingriff einer staatlichen Behörde nach § 1 Abs 2 wird als `EMRK.Eingriff.Sachverhalt` mit `art8` geprüft: Schutzbereich ist das schutzwürdige Interesse (Abs 1), die gesetzliche Grundlage ist die Wertung „auf Grund von Gesetzen“, das Ziel ist ein Ziel des Art 8 Abs 2 EMRK, und die Verhältnismäßigkeit ist die Verbindung der Wertungen überwiegende berechtigte Interessen und „in der gelindesten, zum Ziel führenden Art“ (Satz 3). **Lesart:** das gelindeste Mittel ist ein Teil der Verhältnismäßigkeit; kein Rechtssatz sagt es so (VfGH G352/2021 prüft die Verhältnismäßigkeit insgesamt).
-* **Zustimmung und lebenswichtiges Interesse (`beschraenkung`, `Lage.istBeschraenkung`; AP 208, Issue #752):** Erfolgt die Verwendung mit Zustimmung oder im lebenswichtigen Interesse (Wertung `ja`), liegt keine Beschränkung vor (`keinEingriff`). `istBeschraenkung` ist eine dreiwertige Wertung (Kleene: „nicht (Zustimmung oder lebenswichtig)“): `ja` bei beiden `nein`, `nein` bei einem `ja`, sonst `offen`. Ist sie `offen` und das schutzwürdige Interesse bejaht, ist das Ergebnis der eigene Ausgang `Ergebnis.offenBeschraenkung`: Eine offene Zustimmung gilt weder als erteilt noch als nicht erteilt (Offen wirkt nie wie Zustimmung und nie wie fehlende Zustimmung), auch nicht bei feststehend fehlendem Gesetz, denn mit Zustimmung gäbe es keinen Eingriff (`offene_zustimmung_offen`). Bei fehlendem oder offenem schutzwürdigem Interesse hängt das Ergebnis nicht am Eingriff (`nichtBetroffen`, `offen` am Schutzbereich). Bisher (bis 11. 12. 2026) wurde die offene Zustimmung wie eine nicht erteilte behandelt; das war nicht monoton (Beschränkung, Gesetz `nein`: `verletzt`, nach Verfeinerung auf Zustimmung `ja`: `keinEingriff`). Bei entschiedener Zustimmung und entschiedenem lebenswichtigem Interesse ist alles wie bisher (`istBeschraenkung_wie_bisher`, `beschraenkung_wie_bisher`); Monotonie, Bestimmtheitserhalt und Exaktheit sind bewiesen (`Lage.istBeschraenkung_monoton`, `beschraenkung_bestimmt_bleibt`, `beschraenkung_exakt`), in der Sprache der Schnittstelle `Grundlagen.WertungSchnittstelle` als `beschraenkung_monoton` und `Lage.istBeschraenkung_exakt` (Exaktheit der Gesamtfunktion `beschraenkung` ist nur für den Ausgang `offenBeschraenkung` bewiesen, nicht für `offen` je Stufe der Schablone).
+* **Zustimmung und lebenswichtiges Interesse (`beschraenkung`, `Lage.istBeschraenkung`; AP 208, Issue #752):** Erfolgt die Verwendung mit Zustimmung oder im lebenswichtigen Interesse (Wertung `ja`), liegt keine Beschränkung vor (`keinEingriff`). `istBeschraenkung` ist eine dreiwertige Wertung (Kleene: „nicht (Zustimmung oder lebenswichtig)“): `ja` bei beiden `nein`, `nein` bei einem `ja`, sonst `offen`. Ist sie `offen` und das schutzwürdige Interesse bejaht, ist das Ergebnis der eigene Ausgang `Ergebnis.offenBeschraenkung`: Eine offene Zustimmung gilt weder als erteilt noch als nicht erteilt (Offen wirkt nie wie Zustimmung und nie wie fehlende Zustimmung), auch nicht bei feststehend fehlendem Gesetz, denn mit Zustimmung gäbe es keinen Eingriff (`offene_zustimmung_offen`). Bei fehlendem oder offenem schutzwürdigem Interesse hängt das Ergebnis nicht am Eingriff (`nichtBetroffen`, `offen` am Schutzbereich). Bisher (bis 11. 12. 2026) wurde die offene Zustimmung wie eine nicht erteilte behandelt; das war nicht monoton (Beschränkung, Gesetz `nein`: `verletzt`, nach Verfeinerung auf Zustimmung `ja`: `keinEingriff`). Bei entschiedener Zustimmung und entschiedenem lebenswichtigem Interesse ist alles wie bisher (`istBeschraenkung_wie_bisher`, `beschraenkung_wie_bisher`); Monotonie, Bestimmtheitserhalt und Exaktheit sind bewiesen (`Lage.istBeschraenkung_monoton`, `beschraenkung_bestimmt_bleibt`, `beschraenkung_exakt`), in der Sprache der Schnittstelle `Grundlagen.WertungSchnittstelle` als `beschraenkung_monoton`, `beschraenkung_exakt_schnittstelle` (`beschraenkung_monoton_exakt`, `beschraenkung_offen_gdw`; Issue #798) und `Lage.istBeschraenkung_exakt` (Exaktheit der Gesamtfunktion `beschraenkung` über alle Offen-Ausgänge: sowohl `offenBeschraenkung` als auch `offen` an jeder Stufe der Schablone).
 * **Abs 4 (`pruefeAbs4`):** Die Beschränkung der Rechte nach Abs 3 (`Recht`: Auskunft, Richtigstellung, Löschung) prüft dieselbe Schablone mit denselben Voraussetzungen wie Abs 2 (Wortlaut: „unter den in Abs. 2 genannten Voraussetzungen“).
 * **Private** als Eingreifer sind hier nicht modelliert (Abs 2 Satz 1 verlangt für sie kein Gesetz; siehe `DSG.Grundrecht.beurteile`). Das `Ergebnis` dieses Moduls ist ein eigener Typ (die Ausgänge der Schablone plus `offenBeschraenkung`; `Ergebnis.ofSchablone`): Seit AP 204 ist `EMRK.Eingriff.Sachverhalt.eingriff` eine `Wertung` und die Schablone hat die Stufe `eingriff` (`Ergebnis.offen .eingriff`); dieses Modul reicht der Schablone aber weiter nur `ja` oder `nein` (`sachverhalt l (decide (b ≠ .nein))`) und behält `offenBeschraenkung` für die offene Beschränkung: Der Ausgang ist derselbe wie `offen .eingriff` bei bejahtem Schutzbereich (`offenBeschraenkung_gdw`); ihn auf die Stufe der Schablone zurückzuführen ist eine mögliche Vereinfachung, die hier nicht vorgenommen wurde (Verhalten und Aufrufer bleiben unverändert).
 
@@ -358,10 +358,12 @@ theorem beschraenkung_exakt (l : Lage) (ho : beschraenkung l = .offenBeschraenku
   · rw [hres]
     cases hp : pruefe art8 (sachverhalt l2 true) <;> simp_all [Ergebnis.ofSchablone]
 
-/-! ## Anschluss an die Schnittstelle `Grundlagen.WertungSchnittstelle` (AP 209b)
+/-! ## Anschluss an die Schnittstelle `Grundlagen.WertungSchnittstelle` (AP 209b, Issue #798)
 
 Die Sätze oben in der Sprache der Schnittstelle: `beschraenkung` ist `Monoton` (bis auf den Grund einer Verletzung, wie
-`beschraenkung_bestimmt_bleibt`), `Lage.istBeschraenkung` ist monoton und exakt (read-once: `nicht (zustimmung oder lebenswichtig)`). -/
+`beschraenkung_bestimmt_bleibt`) und als Ganzes `Exakt` (`beschraenkung_exakt_schnittstelle`, `beschraenkung_monoton_exakt`,
+`beschraenkung_offen_gdw`), über alle Offen-Ausgänge (`offenBeschraenkung` und `offen` an jeder Stufe der Schablone);
+`Lage.istBeschraenkung` ist monoton und exakt (read-once: `nicht (zustimmung oder lebenswichtig)`). -/
 
 /-- Die Lage als Eingabe: verfeinert nach `Lage.Verfeinert`, entschieden, wenn keine der sieben Wertungen offen ist. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Lage :=
@@ -483,6 +485,293 @@ example :
     ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
   exact ⟨h, Lage.istBeschraenkung_vollstaendig _ h, beschraenkung_vollstaendig _ h⟩
 
+/-- Hilfssatz: `Ergebnis.GleichBisAufGrund` ist symmetrisch. -/
+theorem Ergebnis.gleichBisAufGrund_symm {e1 e2 : Ergebnis} (h : e1.GleichBisAufGrund e2) :
+    e2.GleichBisAufGrund e1 := by
+  rcases h with rfl | ⟨m, m', h1, h2⟩
+  · exact Or.inl rfl
+  · exact Or.inr ⟨m', m, h2, h1⟩
+
+/-- Hilfssatz: `Ergebnis.GleichBisAufGrund` ist transitiv. -/
+theorem Ergebnis.gleichBisAufGrund_trans {e1 e2 e3 : Ergebnis}
+    (h12 : e1.GleichBisAufGrund e2) (h23 : e2.GleichBisAufGrund e3) :
+    e1.GleichBisAufGrund e3 := by
+  rcases h12 with rfl | ⟨m1, m2, h1, h2⟩
+  · exact h23
+  · rcases h23 with rfl | ⟨m2', m3, _, h3⟩
+    · exact Or.inr ⟨m1, m2, h1, h2⟩
+    · exact Or.inr ⟨m1, m3, h1, h3⟩
+
+/-- **Satz (Exaktheit der Gesamtfunktion `beschraenkung`, Schnittstelle, Issue #798):** Ist das Ergebnis von `beschraenkung`
+    nicht entschieden (`offenBeschraenkung` oder `offen` an einer Stufe der Schablone `EMRK.Eingriff`), gibt es zwei
+    Verfeinerungen der Lage mit entschiedenen Ergebnissen, die nicht gleich bis auf den Grund einer Verletzung sind.
+    Erweitert `beschraenkung_exakt` (dort nur `offenBeschraenkung`) auf alle Offen-Ausgänge der Schablone. -/
+theorem beschraenkung_exakt_schnittstelle : Grundlagen.WertungSchnittstelle.Exakt beschraenkung := by
+  intro l hno
+  have r := Wertung.verfeinert_refl
+  cases hso : l.schutzwuerdigesInteresse with
+  | nein =>
+    exfalso
+    have hnb : beschraenkung l = .nichtBetroffen := ohne_interesse_nicht_betroffen l hso
+    apply hno
+    show beschraenkung l ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l ≠ .offen st
+    rw [hnb]
+    exact ⟨by decide, fun st => by cases st <;> decide⟩
+  | offen =>
+    let l1 : Lage := { l with schutzwuerdigesInteresse := .nein }
+    let l2 : Lage :=
+      { l with schutzwuerdigesInteresse := .ja,
+               zustimmung := entscheideWertung l.zustimmung .ja,
+               lebenswichtig := entscheideWertung l.lebenswichtig .ja,
+               gesetz := entscheideWertung l.gesetz .ja,
+               zielVerfolgt := entscheideWertung l.zielVerfolgt .ja,
+               ueberwiegend := entscheideWertung l.ueberwiegend .ja,
+               gelindestesMittel := entscheideWertung l.gelindestesMittel .ja }
+    have hv1 : l.Verfeinert l1 :=
+      ⟨by rw [hso]; exact Wertung.offen_verfeinert _, r _, r _, r _, rfl, r _, r _, r _⟩
+    have hv2 : l.Verfeinert l2 :=
+      ⟨by rw [hso]; exact Wertung.offen_verfeinert _, entscheideWertung_verfeinert _ _,
+       entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, rfl,
+       entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+       entscheideWertung_verfeinert _ _⟩
+    have hb1 : beschraenkung l1 = .nichtBetroffen := ohne_interesse_nicht_betroffen l1 rfl
+    have he2_in : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden l2 :=
+      ⟨by simp [l2], entscheideWertung_ne_offen _ _ (by decide), entscheideWertung_ne_offen _ _ (by decide),
+       entscheideWertung_ne_offen _ _ (by decide), entscheideWertung_ne_offen _ _ (by decide),
+       entscheideWertung_ne_offen _ _ (by decide), entscheideWertung_ne_offen _ _ (by decide)⟩
+    have he2 : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (beschraenkung l2) :=
+      beschraenkung_vollstaendig l2 he2_in
+    have hne2 : beschraenkung l2 ≠ .nichtBetroffen := by
+      intro hcontra
+      have hb2_ja : l2.schutzwuerdigesInteresse = .ja := rfl
+      cases hzu : l.zustimmung with
+      | ja | offen =>
+        have hke := zustimmung_keine_beschraenkung l2 hb2_ja (by simp [l2, hzu, entscheideWertung])
+        rw [hke] at hcontra; cases hcontra
+      | nein =>
+        cases hle : l.lebenswichtig with
+        | ja | offen =>
+          have hke := lebenswichtig_keine_beschraenkung l2 hb2_ja (by simp [l2, hle, entscheideWertung])
+          rw [hke] at hcontra; cases hcontra
+        | nein =>
+          have hist : l2.istBeschraenkung = .ja := by
+            simp [l2, Lage.istBeschraenkung, hzu, hle, entscheideWertung, Wertung.oder, Wertung.nicht]
+          rw [beschraenkung_ja l2 hb2_ja hist] at hcontra
+          unfold EMRK.Eingriff.pruefe at hcontra
+          simp only [sachverhalt, hb2_ja, Wertung.ofBool] at hcontra
+          split at hcontra
+          · simp [Ergebnis.ofSchablone] at hcontra
+          · split at hcontra <;> simp [Ergebnis.ofSchablone] at hcontra
+    refine ⟨l1, l2, hv1, hv2, ?_, he2, ?_⟩
+    · show beschraenkung l1 ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l1 ≠ .offen st
+      rw [hb1]
+      exact ⟨by decide, fun st => by cases st <;> decide⟩
+    · show ¬ (((beschraenkung l1 = .offenBeschraenkung ∨ ∃ st, beschraenkung l1 = .offen st) ∨
+               (beschraenkung l1).GleichBisAufGrund (beschraenkung l2)))
+      rw [hb1]
+      rintro ((h | ⟨st, h⟩) | (h | ⟨m, m', h, _⟩))
+      · cases h
+      · cases h
+      · exact hne2 h.symm
+      · cases h
+  | ja =>
+    cases hbi : l.istBeschraenkung with
+    | nein =>
+      exfalso
+      have hke : beschraenkung l = .keinEingriff := by
+        rw [beschraenkung_nein l hso hbi]
+        simp [pruefe, EMRK.Eingriff.pruefe, sachverhalt, hso, Ergebnis.ofSchablone, Wertung.ofBool]
+      apply hno
+      show beschraenkung l ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l ≠ .offen st
+      rw [hke]
+      exact ⟨by decide, fun st => by cases st <;> decide⟩
+    | offen =>
+      have hob : beschraenkung l = .offenBeschraenkung := (offenBeschraenkung_gdw l).2 ⟨hso, hbi⟩
+      obtain ⟨l1, l2, hv1, hv2, he1, h2o, h2ob, h2k⟩ := beschraenkung_exakt l hob
+      refine ⟨l1, l2, hv1, hv2, ?_, ⟨h2ob, h2o⟩, ?_⟩
+      · show beschraenkung l1 ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l1 ≠ .offen st
+        rw [he1]
+        exact ⟨by decide, fun st => by cases st <;> decide⟩
+      · show ¬ (((beschraenkung l1 = .offenBeschraenkung ∨ ∃ st, beschraenkung l1 = .offen st) ∨
+                 (beschraenkung l1).GleichBisAufGrund (beschraenkung l2)))
+        rw [he1]
+        rintro ((h | ⟨st, h⟩) | (h | ⟨m, m', h, _⟩))
+        · cases h
+        · cases h
+        · exact h2k h.symm
+        · cases h
+    | ja =>
+      have hbl : beschraenkung l = .ofSchablone (pruefe art8 (sachverhalt l true)) := beschraenkung_ja l hso hbi
+      have hpr_offen : ∃ st, pruefe art8 (sachverhalt l true) = .offen st := by
+        cases hp : pruefe art8 (sachverhalt l true) with
+        | offen st => exact ⟨st, rfl⟩
+        | nichtBetroffen | keinEingriff | verletzt _ | gerechtfertigt =>
+          exfalso; apply hno
+          show beschraenkung l ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l ≠ .offen st
+          rw [hbl, hp]
+          exact ⟨by simp [Ergebnis.ofSchablone], fun st => by simp [Ergebnis.ofSchablone]⟩
+      obtain ⟨st, hst⟩ := hpr_offen
+      have hsb : (sachverhalt l true).schutzbereich = .ja := hso
+      have heing : (sachverhalt l true).eingriff = .ja := rfl
+      have hm_none : EMRK.Eingriff.mangel? art8 (sachverhalt l true) = none := by
+        unfold EMRK.Eingriff.pruefe at hst
+        rw [hsb, heing] at hst
+        cases hm : EMRK.Eingriff.mangel? art8 (sachverhalt l true) with
+        | none => rfl
+        | some m => simp [hm] at hst
+      have heo_some : EMRK.Eingriff.erstOffen (sachverhalt l true) = some st := by
+        unfold EMRK.Eingriff.pruefe at hst
+        rw [hsb, heing, hm_none] at hst
+        cases he : EMRK.Eingriff.erstOffen (sachverhalt l true) with
+        | none => simp [he] at hst
+        | some s => simp [he] at hst; simp [hst]
+      have hfields : l.gesetz ≠ .nein ∧ EMRK.Eingriff.zielZulaessig art8 (sachverhalt l true) = true ∧
+          l.zielVerfolgt ≠ .nein ∧ l.ueberwiegend ≠ .nein ∧ l.gelindestesMittel ≠ .nein := by
+        have hgl : (sachverhalt l true).gesetzlicheGrundlage = l.gesetz := rfl
+        have hzv : (sachverhalt l true).zielVerfolgt = l.zielVerfolgt := rfl
+        have hvm : (sachverhalt l true).verhaeltnismaessig = Wertung.und l.ueberwiegend l.gelindestesMittel := rfl
+        unfold EMRK.Eingriff.mangel? at hm_none
+        rw [hgl, hzv, hvm] at hm_none
+        have h1 : l.gesetz ≠ .nein := by intro h; simp [h] at hm_none
+        have h2 : EMRK.Eingriff.zielZulaessig art8 (sachverhalt l true) = true := by
+          cases hz : EMRK.Eingriff.zielZulaessig art8 (sachverhalt l true) with
+          | true => rfl
+          | false => simp [h1, hz] at hm_none
+        have h3 : l.zielVerfolgt ≠ .nein := by intro h; simp [h1, h2, h] at hm_none
+        have h4 : Wertung.und l.ueberwiegend l.gelindestesMittel ≠ .nein := by
+          intro h; simp [h1, h2, h3, h] at hm_none
+        have h45 : l.ueberwiegend ≠ .nein ∧ l.gelindestesMittel ≠ .nein := by
+          cases hu : l.ueberwiegend <;> cases hg : l.gelindestesMittel <;> simp_all [Wertung.und]
+        exact ⟨h1, h2, h3, h45.1, h45.2⟩
+      have hsome_offen : l.gesetz = .offen ∨ l.zielVerfolgt = .offen ∨ l.ueberwiegend = .offen ∨ l.gelindestesMittel = .offen := by
+        unfold EMRK.Eingriff.erstOffen at heo_some
+        simp only [sachverhalt] at heo_some
+        cases hg : l.gesetz <;> cases hv : l.zielVerfolgt <;> cases hu : l.ueberwiegend <;>
+          cases hm : l.gelindestesMittel <;> simp_all [Wertung.und]
+      let l1 : Lage :=
+        { l with gesetz := entscheideWertung l.gesetz .ja,
+                 zielVerfolgt := entscheideWertung l.zielVerfolgt .ja,
+                 ueberwiegend := entscheideWertung l.ueberwiegend .ja,
+                 gelindestesMittel := entscheideWertung l.gelindestesMittel .ja }
+      let l2 : Lage :=
+        { l with gesetz := entscheideWertung l.gesetz .nein,
+                 zielVerfolgt := entscheideWertung l.zielVerfolgt .nein,
+                 ueberwiegend := entscheideWertung l.ueberwiegend .nein,
+                 gelindestesMittel := entscheideWertung l.gelindestesMittel .nein }
+      have hv1 : l.Verfeinert l1 :=
+        ⟨r _, r _, r _, entscheideWertung_verfeinert _ _, rfl, entscheideWertung_verfeinert _ _,
+         entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+      have hv2 : l.Verfeinert l2 :=
+        ⟨r _, r _, r _, entscheideWertung_verfeinert _ _, rfl, entscheideWertung_verfeinert _ _,
+         entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+      have hger : beschraenkung l1 = .gerechtfertigt := by
+        obtain ⟨hg, hzz, hv, hu, hm⟩ := hfields
+        have hg1 : l1.gesetz = .ja := by cases h : l.gesetz <;> simp_all [l1, entscheideWertung]
+        have hv1' : l1.zielVerfolgt = .ja := by cases h : l.zielVerfolgt <;> simp_all [l1, entscheideWertung]
+        have hu1 : l1.ueberwiegend = .ja := by cases h : l.ueberwiegend <;> simp_all [l1, entscheideWertung]
+        have hm1 : l1.gelindestesMittel = .ja := by cases h : l.gelindestesMittel <;> simp_all [l1, entscheideWertung]
+        have hist1 : l1.istBeschraenkung = .ja := hbi
+        have hzz1 : EMRK.Eingriff.zielZulaessig art8 (sachverhalt l1 true) = true := hzz
+        rw [beschraenkung_ja l1 hso hist1]
+        have : pruefe art8 (sachverhalt l1 true) = .gerechtfertigt := by
+          rw [EMRK.Eingriff.gerechtfertigt_iff]
+          refine ⟨hso, rfl, hg1, (EMRK.Eingriff.zielZulaessig_iff art8 (sachverhalt l1 true)).1 hzz1, hv1', ?_⟩
+          simp [sachverhalt, hu1, hm1, Wertung.und]
+        rw [this]; rfl
+      have hverl : ∃ m, beschraenkung l2 = .verletzt m := by
+        have hist2 : l2.istBeschraenkung = .ja := hbi
+        have hgl2 : (sachverhalt l2 true).gesetzlicheGrundlage = l2.gesetz := rfl
+        have hzv2 : (sachverhalt l2 true).zielVerfolgt = l2.zielVerfolgt := rfl
+        have hvm2 : (sachverhalt l2 true).verhaeltnismaessig = Wertung.und l2.ueberwiegend l2.gelindestesMittel := rfl
+        have hm2 : (EMRK.Eingriff.mangel? art8 (sachverhalt l2 true)).isSome = true := by
+          unfold EMRK.Eingriff.mangel?
+          rw [hgl2, hzv2, hvm2]
+          rcases hsome_offen with h | h | h | h
+          · have h2 : l2.gesetz = .nein := by simp [l2, h, entscheideWertung]
+            simp [h2]
+          · have h2 : l2.zielVerfolgt = .nein := by simp [l2, h, entscheideWertung]
+            rw [h2]
+            split
+            · rfl
+            · split <;> rfl
+          · have h2 : Wertung.und l2.ueberwiegend l2.gelindestesMittel = .nein := by
+              have : l2.ueberwiegend = .nein := by simp [l2, h, entscheideWertung]
+              rw [this]; rfl
+            rw [h2]
+            split
+            · rfl
+            · split
+              · rfl
+              · split <;> rfl
+          · have h2 : Wertung.und l2.ueberwiegend l2.gelindestesMittel = .nein := by
+              have : l2.gelindestesMittel = .nein := by simp [l2, h, entscheideWertung]
+              rw [this]; cases l2.ueberwiegend <;> rfl
+            rw [h2]
+            split
+            · rfl
+            · split
+              · rfl
+              · split <;> rfl
+        cases hmg : EMRK.Eingriff.mangel? art8 (sachverhalt l2 true) with
+        | none => simp [hmg] at hm2
+        | some m =>
+          refine ⟨m, ?_⟩
+          rw [beschraenkung_ja l2 hso hist2]
+          have hsb2 : (sachverhalt l2 true).schutzbereich = .ja := hso
+          have heing2 : (sachverhalt l2 true).eingriff = .ja := rfl
+          unfold EMRK.Eingriff.pruefe
+          rw [hsb2, heing2, hmg]
+          rfl
+      obtain ⟨m, hm_eq⟩ := hverl
+      refine ⟨l1, l2, hv1, hv2, ?_, ?_, ?_⟩
+      · show beschraenkung l1 ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l1 ≠ .offen st
+        rw [hger]
+        exact ⟨by decide, fun st => by cases st <;> decide⟩
+      · show beschraenkung l2 ≠ .offenBeschraenkung ∧ ∀ st, beschraenkung l2 ≠ .offen st
+        rw [hm_eq]
+        exact ⟨by simp, fun st => by simp⟩
+      · show ¬ (((beschraenkung l1 = .offenBeschraenkung ∨ ∃ st, beschraenkung l1 = .offen st) ∨
+                 (beschraenkung l1).GleichBisAufGrund (beschraenkung l2)))
+        rw [hger, hm_eq]
+        rintro ((h | ⟨st, h⟩) | (h | ⟨m1, m2, h, _⟩))
+        · cases h
+        · cases h
+        · cases h
+        · cases h
+
+/-- **Satz (Monotonie und Exaktheit, `beschraenkung`, Schnittstelle, Issue #798):** `beschraenkung_monoton` und
+    `beschraenkung_exakt_schnittstelle` zusammen. -/
+theorem beschraenkung_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton beschraenkung ∧
+      Grundlagen.WertungSchnittstelle.Exakt beschraenkung :=
+  ⟨beschraenkung_monoton, beschraenkung_exakt_schnittstelle⟩
+
+/-- **Satz (offen genau bei zwei wesentlich verschiedenen Verfeinerungen, Issue #798):** `beschraenkung l` ist genau dann
+    nicht entschieden (`offenBeschraenkung` oder `offen` an einer Stufe), wenn es zwei Verfeinerungen von `l` mit
+    entschiedenen Ergebnissen gibt, die nicht gleich bis auf den Grund einer Verletzung sind. (Entspricht
+    `Grundlagen.WertungSchnittstelle.offen_gdw` für den nicht flachen Ergebnistyp `Ergebnis`.) -/
+theorem beschraenkung_offen_gdw (l : Lage) :
+    ¬ Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (beschraenkung l) ↔
+      ∃ l1 l2 : Lage, l.Verfeinert l1 ∧ l.Verfeinert l2 ∧
+        Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (beschraenkung l1) ∧
+        Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (beschraenkung l2) ∧
+        ¬ (beschraenkung l1).GleichBisAufGrund (beschraenkung l2) := by
+  constructor
+  · intro hno
+    obtain ⟨l1, l2, hv1, hv2, he1, he2, hnv⟩ := beschraenkung_exakt_schnittstelle l hno
+    exact ⟨l1, l2, hv1, hv2, he1, he2, fun hg => hnv (Or.inr hg)⟩
+  · rintro ⟨l1, l2, hv1, hv2, _, _, hng⟩ he
+    have hg1 := beschraenkung_bestimmt_bleibt hv1 he.1 he.2
+    have hg2 := beschraenkung_bestimmt_bleibt hv2 he.1 he.2
+    exact hng (Ergebnis.gleichBisAufGrund_trans (Ergebnis.gleichBisAufGrund_symm hg1) hg2)
+
+/-- **Satz (Monotonie und Exaktheit, `pruefeAbs4`, Schnittstelle):** Überträgt `beschraenkung_monoton_exakt` auf
+    Beschränkungen der Rechte nach § 1 Abs 3 DSG (§ 1 Abs 4). -/
+theorem pruefeAbs4_monoton_exakt (r : Recht) :
+    Grundlagen.WertungSchnittstelle.Monoton (pruefeAbs4 r) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (pruefeAbs4 r) :=
+  beschraenkung_monoton_exakt
+
 /-! ## Beispiele -/
 
 /-- Ein vollständig bejahter Fall einer Behörde (für die Beispiele): Gesetz, Ziel Verbrechensverhütung, Zielverfolgung, überwiegendes Interesse und gelindestes Mittel `ja`. -/
@@ -517,5 +806,27 @@ example :
 
 /-- Beispiel (Abs 4): Die Löschung wird unter denselben Voraussetzungen beschränkt wie die Auskunft. -/
 example : pruefeAbs4 .loeschung beispiel = pruefeAbs4 .auskunft beispiel := rfl
+
+/-- Beispiel zu `beschraenkung_exakt_schnittstelle` (alle Offen-Stufen der Schablone): Ist der Schutzbereich, die
+    gesetzliche Grundlage, die Zielverfolgung oder die Verhältnismäßigkeit (`gelindestesMittel`) offen, existieren
+    Verfeinerungen mit entschiedenen, wesentlich verschiedenen Ergebnissen. -/
+example :
+    (∃ l1 l2, ({ beispiel with schutzwuerdigesInteresse := .offen } : Lage).Verfeinert l1 ∧
+      ({ beispiel with schutzwuerdigesInteresse := .offen } : Lage).Verfeinert l2 ∧
+      beschraenkung l1 = .nichtBetroffen ∧ beschraenkung l2 = .gerechtfertigt) ∧
+    (∃ l1 l2, ({ beispiel with gesetz := .offen } : Lage).Verfeinert l1 ∧
+      ({ beispiel with gesetz := .offen } : Lage).Verfeinert l2 ∧
+      beschraenkung l1 = .gerechtfertigt ∧ beschraenkung l2 = .verletzt .keineGesetzlicheGrundlage) ∧
+    (∃ l1 l2, ({ beispiel with zielVerfolgt := .offen } : Lage).Verfeinert l1 ∧
+      ({ beispiel with zielVerfolgt := .offen } : Lage).Verfeinert l2 ∧
+      beschraenkung l1 = .gerechtfertigt ∧ beschraenkung l2 = .verletzt .keinLegitimesZiel) ∧
+    (∃ l1 l2, ({ beispiel with gelindestesMittel := .offen } : Lage).Verfeinert l1 ∧
+      ({ beispiel with gelindestesMittel := .offen } : Lage).Verfeinert l2 ∧
+      beschraenkung l1 = .gerechtfertigt ∧ beschraenkung l2 = .verletzt .unverhaeltnismaessig) := by
+  refine ⟨⟨{ beispiel with schutzwuerdigesInteresse := .nein }, beispiel, ?_, ?_, by decide, by decide⟩,
+          ⟨beispiel, { beispiel with gesetz := .nein }, ?_, ?_, by decide, by decide⟩,
+          ⟨beispiel, { beispiel with zielVerfolgt := .nein }, ?_, ?_, by decide, by decide⟩,
+          ⟨beispiel, { beispiel with gelindestesMittel := .nein }, ?_, ?_, by decide, by decide⟩⟩ <;>
+    simp [Lage.Verfeinert, beispiel, Wertung.Verfeinert]
 
 end AustrianLawLean.DSG.Beschraenkung
