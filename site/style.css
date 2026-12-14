@@ -419,6 +419,8 @@ p.gz .balken { display: inline-block; width: 12rem; vertical-align: middle; marg
 .gl-teile { margin: 0.1rem 0 0.2rem 1rem; }
 table.gesetze td:nth-child(2) { white-space: normal; }
 table.gesetze td.zahl { white-space: nowrap; text-align: right; }
+.anteil::after { content: ""; display: inline-block; width: 7rem; height: .55rem; margin-left: .7rem; border-radius: 3px;
+  background: linear-gradient(var(--f, transparent), var(--f, transparent)) no-repeat 0 / max(2px, var(--a, 0%)) 100% var(--rule); }
 table.gesetze td.ja { color: var(--accent); font-weight: 600; white-space: nowrap; }
 table.gesetze td.nein { color: var(--muted); white-space: nowrap; }
 table.gesetze tr.gruppe th { background: var(--code-bg); font-size: 0.9rem; border-bottom: 1px solid var(--rule); }

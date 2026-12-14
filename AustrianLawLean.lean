@@ -1498,6 +1498,9 @@ import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.BRPG.Pruefung
+import AustrianLawLean.BRPG.Zugang
+import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 import AustrianLawLean.Fragen.GmbHGruendung
 import AustrianLawLean.GmbHG.GruendungAllaussagen

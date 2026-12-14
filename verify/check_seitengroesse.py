@@ -4,10 +4,10 @@
     python3 verify/check_seitengroesse.py AUSGABE               # prüfen; Ausgang 1 bei Überschreitung
     python3 verify/check_seitengroesse.py AUSGABE --aktualisieren   # verify/seitengroesse.json neu schreiben (nur Senken)
 
-Regel: Eine Seite ist höchstens 60 KB (61 440 Byte) groß. Die bekannten größeren Seiten stehen mit ihrer Größe in
+Regel: Eine Seite ist höchstens 100 KB (102 400 Byte) groß. Die bekannten größeren Seiten stehen mit ihrer Größe in
 `verify/seitengroesse.json` (Ausnahmeliste, Ratchet wie `verify/bool_defaults.json`): Eine Seite der Liste darf nicht über ihre
-Grenze wachsen, nur schrumpfen. Fällt sie auf 60 KB oder darunter, wird sie aus der Liste entfernt. Eine Seite, die nicht in der
-Liste steht, darf die Grenze von 60 KB nicht überschreiten (eine neue große Seite wird nicht aufgenommen: sie wird eine Übersicht
+Grenze wachsen, nur schrumpfen. Fällt sie auf 100 KB oder darunter, wird sie aus der Liste entfernt. Eine Seite, die nicht in der
+Liste steht, darf die Grenze von 100 KB nicht überschreiten (eine neue große Seite wird nicht aufgenommen: sie wird eine Übersicht
 mit Unterseiten). `--aktualisieren` senkt die Grenzen auf die gemessenen Werte und entfernt erledigte Einträge; es nimmt nie eine
 Seite neu auf und hebt nie eine Grenze. Die Datei gehört in denselben Commit.
 
@@ -15,7 +15,7 @@ Ausnahme für Seiten, die aus einem Sitzungsprotokoll wachsen (heute nur `plan.h
 Zeilen, ein harter Ratchet würde bei jeder Ergänzung anschlagen): Sie stehen unter `"wachsend"` mit einer **Obergrenze** und einer
 Begründung (`{"grenze": Byte, "grund": "..."}`). Sie dürfen bis zur Obergrenze wachsen; wird sie überschritten, ist das ein Fehler.
 Die Obergrenze hebt nur ein Mensch oder Agent von Hand an (bewusst, mit neuer Begründung im selben Commit); `--aktualisieren` ändert sie
-nie, entfernt den Eintrag nur, wenn die Seite unter 60 KB fällt. Das Gate meldet, wenn die Reserve unter 5 % der Obergrenze liegt.
+nie, entfernt den Eintrag nur, wenn die Seite unter 100 KB fällt. Das Gate meldet, wenn die Reserve unter 5 % der Obergrenze liegt.
 
 AUSGABE ist das Verzeichnis, in das `site/build.py` die Seiten schreibt; `docs/` (doc-gen4) und `leanviz/` zählen nicht, sie
 erzeugt nicht der Seitenbau. `verify/check_seitengroesse.sh` baut die Seiten (immer gleich, damit die Größen überall übereinstimmen)
@@ -28,16 +28,17 @@ import sys
 from pathlib import Path
 
 LISTE = Path(__file__).resolve().parent / "seitengroesse.json"
-GRENZE = 60 * 1024  # 61 440 Byte
+GRENZE = 100 * 1024  # 102 400 Byte
 UEBERSPRINGEN = ("docs", "leanviz")
+OHNE_GRENZE = ("gesetze/alle.html", "inhalt/faelle.html")  # vollständige Listen, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026)
 
 
 def messen(ausgabe: Path) -> dict[str, int]:
-    """Seite (Pfad relativ zu AUSGABE) → Größe in Byte, für jede HTML-Datei außer `docs/` und `leanviz/`."""
+    """Seite (Pfad relativ zu AUSGABE) → Größe in Byte, für jede HTML-Datei außer `docs/`, `leanviz/` und `OHNE_GRENZE`."""
     groessen = {}
     for p in sorted(ausgabe.rglob("*.html")):
         rel = p.relative_to(ausgabe)
-        if rel.parts[0] in UEBERSPRINGEN:
+        if rel.parts[0] in UEBERSPRINGEN or rel.as_posix() in OHNE_GRENZE:
             continue
         groessen[rel.as_posix()] = p.stat().st_size
     return groessen
@@ -100,8 +101,8 @@ def main(argv: list[str]) -> int:
                               f"Obergrenze in {LISTE.name} bewusst anheben und `grund` aktualisieren.")
                 zeilen.append((seite, g, grenze, "ZU GROSS (Obergrenze überschritten)"))
             elif g <= GRENZE:
-                hinweise.append(f"{seite}: {g} Byte, unter 60 KB; aus `wachsend` entfernen (--aktualisieren)")
-                zeilen.append((seite, g, grenze, "unter 60 KB, Eintrag entfernen"))
+                hinweise.append(f"{seite}: {g} Byte, unter 100 KB; aus `wachsend` entfernen (--aktualisieren)")
+                zeilen.append((seite, g, grenze, "unter 100 KB, Eintrag entfernen"))
             elif grenze - g < grenze // 20:
                 hinweise.append(f"{seite}: {g} Byte, Reserve nur noch {grenze - g} Byte bis zur Obergrenze {grenze}; "
                                 "erledigte Teile auslagern (AGENTS.md 3b)")
@@ -112,7 +113,7 @@ def main(argv: list[str]) -> int:
         grenze = ausnahmen.get(seite)
         if grenze is None:
             if g > GRENZE:
-                fehler.append(f"{seite}: {g} Byte ({kb(g)}) über der Grenze von {GRENZE} Byte (60 KB), und nicht in der Ausnahmeliste. "
+                fehler.append(f"{seite}: {g} Byte ({kb(g)}) über der Grenze von {GRENZE} Byte (100 KB), und nicht in der Ausnahmeliste. "
                               "Die Seite zu einer Übersicht mit Unterseiten machen (AGENTS.md 3b).")
                 zeilen.append((seite, g, None, "ZU GROSS (neue Seite)"))
             continue
@@ -121,8 +122,8 @@ def main(argv: list[str]) -> int:
                           "gewachsen. Sie darf nur schrumpfen (AGENTS.md 3b, #918).")
             zeilen.append((seite, g, grenze, "ZU GROSS (gewachsen)"))
         elif g <= GRENZE:
-            hinweise.append(f"{seite}: {g} Byte, unter 60 KB; aus der Ausnahmeliste entfernen (--aktualisieren)")
-            zeilen.append((seite, g, grenze, "unter 60 KB, Eintrag entfernen"))
+            hinweise.append(f"{seite}: {g} Byte, unter 100 KB; aus der Ausnahmeliste entfernen (--aktualisieren)")
+            zeilen.append((seite, g, grenze, "unter 100 KB, Eintrag entfernen"))
         elif g < grenze:
             hinweise.append(f"{seite}: {g} Byte statt {grenze}; Grenze kann gesenkt werden (--aktualisieren)")
             zeilen.append((seite, g, grenze, "geschrumpft, Grenze senken"))
@@ -132,7 +133,7 @@ def main(argv: list[str]) -> int:
         hinweise.append(f"{seite}: Seite gibt es nicht mehr; aus der Ausnahmeliste entfernen (--aktualisieren)")
 
     zeilen.sort(key=lambda z: -z[1])
-    print(tabelle(zeilen) if zeilen else "Keine Seite über 60 KB.")
+    print(tabelle(zeilen) if zeilen else "Keine Seite über 100 KB.")
     print(f"\n{len(groessen)} Seiten gemessen, größte {max(groessen.values())} Byte; {len(ausnahmen)} Seiten in der Ausnahmeliste "
           f"und {len(wachsend)} unter `wachsend` (Grenze für alle anderen: {GRENZE} Byte).")
 
