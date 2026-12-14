@@ -56,4 +56,50 @@
 <p class="annahme">Eine Enthaltung zählt hier wie eine nicht abgegebene Stimme; ausdrücklich sagt das Gesetz dazu nichts. Vorausgesetzt ist, dass alle Gelegenheit zur Äußerung hatten (§ 24 Abs 1).</p>
 </div>
 </section>
+<section class="abstimmung" id="einkommensteuer" data-reiter="Einkommen: Steuerstufen">
+<div class="gesetz">
+<h2>Wie viel Einkommensteuer fällt auf ein Jahreseinkommen an?</h2>
+<blockquote>„… für Einkommensteile über 36 458 Euro bis 70 365 Euro 40% …“ <cite>§ 33 Abs 1 EStG 1988</cite></blockquote>
+<blockquote>„Von dem sich nach Abs. 1 ergebenden Betrag sind Absetzbeträge … abzuziehen“ <cite>§ 33 Abs 2 EStG 1988</cite></blockquote>
+<div class="treppe" aria-hidden="true"><svg viewBox="0 0 400 172"><defs><pattern id="streif1" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4"></path></pattern><pattern id="streif2" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 4L1 6M0 0L5 5M4 -1L6 1"></path></pattern></defs><rect class="frei" x="51.3" y="102" width="27.0" height="52"></rect><rect class="frei" x="78.4" y="76" width="46.3" height="78"></rect><rect class="frei" x="124.7" y="50" width="108.5" height="104"></rect><rect class="frei" x="233.2" y="29.19999999999999" width="110.4" height="124.80000000000001"></rect><rect class="frei" x="343.5" y="24" width="48.5" height="130"></rect><text x="64.8" y="97" text-anchor="middle">20 %</text><text x="101.5" y="71" text-anchor="middle">30 %</text><text x="178.9" y="45" text-anchor="middle">40 %</text><text x="288.4" y="24.19999999999999" text-anchor="middle">48 %</text><text x="367.8" y="19" text-anchor="middle">50 %</text><text x="8" y="168" text-anchor="start">0</text><text x="104" y="168" text-anchor="middle">30 000</text><text x="200" y="168" text-anchor="middle">60 000</text><text x="296" y="168" text-anchor="middle">90 000</text><text x="392" y="168" text-anchor="end">120 000</text><rect class="s1" x="51.3" y="102" width="27.0" height="52"></rect><rect class="s2" x="78.4" y="76" width="46.3" height="78"></rect><rect class="s3" x="124.7" y="50" width="27.3" height="104"></rect><rect class="weg" x="51.3" y="102" width="27.0" height="52"></rect><rect class="weg" x="78.4" y="76" width="3.3" height="78"></rect><rect class="bonus" x="51.3" y="102" width="27.0" height="52"></rect><rect class="bonus" x="78.4" y="76" width="3.3" height="78"></rect><rect class="weg" x="81.7" y="76" width="5.3" height="78"></rect><rect class="absetz" x="81.7" y="76" width="5.3" height="78"></rect><path class="griff" d="M152.0 6V154"></path><circle class="griff" cx="152.0" cy="6" r="5"></circle></svg></div>
+<input type="range" min="0" max="120000" step="100" value="45000" aria-label="Zu versteuerndes Einkommen im Jahr" aria-valuetext="45 000 Euro">
+<label class="einkommen">Zu versteuerndes Einkommen 2026 <span><input type="number" min="0" max="120000" step="1" value="45000" inputmode="numeric"> Euro</span></label>
+<p class="anleitung">Den Strich ziehen oder den Betrag eintippen. Die gefüllte Fläche ist die Steuer. Gestreift ist, was die Absetzbeträge davon wegnehmen.</p>
+<p class="saetze"><span>Grenzsteuersatz im Tarif (der nächste Euro) <b>40 %</b></span><span>Durchschnitt im Tarif (vor Absetzbeträgen) <b>21,0 %</b></span></p>
+<ul class="abzug">
+<li class="tarif"><div>Steuer nach dem Tarif</div><output>9 447,20</output></li>
+<li class="bonus"><div><fieldset><legend>Kinder unter 18</legend><label><input type="radio" name="kinder" value="0">0</label><label><input type="radio" name="kinder" value="1" checked>1</label><label><input type="radio" name="kinder" value="2">2</label><label><input type="radio" name="kinder" value="3">3</label></fieldset><small>Familienbonus Plus</small></div><output>− 2 000,16</output></li>
+<li class="absetz"><div><label><input type="checkbox" name="allein"> alleinerziehend</label><small>Alleinerzieherabsetzbetrag</small></div><output>0,00</output></li>
+<li class="absetz"><div><label><input type="checkbox" name="arbeit" checked> angestellt</label><small>Verkehrsabsetzbetrag</small></div><output>− 496,00</output></li>
+<li class="summe"><div>Steuer</div><output>6 951,04</output></li>
+</ul>
+<p class="ergebnis" role="status"><b>6 951,04 Euro Steuer.</b> Die Absetzbeträge nehmen 2 496,16 Euro von der Steuer weg. Das Einkommen bleibt bei 45 000 Euro.</p>
+<p class="annahme">Das zu versteuernde Einkommen ist nicht der Bruttolohn: Sozialversicherung und Werbungskosten sind schon abgezogen, der begünstigte 13. und 14. Bezug zählt nicht dazu. Für die Kinder ist der ganze Familienbonus für zwölf Monate angenommen. Pendler, Pension, Kindermehrbetrag und Erstattungen sind nicht gerechnet. Keine Steuerberatung.</p>
+</div>
+<div class="beweis">
+<h2>Dieselbe Regel in Lean</h2>
+<!-- LEAN EStG/Tarif.lean#teil,steuerGenau -->
+<p>Jede Stufe besteuert nur ihren eigenen Teil des Einkommens. Eingesetzt (Einkommen in Cent, Steuer in Hundertstel Cent):</p>
+<ul class="probe">
+<li class="s1"><code>20 * 845300</code><span>20 % von 8 453 Euro</span></li>
+<li class="s2"><code>30 * 1446600</code><span>30 % von 14 466 Euro</span></li>
+<li class="s3"><code>40 * 854200</code><span>40 % von 8 542 Euro</span></li>
+<li class="s4 leer"><code>48 * 0</code><span>48 % ab 70 365 Euro</span></li>
+<li class="s5 leer"><code>50 * 0</code><span>50 % ab 104 859 Euro</span></li>
+</ul>
+<p>Danach kommen die Absetzbeträge. Nur der Familienbonus Plus (<code>fbp</code>) hört bei null auf:</p>
+<!-- LEAN EStG/Absetzbetraege.lean#steuerNachAbsetzbetraegen -->
+<div class="highlight beispiel"><pre><b class="k">example</b> : steuerNachAbsetzbetraegen
+  (steuerGenau tarif2026 4500000 / 100)
+  (1 * fbpJahrCent false)
+  (verkehrsabsetzbetragCent betraege2026
+    true false 4500000)
+  = 695104 := <b class="k">by</b> decide</pre></div>
+<p class="womit">Lean rechnet diesen einen Fall aus.</p>
+<h2>Und ein Beweis für alle Fälle</h2>
+<!-- LEAN EStG/Tarif.lean#mehr_brutto_mehr_netto -->
+<p>Mehr Einkommen heißt nie weniger netto. Wer in eine höhere Stufe kommt, zahlt den höheren Satz nur für den Teil darüber.</p>
+<p class="annahme">Bewiesen ist das für den Tarif ohne Absetzbeträge und ohne die Rundung auf volle Euro (§ 39 Abs 3); mit ihr kann ein Cent mehr Einkommen 99 Cent kosten. Über einer Million Euro gilt bis 2029 ein Satz von 55 %.</p>
+</div>
+</section>
 </div>
