@@ -64807,6 +64807,62 @@
         "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40258385",
+      "hash": "sha256:b0356cb4fc6fd5737fb8088944254e4cce9a29a04b9f74266c6995ccae5e5e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean"
+      ],
+      "notiz": "nur als Gegenüberstellung zu VereinsR 2001 Rz 106, 108 und 115 zitiert"
+    },
+    {
+      "kurz": "LVO",
+      "gesetzesnummer": "10004804",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40261129",
+      "hash": "sha256:144e27ff61514afcde45f3731d0aff1adef664dc6cc501c7018ab96f9c329558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean"
+      ],
+      "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 77 zitiert"
+    },
+    {
+      "kurz": "LVO",
+      "gesetzesnummer": "10004804",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40261130",
+      "hash": "sha256:f074f3df6cdca2691c41170ba1be151f828043dff4845faaa2dd7705951a2039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean"
+      ],
+      "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 58 und 90a zitiert"
+    },
+    {
+      "kurz": "LVO",
+      "gesetzesnummer": "10004804",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261133",
+      "hash": "sha256:09b1008d4f43675e95e9ea2bc9ad5ad52c32389c36dad5b9745fa3972e0a7be4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean"
+      ],
+      "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 90a zitiert"
     }
   ],
   "judikatur": [

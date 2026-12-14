@@ -51,6 +51,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** EStR 2000 Rz 4102 und 4139k (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitte 11.1.1 und 11.2.3.2, Kapitelfassung ab 21. 4. 2026; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/estr-2000/rz-4102` und `bmf-findok/estr-2000/rz-4139k`; Quelle: Bundesministerium für Finanzen, Findok):
+* **EStR 2000 Rz 4102:** „Die Umsatzgrenze bezieht sich auf den Vorjahresumsatz des betreffenden Betriebes. Dieser Vorjahresumsatz darf nicht mehr als 420.000 Euro (bis 2024 220.000 Euro, im Jahr 2025 320.000 Euro) betragen.“ Verhältnis zum modellierten Gesetz (§ 17 Abs 2 Z 2 EStG 1988, `NOR40279889`): **deckt** die ab der Veranlagung 2026 geltende Umsatzgrenze von 420 000 Euro und **ergänzt** die Aufschlüsselung des maßgeblichen Umsatzes nach § 125 BAO (im Modell Eingabe).
+* **EStR 2000 Rz 4139k:** „Für Veranlagungsjahre ab 2025 gilt: Die pauschalen Betriebsausgaben betragen 45% der Betriebseinnahmen ohne Umsatzsteuer, höchstens aber 24.750 Euro. Abweichend davon betragen die pauschalen Betriebsausgaben bei einem Dienstleistungsbetrieb (Rz 4139l) 20% der Betriebseinnahmen, höchstens aber 11.000 Euro. Die Höchstbeträge beziehen sich auf den jeweiligen Betrieb.“ Und: „Für Veranlagungsjahre ab 2025 ergibt sich der Grenzbetrag aus der Anwendung des Pauschalsatzes auf die Kleinunternehmergrenze von 55.000 Euro.“ Verhältnis zum modellierten Gesetz (§ 17 Abs 3a Z 4 EStG 1988, `NOR40279889`): **deckt** Pauschalsätze und Höchstbeträge samt ihrer Herleitung aus 55 000 Euro (`deckel_bei_kleinunternehmergrenze`) und **ergänzt** die betriebsbezogene Zuordnung bei mehreren Betrieben.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 gelesen).

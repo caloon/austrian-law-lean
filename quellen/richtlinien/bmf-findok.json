@@ -37,6 +37,114 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-3711",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "3711",
+      "kapitel": "9.1.1.3 Grundfreibetrag"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-13",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "bb44a080-ab67-4333-b70c-5744f74f38b6"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=bb44a080-ab67-4333-b70c-5744f74f38b6#RZ_3711",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:29513be0c6307f6cc1e6ed50b42999d082dc3816344aa3fa11d01799ba6374da",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Tätigt der Steuerpflichtige keine Investitionen, steht ihm jedenfalls ein Grundfreibetrag in Höhe von 15% (vor 1.1.2022 beginnende Wirtschaftsjahre: 13%) des Gewinnes, höchstens aber in Höhe von 15% (vor 1.1.2022 beginnende Wirtschaftsjahre: 13%) von 33.000 Euro (vor 1.1.2024 beginnende Wirtschaftsjahre: 30.000 Euro) zu. Der Grundfreibetrag kann daher höchstens 4.950 Euro (vor 1.1.2024 beginnende Wirtschaftsjahre: 4.500 Euro; vor 1.1.2022 beginnende Wirtschaftsjahre: 3.900 Euro) betragen. Bei zwei oder mehreren betrieblichen Einkunftsquellen kann der Steuerpflichtige den Grundfreibetrag den einzelnen Betrieben (einschließlich Mitunternehmeranteilen) zuordnen, maximal jedoch in Höhe von 15% (vor 1.1.2022 beginnende Wirtschaftsjahre: 13%) des Gewinnes der jeweiligen betrieblichen Einkunftsquelle. Der Grundfreibetrag steht dem Steuerpflichtigen pro Veranlagungsjahr nur einmal zu. Enden in einem Veranlagungsjahr mehrere Wirtschaftsjahre (zB ein abweichendes Wirtschaftsjahr und ein Rumpfwirtschaftsjahr) mit einerseits positivem und andererseits negativem Ergebnis, sind diese zu saldieren. Dies gilt analog dazu auch für jene Fälle, in denen mehrere Wirtschaftsjahre zu positiven Ergebnissen in einem Veranlagungsjahr führen. Bei Mitunternehmerschaften steht der Grundfreibetrag entsprechend dem Gewinnanteil zu; soweit einzelne Mitunternehmer andere betriebliche Einkunftsquellen besitzen, kann sich daraus ebenfalls nur ein Grundfreibetrag von insgesamt höchstens 4.950 Euro (vor 1.1.2024 beginnende Wirtschaftsjahre: 4.500 Euro; vor 1.1.2022 beginnende Wirtschaftsjahre: 3.900 Euro) pro Person und Veranlagungsjahr ergeben.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Gewinnermittlung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-4102",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "4102",
+      "kapitel": "11.1.1 Pauschalierungsvoraussetzungen"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "453c8a1b-7eb7-47c9-84b2-f48962650906"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=453c8a1b-7eb7-47c9-84b2-f48962650906#RZ_4102",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:52d62bb29aa73c8d78c4a2e3ca6a0586d59c8354404d9823b6ed9cc6bb3046d3",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Basispauschalierung darf nur innerhalb der gesetzlichen Umsatzgrenze vorgenommen werden. Die Umsatzgrenze bezieht sich auf den Vorjahresumsatz des betreffenden Betriebes. Dieser Vorjahresumsatz darf nicht mehr als 420.000 Euro (bis 2024 220.000 Euro, im Jahr 2025 320.000 Euro) betragen. Maßgeblich ist der in § 125 BAO umschriebene Umsatz, also Umsätze aus Lieferungen und sonstigen Leistungen + Umsätze aus nicht steuerbaren Auslandsumsätzen + Umsätze aus Eigenverbrauch - Umsätze gemäß § 6 Abs. 1 Z 8 und 9 UStG 1994 (zB Umsätze im Geschäft mit Geldforderungen und Wertpapieren, Umsätze aus dem Verkauf von Grundstücken im Sinne des Grunderwerbsteuergesetzes; in diesem Sinne sind auch Entschädigungen für Bodenwertminderungen auszuscheiden), außer wenn sie unmittelbar dem Betriebszweck oder dem Zweck des wirtschaftlichen Geschäftsbetriebes dienen - Umsätze gemäß § 10 Abs. 2 Z 4 UStG 1994 (Umsätze aus der Vermietung oder Verpachtung von Grund und Boden und Gebäuden), außer wenn sie unmittelbar dem Betriebszweck oder dem Zweck des wirtschaftlichen Geschäftsbetriebes dienen - Umsätze aus Geschäftsveräußerungen iSd § 4 Abs. 7 UStG 1994 (Veräußerung eines Unternehmens oder eines in der Gliederung eines Unternehmens gesondert geführten Betriebes im Ganzen) - Umsätze aus Entschädigungen (§ 32 Abs. 1 Z 1 EStG 1988) und aus besonderen Waldnutzungen",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Pauschalierung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-4139k",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "4139k",
+      "kapitel": "11.2.3.2 Betriebsausgaben"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "7e49571f-7316-4f9f-859c-c6477ee6bcbb"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7e49571f-7316-4f9f-859c-c6477ee6bcbb#RZ_4139k",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:9a9086f6acad15e4c5382395ff444e294166f7780fb3d18f53fbabba4d96d3e2",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Betriebsausgabenpauschale - Rechtslage ab der Veranlagung 2021: Für die Veranlagungsjahre 2021 bis 2024 gilt: Die pauschalen Betriebsausgaben betragen 45% der Betriebseinnahmen ohne Umsatzsteuer (Rz 4139g), höchstens aber 18.900 Euro. Abweichend davon betragen die pauschalen Betriebsausgaben bei einem Dienstleistungsbetrieb (Rz 4139l) 20% der Betriebseinnahmen, höchstens aber 8.400 Euro. Die Höchstbeträge beziehen sich auf den jeweiligen Betrieb. Für Veranlagungsjahre ab 2025 gilt: Die pauschalen Betriebsausgaben betragen 45% der Betriebseinnahmen ohne Umsatzsteuer, höchstens aber 24.750 Euro. Abweichend davon betragen die pauschalen Betriebsausgaben bei einem Dienstleistungsbetrieb (Rz 4139l) 20% der Betriebseinnahmen, höchstens aber 11.000 Euro. Die Höchstbeträge beziehen sich auf den jeweiligen Betrieb. Die Deckelung bewirkt, dass das Pauschale - ungeachtet der Höhe der Betriebseinnahmen - immer nur bis zu jenem Betrag wirkt, der sich durch Anwendung des Pauschalsatzes auf den für die Z 1 maßgebenden höchsten Grenzbetrag ergibt. In den Veranlagungsjahren 2021 bis 2024 kann die Pauschalierung bei Maßgeblichkeit eines Umsatzsteuersatzes von 20% (unter Herausrechnung der Umsatzsteuer) bis zu einem Einnahmenbetrag von 42.000 Euro Anwendung finden. Der Deckel ergibt sich durch Anwendung des Pauschalsatzes von 45% bzw. 20% auf diesen Wert und beträgt sohin 18.900 Euro bzw. 8.400 Euro. Sollten höhere Betriebseinnahmen erzielt werden, greift insoweit das Pauschale nicht mehr. Für Veranlagungsjahre ab 2025 ergibt sich der Grenzbetrag aus der Anwendung des Pauschalsatzes auf die Kleinunternehmergrenze von 55.000 Euro.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Pauschalierung.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-6103e",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -72,6 +180,42 @@
       "AustrianLawLean/EStG/Wertpapiere.lean",
       "AustrianLawLean/Faelle/Wertpapierdepot.lean",
       "AustrianLawLean/Fragen/VerwaltungspraxisWertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6178ab",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6178ab",
+      "kapitel": "20.2.3a.2.2.2 Einkünfteermittlung"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "e6417379-aaba-4679-b183-5dd0d7fb936e"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=e6417379-aaba-4679-b183-5dd0d7fb936e#RZ_6178ab",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:2e78089357f3758ef3b3b33c15c4f23963d1ce70531a24834a88bd1e483e6fdc",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Gemäß § 27b Abs. 3 Z 2 zweiter Satz EStG 1988 stellt der Tausch einer Kryptowährung gegen eine andere Kryptowährung keine Realisierung dar. In diesem Fall sind die Anschaffungskosten der eingetauschten Kryptowährung auf die erhaltene Kryptowährung zu übertragen; die gesamte Wertsteigerung wird dadurch erst im Rahmen einer späteren Realisierung der erhaltenen Kryptowährung erfasst. Dies gilt jedoch nur, soweit sowohl die hingegebene als auch die erhaltene Kryptowährung die Voraussetzungen des § 27b Abs. 4 EStG 1988 erfüllen. Somit führt etwa der Eintausch einer Kryptowährung gegen einen Non Fungible Token (siehe dazu Rz 6178d) oder ein anderes Krypto-Asset, das keine Kryptowährung im Sinne des § 27b Abs. 4 EStG 1988 darstellt, zu einer steuerpflichtigen Realisierung. Sogenannte \"Token-Merge\"-Vorgänge, bei denen zwei oder mehr Token zu einem einzigen Token zusammengeführt werden, um zB Effizienzsteigerungen zu erzielen, den Nutzen bzw. den Wert der Token zu erhöhen oder die Governance des Tokens zu verbessern, können ebenfalls als Tausch einer Kryptowährung in eine andere Kryptowährung qualifiziert werden. Dies gilt unabhängig davon, ob dem Steuerpflichtigen ein Wahlrecht hinsichtlich der Umwandlung eingeräumt wird und ob bare Zuzahlungen geleistet werden; soweit Zuzahlungen vorliegen, kommt die Ausnahmebestimmung allerdings nicht zur Anwendung. Weiters ist auch in diesem Fall für die Anwendbarkeit der Ausnahmebestimmung notwendig, dass sowohl die hingegebene als auch die erhaltene Kryptowährung die Voraussetzungen des § 27b Abs. 4 EStG 1988 erfüllen. Die Steuerneutralität des Tausches einer Kryptowährung gegen eine andere Kryptowährung gilt auch im Betriebsvermögen (siehe dazu Rz 803b).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Krypto.lean"
     ]
   },
   {
@@ -180,6 +324,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Verlustausgleich.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6443a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6443a",
+      "kapitel": "21.2.3.1 Beschleunigte AfA"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-04-21",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "f7ae2959-5b74-46e1-b5f4-295eb91f7da3"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=f7ae2959-5b74-46e1-b5f4-295eb91f7da3#RZ_6443a",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:6cc024093a92cfb658d553bd28e24739e6a7adea2d819f666c4d6d8477623b8d",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für Gebäude, die nach dem 30. Juni 2020 angeschafft oder hergestellt worden sind, kann eine beschleunigte AfA geltend gemacht werden (§ 16 Abs. 1 Z 8 lit. e EStG 1988 idF KonStG 2020). Für die Beurteilung des Herstellungszeitpunktes ist der Zeitpunkt der Fertigstellung maßgeblich, sodass für die Inanspruchnahme der beschleunigten AfA das Gebäude nach dem 30. Juni 2020 fertiggestellt worden sein muss. Im Jahr, in dem die AfA erstmalig zu berücksichtigen ist, beträgt die AfA von den Anschaffungs- oder Herstellungskosten höchstens das Dreifache des jeweiligen Prozentsatzes des § 16 Abs. 1 Z 8 lit. d EStG 1988 (4,5%), im darauffolgenden Jahr höchstens das Zweifache (3%). Die Grenzen des zulässigen AfA-Satzes von 4,5% können unterschritten werden, sodass ab dem Jahr der erstmaligen Berücksichtigung der AfA auch die einfache AfA zulässig ist. Die Regelung ermöglicht dem Steuerpflichtigen, den für ihn passenden beschleunigten Abschreibungssatz für das Jahr der erstmaligen Geltendmachung der beschleunigten AfA zu wählen. Auch im darauffolgenden Jahr kann der AfA-Satz grundsätzlich frei gewählt werden, dieser darf jedoch nicht höher sein als der AfA-Satz im Jahr der erstmaligen Geltendmachung der AfA und nicht niedriger als der einfache AfA-Satz. Beispiel: Anschaffung eines Gebäudes im Jahr 2021, Anschaffungskosten 500.000 Euro, AfA-Satz gemäß § 16 Abs. 1 Z 8 lit. d EStG 1988: 1,5%. Die beschleunigte AfA soll voll ausgenützt werden. Beschleunigte AfA 2021: 500.000 x 4,5% = 22.500 Beschleunigte AfA 2022: 500.000 x 3% = 15.000 AfA ab 2023: 500.000 x 1,5% = 7.500",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Vermietung.lean"
     ]
   },
   {
@@ -475,6 +655,42 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-684",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "684",
+      "kapitel": "4.4.5 Durchlaufende Posten"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2013-06-05",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "714ad7f0-66bc-4841-be20-4b0057c5e403"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=714ad7f0-66bc-4841-be20-4b0057c5e403#RZ_684",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:a7655f5dacbfbcb7a01e14da2fba75a0e20c6030f65ffd3df1dc68bfb94601c9",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Durchlaufende Posten sind ertragsteuerlich unbeachtlich. Beispiele: Gerichtsgebühren, Stempelkosten, Vollzugskosten oder Fremdgelder eines Rechtsanwalts, auch dann wenn sie nicht gesondert verwahrt werden, Einnahmen eines Hausverwalters für den Hauseigentümer.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Gewinnermittlung.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-7751",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -691,6 +907,42 @@
     ]
   },
   {
+    "id": "bmf-findok/gebr-2025/rz-536",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "GebR 2025",
+    "titel": "Gebührenrichtlinien 2025",
+    "stelle": {
+      "rz": "536",
+      "kapitel": "10.8.2. Höhe der Gebühr und Pauschalbeträge"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2025-04-17",
+      "gz": "2025-0.288.445",
+      "in_findok_seit": "2025-04-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-04-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "f9076c6f-7469-4690-a17b-afefc00f0014",
+      "segment": "a3e54c32-2858-44c3-b4d1-b3d55c1d6ae5"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a3e54c32-2858-44c3-b4d1-b3d55c1d6ae5#RZ_536",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:0d4339ae0594d7603bd698caf8fe6879f4d3937fff378a924b726685f5633b96",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Reisepässe § 14 TP 9 Abs. 1 GebG Pauschalbetrag ab 1. Dezember 2023 Z 1 gewöhnlicher Reisepass, Fremdenpass, Konventionsreisepass 75,90 Euro 59,10 Euro Z 2 Reisepass gemäß § 17 Abs. 2 erster Satz Passgesetz 1992 (Expresspass) 100 Euro 85,07 Euro Z 2a Reisepass gemäß § 17 Abs. 2 zweiter Satz Passgesetz 1992 (Ein-Tages-Expresspass) 220 Euro 205,07 Euro Z 3 Reisepass für Minderjährige ohne Papillarlinienabdrücke gemäß § 8 Abs. 5 Passgesetz 1992 30 Euro 30 Euro Z 4 Reisepass für Minderjährige ohne Papillarlinienabdrücke gemäß § 8 Abs. 5 in Verbindung mit § 17 Abs. 2 erster Satz Passgesetz 1992 (Expresspass) 45 Euro 45 Euro Z 4a Reisepass für Minderjährige ohne Papillarlinienabdrücke gemäß § 8 Abs. 5 in Verbindung mit § 17 Abs. 2 zweiter Satz Passgesetz 1992 (Ein-Tages-Expresspass) 165 Euro 165 Euro Z 5 Erweiterung des Geltungsbereiches 66 Euro 34,50 Euro Z 7 sonstige über Antrag erfolgte Änderungen oder Ergänzungen, ohne Rücksicht auf deren Anzahl 28,50 Euro - Z 8 Ausstellung eines Identitätsausweises 61,50 Euro 30,50 Euro Passersätze § 14 TP 9 Abs. 2 GebG Z 1 Personalausweis 61,50 Euro 40,13 Euro Z 1a Personalausweis für eine Person, die bei der Antragstellung das 16. Lebensjahr noch nicht vollendet hat 26,30 Euro 26,30 Euro Z 2 sonstiger Passersatz (zB Grenzkarte, Ausflugsschein) lit. a Bewilligung zum einmaligen Grenzübertritt 1,10 Euro 1,10 Euro lit. b Bewilligung zum mehrmaligen Grenzübertritt bei einer Gültigkeitsdauer bis zu einem halben Jahr 2,30 Euro 2,30 Euro bei einer Gültigkeitsdauer von mehr als einem halben Jahr 3,50 Euro 3,50 Euro lit. c Bewilligung zum mehrmaligen Grenzübertritt im Ausflugsverkehr für mehrere Personen (Sammelausflugsschein) je Person 2 Euro 2 Euro",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/GebG/Reisedokumente.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/invfr-2018/rz-149",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -760,6 +1012,186 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/EStG/Wertpapiere.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1419",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1419",
+      "kapitel": "C.2.2.9. Emissionsfreie Antriebsarten (§ 2 Abs. 1 Z 9 KfzStG 1992)"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "c65444d4-cfb3-404a-bc42-36f840b5d873"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=c65444d4-cfb3-404a-bc42-36f840b5d873#RZ_1419",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:12824694e905003b590035d64ea8a7ca25dfc2da3e575bf8888b1de2e842c0e9",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Mit Abgabenänderungsgesetz 2022, BGBl. I Nr. 108/2022 (Rechtslage seit 1. Jänner 2023), wurde die Befreiungsbestimmung in § 2 Abs. 1 Z 9 KfzStG 1992 inhaltlich an § 3 Abs. 1 Z 1 NoVAG 1991 idF BGBl. I Nr. 18/2021 angeglichen, wonach Kraftfahrzeuge von der Kraftfahrzeugsteuer befreit sind, die auf Grund ihres Antriebes (insbesondere Elektro- oder Wasserstoffantrieb) einen CO2-Emissionswert von 0 g/km aufweisen. Bis zum 31. Dezember 2022 wurden gemäß § 2 Abs. 1 Z 9 KfzStG 1992 Kraftfahrzeuge von der Kraftfahrzeugsteuer befreit, die ausschließlich mit einem Elektromotor angetrieben werden. Näheres zur Befreiung von der Kraftfahrzeugsteuer für Kraftfahrzeuge, die ausschließlich elektrisch angetrieben werden bzw. für Kraftfahrzeuge mit ausschließlich emissionsfreien Antriebsarten siehe Rz 100 bis 108.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1420",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1420",
+      "kapitel": "C.2.2.10. Hinterlegung von Zulassungsbescheinigung und Kennzeichentafeln (§ 2 Abs. 1 Z 10 KfzStG 1992)"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "c65444d4-cfb3-404a-bc42-36f840b5d873"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=c65444d4-cfb3-404a-bc42-36f840b5d873#RZ_1420",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:83edd1c6834af7ede90934cbf4a83174b0d998c59ebd6e7e61e2f3e8c4101b80",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Steuerfrei sind Kraftfahrzeuge, für welche die Zulassungsbescheinigung und die Kennzeichentafeln bei der Zulassungsbehörde für eine bestimmte Mindestdauer körperlich hinterlegt werden. Die Steuerbefreiung beginnt mit dem auf die Hinterlegung folgenden Tag und endet mit dem Tag, welcher der Wiederausfolgung vorangeht. Die erforderliche Hinterlegungsdauer beträgt bei Kraftfahrzeugen mit einem höchsten zulässigen Gesamtgewicht von mehr als 3,5 Tonnen mindestens 10 Tage, bei anderen Kraftfahrzeugen mindestens 45 Tage. Der Tag der Hinterlegung und der Tag der Wiederausfolgung werden nicht in die Frist einbezogen. Beispiel: Für ein Cabrio werden jedes Jahr vom 1. Oktober bis zum 30. April des Folgejahres die Zulassungsbescheinigung und die Kraftfahrzeug-Kennzeichen bei der Zulassungsbehörde hinterlegt und das Cabrio garagiert. Die Steuerbefreiung beginnt mit dem auf die Hinterlegung folgenden Tag (somit mit dem 2. Oktober) und endet mit dem der Wiederausfolgung vorangehenden Tag (somit mit dem 29. April). Für den Zeitraum von 30. April bis 1. Oktober besteht somit die Steuerpflicht.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1427",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1427",
+      "kapitel": "C.2.3. Kraftfahrzeuge mit Wechselkennzeichen (§ 2 Abs. 2 KfzStG 1992)"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-07-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "23e532cd-b5c9-4030-b97e-2ded1aa441d8"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=23e532cd-b5c9-4030-b97e-2ded1aa441d8#RZ_1427",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:7d4e3915f319a985b87bf5806f22d52a95e8197a436e5583063be5e860e7ffcf",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Wird Kraftfahrzeugen ein Wechselkennzeichen gemäß § 48 Abs. 2 KFG 1967 zugewiesen, so ist die Kraftfahrzeugsteuer nur für das Kraftfahrzeug zu entrichten, das der höchsten Steuer unterliegt. Kraftfahrzeuge, die gemäß § 2 Abs. 1 KfzStG 1992 steuerbefreit sind, sind dabei nicht zu berücksichtigen. Nähere Ausführungen zur Definition von Wechselkennzeichen siehe Rz 34.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/KfzStG/Berechnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-665",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "665",
+      "kapitel": "B.3.4.2. Tageszulassungen"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-07-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "20a60b92-60e0-489c-8c0b-24bb2c190351"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=20a60b92-60e0-489c-8c0b-24bb2c190351#RZ_665",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:7096fef01e9d28601d4ff4866319b1f0f8a608cea4ebf06f99287319ffeb3b9a",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bei Tageszulassungen handelt es sich um kurzfristige Zulassungen auf einen Fahrzeughändler (siehe Rz 432 ff). Im Unterschied zu einem Vorführkraftfahrzeug werden Kraftfahrzeuge mit einer Tageszulassung nicht auf Straßen des öffentlichen Verkehrs verwendet und dienen daher auch keinem Vorführzweck. Die Zulassung auf den Fahrzeughändler darf nicht länger als drei Monate dauern. Wird dieser Zeitraum überschritten, entsteht die Pflicht zur Leistung der Normverbrauchsabgabe gemäß § 1 Z 3 NoVAG 1991 mit dem Tag der Überschreitung.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/NoVAG/Abgabe.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-926",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "926",
+      "kapitel": "B.6.1.7. Wertänderungen des Tarifs (§ 6 Abs. 7 NoVAG 1991)"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "564698e0-b715-4d4c-bd19-f1bcaa258d08"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=564698e0-b715-4d4c-bd19-f1bcaa258d08#RZ_926",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:a03f3dd9918a5836a4b38148b37336b440ff5277d1b88bbf8bb8fceb4c64dfba",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Beginnend mit 1. Jänner 2022 und letztmalig mit 1. Jänner 2024 werden bei Personen und Kombinationskraftwagen (Klasse M1), der CO2-Abzugsposten, der Malusgrenzwert, der Malusbetrag und der Höchststeuersatz, wie in der folgenden Tabelle dargestellt, abgeändert: ab 1. Juli 2021 ab 1. Jänner 2022 ab 1. Jänner 2023 ab 1. Jänner 2024 CO2-Abzugsbetrag 112 g/km 107 g/km 102 g/km 97 g/km Malus-Grenzwert 200 g/km 185 g/km 170 g/km 155 g/km Malusbetrag 50 Euro 60 Euro 70 Euro 80 Euro Höchststeuersatz 50% 60% 70% 80%",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/NoVAG/Tarif.lean"
     ]
   },
   {
@@ -904,6 +1336,114 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lrl-2012/rz-58",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LRL 2012",
+    "titel": "Liebhabereirichtlinien 2012",
+    "stelle": {
+      "rz": "58",
+      "kapitel": "3.8. Entgeltliche Gebäudeüberlassung (§ 2 Abs. 3 LVO)"
+    },
+    "fassung": {
+      "nr": 4,
+      "gilt_ab": "2025-06-24",
+      "gz": "2025-0.445.567",
+      "in_findok_seit": "2025-07-08"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-06-24",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "33c9a152-e47a-4a4a-ab4e-b6b22724c7a3",
+      "segment": "099c4aaa-60c1-451c-8f22-9d3fd496858f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=099c4aaa-60c1-451c-8f22-9d3fd496858f#RZ_58",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:5d7d0927ea6a9514779c3ad68e69b1c5e819b9fbf831668e8c3da6a55cbdd5f1",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Unter § 2 Abs. 3 LVO fällt jede (unmittelbare oder mittelbare) Überlassung von Gebäuden, die nicht unter § 1 Abs. 2 Z 3 LVO fällt (Rz 77 ff). Im Hinblick auf die ähnlich gelagerten, eher starren Einnahmen-Ausgaben-Strukturen ist § 2 Abs. 3 LVO analog auch auf die entgeltliche Überlassung von Grund und Boden ohne darauf befindliche Gebäude (zB Parkplatz) anzuwenden.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Vermietung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lrl-2012/rz-77",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LRL 2012",
+    "titel": "Liebhabereirichtlinien 2012",
+    "stelle": {
+      "rz": "77",
+      "kapitel": "4.4.1. Einordnung und betroffene Wirtschaftsgüter"
+    },
+    "fassung": {
+      "nr": 4,
+      "gilt_ab": "2025-06-24",
+      "gz": "2025-0.445.567",
+      "in_findok_seit": "2025-07-08"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2012-01-01",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "33c9a152-e47a-4a4a-ab4e-b6b22724c7a3",
+      "segment": "f8ae8add-7d9f-45d2-b0ca-6f6b9f78b752"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=f8ae8add-7d9f-45d2-b0ca-6f6b9f78b752#RZ_77",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:8e5cc2656ac8b4e66a097665eac658b439ec99f9a90965ac607e1b79b78dcd8a",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Einordnung unter § 1 Abs. 2 Z 3 LVO erfolgt ausschließlich nach der Art des Wohnraumes. Die Anzahl der bewirtschafteten Objekte ist unmaßgeblich (dh. die Vermietung von zB zehn Eigentumswohnungen im gleichen Haus ist jedenfalls als Betätigung im Sinne des § 1 Abs. 2 Z 3 LVO anzusehen). Zum Umfang der Beurteilungseinheit siehe Rz 8 f. Unter Bewirtschaftung sind vor allem die Vermietung und Untervermietung zu verstehen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Vermietung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lrl-2012/rz-90a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LRL 2012",
+    "titel": "Liebhabereirichtlinien 2012",
+    "stelle": {
+      "rz": "90a",
+      "kapitel": "4.5.2. Betätigungen im Sinne des § 1 Abs. 2 Z 3 LVO"
+    },
+    "fassung": {
+      "nr": 4,
+      "gilt_ab": "2025-06-24",
+      "gz": "2025-0.445.567",
+      "in_findok_seit": "2025-07-08"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-06-24",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "33c9a152-e47a-4a4a-ab4e-b6b22724c7a3",
+      "segment": "d0b44460-9e03-4c00-a274-34a18f70b94f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=d0b44460-9e03-4c00-a274-34a18f70b94f#RZ_90a",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:7a84881f46c97e3a033fc7565d4df9f2d7476c5b8f39c16169a4afec82d5474c",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Beginnt die Betätigung iSd § 1 Abs. 2 Z 3 LVO nach dem 31.12.2023, oder fallen ab diesem Zeitpunkt bei späterem Betätigungsbeginn erstmalig Aufwendungen an, beträgt der absehbare Zeitraum 25 Jahre ab dem Beginn der entgeltlichen Überlassung bzw. 28 Jahre ab dem erstmaligen Anfallen der Aufwendungen (§ 8 Abs. 4 LVO idF BGBl. II Nr. 89/2024). Der absehbare Zeitraum von 25 bzw. 28 Jahren gilt auch in jenen Fällen, in denen die Liebhabereibeurteilung in Bezug auf das maßgebende Objekt infolge einer Änderung der Bewirtschaftung neuerlich anzustellen ist. Auch durch Übertragung der Einkunftsquelle kann ein neuer absehbarer Zeitraum zu laufen beginnen (vgl. Rz 22). Das Ausmaß des absehbaren Zeitraumes errechnet sich stichtagsbezogen. Beispiel 1: Im Hinblick auf die Vermietung einer Eigentumswohnung fallen am 11.2.2024 erstmals Ausgaben an. Die Vermietung beginnt am 1.11.2025. Der absehbare Zeitraum umfasst den Zeitraum 11.2.2024 bis 1.11.2050 (das sind 25 Jahre ab Beginn der Vermietung zuzüglich etwas mehr als 20 Monate für die vor der Vermietung liegende Phase). Beispiel 2: Im Rahmen der Sanierung einer Eigentumswohnung fallen am 11.2.2023 erstmals Aufwendungen an. Die Vermietung der Wohnung beginnt am 1.11.2024. Der absehbare Zeitraum umfasst den Zeitraum 11.2.2023 bis 1.11.2044 (das sind 20 Jahre ab Beginn der Vermietung zuzüglich etwas mehr als 20 Monate für die vor der Vermietung liegende Phase). Auch wenn die Vermietung nach dem 31.12.2023 begonnen hat, kommt der verlängerte Zeitraum von 25 Jahren nicht zur Anwendung, weil die Aufwendungen bereits am 11.2.2023 angefallen sind, sodass der absehbare Zeitraum mit diesem Datum und damit vor dem 31.12.2023 begonnen hat. Beispiel 3: Am 14.8.2015 wird eine Eigentumswohnung gänzlich fremdfinanziert erworben. Die Vermietung derselben beginnt am 1.11.2016. Das Darlehen wird am 16.5.2024 außerplanmäßig zur Gänze vorzeitig rückgezahlt. Der absehbare Zeitraum umfasst zu Beginn der Vermietung den Zeitraum 14.8.2015 bis 1.11.2036 (das sind 20 Jahre ab Beginn der Vermietung zuzüglich etwas mehr als 14 Monate für die vor der Vermietung liegende Phase). Die außerplanmäßige vorzeitige Tilgung des Darlehens mit 16.5.2024 ist in diesem Fall als eine Änderung der Bewirtschaftungsart zu qualifizieren (siehe Rz 97). Mit diesem Stichtag beginnt ein neuer absehbarer Zeitraum für die Liebhabereibeurteilung zu laufen. Der absehbare Zeitraum beginnt nach dem 31.12.2023 und umfasst somit den Zeitraum 16.5.2024 bis 16.5.2049 (25 Jahre). Der absehbare Zeitraum für die Liebhabereibeurteilung von Beginn der erstmaligen Vermietung bis zur Änderung der Bewirtschaftungsart erfährt keine Änderung. Die Rz 61 (Verlängerung des absehbaren Zeitraumes durch vorweggenommene Werbungskosten), Rz 62 (gesetzliche Einnahmenbeschränkungen) und Rz 66 (Betätigungsbeginn nach endgültiger Annahme von Liebhaberei) sind sinngemäß anzuwenden.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Vermietung.lean"
     ]
   },
   {
@@ -1159,6 +1699,42 @@
     ]
   },
   {
+    "id": "bmf-findok/lstr-2002/rz-912",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "912",
+      "kapitel": "13.2.1 Antragsveranlagung (§ 41 Abs. 2 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-04",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "d2bb7d3a-730d-4ef6-b964-9f5bc109ebb2"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=d2bb7d3a-730d-4ef6-b964-9f5bc109ebb2#RZ_912",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:980bee2ca058f1fa9422b32c9b88a3fc694484665745c1f4c8459b0782210534",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Antrag auf Veranlagung kann innerhalb von fünf Jahren ab dem Ende des Veranlagungszeitraumes gestellt werden. Die Frist für die Antragstellung ist eine unerstreckbare gesetzliche Frist. Der Antrag ist mit der Erklärung zur ArbeitnehmerInnenveranlagung zu stellen (§ 133 Abs. 2 BAO). Er führt zu keiner Bindung für spätere Jahre.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/Veranlagung.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/pv-erlass/rz-14",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -1375,6 +1951,150 @@
     ]
   },
   {
+    "id": "bmf-findok/stiftr-2009/rz-20",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "StiftR 2009",
+    "titel": "Stiftungsrichtlinien 2009",
+    "stelle": {
+      "rz": "20",
+      "kapitel": "2.1 Allgemeines"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2009-11-16",
+      "gz": "BMF-010200/0011-VI/6/2009",
+      "in_findok_seit": "2009-11-16"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2009-11-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "2eeb5749-69e6-45ae-9e64-b5b93e28aa4b",
+      "segment": "e07a30bc-6ab2-4b2c-bed6-0e21ae4431cb"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=e07a30bc-6ab2-4b2c-bed6-0e21ae4431cb#RZ_20",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e1264436cc198ac38171e5e53795d89d7db3b8eec8f7a2d3843a63b51ebdcb39",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Privatstiftungen sind als inländische eigentümerlose juristische Personen des privaten Rechts Körperschaftsteuersubjekte und Zurechnungssubjekte für die von ihnen erzielten Einkünfte (Trennungsprinzip), unabhängig davon, in welchem Ausmaß der Stifter bzw. die Begünstigten auf die Gebarung der Privatstiftung Einfluss nehmen, oder ob die Begünstigten einen stiftungserklärungsgemäß verankerten Rechtsanspruch auf Zuwendung der Stiftungseinkünfte haben.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/PSG/Privatstiftung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/stiftr-2009/rz-312",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "StiftR 2009",
+    "titel": "Stiftungsrichtlinien 2009",
+    "stelle": {
+      "rz": "312",
+      "kapitel": "11.2 Sachliche Steuerpflicht"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2009-11-16",
+      "gz": "BMF-010200/0011-VI/6/2009",
+      "in_findok_seit": "2009-11-16"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2009-11-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "2eeb5749-69e6-45ae-9e64-b5b93e28aa4b",
+      "segment": "06f29ace-7620-4fbb-84e7-901aad5e1a8c"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=06f29ace-7620-4fbb-84e7-901aad5e1a8c#RZ_312",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:b651cf658ef6baf215942a7cb86a4c40c68faf7bdf73dfc73265645f7567f5b3",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Besteuert wird die unentgeltliche Zuwendung. Da das StiftEG keine Definition des Begriffes \"Zuwendung\" enthält, ist davon auszugehen, dass damit jegliche Vermögensübertragung auf privatrechtliche Stiftungen bzw. vergleichbare Vermögensmassen gemeint ist. Die Vermögensübertragung muss nur faktisch erfolgt sein, ein Bereicherungswille ist nicht erforderlich. Das Schlagendwerden einer auflösenden Bedingung oder Befristung führt daher nicht zu einer Rückerstattung der StiftEG gemäß § 295a BAO. Ebensowenig verhindert eine mit der Vermögensübertragung verbundene auflösende Bedingung oder Befristung die Stiftungseingangsbesteuerung. Das Erlöschen von Leibrenten und von anderen vom Leben einer Person abhängigen Lasten löst keine Stiftungseingangssteuerpflicht aus.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/stiftr-2009/rz-317",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "StiftR 2009",
+    "titel": "Stiftungsrichtlinien 2009",
+    "stelle": {
+      "rz": "317",
+      "kapitel": "11.5 Bemessungsgrundlage"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2009-11-16",
+      "gz": "BMF-010200/0011-VI/6/2009",
+      "in_findok_seit": "2009-11-16"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2009-11-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "2eeb5749-69e6-45ae-9e64-b5b93e28aa4b",
+      "segment": "b912fd65-c5c6-40e5-9e3b-59b28e524c70"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b912fd65-c5c6-40e5-9e3b-59b28e524c70#RZ_317",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:3055cfc2b1e7786f6b1cda73d94a786eabc38a2b8811485eed41a81bedd10ba8",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Bemessungsgrundlage für die Stiftungseingangssteuer ist die Summe des der Steuerpflicht unterliegenden zugewendeten Vermögens abzüglich der damit in wirtschaftlicher Beziehung stehenden, mit übertragenen Schulden und Lasten. Erfolgt die Bewertung von inländischem land- und forstwirtschaftlichem Vermögen, inländischem Grundvermögen und inländischen Betriebsgrundstücken gemäß § 19 Abs. 2 ErbStG 1955 mit dem dreifachen Einheitswert, ist auch der Abzug von Schulden und Lasten, die in wirtschaftlicher Beziehung dazu stehen, nur bis zur Höhe des dreifachen Einheitswertes zulässig.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/stiftr-2009/rz-327",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "StiftR 2009",
+    "titel": "Stiftungsrichtlinien 2009",
+    "stelle": {
+      "rz": "327",
+      "kapitel": "11.6 Steuersatz"
+    },
+    "fassung": {
+      "nr": 1,
+      "gilt_ab": "2009-11-16",
+      "gz": "BMF-010200/0011-VI/6/2009",
+      "in_findok_seit": "2009-11-16"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2009-11-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "2eeb5749-69e6-45ae-9e64-b5b93e28aa4b",
+      "segment": "406fa15f-3f54-4a47-85e0-11c5f6d7bbfb"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=406fa15f-3f54-4a47-85e0-11c5f6d7bbfb#RZ_327",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:4e8cb32378f3067c68bb91a6adec1a918a91bf0e69b395429d3eacdac345059f",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Das StiftEG kennt zwei Steuersätze, die unabhängig davon zur Anwendung kommen, wer die Zuwendung tätigt, ob es sich um eine Zustiftung, Nachstiftung oder eine Zuwendung an eine Substiftung handelt. Der Steuersatz beträgt grundsätzlich 2,5 Prozent der Zuwendungen. Abweichend davon beträgt die Steuer 25 Prozent bei Zuwendungen, wenn die Stiftung oder vergleichbare Vermögensmasse nicht mit einer Privatstiftung nach dem Privatstiftungsgesetz vergleichbar ist oder sämtliche Dokumente in der jeweils geltenden Fassung, die die innere Organisation der Stiftung oder vergleichbaren Vermögensmasse, die Vermögensverwaltung oder die Vermögensverwendung betreffen (wie insbesondere Stiftungsurkunde, Stiftungszusatzurkunden und damit vergleichbare Unterlagen), nicht spätestens im Zeitpunkt der Fälligkeit der Stiftungseingangssteuer dem zuständigen Finanzamt offen gelegt worden sind oder mit dem Ansässigkeitsstaat der Stiftung oder vergleichbaren Vermögensmasse keine umfassende Amts- und Vollstreckungshilfe besteht.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/umgrstr-2002/rz-1055",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -1444,6 +2164,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/umgrstr-2002/rz-1737",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UmgrStR 2002",
+    "titel": "Umgründungssteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "1737",
+      "kapitel": "6.5.3.3. Behandlung von Zuzahlungen von Anteilsinhabern (§ 37 Abs. 4 UmgrStG)"
+    },
+    "fassung": {
+      "nr": 15,
+      "gilt_ab": "2025-12-16",
+      "gz": "2025-0.981.373",
+      "in_findok_seit": "2025-12-19"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-16",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "56dd42d9-2107-4824-9a82-93951e84b15a",
+      "segment": "7b58fd1d-4239-4d9b-8cbe-71a1978dc0e8"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=7b58fd1d-4239-4d9b-8cbe-71a1978dc0e8#RZ_1737",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:5f306b987439da77bcd264e913c8c428ffbd33691dc3ba290b42b68400145009",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Sollte es zu einem Tausch von nicht wertgleichen Anteilen kommen, kann die drohende Vermögensverschiebung durch Zuzahlungen an die sonst benachteiligten Anteilsinhaber vermieden werden. Im Gegensatz zu den gemäß § 2 Abs. 1 Z 3 SpaltG mit 10% des auf die gewährten Anteile entfallenden anteiligen Betrages des Nennkapitals beschränkten baren Zuzahlungen der beteiligten Körperschaften (Spitzenausgleich, siehe Rz 1734) sind Zuzahlungen von den Anteilsinhabern der an der Spaltung beteiligten Körperschaften, nach der genannten Vorschrift des SpaltG und des EU-UmgrG unbeschränkt zulässig. Für die Zuzahlungen von Anteilsinhabern sehen § 37 Abs. 2 und Abs. 4 UmgrStG vor, dass diese die Steuerneutralität des Anteilstausches nicht hindern, sofern sie nicht wesentlich sind. Eine Zuzahlung ist nicht wesentlich, solange sie ein Drittel des gemeinen Wertes, somit des Verkehrswertes, der vom Zuzahlungsempfänger erhaltenen Anteile nicht übersteigt. Die Zuzahlung selbst zählt nicht zur Bemessungsgrundlage für die \"Drittelgrenze\". Somit gilt für Zuzahlungen: Unterschreitet die Zuzahlung von Anteilsinhabern die \"Drittelgrenze\" und ist somit nicht wesentlich, bleibt zwar der Anteilstausch beim Zuzahlungsempfänger steuerneutral, nicht jedoch die Zuzahlung selbst. Diese ist beim Zuzahlungsempfänger als Veräußerungsentgelt nach den Grundsätzen des allgemeinen Steuerrechts bei Anteilen im Privatvermögen (gemäß § 27 EStG 1988) bzw. nach den allgemeinen steuerlichen Gewinnermittlungsvorschriften im Rahmen der betrieblichen Einkünfte steuerpflichtig. Für den Zahlenden der Zuzahlung stellt diese zusätzliche Anschaffungskosten der erhaltenen Anteile dar. Übersteigt die Zuzahlung die \"Drittelgrenze\" und ist somit wesentlich oder stammt die Zuzahlung unabhängig von ihrer Höhe von einem Dritten, der nicht Anteilsinhaber ist, fällt der Anteilstausch für den zahlenden und empfangenden Anteilsinhaber nicht unter Art. VI UmgrStG. Daher kommt § 37 Abs. 2 UmgrStG nicht zur Anwendung, es liegt insoweit ein unter den Tauschgrundsatz des § 6 Z 14 lit. a EStG 1988 fallender Veräußerungs- und Anschaffungsvorgang vor, als der Anteilstausch von einer verhältniswahrenden Spaltung abweicht (anteilige Tauschbesteuerung). Zu den Rechtsfolgen eines nicht unter Art. VI UmgrStG fallenden Anteilstausches siehe Rz 1806. Beispiel: Es gelten die Eingangsangaben des Beispiels aus Rz 1733a. Abweichend davon soll es jedoch zu einer entflechtenden (das ist die Extremform der nicht verhältniswahrenden) Aufspaltung dergestalt kommen, dass spaltungsplangemäß Gesellschafter A Alleingesellschafter der A-GmbH und die Y-GmbH Alleingesellschafter der B-GmbH wird. Unternehmensrechtlich wird mit Eintragung des Spaltungsbeschlusses in das Firmenbuch A Alleingesellschafter der A-GmbH und die Y-GmbH Alleingesellschafter der B-GmbH. Steuerrechtlich wird dieses Ergebnis in zwei Fiktionsschritten erreicht: Zunächst gilt gedanklich eine verhältniswahrende Spaltung wie im Beispiel aus Rz 1733a als durchgeführt. Die Anschaffungskosten der jeweils 50%-Beteiligungen des A und der Y-GmbH an den neu entstandenen Gesellschaften betragen für die A-GmbH je 20 und für die B-GmbH je 30 (1. Fiktionsschritt). Eine juristische Sekunde später gilt ein Anteilstausch zwischen den Gesellschaftern A und der Y-GmbH als bewirkt, der zum spaltungsplangemäßen Beteiligungsstand führt (2. Fiktionsschritt). Bei diesem fiktiven Tausch überträgt der A seinen 50%-Anteil in Höhe von 300 (das sind 50% des Verkehrswertes der B-GmbH) an der B-GmbH auf die Y-GmbH und erhält von der Y-GmbH einen 50%-Anteil an der A-GmbH in Höhe von 200 (das sind 50% des Verkehrswertes der A-GmbH). Da der Anteilstausch somit nicht wertgleich erfolgt, steht A eine Zuzahlung bzw. Ausgleichszahlung in Höhe von 100 von der Y-GmbH zu. Nach Leistung der Ausgleichszahlung ergeben sich folgende Wertverhältnisse: Zurechnung an Gesellschafter: A Y-GmbH Verkehrswert A-GmbH 400 Verkehrswert B-GmbH 600 Ausgleichszahlung + 100 - 100 erhaltener Gesamtwert 500 500 Die Zuzahlung ändert nach § 37 Abs. 4 UmgrStG nur dann nichts an der Steuerneutralität des Anteilstausches, wenn sie ein Drittel des erhaltenen (Tausch-)Wertes des Anteils des Zuzahlungsempfängers (A erhält einen Wert von 200 an der A-GmbH) nicht übersteigt. Ein Drittel von 200 sind 66,66. Somit ist die Zuzahlung darin nicht gedeckt. Für beide Gesellschafter ergibt sich ein steuerwirksamer Anteilstausch nach § 6 Z 14 lit. a EStG 1988. A hat einen Überschuss im Sinne des § 27 EStG 1988 in Höhe von 270 (gemeiner Wert des hingegebenen Anteils von 300 abzüglich dessen Anschaffungskosten in Höhe von 30) zu versteuern. Die Anschaffungskosten des eingetauschten 50%-Anteiles an der A-GmbH betragen nunmehr 300. Da die eigenen Anschaffungskosten des 50%-Anteils des A an der A-GmbH 20 betragen, ergeben sich Gesamtanschaffungskosten des A für den 100%-Anteil an der A-GmbH von 320 (300 aus dem Tausch und 20 aus der Aufteilung im Zuge der fiktiven verhältniswahrenden Spaltung laut erstem Fiktionsschritt). Die Y-GmbH hat den Tausch im Rahmen ihrer betrieblichen Einkünfte in Höhe von 180 (gemeiner Wert des hingegebenen Anteils von 200 abzüglich dessen Buchwert in Höhe von 20) zu versteuern. Der Buchwert des eingetauschten 50%-Anteiles an der B-GmbH beträgt nunmehr 300 (200 gemeiner Wert des hingegebenen Anteils zuzüglich 100 Ausgleichszahlung). Da der Buchwert für den eigenen 50%-Anteil der Y-GmbH an der B-GmbH 30 beträgt, ergibt sich ein Buchwert für den 100%-Anteil an der B-GmbH von 330 (300 aus dem Tausch und 30 aus der Aufteilung im Zuge der fiktiven verhältniswahrenden Spaltung laut erstem Fiktionsschritt).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UmgrStG/Spaltung.lean"
     ]
   },
   {
@@ -1588,6 +2344,42 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UmgrStG/Einbringung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-1625",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "1625",
+      "kapitel": "11.6. Kleinbetragsrechnungen und vereinfachte Rechnungen"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-12-09",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "de5390c8-0f1e-4ea2-87f4-445b9467628e"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=de5390c8-0f1e-4ea2-87f4-445b9467628e#RZ_1625",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:16a7d50b9a4f0047f3c4fe41ca9ec7603d840c66e513ac0ed37c765d707bca45",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Regelung über die Ausstellung einer Kleinbetragsrechnung (§ 11 Abs. 6 UStG 1994) kommt nicht zur Anwendung bei innergemeinschaftlichen Lieferungen, Lieferungen, die gemäß Art. 3 Abs. 3 UStG 1994 im Inland ausgeführt werden (Versandhandel), Dreiecksgeschäften, Rechnungen (Gutschriften) gemäß § 11 Abs. 1 Z 2 UStG 1994 (vgl. Rz 1501a) über Leistungen im übrigen Gemeinschaftsgebiet oder Rechnungen (Gutschriften) über Leistungen, für die es gemäß § 19 Abs. 1 zweiter Satz oder Abs. 1c UStG 1994 zum Übergang der Steuerschuld auf den Leistungsempfänger kommt (vgl. Rz 1501b). Es bleibt dem Unternehmer unbenommen, auch bei Rechnungen, deren Gesamtbetrag 400 (bis 28.2.2014: 150) Euro nicht übersteigt, Entgelt und Steuerbetrag gesondert auszuweisen. Auch in Rechnungen, deren Gesamtbetrag 400 (bis 28.2.2014: 150) Euro nicht übersteigt, ist die Trennung der Entgelte nach Steuersätzen zu beachten, wenn die gelieferten Gegenstände oder die ausgeführten sonstigen Leistungen verschiedenen Steuersätzen unterliegen. Auf Rz 1623 und Rz 1624 wird in diesem Zusammenhang hingewiesen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Rechnung.lean"
     ]
   },
   {
@@ -1804,6 +2596,150 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UStG/Kleinunternehmer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/vereinsr-2001/rz-106",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "VereinsR 2001",
+    "titel": "Vereinsrichtlinien 2001",
+    "stelle": {
+      "rz": "106",
+      "kapitel": "1.1.6.1.1 Begünstigter Zweck und Art seiner Verwirklichung"
+    },
+    "fassung": {
+      "nr": 8,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c50d3226-1800-46cf-bc8c-e166da0cf4e1",
+      "segment": "a5bbc787-def0-41f8-8408-158bb13405b5"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a5bbc787-def0-41f8-8408-158bb13405b5#RZ_106",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:01ecf7392e32674cf5d9d88d8c18f9093173034db5d1629b16e52727cad81bb4",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Rechtsgrundlage der Körperschaft muss eine ausschließliche und unmittelbare Betätigung für begünstigte Zwecke ausdrücklich vorsehen und diese Betätigung genau umschreiben. Dies bedeutet, dass die Merkmale der Ausschließlichkeit und der Unmittelbarkeit in der Rechtsgrundlage verankert sind (VwGH 30.4.1999, 98/16/0317; VwGH 28.6.2012, 2011/16/0142). Des Weiteren müssen die Zwecke und die Art ihrer Verwirklichung, dh. die ideellen und die materiellen Mittel, so genau bezeichnet werden, dass allein auf Grund einer Einsichtnahme in die Rechtsgrundlage der Körperschaft (Statuten, Satzung, Stiftungsbrief, Gesellschaftsvertrag usw.) geklärt werden kann, ob die Voraussetzungen für abgabenrechtliche Begünstigungen gegeben sind (VwGH 21.10.2004, 2001/13/0267). Dabei kommt es nicht auf die Verwendung bestimmter Worte (VwGH 29.9.2000, 99/16/0033), sondern darauf an, ob begünstigte Zwecke tatsächlich ausschließlich und unmittelbar gefördert werden. Betätigungen, die in der Rechtsgrundlage nicht verankert sind, vermögen selbst dann keine Gemeinnützigkeit herbeizuführen, wenn sie einem an sich begünstigten Zweck entsprechen.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VerG/Statuten.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/vereinsr-2001/rz-108",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "VereinsR 2001",
+    "titel": "Vereinsrichtlinien 2001",
+    "stelle": {
+      "rz": "108",
+      "kapitel": "1.1.6.1.2 Satzungsmäßige Vermögensbindung"
+    },
+    "fassung": {
+      "nr": 8,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c50d3226-1800-46cf-bc8c-e166da0cf4e1",
+      "segment": "a5bbc787-def0-41f8-8408-158bb13405b5"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a5bbc787-def0-41f8-8408-158bb13405b5#RZ_108",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:4f74fa9825d5e66636d7cf23637bb8d05cd4088fb5f0f499d4dfbd6cc4454a6c",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Zweck, für den das Vermögen der Körperschaft bei ihrer Auflösung oder bei Wegfall des begünstigten Zwecks zu verwenden ist, muss schon in der Rechtsgrundlage so genau bestimmt sein, dass auf ihrer Grundlage geprüft werden kann, ob der Verwendungszweck als begünstigt anzusehen ist. Dies gilt auch für den Fall der behördlichen Auflösung des Vereins. Lediglich bei Stiftungen nach dem Bundes- Stiftungs- und Fondsgesetz entsprechenden Landesgesetzen (siehe KStR 2013 Rz 24 bis 26), die im Übrigen die Begünstigungsvoraussetzung erfüllen, kann vom Erfordernis der formalen Vermögensbindung abgesehen werden, da diesfalls die Entscheidung über die Verwendung des verbleibenden Vermögens von der Stiftungsbehörde (Landeshauptmann, Landesregierung) zu treffen ist und daher deren gesetzliche Bindung an die Zuführung zu einem dem ursprünglichen Stiftungszweck möglichst nahe kommenden Zweck als ausreichend anzusehen ist. Für Zwecke der Spendenbegünstigung ist Rz 109a zu beachten.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VerG/Statuten.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/vereinsr-2001/rz-115",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "VereinsR 2001",
+    "titel": "Vereinsrichtlinien 2001",
+    "stelle": {
+      "rz": "115",
+      "kapitel": "1.1.7.3 Ausschluss des Gewinnstrebens"
+    },
+    "fassung": {
+      "nr": 8,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c50d3226-1800-46cf-bc8c-e166da0cf4e1",
+      "segment": "a5bbc787-def0-41f8-8408-158bb13405b5"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a5bbc787-def0-41f8-8408-158bb13405b5#RZ_115",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:7ceb0dde2f03c978d29ddda65ab8aff89c9370b8b94d52a43508486653f2b324",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Körperschaft darf nach § 39 Abs. 1 Z 2 BAO keinen Gewinn erstreben. Der Ausschluss des Gewinnstrebens muss bereits in der Rechtsgrundlage verankert sein. Andernfalls liegt ein wesentlicher Mangel der Rechtsgrundlage vor, der im Regelfall auch nicht rückwirkend saniert werden kann (siehe Rz 105 bis 112).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VerG/Statuten.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/vereinsr-2001/rz-2",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "VereinsR 2001",
+    "titel": "Vereinsrichtlinien 2001",
+    "stelle": {
+      "rz": "2",
+      "kapitel": "1 Allgemeiner Teil"
+    },
+    "fassung": {
+      "nr": 8,
+      "gilt_ab": "2025-01-31",
+      "gz": "2025-0.080.711",
+      "in_findok_seit": "2025-02-11"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c50d3226-1800-46cf-bc8c-e166da0cf4e1",
+      "segment": "a1ff1d24-e283-4a51-9dff-a3ecece3a5aa"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a1ff1d24-e283-4a51-9dff-a3ecece3a5aa#RZ_2",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:22a08cc329d1fb4085f2c5ff58910b6b651e6a348973fd7743a8db14f334a6f6",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Ein Verein im Sinne des § 1 Vereinsgesetz 2002 (VerG) ist ein freiwilliger, auf Dauer angelegter, mit Rechtspersönlichkeit ausgestatteter Zusammenschluss von mindestens zwei Personen auf Grund von Statuten, zur Verfolgung eines bestimmten, gemeinsamen, ideellen Zwecks. Er darf nicht auf Gewinnerzielung ausgerichtet sein und sein Vermögen nur im Sinne des Vereinszwecks einsetzen. Das Vereinsgesetz 2002 ist auf Zusammenschlüsse, die, zwingend oder in freier Rechtsformwahl, in anderer Rechtsform gebildet werden, nicht anzuwenden. Vom Vereinsgesetz 2002 sind daher neben Kapitalgesellschaften und Genossenschaften insbesondere ausgenommen: auf Gewinn gerichtete Vereine nach dem Vereinspatent 1852, RGBl. 253 idF BGBl. Nr. 64/1979, die auf Grund der Aufhebung des Vereinspatents 1852 durch das Erste Bundesrechtsbereinigungsgesetz, BGBl. I Nr. 191/1999, seit 1.1.2000 nicht mehr gegründet werden können. Diese fallen auf Grund ihrer Gewinnorientierung als abgabenrechtlich begünstigungsfähige Körperschaften aus. Vereine für Bank- und Kreditgeschäfte sowie Sparkassenvereine, Versicherungsvereine auf Gegenseitigkeit, Sparkassen und Pfandleihanstalten. Diese sind auf Grund ihrer ausschließlich erwerbswirtschaftlichen Ausrichtung nicht den abgabenrechtlich begünstigungsfähigen Körperschaften zuzurechnen. Orden und Kongregationen sowie Religionsgesellschaften überhaupt, die auf Grund ihrer Verankerung als kirchliche Organisationen abgabenrechtlich zu den Körperschaften öffentlichen Rechts zählen (vgl. Rz 31 ff). Die gemäß der Gewerbegesetze errichteten Genossenschaften und Unterstützungskassen der Gewerbetreibenden. Diese sind auf Grund ihrer ausschließlich erwerbswirtschaftlichen Ausrichtung nicht den abgabenrechtlich begünstigungsfähigen Körperschaften zuzurechnen. Verbindungen von Personen, die sich ohne ausdrücklich normierte Organisation und Mitgliedschaft zur Erreichung bestimmter erlaubter Ziele nicht auf Dauer oder nur fallweise zusammenfinden. Sie sind mangels körperschaftlicher Organisation nicht begünstigungsfähig. Zur Umwandlung eines (begünstigten) Vereins in eine Genossenschaft gemäß § 91a GenG siehe KStR 2013 Rz 22a ff.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VerG/Statuten.lean"
     ]
   }
 ]
