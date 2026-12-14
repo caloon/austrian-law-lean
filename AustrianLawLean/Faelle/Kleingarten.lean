@@ -6,7 +6,7 @@ import AustrianLawLean.WKlG.Verfahren
 
 ## Sachverhalt
 
-Martina ist Alleineigentümerin eines Kleingartens in Wien. Der Kleingarten ist bewilligt, liegt im
+Eine Frau ist Alleineigentümerin eines Kleingartens in Wien. Der Kleingarten ist bewilligt, liegt im
 „Grünland - Erholungsgebiet - Kleingartengebiet für ganzjähriges Wohnen“, hat ohne das vorgelagerte Weggrundstück 180 m²
 und ist 12 m breit. Der Bebauungsplan beschränkt die bebaute Fläche nicht. Sie will das alte Gartenhaus durch ein
 Kleingartenwohnhaus ersetzen und dort ganzjährig wohnen: geplant sind 50 m² bebaute Fläche, eine Gesamtkubatur von 265 m³
@@ -15,7 +15,7 @@ Balkon mit 1,40 m Ausladung und 5 m Länge und eine Terrasse von 30 m². Das Hau
 zu beiden seitlichen Grenzen 2,50 m Abstand halten. Der übrige Garten bleibt bepflanzt; Einfriedungen, Nebengebäude und ein
 Wasserbecken sind nicht geplant.
 
-Ihre Architektin legt am 15. März 2027 die vollständigen Unterlagen vor. Martina zeigt den
+Ihre Architektin legt am 15. März 2027 die vollständigen Unterlagen vor. Die Eigentümerin zeigt den
 Baubeginn an und beginnt am 1. April 2027. Ein Nachbar erhebt am 20. Juni 2027 Einwendungen. Variante: Er erhebt sie erst am
 5. Juli 2027.
 
@@ -24,7 +24,7 @@ Baubeginn an und beginnt am 1. April 2027. Ein Nachbar erhebt am 20. Juni 2027 E
 * **Das Viertel bindet (§ 12 Abs 1, `wunsch_zu_gross`):** Im Gebiet für ganzjähriges Wohnen sind höchstens 50 m² erlaubt, aber
   auch höchstens 25 vH des Gartens: bei 180 m² sind das 45 m². Mit 50 m² Haus und dem Balkon sind es 51 m²; die Grenzen des
   § 13 (265 m³, 5,50 m) und die Abstände sind eingehalten. Dazu scheitert die Terrasse am Drittel (unten).
-* **Der Balkon zählt zum Teil (§ 12 Abs 5, `variante_passt`):** Verkleinert Martina das Haus auf 44 m², kommen vom Balkon nur die
+* **Der Balkon zählt zum Teil (§ 12 Abs 5, `variante_passt`):** Verkleinert die Eigentümerin das Haus auf 44 m², kommen vom Balkon nur die
   20 cm über 1,20 m dazu, mal 5 m Länge: 1 m². Die bebaute Fläche ist dann genau 45 m². Mit 1 cm² mehr Haus wäre sie zu groß.
 * **Die Terrasse scheitert an beiden Grenzen des § 16, am Drittel deutlicher (`variante_passt`, `terrasse`):** Nach § 16 Abs 2
   darf die Terrasse zwei Drittel der bebauten Fläche des Hauses haben, beim 44-m²-Haus 29,3333 m²; 30 m² sind zu viel
@@ -64,7 +64,7 @@ open AustrianLawLean.WKlG.Bebauung
 open AustrianLawLean.WKlG.Verfahren
 open AustrianLawLean.Grundlagen.Bauen (kubikmeter)
 
-/-- Martinas Kleingarten: ganzjähriges Wohnen, 180 m², 12 m breit, ohne Planbeschränkung. -/
+/-- Der Kleingarten der Eigentümerin: ganzjähriges Wohnen, 180 m², 12 m breit, ohne Planbeschränkung. -/
 def garten : Kleingarten := ⟨.ganzjaehrigesWohnen, quadratmeter 180, 1200, none⟩
 
 /-- Das gewünschte Kleingartenwohnhaus mit `flaeche` cm² bebauter Fläche, 265 m³, 5,40 m hoch. -/
