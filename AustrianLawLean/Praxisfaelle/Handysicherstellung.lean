@@ -28,7 +28,7 @@ erforderlich und das gelindeste Mittel. Dagegen erhob der Antragsteller Beschwer
 * **Verstoß gegen das Datenschutzgrundrecht (Wertung des VfGH):** Die Befugnis ohne vorhergehende gerichtliche Bewilligung verstößt gegen § 1 Abs 2 DSG iVm Art 8 Abs 2 EMRK; der VfGH begründet es mit dem umfassenden, besonders eingriffsintensiven Einblick in wesentliche Lebensbereiche (Leitsatz: bloßer Anfangsverdacht statt dringenden Verdachts, kein wirksamer Rechtsschutz). Das Modell übersetzt das in die Eingriffsschablone als `verhaeltnismaessig := nein` (**Übersetzung** des Modells: Der VfGH prüft das Gesetz, nicht die einzelne Anordnung; die Schablone prüft die Anordnung auf dem Boden der damaligen Fassung).
 * **Gesetzliche Grundlage:** Nach dem Wortlaut der angefochtenen Fassung war die Sicherstellung aus Beweisgründen zulässig (§ 110 Abs 1 Z 1, Abs 2: Anordnung der Staatsanwaltschaft, Durchführung durch die Kriminalpolizei). Das Modell setzt die gesetzliche Grundlage daher aus `StPO.Sicherstellung.pruefeSache` (`zulaessig`).
 * **Schutzbereich, Ziel:** **Annahmen des Modells:** Das Mobiltelefon fällt in den Schutz des Art 8 EMRK (Privatleben, Korrespondenz) und § 1 Abs 1 DSG; Ziel ist die Verhinderung von strafbaren Handlungen (die Aufklärung der Untreue); die Zielverfolgung nimmt das Modell als erfüllt an.
-* **Wirkung der Aufhebung (Spruch II):** Die Aufhebung tritt mit Ablauf des 31. Dezember 2024 in Kraft, also gilt die Fassung bis einschließlich 31. Dezember 2024; ab 1. Jänner 2025 gelten die §§ 115f ff StPO (§ 516 Abs 13 StPO). Das Modell rechnet die Grenze auf den Tag (beidseitig). **Grenze der Rechenregel:** Nach Art 140 Abs 7 Satz 3 B-VG bleibt die aufgehobene Bestimmung für die bis zum Ablauf der Frist verwirklichten Tatbestände anzuwenden, „mit Ausnahme des Anlassfalles“; für diesen gilt Art 140 Abs 8 B-VG (neuerliche Entscheidung). Die Anordnung vom 21. Juli 2021 ist der Anlassfall selbst. `aufhebungInKraft anordnung = false` sagt daher nur, dass die Aufhebung zu diesem Tag zeitlich noch nicht eingetreten war, nicht, dass auf den Anlassfall die aufgehobene Fassung unverändert anzuwenden wäre (nicht modelliert).
+* **Wirkung der Aufhebung (Spruch II) und Anlassfall (Art 140 Abs 7 und 8 B-VG, `NOR40152548`):** Die Aufhebung tritt mit Ablauf des 31. Dezember 2024 in Kraft, also gilt die Fassung bis einschließlich 31. Dezember 2024; ab 1. Jänner 2025 gelten die §§ 115f ff StPO (§ 516 Abs 13 StPO). `aufhebungInKraft` rechnet nur diese zeitliche Grenze auf den Tag (beidseitig). Nach Art 140 Abs 7 Satz 3 B-VG gilt: „Hat der Verfassungsgerichtshof in seinem aufhebenden Erkenntnis eine Frist gemäß Abs. 5 gesetzt, so ist das Gesetz auf alle bis zum Ablauf dieser Frist verwirklichten Tatbestände mit Ausnahme des Anlassfalles anzuwenden.“ Und nach Art 140 Abs 8 B-VG: „Für Rechtssachen, die zur Stellung eines Antrages gemäß Abs. 1 Z 1 lit. d Anlass gegeben haben, ist durch Bundesgesetz zu bestimmen, dass das Erkenntnis des Verfassungsgerichtshofes, mit dem das Gesetz als verfassungswidrig aufgehoben wird, eine neuerliche Entscheidung dieser Rechtssache ermöglicht.“ Die Anordnung vom 21. Juli 2021 ist der Anlassfall selbst. `aufhebungFolge` trennt deshalb den Anlassfall (`FallArt.anlassfall`) von sonstigen Altfällen (`FallArt.sonstigerFall`): Für den Anlassfall gilt die aufgehobene Fassung trotz laufender Frist nicht fort (`anlassfall_nie_alte_fassung`, `anordnung_anlassfall_ausnahme`).
 
 ## Ergebnis
 
@@ -44,7 +44,7 @@ Modell: Die Sicherstellung nach der alten Rechtslage ist nach der StPO zulässig
 ## Nicht nachgerechnet
 
 * Die Begründung des VfGH im Einzelnen (Anfangsverdacht, Rechtsschutz, Datenschutz Dritter, Auswertung und Speicherung), die Eventualanträge, die Zulässigkeit des Parteiantrags, die Rechtslage nach den späteren Änderungen (BGBl. I Nr. 157/2024: §§ 115f bis 115l StPO; VfGH G167/2026, 7. 10. 2026, lehnte einen Antrag zu § 516 Abs 13 StPO ab und hielt die Differenzierung zwischen ab 1. 1. 2025 angeordneten Beschlagnahmen und davor angeordneten Sicherstellungen für sachlich gerechtfertigt: nur der Rechtssatz gelesen).
-* Das weitere Schicksal des Anlassverfahrens (Beschwerde beim Oberlandesgericht), die Unionsrechtslage (Datenschutzrichtlinie für Polizei und Justiz) und die Rechtsprechung des EGMR.
+* Das weitere Schicksal des Anlassverfahrens (Beschwerde beim Oberlandesgericht), die einfachgesetzliche Umsetzung des Art 140 Abs 8 B-VG (Verfahren zur neuerlichen Entscheidung), Quasi-Anlassfälle nach der Rechtsprechung des VfGH, abweichende Aussprüche nach Art 140 Abs 7 Satz 2 B-VG, die Unionsrechtslage (Datenschutzrichtlinie für Polizei und Justiz) und die Rechtsprechung des EGMR.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -72,9 +72,65 @@ theorem zahlen_der_entscheidung :
     beschlussLG.toTag - anordnung.toTag = 106 ∧ (⟨2024, 12, 31⟩ : Datum).toTag - entscheidungVfGH.toTag = 383 := by
   decide
 
-/-- **Frage:** Galt am 31. Dezember 2024 die aufgehobene Fassung noch, und ab wann gilt die Aufhebung? **Antwort:** Ja, am 31. Dezember 2024 galt sie noch; ab 1. Jänner 2025 ist sie aufgehoben (Spruch II). Die Regel gilt nicht für den Anlassfall selbst (Art 140 Abs 7 Satz 3 B-VG, siehe Kopf). -/
+/-- **Frage:** Galt am 31. Dezember 2024 die aufgehobene Fassung noch, und ab wann gilt die Aufhebung? **Antwort:** Ja, am 31. Dezember 2024 galt sie noch; ab 1. Jänner 2025 ist sie aufgehoben (Spruch II). Die zeitliche Regel allein gilt nicht für den Anlassfall selbst (Art 140 Abs 7 Satz 3 B-VG, siehe `aufhebungFolge` und `anordnung_anlassfall_ausnahme`). -/
 theorem aufhebung_grenze_beidseitig :
     aufhebungInKraft ⟨2024, 12, 31⟩ = false ∧ aufhebungInKraft ⟨2025, 1, 1⟩ = true ∧ aufhebungInKraft anordnung = false := by
+  decide
+
+/-- Einordnung einer Rechtssache für die Wirkung einer Gesetzesaufhebung mit Fristsetzung nach Art 140 Abs 7 Satz 3
+    und Abs 8 B-VG (`NOR40152548`). Quasi-Anlassfälle und abweichende Aussprüche des VfGH sind hier nicht modelliert. -/
+inductive FallArt where
+  /-- Der Anlassfall selbst (hier der Parteiantrag nach Art 140 Abs 1 Z 1 lit d B-VG zur Anordnung vom 21. 7. 2021). -/
+  | anlassfall
+  /-- Ein sonstiger Fall, der nicht der Anlassfall ist. -/
+  | sonstigerFall
+  deriving DecidableEq, Repr
+
+/-- Folge der Aufhebung mit Fristsetzung bis 31. Dezember 2024 nach Art 140 Abs 5, Abs 7 Satz 3 und Abs 8 B-VG. -/
+inductive AufhebungFolge where
+  /-- Art 140 Abs 7 Satz 3 B-VG: sonstiger bis zum Fristablauf verwirklichter Tatbestand; aufgehobene Fassung bleibt anwendbar. -/
+  | aufgehobeneFassungAnwendbar
+  /-- Art 140 Abs 7 Satz 3 („mit Ausnahme des Anlassfalles“) iVm Abs 8 B-VG: aufgehobene Fassung ist im Anlassfall
+      nicht mehr anzuwenden; das Erkenntnis ermöglicht eine neuerliche Entscheidung. -/
+  | anlassfallNeuerlicheEntscheidung
+  /-- Art 140 Abs 5 B-VG, Spruch II: nach Ablauf des 31. Dezember 2024 ist die Aufhebung in Kraft. -/
+  | aufgehobenNachFristablauf
+  deriving DecidableEq, Repr
+
+/-- Wirkung der Aufhebung aus VfGH G352/2021 (Spruch II, Frist bis 31. 12. 2024) nach Art 140 Abs 7 Satz 3 und Abs 8
+    B-VG (`NOR40152548`): Im Anlassfall gilt die aufgehobene Bestimmung auch für vor dem 31. 12. 2024 verwirklichte
+    Tatbestände nicht fort; für sonstige Fälle entscheidet die zeitliche Grenze `aufhebungInKraft`. -/
+def aufhebungFolge (art : FallArt) (tag : Datum) : AufhebungFolge :=
+  match art with
+  | .anlassfall => .anlassfallNeuerlicheEntscheidung
+  | .sonstigerFall =>
+    if aufhebungInKraft tag then .aufgehobenNachFristablauf else .aufgehobeneFassungAnwendbar
+
+/-- **Satz (Ausnahme für den Anlassfall, Art 140 Abs 7 Satz 3 und Abs 8 B-VG):** Unabhängig vom Tag des Tatbestands
+    gilt für den Anlassfall nie `aufgehobeneFassungAnwendbar`; das Erkenntnis ermöglicht eine neuerliche Entscheidung. -/
+theorem anlassfall_nie_alte_fassung (tag : Datum) :
+    aufhebungFolge .anlassfall tag = .anlassfallNeuerlicheEntscheidung ∧
+    aufhebungFolge .anlassfall tag ≠ .aufgehobeneFassungAnwendbar := by
+  exact ⟨rfl, by simp [aufhebungFolge]⟩
+
+/-- **Satz (sonstige Fälle folgen der Fristgrenze, Art 140 Abs 7 Satz 3 B-VG):** Für einen sonstigen Fall entspricht
+    `aufhebungFolge` genau der zeitlichen Grenze `aufhebungInKraft`. -/
+theorem sonstiger_fall_wie_aufhebung (tag : Datum) :
+    (aufhebungFolge .sonstigerFall tag = .aufgehobenNachFristablauf ↔ aufhebungInKraft tag = true) ∧
+    (aufhebungFolge .sonstigerFall tag = .aufgehobeneFassungAnwendbar ↔ aufhebungInKraft tag = false) := by
+  unfold aufhebungFolge
+  cases h : aufhebungInKraft tag <;> simp
+
+/-- **Frage:** Gilt die aufgehobene Fassung für die Anordnung vom 21. Juli 2021 im Anlassfall fort, obwohl die Frist
+    erst am 31. Dezember 2024 abläuft? **Antwort:** Nein: Für den Anlassfall greift die Ausnahme des Art 140 Abs 7 Satz 3
+    iVm Abs 8 B-VG (`anlassfallNeuerlicheEntscheidung`), während für einen sonstigen Tatbestand vom selben Tag oder vom
+    31. Dezember 2024 die aufgehobene Fassung anwendbar bleibt und erst ab 1. Jänner 2025 entfällt. -/
+theorem anordnung_anlassfall_ausnahme :
+    aufhebungInKraft anordnung = false ∧
+    aufhebungFolge .anlassfall anordnung = .anlassfallNeuerlicheEntscheidung ∧
+    aufhebungFolge .sonstigerFall anordnung = .aufgehobeneFassungAnwendbar ∧
+    aufhebungFolge .sonstigerFall ⟨2024, 12, 31⟩ = .aufgehobeneFassungAnwendbar ∧
+    aufhebungFolge .sonstigerFall ⟨2025, 1, 1⟩ = .aufgehobenNachFristablauf := by
   decide
 
 /-- **Frage:** Welche Fassung galt für die Anordnung vom 21. Juli 2021? **Antwort:** Die alte (nur Anordnung der Staatsanwaltschaft, keine gerichtliche Bewilligung). Für ab dem 1. Jänner 2025 angeordnete Beschlagnahmen von Datenträgern gilt die neue. -/

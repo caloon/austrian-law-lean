@@ -54,6 +54,11 @@ in eigener Form bewiesen (`DSG.Grundrecht.interesseBesteht_exakt`, `IFG.Geheimha
 * **Hilfsmittel zum Entscheiden offener Wertungen:** `entscheideWertung v w` ersetzt `offen` durch `w` und lässt
   Entschiedenes stehen; es verteilt sich über die Kleene-Verknüpfungen (`entscheideWertung_und_ja` und die übrigen). Diese
   Deklarationen standen bis AP 209 in `DSG.Grundrecht` und werden von `DSG.Beschraenkung` und den IFG-Modulen benutzt.
+* **Intervall-Verfahren (Supervaluation bei monotonen Bool-Fassungen, Issue #847):** `untenFeststehend` (`offen` als `false`),
+  `oben` (`offen` als `true`) und `intervall` werten eine in den günstigen Wertungen monotone Bool-Fassung (`MonotonGuenstig`)
+  an der unteren und oberen Schranke aus; stimmen beide überein, gilt das gemeinsame Ergebnis, sonst der Offen-Ausgang `o`
+  (`intervall_monoton_exakt`, `intervall_entschieden`, Gegenbeispiel `intervall_braucht_monotonGuenstig`, Beispiel
+  `beispiel_intervall`). Das deckt Funktionen ab, die dieselbe Wertung mehrfach lesen (nicht read-once).
 
 ## Befunde
 
@@ -1074,5 +1079,184 @@ theorem beispiel_einmalig_konstante :
   refine ⟨⟨(by decide : Wertung.ja ≠ Wertung.offen), trivial, ?_⟩, by decide, by decide, by decide⟩
   intro i hi
   simp [variablen] at hi
+
+/-! ## Intervall-Verfahren: Supervaluation für günstige monotone Funktionen (Issue #847)
+
+Für Fachfunktionen, in die dieselbe Wertung mehrfach eingeht (kein read-once, sodass `einmalig_exakt` nicht greift), die aber als
+Bool-Fassung `f : (ι → Bool) → β` in den günstigen Wertungen monoton sind (mehr `true` gibt keinen niedrigeren Rang), liefert das
+Intervall-Verfahren einen monotonen, exakten und vollständigen Offen-Ausgang: Es wertet `f` an der unteren Schranke
+(`untenFeststehend`: `offen` zählt als `false`) und an der oberen Schranke (`oben`: `offen` zählt als `true`) aus; stimmen beide
+überein, steht das Ergebnis fest, sonst ist es `o` (`intervall`). Verallgemeinerung des Hilfsapparats aus `WaffG.Dokumente`. -/
+
+/-- Untere Schranke einer Wertung: `offen` zählt als `false`; wahr genau dann, wenn `ja` feststeht. -/
+def untenFeststehend (w : Wertung) : Bool := decide (w = .ja)
+
+/-- Obere Schranke einer Wertung: `offen` zählt als `true`; wahr genau dann, wenn `nein` nicht feststeht. -/
+def oben (w : Wertung) : Bool := decide (w ≠ .nein)
+
+/-- Hilfssatz: Bei entschiedener Wertung stimmen untere und obere Schranke überein. -/
+theorem unten_oben_entschieden {w : Wertung} (hw : w ≠ .offen) : oben w = untenFeststehend w := by
+  cases w <;> simp_all [oben, untenFeststehend]
+
+/-- Hilfssatz: Für eine aus `Bool` gebildete Wertung liefern beide Schranken das Ausgangs-`Bool`. -/
+theorem unten_oben_ofBool (b : Bool) :
+    untenFeststehend (Wertung.ofBool b) = b ∧ oben (Wertung.ofBool b) = b := by
+  cases b <;> simp [untenFeststehend, oben, Wertung.ofBool]
+
+/-- Hilfssatz: Beide Schranken verfeinern die Ausgangswertung `w`. -/
+theorem verfeinert_unten_oben (w : Wertung) :
+    Wertung.Verfeinert w (Wertung.ofBool (untenFeststehend w)) ∧
+    Wertung.Verfeinert w (Wertung.ofBool (oben w)) := by
+  cases w <;> simp [Wertung.Verfeinert, untenFeststehend, oben, Wertung.ofBool]
+
+/-- Hilfssatz: Verfeinert man eine Wertung, bleibt eine wahre untere Schranke wahr, eine falsche obere Schranke falsch,
+    und die untere Schranke liegt nie über der oberen. -/
+theorem unten_oben_verfeinert {w w' : Wertung} (h : Wertung.Verfeinert w w') :
+    (untenFeststehend w = true → untenFeststehend w' = true) ∧
+    (oben w' = true → oben w = true) ∧
+    (untenFeststehend w' = true → oben w' = true) := by
+  cases w <;> cases w' <;> simp_all [Wertung.Verfeinert, untenFeststehend, oben]
+
+/-- Das Ergebnis einer Bool-Fassung `f : (ι → Bool) → β` auf einer Belegung `b : ι → Wertung`: stimmen untere und
+    obere Schranke überein, gilt der gemeinsame Ausgang, sonst der Offen-Ausgang `o`. -/
+def intervall {ι β : Type} [DecidableEq β] (o : β) (f : (ι → Bool) → β) (b : ι → Wertung) : β :=
+  if f (fun i => untenFeststehend (b i)) = f (fun i => oben (b i))
+  then f (fun i => untenFeststehend (b i)) else o
+
+/-- Hilfssatz: Bei entschiedener Belegung stimmen untere und obere Schranke überein, und `intervall` ist die Bool-Fassung. -/
+theorem intervall_entschieden {ι β : Type} [DecidableEq β] (o : β) (f : (ι → Bool) → β) (b : ι → Wertung)
+    (hb : Entschieden b) :
+    intervall o f b = f (fun i => untenFeststehend (b i)) := by
+  have he : (fun i => oben (b i)) = (fun i => untenFeststehend (b i)) :=
+    funext fun i => unten_oben_entschieden (hb i)
+  simp [intervall, he]
+
+/-- Eine Bool-Fassung `f : (ι → Bool) → β` ist bezüglich eines Rangs `rang : β → Nat` in den günstigen Wertungen monoton:
+    Mehr `true` liefert nie einen niedrigeren Rang. -/
+def MonotonGuenstig {ι β : Type} (rang : β → Nat) (f : (ι → Bool) → β) : Prop :=
+  ∀ u v : ι → Bool, (∀ i, u i = true → v i = true) → rang (f u) ≤ rang (f v)
+
+/-- **Satz (Intervall, Monotonie, Exaktheit und Vollständigkeit, Issue #847):** Ist die Bool-Fassung `f` bezüglich eines
+    Rangs `rang` monoton in den günstigen Wertungen (`hm`), trennt `rang` die entschiedenen Ausgänge (`hinj`) und liefert
+    `f` nie den Offen-Ausgang `o` (`ho`), so ist `intervall o f` auf dem flachen Ergebnistyp `Verfeinerbar.flach o`
+    monoton, exakt und vollständig: Offen ist das Ergebnis genau dann, wenn untere und obere Schranke verschieden ausgehen,
+    und bei entschiedener Belegung ist es nie offen. -/
+theorem intervall_monoton_exakt {ι β : Type} [DecidableEq β] (o : β) (rang : β → Nat) (f : (ι → Bool) → β)
+    (hm : MonotonGuenstig rang f)
+    (hinj : ∀ x y : β, x ≠ o → y ≠ o → rang x = rang y → x = y)
+    (ho : ∀ u : ι → Bool, f u ≠ o) :
+    letI := Verfeinerbar.flach o
+    Monoton (intervall o f) ∧ Exakt (intervall o f) ∧ Vollstaendig (intervall o f) := by
+  letI := Verfeinerbar.flach o
+  have hmono : Monoton (intervall o f) := by
+    intro b b' h
+    show intervall o f b = o ∨ intervall o f b = intervall o f b'
+    by_cases heq : f (fun i => untenFeststehend (b i)) = f (fun i => oben (b i))
+    · right
+      have a1 : ∀ i, untenFeststehend (b i) = true → untenFeststehend (b' i) = true :=
+        fun i => (unten_oben_verfeinert (h i)).1
+      have a2 : ∀ i, oben (b' i) = true → oben (b i) = true :=
+        fun i => (unten_oben_verfeinert (h i)).2.1
+      have a3 : ∀ i, untenFeststehend (b' i) = true → oben (b' i) = true :=
+        fun i => (unten_oben_verfeinert (h i)).2.2
+      have r1 := hm _ _ a1
+      have r2 := hm _ _ a3
+      have r3 := hm _ _ a2
+      have hr : rang (f (fun i => untenFeststehend (b i))) = rang (f (fun i => oben (b i))) := by rw [heq]
+      have e1 : f (fun i => untenFeststehend (b' i)) = f (fun i => untenFeststehend (b i)) :=
+        hinj _ _ (ho _) (ho _) (by omega)
+      have e2 : f (fun i => oben (b' i)) = f (fun i => untenFeststehend (b i)) :=
+        hinj _ _ (ho _) (ho _) (by omega)
+      simp [intervall, heq, e1, e2]
+    · left; simp [intervall, heq]
+  have hex : Exakt (intervall o f) := by
+    intro b hne
+    have hne' : f (fun i => untenFeststehend (b i)) ≠ f (fun i => oben (b i)) := by
+      intro heq
+      apply hne
+      show intervall o f b ≠ o
+      simp [intervall, heq, ho]
+    have hu : (fun i => untenFeststehend (Wertung.ofBool (untenFeststehend (b i)))) =
+        (fun i => untenFeststehend (b i)) := funext fun i => (unten_oben_ofBool _).1
+    have huo : (fun i => oben (Wertung.ofBool (untenFeststehend (b i)))) =
+        (fun i => untenFeststehend (b i)) := funext fun i => (unten_oben_ofBool _).2
+    have hou : (fun i => untenFeststehend (Wertung.ofBool (oben (b i)))) =
+        (fun i => oben (b i)) := funext fun i => (unten_oben_ofBool _).1
+    have hoo : (fun i => oben (Wertung.ofBool (oben (b i)))) =
+        (fun i => oben (b i)) := funext fun i => (unten_oben_ofBool _).2
+    refine ⟨fun i => Wertung.ofBool (untenFeststehend (b i)),
+      fun i => Wertung.ofBool (oben (b i)),
+      fun i => (verfeinert_unten_oben (b i)).1,
+      fun i => (verfeinert_unten_oben (b i)).2, ?_, ?_, ?_⟩
+    · show intervall o f (fun i => Wertung.ofBool (untenFeststehend (b i))) ≠ o
+      simp [intervall, hu, huo, ho]
+    · show intervall o f (fun i => Wertung.ofBool (oben (b i))) ≠ o
+      simp [intervall, hou, hoo, ho]
+    · show ¬ (intervall o f (fun i => Wertung.ofBool (untenFeststehend (b i))) = o ∨
+        intervall o f (fun i => Wertung.ofBool (untenFeststehend (b i))) =
+          intervall o f (fun i => Wertung.ofBool (oben (b i))))
+      simp [intervall, hu, huo, hou, hoo, ho, hne']
+  refine ⟨hmono, hex, ?_⟩
+  intro b hb
+  show intervall o f b ≠ o
+  rw [intervall_entschieden o f b hb]
+  exact ho _
+
+/-- **Gegenbeispiel (Monotonie, `MonotonGuenstig` ist nötig):** Für das nicht monotone `xor` (`u 0 != u 1`) liefert
+    `intervall` bei zwei offenen Wertungen `some false` (untere Schranke `false != false` und obere Schranke
+    `true != true` sind beide `false`), obwohl die Verfeinerung `(ja, nein)` `some true` ergibt: nicht monoton. -/
+theorem intervall_braucht_monotonGuenstig :
+    letI := Verfeinerbar.flach (none : Option Bool)
+    ¬ Monoton (intervall (none : Option Bool) (fun u : Bool → Bool => some (u false != u true))) := by
+  letI := Verfeinerbar.flach (none : Option Bool)
+  intro hm
+  let b1 : Bool → Wertung := fun _ => .offen
+  let b2 : Bool → Wertung := fun i => if i then .nein else .ja
+  have hv : Verfeinert b1 b2 := fun i => Wertung.offen_verfeinert (b2 i)
+  have h := hm b1 b2 hv
+  have h1 : intervall (none : Option Bool) (fun u : Bool → Bool => some (u false != u true)) b1 = some false := by
+    decide
+  have h2 : intervall (none : Option Bool) (fun u : Bool → Bool => some (u false != u true)) b2 = some true := by
+    decide
+  rcases h with h | h
+  · rw [h1] at h; cases h
+  · rw [h1, h2] at h; cases h
+
+/-- **Beispiel (`intervall_monoton_exakt`, nicht read-once):** Die Funktion `(u 0 && u 1) || (u 0 && u 2)` liest
+    Wertung `0` zweimal (kein read-once), ist aber in allen drei Argumenten monoton (`MonotonGuenstig`). Das
+    Intervall-Verfahren beweist Monotonie, Exaktheit und Vollständigkeit; bei `u 0 = nein` steht `some false` fest,
+    bei `u 0 = ja, u 1 = offen, u 2 = ja` steht `some true` fest, und bei `u 0 = offen, u 1 = ja, u 2 = nein` bleibt es
+    `none` (offen). -/
+theorem beispiel_intervall :
+    letI := Verfeinerbar.flach (none : Option Bool)
+    let f : (Fin 3 → Bool) → Option Bool := fun u => some ((u 0 && u 1) || (u 0 && u 2))
+    (Monoton (intervall none f) ∧ Exakt (intervall none f) ∧ Vollstaendig (intervall none f)) ∧
+    intervall none f (fun i => if i = 0 then .nein else .offen) = some false ∧
+    intervall none f (fun i => if i = 1 then .offen else .ja) = some true ∧
+    intervall none f (fun i => if i = 0 then .offen else if i = 1 then .ja else .nein) = none := by
+  letI := Verfeinerbar.flach (none : Option Bool)
+  let f : (Fin 3 → Bool) → Option Bool := fun u => some ((u 0 && u 1) || (u 0 && u 2))
+  let rang : Option Bool → Nat := fun
+    | none => 0
+    | some false => 1
+    | some true => 2
+  have hm : MonotonGuenstig rang f := by
+    intro u v huv
+    have h0 := huv 0
+    have h1 := huv 1
+    have h2 := huv 2
+    simp only [f, rang]
+    cases hu0 : u 0 <;> cases hu1 : u 1 <;> cases hu2 : u 2 <;>
+      cases hv0 : v 0 <;> cases hv1 : v 1 <;> cases hv2 : v 2 <;> simp_all
+  have hinj : ∀ x y : Option Bool, x ≠ none → y ≠ none → rang x = rang y → x = y := by
+    intro x y hx hy hr
+    cases x with
+    | none => exact absurd rfl hx
+    | some a =>
+      cases y with
+      | none => exact absurd rfl hy
+      | some b => cases a <;> cases b <;> simp_all [rang]
+  have ho : ∀ u : Fin 3 → Bool, f u ≠ none := fun _ => Option.some_ne_none _
+  refine ⟨intervall_monoton_exakt none rang f hm hinj ho, ?_, ?_, ?_⟩ <;> decide
 
 end AustrianLawLean.Grundlagen.WertungSchnittstelle

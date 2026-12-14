@@ -59,9 +59,10 @@ Abfrage `ris.py judikatur "PRG §2" --gericht Justiz`: keine Treffer.
 ## Befunde
 
 * **Zwei Arten genügen nicht allein, aber eine ist zu wenig** (`pauschalreise_braucht_zwei_arten`).
-* **25-vH-Vermutung** (`vermutung_erheblich_ab_25`): Ab 25 vH touristischem Anteil wird ein erheblicher
-  Anteil „in der Regel“ angenommen; das Modell bildet das als Vermutung ab (`vermutungErheblich`), die
-  Beurteilung selbst bleibt Parameter (`erheblicherAnteil`, eine `Wertung`).
+* **25-vH-Vermutung** (`vermutung_erheblich_ab_25`, `vermutungErheblichW_grenzen`, `vermutungErheblichW_nie_nein`): Ab 25 vH touristischem Anteil wird ein erheblicher
+  Anteil „in der Regel“ angenommen; das Modell bildet das als Vermutung ab (`vermutungErheblich` als `Bool`,
+  `vermutungErheblichW` als `Wertung` mit `offen` unter 25 vH), die Beurteilung selbst bleibt Parameter
+  (`erheblicherAnteil`, eine `Wertung`).
 * **Pauschalreise und verbundene Reiseleistungen schließen einander aus** (`einordnung` liefert genau
   eines; `pauschalreise_nicht_verbunden`).
 * **Erheblicher Anteil und wesentliches Merkmal sind Wertungen (`einordnung_wie_bisher`, `einordnung_monoton`, `einordnung_exakt`,
@@ -138,8 +139,8 @@ structure Kombination where
       24 Stunden. -/
   gezielteVermittlung24h : Bool := false
   /-- Abs 2 Z 2 lit a und Abs 5 Z 2: Die touristischen Leistungen machen einen erheblichen Anteil am
-      Gesamtwert aus (Wertung; Vermutung ab 25 vH, `vermutungErheblich`; Voreinstellung `offen`, nicht entschieden; seit
-      AP 209c `Wertung`, früher `Bool := false`). -/
+      Gesamtwert aus (Wertung; Vermutung ab 25 vH, `vermutungErheblich` und `vermutungErheblichW`; Voreinstellung `offen`,
+      nicht entschieden; seit AP 209c `Wertung`, früher `Bool := false`). -/
   erheblicherAnteil : Grundlagen.Wertung.Wertung := .offen
   /-- Abs 2 Z 2 lit a: Die touristischen Leistungen werden als wesentliches Merkmal beworben oder sind
       sonst wesentliches Merkmal (Wertung; Voreinstellung `offen`; seit AP 209c `Wertung`, früher `Bool := false`). -/
@@ -182,8 +183,15 @@ def nurEineHauptartMitTouristik (k : Kombination) : Bool :=
     touristischen Leistungen einen erheblichen Anteil darstellen (Vermutung; `prozent` ist der Anteil in
     vH). **Achtung:** Unter 25 vH greift die Vermutung nur nicht; das heißt nicht, dass der Anteil nicht erheblich ist (das
     bleibt offen). `Wertung.ofBool (vermutungErheblich p)` ergibt dort `nein`; das ist nur eine ausdrückliche Annahme des
-    Aufrufers, keine Folge des Gesetzes. -/
+    Aufrufers, keine Folge des Gesetzes. Die dreiwertige Form ohne diesen Umkehrschluss ist `vermutungErheblichW`. -/
 def vermutungErheblich (prozent : Nat) : Bool := decide (25 ≤ prozent)
+
+/-- § 2 Abs 2 Z 3 und Abs 5 Z 3 PRG als `Wertung`: Ab 25 vH ergibt die Regelvermutung `ja`, darunter `offen` (nie `nein`,
+    weil unter 25 vH bloß keine Vermutung greift; `vermutungErheblichW_nie_nein`). Auch ab 25 vH gilt „in der Regel
+    anzunehmen“ nur als widerlegliche Vermutung: Der Wert dient als Vorschlag für `Kombination.erheblicherAnteil`, nicht als
+    unwiderlegliche Festlegung. -/
+def vermutungErheblichW (prozent : Nat) : Grundlagen.Wertung.Wertung :=
+  if 25 ≤ prozent then .ja else .offen
 
 /-- § 2 Abs 2 Z 1: eines der Zusammenstellungsmerkmale lit a oder lit b aa bis ee liegt vor. -/
 def zusammengestellt (k : Kombination) : Bool :=
@@ -322,6 +330,57 @@ theorem vermutung_erheblich_ab_25 :
   intro p q hpq hp
   simp only [vermutungErheblich, decide_eq_true_eq] at hp ⊢
   omega
+
+/-- **Satz (Grenzen von `vermutungErheblichW`, § 2 Abs 2 Z 3 und Abs 5 Z 3 PRG):** Ab 25 vH liefert die
+    Vermutung `ja`, darunter (24 vH, 10 vH, 0 vH) `offen`. -/
+theorem vermutungErheblichW_grenzen :
+    vermutungErheblichW 25 = .ja ∧ vermutungErheblichW 24 = .offen ∧
+    vermutungErheblichW 40 = .ja ∧ vermutungErheblichW 10 = .offen ∧
+    vermutungErheblichW 0 = .offen := by
+  decide
+
+/-- **Satz (kein Umkehrschluss unter 25 vH):** `vermutungErheblichW` liefert für keinen Prozentsatz `nein`. -/
+theorem vermutungErheblichW_nie_nein (p : Nat) : vermutungErheblichW p ≠ .nein := by
+  unfold vermutungErheblichW
+  split <;> decide
+
+/-- **Satz (Monotonie in der Informationsordnung):** Mit steigendem Anteil verfeinert sich `vermutungErheblichW`
+    (von `offen` zu `ja`, nie umgekehrt). -/
+theorem vermutungErheblichW_monoton (p q : Nat) (hpq : p ≤ q) :
+    Grundlagen.Wertung.Wertung.Verfeinert (vermutungErheblichW p) (vermutungErheblichW q) := by
+  unfold vermutungErheblichW
+  split
+  · have hq : 25 ≤ q := by omega
+    simp [hq, Grundlagen.Wertung.Wertung.Verfeinert]
+  · simp [Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Satz (Verhältnis zu `vermutungErheblich`):** `Wertung.ofBool (vermutungErheblich p)` verfeinert
+    `vermutungErheblichW p`: ab 25 vH sind beide `ja`, darunter bleibt `vermutungErheblichW` `offen`, während
+    `Wertung.ofBool (vermutungErheblich p)` den Wert `nein` setzt (ausdrückliche Annahme des Aufrufers). -/
+theorem vermutungErheblichW_verfeinert_ofBool (p : Nat) :
+    Grundlagen.Wertung.Wertung.Verfeinert (vermutungErheblichW p)
+      (Grundlagen.Wertung.Wertung.ofBool (vermutungErheblich p)) := by
+  unfold vermutungErheblichW vermutungErheblich
+  split
+  · next h => simp [h, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.Verfeinert]
+  · simp [Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Beispiele (`vermutungErheblichW` in `einordnung`):** Hotel mit Skipass zum Gesamtpreis (ohne wesentliches
+    Merkmal, `nein`): Bei 40 vH ergibt `vermutungErheblichW 40` eine `pauschalreise`; bei 10 vH lässt
+    `vermutungErheblichW 10` die Einordnung `ausnahmeOffen` (anders als `Wertung.ofBool (vermutungErheblich 10)`,
+    das unter Annahme von `nein` zu `keinesDerBeiden` führt). -/
+theorem vermutungErheblichW_beispiele :
+    einordnung { arten := [.unterbringung, .touristisch], gesamtpreis := true,
+                 erheblicherAnteil := vermutungErheblichW 40, wesentlichesMerkmal := .nein } = .pauschalreise ∧
+    einordnung { arten := [.unterbringung, .touristisch], gesamtpreis := true,
+                 erheblicherAnteil := vermutungErheblichW 10, wesentlichesMerkmal := .nein } = .ausnahmeOffen ∧
+    einordnung { arten := [.unterbringung, .touristisch], separateVertraege := true,
+                 einKontaktGetrennteZahlung := true,
+                 erheblicherAnteil := vermutungErheblichW 10, wesentlichesMerkmal := .nein } = .ausnahmeOffen ∧
+    einordnung { arten := [.unterbringung, .touristisch], gesamtpreis := true,
+                 erheblicherAnteil := Grundlagen.Wertung.Wertung.ofBool (vermutungErheblich 10),
+                 wesentlichesMerkmal := .nein } = .keinesDerBeiden := by
+  decide
 
 /-! ## Offene Wertungen: Verhaltenserhalt, Monotonie, Exaktheit (AP 209c) -/
 
