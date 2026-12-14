@@ -1153,10 +1153,10 @@ class TestRichtlinienWebseite(unittest.TestCase):
         self.assertEqual(len(register["bmf-findok"]), 76)
 
         # Gruppen-Übersichtstabelle
-        self.assertIn("[BMF-Richtlinien (Findok)](richtlinien/bmf.html)", uebersicht_md)
+        self.assertIn('<a class="entry-card" href="richtlinien/bmf.html"><b>BMF-Richtlinien (Findok) →</b>', uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("| 76 |", uebersicht_md)
+        self.assertIn("76 Stellen aus 13 Richtlinien", uebersicht_md)
         self.assertIn("2026-12-14", uebersicht_md)
 
         nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
@@ -1332,7 +1332,7 @@ class TestRichtlinienWebseite(unittest.TestCase):
                 Path(tmp), gruppen=gruppen, register_nach_gruppe=register, gruppen_md=gruppen_md
             )
             uebersicht_md, _, _, unterseiten = richtlinien_seite.baue_richtlinien_seiten(repo)
-            self.assertIn("[BMJ-Erlässe](richtlinien/bmj.html)", uebersicht_md)
+            self.assertIn('<a class="entry-card" href="richtlinien/bmj.html"><b>BMJ-Erlässe →</b>', uebersicht_md)
             urls = {s["rel_url"] for s in unterseiten}
             self.assertIn("richtlinien/bmj.html", urls)
             self.assertIn("richtlinien/bmj-stpo-rl.html", urls)

@@ -222,23 +222,24 @@ def lade_und_pruefe(root: Path = ROOT) -> tuple[list[dict], dict[str, list[dict]
 
 
 def gruppen_tabelle_md(gruppen: list[dict], register: dict[str, list[dict]]) -> str:
-    """Erzeugt die Gruppen-Übersichtstabelle (Markdown) für `<!-- RICHTLINIEN_GRUPPEN -->`."""
-    zeilen = [
-        "| Gruppe | Herausgeber | Lizenz | Stellen | Jüngster Abruf |",
-        "|---|---|---|---:|---|",
-    ]
+    """Erzeugt die Gruppenkarten (HTML, große Kacheln) für `<!-- RICHTLINIEN_GRUPPEN -->`."""
+    esc = html.escape
+    karten: list[str] = []
     for g in gruppen:
-        gid = g["id"]
-        eintraege = register.get(gid, [])
+        eintraege = register.get(g["id"], [])
         abrufe = [str(e["abgerufen"]) for e in eintraege if e.get("abgerufen")]
         juengster = max(abrufe) if abrufe else "—"
-        lizenz = g["lizenz"]
-        lizenz_url = g.get("lizenz_url")
-        lizenz_zelle = f"[{lizenz}]({lizenz_url})" if lizenz_url else lizenz
-        zeilen.append(
-            f"| [{g['name']}]({g['seite']}) | {g['herausgeber']} | {lizenz_zelle} | {len(eintraege)} | {juengster} |"
+        richtlinien = sorted({str(e["richtlinie"]) for e in eintraege if e.get("richtlinie")})
+        kurz = ", ".join(richtlinien)
+        lizenz = esc(str(g["lizenz"]))
+        karten.append(
+            f'<a class="entry-card" href="{esc(str(g["seite"]))}">'
+            f'<b>{esc(str(g["name"]))} →</b>'
+            f'<span>{esc(str(g["herausgeber"]))}: {len(eintraege)} Stellen aus {len(richtlinien)} Richtlinien'
+            f'{" (" + esc(kurz) + ")" if kurz else ""}.<br>'
+            f'Jüngster Abruf {esc(juengster)}, Lizenz {lizenz}.</span></a>'
         )
-    return "\n".join(zeilen)
+    return '<div class="entry">' + "".join(karten) + "</div>\n"
 
 
 def sortierte_eintraege(eintraege: list[dict]) -> list[dict]:

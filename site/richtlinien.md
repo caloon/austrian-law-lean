@@ -4,7 +4,18 @@
 
 Neben Gesetzen und Verordnungen spielen in der Praxis Verwaltungsrichtlinien und Erlässe eine große Rolle — im
 Steuerrecht vor allem die Richtlinien des Bundesministeriums für Finanzen (Findok). Diese Seite macht sichtbar,
-welche Richtlinienstellen das Projekt heranzieht, welchen Rechtsstatus sie haben und wann sie zuletzt geprüft wurden.
+welche Richtlinienstellen das Projekt heranzieht (unten: Rechtsstatus und Prüfung).
+
+## Hier geht es weiter: die Richtlinien nach Herausgeber
+
+Die einzelnen Richtlinienstellen (Randzahl, Fassung, Link zum Original, verweisende Lean-Module) stehen auf den
+Gruppenseiten, nicht auf dieser Übersicht. Zum Öffnen eine Karte anklicken:
+
+<!-- RICHTLINIEN_GRUPPEN -->
+
+Die Karten werden beim Bau der Webseite aus [`quellen/richtlinien/gruppen.json`](quellen/richtlinien/gruppen.json) und
+den Gruppenregistern erzeugt. Weitere Gruppen (etwa andere Ministerien) lassen sich später über einen Eintrag in
+`gruppen.json`, eine Registerdatei und eine eigene Gruppenseite ohne Umbau ergänzen.
 
 ## Rechtsstatus
 
@@ -57,14 +68,6 @@ normalisierten Textes im maschinenlesbaren Register unter
 * Das Offline-Gate ([`verify/check_sources.sh`](verify/check_sources.sh)) prüft Pflichtfelder, existierende
   Moduldateien und die Übereinstimmung von Lean-Zitaten mit dem Register, fragt aber nie das Netz ab. Das Abrufdatum
   in den Tabellen ist daher der Stand der letzten Prüfung am Original; ein „aktuell“ behauptet die Seite nie.
-
-## Gruppen
-
-Die Übersicht wird beim Bau der Webseite aus [`quellen/richtlinien/gruppen.json`](quellen/richtlinien/gruppen.json) und
-den Gruppenregistern erzeugt. Weitere Gruppen (etwa andere Ministerien) lassen sich später über einen Eintrag in
-`gruppen.json`, eine Registerdatei und eine eigene Gruppenseite ohne Umbau ergänzen.
-
-<!-- RICHTLINIEN_GRUPPEN -->
 
 ## Haftung und Lizenz
 
