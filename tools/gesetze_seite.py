@@ -523,6 +523,9 @@ def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict]) -> tuple[li
 
 
 def tabellenzeile(z: dict) -> str:
+    """Eine Zeile der Tabelle aller Gesetze; den Balken neben dem Anteil zeichnet `site/style.css` aus `--a` und `--f`."""
+    anteil = z["x"] / z["gesamt"] if z["gesamt"] else 0
+    stil = f' style="--a:{100 * anteil:.1f}%;--f:{farbe(anteil)}"' if anteil else ""
     if z["detail"]:
         name = f'<a href="{e(z["detail"])}">{e(z["kurz"])}</a>'
     else:
@@ -530,7 +533,7 @@ def tabellenzeile(z: dict) -> str:
         name = f'<a class="ris" href="{RIS_GESETZ.format(kreis=k, nr=z["nr"])}">{e(z["kurz"])}</a>'
     return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}</td><td>{e(z['kreis'])}</td>"
             f'<td class="zahl">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
-            f'<td class="zahl">{prozent(z["x"], z["gesamt"])}</td></tr>')
+            f'<td class="zahl anteil"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
 
 
 def tabelle_rahmen(reihen: list[str]) -> str:
