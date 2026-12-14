@@ -28,7 +28,8 @@ Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu 6 Wochen“.
 Rechtsprechung: abgefragt im RIS am 14. Dezember 2026 (Website, Abfrage nach der Norm „NÖ Veranstaltungsgesetz“): Lvwg
 und VwGH ohne Treffer. Keine Entscheidung zu § 4, § 12 oder § 14 gefunden; es gibt daher keinen Rechtsprechungssatz.
 Schlussbestimmungen gelesen: § 18 Abs 2 setzt § 4 Abs 1 und § 14 Abs 1 in der Fassung LGBl. Nr. 104/2025 mit
-1. Jänner 2026 in Kraft; die Übergangsbestimmungen des § 19 betreffen nur das Inkrafttreten der Stammfassung (2007).
+1. Jänner 2026 in Kraft; die Übergangsbestimmungen des § 19 betreffen den Übergang zur Stammfassung (2007) und das
+Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modellierten Fristen und Schwellen.
 
 ## Befunde
 
@@ -153,6 +154,9 @@ theorem nachreichung_spaeter_als_anmeldung (s : Stelle) :
     nachreichungsfristTage s < anmeldefristTage s := by
   cases s <;> decide
 
+/-- Anwendung auf die Gemeinde: Nachreichung bis 14 Tage, Anmeldung bis 28 Tage vor Beginn. -/
+example : 14 < 28 := nachreichung_spaeter_als_anmeldung .gemeinde
+
 /-- § 4 Abs 1 Z 2 lit b: Ab 3 001 gleichzeitigen Besuchern ist die Gemeinde nicht mehr zuständig. -/
 theorem ueber_3000_nicht_gemeinde (v : Veranstaltung) (h : 3000 < v.besucherGleichzeitig) :
     zustaendigkeit v ≠ .gemeinde := by
@@ -164,6 +168,10 @@ theorem ueber_3000_nicht_gemeinde (v : Veranstaltung) (h : 3000 < v.besucherGlei
 /-- Beispiel ohne Besonderheiten: Gemeinde. -/
 def beispielBasis : Veranstaltung :=
   ⟨false, false, 0, false, false, false, false⟩
+
+/-- Anwendung von `ueber_3000_nicht_gemeinde`: ein Fest mit 4 000 gleichzeitigen Besuchern. -/
+example : zustaendigkeit { beispielBasis with besucherGleichzeitig := 4000 } ≠ .gemeinde :=
+  ueber_3000_nicht_gemeinde _ (by decide)
 
 /-- § 4 Abs 1 Z 3 lit a bis c: jede dieser Bedingungen führt für jede Veranstaltung zur Landesregierung
 (Lesart: die Landesregierung geht vor). -/

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Kärntner Veranstaltungsgesetz 2010: Antrags- und Versagungsfristen, Strafrahmen (§§ 6, 15, 30)
 
@@ -9,9 +11,9 @@ RIS, 14. Dezember 2026): § 6 LKT40011783 und § 15 LKT40011790 (ab 1. November 
 Wortlaut (Auszug, RIS):
 
 § 6 Abs 1: „Einer Bewilligung bedürfen, sofern sie nicht vom Anwendungsbereich dieses Gesetzes ausgenommen
-sind, folgende Veranstaltungen: […] lit b: Veranstaltungen, zu denen während des gesamten
-Veranstaltungszeitraums der jeweiligen Veranstaltung mehr als 20.000 Besucher oder Teilnehmer erwartet werden
-[…]“. Die Buchstaben a bis j werden hier nicht einzeln modelliert; die Einordnung nach Gruppe ist Eingabe.
+sind, folgende Veranstaltungen:“, etwa lit b „Veranstaltungen, zu denen während des gesamten
+Veranstaltungszeitraums der jeweiligen Veranstaltung mehr als 20.000 Besucher oder Teilnehmer erwartet werden“
+(lit h ist entfallen). Die Buchstaben a bis j werden hier nicht einzeln modelliert; die Einordnung nach Gruppe ist Eingabe.
 
 § 15 Abs 1: Der Antrag muss „bei Veranstaltungen nach § 6 Abs. 1 lit. i und j spätestens vierzehn Tage, […]
 bei Veranstaltungen nach § 6 Abs. 1 lit. d, e, f, g und h spätestens einen Monat […] bei Veranstaltungen nach
@@ -19,9 +21,12 @@ bei Veranstaltungen nach § 6 Abs. 1 lit. d, e, f, g und h spätestens einen Mon
 zuständigen Behörde einlangen.“
 
 § 15 Abs 4: „Ist die Behörde der Ansicht, dass die Voraussetzungen zur Versagung der Veranstaltung vorliegen, hat
-sie […] lit. a die Bewilligung von Anträgen nach § 6 Abs. 1 lit. i und j innerhalb von 10 Tagen, lit. b […]
-innerhalb von drei Wochen und lit. c […] innerhalb von sechs Wochen ab Einlangen des Antrages mit Bescheid zu
-versagen.“
+sie“ lit a „die Bewilligung von Anträgen nach § 6 Abs. 1 lit. i und j innerhalb von 10 Tagen,“ lit b „[…] innerhalb
+von drei Wochen und“ lit c „[…] innerhalb von sechs Wochen ab Einlangen des Antrages mit Bescheid zu versagen.“
+
+§ 16 Abs 4 (nicht modelliert, ändert den Beginn; Gesamtansicht des Gesetzes im RIS, 14. Dezember 2026): Die Fristen nach
+§ 15 beginnen erst mit dem rechtzeitigen Einlangen eines mängelfreien und vollständigen Antrags; die Behörde darf die
+Entscheidungsfrist nach § 15 einmal angemessen verlängern.
 
 § 30 Abs 1 lit a: Verwaltungsübertretung, wer „bewilligungspflichtige Veranstaltungen ohne Bewilligung oder
 abweichend von dieser durchführt“; § 30 Abs 2: „mit Geldstrafe bis zu 7260 Euro zu bestrafen.“
@@ -36,17 +41,21 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
 
 * **Die Frist richtet sich nach der Gruppe, nicht nach der Größe allein:** Für die Gruppen a bis c ist der Antrag
   zwei Monate, für d bis h einen Monat und für i und j vierzehn Tage vorher einzureichen (`antragsfrist`).
-* **Die Versagungsfrist ist für jede Gruppe kürzer als die Antragszeit:** Ist der Antrag rechtzeitig, kann die
-  Behörde innerhalb der Versagungsfrist noch vor Beginn entscheiden (`versagung_in_antragszeit`). Das gilt
-  mit der Lesart „ein Monat sind 28 Tage“, die den kürzesten Monat nimmt.
+* **Die Versagungsfrist ist für jede Gruppe kürzer als die Antragszeit:** Langt ein vollständiger, mängelfreier
+  Antrag rechtzeitig ein und verlängert die Behörde die Frist nicht (§ 16 Abs 4), endet die Versagungsfrist vor dem
+  Beginn (`versagung_in_antragszeit`, mit der kürzesten Länge der Monate, Annahme 1).
 * **Keine Monatsfrist ist in Tagen festgelegt:** Die Fristen nach Monaten bleiben als `Frist.monate`, die
-  Umrechnung ist nur eine Untergrenze (Annahme 1).
+  Umrechnung ist nur eine Untergrenze (Annahme 1): ein Monat mindestens 28 Tage, zwei Monate mindestens 59 Tage.
 
 ## Annahmen und Lesarten
 
-1. **Lesart Monat:** Für die Rechnung „in Tagen“ zählt jeder Monat mit 28 Tagen (`tageMindest`). Das ist die
-   kürzeste mögliche Dauer (ein Monat hat mindestens 28 Tage); sie ist für den Satz `versagung_in_antragszeit` die ungünstigste Annahme. Ob Monatsfristen nach § 32 AVG
-   zu rechnen sind, ist hier nicht modelliert.
+1. **Lesart Monat:** Für die Rechnung „in Tagen“ zählen `n` Monate mit ihrer kürzesten Länge
+   `Datum.monateUntergrenze n` (ein Monat 28 Tage, zwei Monate 59 Tage; `tageMindest`). Für die Rechnung vorwärts ist
+   diese Schranke in `Datum.monate_laenge` bewiesen und scharf (`Datum.monate_untergrenze_erreicht`). Das Gesetz zählt
+   rückwärts vom Beginn („vor dem geplanten Beginn“); auch dann ist die Frist nicht kürzer: Liegt der Tag gleicher
+   Zahl im früheren Monat, ist es dieselbe Spanne wie vorwärts, und fehlt er (etwa der 31.), liegt der letzte Tag
+   jenes Monats noch früher. Die Schranke ist für den Satz `versagung_in_antragszeit` die ungünstigste Annahme. Ob
+   Monatsfristen nach § 32 AVG zu rechnen sind, ist hier nicht modelliert.
 2. **Gruppen als Eingabe:** Welche Buchstaben des § 6 Abs 1 eine Veranstaltung erfüllt, ist eine Tatfrage und
    wird als `Kategorie` eingegeben. Die Gruppen a bis c, d bis h und i bis j sind nach § 15 zusammengefasst.
 
@@ -98,47 +107,55 @@ def versagungsfrist : Kategorie → Frist
   | .defgh => .wochen 3
   | .abc => .wochen 6
 
-/-- Lesart (Annahme 1): ein Monat sind 28 Tage, eine Woche sind 7 Tage. -/
+/-- Lesart (Annahme 1): `n` Monate mit ihrer kürzesten Länge (`Datum.monateUntergrenze`: ein Monat 28 Tage, zwei
+Monate 59 Tage), eine Woche sind 7 Tage. -/
 def tageMindest : Frist → Nat
   | .tage n => n
   | .wochen n => 7 * n
-  | .monate n => 28 * n
+  | .monate n => Grundlagen.Datum.monateUntergrenze n
 
-/-- § 15 Abs 1 lit c und § 15 Abs 4 lit c: zwei Monate sind mindestens 56 Tage; sechs Wochen sind 42 Tage.
+/-- § 15 Abs 1 lit c und § 15 Abs 4 lit c: zwei Monate sind mindestens 59 Tage; sechs Wochen sind 42 Tage.
 Definitionsentfaltung (ausgewiesen). -/
-theorem abc_fristen : tageMindest (antragsfrist .abc) = 56 ∧ tageMindest (versagungsfrist .abc) = 42 := by
+theorem abc_fristen : tageMindest (antragsfrist .abc) = 59 ∧ tageMindest (versagungsfrist .abc) = 42 := by
   decide
 
 /-- § 15 Abs 1: Ein Antrag, der `tage` Tage vor Beginn einlangt, ist **sicher verspätet**, wenn er auch die
-Mindestdauer der Frist (Annahme 1: Monat mindestens 28 Tage) unterschreitet. Das Gegenteil heißt nicht „rechtzeitig“:
-ein Monat kann länger als 28 Tage sein, das Modell rechnet die Monate nach dem Kalender nicht aus. -/
+Mindestdauer der Frist (Annahme 1: ein Monat mindestens 28, zwei Monate mindestens 59 Tage) unterschreitet. Das Gegenteil
+heißt nicht „rechtzeitig“: die Monate können länger sein, das Modell rechnet sie nach dem Kalender nicht aus. Ob die
+Behörde einen verspäteten Antrag zurückweist oder trotzdem behandelt (§ 15 Abs 1 letzter Satz), ist nicht modelliert. -/
 def antragSicherVerspaetet (k : Kategorie) (tage : Nat) : Bool :=
   decide (tage < tageMindest (antragsfrist k))
 
-/-- § 15 Abs 1: die Grenzen der sicheren Verspätung beidseitig: 13/14 (ij), 27/28 (defgh), 55/56 (abc). Ab der
+/-- § 15 Abs 1: die Grenzen der sicheren Verspätung beidseitig: 13/14 (ij), 27/28 (defgh), 58/59 (abc). Ab der
 Mindestdauer ist das Modell nicht mehr sicher (Kalendermonate). -/
 theorem antrag_sicher_verspaetet_grenzen :
     antragSicherVerspaetet .ij 13 = true ∧ antragSicherVerspaetet .ij 14 = false ∧
       antragSicherVerspaetet .defgh 27 = true ∧ antragSicherVerspaetet .defgh 28 = false ∧
-      antragSicherVerspaetet .abc 55 = true ∧ antragSicherVerspaetet .abc 56 = false := by
+      antragSicherVerspaetet .abc 58 = true ∧ antragSicherVerspaetet .abc 59 = false := by
   decide
 
-/-- Die Versagungsfrist ist in jeder Gruppe kürzer als die kürzeste Antragszeit: Wer rechtzeitig beantragt
-hat, kann innerhalb der Versagungsfrist noch vor Beginn versagt werden. -/
+/-- Die Versagungsfrist ist in jeder Gruppe kürzer als die kürzeste Antragszeit: Läuft sie ab dem Einlangen eines
+rechtzeitigen Antrags (vollständig und mängelfrei, ohne Verlängerung nach § 16 Abs 4), endet sie vor dem Beginn. -/
 theorem versagung_in_antragszeit (k : Kategorie) :
     tageMindest (versagungsfrist k) < tageMindest (antragsfrist k) := by
   cases k <;> decide
 
-/-- § 15 Abs 1: die Antragsfristen in Tagen (Definitionsentfaltung, ausgewiesen), mit der Lesart aus Annahme 1: vierzehn Tage (ij), ein Monat
-als 28 Tage (defgh), zwei Monate als 56 Tage (abc). -/
+/-- Anwendung von `versagung_in_antragszeit` auf die Gruppe lit d bis h: drei Wochen (21 Tage) gegen mindestens einen
+Monat (28 Tage). -/
+example : tageMindest (versagungsfrist .defgh) = 21 ∧ tageMindest (antragsfrist .defgh) = 28 ∧
+    tageMindest (versagungsfrist .defgh) < tageMindest (antragsfrist .defgh) :=
+  ⟨by decide, by decide, versagung_in_antragszeit .defgh⟩
+
+/-- § 15 Abs 1: die Antragsfristen in Tagen (Definitionsentfaltung, ausgewiesen), mit der Lesart aus Annahme 1: vierzehn
+Tage (ij), ein Monat mindestens 28 Tage (defgh), zwei Monate mindestens 59 Tage (abc). -/
 theorem antragsfrist_werte :
     tageMindest (antragsfrist .ij) = 14 ∧ tageMindest (antragsfrist .defgh) = 28 ∧
-      tageMindest (antragsfrist .abc) = 56 := by
+      tageMindest (antragsfrist .abc) = 59 := by
   decide
 
-/-- Beispiel: die Gruppe abc hat sechs Wochen (42 Tage) Versagungszeit, der Antrag kam 56 Tage vor
-Beginn; sie endet also 14 Tage vor Beginn. -/
-example : tageMindest (versagungsfrist .abc) + 14 = tageMindest (antragsfrist .abc) := by decide
+/-- Beispiel: die Gruppe abc hat sechs Wochen (42 Tage) Versagungszeit; kam der Antrag 59 Tage vor Beginn (die
+kürzeste Länge von zwei Monaten), endet sie 17 Tage vor Beginn. -/
+example : tageMindest (versagungsfrist .abc) + 17 = tageMindest (antragsfrist .abc) := by decide
 
 /-- § 30 Abs 2: Geldstrafe bis zu 7 260 Euro. -/
 def hoechstStrafeEuro : Nat := 7260

@@ -105,3 +105,20 @@ Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 2, Klasse 4: 5
 * **4.4 (`antragsfrist_werte`):** als Definitionsentfaltung gekennzeichnet.
 * **4.5 (Fragen, Fristverlängerung Ktn.):** `frage_noe_konzert_nicht_gemeinde` beweist jetzt `= .bezirksverwaltungsbehoerde`. § 15 Abs 7, Abs 6 und
   § 16 Abs 4 Ktn. stehen unter „Nicht modelliert“.
+
+## Nachtrag aus der Endprüfung
+
+* **2.2, schärfer:** Die Untergrenze für Monate ist jetzt die scharfe Schranke `Datum.monateUntergrenze` (ein Monat 28, zwei
+  Monate 59 Tage, wie der Bericht unter 2.2 rechnet) statt 28 Tage je Monat; die Grenzen der sicheren Verspätung sind 13/14,
+  27/28 und 58/59 (`KtnVAG.Anzeige.antrag_sicher_verspaetet_grenzen`), die Begründung für die Rechnung rückwärts vom Beginn
+  steht in Annahme 1.
+* **Ktn., Beginn der Versagungsfrist:** Befund, Satz `KtnVAG.Anzeige.versagung_in_antragszeit` und die Frage zur
+  Versagungsfrist nennen jetzt § 16 Abs 4 (Beginn erst mit vollständigem, mängelfreiem Antrag; einmalige Verlängerung).
+  Die Frage hieß vorher „höchstens sechs Wochen“ mit „Ja“; das sagte mehr, als § 15 Abs 4 mit § 16 Abs 4 trägt.
+* **Stmk., Gefährdung:** „keine Gefährdung zu erwarten“ (§ 2 Z 9 lit a) ist eine Prognose und jetzt eine `Wertung`
+  (`gefaehrdung`) statt eines Bool-Felds. `StmkVAG.Anzeige.verfahren` hat den Ausgang `Verfahren.offen`; feststehende
+  Großveranstaltung und fehlende Tatsachen gehen vor (`StmkVAG.Anzeige.feststehend_schlaegt_offen`), Monotonie und
+  Exaktheit über die Schnittstelle (`StmkVAG.Anzeige.verfahren_monoton_exakt`).
+* **4.3 (Gliederungszeichen in Zitaten):** doch geändert: Die Bezeichnungen der Buchstaben (lit a, lit b) stehen jetzt außerhalb
+  der Anführungszeichen, damit jedes Zitat nur Wortlaut enthält.
+* **NÖ, Schlussbestimmungen:** Der Kopf nennt jetzt auch § 19 Abs 6 (Inkrafttreten 2018), nicht nur den Übergang 2007.

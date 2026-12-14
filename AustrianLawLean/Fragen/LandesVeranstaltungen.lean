@@ -6,7 +6,8 @@ import AustrianLawLean.KtnVAG.Anzeige
 # Fragen: Landes-Veranstaltungsgesetze (Niederösterreich, Steiermark, Kärnten)
 
 Beispielfragen an `NOeVAG.Anzeige`, `StmkVAG.Anzeige` und `KtnVAG.Anzeige`. Die Antworten gelten im Modell
-(siehe Dateikopf der Module: Lesarten für „oder“-Bedingungen, Wochen mit sieben Tagen, Monate mit 28 Tagen).
+(siehe Dateikopf der Module: Lesarten für „oder“-Bedingungen, Wochen mit sieben Tagen, Monate mit ihrer kürzesten
+Länge).
 Alle Zahlen sind erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -35,9 +36,11 @@ theorem frage_noe_anmeldung_zu_spaet :
 und läuft von 10 bis 20 Uhr; eine Gefährdung im Sinn des § 4 Abs 2 Z 1 ist nicht zu erwarten, ein
 Gastgewerbebetrieb ist es nicht. Genügt eine Meldung?
     **Antwort:** Ja: Das ist eine Kleinveranstaltung (§ 2 Z 9 Stmk. Veranstaltungsgesetz). Die Meldung ist
-    spätestens zwei Wochen vor Beginn zu erstatten (§ 7 Abs 2; Frist: `frist`). -/
+    spätestens zwei Wochen vor Beginn zu erstatten (§ 7 Abs 2; Frist: `frist`). Annahme: Die Wertung „keine Gefährdung
+    zu erwarten“ (lit a) ist mit `nein` entschieden, wie die Frage es sagt; bliebe sie offen, wäre auch die Verfahrensart
+    offen. -/
 theorem frage_stmk_kinderfest_melden :
-    StmkVAG.Anzeige.verfahren ⟨250, 250, 10, 20, 1, false⟩ = StmkVAG.Anzeige.Verfahren.melden := by
+    StmkVAG.Anzeige.verfahren ⟨250, 250, 10, 20, 1, .nein⟩ = StmkVAG.Anzeige.Verfahren.melden := by
   decide
 
 /-- **Frage:** Bei meinem Sommerfest in der Steiermark kommen insgesamt 250 Gäste, aber 350 können gleichzeitig
@@ -48,21 +51,24 @@ dort sein (sonst wie beim Kinderfest). Genügt wieder eine Meldung?
     allein, wäre es eine Meldung (siehe Dateikopf von `StmkVAG/Anzeige.lean`). Der Satz zeigt nur das Ergebnis der
     Lesart des Modells. -/
 theorem frage_stmk_fest_anzeigen :
-    StmkVAG.Anzeige.verfahren ⟨250, 350, 10, 20, 1, false⟩ = StmkVAG.Anzeige.Verfahren.anzeigen := by
+    StmkVAG.Anzeige.verfahren ⟨250, 350, 10, 20, 1, .nein⟩ = StmkVAG.Anzeige.Verfahren.anzeigen := by
   decide
 
 /-- **Frage:** Ich will in Kärnten eine Veranstaltung der Gruppe lit. d bis h (etwa Peep-Show-Vorführungen oder
 Tierschauen) durchführen. Reicht der Antrag drei Wochen vor Beginn?
     **Antwort:** Nein: Der Antrag muss spätestens einen Monat vor dem geplanten Beginn einlangen (§ 15 Abs 1
-    lit b). Mit der Lesart, dass ein Monat 28 Tage hat, ist eine Frist von 21 Tagen zu kurz. -/
+    lit b). Ein Monat hat mindestens 28 Tage, 21 Tage sind also sicher zu spät. Die Behörde darf den verspäteten Antrag
+    dann ohne weitere Prüfung zurückweisen oder ihn trotzdem behandeln (§ 15 Abs 1 letzter Satz, nicht modelliert). -/
 theorem frage_ktn_antrag_zu_spaet :
-    KtnVAG.Anzeige.tageMindest (KtnVAG.Anzeige.antragsfrist .defgh) > 21 := by
+    KtnVAG.Anzeige.antragSicherVerspaetet .defgh 21 = true := by
   decide
 
-/-- **Frage:** Hat die Kärntner Behörde bei einer Veranstaltung der Gruppe lit. a bis c höchstens sechs Wochen Zeit,
-einen Antrag mit Bescheid zu versagen?
-    **Antwort:** Ja: Sind die Voraussetzungen zur Versagung gegeben, hat die Behörde innerhalb von sechs Wochen ab
-    Einlangen des Antrages mit Bescheid zu versagen (§ 15 Abs 4 lit c Kärntner Veranstaltungsgesetz). -/
+/-- **Frage:** Wie viel Zeit hat die Kärntner Behörde bei einer Veranstaltung der Gruppe lit. a bis c, einen Antrag
+mit Bescheid zu versagen?
+    **Antwort:** Sechs Wochen: Sind die Voraussetzungen zur Versagung gegeben, hat die Behörde innerhalb von sechs
+    Wochen ab Einlangen des Antrages mit Bescheid zu versagen (§ 15 Abs 4 lit c Kärntner Veranstaltungsgesetz). Die
+    Frist beginnt erst mit dem Einlangen eines vollständigen und mängelfreien Antrags, und die Behörde darf sie einmal
+    angemessen verlängern (§ 16 Abs 4, nicht modelliert). -/
 theorem frage_ktn_versagung_sechs_wochen :
     KtnVAG.Anzeige.versagungsfrist .abc = KtnVAG.Anzeige.Frist.wochen 6 := by
   decide
