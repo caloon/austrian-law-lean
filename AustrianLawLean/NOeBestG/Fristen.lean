@@ -52,8 +52,8 @@ andere Bestimmungen. Die Fristen sind deshalb im Modell nach dem Wortlaut gelese
   geeignete Maßnahmen vorliegen (`ab_elftem_tag_wertung`). Das folgt aus der Struktur des § 11: Der Aufschub ist ein
   eigener Tatbestand ab dem elften Tag. Ein bloßes Zuwarten vom zehnten auf den elften Tag ist daher nicht „zulässig“;
   die Wertung verlangt die Maßnahmen.
-* **Eine Wertung bleibt offen, wo sie offen ist (`offen_nur_nach_zehn`):** Bis zum zehnten Tag entscheidet das Gesetz
-  selbst; ab dem elften Tag ist das Ergebnis genau die Wertung des Aufschubs.
+* **Bis zum zehnten Tag entscheidet das Gesetz selbst (`offen_nur_nach_zehn`):** Das Ergebnis ist dort `ja` oder `nein`,
+  für jede Wertung des Aufschubs; ab dem elften Tag ist es genau diese Wertung (`ab_elftem_tag_wertung`).
 
 ## Nicht modelliert
 
@@ -102,6 +102,11 @@ theorem kuehlung_verlaengert (n : Nat) (h : bestattungRechtzeitig false n = true
   simp [bestattungRechtzeitig, bestattungsfristTage] at h ⊢
   omega
 
+/-- Die Kühlung verlängert die Frist strikt: Am fünften Tag ist die Bestattung mit Kühlung rechtzeitig, ohne nicht. -/
+theorem kuehlung_verlaengert_strikt :
+    bestattungRechtzeitig true 5 = true ∧ bestattungRechtzeitig false 5 = false := by
+  decide
+
 /-- Die Grenzen der Totenbeschau-Frist: 24 Stunden noch rechtzeitig, 25 nicht mehr. -/
 theorem totenbeschau_grenze :
     totenbeschauRechtzeitig 24 = true ∧ totenbeschauRechtzeitig 25 = false := by
@@ -135,10 +140,15 @@ theorem ab_elftem_tag_wertung (kuehl : Bool) (n : Nat) (w : Wertung) (h : 11 ≤
   unfold bestattungsfristW
   simp [h1, h2]
 
-/-- Bis zum zehnten Tag ist das Ergebnis nie offen: § 11 Abs 1 entscheidet dort selbst. -/
+/-- Bis zum zehnten Tag ist das Ergebnis `ja` oder `nein`, für jede Wertung des Aufschubs: § 11 Abs 1 entscheidet dort selbst. -/
 theorem offen_nur_nach_zehn :
-    ∀ kuehl : Bool, ∀ n : Nat, n < 11 → bestattungsfristW kuehl n .offen ≠ .offen := by
-  decide
+    ∀ kuehl : Bool, ∀ n : Nat, n < 11 → ∀ w : Wertung, bestattungsfristW kuehl n w = .ja ∨ bestattungsfristW kuehl n w = .nein := by
+  intro kuehl n hn w
+  unfold bestattungsfristW
+  by_cases h1 : n ≤ bestattungsfristTage kuehl
+  · simp [h1]
+  · have h2 : n ≤ 10 := by omega
+    simp [h1, h2]
 
 /-- Beispiele, die jedes Ergebnis erreichen: `ja` innerhalb der Frist, `nein` zwischen fünftem und zehntem Tag ohne
 Kühlung, `ja` über zehn Tage mit geeignetem Aufschub, `offen` über zehn Tage ohne Entscheidung. -/
