@@ -39,6 +39,27 @@ jobs:
           key: docbuild-${{ hashFiles('lean-toolchain', 'docbuild/lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
             docbuild-${{ hashFiles('lean-toolchain', 'docbuild/lake-manifest.json') }}-
+      # UnicodeBasic (von doc-gen4 gebraucht) liest seine C-Dateien in der Reihenfolge des Dateisystems ein. Auf jedem neuen
+      # Rechner kann sie anders sein; dann hat die Bibliothek einen anderen Inhalt, und doc-gen4, die Doku von Lean selbst und
+      # alle Module werden trotz Cache neu gebaut. Sortiert bleibt der Cache gültig. Entfällt, sobald UnicodeBasic selbst sortiert.
+      - name: Dateireihenfolge in UnicodeBasic festlegen (damit der Cache hält)
+        run: |
+          (cd docbuild && lake resolve-deps)
+          f=.lake/packages/UnicodeBasic/lakefile.lean
+          alt='(← (pkg.dir / "UnicodeCLib").readDir)'
+          neu='((← (pkg.dir / "UnicodeCLib").readDir).qsort (·.fileName < ·.fileName))'
+          python3 - "$f" "$alt" "$neu" <<'PY'
+          import sys
+          datei, alt, neu = sys.argv[1:]
+          text = open(datei, encoding="utf-8").read()
+          if neu in text:
+              print("schon sortiert (aus dem Cache)")
+          elif text.count(alt) == 1:
+              open(datei, "w", encoding="utf-8").write(text.replace(alt, neu))
+              print("sortiert")
+          else:
+              print("::warning::UnicodeBasic/lakefile.lean hat sich geändert; diesen Schritt prüfen, der Doku-Cache hält sonst vielleicht nicht")
+          PY
       - name: API-Dokumentation bauen
         run: |
           cd docbuild
