@@ -1538,3 +1538,8 @@ import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
+import AustrianLawLean.ZustG.Empfaenger
+import AustrianLawLean.StGB.Ersatzfreiheitsstrafe
+import AustrianLawLean.AVG.Entscheidungsfrist
+import AustrianLawLean.StGB.Erschwerungsgruende
+import AustrianLawLean.ZustG.OeffentlicheBekanntmachung

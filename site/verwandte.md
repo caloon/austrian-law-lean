@@ -65,7 +65,8 @@ sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe 
 
 **Dieselben Fragen, unabhängig gefunden.** Am Vormittag des ersten Tages standen im Register von Offenes Recht drei Befunde, alle der Art
 „Mehrdeutigkeit“ und alle zur Kalenderrechnung: einer zu einer Frist, zwei zum Zeitpunkt einer Zustellung (zu § 10 ZustG schreibt Offenes Recht
-selbst: „eine Zustellfiktion, keine Frist“):
+selbst: „eine Zustellfiktion, keine Frist“). Befund 4 bis 8 (ebenfalls Mehrdeutigkeit, am 10. 12. 2026 eingestellt) haben wir einzeln gegen
+RIS, Rechtsprechung und Materialien geprüft; die Behauptungen eines Dritten haben wir nicht übernommen, die Ergebnisse stehen in den Modulen:
 
 - [§ 26 Abs 2 ZustG](https://offenesrecht.at/#/code/befund/2): Zählt der Samstag beim „dritten Werktag“ mit? Die Frage steht hier
   seit 5. 12. 2026 als Lesart in `ZustG.Zustellung` und als Issue #5, mit zwei Belegen, die dort fehlen: dem Gegenschluss aus § 35 Abs 6
@@ -81,8 +82,28 @@ selbst: „eine Zustellfiktion, keine Frist“):
   (`ohne_sonntagFeiertag_gdw`). Die zweite Lesart von Offenes Recht (§ 903 ABGB entsprechend) ist im Ergebnis unsere dritte. Eine
   Entscheidung des VwGH oder OGH dazu fand sich im RIS nicht; die Rechtssätze zu § 10 ZustG betreffen den Auftrag und großteils die
   Fassung vor 2013 (Hinterlegung bei der Behörde).
+- [§ 13 Abs 1 und 3 ZustG](https://offenesrecht.at/#/code/befund/4): Wer ist Empfänger, wenn die Behörde eine „andere Person“
+  anordnet und der Empfänger eine juristische Person ist? Der Wortlaut lässt beide Reihenfolgen zu; `ZustG.Empfaenger` führt sie als
+  Lesarten und zeigt, wann sie abweichen (`ZustG.Empfaenger.lesarten_weichen_ab_gdw`). Die Rechtsprechung stützt eher die Ersetzung zuerst (VwGH
+  90/16/0187, bestätigt durch Ra 2023/13/0048: Abs 3 greift nur, wenn die Behörde eine juristische Person als Empfänger nennt); eine
+  Entscheidung gerade zum Zusammentreffen fand sich nicht.
+- [§ 19 Abs 3 StGB](https://offenesrecht.at/#/code/befund/5): Was ist die Ersatzfreiheitsstrafe bei einer ungeraden Zahl von
+  Tagessätzen? Echte Mehrdeutigkeit: Abrunden und Aufrunden unterscheiden sich genau bei ungerader Zahl um genau einen Tag
+  (`StGB.Ersatzfreiheitsstrafe.lesarten_weichen_ab_gdw`, `unterschied_hoechstens_ein_tag`). Im RIS gibt es dazu keine Entscheidung.
+- [§ 73 Abs 3 AVG](https://offenesrecht.at/#/code/befund/6): Zählt der Tag des Einlangens des Devolutionsantrags in die
+  Entscheidungsfrist mit? Der Wortlaut ist formal offen, aber nach § 32 Abs 2 AVG und VwGH 2001/17/0207 (zur gleich gebauten Regel
+  des VwGG) endet die Frist mit dem gleich bezifferten Tag; die Gegenlesart ist in `AVG.Entscheidungsfrist` nur als Gegenprobe
+  geführt (`lesarten_weichen_um_einen_tag_ab`). Entscheidung zu Abs 3 selbst: keine gefunden.
+- [§ 33 Abs 2 StGB](https://offenesrecht.at/#/code/befund/7): Gilt „vorsätzlich“ auch für die sonstige strafbare Handlung unter
+  Gewalt oder gefährlicher Drohung? Der Wortlaut lässt beides zu. Die Vorgängerfassung und § 39a Abs 1 StGB verlangen Vorsatz; die
+  Materialien (970/A XXVI. GP) sagen nur „Vereinheitlichung“. `StGB.Erschwerungsgruende` zeigt, dass der Unterschied nur
+  fahrlässige Gewalttaten außerhalb der Abschnitte betrifft (`StGB.Erschwerungsgruende.lesarten_weichen_ab_gdw`, `enger_als`). Keine Entscheidung.
+- [§ 25 Abs 1 ZustG](https://offenesrecht.at/#/code/befund/8): Gilt die öffentliche Bekanntmachung am letzten Tag der zwei Wochen oder
+  erst am Tag danach? Echte Mehrdeutigkeit: Die Lesarten in `ZustG.OeffentlicheBekanntmachung` unterscheiden sich immer um genau einen
+  Tag (`lesarten_weichen_ab`), und das schlägt auf Folgefristen durch (`folgefrist_verschieden`), außer das Ende liegt auf einem
+  freien Tag (`folgefrist_gleich_am_wochenende`). Eine Entscheidung zu dieser Frage fand sich im RIS nicht.
 
-Dass beide Projekte zuerst an der Kalenderrechnung hängen bleiben, ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
+Dass beide Projekte zuerst an der Kalenderrechnung hängen bleiben (auch Befund 5 bis 8 sind Frist- und Zählfragen), ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
 Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, #41, #141, #146, #181, #400).
 
 **Was wir mitnehmen können.**
@@ -91,8 +112,8 @@ Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, 
    (Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Zirkelverweis, Schwellensprung) als Lean-Aussagen.
    Widerspruch, Lücke und Leerlauf haben dieselbe Form wie im Basismodul von Offenes Recht, Redundanz ist gleichwertig
    (`redundanz_iff_basis`); die übrigen sind eigene Definitionen.
-   `Befunde.Register` führt elf bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
-   „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Drei Einträge verweisen auf die Befunde von
+   `Befunde.Register` führt sechzehn bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
+   „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Acht Einträge verweisen auf die Befunde von
    Offenes Recht.
 2. **Ein Schlüssel je Stelle im RIS.** Trägt jede Definition die Dokumentnummer und die Stelle (Absatz, Ziffer), lässt sich die
    Abdeckung je Paragraph maschinell zählen (siehe Punkt 4 unten). Unsere Docstrings nennen die Stelle, aber nicht in
