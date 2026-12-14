@@ -42,13 +42,16 @@ Einschätzung der Minderung, die § 11 voraussetzt, steht in `KOVG/Minderung.lea
   20 Prozent der Grundrente gibt.
 * **Erhöhung nach dem Geburtstag, erst im Folgemonat (`erhoehung_nach_monat`):** Die Erhöhung nach § 11 Abs 2 wirkt vom
   Ersten des Monats, der auf die Vollendung des 60. Lebensjahres (Männer) bzw. 55. (Frauen) folgt. Wer am 14. 12. 2026
-  60 wird, bekommt sie erst ab 1. 1. 2027, nicht im Dezember 2026.
+  60 wird, bekommt sie erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
+  der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Erhöhung ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
 
 **Annahmen:** (1) Die Grundrente ist der Betrag für erwerbsunfähige Schwerbeschädigte mal dem Hundertsatz; die Beträge
 sind nicht modelliert. (2) Zusatzrente (§ 12), Schwerstbeschädigtenzulage (§ 14 bis 17), Familienzulagen und die
 Abs 3 des § 11 (Erhöhung mit 65, 70, 75, 80 Jahren, die den Betrag aus Abs 2 ersetzt) sind nicht modelliert.
-(3) Der Tag der Geburt spielt keine Rolle: Die Erhöhung beginnt am Ersten des Folgemonats, nur der Monat der
-Vollendung zählt. Eine Sonderregel für den 29. Februar braucht das Modell deshalb nicht.
+(3) Lesart: Das Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet (Konvention des Repositoriums,
+`Grundlagen/Lebensalter.lean`, VwGH 95/08/0240). Nur der Monat der Vollendung zählt; er ist der Monat des Geburtstags, außer
+bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_des_monats`). Eine Sonderregel für den
+29. Februar braucht das Modell deshalb nicht.
 
 ## Nicht modelliert
 
@@ -86,13 +89,16 @@ def grundrentenProzent (m : Nat) : Option Nat :=
 def stufen : List Nat := [20, 30, 40, 50, 60, 70, 80, 90, 100]
 
 /-- § 11 Abs 2 KOVG: Erhöhung vom Ersten des Monats nach der Vollendung des 60. Lebensjahres (Männer) bzw. des
-55. Lebensjahres (Frauen). Gibt den ersten Tag an, ab dem die Erhöhung gilt. Beispiel: Vollendung am 14. 12. führt auf
-den 1. 1. des Folgejahres. -/
+55. Lebensjahres (Frauen). Gibt den ersten Tag an, ab dem die Erhöhung gilt. Das Lebensjahr ist nach der Konvention des
+Repositoriums (`Grundlagen/Lebensalter.lean`, VwGH 95/08/0240) mit Ablauf des Tages vor dem Geburtstag vollendet (Lesart).
+Wer am Ersten eines Monats geboren ist, vollendet es daher am Letzten des Vormonats, und die Erhöhung beginnt am
+Geburtstag selbst; sonst am Ersten des Monats nach dem Geburtstag. Beispiel: Geburtstag am 14. 12. führt auf den 1. 1. des
+Folgejahres, Geburtstag am 1. 12. auf den 1. 12. -/
 def erhoehungBeginn (geburt : Grundlagen.Datum) (maennlich : Bool) : Grundlagen.Datum :=
   let jahre := if maennlich then 60 else 55
-  let vollendung : Grundlagen.Datum := ⟨geburt.jahr + jahre, geburt.monat, geburt.tag⟩
-  if vollendung.monat == 12 then ⟨vollendung.jahr + 1, 1, 1⟩
-  else ⟨vollendung.jahr, vollendung.monat + 1, 1⟩
+  if geburt.tag == 1 then ⟨geburt.jahr + jahre, geburt.monat, 1⟩
+  else if geburt.monat == 12 then ⟨geburt.jahr + jahre + 1, 1, 1⟩
+  else ⟨geburt.jahr + jahre, geburt.monat + 1, 1⟩
 
 /-- § 11 Abs 2 KOVG: Die Erhöhung gilt am Stichtag `stichtag` für Schwerbeschädigte (§ 9 Abs 2, Parameter `schwer`, Tatsache),
 wenn dieser nicht vor ihrem Beginn liegt. -/
@@ -118,6 +124,15 @@ theorem erhoehung_nach_monat :
     erhoeht ⟨1966, 12, 14⟩ ⟨2026, 12, 31⟩ true true = false ∧
     erhoeht ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true true = true ∧
     erhoeht ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true false = false := by decide
+
+/-- § 11 Abs 2, Lesart der Vollendung mit Ablauf des Vortags: Wer am 1. 12. 1966 geboren ist, hat das 60. Lebensjahr am
+30. 11. 2026 vollendet; die Erhöhung gilt ab 1. 12. 2026, am 30. 11. 2026 noch nicht. Wer am 2. 12. 1966 geboren ist,
+bekommt sie erst ab 1. 1. 2027. -/
+theorem erhoehung_erster_des_monats :
+    erhoeht ⟨1966, 12, 1⟩ ⟨2026, 11, 30⟩ true true = false ∧
+    erhoeht ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ true true = true ∧
+    erhoeht ⟨1966, 12, 2⟩ ⟨2026, 12, 31⟩ true true = false ∧
+    erhoeht ⟨1966, 12, 2⟩ ⟨2027, 1, 1⟩ true true = true := by decide
 
 /-- § 11 Abs 2 für Frauen ab dem 55. Lebensjahr: Geburt am 31. 12. 1971; erhöht ab 1. 1. 2027. -/
 theorem erhoehung_frau_beispiel :
