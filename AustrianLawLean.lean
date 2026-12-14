@@ -1633,3 +1633,12 @@ import AustrianLawLean.ABGB.Schenkung
 import AustrianLawLean.ABGB.SchenkungRueckforderung
 import AustrianLawLean.ABGB.Verwahrung
 import AustrianLawLean.ABGB.VerwahrungHaftung
+import AustrianLawLean.ABGB.Vorkaufsrecht
+import AustrianLawLean.ABGB.KaufAufProbe
+import AustrianLawLean.ABGB.BessererKaeufer
+import AustrianLawLean.ABGB.Verkaufsauftrag
+import AustrianLawLean.ABGB.Bestandvertrag
+import AustrianLawLean.ABGB.BestandGebrauch
+import AustrianLawLean.ABGB.BestandZins
+import AustrianLawLean.ABGB.BestandZinsErlass
+import AustrianLawLean.ABGB.BestandEnde
