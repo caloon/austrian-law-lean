@@ -1538,6 +1538,10 @@ import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.Fragen.BestattungRest
+import AustrianLawLean.NOeBestG.Fristen
+import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
