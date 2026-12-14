@@ -512,8 +512,8 @@ theorem auskragung_grenzen :
     Bauteil.zugerechnet ⟨.vordach, 70, 500⟩ = 0 ∧ Bauteil.zugerechnet ⟨.vordach, 71, 500⟩ = 500 := by
   decide
 
-/-- **Satz (Gerätehütte mit Freigrenze):** Bei 5 m² Bodenfläche fällt die Hütte unter § 12 Abs 4, mit 1 cm² mehr nicht mehr;
-    ebenso bei 2,20 m und 2,21 m Höhe, und mit Fenster nie. -/
+/-- **Grenzbeispiele (Gerätehütte mit Freigrenze):** Bei 5 m² Bodenfläche fällt die Hütte unter § 12 Abs 4, mit 1 cm² mehr
+    nicht mehr; ebenso bei 2,20 m und 2,21 m Höhe; am Beispiel einer kleinen Hütte mit Fenster: nicht. -/
 theorem huette_freigrenze :
     huetteNachAbs4 ⟨quadratmeter 5, 220, 11000, true, true, false⟩ = true ∧
     huetteNachAbs4 ⟨quadratmeter 5 + 1, 220, 11000, true, true, false⟩ = false ∧
@@ -521,8 +521,8 @@ theorem huette_freigrenze :
     huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, false, false⟩ = false := by
   decide
 
-/-- Grenzen des § 2 Abs 9 beidseitig: 5 m² und 3 m sind ein Nebengebäude, 5 m² und 1 cm² oder 3,01 m nicht, mit
-    Aufenthaltsraum nie. -/
+/-- Grenzen des § 2 Abs 9 beidseitig: 5 m² und 3 m sind ein Nebengebäude, 5 m² und 1 cm² oder 3,01 m nicht, am Beispiel
+    mit Aufenthaltsraum ebenfalls nicht. -/
 theorem nebengebaeude_grenzen :
     istNebengebaeude ⟨false, false, quadratmeter 5, 300, 15000⟩ = true ∧
     istNebengebaeude ⟨false, false, quadratmeter 5 + 1, 300, 15000⟩ = false ∧
@@ -654,7 +654,8 @@ def mustervorhaben : Vorhaben :=
 
 /-- **Rechtsprechungssatz (VwGH 3. 5. 2011, 2009/05/0012):** Sind bebaute Fläche, Volumen und Höhe eingehalten, darf der Bau
     deshalb noch nicht „jedenfalls“ errichtet werden: Beim Mustervorhaben sind alle modellierten Grenzen genau ausgeschöpft,
-    und doch ist es unzulässig, wenn es § 15 widerspricht; offen, solange das nicht beurteilt ist. -/
+    und doch ist es unzulässig, wenn es § 15 widerspricht; offen, solange das nicht beurteilt ist. *Ausgewiesen:* Die
+    Rechtsaussage steckt in der Definition von `zulaessigkeit` (Wertung neben den Grenzen); der Satz zeigt sie am Beispiel. -/
 theorem grenzen_reichen_nicht :
     bebauteFlaeche mustervorhaben = quadratmeter 35 ∧ grenzenFestgestellt mustergarten mustervorhaben = true ∧
     zulaessigkeit mustergarten mustervorhaben .nein = .nein ∧
@@ -703,15 +704,16 @@ theorem abstand_sprung_10m (a : Nat) (h1 : 100 ≤ a) (h2 : a < 200) :
   have ha : a ≠ 0 := by omega
   simp [ha, h1, Nat.not_le.mpr h2]
 
-/-- Grenzen des § 14 Abs 3 beidseitig: 2 m und 1,99 m im breiten Garten, 1 m und 0,99 m im schmalen; zwei angebaute Seiten
-    nie. -/
+/-- Grenzen des § 14 Abs 3 beidseitig: 2 m und 1,99 m im breiten Garten, 1 m und 0,99 m im schmalen; am Beispiel des
+    schmalen Gartens sind zwei angebaute Seiten unzulässig. -/
 theorem abstand_grenzen :
     abstandZulaessig 1200 200 = true ∧ abstandZulaessig 1200 199 = false ∧
     abstandZulaessig 999 100 = true ∧ abstandZulaessig 999 99 = false ∧ abstandZulaessig 1200 0 = true ∧
     abstaendeZulaessig 1200 [0, 250] = true ∧ abstaendeZulaessig 999 [0, 0] = false := by
   decide
 
-/-- Grenzen der Zustimmung: angebaut mit 3 m im Grenzstreifen frei, mit 3,01 m Zustimmung nötig; im schmalen Garten nie. -/
+/-- Grenzen der Zustimmung: angebaut mit 3 m im Grenzstreifen frei, mit 3,01 m Zustimmung nötig; im schmalen Garten (am
+    Beispiel 5 m Höhe) nicht. -/
 theorem zustimmung_grenzen :
     zustimmungNoetig 1200 0 300 = false ∧ zustimmungNoetig 1200 0 301 = true ∧
     zustimmungNoetig 999 0 500 = false ∧ zustimmungNoetig 1200 250 500 = false := by
@@ -779,7 +781,8 @@ def hoeheEingehalten (grenze oberkante vorher nachher : Nat) (gelaendeZulaessig 
 /-- **Rechtsprechungssatz (VwGH 15. 3. 2011, 2008/05/0024; VwGH 27. 8. 2014, 2013/05/0043; VwGH 28. 2. 2012, 2009/05/0318):**
     Eine Aufschüttung, die ein zu hohes Haus erst unter die Grenze bringen würde, hilft nie: Ist der oberste Abschluss über dem
     ursprünglichen Gelände höher als die Grenze, ist das Ergebnis `nein`, für jede Grenze, jede Oberkante, jedes veränderte
-    Gelände und jede Wertung der Geländeveränderung. -/
+    Gelände und jede Wertung der Geländeveränderung. *Ausgewiesen:* Die Rechtsaussage steckt im zweiten Zweig von
+    `hoeheEingehalten`; der Satz zeigt, dass sie für alle Eingaben gilt. -/
 theorem aufschuettung_hilft_nie (grenze oberkante vorher nachher : Nat) (w : Wertung)
     (h : grenze < oberkante - vorher) : hoeheEingehalten grenze oberkante vorher nachher w = .nein := by
   have hv : decide (oberkante - vorher ≤ grenze) = false := by simp; omega

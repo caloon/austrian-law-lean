@@ -184,9 +184,10 @@ def einwendungsfristEnde (baubeginn : Datum) : Datum := plusMonate baubeginn 3
 def untersagungRechtzeitig (vorlage zustellung : Datum) : Bool := le zustellung (untersagungsfristEnde vorlage)
 
 /-- § 8 Abs 8 Satz 1: Die Einwendung ist rechtzeitig, wenn sie ab der Einreichung und spätestens drei Monate nach dem
-    Baubeginn erhoben wird. -/
-def einwendungRechtzeitig (vorlage baubeginn einwendung : Datum) : Bool :=
-  le vorlage einwendung && le einwendung (einwendungsfristEnde baubeginn)
+    Baubeginn erhoben wird. `einreichung`: Tag der Einreichung des Bauvorhabens (er kann vor der vollständigen Vorlage nach
+    Abs 6 liegen; in den Beispielen fallen beide zusammen). -/
+def einwendungRechtzeitig (einreichung baubeginn einwendung : Datum) : Bool :=
+  le einreichung einwendung && le einwendung (einwendungsfristEnde baubeginn)
 
 /-- Grenzen der Untersagungsfrist beidseitig: Vorlage am 15. 3. 2027, Zustellung am 15. 6. 2027 rechtzeitig, am 16. 6. 2027
     nicht mehr; bei Vorlage am 30. 11. 2027 endet die Frist am 29. 2. 2028 (Klemmregel, Schaltjahr). -/
@@ -335,11 +336,18 @@ theorem ausgang_grenzen :
 /-- **Rechtsprechungssatz (VwGH 26. 2. 2009, 2006/05/0265; Analogie: zur Unterfertigung nach § 8 Abs 2 Z 1 alter Fassung,
     übertragen auf die Zustimmung nach Z 1a):** Die Zustimmung des Grundeigentümers muss am Anfang und am Ende
     der Dreimonatsfrist vorliegen; zieht der Miteigentümer sie vor dem Fristende zurück, gilt der Bau nie als bewilligt,
-    gleich wann man fragt. -/
-theorem zustimmung_am_fristende (stichtag : Datum) :
-    ausgang { mustereinreichung with zustimmungBeiFristende := false } stichtag = .unvollstaendig ∧
-    ausgang { mustereinreichung with zustimmungBeiVorlage := false } stichtag = .unvollstaendig := by
-  constructor <;> rfl
+    gleich wann man fragt. Für jede Einreichung und jeden Stichtag. *Ausgewiesen:* folgt aus der ersten Zeile von `ausgang`;
+    die Rechtsaussage steckt dort. -/
+theorem zustimmung_am_fristende (e : Einreichung) (stichtag : Datum)
+    (h : e.zustimmungBeiVorlage = false ∨ e.zustimmungBeiFristende = false) :
+    ausgang e stichtag = .unvollstaendig := by
+  rcases h with h | h <;> simp [ausgang, h]
+
+/-- Beispiel dazu: Die Muster-Einreichung ohne Zustimmung am Fristende oder bei der Vorlage ist am 1. 8. 2027 unvollständig. -/
+example :
+    ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 8, 1⟩ = .unvollstaendig ∧
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig :=
+  ⟨zustimmung_am_fristende _ _ (Or.inr rfl), zustimmung_am_fristende _ _ (Or.inl rfl)⟩
 
 /-- **Satz (Bauen auf Risiko):** Wer am Tag der Vorlage beginnt (§ 8 Abs 4 erlaubt es), hat am Ende des dritten Monats noch
     keine Bewilligung: Für jeden Vorlagetag ist der Ausgang an diesem Tag `schwebend`, solange niemand untersagt, versagt
@@ -392,7 +400,7 @@ def benuetzungErlaubt (fertigstellungsanzeige : Option Datum) (tag : Datum) : Bo
   | none => false
   | some a => le a tag
 
-/-- Grenzen: ohne Anzeige nie, mit Anzeige am 1. 10. 2027 am 30. 9. 2027 nicht, am 1. 10. 2027 schon. -/
+/-- Grenzen: ohne Anzeige (am Beispiel 1. 1. 2030) nicht, mit Anzeige am 1. 10. 2027 am 30. 9. 2027 nicht, am 1. 10. 2027 schon. -/
 theorem benuetzung_grenzen :
     benuetzungErlaubt none ⟨2030, 1, 1⟩ = false ∧ benuetzungErlaubt (some ⟨2027, 10, 1⟩) ⟨2027, 9, 30⟩ = false ∧
     benuetzungErlaubt (some ⟨2027, 10, 1⟩) ⟨2027, 10, 1⟩ = true := by
