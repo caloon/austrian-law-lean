@@ -217,6 +217,78 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-6632",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6632",
+      "kapitel": "22.4.3.1.1 Eigenheim, Eigentumswohnung"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-13",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "6f0775b5-b95b-4d9c-9d8f-f93b58351d5d"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=6f0775b5-b95b-4d9c-9d8f-f93b58351d5d#RZ_6632",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e128b309915eb11645953b5ec069f0c46d9a97ca225734c445fb6226758c2bed",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Eigenheime und Eigentumswohnungen samt Grund und Boden fallen nicht unter die Steuerpflicht nach § 30 EStG 1988, wenn sie dem Veräußerer durchgehend seit der Anschaffung oder Herstellung (Fertigstellung), mindestens aber seit zwei Jahren (1. Tatbestand) oder für mindestens fünf Jahre innerhalb der letzten zehn Jahre vor der Veräußerung (2. Tatbestand) als Hauptwohnsitz gedient haben, und in beiden Fällen der Hauptwohnsitz aufgegeben wird. Gegenüber der Hauptwohnsitzbefreiung im Rahmen des Spekulationstatbestandes bis 31.3.2012 sind folgende Änderungen gegeben: Hauptwohnsitzzeiten als \"Wohnungseigentumsbewerber\" zählen bereits mit (siehe Rz 6640). Eine verlängerte Toleranzfrist von einem Jahr (bisher etwa sechs Monate) für die Begründung und die Aufgabe des Hauptwohnsitzes (siehe Rz 6641). die Fünfjahresfrist (2. Tatbestand, siehe Rz 6642), das Erfordernis der Aufgabe des Hauptwohnsitzes im Rahmen der Veräußerung (siehe Rz 6643), die Voraussetzung, dass der Veräußerer selbst das Hauptwohnsitzerfordernis erfüllt (siehe Rz 6644).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6633",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6633",
+      "kapitel": "22.4.3.1.1 Eigenheim, Eigentumswohnung"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-03-13",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "6f0775b5-b95b-4d9c-9d8f-f93b58351d5d"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=6f0775b5-b95b-4d9c-9d8f-f93b58351d5d#RZ_6633",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:117d542b9cf814f021f75dc58d00a067158d6fe595cf055705215be1c08a6f5c",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Begriffe \"Eigenheim\" und \"Eigentumswohnung\" sind nach der Legaldefinition des § 18 Abs. 1 Z 3 lit. b EStG 1988 auszulegen. Demnach ist ein Eigenheim ein Wohnhaus mit nicht mehr als zwei Wohnungen, eine Eigentumswohnung eine Wohnung iSd Wohnungseigentumsgesetzes (es muss daher zumindest im Zeitpunkt der Veräußerung der Wohnungseigentumsvertrag iSd § 3 Abs. 1 Z 1 WEG 2002 abgeschlossen worden sein) oder eine vergleichbare ausländische Wohnung, wenn mindestens 2/3 der Gesamtnutzfläche eigenen Wohnzwecken dienen; unschädlich ist es aber, wenn mehr als 1/3 der Gesamtnutzfläche von nahen Angehörigen oder fremden Dritten unentgeltlich für Wohnzwecke genutzt werden. Zur Gesamtnutzfläche zählen nur Räume, die betrieblich genutzt werden oder die bewohnbar ausgestattet sind. Als Eigenheim kann nur ein Wohnhaus angesehen werden, das dazu geeignet ist, ganzjährige Wohnbedürfnisse zu befriedigen. Die Eignung zu diesem Zweck ist nach den tatsächlichen Verhältnissen unter Heranziehung der Verkehrsauffassung zu beurteilen. Weiters kommt es bei der Beurteilung der Frage, ob ein Wohnhaus vorliegt, auf dessen bauliche Gestaltung und die auf Grund seiner Ausstattung bestehende objektive Eignung, dieses dauernd zu bewohnen, und nicht so sehr auf eine vollständige Einrichtung an (VwGH 19.9.1989, 88/14/0179). Ein ehemaliges Hotel - auch wenn es teilweise als Hauptwohnsitz benutzt wurde - stellt daher kein Eigenheim dar. Eine Eigentumswohnung iSd § 18 Abs. 1 Z 3 lit. b EStG 1988 bzw. iSd WEG 2002 liegt nicht vor, wenn mit bloßem ideellem Miteigentum nur eine Benützungsvereinbarung einer Wohnung verbunden ist (siehe VwGH 22.11.2017, Ra 2017/13/0002). Schädlich ist beispielsweise die Nutzung für betriebliche Zwecke, als häusliches Arbeitszimmer im Rahmen der nichtselbständigen Einkünfte oder die Vermietung für fremde Wohnzwecke (VwGH 27.8.1991, 90/14/0240), wenn diese insgesamt mehr als 1/3 der Nutzfläche umfasst. Dies gilt auch dann, wenn diesbezüglich aufgrund einer ertragsteuerlichen Beurteilung als Liebhaberei keine Einkunftsquelle vorliegt. Es ist für die Anwendbarkeit der Befreiung nicht erforderlich, dass entsprechende Sonderausgaben geltend gemacht worden sind oder geltend gemacht hätten werden können. Die Eigenschaft als Eigenheim muss während des gesamten unten näher erläuterten Zeitraumes der Nutzung als Hauptwohnsitz gewahrt sein (siehe dazu Rz 6639). Dies gilt jedoch nicht für eine Eigentumswohnung; hier ist es ausreichend, wenn eine solche zum Zeitpunkt der Veräußerung vorliegt (VwGH 24.1.2018, Ra 2017/13/0005; zu den Auswirkungen einer Parifizierung siehe auch Rz 6640). Für die Hauptwohnsitzbefreiung nach dem 1. Tatbestand ist auch das (wirtschaftliche) Eigentum des Veräußerers während der gesamten Behaltedauer erforderlich (siehe Rz 6639; siehe demgegenüber Rz 6642 zum 2. Tatbestand).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-6639",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -253,6 +325,42 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-6641",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6641",
+      "kapitel": "22.4.3.1.4 Zweijahresfrist (1. Tatbestand)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-05-06",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "4a98e096-29bd-4a09-b718-b498d1f512ae"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=4a98e096-29bd-4a09-b718-b498d1f512ae#RZ_6641",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:92a840f28989b5cd7ba04de8948cfd7a52640bbb59412c4a705230d1583ae92f",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für die Frage der Nutzung seit der Anschaffung ist es nicht befreiungsschädlich, wenn das Eigenheim (die Eigentumswohnung) erst nach einem Zeitraum von höchstens einem Jahr ab der Anschaffung als Hauptwohnsitz bezogen wird. Ist das Eigenheim oder die Eigentumswohnung zum Zeitpunkt der Anschaffung (siehe dazu auch Rz 6629) noch nicht fertig gestellt, beginnt die einjährige Toleranzfrist mit der Fertigstellung des Eigenheimes bzw. des Gebäudes, in dem sich die Eigentumswohnung befindet. Unschädlich ist auch die Aufgabe des Hauptwohnsitzes bis zu einem Jahr vor bzw. nach der Veräußerung (siehe Rz 6643). Zwischen Anschaffung und Veräußerung muss das Eigenheim (die Eigentumswohnung) jedoch stets mindestens zwei Jahre tatsächlich als Hauptwohnsitz genutzt worden sein (die Nutzung als Hauptwohnsitz nach der Veräußerung ist für die Erfüllung der Mindestfrist unbeachtlich). Beispiel: Ein Steuerpflichtiger kauft am 8.8.01 eine Alteigentumswohnung. Mit Fertigstellung der Renovierungsarbeiten zieht er am 10.6.02 in diese Wohnung ein und begründet dort seinen Hauptwohnsitz. Die Wohnung wird am 11.8.03 veräußert. Die Steuerbefreiung greift nicht, weil der Hauptwohnsitz nicht zwei Jahre bestanden hat. Die Wohnung wird am 11.8.04 veräußert und gleichzeitig der Hauptwohnsitz aufgegeben. Der Steuerpflichtige hat den Hauptwohnsitz innerhalb der Toleranzfrist von einem Jahr nach der Anschaffung begründet und bis zur Veräußerung mehr als zwei Jahre (10.6.02 bis 11.8.04) beibehalten. Die Steuerfreiheit ist daher gegeben. Die Wohnung wird am 11.8.04 verkauft, der Hauptwohnsitz wurde aber bereits am 1.5.04 aufgegeben. Der Steuerpflichtige hat nicht mindestens zwei Jahre den Hauptwohnsitz in dieser Wohnung gehabt. Die Befreiung greift daher nicht. Die Wohnung wird am 11.8.03 verkauft, der Steuerpflichtige behält aber im Einvernehmen mit dem Erwerber seinen Hauptwohnsitz bis zum tatsächlichen Auszug am 30.6.04. Die Steuerbefreiung greift nicht, weil die Toleranzfrist nach der Veräußerung nicht mehr mitgezählt werden darf, somit zwischen Begründung des Hauptwohnsitzes und der Veräußerung nicht zwei Jahre verstrichen sind.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-6642",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
@@ -282,6 +390,42 @@
     "hash": "sha256:da62cadaccfbf0deadcf7a1c9dd643dc9a87f40acee9dae472543e94c00a7ad5",
     "hash_art": "rz-text-v1",
     "wortlaut": "Neu für private Grundstücksveräußerungen ab 1.4.2012 ist der 2. Tatbestand der Hauptwohnsitzbefreiung. Dazu muss der Hauptwohnsitz nicht seit der Anschaffung (und bis zur Veräußerung), aber innerhalb der letzten 10 Jahre vor der Veräußerung für mindestens fünf Jahre durchgehend vorgelegen haben. Hat der Veräußerer das Eigenheim oder die Eigentumswohnung bereits vor dem Eigentumserwerb als Hauptwohnsitz genutzt, sind auch diese Hauptwohnsitzzeiten für die Beurteilung des Fristerfordernisses zu berücksichtigen (VwGH 24.1.2018, Ra 2017/13/0005). Bei der Ermittlung des Zeitraumes, in dem eine Eigentumswohnung als Hauptwohnsitz des Veräußerers genutzt wurde, ist es unerheblich, ob die Wohnung für den gesamten Zeitraum eine Eigentumswohnung iSd WEG 2002 darstellte; maßgebend ist lediglich, dass es sich beim Verkauf und bei der Aufgabe des Hauptwohnsitzes um eine Eigentumswohnung iSd WEG 2002 handelt (vgl. VwGH 24.1.2018, Ra 2017/13/0005). Beispiel 1: Ein Stpfl nutzt eine Mietwohnung in einem Zinshaus seit 01 als Hauptwohnsitz. Als die Wohnungen des Zinshauses im Jahr 06 in Eigentumswohnungen umgewandelt und verkauft werden, erwirbt er die bisher gemietete Wohnung. Im Jahr 07 verkauft er die Wohnung und gibt den Hauptwohnsitz auf. Unter Berücksichtigung der Hauptwohnsitzzeiten vor dem Eigentumserwerb steht die Hauptwohnsitzbefreiung zu. Beispiel 2: Das Wohnungseigentum der Eheleute wurde in 01 begründet, die Ehescheidung sowie die Aufteilung des ehelichen Gebrauchsvermögens erfolgen in 06. Dabei geht der Hälfteanteil des Ehemannes an der Eigentumswohnung auf die Ehefrau über, welche die Wohnung weiterhin als Hauptwohnsitz nutzt. Bei späterer Veräußerung der Wohnung kann sie (für die gesamte Wohnung) die Hauptwohnsitzbefreiung in Anspruch nehmen. Beispiel 3: Ein Wohnhaus mit 2 Wohnungen (Eigenheim) wird im Obergeschoß von den Eltern bewohnt (eigener Haushalt), im Erdgeschoß wohnt der Sohn seit mehr als 5 Jahren in einer eigenen Wohnung (eigener Haushalt). Nach dem Tod der Eltern verkauft der Sohn das Haus und möchte die Hauptwohnsitzbefreiung geltend machen. In diesem Fall steht ihm die Hauptwohnsitzbefreiung zu.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/GeerbteWohnung.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/estr-2000/rz-6643",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "6643",
+      "kapitel": "22.4.3.1.6 Aufgabe des Hauptwohnsitzes (beide Tatbestände)"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2021-05-06",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "a72e77e9-a380-46e4-af7c-f2851922515f"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=a72e77e9-a380-46e4-af7c-f2851922515f#RZ_6643",
+    "abgerufen": "2026-12-14",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:dc7bb72ec570e7448961c82a40f74f4a936e5784239f9809e40ea72deaa17eff",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Der Hauptwohnsitz muss mit der Veräußerung oder grundsätzlich spätestens ein Jahr nach der Veräußerung (Toleranzfrist) aufgegeben werden. Steht bei Abschluss des Verpflichtungsgeschäfts die Absicht, den Hauptwohnsitz zu wechseln, bereits fest und der neue Hauptwohnsitz ist noch nicht bezugsfertig (insbesondere aufgrund von Umständen, die nicht in der Einflusssphäre des Veräußerers liegen), kann die Toleranzfrist im Einzelfall auch über ein Jahr hinausgehen (VwGH 1.6.2017, Ro 2015/15/0006). Beim 1. Tatbestand darf der Hauptwohnsitz im Hinblick des Erfordernisses der durchgehenden Nutzung bereits innerhalb der Toleranzfrist von einem Jahr vor der Veräußerung aufgeben werden. Dabei muss bei Aufgabe des Hauptwohnsitzes die Absicht, das Eigenheim bzw. die Eigentumswohnung zu veräußern, vorliegen und in einem zeitlichen Zusammenhang mit der Aufgabe des Hauptwohnsitzes in die Tat umgesetzt werden, wofür dem Veräußerer eine den Umständen des Einzelfalls nach angemessene Frist zukommt (VwGH 24.10.2019, Ra 2018/15/0115). Diese Frist kann im Einzelfall über ein Jahr hinausgehen, sofern vom Beschwerdeführer nicht beeinflussbare Umstände dazu führten, dass sich die Verkaufsbemühungen über einen längeren Zeitraum hingezogen haben (BFG 29.8.2019, RV/5100949/2019). Entscheidend ist, dass zwischen Veräußerung der Liegenschaft und Aufgabe des Hauptwohnsitzes ein erkennbarer Zusammenhang besteht, wobei in erster Linie ein sachlicher und nicht ein zeitlicher Zusammenhang der beiden Vorgänge im Vordergrund steht (BFG 2.8.2017, RV/7103961/2015; BFG 29.8.2019, RV/5100949/2019). Beim 2. Tatbestand kann der Hauptwohnsitz bereits früher aufgegeben worden sein, längstens aber fünf Jahre vor der Veräußerung. Beispiele: 1. Variante des Beispiels in Rz 6641 zum 1. Tatbestand: Die Wohnung wird am 11.8.04 verkauft, der Steuerpflichtige behält aber im Einvernehmen mit dem Verkäufer den Hauptwohnsitz noch bis 10.6.05 bei, weil sein neuer Hauptwohnsitz erst errichtet wird. Die Steuerbefreiung ist gegeben, weil die Aufgabe des Hauptwohnsitzes nicht länger als ein Jahr nach der Veräußerung stattfindet. 2. A hat ein Eigenheim mit zwei gleich großen Wohnungen. Er veräußert einen Hälfteanteil (entspricht einer Wohnung) und behält seinen Hauptwohnsitz in der bereits bisher von ihm bewohnten Wohnung bei. Die Hauptwohnsitzbefreiung ist nicht anwendbar, weil der Hauptwohnsitz nicht aufgegeben wird. 3. B hat seit mehr als 5 Jahren den Hauptwohnsitz in seiner Eigentumswohnung. Er besitzt noch eine zweite Eigentumswohnung, die er vermietet. Nach Beendigung des Mietverhältnisses zieht er als Hauptwohnsitzer in die bisher vermietete Wohnung und veräußert den früheren Hauptwohnsitz: Die Befreiung steht zu. Die Beibehaltung des veräußerten Grundstücks (zB als Mieter) als Nebenwohnsitz ist nicht befreiungsschädlich, in solchen Fällen muss aber die Hauptwohnsitzeigenschaft des neuen Wohnsitzes eindeutig dokumentiert sein. Wird ein bebautes Grundstück beispielsweise an einen Bauträger veräußert, der das Gebäude abreißt und dem Grundstückseigentümer in weiterer Folge eine Eigentumswohnung im neu errichteten Wohnhaus auf demselben Grund und Boden überträgt, kann in diesem Fall die Hauptwohnsitzbefreiung (bei Vorliegen aller sonstigen Voraussetzungen) in Anspruch genommen werden, weil der bisherige Hauptwohnsitz aufgrund eines Abrisses des bestehenden Gebäudes aufgegeben wird und somit eine Grundvoraussetzung (Aufgabe des Hauptwohnsitzes) erfüllt wird. Dies gilt auch dann, wenn nicht das ganze Grundstück (der Fläche nach) veräußert wird, sondern nur Teile davon. Unschädlich ist dabei, dass der neue Hauptwohnsitz an derselben Adresse begründet wird. Dies gilt auch für jene Fälle, in denen auf einem Grundstück ein zusätzliches Gebäude errichtet, das bisher als Hauptwohnsitz genutzte Gebäude veräußert, der Hauptwohnsitz im Zuge der Veräußerung aufgegeben und im neuen Gebäude begründet wird (vgl. auch Rz 6634b).",
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
