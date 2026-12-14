@@ -9,13 +9,18 @@ import AustrianLawLean.WerbeAbgG.Abgabe
 import AustrianLawLean.WTBG.Disziplinar
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.BezugeG.Ruhebezug
+import AustrianLawLean.ZustG.Empfaenger
+import AustrianLawLean.StGB.Ersatzfreiheitsstrafe
+import AustrianLawLean.AVG.Entscheidungsfrist
+import AustrianLawLean.StGB.Erschwerungsgruende
+import AustrianLawLean.ZustG.OeffentlicheBekanntmachung
 
 /-!
 # Register der Befunde: bestehende Befunde der Bibliothek als Aussagen einer Befundart
 
 Dieses Modul ist wie die Dateien unter `Fragen/` eine Anwendung: Es importiert Module, ändert keines und definiert keine Rechtsregel. Zu jedem Eintrag steht ein Satz in der Form der
 jeweiligen Art aus `Grundlagen.Befund`, **bewiesen aus den Sätzen des Moduls, das den Befund trägt** (nicht neu gerechnet, wo das Modul schon einen Satz hat), und ein `Befund.Eintrag`
-(Art, Titel, Normen mit Dokumentnummer, Modul, Name des belegenden Satzes, Meldung von Offenes Recht). Die Liste `register` hat elf Einträge. Dass ein Eintrag „formal belegt“ ist, heißt wörtlich:
+(Art, Titel, Normen mit Dokumentnummer, Modul, Name des belegenden Satzes, Meldung von Offenes Recht). Die Liste `register` hat sechzehn Einträge. Dass ein Eintrag „formal belegt“ ist, heißt wörtlich:
 `belegte` enthält ihn zusammen mit dem Beweis seiner Aussage (`Grundlagen.Befund.BelegterEintrag`, `register_belegt`).
 
 Dieses Modul zitiert keine Norm im Wortlaut; die Wortlaute stehen in den Köpfen der genannten Module (jeweils mit Dokumentnummer, hier in den Einträgen). Rechtsprechung: siehe dort.
@@ -33,24 +38,30 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 | Mehrdeutigkeit | ZustG § 10 Abs 1: Zustellfiktion bei Sonntag, Samstag, Feiertag | `befund_zustg10` | `ZustG.Uebersendung.ohne_avg33_gdw` | Befund 3 |
 | Mehrdeutigkeit | PStG § 28: „folgender Werktag“ der Todesanzeige | `befund_pstg28` | `PStG.Anzeige.todesanzeige_freitag` | nein |
 | Mehrdeutigkeit | BezG § 26: Untergrenze vor oder nach der Kürzung | `befund_bezg_lesart` | `BezugeG.Ruhebezug.lesarten_gehen_auseinander` | nein |
+| Mehrdeutigkeit | ZustG § 13 Abs 1 und 3: angeordnete Person und Vertreter | `befund_zustg13` | `ZustG.Empfaenger.lesarten_weichen_ab_gdw` | Befund 4 |
+| Mehrdeutigkeit | StGB § 19 Abs 3: Ersatzfreiheitsstrafe bei ungerader Zahl von Tagessätzen | `befund_stgb19` | `StGB.Ersatzfreiheitsstrafe.lesarten_weichen_ab_gdw` | Befund 5 |
+| Mehrdeutigkeit | AVG § 73 Abs 3: Einlangenstag in der Entscheidungsfrist | `befund_avg73` | `AVG.Entscheidungsfrist.beispiel_juni_2026` | Befund 6 |
+| Mehrdeutigkeit | StGB § 33 Abs 2: „vorsätzliche“ und die sonstige Gewalttat | `befund_stgb33` | `StGB.Erschwerungsgruende.lesarten_weichen_ab_gdw` | Befund 7 |
+| Mehrdeutigkeit | ZustG § 25 Abs 1: öffentliche Bekanntmachung, Tag der Zustellung | `befund_zustg25` | `ZustG.OeffentlicheBekanntmachung.lesarten_weichen_ab` | Befund 8 |
 | Widerspruch (zwischen Kollisionsregeln, je für sich angewandt) | Kollisionsregeln (lex posterior, lex specialis, lex superior) | `befund_kollisionsregeln` | `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` | nein |
 | Toter Verweis (teilweise) | EPG § 19 Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3 | `befund_epg_verweis` | `EPG.Begruendung.fassung_nach_begruendung` | nein |
 | Schwellenfehler | WerbeAbgG: Freigrenze 10 000 Euro, Sprung bei der Abgabe | `befund_werbeabgabe` | `WerbeAbgG.Abgabe.sprung_an_der_grenze` | nein |
 | Lücke | WTBG § 127 Abs 3: genau 25 000 Euro | `befund_wtbg_luecke` | `WTBG.Disziplinar.ersatz_luecke_25000` | nein |
 | Leerlauf | BezG § 26 Abs 3 Z 2: Untergrenze 48 %, ohne Kürzung nie wirksam | `befund_bezg_untergrenze` | `BezugeG.Ruhebezug.untergrenze_ohne_wirkung` | nein |
 
-„Offenes Recht: Befund 1 bis 3“ sind die drei Befunde, die die Plattform am ersten Tag (10. 12. 2026) unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1, `…/2`, `…/3`); alle drei sind Mehrdeutigkeiten der
-Kalenderrechnung: eine zu einer Frist (§ 3 KSchG), zwei zum Zeitpunkt einer Zustellung (§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: „eine Zustellfiktion, keine Frist“).
-Die Zuordnung ist nachgesehen (öffentliche API, `finding?id=1` bis `3`, 10. 12. 2026). Bei Befund 3 nimmt Offenes Recht als zweite Lesart § 903 ABGB, nicht § 33 AVG; im Ergebnis ist das hier die Lesart `sonntagFeiertag`
+„Offenes Recht: Befund 1 bis 8“ sind die acht Befunde, die die Plattform am ersten Tag (10. 12. 2026) unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/8`); alle acht sind Mehrdeutigkeiten: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
+§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: „eine Zustellfiktion, keine Frist“), fünf weitere (§ 13 ZustG: wer Empfänger ist; § 19 Abs 3 StGB: Rundung; § 73 Abs 3 AVG: Einlangenstag; § 33 Abs 2 StGB: Reichweite von „vorsätzliche“; § 25 ZustG: Tag der Zustellung).
+Die Zuordnung ist nachgesehen (Befund 1 bis 3 über die öffentliche API am 10. 12. 2026, Befund 4 bis 8 anhand der Rohdaten vom 14. 12. 2026). Bei Befund 3 nimmt Offenes Recht als zweite Lesart § 903 ABGB, nicht § 33 AVG; im Ergebnis ist das hier die Lesart `sonntagFeiertag`
 (siehe `ZustG.Uebersendung`), deshalb belegt `befund_zustg10` beide Abweichungen.
-Unser Befund zu § 26 ZustG steht seit 5. 12. 2026 im Modul (Issue 5), der zu § 3 KSchG seit 10. 12. 2026, der zu § 10 ZustG ist neu (`ZustG.Uebersendung`).
+Unser Befund zu § 26 ZustG steht seit 5. 12. 2026 im Modul (Issue 5), der zu § 3 KSchG seit 10. 12. 2026, der zu § 10 ZustG ist neu (`ZustG.Uebersendung`); die Module zu Befund 4 bis 8 (`ZustG.Empfaenger`, `StGB.Ersatzfreiheitsstrafe`, `AVG.Entscheidungsfrist`,
+`StGB.Erschwerungsgruende`, `ZustG.OeffentlicheBekanntmachung`) prüfen jede Frage selbst am Gesetzestext, an der Rechtsprechung und an den Materialien; bei Befund 4 und 6 ist eine der Lesarten deutlich besser gestützt als die andere, bei 5, 7 und 8 fand sich keine Entscheidung.
 
 ## Befunde
 
-* **Sechs von elf Einträgen sind Mehrdeutigkeiten** (`register_arten`): fünf betreffen Fristen, Stichtage und Werktage, eine die Reihenfolge zweier Rechenschritte (BezG). Bei Offenes Recht betreffen alle drei bisherigen Mehrdeutigkeiten
-  die Kalenderrechnung (eine Frist, zwei Zustellzeitpunkte).
+* **Elf von sechzehn Einträgen sind Mehrdeutigkeiten** (`register_arten`): sieben betreffen Fristen, Stichtage, Werktage und Zustelltage, eine die Reihenfolge zweier Rechenschritte (BezG), eine die Rundung (StGB § 19), eine die Reichweite eines Beiworts (StGB § 33)
+  und eine die Person des Adressaten (ZustG § 13). Alle acht Meldungen von Offenes Recht sind Mehrdeutigkeiten.
 * **Die Sätze der Register stützen sich auf Sätze der Module** (`register_belegt`): Es gibt keinen Eintrag ohne Beweis, weil `BelegterEintrag` den Beweis als Feld trägt.
-* **Drei Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`).
+* **Acht Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`).
 * **Zu Redundanz und Zirkelverweis gibt es keinen Eintrag:** Im Lesestand fand sich kein Modulsatz in dieser Form (`VoBG.Eintragung.laender_alternative_ueberfluessig` ist eine Redundanz nur unter Annahmen über die Zahlen, kein Satz
   über das geltende Recht). Das heißt nicht, dass es keinen Befund dieser Art gibt.
 
@@ -148,6 +159,43 @@ theorem befund_bezg_lesart :
   rw [h'.1, h'.2] at h
   revert h
   decide
+
+/-- Befund (Mehrdeutigkeit, § 13 Abs 1 Satz 2 und Abs 3 ZustG; Offenes Recht Befund 4): Ist die Gesellschaft als Empfänger bezeichnet und ordnet das Gericht die Zustellung an eine natürliche Person an, wird nach der Lesart „Ersetzung zuerst“ an diese Person zugestellt, nach der Lesart „Empfänger zuerst“ an den
+    Vertreter der Gesellschaft. *Ausgewiesen:* folgt aus `ZustG.Empfaenger.beispiel_gesellschaft_natuerliche_person` (genau dann, wenn eine Anordnung besteht und nicht beide Personen natürlich sind: `ZustG.Empfaenger.lesarten_weichen_ab_gdw`). Die Lesart „Ersetzung zuerst“ ist die besser gestützte, siehe dort. -/
+theorem befund_zustg13 :
+    Mehrdeutigkeit (fun v : ZustG.Empfaenger.Verfuegung => ZustG.Empfaenger.adressat .ersetzungZuerst v)
+      (fun v => ZustG.Empfaenger.adressat .empfaengerZuerst v) :=
+  ⟨⟨.nichtNatuerlich, some .natuerlich⟩, by decide⟩
+
+/-- Befund (Mehrdeutigkeit, § 19 Abs 3 StGB; Offenes Recht Befund 5): Bei ungerader Zahl uneinbringlicher Tagessätze ergibt Abrunden einen Tag weniger als Aufrunden; bei drei Tagessätzen ein oder zwei Tage Ersatzfreiheitsstrafe. *Ausgewiesen:* folgt aus
+    `StGB.Ersatzfreiheitsstrafe.lesarten_weichen_ab_gdw` (genau bei ungerader Zahl). -/
+theorem befund_stgb19 :
+    Mehrdeutigkeit (fun n : Nat => StGB.Ersatzfreiheitsstrafe.ersatzTage .ab n) (fun n => StGB.Ersatzfreiheitsstrafe.ersatzTage .auf n) :=
+  ⟨3, by decide⟩
+
+set_option maxRecDepth 20000 in
+/-- Befund (Mehrdeutigkeit, § 73 Abs 3 AVG; Offenes Recht Befund 6): Zählt der Tag des Einlangens des Devolutionsantrags in die Entscheidungsfrist von sechs Monaten mit, endet sie einen Tag früher: bei Einlangen am 1. Juni 2026 am 30. November statt am 1. Dezember 2026. *Ausgewiesen:* folgt aus
+    `AVG.Entscheidungsfrist.beispiel_juni_2026`. Die Lesart „nicht gezählt“ ist die einzige, die sich auf § 32 Abs 2 AVG und eine Entscheidung zu einer gleich gebauten Norm stützt (siehe dort); die andere ist eine Gegenprobe. -/
+theorem befund_avg73 :
+    Mehrdeutigkeit (fun e : Grundlagen.Datum => AVG.Entscheidungsfrist.fristEnde AVG.Fristen.kalender2026 .nichtGezaehlt 6 e)
+      (fun e => AVG.Entscheidungsfrist.fristEnde AVG.Fristen.kalender2026 .gezaehlt 6 e) :=
+  ⟨⟨2026, 6, 1⟩, by decide⟩
+
+/-- Befund (Mehrdeutigkeit, § 33 Abs 2 StGB; Offenes Recht Befund 7): Eine nicht vorsätzliche Tat außerhalb der genannten Abschnitte unter Anwendung von Gewalt mit Waffeneinsatz ist ein Erschwerungsgrund, wenn „vorsätzliche“ nur zur ersten Alternative gehört, und keiner, wenn es auch die zweite
+    erfasst. *Ausgewiesen:* folgt aus `StGB.Erschwerungsgruende.beispiel_fahrlaessige_gewalttat` (genau für nicht vorsätzliche Gewalttaten außerhalb der Abschnitte: `StGB.Erschwerungsgruende.lesarten_weichen_ab_gdw`). -/
+theorem befund_stgb33 :
+    Mehrdeutigkeit
+      (fun p : StGB.Erschwerungsgruende.Tat × StGB.Erschwerungsgruende.Umstaende =>
+        StGB.Erschwerungsgruende.erschwerungsgrund .vorsatzNurAbschnitt p.1 p.2)
+      (fun p => StGB.Erschwerungsgruende.erschwerungsgrund .vorsatzAuchSonstige p.1 p.2) :=
+  ⟨(⟨false, false, true⟩, StGB.Erschwerungsgruende.nurWaffe), by decide⟩
+
+/-- Befund (Mehrdeutigkeit, § 25 Abs 1 ZustG; Offenes Recht Befund 8): Bei öffentlicher Bekanntmachung gilt die Zustellung am Tag des Fristendes (Kundmachung plus 14 Tage) oder am Tag danach; bei Kundmachung am Montag, 7. Dezember 2026, am 21. oder 22. Dezember. *Ausgewiesen:* folgt aus
+    `ZustG.OeffentlicheBekanntmachung.lesarten_weichen_ab` (für jeden Kundmachungstag um genau einen Tag). -/
+theorem befund_zustg25 :
+    Mehrdeutigkeit (fun k : AVG.Fristen.Tag => ZustG.OeffentlicheBekanntmachung.zugestelltAm .amFristende k)
+      (fun k => ZustG.OeffentlicheBekanntmachung.zugestelltAm .amTagDanach k) :=
+  ⟨0, (ZustG.OeffentlicheBekanntmachung.lesarten_weichen_ab 0).1⟩
 
 /-! ## Widerspruch: zwei Kollisionsregeln -/
 
@@ -298,6 +346,21 @@ def belegte : List BelegterEintrag :=
     ⟨{ art := .mehrdeutigkeit, titel := "BezG § 26 Abs 3 und 4: Untergrenze des Ruhebezugs vor oder nach der Kürzung",
        normen := ["BezG § 26 (NOR40058631)"], modul := "BezugeG.Ruhebezug",
        satz := "AustrianLawLean.Befunde.Register.befund_bezg_lesart", offenesRecht := none }, _, befund_bezg_lesart⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "ZustG § 13 Abs 1 und 3: angeordnete andere Person und Vertreter einer juristischen Person (Ersetzung zuerst oder Empfänger zuerst)",
+       normen := ["ZustG § 13 (NOR40096028)", "ZustG § 2 (NOR40249210)"], modul := "ZustG.Empfaenger",
+       satz := "AustrianLawLean.Befunde.Register.befund_zustg13", offenesRecht := some "https://offenesrecht.at/#/code/befund/4" }, _, befund_zustg13⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "StGB § 19 Abs 3: Ersatzfreiheitsstrafe bei ungerader Zahl von Tagessätzen, abrunden oder aufrunden",
+       normen := ["StGB § 19 (NOR40105966)"], modul := "StGB.Ersatzfreiheitsstrafe",
+       satz := "AustrianLawLean.Befunde.Register.befund_stgb19", offenesRecht := some "https://offenesrecht.at/#/code/befund/5" }, _, befund_stgb19⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "AVG § 73 Abs 3: Tag des Einlangens des Devolutionsantrags in der Entscheidungsfrist mitgezählt oder nicht",
+       normen := ["AVG § 73 (NOR40205611)", "AVG § 32 (NOR12063019)"], modul := "AVG.Entscheidungsfrist",
+       satz := "AustrianLawLean.Befunde.Register.befund_avg73", offenesRecht := some "https://offenesrecht.at/#/code/befund/6" }, _, befund_avg73⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "StGB § 33 Abs 2: „vorsätzliche“ nur für die Abschnittsdelikte oder auch für die sonstige Gewalttat",
+       normen := ["StGB § 33 (NOR40281260)", "StGB § 33 bis 31. 12. 2019 (NOR40177249)", "StGB § 39a (NOR40217844)"], modul := "StGB.Erschwerungsgruende",
+       satz := "AustrianLawLean.Befunde.Register.befund_stgb33", offenesRecht := some "https://offenesrecht.at/#/code/befund/7" }, _, befund_stgb33⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "ZustG § 25 Abs 1: öffentliche Bekanntmachung, Zustellung am Tag des Fristendes oder am Tag danach",
+       normen := ["ZustG § 25 (NOR40148261)", "AVG § 32 (NOR12063019)"], modul := "ZustG.OeffentlicheBekanntmachung",
+       satz := "AustrianLawLean.Befunde.Register.befund_zustg25", offenesRecht := some "https://offenesrecht.at/#/code/befund/8" }, _, befund_zustg25⟩,
     ⟨{ art := .widerspruch, titel := "Kollisionsregeln, je für sich angewandt: lex posterior gegen lex specialis, lex superior gegen lex posterior (Widerspruch zwischen Metaregeln, nicht zwischen Normen)",
        normen := ["ABGB § 9 (NOR12017699)", "B-VG Art 44 (NOR40045767)"], modul := "Grundlagen.Stufenbau",
        satz := "AustrianLawLean.Befunde.Register.befund_kollisionsregeln", offenesRecht := none }, _, befund_kollisionsregeln⟩,
@@ -320,12 +383,12 @@ def register : List Eintrag := belegte.map (·.eintrag)
 /-- **Satz:** Jeder Eintrag des Registers ist belegt: Seine Aussage ist bewiesen. Das ist wörtlich das, was „formal belegt“ bei Offenes Recht heißt, hier mit dem Beweis als Feld des Eintrags. (*Ausgewiesen:* Entfaltung von `BelegterEintrag`.) -/
 theorem register_belegt : ∀ b ∈ belegte, b.aussage := fun b _ => b.beleg
 
-/-- Das Register hat elf Einträge. -/
-theorem register_laenge : register.length = 11 := by decide
+/-- Das Register hat sechzehn Einträge. -/
+theorem register_laenge : register.length = 16 := by decide
 
-/-- Die Arten im Register: sechs Mehrdeutigkeiten, je ein Widerspruch, toter Verweis, Schwellenfehler, eine Lücke und ein Leerlauf; Redundanz und Zirkelverweis kommen nicht vor. -/
+/-- Die Arten im Register: elf Mehrdeutigkeiten, je ein Widerspruch, toter Verweis, Schwellenfehler, eine Lücke und ein Leerlauf; Redundanz und Zirkelverweis kommen nicht vor. -/
 theorem register_arten :
-    (register.filter (·.art == .mehrdeutigkeit)).length = 6 ∧
+    (register.filter (·.art == .mehrdeutigkeit)).length = 11 ∧
     (register.filter (·.art == .widerspruch)).length = 1 ∧
     (register.filter (·.art == .toterVerweis)).length = 1 ∧
     (register.filter (·.art == .schwellenfehler)).length = 1 ∧
@@ -335,9 +398,9 @@ theorem register_arten :
     (register.filter (·.art == .zirkelverweis)).length = 0 := by
   decide
 
-/-- Drei Einträge hat Offenes Recht unabhängig gemeldet (Befunde 1 bis 3 vom 10. 12. 2026); alle drei sind Mehrdeutigkeiten. -/
+/-- Acht Einträge hat Offenes Recht unabhängig gemeldet (Befunde 1 bis 3 vom 10. 12. 2026, Befunde 4 bis 8 vom selben Tag); alle acht sind Mehrdeutigkeiten. -/
 theorem register_offenes_recht :
-    (register.filter (·.offenesRecht.isSome)).length = 3 ∧
+    (register.filter (·.offenesRecht.isSome)).length = 8 ∧
     (register.filter (·.offenesRecht.isSome)).all (·.art == .mehrdeutigkeit) = true := by
   decide
 

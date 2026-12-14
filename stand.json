@@ -10540,12 +10540,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AVG/Entscheidungsfrist.lean",
         "AustrianLawLean/AVG/Fristen.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
+        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
@@ -10609,6 +10612,20 @@
       "dateien": [
         "AustrianLawLean/AVG/Bescheid.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40205611",
+      "hash": "sha256:624059fd7a790c7945e8ded25647894e8633b6d656689bf9d1562f29ade36874",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/AVG/Entscheidungsfrist.lean",
+        "AustrianLawLean/Befunde/Register.lean"
       ]
     },
     {
@@ -10718,7 +10735,8 @@
         "AustrianLawLean/BFAVG/Beschwerde.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
-        "AustrianLawLean/VwGVG/Beschwerde.lean"
+        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean"
       ]
     },
     {
@@ -10731,10 +10749,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AVG/Entscheidungsfrist.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
-        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
         "AustrianLawLean/UIG/Verfahren.lean",
-        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+        "AustrianLawLean/VwGVG/Beschwerde.lean"
       ]
     },
     {
@@ -57124,6 +57143,91 @@
       "notiz": "Abs 1 und 2 zitiert"
     },
     {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40249210",
+      "hash": "sha256:d06c18a8160f1c2842e396cd129a84233ed48dc83991da4bf1770eeb60e0d913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/Empfaenger.lean"
+      ],
+      "notiz": "Z 1 zitiert (Begriff Empfänger)"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12060669",
+      "hash": "sha256:8c9755d05b2fb0ff783c481a6ddb16b96c9aab9fe400939d2a6ea9114d63868a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean"
+      ],
+      "notiz": "Verweis in § 25 Abs 1 (Subsidiarität)"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40096025",
+      "hash": "sha256:d48ac13ad009c1d2f0b75c941bbd8c5023872c1dfc1a119668d4d04124bd6e10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/Empfaenger.lean"
+      ],
+      "notiz": "Abs 3 zitiert (Zustellungsbevollmächtigter als Empfänger)"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40096028",
+      "hash": "sha256:8ef1f3e66f148f299d238697b9683039c3c23f6ffcb782ad65a2fe0710ae3f4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/Empfaenger.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40096038",
+      "hash": "sha256:d9a271d45b4eec7b56f571e255d3499970c56f0ecdd27f462441a16822a96c02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean"
+      ],
+      "notiz": "Verweis in § 25 Abs 1 Satz 2"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40148261",
+      "hash": "sha256:189d8eeb870774089984627cd9c33908bf373883d052fa5982b83a1fe3c9068b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean"
+      ]
+    },
+    {
       "kurz": "VBO 1995",
       "gesetzesnummer": "20000045",
       "art": "§",
@@ -60564,6 +60668,67 @@
         "AustrianLawLean/StGG/Schranken.lean"
       ],
       "notiz": "Verhetzung; Richtwerte 10 und 30"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40123655",
+      "hash": "sha256:4583278ef0b45e393df9695c838c34ca4cd93adf0e50ab18431cbda74d63ad3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StGB/Ersatzfreiheitsstrafe.lean"
+      ],
+      "notiz": "Abs 2 zitiert (Mindestdauer der Freiheitsstrafe)"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40105966",
+      "hash": "sha256:13a50dc46d4a4fec9fed631aa3b58152fc7a143a353c8a31c68894e043245090",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/StGB/Ersatzfreiheitsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40281260",
+      "hash": "sha256:23fcdcfc80c08798f4b9d0ff53287b6649b22781994106b299c97054954b45d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "historisch": [
+        "NOR40177249"
+      ],
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/StGB/Erschwerungsgruende.lean"
+      ],
+      "notiz": "Altfassung NOR40177249 (bis 2019-12-31, Abs 2 und 3 alt) als Vorher-Vergleich in Erschwerungsgruende.lean zitiert."
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40217844",
+      "hash": "sha256:b33e9e6542b4724e753bb5def46cc918e81f8bada75befded3208be18a151577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/StGB/Erschwerungsgruende.lean"
+      ],
+      "notiz": "Abs 1 zitiert (Parallele zu § 33 Abs 2)"
     },
     {
       "kurz": "ABGB",

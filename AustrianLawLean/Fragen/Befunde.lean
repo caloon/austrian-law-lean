@@ -1,8 +1,11 @@
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.ZustG.Uebersendung
+import AustrianLawLean.ZustG.OeffentlicheBekanntmachung
+import AustrianLawLean.StGB.Ersatzfreiheitsstrafe
+import AustrianLawLean.StGB.Erschwerungsgruende
 
 /-!
-# Fragen: Befunde und Register, Zustellung durch Übersendung
+# Fragen: Befunde und Register, Zustellung durch Übersendung, weitere Mehrdeutigkeiten
 
 Beispielfragen an die Module von AP 176 (`Grundlagen.Befund`, `Befunde.Register`, `ZustG.Uebersendung`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Ein Befund über das Modell ist kein
 Fehler des Gesetzes; die Verschiebungslesarten der Zustellfiktion sind Lesarten des Modells, keine Entscheidung. Keine Rechtsauskunft. Siehe README.
@@ -22,11 +25,11 @@ theorem frage_ein_fall_genuegt :
   Befunde.Register.befund_vignette
 
 /-- **Frage:** Was heißt es, dass ein Befund im Register formal belegt ist: Ist er belegt, wenn die Aussage in der Form seiner Art bewiesen ist?
-    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der elf Einträge des Registers trägt den Beweis seiner Aussage (sechs Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
-    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; drei Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
+    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der sechzehn Einträge des Registers trägt den Beweis seiner Aussage (elf Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
+    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; acht Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
 theorem frage_formal_belegt :
-    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 11 ∧
-    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 3 :=
+    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 16 ∧
+    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 8 :=
   ⟨Befunde.Register.register_belegt, Befunde.Register.register_laenge, Befunde.Register.register_offenes_recht.1⟩
 
 open Grundlagen.Befund Grundlagen.Stufenbau in
@@ -62,6 +65,38 @@ open ZustG.Uebersendung in
 theorem frage_bevollmaechtigter :
     uebersendungZulaessig { beispielLage with bevollmaechtigterNamhaft := true } = false ∧
     uebersendungZulaessig beispielLage = true := by
+  decide
+
+/-! ## Weitere Mehrdeutigkeiten: Ersatzfreiheitsstrafe, Erschwerungsgrund, öffentliche Bekanntmachung -/
+
+open StGB.Ersatzfreiheitsstrafe in
+/-- **Frage:** Eine Geldstrafe von drei Tagessätzen ist uneinbringlich. Wie lang ist die Ersatzfreiheitsstrafe, wenn ein Tag Ersatzfreiheitsstrafe zwei Tagessätzen entspricht (§ 19 Abs 3 StGB)?
+    **Antwort:** Offen: Abgerundet ein Tag, aufgerundet zwei Tage. Bei einer geraden Zahl von Tagessätzen (auch bei den mindestens zwei, Abs 1) rechnen beide Lesarten gleich, bei jeder ungeraden Zahl weichen sie um genau einen Tag ab. Eine Entscheidung zur Rundung fand sich im RIS nicht;
+    die Ersatzfreiheitsstrafe ist in Tagen festzusetzen (OGH RS0090380). Offenes Recht hat die Frage unabhängig gemeldet (Befund 5). -/
+theorem frage_drei_tagessaetze :
+    ersatzfreiheitsstrafe .ab 3 = some 1 ∧ ersatzfreiheitsstrafe .auf 3 = some 2 ∧
+    ersatzfreiheitsstrafe .ab 4 = some 2 ∧ ersatzfreiheitsstrafe .auf 4 = some 2 := by
+  decide
+
+open StGB.Erschwerungsgruende in
+/-- **Frage:** Gilt der Erschwerungsgrund des § 33 Abs 2 Z 6 StGB (Tat unter Einsatz oder Drohung mit einer Waffe) auch für eine nicht vorsätzliche Tat außerhalb der dort genannten Abschnitte, die unter Anwendung von Gewalt geschah?
+    **Antwort:** Offen: Gehört „vorsätzliche“ nur zur ersten Alternative des Satzes, ja; gilt es auch für die „sonstige strafbare Handlung unter Anwendung von Gewalt“, nein. Für ein vorsätzliches Delikt gehen beide Lesarten gleich aus. Entstehungsgeschichte (beide
+    früheren Absätze verlangten Vorsatz) und die Parallele des § 39a Abs 1 sprechen für die zweite Lesart; eine Entscheidung fand sich nicht (`StGB.Erschwerungsgruende`). Offenes Recht hat die Frage unabhängig gemeldet (Befund 7). -/
+theorem frage_gewalttat_ohne_vorsatz :
+    erschwerungsgrund .vorsatzNurAbschnitt ⟨false, false, true⟩ nurWaffe = true ∧
+    erschwerungsgrund .vorsatzAuchSonstige ⟨false, false, true⟩ nurWaffe = false ∧
+    erschwerungsgrund .vorsatzAuchSonstige ⟨false, true, true⟩ nurWaffe = true := by
+  decide
+
+open ZustG.OeffentlicheBekanntmachung AVG.Fristen in
+/-- **Frage:** Ein Bescheid wird durch Kundmachung an der Amtstafel am Montag, 7. Dezember 2026, zugestellt (die Voraussetzungen des § 25 ZustG liegen vor, der Empfänger erscheint nicht). An welchem Tag gilt er als zugestellt?
+    **Antwort:** Offen: am Montag, 21. Dezember 2026 (Tag des Fristendes) oder am Dienstag, 22. Dezember 2026 (Tag danach); der Wortlaut sagt nur, die Zustellung gelte als bewirkt, wenn zwei Wochen verstrichen sind. Eine Entscheidung fand sich im RIS nicht. Die vierwöchige Beschwerdefrist
+    endet dann am 18. oder 19. Jänner 2027. Offenes Recht hat die Frage unabhängig gemeldet (Befund 8). -/
+theorem frage_amtstafel :
+    zustellung .amFristende beispielLage (tagNr 2026 12 7) = .zugestellt (tagNr 2026 12 21) ∧
+    zustellung .amTagDanach beispielLage (tagNr 2026 12 7) = .zugestellt (tagNr 2026 12 22) ∧
+    beschwerdefristEnde kalender2026 (zugestelltAm .amFristende (tagNr 2026 12 7)) = tagNr 2027 1 18 ∧
+    beschwerdefristEnde kalender2026 (zugestelltAm .amTagDanach (tagNr 2026 12 7)) = tagNr 2027 1 19 := by
   decide
 
 end AustrianLawLean.Fragen.Befunde
