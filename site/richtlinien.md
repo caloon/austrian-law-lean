@@ -62,12 +62,12 @@ Jede im Projekt verwendete Richtlinienstelle wird mit Fassung, **Abrufdatum** un
 normalisierten Textes im maschinenlesbaren Register unter
 [`quellen/richtlinien/gruppen.json`](quellen/richtlinien/gruppen.json) und den jeweiligen Gruppendateien geführt.
 
-* Das **Abrufdatum** zeigt, wann die Stelle zuletzt im Original gelesen wurde.
+* Das **Abrufdatum** zeigt, wann die Stelle zuletzt im Original gelesen wurde; es steht auf den Unterseiten je Richtlinie und im Register (in der Gruppentabelle nicht, weil es fast überall gleich ist).
 * Der **Hash** macht spätere Textänderungen (einschließlich nachträglicher Korrekturen innerhalb derselben Fassung)
   bei einer gezielten Prüfung mit [`tools/richtlinien.py`](tools/richtlinien.py) sichtbar.
 * Das Offline-Gate ([`verify/check_sources.sh`](verify/check_sources.sh)) prüft Pflichtfelder, existierende
   Moduldateien und die Übereinstimmung von Lean-Zitaten mit dem Register, fragt aber nie das Netz ab. Das Abrufdatum
-  in den Tabellen ist daher der Stand der letzten Prüfung am Original; ein „aktuell“ behauptet die Seite nie.
+  ist daher der Stand der letzten Prüfung am Original; ein „aktuell“ behauptet die Seite nie.
 
 ## Haftung und Lizenz
 

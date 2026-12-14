@@ -44,6 +44,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **EStR 2000 Rz 6153** (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 20.2.2.4.6, Kapitelfassung ab 14. 5. 2019; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/estr-2000/rz-6153`; Quelle: Bundesministerium für Finanzen, Findok): „Der Steuerpflicht unterliegt der Wertzuwachs der Wirtschaftsgüter und Derivate während der Dauer der inländischen Ansässigkeit (inklusive allfälliger Stückzinsen).“ Und: „Es ist dies der Unterschiedsbetrag zwischen dem gemeinen Wert zum Zeitpunkt der Einschränkung des Besteuerungsrechts (inklusive allfälliger Stückzinsen) und den Anschaffungskosten (§ 27a Abs. 3 Z 2 lit. b EStG 1988).“ Verhältnis zum modellierten Gesetz (§ 27a Abs 3 Z 2 lit b Satz 1 und § 27 Abs 6 Z 1 lit e Satz 1 EStG 1988, `NOR40263362`, `NOR40278425`): **deckt** den Wert als Unterschied zwischen gemeinem Wert und Anschaffungskosten (`wert`, `einkuenfte`) und den gemeinen Wert als Anschaffungskosten bei Zuzug (`neueAnschaffungskosten`). Die Randzahl **ergänzt** die Einbeziehung allfälliger Stückzinsen, die das Modell nicht kennt (**offen**).
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (siehe `EStG/Wertpapiere`).
