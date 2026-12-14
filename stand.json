@@ -70156,6 +70156,526 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1173",
+      "dokumentnummer": "NOR12018915",
+      "hash": "sha256:c9622e43e6d0254ad6e6632c745b424df70f7e91d0a2d873862e96efadccf93b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verlagsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1174",
+      "dokumentnummer": "NOR12018916",
+      "hash": "sha256:8f44e75298864ec8e8bbeb39db086960cceef85d819c8015849391c292da28fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnerlaubterZweck.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1177",
+      "dokumentnummer": "NOR40165224",
+      "hash": "sha256:d30a494aca271347b4292de3fed5e3a2b15e4f4af40cde7bbbf1a6e33dafb77b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1178",
+      "dokumentnummer": "NOR40165225",
+      "hash": "sha256:a2d1e7d01c46211f53ca639e59b82395802c75db2701404613a7501fdecd2266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1179",
+      "dokumentnummer": "NOR40165226",
+      "hash": "sha256:e53eb9efd94551da76c72eb8f6411cb3f96c50db60747c53a2756c25f047362b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1180",
+      "dokumentnummer": "NOR40165227",
+      "hash": "sha256:f0b95a721e209df38eb08798d6e0555e080385dc5cff43421382041f86f4fef1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1181",
+      "dokumentnummer": "NOR40165228",
+      "hash": "sha256:45c593060506186eae0ea7f8c6ce87bb6585fd1df9e56713d6d8514ba81bd9df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1182",
+      "dokumentnummer": "NOR40165229",
+      "hash": "sha256:ce9ff0f2783de63b1ef661cff115349d17b11459ec03da04df765439f7b14693",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1183",
+      "dokumentnummer": "NOR40165230",
+      "hash": "sha256:5844a87e3950091125ba318e0611595d79d74f636f32f50c5b1916e9969c4404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1184",
+      "dokumentnummer": "NOR40165231",
+      "hash": "sha256:707a2cb91c5c2b284ce06a9d91dd1af181d118de430cf549720118f4939d2440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1185",
+      "dokumentnummer": "NOR40165232",
+      "hash": "sha256:a22ce7d50c055d65f344a95868268faf608915df52c1ced2b008f233dec52996",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1186",
+      "dokumentnummer": "NOR40165233",
+      "hash": "sha256:300d28d5cc2148eaba88c9c5d76f84baf90a748360ad5d2817affdd199281af8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1187",
+      "dokumentnummer": "NOR40165234",
+      "hash": "sha256:ec77d5a4cce8ef2b7d4c3d997af6dd1bafe839b14e7111ec80dd49e36626db6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1188",
+      "dokumentnummer": "NOR40165235",
+      "hash": "sha256:44b9f4dc2c33aa4be7597296b21c8b7ce4bbaeece7775191e29b5bdae4abe026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1192",
+      "dokumentnummer": "NOR40165239",
+      "hash": "sha256:eb11884e48edfc064b001cc1f0637ff5ead71073ceebe205e4092e6d88dac132",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1193",
+      "dokumentnummer": "NOR40165240",
+      "hash": "sha256:65af3f48188def8bae46d28c7d0337bef1d8f44a2773c327f16069bba85f7742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1194",
+      "dokumentnummer": "NOR40165241",
+      "hash": "sha256:40d5cf29b140f6c89171f4cd7176ba40b232e988f633704797271a4523178e03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1195",
+      "dokumentnummer": "NOR40165242",
+      "hash": "sha256:41c2205e66138693a03bd81664bdef967f0b0fd25d75d7386ccfbb1dad670aa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRGewinn.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1196",
+      "dokumentnummer": "NOR40165263",
+      "hash": "sha256:eefa4be365705fbb031d0ab3e065fd995c71f2b1bf412cb0e77f63ce8dbcb2d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRGewinn.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1198",
+      "dokumentnummer": "NOR40165244",
+      "hash": "sha256:8f252f17cfb274b1d8c8acdf87299117fb266823053ac9977369333c97d1ebc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1200",
+      "dokumentnummer": "NOR40165246",
+      "hash": "sha256:6c0c9623633c447dc3981f9015be0c802073c0aa1e6e178ae7c7207587534531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1201",
+      "dokumentnummer": "NOR40165247",
+      "hash": "sha256:adc5fdc6a229e91ba6fc2a64adf28a3f6f75f142ba2c800dd823ab9a81ce2ba8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1203",
+      "dokumentnummer": "NOR40165249",
+      "hash": "sha256:ad4bf2bde9c39bc9f8022262dab9d10f0e3e9acf02b845f3f644e32e4e929343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1204",
+      "dokumentnummer": "NOR40165250",
+      "hash": "sha256:6738a29b12a8c49a47275d4fba159c21a55cc1b79f26f40f30279d35ccf3d06d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1205",
+      "dokumentnummer": "NOR40173052",
+      "hash": "sha256:6815b2ea0eced63831cd41ae2b48c6740de8d1a6e722b9cf042686a95760ee05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1206",
+      "dokumentnummer": "NOR40165252",
+      "hash": "sha256:636846cfce88a803ff019d963f201e26a8eeb86ea7006a49a51b6b428e889d4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRUmwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1207",
+      "dokumentnummer": "NOR40165253",
+      "hash": "sha256:7f1b3daba0a3a063dbfe0553ec15c2647df889ce28c282dd656596710a621376",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRUmwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1208",
+      "dokumentnummer": "NOR40165254",
+      "hash": "sha256:1732508f81ce8b9cc066f60cf6ea2b07671b5d46696c86cd2cb682385df85b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1209",
+      "dokumentnummer": "NOR40181494",
+      "hash": "sha256:ae897e4533f9e9a16c3c9f3d7e6c3ecc91ae55f6e5c1442e75e4cce25589d7fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1211",
+      "dokumentnummer": "NOR40165257",
+      "hash": "sha256:a03ab544b1845a301ecfb6b9416a1af529c570082a7b798a84ddcf1df484cda1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1213",
+      "dokumentnummer": "NOR40165259",
+      "hash": "sha256:b1cd046b3a72ee2b66695b4f0692f0247edfad25abc2710b76654a17a4f99f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1214",
+      "dokumentnummer": "NOR40233201",
+      "hash": "sha256:e281152b8f0407e954d783708b7eb4f192132263e798284111c3579a4e1d978b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1215",
+      "dokumentnummer": "NOR40165261",
+      "hash": "sha256:999a5b376e4e9d64f7394c878cf48ae940294872658fc087c89a6a25f4c540e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1216",
+      "dokumentnummer": "NOR40165262",
+      "hash": "sha256:9b446b7b1caa922a9fb58e3e606b0dcaaaa9bdd1bceb35e9e3b38853caf35d92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1216a",
+      "dokumentnummer": "NOR40233202",
+      "hash": "sha256:875eb160351083a4e3a8b9d9cf64ae1e19000a506d840911970fbb475dd6da23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1216b",
+      "dokumentnummer": "NOR40233203",
+      "hash": "sha256:543074cbffdff9777619588aeb85d5e43073112c237df26dac81ade3d24a2fba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1216c",
+      "dokumentnummer": "NOR40165266",
+      "hash": "sha256:abe5c24186486f39bd30c5eaab9a820ca7584d2a81767af29a43545e51d5d02f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1216d",
+      "dokumentnummer": "NOR40165267",
+      "hash": "sha256:bc2ac3787b1475e861924fc9681e3682e83b5e01e53dcdc3ed3c0a13e540f12b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1216e",
+      "dokumentnummer": "NOR40165268",
+      "hash": "sha256:06cfc4ca5e25702b87bad52935e8543692b2ec659d7ae7c1a398d1f8afd0e03e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1217",
+      "dokumentnummer": "NOR40112787",
+      "hash": "sha256:5d4278e915d3a6705aed961e8d400ba60600d546f27f1afb8b9c24499feadd96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhepakteBegriff.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
@@ -86447,6 +86967,262 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1173",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verlagsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1174",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnerlaubterZweck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1177",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1178",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1180",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1182",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1183",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1184",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeteiligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1185",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1186",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1187",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1188",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1192",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1193",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1195",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRGewinn.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1198",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1200",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRBeschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1201",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1203",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1205",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRNachfolge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1206",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRUmwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1207",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRUmwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1208",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1211",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1213",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1215",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRAufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1216a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1216b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1216c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1216d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1216e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/GesbRLiquidation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1217",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhepakteBegriff.lean"
       ]
     }
   ],
