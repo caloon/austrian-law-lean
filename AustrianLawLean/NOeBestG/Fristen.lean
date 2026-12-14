@@ -29,16 +29,17 @@ der Todesbescheinigung anzuzeigen.“
   Fristenmodell des Hauses, `Grundlagen.Datum`).
 * **„Vor Ablauf von vier Tagen“ (Lesart):** Die Bestattung am vierten Tag ist noch rechtzeitig, am fünften nicht mehr.
   Das ist dieselbe Lesart wie bei den übrigen Landesbestattungsgesetzen im Repository (`StmkLBG.Fristen`).
-* **„Binnen 24 Stunden“ (Lesart):** Die Totenbeschau am 24. Stunde nach Erhalt der Anzeige ist rechtzeitig, am 25. nicht mehr.
+* **„Binnen 24 Stunden“ (Lesart):** Das Modell zählt die nach Erhalt der Anzeige verstrichenen vollen Stunden. Eine
+  Totenbeschau nach 24 verstrichenen Stunden ist rechtzeitig, nach 25 nicht mehr.
 * **Aufschub (Wertung):** Ob „geeignete Maßnahmen“ eine ausreichende Verzögerung gewährleisten, ist eine Wertung und
   kommt als Parameter `aufschubGeeignet` hinein. Ohne Entscheidung bleibt das Ergebnis `offen`.
 
 ## Rechtsprechung
 
 Abgefragt am 14. Dezember 2026 (Lvwg, Vwgh und Justiz, Suchworte „Bestattungsgesetz“ und „Bestattung“). Keine
-Entscheidung legt die Fristen des § 6 Abs 1 oder des § 11 Abs 1 und 2 aus. Das Lvwg NÖ (etwa LVwG-AV-819/001-2018,
-Naturbestattungsanlage) und der VwGH Ro 2023/11/0017 (23. September 2026, Anlagenbegriff, §§ 20 und 21) betreffen
-andere Bestimmungen. Die Fristen sind deshalb im Modell nach dem Wortlaut gelesen, nicht nach einer Auslegung.
+gefundene Entscheidung legt die Fristen des § 6 Abs 1 oder des § 11 Abs 1 und 2 aus. Die Treffer des Lvwg NÖ betreffen
+Bestattungsanlagen und Grabstellen, der VwGH Ro 2023/11/0017 vom 23. September 2026
+(ECLI:AT:VWGH:2026:RO2023110017.J00) den Anlagenbegriff der §§ 20 und 21; sie betreffen andere Bestimmungen. Die Fristen sind deshalb im Modell nach dem Wortlaut gelesen, nicht nach einer Auslegung.
 
 ## Befunde
 
@@ -48,10 +49,12 @@ andere Bestimmungen. Die Fristen sind deshalb im Modell nach dem Wortlaut gelese
   Kühlung).**
 * **Zwischen fünftem und zehntem Tag ohne Kühlung ist das Ergebnis `nein`, für jede Wertung (`nein_zwischen_fuenf_und_zehn`):**
   Der Aufschub nach § 11 Abs 2 gilt erst „über zehn Tage“.
-* **Die Lage ist nicht monoton in den Tagen:** Ohne Kühlung ist der zehnte Tag `nein`, der elfte kann `ja` sein, wenn
-  geeignete Maßnahmen vorliegen (`ab_elftem_tag_wertung`). Das folgt aus der Struktur des § 11: Der Aufschub ist ein
-  eigener Tatbestand ab dem elften Tag. Ein bloßes Zuwarten vom zehnten auf den elften Tag ist daher nicht „zulässig“;
-  die Wertung verlangt die Maßnahmen.
+* **Kühlung und Aufschub sind getrennte Eingaben (Grenze des Modells, kein Befund über das Gesetz):** Das Modell
+  führt die Tatsache „geeignete Kühl- oder Konservierungsmöglichkeiten vorhanden“ (Abs 1) und die Wertung, ob
+  „durch geeignete Maßnahmen eine ausreichende Verzögerung der Verwesung der Leiche gewährleistet“ ist (Abs 2), unabhängig voneinander. Ob solche
+  Maßnahmen ohne Kühl- oder Konservierungsmöglichkeit im Sinn von Abs 1 überhaupt denkbar sind, entscheidet es nicht.
+  Setzt man ohne Kühlung den Aufschub auf `ja`, ergibt das Modell am zehnten Tag `nein` und am elften `ja`; das ist eine
+  Folge der getrennten Eingaben, keine Aussage, dass bloßes Zuwarten eine Bestattung zulässig macht.
 * **Bis zum zehnten Tag entscheidet das Gesetz selbst (`offen_nur_nach_zehn`):** Das Ergebnis ist dort `ja` oder `nein`,
   für jede Wertung des Aufschubs; ab dem elften Tag ist es genau diese Wertung (`ab_elftem_tag_wertung`).
 
@@ -60,8 +63,11 @@ andere Bestimmungen. Die Fristen sind deshalb im Modell nach dem Wortlaut gelese
 * Die Anzeige des Aufschubs an die Gemeinde (§ 11 Abs 2 letzter Satz) und deren Frist: Das Modell hält nur die
   Wertung zum Aufschub fest, nicht die Pflicht zur Anzeige.
 * Der Zeitpunkt des Todes und der „unverzügliche“ Beginn der Totenbeschau (§ 6 Abs 1 erster Halbsatz).
-* Obduktion, Todesbescheinigung als Gegenstand (§§ 7 ff), Bestattungsart und Bestimmungsberechtigte (§ 12 ff),
-  Gebühren (§ 33 ff).
+* Die Pflicht der nahen Angehörigen und ersatzweise der Gemeinde, für die Bestattung zu sorgen (§ 11 Abs 3 und 4),
+  die Sammelbestattung von Tot- und Fehlgeburten (§ 11 Abs 5) und die Ausnahme historisch, anthropologisch oder religiös
+  bedeutsamer Gebeine von der Bestattungspflicht (§ 11 Abs 6).
+* Die übrigen Pflichten bei der Totenbeschau (§ 6 Abs 2 bis 6), Todesbescheinigung und Obduktion (§§ 7 bis 10),
+  Bestattungsart und Bestimmungsberechtigte (§§ 12 ff), Maßnahmen an Grabstellen (§ 33) und Gebühren (§§ 35 ff).
 -/
 
 namespace AustrianLawLean.NOeBestG.Fristen
@@ -156,5 +162,14 @@ example : bestattungsfristW false 4 .offen = .ja := by decide
 example : bestattungsfristW false 5 .offen = .nein := by decide
 example : bestattungsfristW false 12 .ja = .ja := by decide
 example : bestattungsfristW true 11 .offen = .offen := by decide
+
+/-- Die allgemeinen Sätze an Zahlen: am vierten Tag ohne Kühlung rechtzeitig, also auch mit; am siebenten Tag ohne
+Kühlung `nein` auch bei geeignetem Aufschub; am 14. Tag mit Kühlung entscheidet die Wertung; am neunten Tag ist das
+Ergebnis entschieden. -/
+example : bestattungRechtzeitig true 4 = true := kuehlung_verlaengert 4 (by decide)
+example : bestattungsfristW false 7 .ja = .nein := nein_zwischen_fuenf_und_zehn .ja 7 (by decide) (by decide)
+example : bestattungsfristW true 14 .offen = .offen := ab_elftem_tag_wertung true 14 .offen (by decide)
+example : bestattungsfristW true 9 .offen = .ja ∨ bestattungsfristW true 9 .offen = .nein :=
+  offen_nur_nach_zehn true 9 (by decide) .offen
 
 end AustrianLawLean.NOeBestG.Fristen

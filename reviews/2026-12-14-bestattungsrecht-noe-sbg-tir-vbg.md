@@ -150,3 +150,14 @@ Funde: Klasse 1: 0, Klasse 2: 6, Klasse 3: 6, Klasse 4: 2
 | 14 (Ordinalzahlen bei Stundengrenzen) | Teilweise. Die Lesarten sind auf „nach Ablauf von N Stunden“ umgestellt; die Ordinalzahlen in den Befunden bleiben nur dort, wo sie wörtlich als Beispiel stehen. |
 
 Gate nach den Korrekturen: `GATE OK`.
+
+### Nachtrag (Endprüfung)
+
+Zu Fund 3: Der Befund über die Nicht-Monotonie in Niederösterreich ist zurückgenommen. Er folgte nicht aus dem Gesetz,
+sondern daraus, dass das Modell die Kühl- oder Konservierungsmöglichkeit (§ 11 Abs 1) und die geeigneten Maßnahmen des
+Aufschubs (§ 11 Abs 2) als getrennte Eingaben führt. Der Dateikopf beschreibt das jetzt als Grenze des Modells; die
+Frage, ob Maßnahmen nach Abs 2 ohne Möglichkeiten nach Abs 1 denkbar sind, steht im Beitrag unter „Offene Fragen“.
+Außerdem: Ordinalzahlen bei Stundengrenzen (Fund 14) in den Lesarten NÖ und Vorarlberg auf „verstrichene volle Stunden“
+umgestellt; ECLI der im Kopf genannten VwGH-Entscheidungen ergänzt; „Nicht modelliert“ um § 11 Abs 3 bis 6 NÖ BestG,
+§ 19 Abs 1 und 2, §§ 20 Abs 1, 21 Sbg. LBG und § 22 Abs 2 und 3 Vbg. BestG ergänzt; jeder allgemeine Satz hat ein
+`example` mit Zahlen.

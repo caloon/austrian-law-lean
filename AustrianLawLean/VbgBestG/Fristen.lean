@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Bestattungsgesetz (Vorarlberg; Langtitel „Gesetz über das Leichen- und Bestattungswesen“, LGBl.Nr. 58/1969),
+Quelle: RIS, Bestattungsgesetz (Vorarlberg; Langtitel: Gesetz über das Leichen- und Bestattungswesen, LGBl.Nr. 58/1969),
 Gesetzesnummer 20000387, Fassung vom 14. Dezember 2026 (Abruf der Gesamtfassung und der Paragraphenseiten am
 14. Dezember 2026), CC BY 4.0. Dokumentnummern der geltenden Fassungen: § 7 `LVB40005454` (gültig ab 20. September 2013),
 § 22 `LVB40033028` (gültig ab 1. Jänner 2018). Die Änderung durch LGBl.Nr. 41/1996 steht im Änderungsverzeichnis; der Wortlaut
@@ -28,20 +28,22 @@ Vornahme der Bestattung erhoben werden (§ 10 Abs. 2).“
 * **Bezugspunkt der 72 Stunden (Lesart):** Der Satz nennt drei Ereignisse: Eintritt des Todes, Auffindung, Enterdigung.
   Das Modell nimmt die Stunden ab dem für den Fall maßgeblichen Ereignis als Eingabe; welches es ist, entscheidet der
   Aufrufer.
-* **„Spätestens 72 Stunden“ und „spätestens nach zehn Tagen“ (Lesart):** Die Bestattung in der 72. Stunde ist noch
-  rechtzeitig, in der 73. nicht. Mit Kühlung oder Konservierung ist die 240. Stunde die letzte rechtzeitige.
+* **„Spätestens 72 Stunden“ und „spätestens nach zehn Tagen“ (Lesart):** Das Modell zählt verstrichene volle Stunden.
+  Eine Bestattung nach 72 Stunden ist noch rechtzeitig, nach 73 nicht. Mit Kühlung oder Konservierung sind zehn Tage
+  240 Stunden: nach 240 Stunden rechtzeitig, nach 241 nicht.
 * **Genehmigung des Bürgermeisters (Wertung):** Die Genehmigung ist nach dem Gesetz zu erteilen, wenn Gesundheit und
   Pietät gewahrt sind. Ob das der Fall ist, ist eine Wertung; das Modell nimmt sie als Parameter.
-* **Klärung der Todesursache (Tatsache):** Ist die Klärung noch nicht abgeschlossen oder erheben Staatsanwaltschaft
-  Einwände, ist nach dem letzten Satz von § 22 Abs 1 keine Genehmigung nötig. Ob die Bestattung dann zulässig ist, regelt
+* **Klärung der Todesursache (Tatsache):** Ist die Klärung noch nicht abgeschlossen oder erhebt die Staatsanwaltschaft
+  Einwände (beides fasst die Eingabe `klaerungOffen` zusammen), ist nach dem letzten Satz von § 22 Abs 1 keine Genehmigung nötig. Ob die Bestattung dann zulässig ist, regelt
   § 10 Abs 2 (Totenbeschauschein erst nach Klärung), der nicht modelliert ist. Das Modell gibt deshalb in diesem Fall
   `offen` und nicht `ja` (`klaerung_offen_offen`).
 
 ## Rechtsprechung
 
 Abgefragt am 14. Dezember 2026 (Lvwg und Vwgh, Suchworte „Bestattung“ und „Bestattungsgesetz“): Keine gefundene
-Entscheidung legt die 72-Stunden-Frist des § 22 Abs 1 aus. Der VwGH 2001/11/0286 (18. März 2003) gibt den Wortlaut von § 22 Abs 1
-und § 3 Abs 1 (Angehörige) in der Entscheidung wieder, ohne die Frist auszulegen; er ist nur als Quelle des Wortlauts
+Entscheidung legt die 72-Stunden-Frist des § 22 Abs 1 aus. Der VwGH 2001/11/0286 vom 18. März 2003 (ECLI:AT:VWGH:2003:2001110286.X00)
+gibt den Wortlaut von § 22 Abs 1 und § 3 Abs 1 (Angehörige) in der Fassung LGBl.Nr. 41/1996 wieder, ohne die Frist
+auszulegen; er ist nur als Quelle des Wortlauts
 genannt, nicht als Rechtssatz.
 
 ## Befunde
@@ -64,6 +66,9 @@ genannt, nicht als Rechtssatz.
 * Das Verfahren der Genehmigung selbst (Auflagen, Bedingungen) und die Überführung in ein anderes Bundesland.
 * Die Aufbahrung nach § 16 Abs 3 (höchstens 48 Stunden außerhalb eines Raumes) und die Pflicht, die Leiche bis zur
   Totenbeschau am Sterbeort zu belassen (§ 6 Abs 3).
+* Die Bestattungspflicht für abgetrennte Körperteile (§ 22 Abs 2) und für Leichen, die Einrichtungen der Forschung,
+  Lehre oder Heilbehandlung überlassen wurden („ohne unnötigen Verzug“, § 22 Abs 3); für sie gilt die Frist des Modells
+  nicht.
 -/
 
 namespace AustrianLawLean.VbgBestG.Fristen
@@ -91,7 +96,8 @@ def bestattungRechtzeitig (kuehl : Bool) (stunden : Nat) : Bool :=
 /-- § 22 Abs 1 als Ergebnis: Ist die Bestattung rechtzeitig, ist sie `ja`. Ist sie nicht rechtzeitig und die Klärung der
 Todesursache noch offen (Tatsache `klaerungOffen`), ist nach dem letzten Satz von § 22 Abs 1 keine Genehmigung nötig, die
 Zulässigkeit hängt aber an § 10 Abs 2 (nicht modelliert): `offen`. Sonst entscheidet die Genehmigung des Bürgermeisters
-(`genehmigung`, Wertung der Gesundheits- und Pietätsfrage). -/
+(`genehmigung`, Wertung der Gesundheits- und Pietätsfrage). `klaerungOffen` steht für beide Gründe des letzten Satzes:
+Klärung der Todesursache nicht abgeschlossen oder Einwände der Staatsanwaltschaft. -/
 def bestattungZulaessigW (kuehl : Bool) (stunden : Nat) (klaerungOffen : Bool) (genehmigung : Wertung) : Wertung :=
   if bestattungRechtzeitig kuehl stunden then .ja
   else if klaerungOffen then .offen
@@ -135,5 +141,10 @@ example : bestattungZulaessigW false 72 false .offen = .ja := by decide
 example : bestattungZulaessigW false 80 true .nein = .offen := by decide
 example : bestattungZulaessigW false 80 false .nein = .nein := by decide
 example : bestattungZulaessigW false 80 false .offen = .offen := by decide
+
+/-- Die allgemeinen Sätze an Zahlen: 48 Stunden ohne Kühlung rechtzeitig, also auch mit; nach 300 Stunden mit Kühlung
+und offener Klärung `offen`, auch bei erteilter Genehmigung. -/
+example : bestattungRechtzeitig true 48 = true := kuehlung_verlaengert 48 (by decide)
+example : bestattungZulaessigW true 300 true .ja = .offen := klaerung_offen_offen true 300 .ja (by decide)
 
 end AustrianLawLean.VbgBestG.Fristen

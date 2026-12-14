@@ -39,8 +39,8 @@ anzuwenden.“ Die Regel gilt also auch für die Einäscherung (nicht eigens mod
 ## Rechtsprechung
 
 Abgefragt am 14. Dezember 2026 (Lvwg und Vwgh, Suchworte „Leichen- und Bestattungsgesetz“ und „Erdbestattung“): Kein
-Treffer des Lvwg betrifft Salzburg. Der VwGH 2003/11/0191 (21. November 2006) betrifft eine Enteignung nach § 27, nicht
-§ 19 oder § 20. Die Regel „in der Regel nach 48 bis 96 Stunden“ ist deshalb nach dem Wortlaut gelesen.
+Treffer des Lvwg betrifft Salzburg. Der VwGH 2003/11/0191 vom 21. November 2006 (ECLI:AT:VWGH:2006:2003110191.X00)
+betrifft eine Enteignung nach § 27, nicht § 19 oder § 20. Die Regel des § 19 Abs 3 (48 bis 96 Stunden) ist deshalb nach dem Wortlaut gelesen.
 
 ## Befunde
 
@@ -61,6 +61,8 @@ Treffer des Lvwg betrifft Salzburg. Der VwGH 2003/11/0191 (21. November 2006) be
   Das ist eine Tatsache, die das Modell nicht erfasst.
 * Bestimmung der Bestattungsart und des Bestattungsortes (§ 15 Abs 1 bis 3), Vorsorge für die Bestattung (§ 16), Kosten.
 * Die Ausnahmen selbst: Das Modell nennt ihren Ausgang als Wertung, nicht als Rechtsfolge.
+* Erdbestattung nur auf Friedhöfen oder genehmigten Begräbnisstätten (§ 19 Abs 1 und 2), die Feuerbestattungsanlage und
+  die Entfernung von Implantaten (§ 20 Abs 1 und 2 Satz 2 und 3), die Beisetzung der Urne (§ 21).
 -/
 
 namespace AustrianLawLean.SbgLBG.Fristen
@@ -158,7 +160,19 @@ example : erdbestattungW 97 .offen = .offen := by decide
 example : erdbestattungGesamtW 120 true .ja .nein = .ja := by decide
 example : erdbestattungGesamtW 120 false .ja .nein = .nein := by decide
 
-/-- Totenbeschau: die dritte Stunde ist die früheste zulässige, die zweite nicht. -/
+/-- Die allgemeinen Sätze an Zahlen: 30 Stunden liegen außerhalb der Regel, es entscheidet die Ausnahme; 72 Stunden
+liegen in der Regel; nach 150 Stunden im Kühlraum genügt die festgestellte Eignung, ohne Kühlraum entscheidet die
+Ausnahme; nach 300 Stunden entscheidet auch im Kühlraum nur die Ausnahme. -/
+example : erdbestattungW 30 .offen = .offen := erdbestattungW_ausserhalb 30 .offen (by decide)
+example : erdbestattungLage 72 = .inRegel := (inRegel_iff 72).mpr (by decide)
+example : erdbestattungGesamtW 150 true .ja .nein = .ja := by
+  rw [kuehlraum_verlaengert 150 .nein .ja (by decide) (by decide)]; decide
+example : erdbestattungGesamtW 150 false .ja .nein = .nein :=
+  ohne_kuehlraum_nur_ausnahme 150 .nein .ja (by decide)
+example : erdbestattungGesamtW 300 true .ja .nein = .nein :=
+  nach_zehn_tagen_nur_ausnahme 300 (by decide) .nein .ja true
+
+/-- Totenbeschau: nach drei verstrichenen Stunden zulässig, nach zwei nicht. -/
 theorem totenbeschau_grenze :
     totenbeschauZeitpunktZulaessig 2 = false ∧ totenbeschauZeitpunktZulaessig 3 = true := by
   decide
