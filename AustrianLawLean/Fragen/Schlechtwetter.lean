@@ -37,7 +37,7 @@ theorem frage_jahresgrenze :
 
 open BSchEG.Hoehe in
 /-- **Frage:** Mein Arbeitgeber hat mir 96 Euro Schlechtwetterentschädigung ausbezahlt. Bekommt er von der Urlaubs- und Abfertigungskasse mehr zurück, als er mir gezahlt hat?
-    **Antwort:** Ja, 124,80 Euro. Rückerstattet werden die ausbezahlten Beträge zuzüglich eines Pauschbetrags von 30 vH als Abgeltung für die Sozialabgaben in der Zeit des Ausfalls (§ 8 BSchEG); 30 vH von 96 Euro sind 28,80 Euro. Voraussetzung ist ein Antrag innerhalb von drei Monaten nach Ablauf des Abrechnungszeitraums (§ 10 Abs 1). -/
+    **Antwort:** Ja, 124,80 Euro. Rückerstattet werden die ausbezahlten Beträge zuzüglich eines Pauschbetrags von 30 vH als Abgeltung für die Sozialabgaben in der Zeit des Ausfalls (§ 8 BSchEG); 30 vH von 96 Euro sind 28,80 Euro. Voraussetzung ist ein Antrag innerhalb von drei Monaten nach Ablauf des Abrechnungszeitraums (§ 10 Abs 1). Ausgenommen sind Baustellen im Ausland (§ 4 Abs 4) und Beträge, die über das Höchstausmaß von 320 Stunden hinaus gewährt wurden (§ 5 Abs 3 Satz 2); beides modelliert diese Frage nicht. -/
 theorem frage_erstattung :
     erstattung 2000 16 = 1248000 ∧ entschaedigung 2000 16 = 960000 ∧ 960000 < 1248000 := by decide
 

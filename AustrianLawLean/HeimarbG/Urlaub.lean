@@ -98,7 +98,7 @@ theorem urlaub_ab_25_jahren :
     ausmassHalbeWerktage 12 300 = some 60 ∧ ausmassHalbeWerktage 12 301 = some 72 := by decide
 
 /-- Befund (§ 20 Abs 1 Satz 2 und Abs 3): Zwei Blöcke zu je sechs Monaten geben zusammen genau so viel Urlaub wie ein Zeitraum von zwölf Monaten: Die Aufteilung in Blöcke
-    verliert nichts (bei gleicher Gesamtdauer). -/
+    verliert nichts (bei gleicher Gesamtdauer). (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem zwei_halbjahre_ein_jahr (g : Nat) :
     ∃ a, ausmassHalbeWerktage 6 g = some a ∧ ausmassHalbeWerktage 12 g = some (a + a) := by
   refine ⟨6 * halbeWerktageJeMonat g, by simp [ausmassHalbeWerktage], ?_⟩

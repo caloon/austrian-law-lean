@@ -134,7 +134,7 @@ theorem faellig_spaetestens_30_juni (jahr : Nat) (a : Option Datum) :
     · assumption
     · simp [Datum.le]
 
-/-- Beispiel (Rechnung): Beginnt das Dienstverhältnis am 1. Oktober 2026, sind es 92 Dienstzeittage von 365; bei einem Entgelt von
+/-- Beispiel (Rechnung): Hat ein Dienstverhältnis (Altvertrag vor dem 1. Juli 2000, § 31 Abs 5) in einem Kalenderjahr nur 92 Dienstzeittage von 365 (etwa weil es nach 92 Tagen endet); bei einem Entgelt von
     3 000 Euro (300 000 Cent) im Mai gebühren 75 616 Cent (abgerundet), im Vollbeschäftigungsjahr 300 000 Cent. -/
 theorem beispiel_anteilig :
     urlaubszuschuss 300000 92 365 = 75616 ∧ urlaubszuschuss 300000 365 365 = 300000 ∧
@@ -253,7 +253,7 @@ theorem krankheit_vier_jahre_sechs_statt_acht :
     (volleWochenKrankheit 5 = 8 ∧ EFZG.Krankenstand.volleWochenKrankheit 5 = 8) := by decide
 
 /-- **Satz (Unfall wie im EFZG):** Für Arbeitsunfall und Berufskrankheit stimmt die Staffel des § 14 Abs 4 HbG mit der des § 2
-    Abs 5 EFZG (wie modelliert) überein. -/
+    Abs 5 EFZG (wie modelliert) überein. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem volle_wochen_unfall_wie_efzg (dj : Nat) : volleWochenUnfall dj = EFZG.Krankenstand.volleWochenUnfall dj := rfl
 
 /-- **Beispiele (Grenzen beidseitig, § 14 Abs 1):** Bei 4 Dienstjahren sechs Wochen, bei 5 acht; bei 14 acht, bei 15 zehn; bei 24

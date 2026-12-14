@@ -6,7 +6,8 @@ import AustrianLawLean.HbG.Beendigung
 # Fragen: Hausbesorger (Hausbesorgergesetz)
 
 Beispielfragen an die Module `HbG.Geltung`, `HbG.Entgelt` und `HbG.Beendigung`. Die Antworten gelten im Modell (siehe Dateikopf
-der Module). Keine Rechtsauskunft. Siehe README.
+der Module). **Zeitbezug:** Das Gesetz gilt nur für Altverträge vor dem 1. Juli 2000 (§ 31 Abs 5); die Dienstzeiten in den Fragen
+(vier bis 24 Jahre) liegen daher vor dem Jahr 2026 (eine Dienstzeit von 24 Jahren bei Vertragsschluss im Juni 2000 gab es im Juni 2024). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Hausbesorger

@@ -145,7 +145,7 @@ def pruefen (d : Dienstverhaeltnis) : Ergebnis :=
 
 /-- **Satz (alle Voraussetzungen zusammen):** Das HbG gilt genau dann, wenn der Vertrag vor dem 1. Juli 2000 geschlossen wurde,
     ein privatrechtliches Dienstverhältnis vorliegt, die drei Pflichten des § 2 Z 1 übernommen sind und keine Ausnahme des § 1
-    Abs 2 greift. -/
+    Abs 2 greift. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem pruefen_gilt_gdw (d : Dienstverhaeltnis) :
     pruefen d = .gilt ↔
       (nachStichtag d.abgeschlossenAm = false ∧ d.privatrechtlich = true ∧ istHausbesorger d = true ∧ d.ausnahme = none) := by
@@ -154,7 +154,7 @@ theorem pruefen_gilt_gdw (d : Dienstverhaeltnis) :
     cases h4 : d.ausnahme <;> simp
 
 /-- **Satz (Stichtag, alle Verträge ab dem 1. Juli 2000):** Für jedes Datum ab dem 1. Juli 2000 ist ein dann geschlossener Vertrag
-    nie vom Gesetz erfasst (`Ergebnis.gilt` kommt nicht vor), ganz gleich, wer welche Dienste leistet. -/
+    nie vom Gesetz erfasst (`Ergebnis.gilt` kommt nicht vor), ganz gleich, wer welche Dienste leistet. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem nach_stichtag_nie (d : Dienstverhaeltnis) (h : Datum.le ⟨2000, 7, 1⟩ d.abgeschlossenAm = true) :
     pruefen d = .nachStichtagGeschlossen := by
   unfold pruefen nachStichtag

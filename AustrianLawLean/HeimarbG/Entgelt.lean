@@ -117,7 +117,7 @@ theorem wartezeit_sprung :
     wartezeitVerguetungCent 30 1200 true = 0 ∧ wartezeitVerguetungCent 31 1200 true = 620 ∧
     wartezeitVerguetungCent 31 1200 false = 0 := by decide
 
-/-- Befund (§ 13 Abs 2 „zur Gänze“): Ab 31 Minuten ist die Vergütung die der ganzen Wartezeit, ohne Abzug der ersten 30 Minuten. -/
+/-- Befund (§ 13 Abs 2 „zur Gänze“): Ab 31 Minuten ist die Vergütung die der ganzen Wartezeit, ohne Abzug der ersten 30 Minuten. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem wartezeit_ab_31_ganz (m s : Nat) (h : 30 < m) : wartezeitVerguetungCent m s true = m * s / 60 := by
   simp [wartezeitVerguetungCent, h]
 
@@ -158,12 +158,12 @@ def feiertagsgrundlage (e : Entgelte) : Nat := e.arbeit + e.urlaub + e.krankheit
     die Feiertagsentgelte, weiterhin ohne Unkostenzuschläge. -/
 def umfassendeGrundlage (e : Entgelte) : Nat := e.arbeit + e.urlaub + e.krankheit + e.feiertag
 
-/-- Befund (§ 18 Abs 2, § 22 Abs 5): Unkostenzuschläge zählen in keiner der beiden Grundlagen. -/
+/-- Befund (§ 18 Abs 2, § 22 Abs 5): Unkostenzuschläge zählen in keiner der beiden Grundlagen. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem unkostenzuschlag_zaehlt_nicht (e : Entgelte) (u : Nat) :
     feiertagsgrundlage { e with unkosten := u } = feiertagsgrundlage e ∧
     umfassendeGrundlage { e with unkosten := u } = umfassendeGrundlage e := ⟨rfl, rfl⟩
 
-/-- Befund (§ 22 Abs 5 gegenüber § 18 Abs 2): Die Grundlage des Urlaubsentgelts ist um genau die Feiertagsentgelte größer als die des Feiertagsentgelts. -/
+/-- Befund (§ 22 Abs 5 gegenüber § 18 Abs 2): Die Grundlage des Urlaubsentgelts ist um genau die Feiertagsentgelte größer als die des Feiertagsentgelts. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem urlaubsgrundlage_enthaelt_feiertagsentgelt (e : Entgelte) :
     umfassendeGrundlage e = feiertagsgrundlage e + e.feiertag := by
   simp [umfassendeGrundlage, feiertagsgrundlage]
@@ -184,7 +184,7 @@ theorem feiertagszuschlag_regel_beispiel : feiertagsentgeltCent 500000 false = 2
 
 theorem feiertagszuschlag_erhoeht_beispiel : feiertagsentgeltCent 500000 true = 21666 := by decide
 
-/-- Befund (§ 18 Abs 3): Der erhöhte Satz liegt genau ein Dreihundertstel der Grundlage über dem Regelsatz. -/
+/-- Befund (§ 18 Abs 3): Der erhöhte Satz liegt genau ein Dreihundertstel der Grundlage über dem Regelsatz. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem erhoehter_zuschlag_differenz (g : Nat) :
     feiertagszuschlagDreihundertstel g true = feiertagszuschlagDreihundertstel g false + g := by
   simp only [feiertagszuschlagDreihundertstel, ite_true, Bool.false_eq_true, ite_false]
@@ -230,7 +230,7 @@ def urlaubsentgeltCent (e : Entgelte) (halbeWerktageJeMonat : Nat) : Option Nat 
 /-- Befund (§ 22 Abs 2): 12 000 € Arbeitsentgelt im Urlaubszeitraum: 1 200 € bei 2,5 Werktagen je Monat, 1 440 € bei drei; ein anderes Ausmaß ist nicht geregelt. -/
 theorem urlaubsentgelt_beispiel :
     urlaubsentgeltCent ⟨1200000, 0, 0, 0, 0⟩ 5 = some 120000 ∧ urlaubsentgeltCent ⟨1200000, 0, 0, 0, 0⟩ 6 = some 144000 ∧
-    urlaubsentgeltCent ⟨1200000, 0, 0, 0, 0⟩ 4 = none := by decide
+    urlaubsentgeltCent ⟨1200000, 0, 0, 0, 0⟩ 4 = none ∧ urlaubsentgeltCent ⟨1200000, 0, 0, 0, 0⟩ 7 = none := by decide
 
 /-! ## Krankenentgelt und Wochendurchschnitt (§ 25 Abs 8, § 27a) -/
 
@@ -298,7 +298,7 @@ theorem entschaedigung_ohne_arbeit_ganze_woche (w : List Nat) :
     · have : d = 0 := by omega
       simp [this]
 
-/-- Befund (§ 27a Abs 5, „geringere Arbeitsmenge“): Wer Arbeit im Wert des Durchschnitts oder mehr bekommt, hat keinen Differenzanspruch: für jedes Entgelt der ausgegebenen Arbeit ab dem Durchschnitt. -/
+/-- Befund (§ 27a Abs 5, „geringere Arbeitsmenge“): Wer Arbeit im Wert des Durchschnitts oder mehr bekommt, hat keinen Differenzanspruch: für jedes Entgelt der ausgegebenen Arbeit ab dem Durchschnitt. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem volle_arbeit_keine_differenz (w : List Nat) (d a : Nat) (h : wochendurchschnittCent w = some d) (ha : d ≤ a) :
     entschaedigungDifferenzCent w a = some 0 := by
   have : ¬ a < d := by omega

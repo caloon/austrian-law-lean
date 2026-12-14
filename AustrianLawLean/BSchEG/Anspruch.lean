@@ -458,13 +458,13 @@ theorem pruefe_offen_nicht_ja (l : Lage) (h : pruefe l = .offen) : anspruchW l �
   exact absurd h (by decide)
 
 /-- **Satz (Feststehend schlägt offen, für jede Lage):** An einem gesetzlichen Feiertag ist die praktische Antwort `nein`, was auch
-    immer die Wertungen sind. -/
+    immer die Wertungen sind. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem anspruchW_feiertag_nein_allgemein (l : Lage) (h : istFeiertag l.tag = true) : anspruchW l = .nein := by
   unfold anspruchW feststehenderGrund
   by_cases h1 : l.lohnausfall = false <;> simp [h1, h]
 
 /-- **Satz (Feststehend schlägt offen, für jede Lage):** Ohne Lohnausfall ist die praktische Antwort `nein`, was auch immer die
-    Wertungen sind. -/
+    Wertungen sind. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem anspruchW_keinLohnausfall_nein_allgemein (l : Lage) (h : l.lohnausfall = false) : anspruchW l = .nein := by
   unfold anspruchW feststehenderGrund
   simp [h]
@@ -495,7 +495,7 @@ def verhinderung (krank ohneKrankheitEntschaedigung : Bool) : Verhinderung :=
   else .keine
 
 /-- **Satz (Rechtsprechung, RS0058741):** Wäre ohne die Krankheit Schlechtwetterentschädigung bezogen worden, geht der allgemeine
-    Ausfall vor, ob der Arbeitnehmer krank ist oder nicht. -/
+    Ausfall vor, ob der Arbeitnehmer krank ist oder nicht. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem vorrang_allgemeiner_ausfall (krank : Bool) :
     verhinderung krank true = .allgemeinerAusfall := by
   simp [verhinderung]
@@ -570,10 +570,10 @@ theorem geltung_faelle :
     geltung .lueftungsGalanteriespengler false false = .nichtImKatalog ∧ geltung .sonstige false true = .erfasst ∧
     geltung .zimmerei true false = .metalltechnik := by decide
 
-/-- § 3 Abs 1: Bei Hitze zählt nur lit a: Sind die Folgewirkungen (lit b) `ja`, aber lit a `nein`, ist es bei Hitze kein Schlechtwetter. -/
+/-- § 3 Abs 1: Bei Hitze zählt nur lit a: Sind die Folgewirkungen (lit b) `ja`, aber lit a `nein`, ist es bei Hitze kein Schlechtwetter. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem schlechtwetter_hitze_nur_lit_a (a b : Wertung) : schlechtwetter .hitze a b = a := rfl
 
-/-- **Satz:** Bei jeder Einwirkung außer Hitze genügt eine der beiden Türen (`oder`). -/
+/-- **Satz:** Bei jeder Einwirkung außer Hitze genügt eine der beiden Türen (`oder`). (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem schlechtwetter_nicht_hitze (art : Einwirkung) (h : art ≠ .hitze) (a b : Wertung) :
     schlechtwetter art a b = oder a b := by
   cases art <;> simp_all [schlechtwetter]

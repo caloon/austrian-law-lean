@@ -114,7 +114,9 @@ def pflegefallTage (bedarfTage : Nat) (kindImHaushalt kindImAlter krankenversich
 /-- Befund (§ 26 Abs 1, beidseitig): Sechs Tage Bedarf: sechs Tage; sieben: auch nur sechs; nach einem Bezug im Kalenderjahr oder ohne Haushalt kein Anspruch. -/
 theorem pflegefall_beispiele :
     pflegefallTage 6 true true true false = some 6 ∧ pflegefallTage 7 true true true false = some 6 ∧ pflegefallTage 3 true true true false = some 3 ∧
-    pflegefallTage 3 true true true true = none ∧ pflegefallTage 3 false true true false = none := by decide
+    pflegefallTage 3 true true true true = none ∧ pflegefallTage 3 false true true false = none ∧
+    pflegefallTage 0 true true true false = none ∧ pflegefallTage 1 true true true false = some 1 ∧
+    pflegefallTage 3 true false true false = none ∧ pflegefallTage 3 true true false false = none := by decide
 
 /-- Befund (§ 26 Abs 1): Nie mehr als sechs Tage, für jeden Bedarf und jede Lage der Tatsachen. -/
 theorem pflegefall_hoechstens_sechs (b : Nat) (h k v s : Bool) (n : Nat) (hn : pflegefallTage b h k v s = some n) : n ≤ 6 := by

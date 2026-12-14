@@ -126,7 +126,7 @@ theorem kappung_scharf (bisher ausfall : Nat) (h : bisher ≤ hoechstHalbstunden
 theorem kappung_mono (inland : Bool) (bisher a b : Nat) (h : a ≤ b) : kappung inland bisher a ≤ kappung inland bisher b := by
   unfold kappung; cases inland <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> omega
 
-/-- **Satz (Ausland, Abs 4):** Auf Auslandsbaustellen entfällt der Deckel: Der ganze Ausfall zählt, auch über 640 Halbstunden. -/
+/-- **Satz (Ausland, Abs 4):** Auf Auslandsbaustellen entfällt der Deckel: Der ganze Ausfall zählt, auch über 640 Halbstunden. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem kappung_ausland (bisher ausfall : Nat) : kappung false bisher ausfall = ausfall := rfl
 
 /-- Grenzbeispiele (Abs 3, beidseitig): Bei 639 verbrauchten Halbstunden zählt von fünf nur eine, bei 640 keine, bei 638 zwei von
@@ -183,7 +183,7 @@ def Lohn.massgeblich (l : Lohn) : Nat :=
   l.stundenlohn + l.leistungszulage + l.praemie + l.werkzeugzulage + l.hoehenzulage
 
 /-- **Satz (Zuschläge außer Betracht, Abs 1 Satz 3):** Mehrarbeits-, Sonn- und Feiertagszuschläge sowie Schmutz-, Erschwernis- und
-    Gefahrenzulagen ändern den maßgeblichen Stundenlohn nicht. -/
+    Gefahrenzulagen ändern den maßgeblichen Stundenlohn nicht. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem zuschlaege_aussen_vor (l : Lohn) (m s e : Nat) :
     ({ l with mehrarbeitszuschlag := m, sonnFeiertagszuschlag := s, schmutzErschwernisGefahr := e } : Lohn).massgeblich =
       l.massgeblich := rfl

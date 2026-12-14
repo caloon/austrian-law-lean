@@ -252,7 +252,7 @@ theorem termin_nicht_vor_ablauf (d : Datum) (hd : d.gueltig = true) : Datum.le d
   obtain ⟨⟨⟨_, _⟩, _⟩, h4⟩ := hd
   simp [Datum.le, monatsende, h4]
 
-/-- **Satz (Monatsletzter):** Der Termin ist stets der letzte Tag eines Monats. -/
+/-- **Satz (Monatsletzter):** Der Termin ist stets der letzte Tag eines Monats. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem termin_ist_monatsletzter (d : Datum) : (monatsende d).tag = Datum.tageImMonat (monatsende d).jahr (monatsende d).monat := rfl
 
 set_option maxRecDepth 20000 in
@@ -334,7 +334,7 @@ theorem schutz_unabhaengig_von_anderer_wohnung (k : Kuendigungslage) (b : Bool) 
     pruefen { k with wohnbeduerfnisAnderweitigGedeckt := b } = pruefen k := rfl
 
 /-- **Satz (Feststehend schlägt offen):** Hat der Hausbesorger Anspruch auf die Dienstwohnung und ist ein erheblicher Grund
-    festgestellt, ist das Ergebnis nie offen, was auch immer die Wertung der Ersatzwohnung ergibt. -/
+    festgestellt, ist das Ergebnis nie offen, was auch immer die Wertung der Ersatzwohnung ergibt. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
 theorem grund_schlaegt_offen (k : Kuendigungslage) (g : Grund) (rest : List Grund) (h : k.gruende = g :: rest) :
     pruefen k ≠ .ersatzwohnungOffen := by
   unfold pruefen
