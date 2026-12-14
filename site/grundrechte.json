@@ -51,6 +51,29 @@
    "datei": "BVG/Beschwerde.lean"
   }
  },
+ "geteilte_schablonen": {
+  "EMRK.Eingriff.pruefe": [
+   "emrk-8",
+   "emrk-10",
+   "emrk-11"
+  ],
+  "EMRK.Leben.zp6Laesst": [
+   "zp6-1",
+   "zp6-2"
+  ],
+  "PersFrBVG.Katalog.pruefeEntzug": [
+   "persfr-1",
+   "persfr-2"
+  ],
+  "StGG.Eigentum.pruefeEigentum": [
+   "stgg-5",
+   "zp1-1"
+  ],
+  "StGG.Geheimnis.pruefe": [
+   "stgg-10",
+   "stgg-10a"
+  ]
+ },
  "kein_grundrecht": {
   "BVG/Bundesrat.lean": "Gesetzgebungsverfahren (Titel: Der Bundesrat im Gesetzgebungsverfahren, Art 42 und Art 44 Abs 2 B-VG)",
   "BVG/Gesetzgebung.lean": "Gesetzgebungsverfahren (Titel: Der Weg der Bundesgesetzgebung, Art 31, 41 bis 49 B-VG)",
@@ -447,7 +470,10 @@
        "StGG.Grundrechte.art13",
        "StGG.Meinung.gesamt",
        "StGG.Schranken.pruefeAeusserung"
-      ]
+      ],
+      "belege": {
+       "StGG.Schranken.pruefeAeusserung": "Schranken der Meinungsfreiheit: Tabelle „Äußerung → Schranke“ (Art 10 EMRK, Art 13 StGG)"
+      }
      },
      "luecken": [
       {
@@ -751,7 +777,10 @@
       "art": "absolut",
       "namen": [
        "EMRK.Absolut.pruefe"
-      ]
+      ],
+      "belege": {
+       "EMRK.Absolut.pruefe": "Folterverbot als unabwägbares Recht: Art 3 EMRK"
+      }
      },
      "luecken": [
       {
@@ -811,7 +840,10 @@
       "namen": [
        "EMRK.Freiheit.art5",
        "EMRK.Freiheit.beideMassstaebe"
-      ]
+      ],
+      "belege": {
+       "EMRK.Freiheit.beideMassstaebe": "Art 5 nicht berührt) werden in `beideMassstaebe` als `offen` gelesen"
+      }
      },
      "luecken": [
       {
@@ -1748,7 +1780,10 @@
       "art": "gleichheit",
       "namen": [
        "BVG.Gleichheit.pruefe"
-      ]
+      ],
+      "belege": {
+       "BVG.Gleichheit.pruefe": "Gleichheit vor dem Gesetz und Diskriminierungsverbote (Art 7 Abs 1 B-VG"
+      }
      },
      "rang": {
       "text": "Bestimmung des Bundes-Verfassungsgesetzes",
