@@ -776,7 +776,7 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
                            extension_configs={"toc": {"toc_depth": "2-2"}})
     body = md.convert(listen_trennen(text))
     if toc and md.toc_tokens:
-        body = re.sub(r"(</h1>)", r'\1<details class="toc"><summary>Auf dieser Seite</summary>' + md.toc + "</details>",
+        body = re.sub(r"(</h1>)", r'\1<details class="toc" open><summary>Inhalt</summary>' + md.toc + "</details>",
                       body, count=1)
     body = re.sub(r'(href|src)="([^"]*)"',
                   lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
