@@ -76603,6 +76603,15 @@
     },
     {
       "gesichtet": [],
+      "norm": "GGG §24 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ],
+      "notiz": "RS0135467 (OGH 2 Ob 67/25d, 3. 6. 2025): analoge Anwendung des § 24 Abs 2 GGG auf den Regress von Gerichtskommissionsgebühren"
+    },
+    {
+      "gesichtet": [],
       "norm": "BauRG §4",
       "gericht": "Justiz",
       "dateien": [
