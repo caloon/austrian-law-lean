@@ -1572,6 +1572,10 @@ import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Auslandsbezug
 import AustrianLawLean.KSchG.Interzession
 import AustrianLawLean.KSchG.Verbesserungsort
+import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Faelle.Kleingarten
+import AustrianLawLean.WKlG.Bebauung
+import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.ABGB.Auslobung
 import AustrianLawLean.ABGB.Vertragsschluss
 import AustrianLawLean.ABGB.Willenserklaerung
