@@ -46,7 +46,7 @@ verify/check_seitengroesse.sh
 den Text eines Prüfberichts gewollt, bricht der Test mit einem Unterschied ab; dann `verify/check_snapshots.sh --aktualisieren`
 aufrufen, den Unterschied ansehen und die geänderten Schnappschüsse mitcommitten (`AGENTS.md`, Abschnitt 3a).
 
-`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite: neue Seiten sind höchstens 60 KB groß, die bekannten größeren
+`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite: neue Seiten sind höchstens 100 KB groß, die bekannten größeren
 (Liste in `verify/seitengroesse.json`) dürfen nicht wachsen (`AGENTS.md`, Abschnitt 3b). Wächst eine Seite über ihre Grenze, bitte die
 Seite zu einer Übersicht mit Unterseiten machen (Muster: „Fehler“, `site/fehler/`) oder im PR darauf hinweisen; wir helfen beim Zerlegen.
 
