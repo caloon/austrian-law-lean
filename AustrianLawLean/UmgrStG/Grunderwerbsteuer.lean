@@ -21,6 +21,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **UmgrStR 2002 Rz 337** (BMF-Findok, Fassung 15 ab 16. 12. 2025, GZ 2025-0.981.373; Abschnitt 1.6.5.2, Kapitelfassung ab 16. 12. 2025; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/umgrstr-2002/rz-337`; Quelle: Bundesministerium für Finanzen, Findok): „Die Bemessungsgrundlage - Grundstückswert (bei nicht land- und forstwirtschaftlichen Grundstücken) oder einfacher Einheitswert (bei land- und forstwirtschaftlichen Grundstücken) - gilt unabhängig davon, ob eine Verschmelzung mit einer grunderwerbsteuerlichen Gegenleistung (zB Anteilsgewährung) oder ohne eine solche erfolgt.“ Verhältnis zum modellierten Gesetz (§ 6 Abs 5 UmgrStG, § 4 Abs 3 Z 2 und Abs 4 GrEStG 1987, `NOR40218440`, `NOR40273537`): **deckt** den Grundstückswert bei nicht land- und forstwirtschaftlichen Grundstücken unabhängig von der Gegenleistung (§ 4 Abs 3 Z 2 GrEStG; `Grundlage.grundstueckswert`). Die Randzahl ist **enger** als das Gesetz: Sie nennt die Ausnahme des § 4 Abs 4 GrEStG (bei einer Immobiliengesellschaft die Steuer vom gemeinen Wert, mit 3,5 %) nicht. Diese Regel stand schon in der RIS-Fassung vom 16. 12. 2025 (`--datum 2025-12-16`), die Randzahl ist also nicht überholt, sondern unvollständig; wer nur sie liest, rechnet bei der Immobiliengesellschaft zu niedrig (`immobiliengesellschaft_dreieinhalb`). Den einfachen Einheitswert bei land- und forstwirtschaftlichen Grundstücken (§ 4 Abs 2 Z 4 GrEStG) bildet das Modell nicht ab (siehe „Nicht modelliert“).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §22 Abs5"` und `"GrEStG 1987 §4 Abs4"` (Vwgh, Volltext): zu § 4 Abs 4 GrEStG kein Treffer, zu § 22 Abs 5 UmgrStG einer.

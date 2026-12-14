@@ -61,6 +61,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **EStR 2000 Rz 6156** (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; Abschnitt 20.2.2.4.9, Kapitelfassung ab 21. 4. 2026; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/estr-2000/rz-6156`; Quelle: Bundesministerium für Finanzen, Findok): „Bei Wegzug einer natürlichen Person in einen Staat der Europäischen Union oder des Europäischen Wirtschaftsraumes ist auf Grund eines Antrages (siehe sogleich in Rz 6156a) über die durch den Wegzug entstandene Steuerschuld im Abgabenbescheid nur abzusprechen, die Steuerschuld jedoch bis zur tatsächlichen Veräußerung der Beteiligung nicht festzusetzen (§ 27 Abs. 6 Z 1 lit. a EStG 1988).“ Und: „Das Antragsrecht steht dabei für jedes im Zeitpunkt des Wegzugs vorhandene Wirtschaftsgut oder Derivat gesondert zu.“ Verhältnis zum modellierten Gesetz (§ 27 Abs 6 Z 1 lit a EStG 1988, `NOR40278425`): **deckt** den Antrag, das bloße Absprechen und die Nichtfestsetzung bis zur tatsächlichen Veräußerung (`nichtfestsetzungMoeglich`), auch für die unentgeltliche Übertragung an eine in der EU oder im EWR ansässige natürliche Person (Satz 2 des Gesetzes). Die Randzahl **ergänzt** den Antrag je Wirtschaftsgut, den das Modell nicht je Gegenstand trennt (**offen**); sie spricht von der Veräußerung „der Beteiligung“, das Gesetz allgemein von Wirtschaftsgütern und Derivaten (die Randzahl ist insoweit **enger** im Wortlaut, nicht in der Sache).
+
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze).

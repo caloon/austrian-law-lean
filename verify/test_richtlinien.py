@@ -350,8 +350,12 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-3711",
             "bmf-findok/estr-2000/rz-4102",
             "bmf-findok/estr-2000/rz-4139k",
+            "bmf-findok/estr-2000/rz-6103",
             "bmf-findok/estr-2000/rz-6103e",
+            "bmf-findok/estr-2000/rz-6153",
+            "bmf-findok/estr-2000/rz-6156",
             "bmf-findok/estr-2000/rz-6178ab",
+            "bmf-findok/estr-2000/rz-6223",
             "bmf-findok/estr-2000/rz-6225a",
             "bmf-findok/estr-2000/rz-6225b",
             "bmf-findok/estr-2000/rz-6231",
@@ -364,8 +368,15 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-6642",
             "bmf-findok/estr-2000/rz-6643",
             "bmf-findok/estr-2000/rz-6644",
+            "bmf-findok/estr-2000/rz-6668",
+            "bmf-findok/estr-2000/rz-6682",
             "bmf-findok/estr-2000/rz-684",
+            "bmf-findok/estr-2000/rz-7703",
+            "bmf-findok/estr-2000/rz-7709d",
             "bmf-findok/estr-2000/rz-7751",
+            "bmf-findok/estr-2000/rz-7778",
+            "bmf-findok/estr-2000/rz-8006",
+            "bmf-findok/estr-2000/rz-8007",
             "bmf-findok/gebr-2025/rz-1346",
             "bmf-findok/gebr-2025/rz-1355",
             "bmf-findok/gebr-2025/rz-1492",
@@ -377,6 +388,11 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/kfzbstr-2021/rz-1419",
             "bmf-findok/kfzbstr-2021/rz-1420",
             "bmf-findok/kfzbstr-2021/rz-1427",
+            "bmf-findok/kfzbstr-2021/rz-1513",
+            "bmf-findok/kfzbstr-2021/rz-1517",
+            "bmf-findok/kfzbstr-2021/rz-1620",
+            "bmf-findok/kfzbstr-2021/rz-1690",
+            "bmf-findok/kfzbstr-2021/rz-1730",
             "bmf-findok/kfzbstr-2021/rz-665",
             "bmf-findok/kfzbstr-2021/rz-926",
             "bmf-findok/kstr-2013/rz-1514",
@@ -392,25 +408,38 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/lstr-2002/rz-589",
             "bmf-findok/lstr-2002/rz-596",
             "bmf-findok/lstr-2002/rz-602",
+            "bmf-findok/lstr-2002/rz-767",
+            "bmf-findok/lstr-2002/rz-767a",
             "bmf-findok/lstr-2002/rz-769",
+            "bmf-findok/lstr-2002/rz-835",
+            "bmf-findok/lstr-2002/rz-873",
             "bmf-findok/lstr-2002/rz-912",
             "bmf-findok/pv-erlass/rz-14",
             "bmf-findok/pv-erlass/rz-15",
+            "bmf-findok/rae/rz-1839",
+            "bmf-findok/rae/rz-1841",
             "bmf-findok/rae/rz-224",
             "bmf-findok/rae/rz-232",
             "bmf-findok/rae/rz-240",
             "bmf-findok/rae/rz-291",
             "bmf-findok/stiftr-2009/rz-20",
             "bmf-findok/stiftr-2009/rz-312",
+            "bmf-findok/stiftr-2009/rz-316",
             "bmf-findok/stiftr-2009/rz-317",
             "bmf-findok/stiftr-2009/rz-327",
+            "bmf-findok/stiftr-2009/rz-335",
             "bmf-findok/umgrstr-2002/rz-1055",
             "bmf-findok/umgrstr-2002/rz-1334",
             "bmf-findok/umgrstr-2002/rz-1737",
+            "bmf-findok/umgrstr-2002/rz-1899",
+            "bmf-findok/umgrstr-2002/rz-1900",
             "bmf-findok/umgrstr-2002/rz-213",
+            "bmf-findok/umgrstr-2002/rz-337",
             "bmf-findok/umgrstr-2002/rz-494",
             "bmf-findok/umgrstr-2002/rz-774",
             "bmf-findok/umgrstr-2002/rz-775",
+            "bmf-findok/ustr-2000/rz-1161",
+            "bmf-findok/ustr-2000/rz-1162",
             "bmf-findok/ustr-2000/rz-1625",
             "bmf-findok/ustr-2000/rz-1819",
             "bmf-findok/ustr-2000/rz-1828",
@@ -1150,13 +1179,13 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 76)
+        self.assertEqual(len(register["bmf-findok"]), 105)
 
         # Gruppen-Übersichtstabelle
         self.assertIn('<a class="entry-card" href="richtlinien/bmf.html"><b>BMF-Richtlinien (Findok) →</b>', uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("76 Stellen aus 13 Richtlinien", uebersicht_md)
+        self.assertIn("105 Stellen aus 13 Richtlinien", uebersicht_md)
         self.assertIn("2026-12-14", uebersicht_md)
 
         nach_url = {s["rel_url"]: s["md"] for s in unterseiten}

@@ -282,7 +282,6 @@ def gruppe_tabelle_html(
         if ue:
             rz_zelle += f' <span class="ueberholt" title="{esc(_ueberholt_text(ue))}">(überholt)</span>'
         fassung_zelle = esc(_fassung_kurz(e))
-        abgerufen_zelle = esc(str(e["abgerufen"]))
         findok_zelle = f'<a href="{esc(str(e["url"]))}">{esc(quelle_name)}</a>'
         mod_links = [
             f'<a href="{esc(df)}">{esc(_modul_kurzname(df))}</a>'
@@ -294,14 +293,13 @@ def gruppe_tabelle_html(
             f'<td data-label="Richtlinie">{rl_zelle}</td>'
             f'<td data-label="Rz">{rz_zelle}</td>'
             f'<td data-label="Fassung">{fassung_zelle}</td>'
-            f'<td data-label="Abrufdatum">{abgerufen_zelle}</td>'
             f'<td data-label="{esc(quelle_name)}">{findok_zelle}</td>'
             f'<td data-label="Lean-Module">{module_zelle}</td>'
             "</tr>"
         )
     return (
         '<table class="richtlinien"><thead><tr>'
-        "<th>Richtlinie</th><th>Rz</th><th>Fassung</th><th>Abrufdatum</th>"
+        "<th>Richtlinie</th><th>Rz</th><th>Fassung</th>"
         f"<th>{esc(quelle_name)}</th><th>Lean-Module</th>"
         "</tr></thead><tbody>"
         + "".join(reihen)
