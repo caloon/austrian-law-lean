@@ -96090,6 +96090,383 @@
       "dateien": [
         "AustrianLawLean/EStG/VerlustabzugStilleReserven.lean"
       ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40190188",
+      "hash": "sha256:4b777776985ec1229785a01a71b04a8f7f71600475dc39a89a0ea6ffc2e8c613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Wiederaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40254644",
+      "hash": "sha256:85a70054f58db1907c2ed71d2e36b51816e11f8edeb31d73964af74688a96268",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Entscheidungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40147950",
+      "hash": "sha256:e25342cf31339c559dc2fa2382866d95457174951d47c81fb99a347a639256c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Entscheidungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40147956",
+      "hash": "sha256:c775d2e421231b14eaac30a23ab0008bbb3ca6db630a831b3bbeb0fa00c66f20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Entscheidungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40147964",
+      "hash": "sha256:69da9d61feea7cb75693ee1e759ad602b2ab1bca8aeca2014573b659391d8e55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Entscheidungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40235313",
+      "hash": "sha256:cb79e2815575b31cb10d6ce55fc578e4769a0fa9eedf3c36dcbd587915d97f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40205679",
+      "hash": "sha256:0a773b3c39782003bf9ccf4f8099544008d7c27caea51601c362f1bc53acadcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40147951",
+      "hash": "sha256:f5f3e8be08cfcfbd46d468152cbc125a650a7262801c9e466b2400a0404846cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40205682",
+      "hash": "sha256:ff2e29d6f5a5365c972bf79fbcfc3cffd481523a80943e8a7904cdd53790e4bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40147952",
+      "hash": "sha256:7320f378ef6636b9053b58d115e2627aeea8c70ca0aaac6b7f6bfdfaaece9975",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40254645",
+      "hash": "sha256:555beac61c5fe0c768d4e79d0487c2aeb5c53f71af99e622f9f85a3d0d3fe8ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40147954",
+      "hash": "sha256:a6a21f126c02f78174948f06d75373fb377390e8df9b5becc21eb57f27870baf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40147955",
+      "hash": "sha256:44aa64f03ed4c3d25ac9ea89449997b824a5fd95593717e66ae6dd741f41fb72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40147962",
+      "hash": "sha256:8539c8efef3d16dc76ce153f1fe8544d365b52d23a47607c0ece6b2c0c950636",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40205678",
+      "hash": "sha256:d91a9776785c781d7790b2090a88a69a4c78938b559141bb12856d26539b3fc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Strafsachen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40189047",
+      "hash": "sha256:b8d5125252e68cd94927169b9cc355e996aa617b39380192150d3ee9f1f0a369",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Verhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40189048",
+      "hash": "sha256:6d63a142d1e6e8af3a3873642c1c6011687e8f4c826e8bc47ac66639d5afcd44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Verhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40254646",
+      "hash": "sha256:de7954324128fa8909bc3ded0c541caf34ecab8dd8025513e1d11987195aac20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Verhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40205676",
+      "hash": "sha256:25b2c0886b600c7742779cf63ca6cbd4657ec0a6403863d37e7a00eb19703668",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Verhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40205677",
+      "hash": "sha256:d62bcff72c252e6192f1813223947555eb5ba532397f7d9c55554ac18016eadb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Verhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40254649",
+      "hash": "sha256:cf67eeb6ba0446533c38d76ffc8e2bc231601f08354c22a21cf076d5b73f1d10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Verhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40147949",
+      "hash": "sha256:f34c58c68dbcda8fd104533b6cebed57bfb092182cbfcaa0eb968ca148142b36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/BesondereBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40147966",
+      "hash": "sha256:e2622500f33b18c0e9c4019266b133335e8596d8c97cc0c9dfd90e84ce52c5e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/BesondereBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40196851",
+      "hash": "sha256:9962ebf428541ec61b1fc599a2e2f26d7d4ee6f43eaf76309090b0cf8d0d76ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/BesondereBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40147968",
+      "hash": "sha256:c5f752ae77f4b7bf87e4998254120e3c581a6bc464d6893f0c66724d6d844ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40147969",
+      "hash": "sha256:8867b8e257aa889a3095bb00060a149e9aabc3a5abcd3d4881cc6eca279ba22f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40205683",
+      "hash": "sha256:033e27146393f9b6ef923299724f33755f7e3a92d4c8012959cee82fdd69aa00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40205680",
+      "hash": "sha256:bf1eb12054e91f94442beab94803214435e406702415808cd98ba785e0fcd52e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40254647",
+      "hash": "sha256:ba3642d4e5546005529299a50d10afe166bfa20dcb49a1053c0d7ff37493dcb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Schlussbestimmungen.lean"
+      ]
     }
   ],
   "judikatur": [

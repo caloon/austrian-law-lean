@@ -342,6 +342,13 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.VwGVG.Wiederaufnahme
+import AustrianLawLean.VwGVG.Entscheidungspflicht
+import AustrianLawLean.VwGVG.Kosten
+import AustrianLawLean.VwGVG.Strafsachen
+import AustrianLawLean.VwGVG.Verhandlung
+import AustrianLawLean.VwGVG.BesondereBestimmungen
+import AustrianLawLean.VwGVG.Schlussbestimmungen
 import AustrianLawLean.ZustG.Zustellung
 import AustrianLawLean.APG.Pension
 import AustrianLawLean.APG.Pensionskonto
