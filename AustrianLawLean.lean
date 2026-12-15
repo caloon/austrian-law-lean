@@ -1710,6 +1710,16 @@ import AustrianLawLean.ABGB.BuergschaftSchutz
 import AustrianLawLean.ABGB.BuergschaftErloeschen
 import AustrianLawLean.ABGB.Pfandvertrag
 import AustrianLawLean.ABGB.Novation
+import AustrianLawLean.ABGB.ZahlungFrist
+import AustrianLawLean.ABGB.ZahlungPerson
+import AustrianLawLean.ABGB.HinterlegungQuittung
+import AustrianLawLean.ABGB.Nichtschuld
+import AustrianLawLean.ABGB.NichtschuldFolgen
+import AustrianLawLean.ABGB.Aufrechnung
+import AustrianLawLean.ABGB.AufrechnungGrenzen
+import AustrianLawLean.ABGB.ErloeschenVereinigung
+import AustrianLawLean.ABGB.ErloeschenUntergang
+import AustrianLawLean.ABGB.ErsitzungGrundsatz
 import AustrianLawLean.Faelle.Baumfaellung
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.WrBaumSchG.Bewilligung

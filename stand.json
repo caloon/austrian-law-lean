@@ -74173,6 +74173,526 @@
         "AustrianLawLean/HOG/Rente.lean"
       ],
       "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1417",
+      "dokumentnummer": "NOR40148660",
+      "hash": "sha256:70ecfefec008b1d03021c7961b649928d46914019421c5c422dbd969acc62394",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1418",
+      "dokumentnummer": "NOR12019164",
+      "hash": "sha256:d0a84942e81544bf7b8323ae75c796f7eb9022a6c14f1d40fcd8730ada32703a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1419",
+      "dokumentnummer": "NOR12019165",
+      "hash": "sha256:bc4bae5178ebba58783e2b796c0847f74a852f25065793a0cba186873d58cebe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1420",
+      "dokumentnummer": "NOR40162144",
+      "hash": "sha256:5b5d5a1cbe398c4af20d10959b1b85e76fed4a6233a5c163dc9e36ecb5609746",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1421",
+      "dokumentnummer": "NOR40193079",
+      "hash": "sha256:9aae40f83dea9b736998ff63b47cd08ebeb4dbb43fa2ba141d45ce5ba6ef39c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1422",
+      "dokumentnummer": "NOR12019168",
+      "hash": "sha256:6b79ca59f094de0dde060be6809dce7039e4126893d527378e83b9f9036c5ccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1423",
+      "dokumentnummer": "NOR12019169",
+      "hash": "sha256:c811e90d2d77a0ebd0bf821a4e70ba3b9e4cad402a49a7d45aaaa3abc01957be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1424",
+      "dokumentnummer": "NOR12019170",
+      "hash": "sha256:de920d82db8d3e2933372e040e0afb52e9c116776b27c599207094b234445e8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1425",
+      "dokumentnummer": "NOR12019171",
+      "hash": "sha256:7f0845b8ac57f334c676d2dc6cf9f1e73ff3e27556b730b1762430b238fca525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1426",
+      "dokumentnummer": "NOR12019172",
+      "hash": "sha256:cabe93fd3f7ad24d56cba0a0c475a02d59fe679b295793b1a0f377095f256f3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1427",
+      "dokumentnummer": "NOR12019173",
+      "hash": "sha256:55164a05c6e4a4a892516f3f061b7cdca5d7d2a9f52baeb7bab9061e51a7c148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1428",
+      "dokumentnummer": "NOR12019174",
+      "hash": "sha256:9221356d6e473fa082f81a0e2c44dfdc811cc5304202142613e5c1c14502a5bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1429",
+      "dokumentnummer": "NOR12019175",
+      "hash": "sha256:c8c7e9883443850aa1c0dfbd0a89260b96aab6f286819196615cbc86e8eaf88b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1430",
+      "dokumentnummer": "NOR12019176",
+      "hash": "sha256:27baef6007744505f50c06d1d7a8ccb0344a702bf08768ed178aeec08bb738e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1431",
+      "dokumentnummer": "NOR12019177",
+      "hash": "sha256:431795a7beb121d2b0c7eba4db9fca0c200f019e1287219783d0d01a578fa5a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nichtschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1432",
+      "dokumentnummer": "NOR12019178",
+      "hash": "sha256:e812dad0f2f294785a14429d90aa48413c9376c510494dc83d1fcf78b56443dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nichtschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1433",
+      "dokumentnummer": "NOR40193080",
+      "hash": "sha256:c5a9d3cad228939bba05d4416dffc75449d5310cc06ee99e85be15f8fe57dd29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nichtschuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1434",
+      "dokumentnummer": "NOR12019180",
+      "hash": "sha256:a9d2613a0e57ad2839a3618c133c9198aa7a151ef5873cafa86e73e5e85f4aeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1435",
+      "dokumentnummer": "NOR12019181",
+      "hash": "sha256:ad09563b3da3e38cc401630e2542d278322f8d6036b883ebae766ea9eea025e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1436",
+      "dokumentnummer": "NOR12019182",
+      "hash": "sha256:3ca290d03ffb8357e55a3d9827bc259fd1a246d35a71ef477891727472bb8384",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1437",
+      "dokumentnummer": "NOR40193081",
+      "hash": "sha256:73b5bef288cfd1680ed526b9f99e4e4f4e5b9677edc69c054787c240d60ef406",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1438",
+      "dokumentnummer": "NOR12019184",
+      "hash": "sha256:16d7cac98aab6ee204ca2e59eba2f63961021ed24ad0769aeab25ae58973db22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Aufrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1439",
+      "dokumentnummer": "NOR40120168",
+      "hash": "sha256:96bb72510acc49829b73bd7942338aa009b047eef81f91924b63f0b7f063c272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Aufrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1440",
+      "dokumentnummer": "NOR12019186",
+      "hash": "sha256:d5a6c7fa898265c80c5924aae381da0a3663fe8b6e24c95ad8764b06ee4b7f4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1441",
+      "dokumentnummer": "NOR12019187",
+      "hash": "sha256:eed226c937a8f0a676d542be497080449a2264a8511912a9ae535ed681f3ad91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1442",
+      "dokumentnummer": "NOR12019188",
+      "hash": "sha256:351b1a490c9918acaf8cb4e818ac75e1b8564a0f7555d7650f2b762affa7c2dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1443",
+      "dokumentnummer": "NOR12019189",
+      "hash": "sha256:d4d638d2d4baa007c98123c4416d2628f2cf60b0d6839602a3443fe2a545462d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1444",
+      "dokumentnummer": "NOR12019190",
+      "hash": "sha256:b5f3f6e7813fe808ec96d5e4dd28a6004c2b3a38134d689dd14110fb12ca9dca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenVereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1445",
+      "dokumentnummer": "NOR40193082",
+      "hash": "sha256:45d06bb048e53b10ca381ba9a1acc4fc95991b9dd5570c4cc09e90e58ccfdb69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenVereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1446",
+      "dokumentnummer": "NOR12019192",
+      "hash": "sha256:64e7873af7611c7605f5ed72666eb0fb727c5c614f9f2853b8bb88baa2706c96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenVereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1447",
+      "dokumentnummer": "NOR12019193",
+      "hash": "sha256:7f5ee30c56a288cb59b1ccde938d3802a56e4b2b8649ffa2cb19564d0338fe9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1448",
+      "dokumentnummer": "NOR12019194",
+      "hash": "sha256:30e5ee4091d0059ef8727f1e528220989283565139b570918cacd63b8251f570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1449",
+      "dokumentnummer": "NOR12019195",
+      "hash": "sha256:40f659906ab18668c59ff82518f3eba57ec2ccbac841b81e7a7e6660e8f88274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1450",
+      "dokumentnummer": "NOR12019196",
+      "hash": "sha256:c8b13b05326ad92f3d6d44c5e1ccc70769d90feb34796fc2837e666000f57102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1452",
+      "dokumentnummer": "NOR12019198",
+      "hash": "sha256:da2821ef8af7fc20d9f586e3ae3ec7a7b437b17061e7e2037162a75b69410f34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1453",
+      "dokumentnummer": "NOR12019199",
+      "hash": "sha256:4b83cca8a9eae06228fc7acfa00747ff0d37f129702ec5a8939a8243170ea571",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1454",
+      "dokumentnummer": "NOR40193083",
+      "hash": "sha256:9f5e72533b0cc8be617820d52226c730c0c25cc5a244936e62ae44517214eaa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1455",
+      "dokumentnummer": "NOR12019201",
+      "hash": "sha256:ca652fb2c2ed2a3cd1252abc9eda461d359ebff7df0f1e263869fdd362e76076",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1456",
+      "dokumentnummer": "NOR12019202",
+      "hash": "sha256:25579de44e079b74c65cd0d66c3140eb20f3d2c0175b7a716ef878df69bf5231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1457",
+      "dokumentnummer": "NOR12019203",
+      "hash": "sha256:19791b0ce73d3ab3f8ceb71a9d632b1b166d176f9145ef64d9c9dd23ee38d4b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -90021,6 +90541,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1417",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1418",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1419",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1420",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungFrist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1421",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1422",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1423",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1424",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZahlungPerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1425",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1426",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1427",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1428",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1429",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1430",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HinterlegungQuittung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1431",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nichtschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1432",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nichtschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1433",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nichtschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1434",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1435",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1436",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1437",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NichtschuldFolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1438",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1439",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1440",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1441",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1442",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1443",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AufrechnungGrenzen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1444",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenVereinigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1445",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenVereinigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1446",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenVereinigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1447",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1448",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1449",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1450",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErloeschenUntergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1452",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1453",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1454",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1455",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1456",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1457",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
       ]
     }
   ],
