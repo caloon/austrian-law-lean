@@ -30062,13 +30062,17 @@
       "art": "§",
       "nummer": "26",
       "dokumentnummer": "NOR40254355",
+      "hash": "sha256:5131294a663f23cdac755624f8be6db1efede4a734988f494fed353a279e551f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/UStG/EinfuhrVerfahren.lean"
       ],
       "bekannt": [
         "NOR40279897"
       ],
-      "notiz": "Sondervorschriften für die Einfuhrumsatzsteuer; ab 1.1.2027 Abs 3 Z 2 um den Bescheid wegen Verdachts eines Finanzvergehens ergänzt"
+      "notiz": "Sondervorschriften für die Einfuhrumsatzsteuer; ab 1.1.2027 Abs 3 Z 2 um den Bescheid wegen Verdachts eines Finanzvergehens ergänzt; Hash von Hand über den Text des Einzeldokuments NOR40254355 (geltende Fassung bis 31.12.2026, norm-text-v1), weil die bekannte neuere Fassung den Hash über die Gesamtfassung ausschließt"
     },
     {
       "kurz": "UStG 1994",
@@ -95851,6 +95855,217 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Forschungspraemie.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40263531",
+      "hash": "sha256:0e38dc5f6a3bfc437f646f6fb87b86307e32309a24985fba516e34ae9074ccd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Differenzbesteuerung.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40025070",
+      "hash": "sha256:375da97da86647d9eaabf5ce2b9f272df552faed5f61162e208cd4a0c93a5889",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Anlagegold.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "NOR40268790",
+      "hash": "sha256:317a8dc1184ad64d5ceb3b9a325d84df3d42abc10a8884b747a402e8fc0ff60e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Steuerlager.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12053224",
+      "hash": "sha256:971e0dacb59d1368222c7299d2ccbfc4616f94252952839ae3561cee1532c48f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Durchschnittssaetze.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40218718",
+      "hash": "sha256:64a6517d4ab49e6c5e3a065be3fa55eac5853fb087672d68ca8695ca318421bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Sonderregelungen.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "NOR40246176",
+      "hash": "sha256:0845bf01f99651a654381e85c86bd2fe931b66a6b87ae0cdc5aebb7965f29dd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Sonderregelungen.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40278069",
+      "hash": "sha256:bd2f7ca5deb3395a14910535d67267c5fbac0d29239c8282606a00f28c8fab33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Sonderregelungen.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40246180",
+      "hash": "sha256:0864940b0385931ffba258c726c461c97fa8badbea72cf67a5427580b93fb2a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40028951",
+      "hash": "sha256:e99ed12a295f92fb2bc11964da1b636d378e123268b7fde8449de89ae1f74f9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12053229",
+      "hash": "sha256:524f1acf15c7efe821a6fda00c070af9a117be8e7dbde3ca2079c35dbc969a69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12053230",
+      "hash": "sha256:4d232f9335f74b825ce3ba25fa6f4dd4a1a07737a0ed3acc76218a9ec590fd16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40269915",
+      "hash": "sha256:45401d66cde8eb8dddef47c1c7891d12a782cfa87a758d6d9e54a067ff4743f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Anlagen.lean"
+      ],
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40269915 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40173897",
+      "hash": "sha256:80ad725691333552ad1c239e83fae0ed686fbac91a2c53893c0bf2f2a1dd952e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Anlagen.lean"
+      ],
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40173897 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40278071",
+      "hash": "sha256:ecdc2eb01443b89d979d8bd09b6c1c124e7e102cc89b92a9e78fedce1458e616",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Anlagen.lean"
+      ],
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40278071 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40018958",
+      "hash": "sha256:31da61ebb234f09af37e2f96a501b1edaf2aa061badd327454522a44173b9479",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Uebergang2001.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40112907",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UStG/Uebergang2009.lean"
       ]
     }
   ],
