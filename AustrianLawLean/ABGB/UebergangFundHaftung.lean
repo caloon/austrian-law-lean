@@ -29,7 +29,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 ## Befunde
 
-* **Funde (BGBl. Nr. 343/1989 Art. 41 Z 2, BGBl. I Nr. 140/1997 Art. 32 Z 3, BGBl. I Nr. 98/2001 Art. 96 Z 2; `fund_stichtage_grenzen`, `fund_stichtag_ist_inkrafttreten`, `fund_novelle_monoton`, `fund_novelle_beispiele`):** Die Fassungen der §§ 389 bis 391 gelten für Sachen, die nach dem 31. Juli 1989, nach dem 31. Dezember 1997 und nach dem 31. Dezember 2001 gefunden wurden; der Stichtag ist jeweils der Tag vor dem Inkrafttreten.
+* **Funde (BGBl. Nr. 343/1989 Art. 41 Z 2, BGBl. I Nr. 140/1997 Art. 32 Z 3, BGBl. I Nr. 98/2001 Art. 96 Z 2; `fund_stichtage_grenzen`, `fund_stichtag_ist_inkrafttreten`, `fund_stichtage_aufsteigend`, `fund_novelle_beispiele`):** Die Fassungen der §§ 389 bis 391 gelten für Sachen, die nach dem 31. Juli 1989, nach dem 31. Dezember 1997 und nach dem 31. Dezember 2001 gefunden wurden; der Stichtag ist jeweils der Tag vor dem Inkrafttreten.
 * **Schadensereignisse (Art. 41 Z 3, Art. 32 Z 5, Art. 96 Z 3; `schaden_stichtage_grenzen`, `stichtage1997_verschieden`, `schaden_nicht_genannt_ungeregelt`, `schaden_novelle_beispiele`):** Für § 970a und die weiteren genannten Haftungsvorschriften gilt die Fassung für Ereignisse nach dem 31. Juli 1989, nach dem 30. Juni 1998 und nach dem 31. Dezember 2001. 1997 liegt der Stichtag sechs Monate nach dem für Funde.
 * **Fundrecht 2002 (BGBl. I Nr. 104/2002 Art. 5 Abs 2; `fundrecht2002_grenze`, `fundrecht2002_nur_beides_vorher`):** Die §§ 392 bis 397 in der neuen Fassung gelten nicht, wenn der Finder die Sache vor dem Inkrafttreten entdeckt und an sich genommen hat.
 
@@ -185,8 +185,8 @@ theorem genannt_listen_vollstaendig :
       [.paragraph970a, .reichshaftpflichtgesetz, .gastwirtehaftung, .rohrleitungsgesetz] := by
   decide
 
-/-- **Befund (Fund, Monotonie in den Stichtagen):** Die Stichtage für Funde liegen in der Reihenfolge der Novellen; wer nach dem Stichtag der jüngeren Novelle gefunden wurde, liegt auch nach dem der älteren. -/
-theorem fund_novelle_monoton :
+/-- **Befund (Fund, Reihenfolge der Stichtage):** Die Stichtage für Funde liegen in der Reihenfolge der Novellen (1989, 1997, 2001); wer nach dem Stichtag der jüngeren Novelle gefunden wurde, liegt auch nach dem der älteren. `fund_novelle_beispiele` zeigt die Wirkung auf `novelleFund`. -/
+theorem fund_stichtage_aufsteigend :
     nach (fundLetzterTag .bgbl1989) (fundLetzterTag .bgbl1997) = true ∧
     nach (fundLetzterTag .bgbl1997) (fundLetzterTag .bgbl2001) = true := by
   decide
@@ -215,7 +215,7 @@ theorem schaden_novelle_beispiele :
 def fundrecht2002 (inkraft entdeckt anSichGenommen : Datum) : Anwendung :=
   if vor entdeckt inkraft && vor anSichGenommen inkraft then .neuGiltNicht else .ungeregelt
 
-/-- **Befund (Art. 5 Abs 2, Grenze):** Entdeckt und an sich genommen am Tag vor dem Inkrafttreten: Die neue Fassung gilt nicht. Entdeckt am Tag vor, an sich genommen am Tag des Inkrafttretens (und umgekehrt): Abs 2 sagt nichts. -/
+/-- **Befund (Art. 5 Abs 2, Grenze; Inkrafttreten angenommen am 1. Februar 2003, der Wortlaut von Abs 2 nennt den Tag nicht):** Entdeckt und an sich genommen am Tag vor dem Inkrafttreten: Die neue Fassung gilt nicht. Entdeckt am Tag vor, an sich genommen am Tag des Inkrafttretens (und umgekehrt): Abs 2 sagt nichts. -/
 theorem fundrecht2002_grenze :
     fundrecht2002 ⟨2003, 2, 1⟩ ⟨2003, 1, 31⟩ ⟨2003, 1, 31⟩ = .neuGiltNicht ∧
     fundrecht2002 ⟨2003, 2, 1⟩ ⟨2003, 1, 31⟩ ⟨2003, 2, 1⟩ = .ungeregelt ∧

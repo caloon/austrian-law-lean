@@ -45,7 +45,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 * @nicht-modelliert art10@NOR12160106/z3: Ziffern 3 bis 5 des Gesetzes von BGBl. Nr. 566/1983 betreffen andere Rechtsvorschriften (Anmerkung im RIS); nur zitiert.
 * @nicht-modelliert art10@NOR12160106/z6: Vollziehungsklausel (Anmerkung im RIS); nur zitiert.
 * @nicht-modelliert art10@NOR12160106/z7: Vollziehungsklausel (Anmerkung im RIS); nur zitiert.
-* Hinweis zu den Schlüsseln: Die beiden Dokumente „Art. 10“ tragen im Hilfswerkzeug gleiche Schlüssel (`art10/…`); die Zuordnung der Tags oben gilt für beide gemeinsam, die Abgrenzung steht in den Doc-Kommentaren der Deklarationen.
+* Hinweis zu den Schlüsseln: Die beiden Dokumente „Art. 10“ sind im Hilfswerkzeug durch die Dokumentnummer getrennt (Schlüssel `art10@NOR12160106/…` und `art10@NOR12160107/…`); die Zuordnung steht in den Doc-Kommentaren der Deklarationen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

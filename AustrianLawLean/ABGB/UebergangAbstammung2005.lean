@@ -31,6 +31,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. 4 §�
 * § 3 Abs 1 Z 3 schließt die neue Fassung aus, wenn das Verlassenschaftsverfahren „schon früher eingeleitet hätte werden können“. Ob das zutrifft, ist eine Wertung (Eingabe von `neuAnzuwenden`), die das Modell nicht trifft.
 * § 11 Z 2 Satz 2 sagt: Die Frist beginne „für das Kind frühestens mit 1. Juli 2004, sonst mit der Erlangung der Eigenberechtigung“. Gemeint sein kann (Lesart `nurFruehestens`), dass „sonst“ nur den Fall beschreibt, der weder Ehemann noch Kind ist, oder (Lesart `auchEigenberechtigung`), dass der Beginn für das Kind zusätzlich die Erlangung der Eigenberechtigung abwartet. Beide Lesarten werden gerechnet (`lesarten_beginn_kind_weichen_ab_gdw`); das Modell entscheidet nicht.
 * § 11 Z 2 Satz 3 hemmt den Lauf der Frist, wenn jemand „innerhalb der letzten sechs Monate der Frist“ nicht eigenberechtigt war. Ob der Tag, der genau sechs Monate nach dem Beginn liegt, schon dazugehört, sagt der Wortlaut nicht; das Modell rechnet ihn dazu. Wie lange die Hemmung dauert, ergibt sich aus Tatsachen, die das Modell nicht kennt; ein Klagetag nach dem rechnerischen Fristende ist bei möglicher Hemmung `offen`, nicht „verspätet“.
+* § 11 Eingangssatz sagt, die Z 1 bis 9 gälten „vom 1. Juli 2004 bis 31. Dezember 2004“. Ob das die Geltungsdauer der Sonderregeln (Anknüpfung etwa an den Tag der Handlung) oder nur den Zeitraum meint, in dem ein Anerkenntnis nach Z 7 abgegeben werden kann, sagt der Wortlaut nicht. Das Modell liest es für Z 7 als Obergrenze: Ein Anerkenntnis nach dem 31. Dezember 2004 wird von Z 7 nicht erfasst (`ehelich_durch_anerkenntnis_zeitraum`, `zeitraum_grenzen`); für die übrigen Z (1, 2, 4, 5, 8, 9) wendet das Modell den Zeitraum nicht an, weil sie an Fristen und Verfahren anknüpfen, die über den 31. Dezember 2004 hinauslaufen.
 * § 11 Z 7 Satz 1 sagt „vor Ablauf von 300 Tagen nach Scheidung“; das Modell zählt den Tag nach der Scheidung als ersten Tag, die Geburt am 300. Tag danach ist noch rechtzeitig, die am Tag der Scheidung selbst ist nicht „nach“ ihr.
 
 ## Befunde
@@ -352,9 +353,9 @@ def genehmigungNoetig (jugendwohlfahrtstraeger : Bool) : Option Bool :=
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 7 Satz 1:
     @key art4p11/z7/satz1
-    Ein Kind, das vor Ablauf von 300 Tagen nach der Scheidung geboren wird, wird ehelich (`some true`), wenn der frühere Ehemann der Mutter ab dem 1. Juli 2004 die Vaterschaft anerkennt; sonst sagt Satz 1 nichts (`none`). Gezählt wird ab dem Tag nach der Scheidung. -/
+    Ein Kind, das vor Ablauf von 300 Tagen nach der Scheidung geboren wird, wird ehelich (`some true`), wenn der frühere Ehemann der Mutter ab dem 1. Juli 2004 die Vaterschaft anerkennt; sonst sagt Satz 1 nichts (`none`). Gezählt wird ab dem Tag nach der Scheidung. Nach dem Eingangssatz von § 11 (`imZeitraum`) gilt die Regel nur für ein Anerkenntnis vom 1. Juli bis 31. Dezember 2004; danach gibt das Modell `none` (Lesart, siehe die Spannungen im Kopf). -/
 def ehelichDurchAnerkenntnis (scheidung geburt anerkenntnis : Datum) : Option Bool :=
-  if nach scheidung geburt && Datum.le geburt (Datum.plusTage scheidung 300) && Datum.le beginn2004 anerkenntnis
+  if nach scheidung geburt && Datum.le geburt (Datum.plusTage scheidung 300) && imZeitraum anerkenntnis
   then some true else none
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 8:
@@ -401,6 +402,18 @@ theorem ehelich_durch_anerkenntnis_grenzen :
     ehelichDurchAnerkenntnis ⟨2004, 7, 1⟩ ⟨2004, 7, 1⟩ ⟨2004, 7, 1⟩ = none ∧
     ehelichDurchAnerkenntnis ⟨2004, 7, 1⟩ ⟨2004, 7, 2⟩ ⟨2004, 6, 30⟩ = none := by
   decide
+
+/-- **Befund (§ 11 Eingangssatz, Geltungszeitraum bei Z 7):** Ein Anerkenntnis am letzten Tag des Zeitraums (31. Dezember 2004) wirkt noch, eines am 1. Jänner 2005 und eines im Jahr 2010 nicht mehr (Lesart: der Eingangssatz begrenzt die Geltung der Z 7 nach oben). -/
+theorem ehelich_durch_anerkenntnis_zeitraum :
+    ehelichDurchAnerkenntnis ⟨2004, 7, 1⟩ ⟨2005, 4, 27⟩ ⟨2004, 12, 31⟩ = some true ∧
+    ehelichDurchAnerkenntnis ⟨2004, 7, 1⟩ ⟨2005, 4, 27⟩ ⟨2005, 1, 1⟩ = none ∧
+    ehelichDurchAnerkenntnis ⟨2004, 7, 1⟩ ⟨2005, 4, 27⟩ ⟨2010, 7, 1⟩ = none := by
+  decide
+
+/-- **Befund (Z 2 Satz 3 und Z 1, Verbindung):** Ist die Hemmung nach Z 2 Satz 3 festgestellt (`gehemmtAm … = ja`) und die Klage nach dem rechnerischen Fristende erhoben, ist sie nicht `nein`, sondern `offen` (die Hemmung verlängert die Frist, das Modell kennt die Dauer nicht). -/
+theorem gehemmt_macht_nicht_verspaetet (beginn tag klage : Datum) (n : Bool) (g : Wertung)
+    (h : gehemmtAm beginn tag n g = ja) : rechtzeitig beginn klage (gehemmtAm beginn tag n g) ≠ nein := by
+  rw [h]; unfold rechtzeitig; split <;> simp
 
 /-- **Befund (Z 8, Grenze):** Eine neue Beteiligung des Staatsanwalts am 30. Juni 2004 ist von Z 8 nicht erfasst, am 1. Juli 2004 nicht mehr zulässig. -/
 theorem staatsanwalt_nach_juni2004 :

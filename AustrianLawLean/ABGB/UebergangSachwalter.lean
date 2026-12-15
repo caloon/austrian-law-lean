@@ -22,7 +22,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * BGBl. I Nr. 92/2006 Art. 10 § 4 Abs 1 sagt, die Sachwalterschaft gehe „mit dem In-Kraft-Treten“ auf den Verein über; Abs 2 nennt für § 279 den 1. Juli 2007. Dass beide denselben Tag meinen, sagt der Wortlaut nicht ausdrücklich; das Modell nimmt es an.
-* § 4 Abs 2 gilt „bei der erstmaligen Bestellung zum Sachwalter“. Ob eine Wiederbestellung oder die Bestellung eines weiteren Sachwalters „erstmalig“ ist, sagt der Wortlaut nicht; das Modell nimmt die Erstmaligkeit als Eingabe (`erstmalig`).
+* § 4 Abs 2 gilt „bei der erstmaligen Bestellung zum Sachwalter“. Ob eine Wiederbestellung oder die Bestellung eines weiteren Sachwalters „erstmalig“ ist, sagt der Wortlaut nicht; das Modell nimmt die Erstmaligkeit als Eingabe (Parameter von `paragraph279Neu`).
 * BGBl. I Nr. 52/2009 Art. 16 Abs 2 Satz 1 wendet § 279 Abs 5 „ab dem auf die Kundmachung dieses Bundesgesetzes folgenden Tag“ an; den Tag der Kundmachung nennt der Text nicht, er ist Eingabe.
 * Art. 16 Abs 2 Satz 2 verlangt eine Überprüfung „in angemessenen Zeitabständen“; welcher Abstand angemessen ist, sagt der Wortlaut nicht, das Modell rechnet keinen Abstand. Satz 3 formuliert ein Ziel („sollen tunlichst“) ohne Rechtsfolge für den Fall, dass es verfehlt wird; das Modell rechnet nur die Anordnung, nicht eine Folge ihrer Verletzung.
 

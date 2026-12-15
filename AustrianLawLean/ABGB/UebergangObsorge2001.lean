@@ -23,10 +23,11 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 2 Satz 1 betraut „Vormündern oder Sachwaltern für Minderjährige“ im Umfang ihrer Bestellung mit der Obsorge; Satz 3 sagt, „der Sachwalter“ sei „kraft Gesetzes enthoben“. Bezieht sich Satz 3 auf den Sachwalter nach § 273 aus Satz 2 (so liest es das Modell), widerspricht er Satz 1 nicht; bezieht er sich auf alle Sachwalter für Minderjährige, wären sie zugleich betraut und enthoben. Das Modell rechnet die Sätze getrennt (`satz1_satz3_beide_fuer_sachwalter`).
+* § 2 Satz 1 erfasst „Sachwalter für Minderjährige“ ohne Ausnahme; Satz 4 regelt den Jugendwohlfahrtsträger als Sachwalter gesondert. Ob Satz 4 Satz 1 für ihn ausschließt oder beide gelten, sagt der Wortlaut nicht; das Modell liest nach dem Wortlaut von Satz 1 (er ist mitbetraut) und rechnet Satz 4 zusätzlich (`satz1_vormund_betraut`, `satz4_jugendwohlfahrtstraeger_vertreter`).
 * § 2 Satz 2 spricht von der Bestellung „soweit der Wirkungsbereich des Sachwalters reicht“; wie weit er reicht, sagt der Wortlaut nicht, das Modell nimmt es als Eingabe.
 * § 3 Abs 1 und Abs 2 sprechen vom „Inkrafttreten“. Für das Zukommen am Tag des Inkrafttretens selbst sagt keiner der beiden Absätze etwas; das Modell gibt dort `.ungeregelt`.
 * § 4 Satz 1 sagt nicht, zu welchem Zeitpunkt die Entscheidung rechtskräftig sein muss; das Modell nimmt den Tag der Rechtskraft vor dem Inkrafttreten an. § 4 Satz 2 spricht von Einleiten „vor Inkrafttreten“; ob ein Antrag oder ein Einschreiten von Amts wegen gemeint ist, sagt der Wortlaut nicht (das Modell nimmt den Tag als Eingabe).
-* § 9 spricht von „besonderen Vorschriften“; ob Bundes- oder Landesrecht gemeint ist, sagt der Wortlaut nicht (Eingabe `abweichendeBesondereVorschrift`).
+* § 9 spricht von „besonderen Vorschriften“; ob Bundes- oder Landesrecht gemeint ist, sagt der Wortlaut nicht (Eingabe der Funktion `besondereVorschrift`).
 
 ## Befunde
 
@@ -80,13 +81,13 @@ def bestandVorInkrafttreten (bestellt : Datum) : Bool := vor bestellt inkraft200
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 2 Satz 1:
     @key art18p2/t1/satz1
-    Mit dem Inkrafttreten sind Personen, die kraft Gesetzes oder kraft gerichtlicher Verfügung zu Vormündern oder Sachwaltern für Minderjährige bestellt sind, im Umfang ihrer Bestellung mit der Obsorge betraut. Für den Jugendwohlfahrtsträger ordnet Satz 4 etwas Eigenes an; Satz 1 sagt dazu nichts (`none`). -/
+    Mit dem Inkrafttreten sind Personen, die kraft Gesetzes oder kraft gerichtlicher Verfügung zu Vormündern oder Sachwaltern für Minderjährige bestellt sind, im Umfang ihrer Bestellung mit der Obsorge betraut. Der Wortlaut nimmt den Jugendwohlfahrtsträger als Sachwalter nicht aus; das Modell rechnet ihn mit (`some`); dass Satz 4 für ihn zusätzlich etwas Eigenes anordnet, ändert das nicht (Wortlautfrage, siehe die Spannungen im Kopf). -/
 def satz1 (amt : Amt) (bestellt : Datum) : Option Folge :=
   if bestandVorInkrafttreten bestellt then
     (match amt with
       | .vormund => some .mitObsorgeBetraut
       | .sachwalterFuerMinderjaehrige => some .mitObsorgeBetraut
-      | .jugendwohlfahrtstraeger => none)
+      | .jugendwohlfahrtstraeger => some .mitObsorgeBetraut)
   else none
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 2 Satz 2:
@@ -159,7 +160,7 @@ theorem stichtag_gueltig : inkraft2001.gueltig = true := by
 /-- **Befund (§ 2 Satz 1):** Ein Vormund, vor dem 1. Juli 2001 bestellt, ist im Umfang der Bestellung mit der Obsorge betraut; wer erst am 1. Juli 2001 bestellt wird, wird von Satz 1 nicht erfasst. -/
 theorem satz1_vormund_betraut :
     satz1 .vormund ⟨2001, 6, 30⟩ = some .mitObsorgeBetraut ∧ satz1 .vormund ⟨2001, 7, 1⟩ = none ∧
-    satz1 .jugendwohlfahrtstraeger ⟨2001, 6, 30⟩ = none := by
+    satz1 .jugendwohlfahrtstraeger ⟨2001, 6, 30⟩ = some .mitObsorgeBetraut := by
   decide
 
 /-- **Befund (§ 2 Satz 1 und 3, offene Wortlautfrage):** Für denselben Sachwalter für Minderjährige ordnen Satz 1 (betraut) und Satz 3 (enthoben) etwas an; der Wortlaut sagt nicht, wie beide zusammenpassen. -/

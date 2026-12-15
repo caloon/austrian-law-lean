@@ -23,6 +23,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * BGBl. I Nr. 30/1997 Art. 6 § 2 Abs 1 und Abs 2 betreffen verschiedene Anträge: Abs 1 den Antrag auf Eintragung des nachfolgenden oder gleichrangigen Rechts, Abs 2 den Antrag auf Anmerkung der Löschungsverpflichtung. Beide Stichtage fallen auf dieselbe Grenze (Abs 1 „nach dem 31. Dezember 1997“, Abs 2 „vor dem 1. Jänner 1998“); es gibt weder eine Lücke noch eine Überschneidung (`stichtag1997_ohne_luecke`). Abs 1 sagt „gilt unter der Voraussetzung“; das Modell liest das als Ausschluss, wenn der Antrag früher eingelangt ist (`.neuGiltNicht`), und sagt nicht, welche Fassung stattdessen gilt.
+* BGBl. I Nr. 120/2005 Art. 32 gilt nur, „soweit in diesem Bundesgesetz keine besonderen Regelungen getroffen werden“. Ob und welche Sonderregel eines anderen Artikels des Änderungsgesetzes die allgemeine Stichtagsregel für einen der genannten Paragraphen verdrängt, rechnet das Modell nicht; das Ergebnis von `rechtsgeschaeft2005` gilt unter diesem Vorbehalt.
 * BGBl. I Nr. 120/2005 Art. 32 Abs 1 knüpft an das „abgeschlossene“ Rechtsgeschäft an. Der Wortlaut sagt nicht, wie ein mehrstufiges Geschäft (Angebot, Annahme, Genehmigung) oder ein Dauerschuldverhältnis mit späterer Änderung behandelt wird; das Modell nimmt den Tag des Abschlusses als Eingabe.
 * BGBl. I Nr. 75/2009 Art. 18 § 3 sagt „nach dem 31. Dezember 2009 bei Gericht eingebracht“; das Modell nimmt den Tag des Einbringens (nicht des Einlangens oder der Zustellung). § 4 sagt „vor dem Inkrafttreten dieses Bundesgesetzes“ und nennt das Datum nicht; das Modell nimmt es als Eingabe (das RIS führt für die Dokumente Art. 18 § 1, § 3 und § 4 den 1. Jänner 2010 als Inkrafttretensdatum).
 * BGBl. I Nr. 135/2009 Art. 79 Abs 2 Satz 2 zählt die Aufhebungsgründe auf. Ob die Aufzählung abschließend ist, sagt der Wortlaut nicht; das Modell lässt andere Gründe offen (`.ungeregelt`). Satz 2 verweist für das weitere Vorgehen auf §§ 1 und 61 des Strafgesetzbuches; das Modell rechnet das nicht, es gibt nur den Ausgang `.verweisAnderesGesetz`.
@@ -38,7 +39,6 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 ## Nicht modelliert
 
-* @nicht-modelliert art32@NOR40070134/t1/satz1: Der Vorbehalt „soweit in diesem Bundesgesetz keine besonderen Regelungen getroffen werden“ verweist auf andere Stellen des Änderungsgesetzes; das Modell rechnet nur die allgemeine Regel von Abs 1.
 * @nicht-modelliert art32@NOR40070134/abs2: betrifft die Jurisdiktionsnorm (Anmerkung im RIS), nicht das ABGB.
 * @nicht-modelliert art18p1/t1: Formulierungsregel („Bei allen personenbezogenen Bezeichnungen gilt die gewählte Form für beide Geschlechter“), keine Rechtsfolge mit Zeitbezug; nur zitiert.
 * @nicht-modelliert art79/abs1: Inkrafttretensbestimmung mit einer Liste von Artikeln des Änderungsgesetzes (nur ein Datum, der 1. Jänner 2010, und Verweise); nur zitiert.
@@ -84,8 +84,9 @@ def paragraphen2005 : List String :=
 def letzterTag2006 : Datum := ⟨2006, 12, 31⟩
 
 /-- BGBl. I Nr. 120/2005 Art. 32 Abs 1:
+    @key art32@NOR40070134/t1/satz1
     @key art32@NOR40070134/abs1/satz1-2
-    Die genannten Paragraphen in der neuen Fassung sind auf nach dem 31. Dezember 2006 abgeschlossene Rechtsgeschäfte anzuwenden (Satz 1), auf davor abgeschlossene die bisher geltenden Bestimmungen (Satz 2). Für Paragraphen, die der Satz nicht nennt, sagt Art. 32 nichts (`.ungeregelt`). -/
+    Die genannten Paragraphen in der neuen Fassung sind auf nach dem 31. Dezember 2006 abgeschlossene Rechtsgeschäfte anzuwenden (Satz 1), auf davor abgeschlossene die bisher geltenden Bestimmungen (Satz 2). Für Paragraphen, die der Satz nicht nennt, sagt Art. 32 nichts (`.ungeregelt`). Vorbehalt: Das Ergebnis gilt nur, soweit das Änderungsgesetz „keine besonderen Regelungen“ trifft (Eingangssatz); eine solche Sonderregel in anderen Artikeln kann es verdrängen. Das Modell prüft die anderen Artikel nicht und rechnet die allgemeine Regel (siehe die Spannungen im Kopf). -/
 def rechtsgeschaeft2005 (paragraph : String) (abgeschlossen : Datum) : Anwendung :=
   if paragraph ∈ paragraphen2005 then
     (if nach letzterTag2006 abgeschlossen then .neu else .bisherig)
