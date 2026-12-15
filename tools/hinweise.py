@@ -16,7 +16,8 @@ Kategorien (Ausgabe `Datei:Zeile: [Kategorie] Text`):
   * `rechtssatz` (e): Ein Zitat in »…« steht nicht im gespeicherten Text des Rechtssatzes, dem es zugeordnet ist (die
     letzte RS-Nummer oder ECLI davor in derselben Zeile). Geprüft wird nur, was im Zwischenspeicher liegt
     (`tools/rechtsprechung.py`); nicht Prüfbares wird gezählt, nicht gemeldet.
-  * `ungelesen`: Marker `UNGELESEN` aus der Paket-Vorbereitung steht noch in einem Modul.
+  * `ungelesen`: Marker `UNGELESEN` (Rechtssatz) oder `ZUORDNEN` (Stelle) aus der Paket-Vorbereitung steht noch in
+    einem Modul.
 * **Hinweise** (nur Information):
   * `umkehrschluss` (a): Satz oder Zweig legt `false`/`some false`/`.nein` fest, wo Docstring oder Kommentar sagt, dass
     der Text nichts sagt („nach dem Wortlaut nicht“, „schweigt“, „nicht geregelt“ …); ehrlich wäre oft `none`/`.offen`.
@@ -234,8 +235,9 @@ def pruefen(dateien: list[Path], nur_fehler: bool = False) -> tuple[list[str], l
         if not nur_fehler:
             for z, t in unsicher:
                 hinweise.append(f"{rel}:{z}: [name-unbekannt] {t} (Modul gemeint?)")
-        for m in re.finditer(r"UNGELESEN", src):
-            fehler.append(f"{rel}:{_zeile(src, m.start())}: [ungelesen] Rechtssatz noch nicht eingeordnet (Marker UNGELESEN)")
+        for m in re.finditer(r"UNGELESEN|ZUORDNEN", src):
+            was = "Rechtssatz noch nicht eingeordnet" if m.group(0) == "UNGELESEN" else "Stelle noch nicht zugeordnet"
+            fehler.append(f"{rel}:{_zeile(src, m.start())}: [ungelesen] {was} (Marker {m.group(0)})")
         r, g, n = rechtssatz_zitate(src)
         zahl["geprueft"] += g
         zahl["nicht_pruefbar"] += n
