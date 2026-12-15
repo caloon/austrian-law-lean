@@ -71,7 +71,7 @@ Abgefragt: RIS-Suche nach „Jagdkarte Burgenland“, Vwgh (15. 12. 2026); die j
 * **Die Mindestdauer ist ein Jahr, die Höchstdauer drei Jahre (`dauer_grenzen`):** § 64 Abs 2 verlangt mindestens ein Jahr; Z 8, Z 9
   und Z 10 (zweiter Fall) setzen die Höchstdauer von drei Jahren. Die Dauer für Altersgründe (Z 3, Z 4) endet mit dem Alter; das
   Modell rechnet das nicht als Dauer.
-* **Gastkarte nur mit Jagdkarte eines anderen Bundeslandes (`gast_ohne_jagdkarte_nein`, `gast_mit_karte_ja`):** Die Gastkarte gilt
+* **Gastkarte nach Z 1 (Jagdkarte eines anderen Bundeslandes; Z 2 und 3 nicht modelliert, `false` heißt nicht „keine Gastkarte“) (`gast_ohne_jagdkarte_nein`, `gast_mit_karte_ja`):** Die Gastkarte gilt
   24 Stunden oder einen Monat im ganzen Land (§ 62, nicht als Zahl modelliert).
 
 **Annahmen:** Alle Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Wertungen Z 5 bis 7 und Z 10 (verabscheuungswürdig)
@@ -169,8 +169,9 @@ def ausstellbar (b : Bewerber) : Wertung :=
 /-- § 65: Die Entziehung folgt denselben Gründen wie die Verweigerung (§ 64 sinngemäß für die Dauer des Entzugs). -/
 def entziehen (b : Bewerber) : Wertung := verweigert b
 
-/-- § 62 Z 1: Die Gastkarte nur für Jagdgäste mit Jagdkarte eines anderen Bundeslandes und Haftpflicht. -/
-def gastkarte (b : Bewerber) : Bool := b.jagdkarteAnderesLand && b.haftpflichtNachgewiesen
+/-- § 62 Z 1: Die Gastkarte steht nach Z 1 fest (Jagdgast mit Jagdkarte eines anderen Bundeslandes und Haftpflicht). `false`
+    heißt nur: Z 1 ist nicht erfüllt; Z 2 und Z 3 (Jagdgäste mit Wohnsitz ausschließlich im Ausland) sind nicht modelliert. -/
+def gastkarteFestgestellt (b : Bewerber) : Bool := b.jagdkarteAnderesLand && b.haftpflichtNachgewiesen
 
 /-- Musterperson: 30 Jahre, geeignet, Wertungen auf `nein` (kein Grund). -/
 def beispiel (lebensjahre : Nat) : Bewerber where
@@ -246,7 +247,7 @@ theorem sucht_offen : ausstellbar { beispiel 30 with suchtmissbrauch := offen } 
 theorem ohne_eignung_nein : ausstellbar { beispiel 30 with jagdlicheEignung := false } = nein := by
   decide
 
-/-- § 64 Abs 2 und Abs 1 Z 8 bis 10: Die Mindestdauer der Verweigerung ist ein Jahr, die Höchstdauer drei Jahre. -/
+/-- § 64 Abs 2 und Abs 1 Z 8 bis 10: Die Mindestdauer der Verweigerung ist ein Jahr, die Höchstdauer drei Jahre (Z 8, Z 9, Z 10 zweiter Fall; ausgewiesen als Gleichung der Konstanten). -/
 theorem dauer_grenzen : dauerUntergrenze = 1 ∧ dauerObergrenze = 3 ∧ dauerUntergrenze ≤ dauerObergrenze := by
   decide
 
@@ -262,15 +263,15 @@ theorem ohne_haftpflicht_nein : ausstellbar { beispiel 30 with haftpflichtNachge
   decide
 
 /-- § 62 Z 1: Ohne Jagdkarte eines anderen Bundeslandes gibt es keine Gastkarte. -/
-theorem gast_ohne_jagdkarte_nein : gastkarte { beispiel 30 with jagdkarteAnderesLand := false } = false := by
+theorem gast_ohne_jagdkarte_nein : gastkarteFestgestellt { beispiel 30 with jagdkarteAnderesLand := false } = false := by
   decide
 
 /-- § 62 Z 1: Mit Jagdkarte eines anderen Bundeslandes und Haftpflicht gibt es die Gastkarte. -/
-theorem gast_mit_karte_ja : gastkarte (beispiel 30) = true := by
+theorem gast_mit_karte_ja : gastkarteFestgestellt (beispiel 30) = true := by
   decide
 
 /-- § 62 Z 1: Ohne nachgewiesene Haftpflicht gibt es keine Gastkarte. -/
-theorem gast_ohne_haftpflicht_nein : gastkarte { beispiel 30 with haftpflichtNachgewiesen := false } = false := by
+theorem gast_ohne_haftpflicht_nein : gastkarteFestgestellt { beispiel 30 with haftpflichtNachgewiesen := false } = false := by
   decide
 
 end AustrianLawLean.BgldJagdG.Jagdkarte

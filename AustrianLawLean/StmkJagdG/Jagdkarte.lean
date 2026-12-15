@@ -13,7 +13,7 @@ Zitate (wörtlich, gekürzt mit „[…]“):
   der Bezirksverwaltungsbehörde eine Jägerprüfung mit Erfolg abgelegt hat. Von der Ablegung der Prüfung sind Personen befreit,
   die ein positives Jagdprüfungszeugnis eines anderen Bundeslandes oder die den Besitz einer gültigen Jagdkarte eines anderen
   Bundeslandes […] nachweisen […]“
-* **§ 39 Abs 2 (Satz 1 und 2, Gast):** „Zur Legitimierung solcher Jagdgäste, welche nicht im Besitz einer steirischen Jagdkarte
+* **§ 39 Abs 2 und 3 (Gast; Abs 2 Satz 1 und 2, Abs 3 nach „[…]“):** „Zur Legitimierung solcher Jagdgäste, welche nicht im Besitz einer steirischen Jagdkarte
   sind, werden eigene Jagdgastkarten ausgegeben. […] Jagdgastkarten, von welchen die für das Revier der Behörde gegenüber
   Verantwortlichen nur innerhalb der Jagdpachtperiode […] Gebrauch machen dürfen, gelten nur im Zusammenhang mit der gültigen
   Jagdkarte eines anderen Landes und für den Jagdgast nur während eines Zeitraumes von drei Tagen oder vier Wochen, ab dem
@@ -60,7 +60,7 @@ Abgefragt: RIS-Suche nach „Jagdkarte Steiermark“, Vwgh (15. 12. 2026); die j
 
 * **Ein Verweigerungsgrund mit Frist gilt nur, solange die Frist läuft (`fristlaeuft_nein`):** Die Tatbestände der lit f,
   g, h verweigern nur, solange die Frist läuft; ob sie läuft, ist eine Tatsache, die der Aufrufer angibt.
-* **Unter 16 nie, 16 bis 18 nur mit Zustimmung oder Ausnahmebewilligung (`unter_sechzehn_nein`, `grenze_sechzehn`, `waffenausnahme_ersetzt_zustimmung`, `grenze_achtzehn`):**
+* **Unter 16 nie, 16 bis 18 nur mit Zustimmung oder Ausnahmebewilligung, nach der Lesart, dass eine der beiden genügt (`unter_sechzehn_nein`, `grenze_sechzehn`, `waffenausnahme_ersetzt_zustimmung`, `grenze_achtzehn`):**
   Die Grenzen 15/16 und 17/18 sind je ein Satz.
 * **Feststehender Grund schlägt offene Wertung (`verbrechen_schlaegt_offen`):** Eine feststehende Tatsache nach lit f verweigert,
   auch wenn die Gesundheit (lit d) offen ist.
@@ -80,7 +80,7 @@ Die Entziehung nach § 42 folgt denselben Tatbeständen wie die Verweigerung.
   Strafe „verbüßt oder nachgesehen“ ist, und die Verwaltungsverfahren (§ 42 Satz 2 bis § 46).
 * § 37 Abs 1 bis 3 (Antrag, Register, Abfragen), Abs 5 (Verordnung zur Jägerprüfung), Abs 6 und 7 (Eigenschaften der Karte),
   § 40 bis § 40a (digitale Jagdkarte, Verlust).
-* § 39 Abs 1 und 3 (ermäßigte Jagdkarte für Jagdschutzorgane und Verwaltungsabgaben).
+* § 39 Abs 1 (ermäßigte Jagdkarte für Jagdschutzorgane) und Abs 4 (Eintragungen in die Gastkarte).
 * Die Befreiung von der Jägerprüfung im Einzelnen (Teil „Ausnahmen“ in § 37 Abs 4), die Jagdgastkarte im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -197,7 +197,8 @@ theorem grenze_sechzehn :
     ausstellbar { beispiel 16 with zustimmungVertreter := true } = ja := by
   decide
 
-/-- § 41 lit b: Die Ausnahmegenehmigung nach dem Waffengesetz ersetzt die Zustimmung (Beispiel 17 Jahre). -/
+/-- § 41 lit b (Lesart: „insofern nicht … und sofern nicht …“ als Alternativen): Die Ausnahmegenehmigung nach dem Waffengesetz ersetzt
+    die Zustimmung (Beispiel 17 Jahre). Bei kumulativer Lesart wäre das Ergebnis `nein`. -/
 theorem waffenausnahme_ersetzt_zustimmung :
     ausstellbar { beispiel 17 with waffenAusnahme := true } = ja := by
   decide
@@ -234,9 +235,9 @@ theorem waffenverbot_schlaegt_offen :
 /-- § 42 Satz 1: Die Entziehung folgt denselben Tatbeständen wie die Verweigerung (Gleichheit, keine Frage der Entscheidung). -/
 theorem entziehen_wie_verweigern (b : Bewerber) : entziehen b = verweigert b := rfl
 
-/-! ## Jagdgastkarte (§ 39 Abs 2) -/
+/-! ## Jagdgastkarte (§ 39 Abs 2 und 3) -/
 
-/-- § 39 Abs 2: Geltungsarten der Jagdgastkarte. -/
+/-- § 39 Abs 3: Geltungsarten der Jagdgastkarte. -/
 inductive Geltung where
   /-- Drei Tage ab Ausfolgung. -/
   | dreiTage
@@ -249,14 +250,14 @@ def Geltung.tage : Geltung → Nat
   | .dreiTage => 3
   | .vierWochen => 28
 
-/-- § 39 Abs 2: Die Jagdgastkarte gilt nur zusammen mit der gültigen Jagdkarte eines anderen Landes. -/
+/-- § 39 Abs 3: Die Jagdgastkarte gilt nur zusammen mit der gültigen Jagdkarte eines anderen Landes. -/
 def gastGilt (jagdkarteAnderesLand : Bool) (g : Geltung) : Bool := jagdkarteAnderesLand && g.tage ≤ 28
 
-/-- § 39 Abs 2: Ohne Jagdkarte eines anderen Landes gilt die Gastkarte nicht. -/
+/-- § 39 Abs 3: Ohne Jagdkarte eines anderen Landes gilt die Gastkarte nicht. -/
 theorem gast_ohne_jagdkarte_nein (g : Geltung) : gastGilt false g = false := by
   simp [gastGilt]
 
-/-- § 39 Abs 2: Die beiden Geltungen sind drei Tage und vier Wochen (28 Tage). -/
+/-- § 39 Abs 3: Die beiden Geltungen sind drei Tage und vier Wochen (28 Tage). -/
 theorem geltung_tage : Geltung.dreiTage.tage = 3 ∧ Geltung.vierWochen.tage = 28 := by decide
 
 end AustrianLawLean.StmkJagdG.Jagdkarte

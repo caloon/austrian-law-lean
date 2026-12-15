@@ -60,8 +60,9 @@ Abgefragt: RIS-Suche nach „Jagdkarte“ mit Land Tirol, Vwgh (15. 12. 2026). G
 
 * **Feststehender Verweigerungsgrund schlägt offene Wertung (`waffenverbot_schlaegt_offen`, `wiederholt_schlaegt_offen`):** Liegt
   eine Tatsache der lit b, d, e oder f fest und ist die Geringfügigkeit ausdrücklich verneint, ist die Jagdkarte `nein`, auch
-  wenn die Verlässlichkeit nach lit a offen ist. Bleibt die Geringfügigkeit offen, bleibt auch die Karte offen; lit c wirkt ohne
-  diese Klausel (`faehigkeit_nein`).
+  wenn die Verlässlichkeit nach lit a offen ist. Bleibt die Geringfügigkeit offen und liegt sonst nur eine Tatsache der lit b vor, bleibt auch die Karte
+  offen (`geringfuegig_offen_offen`); lit c wirkt ohne diese Klausel (`geringfuegig_nur_bdef`). Die Sätze zeigen die Fälle an
+  Beispielpersonen (je ein Beispiel), nicht für jede Person; `faehigkeit_nein` zeigt nur den Grund lit c allein.
 * **Die Altersgrenze hängt vom Ausbildungsstand ab (`grenze_18`, `grenze_16_berufsjaeger`):** Ohne Ausbildung zum Berufsjäger gilt 18, mit
   ihr 16 Jahre. Unter 16 scheidet beides aus (`unter_sechzehn_nein_immer`).
 * **Die Geringfügigkeit macht die Versagung nach lit b, d, e, f unwirksam (`geringfuegig_keine_versagung`, `geringfuegig_nur_bdef`):**
@@ -244,6 +245,11 @@ theorem eingriff_ohne_geringfuegig :
 /-- § 29 Abs 1 lit a: Offene Verlässlichkeit lässt die Karte offen (keine Tatsache, kein Grund entschieden). -/
 theorem offen_bei_offener_verlaesslichkeit :
     ausstellbar { beispiel 30 with unzuverlaessigWaffG := offen } = offen := by
+  decide
+
+/-- § 29 Abs 1 letzter Satz: Bleibt die Geringfügigkeit offen und liegt nur die Tatsache der lit b vor, bleibt die Karte offen. -/
+theorem geringfuegig_offen_offen :
+    ausstellbar { beispiel 30 with wiederholtJagdUebertretung := true, geringfuegig := offen } = offen := by
   decide
 
 /-- § 29 Abs 1 lit c: Die Fähigkeit abgesprochen verweigert die Karte. -/

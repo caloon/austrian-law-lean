@@ -31,7 +31,7 @@ open TirJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 17 und habe eine gültige Jagdkarte aus Kärnten für das laufende Jagdjahr. Darf ich in Tirol als Gast
     jagen, und bekomme ich eine Jagdgastkarte?
     **Antwort:** Nein, die Jagdgastkarte erfordert das vollendete 18. Lebensjahr (§ 27a Abs 2 Tiroler Jagdgesetz 2004), auch mit
-    einer Jagdkarte aus einem anderen Land. Mit 18 Jahren wäre es ja. -/
+    einer Jagdkarte aus einem anderen Land. Mit 18 Jahren wäre es ja, soweit das Alter und der Besitz der Jagdkarte betroffen sind (Haftpflicht, Entgelt und Vermerke nach § 27a Abs 3 und 4 sind nicht modelliert). -/
 theorem frage_tirol_gast_siebzehn :
     gastkarte { lebensjahre := 17, jagdkarteAnderesLand := true, auslaendischeBerechtigung := false } = false ∧
     gastkarte { lebensjahre := 18, jagdkarteAnderesLand := true, auslaendischeBerechtigung := false } = true := by
@@ -41,13 +41,13 @@ theorem frage_tirol_gast_siebzehn :
 
 open StmkJagdG.Jagdkarte in
 /-- **Frage:** Mein Sohn ist 16 Jahre alt und hat die Jägerprüfung in der Steiermark bestanden. Ich als gesetzlicher Vertreter
-    stimme dem Antrag zu; eine Waffen-Ausnahmegenehmigung haben wir nicht. Er hat keine Verurteilung und keine gesundheitlichen
-    Einschränkungen. Bekommt er die Jagdkarte?
-    **Antwort:** Ja, die Zustimmung des gesetzlichen Vertreters genügt: Die Verweigerung nach § 41 lit b Steiermärkisches
-    Jagdgesetz 1986 setzt voraus, dass weder Zustimmung noch Waffen-Ausnahmegenehmigung vorliegt (Lesart, siehe Modul). Ohne beides
-    wäre die Karte zu verweigern: Nein. -/
+    suche für ihn an, und er hat die Ausnahmegenehmigung für den Besitz von Waffen nach dem Waffengesetz. Er hat keine Verurteilung
+    und keine gesundheitlichen Einschränkungen. Bekommt er die Jagdkarte?
+    **Antwort:** Ja, beide Ausnahmen des § 41 Abs 1 lit b Steiermärkisches Jagdgesetz 1986 liegen vor. Ohne beide wäre die Karte zu
+    verweigern: Nein. Ob eine der beiden Ausnahmen allein genügt, lässt das Gesetz nach seinem Wortlaut („insofern nicht … und
+    sofern nicht …“) offen; das Modell liest sie als Alternativen (Lesart, siehe Modul), diese Frage hängt davon nicht ab. -/
 theorem frage_stmk_sechzehn_zustimmung :
-    ausstellbar { beispiel 16 with zustimmungVertreter := true } = ja ∧
+    ausstellbar { beispiel 16 with zustimmungVertreter := true, waffenAusnahme := true } = ja ∧
     ausstellbar (beispiel 16) = nein := by
   decide
 
@@ -76,7 +76,7 @@ theorem frage_vbg_siebzehn :
 open VbgJagdG.Jagdkarte in
 /-- **Frage:** Ich habe keine Jagdprüfung, bin aber 30 Jahre alt, versichert und habe den Beitrag bezahlt. Ich habe keine
     Verurteilung und keine gesundheitlichen Einschränkungen. Darf ich in Vorarlberg eine Gästejagdkarte für eine Woche bekommen?
-    **Antwort:** Ja, für die Gästejagdkarte genügt die jagdliche Verlässlichkeit, nicht die Jagdprüfung (§ 24 Abs 3). Die Karte
+    **Antwort:** Ja, soweit es auf die Eignung ankommt: für die Gästejagdkarte genügt die jagdliche Verlässlichkeit, nicht die Jagdprüfung (§ 24 Abs 3); die Jagderlaubnis nach § 23, an die die Karte gebunden ist, setzt die Antwort voraus und prüft das Modell nicht. Die Karte
     gilt höchstens eine Woche; die Höchstzahl von drei Karten je Jagdjahr prüft das Modell nicht. -/
 theorem frage_vbg_gast_ohne_pruefung :
     gaestejagdkarte { beispiel 30 with eignung := false } = ja := by
@@ -94,11 +94,11 @@ theorem frage_bgld_fuenfzehn :
 
 open BgldJagdG.Jagdkarte in
 /-- **Frage:** Ich habe eine gültige Jagdkarte aus Kärnten, bin 30 Jahre alt und habe meine Haftpflichtversicherung
-    nachgewiesen. Kann mir ein Jagdausübungsberechtigter im Burgenland eine Jagdgastkarte ausstellen?
-    **Antwort:** Ja, Jagdgastkarten gibt es an Jagdgäste mit der Jagdkarte eines anderen Bundeslandes, wenn die
+    nachgewiesen. Kann ich im Burgenland eine Jagdgastkarte bekommen?
+    **Antwort:** Ja (dem Grunde nach; ausgefolgt wird sie von der Bezirksverwaltungsbehörde auf Antrag der oder des Jagdausübungsberechtigten, § 62 Abs 2): Jagdgastkarten gibt es an Jagdgäste mit der Jagdkarte eines anderen Bundeslandes, wenn die
     Haftpflichtversicherung nachgewiesen ist (§ 62 Burgenländisches Jagdgesetz 2017). -/
 theorem frage_bgld_gast_kaernten :
-    gastkarte (beispiel 30) = true := by
+    gastkarteFestgestellt (beispiel 30) = true := by
   decide
 
 end AustrianLawLean.Fragen.JagdLaender
