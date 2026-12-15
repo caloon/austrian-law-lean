@@ -73,6 +73,8 @@ def text(nr: str) -> str:
     CACHE.mkdir(parents=True, exist_ok=True)
     p = CACHE / f"{nr}.txt"
     if not p.exists():
+        p = zwischenspeicher.finde(f"{nr}.txt") or p  # auch der Zwischenspeicher des Worktrees
+    if not p.exists():
         teile = ris.abschnitte(url(nr))
         p.write_text(" ".join(teile.values()) or "", encoding="utf-8")
         time.sleep(0.3)

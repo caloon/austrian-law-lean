@@ -106,8 +106,9 @@ def liste_holen(gesetzesnummer: str, datum: str) -> list[dict]:
 def dokument_holen(nor: str, cache: Path) -> dict:
     """Überschrift und Gliederung eines Dokuments, aus dem Zwischenspeicher oder (einmal) aus dem RIS."""
     f = cache / f"{nor}.json"
-    if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
+    vorhanden = f if f.exists() else zwischenspeicher.finde(f"gesetze/{nor}.json")  # auch der des Worktrees
+    if vorhanden is not None:
+        return json.loads(vorhanden.read_text(encoding="utf-8"))
     ueberschrift, gliederung = text_aus_xml(ris.get(doc_url(nor)))
     ergebnis = {"u": ueberschrift, "g": gliederung}
     f.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -123,7 +124,8 @@ def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
     else:
         liste = liste_holen(nummer, datum)
         lf.write_text(json.dumps(liste, ensure_ascii=False), encoding="utf-8")
-    fehlend = [d for d in liste if not (cache / f"{d['nor']}.json").exists()]
+    fehlend = [d for d in liste if not (cache / f"{d['nor']}.json").exists()
+               and zwischenspeicher.finde(f"gesetze/{d['nor']}.json") is None]
     print(f"{kurz}: {len(liste)} Dokumente, {len(fehlend)} noch zu holen", flush=True)
     for i, d in enumerate(liste):
         dokument_holen(d["nor"], cache)

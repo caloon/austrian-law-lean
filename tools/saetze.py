@@ -57,16 +57,9 @@ def cache_verzeichnisse() -> list[Path]:
 
 
 def _cache_verzeichnisse() -> list[Path]:
-    """Eigener Zwischenspeicher, das Schreibziel (`tools/zwischenspeicher.py`), der des Haupt-Checkouts (bei git
-    worktree) und `RIS_CACHE_DIRS`."""
-    dirs = [ROOT / ".ris-cache"]
-    for d in (zwischenspeicher.schreibziel(), *((h / ".ris-cache",) if (h := zwischenspeicher.haupt_checkout()) else ())):
-        if d.resolve() not in {x.resolve() for x in dirs}:
-            dirs.append(d)
-    for d in os.environ.get("RIS_CACHE_DIRS", "").split(":"):
-        if d:
-            dirs.append(Path(d))
-    return [d for d in dirs if d.is_dir()]
+    """Eigener Zwischenspeicher, das Schreibziel, der des Haupt-Checkouts (bei git worktree) und `RIS_CACHE_DIRS`
+    (`tools/zwischenspeicher.py`). Auch noch nicht bestehende: Was ein Lauf erst anlegt, findet er so wieder."""
+    return zwischenspeicher.leseverzeichnisse()
 
 
 def _stand() -> dict:

@@ -6,10 +6,13 @@ Läuft ohne Netzwerkzugriff und nur mit der Standardbibliothek und git (im Gate 
 
 Geprüft wird an einem frisch angelegten Repo mit einem Worktree: Im Haupt-Checkout ist das Ziel der eigene
 `.ris-cache`, im Worktree der des Haupt-Checkouts; `RIS_CACHE_SCHREIBEN` hat Vorrang; ohne git bleibt es beim eigenen.
-Dazu, dass die Werkzeuge, die schreiben, das Ziel aus diesem Modul nehmen.
+Gelesen wird aus allen Zwischenspeichern, auch aus dem eigenen des Worktrees. Dazu, dass die Werkzeuge, die
+schreiben, das Ziel aus diesem Modul nehmen (mit `RIS_CACHE_SCHREIBEN` auf ein Testverzeichnis und neu geladenen
+Modulen, damit der Test auch im Haupt-Checkout und in der CI etwas unterscheidet).
 """
 from __future__ import annotations
 
+import importlib
 import os
 import subprocess
 import sys
@@ -24,7 +27,7 @@ import zwischenspeicher as zs  # noqa: E402
 
 
 def _git(cwd: Path, *args: str) -> None:
-    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True,
+    subprocess.run(["git", "-c", "commit.gpgsign=false", *args], cwd=cwd, check=True, capture_output=True,
                    env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
                         "GIT_COMMITTER_EMAIL": "t@t"})
 
@@ -62,6 +65,17 @@ class Schreibziel(unittest.TestCase):
         os.environ["RIS_CACHE_SCHREIBEN"] = str(self.basis / "anders")
         self.assertEqual(zs.schreibziel(self.wt), self.basis / "anders")
 
+    def test_lesen_findet_auch_den_eigenen_des_worktrees(self):
+        (self.wt / ".ris-cache").mkdir()
+        (self.wt / ".ris-cache" / "NOR1.html").write_text("alt", encoding="utf-8")
+        (self.haupt / ".ris-cache" / "gesetze").mkdir(parents=True)
+        (self.haupt / ".ris-cache" / "gesetze" / "NOR2.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(zs.finde("NOR1.html", self.wt), self.wt / ".ris-cache" / "NOR1.html")
+        self.assertEqual(zs.finde("gesetze/NOR2.json", self.wt).resolve(), self.haupt / ".ris-cache" / "gesetze" / "NOR2.json")
+        self.assertIsNone(zs.finde("NOR3.html", self.wt))
+        namen = [d.resolve() for d in zs.leseverzeichnisse(self.wt)]
+        self.assertEqual(namen[:2], [(self.wt / ".ris-cache").resolve(), self.haupt / ".ris-cache"])
+
     def test_ohne_git_eigener(self):
         ohne = self.basis / "ohne"
         ohne.mkdir()
@@ -71,25 +85,36 @@ class Schreibziel(unittest.TestCase):
 
 class Werkzeuge(unittest.TestCase):
     def test_werkzeuge_nehmen_das_schreibziel(self):
-        """Mutationstest gegen Rückfall: Kein Werkzeug darf das Ziel wieder selbst aus ROOT bilden."""
-        ziel = zs.schreibziel()
+        """Rückfallschutz: Kein Werkzeug darf das Ziel wieder selbst aus ROOT bilden."""
         import gesamtfassung
         import gesetze_gliederung
         import rechtsprechung
+        import saetze
         import zitate
-        self.assertEqual(gesamtfassung.CACHE, ziel)
-        self.assertEqual(zitate.CACHE, ziel)
-        self.assertEqual(gesetze_gliederung.CACHE, ziel / "gesetze")
-        self.assertEqual(rechtsprechung.EIGEN, ziel / "judikatur")
+        alt = os.environ.get("RIS_CACHE_SCHREIBEN")
+        with tempfile.TemporaryDirectory() as t:
+            ziel = Path(t).resolve() / "ziel"
+            os.environ["RIS_CACHE_SCHREIBEN"] = str(ziel)
+            try:
+                for m in (gesamtfassung, gesetze_gliederung, rechtsprechung, zitate):
+                    importlib.reload(m)
+                self.assertEqual(gesamtfassung.CACHE, ziel)
+                self.assertEqual(zitate.CACHE, ziel)
+                self.assertEqual(gesetze_gliederung.CACHE, ziel / "gesetze")
+                self.assertEqual(rechtsprechung.EIGEN, ziel / "judikatur")
+                self.assertIn(ziel, zs.leseverzeichnisse())
+            finally:
+                if alt is None:
+                    os.environ.pop("RIS_CACHE_SCHREIBEN", None)
+                else:
+                    os.environ["RIS_CACHE_SCHREIBEN"] = alt
+                for m in (gesamtfassung, gesetze_gliederung, rechtsprechung, zitate):
+                    importlib.reload(m)
         quelle = (ROOT / "tools" / "saetze.py").read_text(encoding="utf-8")
         holen = quelle[quelle.index("def holen("):]
         holen = holen[:holen.index("\ndef ", 1)]
         self.assertIn("zwischenspeicher.schreibziel()", holen)
-        self.assertNotIn('ROOT / ".ris-cache"', holen)
-        # Im Haupt-Checkout (und in der CI) fallen Schreibziel und ROOT/.ris-cache zusammen; deshalb auch am Quelltext.
-        for name in ("gesamtfassung", "zitate", "gesetze_gliederung", "rechtsprechung"):
-            with self.subTest(name=name):
-                self.assertNotIn('ROOT / ".ris-cache"', (ROOT / "tools" / f"{name}.py").read_text(encoding="utf-8"))
+        self.assertNotIn(".ris-cache", holen.split('"""')[2])
 
 
 if __name__ == "__main__":

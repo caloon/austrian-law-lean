@@ -404,8 +404,9 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
     Bei Zeitüberschreitung, Netzfehler oder HTTP 429/5xx wird nach `wartezeiten` erneut versucht (nie schneller);
     sonst oder danach `LadeFehler`. Die Abfragegrenze bricht mit `SystemExit` ab."""
     pfad = cache_pfad(nr, datum, land)
-    if cache and pfad.exists():
-        return pfad.read_text(encoding="utf-8"), True
+    vorhanden = (pfad if pfad.exists() else zwischenspeicher.finde(pfad.name)) if cache else None  # auch der des Worktrees
+    if vorhanden is not None:
+        return vorhanden.read_text(encoding="utf-8"), True
     url = gesamt_url(nr, datum, land)
     letzter = ""
     for versuch in range(wiederholungen + 1):
@@ -707,8 +708,8 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
                 continue
             geaendert += 1
             ausgabe(f"GEÄNDERT: {name} ({n['dokumentnummer']}, Hash vom {n.get('hash_stand', '?')}): {n['hash']} -> {norm_hash(b)}")
-            alt = cache_pfad(nr, n.get("hash_stand", ""), land)
-            if alt.exists():
+            alt = zwischenspeicher.finde(cache_pfad(nr, n.get("hash_stand", ""), land).name)
+            if alt is not None:
                 ab = bestimmung_zu_norm(n["art"], n["nummer"], zerlegen(alt.read_text(encoding="utf-8")))
                 if ab is not None:
                     for z in difflib.unified_diff(norm_text(ab).split(" "), norm_text(b).split(" "), "alt", "neu", lineterm="", n=3):

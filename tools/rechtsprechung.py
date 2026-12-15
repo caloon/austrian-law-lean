@@ -31,9 +31,8 @@ EIGEN = zwischenspeicher.schreibziel() / "judikatur"  # im Worktree der des Haup
 
 
 def verzeichnisse() -> list[Path]:
-    """Eigener Speicher zuerst (auch wenn es ihn beim Start noch nicht gab: `saetze.cache_verzeichnisse()` merkt sich
-    nur Verzeichnisse, die beim ersten Aufruf schon bestanden; sonst fand ein erster Lauf die eben gespeicherten
-    Rechtssätze nicht und meldete „0 gespeichert“), dann die übrigen Zwischenspeicher."""
+    """Das Schreibziel zuerst (auch wenn es es beim Start noch nicht gab; sonst fand ein erster Lauf die eben
+    gespeicherten Rechtssätze nicht und meldete „0 gespeichert“), dann die übrigen Zwischenspeicher."""
     aus = [EIGEN] if EIGEN.is_dir() else []
     for d in saetze.cache_verzeichnisse():
         v = d / "judikatur"
