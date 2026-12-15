@@ -95,7 +95,8 @@ theorem pflichtzahl_ab_eins_gdw (b : Betrieb) :
   unfold Betrieb.pflichtzahl
   omega
 
-/-- § 9 Abs 2 Satz 1 und 2: Stufen genau an den Grenzen 100 und 400 der Gesamtzahl. -/
+/-- § 9 Abs 2 Satz 1 und 2: Stufen genau an den Grenzen 100 und 400 der Gesamtzahl (entfaltet die Definition
+    `Betrieb.stufe` zu Äquivalenzen; kein Satz über das Gesetz hinaus). -/
 theorem stufe_gdw (b : Betrieb) :
     (b.stufe = .bis99 ↔ b.gesamt ≤ 99) ∧
     (b.stufe = .von100 ↔ 100 ≤ b.gesamt ∧ b.gesamt ≤ 399) ∧
@@ -140,9 +141,9 @@ theorem satz_jahre_steigen (j j' : Nat) (h1 : 2024 ≤ j) (h2 : j < j') (h3 : j'
 example : satzEuro 2024 .bis99 = some 320 ∧ satzEuro 2027 .bis99 = some 356 ∧ 320 < 356 := by
   decide
 
-/-! ## Taxe ohne begünstigte Beschäftigte -/
+/-! ## Taxe ohne beschäftigte behinderte Personen (leere Liste) -/
 
-/-- Betrieb ohne beschäftigte behinderte Personen: Die Monatstaxe ist `100 · Satz · (g / 25)` Cent (alle
+/-- Betrieb ohne beschäftigte behinderte Personen (Hilfssatz: entfaltet die Definitionen für die leere Liste): Die Monatstaxe ist `100 · Satz · (g / 25)` Cent (alle
     Jahre; für Jahre ohne Betrag `none`). -/
 theorem taxe_ohne_behinderte_form (jahr g : Nat) :
     taxeMonatCent jahr ⟨g, []⟩ = (satzEuro jahr (Betrieb.stufe ⟨g, []⟩)).map fun s => 100 * s * (g / 25) := by

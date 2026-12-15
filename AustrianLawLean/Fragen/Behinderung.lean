@@ -45,7 +45,8 @@ open AustrianLawLean.BEinstG.Beschaeftigungspflicht in
     einen weiteren Dienstnehmer ohne Behinderung ein (100 Dienstnehmer). Steigt unsere monatliche Ausgleichstaxe?
     **Antwort:** Ja, und zwar stark: Mit 100 Dienstnehmern gilt die zweite Stufe (485 statt 344 Euro je fehlender
     Person) und die Pflichtzahl steigt von 3 auf 4: 1 032 Euro im Monat gegen 1 940 Euro (§ 1 Abs 1, § 9 Abs 2
-    BEinstG, Verordnung BGBl. II Nr. 280/2025; im Modell für jede Gesamtzahl: `taxe_ohne_behinderte_monoton`). -/
+    BEinstG, Verordnung BGBl. II Nr. 280/2025; im Modell, Jahre 2024 bis 2027, ohne beschäftigte behinderte Personen: die Taxe sinkt bei mehr
+    Dienstnehmern nie, `taxe_ohne_behinderte_monoton`). -/
 theorem frage_taxe_99_auf_100 :
     taxeMonatCent 2026 ⟨99, []⟩ = some 103200 ∧ taxeMonatCent 2026 ⟨100, []⟩ = some 194000 := by
   decide
