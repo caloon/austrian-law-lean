@@ -277,7 +277,9 @@ theorem sonderbericht_taeter_und_reue :
                                            entscheidungstraeger := false } = .nichtErfuellt ∧
     darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung, sonderberichtNichtErstattet := .ja } true false =
       .strafbar (Rahmen.bis' 24) ∧
-    darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung } true false = .strafaufgehoben (Rahmen.bis' 24) := by
+    darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung } true false = .strafaufgehoben (Rahmen.bis' 24) ∧
+    darstellungMitReue { beispielDarstellung with gelegenheit := .keine, sonderberichtNichtErstattet := .ja } true false =
+      .strafbar (Rahmen.bis' 24) := by
   decide
 
 /-! ## § 163b: Unvertretbare Berichte von Prüfern -/
