@@ -1883,7 +1883,6 @@ import AustrianLawLean.ABGB.ErwachsenenvertretungGrundsaetze
 import AustrianLawLean.ABGB.ErwachsenenvertreterPflichten
 import AustrianLawLean.ABGB.ErwachsenenvertretungBestellung
 import AustrianLawLean.ABGB.ErwachsenenvertreterEntschaedigung
-import AustrianLawLean.ABGB.Kuratel
 import AustrianLawLean.ABGB.Veraeusserungsverbot
 import AustrianLawLean.ABGB.RedlichkeitBesitzer
 import AustrianLawLean.ABGB.EigentumsklageBeweis
@@ -1931,3 +1930,13 @@ import AustrianLawLean.ABGB.TeilungDienstbarkeitUrkunden
 import AustrianLawLean.ABGB.GrenzverfahrenGrenzzeichen
 import AustrianLawLean.ABGB.ScheidewandGrenzeinrichtung
 import AustrianLawLean.ABGB.NovellenartikelUebergang
+import AustrianLawLean.ABGB.ErbfolgeAufhebungAusfall
+import AustrianLawLean.ABGB.ErbfolgeVerwandtschaftVermaechtnis
+import AustrianLawLean.ABGB.ErbrechtUnterhalt
+import AustrianLawLean.ABGB.PflichtteilEnterbungVermutung
+import AustrianLawLean.ABGB.PflichtteilErfuellungDeckung
+import AustrianLawLean.ABGB.PflichtteilFaelligkeitStundung
+import AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
+import AustrianLawLean.ABGB.ErbantrittBindungInventar
+import AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
+import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung

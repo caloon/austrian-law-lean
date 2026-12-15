@@ -82,5 +82,64 @@ pruefe(m.status == "ueberlebt", "kein Fehler: überlebt")
 mutiere.auswerten(m, [-1], d)
 pruefe(m.status == "ungueltig", "Abbruch ohne Zeile: ungültig")
 
+# Paket 28 (Pilot): Datumskonstanten, vertauschte Argumente, Tausch gleich getypter Funktionen, Listen, Definitionen
+# durch Fallunterscheidung ohne `:=`. Vorher hatten solche Definitionen keinen einzigen Mutanten.
+SRC28 = '''namespace Probe
+
+def Datum.lt (a b : Datum) : Bool := a.jahr < b.jahr
+def Datum.le (a b : Datum) : Bool := a.jahr ≤ b.jahr
+
+def inkrafttreten : Datum := ⟨1984, 7, 1⟩
+
+def nach (d : Datum) : Bool := Datum.lt inkrafttreten d
+
+def paragraphen : List Nat := [27, 28, 29]
+
+def fristbeginn : Nat → Bool
+  | 0 => true
+  | n + 1 => n + 2 > 3
+
+theorem t : nach ⟨1985, 1, 1⟩ = true := rfl
+
+end Probe
+'''
+ms = mutiere.mutanten(SRC28)
+neu_von = lambda dekl, art: {m.neu.strip() for m in ms if m.dekl == dekl and m.art == art}  # noqa: E731
+pruefe(neu_von("inkrafttreten", "datum-1") == {"def inkrafttreten : Datum := ⟨1984, 6, 30⟩", "def inkrafttreten : Datum := ⟨1983, 7, 1⟩"},
+       f"Datum −1 Tag / −1 Jahr: {neu_von('inkrafttreten', 'datum-1')}")
+pruefe("def inkrafttreten : Datum := ⟨1984, 7, 2⟩" in neu_von("inkrafttreten", "datum+1"), "Datum +1 Tag")
+pruefe(not any(m.dekl == "inkrafttreten" and m.art.startswith("zahl") for m in ms), "Datum nicht als einzelne Zahlen")
+pruefe("def nach (d : Datum) : Bool := Datum.lt d inkrafttreten" in neu_von("nach", "argumente"), "Argumente tauschen")
+pruefe("def nach (d : Datum) : Bool := Datum.le inkrafttreten d" in neu_von("nach", "funktion"), "Datum.lt → Datum.le")
+pruefe(neu_von("paragraphen", "liste") == {"def paragraphen : List Nat := [28, 29]", "def paragraphen : List Nat := [27, 28]"},
+       f"Liste: {neu_von('paragraphen', 'liste')}")
+f = [m for m in ms if m.dekl == "fristbeginn"]
+pruefe(any(m.neu.strip() == "| 0 => false" for m in f) and any(m.neu.strip() == "| n + 1 => n + 2 ≥ 3" for m in f),
+       f"Fallunterscheidung ohne := wird mutiert: {[m.neu.strip() for m in f]}")
+pruefe(all(m.alt.split("=>")[0] == m.neu.split("=>")[0] for m in f), "Muster der Fallunterscheidung bleiben")
+pruefe(not any(m.dekl == "t" for m in ms), "Sätze bleiben unverändert")
+
+# Musterfälle (Rückmeldung StGB Paket 2): Vorgabe `muster*`/`beispiel*` nicht mutieren, `--def` geht vor
+SRCM = SRC.replace("end Probe", "def musterFall : Nat := 7\n\ndef beispielTag : Bool := true\n\nend Probe")
+ms = mutiere.mutanten(SRCM, ohne=mutiere.OHNE_STANDARD)
+pruefe(not any(m.dekl in ("musterFall", "beispielTag") for m in ms), "Musterfälle ausgenommen")
+pruefe(any(m.dekl == "musterFall" for m in mutiere.mutanten(SRCM)), "ohne Ausnahme: Musterfall mutiert")
+pruefe(any(m.dekl == "musterFall" for m in mutiere.mutanten(SRCM, nur={"musterFall"}, ohne=mutiere.OHNE_STANDARD)),
+       "--def geht vor --ohne")
+
+# Rückmeldung StGB Paket 3/5: qualifizierte Wertung, Methoden und/oder, `|>` kein Vergleich, * und /
+SRC5 = """namespace P
+def w : Wertung := Wertung.offen
+def f (a b : Nat) : Nat := a * b / 100
+def k (c : Nat) : Wertung :=
+  wertung (c ≥ 3) |>.oder .nein
+end P
+"""
+n5 = {(m.dekl, m.neu.strip()) for m in mutiere.mutanten(SRC5)}
+pruefe(("w", "def w : Wertung := Wertung.ja") in n5, "Wertung.offen → Wertung.ja")
+pruefe(("f", "def f (a b : Nat) : Nat := a / b / 100") in n5, "* → /")
+pruefe(("k", "wertung (c ≥ 3) |>.und .nein") in n5, ".oder → .und")
+pruefe(not any("|≥" in x for _, x in n5), f"`|>` ist kein Vergleich: {n5}")
+
 print("OK: mutiere" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

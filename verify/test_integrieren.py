@@ -73,7 +73,7 @@ def lauf(reihenfolge: list[str]) -> tuple:
         repo = d / "repo"
         sh(ROOT, "git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(repo))
         sh(repo, "git", "checkout", "-q", "-b", "main", "HEAD")
-        for f in ("tools/integrieren.py", "tools/grundrechte_karte.py"):
+        for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py"):
             shutil.copy(ROOT / f, repo / f)
         sh(repo, "git", "config", "user.email", "test@example.invalid")
         sh(repo, "git", "config", "user.name", "Test")
@@ -118,6 +118,71 @@ def lauf(reihenfolge: list[str]) -> tuple:
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
+
+def gleich_bezeichnet() -> None:
+    """Paket 28: ABGB „Art. 10“ gibt es zweimal (BGBl. Nr. 566/1983 und 136/1983). Eine Übergabe mit dem zweiten darf ihn
+    nicht als ältere Fassung des ersten falten; ein früher so gefalteter Eintrag wird wieder eigenständig."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import integrieren
+    import saetze
+    fix = ROOT / "verify" / "fixtures" / "stellen"
+    alt_cache, alt_root = saetze.cache_verzeichnisse, integrieren.ROOT
+    saetze.cache_verzeichnisse = lambda: [fix]   # Gesamtfassungs-Ausschnitt mit Art. 10 zweimal
+    saetze._GF_INDEX.clear()
+    d = Path(tempfile.mkdtemp(prefix="integrieren-art-"))
+    try:
+        integrieren.ROOT = d
+        (d / "AustrianLawLean" / "ABGB").mkdir(parents=True)
+        (d / "AustrianLawLean" / "ABGB" / "Uebergang1983.lean").write_text("-- NOR12160107\n", encoding="utf-8")
+        e = lambda nor, **k: {"kurz": "ABGB", "gesetzesnummer": "10001622", "art": "Art.", "nummer": "10",  # noqa: E731
+                              "dokumentnummer": nor, **k}
+        # gefaltet wie in Paket 28 (vor der Korrektur): NOR12160107 als „historisch“ zu NOR12160106
+        s = {"normen": [e("NOR12160106", dateien=["AustrianLawLean/ABGB/Uebergang1983.lean"], historisch=["NOR12160107"])]}
+        (d / "stand.json").write_text(json.dumps(s), encoding="utf-8")
+        integrieren.entfalten()
+        n = json.loads((d / "stand.json").read_text(encoding="utf-8"))["normen"]
+        pruefe(sorted(x["dokumentnummer"] for x in n) == ["NOR12160106", "NOR12160107"] and "historisch" not in n[0],
+               f"--entfalten: {n}")
+        pruefe(n[1].get("dateien") == ["AustrianLawLean/ABGB/Uebergang1983.lean"], f"--entfalten Dateien: {n[1]}")
+        # Übergabe mit beiden Artikeln in ein stand.json, das nur den ersten kennt: kein Falten
+        (d / "stand.json").write_text(json.dumps({"normen": [e("NOR12160106", dateien=["a.lean"])]}), encoding="utf-8")
+        integrieren.stand_mergen({"normen": [e("NOR12160107", dateien=["b.lean"], hash="sha256:" + "1" * 64)]})
+        n = json.loads((d / "stand.json").read_text(encoding="utf-8"))["normen"]
+        pruefe(len(n) == 2 and n[0]["dateien"] == ["a.lean"] and "hash" not in n[0] and n[1]["dateien"] == ["b.lean"],
+               f"Übergabe faltet nicht: {n}")
+        # gleiche Bezeichnung, aber eindeutig im Gesetz (Art. 10 § 1): neue Dokumentnummer ist eine neue Fassung
+        (d / "stand.json").write_text(json.dumps({"normen": [{**e("NOR40000001"), "art": "Art. 10 §", "nummer": "1"}]}),
+                                      encoding="utf-8")
+        integrieren.stand_mergen({"normen": [{**e("NOR40079126", dateien=["c.lean"]), "art": "Art. 10 §", "nummer": "1"}]})
+        n = json.loads((d / "stand.json").read_text(encoding="utf-8"))["normen"]
+        pruefe(len(n) == 1 and n[0]["dateien"] == ["c.lean"], f"eindeutige Bezeichnung wird weiter zusammengeführt: {n}")
+        # --eintraege: Einträge aus der Fassung-Zeile anlegen (Rückmeldung StGB: --hash-nachtragen legt keine an)
+        (d / "stand.json").write_text(json.dumps({"normen": [{"kurz": "StGB", "gesetzesnummer": "10002296", "art": "§",
+                                                              "nummer": "43", "dokumentnummer": "NOR40217845"}]}),
+                                      encoding="utf-8")
+        (d / "AustrianLawLean" / "StGB").mkdir()
+        (d / "AustrianLawLean" / "StGB" / "Weisungen.lean").write_text(
+            "/-!\n# W\n\nFassung: RIS, CC BY 4.0, StGB (Gesetzesnummer `10002296`): § 43 (`NOR40217845`), § 51 (`NOR40250135`),"
+            "\n§ 52a (`NOR40235980`).\n\n-/\n", encoding="utf-8")
+        integrieren.eintraege(["AustrianLawLean/StGB/Weisungen.lean"])
+        integrieren.eintraege(["AustrianLawLean/StGB/Weisungen.lean"])   # idempotent
+        n = json.loads((d / "stand.json").read_text(encoding="utf-8"))["normen"]
+        pruefe([(x["nummer"], x["dokumentnummer"], x.get("dateien")) for x in n]
+               == [("43", "NOR40217845", ["AustrianLawLean/StGB/Weisungen.lean"]),
+                   ("51", "NOR40250135", ["AustrianLawLean/StGB/Weisungen.lean"]),
+                   ("52a", "NOR40235980", ["AustrianLawLean/StGB/Weisungen.lean"])], f"--eintraege: {n}")
+    finally:
+        integrieren.ROOT, saetze.cache_verzeichnisse = alt_root, alt_cache
+        saetze._GF_INDEX.clear()
+        shutil.rmtree(d, ignore_errors=True)
+    for arg in ("--help", "-h"):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "integrieren.py"), arg], capture_output=True, text=True)
+        pruefe(r.returncode == 0 and "Traceback" not in r.stderr and "--nach-merge" in r.stdout, f"{arg}: {r.stderr[-300:]}")
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "integrieren.py"), "--gibtsnicht"], capture_output=True, text=True)
+    pruefe(r.returncode == 2 and "Traceback" not in r.stderr, f"unbekannte Option: {r.returncode} {r.stderr[-300:]}")
+
+
+gleich_bezeichnet()
 
 a = lauf(["9001", "9002"])
 b = lauf(["9002", "9001"])
