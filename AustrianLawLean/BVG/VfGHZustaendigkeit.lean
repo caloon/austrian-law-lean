@@ -566,7 +566,11 @@ theorem z4_lesarten :
     antragsberechtigt138b .z4 (.mitgliederNationalrat 46) = .offen ∧
     antragsberechtigt138b .z3 (.mitgliederAusschuss 3 11) = .ja ∧ antragsberechtigt138b .z3 (.mitgliederAusschuss 2 11) = .nein ∧
     antragsberechtigt138b .z5 (.mitgliederAusschuss 3 11) = .ja ∧ antragsberechtigt138b .z5 (.mitgliederAusschuss 2 11) = .nein ∧
-    antragsberechtigt138b .z3 (.mitgliederNationalrat 183) = .offen ∧ antragsberechtigt138b .z5 (.mitgliederNationalrat 183) = .offen := by
+    antragsberechtigt138b .z3 (.mitgliederNationalrat 183) = .offen ∧ antragsberechtigt138b .z5 (.mitgliederNationalrat 183) = .offen ∧
+    -- genau ein Viertel reicht, knapp darunter nicht (je Ziffer)
+    antragsberechtigt138b .z3 (.mitgliederAusschuss 4 16) = .ja ∧ antragsberechtigt138b .z3 (.mitgliederAusschuss 3 16) = .nein ∧
+    antragsberechtigt138b .z4 (.mitgliederAusschuss 4 16) = .ja ∧ antragsberechtigt138b .z4 (.mitgliederAusschuss 3 16) = .nein ∧
+    antragsberechtigt138b .z5 (.mitgliederAusschuss 4 16) = .ja ∧ antragsberechtigt138b .z5 (.mitgliederAusschuss 3 16) = .nein := by
   decide
 
 /-- Wessen Verhalten wird mit der Beschwerde nach Z 7 angegriffen? -/
