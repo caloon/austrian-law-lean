@@ -136,13 +136,21 @@ class TestRisTools(unittest.TestCase):
 
         self.assertIn("stand", cfg)
         self.assertIn("normen", cfg)
-        gesehen = set()
+        gesehen: dict[tuple, set[str]] = {}
         nor_re = re.compile(r"^(NOR|L[A-Z]{2})[0-9]{5,}$")
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import saetze  # noqa: E402
         for n in cfg["normen"]:
             self.assertRegex(n["dokumentnummer"], nor_re, f"Ungültige Dokumentnummer: {n}")
             schluessel = (n.get("land"), n["gesetzesnummer"], n["art"], n["nummer"])
-            self.assertNotIn(schluessel, gesehen, f"Doppelter Eintrag in stand.json: {schluessel}")
-            gesehen.add(schluessel)
+            if schluessel in gesehen:
+                # gleiche Bezeichnung zweimal nur bei Artikeln verschiedener Änderungsgesetze (ABGB „Art. 10“, „Art. 18 § 3“; AGENTS.md 3d):
+                # Bund, Artikel, andere Dokumentnummer, und wenn die Gesamtfassung offline vorliegt, hat sie die Bezeichnung mehrmals
+                gf_n = sum(1 for b, _ in saetze.gf_bloecke(n["gesetzesnummer"]) if b == saetze.norm_pid(n))
+                erlaubt = (not n.get("land") and n["art"].startswith("Art") and n["dokumentnummer"] not in gesehen[schluessel]
+                           and (gf_n > 1 or saetze._gf(n["gesetzesnummer"]) is None))
+                self.assertTrue(erlaubt, f"Doppelter Eintrag in stand.json: {schluessel}")
+            gesehen.setdefault(schluessel, set()).add(n["dokumentnummer"])
             for df in n.get("dateien", []):
                 voll = os.path.join(ROOT, df)
                 self.assertTrue(os.path.isfile(voll), f"Datei aus stand.json fehlt: {df}")
