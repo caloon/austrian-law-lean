@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Lohnzettel und Lohnbescheinigung (§§ 84, 84a EStG 1988)
@@ -56,13 +57,19 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 84 (0 Tre
 ## Befunde
 
 * **Stichtage (`stichtage_beispiele`, `rechtzeitig_grenze`, `vordruck_frueher`):** Ende Februar ist 2027 der 28., 2028 der 29. Februar; am Stichtag selbst ist die Übermittlung noch rechtzeitig, am Tag danach nicht. Auf dem Vordruck gilt ein Monat früher.
-* **Sonderstichtage (`insolvenz_beispiele`, `quartal_beispiele`, `berichtigung_grenze`):** Insolvenz: zweitfolgender Monat, mit Jahreswechsel; Quartal: Ende des Monats nach dem Quartal; Berichtigung: 14 Tage.
-* **Wer ausstellt (`aussteller_beispiele`, `lohnzettel_auch_bei_pauschbesteuerung_und_beschraenkter_pflicht`, `ausfertigung_arbeitnehmer_faelle`):** Der Arbeitgeber für den Arbeitslohn, die auszahlende Stelle für Pflegegeld, Wochengeld und Ähnliches; auch Pauschbesteuerte und beschränkt Steuerpflichtige bekommen einen Lohnzettel; dem Arbeitnehmer nur bei Insolvenz oder auf Verlangen, sonst „nicht geregelt“.
-* **Angaben (`pflichtangaben_beispiele`, `kennung_beispiele`):** Die Angaben hängen von Absetzbeträgen und vom Empfänger der Ausfertigung ab; ohne Sozialversicherungsnummer das Geburtsdatum.
+* **Sonderstichtage (`insolvenz_beispiele`, `quartal_beispiele`, `berichtigung_grenze`, `ausstellung_insolvenz`):** Insolvenz: Übermittlung bis zum zweitfolgenden Monat, mit Jahreswechsel, Ausstellung bis zum Tag der Eröffnung; Quartal: Ende des Monats nach dem Quartal; Berichtigung: 14 Tage.
+* **Wer ausstellt (`aussteller_beispiele`, `lohnzettel_auch_bei_pauschbesteuerung_und_beschraenkter_pflicht`, `ausfertigung_arbeitnehmer_faelle`, `aenderung_der_eintragungen`):** Der Arbeitgeber für den Arbeitslohn, die auszahlende Stelle für Pflegegeld, Wochengeld und Ähnliches; auch Pauschbesteuerte und beschränkt Steuerpflichtige bekommen einen Lohnzettel; dem Arbeitnehmer nur bei Insolvenz oder auf Verlangen, sonst „nicht geregelt“.
+* **Angaben (`pflichtangaben_beispiele`, `kennung_beispiele`, `lohnbescheinigung_alle_angaben`):** Die Angaben hängen von Absetzbeträgen und vom Empfänger der Ausfertigung ab; ohne Sozialversicherungsnummer das Geburtsdatum.
 
 **Annahmen:**
 
-Beträge enthält das Modul nicht. Ob die elektronische Übermittlung unzumutbar ist, ob ein Absetzbetrag „berücksichtigt“ wurde und ob eine Sozialversicherungsnummer vergeben wurde, sind Tatsachen des Aufrufers. Die Stichtage rechnen ohne Verschiebung bei Wochenenden und Feiertagen (der Text von § 84 und § 84a regelt sie nicht). Die Stichtage gelten für das Kalenderjahr `kj`; für „abgelaufene“ Kalenderjahre vergleiche Abs 1 Z 4.
+Beträge enthält das Modul nicht. Ob die elektronische Übermittlung unzumutbar ist, ob ein Absetzbetrag „berücksichtigt“ wurde und ob eine Sozialversicherungsnummer vergeben wurde, sind Tatsachen des Aufrufers. Die Stichtage rechnen ohne Verschiebung bei Wochenenden und Feiertagen (der Text von § 84 und § 84a regelt sie nicht). Die Stichtage gelten für das Kalenderjahr, das der Aufrufer als Zahl übergibt; für „abgelaufene“ Kalenderjahre vergleiche Abs 1 Z 4.
+
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 96 Mutanten, 93 gültig, 91 getötet, 2 überlebt, 3 ungültig; Sätze ohne brechenden Mutanten: keine; Definitionen ohne gültigen Mutanten: `monatsende` (alle Mutanten sind ungültig).
+Überlebende Mutanten und ihre Behandlung:
+* `stichtagQuartal` (Tag 1 zu 2 oder 0 im Datum der Basis): gleichwertig, `monatsendeNach` verwendet den Tag nicht.
 
 ## Nicht modelliert
 
@@ -72,7 +79,6 @@ Beträge enthält das Modul nicht. Ob die elektronische Übermittlung unzumutbar
 * @nicht-modelliert p84/abs1/z5: Verordnungsermächtigung für Inhalt und Verfahren der elektronischen Übermittlung, keine Rechenregel
 * @nicht-modelliert p84/abs3/satz1: Verweis: der Lohnzettel wird aus dem Lohnkonto (§ 76) ausgeschrieben; das Lohnkonto steht in `LohnkontoEinbehaltung`
 * @nicht-modelliert p84/abs3/satz3: Rechtsfolge nach der Bundesabgabenordnung (rückwirkendes Ereignis, § 295a BAO), die nicht Teil des Modells ist
-* @nicht-modelliert p84/abs6: Verbot für den Arbeitnehmer, Eintragungen des Arbeitgebers zu ändern; ohne Zahl, Frist oder Ausnahme
 
 
 Keine Rechtsauskunft. Siehe README.
@@ -81,6 +87,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EStG.Lohnzettel
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Stichtage -/
 
@@ -113,10 +120,14 @@ def stichtag (art : Uebermittlung) (kj : Nat) : Datum :=
 def rechtzeitig (stichtag uebermittelt : Datum) : Bool := Datum.le uebermittelt stichtag
 
 /-- Bei Eröffnung eines Insolvenzverfahrens über das Vermögen des Arbeitgebers: Übermittlung bis zum Ende
-    des zweitfolgenden Monats nach dem Monat der Eröffnung, ausgestellt wird er bis zum Tag der Eröffnung
-    (`eroeffnung` ist dieser Tag; er ist der letzte Tag der Ausstellung).
-    @key p84/abs1/z3/satz1, p84/abs1/z3/satz2 -/
+    des zweitfolgenden Monats nach dem Monat der Eröffnung (`eroeffnung` ist der Tag der Eröffnung).
+    @key p84/abs1/z3/satz1 -/
 def stichtagInsolvenz (eroeffnung : Datum) : Datum := monatsendeNach eroeffnung 2
+
+/-- In diesem Fall ist der Lohnzettel bis zum Tag der Eröffnung des Insolvenzverfahrens auszustellen; der Tag
+    der Eröffnung ist der letzte Tag der Ausstellung.
+    @key p84/abs1/z3/satz2 -/
+def ausstellungInsolvenzRechtzeitig (eroeffnung ausgestellt : Datum) : Bool := Datum.le ausgestellt eroeffnung
 
 /-- Ist eine Zahlung oder Rückzahlung (§ 19 Abs 1 Z 2) einem abgelaufenen Kalenderjahr zuzuordnen: Stichtag
     ist das Ende des Kalendermonats, der auf das Quartal der Zahlung folgt.
@@ -157,12 +168,25 @@ def aussteller : Bezugsart → Aussteller
   | .arbeitslohn => .arbeitgeber
   | _ => .auszahlendeStelle
 
-/-- Ein Lohnzettel ist auch auszuschreiben, wenn eine Pauschbesteuerung nach § 69 vorgenommen wurde oder
-    der Arbeitnehmer beschränkt steuerpflichtig ist (§ 70). Ob ohne diese Umstände einer auszustellen ist,
-    entscheidet der Fall des Abs 1 (`imKalenderjahrBeschaeftigt`).
-    @key p84/abs4 -/
-def lohnzettelAuszustellen (imKalenderjahrBeschaeftigt pauschbesteuert beschraenktSteuerpflichtig : Bool) : Bool :=
-  imKalenderjahrBeschaeftigt || pauschbesteuert || beschraenktSteuerpflichtig
+/-- Ein Lohnzettel ist auszustellen: bei Arbeitslohn für im Kalenderjahr beschäftigte Arbeitnehmer (Abs 1 Z 1
+    Satz 1); bei Pflegegeld, Wochengeld, vergleichbaren Bezügen und Kammerzuwendungen durch die auszahlende
+    Stelle (Abs 1 Z 1 Satz 2); auch bei Pauschbesteuerung nach § 69 und für beschränkt Steuerpflichtige
+    (Abs 4). In allen anderen Fällen, auch bei Arbeitslohn ohne Beschäftigung im Kalenderjahr, sagt der Text
+    nichts (`offen`, nicht `nein`).
+    @key p84/abs1/z1/satz2, p84/abs4 -/
+def lohnzettelAuszustellen (b : Bezugsart) (imKalenderjahrBeschaeftigt pauschbesteuert beschraenktSteuerpflichtig : Bool) :
+    Wertung :=
+  if pauschbesteuert || beschraenktSteuerpflichtig then .ja
+  else match b with
+    | .arbeitslohn => if imKalenderjahrBeschaeftigt then .ja else .offen
+    | _ => .ja
+
+/-- @key p84/abs6
+    Dem Arbeitnehmer ist jede Änderung der vom Arbeitgeber vorgenommenen Eintragungen untersagt: eine Änderung
+    durch den Arbeitnehmer ist nicht erlaubt (`nein`); für Änderungen durch andere sagt der Text nichts
+    (`offen`). -/
+def aenderungDerEintragungenErlaubt (durchArbeitnehmer : Bool) : Wertung :=
+  if durchArbeitnehmer then .nein else .offen
 
 /-- Der Lohnzettel für den Arbeitnehmer. -/
 inductive Ausfertigung where
@@ -287,11 +311,24 @@ theorem aussteller_beispiele :
     aussteller .wochengeld = .auszahlendeStelle ∧ aussteller .kammerZuwendung = .auszahlendeStelle := by decide
 
 /-- Pauschbesteuerung oder beschränkte Steuerpflicht verlangt den Lohnzettel auch ohne Beschäftigung im
-    Sinne des Abs 1; ohne alle drei Umstände entsteht keine Pflicht aus Abs 4 (und Abs 1 Z 1 greift nicht). -/
+    Sinne des Abs 1; die auszahlende Stelle stellt ihn bei Pflegegeld und Ähnlichem aus; bei Arbeitslohn ohne
+    Beschäftigung und ohne diese Umstände sagt der Text nichts. -/
 theorem lohnzettel_auch_bei_pauschbesteuerung_und_beschraenkter_pflicht :
-    lohnzettelAuszustellen false true false = true ∧ lohnzettelAuszustellen false false true = true ∧
-    lohnzettelAuszustellen true false false = true ∧ lohnzettelAuszustellen false false false = false := by
+    lohnzettelAuszustellen .arbeitslohn false true false = .ja ∧ lohnzettelAuszustellen .arbeitslohn false false true = .ja ∧
+    lohnzettelAuszustellen .arbeitslohn true false false = .ja ∧ lohnzettelAuszustellen .arbeitslohn false false false = .offen ∧
+    lohnzettelAuszustellen .pflegebedingteGeldleistung false false false = .ja ∧
+    lohnzettelAuszustellen .wochengeld false false false = .ja ∧ lohnzettelAuszustellen .kammerZuwendung false false false = .ja := by
   decide
+
+/-- Abs 6: der Arbeitnehmer darf die Eintragungen nicht ändern; für andere sagt der Text nichts. -/
+theorem aenderung_der_eintragungen :
+    aenderungDerEintragungenErlaubt true = .nein ∧ aenderungDerEintragungenErlaubt false = .offen := by decide
+
+/-- Insolvenz: ausgestellt wird bis zum Tag der Eröffnung (dieser Tag zählt noch), einen Tag später ist es zu spät. -/
+theorem ausstellung_insolvenz :
+    ausstellungInsolvenzRechtzeitig ⟨2026, 11, 15⟩ ⟨2026, 11, 15⟩ = true ∧
+    ausstellungInsolvenzRechtzeitig ⟨2026, 11, 15⟩ ⟨2026, 11, 14⟩ = true ∧
+    ausstellungInsolvenzRechtzeitig ⟨2026, 11, 15⟩ ⟨2026, 11, 16⟩ = false := by decide
 
 /-- Abs 2: Insolvenz oder Verlangen: Pflicht; sonst nicht geregelt (nicht „keine Pflicht“ als Verbot). -/
 theorem ausfertigung_arbeitnehmer_faelle :

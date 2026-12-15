@@ -84,29 +84,36 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 72 (0 Tre
 * § 73 Abs 2 Satz 2: „in zwölf gleichen Teilen“ lässt die Rundung offen; das Modell rundet ab (`monatsteil_zwoelf`).
 * § 73 Abs 3 Satz 4: „der 120 000 S übersteigende Betrag“ ist die Summe der Einkünfte nach § 72 Abs 3 Z 1 und 2 abzüglich 120 000 S; die Summe ist Eingabe.
 * § 74 Abs 5 Satz 3: „nur“ nennt eine notwendige Bedingung; das Modell gibt `offen`, wenn sie erfüllt ist, nie `ja`.
+* § 72 Abs 2 Z 1: Die zweite Alternative („vom Arbeitgeber vor Durchführung eines Jahresausgleichs ein Lohnzettel (§ 84) ausgestellt wurde“) nennt keinen Zeitpunkt im Jahr; das Modell führt dafür ein eigenes Feld (`lohnzettelVorDurchfuehrungAusgestellt`), das vom „nach Ablauf des Kalenderjahres“ des Abs 1 Satz 4 getrennt ist.
+* § 72 Abs 3 Schlussteil Satz 2: „Dies kann entfallen“ räumt ein Ermessen oder eine Befreiung ein; das Modell gibt bei Datenträgeraustausch `offen`.
+* § 74 Abs 1 Satz 1: „nach ihrer Ausschreibung oder vor der erstmaligen Auszahlung“ verbindet zwei Zeitpunkte mit „oder“; das Modell erkennt nur die Vorlage bis zur erstmaligen Auszahlung als gewiss rechtzeitig (`vorlageRechtzeitig`), alles andere bleibt offen.
 * Die Beträge sind Schilling-Beträge; ob und wie der Jahresausgleich heute angewendet wird, sagt der Text nicht.
 
 ## Befunde
 
-* **Zuständigkeit (`arbeitgeber_zustaendig_faelle`, `krankheit_karenz`, `amtswegig_summengrenze`, `amtswegig_z3_z4`, `antrag_und_veranlagung`):** Der Arbeitgeber führt durch, solange keine Störung vorliegt; sonst von Amts wegen (Summe über 120 000 S, Z 3 und 4 ohne Antrag und Veranlagung) oder auf Antrag; bei Veranlagung unterbleibt es.
-* **Fristen und Grenzen (`antragsfrist_grenze`, `festsetzung_grenze`, `gilt_als_antrag_beispiele`):** Der Antrag gilt bis Ende des zweitfolgenden Jahres; 100 S Nachforderung bleiben noch ohne Festsetzung.
-* **Durchführung (`einbeziehen_beispiele`, `siebentel_beispiel`, `unterschiedsbetrag_beispiele`, `monatsteil_zwoelf`, `ausgleich_beispiele`):** Nur laufende Bezüge fließen ein; Kürzungen durch Finanzamt und Arbeitgeber; zwölf Monatsteile; Erstattung oder Vorschreibung, bei mehreren Bezügen begrenzt durch die Summe über 120 000 S.
-* **Lohnsteuerkarte (`vorlage_beispiele`, `austausch_beispiele`):** Keine Vorlage in den Fällen §§ 69, 70, 92; Antrag auf Austausch bis 31. März.
+* **Zuständigkeit (`arbeitgeber_zustaendig_faelle`, `krankheit_karenz`, `amtswegig_summengrenze`, `amtswegig_z3_z4`, `antrag_und_veranlagung`, `antragsgrund_je_ziffer`, `nicht_geregelt_unerreichbar`, `lohnzettel_vor_durchfuehrung`):** Der Arbeitgeber führt durch, solange keine Störung vorliegt; sonst von Amts wegen (Summe über 120 000 S, Z 3 und 4 ohne Antrag und Veranlagung) oder auf Antrag; bei Veranlagung unterbleibt es.
+* **Fristen und Grenzen (`antragsfrist_grenze`, `festsetzung_grenze`, `gilt_als_antrag_beispiele`, `fristende_woertlich`, `belege_frist`, `lohnzettel_abs3`):** Der Antrag gilt bis Ende des zweitfolgenden Jahres; 100 S Nachforderung bleiben noch ohne Festsetzung.
+* **Durchführung (`einbeziehen_beispiele`, `siebentel_beispiel`, `siebentel_rechenbeispiel`, `unterschiedsbetrag_beispiele`, `monatsteil_zwoelf`, `ausgleich_beispiele`):** Nur laufende Bezüge fließen ein; Kürzungen durch Finanzamt und Arbeitgeber; zwölf Monatsteile; Erstattung oder Vorschreibung, bei mehreren Bezügen begrenzt durch die Summe über 120 000 S.
+* **Lohnsteuerkarte (`vorlage_beispiele`, `austausch_beispiele`, `lohnsteuerkarte_zeitpunkte`):** Keine Vorlage in den Fällen §§ 69, 70, 92; Vorlage spätestens vor der erstmaligen Auszahlung gewiss rechtzeitig; Aufbewahrung, solange Arbeitslohn zufließt; Versteuerung nach dem Tod auf Grund der Karte; Antrag auf Austausch bis 31. März.
 
 **Annahmen:**
 
 Alle Beträge in ganzen Schilling, wie im Text; die Lohnsteuer des Lohnsteuertarifs (neu berechnet und einbehalten) ist Eingabe. Die Umstände (Ordnungszahl, Freibeträge, gleichzeitige Arbeitgeber, Antrag, Veranlagung) sind Tatsachen des Aufrufers. Die Zuständigkeit prüft die Reihenfolge Arbeitgeber, Veranlagung, Amts wegen, Antrag.
 
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 174 Mutanten, 171 gültig, 170 getötet, 1 überlebt, 3 ungültig; Sätze ohne brechenden Mutanten: keine; Definitionen ohne Killer: keine.
+Überlebende Mutanten und ihre Behandlung:
+* `zustaendigkeit` (`else .nichtGeregelt` zu `else .arbeitgeber`): gleichwertig, der Zweig ist unerreichbar (`nicht_geregelt_unerreichbar`): Abs 2 Z 1 deckt jeden Fall ohne Zuständigkeit des Arbeitgebers.
+
 ## Nicht modelliert
 
-* @nicht-modelliert p72/abs3/s1: Pflicht der Arbeitgeber zur Übermittlung von Lohnzetteln an das Wohnsitzfinanzamt bis 31. Jänner; die Frist des Lohnzettels steht in `Lohnzettel`, die Verordnungsermächtigung des Satzes 3 hat keine Rechenregel
+* @nicht-modelliert p72/abs3/s1/satz3: Verordnungsermächtigung für den Inhalt der Meldung und das Verfahren des Datenträgeraustausches, keine Rechenregel
 * @nicht-modelliert p72/abs6: Pflicht, auf Anträgen und Erklärungen die Versicherungsnummer anzugeben; Formvorschrift ohne Zahl oder Frist
 * @nicht-modelliert p73/abs3/satz3: Verweis auf § 33 Abs 8 (Gutschrift der Absetzbeträge); die Berechnung der Absetzbeträge steht in `Absetzbetraege`
-* @nicht-modelliert p74/abs1: Pflichten zur Vorlage und Aufbewahrung der Lohnsteuerkarte und der Mitteilung nach § 63 ohne Frist oder Betrag (die Befreiung nach Abs 4 steht in `lohnsteuerkarteVorzulegen`)
 * @nicht-modelliert p74/abs2: Pflichten zur Aushändigung und Rückgabe der Lohnsteuerkarte sowie Verordnungsermächtigung, ohne Frist oder Betrag
 * @nicht-modelliert p74/abs3: Zuständigkeit des Finanzamts der Betriebsstätte, die Übergabe der Lohnsteuerkarte mit Bescheid anzuordnen: Verfahrensvorschrift ohne Zahl oder Frist
 * @nicht-modelliert p74/abs5/satz1: Grundsatz, dass Lohnsteuerkarten nur zu Beginn eines Kalenderjahres ausgetauscht werden; die Frist des Satzes 2 und die Ausnahme des Satzes 3 stehen in `austauschAntragRechtzeitig` und `austauschWaehrendJahr`
-* @nicht-modelliert p74/abs6: Besteuerung von Bezügen nach dem Tod des Arbeitnehmers auf Grund seiner Lohnsteuerkarte, ohne Zahl oder Frist
 
 
 Keine Rechtsauskunft. Siehe README.
@@ -163,6 +170,10 @@ structure Fall where
   /-- Abs 2 Z 4: Der Alleinverdienerabsetzbetrag bei mindestens einem Kind oder der Alleinerzieherabsetzbetrag
       ist gutzuschreiben (§ 33 Abs 8). -/
   absetzbetragGutzuschreiben : Bool
+  /-- Abs 2 Z 1 zweite Alternative: Der Arbeitgeber hat vor Durchführung eines Jahresausgleichs einen Lohnzettel
+      (§ 84) ausgestellt (etwa bei Beendigung im Lauf des Jahres; anders als Abs 1 Satz 4 nicht „nach Ablauf
+      des Kalenderjahres“). -/
+  lohnzettelVorDurchfuehrungAusgestellt : Bool
 
 /-- @key p72/abs1/satz1, p72/abs1/satz2, p72/abs1/satz3, p72/abs1/satz4
     Der Arbeitgeber führt den Jahresausgleich ohne Antrag durch, wenn der Arbeitnehmer ständig nur von ihm
@@ -173,6 +184,29 @@ structure Fall where
 def arbeitgeberZustaendig (f : Fall) : Bool :=
   !f.lohnzettelNachAblaufAusgestellt && f.lohnsteuerkarteOhneOrdnungszahl && !f.freibetraegeNach63 &&
     (f.nurDieserArbeitgeber || (f.krankheitOderKarenzOhneLohn && !f.bezuegeNach69Abs2Und3))
+
+/-- @key p72/abs1/satz2
+    Beiträge für die freiwillige Mitgliedschaft bei Berufsverbänden (bei Einkünften, die den Anspruch auf den
+    Pensionistenabsetzbetrag begründen) und Beiträge an Kirchen und Religionsgesellschaften sind beim
+    Jahresausgleich des Arbeitgebers zu berücksichtigen, wenn ihm die Belege bis 31. Jänner des Folgejahres
+    vorgelegt werden (`kalenderjahr` ist das Jahr des Jahresausgleichs). Später vorgelegt: der Text sagt
+    nichts (`offen`). -/
+def beitraegeZuBeruecksichtigen (kalenderjahr : Nat) (belegeVorgelegt : Datum) : Wertung :=
+  if Datum.le belegeVorgelegt ⟨kalenderjahr + 1, 1, 31⟩ then .ja else .offen
+
+/-- @key p72/abs3/s1/satz1, p72/abs3/s1/satz2
+    Die Arbeitgeber übermitteln dem Wohnsitzfinanzamt ohne Aufforderung bis 31. Jänner des folgenden
+    Kalenderjahres die Lohnzettel jener Arbeitnehmer, die keine oder eine Lohnsteuerkarte mit Ordnungszahl
+    vorgelegt haben (Satz 1); die Übermittlung kann entfallen, wenn die Daten im Wege eines
+    Datenträgeraustausches übermittelt werden (Satz 2; „kann“: dann `offen`). Für andere Arbeitnehmer sagt die
+    Bestimmung nichts (`offen`). -/
+def lohnzettelAnWohnsitzfinanzamt (karteOhneOderMitOrdnungszahl datentraegeraustausch : Bool) : Wertung :=
+  if !karteOhneOderMitOrdnungszahl || datentraegeraustausch then .offen else .ja
+
+/-- @key p72/abs3/s1/satz1
+    Die Frist zur Übermittlung nach Abs 3: 31. Jänner des Folgejahres (der Tag selbst ist noch rechtzeitig). -/
+def lohnzettelFristAbs3 (kalenderjahr : Nat) (uebermittelt : Datum) : Bool :=
+  Datum.le uebermittelt ⟨kalenderjahr + 1, 1, 31⟩
 
 /-- @key p72/abs3/satz1, p72/abs3/z1/satz1, p72/abs3/z1/satz2, p72/abs3/z2, p72/abs3/z3, p72/abs3/z4
     Das Wohnsitzfinanzamt führt den Jahresausgleich von Amts wegen durch (die vier Ziffern lesen wir als
@@ -187,10 +221,10 @@ def amtswegig (f : Fall) : Bool :=
 
 /-- @key p72/abs2/satz1, p72/abs2/z1, p72/abs2/z2, p72/abs2/z3, p72/abs2/z4
     Liegen die Voraussetzungen von Amts wegen nicht vor, führt das Finanzamt auf Antrag durch, wenn eine der
-    vier Ziffern zutrifft (Z 1: die Zuständigkeit des Arbeitgebers fehlt oder er hat vorher einen Lohnzettel
-    ausgestellt). -/
+    vier Ziffern zutrifft (Z 1: die Zuständigkeit des Arbeitgebers fehlt oder er hat vor Durchführung eines Jahresausgleichs einen
+    Lohnzettel ausgestellt, unabhängig vom Zeitpunkt im Jahr). -/
 def antragsgrund (f : Fall) : Bool :=
-  !arbeitgeberZustaendig f || f.absetzbetragNichtFristgerechtOderUnterhalt || f.freibetragsbescheidOderAbzuege ||
+  !arbeitgeberZustaendig f || f.lohnzettelVorDurchfuehrungAusgestellt || f.absetzbetragNichtFristgerechtOderUnterhalt || f.freibetragsbescheidOderAbzuege ||
     f.absetzbetragGutzuschreiben
 
 /-- Wer den Jahresausgleich durchführt. -/
@@ -334,10 +368,36 @@ def ausgleich (einbehaltenSchilling neuSchilling : Nat) (summeMehrere : Option N
 
 /-! ## Lohnsteuerkarte (§ 74) -/
 
-/-- @key p74/abs4
-    In den Fällen der §§ 69, 70 und 92 ist vom Arbeitnehmer keine Lohnsteuerkarte vorzulegen; sonst hat er sie
-    vorzulegen (Abs 1 Satz 1). -/
-def lohnsteuerkarteVorzulegen (fall69 fall70 fall92 : Bool) : Bool := !(fall69 || fall70 || fall92)
+/-- @key p74/abs1/satz1, p74/abs4
+    In den Fällen der §§ 69, 70 und 92 ist vom Arbeitnehmer keine Lohnsteuerkarte vorzulegen (`nein`); sonst
+    hat er sie dem Arbeitgeber vorzulegen (Abs 1 Satz 1: `ja`). -/
+def lohnsteuerkarteVorzulegen (fall69 fall70 fall92 : Bool) : Wertung :=
+  if fall69 || fall70 || fall92 then .nein else .ja
+
+/-- @key p74/abs1/satz1
+    Zeitpunkt der Vorlage: „nach ihrer Ausschreibung oder vor der erstmaligen Auszahlung von Arbeitslohn“. Wird
+    sie spätestens vor der erstmaligen Auszahlung vorgelegt, ist das gewiss rechtzeitig (`ja`); später
+    vorgelegt entscheidet die andere Alternative („nach ihrer Ausschreibung“), deren Auslegung offen ist
+    (`offen`). -/
+def vorlageRechtzeitig (erstauszahlung vorgelegt : Datum) : Wertung :=
+  if Datum.le vorgelegt erstauszahlung then .ja else .offen
+
+/-- @key p74/abs1/satz2
+    Der Arbeitgeber hat die Lohnsteuerkarte und die Mitteilung aufzubewahren, solange dem Arbeitnehmer
+    Arbeitslohn zufließt (`ja`); danach sagt der Text nichts (`offen`). -/
+def aufbewahrenErforderlich (arbeitslohnFliesstZu : Bool) : Wertung := if arbeitslohnFliesstZu then .ja else .offen
+
+/-- @key p74/abs6/satz1
+    Wird nach einem verstorbenen Arbeitnehmer an dessen Rechtsnachfolger kein laufender Arbeitslohn bezahlt, ist
+    die Versteuerung der Bezüge auf Grund der vorliegenden Lohnsteuerkarte vorzunehmen (`ja`); sonst sagt die
+    Bestimmung nichts (`offen`). -/
+def versteuerungNachTodAufKarte (laufenderLohnAnRechtsnachfolger : Bool) : Wertung :=
+  if laufenderLohnAnRechtsnachfolger then .offen else .ja
+
+/-- @key p74/abs6/satz2
+    Soweit solche Bezüge in den Jahresausgleich einzubeziehen sind, sind sie beim Jahresausgleich des
+    verstorbenen Arbeitnehmers zu berücksichtigen (`ja`); sonst sagt der Text nichts (`offen`). -/
+def beiJahresausgleichDesVerstorbenen (einzubeziehen : Bool) : Wertung := if einzubeziehen then .ja else .offen
 
 /-- @key p74/abs5/satz2
     Der Antrag auf Austausch zu Beginn des Kalenderjahres ist bis 31. März dieses Kalenderjahres zu stellen. -/
@@ -360,7 +420,8 @@ def leererFall : Fall :=
     veranlagt := false, gleichzeitigMehrere := false, summeEinkuenfteSchilling := 0,
     freibetragsbescheidNichtInHoehe := false, absetzbetragZuUnrecht := false, antragGestellt := false,
     veranlagungDurchzufuehren := false, absetzbetragNichtFristgerechtOderUnterhalt := false,
-    freibetragsbescheidOderAbzuege := false, absetzbetragGutzuschreiben := false }
+    freibetragsbescheidOderAbzuege := false, absetzbetragGutzuschreiben := false,
+    lohnzettelVorDurchfuehrungAusgestellt := false }
 
 /-- Muster: ein einziger Arbeitgeber, Karte ohne Ordnungszahl. -/
 def einArbeitgeber : Fall :=
@@ -452,8 +513,8 @@ theorem ausgleich_beispiele :
 
 /-- Lohnsteuerkarte: in den Fällen §§ 69, 70, 92 keine Vorlage. -/
 theorem vorlage_beispiele :
-    lohnsteuerkarteVorzulegen false false false = true ∧ lohnsteuerkarteVorzulegen true false false = false ∧
-    lohnsteuerkarteVorzulegen false true false = false ∧ lohnsteuerkarteVorzulegen false false true = false := by decide
+    lohnsteuerkarteVorzulegen false false false = .ja ∧ lohnsteuerkarteVorzulegen true false false = .nein ∧
+    lohnsteuerkarteVorzulegen false true false = .nein ∧ lohnsteuerkarteVorzulegen false false true = .nein := by decide
 
 /-- Austausch: bis 31. März beidseitig, nur im selben Kalenderjahr; während des Jahres nur wenn der Lohn nicht
     mehr zufließt. -/
@@ -469,7 +530,8 @@ theorem antragsgrund_je_ziffer :
     antragsgrund { einArbeitgeber with absetzbetragNichtFristgerechtOderUnterhalt := true } = true ∧
     antragsgrund { einArbeitgeber with freibetragsbescheidOderAbzuege := true } = true ∧
     antragsgrund { einArbeitgeber with absetzbetragGutzuschreiben := true } = true ∧
-    antragsgrund { einArbeitgeber with lohnzettelNachAblaufAusgestellt := true } = true := by decide
+    antragsgrund { einArbeitgeber with lohnzettelNachAblaufAusgestellt := true } = true ∧
+    antragsgrund { einArbeitgeber with lohnzettelVorDurchfuehrungAusgestellt := true } = true := by decide
 
 /-- Abs 2 Z 1 deckt jeden Fall, in dem der Arbeitgeber nicht zuständig ist: der Rückfall „nicht geregelt“ des
     Modells tritt nie ein (die Lücke im Text zeigt sich erst in den Eingaben, nicht im Ablauf). -/
@@ -504,6 +566,33 @@ theorem leerer_fall_leer :
     leererFall.freibetragsbescheidNichtInHoehe = false ∧ leererFall.absetzbetragZuUnrecht = false ∧
     leererFall.antragGestellt = false ∧ leererFall.veranlagungDurchzufuehren = false ∧
     leererFall.absetzbetragNichtFristgerechtOderUnterhalt = false ∧ leererFall.freibetragsbescheidOderAbzuege = false ∧
-    leererFall.absetzbetragGutzuschreiben = false := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    leererFall.absetzbetragGutzuschreiben = false ∧ leererFall.lohnzettelVorDurchfuehrungAusgestellt = false :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Abs 2 Z 1 zweite Alternative: ein im Lauf des Jahres ausgestellter Lohnzettel (nicht „nach Ablauf des
+    Kalenderjahres“) lässt den Antrag zu, ohne die Zuständigkeit des Arbeitgebers nach Abs 1 zu ändern. -/
+theorem lohnzettel_vor_durchfuehrung :
+    arbeitgeberZustaendig { einArbeitgeber with lohnzettelVorDurchfuehrungAusgestellt := true } = true ∧
+    zustaendigkeit { einArbeitgeber with lohnzettelVorDurchfuehrungAusgestellt := true } = .arbeitgeber ∧
+    zustaendigkeit { einArbeitgeber with lohnzettelVorDurchfuehrungAusgestellt := true, lohnzettelNachAblaufAusgestellt := true } = .finanzamtAufAntrag := by decide
+
+/-- Abs 1 Satz 2: Belege bis 31. Jänner des Folgejahres beidseitig; später offen. -/
+theorem belege_frist :
+    beitraegeZuBeruecksichtigen 2026 ⟨2027, 1, 31⟩ = .ja ∧ beitraegeZuBeruecksichtigen 2026 ⟨2027, 2, 1⟩ = .offen ∧
+    beitraegeZuBeruecksichtigen 2026 ⟨2026, 12, 31⟩ = .ja ∧ beitraegeZuBeruecksichtigen 2026 ⟨2027, 1, 32⟩ = .offen := by decide
+
+/-- Abs 3 Schlussteil: Lohnzettel bis 31. Jänner; nur für Arbeitnehmer ohne oder mit Ordnungszahl, nicht bei
+    Datenträgeraustausch. -/
+theorem lohnzettel_abs3 :
+    lohnzettelFristAbs3 2026 ⟨2027, 1, 31⟩ = true ∧ lohnzettelFristAbs3 2026 ⟨2027, 1, 32⟩ = false ∧ lohnzettelFristAbs3 2026 ⟨2027, 2, 1⟩ = false ∧
+    lohnzettelAnWohnsitzfinanzamt true false = .ja ∧ lohnzettelAnWohnsitzfinanzamt false false = .offen ∧
+    lohnzettelAnWohnsitzfinanzamt true true = .offen := by decide
+
+/-- § 74 Abs 1: Vorlage vor der erstmaligen Auszahlung; Aufbewahrung; Abs 6 nach dem Tod. -/
+theorem lohnsteuerkarte_zeitpunkte :
+    vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    aufbewahrenErforderlich true = .ja ∧ aufbewahrenErforderlich false = .offen ∧
+    versteuerungNachTodAufKarte false = .ja ∧ versteuerungNachTodAufKarte true = .offen ∧
+    beiJahresausgleichDesVerstorbenen true = .ja ∧ beiJahresausgleichDesVerstorbenen false = .offen := by decide
 
 end AustrianLawLean.EStG.Jahresausgleich

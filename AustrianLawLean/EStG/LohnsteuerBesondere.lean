@@ -80,7 +80,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (0 Tre
 
 ## Befunde
 
-* **Pauschbeträge (`hoechstsaetze`, `lohngrenzen`, `pauschbetrag_voraussetzungen`):** 7,5 % bzw. 15 %; 55 und 220 Euro sind noch erfasst; die Gestattung bleibt offen, solange nichts entscheidet.
+* **Pauschbeträge (`hoechstsaetze`, `lohngrenzen`, `pauschbetrag_voraussetzungen`):** Ohne eine der drei Gruppen des Abs 1 kommt die Gestattung nach dieser Bestimmung nicht in Betracht; 7,5 % bzw. 15 %; 55 und 220 Euro sind noch erfasst; die Gestattung bleibt offen, solange nichts entscheidet.
 * **Besondere Einbehalte (`einbehalt_kranken`, `heeres_lesarten`, `prozentsaetze`, `hundert_euro_grenzen`):** Nur der Teil über der Tagesgrenze trägt den Einbehalt; 100 Euro sind noch ohne Lohnzettel bzw. ohne Einbehalt.
 * **Lohnzettel (`siebentel_beispiele`, `stichtage_beispiele`, `vorlaeufiger_abzug`):** Siebentel bei Abs 2, 3, 5, 7; Stichtag Ende Jänner, bei Insolvenz-Entgelt für ein abgelaufenes Jahr Quartalsfolgemonat.
 * **Beschränkt Steuerpflichtige (`beschraenkt_beide_noetig`, `steuer_beschraenkt`, `werbungskosten_voraussetzungen`, `absetzbetraege_beschraenkt`, `schiffsausnahme_beispiele`):** 20 % der Bezüge, mit Werbungskosten 20 % bis 20 000 Euro und 25 % darüber; Familienbonus Plus und die beiden Absetzbeträge der Z 1 und 2 entfallen.
@@ -89,6 +89,12 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (0 Tre
 **Annahmen:**
 
 Beträge in Cent, die Beträge des § 75 in ganzen Schilling. Prozentsätze werden abgerundet. Ob Verschulden vorliegt (§ 75), ob die Dauer „vorübergehend“ ist (§ 70 Abs 4), und wer die Voraussetzungen der §§ 1 Abs 3 und 98 Abs 1 Z 4 erfüllt, sind Eingaben des Aufrufers. Die Ermittlung der Lohnsteuer nach dem Tarif ist nicht Teil des Moduls.
+
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 162 Mutanten, 155 gültig, 154 getötet, 1 überlebt, 7 ungültig; Sätze ohne brechenden Mutanten: keine; Definitionen ohne Killer: keine.
+Überlebende Mutanten und ihre Behandlung:
+* `heeresBemessungCent` (`ueberschussCent bezuegeCent tage 2000` zu `ueberschussCent bezuegeCent 2000 tage`): gleichwertig, das Produkt aus Tagen und Tagesgrenze ist kommutativ.
 
 ## Nicht modelliert
 
@@ -145,12 +151,14 @@ def lohnUeberGrenze (l : Lohn) : Bool :=
   | .wochenlohn c => 22000 < c
 
 /-- @key p69/abs1/satz1, p69/abs1/strich1, p69/abs1/strich2, p69/abs1/strich3, p69/abs1/s1/satz1
-    Kann der Bundesminister für Finanzen den Pauschbetrag gestatten? Voraussetzung: ununterbrochene
-    Beschäftigung von höchstens einer Woche (sieben Tage) und kein Überschreiten der Lohngrenzen. Fehlt eine
-    Voraussetzung, steht fest, dass die Gestattung nicht auf diese Bestimmung gestützt werden kann (`nein`);
-    sind sie erfüllt, bleibt die Gestattung selbst (Ermessen, Verordnung) offen, nie `ja`. -/
-def pauschbetragMoeglich (beschaeftigungsTage : Nat) (l : Lohn) : Wertung :=
-  if beschaeftigungsTage ≤ 7 && !lohnUeberGrenze l then .offen else .nein
+    Kann der Bundesminister für Finanzen den Pauschbetrag gestatten? Voraussetzung: der Arbeitnehmer gehört zu
+    einer der drei Gruppen (`Gruppe`; `none`: keine der drei, dann trägt diese Bestimmung die Gestattung nicht),
+    ununterbrochene Beschäftigung von höchstens einer Woche (sieben Tage) und kein Überschreiten der
+    Lohngrenzen. Fehlt eine Voraussetzung, steht fest, dass die Gestattung nicht auf diese Bestimmung gestützt
+    werden kann (`nein`); sind sie erfüllt, bleibt die Gestattung selbst (Ermessen, Verordnung) offen, nie
+    `ja`. -/
+def pauschbetragMoeglich (gruppe : Option Gruppe) (beschaeftigungsTage : Nat) (l : Lohn) : Wertung :=
+  if gruppe.isSome && beschaeftigungsTage ≤ 7 && !lohnUeberGrenze l then .offen else .nein
 
 /-! ## Besondere Einbehalte (Abs 2, 3, 8) und Lohnzettel -/
 
@@ -239,8 +247,10 @@ def stichtagAuszahlung (a : Auszahlung) (zahlung : Datum) (betrifftAbgelaufenesJ
 
 /-- @key p69/abs6/z2/satz2
     Bei der quotalen Auszahlung durch den Insolvenzverwalter unterbleibt der Lohnzettel, wenn die Bezüge
-    100 Euro nicht übersteigen (genau 100 Euro unterbleibt, ein Cent mehr nicht). -/
-def lohnzettelUnterbleibt (bezuegeCent : Nat) : Bool := bezuegeCent ≤ 10000
+    100 Euro nicht übersteigen (genau 100 Euro unterbleibt). Bei einer anderen Auszahlung oder höheren Bezügen
+    sagt diese Bestimmung nichts (`offen`). -/
+def lohnzettelUnterbleibt (quotalDurchInsolvenzverwalter : Bool) (bezuegeCent : Nat) : Wertung :=
+  if quotalDurchInsolvenzverwalter && bezuegeCent ≤ 10000 then .ja else .offen
 
 /-- @key p69/abs8/satz2
     Die Bauarbeiter-Urlaubs- und Abfertigungskasse hat die Lohnsteuer nur einzubehalten und abzuführen, wenn
@@ -333,7 +343,7 @@ inductive Zeitraum where
   | monat
   | woche
   | tag
-  /-- Anderer Zeitraum: umzurechnen nach § 66 Abs 1 (steht in diesem Modul nicht). -/
+  /-- Anderer Zeitraum: der Text verweist auf § 66 Abs 1; die Umrechnung ist im Text nicht bestimmbar. -/
   | anderer
   deriving DecidableEq, Repr
 
@@ -343,14 +353,14 @@ inductive Hinzurechnung where
   | schilling (betrag : Nat)
   /-- Abs 1 ist nach Abs 2 nicht anzuwenden. -/
   | nichtAnzuwenden
-  /-- Der Text lässt es offen: Verschulden offen oder anderer Lohnzahlungszeitraum (Umrechnung nach § 66 Abs 1). -/
+  /-- Der Text lässt es offen: Verschulden offen oder anderer Lohnzahlungszeitraum (die Umrechnung nach § 66 Abs 1 ist im Text nicht bestimmbar). -/
   | offen
   deriving DecidableEq, Repr
 
 /-- @key p75/abs1/satz1, p75/abs1/satz2, p75/abs2
     Legt der Arbeitnehmer die Lohnsteuerkarte schuldhaft nicht vor oder verzögert er ihre Rückgabe, sind dem
     Arbeitslohn monatlich 4 810 S, wöchentlich 1 110 S, täglich 185 S hinzuzurechnen. Für andere Zeiträume gilt
-    die Umrechnung nach § 66 Abs 1 (nicht modelliert: offen). Für Arbeitnehmer, für die nach den §§ 69, 70 und 92
+    die Umrechnung nach § 66 Abs 1 (im Text nicht bestimmbar; offen). Für Arbeitnehmer, für die nach den §§ 69, 70 und 92
     keine Lohnsteuerkarten auszuschreiben sind, gilt Abs 1 nicht. Ist das Verschulden offen, ist das Ergebnis
     offen; ist es verneint, ist Abs 1 Satz 1 nicht anwendbar (der Text sagt dazu nichts weiter). -/
 def hinzurechnung (ausgenommenNach69Und70Und92 : Bool) (schuldhaft : Wertung) (z : Zeitraum) : Hinzurechnung :=
@@ -388,8 +398,10 @@ theorem lohngrenzen :
 
 /-- Eine Woche Beschäftigung (sieben Tage) genügt, acht Tage nicht; erfüllt: offen (Ermessen), nie ja. -/
 theorem pauschbetrag_voraussetzungen :
-    pauschbetragMoeglich 7 (.taglohn 5500) = .offen ∧ pauschbetragMoeglich 8 (.taglohn 5500) = .nein ∧
-    pauschbetragMoeglich 7 (.taglohn 5501) = .nein ∧ pauschbetragMoeglich 1 (.wochenlohn 22001) = .nein := by decide
+    pauschbetragMoeglich (some .koerperlich) 7 (.taglohn 5500) = .offen ∧ pauschbetragMoeglich (some .kuenstler) 7 (.wochenlohn 22000) = .offen ∧
+    pauschbetragMoeglich (some .statistischeErhebungen) 1 (.taglohn 100) = .offen ∧ pauschbetragMoeglich (some .koerperlich) 8 (.taglohn 5500) = .nein ∧
+    pauschbetragMoeglich (some .koerperlich) 7 (.taglohn 5501) = .nein ∧ pauschbetragMoeglich (some .koerperlich) 1 (.wochenlohn 22001) = .nein ∧
+    pauschbetragMoeglich none 1 (.taglohn 100) = .nein := by decide
 
 /-- Einbehalt bei Kranken- und Unfallversorgung: nur der Teil über 30 Euro täglich: 10 Tage à 40 Euro: 100 Euro
     über der Grenze, 20 Euro Lohnsteuer; genau 30 Euro täglich: nichts. -/
@@ -435,7 +447,8 @@ theorem stichtage_beispiele :
 /-- Beträge unter den 100-Euro-Grenzen: genau 100 Euro: kein Lohnzettel (Insolvenzverwalter) und keine
     Einbehaltung; ein Cent mehr: Lohnzettel nicht mehr entbehrlich, Einbehaltung nötig. -/
 theorem hundert_euro_grenzen :
-    lohnzettelUnterbleibt 10000 = true ∧ lohnzettelUnterbleibt 10001 = false ∧
+    lohnzettelUnterbleibt true 10000 = .ja ∧ lohnzettelUnterbleibt true 10001 = .offen ∧
+    lohnzettelUnterbleibt false 10000 = .offen ∧
     einbehaltenErforderlich 10000 = false ∧ einbehaltenErforderlich 10001 = true := by decide
 
 /-- Beschränkte Steuerpflicht verlangt beide Voraussetzungen. -/

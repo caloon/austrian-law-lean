@@ -65,19 +65,25 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 67a (0 Tr
 ## Befunde
 
 * **Voraussetzungen (`muster_liegt_vor`, `jede_voraussetzung_noetig`, `feststehend_schlaegt_offen`):** Alle sieben Voraussetzungen müssen zusammentreffen; ein feststehendes Fehlen macht das Ergebnis `nein`, auch wenn eine Wertung (sachliche Gründe, Gründungsjahr) offen ist.
-* **Grenzen (`unternehmen_grenzen`, `kurzes_wirtschaftsjahr_aliquot`, `gegenleistung_grenze`, `beteiligungsgrenze_grenze`, `begruenstigter_teil`):** 100 Arbeitnehmer, 40 Millionen Euro, 25 % Konzernanteil, Nennwert und 10 % Beteiligung sind je noch erfasst, eins darüber nicht; übersteigt die Abgabe die 10 %, ist nur der Teil bis zur Grenze begünstigt.
-* **Zufluss (`abgabe_allein_ist_kein_zufluss`, `jeder_anlass_loest_zufluss_aus`, `beendigung_aufgeschoben`, `aufhebung_der_vinkulierung`):** Die Abgabe allein löst keinen Zufluss aus; die fünf Anlässe des Abs 3 jeweils schon, mit den Ausnahmen bei Beendigung (stimmrechtslose, erfasste Anteile mit Erklärung am Lohnzettel) und Vinkulierungsaufhebung (Veräußerung oder Beendigung im selben Jahr).
-* **Besteuerung (`dreijahresfrist_grenze`, `zweijahresfrist_grenze`, `tod_ohne_fristen`, `rechenbeispiel_fest`, `fest_hoechstens`, `weg_nach_beendigung`):** Der feste Satz von 27,5 % auf 75 % gilt nach zwei Jahren Dienstzeit und, außer bei Beendigung und Tod, nach drei Jahren seit der ersten Abgabe; sonst § 67 Abs 10; nach Beendigung die Veranlagung.
+* **Grenzen (`unternehmen_grenzen`, `kurzes_wirtschaftsjahr_aliquot`, `gegenleistung_grenze`, `beteiligungsgrenze_grenze`, `begruenstigter_teil`, `umsatzgrenze_woertlich`, `umsatz_wirkt_auf_abgabe`):** 100 Arbeitnehmer, 40 Millionen Euro, 25 % Konzernanteil, Nennwert und 10 % Beteiligung sind je noch erfasst, eins darüber nicht; übersteigt die Abgabe die 10 %, ist nur der Teil bis zur Grenze begünstigt.
+* **Zufluss (`abgabe_allein_ist_kein_zufluss`, `jeder_anlass_loest_zufluss_aus`, `beendigung_aufgeschoben`, `aufhebung_der_vinkulierung`, `mitteilung_und_dritte_seite`):** Die Abgabe allein löst keinen Zufluss aus; die fünf Anlässe des Abs 3 jeweils schon, mit den Ausnahmen bei Beendigung (stimmrechtslose, erfasste Anteile mit Erklärung am Lohnzettel) und Vinkulierungsaufhebung (Veräußerung oder Beendigung im selben Jahr).
+* **Besteuerung (`dreijahresfrist_grenze`, `zweijahresfrist_grenze`, `dienstzeit_und_dreijahresfrist_getrennt`, `tod_ohne_fristen`, `rechenbeispiel_fest`, `fest_hoechstens`, `weg_nach_beendigung`):** Der feste Satz von 27,5 % auf 75 % gilt nach zwei Jahren Dienstzeit und, außer bei Beendigung und Tod, nach drei Jahren seit der ersten Abgabe; sonst § 67 Abs 10; nach Beendigung die Veranlagung.
 * **Bemessung (`vorteil_bemessung`, `anschaffungskosten_beispiele`, `ausschuettung_beispiele`, `anschaffungskosten_gesellschafter`, `sv_vor_tarif`, `abs12_gilt_nicht`):** Erlös oder gemeiner Wert abzüglich der Zahlungen; Ausschüttungen über die Quote in den ersten drei Jahren nach Abs 10.
 
 **Annahmen:**
 
 Beträge in Cent, Beteiligungen in Basispunkten. Die Rundung (Prozentsätze abgerundet auf ganze Cent) sagt der Text nicht. Ob die Gewährung aus „sachlichen, betriebsbezogenen Gründen“ erfolgt, ist eine Wertung (Voreinstellung offen); alle anderen Voraussetzungen sind Tatsachen des Aufrufers. Das Gründungsjahr ist eine Tatsache des Aufrufers (`none`: nicht feststehend). Die Beteiligung des Arbeitnehmers (mittelbar eingerechnet) und seine höchste bisherige Beteiligung sind Eingaben; das Modell rechnet sie nicht aus Beteiligungsketten zusammen.
 
+Nebenaussagen, die in Kommentaren stehen, aber nicht gerechnet werden: die Anpassung des Veräußerungserlöses in Folgejahren als rückwirkendes Ereignis nach § 295a BAO (§ 67a Abs 4 Z 1 Strich 1) und die Haftung des Arbeitgebers im Übrigen, soweit sie nicht in `arbeitgeberHaftetFuerEinkommensteuer` steht.
+
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 164 Mutanten, 151 gültig, 149 getötet, 2 überlebt, 13 ungültig (Fehler in einer Definition); Sätze ohne brechenden Mutanten: keine; Definitionen ohne Killer: keine; nicht mutiert: die Muster.
+Überlebende Mutanten und ihre Behandlung:
+* `litb` (`wirtschaftsjahrMonate < 12` zu `< 13` und zu `≤ 12`): gleichwertig; bei genau zwölf Monaten rechnen beide Zweige dasselbe (zwölf mal Umsatz gegen Grenze mal zwölf).
+
 ## Nicht modelliert
 
-* @nicht-modelliert p67a/abs3/z2/satz2: Mitteilung des Arbeitgebers an das Finanzamt und seine Haftung für die Einkommensteuer ohne Frist oder Betrag im Text; die allgemeine Haftung des Arbeitgebers steht in `AbfuhrHaftung`
-* @nicht-modelliert p67a/abs4/z5/satz1: Rechtsqualifikation (Vorteil aus dem Dienstverhältnis von dritter Seite, keine Einlage in das Unternehmen), ohne Zahl, Frist oder Rechenschritt; die Rechenfolge steht in Abs 4 Z 1
 
 
 Keine Rechtsauskunft. Siehe README.
@@ -139,8 +145,10 @@ def unternehmenErfuellt (u : Unternehmen) : Bool := lita u && litb u && litc u &
 
 /-- @key p67a/abs2/z1
     Die Abgabe gegen eine Gegenleistung bis zur Höhe des Nennwerts gilt als unentgeltlich (die
-    Gegenleistung gleich dem Nennwert noch, ein Cent mehr nicht). -/
-def gilltAlsUnentgeltlich (gegenleistungCent nennwertCent : Nat) : Bool := gegenleistungCent ≤ nennwertCent
+    Gegenleistung gleich dem Nennwert noch). Bei einer Gegenleistung über dem Nennwert (teilentgeltliche
+    Abgabe) sagt der Text nichts: `offen`, nicht `nein`. -/
+def gilltAlsUnentgeltlich (gegenleistungCent nennwertCent : Nat) : Wertung :=
+  if gegenleistungCent ≤ nennwertCent then .ja else .offen
 
 /-- @key p67a/abs2/z3/satz1, p67a/abs2/z3/satz2
     Die Anteile müssen innerhalb von zehn Jahren nach Ablauf des Kalenderjahres der Gründung gewährt werden.
@@ -199,7 +207,7 @@ structure Abgabe where
     Liegt eine Start-Up-Mitarbeiterbeteiligung vor? Alle Voraussetzungen der Z 1 bis 6 müssen zusammentreffen:
     ein feststehendes Fehlen (`nein`) entscheidet, offene Wertungen lassen das Ergebnis offen, sonst `ja`. -/
 def liegtVor (a : Abgabe) : Wertung :=
-  alle [a.sachlicheGruende, Wertung.ofBool (gilltAlsUnentgeltlich a.gegenleistungCent a.nennwertCent),
+  alle [a.sachlicheGruende, gilltAlsUnentgeltlich a.gegenleistungCent a.nennwertCent,
         Wertung.ofBool (unternehmenErfuellt a.unternehmen), zehnJahresfrist a.gruendungsjahr a.abgabe,
         Wertung.ofBool (beteiligungsgrenzeEingehalten a.hoechsteBeteiligungBisherBp),
         Wertung.ofBool a.vinkuliertSchriftlich, Wertung.ofBool (a.optionSchriftlich && a.imLohnkonto)]
@@ -359,6 +367,32 @@ def lohnVorTarifCent (arbeitslohnCent beitraegeCent : Nat) : Nat := arbeitslohnC
     § 67 Abs 12 ist nicht anzuwenden. -/
 def abs12Anwendbar : Bool := false
 
+/-- @key p67a/abs3/z2/satz2
+    Der Arbeitgeber hat in den Fällen der Z 1 (Veräußerung) und Z 3 (Aufhebung der Vinkulierung) den späteren
+    Zufluss nach Beendigung des Dienstverhältnisses dem Finanzamt mitzuteilen (`ja`); sonst sagt die Bestimmung
+    nichts (`offen`). -/
+def mitteilungAnFinanzamtPflicht (anlass : Zufluss) (zuflussNachBeendigung : Bool) : Wertung :=
+  if zuflussNachBeendigung && (anlass == .veraeusserung || anlass == .vinkulierungAufgehoben) then .ja else .offen
+
+/-- @key p67a/abs3/z2/satz2
+    Der Arbeitgeber haftet dabei für die Entrichtung der Einkommensteuer: in denselben Fällen wie die Mitteilung
+    (`ja`); sonst sagt die Bestimmung nichts (`offen`). Diese Haftung ist nicht die Lohnsteuerhaftung des § 82
+    (Modul AbfuhrHaftung), sondern die für die Einkommensteuer aus dem späteren Zufluss. -/
+def arbeitgeberHaftetFuerEinkommensteuer (anlass : Zufluss) (zuflussNachBeendigung : Bool) : Wertung :=
+  mitteilungAnFinanzamtPflicht anlass zuflussNachBeendigung
+
+/-- @key p67a/abs4/z5/satz1
+    Gibt der Gesellschafter des Arbeitgebers die Anteile ab, ist das beim Arbeitnehmer unmittelbar ein Vorteil
+    aus dem Dienstverhältnis von dritter Seite (`ja`); die Anteile gelten dann nicht als in das Unternehmen des
+    Arbeitgebers eingelegt und von diesem abgegeben (`nein`). Bei einer Abgabe durch den Arbeitgeber sagt die
+    Bestimmung nichts (`offen`). -/
+def vorteilVonDritterSeite (abgabeDurchGesellschafter : Bool) : Wertung := if abgabeDurchGesellschafter then .ja else .offen
+
+/-- @key p67a/abs4/z5/satz1
+    Siehe `vorteilVonDritterSeite`: die Anteile gelten nicht als eingelegt und abgegeben (`nein`) bei Abgabe durch
+    den Gesellschafter. -/
+def giltAlsEingelegtUndAbgegeben (abgabeDurchGesellschafter : Bool) : Wertung := if abgabeDurchGesellschafter then .nein else .offen
+
 /-! ## Sätze -/
 
 /-- Ein Beispiel einer vollständigen Abgabe (Muster). -/
@@ -389,9 +423,9 @@ theorem kurzes_wirtschaftsjahr_aliquot :
     litb { musterUnternehmen with wirtschaftsjahrMonate := 6, umsatzerloeseCent := 2000000001 } = false ∧
     litb { musterUnternehmen with wirtschaftsjahrMonate := 12, umsatzerloeseCent := 2000000001 } = true := by decide
 
-/-- Gegenleistung bis zum Nennwert gilt als unentgeltlich, ein Cent mehr nicht. -/
+/-- Gegenleistung bis zum Nennwert gilt als unentgeltlich, ein Cent mehr: offen (teilentgeltlich). -/
 theorem gegenleistung_grenze :
-    gilltAlsUnentgeltlich 100 100 = true ∧ gilltAlsUnentgeltlich 101 100 = false ∧ gilltAlsUnentgeltlich 0 100 = true := by
+    gilltAlsUnentgeltlich 100 100 = .ja ∧ gilltAlsUnentgeltlich 101 100 = .offen ∧ gilltAlsUnentgeltlich 0 100 = .ja := by
   decide
 
 /-- Zehn-Jahres-Frist: im Gründungsjahr offen, ab dem Folgejahr bis zum zehnten Jahr danach ja, danach nein;
@@ -423,11 +457,11 @@ theorem feststehend_schlaegt_offen :
     liegtVor { musterAbgabe with sachlicheGruende := .nein } = .nein := by decide
 
 /-- Jede einzelne Voraussetzung ist nötig: das Fehlen von Vinkulierung, Lohnkontoeintrag, Unentgeltlichkeit,
-    Unternehmensmerkmal, Frist oder Beteiligungsgrenze macht das Ergebnis `nein`. -/
+    Unternehmensmerkmal, Frist oder Beteiligungsgrenze macht das Ergebnis `nein` (eine Gegenleistung über dem Nennwert lässt es offen). -/
 theorem jede_voraussetzung_noetig :
     liegtVor { musterAbgabe with vinkuliertSchriftlich := false } = .nein ∧
     liegtVor { musterAbgabe with imLohnkonto := false } = .nein ∧
-    liegtVor { musterAbgabe with gegenleistungCent := 101 } = .nein ∧
+    liegtVor { musterAbgabe with gegenleistungCent := 101 } = .offen ∧
     liegtVor { musterAbgabe with unternehmen := { musterUnternehmen with arbeitnehmerImDurchschnitt := 101 } } = .nein ∧
     liegtVor { musterAbgabe with abgabe := ⟨2031, 1, 1⟩ } = .nein ∧
     liegtVor { musterAbgabe with hoechsteBeteiligungBisherBp := 1000 } = .nein ∧
@@ -556,5 +590,14 @@ theorem umsatz_wirkt_auf_abgabe :
     dem zweiten Jahrestag, hilft der Ablauf der drei Jahre bei Veräußerung nicht. -/
 theorem dienstzeit_und_dreijahresfrist_getrennt :
     festerSatzAnwendbar (musterFall .veraeusserung (some ⟨2021, 6, 1⟩) ⟨2023, 6, 2⟩) = false := by decide +kernel
+
+/-- Mitteilung und Haftung bei späterem Zufluss: nur bei Veräußerung oder Aufhebung der Vinkulierung nach der
+    Beendigung; Abgabe durch den Gesellschafter: Vorteil von dritter Seite. -/
+theorem mitteilung_und_dritte_seite :
+    mitteilungAnFinanzamtPflicht .veraeusserung true = .ja ∧ mitteilungAnFinanzamtPflicht .vinkulierungAufgehoben true = .ja ∧
+    mitteilungAnFinanzamtPflicht .veraeusserung false = .offen ∧ mitteilungAnFinanzamtPflicht .liquidation true = .offen ∧
+    arbeitgeberHaftetFuerEinkommensteuer .veraeusserung true = .ja ∧ arbeitgeberHaftetFuerEinkommensteuer .tod true = .offen ∧
+    vorteilVonDritterSeite true = .ja ∧ vorteilVonDritterSeite false = .offen ∧
+    giltAlsEingelegtUndAbgegeben true = .nein ∧ giltAlsEingelegtUndAbgegeben false = .offen := by decide
 
 end AustrianLawLean.EStG.StartUpBeteiligung

@@ -93,6 +93,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 76 (1 Tre
 * § 77 Abs 4 Satz 1 knüpft an „das Jahressechstel 2 615 Euro“ an, Satz 3 „bis zu einem Jahressechstel von 25 000 Euro“; § 41 Abs 4 spricht von den sonstigen Bezügen (siehe `Veranlagung.neuberechnung`). Das Modell folgt dem Wortlaut des § 77 (Jahressechstel) und rechnet die Steuer von der Bemessungsgrundlage. Für ein Jahressechstel über 25 000 Euro sagt § 77 Abs 4 nichts (`none`).
 * § 77 Abs 4a Z 2: Der Text begrenzt den Differenzbetrag nicht durch die nach Abs 10 besteuerten Bezüge; das Modell tut es auch nicht. Die Ausnahmen der Z 1 gelten nach dem Wortlaut nur für Z 1; das Modell wendet sie bei Z 2 nicht an. „Wenn entsprechende sonstige Bezüge“ prüft das Modell nur daran, ob die Summe der nach Abs 10 besteuerten Bezüge größer null ist.
 * § 77 Abs 3 Satz 2 und Strich 3: Der Text ist so gegliedert, dass der Satz über das Krankengeld am dritten Strich hängt; das Modell liest ihn als eigenen Satz (`aufrollenZulaessig`).
+* § 77 Abs 4 Satz 1: Die Neuberechnung ist „in dem Monat, in dem der letzte sonstige Bezug für das Kalenderjahr ausgezahlt wird“ vorgesehen; das Modell prüft den Monat (`neuberechnungImMonat`, `neuberechnungMitZeitpunktCent`) und gibt außerhalb dieses Monats `none`, weil der Text für andere Monate nichts sagt.
+* § 78 Abs 1 Satz 2: Für eine Vergütung Dritter, von der der Arbeitgeber nicht weiß und nicht wissen muss, sagt der Text nur, dass sie nicht als Lohnzahlung gilt; ob dann keine Einbehaltungspflicht besteht, sagt er nicht (`offen`).
 * § 77 Abs 5: Das Aufrollen „kann“ der Arbeitgeber, der Text sagt nichts darüber, ob er es muss.
 * § 78 Abs 1 Satz 2: Der Nebensatz „wenn der Arbeitgeber weiß oder wissen muss“ steht nach „Vergütungen“; das Modell bezieht ihn nur auf diese.
 * § 78 Abs 2: „kann … erst bei der Lohnabrechnung einbehalten“ ist ein Wahlrecht; das Modell sagt „erlaubt“, nicht „muss“.
@@ -102,11 +104,19 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 76 (1 Tre
 * **Lohnkonto (`lohnkonto_beispiele`, `lohnkonto_rechtzeitig_grenze`, `pflichtangaben_beispiele`, `kennung_beispiele`):** Ab dem 15. Tag des Folgemonats, auch über den Jahreswechsel; ohne Umstände drei Angaben, mit allen zehn.
 * **Zeitraum und Aufrollen (`zeitraum_beispiele`, `berufsverband_beispiele`, `aufrollen_krankengeld`, `vorjahresbezug_beispiele`):** Monat oder Tag; Berufsverbandsbeiträge nur bei vier Voraussetzungen; Krankengeld sperrt das Aufrollen außer in Fällen des Abs 4a; Vorjahresbezüge bis 15. Februar.
 * **Sechstel (`abs4_grenzen`, `anmerkung_2027`, `bemessung_abs4`, `kontrollsechstel_beispiel`, `jede_ausnahme_genuegt`, `aufrollung_beispiele`):** Die Neuberechnung gilt erst ab einem Jahressechstel über der Freigrenze (2 615 Euro; 2027: 2 675 Euro) und bis 25 000 Euro; Kontrollsechstel mit zehn Ausnahmen.
-* **Einbehaltung (`einbehaltung_beispiele`, `zeitpunkt_beispiele`, `mittelmangel_und_fehlbetrag`, `abrechnung_beispiele`):** Bei jeder Lohnzahlung, Abschläge bis zur Abrechnung am 15. des Folgemonats; Mittelmangel mindert die Bemessung; sieben Pflichtangaben der Abrechnung.
+* **Einbehaltung (`einbehaltung_beispiele`, `zeitpunkt_beispiele`, `zeitpunkt_november`, `neuberechnung_zeitpunkt`, `mittelmangel_und_fehlbetrag`, `abrechnung_beispiele`):** Bei jeder Lohnzahlung, Abschläge bis zur Abrechnung am 15. des Folgemonats; Mittelmangel mindert die Bemessung; sieben Pflichtangaben der Abrechnung.
 
 **Annahmen:**
 
 Beträge in Cent. Die Umstände des Lohnkontos, die Ausnahmen des Abs 4a und der Zahlungsart sind Tatsachen des Aufrufers; ob der Arbeitgeber „weiß oder wissen muss“, ist eine Wertung. Die Steuer nach Abs 4 rechnet die vorhandene Formel nach `Veranlagung.neuSteuerCent`; die Lohnsteuer nach dem Tarif (§ 66) und die Berechnung der Sozialversicherungsbeiträge sind Eingaben. Prozentsätze und das Sechstel werden abgerundet.
+
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 157 Mutanten, 149 gültig, 148 getötet, 1 überlebt, 8 ungültig; Sätze ohne brechenden Mutanten: `anmerkung_2027`; Definitionen ohne gültigen Mutanten: `abrechnungVollstaendig` (alle Mutanten sind ungültig).
+Überlebende Mutanten und ihre Behandlung:
+* `neuberechnungMitZeitpunktCent` (vertauschte Argumente von `neuberechnungImMonat`): gleichwertig, die Gleichheit von Jahr und Monat ist symmetrisch.
+* `anmerkung_2027` prüft nur Konstanten des Moduls Sonderzahlungen; in dieser Datei ist dafür nichts mutierbar.
+* Der Monat November (Mutant `monat / 11`) ist durch `zeitpunkt_november` getötet.
 
 ## Nicht modelliert
 
@@ -244,6 +254,22 @@ def neuberechnungAbs4Cent (w : Werte) (staendigVonDiesem : Bool) (jahressechstel
     some (AustrianLawLean.EStG.Veranlagung.neuSteuerCent w bemessungCent)
   else none
 
+/-- @key p77/abs4/satz1
+    Zeitpunkt der Neuberechnung: in dem Monat, in dem der letzte sonstige Bezug für das Kalenderjahr
+    ausgezahlt wird (`neuberechnung` ist der Tag der Neuberechnung, `letzterSonstigerBezug` der Tag der
+    Auszahlung des letzten sonstigen Bezuges). -/
+def neuberechnungImMonat (neuberechnung letzterSonstigerBezug : Datum) : Bool :=
+  neuberechnung.jahr = letzterSonstigerBezug.jahr && neuberechnung.monat = letzterSonstigerBezug.monat
+
+/-- @key p77/abs4/satz1
+    Die Neuberechnung nach Abs 4 mit Zeitpunkt: außerhalb des Monats des letzten sonstigen Bezuges sagt der
+    Text nichts (`none`). -/
+def neuberechnungMitZeitpunktCent (w : Werte) (staendigVonDiesem : Bool) (jahressechstelCent bemessungCent : Nat)
+    (neuberechnung letzterSonstigerBezug : Datum) : Option Nat :=
+  if neuberechnungImMonat neuberechnung letzterSonstigerBezug then
+    neuberechnungAbs4Cent w staendigVonDiesem jahressechstelCent bemessungCent
+  else none
+
 /-- Ausnahmen des Abs 4a Z 1: mindestens einer der Fälle liegt im Kalenderjahr vor. -/
 structure Ausnahmen where
   elternkarenz : Bool
@@ -333,11 +359,13 @@ inductive Zahlungsart where
     Der Arbeitgeber behält die Lohnsteuer bei jeder Lohnzahlung ein; als Lohnzahlung gelten auch Vorschüsse,
     vorläufige Zahlungen, Bezüge aus gesetzlicher Krankenversorgung und Vergütungen Dritter, wenn der
     Arbeitgeber weiß oder wissen muss, dass sie geleistet werden (Wertung `weissOderMussWissen`; im Text hängt
-    die Bedingung am Satzende und gilt nach dem Satzbau für Dritte, das Modell wendet sie nur dort an). Eine
-    andere Zahlung regelt der Text nicht (`offen`). -/
+    die Bedingung am Satzende und gilt nach dem Satzbau für Dritte, das Modell wendet sie nur dort an). Weiß
+    der Arbeitgeber es nicht und muss er es nicht wissen, gilt die Vergütung des Dritten nach dem Text nicht als
+    Lohnzahlung; ob dann keine Pflicht besteht, sagt der Text nicht (`offen`, nicht `nein`). Eine andere Zahlung
+    regelt der Text nicht (`offen`). -/
 def einbehaltungErforderlich (z : Zahlungsart) (weissOderMussWissen : Wertung) : Wertung :=
   match z with
-  | .drittvergtuetung => weissOderMussWissen
+  | .drittvergtuetung => if weissOderMussWissen = .ja then .ja else .offen
   | .andere => .offen
   | _ => .ja
 
@@ -509,11 +537,11 @@ theorem vorjahresbezug_beispiele :
     vorjahresbezug 2026 ⟨2027, 2, 16⟩ false = .nichtGeregelt ∧ vorjahresbezug 2026 ⟨2027, 1, 1⟩ false = .dezemberVorjahr ∧
     vorjahresbezug 2026 ⟨2026, 12, 31⟩ false = .nichtGeregelt ∧ vorjahresbezug 2026 ⟨2028, 1, 1⟩ false = .nichtGeregelt := by decide
 
-/-- Einbehaltung: Lohn, Vorschüsse, Krankenversorgung: ja; Vergütung Dritter nach Wissen; andere offen. -/
+/-- Einbehaltung: Lohn, Vorschüsse, Krankenversorgung: ja; Vergütung Dritter nur bei Wissen sicher, sonst offen; andere offen. -/
 theorem einbehaltung_beispiele :
     einbehaltungErforderlich .lohn .nein = .ja ∧ einbehaltungErforderlich .vorschussOderAbschlag .nein = .ja ∧
     einbehaltungErforderlich .vorlaeufigeZahlung .offen = .ja ∧ einbehaltungErforderlich .krankenversorgung .nein = .ja ∧
-    einbehaltungErforderlich .drittvergtuetung .ja = .ja ∧ einbehaltungErforderlich .drittvergtuetung .nein = .nein ∧
+    einbehaltungErforderlich .drittvergtuetung .ja = .ja ∧ einbehaltungErforderlich .drittvergtuetung .nein = .offen ∧
     einbehaltungErforderlich .drittvergtuetung .offen = .offen ∧ einbehaltungErforderlich .andere .ja = .offen := by decide
 
 /-- Abschlagszahlung: Abrechnung bis 15. des Folgemonats beidseitig; Anordnung des Finanzamts; Dezember. -/
@@ -552,5 +580,19 @@ theorem abrechnung_pflicht_vollstaendig :
     Abrechnungsangabe.bemessungsgrundlageLohnsteuer ∈ abrechnungPflicht ∧
     Abrechnungsangabe.mitarbeitervorsorgekasse ∈ abrechnungPflicht ∧
     Abrechnungsangabe.familienbonusPlus ∈ abrechnungPflicht ∧ Abrechnungsangabe.lohnsteuer ∈ abrechnungPflicht := by decide
+
+/-- Der Zeitpunkt der Neuberechnung nach Abs 4: nur im Monat des letzten sonstigen Bezuges; sonst und über der
+    Grenze sagt der Text nichts. -/
+theorem neuberechnung_zeitpunkt :
+    neuberechnungMitZeitpunktCent Sonderzahlungen.werte2026 true 261600 260000 ⟨2026, 11, 20⟩ ⟨2026, 11, 5⟩ = some 3300 ∧
+    neuberechnungMitZeitpunktCent Sonderzahlungen.werte2026 true 261600 260000 ⟨2026, 12, 1⟩ ⟨2026, 11, 5⟩ = none ∧
+    neuberechnungMitZeitpunktCent Sonderzahlungen.werte2026 true 261600 260000 ⟨2027, 11, 20⟩ ⟨2026, 11, 5⟩ = none ∧
+    neuberechnungMitZeitpunktCent Sonderzahlungen.werte2026 true 261500 260000 ⟨2026, 11, 20⟩ ⟨2026, 11, 5⟩ = none := by decide
+
+/-- Im November rechnet die Abschlagsfrist bis zum 15. Dezember desselben Jahres. -/
+theorem zeitpunkt_november :
+    einbehaltungszeitpunkt 2026 11 true ⟨2026, 12, 15⟩ false = .beiLohnabrechnungErlaubt ∧
+    einbehaltungszeitpunkt 2026 11 true ⟨2026, 12, 16⟩ false = .beiJederZahlung ∧
+    einbehaltungszeitpunkt 2026 11 true ⟨2027, 1, 15⟩ false = .beiJederZahlung := by decide
 
 end AustrianLawLean.EStG.LohnkontoEinbehaltung

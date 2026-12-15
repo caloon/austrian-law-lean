@@ -62,7 +62,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 68 (0 Tre
 ## Befunde
 
 * **Freibeträge (`abs1_grenzen`, `abs2_grenzen`, `abs1_und_abs2_zusammen`, `freibetrag_beispiele`):** 400 Euro (bei überwiegender Nachtarbeit 600 Euro) nach Abs 1, zusätzlich bis 120 Euro und höchstens die Hälfte des Grundlohnes nach Abs 2; ein Cent darüber ist tarifpflichtig.
-* **Nichts geht verloren (`besteuerung_summe`, `freiAbs1_monoton`):** Steuerfreier und tarifpflichtiger Teil ergeben zusammen die Summe der Zulagen; mehr Zulagen ergeben nie weniger steuerfreien Betrag.
+* **Nichts geht verloren (`besteuerung_summe`, `freiAbs1_monoton`, `freiAbs1_ist_minimum`):** Steuerfreier und tarifpflichtiger Teil ergeben zusammen die Summe der Zulagen; mehr Zulagen ergeben nie weniger steuerfreien Betrag.
 * **Überwiegend (`ueberwiegend_nachts_grenze`):** Genau die Hälfte ist nicht überwiegend.
 * **Überstunden (`ueberstunde_gesetz`, `ueberstunde_innerbetrieblich`, `ueberstundenzuschlag_beispiele`):** Bei innerbetrieblich üblicher Normalarbeitszeit zählt nur Arbeitszeit über 40 Wochenstunden oder über der Tagesgrenze.
 * **Zulagen und Nachtarbeit (`grundlagen_beispiele`, `zulageart_beispiele`, `nachtarbeit_grenzen`, `ersatzruhetag_beispiele`):** Z 1 bis 6 des Abs 5 genügen, Z 7 nur bei allgemeiner Gewährung, andere Grundlagen nie; Nachtarbeit setzt drei zusammenhängende Stunden zwischen 19 und 7 Uhr voraus.
@@ -70,6 +70,15 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 68 (0 Tre
 **Annahmen:**
 
 Beträge in Cent, Zeiten in Minuten, Monat als Lohnzahlungszeitraum. Ob die Zulagen und Zuschläge dem Abs 1 oder dem Abs 2 zuzuordnen sind, ist Eingabe. Die Hälfte des Grundlohnes wird auf ganze Cent abgerundet. Die Umstände des Abs 5 (Verschmutzung, Erschwernis, Gefährdung), die „allgemeine“ Gewährung nach Z 7 und das betriebliche Erfordernis der Nachtarbeit sind Wertungen des Aufrufers.
+
+Nebenaussagen, die nur im Kommentar stehen: die Gleichstellung des Abs 7 (freigestellte Betriebsräte und Personalvertreter, weitergezahlter Arbeitslohn im Krankheitsfall) und der Verweis des Abs 8 auf § 67 Abs 11 sind nicht gerechnet (siehe „Nicht modelliert“).
+
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 69 Mutanten, 68 gültig, 66 getötet, 2 überlebt, 1 ungültig; Sätze ohne brechenden Mutanten: `freiAbs1_monoton`; Definitionen ohne Killer: keine.
+Überlebende Mutanten und ihre Behandlung:
+* `zulageArt`, `zulageBegruenstigt` (vertauschte Argumente von `Wertung.oder` und `Wertung.und`): gleichwertig, beide Verknüpfungen sind kommutativ.
+* `freiAbs1_monoton` gilt für jede monotone Definition und bricht daher keinen Mutanten; `freiAbs1_ist_minimum` und `freiAbs1_beispiele` binden `freiAbs1Cent` an das Minimum aus Zulagen und Freibetrag.
 
 ## Nicht modelliert
 
@@ -338,5 +347,13 @@ theorem ersatzruhetag_beispiele :
 theorem freiAbs1_beispiele :
     freiAbs1Cent ⟨39999, 0, 0, 0, false⟩ = 39999 ∧ freiAbs1Cent ⟨40000, 0, 0, 0, false⟩ = 40000 ∧
     freiAbs1Cent ⟨40001, 0, 0, 0, false⟩ = 40000 ∧ freiAbs1Cent ⟨60001, 0, 0, 0, true⟩ = 60000 := by decide
+
+/-- Der steuerfreie Teil nach Abs 1 ist weder größer als die Zulagen noch als der Freibetrag, und er ist einer
+    von beiden (das Minimum). Das bindet `freiAbs1Cent` anders als die Monotonie. -/
+theorem freiAbs1_ist_minimum (m : Monat) :
+    freiAbs1Cent m ≤ m.abs1Cent ∧ freiAbs1Cent m ≤ freibetragAbs1Cent m.ueberwiegendNachts ∧
+    (freiAbs1Cent m = m.abs1Cent ∨ freiAbs1Cent m = freibetragAbs1Cent m.ueberwiegendNachts) := by
+  unfold freiAbs1Cent
+  omega
 
 end AustrianLawLean.EStG.Zuschlaege

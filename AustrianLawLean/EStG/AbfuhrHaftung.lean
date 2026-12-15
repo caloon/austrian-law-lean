@@ -79,31 +79,41 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (1 Tre
 * § 80 Abs 1 Satz 1: „nicht ordnungsmäßig abführt“ ist Voraussetzung des Verlangens; das Modell nimmt das Verlangen des Finanzamts als Tatsache.
 * § 81: „für die Dauer von mehr als einem Monat“: ob der letzte Tag mitzählt, sagt der Text nicht; das Modell zählt beide Tage mit (`betriebsstaette_beispiele`). Der Verweis auf § 29 Abs 2 BAO („gilt entsprechend“) ist nicht modelliert.
 * § 82a Abs 3: „überweist … 5 % des zu leistenden Werklohnes (Haftungsbetrag)“: Ein geringerer oder höherer überwiesener Betrag ist nicht geregelt; das Modell lässt das offen (`entfallen_beispiele`).
+* § 82a Abs 3 Z 2: Der Haftungsbetrag knüpft an den „zu leistenden“ Werklohn an (das gesamte Entgelt, Abs 2 Satz 2), der Höchstbetrag der Haftung nach Abs 1 an den „geleisteten“; das Modell hält beide getrennt (`haftungsbetragZ2Cent`, `haftungsHoechstbetragCent`). „Gleichzeitig mit der Leistung“ und „an das Dienstleistungszentrum“ sind Eingaben; fehlt eine Bedingung, ist das Ergebnis offen.
+* § 82a Abs 4 Satz 1: „wirkt schuldbefreiend“ nennt das Ausmaß nicht; das Modell mindert die Schuld des beauftragten Unternehmens um den Haftungsbetrag (`schuldNachHaftungsbetragCent`).
+* § 82a Abs 5 Z 2: Die Verrechnungsweisung bestimmt beide Beträge „betragsmäßig“; ergeben sie nicht den eingelangten Betrag, sagt der Text nichts (`none`).
 * § 82a Abs 5 Z 2 und Z 3 sind beide „abweichend von Z 1“; treffen sie zusammen, sagt der Text nicht, was vorgeht; das Modell gibt `none`. Die Rundung der 80 % und 20 % sagt der Text nicht; das Modell rundet den ersten Teil ab und gibt den Rest dem zweiten.
 * § 83: Abs 2 zählt fünf Fälle mit Kommas und einem Punkt in Z 2 auf, ohne „oder“; das Modell liest sie als Alternativen.
 
 ## Befunde
 
-* **Abfuhr (`faelligkeit_beispiele`, `einbehaltungsmonat_beispiele`, `vorjahresbezug_beispiele`, `abs8_litc_gilt_nicht`, `haftbar_machen_beispiele`):** Der 15. des Folgemonats ist noch rechtzeitig, der 16. nicht; regelmäßig wiederkehrende Bezüge für den Vormonat gehören bis zum 15. zum Vormonat; Haftbarmachung nur bei erfolgloser Erinnerung.
+* **Abfuhr (`faelligkeit_beispiele`, `faelligkeit_november`, `einbehaltungsmonat_beispiele`, `vorjahresbezug_beispiele`, `abs8_litc_gilt_nicht`, `haftbar_machen_beispiele`):** Der 15. des Folgemonats ist noch rechtzeitig, der 16. nicht; regelmäßig wiederkehrende Bezüge für den Vormonat gehören bis zum 15. zum Vormonat; Haftbarmachung nur bei erfolgloser Erinnerung.
 * **Anmeldung und Betriebsstätte (`anmeldung_beispiele`, `betriebsstaette_beispiele`, `heimathafen_beispiele`):** Anmeldung nur auf Verlangen, auch als Nullmeldung; genau ein Monat ist keine Betriebsstätte, ein Tag mehr schon.
 * **Haftung und Steuerschuldner (`haftung_beispiele`, `haftungsschuld_rs0115086`, `arbeitnehmer_ist_schuldner`, `inanspruchnahme_beispiele`):** Der Arbeitgeber haftet für die nicht einbehaltene oder abgeführte Lohnsteuer, auch wenn der Arbeitnehmer unmittelbar in Anspruch genommen wird (Z 1, Z 4, Abs 3); für Z 2, 3, 5 sagt der Text nichts.
-* **Auftraggeberhaftung (`haftung_82a_beispiele`, `umfang_beispiele`, `leistung_und_geltendmachung`, `entfallen_beispiele`, `aufteilung_beispiele`):** 5 % (bei Arbeitskräfteüberlassung 8 %) des Werklohns; entfällt bei HFU-Liste oder Überweisung genau des Haftungsbetrags; Aufteilung 80 zu 20.
+* **Auftraggeberhaftung (`haftung_82a_beispiele`, `umfang_beispiele`, `leistung_und_geltendmachung`, `entfallen_beispiele`, `geleistet_und_zu_leisten_getrennt`, `aufteilung_beispiele`, `schuldbefreiung_beispiele`, `verrechnung_beispiele`):** 5 % (bei Arbeitskräfteüberlassung 8 %) des geleisteten Werklohns als Höchstmaß der Haftung; entfällt bei HFU-Liste oder bei Überweisung genau des Haftungsbetrags (5 % bzw. 8 % des zu leistenden Werklohns) gleichzeitig mit der Leistung an das Dienstleistungszentrum; Aufteilung 80 zu 20 oder nach der Verrechnungsweisung (beide Beträge); Schuldbefreiung und Verrechnung zuerst auf fällige Lohnabgaben.
 
 **Annahmen:**
 
-Beträge in Cent, Prozentsätze abgerundet. Ob die Abfuhr „auffallend gering erscheint“, ob die Anlage der Tätigkeit „dient“ und ob ein vorsätzliches Zusammenwirken vorliegt, sind Wertungen des Aufrufers (Voreinstellung offen). Die Voraussetzungen der Ziffern des § 83 Abs 2 sind Tatsachen des Aufrufers; die Voraussetzungen des § 41 und § 18 Abs 4 werden nicht nachgerechnet.
+Beträge in Cent, Prozentsätze abgerundet. Ob die Abfuhr „auffallend gering erscheint“, ob die Anlage der Tätigkeit „dient“ und ob ein vorsätzliches Zusammenwirken vorliegt, sind Wertungen des Aufrufers (Voreinstellung offen). Die Voraussetzungen der Ziffern des § 83 Abs 2 sind Tatsachen des Aufrufers; ebenso Gleichzeitigkeit und Empfänger der Überweisung nach § 82a Abs 3 Z 2; die Voraussetzungen des § 41 und § 18 Abs 4 werden nicht nachgerechnet.
+
+## Mutationstest
+
+`tools/mutiere.py` (Stand der Korrekturrunde): 171 Mutanten, 154 gültig, 150 getötet, 4 überlebt, 17 ungültig; Sätze ohne brechenden Mutanten: keine; Definitionen ohne gültigen Mutanten: `haftungsbetragZ2Cent` (alle Mutanten sind ungültig).
+Überlebende Mutanten und ihre Behandlung:
+* `haftbarMachen` (vertauschte Argumente von `Wertung.oder`): gleichwertig, kommutativ.
+* `anmeldungFrist`, `haftungUmfasstAbgabe` (`abfuhrFaelligkeit` statt `fuenfzehnterDesFolgemonats`): gleichwertig, die erste Funktion ist per Definition die zweite.
+* `haftungEntfaellt` (`haftungsHoechstbetragCent` statt `haftungsbetragZ2Cent`): gleichwertig, `haftungsbetragZ2Cent` ist per Definition dieselbe Rechnung (der Unterschied liegt im Eingabewert, den `geleistet_und_zu_leisten_getrennt` zeigt).
+* Der Monat November (Mutant `monat / 11`) ist durch `faelligkeit_november` getötet.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p82a/abs3/s1: Verweis: die beiden letzten Sätze des § 67a Abs 3 ASVG gelten entsprechend; § 67a ASVG ist nicht Teil dieses Gesetzes
-* @nicht-modelliert p82a/abs4/satz1: Rechtsfolge der Überweisung (schuldbefreiende Drittleistung, nicht im Zweiten Abschnitt des Ersten Teiles/Erstes Hauptstück der Insolvenzordnung erfasst) ohne Zahl oder Frist
 * @nicht-modelliert p82a/abs4/satz2: Pflicht, den Haftungsbetrag gemeinsam mit der Überweisung nach § 67a Abs 3 Z 2 ASVG abzuführen: Verfahrensregel ohne Zahl oder Frist
 * @nicht-modelliert p82a/abs4/satz3: Mitteilung der Umsatzsteuer-Identifikationsnummer oder der Steuernummer, Datenangabe ohne Rechenregel
 * @nicht-modelliert p82a/abs4/satz4: Angabe der in § 67a Abs 4 ASVG genannten Daten: Datenangabe ohne Rechenregel
 * @nicht-modelliert p82a/abs4/satz5: Pflicht des beauftragten Unternehmens, seine Umsatzsteuer-Identifikationsnummer oder Steuernummer bekannt zu geben: Datenangabe ohne Rechenregel
 * @nicht-modelliert p82a/abs5/s1: Verordnungsermächtigung für das Verfahren zwischen Dienstleistungszentrum und Finanzämtern und Kostentragung, ohne Zahl oder Frist
 * @nicht-modelliert p82a/abs6: Antrag des Finanzamts auf Streichung von der HFU-Liste und Zustimmungserfordernis: Ermessen und Verfahren ohne Zahl oder Frist
-* @nicht-modelliert p82a/abs7: Verrechnungsreihenfolge (zuerst fällige Lohnabgaben, dann nach § 214 Abs 1 BAO): Verweis auf die Bundesabgabenordnung
 
 
 Keine Rechtsauskunft. Siehe README.
@@ -335,29 +345,63 @@ def gilltAlsLeistung (e : Erfuellung) : Wertung :=
 def haftungGeltendMachbar (exekutionErfolglos insolvenztatbestandIESG : Bool) : Wertung :=
   if exekutionErfolglos || insolvenztatbestandIESG then .ja else .offen
 
+/-- @key p82a/abs3/z2
+    Der Haftungsbetrag nach Abs 3 Z 2: 5 % des zu leistenden Werklohnes (das gesamte für die Erfüllung des
+    Auftrages zu leistende Entgelt, Abs 2 Satz 2), bei Arbeitskräfteüberlassung 8 % (abgerundet). Er ist vom
+    „geleisteten“ Werklohn des Abs 1 getrennt zu halten, an den der Höchstbetrag der Haftung anknüpft. -/
+def haftungsbetragZ2Cent (zuLeistenderWerklohnCent : Nat) (l : Leistung) : Nat :=
+  haftungsHoechstbetragCent zuLeistenderWerklohnCent l
+
 /-- @key p82a/abs3/satz1, p82a/abs3/z1, p82a/abs3/z2
     Die Haftung entfällt, wenn das beauftragte Unternehmen zum Zeitpunkt der Leistung in der HFU-Gesamtliste
-    geführt wird oder das Auftrag gebende Unternehmen den Haftungsbetrag (5 %, bei Arbeitskräfteüberlassung
-    8 %) gleichzeitig mit der Leistung des Werklohnes an das Dienstleistungszentrum überweist. Ein anderer
-    überwiesener Betrag: der Text sagt nichts (`offen`). -/
-def haftungEntfaellt (hfuGelistet : Bool) (ueberwiesenCent werklohnCent : Nat) (l : Leistung) : Wertung :=
-  if hfuGelistet || ueberwiesenCent = haftungsHoechstbetragCent werklohnCent l then .ja else .offen
+    geführt wird (Z 1) oder das Auftrag gebende Unternehmen den Haftungsbetrag (5 % des zu leistenden
+    Werklohnes, bei Arbeitskräfteüberlassung 8 %) gleichzeitig mit der Leistung des Werklohnes an das
+    Dienstleistungszentrum bei der Österreichischen Gesundheitskasse überweist (Z 2). Gleichzeitigkeit und
+    Empfänger sind Eingaben; fehlt eine der drei Bedingungen der Z 2 oder weicht der Betrag ab, sagt der Text
+    nichts (`offen`). -/
+def haftungEntfaellt (hfuGelistet : Bool) (ueberwiesenCent zuLeistenderWerklohnCent : Nat) (l : Leistung)
+    (gleichzeitigMitLeistung anDienstleistungszentrum : Bool) : Wertung :=
+  if hfuGelistet then .ja
+  else if ueberwiesenCent = haftungsbetragZ2Cent zuLeistenderWerklohnCent l && gleichzeitigMitLeistung &&
+      anDienstleistungszentrum then .ja
+  else .offen
+
+/-- @key p82a/abs4/satz1
+    Der Haftungsbetrag nach Abs 3 Z 2 wirkt gegenüber dem beauftragten Unternehmen schuldbefreiend: dessen
+    Schuld mindert sich um den überwiesenen Betrag (nicht unter null; der Text bestimmt das Ausmaß der
+    Befreiung nicht ausdrücklich, das Modell nimmt die Minderung um den Betrag an). Er gilt als Drittleistung
+    und unterliegt nicht dem Zweiten Abschnitt des Ersten Teiles (Erstes Hauptstück) der Insolvenzordnung. -/
+def schuldNachHaftungsbetragCent (schuldCent haftungsbetragCent : Nat) : Nat := schuldCent - haftungsbetragCent
+
+/-- @key p82a/abs4/satz1
+    Die Wirkung als Drittleistung: der Haftungsbetrag unterliegt nicht dem Zweiten Abschnitt des Ersten Teiles
+    (Erstes Hauptstück) der Insolvenzordnung (Anfechtung): `false`. Das Modell prüft die Insolvenzordnung nicht
+    selbst; es gibt nur die Aussage des Textes wieder. -/
+def unterliegtInsolvenzordnungAbschnitt2 : Bool := false
 
 /-- @key p82a/abs5/satz1, p82a/abs5/z1, p82a/abs5/z2, p82a/abs5/z3
     Die beim Dienstleistungszentrum einlangenden Haftungsbeträge: 80 % für den Haftungsbetrag nach § 67a Abs 3
     Z 2 ASVG und 20 % für den nach § 82a Abs 3 Z 2 (Rest, damit nichts verloren geht); abweichend kann der
-    Auftraggeber den ersten Betrag mit Verrechnungsweisung bestimmen, bestehen keine ASVG-Pflichten, entfällt
-    alles auf den Haftungsbetrag nach § 82a. Treffen Verrechnungsweisung und Z 3 zusammen, sagt der Text nicht,
-    was vorgeht (`none`). Ergebnis: (Anteil ASVG, Anteil Lohnsteuer). -/
-def aufteilung (betragCent : Nat) (weisungAsvgCent : Option Nat) (keinePflichtenNachAsvg : Bool) : Option (Nat × Nat) :=
+    Auftraggeber mit Verrechnungsweisung beide Beträge betragsmäßig bestimmen (Anteil ASVG, Anteil
+    Lohnsteuer; `weisung`); ergeben sie nicht den eingelangten Betrag, sagt der Text nichts (`none`). Bestehen
+    keine ASVG-Pflichten, entfällt alles auf den Haftungsbetrag nach § 82a. Treffen Verrechnungsweisung und Z 3
+    zusammen, sagt der Text nicht, was vorgeht (`none`). Ergebnis: (Anteil ASVG, Anteil Lohnsteuer). -/
+def aufteilung (betragCent : Nat) (weisung : Option (Nat × Nat)) (keinePflichtenNachAsvg : Bool) : Option (Nat × Nat) :=
   if keinePflichtenNachAsvg then
-    (match weisungAsvgCent with
+    (match weisung with
      | some _ => none
      | none => some (0, betragCent))
   else
-    (match weisungAsvgCent with
-     | some w => some (min w betragCent, betragCent - min w betragCent)
+    (match weisung with
+     | some (a, l) => if a + l = betragCent then some (a, l) else none
      | none => some (betragCent * 80 / 100, betragCent - betragCent * 80 / 100))
+
+/-- @key p82a/abs7
+    Haftungsbeträge nach Abs 3 Z 2 sind in erster Linie mit fälligen Lohnabgaben zu verrechnen, in weiterer
+    Folge nach § 214 Abs 1 BAO. Ergebnis: (Teil auf fällige Lohnabgaben, Rest für die Verrechnung nach § 214
+    Abs 1 BAO; deren Regeln sind nicht Teil des Modells). -/
+def verrechnung (haftungsbetragCent faelligeLohnabgabenCent : Nat) : Nat × Nat :=
+  (min haftungsbetragCent faelligeLohnabgabenCent, haftungsbetragCent - min haftungsbetragCent faelligeLohnabgabenCent)
 
 /-! ## Sätze -/
 
@@ -461,18 +505,48 @@ theorem leistung_und_geltendmachung :
     gilltAlsLeistung .andere = .offen ∧ haftungGeltendMachbar true false = .ja ∧ haftungGeltendMachbar false true = .ja ∧
     haftungGeltendMachbar false false = .offen := by decide
 
-/-- Entfallen: HFU-Liste oder genau der Haftungsbetrag; weniger oder mehr: offen. -/
+/-- Entfallen: HFU-Liste, oder genau der Haftungsbetrag, gleichzeitig und an das Dienstleistungszentrum; weniger
+    oder mehr, nicht gleichzeitig oder an einen anderen Empfänger: offen. -/
 theorem entfallen_beispiele :
-    haftungEntfaellt true 0 100000 .bauleistung = .ja ∧ haftungEntfaellt false 5000 100000 .bauleistung = .ja ∧
-    haftungEntfaellt false 4999 100000 .bauleistung = .offen ∧ haftungEntfaellt false 5001 100000 .bauleistung = .offen ∧
-    haftungEntfaellt false 8000 100000 .arbeitskraefteueberlassung = .ja ∧ haftungEntfaellt false 5000 100000 .arbeitskraefteueberlassung = .offen := by
+    haftungEntfaellt true 0 100000 .bauleistung false false = .ja ∧
+    haftungEntfaellt false 5000 100000 .bauleistung true true = .ja ∧
+    haftungEntfaellt false 4999 100000 .bauleistung true true = .offen ∧ haftungEntfaellt false 5001 100000 .bauleistung true true = .offen ∧
+    haftungEntfaellt false 5000 100000 .bauleistung false true = .offen ∧ haftungEntfaellt false 5000 100000 .bauleistung true false = .offen ∧
+    haftungEntfaellt false 8000 100000 .arbeitskraefteueberlassung true true = .ja ∧
+    haftungEntfaellt false 5000 100000 .arbeitskraefteueberlassung true true = .offen := by
   decide
 
-/-- Aufteilung der Haftungsbeträge: 80 zu 20 (der Rest geht an die Lohnsteuer), mit Verrechnungsweisung, ohne
-    ASVG-Pflichten alles an § 82a; beides zugleich: offen. -/
+/-- Der Haftungsbetrag richtet sich nach dem zu leistenden, der Höchstbetrag nach dem geleisteten Werklohn:
+    bei Teilleistung von 20 000 auf einen Auftrag von 100 000 (Cent) ist der Höchstbetrag 1 000, der Haftungsbetrag
+    nach Z 2 aber 5 000. -/
+theorem geleistet_und_zu_leisten_getrennt :
+    haftungsHoechstbetragCent 20000 .bauleistung = 1000 ∧ haftungsbetragZ2Cent 100000 .bauleistung = 5000 ∧
+    haftungEntfaellt false 1000 100000 .bauleistung true true = .offen ∧
+    haftungEntfaellt false 5000 100000 .bauleistung true true = .ja := by decide
+
+/-- Aufteilung der Haftungsbeträge: 80 zu 20 (der Rest geht an die Lohnsteuer), mit Verrechnungsweisung (beide
+    Beträge, Summe gleich dem Betrag), ohne ASVG-Pflichten alles an § 82a; Weisung über oder unter dem Betrag
+    und Weisung mit Z 3 zugleich: offen. -/
 theorem aufteilung_beispiele :
     aufteilung 1000 none false = some (800, 200) ∧ aufteilung 1001 none false = some (800, 201) ∧
-    aufteilung 1000 (some 300) false = some (300, 700) ∧ aufteilung 1000 (some 2000) false = some (1000, 0) ∧
-    aufteilung 1000 none true = some (0, 1000) ∧ aufteilung 1000 (some 300) true = none := by decide
+    aufteilung 1000 (some (300, 700)) false = some (300, 700) ∧ aufteilung 1000 (some (1000, 1000)) false = none ∧
+    aufteilung 1000 (some (300, 600)) false = none ∧ aufteilung 1000 (some (1000, 0)) false = some (1000, 0) ∧
+    aufteilung 1000 none true = some (0, 1000) ∧ aufteilung 1000 (some (300, 700)) true = none := by decide
+
+/-- Schuldbefreiung: die Schuld sinkt um den Haftungsbetrag, nicht unter null; die Insolvenzordnung erfasst ihn
+    nicht. -/
+theorem schuldbefreiung_beispiele :
+    schuldNachHaftungsbetragCent 10000 5000 = 5000 ∧ schuldNachHaftungsbetragCent 3000 5000 = 0 ∧
+    unterliegtInsolvenzordnungAbschnitt2 = false := by decide
+
+/-- Verrechnung: zuerst fällige Lohnabgaben, der Rest nach § 214 Abs 1 BAO. -/
+theorem verrechnung_beispiele :
+    verrechnung 5000 3000 = (3000, 2000) ∧ verrechnung 5000 8000 = (5000, 0) ∧ verrechnung 5000 0 = (0, 5000) := by decide
+
+/-- Die Fälligkeit im November ist der 15. Dezember desselben Jahres (kein Sprung über den Jahreswechsel). -/
+theorem faelligkeit_november :
+    fuenfzehnterDesFolgemonats 2026 11 = ⟨2026, 12, 15⟩ ∧ abfuhrFaelligkeit 2026 11 = ⟨2026, 12, 15⟩ ∧
+    anmeldungFrist 2026 11 = ⟨2026, 12, 15⟩ ∧ fuenfzehnterDesFolgemonats 2026 1 = ⟨2026, 2, 15⟩ ∧
+    haftungUmfasstAbgabe 2026 11 ⟨2026, 12, 15⟩ = true ∧ haftungUmfasstAbgabe 2026 11 ⟨2026, 12, 16⟩ = false := by decide
 
 end AustrianLawLean.EStG.AbfuhrHaftung
