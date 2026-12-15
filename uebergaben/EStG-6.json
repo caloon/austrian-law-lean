@@ -271,7 +271,6 @@
   "AustrianLawLean/EStG/VerlustabzugStilleReserven.lean"
  ],
  "readme": [
-  "| [`BVG/Bundespraesident.lean`](AustrianLawLean/BVG/Bundespraesident.lean) | Art 61 bis 66 und 68 B-VG: Amtsvoraussetzungen, Gelöbnis, Verfolgung, Vertretung und Kollegium, Gnadenrecht, Übertragung des Ernennungsrechts, Anklage | `amtsvoraussetzungen_faelle`, `verfolgung_faelle`, `vertretung_faelle`, `kollegium_faelle`, `gnade_faelle`, `uebertragung_faelle`, `anklage_grenzen` |",
   "| [`EStG/PraemienZukunftsvorsorge.lean`](AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean) | §§ 108d bis 108i EStG 1988 (Hochwasser-Sonderprämie, Investitionszuwachsprämie, Lehrlingsausbildungsprämie, Zukunftsvorsorge) | `sonderpraemie_beispiele`, `praemienbeguenstigt_beispiele`, `lehrlingspraemie_beispiele`, `erstattung_beispiele`, `zwischen_lesarten`, `verfuegung_beispiele` |",
   "| [`EStG/VerrechnungMitteilungenWeitergeltung.lean`](AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean) | §§ 109 bis 112 EStG 1988 (Verrechnung, Mitteilungen, Weitergeltung des EStG 1972) | `aufteilung_summe`, `mitteilung_beispiele`, `kennung_frist_beispiele`, `weitergeltung_beispiele` |",
   "| [`EStG/Uebergangsvorschriften1989.lean`](AustrianLawLean/EStG/Uebergangsvorschriften1989.lean) | §§ 112a bis 117 EStG 1988 (Übergangsvorschriften zu Bewertung, Abschreibung, Rücklagen, Sonderausgaben) | `ruecklage_beispiele`, `verrechne_summe`, `abfertigung_beispiele`, `minderung_lesarten`, `sonderausgaben117_beispiele` |",
