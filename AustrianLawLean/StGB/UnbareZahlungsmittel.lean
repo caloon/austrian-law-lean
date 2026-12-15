@@ -466,4 +466,17 @@ theorem reue_wirkt_auf_tatbestand :
     (beurteile { vollerSachverhalt with vorsatz := .nein }).mitAufhebung (aufhebung volleReue) = .keinTatbestand := by
   decide
 
+/-- Befund: Die Zahlen der Qualifikationsstufen: Herstellen und Verfälschen (§ 241a) gewerbsmäßig oder als Mitglied einer kriminellen Vereinigung sechs Monate bis fünf Jahre, sonst bis zu drei Jahre; bei beiden Voraussetzungen gleich. -/
+theorem qualifikation_zahlen :
+    rahmen .herstellenFalsches ja nein = .strafbar 6 60 none ∧
+    rahmen .herstellenFalsches nein ja = .strafbar 6 60 none ∧
+    rahmen .herstellenFalsches nein nein = .strafbar 0 36 none ∧
+    rahmen .verfaelschenEchtes ja nein = .strafbar 6 60 none ∧
+    rahmen .verfaelschenEchtes nein ja = .strafbar 6 60 none ∧
+    rahmen .verfaelschenEchtes nein nein = .strafbar 0 36 none ∧
+    rahmen .verschaffenNichtAlleinVerfuegbares ja nein = .strafbar 6 60 none ∧
+    rahmen .verschaffenNichtAlleinVerfuegbares nein ja = .strafbar 6 60 none ∧
+    rahmen .verschaffenNichtAlleinVerfuegbares nein nein = .strafbar 0 24 none := by
+  decide
+
 end AustrianLawLean.StGB.UnbareZahlungsmittel

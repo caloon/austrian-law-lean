@@ -490,4 +490,14 @@ theorem verbrechen_vergehen (l : Lesart237) :
     (beurteile l { vollerSachverhalt with vorsatz := .nein }).deliktsart = none := by
   cases l <;> decide
 
+/-- Befund (§ 241, §§ 234, 235): Geldmünzen sind Gegenstand der Fälschungstatbestände; die Handlungen der §§ 234 und 235 passen nur zu Geldmünzen, nicht zu Banknoten. -/
+theorem muenzhandlungen_nur_muenze (l : Lesart237) :
+    gegenstandPasst l .nachmachen .geldmuenze = true ∧
+    gegenstandPasst l .verringerteMuenzeUebernehmen .geldmuenze = true ∧
+    gegenstandPasst l .verringerteMuenzeUebernehmen .banknote = false ∧
+    gegenstandPasst l .verringerteMuenzeVerschaffen .banknote = false ∧
+    gegenstandPasst l .verringerteMuenzeAusgeben .banknote = false ∧
+    gegenstandPasst l .muenzeVerringern .banknote = false := by
+  cases l <;> decide
+
 end AustrianLawLean.StGB.Geldfaelschung

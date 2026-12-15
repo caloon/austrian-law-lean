@@ -376,4 +376,12 @@ theorem verbrechen_vergehen :
     (beurteile242 { vollerSachverhalt with vorsatz := .nein }).deliktsart = none := by
   decide
 
+/-- Befund (§ 243 Abs 1, Lesart `aufgebenGenuegt`): Wer nur aufgibt, genügt auch bei mehreren Beteiligten; wer weder aufgibt noch verhindert, nicht; bloßes Mehrere-Beteiligte ohne Verhindern genügt nicht. -/
+theorem abgehalten_aufgebenGenuegt :
+    ausfuehrungAbgehalten .aufgebenGenuegt { alleinReue with mehrereBeteiligt := true } = true ∧
+    ausfuehrungAbgehalten .aufgebenGenuegt { alleinReue with aufgegeben := false, mehrereBeteiligt := true } = false ∧
+    ausfuehrungAbgehalten .aufgebenGenuegt { alleinReue with aufgegeben := false, mehrereBeteiligt := true, verhindert := true } = true ∧
+    ausfuehrungAbgehalten .aufgebenGenuegt { alleinReue with aufgegeben := false, mehrereBeteiligt := false, verhindert := true } = false := by
+  decide
+
 end AustrianLawLean.StGB.Hochverrat

@@ -409,4 +409,14 @@ theorem verbrechen_vergehen :
     (beurteile238 .amtlichesWertzeichen .nachmachen nein).deliktsart = none := by
   decide
 
+/-- Befund: `Ergebnis.aus` übernimmt die Ergebnisse der Geldfälschung unverändert; `deliktsart` unterscheidet bei sechs Monaten bis fünf Jahren Verbrechen von Vergehen. -/
+theorem aus_und_deliktsart :
+    Ergebnis.aus .keinTatbestand = .keinTatbestand ∧
+    Ergebnis.aus .offen = .offen ∧
+    Ergebnis.aus (.strafbar 6 60 none) = .strafbar 6 60 none ∧
+    (Ergebnis.strafbar 6 60 none).deliktsart = some .verbrechen ∧
+    (Ergebnis.strafbar 0 36 none).deliktsart = some .vergehen ∧
+    Ergebnis.gerichtlichNichtStrafbar.deliktsart = none := by
+  decide
+
 end AustrianLawLean.StGB.Wertzeichenfaelschung
