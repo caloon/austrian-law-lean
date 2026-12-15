@@ -24,9 +24,9 @@ Bewilligung; `none` zählt als größter Wert) und keine Aussage eines Gesetzes.
   vier Maßen kleiner oder gleich ist, nicht strenger behandelt (`rang`). Salzburg und Tirol liefern für jedes Becken
   `none`, Vorarlberg bei eingehaltenen Abstandsflächen und ohne Schutzzone immer die Anzeige
   (`laender_ohne_groessenabhaengigkeit`).
-* **Carport (`carport_kleiner_nie_strenger`):** Dasselbe für überdeckte Fläche und Höhe. Niederösterreich,
-  Salzburg und Vorarlberg liefern für jeden Carport `none` (`laender_ohne_groessenabhaengigkeit`; Vorarlberg
-  bei Abstandsflächen-Verstoß: Bewilligung).
+* **Carport (`carport_kleiner_nie_strenger`):** Dasselbe für überdeckte Fläche und Höhe. Niederösterreich und
+  Salzburg liefern für jeden Carport `none`; Vorarlberg nur bei Schutzzone oder eingehaltenen Abstandsflächen
+  (bei Abstandsflächen-Verstoß: Bewilligung; `laender_ohne_groessenabhaengigkeit`).
 * **Wo das Modell das größere Vorhaben kennt, kennt es das kleinere (`schwimmbecken_bleibt_modelliert`,
   `carport_bleibt_modelliert`).**
 * **Die Voraussetzung eingehaltener Abstandsflächen ist in der Steiermark nötig
@@ -173,7 +173,7 @@ theorem strenger_beispiel_pool_carport :
   decide
 
 /-- Länder, in denen die Größe nichts ändert (für jede `Lage`, jedes Maß): Salzburg und Tirol kennen für kein
-    Schwimmbecken eine Antwort, Salzburg, Niederösterreich und Vorarlberg für keinen Carport; Vorarlberg gibt für
+    Schwimmbecken eine Antwort, Salzburg und Niederösterreich für keinen Carport; Vorarlberg gibt für
     jedes Becken bei Schutzzone `none`, bei Abstandsflächen-Verstoß die Bewilligung, sonst die Anzeige (Carport in
     Vorarlberg: bei Schutzzone `none`, bei Verstoß die Bewilligung, sonst `none`). -/
 theorem laender_ohne_groessenabhaengigkeit (a b c d f h : Nat) (l : Lage) :
