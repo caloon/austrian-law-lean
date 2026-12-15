@@ -24864,8 +24864,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Volksbegehren.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean",
         "AustrianLawLean/VoBG/Eintragung.lean",
-        "AustrianLawLean/Faelle/Volksbegehren.lean"
+        "AustrianLawLean/WEviG/Eintragung.lean"
       ]
     },
     {
@@ -24878,9 +24881,147 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Volksbegehren.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean",
         "AustrianLawLean/VoBG/Einleitung.lean",
         "AustrianLawLean/VoBG/Eintragung.lean",
-        "AustrianLawLean/Faelle/Volksbegehren.lean"
+        "AustrianLawLean/WEviG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40188289",
+      "hash": "sha256:8271e7bbff767af4cd7d15c7ea8bcd4212c8f30038606ad0eacb07209e05070d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40251004",
+      "hash": "sha256:7e8c8815bca23ddb00f7cb3738f4b2642f61133298b4a26392162a62739d46bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40188282",
+      "hash": "sha256:2d481375e96927e7001ffbc601f57d0fcfce91915df1fb7a6ab4d8008f5284f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40271277",
+      "hash": "sha256:ca074279ac7db8ecfb220cecd158c78873de6b05f4516334642e79dc053fa518",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40188284",
+      "hash": "sha256:ff49c46dd114172463dfd4a6d4fb6693c426594ffa8c8a8a62c8faa6ee66d39d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40251006",
+      "hash": "sha256:fa2027971a9730afece7ca6989ada3d657886ddfd1e57d2f3fbc8f1e944ff1a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40188286",
+      "hash": "sha256:18cbbb81385c720048f0c60a1a555884620d21dc7c5892ee650f90b155dbb1bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40188287",
+      "hash": "sha256:10e9b22730c737f144104153e31c5cad9ea0417c1e038dd6159dd2e020826725",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40188290",
+      "hash": "sha256:ebd77a661211e0d826c37b5eb3f611d21a0a7381cbb50d7bcc54c50677274dec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Kosten.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40271278",
+      "hash": "sha256:c53c7406d40a359ca9b24ab7fcf8fb992da83197089e54570cf201bb4a4edbce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Kosten.lean"
       ]
     },
     {
@@ -85938,6 +86079,91 @@
       ]
     },
     {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40064822",
+      "hash": "sha256:3aeb1baa140db112e3fda09f8b3ff4e3638765e42e23ae1bf20e95c81e2b4da8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40210865",
+      "hash": "sha256:489bb38deace74983bc190454adfae5294b51cbbcdcdd58bf237eb60ce806d19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40210866",
+      "hash": "sha256:82820762cecaa739096aba972131b59c53e29b4b39fc54b7e45bf8b9a77cf05d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40210867",
+      "hash": "sha256:c25093144e2343502513089a02988d7cfb0126c720ddfee54c1c7d166bad3450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40064831",
+      "hash": "sha256:961cd2e020e8d9adf630493f6067954948070b2b17793017a801630b93d577a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40161707",
+      "hash": "sha256:73e1257051ae6991565f1a69f2de9e59a68c9aae487eb05197be524b7ea6051b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean"
+      ],
+      "notiz": "nur zur Entstehung von § 4 Abs 3 genannt (BGBl. I Nr. 30/2014)"
+    },
+    {
       "kurz": "StGB",
       "gesetzesnummer": "10002296",
       "art": "§",
@@ -101008,6 +101234,16 @@
       ]
     },
     {
+      "gesichtet": [],
+      "norm": "WählerevidenzG 2018 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/WEviG/Kosten.lean"
+      ]
+    },
+    {
       "norm": "UmweltinformationsG Stmk 2005 §8",
       "gericht": "Vwgh",
       "dateien": [
@@ -109846,6 +110082,36 @@
       ]
     },
     {
+      "gesichtet": [],
+      "norm": "DLSG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "3 Rechtssätze: Ra 2021/08/0127, Ro 2018/09/0007 (J01, J02) (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Dienstleistungsscheckgesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "DLSG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
       "norm": "StGB §29",
       "gericht": "Justiz",
       "dateien": [
@@ -111110,6 +111376,37 @@
         "§ 43b": "offen",
         "§ 44": "offen",
         "§ 45": "offen"
+      }
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/WEviG/Kosten.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "nicht modelliert: Titel und Promulgationsklausel",
+        "§ 1": "nicht modelliert: Führung der Wählerevidenz",
+        "§ 2": "modelliert: Abs 1 Satz 1; nicht modelliert: Festnahme und Anhaltung (Abs 1 Sätze 2 und 3), Verlegung (Abs 2), Auslandsdauer (Abs 3), Einmaligkeit der Eintragung und Aufbewahrung (Abs 5), Änderungen nur im Berichtigungsverfahren (Abs 6), Datenverarbeitung und Verknüpfung (Abs 7 und 8)",
+        "§ 3": "modelliert: Abs 1 bis 3 (ohne Abs 3 Satz 3); nicht modelliert: Abs 4 und 5 (Anschrift, Wahlkarte), Abs 6 (Anbringen, Internetangebot, Verständigung, elektronische Signatur)",
+        "§ 4": "modelliert: nur Abs 4 (Strafe); ZeWaeR und die Ermittlung von Mehrfacheintragungen (Abs 5) nicht",
+        "§ 5": "nicht modelliert: Einsichtnahme",
+        "§ 6": "modelliert: nur Abs 4 und 5 (Strafen); Antragsrecht nicht",
+        "§ 7": "modelliert: Abs 1 (Fristen); Abs 2 nicht",
+        "§ 8": "modelliert: Sätze 2 und 3 (Kalendervierteljahr); Zusammensetzung der Behörden nicht",
+        "§ 9": "nicht modelliert: Entscheidung und Richtigstellung nach Rechtskraft",
+        "§ 10": "modelliert: Abs 1 (Fristen); Verfahren vor dem Bundesverwaltungsgericht nicht",
+        "§ 11": "modelliert: Abs 2 (Frist); übrige Absätze nicht",
+        "§ 12": "nicht modelliert: Hauskundmachungen",
+        "§ 13": "modelliert: Abs 1 (Fristen nach AVG)",
+        "§ 14": "modelliert: Abs 1 bis 3; Abs 4 nicht",
+        "§ 15": "nicht modelliert: Anbringen und Abgabenfreiheit",
+        "§ 16": "nicht modelliert: Verweisungen",
+        "§ 17": "nicht modelliert: sprachliche Gleichbehandlung",
+        "§ 18": "nicht modelliert: Vollziehung",
+        "§ 19": "modelliert: nur Abs 1 Z 2 (Inkrafttreten 1. 1. 2018)"
       }
     },
     {

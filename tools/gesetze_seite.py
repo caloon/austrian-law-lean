@@ -277,7 +277,7 @@ def zeile_html(d: dict, norm: dict | None) -> str:
 
 
 def gruppenzeile(k: Knoten, kurz: str, anzahl: int, erfasst: int) -> str:
-    # `data-tiefe`: Rang in der Gliederung, damit `site/seite.js` beim Filtern leere Einheiten ausblendet
+    # `data-tiefe`: Rang in der Gliederung, damit `web/src/scripts/tabelle.ts` beim Filtern leere Einheiten ausblendet
     return (f'<tr id="g{k.nr}" class="gruppe" data-tiefe="{len(k.pfad())}"><th colspan="4">{e(k.name)} '
             f'<span class="zahl">({zahl(erfasst)} von {zahl(anzahl)})</span></th></tr>')
 
@@ -409,7 +409,7 @@ def gesetz_seitenname(kurz: str) -> str:
 
 
 def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
-    """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, md, tiefe}, Zahlen für Karte und Tabelle)."""
+    """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, titel, md, tiefe}, Zahlen für Karte und Tabelle)."""
     kurz, slg = g["kurz"], gesetz_seitenname(g["kurz"])
     eintraege = daten["eintraege"]
     normen = [n for n in stand["normen"] if n["gesetzesnummer"] == g["gesetzesnummer"] and not n.get("land")]
@@ -434,7 +434,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
               f'<p class="gz">{balken(x_s, n_s)} {zaehlung(x_s, n_s)}. Fassung vom {e(daten["stand"])}; '
               f'<a href="gesetze/{slg}.html">Gliederung und Anteile</a>.</p>\n\n'
               + tabelle_html(s, stand_map) + "\n")
-        out.append({"rel_url": s.rel_url, "md": md, "tiefe": 2})
+        out.append({"rel_url": s.rel_url, "titel": titel, "md": md, "tiefe": 2})
         einheiten.append({"pfad": s.rel_url, "titel": titel, "x": x_s, "n": n_s, "reihen": tabelle_daten(s, stand_map)})
     # Gliederungsseite: Seitenknoten und, soweit Platz ist, die Untereinheiten darin (Sprung zur Zeile in der Tabelle)
     seite_von: dict[int, list[Seite]] = {}
@@ -537,7 +537,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
             for n in ausserhalb)
         md.append('<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Hinweis</th>'
                   f"<th>Lean-Module</th></tr></thead><tbody>{reihen}</tbody></table></div>\n")
-    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "md": "\n".join(md), "tiefe": 1})
+    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "titel": f"{kurz}: {g['titel']}", "md": "\n".join(md), "tiefe": 1})
     # Dieselbe Seite und ihre Einheiten als Daten für den Bau mit Astro (web/src/pages/gesetze/, konzepte/astro-umstieg.md U3)
     daten_astro = {"id": slg, "pfad": f"gesetze/{slg}.html", "kurz": kurz, "titel": g["titel"],
                    "gesetzesnummer": g["gesetzesnummer"], "fassung": daten["stand"], "x": erfasst, "n": gesamt,
@@ -599,14 +599,14 @@ def tabellenzeile(z: dict) -> str:
     else:
         k = "Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], "")
         name = f'<a class="ris" href="{RIS_GESETZ.format(kreis=k, nr=z["nr"])}">{e(z["kurz"])}</a>'
-    # `data-wert`: wonach `site/seite.js` die Zahlenspalten ordnet und filtert (Anteil in Prozent)
+    # `data-wert`: wonach `web/src/scripts/tabelle.ts` die Zahlenspalten ordnet und filtert (Anteil in Prozent)
     return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}</td><td>{e(z['kreis'])}</td>"
             f'<td class="zahl" data-wert="{z["x"]}">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
             f'<td class="zahl anteil" data-wert="{100 * anteil:.3f}"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
 
 
 def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
-    """Mit `sortierbar` ordnet ein Klick auf den Spaltenkopf um, ein Trichter daneben filtert (`site/seite.js`).
+    """Mit `sortierbar` ordnet ein Klick auf den Spaltenkopf um, ein Trichter daneben filtert (`web/src/scripts/tabelle.ts`).
     `data-art="zahl"` ordnet nach `data-wert`, zuerst absteigend; `data-filter` wählt die Art des Filters (Text,
     Auswahl der vorkommenden Werte, Zahl von–bis). Die Reihenfolge aus dem Bau (nach „Im Modell“) gilt als geordnet."""
     if not sortierbar:
@@ -651,7 +651,7 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
         detail.append(z)
     zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
     # Die ganze Liste auf einer Seite (Haralds Vorgabe; Listen werden nicht nach Länge zerlegt, AGENTS.md 3b)
-    seiten.append({"rel_url": "gesetze/alle.html", "tiefe": 1, "md":
+    seiten.append({"rel_url": "gesetze/alle.html", "titel": "Alle Gesetze im Modell", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
                    f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet. "
                    "Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. "
