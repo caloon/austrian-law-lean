@@ -116,6 +116,8 @@ weil RS0052174 anders ausging (zur Altfassung) und nicht geklärt ist, ob sie no
   modelliert; Halbstunden sind Eingabe (`Hoehe.lean`).
 * § 3 Abs 2 (Schlechtwetterkriterien der Bauarbeiter-Urlaubs- und Abfertigungskasse): die Wertung des Schlechtwetters bleibt Parameter.
 * § 5 Abs 1 (Entscheidung des Arbeitgebers nach Anhörung des Betriebsrats), Abs 3 (Anrechnung kollektivvertraglicher Ansprüche).
+* Ob eine Unterkunft „entsprechend“ im Sinn des § 5 Abs 2 Satz 3 ist: Das Feld `Lage.unterkunftVorhanden` nimmt das Ergebnis
+  dieser Wertung als festgestellte Tatsache, eine offene Wertung kennt es nicht.
 * Der Entsendungsabschnitt (§§ 12a, 12b) und alle Verfahrens- und Aufbringungsvorschriften außerhalb von `Hoehe.lean`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -321,7 +323,8 @@ structure Lage where
   andereArbeitZumutbar : Wertung
   /-- § 5 Abs 2 Satz 3: Anwesenheit auf der Arbeitsstelle angeordnet; `some m` mit `m` Minuten am Tag, `none` sonst. -/
   anwesenheitAngeordnetMin : Option Nat
-  /-- § 5 Abs 2 Satz 3: Es stehen entsprechende Unterkünfte zur Verfügung. -/
+  /-- § 5 Abs 2 Satz 3: Es stehen entsprechende Unterkünfte zur Verfügung. Eine festgestellte Tatsache: Ob eine Unterkunft
+      „entsprechend“ ist, wertet das Modell nicht (siehe `## Nicht modelliert`). -/
   unterkunftVorhanden : Bool
   /-- Der Arbeitnehmer ist auf der Arbeitsstelle geblieben. -/
   verblieben : Bool
@@ -502,13 +505,13 @@ theorem vorrang_allgemeiner_ausfall (krank : Bool) :
 
 /-! ## Beispiele und Grenzen -/
 
-/-- Eine Lage mit Anspruch: erfasster Betrieb, Schlechtwetter ja, keine Ausnahme, Lohnausfall, ein Werktag (Montag, 15. 12. 2025). -/
+/-- Eine Lage mit Anspruch: erfasster Betrieb, Schlechtwetter ja, keine Ausnahme, Lohnausfall, ein Werktag (Dienstag, 15. 12. 2026; § 4 in der Fassung ab 1. 11. 2026). -/
 def musterAnspruch : Lage where
   geltung := .erfasst
   ausnahme := .nein
   schlechtwetter := .ja
   lohnausfall := true
-  tag := ⟨2025, 12, 15⟩
+  tag := ⟨2026, 12, 15⟩
   andereArbeitVerweigert := false
   andereArbeitZumutbar := .nein
   anwesenheitAngeordnetMin := none
@@ -518,10 +521,10 @@ def musterAnspruch : Lage where
 /-- Nicht-Leerheit: Das Muster hat Anspruch, und die Wertung sagt `ja`. -/
 theorem muster_anspruch : pruefe musterAnspruch = .anspruch ∧ anspruchW musterAnspruch = .ja := by decide
 
-/-- § 5 Abs 4: Am gesetzlichen Feiertag (8. Dezember 2025) besteht kein Anspruch, am Tag danach schon. -/
+/-- § 5 Abs 4: Am gesetzlichen Feiertag (8. Dezember 2026) besteht kein Anspruch, am Tag danach schon. -/
 theorem feiertag_grenze :
-    pruefe { musterAnspruch with tag := ⟨2025, 12, 8⟩ } = .keinAnspruch .feiertag ∧
-    pruefe { musterAnspruch with tag := ⟨2025, 12, 9⟩ } = .anspruch := by decide
+    pruefe { musterAnspruch with tag := ⟨2026, 12, 8⟩ } = .keinAnspruch .feiertag ∧
+    pruefe { musterAnspruch with tag := ⟨2026, 12, 9⟩ } = .anspruch := by decide
 
 /-- § 4 Abs 1: Ohne Lohnausfall kein Anspruch. -/
 theorem keinLohnausfall_grund : pruefe { musterAnspruch with lohnausfall := false } = .keinAnspruch .keinLohnausfall := by decide
@@ -547,7 +550,7 @@ theorem andere_arbeit :
 
 /-- Feststehend schlägt offen: Am Feiertag und ohne Lohnausfall ist die Antwort „nein“, auch bei offenen Wertungen. -/
 theorem anspruchW_feiertag_nein :
-    anspruchW { musterAnspruch with tag := ⟨2025, 12, 8⟩, schlechtwetter := .offen, ausnahme := .offen } = .nein := by decide
+    anspruchW { musterAnspruch with tag := ⟨2026, 12, 8⟩, schlechtwetter := .offen, ausnahme := .offen } = .nein := by decide
 
 /-- Feststehend schlägt offen (Lohnausfall). -/
 theorem anspruchW_keinLohnausfall_nein :

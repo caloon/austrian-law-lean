@@ -13,20 +13,20 @@ namespace AustrianLawLean.Fragen.Schlechtwetter
 /-! ## Schlechtwetterentschädigung am Bau -/
 
 open BSchEG.Anspruch BSchEG.Hoehe in
-/-- **Frage:** Ich bin Geselle bei einem Dachdeckerbetrieb, mein Stundenlohn beträgt 20 Euro. Am Dienstag, dem 9. Dezember 2025, regnet es so stark, dass die Arbeit eingestellt wird, und acht Arbeitsstunden fallen aus. Bekomme ich dafür 96 Euro Schlechtwetterentschädigung?
+/-- **Frage:** Ich bin Geselle bei einem Dachdeckerbetrieb, mein Stundenlohn beträgt 20 Euro. Am Mittwoch, dem 9. Dezember 2026, regnet es so stark, dass die Arbeit eingestellt wird, und acht Arbeitsstunden fallen aus. Bekomme ich dafür 96 Euro Schlechtwetterentschädigung?
     **Antwort:** Ja. Die Schlechtwetterentschädigung beträgt 60 vH des Lohns, der ohne Ausfall gebührt hätte (§ 6 Abs 1 BSchEG), bei 20 Euro und acht Stunden also 96 Euro. Annahmen: Das Schlechtwetter ist nach § 3 festgestellt, ich bin kein Angestellter und nicht sonst ausgenommen (§ 2), der Ausfall ist mit Lohnausfall verbunden, und ich habe keine zumutbare andere Arbeit verweigert. -/
 theorem frage_acht_stunden :
     pruefe { geltung := geltung .dachdecker false false, ausnahme := .nein, schlechtwetter := .ja, lohnausfall := true,
-             tag := ⟨2025, 12, 9⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
+             tag := ⟨2026, 12, 9⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
              anwesenheitAngeordnetMin := none, unterkunftVorhanden := false, verblieben := false } = .anspruch ∧
     entschaedigung 2000 16 = 960000 := by decide
 
 open BSchEG.Anspruch in
-/-- **Frage:** Am Montag, dem 8. Dezember 2025 (Mariä Empfängnis), regnet es auf der Baustelle den ganzen Tag. Bekomme ich Schlechtwetterentschädigung?
+/-- **Frage:** Am Dienstag, dem 8. Dezember 2026 (Mariä Empfängnis), regnet es auf der Baustelle den ganzen Tag. Bekomme ich Schlechtwetterentschädigung?
     **Antwort:** Nein. Die Bestimmungen über die Schlechtwetterentschädigung gelten nicht für gesetzliche Feiertage (§ 5 Abs 4 BSchEG). Annahme (Lesart): Gesetzliche Feiertage sind die Feiertage des § 7 Abs 2 ARG; der 8. Dezember ist einer davon. Ob Schlechtwetter vorliegt, ist dafür gleichgültig. -/
 theorem frage_feiertag :
     pruefe { geltung := geltung .hochTiefbau false false, ausnahme := .nein, schlechtwetter := .offen, lohnausfall := true,
-             tag := ⟨2025, 12, 8⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
+             tag := ⟨2026, 12, 8⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
              anwesenheitAngeordnetMin := none, unterkunftVorhanden := false, verblieben := false } = .keinAnspruch .feiertag := by decide
 
 open BSchEG.Hoehe in
@@ -43,8 +43,15 @@ theorem frage_erstattung :
 
 open BSchEG.Anspruch in
 /-- **Frage:** Mein Chef ordnet an, dass ich bei Dauerregen vier Stunden auf der Baustelle warte, bis der Regen aufhört. Ich gehe nach Hause. Verliere ich damit den Anspruch auf Schlechtwetterentschädigung?
-    **Antwort:** Nein. Der Arbeitgeber darf die Anwesenheit nur für nicht länger als drei Stunden im Tag und nur bei vorhandenen Unterkünften anordnen (§ 5 Abs 2 BSchEG); eine Anordnung von 240 Minuten ist nicht rechtmäßig. Bei einer Anordnung von genau drei Stunden (180 Minuten) mit Unterkunft wäre es anders: Wer dann geht, verliert den Anspruch. -/
+    **Antwort:** Nein. Der Arbeitgeber darf die Anwesenheit nur für nicht länger als drei Stunden im Tag und nur bei vorhandenen Unterkünften anordnen (§ 5 Abs 2 BSchEG); eine Anordnung von 240 Minuten ist nicht rechtmäßig. Bei einer Anordnung von genau drei Stunden (180 Minuten) mit Unterkunft wäre es anders: Wer dann geht, verliert den Anspruch. Annahmen: Dachdeckerbetrieb, ein Werktag (10. Dezember 2026), Schlechtwetter festgestellt, keine Ausnahme nach § 2, Lohnausfall, eine Unterkunft ist vorhanden. -/
 theorem frage_anwesenheit :
-    anordnungRechtmaessig 240 true = false ∧ anordnungRechtmaessig 180 true = true := by decide
+    anordnungRechtmaessig 240 true = false ∧ anordnungRechtmaessig 180 true = true ∧
+    pruefe { geltung := geltung .dachdecker false false, ausnahme := .nein, schlechtwetter := .ja, lohnausfall := true,
+             tag := ⟨2026, 12, 10⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
+             anwesenheitAngeordnetMin := some 240, unterkunftVorhanden := true, verblieben := false } = .anspruch ∧
+    pruefe { geltung := geltung .dachdecker false false, ausnahme := .nein, schlechtwetter := .ja, lohnausfall := true,
+             tag := ⟨2026, 12, 10⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
+             anwesenheitAngeordnetMin := some 180, unterkunftVorhanden := true, verblieben := false }
+      = .keinAnspruch .verbleibVerweigert := by decide
 
 end AustrianLawLean.Fragen.Schlechtwetter

@@ -6,7 +6,7 @@ import AustrianLawLean.BSchEG.Hoehe
 
 ## Sachverhalt
 
-Der Dachdeckerbetrieb einer Mitarbeiterin namens Selma deckt im Dezember 2026 ein Mehrfamilienhaus neu ein. Selma ist
+Der Dachdeckerbetrieb, in dem Selma arbeitet, deckt im Dezember 2026 ein Mehrfamilienhaus neu ein. Selma ist
 Dachdeckergesellin, ihr vereinbarter Stundenlohn beträgt 20 Euro brutto, dazu eine Höhenzulage von 1,50 Euro je Stunde
 und ein Schmutzzuschlag von 0,80 Euro je Stunde. Am Dienstag, dem 8. Dezember 2026, regnet es den ganzen Tag, die Baustelle
 bleibt zu. Am Mittwoch, dem 9. Dezember 2026, regnet es noch immer, der Chef stellt die Arbeit ein, acht Arbeitsstunden fallen

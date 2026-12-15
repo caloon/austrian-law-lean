@@ -99,7 +99,7 @@ zehn gezeigt), „HbG §13“ (acht Treffer), „HbG §19“ und „HbG §23“ 
 * **Die Frist des Hauseigentümers ist immer länger als die des Hausbesorgers** (`eigentuemer_frist_laenger`): Welche der beiden
   gesetzlichen Fristen auch gilt (sechs Wochen oder drei Monate gegen einen Monat), die des Hauseigentümers hat auch im ungünstigsten
   Fall der Kalenderlage mehr Tage als die längste Ein-Monats-Frist des Hausbesorgers (mindestens 42 gegen höchstens 31 Tage).
-* **Feststehend schlägt offen** (`grund_schlaegt_offen`): Steht in der Kündigung ein erheblicher Grund fest, bleibt die offene Wertung
+* **Feststehend schlägt offen** (`grund_schlaegt_offen`, `grund_ersatzwohnung_ohne_einfluss`): Steht in der Kündigung ein erheblicher Grund fest, bleibt die offene Wertung
   der Ersatzwohnung ohne Einfluss; `Kuendigung.ersatzwohnungOffen` entsteht nur ohne festgestellten Grund. Die Funktion `pruefen` ist
   monoton (`pruefen_monoton`).
 * **Hinterbliebene stehen sich bei Weiterarbeit nie schlechter** (`weiterdienst_nie_kuerzer`): Verrichten die Hinterbliebenen die
@@ -340,6 +340,13 @@ theorem grund_schlaegt_offen (k : Kuendigungslage) (g : Grund) (rest : List Grun
   unfold pruefen
   rw [h]
   split <;> simp
+
+/-- **Satz (Ersatzwohnung ohne Einfluss bei festgestelltem Grund):** Ist ein erheblicher Grund festgestellt, ändert keine Wertung der
+    Ersatzwohnung (`ja`, `nein` oder `offen`) das Ergebnis. (ausgewiesen: folgt aus der Definition, Entfaltung eines Zweigs.) -/
+theorem grund_ersatzwohnung_ohne_einfluss (k : Kuendigungslage) (g : Grund) (rest : List Grund) (h : k.gruende = g :: rest)
+    (w : Wertung) : pruefen { k with ersatzwohnung := w } = pruefen k := by
+  unfold pruefen
+  simp only [h]
 
 /-- **Satz (offen nur ohne Grund und Verzicht):** Das Ergebnis ist genau dann `ersatzwohnungOffen`, wenn kein wirksamer Verzicht
     vorliegt, kein Grund festgestellt ist und die Ersatzwohnung offen ist. -/

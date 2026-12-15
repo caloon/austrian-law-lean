@@ -3,7 +3,7 @@ import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.HeimarbG.Pflichten
 
 /-!
-# Fall 2.22: Nora näht Taschen zuhause (fiktiver Fall)
+# Fall: Nora näht Taschen zuhause (fiktiver Fall)
 
 ## Sachverhalt
 
