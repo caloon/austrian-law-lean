@@ -1855,3 +1855,13 @@ import AustrianLawLean.ABGB.ErwachsenenvertreterPflichten
 import AustrianLawLean.ABGB.ErwachsenenvertretungBestellung
 import AustrianLawLean.ABGB.ErwachsenenvertreterEntschaedigung
 import AustrianLawLean.ABGB.Kuratel
+import AustrianLawLean.ABGB.Veraeusserungsverbot
+import AustrianLawLean.ABGB.RedlichkeitBesitzer
+import AustrianLawLean.ABGB.EigentumsklageBeweis
+import AustrianLawLean.ABGB.EigentumsklageTitel
+import AustrianLawLean.ABGB.EigentumsklageFolgen
+import AustrianLawLean.ABGB.Zueignung
+import AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
+import AustrianLawLean.ABGB.ZuwachsNatuerlich
+import AustrianLawLean.ABGB.Verarbeitung
+import AustrianLawLean.ABGB.BauAufFremdem
