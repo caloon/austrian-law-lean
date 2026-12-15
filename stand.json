@@ -79996,6 +79996,526 @@
       "dateien": [
         "AustrianLawLean/RATG/Tarif.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "466d",
+      "dokumentnummer": "NOR40070102",
+      "hash": "sha256:513e06fda7bb75d868b20556a6c7745298969ebbaaaccdedba17f345e7cc3eeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandErwerberRedlichkeitWertpapier.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "466e",
+      "dokumentnummer": "NOR40070103",
+      "hash": "sha256:05e2d6f48d94c88fc267cf2447069d8b778182917269186a362a18971c7f3fcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandErwerberRedlichkeitWertpapier.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "467",
+      "dokumentnummer": "NOR12018194",
+      "hash": "sha256:fd833659bf3cba20ff36bd11191fda74b038851dec93ea1664071caa256b5faf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandrechtErloeschenTilgung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "468",
+      "dokumentnummer": "NOR12018195",
+      "hash": "sha256:eadeb7a1dd2f3c3932e42677e3b4d22644cd3929d8f44800661b24bd3a2535b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandrechtErloeschenTilgung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "469",
+      "dokumentnummer": "NOR12018197",
+      "hash": "sha256:68ecf80929f6c87df25a8177e219d7c7bef2fe3352f59e0dbebbc27610ecf026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandrechtErloeschenTilgung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "469a",
+      "dokumentnummer": "NOR12039920",
+      "hash": "sha256:c45ba88e83d20f2da480fae1e60cf25a87eb1675edd68a5158fd8363729e8b9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandrechtErloeschenTilgung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "470",
+      "dokumentnummer": "NOR12018198",
+      "hash": "sha256:ec69902d7d88c1cd387083799a810f57ccd8d85296a9a668f978941953b19bb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandrechtErloeschenTilgung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "471",
+      "dokumentnummer": "NOR12018199",
+      "hash": "sha256:319f4beda3165877273f46972f95dfeb2ff79d8de87f91e2d4884954f67aa57d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZurueckbehaltungsrechtZugUmZug.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "473",
+      "dokumentnummer": "NOR12018201",
+      "hash": "sha256:5b2642d053bb1564133a56b8dcf7e0a4a2bc284f1c72db18c528b412ea27108d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "474",
+      "dokumentnummer": "NOR12018202",
+      "hash": "sha256:4518f9ca79100b397d72c17e1418cf520e5a1cef58c317af586155159acc566b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "475",
+      "dokumentnummer": "NOR12018203",
+      "hash": "sha256:c81074f89aa9c00138ea574f745d74567f85997dee1db55af287274b3ebb9d75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "476",
+      "dokumentnummer": "NOR12018204",
+      "hash": "sha256:c26cc83a22e3310ed807cf2d498327fb48469059e03ed2ca646c0c9131350424",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "477",
+      "dokumentnummer": "NOR12018205",
+      "hash": "sha256:e2ff0931b92270a6b366bc99d6927a6395c861173dfac5a0901261bcdeb6b2a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "478",
+      "dokumentnummer": "NOR12018206",
+      "hash": "sha256:cfca374c19e0cdc65df5201637bcb3c6c4f6dd9c246e8fa1799a52c9586ef838",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "479",
+      "dokumentnummer": "NOR12018207",
+      "hash": "sha256:dd1e20e9821b72db260a45a2d8fd354dde94932439784a5fcbbeb77a5e73313f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitArtenEinteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "480",
+      "dokumentnummer": "NOR12018208",
+      "hash": "sha256:5819a4cf7e91a9ba510991712156a8f5a24c26d6972abdadccb302cd63735568",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitErwerbTitelModus.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "481",
+      "dokumentnummer": "NOR12018209",
+      "hash": "sha256:1ff1c47d9b855b48bb6b33906caf88425590656af977686af4f2059fed3501d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitErwerbTitelModus.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "483",
+      "dokumentnummer": "NOR12018211",
+      "hash": "sha256:5a6da4e70637c727d090cd7b89c80e453f43ab3725dc1aeddcd74074bee753d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitKostenErhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "486",
+      "dokumentnummer": "NOR12018214",
+      "hash": "sha256:92d15c13e28a513da559a120ab24ebf5d0fd2e96fec3a8dd002d810be738d9f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitErwerbTitelModus.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "487",
+      "dokumentnummer": "NOR12018215",
+      "hash": "sha256:bcd27c6c4a3c9fb12bf015f9b69bd522f540fdd9c13190859658ed802b7f1df5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitKostenErhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "488",
+      "dokumentnummer": "NOR12018216",
+      "hash": "sha256:55e801266a98805bd06f985a014f04449c0c9c973dc5c80c1652367510a58410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/FensterrechtDachtraufe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "489",
+      "dokumentnummer": "NOR12018217",
+      "hash": "sha256:12868f5ef7199f9caca8095ac4e38cf0f1acc24784e83a760e04d761350cc511",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/FensterrechtDachtraufe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "490",
+      "dokumentnummer": "NOR12018218",
+      "hash": "sha256:f1ef6815fbbc3664a198a4cc97e70dffa7533d82f46a325240295cab0e90005f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitKostenErhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "491",
+      "dokumentnummer": "NOR12018219",
+      "hash": "sha256:e52408959f69d97a7c05300c883620d2eac2aa94aafe15911013dc8c835382cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitKostenErhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "492",
+      "dokumentnummer": "NOR12018220",
+      "hash": "sha256:23e24e8e97745eb1d2e9ccfbd1cc00fe384e27aef11a74d6964f0390f108ee9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WegWasserServitutInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "493",
+      "dokumentnummer": "NOR12018221",
+      "hash": "sha256:695295de7a66338b178327541d4cc19e2136aac073862b5833d1f0c09be5fb89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WegWasserServitutInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "494",
+      "dokumentnummer": "NOR12018222",
+      "hash": "sha256:585219da5f6674c3a834208b7d444ab913f4ccef6b1d151f844ed8eceb30d61f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DienstbarkeitKostenErhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "495",
+      "dokumentnummer": "NOR12018223",
+      "hash": "sha256:2095f5316cfc889650521eb1f4ada9add21ad336271ac0443e6fa22be97382a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WegWasserServitutInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "496",
+      "dokumentnummer": "NOR12018224",
+      "hash": "sha256:7ff86a24be38e29b28c07ffbc8632fbbb716204e2f433fc146d4d3d2f6f65dc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WegWasserServitutInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "497",
+      "dokumentnummer": "NOR12018225",
+      "hash": "sha256:211658d4ff0e75b467d4bb592d72d4399240f759952d8d775a88584012ebaad0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WegWasserServitutInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "498",
+      "dokumentnummer": "NOR12019258",
+      "hash": "sha256:a2700834c98bcb3a916d33f238532cb5c4b710119de5f8b669dc04781b0d9dd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WeiderechtTriebvieh.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "499",
+      "dokumentnummer": "NOR12018226",
+      "hash": "sha256:ece3a60ceb1427d3d5e7788bb2d8f98d000fbf59469b5c1d5ea342bbafd3b9ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WeiderechtTriebvieh.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "500",
+      "dokumentnummer": "NOR12018227",
+      "hash": "sha256:b1ff2aed3e31d2def3ef3baa1730e7b783a918b32c2db2554ae70eba5b8214e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WeiderechtTriebvieh.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "501",
+      "dokumentnummer": "NOR12018228",
+      "hash": "sha256:765401886710c84e45ec0bd564eea0203a9bac3e2a5413316864845c990007f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WeiderechtTriebvieh.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "502",
+      "dokumentnummer": "NOR12018229",
+      "hash": "sha256:71543b6e5ad47f4adc6769a03e5e63ed7a41ac136995a75d17642eaff4a741b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WeiderechtTriebvieh.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "503",
+      "dokumentnummer": "NOR12018230",
+      "hash": "sha256:0ddea3150c5d5c6efc7cb81303bde7b4c5a60da4d82098be7b4b987928b2a7e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WeiderechtTriebvieh.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "505",
+      "dokumentnummer": "NOR12018232",
+      "hash": "sha256:adf57a42f584ed7c7f0608205fac61ebda5b67f149cd969d2e57a655ee3115f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GebrauchsrechtNutzenLasten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "506",
+      "dokumentnummer": "NOR12018233",
+      "hash": "sha256:6592bb79b4ae215125061e6219da8dfd4e37905beb0dab8337d434d2f315710e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GebrauchsrechtNutzenLasten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "507",
+      "dokumentnummer": "NOR12018234",
+      "hash": "sha256:9d9118a36608c5f77e1d78838eae13aec4244d45c354e8f787c79ee119a702a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GebrauchsrechtNutzenLasten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "508",
+      "dokumentnummer": "NOR12018235",
+      "hash": "sha256:7c75a35eabd2a522bfe83ba845394ce9730757f8e45beb4f8d61aa831c46ce22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GebrauchsrechtNutzenLasten.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -1865,3 +1865,13 @@ import AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
 import AustrianLawLean.ABGB.ZuwachsNatuerlich
 import AustrianLawLean.ABGB.Verarbeitung
 import AustrianLawLean.ABGB.BauAufFremdem
+import AustrianLawLean.ABGB.ZurueckbehaltungsrechtZugUmZug
+import AustrianLawLean.ABGB.PfandrechtErloeschenTilgung
+import AustrianLawLean.ABGB.PfandErwerberRedlichkeitWertpapier
+import AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
+import AustrianLawLean.ABGB.DienstbarkeitErwerbTitelModus
+import AustrianLawLean.ABGB.DienstbarkeitKostenErhaltung
+import AustrianLawLean.ABGB.FensterrechtDachtraufe
+import AustrianLawLean.ABGB.WegWasserServitutInhalt
+import AustrianLawLean.ABGB.WeiderechtTriebvieh
+import AustrianLawLean.ABGB.GebrauchsrechtNutzenLasten

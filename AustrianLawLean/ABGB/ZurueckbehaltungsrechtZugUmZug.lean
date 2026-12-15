@@ -1,0 +1,213 @@
+
+
+/-!
+# Zurückbehaltungsrecht (Retentionsrecht): Voraussetzungen, Zug um Zug und Abwendung (§ 471 ABGB)
+
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`): § 471 (`NOR12018199`), Überschrift „Von dem Retentions-Rechte“. Den Aufwandersatz des Besitzers (§§ 331 ff) behandelt `BesitzerRechte`, das Pfandrecht `ABGB.Pfandrecht`; dieses Modul regelt nur das Zurückbehaltungsrecht des § 471.
+
+Zitate:
+* **§ 471 ABGB:** „(1) Wer zur Herausgabe einer Sache verpflichtet ist, kann sie zur Sicherung seiner fälligen Forderungen wegen des für die Sache gemachten Aufwandes oder des durch die Sache ihm verursachten Schadens mit der Wirkung zurückbehalten, daß er zur Herausgabe nur gegen die Zug um Zug zu bewirkende Gegenleistung verurteilt werden kann. (2) Die Ausübung des Zurückbehaltungsrechtes kann durch Sicherheitsleistung abgewendet werden; Sicherheitsleistung durch Bürgen ist ausgeschlossen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage am 15. 12. 2026, Justiz, mit Text: § 471 (81 Treffer): die ersten zehn gelesen. Nicht abgefragt: die übrigen 71 Treffer, VwGH und VfGH.
+* **§ 471, OGH RS0011499** (`ECLI:AT:OGH0002:1958:RS0011499`, zuletzt 9 Ob 57/25k): »Das Bestehen eines Zurückbehaltungsrechtes ist nicht von Amts wegen wahrzunehmen. Es ist vielmehr Sache des Beklagten, dem Herausgabeanspruch des Klägers die Einwendung entgegenzusetzen, daß er an der Sache ein Zurückbehaltungsrecht ausübe.« Im Modell: `verurteilung471`, `nicht_von_amts_wegen`.
+* **§ 471, OGH RS0011525** (`ECLI:AT:OGH0002:1959:RS0011525`): »Eine Sicherheitsleistung im Sinn des § 471 ABGB kann nicht durch Auswechseln von Bestandteilen erbracht werden.« Im Modell: `abgewendet471`, `bestandteile_keine_sicherheit`.
+* **§ 471, OGH RS0011507** (`ECLI:AT:OGH0002:1975:RS0011507`): Das Retentionsrecht des Werkstätteninhabers für die Reparaturkosten eines Autos, das ohne Einwilligung des Eigentümers von einem Dritten in Reparatur gegeben wurde, komme gegenüber dem die Herausgabe fordernden Eigentümer nur zur Geltung, wenn der Reparateur in Ansehung der Befugnis des Auftraggebers gutgläubig war. Im Modell: `wirktGegenEigentuemer`.
+* **§ 471, OGH RS0011487** (`ECLI:AT:OGH0002:1926:RS0011487`): »Zurückbehaltungsrecht an einer Liegenschaft wegen Aufwendungen für sie. Zu den Aufwendungen gehört der für die Liegenschaft gezahlte Kaufpreis.« Siehe Spannungen.
+* **§ 471, OGH RS0010234** (`ECLI:AT:OGH0002:1990:RS0010234`): »Die Höhe des Aufwandersatzes kann nicht aus der Vorschrift des § 471 ABGB abgeleitet werden, sie ergibt sich aus dem jeweiligen Rechtstitel des Besitzers, etwa aus den Vorschriften der §§ 331 ff ABGB.« Das Zurückbehaltungsrecht sei zweifach begrenzt: durch die Höhe und durch den verbliebenen Wert der getätigten Aufwendungen. Nicht modelliert (Höhe des Aufwandersatzes: `BesitzerRechte`).
+* **§ 471, OGH RS0011518** (`ECLI:AT:OGH0002:1992:RS0011518`): »Das Zurückbehaltungsrecht hat auch der unredliche Besitzer, soweit dem nicht § 1440 ABGB entgegensteht.« Er dürfe es nur zugunsten des Ersatzes jenes notwendigen Aufwandes ausüben, der noch fortwirkt. **RS0011489**: Der Verwahrer könne die Zurückstellung nicht unter Berufung auf ein ihm zustehendes Zurückbehaltungsrecht verweigern. **RS0011529**: Ein vertragliches Zurückbehaltungsrecht habe rein obligatorischen Charakter. **RS0016632**, **RS0011490**: Reparatur von Leasing- und Vorbehaltsgut, Vertrauensschutz gegenüber dem Eigentümer. Nicht modelliert.
+
+## Spannungen
+
+**Wortlautfragen, die das Modell offenlässt oder ausdrücklich liest:**
+* § 471 Abs 1: „wegen des für die Sache gemachten Aufwandes“ sagt nicht, was Aufwand ist; die Höhe und der Rechtsgrund des Aufwandersatzes ergeben sich nach RS0010234 aus dem Titel des Besitzers, nicht aus § 471. Das Modell nimmt den Grund der Forderung als Eingabe (`Forderungsgrund`).
+* § 471 Abs 1: „fälligen Forderungen“: Das Modell fordert die Fälligkeit der Forderung des Zurückbehaltenden (`forderungFaellig`); die Fälligkeit der Herausgabepflicht ist nicht verlangt.
+* § 471 Abs 2 schließt nur die Sicherheit durch Bürgen aus; welche andere Sicherheit genügt und in welcher Höhe, sagt der Wortlaut nicht. Das Modell nimmt die Eignung als Eingabe (`ausreichend` in `abgewendet471`).
+* § 471 Abs 1 spricht vom Verurteilen „Zug um Zug“; ob das Gericht die Gegenleistung selbst bestimmt, regelt § 471 nicht (die Höhe der Gegenleistung ist nicht modelliert).
+
+### Kaufpreis einer Liegenschaft als Aufwand
+**Art:** Ergänzung
+
+**Wortlaut:** § 471 Abs 1 ABGB: „wegen des für die Sache gemachten Aufwandes oder des durch die Sache ihm verursachten Schadens“ (`NOR12018199`).
+
+**Rechtsprechung:** OGH RS0011487 (`ECLI:AT:OGH0002:1926:RS0011487`): »Zurückbehaltungsrecht an einer Liegenschaft wegen Aufwendungen für sie. Zu den Aufwendungen gehört der für die Liegenschaft gezahlte Kaufpreis.«
+
+**Modell:** Der Wortlaut nennt Aufwand für die Sache und Schaden durch die Sache; der Kaufpreis ist darin nicht ausdrücklich genannt. Die Rechtsprechung zählt ihn bei der Liegenschaft zu den Aufwendungen. `Lesart471` führt beide Lesarten; sie weichen nur beim Kaufpreis einer Liegenschaft ab (`lesarten_471_weichen_nur_ab`, `beispiele_zurueckbehaltung`).
+
+## Befunde
+
+* **§ 471 Abs 1: Das Zurückbehaltungsrecht besteht, wenn eine Herausgabepflicht und eine fällige Forderung wegen Aufwands für die Sache oder Schadens durch die Sache zusammenkommen (`besteht_wortlaut_gdw`); die Rechtsprechung zählt den Kaufpreis einer Liegenschaft zum Aufwand (`lesarten_471_weichen_nur_ab`).**
+* **§ 471 Abs 1: Verurteilt wird nur Zug um Zug, wenn das Recht besteht, eingewendet und nicht durch Sicherheit abgewendet wurde (`zug_um_zug_gdw`); ohne Einwendung wird ohne Gegenleistung verurteilt (`nicht_von_amts_wegen`).**
+* **§ 471 Abs 2: Eine Bürgschaft wendet die Zurückbehaltung nie ab (`buergschaft_wendet_nicht_ab`), das Auswechseln von Bestandteilen ebenso wenig (`bestandteile_keine_sicherheit`); eine ausreichende sachliche Sicherheit beendet die Wirkung (`sicherheit_wendet_ab`).**
+* **RS0011507: Gegen den Eigentümer wirkt das Retentionsrecht des Reparateurs, der die Sache von einem Dritten bekam, nur bei gutem Glauben (`eigentuemer_nur_bei_gutem_glauben`).**
+
+**Annahmen:** (1) Alle Tatsachen (Herausgabepflicht, Fälligkeit, Grund der Forderung, Einwendung, Eignung der Sicherheit, guter Glaube) sind Eingaben ohne Voreinstellung. (2) `none` und `keineHerausgabepflicht` heißen nur: Die Vorschrift regelt den Fall nicht; sie heißen nicht, dass kein Zurückbehaltungsrecht besteht. (3) Die Höhe der Gegenleistung und die Zwangsvollstreckung sind nicht Teil des Modells.
+
+## Nicht modelliert
+
+* Die Höhe des Aufwandersatzes und seine Begrenzung durch den verbliebenen Wert (RS0010234), das Zurückbehaltungsrecht des unredlichen Besitzers (RS0011518), des Verwahrers (RS0011489) und das vertragliche Zurückbehaltungsrecht (RS0011529).
+* Retentionsrecht bei Leasing und Vorbehaltseigentum (RS0016632, RS0011490), andere Zurückbehaltungsrechte außerhalb des ABGB (etwa nach dem UGB).
+* Die Form der Einwendung im Prozess und die Kosten.
+* Rechtsprechung zu § 471 jenseits der ersten zehn gelesenen Treffer, VwGH und VfGH.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ABGB.ZurueckbehaltungsrechtZugUmZug
+
+/-- Der Grund der Forderung, die durch das Zurückbehaltungsrecht gesichert werden soll (§ 471 Abs 1). -/
+inductive Forderungsgrund where
+  /-- „wegen des für die Sache gemachten Aufwandes“. -/
+  | aufwandFuerDieSache
+  /-- „des durch die Sache ihm verursachten Schadens“. -/
+  | schadenDurchDieSache
+  /-- Der für die Liegenschaft gezahlte Kaufpreis (RS0011487 zählt ihn zu den Aufwendungen). -/
+  | kaufpreisFuerLiegenschaft
+  /-- Jede andere Forderung. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Lesart des Aufwands in § 471: nur der Wortlaut oder auch die Rechtsprechung (siehe Spannungen). -/
+inductive Lesart471 where
+  | wortlaut
+  | rechtsprechung
+  deriving DecidableEq, Repr
+
+/-- Ob der Grund der Forderung ein Zurückbehaltungsrecht trägt (§ 471 Abs 1: Aufwand oder Schaden; mit der Rechtsprechung auch der Kaufpreis
+    einer Liegenschaft). -/
+def Forderungsgrund.traegt (l : Lesart471) : Forderungsgrund → Bool
+  | .aufwandFuerDieSache => true
+  | .schadenDurchDieSache => true
+  | .kaufpreisFuerLiegenschaft => decide (l = .rechtsprechung)
+  | .andere => false
+
+/-- Die Lage des Zurückbehaltenden. Keine Voreinstellungen. -/
+structure Retention where
+  /-- Er ist zur Herausgabe der Sache verpflichtet („Wer zur Herausgabe einer Sache verpflichtet ist“). -/
+  zurHerausgabeVerpflichtet : Bool
+  /-- Seine Forderung ist fällig („fälligen Forderungen“). -/
+  forderungFaellig : Bool
+  /-- Der Grund seiner Forderung. -/
+  grund : Forderungsgrund
+  deriving DecidableEq, Repr
+
+/-- § 471 Abs 1 ABGB: Wer zur Herausgabe einer Sache verpflichtet ist, kann sie zur Sicherung seiner fälligen Forderungen wegen des für die Sache
+    gemachten Aufwandes oder des durch die Sache ihm verursachten Schadens zurückbehalten. -/
+def besteht471 (l : Lesart471) (r : Retention) : Bool :=
+  r.zurHerausgabeVerpflichtet && r.forderungFaellig && r.grund.traegt l
+
+/-- Die Form der Sicherheitsleistung (§ 471 Abs 2 und RS0011525). -/
+inductive Sicherheit where
+  /-- Eine Sicherheit an einer Sache oder Geld (etwa Pfand oder Hinterlegung). -/
+  | sachlicheSicherheit
+  /-- „Sicherheitsleistung durch Bürgen ist ausgeschlossen“. -/
+  | buergschaft
+  /-- Das Auswechseln von Bestandteilen ist keine Sicherheitsleistung im Sinn des § 471 (RS0011525). -/
+  | auswechselnVonBestandteilen
+  deriving DecidableEq, Repr
+
+/-- § 471 Abs 2 ABGB: Die Ausübung des Zurückbehaltungsrechts kann durch Sicherheitsleistung abgewendet werden, nicht durch Bürgen; ebenso
+    wenig durch das Auswechseln von Bestandteilen (RS0011525). `ausreichend` sagt, ob die Sicherheit der Forderung genügt (Eingabe). -/
+def abgewendet471 (s : Sicherheit) (ausreichend : Bool) : Bool :=
+  match s with
+  | .sachlicheSicherheit => ausreichend
+  | .buergschaft => false
+  | .auswechselnVonBestandteilen => false
+
+/-- Der Inhalt der Verurteilung zur Herausgabe. -/
+inductive Verurteilung where
+  /-- „nur gegen die Zug um Zug zu bewirkende Gegenleistung“. -/
+  | zugUmZug
+  /-- Herausgabe ohne Gegenleistung. -/
+  | ohneGegenleistung
+  /-- Es besteht keine Herausgabepflicht, über die zu urteilen wäre. -/
+  | keineHerausgabepflicht
+  deriving DecidableEq, Repr
+
+/-- § 471 Abs 1 ABGB mit RS0011499: Ob das Zurückbehaltungsrecht besteht und der Beklagte es als Einwendung erhoben hat, bestimmt, ob nur Zug um
+    Zug verurteilt wird; eine Abwendung durch Sicherheit beendet die Wirkung. Das Gericht nimmt es nicht von Amts wegen wahr. -/
+def verurteilung471 (l : Lesart471) (r : Retention) (eingewendet abgewendet : Bool) : Verurteilung :=
+  if !r.zurHerausgabeVerpflichtet then .keineHerausgabepflicht
+  else if besteht471 l r && eingewendet && !abgewendet then .zugUmZug else .ohneGegenleistung
+
+/-- RS0011507 und RS0011525: Hat ein Dritter, der nicht der Eigentümer ist, die Sache in Reparatur gegeben, wirkt das Retentionsrecht des
+    Reparateurs gegen den herausverlangenden Eigentümer nur, wenn der Reparateur in Ansehung der Befugnis des Auftraggebers gutgläubig war
+    (`some true` oder `some false`). Hat der Eigentümer selbst die Sache gegeben, regeln diese Rechtssätze nichts (`none`). -/
+def wirktGegenEigentuemer (vonDrittemInReparatur gutglaeubigAnBefugnis : Bool) : Option Bool :=
+  if vonDrittemInReparatur then some gutglaeubigAnBefugnis else none
+
+/-- **Befund (§ 471 Abs 1):** Nach dem Wortlaut besteht das Zurückbehaltungsrecht genau dann, wenn der Zurückbehaltende zur Herausgabe verpflichtet
+    ist, seine Forderung fällig ist und sie auf Aufwand für die Sache oder Schaden durch die Sache beruht. -/
+theorem besteht_wortlaut_gdw (r : Retention) :
+    besteht471 .wortlaut r = true ↔
+      r.zurHerausgabeVerpflichtet = true ∧ r.forderungFaellig = true ∧
+        (r.grund = .aufwandFuerDieSache ∨ r.grund = .schadenDurchDieSache) := by
+  obtain ⟨a, b, g⟩ := r
+  cases a <;> cases b <;> cases g <;> simp [besteht471, Forderungsgrund.traegt]
+
+/-- **Befund (Lesarten zu § 471):** Die Lesarten weichen nur ab, wenn der Zurückbehaltende zur Herausgabe verpflichtet ist, seine Forderung fällig
+    ist und sie der Kaufpreis einer Liegenschaft ist. -/
+theorem lesarten_471_weichen_nur_ab (r : Retention) (h : besteht471 .wortlaut r ≠ besteht471 .rechtsprechung r) :
+    r.zurHerausgabeVerpflichtet = true ∧ r.forderungFaellig = true ∧ r.grund = .kaufpreisFuerLiegenschaft := by
+  obtain ⟨a, b, g⟩ := r
+  cases a <;> cases b <;> cases g <;> simp_all [besteht471, Forderungsgrund.traegt]
+
+/-- **Befund (§ 471 Abs 1 und RS0011499):** Wird das Zurückbehaltungsrecht nicht eingewendet, wird ohne Gegenleistung verurteilt, auch wenn es
+    bestünde. -/
+theorem nicht_von_amts_wegen (l : Lesart471) (r : Retention) (ab : Bool) (h : r.zurHerausgabeVerpflichtet = true) :
+    verurteilung471 l r false ab = .ohneGegenleistung := by
+  unfold verurteilung471
+  simp [h]
+
+/-- **Befund (§ 471 Abs 1):** Zug um Zug wird genau dann verurteilt, wenn eine Herausgabepflicht besteht, das Zurückbehaltungsrecht besteht, es
+    eingewendet und nicht durch Sicherheit abgewendet wurde. -/
+theorem zug_um_zug_gdw (l : Lesart471) (r : Retention) (e ab : Bool) :
+    verurteilung471 l r e ab = .zugUmZug ↔
+      r.zurHerausgabeVerpflichtet = true ∧ besteht471 l r = true ∧ e = true ∧ ab = false := by
+  unfold verurteilung471
+  cases h : r.zurHerausgabeVerpflichtet <;> cases e <;> cases ab <;> simp
+
+/-- **Befund (§ 471 Abs 2):** Eine Bürgschaft wendet die Zurückbehaltung nie ab, auch wenn sie der Höhe nach ausreichte. -/
+theorem buergschaft_wendet_nicht_ab (ausreichend : Bool) : abgewendet471 .buergschaft ausreichend = false := rfl
+
+/-- **Befund (RS0011525):** Auch das Auswechseln von Bestandteilen ist keine Sicherheitsleistung. -/
+theorem bestandteile_keine_sicherheit (ausreichend : Bool) : abgewendet471 .auswechselnVonBestandteilen ausreichend = false := rfl
+
+/-- **Befund (§ 471 Abs 2):** Eine ausreichende sachliche Sicherheit wendet die Zurückbehaltung ab; dann wird nicht mehr Zug um Zug verurteilt. -/
+theorem sicherheit_wendet_ab (l : Lesart471) (r : Retention) (e : Bool) :
+    abgewendet471 .sachlicheSicherheit true = true ∧
+      verurteilung471 l r e (abgewendet471 .sachlicheSicherheit true) ≠ .zugUmZug := by
+  refine ⟨rfl, ?_⟩
+  unfold verurteilung471 abgewendet471
+  split <;> simp
+
+/-- **Befund (RS0011507):** Gegen den Eigentümer wirkt das Retentionsrecht des Reparateurs, der die Sache von einem Dritten bekam, genau dann, wenn er
+    gutgläubig war. -/
+theorem eigentuemer_nur_bei_gutem_glauben (g : Bool) :
+    wirktGegenEigentuemer true g = some g ∧ wirktGegenEigentuemer false g = none := by
+  simp [wirktGegenEigentuemer]
+
+/-! ## Beispiele (Nicht-Leerheit) -/
+
+/-- Alle Ausgänge der Entscheidungsfunktionen. -/
+theorem beispiele_zurueckbehaltung :
+    besteht471 .wortlaut ⟨true, true, .aufwandFuerDieSache⟩ = true ∧
+    besteht471 .wortlaut ⟨true, true, .schadenDurchDieSache⟩ = true ∧
+    besteht471 .wortlaut ⟨true, false, .aufwandFuerDieSache⟩ = false ∧
+    besteht471 .wortlaut ⟨false, true, .aufwandFuerDieSache⟩ = false ∧
+    besteht471 .wortlaut ⟨true, true, .andere⟩ = false ∧
+    besteht471 .wortlaut ⟨true, true, .kaufpreisFuerLiegenschaft⟩ = false ∧
+    besteht471 .rechtsprechung ⟨true, true, .kaufpreisFuerLiegenschaft⟩ = true ∧
+    verurteilung471 .wortlaut ⟨true, true, .aufwandFuerDieSache⟩ true false = .zugUmZug ∧
+    verurteilung471 .wortlaut ⟨true, true, .aufwandFuerDieSache⟩ false false = .ohneGegenleistung ∧
+    verurteilung471 .wortlaut ⟨true, true, .aufwandFuerDieSache⟩ true true = .ohneGegenleistung ∧
+    verurteilung471 .wortlaut ⟨false, true, .aufwandFuerDieSache⟩ true false = .keineHerausgabepflicht ∧
+    abgewendet471 .sachlicheSicherheit true = true ∧ abgewendet471 .sachlicheSicherheit false = false ∧
+    wirktGegenEigentuemer true true = some true ∧ wirktGegenEigentuemer true false = some false ∧
+    wirktGegenEigentuemer false true = none := by
+  decide
+
+end AustrianLawLean.ABGB.ZurueckbehaltungsrechtZugUmZug
