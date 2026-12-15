@@ -66990,20 +66990,6 @@
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
-      "nummer": "144",
-      "dokumentnummer": "NOR40258355",
-      "hash": "sha256:5d4ff44398faffabe6f4e88089592b5bb7a66ac4572a211e5ec3a2f34020b27f",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14",
-      "dateien": [
-        "AustrianLawLean/FMedG/Zulaessigkeit.lean"
-      ],
-      "notiz": "nur Abs 1 Z 1 und Abs 2 Z 1 zum Vergleich zitiert"
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
       "nummer": "908",
       "dokumentnummer": "NOR12018632",
       "hash": "sha256:23ea9e2265541706b306f3b03611febd9f4bf73587ff438e359d98b779fd149c",
@@ -73829,6 +73815,528 @@
         "AustrianLawLean/ABGB/Gesetzeskopf.lean"
       ],
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40198929 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40258355",
+      "hash": "sha256:5d4ff44398faffabe6f4e88089592b5bb7a66ac4572a211e5ec3a2f34020b27f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ],
+      "notiz": "Abs 1 bis 4 in AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean modelliert; in FMedG/Zulaessigkeit nur Abs 1 Z 1 und Abs 2 Z 1 zum Vergleich zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12017707",
+      "hash": "sha256:77ffd1a544b6913a8cdeeb6f1f494b7296275e0a46dcd98046168d87bddb5398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40229401",
+      "hash": "sha256:ef2ac23acda0caa112d79560ca2b63209ec093ade01588882dd5d2287348c92f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12017708",
+      "hash": "sha256:17fed7a2c557096db3cd2ee9cba2fe512ac17ab4623b4c8550aca4de3dd28b7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12017709",
+      "hash": "sha256:c21224f992572416c16f13a7c5acc5f85928f2d6562b25b08894a9faea172438",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40258351",
+      "hash": "sha256:06c86a67862148c45bc05a9c81118ed0d3b67f83132c1d17f543eef922f73704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12017733",
+      "hash": "sha256:2b3246c5f775c56512d15794110e7cc989d3c324b05b7b17eb88a5829fd1ec6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12017712",
+      "hash": "sha256:39c1eb44305699d9b5cccbdf1740a19a84dda83bb4c19c89b6b7a1518b6be251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12017713",
+      "hash": "sha256:78a0c317b525a45dcbc2ca91eb096afd55cd696db5e948ecda5a1f28b17a38b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12017716",
+      "hash": "sha256:f80f252a917b1aa319adfab622f8618f0ca312bd0a59a7489ba72ee060f34e9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12017717",
+      "hash": "sha256:6c0624b63c7d30b8586aae7c6c1bf024913c4415108b19057e2c25f1fa2e0066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12017718",
+      "hash": "sha256:7052d11fc8452f26f3b55af9d5beae11c33b59aa538280decc06256fb129dea3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12017723",
+      "hash": "sha256:50bf9ec68f1bf37d09d86ed3b1b85c7af9d110966f3680d31aecc9c00743dee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12017728",
+      "hash": "sha256:e67b722b04bdac0fad888866a4a2ff7658ea6efe3afb9fd0b72c2917101572f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12017729",
+      "hash": "sha256:c16f645dd3b1f840aee38440cc0c757eec5e9dca7bc84aca235b6bfcb74c6418",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12017730",
+      "hash": "sha256:24e645bb496362b8659a79b101e3bb5e96cd5c7eb75a957080539a5db47180e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwandtschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12017732",
+      "hash": "sha256:cc1fd4e678475c3625c30440f377561299af39b8b2a34c94e374869fa12446f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwandtschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12017735",
+      "hash": "sha256:ab702c7eb459761686c04809d6c301fee5adfda366f3978c59c7df2f273cce4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verloebnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12017736",
+      "hash": "sha256:57b4ef9eb549da68f948acdbfae1da51287047e91efccc95a4372aaf6516e02c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verloebnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12017778",
+      "hash": "sha256:379ddf5f07a6fc464b9f0bfdb54fda383e82019e9c34f9618b6900af48d1af9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40108823",
+      "hash": "sha256:6416c4dbd4139cda480b3e52d45287273addda8572fe6a304d4771040a8ad67e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12041154",
+      "hash": "sha256:bcb8b098b3a3b4dcbb36ea43b4c3bde222de5a1f1a35f88d3bc389a2885bf44f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12017781",
+      "hash": "sha256:10dd261891493056ddb151890fb611a5815c06cd99b6132c39b828ad98c539d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12041156",
+      "hash": "sha256:3488484be6112f2aec9696a34b11a7b404b48c2034b1a628fb7158225a939fc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR12017785",
+      "hash": "sha256:50c8520da3b4bfac71f6c7455273230a0c29b117d6acef77af36a4df5d856b8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12017786",
+      "hash": "sha256:a8268bd487096b5fe322e17d1e78407f4ae59670bda3442ed982b469faadea64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12017787",
+      "hash": "sha256:b9fcacccc2f1e8f877f447f78c612beabb0a44ad86600e0ab46c915ba2b193f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR12017788",
+      "hash": "sha256:2922724723c0edfe8910472afb6867a5ae87bb5b6dc3d285cca4237ba04a1d6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR12017789",
+      "hash": "sha256:12febba80159f65fd36e68a30bc842434101a799d8151184b760735a864d9e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40146726",
+      "hash": "sha256:a253de3a0e7a8e0abb2dd4820014afc803df25b3afeb7445fd4d9d7d0e3f6255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40146727",
+      "hash": "sha256:31f8eb924d2ec3b8a2ade5c130343261747ac161cb9cb82ba817a8a79209fbb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40192977",
+      "hash": "sha256:af443105518384c822f81580bfe7ef68679efae88b45a0586ff213ed5e4f787c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40192978",
+      "hash": "sha256:ec2c5a90e625a036062cda5396761dc91e1a45c95a87fc89b17c5d9110f4b7ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40146730",
+      "hash": "sha256:a615649841779fa3c69f79440c64e1acb8097028d5457890607f58e6b48ac017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40258356",
+      "hash": "sha256:f8d8a45424896f0575d90d57aa58d5c2e748fc5232d3b91d11a46ae9e5d10665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40192979",
+      "hash": "sha256:94f8c10aa118a9e8c639a5391ecf5f67f78f76afcdcb56d52fc670a7f9b3944d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40193042",
+      "hash": "sha256:97284add222b923b371d386603fd9e0d9e1eca5dc80778d3692ceb63ed399a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40258357",
+      "hash": "sha256:ba710a69bba5c0a2ca46b15263c9127d04176e0e5d1eca1912bec2cdd5d617a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftFeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40192981",
+      "hash": "sha256:86911b4984d98ee534e64cbec6669463fb4688f4862a0be8618798cdbc95b456",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftFeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40146737",
+      "hash": "sha256:44461928f230167aabdbe153c47087e805719d7abcb320fdbe3b62c4b28a9b26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftFeststellung.lean"
+      ]
     },
     {
       "kurz": "IVF-Fonds-Gesetz",
@@ -93793,6 +94301,366 @@
       "dateien": [
         "AustrianLawLean/KtnCPG/Bewilligung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §17a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 5 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 67 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 2 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Persoenlichkeitsrechte.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 93 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 11 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 131 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 5 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 71 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 2 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Rechtsfaehigkeit.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwandtschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 6 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verwandtschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 3 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verloebnis.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 10 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verloebnis.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 29 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §89",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 1 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 55 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §91",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 256 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §92",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 148 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EheLebensgemeinschaft.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 2 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §96",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVertretung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 11 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §97",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVertretung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 113 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenMitwirkung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 31 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §99",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenMitwirkung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 4 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §100",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenMitwirkung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 7 Treffer, alle gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §139",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 35 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §140",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 768 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §141",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 170 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §142",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 263 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §143",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungAllgemein.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 56 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §144",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 54 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §145",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 38 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §146",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 11 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §147",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 13 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §148",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftFeststellung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 137 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §149",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftFeststellung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 43 Treffer, die ersten zehn gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §150",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftFeststellung.lean"
+      ],
+      "notiz": "Abfrage am 15. 12. 2026 (Paket 15): 16 Treffer, die ersten zehn gelesen"
     }
   ],
   "abdeckung": [
