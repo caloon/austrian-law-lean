@@ -37,7 +37,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 * **§ 585: Eine Verfügung durch Verweis auf einen Zettel oder eine andere Urkunde ist nur wirksam, wenn die Urkunde selbst alle Gültigkeitserfordernisse erfüllt; sonst bleibt nur die Auslegung des Willens (`verweis_wirksam_gdw`, `formungueltige_urkunde_nur_auslegung`, `verweis_offen`).**
 * **§ 586 Abs 2: Ein gemeinsames Testament in einer Urkunde ist für Ehegatten und eingetragene Partner ausdrücklich vorgesehen und widerruflich; für Verlobte und andere Personen bleibt es beim Regelfall des Abs 1, ohne dass das Modell es für sie ausschließt (`abs2_vorgesehen_gdw`, `verlobte_im_regelfall`, `geltung_beispiele`).**
-* **§ 586 Abs 2 Satz 3: Nur aus dem Widerruf einer gegenseitigen Erbeinsetzung im Testament von Ehegatten oder eingetragenen Partnern kann auf den Widerruf durch den anderen geschlossen werden; ob der Schluss gerechtfertigt ist, ist Wertung (`schluss_nur_bei_gegenseitiger_einsetzung`, `schluss_nur_im_testament_nach_abs2`, `schluss_folgt_wertung`).**
+* **§ 586 Abs 2 Satz 3: Satz 3 spricht vom Widerruf einer gegenseitigen Erbeinsetzung im Testament von Ehegatten oder eingetragenen Partnern; sonst trifft Satz 3 keine Aussage; ob der Schluss gerechtfertigt ist, ist Wertung (`schluss_nur_bei_gegenseitiger_einsetzung`, `schluss_nur_im_testament_nach_abs2`, `schluss_folgt_wertung`).**
 * **§ 586 gegen § 602: Der Kreis des Abs 2 (Ehegatten, eingetragene Partner) ist enger als der des Erbvertrags nach § 602 (zusätzlich Verlobte; `ABGB.Erbvertrag`); für ein gemeinsames Testament zweier Verlobter sieht § 586 Abs 2 nichts vor (`verlobte_im_regelfall`).**
 
 **Annahmen:** (1) Die Beziehung der Verfassenden, ob eine Erbeinsetzung gegenseitig ist, ob ein Teil sie widerrufen hat, und ob die Urkunde ihrerseits gültig ist, sind Tatsachen und Eingaben ohne Voreinstellung. (2) Die Gültigkeit der Urkunde ist eine Wertung (`ja`, `nein`, `offen`), aus `ABGB.LetzterWilleVoraussetzungen`; ob der Schluss auf den Widerruf des anderen gerechtfertigt ist, ist ebenfalls eine Wertung. (3) Der Ausgang `none` heißt: Die Vorschrift trifft keine Aussage oder der Fall ist offen.
@@ -74,7 +74,7 @@ def folge585 (urkundeGueltig : Wertung) : Option Folge585 :=
   | .nein => some .nurAuslegungshilfe
   | .offen => none
 
-/-- **Befund (§ 585):** Der Verweis ist wirksam genau dann, wenn die Urkunde alle Erfordernisse erfüllt. -/
+/-- **Befund (§ 585):** § 585 Satz 1 nennt die Erfüllung der Erfordernisse als notwendige Bedingung („nur wirksam, wenn“); dass sie auch hinreicht, ist die Umkehr, die das Modell als Annahme trifft: wirksam genau dann, wenn die Urkunde alle Erfordernisse erfüllt. -/
 theorem verweis_wirksam_gdw (u : Wertung) :
     folge585 u = some .wirksameVerfuegung ↔ u = ja := by
   cases u <;> simp [folge585]

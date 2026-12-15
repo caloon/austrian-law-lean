@@ -54,7 +54,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 * **§ 614: Aus den möglichen Auslegungen gilt die, die die Freiheit des Erben am wenigsten einschränkt (`freieste_minimal`, `freieste_nicht_leer`); bei Zweifel zwischen Ersatz- und Nacherbschaft bleibt es bei der Ersatzerbschaft (`zweifel_nacherbschaft_oder_ersatz`); der Überrest geht der vollen Nacherbschaft vor (`ueberrest_vor_voll`); ein feststehender Wille geht vor (`feststehender_wille_geht_vor`).**
 * **§ 615 Abs 1: Die Ersatzerbschaft erlischt im Zweifel mit dem Antritt des Erben, ohne Antritt trifft Satz 1 keine Aussage (`ersatzerbschaft_erlischt_im_zweifel`); die Nacherbschaft erlischt, wenn kein berufener Nacherbe mehr vorhanden ist oder die aufschiebende Bedingung endgültig ausfällt (`nacherbschaft_erlischt_aus_den_gruenden`); liegt keiner der beiden Gründe vor, trifft der Wortlaut keine Aussage (`ohne_grund_keine_aussage`); sie endet auch durch Übereinkommen (`einvernehmlich_beendet`).**
-* **§ 615 Abs 2: Das Recht des Nacherben geht im Zweifel auf seine Erben über; bei einem ungewissen Ereignis im Zweifel nicht (`lesarten_615_weichen_nur_ab`).**
+* **§ 615 Abs 2: Das Recht des Nacherben geht im Zweifel auf seine Erben über; bei einem ungewissen Ereignis im Zweifel nicht (`uebergang615_beispiele`); die Lesarten weichen nur dort und bei der aufschiebenden Bedingung ab (`lesarten_615_weichen_nur_ab`).**
 * **§ 616: Die Nacherbschaft für eine vermeintlich testierunfähige Person ist im Zweifel ungültig, wenn sie bei Errichtung testierfähig war (`ungueltig616_im_zweifel`, `ungueltig616_ohne_voraussetzung`); die für eine tatsächlich Testierunfähige erlischt im Zweifel mit späterer Testierfähigkeit und lebt nicht wieder auf (`erloschen_bleibt_erloschen`); wird die Person nie testierfähig, trifft Abs 2 keine Aussage (`ohne_spaetere_faehigkeit_keine_aussage`).**
 * **§ 617: Die für ein kinderloses Kind des Verfügenden angeordnete Ersatz- oder Nacherbschaft erlischt im Zweifel, wenn es erbfähige Kinder hinterlässt (`erlischt617_im_zweifel`); fehlt eine Voraussetzung, trifft § 617 keine Aussage (`erlischt617_ohne_voraussetzung`).**
 
@@ -250,7 +250,7 @@ inductive Uebergang615 where
   deriving DecidableEq, Repr
 
 /-- § 615 Abs 2: Geht das Recht des vor dem Nacherbfall verstorbenen Nacherben im Zweifel auf seine Erben über (`gehtUeber` = `true`)? `w` ist der Wille, dass
-    das Recht auf die Erben übergeht. Bei ungewissem Ereignis spricht die Vermutung nach der Rechtsprechung (RS0012568) dagegen. -/
+    das Recht auf die Erben übergeht. Bei ungewissem Ereignis spricht die Vermutung nach der Rechtsprechung (RS0012568) dagegen. Bei aufschiebender Bedingung gibt die Rechtsprechung (RS0127624, § 703) keine Aussage; das Modell gibt sie in jedem `w`, auch bei feststehendem Willen, weil die Bedingung nach § 703 beurteilt wird, der nicht in diesem Paket liegt. -/
 def uebergang615 (les : Lesart615) (fall : Nacherbfall615) (w : WilleZweifel) : Uebergang615 :=
   let ueber (b : Bool) : Uebergang615 := if b then .gehtUeber else .gehtNichtUeber
   match les with
@@ -261,8 +261,8 @@ def uebergang615 (les : Lesart615) (fall : Nacherbfall615) (w : WilleZweifel) : 
     | .ungewissesEreignis => ueber (folgeImZweifel false w)
     | .aufschiebendeBedingung => .keineAussage
 
-/-- **Befund (Lesarten):** Die Lesarten weichen nur ab, wenn der Nacherbfall kein reiner Tod des Vorerben ist und der Wille nicht feststeht
-    (aufschiebende Bedingung) oder bei ungewissem Ereignis im Zweifel. -/
+/-- **Befund (Lesarten):** Die Lesarten weichen nur ab bei ungewissem Ereignis ohne feststehenden Willen (`unklar`) und bei der
+    aufschiebenden Bedingung (dort in jedem `w`). -/
 theorem lesarten_615_weichen_nur_ab (fall : Nacherbfall615) (w : WilleZweifel) :
     uebergang615 .wortlaut fall w ≠ uebergang615 .mitRechtsprechung fall w ↔
       (fall = .ungewissesEreignis ∧ w = .unklar) ∨ fall = .aufschiebendeBedingung := by

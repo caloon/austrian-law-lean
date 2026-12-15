@@ -58,7 +58,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 654: Ist die Leistung ohne Verschulden unmöglich, gibt es keinen Ersatz; verkehrsfähige Sachen, die der Nehmer aus rechtlichen Gründen nicht erwerben kann, werden mit dem Verkehrswert ersetzt (`unmoeglich_ohne_verschulden_kein_ersatz`, `rechtlich_nicht_erwerbbar_verkehrswert`, `verschuldet_keine_aussage`).**
 * **§ 656: Im Zweifel wählt der Erbe (`wahl_im_zweifel_erbe`); Erbe und Dritter müssen ein bedürfnisgerechtes Stück wählen, der Vermächtnisnehmer jedes (`nehmer_waehlt_frei`, `erbe_dritter_bedarfsgerecht`). § 660 Abs 2: Auch bei mehreren bestimmten Sachen kann die Wahl überlassen werden; ohne Bestimmung trifft der Wortlaut keine Aussage, wer wählt (`bestimmte_sachen_wahl_ueberlassen`, `bestimmte_sachen_im_zweifel_keine_aussage`).**
 * **§§ 657, 658: Soll die Gattung aus dem Eigentum des Verstorbenen stammen, ist das Vermächtnis ungültig, wenn nichts vorhanden ist, sonst gebührt das Vorhandene; stammt sie nicht ausdrücklich daraus, muss der Erbe das Fehlende verschaffen (`eigentum_nichts_vorhanden_ungueltig`, `eigentum_nur_vorhandene`, `ohne_bestimmung_vollstaendig`); ein Geldvermächtnis ist nach dem Wortlaut in jedem Fall in der bestimmten Summe zu zahlen (`geld_wortlaut_zahlt_summe`).**
-* **§ 659: Das Gericht bestimmt, wenn der Dritte oder der wahlberechtigte Vermächtnisnehmer nicht wählen kann oder will, nicht, wenn der Erbe nicht wählt (`gericht_nur_bei_dritten_und_nehmer`).**
+* **§ 659: Das Gericht bestimmt, wenn der Dritte oder der wahlberechtigte Vermächtnisnehmer nicht wählen kann oder will, beim Erben gibt das Modell keine Aussage (`gericht_nur_bei_dritten_und_nehmer`; das Modell ergibt `gericht` nur in den beiden ersten Fällen).**
 * **§ 660: Eine bestimmte Sache gebührt höchstens einmal, auch wenn sie mehrfach vermacht ist (`bestimmte_sache_hoechstens_einmal`); andere Vermächtnisse gebühren im Zweifel so oft, wie sie wiederholt wurden (`andere_im_zweifel_so_oft`, `ausdruecklich_einmal`).**
 * **§ 661: Stand die Sache bei Errichtung schon im Eigentum des Nehmers, ist das Vermächtnis ungültig; hat er sie später erworben, gebührt der Verkehrswert; hat er sie vom Verstorbenen unentgeltlich erhalten, ist es aufgehoben (`erwerb661_beispiele`, `unentgeltlich_hebt_auf`).**
 
@@ -199,7 +199,7 @@ def wahlende659 (wer : Wer) (kannUndWill : Bool) : Option Wahlende :=
   | .dritter => some (if kannUndWill then .dritter else .gericht)
   | .vermaechtnisnehmer => some (if kannUndWill then .vermaechtnisnehmer else .gericht)
 
-/-- **Befund (§ 659):** Das Gericht bestimmt genau dann, wenn der Dritte oder der Vermächtnisnehmer nicht wählt; der Erbe ist nicht erfasst. -/
+/-- **Befund (§ 659):** Modell: `gericht` ergibt sich genau dann, wenn der Dritte oder der Vermächtnisnehmer nicht wählt; § 659 sagt nur „wenn“, für den Erben gibt `wahlende659` `none`. -/
 theorem gericht_nur_bei_dritten_und_nehmer (w : Wer) (k : Bool) :
     wahlende659 w k = some .gericht ↔ (w = .dritter ∨ w = .vermaechtnisnehmer) ∧ k = false := by
   cases w <;> cases k <;> simp [wahlende659]

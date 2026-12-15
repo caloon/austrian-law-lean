@@ -42,7 +42,7 @@ Abfrage am 15. 12. 2026, Justiz, `ris.py judikatur "ABGB §603" --text --anzahl 
 
 ## Befunde
 
-* **§ 603: Die Schenkung auf den Todesfall ist auch nach dem Tod als Vertrag anzusehen, wenn kein Widerrufsrecht vorbehalten ist und sie als Notariatsakt aufgenommen wurde; fehlt eines von beiden, trifft der Wortlaut keine Aussage (`vertrag_gdw`, `ohne_notariatsakt_kein_vertrag`, `widerrufsvorbehalt_kein_vertrag`, `potestativbedingung_wie_vorbehalt`).**
+* **§ 603: Die Schenkung auf den Todesfall ist auch nach dem Tod als Vertrag anzusehen, wenn kein Widerrufsrecht vorbehalten ist und sie als Notariatsakt aufgenommen wurde; fehlt eines von beiden, trifft der Wortlaut keine Aussage (`vertrag_bei_notariatsakt_ohne_vorbehalt`, `ohne_notariatsakt_kein_vertrag`, `widerrufsvorbehalt_kein_vertrag`, `potestativbedingung_wie_vorbehalt`).**
 * **RS0018840: Ist die Schenkung zu Lebzeiten vollzogen, liegt eine Schenkung unter Lebenden vor (`vollzogen_unter_lebenden`).**
 * **RS0103394: Ohne Übergabe, bei Liegenschaften ohne Einverleibung, geht das Eigentum auch mit dem Tod nicht über (`eigentum_nur_mit_uebergabe`, `eigentum_liegenschaft_nur_mit_einverleibung`); der Tod ist im Modell keine Eingabe des Eigentumserwerbs, er ersetzt Übergabe und Einverleibung also nicht (durch die Eingaben ausgedrückt, nicht als eigener Satz bewiesen); sind Übergabe oder Einverleibung vorhanden, trifft der Rechtssatz keine Aussage über die weiteren Voraussetzungen des Erwerbs.**
 * **RS0134367: Die Folgen des ErbRÄG 2015 gelten auch für vor 2017 errichtete Schenkungen, wenn der Erblasser nach dem 31. 12. 2016 starb (`erbRAeGAnwendbar_grenze`).**
@@ -90,17 +90,18 @@ def behandlung603 (les : Lesart603) (vollzogen notariatsakt widerrufVorbehalten 
     | .wortlaut => none
     | .mitRechtsprechung => some .vermaechtnis
 
-/-- **Befund (§ 603 Satz 1):** Eine nicht zu Lebzeiten vollzogene Schenkung ist genau dann als Vertrag anzusehen, wenn ein Notariatsakt vorliegt und kein
-    Widerrufsrecht vorbehalten ist (und keine Potestativbedingung die Bindung umgeht). -/
-theorem vertrag_gdw (les : Lesart603) (n w p : Bool) :
+/-- **Befund (§ 603 Satz 1):** Das Modell (nicht das Gesetz) ergibt `vertrag` genau dann, wenn ein Notariatsakt vorliegt und kein
+    Widerrufsrecht vorbehalten ist (und keine Potestativbedingung die Bindung umgeht); § 603 Satz 1 sagt nur „wenn“, in den anderen Fällen gibt die Funktion nicht `vertrag`
+    (laut Kopf trifft der Wortlaut dort keine Aussage). -/
+theorem vertrag_bei_notariatsakt_ohne_vorbehalt (les : Lesart603) (n w p : Bool) :
     behandlung603 les false n w p = some .vertrag ↔ n = true ∧ w = false ∧ p = false := by
   cases les <;> cases n <;> cases w <;> cases p <;> simp [behandlung603]
 
-/-- **Befund (§ 603 Satz 1):** Ohne Notariatsakt ist die Schenkung nicht als Vertrag anzusehen. -/
+/-- **Befund (§ 603 Satz 1):** Ohne Notariatsakt ergibt das Modell nicht `vertrag` (§ 603 Satz 1 sagt dazu nichts; keine Aussage des Gesetzes über das Gegenteil). -/
 theorem ohne_notariatsakt_kein_vertrag (les : Lesart603) (w p : Bool) : behandlung603 les false false w p ≠ some .vertrag := by
   cases les <;> cases w <;> cases p <;> simp [behandlung603]
 
-/-- **Befund (§ 603 Satz 1):** Mit vorbehaltenem Widerrufsrecht ist die Schenkung nicht als Vertrag anzusehen, auch mit Notariatsakt. -/
+/-- **Befund (§ 603 Satz 1):** Mit vorbehaltenem Widerrufsrecht ergibt das Modell nicht `vertrag`, auch mit Notariatsakt. -/
 theorem widerrufsvorbehalt_kein_vertrag (les : Lesart603) (p : Bool) : behandlung603 les false true true p ≠ some .vertrag := by
   cases les <;> cases p <;> simp [behandlung603]
 

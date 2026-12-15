@@ -33,7 +33,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 608 Abs 2 „nichts anderes verfügt“: Der Wortlaut nennt keine anderen Zeitpunkte; das Modell nimmt den verfügten Zeitpunkt als Eingabe.
 * § 609 „nach dem Willen des Verstorbenen“: Wie dieser Wille festgestellt wird, regelt § 614 (`ABGB.NacherbschaftAuslegungErloeschen`); das Modell nimmt ihn als Eingabe.
 * § 610 Abs 1 „im Zweifel“ und „über die Verlassenschaft zu testieren“: Der Wortlaut nennt Verbote und Gebote, die die ganze Verlassenschaft betreffen; ob auch Teile gemeint sind, sagt er nicht.
-* § 610 Abs 1 „zugunsten einer bestimmten Person“: Der Wortlaut erfasst das Gebot nur, wenn es zugunsten einer bestimmten Person ergeht; ein Gebot ohne bestimmte Person nennt er nicht (das Modell gibt dafür keine Aussage; RS0012351 deutet ein Testiergebot sinngemäß in eine Substitution »zugunsten der zu bedenkenden Personen« um, ohne darüber hinaus etwas zu verlangen).
+* § 610 Abs 1 „zugunsten einer bestimmten Person“: Der Wortlaut erfasst das Gebot nur, wenn es zugunsten einer bestimmten Person ergeht; ein Gebot ohne bestimmte Person nennt er nicht (das Modell gibt dafür keine Aussage; RS0012351 deutet ein Testiergebot sinngemäß in eine Substitution »zugunsten der zu bedenkenden Personen« um, der Rechtssatz sagt nicht, ob darüber hinaus etwas verlangt wird).
 * § 609 „nach dem Willen des Verstorbenen nur das erhalten soll, was beim Ableben des Vorerben noch übrig ist“: § 609 definiert die Nacherbschaft auf den Überrest; das Modell führt die Art der Nacherbschaft als Eingabe (voll oder Überrest) und prüft den Tatbestand nicht; der Wille wird nach § 614 festgestellt.
 * § 611 gegen § 612 „Zeitpunkt“: § 611 spricht vom „Zeitpunkt der Errichtung der Nacherbschaft“, § 612 vom „Zeitpunkt der Errichtung der letztwilligen Verfügung“; ob beide Zeitpunkte dasselbe meinen, sagt der Wortlaut nicht. Das Modell nimmt beide als denselben Zeitpunkt.
 * § 611 „bereits gezeugt (§ 22) oder geboren“: Der Wortlaut sagt nicht, ob der Tag der Zeugung oder der Errichtung selbst zählt; das Modell führt den Tag der Zeugung und den der Errichtung als Zahlen und zählt Gleichheit als Zeitgenossenschaft.
@@ -224,7 +224,7 @@ theorem gemischte_kette_beispiel :
 
 /-! ## Rechte des Vorerben (§ 613 ABGB) -/
 
-/-- Zweck einer Verfügung des Vorerben (§ 613 Abs 2). -/
+/-- Zweck einer Verfügung des Vorerben (§ 613 Abs 2). Die Einordnung („ordentliche Verwaltung“, „Schäden“ sind unbestimmte Rechtsbegriffe) ist Eingabe des Aufrufers; `sonstiger` heißt: keiner der drei Zwecke steht fest. Das Modell hat dafür keinen eigenen Offen-Ausgang. -/
 inductive Zweck613 where
   /-- Erfüllung von Verbindlichkeiten der Verlassenschaft. -/
   | verbindlichkeitErfuellen
