@@ -1952,6 +1952,13 @@ import AustrianLawLean.StGB.Staatsgewalt
 import AustrianLawLean.StGB.Terrorismus
 import AustrianLawLean.StGB.UnterlassungVerhinderung
 import AustrianLawLean.StGB.Wahldelikte
+import AustrianLawLean.StGB.AnmerkungsartikelUebergang
+import AustrianLawLean.StGB.AnmerkungsartikelUmsetzung
+import AustrianLawLean.StGB.InkrafttretenStammfassung
+import AustrianLawLean.StGB.Schlussbestimmungen
+import AustrianLawLean.StGB.UebergangStammfassung
+import AustrianLawLean.StGB.VerbrechenAggression
+import AustrianLawLean.StGB.VorgesetztenAufsicht
 import AustrianLawLean.ABGB.LetzterWilleVoraussetzungen
 import AustrianLawLean.ABGB.LetzterWilleIrrtum
 import AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
