@@ -75,9 +75,9 @@ sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe 
 ## Befunde im Vergleich
 
 Die Befunde von Offenes Recht waren bis 15. 12. 2026 alle Mehrdeutigkeiten, meist Fragen der Kalenderrechnung oder nach „und“
-und „oder“. Dreizehn davon (Befund 1 bis 13) haben wir einzeln gegen RIS, Rechtsprechung und Materialien geprüft. Bei zweien
+und „oder“. Fünfzehn davon (Befund 1 bis 15) haben wir einzeln gegen RIS, Rechtsprechung und Materialien geprüft. Bei zweien
 klärt schon eine Entscheidung des OGH die Frage (§ 50 Abs 2 StGB, § 413 ABGB), bei anderen fanden sich zusätzliche Belege oder
-keine Entscheidung. Die Ergebnisse stehen in den Modulen und im Register `Befunde.Register`, die Einzelheiten je Befund auf der
+keine Entscheidung; zu § 1084 ABGB (Befund 14) und § 27g KSchG (Befund 15) blieb die Frage im Wortlaut offen, beide Lesarten stehen im Modul. Die Ergebnisse stehen in den Modulen und im Register `Befunde.Register`, die Einzelheiten je Befund auf der
 Seite [Befunde](befunde.md) (Abschnitt „Querschnitt und Grundlagen“).
 
 ## Was wir voneinander lernen können
