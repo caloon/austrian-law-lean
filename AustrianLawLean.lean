@@ -1916,3 +1916,16 @@ import AustrianLawLean.ABGB.FensterrechtDachtraufe
 import AustrianLawLean.ABGB.WegWasserServitutInhalt
 import AustrianLawLean.ABGB.WeiderechtTriebvieh
 import AustrianLawLean.ABGB.GebrauchsrechtNutzenLasten
+import AustrianLawLean.StGB.Partnerschaftstaeuschung
+import AustrianLawLean.StGB.Kindesentziehung
+import AustrianLawLean.StGB.Familienpflichten
+import AustrianLawLean.StGB.SexuelleIntegritaet
+import AustrianLawLean.StGB.Autoritaetsverhaeltnis
+import AustrianLawLean.StGB.Prostitution
+import AustrianLawLean.StGB.Kindesmissbrauchsmaterial
+import AustrianLawLean.StGB.SittlicheGefaehrdung
+import AustrianLawLean.StGB.SexuelleBelaestigung
+import AustrianLawLean.StGB.Taetigkeitsverbot
+import AustrianLawLean.StGB.TierquaelereiGerichtlich
+import AustrianLawLean.StGB.Urkundenfaelschung
+import AustrianLawLean.StGB.Urkundennebendelikte
