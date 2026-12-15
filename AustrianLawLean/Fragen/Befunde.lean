@@ -6,6 +6,8 @@ import AustrianLawLean.StGB.Erschwerungsgruende
 import AustrianLawLean.StGB.Bewaehrungshilfe
 import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.Uferbefestigung
+import AustrianLawLean.ABGB.BessererKaeufer
+import AustrianLawLean.KSchG.Heimvertrag
 
 /-!
 # Fragen: Befunde und Register, Zustellung durch Übersendung, weitere Mehrdeutigkeiten
@@ -28,11 +30,11 @@ theorem frage_ein_fall_genuegt :
   Befunde.Register.befund_vignette
 
 /-- **Frage:** Was heißt es, dass ein Befund im Register formal belegt ist: Ist er belegt, wenn die Aussage in der Form seiner Art bewiesen ist?
-    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der einundzwanzig Einträge des Registers trägt den Beweis seiner Aussage (sechzehn Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
-    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; dreizehn Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
+    **Antwort:** Ja, belegt heißt im Modell nur: bewiesen. Jeder der dreiundzwanzig Einträge des Registers trägt den Beweis seiner Aussage (achtzehn Mehrdeutigkeiten, ein Widerspruch, ein toter Verweis, ein Schwellenfehler,
+    eine Lücke, ein Leerlauf). Dass die Aussage die Rechtslage richtig beschreibt oder einen Fehler des Gesetzes zeigt, folgt daraus nicht; fünfzehn Einträge hat auch die Plattform Offenes Recht unabhängig gemeldet. -/
 theorem frage_formal_belegt :
-    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 21 ∧
-    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 13 :=
+    (∀ b ∈ Befunde.Register.belegte, b.aussage) ∧ Befunde.Register.register.length = 23 ∧
+    (Befunde.Register.register.filter (·.offenesRecht.isSome)).length = 15 :=
   ⟨Befunde.Register.register_belegt, Befunde.Register.register_laenge, Befunde.Register.register_offenes_recht.1⟩
 
 open Grundlagen.Befund Grundlagen.Stufenbau in
@@ -102,7 +104,7 @@ theorem frage_amtstafel :
     beschwerdefristEnde kalender2026 (zugestelltAm .amTagDanach (tagNr 2026 12 7)) = tagNr 2027 1 19 := by
   decide
 
-/-! ## Weitere Mehrdeutigkeiten: Bewährungshilfe, Mündelsicherheit, Uferbefestigung -/
+/-! ## Weitere Mehrdeutigkeiten: Bewährungshilfe, Mündelsicherheit, Uferbefestigung, Vorbehalt eines besseren Käufers, Kaution im Heim -/
 
 open StGB.Bewaehrungshilfe in
 /-- **Frage:** Ein Rechtsbrecher wird nach einer Verurteilung wegen eines Sexualdelikts (§ 50 Abs 2 Z 2a StGB) bedingt entlassen, die Prognose ist günstig. Darf das Gericht von der Bewährungshilfe absehen, weil der Satz nur „in den Fällen der Z 1 bis 2“ ein Absehen vorsieht?
@@ -129,6 +131,24 @@ open ABGB.Uferbefestigung in
 theorem frage_uferbefestigung :
     erlaubnisNoetig .nurAehnliche .uferbefestigung = false ∧ erlaubnisNoetig .auchBefestigung .uferbefestigung = true ∧
     wrg41Abs3 .nichtSchiffbar = .ohneBewilligungBefugt ∧ wrg41Abs3 .schiffOderFloss = .nichtErfasst := by
+  decide
+
+open ABGB.BessererKaeufer in
+/-- **Frage:** Ein Kaufstück wird unter dem Vorbehalt eines besseren Käufers übergeben, ohne dass eine Zeit ausdrücklich bestimmt wird; der Verkäufer setzt eine Frist bis 14. März 2027. Wie lange kann er einen besseren Käufer noch vorziehen (§ 1084 Satz 2 ABGB: „wird der bey dem Kaufe auf die Probe angenommene Zeitraum vermuthet“)?
+    **Antwort:** Offen: Seit 1. Jänner 2007 nennt § 1082 ABGB keine gesetzliche Probezeit mehr, nur noch eine vom Verkäufer gesetzte angemessene Frist, und § 1084 wurde nicht angepasst. Gilt die gesetzte Frist (Lesart A), ist der 14. März 2027 der letzte Tag; läuft die Vermutung leer (Lesart B), ergibt sich aus § 1084 keine Zeit.
+    Eine ausdrückliche Zeitbestimmung geht in beiden vor. Eine Entscheidung fand sich nicht, die Materialien zum HaRÄG nennen § 1084 nicht (`ABGB.BessererKaeufer`). Offenes Recht hat die Frage als Befund 14 gemeldet. -/
+theorem frage_besserer_kaeufer_zeit :
+    zeitende1084L .gesetzteFrist none (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 14⟩ ∧ zeitende1084L .leerlauf none (some ⟨2027, 3, 14⟩) = none ∧
+    zeitende1084L .leerlauf (some ⟨2027, 3, 31⟩) (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 31⟩ := by
+  decide
+
+open KSchG.Heimvertrag in
+/-- **Frage:** Wie hoch darf die Kaution eines Heimbewohners sein, dessen Entgelt von der Sozialhilfe getragen wird und dessen Monatsentgelt 200 Euro beträgt (§ 27g Abs 1 KSchG)?
+    **Antwort:** Offen: Tritt der Betrag von 300 Euro an die Stelle des Monatsentgelts (Lesart B, Voreinstellung im Modell), sind 300 Euro zulässig; bleibt das Monatsentgelt Grenze und kommt 300 Euro hinzu (Lesart A), nur 200 Euro. Ab einem Monatsentgelt von 300 Euro
+    sind beide gleich. Eine Entscheidung fand sich nicht; die Materialien nennen 300 Euro als Obergrenze, ohne zum Entgelt unter 300 Euro etwas zu sagen (`KSchG.Heimvertrag`). Offenes Recht hat die Frage als Befund 15 gemeldet. -/
+theorem frage_kaution_sozialhilfe :
+    kautionHoechstL .nurGrenze true 20000 = 30000 ∧ kautionHoechstL .monatsentgeltUndGrenze true 20000 = 20000 ∧
+    kautionHoechstL .nurGrenze true 30000 = kautionHoechstL .monatsentgeltUndGrenze true 30000 := by
   decide
 
 end AustrianLawLean.Fragen.Befunde
