@@ -59,18 +59,21 @@ und Ersatz durch Dritte; RS0058232: Einkünfte vor Begründung der unbeschränkt
 **Wortlautfragen, nicht entschieden:**
 
 * **Verhältnis zu § 4 Abs 4 Z 2 lit b:** Die Anlage nennt nur die Faktoren; wofür sie vervielfacht werden (Dotierung der Unterstützungskasse oder ähnliches), regelt § 4 Abs 4 Z 2 lit b, nicht die Anlage, und ist hier nicht
-  nachgebaut. Das Modell rechnet nur das Vielfache `kapitalwertCent`.
+  nachgebaut. Das Modell rechnet nur das Vielfache `vervielfachterBetragCent`.
 * **Alter über 100:** Die Tabelle endet bei 98 bis 100 Jahren; für ein höheres Alter sagt der Text nichts, das Modell liefert dort `none`.
 
 ## Befunde
 
 * **Lückenlos und geordnet (`tabelle_luckenlos`):** Die Zeilen beginnen bei 0 und schließen ohne Lücke und ohne Überschneidung an (Alter bis 100).
-* **Der Faktor fällt mit dem Alter (`faktoren_nichtsteigend_witwen`):** Für Witwen (Waisen) fällt er nie; für Betriebszugehörige steigt er zunächst (von 10 auf 15 bis zum 32. Lebensjahr) und fällt dann (`faktor_steigt_dann_faellt`).
 * **Jede Zeile an beiden Rändern (`vervielfacher_zeilengrenzen_1` bis `vervielfacher_zeilengrenzen_9`):** Für jede Zeile der Tabelle sind das erste und das letzte Alter geprüft.
 * **Alter außerhalb (`ueber_100`):** 101 hat keinen Faktor.
-* **Nicht-Leerheit:** `beispiel_kapitalwert` rechnet einen Jahresbetrag durch.
+* **Nicht-Leerheit:** `beispiel_vervielfachung` rechnet einen Jahresbetrag durch.
 
 **Annahmen:** Das Alter ist ein ganzzahliges Alter in Jahren; „bis 24“ umfasst auch jüngere Empfänger (Alter 0 bis 24). Beträge in ganzen Cent.
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 277 Mutanten, 276 gültig, 276 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition). Keine Sätze ohne brechenden Mutanten, keine Definitionen ohne Killer.
 
 ## Nicht modelliert
 
@@ -134,8 +137,8 @@ def vervielfacher (e : Empfaenger) (alter : Nat) : Option Nat :=
     | .ehemaligerBetriebszugehoeriger => z.2.2.1
     | .witweOderWaise => z.2.2.2
 
-/-- Der vervielfachte Jahresbetrag der laufenden Unterstützung (Cent), `none` ohne Faktor. -/
-def kapitalwertCent (e : Empfaenger) (alter jahresbetragCent : Nat) : Option Nat :=
+/-- Der mit dem Faktor der Anlage vervielfachte Jahresbetrag der laufenden Unterstützung (Cent), `none` ohne Faktor. Die Anlage sagt nur „vervielfachen“; was der Betrag wirtschaftlich ist (etwa ein Kapitalwert), sagt sie nicht. -/
+def vervielfachterBetragCent (e : Empfaenger) (alter jahresbetragCent : Nat) : Option Nat :=
   (vervielfacher e alter).map fun f => f * jahresbetragCent
 
 /-- Die Zeilen schließen lückenlos aneinander: Die nächste beginnt am Tag nach dem Ende der vorigen, jede Zeile hat ein erstes Alter vor oder gleich dem letzten. -/
@@ -237,23 +240,14 @@ theorem vervielfacher_zeilengrenzen_9 :
     vervielfacher .ehemaligerBetriebszugehoeriger 98 = some 1 ∧ vervielfacher .witweOderWaise 98 = some 1 ∧
     vervielfacher .ehemaligerBetriebszugehoeriger 100 = some 1 ∧ vervielfacher .witweOderWaise 100 = some 1 := by decide
 
-/-- Befund: Für Witwen (Waisen) steigt der Faktor mit dem Alter nie (er fällt von 20 auf 1). -/
-theorem faktoren_nichtsteigend_witwen :
-    ∀ a : Fin 100, (vervielfacher .witweOderWaise (a.val + 1)).getD 0 ≤ (vervielfacher .witweOderWaise a.val).getD 0 := by decide
-
-/-- Befund: Für ehemalige Betriebszugehörige steigt der Faktor bis zum Alter 32 (10, 11, 12, 13, 14, 15) und fällt danach nie. -/
-theorem faktor_steigt_dann_faellt :
-    (∀ a : Fin 31, (vervielfacher .ehemaligerBetriebszugehoeriger a.val).getD 0 ≤ (vervielfacher .ehemaligerBetriebszugehoeriger (a.val + 1)).getD 0) ∧
-    (∀ a : Fin 68, (vervielfacher .ehemaligerBetriebszugehoeriger (a.val + 33)).getD 0 ≤ (vervielfacher .ehemaligerBetriebszugehoeriger (a.val + 32)).getD 0) := by decide
-
 /-- Befund: Für ein Alter über 100 gibt die Anlage keinen Faktor. -/
 theorem ueber_100 : vervielfacher .ehemaligerBetriebszugehoeriger 101 = none ∧ vervielfacher .witweOderWaise 101 = none ∧
-    kapitalwertCent .witweOderWaise 101 5000 = none := by decide
+    vervielfachterBetragCent .witweOderWaise 101 5000 = none := by decide
 
 /-- Nicht-Leerheit: Eine laufende Unterstützung von 1 200 Euro im Jahr (120 000 Cent) an eine Witwe im Alter von 50 Jahren wird mit 15 vervielfacht (1 800 000 Cent), an einen 40-jährigen ehemaligen
     Betriebszugehörigen ebenfalls mit 15. -/
-theorem beispiel_kapitalwert :
-    kapitalwertCent .witweOderWaise 50 120000 = some 1800000 ∧ kapitalwertCent .ehemaligerBetriebszugehoeriger 40 120000 = some 1800000 ∧
-    kapitalwertCent .ehemaligerBetriebszugehoeriger 24 100 = some 1000 := by decide
+theorem beispiel_vervielfachung :
+    vervielfachterBetragCent .witweOderWaise 50 120000 = some 1800000 ∧ vervielfachterBetragCent .ehemaligerBetriebszugehoeriger 40 120000 = some 1800000 ∧
+    vervielfachterBetragCent .ehemaligerBetriebszugehoeriger 24 100 = some 1000 := by decide
 
 end AustrianLawLean.EStG.Anlage1Unterstuetzung

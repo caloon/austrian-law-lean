@@ -55,7 +55,8 @@ nichts verzeichnet ist; ob es Rechtsprechung gibt, die die Bestimmung anders zit
   § 93 Abs 3 sagt Abs 1 nichts.
 * **Steuersätze (`satz1989`, `satz1996`):** Die Sätze steigen von Vierteljahr zu Vierteljahr (`saetze_steigen`); außerhalb der genannten Vierteljahre nennt § 123 keinen
   abweichenden Satz.
-* **Fassungen des § 95 (`fassung95`):** 1992 und 1993, 1996 (30. Juni) und 1996 (1. Juli) sind die Grenzen (`fassung95_grenzen`); vor 1989 sagt § 123 nichts.
+* **Fassungen des § 95 (`fassung95`):** 1992 und 1993, 1996 (30. Juni) und 1996 (1. Juli) sind die Grenzen (`fassung95_grenzen`); vor 1989 sagt § 123 nichts. Nach dem 30. Juni 1996 nennt Abs 4 nur Erträge nach § 93 Abs 2 Z 3 und nicht jährlich fällige nach § 93 Abs 3; für jährlich fällige nach Abs 3 schweigt der Text (`none`).
+* **Freiwillige Leistung (`freiwilligGeleistetMindestens`, `freiwilligGeleistetGenau`):** Abs 5 Satz 2 sagt „gilt dann als“; die Bedingung ist hinreichend. Sind die Voraussetzungen nicht erfüllt, ist das Ergebnis `hierNichtGeregelt`, nicht die Verneinung.
 * **Anrechnung (`nichtAnrechenbarCent`):** Nur der Teil der Kapitalertragsteuer auf steuerfreie Einkünfte bleibt unangerechnet, der durch eine bei Wegfall der Befreiung zu erhebende
   Einkommensteuer gedeckt wäre; ohne Einkommensteuer wird alles angerechnet (`anrechnung_grenzen`).
 * **Option (`optionsfristBesteht`):** 31. Dezember 1996 ist noch in der Frist, der 1. Jänner 1997 nicht; Papiere, die erst ab dem 1. Jänner 1996 zuzurechnen waren, sind nicht erfasst.
@@ -63,6 +64,13 @@ nichts verzeichnet ist; ob es Rechtsprechung gibt, die die Bestimmung anders zit
 
 **Annahmen:** Beträge in ganzen Cent, Prozentsätze in Basispunkten (1 % = 100). Ob ein Ertrag „§ 93 Abs 2 Z 3“ oder „§ 93 Abs 3“ ist und ob er jährlich
 fällig ist, sind Tatsachen (Pflichtfelder); die Kapitalertragsteuer selbst rechnet dieses Modul nicht.
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 145 Mutanten, 127 gültig, 126 getötet, 1 überlebt, 18 ungültig (Fehler in einer Definition).
+
+* **Überlebender, `anrechenbarCent` (vertauschte Argumente von `nichtAnrechenbarCent`):** `nichtAnrechenbarCent` ist ein `min`, und `min` ist symmetrisch; der Mutant ist gleichwertig.
+* **Sätze ohne brechenden Mutanten:** keine. **Definitionen ohne Killer:** keine.
 
 ## Nicht modelliert
 
@@ -92,12 +100,11 @@ def istAbs3 : Ertragsart → Bool
   | .abs3NichtJaehrlichFaellig => true
   | .abs3JaehrlichFaellig => true
 
-/-- § 123 Abs 1 und Abs 4 Satz 2 (und Abs 1 Satz 2): Die Kapitalertragsteuer ist von Kapitalerträgen nach § 93 Abs 2 Z 3 einzubehalten, die auf Zeiträume nach dem
+/-- § 123 Abs 1 Sätze 1 und 2: Die Kapitalertragsteuer ist von Kapitalerträgen nach § 93 Abs 2 Z 3 einzubehalten, die auf Zeiträume nach dem
     31. Dezember 1988 entfallen; dies gilt auch für Erträge nach § 93 Abs 3, deren Fälligkeit nicht jedes Jahr eintritt. Für jährlich fällige Erträge nach Abs 3 und für
     Zeiträume bis zum 31. Dezember 1988 sagt Abs 1 nichts.
     @key p123/abs1/satz1
-    @key p123/abs1/satz2
-    @key p123/abs4/satz2 -/
+    @key p123/abs1/satz2 -/
 def einbehaltAbs1 (art : Ertragsart) (zeitraum : Datum) : Anordnung :=
   match art with
   | .abs3JaehrlichFaellig => .hierNichtGeregelt
@@ -175,18 +182,25 @@ inductive Fassung95 where
 
 /-- § 123 Abs 4 Satz 1: Für Kapitalerträge gemäß § 93 Abs 2 Z 3 und Abs 3 gilt Abs 1 in Verbindung mit § 95 Abs 1 in der Fassung 400/1988 für Zeiträume bis 31. Dezember 1992
     und Art I Z 16 lit b BGBl. Nr. 12/1993 mit § 95 Abs 1 in der Fassung 12/1993 für Zeiträume bis 30. Juni 1996; die Kapitalertragsteuer ist nach § 95 in der Fassung 201/1996
-    für Zeiträume nach dem 30. Juni 1996 einzubehalten. Für Zeiträume bis 31. Dezember 1988 sagt § 123 nichts (`none`); Abs 1 beginnt mit 1989.
-    @key p123/abs4/satz1 -/
-def fassung95 (zeitraum : Datum) : Option Fassung95 :=
+    für Zeiträume nach dem 30. Juni 1996 von Erträgen nach § 93 Abs 2 Z 3 einzubehalten (Satz 1 zweiter Halbsatz), nach Satz 2 auch von nicht jährlich fälligen Erträgen nach § 93 Abs 3.
+    Für jährlich fällige Erträge nach § 93 Abs 3 nennt der Text für Zeiträume nach dem 30. Juni 1996 keine Fassung (`none`), ebenso für Zeiträume bis 31. Dezember 1988; Abs 1 beginnt mit 1989.
+    @key p123/abs4/satz1
+    @key p123/abs4/satz2 -/
+def fassung95 (art : Ertragsart) (zeitraum : Datum) : Option Fassung95 :=
   if Datum.le zeitraum ⟨1988, 12, 31⟩ then none
   else if Datum.le zeitraum ⟨1992, 12, 31⟩ then some .bgbl400_1988
   else if Datum.le zeitraum ⟨1996, 6, 30⟩ then some .bgbl12_1993
-  else some .bgbl201_1996
+  else match art with
+    | .abs3JaehrlichFaellig => none
+    | .abs2Z3 | .abs3NichtJaehrlichFaellig => some .bgbl201_1996
 
 /-- Grenzfälle der Fassungen beidseitig. -/
 theorem fassung95_grenzen :
-    fassung95 ⟨1988, 12, 31⟩ = none ∧ fassung95 ⟨1989, 1, 1⟩ = some .bgbl400_1988 ∧ fassung95 ⟨1992, 12, 31⟩ = some .bgbl400_1988 ∧
-    fassung95 ⟨1993, 1, 1⟩ = some .bgbl12_1993 ∧ fassung95 ⟨1996, 6, 30⟩ = some .bgbl12_1993 ∧ fassung95 ⟨1996, 7, 1⟩ = some .bgbl201_1996 := by decide
+    fassung95 .abs2Z3 ⟨1988, 12, 31⟩ = none ∧ fassung95 .abs2Z3 ⟨1989, 1, 1⟩ = some .bgbl400_1988 ∧ fassung95 .abs2Z3 ⟨1992, 12, 31⟩ = some .bgbl400_1988 ∧
+    fassung95 .abs2Z3 ⟨1993, 1, 1⟩ = some .bgbl12_1993 ∧ fassung95 .abs2Z3 ⟨1996, 6, 30⟩ = some .bgbl12_1993 ∧ fassung95 .abs2Z3 ⟨1996, 7, 1⟩ = some .bgbl201_1996 ∧
+    fassung95 .abs3NichtJaehrlichFaellig ⟨1996, 7, 1⟩ = some .bgbl201_1996 ∧ fassung95 .abs3NichtJaehrlichFaellig ⟨1996, 6, 30⟩ = some .bgbl12_1993 ∧
+    fassung95 .abs3JaehrlichFaellig ⟨1996, 7, 1⟩ = none ∧ fassung95 .abs3JaehrlichFaellig ⟨1996, 6, 30⟩ = some .bgbl12_1993 ∧
+    fassung95 .abs3JaehrlichFaellig ⟨1992, 12, 31⟩ = some .bgbl400_1988 ∧ fassung95 .abs3JaehrlichFaellig ⟨1988, 12, 31⟩ = none := by decide
 
 /-- § 123 Abs 3: Die Kapitalertragsteuer ist insoweit nicht auf die Einkommensteuer anzurechnen, als sie auf steuerfreie Einkünfte gemäß § 112 Z 7 und 8 entfällt (Satz 1);
     eine Anrechnung ist aber insoweit vorzunehmen, als von den Kapitalerträgen auch ohne Anwendung dieser Steuerbefreiungen keine oder eine geringere Einkommensteuer zu
@@ -254,22 +268,22 @@ def jahrGenau (p : Wertpapier) (j : Jahresleistung) : Bool := j.wertCent * freiw
 
 /-- § 123 Abs 5 Satz 2 (Lesart „mindestens“): Für laufend fällige Kapitalerträge gilt ein Betrag in Höhe der Kapitalertragsteuer als freiwillig geleistet, wenn für Fälligkeiten bis zum
     31. Dezember 1995 von den Kurswerten jeweils zum Ende der Kalenderjahre 1993, 1994 und 1995 ein Betrag von je 1,5 % (bei Anteilscheinen an Kapitalanlagefonds 0,25 %) entrichtet
-    wird.
+    wird. Das ist eine hinreichende Bedingung („dann als“): Ist sie nicht erfüllt, sagt Satz 2 nichts (`hierNichtGeregelt`), er schließt die Leistung nicht aus.
     @key p123/abs5 -/
-def freiwilligGeleistetMindestens (p : Wertpapier) (faelligkeit : Datum) (j93 j94 j95 : Jahresleistung) : Bool :=
-  Datum.le faelligkeit ⟨1995, 12, 31⟩ && jahrMindestens p j93 && jahrMindestens p j94 && jahrMindestens p j95
+def freiwilligGeleistetMindestens (p : Wertpapier) (faelligkeit : Datum) (j93 j94 j95 : Jahresleistung) : Anordnung :=
+  if Datum.le faelligkeit ⟨1995, 12, 31⟩ && jahrMindestens p j93 && jahrMindestens p j94 && jahrMindestens p j95 then .angeordnet else .hierNichtGeregelt
 
-/-- Lesart „genau“ zu Abs 5 Satz 2. -/
-def freiwilligGeleistetGenau (p : Wertpapier) (faelligkeit : Datum) (j93 j94 j95 : Jahresleistung) : Bool :=
-  Datum.le faelligkeit ⟨1995, 12, 31⟩ && jahrGenau p j93 && jahrGenau p j94 && jahrGenau p j95
+/-- Lesart „genau“ zu Abs 5 Satz 2; auch hier nur hinreichende Bedingung (`hierNichtGeregelt` statt Verneinung). -/
+def freiwilligGeleistetGenau (p : Wertpapier) (faelligkeit : Datum) (j93 j94 j95 : Jahresleistung) : Anordnung :=
+  if Datum.le faelligkeit ⟨1995, 12, 31⟩ && jahrGenau p j93 && jahrGenau p j94 && jahrGenau p j95 then .angeordnet else .hierNichtGeregelt
 
 /-- Die Lesarten gehen auseinander: Wer mehr als 1,5 % entrichtet, erfüllt „mindestens“, nicht „genau“; wer genau 1,5 % entrichtet, beides; wer weniger entrichtet, keines. -/
 theorem lesarten_freiwillig :
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = false ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1499⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = false := by decide
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 6, 1⟩ ⟨100000, 1499⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt := by decide
 
 /-- Der Satz je Papierart und die genauen Grenzen: 1,5 % bzw. 0,25 % bei Kurswert 100 000 Euro (10 000 000 Cent): 150 000 Cent genügen, 149 999 nicht; 25 000 Cent bei Fondsanteilen, 24 999 nicht;
     „genau“ nur bei exaktem Betrag. -/
@@ -283,24 +297,24 @@ theorem freiwillig_satz_grenzen :
 /-- Jedes der drei Jahre zählt für sich und in beiden Lesarten: In „mindestens“ genügt in jedem Jahr ein höherer Betrag, in „genau“ nicht; fehlt in einem Jahr etwas, gilt keine Lesart; die Fälligkeit am 31. 12. 1995 ist
     noch erfasst, am 1. 1. 1996 nicht. -/
 theorem freiwillig_je_jahr :
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ = true ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = false ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ = false ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ = false ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1499⟩ ⟨100000, 1500⟩ = false ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1499⟩ = false ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 30⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetMindestens .forderungswertpapier ⟨1996, 1, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = false ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 30⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = true ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1996, 1, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = false ∧
-    freiwilligGeleistetGenau .forderungswertpapier ⟨1996, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = false := by decide
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ = .angeordnet ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1600⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1499⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1499⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1995, 12, 30⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetMindestens .forderungswertpapier ⟨1996, 1, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1995, 12, 30⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .angeordnet ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1996, 1, 1⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt ∧
+    freiwilligGeleistetGenau .forderungswertpapier ⟨1996, 12, 31⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ ⟨100000, 1500⟩ = .hierNichtGeregelt := by decide
 
 /-- Nicht-Leerheit und Grenzen zu Abs 5 Satz 2: bei Fondsanteilen genügen 0,25 %; Fälligkeit am 1. 1. 1996 ist nicht mehr erfasst. -/
 theorem beispiel_freiwillig :
-    freiwilligGeleistetMindestens .fondsanteil ⟨1995, 12, 31⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ = true ∧
-    freiwilligGeleistetMindestens .fondsanteil ⟨1996, 1, 1⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ = false := by decide
+    freiwilligGeleistetMindestens .fondsanteil ⟨1995, 12, 31⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ = .angeordnet ∧
+    freiwilligGeleistetMindestens .fondsanteil ⟨1996, 1, 1⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ ⟨100000, 250⟩ = .hierNichtGeregelt := by decide
 
 /-- § 123 Abs 6: Soweit in den Abs 1 bis 5 auf Bestimmungen des EStG verwiesen wird, sind sie in der Fassung vor dem Budgetbegleitgesetz 2011 anzuwenden. Die Fundstelle dieses
     Gesetzes: BGBl. I Nr. 111/2010 (Nummer 111 des Jahres 2010); die älteren Fassungen selbst sind nicht modelliert.

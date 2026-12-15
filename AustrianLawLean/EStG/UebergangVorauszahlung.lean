@@ -105,6 +105,15 @@ BGBl. I Nr. 4/2003“); die Entscheidung selbst ist nicht abgefragt.
 „Einkommensteuerschuld“ und „Anschaffungs- oder Herstellungskosten“ sind Eingaben. Die steuerlichen Beurteilungen zum 30. September
 (Z 3 Satz 3) sind nur als Stichtag geführt. Die besonderen Verhältnisse nach § 62 (§ 122 Abs 4 Satz 2) sind nicht nachgebaut.
 
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 224 Mutanten, 206 gültig, 204 getötet, 2 überlebt, 18 ungültig (Fehler in einer Definition).
+
+* **Überlebender 1, `ifbSperreJeMitunternehmer` (letztes Argument `false` zu `true`):** Das Argument von `ifbSperre` ist der Parameter `_buchwertFortfuehrung`, der nach `ifb_buchwert_unerheblich` ohne Wirkung ist; der Mutant ist gleichwertig. Die Mutante, die stattdessen `abs2Gilt` durch `true` ersetzt, wird von `mitunternehmer_einzeln` gebrochen (Fälle mit `abs2Gilt = false`).
+* **Überlebender 2, `stattgabeNichtAusgeschlossen` (andere Klammerung von `Wertung.und`):** `Wertung.und` ist assoziativ; der Mutant ist gleichwertig.
+* **Sätze ohne brechenden Mutanten:** `ifb_buchwert_unerheblich`, `grundlage_unabhaengig_vom_verlustabzug` und `vorschuss_unerheblich_fuer_ansatz` sind Beweise (`rfl` oder Umformung) für bewusst wirkungslose Parameter und können nur brechen, wenn der Parameter eine Wirkung bekommt, was gerade ihr Inhalt ist; `sondervorauszahlung_append` ist eine Aussage über das Anfügen von Listen und gilt für jede Wahl der Gewichte je Teilbetrag; ein Mutant der Gewichte (3 und 4 vertauscht, von Hand geprüft) bricht andere Sätze (die Beispiele), nicht ihn.
+* **Definition ohne Killer:** Nur `ifbSperreJeMitunternehmer` (siehe Überlebender 1); die Definition selbst ist durch `mitunternehmer_einzeln` mit Fällen `abs2Gilt = true` und `false` festgelegt.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p121/abs2/litc/z5/satz2: Formvorschrift („nach einem amtlichen Vordruck“); der Text knüpft keine Rechtsfolge an eine Abweichung, es gibt keine Frist und keine Rechenregel.
@@ -269,7 +278,8 @@ def ifbSperreJeMitunternehmer (kj : Nat) (l : List Mitunternehmer) : List IfbAus
 /-- Befund zu Satz 3: Das Ergebnis eines Mitunternehmers hängt nicht von den anderen ab; zwei Mitunternehmer können verschieden ausgehen. -/
 theorem mitunternehmer_einzeln :
     ifbSperreJeMitunternehmer 1996 [⟨true, some ⟨1996, 10, 1⟩⟩, ⟨true, none⟩] = [.nichtAusgeschlossen, .ausgeschlossen] ∧
-    ifbSperreJeMitunternehmer 1996 [⟨true, none⟩, ⟨true, some ⟨1996, 10, 1⟩⟩] = [.ausgeschlossen, .nichtAusgeschlossen] := by decide
+    ifbSperreJeMitunternehmer 1996 [⟨true, none⟩, ⟨true, some ⟨1996, 10, 1⟩⟩] = [.ausgeschlossen, .nichtAusgeschlossen] ∧
+    ifbSperreJeMitunternehmer 1996 [⟨false, none⟩, ⟨true, none⟩, ⟨false, some ⟨1996, 10, 1⟩⟩] = [.hierNichtGeregelt, .ausgeschlossen, .hierNichtGeregelt] := by decide
 
 /-- § 121 Abs 2 lit c Z 2: Die Wirtschaftsjahre nach Z 1 sind die, die im Kalenderjahr der Sondervorauszahlung und im folgenden Kalenderjahr enden.
     @key p121/abs2/litc/z2 -/
@@ -352,11 +362,14 @@ theorem nachAnrechnung_eq (est : Int) (s : Nat) : nachAnrechnung est s + s = est
 
 /-! ## § 121 Abs 3: Vorauszahlungen 1996 bis 1998 -/
 
+/-- Abs 3 Satz 1 gilt nur für die Vorauszahlungen der Jahre 1996 bis 1998; für andere Jahre sagt Abs 3 nichts. -/
+def abs3Jahr (vorauszahlungsKj : Nat) : Bool := 1996 ≤ vorauszahlungsKj && vorauszahlungsKj ≤ 1998
+
 /-- Zwischenstand von Z 1: Für Vorauszahlungen der Jahre 1996 bis 1998 ist von der Einkommensteuerschuld für das letztveranlagte Kalenderjahr
     auszugehen, die sich ohne Vornahme eines Verlustabzugs (§ 18 Abs 6 und 7) ergibt. Für andere Jahre sagt Abs 3 nichts (`none`).
     @key p121/abs3/z1 -/
 def grundlageAbs3Cent (vorauszahlungsKj : Nat) (_mitVerlustabzugCent ohneVerlustabzugCent : Nat) : Option Nat :=
-  if 1996 ≤ vorauszahlungsKj && vorauszahlungsKj ≤ 1998 then some ohneVerlustabzugCent else none
+  if abs3Jahr vorauszahlungsKj then some ohneVerlustabzugCent else none
 
 /-- Befund zu Z 1: Der Verlustabzug mindert die Grundlage 1996 bis 1998 nicht; 1995 und 1999 sagt Abs 3 nichts. -/
 theorem grundlage_ohne_verlustabzug :
@@ -369,15 +382,19 @@ theorem grundlage_unabhaengig_vom_verlustabzug (kj a b o : Nat) : grundlageAbs3C
 /-- § 121 Abs 3 Z 2 Satz 1: Die Vorauszahlungen sind entsprechend Z 1 anzupassen, wenn für ein Kalenderjahr keine Festsetzung im Sinne der Z 1
     erfolgt oder sich auch ohne Verlustabzug für das letztveranlagte Jahr keine aus einem Einkommen abgeleitete Einkommensteuerschuld ergibt.
     @key p121/abs3/z2/satz1 -/
-def anpassungNoetig (festsetzungNachZ1 abgeleiteteSchuldVorhanden : Bool) : Bool :=
-  !festsetzungNachZ1 || !abgeleiteteSchuldVorhanden
+def anpassungNoetig (vorauszahlungsKj : Nat) (festsetzungNachZ1 abgeleiteteSchuldVorhanden : Bool) : Option Bool :=
+  if abs3Jahr vorauszahlungsKj then some (!festsetzungNachZ1 || !abgeleiteteSchuldVorhanden) else none
 
 /-- Befund zu Z 2 Satz 1: Anzupassen ist, wenn keine Festsetzung nach Z 1 erfolgt oder keine abgeleitete Einkommensteuerschuld vorhanden ist (jeder der beiden Gründe genügt). -/
 theorem anpassung_tabelle :
-    anpassungNoetig true true = false ∧ anpassungNoetig false true = true ∧ anpassungNoetig true false = true ∧ anpassungNoetig false false = true := by decide
+    anpassungNoetig 1997 true true = some false ∧ anpassungNoetig 1997 false true = some true ∧ anpassungNoetig 1997 true false = some true ∧
+    anpassungNoetig 1997 false false = some true ∧ anpassungNoetig 1995 false false = none ∧ anpassungNoetig 1999 false false = none ∧
+    anpassungNoetig 1996 false false = some true ∧ anpassungNoetig 1998 false false = some true := by decide
 
 /-- Was nach Z 2 Sätze 2 und 3 mit der Abgabenerklärung geschieht. -/
 inductive Erklaerungsfolge where
+  /-- Abs 3 gilt für dieses Vorauszahlungsjahr nicht (nur 1996 bis 1998): Z 2 sagt nichts. -/
+  | ausserhalbAbs3
   /-- Das Finanzamt hat nicht aufgefordert: Z 2 Satz 2 verlangt nichts. -/
   | keineAufforderung
   /-- Auf Aufforderung bis zum 15. Oktober eingereicht. -/
@@ -393,7 +410,8 @@ inductive Erklaerungsfolge where
     @key p121/abs3/z2/satz2
     @key p121/abs3/z2/satz3 -/
 def erklaerungsfolge (aufgefordert : Bool) (kj : Nat) (eingereichtAm : Option Datum) : Erklaerungsfolge :=
-  if aufgefordert then
+  if !abs3Jahr kj then .ausserhalbAbs3
+  else if aufgefordert then
     match eingereichtAm with
     | none => .vonAmtsWegen
     | some d => if Datum.le d ⟨kj, 10, 15⟩ then .rechtzeitig else .verspaetetOffen
@@ -402,17 +420,22 @@ def erklaerungsfolge (aufgefordert : Bool) (kj : Nat) (eingereichtAm : Option Da
 /-- Grenzfälle: 15. 10. rechtzeitig, 16. 10. offen, nie eingereicht von Amts wegen, ohne Aufforderung nichts. -/
 theorem erklaerung_grenzen :
     erklaerungsfolge true 1997 (some ⟨1997, 10, 15⟩) = .rechtzeitig ∧ erklaerungsfolge true 1997 (some ⟨1997, 10, 16⟩) = .verspaetetOffen ∧
-    erklaerungsfolge true 1997 none = .vonAmtsWegen ∧ erklaerungsfolge false 1997 none = .keineAufforderung := by decide
+    erklaerungsfolge true 1997 none = .vonAmtsWegen ∧ erklaerungsfolge false 1997 none = .keineAufforderung ∧
+    erklaerungsfolge true 2010 none = .ausserhalbAbs3 ∧ erklaerungsfolge true 1995 none = .ausserhalbAbs3 ∧ erklaerungsfolge true 1999 none = .ausserhalbAbs3 ∧
+    erklaerungsfolge true 1996 none = .vonAmtsWegen ∧ erklaerungsfolge true 1998 none = .vonAmtsWegen := by decide
 
 /-- § 121 Abs 3 Z 3: Bescheide über Festsetzungen (Z 1) und Anpassungen (Z 2) können abweichend von § 45 Abs 3 jedenfalls bis zum 15. November erlassen
     werden; für spätere Tage sagt Z 3 nichts.
     @key p121/abs3/z3 -/
 def bescheidJedenfalls (kj : Nat) (erlassen : Datum) : Anordnung :=
-  if Datum.le erlassen ⟨kj, 11, 15⟩ then .angeordnet else .hierNichtGeregelt
+  if abs3Jahr kj && Datum.le erlassen ⟨kj, 11, 15⟩ then .angeordnet else .hierNichtGeregelt
 
 /-- Grenzfälle: Der 15. November ist noch „jedenfalls“, der 16. nicht. -/
 theorem bescheid_grenzen :
-    bescheidJedenfalls 1997 ⟨1997, 11, 15⟩ = .angeordnet ∧ bescheidJedenfalls 1997 ⟨1997, 11, 16⟩ = .hierNichtGeregelt := by decide
+    bescheidJedenfalls 1997 ⟨1997, 11, 15⟩ = .angeordnet ∧ bescheidJedenfalls 1997 ⟨1997, 11, 16⟩ = .hierNichtGeregelt ∧
+    bescheidJedenfalls 2010 ⟨2010, 11, 15⟩ = .hierNichtGeregelt ∧ bescheidJedenfalls 1995 ⟨1995, 11, 15⟩ = .hierNichtGeregelt ∧
+    bescheidJedenfalls 1996 ⟨1996, 11, 15⟩ = .angeordnet ∧ bescheidJedenfalls 1998 ⟨1998, 11, 15⟩ = .angeordnet ∧
+    bescheidJedenfalls 1999 ⟨1999, 11, 15⟩ = .hierNichtGeregelt := by decide
 
 /-! ## § 121 Abs 5: Vorauszahlungen ab 2001 -/
 
@@ -605,14 +628,18 @@ inductive Fassung63 where
   | bgbl201_1996
   deriving DecidableEq, Repr
 
-/-- § 122 Abs 5 Sätze 3 und 4: Für 1998 neu erlassene Freibetragsbescheide gemäß § 63 Abs 1 oder 4 in der Fassung BGBl. I Nr. 122/1997, für Kalenderjahre ab
-    1999 ausgestellte gemäß der Fassung BGBl. Nr. 201/1996. Für andere Jahre sagt Abs 5 nichts (`none`).
+/-- § 122 Abs 5 Sätze 3 und 4: Für 1998 gilt die Fassung BGBl. I Nr. 122/1997 nur für die frühestens ab 3. November 1997 neu erlassenen Freibetragsbescheide (Satz 3);
+    für Kalenderjahre ab 1999 ausgestellte gelten gemäß der Fassung BGBl. Nr. 201/1996 (Satz 4). Für andere Jahre und für 1998 vor dem 3. November 1997 erlassene sagt
+    Abs 5 hier nichts (`none`).
     @key p122/abs5/satz4 -/
-def anzuwendendeFassung63 (kalenderjahr : Nat) : Option Fassung63 :=
-  if kalenderjahr == 1998 then some .bgblI122_1997 else if 1999 ≤ kalenderjahr then some .bgbl201_1996 else none
+def anzuwendendeFassung63 (kalenderjahr : Nat) (erlassenAm : Datum) : Option Fassung63 :=
+  if kalenderjahr == 1998 && neuerlassungErlaubt1998 erlassenAm then some .bgblI122_1997
+  else if 1999 ≤ kalenderjahr then some .bgbl201_1996 else none
 
-/-- Grenzfälle: 1997 keine Aussage, 1998 die Fassung 122/1997, 1999 die Fassung 201/1996. -/
+/-- Grenzfälle: 1997 keine Aussage; 1998 die Fassung 122/1997 erst für am 3. 11. 1997 oder später erlassene Bescheide; 1999 die Fassung 201/1996. -/
 theorem fassung63_grenzen :
-    anzuwendendeFassung63 1997 = none ∧ anzuwendendeFassung63 1998 = some .bgblI122_1997 ∧ anzuwendendeFassung63 1999 = some .bgbl201_1996 := by decide
+    anzuwendendeFassung63 1997 ⟨1997, 12, 1⟩ = none ∧ anzuwendendeFassung63 1998 ⟨1997, 11, 3⟩ = some .bgblI122_1997 ∧
+    anzuwendendeFassung63 1998 ⟨1997, 11, 2⟩ = none ∧ anzuwendendeFassung63 1998 ⟨1998, 2, 1⟩ = some .bgblI122_1997 ∧
+    anzuwendendeFassung63 1999 ⟨1998, 12, 1⟩ = some .bgbl201_1996 ∧ anzuwendendeFassung63 1999 ⟨1997, 11, 2⟩ = some .bgbl201_1996 := by decide
 
 end AustrianLawLean.EStG.UebergangVorauszahlung

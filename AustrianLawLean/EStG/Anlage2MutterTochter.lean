@@ -105,11 +105,19 @@ Abgefragt am 15. Dezember 2026 (RIS Justiz, `EStG §2`, mit Text, erste 10 Treff
 * **Gesellschaft nach Anlage 2 (`istGesellschaft`):** Alle drei Voraussetzungen (Z 1, Z 2, Z 3) müssen vorliegen; fehlt eine, ist es keine Gesellschaft im Sinne der Anlage (`gesellschaft_alle_noetig`).
 * **28 Staaten, 28 Steuern (`staaten_und_striche`):** Z 1 nennt von lit b bis lit ac genau 28 Staaten (lit a die Europäische Gesellschaft und Genossenschaft); Z 3 hat genau 28 Striche, je einen je Staat in einer anderen Reihenfolge; `steuerStrich` ist eine Umordnung von 1 bis 28.
 * **Stichtage (`stichtage_grenzen`):** SE nach dem 7. Oktober 2004, SCE nach dem 17. August 2006, die Gruppe d, g, m, n, o, q, r, u, x, y nach dem 30. April 2004, c und w nach dem 31. Dezember 2006 (jeweils der Stichtag selbst noch nicht, der Folgetag schon); für die übrigen Buchstaben sagt Satz 1 nichts.
+* **Gesellschaft zum Zeitpunkt der Ausschüttung (`istGesellschaftAm`, `gesellschaft_am_stichtag`):** Verbindet `istGesellschaft` mit den Stichtagen des Schlussteils Satz 1: Eine Gesellschaft mit Form lit c gilt für Ausschüttungen bis 31. Dezember 2006 nicht, danach ja. Für Buchstaben ohne Stichtag in Satz 1 gilt sie ohne Einschränkung (Annahme: Satz 1 ordnet nur die später hinzugekommenen Formen an).
 * **Fassungen (`fassung_grenzen`):** Nach dem 30. Juni 2013 gilt die Fassung 13/2014, nach dem 31. Dezember 2015 die Fassung 77/2016; für frühere Ausschüttungen sagt der Schlussteil nichts.
 * **Nicht-Leerheit:** `beispiel_gesellschaft` rechnet Fälle durch.
 
 **Annahmen:** Die Fragen, ob eine Gesellschaft „eine der angeführten Formen aufweist“, nach dem Steuerrecht eines Mitgliedstaates ansässig ist, ohne Wahlmöglichkeit einer Steuer unterliegt und davon nicht befreit ist, sind Tatsachen (Pflichtfelder). Die Namen der Rechtsformen in den
 Buchstaben stehen nur im Zitat, nicht als Daten (siehe „Nicht modelliert“).
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 231 Mutanten, 222 gültig, 222 getötet, 0 überlebt, 9 ungültig (Fehler in einer Definition).
+
+* **Satz ohne brechenden Mutanten, `lit_a_ohne_staat`:** Er stellt fest, dass lit a keinem Staat zugeordnet ist; ein Mutant, der lit a einen Staat zuordnet, bricht ihn (von Hand geprüft: SE auf Belgien).
+* **Definition ohne gültigen Mutanten, `steuerText`:** `tools/mutiere.py` verändert keine Zeichenketten. Der Satz `steuertexte_in_strichfolge` legt alle 28 Texte in der Reihenfolge der Striche fest; ein falscher Text (etwa der von Malta oder Irland) bricht ihn.
 
 ## Nicht modelliert
 
@@ -329,6 +337,38 @@ theorem staaten_und_striche :
     (alleLits.filterMap staat) = alleStaaten ∧ alleStaaten.all (fun s => (steuerText s).length > 0) = true ∧
     (List.range 30).all (fun i => alleLits.count (alleLits.getD i .lit_b) == 1) = true := by decide +kernel
 
+/-- Befund zu Z 3: Alle 28 Striche, in der Reihenfolge der Striche (1 bis 28), mit ihrem Text. Der Satz legt jeden Text des Codes fest (keine Länge, sondern der Wortlaut). -/
+theorem steuertexte_in_strichfolge :
+    (List.range' 1 28).map (fun n => (alleStaaten.find? (fun st => steuerStrich st == n)).map steuerText) =
+    [some "vennootschapsbelasting/impôt des sociétés in Belgien",
+      some "selskabsskat in Dänemark",
+      some "Körperschaftsteuer in Deutschland",
+      some "φόρος εισοδήματος νομικών προσώπων κερδοσκοπικού χαρακτήρα in Griechenland",
+      some "impuesto sobre sociedades in Spanien",
+      some "impôt sur les sociétés in Frankreich",
+      some "corporation tax in Irland",
+      some "imposta sul reddito delle società in Italien",
+      some "impôt sur le revenu des collectivités in Luxemburg",
+      some "vennootschapsbelasting in den Niederlanden",
+      some "imposto sobre o rendimento das pessoas colectivas in Portugal",
+      some "corporation tax im Vereinigten Königreich",
+      some "Körperschaftsteuer in Österreich",
+      some "yhteisöjen tulovero/inkomstskatten för samfund in Finnland",
+      some "statlig inkomstskatt in Schweden",
+      some "Daň z příjmů právnických in der Tschechischen Republik",
+      some "Tulumaks in Estland",
+      some "φόρος Εισοδήματος in Zypern",
+      some "uzņēmumu ienākuma nodoklis in Lettland",
+      some "Pelno mokestis in Litauen",
+      some "Társasági adó, osztalékadó in Ungarn",
+      some "Taxxa fuq l-income in Malta",
+      some "Podatek dochodowy od osób prawnych in Polen",
+      some "Davek od dobička pravnih oseb in Slowenien",
+      some "daň z príjmov právnických osôb in der Slowakei",
+      some "корлоративен данък in Bulgarien",
+      some "impozit pe profit in Rumänien",
+      some "porez na dobit in Kroatien"] := by decide +kernel
+
 /-- Fortsetzung des Befundes: lit a (SE, SCE) hat keinen Staat. -/
 theorem lit_a_ohne_staat : staat .lit_a_SE = none ∧ staat .lit_a_SCE = none := by decide
 
@@ -404,6 +444,31 @@ theorem stichtage_grenzen :
 
 /-- Befund zu Satz 1: Genau vierzehn Konstruktoren (SE, SCE und die Buchstaben c, d, g, m, n, o, q, r, u, w, x, y) haben einen Stichtag. -/
 theorem stichtag_buchstaben : (alleLits.filter fun l => (stichtagSatz1 l).isSome).length = 14 := by decide
+
+/-- Gilt der Buchstabe für eine Ausschüttung an diesem Tag? Hat Satz 1 des Schlussteils für den Buchstaben einen Stichtag, zählt er erst für Ausschüttungen nach dem Stichtag;
+    für die anderen Buchstaben nennt Satz 1 keinen Stichtag, sie zählen ohne Einschränkung (Annahme: Satz 1 ist eine Anwendungsregel für die später hinzugekommenen Formen). -/
+def formGiltAm (l : Z1Lit) (ausschuettung : Datum) : Bool :=
+  match stichtagSatz1 l with
+  | some s => Datum.lt s ausschuettung
+  | none => true
+
+/-- Gesellschaft nach Anlage 2 zum Zeitpunkt einer Ausschüttung: Alle Voraussetzungen (`istGesellschaft`) und zusätzlich gilt die Form der Z 1 für diese Ausschüttung (Schlussteil Satz 1).
+    @key anl2/s1/satz1 -/
+def istGesellschaftAm (g : Gesellschaft) (ausschuettung : Datum) : Bool :=
+  match g.form with
+  | some l => istGesellschaft g && formGiltAm l ausschuettung
+  | none => false
+
+/-- Befund zu Satz 1: Eine Gesellschaft nach lit c gilt für eine Ausschüttung am 31. 12. 2006 noch nicht, am 1. 1. 2007 schon; lit t (ohne Stichtag) immer; die übrigen Voraussetzungen bleiben nötig. -/
+theorem gesellschaft_am_stichtag :
+    istGesellschaftAm ⟨some .lit_c, true, false, some .oesterreich, false, false⟩ ⟨2005, 6, 1⟩ = false ∧
+    istGesellschaftAm ⟨some .lit_c, true, false, some .oesterreich, false, false⟩ ⟨2006, 12, 31⟩ = false ∧
+    istGesellschaftAm ⟨some .lit_c, true, false, some .oesterreich, false, false⟩ ⟨2007, 1, 1⟩ = true ∧
+    istGesellschaftAm ⟨some .lit_t, true, false, some .oesterreich, false, false⟩ ⟨2005, 6, 1⟩ = true ∧
+    istGesellschaftAm ⟨some .lit_t, false, false, some .oesterreich, false, false⟩ ⟨2007, 1, 1⟩ = false ∧
+    istGesellschaftAm ⟨none, true, false, some .oesterreich, false, false⟩ ⟨2007, 1, 1⟩ = false ∧
+    istGesellschaftAm ⟨some .lit_a_SE, true, false, some .oesterreich, false, false⟩ ⟨2004, 10, 7⟩ = false ∧
+    istGesellschaftAm ⟨some .lit_a_SE, true, false, some .oesterreich, false, false⟩ ⟨2004, 10, 8⟩ = true := by decide
 
 /-- Die Fassung der Anlage 2, die für eine Ausschüttung gilt. -/
 inductive Fassung where

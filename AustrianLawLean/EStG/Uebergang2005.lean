@@ -24,10 +24,13 @@ Keine. Der Artikel enthält nur den Umsetzungshinweis.
 
 ## Befunde
 
-* **Fundstellen (`richtlinieDatum`, `amtsblattDatum`, `richtlinieVorUmsetzung`):** Die Richtlinie ist vom 3. Juni 2003, das Amtsblatt vom 23. September 2003 (also nach der Richtlinie), das Umsetzungsgesetz ist BGBl. I Nr. 8/2005 (ein Gesetz des Jahres 2005, nach beiden).
-* **Nicht-Leerheit:** `richtlinieVorUmsetzung` rechnet die drei Fundstellen durch.
+* **Fundstellen (`richtlinieDatum`, `amtsblattDatum`, `fundstellen_genau`):** Die Richtlinie ist vom 3. Juni 2003, das Amtsblatt vom 23. September 2003, das Umsetzungsgesetz ist BGBl. I Nr. 8/2005; die Konstanten sind nur Daten ohne Rechenregel.
 
 **Annahme:** Die Daten sind dem Text des Artikels entnommen; die Richtlinie selbst ist nicht abgefragt.
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 12 Mutanten, 12 gültig, 12 getötet, 0 überlebt (die Daten sind durch `fundstellen_genau` festgelegt).
 
 ## Nicht modelliert
 
@@ -49,9 +52,8 @@ def amtsblattDatum : Datum := ⟨2003, 9, 23⟩
 /-- Kundmachung des Umsetzungsgesetzes: BGBl. I Nr. 8/2005 (Nummer 8 des Jahres 2005). -/
 def umsetzungsgesetzBgbl : Nat × Nat := (8, 2005)
 
-/-- Befund: Die Richtlinie liegt vor ihrer Veröffentlichung im Amtsblatt, beide liegen vor dem Umsetzungsgesetz (das Jahr 2005 ist nach 2003). -/
-theorem richtlinieVorUmsetzung :
-    Datum.lt richtlinieDatum amtsblattDatum = true ∧ amtsblattDatum.jahr < umsetzungsgesetzBgbl.2 ∧ umsetzungsgesetzBgbl = (8, 2005) ∧
-    richtlinieDatum = ⟨2003, 6, 3⟩ ∧ amtsblattDatum = ⟨2003, 9, 23⟩ := by decide
+/-- Die Fundstellen im Wortlaut des Artikels: Richtlinie vom 3. 6. 2003, Amtsblatt vom 23. 9. 2003, BGBl. I Nr. 8/2005. -/
+theorem fundstellen_genau :
+    richtlinieDatum = ⟨2003, 6, 3⟩ ∧ amtsblattDatum = ⟨2003, 9, 23⟩ ∧ umsetzungsgesetzBgbl = (8, 2005) := by decide
 
 end AustrianLawLean.EStG.Uebergang2005

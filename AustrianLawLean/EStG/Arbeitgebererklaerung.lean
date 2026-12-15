@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EStG.Absetzbetraege
+import AustrianLawLean.EStG.Anwendungsbeginn
 
 /-!
 # Mitteilungen und Erklärungen gegenüber dem Arbeitgeber (§§ 128, 129 EStG 1988)
@@ -75,7 +76,8 @@ verzeichnet ist; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, i
 
 * **Angaben nach § 128 (`pflichtangaben128`):** Mit Sozialversicherungsnummer sind es Name, Sozialversicherungsnummer und Wohnsitz; ohne sie treten Name, Wohnsitz und Geburtsdatum an ihre Stelle.
 * **Angaben nach § 129 Abs 2 (`erklaerungsangaben`):** Der Familienbonus Plus braucht die meisten Angaben, der erhöhte Pensionistenabsetzbetrag die wenigsten (`angabenzahl`).
-* **Eine Erklärung, ein Arbeitgeber (`hoechstensEinerVorgelegt`):** Bei Absetzbeträgen und beim Familienbonus Plus darf sie gleichzeitig nur einem Arbeitgeber vorgelegt werden; null oder einer ist zulässig, zwei nicht.
+* **Eine Erklärung, ein Arbeitgeber (`absetzbetragErklaerungZulaessig`, `familienbonusVorlagenZulaessig`):** Bei den Absetzbeträgen (Abs 5) darf sie gleichzeitig nur einem Arbeitgeber vorgelegt werden; beim Familienbonus Plus (Abs 6 Z 1) von jedem Anspruchsberechtigten für ein Kind nur einem, also je Paar aus Anspruchsberechtigtem und Kind.
+* **Form (`erklaerungsform`):** Amtliches Formular oder elektronische Übermittlung (Abs 1).
 * **Meldefrist (`meldungRechtzeitig`):** Der gleiche Tag des Folgemonats ist noch rechtzeitig, der folgende Tag nicht.
 * **Sperren beim Familienbonus Plus (`fbpSperre`):** Ohne Familienbeihilfenanspruch gesperrt (Z 2); nach dem Monat des 18. Geburtstags nur mit neuer Erklärung (Z 4); bei Berücksichtigung „zur Gänze“ nach dem Monat, in dem die Voraussetzungen nach § 33 Abs 3a
   Z 2 lit a oder Z 3 lit a vorliegen, nur mit neuer Erklärung (Z 5). Der Monat selbst ist noch nicht gesperrt (`fbp_sperre_grenzen`).
@@ -85,6 +87,14 @@ verzeichnet ist; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, i
 
 **Annahmen:** Wer Anspruchsberechtigter, Familienbeihilfenberechtigter oder haushaltszugehörig ist, sind Tatsachen (Pflichtfelder). Ob eine Erklärung „offensichtlich unrichtig“ ist (Abs 7) und eine Urkunde „geeignet“ (§ 128) ist, sind Wertungen als Eingaben
 ohne Voreinstellung. Der Monat ist als Paar (Jahr, Monat) geführt.
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 84 Mutanten, 82 gültig, 81 getötet, 1 überlebt, 2 ungültig (Fehler in einer Definition).
+
+* **Überlebender, `formErfuellt` (andere Reihenfolge der Argumente in `Wertung.und`):** `Wertung.und` ist assoziativ und kommutativ; der Mutant ist gleichwertig.
+* **Sätze ohne brechenden Mutanten, `lesarten_aenderung` und `haftung_beschraenkt_grenzen`:** Beide hängen an Definitionen aus einer Zeile (`ersterMonatNachAenderung`, `ersterMonatNachMeldung`, `haftungBeschraenkt`); von Hand geprüft: `+ 1` im Monat bricht `lesarten_aenderung`, das Weglassen von `Wertung.nicht` bricht `haftung_beschraenkt_grenzen`.
+* **Definitionen ohne gültigen Mutanten (`angabenzahl`, `ersterMonatNachAenderung`, `ersterMonatNachMeldung`, `haftungBeschraenkt`):** Einzeiler ohne Zweige; von Hand mutiert (`+ 1` bei `angabenzahl`, `+ 1` im Monat, ohne `Wertung.nicht`): jeweils gebrochen (von `angabenzahlen`, `lesarten_aenderung`, `haftung_beschraenkt_grenzen`).
 
 ## Nicht modelliert
 
@@ -167,7 +177,6 @@ inductive Beguenstigung where
     Alleinerzieherabsetzbetrag Name und Sozialversicherungsnummer der Kinder (Z 2), beim erhöhten Pensionistenabsetzbetrag Name und Sozialversicherungsnummer des (Ehe-)Partners (Z 3), beim Familienbonus
     Plus Name, Sozialversicherungsnummer und Geburtsdatum des Kindes, ob der Arbeitnehmer Familienbeihilfenberechtigter oder dessen Partner ist, ob er den gesetzlichen Unterhalt für ein nicht haushaltszugehöriges
     Kind leistet, und der Anteil, dazu der Nachweis (Z 4 mit Schlussteil).
-    @key p129/abs1
     @key p129/abs2/satz1
     @key p129/abs2/z1
     @key p129/abs2/z2
@@ -208,19 +217,56 @@ theorem aufteilung_in_erklaerung :
     aufteilungInErklaerung .ganz = true ∧ aufteilungInErklaerung .halb = true ∧ aufteilungInErklaerung .dreiViertel = true ∧
     aufteilungInErklaerung .einViertel = true ∧ aufteilungInErklaerung .null = false := by decide
 
-/-- Eine Erklärung ist bei Vorliegen mehrerer Arbeitgeber (pensionsauszahlender Stellen) gleichzeitig nur einem vorzulegen: Zulässig sind null oder ein Arbeitgeber.
-    @key p129/abs5
+/-- Abs 5: Die Erklärung für die Inanspruchnahme des Alleinverdienerabsetzbetrages, des Alleinerzieherabsetzbetrages oder des erhöhten Pensionistenabsetzbetrages darf bei mehreren Arbeitgebern
+    (pensionsauszahlenden Stellen) gleichzeitig nur einem vorgelegt werden: Zulässig sind null oder ein Arbeitgeber.
+    @key p129/abs5 -/
+def absetzbetragErklaerungZulaessig (anzahlArbeitgeber : Nat) : Bool := anzahlArbeitgeber ≤ 1
+
+/-- Grenzfälle zu Abs 5: null und einer zulässig, zwei nicht. -/
+theorem absetzbetrag_erklaerung_grenzen :
+    absetzbetragErklaerungZulaessig 0 = true ∧ absetzbetragErklaerungZulaessig 1 = true ∧ absetzbetragErklaerungZulaessig 2 = false := by decide
+
+/-- Eine Vorlage der Erklärung für den Familienbonus Plus: Wer sie für welches Kind bei welchem Arbeitgeber (welcher pensionsauszahlenden Stelle) vorlegt (Kennzahlen als Tatsachen). -/
+structure Vorlage where
+  /-- Der Anspruchsberechtigte, der die Erklärung vorlegt. -/
+  anspruchsberechtigter : Nat
+  /-- Das Kind, für das der Familienbonus Plus beansprucht wird. -/
+  kind : Nat
+  /-- Der Arbeitgeber (die pensionsauszahlende Stelle), dem sie vorgelegt wird. -/
+  arbeitgeber : Nat
+  deriving DecidableEq, Repr
+
+/-- Abs 6 Z 1: Die Erklärung für den Familienbonus Plus darf von jedem Anspruchsberechtigten für ein Kind nur einem Arbeitgeber vorgelegt werden: Für jedes Paar aus
+    Anspruchsberechtigtem und Kind kommt höchstens ein Arbeitgeber vor. Verschiedene Anspruchsberechtigte desselben Kindes und verschiedene Kinder desselben Anspruchsberechtigten
+    sind davon unabhängig.
     @key p129/abs6/satz1
     @key p129/abs6/z1 -/
-def hoechstensEinerVorgelegt (anzahlArbeitgeber : Nat) : Bool := anzahlArbeitgeber ≤ 1
+def familienbonusVorlagenZulaessig (l : List Vorlage) : Bool :=
+  l.all fun v => (l.filter fun w => w.anspruchsberechtigter == v.anspruchsberechtigter && w.kind == v.kind).all fun w => w.arbeitgeber == v.arbeitgeber
 
-/-- Grenzfälle: null und einer zulässig, zwei nicht. -/
-theorem hoechstens_einer_grenzen :
-    hoechstensEinerVorgelegt 0 = true ∧ hoechstensEinerVorgelegt 1 = true ∧ hoechstensEinerVorgelegt 2 = false := by decide
+/-- Grenzfälle zu Z 1: Derselbe Anspruchsberechtigte für dasselbe Kind bei zwei Arbeitgebern ist unzulässig, bei demselben Arbeitgeber (zweimal) zulässig; zwei Anspruchsberechtigte
+    desselben Kindes bei verschiedenen Arbeitgebern und ein Anspruchsberechtigter mit zwei Kindern bei verschiedenen Arbeitgebern sind zulässig. -/
+theorem familienbonus_vorlagen_grenzen :
+    familienbonusVorlagenZulaessig [] = true ∧ familienbonusVorlagenZulaessig [⟨1, 1, 1⟩] = true ∧
+    familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨1, 1, 2⟩] = false ∧ familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨1, 1, 1⟩] = true ∧
+    familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨2, 1, 2⟩] = true ∧ familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨1, 2, 2⟩] = true ∧
+    familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨2, 1, 2⟩, ⟨2, 1, 3⟩] = false ∧ familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨1, 2, 2⟩, ⟨1, 1, 3⟩] = false := by decide
+
+/-- Abs 1: Die Erklärung ist auf einem amtlichen Formular abzugeben oder elektronisch zu übermitteln. Ob die Form eingehalten ist (der Text nennt keine Rechtsfolge einer Abweichung).
+    Die Voraussetzungen, über die sie Auskunft gibt, sind § 33 Abs 3a, Abs 4 Z 1 oder Z 2 und Abs 6 Z 1 (`erklaerungsangaben`).
+    @key p129/abs1 -/
+def erklaerungsform (amtlichesFormular elektronischUebermittelt : Bool) : Bool := amtlichesFormular || elektronischUebermittelt
+
+/-- Grenzfälle zur Form: Formular oder elektronisch genügt, keines von beiden nicht. -/
+theorem erklaerungsform_grenzen :
+    erklaerungsform true false = true ∧ erklaerungsform false true = true ∧ erklaerungsform true true = true ∧ erklaerungsform false false = false := by decide
 
 /-- § 129 Abs 4 Satz 1: Änderungen der Verhältnisse muss der Arbeitnehmer (Pensionist) innerhalb eines Monats melden (Annahme: bis zum gleichen Tag des Folgemonats).
     @key p129/abs4/satz1 -/
-def meldungRechtzeitig (aenderung meldung : Datum) : Bool := Datum.le meldung (Datum.plusMonate aenderung 1)
+def meldungRechtzeitig (aenderung meldung : Datum) : Bool := Anwendungsbeginn.monatsfristEingehalten aenderung meldung
+
+/-- Dieselbe Monatsfrist wie in § 127 Abs 3 Satz 2 (gleiche Rechnung, hier nur für Abs 4 Satz 1 genannt). -/
+theorem meldungRechtzeitig_wie_127 (a m : Datum) : meldungRechtzeitig a m = Anwendungsbeginn.monatsfristEingehalten a m := rfl
 
 /-- Grenzfälle der Meldefrist: Der gleiche Tag des Folgemonats ist noch rechtzeitig, der nächste nicht; bei kürzerem Folgemonat ist dessen letzter Tag die Grenze (31. 1. bis 28. 2.). -/
 theorem meldefrist_grenzen :
@@ -308,7 +354,7 @@ theorem aenderung_wirksam_grenzen :
     aenderungWirksamAb ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ ∧ aenderungWirksamAb ⟨2026, 1, 1⟩ = ⟨2027, 1, 1⟩ := by decide
 
 /-- § 129 Abs 7: Die Haftung des Arbeitgebers nach § 82 besteht nur insoweit, als die Lohnsteuer nach den Verhältnissen, wie sie dem Arbeitgeber aufgrund der nicht offensichtlich unrichtigen Erklärung beim Steuerabzug
-    bekannt waren, unrichtig berechnet wurde. Die Beschränkung greift, wenn die Erklärung nicht offensichtlich unrichtig ist (`ja`); sonst sagt Abs 7 nichts (`nein`); `offen`: nicht entschieden.
+    bekannt waren, unrichtig berechnet wurde. `ja`: Die Beschränkung greift, weil die Erklärung nicht offensichtlich unrichtig ist; `nein`: Die Beschränkung greift nicht, weil die Erklärung offensichtlich unrichtig ist (das ist der Umkehrschluss des Textes; er sagt dafür nur, dass die Haftung auf den Fall der nicht offensichtlich unrichtigen Erklärung beschränkt wird, nicht, was bei offensichtlicher Unrichtigkeit gilt); `offen`: nicht entschieden.
     @key p129/abs7 -/
 def haftungBeschraenkt (erklaerungOffensichtlichUnrichtig : Wertung) : Wertung := Wertung.nicht erklaerungOffensichtlichUnrichtig
 

@@ -45,8 +45,10 @@ geprüft. VwGH und VfGH: nicht abgefragt.
 
 * **Vorzeichen des Unterschiedsbetrags (§ 124 Z 2 Satz 2):** Der Text spricht vom „Unterschiedsbetrag zwischen der steuerwirksam gebildeten
   Pensionsrückstellung und dem Deckungserfordernis“, der „zu aktivieren“ ist. Er unterscheidet nicht, ob die Rückstellung das Deckungserfordernis
-  übersteigt oder umgekehrt. Das Modell führt den Unterschied mit Vorzeichen (`unterschiedCent`) und entscheidet nichts darüber, was bei
-  negativem Wert gilt.
+  übersteigt oder umgekehrt. Das Modell führt den Unterschied mit Vorzeichen (`unterschiedCent`); bei negativem Wert (Deckungserfordernis über der
+  Rückstellung) trifft der Text keine Aussage, und `zuAktivierenCent` liefert dann `none`, es wird nichts verteilt.
+* **Einleitungsvoraussetzung (§ 124 Z 2 und Z 3):** Der Einleitungssatz verlangt eine Übertragung „nach Maßgabe des Betriebspensionsgesetzes“. Das Modell prüft das für alle
+  Ziffern gleich (`zehnprozentgrenze`, `passiviertCent`, `massgeblicheRueckstellungCent`, `rueckbezugGedeckt`); ohne sie sagen Z 2 und Z 3 nichts (`none`).
 * **Welches Wirtschaftsjahr (§ 124 Z 4 Satz 1):** Der Rückbezug darf „längstens aber auf den Beginn des Wirtschaftsjahres“ gehen. Der Text sagt nicht,
   ob das Wirtschaftsjahr der Unterfertigung oder des Übertragungsstichtags gemeint ist; das Modell nimmt den Beginn als Eingabe.
 * **„soweit“ in § 119 Abs 4:** Der Text nimmt nur den Teil des Aufwands aus, der früher als Werbungskosten berücksichtigt wurde. Für den Rest sagt
@@ -69,6 +71,14 @@ geprüft. VwGH und VfGH: nicht abgefragt.
 **Annahmen:** Beträge in ganzen Cent. Die zehn Jahresbeträge teilt `verteilung` so auf, dass neun gleich hoch sind und das zehnte den Rest trägt (der Text
 verlangt „gleichmäßig“ und nennt keine Rundung; der Rest im letzten Jahr ist eine Annahme des Modells). Wer Eingaben wie „vor 1989 erworben“ oder
 „Erwerb von Todes wegen“ feststellt, tut das außerhalb des Modells (Tatsachen als Pflichtfelder).
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 68 Mutanten, 56 gültig, 55 getötet, 1 überlebt, 12 ungültig (Fehler in einer Definition).
+
+* **Überlebender:** Vertauschte Argumente in `nichtAusgenommenCent` (`ausgenommenCent` bisherBeruecksichtigtCent aufwandCent statt aufwandCent bisherBeruecksichtigtCent). `ausgenommenCent` ist ein `min`, und `min` ist symmetrisch; der Mutant ist gleichwertig und kann nicht gebrochen werden.
+* **Satz ohne brechenden Mutanten, `verrechnung_wie_teilbetrag`:** Er stellt die Gleichheit zweier Fälle von `alsTeilbetragAbs7Cent` fest und prüft an einem Beispiel (1 000 und 400 Cent) den Wert. Von Hand geprüft: Setzt man den Fall der Verrechnung auf `min` statt auf den ganzen Betrag, bricht der Satz.
+* **Definition ohne gültigen Mutanten, `restsumme`:** Die Mutationswerkzeuge finden an der Definition keine übersetzbare Änderung; von Hand geprüft: `+ 1` auf die Summe bricht `restsumme_eq` und die Beispielsätze.
 
 ## Nicht modelliert
 
@@ -252,37 +262,59 @@ def zehnprozentgrenze (u : Pensionsuebertragung) : Zehnprozentgrenze :=
   if u.nachBetriebspensionsgesetz then .nichtAnzuwenden else .hierNichtGeregelt
 
 /-- § 124 Z 3: Die maßgebliche Pensionsrückstellung: Fällt der Übertragungsstichtag auf einen Bilanzstichtag, die zum Übertragungsstichtag
-    steuerwirksam zu bildende, andernfalls die zum unmittelbar vorangegangenen Bilanzstichtag steuerwirksam gebildete.
+    steuerwirksam zu bildende, andernfalls die zum unmittelbar vorangegangenen Bilanzstichtag steuerwirksam gebildete. Wie Z 1 und Z 4 gilt auch Z 3
+    nur bei einer Übertragung nach Maßgabe des Betriebspensionsgesetzes (Einleitung); sonst sagt § 124 nichts (`none`).
     @key p124/z3 -/
-def massgeblicheRueckstellungCent (u : Pensionsuebertragung) : Nat :=
-  if u.stichtagIstBilanzstichtag then u.rueckstellungZuBildenCent else u.rueckstellungVorigerBilanzstichtagCent
+def massgeblicheRueckstellungCent (u : Pensionsuebertragung) : Option Nat :=
+  if u.nachBetriebspensionsgesetz then
+    some (if u.stichtagIstBilanzstichtag then u.rueckstellungZuBildenCent else u.rueckstellungVorigerBilanzstichtagCent)
+  else none
 
-/-- § 124 Z 2 Satz 1: Das Deckungserfordernis ist zum Übertragungsstichtag zu passivieren; der Betrag, der passiviert wird.
+/-- § 124 Z 2 Satz 1: Das Deckungserfordernis ist zum Übertragungsstichtag zu passivieren; der Betrag, der passiviert wird. Nur bei einer Übertragung nach
+    Maßgabe des Betriebspensionsgesetzes (Einleitung), sonst `none`.
     @key p124/z2/satz1 -/
-def passiviertCent (u : Pensionsuebertragung) : Nat := u.deckungserfordernisCent
+def passiviertCent (u : Pensionsuebertragung) : Option Nat :=
+  if u.nachBetriebspensionsgesetz then some u.deckungserfordernisCent else none
 
 /-- § 124 Z 2 Satz 2: Der Unterschiedsbetrag zwischen der (nach Z 3 maßgeblichen) steuerwirksam gebildeten Pensionsrückstellung und dem
-    Deckungserfordernis, mit Vorzeichen (Rückstellung minus Deckungserfordernis). Er ist zu aktivieren. -/
-def unterschiedCent (u : Pensionsuebertragung) : Int :=
-  (massgeblicheRueckstellungCent u : Int) - (u.deckungserfordernisCent : Int)
+    Deckungserfordernis, mit Vorzeichen (Rückstellung minus Deckungserfordernis); `none` ohne Übertragung nach dem Betriebspensionsgesetz. -/
+def unterschiedCent (u : Pensionsuebertragung) : Option Int :=
+  (massgeblicheRueckstellungCent u).map fun r => (r : Int) - (u.deckungserfordernisCent : Int)
 
-/-- § 124 Z 2 Satz 2: Der zu aktivierende Unterschiedsbetrag ist gleichmäßig auf zehn Jahre verteilt abzusetzen: Neun gleiche Jahresbeträge und
-    ein zehnter, der den Rest trägt (Annahme des Modells; der Text nennt keine Rundung).
+/-- § 124 Z 2 Satz 2: Der zu aktivierende Unterschiedsbetrag in Cent. Der Text sagt nur „zu aktivieren“; liegt das Deckungserfordernis über der Rückstellung (negativer
+    Unterschied), trifft er keine Aussage, das Ergebnis ist dann `none` (siehe Spannungen).
     @key p124/z2/satz2 -/
-def verteilung (unterschied : Int) : List Int :=
-  List.replicate 9 (unterschied / 10) ++ [unterschied - 9 * (unterschied / 10)]
+def zuAktivierenCent (u : Pensionsuebertragung) : Option Nat :=
+  match unterschiedCent u with
+  | some d => if 0 ≤ d then some d.toNat else none
+  | none => none
 
-/-- Befund zu Z 2: Zehn Jahresbeträge, zusammen genau der Unterschiedsbetrag. -/
-theorem verteilung_summe (u : Int) : (verteilung u).length = 10 ∧ (verteilung u).sum = u := by
+/-- § 124 Z 2 Satz 2: Der zu aktivierende Betrag ist gleichmäßig auf zehn Jahre verteilt abzusetzen: Neun gleiche Jahresbeträge und
+    ein zehnter, der den Rest trägt (Annahme des Modells; der Text nennt keine Rundung). -/
+def verteilung (betragCent : Nat) : List Nat :=
+  List.replicate 9 (betragCent / 10) ++ [betragCent - 9 * (betragCent / 10)]
+
+/-- Befund zu Z 2: Zehn Jahresbeträge, zusammen genau der zu aktivierende Betrag. -/
+theorem verteilung_summe (n : Nat) : (verteilung n).length = 10 ∧ (verteilung n).sum = n := by
   unfold verteilung
   refine ⟨by simp, ?_⟩
   simp
   omega
 
-/-- Befund zu Z 3: Am Bilanzstichtag zählt die zu bildende Rückstellung, sonst die des vorangegangenen Bilanzstichtags. -/
+/-- Befund zu Z 3: Am Bilanzstichtag zählt die zu bildende Rückstellung, sonst die des vorangegangenen Bilanzstichtags; ohne Übertragung nach dem Betriebspensionsgesetz nichts. -/
 theorem massgebliche_rueckstellung (a b d : Nat) :
-    massgeblicheRueckstellungCent ⟨true, true, a, b, d⟩ = a ∧ massgeblicheRueckstellungCent ⟨true, false, a, b, d⟩ = b := by
+    massgeblicheRueckstellungCent ⟨true, true, a, b, d⟩ = some a ∧ massgeblicheRueckstellungCent ⟨true, false, a, b, d⟩ = some b ∧
+    massgeblicheRueckstellungCent ⟨false, true, a, b, d⟩ = none ∧ massgeblicheRueckstellungCent ⟨false, false, a, b, d⟩ = none := by
   simp [massgeblicheRueckstellungCent]
+
+/-- Befund zu Z 2 und Z 3: Ohne Übertragung nach dem Betriebspensionsgesetz sagen Z 2 und Z 3 nichts; bei negativem Unterschied wird nichts zu aktivieren festgelegt,
+    bei Unterschied null ist null zu aktivieren. -/
+theorem unterschied_grenzen :
+    passiviertCent ⟨false, true, 120000, 90000, 100000⟩ = none ∧ unterschiedCent ⟨false, true, 120000, 90000, 100000⟩ = none ∧
+    zuAktivierenCent ⟨false, true, 120000, 90000, 100000⟩ = none ∧
+    unterschiedCent ⟨true, true, 90000, 90000, 100000⟩ = some (-10000) ∧ zuAktivierenCent ⟨true, true, 90000, 90000, 100000⟩ = none ∧
+    zuAktivierenCent ⟨true, true, 100000, 90000, 100000⟩ = some 0 ∧ zuAktivierenCent ⟨true, true, 100001, 90000, 100000⟩ = some 1 ∧
+    zuAktivierenCent ⟨true, true, 99999, 90000, 100000⟩ = none ∧ zuAktivierenCent ⟨true, false, 99999, 100005, 100000⟩ = some 5 := by decide
 
 /-- § 124 Z 4 Satz 1: Der Übertragungsstichtag kann mit steuerlicher Wirkung auf einen Zeitpunkt vor der Unterfertigung des Vertrags oder seiner
     Änderung zurückbezogen werden, sofern dies in der Betriebsvereinbarung oder der Vereinbarung nach § 3 Abs 2 oder § 6a Abs 2 des
@@ -302,7 +334,7 @@ theorem rueckbezug_grenzen (u : Pensionsuebertragung) (h : u.nachBetriebspension
     Jahresbeträge zu 2 000 Cent. -/
 theorem beispiel_uebertragung :
     let u : Pensionsuebertragung := ⟨true, true, 120000, 90000, 100000⟩
-    massgeblicheRueckstellungCent u = 120000 ∧ unterschiedCent u = 20000 ∧ verteilung (unterschiedCent u) = List.replicate 10 2000 ∧
-    zehnprozentgrenze u = .nichtAnzuwenden ∧ passiviertCent u = 100000 := by decide
+    massgeblicheRueckstellungCent u = some 120000 ∧ unterschiedCent u = some 20000 ∧ zuAktivierenCent u = some 20000 ∧
+    verteilung 20000 = List.replicate 10 2000 ∧ zehnprozentgrenze u = .nichtAnzuwenden ∧ passiviertCent u = some 100000 := by decide
 
 end AustrianLawLean.EStG.UebergangEinkuenfte

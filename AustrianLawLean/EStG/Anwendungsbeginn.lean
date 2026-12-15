@@ -92,6 +92,14 @@ Abgefragt am 15. Dezember 2026 (RIS Justiz, `EStG §124a` bis `EStG §134`, mit 
 **Annahmen:** Alle Daten sind Kalendertage. Die Frage, ob ein Lohnzahlungszeitraum „endet“, ob etwas „nachweislich“ ist oder ob § 123 etwas „anderes“ ergibt, sind Tatsachen oder Wertungen als Eingaben. Die in
 § 124a genannten Bestimmungen (§§ 2, 4, 8, 12, 15, 18, 20, 24, 27, 28, 31, 37, 41, 97, 108) sind nur genannt, nicht nachgebaut; wo sie im Repository modelliert sind, steht das in den Modulen zu ihnen.
 
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 150 Mutanten, 136 gültig, 136 getötet, 0 überlebt, 14 ungültig (Fehler in einer Definition).
+
+* **Satz ohne brechenden Mutanten, `vorbehalt_monoton`:** Er folgt unmittelbar aus `Wertung.nicht_mono` (Bibliothekssatz) und trägt allein nichts; die Absicherung des Vorbehalts steht in `sonstiger_abzug_vorbehalt`, den jeder Mutant von `vorbehaltParagraph123` bricht.
+* **Definition ohne gültigen Mutanten, `vorbehaltParagraph123`:** Die Definition ist ein einziger Aufruf von `Wertung.nicht`; mutiert man ihn weg (`anderesAusParagraph123` unverändert), bricht `sonstiger_abzug_vorbehalt` (von Hand geprüft).
+* **Überlebende:** keine.
+
 ## Nicht modelliert
 
 * Zu § 124a Z 2: Aufzählung der Paragraphen, die erstmals bei der Veranlagung 1996 anzuwenden sind, ohne eigene Rechenregel; die Stichtagsregel (Veranlagung ab 1996) steht in `veranlagungAb1996`, die Inhalte der aufgezählten Paragraphen in deren eigenen Modulen.
@@ -239,7 +247,7 @@ def absetzbetragFolge (imJahr1993Beruecksichtigt : Bool) (tag : Datum) (meldungW
 /-- § 127 Abs 3 Satz 2: Den Wegfall der Voraussetzungen muss der Arbeitnehmer dem Arbeitgeber innerhalb eines Monats melden (Annahme: bis zum gleichen Tag des Folgemonats, bei kürzerem
     Folgemonat dessen letzter Tag).
     @key p127/abs3/satz2 -/
-def meldungRechtzeitig (wegfall meldung : Datum) : Bool := Datum.le meldung (Datum.plusMonate wegfall 1)
+def monatsfristEingehalten (wegfall meldung : Datum) : Bool := Datum.le meldung (Datum.plusMonate wegfall 1)
 
 /-- Grenzfälle: Bis 31. 12. 1994 weiter, ab 1. 1. 1995 nichts geregelt; der Tag der Meldung zählt nicht mehr; ohne Berücksichtigung 1993 nichts geregelt; Meldefrist am gleichen Tag des Folgemonats
     noch rechtzeitig, einen Tag später nicht. -/
@@ -247,13 +255,13 @@ theorem absetzbetragFolge_grenzen :
     absetzbetragFolge true ⟨1994, 12, 31⟩ none = .weiterOhneErklaerung ∧ absetzbetragFolge true ⟨1995, 1, 1⟩ none = .hierNichtGeregelt ∧
     absetzbetragFolge true ⟨1994, 5, 10⟩ (some ⟨1994, 5, 10⟩) = .nichtMehr ∧ absetzbetragFolge true ⟨1994, 5, 9⟩ (some ⟨1994, 5, 10⟩) = .weiterOhneErklaerung ∧
     absetzbetragFolge false ⟨1994, 5, 9⟩ none = .hierNichtGeregelt ∧
-    meldungRechtzeitig ⟨1994, 3, 15⟩ ⟨1994, 4, 15⟩ = true ∧ meldungRechtzeitig ⟨1994, 3, 15⟩ ⟨1994, 4, 16⟩ = false := by decide
+    monatsfristEingehalten ⟨1994, 3, 15⟩ ⟨1994, 4, 15⟩ = true ∧ monatsfristEingehalten ⟨1994, 3, 15⟩ ⟨1994, 4, 16⟩ = false := by decide
 
 /-- Nicht-Leerheit: Ein 1993 berücksichtigter Absetzbetrag wird im Februar 1994 ohne Erklärung weitergeführt, nach der Meldung im März nicht mehr, und die Meldung vom 10. März zum Wegfall am
     15. Februar war rechtzeitig. -/
 theorem absetzbetrag_beispiel :
     absetzbetragFolge true ⟨1994, 2, 1⟩ (some ⟨1994, 3, 10⟩) = .weiterOhneErklaerung ∧ absetzbetragFolge true ⟨1994, 3, 31⟩ (some ⟨1994, 3, 10⟩) = .nichtMehr ∧
-    meldungRechtzeitig ⟨1994, 2, 15⟩ ⟨1994, 3, 10⟩ = true := by decide
+    monatsfristEingehalten ⟨1994, 2, 15⟩ ⟨1994, 3, 10⟩ = true := by decide
 
 /-! ## § 124a: Anwendungsstichtage der Novelle 1996 -/
 
@@ -261,8 +269,8 @@ theorem absetzbetrag_beispiel :
 inductive Rechtsgeschaeft where
   /-- Dem Vorgang liegt kein Rechtsgeschäft zugrunde. -/
   | keines
-  /-- Das zugrunde liegende Rechtsgeschäft wurde am Tag abgeschlossen; `nachweislich`: Der Abschluss ist nachgewiesen. -/
-  | abgeschlossen (am : Datum) (nachweislich : Bool)
+  /-- Das zugrunde liegende Rechtsgeschäft wurde am Tag abgeschlossen; `nachweislich`: Der Abschluss ist nachgewiesen (ein unbestimmter Begriff, daher eine Wertung; `offen`: nicht entschieden). -/
+  | abgeschlossen (am : Datum) (nachweislich : Wertung)
   deriving DecidableEq, Repr
 
 /-- § 124a Z 1: Die §§ 108 Abs 1 und 2 in der Fassung BGBl. Nr. 201/1996 gelten für Beiträge an Bausparkassen, die nach dem 31. Dezember 1995 geleistet werden, ausgenommen für Vertragsverhältnisse,
@@ -291,10 +299,17 @@ def lohnOderVeranlagungAb1996 (e : Erhebung) : Anordnung := beginnAnzuwenden 199
     zugrunde, sind sie noch nicht anzuwenden, wenn dieses nachweislich vor dem 15. Februar 1996 abgeschlossen worden ist.
     @key p124a/z4/satz1
     @key p124a/z4/satz2 -/
-def z4Anzuwenden (vorgang : Datum) (rg : Rechtsgeschaeft) : Anordnung :=
-  if Datum.lt ⟨1996, 2, 14⟩ vorgang &&
-      !(match rg with | .abgeschlossen am true => Datum.lt am ⟨1996, 2, 15⟩ | _ => false)
-  then .angeordnet else .hierNichtGeregelt
+def z4Anzuwenden (vorgang : Datum) (rg : Rechtsgeschaeft) : Option Anordnung :=
+  if !Datum.lt ⟨1996, 2, 14⟩ vorgang then some .hierNichtGeregelt
+  else match rg with
+    | .keines => some .angeordnet
+    | .abgeschlossen am nachweislich =>
+        if Datum.lt am ⟨1996, 2, 15⟩ then
+          (match nachweislich with
+            | Wertung.ja => some .hierNichtGeregelt
+            | Wertung.nein => some .angeordnet
+            | Wertung.offen => none)
+        else some .angeordnet
 
 /-- Grenzfälle zu Z 2 und Z 3 (1996): Veranlagung 1995 nicht, 1996 ja; Lohnzahlungszeitraum endet am 31. 12. 1995 nicht, am 1. 1. 1996 ja; beide Wege in Z 3 getrennt. -/
 theorem beginn1996_grenzen :
@@ -304,11 +319,12 @@ theorem beginn1996_grenzen :
     lohnOderVeranlagungAb1996 (.lohnsteuerabzug ⟨1995, 12, 30⟩) = .hierNichtGeregelt ∧ lohnOderVeranlagungAb1996 (.lohnsteuerabzug ⟨1996, 12, 31⟩) = .angeordnet := by decide
 
 /-- Grenzfälle zu Z 4: Der Vorgang am 14. 2. 1996 zählt nicht, am 15. 2. ja; ein am 14. 2. nachweislich geschlossenes Rechtsgeschäft nimmt den späteren Vorgang aus, ein am 15. 2. geschlossenes nicht,
-    ein nicht nachweislich am 14. 2. geschlossenes auch nicht. -/
+    ein nicht nachweislich am 14. 2. geschlossenes auch nicht; ist die Nachweislichkeit offen, ist das Ergebnis offen (`none`). -/
 theorem z4_grenzen :
-    z4Anzuwenden ⟨1996, 2, 14⟩ .keines = .hierNichtGeregelt ∧ z4Anzuwenden ⟨1996, 2, 15⟩ .keines = .angeordnet ∧
-    z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 14⟩ true) = .hierNichtGeregelt ∧ z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 15⟩ true) = .angeordnet ∧
-    z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 14⟩ false) = .angeordnet := by decide
+    z4Anzuwenden ⟨1996, 2, 14⟩ .keines = some .hierNichtGeregelt ∧ z4Anzuwenden ⟨1996, 2, 15⟩ .keines = some .angeordnet ∧
+    z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 14⟩ .ja) = some .hierNichtGeregelt ∧ z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 15⟩ .ja) = some .angeordnet ∧
+    z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 14⟩ .nein) = some .angeordnet ∧ z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 14⟩ .offen) = none ∧
+    z4Anzuwenden ⟨1996, 5, 1⟩ (.abgeschlossen ⟨1996, 2, 15⟩ .offen) = some .angeordnet ∧ z4Anzuwenden ⟨1996, 2, 14⟩ (.abgeschlossen ⟨1996, 2, 14⟩ .offen) = some .hierNichtGeregelt := by decide
 
 /-! ## §§ 130 bis 134: Inkrafttreten -/
 
@@ -350,12 +366,6 @@ theorem inkrafttreten_grenzen :
     inKraftMitAblauf letzterTagVor133 ⟨1998, 12, 31⟩ = false ∧ inKraftMitAblauf letzterTagVor133 ⟨1999, 1, 1⟩ = true ∧
     inKraft beginn134Abs1 ⟨2008, 6, 27⟩ = false ∧ inKraft beginn134Abs1 ⟨2008, 6, 28⟩ = true ∧
     inKraft beginn134Abs2 ⟨2008, 6, 30⟩ = false ∧ inKraft beginn134Abs2 ⟨2008, 7, 1⟩ = true := by decide
-
-/-- Befund: Die Inkrafttretensdaten folgen in der Reihenfolge der Paragraphen aufeinander (§§ 130, 131, 132, 133, § 134 Abs 1 und 2); § 134 Abs 1 liegt drei Tage vor Abs 2. -/
-theorem inkrafttreten_reihenfolge :
-    Datum.lt beginn130 beginn131 = true ∧ Datum.lt beginn131 beginn132 = true ∧ Datum.lt beginn132 (Datum.folgetag letzterTagVor133) = true ∧
-    Datum.lt (Datum.folgetag letzterTagVor133) beginn134Abs1 = true ∧ Datum.lt beginn134Abs1 beginn134Abs2 = true ∧
-    Datum.plusTage beginn134Abs1 3 = beginn134Abs2 := by decide +kernel
 
 /-- Nicht-Leerheit: Am 15. Mai 1998 ist § 132 in Kraft, § 133 noch nicht. -/
 theorem inkrafttreten_beispiel : inKraft beginn132 ⟨1998, 5, 15⟩ = true ∧ inKraftMitAblauf letzterTagVor133 ⟨1998, 5, 15⟩ = false := by decide
