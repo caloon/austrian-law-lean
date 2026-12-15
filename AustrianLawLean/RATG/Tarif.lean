@@ -134,6 +134,15 @@ example : bewertung ⟨true, false, true⟩ = some 80000 := by decide
 -- Beispiel für die Lesart Eigentum: Störung des Eigentums durch ein Kraftfahrzeug mit frühem Versäumungsurteil: nach dem Wortlaut 40 € (Lesart).
 example : bewertung ⟨false, true, true⟩ = some 4000 := by decide
 
+-- Beispiel zu `novelle_aendert_genau_z1a`: die früh beendete Kraftfahrzeug-Besitzstörung kostete nach der Vorfassung 800 €, jetzt 40 €.
+example : bewertungVorfassung ⟨true, true, true⟩ = some 80000 ∧
+    bewertung ⟨true, true, true⟩ ≠ bewertungVorfassung ⟨true, true, true⟩ :=
+  ⟨by decide, (novelle_aendert_genau_z1a _).mpr rfl⟩
+
+-- Beispiel zu `novelle_aendert_genau_z1a`: die streitige Kraftfahrzeug-Besitzstörung fällt nicht unter Z 1a, der Betrag bleibt gleich (800 €).
+example : bewertung ⟨true, true, false⟩ = bewertungVorfassung ⟨true, true, false⟩ :=
+  Decidable.byContradiction fun h => absurd ((novelle_aendert_genau_z1a _).mp h) (by decide)
+
 -- Beispiel ohne Betrag: eine Nachbarstreitigkeit ohne Kraftfahrzeug und ohne Besitzstörung wird von § 10 Z 1 und Z 1a nicht erfasst.
 example : bewertung ⟨false, false, true⟩ = none := by decide
 
