@@ -8,7 +8,7 @@ import AustrianLawLean.EStG.Tarif
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40279893`), § 33a (`NOR40247560`).
 
-§ 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
+§ 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7 und 8) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
 
 Zitate:
 * **§ 33 EStG 1988:**
@@ -97,18 +97,18 @@ Zitate:
   * § 33 Abs 7 Strich 2: „im gesamten Kalenderjahr nur Leistungen nach dem Kinderbetreuungsgeldgesetz (KBGG), BGBl. I Nr. 103/2001, Wochengeld oder Pflegekarenzgeld bezogen haben,“
   * § 33 Abs 7 Schlussteil: „nach Abs. 1 eine Einkommensteuer unter 700 Euro, gilt bei Vorhandensein eines Kindes (§ 106 Abs. 1) Folgendes: Die Differenz zwischen 700 Euro und der Einkommensteuer nach Abs. 1 ist als Kindermehrbetrag zu erstatten, wenn“
   * § 33 Abs 7 lit a: „der Alleinverdiener- oder Alleinerzieherabsetzbetrag zusteht oder“
-  * § 33 Abs 7 lit b Satz 1: „sich auch beim (Ehe)Partner gemäß § 106 Abs. 3, der Einkünfte gemäß § 2 Abs. 3 Z 1 bis 4 erzielt, eine Einkommensteuer nach Abs. 1 unter 700 Euro ergibt; in diesem Fall hat nur der Familienbeihilfeberechtigte Anspruch auf den Kindermehrbetrag.“
+  * § 33 Abs 7 lit b: „sich auch beim (Ehe)Partner gemäß § 106 Abs. 3, der Einkünfte gemäß § 2 Abs. 3 Z 1 bis 4 erzielt, eine Einkommensteuer nach Abs. 1 unter 700 Euro ergibt; in diesem Fall hat nur der Familienbeihilfeberechtigte Anspruch auf den Kindermehrbetrag.“
   * § 33 Abs 7 Schlussteil Satz 1: „Dieser Betrag erhöht sich für jedes weitere Kind (§ 106 Abs. 1) um den Betrag von 700 Euro.“
   * § 33 Abs 7 Schlussteil Satz 2: „Auf Grund zwischenstaatlicher oder anderer völkerrechtlicher Vereinbarungen steuerfreie Einkünfte sind für Zwecke der Berechnung der Einkommensteuer wie steuerpflichtige Einkünfte zu behandeln.“
-  * § 33 Abs 7 lit b Z 1: „Ergibt sich nach Abs. 1 und 2 eine Einkommensteuer unter null, ist insoweit der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zu erstatten.“
-  * § 33 Abs 7 lit b Z 2 Satz 1: „Ergibt sich bei Steuerpflichtigen, die Anspruch auf den Verkehrsabsetzbetrag haben, nach Abs. 1 und 2 eine Einkommensteuer unter null, sind 55% der Werbungskosten im Sinne des § 16 Abs. 1 Z 3 lit. a (ausgenommen Betriebsratsumlagen) und des § 16 Abs. 1 Z 4 und 5, höchstens aber 496 Euro … jährlich rückzuerstatten (SV-Rückerstattung).“
-  * § 33 Abs 7 lit b Z 2 Satz 2: „Bei Steuerpflichtigen, die Anspruch auf ein Pendlerpauschale gemäß § 16 Abs. 1 Z 6 haben, sind höchstens 750 Euro … rückzuerstatten.“
-  * § 33 Abs 7 lit b Z 2 Satz 3: „Bei Steuerpflichtigen, die Anspruch auf den Zuschlag gemäß Abs. 5 Z 3 haben, ist der maximale Betrag der SV-Rückerstattung um 804 Euro … zu erhöhen (SV-Bonus).“
-  * § 33 Abs 7 lit b Z 3 Satz 1: „Ergibt sich bei Steuerpflichtigen, die Anspruch auf den (erhöhten) Pensionistenabsetzbetrag haben, nach Abs. 1 und 2 eine Einkommensteuer unter null, sind 80% der Werbungskosten im Sinne des § 16 Abs. 1 Z 4, höchstens aber 723 Euro … jährlich, rückzuerstatten (SV-Rückerstattung).“
-  * § 33 Abs 7 lit b Z 3 Satz 2: „Die Rückerstattung vermindert sich um steuerfreie Zulagen gemäß § 3 Abs. 1 Z 4 lit. f.“
-  * § 33 Abs 7 lit b Z 4 Satz 1: „Auf Grund zwischenstaatlicher oder anderer völkerrechtlicher Vereinbarungen steuerfreie Einkünfte sind für Zwecke der Berechnung der Einkommensteuer gemäß Z 1 bis 3 wie steuerpflichtige Einkünfte zu behandeln.“
-  * § 33 Abs 7 lit b Z 4 Satz 2: „Der Kinderabsetzbetrag gemäß Abs. 3 bleibt bei der Berechnung außer Ansatz.“
-  * § 33 Abs 7 lit b Z 5: „Die Erstattung erfolgt im Wege der Veranlagung gemäß § 41 und ist mit der nach Abs. 1 und 2 berechneten Einkommensteuer unter null begrenzt.“
+  * § 33 Abs 8 Z 1: „Ergibt sich nach Abs. 1 und 2 eine Einkommensteuer unter null, ist insoweit der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zu erstatten.“
+  * § 33 Abs 8 Z 2 Satz 1: „Ergibt sich bei Steuerpflichtigen, die Anspruch auf den Verkehrsabsetzbetrag haben, nach Abs. 1 und 2 eine Einkommensteuer unter null, sind 55% der Werbungskosten im Sinne des § 16 Abs. 1 Z 3 lit. a (ausgenommen Betriebsratsumlagen) und des § 16 Abs. 1 Z 4 und 5, höchstens aber 496 Euro … jährlich rückzuerstatten (SV-Rückerstattung).“
+  * § 33 Abs 8 Z 2 Satz 2: „Bei Steuerpflichtigen, die Anspruch auf ein Pendlerpauschale gemäß § 16 Abs. 1 Z 6 haben, sind höchstens 750 Euro … rückzuerstatten.“
+  * § 33 Abs 8 Z 2 Satz 3: „Bei Steuerpflichtigen, die Anspruch auf den Zuschlag gemäß Abs. 5 Z 3 haben, ist der maximale Betrag der SV-Rückerstattung um 804 Euro … zu erhöhen (SV-Bonus).“
+  * § 33 Abs 8 Z 3 Satz 1: „Ergibt sich bei Steuerpflichtigen, die Anspruch auf den (erhöhten) Pensionistenabsetzbetrag haben, nach Abs. 1 und 2 eine Einkommensteuer unter null, sind 80% der Werbungskosten im Sinne des § 16 Abs. 1 Z 4, höchstens aber 723 Euro … jährlich, rückzuerstatten (SV-Rückerstattung).“
+  * § 33 Abs 8 Z 3 Satz 2: „Die Rückerstattung vermindert sich um steuerfreie Zulagen gemäß § 3 Abs. 1 Z 4 lit. f.“
+  * § 33 Abs 8 Z 4 Satz 1: „Auf Grund zwischenstaatlicher oder anderer völkerrechtlicher Vereinbarungen steuerfreie Einkünfte sind für Zwecke der Berechnung der Einkommensteuer gemäß Z 1 bis 3 wie steuerpflichtige Einkünfte zu behandeln.“
+  * § 33 Abs 8 Z 4 Satz 2: „Der Kinderabsetzbetrag gemäß Abs. 3 bleibt bei der Berechnung außer Ansatz.“
+  * § 33 Abs 8 Z 5: „Die Erstattung erfolgt im Wege der Veranlagung gemäß § 41 und ist mit der nach Abs. 1 und 2 berechneten Einkommensteuer unter null begrenzt.“
   * § 33 Abs 10 Satz 1: „Ist bei der Berechnung der Steuer ein Durchschnittssteuersatz bzw. Progressionsvorbehalt zu berücksichtigen, gilt Folgendes: Der Durchschnittssteuersatz ist zunächst ohne Berücksichtigung der Abzüge gemäß Abs. 3a bis 6 zu ermitteln.“
   * § 33 Abs 10 Satz 2: „Von der unter Anwendung dieses Durchschnittssteuersatzes ermittelten Steuer sind die Abzüge gemäß Abs. 3a bis 6 abzuziehen.“
   * § 33 Abs 10 Satz 3: „(________________ Anm. 1: gemäß BGBl. II Nr. 314/2024 für 2025: 70,9 € Anm. 2: gemäß BGBl. II Nr. 260/2026 für 2027: 13 846 Euro Anm. 3: für 2027: 22 491 Euro Anm. 4: für 2027: 37 285 Euro Anm. 5: für 2027: 71 960 Euro Anm. 6: für 2027: 107 236 Euro Anm. 7: für 2027: 626 Euro Anm. 8: für 2027: 847 Euro Anm. 9: für 2027: 280 Euro Anm. 10: für 2027: 7 579 Euro Anm. 11: für 2027: 39 Euro Anm. 12: für 2027: 58 Euro Anm. 13: für 2027: 77 Euro Anm. 14: für 2027: 508 Euro Anm. 15: für 2027: 873 Euro Anm. 16: für 2027: 15 411 Euro Anm. 17: für 2027: 16 420 Euro Anm. 18: für 2027: 823 Euro Anm. 19: für 2027: 20 209 Euro Anm. 20: für 2027: 30 945 Euro Anm. 21: für 2027: 2 782 Euro Anm. 22: für 2027: 1 537 Euro Anm. 23: für 2027: 25 174 Euro Anm. 24: für 2027: 32 208 Euro Anm. 25: für 2027: 1 044 Euro Anm. 26: für 2027: 22 104 Euro Anm. 27: für 2027: 767 Euro Anm. 28: für 2027: 740 Euro)“
@@ -176,8 +176,9 @@ Keine neuen belegten Spannungen. Die Spannung zum Kindermehrbetrag (Wortlaut geg
 * @nicht-modelliert p33/abs5/z4/satz3: Anmerkung: Aufhebung der Z 5 durch BGBl. I Nr. 118/2015; keine Regel.
 * @nicht-modelliert p33/abs6/satz2: Bei Einkünften, die den Anspruch auf einen Pensionistenabsetzbetrag begründen, steht der Werbungskostenpauschbetrag nach § 16 Abs 3 nicht zu: Regel des Werbungskostenpauschbetrags, nicht dieses Moduls.
 * @nicht-modelliert p33/abs7/s2/satz2: Zwischenstaatlich steuerfreie Einkünfte werden für die Berechnung wie steuerpflichtige behandelt: Zuordnung der Einkünfte als Eingabe der Steuer nach Abs 1.
-* @nicht-modelliert p33/abs7/litb/z3/satz2: Die Rückerstattung der Pensionisten vermindert sich um steuerfreie Zulagen nach § 3 Abs 1 Z 4 lit f: Dieser Abzug ist im Modell `svRueckerstattungCent` nicht vorgesehen.
-* @nicht-modelliert p33/abs7/litb/z4: Zwischenstaatlich steuerfreie Einkünfte werden wie steuerpflichtige behandelt, und der Kinderabsetzbetrag bleibt außer Ansatz: Zuordnung der Eingaben (Steuer nach Abs 1 und 2) ohne eigene Rechenregel.
+* @nicht-modelliert p33/abs8/z3/satz2: Die Rückerstattung der Pensionisten vermindert sich um steuerfreie Zulagen nach § 3 Abs 1 Z 4 lit f: Dieser Abzug ist im Modell `svRueckerstattungCent` nicht vorgesehen.
+* @nicht-modelliert p33/abs8/z4: Zwischenstaatlich steuerfreie Einkünfte werden wie steuerpflichtige behandelt, und der Kinderabsetzbetrag bleibt außer Ansatz: Zuordnung der Eingaben (Steuer nach Abs 1 und 2) ohne eigene Rechenregel.
+* @nicht-modelliert p33/abs8/satz1: Anmerkung des RIS (Abs 9 und 9a aufgehoben), kein Normtext.
 * @nicht-modelliert p33a/abs5: Pflicht der Bundesregierung, bis 15. September einen Ministerratsbeschluss über Entlastungsmaßnahmen zu fassen, auf Grundlage des bis 31. Juli vorzulegenden Progressionsberichts: politische Organisationsvorschrift ohne unmittelbare Rechtsfolge für die Steuerberechnung.
 * @nicht-modelliert p33a/abs6: Inhalt, Erstellung und Beauftragung des Progressionsberichts (zwei Forschungsinstitute, Verordnung): Organisations- und Berichtsvorschrift.
 * @nicht-modelliert p33a/abs4/satz4: Verweis auf Anmerkung 1 (Verordnungen BGBl. II Nr. 251/2023, 232/2024, 191/2025, 260/2026): Fundstellenhinweis; der Inhalt der Verordnung für 2027 steht in `Tarif.tarif2027` und `Absetzbetraege.betraege2027`.
@@ -394,7 +395,7 @@ theorem abs6_betraege_und_grenzen_2026 :
     pensionistenabsetzbetragCent betraege2026 true true true false 2720 2461600 = 0 := by
   decide
 
-/-! ## Abs 7: Kindermehrbetrag und Erstattung -/
+/-! ## Abs 7 und 8: Kindermehrbetrag und Erstattung -/
 
 /-- Abs 7 Strich 1 und 2 sowie lit a und b Satz 1: Anspruch auf den Kindermehrbetrag haben
     Steuerpflichtige, die zumindest an 30 Tagen im Kalenderjahr steuerpflichtige Einkünfte nach
@@ -402,7 +403,7 @@ theorem abs6_betraege_und_grenzen_2026 :
     oder Pflegekarenzgeld bezogen haben, mit Kind (§ 106 Abs 1), wenn der Alleinverdiener- oder
     Alleinerzieherabsetzbetrag zusteht oder sich auch beim (Ehe-)Partner mit Einkünften eine
     Einkommensteuer unter 700 Euro ergibt (dann nur der Familienbeihilfeberechtigte).
-    @key p33/abs7/satz1, p33/abs7/strich1, p33/abs7/strich2, p33/abs7/lita, p33/abs7/litb/satz1 -/
+    @key p33/abs7/satz1, p33/abs7/strich1, p33/abs7/strich2, p33/abs7/lita, p33/abs7/litb -/
 def kindermehrbetragBerechtigt (tageMitEinkuenften : Nat) (ganzesJahrNurTransferleistungen : Bool)
     (kinder : Nat) (avabOderAeab partnerSteuerUnter700 familienbeihilfeberechtigt : Bool) : Bool :=
   (30 ≤ tageMitEinkuenften || ganzesJahrNurTransferleistungen) && 0 < kinder &&
@@ -423,13 +424,13 @@ theorem abs7_kindermehrbetrag_grenzfaelle :
     kindermehrbetragCent true 1 70000 = 0 ∧ kindermehrbetragCent true 2 0 = 140000 := by
   decide
 
-/-- Abs 7 lit b Z 1 bis 3 und 5: Ergibt sich nach Abs 1 und 2 eine Steuer unter null, wird insoweit der
+/-- Abs 8 Z 1 bis 3 und 5: Ergibt sich nach Abs 1 und 2 eine Steuer unter null, wird insoweit der
     Alleinverdiener- bzw. Alleinerzieherabsetzbetrag erstattet, höchstens in Höhe der negativen Steuer;
     ebenso 55 % der Sozialversicherungsbeiträge (höchstens der Verkehrsabsetzbetrag, 750 Euro bei
     Pendlerpauschale, plus 804 Euro bei Zuschlag) bzw. 80 % bei Pensionisten (höchstens 723 Euro),
     jeweils begrenzt durch die negative Steuer.
-    @key p33/abs7/litb/z1, p33/abs7/litb/z2, p33/abs7/litb/z3/satz1, p33/abs7/litb/z5 -/
-theorem abs7_erstattung_2026 :
+    @key p33/abs8/z1, p33/abs8/z2, p33/abs8/z3/satz1, p33/abs8/z5 -/
+theorem abs8_erstattung_2026 :
     avabErstattungCent (-50000) 61200 = 50000 ∧ avabErstattungCent (-70000) 61200 = 61200 ∧
     avabErstattungCent 0 61200 = 0 ∧
     svDeckelArbeitnehmerCent betraege2026 false false = 49600 ∧

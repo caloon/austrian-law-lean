@@ -253,5 +253,22 @@ with tempfile.TemporaryDirectory() as d:
     finally:
         rechtsprechung.EIGEN = alt_eigen
 
+# Absatzzahl als Aufzählungssymbol, die Ziffer steht im Text (§ 117 Abs 7 EStG 1988, § 1 Abs 2 KfzStG 1992)
+_li = lambda e, sym, txt: (f'<li><div class="SymE{e}"><div class="AufzaehlungE{e}"><span>{sym}</span></div></div>'
+                           f'<div class="content"><div class="AufzaehlungE{e} AlignJustify"><span>{txt}</span></div></div></li>')
+e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span class="Absatzzahl">(6)</span><span>Satz sechs.</span></div><ol>'
+                              + _li(1, " (7)", "1. Erste Ziffer.") + _li(1, " 2.", "Zweite Ziffer.") + '</ol>')
+pfade = ["/".join(k + v for k, v in x.pfad) for x in e]
+pruefe(pfade == ["Abs6", "Abs7/Z1", "Abs7/Z2"] and e[1].text == "Erste Ziffer.", f"(7) als Symbol, Z 1 im Text: {pfade}")
+e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span class="Absatzzahl">(1)</span><span>Eins.</span></div><ol>'
+                              + _li(1, " (2)", "1. Erste.") + _li(2, " 2.", "Zweite.") + '</ol>')
+pfade = ["/".join(k + v for k, v in x.pfad) for x in e]
+pruefe(pfade == ["Abs1", "Abs2/Z1", "Abs2/Z2"], f"Folgeziffer eine Ebene tiefer ist Geschwister: {pfade}")
+pruefe([x.text for x in e] == ["Eins.", "Erste.", "Zweite."], f"Texte ohne Ziffer: {[x.text for x in e]}")
+e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span class="Absatzzahl">(1)</span><span>Eins.</span></div><ol>'
+                              + _li(1, " (2)", "1. Jänner 2020 ist der Stichtag.") + '</ol>')
+pfade = ["/".join(k + v for k, v in x.pfad) for x in e]
+pruefe(pfade == ["Abs1", "Abs2"] and e[1].text.startswith("1. Jänner"), f"Datum am Textanfang ist keine Ziffer: {pfade}")
+
 print("OK: stellen" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)
