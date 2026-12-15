@@ -30,7 +30,7 @@ from pathlib import Path
 LISTE = Path(__file__).resolve().parent / "seitengroesse.json"
 GRENZE = 100 * 1024  # 102 400 Byte
 UEBERSPRINGEN = ("docs", "leanviz")
-OHNE_GRENZE = ("gesetze/alle.html",)  # vollständige Liste, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026)
+OHNE_GRENZE = ("gesetze/alle.html", "spannungen.html")  # vollständige Listen, gewollt auf einer Seite (Haralds Entscheidung 14. 12. 2026; spannungen.html seit 15. 12. 2026 nach seiner Regel „Listen nicht nach Länge zerlegen“)
 OHNE_GRENZE_VORSATZ = ("inhalt/",)  # Modultabellen je Gesetz und Thema: Listen werden nicht nach Länge zerlegt (Haralds Entscheidung 15. 12. 2026)
 
 
