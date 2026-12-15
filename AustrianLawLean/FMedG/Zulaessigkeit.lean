@@ -53,30 +53,24 @@ Zitate:
 ## Rechtsprechung
 
 * **OGH RS0106728** (1Ob2259/96d, 16. 12. 1996, `ECLI:AT:OGH0002:1996:RS0106728`, zu § 2 FMedG in der damaligen Fassung):
-  „Eine medizinisch unterstützte Fortpflanzung ist nach dem Tod eines der beiden verheirateten oder in aufrechter
+  `ECLI:AT:OGH0002:1996:RS0106728`: »Eine medizinisch unterstützte Fortpflanzung ist nach dem Tod eines der beiden verheirateten oder in aufrechter
   Lebensgemeinschaft lebenden Elternteile oder nach deren Scheidung oder Trennung (post mortem vel divortium) ausnahmslos
-  unzulässig.“ Der Wortlaut des § 2 Abs 1 („nur in einer Ehe, in einer eingetragenen Partnerschaft oder in einer
+  unzulässig.« Der Wortlaut des § 2 Abs 1 („nur in einer Ehe, in einer eingetragenen Partnerschaft oder in einer
   Lebensgemeinschaft“) sagt nicht ausdrücklich, dass die Beziehung im Zeitpunkt der Behandlung noch bestehen muss; der
   Rechtssatz sagt es. Ihn auf die heutige Fassung mit der eingetragenen Partnerschaft zu übertragen, ist **Anwendung**
   (`nach_tod_oder_trennung_unzulaessig`).
-* **VfGH G16/2013 ua** (10. 12. 2013, `ECLI:AT:VFGH:2013:G16.2013`, Rechtssatz): „Aufhebung der Wortfolge "von Personen
-  verschiedenen Geschlechts" in §2 Abs1, des §2 Abs2 sowie §3 Abs1 und Abs2 FortpflanzungsmedizinG - FMedG.“ Leitsatz:
-  „Verfassungswidrigkeit des Ausschlusses gleichgeschlechtlicher Lebensgemeinschaften von Frauen von medizinisch unterstützter
-  Fortpflanzung mittels Samenspende“. Die heutige Fassung von § 2 Abs 2 Z 3 und § 3 Abs 2 stammt aus dem
+* **VfGH G16/2013 ua** (10. 12. 2013, `ECLI:AT:VFGH:2013:G16.2013`, Rechtssatz): `ECLI:AT:VFGH:2013:G16.2013`: »Aufhebung der Wortfolge "von Personen verschiedenen Geschlechts" in §2 Abs1, des §2 Abs2 sowie §3 Abs1 und Abs2 FortpflanzungsmedizinG - FMedG.« Leitsatz
+  `ECLI:AT:VFGH:2013:G16.2013`: »Verfassungswidrigkeit des Ausschlusses gleichgeschlechtlicher Lebensgemeinschaften von Frauen von medizinisch unterstützter Fortpflanzung mittels Samenspende«. Die heutige Fassung von § 2 Abs 2 Z 3 und § 3 Abs 2 stammt aus dem
   Fortpflanzungsmedizinrechts-Änderungsgesetz 2015 (BGBl. I Nr. 35/2015, § 26 Abs 2 FMedG). Quelle für die Geschichte, kein
   eigener Satz.
 * **VfGH G14/10 ua** (2. 10. 2012, `ECLI:AT:VFGH:2012:G14.2010`, Rechtssatz, zu § 2 Abs 2 in der Fassung BGBl. I Nr. 135/2009,
   der die beiden Fälle der heutigen Z 1 und Z 2 noch ohne Ziffern enthielt, den ersten ohne die Worte „den Ehegatten oder
-  Lebensgefährten“): „Jede medizinisch unterstützte Fortpflanzung gemäß §2 Abs2 FMedG unterliegt einer
-  allgemeinen Zulässigkeitsvoraussetzung, die nach Wortlaut und Zweck der Norm offenkundig nur von Partnern in
-  heterosexuellen Lebensgemeinschaften erfüllt werden kann“. Das Modell liest die Wertungen der Z 1 und Z 2 daher nur für
+  Lebensgefährten“): `ECLI:AT:VFGH:2012:G14.2010`: »Jede medizinisch unterstützte Fortpflanzung gemäß §2 Abs2 FMedG unterliegt einer allgemeinen Zulässigkeitsvoraussetzung, die nach Wortlaut und Zweck der Norm offenkundig nur von Partnern in heterosexuellen Lebensgemeinschaften erfüllt werden kann«. Das Modell liest die Wertungen der Z 1 und Z 2 daher nur für
   Frau und Mann (**Anwendung** auf die geltende Fassung, `paarungsteil`, `z3_nennt_ehe_nicht`).
-* **VfGH G230/2021** (30. 6. 2022, `ECLI:AT:VFGH:2022:G230.2021`, Aufhebung in § 144 ABGB, Volltext): „Demgegenüber gilt
-  gemäß §144 Abs2 Z1 ABGB bei Verbindungen zweier Frauen in Form der Ehe oder eingetragenen Partnerschaft die Partnerin der
-  Mutter nur unter der Voraussetzung einer medizinisch unterstützten Fortpflanzung als "anderer Elternteil".“ Der Gesetzgeber
-  dürfe die Mutter, „will sie gemeinsam mit ihrer Partnerin den Schutz der sozialen Familie in einer gleichgeschlechtlichen
-  Ehe oder (eingetragenen) Partnerschaft verwirklichen“, nicht „zu einer medizinisch unterstützten Fortpflanzung nach dem
-  FMedG“ zwingen. Der VfGH geht also davon aus, dass auch zwei verheirateten Frauen die Behandlung nach dem FMedG offensteht;
+* **VfGH G230/2021** (30. 6. 2022, `ECLI:AT:VFGH:2022:G230.2021`, Aufhebung in § 144 ABGB, Volltext): `ECLI:AT:VFGH:2022:G230.2021`: »Demgegenüber gilt gemäß §144 Abs2 Z1 ABGB bei Verbindungen zweier Frauen in Form der Ehe oder eingetragenen Partnerschaft die Partnerin der Mutter nur unter der Voraussetzung einer medizinisch unterstützten Fortpflanzung als "anderer Elternteil".« Der Gesetzgeber
+  dürfe die Mutter, wenn sie gemeinsam mit ihrer Partnerin den Schutz der sozialen Familie in einer gleichgeschlechtlichen
+  Ehe oder (eingetragenen) Partnerschaft verwirklichen wolle, nicht zu einer medizinisch unterstützten Fortpflanzung nach dem
+  FMedG zwingen (Umschreibung). Der VfGH geht also davon aus, dass auch zwei verheirateten Frauen die Behandlung nach dem FMedG offensteht;
   § 2 Abs 2 Z 3 und § 3 Abs 2 legt er dabei nicht aus.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2"`, `"FMedG §3"` (Justiz: RS0106728 und RS0126638, der
   Gesetzesprüfungsantrag des OGH zur Fassung 2009; zu § 3 kein Treffer), `"FortpflanzungsmedizinG"` (VfGH: 12 Rechtssätze,
@@ -103,7 +97,7 @@ Zitate:
 * **Eingetragene Partner verschiedenen Geschlechts:** § 2 Abs 2 Z 1 und Z 2, § 3 Abs 2 und § 4 Abs 2 sprechen von „Ehegatten
   oder Lebensgefährten“, § 2 Abs 1 und § 3 Abs 1 nennen auch die eingetragenen Partner. Das Modell wendet Z 1, Z 2 und § 4
   Abs 2 auf eingetragene Partner verschiedenen Geschlechts entsprechend an (**Analogie**, `paarungsteil`, `ort`; zu § 4 Abs 2
-  sprechen die Erläuterungen zur Regierungsvorlage 445 BlgNR 25. GP von der „Insemination mit dem Samen des Partners“), lässt
+  sprechen die Erläuterungen zur Regierungsvorlage 445 BlgNR 25. GP davon, dass die Insemination mit dem Samen des Partners erfolgt (Umschreibung)), lässt
   aber die Ausnahme des § 3 Abs 2 offen (`Fremdsamen.nichtGenannt`), weil sie eine Ausnahme („ausnahmsweise“) vom Grundsatz
   des Abs 1 ist (**Lesart**). Keine Entscheidung gefunden.
 * **Feststehend schlägt offen** (`nach_tod_oder_trennung_unzulaessig`, `pid_feststehend_unzulaessig`): Fehlt die Beziehung
