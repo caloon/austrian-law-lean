@@ -372,7 +372,7 @@
 | [`EStG/Mitunternehmerverluste.lean`](AustrianLawLean/EStG/Mitunternehmerverluste.lean) | §§ 23a, 24 EStG 1988, RS0114748, RS0117186 | `grenzfall_kapitalkonto`, `wartetaste_nur_ueber_kapitalkonto`, `haftungswechsel_loest_alles`, `freibetrag_grenzfall` |
 | [`EStG/Progressionsermaessigung.lean`](AustrianLawLean/EStG/Progressionsermaessigung.lean) | §§ 36 bis 38 EStG 1988 | `schulderlass_grenzfaelle`, `verteilung_beispiele`, `abs5_grenzfaelle`, `patent_beispiele` |
 | [`EStG/SonstigeEinkuenfte.lean`](AustrianLawLean/EStG/SonstigeEinkuenfte.lean) | §§ 29, 32 EStG 1988 | `renten_grenzfall`, `z3_freigrenze`, `z3_ausgleich_nie_negativ`, `anrechnung_grenzfaelle` |
-| [`EStG/Tarifstellen.lean`](AustrianLawLean/EStG/Tarifstellen.lean) | §§ 33, 33a EStG 1988, RS0121799 | `abs1_stufen_2026`, `abs3a_betraege_und_aufteilung`, `abs7_erstattung_2026`, `anpassung_2027_ist_verordnung` |
+| [`EStG/Tarifstellen.lean`](AustrianLawLean/EStG/Tarifstellen.lean) | §§ 33, 33a EStG 1988, RS0121799 | `abs1_stufen_2026`, `abs3a_betraege_und_aufteilung`, `abs8_erstattung_2026`, `anpassung_2027_ist_verordnung` |
 | [`EStG/Veranlagungsverfahren.lean`](AustrianLawLean/EStG/Veranlagungsverfahren.lean) | §§ 40, 43 bis 46 EStG 1988 | `zahllast_oder_gutschrift`, `saldo`, `vorauszahlung_beispiele`, `fristen_beispiele` |
 | [`EStG/Lohnsteuer.lean`](AustrianLawLean/EStG/Lohnsteuer.lean) | § 2 Abs 2, § 39 Abs 3 EStG (Rechenkette der Arbeitnehmerveranlagung) | `einkommen_hoechstens_einkuenfte`, `mehr_belastung_nie_mehr_tarifsteuer`, `rundung_unter_einem_euro` |
 | [`NAG/Titel.lean`](AustrianLawLean/NAG/Titel.lean) | §§ 8, 20, 24 NAG | `rwr_plus_hat_freien_arbeitsmarktzugang`, `drei_jahre_braucht_beides`, `nach_ablauf_nur_mit_hindernis`, `abwesenheit_nie_besser` |

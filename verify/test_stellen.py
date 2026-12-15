@@ -264,6 +264,11 @@ e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span class="Absatz
                               + _li(1, " (2)", "1. Erste.") + _li(2, " 2.", "Zweite.") + '</ol>')
 pfade = ["/".join(k + v for k, v in x.pfad) for x in e]
 pruefe(pfade == ["Abs1", "Abs2/Z1", "Abs2/Z2"], f"Folgeziffer eine Ebene tiefer ist Geschwister: {pfade}")
+pruefe([x.text for x in e] == ["Eins.", "Erste.", "Zweite."], f"Texte ohne Ziffer: {[x.text for x in e]}")
+e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span class="Absatzzahl">(1)</span><span>Eins.</span></div><ol>'
+                              + _li(1, " (2)", "1. Jänner 2020 ist der Stichtag.") + '</ol>')
+pfade = ["/".join(k + v for k, v in x.pfad) for x in e]
+pruefe(pfade == ["Abs1", "Abs2"] and e[1].text.startswith("1. Jänner"), f"Datum am Textanfang ist keine Ziffer: {pfade}")
 
 print("OK: stellen" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

@@ -247,6 +247,7 @@ class _Zerleger(HTMLParser):
             # jeder Absatz-Block beginnt eine eigene Einheit (gleiche Pfade führt einheiten_aus_html wieder zusammen);
             # so bleibt „1. …“ und „(2) …“ am Anfang eines Blocks erkennbar (Artikel alter Änderungsgesetze)
             self.ebenen = {}
+            self.ziffer_aus_text = None
             self._neu(self._pfad(0))
         if tag in ("p", "div", "li", "td") and self.aktuell is not None and self.aktuell.text \
                 and not self.aktuell.text[-1].isspace():
@@ -271,6 +272,7 @@ class _Zerleger(HTMLParser):
                     self.abs = m.group(1)
                     self.ebenen = {}
                     self.ziffer_text_ebene = None
+                    self.ziffer_aus_text = None
                     self._neu(self._pfad(0))
             elif rolle.startswith("sym"):
                 e = int(rolle[3:])
@@ -307,7 +309,8 @@ class _Zerleger(HTMLParser):
         if self.ziffer_aus_text is not None and data.strip():
             e = self.ziffer_aus_text
             self.ziffer_aus_text = None
-            m = re.match(r"\s*(\d+[a-z]*)\.\s+", data)
+            # „1. Jänner …“ ist ein Datum, keine Ziffer
+            m = re.match(r"\s*(\d+[a-z]*)\.\s+(?!(?:Jänner|Januar|Feber|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)", data)
             if m and not self.aktuell.text.strip():
                 self.ebenen = {e: ("Z", m.group(1))}
                 self.ziffer_text_ebene = e

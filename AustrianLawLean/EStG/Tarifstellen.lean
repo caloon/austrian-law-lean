@@ -8,7 +8,7 @@ import AustrianLawLean.EStG.Tarif
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40279893`), § 33a (`NOR40247560`).
 
-§ 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
+§ 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7 und 8) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
 
 Zitate:
 * **§ 33 EStG 1988:**
@@ -395,7 +395,7 @@ theorem abs6_betraege_und_grenzen_2026 :
     pensionistenabsetzbetragCent betraege2026 true true true false 2720 2461600 = 0 := by
   decide
 
-/-! ## Abs 7: Kindermehrbetrag und Erstattung -/
+/-! ## Abs 7 und 8: Kindermehrbetrag und Erstattung -/
 
 /-- Abs 7 Strich 1 und 2 sowie lit a und b Satz 1: Anspruch auf den Kindermehrbetrag haben
     Steuerpflichtige, die zumindest an 30 Tagen im Kalenderjahr steuerpflichtige Einkünfte nach
@@ -430,7 +430,7 @@ theorem abs7_kindermehrbetrag_grenzfaelle :
     Pendlerpauschale, plus 804 Euro bei Zuschlag) bzw. 80 % bei Pensionisten (höchstens 723 Euro),
     jeweils begrenzt durch die negative Steuer.
     @key p33/abs8/z1, p33/abs8/z2, p33/abs8/z3/satz1, p33/abs8/z5 -/
-theorem abs7_erstattung_2026 :
+theorem abs8_erstattung_2026 :
     avabErstattungCent (-50000) 61200 = 50000 ∧ avabErstattungCent (-70000) 61200 = 61200 ∧
     avabErstattungCent 0 61200 = 0 ∧
     svDeckelArbeitnehmerCent betraege2026 false false = 49600 ∧
