@@ -16,6 +16,10 @@ innerhalb von Wörtern werden auf beiden Seiten entfernt, weil das RIS Silbentre
 („vorzuneh-men“). Eine Meldung bei einer Umschreibung in Anführungszeichen (kein Gesetzes- oder
 Richtlinienzitat) ist ein Fehlalarm.
 
+Mit `--offline` (für das Gate) fragt das Werkzeug das RIS nicht ab: Es liest nur den Zwischenspeicher (auch den des
+Haupt-Checkouts) und die Gesamtfassungen; ohne Dateiangabe prüft es alle Module. Dateien, für deren Dokumente kein
+Text vorliegt, werden übersprungen und gezählt.
+
 Exit-Code 0, wenn alles gefunden wurde, sonst 1.
 """
 
@@ -44,7 +48,27 @@ def url(nr: str) -> str:
     return f"https://www.ris.bka.gv.at/Dokumente/{LAND[nr[:3]]}/{nr}/{nr}.html"
 
 
+OFFLINE = False
+NICHT_PRUEFBAR: set[str] = set()
+
+
+def _offline_text(nr: str) -> str | None:
+    """Text eines Dokuments ohne Netz: `.txt` im eigenen Zwischenspeicher oder dem des Haupt-Checkouts, sonst der
+    Paragraph aus der Gesamtfassung (über `tools/saetze.py`)."""
+    import saetze  # noqa: E402
+    for d in saetze.cache_verzeichnisse():
+        if (d / f"{nr}.txt").exists():
+            return (d / f"{nr}.txt").read_text(encoding="utf-8")
+    return saetze.rohtext(nr)
+
+
 def text(nr: str) -> str:
+    if OFFLINE:
+        t = _offline_text(nr)
+        if t is None:
+            NICHT_PRUEFBAR.add(nr)
+            return ""
+        return t
     CACHE.mkdir(exist_ok=True)
     p = CACHE / f"{nr}.txt"
     if not p.exists():
@@ -106,7 +130,10 @@ def pruefen(datei: Path, *, quellen_dir: Path | None = None) -> int:
     rl_texte = richtlinien_texte(datei, src, quellen_dir=quellen_dir)
     if not nummern and not rl_texte:
         return 0
-    alles = norm(" || ".join([text(n) for n in nummern] + rl_texte))
+    texte = [text(n) for n in nummern]
+    if OFFLINE and any(n in NICHT_PRUEFBAR for n in nummern):
+        return 0  # ohne alle Texte der Datei lässt sich nicht sagen, ob ein Zitat fehlt
+    alles = norm(" || ".join(texte + rl_texte))
     hinweis = (
         "nicht im RIS-Text gefunden (auch nicht im Richtlinienregister)"
         if rl_texte
@@ -127,10 +154,18 @@ def pruefen(datei: Path, *, quellen_dir: Path | None = None) -> int:
 
 
 def main(argv: list[str]) -> int:
+    global OFFLINE
+    if "--offline" in argv:
+        OFFLINE = True
+        argv = [a for a in argv if a != "--offline"]
+        if not argv:
+            argv = [str(p) for p in sorted((ROOT / "AustrianLawLean").rglob("*.lean"))]
     if not argv:
         print(__doc__)
         return 2
     fehler = sum(pruefen(Path(a)) for a in argv)
+    if OFFLINE:
+        print(f"offline: {len(NICHT_PRUEFBAR)} Dokument(e) ohne Text im Zwischenspeicher, Dateien damit nicht geprüft")
     print("OK: Zitate" if fehler == 0 else f"{fehler} Zitat(e) nicht gefunden")
     return 0 if fehler == 0 else 1
 

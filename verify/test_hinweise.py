@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Tests für `tools/hinweise.py` an Mustern aus dem Review von Paket 21 (vor den Korrekturen, Commit 36fa2c0f).
+
+Offline; die Rechtssatz-Prüfung bekommt einen kleinen Zwischenspeicher im Test. Aufruf: `python3 verify/test_hinweise.py`.
+"""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import hinweise  # noqa: E402
+import rechtsprechung  # noqa: E402
+
+RS_TEXT = ("Der in § 443 Satz 2 aufgestellte Grundsatz gilt allgemein, mag sich die angeführte Bestimmung auch auf die "
+           "Übernahme von Lasten beziehen; es bedeutet, daß eine grundbücherliche Eintragung den guten Glauben auch dann "
+           "ausschließt, wenn der Betroffene sie nicht kennt ( SZ 60/237 ).")
+rechtsprechung._INDEX = {"RS0011273": {"rs": ["RS0011273"], "dokumenttyp": "Rechtssatz", "text": {"Rechtssatz": RS_TEXT}}}
+
+PROBE = '''/-!
+# Probe
+Die Pfandrechte stehen im Modul `PfandErwerbTitel` desselben Pakets und in `ABGB.Pfandrecht`; Gesetz `Kohleabgabegesetz`.
+* **§ 443, OGH RS0011273** (`ECLI:AT:OGH0002:1991:RS0011273`): »Der in § 443 Satz 2 aufgestellte Grundsatz gilt allgemein«
+* **RS0011273**: »eine grundbücherliche Eintragung schließt den guten Glauben immer aus«
+* **RS0099999**: »Dieser Rechtssatz liegt nicht im Zwischenspeicher vor.«
+UNGELESEN
+-/
+
+inductive Anspruch where
+  | last (angemerkt : Bool)
+  | persoenlichGegenVorigen
+
+def gehtAufErwerberUeber (a : Anspruch) (erwerberHatBuchEingesehen : Bool) : Bool :=
+  let _ := erwerberHatBuchEingesehen
+  match a with
+  | .last angemerkt => angemerkt
+  | .persoenlichGegenVorigen => false
+
+/-- **Befund (§ 443 Satz 1, Annahme):** Eine nicht angemerkte Last geht nach dem Wortlaut nicht über. -/
+theorem nicht_angemerkte_last_geht_nicht_ueber (k : Bool) : gehtAufErwerberUeber (.last false) k = false := rfl
+
+/-- **Befund (§ 443 Satz 2):** Ob der Erwerber das Buch eingesehen hat, ändert nichts. -/
+theorem kenntnis_ohne_einfluss (a : Anspruch) : gehtAufErwerberUeber a true = gehtAufErwerberUeber a false := by
+  cases a <;> rfl
+
+/-- Verneinender Name, bejahende Aussage. -/
+theorem kein_uebergang_bei_last : gehtAufErwerberUeber (.last true) false = true := rfl
+'''
+
+fehler = 0
+
+
+def pruefe(b: bool, was: str) -> None:
+    global fehler
+    if not b:
+        fehler += 1
+        print("FEHLER:", was)
+
+
+with tempfile.TemporaryDirectory() as d:
+    p = Path(d) / "Probe.lean"
+    p.write_text(PROBE, encoding="utf-8")
+    f, h, zahl = hinweise.pruefen([p])
+    alles = "\n".join(f + h)
+    pruefe(any("[modulverweis]" in x and "PfandErwerbTitel" in x for x in f), f"PfandErwerbTitel: {f}")
+    pruefe(not any("ABGB.Pfandrecht" in x for x in f + h), "ABGB.Pfandrecht gibt es")
+    pruefe(not any("Kohleabgabegesetz" in x for x in f), "Gesetzesname ohne Modulkontext ist kein Fehler")
+    pruefe(any("[name-unbekannt]" in x and "Kohleabgabegesetz" in x for x in h), "… aber ein Hinweis")
+    pruefe(any("[ungelesen]" in x for x in f), "UNGELESEN")
+    pruefe(sum("[rechtssatz]" in x for x in f) == 1 and "guten Glauben immer" in alles, f"Rechtssatz-Zitat: {f}")
+    pruefe(zahl["geprueft"] == 2 and zahl["nicht_pruefbar"] == 1, f"Zählung {zahl}")
+    pruefe(any("[umkehrschluss]" in x and "nicht_angemerkte_last_geht_nicht_ueber" in x for x in h), "Umkehrschluss § 443")
+    pruefe(any("[tautologie]" in x and "let _" in x for x in h), "let _")
+    pruefe(any("[tautologie]" in x and "kenntnis_ohne_einfluss" in x for x in h), "Satz über verworfenen Parameter")
+    pruefe(any("[name]" in x and "kein_uebergang_bei_last" in x for x in h), "Name gegen Ergebnis")
+    f2, h2, _ = hinweise.pruefen([p], nur_fehler=True)
+    pruefe(f2 == f and not h2, "--nur-fehler zeigt nur Fehler")
+
+print("OK: hinweise" if fehler == 0 else f"{fehler} Fehler")
+sys.exit(1 if fehler else 0)

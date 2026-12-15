@@ -42,7 +42,17 @@ ROOT = Path(__file__).resolve().parent.parent
 # --- Zwischenspeicher -------------------------------------------------------------------------------------------------
 
 
+_CACHE_DIRS: list[Path] | None = None
+
+
 def cache_verzeichnisse() -> list[Path]:
+    global _CACHE_DIRS
+    if _CACHE_DIRS is None:
+        _CACHE_DIRS = _cache_verzeichnisse()
+    return _CACHE_DIRS
+
+
+def _cache_verzeichnisse() -> list[Path]:
     """Eigener Zwischenspeicher, der des Haupt-Checkouts (bei git worktree) und `RIS_CACHE_DIRS`."""
     dirs = [ROOT / ".ris-cache"]
     try:
@@ -468,6 +478,27 @@ def paragraph_stellen(nor: str | None = None, kurz: str | None = None, nummer: s
                 return stellen_aus_einheiten(praefix, einheiten_aus_html(frag), gesnr, pid), str(g)
     raise TextFehlt(f"kein Text für {praefix or nor} im Zwischenspeicher"
                     + (f" (python3 tools/saetze.py {nor} --holen)" if nor else ""))
+
+
+def rohtext(nor: str) -> str | None:
+    """Text eines Dokuments mit Absatz- und Ziffernzahlen, wie er im RIS steht (für Zitatprüfungen), offline aus dem
+    Zwischenspeicher (Dokument-HTML oder Gesamtfassung); None, wenn nichts vorliegt."""
+    p = _suche(f"{nor}.html")
+    frag = None
+    if p is not None:
+        frag = fragment_aus_nor_html(p.read_text(encoding="utf-8", errors="replace"))
+    else:
+        e = norm_zu_nor(nor)
+        if e and e.get("gesetzesnummer") and (g := _gf(e["gesetzesnummer"])):
+            if str(g) not in _GF_CACHE:
+                _GF_CACHE[str(g)] = g.read_text(encoding="utf-8", errors="replace")
+            pre = f"{'§' if e.get('art') == '§' else 'Art'} {e.get('nummer')}"
+            frag = fragment_aus_gf(_GF_CACHE[str(g)], pre)
+    if frag is None:
+        return None
+    frag = re.sub(r"(?s)<span class=\"sr-only\">.*?</span>", "", frag)
+    frag = re.sub(r"(?s)<(h[1-6])[^>]*onlyScreenreader[^>]*>.*?</\1>", " ", frag)
+    return _rein(re.sub(r"<[^>]+>", " ", frag))
 
 
 # --- Abgleich mit der Gliederung von offenesrecht.at (optional, nie im Gate) ------------------------------------------
