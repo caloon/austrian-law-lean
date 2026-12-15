@@ -62,34 +62,37 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 15. Dezember 2026 (OGH, `ris.py judikatur`, je Artikel): Art 52, 52a, 52b und 55 ohne Treffer, Art 53 ein Treffer. VwGH und VfGH nicht abgefragt. Gelesen und eingeordnet:
 
-* OGH RS0053457 (`ECLI:AT:OGH0002:1990:RS0053457`, 12Os81/90): »Die in Art 53 Abs 3 B-VG und § 33 Abs 4 NRGOG verankerte Verpflichtung (ua) der Gerichte, dem Ersuchen von Untersuchungsausschüssen um Beweiserhebungen Folge zu leisten, erstreckt sich nicht auch auf solche zwangsweisen Maßnahmen zur Beweissicherung, zu denen Untersuchungsausschüsse nicht selbst gesetzlich befugt sind.« Im Modell: `beweisersuchenFolge` ergibt für eine Zwangsmaßnahme, zu der der Ausschuss nicht selbst befugt ist, `nein`. Der Rechtssatz ist eine Einschränkung des Wortlauts („Folge zu leisten“); er stammt aus dem Jahr 1990; ob die geltende Fassung von Art 53 und des Geschäftsordnungsgesetzes ihn berührt, ist nicht geprüft, seine Übertragung auf die geltende Fassung ist daher eine Lesart.
+* OGH RS0053457 (`ECLI:AT:OGH0002:1990:RS0053457`, 12Os81/90): »Die in Art 53 Abs 3 B-VG und § 33 Abs 4 NRGOG verankerte Verpflichtung (ua) der Gerichte, dem Ersuchen von Untersuchungsausschüssen um Beweiserhebungen Folge zu leisten, erstreckt sich nicht auch auf solche zwangsweisen Maßnahmen zur Beweissicherung, zu denen Untersuchungsausschüsse nicht selbst gesetzlich befugt sind.« Der Rechtssatz bezieht sich auf die Fassung von 1990 (Art 53 Abs 3 und § 33 Abs 4 NRGOG in der damaligen Fassung, vor der Neuregelung der Untersuchungsausschüsse); der geltende Art 53 Abs 5 Satz 3 überlässt den Umfang der Zwangsmaßnahmen dem Geschäftsordnungsgesetz. Ob der Rechtssatz unter der geltenden Fassung weiter gilt, ist nicht geprüft. Im Modell: `beweisersuchenFolge` ergibt für eine Zwangsmaßnahme `offen`; der Rechtssatz wird nicht als geltendes Recht angewendet.
 
 ## Spannungen
 
-### Der Wortlaut von Art 53 Abs 3 verpflichtet zur Folgeleistung, die Rechtsprechung nimmt Zwangsmaßnahmen aus
+### Der Wortlaut von Art 53 Abs 3 verpflichtet zur Folgeleistung, die Rechtsprechung zur früheren Fassung nahm Zwangsmaßnahmen aus
 **Art:** Einschränkung
 
 **Wortlaut:** Art 53 Abs 3 Satz 1 B-VG: „[…] dem Ersuchen eines Untersuchungsausschusses um Beweiserhebungen im Zusammenhang mit dem Gegenstand der Untersuchung Folge zu leisten.“ (`NOR40166546`)
 
 **Rechtsprechung:** OGH 12Os81/90, RS0053457: »[…] erstreckt sich nicht auch auf solche zwangsweisen Maßnahmen zur Beweissicherung, zu denen Untersuchungsausschüsse nicht selbst gesetzlich befugt sind.«
 
-**Modell:** `beweisersuchenFolge` unterscheidet Zwangsmaßnahmen, zu denen der Ausschuss selbst befugt ist (`offen`) oder nicht (`nein`); `beweisersuchen_beispiele` zeigt beides.
+**Fassung:** Der Rechtssatz stammt aus 1990 und bezieht sich auf Art 53 Abs 3 B-VG und § 33 Abs 4 NRGOG in der damaligen Fassung; der heutige Art 53 Abs 5 Satz 3 überlässt die Zwangsmaßnahmen dem Geschäftsordnungsgesetz.
+
+**Modell:** `beweisersuchenFolge` ergibt für Zwangsmaßnahmen `offen`, ohne den Rechtssatz als geltend anzuwenden (`beweisersuchen_beispiele`).
 
 ## Befunde
 
 * **Das Quorum des Hauptausschusses ist wieder Hälfte anwesend, zwei Drittel der Stimmen (`zustimmungHauptausschuss`, `hauptausschuss_wie_verfassungsgesetz`)**, dieses Mal mit der Mitgliederzahl des Hauptausschusses als Parameter. Der Baustein ist `Bundesrat.zweidrittelBeschluss`; derselbe Gedanke steht in Art 30 Abs 2, 30a, 37 Abs 2 und 50 Abs 4.
 * **Die Beteiligungsschwelle für die Kontrolle von Unternehmungen ist 50 vH (`kontrollierbar_grenzen`):** genau 50 genügen, 49 nicht; Beherrschung ersetzt die Beteiligung; die Rechnungshofkontrolle ist zusätzliche Voraussetzung.
-* **Art 52 Abs 2 Satz 3 lässt offen, ob eine unterbrochene Beteiligungskette spätere Stufen ausschließt (`kettePruefen_vs_einzeln`):** Das Modell prüft die Kette durchgehend (Lesart); die Einzelprüfung ergibt für dieselbe letzte Stufe ein anderes Ergebnis.
+* **Art 52 Abs 2 Satz 3 lässt offen, ob eine unterbrochene Beteiligungskette spätere Stufen ausschließt (`kettePruefen_vs_einzeln`):** Das Modell rechnet beide Lesarten (`kettePruefenDurchgehend`, `kettePruefenEinzeln`) und liefert `offen`, wo sie verschieden ausgehen. Die Beteiligung steht in Basispunkten (49,99 vH sind darstellbar); ob sie unmittelbar oder mittelbar gemeint ist, sagt der Text nicht.
 * **Die Gründe des Art 52 Abs 3a schlagen offene Wertungen (`auskunftspflicht_beispiele`):** ein feststehender Grund beseitigt die Pflicht auch bei offenen anderen; ohne Gründe besteht sie.
 * **Ein Viertel der Mitglieder (46) erzwingt den Untersuchungsausschuss (`einsetzung_grenzen`);** das ist weniger als das Drittel für die außerordentliche Tagung (`Nationalrat.mindestensViertel`, `Nationalrat.mindestensDrittel`).
 
 **Annahmen:** (1) Die Mitgliederzahl des Nationalrates ist 183 (NRWO); die Zahl der Mitglieder des Hauptausschusses ist Parameter. (2) „Abgegebene Stimmen“ sind Ja plus Nein; mindestens eine Ja-Stimme ist Modellannahme. (3) Wertungen (Gefährdung der nationalen Sicherheit, Willensbildung der Bundesregierung, überwiegende Geheimhaltungsinteressen, bestimmter und abgeschlossener Vorgang, Beherrschung) sind Eingaben. (4) Art 52 Abs 3a nennt nur diese vier Gründe für den Wegfall der Auskunftspflicht; andere Schranken (etwa aus anderen Verfassungsbestimmungen) sind nicht geprüft.
 
+**Mutationstest** (`tools/mutiere.py`): 55 Mutanten, 51 gültig, 48 getötet, 3 überlebt. Die drei Überlebenden vertauschen die Argumente von `Wertung.und` (`kettePruefenDurchgehend`, `aktenvorlage`, `beweisersuchenFolge`); `Wertung.und` ist die Kleene-Konjunktion und vertauschbar, die Mutanten sind gleichwertig. Satz ohne brechenden Mutanten: `unterausschussAuskunft_beispiele`; die Definition `unterausschussAuskunft` ruft nur `Wertung.nicht` auf und hat keine mutierbare Stelle (von Hand ohne `nicht`: getötet).
+
 ## Nicht modelliert
 
 * @nicht-modelliert art52/abs4: Verweis auf das Geschäftsordnungsgesetz und die Geschäftsordnung des Bundesrates für das Fragerecht; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art52a/abs1/satz1: Wahl je eines ständigen Unterausschusses durch die zuständigen Ausschüsse, Organisationsnorm ohne Zahl, Frist oder Ausnahme
-* @nicht-modelliert art52a/abs3: Zusammentreten außerhalb der Tagungen, wenn sich die Notwendigkeit ergibt: hängt allein an der Wertung Notwendigkeit, ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art52a/abs4: Verweis auf das Geschäftsordnungsgesetz für nähere Bestimmungen; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art52b/abs1/satz1: Wahl eines ständigen Unterausschusses durch den Ausschuss nach Art 126d Abs 2, Organisationsnorm ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art52b/abs2: Verweis auf das Geschäftsordnungsgesetz für nähere Bestimmungen; der Inhalt steht nicht im B-VG
@@ -97,7 +100,6 @@ Abgefragt am 15. Dezember 2026 (OGH, `ris.py judikatur`, je Artikel): Art 52, 52
 * @nicht-modelliert art53/abs5/satz2: Ermächtigung des Geschäftsordnungsgesetzes (Mitwirkung der Volksanwaltschaft, Vertretung des Vorsitzenden), ohne Voraussetzung
 * @nicht-modelliert art53/abs5/satz3: Auftrag an das Geschäftsordnungsgesetz zu regeln, in welchem Umfang Zwangsmaßnahmen beschlossen werden können; der Inhalt steht nicht im B-VG (siehe `beweisersuchenFolge`)
 * @nicht-modelliert art55/abs1: Wahl des Hauptausschusses nach dem Grundsatz der Verhältniswahl, Organisationsnorm ohne Zahl, Frist oder Ausnahme
-* @nicht-modelliert art55/abs2: Einberufung außerhalb der Tagungen, wenn sich die Notwendigkeit ergibt: hängt allein an der Wertung Notwendigkeit, ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art55/abs3/satz1: Wahl eines ständigen Unterausschusses durch den Hauptausschuss, Organisationsnorm ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art55/abs3/satz3: Auftrag an das Geschäftsordnungsgesetz zur Vorsorge für die jederzeitige Einberufung; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art55/abs4/satz1: Ermächtigung des Bundesgesetzgebers, das Einvernehmen mit dem Hauptausschuss und Berichte vorzusehen, ohne Voraussetzung
@@ -178,8 +180,10 @@ theorem befugt_beispiele :
 
 /-- Eine Unternehmung auf einer Stufe der Beteiligungskette. -/
 structure Unternehmung where
-  /-- Beteiligung am Stamm-, Grund- oder Eigenkapital in vH (Art 52 Abs 2 Satz 1). -/
-  beteiligungVH : Nat
+  /-- Beteiligung des Bundes am Stamm-, Grund- oder Eigenkapital in Basispunkten (100 Basispunkte sind
+      1 vH; 4999 sind 49,99 vH; Art 52 Abs 2 Satz 1). Ob die Beteiligung unmittelbar oder mittelbar gemeint ist,
+      sagt der Text nicht; das Modell nimmt die Zahl als gegeben. -/
+  beteiligungBasispunkte : Nat
   /-- Beherrschung durch andere finanzielle oder sonstige wirtschaftliche oder organisatorische Maßnahmen
       (Satz 2); Wertung. -/
   beherrscht : Wertung
@@ -188,39 +192,51 @@ structure Unternehmung where
   deriving DecidableEq, Repr
 
 /-- Art 52 Abs 2 Satz 1 und 2: Kontrollrechte bestehen auch in Bezug auf Unternehmungen, an denen der Bund mit
-    mindestens 50 vH des Kapitals beteiligt ist und die der Kontrolle des Rechnungshofes unterliegen;
+    mindestens 50 vH (5000 Basispunkte) des Kapitals beteiligt ist und die der Kontrolle des Rechnungshofes unterliegen;
     der Beteiligung ist die Beherrschung gleichzuhalten. Fehlt die Rechnungshofkontrolle, fehlt es
     feststehend.
     @key art52/abs2/satz1
     @key art52/abs2/satz2 -/
 def kontrollierbar (u : Unternehmung) : Wertung :=
   Wertung.und (Wertung.ofBool u.unterRechnungshof)
-    (Wertung.oder (Wertung.ofBool (decide (50 ≤ u.beteiligungVH))) u.beherrscht)
+    (Wertung.oder (Wertung.ofBool (decide (5000 ≤ u.beteiligungBasispunkte))) u.beherrscht)
+
+/-- Art 52 Abs 2 Satz 3, Lesart A: Jede Stufe muss die Voraussetzungen selbst erfüllen und die Kette darf nicht
+    unterbrochen sein (`und` über alle Stufen). -/
+def kettePruefenDurchgehend : List Unternehmung → Wertung
+  | [] => .ja
+  | u :: rest => Wertung.und (kontrollierbar u) (kettePruefenDurchgehend rest)
+
+/-- Art 52 Abs 2 Satz 3, Lesart B: Es zählt nur die letzte Stufe für sich („bei denen die Voraussetzungen
+    gemäß diesem Absatz vorliegen“); eine unterbrochene Kette davor schadet nicht. -/
+def kettePruefenEinzeln (us : List Unternehmung) : Wertung :=
+  match us.getLast? with
+  | none => .ja
+  | some u => kontrollierbar u
 
 /-- Art 52 Abs 2 Satz 3: Dies gilt auch für Unternehmungen jeder weiteren Stufe, bei denen die
-    Voraussetzungen des Absatzes vorliegen. Lesart: Jede Stufe muss die Voraussetzungen selbst erfüllen und
-    die Kette darf nicht unterbrochen sein (`und` über alle Stufen); der Wortlaut sagt nicht ausdrücklich,
-    ob eine unterbrochene Kette die späteren Stufen ausschließt (`kettePruefen_vs_einzeln`).
+    Voraussetzungen des Absatzes vorliegen. Der Wortlaut sagt nicht, ob eine unterbrochene Kette die späteren
+    Stufen ausschließt. Das Ergebnis steht nur fest, wenn beide Lesarten (`kettePruefenDurchgehend`,
+    `kettePruefenEinzeln`) dasselbe ergeben; sonst ist es `offen` (`kettePruefen_vs_einzeln`).
     @key art52/abs2/satz3 -/
-def kettePruefen : List Unternehmung → Wertung
-  | [] => .ja
-  | u :: rest => Wertung.und (kontrollierbar u) (kettePruefen rest)
+def kettePruefen (us : List Unternehmung) : Wertung :=
+  if kettePruefenDurchgehend us = kettePruefenEinzeln us then kettePruefenDurchgehend us else .offen
 
-/-- Die Lesart mit unterbrochener Kette und die Lesart, in der jede Stufe für sich zählt, kommen zu
-    verschiedenen Ergebnissen: Die mittlere Stufe fehlt (nur 40 vH und nicht beherrscht), die letzte erfüllt
-    die Voraussetzungen für sich. -/
+/-- Die beiden Lesarten kommen zu verschiedenen Ergebnissen: Die mittlere Stufe fehlt (nur 40 vH und nicht
+    beherrscht), die letzte erfüllt die Voraussetzungen für sich. Dann ist das Ergebnis offen. -/
 theorem kettePruefen_vs_einzeln :
-    kettePruefen [⟨60, .nein, true⟩, ⟨40, .nein, true⟩, ⟨70, .nein, true⟩] = .nein ∧
-    kontrollierbar ⟨70, .nein, true⟩ = .ja := by
+    kettePruefenDurchgehend [⟨6000, .nein, true⟩, ⟨4000, .nein, true⟩, ⟨7000, .nein, true⟩] = .nein ∧
+    kettePruefenEinzeln [⟨6000, .nein, true⟩, ⟨4000, .nein, true⟩, ⟨7000, .nein, true⟩] = .ja ∧
+    kettePruefen [⟨6000, .nein, true⟩, ⟨4000, .nein, true⟩, ⟨7000, .nein, true⟩] = .offen := by
   decide
 
 /-- Grenzfälle beidseitig: Genau 50 vH genügen, 49 nicht; Beherrschung ersetzt die Beteiligung; ohne
     Rechnungshofkontrolle gibt es keine Kontrolle nach Abs 2; offene Beherrschung bei weniger als 50 vH
     ist offen. -/
 theorem kontrollierbar_grenzen :
-    kontrollierbar ⟨50, .nein, true⟩ = .ja ∧ kontrollierbar ⟨49, .nein, true⟩ = .nein ∧
-    kontrollierbar ⟨10, .ja, true⟩ = .ja ∧ kontrollierbar ⟨100, .ja, false⟩ = .nein ∧
-    kontrollierbar ⟨49, .offen, true⟩ = .offen := by
+    kontrollierbar ⟨5000, .nein, true⟩ = .ja ∧ kontrollierbar ⟨4999, .nein, true⟩ = .nein ∧ kontrollierbar ⟨4900, .nein, true⟩ = .nein ∧
+    kontrollierbar ⟨1000, .ja, true⟩ = .ja ∧ kontrollierbar ⟨10000, .ja, false⟩ = .nein ∧
+    kontrollierbar ⟨4900, .offen, true⟩ = .offen := by
   decide
 
 /-- **Satz (Monotonie):** Entscheidet man die Beherrschung, ändert sich ein entschiedenes Ergebnis nie. -/
@@ -304,22 +320,24 @@ theorem aktenvorlage_beispiele :
   decide
 
 /-- Art 53 Abs 3 Satz 1 (zweiter Teil): Dem Ersuchen eines Untersuchungsausschusses um Beweiserhebungen im
-    Zusammenhang mit dem Gegenstand ist Folge zu leisten. Nach OGH RS0053457 (12Os81/90) erstreckt sich die
-    Verpflichtung nicht auf zwangsweise Maßnahmen zur Beweissicherung, zu denen der Untersuchungsausschuss
-    nicht selbst gesetzlich befugt ist (`nein`). Für zwangsweise Maßnahmen, zu denen er befugt ist, sagt der
-    Rechtssatz nichts (`offen`; Art 53 Abs 5 Satz 3 überlässt den Umfang dem Geschäftsordnungsgesetz).
+    Zusammenhang mit dem Gegenstand ist Folge zu leisten. Für zwangsweise Maßnahmen zur Beweissicherung sagt
+    der Wortlaut nichts, und Art 53 Abs 5 Satz 3 überlässt ihren Umfang dem Geschäftsordnungsgesetz (`offen`).
+    OGH RS0053457 (12Os81/90) hat sie für die Fassung von 1990 (Art 53 Abs 3 und § 33 Abs 4 NRGOG, vor der
+    Neuregelung der Untersuchungsausschüsse) ausgenommen; das Modell wendet den Rechtssatz auf die geltende
+    Fassung nicht an.
     @key art53/abs3/satz1 -/
-def beweisersuchenFolge (zwangsmassnahme ausschussSelbstBefugt : Bool) (quellenGefaehrdet willensbildung : Wertung) :
+def beweisersuchenFolge (zwangsmassnahme : Bool) (quellenGefaehrdet willensbildung : Wertung) :
     Wertung :=
-  if zwangsmassnahme then (if ausschussSelbstBefugt then .offen else .nein)
+  if zwangsmassnahme then .offen
   else Wertung.und (unterausschussAuskunft quellenGefaehrdet) (Wertung.nicht willensbildung)
 
 /-- Alle Ausgänge. -/
 theorem beweisersuchen_beispiele :
-    beweisersuchenFolge false false .nein .nein = .ja ∧
-    beweisersuchenFolge true false .nein .nein = .nein ∧
-    beweisersuchenFolge true true .nein .nein = .offen ∧
-    beweisersuchenFolge false false .ja .nein = .nein := by
+    beweisersuchenFolge false .nein .nein = .ja ∧
+    beweisersuchenFolge true .nein .nein = .offen ∧
+    beweisersuchenFolge false .ja .nein = .nein ∧
+    beweisersuchenFolge false .nein .ja = .nein ∧
+    beweisersuchenFolge false .offen .nein = .offen := by
   decide
 
 /-! ## Untersuchungsausschüsse (Art 53) -/
@@ -411,7 +429,8 @@ theorem befugt_abs1 (i : Instrument) (h : i = .geschaeftsfuehrungUeberpruefen �
     befugt .nationalrat i = .ja ∧ befugt .bundesrat i = .ja := by
   rcases h with rfl | rfl | rfl | rfl <;> exact ⟨rfl, rfl⟩
 
-/-- Ausschuss und einzelnes Mitglied haben keine Befugnis des Abs 1; für sie bleibt es offen. -/
+/-- Für alle Paare, die Art 52 nicht nennt, ist das Ergebnis `offen` (nicht `nein`); die genannten Paare des
+    Abs 1a und 3 sind `ja`. -/
 theorem befugt_andere :
     befugt .ausschuss .regierungBefragen = .offen ∧ befugt .einzelnesMitglied .entschliessung = .offen ∧
     befugt .ausschuss .weisungsfreiesOrganBefragen = .ja ∧
@@ -422,9 +441,34 @@ theorem befugt_andere :
 /-- Eine Kette mit mehreren Stufen: Jede Stufe geht ein; eine leere Kette ist erfüllt. -/
 theorem kette_beispiele :
     kettePruefen [] = .ja ∧
-    kettePruefen [⟨60, .nein, true⟩] = .ja ∧
-    kettePruefen [⟨40, .nein, true⟩] = .nein ∧
-    kettePruefen [⟨60, .nein, true⟩, ⟨70, .nein, true⟩, ⟨40, .nein, true⟩] = .nein := by
+    kettePruefen [⟨6000, .nein, true⟩] = .ja ∧
+    kettePruefen [⟨4000, .nein, true⟩] = .nein ∧
+    kettePruefen [⟨6000, .nein, true⟩, ⟨7000, .nein, true⟩, ⟨4000, .nein, true⟩] = .nein := by
+  decide
+
+/-! ## Zusammentreten außerhalb der Tagungen (Art 52a Abs 3, Art 55 Abs 2) -/
+
+/-- Art 52a Abs 3: Die ständigen Unterausschüsse können auch außerhalb der Tagungen des Nationalrates
+    zusammentreten, wenn sich die Notwendigkeit hiezu ergibt (Wertung, Eingabe). Der Baustein ist
+    `ParlamentOrganisation.einberufungAusserhalbTagung`.
+    @key art52a/abs3 -/
+def unterausschussKannTagen (ausserhalbDerTagung : Bool) (notwendigkeit : Wertung) : Wertung :=
+  ParlamentOrganisation.einberufungAusserhalbTagung ausserhalbDerTagung notwendigkeit
+
+/-- Art 55 Abs 2: Der Hauptausschuss ist auch außerhalb der Tagungen des Nationalrates einzuberufen, wenn sich
+    die Notwendigkeit hiezu ergibt (Wertung, Eingabe). Der Baustein ist
+    `ParlamentOrganisation.einberufungAusserhalbTagung`.
+    @key art55/abs2 -/
+def hauptausschussEinzuberufen (ausserhalbDerTagung : Bool) (notwendigkeit : Wertung) : Wertung :=
+  ParlamentOrganisation.einberufungAusserhalbTagung ausserhalbDerTagung notwendigkeit
+
+/-- Alle Ausgänge beider Regeln: Außerhalb der Tagung entscheidet die Notwendigkeit, innerhalb sagt der Text
+    nichts. -/
+theorem ausserhalb_der_tagung :
+    unterausschussKannTagen true .ja = .ja ∧ unterausschussKannTagen true .nein = .nein ∧
+    unterausschussKannTagen true .offen = .offen ∧ unterausschussKannTagen false .ja = .offen ∧
+    hauptausschussEinzuberufen true .ja = .ja ∧ hauptausschussEinzuberufen true .nein = .nein ∧
+    hauptausschussEinzuberufen false .nein = .offen := by
   decide
 
 end AustrianLawLean.BVG.Kontrolle

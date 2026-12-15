@@ -1,4 +1,5 @@
 import AustrianLawLean.BVG.Nationalrat
+import AustrianLawLean.BVG.EUBeschluesse
 
 /-!
 # Parlamentsorgane: Geschäftsordnung, Informationsordnung, Öffentlichkeit, Berichte, Bundesratsmitglieder und Unterausschüsse (Art 30 bis 35 B-VG)
@@ -61,7 +62,7 @@ Abgefragt am 15. Dezember 2026 (OGH, `ris.py judikatur`, je Artikel): Art 30 ein
 
 **Rechtsprechung:** OGH 6Ob79/00m, RS0113402: »Wenn ein Abgeordneter zum Nationalrat die im Plenum gemachten ehrverletzenden Äußerungen auf einer Pressekonferenz wiederholt, besteht weder der Schutz der beruflichen Immunität nach Art 57 B-VG noch der sachlichen Immunität nach Art 33 B-VG.«
 
-**Modell:** `berichtFrei` ergibt für `Berichtsfall.wiederholungDurchAbgeordneten` stets `nein`, auch bei öffentlicher Sitzung und wahrheitsgetreuer Wiedergabe (`bericht_beispiele`); der Wortlaut allein nennt den Berichterstatter nicht.
+**Modell:** `berichtFrei` ergibt für `Berichtsfall.wiederholungDurchAbgeordneten` stets `offen`, auch bei öffentlicher Sitzung und wahrheitsgetreuer Wiedergabe (`bericht_beispiele`): Art 33 ist eine Freistellung und sagt nicht, wann eine Verantwortung besteht; dass der Schutz entfällt, sagt der Rechtssatz, nicht der Wortlaut. Das Modell übernimmt den Rechtssatz nicht als `nein`.
 
 ## Befunde
 
@@ -75,16 +76,16 @@ Abgefragt am 15. Dezember 2026 (OGH, `ris.py judikatur`, je Artikel): Art 30 ein
 
 **Annahmen:** (1) Das Quorum rechnet mit der Mitgliederzahl 183 des Nationalrates aus der NRWO (`Verfassungsgesetz.mitglieder`); die Zahl der Bundesratsmitglieder ist Parameter; mindestens eine Ja-Stimme ist Modellannahme. (2) „Abgegebene Stimmen“ sind Ja plus Nein. (3) Die Zahl der Mitglieder, die den Ausschluss der Öffentlichkeit verlangen, steht im Geschäftsordnungsgesetz und ist Parameter; der Beschluss des Art 32 Abs 2 folgt Art 31. (4) Die Stärke einer Partei bemisst sich nach Sitzen, bei gleich vielen nach Wählerstimmen (Lesart des Wortlauts von Art 35 Abs 1). (5) Das Stimmenverhältnis in Art 35 Abs 4 wird als Zahl der Ja-Stimmen und Zahl der Vertreter je Land übergeben.
 
+**Mutationstest** (`tools/mutiere.py`): 92 Mutanten, 77 gültig, 76 getötet, 1 überlebt. Der Überlebende ist das Vertauschen der Argumente von `Wertung.und` in `bundesratswahlEntspricht`; `Wertung.und` ist die Kleene-Konjunktion und vertauschbar, der Mutant ist gleichwertig. Sätze ohne brechenden Mutanten: `quorum_braucht_bundesrat` (`quorumBeiderKammern` ist eine Abkürzung für `EUBeschluesse.beschlussMitQuorum`; Mutationen des Rumpfes liegen dort), `angehoerigkeit_unerheblich` und `entsendung_beispiele` (`kannEntsandtWerden` gibt nur die Wertung zurück; von Hand mutiert zu `offen`: von `entsendung_beispiele` getötet), `unterausschuss_beispiele` (`jedeParteiVertreten`; von Hand `all` gegen `any`: getötet). Definitionen ohne gültigen Mutanten: `gleicheStaerke` (von Hand `=` gegen `≤` bei den Stimmen: getötet), `ausAnspruchsliste` (von Hand `[i]` gegen `offen`: getötet), `kannEntsandtWerden`, `jedeParteiVertreten` (siehe oben).
+
 ## Nicht modelliert
 
 * @nicht-modelliert art30/abs1: Wahl der drei Präsidenten ohne eigene Mehrheits-, Frist- oder Ausnahmeregel (Mehrheit nach Art 31)
 * @nicht-modelliert art30/abs2/satz1: Verweis auf ein besonderes Bundesgesetz (Geschäftsordnungsgesetz); der Inhalt steht nicht im B-VG
 * @nicht-modelliert art30/abs3/satz1: Einrichtung der Parlamentsdirektion und Unterstellung unter den Präsidenten, Organisationsnorm ohne Zahl, Frist oder Ausnahme
-* @nicht-modelliert art30/abs3/satz2: Regelung der inneren Organisation und Weisungsrecht des Vorsitzenden des Bundesrates, Organisationsnorm ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art30/abs4: Personalbefugnisse des Präsidenten des Nationalrates, Zuständigkeitszuweisung ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art30/abs5: Ermächtigung zur Zuweisung von Bediensteten an Klubs im Ermessen des Präsidenten, ohne prüfbare Voraussetzung
 * @nicht-modelliert art30/abs6/satz1: Stellung des Präsidenten als oberstes Verwaltungsorgan, Organisationsnorm ohne Zahl, Frist oder Ausnahme
-* @nicht-modelliert art30/abs6/satz2: Verordnungsbefugnis des Präsidenten, Zuständigkeitszuweisung ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art30/abs7/satz2: Verweis auf Geschäftsordnungsgesetz und Geschäftsordnung des Bundesrates; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art30a/t1/satz1: Verweis auf ein besonderes Bundesgesetz (Informationsordnung); der Inhalt steht nicht im B-VG
 * @nicht-modelliert art30b/abs1: Einrichtung der Disziplinarkommission bei der Parlamentsdirektion, Organisationsnorm ohne Zahl, Frist oder Ausnahme
@@ -131,18 +132,15 @@ theorem geschaeftsordnung_strenger_als_einfach (a j n : Nat)
     exact decide_eq_true ⟨h', h'.2.1⟩
   exact Gesetzgebung.verfassung_strenger a j n hv
 
-/-- Die Beschlüsse zweier Kammern mit dem Quorum Hälfte der Mitglieder anwesend, Mehrheit von zwei
-    Dritteln der abgegebenen Stimmen: Der Nationalrat (183 Mitglieder, `nr` = anwesend, ja, nein) und
-    der Bundesrat (`m` Mitglieder, `br`); `none`: nicht abgestimmt. Das ist der wiederverwendbare Baustein
-    für Art 30a Satz 2 und 3 und für Art 50 Abs 4 Satz 2 (`Staatsvertraege.genehmigungEuVertragsaenderung`);
-    er besteht aus `Verfassungsgesetz.beschlossen` und `Bundesrat.zustimmungErteilt`.
+/-- Die Beschlüsse zweier Kammern mit dem Quorum Hälfte der Mitglieder anwesend, Mehrheit von zwei Dritteln
+    der abgegebenen Stimmen: Nationalrat (183 Mitglieder, `nr` = anwesend, ja, nein) und Bundesrat (`m`
+    Mitglieder, `br`); `none`: nicht abgestimmt. Das ist kein eigener Rumpf, sondern eine Abkürzung für
+    `EUBeschluesse.beschlussMitQuorum` (die einzige Definition dieser Regel; sie besteht aus
+    `Verfassungsgesetz.beschlossen` und `Bundesrat.zustimmungErteilt`), hier für Art 30a Satz 2 und 3.
     @key art30a/t1/satz2
     @key art30a/t1/satz3 -/
-def quorumBeiderKammern (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool :=
-  (match nr with
-   | none => false
-   | some (a, j, n) => decide (Verfassungsgesetz.beschlossen a j n)) &&
-  Bundesrat.zustimmungErteilt m br
+abbrev quorumBeiderKammern (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool :=
+  EUBeschluesse.beschlussMitQuorum m nr br
 
 /-- Art 30a Satz 2 und 3: Das Bundesgesetz über die Informationsordnung braucht den Beschluss des
     Nationalrates und die Zustimmung des Bundesrates, beide mit dem Quorum. -/
@@ -153,12 +151,12 @@ def informationsordnungBeschlossen (m : Nat) (nr br : Option (Nat × Nat × Nat)
     Zustimmung des Bundesrates. -/
 theorem quorum_braucht_nationalrat (m : Nat) (br : Option (Nat × Nat × Nat)) :
     quorumBeiderKammern m none br = false := by
-  simp [quorumBeiderKammern]
+  simp [quorumBeiderKammern, EUBeschluesse.beschlussMitQuorum]
 
 /-- Ohne Zustimmung des Bundesrates gibt es keinen Beschluss, auch bei Beschluss des Nationalrates. -/
 theorem quorum_braucht_bundesrat (m : Nat) (nr : Option (Nat × Nat × Nat)) :
     quorumBeiderKammern m nr none = false := by
-  simp [quorumBeiderKammern, Bundesrat.zustimmungErteilt]
+  simp [quorumBeiderKammern, EUBeschluesse.beschlussMitQuorum, Bundesrat.zustimmungErteilt]
 
 /-- Grenzfälle beidseitig bei 50 Mitgliedern des Bundesrates: Nationalrat 92 von 183 (62 zu 30) und
     Bundesrat 25 von 50 (20 zu 5) genügen; 91 im Nationalrat oder 24 im Bundesrat nicht; eine
@@ -168,6 +166,57 @@ theorem quorum_grenzen :
     informationsordnungBeschlossen 50 (some (91, 91, 0)) (some (25, 20, 5)) = false ∧
     informationsordnungBeschlossen 50 (some (92, 62, 30)) (some (24, 24, 0)) = false ∧
     informationsordnungBeschlossen 50 (some (92, 61, 31)) (some (25, 20, 5)) = false := by
+  decide
+
+/-! ## Parlamentsdirektion und Verordnungen des Präsidenten (Art 30 Abs 3 und 6) -/
+
+/-- Art 30 Abs 3 Satz 2: Für den Bereich des Bundesrates ist die innere Organisation der Parlamentsdirektion im
+    Einvernehmen mit dem Vorsitzenden des Bundesrates zu regeln. Fehlt das Einvernehmen, ist die Regelung
+    nicht rechtmäßig (`nein`).
+    @key art30/abs3/satz2 -/
+def organisationBundesratsbereichRechtmaessig (einvernehmenMitVorsitzendem : Bool) : Wertung :=
+  Wertung.ofBool einvernehmenMitVorsitzendem
+
+/-- Art 30 Abs 3 Satz 2 zweiter Teil: Bei der Besorgung der dem Bundesrat auf Grund des B-VG übertragenen
+    Aufgaben kommt dem Vorsitzenden des Bundesrates auch das Weisungsrecht zu (`ja`); für andere Aufgaben
+    sagt der Satz nichts (`offen`).
+    @key art30/abs3/satz2 -/
+def weisungsrechtBundesratsvorsitz (aufgabeDemBundesratUebertragen : Bool) : Wertung :=
+  if aufgabeDemBundesratUebertragen then .ja else .offen
+
+/-- Art 30 Abs 6 Satz 2: Die Erlassung von Verordnungen steht dem Präsidenten des Nationalrates insoweit zu,
+    als diese ausschließlich in Art 30 geregelte Verwaltungsangelegenheiten betreffen (`ja`); sonst sagt der
+    Satz nichts (`offen`).
+    @key art30/abs6/satz2 -/
+def verordnungsbefugnisPraesident (betrifftAusschliesslichArt30 : Bool) : Wertung :=
+  if betrifftAusschliesslichArt30 then .ja else .offen
+
+/-- Alle Ausgänge. -/
+theorem parlamentsdirektion_beispiele :
+    organisationBundesratsbereichRechtmaessig true = .ja ∧ organisationBundesratsbereichRechtmaessig false = .nein ∧
+    weisungsrechtBundesratsvorsitz true = .ja ∧ weisungsrechtBundesratsvorsitz false = .offen ∧
+    verordnungsbefugnisPraesident true = .ja ∧ verordnungsbefugnisPraesident false = .offen := by
+  decide
+
+/-- Gemeinsamer Baustein für die Einberufung außerhalb der Tagungen des Nationalrates, wenn sich die
+    Notwendigkeit ergibt (Art 51d Abs 1 Satz 3, Art 52a Abs 3, Art 55 Abs 2). Die Notwendigkeit ist eine
+    Wertung (Eingabe). Außerhalb der Tagungen gilt sie unmittelbar; innerhalb der Tagungen sagt der Satz
+    nichts (`offen`).
+    Tritt nur über die Module `Bundeshaushalt` und `Kontrolle` in Erscheinung. -/
+def einberufungAusserhalbTagung (ausserhalbDerTagung : Bool) (notwendigkeit : Wertung) : Wertung :=
+  if ausserhalbDerTagung then notwendigkeit else .offen
+
+/-- **Satz (Monotonie).** -/
+theorem einberufung_monoton (a : Bool) : Monoton (fun w : Wertung => einberufungAusserhalbTagung a w) := by
+  intro w w' h
+  cases a
+  · exact Wertung.verfeinert_refl _
+  · exact h
+
+/-- Beide Fälle. -/
+theorem einberufung_beispiele :
+    einberufungAusserhalbTagung true .ja = .ja ∧ einberufungAusserhalbTagung true .nein = .nein ∧
+    einberufungAusserhalbTagung false .ja = .offen := by
   decide
 
 /-! ## Öffentlichkeit der Sitzungen (Art 32) -/
@@ -243,18 +292,19 @@ def geltungsgrund : Organ → Wertung
   | _ => .ja
 
 /-- Art 33: Wahrheitsgetreue Berichte über die Verhandlungen in den öffentlichen Sitzungen bleiben von
-    jeder Verantwortung frei (`ja`). Die Freiheit erfasst nur den Bericht über den Verlauf; die
-    Erörterung der Äußerungen und die Wiederholung durch den Abgeordneten selbst außerhalb der Sitzung
-    sind nicht erfasst (`nein`: Art 33 greift nicht; ob dann eine Verantwortung besteht, sagt Art 33
-    nicht). Ist die Wahrheitstreue offen, ist es auch das Ergebnis, es sei denn, ein Merkmal fehlt
-    feststehend.
+    jeder Verantwortung frei (`ja`). Art 33 ist nur eine Freistellung: Er sagt nicht, dass jeder andere
+    Bericht verantwortlich macht. Ist der Bericht über den Verlauf nicht öffentlich oder nicht
+    wahrheitsgetreu oder betrifft er die Erörterung der Äußerungen oder die Wiederholung durch den
+    Abgeordneten selbst außerhalb der Sitzung, trägt Art 33 die Freiheit nicht, und das Ergebnis bleibt
+    `offen`, nie `nein` (zur Rechtsprechung siehe die Spannung zu RS0113402).
     @key art33/t1 -/
 def berichtFrei (o : Organ) (f : Berichtsfall) (oeffentlich : Bool) (wahrheitsgetreu : Wertung) : Wertung :=
   match f with
   | .verlaufDerVerhandlung =>
-      Wertung.und (geltungsgrund o) (Wertung.und (Wertung.ofBool oeffentlich) wahrheitsgetreu)
-  | .eroerterung => .nein
-  | .wiederholungDurchAbgeordneten => .nein
+      Wertung.und (geltungsgrund o)
+        (Wertung.und (if oeffentlich then Wertung.ja else Wertung.offen) (Wertung.oder wahrheitsgetreu .offen))
+  | .eroerterung => .offen
+  | .wiederholungDurchAbgeordneten => .offen
 
 /-- **Satz (Monotonie):** Entscheidet man die Wahrheitstreue, ändert sich ein entschiedenes Ergebnis
     nie. -/
@@ -264,24 +314,23 @@ theorem bericht_monoton (o : Organ) (f : Berichtsfall) (oe : Bool) :
   cases f
   · simp only [berichtFrei]
     exact Wertung.und_mono (Wertung.verfeinert_refl _)
-      (Wertung.und_mono (Wertung.verfeinert_refl _) h)
+      (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono h (Wertung.verfeinert_refl _)))
   · exact Wertung.verfeinert_refl _
   · exact Wertung.verfeinert_refl _
 
 /-- Ein wahrheitsgetreuer Bericht über eine öffentliche Sitzung ist frei, auch bei Bundesrat und
-    Bundesversammlung; ein nicht öffentlicher Bericht, die Erörterung und die Wiederholung durch den
-    Abgeordneten nicht; ist die Wahrheitstreue offen, ist es das Ergebnis, bei nicht öffentlicher Sitzung
-    nicht; für einen Landtag sagt das B-VG nichts. -/
+    Bundesversammlung; in allen anderen Fällen (nicht öffentlich, nicht wahrheitsgetreu, Erörterung,
+    Wiederholung durch den Abgeordneten, Landtag) bleibt es `offen`: Art 33 sagt dazu nichts. -/
 theorem bericht_beispiele :
     berichtFrei .nationalrat .verlaufDerVerhandlung true .ja = .ja ∧
     berichtFrei .bundesratsAusschuss .verlaufDerVerhandlung true .ja = .ja ∧
     berichtFrei .bundesversammlung .verlaufDerVerhandlung true .ja = .ja ∧
-    berichtFrei .nationalrat .verlaufDerVerhandlung false .ja = .nein ∧
-    berichtFrei .nationalrat .verlaufDerVerhandlung true .nein = .nein ∧
+    berichtFrei .nationalrat .verlaufDerVerhandlung false .ja = .offen ∧
+    berichtFrei .nationalrat .verlaufDerVerhandlung true .nein = .offen ∧
     berichtFrei .nationalrat .verlaufDerVerhandlung true .offen = .offen ∧
-    berichtFrei .nationalrat .verlaufDerVerhandlung false .offen = .nein ∧
-    berichtFrei .nationalrat .eroerterung true .ja = .nein ∧
-    berichtFrei .nationalrat .wiederholungDurchAbgeordneten true .ja = .nein ∧
+    berichtFrei .nationalrat .verlaufDerVerhandlung false .offen = .offen ∧
+    berichtFrei .nationalrat .eroerterung true .ja = .offen ∧
+    berichtFrei .nationalrat .wiederholungDurchAbgeordneten true .ja = .offen ∧
     berichtFrei .landtag .verlaufDerVerhandlung true .ja = .offen := by
   decide
 
@@ -338,7 +387,6 @@ def ausAnspruchsliste : List Nat → Parteianspruch
 /-- Art 35 Abs 1: Die Partei, die die zweithöchste Anzahl von Sitzen oder, wenn mehrere Parteien die
     gleiche Anzahl von Sitzen haben, die zweithöchste Zahl von Wählerstimmen aufweist (Lesart: zweite
     Stelle der Rangfolge nach Sitzen, dann Stimmen); bei gleichen Ansprüchen entscheidet das Los.
-    @key art35/abs1/satz1
     @key art35/abs1/satz2 -/
 def zweitstaerkste (ps : List Partei) : Parteianspruch :=
   match zweiteStelle ps with
@@ -387,7 +435,7 @@ theorem zweitstaerkste_beispiele :
     `zweitstaerkste` Anspruch hat; `mandate` gibt die Zahl der Mandate je Partei (Kennung) im
     Bundesrat an. Bei einem Los hängt es an dessen Ausgang: haben alle Kandidaten ein Mandat, ist es
     erfüllt, hat keiner eines, ist es verletzt, sonst offen.
-    @key art35/abs1/satz1 -/
+    -/
 def mandatGarantiert (z : Parteianspruch) (mandate : Nat → Nat) : Wertung :=
   match z with
   | .eindeutig i => Wertung.ofBool (decide (1 ≤ mandate i))
@@ -395,6 +443,23 @@ def mandatGarantiert (z : Parteianspruch) (mandate : Nat → Nat) : Wertung :=
       if ids.all (fun i => decide (1 ≤ mandate i)) then .ja
       else if ids.all (fun i => decide (mandate i = 0)) then .nein else .offen
   | .offen => .offen
+
+/-- Art 35 Abs 1 Satz 1 im Ganzen: Die Mitglieder des Bundesrates werden von den Landtagen nach dem Grundsatz
+    der Verhältniswahl gewählt, jedoch muss wenigstens ein Mandat der zweitstärksten Partei zufallen. Ob die
+    Verteilung der Mandate dem Grundsatz der Verhältniswahl entspricht (`verhaeltniswahl`), regelt das
+    Landesrecht und ist Eingabe (Wertung); die Garantie rechnet `mandatGarantiert`.
+    @key art35/abs1/satz1 -/
+def bundesratswahlEntspricht (verhaeltniswahl : Wertung) (z : Parteianspruch) (mandate : Nat → Nat) : Wertung :=
+  Wertung.und verhaeltniswahl (mandatGarantiert z mandate)
+
+/-- Beide Teile sind nötig: Ohne Mandat der zweitstärksten Partei ist die Wahl auch bei Verhältniswahl nicht
+    richtig, bei offener Verhältniswahl bleibt es offen. -/
+theorem bundesratswahl_beispiele :
+    bundesratswahlEntspricht .ja (.eindeutig 2) (fun i => if i = 2 then 1 else 0) = .ja ∧
+    bundesratswahlEntspricht .ja (.eindeutig 2) (fun _ => 0) = .nein ∧
+    bundesratswahlEntspricht .offen (.eindeutig 2) (fun i => if i = 2 then 1 else 0) = .offen ∧
+    bundesratswahlEntspricht .nein (.eindeutig 2) (fun i => if i = 2 then 1 else 0) = .nein := by
+  decide
 
 /-- Die Garantie ist bei eindeutiger Partei erfüllt oder verletzt, beim Los davon abhängig, ohne zweite
     Stelle offen. -/

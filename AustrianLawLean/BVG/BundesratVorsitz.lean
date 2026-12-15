@@ -57,8 +57,11 @@ Keine belegten.
 * **Das Viertel des Bundesrates ist weniger als das Drittel des Nationalrates (`einberufungspflicht`, `Nationalrat.einberufungsart`):** bei 61 Mitgliedern genügen 16, bei 183 im Nationalrat 61 für das Drittel.
 * **Art 42a: Fristende (`zustimmungsstand_grenzen`).** Die Verweigerung am letzten Tag (56. Tag nach dem Einlangen) ist rechtzeitig; ohne Mitteilung gilt die Zustimmung ab dem Tag danach als erteilt. Ein Land mit nicht abgelaufener Frist und ohne ausdrückliche Zustimmung sperrt die Kundmachung (`kundmachung_braucht_jedes`).
 * **Die Rotation im Vorsitz (`vorsitzland`) ist eine reine Reihenfolge:** nach neun Halbjahren hat dasselbe Land wieder den Vorsitz (`vorsitz_nach_neun_halbjahren`); welches Land wann beginnt, steht nicht im B-VG.
+* **Wo Art 36 Abs 3 keine Pflicht auslöst, sagt er nichts weiter (`einberufungspflicht`, `Nationalrat.Einberufung.keinePflicht`):** Das Ergebnis ist „Pflicht nicht ausgelöst“, nicht „Ermessen“; ob der Vorsitzende dann nach Ermessen einberufen darf, steht nicht im Text.
 
 **Annahmen:** (1) Mindestens eine Ja-Stimme ist Modellannahme (wie bei `Verfassungsgesetz.beschlossen`). (2) Die Zahl der Mitglieder des Bundesrates `m` ist Parameter (Art 34). (3) Das Halbjahr des Vorsitzes ist das Kalenderhalbjahr; der Wechsel ist am 1. Jänner und am 1. Juli. (4) Die Frist des Art 42a (acht Wochen) wird mit 56 Kalendertagen ab dem Tag des Einlangens gerechnet; der 56. Tag zählt noch dazu. (5) Welche Länder an einem Gesetzesbeschluss beteiligt sind, ist Eingabe.
+
+**Mutationstest** (`tools/mutiere.py`): 86 Mutanten, 77 gültig, alle getötet, keiner überlebt. Der frühere Überlebende (Negation von `ausschuss` in `berichtFreiBundesrat`) ist weggefallen: Der Parameter war wirkungslos, weil Bundesrat und Bundesratsausschuss dieselbe Regel haben (`bericht_bundesrat_wie_nationalrat`); er wurde entfernt. Sätze ohne brechenden Mutanten: `vorsitzpartei_beispiele` (`vorsitzpartei` hat keine mutierbare Stelle; von Hand `staerkste` gegen `zweiteStelle`: getötet) und `einberufungsort_regel` (`einberufungsort` ist die Identität; von Hand durch `Nationalrat.sitz` ersetzt: getötet). Definitionen ohne gültigen Mutanten: `vorsitzpartei`, `einberufungsort`, `verweigerungSpaetestens` (nur `plusTage` mit einer Konstante; von Hand `+ 1`: von `zustimmungsstand_grenzen` getötet).
 
 ## Nicht modelliert
 
@@ -183,19 +186,22 @@ theorem andererVorsitz_grenzen :
     @key art36/abs3/satz1 -/
 def einberufungsort (nationalratsOrt : Ort) : Ort := nationalratsOrt
 
-/-- Im Regelfall ist der Ort Wien. -/
-theorem einberufungsort_regel : einberufungsort Nationalrat.sitz = .wien := rfl
+/-- Im Regelfall ist der Ort Wien; wurde der Nationalrat an einen anderen Ort einberufen (Art 25 Abs 2),
+    folgt der Bundesrat dorthin. -/
+theorem einberufungsort_regel :
+    einberufungsort Nationalrat.sitz = .wien ∧ einberufungsort .anderer = .anderer := ⟨rfl, rfl⟩
 
 /-- Art 36 Abs 3 Satz 2: Der Vorsitzende ist verpflichtet, den Bundesrat sofort einzuberufen, wenn
     wenigstens ein Viertel seiner `m` Mitglieder (`verlangende`) oder die Bundesregierung es verlangt;
-    sonst besteht diese Pflicht nicht (der Vorsitzende beruft nach Satz 1 ein).
+    sonst ist die Pflicht nicht ausgelöst (`keinePflicht`); ob er dann nach Ermessen einberufen darf, sagt der
+    Satz nicht.
     @key art36/abs3/satz2 -/
 def einberufungspflicht (m verlangende : Nat) (regierungVerlangt : Bool) : Einberufung :=
-  if regierungVerlangt || mindestensViertel m verlangende then .pflicht else .ermessen
+  if regierungVerlangt || mindestensViertel m verlangende then .pflicht else .keinePflicht
 
 /-- Grenzfälle beidseitig bei 61 Mitgliedern: 16 genügen (61 ≤ 64), 15 nicht (61 > 60). -/
 theorem einberufungspflicht_grenzen :
-    einberufungspflicht 61 16 false = .pflicht ∧ einberufungspflicht 61 15 false = .ermessen ∧
+    einberufungspflicht 61 16 false = .pflicht ∧ einberufungspflicht 61 15 false = .keinePflicht ∧
     einberufungspflicht 61 0 true = .pflicht := by
   decide
 
@@ -271,15 +277,14 @@ theorem zugang_beispiele : zugang true = .ausgeschlossen ∧ zugang false = .oef
 /-- Art 37 Abs 3 Satz 3: Art 33 gilt auch für öffentliche Sitzungen des Bundesrates und seiner
     Ausschüsse (`ParlamentOrganisation.berichtFrei`).
     @key art37/abs3/satz3 -/
-def berichtFreiBundesrat (ausschuss : Bool) (f : Berichtsfall) (oeffentlich : Bool)
-    (wahrheitsgetreu : Wertung) : Wertung :=
-  ParlamentOrganisation.berichtFrei (if ausschuss then .bundesratsAusschuss else .bundesrat) f oeffentlich
-    wahrheitsgetreu
+def berichtFreiBundesrat (f : Berichtsfall) (oeffentlich : Bool) (wahrheitsgetreu : Wertung) : Wertung :=
+  ParlamentOrganisation.berichtFrei .bundesrat f oeffentlich wahrheitsgetreu
 
-/-- Bundesrat und Ausschuss stehen dem Nationalrat gleich. -/
+/-- Bundesrat und Nationalrat stehen gleich, und der Ausschuss des Bundesrates steht dem Bundesrat gleich
+    (Art 37 Abs 3 Satz 3 behandelt beide gleich; ein Parameter für den Ausschuss wäre wirkungslos). -/
 theorem bericht_bundesrat_wie_nationalrat (f : Berichtsfall) (o : Bool) (w : Wertung) :
-    berichtFreiBundesrat false f o w = ParlamentOrganisation.berichtFrei .nationalrat f o w ∧
-    berichtFreiBundesrat true f o w = ParlamentOrganisation.berichtFrei .nationalratsAusschuss f o w := by
+    berichtFreiBundesrat f o w = ParlamentOrganisation.berichtFrei .nationalrat f o w ∧
+    berichtFreiBundesrat f o w = ParlamentOrganisation.berichtFrei .bundesratsAusschuss f o w := by
   cases f <;> simp [berichtFreiBundesrat, ParlamentOrganisation.berichtFrei, ParlamentOrganisation.geltungsgrund]
 
 /-! ## Bundesversammlung (Art 38 bis 40) -/
@@ -405,7 +410,8 @@ theorem zustimmungsstand_grenzen :
 /-- Art 42a Satz 1 und 3: Insoweit ein Gesetzesbeschluss der Zustimmung der Länder bedarf, darf er erst
     kundgemacht werden, wenn alle beteiligten Länder zugestimmt haben (ausdrücklich oder nach Fristablauf
     als erteilt geltend); vor Ablauf der Frist nur bei ausdrücklicher Zustimmung der beteiligten Länder.
-    Ein Land mit verweigerter oder ausstehender Zustimmung sperrt die Kundmachung.
+    Ein Land mit verweigerter oder ausstehender Zustimmung sperrt die Kundmachung. Gemeint ist nur diese
+    Voraussetzung; weitere Voraussetzungen der Kundmachung sind nicht Gegenstand.
     @key art42a/t1/satz1
     @key art42a/t1/satz3 -/
 def kundmachungMoeglich (laender : List Zustimmung) : Bool :=
@@ -431,11 +437,5 @@ theorem einberufen_faelle :
     einberufenVomBundespraesidenten none = .ja ∧
     (∀ s, einberufenVomBundespraesidenten (some s) = .nein) := by
   exact ⟨rfl, fun _ => rfl⟩
-
-/-- Ob der Ausschuss oder das Plenum berichtet, ändert nichts an der Freiheit von Verantwortung (die Regel
-    des Art 33 ist für beide gleich). -/
-theorem ausschuss_unerheblich (f : Berichtsfall) (o : Bool) (w : Wertung) :
-    berichtFreiBundesrat true f o w = berichtFreiBundesrat false f o w := by
-  cases f <;> simp [berichtFreiBundesrat, ParlamentOrganisation.berichtFrei, ParlamentOrganisation.geltungsgrund]
 
 end AustrianLawLean.BVG.BundesratVorsitz

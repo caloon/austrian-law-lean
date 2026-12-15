@@ -63,8 +63,11 @@ Keine belegten: Zu Art 25 bis 29 liegt im Zwischenspeicher keine Rechtsprechung 
 * **Zwei verschiedene Fristen bei der Einberufung (`einberufungFristgerecht`, `zusammentrittEntsprichtVorgabe`):** Die Einberufung ist binnen dreißig Tagen nach der Wahl vorzunehmen (Satz 1); der Zusammentritt soll am Tag nach dem fünften Jahr der Periode sein (Satz 2). Das Modell prüft beide getrennt.
 * **Die Drittelgrenze (`mindestensDrittel`):** 61 von 183 genügen, 60 nicht (`bruchteile_grenzen`); ein Viertel (46) ist kein Drittel (`viertel_nicht_drittel`).
 * **Der Bundesrat wirkt an der Selbstauflösung nicht mit (`selbstaufloesung_ohne_bundesrat`):** Art 42 Abs 5 nimmt die Auflösung des Nationalrates aus; Art 29 Abs 2 verlangt ein „einfaches Gesetz“, das Modell prüft den Beschluss nach Art 31.
+* **Art 28 Abs 5 nennt nur die Pflicht (`sitzungsart`, `Einberufung.keinePflicht`):** Wo weder die Bundesregierung noch die nötige Zahl von Mitgliedern verlangt, ist die Pflicht nicht ausgelöst; ob der Präsident dann nach Ermessen einberufen darf, steht nicht im Text.
 
 **Annahmen:** (1) Der Tag des ersten Zusammentrittes zählt für die fünf Jahre mit; die Klemmregel für den 29. Februar ist die von `Datum.plusJahre`. (2) „Folgendes Jahr“ in Art 28 Abs 1 ist das Jahr nach dem Beginnjahr der Tagung; Art 28 Abs 1 ist eine Sollvorschrift, eine Abweichung hat im Text keine Rechtsfolge. (3) Fristen sind Kalendertage ab dem Tag der Ursprungshandlung (30, 14 und 100 Tage); der Tag des Fristendes zählt noch dazu. (4) Der neue Nationalrat tritt nicht vor dem Ende der alten Periode zusammen. (5) Die Mitgliederzahl des Nationalrates (183) steht in der NRWO, nicht im B-VG.
+
+**Mutationstest** (`tools/mutiere.py`): 85 Mutanten, 81 gültig, alle getötet, keiner überlebt. Sätze ohne brechenden Mutanten: `aufloesung_monoton`, `aufloesung_ausgaenge` und `selbstaufloesung_ohne_bundesrat` betreffen `aufloesungMoeglich`, das nur `Wertung.nicht` aufruft und keine mutierbare Stelle hat; ein von Hand eingesetzter Mutant (ohne `Wertung.nicht`) bricht die Beweise. Definitionen ohne gültigen Mutanten: `tagNachFuenftemJahr`, `einberufungFristgerecht`, `zusammentrittFristgerecht` (nur ein Aufruf von `plusJahre` bzw. `Datum.le`, ohne Literal); von Hand mutiert (`plusJahre` um ein Jahr verschoben, `le` gegen `lt`) und von `fuenf_jahre_beispiel`, `einberufung_grenze` und `verlangen_grenzen` getötet.
 
 ## Nicht modelliert
 
@@ -137,11 +140,6 @@ def tagNachFuenftemJahr (ersterZusammentritt : Datum) : Datum :=
 theorem fuenf_jahre_beispiel :
     tagNachFuenftemJahr ⟨2024, 10, 23⟩ = ⟨2029, 10, 23⟩ := by
   decide +kernel
-
-/-- Die Verknüpfung `Wertung.und` ist vertauschbar; deshalb ändert das Vertauschen ihrer Argumente in den
-    Definitionen dieser Module nichts (gleichwertige Mutation). -/
-theorem und_vertauschbar (a b : Wertung) : Wertung.und a b = Wertung.und b a := by
-  cases a <;> cases b <;> rfl
 
 /-- Wie die Gesetzgebungsperiode endet. -/
 inductive Periodenende where
@@ -277,12 +275,15 @@ inductive Verlangender where
   | bundesrat
   deriving DecidableEq, Repr
 
-/-- Einberufung durch den Bundespräsidenten: Pflicht oder Ermessen. -/
+/-- Einberufung: Pflicht, Ermessen oder keine ausgelöste Pflicht. -/
 inductive Einberufung where
-  /-- Der Bundespräsident ist verpflichtet. -/
+  /-- Der Einberufende ist verpflichtet. -/
   | pflicht
   /-- Der Bundespräsident „kann“ einberufen (Art 28 Abs 2 Satz 1). -/
   | ermessen
+  /-- Die Pflicht ist nicht ausgelöst; ob der Einberufende sonst nach Ermessen einberufen darf, sagt die
+      Bestimmung nicht (Art 28 Abs 5, Art 36 Abs 3). -/
+  | keinePflicht
   deriving DecidableEq, Repr
 
 /-- Art 28 Abs 2 Satz 1 und 2: Die Bundesregierung, der Bundesrat oder mindestens ein Drittel der
@@ -310,6 +311,7 @@ def zusammentrittFristgerecht (eintreffen zusammentritt : Datum) : Bool :=
 def gegenzeichnungErforderlich : Einberufung → Option Bool
   | .pflicht => some false
   | .ermessen => none
+  | .keinePflicht => none
 
 /-- Art 28 Abs 2 Satz 3: Auf Antrag von Mitgliedern des Nationalrates oder des Bundesrates ist ein
     Vorschlag der Bundesregierung nicht erforderlich (`some false`); für die Bundesregierung selbst
@@ -329,6 +331,7 @@ theorem verlangen_grenzen :
     zusammentrittFristgerecht ⟨2026, 1, 10⟩ ⟨2026, 1, 24⟩ = true ∧
     zusammentrittFristgerecht ⟨2026, 1, 10⟩ ⟨2026, 1, 25⟩ = false ∧
     gegenzeichnungErforderlich .pflicht = some false ∧ gegenzeichnungErforderlich .ermessen = none ∧
+    gegenzeichnungErforderlich .keinePflicht = none ∧
     vorschlagDerBundesregierungErforderlich .bundesrat = some false ∧
     vorschlagDerBundesregierungErforderlich .bundesregierung = none := by
   decide +kernel
@@ -341,16 +344,17 @@ theorem vorschlag_nicht_erforderlich_bei_mitgliedern (n : Nat) :
 /-- Art 28 Abs 5 Satz 1 und 2: Der Präsident des Nationalrates beruft die Sitzungen ein; er ist
     verpflichtet, wenn die Bundesregierung es verlangt oder die im Geschäftsordnungsgesetz festgesetzte
     Zahl `goAnzahl` von Mitgliedern es verlangt (`verlangt` Mitglieder haben es verlangt). Die Zahl steht
-    nicht im B-VG.
+    nicht im B-VG. Sonst ist die Pflicht nicht ausgelöst (`keinePflicht`); ob der Präsident dann nach
+    Ermessen einberufen darf, sagt Art 28 Abs 5 nicht.
     @key art28/abs5/satz1
     @key art28/abs5/satz2 -/
 def sitzungsart (goAnzahl verlangt : Nat) (regierungVerlangt : Bool) : Einberufung :=
-  if regierungVerlangt || decide (goAnzahl ≤ verlangt) then .pflicht else .ermessen
+  if regierungVerlangt || decide (goAnzahl ≤ verlangt) then .pflicht else .keinePflicht
 
 /-- Grenzfälle der Sitzungseinberufung bei einer Zahl von 20: 20 Mitglieder verpflichten den
     Präsidenten, 19 nicht, die Bundesregierung allein schon. -/
 theorem sitzung_grenzen :
-    sitzungsart 20 20 false = .pflicht ∧ sitzungsart 20 19 false = .ermessen ∧
+    sitzungsart 20 20 false = .pflicht ∧ sitzungsart 20 19 false = .keinePflicht ∧
     sitzungsart 20 0 true = .pflicht := by
   decide
 

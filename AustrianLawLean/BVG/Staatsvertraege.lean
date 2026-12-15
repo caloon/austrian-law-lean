@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.DatumJahre
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, B-VG (Gesetzesnummer `10000138`): Art. 49a (`NOR40045769`), Art. 50 (`NOR40139667`), Art. 50a (`NOR40140920`), Art. 50b (`NOR40140921`), Art. 50c (`NOR40140922`), Art. 50d (`NOR40140923`).
 
-Das Modul erfasst, was an der Wiederverlautbarung, der Genehmigung von Staatsverträgen und der Mitwirkung des Nationalrates am Europäischen Stabilitätsmechanismus eine Rechenregel hat. Art 50 steht nicht in der Paketliste (er ist über `Grundlagen/Stufenbau` zitiert); er wird hier vollständig modelliert, weil Art 50 Abs 4 Satz 2 das Quorum enthält, auf das Art 23i und Art 23j (Modul `EUBeschluesse`) verweisen: Das Quorum ist `genehmigungEuVertragsaenderung`, gleichgesetzt mit `EUBeschluesse.beschlussMitQuorum` (`quorum_art50_gleich`).
+Das Modul erfasst, was an der Wiederverlautbarung, der Genehmigung von Staatsverträgen und der Mitwirkung des Nationalrates am Europäischen Stabilitätsmechanismus eine Rechenregel hat. Art 50 steht nicht in der Paketliste (er ist über `Grundlagen/Stufenbau` zitiert); er wird hier vollständig modelliert, weil Art 50 Abs 4 Satz 2 das Quorum enthält, auf das Art 23i und Art 23j (Modul `EUBeschluesse`) verweisen: Das Quorum ist `EUBeschluesse.beschlussMitQuorum`; `genehmigungEuVertragsaenderung` ist die Abkürzung dafür (`quorum_art50_gleich`).
 
 Zitate:
 * **Art. 49a B-VG:**
@@ -67,14 +67,16 @@ Keine belegten.
 
 ## Befunde
 
-* **Das Quorum von Art 50 Abs 4 Satz 2 ist eine Regel für drei Stellen (`genehmigungEuVertragsaenderung`, `quorum_art50_gleich`):** Art 23i Abs 1 Satz 2 und Abs 3 und 4 und Art 23j Abs 1 verweisen sinngemäß darauf; `EUBeschluesse.beschlussMitQuorum`, der Zweikammerbaustein `ParlamentOrganisation.quorumBeiderKammern` (Art 30a) und diese Definition sind gleich (bewiesen durch `rfl`). Jede Kammer ist notwendig (`eu_vertrag_braucht_beide`), die Grenzen sind beidseitig geprüft (`eu_vertrag_grenzen`).
-* **Genehmigungspflicht in drei Ausgängen (`genehmigung`):** Unionsverträge (Z 2) brauchen die Genehmigung immer; politische oder gesetzändernde Verträge (Z 1) nur ohne Art 16 Abs 1 (gesetzändernd) bzw. immer (politisch). Dass ein Vertrag weder unter Z 1 noch unter Z 2 fällt, ist „von Abs 1 nicht erfasst“, nicht „keine Genehmigung nötig“.
+* **Das Quorum von Art 50 Abs 4 Satz 2 hat eine einzige Definition, `EUBeschluesse.beschlussMitQuorum` (`genehmigungEuVertragsaenderung`, `quorum_art50_gleich`):** Art 23i Abs 1 Satz 2 und Abs 3 und 4 und Art 23j Abs 1 verweisen sinngemäß darauf; `genehmigungEuVertragsaenderung` und `ParlamentOrganisation.quorumBeiderKammern` (Art 30a) sind Abkürzungen mit Verweis darauf (bewiesen durch `rfl`). Die Klausel „unbeschadet des Art. 44 Abs. 3“ steht bei `unionsvertragAbschlussMoeglich` (`unionsvertrag_abschluss_faelle`). Jede Kammer ist notwendig (`eu_vertrag_braucht_beide`), die Grenzen sind beidseitig geprüft (`eu_vertrag_grenzen`).
+* **Genehmigungspflicht in drei Ausgängen (`genehmigung`):** Unionsverträge (Z 2) brauchen die Genehmigung immer und nach Art 50 Abs 4 die Zustimmung des Bundesrates (`bundesratZustimmungErforderlich`: `ja`, nicht `nein`); politische oder gesetzändernde Verträge (Z 1) nur ohne Art 16 Abs 1 (gesetzändernd) bzw. immer (politisch). Dass ein Vertrag weder unter Z 1 noch unter Z 2 fällt, ist „von Abs 1 nicht erfasst“, nicht „keine Genehmigung nötig“.
 * **Z 3 ist eine hinreichende Bedingung (`sprachgrundlageGenuegt`, `sprachgrundlage_nie_nein`):** „reicht es aus“ sagt nicht, dass eine andere Grundlage nicht genügt.
 * **Art 49a Abs 2 zählt sechs Änderungen auf, nennt aber keine Schranke für andere (`aenderungMoeglich`):** das Ergebnis für andere Änderungen ist `offen`; das B-VG selbst ist von der Wiederverlautbarung ausgenommen (`wiederverlautbarung_beispiele`).
-* **Der Nationalrat kann dem ESM-Vertreter die Zustimmung nur ermächtigen, nicht ersetzen (`vertreterDarf`, `muss_ablehnen_gdw_nicht_zustimmen`):** ohne Ermächtigung muss der Vertreter ablehnen; ein Dringlichkeitsfall ersetzt die Ermächtigung nicht, er erlaubt dem Minister nur, den Nationalrat zu befassen. Die Stellungnahme des Nationalrates nach Art 50c Abs 2 ist zu berücksichtigen, nicht zu befolgen (`stellungnahmeZuBeruecksichtigen`).
+* **Der Nationalrat kann dem ESM-Vertreter die Zustimmung nur ermächtigen, nicht ersetzen (`vertreterDarf`, `muss_ablehnen_gdw_nicht_zustimmen`):** ohne Ermächtigung muss der Vertreter ablehnen (`vertreterMussAblehnen`; mit Ermächtigung sagt der Satz nichts, `offen`); ob eine Ablehnung sonst zulässig ist, sagt Art 50b nicht (`offen`); ein Dringlichkeitsfall ersetzt die Ermächtigung nicht, er erlaubt dem Minister nur, den Nationalrat zu befassen. Die Stellungnahme des Nationalrates nach Art 50c Abs 2 ist zu berücksichtigen, nicht zu befolgen (`stellungnahmeZuBeruecksichtigen`).
 * **Bei Auflösung des Nationalrates durch den Bundespräsidenten tritt der ständige Unterausschuss an die Stelle des Nationalrates (Art 50d Abs 3 Satz 5, `ParlamentOrganisation.mitwirkungNachPeriodenende`);** die Zusammensetzung (Art 50d Abs 3 Satz 2) ist `ParlamentOrganisation.jedeParteiVertreten`.
 
 **Annahmen:** (1) Die Mitgliederzahl des Nationalrates ist 183 (NRWO), die des Bundesrates Parameter; mindestens eine Ja-Stimme ist Modellannahme. (2) Ob ein Staatsvertrag politisch ist oder gesetzändernden Inhalt hat und ob er Länderangelegenheiten regelt, sind Wertungen. (3) Die Ermächtigung nach Art 50b hat zwei Voraussetzungen (Vorschlag der Bundesregierung, Beschluss des Nationalrates); ihr Quorum steht nicht im B-VG (Art 31). (4) Der erste Geltungstag nach Art 49a Abs 3 ist der Tag nach der Kundmachung (wie Art 49 Abs 1).
+
+**Mutationstest** (`tools/mutiere.py`): 70 Mutanten, 67 gültig, alle getötet, keiner überlebt. Sätze ohne brechenden Mutanten: `geltungstag_beispiele` und `geltungstag_wie_art49` (`ersterGeltungstag` ruft nur `Datum.folgetag` auf; von Hand durch den Kundmachungstag ersetzt: getötet), `genehmigung_monoton` (Eigenschaftssatz; die Beispiele `genehmigung_beispiele` binden die Definition) und `genehmigung_einspruch_aufschiebend` (Folgerung aus `Bundesrat.einspruch_ist_nur_aufschiebend`, Mutationen des Bausteins liegen in `BVG/Bundesrat`). Definitionen ohne gültigen Mutanten: `ersterGeltungstag` (siehe oben) und `genehmigungsbeschlussAusgang` (nur der Aufruf `Bundesrat.ausgang`; die Mutante mit anderem Argument ist ungültig).
 
 ## Nicht modelliert
 
@@ -294,25 +296,36 @@ theorem vereinfachte_aenderung_grenzen :
 /-- Art 50 Abs 2 Z 2: Insoweit ein (politischer oder gesetzändernder) Staatsvertrag nach Abs 1 Z 1
     Angelegenheiten des selbständigen Wirkungsbereiches der Länder regelt, bedarf er der Zustimmung des
     Bundesrates. Abs 2 gilt nur für Staatsverträge nach Abs 1 Z 1; `regeltLaenderangelegenheiten` ist eine
-    Wertung (Länderzuständigkeit nach Art 15).
+    Wertung (Länderzuständigkeit nach Art 15). Für Staatsverträge über die Unionsgrundlagen verlangt Art 50
+    Abs 4 Satz 1 die Zustimmung des Bundesrates in jedem Fall (`ja`). Fällt ein Vertrag nicht (feststehend) unter
+    Z 1, sagt Abs 2 dazu nichts: Das Ergebnis ist dann höchstens `offen`, nie `ja`; hart `nein` ist es nur, wenn
+    keine Länderangelegenheiten geregelt werden.
     @key art50/abs2/satz1
     @key art50/abs2/z2 -/
 def bundesratZustimmungErforderlich (v : Staatsvertrag) (regeltLaenderangelegenheiten : Wertung) : Wertung :=
-  Wertung.und (z1Erfasst v) regeltLaenderangelegenheiten
+  if v.aendertUnionsgrundlagen then .ja
+  else Wertung.und (Wertung.oder (z1Erfasst v) .offen) regeltLaenderangelegenheiten
 
 /-- **Satz (Monotonie).** -/
 theorem bundesratZustimmung_monoton (v : Staatsvertrag) :
     Monoton (fun w : Wertung => bundesratZustimmungErforderlich v w) := by
   intro w w' h
-  exact Wertung.und_mono (Wertung.verfeinert_refl _) h
+  unfold bundesratZustimmungErforderlich
+  split
+  · exact Wertung.verfeinert_refl _
+  · exact Wertung.und_mono (Wertung.verfeinert_refl _) h
 
-/-- Ein Vertrag nach Z 2 (Unionsgrundlagen) ohne Z 1 fällt nicht unter Abs 2; ist Z 1 erfüllt, entscheidet
-    die Länderzuständigkeit. -/
+/-- Ein Vertrag über die Unionsgrundlagen braucht nach Art 50 Abs 4 die Zustimmung des Bundesrates, auch ohne
+    Z 1 und ohne Länderangelegenheiten; sonst entscheidet bei erfülltem Z 1 die Länderzuständigkeit; ohne
+    feststehendes Z 1 bleibt es höchstens offen. -/
 theorem bundesratZustimmung_beispiele :
     bundesratZustimmungErforderlich ⟨.ja, .nein, false, false⟩ .ja = .ja ∧
     bundesratZustimmungErforderlich ⟨.ja, .nein, false, false⟩ .nein = .nein ∧
     bundesratZustimmungErforderlich ⟨.ja, .nein, false, false⟩ .offen = .offen ∧
-    bundesratZustimmungErforderlich ⟨.nein, .nein, false, true⟩ .ja = .nein := by
+    bundesratZustimmungErforderlich ⟨.nein, .nein, false, true⟩ .ja = .ja ∧
+    bundesratZustimmungErforderlich ⟨.nein, .nein, false, true⟩ .nein = .ja ∧
+    bundesratZustimmungErforderlich ⟨.nein, .nein, false, false⟩ .ja = .offen ∧
+    bundesratZustimmungErforderlich ⟨.nein, .nein, false, false⟩ .nein = .nein := by
   decide
 
 /-- Art 50 Abs 2 Z 3: Ist ein Staatsvertrag in mehr als zwei Sprachen authentisch festgelegt, reicht es aus,
@@ -351,6 +364,8 @@ theorem sprachgrundlage_beispiele :
     sprachgrundlageGenuegt 3 false 1 false true = .offen ∧
     sprachgrundlageGenuegt 3 true 2 true false = .ja ∧
     sprachgrundlageGenuegt 3 true 2 false true = .offen ∧
+    sprachgrundlageGenuegt 3 true 1 true false = .offen ∧
+    sprachgrundlageGenuegt 2 true 2 true true = .offen ∧
     sprachgrundlageGenuegt 2 false 2 false true = .offen := by
   decide
 
@@ -372,12 +387,45 @@ theorem genehmigung_einspruch_aufschiebend (h : Bundesrat.Haltung) (a : Nat)
     der Anwesenheit von mindestens der Hälfte der Mitglieder und einer Mehrheit von zwei Dritteln der
     abgegebenen Stimmen. Das ist die Quorumsfunktion `EUBeschluesse.beschlussMitQuorum` (aus
     `Verfassungsgesetz.beschlossen` und `Bundesrat.zustimmungErteilt`), hier als Regel des Art 50 Abs 4
-    benannt; `nr` und `br` sind (anwesend, ja, nein), `none`: nicht abgestimmt; `m` ist die Mitgliederzahl
-    des Bundesrates.
-    @key art50/abs4/satz1
+    benannt (Abkürzung, kein eigener Rumpf); `nr` und `br` sind (anwesend, ja, nein), `none`: nicht
+    abgestimmt; `m` ist die Mitgliederzahl des Bundesrates. Die Volksabstimmung nach Art 44 Abs 3 steht bei
+    `unionsvertragAbschlussMoeglich`.
     @key art50/abs4/satz2 -/
-def genehmigungEuVertragsaenderung (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool :=
+abbrev genehmigungEuVertragsaenderung (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool :=
   EUBeschluesse.beschlussMitQuorum m nr br
+
+/-- Art 50 Abs 4 Satz 1: Staatsverträge nach Abs 1 Z 2 dürfen unbeschadet des Art 44 Abs 3 nur mit
+    Genehmigung des Nationalrates und mit Zustimmung des Bundesrates abgeschlossen werden (Quorum:
+    `genehmigungEuVertragsaenderung`). Unbeschadet des Art 44 Abs 3 heißt: Ändert der Vertrag die
+    Bundesverfassung als Gesamtänderung oder auf Verlangen eines Drittels als Teiländerung, braucht es
+    zusätzlich die Volksabstimmung (`Gesetzgebung.volksabstimmungErforderlich`; nur Art 44 Abs 3 wird
+    gelesen, ein Beschluss nach Art 43 zählt nicht) und deren Ergebnis (`Gesetzgebung.angenommen`). Ohne
+    Quorum `nein`; ist eine erforderliche Volksabstimmung noch nicht durchgeführt, `offen`.
+    @key art50/abs4/satz1 -/
+def unionsvertragAbschlussMoeglich (m : Nat) (nr br : Option (Nat × Nat × Nat)) (volk : Gesetzgebung.Volk) : Wertung :=
+  if genehmigungEuVertragsaenderung m nr br then
+    (if decide (volk.aenderung ≠ .keine) &&
+        Gesetzgebung.volksabstimmungErforderlich m { volk with nationalratBeschliesst := false } then
+      (match Gesetzgebung.angenommen volk with
+       | none => .offen
+       | some true => .ja
+       | some false => .nein)
+    else .ja)
+  else .nein
+
+/-- Alle Ausgänge bei 50 Bundesratsmitgliedern und genügendem Quorum: Eine Gesamtänderung braucht die
+    Volksabstimmung (noch nicht durchgeführt `offen`, angenommen `ja`, abgelehnt `nein`); eine Teiländerung
+    ohne Verlangen und ein Vertrag ohne Verfassungsänderung nicht; ohne Quorum ist es `nein`. -/
+theorem unionsvertrag_abschluss_faelle :
+    unionsvertragAbschlussMoeglich 50 (some (92, 62, 30)) (some (25, 20, 5)) { aenderung := .gesamt } = .offen ∧
+    unionsvertragAbschlussMoeglich 50 (some (92, 62, 30)) (some (25, 20, 5))
+      { aenderung := .gesamt, ergebnis := some (10, 5) } = .ja ∧
+    unionsvertragAbschlussMoeglich 50 (some (92, 62, 30)) (some (25, 20, 5))
+      { aenderung := .gesamt, ergebnis := some (5, 10) } = .nein ∧
+    unionsvertragAbschlussMoeglich 50 (some (92, 62, 30)) (some (25, 20, 5)) { aenderung := .teil } = .ja ∧
+    unionsvertragAbschlussMoeglich 50 (some (92, 62, 30)) (some (25, 20, 5)) { } = .ja ∧
+    unionsvertragAbschlussMoeglich 50 (some (91, 91, 0)) (some (25, 20, 5)) { } = .nein := by
+  decide
 
 /-- Das Quorum des Art 50 Abs 4 Satz 2 ist `EUBeschluesse.beschlussMitQuorum` und der allgemeine
     Zweikammerbaustein `ParlamentOrganisation.quorumBeiderKammern` (Art 30a): eine Regel. -/
@@ -428,8 +476,9 @@ inductive Abstimmung where
 
 /-- Art 50b: Ein österreichischer Vertreter im Europäischen Stabilitätsmechanismus darf den drei genannten
     Beschlüssen nur zustimmen oder sich bei der Beschlussfassung enthalten, wenn ihn der Nationalrat auf Grund
-    eines Vorschlages der Bundesregierung dazu ermächtigt hat (`ermaechtigt`: beides liegt vor). Ablehnen
-    darf er immer. Für einen sonstigen Beschluss sagt Art 50b nichts (`offen`).
+    eines Vorschlages der Bundesregierung dazu ermächtigt hat (`ermaechtigt`: beides liegt vor). Ob eine Ablehnung zulässig ist, sagt Art 50b über die Pflicht ohne
+    Ermächtigung (`vertreterMussAblehnen`) hinaus nicht (`offen`). Für einen sonstigen Beschluss sagt Art 50b
+    nichts (`offen`).
     @key art50b/t1/satz1
     @key art50b/z1
     @key art50b/z2
@@ -439,7 +488,7 @@ def vertreterDarf (b : EsmBeschluss) (a : Abstimmung) (ermaechtigt : Bool) : Wer
   match b with
   | .sonstiger => .offen
   | _ => match a with
-    | .ablehnen => .ja
+    | .ablehnen => .offen
     | _ => Wertung.ofBool ermaechtigt
 
 /-- Ermächtigung durch den Nationalrat auf Vorschlag der Bundesregierung: beides ist nötig. -/
@@ -452,18 +501,18 @@ def ermaechtigtDurchNationalrat (vorschlagDerBundesregierung beschlussDesNationa
 def vertreterMussAblehnen (b : EsmBeschluss) (ermaechtigt : Bool) : Wertung :=
   match b with
   | .sonstiger => .offen
-  | _ => Wertung.ofBool (!ermaechtigt)
+  | _ => if ermaechtigt then .offen else .ja
 
-/-- Ohne Ermächtigung bleibt nur die Ablehnung; mit ihr ist alles erlaubt; die Pflicht zur Ablehnung gilt
+/-- Ohne Ermächtigung ist Zustimmung und Enthaltung verboten; mit ihr sind sie erlaubt; mit ihr ist alles erlaubt; die Pflicht zur Ablehnung gilt
     genau ohne Ermächtigung; für sonstige Beschlüsse ist es offen. -/
 theorem vertreter_beispiele :
     vertreterDarf .stabilitaetshilfe .zustimmen false = .nein ∧
     vertreterDarf .stammkapital .enthalten false = .nein ∧
-    vertreterDarf .finanzhilfeinstrumente .ablehnen false = .ja ∧
+    vertreterDarf .finanzhilfeinstrumente .ablehnen false = .offen ∧
     vertreterDarf .stabilitaetshilfe .zustimmen true = .ja ∧
     vertreterDarf .sonstiger .zustimmen false = .offen ∧
     vertreterMussAblehnen .stabilitaetshilfe false = .ja ∧
-    vertreterMussAblehnen .stabilitaetshilfe true = .nein ∧
+    vertreterMussAblehnen .stabilitaetshilfe true = .offen ∧
     vertreterMussAblehnen .sonstiger false = .offen := by
   decide
 
@@ -498,17 +547,6 @@ theorem stellungnahme_beispiele :
     stellungnahmeZuBeruecksichtigen true = .ja ∧ stellungnahmeZuBeruecksichtigen false = .offen ∧
     gruendeMitzuteilen true false = true ∧ gruendeMitzuteilen true true = false ∧
     gruendeMitzuteilen false false = false := by
-  decide
-
-/-- Die deutsche Sprachfassung zählt: Bei mehr als zwei authentischen Sprachen mit deutscher authentischer
-    Fassung genügt es, wenn Deutsch zugrunde liegt und mindestens zwei authentische Sprachen zugrunde
-    liegen; bei nur einer zugrunde liegenden Sprache bleibt es offen. -/
-theorem sprachgrundlage_grenzen :
-    sprachgrundlageGenuegt 3 true 2 true false = .ja ∧
-    sprachgrundlageGenuegt 3 true 1 true false = .offen ∧
-    sprachgrundlageGenuegt 3 false 2 false true = .ja ∧
-    sprachgrundlageGenuegt 3 false 1 false true = .offen ∧
-    sprachgrundlageGenuegt 2 true 2 true true = .offen := by
   decide
 
 end AustrianLawLean.BVG.Staatsvertraege

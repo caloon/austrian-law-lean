@@ -95,7 +95,9 @@ Keine belegten.
 * **Die Zustimmung des Finanzministers nach Art 51c Abs 2 Satz 3 hängt an mehreren Voraussetzungen zugleich (`zustimmungMoeglich`):** unvorhergesehenes Erfordernis, Bedeckung und eingehaltene Obergrenzen; die Ermächtigung nach Z 2 kann nie auf Dienststellenleiter übertragen werden (`uebertragbar_beispiele`).
 * **Bei Auflösung des Nationalrates durch den Bundespräsidenten wirkt der ständige Unterausschuss mit (Art 51d Abs 1 Satz 2):** der Baustein steht in `ParlamentOrganisation.mitwirkungNachPeriodenende`.
 
-**Annahmen:** (1) Beträge in Cent, Fristen in Kalendertagen bzw. Monaten mit der Klemmregel von `Datum.plusMonate`; der letzte Tag der Frist zählt noch dazu. (2) „vT“ ist vom Tausend (Promille), „vH“ vom Hundert. (3) Wertungen (Gefahr im Verzug, unvorhersehbar und unabweisbar, Verteidigungsfall, unvorhergesehenes Erfordernis, Anlass einer Bindung) sind Eingaben. (4) Die Mitwirkung des Budgetausschusses (Art 51d Abs 1 Satz 1) ist Zuständigkeitszuweisung, nicht modelliert.
+**Annahmen:** (1) Beträge in Cent, Fristen in Kalendertagen bzw. Monaten mit der Klemmregel von `Datum.plusMonate`; der letzte Tag der Frist zählt noch dazu. (2) „vT“ ist vom Tausend (Promille), „vH“ vom Hundert. (3) Wertungen (Gefahr im Verzug, unvorhersehbar und unabweisbar, Verteidigungsfall, unvorhergesehenes Erfordernis, Anlass einer Bindung) sind Eingaben. (4) Die Mitwirkung des Budgetausschusses (Art 51d Abs 1 Satz 1) ist Zuständigkeitszuweisung, nicht modelliert. (5) Art 51 Abs 3 Satz 1: „zehn Wochen vor Beginn“ ist als 70. Tag vor dem Beginn gelesen, der noch zählt (Lesart A); Alternative ist der 71. Tag (Lesart B, `vorlageSpaetestensLesartB`, `lesarten_unterschied`). (6) Art 51 Abs 4 Satz 1: Die zweite Hälfte des folgenden Finanzjahres beginnt an einem Tag, den der Aufrufer angibt (`beginnZweiteHaelfte`); das B-VG nennt den Beginn des Finanzjahres nicht. (7) Art 51c Abs 3: „vierteljährlich“ nennt keine Frist; Lesart A (drei Monate nach dem letzten Bericht) ergibt `ja`, danach bleibt es `offen`, weil auch eine Frist je Kalendervierteljahr denkbar ist (Lesart B).
+
+**Mutationstest** (`tools/mutiere.py`): 149 Mutanten, 144 gültig, 140 getötet, 4 überlebt. Alle vier Überlebenden vertauschen die Argumente von `Wertung.und` (`zusatzmittelBeiGefahr`, `zusatzmittelImVerteidigungsfall`, `rangfolgeEingehalten`, `uebertragbar`); `Wertung.und` ist die Kleene-Konjunktion und vertauschbar, die Mutanten sind gleichwertig. Sätze ohne brechenden Mutanten: `verhandlung_grenze`, `rahmenvorlage_grenze`, `obergrenze_beispiele` (die Definitionen `inVerhandlungGenommen`, `rahmenVorlageRechtzeitig`, `geltendeObergrenze` haben keine mutierbare Stelle; von Hand `le` gegen `lt` bzw. `getD` gegen die letzte Obergrenze: von den drei Sätzen getötet). Definitionen ohne gültigen Mutanten: `vorlageSpaetestens`, `vorlageRechtzeitig` (von Hand `le` gegen `lt`: von `vorlage_grenze` getötet), `inVerhandlungGenommen`, `rahmenVorlageRechtzeitig`, `geltendeObergrenze` (siehe oben).
 
 ## Nicht modelliert
 
@@ -117,10 +119,8 @@ Keine belegten.
 * @nicht-modelliert art51/abs9/z12: Gegenstand des Regelungsauftrags an den Bundesgesetzgeber (das Controlling); der Inhalt steht im Haushaltsrecht, nicht im B-VG
 * @nicht-modelliert art51/abs9/z13: Gegenstand des Regelungsauftrags an den Bundesgesetzgeber (Mitwirkung des Rechnungshofes an der Ordnung des Rechnungswesens); der Inhalt steht im Haushaltsrecht, nicht im B-VG
 * @nicht-modelliert art51a/abs2: Befugnis des Nationalrates, den später vorgelegten Entwurf der Regierung seinen Beratungen zugrunde zu legen (Ermessen ohne Zahl, Frist oder Voraussetzung)
-* @nicht-modelliert art51b/abs1: Pflicht des Bundesministers für Finanzen zur Rangordnung der Zahlungen (fällige Verpflichtungen zuerst, nach Maßgabe der Bedeckbarkeit); Organisationsnorm ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art51b/abs3: Informationspflicht des Bundesministers für Finanzen „regelmäßig“ ohne Zahl oder Frist
 * @nicht-modelliert art51d/abs1/satz1: Zuweisung der Mitwirkung an der Haushaltsführung an den Budgetausschuss (Zuständigkeitszuweisung ohne Zahl, Frist oder Ausnahme)
-* @nicht-modelliert art51d/abs1/satz3: Einberufung des Ausschusses auch außerhalb der Tagungen, wenn sich die Notwendigkeit ergibt: hängt allein an der Wertung Notwendigkeit, ohne Zahl, Frist oder Ausnahme
 * @nicht-modelliert art51d/abs1/satz4: Verweis auf das Geschäftsordnungsgesetz für nähere Bestimmungen; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art51d/abs2: Verweis auf besondere bundesgesetzliche Vorschriften für weitere Berichte; der Inhalt steht nicht im B-VG
 
@@ -147,9 +147,23 @@ def tageVor (d : Datum) (n : Nat) : Datum := Datum.ofTag (d.toTag - n)
     @key art51/abs3/satz1 -/
 def vorlageSpaetestens (beginn : Datum) : Datum := tageVor beginn vorlagefristTage
 
-/-- Art 51 Abs 3 Satz 1: Ist die Vorlage rechtzeitig? Der 70. Tag vor dem Beginn zählt noch dazu.
+/-- Art 51 Abs 3 Satz 1: Ist die Vorlage rechtzeitig? Der 70. Tag vor dem Beginn zählt noch dazu (Lesart A,
+    Annahme). Lesart B bezieht „vor Beginn“ auf den Beginn des Tages und lässt nur 71 Tage zu
+    (`vorlageSpaetestensLesartB`); die beiden Lesarten unterscheiden sich um genau einen Tag
+    (`lesarten_unterschied`). Das Modell folgt der Lesart A; Lesart B ist die Alternative.
     @key art51/abs3/satz1 -/
 def vorlageRechtzeitig (beginn vorlage : Datum) : Bool := vorlage.le (vorlageSpaetestens beginn)
+
+/-- Alternative Lesart zu `vorlageRechtzeitig`: Die Frist von zehn Wochen endet vor dem Beginn des 70. Tages
+    vor dem Finanzjahr, also am 71. Tag davor. -/
+def vorlageSpaetestensLesartB (beginn : Datum) : Datum := tageVor beginn (vorlagefristTage + 1)
+
+/-- Die Lesarten unterscheiden sich um einen Tag: Für ein Finanzjahr ab 1. 1. 2027 ist der letzte Tag nach
+    Lesart A der 23. 10. 2026, nach Lesart B der 22. 10. 2026. -/
+theorem lesarten_unterschied :
+    vorlageSpaetestens ⟨2027, 1, 1⟩ = ⟨2026, 10, 23⟩ ∧
+    vorlageSpaetestensLesartB ⟨2027, 1, 1⟩ = ⟨2026, 10, 22⟩ := by
+  decide +kernel
 
 /-- Grenzfälle beidseitig für ein Finanzjahr ab 1. 1. 2027: Die Vorlage am 23. 10. 2026 (70. Tag
     davor) ist rechtzeitig, am 24. 10. 2026 nicht. -/
@@ -160,14 +174,32 @@ theorem vorlage_grenze :
   decide +kernel
 
 /-- Art 51 Abs 4 Satz 1: Wird ausnahmsweise ein Bundesfinanzgesetz für zwei Finanzjahre beschlossen, ist der
-    Entwurf eines Änderungsgesetzes spätestens zehn Wochen vor Beginn des nächstfolgenden Finanzjahres
-    vorzulegen (und zwar in der zweiten Hälfte des folgenden Finanzjahres): dieselbe Frist.
+    Entwurf eines Änderungsgesetzes in der zweiten Hälfte des folgenden Finanzjahres und bis spätestens zehn
+    Wochen vor Beginn des nächstfolgenden Finanzjahres vorzulegen. Beide Grenzen zählen noch dazu: der erste
+    Tag der zweiten Hälfte (`beginnZweiteHaelfte`; der Beginn des Finanzjahres steht nicht im B-VG) und der
+    70. Tag vor dem Beginn des nächstfolgenden Finanzjahres. Eine Vorlage vor der zweiten Hälfte ist nicht
+    rechtzeitig.
     @key art51/abs4/satz1 -/
-def aenderungsentwurfRechtzeitig (beginnNaechstfolgendesJahr vorlage : Datum) : Bool :=
-  vorlage.le (tageVor beginnNaechstfolgendesJahr vorlagefristTage)
+def aenderungsentwurfRechtzeitig (beginnZweiteHaelfte beginnNaechstfolgendesJahr vorlage : Datum) : Bool :=
+  beginnZweiteHaelfte.le vorlage && vorlage.le (tageVor beginnNaechstfolgendesJahr vorlagefristTage)
 
-/-- Die Fristen des Abs 3 und 4 sind dieselben. -/
-theorem fristen_gleich (b v : Datum) : aenderungsentwurfRechtzeitig b v = vorlageRechtzeitig b v := rfl
+/-- Die Obergrenze der Frist des Abs 4 ist die des Abs 3; die Untergrenze kommt dazu. -/
+theorem aenderung_obergrenze_wie_abs3 (h b v : Datum) :
+    aenderungsentwurfRechtzeitig h b v = true → vorlageRechtzeitig b v = true := by
+  intro hv
+  simp only [aenderungsentwurfRechtzeitig, vorlageRechtzeitig, vorlageSpaetestens, Bool.and_eq_true] at *
+  exact hv.2
+
+/-- Grenzfälle beidseitig für ein Bundesfinanzgesetz für 2027 und 2028 (zweite Hälfte ab 1. 7. 2027,
+    nächstfolgendes Finanzjahr ab 1. 1. 2028): Vorlage im März 2027 und am 30. 6. 2027 ist zu früh, am
+    1. 7. 2027 und am 23. 10. 2027 (70. Tag davor) rechtzeitig, am 24. 10. 2027 zu spät. -/
+theorem aenderungsentwurf_grenzen :
+    aenderungsentwurfRechtzeitig ⟨2027, 7, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 3, 15⟩ = false ∧
+    aenderungsentwurfRechtzeitig ⟨2027, 7, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 6, 30⟩ = false ∧
+    aenderungsentwurfRechtzeitig ⟨2027, 7, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 7, 1⟩ = true ∧
+    aenderungsentwurfRechtzeitig ⟨2027, 7, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 10, 23⟩ = true ∧
+    aenderungsentwurfRechtzeitig ⟨2027, 7, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 10, 24⟩ = false := by
+  decide +kernel
 
 /-- Art 51 Abs 4 Satz 2: Die Änderungen haben sich jedenfalls auf das nächstfolgende Finanzjahr zu
     beziehen: Dieses muss unter den betroffenen Finanzjahren sein (weitere sind nicht ausgeschlossen).
@@ -194,17 +226,33 @@ theorem verhandlung_grenze :
     inVerhandlungGenommen ⟨2027, 12, 31⟩ ⟨2028, 1, 1⟩ = false := by
   decide
 
-/-- Art 51 Abs 2 Satz 2 und 3: Die Obergrenzen gelten für das folgende Finanzjahr und die drei
-    nächstfolgenden (vier Finanzjahre), auf der Ebene von Rubriken und für weitere Untergliederungen.
-    @key art51/abs2/satz2
+/-- Art 51 Abs 2 Satz 3: Für weitere Untergliederungen sind Obergrenzen für das folgende Finanzjahr und die
+    drei nächstfolgenden vorzusehen (vier Finanzjahre).
     @key art51/abs2/satz3 -/
 def rahmenJahre (folgendesJahr : Nat) : List Nat :=
   [folgendesJahr, folgendesJahr + 1, folgendesJahr + 2, folgendesJahr + 3]
 
 /-- Der Rahmen umfasst genau vier Jahre, das folgende und die drei nächstfolgenden. -/
 theorem rahmen_vier_jahre (j : Nat) :
-    (rahmenJahre j).length = 4 ∧ j ∈ rahmenJahre j ∧ j + 3 ∈ rahmenJahre j ∧ j + 4 ∉ rahmenJahre j := by
+    rahmenJahre j = [j, j + 1, j + 2, j + 3] ∧ (rahmenJahre j).length = 4 ∧ j + 4 ∉ rahmenJahre j := by
   simp [rahmenJahre]
+
+/-- Art 51 Abs 2 Satz 2: Das Bundesfinanzrahmengesetz hat für das folgende Finanzjahr und die drei nächstfolgenden
+    Obergrenzen auf der Ebene von Rubriken (`rubrikenEbene`) sowie die Grundzüge des Personalplanes
+    (`personalplanGrundzuege`) zu enthalten. Die Ausnahmen der Mittelverwendungen stehen bei
+    `rubrikEingehalten`.
+    @key art51/abs2/satz2 -/
+def rahmengesetzEnthaelt (obergrenzenJahre : List Nat) (folgendesJahr : Nat) (rubrikenEbene personalplanGrundzuege : Bool) :
+    Bool :=
+  obergrenzenJahre == rahmenJahre folgendesJahr && rubrikenEbene && personalplanGrundzuege
+
+/-- Grenzfälle: Es genügt weder, ein Jahr auszulassen, noch die Grundzüge des Personalplanes. -/
+theorem rahmengesetz_inhalt :
+    rahmengesetzEnthaelt [2027, 2028, 2029, 2030] 2027 true true = true ∧
+    rahmengesetzEnthaelt [2027, 2028, 2029] 2027 true true = false ∧
+    rahmengesetzEnthaelt [2027, 2028, 2029, 2030] 2027 false true = false ∧
+    rahmengesetzEnthaelt [2027, 2028, 2029, 2030] 2027 true false = false := by
+  decide
 
 /-- Art 51 Abs 2 Satz 1: Die Bundesregierung hat den Entwurf eines Bundesfinanzrahmengesetzes jährlich
     spätestens bis zu einem in einem Bundesgesetz festgesetzten Zeitpunkt (`stichtag`, steht nicht im
@@ -236,31 +284,53 @@ theorem anlagen_monoton (v p : Bool) : Monoton (fun w : Wertung => anlagenVollst
   intro w w' h
   exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h)
 
+/-- Art 51 Abs 1 zweiter Halbsatz: Den Beratungen ist der jeweilige Entwurf der Bundesregierung zugrunde zu
+    legen. Hat die Bundesregierung vorgelegt, ist es dieser Entwurf (`ja`). Wurde zuvor ein Antrag der
+    Mitglieder eingebracht (Art 51a Abs 1), gilt das nur, wenn der Nationalrat beschlossen hat, den Entwurf
+    der Bundesregierung zugrunde zu legen (Art 51a Abs 2); sonst bleibt es `offen`. Ohne Vorlage der
+    Bundesregierung sagt der Satz nichts (`offen`).
+    @key art51/abs1 -/
+def regierungsentwurfIstGrundlage (regierungVorgelegt antragVorher beschlussZugrundeLegen : Bool) : Wertung :=
+  if regierungVorgelegt then
+    (if antragVorher && !beschlussZugrundeLegen then .offen else .ja)
+  else .offen
+
+/-- Alle Fälle. -/
+theorem grundlage_beispiele :
+    regierungsentwurfIstGrundlage true false false = .ja ∧
+    regierungsentwurfIstGrundlage true true true = .ja ∧
+    regierungsentwurfIstGrundlage true true false = .offen ∧
+    regierungsentwurfIstGrundlage false false false = .offen := by
+  decide
+
 /-! ## Obergrenzen und Haushaltsführung (Art 51 Abs 6 bis 7) -/
 
 /-- Art 51 Abs 1 und Abs 6 Z 1: Die Obergrenzen der Rubriken des Bundesfinanzrahmengesetzes dürfen weder
     überschritten werden noch darf zu einer solchen Überschreitung ermächtigt werden (`obergrenze` und
     `mittelverwendung` in Cent; das Bundesfinanzgesetz bewegt sich innerhalb der Grenzen des
-    Rahmengesetzes).
-    @key art51/abs1
+    Rahmengesetzes). Die Mittelverwendungen für die Rückzahlung von Finanzschulden, zur vorübergehenden
+    Kassenstärkung und infolge eines Kapitalaustausches bei Währungstauschverträgen sind von den
+    Obergrenzen ausgenommen (Art 51 Abs 2 Satz 2); ihr Betrag (`ausgenommen`) zählt nicht mit.
+    @key art51/abs2/satz2
     @key art51/abs6/satz1
     @key art51/abs6/z1 -/
-def rubrikEingehalten (obergrenze mittelverwendung : Nat) (ermaechtigtZurUeberschreitung : Bool) : Bool :=
-  decide (mittelverwendung ≤ obergrenze) && !ermaechtigtZurUeberschreitung
+def rubrikEingehalten (obergrenze mittelverwendung ausgenommen : Nat) (ermaechtigtZurUeberschreitung : Bool) : Bool :=
+  decide (mittelverwendung ≤ obergrenze + ausgenommen) && !ermaechtigtZurUeberschreitung
 
 /-- Grenzfälle beidseitig: Genau die Obergrenze ist erlaubt, ein Cent mehr nicht; die Ermächtigung zur
-    Überschreitung verletzt die Regel auch dann, wenn nichts überschritten wird. -/
+    Überschreitung verletzt die Regel auch dann, wenn nichts überschritten wird; ausgenommene Mittelverwendungen
+    zählen nicht mit. -/
 theorem rubrik_grenze :
-    rubrikEingehalten 1000 1000 false = true ∧ rubrikEingehalten 1000 1001 false = false ∧
-    rubrikEingehalten 1000 500 true = false := by
+    rubrikEingehalten 1000 1000 0 false = true ∧ rubrikEingehalten 1000 1001 0 false = false ∧
+    rubrikEingehalten 1000 500 0 true = false ∧
+    rubrikEingehalten 1000 1300 300 false = true ∧ rubrikEingehalten 1000 1301 300 false = false := by
   decide
 
-/-- Art 51 Abs 6 Z 2 (und Schlussteil): Die Obergrenzen der Untergliederungen für das folgende Finanzjahr
+/-- Art 51 Abs 6 Z 2: Die Obergrenzen der Untergliederungen für das folgende Finanzjahr
     dürfen nicht überschritten werden und es darf nicht zu einer Überschreitung ermächtigt werden, es sei
     denn, ein Bundesgesetz nach Abs 9 sieht vor, dass sie mit Zustimmung des Bundesministers für Finanzen
     überschritten werden dürfen (`ueberschreitungMitZustimmungVorgesehen`); dann hängt es an der Zustimmung.
-    @key art51/abs6/z2
-    @key art51/abs6/s1 -/
+    @key art51/abs6/z2 -/
 def untergliederungEingehalten (obergrenze mittelverwendung : Nat) (ermaechtigtZurUeberschreitung : Bool)
     (ueberschreitungMitZustimmungVorgesehen zustimmungDesFinanzministers : Bool) : Bool :=
   if decide (mittelverwendung ≤ obergrenze) then !ermaechtigtZurUeberschreitung || ueberschreitungMitZustimmungVorgesehen
@@ -274,6 +344,18 @@ theorem untergliederung_grenzen :
     untergliederungEingehalten 1000 1001 false true true = true ∧
     untergliederungEingehalten 1000 1000 false false false = true ∧
     untergliederungEingehalten 1000 900 true false false = false := by
+  decide
+
+/-- Art 51 Abs 6 Schlussteil: Wird ausnahmsweise ein Bundesfinanzgesetz für das folgende und das
+    nächstfolgende Finanzjahr beschlossen, gelten die Obergrenzen der Z 2 (Abs 2 letzter Satz) für beide
+    Finanzjahre; sonst nur für das folgende.
+    @key art51/abs6/s1 -/
+def untergliederungJahre (zweiJahresgesetz : Bool) (folgendesJahr : Nat) : List Nat :=
+  if zweiJahresgesetz then [folgendesJahr, folgendesJahr + 1] else [folgendesJahr]
+
+/-- Beide Ausgänge. -/
+theorem untergliederung_jahre_beispiele :
+    untergliederungJahre true 2027 = [2027, 2028] ∧ untergliederungJahre false 2027 = [2027] := by
   decide
 
 /-- Einvernehmen mit dem Budgetausschuss des Nationalrates. -/
@@ -425,6 +507,23 @@ theorem schulden_grenzen :
 
 /-! ## Steuerung des Haushalts (Art 51b und 51c) -/
 
+/-- Art 51b Abs 1: Der Bundesminister für Finanzen hat dafür zu sorgen, dass bei der Haushaltsführung zuerst die
+    fälligen Verpflichtungen abgedeckt und sodann die übrigen Mittelverwendungen getätigt werden, diese
+    jedoch nur nach Maßgabe der Bedeckbarkeit und unter Beachtung der Grundsätze des Art 51 Abs 8
+    (`bedeckbar` und `grundsaetze` sind Wertungen). Werden übrige Mittelverwendungen getätigt, bevor die
+    fälligen Verpflichtungen abgedeckt sind, ist die Regel feststehend verletzt.
+    @key art51b/abs1 -/
+def rangfolgeEingehalten (faelligeAbgedeckt uebrigeGetaetigt : Bool) (bedeckbar grundsaetze : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (!uebrigeGetaetigt || faelligeAbgedeckt))
+    (if uebrigeGetaetigt then Wertung.und bedeckbar grundsaetze else .ja)
+
+/-- Grenzfälle: Übrige Mittel vor den fälligen Verpflichtungen sind `nein` auch bei offenen Wertungen. -/
+theorem rangfolge_beispiele :
+    rangfolgeEingehalten true true .ja .ja = .ja ∧ rangfolgeEingehalten true true .offen .ja = .offen ∧
+    rangfolgeEingehalten false true .offen .offen = .nein ∧ rangfolgeEingehalten false false .offen .offen = .ja ∧
+    rangfolgeEingehalten true true .nein .ja = .nein := by
+  decide
+
 /-- Art 51b Abs 2 Satz 1: Der Bundesminister für Finanzen kann einen bestimmten Anteil der Mittelverwendung
     binden, wenn es die Entwicklung des Bundeshaushaltes erfordert oder sich eine wesentliche Änderung der
     gesamtwirtschaftlichen Entwicklung abzeichnet (`anlass`, Wertung), mit Zustimmung der Bundesregierung oder
@@ -544,27 +643,21 @@ theorem uebertragbar_beispiele :
     uebertragbar .anderer true .ja = .offen := by decide
 
 /-- Art 51c Abs 3: Der Bundesminister für Finanzen hat dem Budgetausschuss über die nach Abs 2 getroffenen
-    Maßnahmen vierteljährlich zu berichten (drei Monate nach dem letzten Bericht, mit Klemmregel; der letzte
-    Tag zählt noch dazu).
+    Maßnahmen vierteljährlich zu berichten. Der Text nennt keine Frist. Lesart A (Annahme): spätestens drei
+    Monate nach dem letzten Bericht (Klemmregel, der letzte Tag zählt noch dazu): dann `ja`. Danach bleibt es
+    `offen`, denn nach Lesart B (je Kalendervierteljahr) kann ein späterer Bericht trotzdem genügen.
     @key art51c/abs3 -/
-def vierteljahresberichtRechtzeitig (letzterBericht bericht : Datum) : Bool :=
-  bericht.le (letzterBericht.plusMonate 3)
+def vierteljahresberichtRechtzeitig (letzterBericht bericht : Datum) : Wertung :=
+  if bericht.le (letzterBericht.plusMonate 3) then .ja else .offen
 
-/-- Grenzfälle: Nach dem Bericht vom 15. 1. 2026 ist der 15. 4. 2026 rechtzeitig, der 16. 4. nicht. -/
+/-- Grenzfälle: Nach dem Bericht vom 15. 1. 2026 ist der 15. 4. 2026 rechtzeitig, am 16. 4. ist es offen. -/
 theorem vierteljahresbericht_grenzen :
-    vierteljahresberichtRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true ∧
-    vierteljahresberichtRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by
+    vierteljahresberichtRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja ∧
+    vierteljahresberichtRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .offen := by
   decide +kernel
 
-/-- Der Rahmen ist genau die Liste der vier Jahre. -/
-theorem rahmenJahre_genau (j : Nat) : rahmenJahre j = [j, j + 1, j + 2, j + 3] := rfl
-
-/-- Das Vertauschen der Argumente der Kleene-Und-Verknüpfung ändert nichts. -/
-theorem und_vertauschbar (a b : Wertung) : Wertung.und a b = Wertung.und b a := by
-  cases a <;> cases b <;> rfl
-
-/-- Z 2 verlangt alle Voraussetzungen zugleich: Jede einzelne offene oder verneinte Voraussetzung schlägt
-    durch, auch wenn die anderen erfüllt sind. -/
+/-- Art 51 Abs 7 Z 2 Satz 1 verlangt alle Voraussetzungen zugleich: Jede einzelne offene oder verneinte
+    Voraussetzung schlägt durch, auch wenn die anderen erfüllt sind. -/
 theorem verteidigungsfall_alle_noetig :
     zusatzmittelImVerteidigungsfall .ja .ja true .hergestellt 1000000 0 100 = .ja ∧
     zusatzmittelImVerteidigungsfall .nein .ja true .hergestellt 1000000 0 100 = .nein ∧
@@ -572,6 +665,21 @@ theorem verteidigungsfall_alle_noetig :
     zusatzmittelImVerteidigungsfall .ja .nein true .hergestellt 1000000 0 100 = .nein ∧
     zusatzmittelImVerteidigungsfall .ja .offen true .hergestellt 1000000 0 100 = .offen ∧
     zusatzmittelImVerteidigungsfall .ja .ja false .hergestellt 1000000 0 100 = .nein := by
+  decide
+
+/-! ## Mitwirkung des Nationalrates an der Haushaltsführung (Art 51d) -/
+
+/-- Art 51d Abs 1 Satz 3: Der Budgetausschuss und sein ständiger Unterausschuss sind auch außerhalb der
+    Tagungen des Nationalrates einzuberufen, wenn sich die Notwendigkeit dazu ergibt (Wertung, Eingabe). Der
+    Baustein ist `ParlamentOrganisation.einberufungAusserhalbTagung`.
+    @key art51d/abs1/satz3 -/
+def budgetausschussEinzuberufen (ausserhalbDerTagung : Bool) (notwendigkeit : Wertung) : Wertung :=
+  ParlamentOrganisation.einberufungAusserhalbTagung ausserhalbDerTagung notwendigkeit
+
+/-- Alle Ausgänge: Außerhalb der Tagung entscheidet die Notwendigkeit, innerhalb sagt der Satz nichts. -/
+theorem budgetausschuss_einberufung :
+    budgetausschussEinzuberufen true .ja = .ja ∧ budgetausschussEinzuberufen true .nein = .nein ∧
+    budgetausschussEinzuberufen true .offen = .offen ∧ budgetausschussEinzuberufen false .ja = .offen := by
   decide
 
 end AustrianLawLean.BVG.Bundeshaushalt
