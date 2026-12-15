@@ -143,6 +143,12 @@ theorem verfassungsgesetz_120_zu_63 : ¬ BVG.Verfassungsgesetz.beschlossen 183 1
 theorem verfassungsgesetz_122_zu_61 : BVG.Verfassungsgesetz.beschlossen 183 122 61 := by
   decide
 
+/-- **Frage:** Nur 147 der 183 Abgeordneten sind anwesend und stimmen ab: 105 mit Ja, 42 mit Nein. Ist das
+    Verfassungsgesetz beschlossen?
+    **Antwort:** Ja. Mehr als die Hälfte der Mitglieder ist anwesend, und 105 von 147 abgegebenen Stimmen sind mehr als zwei Drittel. -/
+theorem verfassungsgesetz_105_zu_42 : BVG.Verfassungsgesetz.beschlossen 147 105 42 := by
+  decide
+
 /-! ## Jugendschutz -/
 
 open Grundlagen WrJSchG Jugendschutz in
