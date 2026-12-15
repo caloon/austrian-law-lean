@@ -1,0 +1,13 @@
+---
+// Block `<!-- GESETZE_TABELLE -->` auf gesetze.html (`baue` in tools/gesetze_seite.py): die ersten `top` Gesetze der Liste aller
+// Gesetze und der Link auf gesetze/alle.html.
+import { getEntry } from 'astro:content';
+import GesetzeTabelle from './GesetzeTabelle.astro';
+import { ziel } from '../lib/ziel';
+
+interface Props { top: number }
+const { top } = Astro.props;
+const alle = (await getEntry('gesetzeAlle', 'alle'))!.data;
+---
+<p>Das sind die {top} Gesetze mit den meisten erfassten Dokumenten. <a href={ziel('gesetze/alle.html')}><b>Alle {alle.zeilen.length} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>
+<GesetzeTabelle zeilen={alle.zeilen.slice(0, top)} />

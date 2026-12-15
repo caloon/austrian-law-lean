@@ -12,6 +12,9 @@ Verglichen werden:
   (ALT schreibt relative Links, NEU wurzelrelative mit `--basis`; aufgelöst sind beide gleich),
 * je HTML-Seite die Anker (`id`), damit kein Sprungziel verloren geht.
 
+Gewollte Abweichungen (ab U4) stehen einzeln mit Grund in `ERWARTET`; sie zählen nicht als Unterschied, werden aber gezählt
+und ausgegeben.
+
 Ausgang 0, wenn alles gleich ist, sonst 1 mit einer Liste der Unterschiede. Ändert keine Datei.
 """
 from __future__ import annotations
@@ -25,6 +28,23 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 AUSGENOMMEN = ("docs/", "leanviz/", "_astro/")
+
+# Gewollte Abweichungen zwischen ALT und NEU, je mit Grund (konzepte/astro-umstieg.md, ab Abschnitt 17).
+ERWARTET = {
+    # U4: Statt `seite.js` auf jeder Seite lädt NEU ein gebündeltes Grundmodul aus `_astro/` (web/src/scripts/grund.ts), das
+    # Suche, Tabellen, Bildansicht und Rechner erst bei Bedarf nachlädt.
+    "datei nur in ALT": {"seite.js"},
+    "skript nur in ALT": {"seite.js"},
+    "skript nur in NEU": {"_astro/"},  # Präfix: Dateinamen mit Hash
+    # U4: Die Daten der Umfangskarte (karte.html) stehen in NEU nicht in der Seite, sondern als eigene Datei, die
+    # web/src/scripts/umfangkarte.ts erst lädt, wenn die Karte sichtbar wird.
+    "datei nur in NEU": {"umfang-karte.json"},
+    "anker nur in ALT": {"uk-daten"},  # das <script id="uk-daten"> mit den eingebetteten Daten
+}
+
+
+def erwartet(art: str, ziel: str) -> bool:
+    return any(ziel == e or (e.endswith("/") and ziel.startswith(e)) for e in ERWARTET.get(art, ()))
 
 
 class Leser(HTMLParser):
@@ -84,7 +104,7 @@ def lesen(wurzel: Path, seite: str, basis: str) -> tuple[str, str, list[str], li
     leser.feed((wurzel / seite).read_text(encoding="utf-8"))
     text = re.sub(r"\s+", " ", "".join(leser.text)).strip()
     titel = re.sub(r"\s+", " ", "".join(leser.titel)).strip()
-    return titel, text, [f"{tag}:{aufloesen(seite, z, basis)}" for tag, z in leser.ziele], leser.anker
+    return titel, text, [(tag, aufloesen(seite, z, basis)) for tag, z in leser.ziele], leser.anker
 
 
 def unterschied(a: str, b: str, umfeld: int = 60) -> str:
@@ -101,7 +121,15 @@ def main() -> int:
     a = p.parse_args()
 
     alt, neu = dateien(a.alt), dateien(a.neu)
-    befunde: dict[str, list[str]] = {"nur in ALT": sorted(alt - neu), "nur in NEU": sorted(neu - alt),
+    gewollt: dict[str, int] = {}
+
+    def zaehlen(art: str) -> bool:
+        gewollt[art] = gewollt.get(art, 0) + 1
+        return True
+
+    nur_alt = sorted(d for d in alt - neu if not (erwartet("datei nur in ALT", d) and zaehlen("datei nur in ALT")))
+    nur_neu = sorted(d for d in neu - alt if not (erwartet("datei nur in NEU", d) and zaehlen("datei nur in NEU")))
+    befunde: dict[str, list[str]] = {"nur in ALT": nur_alt, "nur in NEU": nur_neu,
                                      "Titel": [], "Text": [], "Links": [], "Anker": []}
     gleich = 0
     for seite in sorted(alt & neu):
@@ -109,8 +137,10 @@ def main() -> int:
             if (a.alt / seite).read_bytes() != (a.neu / seite).read_bytes():
                 befunde["Text"].append(f"{seite}: Datei unterschiedlich")
             continue
-        t_alt, x_alt, l_alt, i_alt = lesen(a.alt, seite, "")
-        t_neu, x_neu, l_neu, i_neu = lesen(a.neu, seite, a.basis)
+        t_alt, x_alt, z_alt, i_alt = lesen(a.alt, seite, "")
+        t_neu, x_neu, z_neu, i_neu = lesen(a.neu, seite, a.basis)
+        l_alt = [f"{t}:{z}" for t, z in z_alt if not (t == "script" and erwartet("skript nur in ALT", z) and zaehlen("skript nur in ALT"))]
+        l_neu = [f"{t}:{z}" for t, z in z_neu if not (t == "script" and erwartet("skript nur in NEU", z) and zaehlen("skript nur in NEU"))]
         ok = True
         if t_alt != t_neu:
             befunde["Titel"].append(f"{seite}: {t_alt!r} | {t_neu!r}")
@@ -123,6 +153,7 @@ def main() -> int:
             befunde["Links"].append(f"{seite}: nur ALT {fehlt[:3]}, nur NEU {neu_da[:3]}"
                                     + (" (nur Reihenfolge)" if not fehlt and not neu_da else ""))
             ok = False
+        i_alt = [i for i in i_alt if not (erwartet("anker nur in ALT", i) and zaehlen("anker nur in ALT"))]
         if i_alt != i_neu:
             befunde["Anker"].append(f"{seite}: nur ALT {sorted(set(i_alt) - set(i_neu))[:3]}, "
                                     f"nur NEU {sorted(set(i_neu) - set(i_alt))[:3]}")
@@ -131,6 +162,8 @@ def main() -> int:
     seiten = sum(1 for s in alt & neu if s.endswith(".html"))
     print(f"Gleichstand: {gleich} von {seiten} gemeinsamen Seiten gleich; "
           f"{len(befunde['nur in ALT'])} Dateien nur in ALT, {len(befunde['nur in NEU'])} nur in NEU.")
+    if gewollt:
+        print("Gewollte Abweichungen (ERWARTET): " + ", ".join(f"{art} {n}" for art, n in sorted(gewollt.items())))
     fehler = False
     for art, liste in befunde.items():
         if liste:

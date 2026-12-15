@@ -70,6 +70,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from typing import Callable
 
 import markdown
 from pygments import highlight
@@ -447,10 +448,14 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         if len(kurz) > 140:
             kurz = kurz[:140].rsplit(" ", 1)[0].rstrip(",") + " …"
         zurueck = '<p class="quelle"><a href="../inhalt.html">← Alles, was erfasst ist</a></p>\n\n'
-        md = (zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
-              + "\n".join(kopf + reihen) + "\n\n" + zurueck)
+        kopf_md = zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
+        tabelle_md = "\n".join(kopf + reihen)
+        md = kopf_md + tabelle_md + "\n\n" + zurueck
+        # Für den Bau mit Astro: dieselbe Seite mit einer Marke statt der Tabelle, die Tabelle als Daten (`einschub_teile`)
+        md_einschub = kopf_md + '<div data-einschub="0"></div>\n\n' + zurueck
         seiten.append({"sort_key": (thema, teil - 1, gesetz), "titel": titel, "kurz": kurz,
                        "rel_url": f"inhalt/{slug}.html", "md": md,
+                       "md_einschub": md_einschub, "einschuebe": [md_tabelle_daten(tabelle_md, "")],
                        "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
     if rest:
@@ -807,6 +812,31 @@ def md_tabellen_sortierbar(body: str) -> str:
     return re.sub(r"<table>\s*<thead>\s*<tr>(.*?)</tr>", ersetzen, body, flags=re.S)
 
 
+def md_tabelle_daten(md: str, klasse: str = "") -> dict:
+    """Eine Markdown-Tabelle (Kopf, Trennzeile, Zeilen) als Einschub für `Tabelle.astro`: Spalten (sortier- und filterbar, wenn
+    der Kopf in `SORTIERBARE_MD_TABELLEN` steht, wie `md_tabellen_sortierbar`), Zellen als HTML wie im Markdown-Ergebnis (Links
+    noch wie in den Quellen; `einschub_teile` löst sie zeilenweise auf wie im HTML der Seite). Ein Kopf mit Auszeichnung (Links)
+    kommt zusätzlich als `html`."""
+    body = markdown.Markdown(extensions=["tables"]).convert(md)
+    if re.search(r"<t[hd] [^>]*style=", body):  # Ausrichtung (`---:`) kennt Tabelle.astro nicht
+        raise SystemExit("FEHLER (Daten für Astro): Markdown-Tabelle mit ausgerichteten Spalten geht nicht als Einschub")
+    koepfe_html = re.findall(r"<th(?: [^>]*)?>(.*?)</th>", body, re.S)
+    koepfe = [html.unescape(re.sub(r"<[^>]+>", "", k)).strip() for k in koepfe_html]
+    filter_ = SORTIERBARE_MD_TABELLEN.get(tuple(koepfe))
+    tbody = body.split("<tbody>", 1)[1]
+    zeilen = [{"zellen": re.findall(r"<td(?: [^>]*)?>(.*?)</td>", z, re.S)} for z in re.findall(r"<tr>(.*?)</tr>", tbody, re.S)]
+    if any(len(z["zellen"]) != len(koepfe) for z in zeilen):
+        raise SystemExit(f"FEHLER (Daten für Astro): Tabelle mit Kopf {koepfe}: Zeile mit falscher Zahl von Zellen")
+    spalten = [{"titel": k, "filter": f, **({"html": h} if "<" in h else {})}
+               for k, h, f in zip(koepfe, koepfe_html, filter_ or [None] * len(koepfe))]
+    return {"tabelle": {"klasse": klasse, "labels": False, "sortierbar": filter_ is not None, "spalten": spalten, "zeilen": zeilen}}
+
+
+def md_tabelle_einschub(md: str) -> str:
+    """Markdown-Tabelle eines Platzhalters: im zweiten Durchgang für Astro als Einschub (`md_tabelle_daten`), sonst unverändert."""
+    return einschub(md_tabelle_daten(md), md) if EINSCHUEBE is not None else md
+
+
 def fragment_aufloesen(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
     """Die Schritte nach Markdown: Links der Quellen auf Ziele der Seite (`link`), Dokumentnummern auf das RIS, Namen in
     Code-Schrift auf die API. Auch für HTML-Teile, die als Daten zu Astro gehen (dieselbe Seite, also derselbe `basis`)."""
@@ -1145,9 +1175,10 @@ def steuern_kennzahl(zeilen: list[dict]) -> str:
     alle, abgeschafft, modelliert = steuern_zahlen(zeilen)
     land = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN)
     bund = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN and z["land"] == "Bundesweit")
-    return (f'<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu {abgeschafft} abgeschaffte. '
-            f"{land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die übrigen aus den neun Ländern, "
-            f"je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>")
+    daten = {"steuernKennzahl": {"alle": alle, "abgeschafft": abgeschafft, "land": land, "bund": bund, "modelliert": modelliert}}
+    return einschub(daten, f'<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu '
+                    f"{abgeschafft} abgeschaffte. {land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die "
+                    f"übrigen aus den neun Ländern, je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>")
 
 
 def steuern_uebersicht(zeilen: list[dict]) -> str:
@@ -1159,7 +1190,7 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
             teile.append(f"| [{gruppe}]({url}) | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
     alle, _, modelliert = steuern_zahlen(zeilen)
     teile.append(f"| **Zusammen** | **{alle}** | **{modelliert}** |")
-    return "\n".join(teile)
+    return md_tabelle_einschub("\n".join(teile))
 
 
 def steuern_laender(zeilen: list[dict]) -> str:
@@ -1177,7 +1208,7 @@ def steuern_laender(zeilen: list[dict]) -> str:
         ge_cell = f"[{ge}]({url_ge}#{slugify(land)})" if ge else "0"
         teile.append(f"| {land} | {la_cell} | {ge_cell} | {la + ge} |")
     teile.append(f"| **Zusammen** | **{summen[0]}** | **{summen[1]}** | **{sum(summen)}** |")
-    return "\n".join(teile)
+    return md_tabelle_einschub("\n".join(teile))
 
 
 def satz_teilen(text: str, grenze: int = 60) -> tuple[str, str | None]:
@@ -1444,6 +1475,7 @@ DATEN_SEITEN: list[dict] = []
 DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
 DATEN_STEUERN: list[dict] = []   # je Steuergruppe eine Seite (steuern_daten)
 DATEN_GRUNDRECHTE: list[dict] = []   # je Katalog eine Seite (grundrechte_daten)
+DATEN_UMFANG: dict = {}   # Daten der Umfangskarte (karte.html), als statische Datei nachgeladen (tools/umfang_karte.py, karte_daten)
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
@@ -1693,11 +1725,13 @@ def ausprobieren_tabelle(seiten: list[dict]) -> str:
     zeilen = ["| Prüfung | Beispiel mit Ausgabe | Was geprüft wird |", "|---|---|---|"]
     zeilen += [f"| {e['nummer']} | [{e['titel'].removeprefix('Ausprobieren: ')}]({e['rel_url']}) | {e['kurz']} |"
                for e in seiten]
-    return "\n".join(zeilen)
+    return md_tabelle_einschub("\n".join(zeilen))
 
 
-def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> tuple[dict[str, str], list[dict]]:
-    """Die drei Blöcke der Übersicht „Grundrechte“ und je Katalog eine Unterseite `grundrechte/<id>.html`
+def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]
+                       ) -> tuple[dict[str, Callable[[], str]], dict[str, str], list[dict]]:
+    """Die drei Blöcke der Übersicht „Grundrechte“ (als Erzeuger, die im zweiten Durchgang für Astro Einschübe setzen, und einmal
+    erzeugt als Text) und je Katalog eine Unterseite `grundrechte/<id>.html`
     (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`). Links auf Fragen, Fälle und Praxisfälle zeigen auf
     die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es nicht gibt, bricht den Bau ab."""
     sys.path.insert(0, str(ROOT / "tools"))
@@ -1724,8 +1758,11 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
             return self._ziel("fragen", datei, super().fragen(datei))
 
     urls = BauUrls()
-    bloecke = {"ZAEHLUNG": gk.seite_zaehlung(urls), "SCHABLONEN": gk.seite_schablonen(urls),
-               "KATALOGE": gk.seite_kataloge(urls)}
+    erzeuger: dict[str, Callable[[], str]] = {
+        "ZAEHLUNG": lambda: gk.seite_zaehlung(urls, einschub=einschub),
+        "SCHABLONEN": lambda: gk.seite_schablonen(urls, einschub=einschub),
+        "KATALOGE": lambda: gk.seite_kataloge(urls, einschub=einschub)}
+    bloecke = {name: f() for name, f in erzeuger.items()}
     unterseiten = gk.katalog_seiten(urls)
     vorhanden = {e["rel_url"] for liste in (fragen, faelle, praxisfaelle) for e in liste}
     for quelle, text in [("grundrechte.md", t) for t in bloecke.values()] + [(u["rel_url"], u["md"]) for u in unterseiten]:
@@ -1737,7 +1774,7 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
         for h in re.findall(r'href="(grundrechte/[^"#]+)', text):
             if h not in ziele:
                 API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
-    return bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
+    return erzeuger, bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
                       "quelle_datei": "", "daten": u["daten"]} for n, u in enumerate(unterseiten)]
 
 
@@ -1766,7 +1803,8 @@ def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite
     for m in EINSCHUB_MARKE.finditer(body):
         e = einschuebe[int(m.group(1))]
         if "tabelle" in e:
-            e = {"tabelle": {**e["tabelle"], "zeilen": zeilen_aufloesen(e["tabelle"]["zeilen"], basis, seite)}}
+            spalten = [{**s, "html": fragment_aufloesen(s["html"], basis, seite)} if "html" in s else s for s in e["tabelle"]["spalten"]]
+            e = {"tabelle": {**e["tabelle"], "spalten": spalten, "zeilen": zeilen_aufloesen(e["tabelle"]["zeilen"], basis, seite)}}
         teile += [{"html": body[pos:m.start()]}, e]
         pos = m.end()
     if len(teile) != 2 * len(einschuebe):
@@ -1789,9 +1827,10 @@ def grundrechte_daten(liste: list[dict]) -> list[dict]:
     return aus
 
 
-def umfang_karte_block() -> str:
+def umfang_karte_block(astro: bool = False) -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
-    (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
+    (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`. Mit `astro` (zweiter Durchgang für Astro)
+    ein Einschub für `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen), danach die Rangliste."""
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
@@ -1801,7 +1840,10 @@ def umfang_karte_block() -> str:
     liste = json.loads((ROOT / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
     seiten = {g["gesetzesnummer"]: f"gesetze/{g['kurz'].lower()}.html" for g in liste
               if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
-    return umfang_karte.interaktiv(umfang, stand, seiten)
+    if not astro:
+        return umfang_karte.interaktiv(umfang, stand, seiten)
+    DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
+    return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}}, "")
 
 
 
@@ -1855,10 +1897,11 @@ def dot_platzhalter(text: str) -> str:
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
-def statisch_kopieren(ziel: Path) -> None:
-    """Dateien, die unverändert auf die Seite kommen (Stil, Skripte, Bilder, Schriften, Rechtsstand)."""
+def statisch_kopieren(ziel: Path, astro: bool = False) -> None:
+    """Dateien, die unverändert auf die Seite kommen (Stil, Skripte, Bilder, Schriften, Rechtsstand). Für Astro (`astro`) ohne
+    `seite.js`: Dort bündelt Vite die Module aus `web/src/scripts/` (Schritt U4)."""
     ziel.mkdir(parents=True, exist_ok=True)
-    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "seite.js"):
+    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js") + (() if astro else ("seite.js",)):
         shutil.copy(ROOT / "site" / datei, ziel / datei)
     shutil.copytree(ROOT / "site" / "schriften", ziel / "schriften", dirs_exist_ok=True)
     shutil.copy(ROOT / "stand.json", ziel / "stand.json")
@@ -1900,6 +1943,9 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     (ziel / "grundrechte").mkdir(exist_ok=True)
     for k in DATEN_GRUNDRECHTE:
         (ziel / "grundrechte" / f"{k['id']}.json").write_text(json.dumps(k, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if DATEN_UMFANG:  # nachgeladen von web/src/scripts/umfangkarte.ts, darum als statische Datei
+        (ziel / "statisch" / "umfang-karte.json").write_text(json.dumps(DATEN_UMFANG, ensure_ascii=False, separators=(",", ":")),
+                                                             encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
 
@@ -1944,7 +1990,7 @@ def main() -> None:
             shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
         statisch_kopieren(aus)
         if a.daten is not None:
-            statisch_kopieren(a.daten / "statisch")
+            statisch_kopieren(a.daten / "statisch", astro=True)
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -1964,7 +2010,7 @@ def main() -> None:
                                           f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
-    grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
+    grundrechte_bloecke, grundrechte_alt, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
     if a.daten is not None:
         DATEN_GRUNDRECHTE.extend(grundrechte_daten(grundrechte_liste))
     sys.path.insert(0, str(ROOT / "tools"))
@@ -2011,15 +2057,23 @@ def main() -> None:
                 text = text.replace(f"<!-- {marke} -->", themen_karten_md(liste, einheit))
         if "<!-- DOT:" in text or "<!-- LEAN:" in text:
             text = dot_platzhalter(text)
-        text = text.replace("<!-- GESETZE_KARTEN -->", gesetze_karten).replace("<!-- GESETZE_TABELLE -->", gesetze_tabelle)
-        text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
-        text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
-        text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
-        for name, block in grundrechte_bloecke.items():
-            text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
+        platzhalter = {
+            "GESETZE_KARTEN": lambda: einschub({"gesetzeKarten": {"eintraege": gesetze_zahlen["karten_daten"]}}, gesetze_karten),
+            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}, gesetze_tabelle),
+            "STEUERN_KENNZAHL": lambda: steuern_kennzahl(steuer_zeilen),
+            "STEUERN_UEBERSICHT": lambda: steuern_uebersicht(steuer_zeilen),
+            "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
+            "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
+            **{f"GRUNDRECHTE_{name}": (block if zweiter else lambda b=grundrechte_alt[name]: b)
+               for name, block in grundrechte_bloecke.items()},
+        }
+        for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (Einschübe im zweiten Durchgang)
+            if f"<!-- {name} -->" in text:
+                text = text.replace(f"<!-- {name} -->", erzeugen())
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
-        text = text.replace("<!-- AUSPROBIEREN_BEISPIELE -->", ausprobieren_tabelle(ausprobieren_liste))
+        if zweiter and "<!-- UMFANG_KARTE -->" in text:  # sonst erst nach Markdown (`nach_md`)
+            text = text.replace("<!-- UMFANG_KARTE -->", umfang_karte_block(astro=True))
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:

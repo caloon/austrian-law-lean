@@ -5,8 +5,11 @@
 > Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
 > Vorschlägen entschieden.
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
-> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 hat mit den Seiten
-> „Gesetze“ begonnen (Abschnitt 11). Veröffentlicht wird weiter der Bau von `site/build.py`.
+> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
+> Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
+> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 ist umgesetzt: Die Skripte sind Module mit Lazy Loading, die Rechner sind gegen Lean getestet, die Umfangskarte lädt ihre
+> Daten nach (Abschnitte 17 bis 19). U5 (Umschalten von `docs.yml`) liegt als PR zur Entscheidung vor (Abschnitt 20). Veröffentlicht wird weiter
+> der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -367,3 +370,98 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Noch offen in U3:** die Modultabellen der Seiten `inhalt/<gesetz>.html` (Markdown-Tabellen aus `site/module.md`), die übrigen
   Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`, `<!-- AUSPROBIEREN_BEISPIELE -->`), dann ist U3 fertig.
 
+## 15. U3, fünfter Teil: Modultabellen unter `inhalt/` aus Daten (15. 12. 2026)
+
+* **Python:** `inhalt_seiten` in `site/build.py` gibt je Seite `inhalt/<gesetz>.html` zusätzlich den Text mit einer Marke statt der
+  Tabelle (`md_einschub`) und die Tabelle als Einschub (`einschuebe`). `md_tabelle_daten` macht aus den Markdown-Zeilen aus
+  `site/module.md` Spalten (Filter aus `SORTIERBARE_MD_TABELLEN`) und Zellen (HTML aus Python-Markdown); `einschub_teile` löst die
+  Links zeilenweise auf wie bei den Richtlinien. Die Quelle bleibt `site/module.md` (`tools/integrieren.py` schreibt dort weiter Zeilen).
+* **Astro:** keine neue Route; die Textroute zeichnet die Tabelle mit `Tabelle.astro`. `klasse` darf dort jetzt leer sein (die
+  Modultabellen hatten nur `sortierbar`).
+* **Gleichstand:** 1728 von 1728 Seiten gleich.
+* **Noch offen in U3:** die übrigen Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`,
+  `<!-- AUSPROBIEREN_BEISPIELE -->`).
+
+## 16. U3, sechster Teil: die übrigen Platzhalter als Einschübe (15. 12. 2026)
+
+* **Weg:** Jeder Platzhalter wird nur noch erzeugt, wo er steht (`platzhalter` in `seite_text`), damit im zweiten Durchgang genau
+  seine Einschübe entstehen. Markdown-Tabellen eines Platzhalters gehen über `md_tabelle_einschub` / `md_tabelle_daten` als Tabelle
+  (sortierbar nur, wenn der Kopf in `SORTIERBARE_MD_TABELLEN` steht; ein Kopf mit Links kommt als `html` der Spalte).
+* **`gesetze.html`:** `<!-- GESETZE_KARTEN -->` als Daten (`karten_daten` aus `tools/gesetze_seite.py`) für
+  `web/src/components/GesetzeKarten.astro` (mit `Balken.astro`); `<!-- GESETZE_TABELLE -->` ist nur noch die Zahl `top`,
+  `GesetzeUebersicht.astro` nimmt die Zeilen aus `gesetze-alle.json`. Die Tabelle selbst steckt jetzt in `GesetzeTabelle.astro`,
+  die auch `gesetze/alle.html` nutzt (dort sortierbar).
+* **`steuern.html`:** `<!-- STEUERN_KENNZAHL -->` als Zahlen für `SteuernKennzahl.astro`; Übersicht und Länder als Tabellen.
+* **`grundrechte.html`:** `tools/grundrechte_karte.py` baut die Tabellen der Übersicht über `tabelle(…, einschub)` (Zählung, Lücken,
+  Schablonen, Hinweise) und die Kartenliste der Kataloge über `einschub`; `site/build.py` gibt dafür seine Funktion `einschub` mit.
+  Der Fließtext dazwischen (Sätze mit Zahlen, Liste „Ohne Geltung im RIS“) bleibt HTML aus Python.
+* **`ausprobieren.html`, `pruefungen.html`:** `<!-- AUSPROBIEREN_BEISPIELE -->` als Tabelle.
+* **Komponenten:** `Tabelle.astro` kann jetzt auch schlicht (`sortierbar: false`) und mit Köpfen als HTML; `Karten.astro` nimmt eine
+  `klasse` für die Karten (`entry-card`).
+* **Gleichstand:** 1728 von 1728 Seiten gleich.
+* **Bleibt als HTML aus Python:** Text ohne Tabellen aus Daten (`<!-- EINSTIEG -->`, `<!-- KENNZAHLEN -->`, `<!-- STAND -->`,
+  `<!-- ABSTIMMUNG -->` mit Lean-Code, `<!-- RICHTLINIEN_GRUPPEN -->`, `<!-- DOT:… -->`, `<!-- LEAN:… -->`) und die Tabelle
+  `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->` der Leserseite `was-lean-beweist.html` (rechtsbündige Spalte, die `Tabelle.astro` noch nicht
+  kennt; Leserseiten haben keinen zweiten Durchgang). `<!-- UMFANG_KARTE -->` zieht mit U4 um (Daten nachgeladen).
+
+## 17. U4, erster Teil: Skripte als Module mit Lazy Loading (15. 12. 2026)
+
+* **Module** unter `web/src/scripts/` (TypeScript, aus `site/seite.js` übernommen, Verhalten gleich):
+  `grund.ts` (jede Seite: Inhaltsverzeichnis, Menü, Hell/Dunkel, Suchfeld, gestapelte Tabellen), `suche.ts`, `tabelle.ts`,
+  `bild.ts`, `beispiele.ts` (Reiter der Startseite) und `rechner/nationalrat.ts`, `rechner/wohnhaus.ts`,
+  `rechner/einkommensteuer.ts`; die Regeln der Rechner ohne DOM in `rechner/regeln.ts` (für den Test gegen Lean, nächster Teil).
+  `modus.js` bleibt ein kleines Skript im `<head>` vor dem ersten Zeichnen.
+* **Was wann lädt** (`import()`, Vite legt je Modul eine Datei mit Hash unter `_astro/` an): das Grundmodul auf jeder Seite
+  (5,1 KB statt 33 KB `seite.js`); den Code der Suche beim ersten Fokus oder Tippen ins Suchfeld (das Verzeichnis wie bisher dann);
+  Sortieren und Filtern nur, wenn die Seite eine Tabelle `sortierbar` hat (4,7 KB); die Bildansicht nur bei Bildern im Text;
+  auf der Startseite jeden Rechner erst, wenn er sichtbar wird (`IntersectionObserver`; ein verborgener Reiter lädt beim Wählen).
+  Ob eine Seite Tabellen oder Bilder hat, prüft das Grundmodul im Dokument, weil viele davon im HTML aus Python stehen.
+* **Gleichstand:** Text, Titel, Anker und Links aller 1728 Seiten gleich. Gewollte Abweichungen stehen mit Grund in `ERWARTET` in
+  `verify/gleichstand.py` und werden gezählt: `seite.js` gibt es in NEU nicht mehr (Datei und Skript auf 1727 Seiten), dafür das
+  Grundmodul aus `_astro/`. `site/build.py --daten` kopiert `seite.js` nicht mehr nach `web/.daten/statisch`.
+* **Geprüft im Browser** (Vorschau): Suche, Hell/Dunkel, Sortieren und Filtern auf `gesetze/alle.html`, Bildansicht auf
+  `diagramme/ablaeufe.html`, die drei Rechner und ihre Reiter; nachgeladen wurden jeweils nur die nötigen Module.
+* **Noch offen in U4:** Test der Rechner gegen Lean-Werte (Abschnitt 18); Umfangskarte mit nachgeladenen Daten (Abschnitt 19).
+
+## 18. U4, zweiter Teil: Rechner der Startseite gegen Lean getestet (15. 12. 2026)
+
+* **Lean-Seite:** `verify/RechnerWerte.lean` rechnet mit den Lean-Definitionen dieselben Fälle wie die Rechner und gibt sie als JSON
+  aus (wie `verify/ApiIndex.lean` mit `lake env lean --run`, kein eingecheckter Schnappschuss, also immer der Stand des Codes):
+  Nationalrat jede Abstimmung mit höchstens 183 Stimmen (`BVG.Verfassungsgesetz.beschlossen`), Wohnhaus jede Verteilung der
+  1680 Anteile in Schritten von 5 (`WEG.Beschluss.ergebnis`), Tarif und Verkehrsabsetzbetrag für jedes Einkommen von 0 bis 120 000 Euro,
+  AVAB, Familienbonus Plus und `steuerNachAbsetzbetraegen` für alle Schalter des Rechners in Schritten von 100 Euro.
+* **TypeScript-Seite:** `web/test/rechner.test.ts` vergleicht `web/src/scripts/rechner/regeln.ts` damit, mit `node --test` (Node 24
+  liest TypeScript selbst; keine neue Abhängigkeit). `pnpm test` mit `RECHNER_WERTE=<json>`; `verify/check_astro.sh` ruft beides auf,
+  also auch in CI.
+* **Mutanten** (von Hand): `≥` statt `>` bei den zwei Dritteln, `<` statt `≤` beim Drittel aller Anteile, eine verschobene Tarifgrenze
+  fallen auf; `>` statt `≥` an der oberen Grenze des Zuschlags ist gleichwertig (der Zuschlag ist dort ohnehin null).
+* **Gleichstand:** unverändert (alle Seiten gleich, Abweichungen nur die aus Abschnitt 17).
+
+## 19. U4, dritter Teil: Umfangskarte mit nachgeladenen Daten (15. 12. 2026)
+
+* **Python:** `karte_daten` in `tools/umfang_karte.py` liefert die Daten der Treemap (bisher nur ins HTML geschrieben).
+  `umfang_karte_block(astro=True)` setzt im zweiten Durchgang einen Einschub `umfangKarte` (Pfad der Daten und die Rangliste als
+  HTML) und legt die Daten in `DATEN_UMFANG`; `daten_schreiben` schreibt sie als `web/.daten/statisch/umfang-karte.json`.
+* **Astro:** `web/src/components/Umfangskarte.astro` (Gerüst, Stil und Legende wie bisher, ohne eingebettete Daten);
+  `web/src/scripts/umfangkarte.ts` (das Skript aus `SEITE_HTML`, als Modul). `grund.ts` lädt Skript und Daten, wenn die Karte
+  sichtbar wird (`IntersectionObserver`).
+* **Größe:** `karte.html` 11 KB statt 1,75 MB; die Daten (1,7 MB, auf dem Server meist komprimiert ausgeliefert) kommen nur, wenn
+  jemand die Karte ansieht. Ohne JavaScript steht wie bisher das Bild `umfang.svg` auf der Seite.
+* **Gleichstand:** alle Seiten gleich; neue gewollte Abweichungen in `ERWARTET`: `umfang-karte.json` nur in NEU, der Anker
+  `uk-daten` (das Skript mit den eingebetteten Daten) nur in ALT.
+* **Geprüft im Browser:** Karte zeichnet (rund 19 000 Kästen), Suche („abgb“: 3 Treffer), Klick auf ein Gesetz zeigt Einzelheiten
+  mit Link ins RIS und auf die Seite des Gesetzes, die Summe unter der Legende stimmt.
+
+## 20. U5, erster Teil: Umschalten der Veröffentlichung (vorbereitet 15. 12. 2026, Entscheidung offen)
+
+* **`docs.yml`:** `site/build.py` läuft wie bisher (API-Dokumentation lokalisieren, Deklarationskarte, Prüfungsseiten), zusätzlich mit
+  `--daten web/.daten`; dann Node aus `web/.nvmrc`, `pnpm install --frozen-lockfile`, `pnpm pruefen`, `pnpm bau`; die Gleichstand-Prüfung
+  zwischen `_site` und `web/dist` blockiert vor dem Veröffentlichen; `docs/` und `leanviz/` werden nach `web/dist` verschoben;
+  Größenwächter auf `web/dist`; veröffentlicht wird `web/dist`.
+* **`lean.yml`:** Der Größenwächter misst den Bau mit Astro (`verify/check_seitengroesse.sh web/dist` nach `verify/check_astro.sh`).
+  Ohne Verzeichnis baut `verify/check_seitengroesse.sh` weiter mit `site/build.py` (Lean-Arbeit ohne Node).
+* **Texte:** AGENTS.md 3, 3b, 3c, CONTRIBUTING.md und DEVELOPMENT.md nennen den neuen Weg.
+* **Danach (eigene PRs, erst nach dem Umschalten):** den HTML-Teil von `site/build.py` und der Generatoren entfernen (dann auch die
+  Gleichstand-Prüfung, `site/seite.js`, das eingebettete Skript in `tools/umfang_karte.py`), `build.py` → `site/daten.py`, die Aufteilung
+  der Gesetzesseiten nach einem Maß ohne HTML-Länge, eine Prüfung „nichts von fremden Servern“ und „jeder interne Link zeigt auf etwas“
+  über `web/dist` (Abschnitt 5).
