@@ -36,6 +36,11 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.EuWO.Mandatsverteilung
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.EuWO.Wahlvorschlag
+import AustrianLawLean.Faelle.Waehlerevidenz
+import AustrianLawLean.Fragen.Waehlerevidenz
+import AustrianLawLean.WEviG.Berichtigung
+import AustrianLawLean.WEviG.Eintragung
+import AustrianLawLean.WEviG.Kosten
 import AustrianLawLean.Faelle.Europawahl
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.OoeJSchG.Querschnitt
