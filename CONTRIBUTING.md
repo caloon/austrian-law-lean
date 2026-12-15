@@ -46,9 +46,9 @@ verify/check_seitengroesse.sh
 den Text eines Prüfberichts gewollt, bricht der Test mit einem Unterschied ab; dann `verify/check_snapshots.sh --aktualisieren`
 aufrufen, den Unterschied ansehen und die geänderten Schnappschüsse mitcommitten (`AGENTS.md`, Abschnitt 3a).
 
-`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite: neue Seiten sind höchstens 100 KB groß, die bekannten größeren
-(Liste in `verify/seitengroesse.json`) dürfen nicht wachsen (`AGENTS.md`, Abschnitt 3b). Wächst eine Seite über ihre Grenze, bitte die
-Seite zu einer Übersicht mit Unterseiten machen (Muster: „Fehler“, `site/fehler/`) oder im PR darauf hinweisen; wir helfen beim Zerlegen.
+`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite: ab 100 KB gibt es einen Hinweis (eine große Textseite wird besser
+eine Übersicht mit Unterseiten, Muster: „Fehler“, `site/fehler/`), einen Fehler erst ab 1 MB (`AGENTS.md`, Abschnitt 3b). Listen und
+Tabellen dürfen lang sein.
 
 `verify/check_sources.sh` prüft auch die Kernlogik-Regeln aus `AGENTS.md` (Abschnitt 3.2): keine stille Wertung als
 Voreinstellung (`: Wertung := .ja`/`.nein` ist ein Fehler, `.offen` ist erlaubt) und keine neuen stillen

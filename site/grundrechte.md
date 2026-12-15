@@ -36,7 +36,7 @@ Schablone gilt und welche Funktionen sie ausführen.
 * Die Karte steht in einer Tabelle, [`site/grundrechte.json`](https://github.com/haraldschilly/austrian-law-lean/blob/main/site/grundrechte.json).
   Jede Zeile nennt Katalog, Artikel, Titel, Stand, Module und Prüfschablone, auf Wunsch Rang und Lücken. Die Übersicht
   und die Seite je Katalog entstehen beim Bau aus dieser Tabelle; die Zählung oben wird aus ihr berechnet und nicht von Hand
-  geführt. Jede Seite bleibt unter 100 KB (`AGENTS.md` 3b; der Bau prüft es mit `verify/check_seitengroesse.sh`).
+  geführt. Die Seitengröße misst `verify/check_seitengroesse.sh` (`AGENTS.md` 3b).
 * `python3 tools/grundrechte_karte.py --pruefen` prüft die Tabelle gegen die Dateien: Jedes genannte Modul existiert und
   ist in der Bibliothek importiert. Jeder genannte Name einer Schablone ist im Modul deklariert. Jede Textstelle, mit der
   ein Rang, eine Lücke oder ein Grund belegt wird, steht in der genannten Datei. Jedes Modul zitiert eine Norm des

@@ -24,11 +24,11 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 
 **Breite vor Tiefe.** Zuerst möglichst viele Gesetze erfassen (Ringe: Alltag natürlicher Personen, Bürger und Verwaltung, Unternehmen), Vertiefung und Reviews danach. „Erfasst“ heißt: Eintrag mit Hash in `stand.json` und von mindestens einem Modul zitiert; reine Definitions-, Organisations- und Verweisvorschriften dürfen nur zitiert werden, mit Begründung unter „Nicht modelliert“.
 
-**Prüfung vor Veröffentlichung (Gate und Ratschen).** Jede Änderung läuft durch dasselbe Gate (Bau, Quellprüfung, Zitate und Hashes, Verweise, Schnappschüsse der Webseite, Größenwächter, Negativkontrollen, Vergleichsrechnungen; AGENTS.md Abschnitt 3). Wo ein Altbestand nicht sofort sauber ist, steht eine **Ratsche**: Die Liste darf nur schrumpfen (Beispiele: `verify/bool_defaults.json`, `verify/seitengroesse.json`). Neue Module sind von Anfang an sauber.
+**Prüfung vor Veröffentlichung (Gate und Ratschen).** Jede Änderung läuft durch dasselbe Gate (Bau, Quellprüfung, Zitate und Hashes, Verweise, Schnappschüsse der Webseite, Größenwächter, Negativkontrollen, Vergleichsrechnungen; AGENTS.md Abschnitt 3). Wo ein Altbestand nicht sofort sauber ist, steht eine **Ratsche**: Die Liste darf nur schrumpfen (Beispiel: `verify/bool_defaults.json`). Neue Module sind von Anfang an sauber.
 
 **Beiträge brauchen ein Review.** Jeder Beitrag, auch von einem Agenten, wird vor dem Mergen an den Quellen geprüft (CONTRIBUTING.md). Reviews stehen im Verzeichnis `reviews/`.
 
-**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen mit `site/build.py` erzeugt; die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Neue Seiten bleiben unter 100 KB, außer Listen (siehe unten).
+**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen mit `site/build.py` erzeugt; die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
 
 ## Lean-Modulsystem (`module`-Header): nicht verwendet
 
@@ -52,6 +52,6 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 
 ## Seiten: Listen und Tabellen nicht nach Länge zerlegen
 
-**Entscheidung (15. 12. 2026, Harald):** Listen und Tabellen (zum Beispiel die Modultabellen unter `inhalt/`, `gesetze/alle.html`, `spannungen.html`) werden nicht nach Länge in Teile zerlegt. Getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz, Thema). Sie haben keine Größengrenze (`OHNE_GRENZE` in `verify/check_seitengroesse.py`, AGENTS.md 3b).
+**Entscheidung (15. 12. 2026, Harald):** Listen und Tabellen (zum Beispiel die Modultabellen unter `inhalt/`, `gesetze/alle.html`, `spannungen.html`) werden nicht nach Länge in Teile zerlegt. Getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz, Thema). Der Größenwächter gibt für sie keinen Hinweis (`OHNE_HINWEIS` in `verify/check_seitengroesse.py`, AGENTS.md 3b).
 
 **Offen:** Eine bessere Einteilung der Liste aller Gesetze (kleine, gleichartige Gesetze zu Gruppenseiten bündeln, bei räumlichem Bezug mit Österreich-Karte). Noch nicht umgesetzt.
