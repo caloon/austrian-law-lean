@@ -324,7 +324,19 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Gleichstand:** alle Seiten gleich, jetzt auch mit Vergleich der Anker (`id`). Einziger gewollter Unterschied im Markup: Die
   Tabellen der Gesetzesseiten steckten im alten Bau doppelt in `<div class="table-wrap">` (`md_zu_html` packte schon eingepackte
   Tabellen noch einmal ein); in Astro ist es ein Rahmen.
-* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python), Steuern,
+* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python),
   Grundrechte, Richtlinien, Modultabellen, Übersichtskarten. Mit U5 entfallen die HTML-Teile von `tools/gesetze_seite.py`; die
   Aufteilung in Seiten braucht dann ein Maß ohne HTML-Länge (etwa Zeilen und Zeichen der Überschriften).
+
+## 12. U3, zweiter Teil: Seiten „Steuern“ aus Daten (15. 12. 2026)
+
+* **Python:** `steuern_daten` in `site/build.py` liefert die zehn Seiten `steuern/<gruppe>.html` als Daten (Abschnitte je Land, Zeilen
+  mit Name, Rechtsgrundlage, Satz in Vorschau und Rest, Erhebung, Module). Satz teilen (`satz_teilen`) ist dieselbe Rechnung wie im HTML.
+  Zwei Dinge bleiben bewusst in Python: Freitext mit Dokumentnummern kommt als maskiertes HTML mit den Links von `ris_links`
+  (`ris_text`), und das Ziel von „Definition oder Satz“ löst `api_links` über dieselbe Zeile auf (bei mehrdeutigen Namen entscheiden
+  die Module der Zeile).
+* **Astro:** `web/src/pages/steuern/[gruppe].astro`, Schema `steuern` in `web/src/content.config.ts`.
+* **Nachgeholt:** Die Steuertabellen sind jetzt sortier- und filterbar (Spalte „Im Modell“ als Auswahl), im alten wie im neuen Bau. Die
+  Änderung war für #1079 gedacht und ging dort beim Zurückbauen wegen der damaligen Ratsche verloren.
+* **Gleichstand:** 1708 von 1708 Seiten gleich.
 
