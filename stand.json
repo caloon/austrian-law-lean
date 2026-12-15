@@ -71748,6 +71748,526 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1337",
+      "dokumentnummer": "NOR12019082",
+      "hash": "sha256:efbae8d6b0e27b8acabd52d966beb02c8c27b51a5f653c99a82ab76057a9f3a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1338",
+      "dokumentnummer": "NOR12019083",
+      "hash": "sha256:04cf587bdc7f9e698fa4dc7667d6e29975a32bb688d07ebf429cef96ced9ce2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1340",
+      "dokumentnummer": "NOR12019085",
+      "hash": "sha256:5243b60155f58a753f1d6ddb8d3fef9b7c61404902bf06ece6dd3dec64628a07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1341",
+      "dokumentnummer": "NOR12019086",
+      "hash": "sha256:b678df4c1015d5397580b05cfc207c4ff2ac88648aec2fec4b85f7ed2141d4ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1342",
+      "dokumentnummer": "NOR12019087",
+      "hash": "sha256:eba77b5e487654589444dd8d5479f91fe308ee6453b7f972d7ce7ad5311ae2de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1343",
+      "dokumentnummer": "NOR12019088",
+      "hash": "sha256:455e05c12cbbc4b1456d2dd70b66abdf3970a195fe9136ebfd742c872daf918c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1344",
+      "dokumentnummer": "NOR12019089",
+      "hash": "sha256:3e8c3576e2708fc6f4a78ed9feca9585e23585a321ff57bfb91e70ddf9b96a4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1345",
+      "dokumentnummer": "NOR12019090",
+      "hash": "sha256:0fdb47a6c5e73b770e986f17dca106d61f659453b5fdb5805ecea46252a9f2aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1346",
+      "dokumentnummer": "NOR12019091",
+      "hash": "sha256:f33967c1cacf0f3acd4fc0b8b000fe5e87d4baada9deaa7e02470a2d268524ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1347",
+      "dokumentnummer": "NOR12019092",
+      "hash": "sha256:610e2afa90b67a3c82ea5bfabb008debc8d839eff11e79c8b81cd7c2a63ce931",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1348",
+      "dokumentnummer": "NOR12019093",
+      "hash": "sha256:612b8990fa45acbedc96c27f733941483958ae6fa6388e14e81a705e354a8ed6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1349",
+      "dokumentnummer": "NOR12019094",
+      "hash": "sha256:29eb901b8397f1f29b2216c1e023e487da63b863bbfca70e1764031e2e0dad6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1350",
+      "dokumentnummer": "NOR12019095",
+      "hash": "sha256:c657ca06c9da0bdeef293f73df98fb0f6137293c950ab9224e42a651595d3bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1351",
+      "dokumentnummer": "NOR12019096",
+      "hash": "sha256:054ae237d2cc559b9abbcdd0316cfe4b17287a5e08308a11668cd10fdfa6171a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1352",
+      "dokumentnummer": "NOR12019097",
+      "hash": "sha256:544c682c0db18c54431aad826d6d3845efa7d552946608de255bbec60f679a4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1353",
+      "dokumentnummer": "NOR12019098",
+      "hash": "sha256:2c6c7de4842d07875a69c0b21a6f07388146ec252fe05d24bdee8423af28a9de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1354",
+      "dokumentnummer": "NOR12019099",
+      "hash": "sha256:02c52eed90c0a2cafaf6f5a81d7802a77f3d2c47da67b2a37c5941df6c4a4dbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1355",
+      "dokumentnummer": "NOR12019100",
+      "hash": "sha256:ced2b2c8f643321822cf278e65f11acdbf8a53a7f6ba564c3c6d224720bcec20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftInanspruchnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1356",
+      "dokumentnummer": "NOR40120166",
+      "hash": "sha256:4b2daadd4c07e4f27879d25bf92e0c576de14867c47faf63aa87118d6fb0f1c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftInanspruchnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1357",
+      "dokumentnummer": "NOR12019102",
+      "hash": "sha256:6d7af27ede92b3311256e54fd4be25f4a8d1e5e1a49dbde1f3960d836d34c896",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftInanspruchnahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1358",
+      "dokumentnummer": "NOR12019103",
+      "hash": "sha256:510be061330bb6382b27a68efa4e70193fec40685bb860a3cf68d70c3f2b8343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1359",
+      "dokumentnummer": "NOR12019104",
+      "hash": "sha256:209a889b8098b561834478990f9968ecaaf9a6281d12aad24763333711a4def6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1360",
+      "dokumentnummer": "NOR12019105",
+      "hash": "sha256:d85cc58f915ede247eed62faacee962b9078400ec7b43c458b402e310e593792",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1361",
+      "dokumentnummer": "NOR12019106",
+      "hash": "sha256:fc91bf45c3dd47a07e67bfbe6c3a2583d5ec237106ffe93c3c9351e55c2a897c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1362",
+      "dokumentnummer": "NOR12019107",
+      "hash": "sha256:76b904c31d113f19c9158341314ba61c8f33e940e8fa0881ab08ae72ac8f13a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1363",
+      "dokumentnummer": "NOR12019108",
+      "hash": "sha256:1be0133874effe1efa019578b582df2bd6152b5ce07ca9ba39452c019ae6d16a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftErloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1364",
+      "dokumentnummer": "NOR12019109",
+      "hash": "sha256:11f80bd0566e57be351726312a9c62fcbeb4c8b7ab4fb52b381aa8cdd06ab33f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1365",
+      "dokumentnummer": "NOR12019110",
+      "hash": "sha256:2af16a8cb81b05fb197bf49c0184b6f5fac1c63ac88ebf7e120c799604b081dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1366",
+      "dokumentnummer": "NOR12019111",
+      "hash": "sha256:3cfc2adf76900597906adeb012a714e399bb86a89d37732063f640e6c053f608",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1367",
+      "dokumentnummer": "NOR12019112",
+      "hash": "sha256:943d2b338317fcff7faddf0c3f3bb640dcd5526deb86ce1fa43dcfb6b945dadd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftErloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1368",
+      "dokumentnummer": "NOR12019113",
+      "hash": "sha256:3f8dd4d47d1ff0b3ca58a924e4928642c74f5493242680d5cfee2a47bc2a1653",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1369",
+      "dokumentnummer": "NOR12019114",
+      "hash": "sha256:f2e7d45687f00ca46ffe28c5f4d168843d116a2467824cb11fc20cba80c0c4d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1370",
+      "dokumentnummer": "NOR12019115",
+      "hash": "sha256:fb329ff52e6dc49f8f68a990f84ca6a2378ff61d033e3d9a76c6d35953834325",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1371",
+      "dokumentnummer": "NOR12019116",
+      "hash": "sha256:d0ddca94292676b0bb6087315c8a79edc79fd9d9b9ac07110fb9557367965cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1372",
+      "dokumentnummer": "NOR12019117",
+      "hash": "sha256:6972b18facdcfb92fd78fddbca40b6764fec9c58711e05944e994d51805c556e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1373",
+      "dokumentnummer": "NOR12019118",
+      "hash": "sha256:d7b2e7f795e8116b1e28b0b98ae26d6b1158ede73a53676016e2a28554288a5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1375",
+      "dokumentnummer": "NOR12019120",
+      "hash": "sha256:6403a00f2fd862aca252157d9d0be35a0fa8e9ec49f5c4ab57890bae159c00ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1376",
+      "dokumentnummer": "NOR12019121",
+      "hash": "sha256:26c0f22397a414f3c43127d401250323ff979df54fa40ecee5aac6892a4276be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1377",
+      "dokumentnummer": "NOR12019122",
+      "hash": "sha256:ebb0d0832ccdc60e607f51de4ac1906d2be1b2319e1885182c90c361c904c3b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1378",
+      "dokumentnummer": "NOR12019123",
+      "hash": "sha256:e7c029e26ef01a5ab299dd2f5f31c30bfb984a9608bda51f34eb3c0a9ad7c20a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
@@ -89181,6 +89701,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Konventionalstrafe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1337",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1338",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1340",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1341",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenersatzSchluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1342",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1343",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1344",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1345",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1346",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1347",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Befestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1348",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1349",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1350",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1351",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1352",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1353",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1354",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftVertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1355",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftInanspruchnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1356",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftInanspruchnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1357",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftInanspruchnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1358",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1359",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1360",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1361",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1362",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftRueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1363",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftErloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1364",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1365",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1366",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1367",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/BuergschaftErloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1368",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1369",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1370",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1371",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1372",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1373",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1375",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1376",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1377",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1378",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Novation.lean"
       ]
     }
   ],
