@@ -134,4 +134,12 @@ theorem gewaltWilderer_ohne_beuteabsicht :
     gewaltWilderer { beispiel with beuteAbsicht := .nein, gewaltOderDrohung := .offen } = .nichtErfuellt ∧
     gewaltWilderer { beispiel with gewaltOderDrohung := .offen } = .offen := by decide
 
+/-- **Satz (jedes Merkmal des § 140 nötig):** Ohne Betreten auf frischer Tat, ohne Gewalt oder Drohung und ohne Beuteabsicht ist der
+    Tatbestand jeweils nicht erfüllt. -/
+theorem gewaltWilderer_jedes_merkmal :
+    gewaltWilderer { beispiel with eingriffBetreten := .nein } = .nichtErfuellt ∧
+    gewaltWilderer { beispiel with gewaltOderDrohung := .nein } = .nichtErfuellt ∧
+    gewaltWilderer { beispiel with beuteAbsicht := .nein } = .nichtErfuellt ∧
+    gewaltWilderer { beispiel with eingriffBetreten := .offen } = .offen := by decide
+
 end AustrianLawLean.StGB.Wilderei

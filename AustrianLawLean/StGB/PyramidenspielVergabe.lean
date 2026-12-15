@@ -183,4 +183,11 @@ theorem absprache_aufhebung :
     absprache { beispielAbsprache with freiwilligVerhindert := .offen } = .offen ∧
     absprache { beispielAbsprache with rechtswidrigeAbsprache := .nein, freiwilligVerhindert := .offen } = .nichtErfuellt := by decide
 
+/-- **Satz (jedes Merkmal des § 168b Abs 1 nötig):** Ohne Vergabeverfahren, ohne Teilnahme oder ohne rechtswidrige Absprache ist der
+    Tatbestand nicht erfüllt. -/
+theorem absprache_jedes_merkmal :
+    absprache { beispielAbsprache with vergabeverfahren := .nein } = .nichtErfuellt ∧
+    absprache { beispielAbsprache with teilnahme := .nein } = .nichtErfuellt ∧
+    absprache { beispielAbsprache with rechtswidrigeAbsprache := .nein } = .nichtErfuellt := by decide
+
 end AustrianLawLean.StGB.PyramidenspielVergabe

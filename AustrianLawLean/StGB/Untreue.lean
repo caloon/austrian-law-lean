@@ -82,9 +82,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 ## Nicht modelliert
 
 * @nicht-modelliert p153e/abs2: erweitert nur die Zurechnung auf den leitenden Angestellten (§ 74 Abs 3); Abs 1 trifft jedermann („Wer“), das Modell hat keinen Täterkreis.
-* @nicht-modelliert p153e/abs1/satz1: Einleitung der Aufzählung (gewerbsmäßig); abgebildet im Feld `gewerbsmaessig`.
-* @nicht-modelliert p153e/abs1/s1: Schlussteil mit der Strafdrohung; abgebildet in `rahmen153e`.
-* @nicht-modelliert p153c/abs3/satz1: Einleitung der Aufzählung; abgebildet in `Nachzahlung`.
 * Zusammenrechnung (§ 29), Verjährung (§ 57), Konkurrenzen und Beteiligung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -321,7 +318,7 @@ def verantwortlich (t : Vorenthalten) : Bool :=
 
 /-- § 153c Abs 3 und 4: Strafaufhebung durch Nachzahlung (bis zum Schluss der Verhandlung); sie lebt bei Nichteinhaltung der
     Verpflichtung wieder auf.
-    @key p153c/abs3/z1 p153c/abs3/z2 p153c/abs4 -/
+    @key p153c/abs3/satz1 p153c/abs3/z1 p153c/abs3/z2 p153c/abs4 -/
 def aufhebung153c (t : Vorenthalten) : Wertung :=
   if !t.rechtzeitig then .nein
   else match t.nachzahlung with
@@ -420,7 +417,7 @@ def groessereZahl153e (n : Nat) : Wertung := if 10 ≤ n then .ja else .offen
 
 /-- § 153e Abs 1: Tatbestand. Z 3 nimmt das Modell als erfüllt, wenn die Verbindung einer größeren Zahl Illegaler feststeht
     (Wertung `verbindungGroessereZahl`).
-    @key p153e/abs1/z1 p153e/abs1/z2 p153e/abs1/z3 -/
+    @key p153e/abs1/satz1 p153e/abs1/z1 p153e/abs1/z2 p153e/abs1/z3 -/
 def tatbestand153e (h : Handlung153e) (gewerbsmaessig verbindungGroessereZahl : Wertung) : Wertung :=
   Wertung.und gewerbsmaessig
     (match h with
@@ -429,7 +426,8 @@ def tatbestand153e (h : Handlung153e) (gewerbsmaessig verbindungGroessereZahl : 
      | .fuehrend => verbindungGroessereZahl
      | .keine => .nein)
 
-/-- § 153e Abs 1: bis zu zwei Jahren. -/
+/-- § 153e Abs 1: bis zu zwei Jahren.
+    @key p153e/abs1/s1 -/
 def rahmen153e : Rahmen := Rahmen.bis' 24
 
 /-- § 153e: Prüfausgang. -/
@@ -449,5 +447,13 @@ theorem richtwert_zehn :
 
 /-- **Satz (Strafdrohung des § 153e):** Bis zu zwei Jahren, ohne Geldstrafe. -/
 theorem rahmen153e_wert : rahmen153e = Rahmen.bis' 24 ∧ rahmen153e = ⟨0, .monate 24, none⟩ := by decide
+
+/-- **Satz (jedes Merkmal des § 153 nötig):** Ohne Missbrauch (Verstoß gegen Schutzregeln, unvertretbar) und ohne Schaden ist der
+    Tatbestand nicht erfüllt, auch wenn die übrigen Merkmale feststehen. -/
+theorem untreue_missbrauch_und_schaden :
+    untreue { beispielUntreue with verstossSchutzregel := .nein } = .nichtErfuellt ∧
+    untreue { beispielUntreue with unvertretbar := .nein } = .nichtErfuellt ∧
+    untreue { beispielUntreue with schaden := .nein } = .nichtErfuellt ∧
+    untreue { beispielUntreue with schaden := .offen } = .offen := by decide
 
 end AustrianLawLean.StGB.Untreue

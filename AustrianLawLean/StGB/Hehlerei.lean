@@ -42,7 +42,7 @@ je Paragraph gelesen; mehr als zehn Treffer, die übrigen nicht gelesen. Nicht a
 * **Tathandlung:** OGH RS0119272: »Als Unterstützung durch den Hehler ist jede Handlung anzusehen, die objektiv geeignet ist, dem Täter das Verheimlichen oder Verhandeln zu ermöglichen. Ein Erfolg der Unterstützungshandlung ist für die Erfüllung des Tatbestands nicht erforderlich.« OGH RS0094947: Ein Verheimlichen setzt einen eingesetzten Verschleierungseffekt voraus. OGH RS0095357: »1.) ist ein alternativer Mischtatbestand, 2.) läßt Wahlfeststellungen innert der (nach Ordnungszahlen getrennt beschriebenen) Tatbehandlungen zu.«
 * **Vortäter und Beteiligte:** OGH RS0091358: »Der an der Vortat als Täter oder als Mitschuldiger Beteiligte kann sich einer Teilnehmung an derselben strafbaren Handlung (Verwertung des gestohlenen oder veruntreuten Gutes) nicht gesondert schuldig machen.« OGH RS0090397: »Eine nach der materiellen Vollendung des Diebstahls gewährte Unterstützung der Täter durch einen Dritten kann regelmäßig nur dem Tatbestand der Hehlerei nach § 164 Abs 1 Z 1 (allenfalls auch Abs 2 und Abs 3) StGB unterstellt werden«. Deshalb das Feld `anVortatBeteiligt`; die Beteiligung selbst (§ 12) prüft der Aufrufer. OGH RS0090384 (vorherige Zusage kann psychische Beitragstäterschaft sein), RS0094974 (echte Konkurrenz mit Begünstigung) sind Beteiligung und Konkurrenz.
 * **Eigentum und Hehlerei:** OGH RS0095488: »Wer an einer Sache bereits Eigentum erworben hat (hier: durch gutgläubigen Erwerb vom befugten Gewerbsmann nach § 367 ABGB) kann, auch wenn er später die wahre Herkunft erfährt, nicht mehr Hehlerei daran begehen« Das ist Teil der Wertung `vortat` (die Sache ist durch die Vortat erlangt und noch „diese Sache“); nicht eigens modelliert.
-* **Geldwäscherei Vortäter (§ 165):** OGH RS0133923: »Jede Form der Beteiligung an der Vortat macht zum Vortäter und verhindert damit eine Strafbarkeit nach § 165 Abs 2 StGB.« OGH RS0134848: »Wer selbst Vortäter ist, kann sich seit BGBl I 2010/38 (Inkrafttreten am 1. Juli 2010) der Geldwäscherei nach § 165 Abs 1 StGB strafbar machen ("Eigengeldwäscherei").« Daher wirkt die Beteiligung an der Vortat nur bei Abs 2 (Feld `anVortatBeteiligt`), nicht bei Abs 1.
+* **Geldwäscherei Vortäter (§ 165):** OGH RS0133923: »Jede Form der Beteiligung an der Vortat macht zum Vortäter und verhindert damit eine Strafbarkeit nach § 165 Abs 2 StGB.« OGH RS0134848: »Wer selbst Vortäter ist, kann sich seit BGBl I 2010/38 (Inkrafttreten am 1. Juli 2010) der Geldwäscherei nach § 165 Abs 1 StGB strafbar machen ("Eigengeldwäscherei").« Daher wirkt die Beteiligung an der Vortat nur bei Abs 2 (Feld `anVortatBeteiligt`), nicht bei Abs 1 und nicht bei Abs 3 (dort verlangt der Wortlaut keine Vortat, der Rechtssatz betrifft Abs 2).
 * **Vortat bei Geldwäscherei:** OGH RS0134411: »Die von § 165 Abs 2 StGB verlangte Vortat muss in dem von § 165 Abs 7 StGB bezeichneten Ursachenzusammenhang ("rührt ... her") für den Täter einen Vermögensbestandteil erbracht haben, tatbestandsmäßig und rechtswidrig begangen worden sein« OGH RS0130928: »Die von § 165 Abs 1 und 2 StGB verlangte Vortat kann auch im Ausland begangen worden sein, muss aber jedenfalls – nach österreichischem Recht beurteilt – einer strafbaren Handlung aus dem in § 165 Abs 1 StGB normierten Vortatenkatalog subsumiert werden können und am Tatort strafbar sein.« Zur Tatortstrafbarkeit sagt § 165 Abs 5 Z 2 selbst eine Ausnahme (Auslandstat); der Rechtssatz nennt sie nicht (siehe Spannungen).
 * **Vermögensbestandteile:** OGH RS0142707: »Ein auf einem Konto eingelangter, aus einer Vortat iSd § 165 StGB herrührender Buchgeldbetrag ist grundsätzlich ein geldwäschereitauglicher Vermögensbestandteil iSd § 165 Abs 6 StGB.« OGH RS0093878 (Giralgeld), RS0129615 (alternatives Mischdelikt: mehrere Begehungsformen am selben Vermögensbestandteil sind eine Tat), RS0129616 (»An sich gebracht« bei faktischer Verfügungsmacht) und RS0094983 (Geldkoffer, Tarnungseffekt) sind Auslegung von Tathandlung und Gegenstand.
 * **§ 165a:** Zu § 165a wurden keine Rechtssätze gefunden (0 Treffer).
@@ -50,13 +50,13 @@ je Paragraph gelesen; mehr als zehn Treffer, die übrigen nicht gelesen. Nicht a
 ## Spannungen
 
 ### Der Rechtssatz verlangt Strafbarkeit am Tatort bei Auslandstaten, ohne die Ausnahme der Richtlinientaten zu nennen
-**Art:** Novelle
+**Art:** Höchstgericht
 
 **Wortlaut:** § 165 Abs 5 Z 2 Satz 1: „im Ausland begangen wurden, ohne den österreichischen Strafgesetzen zu unterliegen, aber sowohl nach den österreichischen Strafgesetzen als auch – sofern es sich nicht um Taten nach Art. 2 Z 1 lit. a bis e und h der Richtlinie (EU) 2018/1673 über die strafrechtliche Bekämpfung der Geldwäsche, ABl.“
 
 **Rechtsprechung:** OGH RS0130928 (22. Februar 2022): »muss aber jedenfalls – nach österreichischem Recht beurteilt – einer strafbaren Handlung aus dem in § 165 Abs 1 StGB normierten Vortatenkatalog subsumiert werden können und am Tatort strafbar sein.«
 
-**Modell:** Das Modell folgt dem Wortlaut: Die Tatortstrafbarkeit wird bei den Taten nach Art 2 Z 1 lit a bis e und h der Richtlinie nicht verlangt (`istKriminelleTaetigkeit`, Feld `richtlinientat`). Ob der Rechtssatz die Ausnahme verneint, ist nicht entschieden; der Rechtssatz sagt über sie nichts.
+**Modell:** Das Modell folgt dem Wortlaut: Die Tatortstrafbarkeit wird bei den Taten nach Art 2 Z 1 lit a bis e und h der Richtlinie nicht verlangt (`istKriminelleTaetigkeit`, Feld `richtlinientat`). Ob der Rechtssatz die Ausnahme verneint, ist nicht entschieden; der Rechtssatz sagt über sie nichts. Die Ausnahme für Richtlinientaten steht seit BGBl I Nr 159/2021 in der Gesamtfassung; der Rechtssatz trägt eine Entscheidung vom 22. Februar 2022, also nach dieser Änderung. Dass er die Ausnahme übergeht, ist deshalb keine belegte Folge einer Novelle.
 
 **Wortlautfragen:**
 * § 164 Abs 4 Satz 2 verlangt eine Vortat, die „aus einem anderen Grund als wegen gewerbsmäßiger Begehung“ mit mindestens fünf Jahren bedroht ist; das Modell nimmt den Höchstrahmen der Vortat ohne Gewerbsmäßigkeit als Eingabe (`vortatDrohungOhneGewerbsmaessigkeit`).
@@ -301,15 +301,26 @@ structure Geldwaescherei where
   anVortatBeteiligt : Bool
   /-- Abs 4: Mitglied einer kriminellen Vereinigung, die sich zur fortgesetzten Geldwäscherei verbunden hat. -/
   vereinigung : Bool
+  /-- Abs 3: Der Vermögensbestandteil unterliegt der Verfügungsmacht einer kriminellen Organisation (§ 278a) oder einer
+      terroristischen Vereinigung (§ 278b); nur bei `organisationMitWissen` erheblich. -/
+  verfuegungsmachtOrganisation : Wertung
+  /-- Abs 3: Der Täter handelt im Auftrag oder Interesse der Organisation; nur bei `organisationMitWissen` erheblich. -/
+  imAuftragOderInteresse : Wertung
 
-/-- § 165 Abs 1 bis 3, 6 und 7: Tatbestand. -/
+/-- § 165 Abs 1 bis 3, 6 und 7: Tatbestand. Abs 3 knüpft an die Verfügungsmacht der Organisation, an Auftrag oder Interesse und an
+    das Wissen an; eine kriminelle Tätigkeit nach Abs 5, das Herrühren und der Ausschluss des Vortäters (er stützt sich auf OGH
+    RS0133923, die Abs 2 betrifft) gelten dort nicht. Eine bloße Ersparnis ist auch hier kein Vermögensbestandteil.
+    @key p165/abs3 -/
 def tatbestand165 (g : Geldwaescherei) : Wertung :=
-  if g.handlung = .keine || g.gegenstand.blosseErsparnis || !istKriminelleTaetigkeit g.taetigkeit then .nein
-  else if g.anVortatBeteiligt && (g.handlung = .erwerbenMitWissen || g.handlung = .organisationMitWissen) then .nein
+  if g.handlung = .keine || g.gegenstand.blosseErsparnis then .nein
+  else if g.handlung = .organisationMitWissen then
+    Wertung.und g.verfuegungsmachtOrganisation (Wertung.und g.imAuftragOderInteresse g.vorsatzOderWissen)
+  else if !istKriminelleTaetigkeit g.taetigkeit then .nein
+  else if g.anVortatBeteiligt && g.handlung = .erwerbenMitWissen then .nein
   else Wertung.und g.gegenstand.herruehrt g.vorsatzOderWissen
 
 /-- § 165 Abs 1 bis 4: sechs Monate bis fünf Jahre; Wert über 50 000 Euro oder Vereinigung: ein bis zehn Jahre.
-    @key p165/abs1/z1 p165/abs1/z2 p165/abs1/s1 p165/abs2 p165/abs3 p165/abs4 p165/abs6 p165/abs7 -/
+    @key p165/abs1/z1 p165/abs1/z2 p165/abs1/s1 p165/abs2 p165/abs4 p165/abs6 p165/abs7 -/
 def geldwaescherei (g : Geldwaescherei) : Ergebnis :=
   aus (tatbestand165 g)
     (if uebersteigt g.gegenstand.wertCent wertgrenzeGeldwaescherei || g.vereinigung then Rahmen.vonBis 12 120 else Rahmen.vonBis 6 60)
@@ -317,7 +328,8 @@ def geldwaescherei (g : Geldwaescherei) : Ergebnis :=
 /-- Beispiel: Ein Täter wandelt Geld aus einem Betrug um, um die Herkunft zu verschleiern. -/
 def beispielGeldwaesche : Geldwaescherei :=
   { handlung := .umwandelnMitVorsatz, gegenstand := ⟨100000, false, .ja⟩, taetigkeit := ⟨36, false, true, false, false, false⟩,
-    vorsatzOderWissen := .ja, anVortatBeteiligt := false, vereinigung := false }
+    vorsatzOderWissen := .ja, anVortatBeteiligt := false, vereinigung := false, verfuegungsmachtOrganisation := .ja,
+    imAuftragOderInteresse := .ja }
 
 /-- **Satz (Stufe bei 50 000 Euro, streng):** Genau 50 000 Euro: sechs Monate bis fünf Jahre; ein Cent mehr oder Vereinigung: ein bis
     zehn Jahre. -/
@@ -335,8 +347,27 @@ theorem geldwaescherei_vortaeter :
     geldwaescherei { beispielGeldwaesche with handlung := .erwerbenMitWissen, anVortatBeteiligt := true } = .nichtErfuellt ∧
     geldwaescherei { beispielGeldwaesche with handlung := .erwerbenMitWissen, anVortatBeteiligt := false } =
       .strafbar (Rahmen.vonBis 6 60) ∧
-    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, anVortatBeteiligt := true } = .nichtErfuellt := by
+    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, anVortatBeteiligt := true } =
+      .strafbar (Rahmen.vonBis 6 60) := by
   decide
+
+/-- **Satz (Abs 3, Organisation):** Die Geldwäscherei für eine kriminelle Organisation verlangt weder eine kriminelle Tätigkeit nach
+    Abs 5 noch das Herrühren und schließt den Vortäter nicht aus; es braucht die Verfügungsmacht der Organisation, Auftrag oder
+    Interesse und das Wissen. Fehlt eines davon, ist der Tatbestand nicht erfüllt; ist es offen, ist der Ausgang offen. -/
+theorem geldwaescherei_organisation :
+    geldwaescherei { beispielGeldwaesche with taetigkeit := ⟨0, false, false, false, false, false⟩,
+                                              gegenstand := ⟨100000, false, .nein⟩, handlung := .organisationMitWissen } =
+      .strafbar (Rahmen.vonBis 6 60) ∧
+    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, verfuegungsmachtOrganisation := .nein } =
+      .nichtErfuellt ∧
+    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, imAuftragOderInteresse := .nein } =
+      .nichtErfuellt ∧
+    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, vorsatzOderWissen := .nein } = .nichtErfuellt ∧
+    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, imAuftragOderInteresse := .offen } = .offen ∧
+    geldwaescherei { beispielGeldwaesche with handlung := .organisationMitWissen, gegenstand := ⟨100000, true, .ja⟩ } =
+      .nichtErfuellt ∧
+    geldwaescherei { beispielGeldwaesche with handlung := .erwerbenMitWissen, verfuegungsmachtOrganisation := .nein } =
+      .strafbar (Rahmen.vonBis 6 60) := by decide
 
 /-- **Satz (Gegenstand, Vortat, Wissen):** Eine bloße Ersparnis ist kein Vermögensbestandteil; ohne kriminelle Tätigkeit keine
     Geldwäscherei; ist das Wissen oder das Herrühren offen, ist der Ausgang offen. -/

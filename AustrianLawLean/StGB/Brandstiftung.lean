@@ -27,7 +27,7 @@ abgefragt: VwGH und VfGH. Eingeordnet:
 * **Versuch statt Vollendung:** OGH RS0094987: »Nur Versuch, wenn ein Brand, der im Begriff steht, sich zu einer Feuersbrunst zu entwickeln, gelöscht werden kann, noch ehe er ein solches Ausmaß erreicht.« OGH RS0090314: Konnte der Brand noch bekämpft werden, bevor er sich ungehindert ausbreiten und den Umfang eines nicht mehr beherrschbaren Feuers erreichen konnte, liegt das Stadium des beendeten Versuchs vor. Das Modell gibt in diesem Fall (`feuersbrunst = nein`) „Tatbestand nicht erfüllt“ als vollendete Brandstiftung aus; ein Versuch ist nicht Gegenstand dieses Moduls.
 * **Gefährdung:** OGH RS0133325: »Bei Verwirklichung der ausdrücklich normierten Tatbestandsmerkmale des § 169 Abs 1 StGB wird die (mit Blick auf die Einordnung in den siebenten Abschnitt des Besonderen Teiles des StGB verlangte) Gefährdung ex lege unwiderleglich vermutet, womit dieser Tatbestand insoweit ein abstraktes Gefährdungsdelikt umschreibt.« OGH RS0094956: »Für die Erfüllung des ersten Deliktsfalles des § 169 StGB (Abs 1 dieser Gesetzesstelle) genügt die vorsätzliche Verursachung einer Feuersbrunst als solcher.« Daher hat Abs 1 kein Gefährdungsfeld; Abs 2 verlangt die Gefahr als eigenes Merkmal.
 * **Vorsatz:** OGH RS0094899: »Bedingter Vorsatz auf Herbeiführung einer Feuersbrunst reicht aus.« Das Feld `vorsatz` ist eine Wertung ohne Unterscheidung der Vorsatzarten.
-* **Größere Zahl:** OGH RS0066542: »Eine stringente ziffernmäßige Abgrenzung des Begriffs der "größeren Zahl" (zum Beispiel zehn) ist bedenklich, weil der Gesetzgeber selbst eine bestimmte Zahl hätte angeben können.« Das Modell setzt deshalb keine Mindestzahl; die Wertungen `groessereZahlTod` und `groessereZahlSchwer` bleiben Eingaben.
+* **Größere Zahl:** OGH RS0066542: »Eine stringente ziffernmäßige Abgrenzung des Begriffs der "größeren Zahl" (zum Beispiel zehn) ist bedenklich, weil der Gesetzgeber selbst eine bestimmte Zahl hätte angeben können.« Das Modell setzt deshalb keine Mindestzahl; die Wertungen `groessereZahlTod` und `groessereZahlSchwer` bleiben Eingaben; der Tod eines einzelnen Menschen genügt für Abs 3 (`todEinesMenschen`).
 * OGH RS0092212 (Zusatzfrage nach fahrlässiger Herbeiführung des Todes im Sinn der Qualifikation des Abs 3 im Geschworenenverfahren) betrifft das Verfahren und wird nicht verwertet.
 
 ## Spannungen
@@ -78,7 +78,9 @@ structure Brand where
   vorsatz : Wertung
   /-- Abs 2: Gefahr für Leib oder Leben (§ 89) des anderen oder eines Dritten oder für das Eigentum eines Dritten in großem Ausmaß. -/
   gefahr : Wertung
-  /-- Abs 3: Tod eines Menschen oder schwere Körperverletzung (§ 84 Abs 1) einer größeren Zahl von Menschen. -/
+  /-- Abs 3: Die Tat hat den Tod eines Menschen zur Folge (ein Mensch genügt). -/
+  todEinesMenschen : Wertung
+  /-- Abs 3: Die Tat hat schwere Körperverletzungen (§ 84 Abs 1) einer größeren Zahl von Menschen zur Folge. -/
   groessereZahlSchwer : Wertung
   /-- Abs 3: Viele Menschen wurden in Not versetzt. -/
   vieleInNot : Wertung
@@ -107,14 +109,14 @@ def brand (t : Brand) : Ergebnis :=
     | .ja => .strafbar (Rahmen.vonBis 120 240)
     | .offen => .offen
     | .nein =>
-      match Wertung.oder t.groessereZahlSchwer t.vieleInNot with
+      match Wertung.oder t.todEinesMenschen (Wertung.oder t.groessereZahlSchwer t.vieleInNot) with
       | .ja => .strafbar (Rahmen.vonBis 60 180)
       | .offen => .offen
       | .nein => .strafbar (Rahmen.vonBis 12 120)
 
 /-- Beispiel: Eine Feuersbrunst an einer fremden Sache ohne Einwilligung des Eigentümers, keine besonderen Folgen. -/
 def beispielBrand : Brand :=
-  { sache := .fremd .nein, feuersbrunst := .ja, vorsatz := .ja, gefahr := .nein, groessereZahlSchwer := .nein,
+  { sache := .fremd .nein, feuersbrunst := .ja, vorsatz := .ja, gefahr := .nein, todEinesMenschen := .nein, groessereZahlSchwer := .nein,
     vieleInNot := .nein, groessereZahlTod := .nein }
 
 /-- **Satz (Abs 1):** Eine Feuersbrunst an einer fremden Sache ohne Einwilligung ist mit ein bis zehn Jahren bedroht, ohne dass eine
@@ -138,6 +140,8 @@ theorem brand_abs2 :
     einer größeren Zahl auf zehn bis zwanzig Jahre; ist eine Folge offen, ist der Ausgang offen. -/
 theorem brand_folgen :
     brand { beispielBrand with groessereZahlSchwer := .ja } = .strafbar (Rahmen.vonBis 60 180) ∧
+    brand { beispielBrand with todEinesMenschen := .ja } = .strafbar (Rahmen.vonBis 60 180) ∧
+    brand { beispielBrand with todEinesMenschen := .offen } = .offen ∧
     brand { beispielBrand with vieleInNot := .ja } = .strafbar (Rahmen.vonBis 60 180) ∧
     brand { beispielBrand with groessereZahlTod := .ja } = .strafbar (Rahmen.vonBis 120 240) ∧
     brand { beispielBrand with groessereZahlTod := .ja, groessereZahlSchwer := .ja } = .strafbar (Rahmen.vonBis 120 240) ∧

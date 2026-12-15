@@ -373,4 +373,12 @@ def beteiligungStrafbar (beteiligt schonTaeterNachAndererNorm : Bool) : Bool := 
 theorem beteiligung_subsidiaer :
     beteiligungStrafbar true false = true ∧ beteiligungStrafbar true true = false ∧ beteiligungStrafbar false false = false := by decide
 
+/-- **Satz (Eignung zum erheblichen Schaden, Abs 1 und Abs 2 Z 1, nicht Abs 2 Z 2):** Ohne Eignung, einen erheblichen Schaden
+    herbeizuführen, ist Abs 1 und Abs 2 Z 1 nicht erfüllt; beim fehlenden gebotenen Bericht (Abs 2 Z 2) verlangt der Text sie nicht. -/
+theorem pruefbericht_eignung :
+    pruefbericht { beispielPruefer with geeignetErheblicherSchaden := .nein } = .nichtErfuellt ∧
+    pruefbericht { beispielPruefer with alternative := .abs2z1, geeignetErheblicherSchaden := .nein } = .nichtErfuellt ∧
+    pruefbericht { beispielPruefer with alternative := .abs2z2, geeignetErheblicherSchaden := .nein } = .strafbar (Rahmen.bis' 24) := by
+  decide
+
 end AustrianLawLean.StGB.Verbandsberichte

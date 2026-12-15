@@ -61,17 +61,17 @@ nicht gelesen. Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 * § 156 Abs 1 und § 162 Abs 1 nennen den Schuldner. Für leitende Angestellte (§ 161) bildet das Modell einen Täterkreis (`Taeter.kreis`); wer leitender Angestellter ist (§ 74 Abs 3), nimmt der Aufrufer als gegeben.
 
 ### Rechtssatz und Wortlaut nennen verschiedene Wertgrenzen für den Gläubigerausfall nach § 156 Abs 2
-**Art:** Novelle
+**Art:** Höchstgericht
 
 **Wortlaut:** § 156 Abs 2: „Wer durch die Tat einen 300 000 Euro übersteigenden Schaden herbeiführt, ist mit Freiheitsstrafe von einem bis zu zehn Jahren zu bestrafen.“
 
 **Rechtsprechung:** OGH RS0120531: »Die Deliktsqualifikation nach § 156 Abs 2 StGB kommt zur Anwendung, wenn der durch die Höhe der Vermögensverringerung limitierte Gläubigerausfall, das heißt die Summe der Forderungen, soweit sie unbefriedigt geblieben sind, 50.000 Euro übersteigt (WK-StGB - 2 § 156 Rz 31).«
 
-**Modell:** Das Modell rechnet mit dem Wortlaut (300 000 Euro, `Delikte.wertgrenzeGrossCent`) und mit dem Gläubigerausfall als Schaden; `krida_stufe_grenze` zeigt die Grenzfälle. Welche Zahl für welche Fassung galt, ist nicht abgefragt; der Rechtssatz nennt keine Fassung.
+**Modell:** Das Modell rechnet mit dem Wortlaut (300 000 Euro, `Delikte.wertgrenzeGrossCent`) und mit dem Gläubigerausfall als Schaden; `krida_stufe_grenze` zeigt die Grenzfälle. Welche Zahl für welche Fassung galt, ist nicht abgefragt; der Rechtssatz nennt keine Fassung. Ob die Abweichung auf eine Änderung der Wertgrenze zurückgeht, ist nicht belegt (die Fassungen wurden nicht abgefragt).
 
 ## Befunde
 
-* **Genau eine Norm je Täter (`taeter_genau_eine_norm`):** Ein Täter ist Schuldnerkreis (§§ 156, 162) oder Dritter (§§ 157, 163), nie beides.
+* **Zuordnung der Täter (`leitender_angestellter_gleich`):** Schuldner und leitende Angestellte (mit oder ohne Einverständnis) gehören zum Schuldnerkreis (§§ 156, 162), der Dritte zu §§ 157, 163.
 * **Stufe bei 300 000 Euro streng (`krida_stufe_grenze`):** Genau 300 000 Euro Ausfall bleiben bei sechs Monaten bis fünf Jahren, ein Cent mehr
   drohen ein bis zehn Jahre.
 * **§ 156 braucht keine Krise (`krida_ohne_krise`).**
@@ -85,8 +85,6 @@ nicht gelesen. Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 
 ## Nicht modelliert
 
-* @nicht-modelliert p159/abs4/satz1: Einleitung der Aufzählung; abgebildet in `rahmen159` mit den Ziffern.
-* @nicht-modelliert p159/abs5/satz1: Einleitung der Aufzählung; abgebildet in `Kridatraechtig`.
 * Zusammenrechnung (§ 29), Verjährung (§ 57), Konkurrenz und Beteiligung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -130,15 +128,11 @@ def Taeter.kreis : Taeter → Kreis
   | .leitenderAngestellterOhneEinverstaendnis => .schuldnerkreis
   | .dritter => .dritterKreis
 
-/-- **Satz:** Jeder Täter fällt in genau einen Kreis, also nach genau einer der beiden Normen (§ 156 oder § 157, § 162 oder § 163). -/
-theorem taeter_genau_eine_norm (t : Taeter) :
-    (t.kreis = .schuldnerkreis ∧ t.kreis ≠ .dritterKreis) ∨ (t.kreis = .dritterKreis ∧ t.kreis ≠ .schuldnerkreis) := by
-  cases t <;> simp [Taeter.kreis]
-
-/-- **Satz (§ 161, Einverständnis unerheblich):** Mit oder ohne Einverständnis wird der leitende Angestellte gleich behandelt. -/
+/-- **Satz (§ 161 Abs 1, Zuordnung der Täter):** Der Schuldner und der leitende Angestellte, mit oder ohne Einverständnis, gehören zum
+    Schuldnerkreis (§§ 156, 158, 159, 162), nur der Dritte zum Dritten-Kreis (§§ 157, 163). -/
 theorem leitender_angestellter_gleich :
-    Taeter.leitenderAngestellterEinverstanden.kreis = Taeter.leitenderAngestellterOhneEinverstaendnis.kreis ∧
-    Taeter.leitenderAngestellterEinverstanden.kreis = Taeter.schuldner.kreis := by decide
+    Taeter.schuldner.kreis = .schuldnerkreis ∧ Taeter.leitenderAngestellterEinverstanden.kreis = .schuldnerkreis ∧
+    Taeter.leitenderAngestellterOhneEinverstaendnis.kreis = .schuldnerkreis ∧ Taeter.dritter.kreis = .dritterKreis := by decide
 
 /-! ## §§ 156 und 157: Betrügerische Krida, Schädigung fremder Gläubiger -/
 
@@ -275,7 +269,7 @@ structure Kridatraechtig where
   z5 : Wertung
 
 /-- § 159 Abs 5: kridaträchtig handelt, wer entgegen den Grundsätzen ordentlichen Wirtschaftens eine der Ziffern verwirklicht.
-    @key p159/abs5/z1 p159/abs5/z2 p159/abs5/z3 p159/abs5/z4 p159/abs5/z5 -/
+    @key p159/abs5/satz1 p159/abs5/z1 p159/abs5/z2 p159/abs5/z3 p159/abs5/z4 p159/abs5/z5 -/
 def kridatraechtig (k : Kridatraechtig) : Wertung :=
   Wertung.und k.entgegenGrundsaetzen (Wertung.oder k.z1 (Wertung.oder k.z2 (Wertung.oder k.z3 (Wertung.oder k.z4 k.z5))))
 
@@ -322,7 +316,7 @@ def ausfallHoch (t : FahrlaessigeKrida) : Bool :=
 
 /-- § 159: bis zu einem Jahr oder 720 Tagessätze; Abs 4: bis zu zwei Jahren bei hohem Ausfall oder Schädigung der Existenz
     vieler Menschen (Z 3). Ist Z 3 offen und der Ausfall nicht hoch, ist der Ausgang offen.
-    @key p159/abs4/z1 p159/abs4/z2 p159/abs4/z3 -/
+    @key p159/abs4/satz1 p159/abs4/z1 p159/abs4/z2 p159/abs4/z3 -/
 def fahrlaessigeKrida (t : FahrlaessigeKrida) : Ergebnis :=
   match tatbestand159 t with
   | .nein => .nichtErfuellt
@@ -498,5 +492,16 @@ theorem ausfall_grenze_zahl :
     wertgrenzeBefriedigungsausfallCent = 100000000 ∧
     fahrlaessigeKrida { beispielFahrlaessig with ausfallCent := 100000000 } = .strafbar (Rahmen.bisOderGeld 12 720) ∧
     fahrlaessigeKrida { beispielFahrlaessig with ausfallCent := 100000001 } = .strafbar (Rahmen.bis' 24) := by decide
+
+/-- **Satz (§ 157, jedes Merkmal nötig):** Auch beim Dritten braucht es mehrere Gläubiger und den Befriedigungsausfall. -/
+theorem schaedigungFremderGlaeubiger_merkmale :
+    schaedigungFremderGlaeubiger { beispielKrida with taeter := .dritter, mehrereGlaeubiger := .nein } = .nichtErfuellt ∧
+    schaedigungFremderGlaeubiger { beispielKrida with taeter := .dritter, befriedigungAusgefallen := .nein } = .nichtErfuellt ∧
+    schaedigungFremderGlaeubiger { beispielKrida with taeter := .dritter, handlung := .nein } = .nichtErfuellt := by decide
+
+/-- **Satz (§ 159, grobe Fahrlässigkeit nötig):** Ohne grobe Fahrlässigkeit ist § 159 nicht erfüllt. -/
+theorem fahrlaessigeKrida_grobFahrlaessig :
+    fahrlaessigeKrida { beispielFahrlaessig with grobFahrlaessig := .nein } = .nichtErfuellt ∧
+    fahrlaessigeKrida { beispielFahrlaessig with grobFahrlaessig := .offen } = .offen := by decide
 
 end AustrianLawLean.StGB.Krida

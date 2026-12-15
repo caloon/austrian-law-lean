@@ -98,23 +98,17 @@ theorem stufe_vereinigung :
 
 /-! ## § 168f: ausgabenseitiger Betrug -/
 
-/-- Die Tathandlung des Abs 1. -/
-inductive Handlung where
-  /-- Z 1: unrechtmäßig erlangen oder zurückbehalten unter falschen Erklärungen oder Verletzung einer Informationspflicht. -/
-  | erlangen
-  /-- Z 2: zu anderen Zwecken missbräuchlich verwenden. -/
-  | missbrauch
-  deriving DecidableEq, Repr
-
 /-- Sachverhalt des ausgabenseitigen Betrugs. -/
 structure Betrug where
   /-- Mittel oder Vermögenswerte aus dem Haushalt der Union oder einem von ihr oder in ihrem Auftrag verwalteten Haushalt. -/
   unionsmittel : Wertung
   /-- Die Ausgaben stehen im Zusammenhang mit einer Auftragsvergabe (Abs 5). -/
   auftragsvergabe : Wertung
-  handlung : Handlung
-  /-- Der Erlangens- oder Verwendungsvorgang entspricht der Handlung (Z 1 oder Z 2). -/
-  handlungErfuellt : Wertung
+  /-- Z 1: unter Verwendung oder Vorlage falscher, unrichtiger oder unvollständiger Erklärungen oder Unterlagen oder unter
+      Verletzung einer spezifischen Informationspflicht unrechtmäßig erlangt oder zurückbehält. -/
+  z1ErlangtOderZurueckbehalten : Wertung
+  /-- Z 2: zu anderen Zwecken als jenen, für die sie ursprünglich gewährt wurden, missbräuchlich verwendet. -/
+  z2Missbraeuchlich : Wertung
   /-- Abs 2: Vorsatz, sich oder einen Dritten unrechtmäßig zu bereichern (bei Auftragsvergabe). -/
   bereicherungsvorsatz : Wertung
   /-- Durch die Tat herbeigeführter Schaden in Cent. -/
@@ -127,7 +121,7 @@ structure Betrug where
     @key p168f/abs1/satz1 p168f/abs1/z1 p168f/abs1/z2 p168f/abs2 p168f/abs5/satz1 -/
 def tatbestand168f (t : Betrug) : Wertung :=
   Wertung.und t.unionsmittel
-    (Wertung.und t.handlungErfuellt
+    (Wertung.und (Wertung.oder t.z1ErlangtOderZurueckbehalten t.z2Missbraeuchlich)
       (match t.auftragsvergabe with
        | .nein => .ja
        | .ja => t.bereicherungsvorsatz
@@ -139,7 +133,7 @@ def betrug168f (t : Betrug) : Ergebnis :=
 
 /-- Beispiel: Fördermittel werden mit falschen Erklärungen erlangt; keine Auftragsvergabe. -/
 def beispielBetrug : Betrug :=
-  { unionsmittel := .ja, auftragsvergabe := .nein, handlung := .erlangen, handlungErfuellt := .ja,
+  { unionsmittel := .ja, auftragsvergabe := .nein, z1ErlangtOderZurueckbehalten := .ja, z2Missbraeuchlich := .nein,
     bereicherungsvorsatz := .nein, schadenCent := 100000, vereinigung := false }
 
 /-- **Satz (Abs 1 und Abs 2):** Außerhalb der Auftragsvergabe genügt die Handlung; innerhalb der Auftragsvergabe braucht es den
@@ -151,7 +145,12 @@ theorem betrug168f_abs1_abs2 :
     betrug168f { beispielBetrug with auftragsvergabe := .ja, bereicherungsvorsatz := .ja } =
       .strafbar (Rahmen.bisOderGeld 6 360) ∧
     betrug168f { beispielBetrug with auftragsvergabe := .offen } = .offen ∧
-    betrug168f { beispielBetrug with handlungErfuellt := .nein, auftragsvergabe := .offen } = .nichtErfuellt ∧
+    betrug168f { beispielBetrug with z1ErlangtOderZurueckbehalten := .nein, auftragsvergabe := .offen } = .nichtErfuellt ∧
+    betrug168f { beispielBetrug with z1ErlangtOderZurueckbehalten := .nein, z2Missbraeuchlich := .ja } =
+      .strafbar (Rahmen.bisOderGeld 6 360) ∧
+    betrug168f { beispielBetrug with z1ErlangtOderZurueckbehalten := .offen } = .offen ∧
+    betrug168f { beispielBetrug with z1ErlangtOderZurueckbehalten := .offen, z2Missbraeuchlich := .ja } =
+      .strafbar (Rahmen.bisOderGeld 6 360) ∧
     betrug168f { beispielBetrug with unionsmittel := .nein } = .nichtErfuellt := by decide
 
 /-- **Satz (Schadensstufen bei § 168f):** Die Strafdrohung folgt dem Schaden; bei genau 5 000 Euro noch die Grundstufe. -/
@@ -204,5 +203,11 @@ theorem mittlere_grenze_zahl :
     wertgrenzeMittelCent = 10000000 ∧ stufe 10000000 false = Rahmen.bis' 36 ∧ stufe 10000001 false = Rahmen.vonBis 6 60 ∧
     betrug168f { beispielBetrug with schadenCent := 10000001 } = .strafbar (Rahmen.vonBis 6 60) ∧
     betrug168f { beispielBetrug with schadenCent := 10000000 } = .strafbar (Rahmen.bis' 36) := by decide
+
+/-- **Satz (jedes Merkmal des § 168g nötig):** Ohne zweckwidrige Verwendung oder ohne Schädigung der Interessen der Union ist § 168g
+    nicht erfüllt. -/
+theorem missbrauch168g_merkmale :
+    missbrauch168g { beispielMissbrauch with zweckwidrig := .nein } = .nichtErfuellt ∧
+    missbrauch168g { beispielMissbrauch with unionGeschaedigt := .nein } = .nichtErfuellt := by decide
 
 end AustrianLawLean.StGB.EuFinanzInteressen

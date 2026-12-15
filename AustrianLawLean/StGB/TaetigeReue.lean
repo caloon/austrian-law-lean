@@ -40,7 +40,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * § 167 Abs 1 führt einen Katalog von Tatbeständen auf; das Vorenthalten von Dienstnehmerbeiträgen (§ 153c) kommt darin nicht vor
   (§ 153c Abs 3 hat eigene Regeln, `StGB.Untreue`), ebenso nicht Raub, Erpressung, Geldwäscherei (§ 165a hat eigene Regeln) und
   Brandstiftung. Das Modell folgt der Aufzählung (`Delikt167.imKatalog`).
-* § 167 Abs 3 nennt die Selbstanzeige „im Zug“ des Erlags; wann das noch im Zug der Selbstanzeige geschieht, sagt der Text nicht.
+* § 167 Abs 3 nennt den Erlag „im Zug“ der Selbstanzeige; wann das noch im Zug der Selbstanzeige geschieht, sagt der Text nicht. Das Modell führt dafür eine Wertung (`selbstanzeigeMitErlag`), die offen sein kann; „binnen einer bestimmten Zeit“ (Abs 2 Z 2) ist das Feld `binnenBestimmterZeit` der Verpflichtung.
 
 ## Befunde
 
@@ -57,7 +57,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p167/abs2/z2/satz2: Wiederaufleben der Strafbarkeit bei Nichteinhalten; abgebildet in `Gutmachung.verpflichtet` mit `eingehalten`, dort `false` hebt die Wirkung auf (Doc `reueWirkt`).
 * Die Gesamttat (RS0090642), Verjährung, Beteiligung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -98,9 +97,10 @@ inductive Gutmachung where
   | keine
   /-- Abs 2 Z 1: den ganzen aus der Tat entstandenen Schaden gutgemacht. -/
   | ganz
-  /-- Abs 2 Z 2: sich vertraglich verpflichtet, dem Verletzten binnen einer bestimmten Zeit Gutmachung zu leisten (Satz 1); hält er
-      die Verpflichtung nicht ein, lebt die Strafbarkeit wieder auf (Satz 2). -/
-  | verpflichtet (eingehalten : Bool)
+  /-- Abs 2 Z 2: sich vertraglich verpflichtet, dem Verletzten Gutmachung zu leisten, und zwar binnen einer bestimmten Zeit
+      (`binnenBestimmterZeit`, OGH RS0095387; Satz 1); hält er die Verpflichtung nicht ein (`eingehalten`), lebt die Strafbarkeit
+      wieder auf (Satz 2). -/
+  | verpflichtet (binnenBestimmterZeit : Bool) (eingehalten : Bool)
   deriving DecidableEq, Repr
 
 /-- Wer hat gutgemacht? (Abs 4) -/
@@ -124,8 +124,8 @@ structure Reue where
   /-- Abs 4: Der Täter hat sich um die Schadensgutmachung ernstlich bemüht. -/
   ernstlichBemueht : Bool
   /-- Abs 3: Der ganze Schaden wurde im Zug einer Selbstanzeige, die der Behörde das Verschulden offenbart, durch Erlag bei dieser
-      Behörde gutgemacht. -/
-  selbstanzeigeMitErlag : Bool
+      Behörde gutgemacht. „Im Zug“ ist ein unbestimmter Rechtsbegriff, daher eine Wertung (`offen` möglich). -/
+  selbstanzeigeMitErlag : Wertung
 
 /-- Vor der Kenntnis der Behörde (§ 151 Abs 3). -/
 def vorKenntnis (k : Option Stelle) : Bool :=
@@ -140,7 +140,7 @@ def gutmachungWirkt (r : Reue) : Bool :=
   (match r.gutmachung with
    | .keine => false
    | .ganz => true
-   | .verpflichtet e => e) &&
+   | .verpflichtet frist e => frist && e) &&
     (match r.gutmacher with
      | .taeter => true
      | .dritter => r.ernstlichBemueht)
@@ -150,9 +150,9 @@ def gutmachungWirkt (r : Reue) : Bool :=
     @key p167/abs2/satz1 p167/abs3 -/
 def reueWirkt (r : Reue) : Wertung :=
   if !r.delikt.imKatalog then .nein
-  else if r.selbstanzeigeMitErlag then .ja
-  else if !(vorKenntnis r.kenntnisVon && gutmachungWirkt r) then .nein
-  else Wertung.nicht r.gezwungen
+  else
+    Wertung.oder r.selbstanzeigeMitErlag
+      (if !(vorKenntnis r.kenntnisVon && gutmachungWirkt r) then .nein else Wertung.nicht r.gezwungen)
 
 /-- Die tätige Reue wird auf das Ergebnis eines Tatbestands angewendet: Aus „strafbar“ wird bei wirksamer Reue „strafaufgehoben“, bei
     offener Reue „offen“; alle anderen Ausgänge bleiben. -/
@@ -168,7 +168,7 @@ def mitTaetigerReue (e : Ergebnis) (r : Reue) : Ergebnis :=
 /-- Beispiel: Ein Täter macht den ganzen Schaden gut, bevor eine Behörde davon erfahren hat. -/
 def beispielReue : Reue :=
   { delikt := .betrug, kenntnisVon := none, gezwungen := .nein, gutmachung := .ganz, gutmacher := .taeter,
-    ernstlichBemueht := false, selbstanzeigeMitErlag := false }
+    ernstlichBemueht := false, selbstanzeigeMitErlag := .nein }
 
 /-- **Satz:** Die tätige Reue wirkt vor der Kenntnis der Behörde, nicht danach; das Konkursgericht ist keine Behörde (OGH RS0119506);
     ein gezwungener Täter hat keine tätige Reue; ist das Gezwungensein offen, ist der Ausgang offen. -/
@@ -184,15 +184,18 @@ theorem reue_pruefung :
 /-- **Satz (Selbstanzeige mit Erlag, Abs 3):** Auch nach der Kenntnis der Behörde, wenn der Schaden im Zug der Selbstanzeige durch
     Erlag gutgemacht wird. -/
 theorem selbstanzeige_erlag :
-    reueWirkt { beispielReue with kenntnisVon := some .strafverfolgungsbehoerde, gutmachung := .keine, selbstanzeigeMitErlag := true } =
+    reueWirkt { beispielReue with kenntnisVon := some .strafverfolgungsbehoerde, gutmachung := .keine, selbstanzeigeMitErlag := .ja } =
       .ja ∧
-    reueWirkt { beispielReue with delikt := .anderes, selbstanzeigeMitErlag := true } = .nein := by decide
+    reueWirkt { beispielReue with delikt := .anderes, selbstanzeigeMitErlag := .ja } = .nein ∧
+    reueWirkt { beispielReue with kenntnisVon := some .strafverfolgungsbehoerde, selbstanzeigeMitErlag := .offen } = .offen ∧
+    reueWirkt { beispielReue with kenntnisVon := some .strafverfolgungsbehoerde, selbstanzeigeMitErlag := .nein } = .nein := by decide
 
 /-- **Satz (Verpflichtung, Abs 2 Z 2):** Die vertragliche Verpflichtung wirkt, solange sie eingehalten wird; ein Bruch lässt die
     Strafbarkeit wieder aufleben. -/
 theorem reue_verpflichtung :
-    reueWirkt { beispielReue with gutmachung := .verpflichtet true } = .ja ∧
-    reueWirkt { beispielReue with gutmachung := .verpflichtet false } = .nein := by decide
+    reueWirkt { beispielReue with gutmachung := .verpflichtet true true } = .ja ∧
+    reueWirkt { beispielReue with gutmachung := .verpflichtet true false } = .nein ∧
+    reueWirkt { beispielReue with gutmachung := .verpflichtet false true } = .nein := by decide
 
 /-- **Satz (Dritte, Abs 4):** Gutmachung durch einen Dritten wirkt nur bei ernstlichem Bemühen des Täters. -/
 theorem reue_dritter :

@@ -121,6 +121,13 @@ theorem gewerbsmaessigerBetrug_grenze :
     gewerbsmaessigerBetrug ⟨.ja, .ja, Delikte.wertgrenzeKleinCent + 1, false⟩ = .strafbar (Rahmen.vonBis 6 60) ∧
     gewerbsmaessigerBetrug ⟨.ja, .ja, 0, true⟩ = .strafbar (Rahmen.vonBis 6 60) := by decide
 
+/-- **Satz (Schaden über 300 000 Euro):** § 148 nennt § 147 Abs 3 nicht; das Modell bleibt auch über 300 000 Euro bei sechs Monaten bis
+    fünf Jahren (Wortlautfrage, siehe oben). Die Strafdrohung des § 147 Abs 3 (ein bis zehn Jahre) ist strenger und steht in
+    `Delikte.strafrahmenBetrug`; das Ergebnis dieses Moduls ersetzt sie nicht. -/
+theorem gewerbsmaessigerBetrug_ueber_300000 :
+    gewerbsmaessigerBetrug ⟨.ja, .ja, Delikte.wertgrenzeGrossCent + 1, false⟩ = .strafbar (Rahmen.vonBis 6 60) ∧
+    Delikte.strafrahmenBetrug (Delikte.wertgrenzeGrossCent + 1) false = .freiheitsstrafeMonate 12 120 := by decide
+
 /-- **Satz (ohne Gewerbsmäßigkeit nicht erfüllt):** Fehlt die Gewerbsmäßigkeit, ist § 148 nicht erfüllt (der Betrug nach § 146
     bleibt); ist sie offen, bleibt der Ausgang offen. -/
 theorem gewerbsmaessigerBetrug_gewerbsmaessigkeit :
@@ -137,9 +144,11 @@ structure Datenverarbeitung where
   beeinflusst : Wertung
   /-- Der Vermögensschaden ist die unmittelbare Folge der Beeinflussung (OGH RS0094395). -/
   unmittelbar : Wertung
+  /-- Der andere wird dadurch am Vermögen geschädigt. -/
+  schaden : Wertung
   /-- Vorsatz, sich oder einen Dritten unrechtmäßig zu bereichern. -/
   bereicherungsvorsatz : Wertung
-  /-- Schaden in Cent. -/
+  /-- Schaden in Cent (für die Stufen; ob ein Schaden vorliegt, sagt `schaden`). -/
   schadenCent : Nat
   /-- Gewerbsmäßig begangen. -/
   gewerbsmaessig : Bool
@@ -152,7 +161,7 @@ structure Datenverarbeitung where
 /-- § 148a Abs 1: Tatbestand.
     @key p148a/abs1 -/
 def tatbestand148a (t : Datenverarbeitung) : Wertung :=
-  Wertung.und t.beeinflusst (Wertung.und t.unmittelbar t.bereicherungsvorsatz)
+  Wertung.und t.beeinflusst (Wertung.und t.unmittelbar (Wertung.und t.schaden t.bereicherungsvorsatz))
 
 /-- § 148a Abs 1 bis 4: die strengste erfüllte Stufe bestimmt den Rahmen. Abs 1: bis sechs Monate oder 360 Tagessätze; Abs 2:
     gewerbsmäßig oder Schaden über 5 000 Euro bis drei Jahre, Schaden über 300 000 Euro ein bis zehn Jahre; Abs 3: bis drei
@@ -171,7 +180,7 @@ def datenverarbeitung (t : Datenverarbeitung) : Ergebnis := aus (tatbestand148a 
 
 /-- Beispiel: Manipulation einer Abrechnung ohne Qualifikation. -/
 def beispielDaten : Datenverarbeitung :=
-  { beeinflusst := .ja, unmittelbar := .ja, bereicherungsvorsatz := .ja, schadenCent := 100000, gewerbsmaessig := false,
+  { beeinflusst := .ja, unmittelbar := .ja, schaden := .ja, bereicherungsvorsatz := .ja, schadenCent := 100000, gewerbsmaessig := false,
     abs3Handlung := false, vereinigung := false }
 
 /-- **Satz (Stufen):** Grundstrafdrohung bis sechs Monate oder Geldstrafe; bei Schaden über 5 000 Euro bis drei Jahre; über
@@ -193,6 +202,13 @@ theorem datenverarbeitung_stufen :
 theorem datenverarbeitung_unmittelbarkeit :
     datenverarbeitung { beispielDaten with unmittelbar := .nein } = .nichtErfuellt ∧
     datenverarbeitung { beispielDaten with unmittelbar := .offen } = .offen := by decide
+
+/-- **Satz (Vermögensschaden):** Ohne Schaden am Vermögen ist § 148a nicht erfüllt, auch wenn eine Zahl für den Schaden angegeben
+    ist; ein offener Schaden lässt den Ausgang offen. -/
+theorem datenverarbeitung_schaden :
+    datenverarbeitung { beispielDaten with schaden := .nein } = .nichtErfuellt ∧
+    datenverarbeitung { beispielDaten with schaden := .nein, schadenCent := 0 } = .nichtErfuellt ∧
+    datenverarbeitung { beispielDaten with schaden := .offen } = .offen := by decide
 
 /-! ## § 149: Erschleichung einer Leistung -/
 

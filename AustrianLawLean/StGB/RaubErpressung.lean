@@ -73,9 +73,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p145/abs1/satz1: Einleitung der Aufzählung; sie ist in `schwereErpressung` mit den Ziffern abgebildet (die Verweise stehen bei den Ziffern).
-* @nicht-modelliert p145/abs2/satz1: Einleitung der Aufzählung des Abs 2; abgebildet mit den Ziffern.
-* @nicht-modelliert p145/abs1/s1: Schlussteil mit der Strafdrohung; die Strafdrohung steht in `rahmen145`.
 * Versuch (§ 15), Beteiligung (§ 12), Konkurrenz und Strafzumessung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -275,7 +272,8 @@ def z1 (e : SchwereErpressung) : Wertung :=
 def uebrigeQualifikation (e : SchwereErpressung) : Wertung :=
   Wertung.oder e.qualvoll (Wertung.oder e.gewerbsmaessig (Wertung.oder e.fortgesetzt (Wertung.ofBool e.selbstmordFolge)))
 
-/-- § 145: Tatbestand, wenn die Erpressung und eine Qualifikation erfüllt sind. -/
+/-- § 145: Tatbestand, wenn die Erpressung („Wer eine Erpressung begeht“) und eine Qualifikation erfüllt sind.
+    @key p145/abs1/satz1 p145/abs2/satz1 -/
 def tatbestand145 (e : SchwereErpressung) : Wertung :=
   Wertung.und e.erpressung (Wertung.oder (z1 e) (uebrigeQualifikation e))
 

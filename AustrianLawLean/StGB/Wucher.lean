@@ -40,13 +40,13 @@ Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 * § 155 Abs 1 verlangt „gewerbsmäßig“ (§ 70) schon für den Grundtatbestand, anders als § 154, wo die Gewerbsmäßigkeit erst Abs 3 qualifiziert.
 
 ### Der Rechtssatz zur schweren Schädigung nennt noch die Wertgrenze von 3 000 Euro
-**Art:** Novelle
+**Art:** Höchstgericht
 
 **Wortlaut:** § 153 Abs 3 (NOR40177265, ebenso § 164 Abs 3, NOR40173669): „Wer durch die Tat einen 5 000 Euro übersteigenden Schaden herbeiführt“; die erste Wertgrenze der Vermögensdelikte beträgt heute 5 000 Euro.
 
 **Rechtsprechung:** OGH RS0129650 (25. September 2014): »Eine solche liegt dann vor, wenn der Schaden des Einzelnen die erste der beiden bei Vermögensdelikten festgelegten Wertgrenzen von 3.000 Euro (vgl § 126 Abs 1 Z 7 StGB) übersteigt.«
 
-**Modell:** Das Modell rechnet mit der heute geltenden ersten Wertgrenze (`Delikte.wertgrenzeKleinCent`, 5 000 Euro), weil der Rechtssatz die erste der beiden bei Vermögensdelikten festgelegten Wertgrenzen nennt und nicht eine Zahl. Ob eine neuere Entscheidung die Grenze bestätigt, wurde nicht abgefragt; `schwerGeschaedigt_grenze` zeigt die Grenzfälle der gewählten Lesart.
+**Modell:** Das Modell rechnet mit der heute geltenden ersten Wertgrenze (`Delikte.wertgrenzeKleinCent`, 5 000 Euro), weil der Rechtssatz die erste der beiden bei Vermögensdelikten festgelegten Wertgrenzen nennt und nicht eine Zahl. Ob eine neuere Entscheidung die Grenze bestätigt, wurde nicht abgefragt; `schwerGeschaedigt_grenze` zeigt die Grenzfälle der gewählten Lesart. Ob die Abweichung auf eine Änderung der Wertgrenze zurückgeht, ist nicht belegt (die Fassungen wurden nicht abgefragt).
 
 ## Befunde
 
@@ -181,7 +181,9 @@ theorem geldwucher_forderungsverwertung :
     noch mit 3 000 Euro genannt, siehe Spannungen). -/
 def schwerGeschaedigt (schadenCent : Nat) : Bool := uebersteigt schadenCent Delikte.wertgrenzeKleinCent
 
-/-- „Größere Zahl“: mindestens zehn Personen mit schwerer Schädigung (OGH RS0129650: „zumindest zehn Personen“).
+/-- „Größere Zahl“: mindestens zehn Personen mit schwerer Schädigung. Der Rechtssatz RS0129650 nennt zehn als Mindestzahl
+    („zumindest zehn Personen“, notwendig); darunter ist die Qualifikation nicht erfüllt (`false`, nicht „offen“). Das weicht
+    von § 153e ab (`StGB.Untreue`, `groessereZahl153e`): dort nennt RS0127943 zehn nur als Richtwert, darunter bleibt es offen.
     @key p155/abs1 -/
 def groessereZahlSchwer (schaeden : List Nat) : Bool :=
   decide (10 ≤ (schaeden.filter schwerGeschaedigt).length)
@@ -238,5 +240,11 @@ theorem sachwucher_forderungsverwertung :
     sachwucher { beispielSache with forderungVerwertung := true, wucherischVerwertet := .ja } = .strafbar (Rahmen.bis' 36) ∧
     sachwucher { beispielSache with forderungVerwertung := true, wucherischVerwertet := .ja, gewerbsmaessig := .nein } =
       .nichtErfuellt := by decide
+
+/-- **Satz (Geldbedürfnis, § 154 Abs 1):** Ohne Leistung zur Befriedigung eines Geldbedürfnisses ist § 154 nicht erfüllt, auch wenn
+    die Ausbeutung feststeht; ist das Geldbedürfnis offen, ist der Ausgang offen. -/
+theorem geldwucher_geldbeduerfnis :
+    geldwucher { beispielGeld with geldbeduerfnis := .nein } = .nichtErfuellt ∧
+    geldwucher { beispielGeld with geldbeduerfnis := .offen } = .offen := by decide
 
 end AustrianLawLean.StGB.Wucher
