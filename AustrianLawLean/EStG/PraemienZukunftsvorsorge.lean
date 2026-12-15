@@ -170,6 +170,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 108d (0 T
 **Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Entscheidung abgefragt). Offene Wortlautfragen, vom Modell nicht entschieden:**
 
 * § 108h Abs 1 Z 2 lit b Satz 1 nennt „zwischen dem 31. Dezember 2009 und dem 1. August 2013“; lit a gilt für Abschlüsse „vor dem 1. Jänner 2010“, lit c für Abschlüsse „nach dem 31. Juli 2013“. Werden die Randtage eingeschlossen, treffen am 31. Dezember 2009 lit a und lit b und am 1. August 2013 lit b und lit c zusammen (Ergebnis `mehrdeutig`); werden sie ausgeschlossen, bleibt je Tag ein Band (`zwischen_lesarten`). Die Erklärung nach lit b ersetzt für frühere Verträge das Band der lit a, die Erklärung nach lit d stellt ab `anpassungAb` auf lit c um; das Modell liest „sowie für Vertragsabschlüsse vor dem 1. Jänner 2010, wenn eine Erklärung … abgegeben worden ist“ als Ersetzung, nicht als zusätzliche Anforderung.
+* § 108h Abs 1 Z 2 lit d Satz 1 verlangt die Erklärung „bis zum Ablauf der vertraglich vereinbarten Laufzeit“; was bei einer späteren Erklärung gilt, sagt der Text nicht. Das Modell lässt sie ohne Wirkung (`geltendesBand`, Parameter `laufzeitEnde`).
 * § 108g Abs 4 Satz 3 verlangt die Anforderung „bis spätestens Ende Februar“, ohne das Jahr zu nennen (`anforderungRechtzeitig` führt es als Parameter).
 * § 108g Abs 5 Satz 1 bis 3 kennt die Rückforderung bei einer Verfügung nach mindestens zehn Jahren (halber Betrag); zur Verfügung vor Ablauf von zehn Jahren sagt § 108g selbst nichts Eigenes zur Höhe, § 108i Abs 1 Satz 1 lässt Verfügungen erst nach Ablauf zu.
 * § 108e Abs 3 Z 2 Satz 2 begrenzt den Investitionszuwachs „höchstens in Höhe der Differenz“; nach Z 2 Satz 1 ist die Differenz schon um die Kosten der Wirtschaftsgüter mit anderer Begünstigung vermindert, der Zusatz ändert daher nichts (`differenz_hoechstens_zuwachs`).
@@ -903,29 +904,28 @@ inductive Anforderung where
     Verträge vor dem 1. Jänner 2010 das Band der lit a durch das Lebenszyklusmodell (lit b Satz 1: „sowie für
     Vertragsabschlüsse vor dem 1. Jänner 2010, wenn eine Erklärung … abgegeben worden ist“). Die Erklärung nach
     lit d (`erklaerungLitD`: Tag der Abgabe) stellt den Vertrag auf lit c um, ab dem Ende der Mindestlaufzeit,
-    bei späterer Erklärung ab deren Abgabe (lit d Satz 3, `anpassungAb`); vorher gilt das bisherige Band.
+    bei späterer Erklärung ab deren Abgabe (lit d Satz 3, `anpassungAb`); vorher gilt das bisherige Band. Die Erklärung muss nach Satz 1 bis zum Ablauf der vertraglich
+    vereinbarten Laufzeit (`laufzeitEnde`) abgegeben werden; eine spätere bleibt (Lesart) ohne Wirkung.
     Führt der Wortlaut zu mehreren Bändern, ist das Ergebnis `mehrdeutig`.
     @key p108h/abs1/z2/satz1, p108h/abs1/z2/litd/satz1 -/
 def geltendesBand (z : Zwischen) (abschluss : Datum) (erklaerungLitB : Bool) (erklaerungLitD : Option Datum)
-    (endeMindestlaufzeit tag : Datum) (alterEndeVorjahr : Nat) : Anforderung :=
-  match erklaerungLitD with
-  | some e =>
-    if Datum.le (anpassungAb endeMindestlaufzeit e) tag then .band (bandLitC alterEndeVorjahr)
-    else
-      -- vor der Anpassung gilt noch das bisherige Band
-      match (if litAGilt abschluss && !erklaerungLitB then [bandLitA] else []) ++
-          (if litBGilt z abschluss erklaerungLitB then [bandLitB alterEndeVorjahr] else []) ++
-          (if litCGilt abschluss then [bandLitC alterEndeVorjahr] else []) with
-      | [b] => .band b
-      | [] => .keine
-      | _ => .mehrdeutig
-  | none =>
+    (endeMindestlaufzeit tag : Datum) (alterEndeVorjahr : Nat) (laufzeitEnde : Datum) : Anforderung :=
+  -- das bisherige Band: genau eines der Bänder lit a bis c erfasst den Fall
+  let bisheriges : Anforderung :=
     match (if litAGilt abschluss && !erklaerungLitB then [bandLitA] else []) ++
         (if litBGilt z abschluss erklaerungLitB then [bandLitB alterEndeVorjahr] else []) ++
         (if litCGilt abschluss then [bandLitC alterEndeVorjahr] else []) with
     | [b] => .band b
     | [] => .keine
     | _ => .mehrdeutig
+  match erklaerungLitD with
+  | some e =>
+    -- Satz 1: die Erklärung wirkt nur, wenn sie bis zum Ablauf der vertraglich vereinbarten Laufzeit
+    -- abgegeben wird (Lesart: eine spätere Erklärung bleibt ohne Wirkung)
+    if Datum.le e laufzeitEnde && Datum.le (anpassungAb endeMindestlaufzeit e) tag then
+      .band (bandLitC alterEndeVorjahr)
+    else bisheriges
+  | none => bisheriges
 
 /-- Die Art der Veranlagungslinie nach Z 2: lit a und b oder lit c und d (für die Mindestanteile der Z 3
     Satz 3). -/
@@ -1039,25 +1039,29 @@ theorem baender_beispiele :
     nach lit b ersetzt das Band der lit a (Lebenszyklus statt 30 %), die Erklärung nach lit d stellt ab
     `anpassungAb` auf lit c um. -/
 theorem zwischen_lesarten :
-    geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .mehrdeutig ∧
-    geltendesBand .einschliesslich ⟨2013, 8, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2014, 1, 1⟩ 40 = .mehrdeutig ∧
-    geltendesBand .ausschliesslich ⟨2009, 12, 31⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .band ⟨30, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2013, 8, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2014, 1, 1⟩ 40 = .band ⟨15, some 60⟩ ∧
-    geltendesBand .ausschliesslich ⟨2013, 7, 31⟩ false none ⟨2025, 1, 1⟩ ⟨2014, 1, 1⟩ 40 = .band ⟨30, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2011, 6, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2012, 1, 1⟩ 52 = .band ⟨25, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2015, 6, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2016, 1, 1⟩ 52 = .band ⟨5, some 50⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 = .band ⟨30, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 = .band ⟨15, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2019, 12, 31⟩ 40 = .band ⟨30, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ 40 = .band ⟨15, some 60⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 4⟩ 40 = .band ⟨30, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 5⟩ 40 = .band ⟨15, some 60⟩ ∧
-    geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .mehrdeutig ∧
-    geltendesBand .ausschliesslich ⟨2010, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 = .band ⟨15, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2010, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2040, 1, 1⟩ ⟨2012, 1, 1⟩ 52 = .band ⟨25, none⟩ ∧
-    geltendesBand .ausschliesslich ⟨2015, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2040, 1, 1⟩ ⟨2016, 1, 1⟩ 52 = .band ⟨5, some 50⟩ ∧
-    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 =
-      geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 := by
+    geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .mehrdeutig ∧
+    geltendesBand .einschliesslich ⟨2013, 8, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2014, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .mehrdeutig ∧
+    geltendesBand .ausschliesslich ⟨2009, 12, 31⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2013, 8, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2014, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨15, some 60⟩ ∧
+    geltendesBand .ausschliesslich ⟨2013, 7, 31⟩ false none ⟨2025, 1, 1⟩ ⟨2014, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2011, 6, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2012, 1, 1⟩ 52 ⟨2030, 1, 1⟩ = .band ⟨25, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2015, 6, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2016, 1, 1⟩ 52 ⟨2030, 1, 1⟩ = .band ⟨5, some 50⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 ⟨2030, 1, 1⟩ = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 ⟨2030, 1, 1⟩ = .band ⟨15, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2019, 12, 31⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨15, some 60⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 4⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 5⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨15, some 60⟩ ∧
+    geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .mehrdeutig ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 ⟨2030, 1, 1⟩ = .band ⟨15, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2021, 1, 1⟩ 56 ⟨2030, 1, 1⟩ = .band ⟨5, some 50⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2020, 1, 1⟩ ⟨2031, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨15, some 60⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2030, 1, 2⟩) ⟨2020, 1, 1⟩ ⟨2031, 1, 1⟩ 40 ⟨2030, 1, 1⟩ = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2010, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 ⟨2030, 1, 1⟩ = .band ⟨15, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2010, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2040, 1, 1⟩ ⟨2012, 1, 1⟩ 52 ⟨2030, 1, 1⟩ = .band ⟨25, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2015, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2040, 1, 1⟩ ⟨2016, 1, 1⟩ 52 ⟨2030, 1, 1⟩ = .band ⟨5, some 50⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 ⟨2030, 1, 1⟩ =
+      geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 ⟨2030, 1, 1⟩ := by
   decide
 
 theorem quote_beispiele :

@@ -87,13 +87,14 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 109 (0 Tr
 * § 109 nennt „insgesamt“ 25 % und 75 %, sagt aber nichts zur Rundung; das Modell rechnet den Lohnsteueranteil als Rest (`aufteilung_summe`).
 * § 109b Abs 4 Strich 3 verweist auf die „österreichische Körperschaftsteuer gemäß § 22 Abs. 1 KStG 1988“, ohne einen Satz zu nennen; der Satz ist ein Parameter des Modells.
 * § 112 Z 2 Satz 3 knüpft die Folgen an die Versteuerung „sämtlicher“ Rücklagenbeträge im Veranlagungsjahr 1993; für eine Teilversteuerung sagt der Text nichts (`folgenFreiwilligerVersteuerung`).
+* § 112 Z 7 Satz 2 und Z 8 Satz 2 („Im Rahmen der Kapitalertragsteuer gilt jedoch § 123.“) nennen weder Erwerbszeitpunkt noch Jahresfenster; das Modell bindet sie an die Wertpapiere bzw. Beteiligungen des Satzes 1 und wendet das Fenster 1989 bis 1992 der Z 7 beim Kapitalertragsteuerabzug nicht an (`wertpapiereWeitergeltung`).
 
 ## Befunde
 
 * Die Aufteilung nach § 109 ergibt immer genau den verrechneten Betrag (`aufteilung_summe`).
 * § 109a ordnet selbst keine Mitteilung an, sondern nur über eine Verordnung; ohne Verordnung ist die Antwort `none`, nicht „keine Pflicht“ (`mitteilung109a_beispiele`).
 * § 109b: Genau 100 000 Euro Jahreszahlungen lösen keine Mitteilung aus, ein Cent mehr schon; ein Auslandssteuersatz, der um genau 10 Prozentpunkte unter der österreichischen Körperschaftsteuer liegt, lässt die Mitteilung entfallen, 0,01 Prozentpunkte weniger nicht (`mitteilung_beispiele`). Die Frist endet Ende Februar (Ende Jänner mit Vordruck) des Folgejahres, im Schaltjahr am 29. Februar (`kennung_frist_beispiele`).
-* § 112 gilt für Vorgänge vor dem 1. Jänner 1989; der 31. Dezember 1988 genügt, der 1. Jänner 1989 nicht (`weitergeltung_beispiele`). Z 7 und Z 8 lassen im Rahmen der Kapitalertragsteuer § 123 gelten; der Text bezieht das nur auf vor dem Stichtag Erworbenes, für spätere Erwerbe ist die Antwort `none` (`weitergeltung_wertpapiere_beispiele`). Der Auffüllungsteil bei Z 6 Satz 2 bleibt im steuerpflichtigen Gewinnanteil enthalten (`auffuellung_hoechstens_gewinn`).
+* § 112 gilt für Vorgänge vor dem 1. Jänner 1989; der 31. Dezember 1988 genügt, der 1. Jänner 1989 nicht (`weitergeltung_beispiele`). Z 7 und Z 8 lassen im Rahmen der Kapitalertragsteuer § 123 gelten; das Modell liest das (Lesart, der Text sagt es nicht ausdrücklich) als auf die Wertpapiere bzw. Beteiligungen des jeweiligen Satzes 1 bezogen, also auf vor dem Stichtag Erworbenes, für spätere Erwerbe ist die Antwort `none`; das Jahresfenster 1989 bis 1992 der Z 7 wird im Kapitalertragsteuerzweig nicht angewendet, weil der Text es nur der Veranlagung zuordnet (`weitergeltung_wertpapiere_beispiele`). Der Auffüllungsteil bei Z 6 Satz 2 bleibt im steuerpflichtigen Gewinnanteil enthalten (`auffuellung_hoechstens_gewinn`).
 
 **Annahmen:** Die Aufteilung nach § 109 ist in ganzen Cent gerechnet, der Anteil der veranlagten Einkommensteuer abgerundet. Beträge in § 109b sind in Cent, Steuersätze in Basispunkten. „Vor dem 1. Jänner 1989“ ist das Datum des Vorgangs, nicht das Ende des Wirtschaftsjahres, außer in Z 3 (Wirtschaftsjahr, das vor dem Stichtag abgelaufen ist). Die Verordnung nach § 109a ist nicht abgefragt und nicht modelliert. Die Bestimmungen des EStG 1972 selbst stehen nicht im Modell.
 
@@ -412,8 +413,11 @@ inductive Bestimmung where
 
 /-- Z 7: § 27 Abs 5 EStG 1972 gilt weiter für Wertpapiere, die vor dem 1. Jänner 1989 erworben worden sind,
     hinsichtlich der Veranlagung für die Jahre 1989 bis 1992 (Satz 1); im Rahmen der Kapitalertragsteuer gilt
-    jedoch § 123 (Satz 2), der nach seinem Text nur für vor dem 1. Jänner 1989 Erworbenes gilt. Außerhalb
-    dieser Bedingungen sagt Z 7 nichts (`none`).
+    jedoch § 123 (Satz 2). Lesart für Satz 2: „jedoch“ bezieht sich auf die Wertpapiere des Satzes 1, also auf
+    vor dem 1. Jänner 1989 erworbene; das Jahresfenster 1989 bis 1992 bezieht sich im Text auf die
+    „Veranlagung“, nicht auf den Kapitalertragsteuerabzug, und wird deshalb im Zweig der Kapitalertragsteuer
+    nicht angewendet (ob es dort auch gilt, sagt der Text nicht). Außerhalb dieser Bedingungen sagt Z 7 nichts
+    (`none`).
     @key p112/z7/satz1, p112/z7/satz2 -/
 def wertpapiereWeitergeltung (erwerb : Datum) (veranlagungsjahr : Nat) (kapitalertragsteuer : Bool) :
     Option Bestimmung :=
