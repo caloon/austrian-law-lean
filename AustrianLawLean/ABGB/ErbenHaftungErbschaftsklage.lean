@@ -48,7 +48,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 823 Abs 1 Satz 1 „Auch nach Einantwortung“: Der Satz macht die Einantwortung nicht zur Voraussetzung, das Modell hat daher keinen Parameter dafür.
 * § 823 Abs 1 Satz 2 sagt nur, womit das Eigentum an einzelnen Erbschaftstücken geltend gemacht wird; was mit der Erbschaft als Ganzer ist, sagt der Satz nicht, das Modell ordnet sie der Erbschaftsklage zu (Satz 1).
 * § 823 Abs 2 „in sinngemäßer Anwendung des Abs. 1“: Welche Teile des Abs 1 sinngemäß gelten (zum Beispiel für den Umfang), sagt der Wortlaut nicht; das Modell führt nur, dass der Bund die Klage gegen den eingeantworteten Erben erheben kann.
-* § 824 Satz 1 verweist auf „denjenigen Grundsätzen …, die für den redlichen oder unredlichen Besitzer im Hauptstück vom Besitz festgesetzt sind“. Welcher Grundsatz für den Beklagten gilt, hängt von seiner Redlichkeit ab (`ABGB.BesitzRedlichkeit`); das Modell nimmt sie als Eingabe (`Behandlung`). Der Zeitpunkt, ab dem ein redlicher Besitzer wie ein unredlicher zu behandeln ist (§ 338), steht in `ABGB.BesitzerRechte`; RS0017961 nennt für den redlichen Erbschaftsbesitzer die Klagszustellung (nur zitiert).
+* § 824 Satz 1 verweist auf „denjenigen Grundsätzen …, die für den redlichen oder unredlichen Besitzer im Hauptstück vom Besitz festgesetzt sind“. Welcher Grundsatz für den Beklagten gilt, hängt von seiner Redlichkeit ab (`ABGB.BesitzRedlichkeit`); das Modell nimmt sie als Eingabe (`redlich`, eine `Wertung`) und bildet sie auf `Behandlung` ab. Der Zeitpunkt, ab dem ein redlicher Besitzer wie ein unredlicher zu behandeln ist (§ 338), steht in `ABGB.BesitzerRechte`; RS0017961 nennt für den redlichen Erbschaftsbesitzer die Klagszustellung (nur zitiert).
 * § 824 Satz 2 „in der Zwischenzeit“ ist nicht definiert; das Modell nimmt als Tatsache, ob der Erwerb in der Zwischenzeit lag. Der Satz sagt nichts über einen unredlichen dritten Erwerber (kein Umkehrschluss: Verantwortung); das Modell nennt dort keine Aussage.
 
 ## Befunde
@@ -63,7 +63,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 **Weitere Annahme zu Grenzfällen:** Bei einer Division durch 0 (Erbteilsnenner 0) ist der Innenanteil 0; `umfang` verlangt nicht, dass der Zähler den Nenner nicht übersteigt.
 
-**Annahmen:** (1) Erbteile sind ganze Zähler über einem gemeinsamen Nenner. (2) Geldbeträge in Cent; die Verteilung rundet ab. (3) Tatsachen (Art der Erbantrittserklärung, Inventar, Einantwortung, Verurteilung, Erwerb in der Zwischenzeit) sind Pflichtfelder ohne Voreinstellung. (4) Die Redlichkeit des dritten Erwerbers ist eine `Wertung`, ebenso die Teilbarkeit der Schuld.
+**Annahmen:** (1) Erbteile sind ganze Zähler über einem gemeinsamen Nenner. (2) Geldbeträge in Cent; die Verteilung rundet ab. (3) Tatsachen (Art der Erbantrittserklärung, Inventar, Einantwortung, Verurteilung, Erwerb in der Zwischenzeit) sind Pflichtfelder ohne Voreinstellung. (4) Die Redlichkeit des dritten Erwerbers und des Beklagten nach § 824 Satz 1 ist eine `Wertung`, ebenso die Teilbarkeit der Schuld.
 
 ## Nicht modelliert
 
