@@ -2093,3 +2093,10 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.EStG.Gesetzeskopf
+import AustrianLawLean.EStG.Einkunftsarten
+import AustrianLawLean.EStG.Spendenabzug
+import AustrianLawLean.EStG.GewinnRueckstellungen
+import AustrianLawLean.EStG.AbsetzungAbnutzung
+import AustrianLawLean.EStG.Gewinnfreibetrag
+import AustrianLawLean.EStG.WerbungskostenAllgemein
