@@ -75,6 +75,8 @@ Niemand soll eine Aufgabe auf Dauer sperren. Eine Ansage gilt deshalb nur, solan
 
 - **Ansagen:** Wer ein Issue übernehmen will, schreibt dort einen kurzen Kommentar mit dem geplanten Umfang. Für eine
   Arbeit ohne Issue (etwa ein Gesetz ergänzen) ist der Draft-PR die Ansage; sein Titel nennt Gesetz und Paragraphen.
+  Bei freigegebenen Aufgaben (Label `agent-ready`) erkennt die Aufgabenliste die Zeilen `/claim`, `/release` und
+  `/submit`, siehe [Freiwillige Aufgaben](#freiwillige-aufgaben).
 - **72 Stunden bis zum Draft-PR:** Gibt es drei Tage nach dem Kommentar keinen Draft-PR, der das Issue nennt
   (`Refs #…`), ist die Ansage verfallen.
 - **7 Tage Fortschritt:** Ein Draft-PR hält die Ansage, solange er mindestens alle sieben Tage einen Commit oder einen

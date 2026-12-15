@@ -37,6 +37,7 @@
 <a href="protocol.txt">Protokoll lesen</a><span role="status"></span></div>
 </div>
 
+<noscript><p>Ohne JavaScript gilt der voreingestellte Auftrag oben. Kopiere ihn und passe Art, Größe und Zahl der Aufgaben von Hand an.</p></noscript>
 <script src="auftrag.js" defer></script>
 
 ## Aufgabenliste

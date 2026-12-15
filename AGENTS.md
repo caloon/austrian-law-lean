@@ -498,7 +498,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    buchstabiert (Person A, Person B; Kläger 1, Kläger 2), auch wenn ein Name in einer Quelle steht. In
    Praxisfällen auch keine erfundenen Namen, damit niemand sie für die echten Parteien hält. Erfundene
    Namen in den ausgedachten Fällen (`Faelle/`) sind keine Privatpersonen. Ebenso wenig Behörden, Gerichte,
-   Gesetzgeber und Autoren zitierter Literatur.
+   Gesetzgeber und Autoren zitierter Literatur. Auch öffentliche GitHub-Konten von Beitragenden (Hall of Fame,
+   Aufgabenliste, Berichte, Korrekturen) fallen nicht unter diese Regel; sie betrifft Beteiligte von Gerichts- und
+   Verwaltungsverfahren.
 
 ### Notizen zur Verbesserung der Arbeitsweise
 

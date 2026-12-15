@@ -64,7 +64,8 @@ erkennt nur die folgenden Kommentarzeilen und verweist auf offene PRs.
 Prüfe auch formlos abgegebene Ansagen und den Stand der PRs von Hand.
 Pro Konto höchstens eine offene Ansage. PRs im Review zählen nicht mit.
 Wähle bei belegten Aufgaben nur dann eine andere, wenn keine Nummer vorgegeben ist. Eine Ansage bindet den
-Maintainer nicht.
+Maintainer nicht. Ansagen ohne erkennbare Arbeit oder über die Grenze von einer je
+Konto hinaus kann das Projektteam entfernen.
 
 Für eine Ansage schreibe nach Zustimmung einen neuen Kommentar mit /claim
 allein in der ersten Zeile und dem geplanten Umfang darunter. Prüfe danach,
