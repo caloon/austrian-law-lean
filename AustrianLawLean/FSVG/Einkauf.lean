@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Freiberuflichen-
 10008423: § 20 (`NOR40210494`).
 
 Zitate:
-* **§ 20 Abs 1 Satz 1 und 4 bis 7 FSVG:** „Personen, die im Zeitpunkt des Inkrafttretens einer Verordnung nach § 2 Abs. 2 die
+* **§ 20 Abs 1 Satz 1 und 4 (Ausschlussgründe Z 1 bis 3) bis 7 FSVG:** „Personen, die im Zeitpunkt des Inkrafttretens einer Verordnung nach § 2 Abs. 2 die
   Voraussetzungen für den Eintritt der Pflichtversicherung in der Pensionsversicherung erfüllen, können auf Antrag nach Maßgabe
   der Bestimmungen der Abs. 2 bis 13 für die nach dem 31. Dezember 1957 und vor dem Zeitpunkt ihrer Einbeziehung gelegenen Zeiten
   durch Entrichtung von Beiträgen für den eigenen Versicherungsverlauf wirksame Versicherungszeiten einkaufen.“ […] „Ausgeschlossen
@@ -59,13 +59,13 @@ Keine aus Rechtsprechung oder Materialien belegt.
 * **Die Einkaufssumme ist Monate mal Monatsbetrag, für Männer und Frauen verschieden (`einkaufssumme_beispiel`,
   `frauen_billiger`):** 120 Monate kosten einen Mann 10 264,80 Euro, eine Frau 7 185,60 Euro (Betrag nach Abs 5, ohne die Erhöhung
   nach Abs 8).
-* **Härtefall (`haerte_zulaessig_gdw`):** Der herabgesetzte Monatsbetrag ist genau dann zulässig, wenn er höchstens der Betrag nach
+* **Härtefall (`haerte_zulaessig_gdw`, ausgewiesen als Entfaltung; Grenzen beidseitig in `haerte_grenze`):** Der herabgesetzte Monatsbetrag ist genau dann zulässig, wenn er höchstens der Betrag nach
   Abs 5 und mindestens ein Viertel davon ist (Lesart: ein Viertel wird aufgerundet).
-* **Teilzahlung (`zahlungsweise_ja`, `zahlungsweise_nein`, `zahlungsweise_offen`):** Ist die Zahlung in einem Betrag zumutbar,
+* **Teilzahlung (`zahlungsweise_ja`, `zahlungsweise_nein`, `zahlungsweise_offen`; ausgewiesen als Entfaltung):** Ist die Zahlung in einem Betrag zumutbar,
   gibt es keine Raten; ist sie es nicht, bis zu 60 Monatsraten; steht die wirtschaftliche Lage nicht fest, ist das Ergebnis offen.
 * **Raten und Verzug (`rate_grenze`, `verzug_grenze`):** Mit 60 Raten ist die Grenze erreicht, mit 61 nicht mehr; zwei
   aufeinanderfolgende Raten im Verzug lassen die Bewilligung bestehen, drei lassen sie erlöschen.
-* **Fälligkeit (`rate_faellig_beispiele`):** Die erste Rate ist am 20. des auf die Zustellung folgenden Kalendermonats fällig,
+* **Fälligkeit (an Beispielen gezeigt, `rate_faellig_beispiele`; kein ∀-Satz):** Die erste Rate ist am 20. des auf die Zustellung folgenden Kalendermonats fällig,
   jede weitere am 20. des folgenden Monats.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die Erhöhung der Beiträge um 8,5 % je Kalenderjahr nach dem 31. Dezember 1979 (Abs 8) ist

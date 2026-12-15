@@ -47,7 +47,7 @@ theorem frage_wohnsitzarzt :
 open FSVG.Pflichtversicherung in
 /-- **Frage:** Ich bin Gesellschafterin einer Gruppenpraxis; ob meine Tätigkeit „freiberuflich“ ist, ist für mich unklar. Bin ich
     pflichtversichert?
-    **Antwort:** Ja, in der Pensions- und in der Unfallversicherung (sofern keine Ausnahme nach § 5 FSVG zutrifft). Eine Tätigkeit im
+    **Antwort:** Ja, in der Pensions- und in der Unfallversicherung (sofern in der Pensionsversicherung keine Ausnahme nach § 5 FSVG, in der Unfallversicherung keine nach § 5b FSVG zutrifft). Eine Tätigkeit im
     Rahmen einer Gruppenpraxis ist nach § 2 Abs 2a Z 1 FSVG ausdrücklich eine freiberufliche Tätigkeit nach Abs 2; ohne diese
     Tätigkeit bliebe die Frage offen. -/
 theorem frage_gruppenpraxis :
@@ -62,7 +62,7 @@ theorem frage_gruppenpraxis :
 open FSVG.Beitrag in
 /-- **Frage:** Was zahle ich als Ärztin im Monat an Pensionsversicherungsbeitrag, wenn meine Beitragsgrundlage 2026 die
     Höchstbeitragsgrundlage von 8 085 Euro erreicht, und wie viel mehr als ein gewerblich Selbständiger?
-    **Antwort:** 1 617,00 Euro (20 Prozent); ein gewerblich Selbständiger zahlt auf derselben Grundlage 1 495,72 Euro (18,5 Prozent),
+    **Antwort:** Es sind 1 617,00 Euro (20 Prozent); ein gewerblich Selbständiger zahlt auf derselben Grundlage 1 495,72 Euro (18,5 Prozent),
     das sind 121,28 Euro weniger. Der Bund trägt nach dem FSVG 226,38 Euro (2,8 Prozent), nach dem GSVG 347,65 Euro (4,3 Prozent)
     (§ 8 FSVG, § 27 Abs 2 GSVG). -/
 theorem frage_beitrag_hoechst :

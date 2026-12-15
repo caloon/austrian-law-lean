@@ -60,13 +60,15 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
   Prozent (`gesamt_gleich_gsvg`), aber § 8 FSVG gibt dem Bund nur 2,8 Prozent, § 27 Abs 2 GSVG 4,3 Prozent (`bund_niedriger_als_gsvg`).
   Auf die Höchstbeitragsgrundlage 2026 von 8 085 Euro im Monat zahlen die Pflichtversicherten nach dem FSVG 1 617 Euro, nach dem
   GSVG 1 495,72 Euro (`hbg2026_beispiel`).
-* **Zahlen die Teile mehr als das Ganze? Nie (`teile_nie_mehr_als_ganzes`):** Auf Cent abgerundet ergeben die Teile nie mehr als
-  22,8 Prozent, und bei der Zweiteilung (Versicherte und Bund, bis 2026 und ab 2027 ohne § 27 Abs 6 GSVG) höchstens einen Cent weniger
-  (`teile_hoechstens_ein_cent_weniger`, Annahme 2). Bei der Dreiteilung ab 2027 nach § 27 Abs 6 GSVG können es zwei Cent sein
-  (`dreiteilung_zwei_cent`).
+* **Zahlen die Teile mehr als das Ganze? Nie (`teile_nie_mehr_als_ganzes`):** Für die Zweiteilung (Versicherte und Bund, bis 2026 und ab 2027
+  ohne § 27 Abs 6 GSVG) ergeben die auf Cent abgerundeten Teile nie mehr als 22,8 Prozent und höchstens einen Cent weniger
+  (`teile_hoechstens_ein_cent_weniger`, Annahme 2). Für die Dreiteilung ab 2027 nach § 27 Abs 6 GSVG ist nur das Beispiel
+  `dreiteilung_zwei_cent` bewiesen (zwei Cent weniger bei 71 Cent Beitragsgrundlage); eine allgemeine Ober- und Untergrenze dafür ist
+  nicht bewiesen.
 * **Ab 2027 zahlen die Pflichtversicherten nach § 27 Abs 6 GSVG 11,01 Prozent, 8,99 Prozent kommen aus Mitteln der
-  Pensionsversicherung (`abs6_2027_summe`):** zusammen weiter 20 Prozent. Nach dem GSVG sind es 10,18 und 8,32 Prozent; die
-  Personen nach dem FSVG zahlen in diesen Fällen 0,83 Prozentpunkte mehr (`abs6_2027_hoeher_als_gsvg`).
+  Pensionsversicherung (`abs6_2027_summe`):** zusammen weiter 20 Prozent. Nach dem GSVG sind es 10,18 und 8,32 Prozent (Prozentsätze
+  des Wortlauts, nicht Gegenstand des Satzes); bewiesen ist nur, dass die Personen nach dem FSVG nie weniger zahlen
+  (`abs6_2027_hoeher_als_gsvg`, schwache Ungleichung; die Differenz von 0,83 Prozentpunkten ist hier nicht bewiesen).
 * **Zusammentreffen mit gewerblicher Pflichtversicherung (`bglPv_hoechstens_hoechst`, `anteile_summe_hoechstens_hoechst`):** Die
   Beitragsgrundlage nach dem FSVG ist nie höher als die Höchstbeitragsgrundlage (wenn die Beitragsgrundlage der freiberuflichen
   Tätigkeit allein sie nicht übersteigt), und die zwei Anteile zusammen überschreiten sie nicht. Beispiel: Höchstbeitragsgrundlage 2026, Einkünfte 6 000 und 4 000 Euro im Monat: Anteil nach dem FSVG 4 851 Euro
@@ -158,7 +160,7 @@ theorem selbst_hoeher_als_gsvg (bgl : Nat) :
   simp only [ASVG.Beitragsgrundlage.beitrag]
   omega
 
-/-- Befund: Der Bund trägt nach dem FSVG nie mehr als nach dem GSVG: 2,8 % statt 4,3 % (für jede Beitragsgrundlage). -/
+/-- Befund: Der Bund trägt nach dem FSVG nie mehr als nach dem GSVG: 2,8 % statt 4,3 % (für jede Beitragsgrundlage, ohne Pflegefall nach § 33 Abs 9 GSVG; mit Pflegefall trägt der Bund alles). -/
 theorem bund_niedriger_als_gsvg (bgl : Nat) :
     (teile2026 false bgl).bund ≤ GSVG.Beitrag.beitrag bgl GSVG.Beitrag.pvBund := by
   simp only [teile2026, Bool.false_eq_true, ↓reduceIte, GSVG.Beitrag.pvBund, beitrag, GSVG.Beitrag.beitrag, pvBund]
@@ -210,7 +212,7 @@ theorem abs6_2027_summe : 1101 + 899 = pvVersicherte := by decide
 example : teile2027 false true GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨89015, 72684, 22638⟩ := by decide
 
 /-- Befund: In den Fällen des § 27 Abs 6 GSVG zahlt die Person ab 2027 nach dem FSVG nie weniger als nach dem GSVG
-    (11,01 % statt 10,18 %). -/
+    (11,01 % statt 10,18 %; ohne Pflegefall nach § 33 Abs 9 GSVG). -/
 theorem abs6_2027_hoeher_als_gsvg (bgl : Nat) :
     (GSVG.Beitrag.pvPerson2027 true bgl).selbst ≤ (teile2027 false true bgl).versicherte := by
   simp only [teile2027, GSVG.Beitrag.pvPerson2027, GSVG.Beitrag.beitrag, beitrag, ASVG.Beitragsgrundlage.beitrag]
@@ -233,6 +235,13 @@ def bglPv (hoechst bglFsvg bglGewerbe eFsvg eGewerbe : Nat) : Option Nat :=
   if bglFsvg + bglGewerbe ≤ hoechst then some bglFsvg
   else if eFsvg + eGewerbe = 0 then none
   else some (hoechst * eFsvg / (eFsvg + eGewerbe))
+
+/-- Beispiel (§ 7, VwGH 2013/08/0264): das Verhältnis der *Einkünfte* bestimmt den Anteil, nicht das der Beitragsgrundlagen
+    (Beitragsgrundlagen 6 000 und 4 000 Euro, Einkünfte 3 000 und 7 000 Euro: Anteil 2 425,50 Euro); sind beide Einkünfte null
+    und die Summe der Beitragsgrundlagen über der Höchstbeitragsgrundlage, bestimmt das Modell keinen Anteil (`none`). -/
+theorem bglPv_einkuenfte_beispiel :
+    bglPv GSVG.Beitragsgrundlage.hbgMonat2026 600000 400000 300000 700000 = some 242550 ∧
+    bglPv GSVG.Beitragsgrundlage.hbgMonat2026 600000 400000 0 0 = none := by decide
 
 /-- Beispiel: Höchstbeitragsgrundlage 2026 (8 085 Euro), Beitragsgrundlagen und Einkünfte 6 000 und 4 000 Euro im Monat: der Anteil
     nach dem FSVG ist 4 851 Euro; liegt die Summe genau auf der Höchstbeitragsgrundlage, bleibt es bei der Beitragsgrundlage

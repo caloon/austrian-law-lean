@@ -73,14 +73,15 @@ Keine aus Rechtsprechung oder Materialien belegt.
 * **Die Ausnahme für Beschäftigte der öffentlichen Hand gilt nicht für Ziviltechniker
   (`pv_ziviltechniker_oeffDienst_egal`):** Eine Ärztin, ein Apotheker oder eine Patentanwältin im Dienstverhältnis zu einer
   öffentlich-rechtlichen Körperschaft mit Pensionsanwartschaft ist von der Pensionsversicherung nach dem FSVG ausgenommen
-  (§ 5 Z 2), eine Ziviltechnikerin in derselben Lage nicht (VwGH Ro 2014/08/0060). Unter denselben Voraussetzungen bleibt die
+  (§ 5 Z 2; im Modell an Beispielen für Apotheker und Ärztin gezeigt, für alle Gruppen aus dem Wortlaut abgeleitet), eine
+  Ziviltechnikerin in derselben Lage nicht (VwGH Ro 2014/08/0060; bewiesen für alle Ziviltechniker: `pv_ziviltechniker_oeffDienst_egal`). Unter denselben Voraussetzungen bleibt die
   Ärztin in der Unfallversicherung pflichtversichert (`oeffDienst_arzt_nur_unfall`), denn § 5 nimmt nur von der
   Pensionsversicherung aus.
 * **Unfallversicherung gibt es nur für Ärzte und Zahnärzte (`uv_nur_aerzte`):** § 2 Abs 1 nennt für Apotheker,
   Patentanwälte und Ziviltechniker nur die Pensionsversicherung.
 * **Eine Ausnahme oder das Alter unter 15 entscheidet auch dann, wenn die freiberufliche Tätigkeit offen ist
   (`pv_ausnahme_schlaegt_offen`, `pv_unter15_nie_offen`):** Feststehende Ausschlüsse gehen der offenen Wertung vor.
-* **Die Tätigkeiten nach Abs 2a gelten als freiberuflich (`abs2a_freiberuflich`)**, auch wenn die Frage, ob die Tätigkeit
+* **Die Tätigkeiten nach Abs 2a gelten als freiberuflich (`abs2a_freiberuflich`, ausgewiesen: Entfaltung von `freiberuflichWert`)**, auch wenn die Frage, ob die Tätigkeit
   freiberuflich ist, sonst offen wäre.
 * **Altersgrenze der Pensionsversicherung (`pv_grenze_15`):** Mit vollendeten 14 Jahren keine, mit vollendeten 15 Jahren
   Pflichtversicherung in der Pensionsversicherung.
@@ -89,7 +90,7 @@ Keine aus Rechtsprechung oder Materialien belegt.
 
 **Annahmen:** (1) Tatsachen sind Pflichtfelder ohne Voreinstellung, die Wertung `freiberuflich` hat die Voreinstellung
 `.offen`. (2) Die Kammermitgliedschaft (bei Ärzten die als ordentliche Kammerangehörige, bei Apothekern in der Abteilung für selbständige
-Apotheker) ist als Tatsache eingegeben, nicht berechnet. (3) Wenn mehrere Ausnahmen des § 5 zugleich zutreffen, nennt das Ergebnis
+Apotheker) ist als Tatsache eingegeben, nicht berechnet. (3) § 2 Abs 1 und 2 gelten nur für natürliche Personen; das Modell setzt das voraus (das Feld `alter` gibt es nur für sie). (4) Wenn mehrere Ausnahmen des § 5 zugleich zutreffen, nennt das Ergebnis
 die erste nach der Reihenfolge der Ziffern; ob eine Ausnahme zutrifft, ändert das nicht.
 
 ## Nicht modelliert
@@ -265,13 +266,20 @@ theorem pv_grenze_15 :
     pv { musterApotheker with alter := 14 } = .nichtVersichert ∧
     pv { musterApotheker with alter := 15 } = .pflichtversichert := by decide
 
-/-- § 2 Abs 2 Z 1: Ein Wohnsitzarzt ist nach dem FSVG nicht pflichtversichert, weder in der Pensions- noch in der
+/-- § 5b (Orden: keine Unfallversicherung, auch bei offener Wertung vor dem Offen-Ausgang) und keine Altersgrenze 15 in der
+    Unfallversicherung (Beispiele an `musterAerztin`). -/
+theorem uv_orden_alter_beispiel :
+    uv { musterAerztin with orden := true } = .nichtVersichert ∧
+    uv { musterAerztin with orden := true, freiberuflich := .offen } = .nichtVersichert ∧
+    uv { musterAerztin with alter := 14 } = .pflichtversichert := by decide
+
+/-- § 2 Abs 2 Z 1, Beispiel an `musterAerztin`: Ein Wohnsitzarzt ist nach dem FSVG nicht pflichtversichert, weder in der Pensions- noch in der
     Unfallversicherung (VwGH Ra 2022/08/0069; die Pflicht nach dem GSVG ist nicht modelliert). -/
 theorem wohnsitzarzt_nicht_fsvg :
     pv { musterAerztin with wohnsitzarzt := true } = .nichtVersichert ∧
     uv { musterAerztin with wohnsitzarzt := true } = .nichtVersichert := by decide
 
-/-- § 2 Abs 2 Z 2: Ein Dentist ist als Zahnarzt nicht pflichtversichert, ein Zahnarzt ohne Dentistenberuf schon. -/
+/-- § 2 Abs 2 Z 2, Beispiel (Zahnarzt nach `musterAerztin`): Ein Dentist ist als Zahnarzt nicht pflichtversichert, ein Zahnarzt ohne Dentistenberuf schon. -/
 theorem dentist_nicht_fsvg :
     pv { musterAerztin with gruppe := .zahnarzt, dentist := true } = .nichtVersichert ∧
     pv { musterAerztin with gruppe := .zahnarzt, dentist := false } = .pflichtversichert := by decide
