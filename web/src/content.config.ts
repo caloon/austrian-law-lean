@@ -16,15 +16,24 @@ const seiten = defineCollection({
     bereich: z.string(),   // ihr Name im Menü (für die Suche)
     art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle', 'steuern', 'grundrechte']),
     body: z.string().optional(),
-    // Text mit Einschüben: HTML-Teile, dazwischen Tabellen aus Daten (`einschub_teile` in site/build.py)
+    // Text mit Einschüben: HTML-Teile, dazwischen Tabellen, Karten und Blöcke aus Daten (`einschub_teile` in site/build.py)
     teile: z.array(z.union([
       z.object({ html: z.string() }),
       z.object({ tabelle: z.object({
-        klasse: z.string(), labels: z.boolean(),
-        spalten: z.array(z.object({ titel: z.string(), filter: z.string().nullable() })),
+        klasse: z.string(), labels: z.boolean(), sortierbar: z.boolean().optional(),
+        spalten: z.array(z.object({ titel: z.string(), filter: z.string().nullable(), html: z.string().optional() })),
         zeilen: z.array(z.object({ id: z.string().optional(), wahl: z.string().optional(), zellen: z.array(z.string()) })),
       }) }),
-      z.object({ karten: z.object({ eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
+      z.object({ karten: z.object({ klasse: z.string().optional(),
+                                    eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
+      // gesetze.html: hervorgehobene Gesetze (Pfade ab der Wurzel) und die ersten `top` Zeilen der Liste aller Gesetze
+      z.object({ gesetzeKarten: z.object({ eintraege: z.array(z.object({
+        href: z.string(), kurz: z.string(), titel: z.string(), x: z.number().int().nonnegative(), n: z.number().int().nonnegative(),
+      })) }) }),
+      z.object({ gesetzeUebersicht: z.object({ top: z.number().int().positive() }) }),
+      // steuern.html: Zählung der Liste
+      z.object({ steuernKennzahl: z.object({ alle: z.number().int(), abgeschafft: z.number().int(), land: z.number().int(),
+                                             bund: z.number().int(), modelliert: z.number().int() }) }),
     ])).optional(),
   }).refine((s) => (s.art === 'text') === ((s.body === undefined) !== (s.teile === undefined)),
             'body oder teile genau bei Seiten der Art „text“'),

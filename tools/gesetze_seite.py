@@ -662,7 +662,10 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
          "href": z["detail"] or RIS_GESETZ.format(kreis="Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], ""),
                                                   nr=z["nr"]),
          "ris": not z["detail"]} for z in zeilen]}
-    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb, "alle_daten": alle_daten}
+    # Karten der hervorgehobenen Gesetze als Daten für den Bau mit Astro (`web/src/components/GesetzeKarten.astro`)
+    karten_daten = [{"href": d["rel_url"], "kurz": d["kurz"], "titel": d["titel"], "x": d["erfasst"], "n": d["gesamt"]}
+                    for d in detail if d["kurz"] in hervor]
+    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb, "alle_daten": alle_daten, "karten_daten": karten_daten}
     return karten_html(detail, hervor), weiter + tabelle, seiten, zahlen
 
 

@@ -1,0 +1,6 @@
+---
+// Block `<!-- STEUERN_KENNZAHL -->` auf steuern.html (`steuern_kennzahl` in site/build.py): die Zählung der Liste in einem Satz.
+interface Props { alle: number; abgeschafft: number; land: number; bund: number; modelliert: number }
+const { alle, abgeschafft, land, bund, modelliert } = Astro.props;
+---
+<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu {abgeschafft} abgeschaffte. {land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die übrigen aus den neun Ländern, je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>

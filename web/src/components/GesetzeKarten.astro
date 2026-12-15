@@ -1,0 +1,12 @@
+---
+// Block `<!-- GESETZE_KARTEN -->` auf gesetze.html (`karten_html` in tools/gesetze_seite.py): je hervorgehobenes Gesetz eine Karte
+// mit Titel, Anteilsbalken und Zählung. `href` ist ein Pfad ab der Wurzel der Seite.
+import Balken from './Balken.astro';
+import { prozent, zahl } from '../lib/zahlen';
+import { ziel } from '../lib/ziel';
+
+interface Eintrag { href: string; kurz: string; titel: string; x: number; n: number }
+interface Props { eintraege: Eintrag[] }
+const { eintraege } = Astro.props;
+---
+<div class="entry">{eintraege.map((e) => <a class="entry-card" href={ziel(e.href)}><b>{e.kurz}</b><span>{e.titel}</span><Balken x={e.x} n={e.n} /><span>{zahl(e.x)} von {zahl(e.n)} Paragraphen erfasst ({prozent(e.x, e.n)})</span></a>)}</div>

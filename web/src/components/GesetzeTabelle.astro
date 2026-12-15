@@ -1,0 +1,18 @@
+---
+// Tabelle der Gesetze im Modell (`tabelle_rahmen` und `tabellenzeile` in tools/gesetze_seite.py): ganz und sortierbar auf
+// gesetze/alle.html, die ersten Zeilen schlicht auf gesetze.html. Den Balken neben dem Anteil zeichnet style.css aus `--a` und `--f`;
+// `data-wert` ist, wonach site/seite.js die Zahlenspalten ordnet und filtert.
+import { eineStelle, farbe, prozent, zahl } from '../lib/zahlen';
+import { ziel } from '../lib/ziel';
+
+interface Zeile { kurz: string; titel: string; kreis: string; href: string; ris: boolean; x: number; n: number }
+interface Props { zeilen: Zeile[]; sortierbar?: boolean }
+const { zeilen, sortierbar = false } = Astro.props;
+const anteil = (x: number, n: number) => (n ? x / n : 0);
+---
+<div class="table-wrap"><table class={sortierbar ? 'gesetze sortierbar' : 'gesetze'}><thead><tr>{sortierbar
+  ? <Fragment><th data-filter="text">Kürzel</th><th data-filter="text">Gesetz</th><th data-filter="wahl">Rechtskreis</th><th data-art="zahl" data-filter="zahl" data-einheit="Dokumente" aria-sort="descending">Im Modell</th><th data-art="zahl" data-filter="zahl" data-einheit="%">Anteil</th></Fragment>
+  : <Fragment><th>Kürzel</th><th>Gesetz</th><th>Rechtskreis</th><th>Im Modell</th><th>Anteil</th></Fragment>}</tr></thead><tbody>{zeilen.map((z) => {
+  const a = anteil(z.x, z.n);
+  return <tr><td>{z.ris ? <a class="ris" href={z.href}>{z.kurz}</a> : <a href={ziel(z.href)}>{z.kurz}</a>}</td><td>{z.titel}</td><td>{z.kreis}</td><td class="zahl" data-wert={z.x}>{zahl(z.x)} von {zahl(z.n)}</td><td class="zahl anteil" data-wert={(100 * a).toFixed(3)} style={a ? `--a:${eineStelle(100 * a)}%;--f:${farbe(a)}` : undefined}>{prozent(z.x, z.n)}</td></tr>;
+})}</tbody></table></div>

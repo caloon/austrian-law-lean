@@ -5,9 +5,9 @@
 > Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
 > Vorschlägen entschieden.
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
-> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist weit gediehen:
-> Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten und die Modultabellen unter `inhalt/` kommen aus Daten (Abschnitte 11
-> bis 15). Veröffentlicht wird weiter der Bau von `site/build.py`.
+> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
+> Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
+> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). Als Nächstes U4. Veröffentlicht wird weiter der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -379,3 +379,25 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Gleichstand:** 1728 von 1728 Seiten gleich.
 * **Noch offen in U3:** die übrigen Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`,
   `<!-- AUSPROBIEREN_BEISPIELE -->`).
+
+## 16. U3, sechster Teil: die übrigen Platzhalter als Einschübe (15. 12. 2026)
+
+* **Weg:** Jeder Platzhalter wird nur noch erzeugt, wo er steht (`platzhalter` in `seite_text`), damit im zweiten Durchgang genau
+  seine Einschübe entstehen. Markdown-Tabellen eines Platzhalters gehen über `md_tabelle_einschub` / `md_tabelle_daten` als Tabelle
+  (sortierbar nur, wenn der Kopf in `SORTIERBARE_MD_TABELLEN` steht; ein Kopf mit Links kommt als `html` der Spalte).
+* **`gesetze.html`:** `<!-- GESETZE_KARTEN -->` als Daten (`karten_daten` aus `tools/gesetze_seite.py`) für
+  `web/src/components/GesetzeKarten.astro` (mit `Balken.astro`); `<!-- GESETZE_TABELLE -->` ist nur noch die Zahl `top`,
+  `GesetzeUebersicht.astro` nimmt die Zeilen aus `gesetze-alle.json`. Die Tabelle selbst steckt jetzt in `GesetzeTabelle.astro`,
+  die auch `gesetze/alle.html` nutzt (dort sortierbar).
+* **`steuern.html`:** `<!-- STEUERN_KENNZAHL -->` als Zahlen für `SteuernKennzahl.astro`; Übersicht und Länder als Tabellen.
+* **`grundrechte.html`:** `tools/grundrechte_karte.py` baut die Tabellen der Übersicht über `tabelle(…, einschub)` (Zählung, Lücken,
+  Schablonen, Hinweise) und die Kartenliste der Kataloge über `einschub`; `site/build.py` gibt dafür seine Funktion `einschub` mit.
+  Der Fließtext dazwischen (Sätze mit Zahlen, Liste „Ohne Geltung im RIS“) bleibt HTML aus Python.
+* **`ausprobieren.html`, `pruefungen.html`:** `<!-- AUSPROBIEREN_BEISPIELE -->` als Tabelle.
+* **Komponenten:** `Tabelle.astro` kann jetzt auch schlicht (`sortierbar: false`) und mit Köpfen als HTML; `Karten.astro` nimmt eine
+  `klasse` für die Karten (`entry-card`).
+* **Gleichstand:** 1728 von 1728 Seiten gleich.
+* **Bleibt als HTML aus Python:** Text ohne Tabellen aus Daten (`<!-- EINSTIEG -->`, `<!-- KENNZAHLEN -->`, `<!-- STAND -->`,
+  `<!-- ABSTIMMUNG -->` mit Lean-Code, `<!-- RICHTLINIEN_GRUPPEN -->`, `<!-- DOT:… -->`, `<!-- LEAN:… -->`) und die Tabelle
+  `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->` der Leserseite `was-lean-beweist.html` (rechtsbündige Spalte, die `Tabelle.astro` noch nicht
+  kennt; Leserseiten haben keinen zweiten Durchgang). `<!-- UMFANG_KARTE -->` zieht mit U4 um (Daten nachgeladen).
