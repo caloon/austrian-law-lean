@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung am 7. Dezember 2026, Verwaltungsgerichtshofgesetz
 § 24a (`NOR40270770`, seit 25. Juli 2025); § 79 Abs 28 und 29 (`NOR40270771`); § 61 (`NOR40189080`). Frühere
 Fassungen des § 24a mit `--datum`: bis 30. Juni 2025 `NOR40262713` (240 Euro), 1. bis 24. Juli 2025 `NOR40269426` (340
 Euro mit der alten Verordnungsermächtigung). Eine künftige Fassung ist nicht kundgemacht: `--datum 2027-06-01`
-liefert `NOR40270770`. Zivilprozessordnung § 64 (`NOR40243638`). Das Modul baut auf
+liefert `NOR40270770`. Zivilprozessordnung § 64 (Dokument `NOR40243638`, nur zitiert). Das Modul baut auf
 `AustrianLawLean.VfGG.Eingabengebuehr` auf (derselbe Wortlaut in Z 1; dort stehen auch die Zitate zu § 64 ZPO).
 
 Zitate:
@@ -114,6 +114,53 @@ Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Tr
 * Anträge, die nicht in § 24a genannt sind (etwa der Antrag auf Verfahrenshilfe, auf aufschiebende Wirkung, auf
   Entscheidung eines Kompetenzkonfliktes): sie gelten im Modell als `sonstige` ohne Gebühr nach Wortlaut des § 24a.
 
+* @nicht-modelliert 10000795/p24a/z1/satz2: Verordnungsermächtigung des Bundeskanzlers und des Bundesministers für Finanzen; keine Rechenregel, eine Verordnung ist nicht gefunden (siehe Befunde).
+* @nicht-modelliert 10000795/p24a/z1/satz3: Rechenvorschrift der Valorisierung; sie steht (wortgleich) in `AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`, hier nicht wiederholt.
+* @nicht-modelliert 10000795/p24a/z1/satz4: Wahl des Verbraucherpreisindex; Teil der Valorisierung (siehe `AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`).
+* @nicht-modelliert 10000795/p24a/z1/satz5: Rundung der Valorisierung auf ganze Euro; ebenda.
+* @nicht-modelliert 10000795/p24a/z4: Entrichtungsart und Nachweis (Überweisung, Zahlungsbeleg); Formvorschriften ohne Rechenregel.
+* @nicht-modelliert 10000795/p24a/z5: Abbuchung und Einziehung im elektronischen Rechtsverkehr, Verordnung des Präsidenten; Verfahrens- und Verordnungsvorschriften.
+* @nicht-modelliert 10000795/p24a/z6: Zuständigkeit des Finanzamtes Österreich für die Erhebung; im Befund erwähnt, nicht als Rechenregel.
+* @nicht-modelliert 10000795/p24a/z7: Verweis auf das Gebührengesetz 1957 (Eingaben, ohne §§ 11 Z 1 und 14).
+* @nicht-modelliert 10000795/p61/abs1/satz2: Umfang der Verfahrenshilfe (Rechtsanwalt für Abfassung und Einbringung); keine Rechenregel.
+* @nicht-modelliert 10000795/p61/abs1a: Voraussetzung eines Antrags auf Ausfertigung bei mündlich verkündetem Erkenntnis; Verfahrensvorschrift, nicht gerechnet.
+* @nicht-modelliert 10000795/p61/abs2: Zuständigkeit des Verwaltungsgerichts bei zulässiger Revision; Zuständigkeitsvorschrift.
+* @nicht-modelliert 10000795/p61/abs3: Zuständigkeit des Verwaltungsgerichtshofes bei unzulässiger Revision und Begründungspflicht; Zuständigkeitsvorschrift.
+* @nicht-modelliert 10000795/p61/abs4: Zuständigkeit des Verwaltungsgerichtshofes für Fristsetzungs- und Kompetenzkonfliktanträge.
+* @nicht-modelliert 10000795/p61/abs5: Benachrichtigung der Rechtsanwaltskammer und Auswahl des Rechtsanwalts; Organisation.
+* @nicht-modelliert 10000795/p61/abs6: Mitteilung über die Bestellung eines anderen Rechtsanwalts (§ 45 Abs 4 RAO); Organisation.
+* @nicht-modelliert 10000795/p61/abs7: Fortgelten der Verfahrenshilfe bei Abtretung durch den Verfassungsgerichtshof; Verfahrensvorschrift.
+* @nicht-modelliert 10000795/p79/abs29/satz1: Inkrafttreten mit Ablauf des Tages der Kundmachung; der Betrag blieb unverändert, daher für die Rechnung ohne Wirkung (siehe `satz`).
+* @nicht-modelliert 10001699/p64: § 64 ZPO ist in `AustrianLawLean.VfGG.Eingabengebuehr` modelliert (Zitate, Befreiung, Beweise); hier wird nur `verfahrenshilfeBefreit` daraus benutzt.
+* @nicht-modelliert 20008715/p1: VwGH-Aufwandersatzverordnung 2014 § 1 (Pauschalbeträge) nur erwähnt; die Beträge sind Eingaben der Module zu den §§ 47 ff VwGG (siehe `AustrianLawLean.VwGG.AufwandersatzMehrere`).
+* @nicht-modelliert 10000795/p79/abs1: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs2: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs3: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs4: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs5: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs6: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs7: Außerkrafttreten älterer Übergangsrechte und Novellen; ohne Bezug zur Eingabengebühr.
+* @nicht-modelliert 10000795/p79/abs8: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs9: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs10: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs11: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs12: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs13: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs14: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs15: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs16: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs17: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs18: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs19: Inkrafttreten von § 24a Z 4 und 6 (Entrichtung und Zuständigkeit) mit 1. Juli 2020; das Modul rechnet nur die Gebühr, nicht ihre Entrichtungsart.
+* @nicht-modelliert 10000795/p79/abs20: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs21: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs22: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs23: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs24: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs25: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs26: Inkrafttreten von § 24a Z 2 in der Fassung BGBl. I Nr. 70/2024 mit 15. Juli 2024; die Befreiung (`befreiung`) wird ohne Stichtag nach heutigem Wortlaut geprüft.
+* @nicht-modelliert 10000795/p79/abs27: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -123,11 +170,23 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.VfGG.Eingabengebuehr (Verfahrenshilfe verfahrenshilfeBefreit)
 
 /-- Der Gebührensatz in ganzen Euro nach dem Tag der Gebührenschuld: 240 Euro bis einschließlich 30. Juni 2025, 340 Euro
-danach (§ 79 Abs 28 VwGG). -/
+danach (§ 79 Abs 28 VwGG). Der Betrag gilt nach Abs 29 auch in der Fassung des Informationsfreiheits-Anpassungsgesetzes
+(Fassung seit 25. Juli 2025; der Betrag blieb unverändert).
+@key 10000795/p24a/z1/satz1
+@key 10000795/p79/abs28
+@key 10000795/p79/abs29/satz2 -/
 def satz (schuld : Datum) : Nat :=
   if Datum.le schuld ⟨2025, 6, 30⟩ then 240 else 340
 
-/-- Die Eingabe, für die § 24a gilt, oder eine andere. -/
+/-- Der Tag, an dem die Gebührenschuld entsteht und die Gebühr fällig wird: der Tag der Überreichung, bei elektronischer Einbringung
+der Tag der Einbringung beim Verwaltungsgerichtshof (§ 75 Abs 1).
+@key 10000795/p24a/z3/satz1
+@key 10000795/p24a/z3/satz2 -/
+def schuldTag (elektronisch : Bool) (ueberreichung einbringung : Datum) : Datum :=
+  if elektronisch then einbringung else ueberreichung
+
+/-- Die Eingabe, für die § 24a gilt, oder eine andere.
+@key 10000795/p24a/t1/satz1 -/
 inductive Antrag where
   /-- Eine Revision. -/
   | revision
@@ -177,7 +236,8 @@ inductive Ausgang where
   | gebuehr (euro : Nat)
   deriving DecidableEq, Repr
 
-/-- Z 2: ob die Partei befreit ist, und warum. -/
+/-- Z 2: ob die Partei befreit ist, und warum.
+@key 10000795/p24a/z2 -/
 def befreiung : Partei → Option Befreiungsgrund
   | .privat => none
   | .gebietskoerperschaft => some .gebietskoerperschaft
@@ -187,7 +247,8 @@ def befreiung : Partei → Option Befreiungsgrund
   | .verantwortlicher false => none
 
 /-- Die Eingabengebühr für eine am Tag `schuld` überreichte Eingabe (Z 1 bis 3). Reihenfolge: Eingabe im Sinn des § 24a,
-Befreiung nach Z 2, Verfahrenshilfe, sonst Gebühr. -/
+Befreiung nach Z 2, Verfahrenshilfe, sonst Gebühr.
+@key 10000795/p61/abs1/satz1 -/
 def gebuehr (antrag : Antrag) (partei : Partei) (hilfe : Verfahrenshilfe) (schuld : Datum) : Ausgang :=
   match antrag with
   | .sonstige => .keineGebuehrenpflicht
@@ -207,6 +268,13 @@ def entrichtet : Ausgang → Nat
 /-- Die gesamte Gebühr, wenn `einheiten` gebührenpflichtige Eingaben (nach Zählung des Gerichtshofes, Lesart 2) von einer
 Partei ohne Befreiung am selben Tag überreicht werden. -/
 def gesamtgebuehr (einheiten : Nat) (schuld : Datum) : Nat := einheiten * satz schuld
+
+/-- Beispiel zu Z 3 (beide Wege): Die Schuld entsteht am Tag der Überreichung, bei elektronischer Einbringung am Tag der Einbringung.
+Fällt der Tag der Überreichung vor den 1. Juli 2025 und der der elektronischen Einbringung danach, ändert sich der Satz. -/
+theorem schuldTag_beispiele :
+    schuldTag false ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = ⟨2025, 6, 30⟩ ∧ schuldTag true ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = ⟨2025, 7, 1⟩ ∧
+    satz (schuldTag false ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩) = 240 ∧ satz (schuldTag true ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩) = 340 := by
+  decide
 
 /-! ## Beispiele (jeder Ausgang kommt vor) -/
 

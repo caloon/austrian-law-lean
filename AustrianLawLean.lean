@@ -973,6 +973,14 @@ import AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.VfGG.Eingabengebuehr
 import AustrianLawLean.VwGG.Eingabengebuehr
+import AustrianLawLean.VwGG.AufwandersatzMehrere
+import AustrianLawLean.VwGG.AufwandersatzSonderfaelle
+import AustrianLawLean.VwGG.AufwandersatzAntrag
+import AustrianLawLean.VwGG.VerfahrenVollstreckung
+import AustrianLawLean.VwGG.FeststellungAmtshaftung
+import AustrianLawLean.VwGG.Kompetenzkonflikt
+import AustrianLawLean.VwGG.ElektronischerRechtsverkehr
+import AustrianLawLean.VwGG.Schlussbestimmungen
 import AustrianLawLean.Faelle.Tourismusabgaben
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
