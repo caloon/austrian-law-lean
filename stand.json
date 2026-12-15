@@ -77925,6 +77925,526 @@
       "dateien": [
         "AustrianLawLean/RATG/Tarif.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40193034",
+      "hash": "sha256:35bf59c0734a3bb4b21674157e4f13d33f1eebe6dd9ccef9d81188774eec3e1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40193035",
+      "hash": "sha256:5729ade4dcc2beab1ed57272aac9f38613474905274b69eb8c5f0097571f953b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "281",
+      "dokumentnummer": "NOR40193036",
+      "hash": "sha256:a5e5b5a4d08a19edd6a46625854656d537109ba084683f757eed319fa0397fa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40193037",
+      "hash": "sha256:684c8d78c1151b89cb579eeea94fc65779012387622f0da1f0d41423d763ebec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40204925",
+      "hash": "sha256:7c78dd147c6818c59499fa27b7a9d025be4103b4e69fa50a27b491b9f1851a69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40193039",
+      "hash": "sha256:42b9cb2044d9f4fa82b1334f9f2bd1bafa82fc7133224ccf5f9731f9bba2d1b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR12018010",
+      "hash": "sha256:c8202afa6eba835122bb9836e399896129cc1d5906b6dd3d9c419857ddd221ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "285a",
+      "dokumentnummer": "NOR12018011",
+      "hash": "sha256:2591583465b6d40f6122cdb17b400fa1122a52b6892d698ff9529e5d3e770637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "286",
+      "dokumentnummer": "NOR12018012",
+      "hash": "sha256:2d8eb015a83ac772df6e92373a901cde8ec94a884364b87f853cb1cf51ce3e41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "287",
+      "dokumentnummer": "NOR12018013",
+      "hash": "sha256:d07c99a5776516d292ffa008f2b892cb34ae439806f22dbe6c54c962626b6886",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "288",
+      "dokumentnummer": "NOR12019252",
+      "hash": "sha256:611edf563cdabb3dae2602d85cc925603bea818cad98266484abec17062be0fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR12018014",
+      "hash": "sha256:17c72af268d3b807037b7f894bbdf3da927a3b995724e3a486719d7f4e270477",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "290",
+      "dokumentnummer": "NOR12018015",
+      "hash": "sha256:7ea4a6b545434c21a3ea4d91f5e885ecd26e84466239b9a188a25cdb895f0174",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBegriff.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "291",
+      "dokumentnummer": "NOR12018016",
+      "hash": "sha256:b9b74769474dc9fa17d585582d1bebe13b859b4cc28034bd6151ccb474fad658",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR12018017",
+      "hash": "sha256:907af10bf36524226d853c6cb7a1625f8d46ba3889b7f9afa8c25fe421a117f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "293",
+      "dokumentnummer": "NOR12018018",
+      "hash": "sha256:84619e46289edefe43aa4ff75d5cc7366bdc26d045aad21c55387282fc4c92fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR12018019",
+      "hash": "sha256:787264cf67d28b115904e89c8aac6b96382eb01b2239fb355eb57526677de07a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "295",
+      "dokumentnummer": "NOR12018020",
+      "hash": "sha256:31b3d578739b0ffa881207a67b9dc9621bd517aa1787b0806a004782b42aeb80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "296",
+      "dokumentnummer": "NOR12018021",
+      "hash": "sha256:c36e65d4eb921f509686ba85c21a4966ab4f6437a4d02daf193fc9d3717c573f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "297",
+      "dokumentnummer": "NOR12018022",
+      "hash": "sha256:973f0399d7313e93125be526e5c837c36886c7449d0d887d6ac304ad14872106",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "297a",
+      "dokumentnummer": "NOR40120163",
+      "hash": "sha256:9c94b0a603d89c91c23cc2d928a6a9caef6117395a5c4bf3eb93ded5bd8537cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR12018024",
+      "hash": "sha256:91e2f5d4bf9a1bbe44956cf8fa2676c5dd7a2da950377fc9e29337f18e255248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "299",
+      "dokumentnummer": "NOR12018025",
+      "hash": "sha256:182109975dee1277523c9ad11425b8e7c7c103ffe6eb8674b0a72b5aef200b31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "300",
+      "dokumentnummer": "NOR40100031",
+      "hash": "sha256:30e3f9190012e3dce4c620f8ff693309f7315989f153f05905d841b0b9e24c60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenBeweglichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "301",
+      "dokumentnummer": "NOR12018027",
+      "hash": "sha256:2f319495dbcb2258919e6cecfa7e6b20bfa032cea1841ba28c2b18ab5307579a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "302",
+      "dokumentnummer": "NOR12018028",
+      "hash": "sha256:1899345f2a38f5aa84d0c8c7cb336160449c2331ddb60168ac71c365966d6d52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "303",
+      "dokumentnummer": "NOR12018029",
+      "hash": "sha256:257b457017b6f32a1cfd3724b26b36e716e190a8cb61e701f0e9247bf7bd2f4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "304",
+      "dokumentnummer": "NOR12018030",
+      "hash": "sha256:223195dc23de99dc9638287e5add0a21c1073657bb18a1b3c07aa86a99482162",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "305",
+      "dokumentnummer": "NOR12018031",
+      "hash": "sha256:dfeedfbd02dc4c7ad3303de6b31426beb3f8bf7633a707923d293e1e3ff19296",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "306",
+      "dokumentnummer": "NOR12018032",
+      "hash": "sha256:76b0151f8aebb7bb4171e677f5ae4f98d67a9cfc21156d3dfb5029f0862aa012",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SachenSchaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "307",
+      "dokumentnummer": "NOR12018033",
+      "hash": "sha256:0e152277648ab1d345148e71d57bf6fb738670338cec82b929b389f7f1bd20f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "308",
+      "dokumentnummer": "NOR40172814",
+      "hash": "sha256:dc6d06ff193def3a5bf9c557338a3da5a077fef97d6777bea517c7902644ba6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "309",
+      "dokumentnummer": "NOR12018035",
+      "hash": "sha256:298762c8929dc2f94618b20f88b12713ba2088ca8ff407906604a3f266f29961",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "310",
+      "dokumentnummer": "NOR40193040",
+      "hash": "sha256:c6db60040157b2cb66cd7003f260161dc4d1bead5cc525a2a70bea7ee5bced8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "311",
+      "dokumentnummer": "NOR12018037",
+      "hash": "sha256:1accac6d8313556c45d9cfdfe4d8e022deb06a87515499499c6187bfb82d605d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "312",
+      "dokumentnummer": "NOR12018038",
+      "hash": "sha256:012ab175b0dae18a4f8d95fb3ba1d0eb5dbc5a4bdd92a7eededdc59b2e3f1794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "313",
+      "dokumentnummer": "NOR12018039",
+      "hash": "sha256:c2eaef4636e097f47ba728d4d77f056e58d2075b42f22d96849428b2af5b2b14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "314",
+      "dokumentnummer": "NOR12018040",
+      "hash": "sha256:c2ece89b344f573ae48032d65819e7bbeca3ab6fe9bc7e4cc6613d96d73f0f77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "315",
+      "dokumentnummer": "NOR12018041",
+      "hash": "sha256:25ef04742d216d62f87784ffe2843164b9648a037898bcd28eeefdcf57dcdfe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "316",
+      "dokumentnummer": "NOR12018042",
+      "hash": "sha256:33bd0ddd807cb60e5b87b58a038232e0ea1c759bba043f0755c845ef774a093d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/DinglicheRechteBesitz.lean"
+      ]
     }
   ],
   "judikatur": [

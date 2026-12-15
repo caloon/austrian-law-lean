@@ -1830,5 +1830,10 @@ import AustrianLawLean.ABGB.EhegattenMitwirkung
 import AustrianLawLean.ABGB.AbstammungAllgemein
 import AustrianLawLean.ABGB.VaterschaftAnerkenntnis
 import AustrianLawLean.ABGB.VaterschaftFeststellung
+import AustrianLawLean.ABGB.Kuratel
+import AustrianLawLean.ABGB.SachenBegriff
+import AustrianLawLean.ABGB.SachenBeweglichkeit
+import AustrianLawLean.ABGB.SachenSchaetzung
+import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.RATG.Tarif
