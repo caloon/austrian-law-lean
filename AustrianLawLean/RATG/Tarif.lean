@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: Verfassungsgerichtshof, Geschäftszahl G129/2026 ua, Entscheidungsdatum 7. Oktober 2026, ECLI:AT:VFGH:2026:G129.2026 (Norm „RechtsanwaltstarifG § 10 Z1a“, Rechtssatz JFR_20261007_26G00129_01). Der Rechtssatz des Erkenntnisses lautet im RIS: „Dem Gesetzgeber ist nicht entgegenzutreten, wenn er die Bemessungsgrundlage für unbestrittene Besitz- bzw Eigentumsstörungen durch Kraftfahrzeuge gemäß §10 Z1a RATG geringer bewertet als bei anderen Fällen der Besitzstörung.“ Der VfGH hat die Anträge abgewiesen: kein Verstoß gegen den Gleichheitsgrundsatz; die Beschränkung auf Kraftfahrzeuge und auf unstrittige Fälle sei sachlich (Begründung zur Sachlichkeit der Beschränkung auf Kraftfahrzeuge und unstrittige Fälle).
+Abgefragt: Verfassungsgerichtshof, Geschäftszahl G129/2026 ua, Entscheidungsdatum 7. Oktober 2026, ECLI:AT:VFGH:2026:G129.2026 (Norm „RechtsanwaltstarifG § 10 Z1a“, Rechtssatz JFR_20261007_26G00129_01). Der Rechtssatz des Erkenntnisses lautet im RIS: „Dem Gesetzgeber ist nicht entgegenzutreten, wenn er die Bemessungsgrundlage für unbestrittene Besitz- bzw Eigentumsstörungen durch Kraftfahrzeuge gemäß §10 Z1a RATG geringer bewertet als bei anderen Fällen der Besitzstörung.“ Spruch: „Die Anträge werden abgewiesen.“ In den Erwägungen (Abschnitt IV) beschreibt der VfGH den Anwendungsbereich so: „Der (stark) reduzierte Streitwert von € 40,- gilt nur in Streitigkeiten über Klagen mit einem auf die Abwehr oder Unterlassung einer störenden Handlung mittels eines Kraftfahrzeugs gerichteten Rechtsschutzziel (Besitzstörungsklagen oder Eigentumsfreiheitsklagen)“ und „In strittigen Fällen bleibt es demgegenüber beim bisherigen Kostenregime (vgl §10 Z1 RATG).“ Anlass waren drei Unterlassungsklagen gegen das Befahren eines Grundstücks mit Kraftfahrzeugen (Motocrossmaschinen), die in der ersten Tagsatzung vor der Erörterung mit Anerkenntnisurteilen endeten; das Bezirksgericht sprach Kosten nur auf Basis des Streitwertes von 40 € zu (`vfgh_g129_2026_eigentumsfreiheitsklage`).
 
 Abgefragt außerdem: Norm „RATG“ beim OGH (347 Treffer, erste Seite gelesen) und Suchwort „Rechtsanwaltstarifgesetz“ (82 Treffer). Unter den Treffern seit 2025 steht keine Entscheidung zu § 10 Z 1a RATG; der OGH 4 Ob 158/25a (26. März 2026, RS0143767) betrifft die Streitverkündung nach TP 2, nicht § 10.
 
@@ -31,19 +31,20 @@ Abgefragt außerdem: Norm „RATG“ beim OGH (347 Treffer, erste Seite gelesen)
 * **Die Herabsetzung wirkt nur im frühen Ende.** Eine Besitzstörungsklage mit Kraftfahrzeug, die streitig bleibt oder erst nach der Erörterung endet, behält den Betrag 800 €: die Bedingung des Frühendes ist Teil des Tatbestands (`kfz_streitig_bleibt_800`, Beweis mit `besitzstoerung = true`).
 * **Die Bestimmung fasst Besitz- und Eigentumsstörungen nicht auseinander.** Der Wortlaut der Z 1a sagt „Klagen … mit einem … Rechtsschutzziel“ und nennt den Besitz nicht; so kann auch eine Eigentumsstörung durch ein Kraftfahrzeug unter Z 1a fallen (`bewertung`). Der VfGH spricht ebenfalls von „Besitz- bzw Eigentumsstörungen“. Das ist eine **Lesart** (siehe unten).
 * **Ohne Besitzstörung und ohne Kraftfahrzeug gibt es in § 10 Z 1 und 1a keinen Betrag** (`sonst_nicht_bewertet`): das Modell sagt dann „nicht geregelt“ (`none`), nicht „kostenlos“ oder „0 €“.
+* **Die Novelle ändert den Betrag genau in den Fällen der Z 1a.** Verglichen mit § 10 Z 1 in der Fassung vor BGBl. I Nr. 112/2025 (`bewertungVorfassung`) weicht `bewertung` genau dann ab, wenn die Klage unter Z 1a fällt (`novelle_aendert_genau_z1a`): eine streitige Besitzstörungsklage bleibt bei 800 €, eine früh beendete Kraftfahrzeug-Besitzstörung sinkt von 800 € auf 40 €, und eine früh beendete Eigentumsfreiheitsklage wegen eines Kraftfahrzeugs bekommt in § 10 erstmals einen Betrag (40 €).
 * **Zeitliche Anwendung (§ 26a Abs 8 Z 1):** die Fassung 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden (`fassung112Anwendbar`, Satz `fassung112_grenzen`, Grenzen beidseitig). `bewertung` ist nicht an das Datum gekoppelt: die Beträge gelten nur für Klagen mit `fassung112Anwendbar = true`. Für andere Klagen sagt das Modell nichts über den Betrag; `false` bedeutet nur, dass § 26a Abs 8 Z 1 die Fassung nicht anordnet.
 
 ## Annahmen und Lesarten
 
 * **Lesart: „noch vor einer Erörterung des Sachverhalts“** bezieht sich nach dem Satzbau auf alle drei Erledigungen (Versäumungs- oder Anerkenntnisurteil, Endbeschluss und Vergleich). Dass auch der Vergleich vor der Erörterung liegen muss, ist die grammatische Lesart; der Wortlaut lässt eine andere offen. Das Modell übernimmt die grammatische Lesart (`fruehesEnde` gilt für alle drei).
-* **Lesart: Z 1a und Eigentumsstörung.** Der Begriff „Klagen … mit einem … Rechtsschutzziel“ wird weit gelesen (Besitz und Eigentum). Die enge Lesart „nur Besitzstörungen“ ist nicht ausgeschlossen; die Bewertung eines Eigentumsstörungs-Falls mit 40 € ist deshalb eine Lesart, bestätigt durch den VfGH nur für „unbestrittene Besitz- bzw Eigentumsstörungen“ durch Kraftfahrzeuge.
+* **Lesart: Z 1a und Eigentumsstörung.** Der Begriff „Klagen … mit einem … Rechtsschutzziel“ wird weit gelesen (Besitz und Eigentum). Der VfGH legt sie in den Erwägungen von G129/2026 ebenso aus („Besitzstörungsklagen oder Eigentumsfreiheitsklagen“), und der Anlassfall war eine Unterlassungsklage mit Anerkenntnisurteil. Eine Entscheidung des OGH dazu ist nicht gefunden; das Modell folgt der weiten Lesart.
 * **Anwendung, nicht Analogie:** die Bewertung betrifft den Streitwert (Bemessungsgrundlage) nach § 3, nicht die Tarifsätze der Tarifposten. Wie viel Anwaltskosten daraus folgen, ist nicht modelliert.
 * **Zeitgrenze in § 26a Abs 8 Z 1 und Z 2:** Z 2 sagt, dass die Fassung „mit Ablauf des 31. Dezember 2033 außer Kraft“ tritt; Z 1 sagt, dass sie für Klagen bis 31. Dezember 2030 gilt. Das Modell rechnet die Zeitgrenze nur nach Z 1 (Einbringung). Für Klagen ab 1. Jänner 2031 sagt es nichts; ob die Fassung dann anders als nach Z 1 weitergilt, bleibt offen (**Issue-Kandidat**).
 * Die Beträge sind Cent (`Nat`): 800 € = 80 000 ct, 40 € = 4 000 ct.
 
 ## Nicht modelliert
 
-* Die Fassung vor der Novelle 112/2025 wird nicht als eigenes Modell geführt. Ihr Z 1 lautet „in Streitigkeiten über Besitzstörungsklagen mit 800 Euro;“ (Dateikopf): für Klagen vor 2026 gilt danach 800 € für jede Besitzstörung, ohne Z 1a. Das Modell sagt für Klagen vor 2026 und nach 2033 nichts; die Folgefassung ab 1. Jänner 2034 ist nicht gelesen.
+* Welche Fassung für welche Klage gilt, außer der Anordnung des § 26a Abs 8 Z 1: Die Fassung vor der Novelle 112/2025 ist nur als Wortlaut-Vergleich modelliert (`bewertungVorfassung`), nicht mit ihrem zeitlichen Anwendungsbereich. Das Modell sagt für Klagen vor 2026 und ab 2031 nichts über den Betrag; die Folgefassung ab 1. Jänner 2034 ist nicht gelesen.
 * Die Bemessungsgrundlage nach §§ 3 bis 8 RATG (Bemängelung, Neufestsetzung, Umrechnung), die übrigen Z des § 10 und die Tarifposten 1 bis 9 mit ihren Beträgen und Abschnitten.
 * Die tatsächliche Erledigung in der ersten Tagsatzung: das Modell nimmt die Tatsache als Eingabe, es prüft nicht, ob eine Tagsatzung stattfand.
 * Kostenersatz, Pauschalbeträge, Rundung nach § 1 Abs 1 (volle 10 Cent) und die Frage, wer die Kosten zu tragen hat.
@@ -55,7 +56,7 @@ namespace AustrianLawLean.RATG.Tarif
 
 open AustrianLawLean.Grundlagen
 
-/-- Eine Störungsklage, soweit § 10 Z 1 und Z 1a RATG sie unterscheiden. Alle drei Felder sind Tatsachen aus dem Verfahren; sie haben keine Voreinstellung. -/
+/-- Eine Störungsklage, das heißt eine Klage auf Abwehr oder Unterlassung einer störenden Handlung (Besitzstörungsklage oder petitorische Unterlassungsklage wie die Eigentumsfreiheitsklage), soweit § 10 Z 1 und Z 1a RATG sie unterscheiden. Andere Klagen (etwa auf Schadenersatz) liegen außerhalb dieses Typs. Alle drei Felder sind Tatsachen aus dem Verfahren; sie haben keine Voreinstellung. -/
 structure Stoerungsklage where
   /-- Besitzstörungsklage im Sinn des § 10 Z 1. -/
   besitzstoerung : Bool
@@ -74,11 +75,25 @@ def bewertung (k : Stoerungsklage) : Option Nat :=
   else if k.besitzstoerung then some 80000
   else none
 
-/-- § 26a Abs 8 Z 1 RATG: die Fassung BGBl. I Nr. 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden. Die Grenzen sind beidseitig ausgerechnet (Lesart, siehe Dateikopf). `false` heißt nur: § 26a Abs 8 Z 1 ordnet die Anwendung der Fassung 112/2025 für diese Klage nicht an; welcher Betrag dann gilt, sagt das Modell nicht (`bewertung` ist vom Datum unabhängig und gilt nur für Klagen, für die dieses Prädikat `true` ist). -/
+/-- § 26a Abs 8 Z 1 RATG: die Fassung BGBl. I Nr. 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden. Beide Grenzen schließen nach dem Wortlaut („nach dem“, „vor dem“) den genannten Tag aus. `false` heißt nur: § 26a Abs 8 Z 1 ordnet die Anwendung der Fassung 112/2025 für diese Klage nicht an; welcher Betrag dann gilt, sagt das Modell nicht (`bewertung` ist vom Datum unabhängig und gilt nur für Klagen, für die dieses Prädikat `true` ist). -/
 def fassung112Anwendbar (eingebracht : Datum) : Bool :=
   Datum.lt ⟨2025, 12, 31⟩ eingebracht && Datum.lt eingebracht ⟨2031, 1, 1⟩
 
+/-- § 10 Z 1 RATG in der Fassung vor der Novelle BGBl. I Nr. 112/2025 (NOR40258438): „in Streitigkeiten über Besitzstörungsklagen mit 800 Euro;“, ohne Z 1a. `none` heißt wie bei `bewertung`: § 10 Z 1 erfasst die Klage nicht. Nach § 26a Abs 8 Z 2 tritt dieser Wortlaut mit Ablauf des 31. Dezember 2033 wieder in Kraft. Die Definition dient dem Vergleich der Wortlaute; ihr zeitlicher Anwendungsbereich ist nicht modelliert. -/
+def bewertungVorfassung (k : Stoerungsklage) : Option Nat :=
+  if k.besitzstoerung then some 80000 else none
+
 /-! ## Sätze -/
+
+/-- Was die Novelle BGBl. I Nr. 112/2025 an § 10 Z 1 und Z 1a ändert: Für jede Störungsklage weicht der Betrag nach der neuen Fassung genau dann von dem nach der Vorfassung ab, wenn die Klage unter Z 1a fällt. Außerhalb der Z 1a, insbesondere bei jeder streitig gebliebenen Besitzstörungsklage, bleibt der Betrag wie vorher; innerhalb der Z 1a sinkt er von 800 € auf 40 € (Besitzstörung) oder entsteht neu mit 40 € (Eigentumsfreiheitsklage, Lesart). Vergleich der Wortlaute, nicht der zeitlichen Anwendung. -/
+theorem novelle_aendert_genau_z1a (k : Stoerungsklage) :
+    bewertung k ≠ bewertungVorfassung k ↔ faelltUnterZ1a k = true := by
+  cases k with
+  | mk b c d => cases b <;> cases c <;> cases d <;> decide
+
+/-- Rechtsprechungssatz, VfGH G129/2026 ua, 7. Oktober 2026, ECLI:AT:VFGH:2026:G129.2026: Der VfGH zählt zu Z 1a auch Eigentumsfreiheitsklagen („Besitzstörungsklagen oder Eigentumsfreiheitsklagen“); im Anlassfall endete eine Unterlassungsklage gegen das Befahren eines Grundstücks mit Motocrossmaschinen in der ersten Tagsatzung vor der Erörterung mit Anerkenntnisurteil, bewertet mit 40 €. Ist sie streitig, bleibt es „beim bisherigen Kostenregime“: § 10 Z 1 und Z 1a geben dann keinen Betrag (`none`), denn Z 1 erfasst nur Besitzstörungsklagen. -/
+theorem vfgh_g129_2026_eigentumsfreiheitsklage :
+    bewertung ⟨false, true, true⟩ = some 4000 ∧ bewertung ⟨false, true, false⟩ = none := by decide
 
 /-- Ausgewiesene Entfaltung der Definition `bewertung`: § 10 Z 1a: der Betrag 40 € setzt eine Kraftfahrzeug-Störung und ein frühes Ende voraus, ohne eines von beiden nie. -/
 theorem z1a_nur_mit_kfz_und_fruehem_ende :
