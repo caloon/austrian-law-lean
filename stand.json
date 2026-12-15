@@ -6637,6 +6637,20 @@
       ]
     },
     {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40263725",
+      "hash": "sha256:4c9339676ded252402afa5d8d7bf2723978eb72b1884cd782ed4ecefa4f3f23d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/UGB/Geschaeftsbriefe.lean",
+        "AustrianLawLean/Pruefungen/Rechnung.lean"
+      ]
+    },
+    {
       "kurz": "UGB-Schwellenwerte-Verordnung",
       "gesetzesnummer": "20012736",
       "art": "§",

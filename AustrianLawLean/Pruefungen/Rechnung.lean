@@ -1,19 +1,74 @@
 import AustrianLawLean.UStG.Rechnung
 import AustrianLawLean.UStG.Vorsteuer
+import AustrianLawLean.UGB.Geschaeftsbriefe
 
 /-!
-# Prüfung 7: Rechnung nach § 11 UStG 1994
+# Prüfung 7: Rechnung nach § 11 UStG 1994 und § 14 UGB
 
 Frei erfundene Musterrechnung, geprüft gegen § 11 UStG 1994 in der Fassung vom 4. Dezember 2026
-(`UStG.Rechnung.mangel`), samt Gegenbeispielen für jede fehlende Pflichtangabe, der Kleinbetragsrechnung
+(`UStG.Rechnung.mangel`), samt Gegenbeispielen für jede einzelne Pflichtangabe, der Kleinbetragsrechnung
 bis zur Grenze von 400 Euro, dem Reverse Charge und der Folge für den Vorsteuerabzug des Empfängers
-(`UStG.Vorsteuer.abzug`).
+(`UStG.Vorsteuer.abzug`). Daneben die Angaben auf Geschäftsbriefen nach § 14 UGB
+(`UGB.Geschaeftsbriefe.pruefe`, Fassung vom 15. Dezember 2026, `NOR40263725`): Firma, Rechtsform, Sitz,
+Firmenbuchnummer und Firmenbuchgericht.
 
 **Prüfstufen:** (1) Gilt die Kleinbetragsregel des Abs 6 (Gesamtbetrag höchstens 400 Euro oder
 Kleinunternehmer, nicht bei Reverse Charge im Gemeinschaftsgebiet)? (2) Sind die Pflichtangaben des
 Abs 1 Z 3 lit a bis i bzw. des Abs 6 bzw. des Abs 1a (Reverse Charge) vorhanden? (3) Folge: Mängel
 machen die Rechnung zur „formal mangelhaften Rechnung“ (VwGH Ra 2026/13/0071) und nehmen dem Empfänger im
-Modell den Vorsteuerabzug.
+Modell den Vorsteuerabzug. (4) Unabhängig davon die Angaben nach § 14 UGB, mit anderer Folge.
+
+**Zwei Vorschriften, zwei Folgen:** Fehlt eine Angabe des § 11 UStG, verliert der Empfänger im Modell den
+Vorsteuerabzug. Fehlt eine Angabe nach § 14 UGB (etwa die Firmenbuchnummer), nennt der Text des § 14 Abs 5
+eine andere Folge: Das Firmenbuchgericht hat den Unternehmer durch eine Zwangsstrafe anzuhalten, bei einer
+Gesellschaft richtet sie sich gegen die Mitglieder des vertretungsbefugten Organs. Der Vorsteuerabzug hängt
+im Modell nur von § 11 UStG ab (`gegenbeispiel_firmenbuchnummer`, `gegenbeispiel_nur_ustg`).
+
+## Die Checkliste: alle Pflichtangaben
+
+Jede Zeile ist im Modell nachgerechnet (`checkliste_stimmt`): Die Rechnung mit allen Angaben hat keinen
+Mangel, ohne die Angabe genau den genannten Mangel, und als Kleinbetragsrechnung über 300 Euro hat sie ihn
+genau dann, wenn die Spalte „Kleinbetrag“ „ja“ sagt. Jede Art von Mangel kommt vor
+(`checkliste_deckt_alle_maengel`). Der Text steht auf der Seite „Ausprobieren“ als erster Prüfbericht
+(`checklisteText`).
+
+| Norm | Angabe | Pflicht, wenn | Kleinbetrag (Abs 6) | `Mangel` | Gegenbeispiel |
+|---|---|---|---|---|---|
+| § 11 Abs 1 Z 3 lit a | Name und Anschrift des Leistenden | immer | ja (Z 1) | `leistenderFehlt` | `gegenbeispiel_leistender` |
+| lit b Satz 1 | Name und Anschrift des Empfängers | immer | nein | `empfaengerFehlt` | `gegenbeispiel_empfaenger` |
+| lit b Satz 2 | UID des Empfängers | Gesamtbetrag über 10 000 Euro, Leistender im Inland, an einen Unternehmer | nein | `uidEmpfaengerFehlt` | `gegenbeispiel_uid_empfaenger` |
+| lit c | Menge und Bezeichnung bzw. Art und Umfang der Leistung | immer | ja (Z 2) | `leistungsbeschreibungFehlt` | `gegenbeispiel_leistungsbeschreibung` |
+| lit d | Tag der Lieferung bzw. Leistungszeitraum | immer | ja (Z 3) | `leistungsdatumFehlt` | `gegenbeispiel_leistungsdatum` |
+| lit e | Entgelt | immer | ja (Z 4, mit Steuer in einer Summe) | `entgeltFehlt` | `gegenbeispiel_entgelt` |
+| lit e | Steuersatz oder Hinweis auf Befreiung | immer | ja (Z 5) | `steuersatzFehlt` | `gegenbeispiel_steuersatz` |
+| lit f | Steuerbetrag | nicht bei Steuerschuld des Empfängers | nein | `steuerbetragFehlt` | `gegenbeispiel_steuerbetrag` |
+| lit g | Ausstellungsdatum | immer | ja | `ausstellungsdatumFehlt` | `gegenbeispiel_ausstellungsdatum` |
+| lit h | fortlaufende Nummer | immer | nein | `nummerFehlt` | `gegenbeispiel_nummer` |
+| lit i | UID des Leistenden | Leistender erbringt im Inland Umsätze mit Vorsteuerabzugsrecht | nein | `uidLeistenderFehlt` | `gegenbeispiel_uid_leistender` |
+| Abs 1a Satz 1 | UID des Empfängers bei Reverse Charge | Empfänger schuldet die Steuer, ohne Betragsgrenze | ja (Lesart) | `uidEmpfaengerFehlt` | `gegenbeispiel_reverse_uid` |
+| Abs 1a Satz 1 | Hinweis auf die Steuerschuldnerschaft | Empfänger schuldet die Steuer | ja (Lesart) | `hinweisSteuerschuldnerschaftFehlt` | `gegenbeispiel_reverse_hinweis` |
+| Abs 1a Satz 2 | kein gesonderter Steuerausweis | Empfänger schuldet die Steuer | ja (Lesart) | `steuerAusgewiesenTrotzReverseCharge` | `gegenbeispiel_reverse_steuerausweis` |
+
+Die Spalte „Kleinbetrag“: „ja“ heißt, die Angabe bleibt bei einer Rechnung bis 400 Euro Pflicht (Abs 6 Z 1 bis 5
+und das Ausstellungsdatum); „ja (Lesart)“ bei Reverse Charge ist die Lesart des Moduls `UStG.Rechnung` (Abs 6
+nimmt Abs 1a nicht aus; keine Rechtsprechung abgefragt). Bei Leistungen im übrigen Gemeinschaftsgebiet mit
+Steuerschuld des Empfängers gibt es keine Kleinbetragsrechnung (Abs 6 letzter Satz).
+
+## Die Angaben nach § 14 UGB (Geschäftsbriefe und Bestellscheine)
+
+| Angabe (§ 14 UGB) | Pflicht, wenn | `Fehlt` |
+|---|---|---|
+| Firma, Rechtsform, Sitz, Firmenbuchnummer, Firmenbuchgericht (Abs 1 Satz 1) | Unternehmer im Firmenbuch eingetragen, Geschäftsbrief an einen bestimmten Empfänger | `firma`, `rechtsform`, `sitz`, `firmenbuchnummer`, `firmenbuchgericht` |
+| Hinweis auf die Liquidation (Abs 1) | gegebenenfalls: Unternehmer in Liquidation | `liquidationshinweis` |
+| dieselben Angaben über die Vollhafter (Abs 1 Satz 2) | OG oder KG, kein Vollhafter eine natürliche Person | `vollhafter` |
+| Name (Abs 1 Satz 3) | Einzelunternehmer, Name weicht von der Firma ab | `name` |
+| Grund- bzw. Stammkapital, ausstehende Einlagen (Abs 2) | AG oder GmbH, nur wenn Kapitalangaben gemacht werden (Einlagen: nur wenn offen) | `kapital`, `Fehlt.ausstehendeEinlagen` |
+| Firma, Firmenbuchnummer, Firmenbuchgericht der Zweigniederlassung (Abs 3) | inländische Zweigniederlassung eines ausländischen Unternehmers | `Fehlt.zweigFirma`, `Fehlt.zweigFirmenbuchnummer`, `Fehlt.zweigFirmenbuchgericht` |
+
+Ausnahme: Vordruck-Mitteilungen im Rahmen einer Geschäftsverbindung (Abs 4), aber nie bei Bestellscheinen.
+Ob eine Rechnung ein „Geschäftsbrief“ ist und ob ein Rechnungsformular ein „Vordruck“ ist, sagt der Text nicht;
+das Modell behandelt die Musterrechnung als Geschäftsbrief an einen bestimmten Empfänger (**Lesart**, keine
+Rechtsprechung gefunden; siehe `UGB.Geschaeftsbriefe`).
 
 **Wichtig:** Der Aussteller schuldet eine zu Unrecht ausgewiesene Steuer nach § 11 Abs 12 und 14; der
 Empfänger kann sie nicht abziehen. Das ist im Modul `UStG.Rechnung` nur als Rechenfunktion enthalten.
@@ -22,16 +77,18 @@ Empfänger kann sie nicht abziehen. Das ist im Modul `UStG.Rechnung` nur als Rec
 
 Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026, an die Alpenbau Hoch- und Tiefbau GmbH, Salzburg.
 * **Leistender:** Donaustahl Werkzeuge GmbH, Stahlstraße 1, 4020 Linz, UID ATU12345678 (frei erfunden).
+* **Firmenbuch (§ 14 UGB):** Sitz Linz, FN 123456 a, Landesgericht Linz (frei erfunden).
 * **Empfänger:** Alpenbau Hoch- und Tiefbau GmbH, Salzburg.
 * **Leistung:** 20 Stück Bohrgestelle Typ B, geliefert am 28. November 2026.
 * **Entgelt:** 1 000,00 Euro, Steuersatz 20 %, Umsatzsteuer 200,00 Euro, Gesamtbetrag 1 200,00 Euro.
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht in `UStG.Rechnung` und
-`UStG.Vorsteuer`.
+RIS, geltende Fassung am 4. Dezember 2026 (UGB: 15. Dezember 2026), CC BY 4.0. Der volle Wortlaut steht in
+`UStG.Rechnung`, `UStG.Vorsteuer` und `UGB.Geschaeftsbriefe`.
 
 * UStG 1994 § 11 (`NOR40273699`), § 12 (`NOR40263528`), § 19 (`NOR40273700`)
+* UGB § 14 (`NOR40263725`)
 * VwGH Ra 2026/13/0071 (Leistungszeitraum als Rechnungsmerkmal)
 
 ## Nicht modelliert
@@ -40,6 +97,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
   Gutschriften, Fahrausweise, die elektronische Rechnung (Echtheit der Herkunft), die Berichtigung der
   Rechnung und ihre Wirkung, Steuerbefreiungs-Hinweise im Einzelnen, Rechnungen an Verbraucher (dort
   gilt nach Abs 1 Z 1 nur das Recht, eine Rechnung auszustellen, außer bei Grundstücksleistungen).
+* Die Zwangsstrafe nach § 14 Abs 5 UGB selbst (Höhe, Verfahren, § 24 FBG), ob eine Rechnung ein
+  Geschäftsbrief ist, weitere Pflichtangaben auf Geschäftspapieren (§ 63 GewO, § 5 ECG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -59,31 +118,108 @@ def muster : Rechnung where
   gesamtbetrag := 120000
   uidLeistender := true
 
+/-- Der Bezug der Rechnung beim Empfänger: 200 Euro Umsatzsteuer, sonst die Voreinstellungen. -/
+def bezug (u : Umstaende) (r : Rechnung) (steuer : Nat := 20000) : Bezug :=
+  { rechnung := r, umstaende := u, steuer := steuer }
+
 /-- **Frage:** Besteht die Musterrechnung die Prüfung?
     **Antwort:** Ja. Sie enthält alle Angaben des § 11 Abs 1 Z 3 UStG; die UID des Leistungsempfängers
     ist bei 1 200 Euro nicht nötig (erst über 10 000 Euro). -/
 theorem muster_ist_ordnungsgemaess : mangel umstaende muster = [] := by decide
 
 /-- Für den Empfänger ist die Vorsteuer von 200 Euro abziehbar. -/
-theorem muster_vorsteuer :
-    abzug { rechnung := muster, umstaende := umstaende, steuer := 20000 } = .abziehbar 20000 := by decide
+theorem muster_vorsteuer : abzug (bezug umstaende muster) = .abziehbar 20000 := by decide
 
-/-! ## Gegenbeispiele: eine Pflichtangabe fehlt -/
+/-! ## Gegenbeispiele: je Pflichtangabe eine fehlt
 
-/-- **Frage:** Gegenbeispiel 1: Auf der Rechnung fehlt der Tag der Lieferung. Was meldet die Prüfung?
+Jedes Gegenbeispiel hat zwei Teile: die Prüfung nach § 11 UStG meldet genau den einen Mangel, und der
+Empfänger kann im Modell die Vorsteuer nicht abziehen (`Grund.rechnungMangelhaft`). -/
+
+/-- **Frage:** Gegenbeispiel (lit a): Name und Anschrift des leistenden Unternehmers fehlen. Folge?
+    **Antwort:** `.leistenderFehlt`; das gilt auch bei der Kleinbetragsrechnung (Abs 6 Z 1). Kein
+    Vorsteuerabzug im Modell. -/
+theorem gegenbeispiel_leistender :
+    mangel umstaende { muster with leistender := false } = [.leistenderFehlt] ∧
+    abzug (bezug umstaende { muster with leistender := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel (lit b Satz 1): Die Rechnung nennt den Empfänger nicht. Folge?
+    **Antwort:** `.empfaengerFehlt`; bei einer Kleinbetragsrechnung bis 400 Euro wäre das kein Mangel. Kein
+    Vorsteuerabzug im Modell. -/
+theorem gegenbeispiel_empfaenger :
+    mangel umstaende { muster with empfaenger := false } = [.empfaengerFehlt] ∧
+    abzug (bezug umstaende { muster with empfaenger := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel (lit c): Die Rechnung nennt nicht, was geliefert wurde (Menge und Bezeichnung
+    bzw. Art und Umfang der Leistung). Folge?
+    **Antwort:** `.leistungsbeschreibungFehlt`; auch bei der Kleinbetragsrechnung (Abs 6 Z 2). Kein
+    Vorsteuerabzug im Modell. -/
+theorem gegenbeispiel_leistungsbeschreibung :
+    mangel umstaende { muster with leistungsbeschreibung := false } = [.leistungsbeschreibungFehlt] ∧
+    abzug (bezug umstaende { muster with leistungsbeschreibung := false }) =
+      .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel (lit d): Auf der Rechnung fehlt der Tag der Lieferung. Was meldet die Prüfung?
     **Antwort:** `.leistungsdatumFehlt` (§ 11 Abs 1 Z 3 lit d). Nach VwGH Ra 2026/13/0071 ist das ein
     Rechnungsmerkmal, dessen Fehlen eine formal mangelhafte Rechnung begründet; der Empfänger kann im
     Modell die Vorsteuer nicht abziehen. -/
 theorem gegenbeispiel_leistungsdatum :
     mangel umstaende { muster with leistungsdatum := false } = [.leistungsdatumFehlt] ∧
-    abzug { rechnung := { muster with leistungsdatum := false }, umstaende := umstaende, steuer := 20000 } =
+    abzug (bezug umstaende { muster with leistungsdatum := false }) =
       .nichtAbziehbar .rechnungMangelhaft := by decide
 
-/-- **Frage:** Gegenbeispiel 2: Die UID des Leistenden fehlt. Ist das schon ein Mangel?
+/-- **Frage:** Gegenbeispiel (lit e): Die Rechnung weist das Entgelt nicht aus (nur den Gesamtbetrag).
+    Folge?
+    **Antwort:** `.entgeltFehlt`; bei der Kleinbetragsrechnung genügt das Entgelt samt Steuer in einer
+    Summe (Abs 6 Z 4). Kein Vorsteuerabzug im Modell. -/
+theorem gegenbeispiel_entgelt :
+    mangel umstaende { muster with entgelt := false } = [.entgeltFehlt] ∧
+    abzug (bezug umstaende { muster with entgelt := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel (lit e): Die Rechnung nennt weder den Steuersatz noch einen Hinweis auf eine
+    Steuerbefreiung. Folge?
+    **Antwort:** `.steuersatzFehlt`; auch bei der Kleinbetragsrechnung (Abs 6 Z 5). Kein Vorsteuerabzug im
+    Modell. -/
+theorem gegenbeispiel_steuersatz :
+    mangel umstaende { muster with steuersatz := false } = [.steuersatzFehlt] ∧
+    abzug (bezug umstaende { muster with steuersatz := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel (lit f): Die Rechnung nennt den Steuersatz, aber nicht den Steuerbetrag.
+    Folge?
+    **Antwort:** `.steuerbetragFehlt` (nur dieser, der Steuersatz ist ja da); bei der Kleinbetragsrechnung
+    genügen Entgelt und Steuer in einer Summe. Kein Vorsteuerabzug im Modell. -/
+theorem gegenbeispiel_steuerbetrag :
+    mangel umstaende { muster with steuerbetrag := false } = [.steuerbetragFehlt] ∧
+    abzug (bezug umstaende { muster with steuerbetrag := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel (lit g): Die Rechnung trägt kein Ausstellungsdatum. Folge?
+    **Antwort:** `.ausstellungsdatumFehlt`; das Ausstellungsdatum verlangt auch die Kleinbetragsrechnung
+    (Abs 6 einleitender Satz). Kein Vorsteuerabzug im Modell. -/
+theorem gegenbeispiel_ausstellungsdatum :
+    mangel umstaende { muster with ausstellungsdatum := false } = [.ausstellungsdatumFehlt] ∧
+    abzug (bezug umstaende { muster with ausstellungsdatum := false }) =
+      .nichtAbziehbar .rechnungMangelhaft := by decide
+
+/-- **Frage:** Gegenbeispiel (lit h): Die Rechnung hat keine fortlaufende Nummer. Folge?
+    **Antwort:** `.nummerFehlt`; bei der Kleinbetragsrechnung nicht verlangt. Kein Vorsteuerabzug im
+    Modell. -/
+theorem gegenbeispiel_nummer :
+    mangel umstaende { muster with nummer := false } = [.nummerFehlt] ∧
+    abzug (bezug umstaende { muster with nummer := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
+
+/-- **Frage:** Gegenbeispiel 2 (lit i): Die UID des Leistenden fehlt. Ist das schon ein Mangel?
     **Antwort:** Ja, wenn der Unternehmer im Inland Leistungen erbringt, für die das Recht auf
-    Vorsteuerabzug besteht (`.uidLeistenderFehlt`, lit i). -/
+    Vorsteuerabzug besteht (`.uidLeistenderFehlt`, lit i). Kein Vorsteuerabzug im Modell. -/
 theorem gegenbeispiel_uid_leistender :
-    mangel umstaende { muster with uidLeistender := false } = [.uidLeistenderFehlt] := by decide
+    mangel umstaende { muster with uidLeistender := false } = [.uidLeistenderFehlt] ∧
+    abzug (bezug umstaende { muster with uidLeistender := false }) = .nichtAbziehbar .rechnungMangelhaft := by
+  decide
 
 /-- **Frage:** Gegenbeispiel 3: Die Rechnung hat keine fortlaufende Nummer und keine Anschrift des
     Empfängers. Was meldet die Prüfung?
@@ -165,10 +301,397 @@ theorem reverse_charge_rechnung :
     mangel reverseUmstaende { reverseRechnung with hinweisSteuerschuldnerschaft := false } =
       [.hinweisSteuerschuldnerschaftFehlt] := by decide
 
+/-- **Frage:** Gegenbeispiel Reverse Charge: Die Rechnung über die Bauleistung nennt die UID des
+    Empfängers nicht. Folge?
+    **Antwort:** `.uidEmpfaengerFehlt` (Abs 1a Satz 1), schon bei 8 000 Euro, nicht erst über 10 000 Euro.
+    Im Modell bleibt der Vorsteuerabzug aus der geschuldeten Steuer trotzdem möglich: bei Reverse Charge
+    verlangt `UStG.Vorsteuer.abzug` keine ordnungsgemäße Rechnung (§ 12 Abs 1 Z 3, im Modul
+    `UStG.Vorsteuer` zitiert). -/
+theorem gegenbeispiel_reverse_uid :
+    mangel reverseUmstaende { reverseRechnung with uidEmpfaenger := false } = [.uidEmpfaengerFehlt] ∧
+    abzug (bezug reverseUmstaende { reverseRechnung with uidEmpfaenger := false } 160000) =
+      .abziehbar 160000 := by decide
+
+/-- **Frage:** Gegenbeispiel Reverse Charge: Der Hinweis auf die Steuerschuldnerschaft fehlt. Folge?
+    **Antwort:** `.hinweisSteuerschuldnerschaftFehlt` (Abs 1a Satz 1); wie oben bleibt der Abzug im Modell
+    möglich. -/
+theorem gegenbeispiel_reverse_hinweis :
+    mangel reverseUmstaende { reverseRechnung with hinweisSteuerschuldnerschaft := false } =
+      [.hinweisSteuerschuldnerschaftFehlt] ∧
+    abzug (bezug reverseUmstaende { reverseRechnung with hinweisSteuerschuldnerschaft := false } 160000) =
+      .abziehbar 160000 := by decide
+
+/-- **Frage:** Gegenbeispiel Reverse Charge: Die Rechnung weist trotzdem Umsatzsteuer gesondert aus.
+    Folge?
+    **Antwort:** `.steuerAusgewiesenTrotzReverseCharge` (Abs 1a Satz 2: der gesonderte Steuerausweis ist
+    nicht anzuwenden). Der Abzug im Modell bleibt möglich; ob der Aussteller die ausgewiesene Steuer
+    zusätzlich schuldet (Abs 12), steht nur als Rechenfunktion in `UStG.Rechnung`. -/
+theorem gegenbeispiel_reverse_steuerausweis :
+    mangel reverseUmstaende { reverseRechnung with steuerbetrag := true } =
+      [.steuerAusgewiesenTrotzReverseCharge] ∧
+    abzug (bezug reverseUmstaende { reverseRechnung with steuerbetrag := true } 160000) =
+      .abziehbar 160000 := by decide
+
 /-- Vorsteuerabzug bei Reverse Charge: Der Empfänger zieht die geschuldete Steuer (1 600 Euro auf
     8 000 Euro) ab. -/
 theorem reverse_charge_vorsteuer :
-    abzug { rechnung := reverseRechnung, umstaende := reverseUmstaende, steuer := 160000 } =
-      .abziehbar 160000 := by decide
+    abzug (bezug reverseUmstaende reverseRechnung 160000) = .abziehbar 160000 := by decide
+
+/-! ## Die Checkliste: alle Pflichtangaben auf einen Blick -/
+
+/-- Eine Zeile der Checkliste: die Pflichtangabe, ihre Norm und Bedingung, ob die Kleinbetragsrechnung sie
+    auch verlangt, der zugehörige `Mangel` und das Gegenbeispiel als Satzname. `umst`, `voll` und `ohne`
+    sind die Daten, an denen der Satz `checkliste_stimmt` jede Zeile gegen den Prüfer nachrechnet. -/
+structure Pflicht where
+  /-- Fundstelle in § 11 UStG 1994. -/
+  norm : String
+  /-- Die Angabe in Worten. -/
+  angabe : String
+  /-- Wann sie Pflicht ist (Schwelle, Voraussetzung). -/
+  bedingung : String
+  /-- Ob die Kleinbetragsrechnung (Abs 6) die Angabe auch verlangt, und wo es steht. -/
+  kleinbetrag : Option String
+  /-- Der Mangel, den die Prüfung meldet. -/
+  art : Mangel
+  /-- Name des Satzes mit dem Gegenbeispiel in diesem Modul. -/
+  satz : String
+  /-- Die Umstände, unter denen die Angabe Pflicht ist. -/
+  umst : Umstaende
+  /-- Eine Rechnung mit allen Angaben unter diesen Umständen. -/
+  voll : Rechnung
+  /-- Dieselbe Rechnung ohne die Angabe. -/
+  ohne : Rechnung
+
+/-- Alle Pflichtangaben einer Rechnung nach § 11 Abs 1 Z 3 und Abs 1a UStG 1994, in der Reihenfolge des
+    Gesetzes. Die Kleinbetragsrechnung nach Abs 6 verlangt nur die Zeilen mit `kleinbetrag = some _`. -/
+def checkliste : List Pflicht :=
+  [ { norm := "§ 11 Abs 1 Z 3 lit a", angabe := "Name und Anschrift des leistenden Unternehmers"
+      bedingung := "immer", kleinbetrag := some "Abs 6 Z 1", art := .leistenderFehlt
+      satz := "gegenbeispiel_leistender", umst := umstaende, voll := muster
+      ohne := { muster with leistender := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit b Satz 1", angabe := "Name und Anschrift des Abnehmers bzw. Empfängers"
+      bedingung := "immer (außer bei der Kleinbetragsrechnung, Abs 6)"
+      kleinbetrag := none, art := .empfaengerFehlt
+      satz := "gegenbeispiel_empfaenger", umst := umstaende, voll := muster
+      ohne := { muster with empfaenger := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit b Satz 2", angabe := "UID des Leistungsempfängers"
+      bedingung := "Gesamtbetrag über 10 000 Euro, Leistender mit Sitz im Inland, Umsatz an einen Unternehmer für dessen Unternehmen"
+      kleinbetrag := none, art := .uidEmpfaengerFehlt
+      satz := "gegenbeispiel_uid_empfaenger", umst := umstaende
+      voll := { muster with gesamtbetrag := 1000001, uidEmpfaenger := true }
+      ohne := { muster with gesamtbetrag := 1000001 } },
+    { norm := "§ 11 Abs 1 Z 3 lit c", angabe := "Menge und handelsübliche Bezeichnung bzw. Art und Umfang der Leistung"
+      bedingung := "immer", kleinbetrag := some "Abs 6 Z 2", art := .leistungsbeschreibungFehlt
+      satz := "gegenbeispiel_leistungsbeschreibung", umst := umstaende, voll := muster
+      ohne := { muster with leistungsbeschreibung := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit d", angabe := "Tag der Lieferung oder Leistung bzw. Leistungszeitraum"
+      bedingung := "immer (VwGH Ra 2026/13/0071)", kleinbetrag := some "Abs 6 Z 3"
+      art := .leistungsdatumFehlt
+      satz := "gegenbeispiel_leistungsdatum", umst := umstaende, voll := muster
+      ohne := { muster with leistungsdatum := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit e", angabe := "Entgelt für die Lieferung oder Leistung"
+      bedingung := "immer", kleinbetrag := some "Abs 6 Z 4: Entgelt und Steuer in einer Summe"
+      art := .entgeltFehlt
+      satz := "gegenbeispiel_entgelt", umst := umstaende, voll := muster
+      ohne := { muster with entgelt := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit e", angabe := "anzuwendender Steuersatz (bei Steuerbefreiung: Hinweis darauf)"
+      bedingung := "immer", kleinbetrag := some "Abs 6 Z 5", art := .steuersatzFehlt
+      satz := "gegenbeispiel_steuersatz", umst := umstaende, voll := muster
+      ohne := { muster with steuersatz := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit f", angabe := "auf das Entgelt entfallender Steuerbetrag"
+      bedingung := "nicht bei Steuerschuld des Empfängers (Abs 1a Satz 2)", kleinbetrag := none
+      art := .steuerbetragFehlt
+      satz := "gegenbeispiel_steuerbetrag", umst := umstaende, voll := muster
+      ohne := { muster with steuerbetrag := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit g", angabe := "Ausstellungsdatum"
+      bedingung := "immer", kleinbetrag := some "Abs 6 einleitender Satz"
+      art := .ausstellungsdatumFehlt
+      satz := "gegenbeispiel_ausstellungsdatum", umst := umstaende, voll := muster
+      ohne := { muster with ausstellungsdatum := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit h", angabe := "fortlaufende Nummer, einmalig vergeben"
+      bedingung := "immer", kleinbetrag := none, art := .nummerFehlt
+      satz := "gegenbeispiel_nummer", umst := umstaende, voll := muster
+      ohne := { muster with nummer := false } },
+    { norm := "§ 11 Abs 1 Z 3 lit i", angabe := "UID des leistenden Unternehmers"
+      bedingung := "Leistender erbringt im Inland Umsätze mit Recht auf Vorsteuerabzug", kleinbetrag := none
+      art := .uidLeistenderFehlt
+      satz := "gegenbeispiel_uid_leistender", umst := umstaende, voll := muster
+      ohne := { muster with uidLeistender := false } },
+    { norm := "§ 11 Abs 1a Satz 1", angabe := "UID des Leistungsempfängers bei Reverse Charge"
+      bedingung := "Leistungsempfänger schuldet die Steuer (§ 19 Abs 1 zweiter Satz, 1a bis 1e); ohne Betragsgrenze"
+      kleinbetrag := some "Abs 1a; Lesart des Modells: Abs 6 nimmt Abs 1a nicht aus"
+      art := .uidEmpfaengerFehlt
+      satz := "gegenbeispiel_reverse_uid", umst := reverseUmstaende, voll := reverseRechnung
+      ohne := { reverseRechnung with uidEmpfaenger := false } },
+    { norm := "§ 11 Abs 1a Satz 1", angabe := "Hinweis auf die Steuerschuldnerschaft des Leistungsempfängers"
+      bedingung := "Leistungsempfänger schuldet die Steuer", kleinbetrag := some "Abs 1a; Lesart wie oben"
+      art := .hinweisSteuerschuldnerschaftFehlt
+      satz := "gegenbeispiel_reverse_hinweis", umst := reverseUmstaende, voll := reverseRechnung
+      ohne := { reverseRechnung with hinweisSteuerschuldnerschaft := false } },
+    { norm := "§ 11 Abs 1a Satz 2", angabe := "kein gesonderter Steuerausweis"
+      bedingung := "Leistungsempfänger schuldet die Steuer", kleinbetrag := some "Abs 1a; Lesart wie oben"
+      art := .steuerAusgewiesenTrotzReverseCharge
+      satz := "gegenbeispiel_reverse_steuerausweis", umst := reverseUmstaende, voll := reverseRechnung
+      ohne := { reverseRechnung with steuerbetrag := true } } ]
+
+/-- Die Rechnung `r` als Kleinbetragsrechnung über 300 Euro (statt ihres Gesamtbetrags). -/
+def alsKlein (r : Rechnung) : Rechnung := { r with gesamtbetrag := 30000 }
+
+/-- Eine Zeile der Checkliste stimmt mit dem Prüfer überein: Die Rechnung mit allen Angaben hat keinen
+    Mangel, dieselbe Rechnung ohne die Angabe genau den Mangel der Zeile, und als Kleinbetragsrechnung
+    über 300 Euro hat sie diesen Mangel genau dann, wenn die Zeile `kleinbetrag = some _` hat. -/
+def Pflicht.stimmt (e : Pflicht) : Bool :=
+  !UStG.Rechnung.kleinbetrag e.umst e.voll && !UStG.Rechnung.kleinbetrag e.umst e.ohne &&
+    decide (mangel e.umst e.voll = []) && decide (mangel e.umst e.ohne = [e.art]) &&
+    decide (mangel e.umst (alsKlein e.ohne) = if e.kleinbetrag.isSome then [e.art] else [])
+
+/-- Jede Zeile der Checkliste stimmt mit dem Prüfer überein: Mangel, Gegenbeispiel-Daten und die Spalte
+    „Kleinbetrag“ sind keine Behauptung der Seite, sondern nachgerechnet. -/
+theorem checkliste_stimmt : checkliste.all Pflicht.stimmt = true := by decide
+
+/-- Die Nachrechnung ist kein Freifahrtschein: Eine Zeile mit falschem Mangel oder falscher Spalte
+    „Kleinbetrag“ besteht sie nicht. -/
+theorem checkliste_prueft_wirklich :
+    ∀ e ∈ checkliste.take 1,
+      Pflicht.stimmt { e with art := .nummerFehlt } = false ∧
+      Pflicht.stimmt { e with kleinbetrag := none } = false := by decide
+
+/-- Die Checkliste enthält jeden Mangel mindestens einmal, es gibt also zu jeder Art von Mangel eine
+    Zeile mit Gegenbeispiel. -/
+theorem checkliste_deckt_alle_maengel :
+    ∀ m : Mangel, m ∈ checkliste.map (·.art) := by
+  intro m
+  cases m <;> decide
+
+/-- Die Checkliste hat vierzehn Zeilen: elf Pflichtangaben des Abs 1 Z 3 und drei Anforderungen des
+    Abs 1a. -/
+theorem checkliste_laenge : checkliste.length = 14 := by decide
+
+/-! ## Der Bericht -/
+
+/-- Betrag in Cent als „1200,00 Euro“. -/
+def euro (c : Nat) : String :=
+  s!"{c / 100},{if c % 100 < 10 then "0" else ""}{c % 100} Euro"
+
+/-- Beträge werden mit zwei Nachkommastellen geschrieben (200,05 Euro, nicht 200,5 Euro). -/
+theorem euro_beispiele :
+    euro 20005 = "200,05 Euro" ∧ euro 20050 = "200,50 Euro" ∧ euro 20000 = "200,00 Euro" := by decide
+
+/-- Der Mangel in Worten. -/
+def mangelText : Mangel → String
+  | .leistenderFehlt => "Name und Anschrift des leistenden Unternehmers fehlen."
+  | .empfaengerFehlt => "Name und Anschrift des Empfängers fehlen."
+  | .uidEmpfaengerFehlt => "Die UID des Leistungsempfängers fehlt."
+  | .leistungsbeschreibungFehlt => "Menge und Bezeichnung bzw. Art und Umfang der Leistung fehlen."
+  | .leistungsdatumFehlt => "Der Tag der Lieferung oder der Leistungszeitraum fehlt."
+  | .entgeltFehlt => "Das Entgelt fehlt."
+  | .steuersatzFehlt => "Der Steuersatz (oder der Hinweis auf die Steuerbefreiung) fehlt."
+  | .steuerbetragFehlt => "Der Steuerbetrag fehlt."
+  | .ausstellungsdatumFehlt => "Das Ausstellungsdatum fehlt."
+  | .nummerFehlt => "Die fortlaufende Nummer fehlt."
+  | .uidLeistenderFehlt => "Die UID des leistenden Unternehmers fehlt."
+  | .hinweisSteuerschuldnerschaftFehlt => "Der Hinweis auf die Steuerschuldnerschaft des Empfängers fehlt."
+  | .steuerAusgewiesenTrotzReverseCharge => "Die Steuer ist gesondert ausgewiesen, obwohl der Empfänger sie schuldet."
+
+/-- Die Norm des Mangels. -/
+def mangelNorm : Mangel → String
+  | .leistenderFehlt => "§ 11 Abs 1 Z 3 lit a UStG"
+  | .empfaengerFehlt => "§ 11 Abs 1 Z 3 lit b UStG"
+  | .uidEmpfaengerFehlt => "§ 11 Abs 1 Z 3 lit b Satz 2 bzw. Abs 1a UStG"
+  | .leistungsbeschreibungFehlt => "§ 11 Abs 1 Z 3 lit c UStG"
+  | .leistungsdatumFehlt => "§ 11 Abs 1 Z 3 lit d UStG (VwGH Ra 2026/13/0071)"
+  | .entgeltFehlt => "§ 11 Abs 1 Z 3 lit e UStG"
+  | .steuersatzFehlt => "§ 11 Abs 1 Z 3 lit e UStG"
+  | .steuerbetragFehlt => "§ 11 Abs 1 Z 3 lit f UStG"
+  | .ausstellungsdatumFehlt => "§ 11 Abs 1 Z 3 lit g UStG"
+  | .nummerFehlt => "§ 11 Abs 1 Z 3 lit h UStG"
+  | .uidLeistenderFehlt => "§ 11 Abs 1 Z 3 lit i UStG"
+  | .hinweisSteuerschuldnerschaftFehlt => "§ 11 Abs 1a Satz 1 UStG"
+  | .steuerAusgewiesenTrotzReverseCharge => "§ 11 Abs 1a Satz 2 UStG"
+
+/-- Der Grund, aus dem der Vorsteuerabzug entfällt, in Worten. -/
+def grundText : Grund → String
+  | .nichtImInland => "Leistung nicht im Inland"
+  | .nurAufGrundRechnung => "Steuer wird nur auf Grund der Rechnung geschuldet"
+  | .nichtFuerUnternehmen => "unter 10 % unternehmerisch"
+  | .keineAbzugsfaehigenAusgaben => "keine abzugsfähigen Ausgaben"
+  | .personenkraftwagen => "Personenkraftwagen"
+  | .rechnungMangelhaft => "die Rechnung ist formal mangelhaft"
+  | .zahlungFehlt => "Zahlung fehlt"
+
+/-- Die Spalte „Kleinbetrag“ in Worten. -/
+def kleinText : Option String → String
+  | some n => s!"verlangt ({n})"
+  | none => "nicht verlangt (Abs 6)"
+
+/-- Die Checkliste als Text: je Pflichtangabe Norm, Bedingung, Kleinbetrag, Mangel und Gegenbeispiel. -/
+def checklisteText : String :=
+  let zeile (i : Nat) (e : Pflicht) : String :=
+    String.intercalate "\n"
+      [s!"[{i + 1}] {e.angabe}",
+       s!"    Norm:           {e.norm}",
+       s!"    Pflicht, wenn:  {e.bedingung}",
+       s!"    Kleinbetrag:    {kleinText e.kleinbetrag}",
+       s!"    Mangel:         {((repr e.art).pretty).replace "AustrianLawLean.UStG.Rechnung." ""}",
+       s!"    Gegenbeispiel:  {e.satz}"]
+  String.intercalate "\n\n" (checkliste.zipIdx.map fun (e, i) => zeile i e)
+
+/-- Der UStG-Teil des Berichts: Prüfstufe, Mängel und die Folge für den Vorsteuerabzug des Empfängers. -/
+def ustgTeil (b : Bezug) : List String :=
+  let ms := mangel b.umstaende b.rechnung
+  let stufe := if kleinbetrag b.umstaende b.rechnung then "Kleinbetragsrechnung (Abs 6)" else "volle Rechnung (Abs 1 Z 3, Abs 1a)"
+  let folge := match abzug b with
+    | .abziehbar x => s!"Der Empfänger kann {euro x} Vorsteuer abziehen."
+    | .nichtAbziehbar g => s!"Der Empfänger kann keine Vorsteuer abziehen: {grundText g}."
+  ["A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)",
+   s!"   Prüfstufe: {stufe}.",
+   s!"   Mängel: {if ms.isEmpty then "keine" else toString ms.length}."] ++
+  (ms.zipIdx.map fun (m, i) => s!"   [{i + 1}] {mangelText m} ({mangelNorm m})") ++
+  [s!"   Folge: {folge}"]
+
+/-- Die Firmenbuch- und Schriftstückdaten der Rechnung für § 14 UGB. -/
+structure UgbDaten where
+  unternehmer : UGB.Geschaeftsbriefe.Unternehmer
+  schriftstueck : UGB.Geschaeftsbriefe.Schriftstueck
+  angaben : UGB.Geschaeftsbriefe.Angaben
+
+/-- Die Angabe, die nach § 14 UGB fehlt, in Worten. -/
+def fehltText : UGB.Geschaeftsbriefe.Fehlt → String
+  | .firma => "die Firma"
+  | .rechtsform => "die Rechtsform"
+  | .sitz => "der Sitz"
+  | .firmenbuchnummer => "die Firmenbuchnummer"
+  | .firmenbuchgericht => "das Firmenbuchgericht"
+  | .liquidationshinweis => "der Hinweis auf die Liquidation"
+  | .vollhafter => "die Angaben über die unbeschränkt haftenden Gesellschafter"
+  | .name => "der Name des Einzelunternehmers"
+  | .kapital => "das Grund- bzw. Stammkapital"
+  | .ausstehendeEinlagen => "der Gesamtbetrag der ausstehenden Einlagen"
+  | .zweigFirma => "die Firma der Zweigniederlassung"
+  | .zweigFirmenbuchnummer => "die Firmenbuchnummer der Zweigniederlassung"
+  | .zweigFirmenbuchgericht => "das Firmenbuchgericht der Zweigniederlassung"
+
+/-- Der UGB-Teil des Berichts: Ergebnis nach § 14 UGB und seine Folge, getrennt vom UStG. -/
+def ugbTeil (d : UgbDaten) : List String :=
+  let kopf := "B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)"
+  match UGB.Geschaeftsbriefe.pruefe d.unternehmer d.schriftstueck d.angaben with
+  | .nichtErfasst => [kopf, "   Ergebnis: von § 14 Abs 1 UGB nicht erfasst (der Text sagt hier nichts weiter)."]
+  | .ausgenommen => [kopf, "   Ergebnis: ausgenommen (§ 14 Abs 4 UGB: Vordruck-Mitteilung)."]
+  | .vollstaendig => [kopf, "   Ergebnis: alle verlangten Angaben stehen auf der Rechnung."]
+  | .mangelhaft f fo =>
+    [kopf, s!"   Ergebnis: {f.length} {if f.length == 1 then "Angabe fehlt" else "Angaben fehlen"}."] ++
+    (f.zipIdx.map fun (x, i) => s!"   [{i + 1}] Es fehlt {fehltText x} (§ 14 Abs 1 bis 3 UGB, NOR40263725).") ++
+    [match fo with
+     | .zwangsstrafeGegenUnternehmer => "   Folge: Das Firmenbuchgericht hat den Unternehmer durch eine Zwangsstrafe anzuhalten (§ 14 Abs 5 UGB)."
+     | .zwangsstrafeGegenOrgan => "   Folge: Das Firmenbuchgericht hat die Mitglieder des vertretungsbefugten Organs durch eine Zwangsstrafe anzuhalten (§ 14 Abs 5 UGB)."]
+
+/-- Die Zeilen des Berichts über eine Rechnung: zuerst das UStG (Folge Vorsteuerabzug), dann das UGB (andere
+    Folge). -/
+def berichtZeilen (titel : String) (b : Bezug) (d : UgbDaten) : List String :=
+  [s!"PRÜFBERICHT: {titel}", s!"Gesamtbetrag: {euro b.rechnung.gesamtbetrag}, ausgewiesene Steuer: {euro b.steuer}.", ""] ++
+    ustgTeil b ++ [""] ++ ugbTeil d ++
+    ["", "Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet."]
+
+/-- Der Bericht über eine Rechnung als Text. -/
+def bericht (titel : String) (b : Bezug) (d : UgbDaten) : String :=
+  String.intercalate "\n" (berichtZeilen titel b d)
+
+/-! ## § 14 UGB: Firmenbuchangaben der Musterrechnung -/
+
+/-- Der Aussteller: eine GmbH mit Eintragung im Firmenbuch (Abs 1), ohne Liquidation und ohne ausstehende
+    Einlagen. -/
+def musterUnternehmer : UGB.Geschaeftsbriefe.Unternehmer := UGB.Geschaeftsbriefe.unternehmerVon .gmbh
+
+/-- Die Musterrechnung als Geschäftsbrief an einen bestimmten Empfänger (Lesart; keine Rechtsprechung
+    gefunden), kein Vordruck, keine Kapitalangaben. -/
+def musterSchriftstueck : UGB.Geschaeftsbriefe.Schriftstueck := UGB.Geschaeftsbriefe.brief
+
+/-- Die Firmenbuchangaben auf der Musterrechnung: Firma, Rechtsform, Sitz, Firmenbuchnummer und
+    Firmenbuchgericht (Abs 1). -/
+def musterAngaben : UGB.Geschaeftsbriefe.Angaben := UGB.Geschaeftsbriefe.alleAngaben
+
+/-- Die Muster-Rechnung samt Firmenbuchangaben für den Bericht. -/
+def musterUgb : UgbDaten where
+  unternehmer := musterUnternehmer
+  schriftstueck := musterSchriftstueck
+  angaben := musterAngaben
+
+/-- Der UGB-Teil des Berichts hat je Ergebnis die Überschrift und die erwartete Zahl von Zeilen:
+    nicht erfasst, ausgenommen und vollständig je zwei, mangelhaft mit n Angaben n + 3. -/
+theorem ugbTeil_zeilen :
+    (ugbTeil { unternehmer := { musterUnternehmer with eingetragen := false },
+               schriftstueck := musterSchriftstueck, angaben := musterAngaben }).length = 2 ∧
+    (ugbTeil { unternehmer := musterUnternehmer, schriftstueck := { musterSchriftstueck with vordruck := true },
+               angaben := { musterAngaben with firma := false } }).length = 2 ∧
+    (ugbTeil musterUgb).length = 2 ∧
+    (ugbTeil { musterUgb with angaben := { musterAngaben with firma := false } }).length = 4 ∧
+    (ugbTeil { musterUgb with angaben := { musterAngaben with firma := false, sitz := false } }).length = 5 ∧
+    (ugbTeil musterUgb).head? =
+      some "B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)" := by
+  decide
+
+/-- Der Bericht beginnt mit der Zeile „PRÜFBERICHT“ (daran trennt die Webseite die Berichte), nennt dann den
+    Gesamtbetrag, zeigt Teil A und Teil B und endet mit dem Hinweis „Keine Rechtsauskunft“. Die Musterrechnung
+    hat 3 Kopfzeilen, 4 Zeilen für das UStG, 1 Leerzeile, 2 Zeilen für das UGB und 2 Schlusszeilen. -/
+theorem bericht_rahmen :
+    (berichtZeilen "T" (bezug umstaende muster) musterUgb).length = 3 + 4 + 1 + 2 + 2 ∧
+    (berichtZeilen "T" (bezug umstaende muster) musterUgb).head? = some "PRÜFBERICHT: T" ∧
+    (berichtZeilen "T" (bezug umstaende muster) musterUgb).getLast? =
+      some "Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet." ∧
+    (berichtZeilen "T" (bezug umstaende muster) musterUgb)[2]? = some "" ∧
+    (berichtZeilen "T" (bezug umstaende muster) musterUgb)[7]? = some "" := by
+  decide
+
+/-- **Frage:** Besteht die Musterrechnung (eine GmbH) auch die Prüfung nach § 14 UGB?
+    **Antwort:** Ja. Sie nennt Firma, Rechtsform, Sitz, Firmenbuchnummer und Firmenbuchgericht (Abs 1);
+    Kapitalangaben macht sie nicht, daher sind auch keine nach Abs 2 nötig. -/
+theorem muster_ugb_vollstaendig :
+    UGB.Geschaeftsbriefe.pruefe musterUnternehmer musterSchriftstueck musterAngaben = .vollstaendig := by
+  decide
+
+/-- **Frage:** Gegenbeispiel: Auf der Musterrechnung fehlt die Firmenbuchnummer. Was folgt daraus, und
+    ändert sich etwas am Vorsteuerabzug des Empfängers?
+    **Antwort:** Nach § 14 Abs 1 UGB fehlt eine Pflichtangabe; die Folge steht in Abs 5: Das
+    Firmenbuchgericht hat die Mitglieder des vertretungsbefugten Organs durch eine Zwangsstrafe
+    anzuhalten. An § 11 UStG ändert das im Modell nichts: Die Rechnung bleibt ordnungsgemäß, der
+    Vorsteuerabzug von 200 Euro bleibt. Die beiden Vorschriften haben verschiedene Folgen. -/
+theorem gegenbeispiel_firmenbuchnummer :
+    UGB.Geschaeftsbriefe.pruefe musterUnternehmer musterSchriftstueck
+        { musterAngaben with firmenbuchnummer := false } =
+      .mangelhaft [.firmenbuchnummer] .zwangsstrafeGegenOrgan ∧
+    mangel umstaende muster = [] ∧
+    abzug (bezug umstaende muster) = .abziehbar 20000 := by decide
+
+/-- Umgekehrt: Fehlt der Rechnung eine UStG-Angabe, aber nicht die Firmenbuchangabe, ist § 14 UGB
+    erfüllt, und der Vorsteuerabzug fällt trotzdem weg. -/
+theorem gegenbeispiel_nur_ustg :
+    UGB.Geschaeftsbriefe.pruefe musterUnternehmer musterSchriftstueck musterAngaben = .vollstaendig ∧
+    abzug (bezug umstaende { muster with leistungsdatum := false }) =
+      .nichtAbziehbar .rechnungMangelhaft := by decide
+
+/-! ## Formular und Berichte der Webseite -/
+
+/-- Die Musterrechnung als Text, wie ihn der Empfänger liest. -/
+def formularText : String :=
+  String.intercalate "\n"
+    ["RECHNUNG (erfundene Musterrechnung)",
+     "Donaustahl Werkzeuge GmbH, Stahlstraße 1, 4020 Linz, UID ATU12345678",
+     "Sitz: Linz. Firmenbuchnummer FN 123456 a, Landesgericht Linz als Firmenbuchgericht.",
+     "An: Alpenbau Hoch- und Tiefbau GmbH, Salzburg",
+     "Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026",
+     "Geliefert am 28. November 2026: 20 Stück Bohrgestelle Typ B",
+     "Entgelt 1000,00 Euro, Umsatzsteuer 20 % = 200,00 Euro, Gesamtbetrag 1200,00 Euro"]
+
+#eval IO.println formularText
+#eval IO.println ("PRÜFBERICHT: Checkliste der Pflichtangaben (checkliste)\n\n" ++ checklisteText)
+#eval IO.println (bericht "Die Musterrechnung (muster)" (bezug umstaende muster) musterUgb)
+#eval IO.println (bericht "Ohne Leistenden, Leistungsbeschreibung und Ausstellungsdatum"
+  (bezug umstaende { muster with leistender := false, leistungsbeschreibung := false, ausstellungsdatum := false })
+  musterUgb)
+#eval IO.println (bericht "Ohne Firmenbuchnummer: ein Mangel nach § 14 UGB, keiner nach dem UStG"
+  (bezug umstaende muster) { musterUgb with angaben := { musterAngaben with firmenbuchnummer := false } })
+#eval IO.println (bericht "Kleinbetragsrechnung über 300 Euro (klein)" (bezug umstaende klein 5000) musterUgb)
+#eval IO.println (bericht "Reverse Charge: UID des Empfängers fehlt"
+  (bezug reverseUmstaende { reverseRechnung with uidEmpfaenger := false } 160000) musterUgb)
 
 end AustrianLawLean.Pruefungen.Rechnung
