@@ -1,0 +1,285 @@
+{
+ "paket": "EStG-4",
+ "basis": "aa0b49a7355c",
+ "normen": [
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "84",
+   "dokumentnummer": "NOR40263372",
+   "hash": "sha256:f8f80ddad633de8b154c23f4480c4ed4c1f2a474dc52a2cd97e45086c1cfe61c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Lohnzettel.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "84a",
+   "dokumentnummer": "NOR40230869",
+   "hash": "sha256:2af36fc212e26ea4a7e1b63348a7c680e29bfef78c4fee68f0f84b2f85af69c5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Lohnzettel.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "67a",
+   "dokumentnummer": "NOR40258475",
+   "hash": "sha256:8ac6a5d3db752a1aa34967794ce518094d0528fcf4ab83536eaf416616fa4119",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/StartUpBeteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "68",
+   "dokumentnummer": "NOR40278426",
+   "hash": "sha256:40e8620ed8f5b2013af0035cc3bf824079f79cd078cdc2b1c26514fa956c6d0b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Zuschlaege.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "69",
+   "dokumentnummer": "NOR40254910",
+   "hash": "sha256:c95f86c93fabf8ef5ee58adb68f1e08366b3a6d6f271256cc8bc45d0b5517afa",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "70",
+   "dokumentnummer": "NOR40263370",
+   "hash": "sha256:fab3a60d5b7bbea6cc7a8d47240527853e421932b96b9b9132f9e3ef059f1128",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "71",
+   "dokumentnummer": "NOR12049973",
+   "hash": "sha256:38a98cfd37317607c4a24a3560abf1aaf2a0823f41e7b62db46015633d4a83c4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "75",
+   "dokumentnummer": "NOR12049977",
+   "hash": "sha256:c4c83c7c3a7d4bf4d3ad4553baf6a8e2d9c9ef62b476246e369ab2423b13b4f6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "72",
+   "dokumentnummer": "NOR12051440",
+   "hash": "sha256:6cf139dc8d999b7d992306834b6c0cb2135bcab8284b8ee9f5823b8c6d9f7918",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Jahresausgleich.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "73",
+   "dokumentnummer": "NOR12052255",
+   "hash": "sha256:89672e100336a57bff22740d6fe400fb72e800c03c8e85d7893d187193ba7d06",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Jahresausgleich.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "74",
+   "dokumentnummer": "NOR12050395",
+   "hash": "sha256:8485af1838499f07f9832c3fd45d330340f499faff2022ca706a8080a48b14ff",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Jahresausgleich.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "76",
+   "dokumentnummer": "NOR40263371",
+   "hash": "sha256:802840562f8e64feac52565c7ec4ec16f31828dda3eecaf378c27ca549579da2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "77",
+   "dokumentnummer": "NOR40274897",
+   "hash": "sha256:e5e70c48711f0476adc5043d374139eecfeaf0a6d19f38da8aa544efd08f2e12",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "78",
+   "dokumentnummer": "NOR40205208",
+   "hash": "sha256:a931db959eea8a727cef09acad6ff080fc90d27d27335d64dae0eee33539ea5b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "79",
+   "dokumentnummer": "NOR40217571",
+   "hash": "sha256:8572331a68fb2d255b18f8669947de283fb5ac2ac3657f3f03eedda6d35f607b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "80",
+   "dokumentnummer": "NOR40217572",
+   "hash": "sha256:bf760b7016b1edd9e22a2b199fceb6ba137893fbae374f15e2f6784161da7f25",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "81",
+   "dokumentnummer": "NOR40217573",
+   "hash": "sha256:60ea66c4ef7d8f900479f832ed1a7eaf2ce4b1c0e4689eb7391e0bdc566b7e0f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "82",
+   "dokumentnummer": "NOR40123071",
+   "hash": "sha256:170a88768997b1c564e1c71601cc07bd732b7ef4fae6f53fafcaf790ea6d9a09",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "82a",
+   "dokumentnummer": "NOR40274898",
+   "hash": "sha256:afef168867aa81f7f4833b38cb5b2cd60954d2579cab4c8dffc290e50dac10a6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "83",
+   "dokumentnummer": "NOR40230865",
+   "hash": "sha256:fbea97b876fe96656546a1a2791d115de29431d8484ffbbd426f106f3c9d44a8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/EStG/StartUpBeteiligung.lean",
+  "AustrianLawLean/EStG/Zuschlaege.lean",
+  "AustrianLawLean/EStG/LohnsteuerBesondere.lean",
+  "AustrianLawLean/EStG/Jahresausgleich.lean",
+  "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
+  "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+  "AustrianLawLean/EStG/Lohnzettel.lean"
+ ],
+ "readme": [
+  "| [`EStG/StartUpBeteiligung.lean`](AustrianLawLean/EStG/StartUpBeteiligung.lean) | § 67a EStG 1988 (Start-Up-Mitarbeiterbeteiligung: Voraussetzungen, Zufluss, fester Satz 27,5 % auf 75 %) | `feststehend_schlaegt_offen`, `jede_voraussetzung_noetig`, `dreijahresfrist_grenze`, `tod_ohne_fristen` |",
+  "| [`EStG/Zuschlaege.lean`](AustrianLawLean/EStG/Zuschlaege.lean) | § 68 EStG 1988 (Schmutz-, Erschwernis- und Gefahrenzulagen, Sonntags-, Feiertags- und Nachtzuschläge, Überstundenzuschläge: 400 und 120 Euro monatlich) | `abs1_grenzen`, `abs2_grenzen`, `besteuerung_summe`, `ueberstunde_innerbetrieblich` |",
+  "| [`EStG/LohnsteuerBesondere.lean`](AustrianLawLean/EStG/LohnsteuerBesondere.lean) | §§ 69, 70, 71, 75 EStG 1988 (Pauschbeträge, besondere Einbehalte, beschränkt Steuerpflichtige, mehrere Arbeitgeber, Nichtvorlage der Lohnsteuerkarte) | `pauschbetrag_voraussetzungen`, `heeres_lesarten`, `steuer_beschraenkt`, `hinzurechnung_beispiele` |",
+  "| [`EStG/Jahresausgleich.lean`](AustrianLawLean/EStG/Jahresausgleich.lean) | §§ 72, 73, 74 EStG 1988 (Jahresausgleich durch Arbeitgeber, Finanzamt von Amts wegen und auf Antrag, Durchführung, Lohnsteuerkarte) | `arbeitgeber_zustaendig_faelle`, `amtswegig_summengrenze`, `antragsfrist_grenze`, `monatsteil_zwoelf` |",
+  "| [`EStG/LohnkontoEinbehaltung.lean`](AustrianLawLean/EStG/LohnkontoEinbehaltung.lean) | §§ 76, 77, 78 EStG 1988 (Lohnkonto, Lohnzahlungszeitraum, Aufrollen, Kontrollsechstel, Einbehaltung der Lohnsteuer), OGH RS0123007 | `lohnkonto_beispiele`, `abs4_grenzen`, `aufrollung_beispiele`, `zeitpunkt_beispiele` |",
+  "| [`EStG/AbfuhrHaftung.lean`](AustrianLawLean/EStG/AbfuhrHaftung.lean) | §§ 79 bis 83 EStG 1988 (Abfuhr, Lohnsteueranmeldung, Betriebsstätte, Haftung, Auftraggeberhaftung bei Bauleistungen, Steuerschuldner), OGH RS0030848, RS0115086, RS0123007 | `faelligkeit_beispiele`, `haftung_beispiele`, `inanspruchnahme_beispiele`, `entfallen_beispiele` |",
+  "| [`EStG/Lohnzettel.lean`](AustrianLawLean/EStG/Lohnzettel.lean) | §§ 84, 84a EStG 1988 (Lohnzettel und Lohnbescheinigung: Stichtage, Aussteller, Angaben) | `stichtage_beispiele`, `insolvenz_beispiele`, `quartal_beispiele`, `pflichtangaben_beispiele` |"
+ ]
+}
