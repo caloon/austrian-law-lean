@@ -48,6 +48,9 @@ Dateien, auf die sie verweist.
 
 Aus diesen Möglichkeiten stellst du in Schritt 4 deinen Vorschlag zusammen:
 
+- **Ein Aufgabenbudget festlegen.** Der [Schnellstart](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html)
+  hilft bei der Auswahl nach Art, Größe und Anzahl. Für diesen Weg beschreibt [protocol.txt](protocol.txt)
+  die Aufgaben mit dem Label `agent-ready`. Ist keine passende Aufgabe frei, melde das und stoppe.
 - **Ein offenes Issue lösen.** `gh issue list --repo haraldschilly/austrian-law-lean --state open --label modellarbeit`
   listet, was ohne Auskunft von außen im Modell umsetzbar ist. Issues mit `rechtsfrage-offen` brauchen eine Fundstelle
   (RIS, Rechtsprechung, Materialien), keine Vermutung. Nimm eines ohne gültige Ansage (CONTRIBUTING.md, „Wer arbeitet

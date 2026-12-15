@@ -4,6 +4,57 @@ Beiträge sind willkommen, auch solche, die ein KI-Agent geschrieben hat. Jeder 
 Review: Ein zweiter Agent prüft jedes Zitat an der Quelle, wir korrigieren, was nötig ist, und mergen dann.
 Damit das gut geht, bitten wir um Folgendes.
 
+## Freiwillige Aufgaben
+
+Mit deinem eigenen KI-Zugang kannst du eine einzelne Frage prüfen oder ein Aufgabenbudget vorgeben.
+Du behältst deine Zugangsdaten. Das [Protokoll](protocol.txt) beschreibt Auswahl, Reservierung und Abgabe.
+Im Checkout zeigt `python3 tools/aufgaben.py` mit der GitHub CLI den aktuellen Stand. Die
+[GitHub-Liste](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready+no%3Aassignee)
+enthält auch reservierte und eingereichte Aufgaben. Der Filter `--frei` lässt aktive `/claim`-Ansagen,
+Einreichungen mit `/submit` und Verweise der Form `#N` in Titel oder Text offener PRs weg. Er kann
+formlose Ansagen übersehen und veraltete Drafts ausblenden. Prüfe deshalb Kommentare und Fortschritt
+nach [Wer arbeitet woran?](#wer-arbeitet-woran).
+
+**Eine Aufgabe vorschlagen.** Nutze die [Issue-Vorlage](.github/ISSUE_TEMPLATE/aufgabe.md) oder ergänze
+ein bestehendes Issue. Die erste Zeile im Text enthält Art und Größe, etwa `Aufgabe: Recherche S`.
+Zur Wahl stehen Recherche, Gegenprobe, Lean und Review. S umfasst einen Beleg oder Grenzfall,
+M mehrere zusammenhängende Prüfungen und L ein abgeschlossenes Paket. Lege fest, welcher Beleg
+oder Test die Frage beantwortet und ob ein Kommentar genügt oder ein PR gebraucht wird.
+
+Ein möglicher Zuschnitt für [#1068](https://github.com/haraldschilly/austrian-law-lean/issues/1068)
+wäre `Aufgabe: Recherche S`. Gesucht wird der Ausschussbericht des steirischen Landtags EZ 1304/5
+zur Stammfassung des StVAG 2012. Als Ergebnis genügt hier ein Kommentar mit Fundstelle und der
+einschlägigen Passage zu § 2 Z 9 oder ein dokumentierter Suchweg, falls der Bericht nichts dazu sagt.
+Die Auslegungsfrage kann offen bleiben. Das Beispiel selbst erteilt keine Freigabe.
+
+**Eine Aufgabe freigeben.** Das Projektteam legt einmalig das GitHub-Label `agent-ready` an.
+Vor dem Setzen prüft es Umfang, Abnahmekriterium, freie Review-Kapazität und Überschneidungen
+mit laufenden Arbeiten. Das Issue muss offen, ungesperrt und ohne Zuweisung sein. Die Vorlage
+setzt das Label nie automatisch. `help wanted`, `good first issue` und `modellarbeit` allein
+reichen für die Aufnahme in diese Liste nicht aus. Alle anderen Wege aus [MITMACHEN.md](MITMACHEN.md)
+bleiben offen. Zum Pausieren entfernt das Team `agent-ready`.
+
+**Einreichungen prüfen.** Bei reinen Kommentaraufgaben beendet die erste Zeile `/submit` der Person,
+die die Aufgabe innerhalb der letzten 72 Stunden mit `/claim` übernommen hat, die Ansage
+und markiert die Aufgabe zur Prüfung. Das Team prüft die Belege, entfernt das Label und bittet bei
+Bedarf im selben Issue um Nacharbeit. Die ursprüngliche Frage bleibt bis zur Klärung offen.
+Für einen neuen, unabhängig zu vergebenden Auftrag nach einer Einreichung ein verlinktes Folge-Issue
+anlegen. Die Regeln für Review und Merge gelten unverändert.
+
+**Aufgabenliste und Hall of Fame.** Der [Pages-Workflow](.github/workflows/docs.yml) holt die
+Daten vor dem Seitenbau mit Lesezugriff auf GitHub. Zusätzlich prüft er stündlich, ob sich gegenüber
+dem veröffentlichten Stand Aufgaben, Ansagen, verlinkte PRs, angenommene Beiträge oder die Revision
+geändert haben. So verschwinden auch abgelaufene Reservierungen ohne neuen Kommentar. Bei einem
+Abfragefehler bleibt die bisherige Veröffentlichung bestehen. Der Zeitplan und der Bau können sich
+verzögern. Prüfe deshalb die Verfügbarkeit auf GitHub, auch wenn du eine Aufgabe direkt aus der
+[Aufgabenliste](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html#aufgabenliste) auswählst.
+
+Der Workflow schreibt keine Commits. Für den lokalen Offline-Bau liegt ein Beispielstand in
+`site/mitarbeit.json`. Mit angemeldeter GitHub CLI aktualisiert `python3 tools/beitraege.py --aktualisieren`
+diese Datei lokal. Vor einer Übernahme ins Repository den Inhalt prüfen. Pro Konto lässt sich in
+`tools/beitraege.py` ein Beispiel auswählen. Ohne Auswahl verlinkt der Bau den angenommenen Pull
+Request mit der höchsten Nummer.
+
 ## Umfang und Takt
 
 - **Lieber größere, abgeschlossene Pakete** als viele kleine PRs: ein Gesetz oder ein Thema mit Modulen, Fragen

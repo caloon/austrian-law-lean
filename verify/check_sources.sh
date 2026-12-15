@@ -190,5 +190,8 @@ python3 verify/hash_gate.py || fail=1
 # 10. Seiten „Gesetze“ (offline, Konzept abdeckung-grosse-gesetze.md): site/gesetze/*.json (Gliederung und Überschriften aus dem RIS,
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 python3 verify/test_gesetze.py || fail=1
+# 11. Freiwillige Aufgaben und Hall of Fame (offline, kein GitHub-Zugriff).
+python3 verify/test_aufgaben.py || fail=1
+python3 verify/test_beitraege.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"
