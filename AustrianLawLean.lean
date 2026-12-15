@@ -1742,3 +1742,13 @@ import AustrianLawLean.ABGB.VerunstaltungTodFreiheit
 import AustrianLawLean.ABGB.SelbstbestimmungPrivatsphaere
 import AustrianLawLean.ABGB.Verzugszinsen
 import AustrianLawLean.ABGB.Konventionalstrafe
+import AustrianLawLean.ABGB.Vergleich
+import AustrianLawLean.ABGB.VergleichGueltigkeit
+import AustrianLawLean.ABGB.VergleichWirkung
+import AustrianLawLean.ABGB.Zession
+import AustrianLawLean.ABGB.ZessionSchuldner
+import AustrianLawLean.ABGB.ZessionHaftung
+import AustrianLawLean.ABGB.Anweisung
+import AustrianLawLean.ABGB.SchuldUebernahme
+import AustrianLawLean.ABGB.Unternehmenserwerb
+import AustrianLawLean.ABGB.Zahlung

@@ -73653,6 +73653,526 @@
         "AustrianLawLean/HOG/Rente.lean"
       ],
       "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1379",
+      "dokumentnummer": "NOR12019124",
+      "hash": "sha256:855a42e532013a18b733207538b2a860adee7834e53c289db345021714c1e9e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vergleich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1380",
+      "dokumentnummer": "NOR12019125",
+      "hash": "sha256:cba422ae3a71f0323cd01bd26ff1e011dc1729d53b327c8c6d126c99e93b0b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vergleich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1381",
+      "dokumentnummer": "NOR12019126",
+      "hash": "sha256:ec38309419fb432fb426135a81f3d3183a68ddfc600044b4791345604d4d6957",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vergleich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1382",
+      "dokumentnummer": "NOR12019127",
+      "hash": "sha256:15c59283a916bbbe2923bcf3590dba5eb879c9c62a2b8024e29363f34eae7179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1383",
+      "dokumentnummer": "NOR12019128",
+      "hash": "sha256:0cd52f849f974dd410d625ca65f74c1c31d69306406a9e4339e642e63d25ac0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1384",
+      "dokumentnummer": "NOR12019129",
+      "hash": "sha256:3db3bf0fcfc4a1aebe41618246843b43432edf39f5b3dea8fd5d2da30f4385e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1385",
+      "dokumentnummer": "NOR12019130",
+      "hash": "sha256:797c33390f635bcbfe7c489511499f6808abab4950fa4fe9627f53d927b09718",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1386",
+      "dokumentnummer": "NOR12019131",
+      "hash": "sha256:143c7175f1cd165b6fc84962d9f957196568d9bae5f10348292d69baef179628",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1387",
+      "dokumentnummer": "NOR12019132",
+      "hash": "sha256:3f43b9f4752ef796d081afd3429a759ca1c30b5d7340491b393ccc7ba70d5e15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1388",
+      "dokumentnummer": "NOR12019133",
+      "hash": "sha256:76d6cbff482ae18b301c45ba06d12f223f40ff5e0debecac417c2404015a4e14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1389",
+      "dokumentnummer": "NOR12019134",
+      "hash": "sha256:81c1bfe3aa21d29df93789f5ac2784437f38d840bbf99ca2ef9e9ee868478372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichWirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1390",
+      "dokumentnummer": "NOR12019135",
+      "hash": "sha256:f3369450906587e5b922a4dee3bff8a1216041f59b953dc698493a50f9bdda38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichWirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1391",
+      "dokumentnummer": "NOR12019136",
+      "hash": "sha256:66276eb72122195e27d2e14a0e2f4b73b303639e829017c9f3fc52999ab5a4ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichWirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1392",
+      "dokumentnummer": "NOR12019137",
+      "hash": "sha256:89f7257a7da89aab191a2faedca1b3851a5b3095ba96114012f406ed0cc2b46e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zession.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1393",
+      "dokumentnummer": "NOR12019138",
+      "hash": "sha256:8253a1dc4218e5d0878ce4fc8200062f7a32f1ed464e04d1b5ee3cbad771bddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zession.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1394",
+      "dokumentnummer": "NOR12019139",
+      "hash": "sha256:ddea022ccea33bd7027d89795f049d5e9699222de3f95c056f137cdf0cbf84ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zession.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1395",
+      "dokumentnummer": "NOR12019140",
+      "hash": "sha256:3590cfa009eed82045e7e937e99e115b29f1301e676f0cbceacf99195dad41a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1396",
+      "dokumentnummer": "NOR12019141",
+      "hash": "sha256:3294a2124ba89e6c2bcce680416029ff9d977d69864c4d492027113f7474c2f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1396a",
+      "dokumentnummer": "NOR40070133",
+      "hash": "sha256:a11fe1dfe7e37fa449db539bafe619d431acd056e4b0876dfc22402a16aa975c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1397",
+      "dokumentnummer": "NOR12019142",
+      "hash": "sha256:be408c0f52ff3a37853deef529f752c422533d43ad1b0b35a729c399451319f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1398",
+      "dokumentnummer": "NOR12019143",
+      "hash": "sha256:d3f62751b2f52aff94159ff632ccfd6e0aeb87d375af197e1901f479fc39fb4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1399",
+      "dokumentnummer": "NOR12019144",
+      "hash": "sha256:a48ed02435c1422857d12b4bbad091f80739544525cdf7974f9cd3a526161fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1400",
+      "dokumentnummer": "NOR12019145",
+      "hash": "sha256:6368423089d7068a376d1f681f7b2d4605dc7259912d5d8b2775d606dc5fad7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1401",
+      "dokumentnummer": "NOR12019146",
+      "hash": "sha256:87f2d7b5007009658b544942317af8d766e019c4daf5baa922faf0193690bae6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1402",
+      "dokumentnummer": "NOR12019147",
+      "hash": "sha256:a2db0ef59b087bcd5bc0c3c1768080ca6d610400374d3aadcaffac45684019ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1403",
+      "dokumentnummer": "NOR12019148",
+      "hash": "sha256:53c13e494b87b725cf502ffa414a38da4b61b6204eabdad04846de1f857d5eda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1404",
+      "dokumentnummer": "NOR12019149",
+      "hash": "sha256:3fc5a0d091f21e6db677ff22c1f635e5b02fea1be87fc73dd5084b1a235130d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1405",
+      "dokumentnummer": "NOR12019150",
+      "hash": "sha256:89666ec9829f25bd6fe66fdabd617d747229ffbc428aecd094e5a88617bdb85b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1406",
+      "dokumentnummer": "NOR12019151",
+      "hash": "sha256:70c98e0216b29338db80e2130a17375996a998cafed263914fbfdf76e62c3f65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1407",
+      "dokumentnummer": "NOR12019152",
+      "hash": "sha256:c81daaa539772404ed9831d965019207a13805d3b94897471b0e7706574a5138",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1408",
+      "dokumentnummer": "NOR12019153",
+      "hash": "sha256:c302957e26194c1a5bced894555185bb7e6f1e894bd75cd3c6607f644a4e6385",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1409",
+      "dokumentnummer": "NOR40118646",
+      "hash": "sha256:e48d0f8262412215941ad05e1345cac8a4f7456a15e9112eac518299c844235d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unternehmenserwerb.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1409a",
+      "dokumentnummer": "NOR40120167",
+      "hash": "sha256:218c4915cdd0fb841c38c7078e039ccc6fc4f40d477df01daa41eeeb4e1d9491",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unternehmenserwerb.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1410",
+      "dokumentnummer": "NOR12019156",
+      "hash": "sha256:7de9992ac94e4a6e238a89895a9009074c116947c5647ab3d4868f42f8296f1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1411",
+      "dokumentnummer": "NOR12019157",
+      "hash": "sha256:16e16d0efd8d7b0c29e938d3d37b354022840c8afc5371dc6cdc3cb2f565d181",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1412",
+      "dokumentnummer": "NOR12019158",
+      "hash": "sha256:a9e8b40975cce02ed3e16398d69b1cd8ae4c7dd5a46307451569ce168b692eab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1413",
+      "dokumentnummer": "NOR12019159",
+      "hash": "sha256:f49eb948f435fda682c4d47f9aee1ef9e104f4734767452cf66cbe9346ca97a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1414",
+      "dokumentnummer": "NOR12019160",
+      "hash": "sha256:33b1410d3a2286053257464283c8bca0aeb1fa8216bc0a08f50033961c2682f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1415",
+      "dokumentnummer": "NOR12019161",
+      "hash": "sha256:2824fcd60b1898e93d0abf3a977dc1cbb14723f96e19dea7ade964886a4f696d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1416",
+      "dokumentnummer": "NOR12019162",
+      "hash": "sha256:35370833f8e48cc1efe2c739eabb6eb2ef7505861cf1bbeb142d08b5a6e69129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -89181,6 +89701,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Konventionalstrafe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1379",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vergleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1380",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vergleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1381",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vergleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1382",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1383",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1384",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1385",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1386",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1387",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1388",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichGueltigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1389",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichWirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1390",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichWirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1391",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VergleichWirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1392",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zession.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1393",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zession.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1394",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zession.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1395",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1396",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1396a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1397",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1398",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1399",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ZessionHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1400",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1401",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1402",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1403",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1404",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1405",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1406",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1407",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1408",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1409",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unternehmenserwerb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1409a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unternehmenserwerb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1410",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1411",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1412",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1413",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1414",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1415",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1416",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Zahlung.lean"
       ]
     }
   ],
