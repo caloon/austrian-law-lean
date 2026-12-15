@@ -127,11 +127,13 @@ def einkommensgrenzeAnwendbar (f : Fall) : Bool :=
   | _, _ => true
 
 /-- § 7 Abs 1 Z 2 `wobei`-Satz (Lesart): Wohnungen, Wohnhäuser, Eigenheime und Reihenhäuser werden nur an förderbare
-    Personen überlassen, oder abweichend nach Abs 1b oder 1c an einen Träger. Für Wohnheime gilt die Regel nicht. -/
+    Personen überlassen. Abweichend davon erlauben Abs 1b und 1c die Überlassung an einen Träger nur für „geförderte
+    Wohnungen oder Wohnhäuser“, nicht für Eigenheime und Reihenhäuser. Für Wohnheime gilt die Regel nicht. -/
 def ueberlassungOk (f : Fall) : Bool :=
   match f.vorhaben with
   | .wohnheime => true
-  | _ => f.ueberlassungAnFoerderbare || f.ueberlassungAbweichend1bc
+  | .wohnungen | .wohnhaeuser => f.ueberlassungAnFoerderbare || f.ueberlassungAbweichend1bc
+  | .eigenheime | .reihenhaeuser => f.ueberlassungAnFoerderbare
 
 /-- Ergebnis für die Förderungsfrage nach § 7 Abs 1. Der Werber fällt nicht unter Abs 1: `nein`. Natürliche Person
     ohne Förderbarkeit: `nein`. Gemeinde, Bauvereinigung oder Bauträger ohne Überlassung an förderbare Personen, bei
@@ -178,6 +180,12 @@ def beispielPrivatOhneUeberlassung : Fall :=
 def beispielWohnheimOhneUeberlassung : Fall :=
   { werber := .gemeinnuetzigeBauvereinigung, vorhaben := .wohnheime, foerderbar := false,
     ueberlassungAnFoerderbare := false, ueberlassungAbweichend1bc := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
+
+/-- Abs 1b und 1c nennen nur Wohnungen und Wohnhäuser: Überlassung an einen Träger genügt bei Wohnungen, nicht bei
+    Reihenhäusern. -/
+example : ergebnis { beispielPrivatOhneUeberlassung with ueberlassungAbweichend1bc := true } = .offen ∧
+    ergebnis { beispielPrivatOhneUeberlassung with vorhaben := .reihenhaeuser, ueberlassungAbweichend1bc := true } = .nein := by
+  decide
 
 /-! ## Sätze -/
 

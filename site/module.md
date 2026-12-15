@@ -1230,7 +1230,7 @@
 | [`WWFSG/Finanzierungsbeitrag.lean`](AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean) | § 69, § 17 Abs 5, § 18 Abs 4 WWFSG (Finanzierungsbeitrag, Rückzahlung) | `rueckzahlung_fallend`, `rueckzahlung_untergrenze`, `aufteilen_summe` |
 | [`OoeGVG/Genehmigung.lean`](AustrianLawLean/OoeGVG/Genehmigung.lean) | §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis` |
 | [`BglGVG/Genehmigung.lean`](AustrianLawLean/BglGVG/Genehmigung.lean) | §§ 4, 5 Bgld. GVG 2007 | `ergebnis`, `versagen_wenn_keine_voraussetzung`, `untersagen_geht_vor` |
-| [`NoeGVG/Genehmigung.lean`](AustrianLawLean/NoeGVG/Genehmigung.lean) | §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `versagen_ohne_abs1` |
+| [`NoeGVG/Genehmigung.lean`](AustrianLawLean/NoeGVG/Genehmigung.lean) | §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `abs1_traegt_gewerblich`, `versagen_ohne_abs1` |
 | [`KGVG/Genehmigung.lean`](AustrianLawLean/KGVG/Genehmigung.lean) | §§ 2, 3, 8, 10 K-GVG 2002 | `ergebnis`, `spekulation_versagt`, `ausnahmeFestgestellt` |
 | [`StmkWFG/Foerderungswerber.lean`](AustrianLawLean/StmkWFG/Foerderungswerber.lean) | § 7 Abs 1 bis 3, 5 Stmk. WFG 1993 | `ergebnis`, `eigenheim_ohne_staatsbuerger`, `ergebnis_nahestehend_offen` |
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |

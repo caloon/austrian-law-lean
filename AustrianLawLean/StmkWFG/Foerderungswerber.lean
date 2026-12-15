@@ -48,7 +48,7 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Vwg
   `keine_ausnahme_ausser_eigenheim`): Abs 2 Satz 2 verweist ausdrücklich auf Abs 1 Z 3. Für alle anderen Werber und
   Vorhaben gibt es ohne Eigentumsnachweis keine Ausnahme (für jede Kombination, nicht nur für Beispiele).
 * **`ja` ist kein Anspruch:** Abs 1 bis 3 sagen „dürfen nur gewährt werden“, nennen also notwendige Voraussetzungen.
-  `ergebnis = .ja` heißt nur, dass § 7 der Förderung nicht entgegensteht.
+  `ergebnis = .ja` heißt nur, dass § 7 Abs 1 bis 3 der Förderung nicht entgegensteht (Abs 6 ist nicht geprüft).
 * **Lesart: die Ausnahme ist eine Ermessensfrage** (`ergebnis_nahestehend_offen`): Das Wort „kann“ in Abs 2 Satz 2 wird als
   Ermessen gelesen und macht die Förderung `offen`; das Modell entscheidet das Ermessen nicht. `ergebnis` liefert dann `Wertung.offen`, nie `ja`.
 * **Die Grenze von drei Wohnungen** (`eigentumswohnungen_grenze`): Eigentumswohnungen sind nur in Bauvorhaben mit mindestens

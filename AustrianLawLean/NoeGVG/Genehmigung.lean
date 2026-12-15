@@ -33,7 +33,8 @@ Zitate (wörtlich, RIS):
   in Anspruch genommen werden oder die land- und forstwirtschaftliche Nutzung der verbleibenden Grundfläche erheblich
   erschwert oder unmöglich gemacht wird oder 2. zum Zweck der Errichtung oder Vergrößerung einer gewerblichen,
   industriellen oder bergbaulichen Anlage bestimmt ist, es sei denn, dass mehr Grundflächen als notwendig in Anspruch
-  genommen werden.“
+  genommen werden. Die Zweckbestimmung ist durch eine Bescheinigung der Wirtschaftskammer für Niederösterreich glaubhaft zu
+  machen.“
 * **§ 6 Abs 2 (Satz 1 bis 2, Einleitung und Z 1 bis 4):** „Die Grundverkehrsbehörde hat einem Rechtsgeschäft die Genehmigung
   zu erteilen, wenn es dem allgemeinen Interesse an der Erhaltung, Stärkung oder Schaffung eines leistungsfähigen
   Bauernstandes nicht widerspricht. Soweit ein solches Interesse im Einzelfall nicht besteht, ist die Genehmigung auch
@@ -63,7 +64,7 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
   nicht mehr; genau 1.000 m² bei Weinbaufluren ebenso; genau 20.000 m² bei Überlassung ebenso (Z 7 und Z 8, „nicht übersteigt“).
 * **Abs 1 trägt die Genehmigung allein (`abs1_traegt`):** Ist der Zweck nach § 6 Abs 1 Z 1 oder 2 bejaht (Wohnbau,
   öffentliche Aufgaben, gewerbliche Anlage, jeweils ohne die „es sei denn“-Fälle), ist zu genehmigen, auch wenn ein Grund
-  nach § 6 Abs 2 Z 1 bis 4 vorliegt (Lesart, siehe unten).
+  nach § 6 Abs 2 Z 1 bis 4 vorliegt (Lesart, siehe unten; `abs1_traegt` für Z 1, `abs1_traegt_gewerblich` für Z 2).
 * **Versagung im Weg des Abs 2 (`versagen_ohne_abs1`):** Trägt Abs 1 nicht (beide Zwecke verneint), schlägt ein
   Versagungsgrund des § 6 Abs 2 Z 1 bis 4 (bewiesen für Z 4, überhöhter Preis) die Erteilung nach Abs 2 Satz 1 und 2.
 
@@ -90,7 +91,8 @@ das ist nicht modelliert. `frei` heißt deshalb nur: nach §§ 4 und 5 keine Gen
   Rechtsfolge im Modell.
 * § 5 Abs 1 Z 1 (Liegenschaftsteilungsgesetz §§ 13, 15) und Z 2 (Geh-, Fahr- und Leitungsrechte) sind nicht modelliert. Z 9
   (Agrarbehörde) ist als Tatsache erfasst; ob die Zuteilung oder Flurbereinigung vorliegt, prüft das Modell nicht.
-* § 6 Abs 1 Z 1 bis 2 „es sei denn“-Klauseln im Einzelnen (siehe Lesart), § 6 Abs 2 Satz 2 nur mit der Vorbedingung als Wertung `bauernstandInteresseBesteht`.
+* § 6 Abs 1 Z 1 bis 2 „es sei denn“-Klauseln im Einzelnen (siehe Lesart) und die Bescheinigung der Wirtschaftskammer nach
+  Z 2 Satz 2 (sie steckt im Parameter `gewerblich`), § 6 Abs 2 Satz 2 nur mit der Vorbedingung als Wertung `bauernstandInteresseBesteht`.
 * § 2 (Geltungsbereich), § 3 (Begriffsbestimmungen, darunter ausländische Personen und der Begriff des land- und forstwirtschaftlichen Grundstücks), das
   Verfahren, die Fristen und die Rechtsmittel.
 
@@ -137,9 +139,13 @@ structure Rechtsgeschaeft where
 structure Wertungen where
   /-- § 6 Abs 1 Z 1: Zweck Wohnbau oder öffentliche, gemeinnützige oder kulturelle Aufgaben, ohne die „es sei denn“-Klauseln. -/
   wohnbauOderOeffentlich : Wertung := .offen
-  /-- § 6 Abs 1 Z 2: Zweck gewerbliche, industrielle oder bergbauliche Anlage, ohne die Ausnahme (mehr Fläche als nötig). -/
+  /-- § 6 Abs 1 Z 2: Zweck gewerbliche, industrielle oder bergbauliche Anlage, ohne die Ausnahme (mehr Fläche als nötig).
+      Die Zweckbestimmung ist nach Z 2 Satz 2 durch eine Bescheinigung der Wirtschaftskammer für Niederösterreich glaubhaft
+      zu machen; `ja` setzt voraus, dass sie glaubhaft gemacht ist (das Modell prüft die Bescheinigung nicht). -/
   gewerblich : Wertung := .offen
-  /-- § 6 Abs 2 Satz 1: dem Interesse am leistungsfähigen Bauernstand wird nicht widersprochen. -/
+  /-- § 6 Abs 2 Satz 1: dem Interesse am leistungsfähigen Bauernstand wird nicht widersprochen. Besteht dieses Interesse im
+      Einzelfall nicht (`bauernstandInteresseBesteht := .nein`), regelt Satz 2 den Fall; dann ist dieses Feld nicht auf `ja`
+      zu setzen (das Modell erzwingt das nicht). -/
   bauernstandNichtWidersprochen : Wertung := .offen
   /-- § 6 Abs 2 Satz 2 (Vorbedingung „Soweit ein solches Interesse im Einzelfall nicht besteht“): Im Einzelfall besteht
       ein allgemeines Interesse am leistungsfähigen Bauernstand (Satz 1). Nur wenn es `nein` ist, trägt Satz 2. -/
@@ -277,6 +283,14 @@ theorem abs1_traegt (r : Rechtsgeschaeft) (w : Wertungen)
     ergebnis r w = .genehmigen := by
   unfold ergebnis abs1
   simp [hp, h, ja_oder]
+
+/-- Lesart, ebenso für § 6 Abs 1 Z 2: Ist der gewerbliche Zweck bejaht, ist zu genehmigen, gleich wie die
+    Versagungsgründe des Abs 2 stehen. -/
+theorem abs1_traegt_gewerblich (r : Rechtsgeschaeft) (w : Wertungen)
+    (hp : genehmigungspflichtFestgestellt r = true) (h : w.gewerblich = .ja) :
+    ergebnis r w = .genehmigen := by
+  unfold ergebnis abs1
+  simp [hp, h, oder_ja_rechts, ja_oder]
 
 /-- Ein Versagungsgrund (§ 6 Abs 2 Z 4, überhöhter Preis) schlägt die Erteilung nach Abs 2, wenn Abs 1 nicht trägt
     (beide Zwecke verneint). -/

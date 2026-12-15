@@ -83,8 +83,8 @@ open AustrianLawLean.NoeGVG.Genehmigung in
     **Antwort:** Ja, nach der Lesart des Modells: § 6 Abs 1 Z 2 NÖ GVG 2007 verlangt die Genehmigung für die Errichtung
     einer gewerblichen Anlage, es sei denn, es werden mehr Grundflächen als notwendig in Anspruch genommen; der überhöhte
     Preis ist ein Versagungsgrund des Abs 2 Z 4, den das Modell nur im Weg des Abs 2 anwendet (Annahme: der gewerbliche
-    Zweck ist ohne die Ausnahme bejaht; Lesart, der Wortlaut ordnet das Verhältnis der Absätze nicht ausdrücklich, siehe
-    Modulkopf). Ohne den gewerblichen Zweck wäre die Antwort Nein (`versagen_ohne_abs1`). -/
+    Zweck ist ohne die Ausnahme bejaht und durch die Bescheinigung der Wirtschaftskammer glaubhaft gemacht; Lesart, der Wortlaut ordnet das Verhältnis der Absätze nicht ausdrücklich, siehe
+    Modulkopf). Wären beide Zwecke des Abs 1 verneint, wäre die Antwort Nein (`versagen_ohne_abs1`). -/
 theorem frage_noe_ueberhoehter_preis :
     ergebnis
       { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,

@@ -165,9 +165,9 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Ergebnis: Vorrang feststehender Ausnahme, dann Versagung (ein Grund des § 10 Abs 2 reicht, oder Abs 1 ist verneint:
-    „zu genehmigen, wenn es … nicht widerspricht“), dann Genehmigung, sonst offen. Ein Widerspruch, der nach Abs 1 Satz 2
-    (vorübergehender Bergbau, Sand oder Schotter) jedenfalls nicht vorliegt, ist als `interesseNichtWidersprochen := .ja`
-    einzugeben. -/
+    „zu genehmigen, wenn es … nicht widerspricht“), dann Genehmigung, sonst offen. § 10 Abs 1 Satz 2 (vorübergehender
+    Bergbau, Sand oder Schotter: „Ein Widerspruch liegt jedenfalls nicht vor“) ist nicht modelliert; `ergebnis` gibt
+    für diese Fälle kein verlässliches Ergebnis. -/
 def ergebnis (r : Rechtsgeschaeft) (w : Wertungen) : Ergebnis :=
   if !genehmigungspflichtFestgestellt r then .frei
   else
