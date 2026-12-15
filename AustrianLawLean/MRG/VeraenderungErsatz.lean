@@ -140,7 +140,7 @@ Altfassungen, Zurechnung zu anderen Normen) betreffen, die das Modell nicht abbi
 * § 10 Abs 6 Satz 3 nennt eine „zehnjährigen gleichmäßigen Mietzinszahlung“, aber keine Einheit des „Unterschiedsbetrags“; das
   Modell nimmt ihn je Monat an (`ausgabe_grenzfall`).
 * § 12a Abs 6 regelt die Verpachtung aus wichtigen Gründen „für einen Zeitraum von insgesamt höchstens fünf Jahren“; was ab
-  dem sechsten Jahr gilt, sagt der Wortlaut nicht (`verpachtung_grenzfaelle`: `offen`).
+  60 Monaten gilt, sagt der Wortlaut nicht (`verpachtung_grenzfaelle`: `offen`).
 * § 15 Abs 3 Satz 1 nennt nur einen späteren Zahlungstermin; ob ein früherer vereinbart werden kann, bleibt offen
   (`zahlungstag_grenzfaelle`: `none`).
 
@@ -177,13 +177,9 @@ Altfassungen, Zurechnung zu anderen Normen) betreffen, die das Modell nicht abbi
 ## Nicht modelliert
 
 
-* @nicht-modelliert p10/abs6/satz1: Rechtsfolge für die Bestimmung des höchstzulässigen Hauptmietzinses (die abgegoltene Aufwendung gilt als nicht getätigt): die Rechenregel für den Hauptmietzins steht in `MRG.Mietzins`, hier fehlt eine eigene Zahl oder Frist
-* @nicht-modelliert p10/abs6/satz2: Gleichstellung des Falls, dass der Vermieter den früheren Mieter befriedigt hat und Ersatz vom neuen Mieter begehrt: Rechtsfolge wie Satz 1, ohne eigene Zahl oder Frist
 * @nicht-modelliert p10/abs8: Vorbehalt weitergehender Ansprüche nach §§ 1097, 1036, 1037 ABGB: Verweis auf das ABGB, keine eigene Voraussetzung
 * @nicht-modelliert p12a/abs1/satz2: Anzeigepflicht „unverzüglich“ für Veräußerer und Erwerber ohne Frist in Tagen und ohne Sanktion im Text
-* @nicht-modelliert p12a/abs2/satz3: Verweis auf die Fristen des § 16 Abs 8 (Geltendmachung der Unwirksamkeit binnen drei Jahren und die Sonderfristen): siehe `MRG.Mietzins`
 * @nicht-modelliert p12a/abs3/satz2: Anzeigepflicht der vertretungsbefugten Organe „unverzüglich“ ohne Frist in Tagen und ohne Sanktion im Text
-* @nicht-modelliert p12a/abs3/satz3: Beweislast des Hauptmieters für das Fehlen der Umgehungsabsicht: Verteilung wie bei `MRG.HauptUntermiete.beweislast` (§ 2 Abs 3), die Voraussetzung (kein vernünftiger Grund zu zweifeln, ohne Zahl) ist eine Wertung ohne Zahl
 * @nicht-modelliert p12a/abs5/satz1: Erlaubnis zur Verpachtung des Unternehmens ohne Rücksicht auf entgegenstehende Vereinbarungen: unbedingte Erlaubnis ohne Zahl, Frist oder Ausnahme außer dem Merkmal Geschäftsräumlichkeit
 * @nicht-modelliert p12a/abs5/satz2: Anzeigepflicht von Hauptmieter und Pächter „unverzüglich“ mit Angabe der Dauer: keine Frist in Tagen, keine Sanktion im Text
 * @nicht-modelliert p12a/abs7/satz2: angemessene Berücksichtigung früherer Verbesserungsaufwendungen des Hauptmieters, soweit von objektivem Nutzen: Angemessenheit ist eine Wertung ohne Zahl
@@ -673,21 +669,81 @@ def massgeblicherZeitpunkt : Anlass → Datum
   | .aenderung d => d
   | .pacht d => d
 
-/-- Keine Anhebung bei Verpachtung aus wichtigen, in der Person gelegenen Gründen für höchstens fünf Jahre
-    insgesamt (Abs 6): `nein` heißt keine Anhebung. Ohne solchen Grund kann angehoben werden (`ja`). Für
-    Verpachtungen über fünf Jahre sagt der Wortlaut nichts: `offen`.
+/-- Abs 6: Wird das Unternehmen vom Hauptmieter aus wichtigen, in seiner Person gelegenen Gründen für höchstens
+    fünf Jahre insgesamt (60 Monate) verpachtet, findet für diesen Zeitraum eine Anhebung nach Abs 5 nicht statt.
+    Ergebnis: Greift dieser Ausschluss (`ja`), greift er nicht (`nein`: es fehlt der wichtige Grund, Abs 6 sagt dann
+    nichts, über die Anhebung entscheidet Abs 5 allein) oder ist es offen? Für Verpachtungen über 60 Monate sagt der
+    Wortlaut nichts (`offen`). Die Dauer ist in Monaten angegeben, damit auch fünf Jahre und ein Monat ausdrückbar sind.
     @key p12a/abs6 -/
-def anhebungBeiVerpachtung (wichtigerGrundInPerson : Wertung) (verpachtetJahreInsgesamt : Nat) : Wertung :=
+def ausschlussAnhebungBeiVerpachtung (wichtigerGrundInPerson : Wertung) (pachtMonateInsgesamt : Nat) : Wertung :=
   match wichtigerGrundInPerson with
-  | .nein => .ja
-  | .ja => if verpachtetJahreInsgesamt ≤ 5 then .nein else .offen
+  | .nein => .nein
+  | .ja => if pachtMonateInsgesamt ≤ 60 then .ja else .offen
   | .offen => .offen
 
-/-- **Satz (Grenzfälle):** Bei wichtigem Grund bleibt es bei fünf Jahren ohne Anhebung, bei sechs sagt das
-    Gesetz nichts. -/
+/-- Anhebung bei Verpachtung (Abs 5 Satz 4 mit Abs 6): Der Vermieter darf nur anheben, wenn der bisherige Hauptmietzins
+    niedriger ist als der angemessene Betrag nach § 16 Abs 1 (sonst `nein`) und der Ausschluss nach Abs 6 nicht
+    greift; greift er, ist die Antwort `nein`, ist er offen, ist sie `offen`.
+    @key p12a/abs5/satz4 -/
+def anhebungBeiVerpachtung (bisher angemessen : Nat) (ausschluss : Wertung) : Wertung :=
+  if angemessen ≤ bisher then .nein
+  else Wertung.nicht ausschluss
+
+/-- **Satz (Grenzfälle):** Bei wichtigem Grund bleibt es bei 60 Monaten ohne Anhebung, bei 61 sagt das Gesetz nichts;
+    ohne wichtigen Grund greift Abs 6 nicht. -/
 theorem verpachtung_grenzfaelle :
-    anhebungBeiVerpachtung .ja 5 = .nein ∧ anhebungBeiVerpachtung .ja 6 = .offen ∧
-    anhebungBeiVerpachtung .nein 6 = .ja ∧ anhebungBeiVerpachtung .offen 3 = .offen := by decide
+    ausschlussAnhebungBeiVerpachtung .ja 60 = .ja ∧ ausschlussAnhebungBeiVerpachtung .ja 61 = .offen ∧
+    ausschlussAnhebungBeiVerpachtung .nein 72 = .nein ∧ ausschlussAnhebungBeiVerpachtung .offen 3 = .offen := by decide
+
+/-- **Satz:** Die Anhebung braucht einen bisher niedrigeren Hauptmietzins; greift der Ausschluss nicht, ist sie
+    erlaubt, greift er, ist sie ausgeschlossen. -/
+theorem anhebung_verpachtung_faelle :
+    anhebungBeiVerpachtung 500 600 .nein = .ja ∧ anhebungBeiVerpachtung 500 600 .ja = .nein ∧
+    anhebungBeiVerpachtung 500 600 .offen = .offen ∧ anhebungBeiVerpachtung 600 600 .nein = .nein ∧
+    anhebungBeiVerpachtung 700 600 .nein = .nein := by decide
+
+/-- Abs 2 Satz 3: Eine sich aus der Anhebung ergebende Unwirksamkeit des Hauptmietzinses ist innerhalb der in § 16 Abs 8
+    genannten Fristen ab dem Anhebungsbegehren geltend zu machen. Modelliert ist nur die Dreijahresfrist des § 16 Abs 8
+    Satz 2 (`MRG.Mietzins`), die hier ab dem Anhebungsbegehren läuft; die Sonderfristen des § 16 Abs 8 sind nicht
+    berechnet.
+    @key p12a/abs2/satz3 -/
+def unwirksamkeitRechtzeitig (anhebungsbegehren geltendgemacht : Datum) : Bool :=
+  Datum.le geltendgemacht (Datum.plusJahre anhebungsbegehren 3)
+
+theorem unwirksamkeit_grenzfall :
+    unwirksamkeitRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = true ∧ unwirksamkeitRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = false := by
+  decide +kernel
+
+/-- Abs 3 Satz 3: Besteht bei Überlegung aller Umstände kein vernünftiger Grund zu zweifeln, dass ein Rechtsgeschäft
+    zur Umgehung des Anhebungsrechts geschlossen wurde (Wertung, Voreinstellung `offen`), obliegt dem Hauptmieter der
+    Beweis des Fehlens der Umgehungsabsicht (`ja`). Sonst sagt der Satz nichts (`offen`); die Beweislast richtet sich dann
+    nach den allgemeinen Regeln, vgl. `MRG.HauptUntermiete.beweislast`.
+    @key p12a/abs3/satz3 -/
+def beweisobliegenheitHauptmieter (keinVernuenftigerGrundZuZweifeln : Wertung) : Wertung :=
+  match keinVernuenftigerGrundZuZweifeln with
+  | .ja => .ja
+  | _ => .offen
+
+theorem beweisobliegenheit_faelle :
+    beweisobliegenheitHauptmieter .ja = .ja ∧ beweisobliegenheitHauptmieter .nein = .offen ∧
+    beweisobliegenheitHauptmieter .offen = .offen := by decide
+
+/-- § 10 Abs 6 Satz 1 und 2: Befriedigt der neue Mieter den berechtigten Ersatzanspruch des früheren Mieters (Satz 1),
+    oder hat der Vermieter den früheren Mieter befriedigt und begehrt nun den Ersatz vom neuen Mieter (Satz 2), ist die
+    dadurch abgegoltene Aufwendung bei der Bestimmung des zulässigen Hauptmietzinses als nicht getätigt zu behandeln.
+    Ergebnis: der bei der Bestimmung zu berücksichtigende Aufwand in Cent (nie unter null). Verlangt der Vermieter
+    keinen Ersatz, bleibt der Aufwand voll (Satz 3, `MRG.Mietzins`).
+    @key p10/abs6/satz1 p10/abs6/satz2 -/
+def beruecksichtigterAufwand (aufwand abgegolten : Nat) (neuerMieterBefriedigt vermieterBefriedigtUndBegehrtErsatz : Bool) :
+    Nat :=
+  if neuerMieterBefriedigt || vermieterBefriedigtUndBegehrtErsatz then aufwand - abgegolten else aufwand
+
+theorem beruecksichtigter_aufwand_faelle :
+    beruecksichtigterAufwand 1000 400 true false = 600 ∧ beruecksichtigterAufwand 1000 400 false true = 600 ∧
+    beruecksichtigterAufwand 1000 400 false false = 1000 ∧ beruecksichtigterAufwand 300 400 true false = 0 := by decide
+
+theorem ersatz_rundung_abwaerts :
+    ersatzBetrag 100001 .anlagenOderFussboden 1 = some 90000 := by decide
 
 /-- Die Entscheidung über die Höhe des zulässigen Hauptmietzinses auf Antrag des Hauptmieters ist gegenüber
     dem Vermieter nur rechtswirksam, wenn das Unternehmen innerhalb eines Jahres ab Rechtskraft veräußert

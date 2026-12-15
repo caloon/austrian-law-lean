@@ -285,6 +285,8 @@ def beweislast (f : Umgehungsfall) : Beweislast :=
 
 /-- Anspruch auf Anerkennung als Hauptmieter (§ 2 Abs 3 Satz 1 MRG): die Wertung, ob der Hauptmietvertrag nur
     zur Umgehung geschlossen wurde. Eine eigene Entscheidung trifft das Modell nicht.
+    Kennzeichnung: Diese Definition gibt ihre Eingabe unverändert weiter; sie ist ein benannter Parameter für die
+    Stelle, keine Rechenregel (die Wertung oder Tatsache liefert der Aufrufer).
     @key p2/abs3/satz1 -/
 def anerkennungAlsHauptmieter (f : Umgehungsfall) : Wertung := f.umgehungsVertragNurZurUntervermietung
 
@@ -369,10 +371,16 @@ structure Verbesserungslage where
       Voreinstellung `offen`). -/
   uebrigeMieterGeschuetzt : Wertung := .offen
 
-/-- Abs 3 Z 1: die Kosten werden aus den Mietzinsreserven samt Zuschüssen gedeckt (Grenzfall: Kosten gleich
-    Reserve genügt) und die Erhaltungsarbeiten sind nicht erforderlich oder gesichert. -/
-def deckungAusReserven (l : Verbesserungslage) : Bool :=
-  l.kosten ≤ l.mietzinsreserven && l.erhaltungsarbeitenGedeckt
+/-- Abs 3 Z 1 („wenn und soweit“): die Kosten werden aus den Mietzinsreserven samt Zuschüssen gedeckt (Grenzfall:
+    Kosten gleich Reserve genügt) und die Erhaltungsarbeiten sind nicht erforderlich oder gesichert. Ist die
+    Reserve null oder sind die Erhaltungsarbeiten nicht gesichert, ist die Deckung `nein`; deckt die Reserve die
+    Kosten nur zum Teil, ist die Deckung `offen`: das „soweit“ gibt eine Pflicht im Umfang der Deckung, die das
+    Modell nicht als Teilbetrag berechnet. -/
+def deckungAusReserven (l : Verbesserungslage) : Wertung :=
+  if !l.erhaltungsarbeitenGedeckt then .nein
+  else if l.kosten ≤ l.mietzinsreserven then .ja
+  else if l.mietzinsreserven = 0 then .nein
+  else .offen
 
 /-- Abs 3 Z 2: schriftliche Einigung von Vermieter und Mehrheit der Mieter, und die übrigen Mieter sind
     geschützt. -/
@@ -384,7 +392,7 @@ def einigungMitMehrheit (l : Verbesserungslage) : Wertung :=
     @key p4/abs1 p4/abs3 -/
 def vermieterMussDurchfuehren (l : Verbesserungslage) : Wertung :=
   Wertung.und l.voraussetzungenAbs1
-    (Wertung.oder (Wertung.ofBool (deckungAusReserven l)) (einigungMitMehrheit l))
+    (Wertung.oder (deckungAusReserven l) (einigungMitMehrheit l))
 
 /-- **Satz:** Genau die Hälfte der Mietgegenstände ist keine Mehrheit; eine mehr schon. -/
 theorem mehrheit_grenzfall : mehrheit 5 10 = false ∧ mehrheit 6 10 = true := by decide
@@ -392,23 +400,35 @@ theorem mehrheit_grenzfall : mehrheit 5 10 = false ∧ mehrheit 6 10 = true := b
 /-- **Satz (Grenzfall Deckung):** Kosten gleich Mietzinsreserve werden gedeckt, einen Cent mehr nicht. -/
 theorem deckung_grenzfall :
     deckungAusReserven { kosten := 100, mietzinsreserven := 100, erhaltungsarbeitenGedeckt := true,
-                         mietgegenstaende := 0, einigeMietgegenstaende := 0, einigungSchriftlich := false } = true ∧
+                         mietgegenstaende := 0, einigeMietgegenstaende := 0, einigungSchriftlich := false } = .ja ∧
     deckungAusReserven { kosten := 101, mietzinsreserven := 100, erhaltungsarbeitenGedeckt := true,
-                         mietgegenstaende := 0, einigeMietgegenstaende := 0, einigungSchriftlich := false } = false := by
+                         mietgegenstaende := 0, einigeMietgegenstaende := 0, einigungSchriftlich := false } = .offen ∧
+    deckungAusReserven { kosten := 101, mietzinsreserven := 0, erhaltungsarbeitenGedeckt := true,
+                         mietgegenstaende := 0, einigeMietgegenstaende := 0, einigungSchriftlich := false } = .nein ∧
+    deckungAusReserven { kosten := 100, mietzinsreserven := 100, erhaltungsarbeitenGedeckt := false,
+                         mietgegenstaende := 0, einigeMietgegenstaende := 0, einigungSchriftlich := false } = .nein := by
   decide
 
 /-- **Satz:** Sind die Voraussetzungen des Abs 1 festgestellt und die Kosten gedeckt, besteht die Pflicht,
     unabhängig davon, ob sich die Mieter einigen (die Z 1 und Z 2 sind Alternativen). -/
 theorem deckung_genuegt (l : Verbesserungslage) (h1 : l.voraussetzungenAbs1 = .ja)
-    (h2 : deckungAusReserven l = true) : vermieterMussDurchfuehren l = .ja := by
-  simp [vermieterMussDurchfuehren, h1, h2, Wertung.ofBool, Wertung.oder, Wertung.und]
+    (h2 : deckungAusReserven l = .ja) : vermieterMussDurchfuehren l = .ja := by
+  simp [vermieterMussDurchfuehren, h1, h2, Wertung.oder, Wertung.und]
 
-/-- **Satz:** Ohne Deckung und ohne Einigung mit der Mehrheit gibt es keine Pflicht, wenn die Voraussetzungen
-    festgestellt sind: die Pflicht fehlt dann (Z 1 und Z 2 sind beide nicht erfüllt), sie ist nicht offen. -/
+/-- **Satz:** Ohne jede Deckung (Reserve null oder Erhaltungsarbeiten nicht gesichert) und ohne Einigung mit der
+    Mehrheit gibt es keine Pflicht, wenn die Voraussetzungen festgestellt sind. Bei bloß teilweiser Deckung
+    folgt daraus nichts (`teildeckung_nicht_nein`). -/
 theorem ohne_deckung_ohne_mehrheit_keine_pflicht (l : Verbesserungslage) (h1 : l.voraussetzungenAbs1 = .ja)
-    (h2 : deckungAusReserven l = false)
+    (h2 : deckungAusReserven l = .nein)
     (h3 : mehrheit l.einigeMietgegenstaende l.mietgegenstaende = false) :
     vermieterMussDurchfuehren l = .nein := by
+  simp [vermieterMussDurchfuehren, h1, h2, h3, einigungMitMehrheit, Wertung.ofBool, Wertung.oder, Wertung.und]
+
+/-- **Satz:** Bei teilweiser Deckung (Reserve kleiner als die Kosten, aber nicht null) und ohne Einigung ist die
+    Pflicht nicht `nein`, sondern `offen` („soweit“). -/
+theorem teildeckung_nicht_nein (l : Verbesserungslage) (h1 : l.voraussetzungenAbs1 = .ja)
+    (h2 : deckungAusReserven l = .offen) (h3 : mehrheit l.einigeMietgegenstaende l.mietgegenstaende = false) :
+    vermieterMussDurchfuehren l = .offen := by
   simp [vermieterMussDurchfuehren, h1, h2, h3, einigungMitMehrheit, Wertung.ofBool, Wertung.oder, Wertung.und]
 
 /-- **Satz:** Ein Verbesserungsvorhaben im Inneren der Wohnung braucht immer die Zustimmung, die
@@ -589,13 +609,18 @@ structure Widerspruchslage where
   widersprechendeMietgegenstaende : Nat
   /-- Der Vermieter widerspricht. -/
   vermieterWiderspricht : Bool
+  /-- Art der beantragten Arbeit: Abs 4 gilt nur für Erhaltungsarbeiten. -/
+  arbeitsart : Arbeitsart
 
 /-- Der Antrag ist abzuweisen, wenn die Mehrheit der Hauptmieter und der Vermieter widersprechen, die Arbeit
     nicht vorweg aufzutragen ist und die Finanzierung einen erhöhten Hauptmietzins braucht. Beide müssen
-    widersprechen: die Mehrheit allein oder der Vermieter allein genügt nicht.
+    widersprechen: die Mehrheit allein oder der Vermieter allein genügt nicht. Abs 4 gilt nur für eine
+    „Erhaltungsarbeit“: bei einer nützlichen Verbesserung ist `false` die Antwort: nicht nach Abs 4 abzuweisen.
     @key p6/abs4/satz1 p6/abs1/satz2 -/
 def antragAbzuweisen (l : Widerspruchslage) : Bool :=
-  l.nichtVorweg && l.erhoehterHauptmietzinsNoetig && l.vermieterWiderspricht &&
+  (match l.arbeitsart with
+   | .nuetzlicheVerbesserung => false
+   | _ => true) && l.nichtVorweg && l.erhoehterHauptmietzinsNoetig && l.vermieterWiderspricht &&
     mehrheit l.widersprechendeMietgegenstaende l.mietgegenstaende
 
 /-- **Satz:** Der Vermieter allein genügt nicht, die Mehrheit der Mieter allein ebenso wenig. -/
@@ -613,25 +638,31 @@ theorem vorweg_nie_abgewiesen (l : Widerspruchslage) (h : l.nichtVorweg = false)
 /-- **Satz (Grenzfall):** Von 10 Mietgegenstände widersprechen 5: keine Mehrheit; bei 6 schon. -/
 theorem widerspruch_grenzfall :
     antragAbzuweisen { nichtVorweg := true, erhoehterHauptmietzinsNoetig := true, mietgegenstaende := 10,
-                       widersprechendeMietgegenstaende := 5, vermieterWiderspricht := true } = false ∧
+                       widersprechendeMietgegenstaende := 5, vermieterWiderspricht := true,
+                       arbeitsart := .erhaltungAbs2Z5 } = false ∧
     antragAbzuweisen { nichtVorweg := true, erhoehterHauptmietzinsNoetig := true, mietgegenstaende := 10,
-                       widersprechendeMietgegenstaende := 6, vermieterWiderspricht := true } = true := by decide
+                       widersprechendeMietgegenstaende := 6, vermieterWiderspricht := true,
+                       arbeitsart := .erhaltungAbs2Z5 } = true ∧
+    antragAbzuweisen { nichtVorweg := true, erhoehterHauptmietzinsNoetig := true, mietgegenstaende := 10,
+                       widersprechendeMietgegenstaende := 6, vermieterWiderspricht := true,
+                       arbeitsart := .nuetzlicheVerbesserung } = false := by decide
 
 /-- Die Zwangsverwaltung nach Abs 2 ist nach Einvernehmung der Parteien einzustellen, wenn einer der vier
-    Gründe vorliegt (Z 1 bis 4 sind Alternativen, verbunden mit „oder“).
+    Gründe vorliegt (Z 1 bis 4 sind Alternativen, verbunden mit „oder“). Ohne Grund sagt Abs 3 nichts
+    (`none`): es heißt „ist einzustellen, wenn“, nicht „nur wenn“.
     @key p6/abs3 -/
 def zwangsverwaltungEinzustellen (arbeitenUndKapitalErledigt unueberwindlichesHindernis
-    vermieterFuehrtSelbstDurch kreditgeberUndBuergeZustimmen : Bool) : Bool :=
-  arbeitenUndKapitalErledigt || unueberwindlichesHindernis || vermieterFuehrtSelbstDurch ||
-    kreditgeberUndBuergeZustimmen
+    vermieterFuehrtSelbstDurch kreditgeberUndBuergeZustimmen : Bool) : Option Bool :=
+  if arbeitenUndKapitalErledigt || unueberwindlichesHindernis || vermieterFuehrtSelbstDurch ||
+    kreditgeberUndBuergeZustimmen then some true else none
 
-/-- **Satz:** Jeder der vier Gründe genügt allein; ohne Grund wird nicht eingestellt. -/
+/-- **Satz:** Jeder der vier Gründe genügt allein; ohne Grund trifft Abs 3 keine Aussage. -/
 theorem einstellung_je_grund_allein :
-    zwangsverwaltungEinzustellen true false false false = true ∧
-    zwangsverwaltungEinzustellen false true false false = true ∧
-    zwangsverwaltungEinzustellen false false true false = true ∧
-    zwangsverwaltungEinzustellen false false false true = true ∧
-    zwangsverwaltungEinzustellen false false false false = false := by decide
+    zwangsverwaltungEinzustellen true false false false = some true ∧
+    zwangsverwaltungEinzustellen false true false false = some true ∧
+    zwangsverwaltungEinzustellen false false true false = some true ∧
+    zwangsverwaltungEinzustellen false false false true = some true ∧
+    zwangsverwaltungEinzustellen false false false false = none := by decide
 
 /-! ## § 7: Wiederherstellung -/
 
@@ -688,9 +719,10 @@ inductive Eingriffsgrund
 /-- Die Lage eines Eingriffs. -/
 structure Eingriff where
   grund : Eingriffsgrund
-  /-- Der Eingriff ist notwendig oder zweckmäßig (Z 1) bzw. notwendig, zweckmäßig (Z 2): Wertung,
-      Voreinstellung `offen`. -/
-  notwendigOderZweckmaessig : Wertung := .offen
+  /-- Der Eingriff ist notwendig (Wertung, Voreinstellung `offen`). -/
+  notwendig : Wertung := .offen
+  /-- Der Eingriff ist zweckmäßig (Wertung, Voreinstellung `offen`). -/
+  zweckmaessig : Wertung := .offen
   /-- Der Eingriff hat eine wesentliche oder dauernde Beeinträchtigung des Mietrechts zur Folge. -/
   wesentlicheOderDauerndeBeeintraechtigung : Bool
   /-- Zumutbarkeit bei billiger Abwägung aller Interessen (Wertung, Voreinstellung `offen`), gebraucht nur
@@ -702,13 +734,13 @@ structure Eingriff where
 def zumutbarkeit (e : Eingriff) : Wertung :=
   if e.wesentlicheOderDauerndeBeeintraechtigung then e.zumutbar else .ja
 
-/-- Hat der Hauptmieter den Eingriff zu dulden? Z 1 verlangt nur Notwendigkeit oder Zweckmäßigkeit, Z 2
-    zusätzlich die Zumutbarkeit.
+/-- Hat der Hauptmieter den Eingriff zu dulden? Z 1 verlangt „notwendig oder zweckmäßig“, Z 2 notwendig,
+    zweckmäßig und zumutbar, also alle drei Merkmale zugleich.
     @key p8/abs2 -/
 def duldungspflicht (e : Eingriff) : Wertung :=
   match e.grund with
-  | .z1ErhaltungAllgemeineTeile => e.notwendigOderZweckmaessig
-  | _ => Wertung.und e.notwendigOderZweckmaessig (zumutbarkeit e)
+  | .z1ErhaltungAllgemeineTeile => Wertung.oder e.notwendig e.zweckmaessig
+  | _ => Wertung.und (Wertung.und e.notwendig e.zweckmaessig) (zumutbarkeit e)
 
 /-- **Satz:** Bei Z 1 spielt die Zumutbarkeit keine Rolle. -/
 theorem z1_ohne_zumutbarkeit (e : Eingriff) (h : e.grund = .z1ErhaltungAllgemeineTeile) (z z' : Wertung) :
@@ -720,7 +752,7 @@ theorem z1_ohne_zumutbarkeit (e : Eingriff) (h : e.grund = .z1ErhaltungAllgemein
 theorem z2_unzumutbar_keine_duldung (e : Eingriff) (h : e.grund ≠ .z1ErhaltungAllgemeineTeile)
     (hb : e.wesentlicheOderDauerndeBeeintraechtigung = true) (hz : e.zumutbar = .nein) :
     duldungspflicht e = .nein := by
-  cases hg : e.grund <;> simp_all [duldungspflicht, zumutbarkeit] <;> cases e.notwendigOderZweckmaessig <;> rfl
+  cases hg : e.grund <;> simp_all [duldungspflicht, zumutbarkeit] <;> cases e.notwendig <;> cases e.zweckmaessig <;> rfl
 
 /-- **Satz:** Ohne wesentliche oder dauernde Beeinträchtigung ist der Eingriff zumutbar. -/
 theorem ohne_beeintraechtigung_zumutbar (e : Eingriff) (h : e.wesentlicheOderDauerndeBeeintraechtigung = false) :
@@ -768,10 +800,17 @@ theorem wiederherstellung_antrag_wahrheitstafel :
     antragsberechtigtWiederherstellung false false = false ∧ antragsberechtigtWiederherstellung true true = true := by
   decide
 
+theorem duldung_z2_beide_merkmale :
+    duldungspflicht { grund := .z2Gesundheitsgefaehrdung, notwendig := .ja, zweckmaessig := .nein,
+                      wesentlicheOderDauerndeBeeintraechtigung := false } = .nein ∧
+    duldungspflicht { grund := .z1ErhaltungAllgemeineTeile, notwendig := .ja, zweckmaessig := .nein,
+                      wesentlicheOderDauerndeBeeintraechtigung := false } = .ja := by
+  decide
+
 theorem duldung_z2_reihenfolge :
-    duldungspflicht { grund := .z2Gesundheitsgefaehrdung, notwendigOderZweckmaessig := .ja,
+    duldungspflicht { grund := .z2Gesundheitsgefaehrdung, notwendig := .ja, zweckmaessig := .ja,
                       wesentlicheOderDauerndeBeeintraechtigung := true, zumutbar := .nein } = .nein ∧
-    duldungspflicht { grund := .z2Gesundheitsgefaehrdung, notwendigOderZweckmaessig := .nein,
+    duldungspflicht { grund := .z2Gesundheitsgefaehrdung, notwendig := .nein, zweckmaessig := .ja,
                       wesentlicheOderDauerndeBeeintraechtigung := true, zumutbar := .ja } = .nein := by
   decide
 

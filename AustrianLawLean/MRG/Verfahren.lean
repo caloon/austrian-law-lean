@@ -398,16 +398,30 @@ inductive Vertreter
   | andere
   deriving DecidableEq, Repr
 
+/-- Instanz des Verfahrens (§ 37 Abs 3 Z 9 und Z 17). -/
+inductive Instanz
+  /-- Erste Instanz. -/
+  | erste
+  /-- Zweite Instanz. -/
+  | zweite
+  /-- Dritte Instanz. -/
+  | dritte
+  deriving DecidableEq, Repr
+
 /-- § 37 Abs 3 Z 9 Satz 1 und 2: In erster und zweiter Instanz kann sich die Partei durch jede volljährige und
     geschäftsfähige Person ohne Erwachsenenvertretung vertreten lassen, in dritter Instanz nur durch Rechtsanwalt, Notar
-    oder Interessenvertreter.
+    oder Interessenvertreter. `some true`: ausdrücklich zulässig; `some false`: in dritter Instanz nicht zulässig;
+    `none`: der Satz sagt nichts (in erster und zweiter Instanz, wenn die Person nicht als volljährig und
+    geschäftsfähig ohne Erwachsenenvertretung gilt, etwa ein Rechtsanwalt, der ohnehin jede Person sein kann).
     @key p37/abs3/z9/satz1 p37/abs3/z9/satz2 -/
-def vertretungZulaessig (instanz : Nat) (v : Vertreter) (volljaehrigGeschaeftsfaehigOhneVertretung : Bool) : Bool :=
-  if instanz = 3 then
-    match v with
-    | .andere => false
-    | _ => true
-  else volljaehrigGeschaeftsfaehigOhneVertretung
+def vertretungZulaessig (instanz : Instanz) (v : Vertreter) (volljaehrigGeschaeftsfaehigOhneVertretung : Bool) :
+    Option Bool :=
+  match instanz with
+  | .dritte =>
+      match v with
+      | .andere => some false
+      | _ => some true
+  | _ => if volljaehrigGeschaeftsfaehigOhneVertretung then some true else none
 
 /-- § 37 Abs 3 Z 9 Satz 3: Interessenvertreter ist ein Funktionär oder Angestellter eines Vereins, zu dessen satzungsmäßigen
     Zwecken der Schutz der Interessen der Vermieter oder der Mieter gehört und der sich regelmäßig mit Beratung in
@@ -435,8 +449,10 @@ def zuschlagProzent (personen : Nat) : Nat :=
     erste Instanz und je 360 Euro für die zweite und dritte (in Cent), bei gemeinsamer Vertretung mit Zuschlag nach Satz 3
     (abgerundet).
     @key p37/abs3/z17/satz2 -/
-def vertretungskostenersatz (instanz personen : Nat) : Nat :=
-  (if instanz = 1 then 80000 else 36000) * (100 + zuschlagProzent personen) / 100
+def vertretungskostenersatz (instanz : Instanz) (personen : Nat) : Nat :=
+  (match instanz with
+   | .erste => 80000
+   | _ => 36000) * (100 + zuschlagProzent personen) / 100
 
 /-- § 37 Abs 3 Z 20 Satz 3: Wird ein Antrag auf einstweilige Verfügung bei Gericht gestellt, kann ab diesem Zeitpunkt ein
     Verfahren vor der Gemeinde nicht mehr anhängig gemacht werden. Vorher schweigt die Bestimmung (`offen`).
@@ -474,9 +490,10 @@ theorem anschlag_frist :
   decide +kernel
 
 theorem vertretung_faelle :
-    vertretungZulaessig 1 .andere true = true ∧ vertretungZulaessig 2 .andere false = false ∧
-    vertretungZulaessig 3 .andere true = false ∧ vertretungZulaessig 3 .rechtsanwalt false = true ∧
-    vertretungZulaessig 3 .notar false = true ∧ vertretungZulaessig 3 .interessenvertreter false = true := by decide
+    vertretungZulaessig .erste .andere true = some true ∧ vertretungZulaessig .zweite .andere false = none ∧
+    vertretungZulaessig .zweite .rechtsanwalt false = none ∧
+    vertretungZulaessig .dritte .andere true = some false ∧ vertretungZulaessig .dritte .rechtsanwalt false = some true ∧
+    vertretungZulaessig .dritte .notar false = some true ∧ vertretungZulaessig .dritte .interessenvertreter false = some true := by decide
 
 theorem interessenvertreter_grenzen :
     istInteressenvertreter true true 3 = true ∧ istInteressenvertreter true true 2 = false ∧
@@ -493,12 +510,26 @@ theorem zuschlag_stufen :
     zuschlagProzent 5 = 25 ∧ zuschlagProzent 9 = 25 := by decide
 
 theorem kostenersatz_betraege :
-    vertretungskostenersatz 1 1 = 80000 ∧ vertretungskostenersatz 2 1 = 36000 ∧ vertretungskostenersatz 3 1 = 36000 ∧
-    vertretungskostenersatz 1 2 = 88000 ∧ vertretungskostenersatz 2 5 = 45000 := by decide
+    vertretungskostenersatz .erste 1 = 80000 ∧ vertretungskostenersatz .zweite 1 = 36000 ∧
+    vertretungskostenersatz .dritte 1 = 36000 ∧ vertretungskostenersatz .erste 2 = 88000 ∧
+    vertretungskostenersatz .zweite 5 = 45000 := by decide
 
 theorem zuschlag_nie_abnehmend (a b : Nat) (h : a ≤ b) : zuschlagProzent a ≤ zuschlagProzent b := by
   unfold zuschlagProzent
   repeat' (first | split | omega)
+
+/-- § 37 Abs 3 Z 20 Satz 3 zweiter Halbsatz: Für ein bereits vor der Gemeinde anhängiges Verfahren gilt § 40 Abs 2
+    zweiter Satz sinngemäß, die Gemeinde hat es also einzustellen, sobald ein Antrag auf einstweilige Verfügung bei
+    Gericht gestellt ist. Sonst `none`.
+    @key p37/abs3/z20/satz3 -/
+def bereitsAnhaengigesVerfahrenEinzustellen (antragEinstweiligeVerfuegungGestellt bereitsBeiGemeindeAnhaengig : Bool) :
+    Option Bool :=
+  if antragEinstweiligeVerfuegungGestellt && bereitsBeiGemeindeAnhaengig then some true else none
+
+theorem bereits_anhaengig_faelle :
+    bereitsAnhaengigesVerfahrenEinzustellen true true = some true ∧
+    bereitsAnhaengigesVerfahrenEinzustellen false true = none ∧
+    bereitsAnhaengigesVerfahrenEinzustellen true false = none := by decide
 
 theorem gemeindeverfahren_faelle :
     gemeindeverfahrenAnhaengigMachbar true = .nein ∧ gemeindeverfahrenAnhaengigMachbar false = .offen := by decide
@@ -580,7 +611,8 @@ def anrufungWegenSaeumnis (anhaengig heute : Datum) (binnenDreiMonatenAbgeschlos
 
 /-- § 40 Abs 2 Satz 2: Sobald das Begehren bei Gericht eingebracht ist, hat die Gemeinde das Verfahren einzustellen.
     @key p40/abs2/satz2 -/
-def gemeindeMussEinstellen (begehrenBeiGerichtEingebracht : Bool) : Bool := begehrenBeiGerichtEingebracht
+def gemeindeMussEinstellen (begehrenBeiGerichtEingebracht : Bool) : Option Bool :=
+  if begehrenBeiGerichtEingebracht then some true else none
 
 theorem anrufung_grenzen :
     anrufungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = true ∧ anrufungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ = false := by
@@ -595,4 +627,4 @@ theorem saeumnis_grenzen :
     anrufungWegenSaeumnis ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ false = true ∧
     anrufungWegenSaeumnis ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ true = false := by decide +kernel
 
-theorem gemeinde_einstellung_faelle : gemeindeMussEinstellen true = true ∧ gemeindeMussEinstellen false = false := by decide
+theorem gemeinde_einstellung_faelle : gemeindeMussEinstellen true = some true ∧ gemeindeMussEinstellen false = none := by decide

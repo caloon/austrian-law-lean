@@ -198,34 +198,39 @@ theorem beweggrund_entscheidet (f n : Nat) :
     Mietgegenstandes steht zur Nutzfläche aller vermieteten, vom Vermieter benützten oder trotz ihrer
     Vermietbarkeit nicht vermieteten Wohnungen oder sonstigen Mietgegenstände im Verhältnis. Haben alle
     Mieter schriftlich einen anderen Verteilungsschlüssel vereinbart, gilt dieser, das Modell rechnet ihn
-    nicht (`none`).
+    nicht (`none`). Ist die Gesamtfläche null, gibt es keinen Verhältniswert (`none`).
     @key p17/abs1 -/
 def kostenanteil (nutzflaeche gesamtNutzflaeche gesamtkosten : Nat) (andererSchluesselVereinbart : Bool) : Option Nat :=
-  if andererSchluesselVereinbart then none else some (gesamtkosten * nutzflaeche / gesamtNutzflaeche)
+  if andererSchluesselVereinbart || gesamtNutzflaeche = 0 then none else some (gesamtkosten * nutzflaeche / gesamtNutzflaeche)
 
 /-- **Satz:** Kein Mietgegenstand zahlt mehr als die Gesamtkosten, wenn seine Fläche in der Gesamtfläche
     enthalten ist. -/
 theorem kostenanteil_nie_ueber_gesamt (n g k a : Nat) (hg : 0 < g) (hn : n ≤ g)
     (h : kostenanteil n g k false = some a) : a ≤ k := by
-  simp [kostenanteil] at h
+  have hg0 : g ≠ 0 := by omega
+  simp [kostenanteil, hg0] at h
   subst h
   calc k * n / g ≤ k * g / g := Nat.div_le_div_right (Nat.mul_le_mul_left _ hn)
     _ = k := Nat.mul_div_cancel _ hg
 
 /-- **Satz:** Das ganze Haus trägt alle Kosten (bei positiver Fläche). -/
 theorem ganzes_haus_traegt_alles (g k : Nat) (hg : 0 < g) : kostenanteil g g k false = some k := by
-  simp [kostenanteil, Nat.mul_div_cancel _ hg]
+  have hg0 : g ≠ 0 := by omega
+  simp [kostenanteil, hg0, Nat.mul_div_cancel _ hg]
 
 /-- **Satz:** Der Anteil wächst mit der Fläche. -/
 theorem kostenanteil_monoton (n n' g k : Nat) (h : n ≤ n') :
     (kostenanteil n g k false).getD 0 ≤ (kostenanteil n' g k false).getD 0 := by
-  simp [kostenanteil]
-  exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
+  by_cases hg : g = 0
+  · simp [kostenanteil, hg]
+  · simp [kostenanteil, hg]
+    exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
 /-- **Satz (Beispiel):** Von 1000 m2 Gesamtfläche trägt eine Wohnung mit 50 m2 fünf Prozent; bei einer
     schriftlichen Vereinbarung aller Mieter über einen anderen Schlüssel rechnet das Modell nicht. -/
 theorem kostenanteil_beispiel :
-    kostenanteil 50 1000 200000 false = some 10000 ∧ kostenanteil 50 1000 200000 true = none := by decide
+    kostenanteil 50 1000 200000 false = some 10000 ∧ kostenanteil 50 1000 200000 true = none ∧
+    kostenanteil 50 0 200000 false = none := by decide
 
 /-- Eine Aufteilung nach Verbrauchsanteilen (Abs 1a Satz 1) braucht die schriftliche Vereinbarung des
     Vermieters mit einer Mehrheit von mindestens zwei Dritteln der Mieter, nach der Anzahl der vermieteten
@@ -346,7 +351,7 @@ def deckungsfehlbetrag (anrechenbareKosten : Nat) (summeReserven : Int) : Int :=
 /-- Zulässiger Verteilungszeitraum: höchstens zehn Jahre (Abs 1 Z 3, ebenso § 18a Abs 1). Die Dauer im
     Einzelnen bestimmt das Gericht nach billigem Ermessen.
     @key p18/abs1/z3 p18a/abs1 -/
-def verteilungszeitraumZulaessig (jahre : Nat) : Bool := 1 ≤ jahre && jahre ≤ 10
+def verteilungszeitraumZulaessig (monate : Nat) : Bool := monate ≤ 120
 
 /-- Eine Erhöhung kann begehrt werden, wenn die Kosten in der Summe der Reserven keine Deckung finden und die
     zu erwartenden Hauptmietzinseinnahmen des Verteilungszeitraums übersteigen (Abs 1 Satz 1).
@@ -368,8 +373,7 @@ theorem bauverwaltung_fuenf_prozent :
 
 /-- **Satz:** Die Zehn-Jahres-Grenze gilt beidseitig. -/
 theorem verteilungszeitraum_grenzfall :
-    verteilungszeitraumZulaessig 10 = true ∧ verteilungszeitraumZulaessig 11 = false ∧
-    verteilungszeitraumZulaessig 0 = false := by decide
+    verteilungszeitraumZulaessig 120 = true ∧ verteilungszeitraumZulaessig 121 = false := by decide
 
 /-- Spielraum für die Anhebung niedriger Hauptmietzinse nach Abs 2: Summe der Beträge, um die der bisherige
     monatliche Hauptmietzins eines Mietgegenstandes unter dem nach Abs 1 Z 6 ausgewiesenen liegt (je Paar:
@@ -404,14 +408,16 @@ theorem spielraum_beispiel :
     anhebungsspielraum [(100, 300), (150, 200)] = 250 ∧ anhebungsspielraum [(400, 300)] = 0 := by decide
 
 /-- Ausschluss der Erhöhung für eine Wohnung nach Abs 5: Kategorie D mit einem Hauptmietzins über der
-    valorisierten Grenze (Cent je m2 und Monat; das Gesetz nennt 0,66 Euro als Ausgangswert, die Anmerkung die
+    valorisierten Grenze (Gesamtbetrag in Cent je Monat und Nutzfläche in cm2, verglichen durch Kreuzmultiplikation mit
+    der Grenze in Cent je m2 und Monat, damit Bruchteile eines Cent je m2 nicht verloren gehen; das Gesetz nennt 0,66 Euro als Ausgangswert, die Anmerkung die
     späteren Beträge, die Grenze ist ein Parameter) oder befristeter Hauptmietvertrag mit weniger als vier
     Jahren vereinbarter Dauer (48 Monate). Trifft kein Ausschluss zu, folgt daraus nichts: die Erhöhung
     richtet sich dann nach Abs 1 bis 4.
     @key p18/abs5 -/
-def erhoehungAusgeschlossen (kategorieD : Bool) (hauptmietzinsJeQuadratmeterCent grenzeCent : Nat)
+def erhoehungAusgeschlossen (kategorieD : Bool) (hauptmietzinsCent nutzflaecheCm2 grenzeCent : Nat)
     (befristet : Bool) (vertragsdauerMonate : Nat) : Bool :=
-  (kategorieD && grenzeCent < hauptmietzinsJeQuadratmeterCent) || (befristet && vertragsdauerMonate < 48)
+  (kategorieD && 0 < nutzflaecheCm2 && grenzeCent * nutzflaecheCm2 < hauptmietzinsCent * 10000) ||
+    (befristet && vertragsdauerMonate < 48)
 
 /-- Der Ausgangswert der Grenze nach dem Wortlaut: 0,66 Euro je m2 und Monat, in Cent. -/
 def grenzeKategorieDAusgangswert : Nat := 66
@@ -419,15 +425,18 @@ def grenzeKategorieDAusgangswert : Nat := 66
 /-- **Satz (Grenzfälle):** Genau an der Grenze wird nicht ausgeschlossen, einen Cent darüber schon; vier Jahre
     genau schließen nicht aus, 47 Monate schon. -/
 theorem abs5_grenzfaelle :
-    erhoehungAusgeschlossen true 66 grenzeKategorieDAusgangswert false 0 = false ∧
-    erhoehungAusgeschlossen true 67 grenzeKategorieDAusgangswert false 0 = true ∧
-    erhoehungAusgeschlossen false 500 grenzeKategorieDAusgangswert true 48 = false ∧
-    erhoehungAusgeschlossen false 500 grenzeKategorieDAusgangswert true 47 = true := by decide
+    erhoehungAusgeschlossen true 3300 500000 grenzeKategorieDAusgangswert false 0 = false ∧
+    erhoehungAusgeschlossen true 3301 500000 grenzeKategorieDAusgangswert false 0 = true ∧
+    erhoehungAusgeschlossen true 3320 500000 grenzeKategorieDAusgangswert false 0 = true ∧
+    erhoehungAusgeschlossen true 3300 0 grenzeKategorieDAusgangswert false 0 = false ∧
+    erhoehungAusgeschlossen false 500 500000 grenzeKategorieDAusgangswert true 48 = false ∧
+    erhoehungAusgeschlossen false 500 500000 grenzeKategorieDAusgangswert true 47 = true := by decide
 
 /-- **Satz:** Eine höhere (valorisierte) Grenze lässt mehr Hauptmietzinse zu (Monotonie in der Grenze). -/
-theorem hoehere_grenze_schliesst_weniger_aus (k : Bool) (h g g' : Nat) (b : Bool) (m : Nat) (hg : g ≤ g') :
-    erhoehungAusgeschlossen k h g' b m = true → erhoehungAusgeschlossen k h g b m = true := by
+theorem hoehere_grenze_schliesst_weniger_aus (k : Bool) (h f g g' : Nat) (b : Bool) (m : Nat) (hg : g ≤ g') :
+    erhoehungAusgeschlossen k h f g' b m = true → erhoehungAusgeschlossen k h f g b m = true := by
   unfold erhoehungAusgeschlossen
+  have := Nat.mul_le_mul_right f hg
   cases k <;> cases b <;> simp <;> omega
 
 /-! ## § 18a: Grundsatzentscheidung und vorläufige Erhöhung -/
@@ -473,8 +482,8 @@ theorem ohne_verpflichtung_keine_vorlaeufige_erhoehung (f : Wertung) :
     Mitteln nach dem Wohnhaussanierungsgesetz gefördert wird, die Darlehen innerhalb von höchstens zehn Jahren
     zurückzuzahlen sind und zur Finanzierung eine Erhöhung der Hauptmietzinse notwendig ist.
     @key p18b/t1/satz1 -/
-def sanierungGiltAlsErhaltung (gefoerdertNachWSG : Bool) (rueckzahlungJahre : Nat) (erhoehungNoetig : Bool) : Bool :=
-  gefoerdertNachWSG && rueckzahlungJahre ≤ 10 && erhoehungNoetig
+def sanierungGiltAlsErhaltung (gefoerdertNachWSG : Bool) (rueckzahlungMonate : Nat) (erhoehungNoetig : Bool) : Bool :=
+  gefoerdertNachWSG && rueckzahlungMonate ≤ 120 && erhoehungNoetig
 
 /-- Die Erhöhung darf nicht das Ausmaß übersteigen, das sich bei bloßer Durchführung von Erhaltungsarbeiten
     ohne Förderung ergäbe (Satz 2).
@@ -487,7 +496,7 @@ theorem sanierung_nie_mehr_als_erhaltung (a b : Nat) : erhoehungBeiSanierung a b
 
 /-- **Satz (Grenzfälle):** Zehn Jahre Rückzahlung gelten noch, elf nicht. -/
 theorem sanierung_grenzfall :
-    sanierungGiltAlsErhaltung true 10 true = true ∧ sanierungGiltAlsErhaltung true 11 true = false ∧
+    sanierungGiltAlsErhaltung true 120 true = true ∧ sanierungGiltAlsErhaltung true 121 true = false ∧
     sanierungGiltAlsErhaltung true 5 false = false := by decide
 
 /-! ## § 18c: Nachträgliche Neuerrichtung von Mietgegenständen -/
@@ -495,6 +504,8 @@ theorem sanierung_grenzfall :
 /-- Die neu errichteten Wohnungen oder Geschäftsräumlichkeiten sind hinsichtlich ihrer Errichtungskosten als
     eigene wirtschaftliche Einheit zu behandeln (Abs 1). Ergebnis: Sie bilden eine eigene Einheit, wenn sie durch
     Auf-, Ein-, Um- oder Zubau nachträglich neu errichtet werden.
+    Kennzeichnung: Diese Definition gibt ihre Eingabe unverändert weiter; sie ist ein benannter Parameter für die
+    Stelle, keine Rechenregel (die Wertung oder Tatsache liefert der Aufrufer).
     @key p18c/abs1 -/
 def eigeneWirtschaftlicheEinheit (nachtraeglichNeuErrichtet : Bool) : Bool := nachtraeglichNeuErrichtet
 
@@ -551,12 +562,16 @@ theorem grundlage_bauplan_groesser :
   decide +kernel
 
 theorem verteilungszeitraum_grenzen :
-    verteilungszeitraumZulaessig 0 = false ∧ verteilungszeitraumZulaessig 1 = true ∧
-    verteilungszeitraumZulaessig 10 = true ∧ verteilungszeitraumZulaessig 11 = false := by decide
+    verteilungszeitraumZulaessig 0 = true ∧ verteilungszeitraumZulaessig 1 = true ∧
+    verteilungszeitraumZulaessig 120 = true ∧ verteilungszeitraumZulaessig 121 = false := by decide
 
 theorem wirtschaftliche_einheit_faelle :
     eigeneWirtschaftlicheEinheit true = true ∧ eigeneWirtschaftlicheEinheit false = false := by decide
 
 theorem ausweisbar_beispiel : ausweisbareKosten 1000 300 200 = 500 ∧ ausweisbareKosten 400 300 200 = 400 := by decide
+
+theorem erhoehung_ausgeschlossen_kleine_flaeche :
+    erhoehungAusgeschlossen true 1 1 66 false 0 = true ∧ erhoehungAusgeschlossen true 100 15151 66 false 0 = true ∧
+    erhoehungAusgeschlossen true 100 15152 66 false 0 = false := by decide
 
 end AustrianLawLean.MRG.Hauptmietzinserhoehung

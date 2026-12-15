@@ -73,6 +73,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 28 (9 Tre
 * § 32, OGH **RS0081483** (`ECLI:AT:OGH0002:1995:RS0081483`, 8Ob1622/95; 1995-12-14): »Auch bei Geschäftsräumlichkeiten hat der Vermieter den Ersatzmietgegenstand bis zum Schluß der Verhandlung in erster Instanz bereit zu halten und wird von dieser Verpflichtung nicht schon dann befreit, wenn die Angemessenheit bestritten wird.«
 * § 34, OGH **RS0131646** (`ECLI:AT:OGH0002:2017:RS0131646`, 5Ob152/17i; 2017-08-29): »Ein nach Ende eines befristeten Mietvertrags gewährter Räumungsaufschub verlängert die 6‑Monats‑Frist des § 16 Abs 8 Satz 3 MRG nicht.«
 * § 34, OGH **RS0127143** (`ECLI:AT:OGH0002:2008:RS0127143`, 2Ob245/07d; 2008-01-24): »Mit dem allgemein gehaltenen Vorbringen des Mieters, ihm drohe für den Fall einer Klagsstattgebung die Obdachlosigkeit, wird kein konkreter wichtiger Grund für eine Verlängerung der Räumungsfrist iSd § 34 Abs 1 MRG geltend gemacht.«
+* § 34, OGH **RS0070447** (`ECLI:AT:OGH0002:1995:RS0070447`, 3Ob4/95; 1995-02-22): »Die Verständigung des Scheinuntermieters nach § 34 a Abs 1 Satz 2 MRG hat nur die Folge, daß ein Innehalten mit dem Vollzug, nicht auch die Aufschiebung der Exekution nach § 34 Abs 2 MRG ausgeschlossen ist. Die bloße Verständigung des Scheinuntermieters nach § 34 a Abs 1 Satz 2 MRG steht der Aufschiebung nicht entgegen.«
 * § 34a, OGH **RS0016149** (`ECLI:AT:OGH0002:1994:RS0016149`, 3Ob30/94; 3Ob4/95; 1995-02-22): »Im Verfahren über einen Aufschiebungsantrag gemäß § 34 a Abs 2 MRG ist das rechtliche Gehör des Gegners des Aufschiebungswerbers zu wahren.«
 
 Auswahl: Je Paragraph wurden die ersten zehn Rechtssätze abgefragt (mehr Treffer gibt es bei § 28, § 31, § 32, § 34 und
@@ -161,8 +162,8 @@ def vermieterSchuldetEntgelt (veranschlagt zulaessigerMietzins : Nat) (erheblich
     wenn das Dienstverhältnis, nicht aber das Hauptmietverhältnis endet. Besteht der Mietzins nicht in
     Dienstleistungen, sagt der Satz nichts (`offen`).
     @key p28/t1/satz3 -/
-def barzahlungVerlangbar (mietzinsInDienstleistungen : Bool) : Wertung :=
-  if mietzinsInDienstleistungen then .ja else .offen
+def barzahlungVerlangbar (mietzinsInDienstleistungen dienstverhaeltnisBeendetMietverhaeltnisNicht : Bool) : Wertung :=
+  if mietzinsInDienstleistungen || dienstverhaeltnisBeendetMietverhaeltnisNicht then .ja else .offen
 
 theorem verlangen_ortsueblich (o v : Nat) :
     veranschlagterWert true o v = o ∧ veranschlagterWert false o v = v := by simp [veranschlagterWert]
@@ -172,7 +173,8 @@ theorem dienstleistungsentgelt_grenzfaelle (e : Wertung) :
   simp [vermieterSchuldetEntgelt]
 
 theorem barzahlung_faelle :
-    barzahlungVerlangbar true = .ja ∧ barzahlungVerlangbar false = .offen := by decide
+    barzahlungVerlangbar true false = .ja ∧ barzahlungVerlangbar false true = .ja ∧
+    barzahlungVerlangbar false false = .offen := by decide
 
 /-! ## § 31: Teilkündigung -/
 
@@ -214,11 +216,15 @@ def teilweiseWirksam (grundFuerGanzen : Bool) (abgesondertBenutzbar : Wertung) :
 
 /-- § 31 Abs 3 Satz 3: Der Mieter muss den zugesprochenen Teil erst übergeben, wenn der ihm verbleibende Teil
     abgesondert benutzbar ist.
+    Kennzeichnung: Diese Definition gibt ihre Eingabe unverändert weiter; sie ist ein benannter Parameter für die
+    Stelle, keine Rechenregel (die Wertung oder Tatsache liefert der Aufrufer).
     @key p31/abs3/satz3 -/
 def uebergabePflicht (verbleibenderTeilAbgesondertBenutzbar : Bool) : Bool := verbleibenderTeilAbgesondertBenutzbar
 
 /-- § 31 Abs 6 Satz 1: Der Mieter kann mitgemietete Nebenräume oder Nebenflächen aufkündigen, wenn sie abgesondert
     benutzbar sind oder ohne unverhältnismäßige Schwierigkeiten dazu gemacht werden können.
+    Kennzeichnung: Diese Definition gibt ihre Eingabe unverändert weiter; sie ist ein benannter Parameter für die
+    Stelle, keine Rechenregel (die Wertung oder Tatsache liefert der Aufrufer).
     @key p31/abs6/satz1 -/
 def mieterKannNebenraeumeKuendigen (abgesondertBenutzbar : Wertung) : Wertung := abgesondertBenutzbar
 
@@ -239,7 +245,7 @@ theorem kosten_default : kostenAbtrennungVermieter none = .vermieter ∧ kostenA
 theorem kosten_vereinbarung :
     kostenAbtrennungVermieter (some .mieter) = .mieter ∧ kostenAbtrennungMieter (some .vermieter) = .vermieter := by decide
 
-theorem teilweise_wirksam_faelle (a : Wertung) :
+theorem teilweise_wirksam_faelle :
     teilweiseWirksam true a = .nein ∧ teilweiseWirksam false a = a := by simp [teilweiseWirksam]
 
 theorem uebergabe_faelle : uebergabePflicht true = true ∧ uebergabePflicht false = false := by decide
@@ -282,9 +288,13 @@ def mieterKannFortsetzen (rechtzeitigAngeboten ersatzEntsprichtNachAnsichtMieter
 /-- § 32 Abs 3 Satz 3, Z 1 und 2: Die Aufkündigung ist für wirksam zu erklären, wenn der Mieter das Anbot oder die
     Entschädigung spätestens im Rechtsstreit erster Instanz angenommen hat (Z 1), oder wenn er nichts angenommen
     hat und sich der Ersatz als angemessen oder entsprechend erweist (Z 2, eine Wertung).
+    Sonst sagt der Satz nichts (`offen`, auch bei festgestellt unangemessenem Anbot).
     @key p32/abs3/satz3 p32/abs3/z1 p32/abs3/z2 -/
 def kuendigungWirksam (angenommen : Bool) (angebotAngemessen : Wertung) : Wertung :=
-  if angenommen then .ja else angebotAngemessen
+  if angenommen then .ja
+  else match angebotAngemessen with
+    | .ja => .ja
+    | _ => .offen
 
 /-- § 32 Abs 4: Eine Entschädigung ist angemessen, wenn sie die Kosten der Beschaffung eines angemessenen
     Ersatzmietgegenstandes deckt.
@@ -339,8 +349,9 @@ theorem fortsetzung_mieter_faelle :
     mieterKannFortsetzen true true = false ∧ mieterKannFortsetzen false true = true ∧
     mieterKannFortsetzen true false = true := by decide
 
-theorem wirksam_faelle (a : Wertung) :
-    kuendigungWirksam true a = .ja ∧ kuendigungWirksam false a = a := by simp [kuendigungWirksam]
+theorem wirksam_faelle :
+    kuendigungWirksam true a = .ja ∧ kuendigungWirksam false .ja = .ja ∧ kuendigungWirksam false .nein = .offen ∧
+    kuendigungWirksam false .offen = .offen := by simp [kuendigungWirksam]
 
 theorem entschaedigung_grenze :
     entschaedigungAngemessen 1000 1000 = true ∧ entschaedigungAngemessen 999 1000 = false := by decide
@@ -404,8 +415,10 @@ def aufschiebungMoeglich (anerkennungsAntragGestellt : Bool) (glaubhaftGemacht :
   if anerkennungsAntragGestellt then glaubhaftGemacht else .nein
 
 /-- § 34a Abs 3: Die Exekution ist auf Antrag einzustellen, wenn der Mieter rechtskräftig als Hauptmieter anerkannt ist.
+    Ohne Antrag oder Anerkennung sagt Abs 3 nichts (`none`); andere Einstellungsgründe der EO bleiben unberührt.
     @key p34a/abs3 -/
-def einzustellen (antrag rechtskraeftigAnerkannt : Bool) : Bool := antrag && rechtskraeftigAnerkannt
+def einzustellen (antrag rechtskraeftigAnerkannt : Bool) : Option Bool :=
+  if antrag && rechtskraeftigAnerkannt then some true else none
 
 theorem innehalten_faelle :
     innehalten .ja false = .ja ∧ innehalten .ja true = .nein ∧ innehalten .offen false = .offen := by decide
@@ -415,4 +428,4 @@ theorem aufschiebung_faelle :
     aufschiebungMoeglich true .offen = .offen := by decide
 
 theorem exekution_einstellung_faelle :
-    einzustellen true true = true ∧ einzustellen true false = false ∧ einzustellen false true = false := by decide
+    einzustellen true true = some true ∧ einzustellen true false = none ∧ einzustellen false true = none := by decide

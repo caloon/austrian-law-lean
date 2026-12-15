@@ -199,7 +199,7 @@ structure Beilagen where
     Abrechnung für zehn Jahre und die drei übrigen Unterlagen beiliegen. Was bei Fehlen folgt, sagt § 19 nicht.
     @key p19/abs1/satz3 p19/abs1/z1 p19/abs1/z2 p19/abs1/z3 p19/abs1/z4 p19/abs1/z5 -/
 def beilagenVollstaendig (b : Beilagen) : Bool :=
-  b.kostenvoranschlagAusfertigungen == 3 && b.abrechnungsjahre == 10 && b.aufstellungLiegtBei &&
+  3 ≤ b.kostenvoranschlagAusfertigungen && b.abrechnungsjahre == 10 && b.aufstellungLiegtBei &&
     b.berechnungLiegtBei && b.finanzierungsplanLiegtBei
 
 /-- § 19 Abs 2 Satz 1: Die Frist für den Auftrag zur Erhaltungsarbeit ist angemessen und übersteigt ein Jahr
@@ -339,11 +339,19 @@ theorem ansatz_geschaeft_nie_ueber_richtwert (rw d : Nat) (g : Option Nat) :
   unfold ansatzBenuetzt
   cases g <;> simp <;> split <;> omega
 
+/-- Tag der geprüften Fassung des Gesetzestextes (Abruf aus dem RIS, geltende Fassung); ab dem Folgetag kann eine
+    spätere Kundmachung bestehen, die der Text nicht kennt. -/
+def letzterBekannterStand : Datum := ⟨2026, 12, 15⟩
+
 /-- Valorisierter Betrag der Kategorie D in Cent je Quadratmeter und Monat nach der Anmerkung zu § 20 Abs 1
-    Z 1 lit b lit dd: Stufen ab 1. 9. 2008. Vor dem 1. 9. 2008 nennt die Anmerkung keinen Betrag (`none`).
+    Z 1 lit b lit dd (BGBl. II Nr. 295/2008 bis 170/2023): Stufen ab 1. 9. 2008. Vor dem 1. 9. 2008 nennt die Anmerkung
+    keinen Betrag (`none`). Die letzte Stufe (112 Cent ab 1. 7. 2023) ist der letzte im Gesetzestext der Fassung vom
+    15. Dezember 2026 (`letzterBekannterStand`) genannte Stand; die Valorisierung geht weiter (§ 16 Abs 6), also
+    gilt der Wert nur bis zu diesem Prüfdatum, danach `none`.
     @key p20/abs5/satz2 -/
 def kategorieDBetrag (stichtag : Datum) : Option Nat :=
-  if Datum.le ⟨2023, 7, 1⟩ stichtag then some 112
+  if Datum.lt letzterBekannterStand stichtag then none
+  else if Datum.le ⟨2023, 7, 1⟩ stichtag then some 112
   else if Datum.le ⟨2022, 11, 1⟩ stichtag then some 106
   else if Datum.le ⟨2022, 6, 1⟩ stichtag then some 100
   else if Datum.le ⟨2022, 4, 1⟩ stichtag then some 95
@@ -361,11 +369,12 @@ theorem kategorieD_stufen :
     kategorieDBetrag ⟨2018, 2, 1⟩ = some 90 ∧ kategorieDBetrag ⟨2018, 1, 31⟩ = some 86 ∧
     kategorieDBetrag ⟨2014, 4, 1⟩ = some 86 ∧ kategorieDBetrag ⟨2014, 3, 31⟩ = some 81 ∧
     kategorieDBetrag ⟨2011, 8, 1⟩ = some 81 ∧ kategorieDBetrag ⟨2011, 7, 31⟩ = some 77 ∧
-    kategorieDBetrag ⟨2008, 9, 1⟩ = some 77 ∧ kategorieDBetrag ⟨2008, 8, 31⟩ = none := by
+    kategorieDBetrag ⟨2008, 9, 1⟩ = some 77 ∧ kategorieDBetrag ⟨2008, 8, 31⟩ = none ∧
+    kategorieDBetrag ⟨2026, 12, 15⟩ = some 112 ∧ kategorieDBetrag ⟨2026, 12, 16⟩ = none := by
   decide +kernel
 
 /-- § 20 Abs 1 Z 1 lit d: Bei Leerstand trotz Vermietbarkeit von mehr als sechs Monaten (mit nützlichen
-    Verbesserungen sieben Monate länger, also 18) gilt das Eineinhalbfache des Ansatzes nach lit b.
+    Verbesserungen ein Jahr länger, also 18) gilt das Eineinhalbfache des Ansatzes nach lit b.
     @key p20/abs1/z1/litd -/
 def leerstandAnsatz (ansatz leerMonate : Nat) (verbesserungenDurchgefuehrt : Bool) : Nat :=
   if (if verbesserungenDurchgefuehrt then 18 else 6) < leerMonate then ansatz * 3 / 2 else ansatz
@@ -568,10 +577,12 @@ def aufwand (e : Erbringer) (a : Aufwand) : Nat :=
   | .vermieterSelbst => a.entgelt + a.dienstgeberanteil + a.abgaben + a.geraete
   | .werkunternehmer => a.werklohn
 
-/-- Ob der Aufwand überwälzbar ist, hängt an der Angemessenheit (eine Wertung, Voreinstellung `offen`).
-    Unangemessen: nein.
+/-- Ob der Aufwand überwälzbar ist, hängt an der Angemessenheit (eine Wertung, Voreinstellung `offen`); der
+    zweite Teil des Ergebnisses ist der Betrag nach `aufwand`, bis zu dem überwälzt werden darf, wenn die
+    Wertung `ja` ist. Unangemessen (`nein`): nicht in dieser Höhe; den angemessenen Teilbetrag berechnet das
+    Modell nicht.
     @key p23/abs2/satz1 -/
-def ueberwaelzbar (angemessen : Wertung) : Wertung := angemessen
+def ueberwaelzbar (e : Erbringer) (a : Aufwand) (angemessen : Wertung) : Wertung × Nat := (angemessen, aufwand e a)
 
 theorem selbst_wie_dienstnehmer (a : Aufwand) : aufwand .vermieterSelbst a = aufwand .dienstnehmer a := rfl
 
@@ -586,7 +597,12 @@ theorem hausbetreuung_umfang :
     gehoertZurHausbetreuung .flaechenUndAnlagen = .ja ∧ gehoertZurHausbetreuung .gehsteigeMitSchneeraeumung = .ja ∧
     gehoertZurHausbetreuung .andere = .offen := by decide
 
-theorem unangemessen_nicht_ueberwaelzbar : ueberwaelzbar .nein = .nein := rfl
+theorem unangemessen_nicht_ueberwaelzbar (e : Erbringer) (a : Aufwand) :
+    (ueberwaelzbar e a .nein).1 = .nein ∧ (ueberwaelzbar e a .ja).2 = aufwand e a := ⟨rfl, rfl⟩
+
+theorem ueberwaelzbar_je_erbringer :
+    ueberwaelzbar .werkunternehmer ⟨1000, 200, 30, 40, 9999⟩ .ja = (.ja, 9999) ∧
+    ueberwaelzbar .dienstnehmer ⟨1000, 200, 30, 40, 9999⟩ .offen = (.offen, 1270) := by decide
 
 /-! ## § 25: Entgelt für Einrichtung und andere Leistungen -/
 
@@ -658,6 +674,8 @@ def minderungGilt (umgewandelt ausgewiesen : Bool) : Wertung :=
 def unwirksamerTeil (vereinbart hoechst : Nat) : Nat := vereinbart - hoechst
 
 /-- § 26 Abs 1 Satz 3: § 25 gilt sinngemäß für das Verhältnis zwischen Untervermieter und Untermieter.
+    Kennzeichnung: Diese Definition gibt ihre Eingabe unverändert weiter; sie ist ein benannter Parameter für die
+    Stelle, keine Rechenregel (die Wertung oder Tatsache liefert der Aufrufer).
     @key p26/abs1/satz3 -/
 def untermieteEntgeltZulaessig : Nat → Option Nat → Wertung := entgeltZulaessig
 

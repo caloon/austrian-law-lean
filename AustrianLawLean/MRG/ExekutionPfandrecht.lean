@@ -50,7 +50,7 @@ abbildet. VwGH und VfGH wurden nicht abgefragt.
 
 ## Befunde
 
-* **Unterbrechung (§ 41):** Nur wenn alle vier Voraussetzungen vorliegen und die Verschleppung anzunehmen ist, ist aufzuheben
+* **Unterbrechung (§ 41):** Sind alle vier Voraussetzungen erfüllt und ist die Verschleppung anzunehmen, ist aufzuheben; fehlt eine Voraussetzung, bleibt es offen
   (`aufhebung_faelle`, `aufhebung_braucht_alle_voraussetzungen`).
 * **Exekution (§ 42):** Auf Mietzinse nur durch Zwangsverwaltung (`exekution_nur_zwangsverwaltung`); eine Verfügung gegenüber Dritten
   wirkt nur beim angemerkten Erhaltungsdarlehen (`verfuegung_faelle`); die Mietrechte an unentbehrlichen Wohnräumen sind der
