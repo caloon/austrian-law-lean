@@ -5,7 +5,7 @@ An: Alpenbau Hoch- und Tiefbau GmbH, Salzburg
 Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026
 Geliefert am 28. November 2026: 20 Stück Bohrgestelle Typ B
 Entgelt 1000,00 Euro, Umsatzsteuer 20 % = 200,00 Euro, Gesamtbetrag 1200,00 Euro
-PRÜFBERICHT: Checkliste der Pflichtangaben (checkliste)
+PRÜFBERICHT: Die Checkliste: alle Pflichtangaben auf einen Blick
 
 [1] Name und Anschrift des leistenden Unternehmers
     Norm:           § 11 Abs 1 Z 3 lit a
@@ -104,7 +104,7 @@ PRÜFBERICHT: Checkliste der Pflichtangaben (checkliste)
     Kleinbetrag:    verlangt (Abs 1a; Lesart wie oben)
     Mangel:         Mangel.steuerAusgewiesenTrotzReverseCharge
     Gegenbeispiel:  gegenbeispiel_reverse_steuerausweis
-PRÜFBERICHT: Die Musterrechnung (muster)
+PRÜFBERICHT: Die Musterrechnung
 Gesamtbetrag: 1200,00 Euro, ausgewiesene Steuer: 200,00 Euro.
 
 A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
@@ -112,7 +112,7 @@ A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
    Mängel: keine.
    Folge: Der Empfänger kann 200,00 Euro Vorsteuer abziehen.
 
-B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
+B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänger, kein Vordruck; Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
    Ergebnis: alle verlangten Angaben stehen auf der Rechnung.
 
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
@@ -127,11 +127,11 @@ A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
    [3] Das Ausstellungsdatum fehlt. (§ 11 Abs 1 Z 3 lit g UStG)
    Folge: Der Empfänger kann keine Vorsteuer abziehen: die Rechnung ist formal mangelhaft.
 
-B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
+B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänger, kein Vordruck; Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
    Ergebnis: alle verlangten Angaben stehen auf der Rechnung.
 
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
-PRÜFBERICHT: Ohne Firmenbuchnummer: ein Mangel nach § 14 UGB, keiner nach dem UStG
+PRÜFBERICHT: Ohne Firmenbuchnummer: § 14 UGB statt Vorsteuerabzug
 Gesamtbetrag: 1200,00 Euro, ausgewiesene Steuer: 200,00 Euro.
 
 A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
@@ -139,13 +139,13 @@ A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
    Mängel: keine.
    Folge: Der Empfänger kann 200,00 Euro Vorsteuer abziehen.
 
-B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
+B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänger, kein Vordruck; Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
    Ergebnis: 1 Angabe fehlt.
    [1] Es fehlt die Firmenbuchnummer (§ 14 Abs 1 bis 3 UGB, NOR40263725).
    Folge: Das Firmenbuchgericht hat die Mitglieder des vertretungsbefugten Organs durch eine Zwangsstrafe anzuhalten (§ 14 Abs 5 UGB).
 
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
-PRÜFBERICHT: Kleinbetragsrechnung über 300 Euro (klein)
+PRÜFBERICHT: Kleinbetragsrechnung über 300 Euro
 Gesamtbetrag: 300,00 Euro, ausgewiesene Steuer: 50,00 Euro.
 
 A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
@@ -153,7 +153,7 @@ A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
    Mängel: keine.
    Folge: Der Empfänger kann 50,00 Euro Vorsteuer abziehen.
 
-B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
+B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänger, kein Vordruck; Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
    Ergebnis: alle verlangten Angaben stehen auf der Rechnung.
 
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
@@ -166,7 +166,7 @@ A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)
    [1] Die UID des Leistungsempfängers fehlt. (§ 11 Abs 1 Z 3 lit b Satz 2 bzw. Abs 1a UStG)
    Folge: Der Empfänger kann 1600,00 Euro Vorsteuer abziehen.
 
-B. UGB § 14 (Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
+B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänger, kein Vordruck; Folge: Zwangsstrafe des Firmenbuchgerichts, Abs 5; nicht der Vorsteuerabzug)
    Ergebnis: alle verlangten Angaben stehen auf der Rechnung.
 
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
