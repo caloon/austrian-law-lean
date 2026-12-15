@@ -8,13 +8,1560 @@
    "art": "Art",
    "nummer": "2",
    "dokumentnummer": "NOR40141488",
-   "hash": "sha256:cf96f77b8032ef31a06b924d6f0d9465a2dda4bf9143375bf5f2e6fac4d41ee6",
-   "hash_art": "norm-text-v1",
-   "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ZuwAbgG/Abgabe.lean"
    ],
-   "notiz": "Abs 1 und 2: Tatbestand, 15 vH, Abfuhr, ausschließliche Bundesabgabe"
+   "notiz": "Abs 1 und 2: Tatbestand, 15 vH, Abfuhr, ausschließliche Bundesabgabe",
+   "hash": "sha256:cf96f77b8032ef31a06b924d6f0d9465a2dda4bf9143375bf5f2e6fac4d41ee6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15"
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "68",
+   "dokumentnummer": "NOR12029611",
+   "hash": "sha256:0788209e5476ac589164ceadaf9d587fbe663d866f3ee91665c247e7ee2bae59",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "69",
+   "dokumentnummer": "NOR12029612",
+   "hash": "sha256:21a584a8a2093486b39b2d7012e5753a4b1a3e97c94352d5f12d083f0b8b0b74",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "70",
+   "dokumentnummer": "NOR40173609",
+   "hash": "sha256:6ef323adf8686e04a72ed540a76a34935afce033f4ac7a709c4e389de9147e7b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "71",
+   "dokumentnummer": "NOR12029614",
+   "hash": "sha256:573c8f973d4f38aa4fde19e431b5deff393a4d64d1a30f25162aa3d297f761b6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "73",
+   "dokumentnummer": "NOR12029616",
+   "hash": "sha256:f66242838303b3ae208ff8cc28588c81ef94487ae1ed65294056cd2cc89c002a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "74",
+   "dokumentnummer": "NOR40254282",
+   "hash": "sha256:fafd4e55ff766be2d23a115a4e456b4514266ff64785bc18704a2b4dcfd1d9f8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "75",
+   "dokumentnummer": "NOR12029618",
+   "hash": "sha256:361a89d7a0df24212f886f9d29996c0a26a429800cb5a0bba64cb0466a81bcf0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Toetung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "76",
+   "dokumentnummer": "NOR12029619",
+   "hash": "sha256:32ef7acb6a604258a0695033e0e3c96d7330b8b6d8f380f527f6ab5a702e4b1b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Toetung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "77",
+   "dokumentnummer": "NOR12029620",
+   "hash": "sha256:638b476306fd1e7ca613751b537b0a9c6d39847561f28137cf7d77bba6d4abd5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Toetung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "78",
+   "dokumentnummer": "NOR40240918",
+   "hash": "sha256:39869a282e7ae173ac0d266f5bae925dd666352c89d733eac4adc46abbf2484b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Toetung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "79",
+   "dokumentnummer": "NOR40173611",
+   "hash": "sha256:c4813c49e65cbdbb01ab4d76ef8ac384b8a00c527b0cee73bc788c16895ed94e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Toetung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "82",
+   "dokumentnummer": "NOR12029625",
+   "hash": "sha256:cbc8301097c5c5255333191d89eff2b3c6e920334491a3c32b966acff1fd5811",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "89",
+   "dokumentnummer": "NOR40173620",
+   "hash": "sha256:a9a41614058a5eb916c787a7b477cc0a4e2d3316f28ccc828adaabb6c8903c73",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "90",
+   "dokumentnummer": "NOR40281263",
+   "hash": "sha256:40078bc5f6d0df7bc0f928405e74bcebead6b52317fa9579fe4e71b2103136e2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "91",
+   "dokumentnummer": "NOR40173621",
+   "hash": "sha256:9b7479e6b57e8fda9649fec5ecd545a5876bc0a69f87ac420069a1ac0428cee9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "91a",
+   "dokumentnummer": "NOR40217852",
+   "hash": "sha256:54d7bd8a67d169985c258b0835acd37156f4c88ad26500a896dbe81733caf375",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "92",
+   "dokumentnummer": "NOR40105137",
+   "hash": "sha256:71c95747d65e4eb9cfc44f1914b9cb145ed95387cff3d510d7f1c92317c32cc2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Quaelen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "93",
+   "dokumentnummer": "NOR12029636",
+   "hash": "sha256:08474f225dde9b1deba966b684011808236e834ee6ddc58b4a1a80605c13d607",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Quaelen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "96",
+   "dokumentnummer": "NOR40173624",
+   "hash": "sha256:70a20031ed2559a2e018a3895de999cab41f15d682da7b3671fd9a82ff4df452",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Schwangerschaftsabbruch.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "97",
+   "dokumentnummer": "NOR40173625",
+   "hash": "sha256:3b7be6f547232340d61b5e565af8b744f6163287160b710202af795e28cc22a7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Schwangerschaftsabbruch.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "98",
+   "dokumentnummer": "NOR12029641",
+   "hash": "sha256:6314a8e0e4c81850230ebe4d30a5ac9840e1b08d30eea24ce86894c190f95986",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Schwangerschaftsabbruch.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "99",
+   "dokumentnummer": "NOR12029642",
+   "hash": "sha256:28dc8f4321d75bbcb9b427c9a1c95bd44645af1c09f955c56adf1c5a58dfdfa7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Freiheitsentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "100",
+   "dokumentnummer": "NOR40050378",
+   "hash": "sha256:7db7bd2d40cdbc22eaf48cd4b5b440414f0e49d055c19c89e30fea484ffcb652",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Freiheitsentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "51",
+   "dokumentnummer": "NOR40250135",
+   "hash": "sha256:1c04aa4256e1798e24a6aac6909f6a23aa4d6e786c24ca2322dcb6a62d24152f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Weisungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "52a",
+   "dokumentnummer": "NOR40235980",
+   "hash": "sha256:2e1a55ace3484ef450840a333a629944397c711793dc8c4709b54357667d8104",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Weisungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "52b",
+   "dokumentnummer": "NOR40281261",
+   "hash": "sha256:7d4f4d623e3a388138b9a03df9e320abecddae1e506f42a5eeb47ae7223832f8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Weisungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "53",
+   "dokumentnummer": "NOR40235981",
+   "hash": "sha256:5ed7d3aae418fbe815cfb6997e85dffbeeca48be619f5a0c50b00db8aa3a8f84",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Widerruf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "54",
+   "dokumentnummer": "NOR40250137",
+   "hash": "sha256:5d85a4f58da288db5d08e2c9103fae02d85d4dac4b56ad8dc209eae19e2c621d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Widerruf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "55",
+   "dokumentnummer": "NOR12029598",
+   "hash": "sha256:5a197dd95ea2ffe64469b07443abcee3b61d82711fdd04d9d183d9190d9cdea8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Widerruf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "56",
+   "dokumentnummer": "NOR12029599",
+   "hash": "sha256:37ebe506e114036a99bf1e47a5a6897c359ebe8afff0126f5b2f5d8020198270",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Widerruf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "58",
+   "dokumentnummer": "NOR40234378",
+   "hash": "sha256:3b097fc8f7975d119d1061ba1c38ad5570bc5a6b6b91769cd3b8c1cdf1648ca2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verjaehrungsablauf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "59",
+   "dokumentnummer": "NOR40250138",
+   "hash": "sha256:78c8eac36d19ad7983718ed05ee1013d4621f335b3f5809b5fa9a187767c8a55",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verjaehrungsablauf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "60",
+   "dokumentnummer": "NOR12029603",
+   "hash": "sha256:d3be52fd30211b44587590d7faefdf5e6aae662875017dc926db641d64753c83",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verjaehrungsablauf.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "62",
+   "dokumentnummer": "NOR12029605",
+   "hash": "sha256:b577820b2dda2f37213424eb1b2497ca5b8e67056b2190e12e5a664330bae171",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "63",
+   "dokumentnummer": "NOR12029606",
+   "hash": "sha256:35302b523b904006f1465846a5b9cd0812173eb0af3843da9501b11a82182c1c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "64",
+   "dokumentnummer": "NOR40281262",
+   "hash": "sha256:39cc157d6216d5665788f9dc705f36c5a48b0d2390b47a6fb7f9a7b203387e48",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "65",
+   "dokumentnummer": "NOR12029608",
+   "hash": "sha256:5b273167e6142b4f777a95fa269b965b217ed939272c4fe149e35ee338f2bb44",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "65a",
+   "dokumentnummer": "NOR40152317",
+   "hash": "sha256:09fff02d1cf019fbfdc6d0bdf8023b7f6385b5f6956c18f01272382f0615778c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "66",
+   "dokumentnummer": "NOR12029609",
+   "hash": "sha256:d8d614446cf62cdd6973d3fd8cfc307919812fce564258cea8ec52abb79ef2ee",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "67",
+   "dokumentnummer": "NOR12029610",
+   "hash": "sha256:ff4c5d316818d4c3a6b562864edf8a44867bcb2231638ca2b52a218e27914a9d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geltungsbereich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "101",
+   "dokumentnummer": "NOR40050379",
+   "hash": "sha256:6a840a779940502ceaaf797c01c14bd395b145f2f8eb030de90d2361a7b20bb7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Entfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "102",
+   "dokumentnummer": "NOR12029645",
+   "hash": "sha256:d740b2ec78cd118e147ac3a6439f399ede667fd6426130720f88e3b78a453b41",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Entfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "103",
+   "dokumentnummer": "NOR12029646",
+   "hash": "sha256:341dd26496edc77d581e3afe0d4f14ba10394ddb0a0a194f51ec39993b0a4ea2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Entfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "104",
+   "dokumentnummer": "NOR40105138",
+   "hash": "sha256:db310bcff08f50e4ff3e082e71014b7203bbadbbe1ac44ff217f986192d52a4d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Menschenhandel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "104a",
+   "dokumentnummer": "NOR40281264",
+   "hash": "sha256:438f9fcb08655922726f78ae3cea57a084790a3657d198b79899507354441e26",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Menschenhandel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "104b",
+   "dokumentnummer": "NOR40281273",
+   "hash": "sha256:d7d47727fc31288e9684b7add14450701df8cd65cfa500ff244cdeb96712ca91",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Menschenhandel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "106",
+   "dokumentnummer": "NOR40173628",
+   "hash": "sha256:429babd960d2c06f39457b4619f03fa18d31993a31ef1a2ab96a27027af2583d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SchwereNoetigung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "106a",
+   "dokumentnummer": "NOR40173739",
+   "hash": "sha256:a9894929bfaebd7aad17422f3567af0f78cbe47f23117c1ac963b5f5444a7bb5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SchwereNoetigung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "107a",
+   "dokumentnummer": "NOR40217853",
+   "hash": "sha256:c397aaf0408f8ba5d47aa1c456c38f06320c9bbf6aeff57043e9d62a1ba718a3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Nachstellung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "107b",
+   "dokumentnummer": "NOR40217854",
+   "hash": "sha256:5448d8871f63c300912949e6d67645f81af513c2673327b299847f8132b44513",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Nachstellung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "107c",
+   "dokumentnummer": "NOR40229319",
+   "hash": "sha256:27cbeb2f298db573320b28c5b3eafc2f12fa540fc2dcfccad9e7e7588dc9c23e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Nachstellung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "108",
+   "dokumentnummer": "NOR40173631",
+   "hash": "sha256:b3375eaa29591337b2b62774d032f0c0632347645f427290183c4d19b81fd7c4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Taeuschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "109",
+   "dokumentnummer": "NOR40173632",
+   "hash": "sha256:9d8984b5e182ac62159a34228d97ac23136a2a02b04bc573f2a82086d79750d9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hausfriedensbruch.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "110a",
+   "dokumentnummer": "NOR40281274",
+   "hash": "sha256:9e6f8163a2a52f0cd26e864dc1c742f4b69983b19efc75ac42f344c6113b145b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Organhandel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "110b",
+   "dokumentnummer": "NOR40281275",
+   "hash": "sha256:8b20b68ef90dbb59a7d6f0ee29399a043727f3dbe8f940e17b3de9bc2ebc85ff",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Organhandel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "110c",
+   "dokumentnummer": "NOR40281276",
+   "hash": "sha256:484c0745c066846e3448277158fcd37669da03e30fe6badf650a2a16ebe27294",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Organhandel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "113",
+   "dokumentnummer": "NOR12029656",
+   "hash": "sha256:ec2d35fb9c855a41c3ebf68a7144e71a4a99ce15499ce90950b7fa6f308de0f3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/EhreErgaenzung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "116",
+   "dokumentnummer": "NOR12029659",
+   "hash": "sha256:b7e3f1f9c838856b08054aa6b341be4ba82611ebc7b1ca086d4560d9e26522bf",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/EhreErgaenzung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "118",
+   "dokumentnummer": "NOR40093004",
+   "hash": "sha256:c26569e6634beb69a7e40c0f4935938cb5dc63483fad501df6d23926fe753e6f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kommunikationsgeheimnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "118a",
+   "dokumentnummer": "NOR40254197",
+   "hash": "sha256:5012677cf3bb973383ee7ec80bae2da7be20f4b02a7a1bb9dc6b7fa3cb5e3736",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kommunikationsgeheimnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "119",
+   "dokumentnummer": "NOR40254198",
+   "hash": "sha256:5f0436abe97110fbda3ae539c9c270289d6033d957005f4fd5962d81aee7e936",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kommunikationsgeheimnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "119a",
+   "dokumentnummer": "NOR40254199",
+   "hash": "sha256:fc3cbf93accaa31c1e0b52ac58bbe8016b4f2d113a327bcf8169c05ebbfea79e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kommunikationsgeheimnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "120",
+   "dokumentnummer": "NOR40173636",
+   "hash": "sha256:c5c7f435b52264d44c6873a86e4949af8f0dffdc7e1f4f85e13e367727a3ddaa",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Aufnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "120a",
+   "dokumentnummer": "NOR40229321",
+   "hash": "sha256:9c2a7d87c32bcac6c8bece6aef7775ce4966b9cb05ddc8ef52a20ad40b1bd72c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Aufnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "121",
+   "dokumentnummer": "NOR40254200",
+   "hash": "sha256:53781266abd55254572dd2d1a24cf63271557f7d32a70bec13d596bc1ca58d86",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Berufsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "122",
+   "dokumentnummer": "NOR40254201",
+   "hash": "sha256:b2a97dcaf55cd75a62cf914bc4678a701457b42d5c27bcfd9b6574d5f6c153f5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Berufsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "123",
+   "dokumentnummer": "NOR40254202",
+   "hash": "sha256:df17d0c2149a5589001c56f8fc8df570a4c8d60ecb3849651d0d7e5e650a7958",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Berufsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "124",
+   "dokumentnummer": "NOR40254203",
+   "hash": "sha256:a9fdea55f9cb22093c998e305cdf49ef0db14e4908d5abfd0d220278830ff16b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Berufsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "126a",
+   "dokumentnummer": "NOR40177260",
+   "hash": "sha256:dc676c7f22efef78972af54813f5d1653a2f112f4845801d7fae543262eb0f71",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Computerdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "126b",
+   "dokumentnummer": "NOR40173643",
+   "hash": "sha256:16f056d91eb8ab50257572c78c58016074eb71e957f6321dec7a222ddbebe076",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Computerdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "126c",
+   "dokumentnummer": "NOR40254204",
+   "hash": "sha256:7658bbe3b985620014c556a3a28b8ba3194fc6e718f7a5358f44674dea048e12",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Computerdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "130",
+   "dokumentnummer": "NOR40173646",
+   "hash": "sha256:f994c58957bb6e9c726071ada105bf2061ec8dc7bf83a1022025c65b817bf1e6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Diebstahlsqualifikation.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "131",
+   "dokumentnummer": "NOR12029675",
+   "hash": "sha256:fcae0cd09d229ae85148da1800c477f8fd436fb96924769d30f38ea9f22c38d5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Diebstahlsqualifikation.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "132",
+   "dokumentnummer": "NOR40173647",
+   "hash": "sha256:6d111457e42df87fac5585bcb4361e0c670a2fda56685c313ce405be1dde395f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Vermoegensentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "133",
+   "dokumentnummer": "NOR40173648",
+   "hash": "sha256:8cea6c51db10584ec0978c753eec7cad5675933536b5fc0cda4918041ba44562",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Vermoegensentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "134",
+   "dokumentnummer": "NOR40173649",
+   "hash": "sha256:d9f2807c33a67354c00b786e500aa65b6ffea5dc7a2a51b6d39ba1429ae14539",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Vermoegensentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "135",
+   "dokumentnummer": "NOR40173650",
+   "hash": "sha256:47da03ea55c625c3165641cfb3df87b3fdba650334f857b3e1227f1ea93a545b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Vermoegensentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "136",
+   "dokumentnummer": "NOR40173651",
+   "hash": "sha256:521fb40b011cc427a66a91a830d438fca930f366569171b40f1c43be29755f64",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Fahrzeuggebrauch.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "137",
+   "dokumentnummer": "NOR12029681",
+   "hash": "sha256:973237353138fdd4df85294e0821874e81280a5de791fab13c8196cf82cfb36a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Jagdrecht.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "138",
+   "dokumentnummer": "NOR40173652",
+   "hash": "sha256:93dbfe5cb079e183902722a0672cf2e88eaddab544a7f2efe2afe9901f51b4b4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Jagdrecht.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "29",
+   "dokumentnummer": "NOR12029571",
+   "hash": "sha256:f3bd65239d9fcbcb53efbfa34fd54c28dc131f6399c938dc2506a1396502c20c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Bausteine.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "2",
+   "dokumentnummer": "NOR12029543",
+   "hash": "sha256:53ea2b51a61926bc890cbf7f42bc5787ebc495095257a3a907a85904aa2cd129",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "4",
+   "dokumentnummer": "NOR12029545",
+   "hash": "sha256:d51e6ac8bfd6650bdc78f85cc7e91fa919843f156f0c96ff921a958f8d02f8de",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "8",
+   "dokumentnummer": "NOR12029549",
+   "hash": "sha256:1695fb0d2d054434b628b95f457820efdc03d97d58ce11f9324a1c50c8d41320",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "9",
+   "dokumentnummer": "NOR12029550",
+   "hash": "sha256:8e93121cfb31d2717d6250da9a7c6d1c346d39bd1fc5cf421711529c35f0cff9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "11",
+   "dokumentnummer": "NOR40105128",
+   "hash": "sha256:d7b060126ae5557f147d614bfcbb13c1c1ecce95ab21f9a0d78024b70fcb4633",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "12",
+   "dokumentnummer": "NOR12029553",
+   "hash": "sha256:eedb1f83113a444ac587f272c14ff320586d3c93a24ed6b45d759413bfaa9f52",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Beteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "13",
+   "dokumentnummer": "NOR12029554",
+   "hash": "sha256:0e46de84829d9f078af225bc9d942f7fbdf4e88f2f910e1a66d2c47414bc3e1f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Beteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "14",
+   "dokumentnummer": "NOR12029555",
+   "hash": "sha256:e20553d9564d79b563c10f4b25fbb720dd7b201c726d828c29c10106c692536a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Beteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "19a",
+   "dokumentnummer": "NOR40173603",
+   "hash": "sha256:664d93a16a8a2bcf8c8faaa55fdc7e33295d730802e314f598ff99875be426f6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "20",
+   "dokumentnummer": "NOR40123656",
+   "hash": "sha256:7f3be2d7d1a837b9128ca1be59d610d287ad05a48581055da0e33e8449a3bd2d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "20a",
+   "dokumentnummer": "NOR40123657",
+   "hash": "sha256:e260455d55f22709587ce44f257a65cccd809788e0d186e3b33e67d7d1d4a17f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "20b",
+   "dokumentnummer": "NOR40235978",
+   "hash": "sha256:02c8ce6c14a24c1d4eac2bc645502e1200d255f8493ea9f52949a584b45c0269",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "20c",
+   "dokumentnummer": "NOR40123659",
+   "hash": "sha256:857b374e9266eca9b16dd46d6d004fa680cf3fc638ba62b954e4fdd4a6c54f83",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "26",
+   "dokumentnummer": "NOR12039032",
+   "hash": "sha256:6fe241323a0520c517f702e452d17395e1d5daa673557fee1625b4e822e6e8cb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "21",
+   "dokumentnummer": "NOR40250127",
+   "hash": "sha256:ed999a2b3fc4a1fe7c7265ab299c48a25e023449b70cd91c96b98524a6c736e5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "22",
+   "dokumentnummer": "NOR40250128",
+   "hash": "sha256:7c87b315c2b4e59e7f406e2346595a7373b7275bf6bbc3ec27d66fd970e1770f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "23",
+   "dokumentnummer": "NOR40250129",
+   "hash": "sha256:f04b3433e4f08f498a7782d4b45c38649e2e1ea395580760c03248e2fc5872e1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "24",
+   "dokumentnummer": "NOR40250130",
+   "hash": "sha256:a98e2a05fe25fa06ad007fbd55a1ae3e36876bcca472960af929a51a19e3ac38",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "25",
+   "dokumentnummer": "NOR40250131",
+   "hash": "sha256:32d403ca04fc85daada07520f541e4de727e9acbc7d3d5d0de892e07d0521992",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "45",
+   "dokumentnummer": "NOR40250132",
+   "hash": "sha256:5dc4b574b26ee68728e4f0d81ef68759f075a94a61acb5376f3806ed87d5cef0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "47",
+   "dokumentnummer": "NOR40250133",
+   "hash": "sha256:b27bfbe5867cd7e9dc48e14bb0cc41ca788a2816d03d9c38b3ed0e140af01b56",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "27",
+   "dokumentnummer": "NOR40023097",
+   "hash": "sha256:3b7933e09bfcf9c4a754656bed4789780963d6633493f03f91c733299090982c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Amtsverlust.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "32",
+   "dokumentnummer": "NOR12039034",
+   "hash": "sha256:86a6bb8bbddbd500e028334c0d998501ada39e4825f840d83837ffb563b9110b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "34",
+   "dokumentnummer": "NOR40017123",
+   "hash": "sha256:cd2af9d2f58bd9d0b54a19dba5f060734db1cbd60e8e1233a9587e12b2042281",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "35",
+   "dokumentnummer": "NOR12029577",
+   "hash": "sha256:20bf5c047562eafd1d63497ec81e6e251650e58f7ff06fb825fa00088a841212",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "36",
+   "dokumentnummer": "NOR40177250",
+   "hash": "sha256:abc20342473a92ad9fca6a8db455625b244ec35e829dc0a6934c8ae04c6fd868",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "37",
+   "dokumentnummer": "NOR40177251",
+   "hash": "sha256:7bfa2be297d695508ab990263936fd64b92f5cd3cddf5f15f336f2bca104e5c2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "30",
+   "dokumentnummer": "NOR12029572",
+   "hash": "sha256:2ea234fa4f9230c359104841013731e8f23fae9a49cf71777e649c4166a001c1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "39",
+   "dokumentnummer": "NOR40217843",
+   "hash": "sha256:b3cb8aaed2bbc6980cd8a9d56b1b6f42d3470e4432c8018f430b62a8e2d21568",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "41",
+   "dokumentnummer": "NOR40017126",
+   "hash": "sha256:5424bfa7cf9c4a25d4c7c7ae6910ad31f6aa367e3920e20cea603ad9ee772895",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "41a",
+   "dokumentnummer": "NOR40033803",
+   "hash": "sha256:12ae6f5ae20889095aabf7b773dfde8f072fd6a663530ee84999be09ecb8f6e8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "31",
+   "dokumentnummer": "NOR12029573",
+   "hash": "sha256:3c1558a7493307e8448f829e664232912ed9364295e97ea11f941a565a4d53b7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "31a",
+   "dokumentnummer": "NOR40123660",
+   "hash": "sha256:ea1510ba0b3882e94545a5bea2cebc17f623a664eddc5c36857a10cae388d769",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "40",
+   "dokumentnummer": "NOR12029582",
+   "hash": "sha256:a415083c8ec5f8643cc87cbb20b665dec1df98b2ad1765fd2bb666dfc76550a2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "43",
+   "dokumentnummer": "NOR40217845",
+   "hash": "sha256:21d24c890d129038c484e6cd92f7fb13b43b2fc95782af8b428e6196a20a51ca",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "43a",
+   "dokumentnummer": "NOR40217846",
+   "hash": "sha256:808c31058fd9997f4bb3ee867e905b1f9c867fd512329d83928f14939ff931ab",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "44",
+   "dokumentnummer": "NOR12039037",
+   "hash": "sha256:1d56bbc4d094aef2fd9f6157f1b4cae44955df3d9a48ede3aa86af803bc73df5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "49",
+   "dokumentnummer": "NOR40093639",
+   "hash": "sha256:248298d4e716dbd7f383d308f4158925f626c2c86234c0aaf858a25eaf8cff11",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ]
   },
   {
    "kurz": "ABGB",
@@ -488,23 +2035,447 @@
    ]
   }
  ],
- "judikatur": [],
+ "judikatur": [
+  {
+   "norm": "StGB §29",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Bausteine.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "84 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §2",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "118 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §4",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "10 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §8",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "36 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §9",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "132 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §11",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbarkeit.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "101 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §12",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Beteiligung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "387 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §13",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Beteiligung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "29 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §14",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Beteiligung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "34 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §19a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "12 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §20",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "54 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §20a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "18 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §20b",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "2 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §20c",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "1 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §26",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VerfallEinziehung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "52 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §21",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "161 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §22",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "36 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §23",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "75 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §24",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "9 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §25",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "8 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §45",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "12 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §47",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "8 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §27",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Amtsverlust.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "10 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §32",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "204 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §34",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "337 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §35",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "29 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §36",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "15 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §37",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafbemessung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "47 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §30",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "5 Treffer (Justiz, abgefragt 15. 12. 2026); alle gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §39",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "86 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §41",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "32 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §41a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Strafrahmenaenderung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "0 Treffer (Justiz, abgefragt 15. 12. 2026)"
+  },
+  {
+   "norm": "StGB §31",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "113 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §31a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "16 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §40",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "47 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §43",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "140 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §43a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "54 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §44",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "25 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  },
+  {
+   "norm": "StGB §49",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/BedingteNachsicht.lean"
+   ],
+   "gesichtet": [],
+   "notiz": "15 Treffer (Justiz, abgefragt 15. 12. 2026); erste 10 gelesen und eingeordnet"
+  }
+ ],
  "importe": [
+  "AustrianLawLean/StGB/Entfuehrung.lean",
+  "AustrianLawLean/StGB/Menschenhandel.lean",
+  "AustrianLawLean/StGB/SchwereNoetigung.lean",
+  "AustrianLawLean/StGB/Nachstellung.lean",
+  "AustrianLawLean/StGB/Taeuschung.lean",
+  "AustrianLawLean/StGB/Hausfriedensbruch.lean",
+  "AustrianLawLean/StGB/Organhandel.lean",
+  "AustrianLawLean/StGB/EhreErgaenzung.lean",
+  "AustrianLawLean/StGB/Kommunikationsgeheimnis.lean",
+  "AustrianLawLean/StGB/Aufnahmen.lean",
+  "AustrianLawLean/StGB/Berufsgeheimnisse.lean",
+  "AustrianLawLean/StGB/Computerdelikte.lean",
+  "AustrianLawLean/StGB/Diebstahlsqualifikation.lean",
+  "AustrianLawLean/StGB/Vermoegensentziehung.lean",
+  "AustrianLawLean/StGB/Fahrzeuggebrauch.lean",
+  "AustrianLawLean/StGB/Jagdrecht.lean",
+  "AustrianLawLean/StGB/Bausteine.lean",
+  "AustrianLawLean/StGB/Strafbarkeit.lean",
+  "AustrianLawLean/StGB/Beteiligung.lean",
+  "AustrianLawLean/StGB/VerfallEinziehung.lean",
+  "AustrianLawLean/StGB/VorbeugendeMassnahmen.lean",
+  "AustrianLawLean/StGB/Amtsverlust.lean",
+  "AustrianLawLean/StGB/Strafbemessung.lean",
+  "AustrianLawLean/StGB/Strafrahmenaenderung.lean",
+  "AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean",
+  "AustrianLawLean/StGB/BedingteNachsicht.lean",
+  "AustrianLawLean/StGB/Begriffsbestimmungen.lean",
+  "AustrianLawLean/StGB/Toetung.lean",
+  "AustrianLawLean/StGB/Gefaehrdung.lean",
+  "AustrianLawLean/StGB/Quaelen.lean",
+  "AustrianLawLean/StGB/Schwangerschaftsabbruch.lean",
+  "AustrianLawLean/StGB/Freiheitsentziehung.lean",
+  "AustrianLawLean/StGB/Weisungen.lean",
+  "AustrianLawLean/StGB/Widerruf.lean",
+  "AustrianLawLean/StGB/Verjaehrungsablauf.lean",
+  "AustrianLawLean/StGB/Geltungsbereich.lean",
+  "AustrianLawLean/ABGB/Uebergang1983.lean",
+  "AustrianLawLean/ABGB/UebergangAbstammung2005.lean",
   "AustrianLawLean/ABGB/UebergangAnknuepfung.lean",
   "AustrianLawLean/ABGB/UebergangFundHaftung.lean",
-  "AustrianLawLean/ABGB/UebergangAbstammung2005.lean",
-  "AustrianLawLean/ABGB/Uebergang1983.lean",
-  "AustrianLawLean/ABGB/UebergangVormundschaft1989.lean",
   "AustrianLawLean/ABGB/UebergangObsorge2001.lean",
-  "AustrianLawLean/ABGB/UebergangSachwalter.lean"
+  "AustrianLawLean/ABGB/UebergangSachwalter.lean",
+  "AustrianLawLean/ABGB/UebergangVormundschaft1989.lean"
  ],
  "readme": [
+  "| [`StGB/Entfuehrung.lean`](AustrianLawLean/StGB/Entfuehrung.lean) | §§ 101, 102, 103 StGB, OGH RS0092830, RS0092862, RS0092835, RS0120379, RS0093295, RS0093262, RS0092941, RS0132010 | `rahmen_grenzen`, `alle_rahmen_verbrechen`, `beurteile101_ausgaenge`, `unmuendig_grenze`, `ohne_absicht_kein_tatbestand101`, `beurteile102_ausgaenge` |",
+  "| [`StGB/Menschenhandel.lean`](AustrianLawLean/StGB/Menschenhandel.lean) | §§ 104, 104a, 104b StGB, OGH RS0129806, RS0133772, RS0129807, RS0131008, RS0129805, RS0092957, RS0116655, RS0091146 | `rahmen_grenzen`, `rahmen_verbrechen`, `beurteile104_ausgaenge`, `ohne_vorsatz_kein_tatbestand104`, `beurteile104a_ausgaenge`, `minderjaehrig_ohne_mittel` |",
+  "| [`StGB/SchwereNoetigung.lean`](AustrianLawLean/StGB/SchwereNoetigung.lean) | §§ 106, 106a StGB, OGH RS0092959, RS0092878, RS0092957, RS0092088, RS0093043, RS0134880, RS0093747, RS0090842, RS0132259 | `rahmen_grenzen`, `rahmen_verbrechen`, `beurteile106_ausgaenge`, `selbstmord_rahmen`, `ohne_abs1_kein_abs2`, `ohne_noetigung_kein_tatbestand106` |",
+  "| [`StGB/Nachstellung.lean`](AustrianLawLean/StGB/Nachstellung.lean) | §§ 107a, 107b, 107c StGB, OGH RS0130054, RS0129915, RS0132824, RS0143807, RS0127377, RS0127378, RS0132318, RS0129716 | `rahmen_grenzen`, `rahmen_deliktsart`, `ein_jahr_grenze`, `beurteile107a_ausgaenge`, `ohne_handlung_kein_tatbestand107a`, `offen_bleibt_offen107a` |",
+  "| [`StGB/Taeuschung.lean`](AustrianLawLean/StGB/Taeuschung.lean) | § 108 StGB, OGH RS0093030, RS0093208, RS0093165, RS0093218, RS0093293, RS0090540, RS0093326, RS0093035 | `rahmen_grenzen`, `rahmen_vergehen`, `beurteile_ausgaenge`, `ohne_absicht_kein_tatbestand`, `hoheitsrecht_kein_tatbestand`, `offen_bleibt_offen` |",
+  "| [`StGB/Hausfriedensbruch.lean`](AustrianLawLean/StGB/Hausfriedensbruch.lean) | § 109 StGB, OGH RS0109115, RS0093034, RS0105917, RS0105915, RS0093029, RS0093038, RS0105918, RS0090673 | `rahmen_grenzen`, `rahmen_deliktsart`, `beurteile_ausgaenge`, `abs3_schliesst_abs1_aus`, `ohne_vorsatz_kein_tatbestand`, `offen_bleibt_offen` |",
+  "| [`StGB/Organhandel.lean`](AustrianLawLean/StGB/Organhandel.lean) | §§ 110a, 110b, 110c StGB | `rahmen_grenzen`, `rahmen_deliktsart`, `beurteileEntnahme_ausgaenge`, `entschaedigung_kein_vorteil`, `spender_nie_strafbar`, `beurteileAnwerbung_ausgaenge` |",
+  "| [`StGB/EhreErgaenzung.lean`](AustrianLawLean/StGB/EhreErgaenzung.lean) | §§ 113, 116 StGB, OGH RS0130181, RS0130182, RS0114460, RS0093330, RS0093322, RS0093310, RS0093435, RS0053184 | `rahmen_grenzen`, `rahmen113_vergehen`, `beurteile113_ausgaenge`, `unwahr_kein_tatbestand113`, `bloss_erwaehnt_kein_tatbestand113`, `beurteile116_ausgaenge` |",
+  "| [`StGB/Kommunikationsgeheimnis.lean`](AustrianLawLean/StGB/Kommunikationsgeheimnis.lean) | §§ 118, 118a, 119, 119a StGB, OGH RS0075387, RS0126825, RS0104581 | `rahmen118a_grenzen`, `rahmen_deliktsart`, `verfolgbarkeit118_ausgaenge`, `ermaechtigung_ausgaenge`, `beurteile118_ausgaenge`, `adressat_darf_oeffnen` |",
+  "| [`StGB/Aufnahmen.lean`](AustrianLawLean/StGB/Aufnahmen.lean) | §§ 120, 120a StGB, OGH RS0093553, RS0089708, RS0089344, RS0027216, RS0093532, RS0031784, RS0127498, RS0104666 | `rahmen_grenzen`, `rahmen_deliktsart`, `ermaechtigung_ausgaenge`, `beurteile120_ausgaenge`, `abs2a_verdraengt`, `beurteile120a_ausgaenge` |",
+  "| [`StGB/Berufsgeheimnisse.lean`](AustrianLawLean/StGB/Berufsgeheimnisse.lean) | §§ 121, 122, 123, 124 StGB, OGH RS0105775, RS0093020, RS0089728, RS0051635, RS0125292, RS0125351, RS0125352, RS0125353 | `rahmen_grenzen`, `rahmen_deliktsart`, `ermaechtigung_ausgaenge`, `rechtfertigendes_interesse_nie_strafbar`, `beurteile121_ausgaenge`, `verdraengt_nie_straflos` |",
+  "| [`StGB/Computerdelikte.lean`](AustrianLawLean/StGB/Computerdelikte.lean) | §§ 126a, 126b, 126c StGB | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile126a_ausgaenge`, `ohne_vorsatz_kein_tatbestand126a`, `beurteile126b_ausgaenge` |",
+  "| [`StGB/Diebstahlsqualifikation.lean`](AustrianLawLean/StGB/Diebstahlsqualifikation.lean) | §§ 130, 131 StGB, OGH RS0108366, RS0092210, RS0092527, RS0131765, RS0132113, RS0086543, RS0133638, RS0113904 | `rahmen_grenzen`, `rahmen_deliktsart`, `beurteile130_ausgaenge`, `abs128_2_rahmen_offen`, `ohne_diebstahl_kein_tatbestand130`, `beurteile131_ausgaenge` |",
+  "| [`StGB/Vermoegensentziehung.lean`](AustrianLawLean/StGB/Vermoegensentziehung.lean) | §§ 132, 133, 134, 135 StGB, OGH RS0093851, RS0093845, RS0093492, RS0093781, RS0094038, RS0094117, RS0093896, RS0094283 | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile132_ausgaenge`, `beurteile133_ausgaenge`, `ausschluss_nur_mit_fonds_und_willen` |",
+  "| [`StGB/Fahrzeuggebrauch.lean`](AustrianLawLean/StGB/Fahrzeuggebrauch.lean) | § 136 StGB, OGH RS0093826, RS0093818, RS0093593, RS0132180, RS0094235, RS0130727, RS0089517, RS0093922 | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile136_ausgaenge`, `abs4_nie_strafbar`, `ohne_vorsatz_kein_tatbestand136` |",
+  "| [`StGB/Jagdrecht.lean`](AustrianLawLean/StGB/Jagdrecht.lean) | §§ 137, 138 StGB, OGH RS0120470, RS0094221, RS0094230, RS0094227, RS0094213, RS0089312, RS0094234 | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile137_138_ausgaenge`, `schonzeit_ohne_vorsatz_keine_z2` |",
+  "| [`StGB/Bausteine.lean`](AustrianLawLean/StGB/Bausteine.lean) | § 29 StGB (Zusammenrechnung) und gemeinsame Bausteine des Strafrechts: Strafrahmen, Wertstufen 5 000/300 000 €, Qualifikationsstufen, Prüfstufen Tatbestand–Rechtswidrigkeit–Schuld, OGH RS0114927, RS0132829, RS0121981 | `verbrechen_gdw_mehrAls_36`, `wertstufe_grenzen`, `zusammenrechnung_kippt_wertstufe`, `qualifiziere_monoton`, `ergebnis_monoton` |",
+  "| [`StGB/Strafbarkeit.lean`](AustrianLawLean/StGB/Strafbarkeit.lean) | §§ 2, 4, 8, 9, 11 StGB (Unterlassung, Schuld, Putativnotwehr, Rechtsirrtum, Zurechnungsunfähigkeit), OGH RS0089526, RS0089302, RS0132391, RS0089390, RS0089266, RS0102148 | `kein_erfolgsdelikt_kein_paragraph2`, `grund_des_irrtums_unerheblich`, `sthenischer_putativexzess_vorsatz`, `rechtsirrtum_faelle`, `zustand_allein_genuegt_nicht` |",
+  "| [`StGB/Beteiligung.lean`](AustrianLawLean/StGB/Beteiligung.lean) | §§ 12, 13, 14 StGB (Einheitstäter, eigene Schuld, persönliche Merkmale), OGH RS0089483, RS0134414, RS0132289; Spannung zur Gewerbsmäßigkeit (RS0089772, RS0083584) | `gleicher_rahmen_jede_form`, `werkzeug_schuldlos_bestimmer_strafbar`, `exzess_nicht_zugerechnet`, `schuldmerkmal_nur_traeger`, `gewerbsmaessigkeit_lesarten_weichen_ab` |",
+  "| [`StGB/VerfallEinziehung.lean`](AustrianLawLean/StGB/VerfallEinziehung.lean) | §§ 19a, 20, 20a, 20b, 20c, 26 StGB (Konfiskation, Verfall, erweiterter Verfall, Einziehung), OGH RS0129178 | `dritter_unkenntnis_kein_wertersatz`, `ansprueche_mindern`, `einziehung_ohne_verfolgung`, `zurechnungsunfaehig_keine_konfiskation_aber_einziehung` |",
+  "| [`StGB/VorbeugendeMassnahmen.lean`](AustrianLawLean/StGB/VorbeugendeMassnahmen.lean) | §§ 21–25, 45, 47 StGB (forensisch-therapeutisches Zentrum, Entwöhnung, Rückfallstäter, Vollzugsreihenfolge, Dauer, bedingte Nachsicht, Entlassung), OGH RS0134875, RS0090093, RS0090112, RS0121151; Spannung zum aufgehobenen § 45 Abs 1 | `befuerchtung_grenzen`, `strafhaft_grenze`, `rueckfall_grenzen`, `forensisch_vorrangig`, `hoechstdauer_grenzen`, `nur_entwoehnung_nachsehbar` |",
+  "| [`StGB/Amtsverlust.lean`](AustrianLawLean/StGB/Amtsverlust.lean) | § 27 StGB (Amtsverlust, Ende anderer Rechtsfolgen nach fünf Jahren), OGH RS0090527, RS0090525, RS0090521 | `amtsverlust_grenzen`, `fahrlaessig_kein_amtsverlust`, `rechtsfolge_ende` |",
+  "| [`StGB/Strafbemessung.lean`](AustrianLawLean/StGB/Strafbemessung.lean) | §§ 32, 34–37 StGB (Doppelverwertungsverbot, Milderungsgründe, Berauschung, unter 21, Geldstrafe statt Freiheitsstrafe), OGH RS0130193, RS0091277, RS0091054, RS0125293 | `doppelverwertung_beispiel`, `alter_nicht_doppelt`, `rausch_faelle`, `geldstrafe37_grenzen` |",
+  "| [`StGB/Strafrahmenaenderung.lean`](AustrianLawLean/StGB/Strafrahmenaenderung.lean) | §§ 30, 39, 41, 41a StGB (einmalige Erhöhung, Rückfall, außerordentliche Strafmilderung, Zusammenarbeit), OGH RS0133600, RS0153186; Spannungen zu § 39 (RS0119279) und § 41 Abs 3 (RS0112916, RS0110755) | `nur_einmal`, `erhoehung_beispiele`, `rueckfall_grenzen`, `mindestmass41_stufen`, `lesarten41_weichen_ab` |",
+  "| [`StGB/NachtraeglicheVerurteilung.lean`](AustrianLawLean/StGB/NachtraeglicheVerurteilung.lean) | §§ 31, 31a, 40 StGB (Zusatzstrafe, nachträgliche Milderung), OGH RS0090661, RS0113612, RS0127461, RS0133842 | `zusatz_beispiele`, `zusatz_in_grenzen`, `auslaendisch_gleich`, `tagessatz_faelle` |",
+  "| [`StGB/BedingteNachsicht.lean`](AustrianLawLean/StGB/BedingteNachsicht.lean) | §§ 43, 43a, 44, 49 StGB (bedingte und teilbedingte Nachsicht, Zusammentreffen, Probezeiten), OGH RS0109806, RS0132075; Spannung zu § 44 Abs 2 (RS0090512, RS0119774) | `nachsicht43_grenzen`, `geldstrafe_hoechstens_drei_viertel`, `form43a_beispiele`, `lesarten44_weichen_ab`, `probezeit_beispiele` |",
   "| [`ABGB/UebergangAnknuepfung.lean`](AustrianLawLean/ABGB/UebergangAnknuepfung.lean) | Übergangsvorschriften zu Rechtsgeschäft 2005, Löschungsverpflichtung 1997, Verfahren und Ehepakte 2009, Strafurteile 2009 (BGBl. I Nr. 30/1997, 120/2005, 75/2009, 135/2009; Schlussbestimmungen, Stichtage mit `Datum`) | `stichtag2005_grenze`, `paragraphen2005_alle_gleich`, `ausserhalb_liste_ungeregelt`, `beispiel_rechtsgeschaeft2005`, `stichtag1997_grenze`, `stichtag1997_ohne_luecke` |",
   "| [`ABGB/UebergangFundHaftung.lean`](AustrianLawLean/ABGB/UebergangFundHaftung.lean) | Übergangsvorschriften zu Fund und Schadensereignissen (BGBl. Nr. 343/1989 Art. 41, BGBl. I Nr. 140/1997 Art. 32, BGBl. I Nr. 98/2001 Art. 96, BGBl. I Nr. 104/2002 Art. 5; Stichtage) | `fund_stichtage_grenzen`, `fund_stichtag_ist_inkrafttreten`, `stichtage1997_verschieden`, `schaden_stichtage_grenzen`, `schaden_nicht_genannt_ungeregelt`, `listen_wechseln` |",
   "| [`ABGB/UebergangAbstammung2005.lean`](AustrianLawLean/ABGB/UebergangAbstammung2005.lean) | Übergangsvorschriften zum Kindschaftsrechts-Änderungsgesetz im Abstammungsrecht 2004/2005 (BGBl. I Nr. 58/2004 Art. 4 §§ 3 bis 11; Fristen, Widerspruch, Anerkenntnis, Verfahren) | `erbrecht2005_grenzen`, `verlassenschaft_fruehere_einleitung`, `neuAnzuwenden_beispiele`, `abstammungsverhaeltnis_grenze`, `frist_neues_recht_grenze`, `fristbeginn_fruehestens_inkraft` |",
   "| [`ABGB/Uebergang1983.lean`](AustrianLawLean/ABGB/Uebergang1983.lean) | Übergangsvorschriften von 1983 (BGBl. Nr. 566/1983 Art. X: Legitimation; BGBl. Nr. 136/1983 Art. X: Entmündigung und Sachwalter) | `legitimation1984_grenze`, `verfahren1984_grenze`, `gebuehren1984_grenze`, `bisherig_nur_vor_inkrafttreten`, `stellung_voll_entmuendigt`, `stellung_beschraenkt_entmuendigt` |",
   "| [`ABGB/UebergangVormundschaft1989.lean`](AustrianLawLean/ABGB/UebergangVormundschaft1989.lean) | Übergangsvorschriften von 1989 (BGBl. Nr. 162/1989 Art. VI §§ 3 bis 9: Amtsvormundschaft, Vaterschaftsanerkenntnis, Mitvormundschaft, Pflegevertrag, Erziehungsmaßnahme) | `abs1_abs2_getrennt_gerechnet`, `bestellte_amtsvormundschaft_gilt_als`, `jwg_sachwalterschaft_fortfuehren`, `vaterschaft1989_grenze`, `vaterschaft_ausnahme_nicht_bisherig`, `klagen1989_grenze` |",
   "| [`ABGB/UebergangObsorge2001.lean`](AustrianLawLean/ABGB/UebergangObsorge2001.lean) | Übergangsvorschriften zum Kindschaftsrechts-Änderungsgesetz 2001 (BGBl. I Nr. 135/2000 Art. XVIII §§ 2, 3, 4, 9: Obsorge, Anerkenntnisse, Verlängerung der Minderjährigkeit) | `satz1_vormund_betraut`, `satz1_satz3_beide_fuer_sachwalter`, `satz2_wirkung_wie_154b`, `satz4_jugendwohlfahrtstraeger_vertreter`, `anerkenntnis_abs1_grenze`, `anerkenntnis_abs2_grenze` |",
-  "| [`ABGB/UebergangSachwalter.lean`](AustrianLawLean/ABGB/UebergangSachwalter.lean) | Übergangsvorschriften im Sachwalterrecht (BGBl. I Nr. 92/2006 Art. 10 §§ 1, 2, 4: Vereinssachwalter; BGBl. I Nr. 52/2009 Art. 16: Eignung der Sachwalter) | `vereinssachwalter_uebergang`, `vereinssachwalter_nur_vor_inkrafttreten`, `paragraph279_neu_ab_2007`, `paragraph279_neu_nur_erstmalig`, `paragraph279_abs5_ab_folgetag`, `ueberpruefung_nur_bei_unerfuellten_voraussetzungen` |"
+  "| [`ABGB/UebergangSachwalter.lean`](AustrianLawLean/ABGB/UebergangSachwalter.lean) | Übergangsvorschriften im Sachwalterrecht (BGBl. I Nr. 92/2006 Art. 10 §§ 1, 2, 4: Vereinssachwalter; BGBl. I Nr. 52/2009 Art. 16: Eignung der Sachwalter) | `vereinssachwalter_uebergang`, `vereinssachwalter_nur_vor_inkrafttreten`, `paragraph279_neu_ab_2007`, `paragraph279_neu_nur_erstmalig`, `paragraph279_abs5_ab_folgetag`, `ueberpruefung_nur_bei_unerfuellten_voraussetzungen` |",
+  "| [`StGB/Begriffsbestimmungen.lean`](AustrianLawLean/StGB/Begriffsbestimmungen.lean) | §§ 68 bis 71, 73, 74 StGB (Fristberechnung, öffentlich, gewerbsmäßig, gleiche schädliche Neigung, ausländische Verurteilungen, Begriffsbestimmungen), OGH RS0092126, RS0091902, RS0122198 | `ereignistag_nicht_mitgezaehlt`, `z3_drei_taten_binnen_jahresfrist`, `neigung_monoton`, `lesarten_lit_d_verschieden`, `drohung_adressat_unerheblich` |",
+  "| [`StGB/Toetung.lean`](AustrianLawLean/StGB/Toetung.lean) | §§ 75 bis 79 StGB (Mord, Totschlag, Tötung auf Verlangen, Mitwirkung an der Selbsttötung, Kindestötung), OGH RS0113431 (Spannung: Hilfe zur Selbsttötung eines Unmündigen) | `privileg_77_schlaegt_mord`, `zwei_privilegierungen`, `lesarten_unmuendig_verschieden`, `hilfe_grenze_18`, `privilegierung_monoton` |",
+  "| [`StGB/Gefaehrdung.lean`](AustrianLawLean/StGB/Gefaehrdung.lean) | §§ 82, 89, 90, 91, 91a StGB (Aussetzung, Gefährdung der körperlichen Sicherheit, Einwilligung, Raufhandel, tätlicher Angriff) | `aussetzung_tun_oder_garant`, `sterilisation_grenze_25`, `organentnahme_grenze_18`, `raufhandel_hoeherer_rahmen`, `einwilligung_monoton` |",
+  "| [`StGB/Quaelen.lean`](AustrianLawLean/StGB/Quaelen.lean) | §§ 92, 93 StGB (Quälen oder Vernachlässigen, Überanstrengung), OGH RS0093099, RS0093155, RS0093187 | `quaelen_grenze_18`, `quaelen_folgen`, `ohne_fuersorge_nicht`, `ueberanstrengung_abs2_wie_92` |",
+  "| [`StGB/Schwangerschaftsabbruch.lean`](AustrianLawLean/StGB/Schwangerschaftsabbruch.lean) | §§ 96 bis 98 StGB (Schwangerschaftsabbruch, Straflosigkeit, Abbruch ohne Einwilligung), OGH RS0112109, RS0090193 | `dreimonatsfrist_grenze`, `unmuendig_bei_schwaengerung`, `fristenloesung_nicht_ohne_einwilligung`, `nie_beide` |",
+  "| [`StGB/Freiheitsentziehung.lean`](AustrianLawLean/StGB/Freiheitsentziehung.lean) | §§ 99, 100 StGB (Freiheitsentziehung, Entführung einer geisteskranken oder wehrlosen Person), OGH RS0092914, RS0134617, RS0092830 | `monat_grenze`, `qualifikation_feststehend`, `entfuehrung_braucht_absicht` |",
+  "| [`StGB/Weisungen.lean`](AustrianLawLean/StGB/Weisungen.lean) | §§ 51, 52a, 52b StGB (Weisungen, gerichtliche Aufsicht, elektronische Überwachung), OGH RS0092363, RS0092261 | `behandlung_braucht_zustimmung`, `schadensgutmachung_generalpraevention`, `konferenz_grenze`, `achtzehn_monate_verschieden` |",
+  "| [`StGB/Widerruf.lean`](AustrianLawLean/StGB/Widerruf.lean) | §§ 53 bis 56 StGB (Widerruf, Verlängerung der Probezeit, nachträgliche Verurteilung, Fristen), OGH RS0091737 (Spannung: Nachfrist des § 56), RS0131451, RS0091706 | `tatzeit_davor_nicht`, `verlaengerung_53_grenzen`, `frist_56_grenze`, `lesarten_56_verschieden` |",
+  "| [`StGB/Verjaehrungsablauf.lean`](AustrianLawLean/StGB/Verjaehrungsablauf.lean) | §§ 58 bis 60 StGB (späterer Erfolg, Hemmung, Anlaufhemmung, Vollstreckungsverjährung), OGH RS0122421, RS0092162 | `spaeterer_erfolg`, `anlaufhemmung_grenze`, `vollstreckung_grenzen`, `ersatzfreiheitsstrafe_hinzu` |",
+  "| [`StGB/Geltungsbereich.lean`](AustrianLawLean/StGB/Geltungsbereich.lean) | §§ 62 bis 67 StGB (Inlandstat, Flagge, Katalog des § 64, stellvertretende Strafrechtspflege, Anrechnung, Zeit und Ort der Tat), OGH RS0092155, RS0092169, RS0124030, RS0129745 | `katalog_bedingungen`, `stellvertretend`, `entfall_abs4`, `geltung_monoton` |"
  ]
 }
