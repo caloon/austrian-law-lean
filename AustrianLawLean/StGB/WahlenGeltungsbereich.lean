@@ -36,6 +36,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Gemeinde und Beruf (`bg_beispiele`):** Nur allgemeine und unmittelbare Gemeindewahlen und nur Wahlen zu den satzungsgebenden Organen der beruflichen Vertretungen sind erfasst.
 
 **Annahmen:**
+* Der Vorbehalt in Abs 1, dass der Abschnitt nur gilt, soweit nichts anderes bestimmt ist, ist nicht geprüft; `erfasst` sagt nur, ob die Veranstaltung zu den genannten gehört.
 * Der Anwendungsbereich ist eine Tatsachenfrage mit Bool-Ergebnis; es gibt keine Wertung.
 
 ## Nicht modelliert
@@ -88,7 +89,7 @@ def inAbs2 : Veranstaltung → Bool
   | .volksbefragung | .wahlvorschlagUnterschreiben | .unterstuetzungserklaerung | .volksbegehren | .buergerinitiative => true
   | _ => false
 
-/-- Gilt der Abschnitt für die Veranstaltung?
+/-- Fällt die Veranstaltung in den Anwendungsbereich des Abschnitts (Abs 1 und 2; der Vorbehalt „soweit im Folgenden nichts anderes bestimmt ist“ ist nicht geprüft)?
 
     @key p261/abs1, p261/abs2 -/
 def erfasst (v : Veranstaltung) : Bool := inAbs1 v || inAbs2 v

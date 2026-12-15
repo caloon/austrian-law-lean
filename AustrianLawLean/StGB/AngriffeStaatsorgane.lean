@@ -26,7 +26,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * § 250, OGH **RS0092860** (`ECLI:AT:OGH0002:1976:RS0092860`, 12Os40/76; 10Os133/80; 13Os103/25h; 2025-10-15): »"Drohung mit Gewalt" - Spezieller Fall gefährlicher Drohung im Sinne des § 74 Z 5 StGB.« Einordnung: „Drohung mit Gewalt“ ist ein spezieller Fall der gefährlichen Drohung (§ 74 Z 5). Das Modell führt Drohung mit Gewalt als eigenen Fall des Mittels (Mittel.drohungMitGewalt, `drohung_mit_gewalt_ist_gefaehrliche_drohung`); § 249 und § 251 erfassen die gefährliche Drohung insgesamt, § 250 und § 242 nur die Drohung mit Gewalt.
 * § 250, § 251, OGH **RS0133005** (`ECLI:AT:OGH0002:2020:RS0133005`, 14Os98/19x; 2020-01-14): »Tatbildlich ist (von einer Gebietsabtrennung abgesehen) eine gewaltsame - zumindest faktische - Änderung grundlegender Bestimmungen der Verfassung des Bundes oder eines Bundeslandes. Die bloße (wenn auch gewaltsame) Hinderung der Bundesregierung oder von Landesregierungen oder einzelner ihrer Mitglieder, ihre Befugnisse auszuüben, ist - wenn sie ohne Intention einer Verfassungsänderung erfolgt - von §§ 250 f StGB erfasst.« Einordnung: Die bloße Hinderung der Regierung oder einzelner Mitglieder, ihre Befugnisse auszuüben, ist ohne Verfassungsänderungsabsicht von den §§ 250 f erfasst; mit dieser Absicht ist es Hochverrat (`StGB.Hochverrat`). Das Modell prüft hier nur §§ 249 bis 251.
 * § 250, OGH **RS0124165** (`ECLI:AT:OGH0002:2008:RS0124165`, 13Os83/08t; 2008-08-27): »§ 250 StGB verdrängt nicht die nach § 106 Abs 1 Z 1 erster und achter Fall StGB qualifizierte, tateinheitlich begangene (hier: versuchte) Nötigung infolge Spezialität.« Einordnung: § 250 verdrängt nicht die tateinheitlich begangene qualifizierte Nötigung nach § 106 Abs 1 Z 1; Konkurrenz ist nicht modelliert.
-* § 251, OGH **RS0127645** (`ECLI:AT:OGH0002:2012:RS0127645`, 14Os126/11b (14Os139/11i); 2012-03-06): »Für den Umfang der […]« Einordnung: Es kommt auf den abstrakten Aufgabenbereich an; eine gar nicht zukommende Befugnis kann nicht in einem bestimmten Sinn ausgeübt werden. Das Modell gibt dann keinen Tatbestand aus (Feld befugnisKommtZu, `ohne_befugnis_kein_tatbestand`).
+* § 251, OGH **RS0127645** (`ECLI:AT:OGH0002:2012:RS0127645`, 14Os126/11b (14Os139/11i); 2012-03-06): »Für den Umfang der […]« Einordnung: Es kommt auf den abstrakten Aufgabenbereich an; eine gar nicht zukommende Befugnis kann nicht in einem bestimmten Sinn ausgeübt werden. Das Modell gibt dann keinen Tatbestand aus (Feld befugnisKommtZu, `ohne_befugnis_kein_tatbestand`). Der Rechtssatz ist nur an § 251 verknüpft; die Anwendung auf §§ 249 und 250 beim Nötigen oder Hindern ist eine Analogie des Modells (Annahme). Beim Absetzen (§ 249) wird keine Befugnis ausgeübt, dort wird die Befugnis nicht geprüft (`absetzen_ohne_befugnisfrage`).
 * § 251, OGH **RS0121898** (`ECLI:AT:OGH0002:2007:RS0121898`, 15Os106/06m; 2007-03-29): »Der Versuch, durch schriftliche Drohungen mit Körperverletzung gegenüber dem Präsidenten und Vizepräsidenten des Verwaltungsgerichtshofes zur Veranlassung der Einleitung eines Verwaltungsverfahrens betreffend Wiedereinstellung in den Bundesdienst als Assistenzprofessor sowie Definitivstellung zu nötigen, ist nicht absolut untauglich.« Einordnung: Der Versuch, den Präsidenten des Verwaltungsgerichtshofes durch schriftliche Drohungen mit Körperverletzung zu nötigen, ist nicht absolut untauglich. Versuch (§ 15) ist nicht modelliert; das Modell kennt das Stadium Versuch und prüft die Untauglichkeit nicht.
 
 ## Spannungen
@@ -45,7 +45,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **§ 249: Absetzen oder Nötigen (`p249_beispiele`):** Das Absetzen des Bundespräsidenten und das Nötigen oder Hindern an der Ausübung seiner Befugnisse haben denselben Rahmen; bei § 250 gibt es das Absetzen nicht (`absetzen_nur_praesident`).
 * **Vorbereitung ist kein Unternehmen (`vorbereitung_kein_tatbestand`):** Wie bei § 242 gibt das Modell im Stadium der Vorbereitung für diese Normen keinen Tatbestand aus (das heißt nicht straflos).
 * **Qualifikation durch schwere Nötigung (`p251_beispiele`):** Ist die Tat eine schwere Nötigung (§ 106), gilt der höhere Rahmen von einem bis zu zehn Jahren; ist das offen, ist das Ergebnis offen.
-* **Ohne Befugnis kein Tatbestand (`ohne_befugnis_kein_tatbestand`):** Kommt dem Organ die Befugnis gar nicht zu, kann niemand genötigt werden, sie in einem bestimmten Sinn auszuüben (RS0127645).
+* **Ohne Befugnis kein Tatbestand beim Nötigen oder Hindern (`ohne_befugnis_kein_tatbestand`):** Kommt dem Organ die Befugnis gar nicht zu, kann niemand genötigt werden, sie in einem bestimmten Sinn auszuüben (RS0127645, für § 251; auf §§ 249 und 250 als Analogie übertragen). Beim Absetzen entfällt die Prüfung (`absetzen_ohne_befugnisfrage`). Die Befugnis ist eine Wertung des Aufrufers (Rechtsfrage, RS0121897); eine feststehend fehlende Befugnis schlägt einen offenen Vorsatz.
 
 **Annahmen:**
 * Strafrahmen in ganzen Monaten; „bis zu“ ohne Untergrenze heißt Untergrenze 0 (§ 18 Abs 2 nicht modelliert).
@@ -154,8 +154,8 @@ structure Sachverhalt where
   ziel : Ziel
   /-- Das Stadium. -/
   stadium : Stadium
-  /-- Die Befugnis, die ausgeübt werden soll, kommt dem Adressaten zu (abstrakter Aufgabenbereich, RS0127645; Rechtsfrage, RS0121897). -/
-  befugnisKommtZu : Bool
+  /-- Die Befugnis, die ausgeübt werden soll, kommt dem Adressaten zu (abstrakter Aufgabenbereich, RS0127645; Rechtsfrage, RS0121897; Wertung des Aufrufers). Nur beim Ziel `noetigenOderHindern` gefragt; beim Absetzen gibt es keine auszuübende Befugnis. -/
+  befugnisKommtZu : Wertung := .offen
   /-- Der Vorsatz liegt vor (Wertung). -/
   vorsatz : Wertung := .offen
   /-- Nur bei § 251: Die Tat ist eine schwere Nötigung (§ 106; Wertung). Sonst ohne Wirkung. -/
@@ -168,7 +168,7 @@ structure Sachverhalt where
     @key p250/t1
     @key p251/t1
 
-    Zuerst die feststehenden Ausschlüsse (Adressat, Mittel, Ziel, Vorbereitung, fehlende Befugnis), dann der Vorsatz; bei § 251 die schwere Nötigung als Qualifikation. -/
+    Zuerst die feststehenden Ausschlüsse (Adressat, Mittel, Ziel, Vorbereitung), dann Vorsatz und (nur beim Nötigen oder Hindern) Befugnis nach Kleene, damit eine feststehend fehlende Befugnis eine offene Wertung schlägt; bei § 251 die schwere Nötigung als Qualifikation. -/
 def beurteile (s : Sachverhalt) : Ergebnis :=
   let mittelOk : Bool :=
     match s.adressat with
@@ -180,9 +180,13 @@ def beurteile (s : Sachverhalt) : Ergebnis :=
     match s.adressat with
     | .bundespraesident => true
     | _ => decide (s.ziel = .noetigenOderHindern)
-  if !mittelOk || !zielOk || s.stadium = .vorbereitung || !s.befugnisKommtZu then .keinTatbestand
+  let befugnis : Wertung :=
+    match s.ziel with
+    | .absetzen => ja
+    | .noetigenOderHindern => s.befugnisKommtZu
+  if !mittelOk || !zielOk || s.stadium = .vorbereitung then .keinTatbestand
   else
-    match s.vorsatz with
+    match und s.vorsatz befugnis with
     | nein => .keinTatbestand
     | offen => .offen
     | ja =>
@@ -196,7 +200,7 @@ def beurteile (s : Sachverhalt) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem alles feststeht (Beispiel): gewaltsame Nötigung des Bundespräsidenten (Versuch). -/
 def vollerSachverhalt : Sachverhalt :=
-  { adressat := .bundespraesident, mittel := .gewalt, ziel := .noetigenOderHindern, stadium := .versuch, befugnisKommtZu := true, vorsatz := .ja, schwereNoetigung := .nein }
+  { adressat := .bundespraesident, mittel := .gewalt, ziel := .noetigenOderHindern, stadium := .versuch, befugnisKommtZu := .ja, vorsatz := .ja, schwereNoetigung := .nein }
 
 /-- Befund (§ 249): Absetzen und Nötigen mit Gewalt oder Drohung (auch gefährlicher Drohung) haben den Rahmen von einem bis zu zehn Jahren; Versuch und Vollendung sind gleich. -/
 theorem p249_beispiele :
@@ -251,9 +255,21 @@ theorem absetzen_nur_praesident :
 theorem vorbereitung_kein_tatbestand (s : Sachverhalt) : beurteile { s with stadium := .vorbereitung } = .keinTatbestand := by
   simp [beurteile]
 
-/-- **Satz (RS0127645):** Kommt dem Adressaten die Befugnis gar nicht zu, gibt es keinen Tatbestand, was auch sonst feststeht oder offen ist. -/
-theorem ohne_befugnis_kein_tatbestand (s : Sachverhalt) : beurteile { s with befugnisKommtZu := false } = .keinTatbestand := by
-  simp [beurteile]
+/-- **Satz (RS0127645, für § 251; Übertragung auf §§ 249, 250 als Analogie):** Kommt dem Adressaten die Befugnis, die er nötigen oder hindern will, gar nicht zu, gibt es keinen Tatbestand,
+    auch wenn der Vorsatz offen ist. Beim Absetzen gibt es keine auszuübende Befugnis, das Feld ist dort ohne Wirkung. -/
+theorem ohne_befugnis_kein_tatbestand (s : Sachverhalt) (h : s.ziel = .noetigenOderHindern) :
+    beurteile { s with befugnisKommtZu := .nein } = .keinTatbestand := by
+  unfold beurteile
+  cases s.vorsatz <;> simp [h, und]
+
+/-- **Satz (§ 249):** Beim Absetzen des Bundespräsidenten ist die Befugnis ohne Wirkung; auch eine verneinte oder offene Befugnis ändert das Ergebnis nicht. -/
+theorem absetzen_ohne_befugnisfrage :
+    beurteile { vollerSachverhalt with ziel := .absetzen, befugnisKommtZu := .nein } = .strafbar 12 120 ∧
+    beurteile { vollerSachverhalt with ziel := .absetzen, befugnisKommtZu := .offen } = .strafbar 12 120 ∧
+    beurteile { vollerSachverhalt with befugnisKommtZu := .nein } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with befugnisKommtZu := .offen } = .offen ∧
+    beurteile { vollerSachverhalt with befugnisKommtZu := .offen, vorsatz := .nein } = .keinTatbestand := by
+  decide
 
 /-- **Satz (§ 251):** Die schwere Nötigung wirkt nur bei Mitgliedern; bei Bundespräsident und Organen ist das Feld ohne Wirkung. -/
 theorem schwere_noetigung_nur_bei_mitglied (s : Sachverhalt) (w : Wertung) (h : s.adressat ≠ .mitglied) :

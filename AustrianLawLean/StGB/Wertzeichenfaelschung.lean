@@ -334,7 +334,8 @@ def aufhebung (t : Tat) (r : Reue) : Strafaufhebung :=
     | nein => .nichtGegeben
     | offen => .offen
 
-/-- Wendet die Strafaufhebung auf einen erfüllten Tatbestand an; alles andere bleibt, wie es ist. -/
+/-- Wendet die Strafaufhebung an. Beim erfüllten Tatbestand gilt sie wie festgestellt. Ist der Tatbestand offen und steht die Aufhebung fest, ist der Täter nach dieser Bestimmung so oder so
+    nicht zu bestrafen: `strafaufgehoben` (feststehend schlägt offen); fehlender Tatbestand und gerichtliche Straflosigkeit bleiben, wie sie sind. -/
 def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
   match e with
   | .strafbar v b t =>
@@ -342,6 +343,10 @@ def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
     | .aufgehoben => .strafaufgehoben
     | .nichtGegeben => .strafbar v b t
     | .offen => .offen
+  | .offen =>
+    match a with
+    | .aufgehoben => .strafaufgehoben
+    | _ => .offen
   | e => e
 
 /-- Eine vollständige Reue nach Abs 1 (Beispiel). -/
@@ -392,10 +397,11 @@ theorem reue_hebt_232_auf (l : Geldfaelschung.Lesart237) :
       .strafbar 12 120 none := by
   cases l <;> decide
 
-/-- **Satz:** Die Aufhebung wirkt nur auf einen erfüllten Tatbestand: Kein Tatbestand, offen und gerichtlich nicht strafbar bleiben unverändert. -/
+/-- **Satz:** Die Aufhebung ändert fehlenden Tatbestand und gerichtliche Straflosigkeit nicht; bei offenem Tatbestand entscheidet nur eine feststehende Aufhebung (feststehend schlägt offen). -/
 theorem aufhebung_nur_bei_strafbar (a : Strafaufhebung) :
     Ergebnis.keinTatbestand.mitAufhebung a = .keinTatbestand ∧ Ergebnis.gerichtlichNichtStrafbar.mitAufhebung a = .gerichtlichNichtStrafbar ∧
-    Ergebnis.offen.mitAufhebung a = .offen := by
+    Ergebnis.offen.mitAufhebung .nichtGegeben = .offen ∧ Ergebnis.offen.mitAufhebung .offen = .offen ∧
+    Ergebnis.offen.mitAufhebung .aufgehoben = .strafaufgehoben := by
   cases a <;> decide
 
 /-- **Satz:** Eine offene Strafaufhebung macht ein erfülltes Delikt offen, nicht straffrei und nicht strafbar. -/

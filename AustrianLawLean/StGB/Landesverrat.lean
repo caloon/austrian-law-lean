@@ -133,6 +133,13 @@ theorem p256_beispiele :
     beurteile256 { nd with geheim := false, nachteil := .offen } = .keinTatbestand := by
   decide
 
+/-- Befund (RS0095683, positives Beispiel): Die tatsächliche Lage entscheidet über den Nachteil, nicht der Verrat von Staatsgeheimnissen: ohne Nachteil kein Tatbestand auch bei Verrat, mit Nachteil strafbar auch ohne Verrat. -/
+theorem verrat_beispiele :
+    beurteile256 { nd with staatsgeheimnisVerraten := true, nachteil := .nein } = .keinTatbestand ∧
+    beurteile256 { nd with staatsgeheimnisVerraten := false, nachteil := .ja } = .strafbar 6 60 ∧
+    beurteile256 { nd with staatsgeheimnisVerraten := true, nachteil := .offen } = .offen := by
+  decide
+
 /-- **Satz (RS0095683):** Ob Staatsgeheimnisse verraten wurden, ändert das Ergebnis nicht. -/
 theorem verrat_nicht_noetig (s : Nachrichtendienst) (b : Bool) :
     beurteile256 { s with staatsgeheimnisVerraten := b } = beurteile256 s := rfl
@@ -253,7 +260,7 @@ inductive Handlung258 where
 
 /-- Der Sachverhalt zu § 258. -/
 structure Beweismittelfaelschung where
-  /-- Die Handlung. -/
+  /-- Die Handlung (Abs 1 herstellen oder antasten, Abs 2 gebrauchen). Ohne Wirkung auf das Ergebnis: Alle Handlungen haben dieselben Voraussetzungen und denselben Rahmen (`handlung258_ohne_wirkung`). -/
   handlung : Handlung258
   /-- Der Bezug. -/
   bezug : Bezug
@@ -287,6 +294,10 @@ theorem p258_beispiele :
     beurteile258 { bm with vorsatz := .nein } = .keinTatbestand ∧
     beurteile258 { bm with vorsatz := .offen } = .offen := by
   decide
+
+/-- **Satz (Modellierung):** Die Handlung (Herstellen, Antasten, Gebrauchen) ändert das Ergebnis nicht; maßgebend sind Bezug, Urkundeneigenschaft, Gefährdung und Vorsatz. -/
+theorem handlung258_ohne_wirkung (s : Beweismittelfaelschung) (h : Handlung258) :
+    beurteile258 { s with handlung := h } = beurteile258 s := rfl
 
 /-- Befund (Abs 1 und 2): Ohne Gefährdung der Interessen kein Tatbestand; bei offener Gefährdung offen. -/
 theorem gefaehrdung_noetig :

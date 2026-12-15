@@ -426,11 +426,13 @@ theorem teleologisch_reduziert (l : Lesart237) :
     beurteile l { vollerSachverhalt with handlung := .besitzen, empfang := .nichtGutglaeubig } = .strafbar 0 60 none := by
   cases l <;> decide
 
-/-- Befund (Lesart, Wortlaut ohne Reduktion): Ohne die teleologische Reduktion wäre das Besitzen nach gutgläubigem Empfang nach dem Wortlaut von Z 1 strafbar; mit
-    ihr ist es kein Tatbestand. Der Unterschied ist der Inhalt der Spannung. -/
+/-- Befund (Lesart, Wortlaut ohne Reduktion): Nach dem Wortlaut allein wäre das Besitzen nach gutgläubigem Empfang wie das Besitzen ohne Empfang nach § 233 Abs 1 Z 1 mit dem Rahmen von
+    bis zu fünf Jahren strafbar (`rahmenDerHandlung`); mit der teleologischen Reduktion (RS0132567) gibt das Modell keinen Tatbestand aus. Der Unterschied ist der Inhalt der Spannung. -/
 theorem wortlaut_ohne_reduktion (l : Lesart237) :
-    beurteile l { vollerSachverhalt with handlung := .besitzen, empfang := .gutglaeubigRechtsgeschaeftlich } ≠
-      beurteile l { vollerSachverhalt with handlung := .besitzen, empfang := .nichtGutglaeubig } := by
+    rahmenDerHandlung .besitzen .gutglaeubigRechtsgeschaeftlich [5000] = .strafbar 0 60 none ∧
+    rahmenDerHandlung .besitzen .nichtGutglaeubig [5000] = .strafbar 0 60 none ∧
+    beurteile l { vollerSachverhalt with handlung := .besitzen, empfang := .gutglaeubigRechtsgeschaeftlich } = .keinTatbestand ∧
+    beurteile l { vollerSachverhalt with handlung := .besitzen, empfang := .nichtGutglaeubig } = .strafbar 0 60 none := by
   cases l <;> decide
 
 /-- Befund (§ 237, Lesarten): Eine Banknote, die nicht gesetzliches Zahlungsmittel ist und nicht auf Inhaber lautet, ist nach der ersten Lesart nicht erfasst, nach der
@@ -456,6 +458,19 @@ theorem wertpapier_wie_geld (l : Lesart237) :
 /-- **Satz (§ 241):** Ob das Geld oder Wertpapier ausländisch ist, ändert das Ergebnis nicht: Die Bestimmungen gelten auch für das Ausland. -/
 theorem auslaendisch_unerheblich (l : Lesart237) (s : Sachverhalt) (b : Bool) :
     beurteile l { s with auslaendisch := b } = beurteile l s := rfl
+
+/-- Befund (§ 241): Ausländisches Geld ist wie inländisches erfasst; die Eigenschaft rettet aber keinen Gegenstand, der sonst nicht erfasst ist. -/
+theorem auslaendisches_geld_erfasst (l : Lesart237) :
+    beurteile l { vollerSachverhalt with auslaendisch := true } = .strafbar 12 120 none ∧
+    beurteile l { vollerSachverhalt with gegenstand := .geldmuenze, auslaendisch := true } = .strafbar 12 120 none ∧
+    beurteile l { vollerSachverhalt with gegenstand := .sonstigesWertpapier, auslaendisch := true } = .keinTatbestand := by
+  cases l <;> decide
+
+/-- Befund (§ 236 Abs 2): Handelt der Täter für einen anderen, der gutgläubig empfangen hat, gilt der privilegierte Rahmen (bis zu einem Jahr oder 720 Tagessätze); ohne Gutgläubigkeit des anderen nicht. -/
+theorem fuer_anderen_beispiele (l : Lesart237) :
+    beurteile l { vollerSachverhalt with handlung := .ausgeben, handeltFuerAnderen := true, empfang := .gutglaeubigRechtsgeschaeftlich } = .strafbar 0 12 (some 720) ∧
+    beurteile l { vollerSachverhalt with handlung := .ausgeben, handeltFuerAnderen := true, empfang := .nichtGutglaeubig } = .strafbar 0 60 none := by
+  cases l <;> decide
 
 /-- **Satz (§ 236 Abs 2):** Handelt der Täter für einen anderen, der gutgläubig empfangen hat, gilt dasselbe wie bei eigenem gutgläubigem Empfang; das Feld ist ohne
     Wirkung, der Empfang des anderen steht im Feld empfang. -/

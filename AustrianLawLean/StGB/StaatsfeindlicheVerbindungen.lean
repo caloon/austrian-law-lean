@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 246 (5 Treffer), § 247 (0), § 247a (0), § 247b (0), § 248 (2); alle gelesen. Nicht abgefragt: VwGH und VfGH. Im Wortlaut:
 * § 246, OGH **RS0124166** (`ECLI:AT:OGH0002:2008:RS0124166`, 13Os83/08t; 13Os39/09y; 12Os106/15b; 12Os146/15k; 12Os114/16f; 14Os112/16a; 14Os40/18s; 11Os9/20p; 12Os86/20v (12Os87/20s; 12Os88/20p); 14Os135/20i; 12Os41/21b; 12Os151/21d; 12Os147/21s; 15Ns100/21f; 15Os37/22p; 12Os112/22w; 12Os29/25v (12Os30/25s); 14Os23/25a; 2025-06-12): »Beitragshandlungen sind hinsichtlich jeder Vereinigung und Organisation als tatbestandliche Handlungseinheit zusammenzufassen.« Einordnung: Beitragshandlungen werden hinsichtlich jeder Vereinigung als tatbestandliche Handlungseinheit zusammengefasst. Zählung von Taten ist nicht modelliert; das Modell prüft eine Handlung.
 * § 246, OGH **RS0088004** (`ECLI:AT:OGH0002:1987:RS0088004`, 12Os177/86; 11Os44/00 (11Os45/00); 11Os163/03; 14Os33/20i; 14Os135/20i; 15Os24/22a; 2022-03-25): »Wesentliches Merkmal einer Verbindung im Sinn des § 12 Abs 3 Z 2 (und Abs 4) SGG ist der Zusammenschluss einer größeren, etwa mit mindestens 10 Personen anzunehmenden Zahl von Menschen zur Errichtung eines bestimmten Zwecks, nämlich der Begehung von strafbaren Handlungen nach § 12 Abs 1 SGG. Eine derartige Verbindung muss auf eine gewisse Dauer ausgerichtet sein und eine mehr oder minder ausgestattete Organisation aufweisen, um das damit angestrebte Ziel erreichen zu können.« Einordnung: Gelesen, zu § 12 SGG (Suchtgift), nicht zu § 246: Eine Verbindung braucht dort etwa zehn Personen, Dauer und Organisation. Die Übertragung auf § 246 wäre eine Analogie; das Modell führt „Verbindung“ als Wertung des Aufrufers (Feld verbindung) und übernimmt keine Mindestzahl.
-* § 246, OGH **RS0120361** (`ECLI:AT:OGH0002:2005:RS0120361`, 11Os126/05x; 14Os121/17a; 15Os92/21z; 2021-10-20): »In einer Verbindung betätigt sich führend, wer anderen Mitgliedern gegenüber anordnungsbefugt ist, wobei die Weisungskompetenz nicht umfassend sein muss, sondern auch auf einen Teilbereich beschränkt sein kann, sofern dieser in Relation zum Gesamtgefüge als maßgebend einzustufen ist.« Einordnung: Führend betätigt sich, wer anderen Mitgliedern gegenüber anordnungsbefugt ist, auch in einem Teilbereich, wenn er in Relation zum Gesamtgefüge maßgebend ist. Gelesen zu einer Vorschrift mit gleichem Wort; das Modell führt es als Wertung im Konstruktor Beteiligung.fuehrend (Analogie, Rechtssatz steht im RIS bei § 246).
+* § 246, OGH **RS0120361** (`ECLI:AT:OGH0002:2005:RS0120361`, 11Os126/05x; 14Os121/17a; 15Os92/21z; 2021-10-20): »In einer Verbindung betätigt sich führend, wer anderen Mitgliedern gegenüber anordnungsbefugt ist, wobei die Weisungskompetenz nicht umfassend sein muss, sondern auch auf einen Teilbereich beschränkt sein kann, sofern dieser in Relation zum Gesamtgefüge als maßgebend einzustufen ist.« Einordnung: Führend betätigt sich, wer anderen Mitgliedern gegenüber anordnungsbefugt ist, auch in einem Teilbereich, wenn er in Relation zum Gesamtgefüge maßgebend ist. Der Rechtssatz steht im RIS bei § 246 Abs 2; das Modell führt es als Wertung im Konstruktor Beteiligung.fuehrend (für §§ 247a, 247b als Analogie).
 * § 246, OGH **RS0079735** (`ECLI:AT:OGH0002:1994:RS0079735`, 13Os4/94; 1994-06-21): »Der Inhalt des Rechtsbegriffes der "Verbindung" deckt sich keineswegs mit der nach allgemeiner Vorstellung ihm zugeordneten Bedeutung.« Einordnung: Der Rechtsbegriff „Verbindung“ deckt sich nicht mit der allgemeinen Vorstellung. Das Modell entscheidet den Begriff nicht (Wertung verbindung).
 * § 246, OGH **RS0103923** (`ECLI:AT:AUSL000:1991:RS0103923`, 2StR376/91; 1991-11-22): »Die Entnahme von Geld aus einem Bankautomaten mit Hilfe einer gefälschten Codekarte ist nicht als Diebstahl oder Unterschlagung, sondern als Computerbetrug strafbar. Veröff: JR 1993,512« Einordnung: Gelesen und gestrichen: Entscheidung eines deutschen Gerichts zum Bankautomaten (Computerbetrug), ohne Bezug zu § 246.
 * § 248, OGH **RS0073166** (`ECLI:AT:OGH0002:1988:RS0073166`, 13Os121/87; 1988-01-21): »Der Umstand, daß sich der Angeklagte als "Dichter" bezeichnet, indiziert noch kein künstlerisches Schaffen in bezug auf - nach § 248 Abs 2 StGB - inkriminierte Textstellen eines Buchs, das infolge seiner vorwiegenden Tendenz nicht als Kunstwerk, sondern als ein Instrument der politischen Agitation zu beurteilen ist, und gibt demnach kein Tatsachensubstrat für eine Zusatzfrage nach dem Rechtfertigungsgrund der Ausübung der Kunst (Art 17 a StGG) ab.« Einordnung: Die Selbstbezeichnung als „Dichter“ zeigt noch kein künstlerisches Schaffen; ob Kunst vorliegt, ist Frage des Rechtfertigungsgrundes nach Art 17a StGG. Das Modell führt die Kunst als Wertung des Aufrufers (Feld kunst) und entscheidet sie nicht.
@@ -45,17 +45,17 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 * **Gründen und führend Betätigen, Werben und erhebliche Unterstützung haben den hohen Rahmen (`p246_beispiele`):** § 246 Abs 1 und 2 sechs Monate bis fünf Jahre; Abs 3 (sonst teilnehmen, sonst unterstützen) bis zu einem Jahr oder 720 Tagessätze. Die Verbindung ist eine Wertung (RS0079735).
 * **Tätige Reue nur bei Aufdecken von allem, vor Kenntnis der Behörde, solange geheim (`reue247_alle_bedingungen`):** Fehlt eine Bedingung, ist nichts aufgehoben; ist die Freiwilligkeit offen, ist die Aufhebung offen.
-* **Bewegung braucht die Bedingung des Abs 1 für beide Beteiligungsformen (`p247a_beispiele`):** Gründen und führende Betätigung: bis zu zwei Jahren; Teilnehmen mit Förderungsvorsatz und erhebliche Unterstützung: bis zu einem Jahr oder 720 Tagessätze „unter der Bedingung des Abs 1“; ohne die ernstzunehmende, sich eindeutig manifestierende Handlung gibt es keinen Tatbestand.
+* **Bewegung braucht die Bedingung des Abs 1 für beide Beteiligungsformen (`p247a_beispiele`):** Gründen und führende Betätigung: bis zu zwei Jahren; Teilnehmen mit Förderungsvorsatz und erhebliche Unterstützung: bis zu einem Jahr oder 720 Tagessätze „unter der Bedingung des Abs 1“; ohne die ausgeführte, ernstzunehmende, sich eindeutig manifestierende Handlung (drei getrennte Wertungen) gibt es keinen Tatbestand.
 * **Religiös motivierte Verbindung verlangt eine gesetzwidrige Handlung (`p247b_beispiele`, `religioes_verlangt_gesetzwidrig`):** Bei § 247b Abs 1 muss die ernstzunehmende Handlung gesetzwidrig sein; bei § 247a steht das nicht im Wortlaut.
 * **Subsidiarität und Rückzug (`abs4_subsidiaer`, `abs5_rueckzug`):** Ist die Tat nach anderer Bestimmung strenger bedroht, ist nach Abs 1 und 2 nicht zu bestrafen (nicht strafbar nach dieser Bestimmung, keine Aussage über die andere); Rückzug freiwillig, bevor die Behörde vom Verschulden weiß, und so, dass er die Abkehr eindeutig zu erkennen gibt, hebt auf; offene Wertungen lassen es offen.
-* **§ 248: Abs 1 und Abs 2 haben verschiedene Rahmen (`p248_beispiele`):** Staat: bis zu einem Jahr oder 720 Tagessätze; Fahne, Hoheitszeichen, Hymnen: bis zu sechs Monaten oder 360 Tagessätze, mit zusätzlicher Handlung „sonst herabwürdigt“ nur bei den Symbolen (`herabwuerdigen_nur_symbole`). Kunst ist Rechtfertigung, nicht Tatbestand (`kunst_rechtfertigt`).
+* **§ 248: Abs 1 und Abs 2 haben verschiedene Rahmen (`p248_beispiele`):** Staat: bis zu einem Jahr oder 720 Tagessätze; Fahne, Hoheitszeichen, Hymnen: bis zu sechs Monaten oder 360 Tagessätze, mit zusätzlicher Handlung „sonst herabwürdigt“ nur bei den Symbolen (`herabwuerdigen_nur_symbole`). Kunst ist Rechtfertigung, nicht Tatbestand (`kunst_rechtfertigt`); sie geht einem offenen Tatbestand vor.
 * **Vergehen und Verbrechen (`verbrechen_vergehen`):** Alle Rahmen dieses Moduls außer § 246 Abs 1, 2 (sechs Monate bis fünf Jahre) sind Vergehen; § 246 Abs 1 ist ein Verbrechen (fünf Jahre sind mehr als drei).
 
 **Annahmen:**
 * Strafrahmen in ganzen Monaten; „bis zu“ ohne Untergrenze heißt Untergrenze 0 (§ 18 Abs 2 nicht modelliert).
 * Vorsatz (§ 7 Abs 1) als Wertung; bei § 247a Abs 2 und § 247b Abs 2 der Vorsatz der Förderung als Merkmal der Beteiligungsform (Konstruktor teilnehmen).
 * Die Begriffe der staatsfeindlichen Bewegung (§ 247a Abs 3) und der religiös motivierten extremistischen Verbindung (§ 247b Abs 3) sind je eine Wertung des Aufrufers; ihre Einzelmerkmale sind nicht aufgelöst.
-* Der Rechtssatz RS0120361 (anordnungsbefugt) zu einer verwandten Vorschrift wird für die „führende Betätigung“ des § 246 als Analogie angewandt, ebenso für §§ 247a und 247b; er ist keine Rechtsprechung zu diesen Vorschriften.
+* Der Rechtssatz RS0120361 (anordnungsbefugt) ist im RIS an § 246 Abs 2 verknüpft; seine Anwendung auf die führende Betätigung in §§ 247a und 247b ist eine Analogie des Modells, keine Rechtsprechung zu diesen Vorschriften.
 * Der Rechtssatz zur Hymne nennt „§ 243 Abs 2“ und wird auf § 248 Abs 2 gelesen (siehe Rechtsprechung).
 
 ## Nicht modelliert
@@ -199,7 +199,8 @@ def aufhebung247 (r : Reue247) : Strafaufhebung :=
   | nein => .nichtGegeben
   | offen => .offen
 
-/-- Wendet die Strafaufhebung auf einen erfüllten Tatbestand an; alles andere bleibt, wie es ist. -/
+/-- Wendet die Strafaufhebung an. Beim erfüllten Tatbestand gilt sie wie festgestellt. Ist der Tatbestand offen und steht die Aufhebung fest, ist der Täter nach dieser Bestimmung so oder so
+    nicht zu bestrafen: das Ergebnis ist `strafaufgehoben` (feststehend schlägt offen); fehlender Tatbestand bleibt fehlender Tatbestand. -/
 def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
   match e with
   | .strafbar v b t =>
@@ -207,6 +208,10 @@ def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
     | .aufgehoben => .strafaufgehoben
     | .nichtGegeben => .strafbar v b t
     | .offen => .offen
+  | .offen =>
+    match a with
+    | .aufgehoben => .strafaufgehoben
+    | _ => .offen
   | e => e
 
 /-- Eine vollständige Reue (Beispiel). -/
@@ -228,7 +233,10 @@ theorem reue247_nur_246 :
     (beurteile246 vollerSachverhalt).mitAufhebung (aufhebung247 volleReue) = .strafaufgehoben ∧
     (beurteile246 vollerSachverhalt).mitAufhebung (aufhebung247 { volleReue with nochGeheim := false }) = .strafbar 6 60 none ∧
     (beurteile246 vollerSachverhalt).mitAufhebung (aufhebung247 { volleReue with freiwillig := .offen }) = .offen ∧
-    (beurteile246 { vollerSachverhalt with vorsatz := .nein }).mitAufhebung (aufhebung247 volleReue) = .keinTatbestand := by
+    (beurteile246 { vollerSachverhalt with vorsatz := .nein }).mitAufhebung (aufhebung247 volleReue) = .keinTatbestand ∧
+    (beurteile246 { vollerSachverhalt with vorsatz := .offen }).mitAufhebung (aufhebung247 volleReue) = .strafaufgehoben ∧
+    (beurteile246 { vollerSachverhalt with vorsatz := .offen }).mitAufhebung (aufhebung247 { volleReue with nochGeheim := false }) = .offen ∧
+    (beurteile246 { vollerSachverhalt with vorsatz := .offen }).mitAufhebung (aufhebung247 { volleReue with freiwillig := .offen }) = .offen := by
   decide
 
 /-! ## §§ 247a, 247b: Staatsfeindliche Bewegung, religiös motivierte extremistische Verbindung -/
@@ -273,10 +281,14 @@ structure Bewegung where
   beteiligung : BeteiligungB
   /-- Es besteht eine staatsfeindliche Bewegung (Abs 3 von § 247a) bzw. eine religiös motivierte extremistische Verbindung (Abs 3 von § 247b; Wertung). -/
   begriff : Wertung := .offen
-  /-- Er oder ein anderer Teilnehmer hat eine ernstzunehmende Handlung ausgeführt oder zu ihr beigetragen, in der sich die Ausrichtung eindeutig manifestiert (Bedingung des Abs 1; Wertung). -/
-  manifestation : Wertung := .offen
-  /-- Nur bei § 247b: Die Handlung war gesetzwidrig. Bei § 247a ohne Wirkung. -/
-  handlungGesetzwidrig : Bool
+  /-- Er oder ein anderer Teilnehmer hat eine Handlung ausgeführt oder zu ihr beigetragen (Bedingung des Abs 1; Wertung). -/
+  handlungAusgefuehrt : Wertung := .offen
+  /-- Die Handlung ist ernstzunehmend (Bedingung des Abs 1; Wertung). -/
+  ernstzunehmend : Wertung := .offen
+  /-- In der Handlung manifestiert sich die staatsfeindliche (religiös motivierte extremistische) Ausrichtung eindeutig (Bedingung des Abs 1; Wertung). -/
+  eindeutigManifestiert : Wertung := .offen
+  /-- Nur bei § 247b: Die Handlung war gesetzwidrig (Wertung, Rechtsfrage). Bei § 247a ohne Wirkung. -/
+  handlungGesetzwidrig : Wertung := .offen
   /-- Der Vorsatz liegt vor (Wertung). -/
   vorsatz : Wertung := .offen
   /-- Die Tat ist nach einer anderen Bestimmung mit strengerer Strafe bedroht (Abs 4; Wertung). -/
@@ -288,43 +300,44 @@ structure Bewegung where
 /-- Die Prüfung der §§ 247a und 247b: Gründen und führende Betätigung bis zu zwei Jahren (Abs 1), Teilnehmen mit Förderungsvorsatz und erhebliche Unterstützung bis zu einem Jahr oder 720 Tagessätze
     (Abs 2), jeweils unter der Bedingung des Abs 1; dann Abs 4 (Subsidiarität) und Abs 5 (Rückzug).
 
-    @key p247a/abs1, p247a/abs2, p247a/abs3, p247a/abs4, p247a/abs5
-    @key p247b/abs1, p247b/abs2, p247b/abs3, p247b/abs4, p247b/abs5
+    @key p247a/abs1, p247a/abs2, p247a/abs4, p247a/abs5
+    @key p247b/abs1, p247b/abs2, p247b/abs4, p247b/abs5
+    @nicht-modelliert p247a/abs3: Der Begriff der staatsfeindlichen Bewegung (Gruppe vieler Menschen, Ablehnung der Hoheitsrechte, Zweck) ist als eine Wertung des Aufrufers geführt (Feld begriff), die Einzelmerkmale sind nicht aufgelöst.
+    @nicht-modelliert p247b/abs3: Der Begriff der religiös motivierten extremistischen Verbindung ist als eine Wertung des Aufrufers geführt (Feld begriff), die Einzelmerkmale sind nicht aufgelöst.
 
-    Zuerst die feststehenden Ausschlüsse (keine Beteiligung, bei § 247b nicht gesetzwidrig), dann Begriff, Bedingung, Vorsatz und Beteiligung nach Kleene; erst bei erfülltem Tatbestand Abs 4 und
-    Abs 5 (Subsidiarität vor Rückzug, Lesart des Modells). -/
+    Zuerst der Tatbestand nach Kleene (Begriff, die drei Teile der Bedingung, Vorsatz, Beteiligung, bei § 247b die gesetzwidrige Handlung); fehlt er feststehend, ist es kein Tatbestand. Sonst gehen
+    feststehende Gründe, nach Abs 1 und 2 nicht zu bestrafen, einem offenen Tatbestand vor: Subsidiarität (Abs 4) vor Rückzug (Abs 5, Lesart des Modells); steht der Rückzug fest und ist die
+    Subsidiarität offen, gibt das Modell `strafaufgehoben` aus (so oder so ist nicht zu bestrafen). -/
 def beurteileBewegung (b : Bewegung) : Ergebnis :=
-  if b.art = .religioes && !b.handlungGesetzwidrig then .keinTatbestand
-  else
-    let beteiligtW : Wertung :=
-      match b.beteiligung with
-      | .keine => nein
-      | .teilnehmen w => w
-      | _ => ja
-    match und (und b.begriff b.manifestation) (und b.vorsatz beteiligtW) with
-    | nein => .keinTatbestand
-    | offen => .offen
-    | ja =>
-      let rahmen : Ergebnis :=
-        match b.beteiligung with
-        | .gruenden => .strafbar 0 24 none
-        | .fuehrend => .strafbar 0 24 none
-        | _ => .strafbar 0 12 (some 720)
-      match b.strengerBedroht with
-      | ja => .subsidiaer
-      | offen => .offen
-      | nein =>
-        match b.rueckzug with
-        | none => rahmen
-        | some r =>
-          match und r.freiwillig (und (ofBool (!r.behoerdeKenntnis)) r.eindeutig) with
-          | ja => .strafaufgehoben
-          | nein => rahmen
-          | offen => .offen
+  let beteiligtW : Wertung :=
+    match b.beteiligung with
+    | .keine => nein
+    | .teilnehmen w => w
+    | _ => ja
+  let gesetzwidrigW : Wertung := if b.art = .religioes then b.handlungGesetzwidrig else ja
+  let bedingung : Wertung := und (und b.handlungAusgefuehrt b.ernstzunehmend) b.eindeutigManifestiert
+  let tatbestand : Wertung := und (und b.begriff bedingung) (und (und b.vorsatz beteiligtW) gesetzwidrigW)
+  let rahmen : Ergebnis :=
+    match b.beteiligung with
+    | .gruenden => .strafbar 0 24 none
+    | .fuehrend => .strafbar 0 24 none
+    | _ => .strafbar 0 12 (some 720)
+  let rueckzugW : Wertung :=
+    match b.rueckzug with
+    | none => nein
+    | some r => und r.freiwillig (und (ofBool (!r.behoerdeKenntnis)) r.eindeutig)
+  match tatbestand with
+  | nein => .keinTatbestand
+  | t =>
+    match b.strengerBedroht, rueckzugW with
+    | ja, _ => .subsidiaer
+    | _, ja => .strafaufgehoben
+    | nein, nein => if t = ja then rahmen else .offen
+    | _, _ => .offen
 
 /-- Ein Sachverhalt, in dem alles feststeht (Beispiel): Gründen einer staatsfeindlichen Bewegung. -/
 def vollerSachverhaltB : Bewegung :=
-  { art := .staatsfeindlich, beteiligung := .gruenden, begriff := .ja, manifestation := .ja, handlungGesetzwidrig := true, vorsatz := .ja, strengerBedroht := .nein }
+  { art := .staatsfeindlich, beteiligung := .gruenden, begriff := .ja, handlungAusgefuehrt := .ja, ernstzunehmend := .ja, eindeutigManifestiert := .ja, handlungGesetzwidrig := .ja, vorsatz := .ja, strengerBedroht := .nein }
 
 /-- Befund (§ 247a): Gründen und führende Betätigung bis zu zwei Jahren, Teilnehmen mit Förderungsvorsatz und erhebliche Unterstützung bis zu einem Jahr oder 720 Tagessätze; ohne
     Begriff, ohne die Bedingung des Abs 1 oder ohne Vorsatz kein Tatbestand, bei offener Wertung offen. -/
@@ -337,8 +350,12 @@ theorem p247a_beispiele :
     beurteileBewegung { vollerSachverhaltB with beteiligung := .erheblichUnterstuetzen } = .strafbar 0 12 (some 720) ∧
     beurteileBewegung { vollerSachverhaltB with beteiligung := .keine } = .keinTatbestand ∧
     beurteileBewegung { vollerSachverhaltB with begriff := .nein } = .keinTatbestand ∧
-    beurteileBewegung { vollerSachverhaltB with manifestation := .nein } = .keinTatbestand ∧
-    beurteileBewegung { vollerSachverhaltB with manifestation := .offen } = .offen ∧
+    beurteileBewegung { vollerSachverhaltB with eindeutigManifestiert := .nein } = .keinTatbestand ∧
+    beurteileBewegung { vollerSachverhaltB with eindeutigManifestiert := .offen } = .offen ∧
+    beurteileBewegung { vollerSachverhaltB with handlungAusgefuehrt := .nein } = .keinTatbestand ∧
+    beurteileBewegung { vollerSachverhaltB with handlungAusgefuehrt := .offen } = .offen ∧
+    beurteileBewegung { vollerSachverhaltB with ernstzunehmend := .nein } = .keinTatbestand ∧
+    beurteileBewegung { vollerSachverhaltB with ernstzunehmend := .offen } = .offen ∧
     beurteileBewegung { vollerSachverhaltB with vorsatz := .nein } = .keinTatbestand ∧
     beurteileBewegung { vollerSachverhaltB with vorsatz := .offen } = .offen := by
   decide
@@ -347,21 +364,26 @@ theorem p247a_beispiele :
 theorem p247b_beispiele :
     beurteileBewegung { vollerSachverhaltB with art := .religioes } = .strafbar 0 24 none ∧
     beurteileBewegung { vollerSachverhaltB with art := .religioes, beteiligung := .erheblichUnterstuetzen } = .strafbar 0 12 (some 720) ∧
-    beurteileBewegung { vollerSachverhaltB with art := .religioes, handlungGesetzwidrig := false } = .keinTatbestand := by
+    beurteileBewegung { vollerSachverhaltB with art := .religioes, handlungGesetzwidrig := .nein } = .keinTatbestand ∧
+    beurteileBewegung { vollerSachverhaltB with art := .religioes, handlungGesetzwidrig := .offen } = .offen ∧
+    beurteileBewegung { vollerSachverhaltB with art := .religioes, handlungGesetzwidrig := .nein, vorsatz := .offen } = .keinTatbestand := by
   decide
 
 /-- **Satz (Unterschied im Wortlaut):** Bei § 247b Abs 1 muss die ernstzunehmende Handlung gesetzwidrig sein; bei § 247a verlangt der Wortlaut das nicht, das Feld ist dort ohne Wirkung. -/
-theorem religioes_verlangt_gesetzwidrig (b : Bewegung) (g : Bool) (h : b.art = .staatsfeindlich) :
+theorem religioes_verlangt_gesetzwidrig (b : Bewegung) (g : Wertung) (h : b.art = .staatsfeindlich) :
     beurteileBewegung { b with handlungGesetzwidrig := g } = beurteileBewegung b := by
   simp [beurteileBewegung, h]
 
 /-- **Satz (Abs 4, Subsidiarität):** Ist die Tat nach einer anderen Bestimmung strenger bedroht, ist nach Abs 1 und 2 nicht zu bestrafen (nicht strafbar nach dieser Bestimmung); ist das offen,
-    ist das Ergebnis offen; bei fehlendem Tatbestand ändert das nichts. -/
+    ist das Ergebnis offen; bei fehlendem Tatbestand ändert das nichts, bei offenem Tatbestand geht die feststehende Subsidiarität vor. -/
 theorem abs4_subsidiaer :
     beurteileBewegung { vollerSachverhaltB with strengerBedroht := .ja } = .subsidiaer ∧
     beurteileBewegung { vollerSachverhaltB with strengerBedroht := .offen } = .offen ∧
     beurteileBewegung { vollerSachverhaltB with strengerBedroht := .ja, vorsatz := .nein } = .keinTatbestand ∧
-    beurteileBewegung { vollerSachverhaltB with art := .religioes, strengerBedroht := .ja } = .subsidiaer := by
+    beurteileBewegung { vollerSachverhaltB with art := .religioes, strengerBedroht := .ja } = .subsidiaer ∧
+    beurteileBewegung { vollerSachverhaltB with strengerBedroht := .ja, vorsatz := .offen } = .subsidiaer ∧
+    beurteileBewegung { vollerSachverhaltB with strengerBedroht := .ja, eindeutigManifestiert := .offen } = .subsidiaer ∧
+    beurteileBewegung { vollerSachverhaltB with strengerBedroht := .ja, begriff := .nein } = .keinTatbestand := by
   decide
 
 /-- **Satz (Abs 5, Rückzug):** Freiwillig, bevor die Behörde vom Verschulden weiß, und eindeutig: nicht zu bestrafen; sonst bleibt der Rahmen; offene Wertungen lassen es offen. -/
@@ -371,7 +393,11 @@ theorem abs5_rueckzug :
     beurteileBewegung { vollerSachverhaltB with rueckzug := some { freiwillig := .nein, behoerdeKenntnis := false, eindeutig := .ja } } = .strafbar 0 24 none ∧
     beurteileBewegung { vollerSachverhaltB with rueckzug := some { freiwillig := .ja, behoerdeKenntnis := false, eindeutig := .nein } } = .strafbar 0 24 none ∧
     beurteileBewegung { vollerSachverhaltB with rueckzug := some { freiwillig := .offen, behoerdeKenntnis := false, eindeutig := .ja } } = .offen ∧
-    beurteileBewegung { vollerSachverhaltB with rueckzug := some { freiwillig := .ja, behoerdeKenntnis := false, eindeutig := .offen } } = .offen := by
+    beurteileBewegung { vollerSachverhaltB with rueckzug := some { freiwillig := .ja, behoerdeKenntnis := false, eindeutig := .offen } } = .offen ∧
+    beurteileBewegung { vollerSachverhaltB with vorsatz := .offen, rueckzug := some { freiwillig := .ja, behoerdeKenntnis := false, eindeutig := .ja } } = .strafaufgehoben ∧
+    beurteileBewegung { vollerSachverhaltB with begriff := .nein, rueckzug := some { freiwillig := .ja, behoerdeKenntnis := false, eindeutig := .ja } } = .keinTatbestand ∧
+    beurteileBewegung { vollerSachverhaltB with strengerBedroht := .offen, rueckzug := some { freiwillig := .ja, behoerdeKenntnis := false, eindeutig := .ja } } = .strafaufgehoben ∧
+    beurteileBewegung { vollerSachverhaltB with vorsatz := .offen, rueckzug := some { freiwillig := .ja, behoerdeKenntnis := true, eindeutig := .ja } } = .offen := by
   decide
 
 /-- **Satz (Wortlautfrage):** Sind Abs 4 und Abs 5 beide erfüllt, gibt das Modell die Subsidiarität aus. -/
@@ -427,19 +453,21 @@ structure Herabwuerdigung where
 
     @key p248/abs1, p248/abs2
 
-    Zuerst die feststehenden Ausschlüsse (Gegenstand, Handlung „sonst herabwürdigen“ beim Staat), dann Öffentlichkeit, Gehässigkeit und Vorsatz nach Kleene; dann die Kunst. -/
+    Zuerst die feststehenden Ausschlüsse (Gegenstand, Handlung „sonst herabwürdigen“ beim Staat), dann Öffentlichkeit, Gehässigkeit und Vorsatz nach Kleene; die feststehende Kunst als Rechtfertigung geht einem offenen Tatbestand vor (feststehend schlägt offen), ein feststehend fehlender Tatbestand bleibt kein Tatbestand. -/
 def beurteile248 (h : Herabwuerdigung) : Ergebnis :=
   if h.gegenstand = .anderes then .keinTatbestand
   else if h.gegenstand = .staat && h.handlung = .herabwuerdigen then .keinTatbestand
   else
     match und (und h.breiteOeffentlichkeit h.gehaessig) h.vorsatz with
     | nein => .keinTatbestand
-    | offen => .offen
-    | ja =>
+    | t =>
       match h.kunst with
       | ja => .gerechtfertigt
       | offen => .offen
-      | nein => if h.gegenstand = .staat then .strafbar 0 12 (some 720) else .strafbar 0 6 (some 360)
+      | nein =>
+        match t with
+        | ja => if h.gegenstand = .staat then .strafbar 0 12 (some 720) else .strafbar 0 6 (some 360)
+        | _ => .offen
 
 /-- Ein Sachverhalt, in dem alles feststeht (Beispiel): gehässige Beschimpfung der Republik vor breiter Öffentlichkeit. -/
 def vollerSachverhalt248 : Herabwuerdigung :=
@@ -474,10 +502,16 @@ theorem herabwuerdigen_nur_symbole :
 theorem kunst_rechtfertigt :
     beurteile248 { vollerSachverhalt248 with kunst := .ja } = .gerechtfertigt ∧
     beurteile248 { vollerSachverhalt248 with kunst := .offen } = .offen ∧
-    beurteile248 { vollerSachverhalt248 with kunst := .ja, vorsatz := .nein } = .keinTatbestand := by
+    beurteile248 { vollerSachverhalt248 with kunst := .ja, vorsatz := .nein } = .keinTatbestand ∧
+    beurteile248 { vollerSachverhalt248 with kunst := .ja, vorsatz := .offen } = .gerechtfertigt ∧
+    beurteile248 { vollerSachverhalt248 with kunst := .ja, breiteOeffentlichkeit := .offen } = .gerechtfertigt ∧
+    beurteile248 { vollerSachverhalt248 with kunst := .ja, gehaessig := .offen } = .gerechtfertigt ∧
+    beurteile248 { vollerSachverhalt248 with kunst := .offen, vorsatz := .offen } = .offen ∧
+    beurteile248 { vollerSachverhalt248 with kunst := .nein, vorsatz := .offen } = .offen := by
   decide
 
-/-- **Satz (RS0095680):** Wie die Bundeshymne zur Hymne wurde, ist für das Modell ohne Bedeutung: Es gibt keinen Parameter dafür; Bundeshymne und Landeshymne haben denselben Rahmen. -/
+/-- **Satz (RS0095680, Modellierungsentscheidung):** Wie die Bundeshymne zur Hymne wurde, ist für das Modell ohne Bedeutung, weil es dafür keinen Parameter gibt. Der Satz beweist nur die Folge:
+    Bundeshymne und Landeshymne haben für jeden Sachverhalt dasselbe Ergebnis; der Inhalt des Rechtssatzes selbst ist dadurch nicht bewiesen. -/
 theorem hymne_herkunft_ohne_bedeutung (h : Herabwuerdigung) :
     beurteile248 { h with gegenstand := .bundeshymne } = beurteile248 { h with gegenstand := .landeshymne } := by
   simp [beurteile248]

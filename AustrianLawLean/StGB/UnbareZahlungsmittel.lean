@@ -406,7 +406,23 @@ structure Reue where
   ernstlichBemueht : Wertung := .offen
   deriving Repr
 
-/-- Die Strafaufhebung.
+/-- Die Regelung der Tätigen Reue. -/
+inductive ReueNorm where
+  /-- § 241d: für die §§ 241a bis 241c. -/
+  | p241d
+  /-- § 241g: für die §§ 241e und 241f. -/
+  | p241g
+  /-- § 241h Abs 3: für § 241h. -/
+  | p241h
+  deriving DecidableEq, Repr
+
+/-- Welche Regelung der Tätigen Reue gilt für die Handlung? -/
+def Handlung.reueNorm : Handlung → ReueNorm
+  | .herstellenFalsches | .verfaelschenEchtes | .annahmeWeitergabeBesitzFalsches | .vorbereitungMittelWerkzeug => .p241d
+  | .verschaffenNichtAlleinVerfuegbares | .vernichtenBeschaedigenUnterdruecken | .annahmeWeitergabeBesitzEntfremdetes => .p241g
+  | .ausspaehenVonDaten => .p241h
+
+/-- Die Strafaufhebung der Regelung `n` für die Handlung `h`; gehört die Handlung nicht zu dieser Regelung, gibt es keinen Aufhebungsgrund.
 
     @key p241d/abs1, p241d/abs2
     @key p241g/abs1, p241g/abs2
@@ -414,15 +430,18 @@ structure Reue where
 
     Abs 1: freiwillig, bevor verwendet worden ist, und die Gefahr beseitigt. Abs 2: die Gefahr bestand nicht oder wurde ohne Zutun beseitigt, und der Täter hat sich freiwillig und
     ernstlich bemüht. Eines von beiden genügt. -/
-def aufhebung (r : Reue) : Strafaufhebung :=
+def aufhebung (h : Handlung) (n : ReueNorm) (r : Reue) : Strafaufhebung :=
   let abs1 : Wertung := und r.freiwillig (ofBool (!r.schonVerwendet && r.gefahrBeseitigt))
   let abs2 : Wertung := und r.freiwillig (und (ofBool r.gefahrBestandNichtOderOhneZutun) r.ernstlichBemueht)
-  match oder abs1 abs2 with
-  | ja => .aufgehoben
-  | nein => .nichtGegeben
-  | offen => .offen
+  if h.reueNorm = n then
+    match oder abs1 abs2 with
+    | ja => .aufgehoben
+    | nein => .nichtGegeben
+    | offen => .offen
+  else .nichtGegeben
 
-/-- Wendet die Strafaufhebung auf einen erfüllten Tatbestand an; alles andere bleibt, wie es ist. -/
+/-- Wendet die Strafaufhebung an. Beim erfüllten Tatbestand gilt sie wie festgestellt. Ist der Tatbestand offen und steht die Aufhebung fest, ist der Täter nach dieser Bestimmung so oder so
+    nicht zu bestrafen: `strafaufgehoben` (feststehend schlägt offen); fehlender Tatbestand bleibt fehlender Tatbestand. -/
 def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
   match e with
   | .strafbar v b t =>
@@ -430,6 +449,10 @@ def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
     | .aufgehoben => .strafaufgehoben
     | .nichtGegeben => .strafbar v b t
     | .offen => .offen
+  | .offen =>
+    match a with
+    | .aufgehoben => .strafaufgehoben
+    | _ => .offen
   | e => e
 
 /-- Eine Reue nach Abs 1 (Beispiel). -/
@@ -438,32 +461,49 @@ def volleReue : Reue :=
 
 /-- **Satz (Abs 1):** Freiwillig vor der Verwendung und mit beseitigter Gefahr ist die Strafe aufgehoben; wurde das Zahlungsmittel schon verwendet oder ist die Gefahr nicht beseitigt, nicht. -/
 theorem reue_abs1 :
-    aufhebung volleReue = .aufgehoben ∧
-    aufhebung { volleReue with schonVerwendet := true } = .nichtGegeben ∧
-    aufhebung { volleReue with gefahrBeseitigt := false } = .nichtGegeben := by
+    aufhebung .herstellenFalsches .p241d volleReue = .aufgehoben ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with schonVerwendet := true } = .nichtGegeben ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false } = .nichtGegeben := by
   decide
 
 /-- **Satz (Abs 2):** Bestand die Gefahr nicht oder wurde sie ohne Zutun beseitigt, genügt das freiwillige und ernstliche Bemühen; ohne Bemühen oder ohne Freiwilligkeit nicht. -/
 theorem reue_abs2 :
-    aufhebung { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .ja } = .aufgehoben ∧
-    aufhebung { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .nein } = .nichtGegeben ∧
-    aufhebung { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .offen } = .offen ∧
-    aufhebung { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .ja, freiwillig := .nein } = .nichtGegeben ∧
-    aufhebung { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := false, ernstlichBemueht := .ja } = .nichtGegeben := by
+    aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .ja } = .aufgehoben ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .nein } = .nichtGegeben ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .offen } = .offen ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := true, ernstlichBemueht := .ja, freiwillig := .nein } = .nichtGegeben ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false, gefahrBestandNichtOderOhneZutun := false, ernstlichBemueht := .ja } = .nichtGegeben := by
   decide
 
 /-- **Satz (Freiwilligkeit):** Ist die Freiwilligkeit offen, ist die Aufhebung offen; ist sie verneint, ist nichts aufgehoben. -/
 theorem reue_freiwilligkeit :
-    aufhebung { volleReue with freiwillig := .offen } = .offen ∧
-    aufhebung { volleReue with freiwillig := .nein } = .nichtGegeben := by
+    aufhebung .herstellenFalsches .p241d { volleReue with freiwillig := .offen } = .offen ∧
+    aufhebung .herstellenFalsches .p241d { volleReue with freiwillig := .nein } = .nichtGegeben := by
   decide
 
 /-- **Beispiel:** Die Tätige Reue hebt eine erfüllte Fälschung auf; ohne Beseitigung der Gefahr bleibt der Rahmen; ist die Reue offen, bleibt das Ergebnis offen. -/
 theorem reue_wirkt_auf_tatbestand :
-    (beurteile vollerSachverhalt).mitAufhebung (aufhebung volleReue) = .strafaufgehoben ∧
-    (beurteile vollerSachverhalt).mitAufhebung (aufhebung { volleReue with gefahrBeseitigt := false }) = .strafbar 0 36 none ∧
-    (beurteile vollerSachverhalt).mitAufhebung (aufhebung { volleReue with freiwillig := .offen }) = .offen ∧
-    (beurteile { vollerSachverhalt with vorsatz := .nein }).mitAufhebung (aufhebung volleReue) = .keinTatbestand := by
+    (beurteile vollerSachverhalt).mitAufhebung (aufhebung .herstellenFalsches .p241d volleReue) = .strafaufgehoben ∧
+    (beurteile vollerSachverhalt).mitAufhebung (aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false }) = .strafbar 0 36 none ∧
+    (beurteile vollerSachverhalt).mitAufhebung (aufhebung .herstellenFalsches .p241d { volleReue with freiwillig := .offen }) = .offen ∧
+    (beurteile { vollerSachverhalt with vorsatz := .nein }).mitAufhebung (aufhebung .herstellenFalsches .p241d volleReue) = .keinTatbestand ∧
+    (beurteile { vollerSachverhalt with vorsatz := .offen }).mitAufhebung (aufhebung .herstellenFalsches .p241d volleReue) = .strafaufgehoben ∧
+    (beurteile { vollerSachverhalt with vorsatz := .offen }).mitAufhebung (aufhebung .herstellenFalsches .p241d { volleReue with gefahrBeseitigt := false }) = .offen := by
+  decide
+
+/-- **Satz (Bindung an die Tat):** Jede Regelung der Tätigen Reue wirkt nur für ihre Taten: § 241d für §§ 241a bis 241c, § 241g für §§ 241e und 241f, § 241h Abs 3 für § 241h; für andere Taten gibt es keinen
+    Aufhebungsgrund (das heißt nicht: strafbar). -/
+theorem reue_gebunden_an_tat :
+    aufhebung .herstellenFalsches .p241d volleReue = .aufgehoben ∧
+    aufhebung .vorbereitungMittelWerkzeug .p241d volleReue = .aufgehoben ∧
+    aufhebung .herstellenFalsches .p241g volleReue = .nichtGegeben ∧
+    aufhebung .herstellenFalsches .p241h volleReue = .nichtGegeben ∧
+    aufhebung .verschaffenNichtAlleinVerfuegbares .p241g volleReue = .aufgehoben ∧
+    aufhebung .annahmeWeitergabeBesitzEntfremdetes .p241g volleReue = .aufgehoben ∧
+    aufhebung .verschaffenNichtAlleinVerfuegbares .p241d volleReue = .nichtGegeben ∧
+    aufhebung .ausspaehenVonDaten .p241h volleReue = .aufgehoben ∧
+    aufhebung .ausspaehenVonDaten .p241d volleReue = .nichtGegeben ∧
+    aufhebung .ausspaehenVonDaten .p241g volleReue = .nichtGegeben := by
   decide
 
 /-- Befund: Die Zahlen der Qualifikationsstufen: Herstellen und Verfälschen (§ 241a) gewerbsmäßig oder als Mitglied einer kriminellen Vereinigung sechs Monate bis fünf Jahre, sonst bis zu drei Jahre; bei beiden Voraussetzungen gleich. -/

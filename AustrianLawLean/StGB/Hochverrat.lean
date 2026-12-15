@@ -307,7 +307,8 @@ def aufhebung245 (l : Lesart) (r : Reue) : Strafaufhebung :=
   | nein => .nichtGegeben
   | offen => .offen
 
-/-- Wendet die Strafaufhebung auf einen erfüllten Tatbestand an; alles andere bleibt, wie es ist. -/
+/-- Wendet die Strafaufhebung an. Beim erfüllten Tatbestand gilt sie wie festgestellt. Ist der Tatbestand offen und steht die Aufhebung fest, ist der Täter nach dieser Bestimmung so oder so
+    nicht zu bestrafen: `strafaufgehoben` (feststehend schlägt offen); fehlender Tatbestand bleibt fehlender Tatbestand. -/
 def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
   match e with
   | .strafbar v b =>
@@ -315,7 +316,24 @@ def Ergebnis.mitAufhebung (e : Ergebnis) (a : Strafaufhebung) : Ergebnis :=
     | .aufgehoben => .strafaufgehoben
     | .nichtGegeben => .strafbar v b
     | .offen => .offen
+  | .offen =>
+    match a with
+    | .aufgehoben => .strafaufgehoben
+    | _ => .offen
   | e => e
+
+/-- Die Tat, auf die sich die Tätige Reue bezieht: das Unternehmen (§ 242, Reue nach § 243) oder die Vorbereitung (§ 244, Reue nach § 245). -/
+inductive Tat where
+  /-- Das hochverräterische Unternehmen (§ 242). -/
+  | unternehmen (s : Sachverhalt)
+  /-- Die Vorbereitung eines Hochverrats (§ 244) mit dem Vorsatz. -/
+  | vorbereitung (v : Vorbereitung) (vorsatz : Wertung)
+
+/-- Die Prüfung der Tat mit der zu ihr gehörenden Tätigen Reue: § 243 beim Unternehmen, § 245 bei der Vorbereitung; die Reue einer Norm wirkt nicht auf die Tat der anderen. -/
+def beurteileMitReue (t : Tat) (l : Lesart) (r : Reue) : Ergebnis :=
+  match t with
+  | .unternehmen s => (beurteile242 s).mitAufhebung (aufhebung243 l r)
+  | .vorbereitung v w => (beurteile244 v w).mitAufhebung (aufhebung245 l r)
 
 /-- Eine Reue des Alleintäters (Beispiel). -/
 def alleinReue : Reue :=
@@ -368,6 +386,24 @@ theorem reue_wirkt_auf_tatbestand (l : Lesart) :
     (beurteile244 .verabredung ja).mitAufhebung (aufhebung245 l alleinReue) = .strafaufgehoben ∧
     (beurteile242 { vollerSachverhalt with vorsatz := .nein }).mitAufhebung (aufhebung243 l alleinReue) = .keinTatbestand := by
   cases l <;> decide
+
+/-- **Satz (Bindung der Reue an die Tat):** Das Abwenden des Erfolgs hebt beim Unternehmen (§ 243) auf, bei der Vorbereitung (§ 245) nicht; die Reue wird je Tat nach der richtigen Norm geprüft. -/
+theorem reue_gebunden_an_tat (l : Lesart) :
+    beurteileMitReue (.unternehmen vollerSachverhalt) l { alleinReue with aufgegeben := false, erfolgAbgewendet := true } = .strafaufgehoben ∧
+    beurteileMitReue (.vorbereitung .verabredung ja) l { alleinReue with aufgegeben := false, erfolgAbgewendet := true } = .strafbar 12 120 ∧
+    beurteileMitReue (.vorbereitung .verabredung ja) l alleinReue = .strafaufgehoben ∧
+    beurteileMitReue (.unternehmen { vollerSachverhalt with vorsatz := .offen }) l alleinReue = .strafaufgehoben ∧
+    beurteileMitReue (.unternehmen { vollerSachverhalt with vorsatz := .offen }) l { alleinReue with aufgegeben := false } = .offen ∧
+    beurteileMitReue (.vorbereitung .verabredung offen) l alleinReue = .strafaufgehoben ∧
+    beurteileMitReue (.unternehmen { vollerSachverhalt with vorsatz := .nein }) l alleinReue = .keinTatbestand := by
+  cases l <;> decide
+
+/-- **Satz (§ 242 Abs 2, RS0133005):** Bei der Gebietsabtrennung entfällt die Grundlegendheit; bei der Verfassungsänderung ist sie erforderlich. Hier zeigt die tatsächliche Lage die Wirkung. -/
+theorem abtrennung_beispiele :
+    beurteile242 { vollerSachverhalt with ziel := .gebietAbtrennen, grundlegend := .nein } = .strafbar 120 240 ∧
+    beurteile242 { vollerSachverhalt with ziel := .gebietAbtrennen, grundlegend := .offen } = .strafbar 120 240 ∧
+    beurteile242 { vollerSachverhalt with ziel := .verfassungAendern, grundlegend := .nein } = .keinTatbestand := by
+  decide
 
 /-- Befund (§ 17): Hochverrat (zehn bis zwanzig Jahre) und Vorbereitung (einem bis zehn Jahre) sind Verbrechen. -/
 theorem verbrechen_vergehen :

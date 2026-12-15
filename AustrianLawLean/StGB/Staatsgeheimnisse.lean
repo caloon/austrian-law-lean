@@ -33,6 +33,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 **Wortlautfragen:**
 * **„verfassungsgefährdende Tatsachen“ und der Irrtum (§ 252 Abs 2 Satz 3):** „Die irrtümliche Annahme verfassungsgefährdender Tatsachen befreit den Täter nicht von Strafe.“ Der Wortlaut sagt nicht, ob damit der Irrtum des Täters, der Verfassungsgefährdung annimmt (und deshalb meint, nur mit Nachteilsabsicht strafbar zu sein), gemeint ist. Das Modell liest die Regel so, dass die Sonderregel des Satzes 2 nur bei tatsächlich verfassungsgefährdenden Tatsachen gilt und die bloße Annahme des Täters ohne Wirkung bleibt (`irrtum_ohne_wirkung`). Rechtsprechung dazu wurde nicht gelesen.
 * **Preisgabe nach § 253 (Umstände, unter denen das Geheimnis bekannt oder zugänglich werden kann):** Wie wahrscheinlich das sein muss, sagt der Wortlaut nicht; das Modell führt das als Wertung des Aufrufers.
+* **„in verfassungswidriger Weise“ (§ 252 Abs 3):** Der Wortlaut nennt die Weise nach der Aufzählung der Bestrebungen; ob sie für alle vier Fälle gilt (auch für das wiederholte Verstoßen gegen ein Recht), sagt er nicht. Das Modell wendet sie auf alle vier an (Lesart, Annahme; `abs3_beispiele`); die Rechtsprechung dazu wurde nicht gelesen.
 * **Beginn des Staatsgeheimnisses:** § 255 nennt Tatsachen, Gegenstände oder Erkenntnisse „insbesondere“ Schriften, Zeichnungen, Modelle und Formeln und Nachrichten darüber; das Modell prüft nicht die Art des Gegenstands, sondern nur die beiden Merkmale (begrenzter Personenkreis, Geheimhaltungsnotwendigkeit).
 
 ## Befunde
@@ -47,7 +48,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 **Annahmen:**
 * Strafrahmen in ganzen Monaten; „bis zu“ ohne Untergrenze heißt Untergrenze 0 (§ 18 Abs 2 nicht modelliert).
-* Vorsatz (§ 7 Abs 1) als Wertung; bei § 253 das Wissen, dass es ein Staatsgeheimnis ist; bei § 254 zusätzlich der Vorsatz, es weiterzugeben und dadurch die Gefahr eines schweren Nachteils herbeizuführen (Konstruktor Tat.ausspaehung).
+* Vorsatz (§ 7 Abs 1) als Wertung; bei § 253 das Wissen, dass es ein Staatsgeheimnis ist; bei § 254 zusätzlich je eine Wertung für den Vorsatz, es weiterzugeben, und für den Vorsatz, dadurch die Gefahr eines schweren Nachteils herbeizuführen (Konstruktor Tat.ausspaehung).
 * Fremde Macht oder über- oder zwischenstaatliche Einrichtung ist ein Empfänger (Empfaenger.fremdeMachtOderEinrichtung); die Öffentlichkeit ein anderer.
 
 ## Nicht modelliert
@@ -113,8 +114,8 @@ inductive Bestrebung where
 /-- @key p252/abs3
     Verfassungsgefährdende Tatsachen sind solche, die Bestrebungen offenbaren, in verfassungswidriger Weise den Aufbau zu beseitigen, die Neutralität aufzuheben oder ein Recht abzuschaffen oder einzuschränken
     oder wiederholt dagegen zu verstoßen. Die verfassungswidrige Weise gilt für alle Fälle. -/
-def verfassungsgefaehrdend (b : Bestrebung) (verfassungswidrigeWeise : Bool) : Bool :=
-  verfassungswidrigeWeise && decide (b ≠ .keine)
+def verfassungsgefaehrdend (b : Bestrebung) (verfassungswidrigeWeise : Wertung) : Wertung :=
+  und verfassungswidrigeWeise (ofBool (decide (b ≠ .keine)))
 
 /-- Der Empfänger. -/
 inductive Empfaenger where
@@ -128,11 +129,11 @@ inductive Empfaenger where
 inductive Tat where
   /-- Verrat: ein Staatsgeheimnis dem Empfänger bekannt oder zugänglich machen (§ 252). -/
   | verrat (empfaenger : Empfaenger)
-  /-- Preisgabe durch einen zur Geheimhaltung rechtlich im Besonderen Verpflichteten, der die Verpflichtung verletzt (§ 253); `besondereVerpflichtung`: besteht eine solche Verpflichtung; `umstaende`: Wertung,
+  /-- Preisgabe durch einen zur Geheimhaltung rechtlich im Besonderen Verpflichteten, der die Verpflichtung verletzt (§ 253); `besondereVerpflichtung`: besteht eine solche Verpflichtung (Wertung, Rechtsfrage); `umstaende`: Wertung,
       ob die Umstände so sind, dass das Geheimnis einer fremden Macht, einer Einrichtung oder der Öffentlichkeit bekannt oder zugänglich werden kann. -/
-  | preisgabe (besondereVerpflichtung : Bool) (umstaende : Wertung)
-  /-- Ausspähung: das Staatsgeheimnis zurückhalten oder sich verschaffen; die Wertung sagt, ob der Vorsatz besteht, es weiterzugeben und dadurch die Gefahr eines schweren Nachteils herbeizuführen (§ 254). -/
-  | ausspaehung (vorsatzWeitergabeUndGefahr : Wertung)
+  | preisgabe (besondereVerpflichtung : Wertung) (umstaende : Wertung)
+  /-- Ausspähung: das Staatsgeheimnis zurückhalten oder sich verschaffen (§ 254); `vorsatzWeitergabe`: der Vorsatz, es weiterzugeben; `vorsatzGefahr`: der Vorsatz, dadurch die Gefahr eines schweren Nachteils herbeizuführen. -/
+  | ausspaehung (vorsatzWeitergabe : Wertung) (vorsatzGefahr : Wertung)
   deriving DecidableEq, Repr
 
 /-- Der Sachverhalt. Wertungen haben die Voreinstellung `offen`. -/
@@ -144,7 +145,7 @@ structure Sachverhalt where
   /-- Wovon die offenbarte Tatsache handelt (Abs 3). -/
   bestrebung : Bestrebung
   /-- Die Bestrebung geht in verfassungswidriger Weise vor (Abs 3). -/
-  verfassungswidrigeWeise : Bool
+  verfassungswidrigeWeise : Wertung := .offen
   /-- Der Täter handelt in der Absicht, der Republik Österreich einen Nachteil zuzufügen (Wertung). -/
   nachteilsabsicht : Wertung := .offen
   /-- Der Täter nimmt irrtümlich verfassungsgefährdende Tatsachen an. Ohne Wirkung (§ 252 Abs 2 Satz 3, `irrtum_ohne_wirkung`). -/
@@ -157,7 +158,7 @@ structure Sachverhalt where
 def absichtGefordert (s : Sachverhalt) : Wertung :=
   match s.tat with
   | .verrat .fremdeMachtOderEinrichtung => ja
-  | _ => if verfassungsgefaehrdend s.bestrebung s.verfassungswidrigeWeise then s.nachteilsabsicht else ja
+  | _ => oder (nicht (verfassungsgefaehrdend s.bestrebung s.verfassungswidrigeWeise)) s.nachteilsabsicht
 
 /-- Die Prüfung der §§ 252 bis 254.
 
@@ -165,53 +166,55 @@ def absichtGefordert (s : Sachverhalt) : Wertung :=
     @key p253/abs1, p253/abs2/satz1, p253/abs2/satz2
     @key p254/abs1, p254/abs2
 
-    Zuerst der feststehende Ausschluss (§ 253: keine besondere Verpflichtung), dann Staatsgeheimnis, Vorsatz, Umstände und die Nachteilsabsicht, wo sie verlangt ist, nach Kleene; `nein` schlägt `offen`. -/
+    Staatsgeheimnis, Vorsatz, besondere Verpflichtung und Umstände (§ 253), Vorsatz der Weitergabe und der Gefahr (§ 254) und die Nachteilsabsicht, wo sie verlangt ist, nach Kleene; `nein` schlägt `offen`. -/
 def beurteile (s : Sachverhalt) : Ergebnis :=
-  match s.tat with
-  | .preisgabe false _ => .keinTatbestand
-  | _ =>
-    let besonderes : Wertung :=
-      match s.tat with
-      | .verrat _ => ja
-      | .preisgabe _ u => u
-      | .ausspaehung w => w
-    match und (und (istStaatsgeheimnis s.geheimnis) s.vorsatz) (und besonderes (absichtGefordert s)) with
-    | nein => .keinTatbestand
-    | offen => .offen
-    | ja =>
-      match s.tat with
-      | .verrat .fremdeMachtOderEinrichtung => .strafbar 12 120
-      | .verrat .oeffentlichkeit => .strafbar 6 60
-      | .preisgabe _ _ => .strafbar 0 36
-      | .ausspaehung _ => .strafbar 6 60
+  let besonderes : Wertung :=
+    match s.tat with
+    | .verrat _ => ja
+    | .preisgabe v u => und v u
+    | .ausspaehung w g => und w g
+  match und (und (istStaatsgeheimnis s.geheimnis) s.vorsatz) (und besonderes (absichtGefordert s)) with
+  | nein => .keinTatbestand
+  | offen => .offen
+  | ja =>
+    match s.tat with
+    | .verrat .fremdeMachtOderEinrichtung => .strafbar 12 120
+    | .verrat .oeffentlichkeit => .strafbar 6 60
+    | .preisgabe _ _ => .strafbar 0 36
+    | .ausspaehung _ _ => .strafbar 6 60
 
 /-- Ein Sachverhalt, in dem alles feststeht (Beispiel): Verrat an eine fremde Macht, keine verfassungsgefährdende Tatsache. -/
 def vollerSachverhalt : Sachverhalt :=
   { tat := .verrat .fremdeMachtOderEinrichtung, geheimnis := { begrenzterPersonenkreis := true, geheimhaltungNoetig := .ja }, bestrebung := .keine,
-    verfassungswidrigeWeise := false, nachteilsabsicht := .nein, taeterNimmtVerfassungsgefaehrdendAn := false, vorsatz := .ja }
+    verfassungswidrigeWeise := .nein, nachteilsabsicht := .nein, taeterNimmtVerfassungsgefaehrdendAn := false, vorsatz := .ja }
 
 /-- Befund (§§ 252 bis 254): Die Rahmen; Verrat an die Öffentlichkeit, Preisgabe, Ausspähung. -/
 theorem p252_beispiele :
     beurteile vollerSachverhalt = .strafbar 12 120 ∧
     beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit } = .strafbar 6 60 ∧
-    beurteile { vollerSachverhalt with tat := .preisgabe true .ja } = .strafbar 0 36 ∧
-    beurteile { vollerSachverhalt with tat := .ausspaehung .ja } = .strafbar 6 60 ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .ja .ja } = .strafbar 0 36 ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .ja .ja } = .strafbar 6 60 ∧
     beurteile { vollerSachverhalt with vorsatz := .nein } = .keinTatbestand ∧
     beurteile { vollerSachverhalt with vorsatz := .offen } = .offen := by
   decide
 
 /-- Befund (§ 253): Ohne besondere Verpflichtung kein Tatbestand; bei verneinten oder offenen Umständen kein Tatbestand bzw. offen. -/
 theorem preisgabe_beispiele :
-    beurteile { vollerSachverhalt with tat := .preisgabe false .ja } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .preisgabe false .offen, vorsatz := .offen } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .preisgabe true .nein } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .preisgabe true .offen } = .offen := by
+    beurteile { vollerSachverhalt with tat := .preisgabe .nein .ja } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .nein .offen, vorsatz := .offen } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .ja .nein } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .ja .offen } = .offen ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .offen .ja } = .offen ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .offen .nein } = .keinTatbestand := by
   decide
 
 /-- Befund (§ 254): Der Vorsatz zur Weitergabe und Gefahr ist Voraussetzung; verneint: kein Tatbestand, offen: offen. -/
 theorem ausspaehung_beispiele :
-    beurteile { vollerSachverhalt with tat := .ausspaehung .nein } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .ausspaehung .offen } = .offen := by
+    beurteile { vollerSachverhalt with tat := .ausspaehung .nein .ja } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .offen .ja } = .offen ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .ja .nein } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .ja .offen } = .offen ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .offen .nein } = .keinTatbestand := by
   decide
 
 /-- Befund (§ 255): Ohne begrenzten Personenkreis oder ohne Geheimhaltungsnotwendigkeit kein Staatsgeheimnis und damit kein Tatbestand; bei offener Notwendigkeit offen. -/
@@ -224,27 +227,27 @@ theorem staatsgeheimnis_beide_merkmale :
 
 /-- Befund (Abs 3): Jede der vier Bestrebungen ist nur in verfassungswidriger Weise verfassungsgefährdend; ohne Bestrebung nie. -/
 theorem abs3_beispiele :
-    verfassungsgefaehrdend .aufbauBeseitigen true = true ∧
-    verfassungsgefaehrdend .neutralitaetAufheben true = true ∧
-    verfassungsgefaehrdend .rechtAbschaffenOderEinschraenken true = true ∧
-    verfassungsgefaehrdend .wiederholtVerstossen true = true ∧
-    verfassungsgefaehrdend .aufbauBeseitigen false = false ∧
-    verfassungsgefaehrdend .wiederholtVerstossen false = false ∧
-    verfassungsgefaehrdend .keine true = false := by
+    verfassungsgefaehrdend .aufbauBeseitigen .ja = .ja ∧
+    verfassungsgefaehrdend .neutralitaetAufheben .ja = .ja ∧
+    verfassungsgefaehrdend .rechtAbschaffenOderEinschraenken .ja = .ja ∧
+    verfassungsgefaehrdend .wiederholtVerstossen .ja = .ja ∧
+    verfassungsgefaehrdend .aufbauBeseitigen .nein = .nein ∧
+    verfassungsgefaehrdend .wiederholtVerstossen .nein = .nein ∧
+    verfassungsgefaehrdend .keine .ja = .nein := by
   decide
 
 /-- **Satz (§ 252 Abs 2 Satz 2, § 253 Abs 2, § 254 Abs 2):** Betrifft das Geheimnis verfassungsgefährdende Tatsachen, ist der Täter bei Weitergabe an die Öffentlichkeit, Preisgabe und Ausspähung nur strafbar,
     wenn er in der Absicht handelt, der Republik einen Nachteil zuzufügen; bei Verrat an eine fremde Macht (Abs 1) braucht er sie nicht. -/
 theorem nachteilsabsicht_bei_verfassungsgefaehrdend :
-    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := true, nachteilsabsicht := .nein } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := true, nachteilsabsicht := .ja } = .strafbar 6 60 ∧
-    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := true, nachteilsabsicht := .offen } = .offen ∧
-    beurteile { vollerSachverhalt with tat := .verrat .fremdeMachtOderEinrichtung, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := true, nachteilsabsicht := .nein } = .strafbar 12 120 ∧
-    beurteile { vollerSachverhalt with tat := .preisgabe true .ja, bestrebung := .neutralitaetAufheben, verfassungswidrigeWeise := true, nachteilsabsicht := .nein } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .preisgabe true .ja, bestrebung := .neutralitaetAufheben, verfassungswidrigeWeise := true, nachteilsabsicht := .ja } = .strafbar 0 36 ∧
-    beurteile { vollerSachverhalt with tat := .ausspaehung .ja, bestrebung := .wiederholtVerstossen, verfassungswidrigeWeise := true, nachteilsabsicht := .nein } = .keinTatbestand ∧
-    beurteile { vollerSachverhalt with tat := .ausspaehung .ja, bestrebung := .wiederholtVerstossen, verfassungswidrigeWeise := true, nachteilsabsicht := .ja } = .strafbar 6 60 ∧
-    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := false, nachteilsabsicht := .nein } = .strafbar 6 60 := by
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .ja, nachteilsabsicht := .nein } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .ja, nachteilsabsicht := .ja } = .strafbar 6 60 ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .ja, nachteilsabsicht := .offen } = .offen ∧
+    beurteile { vollerSachverhalt with tat := .verrat .fremdeMachtOderEinrichtung, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .ja, nachteilsabsicht := .nein } = .strafbar 12 120 ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .ja .ja, bestrebung := .neutralitaetAufheben, verfassungswidrigeWeise := .ja, nachteilsabsicht := .nein } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .preisgabe .ja .ja, bestrebung := .neutralitaetAufheben, verfassungswidrigeWeise := .ja, nachteilsabsicht := .ja } = .strafbar 0 36 ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .ja .ja, bestrebung := .wiederholtVerstossen, verfassungswidrigeWeise := .ja, nachteilsabsicht := .nein } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .ausspaehung .ja .ja, bestrebung := .wiederholtVerstossen, verfassungswidrigeWeise := .ja, nachteilsabsicht := .ja } = .strafbar 6 60 ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .nein, nachteilsabsicht := .nein } = .strafbar 6 60 := by
   decide
 
 /-- **Satz (§ 252 Abs 2 Satz 3):** Die irrtümliche Annahme verfassungsgefährdender Tatsachen ändert das Ergebnis nicht; maßgebend ist, ob die Tatsache verfassungsgefährdend ist. -/
@@ -252,8 +255,9 @@ theorem irrtum_ohne_wirkung (s : Sachverhalt) (b : Bool) :
     beurteile { s with taeterNimmtVerfassungsgefaehrdendAn := b } = beurteile s := rfl
 
 /-- **Satz (Feststehend schlägt offen):** Fehlt die besondere Verpflichtung, ist das Ergebnis kein Tatbestand, auch wenn Geheimnis, Vorsatz und Umstände offen sind. -/
-theorem keine_verpflichtung_kein_tatbestand (s : Sachverhalt) (u : Wertung) (h : s.tat = .preisgabe false u) : beurteile s = .keinTatbestand := by
-  simp [beurteile, h]
+theorem keine_verpflichtung_kein_tatbestand (s : Sachverhalt) (u : Wertung) (h : s.tat = .preisgabe .nein u) : beurteile s = .keinTatbestand := by
+  unfold beurteile
+  cases (istStaatsgeheimnis s.geheimnis) <;> cases s.vorsatz <;> cases (absichtGefordert s) <;> simp [h, und]
 
 /-- **Satz:** Ein strafbares Ergebnis gibt es nur bei feststehendem Vorsatz. -/
 theorem ohne_vorsatz_kein_tatbestand (s : Sachverhalt) (h : s.vorsatz = .nein) : beurteile s = .keinTatbestand := by
@@ -261,14 +265,27 @@ theorem ohne_vorsatz_kein_tatbestand (s : Sachverhalt) (h : s.vorsatz = .nein) :
   cases s.tat with
   | preisgabe b u => cases b <;> cases u <;> cases (istStaatsgeheimnis s.geheimnis) <;> cases (absichtGefordert s) <;> simp [h, und]
   | verrat e => cases (istStaatsgeheimnis s.geheimnis) <;> cases (absichtGefordert s) <;> simp [h, und]
-  | ausspaehung w => cases w <;> cases (istStaatsgeheimnis s.geheimnis) <;> cases (absichtGefordert s) <;> simp [h, und]
+  | ausspaehung w g => cases w <;> cases g <;> cases (istStaatsgeheimnis s.geheimnis) <;> cases (absichtGefordert s) <;> simp [h, und]
+
+/-- Befund (§ 252 Abs 2 Satz 3, positives Beispiel): Nimmt der Täter irrig verfassungsgefährdende Tatsachen an, die Tatsache ist es aber nicht, und handelt er ohne Nachteilsabsicht, ist er nach
+    Abs 2 Satz 1 strafbar; die Annahme ändert daran nichts. Ist die Tatsache tatsächlich verfassungsgefährdend, entscheidet die Nachteilsabsicht. Ist die verfassungswidrige Weise offen, ist das
+    Ergebnis ohne Nachteilsabsicht offen. -/
+theorem irrtum_beispiele :
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, taeterNimmtVerfassungsgefaehrdendAn := true } = .strafbar 6 60 ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, taeterNimmtVerfassungsgefaehrdendAn := true, bestrebung := .keine, verfassungswidrigeWeise := .ja } = .strafbar 6 60 ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, taeterNimmtVerfassungsgefaehrdendAn := true, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .ja } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, taeterNimmtVerfassungsgefaehrdendAn := false, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .ja } = .keinTatbestand ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .offen } = .offen ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .offen, nachteilsabsicht := .ja } = .strafbar 6 60 ∧
+    beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit, bestrebung := .aufbauBeseitigen, verfassungswidrigeWeise := .offen, vorsatz := .nein } = .keinTatbestand := by
+  decide
 
 /-- Befund (§ 17): Verrat (§ 252) und Ausspähung (§ 254) sind Verbrechen, die Preisgabe (§ 253, bis zu drei Jahren) ein Vergehen. -/
 theorem verbrechen_vergehen :
     (beurteile vollerSachverhalt).deliktsart = some .verbrechen ∧
     (beurteile { vollerSachverhalt with tat := .verrat .oeffentlichkeit }).deliktsart = some .verbrechen ∧
-    (beurteile { vollerSachverhalt with tat := .preisgabe true .ja }).deliktsart = some .vergehen ∧
-    (beurteile { vollerSachverhalt with tat := .ausspaehung .ja }).deliktsart = some .verbrechen ∧
+    (beurteile { vollerSachverhalt with tat := .preisgabe .ja .ja }).deliktsart = some .vergehen ∧
+    (beurteile { vollerSachverhalt with tat := .ausspaehung .ja .ja }).deliktsart = some .verbrechen ∧
     (beurteile { vollerSachverhalt with vorsatz := .nein }).deliktsart = none := by
   decide
 

@@ -34,8 +34,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 * **Strafrahmen (`p259_beispiele`, `p260_beispiele`):** § 259 bis zu zwei Jahre, bei Bezug auf § 18 MilStG sechs Monate bis fünf Jahre; § 260 sechs Monate bis fünf Jahre.
 * **Nichtsoldat (`soldat_kein_p259`):** Ein Soldat erfüllt § 259 nicht (nicht straflos; das Militärstrafgesetz gilt für ihn selbst).
-* **Subsidiarität (`subsidiaer_beispiele`):** Ist die Tat nach einer anderen Bestimmung mit strengerer Strafe bedroht, ist das Ergebnis `subsidiaer`; ist das offen, ist das Ergebnis offen.
-* **Wissentlichkeit (`wissentlich_noetig`):** Die Gefährdung muss wissentlich herbeigeführt werden; sonst kein Tatbestand.
+* **Subsidiarität (`subsidiaer_beispiele`):** Ist die Tat nach einer anderen Bestimmung mit strengerer Strafe bedroht, ist das Ergebnis `subsidiaer`, auch bei offenem Tatbestand; ist das offen, ist das Ergebnis offen.
+* **Gefährdung und Wissentlichkeit (`wissentlich_noetig`):** Die Gefährdung muss eintreten und wissentlich herbeigeführt werden (zwei getrennte Wertungen); sonst kein Tatbestand.
 * **Verbrechen und Vergehen (`verbrechen_vergehen`):** § 259 Grundfall Vergehen, mit Bezug auf § 18 MilStG und § 260 Verbrechen (Höchststrafe fünf Jahre).
 
 **Annahmen:**
@@ -146,8 +146,10 @@ structure Wehrmittelsabotage where
   verpflichtungUebernommen : Bool
   /-- Er stellt nicht oder fehlerhaft her oder liefert nicht oder fehlerhaft. -/
   nichtOderFehlerhaft : Bool
-  /-- Die Landesverteidigung, die Schlagkraft des Bundesheeres oder der Zivilschutz wird gefährdet, und der Täter weiß das (Wertung). -/
-  gefaehrdungWissentlich : Wertung := .offen
+  /-- Die Landesverteidigung, die Schlagkraft des Bundesheeres oder eines Teiles davon oder der Schutz der Zivilbevölkerung wird gefährdet (Wertung). -/
+  gefaehrdung : Wertung := .offen
+  /-- Der Täter führt die Gefährdung wissentlich herbei (Wertung). -/
+  wissentlich : Wertung := .offen
   /-- Die Tat ist nach einer anderen Bestimmung mit strengerer Strafe bedroht (Wertung). -/
   strengereAndere : Wertung := .offen
   deriving Repr
@@ -156,22 +158,22 @@ structure Wehrmittelsabotage where
 
     @key p260/t1
 
-    Zuerst die feststehenden Ausschlüsse, dann die wissentliche Gefährdung, zuletzt die Subsidiarität. -/
+    Zuerst die feststehenden Ausschlüsse, dann Gefährdung und Wissentlichkeit nach Kleene. Ist die Tat nach einer anderen Bestimmung feststehend strenger bedroht, ist sie nach § 260 nicht zu bestrafen:
+    das gilt auch bei offenem Tatbestand (feststehend schlägt offen); fehlt der Tatbestand feststehend, bleibt es kein Tatbestand. -/
 def beurteile260 (s : Wehrmittelsabotage) : Ergebnis :=
   if s.dientLandesverteidigung && s.verpflichtungUebernommen && s.nichtOderFehlerhaft then
-    match s.gefaehrdungWissentlich with
+    match und s.gefaehrdung s.wissentlich with
     | Wertung.nein => .keinTatbestand
-    | Wertung.offen => .offen
-    | Wertung.ja =>
+    | t =>
       match s.strengereAndere with
       | Wertung.ja => .subsidiaer
-      | Wertung.nein => .strafbar 6 60
+      | Wertung.nein => if t = Wertung.ja then .strafbar 6 60 else .offen
       | Wertung.offen => .offen
   else .keinTatbestand
 
 /-- Ein Sachverhalt, in dem alles feststeht. -/
 def ws : Wehrmittelsabotage :=
-  { dientLandesverteidigung := true, verpflichtungUebernommen := true, nichtOderFehlerhaft := true, gefaehrdungWissentlich := .ja, strengereAndere := .nein }
+  { dientLandesverteidigung := true, verpflichtungUebernommen := true, nichtOderFehlerhaft := true, gefaehrdung := .ja, wissentlich := .ja, strengereAndere := .nein }
 
 /-- Befund (§ 260): Rahmen und Ausschlüsse. -/
 theorem p260_beispiele :
@@ -179,33 +181,39 @@ theorem p260_beispiele :
     beurteile260 { ws with dientLandesverteidigung := false } = .keinTatbestand ∧
     beurteile260 { ws with verpflichtungUebernommen := false } = .keinTatbestand ∧
     beurteile260 { ws with nichtOderFehlerhaft := false } = .keinTatbestand ∧
-    beurteile260 { ws with dientLandesverteidigung := false, gefaehrdungWissentlich := .offen } = .keinTatbestand := by
+    beurteile260 { ws with dientLandesverteidigung := false, wissentlich := .offen } = .keinTatbestand := by
   decide
 
-/-- Befund (§ 260): Die Gefährdung muss wissentlich herbeigeführt werden. -/
+/-- Befund (§ 260): Die Gefährdung muss eintreten und wissentlich herbeigeführt werden; beides getrennt. -/
 theorem wissentlich_noetig :
-    beurteile260 { ws with gefaehrdungWissentlich := .nein } = .keinTatbestand ∧
-    beurteile260 { ws with gefaehrdungWissentlich := .offen } = .offen ∧
-    beurteile260 { ws with gefaehrdungWissentlich := .nein, strengereAndere := .ja } = .keinTatbestand := by
+    beurteile260 { ws with wissentlich := .nein } = .keinTatbestand ∧
+    beurteile260 { ws with wissentlich := .offen } = .offen ∧
+    beurteile260 { ws with gefaehrdung := .nein } = .keinTatbestand ∧
+    beurteile260 { ws with gefaehrdung := .offen } = .offen ∧
+    beurteile260 { ws with wissentlich := .nein, strengereAndere := .ja } = .keinTatbestand ∧
+    beurteile260 { ws with gefaehrdung := .nein, strengereAndere := .ja } = .keinTatbestand := by
   decide
 
-/-- Befund (§ 260): Subsidiarität gegenüber einer Bestimmung mit strengerer Strafe. -/
+/-- Befund (§ 260): Subsidiarität gegenüber einer Bestimmung mit strengerer Strafe; sie geht einem offenen Tatbestand vor. -/
 theorem subsidiaer_beispiele :
     beurteile260 { ws with strengereAndere := .ja } = .subsidiaer ∧
-    beurteile260 { ws with strengereAndere := .offen } = .offen := by
+    beurteile260 { ws with strengereAndere := .offen } = .offen ∧
+    beurteile260 { ws with strengereAndere := .ja, wissentlich := .offen } = .subsidiaer ∧
+    beurteile260 { ws with strengereAndere := .ja, gefaehrdung := .offen } = .subsidiaer ∧
+    beurteile260 { ws with strengereAndere := .nein, wissentlich := .offen } = .offen := by
   decide
 
 /-- **Satz:** Ohne Vorsatz oder wissentliche Gefährdung gibt es kein strafbares Ergebnis. -/
 theorem ohne_vorsatz_nicht_strafbar :
     (∀ s : Beitrag, s.vorsatz = .nein → beurteile259 s = .keinTatbestand) ∧
-    (∀ s : Wehrmittelsabotage, s.gefaehrdungWissentlich = .nein → beurteile260 s = .keinTatbestand) := by
+    (∀ s : Wehrmittelsabotage, s.wissentlich = .nein → beurteile260 s = .keinTatbestand) := by
   refine ⟨?_, ?_⟩
   · intro s h
     unfold beurteile259
     cases s.bezug <;> simp [h]
   · intro s h
     unfold beurteile260
-    simp [h]
+    cases s.gefaehrdung <;> simp [h, und]
 
 /-- Befund (§ 17): § 259 im Grundfall ein Vergehen, mit Bezug auf § 18 MilStG ein Verbrechen; § 260 ein Verbrechen. -/
 theorem verbrechen_vergehen :
