@@ -24,6 +24,7 @@ const seiten = defineCollection({
         spalten: z.array(z.object({ titel: z.string(), filter: z.string().nullable() })),
         zeilen: z.array(z.object({ id: z.string().optional(), wahl: z.string().optional(), zellen: z.array(z.string()) })),
       }) }),
+      z.object({ karten: z.object({ eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
     ])).optional(),
   }).refine((s) => (s.art === 'text') === ((s.body === undefined) !== (s.teile === undefined)),
             'body oder teile genau bei Seiten der Art „text“'),

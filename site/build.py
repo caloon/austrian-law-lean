@@ -1071,6 +1071,19 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
+# Während des zweiten Durchgangs einer Seite für Astro (`--daten`) sammelt diese Liste die Einschübe: Erzeuger von Tabellen und
+# Karten schreiben dann eine Marke statt HTML (`einschub`), `einschub_teile` setzt die Seite daraus zusammen.
+EINSCHUEBE: list[dict] | None = None
+
+
+def einschub(daten: dict, html_alt: str) -> str:
+    """Im zweiten Durchgang für Astro eine Marke statt `html_alt` und `daten` (`{"tabelle": …}` oder `{"karten": …}`) gemerkt."""
+    if EINSCHUEBE is None:
+        return html_alt
+    EINSCHUEBE.append(daten)
+    return f'\n<div data-einschub="{len(EINSCHUEBE) - 1}"></div>\n'
+
+
 def uebersicht_karten_html(eintraege: list[dict]) -> str:
     karten = [
         f'<a href="{html.escape(e["rel_url"])}">'
@@ -1078,7 +1091,9 @@ def uebersicht_karten_html(eintraege: list[dict]) -> str:
         f'<span>{html.escape(e["kurz"])}</span></a>'
         for e in eintraege
     ]
-    return f'<div class="entry">{"".join(karten)}</div>'
+    daten = {"karten": {"eintraege": [{"href": e["rel_url"], "titel": e.get("karte_titel", e["titel"]), "kurz": e["kurz"]}
+                                      for e in eintraege]}}
+    return einschub(daten, f'<div class="entry">{"".join(karten)}</div>')
 
 
 def kursiv(text: str) -> str:
@@ -1745,12 +1760,14 @@ EINSCHUB_MARKE = re.compile(r'<div data-einschub="(\d+)"></div>')
 
 def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite: str) -> list[dict]:
     """Eine Textseite mit Einschüben für Astro: der Text (Markdown mit Marken `<div data-einschub="N"></div>` statt der
-    Tabellen) in HTML-Teilen, dazwischen je Einschub die Tabelle als Daten für `Tabelle.astro`."""
+    Tabellen und Karten) in HTML-Teilen, dazwischen je Einschub die Daten für `Tabelle.astro` oder `Karten.astro`."""
     _, body = md_zu_html(md, toc=toc, basis=basis, seite=seite)
     teile, pos = [], 0
     for m in EINSCHUB_MARKE.finditer(body):
-        t = einschuebe[int(m.group(1))]
-        teile += [{"html": body[pos:m.start()]}, {"tabelle": {**t, "zeilen": zeilen_aufloesen(t["zeilen"], basis, seite)}}]
+        e = einschuebe[int(m.group(1))]
+        if "tabelle" in e:
+            e = {"tabelle": {**e["tabelle"], "zeilen": zeilen_aufloesen(e["tabelle"]["zeilen"], basis, seite)}}
+        teile += [{"html": body[pos:m.start()]}, e]
         pos = m.end()
     if len(teile) != 2 * len(einschuebe):
         raise SystemExit(f"FEHLER (Daten für Astro): {seite}: {len(teile) // 2} von {len(einschuebe)} Einschüben im HTML gefunden")
@@ -1908,7 +1925,7 @@ def main() -> None:
         p.error("AUSGABE erforderlich (außer mit --check-only)")
     if a.daten is not None and a.check_only:
         p.error("--daten geht nicht mit --check-only")
-    global API, API_AUSNAHMEN, CHECK_ONLY
+    global API, API_AUSNAHMEN, CHECK_ONLY, EINSCHUEBE
     CHECK_ONLY = a.check_only
     if a.api_index is not None:
         API = ApiIndex(a.api_index, a.api_docs)
@@ -1975,13 +1992,23 @@ def main() -> None:
     if a.daten is not None:
         DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
 
-    for quelle, ausgabe in SEITEN:
-        text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
-        text = text.replace("<!-- INHALT -->", inhalt_text)
-        text = text.replace("<!-- PRUEFUNGEN -->", themen_karten_md(pruefungen, ("Prüfung", "Prüfungen")))
-        text = text.replace("<!-- FRAGEN -->", themen_karten_md(fragen, ("Fragenseite", "Fragenseiten")))
-        text = text.replace("<!-- FAELLE -->", themen_karten_md(faelle, ("Fall", "Fälle")))
-        text = text.replace("<!-- PRAXISFAELLE -->", themen_karten_md(praxisfaelle, ("Praxisfall", "Praxisfälle")))
+    def seite_text(quelle: str) -> str:
+        """Der Markdown-Text einer Hauptseite mit allen Platzhaltern gefüllt. Im zweiten Durchgang für Astro (`EINSCHUEBE`)
+        werden Übersichten mit Karten neu erzeugt, damit sie Marken statt HTML setzen."""
+        zweiter = EINSCHUEBE is not None
+        if quelle == "site/befunde.md":
+            text = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))[0] if zweiter else befunde_text
+        else:
+            text = (ROOT / quelle).read_text(encoding="utf-8")
+        # Übersichten nur erzeugen, wo ihr Platzhalter steht (im zweiten Durchgang setzt jede erzeugte Übersicht Einschübe)
+        if "<!-- INHALT -->" in text:
+            text = text.replace("<!-- INHALT -->", inhalt_seiten()[0] if zweiter else inhalt_text)
+        for marke, liste, einheit in (("PRUEFUNGEN", pruefungen, ("Prüfung", "Prüfungen")),
+                                      ("FRAGEN", fragen, ("Fragenseite", "Fragenseiten")),
+                                      ("FAELLE", faelle, ("Fall", "Fälle")),
+                                      ("PRAXISFAELLE", praxisfaelle, ("Praxisfall", "Praxisfälle"))):
+            if f"<!-- {marke} -->" in text:
+                text = text.replace(f"<!-- {marke} -->", themen_karten_md(liste, einheit))
         if "<!-- DOT:" in text or "<!-- LEAN:" in text:
             text = dot_platzhalter(text)
         text = text.replace("<!-- GESETZE_KARTEN -->", gesetze_karten).replace("<!-- GESETZE_TABELLE -->", gesetze_tabelle)
@@ -2006,18 +2033,35 @@ def main() -> None:
                 )
             except ValueError as exc:
                 raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
-        titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)
+        return text
+
+    def nach_md(body: str) -> str:
+        """Platzhalter, die erst im HTML ersetzt werden (Startseite, Karte)."""
+        body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
+        if "<!-- ABSTIMMUNG -->" in body:  # Beispiele der Startseite; der Code kommt aus den Lean-Dateien
+            beispiel = (ROOT / "site" / "abstimmung.html").read_text(encoding="utf-8")
+            beispiel = re.sub(r"<!-- LEAN (\S+) -->",
+                              lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
+            body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
+        if "<!-- UMFANG_KARTE -->" in body:
+            body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
+        return body
+
+    for quelle, ausgabe in SEITEN:
+        text = seite_text(quelle)
+        toc = ausgabe in MIT_INHALTSVERZEICHNIS
+        titel, body = md_zu_html(text, toc=toc, seite=ausgabe)
         if not CHECK_ONLY:
             assert aus is not None
-            body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
-            if "<!-- ABSTIMMUNG -->" in body:  # Beispiele der Startseite; der Code kommt aus den Lean-Dateien
-                beispiel = (ROOT / "site" / "abstimmung.html").read_text(encoding="utf-8")
-                beispiel = re.sub(r"<!-- LEAN (\S+) -->",
-                                  lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
-                body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
-            if "<!-- UMFANG_KARTE -->" in body:
-                body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
-            (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
+            (aus / ausgabe).write_text(seite(titel, nach_md(body), ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
+            if a.daten is not None:  # zweiter Durchgang: Übersichten als Einschübe aus Daten (konzepte/astro-umstieg.md)
+                EINSCHUEBE = []
+                text_einschub = seite_text(quelle)
+                einschuebe, EINSCHUEBE = EINSCHUEBE, None
+                if einschuebe:
+                    teile = einschub_teile(text_einschub, einschuebe, toc, "", ausgabe)
+                    DATEN_SEITEN[-1].pop("body")
+                    DATEN_SEITEN[-1]["teile"] = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
 
     # Eigene Unterseiten pro Fall und pro Prüfung
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),

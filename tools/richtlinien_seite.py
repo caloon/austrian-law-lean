@@ -338,8 +338,8 @@ def ersetze_richtlinien_platzhalter(
         g, eintraege = gruppen_map[gid], register.get(gid, [])
         if einschuebe is None or not eintraege:
             return gruppe_tabelle_html(g, eintraege, mit_unterseiten=mit_unterseiten)
-        einschuebe.append({"klasse": "richtlinien", "labels": True, "spalten": gruppe_tabelle_spalten(g),
-                           "zeilen": [{"zellen": z} for z in gruppe_tabelle_zellen(g, eintraege, mit_unterseiten=mit_unterseiten)]})
+        einschuebe.append({"tabelle": {"klasse": "richtlinien", "labels": True, "spalten": gruppe_tabelle_spalten(g),
+                           "zeilen": [{"zellen": z} for z in gruppe_tabelle_zellen(g, eintraege, mit_unterseiten=mit_unterseiten)]}})
         return f'\n<div data-einschub="{len(einschuebe) - 1}"></div>\n'
 
     return PLATZHALTER_RE.sub(_ersetze, text)
