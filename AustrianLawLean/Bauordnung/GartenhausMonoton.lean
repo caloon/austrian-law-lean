@@ -63,8 +63,8 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
   Schutzzone: `Lage.schutzzone = true` ergibt in einigen Ländern `none`, hier ist die Lage dieselbe).
 * Eine Änderung der Lage mit der Größe (etwa wenn ein größeres Häuschen den Nachbarabstand
   verändert): `Lage` ist in beiden Seiten des Satzes dieselbe.
-* Andere Vorhaben (Schwimmbecken, Carport, Einfriedung, Photovoltaik): Dieselbe Frage hat dort andere
-  Größen; nicht untersucht.
+* Andere Vorhaben: Schwimmbecken und Carport untersucht `Bauordnung.SchwimmbeckenCarportMonoton`; Einfriedung und
+  Photovoltaik (dort andere Größen ohne einheitliche Ordnung) sind nicht untersucht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
