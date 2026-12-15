@@ -426,3 +426,33 @@ table.gesetze td.ja { color: var(--accent); font-weight: 600; white-space: nowra
 table.gesetze td.nein { color: var(--muted); white-space: nowrap; }
 table.gesetze tr.gruppe th { background: var(--code-bg); font-size: 0.9rem; border-bottom: 1px solid var(--rule); }
 table.gesetze small { color: var(--muted); }
+
+/* Sortierbare Tabellen (site/seite.js, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
+table.sortierbar th { white-space: nowrap; }
+.sortierbar .ordnen { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.sortierbar .ordnen:hover { color: var(--accent); }
+.sortierbar .ordnen::after { content: "↕"; display: inline-block; width: 1em; margin-left: .2rem; text-align: center; color: var(--muted); opacity: .55; font-weight: 400; }
+.sortierbar th[aria-sort=ascending] .ordnen::after { content: "▲"; color: var(--accent); opacity: 1; font-size: .7em; }
+.sortierbar th[aria-sort=descending] .ordnen::after { content: "▼"; color: var(--accent); opacity: 1; font-size: .7em; }
+.trichter { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-left: .15rem; padding: 0; vertical-align: middle;
+  color: var(--muted); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.trichter:hover { color: var(--accent); background: var(--code-bg); }
+.trichter svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.trichter.aktiv { color: var(--accent); }
+.trichter.aktiv svg { fill: currentColor; }
+.filterfeld { position: absolute; inset: auto; margin: 0; width: max-content; min-width: 12rem; max-width: min(18rem, calc(100vw - 1rem)); max-height: 60vh;
+  overflow: auto; padding: .7rem .8rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
+  box-shadow: var(--schatten); font: .95rem/1.4 var(--sans); }
+.filterfeld fieldset { margin: 0; padding: 0; border: 0; }
+.filterfeld legend { padding: 0; margin-bottom: .3rem; font-weight: 650; }
+.filterfeld label { display: block; padding: .15rem 0; }
+.filterfeld small { color: var(--muted); }
+.filterfeld input[type=search], .filterfeld input[type=number] { display: block; width: 100%; margin-top: .2rem; padding: .3rem .5rem;
+  font: .95rem var(--sans); color: var(--fg); background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; }
+.filterfeld label:has(input[type=number]) { display: grid; grid-template-columns: 5.5rem 6.5rem auto; gap: .4rem; align-items: center; }
+.filterfeld input[type=number] { margin: 0; }
+.filterfeld p { margin: .5rem 0 0; }
+.filterfeld button, .tabellenstand button { padding: .15rem .6rem; font: .9rem var(--sans); color: var(--accent); background: var(--code-bg);
+  border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+.tabellenstand { margin: .5rem 0 -.5rem; color: var(--muted); }
+.tabellenstand button { margin-left: .6rem; }
