@@ -818,6 +818,8 @@ def md_tabelle_daten(md: str, klasse: str = "") -> dict:
     noch wie in den Quellen; `einschub_teile` löst sie zeilenweise auf wie im HTML der Seite). Ein Kopf mit Auszeichnung (Links)
     kommt zusätzlich als `html`."""
     body = markdown.Markdown(extensions=["tables"]).convert(md)
+    if re.search(r"<t[hd] [^>]*style=", body):  # Ausrichtung (`---:`) kennt Tabelle.astro nicht
+        raise SystemExit("FEHLER (Daten für Astro): Markdown-Tabelle mit ausgerichteten Spalten geht nicht als Einschub")
     koepfe_html = re.findall(r"<th(?: [^>]*)?>(.*?)</th>", body, re.S)
     koepfe = [html.unescape(re.sub(r"<[^>]+>", "", k)).strip() for k in koepfe_html]
     filter_ = SORTIERBARE_MD_TABELLEN.get(tuple(koepfe))

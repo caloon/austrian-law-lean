@@ -397,6 +397,7 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Komponenten:** `Tabelle.astro` kann jetzt auch schlicht (`sortierbar: false`) und mit Köpfen als HTML; `Karten.astro` nimmt eine
   `klasse` für die Karten (`entry-card`).
 * **Gleichstand:** 1728 von 1728 Seiten gleich.
-* **Bleibt als HTML aus Python** (Text, keine Tabellen oder Listen aus Daten): `<!-- EINSTIEG -->`, `<!-- KENNZAHLEN -->`,
-  `<!-- STAND -->`, `<!-- ABSTIMMUNG -->` (Lean-Code), `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`, `<!-- RICHTLINIEN_GRUPPEN -->`,
-  `<!-- DOT:… -->`, `<!-- LEAN:… -->`; `<!-- UMFANG_KARTE -->` zieht mit U4 um (Daten nachgeladen).
+* **Bleibt als HTML aus Python:** Text ohne Tabellen aus Daten (`<!-- EINSTIEG -->`, `<!-- KENNZAHLEN -->`, `<!-- STAND -->`,
+  `<!-- ABSTIMMUNG -->` mit Lean-Code, `<!-- RICHTLINIEN_GRUPPEN -->`, `<!-- DOT:… -->`, `<!-- LEAN:… -->`) und die Tabelle
+  `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->` der Leserseite `was-lean-beweist.html` (rechtsbündige Spalte, die `Tabelle.astro` noch nicht
+  kennt; Leserseiten haben keinen zweiten Durchgang). `<!-- UMFANG_KARTE -->` zieht mit U4 um (Daten nachgeladen).
