@@ -259,8 +259,14 @@ def ausschluss207a (s : Material) : Wertung :=
   let herstellenOderBesitzen := s.tat == .herstellen || s.tat == .besitzen
   let abs5z1 := und nichtGewerbsmaessig (und (ofBool (muendig && herstellenOderBesitzen && s.ziffer == .z3)) s.einwilligungEigenerGebrauch)
   let abs5z2 := und nichtGewerbsmaessig (und (ofBool (muendig && herstellenOderBesitzen && s.ziffer == .z4)) s.eigenerGebrauchOhneVerbreitung)
-  let abs6z1 := und nichtGewerbsmaessig (und (ofBool (muendig && (s.ziffer == .z3 || s.ziffer == .z4) && s.tat != .internetZugriff)) (und s.vonSichSelbst
-    (if s.tat == .zugaenglichMachen then s.nurEigenerGebrauchDerAnderen else ja)))
+  -- Abs 6 Z 1 nennt nur Herstellen, Besitzen und das Zugänglichmachen an andere zu deren eigenem Gebrauch; Sich-Verschaffen und Internetzugriff
+  -- nicht. Die Verbreitungsvorbereitung (Abs 2 erster Fall) fasst Herstellen (erfasst) mit Einführen, Befördern und Ausführen (nicht genannt) zusammen: offen.
+  let handlung6z1 : Wertung := match s.tat with
+    | .herstellen | .besitzen => ja
+    | .zugaenglichMachen => s.nurEigenerGebrauchDerAnderen
+    | .verbreitungsvorbereitung => offen
+    | .verschaffen | .internetZugriff => nein
+  let abs6z1 := und nichtGewerbsmaessig (und (ofBool (muendig && (s.ziffer == .z3 || s.ziffer == .z4))) (und s.vonSichSelbst handlung6z1))
   let abs6z2 := und (ofBool (s.dargestellt == .unmuendig && s.tat == .besitzen)) s.vonSichSelbst
   oder (oder abs5z1 abs5z2) (oder abs6z1 abs6z2)
 
@@ -308,7 +314,7 @@ theorem beispiele_207a :
     beurteile207a { voll207a with abs4Erfuellt := .offen } = .offen := by
   decide
 
-/-- Befund (§ 207a Abs 5 und 6): Die Ausschlüsse gelten nur bei mündigen Minderjährigen (Abs 5, Abs 6 Z 1) beziehungsweise für den Besitz der eigenen Abbildung (Abs 6 Z 2); nicht bei der Verbreitungsvorbereitung (Abs 5) und nicht beim Zugreifen im Internet (Abs 6). -/
+/-- Befund (§ 207a Abs 5 und 6): Die Ausschlüsse gelten nur bei mündigen Minderjährigen (Abs 5, Abs 6 Z 1) beziehungsweise für den Besitz der eigenen Abbildung (Abs 6 Z 2); nicht bei der Verbreitungsvorbereitung (Abs 5; bei Abs 6 Z 1 offen, weil sie Herstellen mit Einführen, Befördern und Ausführen zusammenfasst) und nicht beim Sich-Verschaffen und beim Zugreifen im Internet (Abs 6). -/
 theorem ausschluesse_207a :
     beurteile207a { voll207a with tat := .herstellen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .besitzen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .nichtZuBestrafen ∧
@@ -321,6 +327,8 @@ theorem ausschluesse_207a :
     beurteile207a { voll207a with tat := .zugaenglichMachen, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .strafbar ⟨6, 36⟩ ∧
     beurteile207a { voll207a with tat := .zugaenglichMachen, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja, nurEigenerGebrauchDerAnderen := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .internetZugriff, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .strafbar ⟨0, 24⟩ ∧
+    beurteile207a { voll207a with tat := .verschaffen, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .strafbar ⟨0, 24⟩ ∧
+    beurteile207a { voll207a with tat := .verbreitungsvorbereitung, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .offen ∧
     beurteile207a { voll207a with tat := .besitzen, dargestellt := .unmuendig, vonSichSelbst := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .herstellen, dargestellt := .unmuendig, vonSichSelbst := .ja } = .strafbar ⟨6, 36⟩ ∧
     beurteile207a { voll207a with tat := .besitzen, dargestellt := .unmuendig, vonSichSelbst := .offen } = .offen ∧
