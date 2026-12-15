@@ -294,8 +294,17 @@ import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
+import AustrianLawLean.AVG.Akteneinsicht
+import AustrianLawLean.AVG.Anbringen
+import AustrianLawLean.AVG.Befangenheit
 import AustrianLawLean.AVG.Bescheid
+import AustrianLawLean.AVG.Erledigung
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.AVG.Ladung
+import AustrianLawLean.AVG.Niederschrift
+import AustrianLawLean.AVG.Vertretung
+import AustrianLawLean.AVG.Zustaendigkeit
+import AustrianLawLean.AVG.Zustellung
 import AustrianLawLean.Faelle.Strafverfuegung
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.VStG.Strafverfahren

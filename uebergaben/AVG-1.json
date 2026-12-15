@@ -1,0 +1,458 @@
+{
+ "paket": "AVG-1",
+ "basis": "bc0bdee139ec",
+ "normen": [
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "1",
+   "dokumentnummer": "NOR12062987",
+   "hash": "sha256:b3886f1e5928be41cc0c877dbf67dd5428dcb52435ee023e523986da60c8c855",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "2",
+   "dokumentnummer": "NOR40148214",
+   "hash": "sha256:81e0e91ac6f8f024741d87bf3a27e98378776390c80c669a0ee1d501e2956026",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "3",
+   "dokumentnummer": "NOR40132473",
+   "hash": "sha256:f14750c328789712ecf98256429def6d090a5ab4bd70fb435125f60c11605401",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "4",
+   "dokumentnummer": "NOR12062990",
+   "hash": "sha256:ed5f6ff00b9f74eac40729308a86122467b1a18285a6bfeb799ebbb744a93815",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "5",
+   "dokumentnummer": "NOR12062991",
+   "hash": "sha256:3d5a51910330f067da3d946a786e8694dd4a9e2af3df72ba633a821b2cd789fd",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "6",
+   "dokumentnummer": "NOR12062992",
+   "hash": "sha256:6bee5a71118bc380cbc84549b824f612cffe6a1c8e8df887b3995082057736c4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "7",
+   "dokumentnummer": "NOR40205601",
+   "hash": "sha256:fa510601ba0533b6ce4b473d0b41ceffbab99f4e9f36c80d7c688eda5e70e164",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Befangenheit.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "9",
+   "dokumentnummer": "NOR12062995",
+   "hash": "sha256:41282edf7df7c8274c8eb1fbc9d7ec1e21c737f23a33660a0b95cbdf4c563362",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Vertretung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "10",
+   "dokumentnummer": "NOR40205602",
+   "hash": "sha256:87096c3790effb358083e81bc5b29fd8292b9429cc74be6ec20acea659c733be",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Vertretung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "11",
+   "dokumentnummer": "NOR40205603",
+   "hash": "sha256:f60d2722dd73d38239c45c76da96faeb7c8a80655ff3f77a04ebfc3e5f626b59",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Vertretung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "12",
+   "dokumentnummer": "NOR12062998",
+   "hash": "sha256:37ec62b7683c59a4558b6502af982a30e57a34e7aeb55a4051effc6369738056",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Vertretung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "13",
+   "dokumentnummer": "NOR40280794",
+   "hash": "sha256:13c142ffdefb4eb61dab8fcea44225fc087a3f21ddd1dd949e1d44993e9438f6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Anbringen.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "13a",
+   "dokumentnummer": "NOR40280795",
+   "hash": "sha256:79ace2124285378ac83576b537529823568843a58e1831cf351778057862fa0a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Anbringen.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "14",
+   "dokumentnummer": "NOR40280796",
+   "hash": "sha256:990ded5d1defbfb8c2a183a6f37b3647e29714a897f2fd3eb6638a735ab3fd65",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Niederschrift.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "15",
+   "dokumentnummer": "NOR12063002",
+   "hash": "sha256:3a8bdca5d1cef9f00f34edbaba5b47d0a6651ac0ed25497a26dc4e8fb71e7a95",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Niederschrift.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "16",
+   "dokumentnummer": "NOR40280797",
+   "hash": "sha256:8074dfa7db6e35aedaf580107a57688cbc8e2f0e4e6a4bb71b332c8376dbfcfc",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Niederschrift.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "17",
+   "dokumentnummer": "NOR40148215",
+   "hash": "sha256:69a6f541baf361302ac3bad75b6aa1792858ca180835e49272febfb87377daf4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Akteneinsicht.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "17a",
+   "dokumentnummer": "NOR12067229",
+   "hash": "sha256:792d4193f6bc9a98645f3faba44c1cf44482b41f5244b13947bda25afa322093",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Akteneinsicht.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "18",
+   "dokumentnummer": "NOR40280798",
+   "hash": "sha256:ca0467b7bd6826b64024f39d90c7f3272e18f524d1cc828683918260948f337e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Erledigung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "18a",
+   "dokumentnummer": "NOR40280804",
+   "hash": "sha256:44632736464566e78aab786db54a04501954a42ad7e2b76ffd4966a9a10a5634",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Erledigung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "19",
+   "dokumentnummer": "NOR40148216",
+   "hash": "sha256:58b336a2adb64ad56d325ac7644f4774a1a4753075a92243ff64ae6e958f5baa",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Ladung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "20",
+   "dokumentnummer": "NOR12066790",
+   "hash": "sha256:1803b5b5fbf1d4692ed8cd92871a778da48140c9eb1d87c18f2d4c9a3a0f8e80",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Ladung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "21",
+   "dokumentnummer": "NOR40254630",
+   "hash": "sha256:97130eb352ee99ba7751690513e82668f6756775044dd94b58ff4de1a7d44d33",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "22",
+   "dokumentnummer": "NOR12063009",
+   "hash": "sha256:0f3c1e794cad5ba4616355c2dce78c4714b573cbf1ce8934a743353449674954",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "23",
+   "dokumentnummer": "NOR12063010",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "24",
+   "dokumentnummer": "NOR12063011",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "25",
+   "dokumentnummer": "NOR12063012",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "26",
+   "dokumentnummer": "NOR12063013",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "27",
+   "dokumentnummer": "NOR12063014",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "28",
+   "dokumentnummer": "NOR12063015",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "29",
+   "dokumentnummer": "NOR12063016",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "30",
+   "dokumentnummer": "NOR12063017",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  },
+  {
+   "kurz": "AVG 1991",
+   "gesetzesnummer": "10005768",
+   "art": "§",
+   "nummer": "31",
+   "dokumentnummer": "NOR12063018",
+   "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/AVG/Zustellung.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/AVG/Akteneinsicht.lean",
+  "AustrianLawLean/AVG/Anbringen.lean",
+  "AustrianLawLean/AVG/Befangenheit.lean",
+  "AustrianLawLean/AVG/Erledigung.lean",
+  "AustrianLawLean/AVG/Ladung.lean",
+  "AustrianLawLean/AVG/Niederschrift.lean",
+  "AustrianLawLean/AVG/Vertretung.lean",
+  "AustrianLawLean/AVG/Zustaendigkeit.lean",
+  "AustrianLawLean/AVG/Zustellung.lean"
+ ],
+ "readme": [
+  "| [`AVG/Zustaendigkeit.lean`](AustrianLawLean/AVG/Zustaendigkeit.lean) | §§ 1 bis 6 AVG (sachliche und örtliche Zuständigkeit, mehrere Behörden, Notmaßnahmen, Streit, Unzuständigkeit) | `gefahr_schlaegt_leiter`, `notmassnahme_ohne_voraussetzung_nie_gedeckt`, `unzustaendig_nie_selbst`, `vereinbarung_aendert_nichts` |",
+  "| [`AVG/Befangenheit.lean`](AustrianLawLean/AVG/Befangenheit.lean) | § 7 AVG (Befangenheit von Verwaltungsorganen, Gefahr im Verzug) | `z1_genuegt`, `z4_braucht_beides`, `befangen_feststehend_schlaegt_offen`, `gefahr_unaufschiebbar_selbst` |",
+  "| [`AVG/Vertretung.lean`](AustrianLawLean/AVG/Vertretung.lean) | §§ 9 bis 12 AVG (Handlungsfähigkeit, Vertreter, Vollmacht, Rechtsbeistand, Kurator) | `vorschrift_geht_vor`, `erwachsenenvertretung_schliesst_aus`, `mangel_ist_verbesserung`, `bevollmaechtigter_aendert_nichts` |",
+  "| [`AVG/Anbringen.lean`](AustrianLawLean/AVG/Anbringen.lean) | §§ 13, 13a AVG (Anbringen, Mängel, Zurückziehung, Antragsänderung, Rechtsbelehrung), VwGH Ra 2024/22/0122 | `mangel_allein_nie_zurueckweisung`, `rechtzeitige_behebung_heilt`, `beginn_wortlaut_ungleich_rechtsprechung`, `zustaendigkeit_schlaegt_offen` |",
+  "| [`AVG/Niederschrift.lean`](AustrianLawLean/AVG/Niederschrift.lean) | §§ 14 bis 16 AVG (Niederschrift, Beweiskraft, Aktenvermerk) | `vollstaendig_gdw_keine_fehlt`, `loeschung_grenzfaelle`, `gegenbeweis_bei_voller_beweiskraft`, `niederschriftsPflicht_monoton` |",
+  "| [`AVG/Akteneinsicht.lean`](AustrianLawLean/AVG/Akteneinsicht.lean) | §§ 17, 17a AVG (Akteneinsicht, Ausnahmen, Blinde) | `einsicht_beispiele`, `kein_recht_schlaegt_offene_ausnahme`, `gleicher_umfang`, `ausnahme_feststehend_schlaegt_offen` |",
+  "| [`AVG/Erledigung.lean`](AustrianLawLean/AVG/Erledigung.lean) | §§ 18, 18a AVG (Genehmigung, Ausfertigung, vollständig automatisierte Erledigung) | `genehmigt_beispiele`, `hindernis_schlaegt_offene_eignung`, `genehmigung_nur_ohne_automatisierung`, `zulaessigkeit_monoton` |",
+  "| [`AVG/Ladung.lean`](AustrianLawLean/AVG/Ladung.lean) | §§ 19, 20 AVG (Ladung, Inhalt, Erscheinenspflicht, Zwangsmittel, Benachrichtigung) | `fehlend_satz1_gdw`, `ohne_androhung_oder_zustellung_nie`, `zwangsmittel_monoton`, `benachrichtigungErfuellt_beispiele` |",
+  "| [`AVG/Zustellung.lean`](AustrianLawLean/AVG/Zustellung.lean) | §§ 21 bis 31 AVG (Verweisung auf das ZustG, Zustellnachweis, eigene Hände) | `zustellart_beispiele`, `gesetzlich_schlaegt_offen`, `zustellart_monoton_besonders`, `zustellart_monoton_wichtig` |"
+ ]
+}
