@@ -1886,3 +1886,12 @@ import AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
 import AustrianLawLean.ABGB.ZuwachsNatuerlich
 import AustrianLawLean.ABGB.Verarbeitung
 import AustrianLawLean.ABGB.BauAufFremdem
+import AustrianLawLean.ABGB.LetzterWilleVoraussetzungen
+import AustrianLawLean.ABGB.LetzterWilleIrrtum
+import AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
+import AustrianLawLean.ABGB.ErsatzerbschaftRegeln
+import AustrianLawLean.ABGB.NacherbschaftVorerbe
+import AustrianLawLean.ABGB.NacherbschaftAuslegungErloeschen
+import AustrianLawLean.ABGB.SchenkungTodesfallNotariatsakt
+import AustrianLawLean.ABGB.VermaechtnisGattungWahl
+import AustrianLawLean.ABGB.VermaechtnisFremdeSacheSchuld
