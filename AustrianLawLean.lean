@@ -2084,3 +2084,4 @@ import AustrianLawLean.AVG.KostenBehoerden
 import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
+import AustrianLawLean.AVG.Gesetzeskopf
