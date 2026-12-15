@@ -400,4 +400,20 @@ theorem organisation_rahmen_grenzen :
     ({} : Organisation).beurteile = .offen := by
   decide
 
+/-- **Satz (weitere Fälle):** Ohne längere Zeit (Nein) liegt weder eine Vereinigung noch eine Organisation vor, auch wenn alle übrigen Merkmale bejaht sind. -/
+theorem kriminelleVereinigung_weitere_faelle :
+    { musterTaeter 3 with vereinigung := { personen := 3, laengereZeit := .nein, ausgerichtetAufStraftaten := .ja } }.beurteile
+      = .keinTatbestand ∧
+    { musterOrganisation with verbindungLaengereZeit := .nein }.beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem kriminelleVereinigung_untergrenzen :
+    rahmen277.zulaessig 6 = true ∧
+    rahmen277.zulaessig 5 = false ∧
+    rahmen278.zulaessig 0 = true ∧
+    rahmen278a.zulaessig 6 = true ∧
+    rahmen278a.zulaessig 5 = false := by
+  decide
+
 end AustrianLawLean.StGB.KriminelleVereinigung

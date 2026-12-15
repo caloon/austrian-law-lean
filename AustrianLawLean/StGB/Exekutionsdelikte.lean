@@ -217,4 +217,10 @@ theorem bieterabsprache_seiten :
     ({ seite := .nehmend } : Bieterabsprache).beurteile = .offen := by
   decide
 
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem exekutionsdelikte_untergrenzen :
+    rahmen292a.zulaessig 0 = true ∧
+    rahmen292c.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.Exekutionsdelikte

@@ -287,4 +287,15 @@ theorem rausch_offen_nie_straflos :
     ({ rauschtatHoechststrafeMonate := 12 } : Volltrunkenheit).beurteile = .offen := by
   decide
 
+/-- **Satz (weitere Fälle):** Fehlt der Vorsatz bezüglich der Vorsatztat (Nein), ist § 286 nicht erfüllt, auch wenn die übrigen Merkmale bejaht sind. -/
+theorem unterlassungVerhinderung_weitere_faelle :
+    { musterUnterlassen 13 with vorsatzVorsatztat := .nein }.beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem unterlassungVerhinderung_untergrenzen :
+    rahmen286.zulaessig 0 = true ∧
+    rahmen287.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.UnterlassungVerhinderung

@@ -436,4 +436,18 @@ theorem staatsgewalt_ohne_angaben_offen :
     ({} : Bekanntmachung).beurteile = .offen := by
   decide
 
+/-- **Satz (weitere Fälle):** Ist der Angegriffene kein Beamter (Nein), ist § 270 nicht erfüllt, auch wenn die übrigen Merkmale bejaht sind. -/
+theorem staatsgewalt_weitere_faelle :
+    { musterAngriff with beamter := .nein }.beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem staatsgewalt_untergrenzen :
+    rahmen269.zulaessig 0 = true ∧
+    rahmen269Schwer.zulaessig 6 = true ∧
+    rahmen269Schwer.zulaessig 5 = false ∧
+    rahmen270.zulaessig 0 = true ∧
+    rahmen271bis273.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.Staatsgewalt

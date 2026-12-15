@@ -422,4 +422,22 @@ theorem verleitung_merkmale :
     ({ ziel := .gericht } : Verleitung).beurteile = .offen := by
   decide
 
+/-- **Satz (weitere Fälle):** Auch der Untersuchungsausschuss und die Disziplinarbehörde erfassen Sachverständige, die Disziplinarbehörde auch Zeugen; ein Eid ist dort möglich. -/
+theorem falscheBeweisaussage_weitere_faelle :
+    rolleErfasst .untersuchungsausschuss .sachverstaendiger = true ∧
+    rolleErfasst .disziplinarbehoerde .zeuge = true ∧
+    rolleErfasst .disziplinarbehoerde .sachverstaendiger = true ∧
+    eidMoeglich .disziplinarbehoerde = true := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem falscheBeweisaussage_untergrenzen :
+    rahmen288Abs1.zulaessig 0 = true ∧
+    rahmen288Abs2.zulaessig 6 = true ∧
+    rahmen288Abs2.zulaessig 5 = false ∧
+    rahmen289.zulaessig 0 = true ∧
+    rahmen292Abs1.zulaessig 0 = true ∧
+    rahmen292Abs2.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.FalscheBeweisaussage

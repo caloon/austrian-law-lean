@@ -609,4 +609,30 @@ theorem aufforderung_verdraengt :
     ({ handlung := .auffordern, ziffer := .z1 } : Aufforderung).beurteile = .offen := by
   decide
 
+/-- **Satz (weitere Fälle):** Jedes Merkmal der terroristischen Vereinigung und der Drohung ist nötig; ein verneintes Merkmal (Nein) genügt für „kein Tatbestand“. -/
+theorem terrorismus_weitere_faelle :
+    { musterVereinigung 3 with laengereZeit := .nein }.beurteile = .keinTatbestand ∧
+    ({ ziffer := .z1, droht := .nein, eignung := .ja, vorsatz := .ja } : Drohung).beurteile = .keinTatbestand ∧
+    ({ ziffer := .z1, droht := .ja, eignung := .nein, vorsatz := .ja } : Drohung).beurteile = .keinTatbestand ∧
+    ({ ziffer := .z1, droht := .ja, eignung := .ja, vorsatz := .nein } : Drohung).beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem terrorismus_untergrenzen :
+    rahmen278bAbs1.zulaessig 60 = true ∧
+    rahmen278bAbs1.zulaessig 59 = false ∧
+    rahmen278bAbs2.zulaessig 12 = true ∧
+    rahmen278bAbs2.zulaessig 11 = false ∧
+    rahmen278cAbs2a.zulaessig 6 = true ∧
+    rahmen278cAbs2a.zulaessig 5 = false ∧
+    rahmen278d.zulaessig 12 = true ∧
+    rahmen278d.zulaessig 11 = false ∧
+    rahmen278eAbs1.zulaessig 12 = true ∧
+    rahmen278eAbs1.zulaessig 11 = false ∧
+    rahmen278eAbs2.zulaessig 6 = true ∧
+    rahmen278eAbs2.zulaessig 5 = false ∧
+    rahmen278f.zulaessig 0 = true ∧
+    rahmen282a.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.Terrorismus

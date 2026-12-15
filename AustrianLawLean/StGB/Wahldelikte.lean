@@ -581,4 +581,30 @@ theorem geheimnis_verdraengt_durch_310 :
     ({} : Wahlgeheimnis).beurteile = .offen := by
   decide
 
+/-- **Satz (weitere Fälle, Wahlbehinderung):** Bleibt Abs 1 offen und ist Abs 2 bejaht, steht der Rahmen nicht fest. -/
+theorem wahlbehinderung_abs1_offen_abs2_ja (r : Strafrahmen) :
+    Wahlbehinderung.beurteile { noetigtOderHindert := .offen, hindertAufAndereWeise := .ja } r = .tatbestandRahmenOffen := rfl
+
+/-- **Satz (weitere Fälle, falsche Nachricht):** Ohne öffentliche Verbreitung (Nein) ist § 264 nicht erfüllt, auch wenn die übrigen Merkmale bejaht sind. -/
+theorem nachricht_ohne_verbreitung :
+    { musterNachricht with oeffentlichVerbreitet := .nein }.beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem wahldelikte_untergrenzen :
+    rahmen262Abs1.zulaessig 0 = true ∧
+    rahmen262Abs2.zulaessig 0 = true ∧
+    rahmen263.zulaessig 0 = true ∧
+    rahmen264Abs1.zulaessig 0 = true ∧
+    rahmen264Abs2.zulaessig 0 = true ∧
+    rahmen265.zulaessig 0 = true ∧
+    rahmen265aGrund.zulaessig 0 = true ∧
+    rahmen265aAbs3.zulaessig 6 = true ∧
+    rahmen265aAbs3.zulaessig 5 = false ∧
+    rahmen266Abs1.zulaessig 0 = true ∧
+    rahmen266Abs2.zulaessig 0 = true ∧
+    rahmen267.zulaessig 0 = true ∧
+    rahmen268.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.Wahldelikte

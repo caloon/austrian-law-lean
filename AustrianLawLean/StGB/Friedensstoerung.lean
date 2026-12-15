@@ -534,4 +534,25 @@ theorem versammlungsstoerung_arten :
        unbefugtEingedrungen := .nein, ordnerVerdraengt := .nein } : Versammlungsstoerung).beurteile = .keinTatbestand := by
   decide
 
+/-- **Satz (weitere Fälle):** Ist nur offen, ob jemand führend teilnimmt oder aufstachelt, steht der Rahmen nicht fest (Abs 1 bejaht, Rücktritt verneint); eine nicht bewaffnete Verbindung erfüllt § 279 nicht, auch wenn alles andere bejaht ist. -/
+theorem friedensstoerung_weitere_faelle :
+    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .offen }.beurteile = .tatbestandRahmenOffen ∧
+    { musterVerbindung with bewaffneteVerbindung := .nein }.beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/
+theorem friedensstoerung_untergrenzen :
+    rahmen274Abs1.zulaessig 0 = true ∧
+    rahmen274Abs2.zulaessig 0 = true ∧
+    rahmen275Abs1.zulaessig 0 = true ∧
+    rahmen275Abs2.zulaessig 6 = true ∧
+    rahmen275Abs2.zulaessig 5 = false ∧
+    rahmen275Abs3.zulaessig 12 = true ∧
+    rahmen275Abs3.zulaessig 11 = false ∧
+    rahmen279.zulaessig 0 = true ∧
+    rahmen282.zulaessig 0 = true ∧
+    rahmen284.zulaessig 0 = true ∧
+    rahmen285.zulaessig 0 = true := by
+  decide
+
 end AustrianLawLean.StGB.Friedensstoerung
