@@ -1894,6 +1894,16 @@
 | [`StGB/Amtsanmassung.lean`](AustrianLawLean/StGB/Amtsanmassung.lean) | §§ 314, 315 StGB (Amtsanmaßung, Erschleichung eines Amtes), OGH RS0094023, RS0094481, RS0094635, RS0095478, RS0095955, RS0096393, RS0096410, RS0096413, RS0096414, RS0096416, RS0096419 | `beide_faelle_gleich`, `auftreten_ohne_amtshandlung`, `verdraengt_ist_nicht_straflos` |
 | [`StGB/FremderStaat.lean`](AustrianLawLean/StGB/FremderStaat.lean) | §§ 316 bis 320 StGB (Störung der Beziehungen zum Ausland, Neutralitätsgefährdung), OGH RS0065874, RS0065890, RS0096421, RS0096423, RS0109464, RS0109465, RS0109466, RS0109809, RS0109811, RS0109812 | `reue_ohne_tatbestand`, `mitgliedschaft_nur_bei_einrichtung`, `ohne_ermaechtigung_nicht_verfolgbar`, `ausnahme_hebt_auf`, `ohne_inland_kein_tatbestand` |
 | [`StGB/Voelkerstraftaten.lean`](AustrianLawLean/StGB/Voelkerstraftaten.lean) | §§ 321 bis 321g StGB (Völkerstraftaten, nur Strafrahmenstufen), OGH RS0074103, RS0089815, RS0092389 | `folge_wirkt_nur_bei_tatbestand`, `vorgesetzter_wie_taeter`, `verabredung_milder` |
+| [`EStG/LohnsteuerPruefung.lean`](AustrianLawLean/EStG/LohnsteuerPruefung.lean) | §§ 85 bis 92 EStG 1988, OGH RS0124296 | `lohnzettel_ohne_doppelzaehlung`, `pruefung_aufzaehlung`, `bindung_ausnahmen` |
+| [`EStG/KapitalertragsteuerAbfuhr.lean`](AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean) | § 96 EStG 1988, OGH RS0076083 | `abfuhr_termine`, `lit_d_einen_monat_nach_101`, `vorauszahlung_und_rest` |
+| [`EStG/ZinsenLizenzgebuehren.lean`](AustrianLawLean/EStG/ZinsenLizenzgebuehren.lean) | § 99a EStG 1988 | `verbunden_grenzen`, `behaltefrist_grenze`, `unternehmen_jedes_merkmal` |
+| [`EStG/VeranlagungBeschraenkt.lean`](AustrianLawLean/EStG/VeranlagungBeschraenkt.lean) | § 102 EStG 1988 | `veranlagung_wie_abzugsteuer`, `veranlagungsart_beispiele`, `ausgaben_ausschluss_genau` |
+| [`EStG/Zuzugsbeguenstigung.lean`](AustrianLawLean/EStG/Zuzugsbeguenstigung.lean) | § 103 EStG 1988 | `freibetrag_dreissig_prozent`, `zeitraum_grenzen`, `weitere_abzuege_ausgeschlossen` |
+| [`EStG/Kinderzuschlag.lean`](AustrianLawLean/EStG/Kinderzuschlag.lean) | §§ 104 bis 106 EStG 1988 | `achtzehn_grenzmonat`, `valorisiere_rundung`, `valorisierung_nach_fussnoten` |
+| [`EStG/Leitungsrechte.lean`](AustrianLawLean/EStG/Leitungsrechte.lean) | § 107 EStG 1988 | `interesse_hochwasser`, `abzugsteuer_beispiel`, `vorschreibung_wie_paragraph_100` |
+| [`EStG/Bausparpraemie.lean`](AustrianLawLean/EStG/Bausparpraemie.lean) | § 108 EStG 1988 | `prozentsatz_grenzen`, `prozentsatz_monoton`, `rueckforderung_sechs_jahre`, `zwoelftel_beispiele` |
+| [`EStG/PensionsvorsorgePraemie.lean`](AustrianLawLean/EStG/PensionsvorsorgePraemie.lean) | §§ 108a, 108b EStG 1988 | `satz_grenzen`, `erstattung_hoechstens`, `investmentfonds_offen` |
+| [`EStG/Forschungspraemie.lean`](AustrianLawLean/EStG/Forschungspraemie.lean) | § 108c EStG 1988 | `praemie_keine_betriebseinnahme`, `auftragspraemie_hoechstens`, `forschung_antragsfrist` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen

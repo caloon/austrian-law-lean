@@ -2130,3 +2130,13 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.EStG.LohnsteuerPruefung
+import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
+import AustrianLawLean.EStG.ZinsenLizenzgebuehren
+import AustrianLawLean.EStG.VeranlagungBeschraenkt
+import AustrianLawLean.EStG.Zuzugsbeguenstigung
+import AustrianLawLean.EStG.Kinderzuschlag
+import AustrianLawLean.EStG.Leitungsrechte
+import AustrianLawLean.EStG.Bausparpraemie
+import AustrianLawLean.EStG.PensionsvorsorgePraemie
+import AustrianLawLean.EStG.Forschungspraemie

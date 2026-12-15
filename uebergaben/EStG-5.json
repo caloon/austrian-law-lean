@@ -1,0 +1,293 @@
+{
+ "paket": "EStG-5",
+ "basis": "aa0b49a7355c",
+ "normen": [
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "102",
+   "dokumentnummer": "NOR40274903",
+   "dateien": [
+    "AustrianLawLean/EStG/Abzugsteuer.lean",
+    "AustrianLawLean/EStG/VeranlagungBeschraenkt.lean"
+   ],
+   "notiz": "Veranlagung beschränkt Steuerpflichtiger, Abs 1 (Auszug); Fassung für 2027 ändert Beträge, nicht modelliert; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40280838) fügt in Abs 1 Z 2 lit b einen Spiegelstrich zum Aktivitätsfreibetrag (§ 105a) hinzu; lit b ist nicht modelliert, im Kopf vermerkt",
+   "bekannt": [
+    "NOR40280838"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "85",
+   "dokumentnummer": "NOR12049988",
+   "hash": "sha256:b66cf5332c1535f41539ce2ec477617f050ffb5c817901c6f6b21be0fba3b2c7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "86",
+   "dokumentnummer": "NOR40224058",
+   "hash": "sha256:95c1d1db1480999841a5567cc789c7d02cf37c198250e17597b00ed154a344f4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "87",
+   "dokumentnummer": "NOR12052826",
+   "hash": "sha256:ab8171f8cce21f2af9acdeb87a4e2abb8c14243616c197598dce2c3cec43eade",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "88",
+   "dokumentnummer": "NOR12052827",
+   "hash": "sha256:285edebcad8b53d911141c5374a4985fe5e4eac8138c7233ab03920e9cc6ca9c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "89",
+   "dokumentnummer": "NOR40263373",
+   "hash": "sha256:679d8344ce05e75652a4432eccfa18f52d1e33514d705f06f319477d97199cc1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "90",
+   "dokumentnummer": "NOR40217577",
+   "hash": "sha256:854a9006ecccdf0a3ca6a142a8a53e2f5f15158f486a04192f7249562f5c7112",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "91",
+   "dokumentnummer": "NOR12049994",
+   "hash": "sha256:91d2b6665041056de7df79715ae60558d51c0d6baae00bb38f84b8765147e5b4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "92",
+   "dokumentnummer": "NOR40217578",
+   "hash": "sha256:8c51ea115cbefbb8fe186fe3d715ff47b2ff2444497484426352728907f743c1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/LohnsteuerPruefung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "96",
+   "dokumentnummer": "NOR40254918",
+   "hash": "sha256:3ba1c9d411eef8bf99d7687eadcae4780abdd0ab901a5229a9a0a8b02fb763bc",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "99a",
+   "dokumentnummer": "NOR40115114",
+   "hash": "sha256:074f5317b95b738c9f2d3428937ad3144fcdb1b36b3182b106337248304f8d21",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/ZinsenLizenzgebuehren.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "103",
+   "dokumentnummer": "NOR40223551",
+   "hash": "sha256:da8c3b39ac459f3ad8c1cc4ac2021995dbb992e57ecbea2986cfd07a6f2e4aa0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Zuzugsbeguenstigung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "104",
+   "dokumentnummer": "NOR40274904",
+   "hash": "sha256:2bb0c1d6a8cbafbf65a3ea86ef99ce9724caad61c9790f7c0841dea1112db706",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Kinderzuschlag.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "105",
+   "dokumentnummer": "NOR40018905",
+   "hash": "sha256:7bca4b44f1e08c8aeb9334adb3eac6842f2bf21743b9cf7a3aafd83266207c22",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Kinderzuschlag.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "106",
+   "dokumentnummer": "NOR40115101",
+   "hash": "sha256:e07511eb2afaadc0a85cc9dcbd71b536a0373cf87235aed0c73d52e9357fb54d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Kinderzuschlag.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "107",
+   "dokumentnummer": "NOR40263377",
+   "hash": "sha256:9beb2c2e159c566ac86663ea0a0ffd795368fa57b142bd52f91313770ee9bdce",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Leitungsrechte.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "108",
+   "dokumentnummer": "NOR40263378",
+   "hash": "sha256:515d7605c48880917eb9f94a9e5dca974b7d946de74ad548a705bb630a33af37",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Bausparpraemie.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "108a",
+   "dokumentnummer": "NOR40263379",
+   "hash": "sha256:e86f987118385d32d7532eb75a720e33d328b23fb6b800bb64ddd9b63dc775d4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/PensionsvorsorgePraemie.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "108b",
+   "dokumentnummer": "NOR40153785",
+   "hash": "sha256:d4cdc0c53b458082d55a01615c224bb0fad92958794304a16b8c88f86a9368e4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/PensionsvorsorgePraemie.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "108c",
+   "dokumentnummer": "NOR40246172",
+   "hash": "sha256:366bb095c67db2fd4388d86055e201b44a34ca2d107a04d332dbc6122240416e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Forschungspraemie.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/EStG/LohnsteuerPruefung.lean",
+  "AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean",
+  "AustrianLawLean/EStG/ZinsenLizenzgebuehren.lean",
+  "AustrianLawLean/EStG/VeranlagungBeschraenkt.lean",
+  "AustrianLawLean/EStG/Zuzugsbeguenstigung.lean",
+  "AustrianLawLean/EStG/Kinderzuschlag.lean",
+  "AustrianLawLean/EStG/Leitungsrechte.lean",
+  "AustrianLawLean/EStG/Bausparpraemie.lean",
+  "AustrianLawLean/EStG/PensionsvorsorgePraemie.lean",
+  "AustrianLawLean/EStG/Forschungspraemie.lean"
+ ],
+ "readme": [
+  "| [`EStG/LohnsteuerPruefung.lean`](AustrianLawLean/EStG/LohnsteuerPruefung.lean) | §§ 85 bis 92 EStG 1988, OGH RS0124296 | `lohnzettel_ohne_doppelzaehlung`, `pruefung_aufzaehlung`, `bindung_ausnahmen` |",
+  "| [`EStG/KapitalertragsteuerAbfuhr.lean`](AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean) | § 96 EStG 1988, OGH RS0076083 | `abfuhr_termine`, `lit_d_einen_monat_nach_101`, `vorauszahlung_und_rest` |",
+  "| [`EStG/ZinsenLizenzgebuehren.lean`](AustrianLawLean/EStG/ZinsenLizenzgebuehren.lean) | § 99a EStG 1988 | `verbunden_grenzen`, `behaltefrist_grenze`, `unternehmen_jedes_merkmal` |",
+  "| [`EStG/VeranlagungBeschraenkt.lean`](AustrianLawLean/EStG/VeranlagungBeschraenkt.lean) | § 102 EStG 1988 | `veranlagung_wie_abzugsteuer`, `veranlagungsart_beispiele`, `ausgaben_ausschluss_genau` |",
+  "| [`EStG/Zuzugsbeguenstigung.lean`](AustrianLawLean/EStG/Zuzugsbeguenstigung.lean) | § 103 EStG 1988 | `freibetrag_dreissig_prozent`, `zeitraum_grenzen`, `weitere_abzuege_ausgeschlossen` |",
+  "| [`EStG/Kinderzuschlag.lean`](AustrianLawLean/EStG/Kinderzuschlag.lean) | §§ 104 bis 106 EStG 1988 | `achtzehn_grenzmonat`, `valorisiere_rundung`, `valorisierung_nach_fussnoten` |",
+  "| [`EStG/Leitungsrechte.lean`](AustrianLawLean/EStG/Leitungsrechte.lean) | § 107 EStG 1988 | `interesse_hochwasser`, `abzugsteuer_beispiel`, `vorschreibung_wie_paragraph_100` |",
+  "| [`EStG/Bausparpraemie.lean`](AustrianLawLean/EStG/Bausparpraemie.lean) | § 108 EStG 1988 | `prozentsatz_grenzen`, `prozentsatz_monoton`, `rueckforderung_sechs_jahre`, `zwoelftel_beispiele` |",
+  "| [`EStG/PensionsvorsorgePraemie.lean`](AustrianLawLean/EStG/PensionsvorsorgePraemie.lean) | §§ 108a, 108b EStG 1988 | `satz_grenzen`, `erstattung_hoechstens`, `investmentfonds_offen` |",
+  "| [`EStG/Forschungspraemie.lean`](AustrianLawLean/EStG/Forschungspraemie.lean) | § 108c EStG 1988 | `praemie_keine_betriebseinnahme`, `auftragspraemie_hoechstens`, `forschung_antragsfrist` |"
+ ]
+}
