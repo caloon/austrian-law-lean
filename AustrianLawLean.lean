@@ -1875,3 +1875,10 @@ import AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
 import AustrianLawLean.ABGB.ZuwachsNatuerlich
 import AustrianLawLean.ABGB.Verarbeitung
 import AustrianLawLean.ABGB.BauAufFremdem
+import AustrianLawLean.ABGB.UebergangAnknuepfung
+import AustrianLawLean.ABGB.UebergangFundHaftung
+import AustrianLawLean.ABGB.UebergangAbstammung2005
+import AustrianLawLean.ABGB.Uebergang1983
+import AustrianLawLean.ABGB.UebergangVormundschaft1989
+import AustrianLawLean.ABGB.UebergangObsorge2001
+import AustrianLawLean.ABGB.UebergangSachwalter
