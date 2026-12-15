@@ -1875,3 +1875,13 @@ import AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
 import AustrianLawLean.ABGB.ZuwachsNatuerlich
 import AustrianLawLean.ABGB.Verarbeitung
 import AustrianLawLean.ABGB.BauAufFremdem
+import AustrianLawLean.ABGB.ErbfolgeAufhebungAusfall
+import AustrianLawLean.ABGB.ErbfolgeVerwandtschaftVermaechtnis
+import AustrianLawLean.ABGB.ErbrechtUnterhalt
+import AustrianLawLean.ABGB.PflichtteilEnterbungVermutung
+import AustrianLawLean.ABGB.PflichtteilErfuellungDeckung
+import AustrianLawLean.ABGB.PflichtteilFaelligkeitStundung
+import AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
+import AustrianLawLean.ABGB.ErbantrittBindungInventar
+import AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
+import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
