@@ -193,5 +193,8 @@ python3 verify/test_gesetze.py || fail=1
 # 11. Freiwillige Aufgaben und Hall of Fame (offline, kein GitHub-Zugriff).
 python3 verify/test_aufgaben.py || fail=1
 python3 verify/test_beitraege.py || fail=1
+# 12. Zwischenspeicher (offline): Werkzeuge schreiben im git worktree in den `.ris-cache` des Haupt-Checkouts, damit geholte
+#    RIS-Texte das Entfernen des Worktrees überleben (tools/zwischenspeicher.py).
+python3 verify/test_zwischenspeicher.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

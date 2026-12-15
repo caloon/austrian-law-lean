@@ -29,9 +29,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hoeflich  # noqa: E402
 import ris  # noqa: E402
+import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / ".ris-cache"
+CACHE = zwischenspeicher.schreibziel()  # im Worktree der des Haupt-Checkouts
 GESAMT_URL = "https://ogd.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={nr}&FassungVom={datum}"
 
 
@@ -403,8 +404,9 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
     Bei Zeitüberschreitung, Netzfehler oder HTTP 429/5xx wird nach `wartezeiten` erneut versucht (nie schneller);
     sonst oder danach `LadeFehler`. Die Abfragegrenze bricht mit `SystemExit` ab."""
     pfad = cache_pfad(nr, datum, land)
-    if cache and pfad.exists():
-        return pfad.read_text(encoding="utf-8"), True
+    vorhanden = (pfad if pfad.exists() else zwischenspeicher.finde(pfad.name)) if cache else None  # auch der des Worktrees
+    if vorhanden is not None:
+        return vorhanden.read_text(encoding="utf-8"), True
     url = gesamt_url(nr, datum, land)
     letzter = ""
     for versuch in range(wiederholungen + 1):
@@ -441,7 +443,7 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
             raise LadeFehler(f"Gesetzesnummer {nr}: keine Gesamte Rechtsvorschrift im Ergebnis (Sperre oder falsche Nummer?)")
         text = bereinigen(roh)
         if cache:
-            CACHE.mkdir(exist_ok=True)
+            CACHE.mkdir(parents=True, exist_ok=True)
             pfad.write_text(text, encoding="utf-8")
         return text, False
     raise LadeFehler(f"Gesetzesnummer {nr}: nach {wiederholungen + 1} Versuchen nicht erreichbar ({letzter})")
@@ -537,7 +539,7 @@ def nor_dokument(nor: str, max_abfragen: int, pause: float, cache: bool = True) 
     if ">Text</h1>" not in roh:
         raise LadeFehler(f"{nor}: kein Dokument mit Abschnitt „Text“")
     if cache:
-        CACHE.mkdir(exist_ok=True)
+        CACHE.mkdir(parents=True, exist_ok=True)
         (CACHE / f"{nor}.html").write_text(roh, encoding="utf-8")
     return roh
 
@@ -706,8 +708,8 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
                 continue
             geaendert += 1
             ausgabe(f"GEÄNDERT: {name} ({n['dokumentnummer']}, Hash vom {n.get('hash_stand', '?')}): {n['hash']} -> {norm_hash(b)}")
-            alt = cache_pfad(nr, n.get("hash_stand", ""), land)
-            if alt.exists():
+            alt = zwischenspeicher.finde(cache_pfad(nr, n.get("hash_stand", ""), land).name)
+            if alt is not None:
                 ab = bestimmung_zu_norm(n["art"], n["nummer"], zerlegen(alt.read_text(encoding="utf-8")))
                 if ab is not None:
                     for z in difflib.unified_diff(norm_text(ab).split(" "), norm_text(b).split(" "), "alt", "neu", lineterm="", n=3):
