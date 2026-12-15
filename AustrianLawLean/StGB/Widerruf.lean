@@ -251,16 +251,20 @@ def widerruf55Abs2 (nachsichtBeiNachtraeglicher vorverurteilungAktenkundig : Boo
 def frueher (a b : Datum) : Datum := if Datum.le a b then a else b
 
 /-- § 55 Abs 3: Ohne Widerruf dauert jede Probezeit bis zum Ende der zuletzt endenden, höchstens fünf Jahre ab ihrem
-    Beginn (Annahme); die Verlängerung tritt kraft Gesetzes ein (RS0091706).
+    Beginn (Annahme); die Verlängerung tritt kraft Gesetzes ein (RS0091706). Sie verlängert nur, verkürzt also die eigene
+    Probezeit (`eigenesEnde`) nie.
     @key p55/abs3 -/
-def endeZusammentreffend (beginn zuletztEndend : Datum) : Datum := frueher zuletztEndend (Datum.plusJahre beginn 5)
+def endeZusammentreffend (beginn eigenesEnde zuletztEndend : Datum) : Datum :=
+  let verlaengert := frueher zuletztEndend (Datum.plusJahre beginn 5)
+  if Datum.le eigenesEnde verlaengert then verlaengert else eigenesEnde
 
 /-- **Befund (Abs 3):** Eine Probezeit ab 1. März 2024 wird bis zum Ende der späteren verlängert, höchstens bis
     1. März 2029. -/
 theorem zusammentreffen_hoechstens_fuenf_jahre :
-    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2027, 6, 30⟩ = ⟨2027, 6, 30⟩ ∧
-    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2029, 3, 1⟩ = ⟨2029, 3, 1⟩ ∧
-    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2029, 3, 2⟩ = ⟨2029, 3, 1⟩ := by decide
+    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ = ⟨2027, 6, 30⟩ ∧
+    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ = ⟨2029, 3, 1⟩ ∧
+    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2029, 3, 2⟩ = ⟨2029, 3, 1⟩ ∧
+    endeZusammentreffend ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ = ⟨2027, 3, 1⟩ := by decide
 
 /-- **Befund (Abs 2):** War die Vorverurteilung aktenkundig, wird nicht widerrufen. -/
 theorem abs2_aktenkundig :
@@ -300,8 +304,10 @@ def verfuegungZulaessig (l : Lesart56) (v : Verfuegung) (probezeitEnde : Datum) 
      | .wortlaut => tatInProbezeit && nachfrist
      | .rechtsprechung => decide (v = .nach53) && tatInProbezeit && verfahrenBeendet.isSome && nachfrist)
 
-/-- **Befund (Grenzfall sechs Monate):** Probezeit bis 10. März 2026, Tat in der Probezeit, Verfahren bei Ablauf anhängig
-    und am 1. Jänner 2026 beendet: Entscheidung am 10. September zulässig, am 11. September nicht. -/
+/-- **Befund (Grenzfall sechs Monate):** Probezeit bis 10. März 2026, Tat in der Probezeit. Ist das Verfahren schon vor dem
+    Ablauf (1. Jänner 2026) beendet, zählen die sechs Monate ab Ablauf: Entscheidung am 10. September zulässig, am
+    11. September nicht. Endet ein bei Ablauf anhängiges Verfahren am 30. November 2026, zählen sie ab dann: zulässig bis
+    30. Mai 2027. -/
 theorem frist_56_grenze :
     verfuegungZulaessig .wortlaut .nach53 ⟨2026, 3, 10⟩ true (some ⟨2026, 1, 1⟩) ⟨2026, 9, 10⟩ = true ∧
     verfuegungZulaessig .wortlaut .nach53 ⟨2026, 3, 10⟩ true (some ⟨2026, 1, 1⟩) ⟨2026, 9, 11⟩ = false ∧

@@ -63,6 +63,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **Altersgrenzen (`unmuendig_grenze`, `minderjaehrig_grenze`, `unmuendig_ist_minderjaehrig`):** unmündig bis zum vierzehnten, minderjährig bis zum achtzehnten Geburtstag; jeder Unmündige ist minderjährig.
 * **Gefährliche Drohung (`drohung_adressat_unerheblich`):** Ob das Übel dem Bedrohten selbst oder einer nahestehenden Person angedroht wird, ändert das Ergebnis nicht („ohne Unterschied“).
 * **Entgelt (`entgelt_empfaenger_unerheblich`):** Eine Gegenleistung ist Entgelt, auch wenn sie einem Dritten zugute kommen soll.
+* **Z 4b, Z 4d, Z 8, Z 10, Z 11, Abs 2 (`unionsbeamter_gruppen`, `kandidat_grenzen`, `computersystem_einzeln_oder_verbunden`, `unbares_zahlungsmittel_grenzen`, `unbares_zahlungsmittel_form_unerheblich`, `kritische_infrastruktur`, `daten_alle`):** Bargeld ist als gesetzliches Zahlungsmittel kein unbares Zahlungsmittel; körperlich oder nicht, digitale Tauschmittel oder nicht, ändert nichts. Unbestimmte Merkmale („entsprechen“, „nicht gänzlich unwahrscheinlich“, „wesentliche Bedeutung“) sind Wertungen.
 * **Amtsträger lit d (`lesarten_lit_d_verschieden`, `rechnungshof_genuegt_jedenfalls`):** Ein Unternehmen mit 60 % öffentlicher Beteiligung, das die Gebietskörperschaft weder betreibt noch beherrscht, fällt nur nach der Lesart, nach der jeder Relativsatz für sich genügt, unter lit d; Rechnungshofkontrolle genügt in beiden Lesarten.
 
 **Annahmen:** Tatsachen sind Pflichtfelder; was nicht feststeht, ist eine Wertung mit Voreinstellung keiner (die Aufrufenden geben `offen` an) oder `Option Bool` (`none`: nicht festgestellt). Alter in vollendeten Lebensjahren (aus einem Geburtsdatum rechnet `Grundlagen.Lebensalter`). Geld in Cent.
@@ -70,12 +71,6 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 ## Nicht modelliert
 
 * @nicht-modelliert p74/abs1/z4a/s1: Anmerkung des RIS („lit. a aufgehoben“), kein Normtext.
-* @nicht-modelliert p74/abs1/z4b: Begriff Unionsbeamter; verweist auf das Statut der Beamten der Europäischen Union, keine Rechenregel.
-* @nicht-modelliert p74/abs1/z4d: Begriff Kandidat für ein Amt; „nicht gänzlich unwahrscheinlich“ ist eine Wertung ohne Rechenregel und wird in keinem Modul dieses Pakets verwendet.
-* @nicht-modelliert p74/abs1/z8: Begriff Computersystem; reine Begriffsbestimmung ohne Rechenregel.
-* @nicht-modelliert p74/abs1/z10: Begriff unbares Zahlungsmittel; reine Begriffsbestimmung ohne Rechenregel.
-* @nicht-modelliert p74/abs1/z11: Begriff kritische Infrastruktur; Aufzählung von Bereichen, die eine Wertung („wesentliche Bedeutung“) verlangt.
-* @nicht-modelliert p74/abs2: Begriff Daten; reine Begriffsbestimmung.
 
 Ebenso nicht: die Tilgung ausländischer Verurteilungen (RS0091411), der Begriff „Rechtshandlungen“ und die Abgrenzung der Hoheitsverwaltung beim Beamten (RS0091983), die Ernstlichkeit der Drohung (Tatfrage, RS0092437), die Dauer der „längeren Zeit“ beim Gewerbsmäßigkeitsvorsatz (RS0107402).
 
@@ -361,18 +356,26 @@ inductive Traeger where
 /-- § 74 Abs 1 Z 4: Beamter ist, wer bestellt ist, im Namen des Bundes, eines Landes, eines Gemeindeverbandes, einer
     Gemeinde oder einer anderen Person des öffentlichen Rechtes (ausgenommen Kirche oder Religionsgesellschaft) als deren
     Organ Rechtshandlungen vorzunehmen (`organFuerRechtshandlungen`), oder sonst mit Aufgaben der Bundes-, Landes- oder
-    Gemeindeverwaltung betraut ist (`mitVerwaltungBetraut`); als Beamter gilt auch, wer bei einem Einsatz im Inland einem
-    österreichischen Beamten gleichgestellt ist (`gleichgestellt`).
+    Gemeindeverwaltung betraut ist (`mitVerwaltungBetraut`, Wertung: die Abgrenzung der Verwaltungsaufgaben ist eine
+    Rechtsfrage des Einzelfalls, RS0091983 ist nicht übernommen); als Beamter gilt auch, wer bei einem Einsatz im Inland
+    einem österreichischen Beamten gleichgestellt ist (`gleichgestellt`).
     @key p74/abs1/z4 -/
-def beamter (t : Traeger) (organFuerRechtshandlungen mitVerwaltungBetraut gleichgestellt : Bool) : Bool :=
-  ((t == .gebietskoerperschaft || t == .anderePersonOeffentlichenRechts) && organFuerRechtshandlungen) ||
-    mitVerwaltungBetraut || gleichgestellt
+def beamter (t : Traeger) (organFuerRechtshandlungen : Bool) (mitVerwaltungBetraut : Wertung) (gleichgestellt : Bool) :
+    Wertung :=
+  Wertung.oder
+    (Wertung.ofBool (((t == .gebietskoerperschaft || t == .anderePersonOeffentlichenRechts) && organFuerRechtshandlungen) ||
+      gleichgestellt))
+    mitVerwaltungBetraut
 
 /-- **Befund (Z 4 „ausgenommen einer Kirche oder Religionsgesellschaft“):** Das Organ einer Kirche ist als solches kein
-    Beamter; das Organ einer Gemeinde schon. -/
+    Beamter; das Organ einer Gemeinde schon, auch wenn offen ist, ob es sonst mit Verwaltungsaufgaben betraut ist. -/
 theorem kirche_kein_beamter :
-    beamter .kircheOderReligionsgesellschaft true false false = false ∧
-    beamter .gebietskoerperschaft true false false = true := by decide
+    beamter .kircheOderReligionsgesellschaft true .nein false = .nein ∧
+    beamter .gebietskoerperschaft true .nein false = .ja ∧
+    beamter .anderePersonOeffentlichenRechts true .nein false = .ja ∧
+    beamter .privat true .nein false = .nein ∧ beamter .andererStaatOderInternational true .nein false = .nein ∧
+    beamter .gebietskoerperschaft true .offen false = .ja ∧
+    beamter .gebietskoerperschaft false .offen false = .offen := by decide
 
 /-- Die zwei Lesarten der aneinandergereihten Relativsätze in § 74 Abs 1 Z 4a lit d (siehe „Spannungen“). -/
 inductive Lesart74Z4aLitD where
@@ -382,15 +385,24 @@ inductive Lesart74Z4aLitD where
   | jederFuerSich
   deriving DecidableEq, Repr
 
-/-- § 74 Abs 1 Z 4a lit d, Unternehmen: Beteiligung der Gebietskörperschaften in Promille des Kapitals (mindestens 50 vH =
-    500 Promille), Betrieb oder tatsächliche Beherrschung durch eine solche Gebietskörperschaft, jedenfalls aber
-    Prüfung der Gebarung durch den Rechnungshof oder eine gleichartige Einrichtung.
+/-- „mit mindestens 50 vH … beteiligt“: der Anteil der Gebietskörperschaften am Kapital als Bruch `anteil / kapital`
+    (beliebige Einheit, etwa Cent), damit auch 49,95 vH ausdrückbar sind. Ohne Kapital (`kapital = 0`) keine Beteiligung. -/
+def beteiligtMindestensHaelfte (anteil kapital : Nat) : Bool :=
+  0 < kapital && decide (kapital ≤ 2 * anteil)
+
+/-- § 74 Abs 1 Z 4a lit d, Unternehmen: Beteiligung der Gebietskörperschaften von mindestens 50 vH des Kapitals, Betrieb
+    oder tatsächliche Beherrschung durch eine solche Gebietskörperschaft (Wertung: „tatsächlich beherrscht“ ist ein
+    unbestimmter Begriff), jedenfalls aber Prüfung der Gebarung durch den Rechnungshof oder eine gleichartige
+    Einrichtung (Tatsache).
     @key p74/abs1/z4a/litd -/
-def unternehmenLitD (l : Lesart74Z4aLitD) (beteiligungPromille : Nat) (betriebenOderBeherrscht rechnungshofkontrolle : Bool) : Bool :=
-  let beteiligt := decide (500 ≤ beteiligungPromille)
-  (match l with
-    | .kumulativ => beteiligt && betriebenOderBeherrscht
-    | .jederFuerSich => beteiligt || betriebenOderBeherrscht) || rechnungshofkontrolle
+def unternehmenLitD (l : Lesart74Z4aLitD) (anteil kapital : Nat) (betriebenOderBeherrscht : Wertung)
+    (rechnungshofkontrolle : Bool) : Wertung :=
+  let beteiligt := Wertung.ofBool (beteiligtMindestensHaelfte anteil kapital)
+  Wertung.oder
+    (match l with
+      | .kumulativ => Wertung.und beteiligt betriebenOderBeherrscht
+      | .jederFuerSich => Wertung.oder beteiligt betriebenOderBeherrscht)
+    (Wertung.ofBool rechnungshofkontrolle)
 
 /-- § 74 Abs 1 Z 4a: Amtsträger ist, wer für einen Rechtsträger nach lit b Aufgaben der Gesetzgebung, Verwaltung oder
     Justiz als Organ oder Dienstnehmer wahrnimmt oder Unionsbeamter ist (`litB`), sonst im Namen dieser Körperschaften
@@ -398,29 +410,36 @@ def unternehmenLitD (l : Lesart74Z4aLitD) (beteiligungPromille : Nat) (betrieben
     Unternehmens nach lit d tätig ist (`litDUnternehmen`). Die besondere Fallgruppe für die §§ 168g, 304, 305, 307, 307a
     (finanzielle Interessen der Union) steckt im Wert `litB`.
     @key p74/abs1/z4a/satz1, p74/abs1/z4a/litb, p74/abs1/z4a/litc -/
-def amtstraeger (litB litC litDUnternehmen organOderBediensteter : Bool) : Bool :=
-  litB || litC || (litDUnternehmen && organOderBediensteter)
+def amtstraeger (litB litC : Bool) (litDUnternehmen : Wertung) (organOderBediensteter : Bool) : Wertung :=
+  Wertung.oder (Wertung.ofBool (litB || litC)) (Wertung.und litDUnternehmen (Wertung.ofBool organOderBediensteter))
 
-/-- **Befund (Grenzfall 50 vH):** 499 Promille Beteiligung genügen nach keiner Lesart, 500 Promille mit Beherrschung nach
+/-- **Befund (Grenzfall 50 vH):** 49,95 vH Beteiligung genügen nach keiner Lesart, genau 50 vH mit Beherrschung nach
     beiden. -/
 theorem lit_d_grenze :
-    unternehmenLitD .jederFuerSich 499 false false = false ∧ unternehmenLitD .kumulativ 500 true false = true ∧
-    unternehmenLitD .jederFuerSich 500 false false = true := by decide
+    unternehmenLitD .jederFuerSich 4995 10000 .nein false = .nein ∧
+    unternehmenLitD .kumulativ 5000 10000 .ja false = .ja ∧
+    unternehmenLitD .kumulativ 4995 10000 .ja false = .nein ∧
+    unternehmenLitD .jederFuerSich 5000 10000 .nein false = .ja ∧
+    unternehmenLitD .jederFuerSich 0 0 .nein false = .nein := by decide
 
 /-- **Befund (Lesarten):** Ein Unternehmen mit 60 % öffentlicher Beteiligung ohne Betrieb oder Beherrschung durch die
-    Gebietskörperschaft fällt nur nach der Lesart `jederFuerSich` unter lit d. -/
+    Gebietskörperschaft fällt nur nach der Lesart `jederFuerSich` unter lit d; ist die Beherrschung offen, bleibt es nach
+    der kumulativen Lesart offen. -/
 theorem lesarten_lit_d_verschieden :
-    unternehmenLitD .kumulativ 600 false false = false ∧ unternehmenLitD .jederFuerSich 600 false false = true := by
+    unternehmenLitD .kumulativ 60 100 .nein false = .nein ∧ unternehmenLitD .jederFuerSich 60 100 .nein false = .ja ∧
+    unternehmenLitD .kumulativ 60 100 .offen false = .offen ∧
+    unternehmenLitD .jederFuerSich 40 100 .ja false = .ja := by
   decide
 
-/-- **Befund („jedenfalls aber“):** Rechnungshofkontrolle genügt in beiden Lesarten, auch ohne jede Beteiligung. -/
-theorem rechnungshof_genuegt_jedenfalls (l : Lesart74Z4aLitD) (b : Bool) : unternehmenLitD l 0 b true = true := by
-  cases l <;> cases b <;> rfl
+/-- **Befund („jedenfalls aber“):** Rechnungshofkontrolle genügt in beiden Lesarten, auch ohne jede Beteiligung und bei
+    offener Beherrschung. -/
+theorem rechnungshof_genuegt_jedenfalls (l : Lesart74Z4aLitD) (w : Wertung) : unternehmenLitD l 0 1 w true = .ja := by
+  cases l <;> cases w <;> rfl
 
 /-- Nicht-Leerheit: Amtsträger nach lit d; kein Amtsträger ohne Tätigkeit als Organ oder Bediensteter. -/
 theorem beispiel_amtstraeger :
-    amtstraeger false false (unternehmenLitD .kumulativ 1000 true false) true = true ∧
-    amtstraeger false false true false = false := by decide
+    amtstraeger false false (unternehmenLitD .kumulativ 1 1 .ja false) true = .ja ∧
+    amtstraeger false false .ja false = .nein ∧ amtstraeger false false .offen true = .offen := by decide
 
 /-! ## § 74 Abs 1 Z 4c: Schiedsrichter -/
 
@@ -537,6 +556,118 @@ def leitend (angestellt : Bool) (massgeblicherEinfluss : Wertung) (organOderProk
 theorem geschaeftsfuehrer_gleichgestellt (e : Wertung) : leitend false e true = .ja := by
   cases e <;> rfl
 
+/-! ## § 74 Abs 1 Z 4b, Z 4d, Z 8, Z 10, Z 11 und Abs 2 -/
+
+/-- § 74 Abs 1 Z 4b: Unionsbeamter ist, wer Beamter oder sonstiger Bediensteter im Sinne des Statuts oder der
+    Beschäftigungsbedingungen der Europäischen Union ist (`nachStatut`, Tatsache), wer der Union von den Mitgliedstaaten
+    oder von öffentlichen oder privaten Einrichtungen zur Verfügung gestellt wird (`zurVerfuegungGestellt`) und dort mit
+    Aufgaben betraut ist, die den Aufgaben der Unionsbediensteten entsprechen (`aufgabenEntsprechen`, Wertung), sowie,
+    soweit das Statut nicht gilt, wer Mitglied oder Bediensteter eines nach dem AEUV oder EUV errichteten Organs, einer
+    Einrichtung oder sonstigen Stelle der Union ist (`organOderEinrichtungDerUnion`).
+    @key p74/abs1/z4b -/
+def unionsbeamter (nachStatut zurVerfuegungGestellt : Bool) (aufgabenEntsprechen : Wertung)
+    (organOderEinrichtungDerUnion : Bool) : Wertung :=
+  Wertung.oder (Wertung.ofBool (nachStatut || organOderEinrichtungDerUnion))
+    (Wertung.und (Wertung.ofBool zurVerfuegungGestellt) aufgabenEntsprechen)
+
+/-- **Befund (Z 4b):** Jede der drei Gruppen genügt für sich; wer zur Verfügung gestellt ist, ist es nur mit
+    entsprechenden Aufgaben. -/
+theorem unionsbeamter_gruppen :
+    unionsbeamter true false .nein false = .ja ∧ unionsbeamter false false .ja true = .ja ∧
+    unionsbeamter false true .ja false = .ja ∧ unionsbeamter false true .nein false = .nein ∧
+    unionsbeamter false true .offen false = .offen ∧ unionsbeamter false false .ja false = .nein := by decide
+
+/-- Angestrebte Funktion eines Kandidaten (§ 74 Abs 1 Z 4d). -/
+inductive Funktion74 where
+  /-- Funktion als Amtsträger (Z 4a). -/
+  | amtstraeger
+  /-- vergleichbare Position: oberstes Vollzugsorgan des Bundes oder eines Bundeslandes. -/
+  | oberstesVollzugsorgan
+  /-- vergleichbare Position: Organ zur Kontrolle der Gesetzmäßigkeit der Vollziehung. -/
+  | kontrollorgan
+  /-- eine andere Funktion. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 74 Abs 1 Z 4d: Kandidat für ein Amt ist, wer sich in einem Wahlkampf, Bewerbungs- oder Auswahlverfahren
+    (`imVerfahren`) zu einer der genannten Funktionen befindet, sofern die Erlangung der Funktion nicht gänzlich
+    unwahrscheinlich ist (Wertung).
+    @key p74/abs1/z4d -/
+def kandidat (imVerfahren : Bool) (f : Funktion74) (nichtGaenzlichUnwahrscheinlich : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (imVerfahren && f != .andere)) nichtGaenzlichUnwahrscheinlich
+
+/-- **Befund (Z 4d):** Ohne Verfahren oder für eine andere Funktion kein Kandidat, gleich wie wahrscheinlich die Wahl ist;
+    sonst entscheidet die Wertung. -/
+theorem kandidat_grenzen (w : Wertung) :
+    kandidat false .amtstraeger w = .nein ∧ kandidat true .andere w = .nein ∧
+    kandidat true .oberstesVollzugsorgan w = w ∧ kandidat true .kontrollorgan w = w ∧ kandidat true .amtstraeger w = w := by
+  cases w <;> decide
+
+/-- § 74 Abs 1 Z 8: Computersystem sind einzelne und verbundene Vorrichtungen, die der automationsunterstützten
+    Datenverarbeitung dienen; ob die Vorrichtung verbunden ist, ändert nichts.
+    @key p74/abs1/z8 -/
+def computersystem (dientDatenverarbeitung : Bool) (_verbunden : Bool) : Bool := dientDatenverarbeitung
+
+/-- **Befund (Z 8 „sowohl einzelne als auch verbundene“):** Einzelne und verbundene Vorrichtungen stehen gleich. -/
+theorem computersystem_einzeln_oder_verbunden :
+    computersystem true false = true ∧ computersystem true true = true ∧ computersystem false true = false := by decide
+
+/-- § 74 Abs 1 Z 10: Unbares Zahlungsmittel sind körperliche oder nichtkörperliche Vorrichtungen, Gegenstände oder
+    Aufzeichnungen, ausgenommen gesetzliche Zahlungsmittel, die vor Fälschung oder missbräuchlicher Verwendung geschützt
+    sind und dem Inhaber oder Nutzer ermöglichen, Geld oder monetäre Werte zu übertragen, auch mittels digitaler
+    Tauschmittel. Ob körperlich oder nicht und ob mittels digitaler Tauschmittel, ändert nichts.
+    @key p74/abs1/z10 -/
+def unbaresZahlungsmittel (gesetzlichesZahlungsmittel geschuetzt ermoeglichtUebertragung : Bool)
+    (_koerperlich _digitalesTauschmittel : Bool) : Bool :=
+  !gesetzlichesZahlungsmittel && geschuetzt && ermoeglichtUebertragung
+
+/-- **Befund (Z 10):** Eine geschützte Bankkarte ist ein unbares Zahlungsmittel, Bargeld als gesetzliches Zahlungsmittel
+    nicht; ohne Schutz oder ohne Übertragungsfunktion ebenso nicht. -/
+theorem unbares_zahlungsmittel_grenzen :
+    unbaresZahlungsmittel false true true true false = true ∧
+    unbaresZahlungsmittel true true true true false = false ∧
+    unbaresZahlungsmittel false false true true false = false ∧
+    unbaresZahlungsmittel false true false true false = false := by decide
+
+/-- **Befund (Z 10 „nichtkörperliche oder körperliche“, „auch mittels digitaler Tauschmittel“):** Beides ändert das
+    Ergebnis nicht. -/
+theorem unbares_zahlungsmittel_form_unerheblich (g s u k k' d d' : Bool) :
+    unbaresZahlungsmittel g s u k d = unbaresZahlungsmittel g s u k' d' := rfl
+
+/-- Bereiche des § 74 Abs 1 Z 11. -/
+inductive Bereich74 where
+  | oeffentlicheSicherheit | landesverteidigung | zivilschutz | informationsUndKommunikationstechnologie
+  | katastrophen | gesundheitsdienst | versorgung | abfallUndKanal | verkehr
+  deriving DecidableEq, Repr
+
+/-- § 74 Abs 1 Z 11: Kritische Infrastruktur sind Einrichtungen, Anlagen, Systeme oder Teile davon, die für einen der
+    aufgezählten Bereiche (`bereich`, `none`: keiner davon) eine wesentliche Bedeutung haben (Wertung).
+    @key p74/abs1/z11 -/
+def kritischeInfrastruktur (bereich : Option Bereich74) (wesentlicheBedeutung : Wertung) : Wertung :=
+  match bereich with
+  | none => .nein
+  | some _ => wesentlicheBedeutung
+
+/-- **Befund (Z 11):** Ohne einen der Bereiche keine kritische Infrastruktur; sonst entscheidet die wesentliche Bedeutung. -/
+theorem kritische_infrastruktur (b : Bereich74) (w : Wertung) :
+    kritischeInfrastruktur none w = .nein ∧ kritischeInfrastruktur (some b) w = w := ⟨rfl, rfl⟩
+
+/-- Art von Daten nach § 74 Abs 2. -/
+inductive DatenArt where
+  | personenbezogen | nichtPersonenbezogen | programm
+  deriving DecidableEq, Repr
+
+/-- § 74 Abs 2: Daten sind personenbezogene und nicht personenbezogene Daten sowie Programme.
+    @key p74/abs2 -/
+def daten : DatenArt → Bool
+  | .personenbezogen => true
+  | .nichtPersonenbezogen => true
+  | .programm => true
+
+/-- **Befund (Abs 2):** Auch Programme sind Daten. -/
+theorem daten_alle : daten .personenbezogen = true ∧ daten .nichtPersonenbezogen = true ∧ daten .programm = true := by
+  decide
+
 /-! ## Schnittstelle für Offen-Ausgänge -/
 
 /-- **Satz (Monotonie, § 71):** Wer ein offenes Kriterium entscheidet, ändert kein entschiedenes Ergebnis. -/
@@ -549,10 +680,10 @@ theorem neigung_monoton :
 /-- **Befund (Z 4, Z 4a, Z 6, Abs 3):** Jede Fallgruppe genügt für sich; Entgelt hängt nur an der Bewertbarkeit in Geld;
     ohne Anstellung zählt der Einfluss nicht. -/
 theorem fallgruppen_je_fuer_sich :
-    beamter .kircheOderReligionsgesellschaft false true false = true ∧
-    beamter .kircheOderReligionsgesellschaft false false true = true ∧
-    amtstraeger true false false false = true ∧ amtstraeger false true false false = true ∧
-    amtstraeger false false true false = false ∧
+    beamter .kircheOderReligionsgesellschaft false .ja false = .ja ∧
+    beamter .kircheOderReligionsgesellschaft false .nein true = .ja ∧
+    amtstraeger true false .nein false = .ja ∧ amtstraeger false true .nein false = .ja ∧
+    amtstraeger false false .ja false = .nein ∧
     entgelt true false = true ∧ entgelt false false = false ∧
     leitend true .ja false = .ja ∧ leitend false .ja false = .nein ∧ leitend true .offen false = .offen := by decide
 

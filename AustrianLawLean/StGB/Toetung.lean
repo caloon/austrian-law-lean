@@ -20,8 +20,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`tools/paket_vorbereiten.py`): § 75 (83 Treffer, mehr als zehn: nur die ersten zehn gelesen), § 76 (58, ebenso), § 77 (4), § 78 (13, ebenso), § 79 (17, ebenso). Nicht abgefragt: VwGH und VfGH.
 * **§ 76, OGH RS0092113** (`ECLI:AT:OGH0002:1989:RS0092113`, 2025-05-13): »Das Verbrechen des Totschlags nach § 76 StGB unterscheidet sich von dem des Mordes nach § 75 StGB ausschließlich durch die besondere Gemütsbeschaffenheit des Täters zur Tatzeit.« Darum prüft das Modell die Privilegierungen auf der Grundlage der vorsätzlichen Tötung (`beurteile`).
 * **§ 76, OGH RS0092164** (`ECLI:AT:OGH0002:1975:RS0092164`, 2023-02-23): »§ 76 StGB stellt ein eigenes Tatbild dar und enthält daher nicht bloß einen namentlich angeführten Milderungsumstand« Im Modell ein eigener Ausgang (`Delikt.totschlag`) mit eigenem Strafrahmen.
-* **§ 76, OGH RS0092338** (`ECLI:AT:OGH0002:1989:RS0092338`, 2026-07-01): »Ein für die Annahme eines Totschlags nach § 76 StGB erforderliches Sich-Hinreißen-lassen in einer heftigen Gemütsbewegung setzt voraus, dass beim Täter zur Tatzeit ein tiefgreifender, mächtiger Erregungszustand der Gefühle nach Art eines "Affektsturmes" vorgelegen hat« Als Tatsache `heftigeGemuetsbewegung`.
-* **§ 76, OGH RS0092092** (`ECLI:AT:OGH0002:1990:RS0092092`, 2026-07-01): »Totschlag verlangt vielmehr die Spontaneität des Tötungsvorsatzes, für welchen der tiefgreifende und zur Tatzeit noch nicht abgeklungene Affekt kausal war.« Als Tatsache `hinreissenLassen`; ebenso RS0092283 (»ruhiger Überlegung«).
+* **§ 76, OGH RS0092338** (`ECLI:AT:OGH0002:1989:RS0092338`, 2026-07-01): »Ein für die Annahme eines Totschlags nach § 76 StGB erforderliches Sich-Hinreißen-lassen in einer heftigen Gemütsbewegung setzt voraus, dass beim Täter zur Tatzeit ein tiefgreifender, mächtiger Erregungszustand der Gefühle nach Art eines "Affektsturmes" vorgelegen hat« Als Tatfrage `heftigeGemuetsbewegung` (`Option Bool`).
+* **§ 76, OGH RS0092092** (`ECLI:AT:OGH0002:1990:RS0092092`, 2026-07-01): »Totschlag verlangt vielmehr die Spontaneität des Tötungsvorsatzes, für welchen der tiefgreifende und zur Tatzeit noch nicht abgeklungene Affekt kausal war.« Als Tatfrage `hinreissenLassen` (`Option Bool`); ebenso RS0092283 (»ruhiger Überlegung«).
 * **§ 76, OGH RS0092271** (`ECLI:AT:OGH0002:1994:RS0092271`, 2024-09-05): »Allgemein begreiflich ist eine heftige Gemütsbewegung dann, wenn das Verhältnis zwischen dem sie herbeiführenden Anlass und dem eingetretenen psychischen Ausnahmezustand allgemein verständlich ist« Ebenso RS0092127, RS0092259, RS0092072, RS0092138, RS0092115 und RS0092353 (Maßfigur des rechtstreuen Durchschnittsmenschen, sittliche Verständlichkeit, nicht aus abnormer Charakteranlage). Im Modell die Wertung `allgemeinBegreiflich`.
 * **§ 77, OGH RS0123141** (`ECLI:AT:OGH0002:2008:RS0123141`, 2008-02-19): »Für die Verwirklichung des Tatbestands der Tötung auf Verlangen ist neben einem - über das aus einer Augenblicksstimmung entspringende bloße Einverständnis des Opfers hinausgehenden - ernsthaften Verlangen des Opfers das Vorliegen eines sowohl die Tötung als auch das ernstliche und eindringliche Verlangen und den Sterbewillen des Opfers umfassenden Vorsatzes des Täters Voraussetzung.« Das Modell führt das Verlangen als zwei Wertungen; den Vorsatz darauf nicht gesondert (Annahme: der festgestellte Vorsatz umfasst ihn).
 * **§ 77, OGH RS0092179** (`ECLI:AT:OGH0002:1935:RS0092179`, 1970-10-08): »Tötung auf Verlangen liegt vor, wenn die Handlung, die unmittelbar den Tod eines anderen herbeiführt, auf dessen ausdrückliches und ernstliches Verlangen vom Täter selbst unternommen wird.« (zu § 139a StG); ebenso RS0092185 zur Abgrenzung von der Mitwirkung am Selbstmord. RS0092176 (1937, falsche Vorstellungen des Opfers) gelesen, nicht übernommen (alte Fassung).
@@ -53,9 +53,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 
 * **Privilegierungen (`privileg_77_schlaegt_mord`, `ohne_privileg_mord`, `offenes_privileg_offen`):** Steht eine der Privilegierungen (§§ 76, 77, 79) fest und die anderen sind verneint, gilt sie; ist eine offen, bleibt auch das Ergebnis offen.
 * **Strafrahmen (`rahmen_77_bis_totschlag_ab`, `alle_verbrechen`, `mord_unverjaehrbar`):** Das Höchstmaß der Tötung auf Verlangen (fünf Jahre) ist das Mindestmaß des Totschlags; alle vier Delikte sind Verbrechen; Mord verjährt nach dem Modell des § 57 in `StGB.AllgemeinerTeil` nicht.
-* **Mitwirkung an der Selbsttötung (`hilfe_grenze_18`, `hilfe_ohne_aufklaerung`, `verleiten_immer`):** Physische Hilfe an eine Siebzehnjährige erfüllt § 78 Abs 2 Z 1 immer; bei einer Achtzehnjährigen, die an einer Krankheit nach § 6 Abs 3 StVfG leidet, aufgeklärt ist und ohne verwerflichen Beweggrund unterstützt wird, ist der Tatbestand nicht erfüllt; fehlt die Aufklärung, ist er erfüllt. Verleiten erfüllt Abs 1 bei jeder Person.
+* **Mitwirkung an der Selbsttötung (`hilfe_grenze_18`, `hilfe_ohne_aufklaerung`, `verleiten_immer`):** Physische Hilfe an eine Siebzehnjährige erfüllt § 78 Abs 2 Z 1 immer; bei einer Achtzehnjährigen, die an einer Krankheit nach § 6 Abs 3 StVfG leidet, aufgeklärt ist und ohne verwerflichen Beweggrund unterstützt wird, ist der Tatbestand nicht erfüllt; fehlt die Aufklärung, ist er erfüllt. Verleiten erfüllt Abs 1 bei jeder Person ab vierzehn; bei Unmündigen nach dem Wortlaut auch, nach der Lesart der Rechtsprechung ist es Mord. Fehlt der objektive Tatbestand fest, ist § 78 auch bei offenem Vorsatz nicht erfüllt (`beispiel_mitwirkung_vorsatz`).
 
-**Annahmen:** Tatsachen sind Pflichtfelder; der Vorsatz (§ 7 Abs 1) ist eine Tatfrage als `Option Bool` (`none`: nicht festgestellt, dann offen). Unbestimmte Begriffe („allgemein begreiflich“, „ernstlich“, „eindringlich“, „unter der Einwirkung des Geburtsvorgangs“, „verwerflicher Beweggrund“) sind Wertungen. „Tatbestand nicht erfüllt“ heißt nicht „straflos“: Fahrlässigkeitsdelikte, Versuch und Beteiligung bleiben außerhalb des Modells.
+**Annahmen:** Tatsachen sind Pflichtfelder; der Vorsatz (§ 7 Abs 1), die heftige Gemütsbewegung und das Sich-Hinreißen-Lassen (§ 76) sind Tatfragen als `Option Bool` (`none`: nicht festgestellt, dann offen). Unbestimmte Begriffe („allgemein begreiflich“, „ernstlich“, „eindringlich“, „unter der Einwirkung des Geburtsvorgangs“, „verwerflicher Beweggrund“) sind Wertungen. „Tatbestand nicht erfüllt“ heißt nicht „straflos“: Fahrlässigkeitsdelikte, Versuch und Beteiligung bleiben außerhalb des Modells.
 
 ## Nicht modelliert
 
@@ -114,10 +114,11 @@ structure Tat where
   todEinesAnderen : Bool
   /-- Vorsatz (§ 7 Abs 1), Tatfrage; `none`: nicht festgestellt. -/
   vorsatz : Option Bool
-  /-- § 76: heftige Gemütsbewegung zur Tatzeit (tiefgreifender Affekt, RS0092338), Tatfrage. -/
-  heftigeGemuetsbewegung : Bool
-  /-- § 76: „dazu hinreißen läßt“: der Tötungsentschluss entsteht spontan aus dem Affekt (RS0092092), Tatfrage. -/
-  hinreissenLassen : Bool
+  /-- § 76: heftige Gemütsbewegung zur Tatzeit (tiefgreifender Affekt, RS0092338), Tatfrage; `none`: nicht festgestellt. -/
+  heftigeGemuetsbewegung : Option Bool
+  /-- § 76: „dazu hinreißen läßt“: der Tötungsentschluss entsteht spontan aus dem Affekt (RS0092092), Tatfrage; `none`:
+      nicht festgestellt. -/
+  hinreissenLassen : Option Bool
   /-- § 76: die Gemütsbewegung ist allgemein begreiflich (Wertung). -/
   allgemeinBegreiflich : Wertung
   /-- § 77: das Verlangen des Getöteten ist ernstlich (Wertung). -/
@@ -134,7 +135,7 @@ structure Tat where
 
 /-- § 76: Die Privilegierung des Totschlags als Wertung. -/
 def privileg76 (t : Tat) : Wertung :=
-  Wertung.und (Wertung.ofBool (t.heftigeGemuetsbewegung && t.hinreissenLassen)) t.allgemeinBegreiflich
+  Wertung.und (Wertung.und (ausFeststellung t.heftigeGemuetsbewegung) (ausFeststellung t.hinreissenLassen)) t.allgemeinBegreiflich
 
 /-- § 77: „auf dessen ernstliches und eindringliches Verlangen“. -/
 def privileg77 (t : Tat) : Wertung := Wertung.und t.verlangenErnstlich t.verlangenEindringlich
@@ -185,7 +186,7 @@ def Ergebnis.strafrahmen : Ergebnis → Option Rahmen
 
 /-- Musterfall einer vorsätzlichen Tötung ohne Privilegierung. -/
 def muster : Tat :=
-  { todEinesAnderen := true, vorsatz := some true, heftigeGemuetsbewegung := false, hinreissenLassen := false,
+  { todEinesAnderen := true, vorsatz := some true, heftigeGemuetsbewegung := some false, hinreissenLassen := some false,
     allgemeinBegreiflich := .nein, verlangenErnstlich := .nein, verlangenEindringlich := .nein, mutterUndKind := false,
     waehrendGeburt := false, unterEinwirkungGeburt := .nein }
 
@@ -206,9 +207,13 @@ theorem verlangen_braucht_beides :
 /-- **Befund (§ 76):** Eine heftige, allgemein begreifliche Gemütsbewegung, die zur spontanen Tötung hinreißt, ergibt
     Totschlag; ohne Spontaneität (ruhige Überlegung, RS0092283) bleibt es Mord. -/
 theorem totschlag_braucht_hinreissen :
-    beurteile { muster with heftigeGemuetsbewegung := true, hinreissenLassen := true, allgemeinBegreiflich := .ja } =
+    beurteile { muster with heftigeGemuetsbewegung := some true, hinreissenLassen := some true, allgemeinBegreiflich := .ja } =
       .tatbestand .totschlag ∧
-    beurteile { muster with heftigeGemuetsbewegung := true, hinreissenLassen := false, allgemeinBegreiflich := .ja } =
+    beurteile { muster with heftigeGemuetsbewegung := some true, hinreissenLassen := some false, allgemeinBegreiflich := .ja } =
+      .tatbestand .mord ∧
+    beurteile { muster with heftigeGemuetsbewegung := none, hinreissenLassen := some true, allgemeinBegreiflich := .ja } = .offen ∧
+    beurteile { muster with heftigeGemuetsbewegung := some true, hinreissenLassen := none, allgemeinBegreiflich := .ja } = .offen ∧
+    beurteile { muster with heftigeGemuetsbewegung := none, hinreissenLassen := some false, allgemeinBegreiflich := .ja } =
       .tatbestand .mord := by decide
 
 /-- **Befund (§ 79):** Die Mutter, die ihr Kind während der Geburt tötet, begeht § 79; nach der Geburt nur, solange sie
@@ -221,12 +226,12 @@ theorem kindestoetung_beispiele :
 
 /-- **Befund:** Ist eine Privilegierung offen und keine andere fest, bleibt das Ergebnis offen. -/
 theorem offenes_privileg_offen :
-    beurteile { muster with allgemeinBegreiflich := .offen, heftigeGemuetsbewegung := true, hinreissenLassen := true } = .offen := by
+    beurteile { muster with allgemeinBegreiflich := .offen, heftigeGemuetsbewegung := some true, hinreissenLassen := some true } = .offen := by
   decide
 
 /-- **Befund:** Treffen zwei Privilegierungen fest zusammen, wählt das Modell keinen Strafrahmen. -/
 theorem zwei_privilegierungen :
-    beurteile { muster with mutterUndKind := true, waehrendGeburt := true, heftigeGemuetsbewegung := true, hinreissenLassen := true, allgemeinBegreiflich := .ja } = .mehrerePrivilegierungen ∧
+    beurteile { muster with mutterUndKind := true, waehrendGeburt := true, heftigeGemuetsbewegung := some true, hinreissenLassen := some true, allgemeinBegreiflich := .ja } = .mehrerePrivilegierungen ∧
     Ergebnis.strafrahmen .mehrerePrivilegierungen = none := by decide
 
 /-- **Befund (feststehend schlägt offen):** Ohne Tod eines anderen ist das Ergebnis `keineToetung`, auch wenn alles
@@ -310,21 +315,26 @@ inductive Ergebnis78 where
 def fallAbs2 (m : Mitwirkung) : Wertung :=
   Wertung.oder (Wertung.ofBool (minderjaehrig m.alter || !m.krankheitStVfG || !m.aufgeklaertStVfG)) m.verwerflicherBeweggrund
 
-/-- § 78: Prüfung der Mitwirkung an der Selbsttötung. Verleiten erfüllt Abs 1 bei jeder Person; physische Hilfe erfüllt
-    Abs 2 nur in einem Fall der Z 1 bis 3; nach der Lesart der Rechtsprechung ist die Tat an einem Unmündigen Mord.
+/-- § 78 ohne den Vorsatz: Verleiten erfüllt Abs 1; physische Hilfe erfüllt Abs 2 nur in einem Fall der Z 1 bis 3; nach
+    der Lesart der Rechtsprechung ist die Tat an einem Unmündigen Mord.
     @key p78/abs1, p78/abs2/s1 -/
-def mitwirkung (l : Lesart78) (m : Mitwirkung) : Ergebnis78 :=
+def mitwirkungObjektiv (l : Lesart78) (m : Mitwirkung) : Ergebnis78 :=
   if !(m.verleitet || m.physischeHilfe) then .nichtErfuellt
-  else match m.vorsatz with
-    | none => .offen
-    | some false => .nichtErfuellt
-    | some true =>
-      if l = .rechtsprechung && unmuendig m.alter then .mordNachRechtsprechung
-      else if m.verleitet then .abs1
-      else match fallAbs2 m with
-        | .ja => .abs2
-        | .nein => .nichtErfuellt
-        | .offen => .offen
+  else if l = .rechtsprechung && unmuendig m.alter then .mordNachRechtsprechung
+  else if m.verleitet then .abs1
+  else match fallAbs2 m with
+    | .ja => .abs2
+    | .nein => .nichtErfuellt
+    | .offen => .offen
+
+/-- § 78 mit dem Vorsatz (§ 7 Abs 1): Steht fest, dass der objektive Tatbestand fehlt oder der Vorsatz fehlt, ist § 78
+    nicht erfüllt; sonst entscheidet der Vorsatz („feststehend schlägt offen“). -/
+def mitwirkung (l : Lesart78) (m : Mitwirkung) : Ergebnis78 :=
+  match mitwirkungObjektiv l m, m.vorsatz with
+  | .nichtErfuellt, _ => .nichtErfuellt
+  | _, some false => .nichtErfuellt
+  | r, some true => r
+  | _, none => .offen
 
 /-- Strafrahmen nach § 78 Abs 1 und 2: sechs Monate bis fünf Jahre. -/
 def rahmen78 : Rahmen := ⟨6, 60, false⟩
@@ -353,7 +363,7 @@ theorem hilfe_ohne_aufklaerung (l : Lesart78) :
 theorem verleiten_immer (l : Lesart78) (a : Nat) (h : 14 ≤ a) :
     mitwirkung l { musterHilfe with verleitet := true, physischeHilfe := false, alter := a } = .abs1 := by
   have hu : unmuendig a = false := by simp [unmuendig]; omega
-  cases l <;> simp [mitwirkung, musterHilfe, hu]
+  cases l <;> simp [mitwirkung, mitwirkungObjektiv, musterHilfe, hu]
 
 /-- **Befund (Lesarten, Spannung):** Verleitet jemand eine Dreizehnjährige zur Selbsttötung, ist das nach dem Wortlaut § 78
     Abs 1, nach der Rechtsprechung Mord. -/
@@ -365,16 +375,18 @@ theorem lesarten_unmuendig_verschieden :
 theorem lesarten_ab_vierzehn_gleich (m : Mitwirkung) (h : 14 ≤ m.alter) :
     mitwirkung .wortlaut m = mitwirkung .rechtsprechung m := by
   have hu : unmuendig m.alter = false := by simp [unmuendig]; omega
-  simp [mitwirkung, hu]
+  simp [mitwirkung, mitwirkungObjektiv, hu]
 
 /-- **Befund:** Ohne Verleiten und ohne physische Hilfe ist § 78 nicht erfüllt. -/
 theorem ohne_handlung_nicht (l : Lesart78) (m : Mitwirkung) (h1 : m.verleitet = false) (h2 : m.physischeHilfe = false) :
     mitwirkung l m = .nichtErfuellt := by
-  simp [mitwirkung, h1, h2]
+  simp [mitwirkung, mitwirkungObjektiv, h1, h2]
 
 /-- Nicht-Leerheit: Vorsatz offen und Vorsatz fehlend. -/
 theorem beispiel_mitwirkung_vorsatz :
-    mitwirkung .wortlaut { musterHilfe with vorsatz := none } = .offen ∧
+    mitwirkung .wortlaut { musterHilfe with vorsatz := none } = .nichtErfuellt ∧
+    mitwirkung .wortlaut { musterHilfe with vorsatz := none, alter := 16 } = .offen ∧
+    mitwirkung .wortlaut { musterHilfe with vorsatz := some false, verwerflicherBeweggrund := .offen } = .nichtErfuellt ∧
     mitwirkung .wortlaut { musterHilfe with vorsatz := some false, alter := 16 } = .nichtErfuellt := by decide
 
 /-- **Befund:** § 78 ist ein Verbrechen (Höchstmaß fünf Jahre). -/

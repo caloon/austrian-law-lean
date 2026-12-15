@@ -20,7 +20,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **§ 92, OGH RS0093155** (`ECLI:AT:OGH0002:1978:RS0093155`, 2012-05-10): »Gröblichkeit im Sinne dieser Gesetzestelle liegt vor, wenn der Täter durch seine Tat zu erkennen gibt, dass ihm an der Bereitschaft, seinen Pflichten nachzukommen, erheblich mangelt« Ebenso RS0093116, RS0093109; im Modell die Wertung `groeblichVernachlaessigt`.
 * **§ 92, OGH RS0093116** (`ECLI:AT:OGH0002:1983:RS0093116`, 2012-05-10): »In subjektiver Hinsicht müssen sowohl die Pflichtwidrigkeit als auch jene Umstände, die deren Gröblichkeit auszumachen, vom Tätervorsatz umfasst sein.« Im Modell der Vorsatz (`vorsatz`); für die Schädigung genügt Fahrlässigkeit (Wortlaut).
 * **§ 92:** RS0093067 (Idealkonkurrenz mit Körperverletzung) gelesen, nicht übernommen.
-* **§ 93, OGH RS0093187** (`ECLI:AT:OGH0002:1979:RS0093187`, 1979-05-08): »Keine beträchtliche Körperverletzung oder Gesundheitsschädigung bei leichten Verletzungen oder Gesundheitsschädigungen im Ausmaße von nicht mehr als drei Tagen« Im Modell steckt das in der Tatsache `gefahrHerbeigefuehrt`.
+* **§ 93, OGH RS0093187** (`ECLI:AT:OGH0002:1979:RS0093187`, 1979-05-08): »Keine beträchtliche Körperverletzung oder Gesundheitsschädigung bei leichten Verletzungen oder Gesundheitsschädigungen im Ausmaße von nicht mehr als drei Tagen« Im Modell steckt das in der Wertung `gefahrHerbeigefuehrt`.
 * **§ 93, OGH RS0093192** (`ECLI:AT:OGH0002:1979:RS0093192`, 1979-05-08): »Die Herbeiführung der Gefahr des Todes oder der beträchtlichen Körperverletzung oder Gesundheitsschädigung muß vom Täter wenigstens fahrlässig erfolgt sein.« Bestätigt den Wortlaut („wenn auch nur fahrlässig“).
 * **§ 93, OGH RS0093086** (`ECLI:AT:OGH0002:1977:RS0093086`, 1991-03-12): »Das Obhutsverhältnis (hier: des Stiefvaters) ist von der allenfalls einen anderen (primär) treffenden Fürsorgepflicht (hier: der Kindesmutter) unabhängig.«
 
@@ -36,7 +36,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **Folgen (`quaelen_folgen`, `ueberanstrengung_abs2_wie_92`):** Grundtatbestand bis drei Jahre (§ 93: bis zwei), mit schwerer Dauerfolge sechs Monate bis fünf Jahre, mit Tod ein bis zehn Jahre; § 93 Abs 2 übernimmt die Rahmen des § 92 Abs 3.
 * **Feststehend schlägt offen (`ohne_fuersorge_nicht`):** Fehlt die Fürsorge oder Obhut fest, ist § 92 nicht erfüllt, auch wenn die Qualen offen sind.
 
-**Annahmen:** Tatsachen sind Pflichtfelder, Vorsatz ist eine Tatfrage als `Option Bool`; Fürsorge, Wehrlosigkeit, Qualen, Gröblichkeit und Beträchtlichkeit sind Wertungen. „Tatbestand nicht erfüllt“ heißt nicht „straflos“.
+**Annahmen:** Tatsachen sind Pflichtfelder, Vorsatz ist eine Tatfrage als `Option Bool`; Fürsorge, Wehrlosigkeit, Qualen, Gröblichkeit, Beträchtlichkeit, die Überanstrengung und die Gefahr nach § 93 sind Wertungen. „Tatbestand nicht erfüllt“ heißt nicht „straflos“.
 
 ## Nicht modelliert
 
@@ -142,13 +142,13 @@ structure Ueberanstrengung where
   alter : Nat
   /-- Das Opfer ist wegen seines Gesundheitszustandes offensichtlich schonungsbedürftig (Wertung). -/
   schonungsbeduerftig : Wertung
-  /-- Der Täter überanstrengt es. -/
-  ueberanstrengt : Bool
+  /-- Der Täter überanstrengt es (Wertung: das Maß der Anstrengung ist ein unbestimmter Begriff). -/
+  ueberanstrengt : Wertung
   /-- aus Bosheit oder rücksichtslos (Wertung). -/
   bosheitOderRuecksichtslos : Wertung
   /-- Dadurch, wenn auch nur fahrlässig, die Gefahr des Todes oder einer beträchtlichen Körperverletzung oder
-      Gesundheitsschädigung herbeigeführt. -/
-  gefahrHerbeigefuehrt : Bool
+      Gesundheitsschädigung herbeigeführt (Wertung: „beträchtlich“, RS0093187). -/
+  gefahrHerbeigefuehrt : Wertung
   /-- Abs 2: Folge der Tat. -/
   folge : Folge
   deriving Repr
@@ -158,13 +158,13 @@ structure Ueberanstrengung where
 def ueberanstrengung (u : Ueberanstrengung) : Ergebnis :=
   ausWertung
     (Wertung.und (Wertung.und u.abhaengigOderFuersorge (Wertung.oder (Wertung.ofBool (minderjaehrig u.alter)) u.schonungsbeduerftig))
-      (Wertung.und (Wertung.ofBool (u.ueberanstrengt && u.gefahrHerbeigefuehrt)) u.bosheitOderRuecksichtslos))
+      (Wertung.und (Wertung.und u.ueberanstrengt u.gefahrHerbeigefuehrt) u.bosheitOderRuecksichtslos))
     (rahmenAbs3 ⟨0, 24, 0⟩ u.folge)
 
 /-- Musterfall: Ein Lehrherr überanstrengt einen sechzehnjährigen Lehrling rücksichtslos. -/
 def musterU : Ueberanstrengung :=
-  { abhaengigOderFuersorge := .ja, alter := 16, schonungsbeduerftig := .nein, ueberanstrengt := true,
-    bosheitOderRuecksichtslos := .ja, gefahrHerbeigefuehrt := true, folge := .keine }
+  { abhaengigOderFuersorge := .ja, alter := 16, schonungsbeduerftig := .nein, ueberanstrengt := .ja,
+    bosheitOderRuecksichtslos := .ja, gefahrHerbeigefuehrt := .ja, folge := .keine }
 
 /-- **Befund (Abs 2):** Bei schwerer Dauerfolge oder Tod gelten dieselben Rahmen wie in § 92 Abs 3; ohne Folge bis zwei
     Jahre statt bis drei. -/
@@ -175,7 +175,9 @@ theorem ueberanstrengung_abs2_wie_92 (f : Folge) (h : f ≠ .keine) : rahmenAbs3
 theorem beispiel_ueberanstrengung :
     ueberanstrengung musterU = .erfuellt ⟨0, 24, 0⟩ ∧
     ueberanstrengung { musterU with folge := .tod } = .erfuellt ⟨12, 120, 0⟩ ∧
-    ueberanstrengung { musterU with gefahrHerbeigefuehrt := false } = .nichtErfuellt ∧
+    ueberanstrengung { musterU with gefahrHerbeigefuehrt := .nein } = .nichtErfuellt ∧
+    ueberanstrengung { musterU with ueberanstrengt := .offen } = .offen ∧
+    ueberanstrengung { musterU with ueberanstrengt := .nein, gefahrHerbeigefuehrt := .offen } = .nichtErfuellt ∧
     ueberanstrengung { musterU with bosheitOderRuecksichtslos := .offen } = .offen ∧
     ueberanstrengung { musterU with alter := 18 } = .nichtErfuellt := by decide
 

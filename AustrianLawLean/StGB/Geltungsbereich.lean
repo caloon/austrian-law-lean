@@ -29,12 +29,12 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **§ 64:** RS0131654 (Idealkonkurrenz), RS0092267 (Nichtigkeitsgrund), RS0092194 (Beamter in Ausübung des Dienstes) gelesen, nicht übernommen.
 * **§ 65, OGH RS0092169** (`ECLI:AT:OGH0002:1986:RS0092169`, 2020-05-08): »Der Einleitungssatz des § 65 StGB stellt auf die Anwendbarkeit der §§ 63, 64 StGB auf die individuelle (Auslandstat) Tat ab, nicht aber auf die abstrakte "strafbare Handlung"« Im Modell `katalog_ohne_bedingung_dann_65`.
 * **§ 65, OGH RS0124030** (`ECLI:AT:OGH0002:2008:RS0124030`, 2026-04-21): »War der im Inland betretene Täter zur Zeit der Tat Ausländer, so wird die (stellvertretende) Strafgerichtsbarkeit gemäß § 65 Abs 1 Z 2 StGB nur dann in Anspruch genommen, wenn er aus einem anderen Grund als wegen der Art oder Eigenschaft seiner Tat nicht an das Ausland ausgeliefert werden kann.« Im Modell die Tatsache `nichtAuslieferbarAndererGrund`.
-* **§ 65, OGH RS0129745** (`ECLI:AT:OGH0002:2014:RS0129745`, 2021-09-14): »Bilden in verschiedenen Staaten gesetzte Ausführungshandlungen eine tatbestandliche Handlungseinheit, genügt es, wenn die Tat nur nach einem der in Betracht kommenden Tatortgesetze mit Strafe bedroht ist« Im Modell `hoechstmass65` mit der strengsten Tatortdrohung.
+* **§ 65, OGH RS0129745** (`ECLI:AT:OGH0002:2014:RS0129745`, 2021-09-14): »Bilden in verschiedenen Staaten gesetzte Ausführungshandlungen eine tatbestandliche Handlungseinheit, genügt es, wenn die Tat nur nach einem der in Betracht kommenden Tatortgesetze mit Strafe bedroht ist« und weiter »Die dem Gesetz somit zugrunde liegende Bevorzugung strengeren Rechts schlägt auch auf die Günstigkeitsklausel nach § 65 Abs 2 StGB durch. Demnach darf der Täter bei der Bestimmung der Strafe (nur) nicht ungünstiger gestellt werden als nach dem strengeren (im Verhältnis zu ö Recht dennoch günstigeren) Tatortrecht.« Im Modell `geltung65` (ein Tatortgesetz genügt) und `hoechstmass65` (das strengere Tatortrecht).
 * **§ 65, OGH RS0092423** (`ECLI:AT:OGH0002:1976:RS0092423`, 2022-06-02): »§ 65 Abs 2 StGB ist eine Strafbemessungsvorschrift für (im Inland gemäß § 65 StGB zu verfolgende) Auslandstaten« RS0092340, RS0132763, RS0092267, RS0092377, RS0121837, RS0125243 (Verfahren) gelesen.
 * **§ 66, OGH RS0091205** (`ECLI:AT:OGH0002:1976:RS0091205`, 2003-08-11): »§ 66 StGB setzt eine für die Tat, deretwegen der Täter im Inland bestraft wird, im Ausland verbüßte Strafe voraus« Im Modell `anrechnung66` (nur verbüßte Tage). RS0092272, RS0096000, RS0105883, RS0090804, RS0091089, RS0091728, RS0091280, RS0086545, RS0091756 gelesen.
 * **§ 67, OGH RS0091853** (`ECLI:AT:OGH0002:1981:RS0091853`, 2025-10-15): »Schon ein Zwischenerfolg wirkt tatortbegründend, umsomehr der Enderfolg.« Im Modell zählen alle Erfolgsorte.
-* **§ 67, OGH RS0132280** (`ECLI:AT:OGH0002:2018:RS0132280`, 2018-12-19): »Da die abstrakte Gefahr keinen Erfolg iSd § 67 Abs 2 StGB darstellt, ist insoweit ‑ auch bei sogenannten Internetdelikten ‑ der Handlungsort der einzig mögliche Anknüpfungspunkt für die allfällige Bejahung eines inländischen Tatorts.« Im Modell hat ein abstraktes Gefährdungsdelikt keine Erfolgsorte.
-* **§ 67, OGH RS0091813** (`ECLI:AT:OGH0002:1987:RS0091813`, 2025-07-24): »Ein aus mehreren Teilakten bestehendes, an sich aber einheitliches Tatgeschehen ist nach dem Recht zu beurteilen, das zur Zeit der Begehung des letzten Teilaktes in Geltung steht« Im Modell `tatzeit` mit mehreren Handlungstagen. RS0091802, RS0127316, RS0130479, RS0132692, RS0092066, RS0092073, RS0092090 gelesen.
+* **§ 67, OGH RS0132280** (`ECLI:AT:OGH0002:2018:RS0132280`, 2018-12-19): »Da die abstrakte Gefahr keinen Erfolg iSd § 67 Abs 2 StGB darstellt, ist insoweit ‑ auch bei sogenannten Internetdelikten ‑ der Handlungsort der einzig mögliche Anknüpfungspunkt für die allfällige Bejahung eines inländischen Tatorts.« Im Modell ist das eine Vorgabe für die Eingabe: Bei einem abstrakten Gefährdungsdelikt sind keine Erfolgsorte (`Orte.erfolg`) einzutragen; der Code prüft die Deliktsart nicht.
+* **§ 67, OGH RS0091813** (`ECLI:AT:OGH0002:1987:RS0091813`, 2025-07-24): »Ein aus mehreren Teilakten bestehendes, an sich aber einheitliches Tatgeschehen ist nach dem Recht zu beurteilen, das zur Zeit der Begehung des letzten Teilaktes in Geltung steht« Im Modell ist die Eingabe von `tatzeit` der Tag des letzten Teilakts; mehrere Teilakte bildet der Code nicht ab. RS0091802, RS0127316, RS0130479, RS0132692, RS0092066, RS0092073, RS0092090 gelesen.
 
 ## Spannungen
 
@@ -53,7 +53,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 
 ## Nicht modelliert
 
-@nicht-modelliert p64/abs1/z3/satz2: Fortsetzung des Satzes der Z 3 (im RIS-Text am „ABl.“ getrennt), mit Z 3 als unbedingte Katalogziffer erfasst.
+Mehrere Ziffern des § 64 für dieselbe Tat (etwa Z 4a und Z 9) kennt das Modell nicht; es prüft eine Ziffer je Eingabe. Leere Ortslisten gelten als „kein inländischer Ort“.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -117,15 +117,24 @@ structure Bezug where
   taeterImInland : Bool
   /-- Täter kann nicht ausgeliefert werden -/
   nichtAuslieferbar : Bool
+  /-- Z 2: Die Tat richtet sich gegen einen österreichischen Beamten, Amtsträger oder Schiedsrichter während oder wegen der
+      Vollziehung seiner Aufgaben, oder der Täter begeht sie als solcher. -/
+  oesterreichischeAmtsstellung : Bool
+  /-- Z 3: Die Beweisaussage betrifft ein Ermittlungsverfahren nach der StPO oder der EUStA-Verordnung oder ein Verfahren,
+      das bei einem österreichischen Gericht oder einer österreichischen Verwaltungsbehörde anhängig ist. -/
+  oesterreichischesVerfahren : Bool
+  /-- Z 6: Österreich ist zur Verfolgung auch im Ausland begangener Taten unabhängig vom Tatortrecht verpflichtet. -/
+  verfolgungspflicht : Bool
   /-- Z 2a lit b: zugunsten eines österreichischen Amtsträgers oder Schiedsrichters -/
   zugunstenAmtstraeger : Bool
   /-- Z 4b: Entwicklung nuklearer oder radiologischer Kampfmittel im Auftrag eines Atomwaffenstaats -/
   atomwaffenstaat : Bool
   /-- Z 5 lit a: gegen ein österreichisches Luftfahrzeug gerichtet -/
   oesterreichischesLuftfahrzeug : Bool
-  /-- Z 5 lit b, Z 5a lit a: Luftfahrzeug landet in Österreich, Täter noch an Bord (Z 5a: mit letztem Abflug- oder nächstem
-      Landepunkt in Österreich) -/
+  /-- Z 5 lit b, Z 5a lit a: Luftfahrzeug landet in Österreich, Täter noch an Bord -/
   landetMitTaeter : Bool
+  /-- Z 5a lit a: Das Luftfahrzeug hat seinen letzten Abflugpunkt oder nächsten planmäßigen Landepunkt in Österreich. -/
+  abflugOderLandepunktInland : Bool
   /-- Z 5 lit c, Z 5a lit b: ohne Besatzung an jemanden mit Geschäftssitz oder ständigem Aufenthalt in Österreich vermietet -/
   vermietetInland : Bool
   /-- Z 8: Die unmittelbare Tat (oder Vortat) wurde im Inland begangen. -/
@@ -138,11 +147,14 @@ structure Bezug where
   deriving Repr
 
 /-- § 64 Abs 1: Bedingung der Ziffer ohne den Wertungsteil (österreichische Interessen).
-    @key p64/abs1/satz1, p64/abs1/z1, p64/abs1/z2, p64/abs1/z2a/satz1, p64/abs1/z2a/lita, p64/abs1/z2a/litb, p64/abs1/z3/satz1, p64/abs1/z4, p64/abs1/z4a/satz1, p64/abs1/z4a/lita, p64/abs1/z4a/litc, p64/abs1/z4b, p64/abs1/z4c/satz1, p64/abs1/z4c/lita, p64/abs1/z4c/litc, p64/abs1/z5/satz1, p64/abs1/z5/lita, p64/abs1/z5/litb, p64/abs1/z5/litc, p64/abs1/z5/litd, p64/abs1/z5a/satz1, p64/abs1/z5a/lita, p64/abs1/z5a/litb, p64/abs1/z6, p64/abs1/z7, p64/abs1/z8, p64/abs1/z9/satz1, p64/abs1/z9/lita, p64/abs1/z9/litb, p64/abs1/z9/litc, p64/abs1/z9/litd, p64/abs1/z9/lite, p64/abs1/z9/litf, p64/abs1/z11 -/
+    @key p64/abs1/satz1, p64/abs1/z1, p64/abs1/z2, p64/abs1/z2a/satz1, p64/abs1/z2a/lita, p64/abs1/z2a/litb, p64/abs1/z3/satz1, p64/abs1/z3/satz2, p64/abs1/z4, p64/abs1/z4a/satz1, p64/abs1/z4a/lita, p64/abs1/z4a/litc, p64/abs1/z4b, p64/abs1/z4c/satz1, p64/abs1/z4c/lita, p64/abs1/z4c/litc, p64/abs1/z5/satz1, p64/abs1/z5/lita, p64/abs1/z5/litb, p64/abs1/z5/litc, p64/abs1/z5/litd, p64/abs1/z5a/satz1, p64/abs1/z5a/lita, p64/abs1/z5a/litb, p64/abs1/z6, p64/abs1/z7, p64/abs1/z8, p64/abs1/z9/satz1, p64/abs1/z9/lita, p64/abs1/z9/litb, p64/abs1/z9/litc, p64/abs1/z9/litd, p64/abs1/z9/lite, p64/abs1/z9/litf, p64/abs1/z11 -/
 def fest64 (z : Ziffer64) (b : Bezug) : Bool :=
   let auslaenderNichtAuslieferbar := !b.taeterOesterreicher && b.taeterImInland && b.nichtAuslieferbar
   match z with
-  | .z1 | .z2 | .z3 | .z6 => true
+  | .z1 => true
+  | .z2 => b.oesterreichischeAmtsstellung
+  | .z3 => b.oesterreichischesVerfahren
+  | .z6 => b.verfolgungspflicht
   | .z2a => b.taeterOesterreicher || b.zugunstenAmtstraeger
   | .z4 => b.nichtAuslieferbar
   | .z4a => b.taeterOesterreicher || b.opferOesterreicher || b.taeterAufenthaltInland || b.opferAufenthaltInland ||
@@ -152,7 +164,7 @@ def fest64 (z : Ziffer64) (b : Bezug) : Bool :=
       (!b.taeterOesterreicher && (b.taeterAufenthaltInland || (b.taeterImInland && b.nichtAuslieferbar)))
   | .z5 => b.oesterreichischesLuftfahrzeug || b.landetMitTaeter || b.vermietetInland ||
       (b.taeterImInland && b.nichtAuslieferbar)
-  | .z5a => b.landetMitTaeter || b.vermietetInland
+  | .z5a => (b.landetMitTaeter && b.abflugOderLandepunktInland) || b.vermietetInland
   | .z7 => b.taeterOesterreicher && b.opferOesterreicher && b.taeterAufenthaltInland && b.opferAufenthaltInland
   | .z8 => b.vortatImInland
   | .z9 => b.taeterOesterreicher || b.spaeterOesterreicher || b.taeterAufenthaltInland || b.terrorBezug ||
@@ -165,17 +177,14 @@ def interessenGenuegen : Ziffer64 → Bool
   | .z4 | .z4a | .z4c => true
   | _ => false
 
-/-- § 64 Abs 1 und 2: Geltung nach dem Katalog. `katalog` ist die Ziffer der Strafbestimmung, die ohne eine strengere
-    Bestimmung anzuwenden wäre (Abs 2); dass eine strengere Bestimmung vorgeht, ändert nichts.
+/-- § 64 Abs 1 und 2: Geltung nach dem Katalog. `katalog` ist die Ziffer der in Abs 1 genannten Strafbestimmung, die auf die
+    Tat zuträfe. Abs 2 erweitert: Sie ist auch dann einzugeben, wenn die Bestimmung nur deshalb nicht anzuwenden ist, weil
+    die Tat mit strengerer Strafe bedroht ist; die Wirkung des Abs 2 steckt also in dieser Eingabe.
     @key p64/abs2 -/
-def katalog64 (katalog : Option Ziffer64) (_strengereNorm : Bool) (b : Bezug) (interessen : Wertung) : Wertung :=
+def katalog64 (katalog : Option Ziffer64) (b : Bezug) (interessen : Wertung) : Wertung :=
   match katalog with
   | none => .nein
   | some z => Wertung.oder (Wertung.ofBool (fest64 z b)) (Wertung.und (Wertung.ofBool (interessenGenuegen z)) interessen)
-
-/-- **Befund (Abs 2):** Die strengere Bestimmung ändert die Geltung nicht. -/
-theorem strengere_norm_unerheblich (k : Option Ziffer64) (b : Bezug) (w : Wertung) :
-    katalog64 k true b w = katalog64 k false b w := rfl
 
 /-! ## § 65: stellvertretende Strafrechtspflege -/
 
@@ -203,18 +212,20 @@ def geltung65 (tatortStrafbar tatortOhneStrafgewalt : Bool) (b : Bezug) (nichtAu
     (b.taeterOesterreicher || b.spaeterOesterreicher ||
       (!b.taeterOesterreicher && b.taeterImInland && nichtAuslieferbarAndererGrund))
 
-/-- § 65 Abs 2: Höchstmaß in Monaten nicht über dem Tatortrecht; bei mehreren Tatorten das strengste (RS0129745); ohne
-    Strafgewalt am Tatort (Abs 3) das österreichische.
+/-- § 65 Abs 2: Höchstmaß in Monaten nicht über dem Tatortrecht; bei mehreren Tatorten das strengere Tatortrecht
+    (RS0129745, letzter Satz); ohne Strafgewalt am Tatort (Abs 3) das österreichische. Dass nur Höchstmaße verglichen
+    werden, ist eine Annahme (siehe Wortlautfragen).
     @key p65/abs2 -/
 def hoechstmass65 (oesterreich : Nat) (tatorte : List Nat) : Nat :=
   match tatorte with
   | [] => oesterreich
   | t :: ts => min oesterreich ((t :: ts).foldl max 0)
 
-/-- § 65 Abs 5: vorbeugende Maßnahmen gegen Österreicher trotz Abs 4.
+/-- § 65 Abs 5: vorbeugende Maßnahmen gegen Österreicher trotz Abs 4. Für Ausländer, deren Strafbarkeit nach Abs 4
+    entfällt, sagt Abs 5 nichts (`none`).
     @key p65/abs5 -/
-def massnahmeMoeglich (oesterreicher voraussetzungen : Bool) (e : Entfall) : Bool :=
-  voraussetzungen && (!e.entfaellt || oesterreicher)
+def massnahmeMoeglich (oesterreicher voraussetzungen : Bool) (e : Entfall) : Option Bool :=
+  if !e.entfaellt || oesterreicher then some voraussetzungen else none
 
 /-! ## Zusammenführung -/
 
@@ -243,7 +254,6 @@ structure Tat where
   /-- § 63: auf einem österreichischen Schiff oder Luftfahrzeug -/
   schiffOderLuftfahrzeug : Bool
   katalog : Option Ziffer64
-  strengereNorm : Bool
   bezug : Bezug
   /-- österreichische Interessen verletzt (Wertung, RS0092209) -/
   interessen : Wertung
@@ -266,7 +276,7 @@ def kombiniere (inland flagge : Bool) (k64 : Wertung) (g65 entfaellt : Bool) : E
 /-- §§ 62 bis 65: Gelten die österreichischen Strafgesetze für die Tat?
     @key p63/t1 -/
 def geltung (t : Tat) : Ergebnis :=
-  kombiniere (inlandstat t.orte) t.schiffOderLuftfahrzeug (katalog64 t.katalog t.strengereNorm t.bezug t.interessen)
+  kombiniere (inlandstat t.orte) t.schiffOderLuftfahrzeug (katalog64 t.katalog t.bezug t.interessen)
     (geltung65 t.tatortStrafbar t.tatortOhneStrafgewalt t.bezug t.nichtAuslieferbarAndererGrund) t.entfall.entfaellt
 
 /-- Hilfssatz zur Monotonie: alle Belegungen der Wertung. -/
@@ -275,8 +285,8 @@ theorem kombiniere_verfeinert (i f g e : Bool) (k k' : Wertung) (h : k = .offen 
   revert h; cases i <;> cases f <;> cases g <;> cases e <;> cases k <;> cases k' <;> decide
 
 /-- Hilfssatz: Der Katalog ist monoton in der Wertung der Interessen. -/
-theorem katalog64_verfeinert (k : Option Ziffer64) (s : Bool) (b : Bezug) (w w' : Wertung) (h : w = .offen ∨ w = w') :
-    katalog64 k s b w = .offen ∨ katalog64 k s b w = katalog64 k s b w' := by
+theorem katalog64_verfeinert (k : Option Ziffer64) (b : Bezug) (w w' : Wertung) (h : w = .offen ∨ w = w') :
+    katalog64 k b w = .offen ∨ katalog64 k b w = katalog64 k b w' := by
   cases k with
   | none => simp [katalog64]
   | some z =>
@@ -289,7 +299,7 @@ theorem geltung_monoton (t : Tat) : Monoton (fun w : Wertung => geltung { t with
   intro w w' h
   show _ = Ergebnis.offen ∨ _ = _
   simp only [geltung]
-  rcases katalog64_verfeinert t.katalog t.strengereNorm t.bezug w w' h with h1 | h1
+  rcases katalog64_verfeinert t.katalog t.bezug w w' h with h1 | h1
   · exact kombiniere_verfeinert _ _ _ _ _ _ (Or.inl h1)
   · exact kombiniere_verfeinert _ _ _ _ _ _ (Or.inr h1)
 
@@ -297,13 +307,14 @@ theorem geltung_monoton (t : Tat) : Monoton (fun w : Wertung => geltung { t with
 def ohneBezug : Bezug :=
   { taeterOesterreicher := false, spaeterOesterreicher := false, opferOesterreicher := false,
     taeterAufenthaltInland := false, opferAufenthaltInland := false, taeterImInland := false, nichtAuslieferbar := false,
+    oesterreichischeAmtsstellung := false, oesterreichischesVerfahren := false, verfolgungspflicht := false,
     zugunstenAmtstraeger := false, atomwaffenstaat := false, oesterreichischesLuftfahrzeug := false,
-    landetMitTaeter := false, vermietetInland := false, vortatImInland := false, terrorBezug := false,
+    landetMitTaeter := false, abflugOderLandepunktInland := false, vermietetInland := false, vortatImInland := false, terrorBezug := false,
     verbandssitzInland := false }
 
 /-- Musterfall: Auslandstat eines Ausländers ohne Bezug. -/
 def muster : Tat :=
-  { orte := ⟨[false], [false], []⟩, schiffOderLuftfahrzeug := false, katalog := none, strengereNorm := false,
+  { orte := ⟨[false], [false], []⟩, schiffOderLuftfahrzeug := false, katalog := none,
     bezug := ohneBezug, interessen := .nein, tatortStrafbar := true, tatortOhneStrafgewalt := false,
     nichtAuslieferbarAndererGrund := false, entfall := ⟨false, false, false, false⟩ }
 
@@ -334,13 +345,14 @@ theorem stellvertretend :
       .stellvertretend := by decide
 
 /-- **Befund (Abs 4 und 5):** Freispruch im Tatortstaat: Strafbarkeit entfällt; Maßnahme gegen den Österreicher bleibt
-    möglich, gegen den Ausländer nicht. -/
+    möglich; für den Ausländer sagt Abs 5 nichts. -/
 theorem entfall_abs4 :
     geltung { muster with bezug := { ohneBezug with taeterOesterreicher := true }, entfall := ⟨false, true, false, false⟩ } =
       .entfaellt ∧
-    massnahmeMoeglich true true ⟨false, true, false, false⟩ = true ∧
-    massnahmeMoeglich false true ⟨false, true, false, false⟩ = false ∧
-    massnahmeMoeglich false true ⟨false, false, false, false⟩ = true := by decide
+    massnahmeMoeglich true true ⟨false, true, false, false⟩ = some true ∧
+    massnahmeMoeglich false true ⟨false, true, false, false⟩ = none ∧
+    massnahmeMoeglich false true ⟨false, false, false, false⟩ = some true ∧
+    massnahmeMoeglich true false ⟨false, true, false, false⟩ = some false := by decide
 
 /-- **Befund (Abs 2):** Höchstmaß nach dem strengsten Tatortrecht, nie über dem österreichischen. -/
 theorem hoechstmass_beispiel :
@@ -356,17 +368,22 @@ theorem inland_und_flagge :
 /-- § 65a: Verfall und Einziehung im Inland befindlicher Werte bei Taten, die am Tatort strafbar sind, aber nach §§ 62 bis
     65 nicht den österreichischen Strafgesetzen unterliegen.
     @key p65a/t1 -/
-def verfallImInland (imInland tatortStrafbar : Bool) (g : Ergebnis) : Bool :=
-  imInland && tatortStrafbar && (g == .keineGeltung)
+def verfallImInland (imInland tatortStrafbar : Bool) (g : Ergebnis) : Wertung :=
+  if !(imInland && tatortStrafbar) then .nein
+  else match g with
+    | .keineGeltung => .ja
+    | .offen => .offen
+    | _ => .nein
 
 /-- § 66: Die im Ausland verbüßte Strafe ist anzurechnen (Tage; nur Verbüßtes, RS0091205).
     @key p66/t1 -/
 def anrechnung66 (inlandTage verbuessteTage : Nat) : Nat := inlandTage - verbuessteTage
 
-/-- **Befund:** § 65a nur ohne Geltung der österreichischen Strafgesetze; § 66 rechnet Tag für Tag an. -/
+/-- **Befund:** § 65a nur ohne Geltung der österreichischen Strafgesetze, offen bei offener Geltung; § 66 rechnet Tag für Tag an. -/
 theorem verfall_und_anrechnung :
-    verfallImInland true true .keineGeltung = true ∧ verfallImInland true true .stellvertretend = false ∧
-    verfallImInland true false .keineGeltung = false ∧ anrechnung66 365 100 = 265 ∧ anrechnung66 30 60 = 0 := by decide
+    verfallImInland true true .keineGeltung = .ja ∧ verfallImInland true true .stellvertretend = .nein ∧
+    verfallImInland true true .entfaellt = .nein ∧ verfallImInland true true .offen = .offen ∧
+    verfallImInland false true .offen = .nein ∧ verfallImInland true false .keineGeltung = .nein ∧ anrechnung66 365 100 = 265 ∧ anrechnung66 30 60 = 0 := by decide
 
 /-- **Befund (Tabelle zu § 64 Abs 1):** Je Ziffer, welche Umstände allein genügen und welche nicht. -/
 theorem katalog_tabelle :
@@ -404,7 +421,13 @@ theorem katalog_tabelle :
     fest64 .z5 { ohneBezug with vermietetInland := true } = true ∧
     fest64 .z5 { ohneBezug with taeterImInland := true, nichtAuslieferbar := true } = true ∧
     fest64 .z5 { ohneBezug with taeterImInland := true } = false ∧
-    fest64 .z5a { ohneBezug with landetMitTaeter := true } = true ∧
+    fest64 .z5a { ohneBezug with landetMitTaeter := true } = false ∧
+    fest64 .z5a { ohneBezug with abflugOderLandepunktInland := true } = false ∧
+    fest64 .z5a { ohneBezug with landetMitTaeter := true, abflugOderLandepunktInland := true } = true ∧
+    fest64 .z2 ohneBezug = false ∧ fest64 .z2 { ohneBezug with oesterreichischeAmtsstellung := true } = true ∧
+    fest64 .z3 ohneBezug = false ∧ fest64 .z3 { ohneBezug with oesterreichischesVerfahren := true } = true ∧
+    fest64 .z6 ohneBezug = false ∧ fest64 .z6 { ohneBezug with verfolgungspflicht := true } = true ∧
+    fest64 .z1 ohneBezug = true ∧
     fest64 .z5a { ohneBezug with vermietetInland := true } = true ∧
     fest64 .z7 { ohneBezug with taeterOesterreicher := true, opferOesterreicher := true, taeterAufenthaltInland := true, opferAufenthaltInland := true } = true ∧
     fest64 .z7 { ohneBezug with taeterOesterreicher := true } = false ∧
@@ -435,8 +458,8 @@ theorem entfall_und_z2 :
 
 /-- **Befund (Z 4, Z 4a lit b, Z 4c lit b):** Die Verletzung österreichischer Interessen genügt nur bei diesen Ziffern. -/
 theorem interessen_nur_bei_z4_z4a_z4c :
-    katalog64 (some .z4) false ohneBezug .ja = .ja ∧ katalog64 (some .z4a) false ohneBezug .ja = .ja ∧
-    katalog64 (some .z4c) false ohneBezug .ja = .ja ∧ katalog64 (some .z5) false ohneBezug .ja = .nein ∧
-    katalog64 (some .z9) false ohneBezug .ja = .nein := by decide
+    katalog64 (some .z4) ohneBezug .ja = .ja ∧ katalog64 (some .z4a) ohneBezug .ja = .ja ∧
+    katalog64 (some .z4c) ohneBezug .ja = .ja ∧ katalog64 (some .z5) ohneBezug .ja = .nein ∧
+    katalog64 (some .z9) ohneBezug .ja = .nein := by decide
 
 end AustrianLawLean.StGB.Geltungsbereich

@@ -43,7 +43,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 
 ## Nicht modelliert
 
-@nicht-modelliert p58/abs3a: Übergangsrecht (Hemmung nach früherem Recht), keine Berechnung nach geltender Fassung.
+Nichts außer den unter „Annahmen“ genannten Vereinfachungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -53,6 +53,7 @@ namespace AustrianLawLean.StGB.Verjaehrungsablauf
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StGB.AllgemeinerTeil (Verjaehrung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 
 /-- Das spätere zweier Daten. -/
 def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
@@ -69,16 +70,48 @@ def ende58Abs1 (n : Nat) (tatende erfolg : Datum) : Datum :=
   spaeter (Datum.plusJahre tatende n)
     (frueher (Datum.plusJahre erfolg n) (Datum.plusMonate tatende (max (18 * n) 36)))
 
+/-- Ende der Frist nach § 58 Abs 2: ein Tag, oder offen, weil die gleiche schädliche Neigung offen ist und beide Enden
+    verschieden sind. Eigener Typ, damit „offen“ nicht mit „unverjährbar“ (`none` in `ende`) verwechselt wird. -/
+inductive Abs2Ende where
+  | am (d : Datum)
+  | offen
+  deriving DecidableEq, Repr
+
+instance : Verfeinerbar Abs2Ende := Verfeinerbar.flach Abs2Ende.offen
+
 /-- § 58 Abs 2: Neue Tat in der Frist aus der gleichen schädlichen Neigung: keine Verjährung vor Ablauf der Frist für die
-    neue Tat; offen, wenn die Neigung offen ist.
+    neue Tat; offen, wenn die Neigung offen ist und die neue Frist später endet (sonst ändert die Neigung nichts).
     @key p58/abs2 -/
-def ende58Abs2 (ende1 ende2 tat2 : Datum) (gleicheNeigung : Wertung) : Option Datum :=
+def ende58Abs2 (ende1 ende2 tat2 : Datum) (gleicheNeigung : Wertung) : Abs2Ende :=
   if Datum.le tat2 ende1 then
     match gleicheNeigung with
-    | .ja => some (spaeter ende1 ende2)
-    | .nein => some ende1
-    | .offen => none
-  else some ende1
+    | .ja => .am (spaeter ende1 ende2)
+    | .nein => .am ende1
+    | .offen => if spaeter ende1 ende2 = ende1 then .am ende1 else .offen
+  else .am ende1
+
+/-- **Satz (Monotonie):** Wer die gleiche schädliche Neigung entscheidet, ändert kein entschiedenes Ende. -/
+theorem ende58Abs2_monoton (e1 e2 t : Datum) : Monoton (fun w : Wertung => ende58Abs2 e1 e2 t w) := by
+  intro w w' h
+  rcases h with rfl | rfl
+  · show ende58Abs2 e1 e2 t .offen = .offen ∨ ende58Abs2 e1 e2 t .offen = ende58Abs2 e1 e2 t w'
+    unfold ende58Abs2
+    by_cases ht : Datum.le t e1 = true
+    · by_cases hs : spaeter e1 e2 = e1
+      · cases w' <;> simp [ht, hs]
+      · cases w' <;> simp [ht, hs]
+    · simp [ht]
+  · exact Or.inr rfl
+
+/-- § 58 Abs 3a: Eine nach den Abs 1 bis 3 eingetretene Hemmung bleibt wirksam, auch wenn die Tat nach einer späteren
+    Gesetzesänderung im Zeitpunkt der Hemmung schon verjährt gewesen wäre.
+    @key p58/abs3a -/
+def hemmungBleibtWirksam (eingetreten : Bool) (_nachNeuemRechtSchonVerjaehrt : Bool) : Bool := eingetreten
+
+/-- **Befund (Abs 3a):** Eine spätere Gesetzesänderung nimmt der eingetretenen Hemmung nichts. -/
+theorem abs3a_spaetere_aenderung_unerheblich :
+    hemmungBleibtWirksam true true = true ∧ hemmungBleibtWirksam true false = true ∧
+    hemmungBleibtWirksam false true = false := by decide
 
 /-- § 58 Abs 3 Z 3: Beginn der Frist bei Opfern, die zur Tatzeit minderjährig waren (Opferschutzdelikte): frühestens am
     28. Geburtstag.
@@ -117,10 +150,13 @@ theorem spaeterer_erfolg :
 
 /-- **Befund (Abs 2):** Neue Tat in der Frist mit gleicher Neigung verlängert, nach Fristende nicht; offene Neigung offen. -/
 theorem abs2_beispiel :
-    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2025, 1, 1⟩ .ja = some ⟨2030, 1, 1⟩ ∧
-    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2025, 1, 1⟩ .nein = some ⟨2026, 1, 1⟩ ∧
-    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2026, 1, 2⟩ .ja = some ⟨2026, 1, 1⟩ ∧
-    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2025, 1, 1⟩ .offen = none := by decide
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2025, 1, 1⟩ .ja = .am ⟨2030, 1, 1⟩ ∧
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2025, 1, 1⟩ .nein = .am ⟨2026, 1, 1⟩ ∧
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2026, 1, 1⟩ .ja = .am ⟨2030, 1, 1⟩ ∧
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2026, 1, 2⟩ .ja = .am ⟨2026, 1, 1⟩ ∧
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2026, 1, 2⟩ .offen = .am ⟨2026, 1, 1⟩ ∧
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2025, 6, 1⟩ ⟨2025, 1, 1⟩ .offen = .am ⟨2026, 1, 1⟩ ∧
+    ende58Abs2 ⟨2026, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2025, 1, 1⟩ .offen = .offen := by decide
 
 /-- **Befund (Abs 3 Z 3, Grenzfall 18):** Opfer geboren 10. 5. 2010: Tat am 9. 5. 2028 (minderjährig) gehemmt bis
     10. 5. 2038; Tat am 10. 5. 2028 (volljährig) nicht; ohne Opferschutzdelikt nicht (RS0122421). -/
@@ -150,7 +186,9 @@ inductive Sanktion where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1 und 3: Vollstreckungsverjährung einer Sanktion.
+/-- § 59 Abs 1 und 3: Vollstreckungsverjährung einer Sanktion. Unverjährbar nach dem 25. Abschnitt ist nur eine
+    „Strafe“ (Abs 1); Abschöpfung, Verfall und andere vorbeugende Maßnahmen verjähren nach Abs 3 in fünf Jahren (bei
+    gleichzeitiger Strafe gilt Abs 4).
     @key p59/abs1, p59/abs3 -/
 def frist59 (abschnitt25 : Bool) : Sanktion → Verjaehrung
   | .lebenslang => .unverjaehrbar
@@ -158,7 +196,7 @@ def frist59 (abschnitt25 : Bool) : Sanktion → Verjaehrung
   | .freiheitsstrafe m =>
     if abschnitt25 || 120 < m then .unverjaehrbar else if 12 < m then .jahre 15 else if 3 < m then .jahre 10 else .jahre 5
   | .geldstrafe e => if abschnitt25 then .unverjaehrbar else if 3 < e then .jahre 10 else .jahre 5
-  | .sonstige => if abschnitt25 then .unverjaehrbar else .jahre 5
+  | .sonstige => .jahre 5
 
 /-- Die längere zweier Fristen. -/
 def laenger : Verjaehrung → Verjaehrung → Verjaehrung
@@ -193,7 +231,8 @@ theorem vollstreckung_grenzen :
     frist59 false (.freiheitsstrafe 12) = .jahre 10 ∧ frist59 false (.freiheitsstrafe 13) = .jahre 15 ∧
     frist59 false (.freiheitsstrafe 3) = .jahre 5 ∧ frist59 false (.freiheitsstrafe 4) = .jahre 10 ∧
     frist59 false (.geldstrafe 3) = .jahre 5 ∧ frist59 false (.geldstrafe 4) = .jahre 10 ∧
-    frist59 true (.freiheitsstrafe 1) = .unverjaehrbar ∧ frist59 false .sonstige = .jahre 5 ∧
+    frist59 true (.freiheitsstrafe 1) = .unverjaehrbar ∧ frist59 true (.geldstrafe 1) = .unverjaehrbar ∧
+    frist59 false .sonstige = .jahre 5 ∧ frist59 true .sonstige = .jahre 5 ∧
     frist59 false .lebenslang = .unverjaehrbar := by decide
 
 /-- **Befund (Abs 4 Satz 2):** Zehn Monate Freiheitsstrafe und drei Monate Ersatzfreiheitsstrafe zählen als dreizehn. -/
@@ -246,5 +285,12 @@ theorem einzelstrafen_und_spaete_neue_strafe :
     fristGemeinsam false (some 13) none [] = .jahre 15 ∧ fristGemeinsam false none (some 13) [] = .jahre 10 ∧
     fristGemeinsam false none none [] = .jahre 0 ∧ fristGemeinsam false none none [.sonstige] = .jahre 5 ∧
     ende60Abs1 (some ⟨2025, 3, 1⟩) ⟨2025, 3, 2⟩ none = some ⟨2025, 3, 1⟩ := by decide +kernel
+
+/-- **Befund (Abs 1 und 4):** Auch eine unter „andere“ genannte Strafe nach dem 25. Abschnitt verjährt nicht und zieht die
+    gleichzeitigen Sanktionen mit; ohne den 25. Abschnitt bleibt es bei fünf Jahren. -/
+theorem abschnitt25_in_anderen :
+    fristGemeinsam true none none [.freiheitsstrafe 1] = .unverjaehrbar ∧
+    fristGemeinsam false none none [.freiheitsstrafe 1] = .jahre 5 ∧
+    fristGemeinsam true none none [.sonstige] = .jahre 5 := by decide
 
 end AustrianLawLean.StGB.Verjaehrungsablauf

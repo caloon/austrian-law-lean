@@ -39,9 +39,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 
 ## Nicht modelliert
 
-Die Beteiligung (§ 12, RS0093584), Konkurrenzen (RS0092223, RS0090193), die zivilrechtlichen Folgen (RS0112109, RS0112110, RS0123136). Das Benachteiligungsverbot des § 97 Abs 3 hat keinen Prüfausgang.
-
-@nicht-modelliert p97/abs3: Benachteiligungsverbot ohne Tatbestand und Rechtsfolge im StGB, nichts zu berechnen.
+Die Beteiligung (§ 12, RS0093584), Konkurrenzen (RS0092223, RS0090193), die zivilrechtlichen Folgen (RS0112109, RS0112110, RS0123136). Die Rechtsfolge eines Verstoßes gegen das Benachteiligungsverbot des § 97 Abs 3 (das StGB nennt keine).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,12 +153,36 @@ inductive Beruf where
   deriving DecidableEq, Repr
 
 /-- § 97 Abs 2: Ärzte und Angehörige der Gesundheitsberufe dürfen die Mitwirkung verweigern, außer der Abbruch ist ohne
-    Aufschub zur Rettung aus unmittelbar drohender Lebensgefahr notwendig; für andere sagt Abs 2 nichts (`none`).
+    Aufschub zur Rettung aus unmittelbar drohender Lebensgefahr notwendig (Wertung: „ohne Aufschub“, „unmittelbar
+    drohend“); für andere sagt Abs 2 nichts (`none`).
     @key p97/abs2/satz1, p97/abs2/satz2 -/
-def darfVerweigern (b : Beruf) (ohneAufschubLebensrettung : Bool) : Option Bool :=
+def darfVerweigern (b : Beruf) (ohneAufschubLebensrettung : Wertung) : Option Wertung :=
   match b with
-  | .arzt | .gesundheitsberuf => some (!ohneAufschubLebensrettung)
+  | .arzt | .gesundheitsberuf => some (Wertung.nicht ohneAufschubLebensrettung)
   | .anderer => none
+
+/-- Grund einer Benachteiligung (§ 97 Abs 3). -/
+inductive Benachteiligungsgrund where
+  /-- Durchführung eines straflosen Schwangerschaftsabbruchs. -/
+  | durchfuehrung
+  /-- Mitwirkung daran. -/
+  | mitwirkung
+  /-- Weigerung, einen solchen Abbruch durchzuführen oder daran mitzuwirken. -/
+  | weigerung
+  /-- ein anderer Grund. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 97 Abs 3: Niemand darf wegen der Durchführung eines straflosen Abbruchs, der Mitwirkung daran oder der Weigerung
+    „in welcher Art immer“ benachteiligt werden. Ergebnis: ist die Benachteiligung aus diesem Grund verboten? Bei
+    Durchführung und Mitwirkung nur, wenn der Abbruch straflos ist (Wertung, etwa `Wertung.nicht` des Tatbestands von
+    § 96 mit den Fällen des § 97 Abs 1); die Weigerung bezieht sich auf „einen solchen“, also ebenfalls einen straflosen
+    Abbruch. Die Rechtsfolge eines Verstoßes regelt das StGB nicht.
+    @key p97/abs3 -/
+def benachteiligungVerboten (g : Benachteiligungsgrund) (abbruchStraflos : Wertung) : Wertung :=
+  match g with
+  | .durchfuehrung | .mitwirkung | .weigerung => abbruchStraflos
+  | .anderer => .nein
 
 /-- Musterfall: Ärztlicher Abbruch mit Einwilligung, nach Beratung, fünf Wochen nach Beginn. -/
 def muster : Abbruch :=
@@ -238,8 +260,15 @@ theorem beispiele :
 
 /-- § 97 Abs 2: Arzt darf verweigern, außer im Notfall; für andere sagt Abs 2 nichts. -/
 theorem verweigerung :
-    darfVerweigern .arzt false = some true ∧ darfVerweigern .gesundheitsberuf true = some false ∧
-    darfVerweigern .anderer false = none := by decide
+    darfVerweigern .arzt .nein = some .ja ∧ darfVerweigern .gesundheitsberuf .ja = some .nein ∧
+    darfVerweigern .arzt .offen = some .offen ∧ darfVerweigern .anderer .nein = none := by decide
+
+/-- **Befund (§ 97 Abs 3):** Wegen Durchführung, Mitwirkung oder Weigerung bei einem straflosen Abbruch darf niemand
+    benachteiligt werden; bei einem strafbaren Abbruch oder aus anderem Grund sagt Abs 3 nichts dagegen. -/
+theorem benachteiligung (g : Benachteiligungsgrund) (h : g ≠ .anderer) :
+    benachteiligungVerboten g .ja = .ja ∧ benachteiligungVerboten g .nein = .nein ∧
+    benachteiligungVerboten g .offen = .offen ∧ benachteiligungVerboten .anderer .ja = .nein := by
+  cases g <;> simp_all [benachteiligungVerboten]
 
 /-- **Befund (gewerbsmäßig):** Ein Arzt, der gewerbsmäßig nach der Frist abbricht: bis drei Jahre; bei offener
     Gewerbsmäßigkeit offen, weil die Rahmen verschieden sind. -/

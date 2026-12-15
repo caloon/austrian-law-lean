@@ -19,11 +19,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`tools/paket_vorbereiten.py`): § 82 (22 Treffer, mehr als zehn: nur die ersten zehn gelesen), § 89 (19, ebenso), § 90 (22, ebenso), § 91 (54, ebenso), § 91a (0). Nicht abgefragt: VwGH und VfGH.
 * **§ 82, OGH RS0092317** (`ECLI:AT:OGH0002:1989:RS0092317`, 2020-07-10): »Der Tatbestand nach § 82 Abs 1 StGB erfordert ein in einem aktiven Tun gelegenes Verhalten, weshalb er durch bloßes Unterlassen nicht verwirklicht werden kann.« Ebenso RS0089106 (der untätige Garant nur nach Abs 2); im Modell die Tatsache `inHilfloseLageGebracht`.
-* **§ 82, OGH RS0092309** (`ECLI:AT:OGH0002:1978:RS0092309`, 2020-07-10): »§ 82 StGB ist ein Erfolgsdelikt, das mit Eintritt der konkreten Lebensgefahr (die durch das Imstichlassen entweder erst geschaffen oder vergrößert wurde) vollendet ist.« Ebenso RS0092305 (»nahe Möglichkeit des Eintrittes des Todes«); im Modell die Tatsache `konkreteLebensgefahr`.
+* **§ 82, OGH RS0092309** (`ECLI:AT:OGH0002:1978:RS0092309`, 2020-07-10): »§ 82 StGB ist ein Erfolgsdelikt, das mit Eintritt der konkreten Lebensgefahr (die durch das Imstichlassen entweder erst geschaffen oder vergrößert wurde) vollendet ist.« Ebenso RS0092305 (»nahe Möglichkeit des Eintrittes des Todes«); im Modell die Wertung `konkreteLebensgefahr`.
 * **§ 82, OGH RS0092300** (`ECLI:AT:OGH0002:1989:RS0092300`, 1989-11-08): »Die beiden im § 82 Abs 1 und Abs 2 StGB angeführten selbständigen Deliktsfälle setzen ein Handeln des Täters mit zumindest bedingtem, auf Herbeiführung einer konkreten Lebensgefährdung des Tatopfers gerichteten Vorsatz voraus.«
 * **§ 82, OGH RS0092368** (`ECLI:AT:OGH0002:1994:RS0092368`, 1994-08-18): »Die Erfolgsqualifikation des § 82 Abs 3 StGB kann dem Täter nicht schon auf Grund der Tatsache des Todeseintritts schlechthin, sondern erst dann angelastet werden, wenn der Tod eine (quasikausale) Folge des Imstichlassens ist.« Im Modell die Tatsache `todAlsFolge`; ebenso RS0092366, RS0092355.
 * **§ 82, OGH RS0092359** (`ECLI:AT:OGH0002:1977:RS0092359`, 2013-07-09): »Obhut verlangt ein faktisches Schutzverhältnis oder Betreuungsverhältnis zwischen Täter und Opfer« Im Modell die Wertung `obhutOderBeistandspflicht`; RS0089110 (Kleinkind, Garantenstellung der Eltern) gelesen.
-* **§ 89, OGH RS0092809** (`ECLI:AT:OGH0002:1988:RS0092809`, 2025-09-10): »Zur Erfüllung des Tatbestands nach § 89 StGB ist die unter besonders gefährlichen Verhältnissen verschuldete Verursachung einer konkreten Gefährdung eines anderen erforderlich.« Ebenso RS0119773, RS0092786, RS0092776, RS0101077, RS0092558 (konkrete Gefahr); im Modell die Tatsache `konkreteGefahr`.
+* **§ 89, OGH RS0092809** (`ECLI:AT:OGH0002:1988:RS0092809`, 2025-09-10): »Zur Erfüllung des Tatbestands nach § 89 StGB ist die unter besonders gefährlichen Verhältnissen verschuldete Verursachung einer konkreten Gefährdung eines anderen erforderlich.« Ebenso RS0119773, RS0092786, RS0092776, RS0101077, RS0092558 (konkrete Gefahr); im Modell die Wertung `konkreteGefahr`.
 * **§ 89, OGH RS0092828** (`ECLI:AT:OGH0002:1993:RS0092828`, 1993-04-27): »Das Gefährlichkeitsdelikt des § 89 StGB ist nicht auf die Schuldform der Fahrlässigkeit beschränkt.« Bestätigt den Wortlaut („vorsätzlich“).
 * **§ 89, OGH RS0134838** (`ECLI:AT:OGH0002:2024:RS0134838`, 2024-05-14): »§ 89 StGB wird durch das Vergehen der fahrlässigen Gemeingefährdung nach § 177 Abs 1 StGB, das aufgrund des größeren Gefährdungsumfangs durch eine intensivere Rechtsgutbeeinträchtigung gekennzeichnet ist, verdrängt (stillschweigende Subsidiarität).« Nicht modelliert (Konkurrenz); RI0000007 und RS0102601 gelesen.
 * **§ 90, OGH RS0092855** (`ECLI:AT:OGH0002:1978:RS0092855`, 2002-11-13): »es kommt vielmehr darauf an, ob in der Verletzung als solcher eine Sittenwidrigkeit liegt.« Bestätigt den Wortlaut („als solche“).
@@ -91,7 +91,8 @@ inductive Ergebnis where
   | erfuellt (r : Rahmen)
   /-- Der Tatbestand ist nicht erfüllt (das heißt nicht „straflos“). -/
   | nichtErfuellt
-  /-- § 91 Abs 3: Der Täter ist nicht zu bestrafen, weil ihm aus der Teilnahme kein Vorwurf gemacht werden kann. -/
+  /-- Der Tatbestand ist erfüllt, aber der Täter ist nicht zu bestrafen: § 91 Abs 3 (kein Vorwurf aus der Teilnahme); in
+      `StGB.Schwangerschaftsabbruch` auch § 97 Abs 1 („nach § 96 nicht strafbar“) und § 98 Abs 2. -/
   | nichtZuBestrafen
   /-- Es steht nicht fest. -/
   | offen
@@ -116,8 +117,9 @@ structure Aussetzung where
   imStichGelassen : Bool
   /-- Abs 2: der andere steht unter seiner Obhut, oder er ist ihm sonst beizustehen verpflichtet (§ 2), Wertung. -/
   obhutOderBeistandspflicht : Wertung
-  /-- Das Leben des anderen wird dadurch konkret gefährdet (RS0092309). -/
-  konkreteLebensgefahr : Bool
+  /-- Das Leben des anderen wird dadurch konkret gefährdet (RS0092309, RS0092305: »nahe Möglichkeit des Eintrittes des
+      Todes«), Wertung. -/
+  konkreteLebensgefahr : Wertung
   /-- Abs 3: der Tod des Gefährdeten ist Folge der Tat (RS0092368). -/
   todAlsFolge : Bool
   /-- Vorsatz auf die konkrete Lebensgefährdung (RS0092300), Tatfrage. -/
@@ -129,7 +131,7 @@ structure Aussetzung where
     @key p82/abs1, p82/abs2 -/
 def aussetzungW (a : Aussetzung) : Wertung :=
   Wertung.und (ausFeststellung a.vorsatz)
-    (Wertung.und (Wertung.ofBool (a.imStichGelassen && a.konkreteLebensgefahr))
+    (Wertung.und (Wertung.und (Wertung.ofBool a.imStichGelassen) a.konkreteLebensgefahr)
       (Wertung.oder (Wertung.ofBool a.inHilfloseLageGebracht) a.obhutOderBeistandspflicht))
 
 /-- § 82: Ergebnis mit Strafrahmen: sechs Monate bis fünf Jahre, mit Todesfolge (Abs 3) ein bis zehn Jahre.
@@ -140,7 +142,7 @@ def aussetzung (a : Aussetzung) : Ergebnis :=
 /-- Musterfall: Der Täter setzt einen anderen bei Frost hilflos aus. -/
 def musterAussetzung : Aussetzung :=
   { inHilfloseLageGebracht := true, imStichGelassen := true, obhutOderBeistandspflicht := .nein,
-    konkreteLebensgefahr := true, todAlsFolge := false, vorsatz := some true }
+    konkreteLebensgefahr := .ja, todAlsFolge := false, vorsatz := some true }
 
 /-- **Befund (Abs 1 und 2):** Wer in die hilflose Lage bringt, braucht keine Obhut; wer nur im Stich lässt, braucht sie,
     und ist sie offen, bleibt das Ergebnis offen. -/
@@ -155,11 +157,16 @@ theorem aussetzung_tun_oder_garant :
 theorem aussetzung_todesfolge : aussetzung { musterAussetzung with todAlsFolge := true } = .erfuellt ⟨12, 120, 0⟩ := by decide
 
 /-- **Befund:** Ohne konkrete Lebensgefahr ist § 82 nicht erfüllt, gleich wie Obhut und Vorsatz stehen. -/
-theorem aussetzung_braucht_lebensgefahr (a : Aussetzung) (h : a.konkreteLebensgefahr = false) :
+theorem aussetzung_braucht_lebensgefahr (a : Aussetzung) (h : a.konkreteLebensgefahr = .nein) :
     aussetzung a = .nichtErfuellt := by
   unfold aussetzung aussetzungW
   rw [h]
-  cases ausFeststellung a.vorsatz <;> cases a.imStichGelassen <;> rfl
+  cases ausFeststellung a.vorsatz <;> cases a.imStichGelassen <;>
+    cases Wertung.oder (Wertung.ofBool a.inHilfloseLageGebracht) a.obhutOderBeistandspflicht <;> rfl
+
+/-- **Befund:** Ist offen, ob das Leben konkret gefährdet wurde, bleibt § 82 offen. -/
+theorem aussetzung_lebensgefahr_offen :
+    aussetzung { musterAussetzung with konkreteLebensgefahr := .offen } = .offen := by decide
 
 /-- **Befund (§ 17):** Die Aussetzung ist ein Verbrechen (Höchstmaß fünf Jahre). -/
 theorem aussetzung_verbrechen : deliktsart true (Rahmen.alsStrafdrohung ⟨6, 60, 0⟩) = .verbrechen := by decide
@@ -183,28 +190,32 @@ inductive Schuld where
 /-- § 89: Wer vorsätzlich, grob fahrlässig oder fahrlässig unter den in § 81 Abs 2 umschriebenen Umständen eine Gefahr für
     das Leben, die Gesundheit oder die körperliche Sicherheit eines anderen herbeiführt: Freiheitsstrafe bis zu drei
     Monaten oder Geldstrafe bis zu 180 Tagessätzen. `schuld`: Tatfrage (`none`: nicht festgestellt); `konkreteGefahr`:
-    konkrete Gefahr für einen anderen (RS0092809).
+    konkrete Gefahr für einen anderen (RS0092809), Wertung. Fehlt eines fest, ist § 89 nicht erfüllt, auch wenn das
+    andere offen ist.
     @key p89/t1 -/
-def gefaehrdung (schuld : Option Schuld) (konkreteGefahr : Bool) : Ergebnis :=
-  if !konkreteGefahr then .nichtErfuellt
-  else match schuld with
+def gefaehrdung (schuld : Option Schuld) (konkreteGefahr : Wertung) : Ergebnis :=
+  let schuldW : Wertung := match schuld with
     | none => .offen
-    | some .vorsatz | some .grobFahrlaessig | some .fahrlaessigUnter81Abs2 => .erfuellt ⟨0, 3, 180⟩
-    | some .leichtFahrlaessig | some .keine => .nichtErfuellt
+    | some .vorsatz | some .grobFahrlaessig | some .fahrlaessigUnter81Abs2 => .ja
+    | some .leichtFahrlaessig | some .keine => .nein
+  ausWertung (Wertung.und schuldW konkreteGefahr) ⟨0, 3, 180⟩
 
 /-- **Befund (§ 89):** Leichte Fahrlässigkeit ohne die Umstände des § 81 Abs 2 erfüllt § 89 nicht; grobe schon. -/
 theorem gefaehrdung_leichte_fahrlaessigkeit_nicht :
-    gefaehrdung (some .leichtFahrlaessig) true = .nichtErfuellt ∧
-    gefaehrdung (some .grobFahrlaessig) true = .erfuellt ⟨0, 3, 180⟩ ∧
-    gefaehrdung (some .fahrlaessigUnter81Abs2) true = .erfuellt ⟨0, 3, 180⟩ ∧
-    gefaehrdung (some .vorsatz) true = .erfuellt ⟨0, 3, 180⟩ := by decide
+    gefaehrdung (some .leichtFahrlaessig) .ja = .nichtErfuellt ∧
+    gefaehrdung (some .grobFahrlaessig) .ja = .erfuellt ⟨0, 3, 180⟩ ∧
+    gefaehrdung (some .fahrlaessigUnter81Abs2) .ja = .erfuellt ⟨0, 3, 180⟩ ∧
+    gefaehrdung (some .vorsatz) .ja = .erfuellt ⟨0, 3, 180⟩ := by decide
 
 /-- **Befund:** Ohne konkrete Gefahr nie erfüllt, auch wenn die Schuldform offen ist (feststehend schlägt offen). -/
-theorem gefaehrdung_ohne_gefahr (s : Option Schuld) : gefaehrdung s false = .nichtErfuellt := by
-  cases s <;> rfl
+theorem gefaehrdung_ohne_gefahr (s : Option Schuld) : gefaehrdung s .nein = .nichtErfuellt := by
+  rcases s with _ | (_ | _ | _ | _ | _) <;> rfl
 
-/-- Nicht-Leerheit: Schuldform nicht festgestellt. -/
-theorem gefaehrdung_offen : gefaehrdung none true = .offen := by decide
+/-- **Befund:** Schuldform nicht festgestellt oder Gefahr offen ergibt offen; leichte Fahrlässigkeit schlägt die offene
+    Gefahr. -/
+theorem gefaehrdung_offen :
+    gefaehrdung none .ja = .offen ∧ gefaehrdung (some .vorsatz) .offen = .offen ∧
+    gefaehrdung (some .leichtFahrlaessig) .offen = .nichtErfuellt := by decide
 
 /-- **Befund (§ 17):** § 89 ist auch vorsätzlich begangen ein Vergehen. -/
 theorem gefaehrdung_vergehen : deliktsart true (Rahmen.alsStrafdrohung ⟨0, 3, 180⟩) = .vergehen := by decide
@@ -361,9 +372,9 @@ def rahmenRaufhandel (art : Auseinandersetzung) (folge : Folge) (sicherheitsbere
 /-- § 91: Prüfung des Raufhandels. `taetlichTeilgenommen`: tätliche Teilnahme; `vorsatz`: Vorsatz auf die tätliche
     Teilnahme (RS0090679), Tatfrage; `vorwurf`: kann dem Täter aus der Teilnahme ein Vorwurf gemacht werden (Abs 3, Wertung).
     @key p91/abs3 -/
-def raufhandel (art : Auseinandersetzung) (taetlichTeilgenommen : Bool) (folge : Folge) (sicherheitsbereich : Bool)
-    (vorsatz : Option Bool) (vorwurf : Wertung) : Ergebnis :=
-  if !taetlichTeilgenommen then .nichtErfuellt
+def raufhandel (art : Auseinandersetzung) (beteiligte : Nat) (taetlichTeilgenommen : Bool) (folge : Folge)
+    (sicherheitsbereich : Bool) (vorsatz : Option Bool) (vorwurf : Wertung) : Ergebnis :=
+  if !taetlichTeilgenommen || beteiligte < mindestzahl art then .nichtErfuellt
   else match rahmenRaufhandel art folge sicherheitsbereich with
     | none => .nichtErfuellt
     | some r =>
@@ -379,40 +390,46 @@ def raufhandel (art : Auseinandersetzung) (taetlichTeilgenommen : Bool) (folge :
 /-- **Befund (Abs 1):** Eine Schlägerei mit nur leichter Verletzung erfüllt § 91 nicht (außer bei einer
     Sportgroßveranstaltung); ein Angriff mehrerer mit leichter Verletzung erfüllt Abs 2. -/
 theorem schlaegerei_leichte_verletzung_nicht :
-    raufhandel .schlaegerei true .koerperverletzung false (some true) .ja = .nichtErfuellt ∧
-    raufhandel .angriffMehrerer true .koerperverletzung false (some true) .ja = .erfuellt ⟨0, 6, 360⟩ ∧
-    raufhandel .schlaegerei true .koerperverletzung true (some true) .ja = .erfuellt ⟨0, 12, 720⟩ := by decide
+    raufhandel .schlaegerei 3 true .koerperverletzung false (some true) .ja = .nichtErfuellt ∧
+    raufhandel .angriffMehrerer 3 true .koerperverletzung false (some true) .ja = .erfuellt ⟨0, 6, 360⟩ ∧
+    raufhandel .schlaegerei 3 true .koerperverletzung true (some true) .ja = .erfuellt ⟨0, 12, 720⟩ := by decide
 
 /-- **Befund (Abs 2a):** Bei einer Sportgroßveranstaltung genügt die tätliche Teilnahme ohne jede Folge. -/
 theorem sportveranstaltung_ohne_folge (a : Auseinandersetzung) :
-    raufhandel a true .keine true (some true) .ja = .erfuellt ⟨0, 12, 720⟩ := by
+    raufhandel a 3 true .keine true (some true) .ja = .erfuellt ⟨0, 12, 720⟩ := by
   cases a <;> decide
 
 /-- **Befund (Annahme beim Zusammentreffen):** Tod bei einer Sportgroßveranstaltung: der Rahmen des Abs 1 oder 2 (zwei
     Jahre), nicht der des Abs 2a. -/
 theorem raufhandel_hoeherer_rahmen (a : Auseinandersetzung) :
-    raufhandel a true .tod true (some true) .ja = .erfuellt ⟨0, 24, 0⟩ := by
+    raufhandel a 3 true .tod true (some true) .ja = .erfuellt ⟨0, 24, 0⟩ := by
   cases a <;> decide
 
 /-- **Befund (Abs 3):** Wem aus der Teilnahme kein Vorwurf gemacht werden kann, der ist nicht zu bestrafen; ist das offen,
     bleibt das Ergebnis offen. -/
 theorem abs3_kein_vorwurf :
-    raufhandel .schlaegerei true .tod false (some true) .nein = .nichtZuBestrafen ∧
-    raufhandel .schlaegerei true .tod false (some true) .offen = .offen := by decide
+    raufhandel .schlaegerei 3 true .tod false (some true) .nein = .nichtZuBestrafen ∧
+    raufhandel .schlaegerei 3 true .tod false (some true) .offen = .offen := by decide
 
 /-- **Befund:** Schwere Körperverletzung ergibt bei Schlägerei und Angriff mehrerer denselben Rahmen. -/
 theorem schwere_kv_gleicher_rahmen : rahmenAbs12 .schlaegerei .schwereKoerperverletzung = rahmenAbs12 .angriffMehrerer .schwereKoerperverletzung := by
   decide
 
 /-- **Befund:** Ohne tätliche Teilnahme nie erfüllt. -/
-theorem ohne_teilnahme (a : Auseinandersetzung) (f : Folge) (s : Bool) (v : Option Bool) (w : Wertung) :
-    raufhandel a false f s v w = .nichtErfuellt := rfl
+theorem ohne_teilnahme (a : Auseinandersetzung) (n : Nat) (f : Folge) (s : Bool) (v : Option Bool) (w : Wertung) :
+    raufhandel a n false f s v w = .nichtErfuellt := rfl
 
-/-- Nicht-Leerheit: Vorsatz nicht festgestellt, Vorsatz fehlt; Mindestzahlen der Rechtsprechung. -/
+/-- **Befund (Grenzfall Beteiligte, RS0092952, RS0092826):** Eine Schlägerei braucht drei Beteiligte, ein Angriff
+    mehrerer zwei; mit einem weniger ist § 91 nicht erfüllt, auch nicht bei einer Sportgroßveranstaltung. Vorsatz nicht
+    festgestellt: offen; Vorsatz fehlt: nicht erfüllt. -/
 theorem beteiligte_mindestzahl :
-    raufhandel .angriffMehrerer true .tod false none .ja = .offen ∧
-    raufhandel .angriffMehrerer true .tod false (some false) .ja = .nichtErfuellt ∧
-    mindestzahl .schlaegerei = 3 ∧ mindestzahl .angriffMehrerer = 2 := by decide
+    raufhandel .schlaegerei 2 true .tod false (some true) .ja = .nichtErfuellt ∧
+    raufhandel .schlaegerei 3 true .tod false (some true) .ja = .erfuellt ⟨0, 24, 0⟩ ∧
+    raufhandel .angriffMehrerer 1 true .tod false (some true) .ja = .nichtErfuellt ∧
+    raufhandel .angriffMehrerer 2 true .tod false (some true) .ja = .erfuellt ⟨0, 24, 0⟩ ∧
+    raufhandel .schlaegerei 2 true .keine true (some true) .ja = .nichtErfuellt ∧
+    raufhandel .angriffMehrerer 3 true .tod false none .ja = .offen ∧
+    raufhandel .angriffMehrerer 3 true .tod false (some false) .ja = .nichtErfuellt := by decide
 
 /-! ## § 91a: Tätlicher Angriff auf bestimmte Bedienstete -/
 

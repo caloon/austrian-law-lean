@@ -31,7 +31,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **Behandlung (`behandlung_braucht_zustimmung`):** Entwöhnungs-, psychotherapeutische oder medizinische Behandlung nur mit Zustimmung; eine Operation auch mit Zustimmung nie.
 * **Schadensgutmachung (`schadensgutmachung_generalpraevention`):** Sie darf auch aus generalpräventiven Gründen auferlegt werden, aber nur für den Schaden aus der Tat.
 * **Berichte (`berichte_52a`):** Bei zwei Jahren gerichtlicher Aufsicht berichtet der Bewährungshelfer im ersten Jahr mindestens alle drei, im zweiten mindestens alle sechs Monate.
-* **Löschfristen (`loeschfristen`):** Standortdaten spätestens nach zwei Wochen, Protokolle nach zwölf Monaten.
+* **Löschfristen (`loeschfristen`):** Standortdaten spätestens nach zwei Wochen, außer sie werden für Abs 6 Z 1 oder 2 verwendet; Protokolle nach zwölf Monaten. Andere Verwendungen richten sich nach der StPO (nicht modelliert).
+* **Verfahrenspflichten (`verfahrenspflichten`):** Fallkonferenz, Überprüfung und Datenabruf mit ihren Mindestbestandteilen; die Überwachung ist unverzüglich zu beenden, wenn die unbedingte Notwendigkeit wegfällt.
 
 **Annahmen:** Eignung, Unzumutbarkeit, Notwendigkeit und generalpräventive Bedeutung sind Wertungen; Zustimmung, Art der Weisung, Anlasstat und Daten sind Tatsachen.
 
@@ -40,10 +41,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 @nicht-modelliert p51/abs2/satz1: demonstrativer Katalog („insbesondere“); jede Weisung wird nach Abs 1 geprüft, der Katalog ändert das Ergebnis nicht.
 @nicht-modelliert p51/abs5: Verweis auf § 179a StVG (nicht modelliert).
 @nicht-modelliert p52a/abs2/satz1, p52a/abs2/satz2, p52a/abs3: Überwachungsaufgaben und Befugnisse der Sicherheitsbehörden, kein Prüfausgang.
-@nicht-modelliert p52b/abs3/satz2, p52b/abs3/satz4, p52b/abs3/satz5: Beteiligte der Fallkonferenz und Datenübermittlung.
-@nicht-modelliert p52b/abs4/satz2, p52b/abs4/satz3: Abwägungsgesichtspunkte (in der Wertung `unbedingtNotwendig` enthalten) und Beauftragung der Überwachungszentrale.
-@nicht-modelliert p52b/abs5/satz2, p52b/abs5/satz3: Verfahren der Überprüfung.
-@nicht-modelliert p52b/abs6/satz1, p52b/abs7/satz1, p52b/abs7/satz3, p52b/abs7/satz4: Datenerhebung, Sicherung, Protokollierung und Information, kein Prüfausgang.
+@nicht-modelliert p52b/abs3/satz4, p52b/abs3/satz5: Ermächtigung zur Datenübermittlung und Vertraulichkeitspflicht der Teilnehmer; sie regeln Befugnisse, keine Voraussetzung eines hier berechneten Ergebnisses.
+@nicht-modelliert p52b/abs4/satz2, p52b/abs4/satz3: Abwägungsgesichtspunkte („insbesondere“, gehen in die Wertung `unbedingtNotwendig` ein) und Zuständigkeit der Überwachungszentrale (Organisationsregel).
+@nicht-modelliert p52b/abs6/satz1, p52b/abs7/satz1: Beschreibung der automatisierten Erhebung und Pflicht zur besonderen Sicherung; technische Vorgaben ohne Merkmal, das ein Ergebnis dieses Moduls ändert.
 @nicht-modelliert p52b/abs8, p52b/abs9: Kostentragung und Verordnungsermächtigung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -187,17 +187,42 @@ theorem konferenz_grenze :
     (konferenzRechtzeitig ⟨2026, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2026, 12, 31⟩).1 = true ∧
     (konferenzRechtzeitig ⟨2026, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩).1 = false := by decide +kernel
 
-/-- § 52b Abs 4 Satz 1: Weisung zur elektronischen Überwachung: Verurteilung zu mindestens achtzehn Monaten, Weisung zum
-    örtlichen Aufenthalt, Zustimmung, unbedingt notwendig; fällt die unbedingte Notwendigkeit weg, ist sie zu beenden
-    (Abs 5 Satz 4).
-    @key p52b/abs4/satz1, p52b/abs5/satz4 -/
-def elektronischeUeberwachung (strafeMonate : Nat) (aufenthaltsweisung zustimmung : Bool) (unbedingtNotwendig : Wertung) :
-    Wertung :=
-  Wertung.und (Wertung.ofBool (decide (18 ≤ strafeMonate) && aufenthaltsweisung && zustimmung)) unbedingtNotwendig
+/-- § 52b Abs 1 und 4: Anlasstaten, nach denen eine elektronische Überwachung angeordnet werden kann. -/
+def anlass52b : Anlasstat → Bool
+  | .staatsfeindlich | .terroristisch | .abschnitt25 => true
+  | _ => false
+
+/-- § 52b Abs 4 Satz 1: Weisung zur elektronischen Überwachung: Verurteilung wegen einer Tat nach Abs 1 zu mindestens
+    achtzehn Monaten, während gerichtlicher Aufsicht, Weisung zum örtlichen Aufenthalt, angemessene und technisch geeignete
+    Mittel (Wertung), unbedingt notwendig (Wertung), Zustimmung.
+    @key p52b/abs4/satz1 -/
+def elektronischeUeberwachung (anlass : Anlasstat) (unterAufsicht : Bool) (strafeMonate : Nat)
+    (aufenthaltsweisung zustimmung : Bool) (mittelGeeignet unbedingtNotwendig : Wertung) : Wertung :=
+  Wertung.und
+    (Wertung.ofBool (anlass52b anlass && unterAufsicht && decide (18 ≤ strafeMonate) && aufenthaltsweisung && zustimmung))
+    (Wertung.und mittelGeeignet unbedingtNotwendig)
+
+/-- § 52b Abs 5 Satz 4: Fällt die unbedingte Notwendigkeit weg, ist die Überwachung unverzüglich zu beenden; das Ergebnis
+    sagt, ob sie (unverzüglich) zu beenden ist.
+    @key p52b/abs5/satz4 -/
+def ueberwachungBeenden (unbedingtNotwendig : Wertung) : Wertung := Wertung.nicht unbedingtNotwendig
 
 /-- § 52b Abs 5 Satz 1: Überprüfung zumindest jährlich; fällig ein Jahr nach der letzten.
     @key p52b/abs5/satz1 -/
 def pruefungFaellig (letztePruefung heute : Datum) : Bool := Datum.le (Datum.plusJahre letztePruefung 1) heute
+
+/-- § 52b Abs 5 Satz 2 und 3: Die Überprüfung berücksichtigt die Informationen nach Abs 2 mit § 52a Abs 2; wurde eine
+    Weisung zu Deradikalisierungsmaßnahmen erteilt, ist die damit befasste Person oder Stelle beizuziehen.
+    @key p52b/abs5/satz2, p52b/abs5/satz3 -/
+def ueberpruefungOrdnungsgemaess (informationenBeruecksichtigt deradikalisierungsweisung stelleBeigezogen : Bool) : Bool :=
+  informationenBeruecksichtigt && (!deradikalisierungsweisung || stelleBeigezogen)
+
+/-- § 52b Abs 3 Satz 2: An der Fallkonferenz sind die Organisationseinheiten nach § 1 Abs 3 SNG, die Koordinationsstelle
+    für Extremismusprävention und Deradikalisierung, die Bewährungshilfe und gegebenenfalls sonstige eingebundene
+    Einrichtungen zu beteiligen.
+    @key p52b/abs3/satz2 -/
+def konferenzBesetzt (sng koordinationsstelle bewaehrungshilfe sonstigeEingebunden sonstigeBeteiligt : Bool) : Bool :=
+  sng && koordinationsstelle && bewaehrungshilfe && (!sonstigeEingebunden || sonstigeBeteiligt)
 
 /-- Zweck einer Verwendung der Standortdaten. -/
 inductive Zweck where
@@ -208,27 +233,60 @@ inductive Zweck where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 52b Abs 6 Satz 2: Verwendung nur für die Zwecke der Z 1 und 2 (unbeschadet § 76 Abs 2 StPO).
+/-- § 52b Abs 6 Satz 2: Verwendung für die Zwecke der Z 1 und 2, soweit erforderlich (Wertung). Für andere Zwecke gilt
+    „unbeschadet des § 76 Abs 2 StPO“ die StPO, die hier nicht modelliert ist (`none`).
     @key p52b/abs6/satz2, p52b/abs6/z1, p52b/abs6/z2 -/
-def verwendungZulaessig : Zweck → Bool
-  | .verstossFeststellen | .massnahmenNachVerstoss => true
-  | .anderer => false
+def verwendungZulaessig (z : Zweck) (erforderlich : Wertung) : Option Wertung :=
+  match z with
+  | .verstossFeststellen | .massnahmenNachVerstoss => some erforderlich
+  | .anderer => none
 
-/-- § 52b Abs 7 Satz 2 und 5: Löschfristen der Standortdaten (zwei Wochen) und der Protokolle (zwölf Monate).
+/-- § 52b Abs 7 Satz 2 und 5: Standortdaten sind spätestens zwei Wochen nach der Erhebung zu löschen, soweit sie nicht für
+    die Zwecke des Abs 6 Z 1 und 2 verwendet werden (dann keine Frist aus Satz 2, `none`); Protokolle nach zwölf Monaten.
     @key p52b/abs7/satz2, p52b/abs7/satz5 -/
-def loeschfrist (protokoll : Bool) (erhoben : Datum) : Datum :=
-  if protokoll then Datum.plusMonate erhoben 12 else Datum.plusTage erhoben 14
+def loeschfrist (protokoll verwendetFuerZ1oderZ2 : Bool) (erhoben : Datum) : Option Datum :=
+  if protokoll then some (Datum.plusMonate erhoben 12)
+  else if verwendetFuerZ1oderZ2 then none
+  else some (Datum.plusTage erhoben 14)
 
-/-- **Befund:** Löschfristen und jährliche Prüfung. -/
+/-- § 52b Abs 7 Satz 3 und 4: Jeder Abruf ist mit zumindest Zeitpunkt, abgerufenen Daten und Bearbeiter zu protokollieren;
+    die überwachte Person ist über jeden Zugriff zu informieren.
+    @key p52b/abs7/satz3, p52b/abs7/satz4 -/
+def abrufOrdnungsgemaess (zeitpunkt daten bearbeiter informiert : Bool) : Bool :=
+  zeitpunkt && daten && bearbeiter && informiert
+
+/-- **Befund:** Löschfristen, Verwendung und jährliche Prüfung. -/
 theorem loeschfristen :
-    loeschfrist false ⟨2026, 3, 1⟩ = ⟨2026, 3, 15⟩ ∧ loeschfrist true ⟨2026, 3, 1⟩ = ⟨2027, 3, 1⟩ ∧
+    loeschfrist false false ⟨2026, 3, 1⟩ = some ⟨2026, 3, 15⟩ ∧ loeschfrist false true ⟨2026, 3, 1⟩ = none ∧
+    loeschfrist true true ⟨2026, 3, 1⟩ = some ⟨2027, 3, 1⟩ ∧
     pruefungFaellig ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ = false ∧ pruefungFaellig ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧
-    verwendungZulaessig .anderer = false ∧ verwendungZulaessig .verstossFeststellen = true := by decide +kernel
+    verwendungZulaessig .anderer .ja = none ∧ verwendungZulaessig .verstossFeststellen .ja = some .ja ∧
+    verwendungZulaessig .massnahmenNachVerstoss .offen = some .offen := by decide +kernel
+
+/-- **Befund (Abs 3, 5, 7):** Fehlt ein Pflichtbeteiligter, eine Pflichtangabe oder die beizuziehende Stelle, ist der
+    Schritt nicht ordnungsgemäß; sonstige Einrichtungen nur, wenn sie eingebunden sind. -/
+theorem verfahrenspflichten :
+    konferenzBesetzt true true true false false = true ∧ konferenzBesetzt true true true true false = false ∧
+    konferenzBesetzt false true true false false = false ∧ konferenzBesetzt true false true false false = false ∧
+    konferenzBesetzt true true false false false = false ∧
+    ueberpruefungOrdnungsgemaess true false false = true ∧ ueberpruefungOrdnungsgemaess true true false = false ∧
+    ueberpruefungOrdnungsgemaess true true true = true ∧ ueberpruefungOrdnungsgemaess false false false = false ∧
+    abrufOrdnungsgemaess true true true true = true ∧ abrufOrdnungsgemaess false true true true = false ∧
+    abrufOrdnungsgemaess true false true true = false ∧ abrufOrdnungsgemaess true true false true = false ∧
+    abrufOrdnungsgemaess true true true false = false ∧
+    ueberwachungBeenden .nein = .ja ∧ ueberwachungBeenden .ja = .nein ∧ ueberwachungBeenden .offen = .offen := by decide
 
 /-- **Befund (Wortlautfrage):** Genau achtzehn Monate: elektronische Überwachung zulässig, Verlängerung nach § 53 Abs 4 und
-    5 nicht. -/
+    5 nicht. Ohne Anlasstat nach Abs 1 oder außerhalb der gerichtlichen Aufsicht nie. -/
 theorem achtzehn_monate_verschieden :
-    elektronischeUeberwachung 18 true true .ja = .ja ∧ elektronischeUeberwachung 17 true true .ja = .nein ∧
+    elektronischeUeberwachung .terroristisch true 18 true true .ja .ja = .ja ∧
+    elektronischeUeberwachung .terroristisch true 17 true true .ja .ja = .nein ∧
+    elektronischeUeberwachung .sexualdelikt true 18 true true .ja .ja = .nein ∧
+    elektronischeUeberwachung .abschnitt25 false 18 true true .ja .ja = .nein ∧
+    elektronischeUeberwachung .staatsfeindlich true 18 false true .ja .ja = .nein ∧
+    elektronischeUeberwachung .staatsfeindlich true 18 true false .ja .ja = .nein ∧
+    elektronischeUeberwachung .staatsfeindlich true 18 true true .offen .ja = .offen ∧
+    elektronischeUeberwachung .staatsfeindlich true 18 true true .ja .nein = .nein ∧
     Widerruf.abs4Anwendbar false false true true 18 = false := by decide
 
 end AustrianLawLean.StGB.Weisungen
