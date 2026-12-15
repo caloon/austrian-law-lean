@@ -336,8 +336,8 @@ bewiesenen Satz in Lean. Was „im Modell“ gilt, hängt an den Annahmen der je
     Ersitzung gegen das Grundbuch) ist nur mit der zweiten Lesart vereinbar, ausgelegt hat ihn der OGH aber nicht, und § 1470 ist parallel gebaut
     (`ABGB.ErsitzungDreissigJahre.zweiAlternativen_wie_1470`).
   - [§ 1084 Satz 2 ABGB](https://offenesrecht.at/#/code/befund/14): Welcher „bey dem Kaufe auf die Probe angenommene Zeitraum“ gilt beim Vorbehalt eines besseren Käufers ohne
-    ausdrückliche Zeit, seit § 1082 keine gesetzliche Probezeit mehr nennt? Im Wortlaut offen: Bis 31. 12. 2006 „wurde“ die Probezeit dort „angenommen“ (drei Tage, ein Jahr), seit 1. 1. 2007 (HaRÄG, BGBl. I Nr. 120/2005)
-    kann der Verkäufer nur noch eine angemessene Frist setzen; § 1084 blieb unverändert. Lesart A: Die gesetzte Frist gilt; Lesart B: Die Vermutung läuft leer.
+    ausdrückliche Zeit, seit § 1082 keine gesetzliche Probezeit mehr nennt? Im Wortlaut offen: Bis 31. 12. 2006 sagte § 1082, die Probezeit „wird“ bei beweglichen Sachen auf drei Tage, bei unbeweglichen auf ein Jahr „angenommen“, seit 1. 1. 2007 (HaRÄG, BGBl. I Nr. 120/2005)
+    kann der Verkäufer nur noch eine angemessene Frist setzen; § 1084 blieb unverändert. Lesart A: Die gesetzte Frist gilt; Lesart B: Die Vermutung läuft leer. (Denkbar wäre auch eine objektiv angemessene Zeit ohne Fristsetzung; das Modell führt sie nicht.)
     Eine Entscheidung fand sich nicht, die Materialien zum HaRÄG nennen § 1084 nicht (`ABGB.BessererKaeufer.lesarten_zeit_weichen_ab_gdw`; beide Lesarten bleiben stehen).
   - [§ 27g Abs 1 KSchG](https://offenesrecht.at/#/code/befund/15): Gilt für Heimbewohner mit Sozialhilfe höchstens das Monatsentgelt und zusätzlich 300 Euro, oder 300 Euro allein?
     Im Wortlaut offen; die Lesarten unterscheiden sich nur bei einem Monatsentgelt unter 300 Euro (`KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw`). Keine Entscheidung; der Justizausschussbericht (377 BlgNR XXII. GP) nennt

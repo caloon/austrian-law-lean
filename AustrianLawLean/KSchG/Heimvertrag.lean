@@ -176,7 +176,7 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   Kleinere von beiden). **Lesart B** (`nurGrenze`): Bei Sozialhilfe gilt allein 300 Euro. Sie unterscheiden sich genau dann, wenn
   Sozialhilfe geleistet wird und das Monatsentgelt unter 300 Euro liegt (`lesarten_kaution_weichen_ab_gdw`): bei 200 Euro
   Entgelt wären 250 Euro Kaution nach B zulässig, nach A nicht (`lesarten_kaution_beispiel`). **Belege:** Eine Entscheidung gibt es nicht (RIS
-  Justiz, „KSchG §27g“: 0 Treffer). Die Materialien stützen B etwas besser, entscheiden aber den Fall nicht: Die Regierungsvorlage
+  Justiz, „KSchG §27g“: 0 Treffer; VwGH und VfGH nicht abgefragt). Die Materialien stützen B etwas besser, entscheiden aber den Fall nicht: Die Regierungsvorlage
   (ErläutRV 202 BlgNR XXII. GP) wollte eine einheitliche Grenze (»darf den Betrag von 400 Euro nicht übersteigen«); der
   Justizausschussbericht (AB 377 BlgNR XXII. GP, zu Z 3, § 27g Abs 1 KSchG) ersetzt sie für Selbstzahler durch »den Betrag […], den die
   Parteien als monatliches Entgelt vereinbart haben«, und sagt zu Sozialhilfeempfängern: »Bei solchen Bewohnern soll die Obergrenze
@@ -406,7 +406,7 @@ theorem lesarten_kaution_weichen_ab_gdw (sh : Bool) (e : Nat) :
 
 /-- Die Lesart A ist nie höher als B. -/
 theorem kaution_a_le_b (sh : Bool) (e : Nat) :
-    kautionHoechstL .monatsentgeltUndGrenze sh e ≤ kautionHoechstL .nurGrenze sh e ∨ sh = false := by
+    kautionHoechstL .monatsentgeltUndGrenze sh e ≤ kautionHoechstL .nurGrenze sh e := by
   cases sh <;> simp [kautionHoechstL] <;> omega
 
 /-- Beispiel (Grenzen, beide Lesarten): Bei Sozialhilfe und 200 Euro Monatsentgelt sind 250 Euro Kaution nach B zulässig, nach A nicht; bei 299,99 Euro Entgelt weichen sie noch ab (29 999 gegen 30 000 Cent), bei genau 300 Euro und darüber sind sie gleich; ohne Sozialhilfe ist 250 Euro bei 200 Euro Entgelt in beiden Lesarten unzulässig. -/
@@ -418,9 +418,24 @@ theorem lesarten_kaution_beispiel :
     kautionHoechstL .monatsentgeltUndGrenze false 20000 = 20000 ∧ kautionHoechstL .nurGrenze false 20000 = 20000 := by
   decide
 
-/-- § 27g Abs 1: Die verlangte Kaution ist zulässig. -/
+/-- § 27g Abs 1: Die verlangte Kaution ist zulässig. **Achtung, Lesart:** Das Ergebnis rechnet mit `kautionHoechst`, also mit Lesart B (`nurGrenze`); bei Sozialhilfe und einem Monatsentgelt unter 300 Euro hängt es an dieser Lesart (siehe `kautionZulaessigL`). -/
 def kautionZulaessig (sozialhilfe : Bool) (monatsentgeltCent kautionCent : Nat) : Bool :=
   decide (kautionCent ≤ kautionHoechst sozialhilfe monatsentgeltCent)
+
+/-- § 27g Abs 1 nach Lesart `l`: Die verlangte Kaution ist zulässig. -/
+def kautionZulaessigL (l : LesartKaution) (sozialhilfe : Bool) (monatsentgeltCent kautionCent : Nat) : Bool :=
+  decide (kautionCent ≤ kautionHoechstL l sozialhilfe monatsentgeltCent)
+
+/-- `kautionZulaessig` ist Lesart B. -/
+theorem kautionZulaessig_ist_nurGrenze (sh : Bool) (e k : Nat) : kautionZulaessig sh e k = kautionZulaessigL .nurGrenze sh e k := by
+  simp [kautionZulaessig, kautionZulaessigL, kautionHoechst_ist_nurGrenze]
+
+/-- Beispiel (Grenzen, beide Lesarten): Bei Sozialhilfe und 200 Euro Monatsentgelt ist eine Kaution von 200 Euro in beiden Lesarten zulässig, von 200,01 Euro nur nach B (bis 300 Euro), von 300,01 Euro in keiner. -/
+theorem kautionZulaessigL_beispiel :
+    kautionZulaessigL .monatsentgeltUndGrenze true 20000 20000 = true ∧ kautionZulaessigL .nurGrenze true 20000 20000 = true ∧
+    kautionZulaessigL .monatsentgeltUndGrenze true 20000 20001 = false ∧ kautionZulaessigL .nurGrenze true 20000 20001 = true ∧
+    kautionZulaessigL .nurGrenze true 20000 30000 = true ∧ kautionZulaessigL .nurGrenze true 20000 30001 = false := by
+  decide
 
 /-! ## Beendigung (§§ 27h, 27i) -/
 

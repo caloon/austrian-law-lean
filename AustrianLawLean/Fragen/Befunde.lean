@@ -134,7 +134,7 @@ theorem frage_uferbefestigung :
   decide
 
 open ABGB.BessererKaeufer in
-/-- **Frage:** Ein Kaufstück wird unter dem Vorbehalt eines besseren Käufers übergeben, ohne dass eine Zeit ausdrücklich bestimmt wird; der Verkäufer setzt eine Frist bis 14. März 2027. Wie lange kann er einen besseren Käufer noch vorziehen (§ 1084 Satz 2 ABGB: „der bey dem Kaufe auf die Probe angenommene Zeitraum wird vermuthet“)?
+/-- **Frage:** Ein Kaufstück wird unter dem Vorbehalt eines besseren Käufers übergeben, ohne dass eine Zeit ausdrücklich bestimmt wird; der Verkäufer setzt eine Frist bis 14. März 2027. Wie lange kann er einen besseren Käufer noch vorziehen (§ 1084 Satz 2 ABGB: „wird der bey dem Kaufe auf die Probe angenommene Zeitraum vermuthet“)?
     **Antwort:** Offen: Seit 1. Jänner 2007 nennt § 1082 ABGB keine gesetzliche Probezeit mehr, nur noch eine vom Verkäufer gesetzte angemessene Frist, und § 1084 wurde nicht angepasst. Gilt die gesetzte Frist (Lesart A), ist der 14. März 2027 der letzte Tag; läuft die Vermutung leer (Lesart B), ergibt sich aus § 1084 keine Zeit.
     Eine ausdrückliche Zeitbestimmung geht in beiden vor. Eine Entscheidung fand sich nicht, die Materialien zum HaRÄG nennen § 1084 nicht (`ABGB.BessererKaeufer`). Offenes Recht hat die Frage als Befund 14 gemeldet. -/
 theorem frage_besserer_kaeufer_zeit :
