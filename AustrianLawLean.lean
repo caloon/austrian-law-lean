@@ -1790,3 +1790,9 @@ import AustrianLawLean.ABGB.EinleitungGeltung
 import AustrianLawLean.ABGB.EinleitungRechtsquellen
 import AustrianLawLean.ABGB.EinleitungPersonen
 import AustrianLawLean.ABGB.Gesetzeskopf
+import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.NOeCPG.Ausstattung
+import AustrianLawLean.NOeCPG.Errichtung
+import AustrianLawLean.SbgCampG.Begriff
+import AustrianLawLean.SbgCampG.Stellplatz
