@@ -35,17 +35,16 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 ## Nicht modelliert
 
-* @nicht-modelliert art10/t1/satz2: Außerkrafttretensbestimmung: Die genannten Paragraphen der Entmündigungsordnung treten mit dem Inkrafttreten außer Kraft; nur zitiert (aufgehobene Norm, keine Rechtsfolge mit Zeitbezug außer dem Datum).
-* @nicht-modelliert art10/lita: Aufzählung der aufgehobenen Paragraphen der Entmündigungsordnung (Verweis, aufgehobene Norm); nur zitiert.
-* @nicht-modelliert art10/litb/satz1: aufgehobene Verordnung vom 14. Juli 1916 (JMVBl. Nr. 24) über die Bekanntmachung einer Entmündigung; nur zitiert. Die Segmentierung des RIS-Hilfswerkzeugs zerlegt den Satz an der Abkürzung „JMVBl.“ in zwei „Sätze“.
-* @nicht-modelliert art10/litb/satz2: Fortsetzung des vorstehenden Satzes (Zerlegung an der Abkürzung „JMVBl.“); aufgehobene Verordnung, nur zitiert.
-* @nicht-modelliert art10/litc: aufgehobene Verordnung vom 15. August 1916 (RGBl. Nr. 265) über die örtliche Zuständigkeit für die Entmündigung eines Inländers ohne Inlandsaufenthalt; nur zitiert.
-* @nicht-modelliert art10/abs2/satz4: Verweisung in anderen Bundesgesetzen auf geänderte oder aufgehobene Bestimmungen, besonders auf den Begriff „Entmündigung“, erhalte ihren Sinn aus den entsprechenden Bestimmungen; Verweisungsregel auf andere Gesetze, nicht modelliert.
-* @nicht-modelliert art10/abs2/satz5: Vollziehungsklausel (Bundesminister für Justiz); nur zitiert.
-* @nicht-modelliert art10/abs2/satz6: Vollziehungsklausel (Bundesregierung, Bundesminister für Inneres); nur zitiert.
-* @nicht-modelliert art10/abs3/z3: Ziffern 3 bis 5 des Gesetzes von BGBl. Nr. 566/1983 betreffen andere Rechtsvorschriften (Anmerkung im RIS); nur zitiert.
-* @nicht-modelliert art10/abs3/z6: Vollziehungsklausel (Anmerkung im RIS); nur zitiert.
-* @nicht-modelliert art10/abs3/z7: Vollziehungsklausel (Anmerkung im RIS); nur zitiert.
+* @nicht-modelliert art10@NOR12160107/z2/satz1: Außerkrafttretensbestimmung: Die genannten Paragraphen der Entmündigungsordnung treten mit dem Inkrafttreten außer Kraft; nur zitiert (aufgehobene Norm, keine Rechtsfolge mit Zeitbezug außer dem Datum).
+* @nicht-modelliert art10@NOR12160107/z2/lita: Aufzählung der aufgehobenen Paragraphen der Entmündigungsordnung (Verweis, aufgehobene Norm); nur zitiert.
+* @nicht-modelliert art10@NOR12160107/z2/litb: aufgehobene Verordnung vom 14. Juli 1916 (JMVBl. Nr. 24) über die Bekanntmachung einer Entmündigung; nur zitiert.
+* @nicht-modelliert art10@NOR12160107/z2/litc: aufgehobene Verordnung vom 15. August 1916 (RGBl. Nr. 265) über die örtliche Zuständigkeit für die Entmündigung eines Inländers ohne Inlandsaufenthalt; nur zitiert.
+* @nicht-modelliert art10@NOR12160107/z5: Verweisung in anderen Bundesgesetzen auf geänderte oder aufgehobene Bestimmungen, besonders auf den Begriff „Entmündigung“, erhalte ihren Sinn aus den entsprechenden Bestimmungen; Verweisungsregel auf andere Gesetze, nicht modelliert.
+* @nicht-modelliert art10@NOR12160107/z6/abs1: Vollziehungsklausel (Bundesminister für Justiz); nur zitiert.
+* @nicht-modelliert art10@NOR12160107/z6/abs2: Vollziehungsklausel (Bundesregierung, Bundesminister für Inneres); nur zitiert.
+* @nicht-modelliert art10@NOR12160106/z3: Ziffern 3 bis 5 des Gesetzes von BGBl. Nr. 566/1983 betreffen andere Rechtsvorschriften (Anmerkung im RIS); nur zitiert.
+* @nicht-modelliert art10@NOR12160106/z6: Vollziehungsklausel (Anmerkung im RIS); nur zitiert.
+* @nicht-modelliert art10@NOR12160106/z7: Vollziehungsklausel (Anmerkung im RIS); nur zitiert.
 * Hinweis zu den Schlüsseln: Die beiden Dokumente „Art. 10“ tragen im Hilfswerkzeug gleiche Schlüssel (`art10/…`); die Zuordnung der Tags oben gilt für beide gemeinsam, die Abgrenzung steht in den Doc-Kommentaren der Deklarationen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -67,18 +66,18 @@ def bisherigVor (inkraft vorgang : Datum) : Anwendung :=
   if vor vorgang inkraft then .bisherig else .ungeregelt
 
 /-- BGBl. Nr. 566/1983 Art. X Z 1 und Z 2 Abs 1:
-    @key art10/z1
-    @key art10/z2
+    @key art10@NOR12160106/z1
+    @key art10@NOR12160106/z2/abs1
     Für die vor dem Inkrafttreten (1. Jänner 1984) wirksam gewordenen Legitimationen und deren Rechtsfolgen ist das bisher geltende Recht maßgebend. -/
 def legitimation1984 (wirksamGeworden : Datum) : Anwendung := bisherigVor inkraftLegitimation wirksamGeworden
 
 /-- BGBl. Nr. 566/1983 Art. X Z 2 Abs 2:
-    @key art10/abs2
+    @key art10@NOR12160106/z2/abs2
     Die bisher geltenden Vorschriften sind in den gerichtlichen Verfahren weiter anzuwenden, die vor dem Inkrafttreten anhängig gemacht wurden. -/
 def verfahren1984 (anhaengigGemacht : Datum) : Anwendung := bisherigVor inkraftLegitimation anhaengigGemacht
 
 /-- BGBl. Nr. 566/1983 Art. X Z 2 Abs 3:
-    @key art10/abs3/satz1
+    @key art10@NOR12160106/z2/abs3
     Auf die vor dem Inkrafttreten anhängig gemachten Verfahren sind die bisher geltenden Bestimmungen des Gerichts- und Justizverwaltungsgebührengesetzes 1962 weiter anzuwenden. -/
 def gebuehren1984 (anhaengigGemacht : Datum) : Anwendung := bisherigVor inkraftLegitimation anhaengigGemacht
 
@@ -124,7 +123,7 @@ inductive Stellung where
   deriving DecidableEq, Repr
 
 /-- BGBl. Nr. 136/1983 Art. X Z 1 und Z 3 Abs 1 Satz 1:
-    @key art10/t1/satz1
+    @key art10@NOR12160107/z1, art10@NOR12160107/z3/abs1/satz1
     Wer vor dem 1. Juli 1984 voll oder beschränkt entmündigt wurde, steht einer Person gleich, der ein Sachwalter nach § 273 Abs 3 Z 3 bestellt ist; ein beschränkt Entmündigter behält die Handlungsfähigkeit eines mündigen Minderjährigen. Für später Entmündigte sagt die Bestimmung nichts (`none`). -/
 def stellung (art : Entmuendigungsart) (entmuendigt : Datum) : Option Stellung :=
   if vor entmuendigt inkraftSachwalter then
@@ -134,13 +133,13 @@ def stellung (art : Entmuendigungsart) (entmuendigt : Datum) : Option Stellung :
   else none
 
 /-- BGBl. Nr. 136/1983 Art. X Z 3 Abs 1 Satz 2:
-    @key art10/t1/satz2
+    @key art10@NOR12160107/z3/abs1/satz2
     Sachwalter ist, sofern das Gericht nicht anderes bestimmt, der bestellte Kurator oder Beistand; bestimmt das Gericht anderes, gilt das. -/
 def sachwalterPerson {α : Type} (gerichtBestimmt : Option α) (kuratorOderBeistand : α) : α :=
   gerichtBestimmt.getD kuratorOderBeistand
 
 /-- BGBl. Nr. 136/1983 Art. X Z 3 Abs 2:
-    @key art10/abs2/satz1
+    @key art10@NOR12160107/z3/abs2
     Die Bestellung eines Kurators nach einer anderen Rechtsvorschrift als der Entmündigungsordnung bleibt unberührt (`.bleibtUnberuehrt`); für Kuratoren nach der Entmündigungsordnung sagt Abs 2 nichts (`.ungeregelt`). -/
 def kuratorAndereRechtsvorschrift (nachEntmuendigungsordnung : Bool) : Anwendung :=
   if nachEntmuendigungsordnung then .ungeregelt else .bleibtUnberuehrt
@@ -167,7 +166,7 @@ inductive Fortsetzung where
   deriving DecidableEq, Repr
 
 /-- BGBl. Nr. 136/1983 Art. X Z 4 Satz 1:
-    @key art10/abs2/satz2
+    @key art10@NOR12160107/z4/satz1
     Ein im Zeitpunkt des Inkrafttretens anhängiges Entmündigungsverfahren wird nach den neuen Bestimmungen in erster Instanz fortgesetzt; ein in höherer Instanz anhängiges ist dem Erstgericht zu überweisen und von diesem so fortzusetzen. War das Verfahren nicht anhängig, sagt die Bestimmung nichts (`none`). -/
 def fortsetzung (anhaengig : Bool) (derzeit : Instanz) : Option Fortsetzung :=
   if anhaengig then
@@ -182,7 +181,7 @@ inductive Amt where
   deriving DecidableEq, Repr
 
 /-- BGBl. Nr. 136/1983 Art. X Z 4 Satz 2:
-    @key art10/abs2/satz3
+    @key art10@NOR12160107/z4/satz2
     Ein bestellter vorläufiger Beistand gilt als einstweiliger Sachwalter; für andere Beistände sagt die Bestimmung nichts (`none`). -/
 def alsEinstweiligerSachwalter (vorlaeufigerBeistand : Bool) : Option Amt :=
   if vorlaeufigerBeistand then some .einstweiligerSachwalter else none

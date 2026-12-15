@@ -36,10 +36,10 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 ## Nicht modelliert
 
-* @nicht-modelliert art1/abs1: Verweisungen in diesem Bundesgesetz auf andere Bundesgesetze sind solche in ihrer jeweils geltenden Fassung (dynamische Verweisung im Änderungsgesetz selbst; keine Rechtsfolge mit Zeitbezug); nur zitiert.
-* @nicht-modelliert art1/abs2: In anderen Bundesgesetzen tritt an die Stelle der Verweisung auf die Sachwalterschaft nach § 273 ABGB die Verweisung auf § 268 ABGB (Verweisungsersetzung in fremden Gesetzen; nicht modelliert, ein Verweis).
-* @nicht-modelliert art2/t1: Formulierungsregel („gilt die gewählte Form für beide Geschlechter“); keine Rechtsfolge mit Zeitbezug; nur zitiert.
-* @nicht-modelliert art4/abs3: Anmerkung im RIS: betrifft andere Rechtsvorschriften; nur zitiert.
+* @nicht-modelliert art10p1/abs1: Verweisungen in diesem Bundesgesetz auf andere Bundesgesetze sind solche in ihrer jeweils geltenden Fassung (dynamische Verweisung im Änderungsgesetz selbst; keine Rechtsfolge mit Zeitbezug); nur zitiert.
+* @nicht-modelliert art10p1/abs2: In anderen Bundesgesetzen tritt an die Stelle der Verweisung auf die Sachwalterschaft nach § 273 ABGB die Verweisung auf § 268 ABGB (Verweisungsersetzung in fremden Gesetzen; nicht modelliert, ein Verweis).
+* @nicht-modelliert art10p2/t1: Formulierungsregel („gilt die gewählte Form für beide Geschlechter“); keine Rechtsfolge mit Zeitbezug; nur zitiert.
+* @nicht-modelliert art10p4/abs3: Anmerkung im RIS: betrifft andere Rechtsvorschriften; nur zitiert.
 * @nicht-modelliert art16/abs1: Inkrafttreten der Artikel 4 bis 8, 10 bis 12, 14 und 15 des Änderungsgesetzes mit 1. Juli 2009: nur ein Datum und Verweise auf Artikel; nur zitiert.
 * @nicht-modelliert art16/abs3: Anmerkung im RIS (Absätze 3 bis 19): betrifft andere Rechtsvorschriften; nur zitiert.
 
@@ -74,19 +74,19 @@ def bisherigerVereinssachwalter (nachParagraph281Abs2 : Bool) (bestellt : Datum)
   nachParagraph281Abs2 && vor bestellt inkraft2007
 
 /-- BGBl. I Nr. 92/2006 Art. 10 § 4 Abs 1 Satz 1:
-    @key art4/abs1/satz1
+    @key art10p4/abs1/satz1
     Wurde ein Sachwalter nach § 281 Abs 2 in der bisherigen Fassung bestellt, geht die Sachwalterschaft mit dem Inkrafttreten auf den Verein über, der ihn namhaft gemacht hat. Für andere Sachwalter sagt Satz 1 nichts (`none`). -/
 def vereinsuebergang (nachParagraph281Abs2 : Bool) (bestellt : Datum) : Option Anordnung :=
   if bisherigerVereinssachwalter nachParagraph281Abs2 bestellt then some .sachwalterschaftGehtAufVereinUeber else none
 
 /-- BGBl. I Nr. 92/2006 Art. 10 § 4 Abs 1 Satz 2:
-    @key art4/abs1/satz2
+    @key art10p4/abs1/satz2
     Der bisherige Sachwalter gilt als die vom Verein nach § 279 Abs 2 in der neuen Fassung bekannt gemachte Person, die mit der Wahrnehmung der Sachwalterschaft betraut ist (Vereinssachwalter). -/
 def vereinssachwalterFiktion (nachParagraph281Abs2 : Bool) (bestellt : Datum) : Option Anordnung :=
   if bisherigerVereinssachwalter nachParagraph281Abs2 bestellt then some .giltAlsBekanntGemachtePerson else none
 
 /-- BGBl. I Nr. 92/2006 Art. 10 § 4 Abs 2:
-    @key art4/abs2
+    @key art10p4/abs2
     § 279 in der Fassung von BGBl. I Nr. 92/2006 ist bei der erstmaligen Bestellung zum Sachwalter ab dem 1. Juli 2007 anzuwenden (`.neu`); für frühere Bestellungen und für nicht erstmalige sagt Abs 2 nichts (`.ungeregelt`). -/
 def paragraph279Neu (erstmalig : Bool) (bestellt : Datum) : Anwendung :=
   if erstmalig && !(vor bestellt inkraft2007) then .neu else .ungeregelt

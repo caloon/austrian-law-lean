@@ -45,10 +45,10 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. 4 §�
 
 ## Nicht modelliert
 
-* @nicht-modelliert art9/t1: Begriffsbestimmung (Verweisung auf § 138 Abs 1 Z 2 und 3 und § 138a Abs 1 statt auf § 163b), keine Rechtsfolge mit Zeitbezug; nur zitiert.
-* @nicht-modelliert art10/t1: Begriffsbestimmung („Erbserklärung“ ist ab 1. Jänner 2005 die Erbantrittserklärung): ein Datum und eine Verweisung; nur zitiert.
-* @nicht-modelliert art11/z3: Die Klage kann auch von oder gegen Rechtsnachfolger erhoben werden: Parteirolle ohne Rechenregel; nur zitiert.
-* @nicht-modelliert art11/z7/satz2-3: Verweisungen auf §§ 161 Abs 2 und 3, 162a bis 162d, 166, 177 und 177a Abs 2 ABGB; nur zitiert, die Inhalte stehen in den Modulen zu diesen Paragraphen.
+* @nicht-modelliert art4p9/t1: Begriffsbestimmung (Verweisung auf § 138 Abs 1 Z 2 und 3 und § 138a Abs 1 statt auf § 163b), keine Rechtsfolge mit Zeitbezug; nur zitiert.
+* @nicht-modelliert art4p10/t1: Begriffsbestimmung („Erbserklärung“ ist ab 1. Jänner 2005 die Erbantrittserklärung): ein Datum und eine Verweisung; nur zitiert.
+* @nicht-modelliert art4p11/z3: Die Klage kann auch von oder gegen Rechtsnachfolger erhoben werden: Parteirolle ohne Rechenregel; nur zitiert.
+* @nicht-modelliert art4p11/z7/satz2-3: Verweisungen auf §§ 161 Abs 2 und 3, 162a bis 162d, 166, 177 und 177a Abs 2 ABGB; nur zitiert, die Inhalte stehen in den Modulen zu diesen Paragraphen.
 * Das Fristende nach § 902 ABGB (Ablauf des Tages, Verschiebung auf einen Werktag) und die Dauer der Hemmung; die Inhalte der Fassungen (Abstammungsrecht, Erbrecht, Testamentsrecht).
 
 Keine Rechtsauskunft. Siehe README.
@@ -98,8 +98,8 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 3:
-    @key art3/abs1
-    @key art3/abs2
+    @key art4p3/abs1
+    @key art4p3/abs2
     Ist die neue Fassung der Gruppe anzuwenden? `ja`: ja, wenn der Anknüpfungstag nach dem 31. Dezember 2004 liegt (bei Z 3 zusätzlich: wenn das Verfahren nicht schon früher hätte eingeleitet werden können, `fruehereEinleitungMoeglich` ist eine Wertung); `nein`: Abs 2 „Sonst sind in diesen Fällen die bisher geltenden Bestimmungen weiter anzuwenden“. -/
 def neuAnzuwenden (g : Gruppe) (anknuepfung : Datum) (fruehereEinleitungMoeglich : Wertung) : Wertung :=
   match g with
@@ -131,25 +131,25 @@ theorem neuAnzuwenden_beispiele :
 /-! ## §§ 4 bis 7: bestehende Verhältnisse, Fristen, Widerspruch, Verfahren -/
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 4:
-    @key art4/t1
+    @key art4p4/t1
     Vor dem Inkrafttreten bestehende Abstammungsverhältnisse bleiben durch das bloße Inkrafttreten unberührt (`.bleibtUnberuehrt`); für später begründete sagt § 4 nichts (`.ungeregelt`). -/
 def abstammungsverhaeltnis (bestehtSeit : Datum) : Anwendung :=
   if vor bestehtSeit inkraft2005 then .bleibtUnberuehrt else .ungeregelt
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 5 Abs 1:
-    @key art5/abs1
+    @key art4p5/abs1
     Auf abstammungsrechtliche Fristen, die am Tag des Inkrafttretens noch nicht abgelaufen waren (der letzte Tag der Frist liegt nicht vor dem 1. Jänner 2005), sind die neuen Bestimmungen anzuwenden (`.neu`); für früher abgelaufene sagt Abs 1 nichts (`.ungeregelt`). -/
 def fristNeuesRecht (letzterTagDerFrist : Datum) : Anwendung :=
   if Datum.le inkraft2005 letzterTagDerFrist then .neu else .ungeregelt
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 5 Abs 2:
-    @key art5/abs2
+    @key art4p5/abs2
     Fristen für Ansprüche, die vor dem Inkrafttreten nicht bestanden haben, beginnen frühestens mit dem Inkrafttreten zu laufen: `some` das spätere von Beginn nach neuem Recht und 1. Jänner 2005. Für Ansprüche, die schon bestanden, sagt Abs 2 nichts (`none`). -/
 def fristbeginnNeuerAnspruch (anspruchBestandVorher : Bool) (beginnNachNeuemRecht : Datum) : Option Datum :=
   if anspruchBestandVorher then none else some (spaeter beginnNachNeuemRecht inkraft2005)
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 6 Abs 1:
-    @key art6/abs1
+    @key art4p6/abs1
     Widerspruch gegen ein Anerkenntnis: Ist er vor dem Inkrafttreten bei Gericht eingelangt, sind die Wirkungen nach den bisherigen Bestimmungen zu beurteilen (`.bisherig`); ist er nach dem Inkrafttreten eingelangt, gilt die neue Fassung (`.neu`). Für den Tag des Inkrafttretens selbst sagt Abs 1 nichts (`.ungeregelt`). -/
 def widerspruch2005 (eingelangt : Datum) : Anwendung :=
   if vor eingelangt inkraft2005 then .bisherig
@@ -157,13 +157,13 @@ def widerspruch2005 (eingelangt : Datum) : Anwendung :=
   else .ungeregelt
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 6 Abs 2:
-    @key art6/abs2
+    @key art4p6/abs2
     Die Wirksamkeit eines Anerkenntnisses nach § 163e ABGB ist nach der neuen Fassung zu beurteilen (`.neu`), wenn die Urkunde dem Standesbeamten zum Zeitpunkt des Inkrafttretens noch nicht zugekommen ist (Annahme: Zugang am Tag des Inkrafttretens selbst gehört dazu); sonst sagt Abs 2 nichts (`.ungeregelt`). -/
 def anerkenntnis2005 (zugekommen : Datum) : Anwendung :=
   if Datum.le inkraft2005 zugekommen then .neu else .ungeregelt
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 7:
-    @key art7/t1/satz1-2
+    @key art4p7/t1/satz1-2
     In gerichtlichen Abstammungsverfahren, die zum Ablauf des 31. Dezember 2004 noch anhängig sind, sind die bisher geltenden Bestimmungen weiter anzuwenden (Satz 1), ebenso für die Wirkung der Entscheidung in diesen Verfahren (Satz 2). Für andere Verfahren sagt § 7 nichts. -/
 def abstammungsverfahren2005 (anhaengigGemacht : Datum) (beendet : Option Datum) : Anwendung :=
   if anhaengigZumAblauf letzterTag2004 anhaengigGemacht beendet then .bisherig else .ungeregelt
@@ -211,7 +211,7 @@ theorem abstammungsverfahren2005_grenzen :
 /-! ## § 11: Bestreitung der Ehelichkeit vom 1. Juli bis 31. Dezember 2004 -/
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Satz 1:
-    @key art11/t1/satz1
+    @key art4p11/t1/satz1
     Die Sonderregeln der Z 1 bis 9 gelten vom 1. Juli 2004 bis 31. Dezember 2004 (beide Tage eingeschlossen). -/
 def imZeitraum (tag : Datum) : Bool := Datum.le beginn2004 tag && Datum.le tag letzterTag2004
 
@@ -230,7 +230,7 @@ inductive LesartKind where
   deriving DecidableEq, Repr
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 2 Satz 1 und 2:
-    @key art11/z2/satz1-2
+    @key art4p11/z2/satz1-2
     Die Frist beginnt mit der Kenntnis von Umständen, die für die Abstammung von einem anderen Mann sprechen; für den Ehemann frühestens mit der Geburt des Kindes, für das Kind frühestens mit 1. Juli 2004 (nach der zweiten Lesart auch nicht vor der Erlangung der Eigenberechtigung). -/
 def fristbeginn (l : LesartKind) (b : Berechtigter) (kenntnis geburt eigenberechtigt : Datum) : Datum :=
   match b with
@@ -241,24 +241,24 @@ def fristbeginn (l : LesartKind) (b : Berechtigter) (kenntnis geburt eigenberech
     | .auchEigenberechtigung => spaeter (spaeter kenntnis beginn2004) eigenberechtigt
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 1:
-    @key art11/z1
+    @key art4p11/z1
     Rechnerisches Ende der Frist: ein Jahr nach dem Beginn (`plusJahre`, ohne § 902 ABGB, ohne Verschiebung auf einen Werktag, ohne Hemmung). -/
 def fristende (beginn : Datum) : Datum := Datum.plusJahre beginn 1
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 2 Satz 3:
-    @key art11/z2/satz3
+    @key art4p11/z2/satz3
     Liegt der Tag in den letzten sechs Monaten der Frist (ab dem Tag sechs Monate nach dem Beginn bis zum rechnerischen Fristende)? -/
 def inLetztenSechsMonaten (beginn tag : Datum) : Bool :=
   Datum.le (Datum.plusMonate beginn 6) tag && Datum.le tag (fristende beginn)
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 2 Satz 3:
-    @key art11/z2/satz3
+    @key art4p11/z2/satz3
     Der Lauf der Frist ist an diesem Tag gehemmt, wenn der Tag in den letzten sechs Monaten liegt und der Berechtigte nicht eigenberechtigt war oder durch ein unvorhergesehenes oder unabwendbares Ereignis an der Bestreitung gehindert ist (`gehindert` ist eine Wertung). -/
 def gehemmtAm (beginn tag : Datum) (nichtEigenberechtigt : Bool) (gehindert : Wertung) : Wertung :=
   und (ofBool (inLetztenSechsMonaten beginn tag)) (oder (ofBool nichtEigenberechtigt) gehindert)
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 1:
-    @key art11/z1
+    @key art4p11/z1
     Klage am `klage`: `ja` innerhalb der Jahresfrist (bis einschließlich des rechnerischen Fristendes); danach `nein`, wenn es keine Hemmung gab, sonst `offen`, weil die Hemmung die Frist verlängert und das Modell die Dauer nicht kennt (`hemmung`: gab es eine Hemmung?). -/
 def rechtzeitig (beginn klage : Datum) (hemmung : Wertung) : Wertung :=
   if Datum.le klage (fristende beginn) then ja
@@ -267,8 +267,8 @@ def rechtzeitig (beginn klage : Datum) (hemmung : Wertung) : Wertung :=
     | _ => offen
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 1, 4 und 5:
-    @key art11/z4
-    @key art11/z5
+    @key art4p11/z4
+    @key art4p11/z5
     Wirkt die Bestreitung nach den Sonderregeln? Nicht, wenn die Klage zurückgenommen wurde (Z 5: als nicht erfolgt anzusehen) und nicht, solange die Abstammung von einem anderen Mann feststeht (Z 4: nicht zulässig); sonst hängt es von der Rechtzeitigkeit der Klage ab. `nein` heißt hier: Die Bestimmung lässt die Bestreitung nicht wirken. -/
 def bestreitungWirkt (beginn klage : Datum) (hemmung : Wertung) (abstammungFeststeht klageZurueckgenommen : Bool) : Wertung :=
   if klageZurueckgenommen then nein
@@ -345,20 +345,20 @@ theorem bestreitung_beispiele :
 /-! ## § 11 Z 6 bis 9: Genehmigung, Ehelichkeit, Staatsanwalt, anhängige Verfahren -/
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 6:
-    @key art11/z6
+    @key art4p11/z6
     Der Jugendwohlfahrtsträger bedarf zu Klagen in Abstammungsangelegenheiten nicht der Genehmigung des Gerichtes (`some false`: Genehmigung nicht nötig); für andere Kläger sagt Z 6 nichts (`none`). -/
 def genehmigungNoetig (jugendwohlfahrtstraeger : Bool) : Option Bool :=
   if jugendwohlfahrtstraeger then some false else none
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 7 Satz 1:
-    @key art11/z7/satz1
+    @key art4p11/z7/satz1
     Ein Kind, das vor Ablauf von 300 Tagen nach der Scheidung geboren wird, wird ehelich (`some true`), wenn der frühere Ehemann der Mutter ab dem 1. Juli 2004 die Vaterschaft anerkennt; sonst sagt Satz 1 nichts (`none`). Gezählt wird ab dem Tag nach der Scheidung. -/
 def ehelichDurchAnerkenntnis (scheidung geburt anerkenntnis : Datum) : Option Bool :=
   if nach scheidung geburt && Datum.le geburt (Datum.plusTage scheidung 300) && Datum.le beginn2004 anerkenntnis
   then some true else none
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 8:
-    @key art11/z8/satz1-2
+    @key art4p11/z8
     Ab dem 1. Juli 2004 (nach dem Außerkrafttreten von § 159 Abs 1 erster und dritter Satz und Abs 2 mit Ablauf des 30. Juni 2004) sind neue Beteiligungen des Staatsanwalts nicht mehr zulässig (`some false`); für frühere Beteiligungen sagt Z 8 nichts (`none`). Das Außerkrafttreten selbst ist nur zitiert. -/
 def staatsanwaltBeteiligungZulaessig (neueBeteiligungAm : Datum) : Option Bool :=
   if nach letzterTagJuni2004 neueBeteiligungAm then some false else none
@@ -367,7 +367,7 @@ def staatsanwaltBeteiligungZulaessig (neueBeteiligungAm : Datum) : Option Bool :
 def ausgenommen2004 : List String := ["156", "157", "158", "159 Abs 1 Satz 2"]
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 9 Satz 1 und 2:
-    @key art11/z9/satz1-2
+    @key art4p11/z9/satz1-2
     In gerichtlichen Abstammungsverfahren, die zum Ablauf des 30. Juni 2004 noch anhängig sind, gelten die bisherigen Bestimmungen weiter (`.bisherig`), mit Ausnahme der genannten Vorschriften (für sie sagt Z 9 nichts: `.ungeregelt`); ebenso für die Wirkung der Entscheidung. -/
 def verfahren2004 (paragraph : String) (anhaengigGemacht : Datum) (beendet : Option Datum) : Anwendung :=
   if anhaengigZumAblauf letzterTagJuni2004 anhaengigGemacht beendet then
@@ -382,7 +382,7 @@ inductive Klaeger where
   deriving DecidableEq, Repr
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 9 Satz 3:
-    @key art11/z9/satz3
+    @key art4p11/z9/satz3
     Klagen des Ehemanns und Klagen oder Anträgen des Staatsanwalts ist stattzugeben, wenn feststeht, dass das Kind nicht vom Ehemann abstammt, vorbehaltlich des § 156a ABGB (`vorbehalt156aGreift` ist eine Wertung). `ja`: die Stattgabe ist angeordnet; `nein`: Satz 3 ordnet sie nicht an (kein „abzuweisen“). -/
 def stattgabeAngeordnet (k : Klaeger) (feststehtNichtVomEhemann : Bool) (vorbehalt156aGreift : Wertung) : Wertung :=
   match k with

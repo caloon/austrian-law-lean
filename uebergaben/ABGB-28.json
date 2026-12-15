@@ -1,7 +1,21 @@
 {
  "paket": "ABGB-28",
- "basis": "6be1e5be5e49",
+ "basis": "88aa0463f0c5",
  "normen": [
+  {
+   "kurz": "Abgabe von Zuwendungen",
+   "gesetzesnummer": "10004219",
+   "art": "Art",
+   "nummer": "2",
+   "dokumentnummer": "NOR40141488",
+   "hash": "sha256:cf96f77b8032ef31a06b924d6f0d9465a2dda4bf9143375bf5f2e6fac4d41ee6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+   ],
+   "notiz": "Abs 1 und 2: Tatbestand, 15 vH, Abfuhr, ausschließliche Bundesabgabe"
+  },
   {
    "kurz": "ABGB",
    "gesetzesnummer": "10001622",
@@ -21,12 +35,12 @@
    "art": "Art.",
    "nummer": "32",
    "dokumentnummer": "NOR40070134",
+   "hash": "sha256:927d337d5f2853f1c43c6ec988b59f2a7b362d1935f578be207e4c4fc1d6ac52",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ABGB/UebergangAnknuepfung.lean",
     "AustrianLawLean/ABGB/UebergangFundHaftung.lean"
-   ],
-   "historisch": [
-    "NOR12160349"
    ]
   },
   {
@@ -48,12 +62,12 @@
    "art": "Art. 18 §",
    "nummer": "3",
    "dokumentnummer": "NOR40108843",
+   "hash": "sha256:42d4d325a63093abf56dc13aa6557fca5d0007c9fae7f214d2b7fa68945740de",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ABGB/UebergangAnknuepfung.lean",
     "AustrianLawLean/ABGB/UebergangObsorge2001.lean"
-   ],
-   "historisch": [
-    "NOR40013556"
    ]
   },
   {
@@ -62,12 +76,12 @@
    "art": "Art. 18 §",
    "nummer": "4",
    "dokumentnummer": "NOR40109554",
+   "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ABGB/UebergangAnknuepfung.lean",
     "AustrianLawLean/ABGB/UebergangObsorge2001.lean"
-   ],
-   "historisch": [
-    "NOR40013557"
    ]
   },
   {
@@ -115,6 +129,9 @@
    "art": "Art.",
    "nummer": "5",
    "dokumentnummer": "NOR40032805",
+   "hash": "sha256:8d2de99674a51deb0d229083f48c1cc6c756919eec4e222de2f156e786f029a7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ABGB/UebergangFundHaftung.lean"
    ]
@@ -229,11 +246,11 @@
    "art": "Art.",
    "nummer": "10",
    "dokumentnummer": "NOR12160106",
+   "hash": "sha256:846187df280340d52a592ec5d5b18517f7b8c6f2008ec2b69bb69620dad06fcd",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ABGB/Uebergang1983.lean"
-   ],
-   "historisch": [
-    "NOR12160107"
    ]
   },
   {
@@ -403,6 +420,71 @@
    "hash_stand": "2026-12-15",
    "dateien": [
     "AustrianLawLean/ABGB/UebergangSachwalter.lean"
+   ]
+  },
+  {
+   "kurz": "Abgabe von Zuwendungen",
+   "gesetzesnummer": "10004219",
+   "art": "Art",
+   "nummer": "2",
+   "dokumentnummer": "NOR40141489",
+   "hash": "sha256:4cdaa30ea7741998c2c976b5cba68b19870ac618de27ea5f4c18b19a9f5701c5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+   ]
+  },
+  {
+   "kurz": "ABGB",
+   "gesetzesnummer": "10001622",
+   "art": "Art.",
+   "nummer": "32",
+   "dokumentnummer": "NOR12160349",
+   "hash": "sha256:4a8c32c34fadb4ae6a89ba6acc25c9df97782857854a10af12673c6c11a69214",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/ABGB/UebergangFundHaftung.lean"
+   ]
+  },
+  {
+   "kurz": "ABGB",
+   "gesetzesnummer": "10001622",
+   "art": "Art. 18 §",
+   "nummer": "3",
+   "dokumentnummer": "NOR40013556",
+   "hash": "sha256:28777f35d84b9e97e83b452a5e920e377e10f730103abd6760da75a6d3c691b4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/ABGB/UebergangObsorge2001.lean"
+   ]
+  },
+  {
+   "kurz": "ABGB",
+   "gesetzesnummer": "10001622",
+   "art": "Art. 18 §",
+   "nummer": "4",
+   "dokumentnummer": "NOR40013557",
+   "hash": "sha256:cde77ccb7cf6dff570efef55a038281cfe26c986f137170ef04b5f3e5ced02fd",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/ABGB/UebergangObsorge2001.lean"
+   ]
+  },
+  {
+   "kurz": "ABGB",
+   "gesetzesnummer": "10001622",
+   "art": "Art.",
+   "nummer": "10",
+   "dokumentnummer": "NOR12160107",
+   "hash": "sha256:0aa04b419f81311b426d71b2e5c2e023d4574f5fbaa181d9cc8a0e4d1bccd5c5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/ABGB/Uebergang1983.lean"
    ]
   }
  ],

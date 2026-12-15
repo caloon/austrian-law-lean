@@ -38,9 +38,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 
 ## Nicht modelliert
 
-* @nicht-modelliert art32/t1/satz1: Der Vorbehalt „soweit in diesem Bundesgesetz keine besonderen Regelungen getroffen werden“ verweist auf andere Stellen des Änderungsgesetzes; das Modell rechnet nur die allgemeine Regel von Abs 1.
-* @nicht-modelliert art32/abs2: betrifft die Jurisdiktionsnorm (Anmerkung im RIS), nicht das ABGB.
-* @nicht-modelliert art1/t1: Formulierungsregel („Bei allen personenbezogenen Bezeichnungen gilt die gewählte Form für beide Geschlechter“), keine Rechtsfolge mit Zeitbezug; nur zitiert.
+* @nicht-modelliert art32@NOR40070134/t1/satz1: Der Vorbehalt „soweit in diesem Bundesgesetz keine besonderen Regelungen getroffen werden“ verweist auf andere Stellen des Änderungsgesetzes; das Modell rechnet nur die allgemeine Regel von Abs 1.
+* @nicht-modelliert art32@NOR40070134/abs2: betrifft die Jurisdiktionsnorm (Anmerkung im RIS), nicht das ABGB.
+* @nicht-modelliert art18p1/t1: Formulierungsregel („Bei allen personenbezogenen Bezeichnungen gilt die gewählte Form für beide Geschlechter“), keine Rechtsfolge mit Zeitbezug; nur zitiert.
 * @nicht-modelliert art79/abs1: Inkrafttretensbestimmung mit einer Liste von Artikeln des Änderungsgesetzes (nur ein Datum, der 1. Jänner 2010, und Verweise); nur zitiert.
 * Die Rechtsfolgen der angewandten Fassungen selbst (was § 469a in der neuen Fassung, § 181 ABGB oder die Strafbestimmungen sagen) stehen in den Modulen zu diesen Paragraphen.
 
@@ -84,7 +84,7 @@ def paragraphen2005 : List String :=
 def letzterTag2006 : Datum := ⟨2006, 12, 31⟩
 
 /-- BGBl. I Nr. 120/2005 Art. 32 Abs 1:
-    @key art32/abs1/satz1-2
+    @key art32@NOR40070134/abs1/satz1-2
     Die genannten Paragraphen in der neuen Fassung sind auf nach dem 31. Dezember 2006 abgeschlossene Rechtsgeschäfte anzuwenden (Satz 1), auf davor abgeschlossene die bisher geltenden Bestimmungen (Satz 2). Für Paragraphen, die der Satz nicht nennt, sagt Art. 32 nichts (`.ungeregelt`). -/
 def rechtsgeschaeft2005 (paragraph : String) (abgeschlossen : Datum) : Anwendung :=
   if paragraph ∈ paragraphen2005 then
@@ -122,19 +122,19 @@ def letzterTag1997 : Datum := ⟨1997, 12, 31⟩
 def erster1998 : Datum := ⟨1998, 1, 1⟩
 
 /-- BGBl. I Nr. 30/1997 Art. 6 § 2 Abs 1:
-    @key art2/abs1
+    @key art6p2/abs1
     § 469a ABGB in der neuen Fassung gilt „unter der Voraussetzung“, dass der Antrag auf Eintragung des im Rang nachfolgenden oder gleichrangigen Rechts nach dem 31. Dezember 1997 beim Grundbuchsgericht eingelangt ist. Ist er früher eingelangt, gilt die neue Fassung nicht (`.neuGiltNicht`). -/
 def eintragungsantrag1997 (eingelangt : Datum) : Anwendung :=
   if nach letzterTag1997 eingelangt then .neu else .neuGiltNicht
 
 /-- BGBl. I Nr. 30/1997 Art. 6 § 2 Abs 2:
-    @key art2/abs2
+    @key art6p2/abs2
     Auf Anträge auf Anmerkung der Löschungsverpflichtung, die vor dem 1. Jänner 1998 beim Grundbuchsgericht einlangen, ist § 469a in der bisherigen Fassung anzuwenden. Für spätere Anträge sagt Abs 2 nichts (`.ungeregelt`). -/
 def anmerkungsantrag1997 (eingelangt : Datum) : Anwendung :=
   if vor eingelangt erster1998 then .bisherig else .ungeregelt
 
 /-- BGBl. I Nr. 30/1997 Art. 6 § 2 Abs 3:
-    @key art2/abs3
+    @key art6p2/abs3
     Anmerkungen der Löschungsverpflichtung nach der bisherigen Fassung kommt weiterhin die dort vorgesehene Rechtswirkung zu (`.bisherig`). Für andere Anmerkungen sagt Abs 3 nichts (`.ungeregelt`). -/
 def anmerkungWirkung (nachBisherigerFassungAngemerkt : Bool) : Anwendung :=
   if nachBisherigerFassungAngemerkt then .bisherig else .ungeregelt
@@ -176,13 +176,13 @@ def verfahrensnormen2009 : List String :=
   ["ABGB § 181", "AußStrG § 95", "EheG § 82", "EheG § 87", "EheG § 97", "EheG § 98", "ZPO § 460"]
 
 /-- BGBl. I Nr. 75/2009 Art. 18 § 3:
-    @key art3/t1
+    @key art18p3@NOR40108843/t1
     Die genannten Vorschriften sind in der neuen Fassung anzuwenden, wenn der verfahrenseinleitende Antrag oder die Klage nach dem 31. Dezember 2009 bei Gericht eingebracht wird. Für frühere Verfahren und für nicht genannte Vorschriften sagt § 3 nichts (`.ungeregelt`). -/
 def verfahren2009 (norm : String) (eingebracht : Datum) : Anwendung :=
   if norm ∈ verfahrensnormen2009 ∧ nach letzterTag2009 eingebracht then .neu else .ungeregelt
 
 /-- BGBl. I Nr. 75/2009 Art. 18 § 4:
-    @key art4/t1
+    @key art18p4@NOR40109554/t1
     Auf vor dem Inkrafttreten geschlossene Ehepakte sind die bisher geltenden Bestimmungen weiter anzuwenden (`.bisherig`); für später geschlossene sagt § 4 nichts (`.ungeregelt`). Das Inkrafttreten ist Eingabe (die Dokumente tragen im RIS den 1. Jänner 2010). -/
 def ehepakt2009 (inkraft geschlossen : Datum) : Anwendung :=
   if vor geschlossen inkraft then .bisherig else .ungeregelt

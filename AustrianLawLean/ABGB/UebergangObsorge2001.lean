@@ -79,7 +79,7 @@ inductive Folge where
 def bestandVorInkrafttreten (bestellt : Datum) : Bool := vor bestellt inkraft2001
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 2 Satz 1:
-    @key art2/t1/satz1
+    @key art18p2/t1/satz1
     Mit dem Inkrafttreten sind Personen, die kraft Gesetzes oder kraft gerichtlicher Verfügung zu Vormündern oder Sachwaltern für Minderjährige bestellt sind, im Umfang ihrer Bestellung mit der Obsorge betraut. Für den Jugendwohlfahrtsträger ordnet Satz 4 etwas Eigenes an; Satz 1 sagt dazu nichts (`none`). -/
 def satz1 (amt : Amt) (bestellt : Datum) : Option Folge :=
   if bestandVorInkrafttreten bestellt then
@@ -90,7 +90,7 @@ def satz1 (amt : Amt) (bestellt : Datum) : Option Folge :=
   else none
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 2 Satz 2:
-    @key art2/t1/satz2
+    @key art18p2/t1/satz2
     Die Bestellung eines Sachwalters für eine minderjährige Person nach § 273 hat, soweit der Wirkungsbereich des Sachwalters reicht (Eingabe `imWirkungsbereich`), die Wirkungen eines Ausspruchs nach § 154b. -/
 def satz2 (amt : Amt) (bestellt : Datum) (imWirkungsbereich : Bool) : Option Folge :=
   if bestandVorInkrafttreten bestellt && imWirkungsbereich then
@@ -100,7 +100,7 @@ def satz2 (amt : Amt) (bestellt : Datum) (imWirkungsbereich : Bool) : Option Fol
   else none
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 2 Satz 3:
-    @key art2/t1/satz3
+    @key art18p2/t1/satz3
     Der Sachwalter ist kraft Gesetzes enthoben (Lesart: der Sachwalter nach § 273 aus Satz 2). -/
 def satz3 (amt : Amt) (bestellt : Datum) : Option Folge :=
   if bestandVorInkrafttreten bestellt then
@@ -110,7 +110,7 @@ def satz3 (amt : Amt) (bestellt : Datum) : Option Folge :=
   else none
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 2 Satz 4:
-    @key art2/t1/satz4
+    @key art18p2/t1/satz4
     Der Jugendwohlfahrtsträger als Sachwalter nach § 212 Abs 2 und 3 (alte Fassung) wird neben dem sonstigen gesetzlichen Vertreter Vertreter des Kindes nach § 212 Abs 2 und 3 in der neuen Fassung. -/
 def satz4 (amt : Amt) (bestellt : Datum) : Option Folge :=
   if bestandVorInkrafttreten bestellt then
@@ -120,13 +120,13 @@ def satz4 (amt : Amt) (bestellt : Datum) : Option Folge :=
   else none
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 3 Abs 1:
-    @key art3/t1/satz1
+    @key art18p3@NOR40013556/abs1
     § 163e Abs 1 gilt auch für Anerkenntnisse, die vor dem Inkrafttreten dem Standesbeamten zugekommen sind (`.neu`); für spätere sagt Abs 1 nichts (`.ungeregelt`). -/
 def anerkenntnisAbs1 (zugekommen : Datum) : Anwendung :=
   if vor zugekommen inkraft2001 then .neu else .ungeregelt
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 3 Abs 2:
-    @key art3/abs2
+    @key art18p3@NOR40013556/abs2
     § 163e Abs 2 bis 4 gelten nur für Anerkenntnisse, die nach dem Inkrafttreten dem Standesbeamten zugekommen sind: für diese `.neu`, für vorher zugekommene gelten sie nicht (`.neuGiltNicht`); für den Tag des Inkrafttretens selbst sagt Abs 2 nichts (`.ungeregelt`). -/
 def anerkenntnisAbs2bis4 (zugekommen : Datum) : Anwendung :=
   if nach inkraft2001 zugekommen then .neu
@@ -134,7 +134,7 @@ def anerkenntnisAbs2bis4 (zugekommen : Datum) : Anwendung :=
   else .ungeregelt
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 4 Satz 1:
-    @key art4/t1/satz1
+    @key art18p4@NOR40013557/t1/satz1
     Rechtskräftige Entscheidungen über die Verlängerung der Minderjährigkeit bleiben unberührt; Eingabe ist der Tag der Rechtskraft, `none` ist: nicht rechtskräftig. Für später rechtskräftig gewordene sagt Satz 1 nichts (`.ungeregelt`). -/
 def verlaengerungRechtskraeftig (rechtskraeftigAm : Option Datum) : Anwendung :=
   match rechtskraeftigAm with
@@ -142,12 +142,12 @@ def verlaengerungRechtskraeftig (rechtskraeftigAm : Option Datum) : Anwendung :=
   | none => .ungeregelt
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 4 Satz 2:
-    @key art4/t1/satz2
+    @key art18p4@NOR40013557/t1/satz2
     Die Voraussetzungen und das Verfahren für die Verlängerung der Minderjährigkeit bestimmen sich nach dem bisher geltenden Recht, wenn das Verfahren vor Inkrafttreten eingeleitet wurde. -/
 def verlaengerungVerfahren (eingeleitet : Datum) : Anwendung := bisherigVor inkraft2001 eingeleitet
 
 /-- BGBl. I Nr. 135/2000 Art. XVIII § 9:
-    @key art9/t1
+    @key art18p9/t1
     Von § 146c abweichende Regelungen über die Handlungsfähigkeit minderjähriger Kinder in besonderen Vorschriften bleiben unberührt (`.bleibtUnberuehrt`); für andere Regelungen sagt § 9 nichts (`.ungeregelt`). -/
 def besondereVorschrift (abweichendeBesondereVorschrift : Bool) : Anwendung :=
   if abweichendeBesondereVorschrift then .bleibtUnberuehrt else .ungeregelt

@@ -38,11 +38,11 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 ## Nicht modelliert
 
 * @nicht-modelliert art41/s1: aufgehoben (der Text nennt nur „aufgehoben“), keine Rechtsfolge mehr; nur zitiert.
-* @nicht-modelliert art32/z2: Anmerkung ohne Text (Außerkrafttretensbestimmung), nichts zu modellieren.
-* @nicht-modelliert art32/z4: Anmerkung (Übergangsrecht zu anderen Artikeln der Sammelnovelle BGBl. I Nr. 140/1997), nur zitiert.
-* @nicht-modelliert art32/z6-20: Anmerkungen (Übergangsrecht zu anderen Artikeln der Sammelnovelle), nur zitiert.
+* @nicht-modelliert art32@NOR12160349/z2: Anmerkung ohne Text (Außerkrafttretensbestimmung), nichts zu modellieren.
+* @nicht-modelliert art32@NOR12160349/z4: Anmerkung (Übergangsrecht zu anderen Artikeln der Sammelnovelle BGBl. I Nr. 140/1997), nur zitiert.
+* @nicht-modelliert art32@NOR12160349/z6-20: Anmerkungen (Übergangsrecht zu anderen Artikeln der Sammelnovelle), nur zitiert.
 * @nicht-modelliert art96/z4: Anmerkung („betrifft andere Rechtsvorschriften“), nur zitiert.
-* @nicht-modelliert art5/abs1: Art. IV tritt mit 1. Februar 2003 in Kraft: nur ein Datum; es geht als Eingabe in `fundrecht2002` ein.
+* @nicht-modelliert art5@NOR40032805/abs1: Art. IV tritt mit 1. Februar 2003 in Kraft: nur ein Datum; es geht als Eingabe in `fundrecht2002` ein.
 * Der Inhalt der Fassungen (§§ 389 bis 397 in `Fund`, § 970a in `Gastaufnahme`, die weiteren Haftungsgesetze gar nicht) und die Gesetze, die in den Listen nur mit Namen vorkommen, stehen nicht in diesem Modul.
 
 Keine Rechtsauskunft. Siehe README.
@@ -78,7 +78,7 @@ inductive Haftungsvorschrift where
 
 /-- Inkrafttreten der Novelle: 1. August 1989 (Art. 41 Z 1), 1. Jänner 1998 (Art. 32 Z 1, nur Anmerkung im RIS; Datum aus dem RIS-Metadatum), 1. Jänner 2002 (Art. 96 Z 1).
     @key art41/z1
-    @key art32/z1
+    @key art32@NOR12160349/z1
     @key art96/z1 -/
 def inkrafttreten : Novelle → Datum
   | .bgbl1989 => ⟨1989, 8, 1⟩
@@ -99,7 +99,7 @@ def schadenLetzterTag : Novelle → Datum
 
 /-- Die Vorschriften, die die Liste der Novelle nennt: Art. 41 Z 3 (§ 970a, ReichshaftpflichtG, Gastwirtehaftung, LuftverkehrsG, EKHG, RohrleitungsG), Art. 32 Z 5 (§ 970a, Reichshaftpflichtgesetz, Gastwirte-Gesetz, EKHG, Atomhaftpflichtgesetz, Rohrleitungsgesetz), Art. 96 Z 3 (§ 970a, Gastwirte-Gesetz, Reichshaftpflichtgesetz, Rohrleitungsgesetz).
     @key art41/z3
-    @key art32/z5
+    @key art32@NOR12160349/z5
     @key art96/z3 -/
 def genannt : Novelle → Haftungsvorschrift → Bool
   | .bgbl1989, .paragraph970a | .bgbl1989, .reichshaftpflichtgesetz | .bgbl1989, .gastwirtehaftung
@@ -112,14 +112,14 @@ def genannt : Novelle → Haftungsvorschrift → Bool
 
 /-- Funde nach dem Stichtag der Novelle: Die Fassung der §§ 389 bis 391 ist anzuwenden (`.neu`); für frühere Funde sagt die Vorschrift nichts.
     @key art41/z2
-    @key art32/z3
+    @key art32@NOR12160349/z3
     @key art96/z2 -/
 def fund (n : Novelle) (gefunden : Datum) : Anwendung :=
   if nach (fundLetzterTag n) gefunden then .neu else .ungeregelt
 
 /-- Schadensereignisse nach dem Stichtag der Novelle: Die Fassung der genannten Vorschrift ist anzuwenden (`.neu`); für frühere Ereignisse und für nicht genannte Vorschriften sagt die Bestimmung nichts.
     @key art41/z3
-    @key art32/z5
+    @key art32@NOR12160349/z5
     @key art96/z3 -/
 def schaden (n : Novelle) (v : Haftungsvorschrift) (ereignet : Datum) : Anwendung :=
   if genannt n v && nach (schadenLetzterTag n) ereignet then .neu else .ungeregelt
@@ -198,10 +198,11 @@ theorem fund_novelle_beispiele :
     novelleFund ⟨2001, 12, 31⟩ = some .bgbl1997 ∧ novelleFund ⟨2002, 1, 1⟩ = some .bgbl2001 := by
   decide
 
-/-- Nicht-Leerheit der Zuordnung von Schadensereignissen: § 970a am 1. Juli 1998 nach 1997, am 15. März 1998 noch nach 1989; Luftverkehrsgesetz nach 2002 nur nach 1989 (die späteren Listen nennen es nicht); Atomhaftpflichtgesetz am 1. Juli 1998 nach 1997, am 15. März 1998 keine. -/
+/-- Nicht-Leerheit der Zuordnung von Schadensereignissen: § 970a am 1. Juli 1998 nach 1997, am 15. März 1998 noch nach 1989; Luftverkehrsgesetz nach 2002 nur nach 1989 (die späteren Listen nennen es nicht); § 970a nach 2002 nach 2001; Atomhaftpflichtgesetz am 1. Juli 1998 nach 1997, am 15. März 1998 keine. -/
 theorem schaden_novelle_beispiele :
     novelleSchaden .paragraph970a ⟨1998, 7, 1⟩ = some .bgbl1997 ∧ novelleSchaden .paragraph970a ⟨1998, 3, 15⟩ = some .bgbl1989 ∧
     novelleSchaden .luftverkehrsgesetz ⟨2003, 1, 1⟩ = some .bgbl1989 ∧
+    novelleSchaden .paragraph970a ⟨2003, 1, 1⟩ = some .bgbl2001 ∧
     novelleSchaden .atomhaftpflichtgesetz ⟨1998, 7, 1⟩ = some .bgbl1997 ∧
     novelleSchaden .atomhaftpflichtgesetz ⟨1998, 3, 15⟩ = none := by
   decide
@@ -209,7 +210,7 @@ theorem schaden_novelle_beispiele :
 /-! ## BGBl. I Nr. 104/2002 Art. 5 Abs 2: Fundrecht -/
 
 /-- BGBl. I Nr. 104/2002 Art. 5 Abs 2:
-    @key art5/abs2
+    @key art5@NOR40032805/abs2
     Die §§ 392 bis 397 in der neuen Fassung gelten nicht, wenn der Finder die Sache vor dem Inkrafttreten entdeckt und an sich genommen hat (`.neuGiltNicht`). Liegt nur eines von beidem vor dem Inkrafttreten, sagt Abs 2 nichts (`.ungeregelt`). Der Tag des Inkrafttretens ist Eingabe (siehe die Spannungen im Kopf). -/
 def fundrecht2002 (inkraft entdeckt anSichGenommen : Datum) : Anwendung :=
   if vor entdeckt inkraft && vor anSichGenommen inkraft then .neuGiltNicht else .ungeregelt

@@ -77,13 +77,13 @@ inductive Folge where
   deriving DecidableEq, Repr
 
 /-- BGBl. Nr. 162/1989 Art. VI § 3 Abs 1:
-    @key art3/abs1
+    @key art6p3/abs1
     Mit dem Inkrafttreten werden die bestehenden gesetzlichen Amtsvormundschaften beendet, soweit nicht § 211 in der neuen Fassung Vormundschaften vorsieht. Sieht § 211 neu Vormundschaften vor, sagt Abs 1 nichts (`none`). -/
 def gesetzlicheAmtsvormundschaftBeendet (paragraph211SiehtVormundschaftVor : Bool) : Option Folge :=
   if paragraph211SiehtVormundschaftVor then none else some .beendet
 
 /-- BGBl. Nr. 162/1989 Art. VI § 3 Abs 2:
-    @key art3/abs2
+    @key art6p3/abs2
     Bestehende gesetzliche Amtsvormundschaften werden zu Sachwalterschaften nach § 212 Abs 2 in der neuen Fassung. -/
 def gesetzlicheAmtsvormundschaftWirdSachwalterschaft : Folge := .wirdSachwalterschaft212
 
@@ -94,49 +94,49 @@ inductive Bestellt where
   deriving DecidableEq, Repr
 
 /-- BGBl. Nr. 162/1989 Art. VI § 4 Abs 1:
-    @key art4/abs1
+    @key art6p4/abs1
     Die bestellten Amtsvormundschaften gelten als Vormundschaften, die bestellten Amtssachwalterschaften als Sachwalterschaften nach § 213 in der neuen Fassung. -/
 def bestellteAmtsvormundschaft : Bestellt → Folge
   | .amtsvormundschaft => .giltAlsVormundschaft213
   | .amtssachwalterschaft => .giltAlsSachwalterschaft213
 
 /-- BGBl. Nr. 162/1989 Art. VI § 4 Abs 2:
-    @key art4/abs2
+    @key art6p4/abs2
     Gesetzliche Amtssachwalterschaften nach dem Jugendwohlfahrtsgesetz sind bei Vorliegen von dessen Voraussetzungen als gesetzliche Sachwalterschaften nach § 215 Abs 1 Satz 2 neu fortzuführen; liegen sie nicht vor, sagt Abs 2 nichts (`none`). -/
 def jwgSachwalterschaft (voraussetzungenDesJwgVorhanden : Bool) : Option Folge :=
   if voraussetzungenDesJwgVorhanden then some .fortzufuehrenAlsGesetzlicheSachwalterschaft215 else none
 
 /-- BGBl. Nr. 162/1989 Art. VI § 5 Satz 1:
-    @key art5/t1/satz1
+    @key art6p5/t1/satz1
     Für Voraussetzungen und Verfahren des Wirksamwerdens oder Unwirksamwerdens von Vaterschaftsanerkenntnissen, über die die Niederschrift vor dem Inkrafttreten aufgenommen wurde, gilt das bisherige Recht (`.bisherig`), es sei denn, das Anerkenntnis wäre nach dem neuen Gesetz rechtswirksam (dann sagt der Satz nicht, welches Recht gilt: `.ungeregelt`). Für Niederschriften ab dem Inkrafttreten sagt § 5 nichts (`.ungeregelt`). -/
 def vaterschaft1989 (niederschrift : Datum) (nachNeuemRechtWirksam : Bool) : Anwendung :=
   if vor niederschrift inkraft1989 then (if nachNeuemRechtWirksam then .ungeregelt else .bisherig) else .ungeregelt
 
 /-- BGBl. Nr. 162/1989 Art. VI § 5 Satz 2:
-    @key art5/t1/satz2
+    @key art6p5/t1/satz2
     Für Klagen nach §§ 164a und 164b Abs 2 Satz 2, die vor dem Inkrafttreten eingebracht wurden, gelten die bisherigen Vorschriften. -/
 def klagen1989 (eingebracht : Datum) : Anwendung := bisherigVor inkraft1989 eingebracht
 
 /-- BGBl. Nr. 162/1989 Art. VI § 6:
-    @key art6/t1
+    @key art6p6/t1
     Ist für ein minderjähriges uneheliches Kind vor dem Inkrafttreten ein Vormund bestellt worden, so erlischt dessen Amt mit diesem Zeitpunkt, wenn das neue Gesetz für die gesetzliche Vertretung des Kindes anderes vorsieht. Sonst sagt § 6 nichts (`none`). -/
 def vormundUneheliches (bestellt : Datum) (vorgesehenAnderes : Bool) : Option Folge :=
   if vor bestellt inkraft1989 && vorgesehenAnderes then some .erlischt else none
 
 /-- BGBl. Nr. 162/1989 Art. VI § 7:
-    @key art7/t1
+    @key art6p7/t1
     Mit dem Inkrafttreten erlöschen die Mitvormundschaften; für Zeitpunkte vor dem Inkrafttreten sagt § 7 nichts (`none`). -/
 def mitvormundschaft (zeitpunkt : Datum) : Option Folge :=
   if vor zeitpunkt inkraft1989 then none else some .erlischt
 
 /-- BGBl. Nr. 162/1989 Art. VI § 8:
-    @key art8/t1
+    @key art6p8/t1
     Pflegeverträge, die nach § 186 in der bisherigen Fassung vor dem Inkrafttreten gerichtlich bestätigt worden sind, bleiben unberührt; für später bestätigte sagt § 8 nichts (`none`). -/
 def pflegevertrag (bestaetigt : Datum) : Option Folge :=
   if vor bestaetigt inkraft1989 then some .bleibtUnberuehrt else none
 
 /-- BGBl. Nr. 162/1989 Art. VI § 9, Verfügung nach § 176:
-    @key art9/t1
+    @key art6p9/t1
     Die gerichtliche Anordnung einer Erziehungsmaßnahme nach dem bisherigen Jugendwohlfahrtsrecht gilt als Verfügung nach § 176. Ist das Kind dadurch gänzlich aus seiner bisherigen Umgebung entfernt worden (Eingabe `gaenzlichEntfernt`, unbestimmter Rechtsbegriff), gilt sie als Verfügung nach § 176a; Annahme: die beiden schließen einander aus. -/
 def giltAlsVerfuegung176 (gaenzlichEntfernt : Wertung) : Wertung := nicht gaenzlichEntfernt
 
