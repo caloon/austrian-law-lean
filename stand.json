@@ -90250,7 +90250,11 @@
       "dokumentnummer": "NOR12032543",
       "dateien": [
         "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
-      ]
+      ],
+      "hash": "sha256:91e1074876dc250625216f4f18f900fc3eba7090f569b9b35cc1f815ae49cbff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032543 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
     },
     {
       "kurz": "MRG",
@@ -90260,7 +90264,11 @@
       "dokumentnummer": "NOR12032544",
       "dateien": [
         "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
-      ]
+      ],
+      "hash": "sha256:d494314d4ad6090fbb6147566a88a92b470ae01eb8092c8fd64457645cf7e796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032544 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
     },
     {
       "kurz": "MRG",
@@ -90270,7 +90278,11 @@
       "dokumentnummer": "NOR12032545",
       "dateien": [
         "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
-      ]
+      ],
+      "hash": "sha256:907b9b663a988e694fa856f4f07f3efd4671d0149db19654df72edf798924b48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032545 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
     },
     {
       "kurz": "MRG",
@@ -90280,7 +90292,11 @@
       "dokumentnummer": "NOR12032546",
       "dateien": [
         "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
-      ]
+      ],
+      "hash": "sha256:97cec32c5e5e91ec0aa10f0ec6b8e58e74c6879f650707ec7e4a5dccdefecf4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032546 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
     },
     {
       "kurz": "MRG",
