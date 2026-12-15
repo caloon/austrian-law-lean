@@ -101,7 +101,7 @@ theorem frage_rezeptgebuehr_2026_nicht_aufgewertet :
 open ASVG.RezeptgebuehrAufwertung in
 /-- **Frage:** Steigt die Rezeptgebühr 2027, wenn die Aufwertungszahl nur 1,003 beträgt?
     **Antwort:** Nein, sie bleibt bei 7,55 Euro; ab 1,004 steigt sie auf mindestens 7,60 Euro (für alle Werte ab 1,004: `ASVG.RezeptgebuehrAufwertung.gebuehr2027_schwelle`; Annahme: Betrag vom 31. Dezember 2026 7,55 Euro, Rundung auf fünf Cent
-    kaufmännisch; die Aufwertungszahl 2027 war am 13. Dezember 2026 nicht kundgemacht). -/
+    kaufmännisch; die Aufwertungszahl 2027 steht am 14. Dezember 2026 nicht in der RIS-Anmerkung zu § 108a). -/
 theorem frage_rezeptgebuehr_2027_schwelle :
     gebuehr2027 1003 = 755 ∧ gebuehr2027 1004 = 760 ∧ gebuehr2027 1010 = 765 ∧
     (∀ az, 1004 ≤ az → 760 ≤ gebuehr2027 az) :=

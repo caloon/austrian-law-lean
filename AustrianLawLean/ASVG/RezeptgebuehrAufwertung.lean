@@ -45,7 +45,7 @@ betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Die 
   (`fortschreibung_nie_unter_vorjahr`), sofern dieser ein Vielfaches von fünf Cent ist (für 7,52 Euro und 1,000 ergäbe die Rundung 7,50 Euro).
 * **Schwelle für 2027 (`gebuehr2027_schwelle`):** Mit 7,55 Euro als Betrag vom 31. Dezember 2026 bleibt die Gebühr bei Aufwertungszahlen von 1,000
   bis 1,003 bei 7,55 Euro und steigt ab 1,004 auf mindestens 7,60 Euro (Annahme: die Aufwertungszahl 2027 ist 1,000 oder mehr, § 108a Abs 1 Satz 3).
-  Die Aufwertungszahl 2027 war am 13. Dezember 2026 im RIS nicht kundgemacht und bleibt daher Parameter.
+  Die Aufwertungszahl 2027 steht in der Anmerkung 1 zu § 108a ASVG (RIS-Text, abgerufen am 14. Dezember 2026) nicht; ob eine Kundmachung außerhalb dieser Anmerkung vorliegt, ist nicht festgestellt. Sie bleibt daher Parameter.
 
 **Annahmen:** Beträge in Cent, Aufwertungszahlen in Tausendsteln (1,073 ist 1073). **Lesart:** „Auf fünf Cent zu runden“ ist kaufmännisch (ab 2,5 Cent
 auf, darunter ab) gelesen; der Wortlaut sagt nichts über den Halbfall. Der Halbfall (genau 2,5 Cent) tritt nur auf, wenn der Vorjahresbetrag mal
@@ -55,7 +55,7 @@ trifft sie unter dieser Lesart; sie widerlegt sie auch nicht), was die Lesart im
 ## Nicht modelliert
 
 * Die Aufwertungszahl selbst (§ 108a Abs 1 und 2: Verhältnis der durchschnittlichen Beitragsgrundlagen), die Berechnung und Kundmachung (§ 108 Abs 2 bis 5).
-* Beträge vor 2020 und ab 2027 (Aufwertungszahl 2027 nicht kundgemacht), die Obergrenze nach § 30a Abs 1 Z 15 (§ 809 Abs 4) und die Befreiungen
+* Beträge vor 2020 und ab 2027 (Aufwertungszahl 2027 in der Anmerkung des RIS nicht verzeichnet), die Obergrenze nach § 30a Abs 1 Z 15 (§ 809 Abs 4) und die Befreiungen
   (siehe `ASVG.Rezeptgebuehr`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -93,7 +93,7 @@ def aufwertungszahl : Nat → Option Nat
   | 2026 => some 1073
   | _ => none
 
-/-- **Gebühr für 2027** bei einer (noch nicht kundgemachten) Aufwertungszahl `az` (Parameter): Ausgangsbetrag ist der am 31. Dezember 2026 geltende Betrag,
+/-- **Gebühr für 2027** bei einer (im RIS-Text nicht verzeichneten) Aufwertungszahl `az` (Parameter): Ausgangsbetrag ist der am 31. Dezember 2026 geltende Betrag,
 7,55 Euro (§ 809 Abs 3, § 108 Abs 6 Satz 1), nicht der aufgewertete Rechenwert 8,10 Euro. -/
 def gebuehr2027 (az : Nat) : Nat := fortschreibung ASVG.Rezeptgebuehr.gebuehr2026 az
 
