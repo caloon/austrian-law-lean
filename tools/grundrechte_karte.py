@@ -24,7 +24,7 @@ modelliert“ nennt eine Datei und eine Textstelle (`beleg`), die dort steht; de
 Keine Datei in den Grundrechte-Verzeichnissen fehlt in der Tabelle (außer sie steht unter `kein_grundrecht`).
 
 `site/build.py` ruft `seite_zaehlung`, `seite_schablonen` und `seite_kataloge` (Kartenliste und Hinweise) auf und setzt sie in
-`site/grundrechte.md` ein (die Übersicht). Je Katalog entsteht eine Unterseite `grundrechte/<id>.html` aus `seite_katalog`
+`site/grundrechte.md` ein (die Übersicht); für den Bau mit Astro gehen Tabellen und Karten dabei über `einschub` als Daten. Je Katalog entsteht eine Unterseite `grundrechte/<id>.html` aus `seite_katalog`
 (Seitengröße: `AGENTS.md` 3b, Wächter `verify/check_seitengroesse.sh`).
 """
 from __future__ import annotations
@@ -539,6 +539,26 @@ def esc(t: str) -> str:
     return html.escape(t, quote=True)
 
 
+def ohne_einschub(daten: dict, html_alt: str) -> str:
+    """Standard für `einschub` der Blöcke der Übersicht: immer das HTML (`site/build.py` setzt für Astro Einschübe)."""
+    return html_alt
+
+
+def tabelle(klasse: str, koepfe: list[str], zeilen: list[dict], einschub=ohne_einschub, labels: bool = False) -> str:
+    """Schlichte Tabelle der Übersicht mit Zellen als HTML (`zeilen`: `{"zellen": […]}`, auf Wunsch mit `id`). Mit `labels`
+    trägt jede Zelle den Namen ihrer Spalte (`data-label`). Über `einschub` geht dieselbe Tabelle als Daten an Astro
+    (`web/src/components/Tabelle.astro`)."""
+    reihen = "".join(
+        (f'<tr id="{esc(z["id"])}">' if z.get("id") else "<tr>")
+        + "".join(f'<td data-label="{esc(k)}">{c}</td>' if labels else f"<td>{c}</td>" for k, c in zip(koepfe, z["zellen"]))
+        + "</tr>" for z in zeilen)
+    alt = (f'<div class="table-wrap"><table class="{klasse}"><thead><tr>' + "".join(f"<th>{esc(k)}</th>" for k in koepfe)
+           + f"</tr></thead><tbody>{reihen}</tbody></table></div>")
+    daten = {"tabelle": {"klasse": klasse, "labels": labels, "sortierbar": False,
+                         "spalten": [{"titel": k, "filter": None} for k in koepfe], "zeilen": zeilen}}
+    return einschub(daten, alt)
+
+
 def katalog_von(daten: dict) -> dict[str, str]:
     """Eintrags-Id → Id des Katalogs (jeder Katalog hat eine eigene Unterseite `grundrechte/<id>.html`)."""
     return {e["id"]: k["id"] for k in daten["kataloge"] for e in k["eintraege"]}
@@ -682,25 +702,17 @@ def _kontext() -> tuple[dict, dict, dict, dict, dict]:
     return daten, stand_laden(), sammlung_dateien(), importgraph(), haeufigkeit_der_module(daten)
 
 
-def seite_zaehlung(urls: Urls | None = None) -> str:
-    """Zählung und Lückenliste (HTML, ohne Leerzeilen im Block)."""
+def seite_zaehlung(urls: Urls | None = None, einschub=ohne_einschub) -> str:
+    """Zählung und Lückenliste (HTML, ohne Leerzeilen im Block; die Tabellen über `einschub`)."""
     urls = urls or Urls()
     daten, stand, sammlungen, graph, haeufig = _kontext()
     z = zaehlen(daten)
     g = z["gesamt"]
-    zeilen = []
-    for k, c in z["je_katalog"]:
-        zeilen.append(
-            f"<tr><td>{esc(k['titel'])}</td><td>{c.get('inhalt', 0)}</td><td>{c.get('modelliert', 0)}</td>"
-            f"<td>{c.get('mit_luecken', 0)}</td><td>{c.get('nur_wortlaut', 0)}</td><td>{c.get('nicht_modelliert', 0)}</td>"
-            f"<td>{c.get('ohne_geltung', 0)}</td></tr>")
-    zeilen.append(
-        f"<tr><td><b>Zusammen</b></td><td><b>{g.get('inhalt', 0)}</b></td><td><b>{g.get('modelliert', 0)}</b></td>"
-        f"<td><b>{g.get('mit_luecken', 0)}</b></td><td><b>{g.get('nur_wortlaut', 0)}</b></td>"
-        f"<td><b>{g.get('nicht_modelliert', 0)}</b></td><td><b>{g.get('ohne_geltung', 0)}</b></td></tr>")
-    kopf = ("<thead><tr><th>Katalog</th><th>Einträge mit Inhalt</th><th>davon modelliert</th><th>davon mit genannten Lücken</th>"
-            "<th>nur Wortlaut</th><th>nicht modelliert</th><th>ohne Geltung im RIS</th></tr></thead>")
-    tabelle = f'<div class="table-wrap"><table class="gr-zahlen">{kopf}<tbody>{"".join(zeilen)}</tbody></table></div>'
+    felder = ("inhalt", "modelliert", "mit_luecken", "nur_wortlaut", "nicht_modelliert", "ohne_geltung")
+    zeilen = [{"zellen": [esc(k["titel"])] + [str(c.get(f, 0)) for f in felder]} for k, c in z["je_katalog"]]
+    zeilen.append({"zellen": ["<b>Zusammen</b>"] + [f"<b>{g.get(f, 0)}</b>" for f in felder]})
+    zahlen_tabelle = tabelle("gr-zahlen", ["Katalog", "Einträge mit Inhalt", "davon modelliert", "davon mit genannten Lücken",
+                                           "nur Wortlaut", "nicht modelliert", "ohne Geltung im RIS"], zeilen, einschub)
     stgg = next(c for k, c in z["je_katalog"] if k["id"] == "stgg")
     satz = (f"Das Staatsgrundgesetz hat im RIS {stgg.get('inhalt', 0)} Artikel mit Inhalt; davon sind "
             f"{stgg.get('modelliert', 0)} modelliert und {stgg.get('nur_wortlaut', 0)} nur im Wortlaut zitiert "
@@ -710,19 +722,18 @@ def seite_zaehlung(urls: Urls | None = None) -> str:
     for k, e in alle_eintraege(daten):
         if e["stand"] in ("nur_wortlaut", "nicht_modelliert"):
             gr = e["grund"]
-            luecken_zeilen.append(
-                f'<tr><td><a href="{eintrag_href(daten, e["id"])}">{esc(e["artikel"])}</a><br>{esc(e["titel"])}</td>'
-                f'<td><span class="stand {e["stand"]}">{esc(STAND_TEXT[e["stand"]])}</span></td>'
-                f'<td>{esc(gr["text"])} ({beleg_link(gr, urls)})</td></tr>')
+            luecken_zeilen.append({"zellen": [
+                f'<a href="{eintrag_href(daten, e["id"])}">{esc(e["artikel"])}</a><br>{esc(e["titel"])}',
+                f'<span class="stand {e["stand"]}">{esc(STAND_TEXT[e["stand"]])}</span>',
+                f'{esc(gr["text"])} ({beleg_link(gr, urls)})']})
     for h in daten.get("hinweise", []):
         if h["stand"] == "nicht_modelliert":
             gr = h["grund"]
-            luecken_zeilen.append(
-                f'<tr><td>{esc(h["titel"])}<br><span class="nr">Hinweis, nicht in der Zählung</span></td>'
-                f'<td><span class="stand nicht_modelliert">nicht modelliert</span></td>'
-                f'<td>{esc(gr["text"])} ({beleg_link(gr, urls)})</td></tr>')
-    luecken = ('<div class="table-wrap"><table class="gr-luecken"><thead><tr><th>Bestimmung</th><th>Stand</th><th>Grund</th></tr>'
-               f'</thead><tbody>{"".join(luecken_zeilen)}</tbody></table></div>')
+            luecken_zeilen.append({"zellen": [
+                f'{esc(h["titel"])}<br><span class="nr">Hinweis, nicht in der Zählung</span>',
+                '<span class="stand nicht_modelliert">nicht modelliert</span>',
+                f'{esc(gr["text"])} ({beleg_link(gr, urls)})']})
+    luecken = tabelle("gr-luecken", ["Bestimmung", "Stand", "Grund"], luecken_zeilen, einschub)
     ohne_geltung = [e for _, e in alle_eintraege(daten) if e["stand"] == "ohne_geltung"]
     og = "<ul>" + "".join(
         f'<li><a href="{eintrag_href(daten, e["id"])}">{esc(e["artikel"])}</a>: {esc(e["grund"]["text"])}</li>' for e in ohne_geltung) + "</ul>"
@@ -747,7 +758,7 @@ def seite_zaehlung(urls: Urls | None = None) -> str:
               f"davon haben <b>{g.get('mit_luecken', 0)}</b> ausdrücklich genannte Lücken. "
               "Modelliert heißt: Es gibt eine Prüfschablone oder Entscheidungsfunktion im Modul, die der Stand der Tabelle "
               "benennt. Es heißt nicht, dass der Artikel vollständig abgebildet oder geprüft ist.</p>")
-    ll.append(tabelle)
+    ll.append(zahlen_tabelle)
     ll.append("<h3>Nicht modelliert oder nur im Wortlaut</h3>")
     ll.append(luecken)
     ll.append("<h3>Ohne Geltung im RIS</h3>")
@@ -764,7 +775,7 @@ def seite_zaehlung(urls: Urls | None = None) -> str:
     return "\n".join(ll)
 
 
-def seite_schablonen(urls: Urls | None = None) -> str:
+def seite_schablonen(urls: Urls | None = None, einschub=ohne_einschub) -> str:
     urls = urls or Urls()
     daten = lade()
     zaehl: dict[str, list[str]] = defaultdict(list)
@@ -774,11 +785,9 @@ def seite_schablonen(urls: Urls | None = None) -> str:
     zeilen = []
     for sid, s in daten["schablonen"].items():
         d, _ = modul_von_name(s["api"])
-        zeilen.append(
-            f"<tr><td><b>{esc(s['titel'])}</b></td><td>{esc(s['text'])}</td><td><code>{esc(s['api'])}</code></td>"
-            f"<td>{len(zaehl.get(sid, []))}</td></tr>")
-    return ('<div class="table-wrap"><table class="gr-schablonen"><thead><tr><th>Schablone</th><th>Was sie rechnet</th>'
-            "<th>Beispiel</th><th>Einträge</th></tr></thead><tbody>" + "".join(zeilen) + "</tbody></table></div>")
+        zeilen.append({"zellen": [f"<b>{esc(s['titel'])}</b>", esc(s["text"]), f"<code>{esc(s['api'])}</code>",
+                                  str(len(zaehl.get(sid, [])))]})
+    return tabelle("gr-schablonen", ["Schablone", "Was sie rechnet", "Beispiel", "Einträge"], zeilen, einschub)
 
 
 def katalog_url(kid: str) -> str:
@@ -798,7 +807,7 @@ def katalog_kurz(k: dict, c: dict) -> str:
     return text
 
 
-def seite_kataloge(urls: Urls | None = None) -> str:
+def seite_kataloge(urls: Urls | None = None, einschub=ohne_einschub) -> str:
     """Block `<!-- GRUNDRECHTE_KATALOGE -->` der Übersicht: Kartenliste der Kataloge (je Katalog eine Unterseite, siehe
     `seite_katalog`) und die Hinweise zu Unionsrecht und weiteren Texten (stehen nicht in der Zählung)."""
     urls = urls or Urls()
@@ -809,7 +818,9 @@ def seite_kataloge(urls: Urls | None = None) -> str:
                "Modul und Schablone, Rang, Einfachgesetze, Fragen, Fälle und Praxisfälle.</p>")
     karten = [f'<a class="entry-card" href="{esc(katalog_url(k["id"]))}"><b>{esc(k["titel"])}</b>'
               f"<span>{esc(katalog_kurz(k, c))}</span></a>" for k, c in z["je_katalog"]]
-    aus.append(f'<div class="entry">{"".join(karten)}</div>\n')
+    karten_daten = {"karten": {"klasse": "entry-card", "eintraege": [
+        {"href": katalog_url(k["id"]), "titel": k["titel"], "kurz": katalog_kurz(k, c)} for k, c in z["je_katalog"]]}}
+    aus.append(einschub(karten_daten, f'<div class="entry">{"".join(karten)}</div>') + "\n")
     # Hinweise
     aus.append("## Hinweise: Unionsrecht und weitere Texte\n")
     aus.append("<p>Diese Zeilen stehen nicht in der Zählung. Sie sagen nur, was es gibt oder nicht gibt.</p>")
@@ -820,11 +831,10 @@ def seite_kataloge(urls: Urls | None = None) -> str:
         for v in h.get("verzeichnisse", []):
             verz = " Module: " + ", ".join(
                 f'<a href="{esc(urls.modul(f"{v}/{p.name}"))}">{esc(v + "/" + p.stem)}</a>' for p in sorted((LEAN / v).glob("*.lean")))
-        zeilen.append(f'<tr id="gr-{esc(h["id"])}"><td data-label="Text">{esc(h["titel"])}</td>'
-                      f'<td data-label="Stand"><span class="stand {h["stand"]}">{esc(STAND_TEXT[h["stand"]])}</span></td>'
-                      f'<td data-label="Was dazu im Projekt steht">{esc(gr["text"])} ({beleg_link(gr, urls)}){verz}</td></tr>')
-    aus.append('<div class="table-wrap"><table class="grundrechte"><thead><tr><th>Text</th><th>Stand</th>'
-               f'<th>Was dazu im Projekt steht</th></tr></thead><tbody>{"".join(zeilen)}</tbody></table></div>\n')
+        zeilen.append({"id": f"gr-{h['id']}", "zellen": [
+            esc(h["titel"]), f'<span class="stand {h["stand"]}">{esc(STAND_TEXT[h["stand"]])}</span>',
+            f'{esc(gr["text"])} ({beleg_link(gr, urls)}){verz}']})
+    aus.append(tabelle("grundrechte", ["Text", "Stand", "Was dazu im Projekt steht"], zeilen, einschub, labels=True) + "\n")
     return "\n".join(aus)
 
 

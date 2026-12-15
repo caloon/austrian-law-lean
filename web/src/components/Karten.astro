@@ -1,8 +1,8 @@
 ---
 // Karten einer Übersicht (`uebersicht_karten_html` in site/build.py): je Eintrag ein Link mit Titel und Kurztext. `href` ist relativ
-// zur Seite wie in den Quellen (die Seite liegt unter demselben Pfad wie im Bau mit Python).
+// zur Seite wie in den Quellen (die Seite liegt unter demselben Pfad wie im Bau mit Python). `klasse` gilt für jede Karte.
 interface Eintrag { href: string; titel: string; kurz: string }
-interface Props { eintraege: Eintrag[] }
-const { eintraege } = Astro.props;
+interface Props { eintraege: Eintrag[]; klasse?: string | undefined }
+const { eintraege, klasse } = Astro.props;
 ---
-<div class="entry">{eintraege.map((e) => <a href={e.href}><b>{e.titel}</b><span>{e.kurz}</span></a>)}</div>
+<div class="entry">{eintraege.map((e) => <a class={klasse} href={e.href}><b>{e.titel}</b><span>{e.kurz}</span></a>)}</div>

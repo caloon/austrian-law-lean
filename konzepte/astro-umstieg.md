@@ -5,8 +5,10 @@
 > Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
 > Vorschlägen entschieden.
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
-> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 hat mit den Seiten
-> „Gesetze“ begonnen (Abschnitt 11). Veröffentlicht wird weiter der Bau von `site/build.py`.
+> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
+> Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
+> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 hat begonnen: Die Skripte sind Module mit Lazy Loading (Abschnitt 17). Veröffentlicht wird weiter
+> der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -367,3 +369,55 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Noch offen in U3:** die Modultabellen der Seiten `inhalt/<gesetz>.html` (Markdown-Tabellen aus `site/module.md`), die übrigen
   Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`, `<!-- AUSPROBIEREN_BEISPIELE -->`), dann ist U3 fertig.
 
+## 15. U3, fünfter Teil: Modultabellen unter `inhalt/` aus Daten (15. 12. 2026)
+
+* **Python:** `inhalt_seiten` in `site/build.py` gibt je Seite `inhalt/<gesetz>.html` zusätzlich den Text mit einer Marke statt der
+  Tabelle (`md_einschub`) und die Tabelle als Einschub (`einschuebe`). `md_tabelle_daten` macht aus den Markdown-Zeilen aus
+  `site/module.md` Spalten (Filter aus `SORTIERBARE_MD_TABELLEN`) und Zellen (HTML aus Python-Markdown); `einschub_teile` löst die
+  Links zeilenweise auf wie bei den Richtlinien. Die Quelle bleibt `site/module.md` (`tools/integrieren.py` schreibt dort weiter Zeilen).
+* **Astro:** keine neue Route; die Textroute zeichnet die Tabelle mit `Tabelle.astro`. `klasse` darf dort jetzt leer sein (die
+  Modultabellen hatten nur `sortierbar`).
+* **Gleichstand:** 1728 von 1728 Seiten gleich.
+* **Noch offen in U3:** die übrigen Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`,
+  `<!-- AUSPROBIEREN_BEISPIELE -->`).
+
+## 16. U3, sechster Teil: die übrigen Platzhalter als Einschübe (15. 12. 2026)
+
+* **Weg:** Jeder Platzhalter wird nur noch erzeugt, wo er steht (`platzhalter` in `seite_text`), damit im zweiten Durchgang genau
+  seine Einschübe entstehen. Markdown-Tabellen eines Platzhalters gehen über `md_tabelle_einschub` / `md_tabelle_daten` als Tabelle
+  (sortierbar nur, wenn der Kopf in `SORTIERBARE_MD_TABELLEN` steht; ein Kopf mit Links kommt als `html` der Spalte).
+* **`gesetze.html`:** `<!-- GESETZE_KARTEN -->` als Daten (`karten_daten` aus `tools/gesetze_seite.py`) für
+  `web/src/components/GesetzeKarten.astro` (mit `Balken.astro`); `<!-- GESETZE_TABELLE -->` ist nur noch die Zahl `top`,
+  `GesetzeUebersicht.astro` nimmt die Zeilen aus `gesetze-alle.json`. Die Tabelle selbst steckt jetzt in `GesetzeTabelle.astro`,
+  die auch `gesetze/alle.html` nutzt (dort sortierbar).
+* **`steuern.html`:** `<!-- STEUERN_KENNZAHL -->` als Zahlen für `SteuernKennzahl.astro`; Übersicht und Länder als Tabellen.
+* **`grundrechte.html`:** `tools/grundrechte_karte.py` baut die Tabellen der Übersicht über `tabelle(…, einschub)` (Zählung, Lücken,
+  Schablonen, Hinweise) und die Kartenliste der Kataloge über `einschub`; `site/build.py` gibt dafür seine Funktion `einschub` mit.
+  Der Fließtext dazwischen (Sätze mit Zahlen, Liste „Ohne Geltung im RIS“) bleibt HTML aus Python.
+* **`ausprobieren.html`, `pruefungen.html`:** `<!-- AUSPROBIEREN_BEISPIELE -->` als Tabelle.
+* **Komponenten:** `Tabelle.astro` kann jetzt auch schlicht (`sortierbar: false`) und mit Köpfen als HTML; `Karten.astro` nimmt eine
+  `klasse` für die Karten (`entry-card`).
+* **Gleichstand:** 1728 von 1728 Seiten gleich.
+* **Bleibt als HTML aus Python:** Text ohne Tabellen aus Daten (`<!-- EINSTIEG -->`, `<!-- KENNZAHLEN -->`, `<!-- STAND -->`,
+  `<!-- ABSTIMMUNG -->` mit Lean-Code, `<!-- RICHTLINIEN_GRUPPEN -->`, `<!-- DOT:… -->`, `<!-- LEAN:… -->`) und die Tabelle
+  `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->` der Leserseite `was-lean-beweist.html` (rechtsbündige Spalte, die `Tabelle.astro` noch nicht
+  kennt; Leserseiten haben keinen zweiten Durchgang). `<!-- UMFANG_KARTE -->` zieht mit U4 um (Daten nachgeladen).
+
+## 17. U4, erster Teil: Skripte als Module mit Lazy Loading (15. 12. 2026)
+
+* **Module** unter `web/src/scripts/` (TypeScript, aus `site/seite.js` übernommen, Verhalten gleich):
+  `grund.ts` (jede Seite: Inhaltsverzeichnis, Menü, Hell/Dunkel, Suchfeld, gestapelte Tabellen), `suche.ts`, `tabelle.ts`,
+  `bild.ts`, `beispiele.ts` (Reiter der Startseite) und `rechner/nationalrat.ts`, `rechner/wohnhaus.ts`,
+  `rechner/einkommensteuer.ts`; die Regeln der Rechner ohne DOM in `rechner/regeln.ts` (für den Test gegen Lean, nächster Teil).
+  `modus.js` bleibt ein kleines Skript im `<head>` vor dem ersten Zeichnen.
+* **Was wann lädt** (`import()`, Vite legt je Modul eine Datei mit Hash unter `_astro/` an): das Grundmodul auf jeder Seite
+  (5,1 KB statt 33 KB `seite.js`); den Code der Suche beim ersten Fokus oder Tippen ins Suchfeld (das Verzeichnis wie bisher dann);
+  Sortieren und Filtern nur, wenn die Seite eine Tabelle `sortierbar` hat (4,7 KB); die Bildansicht nur bei Bildern im Text;
+  auf der Startseite jeden Rechner erst, wenn er sichtbar wird (`IntersectionObserver`; ein verborgener Reiter lädt beim Wählen).
+  Ob eine Seite Tabellen oder Bilder hat, prüft das Grundmodul im Dokument, weil viele davon im HTML aus Python stehen.
+* **Gleichstand:** Text, Titel, Anker und Links aller 1728 Seiten gleich. Gewollte Abweichungen stehen mit Grund in `ERWARTET` in
+  `verify/gleichstand.py` und werden gezählt: `seite.js` gibt es in NEU nicht mehr (Datei und Skript auf 1727 Seiten), dafür das
+  Grundmodul aus `_astro/`. `site/build.py --daten` kopiert `seite.js` nicht mehr nach `web/.daten/statisch`.
+* **Geprüft im Browser** (Vorschau): Suche, Hell/Dunkel, Sortieren und Filtern auf `gesetze/alle.html`, Bildansicht auf
+  `diagramme/ablaeufe.html`, die drei Rechner und ihre Reiter; nachgeladen wurden jeweils nur die nötigen Module.
+* **Noch offen in U4:** Test der Rechner gegen Lean-Werte; Umfangskarte mit nachgeladenen Daten.
