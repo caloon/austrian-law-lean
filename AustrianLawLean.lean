@@ -1509,6 +1509,7 @@ import AustrianLawLean.StGG.Religionsgemeinschaften
 import AustrianLawLean.StGG.Unterricht
 import AustrianLawLean.BVG.Individualantrag
 import AustrianLawLean.BVG.SchuleNeutralitaet
+import AustrianLawLean.BVG.Gesetzeskopf
 import AustrianLawLean.BVG.Staatsgrundlagen
 import AustrianLawLean.BVG.Staatsmerkmale
 import AustrianLawLean.BVG.SchulwesenLandForst

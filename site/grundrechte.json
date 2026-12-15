@@ -78,6 +78,7 @@
   "BVG/Bundesrat.lean": "Gesetzgebungsverfahren (Titel: Der Bundesrat im Gesetzgebungsverfahren, Art 42 und Art 44 Abs 2 B-VG)",
   "BVG/EUBeschluesse.lean": "Mitwirkung an der Europäischen Union (Titel: Beschlüsse der Union, Art 23i bis 23k B-VG)",
   "BVG/EUMitwirkung.lean": "Mitwirkung an der Europäischen Union (Titel: Art 23b bis 23h B-VG)",
+  "BVG/Gesetzeskopf.lean": "Kopf des Gesetzes (Titel: Kopf des Bundes-Verfassungsgesetzes, § 0 B-VG)",
   "BVG/Gesetzgebung.lean": "Gesetzgebungsverfahren (Titel: Der Weg der Bundesgesetzgebung, Art 31, 41 bis 49 B-VG)",
   "BVG/Kompetenz.lean": "Kompetenzverteilung (Titel: Generalklausel, Art 15 Abs 1 B-VG)",
   "BVG/SchulwesenLandForst.lean": "Kompetenzverteilung (Titel: Schulwesen in der Land- und Forstwirtschaft, Art 14a B-VG)",

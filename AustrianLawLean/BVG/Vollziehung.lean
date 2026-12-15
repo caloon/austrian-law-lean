@@ -89,6 +89,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Artikel: A
 
 **Annahmen:** (1) Ob ein Verhalten rechtswidrig oder schuldhaft ist, ob Vorsatz oder grobe Fahrlässigkeit vorliegt, ob ein Betrieb vorliegt und ob die Stelle im Wirkungsbereich handelt, sind Wertungen ohne Voreinstellung. (2) Dass eine Person Organ im Sinn der Organtheorie ist, ist Eingabe. (3) Die Sonderregeln der Art 14 und 14a für das Dienstrecht sind ein Parameter (`sonderregel`); wie sie lauten, steht in `BVG.SchulwesenLandForst` für das land- und forstwirtschaftliche Schulwesen und sonst im Art 14. (4) Haftung nach Unionsrecht ist nicht geprüft.
 
+**Mutationstest:** `bundesbedienstete_nicht_erfasst` (Konstante `none` für den Bund) und `volle_anrechnung_zulaessig` (Prop-Definition, kein mutierbarer Ausdruck) haben keinen brechenden Mutanten; `unterschiedliche_anrechnung_unzulaessig` deckt die andere Seite der Prop ab.
+
 ## Nicht modelliert
 
 * @nicht-modelliert art21/abs4/satz1: Gewährleistung der Möglichkeit des Wechsels zwischen den Dienstgebern ohne Voraussetzung und ohne Rechtsfolge; geprüft wird nur die Anrechnung nach Satz 2.
@@ -380,14 +382,17 @@ def befristeteErnennungMoeglich (leitungsfunktion naturDesDienstes : Wertung) : 
 
 /-- Art 21 Abs 5 Z 2: Nach Ablauf der Befristung oder bei Änderung der Organisation der Behörden oder der dienstrechtlichen Gliederungen kann durch
     Gesetz vorgesehen werden, dass keine Ernennung erforderlich ist.
+    `some true`: das Gesetz kann das vorsehen. Sonst sagt Z 2 nichts (`none`); das ist kein Verbot.
     @key art21/abs5/z2 -/
-def keineErnennungNachAblauf (befristungAbgelaufen organisationGeaendert : Bool) : Bool := befristungAbgelaufen || organisationGeaendert
+def keineErnennungNachAblauf (befristungAbgelaufen organisationGeaendert : Bool) : Option Bool :=
+  if befristungAbgelaufen || organisationGeaendert then some true else none
 
 /-- Art 21 Abs 5 Z 3: Ist die Zuständigkeit zur Ernennung nach Art 66 Abs 1 übertragen, kann durch Gesetz vorgesehen werden, dass eine Versetzung oder
     Änderung der Verwendung keiner Ernennung bedarf.
+    `some true`: das Gesetz kann das vorsehen. Sonst sagt Z 3 nichts (`none`); das ist kein Verbot.
     @key art21/abs5/z3 -/
-def keineErnennungBeiVersetzung (zustaendigkeitNachArt66Abs1Uebertragen versetzungOderVerwendungsaenderung : Bool) : Bool :=
-  zustaendigkeitNachArt66Abs1Uebertragen && versetzungOderVerwendungsaenderung
+def keineErnennungBeiVersetzung (zustaendigkeitNachArt66Abs1Uebertragen versetzungOderVerwendungsaenderung : Bool) : Option Bool :=
+  if zustaendigkeitNachArt66Abs1Uebertragen && versetzungOderVerwendungsaenderung then some true else none
 
 /-- Art 21 Abs 6: In den Fällen des Abs 5 besteht kein Anspruch auf eine gleichwertige Verwendung (`some false`); sonst sagt Abs 6 nichts (`none`).
     @key art21/abs6 -/
@@ -402,10 +407,10 @@ theorem befristung_faelle :
 
 /-- Keine Ernennung nach Ablauf oder bei Organisationsänderung (alle Fälle), bei Versetzung nur mit übertragener Zuständigkeit (alle Fälle). -/
 theorem keine_ernennung_faelle :
-    keineErnennungNachAblauf true false = true ∧ keineErnennungNachAblauf false true = true ∧
-    keineErnennungNachAblauf false false = false ∧
-    keineErnennungBeiVersetzung true true = true ∧ keineErnennungBeiVersetzung true false = false ∧
-    keineErnennungBeiVersetzung false true = false := by decide
+    keineErnennungNachAblauf true false = some true ∧ keineErnennungNachAblauf false true = some true ∧
+    keineErnennungNachAblauf false false = none ∧
+    keineErnennungBeiVersetzung true true = some true ∧ keineErnennungBeiVersetzung true false = none ∧
+    keineErnennungBeiVersetzung false true = none := by decide
 
 /-- Kein Anspruch auf gleichwertige Verwendung in den Fällen des Abs 5; sonst keine Aussage. -/
 theorem kein_anspruch_im_fall_abs5 :

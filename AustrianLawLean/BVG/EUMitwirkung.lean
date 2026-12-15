@@ -79,7 +79,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23b, 23
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Art 23e Abs 3 Satz 3 sagt, dass eine Abweichung „jedenfalls nur zulässig“ ist, wenn der Nationalrat nicht widerspricht. Ob das zu den zwingenden Gründen des Satzes 1 hinzukommt oder an ihre Stelle tritt, sagt der Text nicht; das Modell liest es als zusätzliche Bedingung. Ein Widerspruch sperrt die Abweichung in beiden Lesarten (`EUMitwirkung.widerspruch_sperrt_immer`).
-* Art 23e Abs 3 Satz 2 verlangt die neuerliche Befassung des Nationalrates, „wenn“ der Minister abweichen will; ob die Abweichung ohne sie unzulässig ist, sagt der Text nicht. Das Modell führt sie als Pflicht (`EUMitwirkung.neuBefassen`), nicht als Voraussetzung.
+* Art 23e Abs 3 Satz 2 verlangt die neuerliche Befassung des Nationalrates, „wenn“ der Minister abweichen will; ob die Abweichung ohne sie unzulässig ist, sagt der Text nicht. Das Modell führt sie als Pflicht (`EUMitwirkung.neuBefassen`), nicht als Voraussetzung. Bericht und Mitteilung der Gründe nach der Abstimmung (Satz 4, Abs 4 Satz 3) sind getrennt modelliert (`EUMitwirkung.berichtspflicht`, `EUMitwirkung.abweichungsgruendeMitteilen`).
 * Art 23g Abs 2 sagt „im Regelfall“; was Ausnahmefälle sind und welche Frist dann gilt, sagt der Text nicht (`offen`).
 * Art 23c Abs 4 Satz 2: Die Gesamtzahl der Mitglieder des Ausschusses der Regionen steht nicht im B-VG; sie ist Eingabe.
 * Art 23b Abs 2 Satz 2 verlangt, die Bezüge „entsprechend den tatsächlich erbrachten Leistungen“ zu bemessen; das Modell prüft nur die Obergrenze.
@@ -90,10 +90,12 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23b, 23
 * **Unvereinbarkeit (`unvereinbarMitEuropaparlament`, `ep_wie_nationalrat`):** Dieselbe Regel wie beim Nationalrat, für Zugehörigkeit und frühere Zugehörigkeit.
 * **Vorschläge (`schritte`, `schritte_tabelle`, `bundesrat_immer`, `vorschlaegeAdr`, `adr_aufteilung`):** Welche Einrichtung welche Schritte braucht; ein Mitglied je Land beim Ausschuss der Regionen.
 * **Länder und Gemeinden (`unterrichtungDerLaender`, `unterrichtungDerGemeinden`, `abweichungVonLaenderstellungnahme`, `gruendeMitteilen`, `uebertragungAufLandesregierungsmitglied`, `verantwortlichGegenueber`, `zustaendigFuerMassnahmen`, `bundesmassnahmeGilt`, `zustaendigkeitsuebergang`):** Die Bindung an die einheitliche Stellungnahme besteht nur bei Landesgesetzgebung; der Bund wird für die Durchführung nur zuständig, wenn das Land zu spät handelt und der Gerichtshof es feststellt.
-* **Nationalrat und Bundesrat (`abweichungVomNationalrat`, `abweichungVomBundesrat`, `nationalrat_zwingende_gruende`, `nationalrat_widerspruch_sperrt`, `bundesrat_faelle`, `ausdruecklicheUnterrichtung`):** Abweichung braucht zwingende Gründe, bei Bundesverfassungsrecht zusätzlich keinen Widerspruch; ohne Stellungnahme keine Bindung.
+* **Nationalrat und Bundesrat (`abweichungVomNationalrat`, `abweichungVomBundesrat`, `nationalrat_zwingende_gruende`, `nationalrat_widerspruch_sperrt`, `bundesrat_faelle`, `ausdruecklicheUnterrichtung`, `unterrichtungUndGelegenheit`, `neuBefassen`, `berichtspflicht`, `abweichungsgruendeMitteilen`, `bericht_nach_abstimmung`):** Abweichung braucht zwingende Gründe, bei Bundesverfassungsrecht zusätzlich keinen Widerspruch; ohne Stellungnahme keine Bindung.
 * **Subsidiarität (`regelfristTage`, `aeusserungRechtzeitig`, `regelfrist_grenzen`, `begruendeteStellungnahmeMoeglich`, `klageBeschlussMoeglich`, `subsidiaritaet_faelle`):** 14 Tage im Regelfall, beidseitig geprüft.
 
 **Annahmen:** (1) Alle Merkmale, die Wertungen sind (zwingende integrations- und außenpolitische Gründe, Wirkung auf Bundesgesetze, Widerspruch in angemessener Frist, Verstoß gegen das Subsidiaritätsprinzip), haben keine Voreinstellung; der Aufrufer nennt die Entscheidung. (2) Ob und wann der Nationalrat oder Bundesrat eine Stellungnahme erstattet hat, ist Eingabe; die Zuständigkeit des Hauptausschusses (Art 23k) ist nicht Gegenstand dieses Moduls. (3) Ergebnisse der Form `Option` sind `none`, wenn die Norm den Fall nicht erfasst; das ist kein „nein“.
+
+**Mutationstest:** `unvereinbarMitEuropaparlament` ist die Identität auf der Nationalratsregel (Art 23b Abs 3 verweist ohne Abweichung) und hat keinen gültigen Mutanten; `ep_folgt_jeder_nationalratsregel` und `ep_wie_nationalrat` haben daher keinen brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -101,13 +103,12 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23b, 23
 * @nicht-modelliert art23d/abs1/satz2: Adressat der Stellungnahmen (das Bundeskanzleramt): Organisationsregel ohne Voraussetzung und Frist.
 * @nicht-modelliert art23d/abs1/satz4: Vertretung der Gemeinden durch Städtebund und Gemeindebund (Verweis auf Art 115 Abs 3): Organisationsregel ohne Voraussetzung.
 * @nicht-modelliert art23d/abs4: Verweis auf die Vereinbarung zwischen Bund und Ländern nach Art 15a Abs 1 für die näheren Bestimmungen; der Inhalt steht in der Vereinbarung (zur Form siehe `BVG.Vereinbarungen`).
-* @nicht-modelliert art23e/abs1: Pflicht des zuständigen Bundesministers zur unverzüglichen Unterrichtung und zur Gelegenheit zur Stellungnahme, ohne Frist in Zahlen und ohne Rechtsfolge bei Unterlassung; die Folgen einer Stellungnahme sind in Abs 3 und 4 modelliert.
 * @nicht-modelliert art23f/abs1: Zuweisung der Zuständigkeiten der nationalen Parlamente aus den Verträgen an Nationalrat und Bundesrat ohne Tatbestand; die Zuständigkeiten selbst stehen in den Verträgen.
-* @nicht-modelliert art23f/abs2: Berichtspflicht der Bundesminister „zu Beginn jedes Jahres“ ohne Frist in Zahlen und ohne Rechtsfolge bei Unterlassung.
+* @nicht-modelliert art23f/abs2: Berichtspflicht der Bundesminister zu Beginn jedes Jahres: unbedingte Pflicht ohne Tatbestandsmerkmal und Rechenschritt, die der Text vollständig nennt (anders als Art 23e Abs 1, wo das Vorhaben im Rahmen der Union Voraussetzung ist und modelliert wird).
 * @nicht-modelliert art23f/abs3: Gesetzesvorbehalt für weitere Unterrichtungspflichten ohne eigenen Inhalt.
 * @nicht-modelliert art23f/abs4: Befugnis von Nationalrat und Bundesrat, Wünsche in Mitteilungen an die Organe der Union auszudrücken, ohne Voraussetzung und Rechtsfolge.
-* @nicht-modelliert art23g/abs3: Pflichten des Bundesrates gegenüber den Landtagen (unverzüglich unterrichten, Gelegenheit zur Stellungnahme, Stellungnahmen erwägen, unterrichten) ohne Zahl und ohne Rechtsfolge bei Unterlassung.
-* @nicht-modelliert art23h/abs2: Übermittlung der Klage durch das Bundeskanzleramt „unverzüglich“ im Namen von Nationalrat oder Bundesrat: Organisationsregel ohne Frist in Zahlen und ohne Rechtsfolge.
+* @nicht-modelliert art23g/abs3: Pflichten des Bundesrates gegenüber den Landtagen (unverzüglich unterrichten, Gelegenheit zur Stellungnahme, Stellungnahmen erwägen, unterrichten) unbedingte Pflichten ohne Tatbestandsmerkmal, Zahl oder Rechenschritt; der Text nennt sie vollständig.
+* @nicht-modelliert art23h/abs2: Übermittlung der Klage durch das Bundeskanzleramt „unverzüglich“ im Namen von Nationalrat oder Bundesrat: Organisationsregel ohne Tatbestandsmerkmal und Rechenschritt (die Frist heißt nur „unverzüglich“).
 * Die Beschlussmehrheiten im Nationalrat und Bundesrat (Geschäftsordnungen, Art 23k), die Verträge der Union im Einzelnen (Subsidiaritätsprinzip, Fristen der Protokolle), die Haftung des Bundes gegenüber der Union.
 
 Keine Rechtsauskunft. Siehe README.
@@ -181,6 +182,10 @@ inductive Zugehoerigkeit where
     unvereinbar.
     @key art23b/abs3 -/
 def unvereinbarMitEuropaparlament (nrRegel : Zugehoerigkeit → Bool) (z : Zugehoerigkeit) : Bool := nrRegel z
+
+/-- Die Regel gilt für jede Regel des Nationalrates unverändert (Art 23b Abs 3 verweist ohne Abweichung). Die Definition ist die Identität auf der
+    Regel; der Mutationstest findet daher keinen gültigen Mutanten. -/
+theorem ep_folgt_jeder_nationalratsregel (r : Zugehoerigkeit → Bool) (z : Zugehoerigkeit) : unvereinbarMitEuropaparlament r z = r z := rfl
 
 /-- Ein Beispiel einer Regel des Nationalrates: nur bei gegenwärtiger Zugehörigkeit unvereinbar; für das Europäische Parlament gilt dasselbe, auch
     bei ehemaliger Zugehörigkeit (keine Unvereinbarkeit). -/
@@ -409,10 +414,38 @@ def abweichungVomBundesrat (stellungnahmeErstattet : Bool)
   if stellungnahmeErstattet = false then ja
   else oder (nicht schraenktLaenderzustaendigkeitEin) (und zwingendeGruende (nicht bundesratWidersprichtInAngemessenerFrist))
 
-/-- Art 23e Abs 3 Satz 2 und 4 und Abs 4 Satz 3: Beabsichtigt der Bundesminister abzuweichen, hat er den Nationalrat neuerlich zu befassen (`some true`;
-    nur Abs 3 Satz 2). Nach der Abstimmung ist unverzüglich Bericht zu erstatten und sind gegebenenfalls die Gründe der Abweichung mitzuteilen.
-    @key art23e/abs3/satz2, art23e/abs3/satz4, art23e/abs4/satz3 -/
+/-- Art 23e Abs 3 Satz 2: Beabsichtigt der zuständige Bundesminister, von der Stellungnahme des Nationalrates abzuweichen, hat er den Nationalrat
+    neuerlich zu befassen (`some true`); sonst sagt Satz 2 nichts (`none`).
+    @key art23e/abs3/satz2 -/
 def neuBefassen (willAbweichen : Bool) : Option Bool := if willAbweichen then some true else none
+
+/-- Art 23e Abs 3 Satz 4 (Nationalrat) und Abs 4 Satz 3 (Bundesrat), erster Teil: Nach der Abstimmung in der Europäischen Union ist dem Nationalrat
+    beziehungsweise dem Bundesrat, der eine Stellungnahme erstattet hat, unverzüglich Bericht zu erstatten (`some true`). Ohne Abstimmung sagt der Text nichts (`none`).
+    @key art23e/abs3/satz4, art23e/abs4/satz3 -/
+def berichtspflicht (abgestimmtInDerUnion : Bool) : Option Bool := if abgestimmtInDerUnion then some true else none
+
+/-- Art 23e Abs 3 Satz 4 und Abs 4 Satz 3, zweiter Teil: Die Gründe der Abweichung sind „gegebenenfalls“ mitzuteilen, nämlich nur nach einer Abweichung
+    (`some true`); ohne Abstimmung oder ohne Abweichung nichts (`none`).
+    @key art23e/abs3/satz4, art23e/abs4/satz3 -/
+def abweichungsgruendeMitteilen (abgestimmtInDerUnion abgewichen : Bool) : Option Bool :=
+  if abgestimmtInDerUnion && abgewichen then some true else none
+
+/-- Die Berichtspflicht entsteht erst mit der Abstimmung; die Gründe nur bei Abweichung (alle Kombinationen). -/
+theorem bericht_nach_abstimmung :
+    berichtspflicht true = some true ∧ berichtspflicht false = none ∧
+    abweichungsgruendeMitteilen true true = some true ∧ abweichungsgruendeMitteilen true false = none ∧
+    abweichungsgruendeMitteilen false true = none := by decide
+
+/-- Art 23e Abs 1: Der zuständige Bundesminister hat Nationalrat und Bundesrat über alle Vorhaben im Rahmen der Europäischen Union unverzüglich zu
+    unterrichten und ihnen Gelegenheit zur Stellungnahme zu geben (`some true`); für anderes sagt Abs 1 nichts (`none`). Das ist die Voraussetzung der
+    Stellungnahmen, an die Abs 3 und 4 anknüpfen.
+    @key art23e/abs1 -/
+def unterrichtungUndGelegenheit (vorhabenImRahmenDerUnion : Bool) : Option Bool :=
+  if vorhabenImRahmenDerUnion then some true else none
+
+/-- Bei jedem Vorhaben im Rahmen der Union besteht die Pflicht, sonst nicht. -/
+theorem unterrichtung_vorhaben :
+    unterrichtungUndGelegenheit true = some true ∧ unterrichtungUndGelegenheit false = none := ⟨rfl, rfl⟩
 
 /-- Keine Stellungnahme: keine Bindung. -/
 theorem ohne_stellungnahme_abweichung_zulaessig (a b c d : Wertung) :

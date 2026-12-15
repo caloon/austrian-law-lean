@@ -36,14 +36,16 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 15a (6 
 
 ## Befunde
 
-* **Gegenstand (`gegenstandMoeglich`, `privatwirtschaft_wie_hoheit`):** Hoheits- und Privatwirtschaftsverwaltung können koordiniert werden (OGH RS0110640); entscheidend ist der Wirkungsbereich.
+* **Gegenstand (`gegenstandMoeglich`, `gegenstand_unabhaengig_von_verwaltung`):** Hoheits- und Privatwirtschaftsverwaltung können koordiniert werden (OGH RS0110640); entscheidend ist der Wirkungsbereich.
 * **Abschluss (`abschlussOrdnungsgemaess`, `bundLandMoeglich`, `bindung_braucht_regierung_und_genehmigung`, `ohne_bindung_beide_organe`, `mangel_schlaegt_offen`):** Bindet die Vereinbarung die Bundesgesetzgebung, muss die Bundesregierung mit Genehmigung des Nationalrates abschließen; sonst genügt jedes der beiden Organe.
 * **Kundmachung (`kundmachungspflichtig`):** Von der Lesart abhängig.
 * **Länder untereinander (`laenderMoeglich`, `mitteilungAnBundesregierung`, `mitteilung_nur_laender`):** Nur im selbständigen Wirkungsbereich; die Bundesregierung ist zu unterrichten.
 * **Vertragsrecht (`vertragsrechtAnwendbar`, `vertragsrecht_faelle`):** Immer bei Bund und Ländern, bei den Ländern untereinander nur ohne übereinstimmende abweichende Verfassungsgesetze.
-* **Wirkung (`entfaltetRechtswirkung`, `wirkung_nur_mit_transformation`):** Nur die Vertragspartner sind gebunden; die Normunterworfenen erst nach Transformation.
+* **Wirkung (`entfaltetRechtswirkung`, `wirkung_nur_mit_transformation`):** Nur die Vertragspartner sind gebunden; gegenüber den Normunterworfenen keine Wirkung ohne Transformation (mit Transformation sagt der Rechtssatz nichts).
 
 **Annahmen:** (1) Das für den Gegenstand zuständige Organ des Bundes (Bundesregierung oder Bundesminister) wird nicht bestimmt; bei Bindung der Bundesgesetzgebung genügt nur die Bundesregierung. (2) Ob die Vereinbarung wirksam abgeschlossen ist, folgt aus den Bedingungen des Abs 1 nur als Möglichkeit (`Wertung`); die Rechtsfolge einer Verletzung der Form nennt der Text nicht. (3) Ob die Angelegenheit im Wirkungsbereich liegt, ist eine Wertung ohne Voreinstellung.
+
+**Mutationstest:** `gegenstandMoeglich` ignoriert die Art der Verwaltung mit Absicht (OGH RS0110640), `laenderMoeglich` ist die Identität auf der Wertung; beide haben keinen gültigen Mutanten, `gegenstand_unabhaengig_von_verwaltung` damit keinen brechenden.
 
 ## Nicht modelliert
 
@@ -89,7 +91,7 @@ structure BundLandVereinbarung where
   bindetBundesgesetzgebung : Bool
   /-- Ob der Nationalrat den Abschluss genehmigt hat. -/
   nationalratGenehmigt : Bool
-  /-- Die Art der Verwaltung, um die es geht. -/
+  /-- Die Art der Verwaltung, um die es geht (ohne Einfluss auf die Möglichkeit, siehe `gegenstandMoeglich`). -/
   verwaltung : Verwaltung
   /-- Ob die Angelegenheit zum jeweiligen Wirkungsbereich von Bund und Ländern gehört (Wertung). -/
   imWirkungsbereich : Wertung
@@ -98,14 +100,11 @@ structure BundLandVereinbarung where
 /-- Art 15a Abs 1 Satz 1 (mit OGH RS0110640): Ob der Gegenstand vereinbart werden kann. Die Angelegenheit muss in den Wirkungsbereich
     gehören (Wertung); auf die Art der Verwaltung kommt es nicht an: Auch die Privatwirtschaftsverwaltung kann koordiniert werden.
     @key art15a/abs1/satz1 -/
-def gegenstandMoeglich (v : Verwaltung) (imWirkungsbereich : Wertung) : Wertung :=
-  match v with
-  | .hoheitsverwaltung => imWirkungsbereich
-  | .privatwirtschaftsverwaltung => imWirkungsbereich
+def gegenstandMoeglich (_ : Verwaltung) (imWirkungsbereich : Wertung) : Wertung := imWirkungsbereich
 
-/-- Hoheits- und Privatwirtschaftsverwaltung werden gleich behandelt (OGH RS0110640). -/
-theorem privatwirtschaft_wie_hoheit (w : Wertung) :
-    gegenstandMoeglich .privatwirtschaftsverwaltung w = gegenstandMoeglich .hoheitsverwaltung w := rfl
+/-- Die Art der Verwaltung ist ohne Einfluss: Das Ergebnis ist genau die Wertung des Wirkungsbereiches (OGH RS0110640). Der Parameter bleibt, damit die
+    Aussage des Rechtssatzes im Typ sichtbar ist; dass ein Parameter ohne Wirkung bleibt, ist hier gewollt (kein Fehler der Definition). -/
+theorem gegenstand_unabhaengig_von_verwaltung (v : Verwaltung) (w : Wertung) : gegenstandMoeglich v w = w := rfl
 
 /-- Art 15a Abs 1 Satz 2 und 3: Der Abschluss namens des Bundes obliegt je nach dem Gegenstand der Bundesregierung oder den Bundesministern.
     Eine Vereinbarung, die auch die Organe der Bundesgesetzgebung binden soll, darf nur von der Bundesregierung mit Genehmigung des
@@ -204,15 +203,18 @@ inductive Adressat where
 
 /-- Rechtswirkung der Vereinbarung nach der Rechtsprechung (OGH RS0112551 mit VfSlg 9.581, 9.886, 13.780, 14.146): Sie verpflichtet die
     Vertragspartner; gegenüber den Normunterworfenen entfaltet sie ohne Transformation keine Rechtswirkung.
+    `some true`: die Vertragspartner sind gebunden (nach dem Rechtssatz verpflichten Vereinbarungen nur die Vertragspartner); `some false`: ohne Transformation keine Wirkung
+    gegenüber den Normunterworfenen; `none`: bei Transformation wirkt das transformierende Recht, was der Rechtssatz zur Vereinbarung selbst
+    nicht sagt (die Umkehrung, dass sie dann selbst wirkt, ist nicht übernommen).
     @key art15a/abs1 -/
-def entfaltetRechtswirkung (a : Adressat) (transformiert : Bool) : Bool :=
+def entfaltetRechtswirkung (a : Adressat) (transformiert : Bool) : Option Bool :=
   match a with
-  | .vertragspartner => true
-  | .normunterworfene => transformiert
+  | .vertragspartner => some true
+  | .normunterworfene => if transformiert then none else some false
 
-/-- Ohne Transformation wirkt die Vereinbarung nur zwischen den Vertragspartnern, mit Transformation auch gegenüber den Normunterworfenen. -/
+/-- Ohne Transformation wirkt die Vereinbarung nur zwischen den Vertragspartnern; mit Transformation sagt der Rechtssatz nichts über die Vereinbarung selbst. -/
 theorem wirkung_nur_mit_transformation :
-    entfaltetRechtswirkung .vertragspartner false = true ∧ entfaltetRechtswirkung .normunterworfene false = false ∧
-    entfaltetRechtswirkung .normunterworfene true = true := by decide
+    entfaltetRechtswirkung .vertragspartner false = some true ∧ entfaltetRechtswirkung .normunterworfene false = some false ∧
+    entfaltetRechtswirkung .normunterworfene true = none := by decide
 
 end AustrianLawLean.BVG.Vereinbarungen

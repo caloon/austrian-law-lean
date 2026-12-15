@@ -48,6 +48,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 14a (0 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Abs 3 Satz 1 beginnt mit „Soweit es sich nicht um die im Abs. 2 genannten Angelegenheiten handelt“. Ob der Religionsunterricht an den Einrichtungen des Abs 2 darunter fällt, sagt der Text nicht ausdrücklich; das Modell lässt dort den Vorrang des Abs 2 gelten (`SchulwesenLandForst.religionsunterricht_an_bundesschule`).
+* Abs 3 Schlussteil Satz 2 spricht von „diesen Bundesgesetzen“; Satz 1 meint damit die Gesetze auf Grund der lit b. Das Modell liest Satz 2 ebenso eng (nur Dienstrecht der Landesschulen, `none` für den Religionsunterricht nach lit a); die weite Lesart, nach der Satz 2 alle Bundesgesetze des Abs 3 erfasst, ist nicht übernommen und bleibt offen.
 * Abs 4 lit a und b nennen die Angelegenheiten abschließend („in den Angelegenheiten der Festlegung …“); alles Übrige der Berufs- und Fachschulen ist nach Abs 1 Landessache. Das Modell folgt dem.
 * Abs 3 lit b nimmt „die Angelegenheiten der Behördenzuständigkeit zur Ausübung der Diensthoheit“ aus; für sie gilt nach dem Wortlaut Abs 1. Die Verteilung der Diensthoheit selbst regelt Art 21 Abs 3 (Modul `BVG.Vollziehung`).
 
@@ -203,11 +204,13 @@ theorem abs1_landessache :
 def ausfuehrungsermaechtigungMoeglich (g : Gegenstand) : Bool :=
   decide (g = .dienstrechtLandesschulen)
 
-/-- Art 14a Abs 3 Schlussteil Satz 2: Durchführungsverordnungen zu den Bundesgesetzen nach Abs 3 erlässt der Bund, soweit darin nicht
-    anderes bestimmt ist (`anders`: die Bundesgesetze bestimmen es anders). Für andere Gegenstände sagt der Satz nichts (`none`).
+/-- Art 14a Abs 3 Schlussteil Satz 2: Durchführungsverordnungen zu „diesen Bundesgesetzen“ erlässt der Bund, soweit darin nicht anderes bestimmt
+    ist (`anders`: die Bundesgesetze bestimmen es anders). Wie Satz 1 gelesen, sind „diese Bundesgesetze“ die auf Grund der lit b (Dienstrecht der
+    Landesschulen); für alle anderen Gegenstände, auch den Religionsunterricht (lit a), sagt der Satz nach dieser Lesart nichts (`none`). Die weite
+    Lesart (alle Bundesgesetze des Abs 3) ist nicht übernommen; siehe die Wortlautfragen im Modulkopf.
     @key art14a/abs3/s1/satz2 -/
 def verordnungsgeber (g : Gegenstand) (anders : Option Gebietskoerperschaft) : Option Gebietskoerperschaft :=
-  if g.istAbs3 then some (anders.getD .bund) else none
+  if g = .dienstrechtLandesschulen then some (anders.getD .bund) else none
 
 /-- Nur das Dienstrecht der Landesschulen kann die Ausführungsermächtigung tragen. -/
 theorem ermaechtigung_nur_lit_b :
@@ -215,11 +218,11 @@ theorem ermaechtigung_nur_lit_b :
     ausfuehrungsermaechtigungMoeglich (.religionsunterricht false) = false ∧
     ausfuehrungsermaechtigungMoeglich .beiraete = false := by decide
 
-/-- Durchführungsverordnungen: der Bund, außer das Bundesgesetz bestimmt anderes; für Abs 4 und Abs 1 keine Aussage. -/
+/-- Durchführungsverordnungen: der Bund, außer das Bundesgesetz bestimmt anderes; für den Religionsunterricht (lit a), Abs 4 und Abs 1 keine Aussage. -/
 theorem verordnungsgeber_faelle :
     verordnungsgeber .dienstrechtLandesschulen none = some .bund ∧
     verordnungsgeber .dienstrechtLandesschulen (some .land) = some .land ∧
-    verordnungsgeber (.religionsunterricht false) none = some .bund ∧
+    verordnungsgeber (.religionsunterricht false) none = none ∧
     verordnungsgeber .beiraete none = none ∧
     verordnungsgeber .sonstiges none = none := by decide
 

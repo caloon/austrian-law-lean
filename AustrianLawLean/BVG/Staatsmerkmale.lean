@@ -72,11 +72,13 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Artikel: A
 * **Flagge (`Flagge.istBundesflagge`, `flagge_jedes_merkmal`):** Drei gleich breite waagrechte Streifen rot-weiß-rot; jedes Merkmal ist einzeln geprüft.
 * **Wappen (`Wappen.istBundeswappen`, `bundeswappen_stimmt`, `adler_jedes_merkmal`, `krone_kette_faenge_jedes_merkmal`, `wappen_braucht_alle_saetze`):** Jedes beschriebene Merkmal (Köpfe, Farben, Zinnen, Kette, Sichel, Hammer) ist einzeln geprüft.
 * **Gebietshoheit (`greiftInFremdeGebietshoheitEin`, `hoheitsakt_im_ausland`, `anordnung_greift_nicht_ein`, `unterlassungsexekutionImAusland`, `unterlassungsexekution_bedingungen`):** Ein Hoheitsakt im Ausland braucht Einwilligung oder Titel; eine Anordnung an den Verpflichteten im Ausland greift nicht ein; die Unterlassungsexekution ist zulässig, wenn ein inländisches Rechtsgut geschützt wird und das Verhalten im Ausland nicht verboten ist.
-* **Übertragung von Hoheitsrechten (`zulaessig`, `alle_regelungen_gleicher_weg`, `staatsvertrag_und_sonstige`, `lesarten_weichen_beim_einfachen_gesetz`):** Alle Regelungen gehen denselben Weg (Gesetz oder genehmigter Staatsvertrag); ob das einfache Gesetz genügt, hängt von der Lesart ab.
+* **Übertragung von Hoheitsrechten (`wegTraegt`, `staatsvertrag_und_sonstige`, `lesarten_weichen_beim_einfachen_gesetz`):** Alle Regelungen gehen denselben Weg (Gesetz oder genehmigter Staatsvertrag); ob das einfache Gesetz genügt, hängt von der Lesart ab; zu anderen Wegen sagt der Text nichts (`none`, kein Umkehrschluss).
 * **Landesverteidigung (`teileDerLandesverteidigung`, `vier_teile`):** Vier Teile.
 * **Wehrpflicht und Zivildienst (`wehrstatus`, `wehrstatus_faelle`, `zivildienstpflicht`, `zivildienstpflicht_bedingungen`, `freiwillige_nie_zivildienstpflichtig`):** Der Zivildienst ist nur für Wehrpflichtige vorgesehen, die verweigern und befreit werden.
 
 **Annahmen:** (1) Ob ein Minderheitenrecht besteht, ob eine Verkehrsbeschränkung oder ein Hoheitsakt vorliegt und ob eine Befreiung erteilt wurde, sind Eingaben. (2) Der Weg der Übertragung (Art 9 Abs 2) wird nur nach seiner Art beurteilt; ob die Genehmigung nach Art 50 Abs 1 wirksam erteilt wurde, ist Eingabe (Art 50 liegt nicht in diesem Paket). (3) Das Bundeswappen ist nur nach den ausdrücklich genannten Merkmalen beschrieben; Gestalt und Haltung der Teile sind nicht modelliert.
+
+**Mutationstest:** `inlandszustellung_fremdsprache_unzulaessig` sind zwei Gleichungen für den Fall `andere` Sprache; die Verzweigungen von `sprachlichZulaessig` bricht `fremdsprache_faelle`, deshalb hat dieser Satz allein keinen brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -361,57 +363,31 @@ inductive Weg where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Was auf diesem Weg geregelt werden kann (Art 9 Abs 2). -/
-inductive Regelung where
-  /-- Übertragung einzelner Hoheitsrechte auf andere Staaten oder zwischenstaatliche Einrichtungen (Satz 1). -/
-  | uebertragungAnAndere
-  /-- Tätigkeit von Organen anderer Staaten oder zwischenstaatlicher Einrichtungen im Inland (Satz 2). -/
-  | taetigkeitFremderOrganeImInland
-  /-- Tätigkeit österreichischer Organe im Ausland (Satz 2). -/
-  | taetigkeitOesterreichischerOrganeImAusland
-  /-- Übertragung einzelner Hoheitsrechte anderer auf österreichische Organe (Satz 2). -/
-  | uebernahmeAufOesterreichischeOrgane
-  /-- Unterstellung österreichischer Organe unter die Weisung fremder Organe oder umgekehrt (Satz 3). -/
-  | weisungsunterstellung
-  deriving DecidableEq, Repr
-
-/-- Ob der Weg die Übertragung trägt (Art 9 Abs 2 Satz 1: „durch Gesetz oder durch einen gemäß Art. 50 Abs. 1 genehmigten Staatsvertrag“).
-    Ob „Gesetz“ ein Verfassungsgesetz verlangt, sagt der Text nicht; die Lesart ist ein Parameter. -/
-def wegTraegt (l : Lesart) : Weg → Bool
-  | .gesetz v => match l with
-    | .jedesGesetz => true
-    | .nurVerfassungsgesetz => v
-  | .genehmigterStaatsvertrag => true
-  | .ungenehmigterStaatsvertrag => false
-  | .sonstiger => false
-
-/-- Art 9 Abs 2 Satz 1 bis 3: Die Übertragung (Satz 1) und, „in gleicher Weise“, die Regelung der Organtätigkeit (Satz 2) und die
-    Weisungsunterstellung (Satz 3) sind auf dem Weg möglich, den `wegTraegt` beschreibt.
+/-- Ob der Weg die Übertragung (Satz 1) und, „in gleicher Weise“, die Regelung der Organtätigkeit (Satz 2) und die Weisungsunterstellung
+    (Satz 3) trägt (Art 9 Abs 2: „durch Gesetz oder durch einen gemäß Art. 50 Abs. 1 genehmigten Staatsvertrag“). Satz 2 und 3 nennen denselben
+    Weg wie Satz 1; deshalb hängt das Ergebnis nicht von der Art der Regelung ab, und diese ist kein Parameter. `some true`: der Weg trägt.
+    Der Text sagt nichts über den ungenehmigten Staatsvertrag und andere Wege (`none`); ein Umkehrschluss, dass sie unzulässig wären, ist
+    nicht gezogen. Ob „Gesetz“ ein Verfassungsgesetz verlangt, sagt der Text nicht; die Lesart ist ein Parameter (`some false`: nach der
+    engen Lesart trägt das einfache Gesetz nicht).
     @key art9/abs2 -/
-def zulaessig (l : Lesart) (r : Regelung) (w : Weg) : Bool :=
-  match r with
-  | .uebertragungAnAndere => wegTraegt l w
-  | .taetigkeitFremderOrganeImInland => wegTraegt l w
-  | .taetigkeitOesterreichischerOrganeImAusland => wegTraegt l w
-  | .uebernahmeAufOesterreichischeOrgane => wegTraegt l w
-  | .weisungsunterstellung => wegTraegt l w
+def wegTraegt (l : Lesart) : Weg → Option Bool
+  | .gesetz v => match l with
+    | .jedesGesetz => some true
+    | .nurVerfassungsgesetz => some v
+  | .genehmigterStaatsvertrag => some true
+  | .ungenehmigterStaatsvertrag => none
+  | .sonstiger => none
 
-/-- „In gleicher Weise“ (Satz 2) und „dabei“ (Satz 3): Alle Regelungen gehen denselben Weg. -/
-theorem alle_regelungen_gleicher_weg (l : Lesart) (r r' : Regelung) (w : Weg) :
-    zulaessig l r w = zulaessig l r' w := by
-  cases r <;> cases r' <;> rfl
-
-/-- Der genehmigte Staatsvertrag trägt jede Regelung, der ungenehmigte und der sonstige Weg keine. -/
-theorem staatsvertrag_und_sonstige (l : Lesart) (r : Regelung) :
-    zulaessig l r .genehmigterStaatsvertrag = true ∧ zulaessig l r .ungenehmigterStaatsvertrag = false ∧
-    zulaessig l r .sonstiger = false := by
-  cases r <;> exact ⟨rfl, rfl, rfl⟩
+/-- Der genehmigte Staatsvertrag trägt in jeder Lesart; zum ungenehmigten Staatsvertrag und zu anderen Wegen sagt der Text nichts. -/
+theorem staatsvertrag_und_sonstige (l : Lesart) :
+    wegTraegt l .genehmigterStaatsvertrag = some true ∧ wegTraegt l .ungenehmigterStaatsvertrag = none ∧
+    wegTraegt l .sonstiger = none := by
+  cases l <;> exact ⟨rfl, rfl, rfl⟩
 
 /-- Die beiden Lesarten gehen nur beim einfachen Gesetz auseinander. -/
-theorem lesarten_weichen_beim_einfachen_gesetz (r : Regelung) :
-    zulaessig .jedesGesetz r (.gesetz false) = true ∧ zulaessig .nurVerfassungsgesetz r (.gesetz false) = false ∧
-    zulaessig .jedesGesetz r (.gesetz true) = zulaessig .nurVerfassungsgesetz r (.gesetz true) := by
-  cases r <;> exact ⟨rfl, rfl, rfl⟩
+theorem lesarten_weichen_beim_einfachen_gesetz :
+    wegTraegt .jedesGesetz (.gesetz false) = some true ∧ wegTraegt .nurVerfassungsgesetz (.gesetz false) = some false ∧
+    wegTraegt .jedesGesetz (.gesetz true) = wegTraegt .nurVerfassungsgesetz (.gesetz true) := ⟨rfl, rfl, rfl⟩
 
 /-! ### Art 9a: umfassende Landesverteidigung, Wehrpflicht -/
 
@@ -452,23 +428,24 @@ inductive Wehrstatus where
   | freiwilligMitBeendigungsrecht
   deriving DecidableEq, Repr
 
-/-- Art 9a Abs 3: Jeder männliche Staatsbürger ist wehrpflichtig (Satz 1). Staatsbürgerinnen können freiwillig Dienst leisten und haben das
-    Recht, ihn zu beenden (Satz 2). Für Personen ohne Staatsbürgerschaft und für einen sonstigen Eintrag sagt Abs 3 nichts (`none`).
+/-- Art 9a Abs 3: Jeder männliche Staatsbürger ist wehrpflichtig (Satz 1). Staatsbürgerinnen können freiwillig Dienst leisten und haben dann das
+    Recht, ihn zu beenden (Satz 2); ob sie es tun (`leistetFreiwillig`), ist Eingabe. Wer nicht freiwillig leistet, hat nach Abs 3 keinen
+    Status (`none`). Für Personen ohne Staatsbürgerschaft und für einen sonstigen Eintrag sagt Abs 3 nichts (`none`).
     @key art9a/abs3 -/
-def wehrstatus (staatsbuerger : Bool) (eintrag : Eintrag) : Option Wehrstatus :=
+def wehrstatus (staatsbuerger : Bool) (eintrag : Eintrag) (leistetFreiwillig : Bool) : Option Wehrstatus :=
   if staatsbuerger = false then none
   else match eintrag with
     | .maennlich => some .wehrpflichtig
-    | .weiblich => some .freiwilligMitBeendigungsrecht
+    | .weiblich => if leistetFreiwillig then some .freiwilligMitBeendigungsrecht else none
     | .sonstiger => none
 
-/-- Die drei Fälle des Abs 3 und die zwei, in denen er schweigt. -/
+/-- Die Fälle des Abs 3 und die, in denen er schweigt. -/
 theorem wehrstatus_faelle :
-    wehrstatus true .maennlich = some .wehrpflichtig ∧
-    wehrstatus true .weiblich = some .freiwilligMitBeendigungsrecht ∧
-    wehrstatus true .sonstiger = none ∧
-    wehrstatus false .maennlich = none ∧
-    wehrstatus false .weiblich = none := by decide
+    wehrstatus true .maennlich false = some .wehrpflichtig ∧ wehrstatus true .maennlich true = some .wehrpflichtig ∧
+    wehrstatus true .weiblich true = some .freiwilligMitBeendigungsrecht ∧ wehrstatus true .weiblich false = none ∧
+    wehrstatus true .sonstiger true = none ∧
+    wehrstatus false .maennlich false = none ∧
+    wehrstatus false .weiblich true = none := by decide
 
 /-- Art 9a Abs 4: Wer die Erfüllung der Wehrpflicht aus Gewissensgründen verweigert und hievon befreit wird, hat die Pflicht, einen
     Ersatzdienst (Zivildienst) zu leisten. `some true`: die Pflicht besteht; `some false`: Abs 4 begründet sie nicht (die Voraussetzungen
@@ -492,6 +469,6 @@ theorem zivildienstpflicht_bedingungen :
 
 /-- Eine Staatsbürgerin, die ihren freiwilligen Dienst beendet oder verweigert, wird nie zum Zivildienst verpflichtet. -/
 theorem freiwillige_nie_zivildienstpflichtig (v b : Bool) :
-    zivildienstpflicht (wehrstatus true .weiblich) v b = some false := rfl
+    zivildienstpflicht (wehrstatus true .weiblich true) v b = some false := rfl
 
 end AustrianLawLean.BVG.Staatsmerkmale

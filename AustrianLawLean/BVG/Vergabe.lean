@@ -66,9 +66,11 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 14b (0 
 * **Sonstige Rechtsträger (`sonstiger_finanzierung`, `sonstiger_aufsicht_und_mitglieder`, `sonstiger_ohne_merkmal_bund`):** Finanzierung vor Aufsicht vor Mitgliedern; ohne jedes Merkmal bleibt der Bund (Auffangtatbestand der Z 1 lit g).
 * **Nachprüfung (`zustaendigkeitVergabe`, `zustaendigkeitNachpruefung`, `nachpruefung_landessache`, `gesetzgebung_vergabe_bund`):** Die Gesetzgebung über die Vergabe liegt immer beim Bund; die Nachprüfung bei Landesauftraggebern ist Landessache in beidem.
 * **Mehrere Länder (`zustaendigesLand`, `stufen_der_reihe_nach`):** Das erste Merkmal, das genau ein Land bestimmt, entscheidet; sonst der Vorsitz im Bundesrat.
-* **Kundmachung und Verordnung (`kundmachungZulaessig`, `kundmachung_faelle`, `durchfuehrungsverordnung`, `verordnung_bund_oder_anders`):** Ein Bundesgesetz, das Landesvollziehung regelt, braucht zur Kundmachung die Zustimmung der Länder; Durchführungsverordnungen erlässt der Bund, soweit nichts anderes bestimmt ist.
+* **Kundmachung und Verordnung (`kundmachungGesperrt`, `kundmachung_faelle`, `durchfuehrungsverordnung`, `verordnung_bund_oder_anders`):** Ein Bundesgesetz, das Landesvollziehung regelt, darf ohne Zustimmung der Länder nicht kundgemacht werden (notwendige Bedingung, nicht hinreichend); Durchführungsverordnungen erlässt der Bund, soweit nichts anderes bestimmt ist.
 
 **Annahmen:** (1) Die Zuordnung eines Rechtsträgers zu einer Gruppe (Stiftung im Sinn des Art 126b Abs 1, Unternehmung im Sinn des Art 126b Abs 2, Einflussgröße) ist Eingabe; Art 126b, 127 und 127a liegen außerhalb dieses Pakets. (2) Anteile und Mitgliederzahlen sind Zahlen; wie der „Einfluss“ gemessen wird, ist nicht modelliert. (3) Die sinngemäße Anwendung des Abs 4 und des Art 42a auf Verordnungen (Abs 5 Satz 1 zweiter Satz) ist nicht modelliert.
+
+**Mutationstest:** Die Sätze `gruppen_a_bis_d`, `gemeinde_einwohner_egal`, `nachpruefung_landessache`, `gesetzgebung_vergabe_bund` und `verordnung_bund_oder_anders` prüfen Konstanten und konstante Zweige (Enum-Ergebnisse), die die Mutationsoperatoren nicht ändern; `zustaendigkeitVergabe`, `zustaendigkeitNachpruefung` und `durchfuehrungsverordnung` haben keinen gültigen Mutanten. Ein Mutant überlebt und ist äquivalent: `0 < eb` zu `0 ≤ eb` bei den ernannten Mitgliedern des sonstigen Rechtsträgers; bei `eb = 0` erzwingt `el ≤ eb` auch `el = 0`, und dann führt der Auffangtatbestand ohnehin zum Bund.
 
 ## Nicht modelliert
 
@@ -119,7 +121,7 @@ inductive Auftraggeber where
       Landes hinsichtlich der Leitung, Zahl der vom Bund und von den Ländern ernannten Mitglieder der Organe. -/
   | sonstiger (finanzBund finanzLaender : Nat) (aufsichtBund aufsichtLand : Bool) (ernanntBund ernanntLaender : Nat)
   /-- Gemeinsame Vergabe durch den Bund und die Länder oder durch mehrere Länder, mit den Anteilen am geschätzten Gesamtauftragswert
-      (Z 1 lit f und Z 2 lit f). -/
+      (Z 1 lit f und Z 2 lit f). `anteilLaender` ist die Summe der Anteile der Länder (so der Text der Z 1 lit f). -/
   | gemeinsam (anteilBund anteilLaender : Nat)
   deriving DecidableEq, Repr
 
@@ -256,18 +258,20 @@ theorem stufen_der_reihe_nach :
     zustaendigesLand ⟨[], [.wien, .tirol], [], [.kaernten, .wien]⟩ .burgenland = .burgenland := by decide
 
 /-- Art 14b Abs 4 Satz 2: Bundesgesetze nach Abs 1, die Angelegenheiten regeln, die in Vollziehung Landessache sind, dürfen nur mit Zustimmung
-    der Länder kundgemacht werden. `betroffen` sind die Auftraggeber, auf die das Gesetz wirkt.
+    der Länder kundgemacht werden. `betroffen` sind die Auftraggeber, auf die das Gesetz wirkt. Der Satz nennt eine notwendige Bedingung: `true`:
+    die Kundmachung ist gesperrt (Landesvollziehung betroffen, Zustimmung fehlt); `false`: der Satz sperrt nicht, sagt aber nicht, dass die
+    Kundmachung sonst zulässig ist.
     @key art14b/abs4/satz2 -/
-def kundmachungZulaessig (betroffen : List Auftraggeber) (zustimmungDerLaender : Bool) : Bool :=
-  !(betroffen.any (fun a => decide (vollziehung a = .land))) || zustimmungDerLaender
+def kundmachungGesperrt (betroffen : List Auftraggeber) (zustimmungDerLaender : Bool) : Bool :=
+  (betroffen.any (fun a => decide (vollziehung a = .land))) && !zustimmungDerLaender
 
-/-- Ein Gesetz nur über Bundesauftraggeber braucht keine Zustimmung; sobald es einen Landesauftraggeber erfasst, fehlt ohne Zustimmung die
-    Zulässigkeit (beide Seiten). -/
+/-- Ein Gesetz nur über Bundesauftraggeber braucht keine Zustimmung; sobald es einen Landesauftraggeber erfasst, sperrt der Satz ohne Zustimmung
+    (beide Seiten). -/
 theorem kundmachung_faelle :
-    kundmachungZulaessig [.bund, .stiftungDesBundes] false = true ∧
-    kundmachungZulaessig [.bund, .landGemeindeGemeindeverband] false = false ∧
-    kundmachungZulaessig [.bund, .landGemeindeGemeindeverband] true = true ∧
-    kundmachungZulaessig [] false = true := by decide
+    kundmachungGesperrt [.bund, .stiftungDesBundes] false = false ∧
+    kundmachungGesperrt [.bund, .landGemeindeGemeindeverband] false = true ∧
+    kundmachungGesperrt [.bund, .landGemeindeGemeindeverband] true = false ∧
+    kundmachungGesperrt [] false = false := by decide
 
 /-- Art 14b Abs 5 Satz 1: Die Durchführungsverordnungen zu den Bundesgesetzen nach Abs 1 erlässt der Bund, soweit in diesen Gesetzen nicht anderes
     bestimmt ist (`anders`).

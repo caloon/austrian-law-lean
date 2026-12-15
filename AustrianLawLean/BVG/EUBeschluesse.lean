@@ -57,19 +57,21 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23i, 23
 
 ## Befunde
 
-* **Ermächtigung (`ermaechtigt`, `ermaechtigung_alle_drei`, `zustimmungZulaessig`):** Drei Voraussetzungen zugleich: Vorschlag der Bundesregierung, Beschluss des Nationalrates, Zustimmung des Bundesrates; beide Beschlüsse mit Quorum und Zweidrittelmehrheit (Wiederverwendung von `Verfassungsgesetz.beschlossen` und `Bundesrat.zustimmungErteilt`).
+* **Ermächtigung (`ermaechtigt`, `ermaechtigung_alle_drei`, `zustimmungGesperrt`, `beschlussMitQuorum`):** Drei Voraussetzungen zugleich: Vorschlag der Bundesregierung, Beschluss des Nationalrates, Zustimmung des Bundesrates; beide Beschlüsse mit Quorum und Zweidrittelmehrheit (Wiederverwendung von `Verfassungsgesetz.beschlossen` und `Bundesrat.zustimmungErteilt`).
 * **Ablehnung (`ablehnung`, `ablehnung_faelle`):** nur für die beiden Übergänge, nur bei unionsrechtlicher Möglichkeit und innerhalb der Frist.
-* **Eigenmittel (`eigenmittelGenehmigt`, `eigenmittel_faelle`):** Neue Kategorien brauchen Nationalrat und Bundesrat, andere nur den Nationalrat.
-* **Außen- und Sicherheitspolitik (`stimmrecht`, `vorbehaltErforderlich`, `zustimmungMitVorbehaltZulaessig`, `vorbehalt_faelle`):** Einvernehmen von Bundeskanzler und Außenminister; Vorbehalt bei Entsendungspflicht.
+* **Eigenmittel (`neueEigenmittelGenehmigt`, `andereEigenmittelGenehmigt`, `zustimmungsbeschlussGenehmigt`, `eigenmittel_faelle`, `quorum_ueberall_gleich`):** Neue Kategorien brauchen Nationalrat und Bundesrat, andere nur den Nationalrat.
+* **Außen- und Sicherheitspolitik (`stimmrecht`, `vorbehaltErforderlich`, `einvernehmenGewahrt`, `vorbehaltGewahrt`, `vorbehalt_faelle`, `vorbehalt_und_einvernehmen_faelle`):** Einvernehmen von Bundeskanzler und Außenminister als Eingabe; Vorbehalt nur bei Entsendungspflicht, sonst greift Abs 4 nicht.
 * **Zuständigkeit (`zustaendigesOrgan`, `zustaendigkeit_faelle`, `zustaendigBundesrat`, `bundesrat_zustaendigkeit`):** Hauptausschuss als Regel, Übertragung und Widerruf.
 
 **Annahmen:** (1) Die Ergebnisse `Option Bool` sind `none`, wenn die Norm den Fall nicht erfasst; das ist kein „nein“. (2) Das Ergebnis eines Beschlusses wird als Zahlen (anwesend, ja, nein) oder als Bool eingegeben, die Mitgliederzahl des Bundesrates ist Parameter. (3) Zu Art 23k Abs 2 siehe Spannungen.
 
+**Mutationstest:** Ein Mutant überlebt und ist äquivalent: In `zustimmungsbeschlussGenehmigt` ersetzt er `beschlussMitQuorum` durch `neueEigenmittelGenehmigt`, die denselben Rumpf hat (`quorum_ueberall_gleich`).
+
 ## Nicht modelliert
 
-* @nicht-modelliert art23i/abs4: Verweis auf die sinngemäße Anwendung des Art 50 Abs 4 für andere Beschlüsse ohne eigenen Tatbestand; der Inhalt steht in Art 50 (nicht in diesem Paket).
-* @nicht-modelliert art23i/abs5: Kundmachung der Beschlüsse im Bundesgesetzblatt durch den Bundeskanzler: Organisationsregel; eine Rechtsfolge bei Unterlassung nennt der Text nicht.
-* @nicht-modelliert art23j/abs1: Programmsatz zur Mitwirkung an der Gemeinsamen Außen- und Sicherheitspolitik samt Verweisen auf Verträge und auf Art 50 Abs 4, ohne eigenen Tatbestand.
+* @nicht-modelliert art23i/abs5: Kundmachung der Beschlüsse im Bundesgesetzblatt durch den Bundeskanzler: unbedingte Organisationsregel ohne Tatbestandsmerkmal und Rechenschritt (Verweis auf die Zuständigkeit des Bundeskanzlers).
+* @nicht-modelliert art23j/abs1/satz1: Programmsatz zur Mitwirkung an der Gemeinsamen Außen- und Sicherheitspolitik mit Verweisen auf die Verträge, ohne eigenen Tatbestand.
+* @nicht-modelliert art23j/abs1/satz2: Einschluss bestimmter Aufgaben und Maßnahmen in die Mitwirkung (Programmsatz), ohne Voraussetzung und Rechtsfolge.
 * @nicht-modelliert art23j/abs2: Verweis auf die sinngemäße Anwendung des Art 23e Abs 3; die Bindung an Stellungnahmen des Nationalrates steht in `EUMitwirkung.abweichungVomNationalrat`, die Frage, was sinngemäß heißt, bleibt offen.
 * @nicht-modelliert art23k/abs1: Gesetzesvorbehalt für Geschäftsordnungsgesetz des Nationalrates und Geschäftsordnung des Bundesrates ohne eigenen Inhalt.
 * Der Inhalt der Verträge der Union (Art 48 Abs 7 EUV, Art 42 Abs 2 EUV), die Geschäftsordnungen im Einzelnen.
@@ -86,17 +88,23 @@ open AustrianLawLean.BVG.EUMitwirkung (Beschlussart)
 
 /-! ### Art 23i: Ermächtigung, Ablehnung, Eigenmittel -/
 
-/-- Art 23i Abs 1 Satz 1 und 2: Das österreichische Mitglied im Europäischen Rat darf einer Initiative nach Art 48 Abs 7 EUV nur zustimmen, wenn der Nationalrat
-    mit Zustimmung des Bundesrates auf Grund eines Vorschlages der Bundesregierung ermächtigt hat. Beide Beschlüsse brauchen die Anwesenheit der
-    Hälfte der Mitglieder und eine Mehrheit von zwei Dritteln der abgegebenen Stimmen. `nr` und `br` sind (anwesend, ja, nein), `none`: nicht
+/-- Die Beschlüsse nach Art 50 Abs 4 Satz 2 (und Art 23i Abs 1 Satz 2): Genehmigung des Nationalrates und Zustimmung des Bundesrates, jeweils mit
+    Anwesenheit der Hälfte der Mitglieder und Zweidrittelmehrheit der abgegebenen Stimmen. `nr` und `br` sind (anwesend, ja, nein), `none`: nicht
     abgestimmt; `m` ist die Mitgliederzahl des Bundesrates.
-    @key art23i/abs1/satz1, art23i/abs1/satz2 -/
-def ermaechtigt (m : Nat) (vorschlagDerBundesregierung : Bool) (nr br : Option (Nat × Nat × Nat)) : Bool :=
-  vorschlagDerBundesregierung &&
+    @key art23i/abs1/satz2 -/
+def beschlussMitQuorum (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool :=
   (match nr with
    | none => false
    | some (a, j, n) => decide (Verfassungsgesetz.beschlossen a j n)) &&
   Bundesrat.zustimmungErteilt m br
+
+/-- Art 23i Abs 1 Satz 1 und 2: Das österreichische Mitglied im Europäischen Rat darf einer Initiative nach Art 48 Abs 7 EUV nur zustimmen, wenn der Nationalrat
+    mit Zustimmung des Bundesrates auf Grund eines Vorschlages der Bundesregierung ermächtigt hat. Beide Beschlüsse brauchen die Anwesenheit der
+    Hälfte der Mitglieder und eine Mehrheit von zwei Dritteln der abgegebenen Stimmen. `nr` und `br` sind (anwesend, ja, nein), `none`: nicht
+    abgestimmt; `m` ist die Mitgliederzahl des Bundesrates.
+    @key art23i/abs1/satz1 -/
+def ermaechtigt (m : Nat) (vorschlagDerBundesregierung : Bool) (nr br : Option (Nat × Nat × Nat)) : Bool :=
+  vorschlagDerBundesregierung && beschlussMitQuorum m nr br
 
 /-- Fehlt eine der drei Voraussetzungen, darf das Mitglied nicht zustimmen; der Bundesrat verlangt die Zweidrittelmehrheit auch hier (Satz 2). -/
 theorem ermaechtigung_alle_drei :
@@ -109,8 +117,10 @@ theorem ermaechtigung_alle_drei :
     ermaechtigt 50 true (some (91, 91, 0)) (some (25, 20, 5)) = false ∧
     ermaechtigt 50 true (some (92, 62, 30)) (some (24, 24, 0)) = false := by decide
 
-/-- Die Zustimmung ist ohne Ermächtigung unzulässig. -/
-def zustimmungZulaessig (m : Nat) (vorschlag : Bool) (nr br : Option (Nat × Nat × Nat)) : Bool := ermaechtigt m vorschlag nr br
+/-- Art 23i Abs 1 Satz 1 ist eine notwendige Bedingung: Ohne Ermächtigung ist die Zustimmung des Mitglieds gesperrt (`true`); mit Ermächtigung
+    sperrt der Satz nicht, sagt aber nicht, dass die Zustimmung sonst zulässig ist.
+    @key art23i/abs1/satz1 -/
+def zustimmungGesperrt (m : Nat) (vorschlag : Bool) (nr br : Option (Nat × Nat × Nat)) : Bool := !ermaechtigt m vorschlag nr br
 
 /-- Art 23i Abs 2: Besteht nach Unionsrecht für die nationalen Parlamente die Möglichkeit, eine Initiative oder einen Vorschlag zu einem der beiden Übergänge
     (Art 23e Abs 2) abzulehnen, kann der Nationalrat mit Zustimmung des Bundesrates innerhalb der unionsrechtlichen Frist ablehnen. `none`: die
@@ -136,26 +146,45 @@ theorem ablehnung_faelle :
     ablehnung .uebergangZurQualifiziertenMehrheit false 30 10 true true = none ∧
     ablehnung .sonstiger true 30 10 true true = none := by decide
 
-/-- Eigenmittelbeschlüsse des Rates. -/
-inductive Eigenmittelbeschluss where
-  /-- Einführung neuer Kategorien von Eigenmitteln (Abs 3 Satz 1). -/
-  | neueKategorie
-  /-- Andere Bestimmungen über das System der Eigenmittel (Abs 3 Satz 2). -/
-  | andere
-  deriving DecidableEq, Repr
+/-- Art 23i Abs 3 Satz 1: Beschlüsse des Rates, durch die neue Kategorien von Eigenmitteln eingeführt werden, bedürfen der Genehmigung des Nationalrates und
+    der Zustimmung des Bundesrates; Art 50 Abs 4 zweiter Satz ist sinngemäß anzuwenden, also gelten Anwesenheit der Hälfte und Zweidrittelmehrheit
+    wie bei `beschlussMitQuorum`.
+    @key art23i/abs3/satz1 -/
+def neueEigenmittelGenehmigt (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool := beschlussMitQuorum m nr br
 
-/-- Art 23i Abs 3 Satz 1 und 2: Neue Kategorien brauchen die Genehmigung des Nationalrates und die Zustimmung des Bundesrates, andere Beschlüsse nur die Genehmigung des
-    Nationalrates. Die sinngemäße Anwendung des Art 50 Abs 4 zweiter Satz und des Art 23e Abs 2 ist nicht modelliert.
-    @key art23i/abs3/satz1, art23i/abs3/satz2 -/
-def eigenmittelGenehmigt : Eigenmittelbeschluss → (nationalratGenehmigt bundesratStimmtZu : Bool) → Bool
-  | .neueKategorie, nr, br => nr && br
-  | .andere, nr, _ => nr
+/-- Art 23i Abs 3 Satz 2: Andere Beschlüsse des Rates über das System der Eigenmittel bedürfen nur der Genehmigung des Nationalrates (Eingabe, ob sie
+    erteilt ist); der Satz verweist auf Art 23e Abs 2 (siehe `EUMitwirkung.ausdruecklicheUnterrichtung`), nicht auf das Quorum des Art 50 Abs 4.
+    @key art23i/abs3/satz2 -/
+def andereEigenmittelGenehmigt (nationalratGenehmigt : Bool) : Bool := nationalratGenehmigt
 
-/-- Neue Kategorien: beide Beschlüsse nötig; andere Beschlüsse: die Haltung des Bundesrates ist ohne Bedeutung. -/
+/-- Art 23i Abs 4 und Art 23j Abs 1 Satz 3: Auf andere Beschlüsse des Europäischen Rates oder des Rates, die erst nach Zustimmung der Mitgliedstaaten
+    in Kraft treten, und auf Beschlüsse des Europäischen Rates über eine gemeinsame Verteidigung ist Art 50 Abs 4 sinngemäß anzuwenden: Genehmigung
+    des Nationalrates und Zustimmung des Bundesrates mit dem Quorum von `beschlussMitQuorum`.
+    @key art23i/abs4, art23j/abs1/satz3 -/
+def zustimmungsbeschlussGenehmigt (m : Nat) (nr br : Option (Nat × Nat × Nat)) : Bool := beschlussMitQuorum m nr br
+
+/-- Neue Kategorien von Eigenmitteln: beide Beschlüsse mit Quorum und Zweidrittelmehrheit nötig (alle Fehlerfälle); andere Beschlüsse: nur die Genehmigung
+    des Nationalrates, die Haltung des Bundesrates ist ohne Bedeutung. -/
 theorem eigenmittel_faelle :
-    eigenmittelGenehmigt .neueKategorie true true = true ∧ eigenmittelGenehmigt .neueKategorie true false = false ∧
-    eigenmittelGenehmigt .neueKategorie false true = false ∧ eigenmittelGenehmigt .andere true false = true ∧
-    eigenmittelGenehmigt .andere false true = false := by decide
+    neueEigenmittelGenehmigt 50 (some (92, 62, 30)) (some (25, 20, 5)) = true ∧
+    neueEigenmittelGenehmigt 50 (some (92, 61, 31)) (some (25, 20, 5)) = false ∧
+    neueEigenmittelGenehmigt 50 (some (92, 62, 30)) (some (24, 24, 0)) = false ∧
+    neueEigenmittelGenehmigt 50 (some (92, 62, 30)) (some (40, 26, 14)) = false ∧
+    neueEigenmittelGenehmigt 50 none (some (25, 20, 5)) = false ∧ neueEigenmittelGenehmigt 50 (some (92, 62, 30)) none = false ∧
+    andereEigenmittelGenehmigt true = true ∧ andereEigenmittelGenehmigt false = false := by decide
+
+/-- Die Beschlüsse nach Abs 4 und Art 23j Abs 1 Satz 3: beide Genehmigungen nötig, beide Seiten der Grenzen (Quorum, Zweidrittelmehrheit, fehlender Beschluss). -/
+theorem zustimmungsbeschluss_faelle :
+    zustimmungsbeschlussGenehmigt 50 (some (92, 62, 30)) (some (25, 20, 5)) = true ∧
+    zustimmungsbeschlussGenehmigt 50 (some (91, 91, 0)) (some (25, 20, 5)) = false ∧
+    zustimmungsbeschlussGenehmigt 50 (some (92, 62, 30)) (some (24, 24, 0)) = false ∧
+    zustimmungsbeschlussGenehmigt 50 none none = false := by decide
+
+/-- Die sinngemäße Anwendung des Art 50 Abs 4 gilt für die Beschlüsse nach Abs 4 wie für Abs 1 Satz 2: dieselbe Quorumsfunktion. -/
+theorem quorum_ueberall_gleich (m : Nat) (nr br : Option (Nat × Nat × Nat)) :
+    zustimmungsbeschlussGenehmigt m nr br = beschlussMitQuorum m nr br ∧
+    neueEigenmittelGenehmigt m nr br = beschlussMitQuorum m nr br ∧ ermaechtigt m true nr br = beschlussMitQuorum m nr br := by
+  simp [zustimmungsbeschlussGenehmigt, neueEigenmittelGenehmigt, ermaechtigt]
 
 /-! ### Art 23j: Gemeinsame Außen- und Sicherheitspolitik -/
 
@@ -188,18 +217,27 @@ def stimmrecht : GasPBeschluss → Option Stimmrecht
     @key art23j/abs4 -/
 def vorbehaltErforderlich (bewirktEntsendungspflicht : Bool) : Option Bool := if bewirktEntsendungspflicht then some true else none
 
-/-- Zustimmung zulässig: nur im Anwendungsbereich des Abs 3 und bei Entsendungspflicht nur mit Vorbehalt. -/
-def zustimmungMitVorbehaltZulaessig (b : GasPBeschluss) (bewirktEntsendungspflicht mitVorbehalt : Bool) : Option Bool :=
+/-- Art 23j Abs 3 und 4 zusammen: Im Anwendungsbereich des Abs 3 (`stimmrecht` ist `some _`) ist das Einvernehmen von Bundeskanzler und Außenminister
+    Eingabe (`einvernehmen`); für andere Beschlüsse sagt Abs 3 nichts (`none`). `some false`: das Einvernehmen fehlt.
+    @key art23j/abs3 -/
+def einvernehmenGewahrt (b : GasPBeschluss) (einvernehmen : Bool) : Option Bool :=
   match stimmrecht b with
   | none => none
-  | some _ => if bewirktEntsendungspflicht then some mitVorbehalt else some true
+  | some _ => some einvernehmen
 
-/-- Grenzen: Abs 4 greift nur bei Entsendungspflicht; ohne sie ist der Vorbehalt nicht verlangt, bei anderen Beschlüssen gilt Abs 3 und 4 nicht. -/
-theorem vorbehalt_faelle :
-    stimmrecht .mission = some .einvernehmenKanzlerUndAussenminister ∧ stimmrecht .verteidigungspolitik = some .einvernehmenKanzlerUndAussenminister ∧
-    stimmrecht .sonstiger = none ∧ vorbehaltErforderlich true = some true ∧ vorbehaltErforderlich false = none ∧
-    zustimmungMitVorbehaltZulaessig .mission true false = some false ∧ zustimmungMitVorbehaltZulaessig .mission true true = some true ∧
-    zustimmungMitVorbehaltZulaessig .mission false false = some true ∧ zustimmungMitVorbehaltZulaessig .sonstiger true false = none := by decide
+/-- Art 23j Abs 4: Ob der Vorbehalt gewahrt ist (`some true`) oder fehlt (`some false`), wenn der Beschluss eine Entsendungspflicht bewirken würde;
+    ohne Entsendungspflicht greift Abs 4 nicht (`none`; das ist keine Aussage über die Zulässigkeit der Zustimmung).
+    @key art23j/abs4 -/
+def vorbehaltGewahrt (bewirktEntsendungspflicht mitVorbehalt : Bool) : Option Bool :=
+  if bewirktEntsendungspflicht then some mitVorbehalt else none
+
+/-- Grenzen: Das Einvernehmen zählt nur bei Missionen und Verteidigungspolitik; der Vorbehalt nur bei Entsendungspflicht. -/
+theorem vorbehalt_und_einvernehmen_faelle :
+    einvernehmenGewahrt .mission true = some true ∧ einvernehmenGewahrt .mission false = some false ∧
+    einvernehmenGewahrt .verteidigungspolitik false = some false ∧ einvernehmenGewahrt .sonstiger true = none ∧
+    vorbehaltGewahrt true true = some true ∧ vorbehaltGewahrt true false = some false ∧
+    vorbehaltGewahrt false true = none ∧ vorbehaltGewahrt false false = none ∧
+    vorbehaltErforderlich true = some true ∧ vorbehaltErforderlich false = none := by decide
 
 /-! ### Art 23k: Zuständigkeit im Nationalrat und Bundesrat -/
 
@@ -258,9 +296,9 @@ theorem bundesrat_zustaendigkeit :
     zustaendigBundesrat true true = .ausschuss ∧ zustaendigBundesrat true false = .bundesrat ∧
     zustaendigBundesrat false true = .bundesrat ∧ zustaendigBundesrat false false = .bundesrat := by decide
 
-/-- Die Zustimmung des Mitglieds ist genau dann zulässig, wenn ermächtigt wurde; ohne Beschlüsse nie. -/
+/-- Ohne Ermächtigung ist die Zustimmung gesperrt, mit Ermächtigung sperrt Satz 1 nicht (beide Seiten, fehlende Beschlüsse). -/
 theorem zustimmung_nur_mit_ermaechtigung :
-    zustimmungZulaessig 50 true (some (92, 62, 30)) (some (25, 20, 5)) = true ∧
-    zustimmungZulaessig 50 true none none = false ∧ zustimmungZulaessig 50 false (some (92, 62, 30)) (some (25, 20, 5)) = false := by decide
+    zustimmungGesperrt 50 true (some (92, 62, 30)) (some (25, 20, 5)) = false ∧
+    zustimmungGesperrt 50 true none none = true ∧ zustimmungGesperrt 50 false (some (92, 62, 30)) (some (25, 20, 5)) = true := by decide
 
 end AustrianLawLean.BVG.EUBeschluesse

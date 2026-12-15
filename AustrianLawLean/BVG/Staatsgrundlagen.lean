@@ -13,7 +13,7 @@ mit dem Hauptwohnsitz (Art 6). Das Bundesstaatsprinzip (Art 2) liegt außerhalb 
 wie die des Art 44 Abs 1 (siehe `BVG.Verfassungsgesetz`).
 
 Zitate:
-* **§ 0 B-VG (Gesetzesübersicht):** enthält nur Titel und Fundstellen; das RIS führt dazu keinen Text, daher wird sie nicht zitiert und nicht als Fassung geführt.
+* **§ 0 B-VG (Gesetzesübersicht):** enthält nur Titel und Fundstellen und steht im Modul `BVG.Gesetzeskopf`.
 * **Art. 1 B-VG:**
   * Art 1 Satz 1: „Österreich ist eine demokratische Republik.“
   * Art 1 Satz 2: „Ihr Recht geht vom Volk aus.“
@@ -66,9 +66,11 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Artikel: A
 
 **Annahmen:** (1) Das Naheverhältnis ist eine Ordnungszahl; die Gesamtbetrachtung des Art 6 Abs 3 ist nicht modelliert. (2) Ob eine Person Staatsbürger ist und welche Wohnsitze sie hat, sind Eingaben. (3) Alle Tatbestandsmerkmale, die Wertungen sind (Mittelpunkt der Lebensbeziehungen, außergewöhnliche Verhältnisse, Verkehrsbeschränkung innerhalb des Bundes), tragen keine Voreinstellung; der Aufrufer nennt die Entscheidung.
 
+**Mutationstest:** `bundeshauptstadt_ist_wien` folgt unmittelbar aus der Konstante `bundeshauptstadt`; die Konstante hat keinen gültigen Mutanten und der Satz keinen brechenden.
+
 ## Nicht modelliert
 
-* Die Gesetzesübersicht (§ 0, Titel und Verzeichnis der Fundstellen) enthält keine Rechtsregel und hat im RIS keinen Text.
+* Die Gesetzesübersicht (§ 0, Titel und Verzeichnis der Fundstellen) enthält keine Rechtsregel; siehe `BVG.Gesetzeskopf`.
 * @nicht-modelliert art1/t1: Grundsatzbestimmung (demokratische Republik, Recht geht vom Volk aus) ohne Tatbestand und Rechtsfolge; ihre Wirkung als Schranke bei einer Gesamtänderung der Bundesverfassung steht im Modul `BVG.Gesetzgebung` (Volksabstimmung nach Art 44 Abs 3).
 * @nicht-modelliert art3/abs1: Gebietsbeschreibung (das Bundesgebiet umfasst die Gebiete der Bundesländer) ohne Rechenregel; die Gebiete der Länder liefert nicht das B-VG.
 * @nicht-modelliert art6/abs1: Feststellung einer einheitlichen Staatsbürgerschaft ohne Tatbestand; Erwerb und Verlust stehen im Staatsbürgerschaftsgesetz (Module `StbG.Verleihung` und `StbG.Verlust`).
@@ -121,8 +123,8 @@ def nationalratsBeschluss (grenzbereinigung : Bool) (anwesend ja nein : Nat) : O
   if grenzbereinigung then none
   else some (decide (Verfassungsgesetz.beschlossen anwesend ja nein))
 
-/-- Bei der Bundesgrenze braucht es nur die Zustimmung der Länder, nie ein Gesetz des Bundes oder der Länder (Abs 2), gleich ob
-    Grenzbereinigung. -/
+/-- Bei der Bundesgrenze verlangt Art 3 nur die Zustimmung der betroffenen Länder zum Staatsvertrag und kein Gesetz des Bundes oder der Länder
+    (Abs 2), gleich ob Grenzbereinigung (`false` heißt: Art 3 verlangt es nicht; die Genehmigung des Staatsvertrags selbst richtet sich nach Art 50). -/
 theorem bundesgrenze_nur_zustimmung (b : Bool) :
     verlangt .bundesgrenze b = ⟨true, false, false⟩ := by
   cases b <;> rfl
@@ -190,7 +192,7 @@ theorem einheitlichkeit_faelle :
     @key art5/abs1 -/
 def bundeshauptstadt : Bundesland := .wien
 
-/-- Wien ist die Bundeshauptstadt (Abs 1), und kein anderes Land ist es. -/
+/-- Die Bundeshauptstadt ist Wien (Abs 1). Der Satz folgt unmittelbar aus der Konstante und kann durch keine Mutation gebrochen werden (Mutationstest: Konstante ohne gültigen Mutanten). -/
 theorem bundeshauptstadt_ist_wien (l : Bundesland) : bundeshauptstadt = l ↔ l = .wien := by
   constructor
   · intro h; exact h.symm
