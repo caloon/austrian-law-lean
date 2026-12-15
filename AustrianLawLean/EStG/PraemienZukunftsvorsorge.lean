@@ -169,20 +169,20 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 108d (0 T
 
 **Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Entscheidung abgefragt). Offene Wortlautfragen, vom Modell nicht entschieden:**
 
-* § 108h Abs 1 Z 2 lit b Satz 1 nennt „zwischen dem 31. Dezember 2009 und dem 1. August 2013“; lit a gilt für Abschlüsse „vor dem 1. Jänner 2010“, lit c für Abschlüsse „nach dem 31. Juli 2013“. Werden die Randtage eingeschlossen, treffen am 31. Dezember 2009 lit a und lit b und am 1. August 2013 lit b und lit c zusammen; werden sie ausgeschlossen, bleibt je Tag ein Band (`zwischen_lesarten`).
+* § 108h Abs 1 Z 2 lit b Satz 1 nennt „zwischen dem 31. Dezember 2009 und dem 1. August 2013“; lit a gilt für Abschlüsse „vor dem 1. Jänner 2010“, lit c für Abschlüsse „nach dem 31. Juli 2013“. Werden die Randtage eingeschlossen, treffen am 31. Dezember 2009 lit a und lit b und am 1. August 2013 lit b und lit c zusammen (Ergebnis `mehrdeutig`); werden sie ausgeschlossen, bleibt je Tag ein Band (`zwischen_lesarten`). Die Erklärung nach lit b ersetzt für frühere Verträge das Band der lit a, die Erklärung nach lit d stellt ab `anpassungAb` auf lit c um; das Modell liest „sowie für Vertragsabschlüsse vor dem 1. Jänner 2010, wenn eine Erklärung … abgegeben worden ist“ als Ersetzung, nicht als zusätzliche Anforderung.
 * § 108g Abs 4 Satz 3 verlangt die Anforderung „bis spätestens Ende Februar“, ohne das Jahr zu nennen (`anforderungRechtzeitig` führt es als Parameter).
 * § 108g Abs 5 Satz 1 bis 3 kennt die Rückforderung bei einer Verfügung nach mindestens zehn Jahren (halber Betrag); zur Verfügung vor Ablauf von zehn Jahren sagt § 108g selbst nichts Eigenes zur Höhe, § 108i Abs 1 Satz 1 lässt Verfügungen erst nach Ablauf zu.
-* § 108e Abs 3 Z 2 Satz 2 begrenzt den Investitionszuwachs „höchstens in Höhe der Differenz“; nach Z 2 Satz 1 ist die Differenz schon um die Kosten der Wirtschaftsgüter mit anderer Begünstigung vermindert, der Zusatz ändert daher nichts (`beguenstigter_zuwachs_ist_differenz`).
+* § 108e Abs 3 Z 2 Satz 2 begrenzt den Investitionszuwachs „höchstens in Höhe der Differenz“; nach Z 2 Satz 1 ist die Differenz schon um die Kosten der Wirtschaftsgüter mit anderer Begünstigung vermindert, der Zusatz ändert daher nichts (`differenz_hoechstens_zuwachs`).
 
 ## Befunde
 
 * Der Anspruch auf die Hochwasser-Sonderprämie ist `offen`, solange der Zusammenhang mit den Hochwasserschäden offen ist, und `nein` für den einzelnen Gesellschafter einer Mitunternehmer-Gesellschaft, auch bei offenem Zusammenhang (`sonderpraemie_berechtigt_beispiele`). Die Sätze betragen 5 % bzw. 3 % (Gebäude) und 10 % bzw. 5 % (sonstige Wirtschaftsgüter) (`sonderpraemie_beispiele`).
 * Bei Kraftwagen genügen genau 80 % gewerbliche Personenbeförderung, 79 % schließen aus; eine offene Auslandsüberlassung wird von einem feststehenden Ausschluss geschlagen (`praemienbeguenstigt_beispiele`).
-* Die Lehrlingsausbildungsprämie steht für ein Lehrverhältnis, das am 27. Juni 2008 begann, noch zu, für eines vom 28. Juni 2008 nicht; die Veranlagung 2012 ist die letzte (`lehrlingspraemie_beispiele`). Eine Verordnung kann die Prämie nur auf höchstens 2 000 Euro anheben (`praemienhoehe_grenzen`); die Art des Lehrlings ändert nichts (`praemie_art_unerheblich`).
+* Die Lehrlingsausbildungsprämie steht für ein Lehrverhältnis, das am 27. Juni 2008 begann, noch zu, für eines vom 28. Juni 2008 nicht; die Veranlagung 2012 ist die letzte (`lehrlingspraemie_beispiele`). Eine Verordnung kann die Prämie nur auf höchstens 2 000 Euro anheben (`praemienhoehe_grenzen`).
 * Die Erstattung der Zukunftsvorsorge hängt an einem Pauschalsatz (2,75 % zuzüglich des Satzes nach § 108 Abs 1) und an der Höchstleistung von 1,53 % des Sechsunddreißigfachen der monatlichen Höchstbeitragsgrundlage; darüber hinausgehende Beiträge erhöhen die Erstattung nicht (`erstattung_beispiele`). Die Verzichtserklärung bis zur Alterspension (Z 3) ist erst ab 50 Jahren möglich (`zukunftsvorsorge_beispiele`). Die Abfuhrfrist des Rechtsträgers endet am 15. des zweitfolgenden Monats, über den Jahreswechsel hinweg richtig (`rueckforderung_beispiele`).
 * Eine Verfügung ist am zehnten Jahrestag der ersten Einzahlung erstmals verlangbar (`verfuegung_beispiele`); nur die Auszahlung (Z 1) löst die Rechtsfolgen des § 108g Abs 5 aus.
 
-**Annahmen:** Prozent- und Bruchteilsrechnungen sind auf ganze Cent abgerundet, weil der Text die Rundung nicht regelt. Der Durchschnitt der Anschaffungs- oder Herstellungskosten (§ 108e Abs 3) ist die auf ganze Cent abgerundete Summe geteilt durch drei. „Bis zur Rechtskraft“, „bis spätestens Ende Februar“ und „bis zum 31. Dezember 2005“ schließen den genannten Tag ein. Die Zehnjahresfrist (§ 108i) und die Zweimonatsfrist (§ 108h) sind kalendarisch vom Ausgangstag gerechnet (`Datum.plusJahre`, `Datum.plusMonate`). Das Alter bei der Antragstellung und am 31. Dezember des Vorjahres ist in vollendeten Jahren angegeben. Der Prozentsatz nach § 108 Abs 1, die Höchstbeitragsgrundlage und der Verordnungsbetrag für Mangelberufe sind Parameter; die Verordnung nach § 108f Abs 2 Satz 4 ist nicht abgefragt. Der Jahresdurchschnitt der Aktienquote ist als Durchschnitt der Tageswerte gelesen. Die Rechtsformen nach § 108h Abs 1 Z 1 lit a und b sind nicht geprüft.
+**Annahmen:** Der Antrag nach § 108g Abs 1 Satz 1 und Abs 3 ist nicht als Voraussetzung geprüft. Die Jahre 2002 bis 2004 des § 108e Abs 3 sind Kalenderjahre; Wirtschaftsjahre werden nicht einzeln geprüft. Prozent- und Bruchteilsrechnungen sind auf ganze Cent abgerundet, weil der Text die Rundung nicht regelt. Der Durchschnitt der Anschaffungs- oder Herstellungskosten (§ 108e Abs 3) ist die auf ganze Cent abgerundete Summe geteilt durch drei. „Bis zur Rechtskraft“, „bis spätestens Ende Februar“ und „bis zum 31. Dezember 2005“ schließen den genannten Tag ein. Die Zehnjahresfrist (§ 108i) und die Zweimonatsfrist (§ 108h) sind kalendarisch vom Ausgangstag gerechnet (`Datum.plusJahre`, `Datum.plusMonate`). Das Alter bei der Antragstellung und am 31. Dezember des Vorjahres ist in vollendeten Jahren angegeben. Der Prozentsatz nach § 108 Abs 1, die Höchstbeitragsgrundlage und der Verordnungsbetrag für Mangelberufe sind Parameter; die Verordnung nach § 108f Abs 2 Satz 4 ist nicht abgefragt. Der Jahresdurchschnitt der Aktienquote ist als Durchschnitt der Tageswerte gelesen. Die Rechtsformen nach § 108h Abs 1 Z 1 lit a und b sind nicht geprüft.
 
 ## Nicht modelliert
 
@@ -222,7 +222,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 108d (0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.EStG.BefristeteSonderpraemienKatastrophenbedingte
+namespace AustrianLawLean.EStG.PraemienZukunftsvorsorge
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -250,14 +250,15 @@ inductive Verbuchung where
 def verbuchung (bescheidNachBao201 : Bool) : Verbuchung :=
   if bescheidNachBao201 then .bescheidBao201 else .gutschriftAbgabenkonto
 
-/-- Die Gutschrift wirkt auf den Tag der Einreichung des Verzeichnisses zurück.
+/-- Die Gutschrift wirkt auf den Tag der Einreichung des Verzeichnisses zurück: Sie gilt an einem Tag, wenn
+    dieser nicht vor dem Einreichungstag liegt (der Einreichungstag selbst zählt).
     @key p108d/abs4/satz2, p108e/abs5/satz2, p108f/abs4/satz3 -/
-def gutschriftWirktAuf (einreichungVerzeichnis : Datum) : Datum := einreichungVerzeichnis
+def gutschriftWirktAm (einreichungVerzeichnis tag : Datum) : Bool := Datum.le einreichungVerzeichnis tag
 
 theorem verbuchung_beispiele :
     verbuchung false = .gutschriftAbgabenkonto ∧ verbuchung true = .bescheidBao201 ∧
-    gutschriftWirktAuf ⟨2006, 3, 15⟩ = ⟨2006, 3, 15⟩ ∧
-    gutschriftWirktAuf ⟨2006, 3, 15⟩ ≠ ⟨2006, 3, 16⟩ := by
+    gutschriftWirktAm ⟨2006, 3, 15⟩ ⟨2006, 3, 15⟩ = true ∧ gutschriftWirktAm ⟨2006, 3, 15⟩ ⟨2006, 3, 16⟩ = true ∧
+    gutschriftWirktAm ⟨2006, 3, 15⟩ ⟨2006, 3, 14⟩ = false := by
   decide
 
 theorem beilage_nachreichbar_grenzen :
@@ -445,20 +446,21 @@ def durchschnittDreiJahre (a b c : Nat) : Nat := (a + b + c) / 3
     @key p108e/abs3/z1/satz1 -/
 def ahkMehrjaehrig (teilbetraege : List Nat) : Nat := teilbetraege.foldl (· + ·) 0
 
-/-- § 108e Abs 3 Satz 1 und Z 2: Der Investitionszuwachs eines der Kalenderjahre 2002, 2003 und 2004 ist
-    die Differenz zwischen den Anschaffungs- oder Herstellungskosten (Summe aller Kosten der
-    prämienbegünstigten Wirtschaftsgüter, Z 2 Satz 1: abzüglich der Kosten der Wirtschaftsgüter, für die
-    die Begünstigung nach § 10c Abs 2 oder § 108d Abs 2 Z 2 geltend gemacht wurde) und dem Durchschnitt der
-    letzten drei Wirtschaftsjahre. Eine negative Differenz ist kein Zuwachs (0).
-    @key p108e/abs3/satz1, p108e/abs3/satz2, p108e/abs3/z2/satz1 -/
+/-- § 108e Abs 3 Satz 1 und Z 2: Die Differenz zwischen den Anschaffungs- oder Herstellungskosten (Summe aller
+    Kosten der prämienbegünstigten Wirtschaftsgüter, Z 2 Satz 1: abzüglich der Kosten der Wirtschaftsgüter, für die
+    die Begünstigung nach § 10c Abs 2 oder § 108d Abs 2 Z 2 geltend gemacht wurde) und dem Durchschnitt der letzten
+    drei Wirtschaftsjahre. Eine negative Differenz ist kein Zuwachs (0).
+    @key p108e/abs3/z2/satz1 -/
 def differenz (ahkSumme ahkMitAnderemAnspruch durchschnitt : Nat) : Nat :=
   (ahkSumme - ahkMitAnderemAnspruch) - durchschnitt
 
-/-- § 108e Abs 3 Z 2 Satz 2: Der Investitionszuwachs ist „höchstens in Höhe der Differenz“ prämienbegünstigt.
-    Der Zuwachs ohne den Abzug der Z 2 Satz 1 kann größer sein; begünstigt ist das Kleinere von beiden.
-    @key p108e/abs3/z2/satz2 -/
-def beguenstigterZuwachs (ahkSumme ahkMitAnderemAnspruch durchschnitt : Nat) : Nat :=
-  min (ahkSumme - durchschnitt) (differenz ahkSumme ahkMitAnderemAnspruch durchschnitt)
+/-- § 108e Abs 3 Satz 1, Satz 2 und Z 2 Satz 2: Der Investitionszuwachs der Kalenderjahre 2002, 2003 und 2004 ist
+    die Differenz; er ist „höchstens in Höhe der Differenz“ prämienbegünstigt (Z 2 Satz 2, durch dieselbe Rechnung
+    erfasst: `differenz_hoechstens_zuwachs` zeigt, dass die Differenz nie über dem Zuwachs ohne den Abzug liegt).
+    Für andere Kalenderjahre nennt Abs 3 keinen Investitionszuwachs (`none`).
+    @key p108e/abs3/satz1, p108e/abs3/satz2, p108e/abs3/z2/satz2 -/
+def investitionszuwachs (jahr ahkSumme ahkMitAnderemAnspruch durchschnitt : Nat) : Option Nat :=
+  if 2002 ≤ jahr && jahr ≤ 2004 then some (differenz ahkSumme ahkMitAnderemAnspruch durchschnitt) else none
 
 /-- Die Investitionszuwachsprämie: 10 % der Bemessungsgrundlage, auf ganze Cent abgerundet.
     @key p108e/abs1/satz1 -/
@@ -516,18 +518,17 @@ theorem investitionszuwachs_beispiele :
     ahkMehrjaehrig [100, 250, 50] = 400 ∧ ahkMehrjaehrig [] = 0 ∧
     differenz 1000 200 300 = 500 ∧ differenz 1000 0 300 = 700 ∧ differenz 300 0 300 = 0 ∧ differenz 200 0 300 = 0 ∧
     differenz 300 400 0 = 0 ∧
-    beguenstigterZuwachs 1000 200 300 = 500 ∧ beguenstigterZuwachs 1000 0 300 = 700 ∧
-    beguenstigterZuwachs 1000 200 1200 = 0 ∧
+    investitionszuwachs 2002 1000 200 300 = some 500 ∧ investitionszuwachs 2004 1000 0 300 = some 700 ∧
+    investitionszuwachs 2003 1000 200 1200 = some 0 ∧ investitionszuwachs 2001 1000 200 300 = none ∧
+    investitionszuwachs 2005 1000 200 300 = none ∧
     investitionszuwachspraemieCent 5000 = 500 ∧ investitionszuwachspraemieCent 9 = 0 ∧
     investitionszuwachspraemieCent 10 = 1 ∧
     praemienanpassungCent 500 450 = -50 ∧ praemienanpassungCent 500 560 = 60 ∧ praemienanpassungCent 500 500 = 0 := by
   decide
 
-/-- Der Abzug nach Z 2 Satz 1 ist in der Differenz schon enthalten; der Zusatz „höchstens in Höhe der
-    Differenz“ (Z 2 Satz 2) ändert das Ergebnis nicht: der begünstigte Zuwachs ist die Differenz. -/
-theorem beguenstigter_zuwachs_ist_differenz (s a d : Nat) :
-    beguenstigterZuwachs s a d = differenz s a d := by
-  unfold beguenstigterZuwachs differenz
+/-- Der Abzug nach Z 2 Satz 1 senkt die Differenz: Sie liegt nie über dem Zuwachs ohne den Abzug. -/
+theorem differenz_hoechstens_zuwachs (s a d : Nat) : differenz s a d ≤ s - d := by
+  unfold differenz
   omega
 
 theorem beilage_beispiele :
@@ -540,13 +541,6 @@ theorem beilage_beispiele :
   decide
 
 /-! ## § 108f: Lehrlingsausbildungsprämie -/
-
-/-- Art des Lehrlings: nach dem Berufsausbildungsgesetz oder, sinngemäß, nach dem land- und
-    forstwirtschaftlichen Berufsausbildungsgesetz bzw. dem Land- und Forstarbeiter-Dienstrechtsgesetz. -/
-inductive Lehrlingsart where
-  | berufsausbildungsgesetz
-  | landUndForstwirtschaft
-  deriving DecidableEq, Repr
 
 /-- Gründe, aus denen keine Lehrlingsausbildungsprämie zusteht. -/
 inductive KeinAnspruch where
@@ -598,10 +592,9 @@ structure Jahr where
 /-- § 108f Abs 1 bis 5: Prüfung des Anspruchs auf die Lehrlingsausbildungsprämie. Das Lehrverhältnis muss vor
     dem 28. Juni 2008 begonnen haben (Beginn am 27. Juni 2008 genügt, am 28. Juni 2008 nicht), und die Prämie
     ist letztmalig für das Jahr 2012 anwendbar. Für Lehrlinge nach dem land- und forstwirtschaftlichen
-    Berufsausbildungsgesetz gelten die Bestimmungen sinngemäß, die Art ändert das Ergebnis nicht
-    (`praemie_art_unerheblich`).
+    Berufsausbildungsgesetz gelten die Bestimmungen sinngemäß: dieselbe Prüfung, ohne eigenen Parameter.
     @key p108f/abs1, p108f/abs2/satz2, p108f/abs2/satz3, p108f/abs3/satz1, p108f/abs3/satz2, p108f/abs5 -/
-def lehrlingspraemie (_art : Lehrlingsart) (j : Jahr) (mangelberuf : Bool) (verordnungCent : Option Nat) :
+def lehrlingspraemie (j : Jahr) (mangelberuf : Bool) (verordnungCent : Option Nat) :
     Lehrlingspraemie :=
   if !j.aufwendungenAbziehbar then .keine .aufwendungenNichtAbziehbar
   else if !j.lehrverhaeltnisAufrecht then .keine .keinLehrverhaeltnis
@@ -624,27 +617,27 @@ def beispielJahr : Jahr :=
     lehrverhaeltnisBeginn := ⟨2008, 6, 27⟩, veranlagungsjahr := 2012 }
 
 theorem lehrlingspraemie_beispiele :
-    lehrlingspraemie .berufsausbildungsgesetz beispielJahr false none = .betrag 100000 ∧
-    lehrlingspraemie .berufsausbildungsgesetz beispielJahr true none = .betrag 100000 ∧
-    lehrlingspraemie .berufsausbildungsgesetz beispielJahr true (some 150000) = .betrag 150000 ∧
-    lehrlingspraemie .berufsausbildungsgesetz beispielJahr false (some 150000) = .betrag 100000 ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with aufwendungenAbziehbar := false } false none =
+    lehrlingspraemie beispielJahr false none = .betrag 100000 ∧
+    lehrlingspraemie beispielJahr true none = .betrag 100000 ∧
+    lehrlingspraemie beispielJahr true (some 150000) = .betrag 150000 ∧
+    lehrlingspraemie beispielJahr false (some 150000) = .betrag 100000 ∧
+    lehrlingspraemie { beispielJahr with aufwendungenAbziehbar := false } false none =
       .keine .aufwendungenNichtAbziehbar ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with lehrverhaeltnisAufrecht := false } false none =
+    lehrlingspraemie { beispielJahr with lehrverhaeltnisAufrecht := false } false none =
       .keine .keinLehrverhaeltnis ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with definitivNachProbezeit := false } false none =
+    lehrlingspraemie { beispielJahr with definitivNachProbezeit := false } false none =
       .keine .nichtDefinitiv ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with imJahrSchonInAnspruch := true } false none =
+    lehrlingspraemie { beispielJahr with imJahrSchonInAnspruch := true } false none =
       .keine .bereitsInAnspruchGenommen ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with lehrlingsfreibetragGeltendGemacht := true } false none =
+    lehrlingspraemie { beispielJahr with lehrlingsfreibetragGeltendGemacht := true } false none =
       .keine .lehrlingsfreibetrag ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with lehrverhaeltnisBeginn := ⟨2008, 6, 28⟩ } false none =
+    lehrlingspraemie { beispielJahr with lehrverhaeltnisBeginn := ⟨2008, 6, 28⟩ } false none =
       .keine .lehrverhaeltnisNachStichtag ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with lehrverhaeltnisBeginn := ⟨2008, 7, 1⟩ } false none =
+    lehrlingspraemie { beispielJahr with lehrverhaeltnisBeginn := ⟨2008, 7, 1⟩ } false none =
       .keine .lehrverhaeltnisNachStichtag ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with veranlagungsjahr := 2013 } false none =
+    lehrlingspraemie { beispielJahr with veranlagungsjahr := 2013 } false none =
       .keine .nachLetztmaligerVeranlagung ∧
-    lehrlingspraemie .berufsausbildungsgesetz { beispielJahr with veranlagungsjahr := 2011 } false none =
+    lehrlingspraemie { beispielJahr with veranlagungsjahr := 2011 } false none =
       .betrag 100000 := by
   decide
 
@@ -653,11 +646,6 @@ theorem praemienhoehe_grenzen :
     praemienhoeheCent true (some 99999) = 100000 ∧ praemienhoeheCent true (some 100000) = 100000 ∧
     praemienhoeheCent true none = 100000 ∧ praemienhoeheCent false (some 200000) = 100000 := by
   decide
-
-/-- Die Art des Lehrlings (Berufsausbildungsgesetz oder land- und forstwirtschaftliche Ausbildung) ändert
-    das Ergebnis nicht: die Bestimmungen gelten sinngemäß. -/
-theorem praemie_art_unerheblich (j : Jahr) (m : Bool) (v : Option Nat) :
-    lehrlingspraemie .berufsausbildungsgesetz j m v = lehrlingspraemie .landUndForstwirtschaft j m v := rfl
 
 theorem geltendmachung_grenzen :
     geltendmachungZulaessig ⟨2010, 12, 31⟩ ⟨2011, 1, 1⟩ ⟨2012, 6, 1⟩ = true ∧
@@ -870,17 +858,6 @@ def litCGilt (abschluss : Datum) : Bool := Datum.lt ⟨2013, 7, 31⟩ abschluss
 def bandLitC (alterEndeVorjahr : Nat) : Quotenband :=
   if alterEndeVorjahr < 50 then ⟨15, some 60⟩ else ⟨5, some 50⟩
 
-/-- Die nach § 108h Abs 1 Z 2 anwendbaren Bänder (lit a, b, c und, nach Erklärung bis zum Ablauf der
-    Laufzeit, lit d: „nach lit. c“). Mehr als ein Band bedeutet: der Wortlaut lässt sich auf den Vertrag
-    mehrfach anwenden. Die Veranlagung muss dann jedes der Bänder einhalten (Lesart), oder die Abgrenzung
-    ist offen.
-    @key p108h/abs1/z2/satz1, p108h/abs1/z2/litd/satz1 -/
-def anwendbareBaender (z : Zwischen) (abschluss : Datum) (erklaerungLitB erklaerungLitD : Bool)
-    (alterEndeVorjahr : Nat) : List Quotenband :=
-  (if litAGilt abschluss then [bandLitA] else []) ++
-  (if litBGilt z abschluss erklaerungLitB then [bandLitB alterEndeVorjahr] else []) ++
-  (if litCGilt abschluss || erklaerungLitD then [bandLitC alterEndeVorjahr] else [])
-
 /-- § 108h Abs 1 Z 2 Schlussteil Satz 1: Aktienquote = Tageswert der Aktien im Verhältnis zum Tageswert der
     gesamten Veranlagungen, mit dem Band verglichen (ganzzahlig, ohne Rundung; bei einer Veranlagung von 0
     gibt es keine Quote).
@@ -910,6 +887,45 @@ def aufstockungRechtzeitig (geschaeftsjahrEnde aufstockung : Datum) : Bool :=
     @key p108h/abs1/z2/litd/satz3 -/
 def anpassungAb (endeMindestlaufzeit erklaerung : Datum) : Datum :=
   if Datum.lt endeMindestlaufzeit erklaerung then erklaerung else endeMindestlaufzeit
+
+/-- Ergebnis der Bestimmung des anwendbaren Bandes nach § 108h Abs 1 Z 2. -/
+inductive Anforderung where
+  /-- Genau ein Band gilt. -/
+  | band (b : Quotenband)
+  /-- Der Wortlaut lässt mehrere Bänder zu (die Randtage von lit a, lit b und lit c bei der Lesart
+      „einschließlich“); das Modell entscheidet nicht. -/
+  | mehrdeutig
+  /-- Keines der Bänder erfasst den Fall. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- Das nach § 108h Abs 1 Z 2 anwendbare Band am Prüftag `tag`. Die Erklärung nach lit b ersetzt für
+    Verträge vor dem 1. Jänner 2010 das Band der lit a durch das Lebenszyklusmodell (lit b Satz 1: „sowie für
+    Vertragsabschlüsse vor dem 1. Jänner 2010, wenn eine Erklärung … abgegeben worden ist“). Die Erklärung nach
+    lit d (`erklaerungLitD`: Tag der Abgabe) stellt den Vertrag auf lit c um, ab dem Ende der Mindestlaufzeit,
+    bei späterer Erklärung ab deren Abgabe (lit d Satz 3, `anpassungAb`); vorher gilt das bisherige Band.
+    Führt der Wortlaut zu mehreren Bändern, ist das Ergebnis `mehrdeutig`.
+    @key p108h/abs1/z2/satz1, p108h/abs1/z2/litd/satz1 -/
+def geltendesBand (z : Zwischen) (abschluss : Datum) (erklaerungLitB : Bool) (erklaerungLitD : Option Datum)
+    (endeMindestlaufzeit tag : Datum) (alterEndeVorjahr : Nat) : Anforderung :=
+  match erklaerungLitD with
+  | some e =>
+    if Datum.le (anpassungAb endeMindestlaufzeit e) tag then .band (bandLitC alterEndeVorjahr)
+    else
+      -- vor der Anpassung gilt noch das bisherige Band
+      match (if litAGilt abschluss && !erklaerungLitB then [bandLitA] else []) ++
+          (if litBGilt z abschluss erklaerungLitB then [bandLitB alterEndeVorjahr] else []) ++
+          (if litCGilt abschluss then [bandLitC alterEndeVorjahr] else []) with
+      | [b] => .band b
+      | [] => .keine
+      | _ => .mehrdeutig
+  | none =>
+    match (if litAGilt abschluss && !erklaerungLitB then [bandLitA] else []) ++
+        (if litBGilt z abschluss erklaerungLitB then [bandLitB alterEndeVorjahr] else []) ++
+        (if litCGilt abschluss then [bandLitC alterEndeVorjahr] else []) with
+    | [b] => .band b
+    | [] => .keine
+    | _ => .mehrdeutig
 
 /-- Die Art der Veranlagungslinie nach Z 2: lit a und b oder lit c und d (für die Mindestanteile der Z 3
     Satz 3). -/
@@ -991,10 +1007,13 @@ def informationVollstaendigVersicherung (abschluss : Datum) (i : Information) : 
       i.rechnungsgrundlagen)
   else none
 
-/-- § 108h Abs 4: Für Betriebliche Vorsorgekassen gelten Abs 3 Z 1 bis 5 sinngemäß (Z 6 nicht).
+/-- § 108h Abs 4: Für Betriebliche Vorsorgekassen gelten Abs 3 Z 1 bis 5 sinngemäß (Z 6 nicht). Abs 3 gilt
+    für Vertragsabschlüsse nach dem 31. Juli 2013; für frühere Abschlüsse nennt der Text keine Pflicht (`none`).
     @key p108h/abs4 -/
-def informationVollstaendigVorsorgekasse (i : Information) : Bool :=
-  i.kosten && i.sonstigeKosten && i.veranlagterBetrag && i.gesetzlicheVorgaben && i.strategie
+def informationVollstaendigVorsorgekasse (abschluss : Datum) (i : Information) : Option Bool :=
+  if litCGilt abschluss then
+    some (i.kosten && i.sonstigeKosten && i.veranlagterBetrag && i.gesetzlicheVorgaben && i.strategie)
+  else none
 
 def beispielInformation : Information :=
   { kosten := true, sonstigeKosten := true, veranlagterBetrag := true, gesetzlicheVorgaben := true,
@@ -1014,22 +1033,28 @@ theorem baender_beispiele :
     litBGilt .ausschliesslich ⟨2009, 12, 31⟩ true = true ∧ litBGilt .ausschliesslich ⟨2009, 12, 31⟩ false = false := by
   decide
 
-/-- Die Lesart von „zwischen dem 31. Dezember 2009 und dem 1. August 2013“ ändert das Ergebnis an den
-    beiden Randtagen: Einschließlich gelesen, erfassen am 31. Dezember 2009 lit a und lit b und am
-    1. August 2013 lit b und lit c zugleich; ausschließlich gelesen bleibt an jedem Tag genau ein Band
-    (ohne Erklärungen). -/
+/-- Die Lesart von „zwischen dem 31. Dezember 2009 und dem 1. August 2013“ ändert das Ergebnis an den beiden
+    Randtagen: Einschließlich gelesen, erfassen am 31. Dezember 2009 lit a und lit b und am 1. August 2013 lit b
+    und lit c zugleich (`mehrdeutig`); ausschließlich gelesen bleibt an jedem Tag genau ein Band. Die Erklärung
+    nach lit b ersetzt das Band der lit a (Lebenszyklus statt 30 %), die Erklärung nach lit d stellt ab
+    `anpassungAb` auf lit c um. -/
 theorem zwischen_lesarten :
-    (anwendbareBaender .einschliesslich ⟨2009, 12, 31⟩ false false 40).length = 2 ∧
-    (anwendbareBaender .einschliesslich ⟨2013, 8, 1⟩ false false 40).length = 2 ∧
-    (anwendbareBaender .ausschliesslich ⟨2009, 12, 31⟩ false false 40).length = 1 ∧
-    (anwendbareBaender .ausschliesslich ⟨2013, 8, 1⟩ false false 40).length = 1 ∧
-    (anwendbareBaender .ausschliesslich ⟨2013, 7, 31⟩ false false 40).length = 1 ∧
-    (anwendbareBaender .ausschliesslich ⟨2011, 6, 1⟩ false false 40) = [⟨30, none⟩] ∧
-    (anwendbareBaender .ausschliesslich ⟨2015, 6, 1⟩ false false 52) = [⟨5, some 50⟩] ∧
-    (anwendbareBaender .ausschliesslich ⟨2009, 6, 1⟩ false false 40) = [⟨30, none⟩] ∧
-    (anwendbareBaender .ausschliesslich ⟨2009, 6, 1⟩ true false 56) = [⟨30, none⟩, ⟨15, none⟩] ∧
-    (anwendbareBaender .ausschliesslich ⟨2009, 6, 1⟩ false true 40) = [⟨30, none⟩, ⟨15, some 60⟩] ∧
-    (anwendbareBaender .ausschliesslich ⟨2011, 6, 1⟩ false true 40) = [⟨30, none⟩, ⟨15, some 60⟩] := by
+    geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .mehrdeutig ∧
+    geltendesBand .einschliesslich ⟨2013, 8, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2014, 1, 1⟩ 40 = .mehrdeutig ∧
+    geltendesBand .ausschliesslich ⟨2009, 12, 31⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2013, 8, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2014, 1, 1⟩ 40 = .band ⟨15, some 60⟩ ∧
+    geltendesBand .ausschliesslich ⟨2013, 7, 31⟩ false none ⟨2025, 1, 1⟩ ⟨2014, 1, 1⟩ 40 = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2011, 6, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2012, 1, 1⟩ 52 = .band ⟨25, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2015, 6, 1⟩ false none ⟨2025, 1, 1⟩ ⟨2016, 1, 1⟩ 52 = .band ⟨5, some 50⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 = .band ⟨15, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2019, 12, 31⟩ 40 = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ 40 = .band ⟨15, some 60⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 4⟩ 40 = .band ⟨30, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 5⟩ 40 = .band ⟨15, some 60⟩ ∧
+    geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .mehrdeutig ∧
+    geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 =
+      geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 := by
   decide
 
 theorem quote_beispiele :
@@ -1074,18 +1099,23 @@ theorem information_beispiele :
     informationVollstaendigVersicherung ⟨2014, 1, 1⟩ { beispielInformation with gesetzlicheVorgaben := false } = some false ∧
     informationVollstaendigVersicherung ⟨2014, 1, 1⟩ { beispielInformation with strategie := false } = some false ∧
     informationVollstaendigVersicherung ⟨2014, 1, 1⟩ { beispielInformation with rechnungsgrundlagen := false } = some false ∧
-    informationVollstaendigVorsorgekasse beispielInformation = true ∧
-    informationVollstaendigVorsorgekasse { beispielInformation with kosten := false } = false ∧
-    informationVollstaendigVorsorgekasse { beispielInformation with sonstigeKosten := false } = false ∧
-    informationVollstaendigVorsorgekasse { beispielInformation with veranlagterBetrag := false } = false ∧
-    informationVollstaendigVorsorgekasse { beispielInformation with gesetzlicheVorgaben := false } = false ∧
-    informationVollstaendigVorsorgekasse { beispielInformation with strategie := false } = false := by
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ beispielInformation = some true ∧
+    informationVollstaendigVorsorgekasse ⟨2013, 7, 31⟩ { beispielInformation with kosten := false } = none ∧
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ { beispielInformation with kosten := false } = some false ∧
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ { beispielInformation with sonstigeKosten := false } = some false ∧
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ { beispielInformation with veranlagterBetrag := false } = some false ∧
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ { beispielInformation with gesetzlicheVorgaben := false } = some false ∧
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ { beispielInformation with strategie := false } = some false := by
   decide
 
-/-- Für Betriebliche Vorsorgekassen ist Abs 3 Z 6 (Rechnungsgrundlagen einer Rente) ohne Bedeutung. -/
-theorem vorsorgekasse_ohne_z6 (i : Information) (b : Bool) :
-    informationVollstaendigVorsorgekasse { i with rechnungsgrundlagen := b } =
-      informationVollstaendigVorsorgekasse i := rfl
+/-- Abs 3 Z 6 (Rechnungsgrundlagen einer Rente) verlangt nur das Versicherungsunternehmen: Fehlt allein sie,
+    ist die Information bei der Versicherung unvollständig, bei der Vorsorgekasse vollständig. -/
+theorem z6_nur_versicherung :
+    informationVollstaendigVersicherung ⟨2014, 1, 1⟩ { beispielInformation with rechnungsgrundlagen := false } =
+      some false ∧
+    informationVollstaendigVorsorgekasse ⟨2014, 1, 1⟩ { beispielInformation with rechnungsgrundlagen := false } =
+      some true := by
+  decide
 
 /-! ## § 108i: Verfügung des Steuerpflichtigen über Ansprüche -/
 
@@ -1122,11 +1152,12 @@ def verfuegungVerlangbar (ersteEinzahlung verlangen : Datum) : Bool :=
   Datum.le (Datum.plusJahre ersteEinzahlung 10) verlangen
 
 /-- § 108i Abs 1 Z 1 Satz 2: Bei der Auszahlung treten die Rechtsfolgen des § 108g Abs 5 ein; bei
-    Übertragung und Überweisung nennt § 108i diese Rechtsfolge nicht.
+    Übertragung und Überweisung sagt § 108i dazu nichts (`none`; für Einmalprämien vgl. § 108g Abs 1
+    Schlussteil Satz 3).
     @key p108i/abs1/z1/satz1, p108i/abs1/z1/satz2, p108i/abs1/z2 -/
-def rechtsfolgeNach108gAbs5 : Verfuegung → Bool
-  | .auszahlung => true
-  | _ => false
+def rechtsfolgeNach108gAbs5 : Verfuegung → Option Bool
+  | .auszahlung => some true
+  | _ => none
 
 /-- § 108i Abs 1 Z 3 lit a: Bei der Einmalprämie für eine Pensionszusatzversicherung kann abweichend von
     § 108b Abs 1 Z 2 vorgesehen werden, dass die Zusatzpension frühestens mit Vollendung des 40.
@@ -1134,24 +1165,44 @@ def rechtsfolgeNach108gAbs5 : Verfuegung → Bool
     @key p108i/abs1/z3/satz1, p108i/abs1/z3/lita -/
 def zusatzpensionAbweichendMoeglich (alterBeiAuszahlungsbeginn : Nat) : Bool := 40 ≤ alterBeiAuszahlungsbeginn
 
-/-- § 108i Abs 1 Z 3 lit b bis e: Voraussetzungen des jeweiligen Überweisungsziels. Lit b: unwiderruflicher
-    Auszahlungsplan gemäß § 174 Abs 2 Z 2 InvFG 2011; lit c und d: Anwartschaftsberechtigter ist schon
-    Berechtigter; lit e: Rückkauf und Kapitalabfindung ausgeschlossen und Leistung an Pflegegeld geknüpft.
+/-- Eine Überweisung nach § 108i Abs 1 Z 3 mit den Merkmalen des jeweiligen Ziels. Alle Tatsachen sind
+    Pflichtfelder. -/
+structure Ueberweisung where
+  ziel : Ueberweisungsziel
+  /-- Der Steuerpflichtige hat den Vertrag nachweislich abgeschlossen (lit a und e). -/
+  nachweislichAbgeschlossen : Bool
+  /-- Es handelt sich um eine Einmalprämie (lit a und e). -/
+  einmalpraemie : Bool
+  /-- Unwiderruflicher Auszahlungsplan gemäß § 174 Abs 2 Z 2 InvFG 2011 (lit b). -/
+  auszahlungsplanUnwiderruflich : Bool
+  /-- Der Anwartschaftsberechtigte ist schon Berechtigter (lit c und d). -/
+  schonBerechtigter : Bool
+  /-- Rückkauf und Kapitalabfindung sind ausgeschlossen (lit e). -/
+  rueckkaufAusgeschlossen : Bool
+  /-- Die Leistung ist an einen Anspruch auf Pflegegeld nach dem Bundespflegegeldgesetz geknüpft (lit e). -/
+  anPflegegeldGeknuepft : Bool
+
+/-- § 108i Abs 1 Z 3 lit a bis e: Voraussetzungen des jeweiligen Überweisungsziels. Lit a: Einmalprämie für
+    eine nachweislich abgeschlossene Pensionszusatzversicherung; lit b: unwiderruflicher Auszahlungsplan;
+    lit c und d: Anwartschaftsberechtigter ist schon Berechtigter; lit e: Einmalprämie für eine nachweislich
+    abgeschlossene Pflegeversicherung, Rückkauf und Kapitalabfindung ausgeschlossen und Leistung an Pflegegeld
+    geknüpft.
     @key p108i/abs1/z3/litb, p108i/abs1/z3/litc, p108i/abs1/z3/litd, p108i/abs1/z3/lite -/
-def ueberweisungszielErfuellt (ziel : Ueberweisungsziel) (auszahlungsplanUnwiderruflich schonBerechtigter
-    rueckkaufAusgeschlossen anPflegegeldGeknuepft : Bool) : Bool :=
-  match ziel with
-  | .pensionszusatzversicherung => true
-  | .pensionsinvestmentfonds => auszahlungsplanUnwiderruflich
-  | .pensionskasse => schonBerechtigter
-  | .betrieblicheKollektivversicherung => schonBerechtigter
-  | .pflegeversicherung => rueckkaufAusgeschlossen && anPflegegeldGeknuepft
+def ueberweisungszielErfuellt (u : Ueberweisung) : Bool :=
+  match u.ziel with
+  | .pensionszusatzversicherung => u.nachweislichAbgeschlossen && u.einmalpraemie
+  | .pensionsinvestmentfonds => u.auszahlungsplanUnwiderruflich
+  | .pensionskasse => u.schonBerechtigter
+  | .betrieblicheKollektivversicherung => u.schonBerechtigter
+  | .pflegeversicherung =>
+    u.nachweislichAbgeschlossen && u.einmalpraemie && u.rueckkaufAusgeschlossen && u.anPflegegeldGeknuepft
 
 /-- § 108i Abs 2 Satz 2: Abweichend von § 23g Abs 2 InvFG 1993 sind Übertragungen von Veranlagungen in
     Pensionsinvestmentsfondsanteile, die die Voraussetzungen des § 108h Abs 1 nicht erfüllen, in
-    Zukunftsvorsorgeeinrichtungen bis zum 31. Dezember 2005 zulässig (der 31. Dezember 2005 eingeschlossen).
+    Zukunftsvorsorgeeinrichtungen bis zum 31. Dezember 2005 zulässig (der 31. Dezember 2005 eingeschlossen); danach sagt Satz 2 nichts (`none`).
     @key p108i/abs2/satz2 -/
-def uebertragungNichtErfuellendZulaessig (uebertragung : Datum) : Bool := Datum.le uebertragung ⟨2005, 12, 31⟩
+def uebertragungNichtErfuellendZulaessig (uebertragung : Datum) : Option Bool :=
+  if Datum.le uebertragung ⟨2005, 12, 31⟩ then some true else none
 
 /-- § 108i Abs 2 Satz 1: Bei Veranlagungen in Pensionsinvestmentsfondsanteile, die die Voraussetzungen des
     § 108h Abs 1 erfüllen, sind abweichend von § 174 Abs 2 InvFG 2011 Verfügungen nach Abs 1 zulässig;
@@ -1161,32 +1212,44 @@ def verfuegungInvFgAbweichend (erfuelltVoraussetzungen108h : Bool) : Option Bool
   if erfuelltVoraussetzungen108h then some true else none
 
 /-- § 108i Abs 2 Satz 3: Der Übertragungsbetrag gilt nicht als Beitrag zu einer Zukunftsvorsorgeeinrichtung
-    im Sinn des § 108g Abs 1; die Beitragssumme für die Erstattung bleibt unverändert.
+    im Sinn des § 108g Abs 1 (`some false`); für andere Beträge sagt Satz 3 nichts (`none`).
     @key p108i/abs2/satz3 -/
-def beitragssummeFuerErstattung (beitraegeCent _uebertragungsbetragCent : Nat) : Nat := beitraegeCent
+def giltAlsBeitrag (istUebertragungsbetrag : Bool) : Option Bool :=
+  if istUebertragungsbetrag then some false else none
+
+def beispielUeberweisung : Ueberweisung :=
+  { ziel := .pensionszusatzversicherung, nachweislichAbgeschlossen := true, einmalpraemie := true,
+    auszahlungsplanUnwiderruflich := false, schonBerechtigter := false, rueckkaufAusgeschlossen := false,
+    anPflegegeldGeknuepft := false }
 
 theorem verfuegung_beispiele :
     verfuegungVerlangbar ⟨2010, 5, 5⟩ ⟨2020, 5, 5⟩ = true ∧ verfuegungVerlangbar ⟨2010, 5, 5⟩ ⟨2020, 5, 4⟩ = false ∧
     verfuegungVerlangbar ⟨2010, 5, 5⟩ ⟨2021, 1, 1⟩ = true ∧
-    rechtsfolgeNach108gAbs5 .auszahlung = true ∧ rechtsfolgeNach108gAbs5 .uebertragung = false ∧
-    rechtsfolgeNach108gAbs5 (.ueberweisung .pflegeversicherung) = false ∧
+    rechtsfolgeNach108gAbs5 .auszahlung = some true ∧ rechtsfolgeNach108gAbs5 .uebertragung = none ∧
+    rechtsfolgeNach108gAbs5 (.ueberweisung .pflegeversicherung) = none ∧
     zusatzpensionAbweichendMoeglich 40 = true ∧ zusatzpensionAbweichendMoeglich 39 = false ∧
-    ueberweisungszielErfuellt .pensionszusatzversicherung false false false false = true ∧
-    ueberweisungszielErfuellt .pensionsinvestmentfonds true false false false = true ∧
-    ueberweisungszielErfuellt .pensionsinvestmentfonds false true true true = false ∧
-    ueberweisungszielErfuellt .pensionskasse false true false false = true ∧
-    ueberweisungszielErfuellt .pensionskasse true false true true = false ∧
-    ueberweisungszielErfuellt .betrieblicheKollektivversicherung false true false false = true ∧
-    ueberweisungszielErfuellt .betrieblicheKollektivversicherung true false true true = false ∧
-    ueberweisungszielErfuellt .pflegeversicherung false false true true = true ∧
-    ueberweisungszielErfuellt .pflegeversicherung false true false true = false ∧
-    ueberweisungszielErfuellt .pflegeversicherung false true true false = false ∧
-    uebertragungNichtErfuellendZulaessig ⟨2005, 12, 31⟩ = true ∧ uebertragungNichtErfuellendZulaessig ⟨2006, 1, 1⟩ = false ∧
+    ueberweisungszielErfuellt beispielUeberweisung = true ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with nachweislichAbgeschlossen := false } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with einmalpraemie := false } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pensionsinvestmentfonds, auszahlungsplanUnwiderruflich := true } = true ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pensionsinvestmentfonds, schonBerechtigter := true } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pensionskasse, schonBerechtigter := true } = true ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pensionskasse, auszahlungsplanUnwiderruflich := true } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .betrieblicheKollektivversicherung, schonBerechtigter := true } = true ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .betrieblicheKollektivversicherung, anPflegegeldGeknuepft := true } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pflegeversicherung, rueckkaufAusgeschlossen := true, anPflegegeldGeknuepft := true } = true ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pflegeversicherung, rueckkaufAusgeschlossen := false, anPflegegeldGeknuepft := true } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pflegeversicherung, rueckkaufAusgeschlossen := true, anPflegegeldGeknuepft := false } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pflegeversicherung, nachweislichAbgeschlossen := false, rueckkaufAusgeschlossen := true, anPflegegeldGeknuepft := true } = false ∧
+    ueberweisungszielErfuellt { beispielUeberweisung with ziel := .pflegeversicherung, einmalpraemie := false, rueckkaufAusgeschlossen := true, anPflegegeldGeknuepft := true } = false ∧
+    uebertragungNichtErfuellendZulaessig ⟨2005, 12, 31⟩ = some true ∧ uebertragungNichtErfuellendZulaessig ⟨2006, 1, 1⟩ = none ∧
+    giltAlsBeitrag true = some false ∧ giltAlsBeitrag false = none ∧
     verfuegungInvFgAbweichend true = some true ∧ verfuegungInvFgAbweichend false = none := by
   decide
 
-/-- Der Übertragungsbetrag zählt nicht als Beitrag: die Beitragssumme hängt nicht von ihm ab. -/
-theorem uebertragungsbetrag_unerheblich (b u u' : Nat) :
-    beitragssummeFuerErstattung b u = beitragssummeFuerErstattung b u' := rfl
+/-- Ein Übertragungsbetrag (Einmalprämie aus einer Übertragung) ist von der Erstattung ausgenommen. -/
+theorem uebertragung_keine_erstattung (z : Zukunftsvorsorge) (h : z.beitragsart = .einmalpraemieUebertragung)
+    (p hb s : Nat) : erstattungCent z p hb s = none := by
+  simp [erstattungCent, erstattungVoraussetzungen, h]
 
-end AustrianLawLean.EStG.BefristeteSonderpraemienKatastrophenbedingte
+end AustrianLawLean.EStG.PraemienZukunftsvorsorge

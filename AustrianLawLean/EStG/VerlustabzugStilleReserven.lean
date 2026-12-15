@@ -28,7 +28,6 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 117a (0 T
 
 **Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Entscheidung abgefragt). Offene Wortlautfragen, vom Modell nicht entschieden:**
 
-* § 117a verweist auf „§ 117 Abs. 7 Z 1“ und „§ 117 Abs. 7 Z 2“. Der geltende Text des § 117 hat nur Abs 1 bis 6 (RIS NOR40096439); die Regel über den ausgeschlossenen Verlustabzug 1996 und 1997 steht dort in Abs 6 Satz 3 (beginnend mit „1.“) und die Verschiebung in Abs 6 Z 2. Das Modell folgt dem Sinn der Verweise und nennt die Stelle im Wortlaut. Ob der Verweis ins Leere geht oder ein redaktioneller Verweis auf die frühere Nummerierung ist, entscheidet das Modell nicht.
 * § 117a Abs 1 sagt, der Abzug sei „insoweit“ nicht zulässig; ob „insoweit“ das Kleinere von Sanierungsgewinn und fiktivem Verlustabzug meint, sagt der Text nicht (`p117a_beispiele`).
 * § 118 Abs 1 beschränkt § 24 Abs 6 auf nicht vorzeitig abgeschriebene Gebäude; daraus folgt nicht, dass § 24 Abs 6 für sie anzuwenden ist (`p118_beispiele`).
 
@@ -38,7 +37,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 117a (0 T
 * Eine Verschiebung schließt die Anwendung des § 12 aus (`paragraph12Anwendbar`); fehlt die Verschiebung, schweigt § 117a Abs 2 Satz 2 (`none`).
 * Die 15-Jahres-Frist des § 12 Abs 2 gilt für alle fünf genannten Arten der vorzeitigen Abschreibung (`p118_beispiele`).
 
-**Annahmen:** Beträge in Cent; „insoweit“ ist als Minimum gelesen. Die Voraussetzungen des § 12 Abs 2 und die Anwendung des § 24 Abs 6 stehen nicht im Modell, sie sind Eingaben bzw. bleiben `none`. Der Stand von § 117 Abs 7 im Text ist nicht abgefragt; die Aussage über Abs 1 bis 6 beruht auf dem hier im RIS-Text gelesenen § 117.
+**Annahmen:** Beträge in Cent; „insoweit“ ist als Minimum gelesen. Die Voraussetzungen des § 12 Abs 2 und die Anwendung des § 24 Abs 6 stehen nicht im Modell, sie sind Eingaben bzw. bleiben `none`. Das Jahr des Sanierungsgewinns (1996 oder 1997) ist ein Eingabewert.
 
 ## Nicht modelliert
 
@@ -47,7 +46,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 117a (0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.EStG.VeraeusserungsgewinneStilleReserven
+namespace AustrianLawLean.EStG.VerlustabzugStilleReserven
 
 /-! ## § 117a: Verlustabzug und Verschiebung der steuerlichen Erfassung -/
 
@@ -56,11 +55,13 @@ namespace AustrianLawLean.EStG.VeraeusserungsgewinneStilleReserven
     das Jahr 1996 bzw. 1997 ein steuerfreier Sanierungsgewinn angefallen ist und unter Außerachtlassung der
     Bestimmungen des § 117 Abs 7 Z 1 ein Verlustabzug anzusetzen wäre. Lesart von „insoweit“: der
     ausgeschlossene Betrag ist das Kleinere von Sanierungsgewinn und fiktivem Verlustabzug. Für andere
-    Verlustjahre oder Veranlagungsjahre vor 1998 sagt Abs 1 nichts (`none`).
+    Verlustjahre, Veranlagungsjahre vor 1998 oder ein Sanierungsgewinn in einem anderen Veranlagungsjahr als
+    1996 oder 1997 sagt Abs 1 nichts (`none`).
     @key p117a/abs1/satz1, p117a/abs1/strich1, p117a/abs1/strich2 -/
-def ausgeschlossenerVerlustabzugCent (verlustjahr veranlagungsjahr : Nat) (sanierungsgewinnCent fiktiverAbzugCent : Nat) :
+def ausgeschlossenerVerlustabzugCent (verlustjahr veranlagungsjahr sanierungsjahr : Nat) (sanierungsgewinnCent fiktiverAbzugCent : Nat) :
     Option Nat :=
-  if 1989 ≤ verlustjahr && verlustjahr ≤ 1996 && 1998 ≤ veranlagungsjahr then
+  if 1989 ≤ verlustjahr && verlustjahr ≤ 1996 && 1998 ≤ veranlagungsjahr &&
+      (sanierungsjahr == 1996 || sanierungsjahr == 1997) then
     some (min sanierungsgewinnCent fiktiverAbzugCent)
   else none
 
@@ -89,13 +90,16 @@ def verschiebungAuchFuerStilleReserven (a : Aufdeckung) (voraussetzungenParagrap
 def paragraph12Anwendbar (verschoben : Bool) : Option Bool := if verschoben then some false else none
 
 theorem p117a_beispiele :
-    ausgeschlossenerVerlustabzugCent 1989 1998 500 800 = some 500 ∧
-    ausgeschlossenerVerlustabzugCent 1996 1998 900 800 = some 800 ∧
-    ausgeschlossenerVerlustabzugCent 1993 1999 800 800 = some 800 ∧
-    ausgeschlossenerVerlustabzugCent 1993 1998 0 800 = some 0 ∧
-    ausgeschlossenerVerlustabzugCent 1988 1998 500 800 = none ∧
-    ausgeschlossenerVerlustabzugCent 1997 1998 500 800 = none ∧
-    ausgeschlossenerVerlustabzugCent 1990 1997 500 800 = none ∧
+    ausgeschlossenerVerlustabzugCent 1989 1998 1996 500 800 = some 500 ∧
+    ausgeschlossenerVerlustabzugCent 1996 1998 1996 900 800 = some 800 ∧
+    ausgeschlossenerVerlustabzugCent 1993 1999 1996 800 800 = some 800 ∧
+    ausgeschlossenerVerlustabzugCent 1993 1998 1996 0 800 = some 0 ∧
+    ausgeschlossenerVerlustabzugCent 1988 1998 1996 500 800 = none ∧
+    ausgeschlossenerVerlustabzugCent 1997 1998 1996 500 800 = none ∧
+    ausgeschlossenerVerlustabzugCent 1990 1997 1996 500 800 = none ∧
+    ausgeschlossenerVerlustabzugCent 1993 1998 1997 800 800 = some 800 ∧
+    ausgeschlossenerVerlustabzugCent 1993 1998 1995 800 800 = none ∧
+    ausgeschlossenerVerlustabzugCent 1993 1998 1998 800 800 = none ∧
     verschiebungAuchFuerStilleReserven (.anteilAnKoerperschaft 11) true = some true ∧
     verschiebungAuchFuerStilleReserven (.anteilAnKoerperschaft 10) true = none ∧
     verschiebungAuchFuerStilleReserven (.anteilAnKoerperschaft 11) false = none ∧
@@ -145,4 +149,4 @@ theorem p118_beispiele :
     fristJahre (some .denkmalschutzgesetz) = some 15 ∧ fristJahre none = none := by
   decide
 
-end AustrianLawLean.EStG.VeraeusserungsgewinneStilleReserven
+end AustrianLawLean.EStG.VerlustabzugStilleReserven

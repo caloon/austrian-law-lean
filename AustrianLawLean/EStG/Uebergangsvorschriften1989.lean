@@ -96,10 +96,10 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112a (0 T
 
 **Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Entscheidung abgefragt). Offene Wortlautfragen, vom Modell nicht entschieden:**
 
+* § 116 Abs 3 Z 4: Der Relativsatz „deren Ausgabewert niedriger ist als 90 % des Nennbetrages“ kann sich nur auf die vor dem Kapitalmarktgesetz ausgegebenen Schuldverschreibungen (so die grammatische Bindung) oder auf beide Gruppen beziehen; das Modell führt beide Lesarten als `Z4Lesart` und entscheidet nicht (`deckungBisEnde1995`).
 * § 116 Abs 1 Satz 5 lässt den Zuschlag „um je 5% für jedes Wirtschaftsjahr ab der Bildung“ wachsen; ob das Jahr der Bildung mitzählt, sagt der Text nicht. Bei Auflösung im vierten Jahr nach der Bildung ergibt das 20 % oder 25 % (`ruecklage_beispiele`, `Zaehlung`).
 * § 116 Abs 4 Z 2 Satz 1 lässt den Unterdeckungsbetrag „jährlich um 5%“ sinken; linear (5 % des ursprünglichen Betrags je Jahr) oder fortlaufend (5 % des jeweiligen Rests) kommen nach zwei Jahren zu 9 000 bzw. 9 025 von 10 000 (`minderung_lesarten`).
 * § 117 Abs 6 Satz 1 spricht vom „Inkrafttreten dieses Bundesgesetzes“, ohne den Tag zu nennen; er ist ein Parameter (`verlustabzugAuchFuerAltverlust`).
-* § 117 Abs 6 Satz 3 beginnt mit „1.“, und es folgen Satz 4 und eine „Z 2“ ohne eigene Ziffer 1; die Nummerierung des Textes im RIS ist hier lückenhaft (§ 117a nennt „§ 117 Abs. 7 Z 1“ und „Z 2“, § 117 hat im geltenden Text nur Abs 1 bis 6; siehe auch das Modul zu § 117a).
 * § 116 Abs 3 Z 3 bis 5 nennen keine Grundregel zur Wertpapierdeckung (sie steht in § 14 Abs 5 Z 4); das Modell antwortet außerhalb der Ausnahme mit `none`.
 
 ## Befunde
@@ -110,7 +110,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112a (0 T
 * Das Höchstausmaß der Abfertigungsrückstellung steigt je Wirtschaftsjahr um zwei Prozentpunkte, höchstens um zehn (`abfertigung_beispiele`).
 * Sonderausgaben nach § 117 Abs 2: Antrag am 6. September 1979 ergibt „zehn Jahre“, am 7. September 1979 „zehn bis fünfzehn Jahre“ und das 46. Lebensjahr (`sonderausgaben117_beispiele`).
 
-**Annahmen:** Wirtschaftsjahre sind den Kalenderjahren gleichgesetzt (die Zählung nach Jahreszahlen). Beträge in Cent, Prozentrechnungen auf ganze Cent abgerundet. Der Beginn des Wirtschaftsjahres ist nicht gesondert modelliert, nur sein Ende (`Datum`). § 116 Abs 1 Satz 5: der Zuschlag wird als einfacher Prozentsatz des Rücklagenbetrags je Wirtschaftsjahr gerechnet (nicht verzinslich). § 116 Abs 2 Z 2 und Abs 5 Z 2 teilen sich eine Rechenfunktion (`verrechne`); die Eingaben nach lit a und d sind die um steuerfreie Subventionen verminderten Beträge (`ungedeckterAufwandCent`). Die Bestimmungen des EStG 1972 und die in § 14, § 10, § 12 und § 18 genannten Regeln stehen nicht im Modell; modelliert ist nur, was die Übergangsvorschrift selbst festlegt.
+**Annahmen:** Wirtschaftsjahre sind den Kalenderjahren gleichgesetzt (die Zählung nach Jahreszahlen). Beträge in Cent, Prozentrechnungen auf ganze Cent abgerundet. Der Beginn des Wirtschaftsjahres ist nicht gesondert modelliert, nur sein Ende (`Datum`). § 116 Abs 1 Satz 5: der Zuschlag wird als einfacher Prozentsatz des Rücklagenbetrags je Wirtschaftsjahr gerechnet (nicht verzinslich). § 116 Abs 2 Z 2 und Abs 5 Z 2 teilen sich eine Rechenfunktion (`verrechne`); die Eingaben nach lit a und d sind die um steuerfreie Subventionen verminderten Beträge (`ungedeckterAufwandCent`). Die Bestimmungen des EStG 1972 und die in § 14, § 10, § 12 und § 18 genannten Regeln stehen nicht im Modell; modelliert ist nur, was die Übergangsvorschrift selbst festlegt. Rundung des Fünftels nach § 117 Abs 6: Der Text sagt nichts zur Rundung; das Modell rundet die ersten vier Fünftel ab und lässt das letzte (2002) den Rest tragen, damit nichts verloren geht (`fuenftel_summe`). Die Wertpapierdeckung nach § 116 Abs 4 Z 4 Satz 1 ist ab dem im Kalenderjahr 1991 endenden Wirtschaftsjahr gefordert; für frühere Jahre ist die Antwort `none`; dass sie danach gefordert bleibt, ist Lesart (`wertpapierdeckungGefordert`).
 
 ## Nicht modelliert
 
@@ -130,7 +130,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112a (0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.EStG.Bewertung
+namespace AustrianLawLean.EStG.Uebergangsvorschriften1989
 
 open AustrianLawLean.Grundlagen (Datum)
 
@@ -461,15 +461,26 @@ theorem verrechne_summe (r : Nat) (a : Aufwandsgruppen) :
 def hoechstausmassErhoehung (alterAmEnde : Nat) (wirtschaftsjahrEndeJahr : Nat) : Nat :=
   if 50 ≤ alterAmEnde then min 10 (2 * (wirtschaftsjahrEndeJahr - 1993)) else 0
 
+/-- Wie der Relativsatz „deren Ausgabewert niedriger ist als 90 % des Nennbetrages“ in Z 4 gelesen wird: nur
+    auf die vor dem Inkrafttreten des Kapitalmarktgesetzes ausgegebenen Schuldverschreibungen (zweite Gruppe,
+    so die grammatische Bindung) oder auf beide Gruppen. -/
+inductive Z4Lesart where
+  | nurZweiteGruppe
+  | beideGruppen
+  deriving DecidableEq, Repr
+
 /-- Schuldverschreibungen und Fondsanteile, die abweichend noch bis zum 31. Dezember 1995 zur
     Wertpapierdeckung herangezogen werden dürfen (Z 3 bis 5). -/
 inductive Deckungswert where
   /-- Z 3: Schuldverschreibungen mit Ausgabewert unter 90 % des Nennbetrages (abweichend von § 14 Abs 5 Z 4
       lit a). -/
   | schuldverschreibung
-  /-- Z 4: Schuldverschreibungen nach § 3 Abs 1 Z 10 Kapitalmarktgesetz sowie vor dessen Inkrafttreten
-      ausgegebene, mit Ausgabewert unter 90 % (abweichend von lit b). -/
+  /-- Z 4, erste Gruppe: unter § 3 Abs 1 Z 10 Kapitalmarktgesetz fallende Schuldverschreibungen (abweichend
+      von lit b). -/
   | schuldverschreibungKapitalmarktgesetz
+  /-- Z 4, zweite Gruppe: vor dem Inkrafttreten des Kapitalmarktgesetzes ausgegebene Schuldverschreibungen mit
+      Ausgabewert unter 90 %. -/
+  | schuldverschreibungVorKapitalmarktgesetz
   /-- Z 5: Anteilscheine an Kapitalanlagefonds, die ganz oder teilweise aus Wertpapieren der in Z 3 und 4
       genannten Art bestehen (abweichend von lit e); der Wert gibt an, ob das zutrifft. -/
   | fondsanteil (enthaeltWertpapiereAusZ3Z4 : Bool)
@@ -481,11 +492,15 @@ def unterNeunzigProzent (ausgabewertCent nennbetragCent : Nat) : Bool := 100 * a
     Wertpapierdeckung herangezogen werden (`some true`). Für andere Wertpapiere und für spätere Tage sagen
     Z 3 bis 5 nichts (`none`; die Grundregel steht in § 14 Abs 5 Z 4).
     @key p116/abs3/z3, p116/abs3/z4, p116/abs3/z5 -/
-def deckungBisEnde1995 (w : Deckungswert) (ausgabewertCent nennbetragCent : Nat) (tag : Datum) : Option Bool :=
+def deckungBisEnde1995 (l : Z4Lesart) (w : Deckungswert) (ausgabewertCent nennbetragCent : Nat) (tag : Datum) : Option Bool :=
   let betrifft : Bool :=
     match w with
     | .schuldverschreibung => unterNeunzigProzent ausgabewertCent nennbetragCent
-    | .schuldverschreibungKapitalmarktgesetz => unterNeunzigProzent ausgabewertCent nennbetragCent
+    | .schuldverschreibungKapitalmarktgesetz =>
+      match l with
+      | .nurZweiteGruppe => true
+      | .beideGruppen => unterNeunzigProzent ausgabewertCent nennbetragCent
+    | .schuldverschreibungVorKapitalmarktgesetz => unterNeunzigProzent ausgabewertCent nennbetragCent
     | .fondsanteil e => e
   if betrifft && Datum.le tag ⟨1995, 12, 31⟩ then some true else none
 
@@ -498,14 +513,19 @@ theorem abfertigung_beispiele :
     hoechstausmassErhoehung 50 1994 = 2 ∧ hoechstausmassErhoehung 49 1994 = 0 ∧ hoechstausmassErhoehung 50 1993 = 0 ∧
     hoechstausmassErhoehung 60 1997 = 8 ∧ hoechstausmassErhoehung 60 1998 = 10 ∧ hoechstausmassErhoehung 60 2005 = 10 ∧
     unterNeunzigProzent 89 100 = true ∧ unterNeunzigProzent 89 99 = true ∧ unterNeunzigProzent 90 100 = false ∧
-    deckungBisEnde1995 .schuldverschreibung 89 100 ⟨1995, 12, 31⟩ = some true ∧
-    deckungBisEnde1995 .schuldverschreibung 89 100 ⟨1996, 1, 1⟩ = none ∧
-    deckungBisEnde1995 .schuldverschreibung 90 100 ⟨1995, 1, 1⟩ = none ∧
-    deckungBisEnde1995 .schuldverschreibungKapitalmarktgesetz 80 100 ⟨1994, 1, 1⟩ = some true ∧
-    deckungBisEnde1995 .schuldverschreibungKapitalmarktgesetz 95 100 ⟨1994, 1, 1⟩ = none ∧
-    deckungBisEnde1995 (.fondsanteil true) 0 0 ⟨1995, 6, 1⟩ = some true ∧
-    deckungBisEnde1995 (.fondsanteil false) 0 0 ⟨1995, 6, 1⟩ = none ∧
-    deckungBisEnde1995 (.fondsanteil true) 0 0 ⟨1996, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .beideGruppen .schuldverschreibung 89 100 ⟨1995, 12, 31⟩ = some true ∧
+    deckungBisEnde1995 .beideGruppen .schuldverschreibung 89 100 ⟨1996, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .beideGruppen .schuldverschreibung 90 100 ⟨1995, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .beideGruppen .schuldverschreibungKapitalmarktgesetz 80 100 ⟨1994, 1, 1⟩ = some true ∧
+    deckungBisEnde1995 .beideGruppen .schuldverschreibungKapitalmarktgesetz 95 100 ⟨1994, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .nurZweiteGruppe .schuldverschreibungKapitalmarktgesetz 95 100 ⟨1994, 1, 1⟩ = some true ∧
+    deckungBisEnde1995 .nurZweiteGruppe .schuldverschreibungKapitalmarktgesetz 95 100 ⟨1996, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .nurZweiteGruppe .schuldverschreibungVorKapitalmarktgesetz 95 100 ⟨1994, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .nurZweiteGruppe .schuldverschreibungVorKapitalmarktgesetz 80 100 ⟨1994, 1, 1⟩ = some true ∧
+    deckungBisEnde1995 .beideGruppen .schuldverschreibungVorKapitalmarktgesetz 80 100 ⟨1996, 1, 1⟩ = none ∧
+    deckungBisEnde1995 .beideGruppen (.fondsanteil true) 0 0 ⟨1995, 6, 1⟩ = some true ∧
+    deckungBisEnde1995 .beideGruppen (.fondsanteil false) 0 0 ⟨1995, 6, 1⟩ = none ∧
+    deckungBisEnde1995 .beideGruppen (.fondsanteil true) 0 0 ⟨1996, 1, 1⟩ = none ∧
     litEFassung1998Anwendbar ⟨1997, 12, 31⟩ = true ∧ litEFassung1998Anwendbar ⟨1997, 12, 30⟩ = false := by
   decide
 
@@ -553,9 +573,11 @@ def unterdeckungNachRueckgangCent (unterdeckungCent rueckstellungVorjahrCent rue
   else unterdeckungCent
 
 /-- § 116 Abs 4 Z 4 Satz 1: Die Wertpapierdeckung muss erstmalig am Schluss des im Kalenderjahr 1991
-    endenden Wirtschaftsjahres gegeben sein.
+    endenden Wirtschaftsjahres gegeben sein: ab diesem Stichtag ist sie gefordert (`some true`; Lesart: sie
+    bleibt es danach), für frühere Wirtschaftsjahre sagt Satz 1 nichts (`none`).
     @key p116/abs4/z4/satz1 -/
-def wertpapierdeckungErstmalsGefordert (wirtschaftsjahrEnde : Datum) : Bool := wirtschaftsjahrEnde.jahr == 1991
+def wertpapierdeckungGefordert (wirtschaftsjahrEnde : Datum) : Option Bool :=
+  if 1991 ≤ wirtschaftsjahrEnde.jahr then some true else none
 
 /-- § 116 Abs 4 Z 4 Satz 2 und 3: Abweichend von § 14 Abs 7 Z 7 ist das Ausmaß von 50 % auf 20
     Wirtschaftsjahre gleichmäßig verteilt zu erreichen (2,5 Prozentpunkte je Wirtschaftsjahr, in Basispunkten
@@ -569,8 +591,8 @@ def deckungsausmassBp (bereitsErreichtBp jahreSeitAusgangspunkt : Nat) : Nat :=
     anzusetzen, in der sie sich beim früheren Arbeitgeber (Vertragspartner) unter Berücksichtigung einer
     gleichen Pensionszusage nach Z 2 ergeben hätte.
     @key p116/abs4/z5 -/
-def rueckstellungBeiUebernahmeCent (beimFruehrerenArbeitgeberCent _beimNeuenArbeitgeberRechnerischCent : Nat) : Nat :=
-  beimFruehrerenArbeitgeberCent
+def rueckstellungBeiUebernahmeCent (fallParagraph14Abs9 : Bool) (beimFruehrerenArbeitgeberCent : Nat) : Option Nat :=
+  if fallParagraph14Abs9 then some beimFruehrerenArbeitgeberCent else none
 
 theorem pension_beispiele :
     pensionsrueckstellungAltrecht ⟨1989, 12, 31⟩ = true ∧ pensionsrueckstellungAltrecht ⟨1990, 1, 1⟩ = false ∧
@@ -584,11 +606,11 @@ theorem pension_beispiele :
     massgebendeRueckstellungCent 5000 1000 = 4000 ∧ massgebendeRueckstellungCent 500 1000 = 0 ∧
     unterdeckungNachRueckgangCent 1000 200 100 = 500 ∧ unterdeckungNachRueckgangCent 1000 200 200 = 1000 ∧
     unterdeckungNachRueckgangCent 1000 200 300 = 1000 ∧ unterdeckungNachRueckgangCent 1000 200 0 = 0 ∧ unterdeckungNachRueckgangCent 1000 0 0 = 1000 ∧
-    wertpapierdeckungErstmalsGefordert ⟨1991, 12, 31⟩ = true ∧ wertpapierdeckungErstmalsGefordert ⟨1992, 1, 1⟩ = false ∧
-    wertpapierdeckungErstmalsGefordert ⟨1990, 12, 31⟩ = false ∧
+    wertpapierdeckungGefordert ⟨1991, 12, 31⟩ = some true ∧ wertpapierdeckungGefordert ⟨1992, 1, 1⟩ = some true ∧
+    wertpapierdeckungGefordert ⟨1990, 12, 31⟩ = none ∧
     deckungsausmassBp 0 1 = 250 ∧ deckungsausmassBp 0 20 = 5000 ∧ deckungsausmassBp 0 21 = 5000 ∧
     deckungsausmassBp 1000 2 = 1500 ∧ deckungsausmassBp 4900 1 = 5000 ∧
-    rueckstellungBeiUebernahmeCent 700 900 = 700 := by
+    rueckstellungBeiUebernahmeCent true 700 = some 700 ∧ rueckstellungBeiUebernahmeCent false 700 = none := by
   decide
 
 /-- Die beiden Lesarten der jährlichen Minderung um 5 % kommen nach zwei Jahren zu verschiedenen Beträgen
@@ -669,11 +691,13 @@ def verlustabzugZulaessig (veranlagungsjahr : Nat) : Option Bool :=
 /-- § 117 Abs 6 Satz 4: In den Kalenderjahren 1989 und 1990 entstandene Verluste sind, soweit sie nicht bis
     zur Veranlagung 1995 abgezogen worden sind, zu je einem Fünftel bei den Veranlagungen der Jahre 1998 bis
     2002 abzuziehen. `nochNichtAbgezogenCent` ist der bis zur Veranlagung 1995 nicht abgezogene Verlust; das
-    Fünftel ist abgerundet (der Text sagt nichts zur Rundung). Für andere Fälle `none`.
+    Fünftel ist abgerundet, das letzte Jahr (2002) trägt den Rest, damit der Verlust vollständig abgezogen wird
+    (`fuenftel_summe`; der Text sagt nichts zur Rundung). Für andere Fälle `none`.
     @key p117/abs6/satz4 -/
 def fuenftelAbzugCent (verlustjahr veranlagungsjahr nochNichtAbgezogenCent : Nat) : Option Nat :=
   if (verlustjahr == 1989 || verlustjahr == 1990) && 1998 ≤ veranlagungsjahr && veranlagungsjahr ≤ 2002 then
-    some (nochNichtAbgezogenCent / 5)
+    some (if veranlagungsjahr == 2002 then nochNichtAbgezogenCent - 4 * (nochNichtAbgezogenCent / 5)
+      else nochNichtAbgezogenCent / 5)
   else none
 
 /-- § 117 Abs 6 Z 2: Wäre ein Verlust aus vorangegangenen Jahren von einem bei der Veranlagung für 1996 oder
@@ -684,6 +708,14 @@ def fuenftelAbzugCent (verlustjahr veranlagungsjahr nochNichtAbgezogenCent : Nat
 def verschiebungBeantragbar (verlustAbzugWaere gewinnVeraeusserungAufgabeLiquidation : Bool) (veranlagungsjahr : Nat) :
     Bool :=
   verlustAbzugWaere && gewinnVeraeusserungAufgabeLiquidation && (veranlagungsjahr == 1996 || veranlagungsjahr == 1997)
+
+/-- Die fünf Jahresbeträge ergeben zusammen den ganzen noch nicht abgezogenen Verlust. -/
+theorem fuenftel_summe (r : Nat) :
+    (fuenftelAbzugCent 1989 1998 r).getD 0 + (fuenftelAbzugCent 1989 1999 r).getD 0 +
+      (fuenftelAbzugCent 1989 2000 r).getD 0 + (fuenftelAbzugCent 1989 2001 r).getD 0 +
+      (fuenftelAbzugCent 1989 2002 r).getD 0 = r := by
+  simp [fuenftelAbzugCent]
+  omega
 
 theorem sonderausgaben117_beispiele :
     dritterSatzAnzuwenden ⟨1988, 12, 31⟩ = false ∧ dritterSatzAnzuwenden ⟨1989, 1, 1⟩ = true ∧
@@ -702,7 +734,7 @@ theorem sonderausgaben117_beispiele :
     abs7AnzuwendenAufVerlustjahr 1989 = true ∧ abs7AnzuwendenAufVerlustjahr 1988 = false ∧
     verlustabzugZulaessig 1996 = some false ∧ verlustabzugZulaessig 1997 = some false ∧
     verlustabzugZulaessig 1995 = none ∧ verlustabzugZulaessig 1998 = none ∧
-    fuenftelAbzugCent 1989 1998 1000 = some 200 ∧ fuenftelAbzugCent 1990 2002 1000 = some 200 ∧
+    fuenftelAbzugCent 1989 1998 1000 = some 200 ∧ fuenftelAbzugCent 1990 2002 1000 = some 200 ∧ fuenftelAbzugCent 1990 2002 1004 = some 204 ∧ fuenftelAbzugCent 1990 2001 1004 = some 200 ∧
     fuenftelAbzugCent 1989 1997 1000 = none ∧ fuenftelAbzugCent 1989 2003 1000 = none ∧
     fuenftelAbzugCent 1991 1999 1000 = none ∧ fuenftelAbzugCent 1988 1999 1000 = none ∧
     fuenftelAbzugCent 1989 1999 1004 = some 200 ∧
@@ -711,4 +743,4 @@ theorem sonderausgaben117_beispiele :
     verschiebungBeantragbar false true 1996 = false ∧ verschiebungBeantragbar true false 1996 = false := by
   decide
 
-end AustrianLawLean.EStG.Bewertung
+end AustrianLawLean.EStG.Uebergangsvorschriften1989

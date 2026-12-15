@@ -12,7 +12,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+    "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean"
    ]
   },
   {
@@ -25,7 +25,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+    "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+    "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean"
    ]
   },
   {
@@ -51,7 +51,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+    "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean"
    ]
   },
   {
@@ -64,7 +64,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+    "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean"
    ]
   },
   {
@@ -77,7 +77,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+    "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean"
    ]
   },
   {
@@ -90,7 +90,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+    "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
    ]
   },
   {
@@ -103,7 +103,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+    "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
    ]
   },
   {
@@ -116,7 +116,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+    "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
    ]
   },
   {
@@ -129,7 +129,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+    "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
    ]
   },
   {
@@ -142,7 +142,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+    "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
    ]
   },
   {
@@ -155,7 +155,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+    "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
    ]
   },
   {
@@ -168,7 +168,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/Bewertung.lean"
+    "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean"
    ]
   },
   {
@@ -181,7 +181,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/Bewertung.lean"
+    "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean"
    ]
   },
   {
@@ -194,7 +194,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/Bewertung.lean"
+    "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean"
    ]
   },
   {
@@ -207,7 +207,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/Bewertung.lean"
+    "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean"
    ]
   },
   {
@@ -220,7 +220,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/Bewertung.lean"
+    "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean"
    ]
   },
   {
@@ -233,7 +233,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/Bewertung.lean"
+    "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean"
    ]
   },
   {
@@ -246,7 +246,7 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VeraeusserungsgewinneStilleReserven.lean"
+    "AustrianLawLean/EStG/VerlustabzugStilleReserven.lean"
    ]
   },
   {
@@ -259,21 +259,21 @@
    "hash_art": "norm-text-v1",
    "hash_stand": "2026-12-15",
    "dateien": [
-    "AustrianLawLean/EStG/VeraeusserungsgewinneStilleReserven.lean"
+    "AustrianLawLean/EStG/VerlustabzugStilleReserven.lean"
    ]
   }
  ],
  "judikatur": [],
  "importe": [
-  "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean",
-  "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean",
-  "AustrianLawLean/EStG/Bewertung.lean",
-  "AustrianLawLean/EStG/VeraeusserungsgewinneStilleReserven.lean"
+  "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean",
+  "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean",
+  "AustrianLawLean/EStG/Uebergangsvorschriften1989.lean",
+  "AustrianLawLean/EStG/VerlustabzugStilleReserven.lean"
  ],
  "readme": [
-  "| [`EStG/BefristeteSonderpraemienKatastrophenbedingte.lean`](AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean) | §§ 108d bis 108i EStG 1988 (Hochwasser-Sonderprämie, Investitionszuwachsprämie, Lehrlingsausbildungsprämie, Zukunftsvorsorge) | `sonderpraemie_beispiele`, `praemienbeguenstigt_beispiele`, `lehrlingspraemie_beispiele`, `erstattung_beispiele`, `zwischen_lesarten`, `verfuegung_beispiele` |",
-  "| [`EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean`](AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean) | §§ 109 bis 112 EStG 1988 (Verrechnung, Mitteilungen, Weitergeltung des EStG 1972) | `aufteilung_summe`, `mitteilung_beispiele`, `kennung_frist_beispiele`, `weitergeltung_beispiele` |",
-  "| [`EStG/Bewertung.lean`](AustrianLawLean/EStG/Bewertung.lean) | §§ 112a bis 117 EStG 1988 (Übergangsvorschriften zu Bewertung, Abschreibung, Rücklagen, Sonderausgaben) | `ruecklage_beispiele`, `verrechne_summe`, `abfertigung_beispiele`, `minderung_lesarten`, `sonderausgaben117_beispiele` |",
-  "| [`EStG/VeraeusserungsgewinneStilleReserven.lean`](AustrianLawLean/EStG/VeraeusserungsgewinneStilleReserven.lean) | §§ 117a, 118 EStG 1988 (Verlustabzug bei Sanierungsgewinn, stille Reserven) | `p117a_beispiele`, `p118_beispiele` |"
+  "| [`EStG/PraemienZukunftsvorsorge.lean`](AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean) | §§ 108d bis 108i EStG 1988 (Hochwasser-Sonderprämie, Investitionszuwachsprämie, Lehrlingsausbildungsprämie, Zukunftsvorsorge) | `sonderpraemie_beispiele`, `praemienbeguenstigt_beispiele`, `lehrlingspraemie_beispiele`, `erstattung_beispiele`, `zwischen_lesarten`, `verfuegung_beispiele` |",
+  "| [`EStG/VerrechnungMitteilungenWeitergeltung.lean`](AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean) | §§ 109 bis 112 EStG 1988 (Verrechnung, Mitteilungen, Weitergeltung des EStG 1972) | `aufteilung_summe`, `mitteilung_beispiele`, `kennung_frist_beispiele`, `weitergeltung_beispiele` |",
+  "| [`EStG/Uebergangsvorschriften1989.lean`](AustrianLawLean/EStG/Uebergangsvorschriften1989.lean) | §§ 112a bis 117 EStG 1988 (Übergangsvorschriften zu Bewertung, Abschreibung, Rücklagen, Sonderausgaben) | `ruecklage_beispiele`, `verrechne_summe`, `abfertigung_beispiele`, `minderung_lesarten`, `sonderausgaben117_beispiele` |",
+  "| [`EStG/VerlustabzugStilleReserven.lean`](AustrianLawLean/EStG/VerlustabzugStilleReserven.lean) | §§ 117a, 118 EStG 1988 (Verlustabzug bei Sanierungsgewinn, stille Reserven) | `p117a_beispiele`, `p118_beispiele` |"
  ]
 }
