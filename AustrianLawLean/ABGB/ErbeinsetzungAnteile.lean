@@ -20,7 +20,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 554 (7 Treffer, alle gelesen), § 555 (8 Treffer, alle gelesen), § 556 (5 Treffer, alle gelesen), § 557 (1 Treffer, gelesen), § 558 (0 Treffer), § 559 (1 Treffer, gelesen). Nicht abgefragt: VwGH und VfGH. Die gelesenen Rechtssätze sind alle nach 2012 ergangen und zu den §§ 554 ff idF ErbRÄG 2015 oder (zu RS0012375) zum damaligen § 562.
 * **§§ 554, 556, 557, OGH RS0128893** (`ECLI:AT:OGH0002:2013:RS0128893`, 2Ob251/12v, 25. 4. 2013): »Bei der Einsetzung von Erben ist grundsätzlich zwischen der unbestimmten, die nach § 554 Satz 1 ABGB die gesetzliche Erbfolge ausschließt, und der bestimmten Erbeinsetzung, bei der der Testamentserbe neben den gesetzlichen Erben zum Zuge kommt, zu unterscheiden.« Das Modell führt es als `gesetzlichRest` (ohne unbestimmte Erben möglich, mit ihnen nie).
 * **§§ 554, 556, OGH RS0128894** (`ECLI:AT:OGH0002:2013:RS0128894`, 2Ob251/12v, 25. 4. 2013): »Mehrere auf bestimmte Quoten oder gemeinsam auf eine Quote eingesetzte Erben teilen entsprechend § 554 Satz 2 ABGB mit den gesetzlichen Erben, wenn der Erblasser nicht über den gesamten Nachlass verfügt hat. Wollte der Erblasser hingegen über den gesamten Nachlass verfügen, hat er sich aber verrechnet, schließt dies die gesetzlichen Erben aus und die Quoten der Testamentserben erhöhen sich proportional.« Das Modell führt es als `Lesart556.rechtsprechung`. Siehe Spannungen.
-* **§§ 554, 560, 562 (alt), OGH RS0012375** (`ECLI:AT:OGH0002:1984:RS0012375`, 7 Ob 663/84, zuletzt 2Ob251/12v, 2013): Eine Ersteinsetzung zu gleichen Teilen sei dann eine bestimmte im Sinne des § 562 ABGB, wenn die Quoten ziffernmäßig („hier »je ein Drittel«“) festgesetzt sind. Das Modell nimmt die Einordnung bestimmt oder unbestimmt als Eingabe (`bestimmte`, `unbestimmte`).
+* **§§ 554, 560, 562 (alt), OGH RS0012375** (`ECLI:AT:OGH0002:1984:RS0012375`, 7 Ob 663/84, zuletzt 2Ob251/12v, 2013): Eine Ersteinsetzung zu gleichen Teilen sei dann eine bestimmte im Sinne des § 562 ABGB, wenn die Quoten ziffernmäßig („hier »je ein Drittel«“) festgesetzt sind. Das Modell nimmt die Einordnung bestimmt oder unbestimmt als Eingabe (bestimmte, unbestimmte).
 * **§§ 554, 555, 577, 594, OGH RS0128895, RS0128897, RS0128898, RS0128896** (je gelesen, 2Ob251/12v, 4Ob110/14a): Zeugnis über die Erbeinsetzung bei mündlichem Testament und Zeugen, die zugleich Erben sind. Nicht modelliert.
 * **§§ 535, 550, 555, OGH RS0127905, RS0127906, RS0127907, RS0127908, RS0127914** (je gelesen, 2Ob41/11k, 2012): Teilungsanordnung und Vorausvermächtnis; insbesondere ändere eine Teilungsanordnung nichts an den Erbquoten (RS0127907). Nicht modelliert.
 * **§ 556, OGH RS0012434** (gelesen): Beweislast der Testierunfähigkeit. Nicht modelliert.
@@ -323,13 +323,13 @@ def personen : List Einsetzung → Option Nat
       | some a, some b => some (a + b)
       | _, _ => none
 
-/-- **Befund (§ 559 Satz 1):** Eine Gruppe, die nach der gesetzlichen Erbfolge als eine Person gilt, zählt im Zweifel einmal, wie viele Köpfe sie hat. -/
+/-- **Befund (§ 559 Satz 1):** Eine Gruppe, die nach der gesetzlichen Erbfolge als eine Person gilt, zählt im Zweifel einmal, wie viele Köpfe sie hat (Festhalten des Wortlauts, der Beweis ist die Definition). -/
 theorem kopfzahl_eine_person (n : Nat) : kopfzahl ⟨.alsEinePerson n, false⟩ = some 1 := rfl
 
-/-- **Befund (§ 559 Satz 2):** Bestimmbare Personen zählen vermutlich einzeln. -/
+/-- **Befund (§ 559 Satz 2):** Bestimmbare Personen zählen vermutlich einzeln (Festhalten des Wortlauts, der Beweis ist die Definition). -/
 theorem kopfzahl_bestimmbar (n : Nat) : kopfzahl ⟨.bestimmbar n, false⟩ = some n := rfl
 
-/-- **Befund (§ 559 Satz 3):** Eine Mehrheit unbestimmbarer Personen zählt im Zweifel einmal. -/
+/-- **Befund (§ 559 Satz 3):** Eine Mehrheit unbestimmbarer Personen zählt im Zweifel einmal (Festhalten des Wortlauts, der Beweis ist die Definition). -/
 theorem kopfzahl_mehrheit (n : Nat) : kopfzahl ⟨.unbestimmbareMehrheit n, false⟩ = some 1 := rfl
 
 /-- **Befund (§ 559, Vermutung):** Ist die Vermutung widerlegt, sagt § 559 zur Zahl nichts; das Modell nennt keine Zahl. -/
@@ -373,7 +373,8 @@ theorem beispiele_559 :
     personen [⟨.alsEinePerson 3, false⟩, ⟨.bestimmbar 1, false⟩] = some 2 ∧
     personen [⟨.alsEinePerson 3, false⟩, ⟨.bestimmbar 1, false⟩, ⟨.unbestimmbareMehrheit 50, false⟩] = some 3 ∧
     personen [⟨.alsEinePerson 3, true⟩, ⟨.bestimmbar 1, false⟩] = none ∧
-    aufteilen .wortlaut 1 [] 3 false = some ⟨3, [], 1, 0⟩ := by
+    (personen [⟨.alsEinePerson 3, false⟩, ⟨.bestimmbar 1, false⟩, ⟨.unbestimmbareMehrheit 50, false⟩]).bind
+      (fun m => aufteilen .wortlaut 1 [] m false) = some ⟨3, [], 1, 0⟩ := by
   decide
 
 end AustrianLawLean.ABGB.ErbeinsetzungAnteile

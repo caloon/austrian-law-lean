@@ -50,7 +50,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 532 sagt „absolutes Recht“; was das Erbrecht gegenüber Dritten bewirkt, regelt § 532 nicht. Das Modell führt nur den Umfang (Ganzes oder Bruchteil).
 * § 532 sagt „einen bestimmten Teil davon“; nach RS0007935 ist es ein Bruchteil, nie eine Einzelsache. Das Modell folgt dem (`erbteilUmfang`).
 * § 533 nennt drei Titel; ob weitere Titel (Aneignung durch den Bund, § 750 in `ABGB.Erbrecht`) hinzukommen, sagt § 533 nicht. Das Modell führt nur die drei.
-* § 534 sagt „nebeneinander“ und nennt Beispiele; wie die Teile zusammenpassen müssen, sagt der Wortlaut nicht. Das Modell prüft nur, dass jeder Teil aus einem Erbrechtstitel stammt und die vergebenen Teile die Verlassenschaft nicht übersteigen (`nebeneinanderMoeglich`); übersteigen sie sie, gibt es keinen Rest (`none`) und § 534 trifft keine Aussage (das Modell kürzt nicht still ab; zur Kürzung siehe § 558 in `ABGB.ErbeinsetzungAnteile`).
+* § 534 sagt „nebeneinander“ und nennt Beispiele; wie die Teile zusammenpassen müssen, sagt der Wortlaut nicht. Das Modell prüft nur, dass jeder Teil aus einem Erbrechtstitel stammt und die vergebenen Teile die Verlassenschaft nicht übersteigen (`nebeneinanderMoeglich`); übersteigen sie sie, gibt es keinen Rest (`none`) und § 534 trifft keine Aussage (das Modell kürzt nicht still ab; § 558 kürzt nur, wenn für unbestimmt Eingesetzte nichts übrig bleibt, und ohne unbestimmt Eingesetzte gibt `ABGB.ErbeinsetzungAnteile` zu § 556 kein Ergebnis, siehe dort).
 
 ## Befunde
 
@@ -200,7 +200,7 @@ def vergeben : List TeilAusTitel → Nat
   | [] => 0
   | t :: ts => t.zaehler + vergeben ts
 
-/-- Der nicht vergebene Rest über dem Nenner. Übersteigen die vergebenen Teile die Verlassenschaft, gibt es keinen Rest (`none`): Was dann gilt, sagt § 534 nicht (siehe §§ 556, 558 in `ABGB.ErbeinsetzungAnteile`). -/
+/-- Der nicht vergebene Rest über dem Nenner. Übersteigen die vergebenen Teile die Verlassenschaft, gibt es keinen Rest (`none`): Was dann gilt, sagt § 534 nicht (§ 558 kürzt nur zulasten bestimmter Teile, wenn für unbestimmt Eingesetzte nichts übrig bleibt; ohne unbestimmt Eingesetzte gibt `ABGB.ErbeinsetzungAnteile` zu § 556 kein Ergebnis). -/
 def restUeberNenner (nenner : Nat) (teile : List TeilAusTitel) : Option Nat :=
   if vergeben teile ≤ nenner then some (nenner - vergeben teile) else none
 

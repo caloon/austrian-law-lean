@@ -42,7 +42,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 ## Befunde
 
 * **§ 529: Persönliche Servituten enden mit dem Tod des Berechtigten, vorübergehender Nichtgebrauch beendet sie nicht; ausdrücklich auf Erben ausgedehnt gehen sie im Zweifel nur auf die ersten gesetzlichen Erben über, das Recht der Familie auf alle Mitglieder (über Außenstehende sagt der Satz nichts), das der moralischen Person gilt, solange sie besteht (`endetMitTod`, `geltung_auf_erben_gdw`, `familie_alle_mitglieder`, `nichtgebrauch_beendet_nicht`, `lesarten_529_weichen_ab`).**
-* **§ 530: Eine beständige jährliche Rente ist keine persönliche Servitut und geht auf alle Nachfolger über; eine Pflicht zu positiven Leistungen im Hauptinhalt macht ein Recht zur Reallast, nicht zur Dienstbarkeit (`rente_nicht_persoenlich`, `rente_auf_nachfolger`, `rente_endet_nicht_mit_tod`, `art_nach_hauptinhalt_gdw`).**
+* **§ 530: Eine beständige jährliche Rente ist keine persönliche Servitut, § 529 Satz 1 gilt für sie nicht; dass sie auf alle Nachfolger übertragen werden kann, sagt nichts darüber, ob sie mit dem Tod endet (`offen`); eine Pflicht zu positiven Leistungen im Hauptinhalt macht ein Recht zur Reallast, nicht zur Dienstbarkeit (`rente_nicht_persoenlich`, `rente_529_gilt_nicht`, `rente_endet_mit_tod_offen`, `art_nach_hauptinhalt_gdw`).**
 * **Nicht-Leerheit:** `beispiele_529` und `beispiele_530` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Alle Tatsachen sind Eingaben. (2) Ein Recht besteht „im Zweifel“, wenn nichts anderes bedungen ist; abweichende Bedingungen lässt das Modell als Eingabe zu. (3) Die Lesart der Rechtsprechung zur unregelmäßigen Dienstbarkeit gilt „im Zweifel“.
@@ -81,11 +81,11 @@ inductive Lesart529 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 529 Satz 1: Endet das Recht mit dem Tod des Berechtigten? Persönlich `ja`; Grunddienstbarkeit `nein` (RS0011556); beständige jährliche Rente `nein` (§ 530: keine persönliche Servitut, „auf alle Nachfolger übertragen“; § 529 Satz 1 gilt für sie nicht); unregelmäßig: Wortlaut `offen`, Rechtsprechung `ja`. -/
+/-- § 529 Satz 1: Endet das Recht mit dem Tod des Berechtigten? Persönlich `ja`; Grunddienstbarkeit `nein` (RS0011556); beständige jährliche Rente `offen` (§ 530: keine persönliche Servitut, daher gilt § 529 Satz 1 für sie nicht; dass sie „auf alle Nachfolger übertragen werden“ kann, sagt nichts darüber, ob und wann sie sonst endet); unregelmäßig: Wortlaut `offen`, Rechtsprechung `ja`. -/
 def endetMitTod (l : Lesart529) : Servitutart → Wertung
   | .persoenlich => ja
   | .grunddienstbarkeit => nein
-  | .bestaendigeJaehrlicheRente => nein
+  | .bestaendigeJaehrlicheRente => offen
   | .unregelmaessig =>
       match l with
       | .wortlaut => offen
@@ -110,8 +110,8 @@ theorem nichtgebrauch_beendet_nicht :
     erlischtDurchNichtgebrauch true = nein ∧ erlischtDurchNichtgebrauch false = offen := by
   decide
 
-/-- **Befund (§ 530):** Die beständige jährliche Rente endet nicht mit dem Tod, in beiden Lesarten. -/
-theorem rente_endet_nicht_mit_tod (l : Lesart529) : endetMitTod l .bestaendigeJaehrlicheRente = nein := by
+/-- **Befund (§ 530):** Für die beständige jährliche Rente gilt § 529 Satz 1 nicht; ob sie mit dem Tod des Berechtigten endet, sagt das Gesetz nicht (`offen`, in beiden Lesarten). -/
+theorem rente_endet_mit_tod_offen (l : Lesart529) : endetMitTod l .bestaendigeJaehrlicheRente = offen := by
   cases l <;> rfl
 
 /-- § 529 Satz 2: Gilt die persönliche Servitut nach dem Tod für die Erben? Nur bei ausdrücklicher Ausdehnung und nur für die ersten gesetzlichen Erben „im Zweifel“; ist abweichend bestimmt, trifft § 529 keine Aussage (`offen`). -/
@@ -182,16 +182,16 @@ theorem rente_nicht_persoenlich :
     istPersoenlicheServitut .unregelmaessig = offen ∧ istPersoenlicheServitut .grunddienstbarkeit = nein := by
   decide
 
-/-- **Befund (§ 530 gegenüber § 529):** Sie kann also auf alle Nachfolger übergehen, anders als die persönliche Servitut, die mit dem Tod endet: Nach dem Tod des Berechtigten gilt die Rente fort, die persönliche Servitut nicht. -/
-theorem rente_auf_nachfolger (l : Lesart529) :
-    endetMitTod l .bestaendigeJaehrlicheRente = nein ∧ endetMitTod l .persoenlich = ja := by
+/-- **Befund (§ 530 gegenüber § 529):** Anders als die persönliche Servitut, die mit dem Tod endet (`ja`), fällt die Rente nicht unter § 529 Satz 1: Dass sie auf alle Nachfolger übertragen werden kann, ist eine Möglichkeit; ob sie mit dem Tod endet, bleibt `offen`. -/
+theorem rente_529_gilt_nicht (l : Lesart529) :
+    endetMitTod l .bestaendigeJaehrlicheRente = offen ∧ endetMitTod l .persoenlich = ja := by
   cases l <;> decide
 
 /-- **Beispiele (§ 530, jeder Ausgang):** Hauptinhalt positive Leistung: Reallast; nur Mittel zum Zweck: Dienstbarkeit. -/
 theorem beispiele_530 :
     artNachHauptinhalt true = .reallast ∧ artNachHauptinhalt false = .dienstbarkeit ∧
     istPersoenlicheServitut .bestaendigeJaehrlicheRente = nein ∧ istPersoenlicheServitut .persoenlich = ja ∧
-    endetMitTod .wortlaut .bestaendigeJaehrlicheRente = nein ∧ endetMitTod .wortlaut .persoenlich = ja := by
+    endetMitTod .wortlaut .bestaendigeJaehrlicheRente = offen ∧ endetMitTod .wortlaut .persoenlich = ja := by
   decide
 
 end AustrianLawLean.ABGB.ServitutPersoenlichErloeschen

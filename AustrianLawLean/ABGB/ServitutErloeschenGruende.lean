@@ -58,7 +58,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 * **§ 524: Verzicht und gutgläubiger Erwerb einer weder verbücherten noch offenkundigen Dienstbarkeit lassen sie erlöschen; ein Verstoß gegen die Ausübungsschranken, das bloße Ruhen und die Möglichkeit anderweitigen Vorteils lassen sie bestehen; bei einer Wegeservitut erlischt sie nur, wenn die Straße vollen Ersatz bietet (dann sagt der Rechtssatz nur, dass es möglich ist); völlige Zwecklosigkeit lässt sie nur dann erlöschen, wenn sie feststeht (`erlischtDurch524`, `gutglaeubiger_erwerb_gdw`, `ruhen_laesst_bestehen`, `wegeservitut_nur_bei_vollem_ersatz`, `zwecklos_folgt_wertung`).**
 * **§ 525: Der Untergang stellt die Dienstbarkeit ein, die Wiederherstellung hebt die Einstellung wieder auf; vorübergehender Untergang lässt sie nicht erlöschen (`eingestellt_gdw`, `wiederherstellung_hebt_auf`, `voruebergehend_kein_erloeschen`, `lesarten_525_weichen_ab`).**
-* **§ 526: Bei Vereinigung ohne spätere Veräußerung hört die Dienstbarkeit auf; wird einer der Gründe veräußert und die Dienstbarkeit nicht gelöscht, ist der Besitzer des herrschenden Grundes befugt (`vereinigung_ohne_veraeusserung`, `befugnis_gdw`, `befugnis_stimmt_mit_trennung_ueberein`, `lesarten_526_weichen_ab`).**
+* **§ 526: Bei Vereinigung ohne spätere Veräußerung hört die Dienstbarkeit auf; wird einer der Gründe veräußert und die Dienstbarkeit nicht gelöscht, ist der Besitzer des herrschenden Grundes befugt, wenn sie verbüchert war; war sie nicht verbüchert, sagt der Wortlaut nichts (`offen`) und erst die Rechtsprechung lässt die offenkundige Dienstbarkeit genügen (`vereinigung_ohne_veraeusserung`, `befugnis_gdw`, `befugnis_stimmt_mit_trennung_ueberein`, `geloescht_ohne_verbuecherung_offen`, `lesarten_526_weichen_ab`).**
 * **§ 527: Hat die Zeit dem Inhaber bekannt sein können, hört die Servitut nach Fristablauf von selbst auf; zur nicht erkennbaren Befristung sagt der Wortlaut nichts (`offen`), erst die Rechtsprechung (RS0012167) macht die Erkennbarkeit zur Voraussetzung der Wirksamkeit und verneint das Erlöschen sonst (`erlischt_527_gdw`, `unbekannt_wortlaut_offen`). Die Lesart zu § 1449 in `ABGB.ErloeschenUntergang`, die diese Bedingung aus RS0012167 übernimmt, stützt sich damit auf den Rechtssatz, nicht auf den Wortlaut des § 527.**
 * **§ 528: Die Servitut besteht bis zur bestimmten Zeit; der Tod des Dritten geht in die Rechnung nicht ein (`besteht_gdw`, `erloschen_ab_zeitpunkt`).**
 * **Nicht-Leerheit:** `beispiele_524`, `beispiele_525_526`, `beispiele_527_528` erreichen jeden Ausgang.
@@ -90,7 +90,7 @@ inductive Anlass524 where
   | verstossGegenAusuebungsschranken
   /-- Ruhen der Rechtsausübung (RS0011688). -/
   | ruhenDerAusuebung
-  /-- Die Vorteile sind auch auf anderem Weg erreichbar (RS0011574). Bei einer Wegeservitut bietet die zur Verfügung gestellte Straße vielleicht vollen Ersatz (RS0011699): `wegeservitut` sagt, ob es eine Wegeservitut ist, `vollerErsatz` (Wertung), ob die Straße nach Lage und Beschaffenheit vollen Ersatz bietet. -/
+  /-- Die Vorteile sind auch auf anderem Weg erreichbar (RS0011574). Bei einer Wegeservitut bietet die zur Verfügung gestellte Straße vielleicht vollen Ersatz (RS0011699): wegeservitut sagt, ob es eine Wegeservitut ist, vollerErsatz (Wertung), ob die Straße nach Lage und Beschaffenheit vollen Ersatz bietet. -/
   | anderweitigerVorteil (wegeservitut : Bool) (vollerErsatz : Wertung)
   /-- Die Dienstbarkeit ist völlig zwecklos geworden (RS0116757; Wertung). -/
   | voelligeZwecklosigkeit (zwecklos : Wertung)
@@ -200,17 +200,18 @@ structure Vereinigung where
   vereinigt : Bool
   /-- Einer der vereinigten Gründe wurde in der Folge wieder veräußert. -/
   spaeterVeraeussert : Bool
-  /-- Die Dienstbarkeit wurde inzwischen in den öffentlichen Büchern gelöscht (setzt voraus, dass sie eingetragen war). -/
+  /-- Die Dienstbarkeit wurde inzwischen in den öffentlichen Büchern gelöscht. Das setzt voraus, dass sie eingetragen war (`verbuechert`); die Eingabe gelöscht, aber nie verbüchert ist widersprüchlich, das Modell sagt dazu nichts (`offen`). -/
   geloescht : Bool
-  /-- Die Dienstbarkeit ist in den öffentlichen Büchern eingetragen (verbüchert). -/
+  /-- Die Dienstbarkeit war in den öffentlichen Büchern eingetragen (verbüchert), auch wenn sie inzwischen gelöscht sein mag. -/
   verbuechert : Bool
   /-- Die Dienstbarkeit ist offenkundig (nur für die Rechtsprechungslesart bei nicht verbücherter Dienstbarkeit von Belang). -/
   offenkundig : Bool
 
-/-- § 526: Ist der Besitzer des herrschenden Grundes befugt, die Servitut auszuüben? Ohne Vereinigung trifft § 526 keine Aussage (`offen`). Vereinigt und nicht veräußert: `nein` (die Dienstbarkeit hört auf). Veräußert und gelöscht: `nein`. Veräußert und nicht gelöscht: wie `wirdBeiTrennungWirksam` (verbüchert `ja`; nicht verbüchert Wortlaut `offen`, Rechtsprechung `ja` bei Offenkundigkeit). -/
+/-- § 526: Ist der Besitzer des herrschenden Grundes befugt, die Servitut auszuüben? Ohne Vereinigung trifft § 526 keine Aussage (`offen`). Vereinigt und nicht veräußert: `nein` (die Dienstbarkeit hört auf). Gelöscht, aber nie verbüchert (widersprüchliche Eingabe): `offen`. Veräußert und gelöscht: `nein`; das gilt nur für die Befugnis nach § 526, nicht für eine mögliche Neubegründung durch die Übereignung (RS0131628, nicht modelliert). Veräußert und nicht gelöscht: wie `wirdBeiTrennungWirksam` (verbüchert `ja`; nicht verbüchert Wortlaut `offen`, Rechtsprechung `ja` bei Offenkundigkeit). -/
 def befugtNachVereinigung (l : Lesart526) (v : Vereinigung) : Wertung :=
   if !v.vereinigt then offen
   else if !v.spaeterVeraeussert then nein
+  else if v.geloescht && !v.verbuechert then offen
   else if v.geloescht then nein
   else wirdBeiTrennungWirksam l v.verbuechert v.offenkundig
 
@@ -218,6 +219,12 @@ def befugtNachVereinigung (l : Lesart526) (v : Vereinigung) : Wertung :=
 theorem vereinigung_ohne_veraeusserung (l : Lesart526) (g vb o : Bool) :
     befugtNachVereinigung l ⟨true, false, g, vb, o⟩ = nein := by
   cases g <;> rfl
+
+/-- **Befund (§ 526, Grenze):** Gelöscht, aber nie verbüchert ist eine widersprüchliche Eingabe: Das Modell sagt dazu nichts; gelöscht und verbüchert gewesen: keine Befugnis. -/
+theorem geloescht_ohne_verbuecherung_offen (l : Lesart526) (o : Bool) :
+    befugtNachVereinigung l ⟨true, true, true, false, o⟩ = offen ∧
+    befugtNachVereinigung l ⟨true, true, true, true, o⟩ = nein := by
+  cases l <;> cases o <;> decide
 
 /-- **Befund (§ 526 Satz 2):** Die Befugnis besteht feststehend genau dann, wenn vereinigt wurde, einer der Gründe veräußert und die Dienstbarkeit nicht gelöscht wurde, und sie verbüchert oder (nur nach der Rechtsprechung) offenkundig ist. -/
 theorem befugnis_gdw (l : Lesart526) (v : Vereinigung) :

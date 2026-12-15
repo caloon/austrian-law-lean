@@ -28,19 +28,20 @@ Keine Spannung belegt: Die gelesenen Rechtssätze bestätigen den Wortlaut („i
 **Wortlautfragen ohne Rechtssatz oder mit Rechtssatz zu einer Nachbarfrage** (nicht als Spannung geführt):
 * § 560 sagt „für diesen kein Ersatzerbe bestimmt ist“; ein Ersatzerbe für den Weggefallenen hindert die Anwachsung. Ob auch ein gemeinsamer Ersatzerbe für mehrere Erben hindert, sagt der Wortlaut nicht (`Lesart560.wortlaut` gibt `offen`). RS0015374 sagt für mehrere auf unbestimmte Teile eingesetzte Erben, ein gemeinsamer Nach- oder Ersatzerbe stehe dem Zuwachs nicht entgegen, wenn nur einer der Testamentserben vor dem Erblasser gestorben ist (`Lesart560.rechtsprechung`, nur für diesen Fall: Eingaben unbestimmte Teile und nur einer vorverstorben, sonst `offen`). Das ist keine Spannung, weil der Wortlaut dazu nichts sagt; die Rechtssätze stammen zum damaligen Recht.
 * § 560 sagt »keinen Gebrauch machen kann oder will« und „unwirksam“; die Gründe (Ausschlagung, Vorversterben, Erbunwürdigkeit, Erbverzicht) sind im Einzelnen nicht aufgezählt. Das Modell nimmt das Freiwerden als Wertung.
-* § 560 sagt „im Zweifel“; ob ein anderer Wille des Erblassers vorliegt, nimmt das Modell als Wertung `andererWille` (RS0107602 sagt, die Regeln wichen dem wie immer bewiesenen anderen Willen).
+* § 560 Abs 2 sagt „Kommt es zu keiner Anwachsung, so fällt der frei gewordene Teil an die gesetzlichen Erben“. Buchstäblich gilt das auch, wenn ein Ersatzerbe bestimmt ist oder der Erblasser anders wollte; dort erhält aber der vom Willen des Erblassers Bestimmte den Teil (RS0107602), und der Wortlaut nennt diesen Dritten nicht. Das Modell gibt dann `offen` (`keinAndererGrund`), nicht `ja`.
+* § 560 sagt „im Zweifel“; ob ein anderer Wille des Erblassers vorliegt, nimmt das Modell als Wertung andererWille (RS0107602 sagt, die Regeln wichen dem wie immer bewiesenen anderen Willen).
 * § 560 sagt „im Verhältnis ihrer Erbteile“; wie gerundet wird, sagt der Wortlaut nicht. Das Modell rechnet über einem neuen Nenner ohne Rundung.
 * § 563 sagt „Wer den frei gewordenen Erbteil erhält“; das ist der Anwachsungserbe ebenso wie der gesetzliche Erbe. Das Modell unterscheidet nicht nach dem Erwerber. Was „höchstpersönlichen Verpflichtungen“ sind, sagt der Wortlaut nicht (siehe `ABGB.ErbrechtBegriffeTitel`, § 531).
 
 ## Befunde
 
 * **§ 560 Abs 1: Der frei gewordene Teil wächst den übrigen Erben genau dann an, wenn über die gesamte Verlassenschaft verfügt ist, mehrere Erben eingesetzt waren (mindestens ein übriger Erbe bleibt), ein Teil frei wird, kein Ersatzerbe für den Weggefallenen bestimmt ist und kein anderer Wille des Erblassers vorliegt (`anwachsung_gdw`, `anderer_wille_geht_vor`, `ersatzerbe_fuer_diesen_hindert`, `gemeinsamer_ersatzerbe_hindert_nicht`, `gemeinsamer_ersatzerbe_sonst_offen`, `ohne_uebrigen_erben_keine_anwachsung`).**
-* **§ 560 Abs 2: Ist ein Teil frei geworden und kommt es zu keiner Anwachsung, fällt der Teil an die gesetzlichen Erben; ohne frei gewordenen Teil fällt nichts an sie; beides zugleich ist nie der Fall (`gesetzliche_gdw_keine_anwachsung`, `ohne_freien_teil_nichts`, `anwachsung_und_anfall_nie_beides`).**
+* **§ 560 Abs 2: Ist ein Teil frei geworden und kommt es zu keiner Anwachsung, fällt der Teil an die gesetzlichen Erben, sofern die Anwachsung nicht wegen eines Ersatzerben oder eines anderen Willens des Erblassers ausbleibt; dann sagt § 560 Abs 2 nichts (`offen`); ohne frei gewordenen Teil fällt nichts an sie; beides zugleich ist nie der Fall (`gesetzliche_gdw_keine_anwachsung`, `ersatzerbe_oder_wille_keine_aussage`, `ohne_freien_teil_nichts`, `anwachsung_und_anfall_nie_beides`).**
 * **§ 560 Abs 1: Die Anwachsung erfolgt im Verhältnis der Erbteile: Jeder übrige Erbe gewinnt den Anteil am frei gewordenen Teil im Verhältnis seines Zählers, und niemand verliert (`zuwachs_nie_weniger`, `zuwachs_im_verhaeltnis`, `nenner_nach_anwachsung`).**
 * **§ 563: Der Erwerber übernimmt die Lasten, außer sie bestehen in höchstpersönlichen Verpflichtungen; zu dem, der den Teil nicht erhält, sagt § 563 nichts (`last_gdw`, `last_hoechstpersoenlich_nie`, `last_ohne_erwerb_keine_aussage`).**
 * **Nicht-Leerheit:** `beispiele_560`, `beispiele_563` erreichen jeden Ausgang.
 
-**Annahmen:** (1) Die Erbteile sind positive Zähler über einem gemeinsamen Nenner `d`; der frei gewordene Teil `frei` ist höchstens `d`. (2) Bei einer Verfügung über die gesamte Verlassenschaft sind die Erbteile erschöpfend (Summe der Zähler gleich `d`). (3) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (4) Die Rechtssätze zu § 560 sind auf die geltende Fassung nicht geprüft. (5) Der Anfall an die gesetzlichen Erben setzt einen frei gewordenen Teil voraus (Abs 2 spricht vom „frei gewordenen Teil“); ohne ihn gibt das Modell `nein`.
+**Annahmen:** (1) Die Erbteile sind positive Zähler über einem gemeinsamen Nenner `d`; der frei gewordene Teil `frei` ist höchstens `d`. (2) Bei einer Verfügung über die gesamte Verlassenschaft sind die Erbteile erschöpfend (Summe der Zähler gleich `d`). (3) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (4) Die Rechtssätze zu § 560 sind auf die geltende Fassung nicht geprüft. (5) Der Anfall an die gesetzlichen Erben setzt einen frei gewordenen Teil voraus (Abs 2 spricht vom „frei gewordenen Teil“); ohne ihn gibt das Modell `nein`. Bleibt die Anwachsung nur wegen eines Ersatzerben oder eines anderen Willens aus, gibt es `offen`.
 
 ## Nicht modelliert
 
@@ -90,11 +91,17 @@ def anwachsung (l : Lesart560) (verfuegtUeberGesamte freigeworden andererWille :
       (und (ofBool (decide (0 < uebrigeErben)))
         (und (nicht (ersatzerbeHindert l ersatz unbestimmteTeile nurEinerVorErblasserGestorben)) (nicht andererWille))))
 
-/-- § 560 Abs 2: Fällt der frei gewordene Teil an die gesetzlichen Erben? „Kommt es zu keiner Anwachsung“ und ein Teil ist frei geworden: Ohne frei gewordenen Teil (feststehend `nein`) fällt nichts an die gesetzlichen Erben. -/
+/-- Steht fest, dass die Anwachsung nicht wegen eines Ersatzerben oder eines anderen Willens des Erblassers ausbleibt? `ja`, wenn feststeht, dass kein Ersatzerbe hindert und kein anderer Wille vorliegt; sonst `offen` (dann erhält möglicherweise ein Dritter den Teil, was § 560 Abs 2 nicht regelt). -/
+def keinAndererGrund (l : Lesart560) (andererWille : Wertung) (ersatz : Ersatzerbe)
+    (unbestimmteTeile nurEinerVorErblasserGestorben : Bool) : Wertung :=
+  if ersatzerbeHindert l ersatz unbestimmteTeile nurEinerVorErblasserGestorben = nein ∧ andererWille = nein then ja else offen
+
+/-- § 560 Abs 2: Fällt der frei gewordene Teil an die gesetzlichen Erben? `ja`, wenn ein Teil frei geworden ist, es zu keiner Anwachsung kommt und diese nicht nur wegen eines Ersatzerben oder eines anderen Willens des Erblassers ausbleibt. Ohne frei gewordenen Teil (feststehend `nein`) fällt nichts an die gesetzlichen Erben. Bleibt die Anwachsung wegen eines Ersatzerben oder eines anderen Willens aus, sagt § 560 Abs 2 nichts (`offen`): Der Wortlaut „kommt es zu keiner Anwachsung“ nennt den Dritten nicht, dem der Wille des Erblassers den Teil zuweist (RS0107602). -/
 def faelltAnGesetzliche (l : Lesart560) (verfuegtUeberGesamte freigeworden andererWille : Wertung) (uebrigeErben : Nat)
     (ersatz : Ersatzerbe) (unbestimmteTeile nurEinerVorErblasserGestorben : Bool) : Wertung :=
   und freigeworden
-    (nicht (anwachsung l verfuegtUeberGesamte freigeworden andererWille uebrigeErben ersatz unbestimmteTeile nurEinerVorErblasserGestorben))
+    (und (nicht (anwachsung l verfuegtUeberGesamte freigeworden andererWille uebrigeErben ersatz unbestimmteTeile nurEinerVorErblasserGestorben))
+      (keinAndererGrund l andererWille ersatz unbestimmteTeile nurEinerVorErblasserGestorben))
 
 /-- **Befund (§ 560 Abs 1):** Die Anwachsung steht fest genau dann, wenn alle Voraussetzungen feststehen, kein Ersatzerbe feststehend nicht hindert und kein anderer Wille vorliegt. -/
 theorem anwachsung_gdw (l : Lesart560) (v f w : Wertung) (n : Nat) (e : Ersatzerbe) (u t : Bool) :
@@ -139,12 +146,21 @@ theorem ohne_uebrigen_erben_keine_anwachsung (l : Lesart560) (v f w : Wertung) (
     exact absurd this.2.2.1 (Nat.lt_irrefl 0)
   · decide
 
-/-- **Befund (§ 560 Abs 2):** Der Teil fällt an die gesetzlichen Erben feststehend genau dann, wenn ein Teil frei geworden ist und feststeht, dass keine Anwachsung eintritt. -/
+/-- **Befund (§ 560 Abs 2):** Der Teil fällt an die gesetzlichen Erben feststehend genau dann, wenn ein Teil frei geworden ist, feststeht, dass keine Anwachsung eintritt, und feststeht, dass weder ein Ersatzerbe hindert noch ein anderer Wille vorliegt. -/
 theorem gesetzliche_gdw_keine_anwachsung (l : Lesart560) (v f w : Wertung) (n : Nat) (e : Ersatzerbe) (u t : Bool) :
-    faelltAnGesetzliche l v f w n e u t = ja ↔ (f = ja ∧ anwachsung l v f w n e u t = nein) := by
-  unfold faelltAnGesetzliche
+    faelltAnGesetzliche l v f w n e u t = ja ↔
+      (f = ja ∧ anwachsung l v f w n e u t = nein ∧ ersatzerbeHindert l e u t = nein ∧ w = nein) := by
+  unfold faelltAnGesetzliche keinAndererGrund
   generalize anwachsung l v f w n e u t = x
-  cases f <;> cases x <;> decide
+  generalize ersatzerbeHindert l e u t = h
+  cases f <;> cases x <;> cases h <;> cases w <;> simp [und, nicht]
+
+/-- **Befund (§ 560 Abs 2, Grenze):** Ist ein Ersatzerbe für den Weggefallenen bestimmt oder liegt feststehend ein anderer Wille des Erblassers vor, sagt § 560 Abs 2 zum Anfall an die gesetzlichen Erben nichts: Er steht nie fest, ist aber bei frei gewordenem Teil auch nicht verneint (`offen`). -/
+theorem ersatzerbe_oder_wille_keine_aussage (l : Lesart560) (v w : Wertung) (n : Nat) (u t : Bool) :
+    faelltAnGesetzliche l v ja w n .fuerDiesen u t = offen ∧ faelltAnGesetzliche l v ja ja n .keiner u t = offen := by
+  constructor <;>
+  · unfold faelltAnGesetzliche keinAndererGrund anwachsung
+    cases v <;> cases w <;> by_cases hn : 0 < n <;> simp [hn, ersatzerbeHindert, ofBool, und, nicht]
 
 /-- **Befund (§ 560 Abs 2, Grenze):** Ist feststehend kein Teil frei geworden, fällt nichts an die gesetzlichen Erben, was immer die übrigen Voraussetzungen sind. -/
 theorem ohne_freien_teil_nichts (l : Lesart560) (v w : Wertung) (n : Nat) (e : Ersatzerbe) (u t : Bool) :
@@ -157,7 +173,8 @@ theorem anwachsung_und_anfall_nie_beides (l : Lesart560) (v f w : Wertung) (n : 
   intro ⟨h1, h2⟩
   unfold faelltAnGesetzliche at h2
   rw [h1] at h2
-  cases f <;> exact absurd h2 (by decide)
+  generalize keinAndererGrund l w e u t = k at h2
+  cases f <;> cases k <;> exact absurd h2 (by decide)
 
 /-! ## Die Zahlen der Anwachsung -/
 
@@ -187,9 +204,12 @@ theorem beispiele_560 :
     anwachsung .wortlaut ja ja nein 2 .keiner false false = ja ∧ faelltAnGesetzliche .wortlaut ja ja nein 2 .keiner false false = nein ∧
     nennerNachAnwachsung 3 1 = 2 ∧
     anwachsung .wortlaut ja ja nein 2 .fuerDiesen false false = nein ∧ anwachsung .wortlaut ja ja ja 2 .keiner false false = nein ∧
-    faelltAnGesetzliche .wortlaut ja ja ja 2 .keiner false false = ja ∧ anwachsung .wortlaut ja ja nein 0 .keiner false false = nein ∧
+    faelltAnGesetzliche .wortlaut ja ja ja 2 .keiner false false = offen ∧ anwachsung .wortlaut ja ja nein 0 .keiner false false = nein ∧
     anwachsung .wortlaut ja offen nein 2 .keiner false false = offen ∧ anwachsung .wortlaut ja ja offen 2 .keiner false false = offen ∧
     faelltAnGesetzliche .wortlaut ja nein nein 2 .keiner false false = nein ∧
+    faelltAnGesetzliche .wortlaut ja ja nein 2 .fuerDiesen false false = offen ∧
+    faelltAnGesetzliche .wortlaut ja ja nein 0 .keiner false false = ja ∧
+    faelltAnGesetzliche .wortlaut nein ja nein 2 .keiner false false = ja ∧
     anwachsung .rechtsprechung ja ja nein 2 .gemeinsamFuerAlle true true = ja ∧
     anwachsung .wortlaut ja ja nein 2 .gemeinsamFuerAlle true true = offen := by
   decide
