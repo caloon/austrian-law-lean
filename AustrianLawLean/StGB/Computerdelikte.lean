@@ -35,14 +35,15 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: §§ 126
 ## Spannungen
 
 * **„übersteigt“ bei Wertgrenzen:** Genau 5 000 Euro (500 000 Cent) übersteigen die Grenze nicht; erst 500 001 Cent tun es (`schwelle_grenzen`). Der Wortlaut sagt „5 000 Euro übersteigenden Schaden“; eine Auslegungsfrage zur Berechnung des Schadens (Zusammenrechnung mehrerer Taten) ist nicht abgefragt.
-* **Subsidiarität in § 126b (Abs 1):** „wenn die Tat nicht nach § 126a mit Strafe bedroht ist“: Der Satz steht in Abs 1; das Modell wendet ihn auf das ganze Delikt (alle Stufen) an, weil Abs 2 bis 4 jeweils auf „die Tat“ verweisen. Das ist eine Lesart; eine Rechtsprechung dazu wurde nicht abgefragt.
+* **Subsidiarität in § 126b (Abs 1):** „wenn die Tat nicht nach § 126a mit Strafe bedroht ist“: Der Satz steht in Abs 1; das Modell wendet ihn auf das ganze Delikt (alle Stufen) an, weil Abs 2 bis 4 jeweils auf „die Tat“ verweisen. Das ist eine Lesart; eine Rechtsprechung dazu wurde nicht abgefragt. **Folge dieser Lesart:** Ist die Tat nach § 126a strafbar, verdrängt das auch die Stufen Abs 2 bis 4 des § 126b, deren Strafdrohung höher ist als die des § 126a Abs 1 (bis zu sechs Monaten, `abs126b_hoehere_stufe_verdraengt`); die mildere Bestimmung verdrängt so die strengere. Ob die Klausel nur die Grundstufe oder alle Stufen erfasst, sagt der Wortlaut nicht; wer die Klausel auf Abs 1 beschränkt liest, muss das Ergebnis `verdraengt` bei erfüllter Stufe nach Abs 2 bis 4 selbst anders behandeln.
+* **§ 126c Abs 2 und Abs 3:** Die tätige Reue nennt „nach Abs. 1 oder Abs. 1a“, nicht Abs 3. Das Modell wendet sie auch auf die Stufe Abs 3 an (Lesart: Abs 3 stuft nur die Tat nach Abs 1 oder Abs 1a auf; ist deren Strafbarkeit aufgehoben, entfällt auch die Stufe); eine Rechtsprechung dazu liegt im RIS nicht vor (0 Treffer).
 * **§ 126c Abs 1a Satz 2 verweist auf § 148a:** § 148a (betrügerischer Datenverarbeitungsmissbrauch) liegt nicht in diesem Paket; der Verweis ist eine Eingabe des Aufrufers (`bezugAbs1a`).
 
 ## Befunde
 
 * **Vier Stufen bei § 126a und § 126b (`beurteile126a_ausgaenge`, `beurteile126b_ausgaenge`):** Abs 1 sechs Monate oder 360 Tagessätze (§ 126b: dasselbe), Abs 2 zwei Jahre (Schaden über 5 000 Euro; § 126b: länger andauernde Störung), Abs 3 drei Jahre (viele Computersysteme), Abs 4 sechs Monate bis fünf Jahre (Schaden über 300 000 Euro, kritische Infrastruktur, kriminelle Vereinigung). Nur Abs 4 ist ein Verbrechen.
 * **Wertgrenzen zweiseitig (`schwelle_grenzen`):** 500 000 Cent übersteigen nicht, 500 001 übersteigen; 30 000 000 nicht, 30 000 001 ja. Ein unbekannter Schaden ist `offen`, nie `nein`.
-* **§ 126b tritt hinter § 126a zurück (`abs126b_verdraengt`):** Ist die Tat nach § 126a strafbar, ist das Ergebnis `verdraengt`, nie `keinTatbestand`.
+* **§ 126b tritt hinter § 126a zurück (`abs126b_verdraengt`, `abs126b_verdraengt_auch_offen`, `abs126b_hoehere_stufe_verdraengt`):** Ist die Tat nach § 126a strafbar, ist das Ergebnis `verdraengt`, nie `keinTatbestand`; steht das fest, auch bei offenem Tatbestand des § 126b (feststehend schlägt offen). Das gilt nach der Lesart der Spannungen für alle Stufen, auch wenn die Stufe des § 126b höher bedroht ist als § 126a Abs 1.
 * **Tätige Reue nach § 126c Abs 2 (`reue_nie_strafbar`):** Wer freiwillig den Gebrauch verhindert (oder sich in Unkenntnis, dass die Gefahr nicht besteht oder ohne Zutun beseitigt wurde, freiwillig und ernstlich um die Beseitigung bemüht), ist nicht zu bestrafen: `nichtZuBestrafenReue`, nicht „kein Tatbestand“.
 * **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (Schädigung, Verfügungsbefugnis, schwere Störung, längere Zeit, viele Computersysteme, besondere Beschaffenheit, Vorsatz, Freiwilligkeit), sind Wertungen des Aufrufers. Die Mitgliedschaft in einer kriminellen Vereinigung ist eine Tatsache.
 
@@ -260,14 +261,12 @@ def tatbestand126b (s : Stoerung) : Wertung := und (und s.fremdesSystem s.schwer
 /-- § 126b mit Subsidiarität gegenüber § 126a und den Stufen Abs 4, Abs 3, Abs 2, Abs 1.
     @key p126b/abs4/z2 @key p126b/abs4/z3 -/
 def beurteile126b (s : Stoerung) : Ergebnis :=
-  match tatbestand126b s with
-  | .nein => .keinTatbestand
-  | .offen => .offen
-  | .ja =>
-    match s.tatNach126a with
-    | .ja => .verdraengt
-    | .offen => .offen
-    | .nein =>
+  match tatbestand126b s, s.tatNach126a with
+  | .nein, _ => .keinTatbestand
+  | _, .ja => .verdraengt
+  | .offen, _ => .offen
+  | .ja, .offen => .offen
+  | .ja, .nein =>
       waehleRahmen
         [(oder (oder (schwelle Delikte.wertgrenzeGrossCent s.schadenCent) s.kritischeInfrastruktur) (ofBool s.mitgliedKrimVereinigung), rahmenAbs4),
          (s.vieleSysteme, rahmenDreiJahre),
@@ -301,6 +300,9 @@ theorem beurteile126b_ausgaenge :
     beurteile126b { voll126b with laengerAndauernd := .offen } = .rahmenOffen ∧
     beurteile126b { voll126b with tatNach126a := .ja } = .verdraengt ∧
     beurteile126b { voll126b with tatNach126a := .offen } = .offen ∧
+    beurteile126b { voll126b with tatNach126a := .ja, vorsatz := .offen } = .verdraengt ∧
+    beurteile126b { voll126b with tatNach126a := .ja, vorsatz := .nein } = .keinTatbestand ∧
+    beurteile126b { voll126b with tatNach126a := .offen, vorsatz := .offen } = .offen ∧
     beurteile126b { voll126b with fremdesSystem := .nein } = .keinTatbestand ∧
     beurteile126b { voll126b with schwereStoerung := .nein } = .keinTatbestand ∧
     beurteile126b { voll126b with vorsatz := .nein } = .keinTatbestand ∧
@@ -313,6 +315,18 @@ theorem beurteile126b_ausgaenge :
 theorem abs126b_verdraengt (s : Stoerung) (ht : tatbestand126b s = .ja) (h : s.tatNach126a = .ja) : beurteile126b s = .verdraengt := by
   unfold beurteile126b
   rw [ht, h]
+
+/-- **Satz (feststehend schlägt offen):** Steht fest, dass die Tat nach § 126a strafbar ist, und ist § 126b nicht feststehend verneint, ist das Ergebnis `verdraengt`, auch wenn der Tatbestand offen ist. -/
+theorem abs126b_verdraengt_auch_offen (s : Stoerung) (ht : tatbestand126b s ≠ .nein) (h : s.tatNach126a = .ja) : beurteile126b s = .verdraengt := by
+  unfold beurteile126b
+  rw [h]
+  cases hg : tatbestand126b s <;> simp_all
+
+/-- **Satz (Folge der Lesart):** Auch eine Tat nach § 126b Abs 3 (viele Computersysteme, bis zu drei Jahren) oder Abs 4 ist `verdraengt`, wenn sie nach § 126a strafbar ist, obwohl § 126a Abs 1 nur bis zu sechs Monate vorsieht. -/
+theorem abs126b_hoehere_stufe_verdraengt :
+    beurteile126b { voll126b with tatNach126a := .ja, vieleSysteme := .ja } = .verdraengt ∧
+    beurteile126b { voll126b with tatNach126a := .ja, kritischeInfrastruktur := .ja } = .verdraengt := by
+  decide
 
 /-! ## § 126c: Missbrauch von Computerprogrammen oder Zugangsdaten -/
 
@@ -330,7 +344,9 @@ structure Missbrauch where
   geeignetKritischeInfrastruktur : Wertung := .offen
   /-- Abs 2 Satz 1: Der Täter verhindert freiwillig den Gebrauch (Wertung). -/
   verhindertFreiwillig : Wertung := .offen
-  /-- Abs 2 Satz 2: Die Gefahr besteht nicht oder wurde ohne Zutun des Täters beseitigt, und er bemüht sich in Unkenntnis dessen freiwillig und ernstlich (Wertung). -/
+  /-- Abs 2 Satz 2: Die Gefahr eines solchen Gebrauchs besteht nicht oder wurde ohne Zutun des Täters beseitigt (Wertung). -/
+  gefahrFehltOderBeseitigt : Wertung := .offen
+  /-- Abs 2 Satz 2: Der Täter bemüht sich in Unkenntnis dessen freiwillig und ernstlich, die Gefahr zu beseitigen (Wertung). -/
   bemuehtSichErnstlich : Wertung := .offen
   deriving Repr
 
@@ -338,9 +354,9 @@ structure Missbrauch where
     @key p126c/abs1/satz1 @key p126c/abs1/z1 @key p126c/abs1/z2 -/
 def tatbestand126c (s : Missbrauch) : Wertung := und s.tatmittel (und s.handlung s.vorsatzGebrauch)
 
-/-- Die tätige Reue (Abs 2 Satz 1 oder Satz 2; Kleene-„oder“).
+/-- Die tätige Reue (Abs 2 Satz 1 oder Satz 2; Kleene-„oder“ von Verhinderung und dem „und“ aus Wegfall der Gefahr und Bemühen). Nach dem Wortlaut gilt sie für Abs 1 und Abs 1a; das Modell wendet sie auch auf Abs 3 an (Lesart, siehe Spannungen).
     @key p126c/abs2/satz1 @key p126c/abs2/satz2 -/
-def reue (s : Missbrauch) : Wertung := oder s.verhindertFreiwillig s.bemuehtSichErnstlich
+def reue (s : Missbrauch) : Wertung := oder s.verhindertFreiwillig (und s.gefahrFehltOderBeseitigt s.bemuehtSichErnstlich)
 
 /-- § 126c mit den Stufen Abs 3, Abs 1a, Abs 1 und der tätigen Reue.
     @key p126c/abs1a/satz1 @key p126c/abs3 -/
@@ -357,11 +373,11 @@ def beurteile126c (s : Missbrauch) : Ergebnis :=
 /-- Ein Sachverhalt, in dem § 126c Abs 1 voll erfüllt ist (Beispiel). -/
 def voll126c : Missbrauch :=
   { tatmittel := .ja, handlung := .ja, vorsatzGebrauch := .ja, bezugAbs1a := .nein, geeignetKritischeInfrastruktur := .nein,
-    verhindertFreiwillig := .nein, bemuehtSichErnstlich := .nein }
+    verhindertFreiwillig := .nein, gefahrFehltOderBeseitigt := .nein, bemuehtSichErnstlich := .nein }
 
 /-- Das Beispiel `voll126c` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll126c_entschieden :
-    voll126c.tatmittel ≠ .offen ∧ voll126c.handlung ≠ .offen ∧ voll126c.vorsatzGebrauch ≠ .offen ∧ voll126c.bezugAbs1a ≠ .offen ∧ voll126c.geeignetKritischeInfrastruktur ≠ .offen ∧ voll126c.verhindertFreiwillig ≠ .offen ∧ voll126c.bemuehtSichErnstlich ≠ .offen := by
+    voll126c.tatmittel ≠ .offen ∧ voll126c.handlung ≠ .offen ∧ voll126c.vorsatzGebrauch ≠ .offen ∧ voll126c.bezugAbs1a ≠ .offen ∧ voll126c.geeignetKritischeInfrastruktur ≠ .offen ∧ voll126c.verhindertFreiwillig ≠ .offen ∧ voll126c.gefahrFehltOderBeseitigt ≠ .offen ∧ voll126c.bemuehtSichErnstlich ≠ .offen := by
   decide
 
 /-- Befund (§ 126c, alle Ausgänge): drei Stufen; tätige Reue: `nichtZuBestrafenReue`; ohne Tatmittel, ohne Handlung oder ohne Vorsatz: kein Tatbestand; offene Wertungen: `offen`, offene Stufe: `rahmenOffen`. -/
@@ -373,7 +389,11 @@ theorem beurteile126c_ausgaenge :
     beurteile126c { voll126c with bezugAbs1a := .offen } = .rahmenOffen ∧
     beurteile126c { voll126c with geeignetKritischeInfrastruktur := .offen } = .rahmenOffen ∧
     beurteile126c { voll126c with verhindertFreiwillig := .ja } = .nichtZuBestrafenReue ∧
-    beurteile126c { voll126c with bemuehtSichErnstlich := .ja } = .nichtZuBestrafenReue ∧
+    beurteile126c { voll126c with gefahrFehltOderBeseitigt := .ja, bemuehtSichErnstlich := .ja } = .nichtZuBestrafenReue ∧
+    beurteile126c { voll126c with gefahrFehltOderBeseitigt := .ja } = .strafbar rahmenGrund ∧
+    beurteile126c { voll126c with bemuehtSichErnstlich := .ja } = .strafbar rahmenGrund ∧
+    beurteile126c { voll126c with gefahrFehltOderBeseitigt := .ja, bemuehtSichErnstlich := .offen } = .offen ∧
+    beurteile126c { voll126c with geeignetKritischeInfrastruktur := .ja, verhindertFreiwillig := .ja } = .nichtZuBestrafenReue ∧
     beurteile126c { voll126c with verhindertFreiwillig := .offen } = .offen ∧
     beurteile126c { voll126c with tatmittel := .nein } = .keinTatbestand ∧
     beurteile126c { voll126c with handlung := .nein } = .keinTatbestand ∧

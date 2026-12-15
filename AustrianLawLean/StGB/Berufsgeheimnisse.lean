@@ -37,7 +37,7 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 121 (
 
 * **§ 121, OGH RS0105775** (`ECLI:AT:AUSL002:1975:RS0105775`, P 111/74; 1975-02-05): »Geheimnis ist alles, was der Patient dem Arzt zwecks Ausführung des Auftrages anvertraut oder was der Arzt in Ausübung seines Berufes wahrnimmt. Was hingegen dem Arzt als Privatmann mitgeteilt wird, fällt nicht unter das Berufsgeheimnis, es sei denn, es werde ihm erkennbar deshalb offenbart, weil er Arzt ist. Der Inhalt der geheimzuhaltenden Tatsachen ist nicht streng auf das Medizinische beschränkt. Dem Arzt werden oft eheliche, berufliche oder andere persönliche Schwierigkeiten offenbart. Sie gehören ebenfalls zu dem geheimzuhaltenden Gegenständen. Veröff: EuGRZ 1975,297« Das trägt den Begriff „Geheimnis“ im Feld `geheimnisAnvertraut`: Auch Nichtmedizinisches, das dem Arzt als Arzt anvertraut wurde, gehört dazu (Rechtssatz einer ausländischen Entscheidung; das Modell überlässt die Wertung dem Aufrufer).
 * **§ 121, OGH RS0093020** (`ECLI:AT:OGH0002:1977:RS0093020`, 12Os15/77; 13Os174/81; 1982-01-28): »Berechtigtes privates Interesse ist ein solches, das über das bloße Interesse der Geheimhaltung hinausgeht.« Das trägt die Auslegung des berechtigten privaten Interesses in Abs 5 (Feld `berechtigtesPrivatesInteresse`): Es muss über das bloße Geheimhaltungsinteresse hinausgehen.
-* **§ 121, OGH RS0089728** (`ECLI:AT:OGH0002:1977:RS0089728`, 12Os15/77; 1977-03-24): »Ein Angestellter der Sozialversicherungsanstalt, der als Prüfer mit der Kontrolle der Ausfertigung von Bescheiden betraut ist, fällt unter den Beamtenbegriff des § 74 Z 4 StGB. Wenn ein solcher Angestellter in einem privaten Zivilprozeß Pensionsakten seines Prozeßgegners dem Gericht als Beweismittel vorlegt, verletzt er seine Geheimhaltungspflicht nach § 460 a ASVG und macht sich des Vergehens der Verletzung des Amtsgeheimnisses nach § 310 Abs 1 StGB schuldig. Die Bestimmung des § 121 StGB (Verletzung von Berufsgeheimnissen) tritt gegenüber § 310 StGB zurück (materielle Subsidiarität). Schuldausschließungsgrund des Rechtsirrtums nach § 9 Abs 1 StGB, wenn die Vorlage der Akten über Anraten des Rechtsvertreters erfolgte.« Das trägt die Subsidiarität gegenüber § 310 (Feld `strengerAmtsgeheimnis`, Ergebnis `verdraengt`).
+* **§ 121, OGH RS0089728** (`ECLI:AT:OGH0002:1977:RS0089728`, 12Os15/77; 1977-03-24): »Ein Angestellter der Sozialversicherungsanstalt, der als Prüfer mit der Kontrolle der Ausfertigung von Bescheiden betraut ist, fällt unter den Beamtenbegriff des § 74 Z 4 StGB. Wenn ein solcher Angestellter in einem privaten Zivilprozeß Pensionsakten seines Prozeßgegners dem Gericht als Beweismittel vorlegt, verletzt er seine Geheimhaltungspflicht nach § 460 a ASVG und macht sich des Vergehens der Verletzung des Amtsgeheimnisses nach § 310 Abs 1 StGB schuldig. Die Bestimmung des § 121 StGB (Verletzung von Berufsgeheimnissen) tritt gegenüber § 310 StGB zurück (materielle Subsidiarität). Schuldausschließungsgrund des Rechtsirrtums nach § 9 Abs 1 StGB, wenn die Vorlage der Akten über Anraten des Rechtsvertreters erfolgte.« Das trägt die Subsidiarität gegenüber § 310 als materielle Subsidiarität (Feld `amtsgeheimnisVorrang`, Ergebnis `verdraengt`); der Rechtssatz sagt nichts über „strenger bedroht“.
 * **§ 121, OGH RS0051635** (`ECLI:AT:OGH0002:1979:RS0051635`, 10Os59/79; 9Os79/80; 9Os104/80; …; 1997-10-28): »Die ärztliche Schweigepflicht befreit nicht von der Pflicht zur Ablegung eines Zeugnisses.« Zeugnispflicht vor Gericht; nicht modelliert.
 * **§ 124, OGH RS0125292** (`ECLI:AT:OGH0002:2009:RS0125292`, 11Os74/09f (11Os75/09b); 2009-09-08): »Der Begriff Ausland in § 124 StGB ist nicht auf den Bereich außerhalb der EU (sogenannte Drittstaaten) beschränkt, sondern bezeichnet jeden Ort, der nicht Inland im Sinn des § 62 StGB ist, somit nicht zum Bundesgebiet gehört.« Das trägt das Feld `verwertungImAusland`: „Ausland“ ist jeder Ort, der nicht Inland im Sinn des § 62 ist, auch innerhalb der EU.
 * **§ 124, OGH RS0125351** (`ECLI:AT:OGH0002:2009:RS0125351`, 15Os67/09f; 2009-08-19): »jeden Ort, der nicht Inland im Sinn des § 62 StGB ist, somit nicht zum Bundesgebiet gehört« Bestätigt RS0125292.
@@ -47,7 +47,7 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 121 (
 ## Spannungen
 
 * **Abs 2 des § 121 und Abs 1a:** Abs 2 spricht von „die Tat“; ob die Absicht, einen Vermögensvorteil zuzuwenden oder einen Nachteil zuzufügen, auch das Verlangen nach Abs 1a qualifiziert, sagt der Wortlaut nicht. Das Modell wendet die Qualifikation nur auf Abs 1 und 3 an (Lesart; keine Rechtsprechung abgefragt). Ist Abs 1a der einzige erfüllte Weg, gilt der Rahmen des Abs 1.
-* **Subsidiaritätsvoraussetzung (RS0089728):** Der Rechtssatz sagt, § 121 trete hinter § 310 zurück; im Wortlaut des § 121 steht keine Subsidiaritätsklausel. Das Modell bildet das als Wertung `strengerAmtsgeheimnis` ab; die Frage der Reichweite entscheidet der Aufrufer.
+* **Subsidiaritätsvoraussetzung (RS0089728):** Der Rechtssatz sagt, § 121 trete hinter § 310 zurück; im Wortlaut des § 121 steht keine Subsidiaritätsklausel. Das Modell bildet das als Wertung `amtsgeheimnisVorrang` ab (die Tat ist nach § 310 zu beurteilen und § 121 tritt zurück); ob dazu der Vergleich der Strafdrohungen nötig ist, sagt der Rechtssatz nicht, die Reichweite entscheidet der Aufrufer.
 * **Subsidiaritätswirkung beim Ausland (§ 124):** Der Wortlaut nennt „im Ausland verwertet, verwendet oder sonst ausgewertet“; die Reichweite der Auswertung bleibt eine Wertung (RS0125292).
 
 ## Befunde
@@ -83,7 +83,7 @@ inductive Ergebnis where
   | rahmenOffen
   /-- § 121 Abs 5, § 122 Abs 4: Die Offenbarung oder Verwertung ist nach Inhalt und Form durch ein öffentliches oder berechtigtes privates Interesse gerechtfertigt; der Täter ist nicht zu bestrafen (der Tatbestand ist erfüllt). -/
   | nichtZuBestrafenInteresse
-  /-- Die Tat ist nach einer anderen Bestimmung (§ 310) strenger bedroht und § 121 tritt zurück. Nie „straflos“. -/
+  /-- Die Tat ist nach § 310 zu beurteilen und § 121 tritt zurück (materielle Subsidiarität, RS0089728). Nie „straflos“. -/
   | verdraengt
   deriving DecidableEq, Repr
 
@@ -195,20 +195,19 @@ structure Gesundheitsgeheimnis where
   absichtVorteilOderNachteil : Wertung := .offen
   /-- Abs 5: Ein öffentliches oder berechtigtes privates Interesse rechtfertigt die Offenbarung oder Verwertung nach Inhalt und Form (Wertung; RS0093020). -/
   berechtigtesInteresse : Wertung := .offen
-  /-- Die Tat ist nach § 310 strenger bedroht (Wertung; RS0089728). -/
-  strengerAmtsgeheimnis : Wertung := .offen
+  /-- Die Tat ist nach § 310 (Verletzung des Amtsgeheimnisses) zu beurteilen und § 121 tritt zurück: materielle Subsidiarität (Wertung; RS0089728, ohne Vergleich der Strafdrohungen). -/
+  amtsgeheimnisVorrang : Wertung := .offen
   deriving Repr
 
-/-- Der gemeinsame Kern der Abs 1 und 3: Geheimnis offenbart oder verwertet, kraft Berufes anvertraut, geeignet, ein berechtigtes Interesse zu verletzen.
-    @key p121/abs4 -/
+/-- Der gemeinsame Kern der Abs 1 und 3: Geheimnis offenbart oder verwertet, kraft Berufes anvertraut, geeignet, ein berechtigtes Interesse zu verletzen. -/
 def kern121 (s : Gesundheitsgeheimnis) : Wertung :=
   und (und s.geheimnisAnvertraut s.offenbartOderVerwertet) s.eignetVerletzung
 
-/-- § 121 Abs 1: Gesundheitsgeheimnis durch den Täterkreis.
-    @key p121/abs1 -/
+/-- § 121 Abs 1: Gesundheitsgeheimnis durch den Täterkreis (nach Abs 4 auch Hilfskräfte und Auszubildende, Feld `taeterkreisAbs1`).
+    @key p121/abs1 @key p121/abs4 -/
 def tatbestandAbs1 (s : Gesundheitsgeheimnis) : Wertung := und (und s.betrifftGesundheitszustand s.taeterkreisAbs1) (kern121 s)
 
-/-- § 121 Abs 3: Geheimnis eines Sachverständigen (nicht auf den Gesundheitszustand beschränkt).
+/-- § 121 Abs 3: Geheimnis eines Sachverständigen (nicht auf den Gesundheitszustand beschränkt; nach Abs 4 auch Hilfskräfte und Auszubildende, Feld `sachverstaendiger`).
     @key p121/abs3 -/
 def tatbestandAbs3 (s : Gesundheitsgeheimnis) : Wertung := und s.sachverstaendiger (kern121 s)
 
@@ -223,7 +222,7 @@ def beurteile121 (s : Gesundheitsgeheimnis) : Ergebnis :=
   mitInteresse s.berechtigtesInteresse t
     (match t with
      | .ja =>
-       match s.strengerAmtsgeheimnis with
+       match s.amtsgeheimnisVorrang with
        | .ja => .verdraengt
        | .offen => .offen
        | .nein =>
@@ -240,11 +239,11 @@ def beurteile121 (s : Gesundheitsgeheimnis) : Ergebnis :=
 /-- Ein Sachverhalt, in dem § 121 Abs 1 voll erfüllt ist (Beispiel). -/
 def voll121 : Gesundheitsgeheimnis :=
   { betrifftGesundheitszustand := .ja, taeterkreisAbs1 := .ja, sachverstaendiger := .nein, geheimnisAnvertraut := .ja, offenbartOderVerwertet := .ja,
-    eignetVerletzung := .ja, verlangtWiderrechtlich := .nein, absichtVorteilOderNachteil := .nein, berechtigtesInteresse := .nein, strengerAmtsgeheimnis := .nein }
+    eignetVerletzung := .ja, verlangtWiderrechtlich := .nein, absichtVorteilOderNachteil := .nein, berechtigtesInteresse := .nein, amtsgeheimnisVorrang := .nein }
 
 /-- Das Beispiel `voll121` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll121_entschieden :
-    voll121.betrifftGesundheitszustand ≠ .offen ∧ voll121.taeterkreisAbs1 ≠ .offen ∧ voll121.sachverstaendiger ≠ .offen ∧ voll121.geheimnisAnvertraut ≠ .offen ∧ voll121.offenbartOderVerwertet ≠ .offen ∧ voll121.eignetVerletzung ≠ .offen ∧ voll121.verlangtWiderrechtlich ≠ .offen ∧ voll121.absichtVorteilOderNachteil ≠ .offen ∧ voll121.berechtigtesInteresse ≠ .offen ∧ voll121.strengerAmtsgeheimnis ≠ .offen := by
+    voll121.betrifftGesundheitszustand ≠ .offen ∧ voll121.taeterkreisAbs1 ≠ .offen ∧ voll121.sachverstaendiger ≠ .offen ∧ voll121.geheimnisAnvertraut ≠ .offen ∧ voll121.offenbartOderVerwertet ≠ .offen ∧ voll121.eignetVerletzung ≠ .offen ∧ voll121.verlangtWiderrechtlich ≠ .offen ∧ voll121.absichtVorteilOderNachteil ≠ .offen ∧ voll121.berechtigtesInteresse ≠ .offen ∧ voll121.amtsgeheimnisVorrang ≠ .offen := by
   decide
 
 /-- Befund (§ 121, alle Ausgänge): Abs 1: bis zwei Jahre; mit Absicht (Abs 2): bis drei Jahre; Sachverständiger (Abs 3) auch ohne Gesundheitszustand; Verlangen (Abs 1a) allein: bis zwei Jahre; Interesse (Abs 5): `nichtZuBestrafenInteresse`; § 310: `verdraengt`;
@@ -257,8 +256,8 @@ theorem beurteile121_ausgaenge :
     beurteile121 { voll121 with taeterkreisAbs1 := .nein, offenbartOderVerwertet := .nein, verlangtWiderrechtlich := .ja } = .strafbar rahmen121Abs1 ∧
     beurteile121 { voll121 with berechtigtesInteresse := .ja } = .nichtZuBestrafenInteresse ∧
     beurteile121 { voll121 with berechtigtesInteresse := .offen } = .offen ∧
-    beurteile121 { voll121 with strengerAmtsgeheimnis := .ja } = .verdraengt ∧
-    beurteile121 { voll121 with strengerAmtsgeheimnis := .offen } = .offen ∧
+    beurteile121 { voll121 with amtsgeheimnisVorrang := .ja } = .verdraengt ∧
+    beurteile121 { voll121 with amtsgeheimnisVorrang := .offen } = .offen ∧
     beurteile121 { voll121 with taeterkreisAbs1 := .offen, verlangtWiderrechtlich := .ja } = .rahmenOffen ∧
     beurteile121 { voll121 with taeterkreisAbs1 := .nein } = .keinTatbestand ∧
     beurteile121 { voll121 with betrifftGesundheitszustand := .nein } = .keinTatbestand ∧
@@ -272,10 +271,10 @@ theorem beurteile121_ausgaenge :
     beurteile121 { voll121 with berechtigtesInteresse := .ja, taeterkreisAbs1 := .nein } = .keinTatbestand := by
   decide
 
-/-- **Satz (nie „straflos“ bei Verdrängung):** Ist § 121 erfüllt, § 310 strenger und kein Interesse gegeben, ist das Ergebnis `verdraengt`. -/
+/-- **Satz (nie „straflos“ bei Verdrängung):** Ist § 121 erfüllt, geht § 310 vor und ist kein Interesse gegeben, ist das Ergebnis `verdraengt`. -/
 theorem verdraengt_nie_straflos (s : Gesundheitsgeheimnis)
     (ht : oder (oder (tatbestandAbs1 s) (tatbestandAbs3 s)) (tatbestandAbs1a s) = .ja)
-    (hs : s.strengerAmtsgeheimnis = .ja) (hi : s.berechtigtesInteresse = .nein) : beurteile121 s = .verdraengt := by
+    (hs : s.amtsgeheimnisVorrang = .ja) (hi : s.berechtigtesInteresse = .nein) : beurteile121 s = .verdraengt := by
   unfold beurteile121
   simp only [ht, hs, hi, mitInteresse]
 
@@ -365,7 +364,9 @@ structure Auskundschaftung where
   vorsatzVerwertung : Wertung := .offen
   /-- § 124 Abs 1: Vorsatz, dass es im Ausland verwertet, verwendet oder sonst ausgewertet werde (Wertung; RS0125292). -/
   vorsatzAuslandsverwertung : Wertung := .offen
-  /-- § 124 Abs 2: Der Täter, der zur Wahrung verpflichtet ist, gibt das Geheimnis der Verwertung, Verwendung oder Auswertung im Ausland preis (Wertung). -/
+  /-- § 124 Abs 2: Der Täter ist zur Wahrung des Geheimnisses verpflichtet (Wertung). -/
+  zurWahrungVerpflichtet : Wertung := .offen
+  /-- § 124 Abs 2: Der Täter gibt das Geheimnis der Verwertung, Verwendung oder Auswertung im Ausland preis (Wertung). -/
   gibtPreisAusland : Wertung := .offen
   deriving Repr
 
@@ -376,7 +377,7 @@ def tatbestand123 (s : Auskundschaftung) : Wertung := und s.geschaeftsOderBetrie
 /-- § 124 Abs 1: Auskundschaften mit Vorsatz der Auslandsverwertung; Abs 2: Preisgabe an das Ausland.
     @key p124/abs1 @key p124/abs2 -/
 def tatbestand124 (s : Auskundschaftung) : Wertung :=
-  und s.geschaeftsOderBetriebsgeheimnis (oder (und s.kundschaftetAus s.vorsatzAuslandsverwertung) s.gibtPreisAusland)
+  und s.geschaeftsOderBetriebsgeheimnis (oder (und s.kundschaftetAus s.vorsatzAuslandsverwertung) (und s.zurWahrungVerpflichtet s.gibtPreisAusland))
 
 /-- § 123: bis drei Jahre. -/
 def beurteile123 (s : Auskundschaftung) : Ergebnis :=
@@ -394,11 +395,11 @@ def beurteile124 (s : Auskundschaftung) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem § 123 voll erfüllt ist (Beispiel). -/
 def voll123 : Auskundschaftung :=
-  { geschaeftsOderBetriebsgeheimnis := .ja, kundschaftetAus := .ja, vorsatzVerwertung := .ja, vorsatzAuslandsverwertung := .nein, gibtPreisAusland := .nein }
+  { geschaeftsOderBetriebsgeheimnis := .ja, kundschaftetAus := .ja, vorsatzVerwertung := .ja, vorsatzAuslandsverwertung := .nein, zurWahrungVerpflichtet := .nein, gibtPreisAusland := .nein }
 
 /-- Das Beispiel `voll123` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll123_entschieden :
-    voll123.geschaeftsOderBetriebsgeheimnis ≠ .offen ∧ voll123.kundschaftetAus ≠ .offen ∧ voll123.vorsatzVerwertung ≠ .offen ∧ voll123.vorsatzAuslandsverwertung ≠ .offen ∧ voll123.gibtPreisAusland ≠ .offen := by
+    voll123.geschaeftsOderBetriebsgeheimnis ≠ .offen ∧ voll123.kundschaftetAus ≠ .offen ∧ voll123.vorsatzVerwertung ≠ .offen ∧ voll123.vorsatzAuslandsverwertung ≠ .offen ∧ voll123.zurWahrungVerpflichtet ≠ .offen ∧ voll123.gibtPreisAusland ≠ .offen := by
   decide
 
 /-- Befund (§§ 123, 124, alle Ausgänge): § 123: bis drei Jahre; § 124 Abs 1 (Auslandsvorsatz) und Abs 2 (Preisgabe): sechs Monate bis fünf Jahre; ohne Geheimnis, ohne Auskundschaften, ohne Vorsatz: kein Tatbestand; offene Wertungen: `offen`. -/
@@ -411,7 +412,9 @@ theorem beurteile123_124_ausgaenge :
     beurteile123 { voll123 with vorsatzVerwertung := .offen } = .offen ∧
     beurteile123 { voll123 with geschaeftsOderBetriebsgeheimnis := .offen } = .offen ∧
     beurteile124 { voll123 with vorsatzVerwertung := .nein, vorsatzAuslandsverwertung := .ja } = .strafbar rahmen124 ∧
-    beurteile124 { voll123 with vorsatzVerwertung := .nein, kundschaftetAus := .nein, gibtPreisAusland := .ja } = .strafbar rahmen124 ∧
+    beurteile124 { voll123 with vorsatzVerwertung := .nein, kundschaftetAus := .nein, zurWahrungVerpflichtet := .ja, gibtPreisAusland := .ja } = .strafbar rahmen124 ∧
+    beurteile124 { voll123 with vorsatzVerwertung := .nein, kundschaftetAus := .nein, zurWahrungVerpflichtet := .nein, gibtPreisAusland := .ja } = .keinTatbestand ∧
+    beurteile124 { voll123 with vorsatzVerwertung := .nein, kundschaftetAus := .nein, zurWahrungVerpflichtet := .offen, gibtPreisAusland := .ja } = .offen ∧
     beurteile124 voll123 = .keinTatbestand ∧
     beurteile124 { voll123 with vorsatzAuslandsverwertung := .ja, kundschaftetAus := .nein } = .keinTatbestand ∧
     beurteile124 { voll123 with vorsatzAuslandsverwertung := .ja, geschaeftsOderBetriebsgeheimnis := .nein } = .keinTatbestand ∧

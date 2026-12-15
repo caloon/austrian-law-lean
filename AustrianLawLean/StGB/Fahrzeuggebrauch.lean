@@ -38,6 +38,7 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 136 (
 ## Spannungen
 
 * **Abs 4 Satz 2 und Satz 3:** Satz 2 (bloß vorübergehende Berechtigung kommt nicht in Betracht) steht hinter beiden Alternativen des Satzes 1; das Modell wendet ihn auf beide an. RS0132180 sagt für „anvertraut“ dasselbe (generelle Fahrerlaubnis). Satz 3 (Beteiligte sind ebenfalls nicht zu bestrafen) gilt nur „an einer solchen Tat“, also bei erfülltem Abs 4 für den Haupttäter; das Modell prüft das über eine eigene Wertung `taeterNachAbs4Straflos`.
+* **Hausgemeinschaft in Abs 4 Satz 1:** Der Wortlaut nennt Ehegatten, eingetragenen Partner, Verwandten in gerader Linie, Bruder oder Schwester und einen weiteren Angehörigen, wobei die Hausgemeinschaft genannt wird, in der der Täter mit dem Angehörigen lebt. Ob die Hausgemeinschaft für alle genannten Personen oder nur für den zuletzt genannten Angehörigen verlangt wird, sagt der Wortlaut nicht, und eine Rechtsprechung dazu wurde nicht gelesen. Das Modell nimmt die Wertung `angehoerigerBerechtigt` als Ganzes vom Aufrufer; er entscheidet mit der Wertung auch die Lesart (bei der engeren Lesart ist sie nur `ja`, wenn die Hausgemeinschaft für alle Personen vorliegt).
 * **Abs 2 und Abs 3 erster Fall:** Beide haben „bis zu zwei Jahren“; das Modell fasst sie zu einer Stufe zusammen (`rahmenZweiJahre`) und unterscheidet sie im Ergebnis nicht.
 
 ## Befunde
@@ -153,7 +154,7 @@ structure Fahrzeug where
   gewaltDurchHandlungNach129bis131 : Wertung := .offen
   /-- Abs 3: Der Schaden am Fahrzeug, an der Ladung oder durch Verbrauch von Betriebsmitteln in Cent; `none`, wenn unbekannt. -/
   schadenCent : Option Nat := none
-  /-- Abs 4: Die Berechtigung zur Verfügung steht einem Angehörigen in Hausgemeinschaft mit dem Täter zu (Wertung). -/
+  /-- Abs 4: Die Berechtigung zur Verfügung steht dem Ehegatten, eingetragenen Partner, Verwandten in gerader Linie, Bruder oder Schwester oder einem anderen Angehörigen zu, wobei der Aufrufer die Hausgemeinschaft nach seiner Lesart berücksichtigt (Wertung; siehe Spannungen). -/
   angehoerigerBerechtigt : Wertung := .offen
   /-- Abs 4: Das Fahrzeug war dem Täter von seinem dazu berechtigten Dienstgeber anvertraut (Wertung; RS0132180). -/
   dienstgeberAnvertraut : Wertung := .offen

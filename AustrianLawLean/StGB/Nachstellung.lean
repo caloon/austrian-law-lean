@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung vom 13. Dezember 2026, CC BY 4.0, StGB (Gesetzesnummer `10002296`): § 107a (`NOR40217853`), § 107b (`NOR40217854`), § 107c (`NOR40229319`).
 
 Die drei Paragraphen erfassen Taten, die erst durch ihre Dauer strafbar werden oder strenger bestraft werden: Verfolgen (§ 107a), Gewalt (§ 107b) und Belästigung im Netz (§ 107c). Das Modell trennt den
-**Tatbestand** (Wertungen mit der Voreinstellung `offen`, Kleene-Verknüpfung, die Handlungskataloge als Listen) vom **Strafrahmen** (Daten mit beidseitigen Grenzen) und rechnet die Jahresgrenzen
+**Tatbestand** (Wertungen mit der Voreinstellung `offen`, Kleene-Verknüpfung, die Handlungskataloge als Listen von Einträgen mit je einer Wertung) vom **Strafrahmen** (Daten mit beidseitigen Grenzen) und rechnet die Jahresgrenzen
 (Tatzeitraum übersteigt ein Jahr) mit Kalenderdaten (`Grundlagen.Datum`) aus. Rechtswidrigkeit und Schuld, Konkurrenz und Strafzumessung sind nicht modelliert; „strafbar“ heißt nur: Tatbestand erfüllt, dieser
 Rahmen ist anzuwenden.
 
@@ -48,17 +48,17 @@ Gestrichen: RS0121889 (zu § 107a; betrifft einen Unterlassungsanspruch nach § 
 ## Spannungen
 
 * **Die Rechtssätze zu § 107b zählen nach einer anderen Gliederung als der heutige Wortlaut.** RS0129716 spricht von § 107b Abs 3 Z 1 erster Fall, RS0127378 von Abs 4 zweiter Satz, RS0132318 von Abs 4 zweiter Fall; der heutige Text kennt Abs 3a Z 1 bis 3 und einen Abs 4 ohne Satzteilung. Das Modell ordnet die Aussagen nach ihrem Inhalt zu (Z 1: unmündig oder wehrlos, Z 3: wiederholte Straftaten gegen die sexuelle Integrität, Fristbeginn beim ersten Aggressionsakt); eine Entscheidung dazu ist nicht gelesen.
-* **Was „ein Jahr übersteigen“ heißt:** Der Wortlaut des § 107a Abs 3, des § 107b Abs 4 und des § 107c Abs 2 nennt keine Berechnung. Das Modell liest: Der Zeitraum übersteigt ein Jahr, wenn das Ende nach dem Tag liegt, der ein Jahr nach dem Beginn liegt (`uebersteigtEinJahr`, mit der Klemmregel des 29. Februar). Ob der letzte Tag mitzählt, sagt der Wortlaut nicht.
+* **Was „ein Jahr übersteigen“ heißt:** Der Wortlaut des § 107a Abs 3, des § 107b Abs 4 und des § 107c Abs 2 nennt keine Berechnung. Das Modell liest: Der Zeitraum übersteigt ein Jahr (`ja`), wenn das Ende nach dem Tag liegt, der ein Jahr nach dem Beginn liegt (`uebersteigtEinJahr`, mit der Klemmregel des 29. Februar), und nicht (`nein`), wenn es davor liegt. Fällt das Ende genau auf diesen Jahrestag, ist das Ergebnis `offen`, denn ob der letzte Tag mitzählt, sagt der Wortlaut nicht; die Stufe ist dann `rahmenOffen`.
 * **Abs 4 und die Ziffern 2 und 3 von Abs 3a:** Abs 4 nennt „eine Tat nach Abs. 3 oder Abs. 3a Z 1“; ein Erfolg nach der Ziffer 2 oder 3 (qualvolle Weise, wiederholte Straftaten gegen die sexuelle Selbstbestimmung) steigert nach dem Wortlaut nicht auf Abs 4. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
-* **Grenzen beidseitig (`rahmen_grenzen`, `ein_jahr_grenze`):** § 107a Abs 1 bis 12 Monate oder 720 Tagessätze, Abs 3 bis 36 Monate; § 107b Abs 1 bis 36 Monate, Abs 3 von 6 bis 60, Abs 3a von 12 bis 120, Abs 4 von 60 bis 180 und bei Tod 120 bis 240 Monate; § 107c Abs 1 bis 12 Monate oder 720 Tagessätze, Abs 2 bis 36 Monate. Bei genau einem Jahr gilt die Jahresgrenze noch nicht, einen Tag danach schon.
+* **Grenzen beidseitig (`rahmen_grenzen`, `ein_jahr_grenze`):** § 107a Abs 1 bis 12 Monate oder 720 Tagessätze, Abs 3 bis 36 Monate; § 107b Abs 1 bis 36 Monate, Abs 3 von 6 bis 60, Abs 3a von 12 bis 120, Abs 4 von 60 bis 180 und bei Tod 120 bis 240 Monate; § 107c Abs 1 bis 12 Monate oder 720 Tagessätze, Abs 2 bis 36 Monate. Am Jahrestag selbst ist die Jahresgrenze offen, einen Tag davor gilt sie nicht, einen Tag danach schon.
 * **Verbrechen und Vergehen (`rahmen_deliktsart`):** § 107a und § 107c sind Vergehen, § 107b Abs 1 bis 3 (bis 5 Jahre) ist ab Abs 3 ein Verbrechen; Abs 1 (bis 3 Jahre) ist ein Vergehen.
-* **Katalog der Verfolgungshandlungen (`ohne_handlung_kein_tatbestand107a`):** Ohne Handlung aus dem Katalog des § 107a Abs 2 (leere Liste) ist die Tat nicht erfüllt.
-* **Strenger bedroht, dann nicht nach § 107b (`strenger_bedroht_verdraengt`):** Ist die Tat nach anderer Bestimmung mit strengerer Strafe bedroht, ist sie nicht nach § 107b zu bestrafen (Abs 5); das ist nie „straflos“.
+* **Katalog der Verfolgungshandlungen mit Wertung je Eintrag (`ohne_handlung_kein_tatbestand107a`, `offene_handlung_offen`):** Hat der Aufrufer keine Handlung aus dem Katalog des § 107a Abs 2 festgestellt (leere Liste, alle Einträge `nein`), ist die Tat nicht erfüllt; ist ein Eintrag `offen` und keiner `ja`, ist das Ergebnis `offen`.
+* **Strenger bedroht, dann nicht nach § 107b (`strenger_bedroht_verdraengt`):** Ist die Tat nach anderer Bestimmung mit strengerer Strafe bedroht, ist sie nicht nach § 107b zu bestrafen (Abs 5); das ist nie „straflos“. Steht das fest (`ja`), ist das Ergebnis `verdraengt`, auch wenn der Tatbestand des Abs 1 noch offen ist („feststehend schlägt offen“); nur ein feststehend fehlender Tatbestand bleibt `keinTatbestand`.
 * **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (widerrechtlich, beharrlich, geeignet, längere Zeit, Gewalt, umfassende Kontrolle, erhebliche Einschränkung, wehrlos, qualvoll, größere Zahl von Menschen, Folge, Zurechnung, Vorsatz), sind Wertungen des Aufrufers. Die Zuordnung einer Handlung zu den Katalogen
-  (Abs 2 Z 1 bis 5) trifft der Aufrufer; das Modell zählt nur, ob eine Handlung aus dem Katalog vorliegt. Wann die einzelnen Handlungen der §§ 107a bis 107c Ehrdelikte sind (§ 107c Abs 1 Z 1), regelt `StGB.Ehre`. Die Altersgrenze der Unmündigkeit ist nicht berechnet (Wertung `opferUnmuendigOderWehrlos`).
+  (Abs 2 Z 1 bis 5) trifft der Aufrufer mit der Wertung je Eintrag; das Modell verknüpft diese Wertungen mit Kleene-„oder“. Wann die einzelnen Handlungen der §§ 107a bis 107c Ehrdelikte sind (§ 107c Abs 1 Z 1), regelt `StGB.Ehre`. Die Altersgrenze der Unmündigkeit ist nicht berechnet (Wertung `opferUnmuendigOderWehrlos`).
 
 ## Nicht modelliert
 
@@ -148,14 +148,20 @@ theorem rahmen_deliktsart :
     AllgemeinerTeil.deliktsart true (alsDrohung rahmen107bAbs4Tod) = .verbrechen := by
   decide
 
-/-- Der Zeitraum von `beginn` bis `ende` übersteigt ein Jahr (Lesart): Das Ende liegt nach dem Tag, der ein Jahr nach dem Beginn liegt (Klemmregel für den 29. Februar).
+/-- Der Zeitraum von `beginn` bis `ende` übersteigt ein Jahr (Lesart): `ja`, wenn das Ende nach dem Tag liegt, der ein Jahr nach dem Beginn liegt (Klemmregel für den 29. Februar), `nein`, wenn es davor liegt, am Jahrestag selbst `offen` (ob der letzte Tag mitzählt, sagt der Wortlaut nicht).
     @key p107a/abs3 @key p107b/abs4 @key p107c/abs2 -/
-def uebersteigtEinJahr (beginn ende : Datum) : Bool := Datum.lt (Datum.plusJahre beginn 1) ende
+def uebersteigtEinJahr (beginn ende : Datum) : Wertung :=
+  let jahrestag := Datum.plusJahre beginn 1
+  if Datum.lt jahrestag ende then .ja else if Datum.lt ende jahrestag then .nein else .offen
 
-/-- **Satz (Jahresgrenze beidseitig):** Genau ein Jahr nach dem Beginn übersteigt nicht, einen Tag danach schon; ein Beginn am 29. Februar 2024 ergibt den 28. Februar 2025 als Jahrestag. -/
+/-- Kleene-„oder“ über die Wertungen der Katalogeinträge: `ja`, wenn ein Eintrag `ja` ist, sonst `offen`, wenn einer `offen` ist, sonst `nein` (auch bei leerer Liste). -/
+def irgendeins {α : Type} (l : List (α × Wertung)) : Wertung :=
+  l.foldr (fun p acc => oder p.2 acc) .nein
+
+/-- **Satz (Jahresgrenze beidseitig):** Einen Tag vor dem Jahrestag übersteigt der Zeitraum nicht, am Jahrestag ist es offen, einen Tag danach übersteigt er; ein Beginn am 29. Februar 2024 ergibt den 28. Februar 2025 als Jahrestag. -/
 theorem ein_jahr_grenze :
-    uebersteigtEinJahr ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧ uebersteigtEinJahr ⟨2025, 1, 1⟩ ⟨2026, 1, 2⟩ = true ∧
-    uebersteigtEinJahr ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = false ∧ uebersteigtEinJahr ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = true := by
+    uebersteigtEinJahr ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ = .nein ∧ uebersteigtEinJahr ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧ uebersteigtEinJahr ⟨2025, 1, 1⟩ ⟨2026, 1, 2⟩ = .ja ∧
+    uebersteigtEinJahr ⟨2024, 2, 29⟩ ⟨2025, 2, 27⟩ = .nein ∧ uebersteigtEinJahr ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = .offen ∧ uebersteigtEinJahr ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = .ja := by
   decide
 
 /-- Aus einer Liste von Bedingungen mit Rahmen (höchster zuerst) wählt die Rechtsfolge: Der erste Rahmen, dessen Bedingung `ja` ist, gilt, wenn vorher keine Bedingung offen war; war vorher eine offen, ist
@@ -193,8 +199,8 @@ inductive Verfolgungshandlung where
 structure Sachverhalt107a where
   /-- Die Verfolgung ist widerrechtlich (Wertung). -/
   widerrechtlich : Wertung := .offen
-  /-- Die Handlungen aus dem Katalog des Abs 2 (Tatsache; leer, wenn keine vorliegt). -/
-  handlungen : List Verfolgungshandlung
+  /-- Die Handlungen des Katalogs von Abs 2, jede mit der Wertung, ob sie vorliegt (`ja`, `nein`, `offen`). Die leere Liste heißt: Der Aufrufer hat keine Handlung festgestellt. -/
+  handlungen : List (Verfolgungshandlung × Wertung)
   /-- Die Weise ist geeignet, die Person in ihrer Lebensführung unzumutbar zu beeinträchtigen (Wertung; Rechtsfrage nach RS0132824). -/
   eignungLebensfuehrung : Wertung := .offen
   /-- Die Handlungen werden eine längere Zeit hindurch fortgesetzt, die Verfolgung ist also beharrlich (Wertung; RS0130054). -/
@@ -212,12 +218,12 @@ structure Sachverhalt107a where
 /-- § 107a Abs 1 und 2: widerrechtlich beharrlich verfolgen, mit einer Handlung des Katalogs, in geeigneter Weise, vorsätzlich (Kleene-„und“).
     @key p107a/abs1 @key p107a/abs2 -/
 def tatbestand107a (s : Sachverhalt107a) : Wertung :=
-  und (und s.widerrechtlich (ofBool (!s.handlungen.isEmpty))) (und (und s.eignungLebensfuehrung s.beharrlich) s.vorsatz)
+  und (und s.widerrechtlich (irgendeins s.handlungen)) (und (und s.eignungLebensfuehrung s.beharrlich) s.vorsatz)
 
 /-- Abs 3: Der Tatzeitraum übersteigt ein Jahr, oder die Tat hat den Selbstmord oder einen Selbstmordversuch zur Folge (Kleene-„oder“).
     @key p107a/abs3 -/
 def qualifikation107a (s : Sachverhalt107a) : Wertung :=
-  oder (ofBool (uebersteigtEinJahr s.beginn s.ende)) s.selbstmordFolge
+  oder (uebersteigtEinJahr s.beginn s.ende) s.selbstmordFolge
 
 /-- § 107a: Der Tatbestand, dann der Rahmen: bis zu einem Jahr oder 720 Tagessätze, mit Qualifikation (Abs 3) bis zu drei Jahren; bei offener Qualifikation `rahmenOffen`.
     @key p107a/abs1 @key p107a/abs3 -/
@@ -229,7 +235,7 @@ def beurteile107a (s : Sachverhalt107a) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem § 107a Abs 1 voll erfüllt ist: Aufsuchen der Nähe über sechs Monate, ohne Folge (Beispiel). -/
 def voll107a : Sachverhalt107a :=
-  { widerrechtlich := .ja, handlungen := [.naehe], eignungLebensfuehrung := .ja, beharrlich := .ja, vorsatz := .ja,
+  { widerrechtlich := .ja, handlungen := [(.naehe, .ja)], eignungLebensfuehrung := .ja, beharrlich := .ja, vorsatz := .ja,
     beginn := ⟨2025, 1, 1⟩, ende := ⟨2025, 7, 1⟩, selbstmordFolge := .nein }
 
 /-- Das Beispiel `voll107a` ist vollständig entschieden: Keine Wertung ist `offen`. -/
@@ -239,14 +245,15 @@ theorem voll107a_entschieden :
 
 /-- Die Beispieldaten von `voll107a` (Zahlen, Listen, Daten) sind festgelegt; die Sätze über das Beispiel stützen sich darauf. -/
 theorem voll107a_beispieldaten :
-    voll107a.handlungen = [.naehe] ∧ voll107a.beginn = ⟨2025, 1, 1⟩ ∧ voll107a.ende = ⟨2025, 7, 1⟩ :=
+    voll107a.handlungen = [(.naehe, .ja)] ∧ voll107a.beginn = ⟨2025, 1, 1⟩ ∧ voll107a.ende = ⟨2025, 7, 1⟩ :=
   ⟨rfl, rfl, rfl⟩
 
 /-- Befund (§ 107a, alle Ausgänge): Abs 1: bis zu einem Jahr oder 720 Tagessätze; Tatzeitraum über einem Jahr oder Selbstmord: bis zu drei Jahren; offene Folge: `rahmenOffen`;
     ohne Widerrechtlichkeit, Handlung, Eignung, Beharrlichkeit oder Vorsatz: kein Tatbestand; offene Wertung: `offen`. -/
 theorem beurteile107a_ausgaenge :
     beurteile107a voll107a = .strafbar rahmenJahr ∧
-    beurteile107a { voll107a with ende := ⟨2026, 1, 1⟩ } = .strafbar rahmenJahr ∧
+    beurteile107a { voll107a with ende := ⟨2025, 12, 31⟩ } = .strafbar rahmenJahr ∧
+    beurteile107a { voll107a with ende := ⟨2026, 1, 1⟩ } = .rahmenOffen ∧
     beurteile107a { voll107a with ende := ⟨2026, 1, 2⟩ } = .strafbar rahmenDreiJahre ∧
     beurteile107a { voll107a with selbstmordFolge := .ja } = .strafbar rahmenDreiJahre ∧
     beurteile107a { voll107a with selbstmordFolge := .offen } = .rahmenOffen ∧
@@ -260,13 +267,21 @@ theorem beurteile107a_ausgaenge :
     beurteile107a { voll107a with eignungLebensfuehrung := .offen } = .offen ∧
     beurteile107a { voll107a with beharrlich := .offen } = .offen ∧
     beurteile107a { voll107a with vorsatz := .offen } = .offen ∧
-    beurteile107a { voll107a with handlungen := [.kontakt, .veroeffentlichung] } = .strafbar rahmenJahr := by
+    beurteile107a { voll107a with handlungen := [(.kontakt, .ja), (.veroeffentlichung, .ja)] } = .strafbar rahmenJahr ∧
+    beurteile107a { voll107a with handlungen := [(.naehe, .offen)] } = .offen ∧
+    beurteile107a { voll107a with handlungen := [(.naehe, .nein), (.kontakt, .offen)] } = .offen ∧
+    beurteile107a { voll107a with handlungen := [(.naehe, .offen), (.kontakt, .ja)] } = .strafbar rahmenJahr ∧
+    beurteile107a { voll107a with handlungen := [(.naehe, .nein)] } = .keinTatbestand := by
   decide
 
-/-- **Satz (geschlossener Katalog):** Ohne Handlung aus dem Katalog des Abs 2 ist § 107a nicht erfüllt, was die Wertungen auch sind. -/
-theorem ohne_handlung_kein_tatbestand107a (s : Sachverhalt107a) (h : s.handlungen = []) : beurteile107a s = .keinTatbestand := by
+/-- **Satz (geschlossener Katalog):** Hat der Aufrufer keine Handlung aus dem Katalog des Abs 2 festgestellt (kein Eintrag `ja` oder `offen`, etwa die leere Liste), ist § 107a nicht erfüllt, was die Wertungen auch sind. -/
+theorem ohne_handlung_kein_tatbestand107a (s : Sachverhalt107a) (h : irgendeins s.handlungen = .nein) : beurteile107a s = .keinTatbestand := by
   unfold beurteile107a tatbestand107a
-  cases s.widerrechtlich <;> simp [h, und, ofBool]
+  cases s.widerrechtlich <;> simp [h, und]
+
+/-- **Satz (Katalogeintrag offen):** Ist der einzige Eintrag `offen` und stehen die übrigen Merkmale fest, ist das Ergebnis `offen`, nicht `keinTatbestand`. -/
+theorem offene_handlung_offen : beurteile107a { voll107a with handlungen := [(.kontakt, .offen)] } = .offen := by
+  decide
 
 /-- **Satz (offen bleibt offen):** Ist der Tatbestand offen, ist das Ergebnis `offen`, nie ein Rahmen und nie `keinTatbestand`. -/
 theorem offen_bleibt_offen107a (s : Sachverhalt107a) (h : tatbestand107a s = .offen) : beurteile107a s = .offen := by
@@ -333,20 +348,18 @@ def grundlageAbs4 (s : Sachverhalt107b) : Wertung := oder (abs3_107b s) (abs3aZ1
 /-- Abs 4, erster Teil: schwere Dauerfolgen oder Gewalt länger als ein Jahr (Kleene-„oder“).
     @key p107b/abs4 -/
 def folgeAbs4 (s : Sachverhalt107b) : Wertung :=
-  oder s.schwereDauerfolgen (ofBool (uebersteigtEinJahr s.beginnErsterAkt s.ende))
+  oder s.schwereDauerfolgen (uebersteigtEinJahr s.beginnErsterAkt s.ende)
 
 /-- § 107b: Der Tatbestand des Abs 1, dann, wenn die Tat nicht nach anderer Bestimmung strenger bedroht ist (Abs 5: `verdraengt`), die höchste Stufe, deren Bedingung feststeht:
     Tod (Abs 4, 10 bis 20 Jahre), Dauerfolgen oder mehr als ein Jahr (Abs 4, 5 bis 15 Jahre), Abs 3a (1 bis 10 Jahre), Abs 3 (6 Monate bis 5 Jahre), sonst Abs 1 (bis 3 Jahre).
     @key p107b/abs1 @key p107b/abs3 @key p107b/abs3a @key p107b/abs4 @key p107b/abs5 -/
 def beurteile107b (s : Sachverhalt107b) : Ergebnis :=
-  match grund107b s with
-  | .nein => .keinTatbestand
-  | .offen => .offen
-  | .ja =>
-    match s.strengerBedroht with
-    | .ja => .verdraengt
-    | .offen => .rahmenOffen
-    | .nein =>
+  match grund107b s, s.strengerBedroht with
+  | .nein, _ => .keinTatbestand
+  | _, .ja => .verdraengt
+  | .offen, _ => .offen
+  | .ja, .offen => .rahmenOffen
+  | .ja, .nein =>
       waehleRahmen
         [(und (grundlageAbs4 s) s.todesfolge, rahmen107bAbs4Tod), (und (grundlageAbs4 s) (folgeAbs4 s), rahmen107bAbs4),
          (abs3a_107b s, rahmen107bAbs3a), (abs3_107b s, rahmen107bAbs3)]
@@ -381,7 +394,8 @@ theorem beurteile107b_stufen :
     beurteile107b { voll107b with opferUnmuendigOderWehrlos := .ja, schwereDauerfolgen := .ja } = .strafbar rahmen107bAbs4 ∧
     beurteile107b { voll107b with schwereDauerfolgen := .ja } = .strafbar rahmen107bAbs1 ∧
     beurteile107b { voll107b with kontrolleOderEinschraenkung := .ja, ende := ⟨2026, 1, 2⟩ } = .strafbar rahmen107bAbs4 ∧
-    beurteile107b { voll107b with kontrolleOderEinschraenkung := .ja, ende := ⟨2026, 1, 1⟩ } = .strafbar rahmen107bAbs3 ∧
+    beurteile107b { voll107b with kontrolleOderEinschraenkung := .ja, ende := ⟨2025, 12, 31⟩ } = .strafbar rahmen107bAbs3 ∧
+    beurteile107b { voll107b with kontrolleOderEinschraenkung := .ja, ende := ⟨2026, 1, 1⟩ } = .rahmenOffen ∧
     beurteile107b { voll107b with kontrolleOderEinschraenkung := .ja, todesfolge := .ja } = .strafbar rahmen107bAbs4Tod ∧
     beurteile107b { voll107b with opferUnmuendigOderWehrlos := .ja, todesfolge := .ja } = .strafbar rahmen107bAbs4Tod ∧
     beurteile107b { voll107b with todesfolge := .ja } = .strafbar rahmen107bAbs1 := by
@@ -397,6 +411,8 @@ theorem beurteile107b_ausgaenge :
     beurteile107b { voll107b with gewalt := .offen } = .offen ∧
     beurteile107b { voll107b with laengereZeitFortgesetzt := .offen } = .offen ∧
     beurteile107b { voll107b with strengerBedroht := .ja } = .verdraengt ∧
+    beurteile107b { voll107b with strengerBedroht := .ja, gewalt := .offen } = .verdraengt ∧
+    beurteile107b { voll107b with strengerBedroht := .ja, gewalt := .nein } = .keinTatbestand ∧
     beurteile107b { voll107b with strengerBedroht := .offen } = .rahmenOffen ∧
     beurteile107b { voll107b with kontrolleOderEinschraenkung := .offen } = .rahmenOffen ∧
     beurteile107b { voll107b with opferUnmuendigOderWehrlos := .offen } = .rahmenOffen ∧
@@ -409,6 +425,13 @@ theorem strenger_bedroht_verdraengt (s : Sachverhalt107b) (h : grund107b s = .ja
     beurteile107b s = .verdraengt := by
   unfold beurteile107b
   rw [h, hs]
+
+/-- **Satz (feststehend schlägt offen):** Steht die strengere Bedrohung nach anderer Bestimmung fest und ist der Tatbestand des Abs 1 nicht feststehend verneint, ist das Ergebnis `verdraengt`, auch wenn der Tatbestand offen ist. -/
+theorem verdraengt_auch_bei_offenem_tatbestand (s : Sachverhalt107b) (h : grund107b s ≠ .nein) (hs : s.strengerBedroht = .ja) :
+    beurteile107b s = .verdraengt := by
+  unfold beurteile107b
+  rw [hs]
+  cases hg : grund107b s <;> simp_all
 
 /-- **Satz (Z 2 und Z 3 steigern nicht auf Abs 4):** Ohne Abs 3 oder Abs 3a Z 1 ergibt auch eine Todesfolge keinen Rahmen des Abs 4 (Wortlaut: „eine Tat nach Abs. 3 oder Abs. 3a Z 1“). -/
 theorem ohne_grundlage_kein_abs4 (s : Sachverhalt107b) (h : grundlageAbs4 s = .nein) (hg : grund107b s = .ja) (hs : s.strengerBedroht = .nein) :
@@ -453,7 +476,7 @@ def tatbestand107c (s : Sachverhalt107c) : Wertung :=
     @key p107c/abs2 -/
 def qualifikation107c (s : Sachverhalt107c) : Wertung :=
   oder s.selbstmordFolge
-    (oder (ofBool (uebersteigtEinJahr s.beginnTathandlungen s.endeTathandlungen)) (ofBool (uebersteigtEinJahr s.beginnWahrnehmbarkeit s.endeWahrnehmbarkeit)))
+    (oder (uebersteigtEinJahr s.beginnTathandlungen s.endeTathandlungen) (uebersteigtEinJahr s.beginnWahrnehmbarkeit s.endeWahrnehmbarkeit))
 
 /-- § 107c: Der Tatbestand, dann der Rahmen: bis zu einem Jahr oder 720 Tagessätze, mit Qualifikation (Abs 2) bis zu drei Jahren; bei offener Qualifikation `rahmenOffen`.
     @key p107c/abs1/s1 @key p107c/abs2 -/
@@ -488,9 +511,11 @@ theorem beurteile107c_ausgaenge :
     beurteile107c { voll107c with selbstmordFolge := .ja } = .strafbar rahmenDreiJahre ∧
     beurteile107c { voll107c with selbstmordFolge := .offen } = .rahmenOffen ∧
     beurteile107c { voll107c with endeTathandlungen := ⟨2026, 3, 2⟩ } = .strafbar rahmenDreiJahre ∧
-    beurteile107c { voll107c with endeTathandlungen := ⟨2026, 3, 1⟩ } = .strafbar rahmenJahr ∧
+    beurteile107c { voll107c with endeTathandlungen := ⟨2026, 2, 28⟩ } = .strafbar rahmenJahr ∧
+    beurteile107c { voll107c with endeTathandlungen := ⟨2026, 3, 1⟩ } = .rahmenOffen ∧
     beurteile107c { voll107c with endeWahrnehmbarkeit := ⟨2026, 3, 2⟩ } = .strafbar rahmenDreiJahre ∧
-    beurteile107c { voll107c with endeWahrnehmbarkeit := ⟨2026, 3, 1⟩ } = .strafbar rahmenJahr ∧
+    beurteile107c { voll107c with endeWahrnehmbarkeit := ⟨2026, 2, 28⟩ } = .strafbar rahmenJahr ∧
+    beurteile107c { voll107c with endeWahrnehmbarkeit := ⟨2026, 3, 1⟩ } = .rahmenOffen ∧
     beurteile107c { voll107c with imWegTelekommunikation := .nein } = .keinTatbestand ∧
     beurteile107c { voll107c with eignungLebensfuehrung := .nein } = .keinTatbestand ∧
     beurteile107c { voll107c with vorsatz := .nein } = .keinTatbestand ∧

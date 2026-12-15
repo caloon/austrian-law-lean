@@ -36,6 +36,7 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 109 (
 ## Spannungen
 
 * **Abs 1 und Abs 3 schließen einander aus (RS0109115):** Der Wortlaut des Abs 3 („Wer auf die im Abs. 1 geschilderte Weise … eindringt, wobei …“) lässt offen, ob Abs 3 ein Qualifikationstatbestand zu Abs 1 ist. Der Rechtssatz sagt: eigenständige Delikte, einander ausschließend. Das Modell folgt dem Rechtssatz (`abs3_schliesst_abs1_aus`); bei Qualifikationsverhältnis hätte derselbe Sachverhalt beide Rahmen.
+* **„Eines anderen“ in Abs 3 (`ohne_fremd_kein_tatbestand`):** Der Wortlaut des Abs 3 nennt das Merkmal „eines anderen“ nicht; § 109 Abs 1 verlangt die „Wohnstätte eines anderen“. Das Modell verlangt `fremd` auch bei Abs 3, weil Abs 3 „auf die im Abs. 1 geschilderte Weise“ eindringt und der Schutz das Hausrecht eines anderen betrifft (RS0105918: Schutz unabhängig von der rechtlichen Position der Person, die das Hausrecht in Anspruch nimmt). Das ist eine Lesart; eine Rechtsprechung dazu, ob der Abs 3 das Merkmal ausdrücklich fordert, wurde nicht gelesen.
 * **Tatobjekt und Ermächtigung (RS0093038):** Der Rechtssatz nennt als Tatobjekt „auch“ den Ermächtigungsberechtigten im Sinn des Abs 2. Der Wortlaut des Abs 2 kennt nur die Ermächtigung „des in seinen Rechten Verletzten“; wer das ist, entscheidet der Aufrufer (`ermaechtigung`).
 
 ## Befunde
@@ -202,6 +203,9 @@ theorem beurteile_ausgaenge :
     beurteile { voll with wohnstaette := .nein, anderesGeschuetztesObjekt := .ja, mehrerePersonen := .ja } = .strafbar rahmenAbs3 ∧
     beurteile { voll with wohnstaette := .nein, anderesGeschuetztesObjekt := .nein, mehrerePersonen := .ja } = .keinTatbestand ∧
     beurteile { voll with fremd := .nein } = .keinTatbestand ∧
+    beurteile { voll with fremd := .nein, mehrerePersonen := .ja } = .keinTatbestand ∧
+    beurteile { voll with fremd := .nein, gewaltAbsicht := .ja, wohnstaette := .nein, anderesGeschuetztesObjekt := .ja } = .keinTatbestand ∧
+    beurteile { voll with fremd := .offen, mehrerePersonen := .ja } = .offen ∧
     beurteile { voll with vorsatz := .nein } = .keinTatbestand ∧
     beurteile { voll with gewalt := .offen } = .offen ∧
     beurteile { voll with wohnstaette := .offen } = .offen ∧
@@ -228,6 +232,11 @@ theorem und_nein_rechts (a : Wertung) : und a .nein = .nein := by
 theorem ohne_vorsatz_kein_tatbestand (s : Sachverhalt) (h : s.vorsatz = .nein) : beurteile s = .keinTatbestand := by
   unfold beurteile tatbestandAbs1 tatbestandAbs3
   simp [h, und_nein_rechts, oder]
+
+/-- **Satz (nie ohne fremdes Objekt):** Ist das Objekt nicht fremd, ist § 109 nicht erfüllt, auch nicht in der Erschwerung des Abs 3, gleich wie die übrigen Wertungen ausfallen. -/
+theorem ohne_fremd_kein_tatbestand (s : Sachverhalt) (h : s.fremd = .nein) : beurteile s = .keinTatbestand := by
+  unfold beurteile tatbestandAbs1 tatbestandAbs3
+  cases weise s <;> cases s.wohnstaette <;> cases s.anderesGeschuetztesObjekt <;> simp [h, und, oder]
 
 /-- **Satz (offen bleibt offen):** Ist der Tatbestand offen, ist das Ergebnis `offen`, nie ein Rahmen und nie `keinTatbestand`. -/
 theorem offen_bleibt_offen (s : Sachverhalt) (h : oder (tatbestandAbs1 s) (tatbestandAbs3 s) = .offen) : beurteile s = .offen := by

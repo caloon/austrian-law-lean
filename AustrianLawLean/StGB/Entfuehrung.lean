@@ -1,6 +1,5 @@
 import AustrianLawLean.StGB.Ehre
 import AustrianLawLean.StGB.AllgemeinerTeil
-import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 
 /-!
 # Entführung, erpresserische Entführung und Überlieferung an eine ausländische Macht (§§ 101, 102, 103 StGB)
@@ -50,14 +49,14 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 101 (
 * **Alle Rahmen sind Verbrechen (`alle_rahmen_verbrechen`):** Die Untergrenzen und Obergrenzen (§ 101: 6 Monate bis 5 Jahre; § 102 Abs 1 und 2: 10 bis 20 Jahre; Abs 4: 6 Monate bis 5 Jahre; § 103: 10 bis 20 Jahre, Abs 2 5 bis 10 Jahre) liegen über drei Jahren Höchststrafe (§ 17 Abs 1, `StGB.AllgemeinerTeil.deliktsart`).
 * **Todesfolge (`todesfolge_lebenslang`):** Bei Todesfolge steht neben 10 bis 20 Jahren die lebenslange Freiheitsstrafe zur Wahl; das Ergebnis `strafbarLebenslang` trägt beides.
 * **Ohne Nötigungsabsicht keine erpresserische Entführung (`ohne_absicht_kein_abs1`):** Wer entführt, ohne einen Dritten nötigen zu wollen, erfüllt Abs 1 nicht; Abs 2 Z 2 erfasst nur die spätere Ausnützung.
-* **Grenzfälle der Unmündigkeit (`unmuendig_grenze`):** § 101 verlangt eine unmündige Person: 13 Jahre ja, 14 Jahre nein (Annahme zur Altersgrenze unten).
+* **Grenzfälle der Unmündigkeit (`unmuendig_grenze`):** § 101 verlangt eine unmündige Person: 13 Jahre ja, 14 Jahre nein (§ 74 Abs 1 Z 1 StGB).
 * **Rahmen nur bei feststehenden Wertungen:** Ist eine Wertung der Tatbestände `offen` und keine `nein`, ist das Ergebnis `offen`; ist der Tatbestand erfüllt, aber die Privilegierung (§ 102 Abs 4, § 103 Abs 2) offen, ist das Ergebnis `rahmenOffen`. Nie wird daraus ein Rahmen oder „straflos“.
-* **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (entführt, bemächtigt, Gewalt, gefährliche Drohung, List, Absicht, geisteskrank, zum Widerstand unfähig, ernstlicher Schaden, erhebliche Gefahr, ausländische Macht, Vorsatz), sind Wertungen des Aufrufers. „Unmündig“ ist nach der Altersgrenze des ABGB (§ 21 Abs 2: unter 14 Jahren, `ABGB.Geschaeftsfaehigkeit.unmuendig`) berechnet; ob das StGB dieselbe Grenze verwendet, wurde nicht abgefragt. Vorsatz (§ 7 Abs 1) steht als Wertung `vorsatz` in jedem Tatbestand. Der Tod als Folge (§ 102 Abs 3) ist eine Tatsache (`todesfolge`) und schlägt die Privilegierung des Abs 4 (Lesart, siehe Spannungen).
+* **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (entführt, bemächtigt, Gewalt, gefährliche Drohung, List, Absicht, geisteskrank, zum Widerstand unfähig, ernstlicher Schaden, erhebliche Gefahr, ausländische Macht, Vorsatz), sind Wertungen des Aufrufers. „Unmündig“ ist nach § 74 Abs 1 Z 1 StGB berechnet (wer das vierzehnte Lebensjahr noch nicht vollendet hat). Vorsatz (§ 7 Abs 1) steht als Wertung `vorsatz` in jedem Tatbestand. Der Tod als Folge (§ 102 Abs 3) und seine Zurechnung (§ 7 Abs 2) sind Wertungen (`todesfolge`, `folgeZuzurechnen`); eine offene Folge gibt `rahmenOffen`. Die Todesfolge schlägt die Privilegierung des Abs 4 (Lesart, siehe Spannungen).
 
 ## Nicht modelliert
 
 * Konkurrenz mit anderen Delikten (RS0092862, RS0127940, RS0090761, RS0110268), die Schuldgewichtung nach § 32 (RS0119072), Rechtswidrigkeit und Schuld, Strafzumessung innerhalb des Rahmens, Versuch (§ 15), Beteiligung (§ 12) und Verjährung.
-* Die Begriffe „Gewalt“, „entführt“, „bemächtigt“, „List“, „geisteskrank“ und „ernstlicher Schaden“ im Einzelnen (nur als Wertungen des Aufrufers), die Altersgrenze der Unmündigkeit im StGB selbst und die übrigen Rechtssätze zu § 102 (20 weitere Treffer, nicht abgefragt).
+* Die Begriffe „Gewalt“, „entführt“, „bemächtigt“, „List“, „geisteskrank“ und „ernstlicher Schaden“ im Einzelnen (nur als Wertungen des Aufrufers), die übrigen Rechtssätze zu § 102 (20 weitere Treffer, nicht abgefragt).
 * Zu § 103, § 104 und den folgenden Paragraphen dieses Pakets, soweit sie hier nicht stehen: siehe die jeweiligen Module.
 
 Keine Rechtsauskunft. Siehe README.
@@ -130,7 +129,7 @@ theorem alle_rahmen_verbrechen :
 
 /-- Der Sachverhalt für § 101. Wertungen haben die Voreinstellung `offen`, Tatsachen sind Pflichtfelder. -/
 structure Sachverhalt101 where
-  /-- Alter der Person in vollendeten Jahren (Tatsache); unmündig ist, wer unter 14 ist (Annahme, ABGB § 21 Abs 2). -/
+  /-- Alter der Person in vollendeten Jahren (Tatsache); unmündig ist, wer unter 14 ist (§ 74 Abs 1 Z 1 StGB). -/
   alterOpfer : Nat
   /-- Die Person wurde entführt (Wertung, Auslegung RS0092830). -/
   entfuehrt : Wertung := .offen
@@ -140,10 +139,13 @@ structure Sachverhalt101 where
   vorsatz : Wertung := .offen
   deriving Repr
 
+/-- Die Person ist unmündig: Sie hat das vierzehnte Lebensjahr noch nicht vollendet (§ 74 Abs 1 Z 1 StGB). -/
+def unmuendig (alter : Nat) : Bool := alter < 14
+
 /-- § 101: unmündige Person, entführt, in der Absicht des sexuellen Missbrauchs, vorsätzlich (Kleene-„und“).
     @key p101/t1 -/
 def tatbestand101 (s : Sachverhalt101) : Wertung :=
-  und (und (ofBool (ABGB.Geschaeftsfaehigkeit.unmuendig s.alterOpfer)) s.entfuehrt) (und s.absichtSexuellerMissbrauch s.vorsatz)
+  und (und (ofBool (unmuendig s.alterOpfer)) s.entfuehrt) (und s.absichtSexuellerMissbrauch s.vorsatz)
 
 /-- § 101: Kein Tatbestand bei feststehendem Mangel, offen bei offener Wertung, sonst strafbar mit `rahmen101`.
     @key p101/t1 -/
@@ -180,7 +182,7 @@ theorem unmuendig_grenze :
 theorem ohne_absicht_kein_tatbestand101 (s : Sachverhalt101) (h : s.absichtSexuellerMissbrauch = .nein) :
     beurteile101 s = .keinTatbestand := by
   unfold beurteile101 tatbestand101
-  cases s.entfuehrt <;> cases s.vorsatz <;> cases ABGB.Geschaeftsfaehigkeit.unmuendig s.alterOpfer <;> simp [h, und, ofBool]
+  cases s.entfuehrt <;> cases s.vorsatz <;> cases unmuendig s.alterOpfer <;> simp [h, und, ofBool]
 
 /-! ## § 102: Erpresserische Entführung -/
 
@@ -202,8 +204,10 @@ structure Sachverhalt102 where
   noetigtDrittenUnterAusnuetzung : Wertung := .offen
   /-- Vorsatz (§ 7 Abs 1; Wertung). -/
   vorsatz : Wertung := .offen
-  /-- Abs 3: Die Tat hat den Tod der entführten oder bemächtigten Person zur Folge (Tatsache). -/
-  todesfolge : Bool
+  /-- Abs 3: Die Tat hat den Tod der entführten oder bemächtigten Person zur Folge (Wertung). -/
+  todesfolge : Wertung := .offen
+  /-- Abs 3: Der Tod ist dem Täter zuzurechnen (Wertung; § 7 Abs 2). -/
+  folgeZuzurechnen : Wertung := .offen
   /-- Abs 4: Der Täter lässt die Person freiwillig zurückgelangen (Wertung). -/
   freiwilligZurueckgelassen : Wertung := .offen
   /-- Abs 4: Der Täter verzichtet auf die begehrte Leistung, und zwar gleichzeitig mit der Entlassung (RS0132010; Wertung). -/
@@ -249,8 +253,10 @@ def beurteile102 (s : Sachverhalt102) : Ergebnis :=
   | .nein => .keinTatbestand
   | .offen => .offen
   | .ja =>
-    if s.todesfolge then .strafbarLebenslang rahmen102
-    else
+    match und s.todesfolge s.folgeZuzurechnen with
+    | .ja => .strafbarLebenslang rahmen102
+    | .offen => .rahmenOffen
+    | .nein =>
       match privilegierung102 s with
       | .ja => .strafbar rahmen102Abs4
       | .nein => .strafbar rahmen102
@@ -260,7 +266,7 @@ def beurteile102 (s : Sachverhalt102) : Ergebnis :=
 def voll102 : Sachverhalt102 :=
   { gewaltOhneEinwilligung := .ja, einwilligungErlistet := .nein, entfuehrtOderBemaechtigt := .ja, noetigungsabsicht := .ja,
     opferSchutzbeduerftig := .nein, entfuehrtOhneNoetigungsabsicht := .nein, noetigtDrittenUnterAusnuetzung := .nein,
-    vorsatz := .ja, todesfolge := false, freiwilligZurueckgelassen := .nein, verzichtGleichzeitigMitFreilassung := .nein,
+    vorsatz := .ja, todesfolge := .nein, folgeZuzurechnen := .nein, freiwilligZurueckgelassen := .nein, verzichtGleichzeitigMitFreilassung := .nein,
     ohneErnstlichenSchaden := .nein }
 
 /-- Befund (§ 102, alle Ausgänge): Abs 1, die zweite Alternative des Abs 1, Abs 2 Z 1 und Abs 2 Z 2 ergeben denselben Rahmen; Todesfolge: Rahmen oder lebenslang; Privilegierung: Abs 4;
@@ -277,15 +283,19 @@ theorem beurteile102_ausgaenge :
     beurteile102 { voll102 with vorsatz := .nein } = .keinTatbestand ∧
     beurteile102 { voll102 with vorsatz := .offen } = .offen ∧
     beurteile102 { voll102 with entfuehrtOderBemaechtigt := .offen } = .offen ∧
-    beurteile102 { voll102 with todesfolge := true } = .strafbarLebenslang rahmen102 := by
+    beurteile102 { voll102 with todesfolge := .ja, folgeZuzurechnen := .ja } = .strafbarLebenslang rahmen102 ∧
+    beurteile102 { voll102 with todesfolge := .ja, folgeZuzurechnen := .nein } = .strafbar rahmen102 ∧
+    beurteile102 { voll102 with todesfolge := .nein, folgeZuzurechnen := .ja } = .strafbar rahmen102 ∧
+    beurteile102 { voll102 with todesfolge := .ja, folgeZuzurechnen := .offen } = .rahmenOffen ∧
+    beurteile102 { voll102 with todesfolge := .offen, folgeZuzurechnen := .ja } = .rahmenOffen := by
   decide
 
-/-- Das Beispiel `voll102` ist vollständig entschieden: Keine Wertung ist `offen`, und die Tatsache der Todesfolge ist verneint. -/
+/-- Das Beispiel `voll102` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll102_entschieden :
     voll102.gewaltOhneEinwilligung ≠ .offen ∧ voll102.einwilligungErlistet ≠ .offen ∧ voll102.entfuehrtOderBemaechtigt ≠ .offen ∧
     voll102.noetigungsabsicht ≠ .offen ∧ voll102.opferSchutzbeduerftig ≠ .offen ∧ voll102.entfuehrtOhneNoetigungsabsicht ≠ .offen ∧
     voll102.noetigtDrittenUnterAusnuetzung ≠ .offen ∧ voll102.vorsatz ≠ .offen ∧ voll102.freiwilligZurueckgelassen ≠ .offen ∧
-    voll102.verzichtGleichzeitigMitFreilassung ≠ .offen ∧ voll102.ohneErnstlichenSchaden ≠ .offen ∧ voll102.todesfolge = false := by
+    voll102.verzichtGleichzeitigMitFreilassung ≠ .offen ∧ voll102.ohneErnstlichenSchaden ≠ .offen ∧ voll102.todesfolge ≠ .offen ∧ voll102.folgeZuzurechnen ≠ .offen := by
   decide
 
 /-- Befund (§ 102 Abs 4): Alle drei Voraussetzungen ergeben den milderen Rahmen; fehlt eine, gilt der Rahmen des Abs 1; ist eine offen und keine verneint, ist der Rahmen offen. -/
@@ -300,18 +310,19 @@ theorem privilegierung102_ausgaenge :
 
 /-- **Satz (RS0132010):** Verzichtet der Täter nicht gleichzeitig mit der Entlassung der Geisel auf die Leistung, gilt Abs 4 nicht: Das Ergebnis ist der Rahmen des Abs 1, nie der des Abs 4. -/
 theorem verzicht_spaeter_keine_privilegierung (s : Sachverhalt102) (h : s.verzichtGleichzeitigMitFreilassung = .nein)
-    (hn : tatbestand102 s = .ja) (ht : s.todesfolge = false) :
+    (hn : tatbestand102 s = .ja) (ht : und s.todesfolge s.folgeZuzurechnen = .nein) :
     beurteile102 s = .strafbar rahmen102 := by
   unfold beurteile102 privilegierung102
   rw [hn]
-  cases s.freiwilligZurueckgelassen <;> cases s.ohneErnstlichenSchaden <;> simp [h, ht, und]
+  rw [ht]
+  cases s.freiwilligZurueckgelassen <;> cases s.ohneErnstlichenSchaden <;> simp [h, und]
 
 /-- **Satz (Abs 3 vor Abs 4):** Bei Todesfolge gilt Abs 4 nie, auch wenn alle Merkmale der Privilegierung `ja` sind (Lesart). -/
-theorem todesfolge_lebenslang (s : Sachverhalt102) (hn : tatbestand102 s = .ja) (ht : s.todesfolge = true) :
+theorem todesfolge_lebenslang (s : Sachverhalt102) (hn : tatbestand102 s = .ja) (ht : s.todesfolge = .ja) (hz : s.folgeZuzurechnen = .ja) :
     beurteile102 s = .strafbarLebenslang rahmen102 := by
   unfold beurteile102
   rw [hn]
-  simp [ht]
+  simp [ht, hz, und]
 
 /-- **Satz (ohne Nötigungsabsicht kein Abs 1):** Ohne Nötigungsabsicht sind weder Abs 1 noch Abs 2 Z 1 erfüllt. -/
 theorem ohne_absicht_kein_abs1 (s : Sachverhalt102) (h : s.noetigungsabsicht = .nein) :

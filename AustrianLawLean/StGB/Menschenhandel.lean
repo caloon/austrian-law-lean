@@ -1,6 +1,5 @@
 import AustrianLawLean.StGB.Ehre
 import AustrianLawLean.StGB.AllgemeinerTeil
-import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 
 /-!
 # Sklaverei, Menschenhandel und Inanspruchnahme von Dienstleistungen eines Opfers (§§ 104, 104a, 104b StGB)
@@ -9,7 +8,7 @@ Fassung: RIS, geltende Fassung vom 13. Dezember 2026, CC BY 4.0, StGB (Gesetzesn
 
 Die drei Paragraphen schützen die persönliche Freiheit. § 104 erfasst Sklaverei und sklavereiähnliche Lagen, § 104a die Vorstufe der Ausbeutung (Anwerben, Befördern, Weitergeben unter Einsatz
 unlauterer Mittel oder gegenüber Minderjährigen, mit dem Vorsatz der Ausbeutung), § 104b die Abnehmer der ausgebeuteten Dienstleistung. Das Modell trennt den **Tatbestand** (Wertungen mit
-der Voreinstellung `offen`, Kleene-Verknüpfung; die geschlossenen Kataloge der Abs 2 und 3 des § 104a als Listen) vom **Strafrahmen** (Daten mit beidseitigen Grenzen). Rechtswidrigkeit und Schuld,
+der Voreinstellung `offen`, Kleene-Verknüpfung; die geschlossenen Kataloge der Abs 2 und 3 des § 104a als Listen von Einträgen, jeder mit einer eigenen Wertung) vom **Strafrahmen** (Daten mit beidseitigen Grenzen). Rechtswidrigkeit und Schuld,
 Konkurrenz und Strafzumessung sind nicht modelliert; „strafbar“ heißt nur: Tatbestand erfüllt, dieser Rahmen ist anzuwenden.
 
 Zitate:
@@ -28,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 104 (1 Treffer, gelesen, gestrichen), § 104a (7 Treffer, alle gelesen), § 104b (0 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 
-* **§ 104a, OGH RS0129806** (`ECLI:AT:OGH0002:2014:RS0129806`, 11Os94/14d; 11Os99/14i; 14Os78/14y; 2014-12-16): »§ 104a StGB ist als Vorbereitungsdelikt (auch) zur gleichzeitig in Kraft getretenen Qualifikation des § 106 Abs 1 Z 3 StGB konzipiert und soll gezielt Verhaltensweisen im Vorfeld der eigentlichen Ausbeutung pönalisieren, und zwar unabhängig davon, ob es später zu der im Handlungszeitpunkt beabsichtigten Ausbeutung durch den Täter oder einen Dritten kommt.« Das trägt, dass der Tatbestand keine eingetretene Ausbeutung verlangt: Das Feld `ausbeutungEingetreten` ist wirkungslos, und `ausbeutung_unerheblich` beweist es.
+* **§ 104a, OGH RS0129806** (`ECLI:AT:OGH0002:2014:RS0129806`, 11Os94/14d; 11Os99/14i; 14Os78/14y; 2014-12-16): »§ 104a StGB ist als Vorbereitungsdelikt (auch) zur gleichzeitig in Kraft getretenen Qualifikation des § 106 Abs 1 Z 3 StGB konzipiert und soll gezielt Verhaltensweisen im Vorfeld der eigentlichen Ausbeutung pönalisieren, und zwar unabhängig davon, ob es später zu der im Handlungszeitpunkt beabsichtigten Ausbeutung durch den Täter oder einen Dritten kommt.« Das trägt, dass der Tatbestand keine eingetretene Ausbeutung verlangt: Das Modell hat deshalb kein Feld dafür (keine Tautologie als Satz).
 * **§ 104a, OGH RS0133772** (`ECLI:AT:OGH0002:2021:RS0133772`, 12Os85/21y; 2021-09-16): »wird der Grundtatbestand nach § 104a Abs 1 StGB als typische Begleittat konsumiert« Konkurrenz mit § 217 Abs 2, nicht modelliert.
 * **§ 104a, OGH RS0129807** (`ECLI:AT:OGH0002:2014:RS0129807`, 11Os94/14d; 11Os99/14i; 15Os85/16p; 2016-10-12): »Zwischen § 104a Abs 1, Abs 4 erster Fall StGB und § 216 Abs 2, Abs 3 StGB besteht echte Konkurrenz.« Konkurrenz, nicht modelliert.
 * **§ 104a, OGH RS0131008** (`ECLI:AT:OGH0002:2016:RS0131008`, 15Os85/16p; 2016-10-12): »wird die Strafbarkeit von Zuhälterei nach dieser Bestimmung nicht von 104a Abs 1 StGB konsumiert« Konkurrenz, nicht modelliert.
@@ -44,17 +43,17 @@ Keine belegt. Der Wortlaut des § 104a Abs 5 verlangt keine unlauteren Mittel ge
 
 * **Verbrechen (`rahmen_verbrechen`):** Alle Rahmen mit mehr als drei Jahren Höchststrafe (§ 104: 10 bis 20 Jahre; § 104a Abs 1: bis 5 Jahre; Abs 4 und 5: bis 10 Jahre) sind bei Vorsatz Verbrechen (§ 17 Abs 1); § 104b (bis 2 Jahre) ist ein Vergehen.
 * **Minderjährige brauchen kein unlauteres Mittel (`minderjaehrig_ohne_mittel`):** Gegenüber einer minderjährigen Person ist der Tatbestand auch ohne unlautere Mittel erfüllt (Abs 5), mit dem höheren Rahmen von einem bis zu zehn Jahren; bei einer volljährigen Person fehlt dann der Tatbestand (`volljaehrig_ohne_mittel`).
-* **Keine eingetretene Ausbeutung nötig (`ausbeutung_unerheblich`):** Ob die beabsichtigte Ausbeutung später eintritt, ändert das Ergebnis nicht (RS0129806).
-* **Geschlossener Katalog (`ohne_katalog_kein_tatbestand`):** Unlautere Mittel und Ausbeutungsformen sind die der Abs 2 und 3; fällt nichts darunter (leere Liste), ist die Tat nach Abs 1 nicht erfüllt.
+* **Keine eingetretene Ausbeutung nötig (RS0129806):** Der Tatbestand verlangt nur den Vorsatz der Ausbeutung; das Modell hat bewusst kein Feld für die eingetretene Ausbeutung (ein Feld, das nichts bewirkt, wäre nur eine Tautologie).
+* **Geschlossener Katalog mit Wertung je Eintrag (`ohne_katalog_kein_tatbestand`, `offener_katalogeintrag_offen`):** Unlautere Mittel und Ausbeutungsformen sind die der Abs 2 und 3; jeder Eintrag trägt eine eigene Wertung des Aufrufers. Ist kein Eintrag `ja` und einer `offen`, ist das Ergebnis `offen`; nur wenn der Aufrufer keinen Eintrag festgestellt hat (leere Liste) oder alle `nein` sind, fehlt der Tatbestand.
 * **§ 104b ist subsidiär (`beurteile104b_ausgaenge`):** Ist die Tat nach einer anderen Bestimmung mit gleicher oder strengerer Strafe bedroht, ist § 104b nicht anzuwenden (`verdraengt`); das ist nie „straflos“.
 * **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (Anwerben, Beherbergen, Ausbeutung, Zwangslage, Einschüchterung, schwere Gewalt, besonders schwerer Nachteil, Wissen um die Opfereigenschaft, „sklavereiähnliche Lage“), sind Wertungen des Aufrufers.
-  „Minderjährig“ ist nach der Altersgrenze des ABGB (§ 21 Abs 2: unter 18 Jahren, `ABGB.Geschaeftsfaehigkeit.minderjaehrig`) berechnet; ob das StGB dieselbe Grenze verwendet, wurde nicht abgefragt. Vorsatz (§ 7 Abs 1) steht als Wertung `vorsatz`. Die Mitgliedschaft in einer kriminellen Vereinigung
+  „Minderjährig“ ist nach § 74 Abs 1 Z 3 StGB berechnet (wer das achtzehnte Lebensjahr noch nicht vollendet hat). Vorsatz (§ 7 Abs 1) steht als Wertung `vorsatz`. Die Mitgliedschaft in einer kriminellen Vereinigung
   (§ 278) ist eine Tatsache des Aufrufers. Die Lebensgefährdung „vorsätzlich oder grob fahrlässig (§ 6 Abs. 3)“ ist eine Wertung (nicht weiter zerlegt, siehe `StGB.FahrlaessigeToetung`).
 
 ## Nicht modelliert
 
 * Konkurrenz mit anderen Delikten (RS0133772, RS0129807, RS0131008, RS0129805), Rechtswidrigkeit und Schuld, Strafzumessung, Versuch (§ 15), Beteiligung (§ 12), Verjährung.
-* Die Einzelfragen der Ausbeutungsformen (etwa Organentnahme im Sinn des § 3 Z 6 OTPG, Leihmutterschaft, rechtsmissbräuchliche Adoption): Der Katalog des Abs 3 ist als Liste abgebildet, was unter die einzelnen Formen fällt, entscheidet der Aufrufer.
+* Die Einzelfragen der Ausbeutungsformen (etwa Organentnahme im Sinn des § 3 Z 6 OTPG, Leihmutterschaft, rechtsmissbräuchliche Adoption): Der Katalog des Abs 3 ist als Liste von Einträgen mit Wertung abgebildet, was unter die einzelnen Formen fällt, entscheidet der Aufrufer.
 * Sonstige Rechtsprechung zu § 104a, soweit sie nicht in den sieben gelesenen Rechtssätzen steht (nicht abgefragt).
 
 Keine Rechtsauskunft. Siehe README.
@@ -216,20 +215,18 @@ inductive Ausbeutungsform where
 
 /-- Der Sachverhalt für § 104a. Wertungen haben die Voreinstellung `offen`, Tatsachen sind Pflichtfelder. -/
 structure Sachverhalt104a where
-  /-- Alter der Person in vollendeten Jahren (Tatsache); minderjährig ist, wer unter 18 ist (Annahme, ABGB § 21 Abs 2). -/
+  /-- Alter der Person in vollendeten Jahren (Tatsache); minderjährig ist, wer unter 18 ist (§ 74 Abs 1 Z 3 StGB). -/
   alterOpfer : Nat
   /-- Der Täter wirbt die Person an, beherbergt oder nimmt sie sonst auf, befördert sie oder bietet sie einem anderen an oder gibt sie weiter (Wertung). -/
   handlung : Wertung := .offen
-  /-- Die eingesetzten Mittel, soweit sie unter den Katalog des Abs 2 fallen (Tatsache; leer, wenn keines eingesetzt wurde). -/
-  mittel : List UnlauteresMittel
-  /-- Die beabsichtigten Ausbeutungsformen, soweit sie unter den Katalog des Abs 3 fallen (Tatsache; leer, wenn keine beabsichtigt ist). -/
-  geplanteAusbeutung : List Ausbeutungsform
+  /-- Die Mittel des Katalogs von Abs 2, jedes mit der Wertung, ob es eingesetzt wurde (`ja`, `nein` oder `offen`). Die leere Liste heißt: Der Aufrufer hat kein Mittel festgestellt. -/
+  mittel : List (UnlauteresMittel × Wertung)
+  /-- Die Ausbeutungsformen des Katalogs von Abs 3, jede mit der Wertung, ob sie beabsichtigt ist. Die leere Liste heißt: Der Aufrufer hat keine festgestellt. -/
+  geplanteAusbeutung : List (Ausbeutungsform × Wertung)
   /-- Der Täter handelt mit dem Vorsatz, dass die Person ausgebeutet werde (Wertung). -/
   ausbeutungsvorsatz : Wertung := .offen
   /-- Vorsatz hinsichtlich der übrigen Merkmale (§ 7 Abs 1; Wertung). -/
   vorsatz : Wertung := .offen
-  /-- Die Ausbeutung ist später tatsächlich eingetreten (Wertung). Ohne Einfluss auf das Ergebnis (RS0129806, `ausbeutung_unerheblich`). -/
-  ausbeutungEingetreten : Wertung := .offen
   /-- Abs 4: im Rahmen einer kriminellen Vereinigung (Tatsache). -/
   krimVereinigung : Bool
   /-- Abs 4: unter Anwendung schwerer Gewalt (Wertung). -/
@@ -240,25 +237,29 @@ structure Sachverhalt104a where
   besondersSchwererNachteil : Wertung := .offen
   deriving Repr
 
-/-- Die Person ist minderjährig (Annahme: Altersgrenze des ABGB, 18 Jahre). -/
-def minderjaehrig (s : Sachverhalt104a) : Bool := ABGB.Geschaeftsfaehigkeit.minderjaehrig s.alterOpfer
+/-- Die Person ist minderjährig: Sie hat das achtzehnte Lebensjahr noch nicht vollendet (§ 74 Abs 1 Z 3 StGB). -/
+def minderjaehrig (s : Sachverhalt104a) : Bool := s.alterOpfer < 18
 
-/-- Abs 2: Es ist ein Mittel des Katalogs eingesetzt (die Liste ist nicht leer).
+/-- Kleene-„oder“ über die Wertungen der Katalogeinträge: `ja`, wenn ein Eintrag `ja` ist, sonst `offen`, wenn einer `offen` ist, sonst `nein` (auch bei leerer Liste). -/
+def irgendeins {α : Type} (l : List (α × Wertung)) : Wertung :=
+  l.foldr (fun p acc => oder p.2 acc) .nein
+
+/-- Abs 2: Es ist ein Mittel des Katalogs eingesetzt (Wertung über die Einträge).
     @key p104a/abs2 -/
-def unlauteresMittelEingesetzt (s : Sachverhalt104a) : Bool := !s.mittel.isEmpty
+def unlauteresMittelEingesetzt (s : Sachverhalt104a) : Wertung := irgendeins s.mittel
 
-/-- Abs 3: Die beabsichtigte Ausbeutung fällt unter den Katalog (die Liste ist nicht leer).
+/-- Abs 3: Die beabsichtigte Ausbeutung fällt unter eine Form des Katalogs (Wertung über die Einträge).
     @key p104a/abs3 -/
-def ausbeutungImKatalog (s : Sachverhalt104a) : Bool := !s.geplanteAusbeutung.isEmpty
+def ausbeutungImKatalog (s : Sachverhalt104a) : Wertung := irgendeins s.geplanteAusbeutung
 
 /-- Die gemeinsamen Merkmale: Handlung, Vorsatz der Ausbeutung (im Katalog des Abs 3) und Vorsatz (Kleene-„und“). -/
 def grundmerkmale (s : Sachverhalt104a) : Wertung :=
-  und (und s.handlung (und s.ausbeutungsvorsatz (ofBool (ausbeutungImKatalog s)))) s.vorsatz
+  und (und s.handlung (und s.ausbeutungsvorsatz (ausbeutungImKatalog s))) s.vorsatz
 
 /-- § 104a Abs 1 (volljährige Person) oder Abs 5 (minderjährige Person): Bei Volljährigen kommt der Einsatz unlauterer Mittel (Abs 2) hinzu, bei Minderjährigen nicht.
     @key p104a/abs1 @key p104a/abs5 -/
 def tatbestand104a (s : Sachverhalt104a) : Wertung :=
-  if minderjaehrig s then grundmerkmale s else und (grundmerkmale s) (ofBool (unlauteresMittelEingesetzt s))
+  if minderjaehrig s then grundmerkmale s else und (grundmerkmale s) (unlauteresMittelEingesetzt s)
 
 /-- Die Qualifikation des Abs 4 (Kleene-„oder“ der vier Umstände).
     @key p104a/abs4 -/
@@ -281,18 +282,18 @@ def beurteile104a (s : Sachverhalt104a) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem § 104a Abs 1 voll erfüllt ist: Volljährige, Täuschung, Ausbeutung der Arbeitskraft beabsichtigt, keine Qualifikation (Beispiel). -/
 def voll104a : Sachverhalt104a :=
-  { alterOpfer := 18, handlung := .ja, mittel := [.taeuschung], geplanteAusbeutung := [.arbeitskraft], ausbeutungsvorsatz := .ja,
-    vorsatz := .ja, ausbeutungEingetreten := .nein, krimVereinigung := false, schwereGewalt := .nein, lebensgefaehrdung := .nein,
+  { alterOpfer := 18, handlung := .ja, mittel := [(.taeuschung, .ja)], geplanteAusbeutung := [(.arbeitskraft, .ja)], ausbeutungsvorsatz := .ja,
+    vorsatz := .ja, krimVereinigung := false, schwereGewalt := .nein, lebensgefaehrdung := .nein,
     besondersSchwererNachteil := .nein }
 
 /-- Das Beispiel `voll104a` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll104a_entschieden :
-    voll104a.handlung ≠ .offen ∧ voll104a.ausbeutungsvorsatz ≠ .offen ∧ voll104a.vorsatz ≠ .offen ∧ voll104a.ausbeutungEingetreten ≠ .offen ∧ voll104a.schwereGewalt ≠ .offen ∧ voll104a.lebensgefaehrdung ≠ .offen ∧ voll104a.besondersSchwererNachteil ≠ .offen := by
+    voll104a.handlung ≠ .offen ∧ voll104a.ausbeutungsvorsatz ≠ .offen ∧ voll104a.vorsatz ≠ .offen ∧ voll104a.schwereGewalt ≠ .offen ∧ voll104a.lebensgefaehrdung ≠ .offen ∧ voll104a.besondersSchwererNachteil ≠ .offen := by
   decide
 
 /-- Die Beispieldaten von `voll104a` (Zahlen, Listen, Daten) sind festgelegt; die Sätze über das Beispiel stützen sich darauf. -/
 theorem voll104a_beispieldaten :
-    voll104a.alterOpfer = 18 ∧ voll104a.mittel = [.taeuschung] ∧ voll104a.geplanteAusbeutung = [.arbeitskraft] :=
+    voll104a.alterOpfer = 18 ∧ voll104a.mittel = [(.taeuschung, .ja)] ∧ voll104a.geplanteAusbeutung = [(.arbeitskraft, .ja)] :=
   ⟨rfl, rfl, rfl⟩
 
 /-- Befund (§ 104a, alle Ausgänge): Abs 1: sechs Monate bis fünf Jahre; jede der vier Qualifikationen (Abs 4): ein bis zehn Jahre; offene Qualifikation: `rahmenOffen`; minderjährig (Abs 5): ein bis zehn Jahre;
@@ -312,7 +313,12 @@ theorem beurteile104a_ausgaenge :
     beurteile104a { voll104a with handlung := .offen } = .offen ∧
     beurteile104a { voll104a with ausbeutungsvorsatz := .offen } = .offen ∧
     beurteile104a { voll104a with vorsatz := .offen } = .offen ∧
-    beurteile104a { voll104a with handlung := .offen, vorsatz := .nein } = .keinTatbestand := by
+    beurteile104a { voll104a with handlung := .offen, vorsatz := .nein } = .keinTatbestand ∧
+    beurteile104a { voll104a with mittel := [(.taeuschung, .offen)] } = .offen ∧
+    beurteile104a { voll104a with mittel := [(.taeuschung, .nein), (.zwangslage, .offen)] } = .offen ∧
+    beurteile104a { voll104a with mittel := [(.taeuschung, .offen), (.zwangslage, .ja)] } = .strafbar rahmen104a ∧
+    beurteile104a { voll104a with geplanteAusbeutung := [(.arbeitskraft, .offen)] } = .offen ∧
+    beurteile104a { voll104a with mittel := [(.taeuschung, .nein)] } = .keinTatbestand := by
   decide
 
 /-- **Satz (Altersgrenze beidseitig, Abs 1 gegen Abs 5):** Ohne unlautere Mittel ist die Tat bei einer 17-Jährigen erfüllt (Abs 5), bei einer 18-Jährigen nicht. -/
@@ -321,23 +327,23 @@ theorem minderjaehrig_ohne_mittel :
     beurteile104a { voll104a with alterOpfer := 18, mittel := [] } = .keinTatbestand := by
   decide
 
-/-- **Satz (Volljährige brauchen unlautere Mittel):** Ohne ein Mittel des Katalogs ist die Tat gegenüber einer volljährigen Person nicht erfüllt, gleich wie die Wertungen ausfallen. -/
-theorem volljaehrig_ohne_mittel (s : Sachverhalt104a) (ha : minderjaehrig s = false) (hm : s.mittel = []) :
+/-- **Satz (Volljährige brauchen unlautere Mittel):** Hat der Aufrufer kein Mittel des Katalogs festgestellt (kein Eintrag `ja` oder `offen`, etwa die leere Liste), ist die Tat gegenüber einer volljährigen Person nicht erfüllt, gleich wie die übrigen Wertungen ausfallen. -/
+theorem volljaehrig_ohne_mittel (s : Sachverhalt104a) (ha : minderjaehrig s = false) (hm : unlauteresMittelEingesetzt s = .nein) :
     beurteile104a s = .keinTatbestand := by
   unfold beurteile104a tatbestand104a
-  cases hg : grundmerkmale s <;> simp [ha, unlauteresMittelEingesetzt, hm, und, ofBool]
+  cases hg : grundmerkmale s <;> simp [ha, hm, und]
 
-/-- **Satz (geschlossener Katalog der Ausbeutung):** Fällt die beabsichtigte Ausbeutung unter keine Form des Abs 3 (leere Liste), ist der Tatbestand nicht erfüllt. -/
+/-- **Satz (geschlossener Katalog der Ausbeutung):** Hat der Aufrufer keine Form des Abs 3 festgestellt (leere Liste), ist der Tatbestand nicht erfüllt. -/
 theorem ohne_katalog_kein_tatbestand (s : Sachverhalt104a) (h : s.geplanteAusbeutung = []) :
     beurteile104a s = .keinTatbestand := by
   unfold beurteile104a tatbestand104a grundmerkmale
-  cases hm : minderjaehrig s <;> cases s.handlung <;> cases s.ausbeutungsvorsatz <;> cases s.vorsatz <;>
-    simp [ausbeutungImKatalog, h, und, ofBool, unlauteresMittelEingesetzt]
+  cases hm : minderjaehrig s <;> cases s.handlung <;> cases s.ausbeutungsvorsatz <;> cases s.vorsatz <;> cases unlauteresMittelEingesetzt s <;>
+    simp [ausbeutungImKatalog, irgendeins, h, und]
 
-/-- **Satz (RS0129806):** Ob die beabsichtigte Ausbeutung später eintritt, ändert nichts am Ergebnis. -/
-theorem ausbeutung_unerheblich (s : Sachverhalt104a) (w : Wertung) :
-    beurteile104a { s with ausbeutungEingetreten := w } = beurteile104a s := by
-  rfl
+/-- **Satz (Katalogeintrag offen):** Ist bei einer volljährigen Person der einzige Mittel-Eintrag `offen` und sind die übrigen Merkmale `ja`, ist das Ergebnis `offen`, nicht `keinTatbestand`. -/
+theorem offener_katalogeintrag_offen :
+    beurteile104a { voll104a with mittel := [(.gewaltOderDrohung, .offen)] } = .offen := by
+  decide
 
 /-- **Satz (offen bleibt offen):** Ist der Tatbestand offen, ist das Ergebnis `offen`, nie ein Rahmen und nie `keinTatbestand`. -/
 theorem offen_bleibt_offen104a (s : Sachverhalt104a) (h : tatbestand104a s = .offen) : beurteile104a s = .offen := by

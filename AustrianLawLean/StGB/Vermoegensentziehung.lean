@@ -36,11 +36,11 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 132 (
 * **§ 133, OGH RS0094038** (`ECLI:AT:OGH0002:1980:RS0094038`, 13Os28/80; 9Os80/82; 11Os7/88; …; 2026-09-15): »Veruntreuung ist schon mit der widerrechtlichen Begründung der wirtschaftlichen Macht über das anvertraute Gut in Bereicherungstendenz vollendet (so schon 9 Os 80/78).« Zur Vollendung; nicht modelliert (Vollendung und Versuch sind nicht Teil des Modells).
 * **§ 133, OGH RS0094117** (`ECLI:AT:OGH0002:1976:RS0094117`, 13Os40/76; 12Os6/77; 10Os22/77; …; 2026-09-15): »Zueignung ist die Überführung eines dem Täter anvertrauten Gutes oder des in ihm verkörperten Wertes in das freie Vermögen des Täters oder eines Dritten.« Das trägt das Feld `zueignung`.
 * **§ 133, OGH RS0093896** (`ECLI:AT:OGH0002:1987:RS0093896`, 12Os69/87; 15Os108/90; 15Os63/99; …; 2026-06-11): »Eine Sache ist nur dann anvertraut, wenn sie auf Grund eines Rechtsgeschäftes oder vertragsähnlichen Rechtsverhältnisses in den ausschließlichen Gewahrsam des Täters mit der Verpflichtung übertragen wird, diese Verfügungsgewalt entsprechend der getroffenen Vereinbarung im Sinne des Berechtigten auszuüben. Demgemäß setzt Veruntreuung die mit einer Rückstellungsverpflichtung und Verwendungsverpflichtung verbundene Gewahrsamsüberlassung durch den Berechtigten an einen anderen unter Verzicht auf den eigenen Gewahrsam voraus.« Das trägt das Feld `anvertraut`: Gewahrsamsüberlassung mit Rückstellungs- und Verwendungspflicht.
-* **§ 133, OGH RS0094283** (`ECLI:AT:OGH0002:1980:RS0094283`, 11Os166/79; 10Os36/80; 10Os158/81; …; 2026-03-25): »Das Vorhandensein eines präsenten Deckungsfonds schließt unrechtmäßige Bereicherung nur in Verbindung mit dem Erstattungswillen aus (im gleichen Sinn ua SSt 46/14 = JBl 1976,47).« Das trägt die Verbindung von `praesenterDeckungsfonds` und `erstattungswille` in `bereicherungAusgeschlossen`.
+* **§ 133, OGH RS0094283** (`ECLI:AT:OGH0002:1980:RS0094283`, 11Os166/79; 10Os36/80; 10Os158/81; …; 2026-03-25): »Das Vorhandensein eines präsenten Deckungsfonds schließt unrechtmäßige Bereicherung nur in Verbindung mit dem Erstattungswillen aus (im gleichen Sinn ua SSt 46/14 = JBl 1976,47).« Das trägt, dass Deckungsfonds und Erstattungswille nur zusammen und nur als notwendige Bedingung den Ausschluss tragen: Das Modell erkennt den vom Aufrufer gewerteten Ausschluss (`ersatzAusschluss`) nur an, wenn `praesenterDeckungsfonds` und `erstattungswille` beide `ja` sind (`ausschlussWirkt`); hinreichend sind sie nicht.
 * **§ 133, OGH RS0094428** (`ECLI:AT:OGH0002:1978:RS0094428`, 12Os115/78; 10Os159/78; 12Os60/79; …; 2026-03-25): »Präsenter Deckungsfonds verlangt freie, vom Willen oder der Zustimmung eines Dritten unabhängige Verfügungsmöglichkeit über den Fonds.« Auslegung von „präsenter Deckungsfonds“ (Wertung `praesenterDeckungsfonds`).
-* **§ 133, OGH RS0094326** (`ECLI:AT:OGH0002:1988:RS0094326`, 13Os125/88; 13Os13/91; 13Os174/99; …; 2026-03-25): »Präsenter Deckungsfonds - Bereicherungsvorsatz ist nur auszuschließen, wenn der Täter bei der Zueignung anvertrauter Gelder zu deren sofortigem vollständigen Ersatz willens und fähig gewesen wäre. Liegenschaftsbesitz, dessen Veräußerung jedenfalls zeitraubend und auch mit einem gewissen Unsicherheitsfaktor behaftet ist, oder die ebenfalls immer vom Willen eines anderen abhängige Möglichkeit einer Kreditaufnahme gibt dem Verwahrer nicht jene liquiden Mittel, die ihn allein befähigen, das treuwidrig verwendete Gut sogleich zu ersetzen.« Bestätigt, dass der Bereicherungsvorsatz nur bei sofortigem vollständigem Ersatz ausgeschlossen ist (Wertung `praesenterDeckungsfonds`).
+* **§ 133, OGH RS0094326** (`ECLI:AT:OGH0002:1988:RS0094326`, 13Os125/88; 13Os13/91; 13Os174/99; …; 2026-03-25): »Präsenter Deckungsfonds - Bereicherungsvorsatz ist nur auszuschließen, wenn der Täter bei der Zueignung anvertrauter Gelder zu deren sofortigem vollständigen Ersatz willens und fähig gewesen wäre. Liegenschaftsbesitz, dessen Veräußerung jedenfalls zeitraubend und auch mit einem gewissen Unsicherheitsfaktor behaftet ist, oder die ebenfalls immer vom Willen eines anderen abhängige Möglichkeit einer Kreditaufnahme gibt dem Verwahrer nicht jene liquiden Mittel, die ihn allein befähigen, das treuwidrig verwendete Gut sogleich zu ersetzen.« Bestätigt, dass der Bereicherungsvorsatz nur bei sofortigem vollständigem Ersatz auszuschließen ist (Wertung `praesenterDeckungsfonds`); auch das ist eine Bedingung, kein hinreichender Grund.
 * **§ 133, OGH RS0094486** (`ECLI:AT:OGH0002:1993:RS0094486`, 15Os95/93; 11Os80/99; 13Os165/03; …; 2026-03-25): »Ein die unrechtmäßige Bereicherung ausschließender präsenter Deckungsfonds liegt nur dann vor, wenn das zugeeignete fremde Gut durch eine dem Täter zur Tatzeit frei verfügbare, sofort zur Verfügung stehende oder doch binnen kurzem verwertbare gleichwertige Sache ausgetauscht werden kann (Leukauf-Steininger Kommentar 3.Auflage § 133 RN 25). Forderungen, deren Bestehen oder deren Fälligkeit fraglich oder deren sofortige Einbringlichkeit nicht gewährleistet ist, wie dies auf die vom Angeklagten ins Treffen geführten Architektenhonorare aus künftigen anderweitigen Leistungen zutrifft, entsprechen diesen Anforderungen nicht (Leukauf-Steininger aaO).« Auslegung von „präsenter Deckungsfonds“ (Wertung `praesenterDeckungsfonds`).
-* **§ 133, OGH RS0094470** (`ECLI:AT:OGH0002:1975:RS0094470`, 9Os5/75; 12Os195/76; 10Os159/78; …; 2026-03-25): »1) Ein präsenter Deckungsfonds schließt in Verbindung mit dem Erstattungswillen das Bewußtsein der Rechtswidrigkeit der Zueignung aus (nicht aber die Rechtswidrigkeit selbst, weil die vertragswidrige Zueignung anvertrauten Guts jedenfalls rechtswidrig ist und bleibt: so schon EvBl 1970/121). 2) Der Bereicherungsvorsatz ergibt sich zwingend aus der Verschleierung der Verrechnung und damit aus dem Unwillen, den Schaden sogleich zu erstatten.« Der Deckungsfonds schließt das Bewusstsein der Rechtswidrigkeit, nicht die Rechtswidrigkeit aus; das Modell prüft die Rechtswidrigkeit nicht.
+* **§ 133, OGH RS0094470** (`ECLI:AT:OGH0002:1975:RS0094470`, 9Os5/75; 12Os195/76; 10Os159/78; …; 2026-03-25): »1) Ein präsenter Deckungsfonds schließt in Verbindung mit dem Erstattungswillen das Bewußtsein der Rechtswidrigkeit der Zueignung aus (nicht aber die Rechtswidrigkeit selbst, weil die vertragswidrige Zueignung anvertrauten Guts jedenfalls rechtswidrig ist und bleibt: so schon EvBl 1970/121). 2) Der Bereicherungsvorsatz ergibt sich zwingend aus der Verschleierung der Verrechnung und damit aus dem Unwillen, den Schaden sogleich zu erstatten.« Der Deckungsfonds schließt das Bewusstsein der Rechtswidrigkeit, nicht die Rechtswidrigkeit aus; das Modell prüft die Rechtswidrigkeit nicht. Nach Z 2 des Rechtssatzes folgt der Bereicherungsvorsatz zwingend aus Verschleierung der Verrechnung und Unwillen zum Ersatz: Ein so festgestellter Bereicherungsvorsatz (`bereicherungsvorsatz = ja`) wird vom Deckungsfonds nicht überstimmt.
 * **§ 134, OGH RS0093878** (`ECLI:AT:OGH0002:1985:RS0093878`, 10Os206/84; 10Os85/85; 15Os143/88; …; 2025-11-19): »sind entsprechend der ökonomischen Konsequenz von Buchungsvorgängen« Auslegung von „Gut“: Giralgeld zählt dazu (Wertung `fremdesGut`).
 * **§ 134, OGH RS0093513** (`ECLI:AT:OGH0002:1980:RS0093513`, 10Os157/79; 12Os129/80; 9Os91/80; …; 2023-08-01): »Die Zuordnung von Sachen, die einem Kunden in einem Geschäftslokal (hier: Schalterraum eines Pfandleihbetriebes) unbemerkt entfallen sind, zum gewahrsamsbegründenden Machtbereich der im Geschäftslokal Beschäftigten entspricht den in der Gesellschaft bestehenden allgemeinen Gepflogenheiten. Zueignung der Sachen durch einen Dritten ist daher Diebstahl (und nicht Unterschlagung).« Abgrenzung zum Diebstahl; im Modell das Feld `gewahrsamOhneZutun`, die Prüfung steht in `StGB.Delikte`.
 * **§ 134, OGH RS0093478** (`ECLI:AT:OGH0002:1989:RS0093478`, 14Os34/89; 14Os82/92; 12Os129/21v; 2021-11-10): »Nur gewahrsamslose Sachen können im strafrechtlichen Sinn gefunden« Das trägt das Feld `gewahrsamOhneZutun` für den Fund.
@@ -71,7 +71,7 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 132 (
 ## Befunde
 
 * **Vier Delikte, je drei Stufen (`beurteile132_ausgaenge`, `beurteile133_ausgaenge`, `beurteile134_ausgaenge`, `beurteile135_ausgaenge`):** Grundrahmen bis sechs Monate oder 360 Tagessätze; ab Wert über 5 000 Euro bis drei Jahre (§§ 132, 133), zwei Jahre (§§ 134, 135); ab Wert über 300 000 Euro ein bis zehn Jahre (§§ 132, 133) oder sechs Monate bis fünf Jahre (§§ 134, 135). Die oberste Stufe ist je ein Verbrechen.
-* **Präsenter Deckungsfonds mit Erstattungswillen schließt die Bereicherung aus (`deckungsfonds_schliesst_bereicherung_aus`):** Dann ist § 133 nicht erfüllt, nicht „straflos“.
+* **Deckungsfonds mit Erstattungswillen ist nur notwendige Bedingung des Ausschlusses (`ausschluss_nur_mit_fonds_und_willen`, `ausschluss_ohne_wertung_bleibt_erfuellt`, `ausschluss_wirkt`):** Der Ausschluss des Bereicherungsvorsatzes (`ersatzAusschluss`) ist eine Wertung des Aufrufers und gilt nur, wenn Deckungsfonds und Erstattungswille beide `ja` sind; fehlt eines, ist er wirkungslos. Sind beide `ja`, ersetzt das die Wertung nicht: Ein festgestellter Bereicherungsvorsatz (etwa aus Verschleierung, RS0094470) bleibt, ein offener Ausschluss macht das Ergebnis `offen`. Ist § 133 so nicht erfüllt, ist das nie „straflos“.
 * **Einvernehmlicher Gewahrsam schließt § 134 aus (`einvernehmlich_kein_tatbestand134`).**
 * **§ 135 Abs 2 hat zwei Wege zur mittleren Stufe (`beurteile135_ausgaenge`):** Sache nach § 126 Abs 1 Z 1 bis 6 oder Wert über 5 000 Euro.
 * **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (Anlage, Entziehen, Anvertrauen, Zueignung, Gewahrsam, Fremdheit, Schädigung, dauernd, Vorsatz), sind Wertungen des Aufrufers.
@@ -240,8 +240,10 @@ structure Veruntreuung where
   anvertraut : Wertung := .offen
   /-- Der Täter eignet sich oder einem Dritten das Gut zu (Wertung; RS0094117). -/
   zueignung : Wertung := .offen
-  /-- Der Täter handelt mit Bereicherungsvorsatz, sich oder den Dritten unrechtmäßig zu bereichern (Wertung). -/
+  /-- Der Täter handelt mit Bereicherungsvorsatz, sich oder den Dritten unrechtmäßig zu bereichern (Wertung, ohne den Ausschluss durch Ersatz; ein festgestellter Vorsatz wird nicht überstimmt, RS0094470 Z 2). -/
   bereicherungsvorsatz : Wertung := .offen
+  /-- Der Aufrufer wertet, dass der Bereicherungsvorsatz durch sofortigen vollständigen Ersatz entfällt (Wertung; wirkt nur mit Deckungsfonds und Erstattungswillen, RS0094283, RS0094326). -/
+  ersatzAusschluss : Wertung := .offen
   /-- Es besteht ein präsenter Deckungsfonds: freie, sofort verfügbare Mittel zum vollständigen Ersatz (Wertung; RS0094428, RS0094326, RS0094486). -/
   praesenterDeckungsfonds : Wertung := .offen
   /-- Der Täter ist zum sofortigen Ersatz willens (Wertung; RS0094283). -/
@@ -250,14 +252,14 @@ structure Veruntreuung where
   wertCent : Option Nat := none
   deriving Repr
 
-/-- Der Bereicherungsvorsatz ist ausgeschlossen: Deckungsfonds und Erstattungswille zusammen (Kleene-„und“).
+/-- Der Ausschluss des Bereicherungsvorsatzes wirkt: Der Aufrufer wertet ihn als gegeben, und Deckungsfonds und Erstattungswille sind beide gegeben (notwendige Bedingung, Kleene-„und“).
     @key p133/abs1 -/
-def bereicherungAusgeschlossen (s : Veruntreuung) : Wertung := und s.praesenterDeckungsfonds s.erstattungswille
+def ausschlussWirkt (s : Veruntreuung) : Wertung := und s.ersatzAusschluss (und s.praesenterDeckungsfonds s.erstattungswille)
 
-/-- § 133 Abs 1: anvertrautes Gut zueignen mit Bereicherungsvorsatz, der nicht durch Deckungsfonds und Erstattungswillen ausgeschlossen ist.
+/-- § 133 Abs 1: anvertrautes Gut zueignen mit Bereicherungsvorsatz, den der wirkende Ausschluss nicht beseitigt.
     @key p133/abs1 -/
 def tatbestand133 (s : Veruntreuung) : Wertung :=
-  und (und s.anvertraut s.zueignung) (und s.bereicherungsvorsatz (nicht (bereicherungAusgeschlossen s)))
+  und (und s.anvertraut s.zueignung) (und s.bereicherungsvorsatz (nicht (ausschlussWirkt s)))
 
 /-- § 133 mit den Wertstufen des Abs 2. -/
 def beurteile133 (s : Veruntreuung) : Ergebnis :=
@@ -268,11 +270,11 @@ def beurteile133 (s : Veruntreuung) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem § 133 Abs 1 voll erfüllt ist (Beispiel). -/
 def voll133 : Veruntreuung :=
-  { anvertraut := .ja, zueignung := .ja, bereicherungsvorsatz := .ja, praesenterDeckungsfonds := .nein, erstattungswille := .nein, wertCent := some 1000 }
+  { anvertraut := .ja, zueignung := .ja, bereicherungsvorsatz := .ja, praesenterDeckungsfonds := .nein, erstattungswille := .nein, ersatzAusschluss := .nein, wertCent := some 1000 }
 
 /-- Das Beispiel `voll133` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll133_entschieden :
-    voll133.anvertraut ≠ .offen ∧ voll133.zueignung ≠ .offen ∧ voll133.bereicherungsvorsatz ≠ .offen ∧ voll133.praesenterDeckungsfonds ≠ .offen ∧ voll133.erstattungswille ≠ .offen := by
+    voll133.anvertraut ≠ .offen ∧ voll133.zueignung ≠ .offen ∧ voll133.bereicherungsvorsatz ≠ .offen ∧ voll133.ersatzAusschluss ≠ .offen ∧ voll133.praesenterDeckungsfonds ≠ .offen ∧ voll133.erstattungswille ≠ .offen := by
   decide
 
 /-- Die Beispieldaten von `voll133` (Zahlen, Listen, Daten) sind festgelegt; die Sätze über das Beispiel stützen sich darauf. -/
@@ -280,7 +282,7 @@ theorem voll133_beispieldaten :
     voll133.wertCent = some 1000 :=
   rfl
 
-/-- Befund (§ 133, alle Ausgänge): drei Stufen mit Grenzfällen; unbekannter Wert: `rahmenOffen`; Deckungsfonds mit Erstattungswillen: kein Tatbestand; Deckungsfonds ohne Erstattungswillen: erfüllt; ohne Anvertrauen, Zueignung oder Vorsatz: kein Tatbestand; offene Wertungen: `offen`. -/
+/-- Befund (§ 133, alle Ausgänge): drei Stufen mit Grenzfällen; unbekannter Wert: `rahmenOffen`; Deckungsfonds mit Erstattungswillen und gewertetem Ausschluss: kein Tatbestand; ohne einen der beiden oder ohne gewerteten Ausschluss: erfüllt (offener Ausschluss: `offen`); ohne Anvertrauen, Zueignung oder Vorsatz: kein Tatbestand; offene Wertungen: `offen`. -/
 theorem beurteile133_ausgaenge :
     beurteile133 voll133 = .strafbar rahmenGrund ∧
     beurteile133 { voll133 with wertCent := some 500000 } = .strafbar rahmenGrund ∧
@@ -288,10 +290,16 @@ theorem beurteile133_ausgaenge :
     beurteile133 { voll133 with wertCent := some 30000000 } = .strafbar rahmenDreiJahre ∧
     beurteile133 { voll133 with wertCent := some 30000001 } = .strafbar rahmenEinsBisZehn ∧
     beurteile133 { voll133 with wertCent := none } = .rahmenOffen ∧
-    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .ja } = .keinTatbestand ∧
-    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .nein } = .strafbar rahmenGrund ∧
-    beurteile133 { voll133 with praesenterDeckungsfonds := .nein, erstattungswille := .ja } = .strafbar rahmenGrund ∧
-    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .offen } = .offen ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .ja, ersatzAusschluss := .ja } = .keinTatbestand ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .ja, ersatzAusschluss := .nein } = .strafbar rahmenGrund ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .ja, ersatzAusschluss := .offen } = .offen ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .ja, ersatzAusschluss := .nein, bereicherungsvorsatz := .ja } = .strafbar rahmenGrund ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .nein, ersatzAusschluss := .ja } = .strafbar rahmenGrund ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .nein, erstattungswille := .ja, ersatzAusschluss := .ja } = .strafbar rahmenGrund ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .offen, ersatzAusschluss := .ja } = .offen ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .offen, erstattungswille := .nein, ersatzAusschluss := .ja } = .strafbar rahmenGrund ∧
+    beurteile133 { voll133 with praesenterDeckungsfonds := .ja, erstattungswille := .ja, ersatzAusschluss := .ja, bereicherungsvorsatz := .nein } = .keinTatbestand ∧
+    beurteile133 { voll133 with ersatzAusschluss := .offen } = .strafbar rahmenGrund ∧
     beurteile133 { voll133 with anvertraut := .nein } = .keinTatbestand ∧
     beurteile133 { voll133 with zueignung := .nein } = .keinTatbestand ∧
     beurteile133 { voll133 with bereicherungsvorsatz := .nein } = .keinTatbestand ∧
@@ -300,11 +308,27 @@ theorem beurteile133_ausgaenge :
     beurteile133 { voll133 with bereicherungsvorsatz := .offen } = .offen := by
   decide
 
-/-- **Satz (RS0094283):** Sind präsenter Deckungsfonds und Erstattungswille gegeben, ist § 133 nicht erfüllt, gleich wie die übrigen Wertungen ausfallen. -/
-theorem deckungsfonds_schliesst_bereicherung_aus (s : Veruntreuung) (h1 : s.praesenterDeckungsfonds = .ja) (h2 : s.erstattungswille = .ja) :
+/-- **Satz (RS0094283, notwendige Bedingung):** Fehlt Deckungsfonds oder Erstattungswille (`nein`), ist der Ausschluss wirkungslos: Das Ergebnis hängt dann nicht vom gewerteten Ausschluss ab. -/
+theorem ausschluss_nur_mit_fonds_und_willen (s : Veruntreuung) (w : Wertung)
+    (h : s.praesenterDeckungsfonds = .nein ∨ s.erstattungswille = .nein) :
+    beurteile133 { s with ersatzAusschluss := w } = beurteile133 { s with ersatzAusschluss := .nein } := by
+  have h1 : ∀ w' : Wertung, ausschlussWirkt { s with ersatzAusschluss := w' } = .nein := by
+    intro w'
+    rcases h with h | h <;> cases w' <;> cases hx : s.erstattungswille <;> cases hy : s.praesenterDeckungsfonds <;> simp_all [ausschlussWirkt, und]
+  unfold beurteile133 tatbestand133
+  rw [h1 w, h1 .nein]
+
+/-- **Satz (nicht hinreichend):** Auch wenn Deckungsfonds und Erstattungswille beide gegeben sind, ändert das ein feststehendes Ergebnis nicht, solange der Aufrufer den Ausschluss nicht wertet (`nein`): Ein festgestellter Bereicherungsvorsatz bleibt. -/
+theorem ausschluss_ohne_wertung_bleibt_erfuellt (s : Veruntreuung) (h1 : s.praesenterDeckungsfonds = .ja) (h2 : s.erstattungswille = .ja)
+    (h3 : s.ersatzAusschluss = .nein) (ha : s.anvertraut = .ja) (hz : s.zueignung = .ja) (hb : s.bereicherungsvorsatz = .ja) :
+    tatbestand133 s = .ja := by
+  simp [tatbestand133, ausschlussWirkt, h1, h2, h3, ha, hz, hb, und, nicht]
+
+/-- **Satz (Ausschluss wirkt):** Sind Deckungsfonds und Erstattungswille beide gegeben und wertet der Aufrufer den Ausschluss, ist § 133 nicht erfüllt, gleich wie die übrigen Wertungen ausfallen. -/
+theorem ausschluss_wirkt (s : Veruntreuung) (h1 : s.praesenterDeckungsfonds = .ja) (h2 : s.erstattungswille = .ja) (h3 : s.ersatzAusschluss = .ja) :
     beurteile133 s = .keinTatbestand := by
-  have hb : bereicherungAusgeschlossen s = .ja := by simp [bereicherungAusgeschlossen, h1, h2, und]
-  have hn : nicht (bereicherungAusgeschlossen s) = .nein := by simp [hb, nicht]
+  have hb : ausschlussWirkt s = .ja := by simp [ausschlussWirkt, h1, h2, h3, und]
+  have hn : nicht (ausschlussWirkt s) = .nein := by simp [hb, nicht]
   unfold beurteile133 tatbestand133
   rw [hn, und_nein_rechts, und_nein_rechts]
 

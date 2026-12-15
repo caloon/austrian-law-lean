@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 108 (76 Treffer, 10 gelesen). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 
-* **§ 108, OGH RS0093030** (`ECLI:AT:OGH0002:1975:RS0093030`, 12Os96/75; 10Os35/87 (10Os36/87); 13Os137/87; …; 2014-04-03): »§ 108 StGB umfaßt auch ein nicht mit Bereicherungsvorsatz im Sinne des § 146 StGB auf eine Vermögensschädigung gerichtetes listiges Verhalten.« Das trägt, dass das Modell keinen Bereicherungsvorsatz verlangt: Das Feld `bereicherungsvorsatz` ist wirkungslos (`bereicherung_unerheblich`).
+* **§ 108, OGH RS0093030** (`ECLI:AT:OGH0002:1975:RS0093030`, 12Os96/75; 10Os35/87 (10Os36/87); 13Os137/87; …; 2014-04-03): »§ 108 StGB umfaßt auch ein nicht mit Bereicherungsvorsatz im Sinne des § 146 StGB auf eine Vermögensschädigung gerichtetes listiges Verhalten.« Das trägt, dass das Modell keinen Bereicherungsvorsatz verlangt: Es hat deshalb kein Feld dafür (ein wirkungsloses Feld wäre nur eine Tautologie).
 * **§ 108, OGH RS0093208** (`ECLI:AT:OGH0002:1980:RS0093208`, 11Os116/80; 11Os95/85; 13Os61/11m; 2011-07-14): »Eine Täuschung (im Sinne des § 146 StGB) als Einwirkung auf das Vorstellungsbild eines anderen kann nur gegenüber physischen Personen stattfinden.« Der Rechtssatz betrifft den Betrug (§ 146); die Übertragung auf § 108 ist Analogie. Das Modell führt die Täuschung als Wertung `taeuschung`; ob der Adressat eine physische Person ist, entscheidet der Aufrufer.
 * **§ 108, OGH RS0093165** (`ECLI:AT:OGH0002:1986:RS0093165`, 12Os136/85; 11Os68/11a; 2011-08-25): »mangels Schädigung anderer konkreter Rechte - Täuschung zu verantworten« Das trägt das Feld `schadenInRechten`: Ohne Schädigung in konkreten Rechten fehlt der Tatbestand (hier: eines Sozialversicherungsträgers). Im entschiedenen Fall ging es um den Vermögensschaden.
 * **§ 108, OGH RS0093218** (`ECLI:AT:OGH0002:1975:RS0093218`, 9Os71/75; 9Os6/78; 12Os10/80; …; 2012-08-09): »es wird jedoch dadurch vorgetäuscht, befugterweise ein Ersatzkennzeichen im Sinne des § 51 Abs 3 KFG angebracht zu haben, weshalb Täuschung gemäß § 108 StGB vorliegt« Anwendungsfall (Vortäuschen einer Befugnis); nicht modelliert.
@@ -38,7 +38,7 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 108 (
 ## Befunde
 
 * **Absicht, nicht bloß Vorsatz (`ohne_absicht_kein_tatbestand`):** § 108 verlangt Absicht zur Schadenszufügung („absichtlich“); bedingter Vorsatz genügt nicht. Fehlt die Absicht (`nein`), ist der Tatbestand nicht erfüllt, was die übrigen Wertungen auch sind.
-* **Kein Bereicherungsvorsatz (`bereicherung_unerheblich`):** Ob der Täter sich bereichern wollte, ändert nichts (RS0093030); das unterscheidet § 108 vom Betrug.
+* **Kein Bereicherungsvorsatz (RS0093030):** Der Tatbestand verlangt keinen; das Modell hat bewusst kein Feld dafür. Das unterscheidet § 108 vom Betrug.
 * **Hoheitsrechte (`hoheitsrecht_kein_tatbestand`):** Ist das verletzte Recht ein Hoheitsrecht, ist § 108 nicht erfüllt (Abs 2); das sagt nichts über andere Delikte.
 * **Verfolgbarkeit (`verfolgbarkeit_ausgaenge`):** Ohne Ermächtigung des Verletzten ist die Tat nicht zu verfolgen (Abs 3); das ist ein Prozesshindernis und ändert den Tatbestand nicht. Es bleibt bei „offen“, wenn die Ermächtigung offen ist.
 * **Vergehen (`rahmen_vergehen`):** Bis zu einem Jahr oder bis zu 720 Tagessätze, also ein Vergehen (§ 17 Abs 2).
@@ -107,8 +107,6 @@ structure Sachverhalt where
   absicht : Wertung := .offen
   /-- Vorsatz hinsichtlich der übrigen Merkmale (§ 7 Abs 1; Wertung). -/
   vorsatz : Wertung := .offen
-  /-- Der Täter wollte sich oder einen Dritten bereichern (Wertung). Ohne Einfluss auf das Ergebnis (RS0093030, `bereicherung_unerheblich`). -/
-  bereicherungsvorsatz : Wertung := .offen
   deriving Repr
 
 /-- § 108 Abs 1 und 2: Täuschung, Verleiten, Schaden in Rechten, die keine Hoheitsrechte sind, Absicht und Vorsatz (Kleene-„und“).
@@ -144,11 +142,11 @@ def verfolgbarkeit (ermaechtigung : Wertung) : Verfolgbarkeit :=
 
 /-- Ein Sachverhalt, in dem § 108 voll erfüllt ist (Beispiel). -/
 def voll : Sachverhalt :=
-  { taeuschung := .ja, verleitet := .ja, schadenInRechten := .ja, hoheitsrecht := .nein, absicht := .ja, vorsatz := .ja, bereicherungsvorsatz := .nein }
+  { taeuschung := .ja, verleitet := .ja, schadenInRechten := .ja, hoheitsrecht := .nein, absicht := .ja, vorsatz := .ja }
 
 /-- Das Beispiel `voll` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll_entschieden :
-    voll.taeuschung ≠ .offen ∧ voll.verleitet ≠ .offen ∧ voll.schadenInRechten ≠ .offen ∧ voll.hoheitsrecht ≠ .offen ∧ voll.absicht ≠ .offen ∧ voll.vorsatz ≠ .offen ∧ voll.bereicherungsvorsatz ≠ .offen := by
+    voll.taeuschung ≠ .offen ∧ voll.verleitet ≠ .offen ∧ voll.schadenInRechten ≠ .offen ∧ voll.hoheitsrecht ≠ .offen ∧ voll.absicht ≠ .offen ∧ voll.vorsatz ≠ .offen := by
   decide
 
 /-- Befund (§ 108, alle Ausgänge): Voller Sachverhalt: Rahmen; jedes verneinte Merkmal: kein Tatbestand; Hoheitsrecht: kein Tatbestand; offene Wertung: `offen`; ein verneintes Merkmal schlägt ein offenes. -/
@@ -178,11 +176,6 @@ theorem ohne_absicht_kein_tatbestand (s : Sachverhalt) (h : s.absicht = .nein) :
 theorem hoheitsrecht_kein_tatbestand (s : Sachverhalt) (h : s.hoheitsrecht = .ja) : beurteile s = .keinTatbestand := by
   unfold beurteile tatbestand
   cases s.taeuschung <;> cases s.verleitet <;> cases s.schadenInRechten <;> cases s.absicht <;> cases s.vorsatz <;> simp [h, und, nicht]
-
-/-- **Satz (RS0093030):** Ob der Täter bereichern wollte, ändert nichts am Ergebnis. -/
-theorem bereicherung_unerheblich (s : Sachverhalt) (w : Wertung) :
-    beurteile { s with bereicherungsvorsatz := w } = beurteile s := by
-  rfl
 
 /-- Befund (Abs 3, Verfolgbarkeit): Ermächtigung ja, nein, offen. -/
 theorem verfolgbarkeit_ausgaenge :

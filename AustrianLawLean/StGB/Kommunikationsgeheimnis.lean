@@ -45,7 +45,7 @@ Zu RS0104581 (zu § 119, aber ein Rechtssatz des deutschen Bundesverfassungsgeri
 
 * **§ 118: drei Wege, ein Rahmen (`beurteile118_ausgaenge`):** Öffnen (Abs 1), Öffnen eines Behältnisses oder technisches Mittel in der Absicht (Abs 2) und Unterschlagen oder Unterdrücken (Abs 3) haben alle bis zu drei Monate oder 180 Tagessätze.
 * **§ 118a: Rahmen je nach Stufe (`rahmen118a_grenzen`, `beurteile118a_ausgaenge`):** Abs 1 bis zwei Jahre, Abs 2 (kritische Infrastruktur) und Abs 4 erster Fall bis drei Jahre, Abs 4 zweiter Fall sechs Monate bis fünf Jahre. Nur der letzte ist ein Verbrechen (§ 17 Abs 1).
-* **§ 119a tritt hinter § 119 zurück (`abs119a_verdraengt`):** Ist § 119 erfüllt, ist das Ergebnis `verdraengt`, nie `keinTatbestand`.
+* **§ 119a tritt hinter § 119 zurück (`abs119a_verdraengt`, `abs119a_verdraengt_auch_offen`):** Ist § 119 erfüllt, ist das Ergebnis `verdraengt`, nie `keinTatbestand`; steht das fest, auch bei offenem Tatbestand des § 119a (feststehend schlägt offen).
 * **Ohne Ermächtigung oder Verlangen keine Verfolgung (`verfolgbarkeit118_ausgaenge`, `ermaechtigung_ausgaenge`):** Ein Prozesshindernis, das den Tatbestand nicht berührt; bei Beamten im Amt (§ 118 Abs 4 Satz 2) kommt es auf die Ermächtigung statt des Verlangens an.
 * **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (verschlossen, zur Kenntnisnahme bestimmt, spezifische Sicherheitsvorkehrung, Absicht, Nachteil, Vermögensvorteil, kritische Infrastruktur), sind Wertungen des Aufrufers; die Mitgliedschaft in einer kriminellen Vereinigung ist eine Tatsache.
 
@@ -417,16 +417,14 @@ structure Abfangen where
 def tatbestand119a (s : Abfangen) : Wertung :=
   und (und s.datenNichtFuerTaeterBestimmt s.absichtKenntnis) (und s.absichtVorteilOderNachteil s.benuetztVorrichtungOderStrahlung)
 
-/-- § 119a mit Subsidiarität gegenüber § 119: Ist die Tat nach § 119 mit Strafe bedroht, ist das Ergebnis `verdraengt`, nicht `keinTatbestand`. -/
+/-- § 119a mit Subsidiarität gegenüber § 119: Ist die Tat nach § 119 mit Strafe bedroht, ist das Ergebnis `verdraengt`, nicht `keinTatbestand`; steht das fest, auch bei offenem Tatbestand (feststehend schlägt offen). -/
 def beurteile119a (s : Abfangen) : Ergebnis :=
-  match tatbestand119a s with
-  | .nein => .keinTatbestand
-  | .offen => .offen
-  | .ja =>
-    match s.tatNach119 with
-    | .ja => .verdraengt
-    | .offen => .offen
-    | .nein => .strafbar rahmen119
+  match tatbestand119a s, s.tatNach119 with
+  | .nein, _ => .keinTatbestand
+  | _, .ja => .verdraengt
+  | .offen, _ => .offen
+  | .ja, .offen => .offen
+  | .ja, .nein => .strafbar rahmen119
 
 /-- Ein Sachverhalt, in dem § 119a voll erfüllt ist (Beispiel). -/
 def voll119a : Abfangen :=
@@ -442,6 +440,10 @@ theorem beurteile119a_ausgaenge :
     beurteile119a voll119a = .strafbar rahmen119 ∧
     beurteile119a { voll119a with tatNach119 := .ja } = .verdraengt ∧
     beurteile119a { voll119a with tatNach119 := .offen } = .offen ∧
+    beurteile119a { voll119a with tatNach119 := .ja, absichtKenntnis := .offen } = .verdraengt ∧
+    beurteile119a { voll119a with tatNach119 := .ja, absichtKenntnis := .nein } = .keinTatbestand ∧
+    beurteile119a { voll119a with tatNach119 := .offen, absichtKenntnis := .offen } = .offen ∧
+    beurteile119a { voll119a with tatNach119 := .nein, absichtKenntnis := .offen } = .offen ∧
     beurteile119a { voll119a with datenNichtFuerTaeterBestimmt := .nein } = .keinTatbestand ∧
     beurteile119a { voll119a with absichtKenntnis := .nein } = .keinTatbestand ∧
     beurteile119a { voll119a with absichtVorteilOderNachteil := .nein } = .keinTatbestand ∧
@@ -456,5 +458,11 @@ theorem beurteile119a_ausgaenge :
 theorem abs119a_verdraengt (s : Abfangen) (ht : tatbestand119a s = .ja) (h : s.tatNach119 = .ja) : beurteile119a s = .verdraengt := by
   unfold beurteile119a
   rw [ht, h]
+
+/-- **Satz (feststehend schlägt offen):** Steht fest, dass die Tat nach § 119 mit Strafe bedroht ist, und ist § 119a nicht feststehend verneint, ist das Ergebnis `verdraengt`, auch wenn der Tatbestand offen ist. -/
+theorem abs119a_verdraengt_auch_offen (s : Abfangen) (ht : tatbestand119a s ≠ .nein) (h : s.tatNach119 = .ja) : beurteile119a s = .verdraengt := by
+  unfold beurteile119a
+  rw [h]
+  cases hg : tatbestand119a s <;> simp_all
 
 end AustrianLawLean.StGB.Kommunikationsgeheimnis

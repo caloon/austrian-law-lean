@@ -48,13 +48,13 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 130 (
 
 ## Spannungen
 
-* **§ 128 Abs 2 in § 130:** § 130 Abs 2 nennt „einen schweren Diebstahl nach § 128 Abs. 1“ und „einen Diebstahl nach § 129 Abs. 1“; ein Diebstahl nach § 128 Abs 2 (Wert über 300 000 Euro) ist nicht genannt. Das Modell gibt für diesen Grunddiebstahl `keinTatbestand` (nach dem Wortlaut); wer das anders liest, muss die Eingabe ändern. Das ist keine Aussage, dass die Tat straflos ist: § 128 Abs 2 hat einen eigenen Rahmen.
+* **§ 128 Abs 2 in § 130:** § 130 Abs 2 nennt „einen schweren Diebstahl nach § 128 Abs. 1“ und „einen Diebstahl nach § 129 Abs. 1“; ein Diebstahl nach § 128 Abs 2 (Wert über 300 000 Euro) ist nicht genannt. Abs 1 sagt dagegen „einen Diebstahl“ und erfasst nach dem Wortlaut auch den Diebstahl nach § 128 Abs 2. Ob für diesen Grunddiebstahl der Rahmen des Abs 1 gilt oder ein höherer, sagt der Wortlaut nicht und eine Rechtsprechung dazu wurde nicht gelesen; das Modell entscheidet das nicht und gibt bei erfülltem Tatbestand `rahmenOffen` (`abs128_2_rahmen_offen`), nie `keinTatbestand` aus dem Schweigen der Abs 2 und 3. § 128 Abs 2 hat einen eigenen Rahmen, der davon unberührt bleibt.
 * **Telos des Abs 3 (RS0133638):** Der Rechtssatz beschränkt die kriminelle Vereinigung in Abs 3 auf solche, die sich auf eine bestimmte Art qualifizierter Diebstähle festgelegt haben. Der Wortlaut des Abs 3 sagt das nicht. Das Modell folgt dem Rechtssatz beim Abs 3 und prüft den Vereinigungsweg der Abs 1 und 2 nicht darauf (keine Rechtsprechung dazu abgefragt).
 * **Gewalt bei § 131 (RS0120379, RS0093597):** Der erweiterte Gewaltbegriff bei Betäubungsmitteln hat strenge Voraussetzungen; das Modell überlässt die Wertung `gewalt` dem Aufrufer.
 
 ## Befunde
 
-* **§ 130 hat drei Stufen (`beurteile130_ausgaenge`):** Einfacher Diebstahl: bis drei Jahre; schwerer Diebstahl nach § 128 Abs 1 oder Einbruch nach § 129 Abs 1: sechs Monate bis fünf Jahre; Diebstahl nach § 129 Abs 2: ein bis zehn Jahre. Die beiden letzten sind Verbrechen.
+* **§ 130 hat drei Stufen (`beurteile130_ausgaenge`):** Einfacher Diebstahl: bis drei Jahre; schwerer Diebstahl nach § 128 Abs 1 oder Einbruch nach § 129 Abs 1: sechs Monate bis fünf Jahre; Diebstahl nach § 129 Abs 2: ein bis zehn Jahre. Die beiden letzten sind Verbrechen. Beim Diebstahl nach § 128 Abs 2 ist der Tatbestand nach Abs 1 erfüllt, der Rahmen aber `rahmenOffen` (siehe Spannungen).
 * **Zwei Wege (`beurteile130_ausgaenge`):** Gewerbsmäßigkeit oder Vereinigung mit Mitwirkung genügen je allein; ohne beide ist § 130 nicht erfüllt.
 * **§ 131 hat zwei Stufen (`beurteile131_ausgaenge`):** sechs Monate bis fünf Jahre; mit schweren Dauerfolgen oder Tod fünf bis fünfzehn Jahre; beides Verbrechen.
 * **Ohne Betreten auf frischer Tat oder bei vorgefasstem Raubplan kein § 131 (`ohne_frische_tat_kein_tatbestand131`, `raubplan_kein_tatbestand131`):** Das sagt nichts über Raub oder Nötigung.
@@ -159,7 +159,7 @@ inductive Basis where
   | einbruch129Abs1
   /-- Diebstahl nach § 129 Abs 2 (Wohnstätte, Waffe). -/
   | einbruch129Abs2
-  /-- Schwerer Diebstahl nach § 128 Abs 2 (Wert über 300 000 Euro); von § 130 nicht genannt. -/
+  /-- Schwerer Diebstahl nach § 128 Abs 2 (Wert über 300 000 Euro); von Abs 2 und 3 des § 130 nicht genannt, von Abs 1 („einen Diebstahl“) erfasst; der Rahmen ist offen. -/
   | schwer128Abs2
   deriving DecidableEq, Repr
 
@@ -184,30 +184,25 @@ def weg (s : Gewerbsmaessig) : Wertung :=
   | .einbruch129Abs2 => oder s.gewerbsmaessig (und s.vereinigungMitMitwirkung s.vereinigungAufDiebstahlAusgerichtet)
   | _ => oder s.gewerbsmaessig s.vereinigungMitMitwirkung
 
-/-- Der Grunddiebstahl ist von § 130 erfasst (nach dem Wortlaut: nicht der Diebstahl nach § 128 Abs 2). -/
-def erfasst (b : Basis) : Bool :=
+/-- Der Rahmen je Art des Grunddiebstahls; für den Diebstahl nach § 128 Abs 2 sagt der Wortlaut des § 130 nichts (`none`, Rahmen offen). -/
+def rahmenJeBasis (b : Basis) : Option Strafrahmen :=
   match b with
-  | .schwer128Abs2 => false
-  | _ => true
+  | .einfach127 => some rahmen130Abs1
+  | .schwer128Abs1 => some rahmenSechsMonateBisFuenfJahre
+  | .einbruch129Abs1 => some rahmenSechsMonateBisFuenfJahre
+  | .einbruch129Abs2 => some rahmen130Abs3
+  | .schwer128Abs2 => none
 
-/-- Der Rahmen je Art des Grunddiebstahls. -/
-def rahmenJeBasis (b : Basis) : Strafrahmen :=
-  match b with
-  | .einfach127 => rahmen130Abs1
-  | .schwer128Abs1 => rahmenSechsMonateBisFuenfJahre
-  | .einbruch129Abs1 => rahmenSechsMonateBisFuenfJahre
-  | .einbruch129Abs2 => rahmen130Abs3
-  | .schwer128Abs2 => rahmen130Abs3
-
-/-- § 130: Grunddiebstahl erfüllt und Weg der Qualifikation, mit dem Rahmen je nach Grunddiebstahl.
+/-- § 130: Grunddiebstahl erfüllt und Weg der Qualifikation, mit dem Rahmen je nach Grunddiebstahl; ohne Rahmen im Wortlaut (§ 128 Abs 2) `rahmenOffen`.
     @key p130/abs1 -/
 def beurteile130 (s : Gewerbsmaessig) : Ergebnis :=
-  if erfasst s.basis then
-    match und s.diebstahlErfuellt (weg s) with
-    | .nein => .keinTatbestand
-    | .offen => .offen
-    | .ja => .strafbar (rahmenJeBasis s.basis)
-  else .keinTatbestand
+  match und s.diebstahlErfuellt (weg s) with
+  | .nein => .keinTatbestand
+  | .offen => .offen
+  | .ja =>
+    match rahmenJeBasis s.basis with
+    | some r => .strafbar r
+    | none => .rahmenOffen
 
 /-- Ein Sachverhalt, in dem § 130 Abs 1 voll erfüllt ist (Beispiel): einfacher Diebstahl, gewerbsmäßig. -/
 def voll130 : Gewerbsmaessig :=
@@ -223,7 +218,7 @@ theorem voll130_beispieldaten :
     voll130.basis = .einfach127 :=
   rfl
 
-/-- Befund (§ 130, alle Ausgänge): drei Stufen je nach Grunddiebstahl; beide Wege genügen je allein; kein Weg oder Grunddiebstahl nicht erfüllt: kein Tatbestand; Diebstahl nach § 128 Abs 2: kein Tatbestand (nicht genannt); Abs 3 verlangt die Ausrichtung der Vereinigung; offene Wertungen: `offen`. -/
+/-- Befund (§ 130, alle Ausgänge): drei Stufen je nach Grunddiebstahl; beide Wege genügen je allein; kein Weg oder Grunddiebstahl nicht erfüllt: kein Tatbestand; Diebstahl nach § 128 Abs 2: Tatbestand erfüllt, Rahmen offen (nicht genannt in Abs 2 und 3); Abs 3 verlangt die Ausrichtung der Vereinigung; offene Wertungen: `offen`. -/
 theorem beurteile130_ausgaenge :
     beurteile130 voll130 = .strafbar rahmen130Abs1 ∧
     beurteile130 { voll130 with gewerbsmaessig := .nein, vereinigungMitMitwirkung := .ja } = .strafbar rahmen130Abs1 ∧
@@ -234,20 +229,24 @@ theorem beurteile130_ausgaenge :
     beurteile130 { voll130 with basis := .einbruch129Abs2 } = .strafbar rahmen130Abs3 ∧
     beurteile130 { voll130 with basis := .einbruch129Abs2, gewerbsmaessig := .nein, vereinigungMitMitwirkung := .ja } = .keinTatbestand ∧
     beurteile130 { voll130 with basis := .einbruch129Abs2, gewerbsmaessig := .nein, vereinigungMitMitwirkung := .ja, vereinigungAufDiebstahlAusgerichtet := .ja } = .strafbar rahmen130Abs3 ∧
-    beurteile130 { voll130 with basis := .schwer128Abs2 } = .keinTatbestand ∧
+    beurteile130 { voll130 with basis := .schwer128Abs2 } = .rahmenOffen ∧
+    beurteile130 { voll130 with basis := .schwer128Abs2, diebstahlErfuellt := .nein } = .keinTatbestand ∧
+    beurteile130 { voll130 with basis := .schwer128Abs2, diebstahlErfuellt := .offen } = .offen ∧
+    beurteile130 { voll130 with basis := .schwer128Abs2, gewerbsmaessig := .nein } = .keinTatbestand ∧
     beurteile130 { voll130 with gewerbsmaessig := .offen } = .offen ∧
     beurteile130 { voll130 with diebstahlErfuellt := .offen } = .offen ∧
     beurteile130 { voll130 with gewerbsmaessig := .offen, vereinigungMitMitwirkung := .ja } = .strafbar rahmen130Abs1 := by
   decide
 
-/-- **Satz (§ 130 Abs 2):** Der Diebstahl nach § 128 Abs 2 ist von § 130 nach dem Wortlaut nicht erfasst; das Ergebnis ist `keinTatbestand`, gleich wie die Wertungen ausfallen. -/
-theorem abs128_2_nicht_erfasst (s : Gewerbsmaessig) (h : s.basis = .schwer128Abs2) : beurteile130 s = .keinTatbestand := by
-  simp [beurteile130, erfasst, h]
+/-- **Satz (§ 128 Abs 2 in § 130):** Beim Diebstahl nach § 128 Abs 2 ist das Ergebnis bei erfülltem Grunddiebstahl und erfülltem Weg `rahmenOffen`, nie `keinTatbestand` aus dem Schweigen des Wortlauts. -/
+theorem abs128_2_rahmen_offen (s : Gewerbsmaessig) (h : s.basis = .schwer128Abs2) (hj : und s.diebstahlErfuellt (weg s) = .ja) :
+    beurteile130 s = .rahmenOffen := by
+  simp [beurteile130, hj, rahmenJeBasis, h]
 
 /-- **Satz (nie ohne Grunddiebstahl):** Ist der Grunddiebstahl nicht erfüllt, ist § 130 nicht erfüllt. -/
 theorem ohne_diebstahl_kein_tatbestand130 (s : Gewerbsmaessig) (h : s.diebstahlErfuellt = .nein) : beurteile130 s = .keinTatbestand := by
   unfold beurteile130
-  cases hb : erfasst s.basis <;> simp [h, und_nein_links]
+  simp [h, und_nein_links]
 
 /-! ## § 131: Räuberischer Diebstahl -/
 
@@ -265,8 +264,10 @@ structure Raeuberisch where
   absichtBeuteErhalten : Wertung := .offen
   /-- Der Tatplan war von vornherein auf räuberische Mittel zur Wegnahme gerichtet (Wertung; RS0124007): dann kein § 131, sondern Raub. -/
   tatplanVonVornhereinRaeuberisch : Wertung := .offen
-  /-- Die Gewaltanwendung hat eine Körperverletzung mit schweren Dauerfolgen (§ 85) oder den Tod zur Folge und die Folge ist dem Täter zuzurechnen (Wertung; § 7 Abs 2). -/
-  schwereFolgeZuzurechnen : Wertung := .offen
+  /-- Die Gewaltanwendung hat eine Körperverletzung mit schweren Dauerfolgen (§ 85) oder den Tod zur Folge (Wertung). -/
+  schwereFolge : Wertung := .offen
+  /-- Die schwere Folge ist dem Täter zuzurechnen (Wertung; § 7 Abs 2). -/
+  folgeZuzurechnen : Wertung := .offen
   deriving Repr
 
 /-- § 131: Grunddiebstahl, auf frischer Tat betreten, Gewalt oder Drohung, Absicht, kein von vornherein räuberischer Tatplan (Kleene-„und“).
@@ -279,24 +280,27 @@ def beurteile131 (s : Raeuberisch) : Ergebnis :=
   match tatbestand131 s with
   | .nein => .keinTatbestand
   | .offen => .offen
-  | .ja => waehleRahmen [(s.schwereFolgeZuzurechnen, rahmen131Folge)] rahmenSechsMonateBisFuenfJahre false
+  | .ja => waehleRahmen [(und s.schwereFolge s.folgeZuzurechnen, rahmen131Folge)] rahmenSechsMonateBisFuenfJahre false
 
 /-- Ein Sachverhalt, in dem § 131 voll erfüllt ist (Beispiel). -/
 def voll131 : Raeuberisch :=
   { grunddiebstahl := .ja, aufFrischerTatBetreten := .ja, gewalt := .ja, drohungMitGefahr := .nein, absichtBeuteErhalten := .ja,
-    tatplanVonVornhereinRaeuberisch := .nein, schwereFolgeZuzurechnen := .nein }
+    tatplanVonVornhereinRaeuberisch := .nein, schwereFolge := .nein, folgeZuzurechnen := .nein }
 
 /-- Das Beispiel `voll131` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll131_entschieden :
-    voll131.grunddiebstahl ≠ .offen ∧ voll131.aufFrischerTatBetreten ≠ .offen ∧ voll131.gewalt ≠ .offen ∧ voll131.drohungMitGefahr ≠ .offen ∧ voll131.absichtBeuteErhalten ≠ .offen ∧ voll131.tatplanVonVornhereinRaeuberisch ≠ .offen ∧ voll131.schwereFolgeZuzurechnen ≠ .offen := by
+    voll131.grunddiebstahl ≠ .offen ∧ voll131.aufFrischerTatBetreten ≠ .offen ∧ voll131.gewalt ≠ .offen ∧ voll131.drohungMitGefahr ≠ .offen ∧ voll131.absichtBeuteErhalten ≠ .offen ∧ voll131.tatplanVonVornhereinRaeuberisch ≠ .offen ∧ voll131.schwereFolge ≠ .offen ∧ voll131.folgeZuzurechnen ≠ .offen := by
   decide
 
 /-- Befund (§ 131, alle Ausgänge): sechs Monate bis fünf Jahre; Drohung statt Gewalt genügt; mit schwerer Folge: fünf bis fünfzehn Jahre; ohne Grunddiebstahl, ohne frische Tat, ohne Gewalt oder Drohung, ohne Absicht oder bei von vornherein räuberischem Plan: kein Tatbestand; offene Wertungen: `offen`, offene Folge: `rahmenOffen`. -/
 theorem beurteile131_ausgaenge :
     beurteile131 voll131 = .strafbar rahmenSechsMonateBisFuenfJahre ∧
     beurteile131 { voll131 with gewalt := .nein, drohungMitGefahr := .ja } = .strafbar rahmenSechsMonateBisFuenfJahre ∧
-    beurteile131 { voll131 with schwereFolgeZuzurechnen := .ja } = .strafbar rahmen131Folge ∧
-    beurteile131 { voll131 with schwereFolgeZuzurechnen := .offen } = .rahmenOffen ∧
+    beurteile131 { voll131 with schwereFolge := .ja, folgeZuzurechnen := .ja } = .strafbar rahmen131Folge ∧
+    beurteile131 { voll131 with schwereFolge := .ja, folgeZuzurechnen := .nein } = .strafbar rahmenSechsMonateBisFuenfJahre ∧
+    beurteile131 { voll131 with schwereFolge := .nein, folgeZuzurechnen := .ja } = .strafbar rahmenSechsMonateBisFuenfJahre ∧
+    beurteile131 { voll131 with schwereFolge := .ja, folgeZuzurechnen := .offen } = .rahmenOffen ∧
+    beurteile131 { voll131 with schwereFolge := .offen, folgeZuzurechnen := .ja } = .rahmenOffen ∧
     beurteile131 { voll131 with grunddiebstahl := .nein } = .keinTatbestand ∧
     beurteile131 { voll131 with aufFrischerTatBetreten := .nein } = .keinTatbestand ∧
     beurteile131 { voll131 with gewalt := .nein } = .keinTatbestand ∧

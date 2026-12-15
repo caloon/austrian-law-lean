@@ -40,13 +40,17 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 120 (
 * **Subsidiarität in Abs 2a (§ 120):** „nicht nach den vorstehenden Bestimmungen oder nach einer anderen Bestimmung mit strengerer Strafe bedroht“: Der Wortlaut sagt nicht, ob „strengere Strafe“ das Höchstmaß oder den Rahmen insgesamt meint; das Modell nimmt die Frage als Wertung des Aufrufers (`strengerBedroht`).
 * **Subsidiarität in § 120a Abs 2:** „mit gleicher oder strengerer Strafe“: gleiche Strafe genügt für die Verdrängung; das Modell folgt dem Wortlaut und fragt ebenfalls nur eine Wertung des Aufrufers (`gleichOderStrengerBedroht`).
 
+* **„Bildaufnahme nach Abs. 1“ in § 120a Abs 2:** Der Wortlaut verweist auf die Aufnahme nach Abs 1. Das Modell liest das als die Art der Aufnahme (Körper unmittelbar, Intimbereich, geschützt: `aufnahmeDesKoerpers`, `intimbereich`, `geschuetzt`), nicht als Absicht und Einwilligung bei der Herstellung. Eine Entscheidung dazu wurde nicht gelesen; die Einwilligung zur Weitergabe ist ein eigenes Merkmal (`ohneEinwilligungWeitergabe`), getrennt von der zur Herstellung (`ohneEinwilligungAufnahme`).
+
 ## Befunde
 
 * **§ 120 Abs 1 und 2 haben denselben Rahmen (`rahmen_grenzen`):** bis zu einem Jahr oder bis zu 720 Tagessätzen; Abs 2a bis drei Monate oder 180 Tagessätze.
 * **§ 120a Rahmen:** Abs 1 bis sechs Monate oder 360 Tagessätze, Abs 2 bis zwölf Monate oder 720 Tagessätze; beide Vergehen.
 * **Verdrängung ist nie „straflos“ (`abs2a_verdraengt`, `abs2_120a_verdraengt`):** Greift die Subsidiaritätsklausel, ist das Ergebnis `verdraengt`.
-* **§ 120a Abs 2 setzt Abs 1 voraus (`ohne_abs1_kein_abs2`):** Fehlt eine Aufnahme nach Abs 1, ist Abs 2 nicht erfüllt.
-* **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (nicht öffentlich, Einverständnis, Absicht, geschützter Bereich, strengere Strafe), sind Wertungen des Aufrufers; welche Person „Verletzter“ im Sinn der Ermächtigung ist, bestimmt der Aufrufer.
+* **§ 120a Abs 2 setzt die Aufnahme der Art nach Abs 1 voraus (`ohne_abs1_kein_abs2`):** Zeigt die Aufnahme nicht unmittelbar den Körper, sind weder Abs 1 noch Abs 2 noch das Ergebnis `beurteile120a` erfüllt; Abs 2 verlangt aber nicht die Absicht der Herstellung.
+* **Beide Absätze zusammen (`beurteile120a_zusammen`):** `beurteile120a` wertet Abs 1 und Abs 2 aus. Ist Abs 2 erfüllt und nicht verdrängt, gilt sein Rahmen (bis zu zwölf Monaten); wer zugestimmt hat aufgenommen zu werden, kann bei fehlender Einwilligung zur Weitergabe nach Abs 2 strafbar sein. Ist Abs 2 verdrängt, bleibt Abs 1. Die echte Konkurrenz beider Taten ist nicht modelliert.
+* **Verdrängung: feststehend schlägt offen (`abs2a_verdraengt_auch_offen`, `abs2_120a_verdraengt_auch_offen`):** Steht die strengere Bedrohung fest (`ja`), ist das Ergebnis `verdraengt`, auch wenn der Tatbestand noch offen ist; nur ein feststehend fehlender Tatbestand bleibt `keinTatbestand`.
+* **Annahmen:** Alle Begriffe, die der Wortlaut offen lässt (nicht öffentlich, Einverständnis, Absicht, Vorsatz bei den Abs 2 (§ 7 Abs 1), geschützter Bereich, strengere Strafe), sind Wertungen des Aufrufers; welche Person „Verletzter“ im Sinn der Ermächtigung ist, bestimmt der Aufrufer.
 
 ## Nicht modelliert
 
@@ -150,6 +154,8 @@ structure Ton where
   machtZugaenglich : Wertung := .offen
   /-- Abs 2: Es liegt kein Einverständnis des Sprechenden vor (Wertung). -/
   ohneEinverstaendnis : Wertung := .offen
+  /-- Abs 2: Vorsatz hinsichtlich des Zugänglichmachens oder Veröffentlichens (§ 7 Abs 1; Wertung). -/
+  vorsatzAbs2 : Wertung := .offen
   /-- Abs 2a: Der Täter zeichnet eine im Wege einer Telekommunikation übermittelte, nicht für ihn bestimmte Nachricht auf, macht sie zugänglich oder veröffentlicht sie, in der Absicht der Kenntnisverschaffung (Wertung). -/
   zeichnetNachrichtAuf : Wertung := .offen
   /-- Abs 2a: Die Tat ist nach den vorstehenden Bestimmungen oder nach einer anderen Bestimmung mit strengerer Strafe bedroht (Wertung). -/
@@ -162,43 +168,40 @@ def tatbestandAbs1 (s : Ton) : Wertung := und s.benuetztGeraet (und s.aeusserung
 
 /-- § 120 Abs 2.
     @key p120/abs2 -/
-def tatbestandAbs2 (s : Ton) : Wertung := und s.machtZugaenglich (und s.aeusserungNichtOeffentlich s.ohneEinverstaendnis)
+def tatbestandAbs2 (s : Ton) : Wertung := und (und s.machtZugaenglich (und s.aeusserungNichtOeffentlich s.ohneEinverstaendnis)) s.vorsatzAbs2
 
 /-- § 120 Abs 2a (ohne die Subsidiarität).
     @key p120/abs2a -/
 def tatbestandAbs2a (s : Ton) : Wertung := s.zeichnetNachrichtAuf
 
-/-- § 120: Abs 1 oder Abs 2 mit demselben Rahmen; Abs 2a nur, wenn weder jene noch eine strengere Bestimmung erfüllt ist, sonst `verdraengt`.
+/-- § 120: Abs 1 oder Abs 2 mit demselben Rahmen; Abs 2a nur, wenn weder jene noch eine strengere Bestimmung erfüllt ist, sonst `verdraengt`; steht die strengere Bedrohung fest, gilt `verdraengt` auch bei offenem Tatbestand.
     @key p120/abs1 @key p120/abs2 @key p120/abs2a -/
 def beurteile120 (s : Ton) : Ergebnis :=
-  match oder (tatbestandAbs1 s) (tatbestandAbs2 s) with
-  | .ja => .strafbar rahmen120
-  | .offen => .offen
-  | .nein =>
-    match tatbestandAbs2a s with
-    | .nein => .keinTatbestand
-    | .offen => .offen
-    | .ja =>
-      match s.strengerBedroht with
-      | .ja => .verdraengt
-      | .offen => .offen
-      | .nein => .strafbar rahmen120Abs2a
+  match oder (tatbestandAbs1 s) (tatbestandAbs2 s), tatbestandAbs2a s, s.strengerBedroht with
+  | .ja, _, _ => .strafbar rahmen120
+  | .nein, .nein, _ => .keinTatbestand
+  | _, .nein, _ => .offen
+  | _, _, .ja => .verdraengt
+  | .nein, .ja, .nein => .strafbar rahmen120Abs2a
+  | _, _, _ => .offen
 
 /-- Ein Sachverhalt, in dem § 120 Abs 1 voll erfüllt ist (Beispiel). -/
 def voll120 : Ton :=
   { benuetztGeraet := .ja, aeusserungNichtOeffentlich := .ja, absichtKenntnis := .ja, machtZugaenglich := .nein, ohneEinverstaendnis := .nein,
-    zeichnetNachrichtAuf := .nein, strengerBedroht := .nein }
+    vorsatzAbs2 := .nein, zeichnetNachrichtAuf := .nein, strengerBedroht := .nein }
 
 /-- Das Beispiel `voll120` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll120_entschieden :
-    voll120.benuetztGeraet ≠ .offen ∧ voll120.aeusserungNichtOeffentlich ≠ .offen ∧ voll120.absichtKenntnis ≠ .offen ∧ voll120.machtZugaenglich ≠ .offen ∧ voll120.ohneEinverstaendnis ≠ .offen ∧ voll120.zeichnetNachrichtAuf ≠ .offen ∧ voll120.strengerBedroht ≠ .offen := by
+    voll120.benuetztGeraet ≠ .offen ∧ voll120.aeusserungNichtOeffentlich ≠ .offen ∧ voll120.absichtKenntnis ≠ .offen ∧ voll120.machtZugaenglich ≠ .offen ∧ voll120.ohneEinverstaendnis ≠ .offen ∧ voll120.vorsatzAbs2 ≠ .offen ∧ voll120.zeichnetNachrichtAuf ≠ .offen ∧ voll120.strengerBedroht ≠ .offen := by
   decide
 
 /-- Befund (§ 120, alle Ausgänge): Abs 1 und Abs 2: bis zu einem Jahr; Abs 2a nur nachrangig (bis zu drei Monaten, sonst `verdraengt`); ohne Gerät, ohne nicht öffentliche Äußerung oder ohne Absicht: kein Tatbestand; offene Wertungen: `offen`. -/
 theorem beurteile120_ausgaenge :
     beurteile120 voll120 = .strafbar rahmen120 ∧
-    beurteile120 { voll120 with benuetztGeraet := .nein, machtZugaenglich := .ja, ohneEinverstaendnis := .ja } = .strafbar rahmen120 ∧
-    beurteile120 { voll120 with benuetztGeraet := .nein, machtZugaenglich := .ja, ohneEinverstaendnis := .nein } = .keinTatbestand ∧
+    beurteile120 { voll120 with benuetztGeraet := .nein, machtZugaenglich := .ja, ohneEinverstaendnis := .ja, vorsatzAbs2 := .ja } = .strafbar rahmen120 ∧
+    beurteile120 { voll120 with benuetztGeraet := .nein, machtZugaenglich := .ja, ohneEinverstaendnis := .nein, vorsatzAbs2 := .ja } = .keinTatbestand ∧
+    beurteile120 { voll120 with benuetztGeraet := .nein, machtZugaenglich := .ja, ohneEinverstaendnis := .ja, vorsatzAbs2 := .nein } = .keinTatbestand ∧
+    beurteile120 { voll120 with benuetztGeraet := .nein, machtZugaenglich := .ja, ohneEinverstaendnis := .ja, vorsatzAbs2 := .offen } = .offen ∧
     beurteile120 { voll120 with benuetztGeraet := .nein, zeichnetNachrichtAuf := .ja } = .strafbar rahmen120Abs2a ∧
     beurteile120 { voll120 with benuetztGeraet := .nein, zeichnetNachrichtAuf := .ja, strengerBedroht := .ja } = .verdraengt ∧
     beurteile120 { voll120 with zeichnetNachrichtAuf := .ja } = .strafbar rahmen120 ∧
@@ -208,7 +211,11 @@ theorem beurteile120_ausgaenge :
     beurteile120 { voll120 with benuetztGeraet := .offen } = .offen ∧
     beurteile120 { voll120 with aeusserungNichtOeffentlich := .offen } = .offen ∧
     beurteile120 { voll120 with absichtKenntnis := .offen } = .offen ∧
-    beurteile120 { voll120 with benuetztGeraet := .nein, zeichnetNachrichtAuf := .ja, strengerBedroht := .offen } = .offen := by
+    beurteile120 { voll120 with benuetztGeraet := .nein, zeichnetNachrichtAuf := .ja, strengerBedroht := .offen } = .offen ∧
+    beurteile120 { voll120 with benuetztGeraet := .offen, zeichnetNachrichtAuf := .ja, strengerBedroht := .ja } = .verdraengt ∧
+    beurteile120 { voll120 with benuetztGeraet := .offen, zeichnetNachrichtAuf := .ja, strengerBedroht := .nein } = .offen ∧
+    beurteile120 { voll120 with benuetztGeraet := .offen, zeichnetNachrichtAuf := .nein } = .offen ∧
+    beurteile120 { voll120 with benuetztGeraet := .nein, zeichnetNachrichtAuf := .offen, strengerBedroht := .nein } = .offen := by
   decide
 
 /-- **Satz (Subsidiarität ist nie „straflos“):** Sind Abs 1 und Abs 2 nicht erfüllt, Abs 2a erfüllt und die Tat strenger bedroht, ist das Ergebnis `verdraengt`. -/
@@ -216,6 +223,14 @@ theorem abs2a_verdraengt (s : Ton) (h12 : oder (tatbestandAbs1 s) (tatbestandAbs
     beurteile120 s = .verdraengt := by
   unfold beurteile120
   rw [h12, h2a, hs]
+
+/-- **Satz (feststehend schlägt offen, Abs 2a):** Steht die strengere Bedrohung fest und ist Abs 2a nicht feststehend verneint, ist das Ergebnis `verdraengt`, auch wenn Abs 1 und Abs 2 noch offen sind. -/
+theorem abs2a_verdraengt_auch_offen (s : Ton) (h12 : oder (tatbestandAbs1 s) (tatbestandAbs2 s) ≠ .ja) (h2a : tatbestandAbs2a s ≠ .nein)
+    (hs : s.strengerBedroht = .ja) : beurteile120 s = .verdraengt := by
+  unfold beurteile120
+  generalize oder (tatbestandAbs1 s) (tatbestandAbs2 s) = g at *
+  generalize tatbestandAbs2a s = t at *
+  cases g <;> cases t <;> simp_all
 
 /-! ## § 120a: Unbefugte Bildaufnahmen -/
 
@@ -227,12 +242,16 @@ structure Bild where
   intimbereich : Wertung := .offen
   /-- Die Person hat diese Bereiche gegen Anblick geschützt oder befindet sich in einer Wohnstätte oder einem gegen Einblick besonders geschützten Raum (Wertung). -/
   geschuetzt : Wertung := .offen
-  /-- Die Aufnahme geschieht ohne Einwilligung der Person (Wertung). -/
-  ohneEinwilligung : Wertung := .offen
-  /-- Absicht beim Herstellen (Wertung). -/
+  /-- Abs 1: Die Aufnahme wird ohne Einwilligung der Person hergestellt (Wertung). -/
+  ohneEinwilligungAufnahme : Wertung := .offen
+  /-- Abs 1: Absicht beim Herstellen (Wertung). -/
   absicht : Wertung := .offen
   /-- Abs 2: Der Täter macht die Aufnahme einem Dritten zugänglich oder veröffentlicht sie (Wertung). -/
   machtZugaenglich : Wertung := .offen
+  /-- Abs 2: Das Zugänglichmachen oder Veröffentlichen geschieht ohne Einwilligung der abgebildeten Person (Wertung; getrennt von der Einwilligung zur Herstellung). -/
+  ohneEinwilligungWeitergabe : Wertung := .offen
+  /-- Abs 2: Vorsatz hinsichtlich des Zugänglichmachens oder Veröffentlichens (§ 7 Abs 1; Wertung). -/
+  vorsatzWeitergabe : Wertung := .offen
   /-- Abs 2: Die Tat ist nach einer anderen Bestimmung mit gleicher oder strengerer Strafe bedroht (Wertung). -/
   gleichOderStrengerBedroht : Wertung := .offen
   deriving Repr
@@ -240,50 +259,67 @@ structure Bild where
 /-- § 120a Abs 1: absichtlich herstellen, ohne Einwilligung (Kleene-„und“).
     @key p120a/abs1 -/
 def tatbestand120aAbs1 (s : Bild) : Wertung :=
-  und (und s.aufnahmeDesKoerpers s.intimbereich) (und s.geschuetzt (und s.ohneEinwilligung s.absicht))
+  und (und s.aufnahmeDesKoerpers s.intimbereich) (und s.geschuetzt (und s.ohneEinwilligungAufnahme s.absicht))
 
-/-- § 120a Abs 2: Zugänglichmachen oder Veröffentlichen einer Aufnahme nach Abs 1 ohne Einwilligung; nachrangig gegenüber anderen Bestimmungen mit gleicher oder strengerer Strafe.
+/-- § 120a Abs 2 (Tatbestand): Eine Aufnahme der Art nach Abs 1 (Körper, Intimbereich, geschützt) wird ohne Einwilligung der abgebildeten Person einem Dritten zugänglich gemacht oder veröffentlicht, vorsätzlich (Kleene-„und“).
     @key p120a/abs2 -/
-def beurteile120a (s : Bild) : Ergebnis :=
+def tatbestand120aAbs2 (s : Bild) : Wertung :=
+  und (und s.aufnahmeDesKoerpers (und s.intimbereich s.geschuetzt)) (und (und s.ohneEinwilligungWeitergabe s.machtZugaenglich) s.vorsatzWeitergabe)
+
+/-- § 120a Abs 1: der Tatbestand, dann der Rahmen bis zu sechs Monaten oder 360 Tagessätzen.
+    @key p120a/abs1 -/
+def beurteile120aAbs1 (s : Bild) : Ergebnis :=
   match tatbestand120aAbs1 s with
   | .ja => .strafbar rahmen120aAbs1
   | .offen => .offen
   | .nein => .keinTatbestand
 
-/-- § 120a Abs 2: Voraussetzung ist eine Aufnahme nach Abs 1 (Tatsachen der Herstellung), dann Zugänglichmachen ohne Einwilligung.
+/-- § 120a Abs 2: der Tatbestand; nachrangig gegenüber anderen Bestimmungen mit gleicher oder strengerer Strafe (`verdraengt`; steht das fest, auch bei offenem Tatbestand).
     @key p120a/abs2 -/
 def beurteile120aAbs2 (s : Bild) : Ergebnis :=
-  match und (und s.aufnahmeDesKoerpers (und s.intimbereich s.geschuetzt)) (und s.ohneEinwilligung s.machtZugaenglich) with
-  | .nein => .keinTatbestand
-  | .offen => .offen
-  | .ja =>
-    match s.gleichOderStrengerBedroht with
-    | .ja => .verdraengt
-    | .offen => .offen
-    | .nein => .strafbar rahmen120aAbs2
+  match tatbestand120aAbs2 s, s.gleichOderStrengerBedroht with
+  | .nein, _ => .keinTatbestand
+  | _, .ja => .verdraengt
+  | .offen, _ => .offen
+  | .ja, .offen => .offen
+  | .ja, .nein => .strafbar rahmen120aAbs2
+
+/-- § 120a: Abs 1 und Abs 2 zusammen. Ist Abs 2 erfüllt und nicht verdrängt, gilt sein Rahmen (der höhere); ist er verdrängt, gilt Abs 1, wenn dieser erfüllt ist, sonst `verdraengt`; ist Abs 2 offen,
+    ist bei erfülltem Abs 1 der Rahmen offen (`rahmenOffen`); sonst entscheidet Abs 1. Die echte Konkurrenz beider Taten ist nicht modelliert.
+    @key p120a/abs1 @key p120a/abs2 -/
+def beurteile120a (s : Bild) : Ergebnis :=
+  match beurteile120aAbs2 s, beurteile120aAbs1 s with
+  | .strafbar r, _ => .strafbar r
+  | .verdraengt, .strafbar r => .strafbar r
+  | .verdraengt, .keinTatbestand => .verdraengt
+  | .verdraengt, _ => .offen
+  | .offen, .strafbar _ => .rahmenOffen
+  | .offen, _ => .offen
+  | _, e => e
 
 /-- Ein Sachverhalt, in dem § 120a Abs 1 voll erfüllt ist (Beispiel). -/
 def voll120a : Bild :=
-  { aufnahmeDesKoerpers := .ja, intimbereich := .ja, geschuetzt := .ja, ohneEinwilligung := .ja, absicht := .ja, machtZugaenglich := .nein, gleichOderStrengerBedroht := .nein }
+  { aufnahmeDesKoerpers := .ja, intimbereich := .ja, geschuetzt := .ja, ohneEinwilligungAufnahme := .ja, absicht := .ja, machtZugaenglich := .nein,
+    ohneEinwilligungWeitergabe := .ja, vorsatzWeitergabe := .ja, gleichOderStrengerBedroht := .nein }
 
 /-- Das Beispiel `voll120a` ist vollständig entschieden: Keine Wertung ist `offen`. -/
 theorem voll120a_entschieden :
-    voll120a.aufnahmeDesKoerpers ≠ .offen ∧ voll120a.intimbereich ≠ .offen ∧ voll120a.geschuetzt ≠ .offen ∧ voll120a.ohneEinwilligung ≠ .offen ∧ voll120a.absicht ≠ .offen ∧ voll120a.machtZugaenglich ≠ .offen ∧ voll120a.gleichOderStrengerBedroht ≠ .offen := by
+    voll120a.aufnahmeDesKoerpers ≠ .offen ∧ voll120a.intimbereich ≠ .offen ∧ voll120a.geschuetzt ≠ .offen ∧ voll120a.ohneEinwilligungAufnahme ≠ .offen ∧ voll120a.absicht ≠ .offen ∧ voll120a.machtZugaenglich ≠ .offen ∧ voll120a.ohneEinwilligungWeitergabe ≠ .offen ∧ voll120a.vorsatzWeitergabe ≠ .offen ∧ voll120a.gleichOderStrengerBedroht ≠ .offen := by
   decide
 
-/-- Befund (§ 120a Abs 1, alle Ausgänge): bis sechs Monate; ohne Aufnahme des Körpers, ohne Intimbereich, ohne Schutz, mit Einwilligung oder ohne Absicht: kein Tatbestand; offene Wertungen: `offen`. -/
+/-- Befund (§ 120a Abs 1, alle Ausgänge, `beurteile120aAbs1`): bis sechs Monate; ohne Aufnahme des Körpers, ohne Intimbereich, ohne Schutz, mit Einwilligung oder ohne Absicht: kein Tatbestand; offene Wertungen: `offen`. -/
 theorem beurteile120a_ausgaenge :
-    beurteile120a voll120a = .strafbar rahmen120aAbs1 ∧
-    beurteile120a { voll120a with aufnahmeDesKoerpers := .nein } = .keinTatbestand ∧
-    beurteile120a { voll120a with intimbereich := .nein } = .keinTatbestand ∧
-    beurteile120a { voll120a with geschuetzt := .nein } = .keinTatbestand ∧
-    beurteile120a { voll120a with ohneEinwilligung := .nein } = .keinTatbestand ∧
-    beurteile120a { voll120a with absicht := .nein } = .keinTatbestand ∧
-    beurteile120a { voll120a with aufnahmeDesKoerpers := .offen } = .offen ∧
-    beurteile120a { voll120a with intimbereich := .offen } = .offen ∧
-    beurteile120a { voll120a with geschuetzt := .offen } = .offen ∧
-    beurteile120a { voll120a with ohneEinwilligung := .offen } = .offen ∧
-    beurteile120a { voll120a with absicht := .offen } = .offen := by
+    beurteile120aAbs1 voll120a = .strafbar rahmen120aAbs1 ∧
+    beurteile120aAbs1 { voll120a with aufnahmeDesKoerpers := .nein } = .keinTatbestand ∧
+    beurteile120aAbs1 { voll120a with intimbereich := .nein } = .keinTatbestand ∧
+    beurteile120aAbs1 { voll120a with geschuetzt := .nein } = .keinTatbestand ∧
+    beurteile120aAbs1 { voll120a with ohneEinwilligungAufnahme := .nein } = .keinTatbestand ∧
+    beurteile120aAbs1 { voll120a with absicht := .nein } = .keinTatbestand ∧
+    beurteile120aAbs1 { voll120a with aufnahmeDesKoerpers := .offen } = .offen ∧
+    beurteile120aAbs1 { voll120a with intimbereich := .offen } = .offen ∧
+    beurteile120aAbs1 { voll120a with geschuetzt := .offen } = .offen ∧
+    beurteile120aAbs1 { voll120a with ohneEinwilligungAufnahme := .offen } = .offen ∧
+    beurteile120aAbs1 { voll120a with absicht := .offen } = .offen := by
   decide
 
 /-- Befund (§ 120a Abs 2, alle Ausgänge): bis zwölf Monate; gleich oder strenger bedroht: `verdraengt`; ohne Zugänglichmachen oder mit Einwilligung: kein Tatbestand; offene Wertungen: `offen`. -/
@@ -292,20 +328,58 @@ theorem beurteile120aAbs2_ausgaenge :
     beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, gleichOderStrengerBedroht := .ja } = .verdraengt ∧
     beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, gleichOderStrengerBedroht := .offen } = .offen ∧
     beurteile120aAbs2 { voll120a with machtZugaenglich := .nein } = .keinTatbestand ∧
-    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, ohneEinwilligung := .nein } = .keinTatbestand ∧
-    beurteile120aAbs2 { voll120a with machtZugaenglich := .offen } = .offen := by
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, ohneEinwilligungWeitergabe := .nein } = .keinTatbestand ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, vorsatzWeitergabe := .nein } = .keinTatbestand ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, vorsatzWeitergabe := .offen } = .offen ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, intimbereich := .nein } = .keinTatbestand ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, geschuetzt := .nein } = .keinTatbestand ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, absicht := .nein } = .strafbar rahmen120aAbs2 ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .ja, ohneEinwilligungAufnahme := .nein } = .strafbar rahmen120aAbs2 ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .offen } = .offen ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .offen, gleichOderStrengerBedroht := .ja } = .verdraengt ∧
+    beurteile120aAbs2 { voll120a with machtZugaenglich := .nein, gleichOderStrengerBedroht := .ja } = .keinTatbestand := by
   decide
 
-/-- **Satz (RS0134944):** Zeigt die Aufnahme nicht unmittelbar den Körper (sondern eine vorhandene Bildaufnahme), sind weder Abs 1 noch Abs 2 erfüllt. -/
+/-- Befund (§ 120a, beide Absätze, `beurteile120a`): Abs 1 allein: sechs Monate; Weitergabe ohne Einwilligung zur Weitergabe: zwölf Monate, auch wenn in die Herstellung eingewilligt wurde; verdrängter Abs 2: Abs 1 bleibt, sonst `verdraengt`;
+    offener Abs 2 bei erfülltem Abs 1: `rahmenOffen`; ohne Aufnahme des Körpers: kein Tatbestand. -/
+theorem beurteile120a_zusammen :
+    beurteile120a voll120a = .strafbar rahmen120aAbs1 ∧
+    beurteile120a { voll120a with machtZugaenglich := .ja } = .strafbar rahmen120aAbs2 ∧
+    beurteile120a { voll120a with machtZugaenglich := .ja, ohneEinwilligungAufnahme := .nein } = .strafbar rahmen120aAbs2 ∧
+    beurteile120a { voll120a with machtZugaenglich := .ja, ohneEinwilligungAufnahme := .nein, ohneEinwilligungWeitergabe := .nein } = .keinTatbestand ∧
+    beurteile120a { voll120a with machtZugaenglich := .ja, gleichOderStrengerBedroht := .ja } = .strafbar rahmen120aAbs1 ∧
+    beurteile120a { voll120a with machtZugaenglich := .ja, gleichOderStrengerBedroht := .ja, absicht := .nein } = .verdraengt ∧
+    beurteile120a { voll120a with machtZugaenglich := .ja, gleichOderStrengerBedroht := .ja, absicht := .offen } = .offen ∧
+    beurteile120a { voll120a with machtZugaenglich := .offen } = .rahmenOffen ∧
+    beurteile120a { voll120a with machtZugaenglich := .offen, absicht := .nein } = .offen ∧
+    beurteile120a { voll120a with absicht := .offen } = .offen ∧
+    beurteile120a { voll120a with absicht := .nein } = .keinTatbestand ∧
+    beurteile120a { voll120a with aufnahmeDesKoerpers := .offen, machtZugaenglich := .ja } = .offen := by
+  decide
+
+/-- **Satz (RS0134944):** Zeigt die Aufnahme nicht unmittelbar den Körper (sondern eine vorhandene Bildaufnahme), sind weder Abs 1 noch Abs 2 noch beide zusammen erfüllt. -/
 theorem ohne_abs1_kein_abs2 (s : Bild) (h : s.aufnahmeDesKoerpers = .nein) :
-    beurteile120a s = .keinTatbestand ∧ beurteile120aAbs2 s = .keinTatbestand := by
-  unfold beurteile120a beurteile120aAbs2 tatbestand120aAbs1
+    beurteile120a s = .keinTatbestand ∧ beurteile120aAbs1 s = .keinTatbestand ∧ beurteile120aAbs2 s = .keinTatbestand := by
+  unfold beurteile120a beurteile120aAbs1 beurteile120aAbs2 tatbestand120aAbs1 tatbestand120aAbs2
   simp [h, und]
 
 /-- **Satz (Subsidiarität ist nie „straflos“):** Ist Abs 2 erfüllt und die Tat gleich oder strenger bedroht, ist das Ergebnis `verdraengt`. -/
-theorem abs2_120a_verdraengt (s : Bild) (ht : und (und s.aufnahmeDesKoerpers (und s.intimbereich s.geschuetzt)) (und s.ohneEinwilligung s.machtZugaenglich) = .ja)
+theorem abs2_120a_verdraengt (s : Bild) (ht : tatbestand120aAbs2 s = .ja)
     (hs : s.gleichOderStrengerBedroht = .ja) : beurteile120aAbs2 s = .verdraengt := by
   unfold beurteile120aAbs2
   rw [ht, hs]
+
+/-- **Satz (feststehend schlägt offen, Abs 2):** Steht die gleiche oder strengere Bedrohung fest und ist der Tatbestand nicht feststehend verneint, ist das Ergebnis `verdraengt`, auch wenn er offen ist. -/
+theorem abs2_120a_verdraengt_auch_offen (s : Bild) (ht : tatbestand120aAbs2 s ≠ .nein) (hs : s.gleichOderStrengerBedroht = .ja) :
+    beurteile120aAbs2 s = .verdraengt := by
+  unfold beurteile120aAbs2
+  rw [hs]
+  cases hg : tatbestand120aAbs2 s <;> simp_all
+
+/-- **Satz (Einwilligungen getrennt):** Die Einwilligung zur Herstellung ändert nichts an Abs 2; die Einwilligung zur Weitergabe ändert nichts an Abs 1. -/
+theorem einwilligungen_getrennt (s : Bild) (w : Wertung) :
+    tatbestand120aAbs2 { s with ohneEinwilligungAufnahme := w } = tatbestand120aAbs2 s ∧
+    tatbestand120aAbs1 { s with ohneEinwilligungWeitergabe := w } = tatbestand120aAbs1 s := by
+  exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.StGB.Aufnahmen
