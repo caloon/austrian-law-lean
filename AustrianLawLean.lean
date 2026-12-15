@@ -2174,10 +2174,3 @@ import AustrianLawLean.EStG.PraemienZukunftsvorsorge
 import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
 import AustrianLawLean.EStG.Uebergangsvorschriften1989
 import AustrianLawLean.EStG.VerlustabzugStilleReserven
-import AustrianLawLean.EStG.AbsetzungAbnutzung
-import AustrianLawLean.EStG.Einkunftsarten
-import AustrianLawLean.EStG.Gesetzeskopf
-import AustrianLawLean.EStG.GewinnRueckstellungen
-import AustrianLawLean.EStG.Gewinnfreibetrag
-import AustrianLawLean.EStG.Spendenabzug
-import AustrianLawLean.EStG.WerbungskostenAllgemein
