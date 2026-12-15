@@ -2205,3 +2205,10 @@ import AustrianLawLean.EStG.PraemienZukunftsvorsorge
 import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
 import AustrianLawLean.EStG.Uebergangsvorschriften1989
 import AustrianLawLean.EStG.VerlustabzugStilleReserven
+import AustrianLawLean.VwGG.Gesetzeskopf
+import AustrianLawLean.VwGG.Einrichtung
+import AustrianLawLean.VwGG.Leitung
+import AustrianLawLean.VwGG.Berichter
+import AustrianLawLean.VwGG.Taetigkeitsbericht
+import AustrianLawLean.VwGG.AllgemeineBestimmungen
+import AustrianLawLean.VwGG.Revisionsfrist
