@@ -87,7 +87,10 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p29/z1/satz1: Steuerpflicht wiederkehrender Bezüge dem Grunde nach (soweit nicht Einkünfte der Z 1 bis 6 des § 2 Abs 3): Zuordnung zu einer Einkunftsart, keine Rechenregel; die Ausnahmen und die Gegenleistungsrechnung stehen in `bezugNichtSteuerpflichtig` und `rentenSteuerpflichtigCent`.
 * @nicht-modelliert p29/z2: Verweis auf Einkünfte aus privaten Grundstücksveräußerungen (§ 30) und Spekulationsgeschäften (§ 31); modelliert in den Modulen zu Immobilienertragsteuer und Altbestand (siehe Einleitung).
 * @nicht-modelliert p29/z4: Funktionsgebühren der Funktionäre von öffentlich-rechtlichen Körperschaften, soweit sie nicht unter § 25 fallen: reine Zuordnungsvorschrift (Abgrenzung zu § 25), keine Rechenregel.
-* @nicht-modelliert p32/abs1: Erweiterung des Einkünftebegriffs (Entschädigungen, nachträgliche Einkünfte, Rückzahlungen nach Kapitalherabsetzung innerhalb von zehn Jahren): Zuordnung zu den Einkunftsarten ohne eigene Betragsregel; die zehn Jahre sind der einzige Zahlenwert (Z 3) und hängen am Zeitpunkt einer Kapitalerhöhung aus Gesellschaftsmitteln, den dieses Modul nicht abbildet.
+* @nicht-modelliert p32/abs1/satz1: Einleitungssatz: Erweiterung des Einkünftebegriffs um die in Z 1 bis 3 genannten Fälle; die Einzelregeln sind unten zugeordnet oder genannt.
+* @nicht-modelliert p32/abs1/z1: Entschädigungen als Einkünfte (Ersatz für entgangene Einnahmen, Aufgabe einer Tätigkeit, Aufgabe von Bestandrechten): Zuordnung zu den Einkunftsarten ohne Betragsregel; die Arten der Entschädigung (und die Verteilung nach § 37 Abs 2) stehen in `EStG.Progressionsermaessigung`.
+* @nicht-modelliert p32/abs1/z2: Nachträgliche Einkünfte aus ehemaliger betrieblicher oder nichtselbständiger Tätigkeit und früheren Rechtsverhältnissen, auch beim Rechtsnachfolger; Besteuerung beim verstorbenen Arbeitnehmer nach den Merkmalen des Arbeitgebers: Zuordnungs- und Zurechnungsregel ohne Betragsregel (Zurechnung an Personen, keine Rechenschritte).
+* @nicht-modelliert p32/abs1/z3/satz2: Anmerkung: Z 4 aufgehoben, kein Normtext.
 * @nicht-modelliert p32/abs2: Behandlung von Übertragungen bei Personengesellschaften als Veräußerung, Entnahme oder Einlage: Zurechnungs- und Gewinnermittlungsvorschrift ohne Rechenregel; hängt an § 6 Z 4 und Z 5 und am Betriebsvermögen.
 * @nicht-modelliert p32/abs4/s1: Begriffsbestimmung: Zentralverwahrer sind juristische Personen nach der Verordnung (EU) Nr. 909/2014; Verweis auf Unionsrecht.
 
@@ -231,6 +234,26 @@ theorem anrechnung_grenzfaelle :
     anrechnung Wertung.offen 2000001 69 45 = Anrechnung.offen ∧
     anrechnung Wertung.offen 2000001 70 45 = Anrechnung.voll ∧
     anrechnung Wertung.nein 2000001 0 0 = Anrechnung.voll := by
+  decide
+
+/-! ## § 32 Abs 1 Z 3: Kapitalherabsetzung nach Kapitalerhöhung aus Gesellschaftsmitteln -/
+
+/-- § 32 Abs 1 Z 3 Satz 1: Zu den Einkünften gehören „Rückzahlungen auf Grund einer Kapitalherabsetzung, die
+    innerhalb von zehn Jahren nach einer Kapitalerhöhung aus Gesellschaftsmitteln (§ 3 Abs. 1 Z 29)
+    erfolgt“. Lesart: Die Herabsetzung erfolgt nach der Erhöhung und spätestens an dem Tag, der zehn
+    Jahre nach der Erhöhung liegt (mit der Klemmregel des 29. Februars aus `Grundlagen.Datum`).
+    @key p32/abs1/z3/satz1 -/
+def kapitalherabsetzungSteuerpflichtig (erhoehung herabsetzung : Datum) : Bool :=
+  Datum.lt erhoehung herabsetzung && Datum.le herabsetzung (Datum.plusJahre erhoehung 10)
+
+theorem kapitalherabsetzung_zehn_jahre :
+    kapitalherabsetzungSteuerpflichtig ⟨2016, 5, 10⟩ ⟨2026, 5, 10⟩ = true ∧
+    kapitalherabsetzungSteuerpflichtig ⟨2016, 5, 10⟩ ⟨2026, 5, 11⟩ = false ∧
+    kapitalherabsetzungSteuerpflichtig ⟨2016, 5, 10⟩ ⟨2016, 5, 10⟩ = false ∧
+    kapitalherabsetzungSteuerpflichtig ⟨2016, 5, 10⟩ ⟨2016, 5, 11⟩ = true ∧
+    kapitalherabsetzungSteuerpflichtig ⟨2020, 2, 29⟩ ⟨2030, 2, 28⟩ = true ∧
+    kapitalherabsetzungSteuerpflichtig ⟨2020, 2, 29⟩ ⟨2030, 3, 1⟩ = false ∧
+    kapitalherabsetzungSteuerpflichtig ⟨2026, 5, 10⟩ ⟨2020, 5, 10⟩ = false := by
   decide
 
 /-! ## Weitere Grenzfälle -/

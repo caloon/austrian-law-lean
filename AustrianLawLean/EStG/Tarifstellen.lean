@@ -329,16 +329,19 @@ theorem abs4_betraege_2026 :
 
 /-- Abs 4 Z 1 Schlussteil Satz 7 bis 9: Der Alleinverdienerabsetzbetrag steht nur einem der (Ehe-)Partner
     zu; erfüllen beide die Voraussetzungen, dem mit den höheren Einkünften im Sinn der Z 1; haben
-    beide keine oder gleich hohe Einkünfte, dem haushaltsführenden Partner. Ergebnis: `true`, wenn er
-    dem Partner A zusteht (Einkünfte in Euro), `false`, wenn dem Partner B.
+    beide keine oder gleich hohe Einkünfte, dem haushaltsführenden Partner. Ergebnis: `some true`, wenn er
+    dem Partner A zusteht (Einkünfte in Euro), `some false`, wenn dem Partner B. `haushaltsfuehrendIstA` ist
+    `none`, wenn beide oder keiner den Haushalt führt: Bei Gleichstand ohne eindeutig haushaltsführenden
+    Partner schweigt der Text, das Ergebnis ist dann `none`.
     @key p33/abs4/z1/s1/satz7, p33/abs4/z1/s1/satz8, p33/abs4/z1/s1/satz9 -/
-def avabStehtA (einkuenfteA einkuenfteB : Nat) (haushaltsfuehrendIstA : Bool) : Bool :=
-  if einkuenfteA = einkuenfteB then haushaltsfuehrendIstA else einkuenfteB < einkuenfteA
+def avabStehtA (einkuenfteA einkuenfteB : Nat) (haushaltsfuehrendIstA : Option Bool) : Option Bool :=
+  if einkuenfteA = einkuenfteB then haushaltsfuehrendIstA else some (decide (einkuenfteB < einkuenfteA))
 
 theorem avab_wer_bekommt_ihn :
-    avabStehtA 20000 10000 false = true ∧ avabStehtA 10000 20000 true = false ∧
-    avabStehtA 0 0 true = true ∧ avabStehtA 0 0 false = false ∧
-    avabStehtA 12000 12000 false = false := by
+    avabStehtA 20000 10000 (some false) = some true ∧ avabStehtA 10000 20000 (some true) = some false ∧
+    avabStehtA 20000 10000 none = some true ∧
+    avabStehtA 0 0 (some true) = some true ∧ avabStehtA 0 0 (some false) = some false ∧
+    avabStehtA 12000 12000 (some false) = some false ∧ avabStehtA 12000 12000 none = none := by
   decide
 
 /-- Abs 4 Z 3 lit a: Der Unterhaltsabsetzbetrag steht zu, wenn das Kind nicht dem Haushalt des

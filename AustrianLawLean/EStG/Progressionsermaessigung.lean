@@ -108,7 +108,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * Die Ermäßigung nach § 37 Abs 1 wirkt nur auf die begünstigten Einkünfte: Sind alle Einkünfte begünstigt, ist die Steuer genau die Hälfte der Gesamtsteuer (`alles_beguenstigt_haelfte`); ohne begünstigte Einkünfte ist sie null (`ermaessigung_beispiele`).
 * Die Sieben-Jahres-Grenze gilt in Abs 2 Z 1, Abs 2 Z 2 lit a und b und Abs 5; nicht bei Entschädigungen für enteignete oder von Enteignung bedrohte Bestandrechte (`sieben_jahre_beidseitig`). Nach § 24 Abs 4 schließt dieselbe Ermäßigung den Freibetrag von 7 300 Euro aus.
 * Die Altersgrenze (vollendetes 60. Lebensjahr) und die Bagatellgrenzen für eine weitere Tätigkeit sind beidseitig geprüft (`abs5_grenzfaelle`); dass eine kleine weitere Tätigkeit die Einstellung der Erwerbstätigkeit nicht ausschließt, folgt aus Z 3 Satz 2.
-* Wird die Verteilung nach Abs 4 beendet, hängt die Erfassung des Rests davon ab, in welchem Jahr nach dem ersten Verteilungsjahr das geschieht; ab dem zweitfolgenden Jahr schweigt der Text, wenn kein Antrag gestellt wird (`rest_beispiele`).
+* Wird die Verteilung nach Abs 4 beendet, hängt die Erfassung des Rests davon ab, in welchem Jahr nach dem ersten Verteilungsjahr das geschieht; ab dem zweitfolgenden Jahr gilt ohne Antrag die Grundregel des Satzes 3 (je zur Hälfte im Beendigungsjahr und im Folgejahr), auf Antrag die Wahl nach Satz 4 lit a (`rest_beispiele`).
 
 **Annahmen:** Beträge sind ganze Cent, die Quote in Basispunkten. Die Verteilung auf mehrere Jahre legt einen Rest von Cent je einen in die ersten Jahre (der Text sagt nichts dazu). Bei der Ermäßigung nach § 37 Abs 1 und § 38 Abs 1 rechnet das Modell nur die Steuer auf die begünstigten Einkünfte (halber Durchschnittssteuersatz auf diese); wie der Rest des Einkommens besteuert wird, sagt der Text nicht und ist Eingabe des Aufrufers. Die Zählweise von „fünf Veranlagungsjahren“ in Abs 4 Z 7 lit e und f (ob das Jahr des Widerrufs mitzählt) ist im Text offen und nicht modelliert. „Sieben Jahre verstrichen“ ist als mindestens sieben volle Jahre seit Eröffnung oder letztem entgeltlichen Erwerbsvorgang gelesen. Die Abs 5 Z 2 verlangte Beurteilung der Erwerbsunfähigkeit durch Gutachten ist als `Wertung` Eingabe.
 
@@ -118,7 +118,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p37/abs4/satz2: Einleitungssatz zu den Ziffern 1 bis 8.
 * @nicht-modelliert p37/abs4/z1: Aufzählung der in die Verteilung einzubeziehenden land- und forstwirtschaftlichen Einkünfte nach Betriebsart (lit a bis d) bei Teilpauschalierung, Einnahmen-Ausgaben-Rechnung oder Buchführung: Zuordnung nach Betriebsarten ohne Rechenregel.
 * @nicht-modelliert p37/abs4/z2: Aufzählung der nicht einzubeziehenden Einkünfte (Nebenerwerb, Kapitalerträge nach § 27, nicht regelmäßig anfallende Vorgänge, Entschädigungen, besondere Waldnutzungen, Übergangsgewinne, Veräußerungsgewinne): Zuordnung der Einkünfte, keine Rechenregel.
-* @nicht-modelliert p37/abs4/z3: Aufzeichnungsverpflichtung und Aufteilung nicht eindeutig zuordenbarer Betriebsausgaben nach dem Verhältnis der Betriebseinnahmen: Buchführungs- und Zuordnungsregel; die Verhältnisrechnung ist keine eigene Rechenregel dieses Moduls (Eingabe sind die zu verteilenden Einkünfte, Z 4).
+* @nicht-modelliert p37/abs4/z3/satz1: Verteilung nur zulässig, wenn aus den Aufzeichnungen klar erkennbar ist, welche Einkünfte einbezogen wurden und wie sie ermittelt wurden: Anforderung an die Buchführung, keine Rechenregel.
 * @nicht-modelliert p37/abs4/z6: Bindung des Antrags für die Folgejahre bis zur Beendigung: Verfahrens- und Bindungswirkung eines Antrags ohne Rechenregel.
 * @nicht-modelliert p37/abs4/z7/satz1: Einleitungssatz zu den Beendigungsgründen lit a bis f.
 * @nicht-modelliert p37/abs4/z7/lita: Beendigungsgrund Tod des Steuerpflichtigen: Tatsache; die Rechenfolge steht in `restErfassung`.
@@ -332,13 +332,50 @@ inductive Wahl where
   | vierteln
   deriving DecidableEq, Repr
 
+/-- Abs 4 Z 3 Satz 2 und 3: Nicht eindeutig zuordenbare Betriebsausgaben werden „nach dem Verhältnis der
+    Betriebseinnahmen aus zu verteilenden Einkünften und nicht zu verteilenden Einkünften“ aufgeteilt;
+    „ist eine derartige Aufteilung nicht möglich“ (Lesart: beide Betriebseinnahmen zusammen sind
+    null), sind sie „zur Gänze bei den zu verteilenden Einkünften“ zu berücksichtigen. Ergebnis
+    (Cent): Anteil bei den zu verteilenden und Anteil bei den nicht zu verteilenden Einkünften; der
+    Rest der Division fällt den nicht zu verteilenden Einkünften zu (Lesart, der Text sagt nichts
+    zur Rundung).
+    @key p37/abs4/z3/satz2, p37/abs4/z3/satz3 -/
+def ausgabenAufteilen (gemeinsameAusgabenCent einnahmenVerteilenCent einnahmenNichtVerteilenCent : Nat) :
+    Nat × Nat :=
+  if einnahmenVerteilenCent + einnahmenNichtVerteilenCent = 0 then (gemeinsameAusgabenCent, 0)
+  else
+    let anteil := gemeinsameAusgabenCent * einnahmenVerteilenCent /
+      (einnahmenVerteilenCent + einnahmenNichtVerteilenCent)
+    (anteil, gemeinsameAusgabenCent - anteil)
+
+/-- Die Aufteilung verliert nichts: beide Anteile ergeben die gemeinsamen Ausgaben. -/
+theorem ausgaben_aufteilen_summe (g v n : Nat) :
+    (ausgabenAufteilen g v n).1 + (ausgabenAufteilen g v n).2 = g := by
+  unfold ausgabenAufteilen
+  split
+  · simp
+  · dsimp only
+    have : g * v / (v + n) ≤ g := by
+      apply Nat.div_le_of_le_mul
+      have : v ≤ v + n := Nat.le_add_right _ _
+      calc g * v ≤ g * (v + n) := Nat.mul_le_mul_left _ this
+        _ = (v + n) * g := Nat.mul_comm _ _
+    omega
+
+theorem ausgaben_aufteilen_beispiele :
+    ausgabenAufteilen 1000 300 700 = (300, 700) ∧ ausgabenAufteilen 1000 0 500 = (0, 1000) ∧
+    ausgabenAufteilen 1000 500 0 = (1000, 0) ∧ ausgabenAufteilen 1000 0 0 = (1000, 0) ∧
+    ausgabenAufteilen 100 1 2 = (33, 67) := by
+  decide
+
 /-- Abs 4 Z 8 Satz 3 und 4: Die Erfassung der noch nicht berücksichtigten Drittelbeträge bei Beendigung der
     Verteilung (Beendigungsgründe Z 7 lit a bis e) im Jahr `beendigung`, wenn die Verteilung im Jahr
     `erstesJahr` begann. Satz 3: Beendigung im ersten Jahr selbst: je zur Hälfte im Beendigungsjahr
     und im Folgejahr. Lit b: Beendigung im Folgejahr des ersten Jahres: der Gesamtbetrag im
     Beendigungsjahr. Lit a: ab dem zweitfolgenden Jahr auf Antrag der Gesamtbetrag entweder zur
-    Gänze im Beendigungsjahr oder im Beendigungsjahr und den drei folgenden Jahren je zu einem Viertel;
-    ohne Antrag sagt der Text nichts (`none`).
+    Gänze im Beendigungsjahr oder im Beendigungsjahr und den drei folgenden Jahren je zu einem Viertel.
+    Ohne Antrag (`wahl = none`) bleibt es bei der Grundregel des Satzes 3 (je zur Hälfte im
+    Beendigungsjahr und im Folgejahr): Nur Satz 4 ist „abweichend“, und lit a gilt nur „auf Antrag“.
     @key p37/abs4/z8/satz3, p37/abs4/z8/satz4, p37/abs4/z8/lita, p37/abs4/z8/litb -/
 def restErfassung (restCent beendigung erstesJahr : Nat) (wahl : Option Wahl) :
     Option (List (Nat × Nat)) :=
@@ -346,7 +383,7 @@ def restErfassung (restCent beendigung erstesJahr : Nat) (wahl : Option Wahl) :
   else if beendigung = erstesJahr + 1 then some [(beendigung, restCent)]
   else
     match wahl with
-    | none => none
+    | none => some (verteilt beendigung 2 restCent)
     | some Wahl.gaenze => some [(beendigung, restCent)]
     | some Wahl.vierteln => some (verteilt beendigung 4 restCent)
 
@@ -358,7 +395,7 @@ def restBeiAufzeichnungsmangel (restCent beendigung : Nat) : List (Nat × Nat) :
 theorem rest_beispiele :
     restErfassung 20000 2026 2026 none = some [(2026, 10000), (2027, 10000)] ∧
     restErfassung 20000 2027 2026 none = some [(2027, 20000)] ∧
-    restErfassung 10000 2028 2026 none = none ∧
+    restErfassung 10000 2028 2026 none = some [(2028, 5000), (2029, 5000)] ∧
     restErfassung 10000 2028 2026 (some .gaenze) = some [(2028, 10000)] ∧
     restErfassung 10000 2028 2026 (some .vierteln) =
       some [(2028, 2500), (2029, 2500), (2030, 2500), (2031, 2500)] := by

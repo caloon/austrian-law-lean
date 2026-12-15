@@ -82,7 +82,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 * Das Telearbeitspauschale (Z 9) ist durch zwei Grenzen doppelt gedeckelt, 100 Tage und 300 Euro; sie fallen bei drei Euro je Tag zusammen (`telearbeit_grenzfaelle`, `telearbeit_hoechstens_300`).
 * Zwei Regeln des § 26 teilen eine Leistung in einen steuerfreien und einen steuerpflichtigen Teil: bei teilweiser Kostenübernahme der Fahrkarte (Z 5 lit b) und bei höheren Zahlungen als die Grenzen der Z 4 (Schlussteil). Letzteres ist als Aufteilung modelliert (`frei_plus_ueberhang`): steuerfreier Teil plus Überhang ergibt immer den gezahlten Betrag.
 
-**Annahmen:** Beträge sind ganze Cent; die Sätze der Bundesbediensteten sind Parameter ohne Voreinstellung. Die Zwölftelregel (Z 4 lit b Satz 2) wird auf das volle Tagesgeld nach zwölf angefangenen Stunden begrenzt, bei einer Reise über 24 Stunden gilt für jede volle 24-Stunden-Periode das volle Tagesgeld und für den Rest die Zwölftelregel (Lesart; Satz 3 nennt nur „für 24 Stunden“). Die Abrechnung nach Kalendertagen (Satz 4) ist als dieselbe Rechnung je Kalendertag gelesen (Lesart). Beim Nächtigungsgeld ist bei nachgewiesenen höheren Kosten deren Betrag die Grenze (Lesart; der Text regelt nur den Fall ohne Nachweis). Eine Dienstreise liegt nur mit Auftrag des Arbeitgebers vor (Tatsache), der Rest ist `Wertung`. Der Rechenweg bei der Abrundung (Telearbeit, BV-Kasse, Umzug) ist nicht im Text vorgegeben; es wird auf ganze Cent abgerundet.
+**Annahmen:** Beträge sind ganze Cent; die Sätze der Bundesbediensteten sind Parameter ohne Voreinstellung. Die Zwölftelregel (Z 4 lit b Satz 2) wird auf das volle Tagesgeld nach zwölf angefangenen Stunden begrenzt, bei einer Reise über 24 Stunden gilt für jede volle 24-Stunden-Periode das volle Tagesgeld und für den Rest die Zwölftelregel (Lesart; Satz 3 nennt nur „für 24 Stunden“). Die Dreistundenhürde des Satzes 2 knüpft nach dem Wortlaut („dauert eine Dienstreise länger als drei Stunden“) an die Dienstreise als Ganzes an und wird deshalb nur auf die ganze Reise angewandt, nicht erneut auf den Rest nach 24 Stunden: Bei 24 Stunden und einer Minute steht ein Zwölftel für die angefangene Stunde zu. Ob die Verwaltungspraxis (Lohnsteuerrichtlinien) das ebenso sieht, ist nicht geprüft. Bei der Heimfahrt (lit a Satz 2) wird nur die erste Fahrt der Woche begünstigt, weitere nicht. `arbeitskleidungKeinLohn` und `werkverkehrKeinLohn` geben die Wertung unverändert weiter: Der Tatbestand besteht in Z 1 und Z 5 lit a allein aus einem unbestimmten Begriff (typische Berufskleidung, Beförderung in der Art eines Massenbeförderungsmittels), den das Modell nicht weiter zerlegt. Die Abrechnung nach Kalendertagen (Satz 4) ist als dieselbe Rechnung je Kalendertag gelesen (Lesart). Beim Nächtigungsgeld ist bei nachgewiesenen höheren Kosten deren Betrag die Grenze (Lesart; der Text regelt nur den Fall ohne Nachweis). Eine Dienstreise liegt nur mit Auftrag des Arbeitgebers vor (Tatsache), der Rest ist `Wertung`. Der Rechenweg bei der Abrundung (Telearbeit, BV-Kasse, Umzug) ist nicht im Text vorgegeben; es wird auf ganze Cent abgerundet.
 
 ## Nicht modelliert
 
@@ -173,33 +173,41 @@ theorem frei_plus_ueberhang (km satz gezahlt : Nat) :
   unfold kilometergeldFreiCent ueberhang
   omega
 
-/-- Lit a Satz 2: Eine Fahrt pro Woche zum ständigen Wohnort für arbeitsfreie Tage zählt zu den
+/-- Lit a Satz 2: (`fahrtNrInDerWoche` ist die laufende Nummer der Fahrt in der Woche; begünstigt ist höchstens
+    die erste, jede weitere nicht, die erste bleibt auch bei einer zweiten Fahrt begünstigt.) Eine Fahrt pro Woche zum ständigen Wohnort für arbeitsfreie Tage zählt zu den
     Fahrtkostenvergütungen, wenn die tägliche Rückkehr nicht zugemutet werden kann und für die
     arbeitsfreien Tage kein steuerfreies Tagesgeld gezahlt wird.
     @key p26/z4/lita/satz2 -/
-def heimfahrtBeguenstigt (fahrtenInDerWoche : Nat) (rueckkehrUnzumutbar : Wertung)
+def heimfahrtBeguenstigt (fahrtNrInDerWoche : Nat) (rueckkehrUnzumutbar : Wertung)
     (steuerfreiesTagesgeldFuerFreieTage : Bool) : Wertung :=
-  if 1 < fahrtenInDerWoche || steuerfreiesTagesgeldFuerFreieTage then Wertung.nein
+  if 1 < fahrtNrInDerWoche || steuerfreiesTagesgeldFuerFreieTage then Wertung.nein
   else rueckkehrUnzumutbar
 
 /-- Lit b Satz 1: Tagesgeld Inland bis zu 30 Euro pro Tag (3 000 Cent). -/
 def tagesgeldInlandVoll : Nat := 3000
 
-/-- Lit b Satz 2 und 3 für einen Zeitraum von weniger als 24 Stunden: Dauert die Reise länger als
-    drei Stunden, „kann für jede angefangene Stunde ein Zwölftel gerechnet werden“; das Modell
-    begrenzt das auf das volle Tagesgeld (zwölf Zwölftel; der Text nennt die Grenze nicht
-    ausdrücklich, sie folgt aus „volles Tagesgeld“). Ergebnis in Cent, bei der Teilung auf ganze Cent
-    abgerundet (30 Euro sind durch 12 teilbar).
+/-- Die Zwölftelrechnung für `minuten` Minuten (ohne Dreistundenhürde): für jede angefangene Stunde ein
+    Zwölftel des Satzes, höchstens zwölf Zwölftel (der Text nennt die Grenze nicht ausdrücklich, sie
+    folgt aus „volles Tagesgeld“ für 24 Stunden). Auf ganze Cent abgerundet.
     @key p26/z4/litb/satz2 -/
+def zwoelftelCent (satzCent minuten : Nat) : Nat := (min 12 ((minuten + 59) / 60)) * satzCent / 12
+
+/-- Lit b Satz 2 und 3 für eine Reise von weniger als 24 Stunden: Dauert die Reise länger als drei
+    Stunden, „kann für jede angefangene Stunde ein Zwölftel gerechnet werden“; sonst nichts. Ergebnis
+    in Cent (30 Euro sind durch 12 teilbar).
+    @key p26/z4/litb/satz3 -/
 def tagesgeldTeilCent (minuten : Nat) : Nat :=
-  if minuten ≤ 180 then 0
-  else (min 12 ((minuten + 59) / 60)) * tagesgeldInlandVoll / 12
+  if minuten ≤ 180 then 0 else zwoelftelCent tagesgeldInlandVoll minuten
 
 /-- Lit b Satz 1 bis 3: Tagesgeld Inland für eine Reise von `minuten` Minuten: Für je volle 24 Stunden
-    das volle Tagesgeld, für den Rest die Zwölftelregel.
+    das volle Tagesgeld, für den Rest die Zwölftelregel. Die Dreistundenhürde („dauert eine
+    Dienstreise länger als drei Stunden“) knüpft an die Dienstreise als Ganzes an und wird auf den
+    Rest nach 24 Stunden nicht erneut angewandt (Lesart, siehe Annahmen): Bei 1 441 Minuten
+    zählt der Rest von einer Minute als angefangene Stunde.
     @key p26/z4/litb/satz1, p26/z4/litb/satz3 -/
 def tagesgeldInlandCent (minuten : Nat) : Nat :=
-  (minuten / 1440) * tagesgeldInlandVoll + tagesgeldTeilCent (minuten % 1440)
+  if minuten ≤ 180 then 0
+  else (minuten / 1440) * tagesgeldInlandVoll + zwoelftelCent tagesgeldInlandVoll (minuten % 1440)
 
 /-- Lit b Satz 4 (Lesart): Wird nach Kalendertagen abgerechnet, steht das Tagesgeld für den
     Kalendertag zu; das Modell wendet die Regel je Kalendertag auf die Minuten dieses Tages an.
@@ -211,12 +219,13 @@ theorem tagesgeld_grenzfaelle :
     tagesgeldInlandCent 180 = 0 ∧ tagesgeldInlandCent 181 = 1000 ∧
     tagesgeldInlandCent 240 = 1000 ∧ tagesgeldInlandCent 241 = 1250 ∧
     tagesgeldInlandCent 720 = 3000 ∧ tagesgeldInlandCent 1439 = 3000 ∧
-    tagesgeldInlandCent 1440 = 3000 ∧ tagesgeldInlandCent 1441 = 3000 := by
+    tagesgeldInlandCent 1440 = 3000 ∧ tagesgeldInlandCent 1441 = 3250 ∧
+    tagesgeldInlandCent 1500 = 3250 ∧ tagesgeldInlandCent 1501 = 3500 := by
   decide
 
 /-- Nie mehr als das volle Tagesgeld je angefangene 24 Stunden. -/
 theorem tagesgeld_teil_hoechstens_voll (m : Nat) : tagesgeldTeilCent m ≤ tagesgeldInlandVoll := by
-  unfold tagesgeldTeilCent tagesgeldInlandVoll
+  unfold tagesgeldTeilCent zwoelftelCent tagesgeldInlandVoll
   split
   · omega
   · have : min 12 ((m + 59) / 60) ≤ 12 := Nat.min_le_left _ _
@@ -236,9 +245,8 @@ def naechtigungInlandGrenzeCent (nachgewiesenCent : Nat) : Nat := max 1700 nachg
     keine höheren Kosten nachgewiesen werden.
     @key p26/z4/litd/satz1, p26/z4/litd/satz2, p26/z4/litd/satz3, p26/z4/litd/satz4, p26/z4/lite -/
 def tagesgeldAuslandCent (hoechstsatzCent minuten : Nat) : Nat :=
-  (minuten / 1440) * hoechstsatzCent +
-    (if minuten % 1440 ≤ 180 then 0
-     else (min 12 (((minuten % 1440) + 59) / 60)) * hoechstsatzCent / 12)
+  if minuten ≤ 180 then 0
+  else (minuten / 1440) * hoechstsatzCent + zwoelftelCent hoechstsatzCent (minuten % 1440)
 
 /-! ## Z 5 bis 9 -/
 
@@ -286,6 +294,23 @@ theorem beitrag_anstelle_von_lohn :
     @key p26/z7/litd -/
 def bvKasseGrenzeCent (monatsentgeltCent : Nat) : Nat := monatsentgeltCent * 153 / 10000
 
+/-- Z 7 lit d: Die weiteren Tatbestände der Ziffer haben keine Obergrenze: darauf entfallende zusätzliche
+    Beiträge nach § 6 Abs 2a BMSVG, Beiträge nach § 124b Z 66 und Beträge, die durch das Übertragen
+    von Anwartschaften an eine andere BV-Kasse oder als Überweisung der Abfertigung (an ein
+    Versicherungsunternehmen, ein Kreditinstitut, eine Pensionskasse oder eine Einrichtung nach § 479
+    ASVG) geleistet werden. Freigestellt ist der laufende Beitrag bis 1,53 % des monatlichen Entgelts
+    (der übersteigende Teil nicht) plus alle unbegrenzten Beträge (Cent).
+    @key p26/z7/litd -/
+def bvKasseFreiCent (monatsentgeltCent laufenderBeitragCent zusaetzlicheBeitraegeCent
+    beitraegeZ66Cent uebertragungenUndUeberweisungenCent : Nat) : Nat :=
+  min laufenderBeitragCent (bvKasseGrenzeCent monatsentgeltCent) + zusaetzlicheBeitraegeCent +
+    beitraegeZ66Cent + uebertragungenUndUeberweisungenCent
+
+theorem bv_kasse_unbegrenzte_tatbestaende :
+    bvKasseFreiCent 300000 10000 0 0 0 = 4590 ∧ bvKasseFreiCent 300000 3000 0 0 0 = 3000 ∧
+    bvKasseFreiCent 300000 10000 100 200 400 = 5290 ∧ bvKasseFreiCent 0 0 7 0 0 = 7 := by
+  decide
+
 theorem bv_kasse_beispiel : bvKasseGrenzeCent 300000 = 4590 ∧ bvKasseGrenzeCent 0 = 0 := by decide
 
 /-- Z 8: Zuwendungen einer Belegschaftsbeteiligungsstiftung bis 4 500 Euro jährlich (Cent). Der
@@ -296,12 +321,25 @@ def stiftungszuwendungFreiCent (zuwendungCent : Nat) : Nat := min zuwendungCent 
 theorem stiftung_grenzfall :
     stiftungszuwendungFreiCent 450000 = 450000 ∧ stiftungszuwendungFreiCent 450001 = 450000 := by decide
 
+/-- Z 9 Satz 1 erster Teil: „Der Wert der digitalen Arbeitsmittel, die der Arbeitgeber dem Arbeitnehmer für
+    seine berufliche Tätigkeit unentgeltlich überlässt“, gehört nicht zum Arbeitslohn. Ob das
+    Arbeitsmittel „für die berufliche Tätigkeit“ überlassen wird, ist unbestimmt (`Wertung`); die
+    unentgeltliche Überlassung ist eine Tatsache.
+    @key p26/z9/satz1 -/
+def digitalesArbeitsmittelKeinLohn (unentgeltlichUeberlassen : Bool) (fuerBerufTaetigkeit : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool unentgeltlichUeberlassen) fuerBerufTaetigkeit
+
+theorem arbeitsmittel_beispiele :
+    digitalesArbeitsmittelKeinLohn true .ja = .ja ∧ digitalesArbeitsmittelKeinLohn false .ja = .nein ∧
+    digitalesArbeitsmittelKeinLohn true .nein = .nein ∧ digitalesArbeitsmittelKeinLohn true .offen = .offen := by
+  decide
+
 /-- Z 9 lit a und b: Telearbeitspauschale bis zu drei Euro je ausschließlichem Telearbeitstag, höchstens
     für 100 Tage im Kalenderjahr, soweit Tage und Pauschale im Lohnzettel ausgewiesen sind; übersteigt
     das steuerfrei Ausgezahlte 300 Euro im Kalenderjahr, ist der Rest steuerpflichtiger Arbeitslohn.
     Der steuerfreie Betrag in Cent; `ausgewiesen` ist die Angabe im Lohnzettel bzw. in der
     Lohnbescheinigung.
-    @key p26/z9/satz1, p26/z9/lita, p26/z9/litb -/
+    @key p26/z9/lita, p26/z9/litb -/
 def telearbeitspauschaleFreiCent (telearbeitstage ausgezahltCent : Nat) (ausgewiesen : Bool) : Nat :=
   if ausgewiesen then min ausgezahltCent (min (300 * min telearbeitstage 100) 30000) else 0
 
@@ -336,7 +374,7 @@ theorem dienstreise_beispiele :
     dienstreise true true .offen = .ja := by
   decide
 
-/-- Lit a Satz 2: Heimfahrten: eine Fahrt pro Woche begünstigt, zwei nicht; steuerfreies Tagesgeld für die
+/-- Lit a Satz 2: Heimfahrten: die erste Fahrt der Woche begünstigt, die zweite nicht; steuerfreies Tagesgeld für die
     freien Tage schließt aus; sonst entscheidet die Zumutbarkeit der täglichen Rückkehr. -/
 theorem heimfahrt_beispiele :
     heimfahrtBeguenstigt 1 .ja false = .ja ∧ heimfahrtBeguenstigt 0 .ja false = .ja ∧
@@ -363,8 +401,8 @@ theorem tagesgeld_ausland_grenzfaelle :
     tagesgeldAuslandCent 12000 181 = 4000 ∧ tagesgeldAuslandCent 12000 240 = 4000 ∧
     tagesgeldAuslandCent 12000 241 = 5000 ∧ tagesgeldAuslandCent 12000 720 = 12000 ∧
     tagesgeldAuslandCent 12000 721 = 12000 ∧ tagesgeldAuslandCent 12000 1439 = 12000 ∧
-    tagesgeldAuslandCent 12000 1440 = 12000 ∧ tagesgeldAuslandCent 12000 1441 = 12000 ∧
-    tagesgeldAuslandCent 12000 1620 = 12000 ∧ tagesgeldAuslandCent 12000 1621 = 16000 ∧
+    tagesgeldAuslandCent 12000 1440 = 12000 ∧ tagesgeldAuslandCent 12000 1441 = 13000 ∧
+    tagesgeldAuslandCent 12000 1620 = 15000 ∧ tagesgeldAuslandCent 12000 1621 = 16000 ∧
     tagesgeldAuslandCent 12000 2880 = 24000 ∧ tagesgeldAuslandCent 12000 540 = 9000 ∧
     tagesgeldAuslandCent 12000 300 = 5000 := by
   decide

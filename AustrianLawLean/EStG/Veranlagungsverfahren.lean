@@ -74,11 +74,11 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 ## Befunde
 
 * § 40 verweist für die Frist nicht auf § 41 Abs 2, wiederholt aber dessen Wortlaut („innerhalb von fünf Jahren ab dem Ende des jeweiligen Veranlagungszeitraums“); beide Fristen fallen zusammen (`erstattungsveranlagung_beispiele`).
-* Die Vorauszahlung wird nach dem Wortlaut erst nach dem Zuschlag auf volle Euro abgerundet und dann gegen 300 Euro gehalten: Ein Betrag von 300,99 Euro wird zu 300 Euro und damit mit null festgesetzt, ab 301 Euro nicht (`vorauszahlung_beispiele`).
+* Die Vorauszahlung wird nach dem Wortlaut erst nach dem Zuschlag auf volle Euro abgerundet und dann gegen 300 Euro gehalten: Ein Betrag von 300,99 Euro wird zu 300 Euro und damit mit null festgesetzt, ab 301 Euro nicht (`vorauszahlung_grenze_300_euro`). Für Abstand 0 (Vorauszahlung wirkt schon im Veranlagungsjahr) nennt das Gesetz keinen Zuschlag; das Ergebnis ist `none`.
 * Die Rangfolge von Zuschlag und Abzug bleibt offen: Das Gesetz zieht die Beträge nach § 46 Abs 1 Z 2 und 3 vor dem Zuschlag ab (erster Strich vor zweitem); das Modell folgt dem.
 * Wer nach dem 30. September keinen Antrag gestellt hat, kann nur noch bei Katastrophenschäden bis 31. Oktober eine Änderung verlangen, nach dem 31. Oktober nicht mehr (`fristen_beispiele`).
 
-**Annahmen:** Beträge sind ganze Cent. Der Zuschlag nach § 45 Abs 1 (4 %, dann je weiteres Jahr 5 %) ist als Summe der Prozentsätze gelesen (nicht verzinseszinst). Die Aufteilung des Jahresbetrags in vier Viertel lässt einen Rest bei der Division durch vier dem vierten Teilbetrag zufallen; das Gesetz sagt nur „je einem Viertel“. Die Haftungslohnsteuer nach § 46 Abs 1 letzter Satz wird zur Summe der anrechenbaren Beträge gezählt. Alle Beträge (Schuld, Anrechnungen, Basis) sind Eingabe; die Zuordnung eines Steuerabzugs zu veranlagten Einkünften ist Sache des Aufrufers.
+**Annahmen:** Beträge sind ganze Cent. Der Zuschlag nach § 45 Abs 1 (4 %, dann je weiteres Jahr 5 %) ist als Summe der Prozentsätze gelesen (nicht verzinseszinst). Das Ausgleichsviertel (§ 45 Abs 3 Satz 2) ist als Unterschied zwischen k Vierteln des neuen und des alten Jahresbetrags gelesen (Lesart; der Text nennt die Rechnung nicht). Die Aufteilung des Jahresbetrags in vier Viertel lässt einen Rest bei der Division durch vier dem vierten Teilbetrag zufallen; das Gesetz sagt nur „je einem Viertel“. Die Haftungslohnsteuer nach § 46 Abs 1 letzter Satz wird zur Summe der anrechenbaren Beträge gezählt. Alle Beträge (Schuld, Anrechnungen, Basis) sind Eingabe; die Zuordnung eines Steuerabzugs zu veranlagten Einkünften ist Sache des Aufrufers.
 
 ## Nicht modelliert
 
@@ -96,7 +96,6 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 * @nicht-modelliert p44/abs8/satz3: Verordnung kann Übermittlungsstelle vorsehen: Verordnungsermächtigung.
 * @nicht-modelliert p46/abs3: Anmerkung: Absatz aufgehoben, kein Normtext.
 * @nicht-modelliert p45/abs1/s1/satz1: Pauschal niedrigere Vorauszahlung, wenn Einkünfte durch gesetzliche Maßnahmen ausscheiden: Ermessensentscheidung des Finanzamts („kann“) ohne Rechenregel.
-* @nicht-modelliert p45/abs3/satz2: Ausgleichsviertel: Der Unterschiedsbetrag wird erst beim nächsten Teilbetrag ausgeglichen; die Bemessung des Unterschiedsbetrags hängt von Bescheidzeitpunkten und bereits entrichteten Beträgen ab, die das Modell nicht führt.
 * @nicht-modelliert p45/abs4: Anpassung der Vorauszahlung an die voraussichtliche Steuer des laufenden Jahres: Ermessensvorschrift des Finanzamts („kann“), verweist auf Abs 3 und Abs 1, die modelliert sind.
 
 Keine Rechtsauskunft. Siehe README.
@@ -223,45 +222,57 @@ def vorauszahlungBasisCent (schuldCent : Nat) (a : Anrechnung) : Nat :=
 /-- Abs 1 Satz 4, zweiter Strich: Der Zuschlag in Prozent. Wirkt die Vorauszahlung erstmals für das auf den
     Veranlagungszeitraum folgende Jahr (`abstand` 1), 4 %; für jedes weitere Jahr weitere 5 %.
     Lesart: Die Prozentsätze werden zusammengezählt (4 %, 9 %, 14 % usw.), nicht
-    verzinseszinst. Abstand 0 (Wirkung im Veranlagungsjahr selbst) kennt das Gesetz nicht: kein Zuschlag.
+    verzinseszinst. Abstand 0 (Wirkung im Veranlagungsjahr selbst) kennt das Gesetz nicht: `none`
+    (der Text schweigt, kein Zuschlag von 0 % wird behauptet).
     @key p45/abs1/strich2 -/
-def zuschlagProzent (abstand : Nat) : Nat :=
-  if abstand = 0 then 0 else 4 + 5 * (abstand - 1)
+def zuschlagProzent (abstand : Nat) : Option Nat :=
+  if abstand = 0 then none else some (4 + 5 * (abstand - 1))
 
 /-- Abs 1 Satz 2 und Satz 4: Vorauszahlung in Cent. Der Betrag wird um den Zuschlag erhöht und auf volle
     Euro abgerundet; Vorauszahlungen, deren Jahresbetrag 300 Euro nicht übersteigen würde, werden
-    „mit Null“ festgesetzt (Satz 6 des Absatzes, `s1/satz2`).
+    „mit Null“ festgesetzt (Schlussteil Satz 2, Schlüssel `s1/satz2`). Bei Abstand 0 ist die
+    Vorauszahlung nicht bestimmt (`none`).
     @key p45/abs1/satz1, p45/abs1/satz2, p45/abs1/s1/satz2 -/
-def vorauszahlungCent (schuldCent : Nat) (a : Anrechnung) (abstand : Nat) : Nat :=
-  let b := vorauszahlungBasisCent schuldCent a
-  let j := (b * (100 + zuschlagProzent abstand) / 100) / 100 * 100
-  if j ≤ 30000 then 0 else j
+def vorauszahlungCent (schuldCent : Nat) (a : Anrechnung) (abstand : Nat) : Option Nat :=
+  (zuschlagProzent abstand).map fun p =>
+    let b := vorauszahlungBasisCent schuldCent a
+    let j := (b * (100 + p) / 100) / 100 * 100
+    if j ≤ 30000 then 0 else j
 
 /-- Beispiele: Schuld 10 000 Euro ohne Abzüge, Wirkung im Folgejahr (+4 %): 10 400 Euro; zwei Jahre später
-    (+9 %): 10 900 Euro; 300 Euro im Jahresbetrag werden auf null gesetzt, 301 Euro nicht; ein Cent
-    nach der Abrundung auf volle Euro zählt nicht (300,99 Euro sind 300 Euro). -/
+    (+9 %): 10 900 Euro; bei Abstand 0 nichts. -/
 theorem vorauszahlung_beispiele :
-    vorauszahlungCent 1000000 {} 1 = 1040000 ∧ vorauszahlungCent 1000000 {} 2 = 1090000 ∧
-    vorauszahlungCent 1000000 {} 3 = 1140000 ∧
-    vorauszahlungCent 30000 {} 0 = 0 ∧ vorauszahlungCent 30100 {} 0 = 30100 ∧
-    vorauszahlungCent 30099 {} 0 = 0 ∧
-    vorauszahlungCent 1000000 { immoEStCent := 200000, steuerabzugCent := 300000 } 1 = 520000 := by
+    vorauszahlungCent 1000000 {} 1 = some 1040000 ∧ vorauszahlungCent 1000000 {} 2 = some 1090000 ∧
+    vorauszahlungCent 1000000 {} 3 = some 1140000 ∧ vorauszahlungCent 1000000 {} 0 = none ∧
+    vorauszahlungCent 1000000 { immoEStCent := 200000, steuerabzugCent := 300000 } 1 = some 520000 := by
+  decide
+
+/-- Die Grenze von 300 Euro (Abstand 1, mit Zuschlag 4 %): Ein Jahresbetrag von 300,98 Euro nach dem
+    Zuschlag, abgerundet 300 Euro, wird mit null festgesetzt; ab 301 Euro nicht. -/
+theorem vorauszahlung_grenze_300_euro :
+    vorauszahlungCent 28942 {} 1 = some 0 ∧ vorauszahlungCent 28943 {} 1 = some 30100 ∧
+    vorauszahlungCent 0 {} 1 = some 0 := by
   decide
 
 /-- Der Zuschlag steigt mit jedem Jahr Abstand um 5 Prozentpunkte. -/
-theorem zuschlag_steigt (n : Nat) (h : 1 ≤ n) : zuschlagProzent (n + 1) = zuschlagProzent n + 5 := by
+theorem zuschlag_steigt (n : Nat) (h : 1 ≤ n) :
+    zuschlagProzent (n + 1) = (zuschlagProzent n).map (· + 5) := by
   unfold zuschlagProzent
   have h1 : n ≠ 0 := by omega
   have h2 : n + 1 ≠ 0 := by omega
-  simp only [h1, h2, ↓reduceIte]
+  simp only [h1, h2, ↓reduceIte, Option.map_some]
+  congr 1
   omega
 
-/-- Die Vorauszahlung ist stets ein ganzer Euro-Betrag. -/
-theorem vorauszahlung_ganze_euro (schuld : Nat) (a : Anrechnung) (n : Nat) :
-    vorauszahlungCent schuld a n % 100 = 0 := by
-  unfold vorauszahlungCent
-  simp only
-  split <;> omega
+/-- Die Vorauszahlung ist, wenn bestimmt, stets ein ganzer Euro-Betrag. -/
+theorem vorauszahlung_ganze_euro (schuld : Nat) (a : Anrechnung) (n v : Nat)
+    (h : vorauszahlungCent schuld a n = some v) : v % 100 = 0 := by
+  unfold vorauszahlungCent at h
+  cases hz : zuschlagProzent n with
+  | none => simp [hz] at h
+  | some p =>
+    simp only [hz, Option.map_some, Option.some.injEq] at h
+    split at h <;> omega
 
 /-- Abs 2: Die Vorauszahlungen sind „zu je einem Viertel am 15. Februar, 15. Mai, 15. August und
     15. November“ zu leisten. `nr` ist 1 bis 4; Werte darüber zählen als 4. Der Rest der
@@ -292,11 +303,49 @@ theorem teilbetraege_summe (j : Nat) :
     show ¬ (4:Nat) < 4 by decide, ↓reduceIte]
   omega
 
-/-- Abs 3 Satz 1: Bereits fällige oder binnen eines Monats ab Bekanntgabe einer Erhöhung fällig werdende
-    Teilbeträge werden durch die Änderung „nicht berührt“.
+/-- Abs 3 Satz 1: „Bereits fällig gewordene oder innerhalb eines Monates ab Bekanntgabe einer Erhöhung“
+    fällig werdende Teilbeträge werden durch die Änderung nicht berührt. Bereits fällige Teilbeträge
+    (Fälligkeit bis zur Bekanntgabe) bleiben bei jeder Änderung unberührt, die Monatsfrist gilt nur
+    bei einer Erhöhung.
     @key p45/abs3/satz1 -/
-def teilbetragUnberuehrt (faellig bekanntgabe : Datum) : Bool :=
-  Datum.le faellig (Datum.plusMonate bekanntgabe 1)
+def teilbetragUnberuehrt (faellig bekanntgabe : Datum) (erhoehung : Bool) : Bool :=
+  Datum.le faellig bekanntgabe || (erhoehung && Datum.le faellig (Datum.plusMonate bekanntgabe 1))
+
+/-- Abs 3 Satz 2: Der Unterschiedsbetrag aus der Änderung des Jahresbetrags (alt zu neu) für die bereits
+    fälligen `k` Teilbeträge (je ein Viertel, Cent; positiv: Nachzahlung, negativ: Gutschrift).
+    Lesart: Die bereits fälligen Teilbeträge bleiben nach Satz 1 unberührt, der Unterschied zwischen
+    `k` Vierteln des neuen und des alten Betrags ist nachzuholen.
+    @key p45/abs3/satz2 -/
+def unterschiedsbetragCent (alterJahresbetragCent neuerJahresbetragCent k : Nat) : Int :=
+  ((k * (neuerJahresbetragCent / 4) : Nat) : Int) - ((k * (alterJahresbetragCent / 4) : Nat) : Int)
+
+/-- Abs 3 Satz 2: Der Unterschiedsbetrag ist, „sofern er nicht eine Gutschrift ergibt, erst bei
+    Fälligkeit des nächsten Vorauszahlungsteilbetrages auszugleichen (Ausgleichsviertel)“: Der nächste
+    Teilbetrag (Nr. `k + 1`) ist das Viertel des neuen Betrags plus ein Nachzahlungsbetrag. Nach dem
+    vierten Teilbetrag gibt es kein Ausgleichsviertel (`none`). Eine Gutschrift wird nicht
+    aufgeschoben (`gutschriftSofortCent`).
+    @key p45/abs3/satz2 -/
+def ausgleichsviertelCent (alterJahresbetragCent neuerJahresbetragCent k : Nat) : Option Nat :=
+  if 4 ≤ k then none
+  else some (teilbetragCent neuerJahresbetragCent (k + 1) +
+    (unterschiedsbetragCent alterJahresbetragCent neuerJahresbetragCent k).toNat)
+
+/-- Ergibt der Unterschiedsbetrag eine Gutschrift, ist sie nicht erst mit dem nächsten Teilbetrag
+    auszugleichen (Cent). -/
+def gutschriftSofortCent (alterJahresbetragCent neuerJahresbetragCent k : Nat) : Nat :=
+  (-(unterschiedsbetragCent alterJahresbetragCent neuerJahresbetragCent k)).toNat
+
+theorem ausgleichsviertel_beispiele :
+    -- Erhöhung von 4 000 auf 8 000 Euro nach dem zweiten Teilbetrag: Nachzahlung 2 000 Euro im dritten
+    unterschiedsbetragCent 400000 800000 2 = 200000 ∧
+    ausgleichsviertelCent 400000 800000 2 = some 400000 ∧
+    ausgleichsviertelCent 400000 800000 0 = some 200000 ∧
+    ausgleichsviertelCent 400000 800000 4 = none ∧
+    -- Senkung: Gutschrift sofort, der nächste Teilbetrag ist nur das neue Viertel
+    unterschiedsbetragCent 800000 400000 2 = -200000 ∧
+    ausgleichsviertelCent 800000 400000 2 = some 100000 ∧
+    gutschriftSofortCent 800000 400000 2 = 200000 ∧ gutschriftSofortCent 400000 800000 2 = 0 := by
+  decide
 
 /-- Abs 3 Satz 3: Nach dem 30. September darf das Finanzamt Änderungsbescheide für das laufende Jahr nicht
     mehr erlassen, außer auf einen bis 30. September gestellten Antrag oder im Rechtsmittelverfahren.
@@ -328,8 +377,10 @@ theorem fristen_beispiele :
     sofortZahlung ⟨2026, 10, 15⟩ = none ∧ sofortZahlung ⟨2026, 10, 16⟩ = some ⟨2026, 11, 16⟩ ∧
     sofortZahlung ⟨2026, 12, 31⟩ = some ⟨2027, 1, 31⟩ ∧
     antragsfristEnde 2026 true = ⟨2026, 10, 31⟩ ∧ antragsfristEnde 2026 false = ⟨2026, 9, 30⟩ ∧
-    teilbetragUnberuehrt ⟨2026, 11, 15⟩ ⟨2026, 10, 20⟩ = true ∧
-    teilbetragUnberuehrt ⟨2026, 11, 15⟩ ⟨2026, 10, 14⟩ = false := by
+    teilbetragUnberuehrt ⟨2026, 11, 15⟩ ⟨2026, 10, 20⟩ true = true ∧
+    teilbetragUnberuehrt ⟨2026, 11, 15⟩ ⟨2026, 10, 14⟩ true = false ∧
+    teilbetragUnberuehrt ⟨2026, 11, 15⟩ ⟨2026, 10, 20⟩ false = false ∧
+    teilbetragUnberuehrt ⟨2026, 8, 15⟩ ⟨2026, 10, 20⟩ false = true := by
   decide
 
 /-- Lohnsteuerpflichtige ohne die Tatbestände der Z 1 und Z 2 bekommen keine Vorauszahlung; mit anderen
@@ -377,13 +428,14 @@ theorem angerechnet_alle_posten :
     Vorauszahlungen selbst. -/
 theorem vorauszahlung_basis_nur_z2_z3 :
     vorauszahlungCent 1000000 { vorauszahlungenCent := 300000, immoEStCent := 200000, steuerabzugCent := 300000 } 1 =
-      520000 := by
+      some 520000 := by
   decide
 
 /-- Abs 3 Satz 1: Ein Teilbetrag, der genau einen Monat nach der Bekanntgabe fällig wird, bleibt unberührt. -/
 theorem unberuehrt_genau_ein_monat :
-    teilbetragUnberuehrt ⟨2026, 11, 20⟩ ⟨2026, 10, 20⟩ = true ∧
-    teilbetragUnberuehrt ⟨2026, 11, 21⟩ ⟨2026, 10, 20⟩ = false := by
+    teilbetragUnberuehrt ⟨2026, 11, 20⟩ ⟨2026, 10, 20⟩ true = true ∧
+    teilbetragUnberuehrt ⟨2026, 11, 21⟩ ⟨2026, 10, 20⟩ true = false ∧
+    teilbetragUnberuehrt ⟨2026, 10, 20⟩ ⟨2026, 10, 20⟩ false = true := by
   decide
 
 /-- Abs 3 Satz 4: Eine Bekanntgabe am 1. November löst die sofortige Zahlung aus. -/

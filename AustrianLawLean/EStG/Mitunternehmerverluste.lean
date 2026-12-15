@@ -110,7 +110,9 @@ structure Aufteilung where
     steuerlichen Kapitalkonto `kapitalkonto` zu Beginn des Jahres (nach Abs 3 bereinigt, in Cent)
     ist daher höchstens der Betrag des positiven Kapitalkontos ausgleichsfähig. Verluste aus einem
     Überhang von Sonderbetriebsausgaben (`sonderbetriebsausgabenUeberhang`) sind davon
-    ausgenommen (Satz 2) und bleiben ausgleichsfähig.
+    ausgenommen (Satz 2) und bleiben ausgleichsfähig. `verlust` ist der Verlust ohne diesen
+    Überhang (der Überhang wird zusätzlich übergeben und nicht doppelt gezählt; ein Aufrufer mit
+    dem Gesamtverlust muss ihn vorher abziehen).
     @key p23a/abs1 -/
 def verlustAufteilen (kapitalkonto : Int) (verlust sonderbetriebsausgabenUeberhang : Nat) :
     Aufteilung :=
@@ -260,6 +262,27 @@ def veraeusserungsgewinn (erloes kosten wert : Int) : Int := erloes - kosten - w
 def mindestgewinnAusscheiden (kapitalkonto : Int) (nichtAuffuellen : Nat) : Nat :=
   if kapitalkonto < 0 then min nichtAuffuellen (-kapitalkonto).toNat else 0
 
+/-- Abs 2 Satz 1 und 3 zusammen: Der Gewinn beim Ausscheiden ist der Veräußerungsgewinn (mit dem
+    Kapitalkonto als Wert des Anteils), „jedenfalls“ aber mindestens der Mindestgewinn nach Satz 3.
+    @key p24/abs2/satz3 -/
+def gewinnBeimAusscheiden (erloes kosten kapitalkonto : Int) (nichtAuffuellen : Nat) : Int :=
+  max (veraeusserungsgewinn erloes kosten kapitalkonto) (mindestgewinnAusscheiden kapitalkonto nichtAuffuellen)
+
+theorem ausscheiden_jedenfalls_mindestens (erloes kosten kapitalkonto : Int) (n : Nat) :
+    (mindestgewinnAusscheiden kapitalkonto n : Int) ≤ gewinnBeimAusscheiden erloes kosten kapitalkonto n ∧
+    veraeusserungsgewinn erloes kosten kapitalkonto ≤ gewinnBeimAusscheiden erloes kosten kapitalkonto n := by
+  unfold gewinnBeimAusscheiden
+  exact ⟨Int.le_max_right _ _, Int.le_max_left _ _⟩
+
+/-- Beispiele: Hohe Veräußerungskosten drücken den Gewinn unter das nicht aufzufüllende negative
+    Kapitalkonto (80 000 Cent, davon 90 000 nicht aufzufüllen): dann gilt der Mindestgewinn; sonst der
+    Veräußerungsgewinn. -/
+theorem ausscheiden_beispiele :
+    gewinnBeimAusscheiden 0 1000 (-80000) 90000 = 80000 ∧
+    gewinnBeimAusscheiden 0 0 (-80000) 50000 = 80000 ∧
+    gewinnBeimAusscheiden 10000 0 5000 0 = 5000 := by
+  decide
+
 /-- Ohne Erlös und Kosten, mit dem Kapitalkonto als Wert des Anteils, ist der Gewinn der Betrag des
     negativen Kapitalkontos und damit nie kleiner als der Mindestgewinn nach Satz 3. -/
 theorem ausscheiden_mindestens_negatives_kapitalkonto (kapitalkonto : Int) (nichtAuffuellen : Nat)
@@ -295,7 +318,7 @@ theorem rs0117186_nach_ausscheiden :
 def aufgabeAnsatz (veraeussert : Bool) (erloes gemeinerWert : Nat) : Nat :=
   if veraeussert then erloes else gemeinerWert
 
-/-- Die vier Gründe, aus denen der Freibetrag nach Abs 4 Satz 2 nicht zusteht. -/
+/-- Die drei Gründe, aus denen der Freibetrag nach Abs 4 Satz 2 nicht zusteht. -/
 structure FreibetragAusschluss where
   /-- Strich 1: Progressionsermäßigung nach § 37 Abs 2 oder 3 wird beansprucht. -/
   progressionsermaessigungAbs2oder3 : Bool
