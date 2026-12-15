@@ -1,0 +1,557 @@
+{
+ "paket": "StGB-6",
+ "basis": "8b2da12ceeaa",
+ "normen": [
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "193a",
+   "dokumentnummer": "NOR40173693",
+   "hash": "sha256:901cd3488daafad479bfacdf0e48e4b6116d6e1bfe95f57ce2a3ff4f3631b9d3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Partnerschaftstaeuschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "194",
+   "dokumentnummer": "NOR40152321",
+   "hash": "sha256:e10835680888b6330a05c7fdff25489814c789fe89ff801e5414ccb9f0e497f6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kindesentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "195",
+   "dokumentnummer": "NOR40173694",
+   "hash": "sha256:e44aa73849e2dbb8a192f26e7932c2a94a56b85b42b4047c5cf7cfd67049f525",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kindesentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "196",
+   "dokumentnummer": "NOR40194047",
+   "hash": "sha256:e0eb41252e13eda7e39760c4fe8d0178dbb2fb7b1a8bed7cd034af3b1d2e6cd0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kindesentziehung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "198",
+   "dokumentnummer": "NOR40173695",
+   "hash": "sha256:23c4805c839a67f6596d7e3f5d7201017632ce0186a9f8b054a2f140241b4b6b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Familienpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "199",
+   "dokumentnummer": "NOR12029748",
+   "hash": "sha256:487f72ddb196b7b8ebe8a846b009d297402171aa2237ecebca4fe232535f0833",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Familienpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "200",
+   "dokumentnummer": "NOR40173696",
+   "hash": "sha256:430f16e2e9f8960722d03f58355d1b656a08cd90fe62e81a989c8877689316f8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Familienpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "201",
+   "dokumentnummer": "NOR40217855",
+   "hash": "sha256:2cf85de6c3d0a2d19646d415ff642fa9251538beb1738a67ebc05e97edaf1aaa",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "202",
+   "dokumentnummer": "NOR40152323",
+   "hash": "sha256:7a30db49f27353e13efac478e2d10aa5b26f1204736f926e25e8c3ba52f263c4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "205",
+   "dokumentnummer": "NOR40152324",
+   "hash": "sha256:4ccc60f2b4c020c8883f202bf8ef8899a1d518a16b5824813bff972fcc53633a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "205a",
+   "dokumentnummer": "NOR40173745",
+   "hash": "sha256:c2767c5cd3e2c03756e34c862d801315c64e24b227fcecde207113999f68084c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "206",
+   "dokumentnummer": "NOR40152325",
+   "hash": "sha256:90f42649d2970c95792ba38fc5f7d8c9bb591cdcdb4490ee9b8b35a606a280e4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "207",
+   "dokumentnummer": "NOR40152326",
+   "hash": "sha256:778a760739cba74ad7e1c14618d3688fc5a99d24dba2dd54884586bff6f09556",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "207b",
+   "dokumentnummer": "NOR40173698",
+   "hash": "sha256:439902430970d00900939b124f662fff4a09e490d6ec265e3ea5b7bcbfaa9220",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleIntegritaet.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "211",
+   "dokumentnummer": "NOR40173701",
+   "hash": "sha256:c5b9df837a1c380dfaff846296398fcb4eb8efba6725b05934897ad693075727",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "212",
+   "dokumentnummer": "NOR40194049",
+   "hash": "sha256:e60488b7f6a46cd4b56f3a546ef60dbb8d2edfc1e73f46439840ef6cae2bffb9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "213",
+   "dokumentnummer": "NOR40050392",
+   "hash": "sha256:cf08d33686eafc12f55ff978b54c7c30b77d4f00267897f34690ef6e6460759a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "214",
+   "dokumentnummer": "NOR40105144",
+   "hash": "sha256:fcd7bfd583dcace0d3fccc208dfb037c7641d2e3cde9787ce7cbb22348ac5c74",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "215",
+   "dokumentnummer": "NOR40050394",
+   "hash": "sha256:bc772f40d187da6a3414ea1df825436f78ca958b12b93080e1d3e56a3caba8ee",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Prostitution.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "215a",
+   "dokumentnummer": "NOR40173702",
+   "hash": "sha256:f2e3b0c3efd59a6ed27b69de5c99611ff73f1429dbfbd3c6eedb724a32f719e3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Prostitution.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "216",
+   "dokumentnummer": "NOR40152331",
+   "hash": "sha256:abf4574630d16b70601cff82a9dc119cde08bc13eb64768487f9bce68504614e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Prostitution.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "217",
+   "dokumentnummer": "NOR40050397",
+   "hash": "sha256:23dc1f358bfc68b2cfe88b563a88d680975b0352b1c75a70bb6e9cedff09cd87",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Prostitution.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "207a",
+   "dokumentnummer": "NOR40256405",
+   "hash": "sha256:80492ea5344988ba8c025ed1d94463e1d5ffabe15c69e7175e19fb29b31a8ec8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kindesmissbrauchsmaterial.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "208",
+   "dokumentnummer": "NOR40173699",
+   "hash": "sha256:6fb1790379fa35ebb2068155657547b16cfd7e011d6664d9106136e4884c49ca",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SittlicheGefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "208a",
+   "dokumentnummer": "NOR40256406",
+   "hash": "sha256:71b71b6fd599c7ce331e5cfdc4a3a356abdc41a002fb3c872c2ea495036f1d90",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SittlicheGefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "218",
+   "dokumentnummer": "NOR40270781",
+   "hash": "sha256:2344dc0f3a6940ae7c8ed1a98894cc4b204a0040d0434b257f46df8059b9d6f0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleBelaestigung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "219",
+   "dokumentnummer": "NOR12029768",
+   "hash": "sha256:f4a464bdea6a513ab673a027e7b093c053662bf68a936f97caeae15e9cc288e2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/SexuelleBelaestigung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "220b",
+   "dokumentnummer": "NOR40256407",
+   "hash": "sha256:9da4e209dca3ea60c0f334bb42516a89967c297024d0fcba4afc73c3e2dda925",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Taetigkeitsverbot.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "222",
+   "dokumentnummer": "NOR40173704",
+   "hash": "sha256:ee1ff49e721267df042a8335e254e2efa7eba5bd163dd602ba5448e792ba0fd2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/TierquaelereiGerichtlich.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "223",
+   "dokumentnummer": "NOR40173705",
+   "hash": "sha256:daa30d4e466d8b4adf7332997cbd7f5fadf4560b03e9dddefcf5cc88ebdd0ce4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "224",
+   "dokumentnummer": "NOR12029773",
+   "hash": "sha256:b2b94b52292cd42595e9ed12a530a071195f66bbf0f7402e81f05de82e2ce17e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "224a",
+   "dokumentnummer": "NOR40173707",
+   "hash": "sha256:7528de0a0430789f0e084152ef6f16c15b67c51e9908c602d9b174ae79f4b594",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "225",
+   "dokumentnummer": "NOR12029774",
+   "hash": "sha256:3be4ff555487223253f4a1fd9eb9f19f313d106af22e408ab7e4f05eac74a099",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "225a",
+   "dokumentnummer": "NOR40173708",
+   "hash": "sha256:c36a6cbae08ecc45a87a562d881b569e9a03403c90d54be3e91ce4a05dee1833",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "226",
+   "dokumentnummer": "NOR40033825",
+   "hash": "sha256:79349f6f5a6d6e4d102e5ef27f5babb38045c8d880b6692caa9e51ffc127ec1c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "227",
+   "dokumentnummer": "NOR40173709",
+   "hash": "sha256:80814e40229d183e9a3765028832f58176d04b203762a5df221696fac52e8825",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundennebendelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "228",
+   "dokumentnummer": "NOR40173710",
+   "hash": "sha256:7c7b129fcf1ad07560648a69eeecf806ac45b132596f7c466511523cee7d94f6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundennebendelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "229",
+   "dokumentnummer": "NOR40173711",
+   "hash": "sha256:7a555219cc24504b1a849ff0fc21f4169dca504d310c67bc17248e8a5fbc0283",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundennebendelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "230",
+   "dokumentnummer": "NOR12029779",
+   "hash": "sha256:ca4710967fae52e432a79e44e057e8a0519c926a1f421c667865dd62ce684c41",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundennebendelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "231",
+   "dokumentnummer": "NOR12029780",
+   "hash": "sha256:174819f07d7ee0104b4d094213d8dbab66e1fd6533aa0f43a35cb19a8af0089c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Urkundennebendelikte.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean",
+  "AustrianLawLean/StGB/Familienpflichten.lean",
+  "AustrianLawLean/StGB/Kindesentziehung.lean",
+  "AustrianLawLean/StGB/Kindesmissbrauchsmaterial.lean",
+  "AustrianLawLean/StGB/Partnerschaftstaeuschung.lean",
+  "AustrianLawLean/StGB/Prostitution.lean",
+  "AustrianLawLean/StGB/SexuelleBelaestigung.lean",
+  "AustrianLawLean/StGB/SexuelleIntegritaet.lean",
+  "AustrianLawLean/StGB/SittlicheGefaehrdung.lean",
+  "AustrianLawLean/StGB/Taetigkeitsverbot.lean",
+  "AustrianLawLean/StGB/TierquaelereiGerichtlich.lean",
+  "AustrianLawLean/StGB/Urkundenfaelschung.lean",
+  "AustrianLawLean/StGB/Urkundennebendelikte.lean"
+ ],
+ "readme": [
+  "| [`StGB/Partnerschaftstaeuschung.lean`](AustrianLawLean/StGB/Partnerschaftstaeuschung.lean) | § 193a StGB (Täuschung über eine Partnerschaft, Verlangen des Verletzten), OGH  | `ohne_aufloesung_nicht_strafbar`, `ohne_verlangen_nicht_verfolgbar`, `mit_verlangen_wie_strafbar` |",
+  "| [`StGB/Kindesentziehung.lean`](AustrianLawLean/StGB/Kindesentziehung.lean) | §§ 194, 195, 196 StGB (Verletzung der Unterhaltspflicht, Entziehung, Ermächtigung, Strafausschluss), OGH RS0095066, RS0095033, RS0047738, RS0095038, RS0095080, RS0095076, RS0095068, RS0089463 | `entscheide_feststehend`, `beispiele195`, `ausschluesse195`, `ermaechtigung_ab_14` |",
+  "| [`StGB/Familienpflichten.lean`](AustrianLawLean/StGB/Familienpflichten.lean) | §§ 198, 199, 200 StGB (Lesarten von Abs 3, Zahlung, Rahmen), OGH RS0095108, RS0091317, RS0106661, RS0153186, RS0128941, RS0091802, RS0127231 | `beispiele198`, `zahlung198`, `lesarten_unterscheiden_sich`, `lesarten_gleich_ohne_qualifikation` |",
+  "| [`StGB/SexuelleIntegritaet.lean`](AustrianLawLean/StGB/SexuelleIntegritaet.lean) | §§ 201, 202, 205, 205a, 206, 207, 207b StGB (Vergewaltigung, geschlechtliche Nötigung, Schändung, Missbrauch Unmündiger und Jugendlicher), OGH RS0130997, RS0095071, RS0118696, RS0095232, RS0095776, RS0120379, RS0090720, RS0094905 | `vorrang_201_202`, `ausschluss_206_grenzen`, `ausschluss_207_grenzen`, `beispiele_207b` |",
+  "| [`StGB/Autoritaetsverhaeltnis.lean`](AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean) | §§ 211, 212, 213, 214 StGB (Blutschande, Missbrauch eines Autoritätsverhältnisses, Kuppelei), OGH RS0048416, RS0095106, RS0095148, RS0129858, RS0095172, RS0095144, RS0091123, RS0095185 | `beispiele_211`, `beispiele_212`, `ausnuetzung_egal_bei_verwandten`, `beispiele_214` |",
+  "| [`StGB/Prostitution.lean`](AustrianLawLean/StGB/Prostitution.lean) | §§ 215, 215a, 216, 217 StGB (Förderung der Prostitution, Zuhälterei, Menschenhandel), OGH RS0095330, RS0095458, RS0095393, RS0121924, RS0095382, RS0095454, RS0095452, RS0091339 | `beispiele_215a`, `mitwirkt_alle_merkmale`, `beispiele_217` |",
+  "| [`StGB/Kindesmissbrauchsmaterial.lean`](AustrianLawLean/StGB/Kindesmissbrauchsmaterial.lean) | § 207a StGB (Stufen, Strafausschlüsse Abs 5 und 6), OGH RS0128662, RS0132691, RS0132692, RS0130262, RS0127379, RS0123352 | `beispiele_207a`, `ausschluesse_207a` |",
+  "| [`StGB/SittlicheGefaehrdung.lean`](AustrianLawLean/StGB/SittlicheGefaehrdung.lean) | §§ 208, 208a StGB (sittliche Gefährdung, Altersabstand, Anbahnung, tätige Reue), OGH RS0132177, RS0095371, RS0095353, RS0095341, RS0095130, RS0095333, RS0095335, RS0095369 | `altersabstand_208`, `beispiele_208_abs3`, `beispiele_208a` |",
+  "| [`StGB/SexuelleBelaestigung.lean`](AustrianLawLean/StGB/SexuelleBelaestigung.lean) | §§ 218, 219 StGB (sexuelle Belästigung, Subsidiarität, Ermächtigung, Ankündigung), OGH RS0095733, RS0134495, RS0132459, RS0128606, RS0095341, RS0091902, RS0095648, RS0095660 | `subsidiaritaet`, `ermaechtigung_218`, `beispiele_219` |",
+  "| [`StGB/Taetigkeitsverbot.lean`](AustrianLawLean/StGB/Taetigkeitsverbot.lean) | § 220b StGB (Tätigkeitsverbot), OGH RS0128602, RS0128997, RS0135416 | `wortlaut_ohne_taetigkeit_weiter`, `pruefung_ueberfaellig`, `aufhebung_beispiele` |",
+  "| [`StGB/TierquaelereiGerichtlich.lean`](AustrianLawLean/StGB/TierquaelereiGerichtlich.lean) | § 222 StGB (Tierquälerei, gerichtlich), OGH RS0096659, RS0095779, RS0095749, RS0095763, RS0096660, RS0096658, RS0096656, RS0096657 | `beispiele_abs1`, `beispiele_abs2`, `beispiele_abs3` |",
+  "| [`StGB/Urkundenfaelschung.lean`](AustrianLawLean/StGB/Urkundenfaelschung.lean) | §§ 223, 224, 224a, 225, 225a, 226 StGB (Urkunden-, Zeichen- und Datenfälschung, tätige Reue), OGH RS0112566, RS0095731, RS0095967, RS0130808, RS0134905, RS0121508, RS0130519, RS0095597 | `beispiele_urkunden`, `beispiele_zeichen_daten`, `reue_beispiele`, `reue_nach_gebrauch_nicht` |",
+  "| [`StGB/Urkundennebendelikte.lean`](AustrianLawLean/StGB/Urkundennebendelikte.lean) | §§ 227, 228, 229, 230, 231 StGB (Vorbereitung, unrichtige Beurkundung, Urkundenunterdrückung, Grenzzeichen, Ausweismissbrauch), OGH RS0095526, RS0095522, RS0095523, RS0095916, RS0090002, RS0095967, RS0130808, RS0132393 | `beispiele_227`, `beispiele_228`, `beispiele_229`, `beispiele_230`, `beispiele_231` |"
+ ]
+}
