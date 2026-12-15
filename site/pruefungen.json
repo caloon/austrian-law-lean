@@ -12,6 +12,16 @@
       "kurz": "Statuten eines Schachvereins: elf Pflichtpunkte (VerG), Organe, Schlichtung und OGH-Rechtssätze."
     },
     {
+      "name": "rechnung",
+      "titel": "Rechnung",
+      "nummer": 7,
+      "datei": "AustrianLawLean/Pruefungen/Rechnung.lean",
+      "beginn": "RECHNUNG",
+      "defs": ["umstaende", "muster", "klein", "musterUnternehmer", "musterAngaben"],
+      "berichte": ["Die Checkliste: alle Pflichtangaben auf einen Blick", "Die Musterrechnung", "Ohne Leistenden, Leistungsbeschreibung und Ausstellungsdatum", "Ohne Firmenbuchnummer: § 14 UGB statt Vorsteuerabzug", "Kleinbetragsrechnung über 300 Euro", "Reverse Charge: UID des Empfängers fehlt"],
+      "kurz": "Rechnung an einen Unternehmer: alle Pflichtangaben des § 11 UStG als Checkliste, Kleinbetrag, Reverse Charge, Vorsteuerabzug und die Angaben nach § 14 UGB."
+    },
+    {
       "name": "umlaufbeschluss",
       "titel": "Umlaufbeschluss der Eigentümergemeinschaft",
       "nummer": 8,

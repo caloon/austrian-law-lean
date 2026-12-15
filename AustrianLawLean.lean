@@ -179,6 +179,7 @@ import AustrianLawLean.EStG.Pauschalierung
 import AustrianLawLean.Faelle.Nebenberuflich
 import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Unternehmer
@@ -1417,6 +1418,7 @@ import AustrianLawLean.StGB.Analogieverbot
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Beurteilung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Befunde.Register
@@ -1553,6 +1555,10 @@ import AustrianLawLean.BVG.Mandatare
 import AustrianLawLean.BVG.Bundespraesident
 import AustrianLawLean.BVG.Regierungsbildung
 import AustrianLawLean.BVG.Bundesregierung
+import AustrianLawLean.BVG.Rechnungshof
+import AustrianLawLean.BVG.RechnungshofPruefung
+import AustrianLawLean.BVG.VerwaltungsgerichteRechtsschutz
+import AustrianLawLean.BVG.VerwaltungsgerichteOrganisation
 import AustrianLawLean.BVG.Sicherheit
 import AustrianLawLean.BVG.Universitaeten
 import AustrianLawLean.BVG.Nationalrat
@@ -1561,6 +1567,13 @@ import AustrianLawLean.BVG.BundesratVorsitz
 import AustrianLawLean.BVG.Staatsvertraege
 import AustrianLawLean.BVG.Bundeshaushalt
 import AustrianLawLean.BVG.Kontrolle
+import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.BVG.Justiz
+import AustrianLawLean.BVG.Landesgesetz
+import AustrianLawLean.BVG.MittelbareBundesverwaltung
+import AustrianLawLean.BVG.Bildungsdirektion
+import AustrianLawLean.BVG.Gemeinde
+import AustrianLawLean.BVG.Gemeindeaufsicht
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
@@ -2150,6 +2163,16 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.EStG.LohnsteuerPruefung
+import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
+import AustrianLawLean.EStG.ZinsenLizenzgebuehren
+import AustrianLawLean.EStG.VeranlagungBeschraenkt
+import AustrianLawLean.EStG.Zuzugsbeguenstigung
+import AustrianLawLean.EStG.Kinderzuschlag
+import AustrianLawLean.EStG.Leitungsrechte
+import AustrianLawLean.EStG.Bausparpraemie
+import AustrianLawLean.EStG.PensionsvorsorgePraemie
+import AustrianLawLean.EStG.Forschungspraemie
 import AustrianLawLean.EStG.StartUpBeteiligung
 import AustrianLawLean.EStG.Zuschlaege
 import AustrianLawLean.EStG.LohnsteuerBesondere

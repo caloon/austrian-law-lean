@@ -399,12 +399,18 @@ def erfasst_ist_d(d: dict, stand_map: dict[str, dict]) -> bool:
     return n is not None and erfasst_ist(n)
 
 
+def gesetz_seitenname(kurz: str) -> str:
+    """Name der Seite eines Gesetzes unter `gesetze/`: Kurzname klein, Leerzeichen als Bindestrich („EStG 1988“ →
+    „estg-1988“)."""
+    return "-".join(kurz.lower().split())
+
+
 # --- Seite je Gesetz -----------------------------------------------------------------------------------
 
 
 def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
     """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, titel, md, tiefe}, Zahlen für Karte und Tabelle)."""
-    kurz, slg = g["kurz"], g["kurz"].lower()
+    kurz, slg = g["kurz"], gesetz_seitenname(g["kurz"])
     eintraege = daten["eintraege"]
     normen = [n for n in stand["normen"] if n["gesetzesnummer"] == g["gesetzesnummer"] and not n.get("land")]
     stand_map, ausserhalb = zuordnen(eintraege, normen)
