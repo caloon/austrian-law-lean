@@ -55,7 +55,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **Raufhandel (`schlaegerei_leichte_verletzung_nicht`, `sportveranstaltung_ohne_folge`, `abs3_kein_vorwurf`):** Bei einer Sportgroßveranstaltung genügt die tätliche Teilnahme ohne jede Folge; wem kein Vorwurf gemacht werden kann, ist nicht zu bestrafen.
 * **Tätlicher Angriff (`angriff_nach_dienst_nicht`):** Ein Angriff auf eine Zugbegleiterin nach Dienstende erfüllt § 91a nicht.
 
-**Annahmen:** Tatsachen sind Pflichtfelder; Vorsatz und Schuldform sind Tatfragen als `Option` (`none`: nicht festgestellt). Obhut, Sittenwidrigkeit und der Vorwurf aus der Teilnahme sind Wertungen. „Tatbestand nicht erfüllt“ heißt nicht „straflos“. Die Ergebnisse `Rechtfertigung.nichtRechtswidrig` und `Rechtfertigung.keineRechtfertigung` sagen nichts über andere Rechtfertigungsgründe.
+**Annahmen:** Tatsachen sind Pflichtfelder; Vorsatz und Schuldform sind Tatfragen als `Option` (`none`: nicht festgestellt). Obhut, Sittenwidrigkeit und der Vorwurf aus der Teilnahme sind Wertungen. Die Zahl `beteiligte` in `raufhandel` zählt bei der Schlägerei alle Beteiligten, beim Angriff mehrerer die Angreifer. „Tatbestand nicht erfüllt“ heißt nicht „straflos“. Die Ergebnisse `Rechtfertigung.nichtRechtswidrig` und `Rechtfertigung.keineRechtfertigung` sagen nichts über andere Rechtfertigungsgründe.
 
 ## Nicht modelliert
 
@@ -369,7 +369,9 @@ def rahmenRaufhandel (art : Auseinandersetzung) (folge : Folge) (sicherheitsbere
   | some r, none => some r
   | none, s => s
 
-/-- § 91: Prüfung des Raufhandels. `taetlichTeilgenommen`: tätliche Teilnahme; `vorsatz`: Vorsatz auf die tätliche
+/-- § 91: Prüfung des Raufhandels. `beteiligte`: bei der Schlägerei die Zahl aller Beteiligten (mindestens drei,
+    RS0092952), beim Angriff mehrerer die Zahl der Angreifer auf einer Seite (mindestens zwei, RS0092826); der Parameter
+    zählt also je nach `art` etwas anderes. `taetlichTeilgenommen`: tätliche Teilnahme; `vorsatz`: Vorsatz auf die tätliche
     Teilnahme (RS0090679), Tatfrage; `vorwurf`: kann dem Täter aus der Teilnahme ein Vorwurf gemacht werden (Abs 3, Wertung).
     @key p91/abs3 -/
 def raufhandel (art : Auseinandersetzung) (beteiligte : Nat) (taetlichTeilgenommen : Bool) (folge : Folge)

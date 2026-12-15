@@ -63,14 +63,17 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 * **Altersgrenzen (`unmuendig_grenze`, `minderjaehrig_grenze`, `unmuendig_ist_minderjaehrig`):** unmündig bis zum vierzehnten, minderjährig bis zum achtzehnten Geburtstag; jeder Unmündige ist minderjährig.
 * **Gefährliche Drohung (`drohung_adressat_unerheblich`):** Ob das Übel dem Bedrohten selbst oder einer nahestehenden Person angedroht wird, ändert das Ergebnis nicht („ohne Unterschied“).
 * **Entgelt (`entgelt_empfaenger_unerheblich`):** Eine Gegenleistung ist Entgelt, auch wenn sie einem Dritten zugute kommen soll.
-* **Z 4b, Z 4d, Z 8, Z 10, Z 11, Abs 2 (`unionsbeamter_gruppen`, `kandidat_grenzen`, `computersystem_einzeln_oder_verbunden`, `unbares_zahlungsmittel_grenzen`, `unbares_zahlungsmittel_form_unerheblich`, `kritische_infrastruktur`, `daten_alle`):** Bargeld ist als gesetzliches Zahlungsmittel kein unbares Zahlungsmittel; körperlich oder nicht, digitale Tauschmittel oder nicht, ändert nichts. Unbestimmte Merkmale („entsprechen“, „nicht gänzlich unwahrscheinlich“, „wesentliche Bedeutung“) sind Wertungen.
+* **Z 4b, Z 4d, Z 10, Z 11 (`unionsbeamter_gruppen`, `kandidat_grenzen`, `unbares_zahlungsmittel_grenzen`, `kritische_infrastruktur`):** Bargeld ist als gesetzliches Zahlungsmittel kein unbares Zahlungsmittel. Unbestimmte Merkmale („entsprechen“, „nicht gänzlich unwahrscheinlich“, „wesentliche Bedeutung“) sind Wertungen.
 * **Amtsträger lit d (`lesarten_lit_d_verschieden`, `rechnungshof_genuegt_jedenfalls`):** Ein Unternehmen mit 60 % öffentlicher Beteiligung, das die Gebietskörperschaft weder betreibt noch beherrscht, fällt nur nach der Lesart, nach der jeder Relativsatz für sich genügt, unter lit d; Rechnungshofkontrolle genügt in beiden Lesarten.
 
 **Annahmen:** Tatsachen sind Pflichtfelder; was nicht feststeht, ist eine Wertung mit Voreinstellung keiner (die Aufrufenden geben `offen` an) oder `Option Bool` (`none`: nicht festgestellt). Alter in vollendeten Lebensjahren (aus einem Geburtsdatum rechnet `Grundlagen.Lebensalter`). Geld in Cent.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p74/abs1/z4a/s1: Anmerkung des RIS („lit. a aufgehoben“), kein Normtext.
+* @nicht-modelliert p74/abs1/z8: Computersystem; das einzige Merkmal (die Vorrichtung dient der automationsunterstützten Datenverarbeitung) ist eine Tatsache, „einzelne als auch verbundene“ unterscheidet nichts. Ein Modell wäre die Identität; kein Modul dieses Pakets verwendet den Begriff.
+* @nicht-modelliert p74/abs2: Daten; der Absatz stellt alle Arten von Daten und Programme gleich und unterscheidet nichts. Ein Modell wäre die Konstante `true`.
+
+`unionsbeamter` (Z 4b) und `kandidat` (Z 4d) sind nicht in `amtstraeger` verdrahtet: Z 4a lit b nimmt „Unionsbeamter“ über die Eingabe `litB` entgegen, der Aufrufer kann dafür `unionsbeamter` auswerten. Den Kandidaten verwenden erst die Korruptionsdelikte, die nicht in diesem Paket stehen.
 
 Ebenso nicht: die Tilgung ausländischer Verurteilungen (RS0091411), der Begriff „Rechtshandlungen“ und die Abgrenzung der Hoheitsverwaltung beim Beamten (RS0091983), die Ernstlichkeit der Drohung (Tatfrage, RS0092437), die Dauer der „längeren Zeit“ beim Gewerbsmäßigkeitsvorsatz (RS0107402).
 
@@ -119,7 +122,7 @@ theorem letzter_tag_mitgezaehlt (e ende : Datum) (h : Datum.lt e ende = true) : 
   have hle : Datum.le ende ende = true := by simp [Datum.le]
   simp [imZeitraum, h, hle]
 
-/-- **Befund (RS0092126):** Rechtskraft am 15. 3. 2026, Probezeit ein Jahr: erster Tag 16. 3. 2026, letzter Tag 15. 3.
+/-- **Befund (Lauf der Probezeit, Rechtssatz im Kopf):** Rechtskraft am 15. 3. 2026, Probezeit ein Jahr: erster Tag 16. 3. 2026, letzter Tag 15. 3.
     2027; der 16. 3. 2027 liegt außerhalb. Ebenso ein Monat: letzter Tag 15. 4. 2026. -/
 theorem beispiel_probezeit_rs0092126 :
     letzterTagJahre ⟨2026, 3, 15⟩ 1 = ⟨2027, 3, 15⟩ ∧
@@ -386,9 +389,11 @@ inductive Lesart74Z4aLitD where
   deriving DecidableEq, Repr
 
 /-- „mit mindestens 50 vH … beteiligt“: der Anteil der Gebietskörperschaften am Kapital als Bruch `anteil / kapital`
-    (beliebige Einheit, etwa Cent), damit auch 49,95 vH ausdrückbar sind. Ohne Kapital (`kapital = 0`) keine Beteiligung. -/
+    (beliebige Einheit, etwa Cent), damit auch 49,95 vH ausdrückbar sind; mittelbare und unmittelbare Anteile
+    zusammengerechnet. Ohne Kapital (`kapital = 0`) oder bei einem Anteil über dem Kapital (Fehleingabe) keine
+    Beteiligung. -/
 def beteiligtMindestensHaelfte (anteil kapital : Nat) : Bool :=
-  0 < kapital && decide (kapital ≤ 2 * anteil)
+  0 < kapital && decide (anteil ≤ kapital) && decide (kapital ≤ 2 * anteil)
 
 /-- § 74 Abs 1 Z 4a lit d, Unternehmen: Beteiligung der Gebietskörperschaften von mindestens 50 vH des Kapitals, Betrieb
     oder tatsächliche Beherrschung durch eine solche Gebietskörperschaft (Wertung: „tatsächlich beherrscht“ ist ein
@@ -420,7 +425,8 @@ theorem lit_d_grenze :
     unternehmenLitD .kumulativ 5000 10000 .ja false = .ja ∧
     unternehmenLitD .kumulativ 4995 10000 .ja false = .nein ∧
     unternehmenLitD .jederFuerSich 5000 10000 .nein false = .ja ∧
-    unternehmenLitD .jederFuerSich 0 0 .nein false = .nein := by decide
+    unternehmenLitD .jederFuerSich 0 0 .nein false = .nein ∧
+    unternehmenLitD .jederFuerSich 11 10 .nein false = .nein := by decide
 
 /-- **Befund (Lesarten):** Ein Unternehmen mit 60 % öffentlicher Beteiligung ohne Betrieb oder Beherrschung durch die
     Gebietskörperschaft fällt nur nach der Lesart `jederFuerSich` unter lit d; ist die Beherrschung offen, bleibt es nach
@@ -603,41 +609,43 @@ theorem kandidat_grenzen (w : Wertung) :
     kandidat true .oberstesVollzugsorgan w = w ∧ kandidat true .kontrollorgan w = w ∧ kandidat true .amtstraeger w = w := by
   cases w <;> decide
 
-/-- § 74 Abs 1 Z 8: Computersystem sind einzelne und verbundene Vorrichtungen, die der automationsunterstützten
-    Datenverarbeitung dienen; ob die Vorrichtung verbunden ist, ändert nichts.
-    @key p74/abs1/z8 -/
-def computersystem (dientDatenverarbeitung : Bool) (_verbunden : Bool) : Bool := dientDatenverarbeitung
-
-/-- **Befund (Z 8 „sowohl einzelne als auch verbundene“):** Einzelne und verbundene Vorrichtungen stehen gleich. -/
-theorem computersystem_einzeln_oder_verbunden :
-    computersystem true false = true ∧ computersystem true true = true ∧ computersystem false true = false := by decide
-
 /-- § 74 Abs 1 Z 10: Unbares Zahlungsmittel sind körperliche oder nichtkörperliche Vorrichtungen, Gegenstände oder
     Aufzeichnungen, ausgenommen gesetzliche Zahlungsmittel, die vor Fälschung oder missbräuchlicher Verwendung geschützt
     sind und dem Inhaber oder Nutzer ermöglichen, Geld oder monetäre Werte zu übertragen, auch mittels digitaler
-    Tauschmittel. Ob körperlich oder nicht und ob mittels digitaler Tauschmittel, ändert nichts.
+    Tauschmittel. Körperlich oder nicht und digitale Tauschmittel sind keine eigenen Eingaben, weil der Text sie
+    gleichstellt.
     @key p74/abs1/z10 -/
-def unbaresZahlungsmittel (gesetzlichesZahlungsmittel geschuetzt ermoeglichtUebertragung : Bool)
-    (_koerperlich _digitalesTauschmittel : Bool) : Bool :=
+def unbaresZahlungsmittel (gesetzlichesZahlungsmittel geschuetzt ermoeglichtUebertragung : Bool) : Bool :=
   !gesetzlichesZahlungsmittel && geschuetzt && ermoeglichtUebertragung
 
 /-- **Befund (Z 10):** Eine geschützte Bankkarte ist ein unbares Zahlungsmittel, Bargeld als gesetzliches Zahlungsmittel
     nicht; ohne Schutz oder ohne Übertragungsfunktion ebenso nicht. -/
 theorem unbares_zahlungsmittel_grenzen :
-    unbaresZahlungsmittel false true true true false = true ∧
-    unbaresZahlungsmittel true true true true false = false ∧
-    unbaresZahlungsmittel false false true true false = false ∧
-    unbaresZahlungsmittel false true false true false = false := by decide
-
-/-- **Befund (Z 10 „nichtkörperliche oder körperliche“, „auch mittels digitaler Tauschmittel“):** Beides ändert das
-    Ergebnis nicht. -/
-theorem unbares_zahlungsmittel_form_unerheblich (g s u k k' d d' : Bool) :
-    unbaresZahlungsmittel g s u k d = unbaresZahlungsmittel g s u k' d' := rfl
+    unbaresZahlungsmittel false true true = true ∧
+    unbaresZahlungsmittel true true true = false ∧
+    unbaresZahlungsmittel false false true = false ∧
+    unbaresZahlungsmittel false true false = false := by decide
 
 /-- Bereiche des § 74 Abs 1 Z 11. -/
 inductive Bereich74 where
-  | oeffentlicheSicherheit | landesverteidigung | zivilschutz | informationsUndKommunikationstechnologie
-  | katastrophen | gesundheitsdienst | versorgung | abfallUndKanal | verkehr
+  /-- Aufrechterhaltung der öffentlichen Sicherheit. -/
+  | oeffentlicheSicherheit
+  /-- Landesverteidigung. -/
+  | landesverteidigung
+  /-- Schutz der Zivilbevölkerung gegen Kriegsgefahren. -/
+  | zivilschutz
+  /-- Funktionsfähigkeit öffentlicher Informations- und Kommunikationstechnologie. -/
+  | informationsUndKommunikationstechnologie
+  /-- Verhütung oder Bekämpfung von Katastrophen. -/
+  | katastrophen
+  /-- öffentlicher Gesundheitsdienst. -/
+  | gesundheitsdienst
+  /-- öffentliche Versorgung mit Wasser, Energie sowie lebenswichtigen Gütern. -/
+  | versorgung
+  /-- öffentliches Abfallentsorgungs- und Kanalwesen. -/
+  | abfallUndKanal
+  /-- öffentlicher Verkehr. -/
+  | verkehr
   deriving DecidableEq, Repr
 
 /-- § 74 Abs 1 Z 11: Kritische Infrastruktur sind Einrichtungen, Anlagen, Systeme oder Teile davon, die für einen der
@@ -651,22 +659,6 @@ def kritischeInfrastruktur (bereich : Option Bereich74) (wesentlicheBedeutung : 
 /-- **Befund (Z 11):** Ohne einen der Bereiche keine kritische Infrastruktur; sonst entscheidet die wesentliche Bedeutung. -/
 theorem kritische_infrastruktur (b : Bereich74) (w : Wertung) :
     kritischeInfrastruktur none w = .nein ∧ kritischeInfrastruktur (some b) w = w := ⟨rfl, rfl⟩
-
-/-- Art von Daten nach § 74 Abs 2. -/
-inductive DatenArt where
-  | personenbezogen | nichtPersonenbezogen | programm
-  deriving DecidableEq, Repr
-
-/-- § 74 Abs 2: Daten sind personenbezogene und nicht personenbezogene Daten sowie Programme.
-    @key p74/abs2 -/
-def daten : DatenArt → Bool
-  | .personenbezogen => true
-  | .nichtPersonenbezogen => true
-  | .programm => true
-
-/-- **Befund (Abs 2):** Auch Programme sind Daten. -/
-theorem daten_alle : daten .personenbezogen = true ∧ daten .nichtPersonenbezogen = true ∧ daten .programm = true := by
-  decide
 
 /-! ## Schnittstelle für Offen-Ausgänge -/
 

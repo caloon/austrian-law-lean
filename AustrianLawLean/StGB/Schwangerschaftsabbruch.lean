@@ -174,15 +174,16 @@ inductive Benachteiligungsgrund where
   deriving DecidableEq, Repr
 
 /-- § 97 Abs 3: Niemand darf wegen der Durchführung eines straflosen Abbruchs, der Mitwirkung daran oder der Weigerung
-    „in welcher Art immer“ benachteiligt werden. Ergebnis: ist die Benachteiligung aus diesem Grund verboten? Bei
-    Durchführung und Mitwirkung nur, wenn der Abbruch straflos ist (Wertung, etwa `Wertung.nicht` des Tatbestands von
-    § 96 mit den Fällen des § 97 Abs 1); die Weigerung bezieht sich auf „einen solchen“, also ebenfalls einen straflosen
-    Abbruch. Die Rechtsfolge eines Verstoßes regelt das StGB nicht.
+    „in welcher Art immer“ benachteiligt werden. Ergebnis: greift das Verbot des Abs 3? Bei Durchführung, Mitwirkung und
+    Weigerung nur, wenn der Abbruch straflos ist (Wertung, etwa `Wertung.nicht` des Tatbestands von § 96 mit den Fällen
+    des § 97 Abs 1); die Weigerung bezieht sich auf „einen solchen“, also ebenfalls einen straflosen Abbruch. `.nein`
+    heißt nur „Abs 3 greift nicht“, nicht „Benachteiligung erlaubt“. Für andere Gründe sagt Abs 3 nichts (`none`). Die
+    Rechtsfolge eines Verstoßes regelt das StGB nicht.
     @key p97/abs3 -/
-def benachteiligungVerboten (g : Benachteiligungsgrund) (abbruchStraflos : Wertung) : Wertung :=
+def benachteiligungVerboten (g : Benachteiligungsgrund) (abbruchStraflos : Wertung) : Option Wertung :=
   match g with
-  | .durchfuehrung | .mitwirkung | .weigerung => abbruchStraflos
-  | .anderer => .nein
+  | .durchfuehrung | .mitwirkung | .weigerung => some abbruchStraflos
+  | .anderer => none
 
 /-- Musterfall: Ärztlicher Abbruch mit Einwilligung, nach Beratung, fünf Wochen nach Beginn. -/
 def muster : Abbruch :=
@@ -266,8 +267,8 @@ theorem verweigerung :
 /-- **Befund (§ 97 Abs 3):** Wegen Durchführung, Mitwirkung oder Weigerung bei einem straflosen Abbruch darf niemand
     benachteiligt werden; bei einem strafbaren Abbruch oder aus anderem Grund sagt Abs 3 nichts dagegen. -/
 theorem benachteiligung (g : Benachteiligungsgrund) (h : g ≠ .anderer) :
-    benachteiligungVerboten g .ja = .ja ∧ benachteiligungVerboten g .nein = .nein ∧
-    benachteiligungVerboten g .offen = .offen ∧ benachteiligungVerboten .anderer .ja = .nein := by
+    benachteiligungVerboten g .ja = some .ja ∧ benachteiligungVerboten g .nein = some .nein ∧
+    benachteiligungVerboten g .offen = some .offen ∧ benachteiligungVerboten .anderer .ja = none := by
   cases g <;> simp_all [benachteiligungVerboten]
 
 /-- **Befund (gewerbsmäßig):** Ein Arzt, der gewerbsmäßig nach der Frist abbricht: bis drei Jahre; bei offener

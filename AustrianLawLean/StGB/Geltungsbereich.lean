@@ -39,7 +39,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 65 Abs 2 verlangt, dass der Täter „in der Gesamtauswirkung nicht ungünstiger gestellt“ ist. Das Modell vergleicht nur Höchstmaße in Monaten (Annahme, `hoechstmass65`).
+* § 65 Abs 2 verlangt, dass der Täter „in der Gesamtauswirkung nicht ungünstiger gestellt“ ist. Das Modell vergleicht nur Höchstmaße in Monaten (Annahme, `hoechstmass65`). RS0129745 spricht vom strengeren Tatortrecht bei einer tatbestandlichen Handlungseinheit mit Handlungen in verschiedenen Staaten; `hoechstmass65` nimmt das Maximum über alle übergebenen Tatorte, auch ohne Handlungseinheit und auch über Erfolgsorte (Annahme: Übertragung auf alle Fälle mit mehreren Tatorten).
 * § 66 sagt nicht, wie verschiedene Strafarten anzurechnen sind; das Modell rechnet Tage gegen Tage (Annahme).
 
 ## Befunde

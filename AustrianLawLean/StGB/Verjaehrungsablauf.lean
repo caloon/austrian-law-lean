@@ -43,7 +43,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 
 ## Nicht modelliert
 
-Nichts außer den unter „Annahmen“ genannten Vereinfachungen.
+@nicht-modelliert p58/abs3a: intertemporale Regel (eine eingetretene Hemmung bleibt trotz späterer Gesetzesänderung wirksam); das Modell rechnet nur nach der geltenden Fassung und kennt keine frühere oder spätere Fassung als Eingabe, ein Modell wäre die Identität.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,16 +102,6 @@ theorem ende58Abs2_monoton (e1 e2 t : Datum) : Monoton (fun w : Wertung => ende5
       · cases w' <;> simp [ht, hs]
     · simp [ht]
   · exact Or.inr rfl
-
-/-- § 58 Abs 3a: Eine nach den Abs 1 bis 3 eingetretene Hemmung bleibt wirksam, auch wenn die Tat nach einer späteren
-    Gesetzesänderung im Zeitpunkt der Hemmung schon verjährt gewesen wäre.
-    @key p58/abs3a -/
-def hemmungBleibtWirksam (eingetreten : Bool) (_nachNeuemRechtSchonVerjaehrt : Bool) : Bool := eingetreten
-
-/-- **Befund (Abs 3a):** Eine spätere Gesetzesänderung nimmt der eingetretenen Hemmung nichts. -/
-theorem abs3a_spaetere_aenderung_unerheblich :
-    hemmungBleibtWirksam true true = true ∧ hemmungBleibtWirksam true false = true ∧
-    hemmungBleibtWirksam false true = false := by decide
 
 /-- § 58 Abs 3 Z 3: Beginn der Frist bei Opfern, die zur Tatzeit minderjährig waren (Opferschutzdelikte): frühestens am
     28. Geburtstag.
@@ -286,8 +276,8 @@ theorem einzelstrafen_und_spaete_neue_strafe :
     fristGemeinsam false none none [] = .jahre 0 ∧ fristGemeinsam false none none [.sonstige] = .jahre 5 ∧
     ende60Abs1 (some ⟨2025, 3, 1⟩) ⟨2025, 3, 2⟩ none = some ⟨2025, 3, 1⟩ := by decide +kernel
 
-/-- **Befund (Abs 1 und 4):** Auch eine unter „andere“ genannte Strafe nach dem 25. Abschnitt verjährt nicht und zieht die
-    gleichzeitigen Sanktionen mit; ohne den 25. Abschnitt bleibt es bei fünf Jahren. -/
+/-- **Befund (Abs 1):** Auch eine unter „andere“ genannte Strafe nach dem 25. Abschnitt verjährt nicht; ohne den
+    25. Abschnitt bleibt es bei fünf Jahren, und eine sonstige Sanktion verjährt auch beim 25. Abschnitt in fünf Jahren. -/
 theorem abschnitt25_in_anderen :
     fristGemeinsam true none none [.freiheitsstrafe 1] = .unverjaehrbar ∧
     fristGemeinsam false none none [.freiheitsstrafe 1] = .jahre 5 ∧
