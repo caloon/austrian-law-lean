@@ -1944,6 +1944,14 @@ import AustrianLawLean.StGB.Verbandsberichte
 import AustrianLawLean.StGB.Vermoegensrahmen
 import AustrianLawLean.StGB.Wilderei
 import AustrianLawLean.StGB.Wucher
+import AustrianLawLean.StGB.Exekutionsdelikte
+import AustrianLawLean.StGB.FalscheBeweisaussage
+import AustrianLawLean.StGB.Friedensstoerung
+import AustrianLawLean.StGB.KriminelleVereinigung
+import AustrianLawLean.StGB.Staatsgewalt
+import AustrianLawLean.StGB.Terrorismus
+import AustrianLawLean.StGB.UnterlassungVerhinderung
+import AustrianLawLean.StGB.Wahldelikte
 import AustrianLawLean.ABGB.LetzterWilleVoraussetzungen
 import AustrianLawLean.ABGB.LetzterWilleIrrtum
 import AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
