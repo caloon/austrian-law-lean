@@ -3,7 +3,7 @@ import AustrianLawLean.StGB.Schlussbestimmungen
 /-!
 # Anmerkungsartikel des StGB: Umsetzungs- und Notifikationshinweise
 
-Fassung: RIS, geltende Fassung vom 13. Dezember 2026 (Gesamtfassung, abgerufen am 15. Dezember 2026), CC BY 4.0. Strafgesetzbuch (StGB, Gesetzesnummer `10002296`). Das RIS führt unter dem StGB neben den Paragraphen Anmerkungsartikel, die in Novellen stehen und beim geänderten Paragraphen als Anmerkung („Anm.: aus BGBl. …, zu den §§ …“) wiedergegeben sind. Die Artikelnummer kommt in der Gesamtfassung mehrfach vor (Art. 3 mindestens zwölfmal, Art. 4 bis Art. 7 mehrfach). **Dokumentnummer und Text wurden deshalb gegeneinander geprüft:** Die Dokumentnummer `NOR…` bestimmt die Novelle; die Anmerkung am Kopf des Textes nennt sie (BGBl.-Zusatz in der Spalte „Kundmachung“); ein Gesamtvergleich der Metadaten („Kundmachungsorgan“ der Dokumentseite) mit dieser Anmerkung stimmt bei allen elf Dokumenten überein. Die Einträge in `stand.json` tragen den BGBl.-Zusatz in der Nummer (zum Beispiel „3 (BGBl. I Nr. 116/2013)“), außer bei Art. 13, dessen Nummer in der Gesamtfassung eindeutig ist.
+Fassung: RIS, geltende Fassung vom 13. Dezember 2026 (Gesamtfassung, abgerufen am 15. Dezember 2026), CC BY 4.0. Strafgesetzbuch (StGB, Gesetzesnummer `10002296`). Das RIS führt unter dem StGB neben den Paragraphen Anmerkungsartikel, die in Novellen stehen und beim geänderten Paragraphen als Anmerkung („Anm.: aus BGBl. …, zu den §§ …“) wiedergegeben sind. Die Artikelnummer kommt in der Gesamtfassung mehrfach vor (Art. 3 bis Art. 7 und Art. 12 mehrfach). **Dokumentnummer und Text wurden deshalb gegeneinander geprüft:** Die Dokumentnummer `NOR…` bestimmt die Novelle; die Anmerkung am Kopf des Textes nennt sie (BGBl.-Zusatz in der Spalte „Kundmachung“); ein Gesamtvergleich der Metadaten („Kundmachungsorgan“ der Dokumentseite) mit dieser Anmerkung stimmt bei allen elf Dokumenten überein. Die Einträge in `stand.json` tragen die schlichte Nummer; die Dokumentnummer unterscheidet sie. Die Schlüssel der mehrdeutigen Artikel tragen die Dokumentnummer (`art3@NOR40152333/abs1`), der von Art. 13 nicht, weil dessen Nummer in der Gesamtfassung eindeutig ist.
 
 Dieses Modul behandelt elf Dokumente, die nur sagen, welche Richtlinie mit einem Bundesgesetz umgesetzt oder notifiziert wurde (die Artikel mit Übergangs- und Inkrafttretensregeln stehen in `StGB.AnmerkungsartikelUebergang`):
 
@@ -62,8 +62,6 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 
 * Die Hinweise nennen Teile der Novellen („Artikel 1 Z 2 bis 10“, „Z 4 und 8“, „§ 165 Abs. 1 und § 278c Abs. 1 Z 2“), die diese Richtlinien umsetzen; welche Bestimmung des StGB das ist, steht in den Novellen, nicht im Modell.
 * Die Fundstellen im Amtsblatt, die Titel und der Inhalt der Richtlinien, die Frage der richtigen Umsetzung und das Notifikationsverfahren nach der Richtlinie (EU) 2015/1535 (Art. 12 sagt nur, dass notifiziert wurde).
-* Das Zuordnungsschema „Stelle zu Deklaration“ für die mehrdeutigen Artikelnummern: `tools/stellen.py` kann Artikel mit gleicher Nummer in der Gesamtfassung nicht auflösen; die Zuordnung steht daher in der Tabelle oben und in den Befunden, nicht als Schlüssel im Kopf. Die einzige eindeutige Nummer in diesem Modul, Art. 13, ist mit Schlüsseln geführt:
-* @key art13/abs1, art13/abs2, art13/abs3
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +79,7 @@ structure Kundmachung where
   deriving DecidableEq, Repr
 
 /-- Je Bundesgesetz die Richtlinien, deren Umsetzung der Anmerkungsartikel nennt (Art. 3, 4, 5, 6 und 13 der Dokumente dieses Moduls; ohne die Notifikation).
-    @key art13/abs1, art13/abs2, art13/abs3 -/
+    @key art13/abs1, art13/abs2, art13/abs3, art3@NOR40132536/t1, art3@NOR40152333/abs1, art3@NOR40152333/abs2, art3@NOR40194056/t1, art3@NOR40239805/t1, art3@NOR40252087/t1, art3@NOR40270782/t1, art4@NOR40208387/t1, art5@NOR40219971/t1, art6@NOR40235986/t1 -/
 def umsetzungen : List (Kundmachung × List Richtlinie) :=
   [(⟨103, 2011⟩, [⟨2008, 99⟩]),
    (⟨116, 2013⟩, [⟨2011, 93⟩, ⟨2011, 36⟩]),
@@ -122,7 +120,8 @@ theorem umsetzung_zuordnung_beispiele :
 /-- **Befund (unbekanntes Bundesgesetz):** Für ein Bundesgesetz ohne Umsetzungshinweis (hier BGBl. I Nr. 92/2026) sagt das Modell nichts. -/
 theorem richtlinie_unbekannt : richtlinienVon ⟨92, 2026⟩ = none := by decide
 
-/-- Die Notifikation in Art. 12 (BGBl. I Nr. 148/2020): Richtlinie (EU) 2015/1535, Notifizierungsnummern 2020/547/A und 2020/548/A. -/
+/-- Die Notifikation in Art. 12 (BGBl. I Nr. 148/2020): Richtlinie (EU) 2015/1535, Notifizierungsnummern 2020/547/A und 2020/548/A.
+    @key art12@NOR40229318/t1 -/
 def notifikation148_2020 : Richtlinie × List (Nat × Nat) := (⟨2015, 1535⟩, [(2020, 547), (2020, 548)])
 
 /-- **Befund (Notifikation):** Zwei Notifizierungsnummern aus 2020. -/

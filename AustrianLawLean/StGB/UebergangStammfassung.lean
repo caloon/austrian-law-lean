@@ -42,7 +42,7 @@ Keine belegte Spannung: Die Rechtssätze zu „Berufung“ (RS0096515, RS0096519
 
 ## Befunde
 
-* **Abs. 1 (`abs1_beispiele`, `abs1_grenzen`):** In der Liste stehen die Paragraphen 27, 28, 31 bis 38 und 40 bis 56; die Grenzen 26, 29, 30, 39 und 57 stehen nicht darin. Nur wenn im übrigen das alte Recht anzuwenden ist, gilt Abs. 1 (`some true`); sonst sagt er nichts (`none`).
+* **Abs. 1 (`abs1_beispiele`, `abs1_grenzen`):** In der Liste stehen die Paragraphen 27, 28, 31 bis 38 und 40 bis 56; die Grenzen 26, 29, 30, 39 und 57 stehen nicht darin. Nur wenn im übrigen das alte Recht anzuwenden ist, gilt Abs. 1 (`gilt`); ist das offen, bleibt es `offen`; sonst sagt er nichts (`keineAussage`).
 * **Abs. 2 (`urteil_beispiele`, `urteil_stichtag`, `strafberufung_keine_aufhebung`, `anderer_grund_satz1`, `satz1_ohne_aufhebung`):** Ein Urteil erster Instanz vor dem 1. Jänner 1975 führt zum alten Recht (`nichtAnzuwenden`); wird es aus einem der genannten Gründe aufgehoben, ist nach §§ 1 und 61 vorzugehen; eine Strafberufung allein hebt es nicht auf.
 * **Abs. 3 (`antrag_beispiele`):** Für Taten vor dem Inkrafttreten gelten die Bestimmungen über Antrag, Verlangen und Ermächtigung, außer Anklageschrift oder Antrag auf Bestrafung waren schon eingebracht.
 * **Abs. 4 (`verjaehrung_beispiele`, `eingerechnet_hoechstens_gesamt`):** Bei Fahndungsmaßnahmen oder Anklage zur Zeit der Strafprozessreform bleiben die Tage der Fahndung und des Hauptverfahrens außer Ansatz; sonst sagt Abs. 4 nichts.
@@ -60,30 +60,58 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StGB.UebergangStammfassung
 
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.StGB.InkrafttretenStammfassung
+
+/-- Was eine Übergangsregel für einen Fall sagt: Sie gilt (`gilt`), sie sagt nichts (`keineAussage`: eine Voraussetzung steht fest nicht vor; das heißt weder „gilt nicht“ noch „straflos“) oder es ist offen, weil eine Voraussetzung offen ist und keine fest verneint wird. -/
+inductive Aussage where
+  | gilt
+  | keineAussage
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Eine Wertung als Aussage einer Regel: `ja` gilt, `nein` sagt nichts, `offen` bleibt offen (feststehend schlägt offen: ein festes `nein` in der Kleene-Konjunktion der Voraussetzungen macht das Ganze `nein`). -/
+def aussageAus (w : Wertung) : Aussage :=
+  match w with
+  | .ja => .gilt
+  | .nein => .keineAussage
+  | .offen => .offen
+
+/-- Ob ein Tag (Tat, Anhängigkeit) vor einem Stichtag liegt; ein unbekannter Tag ist `offen`. -/
+def datumVor (d : Option Datum) (grenze : Datum) : Wertung :=
+  match d with
+  | none => .offen
+  | some t => ofBool (Datum.lt t grenze)
+
+/-- Ob ein Tag nach einem Stichtag liegt; ein unbekannter Tag ist `offen`. -/
+def datumNach (d : Option Datum) (grenze : Datum) : Wertung :=
+  match d with
+  | none => .offen
+  | some t => ofBool (Datum.lt grenze t)
 
 /-- Ob das Paragraph des Allgemeinen Teils in der Liste von Abs. 1 steht: §§ 27, 28, 31 bis 38 und 40 bis 56 (ganze Paragraphennummern).
     @key p326/abs1 -/
 def inListeAbs1 (nummer : Nat) : Bool :=
   nummer == 27 || nummer == 28 || (31 ≤ nummer && nummer ≤ 38) || (40 ≤ nummer && nummer ≤ 56)
 
-/-- § 326 Abs. 1: Die Paragraphen der Liste sind auch auf Taten anzuwenden, auf die im übrigen die Gesetze anzuwenden sind, die vor dem Inkrafttreten gegolten haben (`imUebrigenAltesRecht`, Ergebnis des Günstigkeitsvergleichs). Sonst sagt der Absatz nichts (`none`).
+/-- § 326 Abs. 1: Die Paragraphen der Liste sind auch auf Taten anzuwenden, auf die im übrigen die Gesetze anzuwenden sind, die vor dem Inkrafttreten gegolten haben (`imUebrigenAltesRecht`, Ergebnis des Günstigkeitsvergleichs, eine Wertung des Aufrufers, Voreinstellung offen). Steht der Paragraph nicht in der Liste, sagt der Absatz nichts; steht fest, dass im übrigen neues Recht gilt, auch nicht.
     @key p326/abs1 -/
-def abs1Anzuwenden (nummer : Nat) (imUebrigenAltesRecht : Bool) : Option Bool :=
-  if inListeAbs1 nummer && imUebrigenAltesRecht then some true else none
+def abs1Anzuwenden (nummer : Nat) (imUebrigenAltesRecht : Wertung := .offen) : Aussage :=
+  if inListeAbs1 nummer then aussageAus imUebrigenAltesRecht else .keineAussage
 
 /-- **Befund (Abs. 1):** § 27, § 28, § 31, § 38, § 40 und § 56 stehen in der Liste; wenn im übrigen altes Recht gilt, sind sie anzuwenden; sonst keine Aussage. -/
 theorem abs1_beispiele :
-    abs1Anzuwenden 27 true = some true ∧ abs1Anzuwenden 28 true = some true ∧ abs1Anzuwenden 31 true = some true ∧
-    abs1Anzuwenden 38 true = some true ∧ abs1Anzuwenden 40 true = some true ∧ abs1Anzuwenden 56 true = some true ∧
-    abs1Anzuwenden 28 false = none := by
+    abs1Anzuwenden 27 .ja = .gilt ∧ abs1Anzuwenden 28 .ja = .gilt ∧ abs1Anzuwenden 31 .ja = .gilt ∧
+    abs1Anzuwenden 38 .ja = .gilt ∧ abs1Anzuwenden 40 .ja = .gilt ∧ abs1Anzuwenden 56 .ja = .gilt ∧
+    abs1Anzuwenden 28 .nein = .keineAussage ∧ abs1Anzuwenden 28 .offen = .offen ∧ abs1Anzuwenden 28 = .offen := by
   decide
 
 /-- **Befund (Abs. 1, Grenzen):** § 26, § 29, § 30, § 39 und § 57 stehen nicht in der Liste, auch wenn im übrigen altes Recht gilt. -/
 theorem abs1_grenzen :
-    abs1Anzuwenden 26 true = none ∧ abs1Anzuwenden 29 true = none ∧ abs1Anzuwenden 30 true = none ∧
-    abs1Anzuwenden 39 true = none ∧ abs1Anzuwenden 57 true = none := by
+    abs1Anzuwenden 26 .ja = .keineAussage ∧ abs1Anzuwenden 29 .ja = .keineAussage ∧ abs1Anzuwenden 30 .ja = .keineAussage ∧
+    abs1Anzuwenden 39 .ja = .keineAussage ∧ abs1Anzuwenden 57 .ja = .keineAussage ∧ abs1Anzuwenden 26 .offen = .keineAussage := by
   decide
 
 /-- Der Ausgang eines Rechtsmittels gegen ein Urteil erster Instanz (Eingabe für Satz 2). -/
@@ -175,38 +203,54 @@ inductive Antragsregel where
   | anzuwenden
   /-- Sie gelten für diese Tat nicht (Ausnahme: Anklageschrift oder Antrag auf Bestrafung waren schon eingebracht). -/
   | nichtAnzuwenden
+  /-- Es ist nicht bekannt, ob vor dem Inkrafttreten eingebracht wurde, daher offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 326 Abs. 3: Für eine Tat vor dem Inkrafttreten gelten die Bestimmungen, nach denen der Täter nur auf Verlangen, Antrag oder mit Ermächtigung zu verfolgen ist, auch, es sei denn, im Zeitpunkt des Inkrafttretens war die Anklageschrift oder der Antrag auf Bestrafung bereits eingebracht (`eingebracht = some tag`). Für Taten ab dem Inkrafttreten sagt der Absatz nichts (`none`).
+/-- Ob zum Zeitpunkt des Inkrafttretens Anklageschrift oder Antrag auf Bestrafung eingebracht waren: nicht, an einem Tag oder unbekannt (Eingabe zu Abs. 3). -/
+inductive Einbringung where
+  | keine
+  | am (tag : Datum)
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- § 326 Abs. 3: Für eine Tat vor dem Inkrafttreten gelten die Bestimmungen, nach denen der Täter nur auf Verlangen, Antrag oder mit Ermächtigung zu verfolgen ist, auch, es sei denn, im Zeitpunkt des Inkrafttretens war die Anklageschrift oder der Antrag auf Bestrafung bereits eingebracht (`eingebracht = am tag`; `keine` heißt: nichts eingebracht, `unbekannt` lässt das Ergebnis offen). Für Taten ab dem Inkrafttreten sagt der Absatz nichts (`none`).
     @key p326/abs3 -/
-def antragserfordernis (tatzeit : Datum) (eingebracht : Option Datum) : Option Antragsregel :=
+def antragserfordernis (tatzeit : Datum) (eingebracht : Einbringung) : Option Antragsregel :=
   if Datum.lt tatzeit inkraftStammfassung then
     match eingebracht with
-    | some tag => if Datum.lt tag inkraftStammfassung then some .nichtAnzuwenden else some .anzuwenden
-    | none => some .anzuwenden
+    | .am tag => if Datum.lt tag inkraftStammfassung then some .nichtAnzuwenden else some .anzuwenden
+    | .keine => some .anzuwenden
+    | .unbekannt => some .offen
   else none
 
-/-- **Befund (Abs. 3):** Tat vor dem Inkrafttreten, nichts eingebracht: anzuwenden; eingebracht am 31. Dezember 1974: nicht anzuwenden; eingebracht am 1. Jänner 1975: anzuwenden; Tat am 1. Jänner 1975: keine Aussage. -/
+/-- **Befund (Abs. 3):** Tat vor dem Inkrafttreten, nichts eingebracht: anzuwenden; unbekannt, ob eingebracht: offen; eingebracht am 31. Dezember 1974: nicht anzuwenden; eingebracht am 1. Jänner 1975: anzuwenden; Tat am 1. Jänner 1975: keine Aussage. -/
 theorem antrag_beispiele :
-    antragserfordernis ⟨1974, 6, 1⟩ none = some .anzuwenden ∧
-    antragserfordernis ⟨1974, 6, 1⟩ (some ⟨1974, 12, 31⟩) = some .nichtAnzuwenden ∧
-    antragserfordernis ⟨1974, 6, 1⟩ (some ⟨1975, 1, 1⟩) = some .anzuwenden ∧
-    antragserfordernis ⟨1975, 1, 1⟩ none = none ∧ antragserfordernis ⟨1975, 1, 1⟩ (some ⟨1974, 12, 31⟩) = none := by
+    antragserfordernis ⟨1974, 6, 1⟩ .keine = some .anzuwenden ∧
+    antragserfordernis ⟨1974, 6, 1⟩ (.am ⟨1974, 12, 31⟩) = some .nichtAnzuwenden ∧
+    antragserfordernis ⟨1974, 6, 1⟩ (.am ⟨1975, 1, 1⟩) = some .anzuwenden ∧
+    antragserfordernis ⟨1974, 6, 1⟩ .unbekannt = some .offen ∧
+    antragserfordernis ⟨1975, 1, 1⟩ .keine = none ∧ antragserfordernis ⟨1975, 1, 1⟩ (.am ⟨1974, 12, 31⟩) = none := by
   decide
 
-/-- § 326 Abs. 4: Waren bei einer Tat zum Zeitpunkt des Inkrafttretens des Strafprozessreformgesetzes gerichtliche Fahndungsmaßnahmen eingeleitet oder Anklage eingebracht (`fahndungOderAnklage`), werden die Tage, in denen Fahndungsmaßnahmen aufrecht sind oder ein Hauptverfahren anhängig ist (`hemmzeitTage`, Länge der Vereinigung der Zeiträume), nicht in die Verjährungsfrist eingerechnet; es bleiben `gesamtTage - hemmzeitTage` Tage. Sonst sagt Abs. 4 nichts (`none`).
+/-- § 326 Abs. 4: Waren bei einer Tat zum Zeitpunkt des Inkrafttretens des Strafprozessreformgesetzes gerichtliche Fahndungsmaßnahmen eingeleitet oder Anklage eingebracht (`fahndungOderAnklage`), werden die Tage, in denen Fahndungsmaßnahmen aufrecht sind oder ein Hauptverfahren anhängig ist (`hemmzeitTage`, Länge der Vereinigung der Zeiträume), nicht in die Verjährungsfrist eingerechnet; es bleiben `gesamtTage - hemmzeitTage` Tage. Sonst sagt Abs. 4 nichts (`none`); das gilt auch für widersprüchliche Eingaben mit mehr Hemmtagen als Gesamttagen (keine Aussage statt einer gekappten 0).
     @key p326/abs4 -/
 def eingerechneteTage (gesamtTage hemmzeitTage : Nat) (fahndungOderAnklage : Bool) : Option Nat :=
-  if fahndungOderAnklage then some (gesamtTage - hemmzeitTage) else none
+  if fahndungOderAnklage && hemmzeitTage ≤ gesamtTage then some (gesamtTage - hemmzeitTage) else none
 
 /-- **Befund (Abs. 4):** Von 1000 Tagen mit 300 Tagen Fahndung oder Hauptverfahren werden 700 eingerechnet; ohne die Voraussetzung keine Aussage. -/
 theorem verjaehrung_beispiele :
-    eingerechneteTage 1000 300 true = some 700 ∧ eingerechneteTage 1000 300 false = none ∧ eingerechneteTage 1000 0 true = some 1000 := by
+    eingerechneteTage 1000 300 true = some 700 ∧ eingerechneteTage 1000 300 false = none ∧ eingerechneteTage 1000 0 true = some 1000 ∧ eingerechneteTage 1000 1001 true = none ∧ eingerechneteTage 1000 1000 true = some 0 := by
   decide
 
-/-- **Satz (Abs. 4):** Es werden nie mehr Tage eingerechnet als verstrichen sind. -/
-theorem eingerechnet_hoechstens_gesamt (g h : Nat) (n : Nat) (hn : eingerechneteTage g h true = some n) : n ≤ g := by
+/-- **Satz (Abs. 4):** Es werden nie mehr Tage eingerechnet als verstrichen sind, und die eingerechneten Tage sind genau die Differenz; mehr Hemmtage als Gesamttage ergeben keine Aussage (nicht 0). -/
+theorem eingerechnet_hoechstens_gesamt (g h : Nat) (n : Nat) (hn : eingerechneteTage g h true = some n) : n ≤ g ∧ n + h = g := by
   simp [eingerechneteTage] at hn
+  omega
+
+/-- **Satz (Abs. 4, widersprüchliche Eingabe):** Mehr Hemmtage als Gesamttage: keine Aussage. -/
+theorem eingerechnet_widerspruch (g h : Nat) (hh : g < h) : eingerechneteTage g h true = none := by
+  simp [eingerechneteTage]
   omega
 
 /-- Nicht-Leerheit von `eingerechnet_hoechstens_gesamt`: 700 von 1000 Tagen. -/

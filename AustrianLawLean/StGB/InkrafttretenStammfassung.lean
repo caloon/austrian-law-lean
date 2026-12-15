@@ -146,7 +146,7 @@ inductive Bestellung where
   | nurAusBesonderenGruenden
   deriving DecidableEq, Repr
 
-/-- § 324 Abs. 3: Die §§ 50 und 52 Abs. 3 gelten bis zum 31. Dezember 1978 für Personen, die zur Tatzeit das einundzwanzigste, nicht aber das achtundzwanzigste Lebensjahr vollendet haben, mit der Maßgabe, dass ein Bewährungshelfer nur aus besonderen Gründen zu bestellen ist (Satz 1); das Entsprechende gilt bis zum 31. Dezember 1982 für Personen, die zur Tatzeit bereits das achtundzwanzigste Lebensjahr vollendet haben (Satz 2; nach OGH RS0096447 ab dem 1. Jänner 1975). In allen anderen Fällen sagt Abs. 3 nichts (`none`).
+/-- § 324 Abs. 3: Die §§ 50 und 52 Abs. 3 gelten bis zum 31. Dezember 1978 für Personen, die zur Tatzeit das einundzwanzigste, nicht aber das achtundzwanzigste Lebensjahr vollendet haben, mit der Maßgabe, dass ein Bewährungshelfer nur aus besonderen Gründen zu bestellen ist (Satz 1); das Entsprechende gilt bis zum 31. Dezember 1982 für Personen, die zur Tatzeit bereits das achtundzwanzigste Lebensjahr vollendet haben (Satz 2; nach OGH RS0096447 ab dem 1. Jänner 1975). In allen anderen Fällen sagt Abs. 3 nichts (`none`). `alterZurTatzeit` ist das vollendete Lebensjahr zur Tatzeit; `tag` ist der Tag, an dem die Bestellung eines Bewährungshelfers in Frage kommt (Tag der Entscheidung), nicht der Tatzeit.
     @key p324/abs3 -/
 def bewaehrungshelfer (alterZurTatzeit : Nat) (tag : Datum) : Option Bestellung :=
   if Datum.le inkraftStammfassung tag ∧ 21 ≤ alterZurTatzeit ∧ alterZurTatzeit < 28 ∧ Datum.le tag ⟨1978, 12, 31⟩ then
