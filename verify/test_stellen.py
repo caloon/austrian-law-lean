@@ -111,5 +111,147 @@ with tempfile.TemporaryDirectory() as d:
     b = stellen.bericht([p])
     pruefe("§ 466c Abs 1 Satz 1 (" in b and "§ 466c Abs 2 (" not in b, f"Bericht: {b}")
 
+# 8. Paket 28 (Übergangsbestimmungen): gleich bezeichnete Artikel, „Art. 10 § 1“, Ziffern-Artikel, Abkürzungen.
+#    Fixtures: RIS-Dokumente NOR12160106/NOR12160107 (Art. 10 aus BGBl. Nr. 566/1983 und 136/1983), NOR12160349/
+#    NOR40070134 (Art. 32 aus 140/1997 und 120/2005), NOR40079126 (Art. 10 § 1), NOR40052796 (Art. 4 § 3) und ein
+#    Ausschnitt der Gesamtfassung (Art. 3 dreimal, Art. 10 zweimal, Art. 32 zweimal).
+s = saetze.saetze("Kundgemacht im JMVBl. Nr. 3/1950 und im RGBl. Nr. 207/1914. Siehe dRGBl. 1943 S. 1. Ende.")
+pruefe(len(s) == 3, f"Amtsblätter: {s}")
+s = saetze.saetze("Das ABl. Nr. L 12 vom 16. 1. 2001, S. 1 gilt. Das BGBl. I Nr. 120/2005 auch.")
+pruefe(len(s) == 2, f"ABl. Nr. und S. 1: {s}")
+
+N = lambda a, n, nor: {"kurz": "ABGB", "art": a, "nummer": n, "gesetzesnummer": "10001622", "dokumentnummer": nor}  # noqa: E731
+STAND28 = {"normen": [N("Art.", "10", "NOR12160106"), N("Art.", "10", "NOR12160107"), N("Art. 10 §", "1", "NOR40079126"),
+                      N("Art.", "32", "NOR12160349"), N("Art.", "32", "NOR40070134"), N("Art. 4 §", "3", "NOR40052796")]}
+stand_alt = saetze._STAND
+saetze._STAND = STAND28
+
+
+def schl(nor: str) -> list[str]:
+    return [x.schluessel.split("/", 1)[1] for x in saetze.paragraph_stellen(nor=nor)[0]]
+
+
+a = schl("NOR12160106")
+b = schl("NOR12160107")
+pruefe(a[:3] == ["art10@NOR12160106/z1", "art10@NOR12160106/z2/abs1", "art10@NOR12160106/z2/abs2"], f"Art. 10 (566/1983): {a}")
+pruefe(len(b) == len(set(b)) and "art10@NOR12160107/z3/abs1/satz2" in b and "art10@NOR12160107/z2/litb" in b,
+       f"Art. 10 (136/1983): Ziffern, Absätze, lit: {b}")
+pruefe(not set(a) & set(b), "Art. 10 beider Gesetze: getrennte Schlüssel")
+pruefe(schl("NOR40079126") == ["art10p1/abs1", "art10p1/abs2"], f"Art. 10 § 1: {schl('NOR40079126')}")
+pruefe(schl("NOR40052796")[0] == "art4p3/abs1/satz1", f"Art. 4 § 3: {schl('NOR40052796')}")
+c = schl("NOR40070134")
+pruefe(c[0].startswith("art32@NOR40070134/") and len(c) == len(set(c)), f"Art. 32 (120/2005): {c}")
+pruefe(len(schl("NOR12160349")) == 20, "Art. 32 (140/1997): 20 Stellen")
+
+for pid in ("art10", "art32"):
+    try:
+        saetze.aufloesen("10001622", pid)
+        pruefe(False, f"{pid} ohne Dokumentnummer muss mehrdeutig sein")
+    except saetze.Mehrdeutig as e:
+        pruefe("@NOR" in str(e) and "AGENTS.md 3d" in str(e), str(e))
+pruefe(saetze.aufloesen("10001622", "art10p1") == ("NOR40079126", "art10p1"), "art10p1 eindeutig")
+pruefe(saetze.aufloesen("10001622", "art10p1@NOR40079126")[1] == "art10p1", "@NOR bei eindeutiger Kennung fällt weg")
+try:
+    saetze.aufloesen("10001622", "art10@NOR12160349")
+    pruefe(False, "falsche Dokumentnummer zu Art. 10 nicht erkannt")
+except saetze.TextFehlt as e:
+    pruefe("Art. 32" in str(e), str(e))
+# Abbildung auf offenesrecht.at: art10p1 → art101, zweiter gleichnamiger Artikel mit den letzten vier Ziffern
+pruefe([saetze.offenes_recht_pid("10001622", x) for x in ("art10@NOR12160106", "art10@NOR12160107", "art10p1")]
+       == ["art10", "art10_0107", "art101"], "Kennungen offenesrecht.at")
+
+# Kein stiller Rückfall auf die Gesamtfassung: fehlt das Dokument, gibt es bei mehrdeutiger Bezeichnung keinen Text
+with tempfile.TemporaryDirectory() as d:
+    import shutil
+    shutil.copy(FIX / "GF_10001622_2026-12-15.html", d)
+    alt = saetze.cache_verzeichnisse
+    saetze.cache_verzeichnisse = lambda: [Path(d)]
+    saetze._GF_INDEX.clear()
+    saetze._GF_CACHE.clear()
+    try:
+        saetze.stellen_zu("10001622", "art10@NOR12160107")
+        pruefe(False, "Art. 10 ohne Dokument darf nicht aus der Gesamtfassung kommen")
+    except saetze.TextFehlt as e:
+        pruefe("NOR12160107" in str(e) and "--holen" in str(e), str(e))
+    pruefe(saetze.rohtext("NOR12160107") is None, "rohtext: kein Gesamtfassungs-Block bei mehrdeutigem Art. 10")
+    pruefe(saetze.stellen_zu("10001622", "art10p1")[0][0].schluessel == "10001622/art10p1/abs1", "eindeutig: Gesamtfassung")
+    saetze.cache_verzeichnisse = alt
+    saetze._GF_INDEX.clear()
+    saetze._GF_CACHE.clear()
+
+# Modul mit Fassung-Zeile: „Art. 10 § 1“ und „Art. 4 § 3“ werden geprüft; Art. 10 ohne Dokumentnummer ist ein Fehler
+P28 = """/-!
+# Probe Paket 28
+
+Fassung: RIS, CC BY 4.0, ABGB (Gesetzesnummer `10001622`): Art. 10 (`NOR12160107`), Art. 10 § 1 (`NOR40079126`), Art. 4 § 3 (`NOR40052796`).
+
+* @nicht-modelliert art10@NOR12160107: Übergangsbestimmung
+* @nicht-modelliert art10p1: Sachwalterrecht
+* @nicht-modelliert art4p3: Abstammung
+-/
+"""
+e = lauf(P28, streng=True)
+pruefe(not e.fehler and not e.warnungen and e.absaetze == 10, f"Probe 28: {e.fehler + e.warnungen} {e.absaetze}")
+e = lauf(P28.replace("* @nicht-modelliert art4p3: Abstammung\n", ""), streng=True)
+pruefe(any("Art 4 § 3 Abs 1 (10001622/art4p3/abs1)" in f for f in e.fehler), f"Art. 4 § 3 aus der Fassung-Zeile: {e.fehler}")
+e = lauf(P28.replace("* @nicht-modelliert art10p1: Sachwalterrecht\n", "").replace(
+    "* @nicht-modelliert art4p3: Abstammung", "* @key art4p3 @nicht-modelliert art10p1: Sachwalterrecht"), streng=True)
+pruefe(not e.fehler, f"@nicht-modelliert hinter @key auf derselben Zeile: {e.fehler}")
+e = lauf(P28.replace("art10@NOR12160107:", "art10:"), streng=True)
+pruefe(any("gibt es mehrmals" in f for f in e.fehler), f"art10 ohne Dokumentnummer: {e.fehler}")
+e = lauf(P28.replace("art10@NOR12160107:", "art10@NOR12160106:"), streng=True)
+pruefe(any("10001622/art10@NOR12160107/z1" in f for f in e.fehler), f"anderer Art. 10 deckt nicht ab: {e.fehler}")
+
+# paket_vorbereiten: Ausgabe direkt ins Verzeichnis, Modulname je Änderungsgesetz, laut bei fehlendem Text
+import paket_vorbereiten as pv  # noqa: E402
+pruefe(pv.uebergang_name("BGBl. Nr. 136/1983", ["BGBl. Nr. 136/1983", "BGBl. Nr. 566/1983"]) == "Uebergang1983Nr136",
+       "Uebergang1983Nr136")
+pruefe(pv.uebergang_name("BGBl. I Nr. 120/2005", ["BGBl. I Nr. 120/2005"]) == "Uebergang2005", "Uebergang2005")
+pu = {"bgbl": "BGBl. Nr. 136/1983", "bezeichnung": "Art. 10", "pid": "art10@NOR12160107", "art": "Art", "nummer": "10"}
+pruefe(pv.rechtsprechung_norm("ABGB", pu) is None and "nicht abgefragt" in pv.nicht_abfragbar("ABGB", pu)
+       and "--suchworte" in pv.nicht_abfragbar("ABGB", pu), "Übergangsartikel: Rechtsprechung nicht abgefragt")
+pruefe(pv.rechtsprechung_norm("ABGB", dict(pu, bgbl=None, pid="art10p1")) == "ABGB Art10 §1", "Art. 10 § 1 abfragbar")
+with tempfile.TemporaryDirectory() as d:
+    pk = Path(d) / "pakete.json"
+    pk.write_text('[{"nr": 28, "dokumente": [["§ 0", "NOR11002319"], ["Art. 10", "NOR12160106"], ["Art. 10", "NOR12160107"], '
+                  '["Art. 32", "NOR40070134"], ["Art. 3", "NOR99999999"]]}]', encoding="utf-8")
+    import contextlib
+    import io
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+        rc = pv.main(["28", "--pakete", str(pk), "--aus", str(Path(d) / "aus"), "--ohne-rechtsprechung", "--offline"])
+    aus = Path(d) / "aus"
+    pruefe(rc == 1 and "TEXT FEHLT: Art. 3 (NOR99999999)" in err.getvalue(), f"fehlender Text laut: rc={rc} {err.getvalue()}")
+    pruefe((aus / "stellen.md").exists() and not (aus / "28").exists(), "Ausgabe nicht verschachtelt")
+    md = (aus / "stellen.md").read_text(encoding="utf-8")
+    pruefe("nicht angeboten: Titel und Fundstellen" in md, "§ 0 nicht angeboten")
+    pruefe("<Datum>" not in "".join(x.read_text(encoding="utf-8") for x in (aus / "module").iterdir()), "kein <Datum>")
+    pruefe("art10@NOR12160106/z1" in md and "art10@NOR12160107/z1" in md and "art32@NOR40070134" in md, "Schlüssel in stellen.md")
+    mods = sorted(x.name for x in (aus / "module").iterdir())
+    pruefe(mods == ["Uebergang1983Nr136.kopf.lean", "Uebergang1983Nr566.kopf.lean", "Uebergang2005.kopf.lean"], f"Module: {mods}")
+saetze._STAND = stand_alt
+
+# Rückmeldung StGB Paket 2: Leerzeichen an Blockgrenzen, Kopf-Zitate, erster Lauf der Rechtsprechung
+e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span>Die Frist beträgt</span></div><p class="ErlText">'
+                              'fünfzehn Jahre,</p><div class="SchlussteilE0_5">wenn auf … erkannt worden ist;</div>')
+pruefe(e and e[0].text.startswith("Die Frist beträgt fünfzehn Jahre, wenn"), f"Blockgrenze ist Wortgrenze: {e}")
+pruefe(pv.zitat("Er sagt „ja“ (Anm.: Abs. 5 aufgehoben durch BGBl. I Nr. 1/2020) und geht.") == "Er sagt … ja … und geht.",
+       pv.zitat("Er sagt „ja“ (Anm.: Abs. 5 aufgehoben durch BGBl. I Nr. 1/2020) und geht."))
+pruefe(pv.anfang("Besteht eine solche Befürchtung, so ist in einem forensisch-therapeutischen Zentrum unterzubringen.")
+       == "Besteht eine solche Befürchtung, so ist in einem …", pv.anfang("Besteht eine solche Befürchtung, so ist in "
+       "einem forensisch-therapeutischen Zentrum unterzubringen."))
+import zitate  # noqa: E402
+pruefe(zitate.norm("BGBl. Nr. 210/1958 , entsprechenden ( § 5 )") == zitate.norm("BGBl. Nr. 210/1958, entsprechenden (§ 5)"),
+       "zitate.norm: Leerraum an Tag-Grenzen")
+import rechtsprechung  # noqa: E402
+with tempfile.TemporaryDirectory() as d:
+    alt_eigen = rechtsprechung.EIGEN
+    rechtsprechung.EIGEN = Path(d) / "neu" / "judikatur"   # gibt es beim Start noch nicht
+    try:
+        rechtsprechung._speichern({"id": "JJR_TEST", "rs": ["RS0000001"], "text": "x"})
+        pruefe(rechtsprechung.dokument("JJR_TEST") is not None, "eben gespeicherter Rechtssatz wird im selben Lauf gefunden")
+    finally:
+        rechtsprechung.EIGEN = alt_eigen
+
 print("OK: stellen" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

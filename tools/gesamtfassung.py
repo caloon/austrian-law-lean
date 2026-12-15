@@ -488,7 +488,15 @@ def norm_hash(b: Bestimmung) -> str:
 def bestimmung_zu_norm(art: str, nummer: str, bestimmungen: list[Bestimmung]) -> Bestimmung | None:
     """Die Bestimmung der Gesamtfassung zu einem Eintrag von stand.json (`art` „§“, „Art“ oder „Art. n §“); sonst None
     (Anlagen, „§ 0“ und nicht eindeutige Treffer werden nicht gehasht). Ein „§ n“, den es nur als „Art. m § n“ gibt, wird
-    zugeordnet, wenn er in der ganzen Gesamtfassung genau einmal vorkommt."""
+    zugeordnet, wenn er in der ganzen Gesamtfassung genau einmal vorkommt. Mehrere Treffer (gleiche Bezeichnung aus
+    verschiedenen Änderungsgesetzen): `bestimmungen_zu_norm` und Hash über die Dokumentnummer (`nor_bestimmung`)."""
+    ziel = bestimmungen_zu_norm(art, nummer, bestimmungen)
+    return ziel[0] if len(ziel) == 1 else None
+
+
+def bestimmungen_zu_norm(art: str, nummer: str, bestimmungen: list[Bestimmung]) -> list[Bestimmung]:
+    """Alle Bestimmungen der Gesamtfassung mit der Bezeichnung des Eintrags (meist eine; mehrere etwa bei „Art. 10“ des
+    ABGB, den es als Übergangsbestimmung zweier Änderungsgesetze gibt)."""
     nummer = label_norm(nummer)
     if art == "§":
         ziel = [b for b in bestimmungen if b.par and not b.artikel and label_norm(b.par) == nummer]
@@ -499,10 +507,55 @@ def bestimmung_zu_norm(art: str, nummer: str, bestimmungen: list[Bestimmung]) ->
     else:
         m = re.fullmatch(r"Art\.?\s*(\d+[a-z]*)\s*§", art)
         if not m:
-            return None
+            return []
         ziel = [b for b in bestimmungen if b.artikel and b.par and label_norm(b.artikel) == label_norm(m.group(1))
                 and label_norm(b.par) == nummer]
-    return ziel[0] if len(ziel) == 1 else None
+    if art == "§" and ziel and all(b.artikel for b in ziel) and len(ziel) > 1:
+        return []   # „§ 7“ in zwei Artikeln: nicht zuzuordnen (kein mehrdeutiger Treffer derselben Bezeichnung)
+    return ziel
+
+
+NOR_URL = "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
+
+
+def nor_dokument(nor: str, max_abfragen: int, pause: float, cache: bool = True) -> str:
+    """Das Dokument einer Dokumentnummer (HTML; `.ris-cache/<NOR>.html`, sonst eine Abfrage mit Pause). LadeFehler, wenn
+    das RIS kein Dokument mit Text liefert."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import saetze  # noqa: E402
+    p = saetze._suche(f"{nor}.html") if cache else None
+    if p is not None:
+        return p.read_text(encoding="utf-8", errors="replace")
+    if ris._ABFRAGEN >= max_abfragen:
+        raise SystemExit(f"Abfragegrenze erreicht ({ris._ABFRAGEN} von {max_abfragen}); --max-abfragen erhöhen oder später weitermachen")
+    if pause > 0:
+        time.sleep(pause)
+    try:
+        roh = ris.get(NOR_URL.format(nor=nor)).decode("utf-8", "replace")
+    except (hoeflich.AbrufFehler, urllib.error.URLError, TimeoutError, OSError) as e:
+        raise LadeFehler(f"{nor}: {e}") from e
+    if ">Text</h1>" not in roh:
+        raise LadeFehler(f"{nor}: kein Dokument mit Abschnitt „Text“")
+    if cache:
+        CACHE.mkdir(exist_ok=True)
+        (CACHE / f"{nor}.html").write_text(roh, encoding="utf-8")
+    return roh
+
+
+def nor_bestimmung(roh: str, bezeichnung: str) -> Bestimmung:
+    """Die Bestimmung aus dem Dokument einer Dokumentnummer, zerlegt wie ein Block der Gesamtfassung (gleicher Normtext,
+    gleicher Hash; geprüft an ABGB Paket 28)."""
+    i = roh.find(">Text</h1>")
+    j = roh.find("<h1", i + 10)
+    frag = roh[i + len(">Text</h1>"): j if j > 0 else len(roh)]
+    doc = (f'<div class="documentContent"><h2 class="onlyScreenreader">{bezeichnung}</h2>'
+           f'<div id="NOR_TextContainer_0">{frag}</div></div>')
+    return zerlegen(doc)[0]
+
+
+def _bezeichnung(n: dict) -> str:
+    art = n["art"]
+    return f"Art. {n['nummer']}" if art in ("Art", "Art.") else f"{art} {n['nummer']}"
 
 
 # --- stand.json: Hash nachtragen und prüfen (ris.py stand --hash-nachtragen / --hash-pruefen) -----------------
@@ -567,7 +620,23 @@ def hash_nachtragen(pfad: str, kurz: str | None = None, datum: str | None = None
         zaehler["gesetze"] += 1
         bestimmungen = zerlegen(roh)
         for n in offen:
-            b = bestimmung_zu_norm(n["art"], n["nummer"], bestimmungen)
+            kand = bestimmungen_zu_norm(n["art"], n["nummer"], bestimmungen)
+            b = kand[0] if len(kand) == 1 else None
+            if len(kand) > 1 and land is None:
+                # gleiche Bezeichnung mehrmals (Änderungsgesetze): Text über die Dokumentnummer; zählt nur, wenn er einer
+                # der gleich bezeichneten Bestimmungen der Gesamtfassung gleicht (dann ist er die geltende Fassung)
+                try:
+                    b = nor_bestimmung(nor_dokument(n["dokumentnummer"], max_abfragen, pause), _bezeichnung(n))
+                except LadeFehler as e:
+                    zaehler["fehler"] += 1
+                    ausgabe(f"FEHLER {n['kurz']} {n['art']} {n['nummer']} ({n['dokumentnummer']}): {e}")
+                    continue
+                if norm_hash(b) not in {norm_hash(x) for x in kand}:
+                    zaehler["nicht_gefunden"] += 1
+                    ausgabe(f"nicht gefunden: {n['kurz']} {n['art']} {n['nummer']} ({n['dokumentnummer']}): der Text des "
+                            f"Dokuments gleicht keiner der {len(kand)} so bezeichneten Bestimmungen der Gesamtfassung vom "
+                            f"{datum} (ältere Fassung?)")
+                    continue
             if b is None or not norm_text(b):
                 zaehler["nicht_gefunden"] += 1
                 ausgabe(f"nicht gefunden: {n['kurz']} {n['art']} {n['nummer']} (Gesamtfassung vom {datum})")
@@ -621,7 +690,14 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
             if n.get("hash_art") != HASH_ART:
                 ausgabe(f"UNBEKANNTE HASH-ART {n.get('hash_art')!r}: {name}")
                 continue
-            b = bestimmung_zu_norm(n["art"], n["nummer"], bestimmungen)
+            kand = bestimmungen_zu_norm(n["art"], n["nummer"], bestimmungen)
+            if len(kand) > 1:   # gleiche Bezeichnung mehrmals: der gespeicherte Hash muss zu einer von ihnen passen
+                if n["hash"] not in {norm_hash(x) for x in kand}:
+                    geaendert += 1
+                    ausgabe(f"GEÄNDERT: {name} ({n['dokumentnummer']}, Hash vom {n.get('hash_stand', '?')}): keine der "
+                            f"{len(kand)} so bezeichneten Bestimmungen der Gesamtfassung vom {datum} hat den gespeicherten Text")
+                continue
+            b = kand[0] if kand else None
             if b is None:
                 geaendert += 1
                 ausgabe(f"GEÄNDERT: {name}: in der Gesamtfassung vom {datum} nicht mehr zu finden")
