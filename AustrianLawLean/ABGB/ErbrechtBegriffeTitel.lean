@@ -50,15 +50,15 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 532 sagt „absolutes Recht“; was das Erbrecht gegenüber Dritten bewirkt, regelt § 532 nicht. Das Modell führt nur den Umfang (Ganzes oder Bruchteil).
 * § 532 sagt „einen bestimmten Teil davon“; nach RS0007935 ist es ein Bruchteil, nie eine Einzelsache. Das Modell folgt dem (`erbteilUmfang`).
 * § 533 nennt drei Titel; ob weitere Titel (Aneignung durch den Bund, § 750 in `ABGB.Erbrecht`) hinzukommen, sagt § 533 nicht. Das Modell führt nur die drei.
-* § 534 sagt „nebeneinander“ und nennt Beispiele; wie die Teile zusammenpassen müssen, sagt der Wortlaut nicht. Das Modell prüft nur, dass die vergebenen Teile die Verlassenschaft nicht übersteigen.
+* § 534 sagt „nebeneinander“ und nennt Beispiele; wie die Teile zusammenpassen müssen, sagt der Wortlaut nicht. Das Modell prüft nur, dass jeder Teil aus einem Erbrechtstitel stammt und die vergebenen Teile die Verlassenschaft nicht übersteigen (`nebeneinanderMoeglich`); übersteigen sie sie, gibt es keinen Rest (`none`) und § 534 trifft keine Aussage (das Modell kürzt nicht still ab; zur Kürzung siehe § 558 in `ABGB.ErbeinsetzungAnteile`).
 
 ## Befunde
 
 * **§ 531: Höchstpersönliche Rechte und Verbindlichkeiten bilden nach dem Wortlaut nie die Verlassenschaft, alle anderen immer (`gehoert_nicht_hoechstpersoenlich_immer`, `hoechstpersoenlich_wortlaut_nie`); nach der Rechtsprechung gehen konkretisierte höchstpersönliche Verbindlichkeiten über (`lesarten_531_weichen_ab`).**
 * **§ 532: Das Erbrecht erfasst die ganze Verlassenschaft oder einen Bruchteil, nie einzelne Sachen (`erbteil_umfang_gdw`).**
 * **§ 533: Titel sind Erbvertrag, letzter Wille und Gesetz; ein Übernahmsrecht und Teilungsvorschriften sind keine Titel (`erbrechtstitel_gdw`).**
-* **§ 534: Teile aus verschiedenen Titeln nebeneinander ergeben zusammen höchstens die Verlassenschaft; was nicht vergeben ist, bleibt offen (`vergeben_plus_rest`, `summe_unabhaengig_vom_titel`).**
-* **§ 535: Ein Erbteil auf das Ganze ist Erbschaft, alles andere nach dem Wortlaut Vermächtnis; die Rechtsprechung macht daraus bei weitaus überwiegender Zuwendung eine Erbeinsetzung (`erbteil_ist_erbschaft`, `sache_wortlaut_vermaechtnis`, `lesarten_535_weichen_ab`).**
+* **§ 534: Teile aus verschiedenen Erbrechtstiteln können nebeneinander bestehen, solange sie zusammen die Verlassenschaft nicht übersteigen; was nicht vergeben ist, bleibt als Rest, übersteigen sie die Verlassenschaft, gibt es keinen Rest und die Norm sagt nichts (`nebeneinander_gdw`, `kein_titel_keine_aussage`, `vergeben_plus_rest`, `ueberschreitung_kein_rest`).**
+* **§ 535: Ein Erbteil auf das Ganze ist Erbschaft, alles andere nach dem Wortlaut Vermächtnis; die Rechtsprechung macht daraus bei weitaus überwiegender Zuwendung eine Erbeinsetzung (`erbteil_ist_erbschaft`, `sache_wortlaut_vermaechtnis`, `lesarten_535_weichen_ab`). Wer ein Vermächtnis erhält, ist nicht Erbe, sondern Vermächtnisnehmer (`vermaechtnisnehmer_gdw`, `sachzuwendung_vermaechtnisnehmer`).**
 * **Nicht-Leerheit:** `beispiele_531`, `beispiele_532_533`, `beispiele_534`, `beispiele_535` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (2) Teile sind Zähler über einem gemeinsamen Nenner. (3) Die Rechtsprechungslesarten gelten, soweit die Rechtssätze mit dem geltenden Wortlaut vereinbar sind (siehe Spannungen).
@@ -66,7 +66,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 ## Nicht modelliert
 
 * § 531: die Abgrenzung der Höchstpersönlichkeit im Einzelnen, Sonderrechtsnachfolgen, das postmortale Persönlichkeitsrecht (RS0116720), Bestattung und Grabbenützungsrecht (RS0009719, RS0009735).
-* § 532: die Wirkungen des absoluten Rechts, die Verjährung (RS0110949), Haftung und Einantwortung (§§ 797 ff, siehe `ABGB.Erbantritt`).
+* § 532: Satz 2 („Diejenige Person, der das Erbrecht gebührt, wird Erbe genannt“) ist eine Begriffsbestimmung ohne eigene Rechtsfolge; das Modell führt den Erben nur dort, wo eine Norm an die Stellung anknüpft (`stellungDurchZuwendung`). Die Wirkungen des absoluten Rechts, die Verjährung (RS0110949), Haftung und Einantwortung (§§ 797 ff, siehe `ABGB.Erbantritt`).
 * § 533: Inhalt und Form von Erbvertrag, Testament und gesetzlicher Erbfolge (siehe `ABGB.Erbvertrag`, `ABGB.TestamentForm`, `ABGB.Erbrecht`), die normverdrängende Konkurrenz von gesetzlichem Erbrecht und Pflichtteil (RS0012205).
 * § 534: die Erbrechtsklage und ihre Folgen (RS0012229 u. a.).
 * § 535: die Rechtsfolgen des Vermächtnisses (siehe `ABGB.TestamentVermaechtnis`), die Auslegung im Einzelfall (RS0012237, RS0012244), die Beweislast (RS0012236), Teilungsanordnung und Vorausvermächtnis.
@@ -200,25 +200,50 @@ def vergeben : List TeilAusTitel → Nat
   | [] => 0
   | t :: ts => t.zaehler + vergeben ts
 
-/-- Der nicht vergebene Rest über dem Nenner (nie negativ). -/
-def restUeberNenner (nenner : Nat) (teile : List TeilAusTitel) : Nat := nenner - vergeben teile
+/-- Der nicht vergebene Rest über dem Nenner. Übersteigen die vergebenen Teile die Verlassenschaft, gibt es keinen Rest (`none`): Was dann gilt, sagt § 534 nicht (siehe §§ 556, 558 in `ABGB.ErbeinsetzungAnteile`). -/
+def restUeberNenner (nenner : Nat) (teile : List TeilAusTitel) : Option Nat :=
+  if vergeben teile ≤ nenner then some (nenner - vergeben teile) else none
+
+/-- § 534: Können die Teile aus den angeführten Erbrechtstiteln nebeneinander bestehen? `ja`, wenn jeder Teil aus einem Erbrechtstitel (§ 533) stammt und die Teile zusammen die Verlassenschaft nicht übersteigen. Stammt ein Teil nicht aus einem der „angeführten Erbrechtstitel“ oder übersteigen die Teile die Verlassenschaft, sagt § 534 nichts (`offen`). -/
+def nebeneinanderMoeglich (nenner : Nat) (teile : List TeilAusTitel) : Wertung :=
+  if teile.all (fun t => istErbrechtstitel t.titel) then
+    (if vergeben teile ≤ nenner then ja else offen)
+  else offen
 
 /-- **Befund (§ 534):** Passen die Teile in die Verlassenschaft, ergeben vergebener Teil und Rest den Nenner. -/
 theorem vergeben_plus_rest (n : Nat) (ts : List TeilAusTitel) (h : vergeben ts ≤ n) :
-    vergeben ts + restUeberNenner n ts = n := by
-  unfold restUeberNenner; omega
+    ∃ r, restUeberNenner n ts = some r ∧ vergeben ts + r = n := by
+  refine ⟨n - vergeben ts, ?_, by omega⟩
+  unfold restUeberNenner
+  simp [h]
 
-/-- **Befund (§ 534):** Die Summe der vergebenen Teile hängt nicht vom Titel ab: Wer aus dem letzten Willen, dem Erbvertrag oder dem Gesetz erbt, zählt gleich. -/
-theorem summe_unabhaengig_vom_titel (a b : Grundlage) (z : Nat) :
-    vergeben [⟨a, z⟩] = vergeben [⟨b, z⟩] := by
-  simp [vergeben]
+/-- **Befund (§ 534, Grenze):** Übersteigen die vergebenen Teile die Verlassenschaft, gibt es keinen Rest. Das Modell kürzt nicht still ab. -/
+theorem ueberschreitung_kein_rest (n : Nat) (ts : List TeilAusTitel) (h : n < vergeben ts) :
+    restUeberNenner n ts = none := by
+  unfold restUeberNenner
+  simp; omega
 
-/-- **Beispiele (§ 534, jeder Ausgang):** Ein Drittel aus dem letzten Willen, ein Drittel aus dem Erbvertrag, ein Drittel aus dem Gesetz ergeben das Ganze; zwei Drittel lassen ein Drittel offen. -/
+/-- **Befund (§ 534):** Teile aus verschiedenen Erbrechtstiteln können nebeneinander bestehen genau dann, wenn alle aus einem Erbrechtstitel stammen und zusammen die Verlassenschaft nicht übersteigen (feststehend). -/
+theorem nebeneinander_gdw (n : Nat) (ts : List TeilAusTitel) :
+    nebeneinanderMoeglich n ts = ja ↔ (ts.all (fun t => istErbrechtstitel t.titel) = true ∧ vergeben ts ≤ n) := by
+  unfold nebeneinanderMoeglich
+  by_cases h1 : ts.all (fun t => istErbrechtstitel t.titel) = true <;> by_cases h2 : vergeben ts ≤ n <;> simp [h1, h2]
+
+/-- **Befund (§ 534, Gegenprobe):** Stammt ein Teil nicht aus einem Erbrechtstitel (etwa aus einem Übernahmsrecht), trifft § 534 keine Aussage. -/
+theorem kein_titel_keine_aussage (n : Nat) (t : TeilAusTitel) (ts : List TeilAusTitel) (h : istErbrechtstitel t.titel = false) :
+    nebeneinanderMoeglich n (t :: ts) = offen := by
+  unfold nebeneinanderMoeglich
+  simp [List.all_cons, h]
+
+/-- **Beispiele (§ 534, jeder Ausgang):** Ein Drittel aus dem letzten Willen, ein Drittel aus dem Erbvertrag, ein Drittel aus dem Gesetz ergeben das Ganze; zwei Drittel lassen ein Drittel offen; vier Drittel über der Verlassenschaft lassen keinen Rest und § 534 sagt dazu nichts; ein Übernahmsrecht ist kein Titel. -/
 theorem beispiele_534 :
     vergeben [⟨.letzterWille, 1⟩, ⟨.erbvertrag, 1⟩, ⟨.gesetz, 1⟩] = 3 ∧
-    restUeberNenner 3 [⟨.letzterWille, 1⟩, ⟨.erbvertrag, 1⟩, ⟨.gesetz, 1⟩] = 0 ∧
-    restUeberNenner 3 [⟨.letzterWille, 1⟩, ⟨.erbvertrag, 1⟩] = 1 ∧
-    restUeberNenner 3 [⟨.letzterWille, 4⟩] = 0 := by
+    restUeberNenner 3 [⟨.letzterWille, 1⟩, ⟨.erbvertrag, 1⟩, ⟨.gesetz, 1⟩] = some 0 ∧
+    restUeberNenner 3 [⟨.letzterWille, 1⟩, ⟨.erbvertrag, 1⟩] = some 1 ∧
+    restUeberNenner 3 [⟨.letzterWille, 4⟩] = none ∧
+    nebeneinanderMoeglich 3 [⟨.letzterWille, 1⟩, ⟨.erbvertrag, 1⟩, ⟨.gesetz, 1⟩] = ja ∧
+    nebeneinanderMoeglich 3 [⟨.letzterWille, 4⟩] = offen ∧
+    nebeneinanderMoeglich 3 [⟨.letzterWille, 1⟩, ⟨.uebernahmsrecht, 1⟩] = offen := by
   decide
 
 /-! ## § 535: Erbschaft und Vermächtnis -/
@@ -268,11 +293,44 @@ theorem lesarten_535_weichen_ab (z : Zuwendung) (w : Wertung) :
     istErbeinsetzung .wortlaut z w ≠ istErbeinsetzung .rechtsprechung z w ↔ (z ≠ .erbteil ∧ w ≠ nein) := by
   cases z <;> cases w <;> decide
 
+/-- Wozu die Zuwendung die bedachte Person macht (§ 535 Satz 2 und § 532 Satz 2). -/
+inductive Stellung where
+  /-- Die Person ist Erbe. -/
+  | erbe
+  /-- Die Person ist Vermächtnisnehmer, nicht Erbe. -/
+  | vermaechtnisnehmer
+  deriving DecidableEq, Repr
+
+/-- § 535 Satz 2: Die Person, der ein Vermächtnis hinterlassen wurde, „ist nicht Erbe, sondern Vermächtnisnehmer“. Wozu macht die Zuwendung die Person? Eine Erbeinsetzung macht sie zum Erben, ein Vermächtnis zum Vermächtnisnehmer; ist offen, ob es eine Erbeinsetzung ist, kennt das Modell die Stellung nicht (`none`). -/
+def stellungDurchZuwendung (l : Lesart535) (z : Zuwendung) (nachlassUeberwiegendZugewendet : Wertung) : Option Stellung :=
+  match istErbeinsetzung l z nachlassUeberwiegendZugewendet with
+  | ja => some .erbe
+  | nein => some .vermaechtnisnehmer
+  | offen => none
+
+/-- **Befund (§ 535 Satz 2):** Wer ein Vermächtnis erhält, ist Vermächtnisnehmer und nicht Erbe: Die Stellung ist genau dann Vermächtnisnehmer, wenn die Zuwendung feststehend keine Erbeinsetzung ist. -/
+theorem vermaechtnisnehmer_gdw (l : Lesart535) (z : Zuwendung) (w : Wertung) :
+    stellungDurchZuwendung l z w = some .vermaechtnisnehmer ↔ istErbeinsetzung l z w = nein := by
+  unfold stellungDurchZuwendung
+  cases h : istErbeinsetzung l z w <;> simp
+
+/-- **Befund (§ 535 Satz 2, Wortlaut):** Nach dem Wortlaut ist, wem eine bestimmte Sache, Sachen einer Gattung, ein Betrag oder ein Recht zugedacht ist, Vermächtnisnehmer, nicht Erbe. Der Erbteil macht zum Erben. -/
+theorem sachzuwendung_vermaechtnisnehmer (z : Zuwendung) (h : z ≠ .erbteil) (w : Wertung) :
+    stellungDurchZuwendung .wortlaut z w = some .vermaechtnisnehmer ∧ stellungDurchZuwendung .wortlaut .erbteil w = some .erbe := by
+  cases z <;> simp_all [stellungDurchZuwendung, istErbeinsetzung]
+
+/-- **Befund (§ 535 Satz 2, Grenze):** Ist nach der Rechtsprechung offen, ob eine Sachzuwendung eine Erbeinsetzung ist, kennt das Modell die Stellung nicht. -/
+theorem offene_wertung_keine_stellung (z : Zuwendung) (h : z ≠ .erbteil) :
+    stellungDurchZuwendung .rechtsprechung z offen = none := by
+  cases z <;> simp_all [stellungDurchZuwendung, istErbeinsetzung]
+
 /-- **Beispiele (§ 535, jeder Ausgang):** Ein Erbteil `ja`; eine Sache nach dem Wortlaut `nein`; nach der Rechtsprechung `ja`, wenn der Nachlass nur daraus besteht, `nein`, wenn nicht, `offen`, wenn unklar. -/
 theorem beispiele_535 :
     istErbeinsetzung .wortlaut .erbteil nein = ja ∧ istErbeinsetzung .wortlaut .bestimmteSache ja = nein ∧
     istErbeinsetzung .rechtsprechung .bestimmteSache ja = ja ∧ istErbeinsetzung .rechtsprechung .betrag nein = nein ∧
-    istErbeinsetzung .rechtsprechung .recht offen = offen ∧ istErbeinsetzung .rechtsprechung .sachenEinerGattung ja = ja := by
+    istErbeinsetzung .rechtsprechung .recht offen = offen ∧ istErbeinsetzung .rechtsprechung .sachenEinerGattung ja = ja ∧
+    stellungDurchZuwendung .wortlaut .betrag ja = some .vermaechtnisnehmer ∧ stellungDurchZuwendung .wortlaut .erbteil nein = some .erbe ∧
+    stellungDurchZuwendung .rechtsprechung .recht offen = none := by
   decide
 
 end AustrianLawLean.ABGB.ErbrechtBegriffeTitel

@@ -43,7 +43,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 556 sagt „im Zweifel“; die Ermittlung, ob der Erblasser über die gesamte Verlassenschaft verfügen wollte, nimmt das Modell als Eingabe (`gesamt`).
 * § 556 sagt „sich verrechnet“; wenn die bestimmten Teile die Verlassenschaft übersteigen (ohne unbestimmte Erben), sagt der Wortlaut nicht, wie gekürzt wird, und die gelesenen Rechtssätze äußern sich nur zum Fall zu geringer Quoten. Das Modell gibt dann kein Ergebnis.
 * § 558 sagt „verhältnismäßig so viel abgezogen“; wie die Verhältnisse gerundet werden, sagt der Wortlaut nicht. Das Modell rechnet in ganzen Zählern über einem gemeinsamen Nenner und ändert den Nenner, statt zu runden.
-* § 559 sagt „im Zweifel“ und „vermutet“; die Gruppeneinordnung nimmt das Modell als Eingabe.
+* § 559 sagt „im Zweifel“ und „vermutet“; die Gruppeneinordnung nimmt das Modell als Eingabe. Ob die Vermutung widerlegt ist (der Verstorbene hat anderes gewollt), nimmt es ebenfalls als Eingabe; ist sie widerlegt, nennt es keine Zahl.
 
 ## Befunde
 
@@ -53,7 +53,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 557: Neben bestimmten Teilen erhalten die unbestimmt Eingesetzten den Rest zu gleichen Teilen; das gesetzliche Erbrecht ist dann ausgeschlossen (`unbestimmte_erhalten_rest`, `mit_unbestimmten_kein_gesetzlicher_rest`).**
 * **§ 558: Bleibt nichts übrig, erhält jeder unbestimmt Eingesetzte so viel wie der am geringsten bedachte Erbe, und die bestimmten Teile verringern sich im gleichen Verhältnis; Grenze zwischen § 557 und § 558 ist, dass die bestimmten Teile genau die Verlassenschaft erreichen (`unbestimmter_gleich_geringster`, `unbestimmter_hoechstens_jeder`, `bestimmte_sinken`, `beispiele_557_558`).**
 * **Summe: In jedem Fall mit Ergebnis ergeben die Zähler zusammen genau den Nenner (`summe_gleich_nenner`).**
-* **§ 559: Eine Gruppe nach dem Gesetz als eine Person angesehener Personen zählt einmal, bestimmbare Personen einzeln, eine unbestimmbare Mehrheit einmal (`kopfzahl_eine_person`, `kopfzahl_bestimmbar`, `kopfzahl_mehrheit`).**
+* **§ 559: Eine Gruppe nach dem Gesetz als eine Person angesehener Personen zählt einmal, bestimmbare Personen einzeln, eine unbestimmbare Mehrheit einmal im Zweifel beziehungsweise nach der Vermutung; ist sie widerlegt, kennt das Modell die Zahl nicht (`kopfzahl_eine_person`, `kopfzahl_bestimmbar`, `kopfzahl_mehrheit`, `widerlegte_vermutung_keine_zahl`, `personen_bekannt_gdw`).**
 * **Nicht-Leerheit:** `beispiele_554_556`, `beispiele_557_558`, `beispiele_559` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Alle Erbteile haben einen gemeinsamen Nenner `d` (positiv); die bestimmten Erbteile sind positive Zähler über `d`. (2) Die Aufteilung wird als Zähler über einem Nenner ausgegeben, der vom Eingabenenner abweichen kann; es wird nicht gerundet. (3) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (4) Das Ergebnis `none` heißt, dass das Modell den Fall nicht entscheidet (keine Erben oder Teile über der Verlassenschaft ohne unbestimmte Erben, oder in der Lesart des Wortlauts der Rest bei Verfügung über die gesamte Verlassenschaft).
@@ -289,7 +289,7 @@ theorem lesarten_556_weichen_ab (d : Nat) (b : List Nat) (m : Nat) (g : Bool) :
 
 /-! ## § 559: Zählung der Personen -/
 
-/-- Eine Gruppe unbestimmt eingesetzter Personen nach § 559. -/
+/-- Die Art einer Gruppe unbestimmt eingesetzter Personen nach § 559. -/
 inductive Gruppe where
   /-- Personen, die nach der gesetzlichen Erbfolge als eine Person anzusehen sind (Satz 1). -/
   | alsEinePerson (anzahl : Nat)
@@ -299,23 +299,53 @@ inductive Gruppe where
   | unbestimmbareMehrheit (anzahl : Nat)
   deriving DecidableEq, Repr
 
-/-- § 559: Als wie viele Personen zählt die Gruppe bei der Verteilung (im Zweifel)? -/
-def kopfzahl : Gruppe → Nat
-  | .alsEinePerson _ => 1
-  | .bestimmbar n => n
-  | .unbestimmbareMehrheit _ => 1
+/-- Eine Einsetzung nach § 559: die Gruppe und die Angabe, ob die Auslegungsregel („im Zweifel“, „wird vermutet“) widerlegt ist, weil der Verstorbene etwas anderes gewollt hat. Keine Voreinstellung. -/
+structure Einsetzung where
+  /-- Die Gruppe. -/
+  gruppe : Gruppe
+  /-- Der Verstorbene hat etwas anderes gewollt: Die Vermutung ist widerlegt. -/
+  vermutungWiderlegt : Bool
+  deriving DecidableEq, Repr
 
-/-- Die Zahl der unbestimmt eingesetzten Personen aller Gruppen zusammen. -/
-def personen (gs : List Gruppe) : Nat := (gs.map kopfzahl).sum
+/-- § 559: Als wie viele Personen zählt die Gruppe bei der Verteilung? Nur „im Zweifel“ und „vermutet“: Ist die Vermutung widerlegt, sagt § 559 nichts (`none`, das Modell kennt die Zahl nicht). Sonst: eine Gruppe, die nach der gesetzlichen Erbfolge als eine Person gilt, einmal; bestimmbare Personen einzeln; eine Mehrheit unbestimmbarer Personen einmal. -/
+def kopfzahl (e : Einsetzung) : Option Nat :=
+  if e.vermutungWiderlegt then none
+  else match e.gruppe with
+    | .alsEinePerson _ => some 1
+    | .bestimmbar n => some n
+    | .unbestimmbareMehrheit _ => some 1
 
-/-- **Befund (§ 559 Satz 1):** Eine Gruppe, die nach der gesetzlichen Erbfolge als eine Person gilt, zählt einmal, wie viele Köpfe sie hat. -/
-theorem kopfzahl_eine_person (n : Nat) : kopfzahl (.alsEinePerson n) = 1 := rfl
+/-- Die Zahl der unbestimmt eingesetzten Personen aller Einsetzungen zusammen; `none`, wenn bei einer die Vermutung widerlegt ist. -/
+def personen : List Einsetzung → Option Nat
+  | [] => some 0
+  | e :: r =>
+      match kopfzahl e, personen r with
+      | some a, some b => some (a + b)
+      | _, _ => none
 
-/-- **Befund (§ 559 Satz 2):** Bestimmbare Personen zählen einzeln. -/
-theorem kopfzahl_bestimmbar (n : Nat) : kopfzahl (.bestimmbar n) = n := rfl
+/-- **Befund (§ 559 Satz 1):** Eine Gruppe, die nach der gesetzlichen Erbfolge als eine Person gilt, zählt im Zweifel einmal, wie viele Köpfe sie hat. -/
+theorem kopfzahl_eine_person (n : Nat) : kopfzahl ⟨.alsEinePerson n, false⟩ = some 1 := rfl
 
-/-- **Befund (§ 559 Satz 3):** Eine Mehrheit unbestimmbarer Personen zählt einmal. -/
-theorem kopfzahl_mehrheit (n : Nat) : kopfzahl (.unbestimmbareMehrheit n) = 1 := rfl
+/-- **Befund (§ 559 Satz 2):** Bestimmbare Personen zählen vermutlich einzeln. -/
+theorem kopfzahl_bestimmbar (n : Nat) : kopfzahl ⟨.bestimmbar n, false⟩ = some n := rfl
+
+/-- **Befund (§ 559 Satz 3):** Eine Mehrheit unbestimmbarer Personen zählt im Zweifel einmal. -/
+theorem kopfzahl_mehrheit (n : Nat) : kopfzahl ⟨.unbestimmbareMehrheit n, false⟩ = some 1 := rfl
+
+/-- **Befund (§ 559, Vermutung):** Ist die Vermutung widerlegt, sagt § 559 zur Zahl nichts; das Modell nennt keine Zahl. -/
+theorem widerlegte_vermutung_keine_zahl (g : Gruppe) : kopfzahl ⟨g, true⟩ = none := by
+  cases g <;> rfl
+
+/-- **Befund (§ 559):** Die Zahl der Personen mehrerer Einsetzungen ist genau dann bekannt, wenn bei keiner die Vermutung widerlegt ist. -/
+theorem personen_bekannt_gdw (es : List Einsetzung) :
+    (personen es).isSome = true ↔ ∀ e ∈ es, e.vermutungWiderlegt = false := by
+  induction es with
+  | nil => simp [personen]
+  | cons e r ih =>
+    obtain ⟨g, w⟩ := e
+    cases w
+    · cases g <;> (simp only [personen, kopfzahl]; cases h : personen r <;> simp_all)
+    · cases g <;> simp [personen, kopfzahl]
 
 /-! ## Beispiele -/
 
@@ -338,12 +368,12 @@ theorem beispiele_557_558 :
     aufteilen .wortlaut 10 [6, 4] 2 false = some ⟨18, [6, 4], 4, 0⟩ := by
   decide
 
-/-- **Beispiele (§ 559, jeder Ausgang):** Die Kinder des einen Bruders (drei) gegenüber dem anderen Bruder zählen zusammen als zwei Personen; mit einer unbestimmbaren Mehrheit dazu drei Personen, die zu gleichen Teilen erben. -/
+/-- **Beispiele (§ 559, jeder Ausgang):** Die Kinder des einen Bruders (drei) gegenüber dem anderen Bruder zählen zusammen als zwei Personen; mit einer unbestimmbaren Mehrheit dazu drei Personen, die zu gleichen Teilen erben (drei Personen, Nenner 3: je ein Drittel); ist bei einer Gruppe die Vermutung widerlegt, kennt das Modell die Zahl nicht. -/
 theorem beispiele_559 :
-    personen [.alsEinePerson 3, .bestimmbar 1] = 2 ∧
-    personen [.alsEinePerson 3, .bestimmbar 1, .unbestimmbareMehrheit 50] = 3 ∧
-    aufteilen .wortlaut 1 [] (personen [.alsEinePerson 3, .bestimmbar 1, .unbestimmbareMehrheit 50]) false =
-      some ⟨3, [], 1, 0⟩ := by
+    personen [⟨.alsEinePerson 3, false⟩, ⟨.bestimmbar 1, false⟩] = some 2 ∧
+    personen [⟨.alsEinePerson 3, false⟩, ⟨.bestimmbar 1, false⟩, ⟨.unbestimmbareMehrheit 50, false⟩] = some 3 ∧
+    personen [⟨.alsEinePerson 3, true⟩, ⟨.bestimmbar 1, false⟩] = none ∧
+    aufteilen .wortlaut 1 [] 3 false = some ⟨3, [], 1, 0⟩ := by
   decide
 
 end AustrianLawLean.ABGB.ErbeinsetzungAnteile

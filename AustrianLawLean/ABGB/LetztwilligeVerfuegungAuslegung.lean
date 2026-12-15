@@ -39,25 +39,24 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 552 sagt „Mit einer letztwilligen Verfügung wird das Schicksal der künftigen Verlassenschaft auf den Todesfall geregelt“; was zur Verlassenschaft gehört, regelt § 531 (siehe `ABGB.ErbrechtBegriffeTitel`).
-* § 552 sagt „jederzeit widerrufen“; die Formen und Wirkungen des Widerrufs regeln die §§ 713 ff (siehe `ABGB.TestamentWiderruf`), das Modell führt nur die Unabhängigkeit vom Zeitpunkt.
+* § 552 sagt „jederzeit widerrufen“; die Formen und Wirkungen des Widerrufs regeln die §§ 713 ff (siehe `ABGB.TestamentWiderruf`), das Modell führt den Widerruf nicht (siehe Nicht modelliert).
 * § 553 sagt „zumindest angedeutet“; wie schwach eine Andeutung sein darf, sagt der Wortlaut nicht, die Rechtsprechung nennt »irgendeinen, wenn auch noch so geringen Anhaltspunkt« (RS0012372). Das Modell nimmt die Andeutung als Wertung (Wertung) und entscheidet das Maß nicht.
-* § 553 sagt „soll so erfolgen“; ob es eine bloße Sollvorschrift ist, die der Ermittlung des wahren Willens nachgeht (RS0012370 sagt „immer“), sagt der Wortlaut nicht. Das Modell nimmt den Vorrang als Auswahl unter mehreren möglichen Auslegungen.
+* § 553 sagt „soll so erfolgen“; ob es eine bloße Sollvorschrift ist, die der Ermittlung des wahren Willens nachgeht (RS0012370 sagt „immer“), sagt der Wortlaut nicht. Das Modell nimmt den Vorrang als Auswahl unter mehreren möglichen Auslegungen. Welche von mehreren Auslegungen, die beides erfüllen, vorgeht, sagt der Wortlaut nicht; das Modell nimmt die erste in der Ordnung des Auslegenden.
 * § 553 sagt „gewöhnliche Bedeutung“ und „besonderen Sinn“; was eine Bedeutung gewöhnlich macht, sagt der Wortlaut nicht.
 
 ## Befunde
 
-* **§ 552 Abs 2: Wird über die Erbfolge verfügt, liegt ein Testament vor; sonst eine sonstige letztwillige Verfügung (`art_gdw`, `testament_gdw_erbfolge`).**
-* **§ 552 Abs 1: Der Widerruf hängt nicht vom Zeitpunkt ab (`widerrufbar_zu_jeder_zeit`).**
+* **§ 552 Abs 2: Wird über die Erbfolge verfügt, liegt ein Testament vor; sonst eine sonstige letztwillige Verfügung (`testament_gdw_erbfolge`).**
 * **§ 553 Satz 1: Eine Bedeutung wird nach dem Maßstab gewöhnlich, außer ein besonderer Sinn ist verbunden (`bedeutungsmassstab_gdw`).**
 * **§ 553 Satz 2: Der wahre Wille ist nur maßgeblich, wenn er im Wortlaut zumindest angedeutet ist; ohne Andeutung nie, auch bei noch so deutlich erwiesenem Willen (`wille_wirkt_gdw`, `ohne_andeutung_nie`).**
-* **§ 553 Satz 3: Unter mehreren möglichen Auslegungen wird die erste gewählt, die zur Wirksamkeit führt; gibt es eine, ist das Ergebnis eine solche (`bevorzugte_auslegung_wirksam`, `keine_wirksame_keine_wahl`).**
+* **§ 553 Satz 3: Eine Auslegung erfüllt den Satz, wenn sie den angestrebten Erfolg herbeiführt und die Verfügung zumindest teilweise aufrecht lässt; unter mehreren solchen wird (nach der vom Auslegenden vorgegebenen Ordnung, die der Wortlaut nicht kennt) die erste gewählt; gibt es keine, wird keine gewählt (`erfuellt_gdw`, `bevorzugte_auslegung_wirksam`, `keine_wirksame_keine_wahl`).**
 * **Nicht-Leerheit:** `beispiele_552`, `beispiele_553` erreichen jeden Ausgang.
 
-**Annahmen:** (1) Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (2) Die Auslegungen eines Textes werden als geordnete Liste möglicher Lesarten mit der Angabe geführt, ob die Lesart zur Wirksamkeit der Verfügung führt; die Ordnung gibt der Auslegende vor. (3) Die Lesart der Rechtsprechung zum nicht bedachten Fall ist auf die geltende Fassung nicht geprüft.
+**Annahmen:** (1) Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (2) Die Auslegungen eines Textes werden als geordnete Liste möglicher Lesarten mit den Angaben geführt, ob die Lesart den angestrebten Erfolg herbeiführt und ob sie die Verfügung zumindest teilweise aufrecht lässt; die Ordnung gibt der Auslegende vor („die erste“ ist eine Zutat des Modells, nicht des Gesetzes). (3) Die Lesart der Rechtsprechung zum nicht bedachten Fall ist auf die geltende Fassung nicht geprüft.
 
 ## Nicht modelliert
 
-* § 552: die Testierfreiheit und die Unverbindlichkeit von Zusagen (RS0012364), Widerruf im Einzelnen (siehe `ABGB.TestamentWiderruf`), Form (siehe `ABGB.TestamentForm`).
+* § 552 Abs 1 Satz 2 („kann jederzeit widerrufen werden“): keine Rechenregel, denn „jederzeit“ nimmt dem Widerruf jede Abhängigkeit von einem Zeitpunkt; eine Funktion ohne Eingabe wäre nur eine Konstante. Die Voraussetzungen und Formen des Widerrufs stehen in `ABGB.TestamentWiderruf`. Ebenso Satz 1 von Abs 1 (Begriffsbestimmung der letztwilligen Verfügung). Die Testierfreiheit und die Unverbindlichkeit von Zusagen (RS0012364), Widerruf im Einzelnen (siehe `ABGB.TestamentWiderruf`), Form (siehe `ABGB.TestamentForm`).
 * § 553: die Verweise auf die §§ 681 bis 683, Rechts- und Tatfrage der Auslegung (RS0043463), Beweismittel der Auslegung (RS0012340, RS0012598), die Abgrenzung Erbeinsetzung und Vermächtnis (siehe `ABGB.ErbrechtBegriffeTitel`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -85,20 +84,9 @@ def art (verfuegtUeberErbfolge : Bool) : Verfuegungsart :=
 theorem testament_gdw_erbfolge (b : Bool) : art b = .testament ↔ b = true := by
   cases b <;> simp [art]
 
-/-- **Befund (§ 552 Abs 2):** Die Art ist durch die Eingabe vollständig bestimmt: Testament oder sonstige, nie beides. -/
-theorem art_gdw (b : Bool) : art b = .sonstige ↔ b = false := by
-  cases b <;> simp [art]
-
-/-- § 552 Abs 1 Satz 2: Kann die Verfügung am Tag `tag` widerrufen werden? Das Gesetz sagt „jederzeit“; der Tag geht nicht ein. -/
-def widerrufbar (_tag : Nat) : Bool := true
-
-/-- **Befund (§ 552 Abs 1, Grenze beidseitig):** Der Widerruf ist am ersten wie am letzten Tag und überhaupt zu jedem Zeitpunkt möglich. -/
-theorem widerrufbar_zu_jeder_zeit (t : Nat) : widerrufbar t = true ∧ widerrufbar 0 = widerrufbar t := by
-  simp [widerrufbar]
-
 /-- **Beispiele (§ 552, jeder Ausgang):** Verfügung über die Erbfolge ist ein Testament, sonst eine sonstige. -/
 theorem beispiele_552 :
-    art true = .testament ∧ art false = .sonstige ∧ widerrufbar 12345 = true := by
+    art true = .testament ∧ art false = .sonstige := by
   decide
 
 /-! ## § 553: Auslegung -/
@@ -130,8 +118,10 @@ theorem wille_wirkt_gdw (w a : Wertung) : willeWirkt w a = ja ↔ (w = ja ∧ a 
 theorem ohne_andeutung_nie (w : Wertung) : willeWirkt w nein = nein := by
   cases w <;> decide
 
-/-- **Befund (§ 553 Satz 2, Grenze beidseitig):** Mit der schwächsten feststehenden Andeutung wirkt ein feststehender Wille. -/
-theorem schwache_andeutung_genuegt : willeWirkt ja ja = ja := by decide
+/-- **Befund (§ 553 Satz 2, Grenze beidseitig):** Mit der schwächsten feststehenden Andeutung wirkt ein feststehender Wille; ist die Andeutung oder der Wille nicht feststehend, bleibt es offen, fehlt eines von beiden, wirkt der Wille nicht. -/
+theorem schwache_andeutung_genuegt :
+    willeWirkt ja ja = ja ∧ willeWirkt ja offen = offen ∧ willeWirkt offen ja = offen ∧ willeWirkt nein ja = nein := by
+  decide
 
 /-- Lesarten zum nicht bedachten Fall (siehe Spannungen). -/
 inductive Lesart553 where
@@ -154,33 +144,44 @@ theorem lesarten_553_weichen_ab (b : Bool) :
     hypothetischerWille .wortlaut b ≠ hypothetischerWille .rechtsprechung b ↔ b = true := by
   cases b <;> decide
 
-/-- Eine mögliche Auslegung: eine Bezeichnung und die Angabe, ob sie die Verfügung wirksam bleiben lässt. -/
+/-- Eine mögliche Auslegung: eine Nummer und die zwei Merkmale des § 553 Satz 3. Beide Angaben stehen für die Beurteilung des Auslegenden (Eingabe, als feststehend genommen). -/
 structure Auslegung where
   /-- Eine Nummer zur Unterscheidung der Auslegungen. -/
   nr : Nat
-  /-- Die Auslegung führt zum angestrebten Erfolg und lässt die Verfügung zumindest teilweise aufrecht. -/
-  wirksam : Bool
+  /-- Die Auslegung führt dazu, dass der vom Verstorbenen angestrebte Erfolg eintritt. -/
+  fuehrtZumAngestrebtenErfolg : Bool
+  /-- Die Auslegung lässt die letztwillige Verfügung als solche zumindest teilweise aufrecht bleiben. -/
+  erhaeltVerfuegungTeilweise : Bool
   deriving DecidableEq, Repr
 
-/-- § 553 Satz 3: Unter den möglichen Auslegungen wird die erste gewählt, die die Verfügung wirksam lässt. -/
-def bevorzugteAuslegung (kandidaten : List Auslegung) : Option Auslegung :=
-  kandidaten.find? (·.wirksam)
+/-- § 553 Satz 3: Beide Merkmale der Auslegung treffen zu („dass der vom Verstorbenen angestrebte Erfolg eintritt und dass die letztwillige Verfügung als solche zumindest teilweise aufrecht bleiben kann“). -/
+def Auslegung.erfuelltSatz3 (a : Auslegung) : Bool := a.fuehrtZumAngestrebtenErfolg && a.erhaeltVerfuegungTeilweise
 
-/-- **Befund (§ 553 Satz 3):** Gibt es eine wirksame Auslegung, ist die gewählte wirksam und eine der Kandidaten. -/
-theorem bevorzugte_auslegung_wirksam (ks : List Auslegung) (h : ∃ a ∈ ks, a.wirksam = true) :
-    ∃ a, bevorzugteAuslegung ks = some a ∧ a.wirksam = true ∧ a ∈ ks := by
+/-- **Befund (§ 553 Satz 3):** Eine Auslegung erfüllt den Satz genau dann, wenn sie den angestrebten Erfolg herbeiführt und die Verfügung zumindest teilweise aufrecht lässt; eines allein genügt nicht. -/
+theorem erfuellt_gdw (a : Auslegung) :
+    a.erfuelltSatz3 = true ↔ (a.fuehrtZumAngestrebtenErfolg = true ∧ a.erhaeltVerfuegungTeilweise = true) := by
+  unfold Auslegung.erfuelltSatz3
+  simp
+
+/-- § 553 Satz 3: Unter den möglichen Auslegungen wird die erste (in der vom Auslegenden vorgegebenen Ordnung; der Wortlaut sagt nichts über eine Reihenfolge) gewählt, die den Satz 3 erfüllt. -/
+def bevorzugteAuslegung (kandidaten : List Auslegung) : Option Auslegung :=
+  kandidaten.find? (·.erfuelltSatz3)
+
+/-- **Befund (§ 553 Satz 3):** Gibt es eine Auslegung, die den Satz erfüllt, ist die gewählte eine solche und eine der Kandidaten. -/
+theorem bevorzugte_auslegung_wirksam (ks : List Auslegung) (h : ∃ a ∈ ks, a.erfuelltSatz3 = true) :
+    ∃ a, bevorzugteAuslegung ks = some a ∧ a.erfuelltSatz3 = true ∧ a ∈ ks := by
   unfold bevorzugteAuslegung
-  have hs : (ks.find? (·.wirksam)).isSome := by
+  have hs : (ks.find? (·.erfuelltSatz3)).isSome := by
     rw [List.find?_isSome]
     exact h
-  cases hf : ks.find? (·.wirksam) with
+  cases hf : ks.find? (·.erfuelltSatz3) with
   | none => rw [hf] at hs; simp at hs
   | some a =>
     refine ⟨a, rfl, ?_, List.mem_of_find?_eq_some hf⟩
     exact List.find?_some hf
 
-/-- **Befund (§ 553 Satz 3, Grenze):** Ist keine Auslegung wirksam, wird keine gewählt. -/
-theorem keine_wirksame_keine_wahl (ks : List Auslegung) (h : ∀ a ∈ ks, a.wirksam = false) :
+/-- **Befund (§ 553 Satz 3, Grenze):** Erfüllt keine Auslegung den Satz, wird keine gewählt. -/
+theorem keine_wirksame_keine_wahl (ks : List Auslegung) (h : ∀ a ∈ ks, a.erfuelltSatz3 = false) :
     bevorzugteAuslegung ks = none := by
   unfold bevorzugteAuslegung
   rw [List.find?_eq_none]
@@ -192,8 +193,9 @@ theorem beispiele_553 :
     willeWirkt ja nein = nein ∧ willeWirkt ja ja = ja ∧ willeWirkt ja offen = offen ∧
     hypothetischerWille .wortlaut true = offen ∧ hypothetischerWille .rechtsprechung true = ja ∧
     hypothetischerWille .rechtsprechung false = nein ∧
-    bevorzugteAuslegung [⟨1, false⟩, ⟨2, true⟩, ⟨3, true⟩] = some ⟨2, true⟩ ∧
-    bevorzugteAuslegung [⟨1, false⟩] = none ∧ bedeutungsmassstab true = .besondererSinn ∧
+    bevorzugteAuslegung [⟨1, true, false⟩, ⟨2, true, true⟩, ⟨3, true, true⟩] = some ⟨2, true, true⟩ ∧
+    bevorzugteAuslegung [⟨1, true, false⟩, ⟨2, false, true⟩] = none ∧ bevorzugteAuslegung [] = none ∧
+    bedeutungsmassstab true = .besondererSinn ∧
     bedeutungsmassstab false = .gewoehnlich := by
   decide
 
