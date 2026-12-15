@@ -1,0 +1,551 @@
+{
+ "paket": "StGB-7",
+ "basis": "bcad0ff704f0",
+ "normen": [
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "232",
+   "dokumentnummer": "NOR40050401",
+   "hash": "sha256:4b7dd619c33cd1c140375123630678b7d3bef6fca8c2ccc96f4c82f6b5160fda",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "233",
+   "dokumentnummer": "NOR40173712",
+   "hash": "sha256:dc05116089cf13d1780b84e83131e431037997b0f7b0870cf0b092b51d3d84e3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "234",
+   "dokumentnummer": "NOR40173713",
+   "hash": "sha256:5825dd26a84258446d01189557fa465a72ece0f59fed717ce8a680b19f088479",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "235",
+   "dokumentnummer": "NOR40173714",
+   "hash": "sha256:1143525575e9cd7b865929120b2a4094ac292d78a451aa6dd402a6d7a8a07b89",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "236",
+   "dokumentnummer": "NOR40173715",
+   "hash": "sha256:a95de7738c924493dbf3340e0270566337b5a720df8ded881019ab5474707a93",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "237",
+   "dokumentnummer": "NOR40017135",
+   "hash": "sha256:eda349c433fbae8de4e5512f8f50f4439110985d982536475f64aaf69a452c28",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "238",
+   "dokumentnummer": "NOR12029787",
+   "hash": "sha256:48fa26f6f2b4b8193c3ddb2be6b56ad1fadc73895c22844e5b6de456b3c4863f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wertzeichenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "239",
+   "dokumentnummer": "NOR40017136",
+   "hash": "sha256:eb2fac63ce486478b6dd96ed3e803dc800654e47e3e6b2e76541ba989e407891",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wertzeichenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "240",
+   "dokumentnummer": "NOR12029789",
+   "hash": "sha256:ba73dd9c0fe8c5af4c1cea3db9f8762b29f3c816c71e4fd9c8b9d120a176ff74",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wertzeichenfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241",
+   "dokumentnummer": "NOR40017137",
+   "hash": "sha256:9e4ec3e2629fb15de113cac1b4acda099651a0172aff48921ab9039537cb7d8f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Geldfaelschung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241a",
+   "dokumentnummer": "NOR40050403",
+   "hash": "sha256:d687261a10864353e4c66ac06754428c612f574f9e1967b369d6c615f473d6e6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241b",
+   "dokumentnummer": "NOR40239801",
+   "hash": "sha256:c68a6dbf7b07cb27a34517e4157f826e42f12086308aea3706ddaa2e674cb0f7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241c",
+   "dokumentnummer": "NOR40239802",
+   "hash": "sha256:3813e588e78d69f660d7eda3072d0de516c467a6ee845be27cb78c856672b5c5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241d",
+   "dokumentnummer": "NOR40050406",
+   "hash": "sha256:8c4da0932acc4f1d33f4339f809c81a32b7aac0f2e1d68b8ff2739779c761b41",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241e",
+   "dokumentnummer": "NOR40173718",
+   "hash": "sha256:3e3b32abe50dfeef54b04273c7e6b33422df57a1dd74d9e6597c333ca76018b6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241f",
+   "dokumentnummer": "NOR40239803",
+   "hash": "sha256:d3d5faa601888495ac17b4a2e3c2684f834396daa817b8f06dad991d56167ce1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241g",
+   "dokumentnummer": "NOR40050409",
+   "hash": "sha256:aa70ce524aac4570393f636baacbcbdd46988cdc457f12a1b6cb7b7a535b07eb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "241h",
+   "dokumentnummer": "NOR40239804",
+   "hash": "sha256:9b641907ac60cbed3342ecfc6fe82f7d9ec0c9fc39cbf1a9f0bc900e05ad5bc6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UnbareZahlungsmittel.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "242",
+   "dokumentnummer": "NOR12029791",
+   "hash": "sha256:bc4a31dd51d6c9dcb7b8b260cff2462ab19d1c0943074315e48e92e379fa70b5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hochverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "243",
+   "dokumentnummer": "NOR12029792",
+   "hash": "sha256:6b4177c568096586bcd2e6617264fb8b2619f45201cdb0dc2784f3dfce910e97",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hochverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "244",
+   "dokumentnummer": "NOR12029793",
+   "hash": "sha256:294c710f38a263903f5c6803ee5e96916961eff30f60796d3a5c1786624e752a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hochverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "245",
+   "dokumentnummer": "NOR12029794",
+   "hash": "sha256:a068715ecef43e181b28d16ba8bbdf57f0e1bce468c216f396f619c0ff3121ca",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hochverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "246",
+   "dokumentnummer": "NOR40173720",
+   "hash": "sha256:8d820d952e73d5c3f42b7a1576a441cc654865db14aab268374fc9a4d6c78662",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "247",
+   "dokumentnummer": "NOR12029796",
+   "hash": "sha256:c374db642aa136ada29746f7ff5678153fd6968d62be109a46434a801feae442",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "247a",
+   "dokumentnummer": "NOR40194055",
+   "hash": "sha256:6e0fa392fd394b4710d43bb54650b4aa5dc392b3a9b90689072707dd2976e33b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "247b",
+   "dokumentnummer": "NOR40235985",
+   "hash": "sha256:34d33b8ea60553c549b120cbba485da9ab9f026daa543e122d3398c509d0dd0b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "248",
+   "dokumentnummer": "NOR40173721",
+   "hash": "sha256:c8cc152242d3f29c228afc5d61e01a4da2db69bba06787566fe72e37b7a8f491",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "249",
+   "dokumentnummer": "NOR12029798",
+   "hash": "sha256:e5b869bd22edbb1c98fb43f6313fed1899f3148a097a7893db408b3c255ed3e8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/AngriffeStaatsorgane.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "250",
+   "dokumentnummer": "NOR12029799",
+   "hash": "sha256:48deea811c2cec204e61f5d8b395f60883c7a742b2a7d4ea5bd9d4f2f858d9e0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/AngriffeStaatsorgane.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "251",
+   "dokumentnummer": "NOR40093658",
+   "hash": "sha256:b06ad2385a9b737358511739e209799431e9ec2cb9e9ff232b26e1a1ce7a6208",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/AngriffeStaatsorgane.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "252",
+   "dokumentnummer": "NOR12029801",
+   "hash": "sha256:9d6553655005dae15537b6a662c8dcab00f1158a76509146b96e791534545977",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Staatsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "253",
+   "dokumentnummer": "NOR12029802",
+   "hash": "sha256:dc6e32a7b2d05badcc2802d7cf7e7d45964dc7c291efe3808501a0079a7d00a9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Staatsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "254",
+   "dokumentnummer": "NOR12029803",
+   "hash": "sha256:1c266fed65ff8532f6034061463a6ef3fd665dfc0128485b5e46daf92c4478ef",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Staatsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "255",
+   "dokumentnummer": "NOR12029804",
+   "hash": "sha256:ac9f05c81773632e4f0589b7909abf153a2045777c40216128027d16023365cd",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Staatsgeheimnisse.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "256",
+   "dokumentnummer": "NOR40236062",
+   "hash": "sha256:6d652a266c5050cedaed99cf101f01b8194e64cee0a5a8c1a7ebcf9e66682c12",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Landesverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "257",
+   "dokumentnummer": "NOR12029806",
+   "hash": "sha256:56419c69c76c83d8e1adcce734759e387c3976f5907ef5929511e50b81a7bc61",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Landesverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "258",
+   "dokumentnummer": "NOR12029807",
+   "hash": "sha256:a3e877243de12fb26229918dedfeac1ebe4306ece2bfa837ac4f0c1e39d79f30",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Landesverrat.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "259",
+   "dokumentnummer": "NOR12029808",
+   "hash": "sha256:87f7e3d08de7a361e5486b6cfe2d44e82b1e2537e64773fc23f2fb6ea6ca9c06",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Bundesheer.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "260",
+   "dokumentnummer": "NOR12029809",
+   "hash": "sha256:a624843e8e00d5b82f610ac653f0cec7e7bc9e116c20e463ced7c43f3702ea9c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Bundesheer.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "261",
+   "dokumentnummer": "NOR40254283",
+   "hash": "sha256:b013e404f8d4eee35a20650a42daa4644a2f2ba7ac07a077999ffcaa7cd72727",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/WahlenGeltungsbereich.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/StGB/Geldfaelschung.lean",
+  "AustrianLawLean/StGB/Wertzeichenfaelschung.lean",
+  "AustrianLawLean/StGB/UnbareZahlungsmittel.lean",
+  "AustrianLawLean/StGB/Hochverrat.lean",
+  "AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean",
+  "AustrianLawLean/StGB/AngriffeStaatsorgane.lean",
+  "AustrianLawLean/StGB/Staatsgeheimnisse.lean",
+  "AustrianLawLean/StGB/Landesverrat.lean",
+  "AustrianLawLean/StGB/Bundesheer.lean",
+  "AustrianLawLean/StGB/WahlenGeltungsbereich.lean"
+ ],
+ "readme": [
+  "| [`StGB/Geldfaelschung.lean`](AustrianLawLean/StGB/Geldfaelschung.lean) | §§ 232 bis 237, 241 StGB (Geldfälschung und Verwandtes), OGH RS0132567 u. a. | `p232_beispiele`, `z1_z2_gleicher_rahmen`, `ohne_vorsatz_kein_tatbestand` |",
+  "| [`StGB/Wertzeichenfaelschung.lean`](AustrianLawLean/StGB/Wertzeichenfaelschung.lean) | §§ 238 bis 240 StGB (Wertzeichen, Tätige Reue) | `beurteile238`, `beurteile239`, `aufhebung` |",
+  "| [`StGB/UnbareZahlungsmittel.lean`](AustrianLawLean/StGB/UnbareZahlungsmittel.lean) | §§ 241a bis 241h StGB (unbare Zahlungsmittel, Tätige Reue) | `beurteile`, `aufhebung` |",
+  "| [`StGB/Hochverrat.lean`](AustrianLawLean/StGB/Hochverrat.lean) | §§ 242 bis 245 StGB (Hochverrat, Tätige Reue) | `beurteile242`, `beurteile244`, `aufhebung243`, `aufhebung245` |",
+  "| [`StGB/StaatsfeindlicheVerbindungen.lean`](AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean) | §§ 246 bis 248 StGB (staatsfeindliche Verbindungen und Bewegung) | `beurteile246`, `beurteileBewegung`, `beurteile248` |",
+  "| [`StGB/AngriffeStaatsorgane.lean`](AustrianLawLean/StGB/AngriffeStaatsorgane.lean) | §§ 249 bis 251 StGB (Angriffe auf Staatsorgane), OGH RS0121897 u. a. | `beurteile` |",
+  "| [`StGB/Staatsgeheimnisse.lean`](AustrianLawLean/StGB/Staatsgeheimnisse.lean) | §§ 252 bis 255 StGB (Verrat, Preisgabe, Ausspähung, Begriff), OGH RS0095681, RS0095682 | `p252_beispiele`, `nachteilsabsicht_bei_verfassungsgefaehrdend`, `irrtum_ohne_wirkung` |",
+  "| [`StGB/Landesverrat.lean`](AustrianLawLean/StGB/Landesverrat.lean) | §§ 256 bis 258 StGB (Nachrichtendienst, Feinddienst, Beweismittelfälschung), OGH RS0095683, RS0094378 | `p256_beispiele`, `p257_beispiele`, `p258_beispiele`, `verrat_nicht_noetig` |",
+  "| [`StGB/Bundesheer.lean`](AustrianLawLean/StGB/Bundesheer.lean) | §§ 259, 260 StGB (Beitrag zu militärischen Taten, Wehrmittelsabotage) | `p259_beispiele`, `p260_beispiele`, `subsidiaer_beispiele` |",
+  "| [`StGB/WahlenGeltungsbereich.lean`](AustrianLawLean/StGB/WahlenGeltungsbereich.lean) | § 261 StGB (Anwendungsbereich Wahlen und Volksabstimmungen), OGH RS0095685, RS0095686 | `abs1_beispiele`, `abs2_gleichgestellt`, `bg_beispiele` |"
+ ]
+}

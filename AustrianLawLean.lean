@@ -1923,3 +1923,13 @@ import AustrianLawLean.ABGB.TeilungDienstbarkeitUrkunden
 import AustrianLawLean.ABGB.GrenzverfahrenGrenzzeichen
 import AustrianLawLean.ABGB.ScheidewandGrenzeinrichtung
 import AustrianLawLean.ABGB.NovellenartikelUebergang
+import AustrianLawLean.StGB.Geldfaelschung
+import AustrianLawLean.StGB.Wertzeichenfaelschung
+import AustrianLawLean.StGB.UnbareZahlungsmittel
+import AustrianLawLean.StGB.Hochverrat
+import AustrianLawLean.StGB.StaatsfeindlicheVerbindungen
+import AustrianLawLean.StGB.AngriffeStaatsorgane
+import AustrianLawLean.StGB.Staatsgeheimnisse
+import AustrianLawLean.StGB.Landesverrat
+import AustrianLawLean.StGB.Bundesheer
+import AustrianLawLean.StGB.WahlenGeltungsbereich
