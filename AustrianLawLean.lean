@@ -355,6 +355,13 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.VwGVG.Wiederaufnahme
+import AustrianLawLean.VwGVG.Entscheidungspflicht
+import AustrianLawLean.VwGVG.Kosten
+import AustrianLawLean.VwGVG.Strafsachen
+import AustrianLawLean.VwGVG.VerhandlungStrafsachen
+import AustrianLawLean.VwGVG.BesondereBestimmungen
+import AustrianLawLean.VwGVG.Schlussbestimmungen
 import AustrianLawLean.VwGVG.Gesetzeskopf
 import AustrianLawLean.VwGVG.AllgemeineBestimmungen
 import AustrianLawLean.VwGVG.Verfahrenshilfe
@@ -2250,6 +2257,13 @@ import AustrianLawLean.EStG.PraemienZukunftsvorsorge
 import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
 import AustrianLawLean.EStG.Uebergangsvorschriften1989
 import AustrianLawLean.EStG.VerlustabzugStilleReserven
+import AustrianLawLean.VwGG.Gesetzeskopf
+import AustrianLawLean.VwGG.Einrichtung
+import AustrianLawLean.VwGG.Leitung
+import AustrianLawLean.VwGG.Berichter
+import AustrianLawLean.VwGG.Taetigkeitsbericht
+import AustrianLawLean.VwGG.AllgemeineBestimmungen
+import AustrianLawLean.VwGG.Revisionsfrist
 import AustrianLawLean.UStG.Differenzbesteuerung
 import AustrianLawLean.UStG.Anlagegold
 import AustrianLawLean.UStG.Steuerlager
