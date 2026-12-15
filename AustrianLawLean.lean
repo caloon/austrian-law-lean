@@ -2050,3 +2050,13 @@ import AustrianLawLean.ABGB.UebergangFundHaftung
 import AustrianLawLean.ABGB.UebergangObsorge2001
 import AustrianLawLean.ABGB.UebergangSachwalter
 import AustrianLawLean.ABGB.UebergangVormundschaft1989
+import AustrianLawLean.AVG.Erlassung
+import AustrianLawLean.AVG.BegruendungVerkuendung
+import AustrianLawLean.AVG.Berufung
+import AustrianLawLean.AVG.SonstigeAbaenderungBescheiden
+import AustrianLawLean.AVG.WiederaufnahmeVerfahrens
+import AustrianLawLean.AVG.Kosten
+import AustrianLawLean.AVG.KostenBehoerden
+import AustrianLawLean.AVG.Schlussbestimmungen
+import AustrianLawLean.AVG.Inkrafttreten
+import AustrianLawLean.AVG.Uebergang2008
