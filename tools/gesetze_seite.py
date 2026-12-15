@@ -238,6 +238,35 @@ def modul_zelle(dateien: list[str]) -> str:
     return "<br>".join(teile)
 
 
+def lean_ziel(datei: str) -> str:
+    """Wie `link` in `site/build.py`: eine Lean-Datei als Seite der API-Dokumentation (Pfad ab der Wurzel der Webseite)."""
+    m = re.fullmatch(r"(AustrianLawLean(?:/[A-Za-z0-9_]+)*)\.lean", datei)
+    return f"docs/{m.group(1)}.html" if m else f"https://github.com/haraldschilly/austrian-law-lean/blob/main/{datei}"
+
+
+def module_daten(dateien: list[str]) -> dict:
+    """Wie `modul_zelle`, als Daten für den Bau mit Astro: Links auf die Module und der Zusatz „dazu 2 Fälle“."""
+    links, tags = [], {}
+    for p in dateien:
+        rest = p.removeprefix("AustrianLawLean/")
+        for vor, einzahl, mehrzahl in MODUL_ART:
+            if rest.startswith(vor):
+                tags.setdefault((einzahl, mehrzahl), []).append(rest)
+                break
+        else:
+            links.append({"name": rest.removesuffix(".lean"), "href": lean_ziel(p)})
+    zusatz = ", ".join(f"{len(v)} {k[0] if len(v) == 1 else k[1]}" for k, v in tags.items())
+    return {"links": links, "zusatz": zusatz}
+
+
+def zeile_daten(d: dict, norm: dict | None) -> dict:
+    """Wie `zeile_html`, als Daten (konzepte/astro-umstieg.md, U3)."""
+    ist = norm is not None and erfasst_ist(norm)
+    return {"art": "zeile", "nr": d["nr"], "ris": ris_url(d["nor"]),
+            "ueberschrift": d["u"] or ("Kopf des Gesetzes (Titel)" if d["typ"] == "Norm" else ""),
+            "erfasst": ist, "module": module_daten(norm["dateien"]) if ist else None}
+
+
 def zeile_html(d: dict, norm: dict | None) -> str:
     u = d["u"] or ("Kopf des Gesetzes (Titel)" if d["typ"] == "Norm" else "")
     ist = norm is not None and erfasst_ist(norm)
@@ -324,8 +353,8 @@ def seitenname(s: Seite, belegt: set[str]) -> str:
     return name
 
 
-def tabelle_html(s: Seite, stand_map: dict[str, dict]) -> str:
-    """Tabelle einer Seite; vor jeder Untereinheit eine Zeile mit ihrem Namen und Anteil."""
+def tabelle_reihen(s: Seite, stand_map: dict[str, dict]) -> list[tuple]:
+    """Reihen der Tabelle einer Seite: ("gruppe", Knoten, Zahl, erfasst) vor jeder Untereinheit, sonst ("zeile", Eintrag)."""
     basis = len(s.knoten.pfad())
     reihen = []
     letzter: list[Knoten] = s.knoten.pfad()
@@ -345,9 +374,21 @@ def tabelle_html(s: Seite, stand_map: dict[str, dict]) -> str:
                 gemeinsam += 1
             for k in pfad[max(gemeinsam, basis):]:
                 n, x = anteil(k)
-                reihen.append(gruppenzeile(k, "", n, x))
+                reihen.append(("gruppe", k, n, x))
             letzter = pfad
-        reihen.append(zeile_html(d, stand_map.get(d["nor"])))
+        reihen.append(("zeile", d))
+    return reihen
+
+
+def tabelle_daten(s: Seite, stand_map: dict[str, dict]) -> list[dict]:
+    return [{"art": "gruppe", "id": f"g{r[1].nr}", "tiefe": len(r[1].pfad()), "name": r[1].name, "n": r[2], "x": r[3]}
+            if r[0] == "gruppe" else zeile_daten(r[1], stand_map.get(r[1]["nor"])) for r in tabelle_reihen(s, stand_map)]
+
+
+def tabelle_html(s: Seite, stand_map: dict[str, dict]) -> str:
+    """Tabelle einer Seite; vor jeder Untereinheit eine Zeile mit ihrem Namen und Anteil."""
+    reihen = [gruppenzeile(r[1], "", r[2], r[3]) if r[0] == "gruppe" else zeile_html(r[1], stand_map.get(r[1]["nor"]))
+              for r in tabelle_reihen(s, stand_map)]
     return ('<div class="table-wrap"><table class="gesetze sortierbar"><thead><tr><th data-filter="text">§ / Art.</th>'
             '<th data-filter="text">Überschrift</th><th data-filter="wahl">Status</th><th data-filter="text">Lean-Module</th>'
             "</tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
@@ -375,6 +416,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
     gesamt = len(eintraege)
     erfasst = sum(1 for d in eintraege if erfasst_ist_d(d, stand_map))
     out: list[dict] = []
+    einheiten: list[dict] = []   # dieselben Seiten als Daten für Astro
     # Seiten mit den Tabellen
     for s in seiten:
         n_s = len(s.zeilen)
@@ -387,6 +429,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
               f'<a href="gesetze/{slg}.html">Gliederung und Anteile</a>.</p>\n\n'
               + tabelle_html(s, stand_map) + "\n")
         out.append({"rel_url": s.rel_url, "md": md, "tiefe": 2})
+        einheiten.append({"pfad": s.rel_url, "titel": titel, "x": x_s, "n": n_s, "reihen": tabelle_daten(s, stand_map)})
     # Gliederungsseite: Seitenknoten und, soweit Platz ist, die Untereinheiten darin (Sprung zur Zeile in der Tabelle)
     seite_von: dict[int, list[Seite]] = {}
     seite_der: dict[str, Seite] = {}
@@ -407,13 +450,17 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
             x, n = x.eltern, n + 1
         return n if x.nr in seite_von and x.eltern is not None else None
 
-    def link_zu(k: Knoten) -> str:
+    def ziel_von(k: Knoten) -> str:
         sp = seite_der[k.alle()[0]["nor"]]
         anker = f"#g{k.nr}" if sp.knoten is not k and sp.knoten in k.pfad() else ""   # Zeile im Inneren der Seite
-        return e(sp.rel_url) + anker
+        return sp.rel_url + anker
 
-    def gliederung(maxtief: int) -> list[str]:
+    def link_zu(k: Knoten) -> str:
+        return e(ziel_von(k))
+
+    def gliederung(maxtief: int) -> tuple[list[str], list[dict]]:
         zeilen: list[str] = []
+        punkte: list[dict] = []   # dieselben Zeilen als Daten für Astro
 
         def zeigen(k: Knoten, tiefe: int) -> None:
             if k.eltern is not None:
@@ -426,15 +473,19 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
                 zeilen.append(f'<div class="gl" style="margin-left:{(tiefe - 1) * 1.4:.1f}rem"><b>{name}</b> '
                               f'<span class="zahl">{zahl(x_k)} von {zahl(n_k)} ({prozent(x_k, n_k)})</span>'
                               f"{balken(x_k, n_k)}</div>")
+                punkte.append({"art": "gl", "tiefe": tiefe - 1, "name": k.name, "x": x_k, "n": n_k,
+                               "href": ziel_von(k) if n_k and len(ss) <= 1 else None})
                 if len(ss) > 1:
-                    teile = []
+                    teile, teile_d = [], []
                     for sp in ss:
                         n_s = len(sp.zeilen)
                         x_s = sum(1 for d in sp.zeilen if erfasst_ist_d(d, stand_map))
                         bez = sp.titel_zusatz.strip(" ()") or "Seite"
                         teile.append(f'<a href="{e(sp.rel_url)}">{e(bez)}</a> '
                                      f'<span class="zahl">{zahl(x_s)} von {zahl(n_s)}</span>')
+                        teile_d.append({"bez": bez, "href": sp.rel_url, "x": x_s, "n": n_s})
                     zeilen.append('<div class="gl-teile">' + " · ".join(teile) + "</div>")
+                    punkte.append({"art": "teile", "teile": teile_d})
             for kind in k.kinder:
                 if not kind.alle():
                     continue
@@ -446,10 +497,10 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
                         zeigen(kind, tiefe + 1)
 
         zeigen(wurzel, 0)
-        return zeilen
+        return zeilen, punkte
 
     for tiefe_max in (4, 3, 2, 1, 0):
-        zeilen = gliederung(tiefe_max)
+        zeilen, punkte = gliederung(tiefe_max)
         if sum(len(z) for z in zeilen) <= 34000:
             break
     for sp in seite_von.get(0, []):
@@ -457,6 +508,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
         x_s = sum(1 for d in sp.zeilen if erfasst_ist_d(d, stand_map))
         zeilen.insert(0, f'<div class="gl"><b><a href="{e(sp.rel_url)}">Kopf des Gesetzes</a></b> '
                          f'<span class="zahl">{zahl(x_s)} von {zahl(n_s)}</span>{balken(x_s, n_s)}</div>')
+        punkte.insert(0, {"art": "kopf", "href": sp.rel_url, "x": x_s, "n": n_s})
     md = [f'<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n',
           f"# {e(kurz)}: {e(g['titel'])}\n",
           f'<p class="gz">{balken(erfasst, gesamt)} <b>{zaehlung(erfasst, gesamt)}</b>. Fassung vom {e(daten["stand"])}. '
@@ -480,9 +532,17 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
         md.append('<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Hinweis</th>'
                   f"<th>Lean-Module</th></tr></thead><tbody>{reihen}</tbody></table></div>\n")
     out.insert(0, {"rel_url": f"gesetze/{slg}.html", "md": "\n".join(md), "tiefe": 1})
+    # Dieselbe Seite und ihre Einheiten als Daten für den Bau mit Astro (web/src/pages/gesetze/, konzepte/astro-umstieg.md U3)
+    daten_astro = {"id": slg, "pfad": f"gesetze/{slg}.html", "kurz": kurz, "titel": g["titel"],
+                   "gesetzesnummer": g["gesetzesnummer"], "fassung": daten["stand"], "x": erfasst, "n": gesamt,
+                   "ris": RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"]), "gliederung": punkte,
+                   "ausserhalb": [{"ris": ris_url(n["dokumentnummer"]), "bez": f'{n["art"]} {n["nummer"]}',
+                                   "hinweis": n.get("notiz", "")[:140], "module": module_daten(n["dateien"])}
+                                  for n in ausserhalb],
+                   "einheiten": einheiten}
     zahlen = {"kurz": kurz, "gesetzesnummer": g["gesetzesnummer"], "titel": g["titel"], "gesamt": gesamt,
               "erfasst": erfasst, "ausserhalb": len(ausserhalb), "seiten": len(seiten),
-              "stand_map": stand_map, "rel_url": f"gesetze/{slg}.html"}
+              "stand_map": stand_map, "rel_url": f"gesetze/{slg}.html", "daten": daten_astro}
     return out, zahlen
 
 
@@ -597,7 +657,12 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
     tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
     weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
               f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>')
-    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb}
+    alle_daten = {"ausserhalb": ausserhalb, "zeilen": [
+        {"kurz": z["kurz"], "titel": z["titel"][:90], "kreis": z["kreis"], "x": z["x"], "n": z["gesamt"],
+         "href": z["detail"] or RIS_GESETZ.format(kreis="Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], ""),
+                                                  nr=z["nr"]),
+         "ris": not z["detail"]} for z in zeilen]}
+    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb, "alle_daten": alle_daten}
     return karten_html(detail, hervor), weiter + tabelle, seiten, zahlen
 
 

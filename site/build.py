@@ -37,6 +37,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Gruppenseiten und Unterseiten je Richtlinie unter `richtlinien/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
+Unterseiten ohne Platzhalter: `DIAGRAMM_SEITEN` (unter `diagramme/`) und `VERWANDTE_SEITEN` (je Projekt eine Datei
+`site/verwandte/<name>.md`, Ausgabe `verwandte/<name>.html`, Übersicht `site/verwandte.md`).
+
 Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
 (`mietzins_monoton`, `MRG.Mietzins`), wird mit `--api-index` (Datei aus `verify/ApiIndex.lean`) beim Bauen
 aufgelöst und zu einem relativen Link auf die API-Dokumentation (`docs/…#Name`). Existiert der Name nicht mehr
@@ -48,7 +51,10 @@ Mit `--api-docs` wird zusätzlich geprüft, dass die Anker in der erzeugten doc-
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
 der Seite, andere relative Links zeigen auf das Repository auf GitHub.
 
-Aufruf: python3 site/build.py AUSGABE [--api-docs DOC_DIR] [--leanviz DIR]
+Aufruf: python3 site/build.py AUSGABE [--api-docs DOC_DIR] [--leanviz DIR] [--daten web/.daten]
+
+Mit `--daten` schreibt der Bau zusätzlich jede Seite (Pfad, Titel, Menüpunkt, HTML-Fragment) und das Menü als JSON für den
+Bau mit Astro unter `web/` (konzepte/astro-umstieg.md); `verify/check_astro.sh` vergleicht beide Ausgaben.
 
 `DOC_DIR` ist die Ausgabe von doc-gen4 (`docbuild/.lake/build/doc`), sie landet unter `AUSGABE/docs`.
 `DIR` ist eine LeanViz-Seite (https://github.com/keithadler/leanviz, deren `site/` mit dem Bündel in
@@ -140,6 +146,14 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
 ]
+# Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
+VERWANDTE_SEITEN = [
+    ("site/verwandte/offenes-recht.md", "verwandte/offenes-recht.html"),
+    ("site/verwandte/usa-kanada-italien.md", "verwandte/usa-kanada-italien.html"),
+    ("site/verwandte/leanvidhan.md", "verwandte/leanvidhan.html"),
+    ("site/verwandte/weitere-arbeiten.md", "verwandte/weitere-arbeiten.html"),
+    ("site/verwandte/lean-projekte.md", "verwandte/lean-projekte.html"),
+]
 # Einzelne Leserseiten (im Menü unter „Lean“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
@@ -159,7 +173,7 @@ def link(href: str, basis: str = "") -> str:
         return basis + pfad
     if pfad in ("dot.md", "dot.html"):
         return basis + "diagramme/ablaeufe.html" + anker
-    for quelle, ausgabe in DIAGRAMM_SEITEN:
+    for quelle, ausgabe in DIAGRAMM_SEITEN + VERWANDTE_SEITEN:
         if pfad in (quelle, Path(quelle).name):
             return basis + ausgabe + anker
     for quelle, ausgabe, _ in LESER_SEITEN:
@@ -777,7 +791,8 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
 
 
 # Markdown-Tabellen, die sortier- und filterbar werden (`site/seite.js`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
-SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text")}
+SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
+                           ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text")}
 
 
 def md_tabellen_sortierbar(body: str) -> str:
@@ -1338,10 +1353,14 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
 
 # Suchverzeichnis (`suche.json`): [Titel, Pfad, Menüname] je erzeugter Seite, in der Reihenfolge des Baus.
 SUCHE: list[list[str]] = []
+# Mit `--daten`: jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md, Schritt U1). `art` sagt,
+# wer die Seite in Astro baut: "text" mit dem HTML-Fragment aus Python, sonst eine eigene Route aus eigenen Daten (U3).
+DATEN_SEITEN: list[dict] = []
+DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
-          basis: str = "", pfad: str = "") -> str:
+          basis: str = "", pfad: str = "", art: str = "text") -> str:
     """Das Gerüst jeder Seite. `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst (Standard: `aktuell`)."""
     nav = []
     bereich = ""
@@ -1355,6 +1374,8 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
             links.append(f'<a href="{ziel}"{" class=hier" if hier else ""}>{n}</a>')
         nav.append(f'<details name="m"><summary>{gruppe}</summary><div>{"".join(links)}</div></details>')
     SUCHE.append([titel, pfad or aktuell, bereich])
+    DATEN_SEITEN.append({"pfad": pfad or aktuell, "titel": titel, "aktuell": aktuell, "bereich": bereich, "art": art,
+                         **({"body": body} if art == "text" else {})})
     kopf = TITEL if titel == TITEL else f"{titel} · {TITEL}"
     start = " class=start" if aktuell == "index.html" else ""
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8">'
@@ -1699,6 +1720,49 @@ def dot_platzhalter(text: str) -> str:
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
+def statisch_kopieren(ziel: Path) -> None:
+    """Dateien, die unverändert auf die Seite kommen (Stil, Skripte, Bilder, Schriften, Rechtsstand)."""
+    ziel.mkdir(parents=True, exist_ok=True)
+    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "seite.js"):
+        shutil.copy(ROOT / "site" / datei, ziel / datei)
+    shutil.copytree(ROOT / "site" / "schriften", ziel / "schriften", dirs_exist_ok=True)
+    shutil.copy(ROOT / "stand.json", ziel / "stand.json")
+    if (ROOT / "site" / "umfang.svg").exists():
+        shutil.copy(ROOT / "site" / "umfang.svg", ziel / "umfang.svg")
+    if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
+        shutil.copytree(ROOT / "site" / "dot", ziel / "dot", dirs_exist_ok=True)
+    # Weiterleitung für bisherige Links auf dot.html
+    (ziel / "dot.html").write_text(
+        '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0; url=diagramme/ablaeufe.html">'
+        '<title>Weiterleitung</title></head><body>'
+        '<p>Weiterleitung nach <a href="diagramme/ablaeufe.html">Diagramme / Abläufe</a>.</p></body></html>\n',
+        encoding="utf-8",
+    )
+    # GitHub Pages soll kein Jekyll über die Ausgabe von doc-gen4 laufen lassen
+    (ziel / ".nojekyll").write_text("", encoding="utf-8")
+
+
+def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
+    """Daten für den Bau mit Astro (`web/`): Seiten und Menü als JSON. Das Schema steht in `web/src/content.config.ts`."""
+    ziel.mkdir(parents=True, exist_ok=True)
+    gruppen = [{"titel": g, "eintraege": [{"ziel": z, "name": n} for z, n, _ in eintraege]}
+               for g, _, eintraege in menue(hat_docs, hat_leanviz)]
+    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen}
+    (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")
+    pfade = [s["pfad"] for s in DATEN_SEITEN]
+    doppelt = sorted({x for x in pfade if pfade.count(x) > 1})
+    if doppelt:
+        raise SystemExit(f"FEHLER: Seiten doppelt erzeugt: {doppelt}")
+    seiten = [{"id": s["pfad"], "nr": nr, **s} for nr, s in enumerate(DATEN_SEITEN)]  # nr: Reihenfolge des Baus (Suche)
+    (ziel / "seiten.json").write_text(json.dumps(seiten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ziel / "gesetze").mkdir(exist_ok=True)
+    for g in DATEN_GESETZE["gesetze"]:
+        (ziel / "gesetze" / f"{g['id']}.json").write_text(json.dumps(g, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
+                                            encoding="utf-8")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("ausgabe", type=Path, nargs="?")
@@ -1711,11 +1775,15 @@ def main() -> None:
                         "(<name>.txt je Seite aus site/pruefungen.json; erzeugt von tools/pruefungen_ausgaben.sh)")
     p.add_argument("--api-index", type=Path, default=None,
                    help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
+    p.add_argument("--daten", type=Path, default=None,
+                   help="schreibt zusätzlich die Daten für den Bau mit Astro in dieses Verzeichnis (web/.daten, konzepte/astro-umstieg.md)")
     p.add_argument("--check-only", action="store_true",
                    help="Prüft Links und API-Verweise ohne Syntaxhervorhebung und ohne Ausgabedateien zu schreiben")
     a = p.parse_args()
     if not a.check_only and a.ausgabe is None:
         p.error("AUSGABE erforderlich (außer mit --check-only)")
+    if a.daten is not None and a.check_only:
+        p.error("--daten geht nicht mit --check-only")
     global API, API_AUSNAHMEN, CHECK_ONLY
     CHECK_ONLY = a.check_only
     if a.api_index is not None:
@@ -1733,14 +1801,9 @@ def main() -> None:
             docs_lokal(aus / "docs", a.mathjax)
         if hat_leanviz:
             shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
-        for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "seite.js"):
-            shutil.copy(ROOT / "site" / datei, aus / datei)
-        shutil.copytree(ROOT / "site" / "schriften", aus / "schriften", dirs_exist_ok=True)
-        shutil.copy(ROOT / "stand.json", aus / "stand.json")
-        if (ROOT / "site" / "umfang.svg").exists():
-            shutil.copy(ROOT / "site" / "umfang.svg", aus / "umfang.svg")
-        if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
-            shutil.copytree(ROOT / "site" / "dot", aus / "dot", dirs_exist_ok=True)
+        statisch_kopieren(aus)
+        if a.daten is not None:
+            statisch_kopieren(a.daten / "statisch")
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -1771,7 +1834,8 @@ def main() -> None:
         raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
     import gesetze_seite
     try:
-        gesetze_karten, gesetze_tabelle, gesetze_liste, _ = gesetze_seite.baue(ROOT)
+        gesetze_karten, gesetze_tabelle, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT)
+        DATEN_GESETZE.update(gesetze=[d["daten"] for d in gesetze_zahlen["detail"]], alle=gesetze_zahlen["alle_daten"])
     except ValueError as exc:
         raise SystemExit(f"FEHLER (Gesetze): {exc}") from exc
     inhalt_text, inhalt_liste = inhalt_seiten()
@@ -1856,7 +1920,9 @@ def main() -> None:
             assert aus is not None
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis, pfad=e["rel_url"]), encoding="utf-8")
+            art = "gesetze-alle" if e["rel_url"] == "gesetze/alle.html" else f"gesetz-{e['tiefe']}"
+            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis, pfad=e["rel_url"], art=art),
+                            encoding="utf-8")
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN: Abläufe aus site/dot.md, Stufenbau aus site/stufenbau.md)
     for quelle, ausgabe in DIAGRAMM_SEITEN:
@@ -1867,6 +1933,14 @@ def main() -> None:
             ziel = aus / ausgabe
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
+    # Unterseiten unter Verwandte Projekte (VERWANDTE_SEITEN)
+    for quelle, ausgabe in VERWANDTE_SEITEN:
+        v_titel, v_body = md_zu_html((ROOT / quelle).read_text(encoding="utf-8"), toc=True, basis="../", seite=ausgabe)
+        if not CHECK_ONLY:
+            assert aus is not None
+            ziel = aus / ausgabe
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            ziel.write_text(seite(v_titel, v_body, "verwandte.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
     # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
     for quelle, ausgabe, aktuell in LESER_SEITEN:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
@@ -1884,25 +1958,14 @@ def main() -> None:
     if not CHECK_ONLY:
         assert aus is not None
         (aus / "suche.json").write_text(json.dumps(SUCHE, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        # Weiterleitung für bisherige Links auf dot.html
-        (aus / "dot.html").write_text(
-            '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
-            '<meta http-equiv="refresh" content="0; url=diagramme/ablaeufe.html">'
-            '<title>Weiterleitung</title></head><body>'
-            '<p>Weiterleitung nach <a href="diagramme/ablaeufe.html">Diagramme / Abläufe</a>.</p></body></html>\n',
-            encoding="utf-8",
-        )
+        if a.daten is not None:
+            daten_schreiben(a.daten, hat_docs, hat_leanviz)
 
     if API_FEHLER:
         print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)
         for f in sorted(set(API_FEHLER)):
             print("  " + f, file=sys.stderr)
         sys.exit(1)
-
-    if not CHECK_ONLY:
-        assert aus is not None
-        # GitHub Pages soll kein Jekyll über die Ausgabe von doc-gen4 laufen lassen
-        (aus / ".nojekyll").write_text("", encoding="utf-8")
 
 
 if __name__ == "__main__":

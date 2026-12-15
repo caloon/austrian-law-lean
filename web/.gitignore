@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# erzeugt von site/build.py --daten
+.daten/

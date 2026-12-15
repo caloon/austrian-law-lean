@@ -1,0 +1,8 @@
+# Einstellungen für pnpm (konzepte/astro-umstieg.md, Abschnitt 4 und Entscheidung 8.6)
+# Neue Paketversionen erst nach sieben Tagen (in Minuten), gegen frisch eingeschleuste Versionen.
+minimumReleaseAge: 10080
+# Versionen exakt festhalten, keine Bereiche.
+saveExact: true
+# Die Seite optimiert keine Bilder; sharp (native Bibliothek, optionale Abhängigkeit von Astro) wird nicht gebraucht.
+ignoredOptionalDependencies:
+  - sharp
