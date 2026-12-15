@@ -480,7 +480,7 @@ def paragraph_stellen(nor: str | None = None, kurz: str | None = None, nummer: s
                     + (f" (python3 tools/saetze.py {nor} --holen)" if nor else ""))
 
 
-def rohtext(nor: str) -> str | None:
+def rohtext(nor: str, ueberschriften: bool = True) -> str | None:
     """Text eines Dokuments mit Absatz- und Ziffernzahlen, wie er im RIS steht (für Zitatprüfungen), offline aus dem
     Zwischenspeicher (Dokument-HTML oder Gesamtfassung); None, wenn nichts vorliegt."""
     p = _suche(f"{nor}.html")
@@ -498,6 +498,8 @@ def rohtext(nor: str) -> str | None:
         return None
     frag = re.sub(r"(?s)<span class=\"sr-only\">.*?</span>", "", frag)
     frag = re.sub(r"(?s)<(h[1-6])[^>]*onlyScreenreader[^>]*>.*?</\1>", " ", frag)
+    if not ueberschriften:  # nur der Normtext: ohne Überschriften und ohne „§ 466b.“
+        frag = re.sub(r"(?s)<(h[1-6])[^>]*>.*?</\1>", " ", frag)
     return _rein(re.sub(r"<[^>]+>", " ", frag))
 
 
