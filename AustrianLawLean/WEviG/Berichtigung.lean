@@ -237,6 +237,15 @@ theorem zweiWochen_beispiele :
       AVG.Fristen.tagNr 2026 6 16 := by
   decide
 
+/-- Die allgemeinen Sätze angewandt (Antrag am 10. Dezember 2026, Kalender 2026/2027): Die Frist endet nicht vor dem
+    vierzehnten Tag (`zweiWochen_nie_frueher`), und weil der 28. Dezember 2026 (vier Tage nach dem rechnerischen
+    Ende) kein freier Tag ist, endet sie an einem Tag, der nicht frei ist (`zweiWochen_ist_werktag`). -/
+example :
+    AVG.Fristen.tagNr 2026 12 10 + 14 ≤ verstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 12 10) ∧
+    AVG.Fristen.frei AVG.Fristen.kalender2026
+      (verstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 12 10)) = false :=
+  ⟨zweiWochen_nie_frueher _ _, zweiWochen_ist_werktag _ _ ⟨4, by decide, by decide⟩⟩
+
 /-! ## Kalendervierteljahr und Einberufung der Wahlbehörden (§ 8) -/
 
 /-- § 8 Satz 2 WEviG: Das Kalendervierteljahr (1 bis 4) des Datums. -/

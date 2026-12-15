@@ -289,6 +289,11 @@ theorem neujahr_geboren :
     vierzehnVorJahresbeginn ⟨2012, 1, 2⟩ ⟨2027, 3, 1⟩ = true ∧ alterAusland ⟨2012, 1, 2⟩ ⟨2027, 3, 1⟩ = true := by
   decide
 
+/-- `inland_gleich_ausland` angewandt: Für eine am 1. Jänner 2012 Geborene gehen beide Altersmerkmale im Jahr 2026
+    gleich aus. -/
+example : vierzehnVorJahresbeginn ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = alterAusland ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ :=
+  inland_gleich_ausland _ _ (by decide)
+
 /-- Beide Seiten jeder Voraussetzung im Ausland (Eintragung am 15. Juni 2026; Geburtsjahrgang 2011 genügt, am
     2. Jänner 2012 Geborene noch nicht): Antrag, Österreicher, Hauptwohnsitz im Ausland, kein Ausschluss. -/
 example :
@@ -479,6 +484,11 @@ theorem erklaerungsfrist_beispiel :
     informationRechtzeitig ⟨2035, 12, 18⟩ ⟨2036, 3, 18⟩ = true ∧
     informationRechtzeitig ⟨2035, 12, 19⟩ ⟨2036, 3, 18⟩ = false := by
   decide
+
+/-- `erklaerungsfrist_zehn_jahre` angewandt (Wochenendkalender): Eingetragen am Dienstag, 17. März 2026; der
+    17. März 2036 ist ein Montag, die Frist endet ohne Verschiebung an diesem Tag. -/
+example : erklaerungsfristEnde ⟨[], []⟩ ⟨2026, 3, 17⟩ = (plusJahre ⟨2026, 3, 17⟩ 10).toTag :=
+  erklaerungsfrist_zehn_jahre _ _ (by decide)
 
 /-- Am Monatsende gilt die Klemmregel (Lesart): Information am 31. August 2035 plus drei Monate ist der
     30. November 2035, also rechtzeitig für eine Streichung am 30. November 2035, obwohl der Tag drei Monate davor

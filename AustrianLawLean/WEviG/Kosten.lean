@@ -195,6 +195,15 @@ theorem neuerSatz_gleicher_index (satz index : Nat) (h : 0 < index) : neuerSatz 
   rw [h2, Nat.mul_add_div (by omega : 0 < 2 * index), Nat.div_eq_of_lt (by omega : index < 2 * index)]
   rfl
 
+/-- `neuerSatz_gleicher_index` angewandt: Mit der (fiktiven) Indexzahl 1000 im Jänner 2018 und heute bleibt es bei
+    40 Cent. `satz_monoton` angewandt: Der Satz für 2026 (54 Cent) ist nicht kleiner als der für 2022 (40 Cent).
+    `schwelle_gdw` angewandt: 1050 liegt im Band um 1000, die Änderung zählt nicht. -/
+example :
+    neuerSatz 40 1000 1000 = 40 ∧ (40 ≤ 54) ∧ aenderungBeruecksichtigt 1000 1050 = false :=
+  ⟨neuerSatz_gleicher_index 40 1000 (by decide),
+    satz_monoton 2022 2026 40 54 (by decide) (by decide) (by decide) (by decide),
+    (schwelle_gdw 1000 1050).2 ⟨by decide, by decide⟩⟩
+
 /-- Rechenbeispiel (fiktive Indexzahlen in Zehnteln, nicht die kundgemachten): Jänner 2018 = 1000, aktuell = 1228.
     Das sind mehr als 10 Prozent über 1000, also wird die Änderung berücksichtigt; 40 × 1228 / 1000 = 49,12 Cent,
     gerundet 49 Cent. Bei aktuell = 1237 ergibt 40 × 1237 / 1000 = 49,48 gerundet 49, bei 1238 ergibt es 49,52, gerundet
