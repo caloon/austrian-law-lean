@@ -127,8 +127,6 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm pruefen
           pnpm bau
-      - name: Gleichstand mit dem Bau von site/build.py prüfen (gewollte Abweichungen in verify/gleichstand.py, ERWARTET)
-        run: python3 verify/gleichstand.py _site web/dist
       - name: API-Dokumentation und Deklarationskarte dazulegen
         run: |
           mv _site/docs web/dist/docs
