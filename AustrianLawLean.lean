@@ -1450,6 +1450,14 @@ import AustrianLawLean.Faelle.KritikAmDienstgeber
 import AustrianLawLean.Fragen.Meinung
 import AustrianLawLean.Praxisfaelle.Plakatierungsverbot
 import AustrianLawLean.StGB.Ehre
+import AustrianLawLean.StGB.Wahldelikte
+import AustrianLawLean.StGB.Staatsgewalt
+import AustrianLawLean.StGB.Friedensstoerung
+import AustrianLawLean.StGB.KriminelleVereinigung
+import AustrianLawLean.StGB.Terrorismus
+import AustrianLawLean.StGB.UnterlassungVerhinderung
+import AustrianLawLean.StGB.FalscheBeweisaussage
+import AustrianLawLean.StGB.Exekutionsdelikte
 import AustrianLawLean.StGB.Verhetzung
 import AustrianLawLean.StGG.Meinung
 import AustrianLawLean.StGG.Schranken
