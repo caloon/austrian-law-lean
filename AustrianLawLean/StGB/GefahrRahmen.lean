@@ -73,29 +73,7 @@ def mehrAls (r : Rahmen) (m : Nat) : Bool :=
   | .lebenslang => true
   | .monate b => decide (m < b)
 
-/-- Der strengere von zwei Strafrahmen: größere Obergrenze, bei gleicher Obergrenze größere Untergrenze (bei Gleichstand der
-    erste). -/
-def strenger (a b : Rahmen) : Rahmen :=
-  if a.bis.zahl < b.bis.zahl then b
-  else if b.bis.zahl < a.bis.zahl then a
-  else if a.vonMonate < b.vonMonate then b else a
-
 end Rahmen
-
-/-- **Satz:** `strenger` ist eine der beiden Eingaben. -/
-theorem strenger_eq (a b : Rahmen) : Rahmen.strenger a b = a ∨ Rahmen.strenger a b = b := by
-  unfold Rahmen.strenger
-  split <;> try (right; rfl)
-  split <;> try (left; rfl)
-  split <;> first | (right; rfl) | (left; rfl)
-
-/-- **Satz:** Die Obergrenze von `strenger` ist mindestens die jeder Eingabe. -/
-theorem strenger_obergrenze (a b : Rahmen) :
-    a.bis.zahl ≤ (Rahmen.strenger a b).bis.zahl ∧ b.bis.zahl ≤ (Rahmen.strenger a b).bis.zahl := by
-  unfold Rahmen.strenger
-  split <;> try (constructor <;> omega)
-  split <;> try (constructor <;> omega)
-  split <;> (constructor <;> omega)
 
 /-- Prüfausgang eines Tatbestands samt Strafdrohung. -/
 inductive Ergebnis where
@@ -178,15 +156,6 @@ theorem konstruktoren_faelle :
 theorem mehrAls_grenzen :
     (Rahmen.bis' 36).mehrAls 36 = false ∧ (Rahmen.bis' 36).mehrAls 35 = true ∧
     (Rahmen.vonBisLebenslang 120).mehrAls 1000 = true := by decide
-
-/-- **Satz:** `strenger` wählt die größere Obergrenze, bei gleicher Obergrenze die größere Untergrenze, bei Gleichstand den ersten. -/
-theorem strenger_faelle :
-    Rahmen.strenger (Rahmen.vonBis 0 12) (Rahmen.vonBis 0 36) = Rahmen.vonBis 0 36 ∧
-    Rahmen.strenger (Rahmen.vonBis 0 36) (Rahmen.vonBis 0 12) = Rahmen.vonBis 0 36 ∧
-    Rahmen.strenger (Rahmen.vonBis 6 36) (Rahmen.vonBis 12 36) = Rahmen.vonBis 12 36 ∧
-    Rahmen.strenger (Rahmen.vonBis 12 36) (Rahmen.vonBis 6 36) = Rahmen.vonBis 12 36 ∧
-    Rahmen.strenger (Rahmen.bis' 36) (Rahmen.bisOderGeld 36 720) = Rahmen.bis' 36 ∧
-    Rahmen.strenger (Rahmen.bis' 12) (Rahmen.vonBisLebenslang 0) = Rahmen.vonBisLebenslang 0 := by decide
 
 /-- **Satz:** Übersetzung in die Strafdrohung des Allgemeinen Teils: zeitlich und lebenslang. -/
 theorem strafdrohung_faelle :

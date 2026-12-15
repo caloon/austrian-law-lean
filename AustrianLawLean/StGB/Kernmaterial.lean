@@ -46,8 +46,8 @@ Keine belegten. Der Wortlaut von § 177b Abs 4 Satz 2 („Hat die Tat eine der i
 * **Fahrlässig nie strenger (`fahrlaessig_nie_strenger`):** § 177c hat in jeder Stufe eine niedrigere Obergrenze als § 177b.
 * **Die Grenze von 50 000 Euro (`abs2_grenze_50000`):** „übersteigt“ ist streng: genau 50 000 Euro Beseitigungsaufwand genügen für Abs 2 Z 4 nicht, ein Cent mehr genügt.
 * **Vergehen und Verbrechen (`verbrechen_oder_vergehen`):** Abs 1 und 2 des § 177b (drei Jahre) sind noch Vergehen, Abs 3 (fünf Jahre) ist ein Verbrechen.
-* **Annahmen:** Alle Merkmale sind Wertungen (Voreinstellung `offen`); der Vorsatz ist ein Parameter (§ 7 Abs 1), bei § 177a Abs 2 das Wissen. § 177b Abs 4 Satz 2 wird auf die Tat nach Satz 1 bezogen (Folgen
-  einer Tat, die die Gefahr oder den Umwelterfolg des Satzes 1 bewirkt). § 177c Abs 1 wird auf alle Handlungen des § 177b Abs 1 bis 3 bezogen, einschließlich der gewerbsmäßigen nach Abs 3 Satz 2, wie der Wortlaut
+* **Annahmen:** Alle Merkmale sind Wertungen (Voreinstellung `offen`); der Vorsatz ist ein Parameter (§ 7 Abs 1), bei § 177a Abs 2 das Wissen. „Die Tat“ in § 177b Abs 4 Satz 2 und § 177c Abs 2 Satz 2 ist wie in §§ 180 bis 181e ein Parameter (`FolgenBezug`, `folgenBezug_lesarten`): die Grundtat oder nur die Tat nach Satz 1 mit Erfolg; die Sätze
+  `beurteile177b_stufen` und `beurteile177c_stufen` gehen von der Tat mit Erfolg aus. § 177c Abs 1 wird auf alle Handlungen des § 177b Abs 1 bis 3 bezogen, einschließlich der gewerbsmäßigen nach Abs 3 Satz 2, wie der Wortlaut
   sagt („Abs. 1, 2 oder 3“). Die Fahrlässigkeit ist eine einzige Wertung (keine Lesarten wie in §§ 170, 174; dazu liegt keine Rechtsprechung vor).
 
 ## Nicht modelliert
@@ -149,9 +149,12 @@ def rahmen177bAbs3 : Rahmen := Rahmen.vonBis 6 60
 def rahmen177bAbs4 : Rahmen := Rahmen.vonBis 12 120
 
 /-- Die Stufen des § 177b, von der strengsten zur mildesten: Abs 4 Satz 2 (zweite und erste Folgenstufe), Abs 4 Satz 1, Abs 3. -/
-def stufen177b (u : Umgang) (e : Umwelterfolg) (f : Folgen) : List (Wertung × Rahmen) :=
+def stufen177b (l : FolgenBezug) (u : Umgang) (e : Umwelterfolg) (f : Folgen) : List (Wertung × Rahmen) :=
   let abs4 := und (oder u.abs1 u.abs2) e.mitGefahr171
-  [(und abs4 f.todGroesserZahl, vorsatzFolgen.zweite), (und abs4 f.erste, vorsatzFolgen.erste),
+  let bezug := match l with
+    | .anTat => oder u.abs1 u.abs2
+    | .anErfolg => abs4
+  [(und bezug f.todGroesserZahl, vorsatzFolgen.zweite), (und bezug f.erste, vorsatzFolgen.erste),
    (abs4, rahmen177bAbs4), (oder u.abs3Satz1 u.abs3Satz2, rahmen177bAbs3)]
 
 /-- **§ 177b StGB:** vorsätzlich; die strengste erfüllte Stufe bestimmt den Rahmen, eine offene strengere lässt das Ergebnis offen.
@@ -159,20 +162,23 @@ def stufen177b (u : Umgang) (e : Umwelterfolg) (f : Folgen) : List (Wertung × R
     @key p177b/abs2
     @key p177b/abs3
     @key p177b/abs4 -/
-def beurteile177b (u : Umgang) (vorsatz : Wertung) (e : Umwelterfolg) (f : Folgen) : Ergebnis :=
-  beurteileWahl (und vorsatz u.irgendeine) (waehleStufe rahmen177bGrund (stufen177b u e f))
+def beurteile177b (l : FolgenBezug) (u : Umgang) (vorsatz : Wertung) (e : Umwelterfolg) (f : Folgen) : Ergebnis :=
+  beurteileWahl (und vorsatz u.irgendeine) (waehleStufe rahmen177bGrund (stufen177b l u e f))
 
 /-- Die Stufen des § 177c Abs 2, von der strengsten zur mildesten: § 170 Abs 2 (zweite, erste Folgenstufe), Abs 2 Satz 1 (bis zu zwei Jahren). -/
-def stufen177c (e : Umwelterfolg) (f : Folgen) : List (Wertung × Rahmen) :=
-  [(und e.mitGefahr171 f.todGroesserZahl, fahrlaessigFolgen.zweite), (und e.mitGefahr171 f.erste, fahrlaessigFolgen.erste),
+def stufen177c (l : FolgenBezug) (u : Umgang) (e : Umwelterfolg) (f : Folgen) : List (Wertung × Rahmen) :=
+  let bezug := match l with
+    | .anTat => u.irgendeine
+    | .anErfolg => e.mitGefahr171
+  [(und bezug f.todGroesserZahl, fahrlaessigFolgen.zweite), (und bezug f.erste, fahrlaessigFolgen.erste),
    (e.mitGefahr171, Rahmen.bis' 24)]
 
 /-- **§ 177c StGB:** fahrlässig; Abs 1 mit Freiheitsstrafe bis zu einem Jahr oder Geldstrafe bis zu 720 Tagessätzen, Abs 2 mit dem Erfolg bis zu zwei Jahren
     und den Folgen des § 170 Abs 2.
     @key p177c/abs1
     @key p177c/abs2 -/
-def beurteile177c (u : Umgang) (fahrlaessig : Wertung) (e : Umwelterfolg) (f : Folgen) : Ergebnis :=
-  beurteileWahl (und fahrlaessig u.irgendeine) (waehleStufe fahrlaessigFolgen.grund (stufen177c e f))
+def beurteile177c (l : FolgenBezug) (u : Umgang) (fahrlaessig : Wertung) (e : Umwelterfolg) (f : Folgen) : Ergebnis :=
+  beurteileWahl (und fahrlaessig u.irgendeine) (waehleStufe fahrlaessigFolgen.grund (stufen177c l u e f))
 
 /-! ## §§ 177d und 177e: Stoffe, die zum Abbau der Ozonschicht beitragen -/
 
@@ -263,10 +269,10 @@ theorem beurteile177a_stufen :
     den Ausgang offen. -/
 theorem abs2_grenze_50000 :
     let u := beispielUmgangAbs2
-    beurteile177b u .ja ⟨.nein, .nein, .nein, none⟩ keineFolgen = .nichtErfuellt ∧
-    beurteile177b { u with gefahr := { u.gefahr with betragCent := some 5000001 } } .ja ⟨.nein, .nein, .nein, none⟩ keineFolgen
+    beurteile177b .anErfolg u .ja ⟨.nein, .nein, .nein, none⟩ keineFolgen = .nichtErfuellt ∧
+    beurteile177b .anErfolg { u with gefahr := { u.gefahr with betragCent := some 5000001 } } .ja ⟨.nein, .nein, .nein, none⟩ keineFolgen
       = .strafbar (Rahmen.bis' 36) ∧
-    beurteile177b { u with gefahr := { u.gefahr with betragCent := none } } .ja ⟨.nein, .nein, .nein, none⟩ keineFolgen = .offen := by decide
+    beurteile177b .anErfolg { u with gefahr := { u.gefahr with betragCent := none } } .ja ⟨.nein, .nein, .nein, none⟩ keineFolgen = .offen := by decide
 
 /-- **Satz (§ 177b, Stufen):** Abs 1 ergibt bis zu drei Jahre; Abs 3 Satz 1 oder gewerbsmäßig nach Satz 2 sechs Monate bis fünf Jahre; der Erfolg des Abs 4
     ein bis zehn Jahre; Tod eines Menschen fünf bis fünfzehn, Tod einer größeren Zahl zehn bis zwanzig Jahre. Ohne Vorsatz oder ohne Handlung ist die
@@ -274,46 +280,71 @@ theorem abs2_grenze_50000 :
 theorem beurteile177b_stufen :
     let u := beispielUmgang
     let e : Umwelterfolg := ⟨.nein, .nein, .nein, none⟩
-    beurteile177b u .ja e keineFolgen = .strafbar (Rahmen.bis' 36) ∧
-    beurteile177b { u with gewerbsmaessig := .ja } .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) ∧
-    beurteile177b { u with zugaenglichMassenvernichtung := .ja } .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) ∧
-    beurteile177b u .ja { e with gefahr171 := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
-    beurteile177b u .ja { e with tierPflanzenGeschaedigt := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
-    beurteile177b u .ja { e with verschlechterungBewirkt := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
-    beurteile177b u .ja { e with gefahr171 := .ja } { keineFolgen with todEinesMenschen := .ja } = .strafbar (Rahmen.vonBis 60 180) ∧
-    beurteile177b u .ja { e with gefahr171 := .ja } { keineFolgen with todGroesserZahl := .ja } = .strafbar (Rahmen.vonBis 120 240) ∧
-    beurteile177b u .ja e { keineFolgen with todGroesserZahl := .ja } = .strafbar (Rahmen.bis' 36) ∧
-    beurteile177b u .nein e keineFolgen = .nichtErfuellt ∧
-    beurteile177b { u with entgegen := .nein } .ja e keineFolgen = .nichtErfuellt ∧
-    beurteile177b { u with umgangKernmaterial := .nein } .ja e keineFolgen = .nichtErfuellt := by decide
+    beurteile177b .anErfolg u .ja e keineFolgen = .strafbar (Rahmen.bis' 36) ∧
+    beurteile177b .anErfolg { u with gewerbsmaessig := .ja } .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177b .anErfolg { u with zugaenglichMassenvernichtung := .ja } .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177b .anErfolg u .ja { e with gefahr171 := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
+    beurteile177b .anErfolg u .ja { e with tierPflanzenGeschaedigt := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
+    beurteile177b .anErfolg u .ja { e with verschlechterungBewirkt := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
+    beurteile177b .anErfolg u .ja { e with gefahr171 := .ja } { keineFolgen with todEinesMenschen := .ja } = .strafbar (Rahmen.vonBis 60 180) ∧
+    beurteile177b .anErfolg u .ja { e with gefahr171 := .ja } { keineFolgen with todGroesserZahl := .ja } = .strafbar (Rahmen.vonBis 120 240) ∧
+    beurteile177b .anErfolg u .ja e { keineFolgen with todGroesserZahl := .ja } = .strafbar (Rahmen.bis' 36) ∧
+    beurteile177b .anErfolg u .nein e keineFolgen = .nichtErfuellt ∧
+    beurteile177b .anErfolg { u with entgegen := .nein } .ja e keineFolgen = .nichtErfuellt ∧
+    beurteile177b .anErfolg { u with umgangKernmaterial := .nein } .ja e keineFolgen = .nichtErfuellt := by decide
+
+/-- **Satz (§ 177b, Zweige der Handlung):** Die Folgen des Abs 4 gelten auch für die Handlung des Abs 2 (nicht nur des Abs 1); Abs 3 Satz 1 gilt
+    auch bei radioaktiven Stoffen allein; die gewerbsmäßige Begehung nach Satz 2 gilt auch für die Handlung des Abs 2. -/
+theorem beurteile177b_zweige :
+    let u2 : Umgang := { beispielUmgangAbs2 with gefahr := { beispielUmgangAbs2.gefahr with leibLebenGesundheit := .ja } }
+    let u3 : Umgang := { beispielUmgang with umgangKernmaterial := .nein, umgangRadioaktiveStoffe := .ja, zugaenglichMassenvernichtung := .ja }
+    let e : Umwelterfolg := ⟨.nein, .nein, .nein, none⟩
+    beurteile177b .anErfolg u2 .ja e keineFolgen = .strafbar (Rahmen.bis' 36) ∧
+    beurteile177b .anErfolg u2 .ja { e with gefahr171 := .ja } keineFolgen = .strafbar (Rahmen.vonBis 12 120) ∧
+    beurteile177b .anErfolg u2 .ja { e with gefahr171 := .ja } { keineFolgen with todEinesMenschen := .ja } = .strafbar (Rahmen.vonBis 60 180) ∧
+    beurteile177b .anErfolg u3 .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177b .anErfolg { u3 with entgegen := .nein } .ja e keineFolgen = .nichtErfuellt ∧
+    beurteile177b .anErfolg { u2 with gewerbsmaessig := .ja } .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177b .anErfolg { beispielUmgang with gewerbsmaessig := .ja } .ja e keineFolgen = .strafbar (Rahmen.vonBis 6 60) := by decide
+
+/-- **Satz (Lesarten zu „die Tat“, § 177b Abs 4 Satz 2 und § 177c Abs 2 Satz 2):** Tod einer größeren Zahl von Menschen ohne den Erfolg des Satzes 1: nach
+    `anTat` gelten die Folgenstufen, nach `anErfolg` nur der Grundrahmen; derselbe Bezug wie in den §§ 180 bis 181e. -/
+theorem folgenBezug_lesarten :
+    let u := beispielUmgang
+    let e : Umwelterfolg := ⟨.nein, .nein, .nein, none⟩
+    let f : Folgen := { keineFolgen with todGroesserZahl := .ja }
+    beurteile177b .anTat u .ja e f = .strafbar (Rahmen.vonBis 120 240) ∧
+    beurteile177b .anErfolg u .ja e f = .strafbar (Rahmen.bis' 36) ∧
+    beurteile177c .anTat u .ja e f = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177c .anErfolg u .ja e f = .strafbar (Rahmen.bisOderGeld 12 720) := by decide
 
 /-- **Satz:** Ist eine strengere Stufe offen, bleibt der Ausgang offen (nicht der Grundrahmen). -/
 theorem beurteile177b_offene_stufe :
     let u := beispielUmgang
-    beurteile177b u .ja ⟨.offen, .nein, .nein, none⟩ keineFolgen = .offen ∧
-    beurteile177b u .ja ⟨.nein, .nein, .nein, none⟩ { keineFolgen with todEinesMenschen := .offen } = .strafbar (Rahmen.bis' 36) ∧
-    beurteile177b u .ja ⟨.ja, .nein, .nein, none⟩ { keineFolgen with todEinesMenschen := .offen } = .offen ∧
-    beurteile177b u .offen ⟨.nein, .nein, .nein, none⟩ keineFolgen = .offen := by decide
+    beurteile177b .anErfolg u .ja ⟨.offen, .nein, .nein, none⟩ keineFolgen = .offen ∧
+    beurteile177b .anErfolg u .ja ⟨.nein, .nein, .nein, none⟩ { keineFolgen with todEinesMenschen := .offen } = .strafbar (Rahmen.bis' 36) ∧
+    beurteile177b .anErfolg u .ja ⟨.ja, .nein, .nein, none⟩ { keineFolgen with todEinesMenschen := .offen } = .offen ∧
+    beurteile177b .anErfolg u .offen ⟨.nein, .nein, .nein, none⟩ keineFolgen = .offen := by decide
 
 /-- **Satz (§ 177c):** Fahrlässig: bis zu einem Jahr oder 720 Tagessätze; mit Erfolg bis zu zwei Jahren; mit Folgen nach § 170 Abs 2 bis zu drei Jahren
     beziehungsweise sechs Monate bis fünf Jahre; ohne Fahrlässigkeit nicht erfüllt. -/
 theorem beurteile177c_stufen :
     let u := beispielUmgang
     let e : Umwelterfolg := ⟨.nein, .nein, .nein, none⟩
-    beurteile177c u .ja e keineFolgen = .strafbar (Rahmen.bisOderGeld 12 720) ∧
-    beurteile177c u .ja { e with gefahr171 := .ja } keineFolgen = .strafbar (Rahmen.bis' 24) ∧
-    beurteile177c u .ja { e with gefahr171 := .ja } { keineFolgen with todEinesMenschen := .ja } = .strafbar (Rahmen.bis' 36) ∧
-    beurteile177c u .ja { e with gefahr171 := .ja } { keineFolgen with todGroesserZahl := .ja } = .strafbar (Rahmen.vonBis 6 60) ∧
-    beurteile177c u .nein e keineFolgen = .nichtErfuellt ∧
-    beurteile177c u .offen e keineFolgen = .offen ∧
-    beurteile177c { u with gewerbsmaessig := .ja, umgangKernmaterial := .nein } .ja e keineFolgen = .nichtErfuellt ∧
-    beurteile177c u .ja { e with gefahr171 := .offen } keineFolgen = .offen := by decide
+    beurteile177c .anErfolg u .ja e keineFolgen = .strafbar (Rahmen.bisOderGeld 12 720) ∧
+    beurteile177c .anErfolg u .ja { e with gefahr171 := .ja } keineFolgen = .strafbar (Rahmen.bis' 24) ∧
+    beurteile177c .anErfolg u .ja { e with gefahr171 := .ja } { keineFolgen with todEinesMenschen := .ja } = .strafbar (Rahmen.bis' 36) ∧
+    beurteile177c .anErfolg u .ja { e with gefahr171 := .ja } { keineFolgen with todGroesserZahl := .ja } = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177c .anErfolg u .nein e keineFolgen = .nichtErfuellt ∧
+    beurteile177c .anErfolg u .offen e keineFolgen = .offen ∧
+    beurteile177c .anErfolg { u with gewerbsmaessig := .ja, umgangKernmaterial := .nein } .ja e keineFolgen = .nichtErfuellt ∧
+    beurteile177c .anErfolg u .ja { e with gefahr171 := .offen } keineFolgen = .offen := by decide
 
 /-- **Satz (Ohne Vorsatz ist nicht straflos):** Wer vorsatzlos Kernmaterial umgeht, erfüllt nicht § 177b, aber § 177c, wenn Fahrlässigkeit feststeht. -/
 theorem ohne_vorsatz_faellt_auf_177c :
     let u := beispielUmgang
     let e : Umwelterfolg := ⟨.nein, .nein, .nein, none⟩
-    beurteile177b u .nein e keineFolgen = .nichtErfuellt ∧ beurteile177c u .ja e keineFolgen = .strafbar (Rahmen.bisOderGeld 12 720) := by decide
+    beurteile177b .anErfolg u .nein e keineFolgen = .nichtErfuellt ∧ beurteile177c .anErfolg u .ja e keineFolgen = .strafbar (Rahmen.bisOderGeld 12 720) := by decide
 
 /-- **Satz (§§ 177d, 177e):** Alle drei Merkmale und der Vorsatz (bei § 177e die grobe Fahrlässigkeit) sind nötig; ein feststehender Mangel schlägt Offenes;
     grob fahrlässig ist milder. -/

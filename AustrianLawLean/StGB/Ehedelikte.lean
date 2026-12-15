@@ -27,8 +27,8 @@ Keine.
 ## Befunde
 
 * **Eine gebundene Seite genügt (`abs192_eine_seite`):** § 192 trifft den Verheirateten (oder in eingetragener Partnerschaft Lebenden), der eine neue Ehe oder Partnerschaft schließt, und ebenso den, der mit einer solchen Person die Ehe oder Partnerschaft schließt. Es genügt, dass **eine** Seite gebunden ist (`bindung`).
-* **Objektive Bedingung der Strafbarkeit in § 193 (`ehetaeuschung_bedingung`):** Der Täter ist nur zu bestrafen, wenn die Ehe wegen der verschwiegenen Tatsache für nichtig erklärt oder wegen der Täuschung aufgehoben worden ist. Fehlt sie feststehend, ist der Tatbestand nicht erfüllt (nicht „straflos“ als Aussage zu anderen Normen); ist sie offen, ist das Ergebnis offen.
-* **Verfolgung nur auf Verlangen (`verfolgung_nur_auf_verlangen`):** Das ist von der Strafbarkeit getrennt (`Verfolgung`): Ohne Verlangen des Verletzten ist die Tat nicht zu verfolgen, der Tatbestand bleibt davon unberührt.
+* **Objektive Bedingung der Strafbarkeit in § 193 (`ehetaeuschung_bedingung`):** Der Täter ist nur zu bestrafen, wenn die Ehe wegen der verschwiegenen Tatsache für nichtig erklärt oder wegen der Täuschung aufgehoben worden ist. Fehlt sie feststehend, ist die Tat derzeit nicht strafbar (`Ausgang193.derzeitNichtStrafbar`: tatbestandsmäßig, aber die Bedingung kann später eintreten; nicht „Tatbestand nicht erfüllt“ und nicht „straflos“); ist sie offen, ist das Ergebnis offen.
+* **Verfolgung nur auf Verlangen (`verfolgung_nur_auf_verlangen`):** Das ist ein eigener Ausgang (`Ausgang193.nichtVerfolgbar`, über `verfolgung193` mit `Ehetaeuschung.beurteile` verknüpft): Ohne Verlangen des Verletzten ist die strafbare Tat nicht zu verfolgen, der Tatbestand bleibt davon unberührt.
 * **Annahmen:** Alle Merkmale sind Wertungen (Voreinstellung `offen`); die Nichtigkeits- und Aufhebungsgründe des Eherechts (EheG) sind nicht nachgebildet. Die Alternativen Abs 1 (Verschweigen) und Abs 2 (Täuschen) sind zwei Tatbestände mit demselben Rahmen; Abs 3 gilt nach dem Wortlaut („der Täter“) für beide.
 
 ## Nicht modelliert
@@ -101,13 +101,6 @@ def Ehetaeuschung.handlung (e : Ehetaeuschung) : Wertung :=
   | .verschweigen => e.verschweigt
   | .taeuschen => e.verleitetDurchTaeuschung
 
-/-- **§ 193 Abs 1 bis 3 Satz 1 StGB:** Handlung, Vorsatz und die objektive Bedingung der Nichtigerklärung oder Aufhebung.
-    @key p193/abs1
-    @key p193/abs2
-    @key p193/abs3/satz1 -/
-def Ehetaeuschung.beurteile (e : Ehetaeuschung) : Ergebnis :=
-  aus (und e.handlung (und e.vorsatz e.nichtigOderAufgehoben)) rahmen193
-
 /-- Ausgang der Verfolgungsvoraussetzung (§ 193 Abs 3 Satz 2). -/
 inductive Verfolgung where
   /-- Auf Verlangen des Verletzten gestellt: verfolgbar. -/
@@ -118,12 +111,46 @@ inductive Verfolgung where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 193 Abs 3 Satz 2 StGB:** nur auf Verlangen des Verletzten zu verfolgen.
-    @key p193/abs3/satz2 -/
+/-- Die Verfolgungsvoraussetzung des Abs 3 Satz 2: ein Verlangen des Verletzten. -/
 def verfolgung193 : Wertung → Verfolgung
   | .ja => .verfolgbar
   | .nein => .nichtVerfolgbar
   | .offen => .offen
+
+/-- Ausgang der Prüfung des § 193 (mit den beiden Bedingungen des Abs 3). -/
+inductive Ausgang193 where
+  /-- Handlung oder Vorsatz fehlen feststehend: der Tatbestand ist nicht erfüllt (nicht: straflos). -/
+  | nichtErfuellt
+  /-- Der Ausgang hängt an einer offenen Wertung. -/
+  | offen
+  /-- Die Tat ist tatbestandsmäßig, aber die objektive Bedingung der Strafbarkeit (Nichtigerklärung oder Aufhebung, Abs 3 Satz 1) liegt derzeit nicht
+      vor: derzeit nicht strafbar (nicht: nicht tatbestandsmäßig; die Bedingung kann später eintreten). -/
+  | derzeitNichtStrafbar (r : Rahmen)
+  /-- Strafbar, aber ohne Verlangen des Verletzten nicht zu verfolgen (Abs 3 Satz 2). -/
+  | nichtVerfolgbar (r : Rahmen)
+  /-- Strafbar und verfolgbar mit der Strafdrohung `r`. -/
+  | strafbar (r : Rahmen)
+  deriving DecidableEq, Repr
+
+/-- **§ 193 Abs 1 bis 3 StGB:** Handlung und Vorsatz, die objektive Bedingung der Nichtigerklärung oder Aufhebung (Satz 1) und das Verlangen des Verletzten
+    (Satz 2, `verlangen`). Fehlt die Bedingung, ist die Tat derzeit nicht strafbar; fehlt das Verlangen, ist sie nicht zu verfolgen.
+    @key p193/abs1
+    @key p193/abs2
+    @key p193/abs3/satz1
+    @key p193/abs3/satz2 -/
+def Ehetaeuschung.beurteile (e : Ehetaeuschung) (verlangen : Wertung) : Ausgang193 :=
+  match und e.handlung e.vorsatz with
+  | .nein => .nichtErfuellt
+  | .offen => .offen
+  | .ja =>
+    match e.nichtigOderAufgehoben with
+    | .nein => .derzeitNichtStrafbar rahmen193
+    | .offen => .offen
+    | .ja =>
+      match verfolgung193 verlangen with
+      | .verfolgbar => .strafbar rahmen193
+      | .nichtVerfolgbar => .nichtVerfolgbar rahmen193
+      | .offen => .offen
 
 /-! ## Sätze -/
 
@@ -140,23 +167,30 @@ theorem abs192_eine_seite :
     { m with taeterGebunden := .offen }.beurteile = .offen ∧
     { m with taeterGebunden := .offen, partnerGebunden := .ja }.beurteile = .strafbar (Rahmen.bis' 36) := by decide
 
-/-- **Satz (§ 193, Bedingung der Strafbarkeit):** Ohne Nichtigerklärung oder Aufhebung ist der Tatbestand nicht erfüllt, mit ihr erfüllt; offen, wenn sie offen ist.
-    Die Variante bestimmt, welche Handlung zählt. -/
+/-- **Satz (§ 193, Bedingung der Strafbarkeit):** Ohne Nichtigerklärung oder Aufhebung ist die Tat derzeit nicht strafbar (nicht „Tatbestand nicht erfüllt“), mit ihr strafbar;
+    offen, wenn sie offen ist. Die Variante bestimmt, welche Handlung zählt. -/
 theorem ehetaeuschung_bedingung :
     let e : Ehetaeuschung := ⟨.verschweigen, .ja, .nein, .ja, .ja⟩
-    e.beurteile = .strafbar (Rahmen.bisOderGeld 12 720) ∧
-    { e with nichtigOderAufgehoben := .nein }.beurteile = .nichtErfuellt ∧
-    { e with nichtigOderAufgehoben := .offen }.beurteile = .offen ∧
-    { e with vorsatz := .nein }.beurteile = .nichtErfuellt ∧
-    { e with verschweigt := .nein }.beurteile = .nichtErfuellt ∧
-    { e with variante := .taeuschen }.beurteile = .nichtErfuellt ∧
-    { e with variante := .taeuschen, verleitetDurchTaeuschung := .ja }.beurteile = .strafbar (Rahmen.bisOderGeld 12 720) ∧
-    { e with nichtigOderAufgehoben := .offen, vorsatz := .nein }.beurteile = .nichtErfuellt := by decide
+    e.beurteile .ja = .strafbar (Rahmen.bisOderGeld 12 720) ∧
+    { e with nichtigOderAufgehoben := .nein }.beurteile .ja = .derzeitNichtStrafbar (Rahmen.bisOderGeld 12 720) ∧
+    { e with nichtigOderAufgehoben := .offen }.beurteile .ja = .offen ∧
+    { e with vorsatz := .nein }.beurteile .ja = .nichtErfuellt ∧
+    { e with verschweigt := .nein }.beurteile .ja = .nichtErfuellt ∧
+    { e with variante := .taeuschen }.beurteile .ja = .nichtErfuellt ∧
+    { e with variante := .taeuschen, verleitetDurchTaeuschung := .ja }.beurteile .ja = .strafbar (Rahmen.bisOderGeld 12 720) ∧
+    { e with nichtigOderAufgehoben := .offen, vorsatz := .nein }.beurteile .ja = .nichtErfuellt ∧
+    { e with nichtigOderAufgehoben := .nein, vorsatz := .nein }.beurteile .ja = .nichtErfuellt ∧
+    { e with vorsatz := .offen }.beurteile .ja = .offen := by decide
 
-/-- **Satz (Verfolgung nur auf Verlangen):** Ohne Verlangen ist die Tat nicht verfolgbar, mit Verlangen verfolgbar, offen bleibt offen; die Verfolgung
-    ist von der Prüfung des Tatbestands unabhängig (eigener Ausgang). -/
+/-- **Satz (Verfolgung nur auf Verlangen, Abs 3 Satz 2):** Ohne Verlangen ist die strafbare Tat nicht zu verfolgen, mit Verlangen strafbar, ohne Angabe offen; der
+    Tatbestand und die Bedingung des Satzes 1 bleiben davon unberührt (fehlt der Tatbestand, spielt das Verlangen keine Rolle). -/
 theorem verfolgung_nur_auf_verlangen :
-    verfolgung193 .ja = .verfolgbar ∧ verfolgung193 .nein = .nichtVerfolgbar ∧ verfolgung193 .offen = .offen := by decide
+    let e : Ehetaeuschung := ⟨.verschweigen, .ja, .nein, .ja, .ja⟩
+    e.beurteile .ja = .strafbar (Rahmen.bisOderGeld 12 720) ∧
+    e.beurteile .nein = .nichtVerfolgbar (Rahmen.bisOderGeld 12 720) ∧
+    e.beurteile .offen = .offen ∧
+    { e with vorsatz := .nein }.beurteile .nein = .nichtErfuellt ∧
+    { e with nichtigOderAufgehoben := .nein }.beurteile .nein = .derzeitNichtStrafbar (Rahmen.bisOderGeld 12 720) := by decide
 
 /-- **Satz (§ 17):** Beide Delikte sind Vergehen; § 192 mit drei Jahren liegt genau auf der Grenze. -/
 theorem vergehen_grenzen :

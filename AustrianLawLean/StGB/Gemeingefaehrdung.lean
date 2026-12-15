@@ -75,7 +75,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Nicht modelliert
 
 * Versuch (§ 15), Beteiligung, Konkurrenzen (vor allem mit §§ 88, 89, 125 ff, 169), Strafzumessung, Verjährung (§ 57), die Begriffe „Leib oder Leben (§ 89)“ und „Behörde (§ 151 Abs 3)“, „Absicht (§ 5 Abs 2)“, „weiß (§ 5 Abs 3)“ im Einzelnen (sie bleiben Wertungen).
-* @nicht-modelliert p175/abs1: die Aufzählung der Gegenstände (Kernbrennstoff, radioaktiver Stoff, Sprengstoff, Bestandteil, Vorrichtung); die Gegenstandsart ist als eine Wertung `gegenstand` nachgebildet.
+* @nicht-modelliert p175/abs1: die Aufzählung der Gegenstände (Kernbrennstoff, radioaktiver Stoff, Sprengstoff, Bestandteil, Vorrichtung); die Gegenstandsart steckt in den Wertungen `anfertigenErwerbenBesitzen` und `ueberlassenAnWissenden` der Struktur `Vorbereitung`; das Modell unterscheidet die Gegenstände nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -253,7 +253,8 @@ inductive Lesart where
 
 /-- Fahrlässigkeit hinsichtlich Tathandlung und Gefahr (Wertungen des Aufrufers). -/
 structure Fahrlaessigkeit where
-  /-- Die Tathandlung ist fahrlässig gesetzt. -/
+  /-- Die Tathandlung ist fahrlässig gesetzt. `nein` heißt hier: nicht fahrlässig, die Tathandlung ist vorsätzlich oder ohne Schuld (die Rechtssätze RS0095001/3, RS0095036 verlangen
+      vorsätzliche **oder** fahrlässige Tathandlung; die Lesart `nurGefahr` wertet das Feld nicht aus, es kommt nur auf die Fahrlässigkeit bei der Gefahr an). -/
   handlung : Wertung := .offen
   /-- Die Gefahr ist fahrlässig herbeigeführt. -/
   gefahr : Wertung := .offen
@@ -511,45 +512,52 @@ def Vorbereitung.tatbestand (l : AbsichtLesart) (v : Vorbereitung) : Wertung :=
   | .nurErwerb => oder (und v.absicht v.anfertigenErwerbenBesitzen) v.ueberlassenAnWissenden
 
 /-- Die tätige Reue des Abs 2: freiwillig, bevor die Behörde (§ 151 Abs 3) vom Verschulden erfahren hat, wird der Gegenstand der
-    Behörde übergeben, ihr die Habhaftwerdung ermöglicht oder sonst die Gefahr beseitigt, dass der Gegenstand zu einer Tat nach
-    § 171 oder § 173 gebraucht wird. Nach OGH RS0095045 genügt ein bloßes Bemühen nicht: `gefahrBeseitigt` verlangt den Erfolg.
+    Behörde übergeben (`uebergeben`), ihr die Habhaftwerdung ermöglicht (`habhaftwerdung`) oder sonst die Gefahr beseitigt
+    (`gefahrBeseitigt`), dass der Gegenstand zu einer Tat nach § 171 oder § 173 gebraucht wird. Die drei Alternativen sind „oder“-verknüpft;
+    nach OGH RS0095045 genügt ein bloßes Bemühen nicht, `gefahrBeseitigt` verlangt den Erfolg.
     @key p175/abs2 -/
-def aufhebung175 (freiwillig vorBehoerde gefahrBeseitigt : Wertung) : Wertung :=
-  und freiwillig (und vorBehoerde gefahrBeseitigt)
+def aufhebung175 (freiwillig vorBehoerde uebergeben habhaftwerdung gefahrBeseitigt : Wertung) : Wertung :=
+  und freiwillig (und vorBehoerde (oder uebergeben (oder habhaftwerdung gefahrBeseitigt)))
 
 /-- **§ 175 StGB** (Abs 1 und Abs 2): Vorbereitungsdelikt mit Strafaufhebungsgrund. Ein feststehender Mangel des Tatbestands schlägt
     einen offenen Strafaufhebungsgrund (`ausMitAufhebung`).
     @key p175/abs1 -/
-def beurteile175 (l : AbsichtLesart) (v : Vorbereitung) (freiwillig vorBehoerde gefahrBeseitigt : Wertung) : Ergebnis :=
-  AustrianLawLean.StGB.GefahrRahmen.ausMitAufhebung (v.tatbestand l) (aufhebung175 freiwillig vorBehoerde gefahrBeseitigt) rahmen175
+def beurteile175 (l : AbsichtLesart) (v : Vorbereitung) (freiwillig vorBehoerde uebergeben habhaftwerdung gefahrBeseitigt : Wertung) : Ergebnis :=
+  AustrianLawLean.StGB.GefahrRahmen.ausMitAufhebung (v.tatbestand l) (aufhebung175 freiwillig vorBehoerde uebergeben habhaftwerdung gefahrBeseitigt) rahmen175
 
 /-! ## §§ 176 und 177: Gemeingefährdung -/
 
 /-- Sachverhalt zu §§ 176 und 177 (Tatseite). -/
 structure Gemeingefahr where
-  /-- Die Gefahr wurde durch eine der in §§ 169, 171, 173 (bei § 177: §§ 170, 172, 174) mit Strafe bedrohten Handlungen herbeigeführt
-      (Wertung; dann sind §§ 176 und 177 nicht anwendbar, die Tat richtet sich nach der besonderen Bestimmung). -/
-  durchBesondereHandlung : Wertung := .offen
+  /-- § 176: Die Gefahr wurde durch eine der in §§ 169, 171, 173 mit Strafe bedrohten Handlungen herbeigeführt
+      (Wertung; dann ist § 176 nicht anwendbar, die Tat richtet sich nach der besonderen Bestimmung). -/
+  durchHandlung169_171_173 : Wertung := .offen
+  /-- § 177: Die Gefahr wurde durch eine der in §§ 170, 172, 174 mit Strafe bedrohten Handlungen herbeigeführt
+      (Wertung; dann ist § 177 nicht anwendbar). -/
+  durchHandlung170_172_174 : Wertung := .offen
   /-- Die Gefahr nach § 176 Abs 1. -/
   gefahr : GefahrMehrere
   /-- Folgen der Tat. -/
   folgen : Folgen
 
-/-- Die objektive Tat nach §§ 176 und 177 Abs 1: Gefahr, „anders als“ durch die besonderen Handlungen. -/
-def Gemeingefahr.tatbestand (g : Gemeingefahr) : Wertung := und (nicht g.durchBesondereHandlung) g.gefahr.vorhanden
+/-- Die objektive Tat nach § 176: Gefahr, „anders als“ durch die Handlungen der §§ 169, 171, 173. -/
+def Gemeingefahr.tatbestand176 (g : Gemeingefahr) : Wertung := und (nicht g.durchHandlung169_171_173) g.gefahr.vorhanden
+
+/-- Die objektive Tat nach § 177 Abs 1: Gefahr, „anders als“ durch die Handlungen der §§ 170, 172, 174. -/
+def Gemeingefahr.tatbestand177 (g : Gemeingefahr) : Wertung := und (nicht g.durchHandlung170_172_174) g.gefahr.vorhanden
 
 /-- **§ 176 StGB** (Abs 1 und Abs 2): vorsätzlich; `vorsatz` ist der Vorsatz auf die konkrete Gemeingefährdung (OGH RS0118702, RS0112558).
     Abs 2 verweist auf § 169 Abs 3.
     @key p176/abs1
     @key p176/abs2 -/
 def vorsaetzlich176 (g : Gemeingefahr) (vorsatz : Wertung) : Ergebnis :=
-  vorsatzFolgen.beurteile (und g.tatbestand vorsatz) g.folgen
+  vorsatzFolgen.beurteile (und g.tatbestand176 vorsatz) g.folgen
 
 /-- **§ 177 StGB** (Abs 1 und Abs 2): fahrlässig; Abs 2 verweist auf § 170 Abs 2.
     @key p177/abs1
     @key p177/abs2 -/
 def fahrlaessig177 (l : Lesart) (g : Gemeingefahr) (f : Fahrlaessigkeit) : Ergebnis :=
-  fahrlaessigFolgen.beurteile (und g.tatbestand (f.erfuellt l)) g.folgen
+  fahrlaessigFolgen.beurteile (und g.tatbestand177 (f.erfuellt l)) g.folgen
 
 /-! ## § 187: Hinderung der Bekämpfung einer Gemeingefahr -/
 
@@ -572,6 +580,16 @@ def rahmen187 : Rahmen := Rahmen.bis' 36
     @key p187/t1 -/
 def Hinderung.beurteile (h : Hinderung) : Ergebnis :=
   AustrianLawLean.StGB.GefahrRahmen.aus (und h.massnahmeNotwendig (und (oder h.vereitelt h.erschwert) h.vorsatz)) rahmen187
+
+/-! ## Gemeinsame Wortlautfrage zu den Folgen der Umweltdelikte -/
+
+/-- Wortlautfrage zu „Hat die Tat eine der im § 169 Abs. 3 genannten Folgen“: Ist die Grundtat (Abs 1 bzw. Handlung nach Abs 1/2) oder nur die Tat mit Erfolg (Abs 2 Satz 1 bzw. Abs 4 Satz 1 des § 177b) gemeint? Gilt für §§ 177b, 177c, 180, 181, 181b bis 181e. -/
+inductive FolgenBezug where
+  /-- Die Grundtat oder die Tat mit Erfolg. -/
+  | anTat
+  /-- Nur die Tat mit Erfolg. -/
+  | anErfolg
+  deriving DecidableEq, Repr
 
 /-! ## Sätze zu den Tatbeständen und Strafdrohungen -/
 
@@ -628,25 +646,32 @@ theorem lesart175_weicht_ab :
     nicht; mit allen drei Voraussetzungen ist die Tat nicht zu bestrafen, der Tatbestand bleibt aber erfüllt. -/
 theorem aufhebung175_nur_mit_erfolg :
     let v : Vorbereitung := ⟨.ja, .ja, .nein⟩
-    beurteile175 .fuerAlle v .ja .ja .nein = .strafbar rahmen175 ∧
-    beurteile175 .fuerAlle v .ja .ja .ja = .strafaufgehoben rahmen175 ∧
-    beurteile175 .fuerAlle v .nein .ja .ja = .strafbar rahmen175 ∧
-    beurteile175 .fuerAlle v .ja .nein .ja = .strafbar rahmen175 := by decide
+    beurteile175 .fuerAlle v .ja .ja .nein .nein .nein = .strafbar rahmen175 ∧
+    beurteile175 .fuerAlle v .ja .ja .nein .nein .ja = .strafaufgehoben rahmen175 ∧
+    beurteile175 .fuerAlle v .ja .ja .ja .nein .nein = .strafaufgehoben rahmen175 ∧
+    beurteile175 .fuerAlle v .ja .ja .nein .ja .nein = .strafaufgehoben rahmen175 ∧
+    beurteile175 .fuerAlle v .nein .ja .nein .nein .ja = .strafbar rahmen175 ∧
+    beurteile175 .fuerAlle v .ja .nein .nein .nein .ja = .strafbar rahmen175 := by decide
 
 /-- **Satz:** Ist die Beseitigung offen, ist der Ausgang offen; ist der Tatbestand nicht erfüllt, schlägt das einen offenen
     Strafaufhebungsgrund. -/
 theorem beurteile175_offen_und_kein_tatbestand :
     let v : Vorbereitung := ⟨.ja, .ja, .nein⟩
     let w : Vorbereitung := ⟨.nein, .nein, .nein⟩
-    beurteile175 .fuerAlle v .ja .ja .offen = .offen ∧
-    beurteile175 .fuerAlle w .offen .offen .offen = .nichtErfuellt := by decide
+    beurteile175 .fuerAlle v .ja .ja .nein .nein .offen = .offen ∧
+    beurteile175 .fuerAlle w .offen .offen .offen .offen .offen = .nichtErfuellt := by decide
 
 /-- **Satz (Subsidiarität in §§ 176 und 177):** Wurde die Gefahr durch eine der besonderen Handlungen herbeigeführt, ist § 176 (und
     § 177) nicht erfüllt, auch wenn die Gefahr vorliegt; das heißt nicht „straflos“, sondern die besondere Bestimmung gilt. Steht
     das fest nicht, ist die Gefahr entscheidend. -/
-theorem besondere_handlung_schliesst_176_aus (g : Gemeingefahr) (h : g.durchBesondereHandlung = .ja) (v : Wertung) :
+theorem besondere_handlung_schliesst_176_aus (g : Gemeingefahr) (h : g.durchHandlung169_171_173 = .ja) (v : Wertung) :
     vorsaetzlich176 g v = .nichtErfuellt := by
-  simp [vorsaetzlich176, Gemeingefahr.tatbestand, h, und, nicht, Stufenrahmen.beurteile, Stufenrahmen.beurteileStufe]
+  simp [vorsaetzlich176, Gemeingefahr.tatbestand176, h, und, nicht, Stufenrahmen.beurteile, Stufenrahmen.beurteileStufe]
+
+/-- **Satz (Subsidiarität in § 177):** Eine Handlung nach §§ 170, 172, 174 schließt § 177 aus; die für § 176 genannten Handlungen tun das nicht. -/
+theorem besondere_handlung_schliesst_177_aus (l : Lesart) (g : Gemeingefahr) (h : g.durchHandlung170_172_174 = .ja) (f : Fahrlaessigkeit) :
+    fahrlaessig177 l g f = .nichtErfuellt := by
+  simp [fahrlaessig177, Gemeingefahr.tatbestand177, h, und, nicht, Stufenrahmen.beurteile, Stufenrahmen.beurteileStufe]
 
 /-- **Satz:** Die Gefahr für fremdes Eigentum in großem Ausmaß genügt auch ohne Gefahr für Menschen (§ 176 Abs 1); fehlen beide, ist
     der Tatbestand nicht erfüllt. -/
@@ -695,17 +720,21 @@ theorem tatbestaende_und :
     (Sprengmittel.tatbestand ⟨.nein, .ja, ⟨.ja, .nein⟩, keineFolgen⟩ = .nein) ∧
     (Sprengmittel.tatbestand ⟨.ja, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ = .nein) ∧
     (Sprengmittel.tatbestand ⟨.ja, .ja, ⟨.nein, .nein⟩, keineFolgen⟩ = .nein) ∧
-    (Gemeingefahr.tatbestand ⟨.nein, ⟨.ja, .nein⟩, keineFolgen⟩ = .ja) ∧
-    (Gemeingefahr.tatbestand ⟨.ja, ⟨.ja, .nein⟩, keineFolgen⟩ = .nein) ∧
-    (Gemeingefahr.tatbestand ⟨.nein, ⟨.nein, .nein⟩, keineFolgen⟩ = .nein) ∧
+    (Gemeingefahr.tatbestand176 ⟨.nein, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ = .ja) ∧
+    (Gemeingefahr.tatbestand176 ⟨.ja, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ = .nein) ∧
+    (Gemeingefahr.tatbestand176 ⟨.nein, .ja, ⟨.ja, .nein⟩, keineFolgen⟩ = .ja) ∧
+    (Gemeingefahr.tatbestand176 ⟨.nein, .nein, ⟨.nein, .nein⟩, keineFolgen⟩ = .nein) ∧
+    (Gemeingefahr.tatbestand177 ⟨.nein, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ = .ja) ∧
+    (Gemeingefahr.tatbestand177 ⟨.nein, .ja, ⟨.ja, .nein⟩, keineFolgen⟩ = .nein) ∧
+    (Gemeingefahr.tatbestand177 ⟨.ja, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ = .ja) ∧
     fahrlaessig172 .nurGefahr ⟨.nein, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .ja⟩ = .nichtErfuellt ∧
     fahrlaessig174 .nurGefahr ⟨.ja, .ja, ⟨.nein, .nein⟩, keineFolgen⟩ ⟨.ja, .ja⟩ = .nichtErfuellt ∧
-    fahrlaessig177 .nurGefahr ⟨.ja, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .ja⟩ = .nichtErfuellt ∧
-    fahrlaessig177 .nurGefahr ⟨.nein, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .ja⟩ = .strafbar (Rahmen.bisOderGeld 12 720) ∧
-    fahrlaessig177 .nurGefahr ⟨.nein, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .nein⟩ = .nichtErfuellt ∧
+    fahrlaessig177 .nurGefahr ⟨.nein, .ja, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .ja⟩ = .nichtErfuellt ∧
+    fahrlaessig177 .nurGefahr ⟨.nein, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .ja⟩ = .strafbar (Rahmen.bisOderGeld 12 720) ∧
+    fahrlaessig177 .nurGefahr ⟨.nein, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ ⟨.ja, .nein⟩ = .nichtErfuellt ∧
     vorsaetzlich171 ⟨.nein, ⟨.ja, .nein⟩, keineFolgen⟩ .ja = .nichtErfuellt ∧
-    vorsaetzlich176 ⟨.nein, ⟨.nein, .nein⟩, keineFolgen⟩ .ja = .nichtErfuellt ∧
-    vorsaetzlich176 ⟨.nein, ⟨.ja, .nein⟩, keineFolgen⟩ .ja = .strafbar (Rahmen.vonBis 12 120) := by decide
+    vorsaetzlich176 ⟨.nein, .nein, ⟨.nein, .nein⟩, keineFolgen⟩ .ja = .nichtErfuellt ∧
+    vorsaetzlich176 ⟨.nein, .nein, ⟨.ja, .nein⟩, keineFolgen⟩ .ja = .strafbar (Rahmen.vonBis 12 120) := by decide
 
 /-- **Satz (Feuersbrunst, Lesart der Rechtsprechung, OGH RS0095009):** Vorsätzliche Tathandlung mit fahrlässig herbeigeführter
     Feuersbrunst ist § 170; nach der strengen Lesart nicht. -/

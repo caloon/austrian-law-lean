@@ -23,9 +23,9 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 184 (5 Tr
 
 ## Spannungen
 
-**OGH und OLG zum Merkmal der medizinischen Rationalität (Lesarten `Lesart.ogh` und `Lesart.olg`):**
-* Der OGH sagt, es sei für den Tatbestand unerheblich, ob nach medizinisch-naturwissenschaftlichen Erkenntnissen vorgegangen wird (RS0094970); das OLG Wien (Oberlandesgericht) verlangt ein Mindestmaß an Rationalität und scheidet Geist- und Wunderheiler aus (RG0000047).
-  Das Modell entscheidet nicht, sondern führt beide Lesarten mit einem Satz vor (`lesarten_weichen_ab_gdw`). Der Wortlaut („eine Tätigkeit, die den Ärzten vorbehalten ist“) sagt dazu nichts.
+**OGH und OLG zum Merkmal der medizinischen Rationalität (Lesarten ogh und olg im Modell):**
+* Der OGH sagt, es sei für den Tatbestand unerheblich, ob nach medizinisch-naturwissenschaftlichen Erkenntnissen vorgegangen wird (RS0094970); das OLG Graz (Oberlandesgericht, 9 Bs 254/05d) verlangt ein Mindestmaß an Rationalität und scheidet Geist- und Wunderheiler aus (RG0000047).
+  Das Modell entscheidet nicht, sondern führt beide Lesarten in einem Satz des Moduls vor (lesarten_weichen_ab_gdw). Der Wortlaut („eine Tätigkeit, die den Ärzten vorbehalten ist“) sagt dazu nichts.
 
 ## Befunde
 

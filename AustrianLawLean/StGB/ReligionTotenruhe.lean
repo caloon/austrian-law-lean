@@ -129,7 +129,7 @@ structure Totenruhe where
   mitgliedKriminelleVereinigung : Wertung := .offen
   /-- Abs 2: Schmuck von einer Beisetzungs-, Aufbahrungs- oder Totengedenkstätte entfernen (Wertung). -/
   schmuckEntfernt : Wertung := .offen
-  /-- Vorsatz für die Abs 1a, 1b und 2 (§ 7 Abs 1; Wertung). -/
+  /-- Vorsatz auf die Handlung (§ 7 Abs 1; Wertung) für alle Absätze (Abs 1, 1a, 1b und 2). -/
   vorsatz : Wertung := .offen
 
 /-- Strafdrohung des Abs 1: bis zu sechs Monaten oder 360 Tagessätzen. -/
@@ -141,10 +141,10 @@ def rahmen190Abs1b : Rahmen := Rahmen.bis' 36
 /-- Strafdrohung des Abs 2: bis zu drei Monaten oder 180 Tagessätzen. -/
 def rahmen190Abs2 : Rahmen := Rahmen.bisOderGeld 3 180
 
-/-- **§ 190 Abs 1 StGB:** Entziehen, Wegschaffen, Misshandeln, Verunehren; Vorsatz auch auf den Leichnam (OGH RS0095027).
+/-- **§ 190 Abs 1 StGB:** Entziehen, Wegschaffen, Misshandeln, Verunehren; vorsätzlich (§ 7 Abs 1, `vorsatz`), der Vorsatz erfasst auch den Leichnam (OGH RS0095027).
     @key p190/abs1 -/
 def Totenruhe.beurteileAbs1 (t : Totenruhe) : Ergebnis :=
-  aus (und (oder t.entziehenOderWegschaffen t.misshandelnOderVerunehren) t.vorsatzLeichnam) rahmen190Abs1
+  aus (und (oder t.entziehenOderWegschaffen t.misshandelnOderVerunehren) (und t.vorsatz t.vorsatzLeichnam)) rahmen190Abs1
 
 /-- **§ 190 Abs 1a StGB:** Organentnahme trotz ausdrücklicher Ablehnung.
     @key p190/abs1a -/
@@ -217,6 +217,9 @@ theorem totenruhe_rahmen :
     { keineTotenruhe with entziehenOderWegschaffen := .ja }.beurteileAbs1 = .strafbar (Rahmen.bisOderGeld 6 360) ∧
     { keineTotenruhe with misshandelnOderVerunehren := .ja }.beurteileAbs1 = .strafbar (Rahmen.bisOderGeld 6 360) ∧
     { keineTotenruhe with misshandelnOderVerunehren := .ja, vorsatzLeichnam := .nein }.beurteileAbs1 = .nichtErfuellt ∧
+    { keineTotenruhe with misshandelnOderVerunehren := .ja, vorsatz := .nein }.beurteileAbs1 = .nichtErfuellt ∧
+    { keineTotenruhe with entziehenOderWegschaffen := .ja, vorsatz := .nein }.beurteileAbs1 = .nichtErfuellt ∧
+    { keineTotenruhe with entziehenOderWegschaffen := .ja, vorsatz := .offen }.beurteileAbs1 = .offen ∧
     { keineTotenruhe with misshandelnOderVerunehren := .ja, vorsatzLeichnam := .offen }.beurteileAbs1 = .offen ∧
     keineTotenruhe.beurteileAbs1 = .nichtErfuellt ∧
     { keineTotenruhe with organEntnahmeTrotzAblehnung := .ja }.beurteileAbs1a = .strafbar (Rahmen.bis' 24) ∧

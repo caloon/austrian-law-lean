@@ -68,7 +68,7 @@ Keine belegten. Der Wortlaut „Hat die Tat eine der im § 169 Abs. 3 genannten 
 
 * **Gestufte Strafdrohungen (`rahmen_grenzen`):** Je Norm Grundrahmen (Gefahr, Abs 1), Rahmen bei Erfolg (Abs 2 Satz 1) und bei den Folgen des § 169 Abs 3 beziehungsweise § 170 Abs 2 (Abs 2 Satz 2); die strengste erfüllte Stufe bestimmt den Rahmen, eine offene strengere lässt das Ergebnis offen.
 * **Die Grenze von 50 000 Euro (`grenze_50000_in_180`):** „übersteigt“ ist streng; genau 50 000 Euro genügen nicht, ein Cent mehr genügt.
-* **Irrtum über Rechtsvorschriften (§ 183a, `schuld_fall`, `cover183a`):** Wer sich nicht bekannt gemacht hat, obwohl er dazu verpflichtet war, oder dem der Irrtum vorzuwerfen ist, bleibt vorsätzlich (beziehungsweise fahrlässig) strafbar; ein entschuldbarer Irrtum nimmt den Vorsatz. Alle vierzehn Normen dieses Moduls liegen in einer der Listen des § 183a.
+* **Irrtum über Rechtsvorschriften (§ 183a, `schuld_fall`):** Wer sich nicht bekannt gemacht hat, obwohl er dazu verpflichtet war, oder dem der Irrtum vorzuwerfen ist, bleibt vorsätzlich (beziehungsweise fahrlässig) strafbar; ein entschuldbarer Irrtum nimmt den Vorsatz. Die Schuldform je Norm (Abs 1 vorsätzlich, Abs 2 fahrlässig oder grob fahrlässig) steht als Bedeutung des Parameters `Schuld.uebrige` fest, nicht als Tabelle.
 * **Tätige Reue (§ 183b, `reue_faelle`):** Sie gilt für §§ 180, 181 und 181b bis 183, nicht für § 181a; ohne tatsächliche Beseitigung, bei behördlichem Auftrag (OGH RS0132045), nach Kenntnis der Behörde oder nach schon eingetretener Schädigung greift sie nicht.
 * **Fahrlässig nie strenger (`fahrlaessig_nie_strenger`):** Jede fahrlässige Norm hat in jeder Stufe eine niedrigere Obergrenze als ihr vorsätzliches Gegenstück.
 * **Annahmen:** Alle Merkmale sind Wertungen (Voreinstellung `offen`); die Schuld (Vorsatz, Fahrlässigkeit, grobe Fahrlässigkeit nach § 6 Abs 3) ist als Wertung `Schuld.uebrige` ein Parameter. Die Verweise auf § 167 Abs 4 (Abs 2 des § 183b „dem Sinne nach“) bildet das Modell als Beseitigung durch Dritte mit ernstlichem Bemühen des Täters nach; wie weit „dem Sinne nach“ geht, steht im Gesetz nicht.
@@ -78,6 +78,7 @@ Keine belegten. Der Wortlaut „Hat die Tat eine der im § 169 Abs. 3 genannten 
 
 * @nicht-modelliert p181f/abs2: Begriffsbestimmung der geschützten wildlebenden Tier- und Pflanzenarten durch Verweis auf die Anhänge der Richtlinien 92/43/EWG und 2009/147/EG; die Arten sind Wertung `Tierart.geschuetzteArt`.
 * @nicht-modelliert p181h/abs2: Begriffsbestimmung des Lebensraums innerhalb eines geschützten Gebiets durch Verweis auf die Richtlinien; der Lebensraum ist Wertung `Lebensraum.imGeschuetztenGebiet`.
+* Die Zuordnung der Normen zu den Schuldformen des § 183a als Tabelle (sie wäre von keiner Berechnung benutzt worden); die Wahl der richtigen Schuldform trifft der Aufrufer mit `Schuld.uebrige`. `mitReue` verlangt die Angabe der Norm (nur § 181a ist von der tätigen Reue ausgenommen); die Verknüpfung der einzelnen `beurteile…`-Funktionen mit § 183b ist nicht erfolgt.
 * Konkurrenzen, Versuch, Strafzumessung, Verjährung, die verwaltungsrechtlichen Vorschriften und Aufträge, gegen die gehandelt wird (Wertung `entgegen`), „Abfälle“, „gefährliche Tätigkeit“, „Anlage“ und „nicht unerhebliche Menge“ im Einzelnen, Verordnung 1013/2006/EG.
 
 Keine Rechtsauskunft. Siehe README.
@@ -116,33 +117,12 @@ inductive Norm where
   | n180 | n181 | n181a | n181b | n181c12 | n181c3 | n181d | n181e | n181f | n181g | n181h | n181i | n182 | n183
   deriving DecidableEq, Repr
 
-/-- Die Schuldform, mit der § 183a die jeweilige Norm erweitert: Abs 1 (vorsätzlich), Abs 2 (fahrlässig) oder Abs 2 (grob fahrlässig); `none`, wenn § 183a die Norm nicht nennt. -/
-inductive Schuldform where
-  | vorsaetzlich
-  | fahrlaessig
-  | grobFahrlaessig
-  deriving DecidableEq, Repr
-
-/-- Die Zuordnung nach § 183a Abs 1 (§§ 180, 181a, 181b, 181d, 181f, 181h, 182 vorsätzlich) und Abs 2 (§§ 181, 181c Abs 1 und 2, 183 fahrlässig; §§ 181c Abs 3, 181e, 181g, 181i grob fahrlässig). -/
-def Norm.form183a : Norm → Option Schuldform
-  | .n180 | .n181a | .n181b | .n181d | .n181f | .n181h | .n182 => some .vorsaetzlich
-  | .n181 | .n181c12 | .n183 => some .fahrlaessig
-  | .n181c3 | .n181e | .n181g | .n181i => some .grobFahrlaessig
-
 /-- Die Zuordnung nach § 183b Abs 1: tätige Reue für §§ 180, 181 und 181b bis 183 (nicht für § 181a). -/
 def Norm.reue183b : Norm → Bool
   | .n181a => false
   | _ => true
 
 /-! ## Gemeinsame Prüfung: Grund, Erfolg, Folgen -/
-
-/-- Wortlautfrage zu „Hat die Tat eine der im § 169 Abs. 3 genannten Folgen“: Ist die Tat des Abs 1 (Gefahr) oder nur die des Abs 2 Satz 1 (Erfolg) gemeint? -/
-inductive FolgenBezug where
-  /-- Die Tat nach Abs 1 oder Abs 2 Satz 1. -/
-  | anTat
-  /-- Nur die Tat nach Abs 2 Satz 1 (mit Erfolg). -/
-  | anErfolg
-  deriving DecidableEq, Repr
 
 /-- Die Rahmen einer Norm: Grundrahmen (Abs 1), Rahmen bei Erfolg (Abs 2 Satz 1) und bei den Folgen (Abs 2 Satz 2). -/
 structure Umweltrahmen where
@@ -494,7 +474,10 @@ theorem folgenBezug_lesarten :
     let b' : Beeintraechtigung := { b with gefahr := g, folgen := { keineFolgen with todEinesMenschen := .ja } }
     beurteile180 .anTat b' schuldVorsatz = .strafbar (Rahmen.vonBis 60 180) ∧
     beurteile180 .anErfolg b' schuldVorsatz = .strafbar (Rahmen.bis' 36) ∧
-    beurteile180 .anErfolg { b' with erfolg := { b.erfolg with verschlechterungBewirkt := .ja } } schuldVorsatz = .strafbar (Rahmen.vonBis 60 180) := by decide
+    beurteile180 .anErfolg { b' with erfolg := { b.erfolg with verschlechterungBewirkt := .ja } } schuldVorsatz = .strafbar (Rahmen.vonBis 60 180) ∧
+    beurteile180 .anTat { b with erfolg := { b.erfolg with verschlechterungBewirkt := .ja }, folgen := { keineFolgen with todEinesMenschen := .ja } } schuldVorsatz
+      = .strafbar (Rahmen.vonBis 60 180) ∧
+    beurteile180 .anTat { b with erfolg := { b.erfolg with verschlechterungBewirkt := .ja } } schuldVorsatz = .strafbar (Rahmen.vonBis 6 60) := by decide
 
 /-- **Satz (Grenze 50 000 Euro in § 180 Abs 1 Z 4 und Abs 2):** Genau 50 000 Euro Beseitigungsaufwand oder Schaden genügen nicht, ein Cent mehr genügt; ein unbekannter Betrag lässt den Ausgang offen. -/
 theorem grenze_50000_in_180 :
@@ -530,15 +513,6 @@ theorem schuld_fall :
     ({ uebrige := .ja, irrtum := .offen, nichtBekanntGemacht := .nein, irrtumSonstVorzuwerfen := .nein } : Schuld).wirksam = .offen ∧
     ({ uebrige := .nein, irrtum := .ja, nichtBekanntGemacht := .ja, irrtumSonstVorzuwerfen := .ja } : Schuld).wirksam = .nein ∧
     ({ uebrige := .offen, irrtum := .nein, nichtBekanntGemacht := .nein, irrtumSonstVorzuwerfen := .nein } : Schuld).wirksam = .offen := by decide
-
-/-- **Satz (§ 183a deckt alle Normen des Moduls):** Jede der vierzehn Normen ist in einer der Listen des § 183a genannt (die vorsätzlichen in Abs 1, die fahrlässigen und grob fahrlässigen in Abs 2). -/
-theorem cover183a :
-    Norm.form183a .n180 = some .vorsaetzlich ∧ Norm.form183a .n181a = some .vorsaetzlich ∧ Norm.form183a .n181b = some .vorsaetzlich ∧
-    Norm.form183a .n181d = some .vorsaetzlich ∧ Norm.form183a .n181f = some .vorsaetzlich ∧ Norm.form183a .n181h = some .vorsaetzlich ∧
-    Norm.form183a .n182 = some .vorsaetzlich ∧
-    Norm.form183a .n181 = some .fahrlaessig ∧ Norm.form183a .n181c12 = some .fahrlaessig ∧ Norm.form183a .n183 = some .fahrlaessig ∧
-    Norm.form183a .n181c3 = some .grobFahrlaessig ∧ Norm.form183a .n181e = some .grobFahrlaessig ∧
-    Norm.form183a .n181g = some .grobFahrlaessig ∧ Norm.form183a .n181i = some .grobFahrlaessig := by decide
 
 /-- **Satz (§ 181a, Lärm):** Alle Merkmale nötig; die Schuld auch. -/
 theorem laerm_faelle :
@@ -639,11 +613,9 @@ theorem reue_faelle :
     mitReue .n183 e (Reue.aufhebung { r with freiwillig := .nein, beseitigtDurchDritte := .ja } .nein) = .strafbar (Rahmen.bis' 36) ∧
     mitReue .n183 e (Reue.aufhebung { r with freiwillig := .nein, beseitigtDurchDritte := .ja, schonGeschaedigt := .ja } .ja) = .strafbar (Rahmen.bis' 36) := by decide
 
-/-- **Satz:** § 183b gilt für alle Normen dieses Moduls außer § 181a. -/
-theorem reue_gilt_ausser_181a :
-    Norm.reue183b .n181a = false ∧ Norm.reue183b .n180 = true ∧ Norm.reue183b .n181 = true ∧ Norm.reue183b .n181b = true ∧
-    Norm.reue183b .n181c12 = true ∧ Norm.reue183b .n181d = true ∧ Norm.reue183b .n181e = true ∧ Norm.reue183b .n181f = true ∧
-    Norm.reue183b .n181g = true ∧ Norm.reue183b .n181h = true ∧ Norm.reue183b .n181i = true ∧ Norm.reue183b .n182 = true ∧
-    Norm.reue183b .n183 = true := by decide
+/-- **Satz:** § 183b gilt für alle Normen dieses Moduls außer § 181a: Bei feststehender Reue ist die Tat nicht zu bestrafen, bei § 181a bleibt sie strafbar. -/
+theorem reue_gilt_ausser_181a (n : Norm) (r : Rahmen) :
+    mitReue n (.strafbar r) .ja = (if n = .n181a then .strafbar r else .strafaufgehoben r) := by
+  cases n <;> simp [mitReue, Norm.reue183b]
 
 end AustrianLawLean.StGB.Umwelt
