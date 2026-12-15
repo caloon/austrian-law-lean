@@ -165,7 +165,7 @@ Abgefragt: `ris.py judikatur "EStG 1988 §41" --gericht Vwgh` (54 Treffer) und
 Veranlagungszeitraums“ heißt: Antragsjahr höchstens Veranlagungsjahr plus fünf (das Ende des
 Veranlagungszeitraums ist der 31. Dezember). Die Tatbestände des § 41 Abs 1 sind Wahrheitswerte des
 Aufrufers; wie die Voraussetzungen im Einzelnen aussehen (§ 3 Abs 1 Z 32, 38, 42, § 69 usw.), ist
-nicht modelliert. Abs 2a Z 1 gilt nach dem Wortlaut („vorangegangenen Veranlagungsjahr“) nur im Jahr nach dem Veranlagungsjahr; im zweiten Folgejahr
+nicht modelliert. Abs 2a Z 1 gilt nach dem Wortlaut („für das vorangegangene Veranlagungsjahr“) nur im Jahr nach dem Veranlagungsjahr; im zweiten Folgejahr
 gibt es bis zu dessen Ablauf keine antragslose Veranlagung (die Lücke füllt das Modell nicht). Abs 4 Satz 4 knüpft an das Jahressechstel an: `neuberechnung`
 nimmt die Bemessungsgrundlage als Maßstab (Annahme), `neuberechnungMitSechstel` das Jahressechstel. Das Siebentel (Abs 4 Satz 5 und 6) rundet das Modell ab, der Text nennt keine Rundung. Die Bagatellgrenze
 des § 39 Abs 1 dritter Satz wirkt im Modell auf den Gesamtbetrag der anderen Einkünfte (Z 1). Beträge in Cent.
@@ -440,7 +440,7 @@ structure Antragslos where
   bedenken : Bool := false
 
 /-- § 41 Abs 2a Z 1: Nach Ende Juni des Folgejahres (also ab Juli) ohne Erklärung, mit
-    Voraussetzungen und einer Gutschrift von mindestens fünf Euro. Satz 1 spricht vom „vorangegangenen Veranlagungsjahr“; das
+    Voraussetzungen und einer Gutschrift von mindestens fünf Euro. Satz 1 sagt „für das vorangegangene Veranlagungsjahr“; das
     Modell liest das wörtlich: Z 1 gilt nur im Jahr nach dem Veranlagungsjahr (ab Juli). Im zweiten Folgejahr kennt der Text
     nur noch Z 2 (nach dessen Ablauf); das Modell füllt diese Lücke nicht (Annahme „Wortlaut“). Die Einleitung der Z 1 („Folgende Voraussetzungen müssen
     vorliegen“) verlangt alle drei Striche zugleich. @key p41/abs2a/z1/satz1 -/
