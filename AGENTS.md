@@ -229,7 +229,7 @@ prüfbar und aussagekräftig** ist:
    python3 tools/stellen.py   # Satzabdeckung (3d): jede Stelle der beanspruchten Paragraphen zugeordnet; nur Module mit Stellen-Tags
    python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
    python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
-   python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py
+   python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
