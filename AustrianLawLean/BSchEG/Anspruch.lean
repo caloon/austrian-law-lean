@@ -548,7 +548,8 @@ theorem andere_arbeit :
     pruefe { musterAnspruch with andereArbeitVerweigert := true, andereArbeitZumutbar := .offen } = .offen ∧
     pruefe { musterAnspruch with andereArbeitVerweigert := true, andereArbeitZumutbar := .nein } = .anspruch := by decide
 
-/-- Feststehend schlägt offen: Am Feiertag und ohne Lohnausfall ist die Antwort „nein“, auch bei offenen Wertungen. -/
+/-- Feststehend schlägt offen: Am Feiertag ist die Antwort „nein“, auch bei offenen Wertungen (ohne Lohnausfall:
+    `anspruchW_keinLohnausfall_nein`). -/
 theorem anspruchW_feiertag_nein :
     anspruchW { musterAnspruch with tag := ⟨2026, 12, 8⟩, schlechtwetter := .offen, ausnahme := .offen } = .nein := by decide
 

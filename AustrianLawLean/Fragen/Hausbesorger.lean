@@ -7,7 +7,7 @@ import AustrianLawLean.HbG.Beendigung
 
 Beispielfragen an die Module `HbG.Geltung`, `HbG.Entgelt` und `HbG.Beendigung`. Die Antworten gelten im Modell (siehe Dateikopf
 der Module). **Zeitbezug:** Das Gesetz gilt nur für Dienstverträge, die vor dem 1. Juli 2000 geschlossen wurden (§ 31 Abs 5); wer
-2026 noch darunter fällt, ist also seit mindestens 26 Jahren im Dienst. Die Fragen gehen von solchen Altverträgen aus und rechnen
+im Dezember 2026 noch darunter fällt, ist also seit mindestens 26 Jahren im Dienst. Die Fragen gehen von solchen Altverträgen aus und rechnen
 mit dem Stand 2026. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -68,8 +68,8 @@ theorem frage_ersatzwohnung :
   decide
 
 open HbG.Beendigung in
-/-- **Frage:** Mein Vater war seit 1985 Hausbesorger in unserem Haus und ist 2026 gestorben. Dürfen wir länger als einen Monat in der
-    Dienstwohnung bleiben? **Antwort:** Ja, drei Monate, weil das Dienstverhältnis mehr als zehn Jahre ohne Unterbrechung gedauert hat;
+/-- **Frage:** Mein Vater war seit 1985 ohne Unterbrechung Hausbesorger in unserem Haus und ist 2026 gestorben. Dürfen wir länger als einen Monat in der
+    Dienstwohnung bleiben? **Antwort:** Ja, drei Monate, weil das Dienstverhältnis ohne Unterbrechung zehn Jahre (hier 41) gedauert hat;
     verrichten wir die Hausbesorgerdienste weiter, fünf Monate (§ 24 Abs 2 und 3 HbG), jeweils gerechnet ab dem Todestag (§ 24 Abs 4).
     Die Räumungsfrist kann gerichtlich verlängert werden (§ 24 Abs 4, nicht modelliert). -/
 theorem frage_tod :

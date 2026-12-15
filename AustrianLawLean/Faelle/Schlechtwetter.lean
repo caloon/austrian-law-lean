@@ -11,7 +11,7 @@ Dachdeckergesellin, ihr vereinbarter Stundenlohn beträgt 20 Euro brutto, dazu e
 und ein Schmutzzuschlag von 0,80 Euro je Stunde. Am Dienstag, dem 8. Dezember 2026, regnet es den ganzen Tag, die Baustelle
 bleibt zu. Am Mittwoch, dem 9. Dezember 2026, regnet es noch immer, der Chef stellt die Arbeit ein, acht Arbeitsstunden fallen
 aus. Am Donnerstag, dem 10. Dezember 2026, ordnet der Chef an, dass Selma vier Stunden auf der Baustelle auf das Ende des Regens
-wartet; sie geht heim. Selma hat in diesem Schlechtwetterjahr (seit dem 1. November 2026) bisher 100 Halbstunden entschädigt
+wartet; auf der Baustelle steht ein beheizter Aufenthaltscontainer als Unterkunft zur Verfügung. Selma geht heim. Selma hat in diesem Schlechtwetterjahr (seit dem 1. November 2026) bisher 100 Halbstunden entschädigt
 bekommen.
 
 ## Was der Fall zeigt
@@ -23,7 +23,7 @@ bekommen.
   Schmutzzuschlag, § 6 Abs 1 Satz 2 und 3); 60 vH für acht Stunden sind 103,20 Euro. Die Grenze von 320 Stunden spielt keine
   Rolle, 100 von 640 Halbstunden sind verbraucht (`selma_anspruch_hoehe`).
 * **Anwesenheit (§ 5 Abs 2 Satz 3 BSchEG, `selma_anordnung`):** Die Anordnung von vier Stunden ist nicht rechtmäßig; Selma
-  behält den Anspruch, obwohl sie geht. Bei drei Stunden wäre der Anspruch verloren.
+  behält den Anspruch, obwohl sie geht. Bei drei Stunden wäre der Anspruch verloren, weil eine Unterkunft zur Verfügung steht.
 * **Rückerstattung (§ 8, § 10 Abs 1 BSchEG, `selma_erstattung`):** Für den Mittwoch bekommt der Arbeitgeber 134,16 Euro
   zurück, den Antrag kann er für den Abrechnungszeitraum Dezember 2026 bis zum 31. März 2027 stellen.
 
@@ -36,7 +36,8 @@ gilt ab 1. November 2026).
 
 ## Nicht modelliert
 
-* Ob am 9. Dezember Schlechtwetter im Sinne des § 3 vorliegt (Wertung, im Fall angenommen), die Entscheidung des Arbeitgebers
+* Ob am 9. und 10. Dezember Schlechtwetter im Sinne des § 3 vorliegt (Wertung, im Fall angenommen), ob der Container eine
+  „entsprechende“ Unterkunft ist (§ 5 Abs 2 Satz 3, im Fall angenommen), die Entscheidung des Arbeitgebers
   nach Anhörung des Betriebsrats (§ 5 Abs 1) und die Kriterien der Bauarbeiter-Urlaubs- und Abfertigungskasse (§ 3 Abs 2).
 * Dass die Lohnbestandteile 2026 in dieser Höhe vereinbart waren, die Umrechnung in Halbstunden und Fristen für den Fall,
   dass der Antrag verspätet kommt.

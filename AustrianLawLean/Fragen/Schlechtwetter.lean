@@ -14,12 +14,12 @@ namespace AustrianLawLean.Fragen.Schlechtwetter
 
 open BSchEG.Anspruch BSchEG.Hoehe in
 /-- **Frage:** Ich bin Geselle bei einem Dachdeckerbetrieb, mein Stundenlohn beträgt 20 Euro. Am Mittwoch, dem 9. Dezember 2026, regnet es so stark, dass die Arbeit eingestellt wird, und acht Arbeitsstunden fallen aus. Bekomme ich dafür 96 Euro Schlechtwetterentschädigung?
-    **Antwort:** Ja. Die Schlechtwetterentschädigung beträgt 60 vH des Lohns, der ohne Ausfall gebührt hätte (§ 6 Abs 1 BSchEG), bei 20 Euro und acht Stunden also 96 Euro. Annahmen: Das Schlechtwetter ist nach § 3 festgestellt, ich bin kein Angestellter und nicht sonst ausgenommen (§ 2), der Ausfall ist mit Lohnausfall verbunden, und ich habe keine zumutbare andere Arbeit verweigert. -/
+    **Antwort:** Ja. Die Schlechtwetterentschädigung beträgt 60 vH des Lohns, der ohne Ausfall gebührt hätte (§ 6 Abs 1 BSchEG), bei 20 Euro und acht Stunden also 96 Euro. Annahmen: Das Schlechtwetter ist nach § 3 festgestellt, ich bin kein Angestellter und nicht sonst ausgenommen (§ 2), der Ausfall ist mit Lohnausfall verbunden, ich habe keine zumutbare andere Arbeit verweigert und keine Anordnung zu bleiben missachtet, die Baustelle liegt im Inland, und in diesem Schlechtwetterjahr (seit 1. November 2026) sind noch keine Stunden entschädigt, die Grenze von 320 Stunden (§ 4 Abs 3) ist also nicht erreicht. -/
 theorem frage_acht_stunden :
     pruefe { geltung := geltung .dachdecker false false, ausnahme := .nein, schlechtwetter := .ja, lohnausfall := true,
              tag := ⟨2026, 12, 9⟩, andereArbeitVerweigert := false, andereArbeitZumutbar := .nein,
              anwesenheitAngeordnetMin := none, unterkunftVorhanden := false, verblieben := false } = .anspruch ∧
-    entschaedigung 2000 16 = 960000 := by decide
+    entschaedigung 2000 (kappung true 0 16) = 960000 := by decide
 
 open BSchEG.Anspruch in
 /-- **Frage:** Am Dienstag, dem 8. Dezember 2026 (Mariä Empfängnis), regnet es auf der Baustelle den ganzen Tag. Bekomme ich Schlechtwetterentschädigung?
@@ -43,7 +43,7 @@ theorem frage_erstattung :
 
 open BSchEG.Anspruch in
 /-- **Frage:** Mein Chef ordnet an, dass ich bei Dauerregen vier Stunden auf der Baustelle warte, bis der Regen aufhört. Ich gehe nach Hause. Verliere ich damit den Anspruch auf Schlechtwetterentschädigung?
-    **Antwort:** Nein. Der Arbeitgeber darf die Anwesenheit nur für nicht länger als drei Stunden im Tag und nur bei vorhandenen Unterkünften anordnen (§ 5 Abs 2 BSchEG); eine Anordnung von 240 Minuten ist nicht rechtmäßig. Bei einer Anordnung von genau drei Stunden (180 Minuten) mit Unterkunft wäre es anders: Wer dann geht, verliert den Anspruch. Annahmen: Dachdeckerbetrieb, ein Werktag (10. Dezember 2026), Schlechtwetter festgestellt, keine Ausnahme nach § 2, Lohnausfall, eine Unterkunft ist vorhanden. -/
+    **Antwort:** Nein. Der Arbeitgeber darf die Anwesenheit nur für nicht länger als drei Stunden im Tag und nur bei vorhandenen Unterkünften anordnen (§ 5 Abs 2 BSchEG); eine Anordnung von 240 Minuten ist nicht rechtmäßig. Bei einer Anordnung von genau drei Stunden (180 Minuten) mit Unterkunft wäre es anders: Wer dann geht, verliert den Anspruch. Annahmen: Dachdeckerbetrieb, ein Werktag (10. Dezember 2026), Schlechtwetter festgestellt, keine Ausnahme nach § 2, Lohnausfall, keine zumutbare andere Arbeit verweigert, eine entsprechende Unterkunft ist vorhanden (ob sie „entsprechend“ ist, wertet das Modell nicht). -/
 theorem frage_anwesenheit :
     anordnungRechtmaessig 240 true = false ∧ anordnungRechtmaessig 180 true = true ∧
     pruefe { geltung := geltung .dachdecker false false, ausnahme := .nein, schlechtwetter := .ja, lohnausfall := true,
