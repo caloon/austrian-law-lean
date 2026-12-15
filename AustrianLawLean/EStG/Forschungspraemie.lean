@@ -78,6 +78,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 108c (0 T
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechung gelesen).
 
 **Wortlautfragen:**
+* Jahrestag (einheitliche Regel im Paket EStG 5): Weil der Text hier mit „vor Ablauf“, „mehr als“, „Frist von“ oder „nach dem Beginn“ formuliert und die Richtung am Jahrestag nicht eindeutig ist, ist der Jahrestag `offen`; Fristen mit „binnen“, „innerhalb“, „bis“ oder „mindestens“ enden dagegen am Jahrestag (Lesart nach § 108 Abs 2 BAO, nicht gelesen) und geben ein sicheres Ergebnis (siehe `ZinsenLizenzgebuehren`).
 * Abs 1 Satz 1: „in Höhe von jeweils 14%“: Eine Rundung der Prämie sagt der Text nicht; das Modell gibt die Prämie als Bruch (Zähler `14 * Aufwendungen`, Nenner 100) und die auf einen Cent abgerundete Zahl gesondert aus (`praemieCent`).
 * Abs 2 Z 2 Strich 4 Satz 2: Die Aliquotierung des Höchstbetrags „entsprechend der Anzahl der Monate“; der Text sagt nicht, wie bei einem Rest unter einem Cent gerundet wird (das Modell rundet ab, `hoechstbetragAuftrag`).
 * Abs 2 Z 2 Strich 5 Satz 1: „bis zum Ablauf seines Wirtschaftsjahres“: Ob der letzte Tag des Wirtschaftsjahres noch zur Frist gehört, sagt der Text nicht; das Modell zählt ihn dazu (Lesart, `mitteilungRechtzeitig`).
@@ -100,7 +101,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * @nicht-modelliert p108c/abs2/z1/satz2: Zielsetzung der Forschung (Stand des Wissens vermehren, neue Anwendungen): Bewertung des Sachverhalts, im Modell nur als Eingabe
 * @nicht-modelliert p108c/abs2/z1/satz4: Verordnungsermächtigung (Kriterien der Aufwendungen, fiktiver Unternehmerlohn)
 * @nicht-modelliert p108c/abs3/satz4: Form der Antragstellung (elektronisch über FinanzOnline)
-* @nicht-modelliert p108c/abs4/satz1: Gutschrift auf dem Abgabenkonto oder Bescheid nach § 201 BAO oder Abs 4a: Abwicklung ohne Zahl oder Frist
 * @nicht-modelliert p108c/abs4/satz3: Gleichstellung der Prämien und Rückforderungsansprüche mit Abgaben vom Einkommen im Sinn der BAO; die Folgen stehen in der BAO (nicht Teil dieses Pakets)
 * @nicht-modelliert p108c/abs4/satz4: Anwendbarkeit der BAO-Vorschriften für wiederkehrend zu erhebende, selbst zu berechnende Abgaben; die Folgen stehen in der BAO (nicht Teil dieses Pakets)
 * @nicht-modelliert p108c/abs4/satz5: Verbuchung bei nicht rechtsfähigen Personenvereinigungen (Abwicklung)
@@ -115,18 +115,11 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * @nicht-modelliert p108c/abs8/z1: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
 * @nicht-modelliert p108c/abs8/z2: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
 * @nicht-modelliert p108c/abs8/z3: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
-* @nicht-modelliert p108c/abs8/z4/satz1: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
-* @nicht-modelliert p108c/abs8/z4/satz2: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
-* @nicht-modelliert p108c/abs8/z4/satz3: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
-* @nicht-modelliert p108c/abs8/z5/satz1: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
-* @nicht-modelliert p108c/abs8/z5/satz2: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
+* @nicht-modelliert p108c/abs8/z4/satz3: Ergänzender Hinweis auf das Ergebnis des Datenvergleichs im Gutachten (Inhalt des Gutachtens, keine Rechenregel)
 * @nicht-modelliert p108c/abs8/z6/satz1: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
 * @nicht-modelliert p108c/abs8/z6/satz2: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
 * @nicht-modelliert p108c/abs8/z7: Erstellung der Gutachten durch die FFG (Datenverarbeitung, Aufbewahrung, Datenvergleich, Verordnungsermächtigung): Verfahren und Datenschutz, keine Rechenregel
-* @nicht-modelliert p108c/abs9/s1/satz1: Form der Glaubhaftmachung und des Nachweises (Gutachten der FFG, Bestätigung eines Wirtschaftsprüfers, Verweis auf das UGB): Formvorschrift
-* @nicht-modelliert p108c/abs9/s1/satz2: Form der Glaubhaftmachung und des Nachweises (Gutachten der FFG, Bestätigung eines Wirtschaftsprüfers, Verweis auf das UGB): Formvorschrift
-* @nicht-modelliert p108c/abs9/s1/satz3: Form der Glaubhaftmachung und des Nachweises (Gutachten der FFG, Bestätigung eines Wirtschaftsprüfers, Verweis auf das UGB): Formvorschrift
-* @nicht-modelliert p108c/abs9/s1/satz4: Form der Glaubhaftmachung und des Nachweises (Gutachten der FFG, Bestätigung eines Wirtschaftsprüfers, Verweis auf das UGB): Formvorschrift
+* @nicht-modelliert p108c/abs9/s1/satz4: Sinngemäße Anwendung des § 275 UGB (Verweis auf eine Vorschrift außerhalb des Pakets)
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -150,12 +143,30 @@ def praemieZaehler (aufwendungenCent : Nat) : Nat := 14 * aufwendungenCent
 /-- Die Prämie in Cent, abgerundet (Lesart, siehe Wortlautfragen). -/
 def praemieCent (aufwendungenCent : Nat) : Nat := praemieZaehler aufwendungenCent / 100
 
-/-- § 108c Abs 1 Satz 2: Die Prämien stellen keine Betriebseinnahmen dar.
+/-- Vorschriften, für die § 108c Abs 1 Satz 2 die Anwendung auf die Prämien regelt. -/
+inductive Vorschrift where
+  /-- § 6 Z 10 EStG 1988. -/
+  | paragraph6Z10
+  /-- § 20 Abs 2 EStG 1988. -/
+  | paragraph20Abs2
+  /-- Jede andere Vorschrift: Satz 2 sagt dazu nichts. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 108c Abs 1 Satz 2: Die Prämien stellen keine Betriebseinnahmen dar (erste Satzhälfte); § 6 Z 10 und § 20 Abs 2 sind auf sie nicht anwendbar (zweite Satzhälfte). Für andere Vorschriften sagt der Satz nichts (`none`).
     @key p108c/abs1/satz2 -/
 def istBetriebseinnahme : Bool := false
 
-/-- **Satz (Prämie ist keine Betriebseinnahme):** -/
-theorem praemie_keine_betriebseinnahme : istBetriebseinnahme = false := rfl
+/-- Ob die Vorschrift auf die Prämien anwendbar ist: `some false` für § 6 Z 10 und § 20 Abs 2, sonst `none` (Satz 2 sagt nichts). -/
+def vorschriftAnwendbar : Vorschrift → Option Bool
+  | .paragraph6Z10 => some false
+  | .paragraph20Abs2 => some false
+  | .andere => none
+
+/-- **Satz (Prämie ist keine Betriebseinnahme, und zwei Vorschriften sind nicht anwendbar):** -/
+theorem praemie_keine_betriebseinnahme :
+    istBetriebseinnahme = false ∧ vorschriftAnwendbar .paragraph6Z10 = some false ∧ vorschriftAnwendbar .paragraph20Abs2 = some false ∧
+    vorschriftAnwendbar .andere = none := by decide
 
 /-- **Satz (Beispiele):** 14 % von 1 000 Euro sind 140 Euro; von 1 Cent: 0,14 Cent, abgerundet 0. -/
 theorem praemie_beispiele : praemieCent 100000 = 14000 ∧ praemieCent 1 = 0 ∧ praemieCent 8 = 1 := by decide
@@ -183,17 +194,48 @@ theorem aufwand_nach_stichtag :
 def gutachtenVoraussetzung (gutachtenAngefordert bestaetigungNachBao118a glaubhaftEntsprichtBestaetigung : Bool) : Bool :=
   gutachtenAngefordert || (bestaetigungNachBao118a && glaubhaftEntsprichtBestaetigung)
 
-/-- § 108c Abs 9 Satz 1, lit a und b: Auf Antrag ist ein Feststellungsbescheid über die Bemessungsgrundlage zu erlassen, wenn anlässlich der Antragstellung der Sachverhalt glaubhaft gemacht (lit a) und die richtige Ermittlung der Bemessungsgrundlage nachgewiesen wird (lit b).
+/-- § 108c Abs 9: Auf Antrag ist ein Feststellungsbescheid über die Bemessungsgrundlage zu erlassen, wenn anlässlich der Antragstellung der Sachverhalt glaubhaft gemacht (lit a) und die richtige Ermittlung der Bemessungsgrundlage nachgewiesen wird (lit b).
+    Die Glaubhaftmachung hat unter Zugrundelegung eines Gutachtens der FFG zu erfolgen (Schlussteil Satz 1); liegt eine bescheidmäßige Bestätigung nach § 118a BAO vor, genügt die Glaubhaftmachung, dass die Forschung der Bestätigung entspricht oder davon nicht wesentlich abweicht (Satz 2);
+    der Nachweis nach lit b hat durch die Bestätigung eines Wirtschaftsprüfers zu erfolgen (Satz 3). Der sinngemäß anwendbare § 275 UGB (Satz 4) ist nicht modelliert.
     @key p108c/abs9/satz1
     @key p108c/abs9/lita
-    @key p108c/abs9/litb -/
-def feststellungsbescheid (glaubhaftGemacht nachgewiesen : Bool) : Bool := glaubhaftGemacht && nachgewiesen
+    @key p108c/abs9/litb
+    @key p108c/abs9/s1/satz1
+    @key p108c/abs9/s1/satz2
+    @key p108c/abs9/s1/satz3 -/
+def feststellungsbescheid (sachverhaltGlaubhaft gutachtenDerFFG bestaetigungNachBao118a glaubhaftEntsprichtBestaetigung bemessungNachgewiesen bestaetigungDesWirtschaftspruefers : Bool) : Bool :=
+  (sachverhaltGlaubhaft && (gutachtenDerFFG || (bestaetigungNachBao118a && glaubhaftEntsprichtBestaetigung))) &&
+    (bemessungNachgewiesen && bestaetigungDesWirtschaftspruefers)
+
+/-- Ob eine Stelle Daten mit den bei ihr vorhandenen Daten aus Förderungsfällen vergleichen darf (Abs 8 Z 4 Satz 1 und 2 für die FFG, Z 5 Satz 1 und 2 für das Finanzamt): mit Zustimmung des Steuerpflichtigen, ansonsten nur bei begründetem Verdacht auf Unrichtigkeit oder Unvollständigkeit.
+    @key p108c/abs8/z4/satz1
+    @key p108c/abs8/z4/satz2
+    @key p108c/abs8/z5/satz1
+    @key p108c/abs8/z5/satz2 -/
+def datenvergleichZulaessig (zustimmung begruendeterVerdacht : Bool) : Bool := zustimmung || begruendeterVerdacht
+
+/-- § 108c Abs 4 Satz 1: Die Prämien sind auf dem Abgabenkonto gutzuschreiben, es sei denn, es wird ein Bescheid nach § 201 BAO oder nach Abs 4a erlassen. -/
+inductive Erledigung where
+  /-- Gutschrift auf dem Abgabenkonto. -/
+  | gutschrift
+  /-- Bescheid nach § 201 BAO oder Abs 4a. -/
+  | bescheid
+  deriving DecidableEq, Repr
+
+/-- § 108c Abs 4 Satz 1: Die Art der Erledigung.
+    @key p108c/abs4/satz1 -/
+def erledigung (bescheidNach201BaoOderAbs4a : Bool) : Erledigung := if bescheidNach201BaoOderAbs4a then .bescheid else .gutschrift
 
 /-- **Satz (Voraussetzungen):** Ohne Gutachten und ohne Bestätigung keine Prämie; beide Voraussetzungen des Feststellungsbescheids sind erforderlich. -/
 theorem gutachten_feststellung :
     gutachtenVoraussetzung true false false = true ∧ gutachtenVoraussetzung false true true = true ∧
     gutachtenVoraussetzung false true false = false ∧ gutachtenVoraussetzung false false false = false ∧
-    feststellungsbescheid true true = true ∧ feststellungsbescheid true false = false ∧ feststellungsbescheid false true = false ∧
+    feststellungsbescheid true true false false true true = true ∧ feststellungsbescheid true false true true true true = true ∧
+    feststellungsbescheid true false true false true true = false ∧ feststellungsbescheid true false false false true true = false ∧
+    feststellungsbescheid false true false false true true = false ∧ feststellungsbescheid true true false false false true = false ∧
+    feststellungsbescheid true true false false true false = false ∧
+    datenvergleichZulaessig true false = true ∧ datenvergleichZulaessig false true = true ∧ datenvergleichZulaessig false false = false ∧
+    erledigung false = .gutschrift ∧ erledigung true = .bescheid ∧
     eigenbetrieblichBegruenstigt true true = true ∧ eigenbetrieblichBegruenstigt true false = false ∧
     antragsberechtigt false false = false ∧ antragsberechtigt true false = true ∧ antragsberechtigt false true = true := by decide
 
@@ -251,6 +293,31 @@ theorem auftrag_beispiele :
     mitteilungRechtzeitig none ⟨2026, 12, 31⟩ = false ∧ auftragnehmerBasis 1000 300 = 700 ∧ auftragnehmerBasis 1000 1500 = 0 ∧
     auftragnehmerZulaessig true true true false false = true ∧ auftragnehmerZulaessig true true false false false = false ∧
     auftragnehmerZulaessig true true true true false = false ∧ auftragnehmerZulaessig true true true false true = false := by decide +kernel
+
+/-! ## Verknüpfung: die Prämien eines Kalenderjahres -/
+
+/-- Die Prämie für Auftragsforschung eines Wirtschaftsjahres, in Cent: nur wenn der Auftragnehmer zulässig ist (Strich 1 bis 3) und die Mitteilung rechtzeitig war (Strich 5); Basis nach `auftragBasis` (Strich 4 und 6), davon 14 % (`praemieCent`).
+    Fehlt eine Voraussetzung, ist die Prämie für Auftragsforschung nicht in Anspruch genommen (`none`, keine Aussage über eine andere Prämie).
+    @key p108c/abs1/satz1 -/
+def auftragspraemie (auftragnehmerOk : Bool) (mitteilung : Option Datum) (mitgeteilt : Nat) (endeWirtschaftsjahr : Datum)
+    (auftragsaufwand doppeltErfasst monate : Nat) : Option Nat :=
+  if auftragnehmerOk && mitteilungRechtzeitig mitteilung endeWirtschaftsjahr
+  then some (praemieCent (auftragBasis auftragsaufwand doppeltErfasst mitgeteilt monate)) else none
+
+/-- Die Prämie für eigenbetriebliche Forschung, in Cent: nur für Antragsberechtigte, mit Forschung im Sinn der Z 1 im Inland und Gutachten (oder Ersatz), aus den Aufwendungen nach dem 31. Dezember 2001 (Paare aus Tag des Anfalls und Betrag); sonst `none`. -/
+def eigenbetrieblichePraemie (antragsberechtigtePerson forschungBegruenstigt gutachtenVorhanden : Bool) (aufwendungen : List (Datum × Nat)) : Option Nat :=
+  if antragsberechtigtePerson && forschungBegruenstigt && gutachtenVorhanden
+  then some (praemieCent ((aufwendungen.filter (fun p => aufwandZaehlt p.1)).foldr (fun p acc => p.2 + acc) 0)) else none
+
+/-- **Satz (Verknüpfung):** Ohne zulässigen Auftragnehmer oder rechtzeitige Mitteilung keine Prämie für Auftragsforschung; sonst 14 % der gedeckelten Basis (hier 500 000 Euro bei sechs Monaten: Basis 50 000 000 Cent, Prämie 7 000 000 Cent); eigenbetriebliche Forschung: nur Aufwendungen nach dem Stichtag zählen. -/
+theorem verknuepfung_beispiele :
+    auftragspraemie true (some ⟨2026, 12, 31⟩) 100000000 ⟨2026, 12, 31⟩ 100000000 0 6 = some 7000000 ∧
+    auftragspraemie false (some ⟨2026, 12, 31⟩) 100000000 ⟨2026, 12, 31⟩ 100000000 0 6 = none ∧
+    auftragspraemie true none 100000000 ⟨2026, 12, 31⟩ 100000000 0 6 = none ∧
+    auftragspraemie true (some ⟨2027, 1, 1⟩) 100000000 ⟨2026, 12, 31⟩ 100000000 0 6 = none ∧
+    eigenbetrieblichePraemie true true true [(⟨2001, 12, 31⟩, 100000), (⟨2002, 1, 1⟩, 100000)] = some 14000 ∧
+    eigenbetrieblichePraemie true true false [(⟨2002, 1, 1⟩, 100000)] = none ∧ eigenbetrieblichePraemie false true true [(⟨2002, 1, 1⟩, 100000)] = none ∧
+    eigenbetrieblichePraemie true false true [(⟨2002, 1, 1⟩, 100000)] = none := by decide +kernel
 
 /-! ## Abs 3: Kalenderjahr und Antragsfrist -/
 

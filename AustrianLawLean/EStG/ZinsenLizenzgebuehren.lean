@@ -58,6 +58,7 @@ Die Rechtssätze zu § 99 (Modul `EStG.Abzugsteuer`) betreffen § 99a nicht.
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechung zu § 99a gefunden).
 
 **Wortlautfragen:**
+* Jahrestag (einheitliche Regel im Paket EStG 5): Wo der Text eine Frist mit „binnen“, „innerhalb“, „bis“ oder „mindestens“ nennt, endet sie nach dem Modell am Jahrestag (Lesart nach § 108 Abs 2 BAO, nicht gelesen), und das Ergebnis ist ein sicheres `true` oder `false`. Wo der Text mit „vor Ablauf“, „mehr als“, „Frist von“ oder „nach dem Beginn“ in der Richtung nicht eindeutig ist, ist der Jahrestag `offen` (siehe die anderen Module des Pakets).
 * Abs 6 Schlussteil Satz 2 verlangt, die Beteiligungserfordernisse müssten „für einen ununterbrochenen Zeitraum von mindestens einem Jahr bestanden haben“. Das Modell zählt den Jahrestag
   des Beginns als erfüllt (`behaltefristErfuellt`: Zahlungstag nicht vor `beteiligungSeit` plus ein Jahr, Klemmregel bei einem 29. Februar). Ob der Tag des Beginns mitzählt, sagt der Text nicht.
 * Abs 7 Schlussteil: Die Bestätigungen „gelten für einen Zeitraum von zwei Jahren ab dem Zeitpunkt der Ausstellung“. Das Modell nimmt den Tag der Ausstellung plus zwei Jahre als letzten gültigen Tag

@@ -88,18 +88,20 @@ unter dieser Zitierung ist im RIS (Justiz) nichts verzeichnet), § 86: 1 Treffer
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (nur ein Rechtssatz, zu einer anderen Frage).
 
 **Wortlautfragen:**
+* Jahrestag (einheitliche Regel im Paket EStG 5): Wo der Text eine Frist mit „binnen“, „innerhalb“, „bis“ oder „mindestens“ nennt, endet sie nach dem Modell am Jahrestag (Lesart nach § 108 Abs 2 BAO, nicht gelesen), und das Ergebnis ist ein sicheres `true` oder `false`. Wo der Text mit „vor Ablauf“, „mehr als“, „Frist von“ oder „nach dem Beginn“ in der Richtung nicht eindeutig ist, ist der Jahrestag `offen` (siehe `Bausparpraemie`, `Zuzugsbeguenstigung`, `Forschungspraemie`).
 * § 89 Abs 6 Satz 1 sagt „folgenden Werktag“, ohne „Werktag“ zu bestimmen. Ob der Samstag ein Werktag ist, steht nicht im Text; das Modell nimmt
   den Parameter `samstagWerktag` und die Feiertage als Eingabe (`uebermittlungstag`, Satz `werktag_lesarten_unterscheiden_sich`). Die Beispiele (Freitag, Samstag) zeigen beide Lesarten.
 * § 90 sagt „tunlichst innerhalb von 14 Tagen“. Das Wort „tunlichst“ macht die 14 Tage zur Sollfrist; was eine Überschreitung bewirkt, sagt der Text nicht
   (`Sollfrist.ueberschritten` trägt keine Rechtsfolge).
 * § 86 Abs 3 Satz 1 sagt, die Haftungsnachforderung sei „nicht als Vorteil aus dem Dienstverhältnis“ anzusehen, wenn der Arbeitgeber seine Arbeitnehmer nicht in Anspruch
   nimmt. Für den Fall, dass er sie in Anspruch nimmt, sagt der Satz nichts; das Modell gibt dort `none` (`vorteilAusDienstverhaeltnis`).
+* § 89 Abs 3 Schlussteil Satz 2 erlaubt die Abfrage „für die letzten drei Monate“. Das Modell rechnet das Fenster vom Ereignis an drei Kalendermonate weiter (Klemmregel bei kurzen Monaten) und zählt den Grenztag noch dazu (Lesart; `imAbfragefenster`); ob der Grenztag gemeint ist, sagt der Text nicht.
 * § 92 Abs 1 Satz 2 verlangt den Nachweis durch eine amtliche Bescheinigung, sagt aber nicht, was ohne Nachweis gilt (`auslandsbeamter_ohne_nachweis`).
 
 ## Befunde
 
-* **Die Prüfzuständigkeit des § 86 Abs 1 nennt fünf Abgaben (`pruefung_aufzaehlung`):** Lohnsteuer, Abzugsteuer nach § 99 Abs 1 Z 1, Z 4 und Z 5 zweiter Fall
-  (Gestellung von Arbeitskräften), Dienstgeberbeitrag und Zuschlag zum Dienstgeberbeitrag. Die Abzugsteuer für Beratung (Z 5 erster Fall) und für Gewinnanteile
+* **Die Prüfzuständigkeit des § 86 Abs 1 nennt sechs Abgaben (`pruefung_aufzaehlung`):** Lohnsteuer, drei Fälle der Abzugsteuer nach § 99 Abs 1 (Z 1, Z 4 und Z 5 zweiter Fall,
+  Gestellung von Arbeitskräften), Dienstgeberbeitrag und Zuschlag zum Dienstgeberbeitrag. Die Abzugsteuer für Beratung (Z 5 erster Fall) und für Gewinnanteile
   (Z 2) ist nicht genannt: dort gibt das Modell `none`, nicht „nein“.
 * **Der Lohnzettel der früher zuständigen Kasse hängt nicht von der Erstattung ab (`lohnzettel_fruehere_unabhaengig`):** Sie weist den vollen Lohn aus, die nunmehr zuständige
   Kasse nur ihren Lohn ohne den erstatteten Teil; zusammen wird kein Lohn doppelt ausgewiesen (`lohnzettel_ohne_doppelzaehlung`).
@@ -115,8 +117,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (nur ein Rechtssatz,
 
 ## Nicht modelliert
 
-* @nicht-modelliert p85/abs1/satz1: Gleichstellung der Körperschaften des öffentlichen Rechts und der öffentlichen Kassen mit dem Arbeitgeber; das Modell der Lohnsteuer (Modul Lohnsteuer) rechnet nicht nach der Art des Arbeitgebers, keine Zahl, Frist oder Ausnahme
-* @nicht-modelliert p85/abs1/satz2: Gleichstellung der Körperschaften des öffentlichen Rechts und der öffentlichen Kassen mit dem Arbeitgeber; das Modell der Lohnsteuer (Modul Lohnsteuer) rechnet nicht nach der Art des Arbeitgebers, keine Zahl, Frist oder Ausnahme
 * @nicht-modelliert p86/abs1/s2/satz1: Verweis auf das PLABG, das nicht Teil dieses Pakets ist
 * @nicht-modelliert p86/abs1/s2/satz2: Organisationsnorm: das Finanzamt bedient sich des Prüfdienstes; keine Zahl, Frist oder Ausnahme
 * @nicht-modelliert p86/abs3/satz2: Anmerkung des RIS (Aufhebung von Abs 4), kein Normtext
@@ -155,6 +155,17 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## § 85: Lohnzettel bei Zuteilung zu einer anderen Kasse -/
+
+/-- § 85 Abs 1: Körperschaften des öffentlichen Rechts haben die Lohnsteuer wie alle sonstigen Arbeitgeber einzubehalten (Satz 1); öffentliche Kassen haben bei Auszahlung des Arbeitslohnes die Rechte und Pflichten des Arbeitgebers (Satz 2). Das Ergebnis `some true`: Die Stellung des Arbeitgebers besteht;
+    sonst sagt § 85 Abs 1 nichts (`none`).
+    @key p85/abs1/satz1
+    @key p85/abs1/satz2 -/
+def arbeitgeberStellung (koerperschaftOeffentlichenRechts oeffentlicheKasseBeiAuszahlung : Bool) : Option Bool :=
+  if koerperschaftOeffentlichenRechts || oeffentlicheKasseBeiAuszahlung then some true else none
+
+/-- **Satz (Stellung des Arbeitgebers):** Körperschaft oder öffentliche Kasse bei der Auszahlung haben sie; sonst ist nichts geregelt. -/
+theorem arbeitgeber_stellung_beispiele :
+    arbeitgeberStellung true false = some true ∧ arbeitgeberStellung false true = some true ∧ arbeitgeberStellung false false = none := by decide
 
 /-- Ein Lohnzettel in Cent: Arbeitslohn und einbehaltene Lohnsteuer. -/
 structure Lohnzettel where

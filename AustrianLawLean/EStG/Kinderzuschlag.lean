@@ -55,8 +55,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 ## Befunde
 
-* **Der Kinderzuschlag beträgt 60 Euro (2025), 61,60 Euro (2026) und 63,70 Euro (2027), der Grenzbetrag 25 725, 26 419,60 und 27 317,90 Euro (`kinderzuschlag_betraege`).** Rechnet man die Beträge mit den Faktoren 1,027 und 1,034 nach Abs 4 Satz 1 und 2 (kaufmännisch auf eine Dezimalstelle, aufbauend auf dem Vorjahresbetrag), ergeben sich genau die
-  Werte der Fußnoten (`valorisierung_nach_fussnoten`). Die Faktoren sind nicht aus § 108f ASVG gelesen, sondern aus den Fußnoten zurückgerechnet; der Satz zeigt, dass die Rundungsregel des Modells mit den Fußnoten übereinstimmt.
+* **Der Kinderzuschlag beträgt 60 Euro (2025), 61,60 Euro (2026) und 63,70 Euro (2027), der Grenzbetrag 25 725, 26 419,60 und 27 317,90 Euro (`kinderzuschlag_betraege`).** Die Faktoren 1,027 und 1,034 sind nicht aus § 108f ASVG gelesen, sondern aus den Fußnoten zurückgerechnet (Annahme). Der Satz `valorisierung_nach_fussnoten` ist deshalb nur ein Konsistenztest und kein Beleg: Mit diesen Faktoren und der Rundung auf eine Dezimalstelle (Abs 4 Satz 1 und 2) stimmt die Rechnung mit den Fußnotenwerten überein;
+  das hätte mit jedem Faktor in der passenden Spanne gleichfalls gegolten.
 * **Ohne Kinderabsetzbetrag, nach dem 18. Geburtstag, über dem Grenzbetrag oder ohne Z 1 gibt es keinen Kinderzuschlag (`kinderzuschlag_voraussetzungen`).**
 * **Ein Anspruch aus dem Alleinverdienerabsetzbetrag steht nur der maßgebenden Person zu (`z3_nur_massgebende_person`).**
 * **Das Bescheidjahr eines Monats ist das Jahr vor dem Beginn des Anspruchszeitraums (`bescheidjahr_beispiele`):** Für Juli 2026 bis Juni 2027 zählt der Bescheid 2025.
@@ -93,16 +93,22 @@ theorem bescheidjahr_beispiele :
     bescheidjahr 2026 7 = 2025 ∧ bescheidjahr 2026 12 = 2025 ∧ bescheidjahr 2027 1 = 2025 ∧ bescheidjahr 2027 6 = 2025 ∧
     bescheidjahr 2027 7 = 2026 ∧ bescheidjahr 2026 6 = 2024 := by decide
 
-/-- § 104 Abs 1 Satz 2: Ab Beginn des Kalendermonats, in dem das Kind das 18. Lebensjahr vollendet, steht kein Kinderzuschlag mehr zu: Im Monat (`jahr`, `monat`) steht er nur zu, wenn dieser Monat vor dem Monat des 18. Geburtstags liegt.
+/-- § 104 Abs 1 Satz 2: Ab Beginn des Kalendermonats, in dem das Kind das 18. Lebensjahr vollendet, steht kein Kinderzuschlag mehr zu. Im Monat (`jahr`, `monat`) steht er zu, wenn dieser Monat vor dem Monat des 18. Geburtstags liegt. Ob das Lebensjahr am Geburtstag selbst oder erst mit Ablauf des Vortags vollendet ist,
+    sagt der Text nicht: Bei einem Geburtstag am Monatsersten ist daher der Vormonat `offen` (die Lesart „vollendet mit Ablauf des Vortags“ machte ihn zum ersten Monat ohne Anspruch). Ab dem Monat des Geburtstags: `nein`.
     @key p104/abs1/satz2 -/
-def vorAchtzehntemGeburtstagsmonat (geburt : Datum) (jahr monat : Nat) : Bool :=
-  monatsnummer jahr monat < monatsnummer (geburt.jahr + 18) geburt.monat
+def vorAchtzehntemGeburtstagsmonat (geburt : Datum) (jahr monat : Nat) : Wertung :=
+  let m18 := monatsnummer (geburt.jahr + 18) geburt.monat
+  let m := monatsnummer jahr monat
+  if m + 1 < m18 then .ja
+  else if m + 1 = m18 then (if geburt.tag = 1 then .offen else .ja)
+  else .nein
 
-/-- **Satz (Grenzmonat 18. Geburtstag):** Geboren am 20. März 2010: bis Februar 2028 vor dem Monat des 18. Geburtstags, ab März 2028 nicht mehr; der Geburtstag am Monatsersten bewirkt dasselbe. -/
+/-- **Satz (Grenzmonat 18. Geburtstag):** Geboren am 20. März 2010: bis Februar 2028 vor dem Monat des 18. Geburtstags, ab März 2028 nicht mehr; bei einem Geburtstag am Monatsersten ist der Vormonat offen (Lesart zur Vollendung des Lebensjahres), der Geburtsmonat selbst nicht mehr. -/
 theorem achtzehn_grenzmonat :
-    vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 20⟩ 2028 2 = true ∧ vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 20⟩ 2028 3 = false ∧
-    vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 1⟩ 2028 3 = false ∧ vorAchtzehntemGeburtstagsmonat ⟨2010, 12, 31⟩ 2028 12 = false ∧
-    vorAchtzehntemGeburtstagsmonat ⟨2010, 12, 31⟩ 2028 11 = true := by decide
+    vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 20⟩ 2028 2 = .ja ∧ vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 20⟩ 2028 3 = .nein ∧
+    vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 1⟩ 2028 3 = .nein ∧ vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 1⟩ 2028 2 = .offen ∧
+    vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 1⟩ 2028 1 = .ja ∧ vorAchtzehntemGeburtstagsmonat ⟨2010, 12, 31⟩ 2028 12 = .nein ∧
+    vorAchtzehntemGeburtstagsmonat ⟨2010, 12, 31⟩ 2028 11 = .ja := by decide
 
 /-! ## § 104 Abs 2: Voraussetzungen -/
 
@@ -161,7 +167,7 @@ def valorisiere (betragCent zaehler nenner : Nat) : Nat := (2 * betragCent * zae
 theorem valorisiere_rundung :
     valorisiere 6000 1027 1000 = 6160 ∧ valorisiere 6165 1 1 = 6170 ∧ valorisiere 6164 1 1 = 6160 ∧ valorisiere 6160 1 1 = 6160 := by decide
 
-/-- **Satz (die Fußnoten folgen aus der Rechenregel):** Mit den Faktoren 1,027 (2026) und 1,034 (2027), aus den Fußnoten zurückgerechnet, ergibt sich aus dem Vorjahresbetrag genau der Betrag der Fußnote: Kinderzuschlag 60 Euro, 61,60 Euro,
+/-- **Satz (Konsistenz mit den Fußnoten, nicht deren Beleg):** Mit den Faktoren 1,027 (2026) und 1,034 (2027), aus den Fußnoten zurückgerechnet (die Faktoren selbst stehen nicht im gelesenen Text), stimmt das Ergebnis der Rechenregel mit dem Betrag der Fußnote überein: Kinderzuschlag 60 Euro, 61,60 Euro,
     63,70 Euro; Grenzbetrag 25 725 Euro, 26 419,60 Euro, 27 317,90 Euro. -/
 theorem valorisierung_nach_fussnoten :
     valorisiere 6000 1027 1000 = 6160 ∧ valorisiere 6160 1034 1000 = 6370 ∧
@@ -199,6 +205,8 @@ structure Fall where
   geburt : Datum
   /-- Für den Monat wird der Kinderabsetzbetrag gewährt (Abs 1 Satz 1). -/
   kinderabsetzbetragGewaehrt : Bool
+  /-- Z 2 Satz 1: Der Anspruchsberechtigte oder sein alleinverdienender (Ehe)Partner hat laut rechtskräftigem Bescheid des Vorjahres steuerpflichtige Einkünfte nach § 2 Abs 3 Z 1 bis 4 erzielt. -/
+  einkuenfteNachParagraph2Abs3Z1Bis4 : Bool
   /-- Z 1: Alleinerzieherabsetzbetrag beim Anspruchsberechtigten berücksichtigt. -/
   alleinerzieherabsetzbetrag : Bool
   /-- Z 1: Alleinverdienerabsetzbetrag bei ihm oder dem (Ehe)Partner berücksichtigt. -/
@@ -220,25 +228,32 @@ inductive Anspruch where
   | zu (cent : Nat)
   /-- Mindestens eine Voraussetzung ist nach den Eingaben nicht erfüllt. -/
   | stehtNichtZu
+  /-- Ob der Anspruch besteht, hängt von einer im Text nicht entschiedenen Lesart ab (18. Geburtstag am Monatsersten). -/
+  | lesartOffen
   /-- Für den Monat ist der Betrag oder der Grenzbetrag im Modell nicht angegeben. -/
   | betragOffen
   deriving DecidableEq, Repr
 
-/-- § 104 Abs 1 bis 3: Der Kinderzuschlag eines Monats. Er steht zu, wenn der Kinderabsetzbetrag gewährt wird (Abs 1 Satz 1), das Kind den Monat des 18. Geburtstags noch nicht erreicht hat (Satz 2), Z 1, Z 2 und Z 3 erfüllt sind. Fehlt der Betrag oder der Grenzbetrag, ist das Ergebnis `betragOffen`.
+/-- § 104 Abs 1 bis 3: Der Kinderzuschlag eines Monats. Er steht zu, wenn der Kinderabsetzbetrag gewährt wird (Abs 1 Satz 1), das Kind den Monat des 18. Geburtstags noch nicht erreicht hat (Satz 2), Z 1, Z 2 (einschließlich der Einkünfte nach § 2 Abs 3 Z 1 bis 4 und des Grenzbetrags) und Z 3 erfüllt sind. Fehlt der Betrag oder der Grenzbetrag, ist das Ergebnis `betragOffen`; hängt es nur vom 18. Geburtstag am Monatsersten ab, `lesartOffen`.
+    @key p104/abs2/z2/satz1
     @key p104/abs2/satz1 -/
 def kinderzuschlag (f : Fall) : Anspruch :=
   match kinderzuschlagBetrag f.jahr f.monat,
     grenzbetragEingehalten (bescheidjahr f.jahr f.monat) (einkuenfteFuerGrenzbetrag f.gesamtbetragEinkuenfte f.sonstigeBezuegeBemessung f.voelkerrechtlichSteuerfrei) with
   | some betrag, some eingehalten =>
-    if f.kinderabsetzbetragGewaehrt && vorAchtzehntemGeburtstagsmonat f.geburt f.jahr f.monat &&
-        z1Erfuellt f.alleinerzieherabsetzbetrag f.alleinverdienerabsetzbetrag && eingehalten &&
-        z3Erfuellt f.leitetSichAusAlleinverdienerabsetzbetragAb f.massgebendePerson then .zu betrag
-    else .stehtNichtZu
+    match Wertung.und
+        (Wertung.ofBool (f.kinderabsetzbetragGewaehrt && f.einkuenfteNachParagraph2Abs3Z1Bis4 &&
+          z1Erfuellt f.alleinerzieherabsetzbetrag f.alleinverdienerabsetzbetrag && eingehalten &&
+          z3Erfuellt f.leitetSichAusAlleinverdienerabsetzbetragAb f.massgebendePerson))
+        (vorAchtzehntemGeburtstagsmonat f.geburt f.jahr f.monat) with
+    | .ja => .zu betrag
+    | .nein => .stehtNichtZu
+    | .offen => .lesartOffen
   | _, _ => .betragOffen
 
 /-- Beispiel: Alleinerzieherin, ein Kind geboren 2015, Monat Oktober 2026; Gesamtbetrag der Einkünfte 24 000 Euro, sonstige Bezüge 2 000 Euro (Summe 26 000 Euro, unter 26 419,60 Euro für den Bescheid 2025). -/
 def beispiel : Fall :=
-  { jahr := 2026, monat := 10, geburt := ⟨2015, 5, 3⟩, kinderabsetzbetragGewaehrt := true, alleinerzieherabsetzbetrag := true,
+  { jahr := 2026, monat := 10, geburt := ⟨2015, 5, 3⟩, kinderabsetzbetragGewaehrt := true, einkuenfteNachParagraph2Abs3Z1Bis4 := true, alleinerzieherabsetzbetrag := true,
     alleinverdienerabsetzbetrag := false, gesamtbetragEinkuenfte := 2400000, sonstigeBezuegeBemessung := 200000, voelkerrechtlichSteuerfrei := 0,
     leitetSichAusAlleinverdienerabsetzbetragAb := false, massgebendePerson := false }
 
@@ -250,7 +265,10 @@ theorem kinderzuschlag_voraussetzungen :
     kinderzuschlag { beispiel with alleinerzieherabsetzbetrag := false } = .stehtNichtZu ∧
     kinderzuschlag { beispiel with alleinerzieherabsetzbetrag := false, alleinverdienerabsetzbetrag := true } = .zu 6160 ∧
     kinderzuschlag { beispiel with geburt := ⟨2008, 10, 1⟩ } = .stehtNichtZu ∧
-    kinderzuschlag { beispiel with geburt := ⟨2008, 11, 1⟩ } = .zu 6160 ∧
+    kinderzuschlag { beispiel with geburt := ⟨2008, 11, 1⟩ } = .lesartOffen ∧
+    kinderzuschlag { beispiel with geburt := ⟨2008, 11, 2⟩ } = .zu 6160 ∧
+    kinderzuschlag { beispiel with einkuenfteNachParagraph2Abs3Z1Bis4 := false } = .stehtNichtZu ∧
+    kinderzuschlag { beispiel with einkuenfteNachParagraph2Abs3Z1Bis4 := false, geburt := ⟨2008, 11, 1⟩ } = .stehtNichtZu ∧
     kinderzuschlag { beispiel with gesamtbetragEinkuenfte := 2441960 } = .zu 6160 ∧
     kinderzuschlag { beispiel with gesamtbetragEinkuenfte := 2441961 } = .stehtNichtZu ∧
     kinderzuschlag { beispiel with voelkerrechtlichSteuerfrei := 1 , gesamtbetragEinkuenfte := 2441960 } = .stehtNichtZu ∧
@@ -273,18 +291,18 @@ theorem freibetrag105_beispiele : freibetrag105 true = some 80100 ∧ freibetrag
 /-! ## § 106: Kinder und (Ehe)Partner -/
 
 /-- § 106 Abs 1 und 2: Als Kinder gelten Kinder, für die dem Steuerpflichtigen oder seinem (Ehe)Partner mehr als sechs Monate im Kalenderjahr der Kinderabsetzbetrag (§ 33 Abs 3) zusteht (Abs 1), und Kinder, für die dem Steuerpflichtigen mehr als sechs Monate im Kalenderjahr der Unterhaltsabsetzbetrag
-    (§ 33 Abs 4 Z 3) zusteht (Abs 2). Steht einem von beiden für sich mehr als sechs Monate der Kinderabsetzbetrag zu, ist es ein Kind (`ja`); reichen erst die Monate beider zusammen über sechs, lässt der Text offen, ob sie zählen (`offen`); sonst `nein`.
+    (§ 33 Abs 4 Z 3) zusteht (Abs 2). Steht einem von beiden für sich mehr als sechs Monate der Kinderabsetzbetrag zu, ist es ein Kind (`ja`); reichen erst die Monate mehrerer Absetzbeträge (beider Partner oder Kinder- und Unterhaltsabsetzbetrag in verschiedenen Monaten) zusammen über sechs, lässt der Text offen, ob sie zählen (`offen`); sonst `nein`.
     @key p106/abs1
     @key p106/abs2 -/
 def istKind (monateKinderabsetzbetragSteuerpflichtiger monateKinderabsetzbetragPartner monateUnterhaltsabsetzbetrag : Nat) : Wertung :=
   if 6 < monateKinderabsetzbetragSteuerpflichtiger || 6 < monateKinderabsetzbetragPartner || 6 < monateUnterhaltsabsetzbetrag then .ja
-  else if 6 < monateKinderabsetzbetragSteuerpflichtiger + monateKinderabsetzbetragPartner then .offen
+  else if 6 < monateKinderabsetzbetragSteuerpflichtiger + monateKinderabsetzbetragPartner + monateUnterhaltsabsetzbetrag then .offen
   else .nein
 
 /-- **Satz (mehr als sechs Monate):** Genau sechs Monate genügen nicht, sieben genügen; vier und vier Monate: offen, ob zusammengezählt wird; der Unterhaltsabsetzbetrag zählt für sich, nicht mit dem Kinderabsetzbetrag des Partners zusammen. -/
 theorem kind_mehr_als_sechs_monate :
     istKind 6 0 0 = .nein ∧ istKind 7 0 0 = .ja ∧ istKind 0 7 0 = .ja ∧ istKind 0 0 7 = .ja ∧ istKind 0 0 6 = .nein ∧
-    istKind 4 4 0 = .offen ∧ istKind 3 3 0 = .nein ∧ istKind 4 3 0 = .offen ∧ istKind 3 3 3 = .nein := by decide
+    istKind 4 4 0 = .offen ∧ istKind 3 3 0 = .nein ∧ istKind 4 3 0 = .offen ∧ istKind 3 3 3 = .offen ∧ istKind 3 0 4 = .offen ∧ istKind 0 3 4 = .offen ∧ istKind 2 2 2 = .nein ∧ istKind 0 0 0 = .nein := by decide
 
 /-- § 106 Abs 3: (Ehe-)Partner ist eine Person, mit der der Steuerpflichtige verheiratet ist oder mit mindestens einem Kind (Abs 1) in einer Lebensgemeinschaft lebt (Satz 1); einem (Ehe-)Partner ist gleichzuhalten, wer in einer Partnerschaft im Sinn des Eingetragene Partnerschaft-Gesetzes eingetragen ist (Satz 2).
     @key p106/abs3/satz1

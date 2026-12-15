@@ -70,7 +70,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * § 108a Abs 1 Satz 1 und 2 verweisen auf „prämienbegünstigten Investmentfonds (§ 108b Abs. 2)“ und „Einmalprämien im Sinne des § 108b Abs. 2“. § 108b Abs 2 ist laut RIS-Anmerkung durch BGBl. I Nr. 103/2005 aufgehoben. Was ein prämienbegünstigter Investmentfonds ist, sagt der geltende Text daher nicht:
   das Modell gibt für Anteilscheine `offen` zurück (`erstattungsfaehig`). Eine Einmalprämie nach § 108b Abs 2 lässt sich nicht bestimmen; ausgeschlossen sind modelliert nur Einmalprämien in Verbindung mit § 17 BMSVG oder gleichartigen Vorschriften (Eingabe).
 * § 108a Abs 4 Satz 3: „bis spätestens Ende Februar“. Das Jahr nennt der Text nicht; das Modell verlangt es als Eingabe (Lesart: das Jahr nach dem Beitragsjahr).
-* § 108a Abs 5 Satz 3 verweist auf „§ 108b Abs. 2 Z 2“ (unwiderruflicher Auszahlungsplan), der aufgehoben ist; das Modell nimmt den Fall als Eingabe (`auszahlungsplanNichtErfuellt`) und kann die Voraussetzungen des Plans nicht prüfen.
+* § 108a Abs 5 Satz 3 verweist auf „§ 108b Abs. 2 Z 2“ (unwiderruflicher Auszahlungsplan), der aufgehoben ist; das Modell kann den Plan nicht bestimmen und lässt Satz 3 unter „Nicht modelliert“.
+* § 108a Abs 5 Satz 2: „gelten auch“ lässt andere Gründe für zu Unrecht erstattete Beträge unberührt; das Ergebnis ist `ja` oder `offen`, nie `nein` (`zuUnrechtErstattet`).
 * § 108a Abs 5 Satz 4: „spätestens am 15. Tag nach Ablauf des Kalendermonates“: das Modell zählt vom ersten Tag des Folgemonats 14 Tage weiter, also der 15. Tag des Folgemonats (Lesart).
 * § 108b Abs 1 Z 4 lit c: der Betrag nach „§ 1 Abs. 2 Z 1 des Pensionskassengesetzes“ ist nicht gelesen (nicht abgefragt) und Eingabe.
 
@@ -84,20 +85,19 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 ## Nicht modelliert
 
-* @nicht-modelliert p108a/abs3/satz1: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger, Sozialversicherungsnummer): Formvorschrift ohne Zahl oder Rechenregel
-* @nicht-modelliert p108a/abs3/satz2: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger, Sozialversicherungsnummer): Formvorschrift ohne Zahl oder Rechenregel
-* @nicht-modelliert p108a/abs3/satz3: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger, Sozialversicherungsnummer): Formvorschrift ohne Zahl oder Rechenregel
-* @nicht-modelliert p108a/abs3/satz4: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger, Sozialversicherungsnummer): Formvorschrift ohne Zahl oder Rechenregel
+* @nicht-modelliert p108a/abs3/satz1: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger): Formvorschrift ohne Zahl oder Rechenregel; die Kennung (Satz 3 und 4) ist modelliert
+* @nicht-modelliert p108a/abs3/satz2: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger): Formvorschrift ohne Zahl oder Rechenregel; die Kennung (Satz 3 und 4) ist modelliert
 * @nicht-modelliert p108a/abs4/satz1: Zuständigkeit für die Auszahlung (der Rechtsträger, bei dem der Antrag abzugeben ist): Organisation, keine Rechenregel
 * @nicht-modelliert p108a/abs4/satz2: Zuständigkeit für die Anforderung (Finanzamt für Großbetriebe): Organisation; die Frist steht in Satz 3 und ist modelliert
 * @nicht-modelliert p108a/abs4/satz4: Überweisung der Erstattungsbeträge durch das Finanzamt (Abwicklung ohne Frist)
 * @nicht-modelliert p108a/abs4/satz5: Verordnungsermächtigung
 * @nicht-modelliert p108a/abs4/satz6: Ermächtigung, in der Verordnung eine Übermittlungsstelle vorzuschreiben
+* @nicht-modelliert p108a/abs5/satz3: Nicht erfüllter Auszahlungsplan nach dem aufgehobenen § 108b Abs 2 Z 2 und Einbehalt durch den Rechtsträger: der Plan ist im geltenden Text nicht bestimmt (Verweis auf aufgehobene Norm), der Einbehalt ist Abwicklung
 * @nicht-modelliert p108a/abs6: Gleichstellung der Erstattungen und Rückforderungsansprüche mit Abgaben im Sinne der Bundesabgabenordnung; die Folgen stehen in der BAO (nicht Teil dieses Pakets)
 * @nicht-modelliert p108b/abs1/z1/satz2: Verweis auf das Versicherungsvertragsgesetz für Rentenversicherungen (Rechtsfolge liegt außerhalb des Pakets)
-* @nicht-modelliert p108b/abs1/z5/satz1: Änderungsrecht des Versicherungsnehmers mit versicherungsmathematischer Neuberechnung des Rentenbetrags (Rechenregel nach anerkannten Regeln der Versicherungsmathematik, nicht abgebildet)
-* @nicht-modelliert p108b/abs1/z5/satz2: Änderungsrecht des Versicherungsnehmers mit versicherungsmathematischer Neuberechnung des Rentenbetrags (Rechenregel nach anerkannten Regeln der Versicherungsmathematik, nicht abgebildet)
-* @nicht-modelliert p108b/abs1/z5/satz3: Änderungsrecht des Versicherungsnehmers mit versicherungsmathematischer Neuberechnung des Rentenbetrags (Rechenregel nach anerkannten Regeln der Versicherungsmathematik, nicht abgebildet)
+* @nicht-modelliert p108b/abs1/z5/satz1: Gestaltungsrecht des Versicherungsnehmers mit Wirkung zum Schluss der laufenden Versicherungsperiode: der Zeitpunkt ist Eingabe, keine Rechenregel
+* @nicht-modelliert p108b/abs1/z5/satz2: Neuberechnung des Rentenbetrags nach den anerkannten Regeln der Versicherungsmathematik (Rechenregel nicht abgebildet)
+* @nicht-modelliert p108b/abs1/z5/satz3: Berechnung des Betrags für den Schluss der laufenden Versicherungsperiode unter Berücksichtigung von Prämienrückständen (versicherungsmathematische Rechenregel, nicht abgebildet)
 * @nicht-modelliert p108b/abs2: Aufgehoben durch BGBl. I Nr. 103/2005 (Anmerkung des RIS); keine geltende Norm
 
 Keine Rechtsauskunft. Siehe README.
@@ -176,30 +176,35 @@ theorem erstattung_beispiele :
 
 /-! ## § 108a Abs 4 und 5: Anforderung und Rückforderung -/
 
-/-- § 108a Abs 4 Satz 3: Die Anforderung beim Finanzamt hat bis spätestens Ende Februar zu erfolgen: der letzte Tag des Februar des angegebenen Jahres (Jahr ist Eingabe).
+/-- § 108a Abs 4 Satz 3: Die Anforderung beim Finanzamt hat bis spätestens Ende Februar zu erfolgen: der letzte Tag des Februar des angegebenen Jahres (Jahr ist Eingabe; Schaltjahre nach dem gregorianischen Kalender: durch 4 teilbar, aber nicht durch 100, außer durch 400).
     @key p108a/abs4/satz3 -/
-def anforderungBis (jahr : Nat) : Datum := (Datum.mk jahr 1 31).plusMonate 1
+def anforderungBis (jahr : Nat) : Datum :=
+  ⟨jahr, 2, if (jahr % 4 = 0 && jahr % 100 != 0) || jahr % 400 = 0 then 29 else 28⟩
 
-/-- § 108a Abs 5 Satz 2 und 3: Als zu Unrecht erstattet gelten Erstattungsbeträge bei einer Kapitalabfindung (Pensionskassen, betriebliche Kollektivversicherungen, Pensionszusatzversicherungen) und, wenn der unwiderrufliche Auszahlungsplan nicht erfüllt wird,
-    es sei denn, an seine Stelle tritt nachweislich ein anderer Auszahlungsplan im Sinn des § 174 Abs 2 InvFG 2011. Die Einbehaltung durch den Rechtsträger ist nicht modelliert.
+/-- § 108a Abs 5 Satz 1 und 2: Zu Unrecht erstattete Einkommensteuer (Lohnsteuer) ist rückzufordern; als zu Unrecht erstattet gelten **auch** Erstattungsbeträge bei einer Kapitalabfindung (Pensionskassen, betriebliche Kollektivversicherungen, Pensionszusatzversicherungen).
+    Das Ergebnis `ja` heißt: Satz 2 greift. `offen` heißt: Satz 2 greift nicht; ob die Erstattung aus einem anderen Grund zu Unrecht erfolgt ist, sagt der Text nicht („gelten auch“). Das gilt auch für die Höherversicherung und für Anteilscheine an Investmentfonds,
+    deren Voraussetzungen im aufgehobenen § 108b Abs 2 standen (`erstattungsfaehig` ist dort ebenfalls `offen`). Satz 3 (nicht erfüllter Auszahlungsplan nach § 108b Abs 2 Z 2) ist nicht modelliert, weil der Plan nur in der aufgehobenen Bestimmung bestimmt war.
     @key p108a/abs5/satz1
-    @key p108a/abs5/satz2
-    @key p108a/abs5/satz3 -/
-def zuUnrechtErstattet (art : Beitragsart) (kapitalabfindung auszahlungsplanNichtErfuellt anderenPlanNachgewiesen : Bool) : Bool :=
-  ((art = .pensionskasse || art = .kollektivversicherung || art = .pensionszusatzversicherung) && kapitalabfindung) ||
-    (auszahlungsplanNichtErfuellt && !anderenPlanNachgewiesen)
+    @key p108a/abs5/satz2 -/
+def zuUnrechtErstattet (art : Beitragsart) (kapitalabfindung : Bool) : Wertung :=
+  if (art = .pensionskasse || art = .kollektivversicherung || art = .pensionszusatzversicherung) && kapitalabfindung then .ja else .offen
+
+/-- § 108a Abs 3 Satz 3 und 4: In der Abgabenerklärung ist die Sozialversicherungsnummer des Antragstellers anzuführen; wurde keine vergeben, das Geburtsdatum (wie `Bausparpraemie.anzugebendeKennung`).
+    @key p108a/abs3/satz3
+    @key p108a/abs3/satz4 -/
+def anzugebendeKennung (versicherungsnummerVergeben : Bool) : Bausparpraemie.Personenkennung :=
+  Bausparpraemie.anzugebendeKennung versicherungsnummerVergeben
 
 /-- § 108a Abs 5 Satz 4: Der Rechtsträger hat die Beträge spätestens am 15. Tag nach Ablauf des Kalendermonats, in dem die Rückforderung zu erfolgen hat, abzuführen: der 15. Tag des Folgemonats (Lesart).
     @key p108a/abs5/satz4 -/
 def abfuehrungBis (jahr monat : Nat) : Datum := ((Datum.mk jahr monat 1).plusMonate 1).plusTage 14
 
-/-- **Satz (Fristen und Rückforderung):** Anforderung für 2027 bis 28. Februar 2027, für 2028 bis 29. Februar 2028; Abführung für Dezember 2026 bis 15. Jänner 2027; Kapitalabfindung bei einer Pensionskasse: zurückzufordern, bei der Höherversicherung nicht; nicht erfüllter Plan: ja, außer anderer nachgewiesener Plan. -/
+/-- **Satz (Fristen und Rückforderung):** Anforderung für 2027 bis 28. Februar 2027, für 2028 bis 29. Februar 2028; Abführung für Dezember 2026 bis 15. Jänner 2027; Kapitalabfindung bei einer Pensionskasse: Satz 2 greift, bei der Höherversicherung ist offen. -/
 theorem fristen_rueckforderung :
-    anforderungBis 2027 = ⟨2027, 2, 28⟩ ∧ anforderungBis 2028 = ⟨2028, 2, 29⟩ ∧ abfuehrungBis 2026 12 = ⟨2027, 1, 15⟩ ∧
+    anforderungBis 2027 = ⟨2027, 2, 28⟩ ∧ anforderungBis 2028 = ⟨2028, 2, 29⟩ ∧ anforderungBis 2100 = ⟨2100, 2, 28⟩ ∧ anforderungBis 2000 = ⟨2000, 2, 29⟩ ∧ abfuehrungBis 2026 12 = ⟨2027, 1, 15⟩ ∧
     abfuehrungBis 2026 3 = ⟨2026, 4, 15⟩ ∧
-    zuUnrechtErstattet .pensionskasse true false false = true ∧ zuUnrechtErstattet .hoeherversicherung true false false = false ∧
-    zuUnrechtErstattet .investmentfonds false true false = true ∧ zuUnrechtErstattet .investmentfonds false true true = false ∧
-    zuUnrechtErstattet .pensionskasse false false false = false := by decide +kernel
+    zuUnrechtErstattet .pensionskasse true = .ja ∧ zuUnrechtErstattet .hoeherversicherung true = .offen ∧
+    zuUnrechtErstattet .pensionskasse false = .offen := by decide +kernel
 
 /-! ## § 108b: Pensionszusatzversicherung -/
 
@@ -291,11 +296,12 @@ theorem deckung_ausschluesse :
 theorem erstattung_rundung_einmal :
     erstattung 300 200 = 9 ∧ beitragZaehlt true 777 = 0 ∧ beitragZaehlt false 777 = 777 := by decide
 
-/-- **Satz (zu Unrecht erstattet, je Beitragsart):** Die Kapitalabfindung löst bei Pensionskasse, Kollektivversicherung und Pensionszusatzversicherung die Rückforderung aus, bei der Höherversicherung und den Anteilscheinen nicht. -/
+/-- **Satz (zu Unrecht erstattet, je Beitragsart):** Die Kapitalabfindung löst bei Pensionskasse, Kollektivversicherung und Pensionszusatzversicherung Satz 2 aus; bei der Höherversicherung und den Anteilscheinen ist offen (nie `nein`). Die Kennung ist die Versicherungsnummer, sonst das Geburtsdatum. -/
 theorem rueckforderung_je_art :
-    zuUnrechtErstattet .kollektivversicherung true false false = true ∧ zuUnrechtErstattet .pensionszusatzversicherung true false false = true ∧
-    zuUnrechtErstattet .pensionskasse true false false = true ∧ zuUnrechtErstattet .hoeherversicherung true false false = false ∧
-    zuUnrechtErstattet .investmentfonds true false false = false := by decide
+    zuUnrechtErstattet .kollektivversicherung true = .ja ∧ zuUnrechtErstattet .pensionszusatzversicherung true = .ja ∧
+    zuUnrechtErstattet .pensionskasse true = .ja ∧ zuUnrechtErstattet .hoeherversicherung true = .offen ∧
+    zuUnrechtErstattet .investmentfonds true = .offen ∧ zuUnrechtErstattet .investmentfonds false = .offen ∧
+    anzugebendeKennung true = .versicherungsnummer ∧ anzugebendeKennung false = .geburtsdatum := by decide
 
 /-- **Satz (Überbrückungsrente, Mindestdauer):** Fällt die Altersrente erst nach vierzig Monaten an, bleiben es 36 Monate Mindestdauer. -/
 theorem ueberbrueckung_mindestdauer :

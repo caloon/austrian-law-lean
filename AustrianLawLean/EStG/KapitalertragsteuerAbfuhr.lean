@@ -194,16 +194,18 @@ def jahressteuerSchaetzung (bestand zinssatzBp zinsaufwand : Nat) : Nat :=
     @key p96/abs1/z1/litb/s1/satz1 -/
 def vorauszahlung (jahressteuer : Nat) : Nat := jahressteuer * 90 / 100
 
-/-- **Satz (Vorauszahlung und Rest):** Ein Bestand von 100 000 Euro bei 2 % und ein Zinsaufwand von 1 000 Euro: Zinsen 2 000 Euro plus 1 150 Euro, Jahressteuer 787,50 Euro, Vorauszahlung
-    708,75 Euro; die Vorauszahlung ist nie mehr als die Jahressteuer, und die Termine sind der 15. Dezember und der 30. September des Folgejahres. -/
+/-- **Satz (Vorauszahlung und Rest, nur Gesetzeswerte):** Die Vorauszahlung beträgt 90 % der Jahressteuer (787,50 Euro: 708,75 Euro), ist nie mehr als die Jahressteuer; die Termine sind der 15. Dezember und der 30. September des Folgejahres; die Stichtage der drei Werte: Bestand keiner, Zinssatz 1. Dezember, Zinsaufwand 30. Oktober. -/
 theorem vorauszahlung_und_rest :
-    jahressteuerSchaetzung 10000000 200 100000 = 78750 ∧ vorauszahlung 78750 = 70875 ∧
+    vorauszahlung 78750 = 70875 ∧
     (∀ s : Nat, vorauszahlung s ≤ s) ∧ vorauszahlungTermin 2026 = ⟨2026, 12, 15⟩ ∧ restzahlungTermin 2026 = ⟨2027, 9, 30⟩ ∧
     stichtag 2026 .bestand = none ∧ stichtag 2026 .zinssatz = some ⟨2026, 12, 1⟩ ∧ stichtag 2026 .zinsaufwand = some ⟨2026, 10, 30⟩ := by
-  refine ⟨by decide, by decide, ?_, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨by decide, ?_, rfl, rfl, rfl, rfl, rfl⟩
   intro s
   unfold vorauszahlung
   omega
+
+/-- **Satz (Beispiel zur Lesart der Jahressteuer, kein Gesetzeswert):** Nach der Lesart `jahressteuerSchaetzung` (nicht dem Wortlaut) ergibt ein Bestand von 100 000 Euro bei 2 % und ein Zinsaufwand von 1 000 Euro: Zinsen 2 000 Euro plus 1 150 Euro, Jahressteuer 787,50 Euro (25 % ist der Satz des § 27a, nicht des § 96). -/
+theorem jahressteuer_lesart_beispiel : jahressteuerSchaetzung 10000000 200 100000 = 78750 := by decide
 
 /-- Beispiel: Ein um 15 % erhöhter Zinsaufwand von 1 000 Euro sind 1 150 Euro. -/
 theorem zinsaufwand_aufschlag : erhoehterZinsaufwand 100000 = 115000 ∧ erhoehterZinsaufwand 0 = 0 := by decide

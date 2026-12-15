@@ -79,6 +79,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 108 (0 Tr
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechung gelesen).
 
 **Wortlautfragen:**
+* Jahrestag (einheitliche Regel im Paket EStG 5): Weil der Text hier mit „vor Ablauf“, „mehr als“, „Frist von“ oder „nach dem Beginn“ formuliert und die Richtung am Jahrestag nicht eindeutig ist, ist der Jahrestag `offen`; Fristen mit „binnen“, „innerhalb“, „bis“ oder „mindestens“ enden dagegen am Jahrestag (Lesart nach § 108 Abs 2 BAO, nicht gelesen) und geben ein sicheres Ergebnis (siehe `ZinsenLizenzgebuehren`).
 * Abs 1 Z 2 Satz 1: „Der sich nach Z 1 ergebende Prozentsatz ist zu halbieren und auf halbe Prozentpunkte auf- oder abzurunden.“ Ob ein Wert genau in der Mitte (0,25 Prozentpunkte über einem halben Prozentpunkt) auf- oder abgerundet wird, sagt der Text nicht; das Modell rundet kaufmännisch auf (`prozentsatzBp`).
 * Abs 1 Z 1: Die „Umlaufgewichteten Durchschnittsrendite für Bundesanleihen“ der Oesterreichischen Nationalbank (Periodendurchschnitte, 1. Oktober des Vorjahres bis 30. September) ist Eingabe, in Hundertstel Prozent (Basispunkten). „um 25% vermindert und um 0,8 erhöht“ liest das Modell als: mal 3/4, plus 0,8 Prozentpunkte.
 * Abs 2 Satz 2: „für den unbeschränkt steuerpflichtigen (Ehe)Partner (§ 106 Abs. 3) und für jedes Kind“: Das Adjektiv „unbeschränkt steuerpflichtigen“ steht vor „(Ehe)Partner“; ob es auch für die Kinder gilt, sagt der Text nicht. Das Modell verlangt es nur beim Partner (Lesart); Kinder ohne unbeschränkte Steuerpflicht
@@ -86,14 +87,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * Abs 2 Satz 2: Die Erhöhungsbeträge werden auf die Gesamtsumme der Bemessungsgrundlagen mit dem Prozentsatz berechnet und einmal auf Cent gerundet; der Text sagt nicht, ob je Person gerundet wird (`erstattung`).
 * Abs 2 Satz 10: „gleichmäßig auf den Steuerpflichtigen und die mitberücksichtigten Personen aufzuteilen“; was mit einem Rest unter einem Cent je Person geschieht, sagt der Text nicht (`aufteilung` gibt den Rest gesondert aus).
 * Abs 6 Satz 2: „wenn vor Ablauf von sechs Jahren seit Vertragsabschluss Beiträge, die als Grundlage einer Steuererstattung geleistet wurden, und die erstattete Steuer selbst ganz oder zum Teil zurückgezahlt werden oder die Ansprüche aus dem Bausparvertrag als Sicherstellung dienen“: Das Modell liest
-  (Beiträge und Steuer zurückgezahlt) oder Sicherstellung. Ob der sechste Jahrestag noch zur Frist gehört, sagt der Text nicht: am Jahrestag ist das Ergebnis `offen` (`unrechtErstattet`).
+  (Beiträge und Steuer zurückgezahlt) oder Sicherstellung. Ob der sechste Jahrestag noch zur Frist gehört, sagt der Text nicht; und „gelten auch“ lässt andere Gründe für zu Unrecht erstattete Beträge (Satz 1) unberührt. Das Ergebnis ist daher `ja` (Satz 2 greift) oder `offen`, nie `nein` (`unrechtErstattet`).
 
 ## Befunde
 
 * **Der Prozentsatz liegt immer zwischen 1,5 und 4 Prozent und wächst mit der Rendite (`prozentsatz_grenzen`, `prozentsatz_monoton`).** Bei einer Rendite von 3,00 % ergibt sich 1,5 %; bei sehr niedriger Rendite greift die Untergrenze, bei sehr hoher die Obergrenze.
 * **Die Erstattung ist auf 1 200 Euro Beiträge je Person gedeckelt (`erstattung_beispiele`).** Zusätzliche Erhöhungsbeträge gibt es nur für Personen, die nicht selbst erstattet bekommen und nicht bei einem anderen Steuerpflichtigen berücksichtigt sind.
 * **Im Jahr der Auflösung gelten Zwölftel (`zwoelftel_beispiele`):** Pro vollem Kalendermonat bis zur Rückzahlung ein Zwölftel der Erstattung.
-* **Die Rückforderung hat eine Grenze am sechsten Jahrestag des Vertragsabschlusses (`rueckforderung_sechs_jahre`).**
+* **Satz 2 greift nur vor dem sechsten Jahrestag des Vertragsabschlusses (`rueckforderung_sechs_jahre`); danach ist offen, nicht nein.**
 
 **Annahmen:**
 * Beträge in Cent, Prozentsätze in Hundertstel Prozent (Basispunkten; 150 sind 1,5 %). Die Rundung auf Cent folgt Abs 9 (unter 0,5 Cent ab-, ab 0,5 Cent aufrunden), also kaufmännisch.
@@ -103,15 +104,12 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 * @nicht-modelliert p108/abs2/z1/satz1: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
 * @nicht-modelliert p108/abs2/z1/satz2: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
-* @nicht-modelliert p108/abs2/z2/satz1: Angabepflicht in der Abgabenerklärung (Sozialversicherungsnummer, ersatzweise Geburtsdatum): Inhalt eines Formulars, keine Rechenregel
-* @nicht-modelliert p108/abs2/z2/satz2: Angabepflicht in der Abgabenerklärung (Sozialversicherungsnummer, ersatzweise Geburtsdatum): Inhalt eines Formulars, keine Rechenregel
 * @nicht-modelliert p108/abs5/satz1: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz2: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz3: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz4: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz5: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz6: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
-* @nicht-modelliert p108/abs6/satz1: Allgemeiner Grundsatz der Rückforderung; die Fälle, die als zu Unrecht erstattet gelten, stehen in Satz 2 und sind modelliert
 * @nicht-modelliert p108/abs6/satz3: Pflicht der Bausparkasse zum Einbehalt der zurückzufordernden Beträge (Abwicklung, keine Zahl oder Frist)
 * @nicht-modelliert p108/abs6/satz4: Verrechnung der einbehaltenen Beträge mit dem zu erstattenden Steuerbetrag (Abwicklung, keine Zahl oder Frist)
 * @nicht-modelliert p108/abs7/z2/satz3: Mitteilung der Höhe der zurückgezahlten Steuererstattung an das Finanzamt (Meldepflicht ohne Frist)
@@ -127,6 +125,14 @@ namespace AustrianLawLean.EStG.Bausparpraemie
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
+
+/-- Die Angabe zur Person in der Abgabenerklärung (Abs 2 Z 2). -/
+inductive Personenkennung where
+  /-- Die Sozialversicherungsnummer (bei Erhöhungsbeträgen: die Versicherungsnummer). -/
+  | versicherungsnummer
+  /-- Das Geburtsdatum, wenn keine Sozialversicherungsnummer vergeben wurde. -/
+  | geburtsdatum
+  deriving DecidableEq, Repr
 
 /-! ## Abs 1: der Prozentsatz -/
 
@@ -149,8 +155,8 @@ theorem prozentsatz_monoton {r s : Nat} (h : r ≤ s) : prozentsatzBp r ≤ proz
   unfold prozentsatzBp
   omega
 
-/-- **Satz (Beispiele):** Rendite 3,00 %: 1,5 % (3,05 halbiert 1,525, auf 1,5 gerundet); 0,5 % (0,375 plus 0,8 halbiert 0,5875: gerundet 0,5, auf die Untergrenze 1,5 gehoben); 10 %: 8,3 halbiert 4,15, gerundet 4,0; 15 %: 12,05 halbiert 6,025 gerundet 6,0,
-    auf die Obergrenze 4 gesenkt; 6,00 %: 5,3 halbiert 2,65, gerundet 2,5; der Mittelwert 2,75 (Rendite 6,50 %: 5,675 halbiert 2,8375, gerundet 3,0) wird kaufmännisch aufgerundet. -/
+/-- **Satz (Beispiele):** Rendite 3,00 %: 3,05 halbiert 1,525, auf halbe Prozentpunkte gerundet 1,5; Rendite 0,50 %: 1,175 halbiert 0,5875, gerundet 0,5, auf die Untergrenze 1,5 gehoben; 10 %: 8,3 halbiert 4,15, gerundet 4,0; 15 %: 12,05 halbiert 6,025, gerundet 6,0, auf die Obergrenze 4 gesenkt;
+    6,00 %: 5,3 halbiert 2,65, gerundet 2,5; 6,50 %: 5,675 halbiert 2,8375, gerundet 3,0. -/
 theorem prozentsatz_beispiele :
     prozentsatzBp 300 = 150 ∧ prozentsatzBp 50 = 150 ∧ prozentsatzBp 1000 = 400 ∧ prozentsatzBp 1500 = 400 ∧
     prozentsatzBp 600 = 250 ∧ prozentsatzBp 650 = 300 := by decide
@@ -217,10 +223,25 @@ def erhoehungsbasis : List Person → Nat
   | p :: ps => (if zaehltFuerErhoehung p then min p.beitrag hoechstbeitrag else 0) + erhoehungsbasis ps
 
 /-- § 108 Abs 1 Satz 2 und Abs 2 Satz 1 und 2: Die Erstattung ist der Prozentsatz (Basispunkte) der Beiträge des Steuerpflichtigen (höchstens 1 200 Euro) plus der zählenden Personen (je höchstens 1 200 Euro); einmal auf Cent gerundet (Abs 9).
-    @key p108/abs1/satz1
     @key p108/abs1/satz2 -/
 def erstattung (satzBp eigenerBeitrag : Nat) (personen : List Person) : Nat :=
   rundeCent ((min eigenerBeitrag hoechstbeitrag + erhoehungsbasis personen) * satzBp) 10000
+
+/-- § 108 Abs 1 Satz 1: Die Erstattung auf Antrag steht einem unbeschränkt Steuerpflichtigen (§ 1 Abs 2) zu, der Beiträge an eine Bausparkasse mit Geschäftsleitung oder Sitz im Inland leistet. Sind die Voraussetzungen nicht alle erfüllt, sagt der Satz nichts (`false` heißt hier nur: Satz 1 gibt keinen Anspruch;
+    andere Anspruchsgründe kennt das Modell nicht).
+    @key p108/abs1/satz1 -/
+def erstattungsberechtigt (unbeschraenktSteuerpflichtig bausparkasseMitSitzOderGeschaeftsleitungImInland antragGestellt : Bool) : Bool :=
+  unbeschraenktSteuerpflichtig && bausparkasseMitSitzOderGeschaeftsleitungImInland && antragGestellt
+
+/-- Die Erstattung auf Antrag: die Höhe nach `erstattung`, wenn Abs 1 Satz 1 erfüllt ist; sonst gibt der Satz keinen Anspruch (`none`). -/
+def erstattungAufAntrag (berechtigt : Bool) (satzBp eigenerBeitrag : Nat) (personen : List Person) : Option Nat :=
+  if berechtigt then some (erstattung satzBp eigenerBeitrag personen) else none
+
+/-- **Satz (Voraussetzungen):** Jede der drei Voraussetzungen ist nötig; ohne sie gibt es keinen Anspruch aus Satz 1. -/
+theorem erstattungsberechtigung :
+    erstattungsberechtigt true true true = true ∧ erstattungsberechtigt false true true = false ∧
+    erstattungsberechtigt true false true = false ∧ erstattungsberechtigt true true false = false ∧
+    erstattungAufAntrag true 150 100000 [] = some 1500 ∧ erstattungAufAntrag false 150 100000 [] = none := by decide
 
 /-- Beispielperson: der Ehepartner mit 1 000 Euro Beitrag. -/
 def partnerBeispiel : Person := ⟨.partner, 100000, true, false, false⟩
@@ -246,7 +267,6 @@ theorem erstattung_hoechstens (satz b : Nat) (h : satz ≤ 400) : erstattung sat
 /-! ## Abs 2 Satz 4 bis 11: Verzicht, Auflösung -/
 
 /-- § 108 Abs 2 Satz 5: Die Erklärung, dass Erhöhungsbeträge ab dem folgenden Kalenderjahr nicht mehr zustehen sollen, ist bis 30. November abzugeben; der letzte Tag ist der 30. November des Jahres.
-    @key p108/abs2/satz3
     @key p108/abs2/satz4
     @key p108/abs2/satz5 -/
 def verzichtsfristEnde (jahr : Nat) : Datum := ⟨jahr, 11, 30⟩
@@ -302,11 +322,35 @@ theorem mitteilung_und_antrag :
     @key p108/abs2/satz11 -/
 def auflösungsjahrErstattung (erstattungCent volleMonate : Nat) : Nat := rundeCent (erstattungCent * min volleMonate 12) 12
 
-/-- § 108 Abs 2 Satz 9 und 10: Im Kalenderjahr der Auflösung wird die geltend gemachte Erstattung gleichmäßig auf den Steuerpflichtigen und die mitberücksichtigten Personen aufgeteilt. Das Ergebnis sind der gleiche Anteil und der Rest, den der Text nicht verteilt (`none`, wenn niemand zu berücksichtigen ist).
-    @key p108/abs2/satz9
+/-- § 108 Abs 2 Satz 10: Im Kalenderjahr der Auflösung wird die geltend gemachte Erstattung gleichmäßig auf den Steuerpflichtigen und die mitberücksichtigten Personen aufgeteilt. Das Ergebnis sind der gleiche Anteil und der Rest, den der Text nicht verteilt (`none`, wenn niemand zu berücksichtigen ist).
     @key p108/abs2/satz10 -/
 def aufteilung (erstattungCent personen : Nat) : Option (Nat × Nat) :=
   if personen = 0 then none else some (erstattungCent / personen, erstattungCent % personen)
+
+/-- § 108 Abs 2 Satz 3 und 9: (Ehe)Partner und Kinder, für die dem Steuerpflichtigen im Kalenderjahr Erhöhungsbeträge zustehen, dürfen im selben Jahr keine eigene Erstattung geltend machen (Satz 3). Im Kalenderjahr der Auflösung des Vertrages dürfen die in der Abgabenerklärung berücksichtigten Personen
+    nach erfolgter Vertragsauflösung abweichend davon insoweit eine eigene Erstattung geltend machen, als diese nicht im Rahmen des aufgelösten Vertrages für sie in Anspruch genommen wurde (Satz 9). Das Ergebnis ist der Betrag (in Cent), den die Person eigen geltend machen darf, höchstens `moeglich`.
+    Stehen keine Erhöhungsbeträge zu, sagt Satz 3 nichts über die eigene Erstattung (das Ergebnis ist `moeglich`; ob sie zusteht, regelt Abs 1).
+    @key p108/abs2/satz3
+    @key p108/abs2/satz9 -/
+def eigeneErstattungZulaessig (erhoehungsbetraegeStehenZu nachVertragsaufloesungImAufloesungsjahr : Bool) (moeglich imAufgeloestenVertragInAnspruchGenommen : Nat) : Nat :=
+  if !erhoehungsbetraegeStehenZu then moeglich
+  else if nachVertragsaufloesungImAufloesungsjahr then moeglich - imAufgeloestenVertragInAnspruchGenommen
+  else 0
+
+/-- **Satz (eigene Erstattung der Mitberücksichtigten):** Mit Erhöhungsbetrag keine eigene Erstattung; nach Auflösung im Auflösungsjahr nur der nicht schon im Vertrag verbrauchte Teil. -/
+theorem eigene_erstattung_beispiele :
+    eigeneErstattungZulaessig true false 1800 0 = 0 ∧ eigeneErstattungZulaessig false false 1800 0 = 1800 ∧
+    eigeneErstattungZulaessig true true 1800 500 = 1300 ∧ eigeneErstattungZulaessig true true 1800 2000 = 0 ∧ eigeneErstattungZulaessig false true 1800 500 = 1800 := by decide
+
+/-- § 108 Abs 2 Z 2: Anzugeben sind die Sozialversicherungsnummer des Antragstellers und die Versicherungsnummern der Personen mit Erhöhungsbeträgen; wurde eine Sozialversicherungsnummer nicht vergeben, ist jeweils das Geburtsdatum anzugeben.
+    @key p108/abs2/z2/satz1
+    @key p108/abs2/z2/satz2 -/
+def anzugebendeKennung (versicherungsnummerVergeben : Bool) : Personenkennung :=
+  if versicherungsnummerVergeben then .versicherungsnummer else .geburtsdatum
+
+/-- **Satz (Kennung):** Mit Versicherungsnummer diese, ohne das Geburtsdatum. -/
+theorem kennung_beispiele :
+    anzugebendeKennung true = .versicherungsnummer ∧ anzugebendeKennung false = .geburtsdatum := by decide
 
 /-- **Satz (Zwölftel und Aufteilung):** Bei 18 Euro Erstattung und fünf vollen Monaten 7,50 Euro; bei mehr als zwölf Monaten die ganze Erstattung; 0,5 Cent rundet auf; 3 Personen: 6 Euro je Person bei 18 Euro; bei 10 Cent und 3 Personen 3 Cent und ein Cent Rest; ohne Person kein Ergebnis. -/
 theorem zwoelftel_beispiele :
@@ -345,20 +389,18 @@ theorem wirksamkeit_beispiele :
 
 /-! ## Abs 6 und 7: Rückforderung -/
 
-/-- § 108 Abs 6 Satz 2: Als zu Unrecht erstattet gelten Erstattungsbeträge, wenn vor Ablauf von sechs Jahren seit Vertragsabschluss die Beiträge und die erstattete Steuer ganz oder zum Teil zurückgezahlt werden oder die Ansprüche als Sicherstellung dienen.
-    Am sechsten Jahrestag des Vertragsabschlusses lässt der Text offen, ob die Frist noch läuft (`offen`).
+/-- § 108 Abs 6 Satz 2: Als zu Unrecht erstattet gelten **auch** Erstattungsbeträge, wenn vor Ablauf von sechs Jahren seit Vertragsabschluss die Beiträge und die erstattete Steuer ganz oder zum Teil zurückgezahlt werden oder die Ansprüche als Sicherstellung dienen.
+    Das Ergebnis `ja` heißt: Satz 2 greift. `offen` heißt: Satz 2 greift nicht (keine Rückzahlung oder Sicherstellung, oder erst ab dem sechsten Jahrestag des Vertragsabschlusses); ob die Erstattung aus einem anderen Grund zu Unrecht erfolgt ist (Satz 1), sagt Satz 2 nicht, und ob der Jahrestag selbst noch
+    zur Frist gehört, sagt der Text auch nicht. Ein `nein` gibt es daher nicht.
     @key p108/abs6/satz2 -/
 def unrechtErstattet (abschluss ereignis : Datum) (beitraegeUndSteuerZurueckgezahlt sicherstellung : Bool) : Wertung :=
-  if !(beitraegeUndSteuerZurueckgezahlt || sicherstellung) then .nein
-  else if ereignis.lt (abschluss.plusJahre 6) then .ja
-  else if ereignis = abschluss.plusJahre 6 then .offen
-  else .nein
+  if (beitraegeUndSteuerZurueckgezahlt || sicherstellung) && ereignis.lt (abschluss.plusJahre 6) then .ja else .offen
 
-/-- **Satz (Rückforderung und die Sechsjahresgrenze):** Rückzahlung am Tag vor dem sechsten Jahrestag: ja; am Jahrestag: offen; danach: nein; ohne Rückzahlung oder Sicherstellung: nein. -/
+/-- **Satz (Rückforderung und die Sechsjahresgrenze):** Rückzahlung am Tag vor dem sechsten Jahrestag: Satz 2 greift; am Jahrestag und danach sowie ohne Rückzahlung oder Sicherstellung: offen (nie `nein`). -/
 theorem rueckforderung_sechs_jahre :
     unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 9⟩ true false = .ja ∧ unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 10⟩ true false = .offen ∧
-    unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 11⟩ true false = .nein ∧ unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 9⟩ false true = .ja ∧
-    unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 9⟩ false false = .nein ∧ unrechtErstattet ⟨2021, 3, 10⟩ ⟨2021, 3, 10⟩ true false = .ja := by decide +kernel
+    unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 11⟩ true false = .offen ∧ unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 9⟩ false true = .ja ∧
+    unrechtErstattet ⟨2021, 3, 10⟩ ⟨2027, 3, 9⟩ false false = .offen ∧ unrechtErstattet ⟨2021, 3, 10⟩ ⟨2021, 3, 10⟩ true false = .ja := by decide +kernel
 
 /-- § 108 Abs 7 Satz 1, Z 1 bis 3 und Satz 2: Eine Rückforderung unterbleibt, wenn Beiträge nach dem Tod oder der Übertragung bei der Scheidung zurückgezahlt werden (Z 1), wenn die zurückgezahlten Beiträge oder die Sicherstellung für Wohnbaumaßnahmen im Sinn des Bausparkassengesetzes durch und für den Steuerpflichtigen
     verwendet werden (Z 2 Satz 1) oder durch oder für Personen nach Abs 2 (Satz 2), oder wenn Beiträge nach § 13 Abs 1 ESAEG zurückgezahlt werden (Z 3).
@@ -369,6 +411,16 @@ theorem rueckforderung_sechs_jahre :
     @key p108/abs7/z3 -/
 def rueckforderungUnterbleibt (todOderUebertragungScheidung verwendungFuerWohnbauDurchOderFuerSteuerpflichtigen verwendungDurchOderFuerPersonNachAbs2 rueckzahlungNachEsaeg : Bool) : Bool :=
   todOderUebertragungScheidung || verwendungFuerWohnbauDurchOderFuerSteuerpflichtigen || verwendungDurchOderFuerPersonNachAbs2 || rueckzahlungNachEsaeg
+
+/-- § 108 Abs 6 Satz 1 und Abs 7 Satz 1: Zu Unrecht erstattete Einkommensteuer (Lohnsteuer) ist vom Steuerpflichtigen zurückzufordern; die Rückforderung unterbleibt aber in den Fällen des Abs 7. Das Ergebnis: `ja`, wenn zurückzufordern ist, `nein`, wenn Abs 7 die Rückforderung ausschließt,
+    sonst `offen` (ob die Erstattung zu Unrecht erfolgt ist, ist offen).
+    @key p108/abs6/satz1 -/
+def rueckzufordern (zuUnrecht : Wertung) (unterbleibtNachAbs7 : Bool) : Wertung :=
+  if unterbleibtNachAbs7 then .nein else zuUnrecht
+
+/-- **Satz (Rückforderung und Ausnahme):** Eine Ausnahme nach Abs 7 schließt die Rückforderung aus, auch wenn die Erstattung zu Unrecht erfolgt ist; ohne Ausnahme bleibt das Ergebnis von Satz 2. -/
+theorem rueckzufordern_beispiele :
+    rueckzufordern .ja true = .nein ∧ rueckzufordern .ja false = .ja ∧ rueckzufordern .offen false = .offen ∧ rueckzufordern .offen true = .nein := by decide
 
 /-- **Satz (jede Ausnahme genügt):** Ohne Ausnahme wird zurückgefordert; jede der vier Ausnahmen für sich genügt. -/
 theorem rueckforderung_ausnahmen :
@@ -382,13 +434,13 @@ theorem rueckforderung_ausnahmen :
     seit Vertragsabschluss in einem der folgenden Kalenderjahre keine Steuer mehr zu erstatten war.
     @key p108/abs10/satz1
     @key p108/abs10/satz2 -/
-def kannGrundlageBilden (guthabenZurueckgezahltOderSicherstellung keineSteuerMehrNachSechsJahren : Bool) : Bool :=
-  !(guthabenZurueckgezahltOderSicherstellung || keineSteuerMehrNachSechsJahren)
+def kannGrundlageBilden (guthabenZurueckgezahltOderSicherstellung keineSteuerMehrNachSechsJahren : Bool) : Option Bool :=
+  if guthabenZurueckgezahltOderSicherstellung || keineSteuerMehrNachSechsJahren then some false else none
 
-/-- **Satz (Vertrag als Grundlage):** Nur ohne Rückzahlung, Sicherstellung und ohne ein Jahr ohne Erstattung nach den sechs Jahren. -/
+/-- **Satz (Vertrag als Grundlage):** Mit einem der beiden Umstände kann der Vertrag nicht mehr Grundlage sein; ohne beide sagt der Text nichts (`none`). -/
 theorem grundlage_nur_ohne_beides :
-    kannGrundlageBilden false false = true ∧ kannGrundlageBilden true false = false ∧ kannGrundlageBilden false true = false ∧
-    kannGrundlageBilden true true = false := by decide
+    kannGrundlageBilden false false = none ∧ kannGrundlageBilden true false = some false ∧ kannGrundlageBilden false true = some false ∧
+    kannGrundlageBilden true true = some false := by decide
 
 /-- **Satz (Rundungsstellen des Prozentsatzes):** Die Stufen liegen bei den Renditen 3,60 % (Satz 2,0 %, eine Hundertstel Prozent weniger: Untergrenze 1,5 %), 4,94 % (2,5 %, eine weniger: 2,0 %) und 8,94 % (Obergrenze 4,0 %, eine weniger: 3,5 %). -/
 theorem prozentsatz_stufen :

@@ -54,8 +54,8 @@ Für die Anrechnung der Abzugsteuer (Abs 1 Schlussteil Satz 2) steht der Rechtss
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechung zu § 102 gelesen).
 
 **Wortlautfragen:**
-* Abs 1 Z 2 lit b nennt drei Fälle (Strich 1 bis 3) ohne Bindewort. Das Modell liest sie als Alternativen: Jeder Fall für sich führt zur Veranlagung (`lohnVeranlagungspflicht`). Läse man „und“, müssten alle drei zugleich vorliegen;
-  der Satz `pflicht_oder_ist_weiter_als_und` zeigt, dass die Lesart „und“ die Pflicht auf eine Teilmenge einschränkt. Ein Beleg für eine der beiden Lesarten wurde nicht gelesen.
+* Abs 1 Z 2 lit b nennt drei Fälle (Strich 1 bis 3) ohne Bindewort. Das Modell rechnet beide Lesarten („oder“: jeder Fall genügt; „und“: alle drei zugleich) und gibt nur dann `ja` oder `nein`, wenn beide übereinstimmen, sonst `offen` (`lohnVeranlagungspflicht`, Veranlagungsart `lesartOffen`).
+  Der Satz `pflicht_oder_ist_weiter_als_und` zeigt, dass die Lesart „und“ die Pflicht auf eine Teilmenge einschränkt. Ein Beleg für eine der beiden Lesarten wurde nicht gelesen.
 * Abs 1 Z 3 Satz 1 hat einen Satzbruch („über Antrag des beschränkt Steuerpflichtigen Dabei dürfen …“). Das Modell liest den Teil nach „Dabei“ als eigenen Satz (Ausschluss des Ausgabenabzugs, `ausgabenAbziehbar`).
 * Abs 1 Z 4: „für die keine Immobilienertragsteuer gemäß § 30c Abs. 2 entrichtet wurde, oder wenn keine Abgeltung gemäß § 30b Abs. 2 gegeben ist“: Das Modell liest „oder“ als Alternative (eine genügt).
   Sind beide Voraussetzungen nicht erfüllt, sagt Z 4 nichts (`Veranlagungsart.nichtGeregelt`).
@@ -83,6 +83,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EStG.VeranlagungBeschraenkt
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.EStG
 
 /-! ## Abs 1: Fälle der Veranlagung -/
@@ -95,6 +96,8 @@ inductive Veranlagungsart where
   | aufAntrag
   /-- Von Abs 1 nicht erfasst; die Vorschrift sagt dazu nichts. -/
   | nichtGeregelt
+  /-- Ob zu veranlagen ist, hängt von der Lesart der drei Striche in Z 2 lit b ab (nicht alle, aber mindestens einer liegt vor). -/
+  | lesartOffen
   deriving DecidableEq, Repr
 
 /-- Die Einkünfte eines beschränkt Steuerpflichtigen, nach den Fällen des Abs 1 eingeteilt. -/
@@ -122,27 +125,41 @@ def schwelleAndereEinkuenfte : Nat := 73000
 
 /-- § 102 Abs 1 Z 2 lit b: Veranlagung lohnsteuerpflichtiger Einkünfte nach § 70 Abs 2 Z 1, wenn andere veranlagungspflichtige Einkünfte von mehr als 730 Euro bezogen wurden (Strich 1), oder zumindest zeitweise gleichzeitig zwei oder
     mehrere lohnsteuerpflichtige Einkünfte, die beim Lohnsteuerabzug gesondert versteuert wurden, bezogen wurden (Strich 2), oder beim Lohnsteuerabzug der Alleinverdiener-, der Alleinerzieherabsetzbetrag oder der Familienbonus Plus
-    berücksichtigt wurde (Strich 3). Lesart: jeder Fall genügt (siehe Wortlautfragen).
+    berücksichtigt wurde (Strich 3). Lesart „oder“: jeder Fall genügt (siehe Wortlautfragen); `lohnVeranlagungspflicht` bildet beide Lesarten ab.
+    -/
+def lohnVeranlagungspflichtOder (andereEinkuenfte : Nat) (gleichzeitigeBezuege absetzbetraegeBeruecksichtigt : Bool) : Bool :=
+  schwelleAndereEinkuenfte < andereEinkuenfte || gleichzeitigeBezuege || absetzbetraegeBeruecksichtigt
+
+/-- Die Lesart „und“ (alle drei Umstände zugleich). -/
+def lohnVeranlagungspflichtUnd (andereEinkuenfte : Nat) (gleichzeitigeBezuege absetzbetraegeBeruecksichtigt : Bool) : Bool :=
+  schwelleAndereEinkuenfte < andereEinkuenfte && gleichzeitigeBezuege && absetzbetraegeBeruecksichtigt
+
+/-- § 102 Abs 1 Z 2 lit b: Ob lohnsteuerpflichtige Einkünfte nach § 70 Abs 2 Z 1 zu veranlagen sind. Die drei Striche stehen ohne Bindewort; `ja`, wenn die Lesarten „oder“ und „und“ übereinstimmen und die Pflicht bejahen (alle drei Umstände), `nein`, wenn sie übereinstimmen und sie verneinen (kein Umstand),
+    sonst `offen` (ein oder zwei Umstände: nach „oder“ Pflicht, nach „und“ nicht). Der Schlussteil (§ 39 Abs 5 sinngemäß) ist nicht modelliert.
     @key p102/abs1/z2/litb/satz1
     @key p102/abs1/z2/litb/strich1
     @key p102/abs1/z2/litb/strich2
     @key p102/abs1/z2/litb/strich3 -/
-def lohnVeranlagungspflicht (andereEinkuenfte : Nat) (gleichzeitigeBezuege absetzbetraegeBeruecksichtigt : Bool) : Bool :=
-  schwelleAndereEinkuenfte < andereEinkuenfte || gleichzeitigeBezuege || absetzbetraegeBeruecksichtigt
+def lohnVeranlagungspflicht (andereEinkuenfte : Nat) (gleichzeitigeBezuege absetzbetraegeBeruecksichtigt : Bool) : Wertung :=
+  if lohnVeranlagungspflichtOder andereEinkuenfte gleichzeitigeBezuege absetzbetraegeBeruecksichtigt =
+      lohnVeranlagungspflichtUnd andereEinkuenfte gleichzeitigeBezuege absetzbetraegeBeruecksichtigt
+  then Wertung.ofBool (lohnVeranlagungspflichtOder andereEinkuenfte gleichzeitigeBezuege absetzbetraegeBeruecksichtigt) else .offen
 
-/-- Die Gegenlesart „und“ (alle drei Umstände zugleich), nur zum Vergleich. -/
-def lohnVeranlagungspflichtUnd (andereEinkuenfte : Nat) (gleichzeitigeBezuege absetzbetraegeBeruecksichtigt : Bool) : Bool :=
-  schwelleAndereEinkuenfte < andereEinkuenfte && gleichzeitigeBezuege && absetzbetraegeBeruecksichtigt
+/-- **Satz (Lesarten ehrlich abgebildet):** Alle drei Umstände: Pflicht; kein Umstand: keine Pflicht; ein oder zwei Umstände (auch nur die überschrittene 730-Euro-Grenze): offen. -/
+theorem lohn_pflicht_lesarten :
+    lohnVeranlagungspflicht 73001 true true = .ja ∧ lohnVeranlagungspflicht 0 false false = .nein ∧ lohnVeranlagungspflicht 73000 false false = .nein ∧
+    lohnVeranlagungspflicht 73001 false false = .offen ∧ lohnVeranlagungspflicht 0 true false = .offen ∧ lohnVeranlagungspflicht 0 false true = .offen ∧
+    lohnVeranlagungspflicht 73001 true false = .offen ∧ lohnVeranlagungspflicht 73000 true true = .offen := by decide
 
 /-- **Satz (Grenze 730 Euro und die Lesarten):** Genau 730 Euro andere Einkünfte lösen die Pflicht nicht aus, 730,01 Euro schon; jeder der beiden anderen Umstände genügt allein;
     die Lesart „und“ ist enger als die Lesart „oder“. -/
 theorem pflicht_oder_ist_weiter_als_und (a : Nat) (g b : Bool) :
-    (lohnVeranlagungspflichtUnd a g b = true → lohnVeranlagungspflicht a g b = true) ∧
-    lohnVeranlagungspflicht 73000 false false = false ∧ lohnVeranlagungspflicht 73001 false false = true ∧
-    lohnVeranlagungspflicht 0 true false = true ∧ lohnVeranlagungspflicht 0 false true = true ∧
+    (lohnVeranlagungspflichtUnd a g b = true → lohnVeranlagungspflichtOder a g b = true) ∧
+    lohnVeranlagungspflichtOder 73000 false false = false ∧ lohnVeranlagungspflichtOder 73001 false false = true ∧
+    lohnVeranlagungspflichtOder 0 true false = true ∧ lohnVeranlagungspflichtOder 0 false true = true ∧
     lohnVeranlagungspflichtUnd 73001 true false = false := by
   refine ⟨?_, by decide, by decide, by decide, by decide, by decide⟩
-  unfold lohnVeranlagungspflichtUnd lohnVeranlagungspflicht
+  unfold lohnVeranlagungspflichtUnd lohnVeranlagungspflichtOder
   cases g <;> cases b <;> simp
 
 /-- § 102 Abs 1 Z 4: Einkünfte aus privaten Grundstücksveräußerungen sind zu veranlagen, wenn keine Immobilienertragsteuer nach § 30c Abs 2 entrichtet wurde oder keine Abgeltung nach § 30b Abs 2 gegeben ist.
@@ -164,7 +181,11 @@ def veranlagungsart : Einkunftsfall → Veranlagungsart
   | .betriebseinnahmeInlandsbetrieb => .pflicht
   | .stilleBeteiligung => .pflicht
   | .gewinnanteile => .pflicht
-  | .lohnsteuerZ1 a g b => if lohnVeranlagungspflicht a g b then .pflicht else .aufAntrag
+  | .lohnsteuerZ1 a g b =>
+    match lohnVeranlagungspflicht a g b with
+    | .ja => .pflicht
+    | .nein => .aufAntrag
+    | .offen => .lesartOffen
   | .lohnsteuerSonst => .aufAntrag
   | .abzugsteuerZ1Bis6 => .aufAntrag
   | .grundstueck e a => if grundstueckZuVeranlagen e a then .pflicht else .nichtGeregelt
@@ -185,7 +206,7 @@ theorem veranlagung_wie_abzugsteuer (t : Abzugsteuer.Tatbestand) (b : Bool) :
 
 /-- **Satz (Grenzfälle der Fälle):** Lohn mit Absetzbetrag: Pflicht, ohne den Umstand nur auf Antrag; Grundstück: eine fehlende Voraussetzung genügt, sind beide erfüllt, ist nichts geregelt. -/
 theorem veranlagungsart_beispiele :
-    veranlagungsart .ohneSteuerabzug = .pflicht ∧ veranlagungsart (.lohnsteuerZ1 0 false true) = .pflicht ∧
+    veranlagungsart .ohneSteuerabzug = .pflicht ∧ veranlagungsart (.lohnsteuerZ1 0 false true) = .lesartOffen ∧ veranlagungsart (.lohnsteuerZ1 73001 true true) = .pflicht ∧
     veranlagungsart (.lohnsteuerZ1 73000 false false) = .aufAntrag ∧ veranlagungsart .lohnsteuerSonst = .aufAntrag ∧
     veranlagungsart (.grundstueck false true) = .pflicht ∧ veranlagungsart (.grundstueck true false) = .pflicht ∧
     veranlagungsart (.grundstueck false false) = .pflicht ∧ veranlagungsart (.grundstueck true true) = .nichtGeregelt := by decide

@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 103 (`NOR40223551`).
 
 § 103 sieht zwei Begünstigungen für Personen vor, deren Zuzug aus dem Ausland im öffentlichen Interesse liegt: Beseitigung steuerlicher Mehrbelastungen (Abs 1, Ermessen) und einen Freibetrag von 30 % der Einkünfte aus
-wissenschaftlicher Tätigkeit für fünf Jahre (Abs 1a). Abs 2 sperrt beides für Personen, die erst vor kurzem aus Österreich weggezogen sind. Die Veranlagung der Veranlagung des Freibetrags bei der Lohnverrechnung steht in `EStG.Veranlagung`
+wissenschaftlicher Tätigkeit für fünf Jahre (Abs 1a). Abs 2 sperrt beides für Personen, die erst vor kurzem aus Österreich weggezogen sind. Die Berücksichtigung des Freibetrags bei der Lohnverrechnung steht in `EStG.Veranlagung`
 (Z 8: Freibetrag nach § 103 Abs 1a berücksichtigt).
 
 Zitate:
@@ -35,11 +35,12 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 103 (0 Tr
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechung gelesen).
 
 **Wortlautfragen:**
+* Jahrestag (einheitliche Regel im Paket EStG 5): Weil der Text hier mit „vor Ablauf“, „mehr als“, „Frist von“ oder „nach dem Beginn“ formuliert und die Richtung am Jahrestag nicht eindeutig ist, ist der Jahrestag `offen`; Fristen mit „binnen“, „innerhalb“, „bis“ oder „mindestens“ enden dagegen am Jahrestag (Lesart nach § 108 Abs 2 BAO, nicht gelesen) und geben ein sicheres Ergebnis (siehe `ZinsenLizenzgebuehren`).
 * Abs 1 sagt „kann das Finanzamt Österreich … beseitigen“: Die Beseitigung der Mehrbelastung steht im Ermessen. Das Modell gibt nur an, ob die Voraussetzungen erfüllt sind (`voraussetzungenAbs1`), nicht, ob das Finanzamt sie gewährt.
 * Abs 1a: „für einen Zeitraum von fünf Jahren ab dem Zeitpunkt des Zuzugs“. Ob der Tag des Zuzugs mitzählt und der Jahrestag nach fünf Jahren noch im Zeitraum liegt, sagt der Text nicht. Das Modell nennt den Jahrestag
   `offen` (`zeitraumAbs1a`), die Tage davor `ja`, die danach `nein`.
-* Abs 2: „mehr als zehn Jahre verstrichen“ (Abs 1) bzw. eine Frist von fünf Jahren (Abs 1a, „Frist von fünf Jahren maßgeblich“). Für Abs 1a sagt der Text nicht „mehr als“; das Modell nimmt dieselbe Lesart („mehr als“) für beide
-  (`sperreErfuellt`). Die Lesart „mindestens fünf Jahre“ unterscheidet sich am Jahrestag.
+* Abs 2: „mehr als zehn Jahre verstrichen“ (Abs 1: der Zuzug liegt nach dem zehnten Jahrestag, `sperreErfuellt`) bzw. eine Frist von fünf Jahren (Abs 1a, „Frist von fünf Jahren maßgeblich“). Für Abs 1a sagt der Text nicht „mehr als“: Am fünften Jahrestag des Wegzugs ist das Ergebnis `offen`
+  (`sperreAbs1aErfuellt`).
 * Abs 1a Satz 1: Welche Einkünfte „aus wissenschaftlicher Tätigkeit“ sind und ob sie „zum Tarif besteuert“ werden, ist Eingabe (die Summe der betroffenen Einkünfte).
 
 ## Befunde
@@ -70,19 +71,27 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Abs 2: Sperre nach dem Wegzug -/
 
-/-- § 103 Abs 2: Für Personen, die den Mittelpunkt ihrer Lebensinteressen aus Österreich wegverlegt haben, ist Abs 1 nur anzuwenden, wenn zwischen Wegzug und Zuzug **mehr als** zehn Jahre verstrichen sind; für Abs 1a ist eine Frist von
-    fünf Jahren maßgeblich (Lesart: ebenfalls „mehr als“). Wer nicht weggezogen war, ist von der Sperre nicht betroffen.
-    @key p103/abs2/satz1
-    @key p103/abs2/satz2 -/
-def sperreErfuellt (jahre : Nat) (wegverlegt : Bool) (wegzug zuzug : Datum) : Bool :=
-  !wegverlegt || (wegzug.plusJahre jahre).lt zuzug
+/-- § 103 Abs 2 Satz 1: Für Personen, die den Mittelpunkt ihrer Lebensinteressen aus Österreich wegverlegt haben, ist Abs 1 nur anzuwenden, wenn zwischen Wegzug und Zuzug **mehr als** zehn Jahre verstrichen sind (der Zuzug liegt nach dem zehnten Jahrestag des Wegzugs). Wer nicht weggezogen war, ist von der Sperre nicht betroffen.
+    @key p103/abs2/satz1 -/
+def sperreErfuellt (wegverlegt : Bool) (wegzug zuzug : Datum) : Bool :=
+  !wegverlegt || (wegzug.plusJahre 10).lt zuzug
 
-/-- **Satz (Sperre nur für Wegverlegte):** Wer nie weggezogen war, ist nicht gesperrt; für Wegverlegte genügt genau zehn Jahre nicht (Wegzug 1. Jänner 2010, Zuzug 1. Jänner 2020), zehn Jahre und ein Tag genügen; für Abs 1a entsprechend fünf Jahre. -/
+/-- § 103 Abs 2 Satz 2: Für Abs 1a ist eine Frist von fünf Jahren maßgeblich. Der Text sagt hier nicht „mehr als“: Liegt der Zuzug nach dem fünften Jahrestag des Wegzugs, ist die Frist abgelaufen (`ja`); am Jahrestag selbst ist offen, ob sie es ist; davor `nein`.
+    Wer nicht weggezogen war, ist von der Sperre nicht betroffen (`ja`).
+    @key p103/abs2/satz2 -/
+def sperreAbs1aErfuellt (wegverlegt : Bool) (wegzug zuzug : Datum) : Wertung :=
+  if !wegverlegt then .ja
+  else if (wegzug.plusJahre 5).lt zuzug then .ja
+  else if zuzug = wegzug.plusJahre 5 then .offen
+  else .nein
+
+/-- **Satz (Sperre nur für Wegverlegte):** Wer nie weggezogen war, ist nicht gesperrt; für Wegverlegte genügt genau zehn Jahre nicht (Wegzug 1. Jänner 2010, Zuzug 1. Jänner 2020), zehn Jahre und ein Tag genügen; für Abs 1a sind fünf Jahre und ein Tag `ja`, genau fünf Jahre `offen`, weniger `nein`. -/
 theorem sperre_nur_fuer_wegverlegte :
-    sperreErfuellt 10 false ⟨2019, 1, 1⟩ ⟨2020, 1, 1⟩ = true ∧
-    sperreErfuellt 10 true ⟨2010, 1, 1⟩ ⟨2020, 1, 1⟩ = false ∧ sperreErfuellt 10 true ⟨2010, 1, 1⟩ ⟨2020, 1, 2⟩ = true ∧
-    sperreErfuellt 5 true ⟨2015, 3, 1⟩ ⟨2020, 3, 1⟩ = false ∧ sperreErfuellt 5 true ⟨2015, 3, 1⟩ ⟨2020, 3, 2⟩ = true ∧
-    sperreErfuellt 5 true ⟨2016, 3, 1⟩ ⟨2020, 3, 1⟩ = false := by decide +kernel
+    sperreErfuellt false ⟨2019, 1, 1⟩ ⟨2020, 1, 1⟩ = true ∧
+    sperreErfuellt true ⟨2010, 1, 1⟩ ⟨2020, 1, 1⟩ = false ∧ sperreErfuellt true ⟨2010, 1, 1⟩ ⟨2020, 1, 2⟩ = true ∧
+    sperreAbs1aErfuellt false ⟨2019, 1, 1⟩ ⟨2020, 1, 1⟩ = .ja ∧
+    sperreAbs1aErfuellt true ⟨2015, 3, 1⟩ ⟨2020, 3, 1⟩ = .offen ∧ sperreAbs1aErfuellt true ⟨2015, 3, 1⟩ ⟨2020, 3, 2⟩ = .ja ∧
+    sperreAbs1aErfuellt true ⟨2016, 3, 1⟩ ⟨2020, 3, 1⟩ = .nein := by decide +kernel
 
 /-! ## Abs 1: Beseitigung steuerlicher Mehrbelastungen -/
 
