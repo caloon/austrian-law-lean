@@ -418,10 +418,20 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         gruppen.setdefault((modul_thema(datei), gesetz), []).append(z)
     rest = "\n".join(z for z in zeilen if not z.startswith("|")).strip()
     seiten = []
-    for (thema, gesetz), reihen in sorted(gruppen.items()):
+    # Große Gruppen (Seitengrenze 100 KB, AGENTS.md 3b) werden in Teile zu höchstens MAX_ZEILEN Zeilen zerlegt.
+    MAX_ZEILEN = 60
+    teile = []
+    for (thema, gesetz), alle in sorted(gruppen.items()):
+        n = (len(alle) + MAX_ZEILEN - 1) // MAX_ZEILEN
+        for i in range(n):
+            teile.append((thema, gesetz, alle[i * len(alle) // n:(i + 1) * len(alle) // n], i + 1, n))
+    for thema, gesetz, reihen, teil, von in teile:
         mehrere = sum(1 for (_, g) in gruppen if g == gesetz) > 1
         titel = f"{gesetz} ({themen().get(thema, 'Weitere')})" if mehrere else gesetz
         slug = slugify(f"{gesetz}-{thema}" if mehrere else gesetz)
+        if von > 1:
+            titel += f", Teil {teil}"
+            slug += f"-teil-{teil}"
         namen = [Path(re.match(r"^\| \[`([^`]+)`", r).group(1)).stem for r in reihen]
         kurz = (f"{len(reihen)} Dateien: " if len(reihen) != 1 else "1 Datei: ") + ", ".join(namen)
         if len(kurz) > 140:
@@ -429,7 +439,7 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         zurueck = '<p class="quelle"><a href="../inhalt.html">← Alles, was erfasst ist</a></p>\n\n'
         md = (zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
               + "\n".join(kopf + reihen) + "\n\n" + zurueck)
-        seiten.append({"sort_key": (thema, 0, gesetz), "titel": titel, "kurz": kurz,
+        seiten.append({"sort_key": (thema, teil - 1, gesetz), "titel": titel, "kurz": kurz,
                        "rel_url": f"inhalt/{slug}.html", "md": md,
                        "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
