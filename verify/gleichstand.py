@@ -9,7 +9,8 @@ Verglichen werden:
 * die Menge der Dateien (ohne `docs/`, `leanviz/` und die gebündelten Dateien unter `_astro/`),
 * je HTML-Seite der sichtbare Text (ohne Skripte und Stile, Leerraum zusammengefasst) und der Seitentitel,
 * je HTML-Seite die Ziele aller Links, Bilder, Skripte und Stile, aufgelöst zu Pfaden ab der Wurzel der Seite
-  (ALT schreibt relative Links, NEU wurzelrelative mit `--basis`; aufgelöst sind beide gleich).
+  (ALT schreibt relative Links, NEU wurzelrelative mit `--basis`; aufgelöst sind beide gleich),
+* je HTML-Seite die Anker (`id`), damit kein Sprungziel verloren geht.
 
 Ausgang 0, wenn alles gleich ist, sonst 1 mit einer Liste der Unterschiede. Ändert keine Datei.
 """
@@ -32,6 +33,7 @@ class Leser(HTMLParser):
         self.text: list[str] = []
         self.titel: list[str] = []
         self.ziele: list[tuple[str, str]] = []
+        self.anker: list[str] = []
         self._still = 0
         self._im_titel = False
 
@@ -41,6 +43,8 @@ class Leser(HTMLParser):
         if tag == "title":
             self._im_titel = True
         for name, wert in attrs:
+            if name == "id" and wert is not None:
+                self.anker.append(wert)
             if name in ("href", "src") and wert is not None:
                 self.ziele.append((tag, wert))
 
@@ -75,12 +79,12 @@ def aufloesen(seite: str, ziel: str, basis: str) -> str:
     return pfad + (f"#{teile.fragment}" if teile.fragment else "")
 
 
-def lesen(wurzel: Path, seite: str, basis: str) -> tuple[str, str, list[str]]:
+def lesen(wurzel: Path, seite: str, basis: str) -> tuple[str, str, list[str], list[str]]:
     leser = Leser()
     leser.feed((wurzel / seite).read_text(encoding="utf-8"))
     text = re.sub(r"\s+", " ", "".join(leser.text)).strip()
     titel = re.sub(r"\s+", " ", "".join(leser.titel)).strip()
-    return titel, text, [f"{tag}:{aufloesen(seite, z, basis)}" for tag, z in leser.ziele]
+    return titel, text, [f"{tag}:{aufloesen(seite, z, basis)}" for tag, z in leser.ziele], leser.anker
 
 
 def unterschied(a: str, b: str, umfeld: int = 60) -> str:
@@ -98,15 +102,15 @@ def main() -> int:
 
     alt, neu = dateien(a.alt), dateien(a.neu)
     befunde: dict[str, list[str]] = {"nur in ALT": sorted(alt - neu), "nur in NEU": sorted(neu - alt),
-                                     "Titel": [], "Text": [], "Links": []}
+                                     "Titel": [], "Text": [], "Links": [], "Anker": []}
     gleich = 0
     for seite in sorted(alt & neu):
         if not seite.endswith(".html"):
             if (a.alt / seite).read_bytes() != (a.neu / seite).read_bytes():
                 befunde["Text"].append(f"{seite}: Datei unterschiedlich")
             continue
-        t_alt, x_alt, l_alt = lesen(a.alt, seite, "")
-        t_neu, x_neu, l_neu = lesen(a.neu, seite, a.basis)
+        t_alt, x_alt, l_alt, i_alt = lesen(a.alt, seite, "")
+        t_neu, x_neu, l_neu, i_neu = lesen(a.neu, seite, a.basis)
         ok = True
         if t_alt != t_neu:
             befunde["Titel"].append(f"{seite}: {t_alt!r} | {t_neu!r}")
@@ -118,6 +122,10 @@ def main() -> int:
             fehlt, neu_da = sorted(set(l_alt) - set(l_neu)), sorted(set(l_neu) - set(l_alt))
             befunde["Links"].append(f"{seite}: nur ALT {fehlt[:3]}, nur NEU {neu_da[:3]}"
                                     + (" (nur Reihenfolge)" if not fehlt and not neu_da else ""))
+            ok = False
+        if i_alt != i_neu:
+            befunde["Anker"].append(f"{seite}: nur ALT {sorted(set(i_alt) - set(i_neu))[:3]}, "
+                                    f"nur NEU {sorted(set(i_neu) - set(i_alt))[:3]}")
             ok = False
         gleich += ok
     seiten = sum(1 for s in alt & neu if s.endswith(".html"))

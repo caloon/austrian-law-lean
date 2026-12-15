@@ -1,0 +1,20 @@
+---
+// gesetze/alle.html: alle Gesetze im Modell, sortier- und filterbar (site/seite.js, AGENTS.md 3c).
+import { getEntry } from 'astro:content';
+import Seite from '../../layouts/Seite.astro';
+import { anker, eineStelle, farbe, prozent, zahl } from '../../lib/zahlen';
+import { ziel } from '../../lib/ziel';
+
+const alle = (await getEntry('gesetzeAlle', 'alle'))!.data;
+const titel = 'Alle Gesetze im Modell';
+const anteil = (x: number, n: number) => (n ? x / n : 0);
+---
+<Seite titel={titel} aktuell="gesetze.html">
+<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a></p>
+<h1 id={anker(titel)}>{titel}</h1>
+<p>{alle.zeilen.length} Gesetze, nach der Zahl der erfassten Dokumente geordnet. Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. Nicht mitgezählt sind {alle.ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften (wie auf der <a href={ziel('karte.html')}>Karte</a>).</p>
+<div class="table-wrap"><table class="gesetze sortierbar"><thead><tr><th data-filter="text">Kürzel</th><th data-filter="text">Gesetz</th><th data-filter="wahl">Rechtskreis</th><th data-art="zahl" data-filter="zahl" data-einheit="Dokumente" aria-sort="descending">Im Modell</th><th data-art="zahl" data-filter="zahl" data-einheit="%">Anteil</th></tr></thead><tbody>{alle.zeilen.map((z) => {
+  const a = anteil(z.x, z.n);
+  return <tr><td>{z.ris ? <a class="ris" href={z.href}>{z.kurz}</a> : <a href={ziel(z.href)}>{z.kurz}</a>}</td><td>{z.titel}</td><td>{z.kreis}</td><td class="zahl" data-wert={z.x}>{zahl(z.x)} von {zahl(z.n)}</td><td class="zahl anteil" data-wert={(100 * a).toFixed(3)} style={a ? `--a:${eineStelle(100 * a)}%;--f:${farbe(a)}` : undefined}>{prozent(z.x, z.n)}</td></tr>;
+})}</tbody></table></div>
+</Seite>
