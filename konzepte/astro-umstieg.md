@@ -4,7 +4,9 @@
 > mit einer **pnpm**-Umgebung für JavaScript und TypeScript. **Python liefert die Daten**, Astro baut daraus HTML und bündelt Skripte und
 > Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
 > Vorschlägen entschieden.
-> **Stand der Umsetzung:** noch nichts umgesetzt; bis zum Abschluss baut `site/build.py` die Seite wie bisher.
+> **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
+> Alle 1692 Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). Veröffentlicht wird
+> weiter der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -272,3 +274,39 @@ Jeder Schritt ist ein eigener PR mit grünem Gate. Bis U5 veröffentlicht weiter
 * **Mit U1:** DEVELOPMENT.md hält die Werkzeuge fest (Node 24, pnpm, Astro, TypeScript, keine UI-Bibliothek) und den lokalen Aufruf.
 * **Mit U5:** AGENTS.md 3 (Gate-Befehle), 3b (Größenwächter auf `dist/`), 3c (Menü, sortierbare Tabellen als Komponente, Prüfung auf
   fremde Server), CONTRIBUTING.md (lokaler Bau) und die Kopfkommentare der Werkzeuge werden umgeschrieben.
+
+## 10. Bericht U1 (15. 12. 2026)
+
+**Umgesetzt:**
+
+* `web/` mit Astro 7.4.14 (7.5.1 ist jünger als sieben Tage, pnpm nahm wegen `minimumReleaseAge` die letzte ältere Version),
+  TypeScript 6.0.3 und `@astrojs/check` 0.9.12, sonst keine Abhängigkeit. TypeScript 7 wurde zuerst gezogen, passt aber nicht zu
+  `@astrojs/check` (Peer-Abhängigkeit `<7`).
+* `site/build.py --daten web/.daten` schreibt `seiten.json` (jede Seite mit Nummer, Pfad, Titel, Menüpunkt, Bereich, HTML-Fragment)
+  und `allgemein.json` (Titel, Repository, Rechtsstand, Menü) und kopiert Stil, Skripte, Bilder, Schriften, `stand.json`, die
+  Weiterleitung `dot.html` und `.nojekyll` nach `web/.daten/statisch` (in Astro `publicDir`). Der Bau mit Python bleibt unverändert.
+* `web/src/content.config.ts` (Schemas), `web/src/layouts/Seite.astro` (Gerüst wie `seite()`), `web/src/pages/[...pfad].astro` (alle
+  Seiten), `web/src/pages/suche.json.ts` (Suchverzeichnis).
+* `verify/gleichstand.py` vergleicht zwei Bauten (Dateien, sichtbarer Text, Titel, aufgelöste Linkziele); `verify/check_astro.sh` baut
+  beide und vergleicht, auch in `lean.yml`.
+
+**Ergebnisse der Prüfpunkte:**
+
+| Prüfpunkt | Ergebnis |
+|---|---|
+| `build.format: 'file'` mit verschachtelten Pfaden | geht: alle Adressen gleich, auch `gesetze/abgb/….html` neben `gesetze/abgb.html` |
+| Gleichstand | **1693 von 1693 Seiten gleich** (Text, Titel, Linkziele), keine Datei fehlt oder ist zu viel, `suche.json` gleich |
+| Reihenfolge | `getCollection` liefert nach `id` sortiert, nicht in der Reihenfolge des Baus; die Suche braucht diese aber, deshalb das Feld `nr` |
+| Leerraum (`compressHTML`) | mit dem Standard `'jsx'` waren 1692 Seiten anders (der Zeilenumbruch zwischen Gerüst und Text fiel weg, „Haftungsausschluss“ klebte an der Überschrift); Fragmente über `set:html` bleiben unberührt. Eingestellt: `compressHTML: false` |
+| Schemafehler | bricht den Bau ab (Ausgang 1, `InvalidContentEntryDataError` mit Seite und Feld) |
+| `sharp` | optionale Abhängigkeit von Astro; mit `ignoredOptionalDependencies` nicht installiert, der Bau braucht es nicht |
+| Links | im Gerüst wurzelrelativ mit `base` (`/austrian-law-lean/`, die Seite liegt unter `dev.harald.schil.ly`); in den Fragmenten bleiben die relativen Links aus Python, sie stimmen, weil jede Seite unter demselben Pfad liegt |
+| Fremde Server | keine `src`/`href` von Skript, Stil oder Bild auf fremde Adressen in `web/dist` |
+| Telemetrie | aus über `ASTRO_TELEMETRY_DISABLED=1` in den Skripten von `package.json`, in `verify/check_astro.sh` und in CI |
+| Typprüfung | `astro check`: 0 Fehler, 0 Warnungen |
+| Bauzeit | Astro 1692 Seiten in rund 2 Sekunden; der Python-Teil (Markdown, Pygments, API-Auflösung) braucht wie bisher rund 50 Sekunden |
+
+**Folgen für die nächsten Schritte:** U2 ist bis auf die Messung der JS-Bytes je Seite erledigt, weil alle Seiten schon über Astro
+laufen. Weiter geht es mit U3 (Tabellen und Listen als Daten, zuerst die Gesetze). Die Komponenten sollen dabei denselben Text und dieselben
+Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewollte Abweichung wird im PR einzeln begründet.
+`verify/check_astro.sh` blockiert in CI schon jetzt (Entscheidung 8.7: sauber ist hier jede Seite).

@@ -1,0 +1,18 @@
+---
+// Alle Seiten aus `.daten/seiten.json` (Schritt U1/U2: Textseiten als fertiges HTML-Fragment aus Python).
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Seite from '../layouts/Seite.astro';
+
+export const getStaticPaths = (async () => {
+  const seiten = await getCollection('seiten');
+  return seiten.map(({ data }) => ({
+    // „gesetze/abgb.html“ → „gesetze/abgb“; die Startseite hat keinen Pfad
+    params: { pfad: data.pfad === 'index.html' ? undefined : data.pfad.replace(/\.html$/, '') },
+    props: { seite: data },
+  }));
+}) satisfies GetStaticPaths;
+
+const { seite } = Astro.props;
+---
+<Seite titel={seite.titel} aktuell={seite.aktuell}><Fragment set:html={seite.body} /></Seite>

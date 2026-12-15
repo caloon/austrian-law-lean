@@ -1,0 +1,19 @@
+{
+  "name": "austrian-law-lean-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bau": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "vorschau": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "pruefen": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.4.14",
+    "typescript": "^6.0.3"
+  }
+}

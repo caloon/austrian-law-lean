@@ -57,8 +57,19 @@ JavaScript und TypeScript. Python liefert die Daten (JSON mit Schema), Astro bau
 Lazy Loading. URLs, „nichts von fremden Servern“ und „ohne JavaScript lesbar“ bleiben. Bisher brauchte der Bau der Seite nur
 Python; künftig braucht, wer an der Seite arbeitet, auch Node und pnpm. Die Lean-Arbeit und ihr Gate kommen ohne aus.
 
-**Stand:** Konzept in [konzepte/astro-umstieg.md](konzepte/astro-umstieg.md) (Architektur, Schritte U0 bis U6, Gate, offene Fragen).
-Bis zum Umschalten (U5) baut und veröffentlicht `site/build.py` die Seite wie bisher.
+**Stand:** Konzept in [konzepte/astro-umstieg.md](konzepte/astro-umstieg.md) (Architektur, Schritte U0 bis U6, Gate, Entscheidungen).
+Bis zum Umschalten (U5) veröffentlicht `site/build.py` die Seite wie bisher; seit U1 baut CI sie zusätzlich mit Astro und vergleicht.
+
+**Werkzeuge (seit U1):** Node 24 (`web/.nvmrc`), pnpm über Corepack (Version im Feld `packageManager` von `web/package.json`),
+Astro 7, TypeScript 6 (TypeScript 7 passt noch nicht zu `@astrojs/check`), keine UI-Bibliothek. Versionen exakt, `web/pnpm-lock.yaml`
+eingecheckt, neue Versionen erst nach sieben Tagen (`minimumReleaseAge` in `web/pnpm-workspace.yaml`), `sharp` nicht installiert
+(keine Bildbearbeitung). Telemetrie von Astro ist aus (`ASTRO_TELEMETRY_DISABLED=1`). Lokal:
+
+```sh
+python3 site/build.py /tmp/alt --daten web/.daten   # Daten (und zum Vergleich der alte Bau)
+cd web && pnpm install && pnpm bau && pnpm vorschau  # Bau nach web/dist, Vorschau unter http://localhost:4321/austrian-law-lean/
+verify/check_astro.sh                                # alles zusammen samt Typprüfung und Gleichstand
+```
 
 ## Seiten: Listen und Tabellen nicht nach Länge zerlegen
 
