@@ -41,6 +41,8 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
    Kommentare fremder Konten
    (`gh api --paginate "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>&per_page=100"`, ohne `--paginate` fehlen Kommentare).
+   Ansagen („ich arbeite daran“) gelten nur befristet (`CONTRIBUTING.md`, „Wer arbeitet woran?“); eine verfallene
+   blockiert nichts, und kein Agent wartet auf eine fremde Ansage.
    **Gemini-Kommentare des Maintainers:** Kommentare von `haraldschilly`, die mit „Gemini-Recherche“ beginnen, sind Vorrecherchen
    des Maintainers zu offenen Issues. Sie sind meist nützlich, aber nie ungeprüft zu übernehmen (Codezahlen können veraltet sein,
    Beispiele ohne Fundstelle zählen nicht). Der stündliche Check meldet nur ihre Zahl. Gelesen werden sie gestaffelt nach einer
@@ -229,7 +231,7 @@ prüfbar und aussagekräftig** ist:
    python3 tools/stellen.py   # Satzabdeckung (3d): jede Stelle der beanspruchten Paragraphen zugeordnet; nur Module mit Stellen-Tags
    python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
    python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
-   python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py
+   python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
