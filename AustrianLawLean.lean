@@ -1739,6 +1739,15 @@ import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
+import AustrianLawLean.BglGVG.Genehmigung
+import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.KGVG.Genehmigung
+import AustrianLawLean.NoeGVG.Genehmigung
+import AustrianLawLean.OoeGVG.Genehmigung
+import AustrianLawLean.BgldWFG.Grundsaetze
+import AustrianLawLean.Fragen.WohnbaufoerderungLaender
+import AustrianLawLean.OoeWBFG.Foerderungswerber
+import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
