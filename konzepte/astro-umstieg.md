@@ -5,8 +5,9 @@
 > Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
 > Vorschlägen entschieden.
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
-> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 hat mit den Seiten
-> „Gesetze“ begonnen (Abschnitt 11). Veröffentlicht wird weiter der Bau von `site/build.py`.
+> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist weit gediehen:
+> Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten und die Modultabellen unter `inhalt/` kommen aus Daten (Abschnitte 11
+> bis 15). Veröffentlicht wird weiter der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -367,3 +368,14 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Noch offen in U3:** die Modultabellen der Seiten `inhalt/<gesetz>.html` (Markdown-Tabellen aus `site/module.md`), die übrigen
   Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`, `<!-- AUSPROBIEREN_BEISPIELE -->`), dann ist U3 fertig.
 
+## 15. U3, fünfter Teil: Modultabellen unter `inhalt/` aus Daten (15. 12. 2026)
+
+* **Python:** `inhalt_seiten` in `site/build.py` gibt je Seite `inhalt/<gesetz>.html` zusätzlich den Text mit einer Marke statt der
+  Tabelle (`md_einschub`) und die Tabelle als Einschub (`einschuebe`). `md_tabelle_daten` macht aus den Markdown-Zeilen aus
+  `site/module.md` Spalten (Filter aus `SORTIERBARE_MD_TABELLEN`) und Zellen (HTML aus Python-Markdown); `einschub_teile` löst die
+  Links zeilenweise auf wie bei den Richtlinien. Die Quelle bleibt `site/module.md` (`tools/integrieren.py` schreibt dort weiter Zeilen).
+* **Astro:** keine neue Route; die Textroute zeichnet die Tabelle mit `Tabelle.astro`. `klasse` darf dort jetzt leer sein (die
+  Modultabellen hatten nur `sortierbar`).
+* **Gleichstand:** 1728 von 1728 Seiten gleich.
+* **Noch offen in U3:** die übrigen Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`,
+  `<!-- AUSPROBIEREN_BEISPIELE -->`).
