@@ -2204,3 +2204,15 @@ import AustrianLawLean.EStG.Uebergang1994
 import AustrianLawLean.EStG.Uebergang2000
 import AustrianLawLean.EStG.Uebergang2009
 import AustrianLawLean.EStG.UmsetzungshinweiseEU
+import AustrianLawLean.EStG.UebergangEinkuenfte
+import AustrianLawLean.EStG.UebergangVorauszahlung
+import AustrianLawLean.EStG.UebergangKapitalertrag
+import AustrianLawLean.EStG.Anwendungsbeginn
+import AustrianLawLean.EStG.Arbeitgebererklaerung
+import AustrianLawLean.EStG.Anlage1Unterstuetzung
+import AustrianLawLean.EStG.Anlage2MutterTochter
+import AustrianLawLean.EStG.Uebergang2005
+import AustrianLawLean.EStG.PraemienZukunftsvorsorge
+import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
+import AustrianLawLean.EStG.Uebergangsvorschriften1989
+import AustrianLawLean.EStG.VerlustabzugStilleReserven

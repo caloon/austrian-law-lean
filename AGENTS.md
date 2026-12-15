@@ -30,6 +30,11 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 
 ## 2. Wie neue Arbeitspakete (Milestones) definiert werden
 
+Für freiwillige Beiträge zu freigegebenen Issues beschreibt [protocol.txt](protocol.txt) die Auswahl
+und Reservierung im vereinbarten Aufgabenbudget. Vor der internen Vergabe eines solchen Issues
+mit `python3 tools/aufgaben.py --issue NUMMER` prüfen, ob schon jemand daran arbeitet oder ein
+Ergebnis eingereicht hat. Freigabe und Abnahme stehen in [CONTRIBUTING.md](CONTRIBUTING.md#freiwillige-aufgaben).
+
 **Was steht als Nächstes an? Nachsehen, in dieser Reihenfolge:**
 
 1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
@@ -493,7 +498,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    buchstabiert (Person A, Person B; Kläger 1, Kläger 2), auch wenn ein Name in einer Quelle steht. In
    Praxisfällen auch keine erfundenen Namen, damit niemand sie für die echten Parteien hält. Erfundene
    Namen in den ausgedachten Fällen (`Faelle/`) sind keine Privatpersonen. Ebenso wenig Behörden, Gerichte,
-   Gesetzgeber und Autoren zitierter Literatur.
+   Gesetzgeber und Autoren zitierter Literatur. Auch öffentliche GitHub-Konten von Beitragenden (Hall of Fame,
+   Aufgabenliste, Berichte, Korrekturen) fallen nicht unter diese Regel; sie betrifft Beteiligte von Gerichts- und
+   Verwaltungsverfahren.
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
