@@ -150,7 +150,7 @@ structure Herabwuerdigung where
   /-- Beschimpfen, verächtlich machen oder sonst herabwürdigen (Wertung). -/
   herabgewuerdigt : Wertung := .offen
   /-- Die Handlung richtet sich gegen eine zwischenstaatliche Einrichtung (statt gegen einen fremden Staat). -/
-  gegenEinrichtung : Bool := false
+  gegenEinrichtung : Bool
   deriving DecidableEq, Repr
 
 /-- Strafrahmen von § 317: Freiheitsstrafe bis zu sechs Monaten oder Geldstrafe bis zu 360 Tagessätzen.

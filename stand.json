@@ -83643,6 +83643,9 @@
       "art": "§",
       "nummer": "293",
       "dokumentnummer": "NOR40234382",
+      "hash": "sha256:f56d667eab554600c9088da84f3ebcdcf36396af56e7e734bd22f81b929f930b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beweismittel.lean"
       ]
@@ -83653,6 +83656,9 @@
       "art": "§",
       "nummer": "294",
       "dokumentnummer": "NOR12029843",
+      "hash": "sha256:248cb4fe3a848e8a07e9844a86af89be70492f143f85f2a2144b6a55cc75d84d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beweismittel.lean"
       ]
@@ -83663,6 +83669,9 @@
       "art": "§",
       "nummer": "295",
       "dokumentnummer": "NOR40234383",
+      "hash": "sha256:dff8ebfb87c2a752f93218286d6deddc193ac4b79d9f5788a4d426879798a698",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beweismittel.lean"
       ]
@@ -83673,6 +83682,9 @@
       "art": "§",
       "nummer": "296",
       "dokumentnummer": "NOR40234384",
+      "hash": "sha256:a91c12cb8e3f9297eceb75880d9e54a994134dcf2e5472516c61d311d68bd35b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beweismittel.lean"
       ]
@@ -83683,6 +83695,9 @@
       "art": "§",
       "nummer": "297",
       "dokumentnummer": "NOR40173733",
+      "hash": "sha256:6b61994f1fd781c490f843eb1ec0e3bde3bb89fed154b8fd405e784619a6332e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Verleumdung.lean"
       ]
@@ -83693,6 +83708,9 @@
       "art": "§",
       "nummer": "298",
       "dokumentnummer": "NOR12029847",
+      "hash": "sha256:ecca18296b00c62e3a291009a744a0309efecf50cb5ecd2dad0f2599a829154d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Verleumdung.lean"
       ]
@@ -83703,6 +83721,9 @@
       "art": "§",
       "nummer": "299",
       "dokumentnummer": "NOR40173734",
+      "hash": "sha256:f7d68925648a53e8a1a64fddde9c4cd8e5e5c420a8b29fb73dbbdc63633b1349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beguenstigung.lean"
       ]
@@ -83713,6 +83734,9 @@
       "art": "§",
       "nummer": "300",
       "dokumentnummer": "NOR40173735",
+      "hash": "sha256:722b8f7ea070320a2d196f73a986a6d6f62b3a787efe0fe483160ce373cebcc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beguenstigung.lean"
       ]
@@ -83723,6 +83747,9 @@
       "art": "§",
       "nummer": "301",
       "dokumentnummer": "NOR40173736",
+      "hash": "sha256:618ce50681d6b67d89bd93d01aaf77948ac07fdeea47b8ef81e0308e49ea7bda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Beguenstigung.lean"
       ]
@@ -83733,6 +83760,9 @@
       "art": "§",
       "nummer": "302",
       "dokumentnummer": "NOR40140764",
+      "hash": "sha256:604fe1e3ca092627f669538921ddc17796e5885bb6fb3ff2c34d7eceb426b61d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsmissbrauch.lean"
       ]
@@ -83743,6 +83773,9 @@
       "art": "§",
       "nummer": "303",
       "dokumentnummer": "NOR40173737",
+      "hash": "sha256:e45b285bea5ecfcf06e8d7b5788f94a28e3eb1cd32c60cdef3df3e029af04404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsmissbrauch.lean"
       ]
@@ -83753,6 +83786,9 @@
       "art": "§",
       "nummer": "310",
       "dokumentnummer": "NOR40270789",
+      "hash": "sha256:ed2feea761539d9e7356cb93866bd9e380f8ec7a27c33c6d452ae4888d855670",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsmissbrauch.lean"
       ]
@@ -83763,6 +83799,9 @@
       "art": "§",
       "nummer": "311",
       "dokumentnummer": "NOR12029861",
+      "hash": "sha256:2dfb15db9bdc20bde275598a527bafcb7404cbb71131c739e2ddf9e045b446cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsmissbrauch.lean"
       ]
@@ -83773,6 +83812,9 @@
       "art": "§",
       "nummer": "313",
       "dokumentnummer": "NOR12029863",
+      "hash": "sha256:a0dbaa7b8c49164ff59a1cf2c41df78756064e1573fe39a362c3f3aa92760054",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsmissbrauch.lean"
       ]
@@ -83783,6 +83825,9 @@
       "art": "§",
       "nummer": "304",
       "dokumentnummer": "NOR40254284",
+      "hash": "sha256:79af5ca188af4fe442a4c5333185f03a3002b6c9b83dbade4ba174d5352787f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83793,6 +83838,9 @@
       "art": "§",
       "nummer": "305",
       "dokumentnummer": "NOR40254285",
+      "hash": "sha256:5e37b6e083543ed012cdb6dbe7c81c6e517933efe43246b5a9b56100ef5b4ab2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83803,6 +83851,9 @@
       "art": "§",
       "nummer": "306",
       "dokumentnummer": "NOR40254286",
+      "hash": "sha256:c23e021033c6ba0b960b3da00f77765d93e33045e8dd18f49d7d160cdfd323b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83813,6 +83864,9 @@
       "art": "§",
       "nummer": "307",
       "dokumentnummer": "NOR40254287",
+      "hash": "sha256:9527d781ab430d163ba5f81bd4bcfdd3562fbc5c844cf9f8ade7d4cf680cc6b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83823,6 +83877,9 @@
       "art": "§",
       "nummer": "307a",
       "dokumentnummer": "NOR40254288",
+      "hash": "sha256:fb514531ec110e44b50493914d8fc570adcde9b7965be43ad07198e12b2da070",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83833,6 +83890,9 @@
       "art": "§",
       "nummer": "307b",
       "dokumentnummer": "NOR40254289",
+      "hash": "sha256:1567aeef5c9d4e4a762a052edeec4d1018ec4915ef8dabbcf4265a7fffc74248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83843,6 +83903,9 @@
       "art": "§",
       "nummer": "308",
       "dokumentnummer": "NOR40254290",
+      "hash": "sha256:3bf545dc20732f9860a2a9865223689300f317693d6bb02c0048d577f8148c75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83853,6 +83916,9 @@
       "art": "§",
       "nummer": "309",
       "dokumentnummer": "NOR40140770",
+      "hash": "sha256:8cccf93af8009c28856577b85b2f2422b88ebdf6d3d45281c9cac7eeaabc1e97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Korruption.lean"
       ]
@@ -83863,6 +83929,9 @@
       "art": "§",
       "nummer": "312",
       "dokumentnummer": "NOR12029862",
+      "hash": "sha256:6225cd45b93874347c324a973aefe965ab261fd6713362d0770d4160fe219090",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Gefangenenmisshandlung.lean"
       ]
@@ -83873,6 +83942,9 @@
       "art": "§",
       "nummer": "312a",
       "dokumentnummer": "NOR40146775",
+      "hash": "sha256:3785db45c2fd0b04d1dc486bed01ed5e7b9095923427564383d8f1ed420d3396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Gefangenenmisshandlung.lean"
       ]
@@ -83883,6 +83955,9 @@
       "art": "§",
       "nummer": "312b",
       "dokumentnummer": "NOR40166564",
+      "hash": "sha256:924b2952d6e19fdac3cc6c1788a6c479250101848db160f9ec55976ecfecd8c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Gefangenenmisshandlung.lean"
       ]
@@ -83893,6 +83968,9 @@
       "art": "§",
       "nummer": "314",
       "dokumentnummer": "NOR12029864",
+      "hash": "sha256:4141c84c70eedbdeb8ceecde03fcc8bd3855932a2c82105d67f28c1e1adb59a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsanmassung.lean"
       ]
@@ -83903,6 +83981,9 @@
       "art": "§",
       "nummer": "315",
       "dokumentnummer": "NOR40173738",
+      "hash": "sha256:9cf93baa528b6e66546269de7b20a159340affdf5fda403c585a4be388e6c50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Amtsanmassung.lean"
       ]
@@ -83913,6 +83994,9 @@
       "art": "§",
       "nummer": "316",
       "dokumentnummer": "NOR12029866",
+      "hash": "sha256:bb94197aef59c6251ac02a19dfc8ba8eb24c147b90c0841f39de51d82bcd6d9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/FremderStaat.lean"
       ]
@@ -83923,6 +84007,9 @@
       "art": "§",
       "nummer": "317",
       "dokumentnummer": "NOR12029867",
+      "hash": "sha256:42e6734a93c6ef14d36c96879828361ab4b272bc3e5e8c9d801c3da32b0866b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/FremderStaat.lean"
       ]
@@ -83933,6 +84020,9 @@
       "art": "§",
       "nummer": "318",
       "dokumentnummer": "NOR40093018",
+      "hash": "sha256:67bcc09526fad0a02f15c7f52aaf334725e1155460f2b289025a39ab2e1b4f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/FremderStaat.lean"
       ]
@@ -83943,6 +84033,9 @@
       "art": "§",
       "nummer": "319",
       "dokumentnummer": "NOR12029869",
+      "hash": "sha256:556b59c70c70a635609e6d88130a9317975c35594627f7f6713222c108c220d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/FremderStaat.lean"
       ]
@@ -83953,6 +84046,9 @@
       "art": "§",
       "nummer": "320",
       "dokumentnummer": "NOR40033832",
+      "hash": "sha256:7d335b5ea8d06ac3183454eb6aba3ac9f820dcb7798487fa1002c2554f0d27f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/FremderStaat.lean"
       ]
@@ -83963,6 +84059,9 @@
       "art": "§",
       "nummer": "321",
       "dokumentnummer": "NOR40281267",
+      "hash": "sha256:533744b5c4236bd910f0391b4da2dcb6fe16123de440b307706956822f711ec4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -83973,6 +84072,9 @@
       "art": "§",
       "nummer": "321a",
       "dokumentnummer": "NOR40166565",
+      "hash": "sha256:29575751e6df63c1c2f5a1ebb8d3e97752240b17a2cc0d870c447d1fd10e9b07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -83983,6 +84085,9 @@
       "art": "§",
       "nummer": "321b",
       "dokumentnummer": "NOR40166566",
+      "hash": "sha256:efbc6eb1ee3622581de2887d1617b8277ded3e6c2553007ab6c0099569bb708f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -83993,6 +84098,9 @@
       "art": "§",
       "nummer": "321c",
       "dokumentnummer": "NOR40281268",
+      "hash": "sha256:7b36190851f26d7a78ba47ae2e845c76522f0bfca74eff815a6c4809e1a896ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -84003,6 +84111,9 @@
       "art": "§",
       "nummer": "321d",
       "dokumentnummer": "NOR40166568",
+      "hash": "sha256:50650897b0d59bd00830c7e7d056aaf5749f3f6400706f9432cfc4c6588cb5d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -84013,6 +84124,9 @@
       "art": "§",
       "nummer": "321e",
       "dokumentnummer": "NOR40166569",
+      "hash": "sha256:a03632cfecf687822fd9376b5bcd732d27d34be210d8d7d08ffd0c75cefd4adb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -84023,6 +84137,9 @@
       "art": "§",
       "nummer": "321f",
       "dokumentnummer": "NOR40281269",
+      "hash": "sha256:e6568fe54e8509f799ad403e238998c8aad495a7277fc2332039478b5f2f6903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
@@ -84033,6 +84150,9 @@
       "art": "§",
       "nummer": "321g",
       "dokumentnummer": "NOR40166571",
+      "hash": "sha256:92ae98943c1113a197febfbdb0384d0dfaed8070d35f387676981a7362ba6623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
