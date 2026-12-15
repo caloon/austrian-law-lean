@@ -9,6 +9,7 @@ import Karten from '../components/Karten.astro';
 import GesetzeKarten from '../components/GesetzeKarten.astro';
 import GesetzeUebersicht from '../components/GesetzeUebersicht.astro';
 import SteuernKennzahl from '../components/SteuernKennzahl.astro';
+import Umfangskarte from '../components/Umfangskarte.astro';
 
 export const getStaticPaths = (async () => {
   const seiten = await getCollection('seiten', ({ data }) => data.art === 'text');
@@ -27,5 +28,6 @@ const { seite } = Astro.props;
     : 'karten' in t ? <Karten {...t.karten} />
     : 'gesetzeKarten' in t ? <GesetzeKarten {...t.gesetzeKarten} />
     : 'gesetzeUebersicht' in t ? <GesetzeUebersicht {...t.gesetzeUebersicht} />
+    : 'umfangKarte' in t ? <Umfangskarte {...t.umfangKarte} />
     : <SteuernKennzahl {...t.steuernKennzahl} />))
   : <Fragment set:html={seite.body!} />}</Seite>

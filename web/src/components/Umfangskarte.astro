@@ -1,0 +1,34 @@
+---
+// Die Umfangskarte auf karte.html (`SEITE_HTML` in tools/umfang_karte.py) ohne eingebettete Daten: Gerüst, Stil und Legende stehen
+// im HTML, die Daten (`daten`, eine Datei der Seite) und das Zeichnen (scripts/umfangkarte.ts) lädt grund.ts erst, wenn die Karte
+// sichtbar wird. Ohne JavaScript bleibt das Bild umfang.svg weiter unten auf der Seite. Danach die Rangliste als HTML aus Python
+// (`rangliste_html`).
+import { farbe } from '../lib/zahlen';
+import { ziel } from '../lib/ziel';
+
+interface Props { daten: string; rangliste: string }
+const { daten, rangliste } = Astro.props;
+const stufen = [0.01, 0.05, 0.10, 0.25, 0.50, 1.0];
+const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)}">${Math.round(100 * s)}%</span>`).join(' ');
+---
+<div id="umfang-karte" class="umfang" data-daten={ziel(daten)}>
+<style is:inline>
+.umfang{--zelle:light-dark(#e4e6ea,#2b3038);--rand:light-dark(#fff,#14171c);--text:light-dark(#1c1f24,#e8eaee);--sub:light-dark(#555b66,#a4abb8);--kreis:light-dark(#2a2f38,#d6dae2);margin:1rem 0}
+.umfang .leiste{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.5rem}
+.umfang button,.umfang input{font:inherit;padding:.25rem .6rem}
+.umfang svg{width:100%;height:auto;display:block;border:1px solid var(--zelle)}
+.umfang .zk{stroke:var(--rand);stroke-width:.6;cursor:pointer}.umfang .zm{stroke:var(--kreis);stroke-width:1.1;cursor:pointer}
+.umfang .zg{fill:none;stroke:var(--kreis);stroke-width:2;pointer-events:none}.umfang .zs{stroke:#d33;stroke-width:2.2}
+.umfang text{fill:var(--text);pointer-events:none;font-family:inherit}.umfang .sub{fill:var(--sub)}
+.umfang .tip{position:fixed;z-index:10;max-width:26rem;padding:.4rem .6rem;background:#111;color:#fff;font-size:.85rem;border-radius:4px;display:none;pointer-events:none}
+.umfang .info{margin:.6rem 0;padding:.5rem .8rem;border-left:4px solid var(--kreis);background:var(--zelle)}
+.umfang .lg{display:inline-block;padding:0 .45rem;margin:0 .15rem;color:#111;border-radius:3px}
+</style>
+<div class="leiste"><button id="uk-zurueck" hidden>← Gesamtbild</button><span id="uk-pfad"></span>
+<input id="uk-suche" type="search" placeholder="Gesetz suchen (Titel, Kürzel)" size="28"><span id="uk-treffer" class="sub"></span></div>
+<svg id="uk-svg" viewBox="0 0 1200 720"></svg>
+<p class="uk-legende" style="margin:.4rem 0;font-size:.9rem"><b>Farbe = Anteil der Dokumente des Gesetzes im Modell:</b>
+<Fragment set:html={legende} /> (grau: nicht im Modell; die Skala wächst wie die Wurzel, damit auch kleine Anteile sichtbar sind)</p>
+<div id="uk-info" class="info">Klick auf die Überschrift eines Landes (oder des Bundes) zoomt hinein, Klick auf ein Gesetz zeigt Einzelheiten, Fahren über einen Kasten den Titel.</div>
+<div class="tip" id="uk-tip"></div>
+</div><Fragment set:html={rangliste} />
