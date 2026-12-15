@@ -7,7 +7,7 @@
 @font-face { font-family: "Source Serif 4"; src: url(schriften/source-serif-4-kursiv.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
 
 /* Farben, je hell und dunkel. Grün, Rot und Ocker sind den Antworten vorbehalten (ja, nein, offen); der Akzent ist deshalb
-   Tintenblau. Ohne Wahl gilt das System; die Wahl im Kopf (seite.js) setzt data-theme über modus.js. */
+   Tintenblau. Ohne Wahl gilt das System; die Wahl im Kopf (web/src/scripts/grund.ts) setzt data-theme über modus.js. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #171923);
@@ -137,7 +137,7 @@ table { border-collapse: collapse; width: 100%; font: .96rem/1.45 var(--sans); }
 th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); }
 th { border-bottom: 2px solid var(--fg); font-weight: 650; }
 thead:not(:has(th:not(:empty))) { display: none; }
-/* Tabelle, die schmal nicht passt (seite.js): jede Zeile wird ein Eintrag, die Spaltennamen stehen über den Werten */
+/* Tabelle, die schmal nicht passt (web/src/scripts/grund.ts): jede Zeile wird ein Eintrag, die Spaltennamen stehen über den Werten */
 table.stapel, .stapel tbody, .stapel tr, .stapel td { display: block; width: 100%; }
 .stapel thead { display: none; }
 .stapel tr { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
@@ -453,7 +453,7 @@ table.gesetze td.nein { color: var(--muted); white-space: nowrap; }
 table.gesetze tr.gruppe th { background: var(--code-bg); font-size: 0.9rem; border-bottom: 1px solid var(--rule); }
 table.gesetze small { color: var(--muted); }
 
-/* Sortierbare Tabellen (site/seite.js, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
+/* Sortierbare Tabellen (web/src/scripts/tabelle.ts, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
 table.sortierbar thead th { white-space: nowrap; }
 .sortierbar .ordnen { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .sortierbar .ordnen:hover { color: var(--accent); }

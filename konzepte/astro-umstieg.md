@@ -8,8 +8,9 @@
 > Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
 > Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
 > Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 ist umgesetzt: Die Skripte sind Module mit Lazy Loading, die Rechner sind gegen Lean getestet, die Umfangskarte lädt ihre
-> Daten nach (Abschnitte 17 bis 19). U5 (Umschalten von `docs.yml`) liegt als PR zur Entscheidung vor (Abschnitt 20). Veröffentlicht wird weiter
-> der Bau von `site/build.py`.
+> Daten nach (Abschnitte 17 bis 19). U5 (Umschalten von `docs.yml`) ist umgesetzt (Abschnitt 20): Veröffentlicht wird der Bau mit Astro.
+> **U6 ist erledigt (Abschnitt 21):** Der alte Bau mit HTML aus Python ist entfernt (Entscheidung Harald: „astro only“, kein Zurück;
+> Fehler der Astro-Seite werden einzeln behoben). Links, Anker und Seitengröße werden am Bau mit Astro (`web/dist`) geprüft.
 
 ## 0. Kurzfassung
 
@@ -452,7 +453,7 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Geprüft im Browser:** Karte zeichnet (rund 19 000 Kästen), Suche („abgb“: 3 Treffer), Klick auf ein Gesetz zeigt Einzelheiten
   mit Link ins RIS und auf die Seite des Gesetzes, die Summe unter der Legende stimmt.
 
-## 20. U5, erster Teil: Umschalten der Veröffentlichung (vorbereitet 15. 12. 2026, Entscheidung offen)
+## 20. U5, erster Teil: Umschalten der Veröffentlichung (15. 12. 2026, umgesetzt mit PR #1092)
 
 * **`docs.yml`:** `site/build.py` läuft wie bisher (API-Dokumentation lokalisieren, Deklarationskarte, Prüfungsseiten), zusätzlich mit
   `--daten web/.daten`; dann Node aus `web/.nvmrc`, `pnpm install --frozen-lockfile`, `pnpm pruefen`, `pnpm bau`; die Gleichstand-Prüfung
@@ -465,3 +466,39 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
   Gleichstand-Prüfung, `site/seite.js`, das eingebettete Skript in `tools/umfang_karte.py`), `build.py` → `site/daten.py`, die Aufteilung
   der Gesetzesseiten nach einem Maß ohne HTML-Länge, eine Prüfung „nichts von fremden Servern“ und „jeder interne Link zeigt auf etwas“
   über `web/dist` (Abschnitt 5).
+
+## 21. U6: der alte Bau ist entfernt (15. 12. 2026)
+
+Entscheidung (Harald): „wir machen astro, und astro only. der alte code für die vorherige webseite wo html mit strings in python
+zusammengebaut wurden, soll komplett raus. wenn es fehler in der neuen astro seite gibt, dann fixen wir die fehler für fehler, kein
+zurück mehr“.
+
+* **`site/build.py` liefert nur noch Daten.** Aufruf `--daten web/.daten` (das Verzeichnis wird neu angelegt) oder `--check-only`
+  (nur prüfen, ohne Pygments, für `verify/check_negative.sh`); das Ausgabeverzeichnis des alten Baus gibt es nicht mehr. Entfernt:
+  `seite()` (Kopf, Menü, Fuß als Zeichenkette), das Suchverzeichnis aus Python (`SUCHE`; Astro baut `suche.json`), der erste Durchgang
+  mit HTML für Übersichten, Karten und Tabellen (`einschub` kennt kein `html_alt` mehr; jede Hauptseite entsteht in einem Durchgang mit
+  Einschüben), `steuern_seiten` (Markdown der Steuerseiten), die HTML-Fassung der Umfangskarte. `--api-docs` und `--leanviz` legen
+  die lokalisierte API-Dokumentation und die Deklarationskarte nach `web/.daten/statisch`, Astro übernimmt sie nach `web/dist`.
+  Der Name `site/build.py` bleibt: Lean-Module verweisen auf ihn (`STEUER_GRUPPEN`), und die dürfen hier nicht geändert werden.
+* **Werkzeuge:** `tools/umfang_karte.py` ohne `SEITE_HTML` und `interaktiv` (das Skript lebt in `web/src/scripts/umfangkarte.ts`);
+  `tools/grundrechte_karte.py` liefert die Blöcke und Katalogseiten nur als Daten (`tabelle` und `seite_kataloge` ohne HTML, ohne
+  `eintrag_zeile`, ohne `--html`); die Prüfung der Links der Übersicht auf Fragen, Fälle und Katalogseiten läuft über die Daten
+  (`verweise` in `site/build.py`). `tools/gesetze_seite.py` liefert den Titel jeder Seite mit.
+* **Entfernt:** `site/seite.js`, `verify/gleichstand.py`, der Bau `_site` in `docs.yml`.
+* **Gleich geblieben:** `web/.daten` ist Byte für Byte derselbe wie vor U6 (lokal verglichen), `web/dist` ebenso; der Bau der Daten
+  dauert etwa halb so lang (kein zweiter Durchgang).
+* **Prüfungen am Bau mit Astro:** `verify/bau_webseite.sh` baut API-Index, Daten und Seite (`web/dist`). Darauf
+  `verify/check_links.sh` (ohne Argument: bauen; der Bau löst jeden Namen im Text gegen die API auf, dann prüft
+  `verify/check_links.py` jedes Linkziel jeder Seite: Datei, Anker, wurzelrelative Ziele unter `/austrian-law-lean/`, Ziele in der
+  API gegen den Index oder, in `docs.yml`, gegen die gebaute `docs/` samt Anker, und nichts wird von fremden Servern geladen) und
+  `verify/check_seitengroesse.sh` (ohne Argument: bauen und messen; mit Verzeichnis: nur messen). Die eigene Grenze von 4 MB für
+  `karte.html` ist entfallen (die Seite lädt ihre Daten nach); es gilt 1 MB wie für jede Seite. `verify/check_astro.sh`: Bau,
+  `astro check`, Test der Rechner. `lean.yml`: `check_astro.sh`, dann `check_links.sh web/dist` und `check_seitengroesse.sh web/dist`;
+  `docs.yml`: Daten mit API-Dokumentation und Deklarationskarte, Bau, `check_links.sh web/dist`, `check_seitengroesse.sh web/dist`.
+  Die Prüfungen der Webseite brauchen damit auch lokal Node 24 und pnpm.
+* **Gefunden:** Die neue Linkprüfung fand am Bau keinen Fehler (rund 58 000 Ziele auf der Seite, davon rund 5 300 mit Anker, und
+  45 000 Ziele in die API).
+* **Offen (eigene PRs):** `tools/gesetze_seite.py` teilt die Gesetzesseiten weiter nach der Länge des HTML einer Zeile auf und wählt
+  die Tiefe der Gliederung nach der Länge ihres HTML; dieses HTML und das Markdown der Seiten (`md`, von `verify/test_gesetze.py`
+  geprüft) bleiben, bis die Aufteilung ein Maß ohne HTML-Länge hat (sonst ändern sich die Seiten). `tools/richtlinien_seite.py` setzt
+  die Stellentabelle der Übersicht `richtlinien.md` und leerer Gruppen weiter als HTML in das Fragment (das nutzt Astro).

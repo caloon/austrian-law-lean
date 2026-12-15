@@ -1,4 +1,4 @@
-// Suchverzeichnis für site/seite.js: [Titel, Pfad, Menüname] je Seite, in der Reihenfolge des Baus.
+// Suchverzeichnis für web/src/scripts/suche.ts: [Titel, Pfad, Menüname] je Seite, in der Reihenfolge des Baus.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
