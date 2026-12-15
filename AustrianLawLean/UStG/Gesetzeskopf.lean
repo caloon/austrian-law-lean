@@ -30,6 +30,11 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 **Annahme:** Die Angaben sind aus dem im RIS angezeigten Kopf gelesen; das Inkrafttreten des Gesetzes steht nicht im Kopf und
 ist nicht modelliert.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 12 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 0 ungültig.
+* Sätze ohne brechenden Mutanten: `titelzeile_hinkt_nach`, `stammfassung_vor_titelzeile`: Aussagen über feste Zahlen der Fundstellen, die keine mutierbare Rechenregel prüfen.
+
 ## Nicht modelliert
 
 * § 0: Der Kopf enthält keine Rechtsfolge, die zu rechnen wäre. Modelliert sind nur Stammfassung, die Novelle der

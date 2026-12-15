@@ -60,6 +60,12 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Beträge in Cent; die Eingaben gelten je Betrieb (Abs 2 Satz 2 und 4). Ob Tätigkeiten dem § 22 Z 1, § 21 oder § 23 EStG 1988 zuzuordnen sind und ob Buchführungspflicht besteht, ist Eingabe. Das „Veranlagungsjahr“ des Abs 4 Satz 3 ist das Kalenderjahr (Beginn als Eingabe).
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 68 Mutanten, 62 gültig, 61 getötet, 1 überlebt, 6 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine.
+* Überlebender: `istbesteuerung` mit vertauschten Jahresumsätzen in `istNachUmsatz`: gleichwertig, denn `istNachUmsatz` ist symmetrisch (zwei gleichartige Grenzen mit „oder“).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p17/abs1/satz2: Rechnungslegung als Zeitpunkt der Vereinnahmung bei Werken und die Rechnungseigenschaft von Teilzahlungsanforderungen (Verweis auf § 11 Abs 1 Z 3 lit c und d): Der Zeitpunkt der Rechnungslegung ist Eingabe, die Rechnungsmerkmale regelt `UStG.Rechnung`.
@@ -182,13 +188,16 @@ theorem uebergang_offene_nicht_vereinnahmte :
     uebergangIstZuSoll [(1000, true), (500, false), (300, false)] = 800 ∧ uebergangIstZuSoll [(1000, true)] = 0 ∧
     uebergangIstZuSoll [] = 0 := by decide
 
-/-- Abs 4 Satz 3: Der Wechsel in der Besteuerungsart ist nur zum Beginn eines Veranlagungsjahres zuzulassen.
+/-- Abs 4 Satz 3: Der Wechsel in der Besteuerungsart ist nur zum Beginn eines Veranlagungsjahres zuzulassen. Der Beginn des Veranlagungsjahres ist Eingabe: bei einem abweichenden
+    Wirtschaftsjahr (§ 20 Abs 1) ist es nicht der 1. Jänner. Beide Daten müssen gültige Kalendertage sein.
     @key p17/abs4/satz3 -/
-def wechselZulaessig (wirkung beginnVeranlagungsjahr : Datum) : Bool := decide (wirkung = beginnVeranlagungsjahr)
+def wechselZulaessig (wirkung beginnVeranlagungsjahr : Datum) : Bool :=
+  Datum.gueltig wirkung && Datum.gueltig beginnVeranlagungsjahr && Datum.le wirkung beginnVeranlagungsjahr && Datum.le beginnVeranlagungsjahr wirkung
 
 /-- Nicht-Leerheit: Wechsel zum 1. Jänner zulässig, unterjährig nicht. -/
 theorem wechsel_beispiele :
-    wechselZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧ wechselZulaessig ⟨2027, 7, 1⟩ ⟨2027, 1, 1⟩ = false := by decide
+    wechselZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧ wechselZulaessig ⟨2027, 7, 1⟩ ⟨2027, 1, 1⟩ = false ∧
+    wechselZulaessig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ = true ∧ wechselZulaessig ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ = false ∧ wechselZulaessig ⟨2027, 2, 30⟩ ⟨2027, 2, 30⟩ = false := by decide
 
 /-! ## Gesamtumsatz (Abs 5 und 6) -/
 
@@ -238,10 +247,10 @@ def gesamtumsatz (soll : Bool) (posten : List Posten) : Nat := (posten.map (post
 /-- Abs 5 Satz 3: Ist der Veranlagungszeitraum kürzer als ein Kalenderjahr, wird der tatsächliche Umsatz in einen Jahresumsatz umgerechnet (hier nach
     vollen Kalendermonaten).
     @key p17/abs5/satz3 -/
-def jahresumsatz (umsatzCent monate : Nat) : Nat := if monate = 0 then 0 else umsatzCent * 12 / monate
+def jahresumsatz (umsatzCent monate : Nat) : Option Nat := if monate = 0 then none else some (umsatzCent * 12 / monate)
 
-/-- **Satz:** Beispiele des Jahresumsatzes: ein Monat wird mit zwölf vervielfacht, ohne Monate gibt es keinen Jahresumsatz. -/
-theorem jahresumsatz_randfaelle : jahresumsatz 1000 1 = 12000 ∧ jahresumsatz 1000 0 = 0 ∧ jahresumsatz 600 6 = 1200 := by decide
+/-- **Satz:** Beispiele des Jahresumsatzes: ein Monat wird mit zwölf vervielfacht, ohne Monate gibt es keinen Jahresumsatz (`none`). -/
+theorem jahresumsatz_randfaelle : jahresumsatz 1000 1 = some 12000 ∧ jahresumsatz 1000 0 = none ∧ jahresumsatz 600 6 = some 1200 := by decide
 
 /-- **Satz (Abs 5 Satz 2):** Geschäftsveräußerungen und sonstige Steuerfreie zählen nicht zum Gesamtumsatz, die nach § 6 Abs 1 Z 1 bis 6 befreiten schon. -/
 theorem gesamtumsatz_beispiel :
@@ -255,7 +264,7 @@ theorem gleichgestellte_zaehlen_bei_ist :
     gesamtumsatz false [⟨.steuerpflichtig, 700, 0, true⟩] = 700 ∧ gesamtumsatz false [⟨.steuerpflichtig, 700, 0, false⟩] = 0 := by decide
 
 /-- Nicht-Leerheit der Umrechnung: sechs Monate mit 50 000 Euro ergeben einen Jahresumsatz von 100 000 Euro. -/
-theorem jahresumsatz_beispiel : jahresumsatz 5000000 6 = 10000000 ∧ jahresumsatz 5000000 12 = 5000000 ∧ jahresumsatz 5000000 0 = 0 := by decide
+theorem jahresumsatz_beispiel : jahresumsatz 5000000 6 = some 10000000 ∧ jahresumsatz 5000000 12 = some 5000000 ∧ jahresumsatz 5000000 0 = none := by decide
 
 /-! ## Novation (Rechtsprechung) -/
 

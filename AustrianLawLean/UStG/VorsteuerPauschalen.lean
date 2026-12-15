@@ -84,6 +84,12 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Beträge in Cent, Sätze in Promille. Die Pauschbeträge (Tagesgeld, Nächtigungsgeld) sind Eingaben aus dem Einkommensteuerrecht (nicht modelliert). Der Umsatzschlüssel in `schluesselPromille` ist eine vereinfachende Darstellung des Verhältnisses nach § 12 Abs 5 Z 1, das nicht Gegenstand dieses Moduls ist.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 83 Mutanten, 70 gültig, 70 getötet, 0 überlebt, 13 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine.
+* Definitionen ohne gültigen Mutanten: `reisesatz` (nur ein Wert) und `naechtigungVorsteuer`; `reisesatz` wurde von Hand von `.zehn` auf `.dreizehn` mutiert und von `reise_beispiele` getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p13/abs2/satz4: Rechnungen auf den Namen der reisenden Person: Formvorschrift zur Rechnung (§ 11), kein Rechenschritt; die Rechnung ist Eingabe.
@@ -119,8 +125,10 @@ inductive Naechtigung where
 structure Reise where
   /-- Abs 1: Die Reise findet im Inland statt und ist ausschließlich durch den Betrieb veranlasst. -/
   inlandUndBetrieblich : Bool
-  /-- Abs 3: Der Unternehmer unterliegt der inländischen Einkommensbesteuerung (bzw. seine Arbeitnehmer dem Steuerabzug vom Arbeitslohn). -/
+  /-- Abs 3 Satz 1, erste Bedingung: Der Unternehmer unterliegt der inländischen Einkommensbesteuerung. -/
   inlaendischeEinkommensbesteuerung : Bool
+  /-- Abs 3 Satz 1, zweite Bedingung: Die Arbeitnehmer des Unternehmers fallen im Inland unter den Steuerabzug vom Arbeitslohn. -/
+  arbeitnehmerMitInlaendischemSteuerabzug : Bool
   /-- Pauschbetrag für Verpflegung (Tagesgeld) in Cent, brutto -/
   tagesgeldCent : Nat
   /-- Vorsteuer aus einer Rechnung für Verpflegung in Cent (nur für Abs 3 bedeutsam) -/
@@ -135,22 +143,26 @@ structure Reise where
       sich aus den Unterlagen für Einkommensteuer oder Lohnsteuer). -/
   belegVorhanden : Bool
 
+/-- Abs 3 Satz 1: Die Sonderregel gilt für Unternehmer, die nicht der inländischen Einkommensbesteuerung unterliegen **oder** deren Arbeitnehmer im Inland nicht unter den Steuerabzug
+    vom Arbeitslohn fallen. Eine der beiden Bedingungen genügt. -/
+def Reise.abs3Greift (r : Reise) : Bool := !r.inlaendischeEinkommensbesteuerung || !r.arbeitnehmerMitInlaendischemSteuerabzug
+
 /-- Abs 1 Satz 1 und 3, Abs 3 Satz 2: Vorsteuer aus der Verpflegung: nur aus dem Pauschbetrag herausgerechnet; bei Unternehmern ohne
     inländische Einkommensbesteuerung höchstens aus dem Pauschbetrag, sonst aus der Rechnung.
     @key p13/abs1/satz1, p13/abs1/satz3, p13/abs2/satz1, p13/abs2/satz2, p13/abs3/satz2 -/
 def verpflegungVorsteuer (r : Reise) : Nat :=
-  if r.inlaendischeEinkommensbesteuerung then steuerAusBrutto reisesatz r.tagesgeldCent
-  else min r.verpflegungRechnungVorsteuerCent (steuerAusBrutto reisesatz r.tagesgeldCent)
+  if r.abs3Greift then min r.verpflegungRechnungVorsteuerCent (steuerAusBrutto reisesatz r.tagesgeldCent)
+  else steuerAusBrutto reisesatz r.tagesgeldCent
 
 /-- Abs 1 Satz 2, Abs 2 Satz 3, Abs 3 Satz 1: Vorsteuer aus der Nächtigung: wahlweise aus dem Pauschbetrag oder aus der Rechnung;
     bei Unternehmern ohne inländische Einkommensbesteuerung nur aus der Rechnung.
     @key p13/abs1/satz2, p13/abs2/satz3, p13/abs3/satz1 -/
 def naechtigungVorsteuer (r : Reise) : Nat :=
-  if r.inlaendischeEinkommensbesteuerung then
+  if r.abs3Greift then r.naechtigungRechnungVorsteuerCent
+  else
     (match r.naechtigungWahl with
      | .pauschal => steuerAusBrutto reisesatz r.naechtigungsgeldCent
      | .tatsaechlich => r.naechtigungRechnungVorsteuerCent)
-  else r.naechtigungRechnungVorsteuerCent
 
 /-- Abs 4 Satz 1 und 2: Die errechneten Vorsteuerbeträge können nur bei vorhandenem Beleg abgezogen werden. `none`: keine Aussage
     für Reisen, die nicht im Inland stattfinden oder nicht ausschließlich betrieblich veranlasst sind (Abs 1).
@@ -162,6 +174,7 @@ def reiseVorsteuer (r : Reise) : Option Nat :=
 def beispielReise : Reise where
   inlandUndBetrieblich := true
   inlaendischeEinkommensbesteuerung := true
+  arbeitnehmerMitInlaendischemSteuerabzug := true
   tagesgeldCent := 3000
   verpflegungRechnungVorsteuerCent := 500
   naechtigungsgeldCent := 1700
@@ -170,18 +183,22 @@ def beispielReise : Reise where
   belegVorhanden := true
 
 /-- **Satz (Abs 1 Satz 1):** Bei inländischer Einkommensbesteuerung hängt die Verpflegungsvorsteuer nur vom Pauschbetrag ab, nicht von einer Rechnung. -/
-theorem verpflegung_nur_pauschal (r : Reise) (h : r.inlaendischeEinkommensbesteuerung = true) (v : Nat) :
+theorem verpflegung_nur_pauschal (r : Reise) (h : r.abs3Greift = false) (v : Nat) :
     verpflegungVorsteuer { r with verpflegungRechnungVorsteuerCent := v } = verpflegungVorsteuer r := by
-  simp [verpflegungVorsteuer, h]
+  obtain ⟨h1, h2⟩ : r.inlaendischeEinkommensbesteuerung = true ∧ r.arbeitnehmerMitInlaendischemSteuerabzug = true := by
+    simpa [Reise.abs3Greift] using h
+  simp [verpflegungVorsteuer, Reise.abs3Greift, h1, h2]
 
 /-- **Satz (Abs 1 Satz 2):** Bei der Nächtigung zählt je nach Wahl der Pauschbetrag oder die Rechnung. -/
-theorem naechtigung_wahl (r : Reise) (h : r.inlaendischeEinkommensbesteuerung = true) :
+theorem naechtigung_wahl (r : Reise) (h : r.abs3Greift = false) :
     naechtigungVorsteuer { r with naechtigungWahl := .pauschal } = steuerAusBrutto reisesatz r.naechtigungsgeldCent ∧
     naechtigungVorsteuer { r with naechtigungWahl := .tatsaechlich } = r.naechtigungRechnungVorsteuerCent := by
-  simp [naechtigungVorsteuer, h]
+  obtain ⟨h1, h2⟩ : r.inlaendischeEinkommensbesteuerung = true ∧ r.arbeitnehmerMitInlaendischemSteuerabzug = true := by
+    simpa [Reise.abs3Greift] using h
+  simp [naechtigungVorsteuer, Reise.abs3Greift, h1, h2]
 
 /-- **Satz (Abs 3 Satz 2):** Ohne inländische Einkommensbesteuerung wird die Verpflegungsvorsteuer durch den Pauschbetrag gedeckelt. -/
-theorem verpflegung_gedeckelt (r : Reise) (h : r.inlaendischeEinkommensbesteuerung = false) :
+theorem verpflegung_gedeckelt (r : Reise) (h : r.abs3Greift = true) :
     verpflegungVorsteuer r ≤ steuerAusBrutto reisesatz r.tagesgeldCent := by
   simp [verpflegungVorsteuer, h]
   exact Nat.min_le_right _ _
@@ -197,6 +214,8 @@ theorem reise_beispiele :
     reiseVorsteuer beispielReise = some (273 + 155) ∧
     reiseVorsteuer { beispielReise with naechtigungWahl := .tatsaechlich } = some (273 + 3000) ∧
     reiseVorsteuer { beispielReise with inlaendischeEinkommensbesteuerung := false } = some (273 + 3000) ∧
+    reiseVorsteuer { beispielReise with arbeitnehmerMitInlaendischemSteuerabzug := false } = some (273 + 3000) ∧
+    reiseVorsteuer { beispielReise with arbeitnehmerMitInlaendischemSteuerabzug := false, naechtigungWahl := .pauschal } = some (273 + 3000) ∧
     reiseVorsteuer { beispielReise with belegVorhanden := false } = some 0 ∧
     reiseVorsteuer { beispielReise with inlandUndBetrieblich := false } = none := by decide
 
@@ -205,31 +224,32 @@ theorem reise_beispiele :
 /-- Durchschnittssatz in Promille: 1,8 % des Gesamtumsatzes (§ 14 Abs 1 Z 1 Satz 1). -/
 def durchschnittssatzPromille : Nat := 18
 
-/-- Höchstbetrag der abziehbaren Vorsteuer in Cent: 7 560 Euro; für den Veranlagungszeitraum 2025 abweichend 5 760 Euro
-    (§ 14 Abs 1 Z 1 Satz 1 und 2).
+/-- Höchstbetrag der abziehbaren Vorsteuer in Cent: 7 560 Euro (Satz 1); für den Veranlagungszeitraum 2025 abweichend 5 760 Euro (Satz 2). Der Text nennt für frühere Jahre
+    keinen Wert: vor 2025 `none`.
     @key p14/abs1/z1/satz2 -/
-def hoechstbetragCent (jahr : Nat) : Nat := if jahr = 2025 then 576000 else 756000
+def hoechstbetragCent (jahr : Nat) : Option Nat := if jahr < 2025 then none else if jahr = 2025 then some 576000 else some 756000
 
 /-- § 14 Abs 1 Z 1 Satz 1: Durchschnittssatz von 1,8 % des Gesamtumsatzes aus Tätigkeiten nach § 22 und § 23 EStG 1988 ohne Umsätze aus
     Hilfsgeschäften, höchstens der Höchstbetrag.
     @key p14/abs1/satz1, p14/abs1/z1/satz1 -/
-def pauschaleVorsteuer (jahr gesamtumsatzCent hilfsgeschaefteCent : Nat) : Nat :=
-  min ((gesamtumsatzCent - hilfsgeschaefteCent) * durchschnittssatzPromille / 1000) (hoechstbetragCent jahr)
+def pauschaleVorsteuer (jahr gesamtumsatzCent hilfsgeschaefteCent : Nat) : Option Nat :=
+  (hoechstbetragCent jahr).map (fun h => min ((gesamtumsatzCent - hilfsgeschaefteCent) * durchschnittssatzPromille / 1000) h)
 
 /-- **Satz (Grenzen):** Der Höchstbetrag wird bei 420 000 Euro Umsatz (7 560 Euro) genau erreicht; ein Cent mehr ändert nichts; für 2025
     gilt 5 760 Euro bei 320 000 Euro Umsatz. -/
 theorem hoechstbetrag_grenzen :
-    pauschaleVorsteuer 2026 42000000 0 = 756000 ∧ pauschaleVorsteuer 2026 42000100 0 = 756000 ∧
-    pauschaleVorsteuer 2026 41999999 0 = 755999 ∧ pauschaleVorsteuer 2026 0 0 = 0 := by decide
+    pauschaleVorsteuer 2026 42000000 0 = some 756000 ∧ pauschaleVorsteuer 2026 42000100 0 = some 756000 ∧
+    pauschaleVorsteuer 2026 41999999 0 = some 755999 ∧ pauschaleVorsteuer 2026 0 0 = some 0 ∧ pauschaleVorsteuer 2024 42000000 0 = none := by decide
 
 /-- **Satz (2025):** Für das Jahr 2025 ist der Höchstbetrag niedriger. -/
 theorem hoechstbetrag_2025 :
-    pauschaleVorsteuer 2025 42000000 0 = 576000 ∧ pauschaleVorsteuer 2025 32000000 0 = 576000 ∧
-    pauschaleVorsteuer 2025 31999999 0 = 575999 := by decide
+    pauschaleVorsteuer 2025 42000000 0 = some 576000 ∧ pauschaleVorsteuer 2025 32000000 0 = some 576000 ∧
+    pauschaleVorsteuer 2025 31999999 0 = some 575999 := by decide
 
 /-- **Satz:** Hilfsgeschäfte zählen nicht zum Gesamtumsatz. -/
-theorem hilfsgeschaefte_zaehlen_nicht (j u : Nat) : pauschaleVorsteuer j u u = 0 := by
-  simp [pauschaleVorsteuer]
+theorem hilfsgeschaefte_zaehlen_nicht (j u : Nat) (h : 2025 ≤ j) : pauschaleVorsteuer j u u = some 0 := by
+  have : ¬ j < 2025 := by omega
+  by_cases h2 : j = 2025 <;> simp [pauschaleVorsteuer, hoechstbetragCent, this, h2]
 
 /-- Schwellenbetrag in Cent für Anlagevermögen: 1 100 Euro (§ 14 Abs 1 Z 1 lit a und b: „1 100 Euro übersteigen“). -/
 def anlagenGrenzeCent : Nat := 110000
@@ -252,7 +272,7 @@ inductive Bezugsart where
 /-- § 14 Abs 1 Z 1 Satz 4, lit a bis c und Schlussteil: Mit dem Durchschnittssatz werden sämtliche Vorsteuern abgegolten, ausgenommen die der
     lit a bis c; diese sind bei Vorliegen der Voraussetzungen des § 12 zusätzlich abziehbar (`true`). `false`: durch den Durchschnittssatz
     abgegolten. Die Einfuhrumsatzsteuer für entsprechende Einfuhren ist sinngemäß ebenso zu behandeln (lit a Satz 2, lit c Satz 2).
-    @key p14/abs1/z1/satz3, p14/abs1/z1/satz4, p14/abs1/z1/lita, p14/abs1/z1/litb, p14/abs1/z1/litc, p14/abs1/z1/s1 -/
+    @key p14/abs1/z1/satz4, p14/abs1/z1/lita, p14/abs1/z1/litb, p14/abs1/z1/litc, p14/abs1/z1/s1 -/
 def zusaetzlichAbziehbar : Bezugsart → Bool
   | .abnutzbareAnlage k => decide (anlagenGrenzeCent < k)
   | .grundstueckAnlage => true
@@ -273,7 +293,7 @@ theorem zusaetzlich_beispiele :
     § 17 Abs 2 Z 1 und 2 EStG 1988 gelten für den jeweiligen Betrieb.
     @key p14/abs1/z1/satz3 -/
 def durchschnittssatzFuerBetrieb (voraussetzungenEStG17 : Bool) (jahr gesamtumsatzCent hilfsgeschaefteCent : Nat) : Option Nat :=
-  if voraussetzungenEStG17 then some (pauschaleVorsteuer jahr gesamtumsatzCent hilfsgeschaefteCent) else none
+  if voraussetzungenEStG17 then pauschaleVorsteuer jahr gesamtumsatzCent hilfsgeschaefteCent else none
 
 /-- § 14 Abs 4 Satz 2 und Abs 5 Satz 1: Die Erklärung bindet mindestens für zwei Kalenderjahre; der Widerruf kann nur mit Wirkung vom Beginn
     eines Kalenderjahres an erfolgen. Ob ein Widerruf mit Wirkung ab `wirkungsjahr` zulässig ist, wenn die Erklärung für `erklaerungsjahr` galt.
@@ -350,26 +370,26 @@ structure Umsaetze where
 /-- Abs 1 Satz 1: Der Anteil der abzugsberechtigten Umsätze in Promille; die erleichterten Umsätze werden nur einbezogen, wenn der Unternehmer sie einbezieht
     („müssen … nicht einbezogen werden“).
     @key p15/abs1/satz1 -/
-def schluesselPromille (u : Umsaetze) (erleichterteEinbeziehen : Bool) : Nat :=
+def schluesselPromille (u : Umsaetze) (erleichterteEinbeziehen : Bool) : Option Nat :=
   let nenner := u.abzugsberechtigt + u.ausschliessend + (if erleichterteEinbeziehen then u.erleichtert else 0)
-  if nenner = 0 then 0 else u.abzugsberechtigt * 1000 / nenner
+  if nenner = 0 then none else some (u.abzugsberechtigt * 1000 / nenner)
 
-/-- **Satz:** Die Erleichterung erhöht den abziehbaren Anteil nie: wer die erleichterten Umsätze einbezieht, erhält nicht mehr Vorsteuerabzug. -/
-theorem nicht_einbeziehen_nie_schlechter (u : Umsaetze) :
-    schluesselPromille u true ≤ schluesselPromille u false := by
-  unfold schluesselPromille
-  simp only [ite_true, ite_false, Bool.false_eq_true, Nat.add_zero]
+/-- **Satz:** Wer die erleichterten Umsätze nicht einbezieht (Abs 1: sie brauchen nicht einbezogen zu werden), erhält einen mindestens ebenso hohen Anteil abziehbarer Vorsteuer wie jemand, der sie einbezieht. -/
+theorem nicht_einbeziehen_nie_schlechter (u : Umsaetze) (a b : Nat)
+    (ha : schluesselPromille u true = some a) (hb : schluesselPromille u false = some b) : a ≤ b := by
+  unfold schluesselPromille at ha hb
+  simp only [ite_true, ite_false, Bool.false_eq_true, Nat.add_zero] at ha hb
   by_cases h1 : u.abzugsberechtigt + u.ausschliessend = 0
-  · have ha : u.abzugsberechtigt = 0 := by omega
-    simp [ha]
+  · simp [h1] at hb
   · have h0 : ¬ (u.abzugsberechtigt + u.ausschliessend + u.erleichtert = 0) := by omega
-    simp only [h0, h1, ite_false]
+    simp only [h0, h1, ite_false, Option.some.injEq] at ha hb
+    subst ha; subst hb
     exact Nat.div_le_div_left (by omega) (by omega)
 
-/-- Nicht-Leerheit: 600 abzugsberechtigt, 200 ausschließend, 200 erleichtert: mit Einbeziehung 600 Promille, ohne 750 Promille. -/
+/-- Nicht-Leerheit: 600 abzugsberechtigt, 200 ausschließend, 200 erleichtert: mit Einbeziehung 600 Promille, ohne 750 Promille; ohne jeden Umsatz gibt es keinen Schlüssel. -/
 theorem schluessel_beispiel :
-    schluesselPromille ⟨600, 200, 200⟩ true = 600 ∧ schluesselPromille ⟨600, 200, 200⟩ false = 750 ∧
-    schluesselPromille ⟨0, 0, 0⟩ true = 0 ∧ schluesselPromille ⟨1, 0, 0⟩ true = 1000 ∧ schluesselPromille ⟨1, 2, 0⟩ false = 333 := by decide
+    schluesselPromille ⟨600, 200, 200⟩ true = some 600 ∧ schluesselPromille ⟨600, 200, 200⟩ false = some 750 ∧
+    schluesselPromille ⟨0, 0, 0⟩ true = none ∧ schluesselPromille ⟨1, 0, 0⟩ true = some 1000 ∧ schluesselPromille ⟨1, 2, 0⟩ false = some 333 := by decide
 
 /-- § 15 Abs 1 Satz 2: Bei der Aufteilung nach § 12 Abs 5 Z 2 sind in diesen Fällen nur jene Vorsteuerbeträge nicht abziehbar, die diesen Umsätzen
     ausschließlich zuzurechnen sind. Die Liste enthält je Vorsteuer den Betrag in Cent und ob er den Umsätzen ausschließlich zuzurechnen ist.

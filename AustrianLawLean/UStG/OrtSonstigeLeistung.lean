@@ -87,6 +87,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Wortlautfragen:**
 * Ob die Verwendung eines dem Unternehmen zugeordneten Grundstückes, die Abs 1a Z 1 ausnimmt, unter Abs 1a Z 2 („anderen sonstigen Leistungen“) fällt, sagt der Text nicht; das Modell liefert dafür `offen` (`grundstueck_verwendung_offen`).
+* Abs 11a regelt die Eintrittsberechtigung nur für Unternehmer als Empfänger. Für Nichtunternehmer folgt das Modell Abs 11 lit a (kulturelle, unterhaltende und ähnliche Leistungen samt Veranstaltern: Ort der Tätigkeit); ausdrücklich nennt der Text die Eintrittsberechtigung dort nicht, die Zuordnung ist eine Auslegung des Modells.
+* Abs 12 Z 2 Satz 2 (Sportboot) gilt für die Vermietung nach Satz 1, also an Nichtunternehmer und nicht kurzfristig; das Modell bildet das als eigene Leistungsart ab (`mieteSportboot`).
 * Welche Regel bei mehreren Sonderregeln vorgeht (etwa Abs 11 lit a für Nichtunternehmer und Abs 13 lit b beim Streaming), ordnet nur Abs 13 lit b ausdrücklich (Streaming/virtuell: Wohnsitz des Empfängers); das Modell folgt dem.
 
 ## Befunde
@@ -98,6 +100,13 @@ Keine belegte Spannung. Offene Wortlautfragen:
 * **Gleichgestellte Leistungen: Aufmerksamkeiten sind ausgenommen (`aufmerksamkeit_nicht_gleichgestellt`); ohne Vorsteuerabzugsberechtigung gibt es keine gleichgestellte Verwendung (`verwendung_ohne_vorsteuerabzug`).**
 
 **Annahmen:** Das Modell kennt keine Orte, sondern die Anknüpfung, nach der der Ort zu bestimmen ist (`Anknuepfung`); `ortAus` verbindet sie mit gegebenen Orten. Wertungen (Aufmerksamkeit, Unternehmer nach § 2) sind `Wertung` mit Voreinstellung `.offen`; Tatsachen sind Pflichtfelder. Die Tätigkeitsorte nach Abs 11 („ausschließlich oder zum wesentlichen Teil“) sind Eingabe des Orts.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 82 Mutanten, 74 gültig, 73 getötet, 1 überlebt, 8 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `grundstuecksbezug_unerheblich` (Unerheblichkeitssatz).
+* Definitionen ohne gültigen Mutanten: `ortAus`, `anwaltsorte` (generische Eingabe `Ort`, kein gültiger Mutant erzeugbar).
+* Überlebender: `anknuepfungAbs15` mit `anknuepfungBesorgung` statt `anknuepfung`: gleichwertig, denn `anknuepfungBesorgung` ist per Definition `anknuepfung` (Abs 4 Satz 1: die Besorgung folgt der besorgten Leistung).
 
 ## Nicht modelliert
 
@@ -283,6 +292,12 @@ inductive Katalog14 where
   | netzzugang
   deriving DecidableEq, Repr
 
+/-- Abs 12 Z 2 Satz 2: Die Vermietung eines Sportbootes wird am Ort der tatsächlichen Zurverfügungstellung ausgeführt, wenn dieser
+    Ort mit dem Ort des Unternehmens (bzw. der Betriebsstätte) des Vermieters übereinstimmt, sonst nach Satz 1 am Wohnsitz des Empfängers.
+    @key p3a/abs12/z2/satz2 -/
+def sportbootAnknuepfung (bereitstellungAmUnternehmensort : Bool) : Anknuepfung :=
+  if bereitstellungAmUnternehmensort then .ortDerBereitstellung else .wohnsitzEmpfaenger
+
 /-- Art der sonstigen Leistung für die Ortsbestimmung. -/
 inductive Leistungsart where
   /-- keine Sonderregel -/
@@ -304,12 +319,14 @@ inductive Leistungsart where
   | arbeitenBeweglich
   /-- Abs 11 lit d: Restaurant- und Verpflegungsdienstleistungen -/
   | restaurant
-  /-- Abs 11a: Eintrittsberechtigung und damit zusammenhängende Leistungen -/
+  /-- Abs 11a (nur für Unternehmer als Empfänger, Ort der Veranstaltung): Eintrittsberechtigung und damit zusammenhängende Leistungen; an Nichtunternehmer fällt sie unter Abs 11 lit a (Ort der Tätigkeit) -/
   | eintrittsberechtigung
   /-- Abs 12 Z 1: kurzfristige Vermietung eines Beförderungsmittels -/
   | mieteKurzfristig
   /-- Abs 12 Z 2: andere Vermietung eines Beförderungsmittels -/
   | mieteLangfristig
+  /-- Abs 12 Z 2 Satz 2: Vermietung eines Sportbootes (nicht kurzfristig); `bereitstellungAmUnternehmensort`: Der Ort der tatsächlichen Zurverfügungstellung stimmt mit dem Ort des Unternehmens oder der Betriebsstätte des Vermieters überein -/
+  | mieteSportboot (bereitstellungAmUnternehmensort : Bool)
   /-- Abs 13 lit a: elektronisch erbrachte sowie Telekommunikations-, Rundfunk- und Fernsehdienstleistungen -/
   | elektronischTelekom
   /-- Abs 14 Z 1 bis 12 -/
@@ -334,8 +351,10 @@ def sonderregel : Leistungsart → Empfaenger → Bool → Option Anknuepfung
   | .arbeitenBeweglich, .nichtunternehmer, _ => some .ortDerTaetigkeit
   | .restaurant, _, _ => some .ortDerTaetigkeit
   | .eintrittsberechtigung, .unternehmer, _ => some .ortDerVeranstaltung
+  | .eintrittsberechtigung, .nichtunternehmer, _ => some .ortDerTaetigkeit
   | .mieteKurzfristig, _, _ => some .ortDerBereitstellung
   | .mieteLangfristig, .nichtunternehmer, _ => some .wohnsitzEmpfaenger
+  | .mieteSportboot b, .nichtunternehmer, _ => some (sportbootAnknuepfung b)
   | .elektronischTelekom, .nichtunternehmer, _ => some .wohnsitzEmpfaenger
   | .katalog14 _, .nichtunternehmer, false => some .wohnsitzImDrittland
   | _, _, _ => none
@@ -370,12 +389,6 @@ def anknuepfungAbs15 (a : Leistungsart) (e : Empfaenger) (wohnsitzImGemeinschaft
   | .wohnsitzImDrittland =>
     if juristischePersonOeffentlichenRechts && genutztImInland then .inland else .wohnsitzImDrittland
   | k => k
-
-/-- Abs 12 Z 2 Satz 2: Die Vermietung eines Sportbootes wird am Ort der tatsächlichen Zurverfügungstellung ausgeführt, wenn dieser
-    Ort mit dem Ort des Unternehmens (bzw. der Betriebsstätte) des Vermieters übereinstimmt, sonst nach Satz 1 am Wohnsitz des Empfängers.
-    @key p3a/abs12/z2/satz2 -/
-def sportbootAnknuepfung (bereitstellungAmUnternehmensort : Bool) : Anknuepfung :=
-  if bereitstellungAmUnternehmensort then .ortDerBereitstellung else .wohnsitzEmpfaenger
 
 /-- Abs 12 Z 1 Satz 2: Kurzfristig ist eine Vermietung von nicht mehr als 90 Tagen bei Wasserfahrzeugen und nicht mehr als 30 Tagen
     bei allen anderen Beförderungsmitteln.
@@ -419,7 +432,7 @@ theorem anknuepfung_beispiele :
     anknuepfung .arbeitenBeweglich .unternehmer true = .empfaengerUnternehmen ∧
     anknuepfung .restaurant .unternehmer true = .ortDerTaetigkeit ∧
     anknuepfung .eintrittsberechtigung .unternehmer true = .ortDerVeranstaltung ∧
-    anknuepfung .eintrittsberechtigung .nichtunternehmer true = .leistenderUnternehmen ∧
+    anknuepfung .eintrittsberechtigung .nichtunternehmer true = .ortDerTaetigkeit ∧
     anknuepfung .mieteKurzfristig .nichtunternehmer true = .ortDerBereitstellung ∧
     anknuepfung .mieteLangfristig .nichtunternehmer true = .wohnsitzEmpfaenger ∧
     anknuepfung .mieteLangfristig .unternehmer true = .empfaengerUnternehmen ∧
@@ -432,7 +445,9 @@ theorem anknuepfung_beispiele :
     anknuepfungAbs15 (.katalog14 .werbung) .nichtunternehmer false true false = .wohnsitzImDrittland ∧
     anknuepfungAbs15 (.katalog14 .werbung) .nichtunternehmer false false true = .wohnsitzImDrittland ∧
     anknuepfungAbs15 .allgemein .nichtunternehmer false true true = .leistenderUnternehmen ∧
-    sportbootAnknuepfung true = .ortDerBereitstellung ∧ sportbootAnknuepfung false = .wohnsitzEmpfaenger := by decide
+    sportbootAnknuepfung true = .ortDerBereitstellung ∧ sportbootAnknuepfung false = .wohnsitzEmpfaenger ∧
+    anknuepfung (.mieteSportboot true) .nichtunternehmer true = .ortDerBereitstellung ∧ anknuepfung (.mieteSportboot false) .nichtunternehmer true = .wohnsitzEmpfaenger ∧
+    anknuepfung (.mieteSportboot true) .unternehmer true = .empfaengerUnternehmen := by decide
 
 /-- Orte, auf die sich die Anknüpfungen beziehen können. -/
 structure Orte (Ort : Type) where

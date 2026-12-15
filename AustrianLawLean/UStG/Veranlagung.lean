@@ -114,21 +114,23 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Tatsachen sind Pflichtfelder; Beträge in Cent.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 103 Mutanten, 101 gültig, 100 getötet, 1 überlebt, 2 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `veranlagung_aendert_faelligkeit_nicht` (Unerheblichkeitssatz: der Tag der Nachforderung ist ein gewollt wirkungsloser Parameter).
+* Definitionen ohne gültigen Mutanten: `faelligkeitNachVeranlagung` (liefert nur das erste Argument zurück).
+* Überlebender: `gutschriftTag` mit `lt` statt `le`: gleichwertig, denn bei Gleichheit des Einreichungstages mit dem Tag nach Ablauf liefern beide Zweige dasselbe Datum.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p20/abs1/satz1: Summenbildung der Umsätze eines Veranlagungszeitraums: die Umsatzberechnung selbst steht in anderen Modulen; hier ist nur der Zeitraum modelliert.
 * @nicht-modelliert p20/abs1/satz2: Hinzurechnung der nach anderen Vorschriften geschuldeten Beträge: ein Verweis ohne eigenen Rechenschritt.
 * @nicht-modelliert p20/abs1/s1/satz2: Mit dem Wirtschaftsjahr ändert sich der Veranlagungszeitraum: eine Gleichsetzung ohne Rechenschritt.
-* @nicht-modelliert p20/abs1/s1/satz3: Nichtanwendung der Kleinunternehmerregel und des vierteljährlichen Zeitraums bei abweichendem Veranlagungszeitraum: Verweise auf § 6 Abs 1 Z 27 und § 21 Abs 2 und 6 ohne eigenen Rechenschritt.
-* @nicht-modelliert p20/abs2: Vorsteuerabzug im Veranlagungszeitraum und Zuordnung der Einfuhrumsatzsteuer zum Monat: Zeitzuordnung der Vorsteuer, der Einfuhr-Umsatzsteuer-Fall (§ 26 Abs 3 Z 2) ist nicht modelliert.
-* @nicht-modelliert p20/abs3: Teil des Kalenderjahres und Übergang zwischen Veranlagungszeiträumen: Zeitraumsarithmetik ohne eigene Rechenregel; Satz 5 sind nur Anmerkungen.
 * @nicht-modelliert p20/abs6: Umrechnung von Fremdwährung nach dem vom Bundesminister festgesetzten Durchschnittskurs oder wahlweise EZB-Kurs oder Tageskurs: der Kurs ist ein externer Wert.
 * @nicht-modelliert p20/abs7: Verweis auf die Einfuhrumsatzsteuer.
 * @nicht-modelliert p21/abs1/satz2: Rechtscharakter der Voranmeldung als Steuererklärung: Verfahrensrecht ohne Rechenschritt.
-* @nicht-modelliert p21/abs1/satz3: Berichtigte Voranmeldung als Voranmeldung: Verfahrensrecht ohne Rechenschritt.
 * @nicht-modelliert p21/abs1/satz5: Vorauszahlung und Überschuss als Abgaben im Sinne der BAO.
 * @nicht-modelliert p21/abs1/satz8: Verordnungsermächtigung für den Entfall der Voranmeldung.
-* @nicht-modelliert p21/abs1/satz9: Aufstellung der Besteuerungsgrundlagen bei entfallender Voranmeldung: Formpflicht.
 * @nicht-modelliert p21/abs1/satz10: Durchschriften der Voranmeldungen: Formpflicht.
 * @nicht-modelliert p21/abs1/satz11: Zugehörigkeit der Durchschriften zu den Aufzeichnungen des § 18.
 * @nicht-modelliert p21/abs1/satz12: Elektronische Übermittlung der Voranmeldung: Formpflicht.
@@ -137,9 +139,6 @@ Keine belegte Spannung. Offene Wortlautfragen:
 * @nicht-modelliert p21/abs1/satz15: Übermittlungsstelle.
 * @nicht-modelliert p21/abs1/satz16: Aufgehobener Absatz (nur Anmerkung).
 * @nicht-modelliert p21/abs3/satz1: Festsetzung der Steuer durch das Finanzamt bei Pflichtverletzung: Verfahrensrecht und Ermessen der Behörde.
-* @nicht-modelliert p21/abs3/satz2: Zeitliche Grenze der Festsetzung durch einen Veranlagungsbescheid.
-* @nicht-modelliert p21/abs3/satz4: Rückwirkung der Gutschrift eines festgesetzten Überschusses (gleiche Regel wie Abs 1 Satz 7).
-* @nicht-modelliert p21/abs3/satz5: Fälligkeitstag der Nachforderung bei Verminderung eines Überschusses.
 * @nicht-modelliert p21/abs4/satz1: Veranlagung nach Ablauf des Kalenderjahres: Verfahrensrecht.
 * @nicht-modelliert p21/abs4/satz2: Zusammenfassung mehrerer Veranlagungszeiträume im Kalenderjahr.
 * @nicht-modelliert p21/abs4/satz3: Pflicht zur Steuererklärung für das abgelaufene Kalenderjahr.
@@ -147,11 +146,16 @@ Keine belegte Spannung. Offene Wortlautfragen:
 * @nicht-modelliert p21/abs4/satz5: Amtlicher Vordruck bei Unzumutbarkeit.
 * @nicht-modelliert p21/abs4/satz6: Verordnungsermächtigung für Inhalt und Verfahren.
 * @nicht-modelliert p21/abs4/satz7: Übermittlungsstelle.
-* @nicht-modelliert p21/abs5: Nachforderung auf Grund der Veranlagung begründet keine andere Fälligkeit: kein Rechenschritt.
 * @nicht-modelliert p21/abs6/satz2: Veranlagung nicht erforderlich: Rechtsfolge des Satzes 1, die dort mit modelliert ist.
 * @nicht-modelliert p21/abs6/satz4: Nur Anmerkung zum aufgehobenen Abs 7.
 * @nicht-modelliert p21/abs8: Verordnungsermächtigung für Schätzungsrichtlinien bei Umsätzen nach § 3 Abs 2 und § 3a Abs 1a.
-* @nicht-modelliert p21/abs9/satz1: Verordnungsermächtigung für die Vorsteuererstattung an nicht im Inland ansässige Unternehmer.
+* @nicht-modelliert p20/abs2/z1: Absetzen der im Veranlagungszeitraum abziehbaren Vorsteuer: Rechenschritt der Steuerberechnung, die in `UStG.Vorsteuer` liegt.
+* @nicht-modelliert p20/abs3/satz5: Nur Anmerkungen zu aufgehobenen Absätzen.
+* @nicht-modelliert p21/abs9/strich1: Verordnungsinhalt: besonderes Verfahren für die Vorsteuererstattung.
+* @nicht-modelliert p21/abs9/strich2: Verordnungsinhalt: Mindestbetrag.
+* @nicht-modelliert p21/abs9/strich3: Verordnungsinhalt: Frist des Erstattungsantrags.
+* @nicht-modelliert p21/abs9/strich4: Verordnungsinhalt: elektronische Zustellung des Bescheids.
+* @nicht-modelliert p21/abs9/strich5: Verordnungsinhalt: Verzinsung oder Vergebührung.
 * @nicht-modelliert p21/abs9/satz3: Inhalt der Verordnung (Verfahren, Mindestbetrag, Frist, Zustellung, Verzinsung).
 * @nicht-modelliert p21/abs10: Anwendung der Abs 1 bis 5 auf juristische Personen, die nur Steuer nach § 19 schulden: Erweiterung des Adressatenkreises.
 * @nicht-modelliert p21/abs10a: Anwendung der Abs 1 bis 5 auf Nichtunternehmer mit Steuer nach § 11 Abs 14.
@@ -177,14 +181,16 @@ def quartalsGrenzeCent : Nat := 10000000
 
 /-- § 21 Abs 2: Wer im Vorjahr nicht mehr als 100 000 Euro Umsätze nach § 1 Abs 1 Z 1 und 2 hatte, hat das Kalendervierteljahr als Voranmeldungszeitraum; er kann durch
     fristgerechte Voranmeldung für den ersten Kalendermonat den Kalendermonat wählen. Wer darüber liegt, hat den Kalendermonat (§ 21 Abs 1 Satz 1).
-    @key p21/abs2, p21/abs1/satz1 -/
-def voranmeldungszeitraum (umsatzVorjahrCent : Nat) (monatGewaehlt : Bool) : Zeitraum :=
-  if umsatzVorjahrCent ≤ quartalsGrenzeCent ∧ monatGewaehlt = false then .quartal else .monat
+    Weicht der Veranlagungszeitraum vom Kalenderjahr ab, findet § 21 Abs 2 keine Anwendung (§ 20 Abs 1 Schlussteil Satz 3): dann gilt der Kalendermonat.
+    @key p21/abs2, p21/abs1/satz1, p20/abs1/s1/satz3 -/
+def voranmeldungszeitraum (umsatzVorjahrCent : Nat) (monatGewaehlt veranlagungszeitraumWeicht : Bool) : Zeitraum :=
+  if umsatzVorjahrCent ≤ quartalsGrenzeCent ∧ monatGewaehlt = false ∧ veranlagungszeitraumWeicht = false then .quartal else .monat
 
 /-- **Satz (Grenze):** Genau 100 000 Euro ergeben das Quartal, ein Cent mehr den Monat; die Wahl führt stets zum Monat. -/
 theorem quartal_grenze :
-    voranmeldungszeitraum 10000000 false = .quartal ∧ voranmeldungszeitraum 10000001 false = .monat ∧
-    voranmeldungszeitraum 10000000 true = .monat ∧ voranmeldungszeitraum 0 false = .quartal := by decide
+    voranmeldungszeitraum 10000000 false false = .quartal ∧ voranmeldungszeitraum 10000001 false false = .monat ∧
+    voranmeldungszeitraum 10000000 true false = .monat ∧ voranmeldungszeitraum 0 false false = .quartal ∧
+    voranmeldungszeitraum 10000000 false true = .monat ∧ voranmeldungszeitraum 0 false true = .monat := by decide
 
 /-- § 21 Abs 1 Satz 1 und Abs 2: Fälligkeitstag der Voranmeldung für einen Zeitraum, der mit dem Kalendermonat `endJahr`/`endMonat` endet: der 15. Tag des zweitfolgenden Kalendermonats.
     Für das Quartal wird der letzte Monat des Zeitraums genommen (Auslegung des Modells, siehe Spannungen).
@@ -240,15 +246,16 @@ theorem erklaerung_beispiele :
 /-- § 21 Abs 6 Satz 1 und 3: Ein Kleinunternehmer mit Umsätzen nach § 1 Abs 1 Z 1 und 2 von höchstens 55 000 Euro im Veranlagungszeitraum ohne zu entrichtende Steuer
     ist von der Abgabe der Steuererklärung befreit; Hilfsgeschäfte einschließlich Geschäftsveräußerungen bleiben außer Ansatz. Die Grenze wird aus
     `UStG.Kleinunternehmer` übernommen.
-    @key p21/abs6/satz1, p21/abs6/satz3 -/
-def kleinunternehmerBefreit (kleinunternehmer : Bool) (umsatzCent hilfsgeschaefteCent steuerCent : Nat) : Bool :=
-  kleinunternehmer && decide (umsatzCent - hilfsgeschaefteCent ≤ Kleinunternehmer.grenzeCent) && decide (steuerCent = 0)
+    Weicht der Veranlagungszeitraum vom Kalenderjahr ab, findet § 21 Abs 6 keine Anwendung (§ 20 Abs 1 Schlussteil Satz 3).
+    @key p21/abs6/satz1, p21/abs6/satz3, p20/abs1/s1/satz3 -/
+def kleinunternehmerBefreit (kleinunternehmer : Bool) (umsatzCent hilfsgeschaefteCent steuerCent : Nat) (veranlagungszeitraumWeicht : Bool) : Bool :=
+  kleinunternehmer && !veranlagungszeitraumWeicht && decide (umsatzCent - hilfsgeschaefteCent ≤ Kleinunternehmer.grenzeCent) && decide (steuerCent = 0)
 
 /-- **Satz (Grenze):** Genau 55 000 Euro befreien, ein Cent mehr nicht; Hilfsgeschäfte zählen nicht mit; zu entrichtende Steuer schließt die Befreiung aus. -/
 theorem befreit_grenze :
-    kleinunternehmerBefreit true 5500000 0 0 = true ∧ kleinunternehmerBefreit true 5500001 0 0 = false ∧
-    kleinunternehmerBefreit true 6000000 500000 0 = true ∧ kleinunternehmerBefreit true 100 0 1 = false ∧
-    kleinunternehmerBefreit false 100 0 0 = false := by decide
+    kleinunternehmerBefreit true 5500000 0 0 false = true ∧ kleinunternehmerBefreit true 5500001 0 0 false = false ∧
+    kleinunternehmerBefreit true 6000000 500000 0 false = true ∧ kleinunternehmerBefreit true 100 0 1 false = false ∧
+    kleinunternehmerBefreit false 100 0 0 false = false ∧ kleinunternehmerBefreit true 100 0 0 true = false := by decide
 
 /-! ## Veranlagung nur auf Antrag (§ 21 Abs 4 Satz 8) und Erstattung (§ 21 Abs 9) -/
 
@@ -263,11 +270,110 @@ theorem veranlagt_beispiele :
 
 /-- § 21 Abs 9 (Satz 2 des zweiten Absatzteils): Einem im Gemeinschaftsgebiet ansässigen Unternehmer mit zum Teil vorsteuerabzugsausschließenden Umsätzen wird die Vorsteuer höchstens in der
     Höhe erstattet, in der er im Sitzstaat zum Vorsteuerabzug berechtigt wäre. Der Betrag im Sitzstaat ist Eingabe.
-    @key p21/abs9/satz2, p21/abs9/strich1, p21/abs9/strich2, p21/abs9/strich3, p21/abs9/strich4, p21/abs9/strich5 -/
+    Der Schlüssel `p21/abs9/satz2` kommt im Text zweimal vor (Verordnungsermächtigung und diese Regel); hier ist die Höchstbetragsregel zugeordnet.
+    @key p21/abs9/satz2 -/
 def erstattungsHoechstbetrag (beantragtCent abzugImSitzstaatCent : Nat) : Nat := min beantragtCent abzugImSitzstaatCent
 
 /-- Nicht-Leerheit und Monotonie. -/
 theorem erstattung_beispiele :
     erstattungsHoechstbetrag 1000 600 = 600 ∧ erstattungsHoechstbetrag 500 600 = 500 ∧ erstattungsHoechstbetrag 600 600 = 600 := by decide
+
+/-- § 21 Abs 9 (zweiter Absatzteil) Satz 1: Vorsteuern im Zusammenhang mit Umsätzen eines im übrigen Gemeinschaftsgebiet ansässigen Unternehmers sind nur erstattungsfähig, wenn die Umsätze
+    im Sitzstaat ein Recht auf Vorsteuerabzug begründen. Der Schlüssel `p21/abs9/satz1` kommt im Text zweimal vor; die erste Stelle (Verordnungsermächtigung) ist nicht modelliert.
+    @key p21/abs9/satz1 -/
+def erstattungsfaehig (umsatzBegruendetAbzugImSitzstaat : Bool) : Bool := umsatzBegruendetAbzugImSitzstaat
+
+/-- Nicht-Leerheit. -/
+theorem erstattungsfaehig_beispiele : erstattungsfaehig true = true ∧ erstattungsfaehig false = false := by decide
+
+/-! ## Weitere Regeln der Voranmeldung und Festsetzung (§ 21 Abs 1, 3 und 5) -/
+
+/-- § 21 Abs 1 Satz 3: Eine berichtigte Voranmeldung gilt als Voranmeldung, wenn sie bis zum Fälligkeitstag eingereicht wird.
+    @key p21/abs1/satz3 -/
+def berichtigteGiltAlsVoranmeldung (faellig eingereicht : Datum) : Bool := Datum.le eingereicht faellig
+
+/-- § 21 Abs 1 Satz 9: Entfällt die Voranmeldung (Verordnung), ist eine Aufstellung der Besteuerungsgrundlagen anzufertigen, es sei denn, es ergibt sich weder Vorauszahlung noch Überschuss.
+    @key p21/abs1/satz9 -/
+def aufstellungNoetig (voranmeldungEntfaellt vorauszahlungOderUeberschuss : Bool) : Bool := voranmeldungEntfaellt && vorauszahlungOderUeberschuss
+
+/-- § 21 Abs 3 Satz 2: Eine Festsetzung kann nur erfolgen, solange nicht ein den Voranmeldungszeitraum beinhaltender Veranlagungsbescheid erlassen wurde.
+    @key p21/abs3/satz2 -/
+def festsetzungMoeglich (veranlagungsbescheidErlassen : Bool) : Bool := !veranlagungsbescheidErlassen
+
+/-- § 21 Abs 3 Satz 4: Die Gutschrift eines festgesetzten Überschusses wirkt nur bis zur Höhe des vorangemeldeten Überschussbetrages zurück (Abs 1 Satz 7 kennt diese Grenze nicht).
+    Rückwirkend ist der kleinere der beiden Beträge; ein darüber hinausgehender Teil wirkt nicht zurück.
+    @key p21/abs3/satz4 -/
+def rueckwirkenderUeberschuss (festgesetztCent vorangemeldetCent : Nat) : Nat := min festgesetztCent vorangemeldetCent
+
+/-- § 21 Abs 3 Satz 5: Führt eine Festsetzung zur Verminderung eines Überschusses, gilt als Fälligkeitstag der Nachforderung der Zeitpunkt, in dem die Gutschrift wirksam war
+    (`gutschriftTag`).
+    @key p21/abs3/satz5 -/
+def nachforderungFaellig (einreichung zeitraumEnde : Datum) : Datum := gutschriftTag einreichung zeitraumEnde
+
+/-- § 21 Abs 5: Durch eine Nachforderung auf Grund der Veranlagung wird keine von Abs 1 und 3 abweichende Fälligkeit begründet; es bleibt beim Fälligkeitstag nach Abs 1 und 3.
+    @key p21/abs5 -/
+def faelligkeitNachVeranlagung (faelligkeitNachAbs1und3 _veranlagungsNachforderung : Datum) : Datum := faelligkeitNachAbs1und3
+
+/-- **Satz:** Der Tag der Nachforderung ändert die Fälligkeit nicht. -/
+theorem veranlagung_aendert_faelligkeit_nicht (f d : Datum) : faelligkeitNachVeranlagung f d = f := by
+  rfl
+
+/-- Nicht-Leerheit und Grenzfälle. -/
+theorem festsetzung_beispiele :
+    berichtigteGiltAlsVoranmeldung ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = true ∧ berichtigteGiltAlsVoranmeldung ⟨2026, 3, 15⟩ ⟨2026, 3, 16⟩ = false ∧
+    aufstellungNoetig true true = true ∧ aufstellungNoetig true false = false ∧ aufstellungNoetig false true = false ∧
+    festsetzungMoeglich false = true ∧ festsetzungMoeglich true = false ∧
+    rueckwirkenderUeberschuss 800 500 = 500 ∧ rueckwirkenderUeberschuss 300 500 = 300 ∧
+    nachforderungFaellig ⟨2026, 1, 20⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 1⟩ ∧ nachforderungFaellig ⟨2026, 2, 10⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 10⟩ := by decide
+
+/-! ## Zuordnung der Vorsteuer und Zeiträume (§ 20 Abs 2 und 3) -/
+
+/-- Nummer eines Kalendermonats (Jahr mal zwölf plus Monat minus eins), zur Rechnung über Jahreswechsel. -/
+def monatsnummer (jahr monat : Nat) : Nat := jahr * 12 + monat - 1
+
+/-- Kalendermonat (Jahr, Monat) zu einer Monatsnummer. -/
+def ausMonatsnummer (n : Nat) : Nat × Nat := (n / 12, n % 12 + 1)
+
+/-- § 20 Abs 2 Z 2 Satz 1 und 2: Die abziehbare Einfuhrumsatzsteuer fällt in den Kalendermonat, in dem sie entrichtet worden ist (Satz 1); in den Fällen des § 26 Abs 3 Z 2 fällt sie in den Kalendermonat,
+    der zwei Monate vor dem Monat liegt, in dem die Einfuhrumsatzsteuerschuld fällig ist (Satz 2).
+    @key p20/abs2/z2/satz1, p20/abs2/z2/satz2 -/
+def einfuhrumsatzsteuerMonat (nachParagraph26Abs3Z2 : Bool) (entrichtet faellig : Nat × Nat) : Nat × Nat :=
+  if nachParagraph26Abs3Z2 then ausMonatsnummer (monatsnummer faellig.1 faellig.2 - 2) else entrichtet
+
+/-- Ein Veranlagungszeitraum (oder ein Teil davon) von Tag bis Tag einschließlich. -/
+structure Periode where
+  von : Datum
+  bis : Datum
+  deriving DecidableEq, Repr
+
+/-- § 20 Abs 3 Satz 1: Hat der Unternehmer seine gewerbliche oder berufliche Tätigkeit nur in einem Teil des Kalenderjahres ausgeübt, tritt dieser Teil an die Stelle des Kalenderjahres.
+    @key p20/abs3/satz1 -/
+def teilDesKalenderjahres (jahr : Nat) (beginn ende : Option Datum) : Periode :=
+  ⟨beginn.getD ⟨jahr, 1, 1⟩, ende.getD ⟨jahr, 12, 31⟩⟩
+
+/-- § 20 Abs 3 Satz 2: Im Jahr des Überganges auf ein abweichendes Wirtschaftsjahr gilt als Veranlagungszeitraum der Zeitraum vom Beginn des Kalenderjahres bis zum Beginn des Wirtschaftsjahres
+    (der Beginn selbst gehört schon zum Wirtschaftsjahr, daher bis zum Vortag).
+    @key p20/abs3/satz2 -/
+def uebergangsjahr (beginnWirtschaftsjahr : Datum) : Periode := ⟨⟨beginnWirtschaftsjahr.jahr, 1, 1⟩, Datum.vortag beginnWirtschaftsjahr⟩
+
+/-- § 20 Abs 3 Satz 3: Fallen die Voraussetzungen für einen abweichenden Veranlagungszeitraum nachträglich weg, ist nach Ablauf des Kalenderjahres, in dem das Wirtschaftsjahr endet, das Kalenderjahr
+    Veranlagungszeitraum; der Zeitraum vom Ende des Wirtschaftsjahres bis zum Beginn des folgenden Kalenderjahres gilt als eigener Veranlagungszeitraum. Das Modell nimmt ihn vom Tag nach dem Ende des
+    Wirtschaftsjahres bis zum 31. Dezember (Auslegung).
+    @key p20/abs3/satz3 -/
+def nachWegfall (endeWirtschaftsjahr : Datum) : Periode := ⟨Datum.folgetag endeWirtschaftsjahr, ⟨endeWirtschaftsjahr.jahr, 12, 31⟩⟩
+
+/-- § 20 Abs 3 Satz 4: Ist das abweichende Wirtschaftsjahr Veranlagungszeitraum, tritt in den einzelnen Bestimmungen des Gesetzes an die Stelle des Kalenderjahres das abweichende Wirtschaftsjahr:
+    die Periode des Wirtschaftsjahres von seinem Beginn bis zum Vortag des Beginns im Folgejahr.
+    @key p20/abs3/satz4 -/
+def wirtschaftsjahrAlsJahr (beginn : Datum) : Periode := ⟨beginn, Datum.vortag (Datum.plusJahre beginn 1)⟩
+
+/-- Nicht-Leerheit: Einfuhrumsatzsteuer, Teilzeitraum, Übergangsjahr, Wegfall, Wirtschaftsjahr. -/
+theorem zeitraum_beispiele :
+    einfuhrumsatzsteuerMonat false (2026, 5) (2026, 7) = (2026, 5) ∧ einfuhrumsatzsteuerMonat true (2026, 5) (2026, 7) = (2026, 5) ∧
+    einfuhrumsatzsteuerMonat true (2026, 5) (2026, 1) = (2025, 11) ∧ einfuhrumsatzsteuerMonat true (2026, 5) (2026, 2) = (2025, 12) ∧
+    teilDesKalenderjahres 2026 (some ⟨2026, 4, 1⟩) none = ⟨⟨2026, 4, 1⟩, ⟨2026, 12, 31⟩⟩ ∧ teilDesKalenderjahres 2026 none none = ⟨⟨2026, 1, 1⟩, ⟨2026, 12, 31⟩⟩ ∧
+    uebergangsjahr ⟨2026, 7, 1⟩ = ⟨⟨2026, 1, 1⟩, ⟨2026, 6, 30⟩⟩ ∧
+    nachWegfall ⟨2026, 6, 30⟩ = ⟨⟨2026, 7, 1⟩, ⟨2026, 12, 31⟩⟩ ∧
+    wirtschaftsjahrAlsJahr ⟨2026, 7, 1⟩ = ⟨⟨2026, 7, 1⟩, ⟨2027, 6, 30⟩⟩ := by decide
 
 end AustrianLawLean.UStG.Veranlagung

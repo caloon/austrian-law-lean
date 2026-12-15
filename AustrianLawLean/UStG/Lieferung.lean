@@ -90,6 +90,12 @@ Keine belegte Spannung. Offene Wortlautfragen (nicht entschieden, im Modell sich
 
 **Annahmen:** Orte sind ein beliebiger Typ (die Gebietszuordnung In- oder Ausland, Gemeinschaftsgebiet ist Eingabe). Tatsachen sind Pflichtfelder; unbestimmte Begriffe (Aufmerksamkeit, geringer Wert, „nicht nur Zutaten“, neues Verkehrsgut, Wiederverkäufer) sind `Wertung` mit Voreinstellung `.offen`. Beträge in Cent.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 64 Mutanten, 59 gültig, 59 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `feste_verbindung_unerheblich` (Unerheblichkeitssatz), `befoerderung_verlegt_ort`, `ohne_befoerderung_lage`, `energie_offen_ohne_ort` (definitionsnahe Aussagen über Auswahl und `none`-Zweige, durch `rfl` bewiesen; die Mutanten der zugehörigen Definitionen werden von anderen Sätzen getötet).
+* Definitionen ohne gültigen Mutanten: `lieferort`, `teile`, `hinUndRueck`, `bordlieferungOrt`: das Werkzeug erzeugt keinen gültigen Mutanten (Typen oder Strukturfelder verhindern ihn); `lieferort` wurde von Hand mutiert (`getD lage` zu `lage`) und von `befoerderung_verlegt_ort` getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p3/abs1: Die Begriffsbestimmung der Lieferung (Befähigung zur Verfügung im eigenen Namen, auch durch Dritte) ist eine Wertung des Sachverhalts ohne Rechenschritt; das Modell nimmt die Lieferung als gegeben an und prüft Folgeregeln.

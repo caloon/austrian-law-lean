@@ -47,7 +47,7 @@ Keine belegte Spannung. Offen sind die folgenden Wortlautfragen (nicht entschied
 
 **Wortlautfragen:**
 * Ob die Ausnahme „ausgenommen solche, die gemäß § 5 Z 12 des Körperschaftsteuergesetzes 1988 von der Körperschaftsteuer befreit sind“ (Abs 3 Satz 1) auch die „stets“ als Betriebe gewerblicher Art geltenden Betriebe des Satzes 2 erfasst, sagt der Text nicht. Das Modell liefert dafür `offen` (`gewerblichTaetig`, `stets_und_befreit_offen`).
-* Ob die drei Merkmale der Organschaft (finanziell, wirtschaftlich, organisatorisch) einzeln oder „nach dem Gesamtbild“ zu prüfen sind, sagt Abs 2 Z 2 Satz 2 nicht; das Modell verlangt alle drei (Wortlaut „finanziell, wirtschaftlich und organisatorisch“). Rechtsprechung des VwGH zur Organschaft ist nicht abgefragt.
+* Abs 2 Z 2 Satz 2 verlangt, dass die Eingliederung „nach dem Gesamtbild der tatsächlichen Verhältnisse“ gegeben ist, und nennt die drei Merkmale (finanziell, wirtschaftlich, organisatorisch). Offen bleibt, ob jedes der drei Merkmale erforderlich ist; das Modell verlangt alle drei. Rechtsprechung des VwGH zur Organschaft ist nicht abgefragt.
 
 ## Befunde
 
@@ -57,6 +57,11 @@ Keine belegte Spannung. Offen sind die folgenden Wortlautfragen (nicht entschied
 * **Betriebe mit „stets“-Eigenschaft sind tätig (`stets_betrieb_taetig`)**, außer die Ausnahme nach § 5 Z 12 KStG wirkt auch auf sie (dann `offen`).
 
 **Annahmen:** Alle Tatsachen (Einnahmenabsicht, Gewinnabsicht, Funktionärseigenschaft, Befreiung nach § 5 Z 12 KStG, Zugehörigkeit zu den in Abs 3 genannten Betrieben) sind Pflichtfelder; Nachhaltigkeit, Weisungsbindung, Organschaft, Liebhaberei und Betrieb gewerblicher Art nach § 2 KStG sind Wertungen mit Voreinstellung `.offen`. Der Begriff des Betriebes gewerblicher Art (§ 2 KStG) ist nicht modelliert.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 35 Mutanten, 32 gültig, 32 getötet, 0 überlebt, 3 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `und_nein_rechts`, `und_nein_links` (Hilfslemmata über die Kleene-Verknüpfung, durch `rfl` bewiesen) und `gewinnabsicht_unerheblich` (Unerheblichkeitssatz: das Feld kommt in der Definition nicht vor, daher gibt es keinen Mutanten, der ihn bricht).
 
 ## Nicht modelliert
 

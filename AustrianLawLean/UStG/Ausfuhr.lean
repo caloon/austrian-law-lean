@@ -90,6 +90,11 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Alle Tatsachen sind Pflichtfelder (Beförderer, Wohnsitz laut Reisepass, Rechnungsbetrag in Cent, Daten). Die Fristen rechnen mit den Bausteinen aus `Grundlagen.Datum` (Klemmregel); eine Verschiebung wegen Samstag, Sonntag oder Feiertag steht in § 7 nicht. Die UID- und Zoll-Nachweise im Einzelnen (Art. 334 DVO) sind nicht modelliert.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 73 Mutanten, 69 gültig, 69 getötet, 0 überlebt, 4 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `bearbeitung_unerheblich`, `weitere_bearbeitung_unerheblich` (Unerheblichkeitssätze, `rfl`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p7/abs4/satz3-5: Nachträgliche Rückgängigmachung der Versteuerung in der Voranmeldung des Zeitraums, in dem der Ausfuhrnachweis einlangt (Verfahrensregel der Voranmeldung, abhängig vom Voranmeldungszeitraum nach § 21).
@@ -122,14 +127,14 @@ structure Abnehmer where
   zweigniederlassung : Option Zweigniederlassung := none
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 2: Ausländischer Abnehmer ist ein Abnehmer ohne Wohnsitz (Sitz) im Inland (lit a) und eine Zweigniederlassung mit Sitz
+/-- § 7 Abs 2: Ausländischer Abnehmer ist ein Abnehmer ohne Wohnsitz (Sitz) im Inland (lit a) oder eine Zweigniederlassung mit Sitz
     außerhalb des Inlands, wenn sie das Geschäft im eigenen Namen abgeschlossen hat (lit b Satz 1); eine im Inland befindliche
     Zweigniederlassung ist nie ausländischer Abnehmer (Satz 2).
     @key p7/abs2 -/
 def auslaendisch (a : Abnehmer) : Bool :=
   match a.zweigniederlassung with
   | none => a.ohneWohnsitzSitzImInland
-  | some z => if z.sitzImInland then false else z.imEigenenNamen
+  | some z => if z.sitzImInland then false else (a.ohneWohnsitzSitzImInland || z.imEigenenNamen)
 
 /-- **Satz (lit b Satz 2):** Eine Zweigniederlassung im Inland ist nie ausländischer Abnehmer, auch nicht bei Abschluss im eigenen Namen. -/
 theorem inlaendische_zweigniederlassung_nie_auslaendisch (o : Bool) (n : Bool) :
@@ -139,7 +144,8 @@ theorem inlaendische_zweigniederlassung_nie_auslaendisch (o : Bool) (n : Bool) :
 theorem abnehmer_beispiele :
     auslaendisch ⟨true, none⟩ = true ∧ auslaendisch ⟨false, none⟩ = false ∧
     auslaendisch ⟨true, some ⟨false, true⟩⟩ = true ∧ auslaendisch ⟨false, some ⟨false, false⟩⟩ = false ∧
-    auslaendisch ⟨false, some ⟨true, true⟩⟩ = false := by decide
+    auslaendisch ⟨false, some ⟨true, true⟩⟩ = false ∧
+    auslaendisch ⟨true, some ⟨false, false⟩⟩ = true ∧ auslaendisch ⟨true, some ⟨true, false⟩⟩ = false := by decide
 
 /-! ## Ausfuhrlieferung (§ 7 Abs 1 und 3) -/
 

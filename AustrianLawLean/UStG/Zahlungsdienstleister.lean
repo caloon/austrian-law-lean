@@ -87,6 +87,11 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Tatsachen sind Pflichtfelder; fehlt eine Angabe, ist der Ort `none`. Beträge und Zahlen als natürliche Zahlen.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 50 Mutanten, 48 gültig, 48 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p18a/abs2: Begriffsbestimmungen (Zahlungsdienstleister, Zahlungsdienst, Zahlung, Zahler, Zahlungsempfänger, Mitgliedstaaten, Zahlungskonto, IBAN, BIC) verweisen auf das ZaDiG 2018 und Unionsrecht, die nicht modelliert sind; nur Z 6 (grenzüberschreitende Zahlung) ist modelliert.
@@ -177,7 +182,8 @@ theorem ausnahme_zaehlt_mit :
 
 /-! ## Fristen (Abs 8 und 9) -/
 
-/-- Abs 8 Z 2: Die Informationen sind spätestens bis zum Ende des Kalendermonats zu übermitteln, der auf das Kalendervierteljahr folgt. -/
+/-- Abs 8 Z 2: Die Informationen sind spätestens bis zum Ende des Kalendermonats zu übermitteln, der auf das Kalendervierteljahr folgt.
+    @key p18a/abs8/satz1, p18a/abs8/z2 -/
 def uebermittlungBis (jahr vierteljahr : Nat) : Option Datum :=
   match vierteljahr with
   | 1 => some ⟨jahr, 4, 30⟩
@@ -198,7 +204,7 @@ def aufbewahrungBis (jahrDerZahlung : Nat) : Datum := ⟨jahrDerZahlung + 3, 12,
     @key p18a/abs9/satz2 -/
 def speicherHoechstensBis (jahrDerUebermittlung : Nat) : Datum := ⟨jahrDerUebermittlung + 10, 12, 31⟩
 
-/-- Abs 8 Z 2: Fristende je Quartal; als Satz der Gesetzesnummer geprüft. @key p18a/abs8/satz1, p18a/abs8/z2 -/
+/-- Nicht-Leerheit: Fristende je Quartal, Berichtigungsfrist, Aufbewahrung und Speicherhöchstdauer. -/
 theorem uebermittlung_beispiele :
     uebermittlungBis 2026 1 = some ⟨2026, 4, 30⟩ ∧ uebermittlungBis 2026 2 = some ⟨2026, 7, 31⟩ ∧
     uebermittlungBis 2026 3 = some ⟨2026, 10, 31⟩ ∧ uebermittlungBis 2026 4 = some ⟨2027, 1, 31⟩ ∧

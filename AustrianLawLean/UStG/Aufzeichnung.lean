@@ -62,17 +62,23 @@ verzeichnet ist; ob Rechtsprechung die Bestimmung anders zitiert, ist nicht gepr
 Keine belegte Spannung. Offene Wortlautfragen:
 
 **Wortlautfragen:**
+* Abs 10 Satz 2 spricht von Unterlagen, die „nur“ WGG-Eigentumsübertragungen betreffen; für gemischte Unterlagen enthält der Text keine Rangregel.
 * Abs 10 und Abs 12 Satz 3 nennen Aufbewahrungsfristen (22, 12 bzw. 10 Jahre), Abs 10 aber keinen Fristbeginn. Das Modell übernimmt für Abs 10 nur die Dauer; den Beginn (§ 132 BAO) nennt § 18 nicht und er ist nicht modelliert.
 * Abs 4 Satz 3 Halbsatz 2 („die Verpflichtung entfällt nicht, insoweit der Unternehmer gemäß § 6 Abs. 1 Z 9 lit. a steuerfreie Umsätze tätigt“) lässt offen, wie „insoweit“ aufzuteilen ist, wenn nur ein Teil der Umsätze steuerfreie Grundstücksumsätze sind; das Modell behandelt das Vorliegen steuerfreier Grundstücksumsätze als Schalter für die ganze Pflicht (`z5z6Entfaellt`).
 
 ## Befunde
 
 * **Die Aufzeichnungen der Z 5 und 6 entfallen nur für Unternehmer, die ausschließlich Umsätze ohne Vorsteuerabzug haben, nicht bei steuerfreien Grundstücksumsätzen (`z5z6Entfaellt`, `grundstuecksumsaetze_halten_pflicht`).** Auch beim Durchschnittssatz nach § 14 Abs 1 Z 1 entfallen sie (Abs 9, `durchschnittssatz_befreit`).
-* **Aufbewahrung: 22 Jahre bei Grundstücksunterlagen, 12 Jahre bei Eigentumsübertragungen nach § 15c WGG (außer Geschäftsräume) (`aufbewahrung_beispiele`);** der WGG-Fall geht vor (`wgg_geht_vor`).
+* **Aufbewahrung: 22 Jahre bei Grundstücksunterlagen, 12 Jahre bei Eigentumsübertragungen nach § 15c WGG (außer Geschäftsräume) (`aufbewahrung_beispiele`, `aufbewahrung_grundstuecke_und_wgg`).** Ob für Unterlagen, die zugleich Grundstücke und eine WGG-Eigentumsübertragung betreffen, 12 oder 22 Jahre gelten, sagt der Text nicht („nur“ in Satz 2); die Unterlagenart ist Eingabe.
 * **Plattformen: Die Aufzeichnungen sind auf Verlangen vorzulegen, bei einem Gesamtwert über 1 000 000 Euro je Kalenderjahr ohne Aufforderung bis 31. Jänner des Folgejahres (`vorlage_ohne_aufforderung_grenze`).**
 * **Das Netto je Steuersatz bleibt getrennt (`summe_je_satz_trennt`):** Wer Entgelt und Steuer in einer Summe aufzeichnet, muss weiter nach Sätzen trennen.
 
 **Annahmen:** Tatsachen sind Pflichtfelder; die „wesentliche Abweichung“ (Abs 7 Satz 2) ist eine `Wertung` mit Voreinstellung `.offen`. Beträge in Cent.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 54 Mutanten, 52 gültig, 52 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine.
 
 ## Nicht modelliert
 
@@ -253,18 +259,30 @@ def aufbewahrungsjahre : Unterlagenart → Option Nat
   | .andere => none
 
 /-- **Satz:** Die Frist für WGG-Eigentumsübertragungen ist kürzer als die allgemeine Grundstücksfrist („hingegen“). -/
-theorem wgg_geht_vor : aufbewahrungsjahre .wggEigentumsuebertragung = some 12 ∧ aufbewahrungsjahre .grundstuecke = some 22 := by decide
+theorem aufbewahrung_grundstuecke_und_wgg : aufbewahrungsjahre .wggEigentumsuebertragung = some 12 ∧ aufbewahrungsjahre .grundstuecke = some 22 := by decide
 
 /-- Nicht-Leerheit: Sonstige Unterlagen ohne Aussage. -/
 theorem aufbewahrung_beispiele :
     aufbewahrungsjahre .andere = none ∧ aufbewahrungsjahre .grundstuecke = some 22 ∧ aufbewahrungsjahre .wggEigentumsuebertragung = some 12 := by decide
+
+/-- Abs 11 Satz 1: Unterstützt ein Unternehmer, der nicht selbst Steuerschuldner ist, die Lieferung von Gegenständen, deren Beförderung oder Versendung im Inland endet, an einen Abnehmer
+    nach Art. 3 Abs. 4 oder sonstige Leistungen im Inland an einen Nichtunternehmer durch die Nutzung einer elektronischen Schnittstelle, muss er Aufzeichnungen über diese Umsätze führen.
+    @key p18/abs11/satz1 -/
+def plattformAufzeichnungspflicht (unterstuetztUeberSchnittstelle selbstSteuerschuldner lieferungBefoerderungEndetImInland sonstigeLeistungImInlandAnNichtunternehmer : Bool) : Bool :=
+  unterstuetztUeberSchnittstelle && !selbstSteuerschuldner && (lieferungBefoerderungEndetImInland || sonstigeLeistungImInlandAnNichtunternehmer)
+
+/-- Nicht-Leerheit: Jede Voraussetzung ist nötig, eine der beiden Umsatzarten genügt. -/
+theorem plattform_pflicht_beispiele :
+    plattformAufzeichnungspflicht true false true false = true ∧ plattformAufzeichnungspflicht true false false true = true ∧
+    plattformAufzeichnungspflicht true false false false = false ∧ plattformAufzeichnungspflicht true true true true = false ∧
+    plattformAufzeichnungspflicht false false true true = false := by decide
 
 /-- Wertgrenze in Cent, ab der die Aufzeichnungen der Plattformunternehmer ohne Aufforderung zu übermitteln sind: 1 000 000 Euro je Kalenderjahr (Abs 12 Satz 2: „übersteigt“). -/
 def vorlageGrenzeCent : Nat := 100000000
 
 /-- Abs 12 Satz 2: Übersteigt der Gesamtwert der Umsätze, für die eine Aufzeichnungspflicht besteht, 1 000 000 Euro pro Kalenderjahr, sind die Aufzeichnungen auch
     ohne Aufforderung bis zum 31. Jänner des Folgejahres elektronisch zu übermitteln (Satz 1: sonst auf Verlangen).
-    @key p18/abs11/satz1, p18/abs12/satz1, p18/abs12/satz2 -/
+    @key p18/abs12/satz1, p18/abs12/satz2 -/
 def vorlageOhneAufforderung (gesamtwertCent : Nat) : Bool := decide (vorlageGrenzeCent < gesamtwertCent)
 
 /-- Abs 12 Satz 2: Der Tag, bis zu dem zu übermitteln ist (31. Jänner des Folgejahres). -/

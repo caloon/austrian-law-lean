@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Land- und forstwirtschaftliche Betriebe (§ 22 UStG 1994)
@@ -55,6 +56,12 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Tatsachen sind Pflichtfelder; Beträge in Cent.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 76 Mutanten, 74 gültig, 72 getötet, 2 überlebt, 2 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine.
+* Überlebende: `optionWirksam` mit Monat 13 oder Tag 32 statt 12/31: gleichwertig, denn für gültige Kalendertage ist `erklaerung ≤ ⟨j, 13, 31⟩` dasselbe wie `erklaerung ≤ ⟨j, 12, 31⟩`; die Erklärung ist als gültiges Datum vorausgesetzt.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p22/abs1/satz4: Anwendung des § 6 Abs 1 Z 8 bis 26, § 11 und § 12 Abs 10 bis 12: Verweise auf Vorschriften außerhalb des Moduls.
@@ -70,6 +77,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.UStG.LandForst
+
+open AustrianLawLean.Grundlagen
 
 /-! ## Pauschalierung und Grenze (Abs 1 und 2) -/
 
@@ -106,10 +115,14 @@ def pauschaleVorsteuer (bemessungCent : Nat) (anUnternehmerFuerUnternehmen ermae
 theorem pauschale_zahllast_null (b : Nat) (u e : Bool) : pauschaleSteuer b u e - pauschaleVorsteuer b u e = 0 := by
   simp [pauschaleVorsteuer]
 
-/-- Abs 2 Satz 1: Zusätzliche Steuer auf Getränke und alkoholische Flüssigkeiten außerhalb der genannten Ausnahmen, in Promille: 100 (10 %), soweit die Umsätze an einen
+/-- Abs 2 Satz 1: Zusätzliche Steuer für Unternehmer im Sinn des Abs 1 auf Lieferungen von Getränken und alkoholischen Flüssigkeiten, die weder in § 10 Abs 3 Z 11, § 28 Abs 51 Z 1, § 28 Abs 52 Z 1 lit a noch in den
+    Anlagen angeführt sind (`ausnahmeBefreitOderAufgefuehrt`: sie sind dort angeführt), in Promille (0: keine zusätzliche Steuer): 100 (10 %), soweit die Umsätze an einen
     Unternehmer für dessen Unternehmen erbracht werden dagegen 70 (7 %) (Lesart des Modells, siehe Spannungen).
     @key p22/abs2/satz1 -/
-def zusaetzlichPromille (anUnternehmerFuerUnternehmen : Bool) : Nat := if anUnternehmerFuerUnternehmen then 70 else 100
+def zusaetzlichPromille (unternehmerNachAbs1 lieferungGetraenkOderAlkoholischeFluessigkeit ausnahmeBefreitOderAufgefuehrt anUnternehmerFuerUnternehmen : Bool) : Nat :=
+  if unternehmerNachAbs1 && lieferungGetraenkOderAlkoholischeFluessigkeit && !ausnahmeBefreitOderAufgefuehrt then
+    (if anUnternehmerFuerUnternehmen then 70 else 100)
+  else 0
 
 /-- Abs 2 Satz 2: Für die zusätzliche Steuer gelten die allgemeinen Vorschriften mit der Einschränkung, dass ein weiterer Vorsteuerabzug entfällt. Der abziehbare Vorsteuerbetrag
     beträgt für Vorsteuern, die der zusätzlichen Steuer zuzurechnen sind, null.
@@ -122,7 +135,8 @@ theorem weitererVorsteuerabzug_null (x : Nat) : weitererVorsteuerabzug x true = 
 
 /-- **Satz:** Pauschale und zusätzliche Steuer ergeben in beiden Fällen 20 %. -/
 theorem zusaetzliche_steuer_summen :
-    pauschalPromille false false + zusaetzlichPromille false = 200 ∧ pauschalPromille true false + zusaetzlichPromille true = 200 := by decide
+    pauschalPromille false false + zusaetzlichPromille true true false false = 200 ∧ pauschalPromille true false + zusaetzlichPromille true true false true = 200 ∧
+    zusaetzlichPromille false true false false = 0 ∧ zusaetzlichPromille true false false false = 0 ∧ zusaetzlichPromille true true true false = 0 := by decide
 
 /-- Nicht-Leerheit: Beispiele für Steuer und Vorsteuer bei 1000 Euro. -/
 theorem pauschale_beispiele :
@@ -130,6 +144,17 @@ theorem pauschale_beispiele :
     pauschaleVorsteuer 100000 false false = 10000 ∧ weitererVorsteuerabzug 5000 true = 0 ∧ weitererVorsteuerabzug 5000 false = 5000 := by decide
 
 /-! ## Option und Widerruf (Abs 6) -/
+
+/-- Abs 6 Satz 1: Der Unternehmer kann bis zum Ablauf des Veranlagungszeitraumes (Kalenderjahr `veranlagungsjahr`) erklären, dass seine Umsätze vom Beginn dieses oder des vorangegangenen
+    Kalenderjahres an nach den allgemeinen Vorschriften besteuert werden. Wirksam ist die Erklärung, wenn sie in der Frist abgegeben wurde und das Wirkungsjahr dieses oder das Vorjahr ist.
+    @key p22/abs6/satz1 -/
+def optionWirksam (erklaerung : Datum) (veranlagungsjahr wirkungsjahr : Nat) : Bool :=
+  Datum.le erklaerung ⟨veranlagungsjahr, 12, 31⟩ && decide (wirkungsjahr = veranlagungsjahr ∨ wirkungsjahr + 1 = veranlagungsjahr)
+
+/-- Nicht-Leerheit: Grenzen der Frist und der Rückwirkung. -/
+theorem option_beispiele :
+    optionWirksam ⟨2026, 12, 31⟩ 2026 2026 = true ∧ optionWirksam ⟨2027, 1, 1⟩ 2026 2026 = false ∧
+    optionWirksam ⟨2026, 5, 1⟩ 2026 2025 = true ∧ optionWirksam ⟨2026, 5, 1⟩ 2026 2024 = false ∧ optionWirksam ⟨2026, 5, 1⟩ 2026 2027 = false := by decide
 
 /-- Abs 6 Satz 3: Die Erklärung bindet für mindestens fünf Kalenderjahre; der Widerruf mit Wirkung für das Jahr `j` ist erst ab dem fünften Jahr nach Beginn der Wirkung möglich.
     @key p22/abs6/satz3, p22/abs6/satz4 -/

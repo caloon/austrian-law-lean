@@ -32,7 +32,7 @@ Die Steuersätze liefert `UStG.Steuersatz`; der Vorsteuerabzug selbst steht in `
 Abgefragt am 15. Dezember 2026 über den Zwischenspeicher: OGH/Justiz „UStG 1994 §16“, 0 Treffer. Das heißt nur, dass unter dieser Norm im RIS (Justiz)
 nichts verzeichnet ist; ob Rechtsprechung die Bestimmung anders zitiert, ist nicht geprüft. VwGH und VfGH nicht abgefragt. Ein Rechtssatz zu Abs 2 steht
 im RIS unter der Norm „UStG 1994 §21“ und wurde dort gelesen:
-* OGH **RS0064902** (`ECLI:AT:OGH0002:1979:RS0064902`, 5Ob312/79; 5Ob343/87; 6Ob37/01m; 2001-04-26): »Auch durch die Pflicht des Bestellers, die vom Unternehmer in der Rechnung ausgewiesenen Umsatzsteuerbeträge zu tragen, bleibt der Unternehmer Steuerschuldner und wird die Umsatzsteuer im Konkurs des Bestellers zu keiner bevorrechteten Forderung. Für eine analoge Anwendung des § 16 Abs 2 UStG ist kein Raum.« **Anwendung** (nicht im Rechtssatz): Das Modell lässt das Unterbleiben der Vorsteuerberichtigung nur zu, wenn ein dritter Unternehmer den Steuerbetrag an das Finanzamt entrichtet (`unterbleibtBerichtigung`); der Rechtssatz stützt diese enge Lesart, den Konkursfall selbst modelliert es nicht.
+* OGH **RS0064902** (`ECLI:AT:OGH0002:1979:RS0064902`, 5Ob312/79; 5Ob343/87; 6Ob37/01m; 2001-04-26): »Auch durch die Pflicht des Bestellers, die vom Unternehmer in der Rechnung ausgewiesenen Umsatzsteuerbeträge zu tragen, bleibt der Unternehmer Steuerschuldner und wird die Umsatzsteuer im Konkurs des Bestellers zu keiner bevorrechteten Forderung. Für eine analoge Anwendung des § 16 Abs 2 UStG ist kein Raum.« **Anwendung** (nicht im Rechtssatz): Das Modell lässt das Unterbleiben der Vorsteuerberichtigung nur zu, wenn ein dritter Unternehmer den auf die Minderung entfallenden Steuerbetrag an das Finanzamt entrichtet (`berichtigungKannUnterbleiben`); der Rechtssatz stützt diese enge Lesart, den Konkursfall selbst modelliert es nicht.
 
 ## Spannungen
 
@@ -43,7 +43,7 @@ Keine belegte Spannung. Offene Wortlautfrage:
 
 ## Befunde
 
-* **Leistender und Empfänger berichtigen gespiegelt (`spiegelbild`):** Sinkt das Entgelt, sinkt die geschuldete Steuer des Leistenden um denselben Betrag wie der Vorsteuerabzug des Empfängers.
+* **Leistender und Empfänger berichtigen gespiegelt (`berichtigung_vorzeichen`):** Sinkt das Entgelt, sinkt die geschuldete Steuer des Leistenden um denselben Betrag wie der Vorsteuerabzug des Empfängers.
 * **Der Zeitpunkt der Änderung entscheidet, nicht der der Leistung (`berichtigungsjahr_unabhaengig_von_leistung`).**
 * **Uneinbringlichkeit und nachträgliche Vereinnahmung heben einander auf (`uneinbringlich_dann_vereinnahmt_ausgleich`).**
 * **Wird ein vorausgezahltes Entgelt nicht verbraucht (Leistung nicht ausgeführt) oder die Leistung rückgängig gemacht, entfällt die Steuer auf das ganze Entgelt (`rueckgaengig_entfaellt_ganz`).**
@@ -51,6 +51,12 @@ Keine belegte Spannung. Offene Wortlautfrage:
 * **Gemeinsame Entgeltänderung: Ein Beleg ist nur nötig, wenn mehr als eine Besteuerungsart betroffen ist (`beleg_beispiele`).**
 
 **Annahmen:** Beträge in Cent, die Steuer rundet auf volle Cent ab (wie `Steuersatz.steuer`). Eine Änderung rechnet das Modell als Unterschied der Steuer auf das neue und das alte Entgelt (positiv: höhere Steuer bzw. höherer Vorsteuerabzug). Wie der Unternehmer die Berichtigung in der Voranmeldung darstellt, ist nicht modelliert.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 20 Mutanten, 19 gültig, 19 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `berichtigungsjahr_unabhaengig_von_leistung` (Unerheblichkeitssatz: der Leistungstag kommt in der Definition nicht vor).
+* Definitionen ohne gültigen Mutanten: `berichtigungsjahr` (das Werkzeug erzeugt keinen gültigen Mutanten).
 
 ## Nicht modelliert
 
@@ -76,14 +82,19 @@ def berichtigungLeistender (s : Satz) (alt neu : Nat) : Int := steueraenderung s
     @key p16/abs1/z2/satz1 -/
 def berichtigungEmpfaenger (s : Satz) (alt neu : Nat) : Int := steueraenderung s alt neu
 
-/-- **Satz (Spiegelbild):** Leistender und Empfänger berichtigen um denselben Betrag; sinkt das Entgelt, sinken beide. -/
-theorem spiegelbild (s : Satz) (alt neu : Nat) :
-    berichtigungLeistender s alt neu = berichtigungEmpfaenger s alt neu ∧ (neu ≤ alt → berichtigungLeistender s alt neu ≤ 0) := by
-  refine ⟨rfl, fun h => ?_⟩
-  unfold berichtigungLeistender steueraenderung steuer
-  have : neu * s.promille / 1000 ≤ alt * s.promille / 1000 :=
-    Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
-  omega
+/-- **Satz (Vorzeichen):** Sinkt das Entgelt, sinken Steuerschuld des Leistenden und abziehbare Vorsteuer des Empfängers (Änderung höchstens null); steigt es, steigen beide (mindestens null).
+    Beide Berichtigungen sind nach dem Wortlaut („entsprechend“) dieselbe Rechnung. -/
+theorem berichtigung_vorzeichen (s : Satz) (alt neu : Nat) :
+    (neu ≤ alt → berichtigungLeistender s alt neu ≤ 0 ∧ berichtigungEmpfaenger s alt neu ≤ 0) ∧
+    (alt ≤ neu → 0 ≤ berichtigungLeistender s alt neu ∧ 0 ≤ berichtigungEmpfaenger s alt neu) := by
+  unfold berichtigungLeistender berichtigungEmpfaenger steueraenderung steuer
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have : neu * s.promille / 1000 ≤ alt * s.promille / 1000 :=
+      Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
+    omega
+  · have : alt * s.promille / 1000 ≤ neu * s.promille / 1000 :=
+      Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
+    omega
 
 /-- § 16 Abs 1 Z 2 Satz 2: Die Berichtigungen sind für den Veranlagungszeitraum vorzunehmen, in dem die Änderung des Entgeltes eingetreten ist
     (Kalenderjahr des Änderungstages; der Tag der Leistung bleibt außer Betracht).
@@ -93,10 +104,12 @@ def berichtigungsjahr (_leistung aenderung : Datum) : Nat := aenderung.jahr
 /-- **Satz:** Der Zeitpunkt der Leistung ändert das Berichtigungsjahr nicht. -/
 theorem berichtigungsjahr_unabhaengig_von_leistung (l l' a : Datum) : berichtigungsjahr l a = berichtigungsjahr l' a := rfl
 
-/-- § 16 Abs 2 Satz 1: Die Berichtigung des Vorsteuerabzuges kann unterbleiben, wenn ein dritter Unternehmer den auf die Minderung des Entgeltes
-    entfallenden Steuerbetrag an das Finanzamt entrichtet; dieser ist dann Schuldner der Steuer.
+/-- § 16 Abs 2 Satz 1: Die Berichtigung des Vorsteuerabzuges kann unterbleiben, wenn ein dritter **Unternehmer** den auf die Minderung des Entgeltes
+    entfallenden Steuerbetrag an das Finanzamt entrichtet; dieser ist dann Schuldner der Steuer. Beide Voraussetzungen müssen vorliegen; ob das Finanzamt die Berichtigung
+    tatsächlich unterlässt, regelt der Text nicht (`kann`).
     @key p16/abs2/satz1 -/
-def unterbleibtBerichtigung (dritterUnternehmerEntrichtet : Bool) : Bool := dritterUnternehmerEntrichtet
+def berichtigungKannUnterbleiben (dritterIstUnternehmer entrichtetAufMinderungEntfallendenBetrag : Bool) : Bool :=
+  dritterIstUnternehmer && entrichtetAufMinderungEntfallendenBetrag
 
 /-- Anlass einer Berichtigung (Abs 1 und Abs 3). -/
 inductive Anlass where
@@ -163,7 +176,7 @@ theorem berichtigung_beispiele :
     berichtigungLeistender .normal 100000 80000 = -4000 ∧ berichtigungEmpfaenger .normal 100000 80000 = -4000 ∧
     berichtigung .normal 100000 (.aenderung 120000) = 4000 ∧ berichtigung .normal 100000 (.uneinbringlich 12000) = -2400 ∧
     berichtigung .normal 100000 (.nachtraeglichVereinnahmt 12000) = 2400 ∧ berichtigung .normal 100000 .rueckgaengig = -20000 ∧
-    berichtigungsjahr ⟨2025, 3, 1⟩ ⟨2026, 1, 15⟩ = 2026 ∧ unterbleibtBerichtigung true = true ∧ unterbleibtBerichtigung false = false ∧
+    berichtigungsjahr ⟨2025, 3, 1⟩ ⟨2026, 1, 15⟩ = 2026 ∧ berichtigungKannUnterbleiben true true = true ∧ berichtigungKannUnterbleiben true false = false ∧ berichtigungKannUnterbleiben false true = false ∧
     vorsteuerNachEinfuhrumsatzsteuerAenderung 5000 2000 = 3000 ∧ vorsteuerNachEinfuhrumsatzsteuerAenderung 2000 5000 = 0 := by decide
 
 /-- Nicht-Leerheit für den Beleg: nur bei gemeinsamer Änderung und mindestens zwei Besteuerungsarten. -/

@@ -55,6 +55,12 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 **Annahmen:** Tatsachen sind Pflichtfelder; Beträge in Cent.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 36 Mutanten, 31 gültig, 31 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine.
+* Definitionen ohne gültigen Mutanten: `ort` (generische Eingabe `Ort`, kein gültiger Mutant erzeugbar).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p23/abs4: Begriff der Reisevorleistungen (Lieferungen und sonstige Leistungen Dritter, die den Kunden unmittelbar zugutekommen): Begriffsbestimmung, die Zuordnung ist Eingabe.
