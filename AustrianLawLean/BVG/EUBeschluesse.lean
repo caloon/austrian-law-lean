@@ -60,7 +60,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23i, 23
 * **Ermächtigung (`ermaechtigt`, `ermaechtigung_alle_drei`, `zustimmungGesperrt`, `beschlussMitQuorum`):** Drei Voraussetzungen zugleich: Vorschlag der Bundesregierung, Beschluss des Nationalrates, Zustimmung des Bundesrates; beide Beschlüsse mit Quorum und Zweidrittelmehrheit (Wiederverwendung von `Verfassungsgesetz.beschlossen` und `Bundesrat.zustimmungErteilt`).
 * **Ablehnung (`ablehnung`, `ablehnung_faelle`):** nur für die beiden Übergänge, nur bei unionsrechtlicher Möglichkeit und innerhalb der Frist.
 * **Eigenmittel (`neueEigenmittelGenehmigt`, `andereEigenmittelGenehmigt`, `zustimmungsbeschlussGenehmigt`, `eigenmittel_faelle`, `quorum_ueberall_gleich`):** Neue Kategorien brauchen Nationalrat und Bundesrat, andere nur den Nationalrat.
-* **Außen- und Sicherheitspolitik (`stimmrecht`, `vorbehaltErforderlich`, `einvernehmenGewahrt`, `vorbehaltGewahrt`, `vorbehalt_faelle`, `vorbehalt_und_einvernehmen_faelle`):** Einvernehmen von Bundeskanzler und Außenminister als Eingabe; Vorbehalt nur bei Entsendungspflicht, sonst greift Abs 4 nicht.
+* **Außen- und Sicherheitspolitik (`stimmrecht`, `vorbehaltErforderlich`, `einvernehmenGewahrt`, `vorbehaltGewahrt`, `vorbehalt_und_einvernehmen_faelle`):** Einvernehmen von Bundeskanzler und Außenminister als Eingabe; Vorbehalt nur bei Entsendungspflicht, sonst greift Abs 4 nicht.
 * **Zuständigkeit (`zustaendigesOrgan`, `zustaendigkeit_faelle`, `zustaendigBundesrat`, `bundesrat_zustaendigkeit`):** Hauptausschuss als Regel, Übertragung und Widerruf.
 
 **Annahmen:** (1) Die Ergebnisse `Option Bool` sind `none`, wenn die Norm den Fall nicht erfasst; das ist kein „nein“. (2) Das Ergebnis eines Beschlusses wird als Zahlen (anwesend, ja, nein) oder als Bool eingegeben, die Mitgliederzahl des Bundesrates ist Parameter. (3) Zu Art 23k Abs 2 siehe Spannungen.
@@ -233,6 +233,8 @@ def vorbehaltGewahrt (bewirktEntsendungspflicht mitVorbehalt : Bool) : Option Bo
 
 /-- Grenzen: Das Einvernehmen zählt nur bei Missionen und Verteidigungspolitik; der Vorbehalt nur bei Entsendungspflicht. -/
 theorem vorbehalt_und_einvernehmen_faelle :
+    stimmrecht .mission = some .einvernehmenKanzlerUndAussenminister ∧ stimmrecht .verteidigungspolitik = some .einvernehmenKanzlerUndAussenminister ∧
+    stimmrecht .sonstiger = none ∧
     einvernehmenGewahrt .mission true = some true ∧ einvernehmenGewahrt .mission false = some false ∧
     einvernehmenGewahrt .verteidigungspolitik false = some false ∧ einvernehmenGewahrt .sonstiger true = none ∧
     vorbehaltGewahrt true true = some true ∧ vorbehaltGewahrt true false = some false ∧
