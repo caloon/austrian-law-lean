@@ -84,8 +84,8 @@ Keine belegte Spannung mit dem heutigen Wortlaut: RS0034840 stammt von 1956 und 
 * Ob die Präklusion nach Abs 1 auch einen bekannten Beteiligten trifft, der nicht persönlich verständigt wurde, weil die Kundmachung nach § 41 Abs 1 Satz 2 erfolgte, sagt Abs 1 nicht ausdrücklich; Abs 2 begrenzt die Rechtsfolge für nicht wirksam kundgemachte Verhandlungen auf Verständigte, RS0034840 (1956) verneint sie ohne Verständigung. Das Modell folgt für bekannte Beteiligte dem Rechtssatz.
 * Ob der Zeitpunkt der „rechtskräftigen Entscheidung“ in Abs 3 noch eine Einwendung am selben Tag erlaubt, sagt der Text nicht; das Modell lässt den Tag selbst zu (`nachtrag_zwei_wochen`).
 * Ob bei einem Vorrang der Verwaltungsvorschriften über die Form der Kundmachung („besondere Form“) die eigene Wirksamkeitsprüfung des Abs 1 Satz 2 entfällt, ist nicht geklärt; das Modell prüft nur die vorgeschriebene Form.
-
 * Ob § 33 Abs 2 AVG (freie Tage am Fristende) auf die nach Wochen bestimmte Frist des § 42 Abs 3 anwendbar ist, sagt der Text nicht; das Modell rechnet sie wie jede nach Wochen bestimmte Frist mit der Verschiebung (`fristEndeWochen`), ebenso wie die übrigen Wochenfristen des AVG in diesen Modulen (§ 39 Abs 5, § 44e Abs 3, § 44f Abs 1 Satz 3, § 44g).
+
 **Annahmen:**
 * Zeiten sind ganze Tage (`AVG.Fristen`); der Aufrufer nennt den Kalender der freien Tage. Ob eine Kundmachung „geeignet“ ist, ist eine Wertung mit der Voreinstellung offen (Abs 1a); Unbekanntheit und Verständigung sind Tatsachen.
 * Das Ergebnis `ja` bei `parteistellungBleibt` heißt: Die Parteistellung besteht fort; `nein`: sie ist nach § 42 verloren.

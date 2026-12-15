@@ -172,7 +172,7 @@ def auflageOk (beiBehoerde beiGemeinde : Bool) : Bool := beiBehoerde && beiGemei
     @key p44b/abs3/satz1 -/
 def teilschlussZulaessig (grossverfahren : Bool) : Wertung := if grossverfahren then ja else offen
 
-/-- § 44b Abs 3 Satz 2, Abs 5: Im Großverfahren ist § 39 Abs 5 nicht anzuwenden. Das Ergebnis von
+/-- § 44b Abs 3 Satz 2 (§ 39 Abs 5): Im Großverfahren ist § 39 Abs 5 nicht anzuwenden. Das Ergebnis von
     `AVG.ZweckGangErmittlungsverfahrens.schlussGilt` (Verfahren gilt als geschlossen oder nicht geschlossen) gibt es dann nicht: Das
     Modell liefert `offen` (ob das Verfahren geschlossen ist, bestimmt dann § 39 Abs 3 allein). Außerhalb des Großverfahrens gilt
     `schlussGilt` unverändert.

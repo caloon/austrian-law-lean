@@ -113,11 +113,14 @@ structure Zeugenverbot where
   entbunden : Bool
 
 /-- § 48: Nicht vernommen werden dürfen die Personen der Z 1 bis 3 (`ja`: Vernehmung verboten).
-    Die Rolle ändert nichts: Nach § 51 ist § 48 auch auf die Vernehmung von Beteiligten anzuwenden.
+    Nach § 51 ist § 48 auch auf die Vernehmung von Beteiligten anzuwenden. Für nichtamtliche Sachverständige erklärt § 52 Abs 3 Satz 3 nur die §§ 49 und 50 für anwendbar; zu § 48 sagt der Text dort nichts: `offen`.
     @key p48/t1/satz1, p48/z1, p48/z2, p48/z3 -/
 def Zeugenverbot.verboten (z : Zeugenverbot) : Wertung :=
-  oder (oder z.unfaehigZurMitteilung z.unfaehigZurWahrnehmung)
-    (oder (ofBool z.geistlicherUeberAnvertrautes) (ofBool (z.organMitGeheimhaltung && !z.entbunden)))
+  match z.rolle with
+  | .nichtamtlicherSachverstaendiger => offen
+  | _ =>
+    oder (oder z.unfaehigZurMitteilung z.unfaehigZurWahrnehmung)
+      (oder (ofBool z.geistlicherUeberAnvertrautes) (ofBool (z.organMitGeheimhaltung && !z.entbunden)))
 
 /-! ### § 49: Verweigerung der Aussage -/
 
@@ -336,8 +339,10 @@ theorem vermoegensnachteil_wertung_des_aufrufers :
     { musterWeigerung with nachteil := { musterWeigerung.nachteil with vermoegensnachteil := .nein } }.recht = nein ∧
     { musterWeigerung with nachteil := { musterWeigerung.nachteil with vermoegensnachteil := .offen } }.recht = offen := by decide
 
-/-- § 51 Satz 1: Das Zeugenverbot gilt für Beteiligte wie für Zeugen. -/
-theorem zeugenverbot_gilt_fuer_beteiligte (z : Zeugenverbot) (r : Rolle) : { z with rolle := r }.verboten = z.verboten := rfl
+/-- § 51 Satz 1: Das Zeugenverbot gilt für Beteiligte wie für Zeugen; für nichtamtliche Sachverständige gibt § 48 kein Ergebnis. -/
+theorem zeugenverbot_gilt_fuer_beteiligte (z : Zeugenverbot) :
+    { z with rolle := Rolle.beteiligter }.verboten = { z with rolle := Rolle.zeuge }.verboten ∧
+    { z with rolle := Rolle.nichtamtlicherSachverstaendiger }.verboten = offen := ⟨rfl, rfl⟩
 
 /-- Z 2 und Z 3 und Abs 2: Verschwiegenheitspflicht (nicht entbunden), Geheimnis, Wahlgeheimnis und anvertraute Mitteilung sind
     je für sich ein Grund. -/
