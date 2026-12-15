@@ -8,7 +8,7 @@ Dieser Baustein enthält keine Rechtsnorm und keinen Gesetzestext; er fasst die 
 verwenden: „wenn die Einkommensteuer veranlagt wird, erstmalig bei der Veranlagung für das Kalenderjahr …“, „wenn die
 Einkommensteuer (Lohnsteuer) durch Abzug eingehoben oder durch Jahresausgleich festgesetzt wird, für Lohnzahlungszeiträume,
 die nach dem … enden“ und „beim Steuerabzug in sonstigen Fällen für Zeiträume nach dem …“. Die Module `Uebergang1989` bis
-`Uebergang2009` (alle unter `EStG/`) verwenden ihn; die Wortlaute stehen dort. Er ist nicht der Baustein für den Anwendungsbeginn des Gesetzes selbst (§ 125 EStG 1988, Paket 7 dieser Reihe, noch nicht auf main); der Name ist bewusst anders gewählt.
+`Uebergang2009` (alle unter `EStG/`) verwenden ihn; die Wortlaute stehen dort. Er ist nicht der Baustein für den Anwendungsbeginn des Gesetzes selbst (§ 125 EStG 1988): Dafür steht `EStG.Anwendungsbeginn` (Anordnung mit `hierNichtGeregelt`, Vorbehalt § 123). Beide Rechnungen sind für die Stichtage von 1989 gleichgesetzt (`Uebergang1989.z1_gleich_paragraph125`); der Name ist bewusst anders gewählt.
 
 ## Rechtsprechung
 
@@ -29,6 +29,10 @@ Nicht abgefragt (kein Gesetzestext).
   in ein Jahr ab dem ersten Jahr genau dann, wenn er nach dem 31. Dezember des Vorjahres endet.
 
 **Annahmen:** Die Tage sind Eingaben; Zeiträume haben Beginn und Ende, der Beginn liegt nicht nach dem Ende (nicht geprüft).
+
+## Mutationstest
+
+Ein Überlebender (`dreiteilung`, Zeile `| .veranlagt j => veranlagung erstesJahr j` zu `abJahr erstesJahr j`): gleichwertige Mutation, denn `veranlagung` ist per Definition `abJahr`. Alle anderen Mutanten sind getötet.
 
 ## Nicht modelliert
 

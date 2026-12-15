@@ -1,11 +1,12 @@
 import AustrianLawLean.EStG.NovellenAnwendung
+import AustrianLawLean.EStG.Anwendungsbeginn
 
 /-!
 # Übergangsbestimmungen aus BGBl. Nr. 660/1989 (Art. 2): erstmalige Anwendung der Novelle 1989
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Einkommensteuergesetz 1988 (EStG 1988, Gesetzesnummer `10004570`): Art. 2 (`NOR12160604`). Das RIS führt unter dem EStG 1988 mehrere Artikel mit der Nummer „Art. 2“ (Novellen von 1989, 1990, 1991 und 1994); dieses Dokument ist der Art. 2 des Bundesgesetzes BGBl. Nr. 660/1989 (Kundmachung im RIS-Dokument; die Zuordnung zur Novelle stammt aus den Metadaten). Sein Schlüssel trägt deshalb die Dokumentnummer (`art2@NOR12160604/…`).
 
-Der Artikel regelt nur, **wann** die Änderungen des Artikels I anzuwenden sind (Z 1 und Z 2 die Grundregel und die Abweichung für einzelne Ziffern, Z 2a bis Z 5 weitere Abweichungen, Z 6 Verluste). Was Artikel I inhaltlich geändert hat, steht in den Modulen zu den geänderten Paragraphen (etwa `EStG.Tarif`, `EStG.Lohnsteuer`), nicht hier. Den Rechenbaustein für die drei Anknüpfungen (Veranlagung, Lohnzahlungszeitraum, sonstiger Steuerabzug) liefert `EStG.NovellenAnwendung`. Der Anwendungsbeginn des Gesetzes selbst (§ 125 EStG 1988) hat dieselbe Dreiteilung mit denselben Stichtagen; er steht im Modul zu den Schlussbestimmungen §§ 124a bis 134 (Paket 7 dieser Reihe, noch nicht auf main) und wird hier nicht gedoppelt.
+Der Artikel regelt nur, **wann** die Änderungen des Artikels I anzuwenden sind (Z 1 und Z 2 die Grundregel und die Abweichung für einzelne Ziffern, Z 2a bis Z 5 weitere Abweichungen, Z 6 Verluste). Was Artikel I inhaltlich geändert hat, steht in den Modulen zu den geänderten Paragraphen (etwa `EStG.Tarif`, `EStG.Lohnsteuer`), nicht hier. Den Rechenbaustein für die drei Anknüpfungen (Veranlagung, Lohnzahlungszeitraum, sonstiger Steuerabzug) liefert `EStG.NovellenAnwendung`. Der Anwendungsbeginn des Gesetzes selbst (§ 125 EStG 1988) hat dieselbe Dreiteilung mit denselben Stichtagen; er steht in `EStG.Anwendungsbeginn` und wird hier nicht gedoppelt, sondern mit `z1_gleich_paragraph125` gleichgesetzt.
 
 Zitate:
 * **Art. 2 EStG (BGBl. Nr. 660/1989):**
@@ -140,6 +141,34 @@ theorem z1_grenzen :
     z1_anwendung (.sonstigerAbzug ⟨⟨1989, 1, 1⟩, ⟨1989, 12, 31⟩⟩) = .greift ∧
     z1_anwendung (.sonstigerAbzug ⟨⟨1988, 7, 1⟩, ⟨1989, 6, 30⟩⟩) = .offen := by
   decide
+
+/-- **Satz (Gleichlauf mit § 125):** Z 1 stimmt mit dem Anwendungsbeginn des Gesetzes nach § 125 (`EStG.Anwendungsbeginn`) überein: Veranlagung
+    ab 1989, Lohnzahlungszeitraum, der nach dem 31. Dezember 1988 endet, sonstiger Steuerabzug für Zeiträume nach diesem Tag (bei § 125 ohne
+    den Vorbehalt des § 123, also mit der Annahme, dass § 123 nichts anderes ergibt). „Greift“ entspricht „angeordnet“, „greift nicht“ dem „hier nicht geregelt“. -/
+theorem z1_gleich_paragraph125 (j : Nat) (z : Zeitraum) (zs : Zeitraum)
+    (h : Datum.lt ⟨1988, 12, 31⟩ zs.beginn = true) :
+    (z1_anwendung (.veranlagt j) = .greift ↔ AustrianLawLean.EStG.Anwendungsbeginn.veranlagungAnzuwenden j = .angeordnet) ∧
+    (z1_anwendung (.veranlagt j) = .greiftNicht ↔ AustrianLawLean.EStG.Anwendungsbeginn.veranlagungAnzuwenden j = .hierNichtGeregelt) ∧
+    (z1_anwendung (.lohnsteuer z) = .greift ↔ AustrianLawLean.EStG.Anwendungsbeginn.lohnsteuerAnzuwenden z.ende = .angeordnet) ∧
+    (z1_anwendung (.lohnsteuer z) = .greiftNicht ↔ AustrianLawLean.EStG.Anwendungsbeginn.lohnsteuerAnzuwenden z.ende = .hierNichtGeregelt) ∧
+    z1_anwendung (.sonstigerAbzug zs) = .greift ∧
+    AustrianLawLean.EStG.Anwendungsbeginn.sonstigerAbzugAnzuwenden zs.beginn .nein = some .ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp only [z1_anwendung, dreiteilung, veranlagung, abJahr, AustrianLawLean.EStG.Anwendungsbeginn.veranlagungAnzuwenden,
+      AustrianLawLean.EStG.Anwendungsbeginn.veranlagungBeginn]
+    split <;> simp_all
+  · simp only [z1_anwendung, dreiteilung, veranlagung, abJahr, AustrianLawLean.EStG.Anwendungsbeginn.veranlagungAnzuwenden,
+      AustrianLawLean.EStG.Anwendungsbeginn.veranlagungBeginn]
+    split <;> simp_all
+  · simp only [z1_anwendung, dreiteilung, vorjahresende, endetNach, nachTag, AustrianLawLean.EStG.Anwendungsbeginn.lohnsteuerAnzuwenden,
+      AustrianLawLean.EStG.Anwendungsbeginn.lohnBeginn]
+    split <;> simp_all
+  · simp only [z1_anwendung, dreiteilung, vorjahresende, endetNach, nachTag, AustrianLawLean.EStG.Anwendungsbeginn.lohnsteuerAnzuwenden,
+      AustrianLawLean.EStG.Anwendungsbeginn.lohnBeginn]
+    split <;> simp_all
+  · simp [z1_anwendung, dreiteilung, zeitraumNach, vorjahresende, h]
+  · simp [AustrianLawLean.EStG.Anwendungsbeginn.sonstigerAbzugAnzuwenden, AustrianLawLean.EStG.Anwendungsbeginn.vorbehaltParagraph123, h]
+    decide
 
 /-- **Satz (Z 2 später als Z 1, beidseitig):** Für 1989 greift Z 1, Z 2 noch nicht; für 1990 greifen beide. Ein Lohnzahlungszeitraum,
     der am 31. Dezember 1989 endet, fällt für die Ziffern der Z 2 noch nicht darunter, einer bis 1. Jänner 1990 schon. -/

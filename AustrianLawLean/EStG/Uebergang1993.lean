@@ -27,6 +27,7 @@ Zitate:
   * Art 1 Z 16 Schlussteil Satz 2: „13% 2. Kalendervierteljahr 1993 .............................“
   * Art 1 Z 16 Schlussteil Satz 3: „16% 3. Kalendervierteljahr 1993 .............................“
   * Art 1 Z 16 Schlussteil Satz 4: „19% 4. Kalendervierteljahr 1993 .............................“
+  * Art 1 Z 16 Schlussteil Satz 5: „22%“
   * Art 1 Z 17 Satz 1: „Für Forderungswertpapiere, die dem Steuerpflichtigen bereits vor dem 31. Dezember 1993 zuzurechnen sind, kann ein Auftrag im Sinne der Z 12 bis zum 31. Dezember 1993 erteilt werden.“
   * Art 1 Z 17 Satz 2: „Für Anteilscheine an einem Kapitalanlagefonds ist an Stelle des 31. Dezember 1993 jeweils der 31. März 1994 maßgeblich.“
 
@@ -157,7 +158,8 @@ def kapitalertragRegel (art : Kapitalertrag) (z : Zeitraum) : Regelwerk :=
     @key art1@NOR12160679/z16/s1/satz5
     Abweichend von § 95 beträgt der Steuersatz für Kapitalerträge nach § 93 Abs. 3, die bis 31. Dezember 1993 fällig werden, bei
     Fälligkeit im 1. Kalendervierteljahr 1993 13 %, im 2. 16 %, im 3. 19 %, im 4. 22 % (ganze Prozent). Für Fälligkeiten außerhalb
-    des Jahres 1993 sagt der Schlussteil nichts (`none`). -/
+    des Jahres 1993 sagt der Schlussteil nichts (`none`). **Annahme:** Der Prozentsatz folgt im Text auf die Quartalsangabe mit den Auslassungspunkten
+    (vier Quartalsangaben, vier Sätze: 13, 16, 19, 22 %); das RIS gibt die Tabelle nur als Satzfolge wieder. -/
 def steuersatz_abs3_1993 (faellig : Datum) : Option Nat :=
   if Datum.le ⟨1993, 1, 1⟩ faellig && Datum.le faellig ⟨1993, 12, 31⟩ then
     (if faellig.monat ≤ 3 then some 13

@@ -21,14 +21,18 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Abs. 1 nennt Art. 27 als „Änderung des Einkommensteuergesetzes 1988“ mit Inkrafttreten am 1. Jänner 2010. Ab wann die geänderten Bestimmungen des EStG 1988 anzuwenden sind (etwa für Veranlagungszeiträume), sagt Abs. 1 nicht; dafür müsste Art. 27 selbst (er steht nicht in diesem Dokument) oder eine eigene Übergangsbestimmung gelesen werden. Das Modell sagt dazu nichts.
-* Abs. 2 spricht von „Strafbestimmungen“ aller geänderten Gesetze. Ob Art. 27 (EStG 1988) selbst Strafbestimmungen ändert, wurde nicht geprüft; die Urteilsregel steht deshalb nur als Verweis auf das StGB-Modul.
+* Abs. 2 spricht von „Strafbestimmungen“ aller geänderten Gesetze. Ob Art. 27 (EStG 1988) selbst Strafbestimmungen ändert, wurde nicht geprüft; `urteilsregel_art27` nimmt es als Eingabe (`art27AendertStrafbestimmung`) und gibt ohne diese Voraussetzung `none`.
 
 ## Befunde
 
 * **Inkrafttreten (Abs. 1; `inkraftEStG`, `inkraftEStG_grenzen`):** Art. 27 (Änderung des Einkommensteuergesetzes 1988) ist in der Aufzählung des Abs. 1 genannt und tritt am 1. Jänner 2010 in Kraft; der davor liegende Art. 26 und der folgende Art. 32 sind nicht genannt (`none`, nicht „anderer Tag“).
-* **Urteilsregel (Abs. 2; `urteilsregel_art27`):** Der Stichtag der Urteilsregel ist das Inkrafttreten nach Abs. 1; ein Urteil erster Instanz vom 31. Dezember 2009 schließt die geänderten Strafbestimmungen aus, eines vom 1. Jänner 2010 nicht.
+* **Urteilsregel (Abs. 2; `urteilsregel_art27`):** Sie greift nur, wenn Art. 27 die Strafbestimmung ändert (Eingabe, nicht geprüft). Der Stichtag der Urteilsregel ist das Inkrafttreten nach Abs. 1; ein Urteil erster Instanz vom 31. Dezember 2009 schließt die geänderten Strafbestimmungen aus, eines vom 1. Jänner 2010 nicht.
 
 **Annahmen:** Die Tage sind Eingaben und werden nicht auf gültige Kalendertage geprüft.
+
+## Mutationstest
+
+Der Lauf von `tools/mutiere.py` fand für `inkraftEStG` keinen gültigen Mutanten; von Hand geprüft (Nummer des Artikels 26 oder 28, `none`): alle getötet (`inkraftEStG_grenzen`).
 
 ## Nicht modelliert
 
@@ -51,16 +55,16 @@ def artikelEStG : Nat := 27
     Art. 27 tritt mit 1. Jänner 2010 in Kraft (Aufzählung in Abs. 1, nach `StGB.Uebergang2009Nr135.inkraftDatum`). -/
 def inkraftEStG : Option Datum := inkraftDatum artikelEStG
 
-/-- Art. 79 Abs. 2 (BGBl. I Nr. 135/2009), mit dem Inkrafttreten von Art. 27 als Stichtag:
+/-- Art. 79 Abs. 2 (BGBl. I Nr. 135/2009), mit dem Inkrafttreten von Art. 27 (1. Jänner 2010) als Stichtag:
     @key art79/abs2/satz1
     @key art79/abs2/satz2
-    Urteil erster Instanz vor dem Inkrafttreten: die geänderten Strafbestimmungen sind nicht anzuwenden; nach Aufhebung aus einem der
-    fünf Gründe ist nach §§ 1 und 61 StGB vorzugehen (nach `StGB.Uebergang2009Nr135.urteilsregel`). Fehlt das Inkrafttreten (nicht
-    aufgezählter Artikel), ist das Ergebnis offen (`none`). -/
-def urteilsregel_art27 (urteil : Option Datum) (schicksal : Option Schicksal) : Option Vorgehen :=
-  match inkraftEStG with
-  | some d => urteilsregel d urteil schicksal
-  | none => none
+    Abs. 2 gilt nur für „die durch dieses Bundesgesetz geänderten Strafbestimmungen“. `art27AendertStrafbestimmung` sagt, ob Art. 27
+    (Änderung des Einkommensteuergesetzes 1988) die fragliche Strafbestimmung ändert; das ist Eingabe und wurde nicht geprüft. Ändert Art. 27 sie
+    nicht, regelt Abs. 2 für sie nichts (`none`). Sonst: Urteil erster Instanz vor dem Inkrafttreten: nicht anzuwenden; nach Aufhebung aus
+    einem der fünf Gründe ist nach §§ 1 und 61 StGB vorzugehen (nach `StGB.Uebergang2009Nr135.urteilsregel`). -/
+def urteilsregel_art27 (art27AendertStrafbestimmung : Bool) (urteil : Option Datum) (schicksal : Option Schicksal) :
+    Option Vorgehen :=
+  if art27AendertStrafbestimmung then urteilsregel inkraft2010 urteil schicksal else none
 
 /-- **Satz (Inkrafttreten, beidseitig):** Art. 27 ist aufgezählt und tritt am 1. Jänner 2010 in Kraft; Art. 26, 32 und 79 sind es nicht. -/
 theorem inkraftEStG_grenzen :
@@ -68,14 +72,18 @@ theorem inkraftEStG_grenzen :
     inkraftEStG = some inkraft2010 ∧ artikelEStG = 27 ∧ inkraftDatum 28 = some inkraft2010 := by
   decide
 
-/-- **Satz (Urteilsregel, beidseitig):** Ein Urteil erster Instanz vom 31. Dezember 2009 bleibt vom neuen Strafrecht ausgeschlossen, eines
-    vom 1. Jänner 2010 nicht; nach Aufhebung wegen Nichtigkeitsbeschwerde oder Erneuerung gilt „§§ 1 und 61“. -/
+/-- **Satz (Urteilsregel, beidseitig):** Ändert Art. 27 die Strafbestimmung, bleibt ein Urteil erster Instanz vom 31. Dezember 2009 vom neuen Strafrecht
+    ausgeschlossen, eines vom 1. Jänner 2010 nicht; nach Aufhebung wegen Nichtigkeitsbeschwerde oder Erneuerung gilt „§§ 1 und 61“. Ändert er sie
+    nicht, regelt Abs. 2 nichts, auch nicht für das Urteil vom 31. Dezember 2009. Der Stichtag ist das Inkrafttreten nach Abs. 1. -/
 theorem urteilsregel_art27_stichtag :
-    urteilsregel_art27 (some ⟨2009, 12, 31⟩) (some .bestehend) = some .nichtAnzuwenden ∧
-    urteilsregel_art27 (some ⟨2010, 1, 1⟩) (some .bestehend) = none ∧
-    urteilsregel_art27 (some ⟨2009, 12, 31⟩) (some (.aufgehoben .nichtigkeitsbeschwerde)) = some .nachParagraphen1Und61 ∧
-    urteilsregel_art27 (some ⟨2009, 12, 31⟩) (some (.aufgehoben .erneuerung)) = some .nachParagraphen1Und61 ∧
-    urteilsregel_art27 none (some .bestehend) = none := by
+    urteilsregel_art27 true (some ⟨2009, 12, 31⟩) (some .bestehend) = some .nichtAnzuwenden ∧
+    urteilsregel_art27 true (some ⟨2010, 1, 1⟩) (some .bestehend) = none ∧
+    urteilsregel_art27 true (some ⟨2009, 12, 31⟩) (some (.aufgehoben .nichtigkeitsbeschwerde)) = some .nachParagraphen1Und61 ∧
+    urteilsregel_art27 true (some ⟨2009, 12, 31⟩) (some (.aufgehoben .erneuerung)) = some .nachParagraphen1Und61 ∧
+    urteilsregel_art27 true none (some .bestehend) = none ∧
+    urteilsregel_art27 false (some ⟨2009, 12, 31⟩) (some .bestehend) = none ∧
+    urteilsregel_art27 false (some ⟨2009, 12, 31⟩) (some (.aufgehoben .erneuerung)) = none ∧
+    inkraftEStG = some inkraft2010 := by
   decide
 
 end AustrianLawLean.EStG.Uebergang2009

@@ -43,11 +43,11 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* BGBl. Nr. 680/1994 Z 22 und Z 23 nennen die Ziffern 1 bis 9, 11, 12, 19 bis 21 (Z 22), 10, 13 bis 15, 16 und 17 (Z 23). Die Ziffer 18 und im Anmerkungstext erwähnte weitere Ziffern (Z 21a und Z 21b, bis zu denen die Änderungen reichen) werden in Z 22 und Z 23 nicht genannt; für sie gibt der Wortlaut keine Anknüpfung (das Modell gibt `ungenannt`, nicht „gilt nie“; `anknuepfung_ziffer18`).
-* Z 22 nennt den Abzug „wenn die Einkommensteuer (Lohnsteuer) durch Abzug eingehoben wird“, nicht den Jahresausgleich und nicht den Steuerabzug in sonstigen Fällen; das Modell gibt für den sonstigen Steuerabzug `offen`.
+* BGBl. Nr. 680/1994 Z 22 und Z 23 nennen die Ziffern 1 bis 9, 11, 12, 19 bis 21 (Z 22), 10, 13 bis 15, 16 und 17 (Z 23). Die Ziffer 18 ist in Z 22 und Z 23 nicht genannt; für sie gibt der Wortlaut keine Anknüpfung (das Modell gibt `ungenannt`, nicht „gilt nie“; `anknuepfung_ziffer18`). **Lesart, kein Wortlautbefund:** Die Anmerkung des RIS nennt Änderungen bis „Z 21b“; ob „19 bis 21“ in Z 22 auch die eingeschobenen Ziffern 21a und 21b meint, sagt der Wortlaut nicht. Das Modell rechnet mit ganzen Zahlen und kann 21a und 21b nicht darstellen; es sagt dazu nichts.
+* Z 22 nennt den Abzug „wenn die Einkommensteuer (Lohnsteuer) durch Abzug eingehoben wird“, nicht den Jahresausgleich und nicht den Steuerabzug in sonstigen Fällen; das Modell trennt (`Weg680`) und gibt für den Jahresausgleich und den sonstigen Steuerabzug `offen`.
 * Z 23 Z 4 sagt „Z 17 mit der Maßgabe, daß Lohnsteuerabfuhren für Fälligkeitstage vor dem 15. September 1994 insoweit als zum maßgeblichen Fälligkeitstag entrichtet gelten“. Was „insoweit“ begrenzt, sagt der Wortlaut nicht; das Modell trifft nur die Aussage über den Stichtag (vor dem 15. September 1994), nicht über den Umfang.
 * BGBl. Nr. 681/1994 Art. 1 Z 4 lit a nennt für „Z 1 auf Erwerbe sowie Anschaffungen und Herstellungen“ keinen eigenen Zeitpunkt, lit b und c nennen den des Beitrittsvertrages. Ob lit a denselben Zeitpunkt meint, sagt der Wortlaut nicht; das Modell führt beide Lesarten (`bgbl681_z1_wortlaut`, `bgbl681_z1_lesartBeitritt`, `lesarten_681_verschieden`).
-* BGBl. Nr. 21/1995 Art. 1 Z 3 hat den Zeitbezug „die nach dem Inkrafttreten des Vertrages … vorgenommen bzw. erbracht werden“ als Schlussteil nach lit b. Ob er sich nur auf lit b oder auf lit a und lit b bezieht, sagt der Wortlaut nicht; das Modell liest ihn für beide (das „vorgenommen“ passt zu Erwerben, das „erbracht“ zu Ausfuhrumsätzen) und führt die engere Lesart mit (`bgbl21_z1_nurLitB`, `lesarten_21_verschieden`).
+* BGBl. Nr. 21/1995 Art. 1 Z 3 hat den Zeitbezug „die nach dem Inkrafttreten des Vertrages … vorgenommen bzw. erbracht werden“ als Schlussteil nach lit b. Ob er sich nur auf lit b oder auf lit a und lit b bezieht, sagt der Wortlaut nicht; das Modell liest ihn für beide (Lesart nach der Stellung des Schlussteils nach der Aufzählung; das Wortpaar „vorgenommen bzw. erbracht“ trägt sie nicht, es steht in BGBl. Nr. 681/1994 schon allein bei den Ausfuhrumsätzen) und führt die engere Lesart mit (`bgbl21_z1_nurLitB`, `lesarten_21_verschieden`).
 * „Nach dem Inkrafttreten“ eines Vertrages lässt offen, ob ein Vorgang am Tag des Inkrafttretens selbst erfasst ist; das Modell gibt dafür `offen` (`nachInkrafttreten`).
 
 ## Befunde
@@ -57,6 +57,10 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 * **Beitrittsvertrag (BGBl. Nr. 681/1994 Z 4, Nr. 21/1995 Z 3; `bgbl681_z2`, `bgbl681_z3`, `bgbl21_z1`, `bgbl21_z2`):** Ausfuhrumsätze, Ausschüttungen und Erwerbe nach dem Inkrafttreten des Beitrittsvertrages; der Tag selbst ist offen.
 
 **Annahmen:** Die Tage sind Eingaben und werden nicht auf gültige Kalendertage geprüft. Der Tag des Inkrafttretens des Beitrittsvertrages ist Eingabe (nicht im Text).
+
+## Mutationstest
+
+Überlebende von `tools/mutiere.py`, alle gleichwertig: In `anknuepfung` ändert `12 ≤ z` statt `13 ≤ z` nichts, weil die Ziffer 12 vorher als Grundregel abgefangen ist. In `bgbl681_z2`, `bgbl681_z3`, `bgbl21_z1` und `bgbl21_z2` ersetzt der Mutant `nachInkrafttreten` durch `bgbl681_z1_lesartBeitritt`, das per Definition dieselbe Funktion ist. Definitionen ohne gültigen Mutanten (`bgbl681_z1_wortlaut`, `bgbl21_z1_nurLitB`, beide die Konstante `offen`): von Hand mit `greift` und `greiftNicht` ersetzt, getötet durch `lesarten_681_verschieden` und `lesarten_21_verschieden`.
 
 ## Nicht modelliert
 
@@ -75,13 +79,30 @@ open AustrianLawLean.EStG.NovellenAnwendung
 
 /-! ## BGBl. Nr. 680/1994 Art. 2 -/
 
+/-- Der Weg der Erhebung in Z 22: Veranlagung, Abzug, Jahresausgleich oder sonstiger Steuerabzug. -/
+inductive Weg680 where
+  /-- Die Einkommensteuer wird veranlagt; Veranlagungsjahr. -/
+  | veranlagt (jahr : Nat)
+  /-- Die Lohnsteuer wird durch Abzug eingehoben; Lohnzahlungszeitraum. -/
+  | abzug (zeitraum : Zeitraum)
+  /-- Die Lohnsteuer wird durch Jahresausgleich festgesetzt (Z 22 nennt ihn nicht); Jahr. -/
+  | jahresausgleich (jahr : Nat)
+  /-- Steuerabzug in sonstigen Fällen; Zeitraum. -/
+  | sonstigerAbzug (zeitraum : Zeitraum)
+  deriving DecidableEq, Repr
+
 /-- Art. 2 Z 22 (BGBl. Nr. 680/1994):
     @key art2@NOR12160697/z22/satz1
     @key art2@NOR12160697/z22/z1
     @key art2@NOR12160697/z22/z2
     Z 1 bis 9, 11, 12 und 19 bis 21 sind anzuwenden: bei Veranlagung erstmalig für das Kalenderjahr 1994, beim Lohnsteuerabzug für
-    Lohnzahlungszeiträume, die nach dem 31. Dezember 1993 enden. Den sonstigen Steuerabzug nennt die Bestimmung nicht (`offen`). -/
-def bgbl680_z22 (f : Erhebung) : Greifen := dreiteilung 1994 false f
+    Lohnzahlungszeiträume, die nach dem 31. Dezember 1993 enden. Den Jahresausgleich und den sonstigen Steuerabzug nennt die
+    Bestimmung nicht (`offen`). -/
+def bgbl680_z22 : Weg680 → Greifen
+  | .veranlagt j => veranlagung 1994 j
+  | .abzug z => endetNach ⟨1993, 12, 31⟩ z
+  | .jahresausgleich _ => .offen
+  | .sonstigerAbzug _ => .offen
 
 /-- Art. 2 Z 23 Z 1 (BGBl. Nr. 680/1994):
     @key art2@NOR12160697/z23/z1
@@ -138,8 +159,9 @@ def anknuepfung (z : Nat) : Anknuepfung :=
     sonstige Steuerabzug bleibt offen. -/
 theorem bgbl680_z22_grenzen :
     bgbl680_z22 (.veranlagt 1993) = .greiftNicht ∧ bgbl680_z22 (.veranlagt 1994) = .greift ∧
-    bgbl680_z22 (.lohnsteuer ⟨⟨1993, 12, 1⟩, ⟨1993, 12, 31⟩⟩) = .greiftNicht ∧
-    bgbl680_z22 (.lohnsteuer ⟨⟨1993, 12, 2⟩, ⟨1994, 1, 1⟩⟩) = .greift ∧
+    bgbl680_z22 (.abzug ⟨⟨1993, 12, 1⟩, ⟨1993, 12, 31⟩⟩) = .greiftNicht ∧
+    bgbl680_z22 (.abzug ⟨⟨1993, 12, 2⟩, ⟨1994, 1, 1⟩⟩) = .greift ∧
+    bgbl680_z22 (.jahresausgleich 1994) = .offen ∧ bgbl680_z22 (.jahresausgleich 1993) = .offen ∧
     bgbl680_z22 (.sonstigerAbzug ⟨⟨1994, 1, 1⟩, ⟨1994, 1, 31⟩⟩) = .offen := by
   decide
 
