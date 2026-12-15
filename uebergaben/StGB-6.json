@@ -1,6 +1,6 @@
 {
  "paket": "StGB-6",
- "basis": "8067fa23f815",
+ "basis": "88aa0463f0c5",
  "normen": [
   {
    "kurz": "StGB",
@@ -525,15 +525,15 @@
  ],
  "judikatur": [],
  "importe": [
-  "AustrianLawLean/StGB/Partnerschaftstaeuschung.lean",
-  "AustrianLawLean/StGB/Kindesentziehung.lean",
-  "AustrianLawLean/StGB/Familienpflichten.lean",
-  "AustrianLawLean/StGB/SexuelleIntegritaet.lean",
   "AustrianLawLean/StGB/Autoritaetsverhaeltnis.lean",
-  "AustrianLawLean/StGB/Prostitution.lean",
+  "AustrianLawLean/StGB/Familienpflichten.lean",
+  "AustrianLawLean/StGB/Kindesentziehung.lean",
   "AustrianLawLean/StGB/Kindesmissbrauchsmaterial.lean",
-  "AustrianLawLean/StGB/SittlicheGefaehrdung.lean",
+  "AustrianLawLean/StGB/Partnerschaftstaeuschung.lean",
+  "AustrianLawLean/StGB/Prostitution.lean",
   "AustrianLawLean/StGB/SexuelleBelaestigung.lean",
+  "AustrianLawLean/StGB/SexuelleIntegritaet.lean",
+  "AustrianLawLean/StGB/SittlicheGefaehrdung.lean",
   "AustrianLawLean/StGB/Taetigkeitsverbot.lean",
   "AustrianLawLean/StGB/TierquaelereiGerichtlich.lean",
   "AustrianLawLean/StGB/Urkundenfaelschung.lean",
