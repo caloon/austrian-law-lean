@@ -1,6 +1,6 @@
 {
  "paket": "B-VG-1",
- "basis": "eca8d68d6854",
+ "basis": "fb12379146fa",
  "normen": [
   {
    "kurz": "B-VG",
@@ -389,6 +389,6 @@
   "| [`BVG/Vereinbarungen.lean`](AustrianLawLean/BVG/Vereinbarungen.lean) | Art 15a B-VG: Vereinbarungen zwischen Bund und Ländern und der Länder untereinander, Kundmachungspflicht (zwei Lesarten), Rechtswirkung nach RS0112551 und RS0110640 | `bundLandMoeglich`, `kundmachungspflichtig`, `laenderMoeglich`, `entfaltetRechtswirkung` |",
   "| [`BVG/Vollziehung.lean`](AustrianLawLean/BVG/Vollziehung.lean) | Art 17, 19, 21, 22, 23 B-VG: Privatwirtschaftsverwaltung (RS0045438), oberste Organe, Dienstrecht der Länder und Gemeinden, Amtshilfe, Amtshaftung und Rückgriff (RS0038400 als widersprüchlich dokumentiert) | `zuordnung`, `einvernehmenZulaessig`, `zustaendig`, `diensthoheit`, `hilfeleistungspflicht`, `haftungDesRechtstraegers`, `rueckgriff` |",
   "| [`BVG/EUMitwirkung.lean`](AustrianLawLean/BVG/EUMitwirkung.lean) | Art 23b bis 23h B-VG: Bezüge im Europäischen Parlament (25 %), Vorschläge für Ernennungen, Mitwirkung der Länder, des Nationalrates und Bundesrates (zwingende Gründe, Widerspruch), Subsidiarität (14 Tage) | `universitaetslehrer_ein_viertel`, `schritte_tabelle`, `laenderstellungnahme_faelle`, `nationalrat_widerspruch_sperrt`, `regelfrist_grenzen` |",
-  "| [`BVG/EUBeschluesse.lean`](AustrianLawLean/BVG/EUBeschluesse.lean) | Art 23i bis 23k B-VG: Ermächtigung des Mitglieds im Europäischen Rat (Vorschlag, Nationalrat, Bundesrat mit Zweidrittelmehrheit), Ablehnung, Eigenmittel, Stimmrecht und Vorbehalt bei Missionen, Zuständigkeit von Haupt- und Unterausschuss | `ermaechtigung_alle_drei`, `ablehnung_faelle`, `eigenmittel_faelle`, `vorbehalt_faelle`, `zustaendigkeit_faelle` |"
+  "| [`BVG/EUBeschluesse.lean`](AustrianLawLean/BVG/EUBeschluesse.lean) | Art 23i bis 23k B-VG: Ermächtigung des Mitglieds im Europäischen Rat (Vorschlag, Nationalrat, Bundesrat mit Zweidrittelmehrheit), Ablehnung, Eigenmittel, Stimmrecht und Vorbehalt bei Missionen, Zuständigkeit von Haupt- und Unterausschuss | `ermaechtigung_alle_drei`, `ablehnung_faelle`, `eigenmittel_faelle`, `vorbehalt_und_einvernehmen_faelle`, `zustaendigkeit_faelle` |"
  ]
 }
