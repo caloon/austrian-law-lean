@@ -34,21 +34,20 @@ jobs:
         env:
           BEGRENZT_MAX: 64G
         run: tools/dot_export.sh --pruefen
-      - name: Verweise der Webseite auf die API prüfen (jeder Name im Text existiert)
-        run: |
-          python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
-          verify/check_links.sh
       - name: Node für den Bau mit Astro (Version aus web/.nvmrc)
         uses: actions/setup-node@v4
         with:
           node-version-file: web/.nvmrc
-      - name: Webseite mit Astro bauen und mit dem Bau von site/build.py vergleichen (konzepte/astro-umstieg.md)
+      - name: Webseite bauen (Daten mit site/build.py, jeder Name im Text gegen die API aufgelöst; Seite mit Astro), Typprüfung und Test der Rechner
         env:
           COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
           ASTRO_TELEMETRY_DISABLED: "1"
         run: |
+          python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
           corepack enable
           verify/check_astro.sh
+      - name: Links der Webseite prüfen (Bau mit Astro; Seiten, Anker, Ziele in der API)
+        run: verify/check_links.sh web/dist
       - name: Seitengröße der Webseite prüfen (Bau mit Astro; Hinweis ab 100 KB, Fehler ab 1 MB)
         run: verify/check_seitengroesse.sh web/dist
       - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)

@@ -1,19 +1,35 @@
 #!/bin/bash
-# Prüft, dass jeder Name einer Lean-Deklaration im Text der Webseite (site/*.md, Kommentare der
-# Lean-Dateien) in der API existiert: erzeugt den Index aller Konstanten aus den gebauten .olean-Dateien
-# (verify/ApiIndex.lean) und baut die Seite mit `--api-index`; der Bau bricht ab, wenn ein Name
-# nicht (mehr) aufgelöst wird oder mehrdeutig ist. Voraussetzung: `lake build AustrianLawLean` ist durch.
-# Ausnahmen (Namen, die keine Deklarationen sind): site/code-ohne-api.txt.
+# Prüft die Links der Webseite am Bau mit Astro (web/dist):
+#   1. Jeder Name einer Lean-Deklaration im Text (site/*.md, Kommentare der Lean-Dateien) existiert in der API: Der Bau der
+#      Daten (site/build.py mit `--api-index` aus verify/ApiIndex.lean) bricht ab, wenn ein Name nicht (mehr) aufgelöst wird
+#      oder mehrdeutig ist. Ausnahmen (Namen, die keine Deklarationen sind): site/code-ohne-api.txt.
+#   2. Jedes Linkziel der gebauten Seiten existiert (verify/check_links.py): Seiten, Dateien und Anker der eigenen Seite,
+#      Module und Deklarationen in der API-Dokumentation (gegen den Index, wenn docs/ nicht mitgebaut ist).
+# Die Seiten unter „Ausprobieren“ werden mit den Schnappschüssen als Ausgabe gebaut (ohne Lean-Lauf; dass die Schnappschüsse
+# stimmen, prüft verify/check_snapshots.sh). Voraussetzung: `lake build AustrianLawLean` ist durch, Node 24 und pnpm.
+#
+#   verify/check_links.sh                # baut die Seite (verify/bau_webseite.sh) und prüft beides
+#   verify/check_links.sh VERZEICHNIS    # prüft die Links einer schon gebauten Seite (in CI web/dist; Schritt 1 ist dann
+#                                        # schon beim Bau gelaufen, wenn er mit --api-index lief)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=python3
-if ! python3 -c "import markdown, pygments" 2>/dev/null; then
-  PY="uv run --no-project --with markdown==3.7 --with pygments==2.21.0 python"
+if [[ $# -gt 1 ]]; then
+  echo "Aufruf: $0 [VERZEICHNIS]" >&2
+  exit 2
 fi
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-lake env lean --run verify/ApiIndex.lean > "$tmp/api-index.tsv"
-# Die Seiten unter „Ausprobieren“ werden mit den Schnappschüssen als Ausgabe gebaut (ohne Lean-Lauf; dass die Schnappschüsse
-# stimmen, prüft verify/check_snapshots.sh); so prüft der Bau auch, dass die Ausgaben so gegliedert sind, wie die Liste es erwartet.
-$PY site/build.py --check-only --api-index "$tmp/api-index.tsv" --ausprobieren verify/snapshots/pruefungen > /dev/null
-echo "OK: alle Verweise auf die API sind auflösbar ($(grep -c . "$tmp/api-index.tsv") Einträge im Index)"
+if [[ $# -eq 0 ]]; then
+  verify/bau_webseite.sh
+  ziel=web/dist
+  index=web/.daten/api-index.tsv
+  echo "OK: alle Verweise auf die API im Text sind auflösbar ($(grep -c . "$index") Einträge im Index)"
+else
+  ziel=$1
+  index=""
+  if [[ ! -d "$ziel/docs" ]]; then  # ohne API-Dokumentation: Ziele in die API gegen den Index prüfen
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    index="$tmp/api-index.tsv"
+    lake env lean --run verify/ApiIndex.lean > "$index"
+  fi
+fi
+python3 verify/check_links.py "$ziel" ${index:+--api-index "$index"}
