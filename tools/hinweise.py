@@ -218,6 +218,45 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
     return aus, geprueft, nicht
 
 
+GZ = re.compile(r"\b\d+\s?(?:Ob|ObA|ObS|Os|Fsc|Fss|Nc|Nd|Ns|Bkd|Ds|Präs)\s?\d+/\d+[a-z]?\d*")
+DATUM_TEXT = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})\b|\b(\d{4})-(\d\d)-(\d\d)\b")
+
+
+def _gz(s: str) -> str:
+    return re.sub(r"[a-z]\d*$", "", re.sub(r"\s+", "", s.split("(")[0]))
+
+
+def rechtssatz_angaben(src: str) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+    """(Fehler, Hinweise): ECLI und Geschäftszahlen hinter einer RS-Nummer gegen den gespeicherten Rechtssatz (Index von
+    `tools/rechtsprechung.py`); ein Datum, das zu keiner Geschäftszahl der Kette passt, ist ein Hinweis. Nur, was im
+    Zwischenspeicher liegt; Angaben bis zum Zitat („»“, „„“) oder zur nächsten RS-Nummer derselben Zeile."""
+    idx = rechtsprechung.index()
+    fehler, hinw = [], []
+    for zeile_nr, zeile in enumerate(src.split("\n"), 1):
+        treffer = list(re.finditer(r"(?<!:)\bRS\d{7}\b", zeile))   # nicht die RS-Nummer in der ECLI
+        for i, m in enumerate(treffer):
+            e = idx.get(m.group(0))
+            if not e or e.get("dokumenttyp") != "Rechtssatz":
+                continue
+            ende = treffer[i + 1].start() if i + 1 < len(treffer) else len(zeile)
+            seg = zeile[m.end():ende]
+            seg = re.split(r"[»„“]", seg)[0]
+            for ecli in re.findall(r"ECLI:AT:[A-Z0-9]+:\d{4}:(?:RS\d{7})", seg):
+                if ecli.endswith(m.group(0)) and e.get("ecli") and ecli != e["ecli"]:
+                    fehler.append((zeile_nr, f"{m.group(0)}: {ecli} angegeben, gespeichert ist {e['ecli']}"))
+            kette = {_gz(x) for x in GZ.findall(" ; ".join(e.get("geschaeftszahl", [])))}   # auch „11Os62/92 (11Os63/92)“
+            for gz in GZ.findall(seg):
+                if kette and _gz(gz) not in kette:
+                    fehler.append((zeile_nr, f"{m.group(0)}: Geschäftszahl {gz} gehört nicht zur Kette dieses Rechtssatzes "
+                                             f"({', '.join(e.get('geschaeftszahl', [])[:6])}{' …' if len(kette) > 6 else ''})"))
+            jahre = {int(g.split("/")[-1][:2]) for g in kette if re.match(r"\d{2}", g.split("/")[-1])}
+            for d in DATUM_TEXT.finditer(seg):
+                jahr = int(d.group(3) or d.group(4))
+                if jahre and (jahr % 100) not in jahre and ((jahr - 1) % 100) not in jahre and e.get("datum", "")[:4] != str(jahr):
+                    hinw.append((zeile_nr, f"{m.group(0)}: Datum {d.group(0)} passt zu keiner Geschäftszahl der Kette"))
+    return fehler, hinw
+
+
 def pruefen(dateien: list[Path], nur_fehler: bool = False) -> tuple[list[str], list[str], dict]:
     idx = Index()
     fehler: list[str] = []
@@ -243,6 +282,10 @@ def pruefen(dateien: list[Path], nur_fehler: bool = False) -> tuple[list[str], l
         zahl["nicht_pruefbar"] += n
         for z, t in r:
             fehler.append(f"{rel}:{z}: [rechtssatz] {t}")
+        f_, h_ = rechtssatz_angaben(src)
+        fehler += [f"{rel}:{z}: [rechtssatz-angaben] {t}" for z, t in f_]
+        if not nur_fehler:
+            hinweise += [f"{rel}:{z}: [rechtssatz-datum] {t}" for z, t in h_]
         if not nur_fehler:
             for z, kat, t in umkehrschluss_tautologie_name(src):
                 hinweise.append(f"{rel}:{z}: [{kat}] {t}")
