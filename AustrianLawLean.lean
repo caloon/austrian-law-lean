@@ -1886,3 +1886,13 @@ import AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
 import AustrianLawLean.ABGB.ZuwachsNatuerlich
 import AustrianLawLean.ABGB.Verarbeitung
 import AustrianLawLean.ABGB.BauAufFremdem
+import AustrianLawLean.StGB.Begriffsbestimmungen
+import AustrianLawLean.StGB.Toetung
+import AustrianLawLean.StGB.Gefaehrdung
+import AustrianLawLean.StGB.Quaelen
+import AustrianLawLean.StGB.Schwangerschaftsabbruch
+import AustrianLawLean.StGB.Freiheitsentziehung
+import AustrianLawLean.StGB.Weisungen
+import AustrianLawLean.StGB.Widerruf
+import AustrianLawLean.StGB.Verjaehrungsablauf
+import AustrianLawLean.StGB.Geltungsbereich
