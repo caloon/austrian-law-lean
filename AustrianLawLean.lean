@@ -1574,6 +1574,13 @@ import AustrianLawLean.BVG.MittelbareBundesverwaltung
 import AustrianLawLean.BVG.Bildungsdirektion
 import AustrianLawLean.BVG.Gemeinde
 import AustrianLawLean.BVG.Gemeindeaufsicht
+import AustrianLawLean.BVG.VfGHZustaendigkeit
+import AustrianLawLean.BVG.VfGHWahlen
+import AustrianLawLean.BVG.VfGHAnklage
+import AustrianLawLean.BVG.VfGHOrganisation
+import AustrianLawLean.BVG.Volksanwaltschaft
+import AustrianLawLean.BVG.VolksanwaltschaftOrganisation
+import AustrianLawLean.BVG.Schlussbestimmungen
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
