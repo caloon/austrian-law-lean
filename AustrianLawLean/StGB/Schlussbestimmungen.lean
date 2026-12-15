@@ -154,6 +154,11 @@ structure Richtlinie where
 def richtlinien327 : List Richtlinie :=
   [⟨2011, 36⟩, ⟨2011, 93⟩, ⟨2013, 40⟩, ⟨2014, 42⟩, ⟨2014, 62⟩, ⟨2015, 849⟩, ⟨2017, 541⟩, ⟨2017, 1371⟩, ⟨2018, 1673⟩, ⟨2019, 713⟩, ⟨2024, 1712⟩]
 
+/-- **Befund (§ 327):** Der Wortlaut der elf Richtlinien nach Jahr und Nummer, Ziffer für Ziffer. -/
+theorem richtlinien327_wortlaut :
+    richtlinien327 = [⟨2011, 36⟩, ⟨2011, 93⟩, ⟨2013, 40⟩, ⟨2014, 42⟩, ⟨2014, 62⟩, ⟨2015, 849⟩, ⟨2017, 541⟩, ⟨2017, 1371⟩, ⟨2018, 1673⟩, ⟨2019, 713⟩, ⟨2024, 1712⟩] := by
+  decide
+
 /-- **Befund (§ 327):** Elf Richtlinien. -/
 theorem richtlinien327_anzahl : richtlinien327.length = 11 := by decide
 
@@ -167,8 +172,9 @@ theorem richtlinien327_beispiele :
 def inParagraph327 (r : Richtlinie) : Bool := richtlinien327.contains r
 
 /-- **Satz (Abgrenzung):** Die Richtlinie 2008/99/EG (Umweltstrafrecht) und (EU) 2024/1385 stehen nicht in § 327; (EU) 2024/1712 steht darin. -/
-theorem nicht_in_327 :
-    inParagraph327 ⟨2008, 99⟩ = false ∧ inParagraph327 ⟨2024, 1385⟩ = false ∧ inParagraph327 ⟨2024, 1712⟩ = true := by
+theorem ausserhalb_327 :
+    inParagraph327 ⟨2008, 99⟩ = false ∧ inParagraph327 ⟨2024, 1385⟩ = false ∧ inParagraph327 ⟨2024, 1712⟩ = true ∧
+    inParagraph327 ⟨2011, 36⟩ = true ∧ inParagraph327 ⟨2013, 40⟩ = true := by
   decide
 
 /-- Ein Organ der Vollziehung (für § 328). -/

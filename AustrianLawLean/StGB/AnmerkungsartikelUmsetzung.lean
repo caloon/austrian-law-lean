@@ -45,7 +45,7 @@ RIS Justiz, abgefragt am 15. Dezember 2026 (`tools/paket_vorbereiten.py`, je Num
 Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rechtsprechung gelesen wurde.
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* Art. 13 (BGBl. I Nr. 112/2015) Abs. 3 nennt die Richtlinie über Angriffe auf Informationssysteme ohne Nummer („Umsetzung Richtlinie des Europäischen Parlaments und des Rates über Angriffe auf Informationssysteme und zur Aufhebung des Rahmenbeschlusses 2005/222/JI“). § 327 Z 3 nennt dieselbe Richtlinie mit dem Titel „Richtlinie 2013/40/EU über Angriffe auf Informationssysteme und zur Aufhebung des Rahmenbeschlusses 2005/222/JI des Rates“ und der Fundstelle ABl. Nr. L 218 vom 14.08.2013 S. 8. Das Modell setzt beide gleich (Zuordnung aus Titel und Fundstelle, die in beiden Dokumenten stimmen; Annahme).
+* Art. 13 (BGBl. I Nr. 112/2015) Abs. 3 nennt die Richtlinie über Angriffe auf Informationssysteme ohne Nummer („Umsetzung Richtlinie des Europäischen Parlaments und des Rates über Angriffe auf Informationssysteme und zur Aufhebung des Rahmenbeschlusses 2005/222/JI“). § 327 Z 3 nennt dieselbe Richtlinie mit dem Titel Richtlinie 2013/40/EU über Angriffe auf Informationssysteme und zur Aufhebung des Rahmenbeschlusses 2005/222/JI des Rates und der Fundstelle ABl. Nr. L 218 vom 14.08.2013 S. 8. Das Modell setzt beide gleich (Zuordnung aus Titel und Fundstelle, die in beiden Dokumenten stimmen; Annahme).
 * Die Fundstelle der Richtlinie (EU) 2024/1385 im Amtsblatt lautet im Wortlaut „Nr. L 2024/1358 vom 24.05.2024“ (Art. 3, BGBl. I Nr. 45/2025). Die Nummer 2024/1358 und die Richtlinie 2024/1385 sind verschieden; das Modell führt die Richtlinie nach der im Wortlaut ausdrücklich genannten Nummer (2024/1385) und merkt die Abweichung der Amtsblatt-Nummer an, ohne sie zu bewerten.
 * Art. 3 (BGBl. I Nr. 40/2023) und Art. 4 (BGBl. I Nr. 70/2018) nennen dieselbe Richtlinie (EU) 2017/541; sie gehören zu verschiedenen Novellen und werden getrennt geführt.
 * Die Hinweise nennen bei einigen Novellen einzelne Artikel und Ziffern („Artikel 1 Z 2 bis 10“), bei anderen das ganze Bundesgesetz („Dieses Bundesgesetz“). Das Modell führt nur die Richtlinie je Bundesgesetz, nicht die Ziffern.
@@ -93,6 +93,14 @@ def umsetzungen : List (Kundmachung × List Richtlinie) :=
    (⟨201, 2021⟩, [⟨2019, 713⟩]),
    (⟨40, 2023⟩, [⟨2017, 541⟩]),
    (⟨45, 2025⟩, [⟨2024, 1385⟩])]
+
+/-- **Befund (Zuordnung):** Der Wortlaut der Zuordnung, Bundesgesetz für Bundesgesetz. -/
+theorem umsetzungen_wortlaut :
+    umsetzungen = [(⟨103, 2011⟩, [⟨2008, 99⟩]), (⟨116, 2013⟩, [⟨2011, 93⟩, ⟨2011, 36⟩]),
+      (⟨112, 2015⟩, [⟨2014, 42⟩, ⟨2014, 62⟩, ⟨2013, 40⟩]), (⟨117, 2017⟩, [⟨2015, 849⟩]), (⟨70, 2018⟩, [⟨2017, 541⟩]),
+      (⟨111, 2019⟩, [⟨2017, 1371⟩]), (⟨159, 2021⟩, [⟨2018, 1673⟩]), (⟨201, 2021⟩, [⟨2019, 713⟩]),
+      (⟨40, 2023⟩, [⟨2017, 541⟩]), (⟨45, 2025⟩, [⟨2024, 1385⟩])] := by
+  decide
 
 /-- Die Richtlinien, die der Anmerkungsartikel des Bundesgesetzes nennt; für ein nicht genanntes Bundesgesetz sagt das Modell nichts (`none`). -/
 def richtlinienVon (k : Kundmachung) : Option (List Richtlinie) :=

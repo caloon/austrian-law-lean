@@ -67,12 +67,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 
 ## Nicht modelliert
 
-* @nicht-modelliert art1/t1/satz1: lit. A ist die Änderungsanweisung des Bundesgesetzes (die Änderungen selbst stehen bei den geänderten Paragraphen) und kein Inhalt, den das Modell abbilden könnte.
 * @nicht-modelliert art9/abs2: Verweis auf §§ 15 und 16 des Gesetzes, dessen Wortlaut nicht Gegenstand dieses Pakets ist.
 * @nicht-modelliert art9/abs3: Verfahrensrecht der Rechtsmittel gegen vormundschafts-, pflegschafts- und jugendwohlfahrtsrechtliche Verfügungen; die „bisherigen Bestimmungen“ sind nicht Teil des Modells.
 * @nicht-modelliert art9/abs4/satz1: Zuständigkeit und Zusammensetzung der Gerichte in anhängigen Verfahren (Gerichtsorganisation), nicht Teil des Strafrechts-Modells.
 * @nicht-modelliert art9/abs4/satz2: Gerichtsorganisation (zuständiges Gericht für noch nicht eingebrachte Anklageschriften).
 * @nicht-modelliert art9/abs4/satz3: Gerichtsorganisation (Zuständigkeit nach Aufhebung eines Urteils).
+* @nicht-modelliert art9/abs8/satz2: Verweis auf andere Bundesgesetze; die Umstellung der Verweisungen auf neue Bestimmungen betrifft deren Wortlaut, nicht das StGB-Modell.
 * @nicht-modelliert art9/abs8/satz1: Auslegungsregel für dynamische Verweisungen, die in keinem Modul geprüft werden kann.
 * Alle übrigen Absätze der nicht eindeutig nummerierten Artikel sind weder im Kopf noch im Code mit Schlüsseln geführt (`tools/stellen.py` kann sie nicht auflösen); sie sind in der Tabelle oben und in den Befunden beschrieben. Nicht modelliert innerhalb dieser Artikel: Art. 7 (BGBl. I Nr. 105/1997) Abs. 2 bis 4 (organisatorische Maßnahmen, Bericht, Vollziehung), Art. 4 (BGBl. I Nr. 19/2001) Abs. 3 Satz 2 und 3 sowie Abs. 4, Art. 6 (BGBl. I Nr. 223/2022) Abs. 2 Satz 2 (Anwendung der §§ 157a ff StVG), Art. 2 (BGBl. Nr. 527/1993) Abs. 2 und Art. IX Abs. 8 Satz 2 (Verweisungen auf neue Bestimmungen).
 
@@ -99,12 +99,12 @@ def uebergangsregel (inkraft : Datum) (urteil : Option Datum) (erfolg : Option R
     Option Vorgehen :=
   uebergangUrteil gruendeFuenf inkraft urteil erfolg
 
-/-- Art. 1 lit. B: Der Artikel tritt mit 1. Jänner 2005 in Kraft.
-    @key art1/t1/satz2 -/
+/-- Art. 1 lit. B: Der Artikel tritt mit 1. Jänner 2005 in Kraft. Die lit. A desselben Satzes ist die Änderungsanweisung (die Änderungen stehen bei den geänderten Paragraphen) und nicht Inhalt des Modells.
+    @key art1/t1/satz1 -/
 def inkraft136_2004 : Datum := ⟨2005, 1, 1⟩
 
 /-- Art. 1 lit. C Satz 1 und 2 (BGBl. I Nr. 136/2004): Urteil erster Instanz vor dem 1. Jänner 2005; Satz 2 nach Aufhebung aus einem der fünf Gründe.
-    @key art1/t1/satz3, art1/t1/satz4 -/
+    @key art1/t1/satz2, art1/t1/satz3 -/
 def art1_urteil (urteil : Option Datum) (erfolg : Option Rechtsmittelerfolg) : Option Vorgehen :=
   uebergangsregel inkraft136_2004 urteil erfolg
 
@@ -130,6 +130,18 @@ theorem art9_ohne_erneuerung :
     art9_urteil ⟨1989, 1, 1⟩ (some ⟨1988, 12, 31⟩) (some .erneuerung) = some .nichtAnzuwenden ∧
     art9_urteil ⟨1989, 1, 1⟩ (some ⟨1988, 12, 31⟩) (some .wiederaufnahme) = some .nachParagraphen1Und61 ∧
     art9_urteil ⟨1989, 1, 1⟩ (some ⟨1989, 1, 1⟩) none = none := by
+  decide
+
+/-- **Satz (jeder genannte Grund):** Bei jedem der fünf Gründe der gleich lautenden Regel (Art. 1) und der drei Gründe des Art. IX ist nach den §§ 1 und 61 vorzugehen; Einspruch und Erneuerung zählen bei Art. IX nicht. -/
+theorem gruende_je_regel :
+    (gruendeFuenf.all fun g => art1_urteil (some ⟨2004, 12, 31⟩) (some g) = some .nachParagraphen1Und61) = true ∧
+    (gruendeDrei.all fun g => art9_urteil ⟨1989, 1, 1⟩ (some ⟨1988, 12, 31⟩) (some g) = some .nachParagraphen1Und61) = true ∧
+    art1_urteil (some ⟨2004, 12, 31⟩) (some .nichtigkeitsbeschwerde) = some .nachParagraphen1Und61 ∧
+    art1_urteil (some ⟨2004, 12, 31⟩) (some .berufungWegenSchuld) = some .nachParagraphen1Und61 ∧
+    art1_urteil (some ⟨2004, 12, 31⟩) (some .wiederaufnahme) = some .nachParagraphen1Und61 ∧
+    art9_urteil ⟨1989, 1, 1⟩ (some ⟨1988, 12, 31⟩) (some .nichtigkeitsbeschwerde) = some .nachParagraphen1Und61 ∧
+    art9_urteil ⟨1989, 1, 1⟩ (some ⟨1988, 12, 31⟩) (some .berufungWegenSchuld) = some .nachParagraphen1Und61 ∧
+    art9_urteil ⟨1989, 1, 1⟩ (some ⟨1988, 12, 31⟩) (some .einspruch) = some .nichtAnzuwenden := by
   decide
 
 theorem art10_beispiele :
