@@ -71863,6 +71863,539 @@
         "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
       ],
       "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1220",
+      "dokumentnummer": "NOR40108829",
+      "hash": "sha256:a1dc25fd8a9896833e461f9ba4fb09ff0b50aacef5ce79131174c35b7c276360",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1221",
+      "dokumentnummer": "NOR40108830",
+      "hash": "sha256:6376dc2a8a6248797b191bf20317617b091bcbc326304787b687e5e854adbbd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1222",
+      "dokumentnummer": "NOR40108831",
+      "hash": "sha256:4e13e6946823524481f79b32c1fe355d943fc2980c61efa1217748f5dabf3fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1223",
+      "dokumentnummer": "NOR40108832",
+      "hash": "sha256:ca96dbea6683bdccd03abb4bacb49bb21b99da0ab01937edd0e4d4908b2ebd26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1233",
+      "dokumentnummer": "NOR40108833",
+      "hash": "sha256:9b1d7b99ed6a3560d0a2c91ac3f99dc076850716d0fe89d4bd8f59fbbd67111e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1234",
+      "dokumentnummer": "NOR12018976",
+      "hash": "sha256:c9368b5d091922b36858797a432bab5db4683481ed31c502b14a4f34cc56eec4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1235",
+      "dokumentnummer": "NOR12018977",
+      "hash": "sha256:45bb0949f04a0efb8cff39f42883d637094f54a2776905248e5fb2eed6ec7f8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1236",
+      "dokumentnummer": "NOR12018978",
+      "hash": "sha256:a9845d27cfc4ef5efb41ebb58c26b2e0ed96c85b6d1d193f45708a869e259a1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1237",
+      "dokumentnummer": "NOR40108834",
+      "hash": "sha256:10b1294b8b1e13557055b871c326863a77b43ee4f3b45c91b1b17f1ba01bcc5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1246",
+      "dokumentnummer": "NOR12018988",
+      "hash": "sha256:67dcf972145ea67b01accad873fda7319a1f9e41904e8c7ee8a0d4829eac826a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1247",
+      "dokumentnummer": "NOR12018989",
+      "hash": "sha256:c3e021a7eea20071c1818c47c610fe7c0d7f835d5dc685f8bf43f548356e3300",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1249",
+      "dokumentnummer": "NOR40173053",
+      "hash": "sha256:771845599e5203a7887ef26b86c40e1423a653883992a477c7489149fab678f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1251",
+      "dokumentnummer": "NOR40173054",
+      "hash": "sha256:9b13b55e7b03f188ca767f58e335cb4222b06a1b1ec0b9c06b4d79306ba3882a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1252",
+      "dokumentnummer": "NOR40173055",
+      "hash": "sha256:20c40b093cf80a4df6084796bd41374a3a38fb5ccd616eea2751e1f4692b4112",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1253",
+      "dokumentnummer": "NOR40173056",
+      "hash": "sha256:9899d102a9bd5435a757fe24eb3f10fff1fc1c1008319f004a96f8372162c9ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1254",
+      "dokumentnummer": "NOR40173057",
+      "hash": "sha256:d0e89589e03a1babf1cea9529f3681c486057dbb88520f59a9ecccc31be1217d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1262",
+      "dokumentnummer": "NOR12019004",
+      "hash": "sha256:8ca4d4926a75b878169446bf64a99c87f97960aace3d39963f83b2ca8387e4b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1265",
+      "dokumentnummer": "NOR40108838",
+      "hash": "sha256:f09ac059466153c23e110e1da6ab1a4ed65318ddcb3833f28c3c2a9a2a4da673",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhepakteEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1266",
+      "dokumentnummer": "NOR40173058",
+      "hash": "sha256:1ec78d592667a534b1048e30c543406d95330c1620564d1b32a583a0348791e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhepakteEnde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1267",
+      "dokumentnummer": "NOR12019009",
+      "hash": "sha256:56ef8f111fd30cf7ea85542be8509992dae6d8fc9d2158386efad541c877a121",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gluecksvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1268",
+      "dokumentnummer": "NOR12019010",
+      "hash": "sha256:1a00449e0347da5dee8d2dec0bf31623372963651ef08f7c1ac12812ea1f1507",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gluecksvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1269",
+      "dokumentnummer": "NOR12019011",
+      "hash": "sha256:3fceac16fc46846e38c14288aff2b5a3e077e55f1797c7db78e6501a83a8b20d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gluecksvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1270",
+      "dokumentnummer": "NOR12019012",
+      "hash": "sha256:e17b985a38a2fb0deb74eb31b0cc7e7c08d38ea07baa29ff80727a9f91ea4bf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1271",
+      "dokumentnummer": "NOR12019013",
+      "hash": "sha256:9be107b662bda5b12097179d4bc0e8c3932f47b2bda9105e9408812a0af49d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1272",
+      "dokumentnummer": "NOR12019014",
+      "hash": "sha256:5b005d0fc0e09c4a3f42e18c03fd84e62df0b9c308bf0d483339652f4b35e2e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1273",
+      "dokumentnummer": "NOR12019015",
+      "hash": "sha256:cae129f151fe51cd9ee552f893e12751ff11c5650f7cf65768e20054e9184d6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1274",
+      "dokumentnummer": "NOR12019016",
+      "hash": "sha256:fcbe9c23170fc03603e12c702d9b0a946cfcd0e98b046b676fe354032606bc02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1275",
+      "dokumentnummer": "NOR12019017",
+      "hash": "sha256:6a47b12818b14ac48b6a49d5a3ffc943491245b73f9329673ca6898be2568e01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Hoffnungskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1276",
+      "dokumentnummer": "NOR12019018",
+      "hash": "sha256:44e9f8157f18062994b3fe8e2e06173f473ad93abced4fd2cd8de1f51f4d9265",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Hoffnungskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1277",
+      "dokumentnummer": "NOR12019019",
+      "hash": "sha256:c24216cfaa22ef41844ab44f60ee5238597d9063d676f59bb2a41eb4132bd2d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Hoffnungskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1278",
+      "dokumentnummer": "NOR40173059",
+      "hash": "sha256:41bef6f5439a30c53c23acdaf315a527e316eadf955f1cab321f90c33ab34686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1279",
+      "dokumentnummer": "NOR40173060",
+      "hash": "sha256:2ffe13225f703b871744795220d35c404c176a357468c854079b31704e8a4ab3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1280",
+      "dokumentnummer": "NOR40173061",
+      "hash": "sha256:b4036befa25fc2f9449398d70c633ac7a74ba6602dc536a2c94865b3fecdaa16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1281",
+      "dokumentnummer": "NOR40173062",
+      "hash": "sha256:b5f283a3b71ee7c87269347e80f3678892464bc650be9e8c1463e99d4de75510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1282",
+      "dokumentnummer": "NOR40173063",
+      "hash": "sha256:abfafd36a72358af3913c7c78fc3b2283aefa57d7a8ae10b0092cfe985ee9d75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1283",
+      "dokumentnummer": "NOR40173064",
+      "hash": "sha256:ad4e7e844a49d98d426030f598afed5d9d1488b1fed1af63856e903ac9da0d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1284",
+      "dokumentnummer": "NOR12019026",
+      "hash": "sha256:87c70e5ae2d75bc4cc0331ed05a0656f91797cd447db2710fde92f92fa8b7153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1285",
+      "dokumentnummer": "NOR12019027",
+      "hash": "sha256:744816eb3299a7b9122846b4d4b98373cfaef509dff8b56ef02a7a46829f9ace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1286",
+      "dokumentnummer": "NOR12019028",
+      "hash": "sha256:7baf86454d329ca161c0de9cc9d50a0a510d2ae72062bcfa779a5a5e9f2b9c94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1287",
+      "dokumentnummer": "NOR12019029",
+      "hash": "sha256:ebfb39ae54a4736bcf630b75fb21bb3d7af96c1d9c61e8e649fbe226840c4672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "602",
+      "dokumentnummer": "NOR40172867",
+      "hash": "sha256:aac07b0388778012ff2d15c5791b21406d161f2ddaf4f0a59cbeecbcc152c6ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -86447,6 +86980,326 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1220",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1221",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1222",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1223",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1233",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1234",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1235",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1236",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1237",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1246",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1247",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhegattenVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1249",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1251",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1252",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1253",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1254",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1262",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Guetergemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1265",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhepakteEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1266",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/EhepakteEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1267",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gluecksvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1268",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gluecksvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1269",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gluecksvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1270",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1271",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1272",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1273",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1274",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WetteSpiel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1275",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Hoffnungskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1276",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Hoffnungskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1277",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Hoffnungskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1278",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1279",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1280",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1281",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1282",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1283",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbschaftskauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1284",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1285",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1286",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1287",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean"
       ]
     }
   ],

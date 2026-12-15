@@ -1679,6 +1679,16 @@ import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.ABGB.DienstvertragPflichten
 import AustrianLawLean.ABGB.Werkvertrag
 import AustrianLawLean.ABGB.WerkvertragEntgelt
+import AustrianLawLean.ABGB.Ausstattung
+import AustrianLawLean.ABGB.Guetergemeinschaft
+import AustrianLawLean.ABGB.EhegattenVermoegen
+import AustrianLawLean.ABGB.EhepakteEnde
+import AustrianLawLean.ABGB.Erbvertrag
+import AustrianLawLean.ABGB.Gluecksvertrag
+import AustrianLawLean.ABGB.WetteSpiel
+import AustrianLawLean.ABGB.Hoffnungskauf
+import AustrianLawLean.ABGB.Erbschaftskauf
+import AustrianLawLean.ABGB.Leibrente
 import AustrianLawLean.Faelle.Baumfaellung
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.WrBaumSchG.Bewilligung
