@@ -73,13 +73,20 @@ zu § 14 gefunden.
   (`neuerSatz`). Ob der Wortlaut („in dem Maß, das sich aus der Veränderung … gegenüber der für Jänner 2018
   verlautbarten Indexzahl ergibt“) das ausdrücklich so meint oder die Anpassung an der jeweils zuletzt
   herangezogenen Bemessungsgrundlage ansetzt, ist eine **Lesart**; die Beispiele verwenden erfundene
-  Indexzahlen, nicht die kundgemachten (Kundmachungen BGBl. II Nr. 80/2023 und Nr. 94/2026: nicht gelesen).
+  Indexzahlen, nicht die kundgemachten.
+* **Kundmachungen (im RIS gelesen am 14. 12. 2026, ganzer Text):** BGBl. II Nr. 80/2023, Art 7: „Die im § 14 Abs. 1
+  WEviG festgesetzte Pauschalentschädigung wird auf 0,49 Euro pro erfasster Person angehoben.“ (Art 9: „Diese
+  Kundmachung tritt am 1. April 2023 in Kraft.“) BGBl. II Nr. 94/2026, Art 2: „Die im § 14 Abs. 1 WEviG festgesetzte
+  Pauschalentschädigung wird auf 0,54 Euro pro erfasster Person angehoben.“ (Art 4: „Diese Kundmachung tritt am
+  1. Mai 2026 in Kraft.“) Beide bestätigen die Beträge und Daten der Anmerkung 1 (`satzAm`); die Kundmachungen
+  enthalten nur die Beträge, keine Indexzahlen oder Rechenschritte, daher bleibt `neuerSatz` eine Nachbildung
+  der Schwellenregel und Rundung des Abs 2, nicht der veröffentlichten Rechnung.
 * Die Zahl der erfassten Personen ist eine Eingabe.
 
 ## Nicht modelliert
 
 * Die tatsächlichen Indexzahlen, die Kundmachung im Bundesgesetzblatt und das Verhältnis zur Pauschale nach
-  § 15 Abs 1 EuWEG und § 21 Abs 1 VoBG (die BGBl. II Nr. 94/2026 gemeinsam anpasst).
+  § 15 Abs 1 EuWEG und § 21 Abs 1 VoBeG (die BGBl. II Nr. 94/2026 gemeinsam anpasst, Art 1 Z 2: 0,44 Euro je Stimmberechtigten).
 * Die Weiterleitung durch die Landeshauptmänner (Abs 3 Satz 2) und die Anweisung für Wien (Abs 4).
 * Die Zeit vor dem 1. Jänner 2018 (Wählerevidenzgesetz 1973): das Modell liefert dafür keinen Satz.
 
