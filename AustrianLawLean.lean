@@ -1417,6 +1417,7 @@ import AustrianLawLean.StGB.Analogieverbot
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Beurteilung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Befunde.Register
@@ -1565,6 +1566,13 @@ import AustrianLawLean.BVG.BundesratVorsitz
 import AustrianLawLean.BVG.Staatsvertraege
 import AustrianLawLean.BVG.Bundeshaushalt
 import AustrianLawLean.BVG.Kontrolle
+import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.BVG.Justiz
+import AustrianLawLean.BVG.Landesgesetz
+import AustrianLawLean.BVG.MittelbareBundesverwaltung
+import AustrianLawLean.BVG.Bildungsdirektion
+import AustrianLawLean.BVG.Gemeinde
+import AustrianLawLean.BVG.Gemeindeaufsicht
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
