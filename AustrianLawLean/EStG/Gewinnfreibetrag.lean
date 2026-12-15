@@ -845,7 +845,7 @@ def wohnbauanleiheErsatzRechtzeitig (tilgung anschaffung : Datum) : Bool :=
 theorem wohnbauanleihe_ersatz :
     gewinnerhoehungWohnbauanleiheCent 100000 10 40000 false = 60000 ∧ gewinnerhoehungWohnbauanleiheCent 100000 10 100000 false = 0 ∧
       gewinnerhoehungWohnbauanleiheCent 100000 10 150000 false = 0 ∧ gewinnerhoehungWohnbauanleiheCent 100000 10 0 false = 100000 ∧
-      gewinnerhoehungWohnbauanleiheCent 100000 48 0 false = 0 ∧
+      gewinnerhoehungWohnbauanleiheCent 100000 48 0 false = 0 ∧ gewinnerhoehungWohnbauanleiheCent 100000 10 0 true = 0 ∧
       kostenFuerNeuenFreibetragCent 100000 40000 = 60000 ∧ kostenFuerNeuenFreibetragCent 40000 100000 = 0 ∧
       wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 15⟩ = true ∧ wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 16⟩ = false ∧
       wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ = false ∧ wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = true := by decide
