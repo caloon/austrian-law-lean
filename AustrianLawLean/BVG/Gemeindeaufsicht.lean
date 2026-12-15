@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.BVG.Kompetenz
-import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.Grundlagen.Beurteilung
 
 /-!
 # Übertragener Wirkungsbereich, Gemeindeaufsicht und Selbstverwaltungskörper (Art 119, 119a, 120, 120a, 120b, 120c B-VG)
@@ -108,7 +108,7 @@ gestrichen.
 **Annahmen:** „Grobe Fahrlässigkeit“, „unbedingte Notwendigkeit“, „gemeinsames Interesse“ und „demokratische Grundsätze“ sind Wertungen des Aufrufers (Voreinstellung
 `offen`, soweit eine Voreinstellung besteht); die Zeitpunkte sind Parameter.
 
-**Mutationstest:** 33 Mutanten, 33 gültig, 33 getötet, 0 überlebt; alle Sätze und Definitionen mit Killer. (`tools/mutiere.py`)
+**Mutationstest:** 39 Mutanten, 36 gültig, 36 getötet, 0 überlebt, 3 ungültig; alle Sätze und Definitionen mit Killer. (`tools/mutiere.py`)
 
 ## Nicht modelliert
 
@@ -119,7 +119,7 @@ gestrichen.
 * @nicht-modelliert art119a/abs2/satz1: Recht des Landes zur Gebarungsüberprüfung auf Sparsamkeit, Wirtschaftlichkeit und Zweckmäßigkeit: Rechtsmaßstab ohne Zahl; die Frist steht in Satz 3.
 * @nicht-modelliert art119a/abs2/satz2: Übermittlungspflicht des Ergebnisses an den Bürgermeister ohne Frist; sie bestimmt nur den Beginn der Frist in Satz 3.
 * @nicht-modelliert art119a/abs4/satz3: Anmerkung des RIS (Abs 5 aufgehoben durch BGBl. I Nr. 51/2012); keine geltende Regel.
-* @nicht-modelliert art119a/abs6/satz1: Mitteilungspflicht „unverzüglich“ ohne Frist; die Aufhebung steht in `verordnungAufzuheben`.
+* @nicht-modelliert art119/abs3/satz2: Weisungsbindung der betrauten Organe an den Bürgermeister und Verweis auf die Verantwortlichkeit nach Abs 4; das Weisungsrecht ist eine Organisationsaussage ohne Zahl oder Frist, die Verantwortlichkeit steht in `amtsverlustMoeglich`.
 * @nicht-modelliert art119a/abs7/satz3: Gebot, die Aufsichtsmittel unter möglichster Schonung erworbener Rechte Dritter zu handhaben: Abwägungsregel ohne Zahl oder Frist.
 * @nicht-modelliert art119a/abs9/satz1: Parteistellung der Gemeinde im aufsichtsbehördlichen Verfahren und Beschwerderecht ans Verwaltungsgericht (Art 130 bis 132); Rechtsfolge ohne Voraussetzung, das Verwaltungsgerichtsverfahren liegt in einem anderen Paket.
 * @nicht-modelliert art119a/abs9/satz2: Parteistellung und Rechtsmittel (Revision beim Verwaltungsgerichtshof, Art 133; Beschwerde beim Verfassungsgerichtshof, Art 144, siehe `BVG.Beschwerde`); Rechtsfolge ohne Voraussetzung.
@@ -144,7 +144,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.BVG.Kompetenz (Gebietskoerperschaft)
-open AustrianLawLean.BVG.Gerichtsbarkeit (Beurteilung)
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 
 /-! ### Art 119: Übertragener Wirkungsbereich -/
 
@@ -188,7 +188,7 @@ theorem behoerde_faelle :
 
 /-- Art 119 Abs 4 Satz 1: Wegen Gesetzesverletzung sowie wegen Nichtbefolgung einer Verordnung oder einer Weisung können die Organe ihres Amtes verlustig
     erklärt werden, soweit ihnen Vorsatz oder grobe Fahrlässigkeit zur Last fällt. Grobe Fahrlässigkeit ist eine Wertung; ohne Verletzung ist es `nein`.
-    @key art119/abs4/satz1, art119/abs3/satz2 -/
+    @key art119/abs4/satz1 -/
 def amtsverlustMoeglich (verletzung vorsatz : Bool) (groberFahrlaessigkeit : Wertung) : Wertung :=
   und (ofBool verletzung) (oder (ofBool vorsatz) groberFahrlaessigkeit)
 
@@ -231,17 +231,39 @@ def auskunftspflicht (imEinzelfallVerlangt : Bool) : Option Bool := if imEinzelf
 /-- Beide Seiten. -/
 theorem auskunft_faelle : auskunftspflicht true = some true ∧ auskunftspflicht false = none := ⟨rfl, rfl⟩
 
-/-- Art 119a Abs 6 Satz 2: Die Aufsichtsbehörde hat gesetzwidrige Verordnungen nach Anhörung der Gemeinde durch Verordnung aufzuheben und die Gründe
-    gleichzeitig mitzuteilen. Die Aufhebung setzt Gesetzwidrigkeit (Wertung) und Anhörung voraus; ohne Anhörung oder bei feststehender Gesetzmäßigkeit `nein`,
-    auch bei offener Gesetzwidrigkeit.
-    @key art119a/abs6/satz2 -/
-def verordnungAufzuheben (gesetzwidrig : Wertung) (gemeindeAngehoert : Bool) : Wertung :=
-  und gesetzwidrig (ofBool gemeindeAngehoert)
+/-- Art 119a Abs 6 Satz 1: Die Gemeinde hat im eigenen Wirkungsbereich erlassene Verordnungen der Aufsichtsbehörde unverzüglich mitzuteilen. „Unverzüglich“
+    ist eine Wertung (ohne Zahl im Text); ohne Mitteilung ist die Pflicht verletzt (`nein`).
+    @key art119a/abs6/satz1 -/
+def mitteilungEntspricht (mitgeteilt : Bool) (unverzueglich : Wertung) : Wertung :=
+  und (ofBool mitgeteilt) unverzueglich
 
 /-- Alle Ausgänge. -/
+theorem mitteilung_verordnung_faelle :
+    mitteilungEntspricht true ja = ja ∧ mitteilungEntspricht true offen = offen ∧ mitteilungEntspricht true nein = nein ∧
+    mitteilungEntspricht false ja = nein := by decide
+
+/-- Die Aufhebung einer gesetzwidrigen Verordnung nach Art 119a Abs 6 Satz 2: die Pflicht und, getrennt davon, das vorgeschriebene Vorgehen. -/
+structure Aufhebung where
+  /-- Die Aufsichtsbehörde hat die Verordnung aufzuheben (`ja`), nicht (`nein`) oder es ist nicht entschieden (`offen`). -/
+  pflicht : Wertung
+  /-- Das Vorgehen entspricht dem Satz (Anhörung vor der Aufhebung, Gründe gleichzeitig mitgeteilt): `verletzt` oder `nichtAusgeschlossen`. -/
+  vorgehen : Beurteilung
+  deriving DecidableEq, Repr
+
+/-- Art 119a Abs 6 Satz 2: Die Aufsichtsbehörde hat gesetzwidrige Verordnungen nach Anhörung der Gemeinde durch Verordnung aufzuheben und die Gründe
+    gleichzeitig mitzuteilen. Die Pflicht hängt nur an der Gesetzwidrigkeit (Wertung); die Anhörung und die gleichzeitige Mitteilung der Gründe sind
+    Schritte des Verfahrens und bestimmen allein, ob das Vorgehen dem Satz entspricht, nicht, ob die Pflicht besteht.
+    @key art119a/abs6/satz2 -/
+def verordnungAufzuheben (gesetzwidrig : Wertung) (gemeindeAngehoert gruendeGleichzeitigMitgeteilt : Bool) : Aufhebung :=
+  { pflicht := gesetzwidrig
+    vorgehen := if gemeindeAngehoert && gruendeGleichzeitigMitgeteilt then .nichtAusgeschlossen else .verletzt }
+
+/-- Alle Ausgänge: Die Pflicht folgt nur der Gesetzwidrigkeit, auch ohne Anhörung; das Vorgehen braucht Anhörung und gleichzeitige Gründe. -/
 theorem aufhebung_beispiele :
-    verordnungAufzuheben ja true = ja ∧ verordnungAufzuheben ja false = nein ∧ verordnungAufzuheben offen true = offen ∧
-    verordnungAufzuheben offen false = nein ∧ verordnungAufzuheben nein true = nein := by decide
+    (verordnungAufzuheben ja true true).pflicht = ja ∧ (verordnungAufzuheben ja false true).pflicht = ja ∧
+    (verordnungAufzuheben offen true true).pflicht = offen ∧ (verordnungAufzuheben nein true true).pflicht = nein ∧
+    (verordnungAufzuheben ja true true).vorgehen = .nichtAusgeschlossen ∧ (verordnungAufzuheben ja false true).vorgehen = .verletzt ∧
+    (verordnungAufzuheben ja true false).vorgehen = .verletzt := by decide
 
 /-- Die Aufsichtsmittel. -/
 inductive Aufsichtsmittel where
@@ -251,18 +273,20 @@ inductive Aufsichtsmittel where
   | ersatzvornahme
   deriving DecidableEq, Repr
 
-/-- Art 119a Abs 7 Satz 2: Die Zulässigkeit der Ersatzvornahme als Aufsichtsmittel ist auf die Fälle unbedingter Notwendigkeit zu beschränken; für die
-    Auflösung sagt der Satz nichts (`offen`). Die Notwendigkeit ist eine Wertung.
+/-- Art 119a Abs 7 Satz 2: Die Zulässigkeit der Ersatzvornahme als Aufsichtsmittel ist auf die Fälle unbedingter Notwendigkeit zu beschränken. Das ist eine
+    notwendige Bedingung: `ja` heißt, Satz 2 steht der Ersatzvornahme nicht entgegen (nicht, dass sie zulässig ist), `nein`, dass er ihr feststehend widerspricht.
+    Die Notwendigkeit ist eine Wertung. Für die Auflösung des Gemeinderates sagt der Satz nichts (`none`).
     @key art119a/abs7/satz2 -/
-def aufsichtsmittelZulaessig (m : Aufsichtsmittel) (unbedingtNotwendig : Wertung) : Wertung :=
+def aufsichtsmittelNichtAusgeschlossen (m : Aufsichtsmittel) (unbedingtNotwendig : Wertung) : Option Wertung :=
   match m with
-  | .ersatzvornahme => unbedingtNotwendig
-  | .aufloesungGemeinderat => offen
+  | .ersatzvornahme => some unbedingtNotwendig
+  | .aufloesungGemeinderat => none
 
-/-- Ersatzvornahme: Wertung; Auflösung: nie `ja` oder `nein` auf Grund dieses Satzes. -/
+/-- Ersatzvornahme: Wertung; Auflösung: der Satz sagt nichts (`none`, unabhängig von der Eingabe). -/
 theorem ersatzvornahme_beispiele :
-    aufsichtsmittelZulaessig .ersatzvornahme ja = ja ∧ aufsichtsmittelZulaessig .ersatzvornahme nein = nein ∧
-    aufsichtsmittelZulaessig .ersatzvornahme offen = offen ∧ aufsichtsmittelZulaessig .aufloesungGemeinderat ja = offen := by decide
+    aufsichtsmittelNichtAusgeschlossen .ersatzvornahme ja = some ja ∧ aufsichtsmittelNichtAusgeschlossen .ersatzvornahme nein = some nein ∧
+    aufsichtsmittelNichtAusgeschlossen .ersatzvornahme offen = some offen ∧ aufsichtsmittelNichtAusgeschlossen .aufloesungGemeinderat ja = none ∧
+    aufsichtsmittelNichtAusgeschlossen .aufloesungGemeinderat nein = none := by decide
 
 /-- Art 119a Abs 8: Einzelne Maßnahmen der Gemeinde im eigenen Wirkungsbereich, durch die überörtliche Interessen in besonderem Maß berührt werden,
     können durch die zuständige Gesetzgebung an eine Genehmigung der Aufsichtsbehörde gebunden werden (Satz 1); als Versagungsgrund darf nur ein

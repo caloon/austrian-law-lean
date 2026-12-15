@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Beurteilung
 
 /-!
 # Ordentliche Gerichtsbarkeit und Richter (Art 82, 84, 86, 87a, 88, 88a B-VG)
@@ -84,7 +85,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 82 (1 T
 Altersgrenze und die Fristen nach Art 88 Abs 2 Satz 3 sind Parameter und stehen nicht im B-VG. „Nicht ausgeschlossen“ heißt nur, dass die
 verfassungsrechtlichen Voraussetzungen des Artikels erfüllt sind; die einfachgesetzlichen Voraussetzungen prüft das Modell nicht.
 
-**Mutationstest:** 73 Mutanten, 72 gültig, 72 getötet, 0 überlebt, 1 ungültig; alle Sätze und Definitionen mit Killer. Ein erster Überlebender (Mindestzahl bei null Stellen) wurde durch `mindestzahlVorschlag 0 = 0` getötet. (`tools/mutiere.py`)
+**Mutationstest:** 67 Mutanten, 66 gültig, 66 getötet, 0 überlebt, 1 ungültig; alle Sätze und Definitionen mit Killer. (`tools/mutiere.py`)
 
 ## Nicht modelliert
 
@@ -100,18 +101,7 @@ namespace AustrianLawLean.BVG.Gerichtsbarkeit
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-
-/-- Ergebnis einer verfassungsrechtlichen Vorprüfung: `verletzt` (eine Voraussetzung fehlt feststehend), `nichtAusgeschlossen` (die Voraussetzungen
-    des Artikels sind erfüllt; die einfachgesetzlichen Voraussetzungen prüft das Modell nicht) und `nichtErfasst` (der Fall liegt außerhalb des
-    Artikels). -/
-inductive Beurteilung where
-  /-- Eine Voraussetzung fehlt feststehend. -/
-  | verletzt
-  /-- Die verfassungsrechtlichen Voraussetzungen sind erfüllt. -/
-  | nichtAusgeschlossen
-  /-- Der Fall liegt außerhalb des Artikels. -/
-  | nichtErfasst
-  deriving DecidableEq, Repr
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 
 /-! ### Art 84: Militärgerichtsbarkeit -/
 
@@ -400,28 +390,32 @@ theorem sprengel_grenzfaelle :
 /-- Art 88a Satz 4: Sprengelrichter dürfen nur mit der Vertretung von Richtern nachgeordneter ordentlicher Gerichte oder des übergeordneten Gerichts
     betraut werden, und nur im Falle der Verhinderung dieser Richter oder dann, wenn diese wegen des Umfangs ihrer Aufgaben an deren Erledigung
     innerhalb einer angemessenen Frist gehindert sind. Ob die Frist angemessen ist, ist eine Wertung; eine feststehende Nichtvertretung oder eine
-    feststehende Nichtverhinderung schlägt ein offenes Merkmal.
+    feststehende Nichtverhinderung schlägt ein offenes Merkmal. Der Satz nennt nur notwendige Bedingungen („nur“): `ja` heißt, Satz 4 steht der Betrauung
+    nicht entgegen, nicht, dass sie zulässig ist; `nein`, dass sie ihm feststehend widerspricht (Konvention in `Grundlagen.Beurteilung`).
     @key art88a/t1/satz4 -/
-def betrauungZulaessig (vertretungEinesRichters verhindert : Bool) (ueberlastetInAngemessenerFrist : Wertung) : Wertung :=
+def betrauungNichtAusgeschlossen (vertretungEinesRichters verhindert : Bool) (ueberlastetInAngemessenerFrist : Wertung) : Wertung :=
   und (ofBool vertretungEinesRichters) (oder (ofBool verhindert) ueberlastetInAngemessenerFrist)
 
 /-- Ohne Vertretung nie zulässig (auch bei offener Überlastung); mit Vertretung und Verhinderung zulässig; mit Vertretung, ohne Verhinderung hängt
     es an der Wertung (ja, nein, offen). -/
 theorem betrauung_faelle :
-    betrauungZulaessig false true offen = nein ∧ betrauungZulaessig true true offen = ja ∧
-    betrauungZulaessig true false ja = ja ∧ betrauungZulaessig true false nein = nein ∧ betrauungZulaessig true false offen = offen := by decide
+    betrauungNichtAusgeschlossen false true offen = nein ∧ betrauungNichtAusgeschlossen true true offen = ja ∧
+    betrauungNichtAusgeschlossen true false ja = ja ∧ betrauungNichtAusgeschlossen true false nein = nein ∧ betrauungNichtAusgeschlossen true false offen = offen := by decide
 
 /-! ### Nichturteil (OGH RS0040740) -/
 
 /-- Ein Urteil ist ein Nichturteil, wenn ein Mitglied des Gerichts nicht zum Richter oder vom Gesetz zur Ausübung des Richteramtes bestellt wurde;
     bei Senatsgerichtsbarkeit genügt ein einziges solches Mitglied, weil der Senat als Ganzes Träger der Gerichtsbarkeit ist (OGH RS0040740, über den
-    Wortlaut von Art 86 bis 88 hinaus). Jedes Element der Liste sagt, ob das Mitglied bestellt war.
+    Wortlaut von Art 86 bis 88 hinaus). Jedes Element der Liste sagt, ob das Mitglied bestellt war. Der Rechtssatz nennt nur diese hinreichende
+    Bedingung: Ist ein Mitglied nicht bestellt, ist es ein Nichturteil (`some true`); sind alle bestellt, sagt der Rechtssatz nichts (`none`), denn
+    andere Gründe für ein Nichturteil schließt er nicht aus.
     @key art86/abs1 -/
-def istNichturteil (mitgliederBestellt : List Bool) : Bool := mitgliederBestellt.any (fun b => !b)
+def istNichturteil (mitgliederBestellt : List Bool) : Option Bool :=
+  if mitgliederBestellt.any (fun b => !b) then some true else none
 
-/-- Ein einziges nicht bestelltes Mitglied macht das Senatsurteil zum Nichturteil; sind alle bestellt, nicht. -/
+/-- Ein einziges nicht bestelltes Mitglied macht das Senatsurteil zum Nichturteil; sind alle bestellt, sagt der Rechtssatz nichts (`none`, nicht `false`). -/
 theorem nichturteil_ein_mitglied :
-    istNichturteil [true, true, false] = true ∧ istNichturteil [false] = true ∧ istNichturteil [true, true, true] = false ∧
-    istNichturteil [] = false := by decide
+    istNichturteil [true, true, false] = some true ∧ istNichturteil [false] = some true ∧ istNichturteil [true, true, true] = none ∧
+    istNichturteil [] = none := by decide
 
 end AustrianLawLean.BVG.Gerichtsbarkeit

@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.Grundlagen.Beurteilung
 
 /-!
 # Mittelbare Bundesverwaltung, Landeshauptmann und Landesregierung (Art 102, 103, 104, 105, 106, 109, 112 B-VG)
@@ -87,9 +87,12 @@ Bundes RS0053988, RS0053995, RS0009106, Straßenmeisterei RS0117795, Instanzenzu
 
 ## Befunde
 
-* **Katalog** (`katalog_anzahl`, `katalog_beispiele`): Der Katalog des Art 102 Abs 2 hat 44 Einträge; „Zollwesen“ und „öffentliches Auftragswesen“ stehen
-  darin, „Straßenpolizei“ nicht.
-* **Zustimmung der Länder** (`unmittelbar_beispiele`): Im Katalog ohne Zustimmung, sonst nur mit Zustimmung der beteiligten Länder.
+* **Katalog** (`katalog_anzahl`, `katalog_wortlaut`, `katalog_beispiele`): Der Katalog des Art 102 Abs 2 hat 44 Einträge, Wort für Wort gleich dem Text. Ob eine
+  Angelegenheit darunter fällt, ist eine Wertung: wörtlich genannt ist `ja`; eine andere Schreibweise oder Teilangelegenheit folgt der Zuordnung des Aufrufers
+  (keine Voreinstellung), nie ein stilles „nicht im Katalog“.
+* **Zustimmung der Länder** (`unmittelbar_beispiele`): Im Katalog ohne Zustimmung, sonst nur mit Zustimmung der beteiligten Länder; nicht zugeordnet bleibt offen.
+* **Schweigen bei Weitergabe und Art 104** (`weitergabe_faelle`, `art102_anwendbarkeit`): Führt der Landeshauptmann die Angelegenheit selbst, sagt Art 103 Abs 3 Satz 2
+  nichts (`none`); für andere als Privatwirtschaftsverwaltungs-Einrichtungen sagt Art 104 Abs 1 nichts (`none`).
 * **Notkompetenz, feststehend schlägt offen** (`notkompetenz_faelle`): Ohne unmittelbare Bundesverwaltung nie, auch bei offenen Wertungen.
 * **Hälfte beidseitig** (`anklage_quorum_grenzfaelle`): Bei neun Mitgliedern genügen fünf Anwesende, vier nicht; bei acht genügen vier.
 * **Immunität** (`verantwortung_beispiele`): In den drei genannten Fällen steht sie der Verantwortung nicht im Weg; in anderen Fällen sagt der Text nichts.
@@ -100,7 +103,7 @@ Bundes RS0053988, RS0053995, RS0009106, Straßenmeisterei RS0117795, Instanzenzu
 **Annahmen:** Der Katalog des Art 102 Abs 2 wird als Liste der wörtlichen Bezeichnungen geführt; die Zugehörigkeit einer Angelegenheit ist eine
 Tatsache, die der Aufrufer festlegt. Wertungen wie „offenkundig“, „unverzüglich“ und „sachlicher Zusammenhang“ sind `Wertung`-Parameter.
 
-**Mutationstest:** 81 Mutanten, 78 gültig, 78 getötet, 0 überlebt, 3 ungültig. Für `unmittelbarKatalog` und `imKatalog` erzeugt das Werkzeug keinen gültigen Mutanten; zwei von Hand gebaute Mutanten (Verneinung in `imKatalog`, umbenannter Katalogeintrag) werden von `katalog_anzahl` und `katalog_beispiele` getötet (Übersetzungsfehler). Ein erster Überlebender (Verneinung in `art102Anwendbar`) wurde durch `art102_anwendbarkeit` getötet. (`tools/mutiere.py`)
+**Mutationstest:** 94 Mutanten, 90 gültig, 90 getötet, 0 überlebt, 4 ungültig. Für `unmittelbarKatalog` erzeugt das Werkzeug keinen gültigen Mutanten (daher `katalog_anzahl` und `katalog_wortlaut` ohne brechenden Mutanten); von Hand gebaute Mutanten (umbenannter Eintrag „Zollwesen“, Verschreibung „Kartellrecht“ zu „Kartellwesen“) brechen `katalog_wortlaut` (Übersetzungsfehler). (`tools/mutiere.py`)
 
 ## Nicht modelliert
 
@@ -123,7 +126,7 @@ namespace AustrianLawLean.BVG.MittelbareBundesverwaltung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.BVG.Gerichtsbarkeit (Beurteilung)
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 
 /-! ### Art 102: Vollziehung des Bundes in den Ländern -/
 
@@ -180,14 +183,68 @@ def unmittelbarKatalog : List String :=
 /-- Der Katalog hat 44 Einträge. -/
 theorem katalog_anzahl : unmittelbarKatalog.length = 44 := by decide
 
-/-- Eine Angelegenheit steht im Katalog des Art 102 Abs 2 (genaue Bezeichnung des Textes).
+/-- Eine Angelegenheit steht im Katalog des Art 102 Abs 2. Die Zugehörigkeit hängt an der genauen Bezeichnung des Textes; was nicht wörtlich dort steht,
+    kann trotzdem unter einen Katalogpunkt fallen (eine Teilangelegenheit oder eine andere Schreibweise). Das ordnet der Aufrufer zu
+    (`zuordnung`: `ja` fällt unter den Katalog, `nein` fällt nicht darunter, `offen` nicht entschieden); eine wörtlich genannte Angelegenheit ist immer
+    `ja`. So wird eine abweichende Schreibweise nie als „nicht im Katalog“ gelesen.
     @key art102/abs2 -/
-def imKatalog (angelegenheit : String) : Bool := unmittelbarKatalog.contains angelegenheit
+def imKatalog (angelegenheit : String) (zuordnung : Wertung) : Wertung :=
+  if unmittelbarKatalog.contains angelegenheit then ja else zuordnung
 
-/-- Zugehörigkeit zum Katalog, beidseitig. -/
+/-- Der ganze Katalog, Wort für Wort aus dem Text des Art 102 Abs 2 (durch „;“ getrennt): jede Verschreibung, Verkürzung, Umstellung oder Auslassung
+    in `unmittelbarKatalog` bricht diesen Satz. -/
+theorem katalog_wortlaut : unmittelbarKatalog =
+    [ "Grenzvermarkung",
+    "Waren- und Viehverkehr mit dem Ausland",
+    "Zollwesen",
+    "Regelung und Überwachung des Eintrittes in das Bundesgebiet und des Austrittes aus ihm",
+    "Aufenthaltsrecht aus berücksichtigungswürdigen Gründen",
+    "Passwesen",
+    "Aufenthaltsverbot, Ausweisung und Abschiebung",
+    "Asyl",
+    "Auslieferung",
+    "Bundesfinanzen",
+    "Monopolwesen",
+    "Geld-, Kredit-, Börse- und Bankwesen",
+    "Maß- und Gewichts-, Normen- und Punzierungswesen",
+    "Justizwesen",
+    "Pressewesen",
+    "Aufrechterhaltung der öffentlichen Ruhe, Ordnung und Sicherheit einschließlich der ersten allgemeinen Hilfeleistung, jedoch mit Ausnahme der örtlichen Sicherheitspolizei",
+    "Vereins- und Versammlungsrecht",
+    "Fremdenpolizei und Meldewesen",
+    "Waffen-, Munitions- und Sprengmittelwesen, Schießwesen",
+    "Kartellrecht",
+    "Patentwesen sowie Schutz von Mustern, Marken und anderen Warenbezeichnungen",
+    "Verkehrswesen",
+    "Strom- und Schifffahrtspolizei",
+    "Post- und Fernmeldewesen",
+    "Bergwesen",
+    "Regulierung und Instandhaltung der Donau",
+    "Wildbachverbauung",
+    "Bau und Instandhaltung von Wasserstraßen",
+    "Vermessungswesen",
+    "Arbeitsrecht",
+    "Sozial- und Vertragsversicherungswesen",
+    "Pflegegeldwesen",
+    "Sozialentschädigungsrecht",
+    "geschäftlicher Verkehr mit Saat- und Pflanzgut, Futter-, Dünge- und Pflanzenschutzmitteln sowie mit Pflanzenschutzgeräten, einschließlich der Zulassung und bei Saat- und Pflanzgut auch der Anerkennung",
+    "Denkmalschutz",
+    "allgemeine Angelegenheiten des Schutzes personenbezogener Daten",
+    "Organisation und Führung der Bundespolizei",
+    "militärische Angelegenheiten",
+    "Angelegenheiten des Zivildienstes",
+    "Bevölkerungspolitik",
+    "land- und forstwirtschaftliches Schul- und Erziehungswesen in den Angelegenheiten des Art. 14a Abs. 2 sowie Zentrallehranstalten",
+    "Universitäts- und Hochschulwesen sowie das Erziehungswesen betreffend Studentenheime in diesen Angelegenheiten",
+    "Ausbildungspflicht für Jugendliche",
+    "öffentliches Auftragswesen" ] := by decide
+
+/-- Zugehörigkeit, alle Ausgänge: wörtlich genannt ist immer `ja`; eine andere Schreibweise folgt der Zuordnung des Aufrufers und ist nie `nein` ohne
+    sein Zutun. -/
 theorem katalog_beispiele :
-    imKatalog "Zollwesen" = true ∧ imKatalog "öffentliches Auftragswesen" = true ∧ imKatalog "Arbeitsrecht" = true ∧
-    imKatalog "Straßenpolizei" = false ∧ imKatalog "" = false := by decide
+    imKatalog "Zollwesen" nein = ja ∧ imKatalog "öffentliches Auftragswesen" offen = ja ∧ imKatalog "Arbeitsrecht" offen = ja ∧
+    imKatalog "Straßenpolizei" nein = nein ∧ imKatalog "Straßenpolizei" offen = offen ∧ imKatalog "Waffenwesen" offen = offen ∧
+    imKatalog "Waffenwesen" ja = ja ∧ imKatalog "" offen = offen := by decide
 
 /-- Wer in einem Land die Vollziehung des Bundes ausübt. -/
 inductive Vollziehungsart where
@@ -209,21 +266,23 @@ theorem vollziehungsart_faelle :
 
 /-- Art 102 Abs 4: Die Errichtung eigener Bundesbehörden für andere als die im Katalog bezeichneten Angelegenheiten kann nur mit Zustimmung der
     beteiligten Länder erfolgen. Dasselbe gilt für die Kundmachung eines Bundesgesetzes, das Bundesbehörden in mittelbarer Bundesverwaltung mit
-    Akten der Vollziehung betraut, außer bei Angelegenheiten des Katalogs (Abs 1 Satz 2). Das Ergebnis sagt, ob die Zustimmung nötig ist.
+    Akten der Vollziehung betraut, außer bei Angelegenheiten des Katalogs (Abs 1 Satz 2). Das Ergebnis sagt, ob die Zustimmung nötig ist (`ja`: nötig,
+    `nein`: im Katalog, `offen`: Zuordnung zum Katalog nicht entschieden; `zuordnung` wie bei `imKatalog`).
     @key art102/abs4 -/
-def zustimmungDerLaenderNoetig (angelegenheit : String) : Bool := !imKatalog angelegenheit
+def zustimmungDerLaenderNoetig (angelegenheit : String) (zuordnung : Wertung) : Wertung := nicht (imKatalog angelegenheit zuordnung)
 
 /-- Art 102 Abs 2 und 4: Eigene Bundesbehörden können eine Angelegenheit besorgen, wenn sie im Katalog steht (ohne Zustimmung) oder wenn die
     beteiligten Länder zugestimmt haben.
     @key art102/abs2, art102/abs4 -/
-def unmittelbarMoeglich (angelegenheit : String) (zustimmungDerLaender : Bool) : Bool :=
-  imKatalog angelegenheit || zustimmungDerLaender
+def unmittelbarMoeglich (angelegenheit : String) (zuordnung : Wertung) (zustimmungDerLaender : Bool) : Wertung :=
+  oder (imKatalog angelegenheit zuordnung) (ofBool zustimmungDerLaender)
 
-/-- Alle Ausgänge: Katalog ohne Zustimmung möglich; andere nur mit Zustimmung. -/
+/-- Alle Ausgänge: Katalog ohne Zustimmung möglich; andere nur mit Zustimmung; eine nicht entschiedene Zuordnung bleibt offen. -/
 theorem unmittelbar_beispiele :
-    unmittelbarMoeglich "Zollwesen" false = true ∧ unmittelbarMoeglich "Straßenpolizei" false = false ∧
-    unmittelbarMoeglich "Straßenpolizei" true = true ∧ zustimmungDerLaenderNoetig "Zollwesen" = false ∧
-    zustimmungDerLaenderNoetig "Straßenpolizei" = true := by decide
+    unmittelbarMoeglich "Zollwesen" nein false = ja ∧ unmittelbarMoeglich "Straßenpolizei" nein false = nein ∧
+    unmittelbarMoeglich "Straßenpolizei" nein true = ja ∧ unmittelbarMoeglich "Straßenpolizei" offen false = offen ∧
+    unmittelbarMoeglich "Straßenpolizei" offen true = ja ∧ zustimmungDerLaenderNoetig "Zollwesen" nein = nein ∧
+    zustimmungDerLaenderNoetig "Straßenpolizei" nein = ja ∧ zustimmungDerLaenderNoetig "Straßenpolizei" offen = offen := by decide
 
 /-- Art 102 Abs 5: Wird in einem Land in Angelegenheiten der unmittelbaren Bundesverwaltung die sofortige Erlassung von Maßnahmen zur Abwehr eines
     offenkundigen, nicht wieder gutzumachenden Schadens für die Allgemeinheit nötig, und sind die obersten Organe des Bundes wegen höherer Gewalt dazu
@@ -254,9 +313,10 @@ theorem uebertragung_faelle :
     uebertragungAnMitglieder false offen = nein := by decide
 
 /-- Art 103 Abs 3 Satz 2: Führt der Landeshauptmann die Angelegenheit nicht selbst, ist er verpflichtet, die Weisung weiterzugeben und ihre
-    Durchführung zu überwachen. Führt er sie selbst, besteht die Weitergabepflicht nicht.
+    Durchführung zu überwachen. Führt er sie selbst, sagt der Satz nichts (`none`; ob dann keine Pflicht besteht, steht nicht im Text).
     @key art103/abs3/satz2 -/
-def weitergabepflicht (landeshauptmannFuehrtSelbst : Bool) : Bool := !landeshauptmannFuehrtSelbst
+def weitergabepflicht (landeshauptmannFuehrtSelbst : Bool) : Option Bool :=
+  if landeshauptmannFuehrtSelbst then none else some true
 
 /-- Art 103 Abs 3 Satz 2: Die Weitergabe muss unverzüglich, unverändert und auf schriftlichem Wege geschehen. „Unverzüglich“ ist eine Wertung.
     @key art103/abs3/satz2 -/
@@ -265,7 +325,7 @@ def weitergabeEntspricht (schriftlich unveraendert : Bool) (unverzueglich : Wert
 
 /-- Alle Ausgänge der Weitergabe und der Pflicht. -/
 theorem weitergabe_faelle :
-    weitergabepflicht false = true ∧ weitergabepflicht true = false ∧
+    weitergabepflicht false = some true ∧ weitergabepflicht true = none ∧
     weitergabeEntspricht true true ja = ja ∧ weitergabeEntspricht true true offen = offen ∧
     weitergabeEntspricht false true ja = nein ∧ weitergabeEntspricht true false offen = nein ∧
     weitergabeEntspricht true true nein = nein := by decide
@@ -286,10 +346,11 @@ theorem mitglied_faelle :
 /-- Art 104 Abs 1: Die Bestimmungen des Art 102 gelten nicht für Einrichtungen zur Besorgung der Geschäfte des Bundes als Träger von Privatrechten
     (Art 17).
     @key art104/abs1 -/
-def art102Anwendbar (einrichtungFuerPrivatwirtschaftsverwaltung : Bool) : Bool := !einrichtungFuerPrivatwirtschaftsverwaltung
+def art102Anwendbar (einrichtungFuerPrivatwirtschaftsverwaltung : Bool) : Option Bool :=
+  if einrichtungFuerPrivatwirtschaftsverwaltung then some false else none
 
-/-- Art 102 gilt für die Privatwirtschaftsverwaltung nicht, sonst schon. -/
-theorem art102_anwendbarkeit : art102Anwendbar true = false ∧ art102Anwendbar false = true := ⟨rfl, rfl⟩
+/-- Art 102 gilt für die Privatwirtschaftsverwaltung nicht (`some false`); für andere Einrichtungen sagt Art 104 Abs 1 nichts (`none`, nicht `true`). -/
+theorem art102_anwendbarkeit : art102Anwendbar true = some false ∧ art102Anwendbar false = none := ⟨rfl, rfl⟩
 
 /-- Wie weit ein Widerruf reicht. -/
 inductive Widerruf where

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.Grundlagen.Beurteilung
+import AustrianLawLean.BVG.Mandatare
 
 /-!
 # Landtag und Landesgesetz: Immunität, Zustandekommen, Notverordnung, Zustimmung der Bundesregierung (Art 96, 97, 98 B-VG)
@@ -10,8 +11,9 @@ Das Modul erfasst, was an diesen Artikeln eine Rechenregel hat: die Verfolgung e
 Landtages nach der Rechtsprechung zur Immunität (Art 96 Abs 1), die Voraussetzungen eines Landesgesetzes (Art 97 Abs 1), die Zustimmung der
 Bundesregierung bei Mitwirkung von Bundesorganen (Art 97 Abs 2), die vorläufigen gesetzändernden Verordnungen der Landesregierung samt ihren
 Schranken (Art 97 Abs 3 und 4) und die Zustimmung der Bundesregierung zu einem Gesetzesbeschluss mit der Frist von acht Wochen (Art 98). Die
-Immunität der Mitglieder des Nationalrates (Art 57), der Verzicht auf das Mandat (Art 56) und die Öffentlichkeit der Sitzungen (Art 32 und 33) stehen
-im Text zu Art 96 nur als Verweise; die Module dazu gehören zu einem anderen Paket und sind hier nicht importiert. Die Landesverfassungen stehen in
+Immunität der Mitglieder des Nationalrates (Art 57) rechnet das Modul `BVG.Mandatare`; Art 96 Abs 1 erklärt sie sinngemäß für die Landtagsabgeordneten
+und das Modul baut darauf auf. Der Verzicht auf das Mandat (Art 56) und die Öffentlichkeit der Sitzungen (Art 32 und 33) stehen im Text zu Art 96
+nur als Verweise. Die Landesverfassungen stehen in
 den Modulen unter `Landesverfassung`.
 
 Zitate:
@@ -47,23 +49,27 @@ RS0053375, Verjährung RS0053950, Ehrverletzung durch Gemeindebedienstete RS0053
 ## Spannungen
 
 **Wortlautfragen:**
-* Art 96 Abs 1 verweist für die Immunität der Landtagsabgeordneten auf Art 57. Der Inhalt der Immunität (Verfolgung nur bei offensichtlich fehlendem
-  Zusammenhang mit der politischen Tätigkeit, Einholung der Entscheidung auf Verlangen) steht nicht im Text von Art 96, sondern im Rechtssatz OGH
-  RS0053508, der Art 57 Abs 3 in einer früheren Fassung (BGBl 1979/134) zitiert. Das Modell rechnet nach dem Rechtssatz; ob Art 57 heute noch genau so
-  lautet, wurde nicht geprüft (Art 57 liegt in einem anderen Paket).
+* Art 96 Abs 1 erklärt Art 57 „sinngemäß“ für anwendbar. Das Modul liest Art 57 in der geltenden Fassung (Abs 2 Verhaftung und Hausdurchsuchung brauchen
+  die Zustimmung auch bei offensichtlich fehlendem Zusammenhang; Abs 3 Satz 1 „Ansonsten“ für jede andere Verfolgung; Satz 3 die Verfolgung unterbleibt
+  auf Verlangen; Abs 4 die Zustimmung gilt nach acht Wochen als erteilt, die tagungsfreie Zeit zählt nicht) und rechnet über `BVG.Mandatare`. OGH
+  RS0053508 zitiert noch die Fassung BGBl 1979/134 (ohne „Ansonsten“ und ohne Abs 2); das Modell folgt dem geltenden Text. Was „sinngemäß“ für den
+  Landtag ändert (Landtag statt Nationalrat, Landtagspräsident, die tagungsfreie Zeit des Landtages), ist Parameter oder Eingabe; die Landesverfassungen
+  regeln das Nähere.
 * Art 97 Abs 3 nennt als Voraussetzungen „offenkundig“, „nicht wieder gutzumachend“, „nicht rechtzeitig zusammentreten kann“, „höhere Gewalt“. Das
   sind Wertungen; das Modell führt sie als `Wertung` mit Voreinstellung `offen`.
 * Art 98 Satz 2: „innerhalb von acht Wochen nach dem Tag, an dem der Gesetzesbeschluss beim Bundeskanzleramt eingelangt ist“. Wie bei Art 42 Abs 3
   rechnet das Modell acht Wochen als 56 Tage nach dem Einlangen; ob ein Fristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag
-  rückt (Art 5 EuFrÜb), wurde nicht geprüft.
+  rückt, wurde nicht geprüft.
 * Art 98 Satz 3 sagt nur, was vor Ablauf der Frist gilt; nach Ablauf gilt die Zustimmung als erteilt, wenn keine Verweigerung mitgeteilt wurde.
   Eine verspätete Verweigerung ist nach dem Wortlaut wirkungslos (Annahme).
 
 ## Befunde
 
 * **Ein Drittel genügt, ein Mitglied weniger nicht** (`einholung_grenzfaelle`): Bei neun Ausschussmitgliedern verlangen drei die Einholung, zwei nicht.
-* **Zustimmung oder offensichtlich kein Zusammenhang** (`verfolgung_faelle`): Ohne Zustimmung bleibt die Verfolgung bei offenem Zusammenhang offen;
-  steht ein Zusammenhang fest, ist sie unzulässig.
+* **Zustimmung des Landtages nach Maßnahme** (`landtag_zustimmung_faelle`): Verhaftung (außer auf frischer Tat bei einem Verbrechen) und Hausdurchsuchung
+  brauchen sie immer; jede andere Verfolgung nur, wenn der Zusammenhang nicht offensichtlich fehlt.
+* **Verfolgung unterbleibt und Frist** (`landtag_verfolgung_unterbleibt`, `landtag_frist_faelle`): Auf Verlangen unterbleibt jede Verfolgungshandlung; die
+  Zustimmung gilt nach acht Wochen als erteilt (wie `Mandatare.zustimmungsfrist_grenze`).
 * **Notverordnung, feststehend schlägt offen** (`notverordnung_beispiele`): Eine einzige verletzte Schranke macht sie unzulässig, auch wenn die
   Wertungen offen sind; ohne Schranke und mit offenen Wertungen bleibt sie offen.
 * **Die Acht-Wochen-Frist beidseitig** (`zustimmung_stand_beispiele`): Am 56. Tag noch offen, am 57. Tag gilt die Zustimmung als erteilt; eine
@@ -73,13 +79,12 @@ RS0053375, Verjährung RS0053950, Ehrverletzung durch Gemeindebedienstete RS0053
 **Annahmen:** Die Beurkundung und Gegenzeichnung bestimmt die Landesverfassung; das Modell nimmt sie als Tatsachen. Die Zahl der Ausschussmitglieder
 und die Tage seit dem Einlangen sind Parameter.
 
-**Mutationstest:** 49 Mutanten, 49 gültig, 49 getötet, 0 überlebt; alle Sätze und Definitionen mit Killer. Ein erster Überlebender (Ausschuss mit genau einem Mitglied in `einholungNoetig`) wurde durch einen Grenzfall getötet. (`tools/mutiere.py`)
+**Mutationstest:** 41 Mutanten, 37 gültig, 37 getötet, 0 überlebt, 4 ungültig; `landtagZustimmungsstand` ist ein reiner Aufruf von `Mandatare.zustimmungsstand` und hat keinen gültigen Mutanten, `landtag_frist_faelle` hat deshalb keinen brechenden; ein von Hand gebauter Mutant (Ergebnis fest `erteilt`) bricht den Satz, und die Sätze des Moduls `BVG.Mandatare` prüfen die Rechenregel selbst. (`tools/mutiere.py`)
 
 ## Nicht modelliert
 
 * @nicht-modelliert art96/abs2: Verweisvorschrift (Art 32 und 33 gelten auch für die Sitzungen der Landtage); die Artikel liegen in einem anderen Paket.
 * @nicht-modelliert art96/abs3: Ermächtigung an den Landesgesetzgeber („kann“) mit Verweis auf Art 56 Abs 2 bis 4; diese Artikel liegen in einem anderen Paket.
-* @nicht-modelliert art97/abs3/satz2: Pflicht „unverzüglich“ ohne Zahl oder Frist, zu erfüllen gegenüber der Bundesregierung; die Wertung „unverzüglich“ hat kein Merkmal im Text.
 * @nicht-modelliert art97/abs3/satz3: Pflicht, den Landtag einzuberufen, sobald das Hindernis für sein Zusammentreten weggefallen ist, mit Verweis auf Art 18 Abs 4 (anderes Paket); keine Zahl und keine Frist.
 * @nicht-modelliert art98/t1/satz1: Pflicht zur Bekanntgabe „unmittelbar“ nach der Beschlussfassung ohne Frist; die Acht-Wochen-Frist ab Einlangen steht in Satz 2.
 
@@ -88,37 +93,66 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.BVG.Landesgesetz
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.BVG.Gerichtsbarkeit (Beurteilung)
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 
 /-! ### Art 96: Immunität der Landtagsabgeordneten -/
 
-/-- Art 96 Abs 1 mit Art 57 Abs 3 nach OGH RS0053508: Ein Mitglied des Landtages darf ohne Zustimmung des Landtages wegen einer strafbaren Handlung
-    nur verfolgt werden, wenn diese offensichtlich in keinem Zusammenhang mit der politischen Tätigkeit steht. Mit Zustimmung ist die Verfolgung
-    zulässig; ohne Zustimmung hängt sie an der Wertung des Zusammenhangs (`offen`, wenn nicht entschieden). Die Vernehmung als Beschuldigter ohne
-    Zustimmung der gesetzgebenden Körperschaft verletzt das Gesetz (OGH RS0053504).
+open AustrianLawLean.BVG.Mandatare (Massnahme Zustimmung)
+
+/-- Art 96 Abs 1 mit Art 57 Abs 2 und 3 Satz 1: Bedarf die Maßnahme gegen ein Mitglied des Landtages der Zustimmung des Landtages (`ja`), ist keine nötig
+    (`nein`) oder hängt es von einer offenen Wertung ab (`offen`)? Die Verhaftung braucht sie außer bei Ergreifung auf frischer Tat bei Verübung eines
+    Verbrechens, die Hausdurchsuchung immer, jede andere Verfolgung nur, wenn die Tat nicht offensichtlich ohne Zusammenhang mit der politischen Tätigkeit
+    ist. Das gilt für die Verhaftung, die Hausdurchsuchung und die behördliche Verfolgung, nicht für Äußerungen und Abstimmungen (Art 57 Abs 1). Die
+    Rechenregel liegt in `Mandatare.zustimmungErforderlich`; die Vernehmung als Beschuldigter ohne Zustimmung verletzt das Gesetz (OGH RS0053504).
     @key art96/abs1 -/
-def verfolgungZulaessig (zustimmungLandtag : Bool) (offensichtlichKeinZusammenhang : Wertung) : Wertung :=
-  oder (ofBool zustimmungLandtag) offensichtlichKeinZusammenhang
+def zustimmungDesLandtagesErforderlich (m : Massnahme) (frischeTatBeiVerbrechen : Bool) (offensichtlichOhneZusammenhang : Wertung) : Wertung :=
+  Mandatare.zustimmungErforderlich m frischeTatBeiVerbrechen offensichtlichOhneZusammenhang
 
-/-- Alle Ausgänge: mit Zustimmung `ja`; ohne Zustimmung gleich der Wertung (`ja`, `nein`, `offen`). -/
-theorem verfolgung_faelle :
-    verfolgungZulaessig true nein = ja ∧ verfolgungZulaessig true offen = ja ∧
-    verfolgungZulaessig false ja = ja ∧ verfolgungZulaessig false nein = nein ∧ verfolgungZulaessig false offen = offen := by decide
+/-- Alle drei Maßnahmen und ihre Ausgänge für den Landtag. -/
+theorem landtag_zustimmung_faelle :
+    zustimmungDesLandtagesErforderlich .verhaftung true offen = nein ∧ zustimmungDesLandtagesErforderlich .verhaftung false ja = ja ∧
+    zustimmungDesLandtagesErforderlich .hausdurchsuchung false ja = ja ∧
+    zustimmungDesLandtagesErforderlich .sonstigeVerfolgung false ja = nein ∧
+    zustimmungDesLandtagesErforderlich .sonstigeVerfolgung false nein = ja ∧
+    zustimmungDesLandtagesErforderlich .sonstigeVerfolgung false offen = offen := by decide
 
-/-- Art 96 Abs 1 mit Art 57 Abs 3 nach OGH RS0053508: Die zur Verfolgung berufene Behörde entscheidet den Zusammenhang als Vorfrage selbst; sie hat
+/-- Art 96 Abs 1 mit Art 57 Abs 3 Satz 2 nach OGH RS0053508: Die zur Verfolgung berufene Behörde entscheidet den Zusammenhang als Vorfrage selbst; sie hat
     die Entscheidung des Landtages einzuholen, wenn dies der Abgeordnete oder ein Drittel der Mitglieder des mit diesen Angelegenheiten betrauten
     ständigen Ausschusses verlangt (ein Drittel: dreimal die Zahl der Verlangenden mindestens die Zahl der Mitglieder; ohne Mitglieder nie).
     @key art96/abs1 -/
 def einholungNoetig (verlangtVomAbgeordneten : Bool) (verlangendeMitglieder ausschussmitglieder : Nat) : Bool :=
-  verlangtVomAbgeordneten || (0 < ausschussmitglieder && ausschussmitglieder ≤ 3 * verlangendeMitglieder)
+  Mandatare.entscheidungEinzuholen verlangtVomAbgeordneten verlangendeMitglieder ausschussmitglieder
 
 /-- Grenzfälle beidseitig: bei neun Ausschussmitgliedern genügen drei Verlangende, zwei nicht; der Abgeordnete allein genügt immer; ohne Ausschuss
     kein Verlangen. -/
 theorem einholung_grenzfaelle :
     einholungNoetig false 3 9 = true ∧ einholungNoetig false 2 9 = false ∧ einholungNoetig true 0 9 = true ∧
     einholungNoetig false 0 0 = false ∧ einholungNoetig false 1 1 = true ∧ einholungNoetig false 4 10 = true ∧ einholungNoetig false 3 10 = false := by decide
+
+/-- Art 96 Abs 1 mit Art 57 Abs 3 Satz 3: Im Falle eines solchen Verlangens hat jede behördliche Verfolgungshandlung sofort zu unterbleiben oder ist
+    abzubrechen (`some true`); ohne Verlangen sagt der Satz nichts (`none`).
+    @key art96/abs1 -/
+def verfolgungUnterbleibt (verlangt : Bool) : Option Bool := Mandatare.verfolgungMussUnterbleiben verlangt
+
+/-- Beide Seiten. -/
+theorem landtag_verfolgung_unterbleibt :
+    verfolgungUnterbleibt true = some true ∧ verfolgungUnterbleibt false = none := ⟨rfl, rfl⟩
+
+/-- Art 96 Abs 1 mit Art 57 Abs 4: Die Zustimmung des Landtages gilt als erteilt, wenn er über das Ersuchen nicht innerhalb von acht Wochen (56 Tage ohne den
+    Tag des Ersuchens; die tagungsfreie Zeit `frei` des Landtages zählt nicht) entschieden hat. Die Rechenregel liegt in `Mandatare.zustimmungsstand`.
+    @key art96/abs1 -/
+def landtagZustimmungsstand (frei : Datum → Bool) (ersuchen heute : Datum) (entscheidung : Option (Datum × Bool)) : Zustimmung :=
+  Mandatare.zustimmungsstand frei ersuchen heute entscheidung
+
+/-- Ersuchen am 1. Februar 2027: am 29. März noch ausstehend, am 30. März gilt die Zustimmung als erteilt; eine Verweigerung am 29. März wirkt. -/
+theorem landtag_frist_faelle :
+    landtagZustimmungsstand (fun _ => false) ⟨2027, 2, 1⟩ ⟨2027, 3, 29⟩ none = .ausstehend ∧
+    landtagZustimmungsstand (fun _ => false) ⟨2027, 2, 1⟩ ⟨2027, 3, 30⟩ none = .erteilt ∧
+    landtagZustimmungsstand (fun _ => false) ⟨2027, 2, 1⟩ ⟨2027, 3, 29⟩ (some (⟨2027, 3, 29⟩, false)) = .verweigert := by
+  decide +kernel
 
 /-! ### Art 97: Landesgesetz -/
 
@@ -215,6 +249,17 @@ theorem notverordnung_beispiele :
     { musterNotverordnung with veraeussertLandesvermoegen := true }.zulaessig = nein ∧
     { musterNotverordnung with betrifftLandarbeiterkammern := true }.zulaessig = nein := by decide
 
+/-- Art 97 Abs 3 Satz 2: Die vorläufigen gesetzändernden Verordnungen sind von der Landesregierung unverzüglich der Bundesregierung zur Kenntnis zu bringen.
+    „Unverzüglich“ ist eine Wertung (ohne Zahl im Text); ohne Mitteilung ist die Pflicht verletzt (`nein`), mit Mitteilung hängt es an der Wertung.
+    @key art97/abs3/satz2 -/
+def kenntnisgabeEntspricht (mitgeteilt : Bool) (unverzueglich : Wertung) : Wertung :=
+  und (ofBool mitgeteilt) unverzueglich
+
+/-- Alle Ausgänge. -/
+theorem kenntnisgabe_faelle :
+    kenntnisgabeEntspricht true ja = ja ∧ kenntnisgabeEntspricht true offen = offen ∧ kenntnisgabeEntspricht true nein = nein ∧
+    kenntnisgabeEntspricht false ja = nein := by decide
+
 /-! ### Art 98: Zustimmung der Bundesregierung zu einem Gesetzesbeschluss -/
 
 /-- Art 98 Satz 2: acht Wochen sind im Modell 56 Tage (wie Art 42 Abs 3 im Modul `BVG.Bundesrat`). -/
@@ -254,21 +299,23 @@ theorem zustimmung_stand_beispiele :
     zustimmungStand 56 false (some 56) = .verweigert ∧ zustimmungStand 60 false (some 57) = .alsErteiltGeltend ∧
     zustimmungStand 10 true none = .ausdruecklichErteilt ∧ zustimmungStand 10 true (some 5) = .widerspruechlich := by decide
 
-/-- Art 98 Satz 3: Vor Ablauf der Frist darf die Kundmachung nur erfolgen, wenn die Bundesregierung die ausdrückliche Zustimmung mitgeteilt hat;
-    gilt die Zustimmung als erteilt, ist die Kundmachung nach Ablauf zulässig. Bei Verweigerung oder offener Frist ist sie nicht zulässig; bei
-    Widerspruch sagt der Text nichts (`none`).
+/-- Art 98 Satz 3: Vor Ablauf der Frist darf die Kundmachung nur erfolgen, wenn die Bundesregierung die ausdrückliche Zustimmung mitgeteilt hat. Der Satz
+    nennt nur eine notwendige Bedingung vor Fristablauf: Bei Verweigerung oder offener Frist ohne ausdrückliche Zustimmung ist die Kundmachung
+    `verletzt`; sonst ist sie `nichtAusgeschlossen` (nicht „zulässig“: ob nach Fristablauf oder bei als erteilt geltender Zustimmung weitere Erfordernisse
+    bestehen, sagt Art 98 nicht). Bei Widerspruch (Zustimmung und rechtzeitige Verweigerung) sagt der Text nichts (`none`).
     @key art98/t1/satz3 -/
-def kundmachungZulaessig : Zustimmungsstand → Option Bool
-  | .ausdruecklichErteilt => some true
-  | .alsErteiltGeltend => some true
-  | .verweigert => some false
-  | .nochOffen => some false
+def kundmachungNichtAusgeschlossen : Zustimmungsstand → Option Beurteilung
+  | .ausdruecklichErteilt => some .nichtAusgeschlossen
+  | .alsErteiltGeltend => some .nichtAusgeschlossen
+  | .verweigert => some .verletzt
+  | .nochOffen => some .verletzt
   | .widerspruechlich => none
 
 /-- Alle fünf Stände. -/
 theorem kundmachung_beispiele :
-    kundmachungZulaessig .ausdruecklichErteilt = some true ∧ kundmachungZulaessig .alsErteiltGeltend = some true ∧
-    kundmachungZulaessig .verweigert = some false ∧ kundmachungZulaessig .nochOffen = some false ∧
-    kundmachungZulaessig .widerspruechlich = none := by decide
+    kundmachungNichtAusgeschlossen .ausdruecklichErteilt = some .nichtAusgeschlossen ∧
+    kundmachungNichtAusgeschlossen .alsErteiltGeltend = some .nichtAusgeschlossen ∧
+    kundmachungNichtAusgeschlossen .verweigert = some .verletzt ∧ kundmachungNichtAusgeschlossen .nochOffen = some .verletzt ∧
+    kundmachungNichtAusgeschlossen .widerspruechlich = none := by decide
 
 end AustrianLawLean.BVG.Landesgesetz

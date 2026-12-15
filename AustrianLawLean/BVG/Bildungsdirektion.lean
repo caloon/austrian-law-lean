@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.Grundlagen.Beurteilung
 import AustrianLawLean.BVG.Justiz
 import AustrianLawLean.BVG.Landesgesetz
 
@@ -77,7 +77,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 113 (0 
 **Annahmen:** Die Fallgruppen des Art 113 Abs 1 und 2 sind als Tatsachen des Aufrufers gegeben (der Verweis auf Art 14 wird nicht ausgerechnet); die
 Bestellung läuft nach der Klemmregel von `Datum.plusJahre`.
 
-**Mutationstest:** 38 Mutanten, 36 gültig, 36 getötet, 0 überlebt, 2 ungültig; alle Sätze und Definitionen mit Killer. (`tools/mutiere.py`)
+**Mutationstest:** 40 Mutanten, 38 gültig, 38 getötet, 0 überlebt, 2 ungültig; alle Sätze und Definitionen mit Killer. (`tools/mutiere.py`)
 
 ## Nicht modelliert
 
@@ -91,7 +91,7 @@ Bestellung läuft nach der Klemmregel von `Datum.plusJahre`.
 * @nicht-modelliert art113/abs8/satz1: Ermächtigung des Landesgesetzgebers („kann vorgesehen werden“, der Landeshauptmann stehe als Präsident vor) ohne Voraussetzung.
 * @nicht-modelliert art113/abs8/satz2: Ermächtigung des Landeshauptmannes, ein Mitglied der Landesregierung durch Verordnung zu betrauen, ohne Voraussetzung.
 * @nicht-modelliert art113/abs8/satz5: Weisungen können auch unmittelbar an den Bildungsdirektor gerichtet werden; Weg ohne Zahl oder Frist.
-* @nicht-modelliert art113/abs8/satz6: Pflicht des Präsidenten, Weisungen in Bundesangelegenheiten unverzüglich dem Bundesminister zur Kenntnis zu bringen; „unverzüglich“ ohne Frist.
+* @nicht-modelliert art113/abs8/satz3: Verweis (Abs 7 gilt für den Präsidenten); die Weisungsbindung des Bildungsdirektors an den Präsidenten steht in Satz 4 und wird in `praesidentAlsQuelle` gerechnet.
 * @nicht-modelliert art113/abs9/satz1: Pflicht von Bund und Land, die „erforderliche Zahl“ an Bediensteten zuzuweisen; der Text nennt keine Zahl.
 * @nicht-modelliert art113/abs9/satz2: Dienst- und Fachaufsicht des Bildungsdirektors über alle Bediensteten in der Bildungsdirektion ohne Voraussetzung.
 * @nicht-modelliert art113/abs10/satz2: Ermächtigung des Bundesgesetzes, ein Einvernehmen mit der Landesregierung vorzusehen, ohne Voraussetzung.
@@ -104,7 +104,7 @@ namespace AustrianLawLean.BVG.Bildungsdirektion
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.BVG.Gerichtsbarkeit (Beurteilung)
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 open AustrianLawLean.BVG.Justiz (Gesetzgeber)
 open AustrianLawLean.BVG.Landesgesetz (zustimmungBeiMitwirkung)
 
@@ -270,9 +270,9 @@ theorem weisungsgeber_beispiele :
     weisungsgeber .bundesvollziehung = .bundesminister ∧ weisungsgeber .landesvollziehung = .landesregierung ∧
     weisungsgeber .uebergreifend = .bundesministerImEinvernehmenMitLandesregierung := ⟨rfl, rfl, rfl⟩
 
-/-- Art 113 Abs 8 Satz 3 und 4: Sieht ein Landesgesetz einen Präsidenten vor, gilt Abs 7 auch für den Präsidenten, und der Bildungsdirektor ist an dessen
-    Weisungen gebunden: Bei einem Präsidenten kommt er als Quelle hinzu.
-    @key art113/abs8/satz3, art113/abs8/satz4 -/
+/-- Art 113 Abs 8 Satz 4: Sieht ein Landesgesetz einen Präsidenten vor, ist der Bildungsdirektor an dessen Weisungen gebunden: Bei einem Präsidenten kommt er
+    als Quelle hinzu.
+    @key art113/abs8/satz4 -/
 def praesidentAlsQuelle (praesidentVorgesehen : Bool) (a : Angelegenheit) : List Weisungsquelle :=
   if praesidentVorgesehen then [weisungsgeber a, .praesident] else [weisungsgeber a]
 
@@ -281,6 +281,17 @@ theorem weisungsquellen_beispiele :
     praesidentAlsQuelle false .bundesvollziehung = [.bundesminister] ∧
     praesidentAlsQuelle true .bundesvollziehung = [.bundesminister, .praesident] ∧
     praesidentAlsQuelle true .uebergreifend = [.bundesministerImEinvernehmenMitLandesregierung, .praesident] := by decide
+
+/-- Art 113 Abs 8 Satz 6: Der Präsident hat Weisungen an den Bildungsdirektor in Angelegenheiten der Bundesvollziehung unverzüglich dem zuständigen
+    Bundesminister zur Kenntnis zu bringen. „Unverzüglich“ ist eine Wertung (ohne Zahl im Text); ohne Kenntnisgabe ist die Pflicht verletzt (`nein`).
+    @key art113/abs8/satz6 -/
+def kenntnisgabeEntspricht (mitgeteilt : Bool) (unverzueglich : Wertung) : Wertung :=
+  und (ofBool mitgeteilt) unverzueglich
+
+/-- Alle Ausgänge. -/
+theorem kenntnisgabe_faelle :
+    kenntnisgabeEntspricht true ja = ja ∧ kenntnisgabeEntspricht true offen = offen ∧ kenntnisgabeEntspricht true nein = nein ∧
+    kenntnisgabeEntspricht false ja = nein := by decide
 
 /-! ### Abs 10: Bundesgesetz -/
 

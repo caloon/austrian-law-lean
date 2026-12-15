@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.Grundlagen.Beurteilung
 
 /-!
 # Gemeinde: Stellung, Verbände, Organe, Wirkungsbereich, Gemeindewachkörper (Art 115, 116, 116a, 116b, 117, 118, 118a B-VG)
@@ -129,6 +129,9 @@ RS0004512; Säumnisbeschwerde RS0054037; Statutarstadt RS0049952; Landstreichere
   eine Auslegungsfrage.
 * Art 117 Abs 3 sagt „die einfache Mehrheit der in beschlussfähiger Anzahl anwesenden Mitglieder“; die beschlussfähige Anzahl nennt der Text nicht. Das
   Modell nimmt sie als Parameter. Andere Beschlusserfordernisse „für bestimmte Angelegenheiten“ rechnet es nicht.
+* Art 117 Abs 3 lässt zwei Lesarten zu: Mehrheit der Anwesenden (Enthaltungen wirken wie Nein, `beschlussGefasst`) oder Mehrheit der abgegebenen Stimmen
+  (`beschlussGefasstAbgegeben`). Ohne Enthaltungen stimmen sie überein (`lesarten_ohne_enthaltung`), mit Enthaltungen nicht (`lesarten_mit_enthaltung`);
+  das Modell wählt keine.
 * Art 117 Abs 2 Satz 4: Die Bedingungen für Unionsbürger legt die Wahlordnung fest; das Modell führt sie als Wertung.
 * Art 116a Abs 1 Satz 3: „ist durch Verordnung zu erteilen, wenn …“. Der Satz nennt hinreichende Voraussetzungen; ob die Behörde bei fehlenden
   Voraussetzungen versagen muss oder darf, sagt er nicht. Das Modell führt nur den Anspruch (`ja`, `nein` heißt: kein Anspruch nach diesem Satz, nicht: Versagung).
@@ -150,7 +153,7 @@ RS0004512; Säumnisbeschwerde RS0054037; Statutarstadt RS0049952; Landstreichere
 **Annahmen:** Die beschlussfähige Anzahl, der Wahlinhalt (Verhältniswahl, Wahlkreise) und die Bedingungen der Unionsbürgerwahl sind Parameter oder Tatsachen des
 Aufrufers. Die Katalogliste des Art 118 Abs 3 ist nicht abschließend („insbesondere“); was nicht darin steht, bleibt offen (`none`).
 
-**Mutationstest:** 156 Mutanten, 150 gültig, 150 getötet, 0 überlebt, 6 ungültig. Im ersten Lauf überlebten 28 Mutanten (`grundstueckZugeordnet`, `wahlkoerperGliederung`, Ziffern in `gewaehrleistetBehoerdlich`); sie wurden durch `grundstueck_grenzfaelle`, `wahlkoerper_alle_faelle` und `katalog_ziffern` getötet. (`tools/mutiere.py`)
+**Mutationstest:** 171 Mutanten, 165 gültig, 165 getötet, 0 überlebt, 6 ungültig; alle Sätze und Definitionen mit Killer (der Katalog des Art 118 Abs 3 durch `katalog_wortlaut`). (`tools/mutiere.py`)
 
 ## Nicht modelliert
 
@@ -185,7 +188,7 @@ namespace AustrianLawLean.BVG.Gemeinde
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.BVG.Gerichtsbarkeit (Beurteilung)
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 
 /-! ### Art 116: Stellung der Gemeinde -/
 
@@ -400,6 +403,7 @@ theorem aufenthalt_grenzfaelle :
 
 /-- Art 117 Abs 2 Satz 5 und 6: Die Wahlordnung kann bestimmen, dass die Wähler ihr Wahlrecht in Wahlkreisen ausüben, von denen jeder ein geschlossenes
     Gebiet umfassen muss; eine Gliederung der Wählerschaft in andere Wahlkörper ist nicht zulässig.
+    Gibt es gar keine Gliederung, sind beide Angaben zu bejahen (die Voraussetzung ist dann leer erfüllt).
     @key art117/abs2/satz5, art117/abs2/satz6 -/
 def wahlkoerperGliederung (nurWahlkreise jederWahlkreisGeschlossen : Bool) : Beurteilung :=
   if nurWahlkreise && jederWahlkreisGeschlossen then .nichtAusgeschlossen else .verletzt
@@ -415,6 +419,26 @@ theorem wahlkoerper_alle_faelle :
     @key art117/abs3 -/
 def beschlussGefasst (beschlussfaehigeAnzahl anwesend dafuer : Nat) : Bool :=
   beschlussfaehigeAnzahl ≤ anwesend && anwesend < 2 * dafuer
+
+/-- Art 117 Abs 3, zweite Lesart: Die Mehrheit der abgegebenen Stimmen (Enthaltungen zählen nicht gegen den Antrag): mindestens die beschlussfähige Anzahl
+    anwesend und mehr Stimmen dafür als dagegen. Der Text sagt „einfache Mehrheit der … anwesenden Mitglieder“, was auch die erste Lesart (`beschlussGefasst`,
+    Enthaltungen wirken wie Nein) trägt; welche gilt, regelt der Text nicht.
+    @key art117/abs3 -/
+def beschlussGefasstAbgegeben (beschlussfaehigeAnzahl anwesend dafuer dagegen : Nat) : Bool :=
+  beschlussfaehigeAnzahl ≤ anwesend && dagegen < dafuer
+
+/-- Ohne Enthaltungen (jeder Anwesende stimmt) sind die beiden Lesarten gleich. -/
+theorem lesarten_ohne_enthaltung (b a d g : Nat) (h : a = d + g) :
+    beschlussGefasst b a d = beschlussGefasstAbgegeben b a d g := by
+  subst h
+  rw [Bool.eq_iff_iff]
+  simp [beschlussGefasst, beschlussGefasstAbgegeben]
+  omega
+
+/-- Mit Enthaltungen weichen sie ab: Bei zehn Anwesenden, vier dafür, einer dagegen, fünf enthalten, ist der Antrag nach der zweiten Lesart angenommen und
+    nach der ersten nicht. -/
+theorem lesarten_mit_enthaltung :
+    beschlussGefasst 6 10 4 = false ∧ beschlussGefasstAbgegeben 6 10 4 1 = true := by decide
 
 /-- Grenzfälle beidseitig: Bei zehn Anwesenden sechs dafür ja, fünf nicht (Stimmengleichheit); bei beschlussfähiger Anzahl sechs und fünf Anwesenden
     ist nicht beschlussfähig. -/
@@ -492,18 +516,25 @@ theorem eigener_wirkungsbereich_beispiele :
     zustaendigkeitEigenerWirkungsbereich false false ja ja = offen ∧ zustaendigkeitEigenerWirkungsbereich false false nein ja = nein ∧
     zustaendigkeitEigenerWirkungsbereich false false ja offen = offen := by decide
 
-/-- Der Katalog des Art 118 Abs 3 (Ziffern und Angelegenheiten, wörtlich; nicht abschließend, „insbesondere“).
+/-- Der Katalog des Art 118 Abs 3, je Angelegenheit mit ihrer Ziffer (wörtlich; nicht abschließend, „insbesondere“). Wo eine Ziffer mehrere Angelegenheiten
+    nennt (Z 1, 3, 4, 7, 9), steht jede einzeln darin; Z 7 steht auch mit dem ganzen Wortlaut.
     @key art118/abs3/satz1, art118/abs3/z1, art118/abs3/z2, art118/abs3/z3, art118/abs3/z4, art118/abs3/z5, art118/abs3/z6, art118/abs3/z7, art118/abs3/z8, art118/abs3/z9, art118/abs3/z10, art118/abs3/z11 -/
 def gewaehrleistetBehoerdlich : List (Nat × String) :=
-  [ (1, "Bestellung der Gemeindeorgane unbeschadet der Zuständigkeit überörtlicher Wahlbehörden; Regelung der inneren Einrichtungen zur Besorgung der Gemeindeaufgaben"),
+  [ (1, "Bestellung der Gemeindeorgane unbeschadet der Zuständigkeit überörtlicher Wahlbehörden"),
+    (1, "Regelung der inneren Einrichtungen zur Besorgung der Gemeindeaufgaben"),
     (2, "Bestellung der Gemeindebediensteten und Ausübung der Diensthoheit unbeschadet der Zuständigkeit überörtlicher Disziplinar-, Qualifikations- und Prüfungskommissionen"),
-    (3, "örtliche Sicherheitspolizei (Art. 15 Abs. 2), örtliche Veranstaltungspolizei"),
-    (4, "Verwaltung der Verkehrsflächen der Gemeinde, örtliche Straßenpolizei"),
+    (3, "örtliche Sicherheitspolizei (Art. 15 Abs. 2)"),
+    (3, "örtliche Veranstaltungspolizei"),
+    (4, "Verwaltung der Verkehrsflächen der Gemeinde"),
+    (4, "örtliche Straßenpolizei"),
     (5, "Flurschutzpolizei"),
     (6, "örtliche Marktpolizei"),
+    (7, "örtliche Gesundheitspolizei"),
     (7, "örtliche Gesundheitspolizei, insbesondere auch auf dem Gebiet des Hilfs- und Rettungswesens sowie des Leichen- und Bestattungswesens"),
     (8, "Sittlichkeitspolizei"),
-    (9, "örtliche Baupolizei; örtliche Feuerpolizei; örtliche Raumplanung"),
+    (9, "örtliche Baupolizei"),
+    (9, "örtliche Feuerpolizei"),
+    (9, "örtliche Raumplanung"),
     (10, "außergerichtliche Vermittlung von Streitigkeiten in den Angelegenheiten des Zivilrechtswesens und des Strafrechtswesens"),
     (11, "freiwillige Feilbietungen beweglicher Sachen") ]
 
@@ -513,12 +544,35 @@ def gewaehrleistetBehoerdlich : List (Nat × String) :=
 def gewaehrleistet (angelegenheit : String) : Option Bool :=
   if gewaehrleistetBehoerdlich.any (fun p => p.2 == angelegenheit) then some true else none
 
-/-- Die Ziffern des Katalogs laufen lückenlos von 1 bis 11. -/
-theorem katalog_ziffern : gewaehrleistetBehoerdlich.map (·.1) = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] := by decide
+/-- Die Ziffern des Katalogs laufen lückenlos von 1 bis 11; mehrere Angelegenheiten einer Ziffer stehen hintereinander. -/
+theorem katalog_ziffern :
+    gewaehrleistetBehoerdlich.map (·.1) = [1, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 9, 10, 11] := by decide
+
+/-- Der ganze Katalog, Eintrag für Eintrag aus dem Text (Ziffer und Angelegenheit): jede Verschreibung, Auslassung oder falsche Ziffer in
+    `gewaehrleistetBehoerdlich` bricht diesen Satz. -/
+theorem katalog_wortlaut : gewaehrleistetBehoerdlich =
+    [ (1, "Bestellung der Gemeindeorgane unbeschadet der Zuständigkeit überörtlicher Wahlbehörden"),
+    (1, "Regelung der inneren Einrichtungen zur Besorgung der Gemeindeaufgaben"),
+    (2, "Bestellung der Gemeindebediensteten und Ausübung der Diensthoheit unbeschadet der Zuständigkeit überörtlicher Disziplinar-, Qualifikations- und Prüfungskommissionen"),
+    (3, "örtliche Sicherheitspolizei (Art. 15 Abs. 2)"),
+    (3, "örtliche Veranstaltungspolizei"),
+    (4, "Verwaltung der Verkehrsflächen der Gemeinde"),
+    (4, "örtliche Straßenpolizei"),
+    (5, "Flurschutzpolizei"),
+    (6, "örtliche Marktpolizei"),
+    (7, "örtliche Gesundheitspolizei"),
+    (7, "örtliche Gesundheitspolizei, insbesondere auch auf dem Gebiet des Hilfs- und Rettungswesens sowie des Leichen- und Bestattungswesens"),
+    (8, "Sittlichkeitspolizei"),
+    (9, "örtliche Baupolizei"),
+    (9, "örtliche Feuerpolizei"),
+    (9, "örtliche Raumplanung"),
+    (10, "außergerichtliche Vermittlung von Streitigkeiten in den Angelegenheiten des Zivilrechtswesens und des Strafrechtswesens"),
+    (11, "freiwillige Feilbietungen beweglicher Sachen") ] := by decide
 
 /-- Der Katalog hat elf Ziffern; genannte Angelegenheiten sind gewährleistet, andere offen. -/
 theorem katalog_beispiele :
-    gewaehrleistetBehoerdlich.length = 11 ∧ gewaehrleistet "Flurschutzpolizei" = some true ∧
+    gewaehrleistetBehoerdlich.length = 17 ∧ gewaehrleistet "Flurschutzpolizei" = some true ∧ gewaehrleistet "örtliche Straßenpolizei" = some true ∧
+    gewaehrleistet "örtliche Veranstaltungspolizei" = some true ∧ gewaehrleistet "örtliche Raumplanung" = some true ∧
     gewaehrleistet "freiwillige Feilbietungen beweglicher Sachen" = some true ∧ gewaehrleistet "Schulerhaltung" = none := by decide
 
 /-- Die Instanzenzug-Lage im eigenen Wirkungsbereich. -/

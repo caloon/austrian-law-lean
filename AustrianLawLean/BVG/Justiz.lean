@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.BVG.Gerichtsbarkeit
+import AustrianLawLean.Grundlagen.Beurteilung
 
 /-!
 # Verhandlungsgrundsätze, Laienrichter, Oberster Gerichtshof, Trennung von Justiz und Verwaltung (Art 90, 90a, 91, 92, 93, 94 B-VG)
@@ -114,7 +114,7 @@ namespace AustrianLawLean.BVG.Justiz
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.BVG.Gerichtsbarkeit (Beurteilung)
+open AustrianLawLean.Grundlagen.Beurteilung (Beurteilung)
 
 /-! ### Art 90: Verhandlung und Anklageprozess -/
 
