@@ -61,7 +61,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 492 (70 Treffer, die erst
 
 **Wortlaut:** § 497 ABGB (`NOR12018225`): Wer das Recht hat, Wasser zu leiten, ist „auch berechtigt, die dazu nöthigen Röhren, Rinnen und Schleußen auf eigene Kosten anzulegen“. Vom Betreten zur Reinigung und Instandhaltung spricht der Wortlaut nicht.
 
-**Rechtsprechung:** OGH RS0011812 (`ECLI:AT:OGH0002:1982:RS0011812`) und RS0011764 (`ECLI:AT:OGH0002:1970:RS0011764`): Das Wasserleitungsrecht umfasse das Betreten des dienenden Grundstücks zur Reinigung und Instandhaltung; der Eigentümer sei zu verständigen, sofern nicht Gefahr im Verzug ist.
+**Rechtsprechung:** OGH RS0011812 (`ECLI:AT:OGH0002:1982:RS0011812`): Das Wasserleitungsrecht umfasse das Betreten des dienenden Grundstücks zur Reinigung und Instandhaltung; der Eigentümer sei zu verständigen, sofern nicht Gefahr im Verzug ist. RS0011764 (`ECLI:AT:OGH0002:1970:RS0011764`) sagt nur, der Leitungsberechtigte dürfe die zur Reinigung und Instandhaltung erforderlichen Arbeiten auf dem dienstbaren Grund vornehmen und einen Dritten damit beauftragen.
 
 **Modell:** Der Wortlaut trifft keine Aussage; die Rechtsprechung gibt dem Leitungsberechtigten das Betretungsrecht zur Reinigung und Instandhaltung und legt ihm die Pflicht auf, den Eigentümer zu verständigen, sofern nicht Gefahr im Verzug ist. `Lesart497` führt beide (`wortlaut_schweigt_zum_betreten`, `betretungsrecht_nach_rechtsprechung`, `verstaendigungspflicht_ausser_gefahr`). Die Verständigung ist nach dem Rechtssatz eine Pflicht, keine Bedingung des Betretungsrechts; das Modell sagt nicht, das Betreten ohne Verständigung sei unzulässig (der Rechtssatz sagt es nicht ausdrücklich).
 
@@ -261,7 +261,7 @@ def anlagenKosten497 (hatLeitungsrecht : Bool) : Option Traeger497 :=
 def masszulaessig497 (anlage bedarfHerrschenderGrund : Nat) : Bool :=
   decide (anlage ≤ bedarfHerrschenderGrund)
 
-/-- Lesart zum Betreten des dienenden Grundes zur Instandhaltung: der Wortlaut des § 497 schweigt, die Rechtsprechung gibt das Betretungsrecht (RS0011812, RS0011764). -/
+/-- Lesart zum Betreten des dienenden Grundes zur Instandhaltung: der Wortlaut des § 497 schweigt, die Rechtsprechung gibt das Betretungsrecht (RS0011812; die Arbeiten selbst RS0011764). -/
 inductive Lesart497 where
   | wortlaut
   | rechtsprechung

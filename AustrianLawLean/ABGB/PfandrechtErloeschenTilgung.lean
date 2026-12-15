@@ -128,6 +128,7 @@ structure Vorgang467 where
 
 /-- § 467 ABGB: Das Pfandrecht erlischt, wenn die Sache zerstört wird, der Gläubiger sich seines Rechtes gesetzmäßig begibt oder die Sache dem
     Schuldner ohne Vorbehalt zurückstellt. Die Rechtsprechung erweitert die Rückstellung auf die unbefristete Rückgabe unter Vorbehalt (RS0010363)
+    und lässt das Pfandrecht bei bloß vorübergehender Überlassung (RS0015189) und beim Abhandenkommen ohne Willen des Gläubigers (RS0011459)
     bestehen. Sonst trifft § 467 keine Aussage. Steht der Untergang der Sache oder ein gesetzmäßiger Verzicht fest, erlischt das Pfandrecht (feststehend
     schlägt offen); ist die Gesetzmäßigkeit des Verzichts offen und erlischt das Pfandrecht nicht ohnehin durch die Rückgabe, bleibt die Folge offen. -/
 def folge467 (l : Lesart467) (v : Vorgang467) : Folge :=
