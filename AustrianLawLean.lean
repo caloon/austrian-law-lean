@@ -1492,6 +1492,14 @@ import AustrianLawLean.StGG.Religionsgemeinschaften
 import AustrianLawLean.StGG.Unterricht
 import AustrianLawLean.BVG.Individualantrag
 import AustrianLawLean.BVG.SchuleNeutralitaet
+import AustrianLawLean.BVG.Staatsgrundlagen
+import AustrianLawLean.BVG.Staatsmerkmale
+import AustrianLawLean.BVG.SchulwesenLandForst
+import AustrianLawLean.BVG.Vergabe
+import AustrianLawLean.BVG.Vereinbarungen
+import AustrianLawLean.BVG.Vollziehung
+import AustrianLawLean.BVG.EUMitwirkung
+import AustrianLawLean.BVG.EUBeschluesse
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
