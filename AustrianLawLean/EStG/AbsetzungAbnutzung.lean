@@ -75,9 +75,11 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * **Unabhängigkeit vom Jahresabschluss (`absetzung_unabhaengig_vom_jahresabschluss`):** Der Parameter für die Aktivierung hat gewollt keine Wirkung.
 * **Unkörperliche Wirtschaftsgüter (`unkoerperlich_beispiele`):** Die zweite Gruppe des § 7 Abs 1a Z 1 lit b („ausgenommen bleiben“) ist als immer ausgenommen gelesen.
 
-**Annahmen:**
+**Annahmen:** Beträge in Cent; der Höchstsatz der degressiven Absetzung ist 30 Prozent; Rundung abgerundet. Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
-**Annahmen:** Beträge in Cent; der Höchstsatz der degressiven Absetzung ist 30 Prozent; Rundung abgerundet.
+## Mutationstest
+
+Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`betriebsgewoehnlicheNutzungsdauerJahre`, `ausgenommenGebraucht`, `ausgenommenFossil`) sind bewusste Durchreichungen eines Merkmals; `ausgenommenFossil` unterscheidet die Merkmale Energieerzeugungsanlage mit fossiler Energie, Tank- und Zapfanlage und Luftfahrzeug nicht, der Aufrufer gibt das Ergebnis ein.
 
 ## Nicht modelliert
 
@@ -145,8 +147,9 @@ theorem degressiver_satz_grenze :
     @key p7/abs1a/satz2 -/
 def degressivJahrCent (restbuchwertCent prozent : Nat) : Nat := restbuchwertCent * prozent / 100
 
-/-- Restbuchwert nach `n` Jahren degressiver Absetzung mit dem Satz `prozent` (Absetzung im ersten Jahr mit
-    ganzem Jahresbetrag; zur Halbjahresregel siehe unten). -/
+/-- Restbuchwert nach `n` Jahren degressiver Absetzung mit dem Satz `prozent`. Ohne Halbjahresregel: Das erste Jahr
+    wird mit dem ganzen Jahresbetrag gerechnet; die Halbjahresregel des Abs 2 (`jahresbetragImNutzungsjahrCent`) ist mit der
+    degressiven Absetzung nicht verbunden (der Aufrufer rechnet das erste Jahr selbst). -/
 def restbuchwertNachJahren (anschaffungskostenCent prozent : Nat) : Nat → Nat
   | 0 => anschaffungskostenCent
   | n + 1 =>
@@ -417,7 +420,8 @@ theorem einheit_beispiel :
 /-- Bei Gewinnermittlung nach § 4 Abs 3 kann der Betrag im Jahr der Verausgabung voll abgesetzt werden (Satz 3); Betriebsausgabe
     im Jahr (Cent). Die Absetzung kann nach Satz 2 unabhängig von der Behandlung im unternehmensrechtlichen Jahresabschluss
     erfolgen: Der Parameter für die handelsrechtliche Aktivierung ist daher gewollt ohne Wirkung (siehe
-    `absetzung_unabhaengig_vom_jahresabschluss`).
+    `absetzung_unabhaengig_vom_jahresabschluss`). Die Funktion hat keinen Parameter für die Gewinnermittlungsart: Der Aufrufer
+    wendet sie nur bei Gewinnermittlung nach § 4 Abs 3 an; für andere Gewinnermittlungen sagt Satz 3 nichts.
     @key p13/t1/satz2
     @key p13/t1/satz3 -/
 def betriebsausgabeImJahrCent (kostenCent : Nat) (_handelsrechtlichAktiviert : Bool) (verausgabungsJahr jahr : Nat) : Nat :=

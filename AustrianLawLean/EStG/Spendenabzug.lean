@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Spenden und Zuwendungen aus dem Betriebsvermögen (§§ 4a bis 4d EStG 1988)
@@ -202,9 +203,11 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * **Gegenleistung (`gegenleistung_grenze`):** § 4a Abs 7 Z 4 „insoweit“ ist als Schwelle gelesen (erst ab dem Doppelten der Gegenleistung ist der Überschuss abzugsfähig); der Wortlaut lässt auch eine andere Lesart zu.
 * **Fünf Jahre (`fuenf_jahre_grenze`) und Rücklage (`ruecklage_grenze`):** Beide Grenzen sind beidseitig geprüft.
 
-**Annahmen:**
+**Annahmen:** Beträge in Cent; abgerundet, wo das Gesetz zur Rundung schweigt. Die Aufnahme einer Körperschaft in die Liste ist Eingabe. Fristen: Zwei Jahre ab Rechtskraft und neun Monate nach dem Abschlussstichtag enden am gleichen Kalendertag (letzter Tag noch rechtzeitig, Klemmregel von `Datum.plusMonate`); 99 Jahre ab Errichtung: erst der Tag nach dem Jahrestag zählt als abgelaufen; die fünf vorangegangenen Kalenderjahre schließen das Prüfjahr selbst aus (dort offen). Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
-**Annahmen:** Beträge in Cent; abgerundet, wo das Gesetz zur Rundung schweigt. Die Aufnahme einer Körperschaft in die Liste ist Eingabe.
+## Mutationstest
+
+Kein Mutant überlebt, keine Definition ohne Mutanten.
 
 ## Nicht modelliert
 
@@ -216,11 +219,10 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * @nicht-modelliert p4a/abs4/z3/satz1: Einleitungssatz zu den Voraussetzungen lit a bis e für alle Körperschaften.
 * @nicht-modelliert p4a/abs4/z3/lita: Glaubhaftmachung von Maßnahmen zur Datenübermittlung: Verfahrensvoraussetzung ohne Zahl oder Frist.
 * @nicht-modelliert p4a/abs4/z3/litc: Vermögensbindung bei Auflösung der Körperschaft: Satzungsinhalt, der nicht gerechnet werden kann.
-* @nicht-modelliert p4a/abs4/z3/litd: Ausschluss bei rechtskräftiger Verbandsgeldbuße (zwei Jahre) oder Verurteilung bzw. Strafe von Entscheidungsträgern (fünf Kalenderjahre): Straf- und Verwaltungsvorgänge außerhalb des Modells; die Fristen hängen am Eintritt der Rechtskraft, der nicht Eingabe ist.
 * @nicht-modelliert p4a/abs4/z3/lite: Verbot der systematischen Förderung strafbarer Handlungen (insbesondere Strafenbegleichung in nicht bloß untergeordnetem Ausmaß): Wertung ohne Zahl im Gesetz.
 * @nicht-modelliert p4a/abs5/satz1: Einleitungssatz zu den Verfahrensregeln (Antrag, Aufrechterhaltung, Aberkennung).
 * @nicht-modelliert p4a/abs5/z1: Antrag auf Zuerkennung: elektronisches Formular, Übermittlung durch Parteienvertreter über FinanzOnline, beizulegende Rechtsgrundlage, Format durch Verordnung; Verfahrensvorschrift ohne Rechenregel.
-* @nicht-modelliert p4a/abs5/z2: Meldung zur Aufrechterhaltung innerhalb von neun Monaten nach dem Ende des Rechnungsjahres und Bestätigung durch den Wirtschaftsprüfer; Verfahrensfrist ohne Eingabe des Rechnungsjahres, die zu rechnen wäre.
+* @nicht-modelliert p4a/abs5/z2: Pflicht zur Bestätigung durch den Wirtschaftsprüfer bei Abschlussprüfungspflicht (Satz 1), sinngemäße Geltung von § 275 UGB (Satz 2), Übermittlung der geänderten und erstmaligen Rechtsgrundlage (Satz 4 und 5): Verfahrens- und Nachweispflichten ohne Zahl; die Neun-Monats-Frist des Satzes 3 ist in `bestaetigungRechtzeitig` gerechnet.
 * @nicht-modelliert p4a/abs5/z3: Bescheid des Finanzamts über die erstmalige Zuerkennung, Aufnahme in die Liste und deren Veröffentlichung: Verwaltungsakt; die Wirkung (aufrechte Anerkennung) steht in `AustrianLawLean.EStG.Spendenabzug.aufrechteAnerkennung`.
 * @nicht-modelliert p4a/abs5/z4: Widerruf bei Wegfall der Voraussetzungen oder Unterbleiben der Meldungen nach angemessener Nachfrist und Eintragung in die Liste: Verwaltungsakt ohne Rechenregel; die Wirkung des Eintrags steht in `AustrianLawLean.EStG.Spendenabzug.aufrechteAnerkennung`.
 * @nicht-modelliert p4a/abs5/z5/satz1: Aufschiebende Wirkung der Beschwerde gegen den Widerruf auf Antrag: Verfahrensvorschrift.
@@ -237,7 +239,6 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * @nicht-modelliert p4b/abs1/z4: Zuwendungen an Rechtsträger nach dem Publizistikförderungsgesetz sind nicht abzugsfähig (wie § 4a Abs 7 Z 3).
 * @nicht-modelliert p4b/abs1/z5: Voraussetzung der aufrechten Anerkennung aus der Liste zum Zeitpunkt der Zuwendung (Verweis auf § 4a Abs 5 Z 3); die Prüfung steht in `AustrianLawLean.EStG.Spendenabzug.aufrechteAnerkennung`.
 * @nicht-modelliert p4b/abs1/z6: Ausnahme von Z 5 für Stiftungen, die noch nicht ein Wirtschaftsjahr bestanden haben, wenn die Voraussetzungen der Listenaufnahme nach Ablauf eines Wirtschaftsjahres vorliegen: rückwirkende Beurteilung von Tatsachen über die Stiftung; die Eingabe fehlt im Modell.
-* @nicht-modelliert p4b/abs2/satz1: Pflicht der Stiftung, Erträge innerhalb von sieben Jahren nach dem Kalenderjahr des Zuflusses für begünstigte Zwecke zu verwenden: Verwendung ist Tatsache über die Stiftung; die Frist hat keinen eigenen Rechenschritt außerhalb des Zuflussjahres.
 * @nicht-modelliert p4b/abs4/z1: Voraussetzung des Zuschlags: Stiftung erfüllt die Voraussetzungen der Listenaufnahme nach Ablauf eines Wirtschaftsjahres ab Errichtung nicht (Tatsache über die Stiftung); die Höhe des Zuschlags steht in `AustrianLawLean.EStG.Spendenabzug.zuschlagStiftungCent`.
 * @nicht-modelliert p4b/abs4/z2: Voraussetzung des Zuschlags: Vermögenswerte werden entgegen Abs 3 verwendet (Tatsache über die Stiftung); die Prüfung der 50-Prozent-Grenze steht in `AustrianLawLean.EStG.Spendenabzug.unmittelbareVerwendungZulaessig`.
 * @nicht-modelliert p4b/abs5: Rückwirkendes Ereignis nach § 295a BAO beim Zuwendenden, wenn der Zuschlag bei der Stiftung nicht einbringlich ist: Abgabenverfahrensrecht außerhalb des Einkommensteuerrechts.
@@ -259,7 +260,7 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * @nicht-modelliert p4d/abs4/z2/strich3: Abzugsfähig: für Gründungsaufwendungen und laufende Aufwendungen notwendiger Geldbetrag (Notwendigkeit ist eine Wertung ohne Zahl).
 * @nicht-modelliert p4d/abs4/z2/strich4: Abzugsfähig: für die treuhändige Verwahrung und Verwaltung der Aktien notwendiger Geldbetrag (Notwendigkeit ist eine Wertung ohne Zahl).
 * @nicht-modelliert p4d/abs4/z3: Stifter, Zustimmung der Arbeitnehmerschaft und der zuständigen Gewerkschaft bei der Errichtung: Tatsachen über die Errichtung der Stiftung ohne Zahl und Frist.
-* @nicht-modelliert p4d/abs4/z4: Kreis der Begünstigten und Letztbegünstigten, Vermögensverwendung bei Auflösung (Urkundeninhalt); die Frist von 99 Jahren hängt am Errichtungsdatum, das nicht Eingabe ist, und ist nur zitiert.
+* @nicht-modelliert p4d/abs4/z4: Kreis der Begünstigten und Letztbegünstigten (Satz 1) und Verwendung des Vermögens bei Auflösung ohne Letztbegünstigte (Satz 3) sind Inhalt der Stiftungsurkunde und keine Rechnung; die 99-Jahres-Frist des Satzes 2 ist in `stifterAlsLetztbeguenstigterMoeglich` gerechnet.
 * @nicht-modelliert p4d/abs4/s1: Jährliche Informationsübermittlung der Stiftung an das Bundesministerium für Finanzen und Verordnungsermächtigung: reine Meldepflicht.
 * @nicht-modelliert p4d/abs5/satz1: Einleitungssatz zu den Begriffsbestimmungen.
 * @nicht-modelliert p4d/abs5/z1: Begriffsbestimmung „Arbeitgebergesellschaften“ (Arbeitgeber, Konzern, Sektor, Haftungsverbund): Zugehörigkeit hängt an gesellschaftsrechtlichen Tatsachen, die nicht Eingabe des Modells sind.
@@ -271,6 +272,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EStG.Spendenabzug
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Höchstgrenze zehn Prozent (§ 4a Abs 1, § 4b Abs 1 Z 1) -/
 
@@ -557,5 +559,58 @@ theorem innovationsstiftung_bereiche (g : Int) :
 theorem angehoerige_faelle :
     Angehoeriger.partner.istAngehoerig = true ∧ Angehoeriger.kind.istAngehoerig = true ∧
       Angehoeriger.andere.istAngehoerig = false := by decide
+
+/-! ## Fristen der §§ 4a bis 4d -/
+
+/-- § 4a Abs 4 Z 3 lit d Satz 1: Eine rechtskräftig verhängte Verbandsgeldbuße schadet, wenn sie innerhalb der vorangegangenen
+    zwei Jahre verhängt wurde. Eingabe: Tag der Rechtskraft und Prüftag. Annahme: Der letzte Tag der Zweijahresfrist
+    (Rechtskraftstag plus zwei Jahre) zählt noch dazu; vor dem Rechtskraftstag gibt es keine Verbandsgeldbuße.
+    @key p4a/abs4/z3/litd/satz1 -/
+def verbandsgeldbusseSchadet (rechtskraft pruefTag : Datum) : Bool :=
+  !Datum.lt pruefTag rechtskraft && !Datum.lt (Datum.plusJahre rechtskraft 2) pruefTag
+
+/-- § 4a Abs 4 Z 3 lit d Satz 2, Strich 1 und 2, und Schlussteil: Eine strafbare Handlung von Entscheidungsträgern oder
+    Mitarbeitern schadet nur, wenn sie innerhalb der vorangegangenen fünf Kalenderjahre begangen wurde. Eingabe: Jahr der Tat
+    und Jahr des Prüftags. Im Prüfjahr selbst sagt der Wortlaut („vorangegangenen“) nichts: offen.
+    @key p4a/abs4/z3/litd/satz2
+    @key p4a/abs4/z3/litd/strich1
+    @key p4a/abs4/z3/litd/strich2
+    @key p4a/abs4/z3/litd/s1 -/
+def strafeSchadetKalenderjahre (tatJahr pruefJahr : Nat) : Wertung :=
+  if pruefJahr < tatJahr then .nein
+  else if tatJahr = pruefJahr then .offen
+  else if pruefJahr - 5 ≤ tatJahr then .ja
+  else .nein
+
+/-- § 4a Abs 5 Z 2 Satz 3: Die Bestätigung des Wirtschaftsprüfers ist jährlich innerhalb von neun Monaten nach dem
+    Abschlussstichtag zu übermitteln. Eingabe: Abschlussstichtag und Übermittlungstag. Annahme: Der Tag, der neun Monate nach
+    dem Stichtag liegt, ist noch rechtzeitig.
+    @key p4a/abs5/z2/satz3 -/
+def bestaetigungRechtzeitig (abschlussstichtag uebermittlung : Datum) : Bool :=
+  !Datum.lt (Datum.plusMonate abschlussstichtag 9) uebermittlung
+
+/-- § 4b Abs 2 Satz 1: Die Erträge sind spätestens mit Ablauf des siebten Jahres nach dem Kalenderjahr des Zuflusses zu
+    verwenden. Eingabe: Zuflussjahr und Verwendungsjahr.
+    @key p4b/abs2/satz1 -/
+def ertraegeRechtzeitigVerwendet (zuflussJahr verwendungsJahr : Nat) : Bool := decide (verwendungsJahr ≤ zuflussJahr + 7)
+
+/-- § 4d Abs 4 Z 4 Satz 2: Nach Ablauf von 99 Jahren ab Errichtung der Stiftung kann der Stifter Letztbegünstigter sein.
+    Eingabe: Errichtungstag und Prüftag; der Tag nach dem Ablauf (Errichtung plus 99 Jahre) ist der erste Tag danach.
+    @key p4d/abs4/z4/satz2 -/
+def stifterAlsLetztbeguenstigterMoeglich (errichtung pruefTag : Datum) : Bool :=
+  Datum.lt (Datum.plusJahre errichtung 99) pruefTag
+
+/-- Grenzfälle beidseitig der vier Fristen. -/
+theorem fristen_4a_bis_4d :
+    verbandsgeldbusseSchadet ⟨2024, 5, 10⟩ ⟨2026, 5, 10⟩ = true ∧ verbandsgeldbusseSchadet ⟨2024, 5, 10⟩ ⟨2026, 5, 11⟩ = false ∧
+      verbandsgeldbusseSchadet ⟨2024, 5, 10⟩ ⟨2024, 5, 9⟩ = false ∧ verbandsgeldbusseSchadet ⟨2024, 5, 10⟩ ⟨2024, 5, 10⟩ = true ∧
+      strafeSchadetKalenderjahre 2021 2026 = .ja ∧ strafeSchadetKalenderjahre 2020 2026 = .nein ∧
+      strafeSchadetKalenderjahre 2025 2026 = .ja ∧ strafeSchadetKalenderjahre 2026 2026 = .offen ∧
+      strafeSchadetKalenderjahre 2027 2026 = .nein ∧
+      bestaetigungRechtzeitig ⟨2025, 12, 31⟩ ⟨2026, 9, 30⟩ = true ∧ bestaetigungRechtzeitig ⟨2025, 12, 31⟩ ⟨2026, 10, 1⟩ = false ∧
+      ertraegeRechtzeitigVerwendet 2020 2027 = true ∧ ertraegeRechtzeitigVerwendet 2020 2028 = false ∧
+      ertraegeRechtzeitigVerwendet 2020 2019 = true ∧
+      stifterAlsLetztbeguenstigterMoeglich ⟨1990, 3, 1⟩ ⟨2089, 3, 1⟩ = false ∧
+      stifterAlsLetztbeguenstigterMoeglich ⟨1990, 3, 1⟩ ⟨2089, 3, 2⟩ = true := by decide
 
 end AustrianLawLean.EStG.Spendenabzug

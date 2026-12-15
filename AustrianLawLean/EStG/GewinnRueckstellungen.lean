@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -102,13 +103,15 @@ Keine belegten Spannungen. Die Wortlautfrage zu § 14 Abs 1 steht unter den Befu
 
 ## Befunde
 
-* **Rückstellungssatz nach Jahr (`obergrenze_grenzfaelle`):** Der Wortlaut „für die folgenden Wirtschaftsjahre“ ist so gelesen, dass 47,5 Prozent nur für 2002 gelten und ab 2003 45 Prozent; für frühere Jahre ist das Ergebnis `none`.
+* **Rückstellungssatz nach Jahr (`abfertigung_beispiele`):** Der Wortlaut „für die folgenden Wirtschaftsjahre“ ist so gelesen, dass 47,5 Prozent nur für 2002 gelten und ab 2003 45 Prozent; für frühere Jahre ist das Ergebnis `none`.
 * **Fünftel (`ausmass_beispiel`, `ausmass_monoton`):** Das Ausmaß wächst in fünf Schritten bis zum festgelegten Satz.
 * **Deckung (`deckung_grenzfaelle`, `unterdeckung_null_gdw`):** Bei Unterdeckung erhöht sich der Gewinn um 30 Prozent der Unterdeckung.
 
-**Annahmen:**
+**Annahmen:** Beträge in Cent, Sätze in Promille; abgerundet, wo das Gesetz schweigt. Abs 7: Die Gewinnerhöhung ist ohne die Ausnahmen des Z 3 und des Abs 11 nur der Regelfall; beide sind Eingaben der Funktion. Die Abzinsung nach § 9 Abs 5 rechnet mit ganzen Jahren und jährlicher Verzinsung. Der Rechnungszinsfuß des Abs 6 Z 6 ist nicht modelliert (versicherungsmathematische Rechnung fehlt). Die 60 Prozent des Abs 1 Schlussteil gelten ohne Jahresbezug auch für Wirtschaftsjahre vor 2002. Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
-**Annahmen:** Beträge in Cent, Sätze in Promille; abgerundet, wo das Gesetz schweigt. Der Rechnungszinsfuß wird mit sechs Prozent angesetzt, wie im Gesetz genannt.
+## Mutationstest
+
+Kein Mutant überlebt. `ausmassAenderungZulaessig` hat keinen gültigen Mutanten (die Definition besteht nur aus einem Gleichheitstest).
 
 ## Nicht modelliert
 
@@ -129,18 +132,15 @@ Keine belegten Spannungen. Die Wortlautfrage zu § 14 Abs 1 steht unter den Befu
 * @nicht-modelliert p14/abs6/z2: Erstmalige Bildung im Wirtschaftsjahr der Pensionszusage; Veränderungen, Änderungen der Bemessungsgrundlage und Indexanpassungen gelten als neue Zusagen: zeitliche Zuordnung ohne Rechenregel.
 * @nicht-modelliert p14/abs6/z3: Jährliche Zuführung als Verteilung des Gesamtaufwandes auf die Zeit zwischen Zusage und Ende der aktiven Tätigkeit: versicherungsmathematisches Verfahren, dessen Eingaben (Gesamtaufwand) nicht im Modell stehen.
 * @nicht-modelliert p14/abs6/z4: Erhöhte Zuweisung im Jahr des Pensionsfalls, soweit das zulässige Ausmaß nicht erreicht wird: Differenzbetrag aus dem versicherungsmathematisch ermittelten Ausmaß, das nicht im Modell steht.
+* @nicht-modelliert p14/abs6/z6: Rechnungszinsfuß von 6 Prozent: Parameter der versicherungsmathematischen Rechnung (Barwert der Pensionsansprüche), die das Modell nicht enthält; eine Konstante ohne Rechenschritt wäre kein prüfbarer Satz.
 * @nicht-modelliert p14/abs6/z7: Anmerkung des RIS zur Aufhebung durch den VfGH (BGBl. I Nr. 155/2006): aufgehobene Bestimmung, kein geltender Text.
 * @nicht-modelliert p14/abs7/z1/satz2: Anrechnung von Ansprüchen aus Rückdeckungsversicherungen im Deckungsstock der Lebensversicherung in Höhe des versicherungsmathematischen Deckungskapitals: Bewertung der Versicherungsansprüche, nicht Teil dieses Moduls.
 * @nicht-modelliert p14/abs7/z1/satz3: Gleiches für vergleichbare Ansprüche gegen Versicherer im EU/EWR-Raum: Zugehörigkeit des Versicherers ist Tatsache.
 * @nicht-modelliert p14/abs7/z1/satz4: Anrechnung des Rückkaufswertes, wenn er höher als das Deckungskapital ist: Bewertungsregel für Versicherungen, deren Beträge nicht im Modell stehen.
-* @nicht-modelliert p14/abs7/z1/satz5: Wertpapiere oder Ansprüche, die nicht ausschließlich der Besicherung von Pensionen dienen, erfüllen das Deckungserfordernis nicht: Zweckbindung ist Tatsache.
 * @nicht-modelliert p14/abs7/z2/satz2: Die Fortführung der Rückstellung wird durch die Gewinnerhöhung nicht berührt: Klarstellung ohne Rechenschritt.
-* @nicht-modelliert p14/abs7/z3: Ausnahmen von der Gewinnerhöhung bei Absinken der Pensionsansprüche und bei Ersatz getilgter Wertpapiere innerhalb von zwei Monaten: Ereignisse mit Tag der Einlösung und Ersatzkauf, die nicht Eingabe sind.
-* @nicht-modelliert p14/abs7/z4: Aufzählung der als Wertpapiere geltenden Schuldverschreibungen, Schuldscheindarlehen und Investmentfondsanteile (lit a bis f) mit Verweisen auf Kapitalmarkt-, Investmentfonds- und Immobilien-Investmentfondsgesetz: Zugehörigkeit eines Papiers zu einer Rechtsform des Kapitalmarktrechts; Beträge und Daten der Papiere sind nicht Eingabe.
+* @nicht-modelliert p14/abs7/z4: Die Begriffsbestimmung der Wertpapiere nennt Schuldverschreibungen, Schuldscheindarlehen und Investmentfondsanteile nach Kapitalmarkt-, Investmentfonds- und Immobilien-Investmentfondsgesetz; ob ein Papier dazu gehört, ist eine Eigenschaft des Papiers (Rechtsform, Währung, Schuldnersitz, Fondsbestimmungen), die das Modell nicht abbildet. Die Zahlenvoraussetzungen (90 Prozent Ausgabewert, 600 000 S Gesamtemission) sind in `ausgabewertZulaessig` und `altemissionZulaessig` gerechnet.
 * @nicht-modelliert p14/abs8: Sinngemäße Geltung von Abs 6 und 7 für Rückstellungen für Kostenersätze von Pensionsverpflichtungen eines Dritten: Verweisnorm ohne eigene Rechenregel.
-* @nicht-modelliert p14/abs9: Ausmaß der Pensionsrückstellung, wenn ein früherer Arbeitgeber Vergütungen gewährt: höchstens das nach Abs 6 ermittelte Ausmaß; Vergütungen und Ausmaß sind nicht Eingabe des Modells.
 * @nicht-modelliert p14/abs10: Abs 6 Z 5 und 6 gelten nicht, soweit dem Arbeitgeber die Aufgaben der gesetzlichen Pensionsversicherung übertragen sind: Ausnahme, deren Voraussetzung (Übertragung von Aufgaben) Tatsache ist.
-* @nicht-modelliert p14/abs11: Abs 7 ist auf Betriebe gewerblicher Art von Körperschaften öffentlichen Rechts nicht anzuwenden: Anwendungsausnahme ohne Rechenschritt; die Deckungsrechnung ist in diesem Modul für den Regelfall modelliert.
 * @nicht-modelliert p14/abs12/satz2: Sinngemäße Anwendung von Abs 6 Z 1 bis 3, Z 6, Abs 8 und 9 und Zulässigkeit der Finanzmathematik: Verweisnorm ohne eigene Zahl.
 
 Keine Rechtsauskunft. Siehe README.
@@ -148,6 +148,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.EStG.GewinnRueckstellungen
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Gewinn rechnungslegungspflichtiger Gewerbetreibender (§ 5) -/
@@ -256,12 +257,20 @@ theorem rueckstellung_beispiele :
     @key p9/abs5/satz2 -/
 def abzinsungErforderlich (laufzeitMonateAmBilanzstichtag : Nat) : Bool := decide (12 < laufzeitMonateAmBilanzstichtag)
 
-/-- Der Abzinsungssatz in Promille. -/
-def abzinsungssatzPromille : Nat := 35
+/-- Der mit 3,5 Prozent jährlich abgezinste Teilwert (Cent, abgerundet) bei einer Laufzeit in ganzen Jahren (Annahme: ganze
+    Jahre, jährliche Verzinsung; der Wortlaut sagt nichts zur Art der Abzinsung).
+    @key p9/abs5/satz2 -/
+def abgezinsterTeilwertCent (teilwertCent laufzeitJahre : Nat) : Nat := teilwertCent * 1000 ^ laufzeitJahre / 1035 ^ laufzeitJahre
+
+/-- Beispiele: 1 035 Euro in einem Jahr sind heute 1 000 Euro; in zwei Jahren 1 071,23 Euro gleich 1 000 Euro abzüglich des
+    abgerundeten Rests; die Abrundung unterscheidet sich von der Aufrundung (101 Cent nach einem Jahr ergeben 97, nicht 98). -/
+theorem abzinsung_beispiele :
+    abgezinsterTeilwertCent 103500 1 = 100000 ∧ abgezinsterTeilwertCent 107122 2 = 99999 ∧ abgezinsterTeilwertCent 101 1 = 97 ∧
+      abgezinsterTeilwertCent 5000 0 = 5000 := by decide
 
 /-- Grenzfall: Bei zwölf Monaten Laufzeit wird nicht abgezinst, bei dreizehn schon. -/
 theorem abzinsung_grenze :
-    abzinsungErforderlich 12 = false ∧ abzinsungErforderlich 13 = true ∧ abzinsungssatzPromille = 35 := by decide
+    abzinsungErforderlich 12 = false ∧ abzinsungErforderlich 13 = true := by decide
 
 /-! ## Abfertigungsrückstellung (§ 14 Abs 1 bis 5) -/
 
@@ -277,7 +286,8 @@ def hoechstsatzPromille (wirtschaftsjahrEndeJahr : Nat) : Option Nat :=
   else some 450
 
 /-- Ein Höchstsatz von 60 Prozent gilt insoweit, als die Arbeitnehmer oder anderen Personen am Bilanzstichtag das 50.
-    Lebensjahr vollendet haben.
+    Lebensjahr vollendet haben. Der Schlussteil hat keinen Jahresbezug: Die 60 Prozent gelten daher auch für Wirtschaftsjahre,
+    die vor 2002 enden, für die `hoechstsatzPromille` keine Aussage trifft (Lesart).
     @key p14/abs1/s1 -/
 def hoechstsatzFuerAeltere (vollendeteLebensjahre : Nat) (wirtschaftsjahrEndeJahr : Nat) : Option Nat :=
   if 50 ≤ vollendeteLebensjahre then some 600 else hoechstsatzPromille wirtschaftsjahrEndeJahr
@@ -295,10 +305,21 @@ theorem abfertigung_beispiele :
     Wirtschaftsjahre verteilt zu erreichen; eine Änderung des Ausmaßes ist unzulässig. Erreichtes Ausmaß im `n`-ten
     Wirtschaftsjahr der Bildung (n ab 1), abgerundet.
     @key p14/abs3/satz1
-    @key p14/abs3/satz2
-    @key p14/abs3/satz3 -/
+    @key p14/abs3/satz2 -/
 def erreichtesAusmassPromille (festgelegtPromille wirtschaftsjahrNr : Nat) : Nat :=
   if 5 ≤ wirtschaftsjahrNr then festgelegtPromille else festgelegtPromille * wirtschaftsjahrNr / 5
+
+/-- Eine Änderung des festgelegten Ausmaßes ist unzulässig: Zulässig ist nur dasselbe Ausmaß (Promille).
+    @key p14/abs3/satz3 -/
+def ausmassAenderungZulaessig (altPromille neuPromille : Nat) : Bool := decide (altPromille = neuPromille)
+
+/-- Das festgelegte Ausmaß darf den Höchstsatz nach Abs 1 nicht überschreiten („bis zu“); beides in Promille. -/
+def ausmassInnerhalbHoechstsatz (festgelegtPromille hoechstsatzPromille : Nat) : Bool := decide (festgelegtPromille ≤ hoechstsatzPromille)
+
+/-- Grenzfälle: Dasselbe Ausmaß bleibt zulässig, jede Änderung nicht; genau der Höchstsatz ist erlaubt, ein Promille mehr nicht. -/
+theorem ausmass_aenderung_grenzfaelle :
+    ausmassAenderungZulaessig 450 450 = true ∧ ausmassAenderungZulaessig 450 451 = false ∧ ausmassAenderungZulaessig 450 449 = false ∧
+      ausmassInnerhalbHoechstsatz 450 450 = true ∧ ausmassInnerhalbHoechstsatz 451 450 = false := by decide
 
 /-- Im fünften Wirtschaftsjahr ist das festgelegte Ausmaß erreicht, nie darüber hinaus. -/
 theorem ausmass_hoechstens_festgelegt (f n : Nat) : erreichtesAusmassPromille f n ≤ f := by
@@ -338,11 +359,6 @@ theorem obergrenze_grenzfaelle :
     zusageInnerhalbObergrenze 800000 0 1000000 = true ∧ zusageInnerhalbObergrenze 800001 0 1000000 = false ∧
       zusageInnerhalbObergrenze 500000 300000 1000000 = true ∧ zusageInnerhalbObergrenze 500000 300001 1000000 = false := by decide
 
-/-- Der Bildung der Pensionsrückstellung ist ein Rechnungszinsfuß von 6 Prozent zugrunde zu legen. Der Zinsfuß ist in Prozent
-    festgeschrieben.
-    @key p14/abs6/z6 -/
-def rechnungszinsfussProzent : Nat := 6
-
 /-- Die Wertpapierdeckung ist erfüllt, wenn der Nennbetrag der Wertpapiere mindestens 50 Prozent des am Schluss des
     vorangegangenen Wirtschaftsjahres in der Bilanz ausgewiesenen Rückstellungsbetrages beträgt (Cent).
     @key p14/abs7/satz1
@@ -355,16 +371,61 @@ def deckungErfuellt (nennbetragWertpapiereCent rueckstellungVorjahrCent : Nat) :
 def unterdeckungCent (nennbetragWertpapiereCent rueckstellungVorjahrCent : Nat) : Nat :=
   (rueckstellungVorjahrCent + 1) / 2 - nennbetragWertpapiereCent
 
+/-- Schuldverschreibungen nach Z 4 lit a und b gelten nur dann als Wertpapiere, wenn ihr Ausgabewert nicht niedriger ist als
+    90 Prozent des Nennbetrages (Cent).
+    @key p14/abs7/z4/lita
+    @key p14/abs7/z4/litb -/
+def ausgabewertZulaessig (ausgabewertCent nennbetragCent : Nat) : Bool := decide (90 * nennbetragCent ≤ 100 * ausgabewertCent)
+
+/-- Vor In-Kraft-Treten des Kapitalmarktgesetzes ausgegebene Schuldverschreibungen (lit c): ausgenommen sind solche, bei denen
+    der Nominalwert der Gesamtemission 600 000 S nicht überschritten hat, und solche mit einem Ausgabewert unter 90 Prozent
+    des Nennbetrages.
+    @key p14/abs7/z4/litc -/
+def altemissionZulaessig (gesamtemissionNominalSchilling ausgabewertCent nennbetragCent : Nat) : Bool :=
+  decide (600000 < gesamtemissionNominalSchilling) && ausgabewertZulaessig ausgabewertCent nennbetragCent
+
+/-- Grenzfälle: Genau 90 Prozent Ausgabewert genügen, ein Cent weniger nicht; eine Gesamtemission von genau 600 000 S ist
+    ausgenommen, 600 001 S nicht. -/
+theorem ausgabewert_grenzfaelle :
+    ausgabewertZulaessig 90000 100000 = true ∧ ausgabewertZulaessig 89999 100000 = false ∧
+      altemissionZulaessig 600001 100000 100000 = true ∧ altemissionZulaessig 600000 100000 100000 = false ∧
+      altemissionZulaessig 600001 89999 100000 = false ∧ altemissionZulaessig 600001 95000 100000 = true := by decide
+
+/-- Gilt das Absinken der Pensionsansprüche oder die Ersetzung getilgter Wertpapiere, ist Z 2 nicht anzuwenden: Der Ersatz
+    muss innerhalb von zwei Monaten nach der Einlösung erfolgen (Einlösungstag und Ersatztag).
+    @key p14/abs7/z3/strich2 -/
+def ersatzRechtzeitig (einloesung ersatz : Datum) : Bool :=
+  !Datum.lt ersatz einloesung && !Datum.lt (Datum.plusMonate einloesung 2) ersatz
+
+/-- Grenzfälle: Am Tag der Einlösung und am letzten Tag der Frist rechtzeitig, einen Tag später und einen Tag davor nicht. -/
+theorem ersatz_fristen :
+    ersatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = true ∧ ersatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 15⟩ = true ∧
+      ersatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 16⟩ = false ∧ ersatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ = false := by decide
+
 /-- Beträgt die Wertpapierdeckung auch nur vorübergehend weniger als 50 Prozent der maßgebenden Rückstellung, ist der Gewinn
-    um 30 Prozent der Wertpapierunterdeckung zu erhöhen (Cent, abgerundet).
-    @key p14/abs7/z2/satz1 -/
-def gewinnerhoehungUnterdeckungCent (nennbetragWertpapiereCent rueckstellungVorjahrCent : Nat) : Nat :=
-  unterdeckungCent nennbetragWertpapiereCent rueckstellungVorjahrCent * 30 / 100
+    um 30 Prozent der Wertpapierunterdeckung zu erhöhen (Cent, abgerundet). Eingaben: der Nennbetrag der Wertpapiere, davon
+    der Teil, der nicht ausschließlich der Besicherung der Pensionen dient (zählt nicht, Z 1 Satz 5), der Nennbetrag
+    getilgter, innerhalb von zwei Monaten ersetzter Wertpapiere (zählt als gedeckt, Z 3 zweiter Strich), die Rückstellung des
+    Vorjahres und davon der Teil, der infolge des Absinkens der Pensionsansprüche nicht mehr ausgewiesen ist (Z 3 erster
+    Strich, zählt nicht). Bei Betrieben gewerblicher Art von Körperschaften öffentlichen Rechts gilt Abs 7 nicht (Abs 11):
+    Gewinnerhöhung null.
+    @key p14/abs7/z1/satz5
+    @key p14/abs7/z2/satz1
+    @key p14/abs7/z3/satz1
+    @key p14/abs7/z3/strich1
+    @key p14/abs11 -/
+def gewinnerhoehungUnterdeckungCent (nennbetragWertpapiereCent nichtAusschliesslichBesicherndCent ersetztInnerhalbZweiMonatenCent
+    rueckstellungVorjahrCent nichtMehrAusgewiesenCent : Nat) (betriebGewerblicherArt : Bool) : Nat :=
+  if betriebGewerblicherArt then 0
+  else
+    unterdeckungCent (nennbetragWertpapiereCent - nichtAusschliesslichBesicherndCent + ersetztInnerhalbZweiMonatenCent)
+      (rueckstellungVorjahrCent - nichtMehrAusgewiesenCent) * 30 / 100
 
 /-- Keine Gewinnerhöhung, wenn die Deckung erfüllt ist. -/
-theorem keine_erhoehung_bei_deckung (n r : Nat) (h : deckungErfuellt n r = true) : gewinnerhoehungUnterdeckungCent n r = 0 := by
+theorem keine_erhoehung_bei_deckung (n r : Nat) (h : deckungErfuellt n r = true) :
+    gewinnerhoehungUnterdeckungCent n 0 0 r 0 false = 0 := by
   unfold gewinnerhoehungUnterdeckungCent unterdeckungCent deckungErfuellt at *
-  simp at h
+  simp at h ⊢
   omega
 
 /-- Genau dann null Unterdeckung, wenn die Deckung erfüllt ist. -/
@@ -378,7 +439,29 @@ theorem unterdeckung_null_gdw (n r : Nat) : unterdeckungCent n r = 0 ↔ deckung
 theorem deckung_grenzfaelle :
     deckungErfuellt 5000000 10000000 = true ∧ deckungErfuellt 4999999 10000000 = false ∧
       unterdeckungCent 4999999 10000000 = 1 ∧ unterdeckungCent 0 10000000 = 5000000 ∧
-      gewinnerhoehungUnterdeckungCent 0 10000000 = 1500000 ∧ unterdeckungCent 5000000 10000001 = 1 := by decide
+      gewinnerhoehungUnterdeckungCent 0 0 0 10000000 0 false = 1500000 ∧ unterdeckungCent 5000000 10000001 = 1 := by decide
+
+/-- Die Ausnahmen: Ein Betrieb gewerblicher Art hat keine Gewinnerhöhung; Wertpapiere, die nicht ausschließlich besichern,
+    zählen nicht; ersetzte Wertpapiere zählen als gedeckt; ein nicht mehr ausgewiesener Teil der Rückstellung zählt nicht. -/
+theorem erhoehung_ausnahmen :
+    gewinnerhoehungUnterdeckungCent 0 0 0 10000000 0 true = 0 ∧
+      gewinnerhoehungUnterdeckungCent 5000000 5000000 0 10000000 0 false = 1500000 ∧
+      gewinnerhoehungUnterdeckungCent 0 0 5000000 10000000 0 false = 0 ∧
+      gewinnerhoehungUnterdeckungCent 0 0 0 10000000 10000000 false = 0 ∧
+      gewinnerhoehungUnterdeckungCent 0 0 0 10000000 4000000 false = 900000 := by decide
+
+/-- Die Gewinnerhöhung ist auf Cent abgerundet: bei einer Unterdeckung von 5 Cent (Rückstellung 10 Cent) sind es 1 Cent
+    (nicht 2, wie bei Aufrundung). -/
+theorem erhoehung_abgerundet : gewinnerhoehungUnterdeckungCent 0 0 0 10 0 false = 1 := by decide
+
+/-- Bei Pensionen mit Vergütungen eines früheren Arbeitgebers ist von diesen Vergütungen auszugehen, höchstens jedoch vom
+    nach Abs 6 ermittelten Ausmaß (Cent).
+    @key p14/abs9 -/
+def ausmassBeiVerguetungCent (verguetungenCent ausmassNachAbs6Cent : Nat) : Nat := min verguetungenCent ausmassNachAbs6Cent
+
+/-- Grenzfälle: Vergütungen unter, gleich und über dem Ausmaß nach Abs 6. -/
+theorem verguetung_grenzfaelle :
+    ausmassBeiVerguetungCent 99 100 = 99 ∧ ausmassBeiVerguetungCent 100 100 = 100 ∧ ausmassBeiVerguetungCent 101 100 = 100 := by decide
 
 /-- Änderung der biometrischen Rechnungsgrundlagen: Der Unterschiedsbetrag (neuer minus alter Rückstellungsbetrag) ist
     beginnend mit dem Wirtschaftsjahr der Änderung gleichmäßig auf drei Jahre zu verteilen (Cent; abgerundet, ein Rest
@@ -424,7 +507,5 @@ theorem art_grundsaetzlich_zulaessig_alle :
       .drohenderVerlustSchwebendesGeschaeft, .jubilaeumsgeld, .firmenjubilaeum, .andere].map artGrundsaetzlichZulaessig =
       [true, true, true, true, true, false, false] := by decide
 
-/-- Der Rechnungszinsfuß ist sechs Prozent. -/
-theorem rechnungszinsfuss_sechs : rechnungszinsfussProzent = 6 := rfl
 
 end AustrianLawLean.EStG.GewinnRueckstellungen

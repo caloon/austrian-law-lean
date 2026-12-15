@@ -138,17 +138,19 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * **Halbes Wirtschaftsjahr (`halbes_wirtschaftsjahr`):** Die Bemessungsgrenze des Investitionsfreibetrags wird je Monat mit einem Zwölftel angesetzt.
 * **Unabhängigkeit vom Jahresabschluss (`kosten_unabhaengig_vom_jahresabschluss`).**
 
-**Annahmen:**
+**Annahmen:** Beträge in Cent; abgerundet, wo das Gesetz zur Rundung schweigt. Das Wahlrecht der Zuordnung auf mehrere Betriebe ist nicht modelliert; gerechnet wird im Verhältnis der Gewinne. Umgründung (Abs 10 Strich 2) ist eine Wertung; offen bleibt offen. Wohnbauanleihen (Abs 5 Z 2 und 3): „insoweit“ als Betragsgrenze gelesen; der Fristenlauf der Ersatzgüter ist nicht modelliert. Der Investitionsfreibetrag ist auf Cent abgerundet (Beispiel 105 Cent). Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
-**Annahmen:** Beträge in Cent; abgerundet, wo das Gesetz zur Rundung schweigt. Das Wahlrecht der Zuordnung auf mehrere Betriebe ist nicht modelliert; gerechnet wird im Verhältnis der Gewinne.
+## Mutationstest
+
+Ein Mutant überlebt (letzter Lauf nach den Korrekturen): `let g4 := g3 + 23000001` in `staffelfreibetragCent` (Zeile der Definition von `g4`). Er ist äquivalent: Ein Cent mehr an der obersten Stufengrenze ändert die abgerundeten 4,5 Prozent der obersten Stufe nicht (23 000 001 mal 45 durch 1 000 ergibt wie bei 23 000 000 genau 1 035 000). `grundfreibetragCent` hat keinen gültigen Mutanten (reine Durchreichung an `AustrianLawLean.EStG.Gewinnermittlung.grundfreibetragCent`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p10/abs1/z5/satz3: Die Absetzung für Abnutzung wird durch den Freibetrag nicht berührt: Die Absetzung wird unabhängig vom Freibetrag nach `AustrianLawLean.EStG.AbsetzungAbnutzung.linearJahrCent` gerechnet; der Satz hat keinen eigenen Rechenschritt.
 * @nicht-modelliert p10/abs1/z7/strich3: Zuordnung des Grundfreibetrags auf mehrere Betriebe nach Wahl des Steuerpflichtigen, sonst im Verhältnis der Gewinne: Wahlrecht, dessen Ausübung nicht Eingabe ist; die Verhältnisrechnung steht in `AustrianLawLean.EStG.Gewinnfreibetrag.anteilBetriebCent`.
 * @nicht-modelliert p10/abs2/satz3: Hält der Mitunternehmer die Beteiligung im Betriebsvermögen eines Betriebes, kann der Freibetrag nur bei diesem Betrieb berücksichtigt werden: Zuordnungsregel ohne Rechenschritt.
-* @nicht-modelliert p10/abs5/z2: Wohnbauanleihen: Ersatzbeschaffung bei Ausscheiden (Anrechnung der Behaltedauer, Fristende, Ausweis im Verzeichnis): Fristenverlauf, der von Anschaffungstagen der Anleihen abhängt, die nicht Eingabe sind; die Behaltefrist ist im Regelfall modelliert.
-* @nicht-modelliert p10/abs5/z3: Wohnbauanleihenersatzbeschaffung innerhalb von zwei Monaten nach vorzeitiger Tilgung: Frist hängt am Tilgungstag der Anleihe, der nicht Eingabe ist; Verzeichnis- und Ausweispflicht.
+* @nicht-modelliert p10/abs5/z2: Fristenlauf der ersatzbeschafften Wirtschaftsgüter: Die Behaltedauer der ausgeschiedenen Wohnbauanleihe wird angerechnet (Satz 2), die Frist endet nicht vor dem Ende der Frist der ausgeschiedenen Anleihe (Satz 3); Ausweis im Verzeichnis (Satz 5). Satz 2 und 3 verschieben nur den Fristbeginn der Ersatzgüter, deren Anschaffungstage das Modell nicht führt; Satz 5 ist Aufzeichnungspflicht. Der Betrag der Ersatzbeschaffung (Satz 1, 4) ist in `gewinnerhoehungWohnbauanleiheCent` und `kostenFuerNeuenFreibetragCent` gerechnet.
+* @nicht-modelliert p10/abs5/z3: Fristenlauf in den ersatzbeschafften Wohnbauanleihen (Satz 2) setzt sich unverändert fort und Ausweis im Verzeichnis (Satz 4): Fortsetzung der Frist ohne neuen Zahlenwert, Aufzeichnungspflicht. Die Frist von zwei Monaten (Satz 1) ist in `wohnbauanleiheErsatzRechtzeitig` gerechnet.
 * @nicht-modelliert p10/abs7: Ausweis der Wirtschaftsgüter und Wertpapiere im Anlageverzeichnis, Pflichtangaben je Betrieb und Vorlage auf Verlangen: Aufzeichnungspflicht ohne Rechenfolge.
 * @nicht-modelliert p11/abs1/z1/satz3: Verordnungsermächtigung ohne Rechenregel im Gesetz; die Verordnung ist nicht Teil dieses Moduls.
 * @nicht-modelliert p11/abs1/z1/satz4: Verordnung kann die Beurteilung der Ökologisierung durch eine geeignete Einrichtung vorsehen: Verfahrensregel der Verordnung.
@@ -160,7 +162,6 @@ Keine belegten Spannungen. Wortlautfragen stehen unter den Befunden.
 * @nicht-modelliert p12/abs8/satz4: Bei Gewinnermittlung nach § 4 Abs 3 kann ein Betrag in dieser Höhe steuerfrei belassen werden: Der Betrag ist die Rücklagenhöhe (`AustrianLawLean.EStG.Gewinnfreibetrag.uebertragungsruecklageCent`); der Satz hat keine eigene Rechenregel.
 * @nicht-modelliert p12/abs8/satz5: Ausweis des steuerfreien Betrags in einem Verzeichnis, aus dem die Verwendung ersichtlich ist: Aufzeichnungspflicht.
 * @nicht-modelliert p12/abs9/s1/satz3: Verweis auf die Abs 3 und 4 für die Wirtschaftsgüter, auf die die Rücklage übertragen werden kann: Die Zuordnung steht in `AustrianLawLean.EStG.Gewinnfreibetrag.uebertragungZulaessigNachArt`.
-* @nicht-modelliert p12/abs10/strich2: Auflösung der Rücklage nach einer Umgründung nach dem Umgründungssteuergesetz, soweit sie einer Körperschaft zuzurechnen wäre: hängt an Umgründungsvorgängen, die nicht Eingabe sind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -420,7 +421,8 @@ theorem ausschluss_beispiele :
 /-- Scheidet ein Wirtschaftsgut, für das der Freibetrag geltend gemacht worden ist, vor Ablauf der Frist von vier Jahren
     aus dem Betriebsvermögen aus oder wird es ins Ausland verbracht (ausgenommen entgeltliche Überlassung in einen
     Mitgliedstaat der EU oder des EWR), ist der Freibetrag insoweit gewinnerhöhend anzusetzen, im Jahr des Ausscheidens oder
-    Verbringens. Bei höherer Gewalt oder behördlichem Eingriff unterbleibt der gewinnerhöhende Ansatz. Cent.
+    Verbringens. Bei höherer Gewalt oder behördlichem Eingriff unterbleibt der gewinnerhöhende Ansatz. Cent. Diese Funktion
+    gilt ohne Wohnbauanleihen; für sie siehe `gewinnerhoehungWohnbauanleiheCent`.
     @key p10/abs5/satz1
     @key p10/abs5/z1/satz1
     @key p10/abs5/z1/satz2
@@ -571,7 +573,7 @@ def uebertragbarCent (stilleReserve : Int) (anschaffungsOderHerstellungskostenCe
 def gekuerzteKostenCent (kostenCent uebertragenCent : Nat) : Nat := kostenCent - uebertragenCent
 
 /-- Die Absetzung kann unabhängig von der Behandlung im unternehmensrechtlichen Jahresabschluss erfolgen: Der Parameter
-    Der Parameter für die unternehmensrechtliche Übertragung ist gewollt ohne Wirkung (`kosten_unabhaengig_vom_jahresabschluss`).
+    für die unternehmensrechtliche Übertragung ist gewollt ohne Wirkung (`kosten_unabhaengig_vom_jahresabschluss`).
     @key p12/abs1/satz2 -/
 def gekuerzteKostenMitJahresabschlussCent (kostenCent uebertragenCent : Nat) (_unternehmensrechtlichUebertragen : Bool) : Nat :=
   gekuerzteKostenCent kostenCent uebertragenCent
@@ -694,17 +696,26 @@ def ruecklageFristMonate (hoehereGewaltOderWald gebaeudeHerstellungMitBauBeginnI
 
 /-- Letzter Tag der Frist: das Datum nach der Fristlänge in Monaten (Klemmregel von `Datum.plusMonate`). Die Rücklage ist im
     betreffenden Wirtschaftsjahr gewinnerhöhend aufzulösen, wenn sie nicht bis zum Ablauf der Verwendungsfrist übertragen
-    worden ist (Abs 10).
+    worden ist (Strich 1) oder wenn sie nach einer Umgründung ganz oder teilweise einer Körperschaft zuzurechnen wäre
+    (Strich 2; Wertung, ob es so ist). Ein feststehendes „ja“ in einem der beiden Fälle gibt „ja“, sonst bleibt „offen“, solange
+    die Umgründung nicht beurteilt ist; nur wenn beide Fälle feststehend nicht vorliegen, ist die Antwort „nein“.
     @key p12/abs10/satz1
-    @key p12/abs10/strich1 -/
-def ruecklageAufzuloesen (ausscheiden uebertragungstag : Datum) (fristMonate : Nat) (uebertragen : Bool) : Bool :=
-  !uebertragen && Datum.lt (Datum.plusMonate ausscheiden fristMonate) uebertragungstag
+    @key p12/abs10/strich1
+    @key p12/abs10/strich2 -/
+def ruecklageAufzuloesen (ausscheiden uebertragungstag : Datum) (fristMonate : Nat) (uebertragen : Bool)
+    (koerperschaftNachUmgruendung : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool (!uebertragen && Datum.lt (Datum.plusMonate ausscheiden fristMonate) uebertragungstag))
+    koerperschaftNachUmgruendung
 
 /-- Grenzfälle beidseitig: Am letzten Tag der Frist (Ausscheiden 15. 3. 2026, zwölf Monate: 15. 3. 2027) ist nichts
     aufzulösen, einen Tag später schon; übertragene Rücklagen werden nicht aufgelöst; 24 Monate nur bei höherer Gewalt. -/
 theorem ruecklage_fristen :
-    ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 12 false = false ∧ ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ 12 false = true ∧
-      ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ 12 true = false ∧
+    ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 12 false .nein = .nein ∧
+      ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ 12 false .nein = .ja ∧
+      ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ 12 true .nein = .nein ∧
+      ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 12 true .ja = .ja ∧
+      ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 12 true .offen = .offen ∧
+      ruecklageAufzuloesen ⟨2026, 3, 15⟩ ⟨2027, 3, 16⟩ 12 false .offen = .ja ∧
       ruecklageFristMonate true false = 24 ∧ ruecklageFristMonate false true = 24 ∧ ruecklageFristMonate false false = 12 := by decide
 
 /-- Die Bemessungsgrundlage: Gewinn abzüglich Veräußerungsgewinne und Einkünfte mit besonderem Steuersatz; nie negativ. -/
@@ -807,5 +818,41 @@ theorem waldnutzung_beispiele :
 theorem ruecklage_beispiele :
     uebertragungsruecklageCent 1000 300 = 700 ∧ uebertragungsruecklageCent 300 1000 = 0 ∧ uebertragungsruecklageCent 500 0 = 500 := by
   decide
+
+/-- Ausscheiden von Wohnbauanleihen (Abs 5 Z 2 Satz 1 und 4): Der gewinnerhöhende Ansatz unterbleibt insoweit, als im Jahr des
+    Ausscheidens begünstigte Wirtschaftsgüter angeschafft oder hergestellt werden (Ersatzbeschaffung). Eingabe: der Betrag
+    des Freibetrags, der auf die ersatzbeschafften Wirtschaftsgüter entfällt (Cent). Annahme: „insoweit“ heißt betragsmäßig,
+    höchstens bis zur Gewinnerhöhung.
+    @key p10/abs5/z2/satz1 -/
+def gewinnerhoehungWohnbauanleiheCent (freibetragFuerDieAnleiheCent ausgeschiedenNachMonaten ersatzbeschafftCent : Nat)
+    (hoehereGewaltOderBehoerdlich : Bool) : Nat :=
+  (if hoehereGewaltOderBehoerdlich then 0
+    else if ausgeschiedenNachMonaten < behaltefristMonate then freibetragFuerDieAnleiheCent else 0) - ersatzbeschafftCent
+
+/-- Soweit Wirtschaftsgüter oder Wohnbauanleihen der Ersatzbeschaffung dienen, kann dafür kein Freibetrag in Anspruch
+    genommen werden: Die Bemessung des neuen Freibetrags ist um die ersatzbeschafften Kosten zu kürzen (Cent).
+    @key p10/abs5/z2/satz4
+    @key p10/abs5/z3/satz3 -/
+def kostenFuerNeuenFreibetragCent (kostenCent ersatzbeschafftCent : Nat) : Nat := kostenCent - ersatzbeschafftCent
+
+/-- Wohnbauanleihenersatzbeschaffung: Nach vorzeitiger Tilgung können innerhalb von zwei Monaten Wohnbauanleihen angeschafft
+    werden. Eingabe: Tilgungstag und Anschaffungstag; der Tag zwei Monate nach der Tilgung ist noch rechtzeitig.
+    @key p10/abs5/z3/satz1 -/
+def wohnbauanleiheErsatzRechtzeitig (tilgung anschaffung : Datum) : Bool :=
+  !Datum.lt anschaffung tilgung && !Datum.lt (Datum.plusMonate tilgung 2) anschaffung
+
+/-- Grenzfälle der Ersatzbeschaffung bei Wohnbauanleihen. -/
+theorem wohnbauanleihe_ersatz :
+    gewinnerhoehungWohnbauanleiheCent 100000 10 40000 false = 60000 ∧ gewinnerhoehungWohnbauanleiheCent 100000 10 100000 false = 0 ∧
+      gewinnerhoehungWohnbauanleiheCent 100000 10 150000 false = 0 ∧ gewinnerhoehungWohnbauanleiheCent 100000 10 0 false = 100000 ∧
+      gewinnerhoehungWohnbauanleiheCent 100000 48 0 false = 0 ∧
+      kostenFuerNeuenFreibetragCent 100000 40000 = 60000 ∧ kostenFuerNeuenFreibetragCent 40000 100000 = 0 ∧
+      wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 15⟩ = true ∧ wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 16⟩ = false ∧
+      wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ = false ∧ wohnbauanleiheErsatzRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = true := by decide
+
+/-- Rundung: Der Investitionsfreibetrag ist auf Cent abgerundet; bei 105 Cent Kosten sind es 10 Cent (zehn Prozent) bzw. 15 Cent
+    (15,75 abgerundet) bei Ökologisierung. -/
+theorem investitionsfreibetrag_abgerundet :
+    investitionsfreibetragCent 105 12 .nein false = some 10 ∧ investitionsfreibetragCent 105 12 .ja false = some 15 := by decide
 
 end AustrianLawLean.EStG.Gewinnfreibetrag

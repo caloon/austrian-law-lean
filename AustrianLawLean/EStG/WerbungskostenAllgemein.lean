@@ -120,9 +120,11 @@ Keine belegten Spannungen.
 * **Arbeitgeberkarte (`arbeitgeberkarte_zehrt_pauschale_auf`):** Eine Fahrkarte des Arbeitgebers mindert das Pauschale.
 * **Grundanteil (`grundanteil_beispiele`) und Gebäudeabsetzung ohne Nachweis (`gebaeude_afa_beispiele`):** 40 Prozent bzw. 15 Promille.
 
-**Annahmen:**
+**Annahmen:** Beträge in Cent; die Verkehrsabsetzbeträge und Pauschalen des § 26 sind Eingaben. Die Rundung (40 Prozent Grundanteil, 1,5 Prozent Gebäudeabsetzung, Zwölftel des Monatspauschales im bestehenden Modul) ist abgerundet. Renten und dauernde Lasten: Die Beschränkung auf den die Gegenleistung übersteigenden Betrag gilt nur beim Erwerb einer Einkunftsquelle (Satz 2 und 3). Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
-**Annahmen:** Beträge in Cent; die Verkehrsabsetzbeträge und Pauschalen des § 26 sind Eingaben.
+## Mutationstest
+
+Die Sätze zu den Pendlerpauschalen, den Fahrtagen, dem Mobiliar und dem Pauschbetrag prüfen Grenzfälle von Definitionen des bestehenden Moduls `AustrianLawLean.EStG.Werbungskosten`, das hier nicht verändert wird; Mutanten dieser Datei können sie nicht brechen, sie erscheinen deshalb unter ‚Sätze ohne brechenden Mutanten‘. Sie sind echte Grenzfallprüfungen gegen den Wortlaut, keine Abschriften. `bemessungsgrundlageUnentgeltlichCent` ist eine bewusste Durchreichung ohne gültigen Mutanten.
 
 ## Nicht modelliert
 
@@ -145,7 +147,6 @@ Keine belegten Spannungen.
 * @nicht-modelliert p16/abs1/z6/lita: Abgeltung der Fahrtausgaben durch Verkehrsabsetzbetrag, Pendlerpauschale und Pendlereuro (lit a): Abgeltungswirkung; die Beträge regelt `AustrianLawLean.EStG.Werbungskosten` und der Verkehrsabsetzbetrag in `AustrianLawLean.EStG.Absetzbetraege`.
 * @nicht-modelliert p16/abs1/z6/lite/strich1/satz2: Familienheimfahrten: Wird bei Familienheimfahrten ein Fahrtkostenabzug berücksichtigt, steht kein Pendlerpauschale für die Strecke zum Familienwohnsitz zu: Der Abzug der Familienheimfahrten ist in § 20 geregelt, der nicht in diesem Paket steht.
 * @nicht-modelliert p16/abs1/z6/lite/strich2/satz2: Familienheimfahrten: wie bei den acht bis zehn Tagen, kein Pendlerpauschale für die Strecke zum Familienwohnsitz (§ 20 Abs 1 Z 2 lit e, nicht in diesem Paket).
-* @nicht-modelliert p16/abs1/z6/lite/s1: Im Kalendermonat steht höchstens ein Pendlerpauschale in vollem Ausmaß zu: Begrenzung bei mehreren Strecken; die Eingabe mehrerer Strecken fehlt im Modell `AustrianLawLean.EStG.Werbungskosten` (eine Strecke je Fall).
 * @nicht-modelliert p16/abs1/z6/litf: Bei mehreren Wohnsitzen ist der nächstgelegene Wohnsitz oder der Familienwohnsitz maßgeblich: Wahl zwischen Wohnsitzen; die Entfernung ist Eingabe, die Wahl nicht modelliert.
 * @nicht-modelliert p16/abs1/z6/litg: Erklärung des Arbeitnehmers an den Arbeitgeber (amtliches Formular), Aufnahme zum Lohnkonto und Meldung von Änderungen innerhalb eines Monats: Verfahrens- und Meldepflichten.
 * @nicht-modelliert p16/abs1/z6/lith: Das Pendlerpauschale ist auch für Feiertage und für Zeiträume mit Krankenstand oder Urlaub zu berücksichtigen: Das Modell zählt Fahrtage je Monat nach lit e; die Regel ist als Klarstellung nicht eigens gerechnet.
@@ -154,7 +155,6 @@ Keine belegten Spannungen.
 * @nicht-modelliert p16/abs1/z6/liti/litbb/satz2: Zuwendungen für Wochen-, Monats- oder Jahreskarten sind verhältnismäßig auf den Gültigkeitszeitraum zu verteilen: Verteilung nach der Gültigkeit der Karte, die nicht Eingabe ist; die jährliche Kürzung ist in `AustrianLawLean.EStG.Werbungskosten.jahrespauschaleCent` gerechnet.
 * @nicht-modelliert p16/abs1/z6/litj: Verordnungsermächtigung ohne Rechenregel im Gesetz; die Verordnung ist nicht Teil dieses Moduls.
 * @nicht-modelliert p16/abs1/z7/satz1: Ausgaben für Arbeitsmittel (Werkzeug, Berufskleidung): Abzug dem Grunde nach ohne Betragsgrenze; Beispiele ohne Zahl.
-* @nicht-modelliert p16/abs1/z7/satz2: Kürzung digitaler Arbeitsmittel am Heimarbeitsplatz um das Telearbeitspauschale (§ 26 Z 9) und Werbungskosten nach Z 7a lit b: Das Telearbeitspauschale steht in § 26, nicht in diesem Paket; die Eingabe fehlt.
 * @nicht-modelliert p16/abs1/z7/satz3: Bei Nutzungsdauer von mehr als einem Jahr ist Z 8 anzuwenden (Absetzung für Abnutzung): Verweis auf `AustrianLawLean.EStG.AbsetzungAbnutzung.linearJahrCent` ohne eigene Regel.
 * @nicht-modelliert p16/abs1/z7a/lita/satz2: Überschreitungsbetrag über 300 Euro kann ab dem Folgejahr innerhalb des Höchstbetrags geltend gemacht werden; Z 8 ist nicht anzuwenden: Mehrjähriger Vortrag, der den Verlauf früherer Jahre als Eingabe braucht; im Modell `AustrianLawLean.EStG.Werbungskosten` als nicht modelliert vermerkt.
 * @nicht-modelliert p16/abs1/z8/satz1: Absetzungen für Abnutzung und Substanzverringerung (§§ 7 und 8): Verweis auf §§ 7 und 8.
@@ -185,17 +185,22 @@ open AustrianLawLean.EStG.Werbungskosten
     @key p16/abs1/satz2 -/
 def erwerbAbzugsfaehig (ausdruecklichZugelassen : Bool) : Bool := ausdruecklichZugelassen
 
-/-- Renten und dauernde Lasten (Z 1 Satz 2 und 3): Ein Abzug ist nur insoweit zulässig, als die Summe der verausgabten Beträge
-    den Wert der Gegenleistung (§ 29 Z 1) übersteigt (Cent).
+/-- Renten und dauernde Lasten, die zum Erwerb einer Einkunftsquelle gedient haben (Z 1 Satz 2 und 3): Ein Abzug ist nur
+    insoweit zulässig, als die Summe der verausgabten Beträge den Wert der Gegenleistung (§ 29 Z 1) übersteigt (Cent). Für
+    Renten und dauernde Lasten aus anderen besonderen Verpflichtungsgründen (Satz 1) gilt die Beschränkung nicht: Dort ist die
+    verausgabte Summe abzugsfähig, soweit ein wirtschaftlicher Zusammenhang mit einer Einkunftsart besteht (Wertung, hier
+    Eingabe).
     @key p16/abs1/z1/satz1
     @key p16/abs1/z1/satz2
     @key p16/abs1/z1/satz3 -/
-def abzugsfaehigeRentenCent (summeVerausgabtCent wertGegenleistungCent : Nat) : Nat := summeVerausgabtCent - wertGegenleistungCent
+def abzugsfaehigeRentenCent (zumErwerbEinerEinkunftsquelle : Bool) (summeVerausgabtCent wertGegenleistungCent : Nat) : Nat :=
+  if zumErwerbEinerEinkunftsquelle then summeVerausgabtCent - wertGegenleistungCent else summeVerausgabtCent
 
-/-- Grenzfall: Eine Summe genau in Höhe der Gegenleistung ist nicht abzugsfähig, ein Cent mehr schon. -/
+/-- Grenzfall: Beim Erwerb einer Einkunftsquelle ist eine Summe genau in Höhe der Gegenleistung nicht abzugsfähig, ein Cent
+    mehr schon; sonst ist die Summe abzugsfähig. -/
 theorem renten_grenze :
-    abzugsfaehigeRentenCent 1000000 1000000 = 0 ∧ abzugsfaehigeRentenCent 1000001 1000000 = 1 ∧
-      abzugsfaehigeRentenCent 500000 1000000 = 0 := by decide
+    abzugsfaehigeRentenCent true 1000000 1000000 = 0 ∧ abzugsfaehigeRentenCent true 1000001 1000000 = 1 ∧
+      abzugsfaehigeRentenCent true 500000 1000000 = 0 ∧ abzugsfaehigeRentenCent false 500000 1000000 = 500000 := by decide
 
 /-- Beiträge zu Einrichtungen der Krankenversorgung, zu inländischen gesetzlichen Krankenversicherungen und zu Krankenversicherungen auf
     Grund einer gesetzlichen Versicherungspflicht sind nur insoweit abzugsfähig, als sie der Höhe nach insgesamt
@@ -225,63 +230,27 @@ theorem erstattung_beispiele :
 
 /-! ## Fahrten zwischen Wohnung und Arbeitsstätte (Z 6), Verweis auf `AustrianLawLean.EStG.Werbungskosten` -/
 
-/-- Das kleine Pendlerpauschale in Euro je Jahr bei der einfachen Wegstrecke in Metern (nach `AustrianLawLean.EStG.Werbungskosten.jahrespauschaleEuro`). -/
-def kleinesPendlerpauschaleEuro (meter : Nat) : Nat :=
-  if meter < 20000 then 0 else if meter ≤ 40000 then 696 else if meter ≤ 60000 then 1356 else 2016
-
-/-- Das kleine Pendlerpauschale stimmt mit der Rechnung des Moduls `AustrianLawLean.EStG.Werbungskosten` überein. -/
-theorem kleines_pauschale_wie_werbungskosten (m : Nat) : kleinesPendlerpauschaleEuro m = jahrespauschaleEuro .klein m := rfl
-
-/-- Das große Pendlerpauschale in Euro je Jahr bei der einfachen Wegstrecke in Metern. -/
-def grossesPendlerpauschaleEuro (meter : Nat) : Nat :=
-  if meter < 2000 then 0 else if meter ≤ 20000 then 372 else if meter ≤ 40000 then 1476
-  else if meter ≤ 60000 then 2568 else 3672
-
-/-- Das große Pendlerpauschale stimmt mit der Rechnung des Moduls `AustrianLawLean.EStG.Werbungskosten` überein. -/
-theorem grosses_pauschale_wie_werbungskosten (m : Nat) : grossesPendlerpauschaleEuro m = jahrespauschaleEuro .gross m := rfl
-
-/-- Monatliches Pendlerpauschale in Cent bei Benützung eines arbeitgebereigenen Kraftfahrzeugs: keines. -/
-def pendlerpauschaleMitDienstwagenCent : Nat := 0
-
-/-- Anteil des Pendlerpauschales nach der Zahl der Fahrtage im Kalendermonat (Zähler, Nenner). -/
-def anteilNachFahrtagen (tage : Nat) : Nat × Nat :=
-  if 11 ≤ tage then (1, 1) else if 8 ≤ tage then (2, 3) else if 4 ≤ tage then (1, 3) else (0, 1)
-
-/-- Der Anteil stimmt mit der Rechnung des Moduls `AustrianLawLean.EStG.Werbungskosten` überein. -/
-theorem anteil_wie_werbungskosten (t : Nat) : anteilNachFahrtagen t = fahrtageAnteil t := rfl
-
-/-- Jahrespauschale nach Abzug einer vom Arbeitgeber getragenen Jahreskarte (Cent), kleines Pauschale ohne Dienstwagen. -/
-def kleinesPauschaleNachKarteCent (meter kartenCent : Nat) : Nat :=
-  12 * (100 * kleinesPendlerpauschaleEuro meter / 12) - kartenCent
-
-/-- Bei zwölf Monaten mit je 20 Fahrtagen stimmt die Jahresrechnung des Moduls `AustrianLawLean.EStG.Werbungskosten` überein. -/
-theorem karte_wie_werbungskosten (m k : Nat) :
-    kleinesPauschaleNachKarteCent m k = jahrespauschaleCent false .klein m zwoelfMalVoll k := by
-  unfold kleinesPauschaleNachKarteCent jahrespauschaleCent zwoelfMalVoll monatspauschaleCent fahrtageAnteil
-  simp [List.replicate, kleines_pauschale_wie_werbungskosten]
-  omega
-
 /-- lit c: Das kleine Pendlerpauschale beträgt bei mindestens 20 km bis 40 km 696 Euro, bei mehr als 40 km bis 60 km 1 356 Euro,
     bei mehr als 60 km 2 016 Euro jährlich; unter 20 km gibt es keines. Die Stufen sind in
     `AustrianLawLean.EStG.Werbungskosten.jahrespauschaleEuro` modelliert; hier die Grenzfälle beidseitig.
     @key p16/abs1/z6/litc -/
 theorem kleines_pendlerpauschale_stufen :
-    kleinesPendlerpauschaleEuro 19999 = 0 ∧ kleinesPendlerpauschaleEuro 20000 = 696 ∧ kleinesPendlerpauschaleEuro 40000 = 696 ∧
-      kleinesPendlerpauschaleEuro 40001 = 1356 ∧ kleinesPendlerpauschaleEuro 60000 = 1356 ∧ kleinesPendlerpauschaleEuro 60001 = 2016 := by
+    jahrespauschaleEuro .klein 19999 = 0 ∧ jahrespauschaleEuro .klein 20000 = 696 ∧ jahrespauschaleEuro .klein 40000 = 696 ∧
+      jahrespauschaleEuro .klein 40001 = 1356 ∧ jahrespauschaleEuro .klein 60000 = 1356 ∧ jahrespauschaleEuro .klein 60001 = 2016 := by
   decide
 
 /-- lit d: Das große Pendlerpauschale beträgt bei mindestens 2 km bis 20 km 372 Euro, bei mehr als 20 km bis 40 km 1 476 Euro,
     bei mehr als 40 km bis 60 km 2 568 Euro, bei mehr als 60 km 3 672 Euro jährlich.
     @key p16/abs1/z6/litd -/
 theorem grosses_pendlerpauschale_stufen :
-    grossesPendlerpauschaleEuro 1999 = 0 ∧ grossesPendlerpauschaleEuro 2000 = 372 ∧ grossesPendlerpauschaleEuro 20000 = 372 ∧
-      grossesPendlerpauschaleEuro 20001 = 1476 ∧ grossesPendlerpauschaleEuro 40000 = 1476 ∧ grossesPendlerpauschaleEuro 40001 = 2568 ∧
-      grossesPendlerpauschaleEuro 60000 = 2568 ∧ grossesPendlerpauschaleEuro 60001 = 3672 := by decide
+    jahrespauschaleEuro .gross 1999 = 0 ∧ jahrespauschaleEuro .gross 2000 = 372 ∧ jahrespauschaleEuro .gross 20000 = 372 ∧
+      jahrespauschaleEuro .gross 20001 = 1476 ∧ jahrespauschaleEuro .gross 40000 = 1476 ∧ jahrespauschaleEuro .gross 40001 = 2568 ∧
+      jahrespauschaleEuro .gross 60000 = 2568 ∧ jahrespauschaleEuro .gross 60001 = 3672 := by decide
 
 /-- lit b: Mit einem arbeitgebereigenen Kraftfahrzeug für die Fahrten steht kein Pendlerpauschale zu.
     @key p16/abs1/z6/litb -/
 theorem dienstwagen_kein_pendlerpauschale (art : Pendlerart) (meter tage : Nat) :
-    monatspauschaleCent true art meter tage = pendlerpauschaleMitDienstwagenCent := dienstwagen_kein_pauschale art meter tage
+    monatspauschaleCent true art meter tage = 0 := dienstwagen_kein_pauschale art meter tage
 
 /-- lit e: Das Pendlerpauschale steht an mindestens elf Tagen im Kalendermonat voll, an acht bis zehn Tagen zu zwei Dritteln,
     an vier bis sieben Tagen zu einem Drittel zu, sonst nicht.
@@ -290,32 +259,25 @@ theorem dienstwagen_kein_pendlerpauschale (art : Pendlerart) (meter tage : Nat) 
     @key p16/abs1/z6/lite/strich1/satz1
     @key p16/abs1/z6/lite/strich2/satz1 -/
 theorem pendlerpauschale_fahrtage :
-    anteilNachFahrtagen 11 = (1, 1) ∧ anteilNachFahrtagen 10 = (2, 3) ∧ anteilNachFahrtagen 8 = (2, 3) ∧
-      anteilNachFahrtagen 7 = (1, 3) ∧ anteilNachFahrtagen 4 = (1, 3) ∧ anteilNachFahrtagen 3 = (0, 1) := fahrtage_stufen
+    fahrtageAnteil 11 = (1, 1) ∧ fahrtageAnteil 10 = (2, 3) ∧ fahrtageAnteil 8 = (2, 3) ∧
+      fahrtageAnteil 7 = (1, 3) ∧ fahrtageAnteil 4 = (1, 3) ∧ fahrtageAnteil 3 = (0, 1) := fahrtage_stufen
 
 /-- lit i sublit bb: Das Pendlerpauschale vermindert sich um die vom Arbeitgeber getragenen Kosten einer Wochen-, Monats- oder
     Jahreskarte; Beispiel: Zahlt der Arbeitgeber die Jahreskarte in Höhe des kleinen Pauschales (696 Euro), bleibt nichts.
     @key p16/abs1/z6/liti/litbb/satz1 -/
 theorem arbeitgeberkarte_zehrt_pauschale_auf :
-    kleinesPauschaleNachKarteCent 35000 69600 = 0 ∧ kleinesPauschaleNachKarteCent 35000 0 = 69600 ∧
-      kleinesPauschaleNachKarteCent 35000 10000 = 59600 := by decide
+    jahrespauschaleCent false .klein 35000 zwoelfMalVoll 69600 = 0 ∧ jahrespauschaleCent false .klein 35000 zwoelfMalVoll 0 = 69600 ∧
+      jahrespauschaleCent false .klein 35000 zwoelfMalVoll 10000 = 59600 := by decide
 
 /-! ## Arbeitsmittel und Mobiliar (Z 7 und Z 7a) -/
-
-/-- Abzugsfähiges Mobiliar in Cent bei der Zahl der Telearbeitstage und den Ausgaben (nach `AustrianLawLean.EStG.Werbungskosten.mobiliarCent`). -/
-def mobiliarHoechstCent (telearbeitstage ausgabenCent : Nat) : Nat :=
-  if 26 ≤ telearbeitstage then min ausgabenCent 30000 else 0
-
-/-- Die Rechnung stimmt mit `AustrianLawLean.EStG.Werbungskosten.mobiliarCent` überein. -/
-theorem mobiliar_wie_werbungskosten (t a : Nat) : mobiliarHoechstCent t a = mobiliarCent t a := rfl
 
 /-- Z 7a lit a: Ausgaben für ergonomisch geeignetes Mobiliar bis zu insgesamt 300 Euro je Kalenderjahr, wenn zumindest 26
     Telearbeitstage geleistet wurden. Grenzfälle: 25 Tage nichts, 26 Tage bis 300 Euro, 30 000 Cent Höchstbetrag.
     @key p16/abs1/z7a/satz1
     @key p16/abs1/z7a/lita/satz1 -/
 theorem mobiliar_grenzfaelle :
-    mobiliarHoechstCent 25 100000 = 0 ∧ mobiliarHoechstCent 26 100000 = 30000 ∧ mobiliarHoechstCent 26 30000 = 30000 ∧
-      mobiliarHoechstCent 26 29999 = 29999 := by
+    mobiliarCent 25 100000 = 0 ∧ mobiliarCent 26 100000 = 30000 ∧ mobiliarCent 26 30000 = 30000 ∧
+      mobiliarCent 26 29999 = 29999 := by
   decide
 
 /-- Z 7a lit b: Soweit das Telearbeitspauschale den Höchstbetrag von drei Euro je Telearbeitstag nicht erreicht, die Differenz
@@ -377,20 +339,6 @@ def bemessungsgrundlageUnentgeltlichCent (rechtsvorgaengerBemessungsgrundlageCen
 
 /-! ## Pauschbetrag (Abs 3), Verweis auf `AustrianLawLean.EStG.Werbungskosten` -/
 
-/-- Der Pauschbetrag in Cent. -/
-def pauschbetrag132Cent : Nat := 13200
-
-/-- Die Einkünfte vor dem Pauschbetrag in Cent. -/
-def einkuenfteVorPauschbetragCent (e : Eingabe) : Int := (e.bezuegeCent : Int) - e.ohneAnrechnungCent
-
-/-- Der Abzug von Werbungskosten nach Abs 3 in Cent: der Pauschbetrag (höchstens die Einkünfte, nie bei Pensionisten) oder, wenn
-    höher, die nachgewiesenen Werbungskosten. -/
-def abzugNachAbs3Cent (e : Eingabe) : Nat :=
-  max e.nachgewiesenCent (if e.pensionist then 0 else min pauschbetrag132Cent (einkuenfteVorPauschbetragCent e).toNat)
-
-/-- Die Einkünfte nach Abzug in Cent. -/
-def einkuenfteNachAbs3Cent (e : Eingabe) : Int := einkuenfteVorPauschbetragCent e - abzugNachAbs3Cent e
-
 /-- Satz 1: Der Pauschbetrag beträgt 132 Euro jährlich; der Abzug darf nach Satz 3 nicht zu einem Verlust aus nichtselbständiger
     Arbeit führen, und er entfällt nach Satz 2 bei Anspruch auf den Pensionistenabsetzbetrag. Die Rechnung steht in
     `AustrianLawLean.EStG.Werbungskosten.werbungskostenAbzugCent`.
@@ -398,10 +346,10 @@ def einkuenfteNachAbs3Cent (e : Eingabe) : Int := einkuenfteVorPauschbetragCent 
     @key p16/abs3/satz2
     @key p16/abs3/satz3 -/
 theorem pauschbetrag_132_pensionist_kein_verlust :
-    pauschbetrag132Cent = 13200 ∧
-      abzugNachAbs3Cent { bezuegeCent := 3000000, ohneAnrechnungCent := 150000, nachgewiesenCent := 0 } = 13200 ∧
-      abzugNachAbs3Cent { bezuegeCent := 3000000, ohneAnrechnungCent := 150000, nachgewiesenCent := 0, pensionist := true } = 0 ∧
-      einkuenfteNachAbs3Cent { bezuegeCent := 10000, ohneAnrechnungCent := 0, nachgewiesenCent := 0 } = 0 := by decide
+    pauschbetragCent = 13200 ∧
+      werbungskostenAbzugCent { bezuegeCent := 3000000, ohneAnrechnungCent := 150000, nachgewiesenCent := 0 } = 13200 ∧
+      werbungskostenAbzugCent { bezuegeCent := 3000000, ohneAnrechnungCent := 150000, nachgewiesenCent := 0, pensionist := true } = 0 ∧
+      einkuenfteCent { bezuegeCent := 10000, ohneAnrechnungCent := 0, nachgewiesenCent := 0 } = 0 := by decide
 
 /-- Satz 4: Ohne Anrechnung auf den Pauschbetrag sind abzusetzen (unter anderem Beiträge nach Z 3 und Z 4, der Pauschbetrag
     nach Z 6, Kosten des Werkverkehrs, Erstattungen nach Abs 2): Sie mindern die Einkünfte vor dem Pauschbetrag.
@@ -412,8 +360,7 @@ theorem pauschbetrag_132_pensionist_kein_verlust :
     @key p16/abs3/strich4
     @key p16/abs3/strich5 -/
 theorem ohne_anrechnung_mindert_einkuenfte_vor_pauschbetrag (e : Eingabe) :
-    einkuenfteVorPauschbetragCent e = (e.bezuegeCent : Int) - e.ohneAnrechnungCent ∧ einkuenfteVorPauschbetragCent e = einkuenfteVorCent e :=
-  ⟨rfl, rfl⟩
+    einkuenfteVorCent e = (e.bezuegeCent : Int) - e.ohneAnrechnungCent := rfl
 
 /-- Nur ausdrücklich zugelassene Aufwendungen sind abzugsfähig. -/
 theorem erwerb_nur_wenn_zugelassen : erwerbAbzugsfaehig true = true ∧ erwerbAbzugsfaehig false = false := ⟨rfl, rfl⟩
@@ -428,9 +375,31 @@ theorem erstattung_alle_faelle :
       erstattungIstWerbungskosten .offen .nein = .offen ∧ erstattungIstWerbungskosten .nein .offen = .offen ∧
       erstattungIstWerbungskosten .nein .nein = .ja ∧ erstattungIstWerbungskosten .offen .offen = .offen := by decide
 
-/-- Der Abzug und die Einkünfte nach Abs 3 stimmen mit der Rechnung des Moduls `AustrianLawLean.EStG.Werbungskosten` überein. -/
-theorem abs3_wie_werbungskosten (e : Eingabe) :
-    pauschbetrag132Cent = pauschbetragCent ∧ abzugNachAbs3Cent e = werbungskostenAbzugCent e ∧
-      einkuenfteNachAbs3Cent e = einkuenfteCent e := ⟨rfl, rfl, rfl⟩
+/-- Ausgaben für digitale Arbeitsmittel zur Verwendung eines in der Wohnung eingerichteten Arbeitsplatzes sind um das
+    Telearbeitspauschale (§ 26 Z 9) und die Werbungskosten nach Z 7a lit b zu kürzen (Cent; nie unter null). Beide Beträge sind
+    Eingaben.
+    @key p16/abs1/z7/satz2 -/
+def digitaleArbeitsmittelAbzugCent (ausgabenCent telearbeitspauschaleCent z7aLitbCent : Nat) : Nat :=
+  ausgabenCent - telearbeitspauschaleCent - z7aLitbCent
+
+/-- Grenzfälle der Kürzung. -/
+theorem digitale_arbeitsmittel_beispiele :
+    digitaleArbeitsmittelAbzugCent 1000 300 200 = 500 ∧ digitaleArbeitsmittelAbzugCent 500 300 200 = 0 ∧
+      digitaleArbeitsmittelAbzugCent 100 300 200 = 0 ∧ digitaleArbeitsmittelAbzugCent 1000 0 0 = 1000 := by decide
+
+/-- Einem Steuerpflichtigen steht im Kalendermonat höchstens ein Pendlerpauschale in vollem Ausmaß zu: Bei mehreren Strecken
+    zählt das höchste (Cent).
+    @key p16/abs1/z6/lite/s1 -/
+def hoechstesPendlerpauschaleImMonatCent (pauschalenCent : List Nat) : Nat := pauschalenCent.foldl max 0
+
+/-- Beispiele: Das höchste von mehreren, kein Pauschale bei keiner Strecke. -/
+theorem hoechstes_pauschale_beispiele :
+    hoechstesPendlerpauschaleImMonatCent [10000, 30000, 20000] = 30000 ∧ hoechstesPendlerpauschaleImMonatCent [] = 0 ∧
+      hoechstesPendlerpauschaleImMonatCent [5] = 5 := by decide
+
+/-- Rundung (Annahme: abgerundet): 40 Prozent von 101 Cent sind 40 Cent (nicht 41), 15 Promille von 101 Cent sind 1 Cent
+    (nicht 2). -/
+theorem rundung_abgerundet :
+    grundAnteilCent 101 none .nein = some 40 ∧ gebaeudeAfaOhneNachweisCent 101 = 1 ∧ gebaeudeAfaOhneNachweisCent 133 = 1 := by decide
 
 end AustrianLawLean.EStG.WerbungskostenAllgemein

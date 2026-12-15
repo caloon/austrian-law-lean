@@ -128,9 +128,11 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung. Offene Wortlautf
 * **Allein ein Steuervorteil ist kein Grund (`steuervorteil_allein_kein_grund`).**
 * **Die Voraussetzungen des § 3 Abs 1 Z 21 schlagen die Verordnung (`z21_schlaegt_verordnung`).**
 
-**Annahmen:**
+**Annahmen:** Beträge in Cent; die Grenzen des Abs 2a (Rendite) und der Arbeitsgemeinschaft (700 000 Euro) sind als Promille bzw. Cent aus dem Gesetzestext gelesen. „Kurze Zeit“ (§ 19) ist eine Wertung und nicht auf Tage festgelegt. Mitarbeiterrabatt (§ 15 Abs 1 Z 3 lit c „insoweit“): alles oder nichts gelesen, nicht betragsmäßig geteilt. Mitunternehmer: Der Schlussteil des § 2 Abs 4 gilt für Mitunternehmer eines Gewerbebetriebes; eine freiberufliche Mitunternehmerschaft ist damit nicht gesagt (`mitunternehmerLesartSpezial` liefert dort `none`). Umgründung (§ 12 Abs 10 Strich 2) steht im Modul `Gewinnfreibetrag`. Rundung: Der Wortlaut sagt zur Rundung nichts; durchgehend wird abgerundet (ganzzahlige Division, Cent). Grenzfallsätze unterscheiden Ab- von Aufrundung.
 
-**Annahmen:** Beträge in Cent; die Grenzen des Abs 2a (Rendite) und der Arbeitsgemeinschaft (700 000 Euro) sind als Promille bzw. Cent aus dem Gesetzestext gelesen. „Kurze Zeit“ (§ 19) ist eine Wertung und nicht auf Tage festgelegt.
+## Mutationstest
+
+Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`einkommensjahr`, `zustimmungsanspruch`, `rueckzahlungAbflussJahr`, `jagdGehoertZuLandForst`, `istNebenbetrieb`, `mitunternehmerGewinnanteilLandForst`, `gewerblicheMitunternehmerEinkuenfte`) sind bewusste Durchreichungen: Der Wortlaut nennt dort nur die Wertung oder das Jahr selbst, es gibt keine Rechnung, die mutiert werden könnte; sie tragen den Stellenschlüssel, damit die Stelle einer Definition zugeordnet ist. Satz 3 des § 19 Abs 2 gilt nur für Rückzahlungen nach Abs 1 Z 2 erster und zweiter Strich; die Funktion beschränkt das nicht (Hinweis im Doc-Kommentar).
 
 ## Nicht modelliert
 
@@ -353,18 +355,19 @@ theorem verrechnung_beispiele :
 def mitunternehmerLesartAbs4 : Einkunftsart := .gewerbebetrieb
 
 /-- Lesart B: Ist die Tätigkeit der Gesellschaft ausschließlich land- und forstwirtschaftlich, gehören die Gewinnanteile
-    nach § 21 Abs 2 Z 2 zu den Einkünften aus Land- und Forstwirtschaft; sonst gilt der Schlussteil des § 2 Abs 4. Ist
-    „ausschließlich“ nicht entschieden, ist das Ergebnis `none`. -/
+    nach § 21 Abs 2 Z 2 zu den Einkünften aus Land- und Forstwirtschaft. Sonst (oder wenn „ausschließlich“ nicht entschieden
+    ist) trifft diese Bestimmung keine Aussage (`none`): Der Schlussteil des § 2 Abs 4 gilt nur für Mitunternehmer eines
+    Gewerbebetriebes, eine freiberufliche Mitunternehmerschaft gehört nicht automatisch dazu. -/
 def mitunternehmerLesartSpezial (ausschliesslichLandForst : Wertung) : Option Einkunftsart :=
   match ausschliesslichLandForst with
   | .ja => some .landForstwirtschaft
-  | .nein => some .gewerbebetrieb
+  | .nein => none
   | .offen => none
 
 /-- Die beiden Lesarten gehen genau bei einer ausschließlich land- und forstwirtschaftlichen Gesellschaft auseinander. -/
 theorem lesarten_gehen_auseinander :
-    mitunternehmerLesartSpezial .ja ≠ some mitunternehmerLesartAbs4 ∧
-      mitunternehmerLesartSpezial .nein = some mitunternehmerLesartAbs4 := by decide
+    mitunternehmerLesartAbs4 = .gewerbebetrieb ∧ mitunternehmerLesartSpezial .ja ≠ some mitunternehmerLesartAbs4 ∧
+      mitunternehmerLesartSpezial .nein = none := by decide
 
 /-- Die Voraussetzung der Arbeitsgemeinschaft nach dem Schlussteil Satz 2: Der alleinige Zweck ist die Erfüllung eines
     einzigen Werk- oder Werklieferungsvertrages, und der bei Auftragsvergabe vereinbarte Auftragswert (ohne Umsatzsteuer)
@@ -590,7 +593,9 @@ theorem vorteil_nachlass (e n : Nat) (h : n ≤ e) : geldwerterVorteilCent e n +
     gilt, wenn die Höhe nicht mit Verordnung nach Z 2 festgelegt ist, der um übliche Preisnachlässe verminderte Endpreis
     gegenüber fremden Letztverbrauchern (lit a); sind die Abnehmer keine Letztverbraucher, der übliche Endpreis des
     Abgabeortes (lit b). Ist die Höhe verordnet, gilt die Verordnung. Ob die Voraussetzungen des § 3 Abs 1 Z 21 vorliegen
-    (Paragraph außerhalb dieses Moduls), ist eine Wertung; `offen` liefert `none`.
+    (Paragraph außerhalb dieses Moduls), ist eine Wertung; `offen` liefert `none`. Lesart: Das Wort „insoweit“ in lit c wird
+    alles oder nichts gelesen (die Voraussetzungen liegen für den ganzen Rabatt vor oder nicht); eine betragsmäßige Teilung
+    steht in § 3 und nicht in diesem Modul.
     @key p15/abs1/z3/satz1
     @key p15/abs1/z3/lita/satz1
     @key p15/abs1/z3/lita/satz2
@@ -626,7 +631,8 @@ theorem rabatt_beispiele :
     gehören, gelten als in diesem Kalenderjahr bezogen. Was „kurze Zeit“ ist, sagt der Wortlaut nicht: Wertung. Ist sie
     offen (und das Zuflussjahr ein Nachbarjahr des wirtschaftlichen Jahres), ist das Ergebnis `none`.
     @key p19/abs1/satz1
-    @key p19/abs1/satz2 -/
+    @key p19/abs1/satz2
+    @key p19/abs1/z1 -/
 def bezugsjahr (zuflussJahr wirtschaftlichesJahr : Nat) (regelmaessigWiederkehrend : Bool) (kurzeZeit : Wertung) :
     Option Nat :=
   if regelmaessigWiederkehrend && (decide (zuflussJahr + 1 = wirtschaftlichesJahr) || decide (zuflussJahr = wirtschaftlichesJahr + 1))
@@ -645,7 +651,6 @@ theorem bezugsjahr_beispiele :
       bezugsjahr 2026 2026 true .offen = some 2026 ∧ bezugsjahr 2026 2028 true .ja = some 2026 := by decide
 
 /-- Arten der Einnahmen, die im Jahr des Anspruchs als zugeflossen gelten (Abs 1 Z 1 bis 3, lit a bis c).
-    @key p19/abs1/z1
     @key p19/abs1/z2 -/
 inductive RueckwirkendeEinnahme where
   | pensionNachzahlung
@@ -679,7 +684,8 @@ def abzugsjahr (leistungsJahr wirtschaftlichesJahr : Nat) (regelmaessigWiederkeh
   bezugsjahr leistungsJahr wirtschaftlichesJahr regelmaessigWiederkehrend kurzeZeit
 
 /-- Rückzahlungen von Einnahmen gelten in dem Kalenderjahr als abgeflossen, für das der Anspruch bestand bzw. für das sie
-    getätigt wurden (Abs 2 Satz 3).
+    getätigt wurden (Abs 2 Satz 3). Nach dem Wortlaut gilt Satz 3 nur für Rückzahlungen
+    von Einnahmen nach Abs 1 Z 2 erster und zweiter Strich; die Funktion beschränkt das nicht (der Aufrufer prüft es).
     @key p19/abs2/satz3 -/
 def rueckzahlungAbflussJahr (anspruchsJahr : Nat) : Nat := anspruchsJahr
 
@@ -796,7 +802,7 @@ theorem ausgleich_betrieb_ausgaenge :
 
 /-- Die Lesart des § 21 Abs 2 Z 2: ausschließlich land- und forstwirtschaftlich gibt Land- und Forstwirtschaft, offen bleibt offen. -/
 theorem lesart_spezial_ausgaenge :
-    mitunternehmerLesartSpezial .ja = some .landForstwirtschaft ∧ mitunternehmerLesartSpezial .nein = some .gewerbebetrieb ∧
+    mitunternehmerLesartSpezial .ja = some .landForstwirtschaft ∧ mitunternehmerLesartSpezial .nein = none ∧
       mitunternehmerLesartSpezial .offen = none := by decide
 
 /-- Die Zurechnung hängt vom Einfluss (muss ja sein) und vom eigenständigen Betrieb (muss nein sein) ab. -/
