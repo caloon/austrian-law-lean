@@ -1803,3 +1803,9 @@ import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.BSchEG.Hoehe
 import AustrianLawLean.Faelle.Schlechtwetter
 import AustrianLawLean.Fragen.Schlechtwetter
+import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.NOeCPG.Ausstattung
+import AustrianLawLean.NOeCPG.Errichtung
+import AustrianLawLean.SbgCampG.Begriff
+import AustrianLawLean.SbgCampG.Stellplatz
