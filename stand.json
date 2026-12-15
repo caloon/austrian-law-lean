@@ -95568,6 +95568,506 @@
     {
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160604",
+      "hash": "sha256:337582e3b40298c1ae6d2b6dd5732adbe7e992062d3861318e359268b99b61c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1989.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160616",
+      "hash": "sha256:110597b44587f88fcfef25c0430807f172253776642ea5664c3b096fe1c9a15e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1990.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160625",
+      "hash": "sha256:77014fc888eb9c2bd9cf9f3fc35a3da09c55cd38510be0b384f653f39e5eda2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1991.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160634",
+      "hash": "sha256:64a2df9427b5dd564948ce0d2f751c6c35979c9f66b1ecc5a6a812f23eeab81d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1991.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160648",
+      "hash": "sha256:61f69eaecee7202d19b22281be28e6e14dcfc0832acd5c68a25efa2b96988123",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1991.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR12160649",
+      "hash": "sha256:f4b257c037082bcfedbcaa0f79fef1b4e0984c0eabe3bc37ca0a844256b7636d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1991.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160654",
+      "hash": "sha256:aeedd738f08914ce513bee48d07f06db1a67de0fb45f9c5d7c1fab3ac836f891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1992.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160671",
+      "hash": "sha256:013e2c1b2cf969356a5c7a16aa196dedc055e31a3714711245b38e5489f9ab84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1993.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160679",
+      "hash": "sha256:bc7bdc6530a6261f2fa3c0f71837259919d6e1ce50b0f11cf7e75fa57e9aec60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1993.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160720",
+      "hash": "sha256:4a70de67bed35b3de927ce013f0679cb5a1c6dee9ef42c24ce897fd326142709",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1993Steuerreform.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160697",
+      "hash": "sha256:0539b30e1d0dd4306b1ae070516aef50f5b67a93775a84ba31f83ed3ac4f0c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1994.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160698",
+      "hash": "sha256:81a23db1c65d4cf07412ce7113c09faed63e30b595ba59a088f7d75a2f2049e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1994.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160713",
+      "hash": "sha256:c8703fbaf93ce91882f14cd6db8c20f3a7b7310032b12d4585752720ba1622f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang1994.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40007908",
+      "hash": "sha256:0e048f517cb22f90a5028fb3601ab1c3dead6b405c8ca2ced2c27f5276f07948",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang2000.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40115105",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang2009.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40130691",
+      "hash": "sha256:a38c4c45276d7ccf71158b1fc5ad4dc506b324da69abbb95429720616073ba78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UmsetzungshinweiseEU.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40153787",
+      "hash": "sha256:91af746a5241df97206640a9632934e1dc9401bd586447014dcba56ad8963991",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UmsetzungshinweiseEU.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40168694",
+      "hash": "sha256:5f0cf490cecee279fcc1b0a90cdea926d5ded6290b2d64a7b956d93c2270c024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UmsetzungshinweiseEU.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12050056",
+      "hash": "sha256:8a043626eb5eabc3d2b34fd2c50f941a392e7d64cc09b7b2af2ae57417231883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ],
+      "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12053111",
+      "hash": "sha256:0d62830a213730bc7f93d4e7c9c0a84064bb17d30f8b07f590af8d5a946c601e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean",
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ],
+      "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12055128",
+      "hash": "sha256:aff77ceaadbb0463822be87bf0bc2f99288eb1c90e32c9af587e2446a38d61cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UebergangEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR12050051",
+      "hash": "sha256:960aa077c880b5515a6785f15f5e99faaf07f79b02b638df608d1c532b993dd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UebergangEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40274905",
+      "hash": "sha256:00b77ed4045b38b48ad368b933757028abae84f716aede3e4769f980c566dd4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UebergangEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40038680",
+      "hash": "sha256:432b708e2ec7b9bf679ca097c136ef845aa58aec8f68b971de2d5fde19c05145",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UebergangVorauszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR12056871",
+      "hash": "sha256:6d9cbace0ade371c8f03da5c60962bbd23b5e2d4db196a9b9da84ac05551d37a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UebergangVorauszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40124323",
+      "hash": "sha256:37311931a8a66ae61c5a4ed1659e3f50d29a40ff36833e975baa9bc75173fba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/UebergangKapitalertrag.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "124a",
+      "dokumentnummer": "NOR40096440",
+      "hash": "sha256:66a5bfa7e7dbad6223af1c46517ad1e56b302fe0a04a452bace66c2496b87a84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40034395",
+      "hash": "sha256:91f2b82b83f27ffad4f24283ecc41f8ae12f5ddd89c72fdc603030be66e19801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR12053112",
+      "hash": "sha256:5496292c7ce1f9f20096e3bf86df1d0ef2ff3c05d201c17162681e2e72b85e94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR12055225",
+      "hash": "sha256:81fafe732a1d32b2f02a05a368c0e7aa43fd94a417f04311f42feea896a380fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12056870",
+      "hash": "sha256:938d3c268ed61e42f00bd5780d4c5f084a4778446ebaaa3f78021d6ebb12db31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR12056480",
+      "hash": "sha256:8e3f7f1de8fc3e0c1a330c7704f1a5a25e2cfc65dbeda527e93d14cc7df6b80c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40099709",
+      "hash": "sha256:3f3569685e80464f61276528ca88c537fd987190b4030a60018d86bc659af8a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40263385",
+      "hash": "sha256:78634a645be55b9e20293abbbdeca3603160314fbad120be09849b4c6dfa7b7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40279896",
+      "hash": "sha256:6b2082707bd6e6aca2e9a6382d880f2b0aa8b928d6254e018359db9d05fdeb9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12053118",
+      "hash": "sha256:93356eeadd3c7b399cbd2a8b94551d5aa5b47f0ab4a6e081c8acdb78f0fc15db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anlage1Unterstuetzung.lean"
+      ],
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR12053118 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40258474",
+      "hash": "sha256:675c09003baf50d2253b0e8eb43897575c44513ec76d846d82bfffc78bd3f823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Anlage2MutterTochter.lean"
+      ],
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40258474 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062668",
+      "hash": "sha256:0b9290ccf988de521ceed321d7a17458584aa836c57e9b1a1d656fcff4deeeca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Uebergang2005.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
       "art": "§",
       "nummer": "125",
       "dokumentnummer": "NOR12050056",
