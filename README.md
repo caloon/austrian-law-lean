@@ -231,3 +231,17 @@ Vergleich mit diesem Projekt und was wir daraus mitnehmen: [Verwandte Projekte](
 
 Hinweise auf Fehler im Modell sind sehr willkommen, gerne als Issue. Besonders gesucht: Stellen, an denen die
 Vereinfachung das Gesetz verfälscht.
+
+Im [Schnellstart](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html) kannst du einen Auftrag zusammenstellen
+oder aus der [Aufgabenliste](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html#aufgabenliste) auswählen.
+Die [Hall of Fame](https://dev.harald.schil.ly/austrian-law-lean/hall-of-fame.html) zeigt angenommene Pull Requests.
+
+Mit dem eigenen KI-Zugang kannst du eine [freigegebene Aufgabe](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready+no%3Aassignee)
+übernehmen. Das [Protokoll für freiwillige Mitarbeit](protocol.txt) erklärt die Reservierung und Abgabe.
+Ein möglicher Auftrag an deinen Agenten lautet
+
+> Lies https://raw.githubusercontent.com/haraldschilly/austrian-law-lean/main/protocol.txt
+> und erkläre mir das Vorgehen. Bearbeite nach meinem Okay höchstens zwei kleine Rechercheaufgaben
+> nacheinander. Zeig mir jeden öffentlichen Schritt vorher und warte jeweils auf meine Zustimmung.
+
+Wie du [eine Aufgabe vorschlägst](CONTRIBUTING.md#freiwillige-aufgaben), steht im Leitfaden für Beiträge.
