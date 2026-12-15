@@ -101,6 +101,9 @@ gelesen: § 44 (249 Treffer), § 45 (35), § 46 (69), § 47 (54), § 48 (71), §
 * § 46 Abs 2 Satz 1 nennt „außer dem Verhandlungsleiter“ die Parteien, ihre Vertreter, den Beschuldigten und im Senat die sonstigen Mitglieder als zur Frage berechtigt; ob der Verhandlungsleiter das Fragerecht aus dieser Bestimmung oder aus der Verhandlungsleitung hat, sagt der Text nicht; das Modell führt ihn nicht auf (`darfFragen`).
 * § 46 Abs 3 Z 3 spricht von „Zeugen, ohne dazu berechtigt zu sein, oder Beschuldigte“, die die Aussage verweigern; der Beschuldigte muss also kein Recht zur Verweigerung verletzen. Das Modell liest die Bestimmung so (`verlesungZulaessig`).
 * § 47 Abs 4 Satz 3 („nach Möglichkeit sofort“): Der Rechtssatz Ra 2025/07/0248 (L02, L04) sagt, bei Unmöglichkeit entfalle die Verkündung, und das Absehen sei zu begründen (`Verkuendung`).
+* § 46 Abs 3 sagt „nur dann“: Das Modell liefert bei erfüllter Ziffer `.ja` im Sinn von „Voraussetzung erfüllt“ (`verlesungZulaessig`); ob die Verlesung dann auch geboten oder nach den Anforderungen eines fairen Verfahrens zulässig ist, sagt § 46 Abs 3 nicht (Ra 2024/03/0094, L01 nennt diese Anforderungen daneben). Ebenso bei § 38a Abs 5 (`Strafsachen.lean`).
+* § 47 Abs 2 sagt nur: wenn reif zur Entscheidung, ist die Beweisaufnahme zu schließen. Das Modell fügt hinzu, dass bei notwendiger Vertagung nach Abs 1 Satz 2 nicht zu schließen ist (`beweisaufnahmeSchliessen`); der Text sagt das nicht ausdrücklich, es ist eine Lesart des Zusammenspiels beider Bestimmungen.
+* § 48 Abs 1 Satz 1 spricht von dem, „was in dieser Verhandlung vorgekommen ist“, Satz 2 von Aktenstücken (nur verlesen, sonst Verzicht des Beschuldigten) und von Beweiserhebungen, deren Erörterung nach § 44 Abs 5 entfallen ist. Das Modell trennt Aktenstücke von anderen Beweisen (`beruecksichtigbar`): Der Verzicht des Beschuldigten gilt nur bei Aktenstücken; was sonst „vorgekommen“ bedeutet, ist Eingabe (Ra 2025/02/0134, L01).
 * § 48 Abs 1 Satz 2 kennt drei Ausnahmen von der Verlesung (Verzicht des Beschuldigten, Verzicht auf die fortgesetzte Verhandlung nach § 44 Abs 5); die Verlesung kann nach Abs 2 unterbleiben, wenn das Aktenstück von der Partei stammt oder ihr nachweislich zugestellt wurde. Ob ein nach Abs 2 nicht verlesenes Aktenstück berücksichtigt werden darf, sagt der Text nicht; das Modell sagt dann `none`.
 
 ## Befunde
@@ -126,6 +129,13 @@ gelesen: § 44 (249 Treffer), § 45 (35), § 46 (69), § 47 (54), § 48 (71), §
 * @nicht-modelliert p46/abs4/satz2: Gelegenheit zur Äußerung nach dem Vorhalt; Pflicht ohne Frist oder Folge.
 * @nicht-modelliert p47/abs1/satz1: Das Verfahren ist möglichst in einer Verhandlung abzuschließen; Sollvorschrift ohne Maß („möglichst“).
 * @nicht-modelliert p49/t1: nicht in diesem Modul, siehe `VwGVG/Strafsachen.lean`.
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` (`-j 4`): 139 Mutanten, 133 gültig, 127 getötet, 6 überlebt, 6 ungültig.
+* Die 6 Überlebenden (Zeilen in `entfallNachAbs2`, `absehenNachAbs4`, `verlesungZulaessig`, `vertagen`, `beweisaufnahmeSchliessen`, `videoAnordnungMoeglich`) sind Vertauschungen der Operanden von `Wertung.und` und `Wertung.oder` (zum Teil mit `Wertung.nicht` in einem Operanden) und damit äquivalente Mutanten: `und_kommutativ`, `oder_kommutativ`, `und_assoziativ` und `oder_assoziativ` beweisen die Kommutativität und Assoziativität beider Verknüpfungen für alle drei Werte.
+* Sätze ohne brechenden Mutanten: `und_kommutativ`, `oder_kommutativ`, `und_assoziativ`, `oder_assoziativ` (Begründung der äquivalenten Mutanten); `verhandlung_mono_abs2`, `verhandlung_mono_abs4` und `verkuendung_mono` sind Monotoniebeweise (sie prüfen die Schnittstelle, nicht einen Wert, und brechen nur bei einer Änderung der Definition mit offenem Ausgang); `zurueckweisung_beispiele`, weil `zurueckweisungZulaessig` nur `Wertung.nicht` anwendet und ihre Mutanten (Wegfall der Negation) nicht übersetzen.
+* Definition ohne gültigen Mutanten: `zurueckweisungZulaessig` (eine einzelne Negation).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -293,6 +303,27 @@ theorem verhandlung_mono_abs4 (w2 : Wertung) (abs3 abs5 : Bool) :
     cases w2 <;> cases a' <;> cases abs3 <;> cases abs5 <;> simp [verhandlungspflicht]
   · subst h1
     exact Or.inr rfl
+
+/-- Praktische Sicht auf `verhandlungspflicht` als Wertung: Es besteht keine Pflicht zur Verhandlung (sie entfällt oder das Gericht kann absehen). Anders als
+    `verhandlungspflicht` ist das Ergebnis `.ja`, wenn ein Absehen nach Abs 3 oder Abs 5 trägt, auch wenn Abs 2 offen ist: Beide Ausgänge
+    (`entfaellt`, `absehenMoeglich`) bedeuten „keine Pflicht“. -/
+def keinePflichtZurVerhandlung (nachAbs2 : Wertung) (nachAbs3 nachAbs5 : Bool) (nachAbs4 : Wertung) : Wertung :=
+  Wertung.oder nachAbs2 (Wertung.oder (Wertung.ofBool (nachAbs3 || nachAbs5)) nachAbs4)
+
+/-- **Satz (Beispiele, alle Ausgänge):** Ohne Ausnahme besteht die Pflicht; jede der Ausnahmen genügt; ein tragendes Absehen schlägt ein offenes Abs 2. -/
+theorem keinePflicht_beispiele :
+    keinePflichtZurVerhandlung .nein false false .nein = .nein ∧ keinePflichtZurVerhandlung .ja false false .nein = .ja ∧
+    keinePflichtZurVerhandlung .nein true false .nein = .ja ∧ keinePflichtZurVerhandlung .nein false true .nein = .ja ∧
+    keinePflichtZurVerhandlung .nein false false .ja = .ja ∧ keinePflichtZurVerhandlung .offen true false .nein = .ja ∧
+    keinePflichtZurVerhandlung .offen false false .nein = .offen ∧ keinePflichtZurVerhandlung .nein false false .offen = .offen := by
+  decide
+
+/-- **Satz (Zusammenhang):** Besteht nach der Wertungssicht keine Pflicht, ist das Ergebnis von `verhandlungspflicht` nicht `durchzufuehren`; steht die Pflicht
+    fest (`.nein`), ist es `durchzufuehren`. -/
+theorem keinePflicht_vertraeglich (a : Wertung) (b c : Bool) (d : Wertung) :
+    (keinePflichtZurVerhandlung a b c d = .ja → verhandlungspflicht a b c d ≠ .durchzufuehren) ∧
+    (keinePflichtZurVerhandlung a b c d = .nein → verhandlungspflicht a b c d = .durchzufuehren) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- Wie die Tage der Zweiwochenfrist des Abs 6 gezählt werden. -/
 inductive Zaehlung where
@@ -486,7 +517,9 @@ theorem zurueckweisung_beispiele :
     dürfen nur verlesen werden, wenn Z 1 die Vernommenen gestorben sind, ihr Aufenthalt unbekannt ist oder ihr persönliches Erscheinen nicht
     verlangt werden kann (Wertung) und, bei im Inland aufhältigen Personen, die Teilnahme per Bild- und Tonübertragung nicht zumutbar ist
     (Wertung), oder Z 2 die Vernommenen in wesentlichen Punkten von ihren früheren Aussagen abweichen (Wertung) oder Z 3 Zeugen ohne Berechtigung
-    oder Beschuldigte die Aussage verweigern (Tatsache) oder Z 4 alle anwesenden Parteien zustimmen (`alleZustimmen`).
+    oder Beschuldigte die Aussage verweigern (Tatsache) oder Z 4 alle anwesenden Parteien zustimmen (`alleZustimmen`). „Nur wenn“ nennt
+    notwendige Bedingungen: `.ja` heißt, eine der Voraussetzungen ist erfüllt, nicht, dass die Verlesung geboten oder sonst zulässig ist (Fairness, Art 6 EMRK: VwGH
+    Ra 2024/03/0094); `.nein` heißt, keine ist erfüllt.
     @key p46/abs3/satz1
     @key p46/abs3/z1
     @key p46/abs3/z2
@@ -525,7 +558,8 @@ def vertagen (vernehmungDesFerngebliebenenNotwendig weitereBeweiseNotwendig : We
   Wertung.oder vernehmungDesFerngebliebenenNotwendig weitereBeweiseNotwendig
 
 /-- § 47 Abs 2 VwGVG: Wenn die Rechtssache reif zur Entscheidung ist, ist die Beweisaufnahme zu schließen. Das Ergebnis sagt, ob zu schließen ist
-    (Wertung: reif zur Entscheidung); es schließt aus, was noch zu vertagen ist.
+    (Wertung: reif zur Entscheidung). Der Zusatz, dass keine Vertagung notwendig sein darf, steht nicht in Abs 2; er ist eine Lesart des Zusammenspiels mit
+    § 47 Abs 1 Satz 2 (siehe „Spannungen“).
     @key p47/abs2 -/
 def beweisaufnahmeSchliessen (reifZurEntscheidung vertagungNotwendig : Wertung) : Wertung :=
   Wertung.und reifZurEntscheidung (Wertung.nicht vertagungNotwendig)
@@ -558,6 +592,19 @@ def verkuendung (moeglich : Wertung) : Verkuendung :=
   | .nein => .spaeterMitBegruendung
   | .offen => .offen
 
+/-- Die Verkündung als flacher Ergebnistyp mit dem Offen-Ausgang `Verkuendung.offen`. -/
+instance : Verfeinerbar Verkuendung := Verfeinerbar.flach Verkuendung.offen
+
+/-- **Satz (Monotonie):** Entscheidet man die Wertung, ob die sofortige Verkündung möglich ist, verfeinert sich das Ergebnis. -/
+theorem verkuendung_mono : Monoton verkuendung := by
+  intro a a' hab
+  rcases hab with h1 | h1
+  · subst h1
+    show _ = _ ∨ _ = _
+    cases a' <;> simp [verkuendung]
+  · subst h1
+    exact Or.inr rfl
+
 /-- **Satz (alle Ausgänge; VwGH Ra 2025/07/0248):** Möglich: sofort; nicht möglich: später, mit Begründung; offen: offen. -/
 theorem verkuendung_beispiele :
     verkuendung .ja = .sofort ∧ verkuendung .nein = .spaeterMitBegruendung ∧ verkuendung .offen = .offen := by
@@ -568,18 +615,23 @@ theorem verkuendung_beispiele :
 /-- § 48 Abs 1 Satz 1 und 2 VwGVG: Wenn eine Verhandlung durchgeführt wurde, ist bei der Fällung des Erkenntnisses nur auf das Rücksicht zu nehmen, was
     in dieser Verhandlung vorgekommen ist; auf Aktenstücke nur, soweit sie verlesen wurden, es sei denn, der Beschuldigte hat darauf verzichtet, oder
     es sind Beweiserhebungen, deren Erörterung infolge des Verzichts auf eine fortgesetzte Verhandlung (§ 44 Abs 5) entfallen ist. Wurde keine
-    Verhandlung durchgeführt, sagt Abs 1 nichts (`none`).
+    Verhandlung durchgeführt, sagt Abs 1 nichts (`none`). Bei einem Aktenstück heißt „vorgekommen“, dass es verlesen wurde; der Verzicht des
+    Beschuldigten (Satz 2) gilt nur für Aktenstücke, die entfallene Erörterung nach § 44 Abs 5 für Beweiserhebungen.
     @key p48/abs1/satz1
     @key p48/abs1/satz2 -/
-def beruecksichtigbar (verhandlungDurchgefuehrt verlesen beschuldigterHatVerzichtet eroerterungEntfallenDurchVerzicht : Bool) : Option Bool :=
-  if verhandlungDurchgefuehrt then some (verlesen || beschuldigterHatVerzichtet || eroerterungEntfallenDurchVerzicht) else none
+def beruecksichtigbar (verhandlungDurchgefuehrt istAktenstueck inVerhandlungVorgekommen beschuldigterHatVerzichtet
+    eroerterungEntfallenDurchVerzicht : Bool) : Option Bool :=
+  if verhandlungDurchgefuehrt then
+    some (inVerhandlungVorgekommen || eroerterungEntfallenDurchVerzicht || (istAktenstueck && beschuldigterHatVerzichtet))
+  else none
 
-/-- **Satz (Beispiele, alle Ausgänge):** Ein verlesenes Aktenstück ist zu berücksichtigen; ein nicht verlesenes nur bei Verzicht des Beschuldigten oder bei
-    entfallener Erörterung; ohne Ausnahme nicht; ohne Verhandlung sagt Abs 1 nichts. -/
+/-- **Satz (Beispiele, alle Ausgänge):** Ein verlesenes Aktenstück ist zu berücksichtigen; ein nicht verlesenes Aktenstück nur bei Verzicht des Beschuldigten oder bei
+    entfallener Erörterung; bei einer anderen Beweiserhebung hilft der Verzicht des Beschuldigten nicht; ohne Ausnahme nicht; ohne Verhandlung sagt Abs 1 nichts. -/
 theorem beruecksichtigbar_beispiele :
-    beruecksichtigbar true true false false = some true ∧ beruecksichtigbar true false true false = some true ∧
-    beruecksichtigbar true false false true = some true ∧ beruecksichtigbar true false false false = some false ∧
-    beruecksichtigbar false true true true = none := by
+    beruecksichtigbar true true true false false = some true ∧ beruecksichtigbar true true false true false = some true ∧
+    beruecksichtigbar true true false false true = some true ∧ beruecksichtigbar true true false false false = some false ∧
+    beruecksichtigbar true false false true false = some false ∧ beruecksichtigbar true false true false false = some true ∧
+    beruecksichtigbar false true true true true = none := by
   decide
 
 /-- § 48 Abs 2 VwGVG: Eine Verlesung von Aktenstücken kann unterbleiben, wenn diese Aktenstücke von der Partei, die die Verlesung verlangt, selbst stammen
@@ -649,5 +701,21 @@ theorem ausschluss_beispiele :
     ausgeschlossen true .nachAufrufVorVernehmung = some true ∧ ausgeschlossen false .nachAufrufVorVernehmung = none ∧
     ausgeschlossen true .vorAufruf = none ∧ ausgeschlossen true .abVernehmung = none := by
   decide
+
+/-! ## Kommutativität und Assoziativität von `und` und `oder` (Grundlage für die Mutationsbehandlung) -/
+
+/-- **Satz:** Die dreiwertige Verknüpfung `und` ist kommutativ; Vertauschungen ihrer Operanden ändern kein Ergebnis dieses Moduls. -/
+theorem und_kommutativ (x y : Wertung) : Wertung.und x y = Wertung.und y x := by cases x <;> cases y <;> rfl
+
+/-- **Satz:** Die dreiwertige Verknüpfung `oder` ist kommutativ. -/
+theorem oder_kommutativ (x y : Wertung) : Wertung.oder x y = Wertung.oder y x := by cases x <;> cases y <;> rfl
+
+/-- **Satz:** Die dreiwertige Verknüpfung `und` ist assoziativ; Umklammerungen ändern kein Ergebnis. -/
+theorem und_assoziativ (x y z : Wertung) : Wertung.und (Wertung.und x y) z = Wertung.und x (Wertung.und y z) := by
+  cases x <;> cases y <;> cases z <;> rfl
+
+/-- **Satz:** Die dreiwertige Verknüpfung `oder` ist assoziativ. -/
+theorem oder_assoziativ (x y z : Wertung) : Wertung.oder (Wertung.oder x y) z = Wertung.oder x (Wertung.oder y z) := by
+  cases x <;> cases y <;> cases z <;> rfl
 
 end AustrianLawLean.VwGVG.Verhandlung

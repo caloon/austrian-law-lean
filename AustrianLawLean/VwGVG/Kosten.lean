@@ -82,12 +82,18 @@ je die ersten zehn gelesen). VfGH nicht abgefragt.
 * @nicht-modelliert p35/abs4/z3: Höhe der Pauschalbeträge für Schriftsatz-, Verhandlungs- und Vorlageaufwand per Verordnung des Bundeskanzlers; die Zahlen stehen nicht im Gesetzestext (die Art der Aufwendung und ihre Pauschalierung ist in `pauschaliert` erfasst).
 * @nicht-modelliert p35/abs5/satz1: Höhe des Schriftsatz- und Verhandlungsaufwands nach den durchschnittlichen Kosten eines Rechtsanwalts, ein Richtwert ohne Zahl im Text.
 * @nicht-modelliert p35/abs5/satz2: Pauschalbetrag für die Behörde nach dem durchschnittlichen Aufwand, Höhe nicht im Text.
-* @nicht-modelliert p35/abs6: Verweis auf §§ 52 bis 54 VwGG (Höhe, Fälligkeit, Zuständigkeit); die Bestimmungen des VwGG sind nicht Teil des Pakets.
+* @nicht-modelliert p35/abs6: sinngemäße Anwendung der §§ 52 bis 54 VwGG. Diese enthalten Rechenregeln (nach dem Zwischenspeicher: § 52 VwGG bei mehreren Erkenntnissen Fahrtkosten nur einmal, Verhandlungsaufwand je Verhandlung, Rechtsträger zu gleichen Teilen; § 53 VwGG mehrere Revisionswerber, gleiche Teile; § 54 VwGG Aufwandersatz bei Wiederaufnahme), die dieses Modell nicht übernimmt, weil es kein VwGG-Modul dafür gibt (das VwGG ist nur in `VwGG/Eingabengebuehr.lean` erfasst) und „sinngemäß“ offen lässt, wie sie auf das Verwaltungsgericht zu übertragen sind. Das ist eine Lücke des Modells, kein Fehlen einer Rechenregel im Ziel.
 * @nicht-modelliert p52/abs2/satz2: Der Kostenbeitrag fließt der Gebietskörperschaft zu, die den Aufwand des Verwaltungsgerichts zu tragen hat; Zuordnung des Rechtsträgers ohne Rechenregel.
 * @nicht-modelliert p52/abs4/satz1: Vergütung der Dolmetscherkosten des Verfahrenshilfeverteidigers in der Höhe der Bestimmungen des GebAG; Verweis auf ein hier nicht erfasstes Gesetz, die Höhe steht nicht im Text.
 * @nicht-modelliert p52/abs4/satz2: Zuständigkeit für die Geltendmachung der Gebühr (das Verwaltungsgericht, das über die Beigebung entschieden hat); Zuständigkeitsregel ohne Frist oder Betrag.
 * @nicht-modelliert p52/abs6: Verweis auf §§ 14 und 54b Abs 1 und 1a VStG; die Bestimmungen des VStG stehen nicht in diesem Paket.
 * @nicht-modelliert p52/abs7: sinngemäße Anwendung der vorangehenden Bestimmungen auf den abgewiesenen Antrag auf Wiederaufnahme; was „sinngemäß“ hier bedeutet (welcher Beitrag, welche Bemessung), sagt der Text nicht.
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` (`-j 4`): 56 Mutanten, 47 gültig, 47 getötet, 0 überlebt, 9 ungültig.
+* Satz ohne brechenden Mutanten: `eintreibung_beispiele`; die Definition `eintreibungAbzusehen` gibt die Wertung des Aufrufers unverändert weiter (§ 52 Abs 5 ist eine reine Wertungsvorschrift), daher gibt es keinen gültigen Mutanten, der etwas anderes täte, als zu übersetzen.
+* Definition ohne gültigen Mutanten: `eintreibungAbzusehen`, aus demselben Grund; der Satz hält fest, dass die drei Ausgänge unverändert durchgehen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -158,7 +164,7 @@ inductive Anspruch where
 
 /-- § 35 Abs 1 und Abs 7 Satz 1 und 2 VwGVG: Die obsiegende Partei hat Anspruch auf Ersatz ihrer Aufwendungen durch die unterlegene Partei;
     der Aufwandersatz ist auf Antrag der Partei zu leisten, der bis zum Schluss der mündlichen Verhandlung gestellt werden kann.
-    `antrag` ist der Tag des Antrags (`none`: keiner), `schlussVerhandlung` der Tag des Schlusses der mündlichen Verhandlung (`none`:
+    `antrag` ist der Tag des Antrags (`none`: bis zum Schluss der Verhandlung, im Aufruf festgestellt, wurde keiner gestellt; die Eingabe ist zeitabhängig), `schlussVerhandlung` der Tag des Schlusses der mündlichen Verhandlung (`none`:
     keine Verhandlung). Ohne Antrag steht fest, dass kein Ersatz geleistet wird; ohne Verhandlung oder bei sonstigem Ausgang sagt der Text
     zur Rechtzeitigkeit beziehungsweise zum Obsiegen nichts (`none`).
     @key p35/abs1
@@ -351,6 +357,7 @@ theorem barauslagen_nie_mehr_als_gesamt (g d f : Nat) :
     abzusehen ist.
     @key p52/abs5 -/
 def eintreibungAbzusehen (erfolglosAnzunehmen : Wertung) : Wertung := erfolglosAnzunehmen
+-- Hilfsfunktion ohne eigene Rechenregel: Abs 5 ist eine reine Wertungsvorschrift, das Modell gibt die Wertung des Aufrufers unverändert weiter.
 
 /-- **Satz (alle Ausgänge):** Die Wertung geht unverändert durch: Ist Erfolglosigkeit anzunehmen, ist abzusehen; ist sie nicht anzunehmen, ist
     nicht abzusehen; ist sie offen, bleibt es offen. -/
@@ -358,14 +365,16 @@ theorem eintreibung_beispiele :
     eintreibungAbzusehen .ja = .ja ∧ eintreibungAbzusehen .nein = .nein ∧ eintreibungAbzusehen .offen = .offen := by
   decide
 
-/-- § 52 Abs 10 VwGVG: Dem Privatankläger sind in solchen Fällen nur die durch sein Einschreiten tatsächlich verursachten Kosten aufzuerlegen
-    (Cent; nie mehr als die gesamten Kosten).
+/-- § 52 Abs 10 VwGVG: Dem Privatankläger sind in solchen Fällen (Aufhebung der Strafe infolge Beschwerde, Abs 9) nur die durch sein Einschreiten
+    tatsächlich verursachten Kosten aufzuerlegen (Cent; nie mehr als die gesamten Kosten). In anderen Fällen sagt Abs 10 nichts (`none`).
     @key p52/abs10 -/
-def privatanklaegerKostenCent (gesamt verursachtDurchEinschreiten : Nat) : Nat := min gesamt verursachtDurchEinschreiten
+def privatanklaegerKostenCent (strafeAufgehoben : Bool) (gesamt verursachtDurchEinschreiten : Nat) : Option Nat :=
+  if strafeAufgehoben then some (min gesamt verursachtDurchEinschreiten) else none
 
 /-- **Satz (beidseitig):** Der Privatankläger trägt nur den verursachten Teil, höchstens aber die gesamten Kosten. -/
 theorem privatanklaeger_beispiele :
-    privatanklaegerKostenCent 1000 300 = 300 ∧ privatanklaegerKostenCent 1000 0 = 0 ∧ privatanklaegerKostenCent 200 300 = 200 := by
+    privatanklaegerKostenCent true 1000 300 = some 300 ∧ privatanklaegerKostenCent true 1000 0 = some 0 ∧
+    privatanklaegerKostenCent true 200 300 = some 200 ∧ privatanklaegerKostenCent false 1000 300 = none := by
   decide
 
 end AustrianLawLean.VwGVG.Kosten

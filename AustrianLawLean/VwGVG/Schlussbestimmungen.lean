@@ -64,6 +64,12 @@ Abfrage: Justiz am 15. Dezember 2026 (`ris.py judikatur "VwGVG §55"` bis `"VwGV
 * @nicht-modelliert p58/t1: Zuständigkeitsvorschrift (Vollziehung durch die Bundesregierung, soweit nicht anderes bestimmt ist); eine Organisationsvorschrift ohne Rechenregel.
 * Welche Vorschriften die in § 59 genannten Paragraphen im Einzelnen enthalten, steht in den anderen VwGVG-Modulen; hier wird nur der Termin geführt.
 
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` (`-j 4`): 52 Mutanten, 40 gültig, 40 getötet, 0 überlebt, 12 ungültig.
+* Sätze ohne brechenden Mutanten: `abs6_beispiele`, `abs7_beispiele` und `abs8_beispiele`; die Definitionen `abs6`, `abs7`, `abs8Inkraft` und `abs8AusserKraft` sind Aliase der Hilfsfunktionen aus `AVG/Inkrafttreten.lean` (`ersterTagNachAblaufDesMonats`, `ersterTagNachAblaufDesTages`) beziehungsweise die Identität des Kundmachungstages; ihre Mutanten übersetzen nicht oder entsprechen dem Original. Die Sätze prüfen die Werte an den Monats- und Jahresgrenzen.
+* Definitionen ohne gültigen Mutanten: `abs6`, `abs7`, `abs8Inkraft` und `abs8AusserKraft`, aus demselben Grund; die Mutationen der Hilfsfunktionen selbst prüft das Modul `AVG/Inkrafttreten.lean`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -74,7 +80,10 @@ open AustrianLawLean.AVG.Inkrafttreten (Termin ersterTagNachAblaufDesTages erste
 
 /-! ## Feste Termine des § 59 -/
 
-/-- Die festen Termine des § 59 VwGVG (Schlüssel der Stelle, erster Tag der Wirkung, letzter Tag der Geltung).
+/-- Die festen Termine des § 59 VwGVG (Schlüssel der Stelle, erster Tag der Wirkung, letzter Tag der Geltung). Betroffene Bestimmungen: abs1 das ganze Bundesgesetz;
+    abs3/satz1 § 3, § 13 Abs 4 und § 15 Abs 2 erster Satz in der Fassung BGBl. I Nr. 122/2013; abs4 Inhaltsverzeichnis, § 8a und weitere in der Fassung BGBl. I
+    Nr. 24/2017; abs5/satz1 § 3 Abs 2, § 7 Abs 4, § 9 Abs 1 bis 3, § 13, § 24 Abs 2 Z 1, § 27 und § 54 Abs 3 in der Fassung BGBl. I Nr. 138/2017, zugleich
+    treten § 14 Abs 3 und § 28 Abs 8 außer Kraft (abs5/satz1/gleichzeitig); abs5/satz3 § 7 Abs 4 Z 4 in der Fassung BGBl. I Nr. 109/2021.
     @key p59/abs1
     @key p59/abs3/satz1
     @key p59/abs4

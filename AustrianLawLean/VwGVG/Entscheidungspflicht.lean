@@ -59,6 +59,7 @@ nur, dass unter diesen Normen nichts verzeichnet ist). VwGH am 15. Dezember 2026
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 37 Z 2 rechnet die Zeit eines Strafverfahrens „bei der Staatsanwaltschaft oder bei einem Gericht“ nicht in die Säumnisfrist ein; § 51 Z 2 nennt für die Entscheidungsfrist des Verwaltungsgerichts zusätzlich das Strafverfahren „bei einer Verwaltungsbehörde“. Ob der Unterschied gewollt ist, sagt der Text nicht; das Modell führt beide Tatbestände getrennt (`Hemmzeiten`, `tageSaeumnisStrafsachen`, `tageStrafsachen`).
 * § 34 Abs 1 Satz 2 lässt die Frist des Verwaltungsgerichts mit dem Einlangen der vorgelegten Beschwerde (beim Verwaltungsgericht) beginnen; § 43 Abs 1 rechnet die 15 Monate seit dem Einlangen der Beschwerde bei der Behörde. Der Beginn liegt im Strafverfahren des Beschuldigten also früher; das Modell führt beide Beginne (`beginn`, `beginn43`).
+* Die Verschiebung des Endes auf den nächsten Werktag nach § 33 Abs 2 AVG (über § 17 VwGVG) wendet das Modell auch auf die 15 Monate des § 43 an (`abgelaufen43`, Beispiel: 1. 5. 2027 wird 3. 5. 2027). Die Rechtsprechung dazu (VwGH Fr 2025/20/0024, siehe `VwGVG/Beschwerde.lean`) trägt das für die Entscheidungsfrist nach § 34; für das Außerkrafttreten nach § 43 ist es eine Analogie (Lesart), die den letzten Tag der Frist ändert. Eine Rechtsprechungsstelle zu § 43 selbst wurde nicht gelesen.
 * § 34 Abs 2 spricht von der Zeit, „während deren das Verfahren bis zur rechtskräftigen Entscheidung einer Vorfrage ausgesetzt ist“ und von der Zeit eines Verfahrens vor den Gerichtshöfen. Ob die Aussetzung nach Abs 3 (Revision beim Verwaltungsgerichtshof über dieselbe Rechtsfrage) hemmt, sagt der Text nicht; der Rechtssatz Ra 2023/12/0071 (L01) nennt Verfahren nach § 38a VwGG als Zwischenverfahren des Verwaltungsgerichtshofs, das nicht eingerechnet wird. Das Modell nimmt die Tage der Hemmung als Eingabe.
 * Überschneiden sich Hemmzeiten (etwa Aussetzung und Strafverfahren), zählt der Text sie nicht doppelt; das Modell addiert die Tage der Eingabe und setzt voraus, dass der Aufrufer sie überschneidungsfrei angibt.
 * Die Fristrechnung (Tag des Einlangens nicht mitgerechnet, Verschiebung bei freiem Endtag nach § 33 Abs 2 AVG über § 17 VwGVG) folgt `VwGVG/Beschwerde.lean` (`entscheidungsfristEnde`) und `AVG/Entscheidungsfrist.lean`.
@@ -85,6 +86,12 @@ nur, dass unter diesen Normen nichts verzeichnet ist). VwGH am 15. Dezember 2026
 * @nicht-modelliert p34/abs3/s1/satz1: Pflicht des Verwaltungsgerichts, dem Verwaltungsgerichtshof das Aussetzen mitzuteilen; Inhalt ist die Bezeichnung des beim Verwaltungsgerichtshof anhängigen Verfahrens, nur der Entfall nach Satz 2 ist prüfbar (`mitteilungErforderlich`).
 * @nicht-modelliert p34/abs3/s1/satz4: Pflicht, den Parteien die Fortsetzung mitzuteilen; der Text nennt weder Frist noch Rechtsfolge einer Versäumnis.
 * Fristsetzungsantrag (§ 38 VwGG, Art 133 Abs 7 B-VG), Entscheidungspflicht bei Anträgen außerhalb der Beschwerde im Einzelnen, Beginn der Frist nach Aufhebung durch den Verwaltungsgerichtshof oder nach Wiedereinsetzung (die Rechtssätze nennen den Tag nicht).
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` (`-j 4`): 56 Mutanten, 45 gültig, 45 getötet, 0 überlebt, 11 ungültig.
+* Sätze ohne brechenden Mutanten: `le_foldl_max`, `mem_le_foldl_max` und `foldl_max_mem` sind Hilfssätze über `List.foldl max` (Beweisbausteine für `massgeblich_ist_die_letzte`) und keine Aussagen über eine Definition mit Mutanten; `beginn_beispiele` hat im Lauf keinen brechenden Mutanten, weil die Definition `beginn` keinen gültigen Mutanten hat (siehe nächste Zeile); die Beispiele prüfen sie trotzdem an beiden Konstruktoren.
+* Definitionen ohne gültigen Mutanten: `beginn` und `beginn43` sind einzeilige Fallunterscheidungen, deren Mutanten (andere Konstruktoren, Vertauschungen) nicht übersetzen oder gleich sind; die Beispiele in `beginn_beispiele` und `monate_beispiele` prüfen die Werte unmittelbar.
 
 Keine Rechtsauskunft. Siehe README.
 -/

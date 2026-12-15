@@ -70,6 +70,10 @@ die ersten zehn gelesen). VfGH nicht abgefragt.
 * @nicht-modelliert p32/abs4: Pflicht des Verwaltungsgerichts, die Parteien „unverzüglich“ von der Wiederaufnahme in Kenntnis zu setzen; der Text nennt keine Frist in Tagen und keine Rechtsfolge einer Versäumnis, also keine prüfbare Rechenregel.
 * Der Inhalt des Wiederaufnahmebeschlusses und das wiederaufgenommene Verfahren (kein eigener Text im VwGVG), die Gründe im Einzelnen (Fälschung, falsches Zeugnis, gerichtlich strafbare Handlung, Verschulden der Partei), Vorfragen nach § 38 AVG und die Zuständigkeit innerhalb des Verwaltungsgerichts.
 
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` (`-j 4`): 27 Mutanten, 25 gültig, 25 getötet, 0 überlebt, 2 ungültig (Übersetzungsfehler in einer Definition). Jeder Satz hat einen brechenden Mutanten, jede Definition einen Killer; es gibt nichts zu begründen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

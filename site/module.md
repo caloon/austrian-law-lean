@@ -290,7 +290,7 @@
 | [`VwGVG/Kosten.lean`](AustrianLawLean/VwGVG/Kosten.lean) | §§ 35, 52 VwGVG | `obsiegend_beispiele`, `aufwandersatz_beispiele`, `pauschaliert_beispiele`, `beitrag_beispiele` |
 | [`VwGVG/Strafsachen.lean`](AustrianLawLean/VwGVG/Strafsachen.lean) | §§ 38, 38a, 39, 40, 41, 42, 49, 50 VwGVG | `vstgAnwendbar_beispiele`, `dolmetscherRecht_beispiele`, `kontakt_beispiele`, `video_beispiele` |
 | [`VwGVG/Verhandlung.lean`](AustrianLawLean/VwGVG/Verhandlung.lean) | §§ 44, 45, 46, 47, 48, 48a VwGVG | `absehenNachAbs3_beispiele`, `antrag_beispiele`, `absehenNachAbs4_beispiele`, `verzicht_beispiele` |
-| [`VwGVG/BesondereBestimmungen.lean`](AustrianLawLean/VwGVG/BesondereBestimmungen.lean) | §§ 36, 53, 54 VwGVG | `gemeint36_beispiele`, `aufruf53_beispiele`, `lesarten_verhalten_frist`, `vorstellung_beispiele` |
+| [`VwGVG/BesondereBestimmungen.lean`](AustrianLawLean/VwGVG/BesondereBestimmungen.lean) | §§ 36, 53, 54 VwGVG | `gemeint36_beispiele`, `aufruf53_beispiele`, `frist_verhalten_vier_wochen`, `vorstellung_beispiele` |
 | [`VwGVG/Schlussbestimmungen.lean`](AustrianLawLean/VwGVG/Schlussbestimmungen.lean) | §§ 55, 56, 57, 58, 59 VwGVG | `termine_zeilenweise`, `termine_beispiele`, `ausserKraft_grenzen`, `abs6_beispiele` |
 | [`VStG/Verjaehrung.lean`](AustrianLawLean/VStG/Verjaehrung.lean) | §§ 31, 32 VStG, VwGH Ro 2022/02/0026 | `jahr_und_drei_jahre`, `spaetere_handlung_ohne_wirkung`, `fristende_samstag`, `strafbarkeit_verschiebung`, `hemmung_tage_entscheiden`, `anonymverfuegung_unterbricht_nicht` |
 | [`VStG/Strafverfahren.lean`](AustrianLawLean/VStG/Strafverfahren.lean) | §§ 19, 47, 49, 49a, 50 VStG | `rechtsbehelf_nach_verfahrensart`, `straferkenntnis_nie_hoeher`, `anonymverfuegung_beispiele`, `abgekuerzte_verfahren_weniger_gruende` |

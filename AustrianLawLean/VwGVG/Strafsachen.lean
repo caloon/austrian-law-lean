@@ -91,9 +91,17 @@ VwGH am 15. Dezember 2026, je die ersten zehn gelesen: § 38 (1413 Treffer), § 
 ## Nicht modelliert
 
 * @nicht-modelliert p38/t1/satz2: Verweisung auf das FinStrG und auf die verfahrensrechtlichen Bestimmungen, die die Behörde angewendet hat oder hätte anwenden müssen; der Inhalt dieser Bestimmungen steht nicht im VwGVG und nicht in diesem Paket (das FinStrG ist in `FinStrG/Tatbestand.lean` und anderen Modulen nur materiell erfasst).
+* § 38a Abs 3 Satz 1 verlangt die Übersetzung „innerhalb einer angemessenen Frist“, Satz 3 „konkret zu bezeichnende“ Aktenstücke; beides nennt keine Zahl und ist nicht modelliert (`uebersetzungsrecht` nimmt die Bezeichnung als Teil des Antrags).
 * @nicht-modelliert p40/abs2: Verweis auf § 8a Abs 3 bis 10 VwGVG mit der Maßgabe, dass der Antrag auch mündlich gestellt werden kann; § 8a gehört zu einem anderen Paket und liegt in diesem Zweig nicht vor.
 * @nicht-modelliert p50/abs2/satz1: Die Einleitung „Die gekürzte Ausfertigung des Erkenntnisses hat überdies zu enthalten“ ist ein Verweis auf § 29 VwGVG (andere Paket); modelliert sind nur die Zusätze in Z 1 und Z 2 (`ausfertigungBestandteile`).
 * Zuständigkeit innerhalb des Verwaltungsgerichts, die Beweiswürdigung, die rechtliche Subsumtion (Ra 2025/02/0181) und der Umfang der Sachentscheidung (Ro 2026/02/0005), die Gründe für die Einstellung nach § 45 Abs 1 VStG und die Voraussetzungen der Verfahrenshilfe im Verfahren vor dem Verfassungsgerichtshof und dem Verwaltungsgerichtshof (§ 50 Abs 3: nur der Hinweis).
+
+## Mutationstest
+
+Lauf mit `tools/mutiere.py` (`-j 4`): 108 Mutanten, 106 gültig, 100 getötet, 6 überlebt, 2 ungültig.
+* Die 6 Überlebenden sind alle Vertauschungen oder Umklammerungen der Operanden von `Wertung.und` und `Wertung.oder` (Zeilen in `dolmetscherRecht`, `uebertragungMoeglich`, `uebersetzungsrecht` zweimal in verschiedenen Zweigen und `verzichtZulaessig`). Sie sind äquivalente Mutanten: `und_kommutativ`, `oder_kommutativ`, `und_assoziativ` und `oder_assoziativ` beweisen, dass beide Verknüpfungen kommutativ und assoziativ sind, auch für `offen`.
+* Sätze ohne brechenden Mutanten: `und_kommutativ`, `oder_kommutativ`, `und_assoziativ` und `oder_assoziativ` (sie begründen die äquivalenten Mutanten und sind selbst keine Aussage über eine Definition mit Mutanten); `dolmetscherbeschluss_nicht_wiederaufnehmbar` folgt aus der Definition von `dolmetscherEntscheidungsart`, deren einzige Mutanten nicht übersetzen.
+* Definition ohne gültigen Mutanten: `dolmetscherEntscheidungsart` (eine konstante Zuordnung; die beiden möglichen Mutanten sind Übersetzungsfehler).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,9 +117,12 @@ open AustrianLawLean.VwGVG.Wiederaufnahme (Entscheidungsart)
 
 /-- § 38 Satz 1 VwGVG: Auf das Verfahren über Beschwerden gemäß Art 130 Abs 1 B-VG in Verwaltungsstrafsachen sind, soweit das VwGVG nicht anderes
     bestimmt, die Bestimmungen des VStG mit Ausnahme des 5. Abschnittes des II. Teiles sinngemäß anzuwenden. `teil` und `abschnitt` bezeichnen
-    die Gliederung des VStG. Für die Beschwerde wegen des Verhaltens einer Behörde (Art 130 Abs 2 Z 1 B-VG) sagt Satz 1 nichts (`none`).
+    die Gliederung des VStG. Für die Beschwerde wegen des Verhaltens einer Behörde (Art 130 Abs 2 Z 1 B-VG) sagt Satz 1 nichts (`none`). Das Modell
+    gilt für Verwaltungsstrafsachen; in einer Finanzstrafsache (`finanzstrafsache`) verweist Satz 2 zugleich auf das FinStrG und auf die von der Behörde
+    angewendeten Verfahrensbestimmungen, daher sagt die Funktion dort nichts (`none`).
     @key p38/t1/satz1 -/
-def vstgAnwendbar (art : Art) (teil abschnitt : Nat) : Option Bool :=
+def vstgAnwendbar (finanzstrafsache : Bool) (art : Art) (teil abschnitt : Nat) : Option Bool :=
+  if finanzstrafsache then none else
   match art with
   | .bescheid => some (!(decide (teil = 2) && decide (abschnitt = 5)))
   | .zwangsgewalt => some (!(decide (teil = 2) && decide (abschnitt = 5)))
@@ -120,9 +131,10 @@ def vstgAnwendbar (art : Art) (teil abschnitt : Nat) : Option Bool :=
 /-- **Satz (Beispiele, beidseitig):** Der 5. Abschnitt des II. Teiles ist ausgenommen, der 4. Abschnitt desselben Teiles, der 5. Abschnitt des
     I. Teiles und andere sind es nicht; bei der Beschwerde wegen des Verhaltens einer Behörde sagt § 38 nichts. -/
 theorem vstgAnwendbar_beispiele :
-    vstgAnwendbar .bescheid 2 5 = some false ∧ vstgAnwendbar .bescheid 2 4 = some true ∧ vstgAnwendbar .bescheid 1 5 = some true ∧
-    vstgAnwendbar .bescheid 3 5 = some true ∧ vstgAnwendbar .zwangsgewalt 2 5 = some false ∧
-    vstgAnwendbar .zwangsgewalt 1 1 = some true ∧ vstgAnwendbar .zwangsgewalt 2 4 = some true ∧ vstgAnwendbar .zwangsgewalt 1 5 = some true ∧ vstgAnwendbar .verhalten 1 1 = none ∧ vstgAnwendbar .verhalten 2 5 = none := by
+    vstgAnwendbar false .bescheid 2 5 = some false ∧ vstgAnwendbar false .bescheid 2 4 = some true ∧ vstgAnwendbar false .bescheid 1 5 = some true ∧
+    vstgAnwendbar false .bescheid 3 5 = some true ∧ vstgAnwendbar false .zwangsgewalt 2 5 = some false ∧
+    vstgAnwendbar false .zwangsgewalt 1 1 = some true ∧ vstgAnwendbar false .zwangsgewalt 2 4 = some true ∧ vstgAnwendbar false .zwangsgewalt 1 5 = some true ∧ vstgAnwendbar false .verhalten 1 1 = none ∧ vstgAnwendbar false .verhalten 2 5 = none ∧
+    vstgAnwendbar true .bescheid 1 1 = none ∧ vstgAnwendbar true .zwangsgewalt 2 5 = none := by
   decide
 
 /-! ## § 38a VwGVG: Dolmetscher und Übersetzer -/
@@ -231,17 +243,22 @@ def uebersetzungsrecht (nichtHinreichendKundig erforderlichFuerFaires : Wertung)
     (begruendetOderOffenkundig : Wertung) : Wertung :=
   match wesentlich a with
   | some true => Wertung.und nichtHinreichendKundig erforderlichFuerFaires
-  | _ => Wertung.und (Wertung.und nichtHinreichendKundig (Wertung.ofBool antragAufWeiteres)) begruendetOderOffenkundig
+  | _ =>
+    -- Ob ein anderes Aktenstück wesentlich ist, sagt Satz 2 nicht (nicht abschließend): Satz 1 bleibt offen, Satz 3 gilt auf Antrag.
+    Wertung.oder (Wertung.und (Wertung.und nichtHinreichendKundig (Wertung.ofBool antragAufWeiteres)) begruendetOderOffenkundig)
+      (Wertung.und nichtHinreichendKundig (Wertung.und Wertung.offen erforderlichFuerFaires))
 
-/-- **Satz (Beispiele, beidseitig):** Wesentliche Aktenstücke: ohne Antrag, wenn erforderlich; weitere nur auf Antrag und bei hinreichender
-    Begründung; ein der Sprache kundiger Beschuldigter hat das Recht nicht. -/
+/-- **Satz (Beispiele, beidseitig):** Wesentliche Aktenstücke: ohne Antrag, wenn erforderlich; andere Aktenstücke auf Antrag und bei hinreichender
+    Begründung, ohne Antrag oder ohne Begründung bleibt offen, ob sie wesentlich sind (Satz 2 ist nicht abschließend); ein der Sprache kundiger
+    Beschuldigter hat das Recht nicht. -/
 theorem uebersetzung_beispiele :
     uebersetzungsrecht .ja .ja .ausfertigungDesErkenntnisses false .nein = .ja ∧
     uebersetzungsrecht .ja .nein .ausfertigungDesErkenntnisses false .ja = .nein ∧
     uebersetzungsrecht .ja .offen .revisionAndererPartei false .nein = .offen ∧
     uebersetzungsrecht .nein .ja .ausfertigungDesErkenntnisses false .ja = .nein ∧
-    uebersetzungsrecht .ja .ja .sonstiges true .ja = .ja ∧ uebersetzungsrecht .ja .ja .sonstiges false .ja = .nein ∧
-    uebersetzungsrecht .ja .ja .sonstiges true .nein = .nein ∧ uebersetzungsrecht .ja .ja .sonstiges true .offen = .offen := by
+    uebersetzungsrecht .ja .ja .sonstiges true .ja = .ja ∧ uebersetzungsrecht .ja .ja .sonstiges false .ja = .offen ∧
+    uebersetzungsrecht .ja .ja .sonstiges true .nein = .offen ∧ uebersetzungsrecht .ja .ja .sonstiges true .offen = .offen ∧
+    uebersetzungsrecht .ja .nein .sonstiges false .nein = .nein ∧ uebersetzungsrecht .nein .ja .sonstiges true .ja = .nein := by
   decide
 
 /-- Ersatz für die schriftliche Übersetzung (§ 38a Abs 3 Satz 4). -/
@@ -295,7 +312,7 @@ def verzichtZulaessig (zuvorBelehrtInVerstaendlicherSprache : Bool) (sonstigeVor
 
 /-- § 38a Abs 5 Satz 2 VwGVG: Belehrung und Verzicht sind schriftlich festzuhalten.
     @key p38a/abs5/satz2 -/
-def verzichtFestgehalten (belehrungFestgehalten verzichtFestgehalten : Bool) : Bool := belehrungFestgehalten && verzichtFestgehalten
+def verzichtFestgehalten (belehrungSchriftlich verzichtSchriftlich : Bool) : Bool := belehrungSchriftlich && verzichtSchriftlich
 
 /-- **Satz (Beispiele, beidseitig):** Ohne vorherige Belehrung ist der Verzicht unzulässig (auch bei offenen sonstigen Voraussetzungen); mit
     ihr hängt es von den übrigen Voraussetzungen ab; die Aufzeichnung braucht beides. -/
@@ -520,5 +537,21 @@ theorem hinweis_beispiele :
     hinweisVerfahrenshilfe .erkenntnis = some true ∧ hinweisVerfahrenshilfe .beschlussErledigend = none ∧
     hinweisVerfahrenshilfe .beschlussVerfahrensleitend = none := by
   decide
+
+/-! ## Kommutativität und Assoziativität von `und` und `oder` (Grundlage für die Mutationsbehandlung) -/
+
+/-- **Satz:** Die dreiwertige Verknüpfung `und` ist kommutativ; Vertauschungen ihrer Operanden ändern kein Ergebnis dieses Moduls. -/
+theorem und_kommutativ (x y : Wertung) : Wertung.und x y = Wertung.und y x := by cases x <;> cases y <;> rfl
+
+/-- **Satz:** Die dreiwertige Verknüpfung `oder` ist kommutativ. -/
+theorem oder_kommutativ (x y : Wertung) : Wertung.oder x y = Wertung.oder y x := by cases x <;> cases y <;> rfl
+
+/-- **Satz:** Die dreiwertige Verknüpfung `und` ist assoziativ; Umklammerungen ändern kein Ergebnis. -/
+theorem und_assoziativ (x y z : Wertung) : Wertung.und (Wertung.und x y) z = Wertung.und x (Wertung.und y z) := by
+  cases x <;> cases y <;> cases z <;> rfl
+
+/-- **Satz:** Die dreiwertige Verknüpfung `oder` ist assoziativ. -/
+theorem oder_assoziativ (x y z : Wertung) : Wertung.oder (Wertung.oder x y) z = Wertung.oder x (Wertung.oder y z) := by
+  cases x <;> cases y <;> cases z <;> rfl
 
 end AustrianLawLean.VwGVG.Strafsachen
