@@ -351,3 +351,19 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Nächster Schritt:** Einschübe in Textseiten (Platzhalter wie `<!-- RICHTLINIEN bmf-findok -->`, `<!-- INHALT -->`, `<!-- STEUERN_… -->`,
   `<!-- GRUNDRECHTE_… -->`, `<!-- GESETZE_… -->`): Python liefert den Text in Teilen, dazwischen Daten für Astro-Komponenten.
 
+## 14. U3, vierter Teil: Einschübe in Textseiten, Richtlinien und Übersichtskarten (15. 12. 2026)
+
+* **Weg:** Ein Platzhalter, der eine Tabelle in eine Textseite setzt, schreibt für den Bau mit Astro eine Marke
+  `<div data-einschub="N"></div>` und legt die Tabelle als Daten ab (Spalten, Zeilen mit Zellen). `einschub_teile` in `site/build.py`
+  setzt den Text mit Marken durch Markdown und zerlegt ihn an den Marken in `teile` (HTML-Teile, dazwischen Tabellen; Zellen mit
+  `zeilen_aufloesen` wie bei den Grundrechten). Die Textroute `web/src/pages/[...pfad].astro` zeichnet `teile` mit `Tabelle.astro`.
+* **Übersichtskarten:** `uebersicht_karten_html` setzt über `einschub` eine Marke, solange `EINSCHUEBE` sammelt (zweiter Durchgang
+  einer Hauptseite in `site/build.py`, nur mit `--daten`); `web/src/components/Karten.astro` zeichnet sie. Damit kommen `inhalt.html`,
+  `befunde.html`, `spannungen.html`, `fehler.html`, `fragen.html`, `faelle.html`, `praxisfaelle.html` und `pruefungen.html` aus Text
+  und Daten. Der zweite Durchgang erzeugt die Übersichten neu; der erste schreibt das HTML wie bisher.
+* **Richtlinien:** `<!-- RICHTLINIEN <gruppe> -->` (`tools/richtlinien_seite.py`: `gruppe_tabelle_spalten`, `gruppe_tabelle_zellen`
+  für HTML und Daten); `richtlinien/bmf.html` kommt so aus Text und Daten. Die Unterseiten je Richtlinie sind Textseiten und bleiben es.
+* **Gleichstand:** 1714 von 1714 Seiten gleich.
+* **Noch offen in U3:** die Modultabellen der Seiten `inhalt/<gesetz>.html` (Markdown-Tabellen aus `site/module.md`), die übrigen
+  Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`, `<!-- AUSPROBIEREN_BEISPIELE -->`), dann ist U3 fertig.
+
