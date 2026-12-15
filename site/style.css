@@ -93,7 +93,12 @@ header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; heigh
   #menue details > div { padding-bottom: .6rem; }
   #menue a { padding: .5rem .7rem; }
 }
-@media (max-width: 26rem) { .suche input { width: 5.6rem; } }
+/* Auf schmalen Geräten bleibt neben Suche und Menü das Logo als Link zur Startseite. */
+@media (max-width: 28rem) {
+  header:has(.suche) .brand { font-size: 0; gap: 0; }
+  .suche input { width: min(7.5rem, 38vw); }
+  .suche ul { position: fixed; top: var(--kopf); right: 1rem; }
+}
 
 @media (min-width: 72rem) {
   .menue-knopf { display: none; }
@@ -491,3 +496,37 @@ table.sortierbar thead th { white-space: nowrap; }
 .befund-lean { margin: 1rem 0 1.5rem; }
 .befund-lean p.satz-titel { margin: 0 0 .2rem; font-family: var(--sans); }
 .befund-lean p.satz-titel .quelle { color: var(--muted); font-size: .9rem; }
+
+/* Freiwillige Mitarbeit */
+.agent .agent-links, .auftrag-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem; font: 600 1rem/1.4 var(--sans); }
+.agent .agent-links { margin-top: .8rem; }
+.auftrag { background: var(--code-bg); border-radius: .5rem; padding: clamp(1rem, 3vw, 1.6rem); font: 1rem/1.45 var(--sans); }
+.auftrag h2 { margin: 0; }
+.auftrag-wahl:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem 1.2rem; }
+.auftrag-wahl label { font-weight: 600; min-width: 0; }
+.auftrag select, .auftrag button { font: inherit; padding: .6rem; border-radius: .3rem; cursor: pointer; }
+.auftrag select { display: block; width: 100%; margin-top: .25rem; font-weight: 400; background: var(--bg); color: var(--fg); border: 1px solid var(--muted); }
+.auftrag button { color: var(--bg); background: var(--accent); border: 1px solid var(--accent); padding-inline: 1rem; }
+.auftrag button:hover { text-decoration: underline; }
+#auftrag-text { background: var(--bg); border-left: .2rem solid var(--accent); padding: 1rem; overflow-wrap: anywhere; user-select: all; }
+#auftrag-hinweis, .auftrag [role=status], .beitrag-stand { color: var(--muted); font: .95rem/1.4 var(--sans); }
+.beitraege { list-style: none; padding: 0; border-top: 2px solid var(--accent); font-family: var(--sans); }
+.beitraege li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.beitraege .konto { display: block; width: fit-content; font-size: 1.25rem; font-weight: 650; overflow-wrap: anywhere; }
+.beitraege .werk { font-size: .96rem; color: var(--muted); }
+.beitraege .anzahl { font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
+.beitraege .anzahl:hover { text-decoration: underline; }
+.beitraege .anzahl b { font-size: 1.55rem; }
+#schnellstart { scroll-margin-top: 1rem; }
+#auftrag-auswahl { margin-bottom: 1rem; }
+#auftrag-auswahl button { background: transparent; color: var(--accent); margin-left: .5rem; }
+.aufgaben, .aufgaben-filter, .aufgaben-leer { font: 1rem/1.45 var(--sans); }
+.aufgaben-leer { padding: 1rem; background: var(--code-bg); border-radius: .5rem; }
+.aufgaben { list-style: none; padding: 0; border-top: 2px solid var(--accent); }
+.aufgaben li:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin: 0;
+  padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.aufgaben li > div { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; color: var(--muted); }
+.aufgaben-titel { display: block; font-size: 1.15rem; font-weight: 600; margin: .15rem 0; }
+.aufgaben button { font: inherit; background: var(--bg); color: var(--accent); border: 1px solid;
+  padding: .5rem .85rem; border-radius: .3rem; cursor: pointer; }
+.aufgaben button:hover { background: var(--code-bg); }

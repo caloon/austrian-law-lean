@@ -3,9 +3,8 @@
 <p class="absender"><span class="zeichen"></span><span><b>Österreichisches Recht in Lean 4</b><br>Ein offenes Gemeinschaftsprojekt</span></p>
 
 Dieses Projekt ist offen und lebt davon, dass viele mitmachen: Code, Texte und Hinweise auf Fehler kommen von Beitragenden,
-egal woher. Wer bisher beigetragen hat, zeigt die
-[Übersicht der Beitragenden auf GitHub](https://github.com/haraldschilly/austrian-law-lean/graphs/contributors); wie man
-mitmacht, steht in [CONTRIBUTING.md](https://github.com/haraldschilly/austrian-law-lean/blob/main/CONTRIBUTING.md).
+egal woher. Die [Hall of Fame](hall-of-fame.html) zeigt angenommene Pull Requests.
+Zum Einstieg gibt es den [Schnellstart](mitmachen.html) und den [Leitfaden für Beiträge](https://github.com/haraldschilly/austrian-law-lean/blob/main/CONTRIBUTING.md).
 
 Das Mediengesetz verlangt, dass eine Website einen Medieninhaber nennt. Das bin ich, Harald Schilly, als Betreiber
 dieser Website; die Beiträge stammen von allen gemeinsam.
@@ -79,6 +78,12 @@ dort zwischen, damit sie schneller laden. Diese Angaben bleiben in Ihrem Browser
 **E-Mail und GitHub.** Wer mir eine E-Mail schreibt, dessen Adresse und Nachricht verwende ich nur, um zu antworten
 (Art. 6 Abs. 1 lit. f DSGVO). E-Mails an diese Domain werden über Google Workspace zugestellt und gespeichert. Issues
 und Beiträge auf GitHub sind öffentlich; dafür gelten die Bedingungen von GitHub.
+
+**Freiwillige Mitarbeit.** Der Schnellstart erstellt den Auftrag im Browser. Erst beim Kopieren und
+Einfügen in einen KI-Dienst gibst du ihn an diesen weiter. Die Aufgabenliste und die Hall of Fame zeigen öffentliche
+GitHub-Kontonamen, Aufgabentitel, Reservierungsfristen und Verweise auf Issues und Pull Requests.
+Die Website aktualisiert diese Daten beim Veröffentlichen. Dein Browser lädt sie von dieser Website.
+Bei Korrekturwünschen wende dich bitte an die oben genannte E-Mail-Adresse.
 
 **Ihre Rechte.** Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
 Datenübertragbarkeit und Widerspruch. Wenden Sie sich dafür an die oben genannte E-Mail-Adresse. Außerdem können Sie

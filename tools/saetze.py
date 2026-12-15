@@ -19,7 +19,7 @@ Quelle (offline, in dieser Reihenfolge): das Dokument als HTML im Zwischenspeich
 Gesamtfassung des Gesetzes (`.ris-cache/GF_<Gesetzesnummer>_<Datum>.html`, die neueste). Gesucht wird im
 Zwischenspeicher dieses Checkouts, danach in dem des Haupt-Checkouts (bei `git worktree`) und in den Verzeichnissen aus
 der Umgebungsvariablen `RIS_CACHE_DIRS` (durch `:` getrennt). Mit `--holen` wird ein fehlendes Dokument einmal
-abgerufen und gespeichert. Die Zerlegung folgt der Auszeichnung im RIS (Absatzzahl, Aufzählungsebenen, Schlussteil);
+abgerufen und gespeichert (im Worktree im Zwischenspeicher des Haupt-Checkouts, siehe `tools/zwischenspeicher.py`). Die Zerlegung folgt der Auszeichnung im RIS (Absatzzahl, Aufzählungsebenen, Schlussteil);
 Satzgrenzen sind Punkt, Frage- und Ausrufezeichen vor einem neuen Wort, nicht aber nach Abkürzungen („Abs.“, „Z“,
 „lit.“, „bzw.“, „z. B.“, „Nr.“ …) und Ordnungszahlen („1. Jänner“).
 """
@@ -32,12 +32,14 @@ import html
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -55,21 +57,9 @@ def cache_verzeichnisse() -> list[Path]:
 
 
 def _cache_verzeichnisse() -> list[Path]:
-    """Eigener Zwischenspeicher, der des Haupt-Checkouts (bei git worktree) und `RIS_CACHE_DIRS`."""
-    dirs = [ROOT / ".ris-cache"]
-    try:
-        common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
-                                capture_output=True, text=True, timeout=10).stdout.strip()
-        if common:
-            haupt = Path(common).parent / ".ris-cache"
-            if haupt.resolve() != dirs[0].resolve():
-                dirs.append(haupt)
-    except (OSError, subprocess.SubprocessError):
-        pass
-    for d in os.environ.get("RIS_CACHE_DIRS", "").split(":"):
-        if d:
-            dirs.append(Path(d))
-    return [d for d in dirs if d.is_dir()]
+    """Eigener Zwischenspeicher, das Schreibziel, der des Haupt-Checkouts (bei git worktree) und `RIS_CACHE_DIRS`
+    (`tools/zwischenspeicher.py`). Auch noch nicht bestehende: Was ein Lauf erst anlegt, findet er so wieder."""
+    return zwischenspeicher.leseverzeichnisse()
 
 
 def _stand() -> dict:
@@ -648,8 +638,9 @@ def holen(nor: str) -> Path:
     Wirft TextFehlt, wenn das RIS kein Dokument mit Text liefert."""
     sys.path.insert(0, str(ROOT / "tools"))
     import ris  # noqa: E402
-    (ROOT / ".ris-cache").mkdir(exist_ok=True)
-    p = ROOT / ".ris-cache" / f"{nor}.html"
+    ziel = zwischenspeicher.schreibziel()
+    ziel.mkdir(parents=True, exist_ok=True)
+    p = ziel / f"{nor}.html"
     url = f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
     try:
         roh = ris.get(url)

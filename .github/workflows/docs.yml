@@ -9,10 +9,15 @@ name: Webseite
 on:
   push:
     branches: [main]
+  schedule:
+    # Auch neue Ansagen, Abgaben und abgelaufene Reservierungen ohne Push erkennen.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -21,7 +26,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  vergleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      neu: ${{ steps.stand.outputs.neu }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          persist-credentials: false
+      - id: stand
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          neu=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            neu=$(python3 tools/beitraege.py --vergleich)
+          fi
+          echo "neu=$neu" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: vergleich
+    if: needs.vergleich.outputs.neu == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -100,6 +131,18 @@ jobs:
           cp leanviz/LICENSE leanviz/site/LICENSE
           du -sh leanviz/site
           echo "LEANVIZ_SITE=$RUNNER_TEMP/leanviz/site" >> "$GITHUB_ENV"
+      - name: Aufgaben und Hall of Fame vor dem Seitenbau aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANLASS: ${{ github.event_name }}
+        run: |
+          # Beim Zeitplan geht es nur um diese Daten: ein Fehler der GitHub-API lässt den Lauf scheitern. Sonst (Push,
+          # Handstart) blockiert er die Veröffentlichung nicht; es bleibt der eingecheckte Stand von site/mitarbeit.json.
+          if ! python3 tools/beitraege.py --aktualisieren; then
+            if [ "$ANLASS" = schedule ]; then exit 1; fi
+            git checkout -- site/mitarbeit.json
+            echo "::warning::Aufgaben und Hall of Fame nicht aktualisiert (GitHub-API); eingecheckter Stand bleibt"
+          fi
       - name: Daten der Webseite (API-Index, Ausprobieren, API-Dokumentation, Deklarationskarte)
         env:
           # für tools/pruefungen_ausgaben.sh: ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher);
