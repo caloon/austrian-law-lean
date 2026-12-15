@@ -46,7 +46,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Rechtsprechung:** OGH RS0089772 (9Os138/77, zuletzt 2014-08-26): »Gewerbsmäßigkeit betrifft die Schuld.« und RS0086543 (12Os13/76, zuletzt 2023-11-15): »Kenntnis vom gewerbsmäßigen Handeln des unmittelbaren Täters genügt für gleichartige strafrechtliche Beurteilung der übrigen Beteiligten nicht.« Dagegen RS0083584 (11Os170/72, zuletzt 2017-09-06): »Gewerbsmäßigkeit verantwortet auch, wem zwar gewerbsmäßige Absicht fehlt, wer sich aber an der gewerbsmäßigen Tat anderer in Kenntnis dieses Merkmals beteiligt.«
 
-**Modell:** Beide Lesarten (`Gewerbslesart`); `gewerbsmaessigkeit_lesarten_weichen_ab` zeigt den Unterschied bei einem Beitragstäter ohne eigene Absicht, aber mit Kenntnis. Als Lesart der jüngeren Rechtssätze gilt `Gewerbslesart.schuldmerkmal` (`rechtsprechungGewerbs`).
+**Modell:** Beide Lesarten (`Gewerbslesart`); `gewerbsmaessigkeit_lesarten_weichen_ab` zeigt den Unterschied bei einem Beitragstäter ohne eigene Absicht, aber mit Kenntnis. Voreingestellt ist `Gewerbslesart.schuldmerkmal` (`rechtsprechungGewerbs`), weil zwei Rechtssätze (RS0089772, RS0086543) gegen einen (RS0083584) stehen und sie dem Wortlaut des § 14 Abs 2 folgt; das Datum der letzten Bestätigung sagt über die Linie nichts, die Lesart ist wählbar.
 
 ## Befunde
 
@@ -219,10 +219,10 @@ def gewerbsmaessigZuzurechnen (l : Gewerbslesart) (eigeneAbsicht kenntnisVomAnde
   | .schuldmerkmal => eigeneAbsicht
   | .kenntnisGenuegt => eigeneAbsicht || kenntnisVomAnderen
 
-/-- Die Lesart der jüngeren Rechtssätze (RS0086543, zuletzt 2023). -/
+/-- Voreingestellte Lesart: zwei Rechtssätze (RS0089772, RS0086543) gegen einen (RS0083584), im Einklang mit § 14 Abs 2; wählbar. -/
 def rechtsprechungGewerbs : Gewerbslesart := .schuldmerkmal
 
-/-- **Befund (RS0086543):** Nach der Lesart der jüngeren Rechtssätze genügt die bloße Kenntnis nicht. -/
+/-- **Befund (RS0086543):** In der voreingestellten Lesart genügt die bloße Kenntnis nicht. -/
 theorem rechtsprechung_kenntnis_genuegt_nicht : gewerbsmaessigZuzurechnen rechtsprechungGewerbs false true = false := by
   decide
 

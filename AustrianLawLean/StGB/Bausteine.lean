@@ -14,11 +14,14 @@ auf den Wertgrenzen in `StGB.Delikte` (`Delikte.wertgrenzeKleinCent`, `Delikte.w
 ihnen nicht (`strafdrohung_vonBis`, `wertgrenzen_wie_delikte`).
 
 * **Strafrahmen** (`Strafrahmen`): Untergrenze und Obergrenze der Freiheitsstrafe in Monaten (Obergrenze auch lebenslang),
-  wahlweise Geldstrafe bis zu so vielen Tagessätzen. Abfragen „mit mehr als … bedroht“ (`Strafrahmen.mehrAls`) und
-  „keine strengere als …“ (`Strafrahmen.hoechstens`), Übersetzung in `AllgemeinerTeil.Strafdrohung` und damit § 17 und § 57.
-* **Wertgrenzen** (`wertstufe`): Die Wertqualifikationen des Besonderen Teils stufen nach „5 000 Euro übersteigend“ und
-  „300 000 Euro übersteigend“ (so etwa § 126 Abs 1 Z 7 und Abs 2, § 128 Abs 1 Z 5 und Abs 2, § 147 Abs 2 und 3); beide
-  Grenzen sind streng („übersteigt“, „mehr als“), Geld in Cent.
+  wahlweise Geldstrafe bis zu so vielen Tagessätzen, oder Geldstrafe neben der Freiheitsstrafe (kumulativ). Abfragen „mit mehr
+  als … bedroht“ (`Strafrahmen.mehrAls`) und „keine strengere als …“ (`Strafrahmen.hoechstens`), Übersetzung in
+  `AllgemeinerTeil.Strafdrohung` und damit § 17 und § 57; Plausibilitätsprüfung `Strafrahmen.wohlgeformt` für die Strafdrohungen
+  der Folgepakete.
+* **Wertgrenzen** (`wertstufe`, allgemein `stufeNach` und `nachGrenzen`): Die Wertqualifikationen des Besonderen Teils stufen nach
+  „5 000 Euro übersteigend“ und „300 000 Euro übersteigend“ (so etwa § 126 Abs 1 Z 7 und Abs 2, § 128 Abs 1 Z 5 und Abs 2, § 147
+  Abs 2 und 3); andere Delikte nach anderen Grenzen, etwa § 304 Abs 2 nach 3 000, 50 000 und 300 000 Euro. Alle Grenzen sind
+  streng („übersteigt“, „mehr als“), Geld in Cent.
 * **§ 29 Zusammenrechnung** (`massgeblicherWert`): Bei mehreren Taten derselben Art zählt die Summe.
 * **Qualifikation** (`qualifiziere`): Grundtatbestand und Stufen von der strengsten zur mildesten; die strengste erfüllte
   Stufe bestimmt den Strafrahmen, eine offene strengere Stufe lässt das Ergebnis offen.
@@ -27,6 +30,12 @@ ihnen nicht (`strafdrohung_vonBis`, `wertgrenzen_wie_delikte`).
 * **Schuldform nach § 7 Abs 1** (`Schuldform`, `schuldformStrafbar`): nur vorsätzliches Handeln ist strafbar, wenn das Gesetz
   nichts anderes bestimmt (Wortlaut in `StGB.AllgemeinerTeil`); fehlt die Angabe, ob die fahrlässige Begehung mit Strafe
   bedroht ist, ist das Ergebnis offen.
+
+**Änderungen der Schnittstelle (Review Paket 1, 15. Dezember 2026):** `Strafrahmen` hat ein viertes Pflichtfeld
+`geldstrafeNebenTagessaetze` (kumulative Geldstrafe; die Kurzformen setzen `none`, wer `⟨a, b, c⟩` schrieb, schreibt
+`⟨a, b, c, none⟩`); `Strafrahmen.zulaessig` verlangt mindestens einen Monat (§ 18 Abs 2); neu sind `Strafrahmen.wohlgeformt`,
+`Strafrahmen.bisUndGeld`, `stufeNach`, `nachGrenzen` und die Grenzen `grenze3000Cent`, `grenze50000Cent`. Alle bisherigen Namen und
+Sätze bleiben.
 
 Zitat:
 * **§ 29 StGB:** „Hängt die Höhe der Strafdrohung von dem ziffernmäßig bestimmten Wert einer Sache, gegen die sich die Handlung richtet, oder von der ziffernmäßig bestimmten Höhe des Schadens ab, den sie verursacht oder auf den sich der Vorsatz des Täters erstreckt, so ist, wenn der Täter mehrere Taten derselben Art begangen hat, die Summe der Werte oder Schadensbeträge maßgebend.“
@@ -67,7 +76,11 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 **Annahmen:**
 * Strafrahmen in ganzen Monaten (das Gesetz droht in Monaten und Jahren); die Untergrenze 0 heißt *keine besondere
-  Untergrenze* (§ 18 Abs 2: mindestens ein Tag, nicht in diesem Paket).
+  Untergrenze*. Die allgemeine Untergrenze von einem Tag (§ 18 Abs 2, in `StGB.AllgemeinerTeil`) ist in Monaten nicht
+  darstellbar; `Strafrahmen.zulaessig` verlangt deshalb mindestens einen Monat, kürzere Strafen sind nicht abgebildet.
+* `Strafrahmen.wohlgeformt` prüft nur die Form (Untergrenze höchstens Obergrenze, zeitliche Obergrenze höchstens 20 Jahre nach
+  § 18 Abs 2, mindestens zwei Tagessätze nach § 19 Abs 1, höchstens 720 Tagessätze als in §§ 37 und 43a genannte Höchstzahl, nicht
+  wahlweise und kumulativ zugleich, kumulativ nur neben Freiheitsstrafe); ob die Drohung so im Gesetz steht, prüft sie nicht.
 * Welche Taten „derselben Art“ sind, entscheidet der Aufrufer (Parameter `art`).
 
 ## Nicht modelliert
@@ -100,23 +113,29 @@ structure Strafrahmen where
   vonMonaten : Nat
   /-- Obergrenze der Freiheitsstrafe (`none`: das Gesetz droht keine Freiheitsstrafe an, nur Geldstrafe). -/
   freiheitsstrafeBis : Option Obergrenze
-  /-- Obergrenze der wahlweisen Geldstrafe in Tagessätzen (`none`, wo das Gesetz keine Geldstrafe nennt). -/
+  /-- Obergrenze der wahlweisen Geldstrafe in Tagessätzen (*… oder mit Geldstrafe*; `none`, wo das Gesetz keine nennt). -/
   geldstrafeBisTagessaetze : Option Nat
+  /-- Obergrenze einer Geldstrafe, die neben der Freiheitsstrafe angedroht ist (*… und mit Geldstrafe*, kumulativ; `none`, wo
+      das Gesetz keine nennt). -/
+  geldstrafeNebenTagessaetze : Option Nat
   deriving DecidableEq, Repr
 
 namespace Strafrahmen
 
 /-- *Freiheitsstrafe bis zu `m` Monaten*. -/
-def bis (m : Nat) : Strafrahmen := ⟨0, some (.monate m), none⟩
+def bis (m : Nat) : Strafrahmen := ⟨0, some (.monate m), none, none⟩
 
 /-- *Freiheitsstrafe von `a` bis zu `b` Monaten*. -/
-def vonBis (a b : Nat) : Strafrahmen := ⟨a, some (.monate b), none⟩
+def vonBis (a b : Nat) : Strafrahmen := ⟨a, some (.monate b), none, none⟩
 
 /-- *Freiheitsstrafe bis zu `m` Monaten oder Geldstrafe bis zu `ts` Tagessätzen*. -/
-def bisOderGeld (m ts : Nat) : Strafrahmen := ⟨0, some (.monate m), some ts⟩
+def bisOderGeld (m ts : Nat) : Strafrahmen := ⟨0, some (.monate m), some ts, none⟩
+
+/-- *Freiheitsstrafe bis zu `m` Monaten und Geldstrafe bis zu `ts` Tagessätzen* (kumulativ). -/
+def bisUndGeld (m ts : Nat) : Strafrahmen := ⟨0, some (.monate m), none, some ts⟩
 
 /-- *Freiheitsstrafe von zehn bis zu zwanzig Jahren oder lebenslange Freiheitsstrafe*. -/
-def zehnBisZwanzigOderLebenslang : Strafrahmen := ⟨120, some .lebenslang, none⟩
+def zehnBisZwanzigOderLebenslang : Strafrahmen := ⟨120, some .lebenslang, none, none⟩
 
 /-- Ist die Tat *mit mehr als `m` Monaten Freiheitsstrafe bedroht*? Lebenslang ist mehr als jede zeitliche Strafe; nur Geldstrafe
     ist es nicht. -/
@@ -145,13 +164,31 @@ def strafdrohung (r : Strafrahmen) : Strafdrohung :=
 def deliktsart (vorsaetzlich : Bool) (r : Strafrahmen) : Deliktsart :=
   AllgemeinerTeil.deliktsart vorsaetzlich r.strafdrohung
 
-/-- Liegt eine Freiheitsstrafe von `monate` Monaten im Rahmen (Untergrenze und zeitliche Obergrenze; bei lebenslang bis
-    20 Jahre, § 18 Abs 2)? -/
+/-- Liegt eine zeitliche Freiheitsstrafe von `monate` Monaten im Rahmen (Untergrenze, mindestens ein Monat, weil § 18 Abs 2
+    mindestens einen Tag verlangt und das Modell in Monaten rechnet, und zeitliche Obergrenze; bei lebenslang bis 20 Jahre,
+    § 18 Abs 2)? -/
 def zulaessig (r : Strafrahmen) (monate : Nat) : Bool :=
   match r.freiheitsstrafeBis with
-  | some .lebenslang => decide (r.vonMonaten ≤ monate ∧ monate ≤ 240)
-  | some (.monate b) => decide (r.vonMonaten ≤ monate ∧ monate ≤ b)
+  | some .lebenslang => decide (r.vonMonaten ≤ monate ∧ 0 < monate ∧ monate ≤ 240)
+  | some (.monate b) => decide (r.vonMonaten ≤ monate ∧ 0 < monate ∧ monate ≤ b)
   | none => false
+
+/-- Eine Tagessatzzahl als Obergrenze ist plausibel: mindestens zwei (§ 19 Abs 1 Satz 2), höchstens 720. -/
+def tagessaetzePlausibel : Option Nat → Bool
+  | none => true
+  | some ts => decide (2 ≤ ts ∧ ts ≤ 720)
+
+/-- Plausibilitätsprüfung einer Strafdrohung (siehe Annahmen): Untergrenze höchstens Obergrenze, zeitliche Obergrenze
+    mindestens ein Monat und höchstens 240 Monate (§ 18 Abs 2), bei lebenslang Untergrenze höchstens 240 Monate; ohne
+    Freiheitsstrafe keine Untergrenze und eine wahlweise Geldstrafe; Tagessätze plausibel; nicht wahlweise und kumulativ zugleich;
+    kumulative Geldstrafe nur neben Freiheitsstrafe. -/
+def wohlgeformt (r : Strafrahmen) : Bool :=
+  (match r.freiheitsstrafeBis with
+    | some (.monate b) => decide (r.vonMonaten ≤ b ∧ 0 < b ∧ b ≤ 240)
+    | some .lebenslang => decide (r.vonMonaten ≤ 240)
+    | none => decide (r.vonMonaten = 0) && r.geldstrafeBisTagessaetze.isSome && r.geldstrafeNebenTagessaetze.isNone) &&
+  tagessaetzePlausibel r.geldstrafeBisTagessaetze && tagessaetzePlausibel r.geldstrafeNebenTagessaetze &&
+  !(r.geldstrafeBisTagessaetze.isSome && r.geldstrafeNebenTagessaetze.isSome)
 
 end Strafrahmen
 
@@ -184,7 +221,7 @@ theorem fahrlaessig_nie_verbrechen (r : Strafrahmen) : r.deliktsart false = .ver
 theorem mehrAls_grenzen :
     (Strafrahmen.bis 36).mehrAls 36 = false ∧ (Strafrahmen.bis 37).mehrAls 36 = true ∧
     Strafrahmen.zehnBisZwanzigOderLebenslang.mehrAls 240 = true ∧
-    (⟨0, none, some 360⟩ : Strafrahmen).mehrAls 0 = false ∧
+    (⟨0, none, some 360, none⟩ : Strafrahmen).mehrAls 0 = false ∧
     (Strafrahmen.bis 60).hoechstens 60 = true ∧ (Strafrahmen.bis 61).hoechstens 60 = false := by
   decide
 
@@ -197,15 +234,42 @@ theorem zulaessig_grenzen :
     Strafrahmen.zehnBisZwanzigOderLebenslang.zulaessig 241 = false ∧
     Strafrahmen.zehnBisZwanzigOderLebenslang.zulaessig 120 = true ∧
     Strafrahmen.zehnBisZwanzigOderLebenslang.zulaessig 119 = false ∧
-    (⟨0, none, some 360⟩ : Strafrahmen).zulaessig 1 = false := by
+    (⟨0, none, some 360, none⟩ : Strafrahmen).zulaessig 1 = false ∧
+    (Strafrahmen.bis 12).zulaessig 0 = false ∧ (Strafrahmen.bis 12).zulaessig 1 = true ∧
+    (⟨0, some .lebenslang, none, none⟩ : Strafrahmen).zulaessig 0 = false ∧
+    (⟨0, some .lebenslang, none, none⟩ : Strafrahmen).zulaessig 1 = true := by
+  decide
+
+/-- **Beispiele (`wohlgeformt`):** Die Kurzformen sind wohlgeformt; ein Tippfehler (Untergrenze über Obergrenze, mehr als
+    20 Jahre, eine Tagessatzzahl, wahlweise und kumulativ zugleich, kumulativ ohne Freiheitsstrafe) fällt auf; an den Grenzen
+    beidseitig. -/
+theorem wohlgeformt_beispiele :
+    (Strafrahmen.bis 12).wohlgeformt = true ∧ (Strafrahmen.bisOderGeld 6 360).wohlgeformt = true ∧
+    (Strafrahmen.bisUndGeld 60 720).wohlgeformt = true ∧ Strafrahmen.zehnBisZwanzigOderLebenslang.wohlgeformt = true ∧
+    (Strafrahmen.vonBis 60 60).wohlgeformt = true ∧ (Strafrahmen.vonBis 61 60).wohlgeformt = false ∧
+    (Strafrahmen.bis 240).wohlgeformt = true ∧ (Strafrahmen.bis 241).wohlgeformt = false ∧
+    (Strafrahmen.bis 0).wohlgeformt = false ∧ (Strafrahmen.bis 1).wohlgeformt = true ∧
+    (Strafrahmen.bisOderGeld 6 2).wohlgeformt = true ∧ (Strafrahmen.bisOderGeld 6 1).wohlgeformt = false ∧
+    (Strafrahmen.bisOderGeld 6 720).wohlgeformt = true ∧ (Strafrahmen.bisOderGeld 6 721).wohlgeformt = false ∧
+    (Strafrahmen.bisUndGeld 6 1).wohlgeformt = false ∧ (Strafrahmen.bisUndGeld 6 721).wohlgeformt = false ∧
+    (⟨0, some (.monate 6), some 360, some 360⟩ : Strafrahmen).wohlgeformt = false ∧
+    (⟨0, none, some 360, none⟩ : Strafrahmen).wohlgeformt = true ∧
+    (⟨1, none, some 360, none⟩ : Strafrahmen).wohlgeformt = false ∧
+    (⟨0, none, none, some 360⟩ : Strafrahmen).wohlgeformt = false ∧
+    (⟨0, none, some 360, some 360⟩ : Strafrahmen).wohlgeformt = false ∧
+    (⟨0, none, none, none⟩ : Strafrahmen).wohlgeformt = false ∧
+    (⟨240, some .lebenslang, none, none⟩ : Strafrahmen).wohlgeformt = true ∧
+    (⟨241, some .lebenslang, none, none⟩ : Strafrahmen).wohlgeformt = false := by
   decide
 
 /-- **Beispiel:** Die Kurzformen ergeben die erwarteten Rahmen; *bis* beginnt bei null, *zehn bis zwanzig Jahre oder lebenslang*
     bei 120 Monaten. -/
 theorem kurzformen :
-    Strafrahmen.bis 12 = ⟨0, some (.monate 12), none⟩ ∧
-    Strafrahmen.bisOderGeld 12 720 = ⟨0, some (.monate 12), some 720⟩ ∧
-    Strafrahmen.zehnBisZwanzigOderLebenslang = ⟨120, some .lebenslang, none⟩ := by
+    Strafrahmen.bis 12 = ⟨0, some (.monate 12), none, none⟩ ∧
+    Strafrahmen.bisOderGeld 12 720 = ⟨0, some (.monate 12), some 720, none⟩ ∧
+    Strafrahmen.bisUndGeld 12 720 = ⟨0, some (.monate 12), none, some 720⟩ ∧
+    Strafrahmen.vonBis 6 60 = ⟨6, some (.monate 60), none, none⟩ ∧
+    Strafrahmen.zehnBisZwanzigOderLebenslang = ⟨120, some .lebenslang, none, none⟩ := by
   decide
 
 /-- `mindestens`: „mindestens fünf Jahre“ ist bei sechs Monaten bis fünf Jahren nicht erfüllt, bei fünf bis fünfzehn Jahren schon. -/
@@ -267,12 +331,73 @@ theorem wertstufe_monoton {a b : Nat} (h : a ≤ b) : (wertstufe a).rang ≤ (we
     · simp only [h1, h2, ite_false, Wertstufe.rang]
       split <;> (try split) <;> simp
 
+/-! ### Beliebige Wertgrenzen -/
+
+/-- 3 000 Euro in Cent (etwa § 304 Abs 2 Satz 1). -/
+def grenze3000Cent : Nat := 300000
+
+/-- 50 000 Euro in Cent (etwa § 304 Abs 2 Satz 1, § 180 Abs 1 Z 4). -/
+def grenze50000Cent : Nat := 5000000
+
+/-- Allgemeine Wertstufe: wie viele der Grenzen (in Cent) der Wert übersteigt (streng). Für aufsteigende Grenzen ist das der
+    Rang der Stufe (0: keine Grenze überschritten). -/
+def stufeNach (grenzen : List Nat) (cent : Nat) : Nat :=
+  (grenzen.filter (fun g => decide (g < cent))).length
+
+/-- **Satz:** Die allgemeine Wertstufe wächst mit dem Wert, für jede Liste von Grenzen. -/
+theorem stufeNach_monoton (grenzen : List Nat) {a b : Nat} (h : a ≤ b) : stufeNach grenzen a ≤ stufeNach grenzen b := by
+  induction grenzen with
+  | nil => simp [stufeNach]
+  | cons g gs ih =>
+    unfold stufeNach at *
+    by_cases ha : g < a
+    · have hb : g < b := Nat.lt_of_lt_of_le ha h
+      simp [List.filter, ha, hb]; omega
+    · by_cases hb : g < b
+      · simp [List.filter, ha, hb]; omega
+      · simp [List.filter, ha, hb]; omega
+
+/-- **Satz:** `wertstufe` ist der Sonderfall der Grenzen 5 000 und 300 000 Euro. -/
+theorem wertstufe_ist_stufeNach (c : Nat) :
+    (wertstufe c).rang = stufeNach [Delikte.wertgrenzeKleinCent, Delikte.wertgrenzeGrossCent] c := by
+  simp only [wertstufe, stufeNach, wertgrenzen_wie_delikte, List.filter]
+  by_cases h1 : 30000000 < c
+  · have h2 : 500000 < c := by omega
+    simp [h1, h2, Wertstufe.rang]
+  · by_cases h2 : 500000 < c <;> simp [h1, h2, Wertstufe.rang]
+
+/-- Wählt den Strafrahmen nach aufsteigenden Grenzen (in Cent): `grund`, solange keine Grenze überschritten ist, sonst der Rahmen
+    der höchsten überschrittenen Grenze. -/
+def nachGrenzen (grund : Strafrahmen) : List (Nat × Strafrahmen) → Nat → Strafrahmen
+  | [], _ => grund
+  | (g, r) :: rest, cent => if g < cent then nachGrenzen r rest cent else grund
+
+/-- **Beispiel (§ 304 Abs 2):** Bestechlichkeit, Grundtatbestand (§ 304 Abs 1, hier als Parameter `g`), über 3 000 Euro sechs
+    Monate bis fünf Jahre, über 50 000 Euro ein bis zehn Jahre, über 300 000 Euro ein bis fünfzehn Jahre; jede Grenze beidseitig. -/
+theorem beispiel_304_nachGrenzen (g : Strafrahmen) :
+    let stufen := [(grenze3000Cent, Strafrahmen.vonBis 6 60), (grenze50000Cent, Strafrahmen.vonBis 12 120),
+      (Delikte.wertgrenzeGrossCent, Strafrahmen.vonBis 12 180)]
+    nachGrenzen g stufen 300000 = g ∧ nachGrenzen g stufen 300001 = .vonBis 6 60 ∧
+    nachGrenzen g stufen 5000000 = .vonBis 6 60 ∧ nachGrenzen g stufen 5000001 = .vonBis 12 120 ∧
+    nachGrenzen g stufen 30000000 = .vonBis 12 120 ∧ nachGrenzen g stufen 30000001 = .vonBis 12 180 ∧
+    stufeNach (stufen.map Prod.fst) 5000001 = 2 := by
+  simp [nachGrenzen, stufeNach, grenze3000Cent, grenze50000Cent, wertgrenzen_wie_delikte]
+
 /-- Wählt den Strafrahmen nach der Wertstufe (Grundtatbestand, „5 000 Euro übersteigend“, „300 000 Euro übersteigend“). -/
 def nachWert (grund mittel hoch : Strafrahmen) (cent : Nat) : Strafrahmen :=
   match wertstufe cent with
   | .bis5000 => grund
   | .ueber5000 => mittel
   | .ueber300000 => hoch
+
+/-- **Satz:** `nachWert` ist `nachGrenzen` mit den Grenzen 5 000 und 300 000 Euro. -/
+theorem nachWert_ist_nachGrenzen (g m h : Strafrahmen) (c : Nat) :
+    nachWert g m h c = nachGrenzen g [(Delikte.wertgrenzeKleinCent, m), (Delikte.wertgrenzeGrossCent, h)] c := by
+  simp only [nachWert, wertstufe, nachGrenzen, wertgrenzen_wie_delikte]
+  by_cases h1 : 30000000 < c
+  · have h2 : 500000 < c := by omega
+    simp [h1, h2]
+  · by_cases h2 : 500000 < c <;> simp [h1, h2]
 
 /-- Wie `nachWert`, aber der Wert kann unbekannt sein: dann ist der Rahmen nicht bestimmt (`none`), nie der Grundtatbestand. -/
 def nachWertOffen (grund mittel hoch : Strafrahmen) (cent : Option Nat) : Option Strafrahmen :=

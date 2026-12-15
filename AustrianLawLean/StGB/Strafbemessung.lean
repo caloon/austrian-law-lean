@@ -90,6 +90,9 @@ Keine dokumentierte Abweichung in diesen Paragraphen. Zur Frage, ob §§ 39 und 
 ## Nicht modelliert
 
 * @nicht-modelliert p32/abs1: Grundsatz (Schuld als Grundlage) ohne feste Rechenregel; die Schuld ist keine Zahl.
+* @nicht-modelliert p32/abs2/satz1: zweite Hälfte (*auf die Auswirkungen der Strafe und anderer zu erwartender Folgen der Tat
+  auf das künftige Leben des Täters in der Gesellschaft Bedacht zu nehmen*) und die Abwägung selbst: Wertung des Gerichts ohne
+  Rechenregel; modelliert ist nur die erste Hälfte (welche Gründe in die Abwägung eingehen, `zuBeruecksichtigen`).
 * @nicht-modelliert p32/abs2/satz2: Gesichtspunkte der Abwägung (Einstellung, äußere Umstände), Wertung des Gerichts.
 * @nicht-modelliert p32/abs3: Gesichtspunkte für die Strenge der Strafe; Gewichtung ohne Rechenregel (RS0091126, RS0088028).
 * Die Gewichtung der Erschwerungs- und Milderungsgründe gegeneinander und die Erschwerungsgründe des § 33 (nicht im Paket).
@@ -198,7 +201,8 @@ structure Rausch where
   mussteMitTatRechnen : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 35: Ist die Berauschung mildernd? Nur soweit die Herabsetzung nicht durch den Vorwurf aufgewogen wird.
+/-- § 35: Ist die Berauschung mildernd? Nur soweit die Herabsetzung nicht durch den Vorwurf aufgewogen wird. Das Gesetz stuft
+    (*nur insoweit*); das Modell beantwortet nur, ob die Berauschung überhaupt mildernd ist, nicht wie stark.
     @key p35/t1 -/
 def rauschMildernd (r : Rausch) : Wertung := Wertung.und r.herabgesetzt (Wertung.nicht r.mussteMitTatRechnen)
 

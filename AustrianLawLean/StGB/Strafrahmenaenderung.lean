@@ -81,7 +81,12 @@ nicht; Standard ist `Lesart41.wortlaut`. Die Fassung des § 41 Abs 3 zur Zeit be
 **Annahmen:**
 * Ob Taten auf der gleichen schädlichen Neigung beruhen und ob sie sich gegen die Rechtsgüter des Abs 1a richten, ist eine
   Eingabe; getilgte Verurteilungen werden nicht eingegeben (RS0106650).
-* Zeiten in ganzen Monaten.
+* Zeiten in ganzen Monaten. Die Frist nach § 39 Abs 2 (`Vorverurteilung.fristMonate`) ist in angefangenen Monaten einzugeben
+  (aufgerundet): fünf Jahre und ein Tag sind 61 Monate und damit *mehr als fünf Jahre*; wer abrundet, erhält an der Grenze ein
+  falsches „beachtlich“.
+* § 41a Abs 1 Schlussteil Satz 2 (*§ 41 Abs. 3 gilt entsprechend*): Die Wertung nach § 41a ersetzt das Überwiegen der
+  Milderungsgründe; ob die Prognose künftigen Wohlverhaltens bei § 41a verlangt wird, ist offen und eine Eingabe von
+  `abs3Bei41a` (nicht abgefragt: Rechtsprechung zu dieser Frage).
 
 ## Nicht modelliert
 
@@ -109,6 +114,8 @@ structure ErweiterterRahmen where
   vonMonaten : Nat
   freiheitsstrafeBis : Option ObergrenzeHalb
   geldstrafeBisHalbeTagessaetze : Option Nat
+  /-- Kumulative Geldstrafe (`Strafrahmen.geldstrafeNebenTagessaetze`) in halben Tagessätzen. -/
+  geldstrafeNebenHalbeTagessaetze : Option Nat
   deriving DecidableEq, Repr
 
 /-- Der Rahmen ohne Erhöhung, umgerechnet. -/
@@ -117,17 +124,19 @@ def ohneErhoehung (r : Strafrahmen) : ErweiterterRahmen :=
     freiheitsstrafeBis := r.freiheitsstrafeBis.map (fun o => match o with
       | .monate b => .halbmonate (2 * b)
       | .lebenslang => .lebenslang),
-    geldstrafeBisHalbeTagessaetze := r.geldstrafeBisTagessaetze.map (fun t => 2 * t) }
+    geldstrafeBisHalbeTagessaetze := r.geldstrafeBisTagessaetze.map (fun t => 2 * t),
+    geldstrafeNebenHalbeTagessaetze := r.geldstrafeNebenTagessaetze.map (fun t => 2 * t) }
 
 /-- § 39 Abs 1 Satz 2 und Abs 1a: Höchstmaß um die Hälfte erhöht, zeitliche Freiheitsstrafe höchstens 20 Jahre (480 halbe
-    Monate).
+    Monate). Annahme: *Freiheitsstrafe oder Geldstrafe* erfasst auch eine neben der Freiheitsstrafe angedrohte Geldstrafe.
     @key p39/abs1/satz2 -/
 def erhoeht (r : Strafrahmen) : ErweiterterRahmen :=
   { vonMonaten := r.vonMonaten,
     freiheitsstrafeBis := r.freiheitsstrafeBis.map (fun o => match o with
       | .monate b => .halbmonate (min (3 * b) 480)
       | .lebenslang => .lebenslang),
-    geldstrafeBisHalbeTagessaetze := r.geldstrafeBisTagessaetze.map (fun t => 3 * t) }
+    geldstrafeBisHalbeTagessaetze := r.geldstrafeBisTagessaetze.map (fun t => 3 * t),
+    geldstrafeNebenHalbeTagessaetze := r.geldstrafeNebenTagessaetze.map (fun t => 3 * t) }
 
 /-- § 30: Bei `gruende` Erhöhungsgründen (§§ 39, 313) wird höchstens einmal erhöht.
     @key p30/t1 -/
@@ -136,9 +145,9 @@ def mitErhoehungsgruenden (r : Strafrahmen) (gruende : Nat) : ErweiterterRahmen 
 
 /-- **Beispiele (§ 30):** Ohne Grund bleibt der Rahmen (umgerechnet), mit einem Grund wird erhöht. -/
 theorem erhoehungsgruende_beispiele :
-    mitErhoehungsgruenden (Strafrahmen.bisOderGeld 12 360) 0 = ⟨0, some (.halbmonate 24), some 720⟩ ∧
-    mitErhoehungsgruenden (Strafrahmen.bisOderGeld 12 360) 1 = ⟨0, some (.halbmonate 36), some 1080⟩ ∧
-    ohneErhoehung Strafrahmen.zehnBisZwanzigOderLebenslang = ⟨120, some .lebenslang, none⟩ := by
+    mitErhoehungsgruenden (Strafrahmen.bisOderGeld 12 360) 0 = ⟨0, some (.halbmonate 24), some 720, none⟩ ∧
+    mitErhoehungsgruenden (Strafrahmen.bisOderGeld 12 360) 1 = ⟨0, some (.halbmonate 36), some 1080, none⟩ ∧
+    ohneErhoehung Strafrahmen.zehnBisZwanzigOderLebenslang = ⟨120, some .lebenslang, none, none⟩ := by
   decide
 
 /-- **Satz (§ 30):** Zwei Gründe wirken wie einer. -/
@@ -148,12 +157,14 @@ theorem nur_einmal (r : Strafrahmen) (n : Nat) : mitErhoehungsgruenden r (n + 1)
 /-- **Beispiele (§ 39 Abs 1):** 36 Monate werden 108 halbe Monate (4½ Jahre), 180 Monate werden 480 halbe Monate (Deckel 20
     Jahre), 360 Tagessätze werden 1080 halbe (540), lebenslang bleibt. -/
 theorem erhoehung_beispiele :
-    erhoeht (Strafrahmen.bis 36) = ⟨0, some (.halbmonate 108), none⟩ ∧
-    erhoeht (Strafrahmen.vonBis 12 180) = ⟨12, some (.halbmonate 480), none⟩ ∧
-    erhoeht (Strafrahmen.vonBis 12 160) = ⟨12, some (.halbmonate 480), none⟩ ∧
-    erhoeht (Strafrahmen.vonBis 12 159) = ⟨12, some (.halbmonate 477), none⟩ ∧
-    erhoeht (Strafrahmen.bisOderGeld 12 360) = ⟨0, some (.halbmonate 36), some 1080⟩ ∧
-    erhoeht Strafrahmen.zehnBisZwanzigOderLebenslang = ⟨120, some .lebenslang, none⟩ := by
+    erhoeht (Strafrahmen.bis 36) = ⟨0, some (.halbmonate 108), none, none⟩ ∧
+    erhoeht (Strafrahmen.vonBis 12 180) = ⟨12, some (.halbmonate 480), none, none⟩ ∧
+    erhoeht (Strafrahmen.vonBis 12 160) = ⟨12, some (.halbmonate 480), none, none⟩ ∧
+    erhoeht (Strafrahmen.vonBis 12 159) = ⟨12, some (.halbmonate 477), none, none⟩ ∧
+    erhoeht (Strafrahmen.bisOderGeld 12 360) = ⟨0, some (.halbmonate 36), some 1080, none⟩ ∧
+    erhoeht (Strafrahmen.bisUndGeld 12 360) = ⟨0, some (.halbmonate 36), none, some 1080⟩ ∧
+    ohneErhoehung (Strafrahmen.bisUndGeld 12 360) = ⟨0, some (.halbmonate 24), none, some 720⟩ ∧
+    erhoeht Strafrahmen.zehnBisZwanzigOderLebenslang = ⟨120, some .lebenslang, none, none⟩ := by
   decide
 
 /-! ## Voraussetzungen des Rückfalls (§ 39) -/
@@ -175,7 +186,7 @@ structure Vorverurteilung where
   teilweiseVerbuesst : Bool
   /-- War die Tat mit zehn oder mehr Jahren Freiheitsstrafe bedroht? -/
   zehnJahreDrohung : Bool
-  /-- Frist nach Abs 2 (`fristMonate39`). -/
+  /-- Frist nach Abs 2 (`fristMonate39`), in angefangenen Monaten (aufgerundet). -/
   fristMonate : Nat
   deriving DecidableEq, Repr
 
@@ -251,8 +262,8 @@ theorem abs1a_grenzen :
     rueckfallW { l with alterBeiTat := 18 } = .nein ∧
     rueckfallW { l with vorverurteilungen := [a, { a with fristMonate := 61 }] } = .nein ∧
     rueckfallW { l with vorverurteilungen := [a, { a with rechtsgutAbs1a := false }] } = .nein ∧
-    rahmenBeiRueckfall (Strafrahmen.bis 36) l = some ⟨0, some (.halbmonate 108), none⟩ ∧
-    rahmenBeiRueckfall (Strafrahmen.bis 36) { l with alterBeiTat := 18 } = some ⟨0, some (.halbmonate 72), none⟩ ∧
+    rahmenBeiRueckfall (Strafrahmen.bis 36) l = some ⟨0, some (.halbmonate 108), none, none⟩ ∧
+    rahmenBeiRueckfall (Strafrahmen.bis 36) { l with alterBeiTat := 18 } = some ⟨0, some (.halbmonate 72), none, none⟩ ∧
     rahmenBeiRueckfall (Strafrahmen.bis 36) { l with neueTatRechtsgutAbs1a := .offen } = none := by
   decide
 
@@ -377,11 +388,13 @@ def zusammenarbeitW (l : Lage41a) : Wertung :=
     (Wertung.und (Wertung.oder l.z1Gefahr (Wertung.oder l.z2Aufklaerung l.z3Ausforschung))
       (Wertung.und l.verhaeltnismaessig (if l.oesterreichischesStrafrecht then .ja else l.rechtshilfeZulaessig)))
 
-/-- § 41a Abs 1 Schlussteil Satz 2: § 41 Abs 3 gilt entsprechend; die Wertung nach § 41a tritt an die Stelle von Überwiegen und
-    Aussicht.
+/-- § 41a Abs 1 Schlussteil Satz 2: § 41 Abs 3 gilt entsprechend. Annahme: Die Wertung nach § 41a tritt an die Stelle des
+    beträchtlichen Überwiegens der Milderungsgründe. Ob die begründete Aussicht, dass der Täter keine weiteren strafbaren
+    Handlungen begehen werde, auch hier verlangt wird, sagt der Wortlaut nicht; sie ist deshalb eine eigene Eingabe `aussicht`
+    (`.offen`, wenn nicht festgestellt). Wer sie mit `.ja` belegt, folgt der Lesart, dass die Prognose bei § 41a entfällt.
     @key p41a/abs1/s1/satz2 -/
-def abs3Bei41a (l : Lesart41) (z : Lage41a) (unterschritten : Wertung) : Wertung :=
-  abs3Anwendbar l (zusammenarbeitW z) .ja unterschritten
+def abs3Bei41a (l : Lesart41) (z : Lage41a) (aussicht unterschritten : Wertung) : Wertung :=
+  abs3Anwendbar l (zusammenarbeitW z) aussicht unterschritten
 
 /-- Musterlage zu § 41a. -/
 def muster41a : Lage41a :=
@@ -396,7 +409,9 @@ theorem zusammenarbeit_faelle :
     zusammenarbeitW { muster41a with bezugAbs1 := .nein, bezugVerbotsgesetz := .ja } = .ja ∧
     zusammenarbeitW { muster41a with oesterreichischesStrafrecht := false } = .offen ∧
     zusammenarbeitW { muster41a with oesterreichischesStrafrecht := false, rechtshilfeZulaessig := .ja } = .ja ∧
-    abs3Bei41a .wortlaut muster41a .nein = .ja := by
+    abs3Bei41a .wortlaut muster41a .ja .nein = .ja ∧ abs3Bei41a .wortlaut muster41a .offen .nein = .offen ∧
+    abs3Bei41a .wortlaut muster41a .nein .nein = .nein ∧
+    abs3Bei41a .wortlaut { muster41a with offenbart := .nein } .ja .nein = .nein := by
   decide
 
 end AustrianLawLean.StGB.Strafrahmenaenderung

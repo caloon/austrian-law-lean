@@ -68,7 +68,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Zurechnungsunfähigkeit braucht beides (`ohne_zustand_nie_zurechnungsunfaehig`, `zustand_allein_genuegt_nicht`):** einen der
   vier Zustände des § 11 **und** die Unfähigkeit zur Einsicht oder zum Handeln danach.
 * **Vorwerfbarer Rechtsirrtum lässt die Strafdrohung (`rechtsirrtum_vorwerfbar_strafdrohung_bleibt`):** Nach § 9 Abs 3 bleibt es
-  bei der Strafdrohung der Schuldform; nur der nicht vorwerfbare Irrtum schließt die Schuld aus (`schuldhaftW`).
+  bei der Strafdrohung der Schuldform; nur der nicht vorwerfbare Irrtum schließt die Schuld aus (`schuldhaftW`,
+  `strafdrohungNachRechtsirrtum`). Wo sich die Frage nicht stellt, setzt der Aufrufer `Rechtsirrtum.keiner`.
 * **Unterlassung ist kein Auffangtatbestand (`kein_erfolgsdelikt_kein_paragraph2`):** Droht das Gesetz nicht die Herbeiführung
   eines Erfolges mit Strafe, greift § 2 nicht; das Ergebnis heißt „§ 2 nicht anwendbar“, nicht „straflos“.
 
@@ -213,21 +214,51 @@ def Rechtsirrtum.vorwerfbarW (r : Rechtsirrtum) : Wertung := Wertung.oder r.leic
     @key p9/abs1 -/
 def Rechtsirrtum.schuldhaftW (r : Rechtsirrtum) : Wertung := Wertung.oder r.unrechtErkannt r.vorwerfbarW
 
-/-- § 9 Abs 3 StGB: Ist der Irrtum vorzuwerfen, gilt die Strafdrohung der Schuldform: bei Vorsatz die für die vorsätzliche Tat,
-    bei Fahrlässigkeit die für die fahrlässige (`none`, wenn das Gesetz die fahrlässige Begehung nicht mit Strafe bedroht).
-    @key p9/abs3 -/
-def strafdrohungBeiVorwerfbaremIrrtum (s : Schuldform) (vorsatzRahmen : Strafrahmen) (fahrlaessigRahmen : Option Strafrahmen) :
-    Option Strafrahmen :=
-  match s with
-  | .vorsatz => some vorsatzRahmen
-  | .fahrlaessigkeit => fahrlaessigRahmen
+/-- Kein Rechtsirrtum: Der Täter hat das Unrecht erkannt (für Aufrufer, bei denen sich die Frage nicht stellt). -/
+def Rechtsirrtum.keiner : Rechtsirrtum := { unrechtErkannt := .ja }
 
-/-- **Befund (§ 9 Abs 3):** Der vorwerfbare Rechtsirrtum ändert die Strafdrohung nicht: Bei Vorsatz bleibt es beim Rahmen der
-    vorsätzlichen Tat, bei Fahrlässigkeit beim Rahmen der fahrlässigen; insbesondere wird eine vorsätzliche Tat nicht zur
-    fahrlässigen. -/
-theorem rechtsirrtum_vorwerfbar_strafdrohung_bleibt (v : Strafrahmen) (f : Option Strafrahmen) :
-    strafdrohungBeiVorwerfbaremIrrtum .vorsatz v f = some v ∧ strafdrohungBeiVorwerfbaremIrrtum .fahrlaessigkeit v f = f :=
-  ⟨rfl, rfl⟩
+/-- Folge eines (möglichen) Rechtsirrtums für die Strafdrohung. -/
+inductive Folge9 where
+  /-- § 9 Abs 1: nicht schuldhaft, der Irrtum ist nicht vorzuwerfen. -/
+  | nichtSchuldhaft
+  /-- Die Strafdrohung der Schuldform (§ 9 Abs 3, oder kein Irrtum). -/
+  | rahmen (r : Strafrahmen)
+  /-- Fahrlässiges Handeln, das Gesetz bedroht die fahrlässige Begehung aber nicht mit Strafe. -/
+  | keineFahrlaessigkeitsdrohung
+  /-- Ob der Irrtum vorzuwerfen ist, steht nicht fest. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 1 und 3 StGB: Ist der Irrtum vorzuwerfen (oder das Unrecht erkannt), gilt die Strafdrohung der Schuldform: bei Vorsatz
+    die für die vorsätzliche Tat, bei Fahrlässigkeit die für die fahrlässige (`fahrlaessigRahmen = none`: keine solche Drohung);
+    ist er nicht vorzuwerfen, handelt der Täter nicht schuldhaft; sonst offen.
+    @key p9/abs3 -/
+def strafdrohungNachRechtsirrtum (r : Rechtsirrtum) (s : Schuldform) (vorsatzRahmen : Strafrahmen)
+    (fahrlaessigRahmen : Option Strafrahmen) : Folge9 :=
+  match r.schuldhaftW with
+  | .nein => .nichtSchuldhaft
+  | .offen => .offen
+  | .ja =>
+    match s, fahrlaessigRahmen with
+    | .vorsatz, _ => .rahmen vorsatzRahmen
+    | .fahrlaessigkeit, some f => .rahmen f
+    | .fahrlaessigkeit, none => .keineFahrlaessigkeitsdrohung
+
+/-- **Befund (§ 9 Abs 3):** Der vorwerfbare Rechtsirrtum lässt die Strafdrohung der Schuldform: Bei Vorsatz bleibt es beim Rahmen
+    der vorsätzlichen Tat (die Tat wird nicht zur fahrlässigen), bei Fahrlässigkeit beim Rahmen der fahrlässigen; der nicht
+    vorwerfbare schließt die Schuld aus; ist die Vorwerfbarkeit offen, bleibt die Folge offen. -/
+theorem rechtsirrtum_vorwerfbar_strafdrohung_bleibt (v f : Strafrahmen) :
+    let vorwerfbar : Rechtsirrtum := { unrechtErkannt := .nein, leichtErkennbar := .ja }
+    let nichtVorwerfbar : Rechtsirrtum :=
+      { unrechtErkannt := .nein, leichtErkennbar := .nein, erkundigungspflichtVerletzt := .nein }
+    strafdrohungNachRechtsirrtum vorwerfbar .vorsatz v (some f) = .rahmen v ∧
+    strafdrohungNachRechtsirrtum vorwerfbar .fahrlaessigkeit v (some f) = .rahmen f ∧
+    strafdrohungNachRechtsirrtum vorwerfbar .fahrlaessigkeit v none = .keineFahrlaessigkeitsdrohung ∧
+    strafdrohungNachRechtsirrtum nichtVorwerfbar .vorsatz v (some f) = .nichtSchuldhaft ∧
+    strafdrohungNachRechtsirrtum { unrechtErkannt := .nein } .vorsatz v (some f) = .offen ∧
+    strafdrohungNachRechtsirrtum Rechtsirrtum.keiner .vorsatz v (some f) = .rahmen v := by
+  simp [strafdrohungNachRechtsirrtum, Rechtsirrtum.schuldhaftW, Rechtsirrtum.vorwerfbarW, Rechtsirrtum.keiner,
+    Wertung.oder]
 
 /-- **Satz:** Wer das Unrecht nicht erkennt und dem der Irrtum fest nicht vorzuwerfen ist, handelt nicht schuldhaft; ist einer der
     beiden Fälle des Abs 2 gegeben, handelt er schuldhaft, auch wenn er das Unrecht nicht erkennt. -/

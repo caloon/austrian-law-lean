@@ -78,7 +78,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Befriedigte Ansprüche mindern den Verfall (`ansprueche_mindern`):** „soweit“ heißt Abzug, nicht Ausschluss (§ 20a Abs 2 Z 2).
 
 **Annahmen:**
-* Werte in Cent; „soweit“ ist ein Abzug mit Untergrenze null.
+* Werte in Cent; „soweit“ ist bei § 20a Abs 2 Z 2 und Z 3 ein Abzug mit Untergrenze null. Bei § 20a Abs 1, Abs 2 Z 1 und
+  Abs 3 und bei § 20c Abs 1 setzt das Modell „soweit“ ganz oder gar nicht um (der Aufrufer gibt nur den betroffenen Teil ein);
+  der erweiterte Verfall (`erweiterterVerfallW`) rechnet keinen Umfang, `verfallUmfang` gilt dort nur nach dem Verweis.
 * Unbestimmte Begriffe (außer Verhältnis, Deliktstauglichkeit, Gewähr, naheliegende rechtswidrige Herkunft) sind Wertungen.
 
 ## Nicht modelliert
@@ -297,7 +299,7 @@ structure ErweiterterVerfall where
       Terrorismusfinanzierung. -/
   organisationsvermoegen : Bool
   /-- § 20c Abs 1: Bestehen Rechtsansprüche Unbeteiligter? -/
-  ansprueheUnbeteiligter : Bool
+  anspruecheUnbeteiligter : Bool
   /-- Abs 2: rechtswidrige Tat nach §§ 278 oder 278c (oder ein solches Verbrechen) begangen. -/
   vereinigungstat : Bool
   /-- Abs 2: Vermögenswerte in zeitlichem Zusammenhang mit dieser Tat erlangt. -/
@@ -316,7 +318,7 @@ structure ErweiterterVerfall where
 
 /-- § 20b Abs 1 mit § 20c Abs 1: Organisationsvermögen ist zu verfallen, soweit keine Rechtsansprüche Unbeteiligter bestehen.
     @key p20b/abs1, p20c/abs1 -/
-def ErweiterterVerfall.abs1 (e : ErweiterterVerfall) : Bool := e.organisationsvermoegen && !e.ansprueheUnbeteiligter
+def ErweiterterVerfall.abs1 (e : ErweiterterVerfall) : Bool := e.organisationsvermoegen && !e.anspruecheUnbeteiligter
 
 /-- § 20b Abs 2: zeitlicher Zusammenhang mit einer Vereinigungstat, naheliegende rechtswidrige Herkunft, keine glaubhafte
     rechtmäßige Herkunft.
@@ -340,11 +342,11 @@ def erweiterterVerfallW (e : ErweiterterVerfall) : Wertung :=
     nur, wenn die rechtmäßige Herkunft nicht glaubhaft ist; nach Abs 2a nur bei Nichtverfolgbarkeit. -/
 theorem beispiele_erweitert :
     let leer : ErweiterterVerfall :=
-      { organisationsvermoegen := false, ansprueheUnbeteiligter := false, vereinigungstat := false,
+      { organisationsvermoegen := false, anspruecheUnbeteiligter := false, vereinigungstat := false,
         zeitlicherZusammenhang := false, herkunftRechtswidrigNaheliegend := .nein, rechtmaessigGlaubhaft := .nein,
         katalogtat := false, stammtAusTat := .nein, nichtVerfolgbar := false }
     erweiterterVerfallW { leer with organisationsvermoegen := true } = .ja ∧
-    erweiterterVerfallW { leer with organisationsvermoegen := true, ansprueheUnbeteiligter := true } = .nein ∧
+    erweiterterVerfallW { leer with organisationsvermoegen := true, anspruecheUnbeteiligter := true } = .nein ∧
     erweiterterVerfallW { leer with vereinigungstat := true, zeitlicherZusammenhang := true,
                                     herkunftRechtswidrigNaheliegend := .ja, rechtmaessigGlaubhaft := .ja } = .nein ∧
     erweiterterVerfallW { leer with vereinigungstat := true, zeitlicherZusammenhang := true,

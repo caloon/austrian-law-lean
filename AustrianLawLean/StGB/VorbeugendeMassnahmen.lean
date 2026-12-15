@@ -56,7 +56,7 @@ zehn gelesen. Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 * § 25, OGH **RS0090174** (`ECLI:AT:OGH0002:1977:RS0090174`, 13Os121/77, zuletzt 1977-11-22): »denn eine Verlängerung der Anhaltungshöchstdauer tritt dadurch nicht ein.« (`hoechstdauerMonate`)
 * § 23, OGH **RS0090406** (`ECLI:AT:OGH0002:1986:RS0090406`, 12Os115/86, zuletzt 2017-12-06): »In allen Fällen, in welchen die gesetzlich normierten Einweisungsvoraussetzungen erfüllt sind und ein Absehen von der Einweisung im Gesetz nicht vorgesehen ist, muß die in concreto in Betracht kommenden Maßnahme angeordnet werden« (alle Anordnungen zwingend)
 * § 45, OGH **RS0125410** (`ECLI:AT:OGH0002:2009:RS0125410`, 15Os144/09d, zuletzt 2023-10-03): »Gemäß § 45 Abs 2 erster Halbsatz StGB darf die Unterbringung in einer Anstalt für entwöhnungsbedürftige Rechtsbrecher nur zugleich mit der Strafe bedingt nachgesehen werden.« (`bedingtNachsehbar`)
-* §§ 22, 45, OGH **RS0112223** (`ECLI:AT:OGH0002:1999:RS0112223`, 13Os179/98, zuletzt 2023-10-03): »Die bedingte Nachsicht gemäß § 45 Abs 1 StGB der Maßnahme nach § 22 Abs 1 StGB ist nur bei gänzlicher bedingter Nachsicht der Strafe möglich.« (Frage zum Wortlaut unten)
+* §§ 22, 45, OGH **RS0112223** (`ECLI:AT:OGH0002:1999:RS0112223`, 13Os179/98, zuletzt 2023-10-03): »Die bedingte Nachsicht gemäß § 45 Abs 1 StGB der Maßnahme nach § 22 Abs 1 StGB ist nur bei gänzlicher bedingter Nachsicht der Strafe möglich.« (`Lesart45.ganzeStrafe`, Spannung unten)
 * § 45, OGH **RS0119998** (`ECLI:AT:OGH0002:2005:RS0119998`, 12Os36/05v, zuletzt 2020-02-26): »Die bedingte Nachsicht der Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 2 StGB kommt nur zugleich mit gänzlich bedingter Strafnachsicht in Betracht.« (Spannung unten)
 * § 45, OGH **RS0132908** (`ECLI:AT:OGH0002:2019:RS0132908`, 13Os81/19i, zuletzt 2019-12-11): »Ohne die von § 21 StGB verlangte Gefährlichkeit darf die Unterbringung überhaupt nicht, also auch nicht bedingt nachgesehen (§ 45 Abs 1 StGB), angeordnet werden.« (Spannung unten)
 * § 45, OGH **RS0119302** (`ECLI:AT:OGH0002:2004:RS0119302`, 13Os78/04, zuletzt 2020-05-28): »Bleiben Zweifel an der von § 21 StGB verlangten hohen Wahrscheinlichkeit, liegt diese nicht vor und die Unterbringungsanordnung ist nicht gerechtfertigt« (`Lage21.gefaehrlich`; Spannung unten)
@@ -83,9 +83,20 @@ in einer Anstalt für entwöhnungsbedürftige Rechtsbrecher.
 forensisch-therapeutische Zentrum gilt `nein` (`nur_entwoehnung_nachsehbar`). Ob eine Ersatzregelung außerhalb des StGB besteht,
 wurde nicht abgefragt.
 
+### Bedingte Nachsicht der Entwöhnungsunterbringung: nur zugleich mit der Strafe oder nur bei ganz bedingter Strafe?
+**Art:** Einschränkung
+
+**Wortlaut:** § 45 Abs 2 Satz 1 StGB verlangt, dass die Unterbringung *nur zugleich mit der Strafe* bedingt nachgesehen wird
+und die bloße Androhung mit Maßnahmen nach §§ 50 bis 52 genügen werde (`NOR40250132`); dass die Strafe *ganz* bedingt
+nachgesehen sein muss, steht dort nicht.
+
+**Rechtsprechung:** RS0125410 (zu § 45 Abs 2, zuletzt 2023-10-03) wiederholt nur den Wortlaut: »darf die Unterbringung in einer Anstalt für entwöhnungsbedürftige Rechtsbrecher nur zugleich mit der Strafe bedingt nachgesehen werden.« RS0112223 (zu § 45 Abs 1 alter Fassung und § 22 Abs 1, zuletzt 2023-10-03) verlangt mehr: »ist nur bei gänzlicher bedingter Nachsicht der Strafe möglich.« Beide nennen zuletzt dieselbe Entscheidung 11Os109/23y; ob RS0112223 damit für Abs 2 geltender Fassung fortgilt, ist aus den Rechtssätzen allein nicht zu erkennen (Entscheidungstext nicht abgefragt).
+
+**Modell:** Zwei Lesarten (`Lesart45`): `wortlaut` (Standard, `lesart45Standard`; nur die Androhung muss genügen) und
+`ganzeStrafe` (zusätzlich ganz bedingt nachgesehene Strafe). `lesarten45_weichen_ab` zeigt das Auseinanderfallen: Bei nicht
+(ganz) bedingter Strafe und genügender Androhung gibt die erste `ja`, die zweite `nein`.
+
 **Fragen zum Wortlaut:**
-* § 45 Abs 2: Heißt „zugleich mit der Strafe“, dass die ganze Strafe bedingt nachgesehen sein muss? RS0112223 verlangt das zu
-  Abs 1 alter Fassung; das Modell nimmt die gänzliche Nachsicht als erste Eingabe von `bedingtNachsehbar`.
 * § 23 Abs 1: Kommt es für das Alter von 24 Jahren auf die Tat oder auf die Verurteilung an? Der Wortlaut knüpft an die
   Verurteilung an („Wird jemand nach Vollendung …“); das Modell nimmt das Alter als Eingabe.
 
@@ -103,7 +114,9 @@ wurde nicht abgefragt.
   forensisch-therapeutische Zentrum ohne Höchstdauer.
 
 **Annahmen:**
-* Zeiten werden in ganzen Monaten gezählt; die tagesgenaue Berechnung ist nicht modelliert.
+* Zeiten werden in ganzen Monaten gezählt; die tagesgenaue Berechnung ist nicht modelliert. Fristen, die *mehr als* eine Dauer
+  verlangen (§ 23 Abs 4), sind in angefangenen Monaten einzugeben (aufgerundet); die Anhaltezeit nach § 47 Abs 1 Satz 2 in
+  vollendeten Monaten (abgerundet), damit sie erst mit dem vollen 24. bzw. 120. Monat abläuft.
 * Ob eine Vorstrafe zur Art des § 23 Abs 1 Z 1 oder Abs 1a Z 2 gehört, ob ausländische Verurteilungen nach Abs 5 zählen, ob die
   Taten schwere Folgen befürchten lassen und ob die Störung maßgeblich war, sind Eingaben.
 * `Lage21.sonstStrafbar` fasst zusammen, dass die Tat ohne Rücksicht auf die Zurechnungsfähigkeit strafbar wäre (kein
@@ -365,7 +378,7 @@ structure Vorstrafe where
   haftNachNeunzehnMonate : Nat
   /-- Angerechnete Anhaltung nach § 21 Abs 2 oder in einer Entwöhnungsanstalt (Abs 3), in Monaten. -/
   anhaltungAngerechnetMonate : Nat
-  /-- Frist nach Abs 4 (siehe `fristMonate`). -/
+  /-- Frist nach Abs 4 (siehe `fristMonate`), in angefangenen Monaten (aufgerundet; fünf Jahre und ein Tag sind 61). -/
   fristMonate : Nat
   inlaendisch : Bool
   /-- Abs 5: Ist die ausländische Verurteilung zu berücksichtigen (§ 73 und Vergleich mit einem inländischen Urteil)? -/
@@ -546,15 +559,24 @@ theorem reihenfolge :
   decide
 
 /-- § 24 Abs 1 Satz 2 und 3: Die Zeit der Anhaltung wird auf die Strafe angerechnet, auch wenn die Strafe nicht zugleich mit der
-    Unterbringung verhängt wurde. Der Parameter `_zugleich` ist deshalb wirkungslos (`anrechnung_auch_spaeter`).
+    Unterbringung verhängt wurde. Der Parameter `_zugleich` ist deshalb wirkungslos (`anrechnung_auch_spaeter`). Abs 1 gilt nur
+    für das forensisch-therapeutische Zentrum und die Entwöhnungsanstalt; die Unterbringung als Rückfallstäter folgt der Strafe
+    (Abs 2), eine Anrechnung nach Abs 1 gibt es dort nicht (`rueckfall_ohne_anrechnung`).
     @key p24/abs1/satz2-3 -/
-def restStrafeMonate (strafeMonate anhaltungMonate : Nat) (_zugleich : Bool) : Nat := strafeMonate - anhaltungMonate
+def restStrafeMonate (m : Massnahme) (strafeMonate anhaltungMonate : Nat) (_zugleich : Bool) : Nat :=
+  if vorDerStrafe m then strafeMonate - anhaltungMonate else strafeMonate
 
 /-- **Satz (§ 24 Abs 1 Satz 3):** Ob die Strafe zugleich verhängt wurde, ist für die Anrechnung gleich. -/
-theorem anrechnung_auch_spaeter (s a : Nat) : restStrafeMonate s a true = restStrafeMonate s a false := rfl
+theorem anrechnung_auch_spaeter (m : Massnahme) (s a : Nat) : restStrafeMonate m s a true = restStrafeMonate m s a false :=
+  rfl
+
+/-- **Satz (§ 24 Abs 2):** Bei der Unterbringung als Rückfallstäter wird nach Abs 1 nichts angerechnet. -/
+theorem rueckfall_ohne_anrechnung (s a : Nat) (z : Bool) : restStrafeMonate .rueckfall s a z = s := rfl
 
 /-- **Beispiel (§ 24 Abs 1 Satz 2):** 18 Monate Anhaltung auf 30 Monate Strafe lassen 12 Monate. -/
-theorem beispiel_anrechnung : restStrafeMonate 30 18 true = 12 := by decide
+theorem beispiel_anrechnung :
+    restStrafeMonate .entwoehnung 30 18 true = 12 ∧ restStrafeMonate .forensisch 30 18 false = 12 ∧
+    restStrafeMonate .rueckfall 30 18 true = 30 := by decide
 
 /-- Was nach Aufhebung der Unterbringung oder nach der Entlassung geschieht. -/
 inductive NachAufhebung where
@@ -623,6 +645,22 @@ theorem hoechstdauer_grenzen :
 /-- **Befund (RS0090557):** Das forensisch-therapeutische Zentrum hat keine Höchstdauer. -/
 theorem forensisch_ohne_hoechstdauer (n : Nat) : innerhalbHoechstdauer .forensisch n = true := rfl
 
+/-- § 47 Abs 1 Satz 2 mit § 25 Abs 1 Satz 3: Ist die Anhaltezeit nach `monate` Monaten Anhaltung abgelaufen? Das ist eine andere
+    Frage als `innerhalbHoechstdauer`: Nach genau 24 (Entwöhnung) bzw. 120 Monaten (Rückfallstäter) ist die Anhaltung noch
+    innerhalb der Höchstdauer gewesen, die Anhaltezeit aber abgelaufen. Ohne Höchstdauer läuft sie nie ab.
+    @key p25/abs1/satz3 -/
+def anhaltezeitAbgelaufen (m : Massnahme) (monate : Nat) : Bool :=
+  match hoechstdauerMonate m with
+  | none => false
+  | some h => decide (h ≤ monate)
+
+/-- **Satz (§ 47 Abs 1 Satz 2):** Grenzen des Ablaufs, beidseitig. -/
+theorem abgelaufen_grenzen :
+    anhaltezeitAbgelaufen .entwoehnung 23 = false ∧ anhaltezeitAbgelaufen .entwoehnung 24 = true ∧
+    anhaltezeitAbgelaufen .rueckfall 119 = false ∧ anhaltezeitAbgelaufen .rueckfall 120 = true ∧
+    anhaltezeitAbgelaufen .forensisch 1000 = false := by
+  decide
+
 /-- § 25 Abs 3 und 4: Höchstabstand der Prüfungen von Amts wegen in Monaten: alljährlich, bei der Entwöhnung alle sechs Monate.
     @key p25/abs3, p25/abs4 -/
 def pruefungsabstandMonate : Massnahme → Nat
@@ -643,21 +681,54 @@ theorem beispiel_pruefung :
 
 /-! ## Bedingte Nachsicht (§ 45) -/
 
+/-- Lesarten zu § 45 Abs 2 Satz 1 (Spannung oben). -/
+inductive Lesart45 where
+  /-- Wortlaut und RS0125410: Die Nachsicht ergeht zugleich mit der Strafe; es genügt, dass die bloße Androhung genügen werde. -/
+  | wortlaut
+  /-- RS0112223 (zu Abs 1 alter Fassung): zusätzlich muss die Strafe ganz bedingt nachgesehen sein. -/
+  | ganzeStrafe
+  deriving DecidableEq, Repr
+
+/-- Standard: der Wortlaut. -/
+def lesart45Standard : Lesart45 := .wortlaut
+
 /-- § 45 Abs 2 Satz 1 und Abs 4: Nur die Unterbringung in einer Anstalt für entwöhnungsbedürftige Rechtsbrecher kann bedingt
-    nachgesehen werden, und nur zugleich mit der Strafe (RS0125410) und wenn die bloße Androhung mit Maßnahmen nach §§ 50 bis 52
-    genügt; andere Maßnahmen nie (RS0089021).
+    nachgesehen werden, nur zugleich mit der Strafe (das Modell betrifft die Entscheidung im Urteil) und nur wenn die bloße
+    Androhung mit Maßnahmen nach §§ 50 bis 52 genügt (RS0125410); andere Maßnahmen nie (RS0089021). `strafeGanzBedingt` zählt nur
+    in der Lesart `ganzeStrafe` (RS0112223).
     @key p45/abs2/satz1, p45/abs4 -/
-def bedingtNachsehbar (m : Massnahme) (strafeGanzBedingt androhungGenuegt : Wertung) : Wertung :=
+def bedingtNachsehbar (l : Lesart45) (m : Massnahme) (strafeGanzBedingt androhungGenuegt : Wertung) : Wertung :=
   match m with
-  | .entwoehnung => Wertung.und strafeGanzBedingt androhungGenuegt
+  | .entwoehnung =>
+    match l with
+    | .wortlaut => androhungGenuegt
+    | .ganzeStrafe => Wertung.und strafeGanzBedingt androhungGenuegt
   | .forensisch => .nein
   | .rueckfall => .nein
 
-/-- **Satz (§ 45 Abs 4):** Nur die Entwöhnung ist bedingt nachsehbar. -/
-theorem nur_entwoehnung_nachsehbar (a b : Wertung) :
-    bedingtNachsehbar .forensisch a b = .nein ∧ bedingtNachsehbar .rueckfall a b = .nein ∧
-    bedingtNachsehbar .entwoehnung .ja .ja = .ja ∧ bedingtNachsehbar .entwoehnung .nein .ja = .nein := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+/-- **Satz (§ 45 Abs 4):** Nur die Entwöhnung ist bedingt nachsehbar, in jeder Lesart. -/
+theorem nur_entwoehnung_nachsehbar (l : Lesart45) (a b : Wertung) :
+    bedingtNachsehbar l .forensisch a b = .nein ∧ bedingtNachsehbar l .rueckfall a b = .nein := ⟨rfl, rfl⟩
+
+/-- **Spannung (§ 45 Abs 2 Satz 1):** Die Lesarten fallen auseinander, wenn die Strafe nicht ganz bedingt nachgesehen ist und
+    die Androhung genügen würde; sonst stimmen sie überein. -/
+theorem lesarten45_weichen_ab :
+    bedingtNachsehbar .wortlaut .entwoehnung .nein .ja = .ja ∧
+    bedingtNachsehbar .ganzeStrafe .entwoehnung .nein .ja = .nein ∧
+    bedingtNachsehbar .wortlaut .entwoehnung .ja .ja = .ja ∧
+    bedingtNachsehbar .ganzeStrafe .entwoehnung .ja .ja = .ja ∧
+    bedingtNachsehbar .wortlaut .entwoehnung .ja .nein = .nein ∧
+    bedingtNachsehbar .ganzeStrafe .entwoehnung .ja .nein = .nein ∧
+    bedingtNachsehbar .wortlaut .entwoehnung .nein .offen = .offen ∧
+    bedingtNachsehbar .ganzeStrafe .entwoehnung .offen .ja = .offen := by
+  decide
+
+/-- **Satz:** Voreingestellt ist der Wortlaut: Die ganz bedingte Strafnachsicht ist keine Voraussetzung. -/
+theorem standard45_wortlaut : bedingtNachsehbar lesart45Standard .entwoehnung .nein .ja = .ja := rfl
+
+/-- **Satz:** Genügt die Androhung nicht, ist die Nachsicht in beiden Lesarten ausgeschlossen. -/
+theorem ohne_androhung_nie (l : Lesart45) (a : Wertung) : bedingtNachsehbar l .entwoehnung a .nein = .nein := by
+  cases l <;> cases a <;> rfl
 
 /-- § 45 Abs 2 Satz 2: Die Probezeit der Strafnachsicht gilt auch für die Unterbringung.
     @key p45/abs2/satz2 -/
@@ -686,7 +757,7 @@ inductive Entlassung where
   deriving DecidableEq, Repr
 
 /-- § 47 Abs 1 und 2: Aus dem forensisch-therapeutischen Zentrum stets nur bedingt; aus den anderen Anstalten unbedingt nach
-    Ablauf der Höchstdauer oder bei aussichtsloser Fortsetzung der Entwöhnung, sonst bedingt; bedingt zu entlassen ist, wenn die
+    Ablauf der Anhaltezeit (`anhaltezeitAbgelaufen`, nicht `innerhalbHoechstdauer`) oder bei aussichtsloser Fortsetzung der Entwöhnung, sonst bedingt; bedingt zu entlassen ist, wenn die
     Gefährlichkeit nicht mehr besteht (RS0090287, RS0131820).
     @key p47/abs1/satz1-2, p47/abs2 -/
 def entlassung (m : Massnahme) (angehaltenMonate : Nat) (fortsetzungErfolglos gefaehrlichkeitWeg : Wertung) : Entlassung :=
@@ -696,24 +767,27 @@ def entlassung (m : Massnahme) (angehaltenMonate : Nat) (fortsetzungErfolglos ge
     | .offen => .offen
   match m with
   | .forensisch => bedingt
-  | .rueckfall => if innerhalbHoechstdauer m angehaltenMonate then bedingt else .unbedingt
+  | .rueckfall => if anhaltezeitAbgelaufen m angehaltenMonate then .unbedingt else bedingt
   | .entwoehnung =>
-    if innerhalbHoechstdauer m angehaltenMonate then
+    if anhaltezeitAbgelaufen m angehaltenMonate then .unbedingt
+    else
       match fortsetzungErfolglos with
       | .ja => .unbedingt
       | .nein => bedingt
       | .offen => .offen
-    else .unbedingt
 
 /-- **Satz (§ 47 Abs 1):** Aus dem forensisch-therapeutischen Zentrum nie unbedingt, auch nach langer Anhaltung. -/
 theorem forensisch_nie_unbedingt (n : Nat) (a b : Wertung) : entlassung .forensisch n a b ≠ .unbedingt := by
   cases b <;> simp [entlassung]
 
-/-- **Satz (§ 47 Abs 1 Satz 2):** Nach Ablauf der Höchstdauer unbedingt; davor bedingt bei weggefallener Gefährlichkeit. -/
+/-- **Satz (§ 47 Abs 1 Satz 2):** Mit Ablauf der Anhaltezeit (genau 24 bzw. 120 Monate) unbedingt; davor bedingt bei
+    weggefallener Gefährlichkeit. -/
 theorem entlassung_grenzen :
-    entlassung .entwoehnung 25 .nein .nein = .unbedingt ∧ entlassung .entwoehnung 24 .nein .nein = .keine ∧
-    entlassung .entwoehnung 24 .ja .nein = .unbedingt ∧ entlassung .entwoehnung 12 .nein .ja = .bedingtMitProbezeit ∧
-    entlassung .rueckfall 121 .offen .nein = .unbedingt ∧ entlassung .rueckfall 120 .offen .ja = .bedingtMitProbezeit := by
+    entlassung .entwoehnung 24 .nein .nein = .unbedingt ∧ entlassung .entwoehnung 23 .nein .nein = .keine ∧
+    entlassung .entwoehnung 23 .ja .nein = .unbedingt ∧ entlassung .entwoehnung 12 .nein .ja = .bedingtMitProbezeit ∧
+    entlassung .entwoehnung 23 .offen .ja = .offen ∧
+    entlassung .rueckfall 120 .offen .nein = .unbedingt ∧ entlassung .rueckfall 119 .offen .ja = .bedingtMitProbezeit ∧
+    entlassung .rueckfall 119 .offen .nein = .keine := by
   decide
 
 end AustrianLawLean.StGB.VorbeugendeMassnahmen

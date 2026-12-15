@@ -54,6 +54,10 @@ Keine dokumentierte Abweichung.
 **Annahmen:**
 * Bei ausländischen Vorverurteilungen ist die zulässige Summe nach österreichischen Strafdrohungen eingegeben (RS0091044).
 * Die Grenzen des § 19 Abs 2 für den Tagessatz sind Eingaben (§ 19 nicht im Paket).
+* § 31a Abs 2 senkt den Tagessatz nur (*verschlechtern sich … die wirtschaftliche Leistungsfähigkeit*); ein angemessener Betrag
+  über dem alten bleibt beim alten (`tagessatzNeu`).
+* `Nachtraeglich` und `zusatzstrafe` rechnen in einer Einheit (Monate Freiheitsstrafe); Mischfälle aus Freiheits- und
+  Geldstrafe (§ 28 Abs 2) sind nicht ausgedrückt.
 
 ## Nicht modelliert
 
@@ -171,12 +175,13 @@ theorem milderung31a_faelle :
   decide
 
 /-- § 31a Abs 2: Neuer Tagessatz (Cent) für die aushaftende Geldstrafe, innerhalb der Grenzen des § 19 Abs 2 (`mindestCent`,
-    `hoechstCent`), außer der Verurteilte hat die Verschlechterung vorsätzlich herbeigeführt.
+    `hoechstCent`), außer der Verurteilte hat die Verschlechterung vorsätzlich herbeigeführt. Annahme: Nach einer
+    Verschlechterung wird der Tagessatz nur gesenkt, nie erhöht (`min altCent`).
     @key p31a/abs2 -/
 def tagessatzNeu (altCent angemessenCent mindestCent hoechstCent : Nat) (verschlechtert vorsaetzlich : Wertung) :
     Option Nat :=
   match Wertung.und verschlechtert (Wertung.nicht vorsaetzlich) with
-  | .ja => some (max mindestCent (min hoechstCent angemessenCent))
+  | .ja => some (min altCent (max mindestCent (min hoechstCent angemessenCent)))
   | .nein => some altCent
   | .offen => none
 
@@ -186,7 +191,9 @@ theorem tagessatz_faelle :
     tagessatzNeu 5000 100 400 500000 .ja .nein = some 400 ∧
     tagessatzNeu 5000 1000 400 500000 .ja .ja = some 5000 ∧
     tagessatzNeu 5000 1000 400 500000 .nein .nein = some 5000 ∧
-    tagessatzNeu 5000 1000 400 500000 .ja .offen = none := by
+    tagessatzNeu 5000 1000 400 500000 .ja .offen = none ∧
+    tagessatzNeu 5000 6000 400 500000 .ja .nein = some 5000 ∧ tagessatzNeu 5000 5000 400 500000 .ja .nein = some 5000 ∧
+    tagessatzNeu 5000 4999 400 500000 .ja .nein = some 4999 := by
   decide
 
 /-- § 31a Abs 3: Neuer Verfallsbetrag (Cent), wenn nachträglich Umstände hervorkommen, nach denen nicht oder nur auf geringeren
