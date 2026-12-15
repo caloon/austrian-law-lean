@@ -94,20 +94,15 @@
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
       "art": "§",
-      "nummer": "33",
-      "dokumentnummer": "NOR40279893",
-      "bekannt": [
-        "NOR40279911"
-      ],
-      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
+      "nummer": "0",
+      "dokumentnummer": "NOR40265446",
+      "hash": "sha256:36faf094f3004db626aee67d5f52a692697a5383969983b4e43ca0364e2a365d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Absetzbetraege.lean",
-        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
-        "AustrianLawLean/EStG/Tarif.lean",
-        "AustrianLawLean/EStG/Werbungskosten.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean",
-        "AustrianLawLean/KStG/Vergleich.lean"
-      ]
+        "AustrianLawLean/EStG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40265446 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     },
     {
       "kurz": "EStG 1988",
@@ -6840,6 +6835,7 @@
       "dokumentnummer": "NOR40279887",
       "dateien": [
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
+        "AustrianLawLean/EStG/Gewinnfreibetrag.lean",
         "AustrianLawLean/EStG/Pauschalierung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
@@ -8734,6 +8730,7 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
+        "AustrianLawLean/EStG/WerbungskostenAllgemein.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
@@ -14625,9 +14622,10 @@
       "nummer": "2",
       "dokumentnummer": "NOR40246516",
       "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean",
+        "AustrianLawLean/EStG/Einkunftsarten.lean",
         "AustrianLawLean/EStG/Lohnsteuer.lean",
-        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
-        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ],
       "notiz": "NOR40280832 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 124b Z 500 NOR40280839): Abs 2 nennt „Freibeträge nach den §§ 105 und 105a“ (Aktivitätsfreibetrag neu); im Modell kein Freibetrag nach § 105 und keiner nach § 105a, Modell unverändert. Davor: nur Abs 2 zitiert.",
       "bekannt": [
@@ -14693,21 +14691,6 @@
         "AustrianLawLean/EStG/Veranlagung.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ]
-    },
-    {
-      "kurz": "EStG 1988",
-      "gesetzesnummer": "10004570",
-      "art": "§",
-      "nummer": "67",
-      "dokumentnummer": "NOR40280879",
-      "dateien": [
-        "AustrianLawLean/EStG/Sonderzahlungen.lean",
-        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
-      ],
-      "bekannt": [
-        "NOR40280837"
-      ],
-      "notiz": "NOR40280837 (ab 2028-01-01, BGBl. I Nr. 88/2026, § 124b Z 502 NOR40280839): Abs 8 lit e erfasst auch Pensionsabfindungen aus Pensionskassen nach § 7 Abs 2a PKVG (halber Steuersatz); Abs 8 nicht modelliert, übriger Wortlaut gleich, Modell unverändert."
     },
     {
       "kurz": "NAG",
@@ -24869,35 +24852,6 @@
       ]
     },
     {
-      "kurz": "WEviG",
-      "gesetzesnummer": "20009720",
-      "art": "§",
-      "nummer": "2",
-      "dokumentnummer": "NOR40251002",
-      "hash": "sha256:438741673cb58fbb3851701ea0c8416881fbd30728363e2c8c417f7afaaaa564",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
-      "dateien": [
-        "AustrianLawLean/VoBG/Eintragung.lean",
-        "AustrianLawLean/Faelle/Volksbegehren.lean"
-      ]
-    },
-    {
-      "kurz": "WEviG",
-      "gesetzesnummer": "20009720",
-      "art": "§",
-      "nummer": "3",
-      "dokumentnummer": "NOR40251003",
-      "hash": "sha256:1841bbf39bdfcec1bc5e6ba5b02f0389a39ec43fa83a4ce84bff64423d71e209",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
-      "dateien": [
-        "AustrianLawLean/VoBG/Einleitung.lean",
-        "AustrianLawLean/VoBG/Eintragung.lean",
-        "AustrianLawLean/Faelle/Volksbegehren.lean"
-      ]
-    },
-    {
       "kurz": "VAbstG",
       "gesetzesnummer": "10000530",
       "art": "§",
@@ -26508,20 +26462,6 @@
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ]
-    },
-    {
-      "kurz": "B-VG",
-      "gesetzesnummer": "10000138",
-      "art": "Art",
-      "nummer": "50",
-      "dokumentnummer": "NOR40139667",
-      "hash": "sha256:2b962793e96527eca128320edccdcdb1528a05aef245725c9f192fefa5324ef0",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
-      "dateien": [
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
-      ],
-      "notiz": "Abs 1 Z 2 zitiert"
     },
     {
       "kurz": "B-VG",
@@ -64498,6 +64438,1244 @@
       ]
     },
     {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12015119",
+      "hash": "sha256:8aa2a358e18e1a1290d07e832efa364603130dd39bd1142a1422cf52d195e573",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40094593",
+      "hash": "sha256:53b09510454c69a85de9f88af54e55736ddc8e18d1f278fb28b41d120a932cca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40045730",
+      "hash": "sha256:cfdfe908d00635c83186a4ec05595d457b8dc67abfea03ba844bfa1f468a1814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR12002679",
+      "hash": "sha256:11ca9da0a051077dfef170d7e4dfb30ccbd8593fb7f3fd0d31b03aaf7c5da766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40152552",
+      "hash": "sha256:f966da9bea93e94f3bf2e7c85f1b7519383a6e3c1742492bd0f8714f06713167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40066723",
+      "hash": "sha256:e857484142bc8176bdef3057a54f4b8ae87781cb3aef553a245770570fb1f1bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsmerkmale.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40045733",
+      "hash": "sha256:420abfac3e5c2ddd18f926e4a1a3e122f5d97632f7a8ba71f0f5701d4344ceab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsmerkmale.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40094594",
+      "hash": "sha256:0f8032ca05510205c040215f10975e70c5703bdb522629f466f2d58ba4b61ace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsmerkmale.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40068035",
+      "hash": "sha256:99670e175caf36714b43be16f86445312882a3f84a2b7871cba5be458d0f13ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsmerkmale.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40197292",
+      "hash": "sha256:30958dcb7f221bd47ca1dba1f58e8f7f010837ac7697efe50559e21812a11c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/SchulwesenLandForst.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40140117",
+      "hash": "sha256:fb1a30fc70a202f88adb098981870680a740c7be550d5b0ba8aee59168c491e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vergabe.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40045742",
+      "hash": "sha256:5ab080b67203fe93c4aef364682bb7175a770d599cb62f31fc0a8167f17aa0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vereinbarungen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "17",
+      "dokumentnummer": "NOR40045744",
+      "hash": "sha256:f83f400098525dfec95167f5ea85f792d00b4dc24ba683e7d24c67c4a9cc4b25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "19",
+      "dokumentnummer": "NOR40045746",
+      "hash": "sha256:6abbc172e76333bf237da9e1660d986a929ec87ad26b04f6e5d7a637998d3f78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "21",
+      "dokumentnummer": "NOR40197293",
+      "hash": "sha256:4d9d9eb45c74968c4f4cebc0d83064fa4ed27e5e281ae87b5f6d3d2f830efa34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "22",
+      "dokumentnummer": "NOR40139663",
+      "hash": "sha256:e49f568b125c2c116715659532bbbfb5e572904e83e7396303d17c070e120905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23",
+      "dokumentnummer": "NOR40045748",
+      "hash": "sha256:8c085bbc53e5c3b32370df8afc892cd1a7f06027a87fdd37e9a90bcfc35fac53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23b",
+      "dokumentnummer": "NOR40024399",
+      "hash": "sha256:d4fc847270b4c908e00460a20ef624bbab4d7f9ffad07fed0bc38d50baec3899",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23c",
+      "dokumentnummer": "NOR40119803",
+      "hash": "sha256:935f9920237e6fc2c3f9a4e489cc38548ccd4f013f5eb388e4d65493ac8c51df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23d",
+      "dokumentnummer": "NOR40119804",
+      "hash": "sha256:8c80eb30393b99468901955d19729a87ad1ee057b1ae6007a4b8d74f70a588b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23e",
+      "dokumentnummer": "NOR40119805",
+      "hash": "sha256:150d4510f1bf64e962c1a9b69ef42d452057b847f05fb4006bfec4e176a7b75f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23f",
+      "dokumentnummer": "NOR40139664",
+      "hash": "sha256:398a86003f04e5a4d2b26f83e3980c6b04a60c3431ff3c43049a9a928db24628",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23g",
+      "dokumentnummer": "NOR40119809",
+      "hash": "sha256:05fbbf7763544e66f5319837da97aba49926a4b97a8f9bd966c4472f7d0b3967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23h",
+      "dokumentnummer": "NOR40119810",
+      "hash": "sha256:bebdf3a3a9effdcc84af6f14b66ac383fab764bd6caa63a4d2de2ac86eb75e90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUMitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23i",
+      "dokumentnummer": "NOR40119811",
+      "hash": "sha256:d4df1c79dba1e1600648a97addf024afa1f6191262dceb6de8bd19ceb13d1675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUBeschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23j",
+      "dokumentnummer": "NOR40119812",
+      "hash": "sha256:3a528b3afa23b72569e2bbcf7948ffc040efda7bdce2256ea8f50ef063fe166e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUBeschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "23k",
+      "dokumentnummer": "NOR40119813",
+      "hash": "sha256:31c94133f5774b2f8a0c31d0cf533670d430bae9b6efb9c126589770823ef92b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/EUBeschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11001371",
+      "hash": "sha256:25c796f516d9d439fece029c4ef96b0f73d303f4aa6683cf9778b18dfe24cc3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Hinweis zum Inkrafttreten); Hash von Hand über den Text des Einzeldokuments NOR11001371 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "56",
+      "dokumentnummer": "NOR40045780",
+      "hash": "sha256:f47a83fc6f0a7e4c9782432980df1cf22b1b1470d7302f727707d22c5b82fdcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Mandatare.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "57",
+      "dokumentnummer": "NOR40166547",
+      "hash": "sha256:81104be3af670768b6b80b41f6572957f1f10d12e9d654b919d4f20c10d86d4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Mandatare.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "58",
+      "dokumentnummer": "NOR12002732",
+      "hash": "sha256:4934614695d4ed7f5f30bc916c2228fa7f15be88c31db977462dc4700fce4333",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Mandatare.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "59",
+      "dokumentnummer": "NOR12015131",
+      "hash": "sha256:fcbd6419a6df0d0f99adbd208f719c5fc85b27f76c0c1fbe80550083601a0560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Mandatare.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40045782",
+      "hash": "sha256:ce3b0bb31ea378fe06ebb564dd022dd85f888ebbd8157eaffaf9a96f314de2ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Mandatare.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "59b",
+      "dokumentnummer": "NOR40152503",
+      "hash": "sha256:49706ab7ecb0340dfcaa15951b161dae33222e8ce0a89d22950312b28512f3d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Mandatare.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "61",
+      "dokumentnummer": "NOR40180894",
+      "hash": "sha256:de9a6527e4dd4614e25a4caf3c7d8cc3031ece06cae23454007604ff8b308fde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "62",
+      "dokumentnummer": "NOR40045784",
+      "hash": "sha256:b4b4f6b7003da70c0c7a509e9dacecc85ade9799559feeb03bd63ecd1e04175b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "63",
+      "dokumentnummer": "NOR12002737",
+      "hash": "sha256:93a51718f81bab851aff647cd3e940eb2bbf0ccabaf50dec7c1349b243c6dd2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "64",
+      "dokumentnummer": "NOR40086391",
+      "hash": "sha256:443dcfae17cd14ac996fc73c0f6dd5ac18c167eb05dba20b2134bc1760a9593e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "65",
+      "dokumentnummer": "NOR40045786",
+      "hash": "sha256:3a8ea068207a62fc6d291ea14dcc175c2918861a4bf56a807344cf4a634b0577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "66",
+      "dokumentnummer": "NOR40045787",
+      "hash": "sha256:c25ee9e2e9a3fff20f1a996704f7fd543363358f8016cad7f2067a1b8bafe6c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "68",
+      "dokumentnummer": "NOR40180895",
+      "hash": "sha256:e9445fb62c0aad48d0b0787d3c1d7021c24e839afb87ca2b92d94e6337f54ff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundespraesident.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "67",
+      "dokumentnummer": "NOR12002741",
+      "hash": "sha256:00922e8f3c6efa0624bd8965a3d621876010525f614109c04a69085d9cfb4d78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Regierungsbildung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "67a",
+      "dokumentnummer": "NOR40260255",
+      "hash": "sha256:251c3b0bad9d439bee25b215a57f1868bdec510a76e216dc8cb3f098fdbc3c0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Regierungsbildung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "70",
+      "dokumentnummer": "NOR40180896",
+      "hash": "sha256:085cda63c3f6ab2f6f76ff2734b47e4d452ddb73409f772e2ba81b4b3335212f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Regierungsbildung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "71",
+      "dokumentnummer": "NOR40045791",
+      "hash": "sha256:c7bdadcddac51b798fe6cd62f23f4486ea82db5696fab8b51f59a5dd4b46c981",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Regierungsbildung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "72",
+      "dokumentnummer": "NOR40045792",
+      "hash": "sha256:7c42b9e546952fa5fc990e4cf9aba75d079944ac6183b96832cd35bcf9008057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Regierungsbildung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "69",
+      "dokumentnummer": "NOR40221573",
+      "hash": "sha256:9ee31fdd2e699d8ccf6075f5cfc0700f860a2acfac40f74537ef81468820f5d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "73",
+      "dokumentnummer": "NOR40119807",
+      "hash": "sha256:9f0f5b70206b3b04875b6a72fc76126dc6f64941324e75f45fa6b16f95fe016f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "74",
+      "dokumentnummer": "NOR40045794",
+      "hash": "sha256:01a64a527df0dec0bc188b80526f2c6819c2ebc1ed6d7e97cdd4db2e89b53c52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "75",
+      "dokumentnummer": "NOR40045795",
+      "hash": "sha256:0f0d02e466e33a305fc1b7bfe4c2e30351a345722bcbb33751a51c3878cb9f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "76",
+      "dokumentnummer": "NOR40045796",
+      "hash": "sha256:2f1f9471aa2fab8eda145d4597ed995a9f2f2eae2565026ef996b065b96018c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "77",
+      "dokumentnummer": "NOR12005888",
+      "hash": "sha256:b3dcde598d711bfad08c5b60dc9f39474b6bb5bead7615935acfb43d67264712",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "78",
+      "dokumentnummer": "NOR40180897",
+      "hash": "sha256:04e3dea33c9ce66260429b046e910fe5de45e6a98d247f32788204d5bd9263de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesregierung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "78a",
+      "dokumentnummer": "NOR40139074",
+      "hash": "sha256:108342c4f497709425830568112fa4d2e08039a91f0054bad8835f149a02d283",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "78b",
+      "dokumentnummer": "NOR40139075",
+      "hash": "sha256:1aa3cdbc0731832c6a233b67994a84e2333ba9013194593483082a269e6e12cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "78c",
+      "dokumentnummer": "NOR40139076",
+      "hash": "sha256:1602def60cb6096f1745803f0e8ad146fb78c9795b98e28ebafd2eb83de77487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "78d",
+      "dokumentnummer": "NOR40139077",
+      "hash": "sha256:d45d76a5002dbf4a6a6bf148d3783db373465451d8de8f34afb992eb50947e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40045797",
+      "hash": "sha256:6b1cf304daea3975bda0b542abea7b9893bf230cabfecac379b562149ea549ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "80",
+      "dokumentnummer": "NOR40045798",
+      "hash": "sha256:9f4de5673382dd4427afe4e640dfc2a32c1fa77c0001f64a718ba2a77d16be5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "81",
+      "dokumentnummer": "NOR12002755",
+      "hash": "sha256:5c8accca3f8879986e827ab76c5a8af165c317026cabfe4c0583cda7b8473969",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Sicherheit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "81c",
+      "dokumentnummer": "NOR40197294",
+      "hash": "sha256:7adf2d617c3bc411ebc0290079d0922a3c2120c18651d7c96ae5f5bd9ac85711",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Universitaeten.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "50",
+      "dokumentnummer": "NOR40139667",
+      "hash": "sha256:2b962793e96527eca128320edccdcdb1528a05aef245725c9f192fefa5324ef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsvertraege.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Abs 1 Z 2 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "24",
+      "dokumentnummer": "NOR40045753",
+      "hash": "sha256:3a0aea7c513b2a776c5b87d6ae65578f6675b4b876a967e4e18532ec2b429e74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "25",
+      "dokumentnummer": "NOR12002699",
+      "hash": "sha256:2bcd4993a143b459e260a87af42d2dad3b75a6d62c1010cbc862f0e40ab0dd76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40188241",
+      "hash": "sha256:131887ca4f07c0277ff95b7d9cc16c75fb80d9437e3dbf7c8320c2008a30c35a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "27",
+      "dokumentnummer": "NOR40087977",
+      "hash": "sha256:19572b19b2f3c0a764dad3774a4c67cdf158b5064a4d619130715bd7642f68a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "28",
+      "dokumentnummer": "NOR40105271",
+      "hash": "sha256:e8ad9c75bc4e08c848d2c741a041438ca489a6cb9930779d43fff160a6f62fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "29",
+      "dokumentnummer": "NOR40045757",
+      "hash": "sha256:f74e1723814a9c42356fcfc1b33e37ff379d57a608cde56ca5f9be204e5758b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "30",
+      "dokumentnummer": "NOR40260253",
+      "hash": "sha256:3712ef609100de38d0eb82bccd22f928a2b8aebf4ce63962eca8e174b1afa6bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40262607",
+      "hash": "sha256:7a9fdc1be20906772428538a412c95f6889bb00f70fd972e75621255fa362532",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40262608",
+      "hash": "sha256:c7a172aa051658da7c001eed9b3c0234772c0080a02b7a693c0dba38b326d39e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12012624",
+      "hash": "sha256:c164581cc86eb09a73d8b1babae74585a1de8ace0875bd059978359a12cceff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "33",
+      "dokumentnummer": "NOR12002707",
+      "hash": "sha256:80b8ae67cbe9eba975a9e033755194dad12f371dd6e13ba7b16d39f83f2028e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "35",
+      "dokumentnummer": "NOR40045759",
+      "hash": "sha256:7a10797f405ba67d1a21f7223c5ba01298a4cea61efb9890ffcf3a1c11a87580",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "36",
+      "dokumentnummer": "NOR40065228",
+      "hash": "sha256:777465d1a436a5091012c3c5ce0990d07699c74ba310d0bf2b190689da478765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/BundesratVorsitz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "37",
+      "dokumentnummer": "NOR40045761",
+      "hash": "sha256:bbf6cd2a398bc8bd0a4a426fb0aa9321c176383bbc71fbf89a30ac7fe825627a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/BundesratVorsitz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "38",
+      "dokumentnummer": "NOR40045762",
+      "hash": "sha256:b1c92b984f78b71f6d2e34775dfd6794d7d6e7d335095e451773ee5aea86b81f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/BundesratVorsitz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "39",
+      "dokumentnummer": "NOR40045763",
+      "hash": "sha256:b1a7189fc3fe73c1fddc4052146c9eb2791d875864a18209931fd896c2630296",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/BundesratVorsitz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "40",
+      "dokumentnummer": "NOR12002714",
+      "hash": "sha256:4facd7142a24f9775e51ac2f520f7c82f59927b2a4642b37c13f2761fa416433",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/BundesratVorsitz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "42a",
+      "dokumentnummer": "NOR40139713",
+      "hash": "sha256:76cdc9edf526d1581d24495aba55d281fecaf13688cbfb0140b5a6b156d87450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/BundesratVorsitz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40045769",
+      "hash": "sha256:aa413d99cc56c036fb0041dc48a2055a0258b60e02e1adadd5a35667adc734c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "50a",
+      "dokumentnummer": "NOR40140920",
+      "hash": "sha256:b91d9d11160db3542f1de4d6925cfdb95a81fb5d84caec694ae160b2e23183d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "50b",
+      "dokumentnummer": "NOR40140921",
+      "hash": "sha256:8fb00053decdf413cc7276b6834b0d6bf70a1daf826eb02b74b1e0e1ada2ae68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "50c",
+      "dokumentnummer": "NOR40140922",
+      "hash": "sha256:f2cc14ee019f8dd086e2ab281ed0a058be5d919de5a0b63d187c4794665da570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "50d",
+      "dokumentnummer": "NOR40140923",
+      "hash": "sha256:524e4d03d3f04542bae5ab19d49df4c9ff5573120cbfdec9eebb420d688182c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Staatsvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "51",
+      "dokumentnummer": "NOR40094603",
+      "hash": "sha256:7e758c3da0524e99dad5a440e57ecd8f723846ffb2152c38526ee1aeb016137c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "51a",
+      "dokumentnummer": "NOR40094604",
+      "hash": "sha256:1ed8afb65975c038ec3b80b2c25711b6c04e933a88f2d593549c852191446010",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "51b",
+      "dokumentnummer": "NOR40094606",
+      "hash": "sha256:b77e22fb0958330f573194c1cf7dc3a7e888c159f69b1093d6bdb386d59af7e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "51c",
+      "dokumentnummer": "NOR40094607",
+      "hash": "sha256:64e9193f758b86010a48bdf2e7e356f83c836a4583323d7c7c35f3a19fa12eb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "51d",
+      "dokumentnummer": "NOR40094608",
+      "hash": "sha256:4179e591ffc06e34158c32fdc55549d894ecdd49e45ac0ffa1a4aff95f9d5766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "52",
+      "dokumentnummer": "NOR40260254",
+      "hash": "sha256:c9b474475bb8f67fa4c8c75ad23fb27205c54e6791224e159ca902a2038dbb77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "52a",
+      "dokumentnummer": "NOR40045776",
+      "hash": "sha256:a6f56ab039a88b134697bcb5ea1fdb826b8b86fe726e9a70928b03f10f269639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "52b",
+      "dokumentnummer": "NOR40045777",
+      "hash": "sha256:4ca3713669be18ee68f87a506af7bd4988d0e35e5c0a6113901da38e5a8dcba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "53",
+      "dokumentnummer": "NOR40166546",
+      "hash": "sha256:9bdd1fc9896593a7cc2a54573e679a4c1bab1f35b47363488007f2ba297ce384",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "55",
+      "dokumentnummer": "NOR40045779",
+      "hash": "sha256:488f5f3a9f3cb8193393159b6c59068a6dc6664b00df96f2675ce9d48918f770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Kontrolle.lean"
+      ]
+    },
+    {
       "kurz": "VoGrG",
       "gesetzesnummer": "10000602",
       "art": "§",
@@ -91192,6 +92370,530 @@
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11002554 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     },
     {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12032548",
+      "hash": "sha256:5c0ef1d8c1437f9ddeb1e395afd3cdb9f149431b11cab51ce5f0cfb1a03f938d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Ausserkrafttreten.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12039919",
+      "hash": "sha256:e1b4d44acb0f08036ff0acab20f5ae9bca78a5ab598d0cb327451ebf5ebf0317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160246",
+      "hash": "sha256:7eb648b6a43b99969ed7c0120f55b0e62e2f0fa0623d974f693bdb64098bbde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1985.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art. 5 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160247",
+      "hash": "sha256:eccdd0d7402c0cadcf338c684458393079a86f05778b896ea878ff00c17888d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1989.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR12160245",
+      "hash": "sha256:a98ed9d5f2486a0ca7bf7e8222243b2be0a655719115ed5f33f1a27e727499d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1991.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160290",
+      "hash": "sha256:f5cd01cf6d66adec70a5d0bc9eb9e669d1b45ea04d77341e1b70fa8ffe90203d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1993.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160360",
+      "hash": "sha256:d61a315fce47ba71c0265cbfb776a111ad77c3499b9c2a31412db039f86dac66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1997.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160375",
+      "hash": "sha256:5fa874448620adfbf469bf73b5985dd90b3911275a9597239e48c0a66fef3772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1999Nr19.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR12160372",
+      "hash": "sha256:24c01f7f2023350bb33b8a7bf7af79558c8208237cb4649524aedebfd926bbc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1999Nr147.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047069",
+      "hash": "sha256:20dc8c3b19c080d8635554bd4b96f02ad8d4a1937f82eed0b3f78fcebb183ce8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang2003.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40148631",
+      "hash": "sha256:4d76902bc5ef6df875b7a9482fdde783a8c7ccf735a0c7862c5a17f65f210fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang2013.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art. 3 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40231925",
+      "hash": "sha256:8c77ca48281a720862ebea2e7bb80fc83d27ab5ebb4283b41b7297b0bd2fd9f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang2021.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12032533",
+      "hash": "sha256:c71596e601fb7f42d5d83ea69c4de2df23185ea541f3954b2afffe592125b2af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40080543",
+      "hash": "sha256:af45b9e4dd9690e92839e79fec3859b37bea25350ff04ce40d437656826cab4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40080544",
+      "hash": "sha256:b3950addd64cf348a4ab1a60e0c0cae3f85b826b7e7fa6993b28b0c334fda6d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40080545",
+      "hash": "sha256:b4d638be676ec7c0dbcbe27dd36925a43752bc7788aac846098d6b8cf215fc0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46b",
+      "dokumentnummer": "NOR40021896",
+      "hash": "sha256:9fa3bf1ae69dacdaf61d8edf31905a0cf1e92e57be265ad035a78860a7f60fff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46c",
+      "dokumentnummer": "NOR12037229",
+      "hash": "sha256:83a7723859ec44ca4045370d32775b28387ce9cf4182ae68ed7323bb5ae08cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR12032537",
+      "hash": "sha256:a2cdb1d5dde0968ba875ae090cb6c581eabdb8c0007f277fbea4df27c6752cfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12032538",
+      "hash": "sha256:57909a2bba8397b9611470702967f291595fbbb688ecd02907eed5ecc5eb260b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40008335",
+      "hash": "sha256:2b7e5776bb96c8bd3fc20032d35a8babe36cc8e8e4811412cf76f59d3cafa7a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR12037230",
+      "hash": "sha256:91011a555bc0e91546127c44ed6ea636c7fdccfa1226c6c09770f31c740885f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49b",
+      "dokumentnummer": "NOR40048042",
+      "hash": "sha256:b11b9b8c302609302b034e50d90c06add49daa61275c9a385d0f186596223cb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49c",
+      "dokumentnummer": "NOR40008336",
+      "hash": "sha256:2919558f77cf0df80df09744c943c9bb10d6c3014aca8a9e705b97aeb15de59f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49d",
+      "dokumentnummer": "NOR40026138",
+      "hash": "sha256:e6f4055ec35085ade3b98be6c0d1da99d07964803ed899516b959407b591b2af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49e",
+      "dokumentnummer": "NOR40080546",
+      "hash": "sha256:2e6293841eea19753613cedfb63098c0ee07aeb3631d5cb15e76321c9f9fcf8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49f",
+      "dokumentnummer": "NOR40105105",
+      "hash": "sha256:cfb5cccb8b91581b57a49f3cead17277398c416dc150cd1947410eabd5e54e16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49g",
+      "dokumentnummer": "NOR40167130",
+      "hash": "sha256:98f0bcda809df85c6e03649fb101c20d57b0c71d2471baba1e03fcb67e544992",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49h",
+      "dokumentnummer": "NOR40204984",
+      "hash": "sha256:fdf738401a4710c24f475fdc042fbdaa5413d434f8ea4edda6a556f56540453e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49i",
+      "dokumentnummer": "NOR40258240",
+      "hash": "sha256:9e01825b0e9202802316570ca2bfe191538a9f656f7336b2f2d4d9b4009e5968",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49j",
+      "dokumentnummer": "NOR40268864",
+      "hash": "sha256:797786a3659fb48b7396b9365bc272dd3935dcadc767b816bf7118c169346468",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12032540",
+      "hash": "sha256:3e795a10063eb484052c44df4522af7e1919b02f203e66fda6475a810275ddc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12032541",
+      "hash": "sha256:626da50352918f1261d8a0a893ca5994fcfb1798010f9efd77ef2dd3d19463da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR12032542",
+      "hash": "sha256:4ca84ff0cabae8f5a69457181f84e2bd5085890aeb24ddf8841e231c6c3ae05c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "NOR12037231",
+      "hash": "sha256:792a01cb98ed823c7f5d6da53bc882663cdbb0d9057188298de77e90a1c5dbda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12032543",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:91e1074876dc250625216f4f18f900fc3eba7090f569b9b35cc1f815ae49cbff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032543 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12032544",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:d494314d4ad6090fbb6147566a88a92b470ae01eb8092c8fd64457645cf7e796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032544 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12032545",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:907b9b663a988e694fa856f4f07f3efd4671d0149db19654df72edf798924b48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032545 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12032546",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:97cec32c5e5e91ec0aa10f0ec6b8e58e74c6879f650707ec7e4a5dccdefecf4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032546 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12032547",
+      "hash": "sha256:a3a0d6f3ba246f5181ca91b9706f9b8e8239c6a47cfb9bd1c49857a3f3aa811a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbgabenrechtlicheVorschriften.lean"
+      ]
+    },
+    {
       "kurz": "KSchG",
       "gesetzesnummer": "10002462",
       "art": "§",
@@ -91615,6 +93317,2032 @@
       "dokumentnummer": "NOR40279537",
       "dateien": [
         "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40254894",
+      "hash": "sha256:508e4d0f5822d1dcbfb4c51ddd43b5d97a3cfd5a6cea95324edba91a990745e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Einkunftsarten.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40246107",
+      "hash": "sha256:d7dfdda5a28248005ef79bd932194f15bd48628e87bd0fbd85f1aaf68e741c18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Einkunftsarten.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40218825",
+      "hash": "sha256:45c42e95235567bf61692576cb8c7487aa5a5aadf0583edaafad6b16c9a01372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Einkunftsarten.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40078674",
+      "hash": "sha256:981f6ae4ac3bbdf97ceb786865f00c3d439256ede119294db5c0959c40b78b19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Einkunftsarten.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40263387",
+      "hash": "sha256:a52cef2a65eb9f0a95e2fcfe58f0e56ece33201bdf96927fc67016a12f0891c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Spendenabzug.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40258095",
+      "hash": "sha256:dd83eee0e37202208af0218050b4b2f9c4f9a1855549df44e01285c73d54aef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Spendenabzug.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "4c",
+      "dokumentnummer": "NOR40263357",
+      "hash": "sha256:3f351a94d875c9a21dbe72c4e40ca95d1a9ec68252f754802a38222793086194",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Spendenabzug.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "4d",
+      "dokumentnummer": "NOR40197833",
+      "hash": "sha256:a9b66b91153475baf16ad7a3dcbd410d7364769d1df6b7b4088d9bd34686720d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Spendenabzug.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40254890",
+      "hash": "sha256:59bd44f8fa6914bc4f6db65071893be5e44a11dbf63b8866628a46a3908d44d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/GewinnRueckstellungen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40230858",
+      "hash": "sha256:2a285a1c1441a7c900ad5cf29666ba0c853509be4ef8f1c72ab6cb0819870d16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/GewinnRueckstellungen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40205179",
+      "hash": "sha256:e828fc8de1b95773d7f15093b5a4db39af807c3c2a29a45aa98b0ec78aeab374",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/GewinnRueckstellungen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40225593",
+      "hash": "sha256:bd72ec75394201ce9c7f6de53a8bad9dc83911a0b00ab8a0fd46c89114ffe982",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40246517",
+      "hash": "sha256:a1b4b4cda024af7893f5176617679186de0ece39eb8735820f9c5e6b9d2238f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40241821",
+      "hash": "sha256:99c014adea2ba3c1b4c4bdd1d8780d3a2bef6e82bfa691240fa6a34696a3a9a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40254893",
+      "hash": "sha256:a4925f1504e2aae6342a59eede1df3e07c169cf27eced62ea07b6cfa374eacf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Gewinnfreibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40225595",
+      "hash": "sha256:450304969d07ad87c423daa5e005f59d35e3d8ade44a9620c1c8efa0f9960d48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Gewinnfreibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40279893",
+      "bekannt": [
+        "NOR40279911"
+      ],
+      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
+      "dateien": [
+        "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
+        "AustrianLawLean/EStG/Tarif.lean",
+        "AustrianLawLean/EStG/Tarifstellen.lean",
+        "AustrianLawLean/EStG/Werbungskosten.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
+        "AustrianLawLean/KStG/Vergleich.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40280877",
+      "hash": "sha256:3bcd3b09baa42a25865ed7bde37b91c8b8e78489521d9dc81b0860d2b4625af1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Arbeitgeberleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40230861",
+      "hash": "sha256:52b3bcc9780ccba739489285dd5056f8bc94d5c36a32ea5b3778912536ab34ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40174046",
+      "hash": "sha256:e7ce968f8c360da26468f486c16c4820c125fa7f0e7ff4bbd9cfaf7f0b35fc49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40279892",
+      "hash": "sha256:cc9325f514135dbe4606c720e65d234375666124fa115740f2482564d443f2f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/ImmoEStParteienvertreter.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR40254903",
+      "hash": "sha256:b4c42afebd1b5745c3a378e7bb3bdeb9e6e44f6f9b5f4fed55746d764e1c06a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/ImmoEStParteienvertreter.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40205185",
+      "hash": "sha256:b9b2bedb0b26c0fb2917e4e90ce9654781f48cd4fafe29a4e163c3106ee1d0f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Mitunternehmerverluste.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40263360",
+      "hash": "sha256:43a2c78b9d7e22d4181502ed2a481fb4d77bfec8339c3356526e087b1f137859",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Mitunternehmerverluste.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40240429",
+      "hash": "sha256:68286c5ec33258f2c8d301cb63a88496a45d2e45ca83d6161dac04b1b83256f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Progressionsermaessigung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40275480",
+      "hash": "sha256:4822a154b985d24eef51cc28ce6197c86c21f0c412d8603c9d51dee0b0fe6c7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Progressionsermaessigung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40087697",
+      "hash": "sha256:c939d7a79794e1ec2ecef80c91d1147af13f24151116094ac76624e024b02520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Progressionsermaessigung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40274851",
+      "hash": "sha256:bfd5456cdbc592a93bb1db5780c648ddb86e040615143ba43a3759bc5a2a3420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/SonstigeEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40263363",
+      "hash": "sha256:c19def91ea9605db7ab59bff75e80f605b25dcabcd25fa0731a108077e6b2264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/SonstigeEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40247560",
+      "hash": "sha256:f65ba0fc4acd13d5d66b071a67fa16320e724ae96e2236b38cec19cf6c92d81c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Tarifstellen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40124309",
+      "hash": "sha256:bceaa7057889bd21076159d5a0278eb97c29299dbf91c13c2c3d28dc363a9973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40105842",
+      "hash": "sha256:24a2ba7a8d8adc291cdcdad616b7917b77615729421c97a73af2d4a874bbc98e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40263367",
+      "hash": "sha256:370e00f1044b7dc25d700dc3968de916da98069ccb85388076479825902fc929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40174045",
+      "hash": "sha256:9241a16f6a5ffd390f85e2c8fe1e33c47eee7347118a3a9d9163c3e0a237ce34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40246167",
+      "hash": "sha256:551f34abd7491658888f90ded9650a2e01d0ce14effb88a7d8609c2d6ce08d05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12050056",
+      "hash": "sha256:8a043626eb5eabc3d2b34fd2c50f941a392e7d64cc09b7b2af2ae57417231883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ],
+      "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12053111",
+      "hash": "sha256:0d62830a213730bc7f93d4e7c9c0a84064bb17d30f8b07f590af8d5a946c601e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ],
+      "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40280879",
+      "dateien": [
+        "AustrianLawLean/EStG/Sonderzahlungen.lean",
+        "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ],
+      "bekannt": [
+        "NOR40280837"
+      ],
+      "notiz": "NOR40280837 (ab 2028-01-01, BGBl. I Nr. 88/2026, § 124b Z 502 NOR40280839): Abs 8 lit e erfasst auch Pensionsabfindungen aus Pensionskassen nach § 7 Abs 2a PKVG (halber Steuersatz); Abs 8 nicht modelliert, übriger Wortlaut gleich, Modell unverändert."
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12051431",
+      "hash": "sha256:d14c7a232269e4c670f2283bd9e6fe0f571192c9878a25e19fdb055dfab76d37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12051432",
+      "hash": "sha256:8fc8fb765b2dba1f9ef44c42dfb3557ecfe3e404888ef1867aa52888fc01fb28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12049943",
+      "hash": "sha256:e2cb76863c2a5f32fc2bf9806e38d544f533615e8b98fd4fec23217b97a6e218",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR12049945",
+      "hash": "sha256:f6eadf26971e5bc4a1bce30c460fedb72cf9db9b3084f3533c9e99d0a3115fe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12051433",
+      "hash": "sha256:012c4e050d3396cfd41bb40847d6ac977f19b6c58799cf1400fb96228e5fecf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12049949",
+      "hash": "sha256:062008267ce1a4f640c595f5e6bb2e113888e76816bec9f31de72f4045be4ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12049951",
+      "hash": "sha256:8946fc7f7b44b1eb55e26d3e8ef0319e57332510818902cacfe0b8c683f4ae0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12049953",
+      "hash": "sha256:6cf58c9e4920f834dc6f4085e09af26f5fbd65d824d6004e61a96f329a6a695c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12049960",
+      "hash": "sha256:54cc3b44f7a6d072b09e9b4548a5897f466c1bb54b3635317d57ab69818f672a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12049961",
+      "hash": "sha256:adee8cf526d2977cca587b7965ee8253149f52e85c6dcd803eba93a6dfe0f945",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12056912",
+      "hash": "sha256:473d127d88ff72ea539b3d0d812dc0f1152d5f208dc941a24d1328205cba5982",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12051435",
+      "hash": "sha256:931432bd229e65510bcda8d54f429fc95aac0e3a6a17f456a710663bd9bc9f43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12051436",
+      "hash": "sha256:3f4d2a349613dd9602928ec3698ee10a4605c507fcd75fb8b9ad796c602c9cc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40274894",
+      "hash": "sha256:e9171b9c148daa1612a4afe7a7787e1fc7a4e299592d434c4b9df7871ca7747f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Freibetragsbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12052813",
+      "hash": "sha256:6f8b6843f60f81e28216380e846e950b0699868364670916dbeb18576f3d7721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Freibetragsbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12049967",
+      "hash": "sha256:ffb103d75bc2ee042d1af4d03376f1c2fa47681fc26a0e68230f86529ea33362",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Freibetragsbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40274893",
+      "hash": "sha256:8a3c9909a8156d0fa3390288d1230e59526257203b54e3ae6c50e11fcd26ea6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean"
+      ],
+      "bekannt": [
+        "NOR40280836"
+      ],
+      "notiz": "NOR40280836 (ab 2027-01-01): § 62 erhält Z 12 (Aktivitätsfreibetrag nach § 105a); Z 12 nicht modelliert, im Modul als Fassung ab 2027 genannt, übriger Wortlaut gleich."
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "62a",
+      "dokumentnummer": "NOR40190138",
+      "hash": "sha256:b6d7a7e195b9ff85eafe3c54e739897324a54ca566d2d513b7ad4bd95a49d815",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40263369",
+      "hash": "sha256:0cae4b5fffa6cba4e0b82d16b13f2aff1c29f3a9859cb1bc324e18a0c7fd0a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Lohnsteuertarif.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40263372",
+      "hash": "sha256:f8f80ddad633de8b154c23f4480c4ed4c1f2a474dc52a2cd97e45086c1cfe61c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Lohnzettel.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "84a",
+      "dokumentnummer": "NOR40230869",
+      "hash": "sha256:2af36fc212e26ea4a7e1b63348a7c680e29bfef78c4fee68f0f84b2f85af69c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Lohnzettel.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "67a",
+      "dokumentnummer": "NOR40258475",
+      "hash": "sha256:8ac6a5d3db752a1aa34967794ce518094d0528fcf4ab83536eaf416616fa4119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/StartUpBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40278426",
+      "hash": "sha256:40e8620ed8f5b2013af0035cc3bf824079f79cd078cdc2b1c26514fa956c6d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40254910",
+      "hash": "sha256:c95f86c93fabf8ef5ee58adb68f1e08366b3a6d6f271256cc8bc45d0b5517afa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40263370",
+      "hash": "sha256:fab3a60d5b7bbea6cc7a8d47240527853e421932b96b9b9132f9e3ef059f1128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12049973",
+      "hash": "sha256:38a98cfd37317607c4a24a3560abf1aaf2a0823f41e7b62db46015633d4a83c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12049977",
+      "hash": "sha256:c4c83c7c3a7d4bf4d3ad4553baf6a8e2d9c9ef62b476246e369ab2423b13b4f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerBesondere.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12051440",
+      "hash": "sha256:6cf139dc8d999b7d992306834b6c0cb2135bcab8284b8ee9f5823b8c6d9f7918",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Jahresausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12052255",
+      "hash": "sha256:89672e100336a57bff22740d6fe400fb72e800c03c8e85d7893d187193ba7d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Jahresausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12050395",
+      "hash": "sha256:8485af1838499f07f9832c3fd45d330340f499faff2022ca706a8080a48b14ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Jahresausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40263371",
+      "hash": "sha256:802840562f8e64feac52565c7ec4ec16f31828dda3eecaf378c27ca549579da2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40274897",
+      "hash": "sha256:e5e70c48711f0476adc5043d374139eecfeaf0a6d19f38da8aa544efd08f2e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40205208",
+      "hash": "sha256:a931db959eea8a727cef09acad6ff080fc90d27d27335d64dae0eee33539ea5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40217571",
+      "hash": "sha256:8572331a68fb2d255b18f8669947de283fb5ac2ac3657f3f03eedda6d35f607b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40217572",
+      "hash": "sha256:bf760b7016b1edd9e22a2b199fceb6ba137893fbae374f15e2f6784161da7f25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40217573",
+      "hash": "sha256:60ea66c4ef7d8f900479f832ed1a7eaf2ce4b1c0e4689eb7391e0bdc566b7e0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40123071",
+      "hash": "sha256:170a88768997b1c564e1c71601cc07bd732b7ef4fae6f53fafcaf790ea6d9a09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40274898",
+      "hash": "sha256:afef168867aa81f7f4833b38cb5b2cd60954d2579cab4c8dffc290e50dac10a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40230865",
+      "hash": "sha256:fbea97b876fe96656546a1a2791d115de29431d8484ffbbd426f106f3c9d44a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40251002",
+      "hash": "sha256:438741673cb58fbb3851701ea0c8416881fbd30728363e2c8c417f7afaaaa564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Volksbegehren.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean",
+        "AustrianLawLean/VoBG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40251003",
+      "hash": "sha256:1841bbf39bdfcec1bc5e6ba5b02f0389a39ec43fa83a4ce84bff64423d71e209",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Volksbegehren.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean",
+        "AustrianLawLean/VoBG/Einleitung.lean",
+        "AustrianLawLean/VoBG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40188289",
+      "hash": "sha256:8271e7bbff767af4cd7d15c7ea8bcd4212c8f30038606ad0eacb07209e05070d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40251004",
+      "hash": "sha256:7e8c8815bca23ddb00f7cb3738f4b2642f61133298b4a26392162a62739d46bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40188282",
+      "hash": "sha256:2d481375e96927e7001ffbc601f57d0fcfce91915df1fb7a6ab4d8008f5284f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40271277",
+      "hash": "sha256:ca074279ac7db8ecfb220cecd158c78873de6b05f4516334642e79dc053fa518",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40188284",
+      "hash": "sha256:ff49c46dd114172463dfd4a6d4fb6693c426594ffa8c8a8a62c8faa6ee66d39d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40251006",
+      "hash": "sha256:fa2027971a9730afece7ca6989ada3d657886ddfd1e57d2f3fbc8f1e944ff1a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40188286",
+      "hash": "sha256:18cbbb81385c720048f0c60a1a555884620d21dc7c5892ee650f90b155dbb1bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40188287",
+      "hash": "sha256:10e9b22730c737f144104153e31c5cad9ea0417c1e038dd6159dd2e020826725",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40188290",
+      "hash": "sha256:ebd77a661211e0d826c37b5eb3f611d21a0a7381cbb50d7bcc54c50677274dec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Kosten.lean",
+        "AustrianLawLean/Faelle/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/Waehlerevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40271278",
+      "hash": "sha256:c53c7406d40a359ca9b24ab7fcf8fb992da83197089e54570cf201bb4a4edbce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WEviG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40064822",
+      "hash": "sha256:3aeb1baa140db112e3fda09f8b3ff4e3638765e42e23ae1bf20e95c81e2b4da8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40210865",
+      "hash": "sha256:489bb38deace74983bc190454adfae5294b51cbbcdcdd58bf237eb60ce806d19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40210866",
+      "hash": "sha256:82820762cecaa739096aba972131b59c53e29b4b39fc54b7e45bf8b9a77cf05d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40210867",
+      "hash": "sha256:c25093144e2343502513089a02988d7cfb0126c720ddfee54c1c7d166bad3450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40064831",
+      "hash": "sha256:961cd2e020e8d9adf630493f6067954948070b2b17793017a801630b93d577a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40161707",
+      "hash": "sha256:73e1257051ae6991565f1a69f2de9e59a68c9aae487eb05197be524b7ea6051b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean"
+      ],
+      "notiz": "nur zur Entstehung von § 4 Abs 3 genannt (BGBl. I Nr. 30/2014)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "121",
+      "dokumentnummer": "NOR40260256",
+      "hash": "sha256:42ebbddb9571281a0793c9f2be22c6ba05366e214f97fc3b703720de70a03d59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "122",
+      "dokumentnummer": "NOR40245776",
+      "hash": "sha256:c120c85ab9e538eb84d3c8222e64a35bcb0964ffff1469cb7a288e886fdda637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "123",
+      "dokumentnummer": "NOR40245777",
+      "hash": "sha256:aae85c0eb179f79bb91687986308f01a621bed87e3eb1c708889feb26a6f3cf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "123a",
+      "dokumentnummer": "NOR40094636",
+      "hash": "sha256:0122bbafe7d8730e77f85444dffacb49d6ab02ff427be9b7c0ba602103ee5963",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "124",
+      "dokumentnummer": "NOR12016999",
+      "hash": "sha256:2647c8ffcc98abb345f822adb2972309dbba2571e631e76d2e6ea343d0099b92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "125",
+      "dokumentnummer": "NOR40045831",
+      "hash": "sha256:1e3ed6131504a3ae41e73877d8823003e3225a749f7a1e10016642f9d9e6d3fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "126",
+      "dokumentnummer": "NOR12003722",
+      "hash": "sha256:4562d4a8fb7aa969ecc9c3e3a0b842f6b4689ee0772894145b8ca20df20c55c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Rechnungshof.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "126a",
+      "dokumentnummer": "NOR40045832",
+      "hash": "sha256:9065f58a8fb305f5acbbd2f6fa02b76f8029a8586d5c3d5d436a7a60324aa07f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "126b",
+      "dokumentnummer": "NOR40110998",
+      "hash": "sha256:e3ae1b5d27749160ae5a622d22fc9420342f6ea0f9e2ecb269980b6ce1acd7b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "126c",
+      "dokumentnummer": "NOR40045875",
+      "hash": "sha256:fb86e46c9787a91e9c1dd4a116fc77be052b3b47d2f6f6717e9d5cd1690b5e4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "126d",
+      "dokumentnummer": "NOR40045834",
+      "hash": "sha256:e269f534a54dc65050d0b73d0b244c36687fcbcee313e095bdc4c6926f72d7e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "127",
+      "dokumentnummer": "NOR40152543",
+      "hash": "sha256:b04a2969ca801e6aab298cbf50baddb335fb205821ff9c9d456595a897488348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "127a",
+      "dokumentnummer": "NOR40123315",
+      "hash": "sha256:3f5f728c827361b695a3c3d9dfe493f53c324994756a3985aee253165e6234d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "127b",
+      "dokumentnummer": "NOR40045837",
+      "hash": "sha256:6b3790308a26970696d6e7dc857f4adb409dcddedc3a9d4540e057858535a6e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "127c",
+      "dokumentnummer": "NOR40139690",
+      "hash": "sha256:ac1ad4a241cd8c189e6f19a2df752c98c48753fa51b6f4fc0d9d3af0c135441e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "128",
+      "dokumentnummer": "NOR40262609",
+      "hash": "sha256:a28a14f415d2d7de808f7c1d21ccdbba844e978298417b47527c6df35bd1694b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/RechnungshofPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "129",
+      "dokumentnummer": "NOR40197299",
+      "hash": "sha256:097faf6a39938eb2569caea359ba0026669d266141997c5441f7e4ad280d61d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "132",
+      "dokumentnummer": "NOR40197302",
+      "hash": "sha256:d2571475e962411e1ee1d09367a19d870422925301062bb396fc9f9eeb3bb89f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "133",
+      "dokumentnummer": "NOR40201324",
+      "hash": "sha256:0be5a815273af89e7f5f5bb8019c812a474333b242d13883314e86a51b77a0b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "135",
+      "dokumentnummer": "NOR40139697",
+      "hash": "sha256:d9b42fe76ccf0cdea42b252cd9c733fcf51d54a199165a41993a14c4692bfa8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/VerwaltungsgerichteOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "135a",
+      "dokumentnummer": "NOR40139718",
+      "hash": "sha256:bb8551a5298be0d92cc3649fc79da03363a8fd22969d7712a6a45a385438e501",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/VerwaltungsgerichteOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "136",
+      "dokumentnummer": "NOR40211958",
+      "hash": "sha256:b87420ee170e1530294b28d7e607f294b33637468ef476bcb755c071b8b741fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/VerwaltungsgerichteOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "82",
+      "dokumentnummer": "NOR40139671",
+      "hash": "sha256:8e0157fc23b13006466f798f8306058274fae397198d1d336af8be984e68158b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gerichtsbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "84",
+      "dokumentnummer": "NOR12002758",
+      "hash": "sha256:e7d5586ae1cf8e9b75e55d6a8db9704176c7952f05ea99532518439f7beefde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gerichtsbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "86",
+      "dokumentnummer": "NOR40139673",
+      "hash": "sha256:d198af8406e8036059d65bcad28a52b06017700a1dfc3371db847d4c3777fa11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gerichtsbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "87a",
+      "dokumentnummer": "NOR40105680",
+      "hash": "sha256:3d05e233bcd96f28384fe27d5c4cbaa46b4baa4cf28df7a3a941fef7a291f22e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gerichtsbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "88",
+      "dokumentnummer": "NOR40139675",
+      "hash": "sha256:cc0024fc947b38fe2822c93a5a38e7c01c7d19a737ad02ad527cb16d3e60b1ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gerichtsbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "88a",
+      "dokumentnummer": "NOR40139676",
+      "hash": "sha256:5ad96c1797ed20d8f32dcfa76ac4d4e62c0e073979829e45c629d59c8382715e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gerichtsbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "90",
+      "dokumentnummer": "NOR40139643",
+      "hash": "sha256:91ccda0bee2dc17df5719667d2682f341b7e223a7bbf208f1f43608cc9f3c1d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Justiz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "90a",
+      "dokumentnummer": "NOR40139678",
+      "hash": "sha256:a4c73c62867c2c1ce5d793f850c591347ca7ec505c1d1ed6646beb8387f05867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Justiz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "91",
+      "dokumentnummer": "NOR40024404",
+      "hash": "sha256:920eb9338f68ccb1e6e895385ac78990beb7f348a9f4226e8d4291c523c5ee18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Justiz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "92",
+      "dokumentnummer": "NOR40094813",
+      "hash": "sha256:337683b650b6cdfb25aea1f7674a14e925b2c59c65de741ed08fa1d47e73cea1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Justiz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "93",
+      "dokumentnummer": "NOR12002767",
+      "hash": "sha256:62bad11f783ba1493f880341f1afe6cb838ca40e9f7f44e6ac3d39d04c7c1197",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Justiz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "94",
+      "dokumentnummer": "NOR40152507",
+      "hash": "sha256:ccd0d833ef05febc93de3f179fadc4cf7262df03f24a193262fe8b6eadf0b225",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Justiz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40045808",
+      "hash": "sha256:713a7c7b2badabaa5891d5a70ace3a72021305c8df41b3b1ee33ede9260f09b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Landesgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "97",
+      "dokumentnummer": "NOR40211955",
+      "hash": "sha256:6d9f64d722b6a4e6f4fd5adb8cfd14fc1f82cc6c88e20981d14b0fd89215d628",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Landesgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "98",
+      "dokumentnummer": "NOR40211954",
+      "hash": "sha256:d10fcc96483f3f6eb42a414db29cd6d5f2f8b50705e55ea6d009ce106efc566f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Landesgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "102",
+      "dokumentnummer": "NOR40211949",
+      "hash": "sha256:1246d28b19d5180af65bb0e3b7355354515daea7a5ac0029217cc6ccbcd0eae0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "103",
+      "dokumentnummer": "NOR40139683",
+      "hash": "sha256:f95d887dd7232486cd80bad4f023bf65e41a74043e6c706fc317aba342ff65d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "104",
+      "dokumentnummer": "NOR40045814",
+      "hash": "sha256:32e5a1d912bef51a19305cf5d279800fd27952f08e7c3ee7c5242e3451265a98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "105",
+      "dokumentnummer": "NOR40045816",
+      "hash": "sha256:a9c74c8bda7bec1ceb548dd303305275681992f4718b4c26f4a527a33389257f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "106",
+      "dokumentnummer": "NOR40211950",
+      "hash": "sha256:259ecc3a347c8a9da083ec1a011c1f87251616168d08f0eed86f1840866cc152",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "109",
+      "dokumentnummer": "NOR40139684",
+      "hash": "sha256:8750ce8ba59e539758cf1f03e05fe3530fa55181d64be1ea6210213ebe41c26d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "112",
+      "dokumentnummer": "NOR40197296",
+      "hash": "sha256:dafdb56e70381ecd93ebe77d45c3b972d964a08a704844cd87bf0ca5039f75a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/MittelbareBundesverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "115",
+      "dokumentnummer": "NOR40197297",
+      "hash": "sha256:e5f2a311bf7c3617667dd95fb3eec2f6541d3a03ec0e45b2369d08d753b19ed1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "116",
+      "dokumentnummer": "NOR40211951",
+      "hash": "sha256:a4a00b402d29fef718c647591014bac2d2f54ca7b657ddbcf784ae940a37f273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "116a",
+      "dokumentnummer": "NOR40129740",
+      "hash": "sha256:f7d3d7f78cceebc869ce1ba1cd21a4d3c9956df9390e5f27d110c4728772d3b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "116b",
+      "dokumentnummer": "NOR40129742",
+      "hash": "sha256:f27e32e16d00c9425c5fa7730f27837e528b1a6c49d0977097cfd2e455a8b021",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "117",
+      "dokumentnummer": "NOR40222500",
+      "hash": "sha256:983967b4eb1055cea6aed195199f48fbe567ab9283bc9909e7493283c7af5c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "118",
+      "dokumentnummer": "NOR40211953",
+      "hash": "sha256:253be1f878c617b1e484a2d006ae1778324daef2d0741f4d60e5d9aa6cea3f44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "118a",
+      "dokumentnummer": "NOR40045825",
+      "hash": "sha256:5194b6f1c7718e2cd2660047eb3c1c920e6069ff2ee3b9017aed45dbf41f7e1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "119",
+      "dokumentnummer": "NOR40045826",
+      "hash": "sha256:a136f0972d6616ba7c871bbd77c76de17ebe24425e2ff38ec8e3fa81a62691c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeindeaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "119a",
+      "dokumentnummer": "NOR40139689",
+      "hash": "sha256:e4e5adbc03325e98c8097fd7cc08d112e21ff8a9e8ab19f8b6d6b908547f3832",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeindeaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "120",
+      "dokumentnummer": "NOR12007838",
+      "hash": "sha256:62b27e16ee16da11fd1345b3bc23ef2aafe99725b06d6039b2a999004d3dd2a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeindeaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "120a",
+      "dokumentnummer": "NOR40094632",
+      "hash": "sha256:a73ec3b35780e8225c8ea3c3cab012c0096cc216e8335f8c995cb1b6e5e71c8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeindeaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "120b",
+      "dokumentnummer": "NOR40094633",
+      "hash": "sha256:f2211e204c33857006f184d5fe1dba20092aad977deb72085c02a596487cc0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeindeaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "120c",
+      "dokumentnummer": "NOR40094634",
+      "hash": "sha256:ad06941c45a2be44691c5e8db978392dcf6575c5db6af6f2f85f79e84757da3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Gemeindeaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art.",
+      "nummer": "113",
+      "dokumentnummer": "NOR40197308",
+      "hash": "sha256:8150954e9250032347087ea81436b4764eae71674462eebd650e984ba441252d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BVG/Bildungsdirektion.lean"
       ]
     }
   ],
@@ -110896,6 +114624,58 @@
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WählerevidenzG 2018 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/WEviG/Kosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DLSG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "3 Rechtssätze: Ra 2021/08/0127, Ro 2018/09/0007 (J01, J02) (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Dienstleistungsscheckgesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "DLSG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
+      "gesichtet": [
+        "JJR_19920115_OGH0002_009OBS00020_9100000_001",
+        "JJR_19920115_OGH0002_009OBS00020_9100000_002",
+        "JJR_19920115_OGH0002_009OBS00020_9100000_004"
+      ],
+      "norm": "EStG 1988 §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean"
+      ]
     }
   ],
   "abdeckung": [
@@ -111765,6 +115545,37 @@
         "Art. 4": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
         "Art. 2": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
         "Art. 79": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)"
+      }
+    },
+    {
+      "kurz": "WEviG 2018",
+      "gesetzesnummer": "20009720",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/WEviG/Kosten.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "nicht modelliert: Titel und Promulgationsklausel",
+        "§ 1": "nicht modelliert: Führung der Wählerevidenz",
+        "§ 2": "modelliert: Abs 1 Satz 1; nicht modelliert: Festnahme und Anhaltung (Abs 1 Sätze 2 und 3), Verlegung (Abs 2), Auslandsdauer (Abs 3), Einmaligkeit der Eintragung und Aufbewahrung (Abs 5), Änderungen nur im Berichtigungsverfahren (Abs 6), Datenverarbeitung und Verknüpfung (Abs 7 und 8)",
+        "§ 3": "modelliert: Abs 1 bis 3 (ohne Abs 3 Satz 3); nicht modelliert: Abs 4 und 5 (Anschrift, Wahlkarte), Abs 6 (Anbringen, Internetangebot, Verständigung, elektronische Signatur)",
+        "§ 4": "modelliert: nur Abs 4 (Strafe); ZeWaeR und die Ermittlung von Mehrfacheintragungen (Abs 5) nicht",
+        "§ 5": "nicht modelliert: Einsichtnahme",
+        "§ 6": "modelliert: nur Abs 4 und 5 (Strafen); Antragsrecht nicht",
+        "§ 7": "modelliert: Abs 1 (Fristen); Abs 2 nicht",
+        "§ 8": "modelliert: Sätze 2 und 3 (Kalendervierteljahr); Zusammensetzung der Behörden nicht",
+        "§ 9": "nicht modelliert: Entscheidung und Richtigstellung nach Rechtskraft",
+        "§ 10": "modelliert: Abs 1 (Fristen); Verfahren vor dem Bundesverwaltungsgericht nicht",
+        "§ 11": "modelliert: Abs 2 (Frist); übrige Absätze nicht",
+        "§ 12": "nicht modelliert: Hauskundmachungen",
+        "§ 13": "modelliert: Abs 1 (Fristen nach AVG)",
+        "§ 14": "modelliert: Abs 1 bis 3; Abs 4 nicht",
+        "§ 15": "nicht modelliert: Anbringen und Abgabenfreiheit",
+        "§ 16": "nicht modelliert: Verweisungen",
+        "§ 17": "nicht modelliert: sprachliche Gleichbehandlung",
+        "§ 18": "nicht modelliert: Vollziehung",
+        "§ 19": "modelliert: nur Abs 1 Z 2 (Inkrafttreten 1. 1. 2018)"
       }
     }
   ]
