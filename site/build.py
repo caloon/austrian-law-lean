@@ -1892,10 +1892,11 @@ def dot_platzhalter(text: str) -> str:
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
-def statisch_kopieren(ziel: Path) -> None:
-    """Dateien, die unverändert auf die Seite kommen (Stil, Skripte, Bilder, Schriften, Rechtsstand)."""
+def statisch_kopieren(ziel: Path, astro: bool = False) -> None:
+    """Dateien, die unverändert auf die Seite kommen (Stil, Skripte, Bilder, Schriften, Rechtsstand). Für Astro (`astro`) ohne
+    `seite.js`: Dort bündelt Vite die Module aus `web/src/scripts/` (Schritt U4)."""
     ziel.mkdir(parents=True, exist_ok=True)
-    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "seite.js"):
+    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js") + (() if astro else ("seite.js",)):
         shutil.copy(ROOT / "site" / datei, ziel / datei)
     shutil.copytree(ROOT / "site" / "schriften", ziel / "schriften", dirs_exist_ok=True)
     shutil.copy(ROOT / "stand.json", ziel / "stand.json")
@@ -1981,7 +1982,7 @@ def main() -> None:
             shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
         statisch_kopieren(aus)
         if a.daten is not None:
-            statisch_kopieren(a.daten / "statisch")
+            statisch_kopieren(a.daten / "statisch", astro=True)
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
