@@ -75,6 +75,7 @@ Gelesen und nicht übernommen: RS0036867 (der Rechtssatz besteht nur aus einer �
 ## Spannungen
 
 **Wortlautfragen, nicht entschieden:**
+* **„Sinngemäß“ (§ 30a Abs 8 Satz 1, Abs 9):** Der Text sagt nicht, ob die sinngemäße Anwendung auf Fristsetzungs-, Wiederaufnahme- und Wiedereinsetzungsanträge Abweichungen verlangt (etwa beim Katalog der Zurückweisungsgründe, der auf die Revision zugeschnitten ist). Das Modell liest sie als dieselbe Rechnung (`vorpruefungFuer`); jede Abweichung wäre eine eigene Lesart.
 * **Zwei Voraussetzungen oder eine Abwägung (§ 30 Abs 2 Satz 1):** Der Satz verlangt, dass dem „nicht zwingende öffentliche Interessen entgegenstehen“ und dass „nach Abwägung“ der berührten Interessen ein „unverhältnismäßiger Nachteil“ für den Revisionswerber verbunden wäre. Das Modell liest zwei getrennte Merkmale: zwingende öffentliche Interessen schließen aus, der unverhältnismäßige Nachteil ist die zweite Voraussetzung (`zuerkennung`). Die Gegenlesart (eine einzige Abwägung, in der zwingende Interessen nur ein Gewicht sind) ist nicht abgebildet.
 * **„Nur dann“ (§ 30 Abs 2 Satz 2):** „bedarf nur dann einer Begründung, wenn durch sie Interessen anderer Parteien berührt werden“ kann als notwendige Bedingung (nur dann) oder als genau-dann gelesen werden. Beide Lesarten sind bewiesen (`begruendungNoetig`, `lesarten_unterscheiden_sich_nur_bei_beruehrung`); ohne Berührung stimmen sie überein.
 * **Was bei Abs 7 aus den Abs 1 bis 6 des § 30a wird:** Satz 1 erklärt die Abs 1 bis 6 für nicht anwendbar, wenn das Verwaltungsgericht die Revision für nicht zulässig erklärt hat. Zu den Abs 1 bis 6 gehört auch Abs 3 (unverzügliche Entscheidung über die aufschiebende Wirkung); § 30 Abs 2 Satz 1 verteilt die Zuständigkeit zur Zuerkennung bis zur Vorlage aber weiter auf das Verwaltungsgericht. Das Modell trennt beides (`zustaendig` gilt unabhängig vom Weg, `wegVwG` regelt nur das Vorverfahren); der Text sagt nicht, ob die Pflicht zur „unverzüglichen“ Entscheidung im Fall des Abs 7 entfällt.
@@ -86,17 +87,27 @@ Gelesen und nicht übernommen: RS0036867 (der Rechtssatz besteht nur aus einer �
 * **Feststehend schlägt offen (`zuerkennung_zwingende_interessen_schlagen_offenen_nachteil`):** Stehen zwingende öffentliche Interessen fest entgegen, ist die Pflicht zur Zuerkennung auch bei offenem Nachteil ausgeschlossen. Umgekehrt entscheidet ein feststehender Nachteil nicht, solange das zwingende Interesse offen ist (`zuerkennung_offen_bleibt_offen`). Der Ausgang `keinePflicht` heißt nur, dass Abs 2 Satz 1 keine Pflicht begründet; ein Verbot der Zuerkennung folgt aus dem Text nicht.
 * **Ohne Antrag sagt Abs 2 Satz 1 nichts (`zuerkennung_ohne_antrag`):** Satz 3 und Abs 3 lassen eine Entscheidung von Amts wegen zu (`neuEntscheidungPflicht`, `abaenderungMoeglich`).
 * **Das Vorverfahren hat den engeren Katalog als § 34:** § 30a Abs 1 nennt Fristversäumnis, Unzuständigkeit, entschiedene Sache und fehlende Berechtigung, nicht aber das Fehlen der Voraussetzungen des Art 133 Abs 4 B-VG; diese prüft der Verwaltungsgerichtshof (§ 34 Abs 1, Modul zur Einstellung und Zurückweisung). Hat das Verwaltungsgericht die Revision nicht für zulässig erklärt, entfällt das Vorverfahren ganz (`wegVwG_direktvorlage`).
-* **Formmangel ohne Zurückweisungsgrund führt zur Zurückstellung (`vorpruefung_faelle`):** Ein Zurückweisungsgrund schlägt den Formmangel (`vorpruefung_zurueckweisung_schlaegt_formmangel`); ein versäumter Mängelbehebungsauftrag gilt als Zurückziehung, auch wenn die Behebung später einlangt (`folgeMangelauftrag_grenzen`).
+* **Formmangel ohne Zurückweisungsgrund führt zur Zurückstellung (`vorpruefung_faelle`):** Ein Zurückweisungsgrund schlägt den Formmangel (`vorpruefung_zurueckweisung_schlaegt_formmangel`); ein versäumter Mängelbehebungsauftrag gilt als Zurückziehung, auch wenn die Behebung später einlangt oder übergeben wird; maßgebend ist der Tag der Übergabe an den Zustelldienst (Postlauf nach § 33 Abs 3 AVG, `folgeMangelauftrag_grenzen`, `folgeMangelauftrag_postlauf`).
 * **Revisionsbeantwortung höchstens acht Wochen (`beantwortungsfristEnde_grenzen`):** Bei acht Wochen eine Frist, bei neun keine zulässige Fristsetzung (`none`, nicht „unbegrenzt“); die Vorlage ist erst nach Ablauf aller Fristen möglich (`vorlageNachFristen_grenzen`, am Endtag noch nicht, am Tag danach).
 * **Vorlageantrag (`vorlageantrag_grenzen`):** Zwei Wochen ab Zustellung des Zurückweisungsbeschlusses; am Endtag rechtzeitig, am Tag danach verspätet; ohne Zurückweisung der Revision unzulässig.
 * **Befangenheit (`enthaltung_feststehend_schlaegt_offen`, `enthaltung_ohne_grund_nach_z1_bis_3`):** Ein feststehender Grund nach Z 1 bis 3 macht die Enthaltung zur Pflicht, auch wenn Z 4 offen ist; sonst entscheidet die Wertung der sonstigen wichtigen Gründe. Die Angehörigeneigenschaft kommt aus `AustrianLawLean.AVG.Angehoerige.istAngehoeriger` (§ 36a AVG); bei einem offenen Pflege- oder Wahlverhältnis bleibt Z 1 offen (`enthaltung_z1_angehoeriger_offen`).
 * **Stimmengleichheit (`ablehnungBegruendet_grenzen`):** Bei gleich vielen Stimmen gibt die Stimme des Vorsitzenden den Ausschlag.
+* **Ersatzmitglied (`eintrittErsatzmitglied_faelle`):** Ist die Ablehnung begründet, hat der Präsident den Eintritt des Ersatzmitgliedes zu verfügen; ohne begründete Ablehnung besteht die Pflicht nicht.
+* **Sinngemäße Anwendung (`vorpruefungFuer_sinngemaess`, `vorpruefungFuer_faelle`):** Fristsetzungsanträge sowie Anträge auf Wiederaufnahme und Wiedereinsetzung werden nach Abs 1 und 2 wie die Revision geprüft.
+* **Neue Entscheidung (`neuEntscheidungPflicht_faelle`):** Mit Anstoß hängt die Pflicht an der Wertung der wesentlichen Änderung; ohne Anstoß ordnet Satz 3 nichts an (`none`).
 * **Wer über die Ablehnung entscheidet (`ablehnungsstelle_faelle`):** Der zuständige Senat, außer der Vorsitzende ist abgelehnt oder es verbleiben weniger als drei Mitglieder; dann der nach der Geschäftsverteilung vorgesehene Senat.
 
 **Annahmen:**
 * Die Eingaben des Vorverfahrens (Fristversäumnis, Unzuständigkeit, entschiedene Sache, Berechtigung, Formmangel) sind Ergebnisse einer Prüfung, die das Modell nicht durchführt (`Revisionsmaengel`).
 * Fristen sind Tageszahlen der Bausteine von `AustrianLawLean.AVG.Fristen` (Verschiebung nach § 33 Abs 2 AVG, Postlauf nach § 33 Abs 3 AVG). Die Anwendung beruht auf § 62 Abs 1 VwGG (das AVG ist anzuwenden, soweit das VwGG nichts anderes bestimmt); die Fristbestimmungen im ersten Teil des VwGG (Paket 1) wurden hier nicht gelesen.
 * Zeitpunkte der Verhandlung sind abstrakte Zahlen (`Zeitpunkt`), nicht Datum und Uhrzeit.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 109 Mutanten, 101 gültig, 96 getötet, 5 überlebt, 8 ungültig (Fehler in einer Definition).
+* Überlebt: vier Vertauschungen von Argumenten bei `Wertung.und` oder `Wertung.oder` (äquivalent, die Verknüpfungen sind kommutativ) und in `ablehnungBegruendet` der Vergleich `gegen < fuer` gegen `gegen ≤ fuer`; auch der ist äquivalent, weil im `else`-Zweig `fuer ≠ gegen` gilt.
+* Sätze ohne brechenden Mutanten: `vorpruefungFuer_sinngemaess` (die vier Antragsarten rechnen bewusst gleich; `vorpruefungFuer` hat keinen gültigen Mutanten, der nur diesen Satz bräche, die Fälle in `vorpruefungFuer_faelle` decken die Ausgänge ab).
+* Definitionen ohne gültigen Mutanten: `vorpruefungFuer` (siehe oben) und der Alias `Zeitpunkt`.
 
 ## Nicht modelliert
 
@@ -105,10 +116,8 @@ Gelesen und nicht übernommen: RS0036867 (der Rechtssatz besteht nur aus einer �
 * @nicht-modelliert p30a/abs3: Pflicht, „unverzüglich“ zu entscheiden; der unbestimmte Zeitbegriff hat keine Zahl, die prüfbar wäre
 * @nicht-modelliert p30a/abs6/satz2: Inhalt der Mitteilung über die Vorlage (Hinweis auf unmittelbare Einbringung beim Verwaltungsgerichtshof): Pflichtinhalt eines Schreibens, kein Merkmal einer Prüfung
 * @nicht-modelliert p30a/abs7/satz3: Inhalt der Mitteilung über die Vorlage der außerordentlichen Revision (wie Abs 6 Satz 2)
-* @nicht-modelliert p30a/abs8/satz1: Verweisnorm (Abs 1 und 2 sinngemäß für Fristsetzungsanträge); das Modell hat die Prüfung `vorpruefung` ohne Antragsart, ob die sinngemäße Anwendung Abweichungen verlangt, sagt der Text nicht
 * @nicht-modelliert p30a/abs8/satz2: Vorlagepflicht des Verwaltungsgerichts samt Akten ohne Voraussetzung und Frist
 * @nicht-modelliert p30a/abs8/satz3: Inhalt der Mitteilung über die Vorlage des Fristsetzungsantrages (wie Abs 6 Satz 2)
-* @nicht-modelliert p30a/abs9: Verweisnorm (Abs 1 und 2 sinngemäß für Wiederaufnahme und Wiedereinsetzung), siehe Abs 8 Satz 1
 * @nicht-modelliert p30a/abs10/satz1: Ermessen des Verwaltungsgerichtshofs (Zurückstellen mit Auftrag, „kurze Frist“) ohne Zahl und ohne Voraussetzung außer dem Unterbleiben von Verfahrensschritten
 * @nicht-modelliert p30a/abs10/satz2: Ermessen („wenn dies im Interesse der Zweckmäßigkeit, Raschheit, Einfachheit und Kostenersparnis gelegen ist“): unbestimmte Rechtsbegriffe ohne Folgerung, die sich rechnen ließe
 * @nicht-modelliert p30b/abs2/satz1: Vorlagepflicht samt Akten nach dem Vorlageantrag, ohne Voraussetzung und Frist
@@ -118,7 +127,6 @@ Gelesen und nicht übernommen: RS0036867 (der Rechtssatz besteht nur aus einer �
 * @nicht-modelliert p30c/abs1/satz3: Zulassung der elektronischen Vorlage, technische Form ohne prüfbare Voraussetzung
 * @nicht-modelliert p30c/abs2/satz1: Rückstellung der Akten nach Abschluss des Verfahrens: Pflicht ohne Voraussetzung und Frist
 * @nicht-modelliert p30c/abs2/satz2: Löschung elektronisch übermittelter Akten nach Abschluss: Datenverwaltungspflicht ohne Frist
-* @nicht-modelliert p31/abs2/satz5: Der Präsident verfügt den Eintritt des Ersatzmitgliedes (§ 11 Abs 3, im Text zum ersten Teil des Gesetzes): Organisationsakt ohne eigene Voraussetzung außer der Begründetheit der Ablehnung (siehe `ablehnungBegruendet`)
 * @nicht-modelliert p32/t1: Der Grundsatz, dass der Verwaltungsgerichtshof seine Zuständigkeit in jeder Lage des Verfahrens von Amts wegen wahrnimmt, nennt weder eine Voraussetzung noch eine Frist; die Prüfung der Zuständigkeit steht als Zurückweisungsgrund in `vorpruefung`
 
 Keine Rechtsauskunft. Siehe README.
@@ -275,18 +283,18 @@ inductive Anstoss where
 
 /-- § 30 Abs 2 Satz 3 VwGG: Haben sich die Voraussetzungen, die für die Entscheidung über die aufschiebende Wirkung maßgebend waren, wesentlich geändert
     (`wesentlichGeaendert`, Wertung), ist von Amts wegen oder auf Antrag einer Partei neu zu entscheiden. `ja`: Pflicht; `nein`: Satz 3 begründet keine Pflicht;
-    ohne Anstoß sagt der Satz nichts (`offen`).
+    ohne Anstoß ordnet der Satz nichts an (`none`, nicht „offen“: die Norm ist dann nicht anwendbar).
     @key p30/abs2/satz3 -/
-def neuEntscheidungPflicht (a : Anstoss) (wesentlichGeaendert : Wertung) : Wertung :=
+def neuEntscheidungPflicht (a : Anstoss) (wesentlichGeaendert : Wertung) : Option Wertung :=
   match a with
-  | .keiner => .offen
-  | .vonAmtsWegen => wesentlichGeaendert
-  | .antragPartei => wesentlichGeaendert
+  | .keiner => none
+  | .vonAmtsWegen => some wesentlichGeaendert
+  | .antragPartei => some wesentlichGeaendert
 
-/-- **Satz (Beispiele):** Mit Anstoß hängt die Pflicht an der Wertung; ohne Anstoß bleibt sie offen, auch bei feststehender Änderung. -/
+/-- **Satz (Beispiele):** Mit Anstoß hängt die Pflicht an der Wertung; ohne Anstoß ordnet Satz 3 nichts an (`none`), auch bei feststehender Änderung. -/
 theorem neuEntscheidungPflicht_faelle :
-    neuEntscheidungPflicht .antragPartei .ja = .ja ∧ neuEntscheidungPflicht .vonAmtsWegen .nein = .nein ∧
-    neuEntscheidungPflicht .keiner .ja = .offen ∧ neuEntscheidungPflicht .antragPartei .offen = .offen := by
+    neuEntscheidungPflicht .antragPartei .ja = some .ja ∧ neuEntscheidungPflicht .vonAmtsWegen .nein = some .nein ∧
+    neuEntscheidungPflicht .keiner .ja = none ∧ neuEntscheidungPflicht .antragPartei .offen = some .offen := by
   decide
 
 /-- § 30 Abs 3 VwGG: Der Verwaltungsgerichtshof kann ab Vorlage einen Beschluss nach Abs 2 aufheben oder abändern, wenn er die Voraussetzungen der
@@ -389,18 +397,61 @@ inductive FolgeMangelauftrag where
   deriving DecidableEq, Repr
 
 /-- § 30a Abs 2 Satz 1 zweiter Halbsatz VwGG: Die Versäumung der Frist gilt als Zurückziehung. `fristEnde`: letzter Tag der gesetzten Frist;
-    `behobenAm`: Tag, an dem die Behebung einlangte (`none`: noch nicht); `heute`: der Tag der Beurteilung. Die „kurze Frist“ ist ein Eingang, kein Wert.
+    `uebergabeAm`: Tag, an dem die Behebung dem Zustelldienst übergeben wurde (`none`: noch nicht); `heute`: der Tag der Beurteilung.
+    Für die Frist zur Behebung gilt § 33 Abs 3 AVG wie bei `vorlageantrag`: Die Übergabe am Endtag wahrt die Frist, der Postlauf zählt nicht
+    (`AustrianLawLean.AVG.Fristen.rechtzeitigMitPostlauf`). Die „kurze Frist“ ist ein Eingang, kein Wert.
     @key p30a/abs2/satz1 -/
-def folgeMangelauftrag (fristEnde heute : Tag) (behobenAm : Option Tag) : FolgeMangelauftrag :=
-  match behobenAm with
-  | some t => if t ≤ fristEnde then .behoben else .alsZurueckgezogen
+def folgeMangelauftrag (fristEnde heute : Tag) (uebergabeAm : Option Tag) : FolgeMangelauftrag :=
+  match uebergabeAm with
+  | some t => if rechtzeitigMitPostlauf fristEnde t then .behoben else .alsZurueckgezogen
   | none => if heute ≤ fristEnde then .fristLaeuft else .alsZurueckgezogen
 
-/-- **Satz (Grenzfälle, beidseitig):** Behebung am Endtag fristgerecht, am Tag danach versäumt; ohne Behebung am Endtag noch laufend, am Tag danach
+/-- **Satz (Grenzfälle, beidseitig):** Übergabe am Endtag fristgerecht, am Tag danach versäumt; ohne Behebung am Endtag noch laufend, am Tag danach
     als zurückgezogen. -/
 theorem folgeMangelauftrag_grenzen :
     folgeMangelauftrag 100 100 (some 100) = .behoben ∧ folgeMangelauftrag 100 101 (some 101) = .alsZurueckgezogen ∧
     folgeMangelauftrag 100 100 none = .fristLaeuft ∧ folgeMangelauftrag 100 101 none = .alsZurueckgezogen := by
+  decide
+
+/-- **Satz (Postlauf):** Wurde die Behebung am Endtag übergeben und beurteilt man am Tag danach (die Behebung langt erst jetzt ein), gilt die Frist als
+    gewahrt; die Zurückziehungsfiktion greift nicht zu früh. Wurde sie erst am Tag nach dem Endtag übergeben, ist die Frist versäumt. -/
+theorem folgeMangelauftrag_postlauf :
+    folgeMangelauftrag 100 101 (some 100) = .behoben ∧ folgeMangelauftrag 100 105 (some 101) = .alsZurueckgezogen := by
+  decide
+
+/-- Die Art des Antrags, auf den die Prüfung nach § 30a Abs 1 und 2 angewandt wird. -/
+inductive Antragsart where
+  /-- Die Revision (unmittelbar, Abs 1 und 2). -/
+  | revision
+  /-- Der Fristsetzungsantrag (Abs 8 Satz 1). -/
+  | fristsetzungsantrag
+  /-- Der Antrag auf Wiederaufnahme des Verfahrens (Abs 9). -/
+  | wiederaufnahme
+  /-- Der Antrag auf Wiedereinsetzung in den vorigen Stand (Abs 9). -/
+  | wiedereinsetzung
+  deriving DecidableEq, Repr
+
+/-- § 30a Abs 8 Satz 1 und Abs 9 VwGG: Auf Fristsetzungsanträge und auf Anträge auf Wiederaufnahme oder Wiedereinsetzung sind Abs 1 und 2 sinngemäß anzuwenden.
+    Das Modell liest „sinngemäß“ als dieselbe Rechnung wie bei der Revision (`vorpruefung`), mit denselben Gründen und Folgen; Abweichungen nennt der Text nicht
+    (Lesart, siehe Spannungen).
+    @key p30a/abs8/satz1
+    @key p30a/abs9 -/
+def vorpruefungFuer (a : Antragsart) (m : Revisionsmaengel) : Vorpruefung :=
+  match a with
+  | .revision => vorpruefung m
+  | .fristsetzungsantrag => vorpruefung m
+  | .wiederaufnahme => vorpruefung m
+  | .wiedereinsetzung => vorpruefung m
+
+/-- **Satz (sinngemäß gleich):** Für jede Antragsart gilt die Prüfung der Revision; Beispiele für alle drei Ausgänge je Antragsart. -/
+theorem vorpruefungFuer_sinngemaess (a : Antragsart) (m : Revisionsmaengel) : vorpruefungFuer a m = vorpruefung m := by
+  cases a <;> rfl
+
+theorem vorpruefungFuer_faelle :
+    vorpruefungFuer .fristsetzungsantrag ⟨true, false, false, false, false⟩ = .zurueckweisen ∧
+    vorpruefungFuer .wiederaufnahme ⟨false, false, false, false, true⟩ = .zurueckstellenZurBehebung ∧
+    vorpruefungFuer .wiedereinsetzung ⟨false, false, false, false, false⟩ = .fortgang ∧
+    vorpruefungFuer .revision ⟨false, false, true, false, true⟩ = .zurueckweisen := by
   decide
 
 /-- Der Weg einer Revision beim Verwaltungsgericht. -/
@@ -570,6 +621,17 @@ def ablehnungBegruendet (fuer gegen : Nat) (vorsitzFuer : Bool) : Bool :=
 theorem ablehnungBegruendet_grenzen :
     ablehnungBegruendet 3 2 false = true ∧ ablehnungBegruendet 2 3 true = false ∧
     ablehnungBegruendet 2 2 true = true ∧ ablehnungBegruendet 2 2 false = false := by
+  decide
+
+/-- § 31 Abs 2 Satz 5 VwGG: Beschließt der hiezu berufene Senat, dass die Ablehnung begründet ist, hat der Präsident den Eintritt des Ersatzmitgliedes (§ 11 Abs 3, im Text
+    zum ersten Teil des Gesetzes) zu verfügen. Wahr: Der Präsident ist zur Verfügung des Eintritts verpflichtet; Eingänge wie bei `ablehnungBegruendet`.
+    @key p31/abs2/satz5 -/
+def eintrittErsatzmitgliedZuVerfuegen (fuer gegen : Nat) (vorsitzFuer : Bool) : Bool := ablehnungBegruendet fuer gegen vorsitzFuer
+
+/-- **Satz (Grenzfälle, beidseitig):** Pflicht nur bei begründeter Ablehnung (Mehrheit oder Gleichstand mit Stimme des Vorsitzenden dafür). -/
+theorem eintrittErsatzmitglied_faelle :
+    eintrittErsatzmitgliedZuVerfuegen 3 2 false = true ∧ eintrittErsatzmitgliedZuVerfuegen 2 3 true = false ∧
+    eintrittErsatzmitgliedZuVerfuegen 2 2 true = true ∧ eintrittErsatzmitgliedZuVerfuegen 2 2 false = false := by
   decide
 
 /-- Der Senat, der über die Ablehnung entscheidet. -/

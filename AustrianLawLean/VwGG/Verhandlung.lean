@@ -52,9 +52,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 39 (4 Treffer), § 40 (0 Treffer), § 41 (1 Treffer); 0 Treffer heißt nur, dass unter der Norm „VwGG §40“ im RIS (Justiz) nichts verzeichnet ist. Nicht abgefragt: VwGH und VfGH (hier fehlt die wichtigere Rechtsprechung zum Absehen von der Verhandlung). Die Rechtssätze zu § 39 sind Entscheidungen des Europäischen Gerichtshofs für Menschenrechte (im RIS Justiz als „AUSL“ geführt) und beziehen sich auf frühere Fassungen des § 39 Abs 2:
-* § 39, OGH **RS0121317** (`ECLI:AT:AUSL000:2003:RS0121317`, Bsw43454/98; 2003-04-10): »Art 6 MRK ist anwendbar auf ein Verfahren über die Bewilligung der freiberuflichen Ausübung eines Berufs (hier: Physiotherapeut). Es besteht daher Anspruch auf eine mündliche Verhandlung, wenn der Bsf dies beantragt hat und nichts darauf hindeutet, dass der Gegenstand des Verfahrens seiner Art nach besser in einem schriftlichen Verfahren abgehandelt werden könnte. Bakker gegen Österreich.« Gelesen: Art 6 EMRK gibt Anspruch auf eine mündliche Verhandlung, wenn sie beantragt wurde und nichts darauf hindeutet, dass der Gegenstand besser schriftlich abgehandelt werden könnte. Das ist die Grenze, die § 39 Abs 2 Z 6 heute im Wortlaut zieht (Konventionsmaßstab neben der Frage, ob die Erörterung etwas klärt); das Modell führt beides als Wertungen (`absehenMoeglich`).
-* § 39, OGH **RS0120986** (`ECLI:AT:AUSL000:1997:RS0120986`, Bsw14696/89; 1997-04-23): »Der österreichische Vorbehalt zu Art 6 Abs 1 MRK ist auf § 39 Abs 2 Z 6 VwGG nicht anwendbar.« Gelesen: Der österreichische Vorbehalt zu Art 6 Abs 1 EMRK greift bei § 39 Abs 2 Z 6 nicht. Damit steht die Konventionsgrenze nicht zur Disposition des Vorbehalts; heute nennt Z 6 Art 6 EMRK und Art 47 GRC ausdrücklich als Grenze.
-* § 39, OGH **RS0120985** (`ECLI:AT:AUSL000:1997:RS0120985`, Bsw14696/89; Bsw22811/93; 1999-11-30): »Die Verweigerung einer mündlichen Verhandlung vor dem österreichischen VwGH in einem Zusammenlegungsverfahren verletzt das Recht auf eine mündliche Verhandlung.« Gelesen: Die Verweigerung der mündlichen Verhandlung in einem Zusammenlegungsverfahren verletzte das Recht auf mündliche Verhandlung. Ein Anwendungsfall derselben Grenze, nicht als eigener Satz modelliert.
+* § 39, EGMR (im RIS Justiz) **RS0121317** (`ECLI:AT:AUSL000:2003:RS0121317`, Bsw43454/98; 2003-04-10): »Art 6 MRK ist anwendbar auf ein Verfahren über die Bewilligung der freiberuflichen Ausübung eines Berufs (hier: Physiotherapeut). Es besteht daher Anspruch auf eine mündliche Verhandlung, wenn der Bsf dies beantragt hat und nichts darauf hindeutet, dass der Gegenstand des Verfahrens seiner Art nach besser in einem schriftlichen Verfahren abgehandelt werden könnte. Bakker gegen Österreich.« Gelesen: Art 6 EMRK gibt Anspruch auf eine mündliche Verhandlung, wenn sie beantragt wurde und nichts darauf hindeutet, dass der Gegenstand besser schriftlich abgehandelt werden könnte. Das ist die Grenze, die § 39 Abs 2 Z 6 heute im Wortlaut zieht (Konventionsmaßstab neben der Frage, ob die Erörterung etwas klärt); das Modell führt beides als Wertungen (`absehenMoeglich`).
+* § 39, EGMR (im RIS Justiz) **RS0120986** (`ECLI:AT:AUSL000:1997:RS0120986`, Bsw14696/89; 1997-04-23): »Der österreichische Vorbehalt zu Art 6 Abs 1 MRK ist auf § 39 Abs 2 Z 6 VwGG nicht anwendbar.« Gelesen: Der österreichische Vorbehalt zu Art 6 Abs 1 EMRK greift bei § 39 Abs 2 Z 6 nicht. Damit steht die Konventionsgrenze nicht zur Disposition des Vorbehalts; heute nennt Z 6 Art 6 EMRK und Art 47 GRC ausdrücklich als Grenze.
+* § 39, EGMR (im RIS Justiz) **RS0120985** (`ECLI:AT:AUSL000:1997:RS0120985`, Bsw14696/89; Bsw22811/93; 1999-11-30): »Die Verweigerung einer mündlichen Verhandlung vor dem österreichischen VwGH in einem Zusammenlegungsverfahren verletzt das Recht auf eine mündliche Verhandlung.« Gelesen: Die Verweigerung der mündlichen Verhandlung in einem Zusammenlegungsverfahren verletzte das Recht auf mündliche Verhandlung. Ein Anwendungsfall derselben Grenze, nicht als eigener Satz modelliert.
 * § 41, OGH **RS0082048** (`ECLI:AT:OGH0002:1995:RS0082048`, 1Ob7/95; 1995-05-29): »Die Bindung des VwGH an die Sachverhaltsannahme der Behörde besteht jedoch nur insoweit, als die Behörde den Sachverhalt in einem von wesentlichen Mängeln freien Verfahren feststellte. Auch behauptete Aktenwidrigkeiten gehören zu jenen Beschwerdepunkten, die einer inhaltlichen Nachprüfung durch den VwGH unterliegen.« Gelesen (OGH, zu einem Bescheid nach altem Recht): Die Bindung an den Sachverhalt besteht nur, wenn er in einem von wesentlichen Mängeln freien Verfahren festgestellt wurde; behauptete Aktenwidrigkeiten sind inhaltlich zu überprüfen. Das passt zum Vorbehalt in § 41 Satz 1 (Verfahrensvorschriften, § 42 Abs 2 Z 3); im Modell ist der Verfahrensmangel Eingang von `bindungAnSachverhalt`.
 Gelesen und nicht übernommen: RS0120814 (§ 39: Vorbehalt zu Art 6 EMRK beim Agrarverfahrensgesetz, nicht beim VwGG).
 
@@ -69,23 +69,30 @@ Gelesen und nicht übernommen: RS0120814 (§ 39: Vorbehalt zu Art 6 EMRK beim Ag
 
 ## Befunde
 
-* **Verhandlung auf Antrag oder von Amts wegen (`verhandlungspflicht_faelle`):** Nach Abschluss des Vorverfahrens ist zu verhandeln, wenn ein zeitgerechter, nicht wirksam zurückgezogener Antrag vorliegt oder der Berichter oder Vorsitzende sie für zweckmäßig erachtet oder der Senat sie beschließt; ein feststehender Grund schlägt eine offene Wertung. Läuft das Vorverfahren noch, ist die Pflicht noch nicht fällig.
+* **Verhandlung auf Antrag oder von Amts wegen (`verhandlungspflicht_faelle`):** Nach Abschluss des Vorverfahrens ist zu verhandeln, wenn ein zeitgerechter, nicht wirksam zurückgezogener Antrag vorliegt oder der Berichter oder Vorsitzende sie für zweckmäßig erachtet oder der Senat sie beschließt; ein feststehender Grund schlägt eine offene Wertung. Läuft das Vorverfahren noch, ist die Pflicht noch nicht fällig. Ein Antrag allein verpflichtet nur vorbehaltlich des § 39 Abs 2: Liegt ein Grund zum Absehen vor, entfällt die Pflicht ungeachtet des Antrags (`verhandlungspflichtNachAbs2_faelle`).
 * **Zeitgrenze des Antrags (`antragZeitgerecht_grenzen`):** Am Endtag der Revisionsfrist (Revisionswerber) bzw. der Beantwortungsfrist (andere Partei) noch zeitgerecht, am Tag danach nicht.
 * **Zurückziehung (`zurueckziehungErlaubt_grenzen`):** Nur, wenn alle anderen Parteien zustimmen.
 * **Absehen von der Verhandlung (`absehenMoeglich_faelle`, `absehenMoeglich_feststehend_schlaegt_offen`):** Die Gründe der Z 1 bis Z 4 hängen an der Art der Erledigung, Z 5 an Aufhebung ohne Beantwortung, Z 6 an der Wertung, dass die Erörterung nichts klärt und die Konvention nicht entgegensteht; eine feststehende Erledigungsart schlägt die offenen Wertungen der Z 6.
 * **Wiederholung vor dem verstärkten Senat (`wiederholung_faelle`):** Nur wenn zuvor vor dem Fünfersenat verhandelt wurde, und dann nur auf Beschluss des verstärkten Senats; sonst nicht geregelt (`none`).
 * **Ausbleiben (`verhandlungDurchfuehrbar_faelle`):** Das Ausbleiben von Parteien steht der Verhandlung nicht entgegen, wenn ordnungsgemäß geladen wurde; ohne Ladung sagt Abs 2 nichts (`none`).
-* **Ausschluss der Öffentlichkeit (`ausschlussZulaessig_faelle`):** Nur aus den aufgezählten Gründen und nur, soweit geboten (Wertung); jeder andere Grund ist ausgeschlossen. Das Verbreitungsverbot greift nur nach einem Ausschluss (`verbreitungsverbot_faelle`).
+* **Ausschluss der Öffentlichkeit (`ausschlussZulaessig_faelle`):** Nur aus den aufgezählten Gründen und nur, soweit geboten (Wertung); jeder andere Grund ist ausgeschlossen. Das Verbreitungsverbot greift nur nach einem Ausschluss; ohne Ausschluss ordnet Abs 4c nichts an (`none`, `verbreitungsverbot_faelle`).
 * **Vertrauenspersonen (`anspruchAufVertrauenspersonen_grenzen`):** Je Partei bis zu drei.
 * **Technische Verhandlung (`videoverhandlungMoeglich_faelle`, `einverstaendnisGilt_grenzen`):** Nur mit Einverständnis und technischer Möglichkeit, außer das persönliche Erscheinen ist zweckmäßiger oder erforderlich; das Einverständnis gilt als erteilt, wenn nicht binnen der Frist widersprochen wird.
 * **Niederschrift (`niederschriftVollstaendig_faelle`):** Alle sechs Bestandteile; fehlt einer, ist sie unvollständig.
 * **Vertagung (`vertagung_faelle`):** Im Zuge der Verhandlung beschließt sie der Senat, sonst verfügt sie der Vorsitzende; zulässig nur aus erheblichen Gründen (Wertung).
+* **Anhörung und Vertagung (`anhoerungNoetig_faelle`, `vertagungNachAnhoerung_faelle`):** Ist die Anhörung nötig, ist erforderlichenfalls zu vertagen; ohne nötige Anhörung keine Vertagung.
 * **Prüfungsumfang (`bindungAnSachverhalt_faelle`, `anhoerungNoetig_faelle`):** Der Verwaltungsgerichtshof prüft auf Grund des vom Verwaltungsgericht angenommenen Sachverhalts, außer bei Unzuständigkeit oder Verfahrensvorschriftenverletzung (dann ordnet § 41 nichts an, siehe § 42 Abs 2 Z 2 und 3); Parteien sind zu hören, wenn ihnen maßgebende Gründe bisher nicht bekannt gegeben wurden.
 
 **Annahmen:**
 * Die Revisionsfrist und die Beantwortungsfrist sind Eingaben (Tageszahlen); die Rechnung folgt `AustrianLawLean.AVG.Fristen`.
 * Die Art der Erledigung (§ 39 Abs 2) ist die vom Gericht beabsichtigte, nicht das Ergebnis einer Prüfung; „nach der ständigen Rechtsprechung“ (Z 4) ist durch die Wahl der Erledigungsart `aufhebungStaendigeRechtsprechung` bestimmt.
 * Die Organisationsnormen des § 40 (Anordnung, Ladung, Senat, Leitung, Sitzungspolizei, Beschlüsse über Anträge) sind nicht als Prüfung, sondern nur zitiert.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 91 Mutanten, 85 gültig, 82 getötet, 3 überlebt, 6 ungültig (Fehler in einer Definition).
+* Überlebt: drei Vertauschungen von Argumenten bei `Wertung.und` oder `Wertung.oder` (äquivalent, die Verknüpfungen sind kommutativ).
+* Sätze ohne brechenden Mutanten: `imRahmenDerRevisionspunkte_faelle` (`imRahmenDerRevisionspunkte` gibt die Rechnung von `AustrianLawLean.VwGG.Einstellung.pruefungsgegenstand` weiter und hat keinen gültigen Mutanten; ein handgemachter Mutant mit leerer Liste bricht den Satz).
 
 ## Nicht modelliert
 
@@ -160,7 +167,8 @@ inductive Verhandlungspflicht where
   deriving DecidableEq, Repr
 
 /-- § 39 Abs 1 Satz 1, Z 1 und Z 2 VwGG: Nach Abschluss des Vorverfahrens ist zu verhandeln, wenn ein zeitgerechter und nicht wirksam zurückgezogener Antrag vorliegt (Z 1) oder der Berichter oder
-    der Vorsitzende die Verhandlung für zweckmäßig erachtet (`zweckmaessig`, Wertung) oder der Senat sie beschließt (Z 2).
+    der Vorsitzende die Verhandlung für zweckmäßig erachtet (`zweckmaessig`, Wertung) oder der Senat sie beschließt (Z 2). Dieses Ergebnis gilt vorbehaltlich des
+    § 39 Abs 2 (Absehen trotz Antrag): siehe `verhandlungspflichtNachAbs2`.
     @key p39/abs1/satz1
     @key p39/abs1/z1/satz1
     @key p39/abs1/z2 -/
@@ -263,6 +271,25 @@ theorem absehenMoeglich_feststehend_schlaegt_offen (b : Bool) :
     absehenMoeglich .einstellung b .offen .offen = .ja ∧ absehenMoeglich .aufhebungStaendigeRechtsprechung b .offen .offen = .ja := by
   cases b <;> decide
 
+/-- § 39 Abs 1 und Abs 2 VwGG, verbundene Sicht: Eine Pflicht zur Verhandlung allein aus einem Parteiantrag (Abs 1 Z 1; `nurAufAntrag`: weder Zweckmäßigkeit noch
+    Senatsbeschluss tragen sie) steht unter dem Vorbehalt des Abs 2: Liegt einer der Gründe zum Absehen vor (`absehen`, Wertung aus `absehenMoeglich`), entfällt sie
+    ungeachtet des Antrags. Ist das Absehen feststehend möglich, bleibt keine Pflicht; ist es offen, bleibt auch die Pflicht offen. Jede andere Lage von Abs 1 bleibt unberührt.
+    Ob der Gerichtshof von der Möglichkeit Gebrauch macht, ist sein Ermessen (siehe Spannungen).
+    @key p39/abs2/satz1 -/
+def verhandlungspflichtNachAbs2 (p : Verhandlungspflicht) (nurAufAntrag : Bool) (absehen : Wertung) : Verhandlungspflicht :=
+  match p, nurAufAntrag, absehen with
+  | .durchzufuehren, true, .ja => .keinePflicht
+  | .durchzufuehren, true, .offen => .offen
+  | q, _, _ => q
+
+/-- **Satz (Vorbehalt des Abs 2):** Ein reiner Antrag verpflichtet nicht, wenn Absehen möglich ist; ist es offen, bleibt die Pflicht offen; Zweckmäßigkeit oder Senatsbeschluss
+    (nicht nur Antrag) bleiben bestehen; ein laufendes Vorverfahren und eine nicht begründete Pflicht bleiben unberührt. -/
+theorem verhandlungspflichtNachAbs2_faelle :
+    verhandlungspflichtNachAbs2 .durchzufuehren true .ja = .keinePflicht ∧ verhandlungspflichtNachAbs2 .durchzufuehren true .offen = .offen ∧
+    verhandlungspflichtNachAbs2 .durchzufuehren true .nein = .durchzufuehren ∧ verhandlungspflichtNachAbs2 .durchzufuehren false .ja = .durchzufuehren ∧
+    verhandlungspflichtNachAbs2 .keinePflicht true .ja = .keinePflicht ∧ verhandlungspflichtNachAbs2 .vorverfahrenLaeuft true .ja = .vorverfahrenLaeuft := by
+  decide
+
 /-- § 39 Abs 3 VwGG: Hat eine Verhandlung vor dem Fünfersenat stattgefunden, ist sie vor dem verstärkten Senat nur zu wiederholen, wenn der verstärkte Senat dies beschließt. `none`: ohne Verhandlung
     vor dem Fünfersenat regelt Abs 3 nichts.
     @key p39/abs3 -/
@@ -278,6 +305,7 @@ theorem wiederholung_faelle :
 
 /-- § 40 Abs 2 Satz 2 VwGG: Das Ausbleiben von Parteien steht der Verhandlung und Entscheidung nicht entgegen. Eingänge: ordnungsgemäß geladen, Partei ausgeblieben. `some true`: durchführbar;
     `none`: ohne ordnungsgemäße Ladung sagt Abs 2 nichts.
+    Bewusst unabhängig vom zweiten Eingang: Ob die Partei erscheint, ist nach dem Satz ohne Einfluss.
     @key p40/abs2/satz2 -/
 def verhandlungDurchfuehrbar : Bool → Bool → Option Bool
   | true, _ => some true
@@ -331,15 +359,16 @@ theorem anspruchAufVertrauenspersonen_grenzen :
     anspruchAufVertrauenspersonen 2 = 2 ∧ anspruchAufVertrauenspersonen 3 = 3 ∧ anspruchAufVertrauenspersonen 4 = 3 := by
   decide
 
-/-- § 40 Abs 4c VwGG: Wurde die Öffentlichkeit ausgeschlossen, ist es untersagt, daraus Umstände weiterzuverbreiten, soweit dies aus den Gründen des Abs 4 geboten ist (Wertung). `offen`: ohne Ausschluss
-    ordnet Abs 4c nichts an.
+/-- § 40 Abs 4c VwGG: Wurde die Öffentlichkeit ausgeschlossen, ist es untersagt, daraus Umstände weiterzuverbreiten, soweit dies aus den Gründen des Abs 4 geboten ist (Wertung). `none`: ohne Ausschluss
+    ordnet Abs 4c nichts an (`none`, nicht „offen“).
     @key p40/abs4c -/
-def verbreitungsverbot (oeffentlichkeitAusgeschlossen : Bool) (gebotenAusGruendenAbs4 : Wertung) : Wertung :=
-  if oeffentlichkeitAusgeschlossen then gebotenAusGruendenAbs4 else .offen
+def verbreitungsverbot (oeffentlichkeitAusgeschlossen : Bool) (gebotenAusGruendenAbs4 : Wertung) : Option Wertung :=
+  if oeffentlichkeitAusgeschlossen then some gebotenAusGruendenAbs4 else none
 
 /-- **Satz (alle Ausgänge):** Nach Ausschluss nach der Wertung; ohne Ausschluss nicht geregelt. -/
 theorem verbreitungsverbot_faelle :
-    verbreitungsverbot true .ja = .ja ∧ verbreitungsverbot true .nein = .nein ∧ verbreitungsverbot false .ja = .offen := by
+    verbreitungsverbot true .ja = some .ja ∧ verbreitungsverbot true .nein = some .nein ∧ verbreitungsverbot true .offen = some .offen ∧
+    verbreitungsverbot false .ja = none := by
   decide
 
 /-- § 40 Abs 6a Satz 1 VwGG: Die Verhandlung kann mit Einverständnis der Parteien nach Maßgabe der technischen Möglichkeiten unter Verwendung technischer Einrichtungen zur Wort- und Bildübertragung
@@ -438,6 +467,18 @@ theorem imRahmenDerRevisionspunkte_faelle :
     @key p41/t1/satz2 -/
 def anhoerungNoetig (gruendeKoennenMassgebendSein : Wertung) (bisherBekanntGegeben : Bool) : Wertung :=
   Wertung.und gruendeKoennenMassgebendSein (Wertung.ofBool (!bisherBekanntGegeben))
+
+/-- § 41 Satz 2 VwGG, zweiter Teil: Erforderlichenfalls ist eine Vertagung anzuordnen. Sie kommt nur in Betracht, wenn die Anhörung nötig ist (`anhoerung`, Wertung aus `anhoerungNoetig`)
+    und die Vertagung erforderlich ist (`vertagungErforderlich`, Wertung). Ohne nötige Anhörung ist keine Vertagung anzuordnen.
+    @key p41/t1/satz2 -/
+def vertagungNachAnhoerung (anhoerung vertagungErforderlich : Wertung) : Wertung :=
+  Wertung.und anhoerung vertagungErforderlich
+
+/-- **Satz (alle Ausgänge, feststehend schlägt offen):** Ohne nötige Anhörung keine Vertagung, auch bei offener Erforderlichkeit; mit nötiger Anhörung entscheidet die Erforderlichkeit. -/
+theorem vertagungNachAnhoerung_faelle :
+    vertagungNachAnhoerung .nein .offen = .nein ∧ vertagungNachAnhoerung .ja .ja = .ja ∧ vertagungNachAnhoerung .ja .nein = .nein ∧
+    vertagungNachAnhoerung .ja .offen = .offen ∧ vertagungNachAnhoerung .offen .nein = .nein := by
+  decide
 
 /-- **Satz (alle Ausgänge, feststehend schlägt offen):** Bereits bekannt gegebene Gründe: keine Anhörung, auch bei offener Wertung. -/
 theorem anhoerungNoetig_faelle :

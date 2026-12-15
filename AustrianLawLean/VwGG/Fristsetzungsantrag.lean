@@ -53,9 +53,10 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38, § 38
 ## Spannungen
 
 **Wortlautfragen, nicht entschieden:**
-* **Beginn der Frist des § 38 Abs 1:** Der Text nennt Dauer („binnen sechs Monaten“ oder die gesetzlich bestimmte Frist), aber nicht den Beginn. Das Modell nimmt den Beginn als Eingang (Eingang der Beschwerde, wie bei der Entscheidungsfrist nach § 8 VwGVG) und führt ihn als Eingabe `beginn`.
+* **Beginn der Frist des § 38 Abs 1:** Der Text nennt Dauer („binnen sechs Monaten“ oder die gesetzlich bestimmte Frist), aber nicht den Beginn. Das Modell nimmt den Beginn als Eingang (Eingang der Beschwerde, wie bei der Entscheidungsfrist nach § 8 VwGVG) und führt ihn als Eingabe (Beginn).
 * **Verschiebung des Fristendes:** Der Endtag verschiebt sich über freie Tage nach den Bausteinen der Entscheidungsfrist im VwGVG (`AustrianLawLean.VwGVG.Beschwerde.entscheidungsfristEnde`), nicht, weil § 38 es sagt, sondern wegen der Anwendung des AVG nach § 62 Abs 1 VwGG; ob das für diese Frist gilt, ist nicht entschieden.
 * **Geltung des Eingangssatzes in Abs 2 Z 3:** „in Verwaltungsstrafsachen und Finanzstrafsachen“ steht vor lit a und lit b; das Modell liest, dass der Satz beide Buchstaben einschränkt (`nichtEingerechnet_z3_nur_in_strafsachen`).
+* **Beginn der Auftragsfrist (§ 38 Abs 4 Satz 2):** Der Text sagt nur, die Frist betrage bis zu drei Monate (vier Wochen). Das Modell lässt sie mit der Zustellung des Auftrags an das Verwaltungsgericht beginnen (Lesart nach § 62 Abs 1 VwGG iVm den Fristbausteinen des AVG, der Ereignistag zählt nicht mit); der Beginn ist eine Eingabe.
 * **Einmalige Verlängerung (§ 38 Abs 4 Satz 3):** Der Text begrenzt die Zahl der Verlängerungen, nicht ihre Dauer.
 * **Nicht begonnene Revisionsfrist (§ 38a Abs 3 Z 1 lit b, Abs 4 Satz 2):** Abs 3 Z 1 lit b sagt, die Revisionsfrist beginne nicht zu laufen oder werde unterbrochen; Abs 4 Satz 2 lässt nur die „unterbrochene“ Revisionsfrist „neu“ laufen. Wann die nicht begonnene Frist beginnt, sagt der Text nicht (`revisionsfristEndeNachKundmachung` gibt dafür `none`).
 
@@ -75,8 +76,14 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38, § 38
 
 **Annahmen:**
 * Zeiträume der Nichteinrechnung überschneiden sich nicht (sonst würden Tage doppelt gezählt); ein Zeitraum zählt von seinem ersten bis zu seinem letzten Tag einschließlich.
-* Die Länge der Revisionsfrist (§ 26, im Text zum ersten Teil des Gesetzes, nicht gelesen) ist Eingabe `wochen`; die Revisionsfrist läuft nach den Bausteinen von `AustrianLawLean.AVG.Fristen` (Ereignistag zählt nicht mit).
+* Die Länge der Revisionsfrist (§ 26, im Text zum ersten Teil des Gesetzes, nicht gelesen) ist eine Eingabe (Zahl der Wochen); die Revisionsfrist läuft nach den Bausteinen von `AustrianLawLean.AVG.Fristen` (Ereignistag zählt nicht mit).
 * Die Wertungen (erhebliche Anzahl, Beeinflussbarkeit, Aufschub, Nachweis der Gründe, Anwendung der Bestimmung) sind Eingaben ohne Voreinstellung.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 81 Mutanten, 76 gültig, 73 getötet, 3 überlebt, 5 ungültig (Fehler in einer Definition).
+* Überlebt: drei Vertauschungen von Argumenten bei `Wertung.und` oder `Wertung.oder` (äquivalent, die Verknüpfungen sind kommutativ).
+* Sätze ohne brechenden Mutanten: keiner. Das Entfernen der Verschiebung des Fristendes in `auftragsfristZulaessig` bricht jetzt `auftragsfristZulaessig_wochenende_vier_wochen` und `auftragsfristZulaessig_wochenende_drei_monate`.
 
 ## Nicht modelliert
 
@@ -209,19 +216,35 @@ theorem inhaltFristsetzungsantrag_faelle :
 
 /-- § 38 Abs 4 Satz 2 VwGG: Dem Verwaltungsgericht ist aufzutragen, binnen einer Frist von bis zu drei Monaten, in Verfahren nach Art 130 Abs 1a B-VG von bis zu vier
     Wochen, das Erkenntnis oder den Beschluss zu erlassen. Wahr: das gesetzte Ende (`gesetztesEnde`, Tag) liegt nicht nach dem spätesten zulässigen Ende;
-    `beginn`: der Tag des Auftrags.
+    `zustellung`: der Tag der Zustellung des Auftrags an das Verwaltungsgericht (Lesart, siehe Spannungen). Das späteste Ende rückt nach § 33 Abs 2 AVG auf den
+    nächsten Arbeitstag.
     @key p38/abs4/satz2 -/
-def auftragsfristZulaessig (k : Kalender) (beginn : Datum) (art130Abs1a : Bool) (gesetztesEnde : Tag) : Bool :=
-  if art130Abs1a then decide (gesetztesEnde ≤ verschiebe k maxVerschiebung (beginn.toTag + 28))
-  else decide (gesetztesEnde ≤ verschiebe k maxVerschiebung (plusMonate beginn 3).toTag)
+def auftragsfristZulaessig (k : Kalender) (zustellung : Datum) (art130Abs1a : Bool) (gesetztesEnde : Tag) : Bool :=
+  if art130Abs1a then decide (gesetztesEnde ≤ verschiebe k maxVerschiebung (zustellung.toTag + 28))
+  else decide (gesetztesEnde ≤ verschiebe k maxVerschiebung (plusMonate zustellung 3).toTag)
 
-/-- **Satz (Grenzfälle, beidseitig):** Auftrag am Montag, 7. 12. 2026: drei Monate enden Sonntag, 7. 3. 2027, verschoben auf Montag, 8. 3. 2027; vier Wochen enden Montag,
-    4. 1. 2027. Am letzten Tag zulässig, einen Tag später nicht; bei Auftrag am Dienstag, 8. 12. 2026 enden vier Wochen am Dienstag, 5. 1. 2027 (ohne Verschiebung). -/
+/-- **Satz (Grenzfälle, beidseitig):** Zustellung am Montag, 7. 12. 2026: drei Monate enden Sonntag, 7. 3. 2027, verschoben auf Montag, 8. 3. 2027; vier Wochen enden Montag,
+    4. 1. 2027. Am letzten Tag zulässig, einen Tag später nicht; bei Zustellung am Dienstag, 8. 12. 2026 enden vier Wochen am Dienstag, 5. 1. 2027 (ohne Verschiebung). -/
 theorem auftragsfristZulaessig_grenzen :
     let b : Datum := ⟨2026, 12, 7⟩
     auftragsfristZulaessig kalender2026 b false (tagNr 2027 3 8) = true ∧ auftragsfristZulaessig kalender2026 b false (tagNr 2027 3 9) = false ∧
     auftragsfristZulaessig kalender2026 b true (tagNr 2027 1 4) = true ∧ auftragsfristZulaessig kalender2026 b true (tagNr 2027 1 5) = false ∧
     auftragsfristZulaessig kalender2026 ⟨2026, 12, 8⟩ true (tagNr 2027 1 5) = true ∧ auftragsfristZulaessig kalender2026 ⟨2026, 12, 8⟩ true (tagNr 2027 1 6) = false := by
+  decide +kernel
+
+/-- **Satz (Fristende auf einem freien Tag, vier Wochen):** Bei Zustellung am Samstag, 5. 12. 2026 fallen vier Wochen auf Samstag, 2. 1. 2027; das späteste Ende ist
+    Montag, 4. 1. 2027 (Sonntag, 3. 1. ist frei). Der Montag ist noch zulässig, der Dienstag nicht; ohne die Verschiebung wäre schon der Montag zu spät. -/
+theorem auftragsfristZulaessig_wochenende_vier_wochen :
+    auftragsfristZulaessig kalender2026 ⟨2026, 12, 5⟩ true (tagNr 2027 1 2) = true ∧
+    auftragsfristZulaessig kalender2026 ⟨2026, 12, 5⟩ true (tagNr 2027 1 4) = true ∧
+    auftragsfristZulaessig kalender2026 ⟨2026, 12, 5⟩ true (tagNr 2027 1 5) = false := by
+  decide +kernel
+
+/-- **Satz (Fristende auf einem freien Tag, drei Monate):** Zustellung am Freitag, 6. 11. 2026:
+    drei Monate enden Samstag, 6. 2. 2027, verschoben auf Montag, 8. 2. 2027. -/
+theorem auftragsfristZulaessig_wochenende_drei_monate :
+    auftragsfristZulaessig kalender2026 ⟨2026, 11, 6⟩ false (tagNr 2027 2 8) = true ∧
+    auftragsfristZulaessig kalender2026 ⟨2026, 11, 6⟩ false (tagNr 2027 2 9) = false := by
   decide +kernel
 
 /-- § 38 Abs 4 Satz 3 VwGG: Die Frist kann einmal verlängert werden, wenn das Verwaltungsgericht das Vorliegen von in der Sache gelegenen Gründen nachzuweisen

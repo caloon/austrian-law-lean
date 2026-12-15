@@ -86,7 +86,7 @@ Gelesen und nicht übernommen: RS0038796, RS0036853 und RS0038789 (§ 42; Anwend
 **Wortlautfragen, nicht entschieden:**
 * **Verletzung von Verfahrensvorschriften (§ 42 Abs 2 Z 3):** Der Satz nennt als Aufhebungsgrund die „Verletzung von Verfahrensvorschriften, und zwar weil“ (lit a bis c, mit „oder“ verbunden). Ob die Verletzung außer lit a bis c noch eigens vorliegen muss, ist offen; das Modell rechnet nur lit a oder lit b oder lit c (`aufhebungsgrund`).
 * **Abweisung ist das Gegenstück (§ 42 Abs 1 Satz 2):** „Mit dem Erkenntnis ist entweder die Revision als unbegründet abzuweisen, das angefochtene Erkenntnis oder der angefochtene Beschluss aufzuheben oder in der Sache selbst zu entscheiden.“ Der Text sagt nicht, dass genau dann abzuweisen ist, wenn kein Aufhebungsgrund des Abs 2 vorliegt; das Modell liest es so (`erkenntnisart`), als Annahme.
-* **Sachentscheidung nach Ermessen (§ 42 Abs 4):** „Kann“ in der Sache selbst entscheiden, wenn entscheidungsreif und im Interesse von Einfachheit, Zweckmäßigkeit und Kostenersparnis. Das Modell trennt Rechtslage (`sachentscheidungZulaessig`) und Wahl des Gerichts (`erkenntnisart` mit der Eingabe `sachentscheidungGewaehlt`).
+* **Sachentscheidung nach Ermessen (§ 42 Abs 4):** „Kann“ in der Sache selbst entscheiden, wenn entscheidungsreif und im Interesse von Einfachheit, Zweckmäßigkeit und Kostenersparnis. Das Modell trennt Rechtslage (`sachentscheidungZulaessig`) und Wahl des Gerichts (`erkenntnisart` mit der Wahl des Gerichts als Eingabe).
 * **Höheres Verschulden (§ 46 Abs 1 Satz 2):** Der Satz sagt, ein Verschulden hindere die Wiedereinsetzung nicht, wenn es ein minderer Grad des Versehens ist. Ob ein höherer Grad sie hindert, sagt er nicht; das Modell lässt es offen (`verschuldenHindertNicht`).
 * **Unkenntlichmachung gegen Verständlichkeit (§ 43 Abs 8 Satz 1):** Geheimhaltungsinteressen gebieten nur so weit, „ohne hiedurch die Verständlichkeit des Erkenntnisses zu beeinträchtigen“; wenn beides zugleich zutrifft, gibt der Text keinen Vorrang (Ausgang `kollision` in `anonymisierung`).
 * **Antrag bei der falschen Stelle (§ 46 Abs 3 Satz 1):** Der Satz regelt den Antrag, der ab Vorlage vor Zustellung der Mitteilung beim Verwaltungsgericht gestellt wird (gilt als beim Verwaltungsgerichtshof gestellt); über andere falsch adressierte Anträge sagt er nichts (`none`).
@@ -109,6 +109,12 @@ Gelesen und nicht übernommen: RS0038796, RS0036853 und RS0038789 (§ 42; Anwend
 * Alle Tatbestandsmerkmale des § 42 Abs 2, § 45 Abs 1 und § 46 Abs 1 sind Wertungen (Eingaben); das Modell rechnet nur die Verknüpfung.
 * Die Frist des § 45 Abs 2 läuft nach den Bausteinen von `AustrianLawLean.AVG.Fristen` (Zwei Wochen, 36 Monate; Verschiebung über freie Tage), weil das AVG nach § 62 Abs 1 VwGG anzuwenden ist, soweit das VwGG nichts anderes bestimmt.
 * § 43 Abs 9 (sinngemäße Anwendung der Abs 2 bis 8 auf Beschlüsse) wird nicht als eigene Prüfung gebaut; die Funktionen gelten unverändert für Beschlüsse.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 147 Mutanten, 129 gültig, 124 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition).
+* Überlebt: fünf Vertauschungen von Argumenten bei `Wertung.und` oder `Wertung.oder` (äquivalent, die Verknüpfungen sind kommutativ).
+* Sätze ohne brechenden Mutanten: `berichtigung_jederzeit` und `berichtigungMoeglich_faelle` (`berichtigungMoeglich` ist bewusst eine Identität, „jederzeit“; `berichtigungMoeglich` hat keinen gültigen Mutanten, ein handgemachter Mutant mit `Wertung.nicht` bricht beide) und `erkenntnisart_monoton` (eine strukturelle Eigenschaft der Kleene-Rechnung, die kein einzelner Mutant allein bricht).
 
 ## Nicht modelliert
 
@@ -322,6 +328,7 @@ theorem bekanntgabe_faelle :
 
 /-- § 43 Abs 7 VwGG: Schreib- oder Rechenfehler oder andere offenbar auf einem Versehen beruhende Unrichtigkeiten können jederzeit von Amts wegen berichtigt werden. Eingang: das offenbare Versehen (Wertung) und
     die seit der Erlassung verstrichene Zeit in Tagen, die ohne Einfluss ist.
+    Bewusst triviale Abbildung (Identität): „jederzeit“ heißt, dass die verstrichene Zeit ohne Einfluss ist; der Satz nennt keine weitere Voraussetzung, die Funktion hält das fest.
     @key p43/abs7 -/
 def berichtigungMoeglich : Wertung → Nat → Wertung
   | w, _ => w

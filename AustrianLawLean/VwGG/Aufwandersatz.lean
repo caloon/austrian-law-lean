@@ -80,18 +80,23 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 bis §
 * **Mehrere Mitbeteiligte (`gleicheTeile_grenzen`, `weitesteEntfernung_faelle`, `innenanteil_faelle`):** Gleiche Teile, Reisekosten nach der größten Entfernung, Innenverhältnis nach den Beträgen, die jeder nach Abs 3 im Fall der Abweisung beanspruchen könnte.
 
 **Annahmen:**
-* Beträge sind ganze Cent; die Höhe der Pauschalen setzt der Bundeskanzler per Verordnung fest (§ 49 Abs 1, Abs 2 Satz 1, Abs 4 Satz 2) und ist Eingabe, nie Konstante.
-* Ob ein Schriftsatz „durch einen Rechtsanwalt (Steuerberater oder Wirtschaftsprüfer)“ eingebracht wurde, ist eine Tatsache (`durchBerufsvertreter`).
-* Die Art 133 Abs 6 Z 2 und 3 und Abs 8 B-VG sind als Tatsache der Fallgruppe (`art133Abs6Z2Z3Oder8`) Eingabe; ihre Voraussetzungen stehen im B-VG (Modul zur Gerichtsbarkeit des B-VG).
+* Beträge sind ganze Cent; die Höhe der Pauschalen setzt der Bundeskanzler per Verordnung fest (§ 49 Abs 1, Abs 2 Satz 1, Abs 4 Satz 2), das ist die VwGH-Aufwandersatzverordnung 2014 (im RIS Bundesrecht konsolidiert); die Beträge sind dort nachzulesen und im Modell Eingabe, nie Konstante.
+* Ob ein Schriftsatz „durch einen Rechtsanwalt (Steuerberater oder Wirtschaftsprüfer)“ eingebracht wurde, ist eine Tatsache (Eingabe der Kostenregel).
+* Die Art 133 Abs 6 Z 2 und 3 und Abs 8 B-VG sind als Tatsache der Fallgruppe Eingabe der Anspruchsregel; ihre Voraussetzungen stehen im B-VG (Modul zur Gerichtsbarkeit des B-VG).
 * § 47 Abs 5: Wer Rechtsträger ist (der, in dessen Namen die Behörde im Verwaltungsverfahren gehandelt hat), ist eine Tatsache; die Zuweisung des Aufwandersatzes an ihn, auch des vom Revisionswerber zu leistenden, ist hier nur zitiert.
+
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 82 Mutanten, 73 gültig, 73 getötet, 0 überlebt, 9 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keiner. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p47/abs1: Rahmennorm (Anspruch auf Aufwandersatz „nach Maßgabe der §§ 47 bis 59“): Der Anspruch selbst steht in Abs 2 bis 4; die §§ 52 bis 59 (Paket 3, in diesem Modul nicht gelesen) ergänzen ihn
 * @nicht-modelliert p47/abs5/satz1: Zuordnung des Aufwandersatzes an den Rechtsträger, in dessen Namen die Behörde gehandelt hat; die Feststellung des Rechtsträgers ist eine Tatfrage ohne Rechenregel
 * @nicht-modelliert p47/abs5/satz2: Zuweisung des vom Revisionswerber zu leistenden Aufwandersatzes an denselben Rechtsträger: Zahlungszuordnung ohne Betrag, Frist oder Voraussetzung
-* @nicht-modelliert p49/abs1: Verordnungsermächtigung für die Pauschalbeträge (Höhe durch Verordnung des Bundeskanzlers, „durchschnittlichen Kosten“): Betrag ist Eingabe, nicht im Gesetz festgelegt
-* @nicht-modelliert p49/abs2/satz1: Verordnungsermächtigung für die Pauschalbeträge der Behörden („durchschnittlichen Aufwand der Behörden“): Betrag ist Eingabe; die Grenze der Hälfte steht in `pauschaleBehoerdeZulaessig`
+* @nicht-modelliert p49/abs1: Verordnungsermächtigung für die Pauschalbeträge (Höhe durch Verordnung des Bundeskanzlers, VwGH-Aufwandersatzverordnung 2014, „durchschnittlichen Kosten“): Betrag ist Eingabe, nicht im Gesetz festgelegt
+* @nicht-modelliert p49/abs2/satz1: Verordnungsermächtigung für die Pauschalbeträge der Behörden („durchschnittlichen Aufwand der Behörden“; VwGH-Aufwandersatzverordnung 2014): Betrag ist Eingabe; die Grenze der Hälfte steht in `pauschaleBehoerdeZulaessig`
 * @nicht-modelliert p49/abs6/satz1: Fiktion (mehrere Mitbeteiligte gelten für jede Art von Aufwendungen als eine Partei); sie wirkt über die Sätze 2 bis 6, die modelliert sind
 * @nicht-modelliert p49/abs6/satz5: Schuldbefreiende Wirkung der Zahlung gegenüber allen Mitbeteiligten: Rechtsfolge der Zahlung ohne Betrag und Frist
 
