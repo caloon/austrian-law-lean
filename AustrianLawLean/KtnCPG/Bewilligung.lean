@@ -1,5 +1,5 @@
 /-!
-# Kärntner Campingplatzgesetz (K-CPG): Bewilligungspflicht, Gültigkeitsdauer und Strafrahmen (§ 1 Abs 1, § 10, § 14 Abs 1, § 15 Abs 1 K-CPG)
+# Kärntner Campingplatzgesetz (K-CPG): Bewilligungspflicht, Frist für die Fertigstellungsanzeige und Strafrahmen (§ 1 Abs 1, § 10, § 14 Abs 1, § 15 Abs 1 K-CPG)
 
 Fassung: RIS, Landesrecht Kärnten, Fassung vom 14. Dezember 2026, CC BY 4.0. Kärntner Campingplatzgesetz – K-CPG (Gesetzesnummer `10000040`), LGBl Nr 143/1970, zuletzt geändert durch LGBl Nr 48/2021. Dokumentnummern: § 1 (`LKT40015697`, ab 1. Juni 2021), § 10 (`LKT40006656`, ab 1. Oktober 2011), § 14 (`LKT40014865`, ab 1. August 2020), § 15 (`LKT40014866`, ab 1. August 2020).
 
@@ -14,12 +14,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 14. Dezember 2026 im RIS (VwGH und Landesverwaltungsgerichte, Suchwort „Campingplatz“). Einschlägig für Kärnten ist VwGH 7. Dezember 2011, 2011/06/0159, mit dem Satz: „Ein Campingplatz ist eine touristische Einrichtung, in der, wie in touristischen Beherbergungsbetrieben überhaupt, ein Gast typischerweise eine gewisse Zeit, jedenfalls länger als 24 Stunden verweilen darf. Dazu sind auch von Gesetzes wegen (im Campingplatzgesetz) bestimmte Infrastruktureinrichtungen vorgeschrieben.“ Diese Auslegung des Begriffs „Campingplatz“ geht über den Wortlaut von § 1 hinaus; das Modell nimmt sie nicht auf. Die RS-Nummer dieser Entscheidung wurde nicht geprüft. Zu § 10 und § 14 keine Entscheidung gefunden.
+Abgefragt am 14. Dezember 2026 im RIS (VwGH und Landesverwaltungsgerichte, Suchwort „Campingplatz“). Einschlägig für Kärnten ist VwGH 7. Dezember 2011, 2011/06/0159 (Rechtssatz, RIS-Dokument `JWR_2011060159_20111207X01`; die gespeicherte RIS-Seite des Rechtssatzes nennt keinen ECLI), mit dem Satz: „Ein Campingplatz ist eine touristische Einrichtung, in der, wie in touristischen Beherbergungsbetrieben überhaupt, ein Gast typischerweise eine gewisse Zeit, jedenfalls länger als 24 Stunden verweilen darf. Dazu sind auch von Gesetzes wegen (im Campingplatzgesetz) bestimmte Infrastruktureinrichtungen vorgeschrieben.“ Diese Auslegung des Begriffs „Campingplatz“ geht über den Wortlaut von § 1 hinaus; das Modell nimmt sie nicht auf. Die RS-Nummer dieser Entscheidung wurde nicht geprüft. Zu § 10 und § 14 keine Entscheidung gefunden.
 
 ## Befunde
 
 * **Die Grenze liegt bei elf Gästen (`bewilligung_grenze`):** Zehn Campinggäste brauchen keine Bewilligung nach § 1 Abs 1, elf schon. Mehr Gäste verlangen nie weniger (`bewilligung_monoton`).
-* **Die Gültigkeit ist nach oben begrenzt (`dauer_grenzen`, `dauer_hoechstens_sechs`):** Ohne Verlängerung zwei Jahre, nach der ersten Verlängerung vier, nach der zweiten sechs; eine dritte gibt es nicht. Die Gültigkeitsdauer ist also nie länger als sechs Jahre.
+* **Die Frist für die Fertigstellungsanzeige ist nach oben begrenzt (`dauer_grenzen`, `dauer_hoechstens_sechs`):** Die Bewilligung wird unwirksam, wenn die Fertigstellung nicht binnen zwei Jahren nach Rechtskraft angezeigt wird (§ 10 Abs 1); mit der ersten Verlängerung sind es vier, mit der zweiten sechs Jahre; eine dritte gibt es nicht. Die Frist ist also nie länger als sechs Jahre. Wer die Fertigstellung rechtzeitig anzeigt, verliert die Bewilligung nicht nach § 10; § 10 begrenzt die Frist für die Anzeige, nicht die Geltung einer verwirklichten Bewilligung.
 * **Eine dritte Verlängerung gibt es nicht (`dauer_none_ab_drei`):** Ab drei Verlängerungen liefert das Modell keine Dauer (`none`), nicht „unbegrenzt“; der Satz folgt aus der Definition (ausgewiesen).
 
 **Annahmen (Lesarten):** (1) „binnen zwei Jahren nach ihrer Rechtskraft“ wird als Frist in ganzen Jahren gelesen; die Zeitberechnung nach dem ABGB ist nicht modelliert. (2) „Mehr als zehn Campinggäste“ heißt: die Zahl der Gäste, für die der Platz bestimmt ist (Bestimmung, nicht die tatsächliche Belegung). (3) Das Modell kennt die Verlängerung nur als Zahl, nicht den Versagungsgrund.
@@ -49,9 +49,9 @@ theorem bewilligung_monoton (a b : Nat) (h : a ≤ b) (ha : bewilligungspflichti
   simp at *
   omega
 
-/-! ## Gültigkeitsdauer (§ 10) -/
+/-! ## Frist für die Fertigstellungsanzeige (§ 10, Überschrift im Gesetz: „Gültigkeitsdauer der Bewilligung“) -/
 
-/-- § 10 Abs 1 und 2: zwei Jahre nach Rechtskraft, dazu höchstens zwei Verlängerungen um je zwei Jahre (Lesart: ganze Jahre). `none`, wenn schon mehr als zwei Verlängerungen verlangt werden. -/
+/-- § 10 Abs 1 und 2: die Frist in Jahren ab Rechtskraft, binnen der die Fertigstellung angezeigt sein muss, damit die Bewilligung nicht unwirksam wird: zwei Jahre, dazu höchstens zwei Verlängerungen um je zwei Jahre (Lesart: ganze Jahre). `none`, wenn schon mehr als zwei Verlängerungen verlangt werden. Die Geltung der Bewilligung nach rechtzeitiger Anzeige begrenzt § 10 nicht. -/
 def wirksamkeitsdauerJahre (verlaengerungen : Nat) : Option Nat :=
   if verlaengerungen ≤ 2 then some (2 + 2 * verlaengerungen) else none
 
@@ -90,10 +90,19 @@ def strafeImRahmen (euro : Nat) : Bool :=
 theorem strafe_grenze : strafeImRahmen 2500 = true ∧ strafeImRahmen 2501 = false := by
   decide
 
-/-- Beispiel: Ein Platz für zwölf Gäste braucht eine Bewilligung; eine Bewilligung mit einer Verlängerung gilt vier Jahre, eine Strafe von 2 000 Euro bleibt im Rahmen. -/
+/-- Beispiel: Ein Platz für zwölf Gäste braucht eine Bewilligung; mit einer Verlängerung muss die Fertigstellung binnen vier Jahren nach Rechtskraft angezeigt sein, eine Strafe von 2 000 Euro bleibt im Rahmen. -/
 theorem beispiel_zwoelf :
     bewilligungspflichtig 12 = true ∧ wirksamkeitsdauerJahre 1 = some 4 ∧
       strafeImRahmen 2000 = true := by
   decide
+
+/-! ## Die allgemeinen Sätze an Zahlen -/
+
+/-- Ein Platz für 40 Gäste ist bewilligungspflichtig, weil es schon einer für elf ist (`bewilligung_monoton`). -/
+example : bewilligungspflichtig 40 = true := bewilligung_monoton 11 40 (by decide) (by decide)
+
+/-- Eine vierte Verlängerung gibt es nicht (`dauer_none_ab_drei`), und mit einer Verlängerung liegt die Frist (vier Jahre) unter sechs (`dauer_hoechstens_sechs`). -/
+example : wirksamkeitsdauerJahre 4 = none ∧ 4 ≤ 6 :=
+  ⟨dauer_none_ab_drei 4 (by decide), dauer_hoechstens_sechs 1 4 (by decide)⟩
 
 end AustrianLawLean.KtnCPG.Bewilligung

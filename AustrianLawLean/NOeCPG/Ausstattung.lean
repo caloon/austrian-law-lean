@@ -111,4 +111,12 @@ theorem wasser_weg_grenze :
     wasserWegGenuegt 200 = true ∧ wasserWegGenuegt 201 = false := by
   decide
 
+/-! ## Die allgemeinen Sätze an Zahlen -/
+
+/-- 45 Standplätze: sechs Waschbecken decken 48 Standplätze, fünf deckten nur 40 (`achter_genuegt`, `achter_knapp`); 50 Standplätze verlangen nicht weniger (`achter_monoton`); drei Duschen decken 60, zwei Geschirrspülbecken 60 (`zwanzig_genuegt`, `dreissig_genuegt`). -/
+example : 45 ≤ 8 * achterGruppe 45 ∧ 8 * (achterGruppe 45 - 1) < 45 ∧ achterGruppe 45 ≤ achterGruppe 50 ∧
+    45 ≤ 20 * zwanzigerGruppe 45 ∧ 45 ≤ 30 * dreissigerGruppe 45 :=
+  ⟨achter_genuegt 45, achter_knapp 45 (by decide), achter_monoton 45 50 (by decide),
+    zwanzig_genuegt 45, dreissig_genuegt 45⟩
+
 end AustrianLawLean.NOeCPG.Ausstattung

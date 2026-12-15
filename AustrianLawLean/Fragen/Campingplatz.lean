@@ -15,8 +15,8 @@ namespace AustrianLawLean.Fragen.Campingplatz
 /-! ## Niederösterreich -/
 
 open NOeCPG.Ausstattung in
-/-- **Frage:** Unser Campingplatz in Niederösterreich hat 21 Standplätze. Müssen wir zwei Duschen und drei Waschbecken mit Klosett einrichten?
-    **Antwort:** Ja, zwei Duschen, denn eine Dusche je angefangene 20 Standplätze genügt bei 21 Standplätzen nicht mehr. Drei Waschbecken mit Klosett, denn je angefangene 8 Standplätze ergibt bei 21 Standplätzen drei. **Annahme:** „je angefangene“ heißt Aufrunden (Lesart). -/
+/-- **Frage:** Unser Campingplatz in Niederösterreich hat 21 Standplätze. Müssen wir zwei Duschen, drei Waschbecken und drei Klosette einrichten?
+    **Antwort:** Ja, zwei Duschen, denn eine Dusche je angefangene 20 Standplätze genügt bei 21 Standplätzen nicht mehr. Je drei Waschbecken und Klosette, denn je angefangene 8 Standplätze ergibt bei 21 Standplätzen drei. **Annahme:** „je angefangene“ heißt Aufrunden (Lesart). -/
 theorem frage_nieder_21 :
     zwanzigerGruppe 21 = 2 ∧ achterGruppe 21 = 3 := by
   decide
@@ -38,8 +38,8 @@ theorem frage_kaernten_zehn :
   decide
 
 open KtnCPG.Bewilligung in
-/-- **Frage:** Unsere Errichtungsbewilligung ist rechtskräftig, und die Behörde hat beide möglichen Verlängerungen bewilligt. Wie lange gilt sie höchstens?
-    **Antwort:** Sie gilt höchstens sechs Jahre ab Rechtskraft: zwei Jahre ohne Verlängerung, dazu zweimal zwei Jahre (§ 10 Abs 1 und 2 K-CPG). Eine dritte Verlängerung sieht das Gesetz nicht vor. Die Bewilligung wird außerdem unwirksam, wenn die Fertigstellung nicht fristgerecht angezeigt wird (§ 10 Abs 1). **Annahme:** Die Jahre sind ganze Jahre (Lesart), und es ist kein Versagungsgrund eingetreten (§ 10 Abs 2), was das Modell als Tatsache annimmt. -/
+/-- **Frage:** Unsere Errichtungsbewilligung in Kärnten ist rechtskräftig, und die Behörde hat beide möglichen Verlängerungen bewilligt. Bis wann müssen wir die Fertigstellung des Campingplatzes anzeigen, damit die Bewilligung nicht unwirksam wird?
+    **Antwort:** Binnen sechs Jahren ab Rechtskraft: zwei Jahre ohne Verlängerung, dazu zweimal zwei Jahre (§ 10 Abs 1 und 2 K-CPG). Eine dritte Verlängerung sieht das Gesetz nicht vor. Wird die Fertigstellung rechtzeitig angezeigt, wird die Bewilligung nach § 10 nicht unwirksam. **Annahme:** Die Jahre sind ganze Jahre (Lesart), und die Verlängerungen sind bewilligt (ob ein Versagungsgrund eingetreten ist, prüft das Modell nicht). -/
 theorem frage_kaernten_dauer :
     wirksamkeitsdauerJahre 2 = some 6 ∧ wirksamkeitsdauerJahre 3 = none := by
   decide
@@ -48,9 +48,9 @@ theorem frage_kaernten_dauer :
 
 open SbgCampG.Begriff in
 /-- **Frage:** Ein Bauer in Salzburg stellt fünf Mobilheime auf einer Wiese auf, die für zwölf Gäste ausgerichtet ist und die er an 14 Tagen im Kalenderjahr vermietet. Ist das ein Campingplatz im Sinne des Gesetzes?
-    **Antwort:** Ja, die Bereitstellung dauert länger als eine Woche und ist auf mindestens zehn Gäste ausgerichtet; die sechs Stellplätze sind bei Mobilheimen schon ab dem ersten Stellplatz mit Mobilheim erfüllt (§ 2 Z 2 S.CampG). **Annahme:** Die Gästezahl ist die, auf die der Platz ausgerichtet ist. Ob die Mobilheim-Erleichterung auch die Gästezahl erfasst, ist eine Lesart, die diese Frage nicht berührt (siehe `SbgCampG.Begriff`). -/
+    **Antwort:** Ja, wenn die Wiese im Rahmen des Tourismus bereitgestellt wird (erster Satz von § 2 Z 2 S.CampG, im Modell vorausgesetzt): Die Bereitstellung dauert länger als eine Woche und ist auf mindestens zehn Gäste ausgerichtet; die sechs Stellplätze sind bei Mobilheimen schon ab dem ersten Stellplatz mit Mobilheim erfüllt (§ 2 Z 2 zweiter Satz). **Annahme:** Die Gästezahl ist die, auf die der Platz ausgerichtet ist; die fünf Objekte sind Mobilheime im Sinn des § 2 Z 6 (keine Wohnwagen), jedes auf einem eigenen Stellplatz. Ob die Mobilheim-Erleichterung auch die Gästezahl erfasst, ist eine Lesart, die diese Frage nicht berührt (siehe `SbgCampG.Begriff`). -/
 theorem frage_salzburg_begriff :
-    istCampingplatz ⟨14, 12, 0, 5⟩ = true := by
+    mengenErfuellt ⟨14, 12, 0, 5⟩ = true := by
   decide
 
 open SbgCampG.Stellplatz in
@@ -61,10 +61,10 @@ theorem frage_salzburg_mobil :
   decide
 
 open SbgCampG.Stellplatz in
-/-- **Frage:** Unser Mobilheim ist 58 m² groß (mit Zubehör überdeckte Fläche auf dem Stellplatz) und hat einen Keller. Darf es so bleiben?
-    **Antwort:** Nein, weil es unterkellert ist, ist es nach § 7c Abs 2 S.CampG nicht zulässig. Die Fläche von 58 m² liegt unter der Grenze von 60 m² (§ 7c Abs 3). **Annahme:** Das Mobilheim ist freistehend und eingeschossig. -/
+/-- **Frage:** Wir wollen 2027 auf unserem Salzburger Campingplatz ein neues Mobilheim aufstellen. Es überdeckt mit Zubehör 58 m² des Stellplatzes und hat einen Keller. Ist das erlaubt?
+    **Antwort:** Nein, ein Mobilheim darf nicht unterkellert werden (§ 7c Abs 2 dritter Satz S.CampG). Die Fläche von 58 m² liegt dagegen unter der Grenze von 60 m² (§ 7c Abs 3). **Annahme:** Das Mobilheim ist freistehend und eingeschossig; es ist neu, die Übergangsfristen des § 16 Abs 7 und 8 für Bestehendes betreffen es nicht. -/
 theorem frage_salzburg_keller :
-    mobilheimZulaessig ⟨true, true, true, false⟩ = false ∧ mobilheimFlaecheGenuegt 58 = true := by
+    bauartGenuegt ⟨true, true, true, false⟩ = false ∧ mobilheimFlaecheGenuegt 58 = true := by
   decide
 
 end AustrianLawLean.Fragen.Campingplatz

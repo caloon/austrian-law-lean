@@ -125,3 +125,20 @@ Funde: Klasse 1: 1, Klasse 2: 2, Klasse 3: 8, Klasse 4: 3
 * Fund 3 (Klasse 2, `dauer_none_ab_drei`): Überschrift korrigiert, Satz als aus der Definition folgend ausgewiesen.
 * Fund 11 (Klasse 3, `frage_kaernten_dauer`): Frage neu gestellt („Wie lange gilt sie höchstens?“), Hinweis auf § 10 Abs 1 ergänzt.
 * Funde 4 bis 10, 12 bis 14 (Klassen 3 und 4: Einzelwerte statt Allaussagen, ausgewiesene Definitionsentfaltungen, einseitige Grenzbeispiele): kein Rechtsfehler; die Grenzen sind in den Modulen beidseitig durch eigene Sätze abgesichert. Nicht geändert.
+
+## Nachtrag: Schlussprüfung vor dem PR
+
+Bei der Schlussprüfung wurden die Module noch einmal Satz für Satz gegen die gespeicherten RIS-Gesamttexte (Fassung vom 14. Dezember 2026) gelesen. Dabei kamen Punkte zutage, die keiner der beiden Berichte nennt. Sie sind behoben:
+
+| Stelle | Fund | Änderung |
+|---|---|---|
+| `KtnCPG/Bewilligung.lean`, `wirksamkeitsdauerJahre`, Befund, `frage_kaernten_dauer` (zu Fund 11) | § 10 Abs 1 K-CPG lässt die Bewilligung nur unwirksam werden, wenn die Fertigstellung nicht binnen der Frist angezeigt wird. Die Prosa sprach von einer „Gültigkeitsdauer“ von höchstens sechs Jahren, als ende die Bewilligung danach auch bei rechtzeitiger Anzeige (Klasse 2). | Docstring, Befund, Beispiel und Frage sprechen von der Frist für die Fertigstellungsanzeige; die Frage fragt jetzt danach. Auch der Eintrag in `site/befunde.md` ist berichtigt. |
+| `SbgCampG/Begriff.lean`, `istCampingplatz` | Die Funktion prüft nur den zweiten Satz von § 2 Z 2 S.CampG (Dauer, Gäste, Stellplätze); der erste Satz (im Rahmen des Tourismus, Zwecke) und der dritte (Zusammenzählen der Stellplätze bei räumlichem Naheverhältnis) fehlten auch unter „Nicht modelliert“. `true` hieß „Campingplatz“, obwohl nicht alles geprüft ist (Klasse 2). | Umbenannt in `mengenErfuellt`, Docstring und Annahmen nennen, was geprüft ist; erster, dritter und vierter Satz und § 16 Abs 12 stehen unter „Nicht modelliert“; die Frage setzt den Tourismuszweck ausdrücklich voraus. |
+| `SbgCampG/Stellplatz.lean`, `mobilheimZulaessig` (zu Fund 9) | Die Funktion prüft nur § 7c Abs 2 dritter Satz; `true` hieß „zulässig“, obwohl Ortsbeweglichkeit, Bauverbot, Fläche und Anteil nicht geprüft sind (Klasse 3). | Umbenannt in `bauartGenuegt` (Satz `bauart_genuegt`), Docstring sagt, was `true` bedeutet; neuer Satz `bauart_fehlt_eine` für alle Mobilheime (Fehlen einer der vier Eigenschaften genügt). |
+| `Fragen/Campingplatz.lean`, `frage_salzburg_keller` | „Darf es so bleiben?“ fragte nach einem bestehenden Mobilheim; für Bestehendes gelten die Übergangsfristen des § 16 Abs 7 und 8 S.CampG, die das Modell nicht kennt (Klasse 2). | Die Frage betrifft jetzt ein neues Mobilheim (2027); der Hinweis auf § 16 Abs 7 und 8 steht in der Annahme. |
+| `NOeCPG/Errichtung.lean`, `SbgCampG/Stellplatz.lean` (Funde 5 und 10) | Allgemeine Aussage nur an einem Zahlenwert gezeigt. | Neue Sätze `kfz_gleich_genuegt` und `kfz_einer_weniger` für alle Stell- bzw. Standplatzzahlen. |
+| `SbgCampG/Begriff.lean`, `erlischt_verwirklicht_nie` (Fund 6) | Name versprach eine Allaussage. | Für alle Jahreszahlen bewiesen. |
+| `SbgCampG/Begriff.lean`, Befunde zu § 7 Abs 2 und § 12 | Ganze Jahre: Zwischen fünf und sechs Jahren ist die Frist in Wirklichkeit schon abgelaufen; die Prosa „das sechste erlischt“ verdeckte das. | Befund nennt die Lesart „ganze, genau abgelaufene Jahre“ und die Lücke. |
+| `KtnCPG/Bewilligung.lean`, Rechtsprechung | VwGH 2011/06/0159 ohne ECLI; die gespeicherte RIS-Seite des Rechtssatzes nennt keinen. | RIS-Dokumentnummer des Rechtssatzes angegeben, fehlender ECLI vermerkt. Das Modell stützt sich nicht auf diese Entscheidung. |
+| alle fünf Module | Allgemeine Sätze ohne Anwendung auf Zahlen. | Je ein Abschnitt mit `example`s, die die allgemeinen Sätze an Zahlen anwenden. |
+| `site/befunde.md`, `NOeCPG/Errichtung.lean`, `SbgCampG/Begriff.lean` | „Geschirrspülbecken und Waschmaschine“ statt „ein Geschirrspülbecken und ein Wäschespülbecken oder eine Waschmaschine“; „Kalenderwochen“; ein unverständlicher Satz zur Fassung. | Berichtigt. |

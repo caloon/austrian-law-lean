@@ -20,14 +20,14 @@ Abgefragt am 14. Dezember 2026 im RIS (VwGH, Suchwort „Campingplatz“): zur M
 
 * **Mobilheime nur bis 30 Prozent der Stellplätze (`mobil_grenze`, `mobil_zehn`):** Bei 100 Stellplätzen sind 30 Mobilheime zulässig, 31 nicht; bei zehn Stellplätzen drei, vier nicht. Die Grenze ist eine Anteils-Grenze, keine Zahl (Kreuzmultiplikation `100 · Mobilheime ≤ 30 · Stellplätze`).
 * **Zelt-Fläche und Mobilheim-Fläche sind verschieden (`zelt_flaeche_grenze`, `mobil_flaeche_grenze`):** 45 m² je Stellplatz für Zelte, Wohnmobile und Wohnwagen, 60 m² für Mobilheime (mit Zubehör überdeckte Fläche). Die Grenzen liegen je bei dem genannten Wert.
-* **Mobilheime haben eigene Bauregeln (`mobilheim_zulaessig`, `mobilheim_nicht_freistehend_unzulaessig`):** Freistehend, eingeschossig, nicht unterkellert, ohne Vorzelt. Fehlt eine dieser vier Eigenschaften, ist das Mobilheim unzulässig; eine Eigenschaft wird nicht durch eine andere ersetzt. Die Ortsbeweglichkeit und das Bauverbot des ersten und zweiten Satzes von § 7c Abs 2 sind nicht Teil dieser Prüfung (siehe unten).
-* **Ein Kfz-Abstellplatz je Stellplatz (`kfz_grenze`):** Die Zahl der Kfz-Abstellplätze muss mindestens so groß sein wie die der Stellplätze.
+* **Mobilheime haben eigene Bauregeln (`bauart_genuegt`, `bauart_fehlt_eine`):** Freistehend, eingeschossig, nicht unterkellert, ohne Vorzelt (§ 7c Abs 2 dritter Satz). Fehlt eine dieser vier Eigenschaften, ist das Mobilheim unzulässig; eine Eigenschaft wird nicht durch eine andere ersetzt. `bauartGenuegt` heißt nur „dritter Satz erfüllt“, nicht „zulässig“. Die Ortsbeweglichkeit und das Bauverbot des ersten und zweiten Satzes von § 7c Abs 2 sind nicht Teil dieser Prüfung (siehe unten).
+* **Ein Kfz-Abstellplatz je Stellplatz (`kfz_grenze`, `kfz_gleich_genuegt`, `kfz_einer_weniger`):** Die Zahl der Kfz-Abstellplätze muss mindestens so groß sein wie die der Stellplätze; für jede Stellplatzzahl genügt die gleiche Zahl, einer weniger nicht.
 
 **Annahmen (Lesarten):** (1) Die 30 Prozent sind auf die Gesamtzahl der Stellplätze bezogen, wie der Wortlaut sagt; die Auskunftspflicht nach § 7c Abs 5 (Überschreitung ab 10 %) ist nicht modelliert. (2) Flächen sind in ganzen Quadratmetern; ein Zubehörbauteil, das zur überdeckten Fläche zählt, muss der Anwender selbst addieren. (3) „Eingeschossig“ und „freistehend“ sind Tatsachen (`Mobilheim`-Felder), kein Modell der Bauordnung.
 
 ## Nicht modelliert
 
-Die Ortsbeweglichkeit und das Bauverbot für bauliche Anlagen auf dem Stellplatz (§ 7c Abs 2 erster und zweiter Satz, § 7b Abs 1 und 2) sind nicht modelliert; ein Mobilheim, das nicht ortsbeweglich ist, bekommt im Modell keinen Unzulässig-Befund. Die Übergangsfristen des § 16 Abs 7 und 8 (zehn Jahre für bestehende Wohnmobile und Mobilheim-Überschreitungen), die Verzeichnispflicht nach § 7c Abs 1a und die Auskunft nach § 7c Abs 5, das Zubehör nach § 7a, das Harmonie-Gebot des § 7c Abs 4 (Landschaftsbild), die Wohnmobil-Campingplätze nach § 12a, das Bestandrecht nach § 8a und die Strafen nach § 15 (drei Strafobergrenzen: 25 000, 10 000 und 1 000 Euro je nach Deliktsgruppe in Abs 2).
+Die Ortsbeweglichkeit und das Bauverbot für bauliche Anlagen auf dem Stellplatz (§ 7c Abs 2 erster und zweiter Satz, § 7b Abs 1 und 2) sind nicht modelliert; ein Mobilheim, das nicht ortsbeweglich ist, bekommt im Modell keinen Unzulässig-Befund. Die Übergangsfristen des § 16 Abs 7 und 8 (zehn Jahre ab 1. Oktober 2022 für die am 1. Oktober 2022 bestehenden Wohnmobile und Wohnwagen samt Zubehör, die dem bisherigen Gesetz entsprachen, für §§ 7a, 7b und 7c Abs 2 bis 4, und für Campingplätze, die die 30-Prozent-Grenze damals schon überschritten), die Verzeichnispflicht nach § 7c Abs 1a und die Auskunft nach § 7c Abs 5, das Zubehör nach § 7a, das Harmonie-Gebot des § 7c Abs 4 (Landschaftsbild), die Wohnmobil-Campingplätze nach § 12a, das Bestandrecht nach § 8a und die Strafen nach § 15 (drei Strafobergrenzen: 25 000, 10 000 und 1 000 Euro je nach Deliktsgruppe in Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -43,6 +43,15 @@ def kfzGenuegt (stellplaetze kfzAbstellplaetze : Nat) : Bool :=
 theorem kfz_grenze :
     kfzGenuegt 30 30 = true ∧ kfzGenuegt 30 29 = false := by
   decide
+
+/-- Für jede Stellplatzzahl genügt dieselbe Zahl an Kfz-Abstellplätzen. -/
+theorem kfz_gleich_genuegt (s : Nat) : kfzGenuegt s s = true := by
+  simp [kfzGenuegt]
+
+/-- Für jede positive Stellplatzzahl genügt ein Kfz-Abstellplatz weniger nicht. -/
+theorem kfz_einer_weniger (s : Nat) (h : 0 < s) : kfzGenuegt s (s - 1) = false := by
+  simp only [kfzGenuegt, decide_eq_false_iff_not]
+  omega
 
 /-! ## Mobilheime: Anteil (§ 7c Abs 1) -/
 
@@ -95,28 +104,45 @@ structure Mobilheim where
   unterkellert : Bool
   vorzelt : Bool
 
-/-- § 7c Abs 2: freistehend und eingeschossig, nicht unterkellert, kein Vorzelt. -/
-def mobilheimZulaessig (m : Mobilheim) : Bool :=
+/-- § 7c Abs 2 dritter Satz: freistehend und eingeschossig, nicht unterkellert, kein Vorzelt. Nur dieser Satz: Ortsbeweglichkeit und Bauverbot (erster und zweiter Satz), Fläche (Abs 3), Anteil (Abs 1) und Landschaftsbild (Abs 4) sind nicht geprüft, `true` heißt also nicht „zulässig“. -/
+def bauartGenuegt (m : Mobilheim) : Bool :=
   m.freistehend && m.eingeschossig && !m.unterkellert && !m.vorzelt
 
-theorem mobilheim_zulaessig :
-    mobilheimZulaessig ⟨true, true, false, false⟩ = true := by
+theorem bauart_genuegt :
+    bauartGenuegt ⟨true, true, false, false⟩ = true := by
   decide
 
 theorem mobilheim_unterkellert_unzulaessig :
-    mobilheimZulaessig ⟨true, true, true, false⟩ = false := by
+    bauartGenuegt ⟨true, true, true, false⟩ = false := by
   decide
 
 theorem mobilheim_vorzelt_unzulaessig :
-    mobilheimZulaessig ⟨true, true, false, true⟩ = false := by
+    bauartGenuegt ⟨true, true, false, true⟩ = false := by
   decide
 
 theorem mobilheim_nicht_freistehend_unzulaessig :
-    mobilheimZulaessig ⟨false, true, false, false⟩ = false := by
+    bauartGenuegt ⟨false, true, false, false⟩ = false := by
   decide
 
 theorem mobilheim_nicht_eingeschossig_unzulaessig :
-    mobilheimZulaessig ⟨true, false, false, false⟩ = false := by
+    bauartGenuegt ⟨true, false, false, false⟩ = false := by
   decide
+
+/-- Fehlt eine der vier Eigenschaften des dritten Satzes, ist er nicht erfüllt, gleich wie die anderen drei aussehen. -/
+theorem bauart_fehlt_eine (m : Mobilheim)
+    (h : m.freistehend = false ∨ m.eingeschossig = false ∨ m.unterkellert = true ∨ m.vorzelt = true) :
+    bauartGenuegt m = false := by
+  cases m with
+  | mk f e u v =>
+    simp only at h
+    rcases h with h | h | h | h <;> subst h <;> simp [bauartGenuegt]
+
+/-! ## Die allgemeinen Sätze an Zahlen -/
+
+/-- 80 Stellplätze: 80 Kfz-Abstellplätze genügen, 79 nicht (`kfz_gleich_genuegt`, `kfz_einer_weniger`); ein zweigeschossiges Mobilheim mit Vorzelt erfüllt den dritten Satz nicht (`bauart_fehlt_eine`). -/
+example : kfzGenuegt 80 80 = true ∧ kfzGenuegt 80 79 = false ∧
+    bauartGenuegt ⟨true, false, false, true⟩ = false :=
+  ⟨kfz_gleich_genuegt 80, kfz_einer_weniger 80 (by decide),
+    bauart_fehlt_eine ⟨true, false, false, true⟩ (Or.inr (Or.inl rfl))⟩
 
 end AustrianLawLean.SbgCampG.Stellplatz

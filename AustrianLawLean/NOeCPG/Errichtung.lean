@@ -18,11 +18,11 @@ Keine Entscheidung zu § 3, § 5 Abs 3, § 7 Abs 2 oder § 11 Abs 2 NÖ CPG gefu
 ## Befunde
 
 * **Sechs Wochen sind 42 Tage (`anzeige_grenze`):** Wer am 42. Tag vor dem Beginn anzeigt, hat rechtzeitig angezeigt, am 41. Tag nicht. Das Modell rechnet Wochen als sieben Tage (Lesart).
-* **Ein Kfz-Stellplatz je Standplatz (`kfz_genau_gleich`, `kfz_eins_zu_wenig`):** Die Zahl der Kfz-Stellplätze muss mindestens so groß sein wie die der Standplätze; ein Stellplatz zu wenig genügt nicht. Wer mehr Kfz-Stellplätze hat, erfüllt die Pflicht weiter (`kfz_genuegt_monoton`).
+* **Ein Kfz-Stellplatz je Standplatz (`kfz_genau_gleich`, `kfz_eins_zu_wenig`, `kfz_gleich_genuegt`, `kfz_einer_weniger`):** Die Zahl der Kfz-Stellplätze muss mindestens so groß sein wie die der Standplätze; für jede Standplatzzahl genügt die gleiche Zahl, ein Stellplatz zu wenig nicht. Wer mehr Kfz-Stellplätze hat, erfüllt die Pflicht weiter (`kfz_genuegt_monoton`).
 * **Die 40-m-Grenze betrifft Mobilheime (`strom_grenze`):** Der Satz zeigt nur den Schwellenwert 40/41 m; für Zelte und Wohnwagen gibt § 7 Abs 2 keinen Abstand vor, das Modell sagt dort nichts.
 * **Strafrahmen von 220 bis 7 300 Euro (`strafe_grenzen`, `strafe_intervall`):** Alle Beträge dazwischen sind im Rahmen, 219 und 7 301 Euro nicht.
 
-**Annahmen (Lesarten):** (1) „Wochen“ sind Kalenderwochen zu sieben Tagen; die Frist ist eine reine Tageszahl, die Berechnung nach §§ 902 ff ABGB ist nicht modelliert. (2) Die Entfernung ist eine Zahl in Metern; die Art der Messung (Luftlinie oder Weg) ist nicht modelliert. (3) Der Strafrahmen ist eine Spanne, die Bemessung innerhalb der Spanne (§ 19 VStG) ist nicht modelliert.
+**Annahmen (Lesarten):** (1) Eine Woche sind sieben Tage; die Frist ist eine reine Tageszahl, die Berechnung nach §§ 902 ff ABGB ist nicht modelliert. (2) Die Entfernung ist eine Zahl in Metern; die Art der Messung (Luftlinie oder Weg) ist nicht modelliert. (3) Der Strafrahmen ist eine Spanne, die Bemessung innerhalb der Spanne (§ 19 VStG) ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -61,6 +61,15 @@ theorem kfz_genau_gleich : kfzGenuegt 40 40 = true := by
 theorem kfz_eins_zu_wenig : kfzGenuegt 40 39 = false := by
   decide
 
+/-- Für jede Standplatzzahl genügt dieselbe Zahl an Kfz-Stellplätzen. -/
+theorem kfz_gleich_genuegt (s : Nat) : kfzGenuegt s s = true := by
+  simp [kfzGenuegt]
+
+/-- Für jede positive Standplatzzahl genügt ein Kfz-Stellplatz weniger nicht. -/
+theorem kfz_einer_weniger (s : Nat) (h : 0 < s) : kfzGenuegt s (s - 1) = false := by
+  simp only [kfzGenuegt, decide_eq_false_iff_not]
+  omega
+
 theorem kfz_genuegt_monoton (s k k' : Nat) (h : kfzGenuegt s k = true) (hk : k ≤ k') :
     kfzGenuegt s k' = true := by
   unfold kfzGenuegt at *
@@ -98,5 +107,18 @@ theorem strafe_intervall (e : Nat) (h1 : 220 ≤ e) (h2 : e ≤ 7300) : strafeIm
 theorem beispiel_anzeige_und_strafe :
     strafeImRahmen 500 = true ∧ anzeigeRechtzeitig 30 = false := by
   decide
+
+/-! ## Die allgemeinen Sätze an Zahlen -/
+
+/-- Wer 50 Tage vorher anzeigt, ist rechtzeitig, weil schon 42 Tage genügen (`anzeige_monoton`). -/
+example : anzeigeRechtzeitig 50 = true := anzeige_monoton 42 50 (by decide) (by decide)
+
+/-- 25 Standplätze: 25 Kfz-Stellplätze genügen, 24 nicht, 30 erst recht (`kfz_gleich_genuegt`, `kfz_einer_weniger`, `kfz_genuegt_monoton`). -/
+example : kfzGenuegt 25 25 = true ∧ kfzGenuegt 25 24 = false ∧ kfzGenuegt 25 30 = true :=
+  ⟨kfz_gleich_genuegt 25, kfz_einer_weniger 25 (by decide),
+    kfz_genuegt_monoton 25 25 30 (kfz_gleich_genuegt 25) (by decide)⟩
+
+/-- 1 000 Euro liegen im Strafrahmen (`strafe_intervall`). -/
+example : strafeImRahmen 1000 = true := strafe_intervall 1000 (by decide) (by decide)
 
 end AustrianLawLean.NOeCPG.Errichtung
