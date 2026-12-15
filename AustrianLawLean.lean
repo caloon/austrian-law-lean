@@ -2021,3 +2021,10 @@ import AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
 import AustrianLawLean.ABGB.ErbantrittBindungInventar
 import AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
 import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
+import AustrianLawLean.ABGB.Uebergang1983
+import AustrianLawLean.ABGB.UebergangAbstammung2005
+import AustrianLawLean.ABGB.UebergangAnknuepfung
+import AustrianLawLean.ABGB.UebergangFundHaftung
+import AustrianLawLean.ABGB.UebergangObsorge2001
+import AustrianLawLean.ABGB.UebergangSachwalter
+import AustrianLawLean.ABGB.UebergangVormundschaft1989
