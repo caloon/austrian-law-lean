@@ -1053,6 +1053,9 @@ theorem zwischen_lesarten :
     geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 4⟩ 40 = .band ⟨30, none⟩ ∧
     geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false (some ⟨2022, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2022, 5, 5⟩ 40 = .band ⟨15, some 60⟩ ∧
     geltendesBand .einschliesslich ⟨2009, 12, 31⟩ false (some ⟨2015, 5, 5⟩) ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 = .mehrdeutig ∧
+    geltendesBand .ausschliesslich ⟨2010, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 56 = .band ⟨15, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2010, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2040, 1, 1⟩ ⟨2012, 1, 1⟩ 52 = .band ⟨25, none⟩ ∧
+    geltendesBand .ausschliesslich ⟨2015, 6, 1⟩ false (some ⟨2030, 1, 1⟩) ⟨2040, 1, 1⟩ ⟨2016, 1, 1⟩ 52 = .band ⟨5, some 50⟩ ∧
     geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ true none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 =
       geltendesBand .ausschliesslich ⟨2009, 6, 1⟩ false none ⟨2020, 1, 1⟩ ⟨2012, 1, 1⟩ 40 := by
   decide
