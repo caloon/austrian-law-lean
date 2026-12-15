@@ -513,4 +513,11 @@ theorem stille_reserven_beispiel :
     stilleReservenZuVerteilenCent 1000 400 = 600 ∧ stilleReservenZuVerteilenCent 1000 0 = 1000 := by
   decide
 
+/-- Im Jahr der ersten Verteilung selbst gilt auch mit Antrag die Grundregel des Satzes 3, denn lit a gilt
+    erst ab dem zweitfolgenden Jahr. -/
+theorem rest_im_ersten_jahr_auch_mit_antrag :
+    restErfassung 20000 2026 2026 (some .gaenze) = some [(2026, 10000), (2027, 10000)] ∧
+    restErfassung 20000 2026 2026 (some .vierteln) = some [(2026, 10000), (2027, 10000)] := by
+  decide
+
 end AustrianLawLean.EStG.Progressionsermaessigung

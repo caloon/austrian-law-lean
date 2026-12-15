@@ -323,7 +323,7 @@ theorem stiftung_grenzfall :
 
 /-- Z 9 Satz 1 erster Teil: „Der Wert der digitalen Arbeitsmittel, die der Arbeitgeber dem Arbeitnehmer für
     seine berufliche Tätigkeit unentgeltlich überlässt“, gehört nicht zum Arbeitslohn. Ob das
-    Arbeitsmittel „für die berufliche Tätigkeit“ überlassen wird, ist unbestimmt (`Wertung`); die
+    Arbeitsmittel „für seine berufliche Tätigkeit“ überlassen wird, ist unbestimmt (`Wertung`); die
     unentgeltliche Überlassung ist eine Tatsache.
     @key p26/z9/satz1 -/
 def digitalesArbeitsmittelKeinLohn (unentgeltlichUeberlassen : Bool) (fuerBerufTaetigkeit : Wertung) : Wertung :=
@@ -424,5 +424,10 @@ theorem umzug_grenzfaelle :
 
 /-- Z 7 lit d: 1,53 % bei einem Monatsentgelt von 10 000 Euro sind 153 Euro. -/
 theorem bv_kasse_grenzfall_gross : bvKasseGrenzeCent 1000000 = 15300 := by decide
+
+/-- Lit b Satz 2: Bei genau drei Stunden (180 Minuten) nichts, ab 181 Minuten vier angefangene Stunden. -/
+theorem tagesgeld_teil_dreistundengrenze :
+    tagesgeldTeilCent 179 = 0 ∧ tagesgeldTeilCent 180 = 0 ∧ tagesgeldTeilCent 181 = 1000 := by
+  decide
 
 end AustrianLawLean.EStG.Arbeitgeberleistungen

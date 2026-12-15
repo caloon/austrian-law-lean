@@ -443,4 +443,12 @@ theorem sofortzahlung_november :
     sofortZahlung ⟨2026, 11, 1⟩ = some ⟨2026, 12, 1⟩ := by
   decide
 
+/-- Das Ausgleichsviertel gibt es nach dem dritten Teilbetrag noch (vierter Teilbetrag mit Rest der
+    Division), nach dem vierten nicht mehr. -/
+theorem ausgleichsviertel_rest_und_ende :
+    ausgleichsviertelCent 1000001 1000001 3 = some 250001 ∧
+    ausgleichsviertelCent 1000001 1000001 2 = some 250000 ∧
+    ausgleichsviertelCent 1000001 1000001 4 = none := by
+  decide
+
 end AustrianLawLean.EStG.Veranlagungsverfahren
