@@ -152,10 +152,17 @@ theorem auftreten_ohne_amtshandlung (a : Amtsanmassung) (hf : a.fall = .anmassen
 /-- Nicht-Leerheit von `auftreten_ohne_amtshandlung`: Alle übrigen Wertungen offen, keine Amtshandlung. -/
 example : beurteile314 { fall := .anmassen, amtshandlung := .nein } = .keinTatbestand := by decide
 
+/-- Nicht-Leerheit von `beide_faelle_gleich`: Ein anderes Verhalten ergibt dagegen etwas anderes, die Gleichheit ist also nicht trivial. -/
+example : beurteile314 { muster314 with fall := .andere } ≠ beurteile314 muster314 := by decide
+
 /-- **Satz (Verdrängung ist nicht Straflosigkeit):** Bei erfüllten Merkmalen und Verdrängung ist das Ergebnis `nachAndererNorm`, nie `keinTatbestand`. -/
 theorem verdraengt_ist_nicht_straflos :
     beurteile314 { muster314 with verdraengt := .ja } ≠ .keinTatbestand := by
   decide
+
+/-- Nicht-Leerheit von `verdraengt_ist_nicht_straflos`: Ohne Verdrängung ist die Tat strafbar, mit Verdrängung `nachAndererNorm`. -/
+example : beurteile314 { muster314 with verdraengt := .nein } = .strafbar ⟨0, 6, some 360⟩ ∧
+    beurteile314 { muster314 with verdraengt := .ja } = .nachAndererNorm := by decide
 
 /-- Sachverhalt zu § 315. -/
 structure Erschleichung where

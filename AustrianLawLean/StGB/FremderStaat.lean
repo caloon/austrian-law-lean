@@ -37,18 +37,19 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 316 bis
 Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 **Wortlautfragen:**
-* § 316 Abs 2 verweist mit „§ 243 gilt entsprechend“ auf eine Vorschrift, deren Inhalt in diesem Paket nicht gelesen wurde; das Modell lässt den Verweis offen (nicht modelliert).
+* § 316 Abs 2 verweist mit „§ 243 gilt entsprechend“ auf die tätige Reue beim Hochverrat. § 243 steht nicht in `stand.json`; sein Wortlaut stammt aus der Gesamtfassung (abgefragt am 15. Dezember 2026) und ist nicht wörtlich zitiert. Das Modell überträgt Abs 1 und Abs 2 sinngemäß auf die Tat nach § 316 (`Reue316`); ob jede Einzelheit von „Hochverrat“ und „Erfolg“ so übertragbar ist, ist nicht belegt.
 * § 318 Abs 1 verlangt die Ermächtigung der Bundesregierung; die Reichweite der Ermächtigung und ihr Zeitpunkt sind nicht modelliert.
 
 ## Befunde
 
+* **Tätige Reue (`reue_ohne_tatbestand`):** Wirkt die Reue nach § 243 (Abs 2 von § 316), ist die sonst strafbare Tat `nichtZuBestrafen`; ohne Tatbestand bleibt es bei `keinTatbestand`.
 * **Verfolgungsvoraussetzungen (`ohne_ermaechtigung_nicht_verfolgbar`):** Fehlt bei § 316 oder § 317 die Ermächtigung oder sind die Voraussetzungen des Abs 2 nicht gegeben, lautet das Ergebnis `nichtVerfolgbar` beziehungsweise `keinTatbestand`, nie `strafbar`.
 * **Ausnahme des Abs 2 (`ausnahme_hebt_auf`):** Liegt eine der vier Ausnahmen des § 320 Abs 2 vor, ist Abs 1 nicht anzuwenden, gleich wie die übrigen Wertungen stehen.
-* **Annahmen:** Wertungen mit Voreinstellung `offen`; die Handlungsarten Z 1 bis 5 des § 320 Abs 1 sind in einer Wertung `handlung` zusammengefasst.
+* **Annahmen:** Wertungen mit Voreinstellung `offen`; die Einzelmerkmale von Z 1 und Z 2 (Ausrüsten, Freiwilligenkorps) stecken in der Wertung `handlung`; Z 3 bis Z 5 haben je ein eigenes Zusatzmerkmal (`zusatzmerkmal`).
 
 ## Nicht modelliert
 
-* Die Rechtsfolge des Verweises auf § 243, der Begriff des Unternehmens (§ 242 Abs 2), Beteiligung, Konkurrenzen, Verjährung und die Einzelheiten der Kriegsmaterialvorschriften.
+* Der Begriff des Unternehmens (§ 242 Abs 2), Beteiligung, Konkurrenzen, Verjährung und die Einzelheiten der Kriegsmaterialvorschriften.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -74,6 +75,8 @@ inductive Ergebnis where
   | keinTatbestand
   /-- Der Tatbestand ist erfüllt, aber die Verfolgungsvoraussetzung (§ 318 Abs 1) fehlt. -/
   | nichtVerfolgbar
+  /-- Tatbestand und Verfolgungsvoraussetzungen liegen vor, die Tat ist aber wegen tätiger Reue nicht zu bestrafen. -/
+  | nichtZuBestrafen
   /-- Strafbar mit diesem Rahmen. -/
   | strafbar (r : Rahmen)
   /-- Mindestens eine Wertung ist offen. -/
@@ -124,20 +127,58 @@ def mitVerfolgung (tat : Wertung) (v : Verfolgung) (einrichtung : Bool) (r : Rah
     | nein => .nichtVerfolgbar
     | offen => .offen
 
-/-- § 316.
+/-- Tätige Reue nach § 243 (anzuwenden nach § 316 Abs 2; die Vorschrift selbst steht nicht in `stand.json`, ihr Wortlaut stammt aus der Gesamtfassung): Der Täter ist nicht zu bestrafen, wenn er freiwillig die Ausführung aufgibt oder, falls mehrere beteiligt sind, verhindert, oder wenn er freiwillig den Erfolg abwendet (Abs 1); ebenso, wenn Ausführung oder Erfolg ohne sein Zutun unterbleibt, er sich aber in Unkenntnis dessen freiwillig und ernstlich bemüht (Abs 2). „Hochverrat“ ist dabei sinngemäß durch die Tat nach § 316 ersetzt. -/
+structure Reue316 where
+  /-- Freiwilliges Aufgeben der Ausführung, bei mehreren Beteiligten Verhindern (Wertung). -/
+  ausfuehrungAufgegeben : Wertung := .offen
+  /-- Freiwilliges Abwenden des Erfolgs (Wertung). -/
+  erfolgAbgewendet : Wertung := .offen
+  /-- Ausführung oder Erfolg unterbleiben ohne Zutun des Täters (Wertung). -/
+  unterbliebenOhneZutun : Wertung := .offen
+  /-- Freiwilliges und ernstliches Bemühen in Unkenntnis des Unterbleibens (Wertung). -/
+  bemuehtInUnkenntnis : Wertung := .offen
+  deriving DecidableEq, Repr
+
+/-- Keine Reue: alle Wertungen stehen auf `nein`. -/
+def Reue316.keine : Reue316 := ⟨.nein, .nein, .nein, .nein⟩
+
+/-- Die Reue wirkt: Abs 1 (Aufgeben oder Abwenden) oder Abs 2 (Unterbleiben ohne Zutun und Bemühen in Unkenntnis). -/
+def Reue316.wirkt (r : Reue316) : Wertung :=
+  oder (oder r.ausfuehrungAufgegeben r.erfolgAbgewendet) (und r.unterbliebenOhneZutun r.bemuehtInUnkenntnis)
+
+/-- § 316 mit tätiger Reue nach § 243 (§ 316 Abs 2). Wirkt die Reue, ist die sonst strafbare Tat nicht zu bestrafen.
     @key p316/abs1, p316/abs2 -/
-def beurteile316 (a : Angriff) (v : Verfolgung) : Ergebnis :=
-  mitVerfolgung (und a.unternimmtImInland a.mitGewalt) v false rahmen316
+def beurteile316 (a : Angriff) (v : Verfolgung) (reue : Reue316) : Ergebnis :=
+  match mitVerfolgung (und a.unternimmtImInland a.mitGewalt) v false rahmen316 with
+  | .strafbar r =>
+    match reue.wirkt with
+    | ja => .nichtZuBestrafen
+    | nein => .strafbar r
+    | offen => .offen
+  | e => e
 
 /-- Befund (§ 316, alle Ausgänge). -/
 theorem beispiele316 :
-    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ = .strafbar ⟨6, 60, none⟩ ∧
-    beurteile316 ⟨.ja, .nein⟩ ⟨.ja, .ja, .ja, .offen⟩ = .keinTatbestand ∧
-    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .nein, .ja, .offen⟩ = .keinTatbestand ∧
-    beurteile316 ⟨.ja, .ja⟩ ⟨.nein, .ja, .ja, .offen⟩ = .nichtVerfolgbar ∧
-    beurteile316 ⟨.ja, .ja⟩ ⟨.offen, .ja, .ja, .offen⟩ = .offen ∧
-    beurteile316 ⟨.offen, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ = .offen := by
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ .keine = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile316 ⟨.ja, .nein⟩ ⟨.ja, .ja, .ja, .offen⟩ .keine = .keinTatbestand ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .nein, .ja, .offen⟩ .keine = .keinTatbestand ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.nein, .ja, .ja, .offen⟩ .keine = .nichtVerfolgbar ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.offen, .ja, .ja, .offen⟩ .keine = .offen ∧
+    beurteile316 ⟨.offen, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ .keine = .offen ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ ⟨.ja, .nein, .nein, .nein⟩ = .nichtZuBestrafen ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ ⟨.nein, .ja, .nein, .nein⟩ = .nichtZuBestrafen ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ ⟨.nein, .nein, .ja, .ja⟩ = .nichtZuBestrafen ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ ⟨.nein, .nein, .ja, .nein⟩ = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile316 ⟨.ja, .ja⟩ ⟨.ja, .ja, .ja, .offen⟩ ⟨.offen, .nein, .nein, .nein⟩ = .offen := by
   decide
+
+/-- **Satz (Reue nur bei strafbarer Tat):** Fehlt der Tatbestand, bleibt es trotz Reue bei `keinTatbestand`. -/
+theorem reue_ohne_tatbestand (v : Verfolgung) :
+    beurteile316 ⟨.ja, .nein⟩ v ⟨.ja, .ja, .ja, .ja⟩ = .keinTatbestand := by
+  cases hv : v.diplomatisch <;> cases hg : v.gegenseitigkeit <;> cases v.ermaechtigung <;> simp [beurteile316, mitVerfolgung, anwendbar, und, hv, hg]
+
+/-- Nicht-Leerheit von `reue_ohne_tatbestand`: ohne Gewalt kein Tatbestand, auch bei voller Reue und gegebener Verfolgung. -/
+example : beurteile316 ⟨.ja, .nein⟩ ⟨.ja, .ja, .ja, .offen⟩ ⟨.ja, .ja, .ja, .ja⟩ = .keinTatbestand := by decide
 
 /-- Sachverhalt zu § 317. -/
 structure Herabwuerdigung where
@@ -182,14 +223,17 @@ theorem mitgliedschaft_nur_bei_einrichtung (v : Verfolgung) (m : Wertung) :
 example : anwendbar ⟨.ja, .ja, .ja, .nein⟩ false = .ja := by decide
 
 /-- **Satz (ohne Ermächtigung nicht strafbar):** Ohne Ermächtigung ergibt sich nie `strafbar`. -/
-theorem ohne_ermaechtigung_nicht_verfolgbar (a : Angriff) (v : Verfolgung) (h : v.ermaechtigung = .nein) :
-    ∀ r, beurteile316 a v ≠ .strafbar r := by
+theorem ohne_ermaechtigung_nicht_verfolgbar (a : Angriff) (v : Verfolgung) (reue : Reue316) (h : v.ermaechtigung = .nein) :
+    ∀ r, beurteile316 a v reue ≠ .strafbar r := by
   intro r
-  unfold beurteile316 mitVerfolgung
-  cases hu : und a.unternimmtImInland a.mitGewalt <;> cases hv : anwendbar v false <;> simp [h]
+  obtain ⟨x, y⟩ := a
+  obtain ⟨e, d, g, m⟩ := v
+  simp only at h
+  subst h
+  cases x <;> cases y <;> cases d <;> cases g <;> cases reue.wirkt <;> simp [beurteile316, mitVerfolgung, anwendbar, und]
 
 /-- Nicht-Leerheit von `ohne_ermaechtigung_nicht_verfolgbar`: Alle Tatbestandsmerkmale und Voraussetzungen erfüllt, nur die Ermächtigung fehlt. -/
-example : beurteile316 ⟨.ja, .ja⟩ ⟨.nein, .ja, .ja, .offen⟩ = .nichtVerfolgbar := by decide
+example : beurteile316 ⟨.ja, .ja⟩ ⟨.nein, .ja, .ja, .offen⟩ .keine = .nichtVerfolgbar := by decide
 
 /-- Sachverhalt zu § 319. -/
 structure Nachrichtendienst where
@@ -222,6 +266,20 @@ theorem beispiele319 :
     beurteile319 ⟨.ja, .ja, .offen⟩ = .offen := by
   decide
 
+/-- Handlungsart des § 320 Abs 1 (Z 1 bis 5). -/
+inductive Handlung320 where
+  /-- Z 1: eine militärische Formation oder ein Fahrzeug einer der Parteien ausrüsten oder bewaffnen. -/
+  | ausruesten
+  /-- Z 2: ein Freiwilligenkorps bilden oder unterhalten, eine Werbestelle errichten oder betreiben. -/
+  | freiwilligenkorps
+  /-- Z 3: Kampfmittel entgegen den bestehenden Vorschriften ausführen oder durchführen. -/
+  | kampfmittel
+  /-- Z 4: für militärische Zwecke einen Finanzkredit gewähren oder eine öffentliche Sammlung veranstalten. -/
+  | finanzkredit
+  /-- Z 5: unbefugt eine militärische Nachricht übermitteln oder eine Fernmeldeanlage errichten oder gebrauchen. -/
+  | nachricht
+  deriving DecidableEq, Repr
+
 /-- Sachverhalt zu § 320. -/
 structure Neutralitaet where
   /-- Der Täter handelt wissentlich (Wertung). -/
@@ -230,13 +288,28 @@ structure Neutralitaet where
   imInland : Wertung := .offen
   /-- Krieg oder bewaffneter Konflikt ohne Beteiligung der Republik, oder unmittelbar drohende Gefahr eines solchen (RS0096421; Wertung). -/
   bewaffneterKonflikt : Wertung := .offen
-  /-- Für eine der Parteien eine der Handlungen der Z 1 bis 5 (Wertung). -/
+  /-- Die Art der Handlung. -/
+  art : Handlung320
+  /-- Die Handlung dieser Art liegt für eine der Parteien vor (Wertung). -/
   handlung : Wertung := .offen
-  /-- Nur bei Z 3: entgegen den bestehenden Vorschriften (RS0109811; Wertung). Bei den anderen Handlungen `.ja` setzen. -/
+  /-- Nur Z 3: entgegen den bestehenden Vorschriften (RS0109811; Wertung). -/
   entgegenVorschriften : Wertung := .offen
+  /-- Nur Z 4: für militärische Zwecke (Wertung). -/
+  fuerMilitaerischeZwecke : Wertung := .offen
+  /-- Nur Z 5: unbefugt (Wertung). -/
+  unbefugt : Wertung := .offen
   /-- Abs 2: Die Handlung wird auf Grund eines der vier genannten Beschlüsse oder im Rahmen einer Friedensoperation durchgeführt (Wertung). -/
   ausnahme : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Das zusätzliche Merkmal der jeweiligen Ziffer: Z 3 entgegen den Vorschriften, Z 4 militärische Zwecke, Z 5 unbefugt; Z 1 und Z 2 haben keines. -/
+def zusatzmerkmal (n : Neutralitaet) : Wertung :=
+  match n.art with
+  | .ausruesten => ja
+  | .freiwilligenkorps => ja
+  | .kampfmittel => n.entgegenVorschriften
+  | .finanzkredit => n.fuerMilitaerischeZwecke
+  | .nachricht => n.unbefugt
 
 /-- Strafrahmen von § 320 Abs 1: sechs Monate bis fünf Jahre.
     @key p320/abs1 -/
@@ -245,14 +318,16 @@ def rahmen320 : Rahmen := ⟨6, 60, none⟩
 /-- § 320: Tatbestand nach Abs 1; Abs 2 nimmt die Ausnahmefälle heraus. Feststehend schlägt offen.
     @key p320/abs1, p320/abs2 -/
 def beurteile320 (n : Neutralitaet) : Ergebnis :=
-  let tat := und (und n.wissentlich n.imInland) (und n.bewaffneterKonflikt (und n.handlung n.entgegenVorschriften))
+  let tat := und (und n.wissentlich n.imInland) (und n.bewaffneterKonflikt (und n.handlung (zusatzmerkmal n)))
   match und tat (nicht n.ausnahme) with
   | nein => .keinTatbestand
   | offen => .offen
   | ja => .strafbar rahmen320
 
-/-- Ein Sachverhalt, in dem § 320 Abs 1 erfüllt ist (Beispiel). -/
-def muster320 : Neutralitaet := ⟨.ja, .ja, .ja, .ja, .ja, .nein⟩
+/-- Ein Sachverhalt, in dem § 320 Abs 1 Z 3 erfüllt ist (Beispiel). -/
+def muster320 : Neutralitaet :=
+  { wissentlich := .ja, imInland := .ja, bewaffneterKonflikt := .ja, art := .kampfmittel, handlung := .ja,
+    entgegenVorschriften := .ja, fuerMilitaerischeZwecke := .nein, unbefugt := .nein, ausnahme := .nein }
 
 /-- Befund (§ 320, alle Ausgänge). -/
 theorem beispiele320 :
@@ -262,6 +337,11 @@ theorem beispiele320 :
     beurteile320 { muster320 with bewaffneterKonflikt := .nein } = .keinTatbestand ∧
     beurteile320 { muster320 with handlung := .nein } = .keinTatbestand ∧
     beurteile320 { muster320 with entgegenVorschriften := .nein } = .keinTatbestand ∧
+    beurteile320 { muster320 with art := .ausruesten, entgegenVorschriften := .nein } = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile320 { muster320 with art := .finanzkredit, fuerMilitaerischeZwecke := .nein } = .keinTatbestand ∧
+    beurteile320 { muster320 with art := .finanzkredit, fuerMilitaerischeZwecke := .ja } = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile320 { muster320 with art := .nachricht, unbefugt := .nein } = .keinTatbestand ∧
+    beurteile320 { muster320 with art := .nachricht, unbefugt := .ja } = .strafbar ⟨6, 60, none⟩ ∧
     beurteile320 { muster320 with ausnahme := .ja } = .keinTatbestand ∧
     beurteile320 { muster320 with ausnahme := .offen } = .offen ∧
     beurteile320 { muster320 with handlung := .offen } = .offen := by
@@ -269,22 +349,20 @@ theorem beispiele320 :
 
 /-- **Satz (Ausnahme des Abs 2):** Liegt eine Ausnahme vor, ist Abs 1 nicht anzuwenden, gleich wie die übrigen Wertungen stehen. -/
 theorem ausnahme_hebt_auf (n : Neutralitaet) (h : n.ausnahme = .ja) : beurteile320 n = .keinTatbestand := by
-  obtain ⟨a, b, c, d, e, f⟩ := n
-  simp only at h
-  subst h
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+  unfold beurteile320
+  cases und n.wissentlich n.imInland <;> cases und n.handlung (zusatzmerkmal n) <;>
+    cases n.bewaffneterKonflikt <;> simp [h, und, nicht]
 
 /-- Nicht-Leerheit von `ausnahme_hebt_auf`: Alle übrigen Wertungen offen, nur die Ausnahme steht fest. -/
-example : beurteile320 { ausnahme := .ja } = .keinTatbestand := by decide
+example : beurteile320 { art := .kampfmittel, ausnahme := .ja } = .keinTatbestand := by decide
 
 /-- **Satz (Inlandsberührung, RS0065890):** Ohne Inlandsberührung ist der Tatbestand nicht erfüllt, gleich wie die übrigen Wertungen stehen. -/
 theorem ohne_inland_kein_tatbestand (n : Neutralitaet) (h : n.imInland = .nein) : beurteile320 n = .keinTatbestand := by
-  obtain ⟨a, b, c, d, e, f⟩ := n
-  simp only at h
-  subst h
-  cases a <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
+  unfold beurteile320
+  cases und n.handlung (zusatzmerkmal n) <;> cases n.bewaffneterKonflikt <;> cases n.ausnahme <;>
+    cases n.wissentlich <;> simp [h, und, nicht]
 
 /-- Nicht-Leerheit von `ohne_inland_kein_tatbestand`: Alle übrigen Wertungen offen. -/
-example : beurteile320 { imInland := .nein } = .keinTatbestand := by decide
+example : beurteile320 { art := .kampfmittel, imInland := .nein } = .keinTatbestand := by decide
 
 end AustrianLawLean.StGB.FremderStaat

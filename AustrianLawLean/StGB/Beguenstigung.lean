@@ -198,8 +198,8 @@ structure Befreiung where
   gefangener : Wertung := .offen
   /-- Der Täter ist nach den §§ 196 oder 299 mit Strafe bedroht (Wertung). -/
   nach196Oder299 : Wertung := .offen
-  /-- Abs 2: Der Täter ist selbst der Gefangene und hat einen anderen dazu verleitet, ihn zu befreien oder beim Entweichen zu unterstützen. -/
-  gefangenerVerleitetAnderen : Bool
+  /-- Abs 2: Der Täter ist selbst der Gefangene und hat einen anderen dazu verleitet, ihn zu befreien oder beim Entweichen zu unterstützen (Wertung; „verleitet“ ist ein Rechtsbegriff). -/
+  gefangenerVerleitetAnderen : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- § 300: Tatbestand (Handlung, Gefangener), Abs 2 (der verleitende Gefangene ist nach Abs 1 nicht zu bestrafen), Subsidiarität, Rahmen.
@@ -209,8 +209,10 @@ def beurteile300 (b : Befreiung) : Ergebnis :=
   | nein => .keinTatbestand
   | offen => .offen
   | ja =>
-    if b.gefangenerVerleitetAnderen then .nichtZuBestrafen .verleitung
-    else
+    match b.gefangenerVerleitetAnderen with
+    | ja => .nichtZuBestrafen .verleitung
+    | offen => .offen
+    | nein =>
       match b.nach196Oder299 with
       | ja => .nachAndererNorm
       | offen => .offen
@@ -218,7 +220,7 @@ def beurteile300 (b : Befreiung) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem § 300 Abs 1 erfüllt ist (Beispiel). -/
 def muster300 : Befreiung :=
-  { handlung := .befreit, gefangener := .ja, nach196Oder299 := .nein, gefangenerVerleitetAnderen := false }
+  { handlung := .befreit, gefangener := .ja, nach196Oder299 := .nein, gefangenerVerleitetAnderen := .nein }
 
 /-- Befund (§ 300, alle Ausgänge). -/
 theorem beispiele300 :
@@ -229,7 +231,8 @@ theorem beispiele300 :
     beurteile300 { muster300 with gefangener := .nein } = .keinTatbestand ∧
     beurteile300 { muster300 with nach196Oder299 := .ja } = .nachAndererNorm ∧
     beurteile300 { muster300 with nach196Oder299 := .offen } = .offen ∧
-    beurteile300 { muster300 with gefangenerVerleitetAnderen := true } = .nichtZuBestrafen .verleitung := by
+    beurteile300 { muster300 with gefangenerVerleitetAnderen := .ja } = .nichtZuBestrafen .verleitung ∧
+    beurteile300 { muster300 with gefangenerVerleitetAnderen := .offen } = .offen := by
   decide
 
 /-- Gegenstand der Mitteilung in § 301. -/

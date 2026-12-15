@@ -38,13 +38,13 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * § 312 Abs 2 verlangt eine „gröbliche“ Vernachlässigung und eine „beträchtliche“ Schädigung, „wenn auch nur fahrlässig“; das Modell führt beides als Wertung; die Fahrlässigkeit bezieht sich nach dem Wortlaut auf die Schädigung, sie ist hier kein eigenes Feld.
 * § 312 Abs 3 nennt die Folgen („Hat die Tat eine schwere Körperverletzung … zur Folge“); ob die Folge dem Täter zugerechnet wird, sagt § 312 nicht (allgemeine Regeln, `StGB.AllgemeinerTeil`); das Modell nimmt die Folge als Tatsache des Aufrufers.
 * § 312a Abs 1 nennt Zwecke „insbesondere“ (Aussage, Bestrafung, Einschüchterung oder Nötigung) und „aus einem auf Diskriminierung beruhenden Grund“; wegen „insbesondere“ verlangt das Modell keinen bestimmten Zweck (keine Eingabe dafür).
-* § 312a Abs 3 erweitert den Amtsträgerbegriff auf faktisch Handelnde „im Falle der Abwesenheit oder des Ausfalls der staatlichen Stellen“; das Modell führt das als eigene Wertung (`Folter.staatlicheStellenAusgefallen`).
+* § 312a Abs 3 erweitert den Amtsträgerbegriff auf faktisch Handelnde „im Falle der Abwesenheit oder des Ausfalls der staatlichen Stellen“; das Modell führt das als eigene Wertung (`Folter.staatlicheStellenAusgefallen`); für den Veranlassenden, der faktisch als Amtsträger handelt, gilt Abs 3 ebenso (`Folter.veranlassenderFaktisch`).
 
 ## Befunde
 
-* **Folgen staffeln den Rahmen (`rahmen312_folgen`, `rahmen312a_folgen`):** § 312: ohne Folge bis 24 Monate, mit schwerer Körperverletzung bis 36, mit schweren Dauerfolgen bis 60 Monate, mit Tod 12 bis 120 Monate. § 312a: ohne Folge 12 bis 120, mit schweren Dauerfolgen 60 bis 180, mit Tod 120 bis 240 Monate oder lebenslang (das Gesetz gibt beide Obergrenzen als Wahl; das Modell nennt den Rahmen `bis20JahreOderLebenslang`).
+* **Folgen staffeln den Rahmen (`rahmen312_folgen`, `rahmen312a_folgen`):** § 312: ohne Folge bis 24 Monate, mit schwerer Körperverletzung bis 36, mit schweren Dauerfolgen bis 60 Monate, mit Tod 12 bis 120 Monate. § 312a: ohne Folge 12 bis 120, mit schweren Dauerfolgen 60 bis 180, mit Tod 120 bis 240 Monate oder lebenslang (das Gesetz gibt beide Obergrenzen als Wahl; das Modell nennt die Obergrenze `monateOderLebenslang 240`).
 * **Faktischer Amtsträger nur bei Ausfall staatlicher Stellen (`faktisch_nur_bei_ausfall`):** Steht fest, dass die staatlichen Stellen nicht ausgefallen sind, scheidet der faktische Täter aus (`keinTatbestand`).
-* **Annahmen:** Alle unbestimmten Begriffe sind Wertungen des Aufrufers (Voreinstellung `offen`); die Folge ist eine Tatsache. Rahmen in ganzen Monaten, lebenslang als eigene Obergrenze.
+* **Annahmen:** Alle unbestimmten Begriffe sind Wertungen des Aufrufers (Voreinstellung `offen`); die Folge ist eine Tatsache. Rahmen in ganzen Monaten, `lebenslang` und `monateOderLebenslang` als eigene Obergrenzen.
 
 ## Nicht modelliert
 
@@ -62,6 +62,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 inductive Obergrenze where
   /-- Bis zu so vielen Monaten. -/
   | monate (n : Nat)
+  /-- Bis zu so vielen Monaten oder lebenslang (das Gesetz lässt beides zu). -/
+  | monateOderLebenslang (n : Nat)
   /-- Lebenslang. -/
   | lebenslang
   deriving DecidableEq, Repr
@@ -183,12 +185,12 @@ inductive Folge312a where
   | tod
   deriving DecidableEq, Repr
 
-/-- Strafrahmen von § 312a: ein bis zehn Jahre; mit schweren Dauerfolgen fünf bis fünfzehn Jahre; mit Tod zehn bis zwanzig Jahre oder lebenslang (das Modell: untere Grenze 120 Monate, obere lebenslang).
+/-- Strafrahmen von § 312a: ein bis zehn Jahre; mit schweren Dauerfolgen fünf bis fünfzehn Jahre; mit Tod zehn bis zwanzig Jahre oder lebenslang (das Modell: untere Grenze 120 Monate, obere `monateOderLebenslang 240`, wie `fristOderLebenslang 120 240` in `Voelkerstraftaten`).
     @key p312a/abs1, p312a/abs2 -/
 def rahmen312a : Folge312a → Rahmen
   | .keine => ⟨12, .monate 120⟩
   | .schwereDauerfolgen => ⟨60, .monate 180⟩
-  | .tod => ⟨120, .lebenslang⟩
+  | .tod => ⟨120, .monateOderLebenslang 240⟩
 
 /-- Der Täter nach § 312a. -/
 inductive Taeter312a where
@@ -208,7 +210,9 @@ structure Folter where
   taeter : Taeter312a
   /-- Der Täter ist (oder der Veranlassende ist) Amtsträger nach § 74 Abs 1 Z 4a lit b oder c (Wertung). -/
   amtstraegerNachZ4a : Wertung := .offen
-  /-- Die Staatlichen Stellen sind abwesend oder ausgefallen (Abs 3; Wertung). -/
+  /-- Der Veranlassende oder Einverstandene handelt faktisch als Amtsträger bei Abwesenheit oder Ausfall der staatlichen Stellen (Abs 3; Wertung). Nur bei `veranlasstOderEinverstanden` von Bedeutung. -/
+  veranlassenderFaktisch : Wertung := .offen
+  /-- Die staatlichen Stellen sind abwesend oder ausgefallen (Abs 3; Wertung). -/
   staatlicheStellenAusgefallen : Wertung := .offen
   /-- Er fügt einer anderen Person große körperliche oder seelische Schmerzen oder Leiden zu (Wertung). -/
   schmerzenZugefuegt : Wertung := .offen
@@ -222,7 +226,7 @@ def beurteile312a (f : Folter) : Ergebnis :=
   let taeterWertung : Wertung :=
     match f.taeter with
     | .amtstraeger => f.amtstraegerNachZ4a
-    | .veranlasstOderEinverstanden => f.amtstraegerNachZ4a
+    | .veranlasstOderEinverstanden => oder f.amtstraegerNachZ4a f.veranlassenderFaktisch
     | .faktisch => f.staatlicheStellenAusgefallen
     | .andere => nein
   match und taeterWertung f.schmerzenZugefuegt with
@@ -232,23 +236,25 @@ def beurteile312a (f : Folter) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem § 312a Abs 1 erfüllt ist (Beispiel). -/
 def muster312a : Folter :=
-  { taeter := .amtstraeger, amtstraegerNachZ4a := .ja, staatlicheStellenAusgefallen := .nein, schmerzenZugefuegt := .ja, folge := .keine }
+  { taeter := .amtstraeger, amtstraegerNachZ4a := .ja, veranlassenderFaktisch := .nein, staatlicheStellenAusgefallen := .nein, schmerzenZugefuegt := .ja, folge := .keine }
 
 /-- Befund (§ 312a, alle Ausgänge). -/
 theorem beispiele312a :
     beurteile312a muster312a = .strafbar ⟨12, .monate 120⟩ ∧
     beurteile312a { muster312a with taeter := .veranlasstOderEinverstanden } = .strafbar ⟨12, .monate 120⟩ ∧
     beurteile312a { muster312a with taeter := .faktisch, amtstraegerNachZ4a := .nein, staatlicheStellenAusgefallen := .ja } = .strafbar ⟨12, .monate 120⟩ ∧
+    beurteile312a { muster312a with taeter := .veranlasstOderEinverstanden, amtstraegerNachZ4a := .nein, veranlassenderFaktisch := .ja } = .strafbar ⟨12, .monate 120⟩ ∧
+    beurteile312a { muster312a with taeter := .veranlasstOderEinverstanden, amtstraegerNachZ4a := .nein } = .keinTatbestand ∧
     beurteile312a { muster312a with taeter := .andere } = .keinTatbestand ∧
     beurteile312a { muster312a with amtstraegerNachZ4a := .nein } = .keinTatbestand ∧
     beurteile312a { muster312a with schmerzenZugefuegt := .nein } = .keinTatbestand ∧
     beurteile312a { muster312a with schmerzenZugefuegt := .offen } = .offen := by
   decide
 
-/-- Befund (§ 312a Abs 2, Rahmen nach der Folge): schwere Dauerfolgen fünf bis fünfzehn Jahre, Tod zehn Jahre bis lebenslang. -/
+/-- Befund (§ 312a Abs 2, Rahmen nach der Folge): schwere Dauerfolgen fünf bis fünfzehn Jahre, Tod zehn bis zwanzig Jahre oder lebenslang. -/
 theorem rahmen312a_folgen :
     beurteile312a { muster312a with folge := .schwereDauerfolgen } = .strafbar ⟨60, .monate 180⟩ ∧
-    beurteile312a { muster312a with folge := .tod } = .strafbar ⟨120, .lebenslang⟩ := by
+    beurteile312a { muster312a with folge := .tod } = .strafbar ⟨120, .monateOderLebenslang 240⟩ := by
   decide
 
 /-- **Satz (faktischer Amtsträger nur bei Ausfall staatlicher Stellen, Abs 3):** Steht fest, dass die staatlichen Stellen nicht ausgefallen sind, ist der faktische Täter nicht erfasst, gleich wie die übrigen
@@ -261,7 +267,7 @@ theorem faktisch_nur_bei_ausfall (f : Folter) (ht : f.taeter = .faktisch) (h : f
 /-- Nicht-Leerheit von `faktisch_nur_bei_ausfall`: faktischer Täter ohne Ausfall der staatlichen Stellen. -/
 example : beurteile312a { muster312a with taeter := .faktisch, staatlicheStellenAusgefallen := .nein } = .keinTatbestand := by decide
 
-/-- Sachverhalt zu § 312b (Verschwindenlassen). -/
+/-- Handlung nach § 312b (Verschwindenlassen). -/
 inductive Handlung312b where
   /-- Eine Person entführen. -/
   | entfuehren

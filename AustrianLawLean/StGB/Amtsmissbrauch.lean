@@ -62,8 +62,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 * **Schaden zählt zusammen und streng (`schaden_grenze`, `zusammenrechnung_hebt`):** Genau 50 000 Euro (5 000 000 Cent) bleiben im ersten Strafsatz, ein Cent mehr führt zu einem bis zehn Jahren; mehrere Schäden werden nach § 29 (RS0121981) addiert, zwei Schäden zu je 30 000 Euro überschreiten die Grenze.
 * **Tatbestand vor Rahmen (`feststehend_vor_offen`):** Ein feststehender Mangel (kein Beamter, kein Schädigungsvorsatz, kein Missbrauch) gibt `keinTatbestand`, auch wenn eine andere Wertung offen ist.
-* **§ 303 tritt hinter vorsätzliche Freiheitsentziehung zurück (`bedingter_vorsatz_nach_anderer_norm`):** Bei bedingtem Vorsatz verweist RS0114880 auf § 99 iVm § 313; das Modell liefert `nachAndererNorm`.
-* **Irrtum über verfassungsgefährdende Tatsachen hilft nicht (`irrtum_befreit_nicht`):** Abs 3 Satz 2: Die irrtümliche Annahme ändert das Ergebnis von § 310 nicht; maßgebend ist, ob die Tatsache tatsächlich verfassungsgefährdend ist.
+* **§ 303 tritt hinter vorsätzliche Freiheitsentziehung zurück (`bedingter_vorsatz_nach_anderer_norm`):** Bei bedingtem Vorsatz verweist RS0114880 auf § 99 iVm § 313; das Modell liefert `nachAndererNorm`, und zwar vor der Prüfung der groben Fahrlässigkeit. Für die Hausdurchsuchung gibt es keinen Beleg; das Ergebnis bleibt bei Vorsatz `offen`.
+* **Irrtum über verfassungsgefährdende Tatsachen hilft nicht (`irrtum_ohne_wirkung_beispiele`):** Abs 3 Satz 2: Die irrtümliche Annahme ändert das Ergebnis von § 310 nicht; maßgebend ist, ob die Tatsache tatsächlich verfassungsgefährdend ist. Das Modell hat dafür kein Feld.
 * **§ 313 überschreitet höchstens bis 20 Jahre (`schaerfung_grenze`, `schaerfung_hoechstens_zwanzig`):** 60 Monate werden 90, 180 Monate nicht 270, sondern 240.
 
 **Annahmen:**
@@ -199,8 +199,8 @@ structure Tat303 where
   grobFahrlaessig : Wertung := .offen
   /-- Ein anderer wird an seinen Rechten geschädigt: bei Freiheitsentziehung nur bei Nichtvorliegen der materiellen Haftvoraussetzungen (RS0130985; Wertung). -/
   geschaedigt : Wertung := .offen
-  /-- Der Beamte handelte (auch nur bedingt) vorsätzlich bei der Freiheitsentziehung (RS0114880: dann § 99 iVm § 313; Tatsache). -/
-  vorsaetzlich : Bool
+  /-- Der Beamte handelte (auch nur bedingt) vorsätzlich (RS0114880 betrifft die Freiheitsentziehung: dann § 99 iVm § 313; für die Hausdurchsuchung ist nichts belegt; Wertung). -/
+  vorsaetzlich : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Strafrahmen von § 303: Freiheitsstrafe bis zu drei Monaten oder Geldstrafe bis zu 180 Tagessätzen.
@@ -210,14 +210,25 @@ def rahmen303 : Rahmen := ⟨0, 3, some 180⟩
 /-- § 303: Tatbestand (Handlung, Beamter, gesetzwidrig, grob fahrlässig, Schädigung); bei vorsätzlicher Freiheitsentziehung nach anderer Norm (RS0114880).
     @key p303/t1 -/
 def beurteile303 (t : Tat303) : Ergebnis :=
-  match und (ofBool (decide (t.handlung ≠ .andere))) (und (und t.beamter t.gesetzwidrig) (und t.grobFahrlaessig t.geschaedigt)) with
+  match und (ofBool (decide (t.handlung ≠ .andere))) (und t.beamter t.gesetzwidrig) with
   | nein => .keinTatbestand
   | offen => .offen
-  | ja => if t.vorsaetzlich && decide (t.handlung = .freiheit) then .nachAndererNorm else .strafbar rahmen303
+  | ja =>
+    match t.vorsaetzlich with
+    | ja =>
+      match t.handlung with
+      | .freiheit => .nachAndererNorm
+      | _ => .offen
+    | offen => .offen
+    | nein =>
+      match und t.grobFahrlaessig t.geschaedigt with
+      | nein => .keinTatbestand
+      | offen => .offen
+      | ja => .strafbar rahmen303
 
 /-- Ein Sachverhalt, in dem § 303 erfüllt ist (Beispiel). -/
 def muster303 : Tat303 :=
-  { handlung := .freiheit, beamter := .ja, gesetzwidrig := .ja, grobFahrlaessig := .ja, geschaedigt := .ja, vorsaetzlich := false }
+  { handlung := .freiheit, beamter := .ja, gesetzwidrig := .ja, grobFahrlaessig := .ja, geschaedigt := .ja, vorsaetzlich := .nein }
 
 /-- Befund (§ 303, alle Ausgänge). -/
 theorem beispiele303 :
@@ -228,14 +239,15 @@ theorem beispiele303 :
     beurteile303 { muster303 with gesetzwidrig := .nein } = .keinTatbestand ∧
     beurteile303 { muster303 with grobFahrlaessig := .nein } = .keinTatbestand ∧
     beurteile303 { muster303 with geschaedigt := .nein } = .keinTatbestand ∧
-    beurteile303 { muster303 with grobFahrlaessig := .offen } = .offen := by
+    beurteile303 { muster303 with grobFahrlaessig := .offen } = .offen ∧
+    beurteile303 { muster303 with vorsaetzlich := .offen } = .offen := by
   decide
 
-/-- **Satz (bedingter Vorsatz, RS0114880):** Bei vorsätzlicher Freiheitsentziehung ist § 303 erfüllt oder nicht, aber nie mit Strafrahmen nach § 303: Wo der Tatbestand
-    sonst erfüllt wäre, verweist das Ergebnis auf eine andere Norm. -/
+/-- **Satz (bedingter Vorsatz, RS0114880):** Bei vorsätzlicher Freiheitsentziehung eines gesetzwidrig handelnden Beamten ist das Ergebnis `nachAndererNorm`, gleich wie grobe Fahrlässigkeit und Schädigung stehen; bei der Hausdurchsuchung wird nichts festgelegt (`offen`), weil dazu kein Beleg vorliegt. -/
 theorem bedingter_vorsatz_nach_anderer_norm :
-    beurteile303 { muster303 with vorsaetzlich := true } = .nachAndererNorm ∧
-    beurteile303 { muster303 with vorsaetzlich := true, handlung := .hausdurchsuchung } = .strafbar ⟨0, 3, some 180⟩ := by
+    beurteile303 { muster303 with vorsaetzlich := .ja } = .nachAndererNorm ∧
+    beurteile303 { muster303 with vorsaetzlich := .ja, grobFahrlaessig := .nein, geschaedigt := .nein } = .nachAndererNorm ∧
+    beurteile303 { muster303 with vorsaetzlich := .ja, handlung := .hausdurchsuchung } = .offen := by
   decide
 
 /-- Täterkreis nach § 310. -/
@@ -266,8 +278,6 @@ structure Tat310 where
   strengerBedroht : Wertung := .offen
   /-- Die Tatsache ist verfassungsgefährdend (§ 252 Abs 3; Wertung). -/
   verfassungsgefaehrdend : Wertung := .offen
-  /-- Der Täter nahm irrtümlich verfassungsgefährdende Tatsachen an (Abs 3 Satz 2; Tatsache). -/
-  irrtuemlichAngenommen : Bool
   /-- Der Täter handelt in der Absicht, private Interessen zu verletzen oder der Republik Österreich einen Nachteil zuzufügen (Abs 3 Satz 1; Wertung). -/
   schaedigungsabsicht : Wertung := .offen
   deriving DecidableEq, Repr
@@ -277,7 +287,7 @@ structure Tat310 where
 def rahmen310 : Rahmen := ⟨0, 36, none⟩
 
 /-- Abs 3: Betrifft die Offenbarung verfassungsgefährdende Tatsachen, ist der Täter nur zu bestrafen, wenn er in Schädigungsabsicht handelt (Satz 1); die irrtümliche Annahme befreit
-    nicht (Satz 2): maßgebend ist nur `verfassungsgefaehrdend`, nie `irrtuemlichAngenommen`. `ja`: die Voraussetzung der Strafbarkeit ist erfüllt.
+    nicht (Satz 2): maßgebend ist nur das objektive Merkmal `verfassungsgefaehrdend`; ein Feld für die irrtümliche Annahme gibt es nicht. `ja`: die Voraussetzung der Strafbarkeit ist erfüllt.
     @key p310/abs3/satz1, p310/abs3/satz2 -/
 def abs3Erfuellt (t : Tat310) : Wertung :=
   oder (nicht t.verfassungsgefaehrdend) t.schaedigungsabsicht
@@ -307,7 +317,7 @@ def beurteile310 (t : Tat310) : Ergebnis :=
 /-- Ein Sachverhalt, in dem § 310 Abs 1 erfüllt ist (Beispiel). -/
 def muster310 : Tat310 :=
   { taeter := .beamter, kraftAmtes := .ja, geheimhaltungspflicht := .ja, offenbartOderVerwertet := .ja, interesseGefaehrdet := .ja, vorsatz := .ja,
-    strengerBedroht := .nein, verfassungsgefaehrdend := .nein, irrtuemlichAngenommen := false, schaedigungsabsicht := .nein }
+    strengerBedroht := .nein, verfassungsgefaehrdend := .nein, schaedigungsabsicht := .nein }
 
 /-- Befund (§ 310, alle Ausgänge). -/
 theorem beispiele310 :
@@ -333,13 +343,11 @@ theorem abs3_beispiele :
     beurteile310 { muster310 with verfassungsgefaehrdend := .offen, schaedigungsabsicht := .nein } = .offen := by
   decide
 
-/-- **Satz (Irrtum befreit nicht, Abs 3 Satz 2):** Das Ergebnis hängt nicht davon ab, ob der Täter irrtümlich verfassungsgefährdende Tatsachen annahm. -/
-theorem irrtum_befreit_nicht (t : Tat310) (b : Bool) : beurteile310 { t with irrtuemlichAngenommen := b } = beurteile310 t := by
-  rfl
-
-/-- Nicht-Leerheit von `irrtum_befreit_nicht`: Die Tatsache ist nicht verfassungsgefährdend, der Täter nahm es irrtümlich an, er ist trotzdem strafbar. -/
-example : beurteile310 { muster310 with irrtuemlichAngenommen := true } = .strafbar ⟨0, 36, none⟩ ∧
-    beurteile310 { muster310 with irrtuemlichAngenommen := false } = .strafbar ⟨0, 36, none⟩ := by decide
+/-- Befund (§ 310 Abs 3 Satz 2): Nur die objektive Verfassungsgefährdung zählt. Ist die Tatsache nicht verfassungsgefährdend, bleibt der Täter strafbar, auch ohne Schädigungsabsicht (er mag sie irrtümlich für verfassungsgefährdend gehalten haben); ist sie es, braucht es die Absicht. -/
+theorem irrtum_ohne_wirkung_beispiele :
+    beurteile310 { muster310 with verfassungsgefaehrdend := .nein, schaedigungsabsicht := .nein } = .strafbar ⟨0, 36, none⟩ ∧
+    beurteile310 { muster310 with verfassungsgefaehrdend := .ja, schaedigungsabsicht := .nein } = .keinTatbestand := by
+  decide
 
 /-- Handlung nach § 311. -/
 inductive Handlung311 where

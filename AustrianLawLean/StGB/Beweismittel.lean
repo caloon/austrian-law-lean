@@ -199,10 +199,10 @@ structure Reue294 where
   massnahme : Massnahme294
   /-- Die Maßnahme geschah freiwillig (Wertung). -/
   freiwillig : Wertung := .offen
-  /-- Abs 2: Die Gefahr eines Gebrauchs besteht nicht oder ist ohne Zutun des Täters beseitigt worden. -/
-  gefahrOhneZutunWeg : Bool
-  /-- Abs 2: Der Täter wusste das nicht (handelt „in Unkenntnis dessen“). -/
-  unkenntnis : Bool
+  /-- Abs 2: Die Gefahr eines Gebrauchs besteht nicht oder ist ohne Zutun des Täters beseitigt worden (Wertung). -/
+  gefahrOhneZutunWeg : Wertung := .offen
+  /-- Abs 2: Der Täter wusste das nicht (handelt „in Unkenntnis dessen“; Wertung, ein innerer Zustand). -/
+  unkenntnis : Wertung := .offen
   /-- Abs 2: Er bemüht sich ernstlich, die Gefahr zu beseitigen (Wertung). -/
   bemuehtErnstlich : Wertung := .offen
   deriving DecidableEq, Repr
@@ -215,22 +215,24 @@ def aufhebung294 (r : Reue294) : Wertung :=
   let abs1 := match r.massnahme with
     | .keine => nein
     | _ => r.freiwillig
-  let abs2 := if r.gefahrOhneZutunWeg && r.unkenntnis then und r.freiwillig r.bemuehtErnstlich else nein
+  let abs2 := und (und r.gefahrOhneZutunWeg r.unkenntnis) (und r.freiwillig r.bemuehtErnstlich)
   oder abs1 abs2
 
 /-- Befund (§ 294): Abs 1 mit freiwilliger Maßnahme hebt auf; Abs 2 nur bei Gefahr ohne Zutun beseitigt, Unkenntnis und ernstlichem Bemühen;
     ohne Maßnahme und ohne Abs 2 keine Aufhebung; offene Freiwilligkeit: offen. -/
 theorem beispiele294 :
-    aufhebung294 ⟨.gebrauchUnterlassen, .ja, false, false, .nein⟩ = .ja ∧
-    aufhebung294 ⟨.gebrauchVerhindert, .ja, false, false, .nein⟩ = .ja ∧
-    aufhebung294 ⟨.veraenderungBeseitigt, .ja, false, false, .nein⟩ = .ja ∧
-    aufhebung294 ⟨.keine, .ja, false, false, .ja⟩ = .nein ∧
-    aufhebung294 ⟨.gebrauchUnterlassen, .nein, false, false, .nein⟩ = .nein ∧
-    aufhebung294 ⟨.keine, .ja, true, true, .ja⟩ = .ja ∧
-    aufhebung294 ⟨.keine, .ja, true, true, .nein⟩ = .nein ∧
-    aufhebung294 ⟨.keine, .ja, true, false, .ja⟩ = .nein ∧
-    aufhebung294 ⟨.keine, .ja, false, true, .ja⟩ = .nein ∧
-    aufhebung294 ⟨.gebrauchUnterlassen, .offen, false, false, .nein⟩ = .offen := by
+    aufhebung294 ⟨.gebrauchUnterlassen, .ja, .nein, .nein, .nein⟩ = .ja ∧
+    aufhebung294 ⟨.gebrauchVerhindert, .ja, .nein, .nein, .nein⟩ = .ja ∧
+    aufhebung294 ⟨.veraenderungBeseitigt, .ja, .nein, .nein, .nein⟩ = .ja ∧
+    aufhebung294 ⟨.keine, .ja, .nein, .nein, .ja⟩ = .nein ∧
+    aufhebung294 ⟨.gebrauchUnterlassen, .nein, .nein, .nein, .nein⟩ = .nein ∧
+    aufhebung294 ⟨.keine, .ja, .ja, .ja, .ja⟩ = .ja ∧
+    aufhebung294 ⟨.keine, .ja, .ja, .ja, .nein⟩ = .nein ∧
+    aufhebung294 ⟨.keine, .ja, .ja, .nein, .ja⟩ = .nein ∧
+    aufhebung294 ⟨.keine, .ja, .nein, .ja, .ja⟩ = .nein ∧
+    aufhebung294 ⟨.gebrauchUnterlassen, .offen, .nein, .nein, .nein⟩ = .offen ∧
+    aufhebung294 ⟨.keine, .ja, .offen, .ja, .ja⟩ = .offen ∧
+    aufhebung294 ⟨.keine, .ja, .ja, .offen, .ja⟩ = .offen := by
   decide
 
 /-- Handlung bei § 295. -/
@@ -303,8 +305,8 @@ example : beurteile295 { handlung := .andere } = .keinTatbestand := by decide
 /-- Sachverhalt der tätigen Reue nach § 296. -/
 structure Reue296 where
   /-- Der Täter hat das Beweismittel dem Gericht, der Staatsanwaltschaft, der Europäischen Staatsanwaltschaft, der Verwaltungsbehörde
-      oder der Kriminalpolizei vorgelegt. -/
-  vorgelegt : Bool
+      oder der Kriminalpolizei vorgelegt (Wertung). -/
+  vorgelegt : Wertung := .offen
   /-- Freiwillig (RS0115039: eine Aufforderung zur Rückstellung schließt die Freiwilligkeit noch nicht aus; Wertung). -/
   freiwillig : Wertung := .offen
   /-- Zu einer Zeit, da das Beweismittel bei der zu treffenden Entscheidung oder Verfügung noch berücksichtigt werden kann (Wertung). -/
@@ -315,15 +317,16 @@ structure Reue296 where
     (§ 295) nicht zu bestrafen.
     @key p296/t1 -/
 def aufhebung296 (r : Reue296) : Wertung :=
-  und (ofBool r.vorgelegt) (und r.freiwillig r.nochBeruecksichtigbar)
+  und r.vorgelegt (und r.freiwillig r.nochBeruecksichtigbar)
 
 /-- Befund (§ 296): Nur Vorlage, freiwillig und noch berücksichtigbar hebt auf. -/
 theorem beispiele296 :
-    aufhebung296 ⟨true, .ja, .ja⟩ = .ja ∧
-    aufhebung296 ⟨false, .ja, .ja⟩ = .nein ∧
-    aufhebung296 ⟨true, .nein, .ja⟩ = .nein ∧
-    aufhebung296 ⟨true, .ja, .nein⟩ = .nein ∧
-    aufhebung296 ⟨true, .offen, .ja⟩ = .offen := by
+    aufhebung296 ⟨.ja, .ja, .ja⟩ = .ja ∧
+    aufhebung296 ⟨.nein, .ja, .ja⟩ = .nein ∧
+    aufhebung296 ⟨.ja, .nein, .ja⟩ = .nein ∧
+    aufhebung296 ⟨.ja, .ja, .nein⟩ = .nein ∧
+    aufhebung296 ⟨.ja, .offen, .ja⟩ = .offen ∧
+    aufhebung296 ⟨.offen, .ja, .ja⟩ = .offen := by
   decide
 
 /-- Verbindung von § 293 und § 294 oder § 295 und § 296: Ist die Tat strafbar, hebt die Reue sie auf (`ja`), lässt sie bei `nein` bestehen
@@ -342,17 +345,17 @@ theorem reue_nur_bei_strafbar (r : Wertung) : mitReue .keinTatbestand r = .keinT
   rfl
 
 /-- Nicht-Leerheit von `reue_nur_bei_strafbar`: Auch bei voller Reue bleibt ohne Tatbestand `keinTatbestand`, und bei strafbarer Tat wirkt dieselbe Reue. -/
-example : mitReue .keinTatbestand (aufhebung294 ⟨.gebrauchVerhindert, .ja, false, false, .nein⟩) = .keinTatbestand ∧
-    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.gebrauchVerhindert, .ja, false, false, .nein⟩) = .nichtZuBestrafen := by
+example : mitReue .keinTatbestand (aufhebung294 ⟨.gebrauchVerhindert, .ja, .nein, .nein, .nein⟩) = .keinTatbestand ∧
+    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.gebrauchVerhindert, .ja, .nein, .nein, .nein⟩) = .nichtZuBestrafen := by
   decide
 
 /-- Befund (Reue): Voller Fall von § 293 mit freiwillig verhindertem Gebrauch ist nicht zu bestrafen; ohne Reue strafbar; offene Reue: offen. -/
 theorem reue_beispiele :
-    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.gebrauchVerhindert, .ja, false, false, .nein⟩) = .nichtZuBestrafen ∧
-    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.keine, .ja, false, false, .nein⟩) = .strafbar ⟨0, 12, some 720⟩ ∧
-    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.gebrauchVerhindert, .offen, false, false, .nein⟩) = .offen ∧
-    mitReue (beurteile295 muster295) (aufhebung296 ⟨true, .ja, .ja⟩) = .nichtZuBestrafen ∧
-    mitReue (beurteile295 { muster295 with andereStrafbar := .ja }) (aufhebung296 ⟨true, .ja, .ja⟩) = .nachAndererNorm := by
+    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.gebrauchVerhindert, .ja, .nein, .nein, .nein⟩) = .nichtZuBestrafen ∧
+    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.keine, .ja, .nein, .nein, .nein⟩) = .strafbar ⟨0, 12, some 720⟩ ∧
+    mitReue (beurteile293 (muster293 .herstellen)) (aufhebung294 ⟨.gebrauchVerhindert, .offen, .nein, .nein, .nein⟩) = .offen ∧
+    mitReue (beurteile295 muster295) (aufhebung296 ⟨.ja, .ja, .ja⟩) = .nichtZuBestrafen ∧
+    mitReue (beurteile295 { muster295 with andereStrafbar := .ja }) (aufhebung296 ⟨.ja, .ja, .ja⟩) = .nachAndererNorm := by
   decide
 
 end AustrianLawLean.StGB.Beweismittel

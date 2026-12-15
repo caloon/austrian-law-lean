@@ -78,6 +78,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * § 304 Abs 1 Satz 1 und § 307 Abs 1 Satz 1 verlangen „pflichtwidrige“ Amtsgeschäfte; RS0096116 und RS0096099 rechnen auch Ermessensentscheidungen dazu, wenn der Vorteil Einfluss hat. Das Modell überlässt die Einordnung der Wertung `pflichtwidrig`.
 * § 305 Abs 4 Z 3 steht „in Ermangelung von Erlaubnisnormen im Sinne der Z 1“: Ob eine Erlaubnisnorm den Vorteil erlaubt oder nur ausdrücklich verbietet, sagt der Wortlaut nicht; das Modell nimmt: Gibt es Erlaubnisnormen, gilt Z 3 nicht; ob sie den Vorteil erlauben, ist dann die Wertung der Z 1.
 * § 309 Abs 3 nennt den „Vorteil“ (nicht den „Wert des Vorteils“ wie in den anderen Paragraphen); das Modell rechnet den Wert in Cent.
+* § 308 Abs 4 sagt „ist dann ungebührlich, wenn“; ob es außerhalb der beiden Fälle weitere ungebührliche Einflussnahmen gibt, sagt der Wortlaut nicht. Das Modell setzt die Ungebührlichkeit nur bei einem der beiden Fälle auf `ja`, sonst bleibt sie `offen`.
 * § 308 Abs 3 hat nur zwei Wertstufen (3 000 und 50 000 Euro), nicht drei wie § 304 bis § 307b.
 
 ## Befunde
@@ -86,7 +87,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Nehmen vs. Geben bei Kandidaten (`kandidat_fordern_ohne_stellung`):** Fordern oder Sich-Versprechen-Lassen eines Kandidaten ist nur strafbar, wenn er die Stellung als Amtsträger tatsächlich erlangt hat; das Annehmen nicht. Ebenso beim Anbieten und Versprechen an einen Kandidaten (§ 307 Abs 1a Satz 2).
 * **Ungebührlich nur, wenn kein Ausnahmegrund greift (`ungebuehrlich_beispiele`):** Die drei Ausnahmen des § 305 Abs 4 (erlaubt, gemeinnützig, orts- oder landesüblich ohne Erlaubnisnorm und nicht gewerbsmäßig) machen den Vorteil nicht ungebührlich; ohne feststehenden Ausnahmegrund bleibt die Wertung offen oder `ja`.
 * **Annehmen verlangt Ungebührlichkeit, Fordern nicht (`fordern_ohne_ungebuehrlichkeit`):** § 305 Abs 1: Wer einen Vorteil fordert, ist unabhängig von der Ungebührlichkeit erfasst; wer ihn annimmt oder sich versprechen lässt, nur bei einem ungebührlichen Vorteil.
-* **Geringfügiger Vorteil (`geringfuegig_nicht_strafbar`):** § 306 Abs 3: Wer lediglich einen geringfügigen Vorteil annimmt oder sich versprechen lässt, ist nicht zu bestrafen, es sei denn gewerbsmäßig; Fordern bleibt strafbar.
+* **Geringfügiger Vorteil (`geringfuegig_nicht_strafbar`):** § 306 Abs 3: Wer lediglich einen geringfügigen Vorteil annimmt oder sich versprechen lässt, ist nicht zu bestrafen (Ergebnis `nichtZuBestrafen`, nach dem Tatbestand und vor der Subsidiarität), es sei denn gewerbsmäßig; Fordern bleibt strafbar.
 * **Annahmen:** Alle unbestimmten Begriffe (Amtsträger, Vorteil, pflichtwidrig, ungebührlich, geringfügig, Einfluss, Rechtshandlung) sind Wertungen des Aufrufers mit Voreinstellung `offen`; der Wert des Vorteils ist eine Tatsache in Cent. Der Begriff „Amtsträger“ (§ 74 Abs 1 Z 4a) und die Unionsregel (`nurUnionsAmtstraeger`, `unionsVorsatz`) sind als Feld geführt, nicht hergeleitet. Rahmen in ganzen Monaten (ein Jahr gleich 12 Monate).
 
 ## Nicht modelliert
@@ -115,6 +116,8 @@ inductive Ergebnis where
   | keinTatbestand
   /-- Die Tat ist nach einer anderen Norm zu bestrafen (Subsidiarität). -/
   | nachAndererNorm
+  /-- Der Tatbestand ist erfüllt, die Tat ist aber nicht zu bestrafen (Strafausschluss, etwa § 306 Abs 3). -/
+  | nichtZuBestrafen
   /-- Strafbar mit diesem Rahmen. -/
   | strafbar (r : Rahmen)
   /-- Mindestens eine Wertung ist offen. -/
@@ -276,8 +279,10 @@ inductive Person where
 
 /-- Sachverhalt zu § 304 (Bestechlichkeit). -/
 structure Bestechlichkeit where
-  /-- Der Täter. -/
+  /-- Die Art des Täters. -/
   taeter : Person
+  /-- Der Täter hat die Eigenschaft seiner Art (Amtsträger, Sachverständiger oder Kandidat; Wertung). -/
+  eigenschaft : Wertung := .offen
   /-- Die Handlung. -/
   handlung : Nehmen
   /-- Es handelt sich um einen Vorteil im Sinn der Korruptionstatbestände (RS0130815; Wertung). -/
@@ -310,14 +315,14 @@ def unionsBedingung (nurUnion : Bool) (vorsatz : Wertung) : Wertung :=
     @key p304/t1/satz1, p304/t1/satz2, p304/abs1a/satz1, p304/abs1a/satz2, p304/abs3 -/
 def beurteile304 (b : Bestechlichkeit) : Ergebnis :=
   ergebnis
-    (alle [ofBool (decide (b.taeter ≠ .andere)), b.handlung.istTat, b.vorteil, b.pflichtwidrig, b.zusammenhang,
+    (alle [ofBool (decide (b.taeter ≠ .andere)), b.eigenschaft, b.handlung.istTat, b.vorteil, b.pflichtwidrig, b.zusammenhang,
            kandidatBedingung (decide (b.taeter = .kandidat)) (decide (b.handlung ≠ .annehmen)) b.stellungErlangt,
            unionsBedingung b.nurUnionsAmtstraeger b.unionsVorsatz])
     (rahmenNachWert staffelPflichtwidrig b.wertCent)
 
 /-- Ein Sachverhalt, in dem § 304 erfüllt ist (Beispiel): ein Amtsträger nimmt einen Vorteil von 1 000 Euro für ein pflichtwidriges Amtsgeschäft an. -/
 def muster304 : Bestechlichkeit :=
-  { taeter := .amtstraeger, handlung := .annehmen, vorteil := .ja, pflichtwidrig := .ja, zusammenhang := .ja, stellungErlangt := false,
+  { taeter := .amtstraeger, eigenschaft := .ja, handlung := .annehmen, vorteil := .ja, pflichtwidrig := .ja, zusammenhang := .ja, stellungErlangt := false,
     nurUnionsAmtstraeger := false, unionsVorsatz := .nein, wertCent := 100000 }
 
 /-- Befund (§ 304, alle Ausgänge). -/
@@ -328,6 +333,8 @@ theorem beispiele304 :
     beurteile304 { muster304 with wertCent := 5000001 } = .strafbar ⟨12, 120⟩ ∧
     beurteile304 { muster304 with wertCent := 30000001 } = .strafbar ⟨12, 180⟩ ∧
     beurteile304 { muster304 with taeter := .andere } = .keinTatbestand ∧
+    beurteile304 { muster304 with eigenschaft := .nein } = .keinTatbestand ∧
+    beurteile304 { muster304 with eigenschaft := .offen } = .offen ∧
     beurteile304 { muster304 with handlung := .andere } = .keinTatbestand ∧
     beurteile304 { muster304 with vorteil := .nein } = .keinTatbestand ∧
     beurteile304 { muster304 with pflichtwidrig := .nein } = .keinTatbestand ∧
@@ -497,11 +504,15 @@ def beurteile306 (b : Beeinflussung) : Ergebnis :=
     match b.handlung with
     | .fordern => ja
     | _ => und (ungebuehrlich b.art) b.ungebuehrlichVorsatz
-  ergebnisSubsidiaer
-    (alle [b.amtstraeger, b.handlung.istTat, b.vorteil, b.beeinflussungsvorsatz, ungebuehrlichKeit,
-           nicht (geringfuegigAusgenommen b.handlung b.geringfuegig b.gewerbsmaessig)])
-    b.nach304Oder305
-    (rahmenNachWert staffelPflichtgemaess b.wertCent)
+  let tat := alle [b.amtstraeger, b.handlung.istTat, b.vorteil, b.beeinflussungsvorsatz, ungebuehrlichKeit]
+  match tat with
+  | nein => .keinTatbestand
+  | offen => .offen
+  | ja =>
+    match geringfuegigAusgenommen b.handlung b.geringfuegig b.gewerbsmaessig with
+    | ja => .nichtZuBestrafen
+    | offen => .offen
+    | nein => ergebnisSubsidiaer ja b.nach304Oder305 (rahmenNachWert staffelPflichtgemaess b.wertCent)
 
 /-- Ein Sachverhalt, in dem § 306 erfüllt ist (Beispiel). -/
 def muster306 : Beeinflussung :=
@@ -526,16 +537,20 @@ theorem beispiele306 :
 
 /-- **Satz (geringfügiger Vorteil):** Wer lediglich einen geringfügigen Vorteil annimmt oder sich versprechen lässt, ist nicht erfasst, außer gewerbsmäßig; Fordern bleibt erfasst. -/
 theorem geringfuegig_nicht_strafbar :
-    beurteile306 { muster306 with geringfuegig := .ja } = .keinTatbestand ∧
+    beurteile306 { muster306 with geringfuegig := .ja } = .nichtZuBestrafen ∧
     beurteile306 { muster306 with geringfuegig := .ja, gewerbsmaessig := .ja } = .strafbar ⟨0, 24⟩ ∧
     beurteile306 { muster306 with geringfuegig := .ja, handlung := .fordern } = .strafbar ⟨0, 24⟩ ∧
-    beurteile306 { muster306 with geringfuegig := .ja, handlung := .versprechenLassen } = .keinTatbestand := by
+    beurteile306 { muster306 with geringfuegig := .ja, handlung := .versprechenLassen } = .nichtZuBestrafen ∧
+    beurteile306 { muster306 with geringfuegig := .ja, vorteil := .nein } = .keinTatbestand ∧
+    beurteile306 { muster306 with geringfuegig := .offen } = .offen := by
   decide
 
 /-- Sachverhalt zu § 307 (Bestechung). -/
 structure Bestechung where
-  /-- Der Empfänger. -/
+  /-- Die Art des Empfängers. -/
   empfaenger : Person
+  /-- Der Empfänger hat die Eigenschaft seiner Art (Amtsträger, Sachverständiger oder Kandidat; Wertung). -/
+  eigenschaft : Wertung := .offen
   /-- Die Handlung des Täters. -/
   handlung : Geben
   /-- Vorteil im Sinn der Korruptionstatbestände (Wertung). -/
@@ -557,14 +572,14 @@ structure Bestechung where
     @key p307/abs1/satz1, p307/abs1/satz2, p307/abs1a/satz1, p307/abs1a/satz2, p307/abs3 -/
 def beurteile307 (b : Bestechung) : Ergebnis :=
   ergebnis
-    (alle [ofBool (decide (b.empfaenger ≠ .andere)), b.handlung.istTat, b.vorteil, b.pflichtwidrig,
+    (alle [ofBool (decide (b.empfaenger ≠ .andere)), b.eigenschaft, b.handlung.istTat, b.vorteil, b.pflichtwidrig,
            kandidatBedingung (decide (b.empfaenger = .kandidat)) (decide (b.handlung ≠ .gewaehren)) b.stellungErlangt,
            unionsBedingung b.nurUnionsAmtstraeger b.unionsVorsatz])
     (rahmenNachWert staffelPflichtwidrig b.wertCent)
 
 /-- Ein Sachverhalt, in dem § 307 erfüllt ist (Beispiel): Gewähren eines Vorteils von 1 000 Euro an einen Amtsträger für ein pflichtwidriges Amtsgeschäft. -/
 def muster307 : Bestechung :=
-  { empfaenger := .amtstraeger, handlung := .gewaehren, vorteil := .ja, pflichtwidrig := .ja, stellungErlangt := false, nurUnionsAmtstraeger := false,
+  { empfaenger := .amtstraeger, eigenschaft := .ja, handlung := .gewaehren, vorteil := .ja, pflichtwidrig := .ja, stellungErlangt := false, nurUnionsAmtstraeger := false,
     unionsVorsatz := .nein, wertCent := 100000 }
 
 /-- Befund (§ 307, alle Ausgänge, dazu der Kandidat). -/
@@ -574,6 +589,8 @@ theorem beispiele307 :
     beurteile307 { muster307 with wertCent := 300001 } = .strafbar ⟨6, 60⟩ ∧
     beurteile307 { muster307 with wertCent := 30000001 } = .strafbar ⟨12, 180⟩ ∧
     beurteile307 { muster307 with empfaenger := .andere } = .keinTatbestand ∧
+    beurteile307 { muster307 with eigenschaft := .nein } = .keinTatbestand ∧
+    beurteile307 { muster307 with eigenschaft := .offen } = .offen ∧
     beurteile307 { muster307 with handlung := .andere } = .keinTatbestand ∧
     beurteile307 { muster307 with vorteil := .nein } = .keinTatbestand ∧
     beurteile307 { muster307 with pflichtwidrig := .nein } = .keinTatbestand ∧
@@ -720,10 +737,12 @@ structure Intervention where
   wertCent : Nat
   deriving DecidableEq, Repr
 
-/-- § 308 Abs 4: Eine Einflussnahme ist ungebührlich, wenn sie auf die pflichtwidrige Vornahme oder Unterlassung abzielt oder mit einem ungebührlichen Vorteil für den Amtsträger verbunden ist.
+/-- § 308 Abs 4: Eine Einflussnahme ist ungebührlich, wenn sie auf die pflichtwidrige Vornahme oder Unterlassung abzielt oder mit einem ungebührlichen Vorteil für den Amtsträger verbunden ist. Der Wortlaut sagt „dann, wenn“, nicht „nur dann, wenn“: Fehlen beide Fälle, steht die Ungebührlichkeit nicht fest und das Ergebnis ist `offen`, nicht `nein`.
     @key p308/abs4 -/
 def einflussUngebuehrlich (i : Intervention) : Wertung :=
-  oder i.zieltAufPflichtwidrigkeit i.verbundenMitUngebuehrlichemVorteil
+  match oder i.zieltAufPflichtwidrigkeit i.verbundenMitUngebuehrlichemVorteil with
+  | ja => ja
+  | _ => offen
 
 /-- § 308: Tatbestand (Handlung nach Abs 1 oder 2, Vorteil, Einfluss auf Amtsträger, ungebührlich), Abs 5 (Subsidiarität), Rahmen (Abs 3, nur zwei Wertstufen).
     @key p308/abs1, p308/abs2, p308/abs3/satz1, p308/abs3/satz2, p308/abs5 -/
@@ -749,7 +768,7 @@ theorem beispiele308 :
     beurteile308 { muster308 with handlung := .andere } = .keinTatbestand ∧
     beurteile308 { muster308 with vorteil := .nein } = .keinTatbestand ∧
     beurteile308 { muster308 with aufAmtstraeger := .nein } = .keinTatbestand ∧
-    beurteile308 { muster308 with zieltAufPflichtwidrigkeit := .nein } = .keinTatbestand ∧
+    beurteile308 { muster308 with zieltAufPflichtwidrigkeit := .nein, verbundenMitUngebuehrlichemVorteil := .nein } = .offen ∧
     beurteile308 { muster308 with strengerBedroht := .ja } = .nachAndererNorm ∧
     beurteile308 { muster308 with strengerBedroht := .offen } = .offen := by
   decide
@@ -769,8 +788,8 @@ structure Unternehmensbestechung where
   pflichtwidrig : Wertung := .offen
   /-- Vorteil (Wertung). -/
   vorteil : Wertung := .offen
-  /-- Der Vorteil kommt dem Geschäftsherrn zugute: dann nicht tatbestandsmäßig (RS0132761; Tatsache). -/
-  fuerGeschaeftsherrn : Bool
+  /-- Der Vorteil kommt dem Geschäftsherrn zugute: dann nicht tatbestandsmäßig (RS0132761; Wertung). -/
+  fuerGeschaeftsherrn : Wertung := .offen
   /-- Wert des Vorteils in Cent. -/
   wertCent : Nat
   deriving DecidableEq, Repr
@@ -780,13 +799,13 @@ structure Unternehmensbestechung where
 def beurteile309 (u : Unternehmensbestechung) : Ergebnis :=
   ergebnis
     (alle [ofBool (decide (u.handlung ≠ .andere)), u.bedienstetOderBeauftragter, u.geschaeftlicherVerkehr, u.rechtshandlung, u.pflichtwidrig,
-           u.vorteil, ofBool (!u.fuerGeschaeftsherrn)])
+           u.vorteil, nicht u.fuerGeschaeftsherrn])
     (rahmenNachWert staffelIntervention u.wertCent)
 
 /-- Ein Sachverhalt, in dem § 309 erfüllt ist (Beispiel). -/
 def muster309 : Unternehmensbestechung :=
   { handlung := .annehmen, bedienstetOderBeauftragter := .ja, geschaeftlicherVerkehr := .ja, rechtshandlung := .ja, pflichtwidrig := .ja, vorteil := .ja,
-    fuerGeschaeftsherrn := false, wertCent := 100000 }
+    fuerGeschaeftsherrn := .nein, wertCent := 100000 }
 
 /-- Befund (§ 309, alle Ausgänge). -/
 theorem beispiele309 :
@@ -800,7 +819,8 @@ theorem beispiele309 :
     beurteile309 { muster309 with rechtshandlung := .nein } = .keinTatbestand ∧
     beurteile309 { muster309 with pflichtwidrig := .nein } = .keinTatbestand ∧
     beurteile309 { muster309 with vorteil := .nein } = .keinTatbestand ∧
-    beurteile309 { muster309 with fuerGeschaeftsherrn := true } = .keinTatbestand ∧
+    beurteile309 { muster309 with fuerGeschaeftsherrn := .ja } = .keinTatbestand ∧
+    beurteile309 { muster309 with fuerGeschaeftsherrn := .offen } = .offen ∧
     beurteile309 { muster309 with pflichtwidrig := .offen } = .offen := by
   decide
 

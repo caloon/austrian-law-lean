@@ -56,6 +56,20 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p321a/abs1/satz1, p321a/abs1/z1, p321a/abs1/z2: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321a/abs3/satz1, p321a/abs3/z1, p321a/abs3/z2, p321a/abs3/z3, p321a/abs3/z4, p321a/abs3/z5: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321a/abs4/satz1, p321a/abs4/z1, p321a/abs4/z2, p321a/abs4/z3: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321b/abs3/satz1, p321b/abs3/z1, p321b/abs3/z2: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321b/abs4/satz1, p321b/abs4/z1, p321b/abs4/z2, p321b/abs4/z3, p321b/abs4/z4, p321b/abs4/z5/satz1, p321b/abs4/z5/lita, p321b/abs4/z5/litb, p321b/abs4/z5/litc, p321b/abs4/z6: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321b/abs5/satz1, p321b/abs5/z1, p321b/abs5/z2, p321b/abs5/z3, p321b/abs5/z4: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321c/t1/satz1: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321c/z1: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321c/z2: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321c/z3: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321d/abs1/satz1, p321d/abs1/z1, p321d/abs1/z2: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321e/abs1/satz1, p321e/abs1/z1, p321e/abs1/z2, p321e/abs1/z3, p321e/abs1/z4, p321e/abs1/z5, p321e/abs1/z6, p321e/abs1/z7, p321e/abs1/z8, p321e/abs1/z9, p321e/abs1/z10, p321e/abs1/z11: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321f/abs1/satz1, p321f/abs1/z1, p321f/abs1/z2, p321f/abs1/z3, p321f/abs1/z4, p321f/abs1/z5: Eingangsmerkmale und Handlungsarten dieses Absatzes sind in der Wertung `Waffen.tatbestand` zusammengefasst und nicht einzeln geprüft.
+* @nicht-modelliert p321g/abs2: Begriffsbestimmung der Vorgesetzten; sie steht hinter der Wertung `Vorgesetzter.vorgesetzter` und wird nicht geprüft.
 * @nicht-modelliert p321b/abs6: Begriffsbestimmung der geschützten Person (Verweis auf die Genfer Abkommen und Zusatzprotokolle); sie steht hinter der Wertung `tatbestand` und wird nicht geprüft.
 * Die einzelnen Handlungsarten der Ziffern (je Absatz in der Wertung `tatbestand` zusammengefasst), der Begriff der geschützten Person (§ 321b Abs 6), die Begriffsbestimmung der Vorgesetzten (§ 321g Abs 2, Wertung `vorgesetzter`), Gerichtsbarkeit und Auslieferung, Beteiligung, Konkurrenzen, Verjährung.
 
@@ -119,7 +133,7 @@ def beurteile321Abs1 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand .lebensl
 def beurteile321Abs2 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 12 120)
 
 /-- § 321a Abs 1: Tötung oder Vernichtungsabsicht im Rahmen eines Angriffs, lebenslang.
-    @key p321a/abs1/satz1, p321a/abs1/z1, p321a/abs1/z2, p321a/abs1/s1 -/
+    @key p321a/abs1/s1 -/
 def beurteile321aAbs1 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand .lebenslang
 
 /-- § 321a Abs 2: Sklaverei; bei Tod lebenslang.
@@ -128,12 +142,12 @@ def beurteile321aAbs2 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.fristOderLebenslang 120 240) .lebenslang
 
 /-- § 321a Abs 3: fünf bis fünfzehn Jahre; bei Tod zehn bis zwanzig Jahre oder lebenslang.
-    @key p321a/abs3/satz1, p321a/abs3/z1, p321a/abs3/z2, p321a/abs3/z3, p321a/abs3/z4, p321a/abs3/z5, p321a/abs3/s1 -/
+    @key p321a/abs3/s1 -/
 def beurteile321aAbs3 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 60 180) (.fristOderLebenslang 120 240)
 
 /-- § 321a Abs 4: ein bis zehn Jahre; bei Tod oder besonderer Absicht fünf bis fünfzehn Jahre.
-    @key p321a/abs4/satz1, p321a/abs4/z1, p321a/abs4/z2, p321a/abs4/z3, p321a/abs4/s1 -/
+    @key p321a/abs4/s1 -/
 def beurteile321aAbs4 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 12 120) (.frist 60 180)
 
@@ -147,25 +161,25 @@ def beurteile321bAbs2 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 120 240) (.fristOderLebenslang 120 240)
 
 /-- § 321b Abs 3: fünf bis fünfzehn Jahre; bei Tod zehn bis zwanzig Jahre oder lebenslang.
-    @key p321b/abs3/satz1, p321b/abs3/z1, p321b/abs3/z2, p321b/abs3/s1 -/
+    @key p321b/abs3/s1 -/
 def beurteile321bAbs3 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 60 180) (.fristOderLebenslang 120 240)
 
 /-- § 321b Abs 4: ein bis zehn Jahre; bei Tod fünf bis fünfzehn Jahre.
-    @key p321b/abs4/satz1, p321b/abs4/z1, p321b/abs4/z2, p321b/abs4/z3, p321b/abs4/z4, p321b/abs4/z5/satz1, p321b/abs4/z5/lita, p321b/abs4/z5/litb, p321b/abs4/z5/litc, p321b/abs4/z6, p321b/abs4/s1 -/
+    @key p321b/abs4/s1 -/
 def beurteile321bAbs4 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 12 120) (.frist 60 180)
 
 /-- § 321b Abs 5 (internationaler bewaffneter Konflikt): ein bis zehn Jahre.
-    @key p321b/abs5/satz1, p321b/abs5/z1, p321b/abs5/z2, p321b/abs5/z3, p321b/abs5/z4, p321b/abs5/s1 -/
+    @key p321b/abs5/s1 -/
 def beurteile321bAbs5 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 12 120)
 
 /-- § 321c: ein bis zehn Jahre.
-    @key p321c/t1/satz1, p321c/z1, p321c/z2, p321c/z3, p321c/s1 -/
+    @key p321c/s1 -/
 def beurteile321c (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 12 120)
 
 /-- § 321d Abs 1: Angriff auf Hilfs- oder Sanitätseinrichtungen, ein bis zehn Jahre.
-    @key p321d/abs1/satz1, p321d/abs1/z1, p321d/abs1/z2, p321d/abs1/s1 -/
+    @key p321d/abs1/s1 -/
 def beurteile321dAbs1 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 12 120)
 
 /-- § 321d Abs 2: Missbrauch von Schutzzeichen mit schwerer Verletzung, fünf bis fünfzehn Jahre; bei Tod zehn bis zwanzig Jahre.
@@ -174,11 +188,11 @@ def beurteile321dAbs2 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 60 180) (.frist 120 240)
 
 /-- § 321e Abs 1 Z 1 bis 10: ein bis zehn Jahre.
-    @key p321e/abs1/satz1, p321e/abs1/z1, p321e/abs1/z2, p321e/abs1/z3, p321e/abs1/z4, p321e/abs1/z5, p321e/abs1/z6, p321e/abs1/z7, p321e/abs1/z8, p321e/abs1/z9, p321e/abs1/z10, p321e/abs1/s1 -/
+    @key p321e/abs1/s1 -/
 def beurteile321eAbs1Z1bis10 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 12 120)
 
 /-- § 321e Abs 1 Z 11 (heimtückisch töten oder verwunden): fünf bis fünfzehn Jahre.
-    @key p321e/abs1/z11 -/
+    @key p321e/abs1/s1 -/
 def beurteile321eAbs1Z11 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 60 180)
 
 /-- § 321e Abs 2: bei schwerer Verletzung fünf bis fünfzehn Jahre, bei Tod zehn bis zwanzig Jahre. Die Wertung `tatbestand` steht hier für die Tat nach Abs 1 mit mindestens schwerer Verletzung der geschützten Person, die Wertung `folge` für den Tod.
@@ -186,14 +200,33 @@ def beurteile321eAbs1Z11 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.fr
 def beurteile321eAbs2 (v : Vorwurf) : Ergebnis :=
   mitFolge v.tatbestand v.folge (.frist 60 180) (.frist 120 240)
 
-/-- § 321f Abs 1: ein bis zehn Jahre.
-    @key p321f/abs1/satz1, p321f/abs1/z1, p321f/abs1/z2, p321f/abs1/z3, p321f/abs1/z4, p321f/abs1/z5, p321f/abs1/s1 -/
-def beurteile321fAbs1 (v : Vorwurf) : Ergebnis := ohneFolge v.tatbestand (.frist 12 120)
+/-- Sachverhalt zu § 321f. -/
+structure Waffen where
+  /-- Die Tat nach Abs 1 ist verwirklicht (Wertung, Handlungsarten der Z 1 bis 5 zusammengefasst). -/
+  tatbestand : Wertung := .offen
+  /-- Die Tat hat die schwere Körperverletzung einer Person zur Folge (Abs 2; Wertung). -/
+  schwereKoerperverletzung : Wertung := .offen
+  /-- Die Tat hat den Tod einer Person zur Folge (Abs 2; Wertung). -/
+  tod : Wertung := .offen
+  /-- Die verwendeten Mittel sind zur Massenvernichtung bestimmt und geeignet (Abs 2; Wertung). Sie hebt den Rahmen unabhängig von einer Verletzungsfolge. -/
+  massenvernichtung : Wertung := .offen
+  deriving DecidableEq, Repr
 
-/-- § 321f Abs 2: bei schwerer Körperverletzung fünf bis fünfzehn Jahre; bei Tod oder Massenvernichtungsmitteln zehn bis zwanzig Jahre. Die Wertung `tatbestand` steht für die Tat nach Abs 1 mit schwerer Körperverletzung, `folge` für Tod oder Massenvernichtung. Die Wertung `tatbestand` steht für die Tat nach Abs 1 mit schwerer Körperverletzung, `folge` für Tod oder Massenvernichtung.
-    @key p321f/abs2 -/
-def beurteile321fAbs2 (v : Vorwurf) : Ergebnis :=
-  mitFolge v.tatbestand v.folge (.frist 60 180) (.frist 120 240)
+/-- § 321f: ein bis zehn Jahre (Abs 1); bei schwerer Körperverletzung fünf bis fünfzehn Jahre; bei Tod oder bei Mitteln zur Massenvernichtung zehn bis zwanzig Jahre (Abs 2). Die höchste feststehende Stufe gilt; ist eine höhere Stufe noch offen, ist das Ergebnis offen.
+    @key p321f/abs1/s1, p321f/abs2 -/
+def beurteile321f (w : Waffen) : Ergebnis :=
+  match w.tatbestand with
+  | nein => .keinTatbestand
+  | offen => .offen
+  | ja =>
+    match oder w.tod w.massenvernichtung with
+    | ja => .strafbar (.frist 120 240)
+    | offen => .offen
+    | nein =>
+      match w.schwereKoerperverletzung with
+      | ja => .strafbar (.frist 60 180)
+      | nein => .strafbar (.frist 12 120)
+      | offen => .offen
 
 /-- Sachverhalt zu § 321g. -/
 structure Vorgesetzter where
@@ -206,7 +239,7 @@ structure Vorgesetzter where
   deriving DecidableEq, Repr
 
 /-- § 321g: Der Vorgesetzte wird wie ein Täter der vom Untergebenen begangenen Tat bestraft; der Rahmen ist der der Untergebenen-Tat (Eingabe `tat`).
-    @key p321g/abs1, p321g/abs2 -/
+    @key p321g/abs1 -/
 def beurteile321g (v : Vorgesetzter) (tat : Ergebnis) : Ergebnis :=
   match und v.vorgesetzter (und v.untersteht v.unterlassen) with
   | nein => .keinTatbestand
@@ -266,10 +299,14 @@ theorem beispiele321c_f :
     beurteile321eAbs1Z11 musterJa = .strafbar (.frist 60 180) ∧
     beurteile321eAbs2 ⟨.ja, .nein⟩ = .strafbar (.frist 60 180) ∧
     beurteile321eAbs2 ⟨.ja, .ja⟩ = .strafbar (.frist 120 240) ∧
-    beurteile321fAbs1 musterJa = .strafbar (.frist 12 120) ∧
-    beurteile321fAbs2 ⟨.ja, .nein⟩ = .strafbar (.frist 60 180) ∧
-    beurteile321fAbs2 ⟨.ja, .ja⟩ = .strafbar (.frist 120 240) ∧
-    beurteile321fAbs2 ⟨.ja, .offen⟩ = .offen := by
+    beurteile321f ⟨.ja, .nein, .nein, .nein⟩ = .strafbar (.frist 12 120) ∧
+    beurteile321f ⟨.ja, .ja, .nein, .nein⟩ = .strafbar (.frist 60 180) ∧
+    beurteile321f ⟨.ja, .ja, .ja, .nein⟩ = .strafbar (.frist 120 240) ∧
+    beurteile321f ⟨.ja, .nein, .nein, .ja⟩ = .strafbar (.frist 120 240) ∧
+    beurteile321f ⟨.ja, .nein, .nein, .offen⟩ = .offen ∧
+    beurteile321f ⟨.ja, .offen, .nein, .nein⟩ = .offen ∧
+    beurteile321f ⟨.nein, .nein, .nein, .ja⟩ = .keinTatbestand ∧
+    beurteile321f ⟨.offen, .nein, .nein, .nein⟩ = .offen := by
   decide
 
 /-- **Satz (Folge wirkt nur bei Tatbestand):** Steht der Tatbestand nicht fest, ist das Ergebnis unabhängig von der Folge `keinTatbestand` (bei `nein`) beziehungsweise `offen`. -/
@@ -280,10 +317,15 @@ theorem folge_wirkt_nur_bei_tatbestand (f : Wertung) (g h : Rahmen) :
 /-- Nicht-Leerheit von `folge_wirkt_nur_bei_tatbestand`: Auch bei feststehender Folge bleibt ohne Tatbestand nur `keinTatbestand`. -/
 example : mitFolge .nein .ja (.frist 12 120) (.frist 60 180) = .keinTatbestand := by decide
 
-/-- **Satz (Vorgesetzter wie Täter):** Sind die drei Merkmale des § 321g Abs 1 erfüllt, ist das Ergebnis das der Untergebenen-Tat. -/
+/-- **Satz (Vorgesetzter wie Täter):** Sind die drei Merkmale des § 321g Abs 1 erfüllt, ist das Ergebnis das der Untergebenen-Tat; fehlt eines nachweislich, gibt es keinen Tatbestand, gleich wie die Untergebenen-Tat ausgeht. -/
 theorem vorgesetzter_wie_taeter (tat : Ergebnis) :
-    beurteile321g ⟨.ja, .ja, .ja⟩ tat = tat := by
-  rfl
+    beurteile321g ⟨.ja, .ja, .ja⟩ tat = tat ∧
+    ∀ v : Vorgesetzter, (v.vorgesetzter = .nein ∨ v.untersteht = .nein ∨ v.unterlassen = .nein) →
+      beurteile321g v tat = .keinTatbestand := by
+  refine ⟨rfl, ?_⟩
+  rintro ⟨a, b, c⟩ h
+  simp only at h
+  cases a <;> cases b <;> cases c <;> simp_all [beurteile321g, und]
 
 /-- Nicht-Leerheit von `vorgesetzter_wie_taeter`: Bei einer lebenslang bedrohten Untergebenen-Tat gilt dasselbe. -/
 example : beurteile321g ⟨.ja, .ja, .ja⟩ (.strafbar .lebenslang) = .strafbar .lebenslang ∧
@@ -298,9 +340,15 @@ theorem beispiele321g :
     beurteile321g ⟨.ja, .ja, .offen⟩ (.strafbar .lebenslang) = .offen := by
   decide
 
-/-- **Satz (Verabredung milder):** Die Verabredung des § 321 Abs 2 hat nie den Rahmen des Völkermordes selbst. -/
-theorem verabredung_milder :
-    beurteile321Abs2 musterJa ≠ beurteile321Abs1 musterJa := by
-  decide
+/-- **Satz (Verabredung milder):** Steht der Tatbestand fest, hat die Verabredung des § 321 Abs 2 nie den Rahmen des Völkermordes selbst. -/
+theorem verabredung_milder (v : Vorwurf) (h : v.tatbestand = .ja) :
+    beurteile321Abs2 v ≠ beurteile321Abs1 v := by
+  obtain ⟨t, f⟩ := v
+  simp only at h
+  subst h
+  cases f <;> decide
+
+/-- Nicht-Leerheit von `verabredung_milder`: Bei feststehendem Tatbestand und offener Folge. -/
+example : beurteile321Abs2 ⟨.ja, .offen⟩ ≠ beurteile321Abs1 ⟨.ja, .offen⟩ := by decide
 
 end AustrianLawLean.StGB.Voelkerstraftaten
