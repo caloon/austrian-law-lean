@@ -1726,6 +1726,37 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
                       "quelle_datei": "", "daten": u["daten"]} for n, u in enumerate(unterseiten)]
 
 
+def zeilen_aufloesen(zeilen: list[dict], basis: str, seite: str) -> list[dict]:
+    """Zellen (HTML mit Links wie in den Quellen) einer Tabelle für Astro auflösen, Zeile für Zeile wie im HTML der Seite (eine
+    Zeile ist eine Einheit für den Zusammenhang mehrdeutiger Namen in `api_links`)."""
+    aus = []
+    for z in zeilen:
+        kopf = f'<tr id="{z["id"]}">' if z.get("id") else "<tr>"
+        reihe = fragment_aufloesen(kopf + "".join(f"<td>{c}</td>" for c in z["zellen"]) + "</tr>", basis, seite)
+        zellen = re.findall(r"<td>(.*?)</td>", reihe, re.S)
+        if len(zellen) != len(z["zellen"]):
+            raise SystemExit(f"FEHLER (Daten für Astro): {seite}: {len(zellen)} statt {len(z['zellen'])} Zellen in einer Zeile")
+        aus.append({**z, "zellen": zellen})
+    return aus
+
+
+EINSCHUB_MARKE = re.compile(r'<div data-einschub="(\d+)"></div>')
+
+
+def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite: str) -> list[dict]:
+    """Eine Textseite mit Einschüben für Astro: der Text (Markdown mit Marken `<div data-einschub="N"></div>` statt der
+    Tabellen) in HTML-Teilen, dazwischen je Einschub die Tabelle als Daten für `Tabelle.astro`."""
+    _, body = md_zu_html(md, toc=toc, basis=basis, seite=seite)
+    teile, pos = [], 0
+    for m in EINSCHUB_MARKE.finditer(body):
+        t = einschuebe[int(m.group(1))]
+        teile += [{"html": body[pos:m.start()]}, {"tabelle": {**t, "zeilen": zeilen_aufloesen(t["zeilen"], basis, seite)}}]
+        pos = m.end()
+    if len(teile) != 2 * len(einschuebe):
+        raise SystemExit(f"FEHLER (Daten für Astro): {seite}: {len(teile) // 2} von {len(einschuebe)} Einschüben im HTML gefunden")
+    return teile + [{"html": body[pos:]}]
+
+
 def grundrechte_daten(liste: list[dict]) -> list[dict]:
     """Die Katalogseiten als Daten für Astro: Gerüst, Spalten und Navigation als Daten, Einleitung und Zellen als HTML mit
     aufgelösten Links (Fließtext mit Modulen, RIS und API; Namen in Code-Schrift zeilenweise aufgelöst wie im HTML)."""
@@ -1735,14 +1766,7 @@ def grundrechte_daten(liste: list[dict]) -> list[dict]:
     for u in liste:
         d = dict(u["daten"])
         d["einleitung"] = fragment_aufloesen(d["einleitung"], "../", d["pfad"])
-        zeilen = []
-        for z in d["zeilen"]:
-            reihe = fragment_aufloesen(f'<tr id="{z["id"]}">' + "".join(f"<td>{c}</td>" for c in z["zellen"]) + "</tr>", "../", d["pfad"])
-            zellen = re.findall(r"<td>(.*?)</td>", reihe, re.S)
-            if len(zellen) != len(gk.SPALTEN):
-                raise SystemExit(f"FEHLER (Grundrechte): {d['pfad']} {z['id']}: {len(zellen)} Zellen statt {len(gk.SPALTEN)}")
-            zeilen.append({**z, "zellen": zellen})
-        d["zeilen"] = zeilen
+        d["zeilen"] = zeilen_aufloesen(d["zeilen"], "../", d["pfad"])
         d["spalten"] = [{"titel": s, "filter": f} for s, f in zip(gk.SPALTEN, gk.SPALTEN_FILTER)]
         aus.append(d)
     return aus
@@ -2017,6 +2041,9 @@ def main() -> None:
                 art = {"steuern.html": "steuern", "grundrechte.html": "grundrechte"}.get(aktuell, "text")
                 ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../", pfad=e["rel_url"], art=art),
                                 encoding="utf-8")
+                if a.daten is not None and e.get("einschuebe"):  # Text mit Tabellen aus Daten (konzepte/astro-umstieg.md)
+                    DATEN_SEITEN[-1].pop("body")
+                    DATEN_SEITEN[-1]["teile"] = einschub_teile(e["md_einschub"], e["einschuebe"], True, "../", e["rel_url"])
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:

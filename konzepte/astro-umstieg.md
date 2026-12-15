@@ -351,3 +351,15 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Nächster Schritt:** Einschübe in Textseiten (Platzhalter wie `<!-- RICHTLINIEN bmf-findok -->`, `<!-- INHALT -->`, `<!-- STEUERN_… -->`,
   `<!-- GRUNDRECHTE_… -->`, `<!-- GESETZE_… -->`): Python liefert den Text in Teilen, dazwischen Daten für Astro-Komponenten.
 
+## 14. U3, vierter Teil: Einschübe in Textseiten, Stellentabelle der Richtlinien (15. 12. 2026)
+
+* **Weg:** Ein Platzhalter, der eine Tabelle in eine Textseite setzt, schreibt für den Bau mit Astro eine Marke
+  `<div data-einschub="N"></div>` und legt die Tabelle als Daten ab (Spalten, Zeilen mit Zellen). `einschub_teile` in `site/build.py`
+  setzt den Text mit Marken durch Markdown und zerlegt ihn an den Marken in `teile` (HTML-Teile, dazwischen Tabellen; Zellen mit
+  `zeilen_aufloesen` wie bei den Grundrechten). Die Textroute `web/src/pages/[...pfad].astro` zeichnet `teile` mit `Tabelle.astro`.
+* **Erste Anwendung:** `<!-- RICHTLINIEN <gruppe> -->` (`tools/richtlinien_seite.py`: `gruppe_tabelle_spalten`, `gruppe_tabelle_zellen`
+  für HTML und Daten); `richtlinien/bmf.html` kommt so aus Text und Daten. Die Unterseiten je Richtlinie sind Textseiten und bleiben es.
+* **Gleichstand:** 1714 von 1714 Seiten gleich.
+* **Noch offen in U3:** die übrigen Platzhalter (`<!-- INHALT -->` mit den Modultabellen, `<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`,
+  `<!-- GRUNDRECHTE_… -->`, die Übersichtskarten der Themen), dann ist U3 fertig.
+
