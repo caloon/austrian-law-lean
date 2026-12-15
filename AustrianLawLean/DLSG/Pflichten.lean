@@ -24,24 +24,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen: `ris.py judikatur "DLSG §1"` (VwGH, 3 Rechtssätze), siehe `DLSG.Geltungsbereich`; Justiz 0 Treffer.
 
-* **VwGH 20. 3. 2019, Ro 2018/09/0007** (ECLI:AT:VWGH:2019:RO2018090007.J02), wörtlich: „Da § 10 DLSG 2006 nur das Eingehen
+* **VwGH 20. 3. 2019, Ro 2018/09/0007** (ECLI:AT:VWGH:2019:RO2018090007.J02), wörtlich: »Da § 10 DLSG 2006 nur das Eingehen
   eines Arbeitsverhältnisses nach § 1 Abs. 1 DLSG 2006 (mit einem Arbeitnehmer, der nicht nach § 1 Abs. 2 DLSG 2006
   arbeitsberechtigt ist) erfasst und von einer Strafbarkeit nach § 28 AuslBG ausnimmt, ist die Anwendung dieser privilegierten
-  Strafbestimmung ausgeschlossen und eine Übertretung nach § 28 AuslBG zu prüfen.“ Das geht über den Wortlaut hinaus: Fällt das
+  Strafbestimmung ausgeschlossen und eine Übertretung nach § 28 AuslBG zu prüfen.« Das geht über den Wortlaut hinaus: Fällt das
   Arbeitsverhältnis nicht unter § 1 Abs 1 (dort: Bauarbeiten außen, J01), gilt die Privilegierung nicht. Das Modell setzt das in
   `folge` um (Rechtsprechungssatz `ausserhalb_abs1_ist_auslbg`); die Übertragung auf jedes fehlende übrige Merkmal (nicht nur die
   Haushaltstypik, die der Rechtssatz entscheidet) ist **Analogie**.
 
 ## Spannungen
 
-### Wortlaut „Arbeitsverhältnis im Sinne des § 1 Abs 1 mit einem Arbeitnehmer, der nicht arbeitsberechtigt ist“
+### § 10 nennt ein Arbeitsverhältnis nach § 1 Abs 1 ohne Arbeitsberechtigung, das es nach dem Wortlaut des § 1 Abs 1 nicht gibt
 **Art:** Höchstgericht
 
 **Wortlaut:** § 1 Abs 1 DLSG „von arbeitsberechtigten Arbeitnehmern“ (`NOR40064822`); § 10 DLSG „ein Arbeitsverhältnis im Sinne
 des § 1 Abs. 1 mit einem Arbeitnehmer, der nicht gemäß § 1 Abs. 2 arbeitsberechtigt ist“ (`NOR40064831`)
 
-**Rechtsprechung:** VwGH Ro 2018/09/0007, 20. 3. 2019: „§ 10 DLSG 2006 [erfasst] nur das Eingehen eines Arbeitsverhältnisses
-nach § 1 Abs. 1 DLSG 2006 (mit einem Arbeitnehmer, der nicht nach § 1 Abs. 2 DLSG 2006 arbeitsberechtigt ist)“
+**Rechtsprechung:** VwGH Ro 2018/09/0007, 20. 3. 2019 (`ECLI:AT:VWGH:2019:RO2018090007.J02`), Rechtssatz: »Da § 10 DLSG 2006 nur
+das Eingehen eines Arbeitsverhältnisses nach § 1 Abs. 1 DLSG 2006 (mit einem Arbeitnehmer, der nicht nach § 1 Abs. 2 DLSG 2006
+arbeitsberechtigt ist) erfasst und von einer Strafbarkeit nach § 28 AuslBG ausnimmt, ist die Anwendung dieser privilegierten
+Strafbestimmung ausgeschlossen und eine Übertretung nach § 28 AuslBG zu prüfen.«
 
 **Modell:** Wörtlich ist § 10 leer, denn ein Arbeitsverhältnis „im Sinne des § 1 Abs. 1“ setzt Arbeitsberechtigung voraus. Das
 Modell liest § 10 (wie der VwGH) so, dass alle übrigen Merkmale des § 1 Abs 1 gemeint sind (Eingabe `uebrigeMerkmale`, Lesart).

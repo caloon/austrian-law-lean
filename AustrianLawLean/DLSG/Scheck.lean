@@ -75,8 +75,8 @@ def zuschlag (wert : Nat) : Nat := Beitragsgrundlage.beitrag wert 200
     (§ 51 Abs 1 Z 2 ASVG: 110, `ASVG.Beitragsgrundlage.uv`). -/
 def uvAnteil (uvSatz wert : Nat) : Nat := Beitragsgrundlage.beitrag wert uvSatz
 
-/-- § 4 Abs 3 Satz 2 DLSG: Der Verwaltungskostenanteil „in jener Höhe, welche der Differenz zwischen dem Prozentsatz des
-    Unfallversicherungsbeitrages und 2 vH entspricht“ (als Rest des Aufschlags nach Abzug des Unfallversicherungsbeitrags,
+/-- § 4 Abs 3 Satz 2 DLSG: Der Verwaltungskostenanteil „in jener Höhe zu leisten ist, welche der Differenz zwischen dem
+    Prozentsatz des Unfallversicherungsbeitrages und 2 vH entspricht“ (als Rest des Aufschlags nach Abzug des Unfallversicherungsbeitrags,
     Lesart: Rundung dem Verwaltungskostenanteil zugeschlagen). -/
 def verwaltungskostenanteil (uvSatz wert : Nat) : Nat := zuschlag wert - uvAnteil uvSatz wert
 

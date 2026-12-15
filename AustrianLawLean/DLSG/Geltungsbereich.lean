@@ -35,13 +35,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen: `ris.py judikatur "Dienstleistungsscheckgesetz"` (Justiz und VwGH: 0 Treffer) und `ris.py judikatur "DLSG §1"`
 (Justiz: 0 Treffer, VwGH: 3 Rechtssätze).
 
-* **VwGH 20. 12. 2022, Ra 2021/08/0127** (ECLI:AT:VWGH:2022:RA2021080127.L05), wörtlich: „Nach § 1 Abs. 4 DLSG 2006 sind neben
+* **VwGH 20. 12. 2022, Ra 2021/08/0127** (ECLI:AT:VWGH:2022:RA2021080127.L05), wörtlich: »Nach § 1 Abs. 4 DLSG 2006 sind neben
   Sonderzahlungen auch Urlaubsersatzleistungen für die Entgeltgrenze - die monatliche Geringfügigkeitsgrenze nach dem ASVG -
-  nicht zu berücksichtigen.“ Das bestätigt den Wortlaut (Quelle, kein Rechtsprechungssatz); es trägt `entgeltgrenze_ohne_zuschlaege`.
-* **VwGH 20. 3. 2019, Ro 2018/09/0007** (ECLI:AT:VWGH:2019:RO2018090007.J01), wörtlich: „Bauarbeiten an der Außenseite eines
+  nicht zu berücksichtigen.« Das bestätigt den Wortlaut (Quelle, kein Rechtsprechungssatz); es trägt `entgeltgrenze_ohne_zuschlaege`.
+* **VwGH 20. 3. 2019, Ro 2018/09/0007** (ECLI:AT:VWGH:2019:RO2018090007.J01), wörtlich: »Bauarbeiten an der Außenseite eines
   Hauses - mögen sie auch in einem Garten erfolgt sein - stellen keine "einfachen haushaltstypischen Dienstleistungen in einem
-  Privathaushalt" dar.“ Und: „Im Gartenbereich werden in den Materialien als haushaltstypische Tätigkeiten einfache Tätigkeiten
-  wie Rasen mähen oder Laub rechen erwähnt.“ Der Rechtssatz entscheidet über die Wertung `haushaltstypisch`; das Modell
+  Privathaushalt" dar.« Und: »Im Gartenbereich werden in den Materialien als haushaltstypische Tätigkeiten einfache Tätigkeiten
+  wie Rasen mähen oder Laub rechen erwähnt.« Der Rechtssatz entscheidet über die Wertung `haushaltstypisch`; das Modell
   übernimmt sie in `haushaltstypisch_bauarbeiten_aussen` als **Anwendung** (Eingabe `.nein`), nicht als allgemeine Regel.
 
 ## Befunde
@@ -64,6 +64,10 @@ Abfragen: `ris.py judikatur "Dienstleistungsscheckgesetz"` (Justiz und VwGH: 0 T
 
 ## Lesarten
 
+* **Verweis auf „§ 5 Abs. 2 Z 2“ ASVG (Lesart):** § 1 Abs 4 Satz 1 verweist auf „die monatliche Geringfügigkeitsgrenze gemäß
+  § 5 Abs. 2 Z 2“ ASVG. Der geltende § 5 Abs 2 ASVG (`NOR40264322`, siehe `ASVG.Pflichtversicherung`) ist nicht in Ziffern
+  gegliedert und nennt nur noch einen Monatsbetrag. Das Modell liest den Verweis als Verweis auf diesen Betrag
+  (`ASVG.Pflichtversicherung.grenze2026`); eine Entscheidung dazu findet sich nicht (Abfragen oben).
 * **Beginn am 29. bis 31. (Annahme):** `plusMonate` klemmt auf den letzten Tag des Folgemonats; ein Beginn am 31. Jänner
   ergibt als „entsprechenden Tag“ den 28. Februar (`beispiel_befristung_monatsende`).
 * **Ein Monat (Lesart):** „auf längstens einen Monat befristet“ ist ohne Rechenvorschrift. Das Modell rechnet mit
@@ -107,7 +111,7 @@ structure Scheckentgelt where
 namespace Scheckentgelt
 
 /-- Der Wert des Dienstleistungsschecks: § 2 Abs 3 Satz 2 DLSG (alle drei Teile gehören zum Entgelt) mit § 4 Abs 2
-    („Der Wert des Dienstleistungsschecks entspricht dem Entgelt“; dass dieses „Entgelt“ jenes des § 2 Abs 3 ist, ist Lesart). -/
+    (Wert gleich Entgelt, Wortlaut in `DLSG.Scheck`; dass dieses Entgelt jenes des § 2 Abs 3 ist, ist Lesart). -/
 def wert (e : Scheckentgelt) : Nat := e.uebrigesEntgelt + e.urlaubsersatz + e.sonderzahlung
 
 /-- Das Entgelt für die Entgeltgrenze: § 1 Abs 4 Satz 3 DLSG (Urlaubsersatzleistungen und aliquote Sonderzahlungen
