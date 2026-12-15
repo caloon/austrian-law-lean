@@ -256,6 +256,9 @@ prüfbar und aussagekräftig** ist:
      dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
+   * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `site/seite.js` klickbare Spaltenköpfe und je Kopf
+     mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
+     `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/alle.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
    * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.

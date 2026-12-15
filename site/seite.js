@@ -119,6 +119,118 @@
     });
   }
 
+  // Tabellen mit Klasse `sortierbar` (z. B. gesetze/alle.html): Klick auf den Spaltenkopf ordnet, der Trichter filtert.
+  // Angaben am Kopf: `data-art="zahl"` (nach `data-wert` der Zellen, zuerst absteigend), `data-filter` = text | wahl | zahl,
+  // `data-einheit` (für die Zahlenfelder). `aria-sort` aus dem Bau sagt, wonach die Tabelle schon geordnet ist.
+  const trichter = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17l-6.6 7.6v5.6l-3.8 1.9v-7.5z"/></svg>';
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let filterZaehler = 0;
+  document.querySelectorAll('table.sortierbar').forEach(t => {
+    const koepfe = [...t.tHead.rows[0].cells], body = t.tBodies[0], zeilen = [...body.rows];
+    zeilen.forEach((z, i) => { z.dataset.nr = i; });  // ursprüngliche Reihenfolge, bei Gleichstand entscheidet sie
+    const ordnung = new Intl.Collator('de', { numeric: true, sensitivity: 'base' }).compare;
+    const zahlig = i => koepfe[i].dataset.art === 'zahl';
+    const text = (z, i) => z.cells[i].textContent.trim();
+    const zahlwert = (z, i) => parseFloat(z.cells[i].dataset.wert ?? text(z, i).replace(/\s/g, '').replace(',', '.'));
+    const filter = new Map();  // Spalte → Prüfung je Zeile
+
+    const stand = document.createElement('p');
+    stand.className = 'tabellenstand'; stand.hidden = true; stand.setAttribute('aria-live', 'polite');
+    t.closest('.table-wrap').before(stand);
+    const anwenden = () => {
+      let sichtbar = 0;
+      for (const z of zeilen) { const ja = [...filter.values()].every(f => f(z)); z.hidden = !ja; sichtbar += ja; }
+      koepfe.forEach((k, i) => k.querySelector('.trichter')?.classList.toggle('aktiv', filter.has(i)));
+      stand.hidden = !filter.size;
+      if (filter.size) {
+        stand.innerHTML = `Gezeigt: <b>${sichtbar}</b> von ${zeilen.length} <button type="button">Filter zurücksetzen</button>`;
+        stand.querySelector('button').onclick = () => { filter.clear(); koepfe.forEach(k => k.leeren?.()); anwenden(); };
+      }
+    };
+
+    const ordnen = (i, richtung) => {
+      const r = richtung === 'ascending' ? 1 : -1;
+      const wert = zahlig(i) ? (a, b) => (zahlwert(a, i) || 0) - (zahlwert(b, i) || 0) : (a, b) => ordnung(text(a, i), text(b, i));
+      zeilen.sort((a, b) => r * wert(a, b) || a.dataset.nr - b.dataset.nr);
+      body.append(...zeilen);
+      koepfe.forEach((k, j) => { if (j === i) k.setAttribute('aria-sort', richtung); else k.removeAttribute('aria-sort'); });
+    };
+
+    koepfe.forEach((k, i) => {
+      const name = k.textContent.trim();
+      const knopf = document.createElement('button');
+      knopf.type = 'button'; knopf.className = 'ordnen'; knopf.textContent = name; knopf.title = `Nach „${name}“ ordnen`;
+      knopf.addEventListener('click', () => {
+        const jetzt = k.getAttribute('aria-sort');
+        ordnen(i, jetzt ? (jetzt === 'ascending' ? 'descending' : 'ascending') : (zahlig(i) ? 'descending' : 'ascending'));
+      });
+      k.replaceChildren(knopf);
+      const art = k.dataset.filter, n = esc(name);
+      if (!art) return;
+
+      // Filter: ein Popover (oberste Ebene, so schneidet die scrollende Tabelle es nicht ab; Escape und Klick daneben schließen)
+      const auf = document.createElement('button'), feld = document.createElement('div');
+      auf.type = 'button'; auf.className = 'trichter'; auf.innerHTML = trichter;
+      auf.title = `„${name}“ filtern`; auf.setAttribute('aria-label', auf.title);
+      feld.id = 'filter-' + ++filterZaehler; feld.className = 'filterfeld'; feld.popover = 'auto';
+      auf.setAttribute('popovertarget', feld.id);
+      feld.addEventListener('beforetoggle', e => {
+        if (e.newState !== 'open') return;
+        const r = auf.getBoundingClientRect();
+        feld.style.top = r.bottom + scrollY + 6 + 'px';
+        feld.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - 300)) + 'px';
+      });
+      feld.addEventListener('toggle', e => { if (e.newState === 'open') feld.querySelector('input')?.focus(); });
+
+      if (art === 'text') {
+        feld.innerHTML = `<label>${n} enthält<input type="search" autocomplete="off"></label>`;
+        const ein = feld.querySelector('input');
+        ein.addEventListener('input', () => {
+          const w = flach(ein.value.trim());
+          if (w) filter.set(i, z => flach(text(z, i)).includes(w)); else filter.delete(i);
+          anwenden();
+        });
+        ein.addEventListener('keydown', e => { if (e.key === 'Enter') feld.hidePopover(); });
+        k.leeren = () => { ein.value = ''; };
+      } else if (art === 'wahl') {
+        const anzahl = new Map();
+        zeilen.forEach(z => anzahl.set(text(z, i), (anzahl.get(text(z, i)) || 0) + 1));
+        const werte = [...anzahl.keys()].sort(ordnung);
+        feld.innerHTML = `<fieldset><legend>${n}</legend>` + werte.map(w =>
+          `<label><input type="checkbox" checked value="${esc(w)}"> ${esc(w)} <small>${anzahl.get(w)}</small></label>`).join('')
+          + '</fieldset><p><button type="button" value="alle">Alle</button> <button type="button" value="keine">Keine</button></p>';
+        const kaestchen = [...feld.querySelectorAll('input')];
+        const lesen = () => {
+          const an = new Set(kaestchen.filter(c => c.checked).map(c => c.value));
+          if (an.size === kaestchen.length) filter.delete(i); else filter.set(i, z => an.has(text(z, i)));
+          anwenden();
+        };
+        feld.addEventListener('change', lesen);
+        feld.querySelectorAll('p button').forEach(b => b.addEventListener('click', () => {
+          kaestchen.forEach(c => { c.checked = b.value === 'alle'; }); lesen();
+        }));
+        k.leeren = () => kaestchen.forEach(c => { c.checked = true; });
+      } else if (art === 'zahl') {
+        const einheit = k.dataset.einheit ? ` <small>${esc(k.dataset.einheit)}</small>` : '';
+        feld.innerHTML = `<fieldset><legend>${n}</legend>`
+          + `<label>mindestens<input type="number" inputmode="decimal" step="any" data-grenze="von">${einheit}</label>`
+          + `<label>höchstens<input type="number" inputmode="decimal" step="any" data-grenze="bis">${einheit}</label></fieldset>`;
+        const [von, bis] = feld.querySelectorAll('input');
+        const lesen = () => {
+          const a = von.value === '' ? -Infinity : +von.value, b = bis.value === '' ? Infinity : +bis.value;
+          if (a === -Infinity && b === Infinity) filter.delete(i);
+          else filter.set(i, z => { const x = zahlwert(z, i); return x >= a && x <= b; });
+          anwenden();
+        };
+        feld.addEventListener('input', lesen);
+        feld.addEventListener('keydown', e => { if (e.key === 'Enter') feld.hidePopover(); });
+        k.leeren = () => { von.value = bis.value = ''; };
+      }
+      k.append(auf);
+      document.body.append(feld);
+    });
+  });
+
   // Startseite: mehrere Beispiele, je ein Reiter; ohne JavaScript stehen sie untereinander
   const rahmen = document.getElementById('beispiele');
   if (!rahmen) return;

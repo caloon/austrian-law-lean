@@ -531,14 +531,24 @@ def tabellenzeile(z: dict) -> str:
     else:
         k = "Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], "")
         name = f'<a class="ris" href="{RIS_GESETZ.format(kreis=k, nr=z["nr"])}">{e(z["kurz"])}</a>'
+    # `data-wert`: wonach `site/seite.js` die Zahlenspalten ordnet und filtert (Anteil in Prozent)
     return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}</td><td>{e(z['kreis'])}</td>"
-            f'<td class="zahl">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
-            f'<td class="zahl anteil"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
+            f'<td class="zahl" data-wert="{z["x"]}">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
+            f'<td class="zahl anteil" data-wert="{100 * anteil:.3f}"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
 
 
-def tabelle_rahmen(reihen: list[str]) -> str:
-    return ('<div class="table-wrap"><table class="gesetze"><thead><tr><th>Kürzel</th><th>Gesetz</th><th>Rechtskreis</th>'
-            "<th>Im Modell</th><th>Anteil</th></tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
+def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
+    """Mit `sortierbar` ordnet ein Klick auf den Spaltenkopf um, ein Trichter daneben filtert (`site/seite.js`).
+    `data-art="zahl"` ordnet nach `data-wert`, zuerst absteigend; `data-filter` wählt die Art des Filters (Text,
+    Auswahl der vorkommenden Werte, Zahl von–bis). Die Reihenfolge aus dem Bau (nach „Im Modell“) gilt als geordnet."""
+    if not sortierbar:
+        return ('<div class="table-wrap"><table class="gesetze"><thead><tr><th>Kürzel</th><th>Gesetz</th><th>Rechtskreis</th>'
+                "<th>Im Modell</th><th>Anteil</th></tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
+    return ('<div class="table-wrap"><table class="gesetze sortierbar"><thead><tr>'
+            '<th data-filter="text">Kürzel</th><th data-filter="text">Gesetz</th><th data-filter="wahl">Rechtskreis</th>'
+            '<th data-art="zahl" data-filter="zahl" data-einheit="Dokumente" aria-sort="descending">Im Modell</th>'
+            '<th data-art="zahl" data-filter="zahl" data-einheit="%">Anteil</th>'
+            "</tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
 
 
 def karten_html(detail: list[dict], hervorgehoben: set[str]) -> str:
@@ -576,10 +586,11 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
     seiten.append({"rel_url": "gesetze/alle.html", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
                    f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet. "
+                   "Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. "
                    "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. "
                    f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
                    "(wie auf der [Karte](karte.html)).\n\n"
-                   + tabelle_rahmen([tabellenzeile(z) for z in zeilen]) + "\n"})
+                   + tabelle_rahmen([tabellenzeile(z) for z in zeilen], sortierbar=True) + "\n"})
     hervor = {g["kurz"] for g in liste if g.get("hervorgehoben")}
     tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
     weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
