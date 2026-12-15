@@ -1,0 +1,549 @@
+{
+ "paket": "StGB-5",
+ "basis": "8dceebbce622",
+ "normen": [
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "170",
+   "dokumentnummer": "NOR40173672",
+   "hash": "sha256:6a5a7871b88b819e5dfe0ced68fa263434fd9d74b91c99e15bd1a218375a9992",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "171",
+   "dokumentnummer": "NOR12029717",
+   "hash": "sha256:c6536f5385f46d7caaba691ba0f75cb43945dafd84ced4d463fdb912322a5d29",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "172",
+   "dokumentnummer": "NOR40173673",
+   "hash": "sha256:dbb7833ca6a4345124a80ae00e3b661c1d556d83dddc4a129852c42c952644a9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "173",
+   "dokumentnummer": "NOR12029719",
+   "hash": "sha256:d6486fbb254c98b983fcc304f9bb108e15eb4e7661ed0015f48490f6487d5705",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "174",
+   "dokumentnummer": "NOR40173674",
+   "hash": "sha256:a285140ac626e5cff35f6109d2302cabed4619caddaabd2b7f69c8ee033eb8d6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "175",
+   "dokumentnummer": "NOR12029721",
+   "hash": "sha256:b09efdd76ba1069db27f831f695431d2bccc223b14ad4e696f0d381bac174cec",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "176",
+   "dokumentnummer": "NOR12029722",
+   "hash": "sha256:e511124a7a2619cab2301ab92e6ec0ef6b76fb60c579fdf144a7910244a3e1df",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "177",
+   "dokumentnummer": "NOR40173675",
+   "hash": "sha256:6afff3a6102062431f8302bce107fec1851de17b0a3fcc6950a07dcf02ae5844",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "177a",
+   "dokumentnummer": "NOR40208389",
+   "hash": "sha256:c9b99c173ffd83d94aac98889a1789d86227a02ef198b8053abfedf56562227f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kernmaterial.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "177b",
+   "dokumentnummer": "NOR40208390",
+   "hash": "sha256:84635978db681b676b9f3831f09b42e22790976b9d0bcda392aa87c7437b52d5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kernmaterial.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "177c",
+   "dokumentnummer": "NOR40173676",
+   "hash": "sha256:2399656369e1a85a9f7db87f2eafe1e4acd4a93bbf1ecd897778553b23468c2a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kernmaterial.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "177d",
+   "dokumentnummer": "NOR40173677",
+   "hash": "sha256:7f1b2d7539f2b3346d0843268e24948ed9fb70a45c4426d1fc7c2f2f75db5e22",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kernmaterial.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "177e",
+   "dokumentnummer": "NOR40173678",
+   "hash": "sha256:08e6e14d16c9796a4099e054a54b7945d512c63626fc8542ebf456e2b3c2f37c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kernmaterial.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "178",
+   "dokumentnummer": "NOR40173679",
+   "hash": "sha256:0b292c367af14e18f0fdab3abfb126f0d3019aa3a6867d69ee35552a30003256",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UebertragbareKrankheiten.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "179",
+   "dokumentnummer": "NOR40173680",
+   "hash": "sha256:319d48985ae835ec9d400df9ba10ba8fcad51a98f46aab686dffb9c4bfefa231",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/UebertragbareKrankheiten.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "180",
+   "dokumentnummer": "NOR40077302",
+   "hash": "sha256:a300f136661f5f0425d37b5428df1587aa1729678e79fa03516ea198a3c1d186",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181",
+   "dokumentnummer": "NOR40173681",
+   "hash": "sha256:b36e32fb83eb3c4a81fcd5f0975701a9d93d2ea41b3b800b646175cd29ce1e28",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181a",
+   "dokumentnummer": "NOR12029727",
+   "hash": "sha256:c7d4cd6287ee38c228a0e9cefd40a6ee1e69e9ac84da38024d0af464c46a7382",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181b",
+   "dokumentnummer": "NOR40173682",
+   "hash": "sha256:a9892ab13efe24bcced55f594b01040b2bb3934fdaa0ff39bd5e9ec88695126d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181c",
+   "dokumentnummer": "NOR40173683",
+   "hash": "sha256:b1be189282e4ffb8bb5a00e8b16933d2de255ae8ead96a8291f98dbdcf09f014",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181d",
+   "dokumentnummer": "NOR40173684",
+   "hash": "sha256:b75658c9f73a46c247a222fc3c7c3fd1ccf08f728192aca819b378ce6ee69805",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181e",
+   "dokumentnummer": "NOR40173685",
+   "hash": "sha256:949bdcd328022096632ec9850f3e88873b6050419de5cfb304c3827ee479a3a1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181f",
+   "dokumentnummer": "NOR40173686",
+   "hash": "sha256:c03579d953d4ea7b4aed8884f6e62873fc16758aca13040b5ee1ee55f13724b3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181g",
+   "dokumentnummer": "NOR40173687",
+   "hash": "sha256:5823c295c0e5aebc7b3ca0f565b9422dea4b1cd6afa86a8ec7ff4656ed19e190",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181h",
+   "dokumentnummer": "NOR40173688",
+   "hash": "sha256:174846389fe8ffc4bd0ac1ad0e177c74969629528c5b6ef8f5ff023a8596326a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "181i",
+   "dokumentnummer": "NOR40173689",
+   "hash": "sha256:ce20a668e3e7d4f11594811213ed1034b8ceec04d2c6a73d1c0b7a5396ac3947",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "182",
+   "dokumentnummer": "NOR40173690",
+   "hash": "sha256:94adc7c1ae47ffc6c80c732528bbf27bee2a1cffcd3fbfcb9a40ae2f28edbd7d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "183",
+   "dokumentnummer": "NOR12029730",
+   "hash": "sha256:a20399792032610fa7174436929d962b94178bbd03d7f0f7751f26e866ffd759",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "183a",
+   "dokumentnummer": "NOR40173691",
+   "hash": "sha256:d3faff25b334bba573158746bb79884a4ec5db7892bce04d4e8d56b7fe095d29",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "183b",
+   "dokumentnummer": "NOR12029732",
+   "hash": "sha256:6334559e1ee9ec60ac2d1b423c07ae132f107ea7a58fc778c3e269be4f3079f4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Umwelt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "184",
+   "dokumentnummer": "NOR12029733",
+   "hash": "sha256:0147e10a20cffefd0be1a61ab5aff79dec0129192db35dc0eb27a79ee91735c5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Kurpfuscherei.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "185",
+   "dokumentnummer": "NOR12029734",
+   "hash": "sha256:fc436aab60e9db99c917fb463d83a55b232c7ba29e0cc6eec7cc4994fa5e2bd2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Luftfahrt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "186",
+   "dokumentnummer": "NOR12029735",
+   "hash": "sha256:dbdcb2916f096e9d27fd185b1a87a10761f3efbcf064097f7ff228bce0de07be",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Luftfahrt.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "187",
+   "dokumentnummer": "NOR12029736",
+   "hash": "sha256:9739ce1a9f56ad4ca1731dea5a1c0ea2a6e56d5d0e051415276ad108a9b75e09",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Gemeingefaehrdung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "188",
+   "dokumentnummer": "NOR12029737",
+   "hash": "sha256:660536294d9d15757dd8be76891c06609c0af504a5fc64e20da001fd1e242603",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/ReligionTotenruhe.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "189",
+   "dokumentnummer": "NOR12029738",
+   "hash": "sha256:58bf8adda32fe664777f197eaf6d1757621f9a06453ab993179b7fe8a1a42fe6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/ReligionTotenruhe.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "190",
+   "dokumentnummer": "NOR40281265",
+   "hash": "sha256:b2888c515aaccc098d09fe242da12a3951859e3503e18ef83b4bd0f2dbe72d4b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/ReligionTotenruhe.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "191",
+   "dokumentnummer": "NOR12029740",
+   "hash": "sha256:d923f9d101318b13d1e34b19f6dc77205deec200ba6da2520b893176564c48fa",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/ReligionTotenruhe.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "192",
+   "dokumentnummer": "NOR40114225",
+   "hash": "sha256:f082b22961f95bc304d670559747e42731472067fe0922cdaab4eb0763ae1704",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Ehedelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "193",
+   "dokumentnummer": "NOR40173692",
+   "hash": "sha256:06e79ccbd9d53d1978e590a833c42b959ff1ff9c67ec65d3d6f5c37dc7d3d7b5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Ehedelikte.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/StGB/GefahrRahmen.lean",
+  "AustrianLawLean/StGB/Gemeingefaehrdung.lean",
+  "AustrianLawLean/StGB/Kernmaterial.lean",
+  "AustrianLawLean/StGB/UebertragbareKrankheiten.lean",
+  "AustrianLawLean/StGB/Umwelt.lean",
+  "AustrianLawLean/StGB/Kurpfuscherei.lean",
+  "AustrianLawLean/StGB/Luftfahrt.lean",
+  "AustrianLawLean/StGB/ReligionTotenruhe.lean",
+  "AustrianLawLean/StGB/Ehedelikte.lean"
+ ],
+ "readme": [
+  "| [`StGB/GefahrRahmen.lean`](AustrianLawLean/StGB/GefahrRahmen.lean) | Lokale Schnittstelle des Pakets §§ 170–193 StGB (Strafrahmen mit Geldstrafe, Prüfausgang mit Offen-Ausgang; keine Norm) | `strenger_eq`, `aus_faelle`, `aus_monoton`, `uebersteigt_grenzen` |",
+  "| [`StGB/Gemeingefaehrdung.lean`](AustrianLawLean/StGB/Gemeingefaehrdung.lean) | §§ 170–177, 187 StGB (Feuersbrunst fahrlässig, Kernenergie, Sprengmittel, Vorbereitung, Gemeingefährdung, Hinderung der Bekämpfung; Folgenstufen, Lesarten zur Fahrlässigkeit und zur Absicht), OGH RS0095009, RS0090141, RS0118702, RS0112558, RS0134839 | `fahrlaessig_nie_strenger`, `lesarten_weichen_ab_gdw`, `doppelter_vorsatz_noetig`, `ohne_gefahrvorsatz_faellt_auf_174`, `lesart175_gleich`, `aufhebung175_nur_mit_erfolg`, `besondere_handlung_schliesst_176_aus`, `uebersteigt50000_grenze` |",
+  "| [`StGB/Kernmaterial.lean`](AustrianLawLean/StGB/Kernmaterial.lean) | §§ 177a–177e StGB (Massenvernichtungswaffen, Kernmaterial, radioaktive Stoffe, ozonabbauende Stoffe; Stufen, Grenze 50 000 Euro; keine Rechtsprechung gefunden) | `beurteile177a_stufen`, `abs2_grenze_50000`, `beurteile177b_stufen`, `beurteile177b_offene_stufe`, `fahrlaessig_nie_strenger`, `ohne_vorsatz_faellt_auf_177c` |",
+  "| [`StGB/UebertragbareKrankheiten.lean`](AustrianLawLean/StGB/UebertragbareKrankheiten.lean) | §§ 178, 179 StGB (Gefährdung durch übertragbare Krankheiten), OGH RS0133917, RS0133918, RS0133916, RS0134136 | `beurteile178_faelle`, `vorsatzlos_faellt_auf_179`, `fahrlaessig_milder`, `beide_vergehen` |",
+  "| [`StGB/Umwelt.lean`](AustrianLawLean/StGB/Umwelt.lean) | §§ 180–183b StGB (Umweltdelikte: Beeinträchtigung, Lärm, Abfälle, Anlagen, Tier- und Pflanzenbestand, Lebensräume; § 183a Irrtum, § 183b tätige Reue; Grenze 50 000 Euro; Lesart zu „die Tat“), OGH RS0128999, RS0129135, RS0132045 | `rahmen_grenzen`, `stufen180`, `folgenBezug_lesarten`, `grenze_50000_in_180`, `schuld_fall`, `cover183a`, `reue_faelle`, `abfaelle_faelle` |",
+  "| [`StGB/Kurpfuscherei.lean`](AustrianLawLean/StGB/Kurpfuscherei.lean) | § 184 StGB (Kurpfuscherei; Spannung OGH und OLG zur medizinischen Rationalität), OGH RS0095000, RS0094970, OLG RG0000047 | `beurteile_faelle`, `lesarten_weichen_ab_gdw`, `geistheilung`, `vergehen_grenzen` |",
+  "| [`StGB/Luftfahrt.lean`](AustrianLawLean/StGB/Luftfahrt.lean) | §§ 185, 186 StGB (Luftpiraterie, Gefährdung der Sicherheit der Luftfahrt), OGH RS0095017, RS0095008, RS0095010, RS0095014, RS0089674 | `rahmen185_stufen`, `piraterie_merkmale`, `gefaehrdung_alternativen`, `subsidiaer_nicht_straflos`, `unrichtige_mitteilung_wissentlich` |",
+  "| [`StGB/ReligionTotenruhe.lean`](AustrianLawLean/StGB/ReligionTotenruhe.lean) | §§ 188–191 StGB (Herabwürdigung religiöser Lehren, Störung einer Religionsübung, Totenruhe, Bestattungsfeier), OGH RS0129165, RS0129166, RS0095027 | `mrk_schlaegt_aergernis`, `religionsuebung_faelle`, `totenruhe_rahmen`, `abs1b_braucht_abs1a`, `alle_vergehen` |",
+  "| [`StGB/Ehedelikte.lean`](AustrianLawLean/StGB/Ehedelikte.lean) | §§ 192, 193 StGB (mehrfache Ehe, Ehetäuschung; objektive Bedingung der Strafbarkeit, Verfolgung auf Verlangen) | `abs192_eine_seite`, `ehetaeuschung_bedingung`, `verfolgung_nur_auf_verlangen`, `vergehen_grenzen` |"
+ ]
+}
