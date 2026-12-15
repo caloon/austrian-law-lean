@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Karte „Grundrechte“: prüft `site/grundrechte.json` gegen die Dateien des Projekts und erzeugt die Seite.
+"""Karte „Grundrechte“: prüft `site/grundrechte.json` gegen die Dateien des Projekts und liefert die Daten der Seiten.
 
     python3 tools/grundrechte_karte.py --pruefen     # Prüfung; Ausgang 1 bei Fehlern
     python3 tools/grundrechte_karte.py --bericht     # Zählung und Lücken als Text
-    python3 tools/grundrechte_karte.py --html        # die erzeugten Blöcke der Seiten (zum Ansehen)
 
 `site/grundrechte.json` ist die einzige gepflegte Tabelle: je Eintrag ein Artikel (oder eine Gruppe von Bestimmungen) mit
 Stand der Modellierung, Modulen, Prüfschablone, Rang und den Lücken. Alles Weitere wird aus den Dateien abgeleitet:
@@ -24,8 +23,9 @@ modelliert“ nennt eine Datei und eine Textstelle (`beleg`), die dort steht; de
 Keine Datei in den Grundrechte-Verzeichnissen fehlt in der Tabelle (außer sie steht unter `kein_grundrecht`).
 
 `site/build.py` ruft `seite_zaehlung`, `seite_schablonen` und `seite_kataloge` (Kartenliste und Hinweise) auf und setzt sie in
-`site/grundrechte.md` ein (die Übersicht); für den Bau mit Astro gehen Tabellen und Karten dabei über `einschub` als Daten. Je Katalog entsteht eine Unterseite `grundrechte/<id>.html` aus `seite_katalog`
-(Seitengröße: `AGENTS.md` 3b, Wächter `verify/check_seitengroesse.sh`).
+`site/grundrechte.md` ein (die Übersicht); Tabellen und Karten gehen dabei über `einschub` als Daten an Astro. Je Katalog
+entsteht eine Unterseite `grundrechte/<id>.html` aus den Daten von `seite_katalog` (`web/src/pages/grundrechte/[katalog].astro`;
+Seitengröße: `AGENTS.md` 3b, Wächter `verify/check_seitengroesse.sh`).
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "AustrianLawLean"
@@ -539,24 +540,14 @@ def esc(t: str) -> str:
     return html.escape(t, quote=True)
 
 
-def ohne_einschub(daten: dict, html_alt: str) -> str:
-    """Standard für `einschub` der Blöcke der Übersicht: immer das HTML (`site/build.py` setzt für Astro Einschübe)."""
-    return html_alt
+Einschub = Callable[[dict], str]  # `einschub` in site/build.py: merkt die Daten und gibt die Marke im Text zurück
 
 
-def tabelle(klasse: str, koepfe: list[str], zeilen: list[dict], einschub=ohne_einschub, labels: bool = False) -> str:
-    """Schlichte Tabelle der Übersicht mit Zellen als HTML (`zeilen`: `{"zellen": […]}`, auf Wunsch mit `id`). Mit `labels`
-    trägt jede Zelle den Namen ihrer Spalte (`data-label`). Über `einschub` geht dieselbe Tabelle als Daten an Astro
-    (`web/src/components/Tabelle.astro`)."""
-    reihen = "".join(
-        (f'<tr id="{esc(z["id"])}">' if z.get("id") else "<tr>")
-        + "".join(f'<td data-label="{esc(k)}">{c}</td>' if labels else f"<td>{c}</td>" for k, c in zip(koepfe, z["zellen"]))
-        + "</tr>" for z in zeilen)
-    alt = (f'<div class="table-wrap"><table class="{klasse}"><thead><tr>' + "".join(f"<th>{esc(k)}</th>" for k in koepfe)
-           + f"</tr></thead><tbody>{reihen}</tbody></table></div>")
-    daten = {"tabelle": {"klasse": klasse, "labels": labels, "sortierbar": False,
-                         "spalten": [{"titel": k, "filter": None} for k in koepfe], "zeilen": zeilen}}
-    return einschub(daten, alt)
+def tabelle(klasse: str, koepfe: list[str], zeilen: list[dict], einschub: Einschub, labels: bool = False) -> str:
+    """Schlichte Tabelle der Übersicht mit Zellen als HTML (`zeilen`: `{"zellen": […]}`, auf Wunsch mit `id`), als Daten für
+    `web/src/components/Tabelle.astro`. Mit `labels` trägt jede Zelle den Namen ihrer Spalte (`data-label`)."""
+    return einschub({"tabelle": {"klasse": klasse, "labels": labels, "sortierbar": False,
+                                 "spalten": [{"titel": k, "filter": None} for k in koepfe], "zeilen": zeilen}})
 
 
 def katalog_von(daten: dict) -> dict[str, str]:
@@ -631,21 +622,13 @@ def einfach_links(b: dict, urls: Urls) -> str:
     return "<br>".join(teile)
 
 
-def eintrag_zeile(k: dict, e: dict, daten: dict, b: dict, urls: Urls) -> str:
-    zellen = eintrag_zellen(k, e, daten, b, urls)
-    # `data-wahl`: der Stand ohne Lücken und Grund, für Auswahlfilter und Ordnung in `site/seite.js`
-    tds = "".join(f'<td data-label="{esc(l)}"' + (f' data-wahl="{esc(STAND_TEXT[e["stand"]])}"' if l == "Stand der Modellierung" else "")
-                  + f">{c}</td>" for l, c in zellen)
-    return f'<tr id="gr-{esc(e["id"])}">{tds}</tr>'
-
-
 SPALTEN = ("Bestimmung", "Stand der Modellierung", "Modul und Schablone", "Rang (nur belegt)", "Einfachgesetze",
            "Fragen, Fälle, Praxisfälle")
 SPALTEN_FILTER = ("text", "wahl", "text", "text", "text", "text")
 
 
 def eintrag_zellen(k: dict, e: dict, daten: dict, b: dict, urls: Urls) -> list[tuple[str, str]]:
-    """Die sechs Zellen einer Zeile als (Spalte, HTML); auch für den Bau mit Astro (`site/build.py`, `grundrechte_daten`)."""
+    """Die sechs Zellen einer Zeile als (Spalte, HTML) für die Daten der Katalogseite (`site/build.py`, `grundrechte_daten`)."""
     stand = e["stand"]
     dok = b["dokumente"]
     if not dok:
@@ -702,7 +685,7 @@ def _kontext() -> tuple[dict, dict, dict, dict, dict]:
     return daten, stand_laden(), sammlung_dateien(), importgraph(), haeufigkeit_der_module(daten)
 
 
-def seite_zaehlung(urls: Urls | None = None, einschub=ohne_einschub) -> str:
+def seite_zaehlung(urls: Urls | None = None, *, einschub: Einschub) -> str:
     """Zählung und Lückenliste (HTML, ohne Leerzeilen im Block; die Tabellen über `einschub`)."""
     urls = urls or Urls()
     daten, stand, sammlungen, graph, haeufig = _kontext()
@@ -775,7 +758,7 @@ def seite_zaehlung(urls: Urls | None = None, einschub=ohne_einschub) -> str:
     return "\n".join(ll)
 
 
-def seite_schablonen(urls: Urls | None = None, einschub=ohne_einschub) -> str:
+def seite_schablonen(urls: Urls | None = None, *, einschub: Einschub) -> str:
     urls = urls or Urls()
     daten = lade()
     zaehl: dict[str, list[str]] = defaultdict(list)
@@ -807,7 +790,7 @@ def katalog_kurz(k: dict, c: dict) -> str:
     return text
 
 
-def seite_kataloge(urls: Urls | None = None, einschub=ohne_einschub) -> str:
+def seite_kataloge(urls: Urls | None = None, *, einschub: Einschub) -> str:
     """Block `<!-- GRUNDRECHTE_KATALOGE -->` der Übersicht: Kartenliste der Kataloge (je Katalog eine Unterseite, siehe
     `seite_katalog`) und die Hinweise zu Unionsrecht und weiteren Texten (stehen nicht in der Zählung)."""
     urls = urls or Urls()
@@ -816,11 +799,9 @@ def seite_kataloge(urls: Urls | None = None, einschub=ohne_einschub) -> str:
     aus = ["## Kataloge\n"]
     aus.append("<p>Jeder Katalog hat eine eigene Seite mit der Tabelle seiner Einträge: Bestimmung, Stand der Modellierung, "
                "Modul und Schablone, Rang, Einfachgesetze, Fragen, Fälle und Praxisfälle.</p>")
-    karten = [f'<a class="entry-card" href="{esc(katalog_url(k["id"]))}"><b>{esc(k["titel"])}</b>'
-              f"<span>{esc(katalog_kurz(k, c))}</span></a>" for k, c in z["je_katalog"]]
     karten_daten = {"karten": {"klasse": "entry-card", "eintraege": [
         {"href": katalog_url(k["id"]), "titel": k["titel"], "kurz": katalog_kurz(k, c)} for k, c in z["je_katalog"]]}}
-    aus.append(einschub(karten_daten, f'<div class="entry">{"".join(karten)}</div>') + "\n")
+    aus.append(einschub(karten_daten) + "\n")
     # Hinweise
     aus.append("## Hinweise: Unionsrecht und weitere Texte\n")
     aus.append("<p>Diese Zeilen stehen nicht in der Zählung. Sie sagen nur, was es gibt oder nicht gibt.</p>")
@@ -839,54 +820,33 @@ def seite_kataloge(urls: Urls | None = None, einschub=ohne_einschub) -> str:
 
 
 def seite_katalog(kid: str, urls: Urls | None = None) -> dict:
-    """Unterseite eines Katalogs (`grundrechte/<kid>.html`) als Markdown mit HTML-Tabelle: Brotkrumen „Grundrechte › Titel“,
-    Einleitung, Rang, die Tabelle und unten Vor und Zurück (in der Reihenfolge der Kataloge in der Tabelle). Gibt
-    `{"titel", "kurz", "rel_url", "md"}` zurück; `site/build.py` baut daraus die Seite."""
+    """Unterseite eines Katalogs (`grundrechte/<kid>.html`) als Daten für `web/src/pages/grundrechte/[katalog].astro`: Einleitung
+    (HTML mit Links wie in den Quellen, `site/build.py` löst sie auf), Rang, die Zeilen der Tabelle und die Nachbarn für Vor und
+    Zurück (in der Reihenfolge der Kataloge in der Tabelle). Gibt `{"titel", "kurz", "rel_url", "daten"}` zurück."""
     urls = urls or Urls()
     daten, stand, sammlungen, graph, haeufig = _kontext()
     kataloge = daten["kataloge"]
     i = next(n for n, k in enumerate(kataloge) if k["id"] == kid)
     k = kataloge[i]
     c = dict(zaehlen(daten)["je_katalog"][i][1])
-    brot = f'<p class="quelle"><a href="../grundrechte.html">Grundrechte</a> › {esc(k["titel"])}</p>\n'
-    schritte = []
-    if i > 0:
-        vor = kataloge[i - 1]
-        schritte.append(f'<a href="../{esc(katalog_url(vor["id"]))}">← {esc(vor["titel"])}</a>')
-    schritte.append('<a href="../grundrechte.html">Übersicht Grundrechte</a>')
-    if i + 1 < len(kataloge):
-        nach = kataloge[i + 1]
-        schritte.append(f'<a href="../{esc(katalog_url(nach["id"]))}">{esc(nach["titel"])} →</a>')
-    fuss = '<p class="quelle">' + " · ".join(schritte) + "</p>\n"
-    aus = [brot, f"# {k['titel']}\n"]
-    einleitung_start = len(aus)
-    aus.append(f"<p>{esc(k['text'])}</p>")
-    aus.append(f"<p>{esc(katalog_kurz(k, c))}. Die Zählung aller Kataloge, die Lücken und die Prüfschablonen stehen auf der "
-               '<a href="../grundrechte.html">Übersicht</a>. Keine Rechtsauskunft.</p>')
+    aus = [f"<p>{esc(k['text'])}</p>",
+           f"<p>{esc(katalog_kurz(k, c))}. Die Zählung aller Kataloge, die Lücken und die Prüfschablonen stehen auf der "
+           '<a href="../grundrechte.html">Übersicht</a>. Keine Rechtsauskunft.</p>']
     if k.get("rang"):
         r = k["rang"]
         gel = f", gelesen {esc(r['gelesen'])}" if r.get("gelesen") else ""
         aus.append(f'<p><b>Rang des Katalogs, soweit nicht in der Zeile anders vermerkt:</b> {esc(r["text"])} '
                    f'({beleg_link(r, urls)}{gel}).</p>')
-    einleitung = "\n".join(aus[einleitung_start:])
-    zeilen, zeilen_daten = [], []
+    zeilen_daten = []
     for e in k["eintraege"]:
         b = beziehungen(e, stand, sammlungen, graph, haeufig)
-        zeilen.append(eintrag_zeile(k, e, daten, b, urls))
         zeilen_daten.append({"id": f"gr-{e['id']}", "wahl": STAND_TEXT[e["stand"]],
                              "zellen": [c for _, c in eintrag_zellen(k, e, daten, b, urls)]})
-    kopf = ('<thead><tr><th data-filter="text">Bestimmung</th><th data-filter="wahl">Stand der Modellierung</th>'
-            '<th data-filter="text">Modul und Schablone</th><th data-filter="text">Rang (nur belegt)</th>'
-            '<th data-filter="text">Einfachgesetze</th><th data-filter="text">Fragen, Fälle, Praxisfälle</th></tr></thead>')
-    aus.append(f'<div class="table-wrap"><table class="grundrechte sortierbar">{kopf}<tbody>{"".join(zeilen)}</tbody></table></div>\n')
-    aus.append(fuss)
-    # Dieselbe Seite als Daten für den Bau mit Astro; HTML-Teile mit Links wie im Markdown oben (`site/build.py` löst sie auf)
     nachbar = lambda x: {"titel": x["titel"], "pfad": katalog_url(x["id"])}  # noqa: E731
-    daten_astro = {"id": kid, "pfad": katalog_url(kid), "titel": k["titel"], "einleitung": einleitung, "zeilen": zeilen_daten,
+    daten_astro = {"id": kid, "pfad": katalog_url(kid), "titel": k["titel"], "einleitung": "\n".join(aus), "zeilen": zeilen_daten,
                    "vor": nachbar(kataloge[i - 1]) if i > 0 else None,
                    "nach": nachbar(kataloge[i + 1]) if i + 1 < len(kataloge) else None}
-    return {"titel": k["titel"], "kurz": katalog_kurz(k, c), "rel_url": katalog_url(kid), "md": "\n".join(aus),
-            "daten": daten_astro}
+    return {"titel": k["titel"], "kurz": katalog_kurz(k, c), "rel_url": katalog_url(kid), "daten": daten_astro}
 
 
 def katalog_seiten(urls: Urls | None = None) -> list[dict]:
@@ -928,11 +888,6 @@ def main(argv: list[str]) -> int:
         return 1 if fehler else 0
     if argv[0] == "--bericht":
         print(bericht())
-        return 0
-    if argv[0] == "--html":
-        print(seite_zaehlung(), "\n", seite_schablonen(), "\n", seite_kataloge(), sep="\n")
-        for sk in katalog_seiten():
-            print("\n<!-- Seite", sk["rel_url"], "-->\n" + sk["md"])
         return 0
     print(__doc__)
     return 2

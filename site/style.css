@@ -7,7 +7,7 @@
 @font-face { font-family: "Source Serif 4"; src: url(schriften/source-serif-4-kursiv.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
 
 /* Farben, je hell und dunkel. Grün, Rot und Ocker sind den Antworten vorbehalten (ja, nein, offen); der Akzent ist deshalb
-   Tintenblau. Ohne Wahl gilt das System; die Wahl im Kopf (seite.js) setzt data-theme über modus.js. */
+   Tintenblau. Ohne Wahl gilt das System; die Wahl im Kopf (web/src/scripts/grund.ts) setzt data-theme über modus.js. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #171923);
@@ -137,7 +137,7 @@ table { border-collapse: collapse; width: 100%; font: .96rem/1.45 var(--sans); }
 th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); }
 th { border-bottom: 2px solid var(--fg); font-weight: 650; }
 thead:not(:has(th:not(:empty))) { display: none; }
-/* Tabelle, die schmal nicht passt (seite.js): jede Zeile wird ein Eintrag, die Spaltennamen stehen über den Werten */
+/* Tabelle, die schmal nicht passt (web/src/scripts/grund.ts): jede Zeile wird ein Eintrag, die Spaltennamen stehen über den Werten */
 table.stapel, .stapel tbody, .stapel tr, .stapel td { display: block; width: 100%; }
 .stapel thead { display: none; }
 .stapel tr { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
@@ -251,14 +251,25 @@ details > summary { cursor: pointer; }
 .bogen text { font: 7.5px var(--sans); fill: var(--muted); } .bogen .zahl { font-size: 20px; font-weight: 700; fill: var(--ja); }
 .anleitung b { color: var(--accent); }
 .anleitung { margin: .7rem 0 .5rem; font: .95rem/1.4 var(--sans); color: var(--muted); }
-/* das Haus: je Stockwerk eine Reihe; die Fläche einer Wohnung entspricht ihrem Anteil */
-.haus { display: grid; gap: 3px; }
-.haus div { display: flex; gap: 3px; }
-.haus button { flex: 1 1 0; min-width: 0; height: 2rem; padding: 0; font: 600 .95rem var(--sans); font-variant-numeric: tabular-nums; color: var(--fg); background: var(--rule);
-  border: 0; border-radius: 2px; cursor: pointer; transition: background .15s; }
+/* das Haus: ein Zinshaus mit Dach, vier Stockwerken und dem Eingang unten; jede Wohnung ist ein Fenster, dessen Breite ihr Anteil ist.
+   Die 21. Wohnung sitzt als Gaube im Dach. Die Farben von Fassade und Dach sind abgeleitet, Grün, Rot und Ocker bleiben den Antworten. */
+.haus { display: grid; gap: 4px; max-width: 34rem; margin: 1rem auto .5rem; }
+.haus .dach { position: relative; height: 5.6rem; margin: 0 -.6rem; background: color-mix(in srgb, var(--fg) 38%, var(--bg));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: .5rem; }
+.haus .gaube { display: flex; width: 4rem; }
+.haus .stock { display: flex; gap: 4px; padding: 5px 5px 4px; background: color-mix(in srgb, var(--accent) 16%, var(--code-bg)); border-radius: 2px; }
+.haus .erdgeschoss { align-items: flex-end; }
+.haus .tuer { flex: 0 0 2.2rem; height: 3.1rem; align-self: flex-end; margin: 0 .3rem -4px; background: color-mix(in srgb, var(--accent) 55%, var(--code-bg));
+  border-radius: 999px 999px 0 0; position: relative; }
+.haus .tuer::after { content: ""; position: absolute; right: .35rem; top: 55%; width: .25rem; height: .25rem; border-radius: 50%; background: var(--bg); }
+.haus button { flex: 1 1 0; min-width: 0; height: 2.9rem; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 600 .95rem/1.15 var(--sans); font-variant-numeric: tabular-nums; color: var(--fg); background: var(--rule);
+  border: 2px solid color-mix(in srgb, var(--fg) 30%, var(--bg)); border-radius: 3px 3px 0 0; cursor: pointer; transition: background .15s; }
+.haus .gaube button { height: 2.5rem; border-radius: 999px 999px 0 0; }
 .haus .ja, .haus .nein { color: var(--bg); } .haus .ja { background: var(--ja); } .haus .nein { background: var(--nein); }
-.haus .ja::before { content: "✓ "; } .haus .nein::before { content: "✗ "; }
+.haus .ja::before { content: "✓"; } .haus .nein::before { content: "✗"; }
 .haus button:hover { box-shadow: 0 0 0 2px var(--fg); }
+@media (max-width: 30rem) { .haus button { font-size: .85rem; } }
 /* Einkommensteuer: die Stufen sind Abstufungen des Akzents, die Fläche ist die Steuer */
 .s1 { --stufe: 26%; } .s2 { --stufe: 40%; } .s3 { --stufe: 56%; } .s4 { --stufe: 74%; } .s5 { --stufe: 92%; }
 .treppe { touch-action: pan-y; cursor: ew-resize; }
@@ -442,7 +453,7 @@ table.gesetze td.nein { color: var(--muted); white-space: nowrap; }
 table.gesetze tr.gruppe th { background: var(--code-bg); font-size: 0.9rem; border-bottom: 1px solid var(--rule); }
 table.gesetze small { color: var(--muted); }
 
-/* Sortierbare Tabellen (site/seite.js, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
+/* Sortierbare Tabellen (web/src/scripts/tabelle.ts, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
 table.sortierbar thead th { white-space: nowrap; }
 .sortierbar .ordnen { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .sortierbar .ordnen:hover { color: var(--accent); }
@@ -471,3 +482,12 @@ table.sortierbar thead th { white-space: nowrap; }
   border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
 .tabellenstand { margin: .5rem 0 -.5rem; color: var(--muted); }
 .tabellenstand button { margin-left: .6rem; }
+
+/* Unterseiten der Befunde (site/build.py, befund_bausteine): Erklärung oben, Wortlaut aus dem Kopf des Moduls, Lean-Code */
+.befund-was { margin: 1rem 0; padding: .45rem 1rem; border-left: 4px solid var(--accent); background: var(--code-bg);
+  border-radius: 4px; font-family: var(--sans); font-size: .95rem; }
+.befund-was p { margin: .25rem 0; }
+.befund-wortlaut blockquote { margin: .8rem 0 .4rem; padding: .1rem 1rem; border-left: 3px solid var(--rule); }
+.befund-lean { margin: 1rem 0 1.5rem; }
+.befund-lean p.satz-titel { margin: 0 0 .2rem; font-family: var(--sans); }
+.befund-lean p.satz-titel .quelle { color: var(--muted); font-size: .9rem; }

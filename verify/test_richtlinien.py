@@ -1188,7 +1188,9 @@ class TestRichtlinienWebseite(unittest.TestCase):
         self.assertIn("105 Stellen aus 13 Richtlinien", uebersicht_md)
         self.assertIn("2026-12-14", uebersicht_md)
 
-        nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
+        # Text der Seite und die Zellen ihrer Tabellen (die Stellentabelle geht als Einschub an Astro)
+        nach_url = {s["rel_url"]: s["md"] + "".join(z for e in s.get("einschuebe", []) for zeile in e["tabelle"]["zeilen"]
+                                                    for z in zeile["zellen"]) for s in unterseiten}
         self.assertEqual(
             sorted(nach_url),
             [
@@ -1213,8 +1215,11 @@ class TestRichtlinienWebseite(unittest.TestCase):
         bmf_md = nach_url["richtlinien/bmf.html"]
         self.assertNotIn("<!-- RICHTLINIEN", bmf_md)
         self.assertNotIn("9efa8c73abb6", bmf_md)
-        self.assertNotIn("<th>Hash</th>", bmf_md)
-        self.assertNotIn("<th>Status</th>", bmf_md)
+        bmf = next(s for s in unterseiten if s["rel_url"] == "richtlinien/bmf.html")
+        self.assertIn('<div data-einschub="0"></div>', bmf["md"])
+        spalten = [s["titel"] for s in bmf["einschuebe"][0]["tabelle"]["spalten"]]
+        self.assertNotIn("Hash", spalten)
+        self.assertNotIn("Status", spalten)
         self.assertNotIn("seit Abruf nicht erneut geprüft", bmf_md)
         self.assertIn("(überholt)</span>", bmf_md)
         self.assertNotIn(">aktuell<", bmf_md)
