@@ -8,7 +8,7 @@
 > Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
 > Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
 > Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 ist umgesetzt: Die Skripte sind Module mit Lazy Loading, die Rechner sind gegen Lean getestet, die Umfangskarte lädt ihre
-> Daten nach (Abschnitte 17 bis 19). Als Nächstes U5 (Umschalten). Veröffentlicht wird weiter
+> Daten nach (Abschnitte 17 bis 19). U5 (Umschalten von `docs.yml`) liegt als PR zur Entscheidung vor (Abschnitt 20). Veröffentlicht wird weiter
 > der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
@@ -451,3 +451,17 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
   `uk-daten` (das Skript mit den eingebetteten Daten) nur in ALT.
 * **Geprüft im Browser:** Karte zeichnet (rund 19 000 Kästen), Suche („abgb“: 3 Treffer), Klick auf ein Gesetz zeigt Einzelheiten
   mit Link ins RIS und auf die Seite des Gesetzes, die Summe unter der Legende stimmt.
+
+## 20. U5, erster Teil: Umschalten der Veröffentlichung (vorbereitet 15. 12. 2026, Entscheidung offen)
+
+* **`docs.yml`:** `site/build.py` läuft wie bisher (API-Dokumentation lokalisieren, Deklarationskarte, Prüfungsseiten), zusätzlich mit
+  `--daten web/.daten`; dann Node aus `web/.nvmrc`, `pnpm install --frozen-lockfile`, `pnpm pruefen`, `pnpm bau`; die Gleichstand-Prüfung
+  zwischen `_site` und `web/dist` blockiert vor dem Veröffentlichen; `docs/` und `leanviz/` werden nach `web/dist` verschoben;
+  Größenwächter auf `web/dist`; veröffentlicht wird `web/dist`.
+* **`lean.yml`:** Der Größenwächter misst den Bau mit Astro (`verify/check_seitengroesse.sh web/dist` nach `verify/check_astro.sh`).
+  Ohne Verzeichnis baut `verify/check_seitengroesse.sh` weiter mit `site/build.py` (Lean-Arbeit ohne Node).
+* **Texte:** AGENTS.md 3, 3b, 3c, CONTRIBUTING.md und DEVELOPMENT.md nennen den neuen Weg.
+* **Danach (eigene PRs, erst nach dem Umschalten):** den HTML-Teil von `site/build.py` und der Generatoren entfernen (dann auch die
+  Gleichstand-Prüfung, `site/seite.js`, das eingebettete Skript in `tools/umfang_karte.py`), `build.py` → `site/daten.py`, die Aufteilung
+  der Gesetzesseiten nach einem Maß ohne HTML-Länge, eine Prüfung „nichts von fremden Servern“ und „jeder interne Link zeigt auf etwas“
+  über `web/dist` (Abschnitt 5).
