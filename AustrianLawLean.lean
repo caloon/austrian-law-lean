@@ -2069,3 +2069,13 @@ import AustrianLawLean.AVG.Zeugen
 import AustrianLawLean.AVG.Sachverstaendige
 import AustrianLawLean.AVG.SachverstaendigenGebuehren
 import AustrianLawLean.AVG.Augenschein
+import AustrianLawLean.AVG.Erlassung
+import AustrianLawLean.AVG.BegruendungVerkuendung
+import AustrianLawLean.AVG.Berufung
+import AustrianLawLean.AVG.SonstigeAbaenderungBescheiden
+import AustrianLawLean.AVG.WiederaufnahmeVerfahrens
+import AustrianLawLean.AVG.Kosten
+import AustrianLawLean.AVG.KostenBehoerden
+import AustrianLawLean.AVG.Schlussbestimmungen
+import AustrianLawLean.AVG.Inkrafttreten
+import AustrianLawLean.AVG.Uebergang2008
