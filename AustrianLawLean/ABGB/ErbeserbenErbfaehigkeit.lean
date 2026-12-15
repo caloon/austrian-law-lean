@@ -74,7 +74,7 @@ structure Uebergang where
   andersErloschen : Bool
   deriving DecidableEq, Repr
 
-/-- § 537 Abs 1: Geht das Erbrecht vor Einantwortung auf die Erbeserben über? Hat der Erbe den Verstorbenen überlebt: `ja`, „es sei denn“, der Verstorbene hat es ausgeschlossen, die Erbschaft wurde ausgeschlagen oder das Erbrecht ist auf andere Art erloschen (dann `nein`). Hat der Erbe den Verstorbenen nicht überlebt, sagt § 537 nichts (`offen`; für den Tod vor dem Erbanfall siehe § 536 Abs 2 in `TEG.Todeszeitpunkt`). -/
+/-- § 537 Abs 1: Geht das Erbrecht vor Einantwortung auf die Erbeserben über? Hat der Erbe den Verstorbenen überlebt: `ja`, „es sei denn“, der Verstorbene hat es ausgeschlossen, die Erbschaft wurde ausgeschlagen oder das Erbrecht ist auf andere Art erloschen (dann `nein`). Hat der Erbe den Verstorbenen nicht überlebt, sagt § 537 nichts (`offen`; für den Tod vor dem Erbanfall siehe § 536 Abs 2 in `TEG.Todeszeitpunkt`). Achtung: Stirbt der Erbe nach dem Verstorbenen, aber vor dem Erbanfall (aufschiebende Bedingung, § 536 Abs 1), ist „überlebt“ erfüllt und das Modell gibt `ja`, obwohl § 536 Abs 2 verneint, dass er ein Erbrecht erwirbt; dieser Fall ist nicht modelliert und muss vom Aufrufer über § 536 Abs 2 ausgeschlossen werden. -/
 def erbrechtGehtUeber (x : Uebergang) : Wertung :=
   if !x.erbeUeberlebteVerstorbenen then offen
   else if x.ausgeschlossen || x.ausgeschlagen || x.andersErloschen then nein

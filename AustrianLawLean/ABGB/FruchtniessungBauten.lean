@@ -261,13 +261,17 @@ theorem beispiele_516 :
 
 /-! ## § 517: Verbesserungen ohne Einwilligung des Eigentümers -/
 
-/-- § 517 Halbsatz 1: Kann der Fruchtnießer zurücknehmen, was er ohne Einwilligung des Eigentümers „zur Vermehrung fortdauernder Nutzungen verwendet hat“? `ja` ohne Einwilligung bei feststehender Verwendung zur Vermehrung fortdauernder Nutzungen (Wertung); sonst trifft die Norm keine Aussage (`offen`). -/
-def kannZuruecknehmen (fortdauerndeNutzungen : Wertung) (einwilligungEigentuemer : Bool) : Wertung :=
+/-- Der gemeinsame Tatbestand beider Halbsätze des § 517: Verwendung „zur Vermehrung fortdauernder Nutzungen“ ohne Einwilligung des Eigentümers. `ja` bei feststehender Verwendung und ohne Einwilligung; sonst trifft die Norm keine Aussage (`offen`). -/
+def tatbestand517 (fortdauerndeNutzungen : Wertung) (einwilligungEigentuemer : Bool) : Wertung :=
   if einwilligungEigentuemer then offen else (match fortdauerndeNutzungen with | ja => ja | _ => offen)
 
-/-- § 517 Halbsatz 2: Gilt für die Vergütung der noch bestehenden Nutzungen nur der Maßstab des Geschäftsführers ohne Auftrag? `ja` ohne Einwilligung des Eigentümers bei feststehender Verwendung zur Vermehrung fortdauernder Nutzungen; sonst `offen`. -/
+/-- § 517 Halbsatz 1: Kann der Fruchtnießer zurücknehmen, was er ohne Einwilligung des Eigentümers „zur Vermehrung fortdauernder Nutzungen verwendet hat“? Folgt dem Tatbestand `tatbestand517` (die Halbsätze haben dieselbe Voraussetzung, nur eine andere Rechtsfolge). -/
+def kannZuruecknehmen (fortdauerndeNutzungen : Wertung) (einwilligungEigentuemer : Bool) : Wertung :=
+  tatbestand517 fortdauerndeNutzungen einwilligungEigentuemer
+
+/-- § 517 Halbsatz 2: Gilt für die Vergütung der noch bestehenden Nutzungen nur der Maßstab des Geschäftsführers ohne Auftrag? Folgt demselben Tatbestand `tatbestand517` wie das Zurücknehmen. -/
 def verguetungNurWieGeschaeftsfuehrer (fortdauerndeNutzungen : Wertung) (einwilligungEigentuemer : Bool) : Wertung :=
-  if einwilligungEigentuemer then offen else (match fortdauerndeNutzungen with | ja => ja | _ => offen)
+  tatbestand517 fortdauerndeNutzungen einwilligungEigentuemer
 
 /-- **Befund (§ 517):** Ohne Einwilligung des Eigentümers kann der Fruchtnießer zurücknehmen, und eine Vergütung nur im Maß der Geschäftsführung ohne Auftrag fordern. -/
 theorem zuruecknahme_ohne_einwilligung :
@@ -277,12 +281,12 @@ theorem zuruecknahme_ohne_einwilligung :
 /-- **Befund (§ 517, Gegenprobe):** Mit Einwilligung trifft die Norm keine Aussage. -/
 theorem mit_einwilligung_keine_aussage (w : Wertung) :
     kannZuruecknehmen w true = offen ∧ verguetungNurWieGeschaeftsfuehrer w true = offen := by
-  simp [kannZuruecknehmen, verguetungNurWieGeschaeftsfuehrer]
+  simp [kannZuruecknehmen, verguetungNurWieGeschaeftsfuehrer, tatbestand517]
 
 /-- **Befund (§ 517, Grenze):** Steht die Verwendung zur Vermehrung fortdauernder Nutzungen nicht fest, trifft die Norm keine Aussage. -/
 theorem ohne_fortdauernde_nutzungen_keine_aussage (w : Wertung) (h : w ≠ ja) (e : Bool) :
     kannZuruecknehmen w e = offen ∧ verguetungNurWieGeschaeftsfuehrer w e = offen := by
-  cases w <;> cases e <;> simp_all [kannZuruecknehmen, verguetungNurWieGeschaeftsfuehrer]
+  cases w <;> cases e <;> simp_all [kannZuruecknehmen, verguetungNurWieGeschaeftsfuehrer, tatbestand517]
 
 /-- Lesarten zum Zeitpunkt des Ersatzanspruchs (siehe Spannungen). -/
 inductive Lesart517 where
@@ -292,7 +296,7 @@ inductive Lesart517 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 517: Kann der Ersatzanspruch bereits geltend gemacht werden? Nach dem Ende des Fruchtgenusses `ja` (der Maßstab bleibt Geschäftsführung ohne Auftrag); davor: Wortlaut `offen`, Rechtsprechung `nein`. -/
+/-- § 517: Kann der Ersatzanspruch bereits geltend gemacht werden? Nach dem Ende des Fruchtgenusses `ja`: Das heißt nur, dass der Zeitpunkt erreicht ist; ob die Voraussetzungen des Anspruchs vorliegen (Verwendung ohne Einwilligung, `tatbestand517`), ist davon getrennt, und der Maßstab bleibt Geschäftsführung ohne Auftrag. Davor: Wortlaut `offen`, Rechtsprechung `nein`. -/
 def ersatzGeltendMachbar (l : Lesart517) (fruchtgenussBeendet : Bool) : Wertung :=
   if fruchtgenussBeendet then ja
   else match l with

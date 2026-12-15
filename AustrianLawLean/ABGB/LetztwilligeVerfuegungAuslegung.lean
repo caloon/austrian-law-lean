@@ -49,7 +49,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 552 Abs 2: Wird über die Erbfolge verfügt, liegt ein Testament vor; sonst eine sonstige letztwillige Verfügung (`testament_gdw_erbfolge`).**
 * **§ 553 Satz 1: Eine Bedeutung wird nach dem Maßstab gewöhnlich, außer ein besonderer Sinn ist verbunden (`bedeutungsmassstab_gdw`).**
 * **§ 553 Satz 2: Der wahre Wille ist nur maßgeblich, wenn er im Wortlaut zumindest angedeutet ist; ohne Andeutung nie, auch bei noch so deutlich erwiesenem Willen (`wille_wirkt_gdw`, `ohne_andeutung_nie`).**
-* **§ 553 Satz 3: Eine Auslegung erfüllt den Satz, wenn sie den angestrebten Erfolg herbeiführt und die Verfügung zumindest teilweise aufrecht lässt; unter mehreren solchen wird (nach der vom Auslegenden vorgegebenen Ordnung, die der Wortlaut nicht kennt) die erste gewählt; gibt es keine, wird keine gewählt (`erfuellt_gdw`, `bevorzugte_auslegung_wirksam`, `keine_wirksame_keine_wahl`).**
+* **§ 553 Satz 3: Eine Auslegung erfüllt den Satz, wenn sie den angestrebten Erfolg herbeiführt und die Verfügung zumindest teilweise aufrecht lässt; unter mehreren solchen wird (nach der vom Auslegenden vorgegebenen Ordnung, die der Wortlaut nicht kennt) die erste gewählt; gibt es keine, wird keine gewählt (`satz3_erfuellt_gdw`, `bevorzugte_auslegung_wirksam`, `keine_wirksame_keine_wahl`).**
 * **Nicht-Leerheit:** `beispiele_552`, `beispiele_553` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (2) Die Auslegungen eines Textes werden als geordnete Liste möglicher Lesarten mit den Angaben geführt, ob die Lesart den angestrebten Erfolg herbeiführt und ob sie die Verfügung zumindest teilweise aufrecht lässt; die Ordnung gibt der Auslegende vor („die erste“ ist eine Zutat des Modells, nicht des Gesetzes). (3) Die Lesart der Rechtsprechung zum nicht bedachten Fall ist auf die geltende Fassung nicht geprüft.
@@ -158,7 +158,7 @@ structure Auslegung where
 def Auslegung.erfuelltSatz3 (a : Auslegung) : Bool := a.fuehrtZumAngestrebtenErfolg && a.erhaeltVerfuegungTeilweise
 
 /-- **Befund (§ 553 Satz 3):** Eine Auslegung erfüllt den Satz genau dann, wenn sie den angestrebten Erfolg herbeiführt und die Verfügung zumindest teilweise aufrecht lässt; eines allein genügt nicht. -/
-theorem erfuellt_gdw (a : Auslegung) :
+theorem satz3_erfuellt_gdw (a : Auslegung) :
     a.erfuelltSatz3 = true ↔ (a.fuehrtZumAngestrebtenErfolg = true ∧ a.erhaeltVerfuegungTeilweise = true) := by
   unfold Auslegung.erfuelltSatz3
   simp
