@@ -2150,3 +2150,9 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.EStG.LohnsteuerkarteGemeinde
+import AustrianLawLean.EStG.LohnsteuerkarteAbsetzbetraege
+import AustrianLawLean.EStG.Freibetragsbescheid
+import AustrianLawLean.EStG.LohnsteuerAbzugsposten
+import AustrianLawLean.EStG.Lohnsteuertarif
+import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
