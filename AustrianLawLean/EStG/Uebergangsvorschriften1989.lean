@@ -82,9 +82,9 @@ Zitate:
   * § 117 Abs 5: „§ 18 Abs. 4 und 5 gilt auch für die Nachversteuerung von Sonderausgaben, die bei der Einkommensermittlung für Zeiträume vor dem 1. Jänner 1989 zu berücksichtigen waren.“
   * § 117 Abs 6 Satz 1: „§ 18 Abs. 6 gilt auch für Verluste, die vor dem Inkrafttreten dieses Bundesgesetzes entstanden sind.“
   * § 117 Abs 6 Satz 2: „§ 18 Abs. 7 gilt erstmals für Verluste, die im Jahr 1989 entstanden sind.“
-  * § 117 Abs 6 Satz 3: „1. Bei der Veranlagung für die Jahre 1996 und 1997 ist ein Verlustabzug (§ 18 Abs. 6 und 7) nicht zulässig.“
-  * § 117 Abs 6 Satz 4: „In den Kalenderjahren 1989 und 1990 entstandene Verluste sind, soweit sie nicht bis zur Veranlagung 1995 abgezogen worden sind, zu je einem Fünftel bei den Veranlagungen der Jahre 1998 bis 2002 abzuziehen.“
-  * § 117 Abs 6 Z 2: „In Fällen, in denen ein Verlust aus vorangegangenen Jahren von einem bei der Veranlagung für die Kalenderjahre 1996 oder 1997 zu berücksichtigenden Veräußerungs-, Aufgabe- oder Liquidationsgewinn abzuziehen wäre, kann der Steuerpflichtige beantragen, daß die steuerliche Erfassung des betreffenden Veräußerungs-, Aufgabe- oder Liquidationsgewinnes insoweit auf das Veranlagungsjahr 1998 verschoben wird.“
+  * § 117 Abs 7 Z 1 Satz 1: „Bei der Veranlagung für die Jahre 1996 und 1997 ist ein Verlustabzug (§ 18 Abs. 6 und 7) nicht zulässig.“
+  * § 117 Abs 7 Z 1 Satz 2: „In den Kalenderjahren 1989 und 1990 entstandene Verluste sind, soweit sie nicht bis zur Veranlagung 1995 abgezogen worden sind, zu je einem Fünftel bei den Veranlagungen der Jahre 1998 bis 2002 abzuziehen.“
+  * § 117 Abs 7 Z 2: „In Fällen, in denen ein Verlust aus vorangegangenen Jahren von einem bei der Veranlagung für die Kalenderjahre 1996 oder 1997 zu berücksichtigenden Veräußerungs-, Aufgabe- oder Liquidationsgewinn abzuziehen wäre, kann der Steuerpflichtige beantragen, daß die steuerliche Erfassung des betreffenden Veräußerungs-, Aufgabe- oder Liquidationsgewinnes insoweit auf das Veranlagungsjahr 1998 verschoben wird.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -110,7 +110,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112a (0 T
 * Das Höchstausmaß der Abfertigungsrückstellung steigt je Wirtschaftsjahr um zwei Prozentpunkte, höchstens um zehn (`abfertigung_beispiele`).
 * Sonderausgaben nach § 117 Abs 2: Antrag am 6. September 1979 ergibt „zehn Jahre“, am 7. September 1979 „zehn bis fünfzehn Jahre“ und das 46. Lebensjahr (`sonderausgaben117_beispiele`).
 
-**Annahmen:** Wirtschaftsjahre sind den Kalenderjahren gleichgesetzt (die Zählung nach Jahreszahlen). Beträge in Cent, Prozentrechnungen auf ganze Cent abgerundet. Der Beginn des Wirtschaftsjahres ist nicht gesondert modelliert, nur sein Ende (`Datum`). § 116 Abs 1 Satz 5: der Zuschlag wird als einfacher Prozentsatz des Rücklagenbetrags je Wirtschaftsjahr gerechnet (nicht verzinslich). § 116 Abs 2 Z 2 und Abs 5 Z 2 teilen sich eine Rechenfunktion (`verrechne`); die Eingaben nach lit a und d sind die um steuerfreie Subventionen verminderten Beträge (`ungedeckterAufwandCent`). Die Bestimmungen des EStG 1972 und die in § 14, § 10, § 12 und § 18 genannten Regeln stehen nicht im Modell; modelliert ist nur, was die Übergangsvorschrift selbst festlegt. Rundung des Fünftels nach § 117 Abs 6: Der Text sagt nichts zur Rundung; das Modell rundet die ersten vier Fünftel ab und lässt das letzte (2002) den Rest tragen, damit nichts verloren geht (`fuenftel_summe`). Die Wertpapierdeckung nach § 116 Abs 4 Z 4 Satz 1 ist ab dem im Kalenderjahr 1991 endenden Wirtschaftsjahr gefordert; für frühere Jahre ist die Antwort `none`; dass sie danach gefordert bleibt, ist Lesart (`wertpapierdeckungGefordert`).
+**Annahmen:** Wirtschaftsjahre sind den Kalenderjahren gleichgesetzt (die Zählung nach Jahreszahlen). Beträge in Cent, Prozentrechnungen auf ganze Cent abgerundet. Der Beginn des Wirtschaftsjahres ist nicht gesondert modelliert, nur sein Ende (`Datum`). § 116 Abs 1 Satz 5: der Zuschlag wird als einfacher Prozentsatz des Rücklagenbetrags je Wirtschaftsjahr gerechnet (nicht verzinslich). § 116 Abs 2 Z 2 und Abs 5 Z 2 teilen sich eine Rechenfunktion (`verrechne`); die Eingaben nach lit a und d sind die um steuerfreie Subventionen verminderten Beträge (`ungedeckterAufwandCent`). Die Bestimmungen des EStG 1972 und die in § 14, § 10, § 12 und § 18 genannten Regeln stehen nicht im Modell; modelliert ist nur, was die Übergangsvorschrift selbst festlegt. Rundung des Fünftels nach § 117 Abs 7 Z 1 Satz 2: Der Text sagt nichts zur Rundung; das Modell rundet die ersten vier Fünftel ab und lässt das letzte (2002) den Rest tragen, damit nichts verloren geht (`fuenftel_summe`). Die Wertpapierdeckung nach § 116 Abs 4 Z 4 Satz 1 ist ab dem im Kalenderjahr 1991 endenden Wirtschaftsjahr gefordert; für frühere Jahre ist die Antwort `none`; dass sie danach gefordert bleibt, ist Lesart (`wertpapierdeckungGefordert`).
 
 ## Nicht modelliert
 
@@ -682,29 +682,29 @@ def verlustabzugAuchFuerAltverlust (verlustEntstanden inkrafttreten : Datum) : B
     @key p117/abs6/satz2 -/
 def abs7AnzuwendenAufVerlustjahr (verlustjahr : Nat) : Bool := 1989 ≤ verlustjahr
 
-/-- § 117 Abs 6 Satz 3: Bei der Veranlagung für die Jahre 1996 und 1997 ist ein Verlustabzug (§ 18 Abs 6
+/-- § 117 Abs 7 Z 1 Satz 1: Bei der Veranlagung für die Jahre 1996 und 1997 ist ein Verlustabzug (§ 18 Abs 6
     und 7) nicht zulässig (`some false`); für andere Jahre sagt der Satz nichts (`none`).
-    @key p117/abs6/satz3 -/
+    @key p117/abs7, p117/abs7/z1, p117/abs7/z1/satz1 -/
 def verlustabzugZulaessig (veranlagungsjahr : Nat) : Option Bool :=
   if veranlagungsjahr == 1996 || veranlagungsjahr == 1997 then some false else none
 
-/-- § 117 Abs 6 Satz 4: In den Kalenderjahren 1989 und 1990 entstandene Verluste sind, soweit sie nicht bis
+/-- § 117 Abs 7 Z 1 Satz 2: In den Kalenderjahren 1989 und 1990 entstandene Verluste sind, soweit sie nicht bis
     zur Veranlagung 1995 abgezogen worden sind, zu je einem Fünftel bei den Veranlagungen der Jahre 1998 bis
     2002 abzuziehen. `nochNichtAbgezogenCent` ist der bis zur Veranlagung 1995 nicht abgezogene Verlust; das
     Fünftel ist abgerundet, das letzte Jahr (2002) trägt den Rest, damit der Verlust vollständig abgezogen wird
     (`fuenftel_summe`; der Text sagt nichts zur Rundung). Für andere Fälle `none`.
-    @key p117/abs6/satz4 -/
+    @key p117/abs7/z1/satz2 -/
 def fuenftelAbzugCent (verlustjahr veranlagungsjahr nochNichtAbgezogenCent : Nat) : Option Nat :=
   if (verlustjahr == 1989 || verlustjahr == 1990) && 1998 ≤ veranlagungsjahr && veranlagungsjahr ≤ 2002 then
     some (if veranlagungsjahr == 2002 then nochNichtAbgezogenCent - 4 * (nochNichtAbgezogenCent / 5)
       else nochNichtAbgezogenCent / 5)
   else none
 
-/-- § 117 Abs 6 Z 2: Wäre ein Verlust aus vorangegangenen Jahren von einem bei der Veranlagung für 1996 oder
+/-- § 117 Abs 7 Z 2: Wäre ein Verlust aus vorangegangenen Jahren von einem bei der Veranlagung für 1996 oder
     1997 zu berücksichtigenden Veräußerungs-, Aufgabe- oder Liquidationsgewinn abzuziehen, kann der
     Steuerpflichtige beantragen, dass die steuerliche Erfassung des Gewinnes insoweit auf das
     Veranlagungsjahr 1998 verschoben wird.
-    @key p117/abs6/z2 -/
+    @key p117/abs7/z2 -/
 def verschiebungBeantragbar (verlustAbzugWaere gewinnVeraeusserungAufgabeLiquidation : Bool) (veranlagungsjahr : Nat) :
     Bool :=
   verlustAbzugWaere && gewinnVeraeusserungAufgabeLiquidation && (veranlagungsjahr == 1996 || veranlagungsjahr == 1997)
