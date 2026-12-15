@@ -67,3 +67,7 @@ Mit einem Beitrag stimmst du zu, dass er unter der [Apache License 2.0](LICENSE)
 **In short (English):** Contributions are welcome, including agent-written ones. Every PR gets a full review.
 Please prefer fewer, larger, self-contained PRs; avoid overlapping with open PRs; check every quote verbatim
 against the RIS; mark readings (*Lesart*) and analogies as such; follow [`AGENTS.md`](AGENTS.md).
+
+## Entwicklungsentscheidungen
+
+Technische Grundsatzentscheidungen (zum Beispiel: kein Lean-Modulsystem, nur fertige Lean-Releases) stehen mit Begründung in [DEVELOPMENT.md](DEVELOPMENT.md).
