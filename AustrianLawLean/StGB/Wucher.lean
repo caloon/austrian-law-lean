@@ -247,4 +247,11 @@ theorem geldwucher_geldbeduerfnis :
     geldwucher { beispielGeld with geldbeduerfnis := .nein } = .nichtErfuellt ∧
     geldwucher { beispielGeld with geldbeduerfnis := .offen } = .offen := by decide
 
+/-- **Satz (Sachwucher, Ausbeutung vollständig):** Bei § 155 braucht es wie bei § 154 auch den vollendeten Vorteil, das Missverhältnis
+    und die Ausbeutung; fehlt eines davon, ist § 155 nicht erfüllt, auch bei feststehendem Schwächemerkmal. -/
+theorem sachwucher_ausbeutung_vollstaendig :
+    sachwucher { beispielSache with ausbeutung := ⟨.nein, .nein, .ja, .nein, .ja, .gewaehrenLassen false, .ja⟩ } = .nichtErfuellt ∧
+    sachwucher { beispielSache with ausbeutung := ⟨.nein, .nein, .ja, .nein, .ja, .versprochen, .nein⟩ } = .nichtErfuellt ∧
+    sachwucher { beispielSache with ausbeutung := ⟨.nein, .nein, .ja, .nein, .nein, .versprochen, .ja⟩ } = .nichtErfuellt := by decide
+
 end AustrianLawLean.StGB.Wucher

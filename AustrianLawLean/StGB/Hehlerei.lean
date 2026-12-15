@@ -67,7 +67,8 @@ je Paragraph gelesen; mehr als zehn Treffer, die übrigen nicht gelesen. Nicht a
 * **Stufen der Hehlerei streng (`hehlerei_stufen`):** Genau 5 000 Euro: bis zu sechs Monaten oder Geldstrafe, ein Cent mehr bis zu zwei Jahre; 300 000 Euro:
   bis zu zwei Jahre, ein Cent mehr sechs Monate bis fünf Jahre; ebenso bei Gewerbsmäßigkeit.
 * **Geringer Wert aus Not (`hehlerei_privileg`):** Bis zu einem Monat oder 60 Tagessätze, es sei denn, die Vortat gehört zu den ausgeschlossenen; bei Angehörigen nicht zu bestrafen.
-* **Geldwäscherei: Vortäter (`geldwaescherei_vortaeter`):** Der Vortäter kann nach Abs 1 strafbar sein, nach Abs 2 nicht.
+* **Geldwäscherei: Vortäter (`geldwaescherei_vortaeter`):** Der Vortäter kann nach Abs 1 strafbar sein, nach Abs 2 nicht (OGH RS0133923 betrifft Abs 2); nach Abs 3 schließt der Wortlaut ihn nicht aus.
+* **Geldwäscherei für eine Organisation (`geldwaescherei_organisation`):** Abs 3 verlangt Verfügungsmacht der Organisation, Auftrag oder Interesse und Wissen davon, aber keine kriminelle Tätigkeit nach Abs 5 und kein Herrühren; fehlt eines der drei Merkmale, ist der Tatbestand nicht erfüllt.
 * **Stufe bei 50 000 Euro streng (`geldwaescherei_stufe`):** Genau 50 000 Euro: sechs Monate bis fünf Jahre; ein Cent mehr: ein bis zehn Jahre.
 * **Kriminelle Tätigkeit (`kriminelleTaetigkeit_grenze`):** Mehr als ein Jahr (genau 12 Monate nicht), oder eine der aufgezählten Vortaten.
 * **Tätige Reue (`taetigeReue165a_pruefung`):** Abs 1 und Abs 2.
@@ -247,7 +248,7 @@ structure KriminelleTaetigkeit where
   tatortStrafbar : Bool
 
 /-- § 165 Abs 5: Kriminelle Tätigkeiten sind mit mehr als einjähriger Freiheitsstrafe oder nach den aufgezählten Vorschriften mit
-    Strafe bedrohte Handlungen, wenn sie Z 1 oder Z 2 erfüllen. Ob jemand verurteilt werden kann, ist nicht verlangt (Satz 3).
+    Strafe bedrohte Handlungen, wenn sie Z 1 oder Z 2 erfüllen. Ob jemand verurteilt werden kann, ist nicht verlangt (Z 2 Satz 2).
     @key p165/abs5/satz1 p165/abs5/z1 p165/abs5/z2/satz1 p165/abs5/z2/satz2 -/
 def istKriminelleTaetigkeit (k : KriminelleTaetigkeit) : Bool :=
   (decide (12 < k.drohungBisMonate) || k.aufgezaehlteTat) &&
@@ -293,7 +294,7 @@ structure Geldwaescherei where
   handlung : Handlung165
   gegenstand : Vermoegensbestandteil
   taetigkeit : KriminelleTaetigkeit
-  /-- Vorsatz oder Wissen, wie die Handlung es verlangt (Abs 1: Verschleierungsvorsatz, Abs 2 und 3: Wissen zur Zeit des Erlangens). -/
+  /-- Vorsatz oder Wissen, wie die Handlung es verlangt (Abs 1: Verschleierungsvorsatz, Abs 2: Wissen um die Herkunft zur Zeit des Erlangens, Abs 3: Wissen von der Verfügungsmacht der Organisation zur Zeit des Erlangens). -/
   vorsatzOderWissen : Wertung
   /-- Der Täter ist an der Vortat beteiligt (kein Täter nach Abs 2, OGH RS0133923; Abs 1 „Eigengeldwäscherei“ bleibt möglich,
       OGH RS0134848). -/

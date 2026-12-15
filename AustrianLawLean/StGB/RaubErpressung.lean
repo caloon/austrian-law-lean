@@ -321,4 +321,9 @@ example : schwereErpressung { beispielTod with drohungsart := some .gesellschaft
     .strafbar (Rahmen.vonBis 12 120) := by decide
 example : schwereErpressung { beispielTod with drohungsart := none, gewerbsmaessig := .ja } = .strafbar (Rahmen.vonBis 12 120) := by decide
 
+/-- **Satz (Rang der Folgen):** Die Folgen sind nach Schwere geordnet: keine, schwere Verletzung, schwere Dauerfolgen, Tod. -/
+theorem folge_rang_ordnung :
+    Folge.keine.rang < Folge.schwereVerletzung.rang ∧ Folge.schwereVerletzung.rang < Folge.schwereDauerfolgen.rang ∧
+    Folge.schwereDauerfolgen.rang < Folge.tod.rang := by decide
+
 end AustrianLawLean.StGB.RaubErpressung

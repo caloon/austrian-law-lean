@@ -40,7 +40,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * § 167 Abs 1 führt einen Katalog von Tatbeständen auf; das Vorenthalten von Dienstnehmerbeiträgen (§ 153c) kommt darin nicht vor
   (§ 153c Abs 3 hat eigene Regeln, `StGB.Untreue`), ebenso nicht Raub, Erpressung, Geldwäscherei (§ 165a hat eigene Regeln) und
   Brandstiftung. Das Modell folgt der Aufzählung (`Delikt167.imKatalog`).
-* § 167 Abs 3 nennt den Erlag „im Zug“ der Selbstanzeige; wann das noch im Zug der Selbstanzeige geschieht, sagt der Text nicht. Das Modell führt dafür eine Wertung (`selbstanzeigeMitErlag`), die offen sein kann; „binnen einer bestimmten Zeit“ (Abs 2 Z 2) ist das Feld `binnenBestimmterZeit` der Verpflichtung.
+* § 167 Abs 3 nennt den Erlag „im Zug“ der Selbstanzeige; wann das noch im Zug der Selbstanzeige geschieht, sagt der Text nicht. Das Modell führt dafür eine Wertung (`selbstanzeigeMitErlag`), die offen sein kann; „binnen einer bestimmten Zeit“ (Abs 2 Z 2) ist die Wertung `binnenBestimmterZeit` der Verpflichtung.
 
 ## Befunde
 
@@ -100,7 +100,7 @@ inductive Gutmachung where
   /-- Abs 2 Z 2: sich vertraglich verpflichtet, dem Verletzten Gutmachung zu leisten, und zwar binnen einer bestimmten Zeit
       (`binnenBestimmterZeit`, OGH RS0095387; Satz 1); hält er die Verpflichtung nicht ein (`eingehalten`), lebt die Strafbarkeit
       wieder auf (Satz 2). -/
-  | verpflichtet (binnenBestimmterZeit : Bool) (eingehalten : Bool)
+  | verpflichtet (binnenBestimmterZeit : Wertung) (eingehalten : Bool)
   deriving DecidableEq, Repr
 
 /-- Wer hat gutgemacht? (Abs 4) -/
@@ -136,14 +136,15 @@ def vorKenntnis (k : Option Stelle) : Bool :=
 /-- Wirkt die Gutmachung (Abs 2 Z 1 und 2, Abs 4)? Die vertragliche Verpflichtung wirkt nur, solange sie eingehalten wird.
     Gutmachung durch einen Dritten wirkt nur, wenn der Täter sich ernstlich bemüht hat.
     @key p167/abs2/z1 p167/abs2/z2/satz1 p167/abs2/z2/satz2 p167/abs4 -/
-def gutmachungWirkt (r : Reue) : Bool :=
-  (match r.gutmachung with
-   | .keine => false
-   | .ganz => true
-   | .verpflichtet frist e => frist && e) &&
+def gutmachungWirkt (r : Reue) : Wertung :=
+  Wertung.und
+    (match r.gutmachung with
+     | .keine => .nein
+     | .ganz => .ja
+     | .verpflichtet frist e => Wertung.und frist (Wertung.ofBool e))
     (match r.gutmacher with
-     | .taeter => true
-     | .dritter => r.ernstlichBemueht)
+     | .taeter => .ja
+     | .dritter => Wertung.ofBool r.ernstlichBemueht)
 
 /-- § 167: Wirkt die tätige Reue? Abs 2: vor der Kenntnis der Behörde, ohne gezwungen zu sein, mit wirksamer Gutmachung; Abs 3:
     Selbstanzeige mit Erlag. Nur für Tatbestände des Kataloges.
@@ -152,7 +153,7 @@ def reueWirkt (r : Reue) : Wertung :=
   if !r.delikt.imKatalog then .nein
   else
     Wertung.oder r.selbstanzeigeMitErlag
-      (if !(vorKenntnis r.kenntnisVon && gutmachungWirkt r) then .nein else Wertung.nicht r.gezwungen)
+      (Wertung.und (Wertung.ofBool (vorKenntnis r.kenntnisVon)) (Wertung.und (gutmachungWirkt r) (Wertung.nicht r.gezwungen)))
 
 /-- Die tätige Reue wird auf das Ergebnis eines Tatbestands angewendet: Aus „strafbar“ wird bei wirksamer Reue „strafaufgehoben“, bei
     offener Reue „offen“; alle anderen Ausgänge bleiben. -/
@@ -193,9 +194,10 @@ theorem selbstanzeige_erlag :
 /-- **Satz (Verpflichtung, Abs 2 Z 2):** Die vertragliche Verpflichtung wirkt, solange sie eingehalten wird; ein Bruch lässt die
     Strafbarkeit wieder aufleben. -/
 theorem reue_verpflichtung :
-    reueWirkt { beispielReue with gutmachung := .verpflichtet true true } = .ja ∧
-    reueWirkt { beispielReue with gutmachung := .verpflichtet true false } = .nein ∧
-    reueWirkt { beispielReue with gutmachung := .verpflichtet false true } = .nein := by decide
+    reueWirkt { beispielReue with gutmachung := .verpflichtet .ja true } = .ja ∧
+    reueWirkt { beispielReue with gutmachung := .verpflichtet .ja false } = .nein ∧
+    reueWirkt { beispielReue with gutmachung := .verpflichtet .nein true } = .nein ∧
+    reueWirkt { beispielReue with gutmachung := .verpflichtet .offen true } = .offen := by decide
 
 /-- **Satz (Dritte, Abs 4):** Gutmachung durch einen Dritten wirkt nur bei ernstlichem Bemühen des Täters. -/
 theorem reue_dritter :
@@ -218,7 +220,7 @@ theorem mitTaetigerReue_strafbar (rahmen : Vermoegensrahmen.Rahmen) :
 /-- **Satz (ernstliches Bemühen betrifft nur Dritte):** Hat der Täter selbst gutgemacht, ist das Bemühen ohne Bedeutung. -/
 theorem bemuehen_nur_dritte :
     reueWirkt { beispielReue with ernstlichBemueht := true } = .ja ∧
-    gutmachungWirkt { beispielReue with gutmacher := .dritter } = false ∧
-    gutmachungWirkt { beispielReue with gutmacher := .dritter, ernstlichBemueht := true } = true := by decide
+    gutmachungWirkt { beispielReue with gutmacher := .dritter } = .nein ∧
+    gutmachungWirkt { beispielReue with gutmacher := .dritter, ernstlichBemueht := true } = .ja := by decide
 
 end AustrianLawLean.StGB.TaetigeReue

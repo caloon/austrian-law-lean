@@ -67,6 +67,7 @@ Keine. Keine Rechtsprechung zu diesen Paragraphen gefunden.
   bestrafen.
 
 **Annahmen:**
+* § 163a Abs 2 nennt nur den Entscheidungsträger (`entscheidungstraeger`), nicht den Beauftragten (`taeterkreis`). § 163d Abs 1 Satz 1 sagt „Nach § 163a“, die Ziffern nennen aber nur die Fälle des Abs 1 Z 1 bis 5; das Modell wendet die tätige Reue deshalb nur auf Abs 1 an (Lesart, nicht entschieden).
 * Entscheidungsträger (§ 2 Abs 1 VbVG), wesentliche Information (§ 189a Z 10 UGB), Aufklärungen und Nachweise (§ 272 Abs 2 UGB) und die
   Verweise des § 163c sind Eingaben des Aufrufers.
 * Strafdrohungen in ganzen Monaten.
@@ -164,8 +165,11 @@ inductive Gelegenheit where
 /-- Sachverhalt der unvertretbaren Darstellung. -/
 structure Darstellung where
   verband : Verband
-  /-- Täter ist Entscheidungsträger (§ 2 Abs 1 VbVG) oder von einem Entscheidungsträger mit der Informationsdarstellung beauftragt. -/
+  /-- Abs 1: Täter ist Entscheidungsträger (§ 2 Abs 1 VbVG) oder von einem Entscheidungsträger mit der Informationsdarstellung
+      beauftragt. -/
   taeterkreis : Bool
+  /-- Abs 2: Täter ist Entscheidungsträger (der Beauftragte ist dort nicht genannt). -/
+  entscheidungstraeger : Bool
   gelegenheit : Gelegenheit
   /-- Die Information betrifft die Vermögens-, Finanz- oder Ertragslage oder ist für die Beurteilung der künftigen Entwicklung
       bedeutsam und wesentlich (§ 189a Z 10 UGB), einschließlich der Beziehung zu verbundenen Unternehmen. -/
@@ -186,10 +190,19 @@ def abs1Erfuellt (t : Darstellung) : Wertung :=
   if t.gelegenheit = .keine then .nein
   else Wertung.und t.wesentlicheInformation (Wertung.und t.unvertretbar t.geeignetErheblicherSchaden)
 
-/-- § 163a Abs 1 und 2: Tatbestand (Darstellung oder Nichterstattung des Sonderberichts) beim Täterkreis eines erfassten Verbandes.
-    @key p163a/abs1/satz1 p163a/abs1/z1 p163a/abs1/z2 p163a/abs1/z3 p163a/abs1/z4 p163a/abs1/z5 p163a/abs2 -/
+/-- § 163a Abs 1: Darstellung durch den Täterkreis (Entscheidungsträger oder Beauftragter) eines erfassten Verbandes.
+    @key p163a/abs1/satz1 p163a/abs1/z1 p163a/abs1/z2 p163a/abs1/z3 p163a/abs1/z4 p163a/abs1/z5 -/
+def tatbestand163aAbs1 (t : Darstellung) : Wertung :=
+  Wertung.und (Wertung.ofBool (t.verband.erfasst && t.taeterkreis)) (abs1Erfuellt t)
+
+/-- § 163a Abs 2: Nichterstattung des gebotenen Sonderberichts; nur der Entscheidungsträger ist Täter, nicht der Beauftragte.
+    @key p163a/abs2 -/
+def tatbestand163aAbs2 (t : Darstellung) : Wertung :=
+  Wertung.und (Wertung.ofBool (t.verband.erfasst && t.entscheidungstraeger)) t.sonderberichtNichtErstattet
+
+/-- § 163a Abs 1 und 2: Tatbestand. -/
 def tatbestand163a (t : Darstellung) : Wertung :=
-  Wertung.und (Wertung.ofBool (t.verband.erfasst && t.taeterkreis)) (Wertung.oder (abs1Erfuellt t) t.sonderberichtNichtErstattet)
+  Wertung.oder (tatbestand163aAbs1 t) (tatbestand163aAbs2 t)
 
 /-- § 163a Abs 1 und 3: bis zu zwei Jahren, bei börsennotiertem Verband bis zu drei Jahren.
     @key p163a/abs3 -/
@@ -200,7 +213,7 @@ def darstellung (t : Darstellung) : Ergebnis := aus (tatbestand163a t) (rahmen16
 
 /-- Beispiel: Der Geschäftsführer einer GmbH stellt im Jahresabschluss unvertretbar falsch dar. -/
 def beispielDarstellung : Darstellung :=
-  { verband := .gmbh, taeterkreis := true, gelegenheit := .andererBericht, wesentlicheInformation := .ja, unvertretbar := .ja,
+  { verband := .gmbh, taeterkreis := true, entscheidungstraeger := true, gelegenheit := .andererBericht, wesentlicheInformation := .ja, unvertretbar := .ja,
     geeignetErheblicherSchaden := .ja, sonderberichtNichtErstattet := .nein, boerse := ⟨false⟩ }
 
 /-- **Satz (Strafdrohung, feststehend schlägt offen):** Bis zwei Jahre, an der Börse bis drei Jahre; ohne erfassten Verband oder
@@ -219,6 +232,7 @@ theorem darstellung_rahmen :
 theorem sonderbericht_abs2 :
     darstellung { beispielDarstellung with gelegenheit := .keine, sonderberichtNichtErstattet := .ja } =
       .strafbar (Rahmen.bis' 24) := by decide
+
 
 /-! ## § 163d: Tätige Reue -/
 
@@ -241,9 +255,13 @@ theorem taetigeReue_bericht :
     taetigeReue .auskunftAnPruefer true true = false ∧ taetigeReue .aufforderungBeteiligung true false = true ∧
     taetigeReue .keine true false = false := by decide
 
-/-- § 163a mit tätiger Reue: Tatbestand erfüllt, aber nach § 163d nicht zu bestrafen. -/
+/-- § 163a mit tätiger Reue: Tatbestand erfüllt, aber nach § 163d nicht zu bestrafen. Die Reue knüpft an die Fälle des Abs 1 Z 1 bis 5
+    (Ereignisse je Gelegenheit); für die Nichterstattung des Sonderberichts nach Abs 2 nennt § 163d keinen Zeitpunkt. Das Modell
+    wendet die Reue deshalb nur auf Abs 1 an (Lesart); erfüllt die Tat auch Abs 2, wirkt sie nicht. -/
 def darstellungMitReue (t : Darstellung) (freiwilligBerichtigt ereignisEingetreten : Bool) : Ergebnis :=
-  ausMitAufhebung (tatbestand163a t) (Wertung.ofBool (taetigeReue t.gelegenheit freiwilligBerichtigt ereignisEingetreten))
+  ausMitAufhebung (tatbestand163a t)
+    (Wertung.und (Wertung.ofBool (taetigeReue t.gelegenheit freiwilligBerichtigt ereignisEingetreten))
+      (Wertung.nicht (tatbestand163aAbs2 t)))
     (rahmen163a t)
 
 /-- **Satz:** Mit wirksamer tätiger Reue ist der Täter nicht zu bestrafen (`strafaufgehoben`, der Tatbestand bleibt erfüllt). -/
@@ -251,6 +269,16 @@ theorem darstellung_reue :
     darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung } true false = .strafaufgehoben (Rahmen.bis' 24) ∧
     darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung } true true = .strafbar (Rahmen.bis' 24) ∧
     darstellungMitReue beispielDarstellung true false = .strafbar (Rahmen.bis' 24) := by decide
+
+/-- **Satz (Täterkreis bei Abs 2, Reue):** Der Beauftragte, der keinen Sonderbericht erstattet, ist nicht Täter nach Abs 2; die
+    tätige Reue nach Abs 1 hilft bei der Nichterstattung nicht. -/
+theorem sonderbericht_taeter_und_reue :
+    darstellung { beispielDarstellung with gelegenheit := .keine, sonderberichtNichtErstattet := .ja, taeterkreis := true,
+                                           entscheidungstraeger := false } = .nichtErfuellt ∧
+    darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung, sonderberichtNichtErstattet := .ja } true false =
+      .strafbar (Rahmen.bis' 24) ∧
+    darstellungMitReue { beispielDarstellung with gelegenheit := .versammlung } true false = .strafaufgehoben (Rahmen.bis' 24) := by
+  decide
 
 /-! ## § 163b: Unvertretbare Berichte von Prüfern -/
 

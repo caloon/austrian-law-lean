@@ -42,7 +42,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 * **Fremde Sache ohne Einwilligung (`brand_abs1`):** Feuersbrunst an einer fremden Sache ohne Einwilligung: ein bis zehn Jahre. Mit Einwilligung des Eigentümers erfüllt Abs 1 nicht (Abs 2 ist zu prüfen).
 * **Eigene Sache (`brand_abs2`):** Dieselbe Strafdrohung, aber nur mit Gefahr für Leib oder Leben oder für das Eigentum Dritter in großem Ausmaß.
-* **Folgen (`brand_folgen`):** Tod oder schwere Körperverletzung einer größeren Zahl oder viele in Not: fünf bis fünfzehn Jahre; Tod einer größeren Zahl: zehn bis zwanzig Jahre.
+* **Folgen (`brand_folgen`):** Tod eines Menschen (ein Mensch genügt), schwere Körperverletzung einer größeren Zahl oder viele in Not: fünf bis fünfzehn Jahre; Tod einer größeren Zahl: zehn bis zwanzig Jahre.
 
 **Annahmen:**
 * Feuersbrunst, Eigentumslage, Einwilligung, Gefahr, Vorsatz und die Folgen sind Eingaben; eine fehlende Eingabe ist `offen`.

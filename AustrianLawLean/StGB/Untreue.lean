@@ -456,4 +456,10 @@ theorem untreue_missbrauch_und_schaden :
     untreue { beispielUntreue with schaden := .nein } = .nichtErfuellt ∧
     untreue { beispielUntreue with schaden := .offen } = .offen := by decide
 
+/-- **Satz (öffentliche Haushalte, § 153b Abs 5 Satz 2):** Gebietskörperschaften und andere Personen des öffentlichen Rechts sind
+    öffentlich, Kirchen und Religionsgesellschaften und Private nicht. -/
+theorem haushalt_oeffentlich :
+    Haushalt.gebietskoerperschaft.istOeffentlich = true ∧ Haushalt.andereOeffentlichRechtlichePerson.istOeffentlich = true ∧
+    Haushalt.kircheOderReligionsgesellschaft.istOeffentlich = false ∧ Haushalt.privat.istOeffentlich = false := by decide
+
 end AustrianLawLean.StGB.Untreue

@@ -65,6 +65,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Der Rechtssatz zur 
 
 * **§ 148, die Stufe liegt bei 5 000 Euro, streng (`gewerbsmaessigerBetrug_grenze`):** Ein gewerbsmäßiger Betrug mit genau 5 000 Euro Schaden droht bis zu drei Jahre, mit einem Cent mehr sechs Monate bis fünf Jahre.
 * **§ 148a, die strengste Stufe bestimmt (`datenverarbeitung_stufen`):** Die Schadensstufen 5 000 und 300 000 Euro, die Gewerbsmäßigkeit, die Abs-3-Handlung und die Vereinigung wirken über den strengsten Rahmen; über 300 000 Euro gilt ein bis zehn Jahre.
+* **§ 148a, Vermögensschaden (`datenverarbeitung_schaden`):** Ohne Schaden am Vermögen ist § 148a nicht erfüllt, auch bei angegebener Schadenszahl.
+* **§ 148 über 300 000 Euro (`gewerbsmaessigerBetrug_ueber_300000`):** Das Ergebnis ist nur die Stufe des § 148; die Strafdrohung des § 147 Abs 3 ist gesondert zu prüfen.
 * **§ 149 ohne Täuschung nicht erfüllt (`erschleichung_ohne_taeuschung`):** Der blinde Passagier erfüllt Abs 1 nicht.
 * **§ 150, § 147 und § 148 gehen vor (`notbetrug_nicht_bei_147`):** Der Notbetrug gilt nur, wenn es sich nicht um einen Fall der §§ 147 und 148 handelt.
 * **§ 151 weicht dem Betrug (`versicherungsmissbrauch_subsidiaer`):** Ist die Tat nach §§ 146 bis 148 strafbar, ist § 151 nicht erfüllt.
@@ -121,9 +123,10 @@ theorem gewerbsmaessigerBetrug_grenze :
     gewerbsmaessigerBetrug ⟨.ja, .ja, Delikte.wertgrenzeKleinCent + 1, false⟩ = .strafbar (Rahmen.vonBis 6 60) ∧
     gewerbsmaessigerBetrug ⟨.ja, .ja, 0, true⟩ = .strafbar (Rahmen.vonBis 6 60) := by decide
 
-/-- **Satz (Schaden über 300 000 Euro):** § 148 nennt § 147 Abs 3 nicht; das Modell bleibt auch über 300 000 Euro bei sechs Monaten bis
-    fünf Jahren (Wortlautfrage, siehe oben). Die Strafdrohung des § 147 Abs 3 (ein bis zehn Jahre) ist strenger und steht in
-    `Delikte.strafrahmenBetrug`; das Ergebnis dieses Moduls ersetzt sie nicht. -/
+/-- **Satz (Stufe des § 148 über 300 000 Euro):** Das Ergebnis dieses Moduls ist nur die Stufe des § 148, der „§ 147 Abs. 1 bis 2“
+    nennt (Wortlautfrage, siehe oben): sechs Monate bis fünf Jahre. Es ist **nicht** die Strafdrohung des Betrugs über 300 000 Euro:
+    diese ist als § 147 Abs 3 (ein bis zehn Jahre, `Delikte.strafrahmenBetrug`) gesondert zu prüfen und strenger. Der zweite Teil
+    des Satzes stellt sie daneben. -/
 theorem gewerbsmaessigerBetrug_ueber_300000 :
     gewerbsmaessigerBetrug ⟨.ja, .ja, Delikte.wertgrenzeGrossCent + 1, false⟩ = .strafbar (Rahmen.vonBis 6 60) ∧
     Delikte.strafrahmenBetrug (Delikte.wertgrenzeGrossCent + 1) false = .freiheitsstrafeMonate 12 120 := by decide

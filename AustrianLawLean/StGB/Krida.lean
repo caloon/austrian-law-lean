@@ -504,4 +504,21 @@ theorem fahrlaessigeKrida_grobFahrlaessig :
     fahrlaessigeKrida { beispielFahrlaessig with grobFahrlaessig := .nein } = .nichtErfuellt ∧
     fahrlaessigeKrida { beispielFahrlaessig with grobFahrlaessig := .offen } = .offen := by decide
 
+/-- **Satz (§ 158, Begünstigung und Benachteiligung nötig):** Ohne Begünstigung eines Gläubigers oder ohne Benachteiligung der anderen
+    ist § 158 nicht erfüllt; auch nicht, wenn nur eines von beiden feststeht. -/
+theorem beguenstigung_merkmale :
+    beguenstigung ⟨.schuldnerseite, .ja, .ja, .nein⟩ = .nichtErfuellt ∧
+    beguenstigung ⟨.schuldnerseite, .ja, .nein, .ja⟩ = .nichtErfuellt ∧
+    beguenstigung ⟨.schuldnerseite, .ja, .ja, .offen⟩ = .offen := by decide
+
+/-- **Satz (§ 162, Vereitelung nötig):** Ohne Vereitelung oder Schmälerung der Befriedigung ist § 162 nicht erfüllt, auch bei
+    feststehender Handlung; ohne Handlung und sonstige Verringerung ebenso. -/
+theorem vollstreckungsvereitelung_merkmale :
+    vollstreckungsvereitelung { beispielVollstreckung with vereitelung := .nein } = .nichtErfuellt ∧
+    vollstreckungsvereitelung { beispielVollstreckung with handlung := .nein } = .nichtErfuellt ∧
+    vollstreckungsvereitelung { beispielVollstreckung with handlung := .nein, sonstigeVerringerung := .ja } =
+      .strafbar (Rahmen.bisOderGeld 6 360) ∧
+    vollstreckungsvereitelungZugunstenAnderer { beispielVollstreckung with taeter := .dritter, vereitelung := .nein } = .nichtErfuellt := by
+  decide
+
 end AustrianLawLean.StGB.Krida
