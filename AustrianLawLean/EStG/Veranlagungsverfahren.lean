@@ -247,7 +247,7 @@ theorem vorauszahlung_beispiele :
     vorauszahlungCent 1000000 { immoEStCent := 200000, steuerabzugCent := 300000 } 1 = some 520000 := by
   decide
 
-/-- Die Grenze von 300 Euro (Abstand 1, mit Zuschlag 4 %): Ein Jahresbetrag von 300,98 Euro nach dem
+/-- Die Grenze von 300 Euro (Abstand 1, mit Zuschlag 4 %): Ein Jahresbetrag von 300,9968 Euro nach dem
     Zuschlag, abgerundet 300 Euro, wird mit null festgesetzt; ab 301 Euro nicht. -/
 theorem vorauszahlung_grenze_300_euro :
     vorauszahlungCent 28942 {} 1 = some 0 ∧ vorauszahlungCent 28943 {} 1 = some 30100 ∧
