@@ -52,7 +52,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 
 ## Befunde
 
-* **Zuordnung (`umsetzungen`, `umsetzungen_anzahl`, `zuordnung_beispiele`):** Zehn Bundesgesetze nennen insgesamt dreizehn Richtlinien (zwölf verschiedene; (EU) 2017/541 wird zweimal genannt). Art. 12 (BGBl. I Nr. 148/2020) ist eine Notifikation (`notifikation148_2020`).
+* **Zuordnung (`umsetzungen`, `umsetzungen_anzahl`, `umsetzung_zuordnung_beispiele`):** Zehn Bundesgesetze nennen insgesamt dreizehn Richtlinien (zwölf verschiedene; (EU) 2017/541 wird zweimal genannt). Art. 12 (BGBl. I Nr. 148/2020) ist eine Notifikation (`notifikation148_2020`).
 * **Abgleich mit § 327 (`abgleich_327`, `ohne_paragraph_327`):** Zehn der elf Richtlinien aus § 327 stehen in einem der zehn Umsetzungshinweise; nur (EU) 2024/1712 (Z 11) steht in keinem. Zwei Richtlinien der Umsetzungshinweise stehen nicht in § 327: 2008/99/EG (BGBl. I Nr. 103/2011) und (EU) 2024/1385 (BGBl. I Nr. 45/2025).
 * **Keine Aussage für Unbekanntes (`richtlinie_unbekannt`):** Für ein nicht genanntes Bundesgesetz sagt das Modell nichts (`none`), nicht „keine Richtlinie“.
 
@@ -112,7 +112,7 @@ theorem umsetzungen_anzahl :
   decide
 
 /-- **Befund (Zuordnung):** Die Novelle 2013 nennt zwei Richtlinien (Kinder- und Menschenhandel), die Novelle 2015 drei, 2011 genau eine (Umweltstrafrecht), 2025 die Richtlinie 2024/1385. -/
-theorem zuordnung_beispiele :
+theorem umsetzung_zuordnung_beispiele :
     richtlinienVon ⟨116, 2013⟩ = some [⟨2011, 93⟩, ⟨2011, 36⟩] ∧
     richtlinienVon ⟨112, 2015⟩ = some [⟨2014, 42⟩, ⟨2014, 62⟩, ⟨2013, 40⟩] ∧
     richtlinienVon ⟨103, 2011⟩ = some [⟨2008, 99⟩] ∧ richtlinienVon ⟨45, 2025⟩ = some [⟨2024, 1385⟩] ∧
