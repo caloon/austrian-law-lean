@@ -65534,9 +65534,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KSchG/Angeld.lean"
+        "AustrianLawLean/KSchG/Angeld.lean",
+        "AustrianLawLean/ABGB/Konventionalstrafe.lean"
       ],
-      "notiz": "nur als Verweis des KSchG-Moduls wörtlich zitiert, nicht modelliert"
+      "notiz": "Abs 1 bis 3 in ABGB/Konventionalstrafe.lean modelliert; Abs 2 zusätzlich als Verweis des KSchG-Moduls Angeld zitiert"
     },
     {
       "kurz": "ZustG",
@@ -72581,6 +72582,544 @@
         "AustrianLawLean/HOG/Rente.lean"
       ],
       "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1288",
+      "dokumentnummer": "NOR12019030",
+      "hash": "sha256:3c8c7421893a1d34b2455db9dea606bfa026a5544977a398cf91beb5361ba281",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1289",
+      "dokumentnummer": "NOR12019031",
+      "hash": "sha256:c3fa7330487bab435253157581df2ea419108f86f8df970349880b52dbae055e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert (Gegenstand des Vertrages)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1290",
+      "dokumentnummer": "NOR12019032",
+      "hash": "sha256:6c7f7d20a3ee34cf762fdd5fd419ad1f49557896856ca69d8c121bf52b149ac8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1291",
+      "dokumentnummer": "NOR12019033",
+      "hash": "sha256:337c0dc7bd64a38b910687f8e84ce68accd66b4597f22fbf0e2d826e5e43c94c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1292",
+      "dokumentnummer": "NOR12019034",
+      "hash": "sha256:1367e40cc9d9e9e0738a68428e03817fca89846078d034d874789b3f122fa310",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert (Verweis auf die Seegesetze)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1299",
+      "dokumentnummer": "NOR12019041",
+      "hash": "sha256:16e46497748095759a51166c98aa54cc0d26f37eae5f090dc74206837eaf7d45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1300",
+      "dokumentnummer": "NOR12019042",
+      "hash": "sha256:d61ab620a985c34a5ad06d3a0e0d3934ca70ebed34facf6c0acb058a0d483cff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1301",
+      "dokumentnummer": "NOR12019043",
+      "hash": "sha256:0c3d2967fbeeca256dd2f98cddf3a08c7a0452ede362486986a19f9e2a558fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenMehrere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1302",
+      "dokumentnummer": "NOR12019271",
+      "hash": "sha256:aeb4a53e6c366063ccbf2851d55457e37246b88c2ae0dd01e2684a32185f3aee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenMehrere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1303",
+      "dokumentnummer": "NOR12019044",
+      "hash": "sha256:160cd737e3d2bef13fa9fb0c06a69267d05333a07753666ea45593628e2e087c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenMehrere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1305",
+      "dokumentnummer": "NOR12019046",
+      "hash": "sha256:089d247a689764e7b9fea34611e62254e02096c8e27553ae4e4efd5bbd85fbb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1306",
+      "dokumentnummer": "NOR12019047",
+      "hash": "sha256:dd7bf4cb8bdf77f4476f9ed3d148bf208286b32ea585e76e1259c4928adfcac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1306a",
+      "dokumentnummer": "NOR12019048",
+      "hash": "sha256:4cdf7a0bd759ed5031468305ef774d8df2775aae810f8f27dc7db840b14dafc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1307",
+      "dokumentnummer": "NOR12019049",
+      "hash": "sha256:80abe45f3630f4176cab1bc75e944cef1b779a914d23f732719cc82407425b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1311",
+      "dokumentnummer": "NOR12019053",
+      "hash": "sha256:0686e4068a0beb7f12ccc98829a06e70f155864aa99c43fe722660fd11f3d4b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1312",
+      "dokumentnummer": "NOR12019054",
+      "hash": "sha256:595c64a4da9769225a0ed61a38f5424fc1c7faf86c4b73ee76b33c3860ed6672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1308",
+      "dokumentnummer": "NOR12040746",
+      "hash": "sha256:15bd8f041527bffd020e22ef7d5f33f6fc9dc9a4293c8574e89b394327d085e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Deliktsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1309",
+      "dokumentnummer": "NOR12019051",
+      "hash": "sha256:cd332b46bc727bf14800f2c69e13c46d7a6123574bafdeda5ee7d26d3105c10b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Deliktsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1310",
+      "dokumentnummer": "NOR12019052",
+      "hash": "sha256:86ded7f3bdf50500335783d5db7fd266e966c315e5be15df9979b31c1b0fd3e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Deliktsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1313",
+      "dokumentnummer": "NOR12019055",
+      "hash": "sha256:1f2dc6a12f288e5c7f9352cc18dc170dcb597738ed77105c889a374e15ccc259",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1314",
+      "dokumentnummer": "NOR12019057",
+      "hash": "sha256:c80fbfa2a1c5d06860a40fd2a4e4656f4465021ddcd30d42106640a4a0b0aafe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1316",
+      "dokumentnummer": "NOR12019059",
+      "hash": "sha256:7b5399ab886de7594a1581fb26625b474638d9d273b9d8ae2ed5ea3c8b212f4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1317",
+      "dokumentnummer": "NOR12019060",
+      "hash": "sha256:c496df6f81f969fe0c7490ce79dfb67961dac67e1d137a73da88c84fa184e509",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1318",
+      "dokumentnummer": "NOR12019061",
+      "hash": "sha256:0dea6fab826c11a1f89a609f25c3635782089e786563c4eeaa9d06b32e0c5cdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WohnungBaumHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1319b",
+      "dokumentnummer": "NOR40261136",
+      "hash": "sha256:fd016620d9954eea3da5bd64f5953b38043ab7b81cdf8a77d25575bd43114375",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/WohnungBaumHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1321",
+      "dokumentnummer": "NOR12019065",
+      "hash": "sha256:514363d6424fe0e80a56ed887d7d1601138f8a35a733cb92f5501445009c7529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1322",
+      "dokumentnummer": "NOR12019066",
+      "hash": "sha256:46b621f0d002ef87f79291279a702c076eae7e1979c264cdec8d24faa85935a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1324",
+      "dokumentnummer": "NOR12019068",
+      "hash": "sha256:e7fcc2c6c91baa2e0f9e64a461655c7a89603f142c4909c5b29519f9a863e68c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1331",
+      "dokumentnummer": "NOR12019075",
+      "hash": "sha256:d0aa63d3370277e6778d389254b341f029afc288c029841cf269426a56a7912a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1332",
+      "dokumentnummer": "NOR12019076",
+      "hash": "sha256:175651e4ecd81760f85cbde3207c791a07402cddd67c19de6aef6b3ccd90b6a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1332a",
+      "dokumentnummer": "NOR12019077",
+      "hash": "sha256:d34007ff8205de504db4e715f738ea3de2b441edd6d274e1f93b138054081936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1326",
+      "dokumentnummer": "NOR12019070",
+      "hash": "sha256:eaf1b6ab8600c50dde53c71fe17bdf2a29233142478f7fa70a5230fde5be4e29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerunstaltungTodFreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1327",
+      "dokumentnummer": "NOR12019071",
+      "hash": "sha256:dd2a02d2ab90703f77201e99f29216907c472d94990ac9adeac99921e311b975",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerunstaltungTodFreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1329",
+      "dokumentnummer": "NOR12019073",
+      "hash": "sha256:f22c49ef46cff276129f532ea87a1d067e250a97533d675da877065cbc932a64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerunstaltungTodFreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1328",
+      "dokumentnummer": "NOR12038990",
+      "hash": "sha256:c42341aadb60bb0bf98fa9ee13954555fe510222b486521a1337cf3949f83c4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SelbstbestimmungPrivatsphaere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1328a",
+      "dokumentnummer": "NOR40229402",
+      "hash": "sha256:2a15de61126c1ecc64897e0167d055a75b6c910c602433a81091cc8a8e7190d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SelbstbestimmungPrivatsphaere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1333",
+      "dokumentnummer": "NOR40070130",
+      "hash": "sha256:a17f32af705deeed107928031214e2c705a52373292c048195211f602ce34f70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzugszinsen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1334",
+      "dokumentnummer": "NOR40034177",
+      "hash": "sha256:2decde37338543d74024ce49eea7fd6839b2d574480e33ef17ebfaea03e3dcf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzugszinsen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1335",
+      "dokumentnummer": "NOR40070131",
+      "hash": "sha256:f722a3d0d2e8a1db5eb1f80f5fe6442694d18aefe582d058e2349013ed3d375c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzugszinsen.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12037658",
+      "hash": "sha256:ba8512d995a0142e97c5b87c9a6ed4680d760476697bb55a63020882792fd8a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ],
+      "notiz": "Abs 2 zitiert (Verweis aus ABGB § 1288)"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12026448",
+      "hash": "sha256:153e64cb1a28091080ff00eb43d1c52db5d9d603d69f361721c89ebef94597a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ],
+      "notiz": "Abs 1 zitiert (Verweis aus ABGB § 1290)"
     }
   ],
   "judikatur": [
@@ -87469,6 +88008,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1288",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1289",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1290",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1291",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1292",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1299",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1300",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1301",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenMehrere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1302",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenMehrere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1303",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenMehrere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1305",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1306",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1306a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1307",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1311",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1312",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchadenOhneVerschulden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1308",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Deliktsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1309",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Deliktsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1310",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Deliktsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1313",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1314",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1316",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1317",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungFremdeHandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1318",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WohnungBaumHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1319b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/WohnungBaumHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1321",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehpfaendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1322",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Viehpfaendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1324",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1331",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1332",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1332a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzUmfang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1326",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerunstaltungTodFreiheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1327",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerunstaltungTodFreiheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1329",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerunstaltungTodFreiheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1328",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SelbstbestimmungPrivatsphaere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1328a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SelbstbestimmungPrivatsphaere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1333",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzugszinsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1334",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzugszinsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1335",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzugszinsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1336",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Konventionalstrafe.lean"
       ]
     }
   ],
