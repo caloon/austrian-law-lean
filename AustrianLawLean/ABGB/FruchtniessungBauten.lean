@@ -102,7 +102,7 @@ inductive EigentuemerLage where
 def zurNotwendigenBauungVerpflichtet (besondererVerpflichtungsgrund : Bool) : Wertung :=
   if besondererVerpflichtungsgrund then offen else nein
 
-/-- RS0110915 und § 515: Berechtigt zur notwendigen Bauführung ist „der Eigentümer vor dem Fruchtnießer“. Der Eigentümer ist es stets (`ja`). Der Fruchtnießer ist es nachrangig: `ja`, wenn der Eigentümer sich nicht dazu versteht (§ 515); `nein`, wenn der Eigentümer auf Anzeige baut (Vorrang des Eigentümers, RS0110915); sonst `offen`. -/
+/-- RS0110915 und § 515: Berechtigt zur notwendigen Bauführung ist »der Eigentümer vor dem Fruchtnießer«. Der Eigentümer ist es stets (`ja`). Der Fruchtnießer ist es nachrangig: `ja`, wenn der Eigentümer sich nicht dazu versteht (§ 515); `nein`, wenn der Eigentümer auf Anzeige baut (Vorrang des Eigentümers, RS0110915); sonst `offen`. -/
 def berechtigtZurNotwendigenBauung (wer : Bauherr) (lage : EigentuemerLage) : Wertung :=
   match wer with
   | .eigentuemer => ja

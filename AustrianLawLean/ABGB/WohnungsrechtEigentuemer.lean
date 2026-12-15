@@ -112,7 +112,7 @@ theorem lesarten_522_weichen_ab (a : Wertung) :
     aufsichtIstZuDulden .wortlaut ja a ≠ aufsichtIstZuDulden .rechtsprechung ja a ↔ a ≠ ja := by
   cases a <;> decide
 
-/-- RS0044143: Das Aufsichtsrecht steht bei geteiltem Eigentum jedem Miteigentümer zu, „soweit“ er davon „nur im Rahmen des notwendigen Ausmaßes“ Gebrauch macht (`ja`). Zum Gebrauch über das notwendige Ausmaß hinaus sagt der Rechtssatz nichts ausdrücklich (`offen`). -/
+/-- RS0044143: Das Aufsichtsrecht steht bei geteiltem Eigentum jedem Miteigentümer zu, »soweit« er davon »nur im Rahmen des notwendigen Ausmaßes« Gebrauch macht (`ja`). Zum Gebrauch über das notwendige Ausmaß hinaus sagt der Rechtssatz nichts ausdrücklich (`offen`). -/
 def aufsichtsrechtMiteigentuemer (ausmassNotwendig : Bool) : Wertung :=
   if ausmassNotwendig then ja else offen
 
