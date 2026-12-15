@@ -36,6 +36,10 @@ ERWARTET = {
     "datei nur in ALT": {"seite.js"},
     "skript nur in ALT": {"seite.js"},
     "skript nur in NEU": {"_astro/"},  # Präfix: Dateinamen mit Hash
+    # U4: Die Daten der Umfangskarte (karte.html) stehen in NEU nicht in der Seite, sondern als eigene Datei, die
+    # web/src/scripts/umfangkarte.ts erst lädt, wenn die Karte sichtbar wird.
+    "datei nur in NEU": {"umfang-karte.json"},
+    "anker nur in ALT": {"uk-daten"},  # das <script id="uk-daten"> mit den eingebetteten Daten
 }
 
 
@@ -124,7 +128,8 @@ def main() -> int:
         return True
 
     nur_alt = sorted(d for d in alt - neu if not (erwartet("datei nur in ALT", d) and zaehlen("datei nur in ALT")))
-    befunde: dict[str, list[str]] = {"nur in ALT": nur_alt, "nur in NEU": sorted(neu - alt),
+    nur_neu = sorted(d for d in neu - alt if not (erwartet("datei nur in NEU", d) and zaehlen("datei nur in NEU")))
+    befunde: dict[str, list[str]] = {"nur in ALT": nur_alt, "nur in NEU": nur_neu,
                                      "Titel": [], "Text": [], "Links": [], "Anker": []}
     gleich = 0
     for seite in sorted(alt & neu):
@@ -148,6 +153,7 @@ def main() -> int:
             befunde["Links"].append(f"{seite}: nur ALT {fehlt[:3]}, nur NEU {neu_da[:3]}"
                                     + (" (nur Reihenfolge)" if not fehlt and not neu_da else ""))
             ok = False
+        i_alt = [i for i in i_alt if not (erwartet("anker nur in ALT", i) and zaehlen("anker nur in ALT"))]
         if i_alt != i_neu:
             befunde["Anker"].append(f"{seite}: nur ALT {sorted(set(i_alt) - set(i_neu))[:3]}, "
                                     f"nur NEU {sorted(set(i_neu) - set(i_alt))[:3]}")
