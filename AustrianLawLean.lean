@@ -1555,6 +1555,12 @@ import AustrianLawLean.BVG.BundesratVorsitz
 import AustrianLawLean.BVG.Staatsvertraege
 import AustrianLawLean.BVG.Bundeshaushalt
 import AustrianLawLean.BVG.Kontrolle
+import AustrianLawLean.BVG.Bundespraesident
+import AustrianLawLean.BVG.Bundesregierung
+import AustrianLawLean.BVG.Mandatare
+import AustrianLawLean.BVG.Regierungsbildung
+import AustrianLawLean.BVG.Sicherheit
+import AustrianLawLean.BVG.Universitaeten
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
@@ -2154,3 +2160,10 @@ import AustrianLawLean.EStG.BefristeteSonderpraemienKatastrophenbedingte
 import AustrianLawLean.EStG.VerrechnungKinderabsetzbetraegenAbgeltungs
 import AustrianLawLean.EStG.Bewertung
 import AustrianLawLean.EStG.VeraeusserungsgewinneStilleReserven
+import AustrianLawLean.EStG.AbsetzungAbnutzung
+import AustrianLawLean.EStG.Einkunftsarten
+import AustrianLawLean.EStG.Gesetzeskopf
+import AustrianLawLean.EStG.GewinnRueckstellungen
+import AustrianLawLean.EStG.Gewinnfreibetrag
+import AustrianLawLean.EStG.Spendenabzug
+import AustrianLawLean.EStG.WerbungskostenAllgemein
