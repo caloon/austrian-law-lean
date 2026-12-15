@@ -77,6 +77,12 @@
  "kein_grundrecht": {
   "BVG/Bundesrat.lean": "Gesetzgebungsverfahren (Titel: Der Bundesrat im Gesetzgebungsverfahren, Art 42 und Art 44 Abs 2 B-VG)",
   "BVG/EUBeschluesse.lean": "Mitwirkung an der Europäischen Union (Titel: Beschlüsse der Union, Art 23i bis 23k B-VG)",
+  "BVG/Bundeshaushalt.lean": "Staatsorganisation (Titel: Bundeshaushalt, Art 51 bis 51d B-VG)",
+  "BVG/BundesratVorsitz.lean": "Staatsorganisation (Titel: Bundesrat und Bundesversammlung, Art 36 bis 42a B-VG)",
+  "BVG/Kontrolle.lean": "Staatsorganisation (Titel: Kontrolle der Vollziehung, Art 52 bis 55 B-VG)",
+  "BVG/Nationalrat.lean": "Staatsorganisation (Titel: Nationalrat, Art 24 bis 29 B-VG)",
+  "BVG/ParlamentOrganisation.lean": "Staatsorganisation (Titel: Parlamentsorgane, Art 30 bis 35 B-VG)",
+  "BVG/Staatsvertraege.lean": "Staatsorganisation (Titel: Staatsverträge, Art 49a bis 50d B-VG)",
   "BVG/EUMitwirkung.lean": "Mitwirkung an der Europäischen Union (Titel: Art 23b bis 23h B-VG)",
   "BVG/Gesetzeskopf.lean": "Kopf des Gesetzes (Titel: Kopf des Bundes-Verfassungsgesetzes, § 0 B-VG)",
   "BVG/Gesetzgebung.lean": "Gesetzgebungsverfahren (Titel: Der Weg der Bundesgesetzgebung, Art 31, 41 bis 49 B-VG)",
