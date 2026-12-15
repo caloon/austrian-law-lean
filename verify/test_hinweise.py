@@ -79,5 +79,15 @@ with tempfile.TemporaryDirectory() as d:
     f2, h2, _ = hinweise.pruefen([p], nur_fehler=True)
     pruefe(f2 == f and not h2, "--nur-fehler zeigt nur Fehler")
 
+# Angaben hinter einer RS-Nummer gegen den gespeicherten Rechtssatz (Rückmeldung StGB Paket 1: 18 falsche Zeilen)
+rechtsprechung._INDEX["RS0093532"] = {"rs": ["RS0093532"], "dokumenttyp": "Rechtssatz", "ecli": "ECLI:AT:OGH0002:1992:RS0093532",
+                                      "geschaeftszahl": ["15Os3/92", "11Os62/92 (11Os63/92)", "15Os143/05a"], "datum": "2005-11-10",
+                                      "text": {"Rechtssatz": "x"}}
+f_, h_ = hinweise.rechtssatz_angaben("* **RS0093532** (`ECLI:AT:OGH0002:1992:RS0093532`, 11 Os 63/92, 15 Os 143/05a; 2005-11-10)")
+pruefe(not f_ and not h_, f"richtige Angaben: {f_} {h_}")
+f_, h_ = hinweise.rechtssatz_angaben("* **RS0093532** (`ECLI:AT:OGH0002:1993:RS0093532`, 13 Os 1/92; 3. 4. 2019): »x«")
+pruefe(len(f_) == 2 and any("ECLI" in x for _, x in f_) and any("13 Os 1/92" in x for _, x in f_), f"falsche ECLI/GZ: {f_}")
+pruefe(len(h_) == 1 and "2019" in h_[0][1], f"Datum passt zu keiner GZ: {h_}")
+
 print("OK: hinweise" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

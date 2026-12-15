@@ -136,13 +136,21 @@ class TestRisTools(unittest.TestCase):
 
         self.assertIn("stand", cfg)
         self.assertIn("normen", cfg)
-        gesehen = set()
+        gesehen: dict[tuple, set[str]] = {}
         nor_re = re.compile(r"^(NOR|L[A-Z]{2})[0-9]{5,}$")
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import saetze  # noqa: E402
         for n in cfg["normen"]:
             self.assertRegex(n["dokumentnummer"], nor_re, f"Ungültige Dokumentnummer: {n}")
             schluessel = (n.get("land"), n["gesetzesnummer"], n["art"], n["nummer"])
-            self.assertNotIn(schluessel, gesehen, f"Doppelter Eintrag in stand.json: {schluessel}")
-            gesehen.add(schluessel)
+            if schluessel in gesehen:
+                # gleiche Bezeichnung zweimal nur bei Artikeln verschiedener Änderungsgesetze (ABGB „Art. 10“, „Art. 18 § 3“; AGENTS.md 3d):
+                # Bund, Artikel, andere Dokumentnummer, und wenn die Gesamtfassung offline vorliegt, hat sie die Bezeichnung mehrmals
+                gf_n = sum(1 for b, _ in saetze.gf_bloecke(n["gesetzesnummer"]) if b == saetze.norm_pid(n))
+                erlaubt = (not n.get("land") and n["art"].startswith("Art") and n["dokumentnummer"] not in gesehen[schluessel]
+                           and (gf_n > 1 or saetze._gf(n["gesetzesnummer"]) is None))
+                self.assertTrue(erlaubt, f"Doppelter Eintrag in stand.json: {schluessel}")
+            gesehen.setdefault(schluessel, set()).add(n["dokumentnummer"])
             for df in n.get("dateien", []):
                 voll = os.path.join(ROOT, df)
                 self.assertTrue(os.path.isfile(voll), f"Datei aus stand.json fehlt: {df}")
@@ -1011,6 +1019,72 @@ class TestHashGate(unittest.TestCase):
         self.assertEqual(fehler, [])
         with open(hash_gate.BESTAND, encoding="utf-8") as f:
             self.assertLessEqual(ohne, json.load(f)["normen_ohne_hash"])
+
+
+class TestGleichBezeichnet(unittest.TestCase):
+    """Zwei Artikel gleicher Bezeichnung (ABGB „Art. 10“ aus BGBl. Nr. 566/1983 und 136/1983, Paket 28): Hash über die
+    Dokumentnummer, nie den Text des anderen Artikels."""
+    DATUM = "2026-12-13"
+
+    @staticmethod
+    def _nor_doc(text: str) -> str:
+        frag = ('<div><div class="contentBlock"><h4 class="UeberschrPara AlignCenter">Überschrift</h4>'
+                + _abs("1", text) + "</div></div>")
+        return f'<html><body><h1 class="Titel AlignJustify">Text</h1>{frag}<h1 class="Titel">Zuletzt aktualisiert am</h1></body></html>'
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.pfad = os.path.join(self.tmp.name, "stand.json")
+        a = {**_norm("G", "Art", "10"), "dokumentnummer": "NOR10000001"}
+        b = {**_norm("G", "Art", "10"), "dokumentnummer": "NOR10000002"}
+        alt = {**_norm("G", "Art", "10"), "dokumentnummer": "NOR10000003"}
+        with open(self.pfad, "w", encoding="utf-8") as f:
+            json.dump({"normen": [a, b, alt], "judikatur": [], "abdeckung": [], "offen": []}, f, ensure_ascii=False)
+        self.gf = "<html><body>" + _teil("Art. 10", _abs("1", "Erstes Änderungsgesetz.")) + \
+            _teil("Art. 10", _abs("1", "Zweites Änderungsgesetz.")) + "</body></html>"
+        self.docs = {"NOR10000001": self._nor_doc("Erstes Änderungsgesetz."),
+                     "NOR10000002": self._nor_doc("Zweites Änderungsgesetz."),
+                     "NOR10000003": self._nor_doc("Eine ältere Fassung.")}
+        p1 = mock.patch.object(gf, "laden", lambda nr, *a, **kw: (gf.bereinigen(self.gf), False))
+        p2 = mock.patch.object(gf, "nor_dokument", lambda nor, *a, **kw: self.docs[nor])
+        for p in (p1, p2):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_zuordnung_liefert_alle_kandidaten(self):
+        bs = gf.zerlegen(self.gf)
+        self.assertEqual(len(gf.bestimmungen_zu_norm("Art", "10", bs)), 2)
+        self.assertIsNone(gf.bestimmung_zu_norm("Art", "10", bs))   # einzeln nicht eindeutig
+
+    def test_nor_dokument_hasht_wie_gesamtfassung(self):
+        bs = gf.zerlegen(self.gf)
+        self.assertEqual(gf.norm_hash(gf.nor_bestimmung(self.docs["NOR10000002"], "Art. 10")), gf.norm_hash(bs[1]))
+        self.assertNotEqual(gf.norm_hash(gf.nor_bestimmung(self.docs["NOR10000002"], "Art. 10")), gf.norm_hash(bs[0]))
+
+    def test_hash_je_dokumentnummer_und_pruefen(self):
+        ausgabe: list[str] = []
+        z = gf.hash_nachtragen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append)
+        self.assertEqual((z["neu"], z["nicht_gefunden"]), (2, 1))
+        self.assertTrue(any("NOR10000003" in a and "ältere Fassung" in a for a in ausgabe))
+        with open(self.pfad, encoding="utf-8") as f:
+            normen = json.load(f)["normen"]
+        bs = gf.zerlegen(self.gf)
+        self.assertEqual([n.get("hash") for n in normen], [gf.norm_hash(bs[0]), gf.norm_hash(bs[1]), None])
+        ausgabe = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 0)
+        # der zweite Artikel ändert sich im RIS: gemeldet, der erste nicht
+        self.gf = self.gf.replace("Zweites Änderungsgesetz.", "Zweites Änderungsgesetz, neu.")
+        ausgabe = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 1)
+        self.assertEqual([a for a in ausgabe if a.startswith("GEÄNDERT")][0].split(" (")[1][:11], "NOR10000002")
+
+    def test_fassung_bevorzugt_bekannte_dokumentnummer(self):
+        d = lambda nor: {"Data": {"Metadaten": {"Technisch": {"ID": nor}}}}  # noqa: E731
+        tr = [d("NOR10000001"), d("NOR10000002")]
+        self.assertIs(ris._bevorzugt(tr, {"NOR10000002"}), tr[1])
+        self.assertIs(ris._bevorzugt(tr, None), tr[0])
+        self.assertIs(ris._bevorzugt(tr, {"NOR99"}), tr[0])
 
 
 if __name__ == "__main__":
