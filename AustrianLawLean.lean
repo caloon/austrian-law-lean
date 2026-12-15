@@ -2201,3 +2201,7 @@ import AustrianLawLean.EStG.Arbeitgebererklaerung
 import AustrianLawLean.EStG.Anlage1Unterstuetzung
 import AustrianLawLean.EStG.Anlage2MutterTochter
 import AustrianLawLean.EStG.Uebergang2005
+import AustrianLawLean.EStG.PraemienZukunftsvorsorge
+import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
+import AustrianLawLean.EStG.Uebergangsvorschriften1989
+import AustrianLawLean.EStG.VerlustabzugStilleReserven
