@@ -53,13 +53,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 15. Dezember 2026 (RIS Justiz, `ris.py judikatur`, mit Text, erste zehn Treffer je Paragraph): §§ 26, 28 und 29 VwGG ohne
-Treffer. Das heißt nur, dass unter der Norm „VwGG §n“ im RIS (Justiz) nichts verzeichnet ist. VwGH und VfGH: nicht abgefragt. Es gibt
-deshalb in diesem Modul keinen Rechtsprechungssatz.
+Treffer. Das heißt nur, dass unter der Norm „VwGG §n“ im RIS (Justiz) nichts verzeichnet ist. VwGH: abgefragt, aber nicht ausgewertet (siehe „Spannungen“); VfGH: nicht
+abgefragt. Es gibt deshalb in diesem Modul keinen Rechtsprechungssatz.
 
 ## Spannungen
 
-Keine belegten Spannungen: Ohne Rechtsprechung zu diesen Paragraphen gibt es kein belegtes Auseinandergehen von Wortlaut und
-Entscheidung.
+Nicht geprüft, keine Aussage über Spannungen: Am 16. Dezember 2026 wurde zusätzlich der VwGH abgefragt (`ris.py judikatur "VwGG §26"`
+bzw. `"VwGG §28"`, `--gericht Vwgh`): 1359 Treffer zu § 26 und 4482 Treffer zu § 28. Gesichtet wurden nur die Kopfzeilen der ersten
+zehn Treffer, kein Rechtssatz wurde ausgewertet. Ob die Rechtsprechung des Verwaltungsgerichtshofes zu § 26 Abs 3, § 28 Abs 3 und den
+übrigen Rechenregeln vom Wortlaut abweicht, ist **offen** (Lücke, kein Befund „keine Spannungen“).
 
 ## Befunde
 
@@ -98,6 +100,12 @@ Entscheidung.
 * Die Tatsachen (Zustellung, Verkündung, Kenntnis, Antrag auf Verfahrenshilfe, Zustellung des Bestellungsbescheids) bringt der Aufrufer mit.
 * **Lesart zu § 26 Abs 3 Satz 1 und 2:** „innerhalb der Revisionsfrist“ ist die Frist, die sich ohne die Verfahrenshilfe aus Zustellung
   oder Abtretung ergibt; der Antrag ist rechtzeitig, wenn sein Tag nicht nach dem Ende dieser Frist liegt.
+
+## Mutationstest
+
+Werkzeug `tools/mutiere.py` (am 16. Dezember 2026): 33 Mutanten, 29 gültig, 29 getötet, 0 überlebt, 4 ungültig (Fehler in der Definition). Ein Satz
+ohne brechenden Mutanten: `abtretung_geht_vor`; er ist eine Unabhängigkeitsaussage über alle Kalender, Revisionswerber und Ereignisse
+und ändert sich durch keine Konstantenänderung, die Abtretungszweige selbst sind durch `beginn_abtretung_beispiele` gebunden.
 
 ## Nicht modelliert
 
@@ -406,7 +414,9 @@ theorem beginn_abtretung_beispiele :
   decide
 
 /-- Die Abtretung geht der eigenen Zustellung vor: Ohne Verfahrenshilfe beginnt die Frist mit der Zustellung der Entscheidung des
-Verfassungsgerichtshofes, was immer die Ereignisse des Verwaltungsgerichtes sind. -/
+Verfassungsgerichtshofes, was immer Kalender, Revisionswerber und Ereignisse des Verwaltungsgerichtes sind. Der Satz ist eine
+Unabhängigkeitsaussage (alle drei Größen sind allquantifiziert); er hat keinen brechenden Mutanten, weil jede Änderung des Zweiges
+`abgetreten` schon von den Beispielen in `beginn_abtretung_beispiele` getötet wird (siehe „Mutationstest“). -/
 theorem abtretung_geht_vor (k : Kalender) (r : Revisionswerber) (e : Ereignisse) (z : Tag) :
     beginn k r e (.abgetreten z false none) .keine = .am z := by
   rfl

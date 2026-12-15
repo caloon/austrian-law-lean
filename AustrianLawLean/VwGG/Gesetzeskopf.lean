@@ -31,11 +31,20 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
   BGBl. I Nr. 88/2024, die Fundstellenliste im selben Dokument führt danach noch BGBl. I Nr. 20/2025 und Nr. 50/2025. Der Vermerk
   und die Liste im Kopf widersprechen einander also; welche Fassung gilt, ist eine Frage der Pflege des Dokuments im RIS, nicht des Gesetzes
   (die Einzelparagraphen, etwa § 24a und § 79 Abs 29, führen die Novelle 50/2025).
+* **Das Kopfdokument NOR40263266 trägt selbst das Dokumentdatum 19. 7. 2024** (Kopfzeile: „BG § 0 19.07.2024“). Das erklärt, warum der
+  Vermerk bei 88/2024 stehen bleibt, während die Fundstellenliste desselben Dokuments und die Einzelparagraphen schon neuere Novellen
+  nennen: Der Vermerk stammt aus dem Stand vom 19. 7. 2024, die Liste ist später ergänzt worden. Die Ursache liegt in der Pflege des
+  Dokuments im RIS, nicht im Modell.
 * **Die Fundstellenliste reicht von 1985 bis 2025 (`kopf_beispiel`):** Stammfassung 10/1985, jüngste Novelle in der Liste 50/2025.
 * **Nicht-Leerheit:** `kopf_beispiel` rechnet Nummern und Jahre.
 
 **Annahme:** Die Nummern sind aus der im RIS angezeigten Fundstellenliste gelesen; das Kopfdokument ist nicht hashbar wie ein Paragraph
 (kein Abschnitt „Text“), der Hash in `stand.json` ist von Hand über die Kopfzeile gebildet.
+
+## Mutationstest
+
+Werkzeug `tools/mutiere.py` (am 16. Dezember 2026): 12 Mutanten, 12 gültig, 12 getötet, 0 überlebt. Das Modul enthält nur Konstanten und die
+Sätze `vermerk_hinter_liste` und `kopf_beispiel`.
 
 ## Nicht modelliert
 

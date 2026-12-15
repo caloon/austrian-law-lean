@@ -1,3 +1,4 @@
+import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.BVG.VerwaltungsgerichteRechtsschutz
@@ -98,8 +99,9 @@ verzeichnet ist.
 
 ## Spannungen
 
-Keine belegten Spannungen: Der einzige Rechtssatz (RS0130585) betrifft eine andere Frage als der Wortlaut des § 25a; ein
-Auseinandergehen ist nicht belegt.
+Nicht geprüft, keine Aussage über Spannungen: Abgefragt wurde nur das RIS Justiz; die Rechtsprechung des Verwaltungsgerichtshofes
+(Vwgh) zu den §§ 21 bis 25a wurde **nicht abgefragt**. Der einzige gefundene Rechtssatz (RS0130585, OGH) betrifft eine andere
+Frage als der Wortlaut des § 25a. Ob die Rechtsprechung des Verwaltungsgerichtshofes vom Wortlaut abweicht, ist offen.
 
 ## Befunde
 
@@ -138,15 +140,32 @@ Auseinandergehen ist nicht belegt.
 **Annahmen:**
 
 * **Lesart zu § 25a Abs 4a Satz 3:** Die Frist von drei Tagen rechnet vom Tag der Abgabe des Verzichts; ihr rechnerisches Ende
-  ist der dritte Tag danach (der Tag der Abgabe zählt nicht mit). Eine Verschiebung wegen Samstag, Sonntag oder Feiertag
-  (§ 33 VwGG, anderes Paket) ist hier nicht gerechnet.
+  ist der dritte Tag danach (der Tag der Abgabe zählt nicht mit, § 32 Abs 1 AVG). Fällt das Ende auf einen Samstag, Sonntag oder
+  Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG; für das Verfahren vor dem Verwaltungsgerichtshof gilt das AVG nach
+  § 62 Abs 1 VwGG). Das Modell rechnet das mit derselben Funktion wie `Revisionsfrist.fristende` (`fristEndeTage` mit einem
+  Kalender); der Kalender ist Eingabe (`widerruf_montag_nach_wochenende`). Der frühere Verweis auf „§ 33 VwGG“ war falsch: § 33 VwGG
+  regelt die Einstellung wegen Gegenstandslosigkeit, nicht die Fristberechnung.
 * **Lesart zu § 25a Abs 4a Satz 2:** Das Modell behandelt die schriftliche Bekanntgabe oder Erklärung zu Protokoll als Voraussetzung
   der Wirkung; der Wortlaut nennt für ihr Fehlen keine ausdrückliche Folge.
 * **Lesart zu § 25 Abs 2:** Ob das Verlangen der Behörde im öffentlichen Interesse anerkannt wird, ist eine Wertung (der Berichter
   oder der Senat entscheidet); Aktenbestandteile, die im Verwaltungsverfahren ausgenommen waren, bleiben es in jedem Fall.
 * **Lesart zu § 24 Abs 4 Satz 1:** Bei elektronischer Einbringung ist nur eine Ausfertigung beizubringen; die Ausdrucke stellt der
   Verwaltungsgerichtshof her.
-* Zu § 21 Abs 1 Z 3 ist der Eintritt (§ 22) als Tatsache der Eingabe geführt.
+* **Lesart zu § 21 Abs 1 Z 3:** Der Wortlaut verweist auf „§ 22 zweiter Satz“. Im Text des § 22 steht im zweiten Satz aber die
+  Ausnahme (beginnend mit „Dies gilt nicht“); der Eintritt des Bundesministers oder der Landesregierung steht im ersten Satz. Das Modell
+  liest die Verweisung als „Eintritt nach § 22“ (`Beteiligter.eingetreten`, berechnet von `eintritt`) und nimmt einen Redaktionsfehler
+  des Gesetzes an; der Eintritt ist Tatsache der Eingabe.
+* **Annahme zu § 24 Abs 3 Satz 1 und Abs 4 Satz 1:** `ausfertigungenSchriftsatz` nennt die Regelzahl; die Ausnahmen des Abs 3 Satz 2
+  (sehr umfangreiche Beilagen) und des Abs 4 Satz 3 (Auftrag des Berichters) stehen daneben als Wertungen in `beigabeKannUnterbleiben`
+  und `berichterKannAuftragen`.
+
+## Mutationstest
+
+Werkzeug `tools/mutiere.py` (am 16. Dezember 2026): 139 Mutanten, 129 gültig, 128 getötet, **1 überlebt**, 10 ungültig (Fehler in der Definition).
+* Überlebender: `widerrufsfristEnde` mit vertauschten Argumenten von `fristEndeTage` (Tag der Abgabe und drei): äquivalent, weil
+  `fristEndeTage` das Ereignis und die Zahl der Tage addiert und die Addition kommutativ ist.
+* `beigabeKannUnterbleiben` hat keinen gültigen Mutanten: Die Funktion ist die Identität auf der Eingabewertung (die Ausnahme ist nur
+  Eingabe, siehe „Annahmen“); `ausfertigungen_ausnahmen` rechnet alle drei Werte.
 
 ## Nicht modelliert
 
@@ -154,10 +173,8 @@ Auseinandergehen ist nicht belegt.
 * @nicht-modelliert p22/t1/satz2: Einleitung der beiden Ausnahmen (Z 1 und Z 2), die in `eintritt` als Parameter `ParteiOrgan` stehen.
 * @nicht-modelliert p23/abs2: Die Vertretung der Gebietskörperschaften und sonstigen Selbstverwaltungskörper durch ihre vertretungsbefugten oder bevollmächtigten Organe verweist auf das Organisationsrecht dieser Körperschaften, das nicht Teil dieses Pakets ist.
 * @nicht-modelliert p23/abs4: Klarstellung, dass die Parteien auch selbst erscheinen und Erklärungen abgeben können: Erlaubnis ohne Bedingung.
-* @nicht-modelliert p24/abs3/satz2: Ermessen („kann unterbleiben“) bei sehr umfangreichen Beilagen; „sehr umfangreich“ hat keinen Maßstab, das Modell würde die Wertung nur zurückgeben.
 * @nicht-modelliert p24/abs3/satz4: Gleichschriften bedürfen keiner Unterschrift: Formvorschrift ohne Eingabe, an der sie sich zeigt.
 * @nicht-modelliert p24/abs4/satz2: Pflicht des Gerichtshofes, die Ausdrucke elektronisch eingebrachter Schriftsätze herzustellen: Organisationspflicht des Gerichts ohne Frist.
-* @nicht-modelliert p24/abs4/satz3: Auftrag des Berichters bei „außergewöhnlichem Umfang oder in außergewöhnlicher Anzahl“ von Ausfertigungen mit „angemessener Frist“: Ermessen mit unbestimmten Maßstäben.
 * @nicht-modelliert p25/abs1/satz2: Akteneinsicht „in jeder technisch möglichen Form“ bei elektronischer Aktenführung auf Verlangen: Ausgestaltung ohne messbare Voraussetzung.
 * @nicht-modelliert p25/abs2/satz2: Verfahrensschritt des Berichters (Behörde hören, Senatsbeschluss einholen); sein Ergebnis ist die Wertung `ausnahmeAnerkannt` in `akteneinsicht`.
 * @nicht-modelliert p25/abs2/satz4: Pflicht der Behörde, die Aktenbestandteile bei der Vorlage zu bezeichnen: Verfahrenspflicht ohne Frist.
@@ -169,6 +186,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VwGG.AllgemeineBestimmungen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.AVG.Fristen (Tag Kalender fristEndeTage kalender2026 tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.VwGG.Eingabengebuehr (Antrag)
 open AustrianLawLean.BVG.VerwaltungsgerichteRechtsschutz (Rechtsfrage revisionZulaessig)
@@ -435,6 +453,20 @@ Einbringung genügt eine einfache Einbringung.
 def ausfertigungenSchriftsatz (zuVerstaendigen : Nat) (elektronisch : Bool) : Nat :=
   if elektronisch then 1 else zuVerstaendigen + 1
 
+/-- **§ 24 Abs 3 Satz 2:** Sind die Beilagen „sehr umfangreich“, kann die Beigabe von Ausfertigungen unterbleiben. Ob die Beilagen sehr
+umfangreich sind, hat im Gesetz keinen Maßstab und ist Eingabe (Wertung); ein feststehendes „nein“ schließt die Ausnahme aus, sonst
+bleibt es bei `offen`. Die Regelzahl steht in `ausfertigungenSchriftsatz` und `ausfertigungenBeilage`.
+@key p24/abs3/satz2 -/
+def beigabeKannUnterbleiben (sehrUmfangreich : Wertung) : Wertung := sehrUmfangreich
+
+/-- **§ 24 Abs 4 Satz 3:** Werden bei elektronischer Einbringung Ausfertigungen in außergewöhnlichem Umfang oder in außergewöhnlicher
+Anzahl benötigt, kann der Berichter der Partei unter Setzung einer angemessenen Frist die Beibringung auftragen. Nur bei
+elektronischer Einbringung (sonst `nein`); ob der Umfang oder die Anzahl außergewöhnlich ist, ist Eingabe (Wertung). Die angemessene
+Frist ist nicht gerechnet.
+@key p24/abs4/satz3 -/
+def berichterKannAuftragen (elektronisch : Bool) (aussergewoehnlich : Wertung) : Wertung :=
+  if elektronisch then aussergewoehnlich else .nein
+
 /-- **§ 24 Abs 3 Satz 3:** Beilagen nach § 28 Abs 4 und 5 sind nur in einfacher Ausfertigung beizubringen; andere Beilagen wie der
 Schriftsatz.
 @key p24/abs3/satz3 -/
@@ -579,17 +611,21 @@ structure Verzicht where
   widerrufenAm : Option Datum
   deriving DecidableEq, Repr
 
-/-- Das rechnerische Ende der Widerrufsfrist: drei Tage nach der Abgabe (Lesart siehe „Annahmen“). -/
-def widerrufsfristEnde (v : Verzicht) : Datum := v.abgegebenAm.plusTage 3
+/-- Das Ende der Widerrufsfrist: drei Tage nach der Abgabe (§ 32 Abs 1 AVG), fällt es auf einen Samstag, Sonntag oder Feiertag,
+der nächste Werktag (§ 33 Abs 2 AVG); dieselbe Berechnung wie `Revisionsfrist.fristende` (Lesart siehe „Annahmen“). -/
+def widerrufsfristEnde (k : Kalender) (v : Verzicht) : Tag :=
+  fristEndeTage k (AustrianLawLean.Grundlagen.Datum.toTag v.abgegebenAm) 3
 
 /-- **§ 25a Abs 4a Satz 3:** Wurde der Verzicht nicht von einem berufsmäßigen Parteienvertreter oder in dessen Beisein abgegeben,
 kann er binnen drei Tagen schriftlich oder zur Niederschrift widerrufen werden: Der Widerruf ist wirksam, wenn kein
 Parteienvertreter beteiligt war, er nicht vor der Abgabe und spätestens am Ende der Frist erfolgt.
 @key p25a/abs4a/satz3 -/
-def widerrufWirksam (v : Verzicht) : Bool :=
+def widerrufWirksam (k : Kalender) (v : Verzicht) : Bool :=
   match v.widerrufenAm with
   | none => false
-  | some w => !v.mitParteienvertreter && Datum.le v.abgegebenAm w && Datum.le w (widerrufsfristEnde v)
+  | some w =>
+    !v.mitParteienvertreter && Datum.le v.abgegebenAm w &&
+      decide (AustrianLawLean.Grundlagen.Datum.toTag w ≤ widerrufsfristEnde k v)
 
 /-- **§ 25a Abs 4a Satz 1, 2, 4:** Die Revision ist nicht mehr zulässig, wenn nach Verkündung oder Zustellung ausdrücklich auf sie
 verzichtet wurde; der Verzicht ist dem Verwaltungsgericht bekanntzugeben (Lesart), und er ist nur zulässig, wenn die Partei zuvor
@@ -597,8 +633,8 @@ belehrt wurde; ein wirksam widerrufener Verzicht wirkt nicht (Satz 3).
 @key p25a/abs4a/satz1
 @key p25a/abs4a/satz2
 @key p25a/abs4a/satz4 -/
-def verzichtWirksam (v : Verzicht) : Bool :=
-  v.ausdruecklich && v.nachVerkuendungOderZustellung && v.bekanntgegeben && v.belehrt && !widerrufWirksam v
+def verzichtWirksam (k : Kalender) (v : Verzicht) : Bool :=
+  v.ausdruecklich && v.nachVerkuendungOderZustellung && v.bekanntgegeben && v.belehrt && !widerrufWirksam k v
 
 /-- **§ 25a Abs 4a Satz 5:** Wurde das Erkenntnis mündlich verkündet, ist die Revision nur nach einem Antrag auf Ausfertigung
 (§ 29 Abs 4 VwGVG) durch mindestens einen der Berechtigten zulässig. Ergebnis: ob diese Voraussetzung erfüllt ist (bei nicht
@@ -701,6 +737,27 @@ theorem ausfertigungen_beispiele :
     ausfertigungenBeilage 2 false false = 3 ∧ ausfertigungenBeilage 2 false true = 1 ∧ ausfertigungenBeilage 2 true false = 1 := by
   decide
 
+/-- Die Ausnahmen des § 24 Abs 3 Satz 2 und Abs 4 Satz 3: sie folgen der Eingabe, bei elektronischer Einbringung gibt es keinen Auftrag
+des Berichters ohne außergewöhnlichen Umfang, und ohne elektronische Einbringung nie. -/
+theorem ausfertigungen_ausnahmen :
+    beigabeKannUnterbleiben .ja = .ja ∧ beigabeKannUnterbleiben .nein = .nein ∧ beigabeKannUnterbleiben .offen = .offen ∧
+    berichterKannAuftragen true .ja = .ja ∧ berichterKannAuftragen true .nein = .nein ∧ berichterKannAuftragen true .offen = .offen ∧
+    berichterKannAuftragen false .ja = .nein := by
+  decide
+
+/-- Ein Verzicht, abgegeben am Donnerstag, 7. 5. 2026, widerrufen am angegebenen Tag (für `widerruf_montag_nach_wochenende`). -/
+def beispielDonnerstag (widerruf : Datum) : Verzicht :=
+  { ausdruecklich := true, nachVerkuendungOderZustellung := true, bekanntgegeben := true, belehrt := true,
+    mitParteienvertreter := false, abgegebenAm := ⟨2026, 5, 7⟩, widerrufenAm := some widerruf }
+
+/-- Widerruf am Montag nach einem Wochenende: Verzicht am Donnerstag, 7. 5. 2026; das rechnerische Ende ist Sonntag, 10. 5.; der Widerruf
+am Montag, 11. 5. ist rechtzeitig (der Verzicht wirkt dann nicht), am Dienstag, 12. 5. nicht mehr. -/
+theorem widerruf_montag_nach_wochenende :
+    widerrufsfristEnde kalender2026 (beispielDonnerstag ⟨2026, 5, 11⟩) = tagNr 2026 5 11 ∧
+    verzichtWirksam kalender2026 (beispielDonnerstag ⟨2026, 5, 11⟩) = false ∧
+    verzichtWirksam kalender2026 (beispielDonnerstag ⟨2026, 5, 12⟩) = true := by
+  decide +kernel
+
 /-- Akteneinsicht: Entwurf und Niederschrift nie; sonst nur, wenn weder im Verwaltungsverfahren ausgenommen noch das Verlangen der
 Behörde anerkannt wird; bei offener Anerkennung offen; ein feststehender Ausschluss im Verwaltungsverfahren schlägt die offene
 Wertung. -/
@@ -755,16 +812,16 @@ def beispielVerzicht : Verzicht :=
 /-- Verzicht: Mit allen Voraussetzungen wirksam; fehlt eine, nicht; wirksamer Widerruf am dritten Tag, nicht am vierten, nicht vor
 der Abgabe und nicht bei Mitwirkung eines Parteienvertreters. -/
 theorem verzicht_widerruf_grenzen :
-    verzichtWirksam beispielVerzicht = true ∧
-    verzichtWirksam { beispielVerzicht with ausdruecklich := false } = false ∧
-    verzichtWirksam { beispielVerzicht with nachVerkuendungOderZustellung := false } = false ∧
-    verzichtWirksam { beispielVerzicht with bekanntgegeben := false } = false ∧
-    verzichtWirksam { beispielVerzicht with belehrt := false } = false ∧
-    verzichtWirksam { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 7⟩ } = false ∧
-    verzichtWirksam { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 8⟩ } = true ∧
-    verzichtWirksam { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 3⟩ } = true ∧
-    verzichtWirksam { beispielVerzicht with mitParteienvertreter := true, widerrufenAm := some ⟨2026, 5, 5⟩ } = true ∧
-    verzichtWirksam { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 4⟩ } = false := by
+    verzichtWirksam kalender2026 beispielVerzicht = true ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with ausdruecklich := false } = false ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with nachVerkuendungOderZustellung := false } = false ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with bekanntgegeben := false } = false ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with belehrt := false } = false ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 7⟩ } = false ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 8⟩ } = true ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 3⟩ } = true ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with mitParteienvertreter := true, widerrufenAm := some ⟨2026, 5, 5⟩ } = true ∧
+    verzichtWirksam kalender2026 { beispielVerzicht with widerrufenAm := some ⟨2026, 5, 4⟩ } = false := by
   decide +kernel
 
 /-- Ausfertigungsantrag: nach mündlicher Verkündung nötig, sonst entfällt das Erfordernis. -/
@@ -774,7 +831,7 @@ theorem ausfertigungsantrag_beispiele :
   decide
 
 /-- Jeder verzichtete Fall ist nicht widerrufbar, wenn der Parteienvertreter beteiligt war. -/
-theorem widerruf_nie_mit_parteienvertreter (v : Verzicht) (h : v.mitParteienvertreter = true) : widerrufWirksam v = false := by
+theorem widerruf_nie_mit_parteienvertreter (k : Kalender) (v : Verzicht) (h : v.mitParteienvertreter = true) : widerrufWirksam k v = false := by
   unfold widerrufWirksam
   cases hw : v.widerrufenAm <;> simp [h]
 

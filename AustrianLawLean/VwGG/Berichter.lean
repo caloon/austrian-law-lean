@@ -72,8 +72,8 @@ abgefragt. Es gibt deshalb in diesem Modul keinen Rechtsprechungssatz.
 
 ## Spannungen
 
-Keine belegten Spannungen: Ohne Rechtsprechung zu diesen Paragraphen gibt es kein belegtes Auseinandergehen von Wortlaut und
-Entscheidung.
+Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat zu diesen Paragraphen keinen Treffer; die Rechtsprechung des
+Verwaltungsgerichtshofes wurde **nicht abgefragt**. Ob sie vom Wortlaut abweicht, ist offen.
 
 ## Befunde
 
@@ -112,6 +112,10 @@ Entscheidung.
   Stimmenthaltung).
 * **Lesart zu § 18 Abs 3:** „sechs Monate nach der Übertragung“: Lesart A rechnet mit dem gleichnamigen Tag (`Datum.plusMonate`, mit
   Klemmregel), Lesart B erst ab dem Tag danach (nach Ablauf der sechs Monate).
+
+## Mutationstest
+
+Werkzeug `tools/mutiere.py` (am 15. Dezember 2026): 95 Mutanten, 93 gültig, 93 getötet, 0 überlebt.
 
 ## Nicht modelliert
 

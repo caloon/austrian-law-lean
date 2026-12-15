@@ -65,8 +65,8 @@ abgefragt. Es gibt deshalb in diesem Modul keinen Rechtsprechungssatz.
 
 ## Spannungen
 
-Keine belegten Spannungen: Ohne Rechtsprechung zu diesen Paragraphen gibt es kein belegtes Auseinandergehen von Wortlaut und
-Entscheidung.
+Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat zu diesen Paragraphen keinen Treffer; die Rechtsprechung des
+Verwaltungsgerichtshofes wurde **nicht abgefragt**. Ob sie vom Wortlaut abweicht, ist offen.
 
 ## Befunde
 
@@ -100,6 +100,13 @@ Entscheidung.
   erledigen sind“, „durch den Dreiersenat abgeschlossen“) vorliegen, bringt der Aufrufer als Tatsache mit.
 * Beschließt der Dreiersenat oder der Strafsenat die Fortsetzung im Fünfersenat (§ 12 Abs 2), ist dieser zuständig; der Beschluss
   ist eine Tatsache der Eingabe.
+
+## Mutationstest
+
+Werkzeug `tools/mutiere.py` (am 15. Dezember 2026): 71 Mutanten, 68 gültig, 65 getötet, **3 überlebt**; alle drei sind äquivalent:
+* `geschaeftsverteilungFristgerecht` mit Monat 13 und mit Tag 32: Es sind ungültige Kalenderdaten, zwischen dem 31. 12. und dem 13. Monat
+  bzw. Tag 32 liegt kein gültiger Beschlusstag, der Vergleich bleibt für alle gültigen Daten gleich.
+* `geschaeftsverteilungAenderbar` mit vertauschten Argumenten von `Wertung.oder`: `Wertung.oder` ist kommutativ, das Ergebnis bleibt gleich.
 
 ## Nicht modelliert
 

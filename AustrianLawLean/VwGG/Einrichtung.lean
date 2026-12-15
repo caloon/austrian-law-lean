@@ -60,8 +60,8 @@ abgefragt. Es gibt deshalb in diesem Modul keinen Rechtsprechungssatz.
 
 ## Spannungen
 
-Keine belegten Spannungen: Ohne Rechtsprechung zu diesen Paragraphen gibt es kein belegtes Auseinandergehen von Wortlaut und
-Entscheidung.
+Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat zu diesen Paragraphen keinen Treffer; die Rechtsprechung des
+Verwaltungsgerichtshofes wurde **nicht abgefragt**. Ob sie vom Wortlaut abweicht, ist offen.
 
 ## Befunde
 
@@ -89,14 +89,23 @@ Entscheidung.
 
 * Für die Aufbauregel des Abs 1 zählt das Modell Planstellen, nicht besetzte Stellen, weil Stellen unbesetzt sein können (§ 8
   Satz 3). Die „erforderliche Zahl“ der sonstigen Mitglieder ist eine Wertung, die der Aufrufer liefert.
-* **Lesart zu § 1 Abs 2 Satz 2:** „möglichst sechs Monate vor“ heißt: Der Tag der Ausschreibung liegt, um sechs Monate verschoben,
-  nicht nach dem Tag des Freiwerdens (`Datum.plusMonate`, mit der Klemmregel für kurze Monate); spätestens drei Monate nach dem Freiwerden
-  heißt: nicht nach dem um drei Monate verschobenen Tag des Freiwerdens (der gleichnamige Tag ist der letzte Tag).
+* **Lesart zu § 1 Abs 2 Satz 2:** „möglichst sechs Monate vor“ heißt: Der Tag der Ausschreibung liegt nicht nach dem Tag, der sechs Monate
+  **vor** dem Freiwerden liegt (`monateVor`, rückwärts gerechnet; fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats). Beim
+  Freiwerden am 28. 2. 2027 ist das der 28. 8. 2026; eine Ausschreibung am 29. bis 31. 8. 2026 verfehlt das Ziel (`ausschreibungszeit_monatsende`).
+  Vorwärts gerechnet (Ausschreibung plus sechs Monate) käme sonst durch die Klemmregel der 28. 2. heraus und das Ziel würde zu Unrecht als
+  erreicht gelten. Spätestens drei Monate nach dem Freiwerden heißt: nicht nach dem um drei Monate verschobenen Tag des Freiwerdens
+  (`Datum.plusMonate`, mit Klemmregel; der gleichnamige Tag ist der letzte Tag).
 * **Lesart zu § 7 Abs 2 Satz 4:** Die Bezugsgröße der zwei Drittel ist die Zahl aller Mitglieder des Disziplinargerichtes
   (der Vollversammlung), nicht der bei der Abstimmung Anwesenden.
 * Zur Reihung nach § 4: Ein Rat hat nur seinen Ernennungszeitpunkt als Rat; bei Senatspräsidenten tritt als zweiter Schlüssel der
   Zeitpunkt der Ernennung zum Rat hinzu („Reihung als Rat“). Sind alle Schlüssel gleich, bestimmt der Text nichts weiter: Ergebnis
   `gleich`.
+
+## Mutationstest
+
+Werkzeug `tools/mutiere.py` (am 16. Dezember 2026): 91 Mutanten, 88 gültig, 88 getötet, 0 überlebt, 3 ungültig (Fehler in der Definition). Zwei
+Überlebende in `monateVor` (Jahreswechsel mit Teiler 13 und 11) deckte ein erster Lauf auf; sie sind durch die Beispiele zum Jänner, Juni
+und Juli in `ausschreibungszeit_monatsende` getötet.
 
 ## Nicht modelliert
 
@@ -185,11 +194,18 @@ inductive Ausschreibungszeit where
   | verspaetet
   deriving DecidableEq, Repr
 
+/-- Das Datum `n` Monate **vor** `d` (höchstens 12 Monate), mit Klemmregel: fehlt der Tag im Zielmonat, der letzte Tag dieses Monats. -/
+def monateVor (d : Datum) (n : Nat) : Datum :=
+  let gm := d.monat - 1 + 12 - n
+  let j := d.jahr + gm / 12 - 1
+  let m := gm % 12 + 1
+  ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
+
 /-- **§ 1 Abs 2 Satz 2:** Die Ausschreibung hat möglichst sechs Monate vor, spätestens jedoch drei Monate nach Freiwerden der
-Planstelle zu erfolgen. Lesart: siehe „Annahmen“ (Verschiebung mit `Datum.plusMonate`, der gleichnamige Tag zählt noch).
+Planstelle zu erfolgen. Lesart: siehe „Annahmen“ (sechs Monate rückwärts mit `monateVor`, drei Monate vorwärts mit `Datum.plusMonate`).
 @key p1/abs2/satz2 -/
 def ausschreibungszeit (freiwerden ausschreibung : Datum) : Ausschreibungszeit :=
-  if Datum.le (ausschreibung.plusMonate 6) freiwerden then .sollfristEingehalten
+  if Datum.le ausschreibung (monateVor freiwerden 6) then .sollfristEingehalten
   else if Datum.le ausschreibung (freiwerden.plusMonate 3) then .nurSpaetestensEingehalten
   else .verspaetet
 
@@ -320,6 +336,24 @@ Richter (§ 7 Abs 2 Satz 1).
 def dienstentlassungStimmenErfuellt (mitglieder dafuer : Nat) : Bool := decide (2 * mitglieder ≤ 3 * dafuer)
 
 /-! ## Beispiele und Sätze -/
+
+/-- Monatsende: Beim Freiwerden am 28. 2. 2027 ist der 28. 8. 2026 der letzte Tag des Ziels, der 29. bis 31. 8. 2026 verfehlt es; beim
+Freiwerden am 31. 8. 2026 ist der 28. 2. 2026 (Klemmregel rückwärts) der letzte Tag; dazu der Jahreswechsel (Freiwerden im Jänner, Juni, Juli). -/
+theorem ausschreibungszeit_monatsende :
+    ausschreibungszeit ⟨2027, 2, 28⟩ ⟨2026, 8, 28⟩ = .sollfristEingehalten ∧
+    ausschreibungszeit ⟨2027, 2, 28⟩ ⟨2026, 8, 29⟩ = .nurSpaetestensEingehalten ∧
+    ausschreibungszeit ⟨2027, 2, 28⟩ ⟨2026, 8, 31⟩ = .nurSpaetestensEingehalten ∧
+    ausschreibungszeit ⟨2026, 8, 31⟩ ⟨2026, 2, 28⟩ = .sollfristEingehalten ∧
+    ausschreibungszeit ⟨2026, 8, 31⟩ ⟨2026, 3, 1⟩ = .nurSpaetestensEingehalten ∧
+    ausschreibungszeit ⟨2026, 3, 15⟩ ⟨2025, 9, 15⟩ = .sollfristEingehalten ∧
+    ausschreibungszeit ⟨2026, 3, 15⟩ ⟨2025, 9, 16⟩ = .nurSpaetestensEingehalten ∧
+    ausschreibungszeit ⟨2026, 7, 15⟩ ⟨2026, 1, 15⟩ = .sollfristEingehalten ∧
+    ausschreibungszeit ⟨2026, 7, 15⟩ ⟨2026, 1, 16⟩ = .nurSpaetestensEingehalten ∧
+    ausschreibungszeit ⟨2026, 6, 15⟩ ⟨2025, 12, 15⟩ = .sollfristEingehalten ∧
+    ausschreibungszeit ⟨2026, 6, 15⟩ ⟨2025, 12, 16⟩ = .nurSpaetestensEingehalten ∧
+    ausschreibungszeit ⟨2026, 1, 15⟩ ⟨2025, 7, 15⟩ = .sollfristEingehalten ∧
+    ausschreibungszeit ⟨2026, 1, 15⟩ ⟨2025, 7, 16⟩ = .nurSpaetestensEingehalten := by
+  decide +kernel
 
 /-- Nicht-Leerheit und Grenzfälle der Ausschreibungszeit (Freiwerden am 15. 12. 2026): am Tag genau sechs Monate vorher ist das
 Ziel erreicht, einen Tag später nicht mehr; am Tag genau drei Monate nachher ist die Grenze noch eingehalten, einen Tag später
