@@ -7,6 +7,8 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
     python3 tools/saetze.py ABGB 466b                # Kurzname (oder Gesetzesnummer) und Paragraph
     python3 tools/saetze.py ABGB 466a-466c --json    # Bereich, maschinenlesbar
     python3 tools/saetze.py NOR40070099 --holen      # fehlendes Dokument einmal vom RIS holen (1 s Pause)
+    python3 tools/saetze.py ABGB art10p1             # Art. 10 § 1; Kennung wie im Schlüssel
+    python3 tools/saetze.py ABGB art10@NOR12160107   # gleich bezeichneter Artikel: mit Dokumentnummer (AGENTS.md 3d)
 
 Stellenschlüssel: `§ 466b Abs 1 Satz 2`, `§ 138 Z 3`, `§ 154 Abs 1 Z 1 lit a`, `§ 178 Abs 1 Einleitung`,
 `§ 178 Abs 1 Schlussteil Satz 2`. Text auf Absatzebene trägt immer eine Satznummer (`§ 466 Satz 1`, auch wenn der
@@ -87,16 +89,66 @@ def stand() -> dict:
     return _STAND
 
 
-def norm_zu_nor(nor: str) -> dict | None:
-    return next((n for n in stand()["normen"] if n.get("dokumentnummer") == nor), None)
+def norm_zu_nor(nor: str, historisch: bool = True) -> dict | None:
+    """Eintrag in stand.json zur Dokumentnummer; mit `historisch` auch der Eintrag, der sie als ältere Fassung führt."""
+    n = next((n for n in stand()["normen"] if n.get("dokumentnummer") == nor), None)
+    if n is None and historisch:
+        n = next((n for n in stand()["normen"] if nor in n.get("historisch", [])), None)
+    return n
 
 
 def nor_zu_norm(kurz_oder_nr: str, nummer: str, art: str = "§") -> dict | None:
-    for n in stand()["normen"]:
-        if (n.get("kurz") == kurz_oder_nr or n.get("gesetzesnummer") == kurz_oder_nr) and \
-                n.get("art") == art and str(n.get("nummer")) == nummer and not n.get("land"):
-            return n
-    return None
+    """Der Eintrag in stand.json zu Gesetz und Bezeichnung; None, wenn es keinen oder mehrere gibt."""
+    ziel = pid_fuer(art, nummer)
+    treffer = [n for n in stand()["normen"]
+               if (n.get("kurz") == kurz_oder_nr or n.get("gesetzesnummer") == kurz_oder_nr) and not n.get("land")
+               and pid_fuer(n.get("art", ""), str(n.get("nummer"))) == ziel]
+    return treffer[0] if len(treffer) == 1 else None
+
+
+# --- Kennung eines Dokuments im Stellenschlüssel (pid) ----------------------------------------------------------------
+#
+# `p466b` (§ 466b), `art7` (Art. 7), `art10p1` (Art. 10 § 1), `anl1` (Anlage 1). Gibt es dieselbe Bezeichnung in einem
+# Gesetz mehrmals (Übergangsbestimmungen verschiedener Änderungsgesetze, im RIS alle als „Art. 10“ beim ABGB), trägt die
+# Kennung die Dokumentnummer: `art10@NOR12160107`. Ohne sie ist der Schlüssel mehrdeutig und ein Fehler. Zum Vergleich
+# offenesrecht.at: dort `art101` für „Art. 10 § 1“ und `art10_0107` (letzte vier Ziffern der Dokumentnummer) für die
+# zweite und jede weitere gleich bezeichnete Bestimmung (AGENTS.md 3d).
+
+PID = r"(?:p\d+[a-z]*\d{0,2}|art\d+[a-oq-z]*(?:p\d+[a-z]*)?|anl\d+[a-z]*)(?:@NOR\d{8})?"
+
+
+def bez_pid(bezeichnung: str) -> str:
+    """„§ 466b“ → p466b, „Art. 10“/„Art 10“ → art10, „Art. 10 &#167; 1“ → art10p1, „Anlage 1“ → anl1."""
+    s = html.unescape(bezeichnung).replace("\xa0", " ").strip().lower()
+    s = re.sub(r"\bartikel\b|\bart\b\.?", "art", s)
+    s = re.sub(r"\banlage\b|\banl\b\.?", "anl", s)
+    s = re.sub(r"[\s.]", "", s).replace("§§", "§")
+    return s.replace("§", "p")
+
+
+def pid_fuer(art: str, nummer: str) -> str:
+    """Kennung zu `art` und `nummer` aus stand.json („§“/„Art“/„Art.“/„Art. 4 §“/„Anl.“)."""
+    return bez_pid(f"{art} {nummer}")
+
+
+def pid_teile(pid: str) -> tuple[str, str | None]:
+    """(Kennung ohne Dokumentnummer, Dokumentnummer oder None)."""
+    basis, _, nor = pid.partition("@")
+    return basis, nor or None
+
+
+def pid_bezeichnung(pid: str) -> str:
+    """Lesbare Bezeichnung: p466b → „§ 466b“, art10p1 → „Art 10 § 1“, art10@NOR… → „Art 10“."""
+    basis = pid_teile(pid)[0]
+    if m := re.fullmatch(r"art(\d+[a-oq-z]*)(?:p(.+))?", basis):
+        return f"Art {m.group(1)}" + (f" § {m.group(2)}" if m.group(2) else "")
+    if basis.startswith("anl"):
+        return f"Anl {basis[3:]}"
+    return f"§ {basis[1:]}"
+
+
+def norm_pid(n: dict) -> str:
+    return pid_fuer(n.get("art", ""), str(n.get("nummer", "")))
 
 
 def gesetzesnummer_zu(kurz_oder_nr: str) -> str | None:
@@ -188,9 +240,14 @@ class _Zerleger(HTMLParser):
         elif tag == "p" and "SatznachNovao" in cls:
             self._neu(self._pfad(0))
         elif tag in ("p", "div") and re.search(r"\bAbs(_small_indent)?\b", cls):
-            if self.aktuell is None or self.aktuell.pfad != self._pfad(0) or self.ebenen:
-                self.ebenen = {}
-                self._neu(self._pfad(0))
+            # jeder Absatz-Block beginnt eine eigene Einheit (gleiche Pfade führt einheiten_aus_html wieder zusammen);
+            # so bleibt „1. …“ und „(2) …“ am Anfang eines Blocks erkennbar (Artikel alter Änderungsgesetze)
+            self.ebenen = {}
+            self._neu(self._pfad(0))
+        if tag in ("p", "div", "li", "td") and self.aktuell is not None and self.aktuell.text \
+                and not self.aktuell.text[-1].isspace():
+            # Blockgrenze ist Wortgrenze („oder</span></div>…<p>einer“, „beträgt</div><p>fünfzehn Jahre,</p><div>wenn“)
+            self.aktuell.text += " "
         if tag in ("br", "img", "hr"):
             return
         self.stapel.append((tag, rolle))
@@ -239,6 +296,67 @@ def _rein(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(s).replace("\xa0", " ")).strip()
 
 
+def _ziffer_nr(s: str) -> tuple[int, str]:
+    m = re.fullmatch(r"(\d+)([a-z]*)", s)
+    return (int(m.group(1)), m.group(2)) if m else (-1, s)
+
+
+def _ziffern_artikel(einheiten: list[Einheit]) -> list[Einheit]:
+    """Artikel alter Änderungsgesetze („Artikel X. Schluß- und Übergangsbestimmungen“): oben Ziffern („1. …“, als
+    Aufzählung oder als Textanfang eines Absatz-Blocks), und eine Ziffer kann selbst Absätze haben („3. (1) …“, dann
+    „(2) …“ mit Absatzzahl). Das RIS zeichnet das uneinheitlich aus (Ziffern als Text, spätere Ziffern unter dem letzten
+    Absatz eingerückt). Hier wird daraus Z <n> und Z <n> Abs <k>. Nur, wenn der Text mit Ziffer 1 beginnt; eine Ziffer
+    zählt nur, wenn ihre Nummer größer ist als die vorige, ein Absatz nur, wenn die Ziffer mit „(1)“ begann."""
+    if not einheiten:
+        return einheiten
+    erste = einheiten[0]
+    if not (erste.pfad == [("Z", "1")]
+            or (all(k == "Abs" for k, _ in erste.pfad) and re.match(r"1\.\s", erste.text))):
+        return einheiten
+    aus: list[Einheit] = []
+    z: str | None = None
+    abs_in_z: str | None = None
+
+    def weiter(nr: str) -> bool:
+        return z is None and _ziffer_nr(nr)[0] == 1 or (z is not None and _ziffer_nr(nr) > _ziffer_nr(z))
+
+    def ziffer(nr: str, text: str, rest_pfad: list[tuple[str, str]]) -> None:
+        nonlocal z, abs_in_z
+        z, abs_in_z = nr, None
+        m2 = re.match(r"\((\d+[a-z]*)\)\s+(.*)", text, re.S)
+        if m2 and not rest_pfad:
+            abs_in_z = m2.group(1)
+            aus.append(Einheit([("Z", nr), ("Abs", abs_in_z)], m2.group(2)))
+        else:
+            aus.append(Einheit([("Z", nr)] + rest_pfad, text))
+
+    for e in einheiten:
+        p = e.pfad
+        if all(k == "Abs" for k, _ in p):
+            m = re.match(r"(\d+[a-z]*)\.\s+(.*)", e.text, re.S)
+            if m and weiter(m.group(1)):
+                ziffer(m.group(1), m.group(2), [])
+                continue
+            if z is not None and abs_in_z is not None and len(p) == 1:
+                abs_in_z = p[0][1]
+                aus.append(Einheit([("Z", z), ("Abs", abs_in_z)], e.text))
+                continue
+        elif p[0][0] == "Z" and weiter(p[0][1]):
+            ziffer(p[0][1], e.text, p[1:])
+            continue
+        elif p[0][0] == "Abs" and len(p) > 1 and p[1][0] == "Z" and z is not None and weiter(p[1][1]):
+            ziffer(p[1][1], e.text, p[2:])   # spätere Ziffer, im RIS unter den letzten Absatz eingerückt
+            continue
+        elif p[0][0] in ("lit", "sublit") and z is not None:
+            aus.append(Einheit([("Z", z)] + ([("Abs", abs_in_z)] if abs_in_z else []) + p, e.text))
+            continue
+        if z is not None and p and p[0][0] == "Z" and p[0][1] == z:
+            aus.append(Einheit(([("Z", z), ("Abs", abs_in_z)] if abs_in_z else [("Z", z)]) + p[1:], e.text))
+            continue
+        aus.append(e)
+    return aus
+
+
 def einheiten_aus_html(fragment: str) -> list[Einheit]:
     """Zerlegt den Textblock eines Paragraphen (RIS-HTML) in Einheiten mit Pfad."""
     fragment = re.sub(r"(?s)<span class=\"sr-only\">.*?</span>", "", fragment)
@@ -246,6 +364,11 @@ def einheiten_aus_html(fragment: str) -> list[Einheit]:
     z.feed(fragment)
     z.close()
     roh = [Einheit(e.pfad, _rein(e.text)) for e in z.einheiten]
+    # vorangestellte Anmerkung des RIS („(Anm.: Art. XVIII) (1) …“) ist kein Normtext und verdeckte sonst die Absatzzahl
+    for e in roh:
+        m = re.match(r"\(Anm\.:(?:[^()]|\([^()]*\))*\)\s+(?=\S)", e.text)
+        if m and len(e.text) > m.end():
+            e.text = e.text[m.end():]
     roh = [e for e in roh if e.text]
     # Absatz ohne Absatzzahl-Auszeichnung (SatznachNovao: „(2) …“ im Fließtext)
     aus: list[Einheit] = []
@@ -259,10 +382,12 @@ def einheiten_aus_html(fragment: str) -> list[Einheit]:
                 and re.fullmatch(r"\d+[a-z]*", m.group(1)):
             e = Einheit([("Abs", m.group(1))], m.group(2))
         aus.append(e)
+    aus = _ziffern_artikel(aus)
     # gleiche Pfade hintereinander zusammenführen
     zus: list[Einheit] = []
     for e in aus:
-        if zus and zus[-1].pfad == e.pfad:
+        if zus and (zus[-1].pfad == e.pfad or (e.pfad and e.pfad[-1][0] == "Schlussteil" and zus[-1].pfad == e.pfad[:-1])):
+            # gleicher Pfad, oder „Schlussteil“ unmittelbar nach dem eigenen Text ohne Unterpunkte dazwischen (Fortsetzung)
             zus[-1].text = (zus[-1].text + " " + e.text).strip()
         else:
             zus.append(e)
@@ -283,7 +408,11 @@ ABKUERZUNGEN = {
     "evtl", "ggf", "inkl", "max", "min", "zzgl", "abzgl", "ehem", "geb", "gest", "jun", "sen", "verh", "verw", "zt",
     "zT", "lt", "it", "ia", "iSd", "isd", "iSv", "isv", "allf", "allg", "betr", "bes", "dgl", "einschl", "entspr",
     "erf", "hins", "hinsichtl", "jew", "mtl", "sinngem", "sonst", "tw", "uU", "uu", "vH", "vh", "vs", "zust",
+    "abl", "lgbl", "jmvbl", "vbl", "vobl", "stgbl", "gbl", "gblö", "dgbl", "rgbl", "slg", "kundm", "zif", "bd", "jg",
+    "hrsg", "aufl", "fn", "lfg", "tit", "kap", "verf", "vo", "erl", "drgbl",
 }
+# Kundmachungsorgane und Amtsblätter („BGBl.“, „JMVBl.“, „ABl.“, „LGBl.“, „GBlÖ.“): nie ein Satzende
+AMTSBLATT = re.compile(r"[a-z]?[A-ZÄÖÜ][A-Za-zÄÖÜ]*B[lL][a-zäöüÖ]?")
 MONATE = ("Jänner", "Januar", "Februar", "Feber", "März", "April", "Mai", "Juni", "Juli", "August", "September",
           "Oktober", "November", "Dezember")
 
@@ -303,12 +432,16 @@ def saetze(text: str) -> list[str]:
             nach = text[m.end():m.end() + 12]
             basis = w.strip("(„\"").rstrip(".")
             # Abkürzungen (auch „z. B“, „d. h“ als letzter Teil): kein Satzende
-            if basis.lower().replace(".", "") in {x.lower() for x in ABKUERZUNGEN} or re.fullmatch(r"[A-Za-zäöü]", basis):
+            if basis.lower().replace(".", "") in {x.lower() for x in ABKUERZUNGEN} or re.fullmatch(r"[A-Za-zäöü]", basis) \
+                    or AMTSBLATT.fullmatch(basis):
+                continue
+            # vor „Nr.“, „S.“, „Z“ oder „Abs.“ endet kein Satz („… JMVBl. Nr. 24“, „Slg. Nr.“)
+            if re.match(r"(Nr|S|Z|Abs|Art|lit|Rz)\b\.?\s*\d", nach):
                 continue
             # Ordnungszahl („1. Jänner“, „im 2. Rang“): kein Satzende, außer nach einem Verweis („§ 5.“, „Abs. 2.“, „/2005.“)
             if re.fullmatch(r"\d+[a-z]?", basis):
                 davor = vor[:-len(w)].rstrip()
-                verweis = re.search(r"(§|§§|Abs\.?|Z|lit\.?|Art\.?|Nr\.?|und|bis|oder|,)$", davor)
+                verweis = re.search(r"(§|§§|Abs\.?|Z|lit\.?|Art\.?|Nr\.?|S\.|und|bis|oder|,)$", davor)
                 if nach.startswith(MONATE) or not verweis:
                     continue
             if re.search(r"/\d+$", basis) is None and re.fullmatch(r"[IVXLC]+", basis):  # römische Ziffer „Teil I.“
@@ -395,14 +528,69 @@ def fragment_aus_nor_html(t: str) -> str:
     return t[i + len(">Text</h1>"): j if j > 0 else len(t)]
 
 
+def nor_metadaten(t: str) -> dict[str, str]:
+    """Kopf eines Dokuments (Kurztitel, Kundmachungsorgan, §/Artikel/Anlage, Inkrafttretensdatum …) als Text."""
+    aus: dict[str, str] = {}
+    for h, wert in re.findall(r'<h1 class="Titel[^"]*">(.*?)</h1>(.*?)</div>', t, re.S):
+        h = _rein(re.sub(r'(?s)<span class="sr-only">.*?</span>|<[^>]+>', " ", h))
+        if h == "Text":
+            break
+        aus[h] = _rein(re.sub(r'(?s)<span class="sr-only">.*?</span>|<[^>]+>', " ", wert))
+    return aus
+
+
+def nor_bezeichnung(t: str) -> str | None:
+    """Bezeichnung laut Dokumentkopf („Art. 10 § 1“), sonst None."""
+    return nor_metadaten(t).get("§/Artikel/Anlage")
+
+
+def nor_bgbl(t: str) -> str | None:
+    """Das Änderungsgesetz einer Übergangsbestimmung aus der Anmerkung „(Anm.: aus BGBl. Nr. 136/1983, …)“."""
+    m = re.search(r"\(Anm\.:\s*aus\s+(BGBl\.\s*(?:I\s+)?Nr\.\s*\d+/\d{4})", _rein(re.sub(r"<[^>]+>", " ", fragment_aus_nor_html(t))))
+    return re.sub(r"\s+", " ", m.group(1)) if m else None
+
+
+_GF_INDEX: dict[str, list[tuple[str, str]]] = {}
+
+
+def gf_bloecke(gesnr: str) -> list[tuple[str, str]]:
+    """Alle Bestimmungen der neuesten Gesamtfassung im Zwischenspeicher: (Kennung, Textblock), in der Reihenfolge des RIS."""
+    g = _gf(gesnr)
+    if g is None:
+        return []
+    if str(g) not in _GF_INDEX:
+        if str(g) not in _GF_CACHE:
+            _GF_CACHE[str(g)] = g.read_text(encoding="utf-8", errors="replace")
+        t = _GF_CACHE[str(g)]
+        bl = []
+        ms = list(re.finditer(r'<div class="documentContent">\s*<h2 class="onlyScreenreader">\s*(.*?)\s*</h2>', t, re.S))
+        for i, m in enumerate(ms):
+            block = t[m.end(): ms[i + 1].start() if i + 1 < len(ms) else len(t)]
+            k = block.find('class="onlyScreenreader">Text</h3>')
+            bl.append((bez_pid(m.group(1)), block[k + len('class="onlyScreenreader">Text</h3>'):] if k >= 0 else block))
+        _GF_INDEX[str(g)] = bl
+    return _GF_INDEX[str(g)]
+
+
+def gf_treffer(gesnr: str, basis: str) -> list[str]:
+    """Textblöcke der Gesamtfassung mit dieser Kennung; „§ 37“, den es nur als „Art. 1 § 37“ gibt, nur wenn eindeutig."""
+    bl = gf_bloecke(gesnr)
+    t = [f for p, f in bl if p == basis]
+    if not t and basis.startswith("p"):
+        t2 = [f for p, f in bl if re.fullmatch(r"art\d+[a-oq-z]*" + re.escape(basis), p)]
+        t = t2 if len(t2) == 1 else []
+    return t
+
+
 def fragment_aus_gf(t: str, bezeichnung: str) -> str | None:
-    """Textblock eines Paragraphen aus der Gesamtfassung (`bezeichnung` wie „§ 466b“ oder „Art. 7“)."""
-    nummer = bezeichnung.split()[-1]
-    art = "&#167;" if bezeichnung.startswith("§") else "Art"
-    m = re.search(r'<div class="documentContent">\s*<h2 class="onlyScreenreader">\s*' + re.escape(art) + r"\.?\s*"
-                  + re.escape(nummer) + r"\s*</h2>", t)
-    if not m:
+    """Textblock einer Bestimmung aus dem Text einer Gesamtfassung (`bezeichnung` wie „§ 466b“, „Art. 7“, „Art. 10 § 1“);
+    None, wenn es sie nicht oder mehrmals gibt (dann ist die Bezeichnung mehrdeutig)."""
+    ziel = bez_pid(bezeichnung)
+    treffer = [m for m in re.finditer(r'<div class="documentContent">\s*<h2 class="onlyScreenreader">\s*(.*?)\s*</h2>', t, re.S)
+               if bez_pid(m.group(1)) == ziel]
+    if len(treffer) != 1:
         return None
+    m = treffer[0]
     j = t.find('<div class="documentContent">', m.end())
     block = t[m.end(): j if j > 0 else len(t)]
     k = block.find('class="onlyScreenreader">Text</h3>')
@@ -429,14 +617,22 @@ _GF_CACHE: dict[str, str] = {}
 
 
 def holen(nor: str) -> Path:
-    """Holt das Dokument einmal vom RIS (höflich, 1 s Pause) und legt es als HTML im eigenen Zwischenspeicher ab."""
+    """Holt das Dokument einmal vom RIS (höflich, 1 s Pause) und legt es als HTML im eigenen Zwischenspeicher ab.
+    Wirft TextFehlt, wenn das RIS kein Dokument mit Text liefert."""
     sys.path.insert(0, str(ROOT / "tools"))
     import ris  # noqa: E402
     (ROOT / ".ris-cache").mkdir(exist_ok=True)
     p = ROOT / ".ris-cache" / f"{nor}.html"
     url = f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
-    p.write_bytes(ris.get(url))
-    time.sleep(1.0)
+    try:
+        roh = ris.get(url)
+    except Exception as e:  # Netz, Sperre, 404: laut scheitern, nie still raten
+        raise TextFehlt(f"{nor}: Abruf vom RIS gescheitert ({type(e).__name__}: {e})") from e
+    finally:
+        time.sleep(1.0)
+    if b">Text</h1>" not in roh:
+        raise TextFehlt(f"{nor}: das RIS liefert kein Dokument mit Abschnitt „Text“ ({url})")
+    p.write_bytes(roh)
     return p
 
 
@@ -444,56 +640,132 @@ class TextFehlt(Exception):
     pass
 
 
-def paragraph_stellen(nor: str | None = None, kurz: str | None = None, nummer: str | None = None,
-                      art: str = "§", holen_erlaubt: bool = False) -> tuple[list[Stelle], str]:
-    """Stellen eines Paragraphen. Gibt (Stellen, Quelle) zurück; wirft TextFehlt, wenn kein Text offline vorliegt."""
-    eintrag = norm_zu_nor(nor) if nor else nor_zu_norm(kurz or "", nummer or "", art)
-    if eintrag:
-        nor = nor or eintrag.get("dokumentnummer")
-        art = eintrag.get("art", art)
-        nummer = nummer or str(eintrag.get("nummer"))
-        gesnr = eintrag.get("gesetzesnummer")
-    else:
-        gesnr = gesetzesnummer_zu(kurz) if kurz else None
-    praefix = f"{'§' if art == '§' else 'Art'} {nummer}" if nummer else ""
-    pid = (("p" if art == "§" else "art") + str(nummer)) if nummer else ""
+class Mehrdeutig(TextFehlt):
+    """Die Bezeichnung gibt es im Gesetz mehrmals; der Schlüssel braucht die Dokumentnummer (`art10@NOR…`)."""
+
+
+_PID_INDEX: tuple[int, dict[tuple[str, str], list[str]]] | None = None
+
+
+def kandidaten(gesnr: str, basis: str) -> tuple[list[str], int]:
+    """(Dokumentnummern in stand.json, Zahl der Bestimmungen in der Gesamtfassung) zu einer Kennung ohne Dokumentnummer."""
+    global _PID_INDEX
+    s = stand()
+    if _PID_INDEX is None or _PID_INDEX[0] != id(s):
+        idx: dict[tuple[str, str], list[str]] = {}
+        for n in s["normen"]:
+            if n.get("gesetzesnummer") and n.get("dokumentnummer"):
+                idx.setdefault((n["gesetzesnummer"], norm_pid(n)), []).append(n["dokumentnummer"])
+        _PID_INDEX = (id(s), idx)
+    nors = sorted(set(_PID_INDEX[1].get((gesnr, basis), [])))
+    return nors, sum(1 for p, _ in gf_bloecke(gesnr) if p == basis)
+
+
+def ist_mehrdeutig(gesnr: str, basis: str) -> bool:
+    nors, gf_n = kandidaten(gesnr, basis)
+    return gf_n > 1 or len(nors) > 1
+
+
+def aufloesen(gesnr: str, pid: str) -> tuple[str | None, str]:
+    """(Dokumentnummer oder None, kanonische Kennung) zu einer Kennung. Kanonisch heißt: mit `@NOR…` genau dann, wenn
+    die Bezeichnung im Gesetz mehrdeutig ist. Wirft Mehrdeutig (ohne Dokumentnummer, aber mehrdeutig) oder TextFehlt
+    (Dokumentnummer passt laut stand.json nicht zur Bezeichnung)."""
+    basis, nor = pid_teile(pid)
+    nors, gf_n = kandidaten(gesnr, basis)
+    mehr = gf_n > 1 or len(nors) > 1
+    if nor:
+        e = norm_zu_nor(nor)
+        if e and (norm_pid(e) != basis or e.get("gesetzesnummer") != gesnr):
+            raise TextFehlt(f"{nor} ist laut stand.json {e.get('kurz')} {e.get('art')} {e.get('nummer')} "
+                            f"({e.get('gesetzesnummer')}), nicht {pid_bezeichnung(basis)} ({gesnr})")
+        return nor, (f"{basis}@{nor}" if mehr else basis)
+    if mehr:
+        raise Mehrdeutig(f"{gesnr}/{basis}: {pid_bezeichnung(basis)} gibt es mehrmals ({gf_n} in der Gesamtfassung; "
+                         f"in stand.json: {', '.join(nors) or 'keine'}); Schlüssel mit Dokumentnummer schreiben, "
+                         f"z. B. {gesnr}/{basis}@{nors[0] if nors else 'NOR…'}/… (AGENTS.md 3d)")
+    return (nors[0] if nors else None), basis
+
+
+def stellen_zu(gesnr: str, pid: str, holen_erlaubt: bool = False) -> tuple[list[Stelle], str]:
+    """Stellen einer Bestimmung zu Gesetzesnummer und Kennung (`p466b`, `art10p1`, `art10@NOR12160107`).
+
+    Text: das Dokument der Dokumentnummer (Zwischenspeicher, mit `holen_erlaubt` vom RIS), sonst der Block der
+    Gesamtfassung, aber nur, wenn es die Bezeichnung dort genau einmal gibt. Nie ein anderer Artikel gleicher Nummer."""
+    nor, kanon = aufloesen(gesnr, pid)
+    basis = pid_teile(kanon)[0]
+    praefix = pid_bezeichnung(basis)
     if nor:
         p = _suche(f"{nor}.html")
         if p is None and holen_erlaubt:
             p = holen(nor)
         if p is not None:
             t = p.read_text(encoding="utf-8", errors="replace")
-            if not praefix:
-                m = re.search(r'class="GldSymbol[^"]*"><span aria-hidden="true">(§|Art\.?)\s*([0-9]+[a-z]*)\.?<', t)
-                praefix = f"{'§' if m and m.group(1) == '§' else 'Art'} {m.group(2)}" if m else nor
-                pid = (("p" if praefix.startswith("§") else "art") + praefix.split()[-1]) if m else ""
-            return stellen_aus_einheiten(praefix, einheiten_aus_html(fragment_aus_nor_html(t)), gesnr or "", pid), str(p)
-    if gesnr and nummer:
-        g = _gf(gesnr)
-        if g is not None:
-            if str(g) not in _GF_CACHE:
-                _GF_CACHE[str(g)] = g.read_text(encoding="utf-8", errors="replace")
-            frag = fragment_aus_gf(_GF_CACHE[str(g)], praefix)
-            if frag is not None:
-                return stellen_aus_einheiten(praefix, einheiten_aus_html(frag), gesnr, pid), str(g)
-    raise TextFehlt(f"kein Text für {praefix or nor} im Zwischenspeicher"
+            bez = nor_bezeichnung(t)
+            if bez and bez_pid(bez) != basis:
+                raise TextFehlt(f"{nor} ist laut Dokumentkopf „{bez}“, nicht {praefix}")
+            return stellen_aus_einheiten(praefix, einheiten_aus_html(fragment_aus_nor_html(t)), gesnr, kanon), str(p)
+    treffer = gf_treffer(gesnr, basis)
+    if len(treffer) == 1 and kanon == basis:
+        return stellen_aus_einheiten(praefix, einheiten_aus_html(treffer[0]), gesnr, kanon), str(_gf(gesnr))
+    raise TextFehlt(f"kein Text für {praefix}{' (' + nor + ')' if nor else ''} im Zwischenspeicher"
                     + (f" (python3 tools/saetze.py {nor} --holen)" if nor else ""))
+
+
+def paragraph_stellen(nor: str | None = None, kurz: str | None = None, nummer: str | None = None,
+                      art: str = "§", holen_erlaubt: bool = False, pid: str | None = None) -> tuple[list[Stelle], str]:
+    """Stellen eines Paragraphen oder Artikels. Gibt (Stellen, Quelle) zurück; wirft TextFehlt, wenn kein Text offline
+    vorliegt, und Mehrdeutig, wenn die Bezeichnung im Gesetz mehrmals vorkommt und keine Dokumentnummer genannt ist.
+
+    Aufrufformen: `nor=` (Dokumentnummer; Bezeichnung aus stand.json oder dem Dokumentkopf), `kurz=`/`nummer=`/`art=`
+    (Bezeichnung wie in stand.json, z. B. art="Art. 10 §", nummer="1"), `kurz=`/`pid=` (Kennung wie im Schlüssel)."""
+    gesnr = gesetzesnummer_zu(kurz) if kurz else None
+    if pid is None and nummer is not None:
+        pid = pid_fuer(art, nummer)
+    if nor:
+        e = norm_zu_nor(nor)
+        if e:
+            gesnr = gesnr or e.get("gesetzesnummer")
+            pid = pid or norm_pid(e)
+        if pid is None:
+            p = _suche(f"{nor}.html")
+            if p is None and holen_erlaubt:
+                p = holen(nor)
+            bez = nor_bezeichnung(p.read_text(encoding="utf-8", errors="replace")) if p else None
+            if not bez:
+                raise TextFehlt(f"{nor}: Bezeichnung unbekannt (weder in stand.json noch im Zwischenspeicher)"
+                                + ("" if p else f" (python3 tools/saetze.py {nor} --holen)"))
+            pid = bez_pid(bez)
+        pid = f"{pid_teile(pid)[0]}@{nor}"
+    if not pid:
+        raise TextFehlt("weder Dokumentnummer noch Bezeichnung")
+    if not gesnr:
+        # Dokument ohne bekannte Gesetzesnummer: nur das Dokument selbst
+        p = _suche(f"{nor}.html") if nor else None
+        if p is None and nor and holen_erlaubt:
+            p = holen(nor)
+        if p is None:
+            raise TextFehlt(f"kein Text für {nor or pid} im Zwischenspeicher")
+        basis = pid_teile(pid)[0]
+        t = p.read_text(encoding="utf-8", errors="replace")
+        return stellen_aus_einheiten(pid_bezeichnung(basis), einheiten_aus_html(fragment_aus_nor_html(t)), "", basis), str(p)
+    return stellen_zu(gesnr, pid, holen_erlaubt)
 
 
 def rohtext(nor: str, ueberschriften: bool = True) -> str | None:
     """Text eines Dokuments mit Absatz- und Ziffernzahlen, wie er im RIS steht (für Zitatprüfungen), offline aus dem
-    Zwischenspeicher (Dokument-HTML oder Gesamtfassung); None, wenn nichts vorliegt."""
+    Zwischenspeicher (Dokument-HTML, sonst die Gesamtfassung, wenn die Bezeichnung dort genau einmal vorkommt); None, wenn
+    nichts sicher vorliegt."""
     p = _suche(f"{nor}.html")
     frag = None
     if p is not None:
         frag = fragment_aus_nor_html(p.read_text(encoding="utf-8", errors="replace"))
     else:
-        e = norm_zu_nor(nor)
-        if e and e.get("gesetzesnummer") and (g := _gf(e["gesetzesnummer"])):
-            if str(g) not in _GF_CACHE:
-                _GF_CACHE[str(g)] = g.read_text(encoding="utf-8", errors="replace")
-            pre = f"{'§' if e.get('art') == '§' else 'Art'} {e.get('nummer')}"
-            frag = fragment_aus_gf(_GF_CACHE[str(g)], pre)
+        e = norm_zu_nor(nor, historisch=False)
+        if e and e.get("gesetzesnummer"):
+            # nur gleich bezeichnete Blöcke (kein „§ 8“ → „Art. 1 § 8“ wie in gf_treffer): die Menge der offline
+            # prüfbaren Zitate bleibt dieselbe wie vor Paket 28 (Ratsche in verify/zitate_gate.py)
+            treffer = [f for b, f in gf_bloecke(e["gesetzesnummer"]) if b == norm_pid(e)]
+            frag = treffer[0] if len(treffer) == 1 else None
     if frag is None:
         return None
     frag = re.sub(r"(?s)<span class=\"sr-only\">.*?</span>", "", frag)
@@ -527,12 +799,43 @@ def offenes_recht_einheiten(gnr: str, nr: str, cache: Path, netz: bool = True) -
         return None
 
 
+def offenes_recht_pid(gnr: str, pid: str) -> str:
+    """Unsere Kennung in der Schreibweise von offenesrecht.at: art10p1 → art101; art10@NOR12160107 → art10_0107, außer
+    das Dokument ist die erste so bezeichnete Bestimmung der Gesamtfassung (dort ohne Zusatz). Ob es die erste ist, steht
+    offline nur fest, wenn die Dokumente aller gleich bezeichneten Bestimmungen im Zwischenspeicher liegen; sonst ""."""
+    basis, nor = pid_teile(pid)
+    ihr = basis.replace("p", "", 1) if basis.startswith("art") else basis
+    if not nor:
+        return ihr
+    nors, _ = kandidaten(gnr, basis)
+    erste = _erste_in_gf(gnr, basis, nors)
+    if erste is None:
+        return ""
+    return ihr if erste == nor else f"{ihr}_{nor[-4:]}"
+
+
+def _erste_in_gf(gnr: str, basis: str, nors: list[str]) -> str | None:
+    """Dokumentnummer der ersten Bestimmung `basis` in der Gesamtfassung (Abgleich über den Text), sonst None."""
+    bloecke = gf_treffer(gnr, basis) if len(gf_bloecke(gnr)) else []
+    if not bloecke:
+        return None
+    erster = " ".join(x.text for x in einheiten_aus_html(bloecke[0]))
+    for n in nors:
+        p = _suche(f"{n}.html")
+        if p and " ".join(x.text for x in einheiten_aus_html(fragment_aus_nor_html(p.read_text(encoding="utf-8")))) == erster:
+            return n
+    return None
+
+
 def abgleich(st: list[Stelle], units: list[dict]) -> list[str]:
-    """Abweichungen der Gliederung (Absatz, Ziffer, litera, Schlussteil; ohne unsere Satz-Ebene)."""
-    unsere = {re.sub(r"/satz\d+$", "", s.schluessel) for s in st}
-    ihre = {u.get("key", "") for u in units}
+    """Abweichungen der Gliederung (Absatz, Ziffer, litera, Schlussteil; ohne unsere Satz-Ebene). Die Kennung des
+    Dokuments wird dabei nicht verglichen (unsere `art10p1`, `art10@NOR…` heißen dort `art101`, `art10_0107`)."""
+    def ohne_pid(k: str) -> str:
+        return "/".join(k.split("/")[2:])
+    unsere = {ohne_pid(re.sub(r"/satz\d+$", "", s.schluessel)) for s in st}
+    ihre = {ohne_pid(u.get("key", "")) for u in units}
     aus = [f"nur bei uns: {k}" for k in sorted(unsere - ihre)]
-    aus += [f"nur bei offenesrecht.at: {k} ({next((u.get('label', '') for u in units if u.get('key') == k), '')})"
+    aus += [f"nur bei offenesrecht.at: {k} ({next((u.get('label', '') for u in units if ohne_pid(u.get('key', '')) == k), '')})"
             for k in sorted(ihre - unsere)]
     return aus
 
@@ -568,7 +871,9 @@ def main(argv: list[str]) -> int:
     else:
         kurz, *nrn = a.was
         for n in nrn:
-            if "-" in n:
+            if re.fullmatch(PID, n):   # Kennung wie im Schlüssel: art10p1, art10@NOR12160107, p466b
+                ziele.append({"kurz": kurz, "pid": n})
+            elif "-" in n:
                 von, bis = n.split("-", 1)
                 ziele += [{"kurz": kurz, "nummer": x} for x in _bereich(von, bis, kurz)]
             else:
@@ -584,13 +889,13 @@ def main(argv: list[str]) -> int:
             continue
         if a.offenes_recht:
             gnr = st[0].schluessel.split("/")[0] if st else ""
-            nr = re.sub(r"^(p|art)", "", st[0].schluessel.split("/")[1]) if st else ""
-            units = offenes_recht_einheiten(gnr, nr, Path(a.offenes_recht), netz=not a.offline)
+            nr = offenes_recht_pid(gnr, st[0].schluessel.split("/")[1]) if st else ""
+            units = offenes_recht_einheiten(gnr, nr, Path(a.offenes_recht), netz=not a.offline) if nr else None
             if units is None:
-                print(f"offenesrecht.at: {gnr}/{nr} nicht im Cache")
+                print(f"offenesrecht.at: {gnr}/{nr or st[0].schluessel.split('/')[1]} nicht im Cache oder nicht zuordenbar")
             else:
                 ab = abgleich(st, units)
-                print(f"offenesrecht.at {gnr}/p{nr}: " + ("Gliederung gleich" if not ab else "; ".join(ab)))
+                print(f"offenesrecht.at {gnr}/{nr}: " + ("Gliederung gleich" if not ab else "; ".join(ab)))
             continue
         if a.json:
             aus.append({**z, "quelle": Path(quelle).name, "stellen": [s.__dict__ for s in st]})

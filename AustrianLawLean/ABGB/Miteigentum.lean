@@ -132,8 +132,8 @@ Geldbeträge in Cent, die Verteilung rundet ab; ein Rest bleibt offen (`verteilu
   den Wert vermindert (Parameter in `teilungsart`).
 * Das Ermessen des Außerstreitrichters (RS0013440), Kündigung durch die Mehrheit, Gebrauchsregelung
   und deren Anmerkung im Grundbuch (§ 828 Abs 2), Schiedsmann und Los, Sicherstellung der Höhe nach,
-  Verwalter und Rechnungslegung (§ 837), Verwaltung durch einen Teilhaber, Vorkaufsrechte, Teilung
-  nach § 841 (Realteilung), Ausschluss der Aufhebung auf Zeit und die Grenze des § 832.
+  Verwalter und Rechnungslegung (§ 837, siehe `ABGB.GemeinschaftVerwalterNutzungen`), Verwaltung durch einen Teilhaber, Vorkaufsrechte, Teilung
+  nach § 841 (Realteilung), Ausschluss der Aufhebung auf Zeit und die Grenze des § 832 (siehe `ABGB.GemeinschaftQuellenFortsetzung`).
 * Wohnungseigentum (Gesetz: WEG, siehe `WEG/Beschluss.lean`): dort gelten eigene Regeln.
 * Die Grundbuchseintragung und die Zwangsversteigerung nach der EO (die gerichtliche
   Feilbietung wird nur als Verkauf mit Verteilung des Erlöses abgebildet).

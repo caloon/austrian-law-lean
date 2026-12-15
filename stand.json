@@ -79506,6 +79506,1058 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "820",
+      "dokumentnummer": "NOR40173030",
+      "hash": "sha256:b1b99d1020175863eea8ea353e40c2ee07a139e342afc149a9cfe12d191f910a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbenHaftungErbschaftsklage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "821",
+      "dokumentnummer": "NOR40173031",
+      "hash": "sha256:15e49c5cf8a2e9c2148917b5d7092ed5b9b48916357657d74dd76bb95518e6d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbenHaftungErbschaftsklage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "823",
+      "dokumentnummer": "NOR40173032",
+      "hash": "sha256:05a91c4b9baa4af992d6bd87dc8df7d3117ebf0c76d9bbb3cacc7e442328fb43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbenHaftungErbschaftsklage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "824",
+      "dokumentnummer": "NOR40173033",
+      "hash": "sha256:f81492b34e73b3ecebafe2748fb5ebb81d7df78a34a0b4567310ca7bbabea2b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbenHaftungErbschaftsklage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "826",
+      "dokumentnummer": "NOR40165221",
+      "hash": "sha256:0502e2bbbd6619f3ba3db6e18e2c2f21bb766ca8797dcf85a611a41f8e2b7c27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftQuellenFortsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "827",
+      "dokumentnummer": "NOR12018551",
+      "hash": "sha256:e5cdc32d3e8dfc0597c90c168341229a1111c90d62b451e8c621da70e481b7f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftQuellenFortsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "831",
+      "dokumentnummer": "NOR12018554",
+      "hash": "sha256:ab60f715647eb1fc6c1e1e4bde5eb9617bdac3823cf435bc4bcbc84d80ba8d2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftQuellenFortsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "832",
+      "dokumentnummer": "NOR12018555",
+      "hash": "sha256:cb04bb95db000bd862799d9ee7eb461b992b8b0eecd679b5e2f49b4a360237b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftQuellenFortsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "837",
+      "dokumentnummer": "NOR12018560",
+      "hash": "sha256:ea807db8462f0ea92f6990185896b1129e5b40a9f122602f1e7f99e603d43acb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftVerwalterNutzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "838",
+      "dokumentnummer": "NOR12018561",
+      "hash": "sha256:45dfa5c3d91db462097bd9711de33d2f1b01c37f43d1f020d07df5b84087013a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftVerwalterNutzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "840",
+      "dokumentnummer": "NOR12018563",
+      "hash": "sha256:28601daba0e18e6edf14097a93c9767b038ed1d765403c0cd0ef0bbefb27bdca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GemeinschaftVerwalterNutzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "842",
+      "dokumentnummer": "NOR12018565",
+      "hash": "sha256:28223689791f47868430cd7271f566de863a5bd93c18c95664dc220842c22527",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "844",
+      "dokumentnummer": "NOR12018567",
+      "hash": "sha256:c555650e25f78dbab05f394345e649f3d28fb24faa94639a6a76272cc37a0857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "845",
+      "dokumentnummer": "NOR12018568",
+      "hash": "sha256:a344ea88927be18c1f201fd0ef27da593ba49cd7f652694514cc4e1d0f1a801a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "846",
+      "dokumentnummer": "NOR12018569",
+      "hash": "sha256:8adf78fab55ead2013def12536b67b0fe8aae2537f8ac38364c191f56aa92a10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "847",
+      "dokumentnummer": "NOR12018570",
+      "hash": "sha256:d8857760a551841e35f5dac3d74bf1bebed45f0e00a586f6231b28b37a9e4984",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "848",
+      "dokumentnummer": "NOR12018571",
+      "hash": "sha256:5280497f7c1ace5b71ce0938e62af2402d9a5a96f95bb07e99dfd52d04c93004",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "848a",
+      "dokumentnummer": "NOR12018572",
+      "hash": "sha256:f78b365f93e389c15a3bd39f1e0e18c620ae141841f42e11d1679c32b78e57a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "849",
+      "dokumentnummer": "NOR12018573",
+      "hash": "sha256:feaa14ba7c80b19ea48560db4ab88acd78fff8939923a434ab1d0f5debae528d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TeilungDienstbarkeitUrkunden.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "850",
+      "dokumentnummer": "NOR12018574",
+      "hash": "sha256:fcabad0824273290d295c9ac355cf97b35e18a0c0bdcc3d2ffddede28ddfd211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GrenzverfahrenGrenzzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "851",
+      "dokumentnummer": "NOR12018575",
+      "hash": "sha256:17d8746f8d559a8afe3238090a4e42c1ea2eca8ec2ec0572f274a1277b58aa25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GrenzverfahrenGrenzzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "852",
+      "dokumentnummer": "NOR12018576",
+      "hash": "sha256:b60a2ce48ce75fe4c7caeb8cf980716cc3f61b49f9cab84b7d61c98fd35f633f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GrenzverfahrenGrenzzeichen.lean"
+      ],
+      "notiz": "nur zitiert (Aufzählung der Behelfe ohne Rechtsfolge, im Kopf unter Nicht modelliert)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "853",
+      "dokumentnummer": "NOR40052794",
+      "hash": "sha256:721a190c76962e378ded75aa03fdbe936484d32af44ce7484c7450e3c331506d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GrenzverfahrenGrenzzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "853a",
+      "dokumentnummer": "NOR12018578",
+      "hash": "sha256:5d41d5420e262e92288ffc55b22bc1534426e53d0e5451837a5690e6ab2ef68f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/GrenzverfahrenGrenzzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "854",
+      "dokumentnummer": "NOR12019264",
+      "hash": "sha256:fafa228d3b141c88477bb0f695745e18c23d2b057f90eb93b6794615b012dfcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "855",
+      "dokumentnummer": "NOR12019265",
+      "hash": "sha256:3ab3566e4f8d567a966f0c2f1020ace9690235cbc9fd036d7856f71f3fd8de00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "856",
+      "dokumentnummer": "NOR12019266",
+      "hash": "sha256:b809fa490d14080c3a0ac7831f8bbefd3bd464b9f3694782f747c42b9b23d9f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "857",
+      "dokumentnummer": "NOR12019267",
+      "hash": "sha256:c88eb8cf47524ccd4c1f0fa5ad22ee13592ec4896d3464a5b239092f4a9fde0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "858",
+      "dokumentnummer": "NOR12019268",
+      "hash": "sha256:adb799dedb2282dcb375300a497f0cc1b7589ac3e87f86eee5f77c4fad5301d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "5 (BGBl. I Nr. 48/2001)",
+      "dokumentnummer": "NOR40018135",
+      "hash": "sha256:ded8a389e6b82af2445353234e6d4779240e98f85add7635e856779ce681265c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Umsetzungshinweis); Hash von Hand aus der Gesamtfassung (die Artikelnummer ist dort nicht eindeutig, `--hash-nachtragen` und `--hash-pruefen` finden den Artikel nicht)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40034180",
+      "hash": "sha256:7ea909960808560c480237d0aac7b51922c0f4c2e026a30a51c135e005f8e219",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Umsetzungshinweis)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR40148654",
+      "hash": "sha256:4d76902bc5ef6df875b7a9482fdde783a8c7ccf735a0c7862c5a17f65f210fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Umsetzungshinweis)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "3 (BGBl. I Nr. 40/2026)",
+      "dokumentnummer": "NOR40277960",
+      "hash": "sha256:d004cd241ac96e271126050b2c19668a9766c1dbb0b4e47a11fce2f332755c68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Umsetzungshinweis); Hash von Hand aus der Gesamtfassung (die Artikelnummer ist dort nicht eindeutig, `--hash-nachtragen` und `--hash-pruefen` finden den Artikel nicht)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR40237223",
+      "hash": "sha256:d809fa40b62d5f067a0c58fbf02731d0bcf4526ae59dac48ab8814b72576fe31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Umsetzungshinweis)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR40229399",
+      "hash": "sha256:efd9788602956adac96f9f0711a3a69f2c442b3c410cb7dc634fc8a1f76df4e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Notifikationshinweis)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR40181496",
+      "hash": "sha256:0ad37cd09b2d0a6d906a3e1b603e190e7d2afe4fa29aa37f0a897f0b12c5e03d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "nur zitiert (Umsetzungshinweis)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40065249",
+      "hash": "sha256:86418e6d792147ada9571b666b0df5c037b63fc3a923bd2d9fe18a6cd8482aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "Art. 2 (BGBl. I Nr. 51/2005), Z 1 und Z 2 modelliert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "3 (BGBl. Nr. 656/1989)",
+      "dokumentnummer": "NOR12160115",
+      "hash": "sha256:49fc503d054c1c80c4e387ecd851dbd7412b9a688032ffc5f379c9d942bb0a0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "Z 1 modelliert (BGBl. Nr. 656/1989); Z 2 und Z 3 nur zitiert; Hash von Hand aus der Gesamtfassung (die Artikelnummer ist dort nicht eindeutig, `--hash-nachtragen` und `--hash-pruefen` finden den Artikel nicht)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art",
+      "nummer": "3 (BGBl. I Nr. 91/2003)",
+      "dokumentnummer": "NOR40045310",
+      "hash": "sha256:39ee177d5fbb19dcc91443fff61fd964f6d7de039adb66bfed776dfcb475eb09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "Art. III (BGBl. I Nr. 91/2003), Z 1 bis 4 modelliert; Hash von Hand aus der Gesamtfassung (die Artikelnummer ist dort nicht eindeutig, `--hash-nachtragen` und `--hash-pruefen` finden den Artikel nicht)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "Art. 4 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40052795",
+      "hash": "sha256:77d86602923fc46a7ea4855267aa1e3644fe39bd5d1772cf6f73c8ed2b2b404e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+      ],
+      "notiz": "Art. 4 § 2 (BGBl. I Nr. 58/2004), Absatz 1 und 2 modelliert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "725",
+      "dokumentnummer": "NOR40172951",
+      "hash": "sha256:098de72e05f3e879b30257f08b186e3ed48ed697e8eb61ec76ff124c26ae5493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeAufhebungAusfall.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "726",
+      "dokumentnummer": "NOR40172952",
+      "hash": "sha256:f3d4ee326ec4995e2dde513ce16df009b7bd3d0cd5611f06d60f492fb8357e32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeAufhebungAusfall.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "727",
+      "dokumentnummer": "NOR40172953",
+      "hash": "sha256:f2adb8c3c31849d28adbc6d9392dc4f4184a9279ce04a03f1296fa7b8a3732c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeAufhebungAusfall.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "728",
+      "dokumentnummer": "NOR40172954",
+      "hash": "sha256:a9709cba9e749e717b153e63ed0f350d86675fd1d071e7a5e602b4bb9e88e9b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeAufhebungAusfall.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "742",
+      "dokumentnummer": "NOR40173038",
+      "hash": "sha256:24bc39f901e5a96786f1459e7a720a1b936143af507d7f33112931a063a983d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeVerwandtschaftVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "743",
+      "dokumentnummer": "NOR40173039",
+      "hash": "sha256:b95dc3eac2c1a1329503702ca08be85f1e7c644cb79146c5c0a723fa6f0ca825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeVerwandtschaftVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "749",
+      "dokumentnummer": "NOR40173045",
+      "hash": "sha256:9bc5fe765e3077d4316f259668bf7c51bc2fdd179a5dbaade1d39ae1ee779f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeVerwandtschaftVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "751",
+      "dokumentnummer": "NOR40172969",
+      "hash": "sha256:b979e7570764468f0699e29be670ca3f8f8a8126fbb1e9523feb64d89fd2028b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbfolgeVerwandtschaftVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "747",
+      "dokumentnummer": "NOR40173043",
+      "hash": "sha256:2e438622bc606375caeaa2656ae23fab84decf1abc75cd71a27ff8bc6355b47f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbrechtUnterhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "777",
+      "dokumentnummer": "NOR40172991",
+      "hash": "sha256:4aa3ab20d3b936fa28ddde3cd98810d379b97506cc1e492b96a25a2bc80e80b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbrechtUnterhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "729",
+      "dokumentnummer": "NOR40172955",
+      "hash": "sha256:6320648cddde55f3709ea410089bfe8ecd86ff02d86ea0c6ac4c87141d1c5dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilEnterbungVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "769",
+      "dokumentnummer": "NOR40172982",
+      "hash": "sha256:1f9476a7d7e5c3de4ae71f7043bb693c55269a386ce443d0f254b92c88230618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilEnterbungVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "774",
+      "dokumentnummer": "NOR40172988",
+      "hash": "sha256:23f9974621647949c82d62da0b27477f9801cd865dcb84deca7080a3c00ff909",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilEnterbungVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "775",
+      "dokumentnummer": "NOR40172989",
+      "hash": "sha256:b012690e8d42fb020a367b0b2164d0c78e31a9fb4a9e31b6c9618d0f3b5ebb5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilEnterbungVermutung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "761",
+      "dokumentnummer": "NOR40172974",
+      "hash": "sha256:a1febdc49a6f6a9cbf5896d5ed81f4ad2cc7dd3a84dd09c0627cb561d8b01ca0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilErfuellungDeckung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "762",
+      "dokumentnummer": "NOR40172975",
+      "hash": "sha256:19222993848d84aa50a6072ee6ee343d2ac6ce26b59bd3d9cd14ee223f01891a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilErfuellungDeckung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "763",
+      "dokumentnummer": "NOR40172976",
+      "hash": "sha256:8d585e116101674de937530785d0ea40ef90ff680d3a2d0d0c28b0c8cd3753f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilErfuellungDeckung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "764",
+      "dokumentnummer": "NOR40172977",
+      "hash": "sha256:af4c509e4df0048dcd971542c4a8b51dc9d8161b17cb2ea2db630ad3c7fdb512",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilErfuellungDeckung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "780",
+      "dokumentnummer": "NOR40172994",
+      "hash": "sha256:7551fd2937f1b100756b5e24b8c430c3db648381cbaa04fd873b2680a32d59d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilErfuellungDeckung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "765",
+      "dokumentnummer": "NOR40172978",
+      "hash": "sha256:ff87ceb18a1b41d82a4a68fc56731d70a72399b4dbe2897963130722a1a74f32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilFaelligkeitStundung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "766",
+      "dokumentnummer": "NOR40172979",
+      "hash": "sha256:894f05410c227b62cb99f7b28fe907597f769de31a873d381ba32e73e4524bd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilFaelligkeitStundung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "767",
+      "dokumentnummer": "NOR40172980",
+      "hash": "sha256:ae349e3be4e2c2b66616bc85e345599ac958baed6850482e7ddcbf335d9a2190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilFaelligkeitStundung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "768",
+      "dokumentnummer": "NOR40172981",
+      "hash": "sha256:49c730e55c7c3a184ddeddb544c691c648fc40094ebc5233f4fe4acb2306bf6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilFaelligkeitStundung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "778",
+      "dokumentnummer": "NOR40172992",
+      "hash": "sha256:b0f3a36d63b8e1a6a126999668f18f6c8db385040a5c819a6a8a1789ecf91ddb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilBerechnungAuskunft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "779",
+      "dokumentnummer": "NOR40172993",
+      "hash": "sha256:72f363b47baca5186443a1183ee5259d87acc5dff52df70f58f7634dc3d604d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilBerechnungAuskunft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "786",
+      "dokumentnummer": "NOR40173000",
+      "hash": "sha256:456ca7cfa5eb9bf73cb87312d1cde5b647a556994bd4a7a8d107e285dc6b2057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilBerechnungAuskunft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "792",
+      "dokumentnummer": "NOR40173006",
+      "hash": "sha256:4d53f0ac405f5b458bad987db4cd296bfa7b04bfd03a0064b514830e3291f1b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflichtteilBerechnungAuskunft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "806",
+      "dokumentnummer": "NOR40173017",
+      "hash": "sha256:45fed9b6ca098d9a4e946ac37cf01f60c2e63896251d8815c83a0094d77ac221",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbantrittBindungInventar.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "807",
+      "dokumentnummer": "NOR40173018",
+      "hash": "sha256:ccd2b823a9daa25624a883c39d4afce3b7004c77651ad0761465091230cd00b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbantrittBindungInventar.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "808",
+      "dokumentnummer": "NOR40173019",
+      "hash": "sha256:3d4656340b5f8bb3a36f43ec0b03d85090320d68cac8a10ef0c9507787e0c6d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbantrittBindungInventar.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "809",
+      "dokumentnummer": "NOR40173020",
+      "hash": "sha256:ef0471c9319b94e9e6c0267066539af426d2e20fcdb9720fa7bb4316b5490246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErbantrittBindungInventar.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "810",
+      "dokumentnummer": "NOR40173021",
+      "hash": "sha256:90712fdbf9a862d18ead2ceab9d5c30fa6c7a3e12f5e5cef99465d7d3cff039c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerlassenschaftVorkehrungenGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "811",
+      "dokumentnummer": "NOR40173022",
+      "hash": "sha256:14906ffe8f255d148afb237cae68757c69adf2079407f486a0c822760de5677e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerlassenschaftVorkehrungenGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "812",
+      "dokumentnummer": "NOR40173023",
+      "hash": "sha256:719acc64d4ecd764592555e2df9cc7bdf3f40a6bca37ea99bda4e6d49897a9f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerlassenschaftVorkehrungenGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "813",
+      "dokumentnummer": "NOR40173024",
+      "hash": "sha256:830562f4dc4f75ff4e6417c7c6e78c26a8dc4c59da66c91253ebf8c19a1bc29d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerlassenschaftVorkehrungenGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "814",
+      "dokumentnummer": "NOR40173025",
+      "hash": "sha256:3dad5b1b0fd30159c030447a4cdecf7b4fc261d124a9d5dba5f2bca7c6448df6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerlassenschaftVorkehrungenGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "815",
+      "dokumentnummer": "NOR40173026",
+      "hash": "sha256:ba73d004166b4637ae4884847f00e553935afea8cead3596017220e49f3d5899",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerlassenschaftVorkehrungenGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "816",
+      "dokumentnummer": "NOR40173027",
+      "hash": "sha256:b75e662ac542d91ffc31ae107b08028df537ce62a98180da7279d49dff4a1305",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentsvollstreckerEinantwortung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "817",
+      "dokumentnummer": "NOR40173028",
+      "hash": "sha256:52420ce7890a01d60f90a6a6c43ae2b8aa79af055cb0af819ef989c16e2334af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentsvollstreckerEinantwortung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "819",
+      "dokumentnummer": "NOR40173029",
+      "hash": "sha256:aba06cf4067d53f4c174e6cb6fb77eb35c77073a44a3d0bf53a1d5133ee065a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentsvollstreckerEinantwortung.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
