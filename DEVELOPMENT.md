@@ -28,7 +28,7 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 
 **Beiträge brauchen ein Review.** Jeder Beitrag, auch von einem Agenten, wird vor dem Mergen an den Quellen geprüft (CONTRIBUTING.md). Reviews stehen im Verzeichnis `reviews/`.
 
-**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen mit `site/build.py` erzeugt (bis der Umstieg auf Astro abgeschlossen ist, siehe unten); die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
+**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen gebaut: `site/build.py` liefert die Daten, Astro (`web/`) baut die Seiten (seit dem Umschalten, U5; siehe unten); die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
 
 ## Lean-Modulsystem (`module`-Header): nicht verwendet
 
@@ -58,7 +58,8 @@ Lazy Loading. URLs, „nichts von fremden Servern“ und „ohne JavaScript lesb
 Python; künftig braucht, wer an der Seite arbeitet, auch Node und pnpm. Die Lean-Arbeit und ihr Gate kommen ohne aus.
 
 **Stand:** Konzept in [konzepte/astro-umstieg.md](konzepte/astro-umstieg.md) (Architektur, Schritte U0 bis U6, Gate, Entscheidungen).
-Bis zum Umschalten (U5) veröffentlicht `site/build.py` die Seite wie bisher; seit U1 baut CI sie zusätzlich mit Astro und vergleicht.
+Seit dem Umschalten (U5) veröffentlicht `docs.yml` den Bau mit Astro (`web/dist`, dazu `docs/` und `leanviz/`); `site/build.py` liefert
+die Daten und baut zum Vergleich weiter die alte Fassung (Gleichstand-Prüfung vor dem Veröffentlichen, bis der HTML-Teil von `build.py` wegfällt).
 
 **Werkzeuge (seit U1):** Node 24 (`web/.nvmrc`), pnpm über Corepack (Version im Feld `packageManager` von `web/package.json`),
 Astro 7, TypeScript 6 (TypeScript 7 passt noch nicht zu `@astrojs/check`), keine UI-Bibliothek. Versionen exakt, `web/pnpm-lock.yaml`

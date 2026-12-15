@@ -1475,6 +1475,7 @@ DATEN_SEITEN: list[dict] = []
 DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
 DATEN_STEUERN: list[dict] = []   # je Steuergruppe eine Seite (steuern_daten)
 DATEN_GRUNDRECHTE: list[dict] = []   # je Katalog eine Seite (grundrechte_daten)
+DATEN_UMFANG: dict = {}   # Daten der Umfangskarte (karte.html), als statische Datei nachgeladen (tools/umfang_karte.py, karte_daten)
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
@@ -1826,9 +1827,10 @@ def grundrechte_daten(liste: list[dict]) -> list[dict]:
     return aus
 
 
-def umfang_karte_block() -> str:
+def umfang_karte_block(astro: bool = False) -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
-    (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
+    (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`. Mit `astro` (zweiter Durchgang für Astro)
+    ein Einschub für `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen), danach die Rangliste."""
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
@@ -1838,7 +1840,10 @@ def umfang_karte_block() -> str:
     liste = json.loads((ROOT / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
     seiten = {g["gesetzesnummer"]: f"gesetze/{g['kurz'].lower()}.html" for g in liste
               if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
-    return umfang_karte.interaktiv(umfang, stand, seiten)
+    if not astro:
+        return umfang_karte.interaktiv(umfang, stand, seiten)
+    DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
+    return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}}, "")
 
 
 
@@ -1938,6 +1943,9 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     (ziel / "grundrechte").mkdir(exist_ok=True)
     for k in DATEN_GRUNDRECHTE:
         (ziel / "grundrechte" / f"{k['id']}.json").write_text(json.dumps(k, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if DATEN_UMFANG:  # nachgeladen von web/src/scripts/umfangkarte.ts, darum als statische Datei
+        (ziel / "statisch" / "umfang-karte.json").write_text(json.dumps(DATEN_UMFANG, ensure_ascii=False, separators=(",", ":")),
+                                                             encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
 
@@ -2064,6 +2072,8 @@ def main() -> None:
                 text = text.replace(f"<!-- {name} -->", erzeugen())
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
+        if zweiter and "<!-- UMFANG_KARTE -->" in text:  # sonst erst nach Markdown (`nach_md`)
+            text = text.replace("<!-- UMFANG_KARTE -->", umfang_karte_block(astro=True))
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:

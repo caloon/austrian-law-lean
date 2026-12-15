@@ -162,7 +162,8 @@ Bitte sparsam abfragen; größere Abrufe ersucht das RIS vorab per E-Mail zu mel
 ## Beiträge
 
 Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wir bitten, steht in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md). Wer einen eigenen KI-Agenten mithelfen lässt, gibt ihm
+[MITMACHEN.md](MITMACHEN.md) als Einstieg.
 
 ## Quellen und Lizenzen
 
