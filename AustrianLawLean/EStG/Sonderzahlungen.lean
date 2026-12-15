@@ -4,7 +4,9 @@ import AustrianLawLean.EStG.Tarif
 # Sonderzahlungen, Jahressechstel und Abfertigungen (§ 67 EStG 1988)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40280879`); für 2027
-Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`). Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
+Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`).
+
+Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
 lit e erfasst dann auch „Zahlungen für Pensionsabfindungen aus Pensionskassen auf Grundlage von § 7 Abs. 2a
 Pensionskassenvorsorgegesetz“ (Hälfte des Steuersatzes); Abs 8 ist nicht modelliert, der übrige Wortlaut ist gleich.
 
@@ -104,7 +106,7 @@ open Tarif (teil)
     @key p67/abs1/satz3 -/
 structure Werte where
   jahr : Nat
-  /-- § 67 Abs 1 Satz 2 und § 41 Abs 4 Satz 2: „2 615 Euro“ (2027: 2 675). -/
+  /-- § 67 Abs 1 Satz 3 (nach der Zählung von `tools/saetze.py`; im Gesetz der zweite Satz) und § 41 Abs 4 Satz 2: „2 615 Euro“ (2027: 2 675). -/
   freigrenzeEuro : Nat
   /-- § 41 Abs 4 Satz 4: „2 490 Euro“ (2027: 2 547). -/
   grenze30Euro : Nat
@@ -193,7 +195,7 @@ structure Aufteilung where
   svAbzug : Nat
   deriving DecidableEq, Repr
 
-/-- § 67 Abs 1 Satz 2: Die Begünstigung unterbleibt, wenn das Jahressechstel höchstens die
+/-- § 67 Abs 1 Satz 3 (Zählung wie oben): Die Begünstigung unterbleibt, wenn das Jahressechstel höchstens die
     Freigrenze beträgt. -/
 def begruenstigt (w : Werte) (laufendJahrCent : Nat) : Bool :=
   100 * w.freigrenzeEuro < jahressechstel laufendJahrCent
@@ -306,7 +308,7 @@ theorem dienstzeit_monoton {a b : Nat} (h : a ≤ b) : dienstzeitZwoelftel a ≤
   unfold dienstzeitZwoelftel
   (repeat' split) <;> omega
 
-/-- § 67 Abs 6 Z 1 bis 3: Der mit 6 % zu besteuernde Teil einer freiwilligen Abfertigung (in Cent):
+/-- § 67 Abs 6 Z 1 bis 3: Der mit 6 % zu besteuernde Teil einer **freiwilligen Abfertigung** (in Cent; Z 2 gilt nur für freiwillige Abfertigungen, für Abfindungen gilt nur Z 1, siehe `SonstigeBezuegeSteuersaetze.abs6Beguenstigt`):
     Z 1 ein Viertel der laufenden Bezüge der letzten zwölf Monate, höchstens das Neunfache der
     monatlichen Höchstbeitragsgrundlage; dazu Z 2 der Dienstzeit-Betrag (Zwölftel der laufenden
     Bezüge, höchstens die dreifache Höchstbeitragsgrundlage mal der Zahl der Zwölftel), vermindert

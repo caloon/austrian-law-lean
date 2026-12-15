@@ -36,12 +36,12 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtsprec
   Lohnzahlungszeitraum von einem Monat hat den Faktor 12, einer von einem Tag den Faktor 360, einer von einer Woche (sieben Tage) 360/7.
 * **Ein Jahreszeitraum rechnet nicht um (`ein_jahr_faktor_eins`):** Bei zwölf Monaten (360 Tage) ist der Hochrechnungsfaktor eins; die Lohnsteuer des
   Zeitraums ist dann die Jahressteuer abzüglich der Absetzbeträge.
-* **Rundung auf Cent halb auf (`runde_halb_auf`):** Das Gesetz sagt „auf volle Cent zu runden“; das Modell rundet kaufmännisch (halbe Cent auf).
+* **Rundung auf Cent (`runde_halb_auf`):** Das Gesetz sagt „auf volle Cent zu runden“ und nennt keine Rundungsart; das Modell rundet kaufmännisch (halbe Cent auf), siehe Annahmen.
 * **Absetzbeträge können die Steuer übersteigen:** Das Modell liefert dann einen negativen Betrag (`Int`), weil § 66 keine Untergrenze nennt
   (`lohnsteuer_ohne_absetzbetrag_nicht_negativ`: ohne Absetzbeträge nie negativ).
 * **Mehr Lohn, nie weniger Lohnsteuer (`lohnsteuer_monoton`):** bei gleichem Zeitraum, gleichen Abzügen und Absetzbeträgen.
 
-**Annahmen:** Beträge in Cent; die Steuer des Tarifs exakt in Hundertstel Cent (`Tarif.steuerGenau`), erst die Lohnsteuer des Zeitraums wird auf Cent gerundet.
+**Annahmen:** Rundung „auf volle Cent“ als kaufmännische Rundung (Lesart; der Text nennt keine Rundungsart). Beträge in Cent; die Steuer des Tarifs exakt in Hundertstel Cent (`Tarif.steuerGenau`), erst die Lohnsteuer des Zeitraums wird auf Cent gerundet.
 Das hochgerechnete Jahreseinkommen wird auf ganze Cent abgerundet (der Text sagt dazu nichts). Übersteigen die Abzüge das hochgerechnete Einkommen, schneidet das
 Modell bei null ab. Der Lohnzahlungszeitraum ist in ganzen Monaten oder Kalendertagen (einschließlich arbeitsfreier Tage) gegeben. Welche Beträge „auf das gesamte Jahr bezogen“ sind
 (Abs 2 Satz 2), ist Eingabe (`jahresbetraegeCent`).

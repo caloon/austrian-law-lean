@@ -5,6 +5,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # Abzüge vom Arbeitslohn vor dem Lohnsteuertarif und Nettolohnvereinbarung (§§ 62 und 62a EStG 1988)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 62 (`NOR40274893`), § 62a (`NOR40190138`).
+
 Ab 1. Jänner 2027 gilt § 62 in der Fassung `NOR40280836` (RIS, abgerufen am 15. Dezember 2026 mit Stichtag 1. Jänner 2027): Der
 Text bis Z 11 ist gleich, dazu kommt als Z 12 „ein gemäß § 105a zustehender Aktivitätsfreibetrag, wenn der Steuerpflichtige erklärt, dass die
 Voraussetzungen vorliegen und entsprechende Nachweise vorlegt“; Z 12 ist nicht modelliert, die Rechenkette der Z 1 bis 11 bleibt gleich.
@@ -75,6 +76,11 @@ ab; das Gesetz sagt dazu nichts (`bemessungsgrundlage`). § 62a Z 1 „nicht vor
 
 * Z 12 ab 1. Jänner 2027 (Aktivitätsfreibetrag nach § 105a) und die Höhe der in Z 1, 2, 6, 9, 11 genannten Beträge (Verweise auf andere Bestimmungen).
 * § 62a: Wie hoch der Bruttolohn bei einem Nettoarbeitslohn ist (Hochrechnung), nennt der Text nicht; das Modell sagt nur, ob die Fiktion gilt.
+
+## Mutationstest
+
+`tools/mutiere.py`: 44 Mutanten, 41 gültig, 38 getötet. Überlebende (3), äquivalent: `abzugZ4` und `abzugZ5` sind gleich gebaut (§ 62 Z 4 und Z 5 haben dieselbe Struktur „soweit nicht auf Bezüge mit festem Steuersatz entfallend“); ihre Vertauschung ändert kein Ergebnis.
+`nettolohnZ3` hat keinen gültigen Mutanten (Typfehler bei jeder Änderung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -225,7 +231,8 @@ def abzugssumme (a : Abzuege) : Nat :=
   abzugZ4 a.beitraegeZ4Cent a.z4AufFesteBezuegeCent + abzugZ5 a.wohnbaufoerderungCent a.z5AufFesteBezuegeCent +
   a.z6Cent + a.rueckzahlungCent + a.freibetragsbescheidCent + a.zuzugsfreibetragCent + abzugZ10 a.z10 + a.z11Cent
 
-/-- Die Bemessungsgrundlage für den Lohnsteuertarif: der Arbeitslohn nach den Abzügen (null, wenn die Abzüge den Lohn übersteigen; Annahme). -/
+/-- Der Arbeitslohn eines Zeitraums nach den Abzügen (null, wenn die Abzüge den Lohn übersteigen; Annahme). **Nur für Zeiträume, in denen alle Abzüge auf den Zeitraum bezogen sind:** Nach § 66 Abs 2 Satz 2 sind auf das ganze Jahr
+    bezogene Beträge erst nach der Hochrechnung abzuziehen; sie gehören in `Lohnsteuertarif.lohnsteuerCent` (Parameter `jahresbetraegeCent`), nicht hierher. Wer diese Summe als `arbeitslohnCent` in `lohnsteuerCent` einsetzt und jahresbezogene Posten darin hat, rechnet um den Hochrechnungsfaktor falsch. -/
 def bemessungsgrundlage (arbeitslohnCent : Nat) (a : Abzuege) : Nat := arbeitslohnCent - abzugssumme a
 
 /-- Muster mit Zweierpotenzen, damit jede Vertauschung der Posten auffällt: Z 1 = 1, Z 2 = 2, Z 3 = 4 + 8 (Pflicht 5 abzüglich 1 fest, freiwillig 8),

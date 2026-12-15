@@ -1,10 +1,12 @@
 import AustrianLawLean.EStG.Sonderzahlungen
 import AustrianLawLean.EStG.Lohnsteuertarif
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Sonstige Bezüge: Abfertigungen, Nachzahlungen, Vergleichssummen und Veranlagung (§ 67 EStG 1988, Ergänzung)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40280879`).
+
 Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026): Abs 8 lit e erfasst dann auch Pensionsabfindungen aus Pensionskassen nach
 § 7 Abs 2a PKG, der übrige Wortlaut ist gleich (so schon im Kopf von `Sonderzahlungen`); das Modell rechnet nach der Fassung bis 31. 12. 2027.
 
@@ -120,23 +122,39 @@ heutigen Wortlaut nicht.
 * **Eine feste Rate, kein fester Satz (`fester_steuersatz_nach_satz3`):** Als „fester Steuersatz“ gelten nach Abs 9 Satz 3 auch die vervielfachte Tariflohnsteuer der Abs 3 und 4 und die
   Tariflohnsteuer des Abs 8 lit e und f; sie bleiben bei der Veranlagung außer Betracht, Abs 11 (Anwendung von Abs 1, 2, 6 und 8) bleibt daneben bestehen
   (`anwendbar_bei_veranlagung`).
+* **Nachzahlungen nur unter Voraussetzungen (`nachzahlungsweg_monoton`):** lit c Satz 1 und 2 gelten für abgelaufene Kalenderjahre ohne willkürliche Verschiebung; „willkürlich“ ist eine Wertung (Voreinstellung offen), bei Willkür oder anderen Fällen schweigt lit c (`nichtGeregelt`).
+* **Abfindungen nur mit Z 1 (`abfindung_nur_z1`):** Z 2 (Dienstzeit-Betrag) gilt nur für freiwillige Abfertigungen; `abs6Aufteilung` unterscheidet die Art.
 * **Abs 7 ist aufgehoben** (Anmerkung: „Abs. 7 aufgehoben durch BGBl. I Nr. 118/2015“); der Schlüssel dieser Zeile ist in der Gliederung `abs6/satz1`, er teilt sich ihn mit dem Eingangssatz von Abs 6.
+
+**Satzzählung:** „Satz n“ folgt der Zählung von `tools/saetze.py` (sie trennt § 67 Abs 1 nach „13. und 14.“), im Gesetz sind es einen Satz weniger; die Schlüssel (`abs1/satz3` für „Die Besteuerung … unterbleibt“) gelten in `Sonderzahlungen` und hier gleich.
 
 **Annahmen:** Beträge in Cent, Prozentsätze ganzzahlig und abgerundet (Rundung nach dem Gesetz nicht modelliert), Fünftel abgerundet. Monatsbezüge: Das Jahressechstel wird bei
 monatlicher Zahlung mit dem Faktor 12 durch die Zahl der Monate umgerechnet. Der Neunfache der Höchstbeitragsgrundlage (§ 108 ASVG) ist Parameter. Die Lesart der Dienstzeit
 und der „Mehrfaches“-Abfertigung ist im Modul `Sonderzahlungen` festgelegt. „Wie ein laufender Bezug“ (Abs 10) wird als Unterschied der Lohnsteuer des Kalendermonats mit und ohne
 Bezug gerechnet (Lesart; der Text nennt kein Rechenverfahren). Beim halben Steuersatz (Abs 8 lit e und f) ist der Satz der Quotient aus Lohnsteuer und Bezug bei gleichmäßiger Verteilung
-auf zwölf Monate (Lesart).
+auf zwölf Monate (Lesart); dabei ist die Tariflohnsteuer die des Lohnsteuertarifs ohne Jahresbeträge und ohne Absetzbeträge (ein Monatsanteil von einem Zwölftel des Bezugs), die Monatssteuer wird auf Cent
+gerundet (kaufmännisch, § 66), der Quotient abgerundet; Beispiele mit ungeraden Beträgen belegen die Rundung (`steuer_beispiele`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p67/abs6/z4/satz1: Beweislastregel (der Arbeitnehmer erbringt den Nachweis über Dienstzeit und frühere Abfertigungen) ohne Tatbestand und ohne Rechenwert; die nachgewiesene Dienstzeit und die früheren Abfertigungen sind Eingaben in `Sonderzahlungen.beguenstigtCent`.
 * @nicht-modelliert p67/abs6/z4/satz2: Aktenführungspflicht des Arbeitgebers (Nachweis zum Lohnkonto nach § 76) ohne Tatbestand, Frist oder Rechenwert.
 
+## Mutationstest
+
+`tools/mutiere.py`: 203 Mutanten, 189 gültig, 186 getötet. Überlebende (3), äquivalent: In `halberSteuersatzSteuerCent` ist der Zweig `none` unerreichbar (der Zeitraum „ein Monat“ liefert immer ein Ergebnis); bei einem Monatsanteil von einem Cent ist die Steuer in beiden Lesarten null;
+in `sozialplanBasis` ändert `betrag + schon` statt `betrag - schon` im zweiten `min` nichts, weil die Subtraktion bei null abschneidet. Die früheren Überlebenden bei `zusatzLohnsteuer` (Tausch von Jahresbetrag und Absetzbetrag) und
+bei den 1-Cent-Änderungen in `halberSteuersatzSteuerCent` waren nicht äquivalent und sind durch `steuer_beispiele` getötet. Satz ohne brechenden Mutanten: `nachzahlungsweg_monoton` (Monotonie über alle Wertungen; der Mutator erzeugt keinen Mutanten, der sie bricht). `nachzahlung`
+hat keinen gültigen Mutanten (Typfehler bei jeder Änderung).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-! ## Allgemeines: sechs Prozent und Lohnsteuer wie bei einem laufenden Bezug -/
 
@@ -151,7 +169,7 @@ def lohnsteuerMonat (t : Tarif.Tarif) (monatslohnCent jahresbetraegeCent absetzb
   Lohnsteuertarif.lohnsteuerCent t (.monate 1) monatslohnCent 0 jahresbetraegeCent absetzbetraegeCent
 
 /-- § 67 Abs 10 Satz 1: Ein sonstiger Bezug nach Abs 10 wird wie ein laufender Bezug im Zeitpunkt des Zufließens nach dem Lohnsteuertarif des
-    jeweiligen Kalendermonats besteuert: die zusätzliche Lohnsteuer ist die Lohnsteuer des Monatslohns samt Bezug minus die Lohnsteuer des Monatslohns (Lesart).
+    jeweiligen Kalendermonats besteuert: die zusätzliche Lohnsteuer ist die Lohnsteuer des Monatslohns samt Bezug minus die Lohnsteuer des Monatslohns (Lesart). Die Absetzbeträge kürzen sich dabei bis auf die Rundung heraus; die Jahresbeträge ändern die Tarifstufe (Beispiele in `steuer_beispiele`).
     @key p67/abs10/satz1 -/
 def zusatzLohnsteuer (t : Tarif.Tarif) (monatslohnCent sonstigerBezugCent jahresbetraegeCent absetzbetraegeCent : Nat) : Option Int :=
   match lohnsteuerMonat t (monatslohnCent + sonstigerBezugCent) jahresbetraegeCent absetzbetraegeCent,
@@ -483,21 +501,47 @@ structure Abs6Aufteilung where
   wieLaufenderCent : Nat
   deriving DecidableEq, Repr
 
-/-- § 67 Abs 6 Z 5 und 6: Der Betrag bis zum begünstigten Ausmaß (`Sonderzahlungen.beguenstigtCent`) wird mit 6 % besteuert, ohne dass Abs 2 (Jahressechstel) ihn begrenzt; was darüber liegt, ist wie ein
+/-- Die Art des Bezugs nach Abs 6 Eingangssatz: freiwillige Abfertigung oder Abfindung (Z 2 gilt nur für freiwillige Abfertigungen). -/
+inductive Abs6Art where
+  | freiwilligeAbfertigung
+  | abfindung
+  deriving DecidableEq, Repr
+
+/-- § 67 Abs 6 Z 1 und Z 2 Satz 1: Das begünstigte Ausmaß. Nach Z 1 gilt für alle Bezüge des Eingangssatzes ein Viertel der laufenden Bezüge der letzten zwölf Monate, höchstens das Neunfache der Höchstbeitragsgrundlage;
+    „über das Ausmaß der Z 1 hinaus“ kommt bei freiwilligen Abfertigungen der Dienstzeit-Betrag der Z 2 dazu (`Sonderzahlungen.beguenstigtCent`), bei Abfindungen nicht (die Stellen-Schlüssel stehen bei `Sonderzahlungen.beguenstigtCent`). -/
+def abs6Beguenstigt (art : Abs6Art) (hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent : Nat) : Nat :=
+  match art with
+  | .freiwilligeAbfertigung => Sonderzahlungen.beguenstigtCent hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent
+  | .abfindung => min (laufend12Cent / 4) (9 * hbgMonatCent)
+
+/-- Bei Abfindungen zählt nur Z 1: Das ist das begünstigte Ausmaß einer Abfertigung ohne Dienstzeit-Betrag (Dienstzeit 0, nichts erhalten). -/
+theorem abfindung_nur_z1 (h l : Nat) : abs6Beguenstigt .abfindung h l 0 0 = Sonderzahlungen.beguenstigtCent h l 0 0 := by
+  unfold abs6Beguenstigt Sonderzahlungen.beguenstigtCent
+  have : Sonderzahlungen.dienstzeitZwoelftel 0 = 0 := by decide
+  simp [this]
+
+/-- § 67 Abs 6 Z 5 und 6: Der Betrag bis zum begünstigten Ausmaß wird mit 6 % besteuert, ohne dass Abs 2 (Jahressechstel) ihn begrenzt; was darüber liegt, ist wie ein
     laufender Bezug zu besteuern.
     @key p67/abs6/z5
     @key p67/abs6/z6 -/
-def abs6Aufteilung (beguenstigtCent betragCent : Nat) : Abs6Aufteilung :=
-  { sechsProzentBasisCent := min betragCent beguenstigtCent, wieLaufenderCent := betragCent - min betragCent beguenstigtCent }
+def abs6Aufteilung (art : Abs6Art) (hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent betragCent : Nat) : Abs6Aufteilung :=
+  let g := abs6Beguenstigt art hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent
+  { sechsProzentBasisCent := min betragCent g, wieLaufenderCent := betragCent - min betragCent g }
 
 /-- Die 6 % auf den begünstigten Teil in Cent. -/
-def abs6SteuerCent (beguenstigtCent betragCent : Nat) : Nat := sechsProzentCent (abs6Aufteilung beguenstigtCent betragCent).sechsProzentBasisCent
+def abs6SteuerCent (art : Abs6Art) (hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent betragCent : Nat) : Nat :=
+  sechsProzentCent (abs6Aufteilung art hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent betragCent).sechsProzentBasisCent
 
-/-- Beispiele zu Z 5 bis 7 und zum Eingangssatz: ein Betrag unter dem begünstigten Ausmaß wird ganz mit 6 % besteuert, ein Betrag darüber geteilt; die Bedingungen des Eingangssatzes. -/
+/-- Beispiele zu Z 1, 2, 5 bis 7 und zum Eingangssatz: Laufende Bezüge 42 000 Euro, 12 Dienstjahre, Höchstbeitragsgrundlage 6 000 Euro. Eine freiwillige Abfertigung hat 24 500 Euro begünstigt (Z 1 und Z 2), eine
+    Abfindung nur 10 500 Euro (Z 1); bei 30 000 Euro Betrag wird geteilt; die Bedingungen des Eingangssatzes. -/
 theorem abs6_beispiele :
-    abs6Aufteilung 2450000 1000000 = { sechsProzentBasisCent := 1000000, wieLaufenderCent := 0 } ∧
-    abs6Aufteilung 2450000 3000000 = { sechsProzentBasisCent := 2450000, wieLaufenderCent := 550000 } ∧
-    abs6SteuerCent 2450000 3000000 = 147000 ∧
+    abs6Aufteilung .freiwilligeAbfertigung 600000 4200000 12 0 1000000 = { sechsProzentBasisCent := 1000000, wieLaufenderCent := 0 } ∧
+    abs6Aufteilung .freiwilligeAbfertigung 600000 4200000 12 0 3000000 = { sechsProzentBasisCent := 2450000, wieLaufenderCent := 550000 } ∧
+    abs6Aufteilung .abfindung 600000 4200000 12 0 3000000 = { sechsProzentBasisCent := 1050000, wieLaufenderCent := 1950000 } ∧
+    abs6Aufteilung .abfindung 600000 4200000 12 0 500000 = { sechsProzentBasisCent := 500000, wieLaufenderCent := 0 } ∧
+    abs6SteuerCent .freiwilligeAbfertigung 600000 4200000 12 0 3000000 = 147000 ∧
+    abs6SteuerCent .abfindung 600000 4200000 12 0 3000000 = 63000 ∧
+    abs6Beguenstigt .abfindung 100000 4200000 12 0 = 900000 ∧
     abs6Anwendbar true false false = true ∧ abs6Anwendbar false false false = false ∧
     abs6Anwendbar true true false = false ∧ abs6Anwendbar true false true = false ∧
     abs6GiltFuerZeitraum false = true ∧ abs6GiltFuerZeitraum true = false := by
@@ -536,7 +580,7 @@ def vergleichssumme (betragCent svAbzugCent hoechstbeitragsgrundlageMonatCent : 
 def kuendigungsentschaedigung (betragCent svAbzugCent hoechstbeitragsgrundlageMonatCent : Nat) : FuenftelZerlegung :=
   fuenftel betragCent svAbzugCent (some hoechstbeitragsgrundlageMonatCent)
 
-/-- § 67 Abs 8 lit c Satz 1 und 2: Nachzahlungen für abgelaufene Kalenderjahre (ohne willkürliche Verschiebung, soweit nicht nach Abs 3 oder 6 fest besteuert): nach Abzug der Beiträge ein Fünftel
+/-- § 67 Abs 8 lit c Satz 1 und 2: Nachzahlungen für abgelaufene Kalenderjahre (ohne willkürliche Verschiebung, soweit nicht nach Abs 3 oder 6 fest besteuert; diese Voraussetzungen prüft `nachzahlungsweg`, hier ist nur die Zerlegung): nach Abzug der Beiträge ein Fünftel
     steuerfrei (ohne Obergrenze), Rest nach Abs 10 im Kalendermonat der Zahlung.
     @key p67/abs8/litc/satz1
     @key p67/abs8/litc/satz2 -/
@@ -559,18 +603,41 @@ theorem fuenftel_beispiele :
     vergleichssummeBvKasse 100000 = (100000, 0) := by
   decide
 
-/-- Wie eine Nachzahlung für das laufende Kalenderjahr zu behandeln ist (lit c Satz 3). -/
+/-- Wie eine Nachzahlung zu behandeln ist (lit c). -/
 inductive Nachzahlungsweg where
-  /-- Die Lohnsteuer ist durch Aufrollen der in Betracht kommenden Lohnzahlungszeiträume zu berechnen. -/
+  /-- Satz 3: Die Lohnsteuer ist durch Aufrollen der in Betracht kommenden Lohnzahlungszeiträume zu berechnen. -/
   | aufrollen
-  /-- Nach lit c Satz 1 und 2 im Kalendermonat der Zahlung. -/
+  /-- Satz 1 und 2: im Kalendermonat der Zahlung nach Abs 10, mit dem steuerfreien Fünftel. -/
   | monatDerZahlung
+  /-- lit c regelt den Fall nicht (zum Beispiel Nachzahlung für ein abgelaufenes Jahr mit willkürlicher Verschiebung): Abs 10 oder anderes, der Text sagt es nicht. -/
+  | nichtGeregelt
+  /-- Das Merkmal „willkürlich“ ist nicht entschieden. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 67 Abs 8 lit c Satz 3: Soweit die Nachzahlungen laufenden Arbeitslohn für das laufende Kalenderjahr betreffen, ist die Lohnsteuer durch Aufrollen zu berechnen.
+instance : Verfeinerbar Nachzahlungsweg := Verfeinerbar.flach Nachzahlungsweg.offen
+
+/-- § 67 Abs 8 lit c Satz 1 bis 3: Betrifft die Nachzahlung laufenden Arbeitslohn für das laufende Kalenderjahr, ist aufzurollen (Satz 3); eine Nachzahlung für abgelaufene Kalenderjahre ohne willkürliche
+    Verschiebung wird im Kalendermonat der Zahlung erfasst (Satz 1 und 2). „Willkürlich“ ist ein unbestimmter Rechtsbegriff (`Wertung`, Voreinstellung `.offen`); bei feststehender Willkür und für alles andere schweigt lit c.
     @key p67/abs8/litc/satz3 -/
-def nachzahlungsweg (betrifftLaufendenLohnDesLaufendenJahres : Bool) : Nachzahlungsweg :=
-  if betrifftLaufendenLohnDesLaufendenJahres then .aufrollen else .monatDerZahlung
+def nachzahlungsweg (betrifftLaufendenLohnDesLaufendenJahres fuerAbgelaufenesJahr : Bool) (willkuerlicheVerschiebung : Wertung := .offen) : Nachzahlungsweg :=
+  if betrifftLaufendenLohnDesLaufendenJahres then .aufrollen
+  else if fuerAbgelaufenesJahr then
+    match willkuerlicheVerschiebung with
+    | .nein => .monatDerZahlung
+    | .ja => .nichtGeregelt
+    | .offen => .offen
+  else .nichtGeregelt
+
+/-- **Monotonie:** Wird „willkürlich“ entschieden, ändert das ein bereits entschiedenes Ergebnis nicht. -/
+theorem nachzahlungsweg_monoton (a b : Bool) :
+    Monoton (fun w : Wertung => nachzahlungsweg a b w) := by
+  intro w w' h
+  have h' : w = Wertung.offen ∨ w = w' := h
+  change nachzahlungsweg a b w = Nachzahlungsweg.offen ∨ nachzahlungsweg a b w = nachzahlungsweg a b w'
+  rcases h' with rfl | rfl
+  · cases a <;> cases b <;> simp [nachzahlungsweg]
+  · right; rfl
 
 /-- Die Art des Bezugs bei Ersatzleistungen (lit d). -/
 inductive Lohnart where
@@ -586,7 +653,9 @@ def ersatzleistungEinordnung (betrifftLaufendenArbeitslohn : Bool) : Lohnart :=
 
 /-- Die beiden Wege nach lit c Satz 3 und die beiden Einordnungen nach lit d. -/
 theorem ersatzleistung_nachzahlung_beispiele :
-    nachzahlungsweg true = .aufrollen ∧ nachzahlungsweg false = .monatDerZahlung ∧
+    nachzahlungsweg true true = .aufrollen ∧ nachzahlungsweg true false .nein = .aufrollen ∧
+    nachzahlungsweg false true .nein = .monatDerZahlung ∧ nachzahlungsweg false true .ja = .nichtGeregelt ∧
+    nachzahlungsweg false true = .offen ∧ nachzahlungsweg false false .nein = .nichtGeregelt ∧
     ersatzleistungEinordnung true = .laufenderArbeitslohn ∧ ersatzleistungEinordnung false = .sonstigerBezug := by
   decide
 
@@ -733,12 +802,16 @@ theorem anwendbar_bei_veranlagung :
 theorem steuer_beispiele :
     zusatzLohnsteuer Tarif.tarif2026 200000 200000 0 0 = some 69619 ∧
     zusatzLohnsteuer Tarif.tarif2026 200000 100000 100000 5000 = some 30000 ∧
+    zusatzLohnsteuer Tarif.tarif2026 200000 100000 1000000 300000 = some 23340 ∧
+    zusatzLohnsteuer Tarif.tarif2026 200000 100000 300000 1000000 = some 29173 ∧
     halberSteuersatzSteuerCent Tarif.tarif2026 4800000 = 532362 ∧
     halberSteuersatzSteuerCent Tarif.tarif2026 2400000 = 114648 ∧
+    halberSteuersatzSteuerCent Tarif.tarif2026 7221997 = 1024182 ∧ halberSteuersatzSteuerCent Tarif.tarif2026 7468897 = 1083438 ∧
+    halberSteuersatzSteuerCent Tarif.tarif2026 7715797 = 1142694 ∧
     sozialplanSteuerCent Tarif.tarif2026 2000000 0 = 64608 ∧
     sozialplanSteuerCent Tarif.tarif2026 2000000 100000 = 54612 ∧
     sozialplanSteuerCent Tarif.tarif2026 4800000 0 = 84648 ∧
-    abs6SteuerCent 2450000 1000000 = 60000 ∧ abs6SteuerCent 1000000 2450000 = 60000 := by
+    abs6SteuerCent .freiwilligeAbfertigung 600000 4200000 12 0 1000000 = 60000 ∧ abs6SteuerCent .abfindung 600000 4200000 12 0 1000000 = 60000 := by
   decide
 
 end AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze

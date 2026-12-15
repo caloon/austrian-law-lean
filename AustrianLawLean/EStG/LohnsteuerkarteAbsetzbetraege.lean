@@ -11,10 +11,12 @@ ihre nachträgliche Bescheinigung und Berichtigung (§ 58) und der Wirksamkeitsb
 das Verfahren der Karte stehen in `LohnsteuerkarteGemeinde`; die heutigen Absetzbeträge des § 33 stehen in `Absetzbetraege`.
 Die Pakete 1 und 2 (§ 33, § 106) liegen in anderen Worktrees und werden nur genannt.
 
-**Geltungszeitraum.** § 57 trägt den RIS-Hinweis „Ende des Bezugszeitraums: bis 31.12.1993 (§ 127 Abs. 1 idF BGBl. Nr. 818/1993)“,
-§ 58 trägt zusätzlich „Bezugszeitraum: Abs. 1 und 2 ab 1.1.1993 (Veranlagungsjahr 1993)“, § 59 „Bezugszeitraum: Abs. 1 ab 1.1.1993 (Veranlagungsjahr 1993)“. Das Modell trennt den
-Geltungsbereich wie in `LohnsteuerkarteGemeinde.anwendbar` ab; die Beträge in Schilling sind Rechenregeln dieses Zeitraums, nicht
-der heutigen Fassung des § 33. Der Text von § 127 gehört nicht zu diesem Paket und wurde nicht gelesen.
+**Geltungszeitraum.** Nach § 127 Abs 1 EStG 1988 (Wortlaut im Kopf von `LohnsteuerkarteGemeinde`) ist § 57 bis § 59 für Lohnzahlungszeiträume, die nach dem 31. Dezember 1993 enden, nicht mehr anzuwenden; die RIS-Dokumente tragen dazu den Hinweis „Ende des Bezugszeitraums: bis 31.12.1993“.
+§ 58 trägt zusätzlich „Bezugszeitraum: Abs. 1 und 2 ab 1.1.1993 (Veranlagungsjahr 1993)“, § 59 „Bezugszeitraum: Abs. 1 ab 1.1.1993 (Veranlagungsjahr 1993)“. Das Prädikat steht in `LohnsteuerkarteGemeinde.anwendbar`;
+**die Rechenregeln dieses Moduls prüfen es nicht**, sie beschreiben das Recht des Zeitraums bis 1993 in Schilling, nicht den heutigen § 33.
+
+**Benannte Wortlautfragen.** (1) § 57 Abs 4 Satz 2 verweist für den Werbungskostenpauschbetrag auf „§ 62 Abs. 1“; der geltende § 62 hat keine Absatzgliederung (der Pauschbetrag steht dort in Z 1). Das Modell liest den Verweis als § 62 Z 1 (`werbungskostenPauschbetragSteht`).
+(2) § 57 Abs 5 verweist auf „§ 33 Abs. 8“; das gehört zu Paket 2 und ist nur als Verweis zitiert, nicht modelliert (siehe Abschnitt „Nicht modelliert“). Beides ist im Kopf benannt, nicht als Fehler gemeldet.
 
 Zitate:
 * **§ 57 EStG 1988:**
@@ -87,6 +89,12 @@ Anzahl bzw. Tatsachen eingegeben. Frist von einem Monat nach § 58 Abs 3: Ende n
 * @nicht-modelliert p57/abs2/z3/litb: Aufgehoben durch den VfGH (Anmerkung im RIS-Text), kein Normtext mehr.
 * @nicht-modelliert p57/abs5: Verweisvorschrift („§ 33 Abs. 8 ist anzuwenden“) auf eine Bestimmung des Pakets 2; keine eigene Regel.
 * @nicht-modelliert p58/abs1/satz2: Klarstellung, dass der Antrag nach dem Stichtag beim Wohnsitzfinanzamt oder einem Finanzamt nach § 57 Abs 4 BAO gestellt werden kann; ohne Frist, Betrag oder Ausnahme (Zuständigkeit nach Wohnsitzverlegung: `zustaendigesFinanzamt`).
+
+## Mutationstest
+
+`tools/mutiere.py`: 139 Mutanten, 123 gültig, 121 getötet. Überlebende (2), äquivalent: allgemeiner, Alleinverdiener- und Alleinerzieherabsetzbetrag betragen alle 5 000 S, das Vertauschen der Konstanten ändert kein Ergebnis (der Text nennt sie getrennt, deshalb sind sie getrennt geführt).
+Sätze ohne brechenden Mutanten: `andere_steuerfreie_unerheblich` (Eigenschaft durch `rfl`; kein Mutator fügt das Feld ein), `nachtraeglich_beispiele` und `lesarten_verschieden` (die geprüften Definitionen `nachtraeglichZuBescheinigen` und `zustaendigesFinanzamt` haben keinen
+gültigen Mutanten: jede Änderung ergibt einen Typfehler, die Beispiele bleiben als Rechenprobe).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -14665,6 +14665,34 @@
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
       "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12050056",
+      "hash": "sha256:8a043626eb5eabc3d2b34fd2c50f941a392e7d64cc09b7b2af2ae57417231883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ],
+      "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12053111",
+      "hash": "sha256:0d62830a213730bc7f93d4e7c9c0a84064bb17d30f8b07f590af8d5a946c601e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ],
+      "notiz": "nur der Geltungszeitraum der §§ 49 bis 61 und 65 (Wortlaut zitiert), sonst nicht modelliert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
       "nummer": "67",
       "dokumentnummer": "NOR40280879",
       "dateien": [
@@ -95033,6 +95061,18 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EStG/Sonderzahlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19920115_OGH0002_009OBS00020_9100000_001",
+        "JJR_19920115_OGH0002_009OBS00020_9100000_002",
+        "JJR_19920115_OGH0002_009OBS00020_9100000_004"
+      ],
+      "norm": "EStG 1988 §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean"
       ]
     },
     {

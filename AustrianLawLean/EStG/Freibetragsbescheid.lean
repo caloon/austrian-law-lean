@@ -14,8 +14,8 @@ Aufwendungen nicht in der berücksichtigten Höhe angefallen sind (§ 65). Die A
 (Pakete 1 und 2 und spätere) werden nur genannt.
 
 **Geltungszeitraum.** § 63 und § 64 gelten nach den RIS-Hinweisen für die heutigen Veranlagungsjahre (§ 63 Abs 1 bis 7 in
-der Fassung ab 24. 12. 2025, § 64 Abs 1 ab 1. 1. 1994). § 65 trägt den RIS-Hinweis zum Ende des Bezugszeitraums (bis 31.12.1993) (mit Verweis auf § 127 Abs. 1 idF BGBl. Nr. 818/1993) und nennt den Jahresausgleich nach § 72 Abs 2 Z 3; das Modell wendet § 65 daher nur bis 1993 als anwendbar an
-(`paragraph65Anwendbar`). Der Text von § 127 wurde nicht gelesen. Für § 63 gilt zusätzlich ein Hinweis auf den Bezugszeitraum nach § 124b Z 461 und 488; § 124b
+der Fassung ab 24. 12. 2025, § 64 Abs 1 ab 1. 1. 1994). § 65 fällt unter § 127 Abs 1 EStG 1988 (Wortlaut im Kopf von `LohnsteuerkarteGemeinde`: nicht mehr anzuwenden für Lohnzahlungszeiträume, die nach dem 31. Dezember 1993 enden), der RIS-Hinweis lautet auf ein Ende des Bezugszeitraums bis 31.12.1993;
+§ 65 nennt den Jahresausgleich nach § 72 Abs 2 Z 3. Nur `paragraph65Anwendbar` ruft das Prädikat `LohnsteuerkarteGemeinde.anwendbar` auf; die übrigen Regeln dieses Moduls gelten für § 63 und § 64 ohnehin heute. Für § 63 gilt zusätzlich ein Hinweis auf den Bezugszeitraum nach § 124b Z 461 und 488; § 124b
 (Paket 2) wurde nicht gelesen, die Übergangsregeln sind nicht modelliert.
 
 Zitate:
@@ -85,6 +85,12 @@ der Text einen Betrag „festsetzt“, wird nur die Summe und ihre Obergrenze au
 ## Nicht modelliert
 
 * @nicht-modelliert p65/t1/satz2: Bloße Zulassung einer Form der Mitteilung (Erklärung für die Einkommensteuer oder den Jahresausgleich von Amts wegen); die Mitteilungspflicht selbst steht in `mitteilungspflichtig`, eine Rechtsfolge der Form nennt der Satz nicht.
+
+## Mutationstest
+
+`tools/mutiere.py`: 84 Mutanten, 70 gültig, 67 getötet. Überlebende (3), äquivalent: 30. November, 31. Oktober und 30. Juni jeweils um einen Tag erhöht ergibt einen ungültigen Kalendertag (31. November, 32. Oktober, 31. Juni), für gültige Daten ist das Ergebnis gleich.
+Die Rangfolge Verspätung vor zu geringem Betrag in `bescheidAbs3` ist durch `abs3_grenze_900` festgelegt. Sätze ohne brechenden Mutanten: `ausschluss_genuegt`, `abs3_monoton` (allgemeine Aussagen bzw. Monotonie, der Mutator erzeugt keinen brechenden Mutanten),
+`geltender_freibetrag_beispiele` (`geltenderFreibetrag` hat keinen gültigen Mutanten: jede Änderung ergibt einen Typfehler). Ebenso `bescheidAbs1` und `mitteilungZu`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -399,7 +405,8 @@ def musterAntrag3 : Antrag3 where
   glaubhaftGemacht := .ja
 
 /-- Grenzfälle des Abs 3: Antrag am 31. Oktober ja, am 1. November nein; 900 Euro genügen, 899,99 Euro nicht; Katastrophenschäden
-    genügen ohne Betrag; die Mitteilung folgt dem Bescheid. -/
+    genügen ohne Betrag; die Mitteilung folgt dem Bescheid. Treffen Verspätung und zu geringer Betrag oder offene Glaubhaftmachung zusammen, gilt die Verspätung (Rangfolge als Lesart festgelegt: Die Frist ist
+    die erste Voraussetzung des Satzes, und eine verspätete Eingabe wird nicht mehr nach ihrem Inhalt beurteilt). -/
 theorem abs3_grenze_900 :
     bescheidAbs3 musterAntrag3 = .zuErlassen ∧
     bescheidAbs3 { musterAntrag3 with antragstag := ⟨2026, 11, 1⟩ } = .antragVerspaetet ∧
@@ -407,6 +414,8 @@ theorem abs3_grenze_900 :
     bescheidAbs3 { musterAntrag3 with zusaetzlicheWerbungskostenCent := 0, katastrophenschaeden := true } = .zuErlassen ∧
     bescheidAbs3 { musterAntrag3 with glaubhaftGemacht := .offen } = .offen ∧
     bescheidAbs3 { musterAntrag3 with glaubhaftGemacht := .nein } = .nichtGeregelt ∧
+    bescheidAbs3 { musterAntrag3 with antragstag := ⟨2026, 11, 1⟩, zusaetzlicheWerbungskostenCent := 0 } = .antragVerspaetet ∧
+    bescheidAbs3 { musterAntrag3 with antragstag := ⟨2026, 11, 1⟩, glaubhaftGemacht := .offen } = .antragVerspaetet ∧
     mitteilungGleichzeitig .zuErlassen = true ∧ mitteilungGleichzeitig .nichtGeregelt = false := by
   decide
 

@@ -16,11 +16,13 @@ Haushaltsliste (§ 60) und Anweisungen des Finanzamtes (§ 61). Die Absetzbeträ
 (`LohnsteuerAbzugsposten`, `Freibetragsbescheid`, `Lohnsteuertarif`, `SonstigeBezuegeSteuersaetze`). Die Pakete 1 und 2 zu den
 §§ 0 bis 48 (darunter § 48 Abs 3) liegen in anderen Worktrees und werden hier nur im Text genannt.
 
-**Geltungszeitraum.** Die RIS-Dokumente der §§ 49 bis 56, 60 und 61 tragen den Hinweis „Ende des Bezugszeitraums: bis
-31.12.1993 § 127 Abs. 1 idF BGBl. Nr. 818/1993“; bei § 50, § 53 Abs 2 und § 49 Abs 4 steht „Bezugszeitraum: ab 1.1.1993
-(Veranlagungsjahr 1993)“, bei den übrigen „ab 1.1.1989 (§ 125)“. Das Modell wendet die Regeln deshalb nur für
-Veranlagungsjahre innerhalb dieses Bezugszeitraums als anwendbar an (`anwendbar`); für spätere Jahre sagt es „nicht
-anwendbar“ und nichts über die Rechtsfolge. Der Text von § 127 selbst gehört nicht zu diesem Paket und wurde nicht gelesen.
+**Geltungszeitraum.** § 127 Abs 1 EStG 1988 (`NOR12053111`, im RIS-Text gelesen) sagt: „Die §§ 48 bis 61, 65 und 71 bis 75 sind für Lohnzahlungszeiträume, die nach dem 31. Dezember 1993 enden, nicht mehr anzuwenden.“
+Den Beginn regelt § 125 Z 2 (`NOR12050056`): „wenn die Einkommensteuer (Lohnsteuer) durch Abzug eingehoben oder durch Jahresausgleich festgesetzt wird, für Lohnzahlungszeiträume, die nach dem 31. Dezember 1988 enden,“.
+Maßgeblich ist also das Ende des Lohnzahlungszeitraums, nicht das Veranlagungsjahr. Die RIS-Dokumente tragen dazu die Hinweise „Ende des Bezugszeitraums: bis
+31.12.1993“ (§§ 49 bis 56, 60, 61); bei § 50, § 53 Abs 2 und § 49 Abs 4 steht „Bezugszeitraum: ab 1.1.1993
+(Veranlagungsjahr 1993)“, bei den übrigen „ab 1.1.1989 (§ 125)“. `anwendbar` ist ein eigenes Prädikat über das Jahr, in dem der Lohnzahlungszeitraum endet; es sagt „nicht
+anwendbar“ und nichts über die Rechtsfolge. **Die Rechenregeln dieses Moduls prüfen `anwendbar` nicht:** Sie beschreiben das Recht des Zeitraums 1989 bis 1993 (Beträge in Schilling) und tragen keinen Zeitbezug im Typ;
+nur `Freibetragsbescheid.paragraph65Anwendbar` ruft das Prädikat auf. Wer die Regeln für spätere Zeiträume ausrechnet, muss `anwendbar` selbst vorschalten.
 
 Zitate:
 * **§ 49 EStG 1988:**
@@ -116,6 +118,12 @@ das Modell als lückenlos aufsteigend (Lesart von „fortlaufend“).
 * @nicht-modelliert p54/abs4/satz3: Verordnungsermächtigung für Inhalt der Mitteilung und Datenträgeraustausch; keine Rechenregel (die Formen nach Satz 2 stehen in `Mitteilungsform`).
 * @nicht-modelliert p61/t1/satz1: Gehorsamspflicht der Gemeinden gegenüber Anweisungen des Finanzamtes ohne Tatbestandsmerkmal, Frist oder Ausnahme; der Text nennt keine Rechtsfolge einer Pflichtverletzung (Satz 2 regelt die Selbstvornahme).
 
+## Mutationstest
+
+`tools/mutiere.py`: 146 Mutanten, 132 gültig, 129 getötet. Überlebende (3), alle äquivalent: Bei `antragZ1Rechtzeitig` (Grenze Monat 0 oder Tag 0 statt 1. Jänner) und `verzeichnisRechtzeitig` (32. statt 31. Jänner) entstehen nur
+ungültige Kalendertage, für gültige Daten ist das Ergebnis gleich. Sätze ohne brechenden Mutanten: `zustaendig_einziger_wohnsitz`, `zustaendig_verheiratet_familienhaushalt`, `zustaendig_unverheiratet_beschaeftigung` (allgemeine Aussagen, die konkreten Fälle belegt
+`zustaendigkeit_konkret`, dort töten sie die Mutanten) und `berichtigung_monoton` (Monotonie über alle Wertungen; der Mutator erzeugt keinen Mutanten, der sie bricht). Definitionen ohne gültigen Mutanten (`nummerierungKorrekt`, `antragZ2Rechtzeitig`, `hinzurechnungsVermerk`): Jede Änderung ergibt einen Typfehler.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -127,12 +135,11 @@ open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-! ## Bezugszeitraum -/
 
-/-- Der letzte Veranlagungsjahr-Wert des Bezugszeitraums: 31. Dezember 1993 (RIS-Hinweis „Ende des Bezugszeitraums: bis
-    31.12.1993 § 127 Abs. 1 idF BGBl. Nr. 818/1993“ bei §§ 49 bis 61 und 65). -/
+/-- Das letzte Jahr, in dem ein Lohnzahlungszeitraum noch enden darf: 1993 (§ 127 Abs 1: nach dem 31. Dezember 1993 nicht mehr anzuwenden). -/
 def letztesJahr : Nat := 1993
 
-/-- Ist eine Bestimmung der §§ 49 bis 61 und 65 im Veranlagungsjahr `jahr` anwendbar? `ab` ist das Jahr, ab dem die Bestimmung
-    laut RIS-Hinweis gilt (1989 oder 1993), `none` wenn der Hinweis keinen Beginn nennt. Das Ende ist `letztesJahr`. -/
+/-- Ist eine Bestimmung der §§ 49 bis 61 und 65 anwendbar, wenn der Lohnzahlungszeitraum im Jahr `jahr` endet? `ab` ist das Jahr, ab dem die Bestimmung
+    laut RIS-Hinweis gilt (1989 nach § 125 Z 2, 1993 nach dem Hinweis „Veranlagungsjahr 1993“), `none` wenn der Hinweis keinen Beginn nennt. Das Ende ist `letztesJahr`. -/
 def anwendbar (ab : Option Nat) (jahr : Nat) : Bool :=
   (match ab with | none => true | some v => decide (v ≤ jahr)) && decide (jahr ≤ letztesJahr)
 
@@ -510,7 +517,7 @@ theorem vormerkung_beispiele :
   decide
 
 /-- § 53 Abs 2 Satz 1: Hat die Gemeinde auf der Ersten Lohnsteuerkarte den Alleinverdienerabsetzbetrag eingetragen, wird er
-    gleichzeitig mit der Ausschreibung einer Lohnsteuerkarte (für das Folgejahr) nach Maßgabe des § 59 Abs 1 gestrichen
+    gleichzeitig mit der Ausschreibung einer Lohnsteuerkarte nach Maßgabe des § 59 Abs 1 gestrichen
     (die Streichung selbst: `LohnsteuerkarteAbsetzbetraege.streichungsbeginn`). Das Ergebnis sagt, ob eine Streichung
     gleichzeitig vorzunehmen ist.
     @key p53/abs2/satz1 -/
