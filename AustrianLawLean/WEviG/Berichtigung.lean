@@ -63,20 +63,17 @@ Zu den Fristen siehe `AVG/Fristen.lean` (§§ 32, 33 AVG).
 Abgefragt (12. 12. 2026, mit der Bezeichnung des RIS „WählerevidenzG 2018“): `ris.py judikatur
 "WählerevidenzG 2018 §2"` (VfGH 1, VwGH, BVwG, LVwG je 0 Treffer) und je beim VfGH, VwGH und BVwG
 `"WählerevidenzG 2018 §3"`, `"…§6"`, `"…§7"`, `"…§10"` (jeweils 0 Treffer; das BVwG entscheidet nach § 10 Abs 2
-über die Beschwerden), dazu die Volltextsuche „Wählerevidenz Berichtigungsantrag“ beim VfGH (3 Rechtssätze). Mit
+über die Beschwerden), dazu die Volltextsuche (Suchbegriff: Wählerevidenz Berichtigungsantrag) beim VfGH (3 Rechtssätze). Mit
 diesen Abfragen fand sich zu §§ 6 bis 10 WEviG 2018 keine Entscheidung; andere Schreibweisen und Volltextsuchen
 bei VwGH und BVwG sind nicht abgefragt.
 
-* **VfGH WIV90/2020 ua, 25. 11. 2020** (`ECLI:AT:VFGH:2020:WIV90.2020`), zum Wählerverzeichnis der Wiener
-  Gemeinderatswahl, im Wortlaut: „Entgegen der Ansicht des Anfechtungswerbers sind Verfahren über die
-  Aufnahme von Personen in Wählerverzeichnisse und die Streichung von Personen aus Wählerverzeichnissen auch
-  nicht von Art6 EMRK umfasst.“ Das ist eine Aussage über das landesrechtliche Wählerverzeichnis; für das
+* **VfGH WIV90/2020 ua, 25. 11. 2020**, zum Wählerverzeichnis der Wiener Gemeinderatswahl, Rechtssatz
+  `ECLI:AT:VFGH:2020:WIV90.2020`: »Entgegen der Ansicht des Anfechtungswerbers sind Verfahren über die Aufnahme von Personen in Wählerverzeichnisse und die Streichung von Personen aus Wählerverzeichnissen auch nicht von Art6 EMRK umfasst.«
+  Das ist eine Aussage über das landesrechtliche Wählerverzeichnis; für das
   Berichtigungsverfahren nach dem WEviG gilt sie nur als **Analogie** (das Modell bildet sie nicht ab).
-* **VfGH WIV2/2016, 9. 6. 2016** (`ECLI:AT:VFGH:2016:WIV2.2016`), zum aufgehobenen Wählerevidenzgesetz 1973:
-  „Gemäß §8 Abs1 WählerevidenzG 1973 Möglichkeit der Einbringung einer Beschwerde gegen die Entscheidung der
-  Gemeindewahlbehörde gem §7 Abs1 leg cit. Eine Anfechtung beim VfGH gemäß Art141 Abs1 litg B-VG ist somit
-  erst in weiterer Folge gegen die Entscheidung des Verwaltungsgerichtes (§8 Abs2 WählerevidenzG 1973)
-  möglich.“ Das ist eine Entscheidung zur Vorgängerregelung; im WEviG 2018 entscheidet nach § 10 Abs 2 das
+* **VfGH WIV2/2016, 9. 6. 2016**, zum aufgehobenen Wählerevidenzgesetz 1973, Rechtssatz `ECLI:AT:VFGH:2016:WIV2.2016`:
+  »Gemäß §8 Abs1 WählerevidenzG 1973 Möglichkeit der Einbringung einer Beschwerde gegen die Entscheidung der Gemeindewahlbehörde gem §7 Abs1 leg cit. Eine Anfechtung beim VfGH gemäß Art141 Abs1 litg B-VG ist somit erst in weiterer Folge gegen die Entscheidung des Verwaltungsgerichtes (§8 Abs2 WählerevidenzG 1973) möglich.«
+  Das ist eine Entscheidung zur Vorgängerregelung; im WEviG 2018 entscheidet nach § 10 Abs 2 das
   Bundesverwaltungsgericht. Das Modell verwendet sie nicht.
 
 ## Befunde
@@ -109,7 +106,7 @@ bei VwGH und BVwG sind nicht abgefragt.
   Streichung“) ist das eine **Lesart**: Der Wortlaut „ab dem Tage“ könnte auch heißen, dass der Tag der
   Streichung mitzählt; § 13 Abs 1 verweist auf §§ 32 und 33 AVG, und das Modell wendet sie einheitlich an.
 * Welche Tage frei sind, liefert der Aufrufer als Kalender (`AVG.Fristen.Kalender`).
-* „Zur Entscheidung vorliegen“ (§ 8): Das Modell nimmt die Zahl der entscheidungsreifen Anträge als gegeben.
+* Ob Anträge im Sinn des § 8 zur Entscheidung vorliegen: Das Modell nimmt die Zahl der entscheidungsreifen Anträge als gegeben.
 
 ## Nicht modelliert
 

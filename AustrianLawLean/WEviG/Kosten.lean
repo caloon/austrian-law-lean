@@ -39,7 +39,7 @@ Anpassungen.
 
 Abgefragt (12. 12. 2026): `ris.py judikatur "WählerevidenzG 2018 §2"` bei VfGH, VwGH, BVwG und LVwG (nur ein
 Rechtssatz des VfGH, zu §§ 1, 2). Zu § 14 WEviG 2018 fand sich mit diesen Abfragen keine Entscheidung (Volltextsuche
-„Wählerevidenz Berichtigungsantrag“ beim VfGH: 3 Rechtssätze, keiner zu den Kosten). Keine Rechtsprechung
+(Suchbegriff: Wählerevidenz Berichtigungsantrag) beim VfGH: 3 Rechtssätze, keiner zu den Kosten). Keine Rechtsprechung
 zu § 14 gefunden.
 
 ## Befunde
@@ -74,11 +74,13 @@ zu § 14 gefunden.
   verlautbarten Indexzahl ergibt“) das ausdrücklich so meint oder die Anpassung an der jeweils zuletzt
   herangezogenen Bemessungsgrundlage ansetzt, ist eine **Lesart**; die Beispiele verwenden erfundene
   Indexzahlen, nicht die kundgemachten.
-* **Kundmachungen (im RIS gelesen am 14. 12. 2026, ganzer Text):** BGBl. II Nr. 80/2023, Art 7: „Die im § 14 Abs. 1
-  WEviG festgesetzte Pauschalentschädigung wird auf 0,49 Euro pro erfasster Person angehoben.“ (Art 9: „Diese
-  Kundmachung tritt am 1. April 2023 in Kraft.“) BGBl. II Nr. 94/2026, Art 2: „Die im § 14 Abs. 1 WEviG festgesetzte
-  Pauschalentschädigung wird auf 0,54 Euro pro erfasster Person angehoben.“ (Art 4: „Diese Kundmachung tritt am
-  1. Mai 2026 in Kraft.“) Beide bestätigen die Beträge und Daten der Anmerkung 1 (`satzAm`); die Kundmachungen
+* **Rundung (Abs 2 Satz 2):** Das Gesetz sagt nur, der Vergütungssatz sei „auf einen ganzen Eurocent-Betrag zu runden“.
+  Das Modell rundet kaufmännisch, halb auf (`neuerSatz`, `rundung_gleichstand`). Das ist eine **Lesart** (Annahme): Der Wortlaut nennt keine
+  Rundungsregel, und eine Rundung auf oder ab, oder halb ab, ergäbe an einzelnen Indexzahlen einen anderen Satz.
+* **Kundmachungen (im RIS gelesen am 14. 12. 2026, ganzer Text):** BGBl. II Nr. 80/2023, Art 7, hebt die Pauschalentschädigung
+  nach § 14 Abs 1 WEviG auf 0,49 Euro pro erfasster Person an; Art 9 setzt das Inkrafttreten mit 1. April 2023 fest.
+  BGBl. II Nr. 94/2026, Art 2, hebt sie auf 0,54 Euro pro erfasster Person an; Art 4 setzt das Inkrafttreten mit
+  1. Mai 2026 fest. (Wiedergabe sinngemäß, nicht wörtlich.) Beide bestätigen die Beträge und Daten der Anmerkung 1 (`satzAm`); die Kundmachungen
   enthalten nur die Beträge, keine Indexzahlen oder Rechenschritte, daher bleibt `neuerSatz` eine Nachbildung
   der Schwellenregel und Rundung des Abs 2, nicht der veröffentlichten Rechnung.
 * Die Zahl der erfassten Personen ist eine Eingabe.

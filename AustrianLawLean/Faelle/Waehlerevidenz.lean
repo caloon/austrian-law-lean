@@ -27,8 +27,9 @@ ausgeschlossen.
 
 * **Die Altersgrenze ist ein Stichtag zum Jahresbeginn (`mira_inland`):** Mira wird erst 2025 erfasst, obwohl sie
   am 20. Mai 2024 14 wurde; die Auskunftssperre ändert daran nichts (VfGH WIV90/2020, Anwendung).
-* **Inland und Ausland erfassen denselben Jahrgang (`y_inland_und_ausland`):** Y (31. Dezember 2011) gehört 2026
-  im Inland und im Ausland zum Jahrgang, der erfasst wird, 2025 noch in keinem von beiden.
+* **Inland und Ausland erfassen denselben Jahrgang (`y_inland_und_ausland`):** Y (31. Dezember 2011) erfüllt 2026
+  das Altersmerkmal im Inland und im Ausland (zwei Personen mit verschiedenem Hauptwohnsitz wären gemeint, nie dieselbe
+  Person in beiden Evidenzen, § 2 Abs 5), 2025 in keinem von beiden.
 * **Weihnachten verschiebt die Zwei-Wochen-Frist (`antrag_fristen`):** Die Verständigung von Y ist bis
   28. Dezember 2026 zu leisten, nicht bis 24. Dezember; die Einwendungsfrist ab Zustellung am 29. Dezember 2026
   endet am Dienstag, 12. Jänner 2027 (der Tag, an dem zwei Wochen rechnerisch enden, ist ein Werktag).

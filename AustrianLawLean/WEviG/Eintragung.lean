@@ -47,20 +47,18 @@ steht in `NRWO/Wahlrecht.lean`; die Wählerevidenz ist die Grundlage der Wähler
 
 Abgefragt (12. 12. 2026, Bezeichnung des RIS „WählerevidenzG 2018“): `ris.py judikatur "WählerevidenzG 2018 §2"`
 beim VfGH (1 Treffer), VwGH, BVwG und LVwG (je 0 Treffer) und `"WählerevidenzG 2018 §3"` beim VfGH, VwGH und BVwG
-(je 0 Treffer). Dazu die Volltextsuche „Wählerevidenz Berichtigungsantrag“ beim VfGH (3 Rechtssätze,
+(je 0 Treffer). Dazu die Volltextsuche (Suchbegriff: Wählerevidenz Berichtigungsantrag) beim VfGH (3 Rechtssätze,
 davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
 
-* **VfGH WIV90/2020 ua, 25. 11. 2020** (`ECLI:AT:VFGH:2020:WIV90.2020`, Rechtssatz, zu § 1 und § 2
-  WählerevidenzG 2018 und der Wr. GemeindewahlO 1996), im Wortlaut: „Keine unrechtmäßige Eintragung einer
-  Person in das Wählerverzeichnis: Die vom Berichtigungsantrag betroffene Person hat nach den Akten, die dem
-  VfGH vorliegen und die auch einen Auszug aus dem Melderegister enthalten, eindeutig ihren Hauptwohnsitz in
-  Wien.“ Weiter: „Dem ist zu entgegnen, dass für eine solche Ausnahme von der öffentlichen Einsicht keine
-  gesetzliche Grundlage besteht.“ Das betrifft die Ausnahme für Personen mit melderechtlicher
+* **VfGH WIV90/2020 ua, 25. 11. 2020** (zu § 1 und § 2 WählerevidenzG 2018 und der Wr. GemeindewahlO 1996),
+  Rechtssatz `ECLI:AT:VFGH:2020:WIV90.2020`: »Keine unrechtmäßige Eintragung einer Person in das Wählerverzeichnis: Die vom Berichtigungsantrag betroffene Person hat nach den Akten, die dem VfGH vorliegen und die auch einen Auszug aus dem Melderegister enthalten, eindeutig ihren Hauptwohnsitz in Wien.«
+  Weiter `ECLI:AT:VFGH:2020:WIV90.2020`: »Dem ist zu entgegnen, dass für eine solche Ausnahme von der öffentlichen Einsicht keine gesetzliche Grundlage besteht.«
+  Das betrifft die Ausnahme für Personen mit melderechtlicher
   Auskunftssperre. Die Entscheidung erging zum Wählerverzeichnis der Wiener Gemeinderatswahl; dass dasselbe
   für die Eintragung in die Wählerevidenz nach § 2 WEviG gilt, ist eine **Anwendung** (der Rechtssatz nennt
   auch § 1 und § 2 WählerevidenzG 2018 unter den Normen), nicht sein Wortlaut. Der Leitsatz der Entscheidung
-  nennt: „Möglichkeit der rechtmäßigen Eintragung in das Wählerverzeichnis für Personen mit Hauptwohnsitz in Wien
-  trotz melderechtlicher Auskunftssperre“. `auskunftssperre_unerheblich` zeigt, dass das Modell die Eintragung
+  (`ECLI:AT:VFGH:2020:WIV90.2020`) nennt: »Möglichkeit der rechtmäßigen Eintragung in das Wählerverzeichnis für Personen mit Hauptwohnsitz in Wien trotz melderechtlicher Auskunftssperre«.
+  `auskunftssperre_unerheblich` zeigt, dass das Modell die Eintragung
   nicht an die Sperre knüpft; der Satz folgt schon aus der Aufzählung des § 2 Abs 1 und ist deshalb ein
   **Gesetzessatz, den die Entscheidung bestätigt**, kein Rechtsprechungssatz im Sinn von `AGENTS.md`. Dieses Paket
   enthält keinen Satz, der über den Wortlaut hinausgeht.
@@ -70,7 +68,9 @@ davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
 * **Die Eintragungsvoraussetzungen sind kumulativ (`eintragbar_iff`).** Fehlt eine, wird nicht eingetragen.
 * **Die melderechtliche Auskunftssperre ändert an der Eintragung im Inland nichts
   (`auskunftssperre_unerheblich`)**: Gesetzessatz aus § 2 Abs 1, bestätigt durch VfGH WIV90/2020 (Anwendung, siehe
-  oben).
+  oben). **Aber:** Wer eingetragen ist, kann von jedermann eingesehen werden (§ 5 Abs 1 WEviG: Angaben nach § 1 Abs 3,
+  also Name, Geburtsdatum und bei Hauptwohnsitz im Inland die Adresse; Suchanfragen sind unzulässig); eine Ausnahme
+  für Personen mit Auskunftssperre nennt § 5 Abs 1 nicht. Das Modell bildet die Einsichtnahme nicht ab.
 * **Ausland: eine Eintragung nur auf Antrag (`ohne_antrag_keine_eintragung`).**
 * **Zwei Wendungen, eine Grenze (`alterAusland_iff`, `inland_gleich_ausland`).** Im Inland muss das 14. Lebensjahr
   vor dem 1. Jänner des Eintragungsjahres vollendet sein (§ 2 Abs 1), im Ausland das 15. Lebensjahr im
@@ -97,9 +97,19 @@ davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
   vorangehenden Tages vollendet); wer am 1. Jänner Geburtstag hat, hat das Lebensjahr also schon vor dem
   1. Jänner vollendet (`vierzehnVorJahresbeginn`). Nach der engsten Lesart des Wortlauts („vor“ dem 1. Jänner)
   würde der Geburtstag am 1. Jänner selbst nicht genügen; das ändert genau die Fälle von `neujahr_geboren`, in Inland und Ausland
-  gleichermaßen. Eine Entscheidung dazu wurde im RIS nicht gefunden (Abfrage oben).
+  gleichermaßen. Beide Lesarten stehen als Funktionen nebeneinander (`vierzehnVorJahresbeginn` weit,
+  `vierzehnVorJahresbeginnEng` und `alterAuslandEng` eng) und gehen nur für die am 1. Jänner des Jahres `J - 14`
+  Geborenen verschieden aus (`neujahr_lesarten`); das Ergebnis für diesen einen Tag ist also von der Lesart
+  abhängig und im Modell nicht entschieden. Eine Entscheidung dazu wurde im RIS nicht gefunden (Abfrage oben).
+* **Unterschied zu `VoBG/Eintragung.lean`:** Dort (Annahme 2) gilt vereinfacht: Geburtsjahr höchstens Jahr minus 15; das ist die enge
+  Lesart (`vierzehnVorJahresbeginnEng`). Für eine am 1. Jänner des Jahres `J - 14` geborene Person geht das Altersmerkmal
+  dort anders aus als hier. Auf die Stimmberechtigung beim Volksbegehren wirkt das nach dem Modell nicht,
+  solange der letzte Tag des Eintragungszeitraums vor dem 1. Jänner des Jahres `J + 2` liegt: Das Wahlrecht zum
+  Nationalrat verlangt dort 16 Jahre am letzten Tag, die am 1. Jänner `J - 14` Geborene ist aber erst an diesem
+  1. Jänner `J + 2` 16. Für die Wählerevidenz selbst bleibt der Unterschied.
 * **„Im Jahr der Eintragung vollenden oder vor dem 1. Jänner … vollendet“ (§ 3 Abs 1)** wird in derselben Lesart zu
-  „spätestens mit Ablauf des 31. Dezember des Eintragungsjahres vollendet“ (`alterAusland`).
+  der Bedingung, dass das 15. Lebensjahr spätestens mit Ablauf des 31. Dezember des Eintragungsjahres vollendet ist
+  (`alterAusland`).
 * Zwei Einträge derselben Art im Antrag (etwa nächste Verwandte in zwei Gemeinden): das Modell nimmt den ersten
   Eintrag des Antrags; das Gesetz sagt dazu nichts.
 * „Drei Monate vor“ (§ 3 Abs 3 Satz 2) wird mit der Monatsfrist des § 32 Abs 2 AVG vorwärts gerechnet; am
@@ -122,6 +132,19 @@ davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
   ab der Eintragung, nicht, ob die nächste ab der Erklärung läuft.
 * Der Antrag, der nicht zu einer Eintragung führt, und die Verständigung des Antragstellers (§ 3 Abs 6 Satz 3).
 * Die Anschrift im Ausland und die amtswegige Zusendung der Wahlkarte (§ 3 Abs 4 und 5).
+* Die Verständigung per E-Mail (§ 3 Abs 3 Satz 3).
+* § 3 Abs 6 Sätze 1, 2 und 4: an welche Gemeinde die Anbringen nach Abs 1 und 3 zu richten sind, das
+  Internetangebot der Gemeinden und die Antragstellung im Weg des ZeWaeR mit qualifizierter elektronischer Signatur.
+* § 2 Abs 5: Jede Person darf nur einmal in den Wählerevidenzen eingetragen sein, und gestrichene Datensätze
+  bleiben zehn Jahre im ZeWaeR; ebenso die automationsunterstützte Ermittlung von Mehrfacheintragungen (§ 4 Abs 5).
+  Das Modell prüft jede Eintragung für sich. Die Sätze `inland_gleich_ausland` und `neujahr_geboren` vergleichen
+  nur das **Altersmerkmal** von § 2 Abs 1 und § 3 Abs 1 für dasselbe Geburtsdatum; sie sagen nicht, dass
+  dieselbe Person in beiden Evidenzen steht (Hauptwohnsitz im Inland und im Ausland schließen einander aus, und
+  Abs 5 verbietet die Doppeleintragung).
+* § 2 Abs 6: Änderungen der Wählerevidenz nur im Berichtigungs- und Beschwerdeverfahren (§§ 6 bis 10), außer
+  Abs 2, § 3 Abs 3 und § 11 Abs 1 und der Behebung von Formgebrechen (siehe `WEviG/Berichtigung.lean` für das Verfahren).
+* § 2 Abs 7 und 8: die Verarbeitung der Daten der Melderegister zur Sicherstellung der Richtigkeit und
+  Vollständigkeit und die Verknüpfung mit dem zentralen Melderegister für die Zustellung von Wahlkarten oder Stimmkarten.
 * Wann eine Lebensbeziehung glaubhaft gemacht ist (Beweiswürdigung): das Modell nimmt die Angaben des Antrags
   als gegeben.
 
@@ -287,6 +310,26 @@ theorem neujahr_geboren :
     vierzehnVorJahresbeginn ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = true ∧ alterAusland ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = true ∧
     vierzehnVorJahresbeginn ⟨2012, 1, 2⟩ ⟨2026, 3, 1⟩ = false ∧ alterAusland ⟨2012, 1, 2⟩ ⟨2026, 3, 1⟩ = false ∧
     vierzehnVorJahresbeginn ⟨2012, 1, 2⟩ ⟨2027, 3, 1⟩ = true ∧ alterAusland ⟨2012, 1, 2⟩ ⟨2027, 3, 1⟩ = true := by
+  decide
+
+/-- **Enge Lesart** von „vor dem 1. Jänner des Jahres der Eintragung vollendet“ (§ 2 Abs 1): Der 14. Geburtstag liegt
+    spätestens am 31. Dezember des Vorjahres; wer am 1. Jänner Geburtstag hat, genügt nicht. -/
+def vierzehnVorJahresbeginnEng (geb eintragung : Datum) : Bool :=
+  vollendetAmAnfang geb ⟨eintragung.jahr - 1, 12, 31⟩ 14
+
+/-- Enge Lesart für § 3 Abs 1: Der 15. Geburtstag liegt spätestens am 31. Dezember des Eintragungsjahres. -/
+def alterAuslandEng (geb eintragung : Datum) : Bool :=
+  vollendetAmAnfang geb ⟨eintragung.jahr, 12, 31⟩ 15
+
+/-- Die beiden Lesarten des Neujahrstags (Eintragung im März 2026): Wer am 1. Jänner 2012 geboren ist, wird in der
+    weiten Lesart (Vollendung mit Ablauf des Vortags des Geburtstags) 2026 erfasst, in der engen erst 2027;
+    sonst gehen beide gleich aus (31. Dezember 2011 immer, 2. Jänner 2012 erst 2027). -/
+theorem neujahr_lesarten :
+    vierzehnVorJahresbeginn ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = true ∧ vierzehnVorJahresbeginnEng ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = false ∧
+    alterAusland ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = true ∧ alterAuslandEng ⟨2012, 1, 1⟩ ⟨2026, 3, 1⟩ = false ∧
+    vierzehnVorJahresbeginnEng ⟨2012, 1, 1⟩ ⟨2027, 3, 1⟩ = true ∧ alterAuslandEng ⟨2012, 1, 1⟩ ⟨2027, 3, 1⟩ = true ∧
+    vierzehnVorJahresbeginnEng ⟨2011, 12, 31⟩ ⟨2026, 3, 1⟩ = true ∧ alterAuslandEng ⟨2011, 12, 31⟩ ⟨2026, 3, 1⟩ = true ∧
+    vierzehnVorJahresbeginnEng ⟨2012, 1, 2⟩ ⟨2026, 3, 1⟩ = false ∧ alterAuslandEng ⟨2012, 1, 2⟩ ⟨2026, 3, 1⟩ = false := by
   decide
 
 /-- `inland_gleich_ausland` angewandt: Für eine am 1. Jänner 2012 Geborene gehen beide Altersmerkmale im Jahr 2026

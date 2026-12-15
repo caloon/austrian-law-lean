@@ -33,7 +33,13 @@ open WEviG.Eintragung in
     **Antwort:** Ja, die Eintragung hängt nach § 2 Abs 1 WEviG nicht von einer Auskunftssperre ab. Der VfGH hat zum
     Wiener Wählerverzeichnis entschieden, dass für eine Ausnahme von der öffentlichen Einsicht für Personen mit
     Auskunftssperre keine gesetzliche Grundlage besteht (VfGH WIV90/2020); die Übertragung auf § 2 WEviG ist eine
-    Anwendung dieser Entscheidung. Angenommen: alle Voraussetzungen des § 2 Abs 1 sind erfüllt. -/
+    Anwendung dieser Entscheidung. **Wichtig für Sie:** Wer in der Wählerevidenz steht, kann von jedermann eingesehen
+    werden. Nach § 5 Abs 1 WEviG kann in die Wählerevidenz einer Gemeinde jedermann Einsicht nehmen, der sich von ihrer
+    Vollständigkeit und Richtigkeit überzeugen will, und zwar in die Angaben des § 1 Abs 3 (Familiennamen, Vornamen,
+    akademische Grade, Geburtsdatum, bei Hauptwohnsitz im Inland die Wohnadresse; nicht das bereichsspezifische
+    Personenkennzeichen). Suchanfragen sind dabei unzulässig (§ 5 Abs 1 Satz 5). Eine Ausnahme für Personen mit
+    Auskunftssperre nennt § 5 Abs 1 nicht; das Modell bildet die Einsichtnahme nicht ab. Angenommen: alle
+    Voraussetzungen des § 2 Abs 1 sind erfüllt. -/
 theorem frage_auskunftssperre :
     eintragbarImInland musterPerson ⟨2025, 2, 2⟩ = true ∧
     eintragbarImInland { musterPerson with melderechtlicheAuskunftssperre := false } ⟨2025, 2, 2⟩ = true := by

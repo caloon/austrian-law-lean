@@ -110759,9 +110759,9 @@
       "bestimmungen": {
         "§ 0": "nicht modelliert: Titel und Promulgationsklausel",
         "§ 1": "nicht modelliert: Führung der Wählerevidenz",
-        "§ 2": "modelliert: Abs 1 Satz 1; Festnahme und Anhaltung, Verlegung (Abs 2), Auslandsdauer (Abs 3 Satz 1) und Datenverarbeitung nicht",
-        "§ 3": "modelliert: Abs 1 bis 3; Abs 4 bis 6 nicht",
-        "§ 4": "modelliert: nur Abs 4 (Strafe); ZeWaeR nicht",
+        "§ 2": "modelliert: Abs 1 Satz 1; nicht modelliert: Festnahme und Anhaltung (Abs 1 Sätze 2 und 3), Verlegung (Abs 2), Auslandsdauer (Abs 3), Einmaligkeit der Eintragung und Aufbewahrung (Abs 5), Änderungen nur im Berichtigungsverfahren (Abs 6), Datenverarbeitung und Verknüpfung (Abs 7 und 8)",
+        "§ 3": "modelliert: Abs 1 bis 3 (ohne Abs 3 Satz 3); nicht modelliert: Abs 4 und 5 (Anschrift, Wahlkarte), Abs 6 (Anbringen, Internetangebot, Verständigung, elektronische Signatur)",
+        "§ 4": "modelliert: nur Abs 4 (Strafe); ZeWaeR und die Ermittlung von Mehrfacheintragungen (Abs 5) nicht",
         "§ 5": "nicht modelliert: Einsichtnahme",
         "§ 6": "modelliert: nur Abs 4 und 5 (Strafen); Antragsrecht nicht",
         "§ 7": "modelliert: Abs 1 (Fristen); Abs 2 nicht",
