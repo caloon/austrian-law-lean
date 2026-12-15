@@ -226,7 +226,40 @@ prüfbar und aussagekräftig** ist:
    verify/check_negative.sh   # Negativkontrollen (#915): absichtlich falsche Aussagen unter NegativeControls/ und gefälschte Eingaben für die Prüfungen müssen scheitern; neue überlebende Mutanten aus Reviews als `NegativeControls/NCnn_….lean` mit `-- ERWARTET:`-Zeile ergänzen; etwa eine Minute, ändert keine Projektdatei
    verify/check_golden.sh   # Vergleichsrechnungen (#914): Lean-Tabellen (`verify/golden/*.lean`, per `lake env lean --run`) gegen UNABHÄNGIGE Python-Rechnungen (`verify/golden/*_ref.py`, aus dem Gesetzestext, nie aus dem Lean-Code übersetzt): Datum/Fristen/Fristende (`DatumJahre`), Valorisierung PartG (`GeldPartG`), AMPFG-Beiträge (`GeldAMPFG`); exakt gleich, sonst Ausgang 1 (erst die Norm im RIS lesen, dann entscheiden); belegte Lesarten nur in `verify/golden/ausnahmen.tsv` (Schlüssel mit Modulkürzel); etwa 15 Sekunden, ändert keine Projektdatei
    python3 tools/grundrechte_karte.py --pruefen   # Karte „Grundrechte“ (`site/grundrechte.json`) gegen die Dateien: Module, Schablonen, Zitate, Zuordnung jeder Schablone zu ihrem Artikel (#729); Ausgang 1 bei Fehlern
+   python3 tools/stellen.py   # Satzabdeckung (3d): jede Stelle der beanspruchten Paragraphen zugeordnet; nur Module mit Stellen-Tags
+   python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
+   python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
+   python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py
    ```
+   **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
+   * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
+     `<Gesetzesnummer>/p<Nr>` (Paragraph, z. B. `10001622/p466b`), `art<N>` (Artikel), `anl<N>` (Anlage), darunter `abs<N>`, `z<N>`,
+     `lit<x>`, `s<N>` (Schlussteil nach einer Aufzählung) und `t1` (ungegliederter Text). Feiner als dort zählen wir Sätze mit
+     `/satz<M>` (nie `s`, das ist der Schlussteil): `10001622/p466b/abs1/satz2`. `python3 tools/saetze.py ABGB 466b` zeigt alle Stellen eines
+     Paragraphen mit Schlüssel und Text (offline aus `.ris-cache/`, sonst `--holen`).
+   * **Tags im Doc-Kommentar** einer Definition oder eines Satzes: `@key 10001622/p466b/abs1/satz2` (die Stelle ist hier modelliert) oder
+     `@nicht-modelliert 10001622/p466b/abs4: Begründung` (bewusst nicht, mit Grund). Steht im Modulkopf genau eine Gesetzesnummer, genügt die
+     Kurzform `@key p466b/abs1/satz2`; Bereiche `satz1-3` sind erlaubt. Ein Schlüssel auf einer höheren Ebene deckt alle Stellen darunter.
+   * **`tools/stellen.py`** (Gate-Spalte `stellen`, Opt-in): Sobald ein Modul einen Tag trägt, gelten alle Paragraphen, die seine Tags oder
+     die NOR-Nummern seiner „Fassung“-Zeile nennen, als beansprucht. Ein Absatz ohne Zuordnung ist ein Fehler, ein Satz ohne Zuordnung eine
+     Warnung (`--streng`: Fehler), ein unbekannter Schlüssel ein Fehler. `--bericht --paragraphen ABGB 421-466c` schätzt für Module ohne Tags,
+     welche Stellen nirgends erwähnt sind.
+   * **`tools/hinweise.py`** (Gate-Spalte `hinweise`, Ausgang ≠ 0 nur bei Fehlern): Fehler sind Modulverweise in Kommentaren, die es nicht gibt,
+     Zitate in »…« nach einer Rechtssatz- oder ECLI-Nummer, die nicht im zwischengespeicherten Text stehen (`tools/rechtsprechung.py`), und
+     stehen gebliebene Gerüst-Marken `UNGELESEN`/`ZUORDNEN`. Nur Hinweise (zum Lesen, nicht zum Abarbeiten): Umkehrschluss mit `false` statt
+     `none`/`.offen`, wirkungslose Parameter (`let _ := …`), Namen, die nicht zum Ergebnis passen.
+   * **`tools/paket_vorbereiten.py <Nr> --pakete <Liste> --aus <Verzeichnis>`** schreibt vor der Arbeit an einem Paket die Liste der Stellen,
+     die Rechtsprechung je Paragraph (`rechtsprechung.md`, Wortlaut der Rechtssätze), Modulköpfe mit wörtlichen Zitaten und je Stelle einem
+     `@nicht-modelliert …: ZUORDNEN` sowie eine Prüfung der Namen gegen alle Zweige. Die Marken müssen vor dem Commit ersetzt sein.
+   * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (stand.json, Importe, Zeilen in `site/module.md`) zusätzlich als
+     `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
+     mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
+     geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
+   * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
+     Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige) in Definitionen. Ein Mutant mit Fehler in einer Definition ist ungültig,
+     einer mit Fehler nur in Sätzen getötet. Bericht: Sätze ohne brechenden Mutanten, Definitionen ohne Killer, Überlebende mit Zeile
+     (Ausgang 1, wenn etwas davon nicht leer ist). Jeder Überlebende wird erklärt (gleichwertige Mutation, wirkungsloser Parameter) oder
+     durch einen Satz getötet.
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
    `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`. Die Eingabe liest `site/build.py` aus der Lean-Datei, die Ausgabe
@@ -309,7 +342,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
-   (stand.json, Importe, Tabelle der Module in `site/module.md`), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
+   (stand.json, Importe, Tabelle der Module in `site/module.md`; für Pakete aus Zweigen die Übergabedateien in `uebergaben/`, 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
    (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und

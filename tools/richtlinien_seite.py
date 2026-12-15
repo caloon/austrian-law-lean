@@ -264,8 +264,30 @@ def gruppe_tabelle_html(
     if not eintraege:
         return "<p><em>Noch keine Stellen in dieser Gruppe eingetragen.</em></p>"
     esc = html.escape
+    spalten = gruppe_tabelle_spalten(gruppe)
+    reihen = ["<tr>" + "".join(f'<td data-label="{esc(s["titel"])}">{c}</td>' for s, c in zip(spalten, zellen)) + "</tr>"
+              for zellen in gruppe_tabelle_zellen(gruppe, eintraege, mit_unterseiten=mit_unterseiten)]
+    return (
+        # sortier- und filterbar über `site/seite.js` (AGENTS.md 3c)
+        '<table class="richtlinien sortierbar"><thead><tr>'
+        + "".join((f'<th data-filter="{s["filter"]}">' if s["filter"] else "<th>") + esc(s["titel"]) + "</th>" for s in spalten)
+        + "</tr></thead><tbody>"
+        + "".join(reihen)
+        + "</tbody></table>\n"
+    )
+
+
+def gruppe_tabelle_spalten(gruppe: dict) -> list[dict]:
+    """Spalten der Stellentabelle: Titel und Filter (`site/seite.js`; die Spalte mit dem Link in die Quelle hat keinen)."""
+    return [{"titel": "Richtlinie", "filter": "wahl"}, {"titel": "Rz", "filter": "text"}, {"titel": "Fassung", "filter": "wahl"},
+            {"titel": _quelle_kurzname(gruppe), "filter": None}, {"titel": "Lean-Module", "filter": "text"}]
+
+
+def gruppe_tabelle_zellen(gruppe: dict, eintraege: list[dict], *, mit_unterseiten: bool = True) -> list[list[str]]:
+    """Die Zellen (HTML, Links wie in den Markdown-Quellen) je Stelle, für das HTML und für die Daten an Astro."""
+    esc = html.escape
     quelle_name = _quelle_kurzname(gruppe)
-    reihen: list[str] = []
+    aus: list[list[str]] = []
     for e in sortierte_eintraege(eintraege):
         rl = str(e["richtlinie"])
         stelle = e.get("stelle") or {}
@@ -288,24 +310,8 @@ def gruppe_tabelle_html(
             for df in (e.get("dateien") or [])
         ]
         module_zelle = "<br>".join(mod_links)
-        reihen.append(
-            "<tr>"
-            f'<td data-label="Richtlinie">{rl_zelle}</td>'
-            f'<td data-label="Rz">{rz_zelle}</td>'
-            f'<td data-label="Fassung">{fassung_zelle}</td>'
-            f'<td data-label="{esc(quelle_name)}">{findok_zelle}</td>'
-            f'<td data-label="Lean-Module">{module_zelle}</td>'
-            "</tr>"
-        )
-    return (
-        # sortier- und filterbar über `site/seite.js` (AGENTS.md 3c)
-        '<table class="richtlinien sortierbar"><thead><tr>'
-        '<th data-filter="wahl">Richtlinie</th><th data-filter="text">Rz</th><th data-filter="wahl">Fassung</th>'
-        f'<th>{esc(quelle_name)}</th><th data-filter="text">Lean-Module</th>'
-        "</tr></thead><tbody>"
-        + "".join(reihen)
-        + "</tbody></table>\n"
-    )
+        aus.append([rl_zelle, rz_zelle, fassung_zelle, findok_zelle, module_zelle])
+    return aus
 
 
 def ersetze_richtlinien_platzhalter(
@@ -315,8 +321,11 @@ def ersetze_richtlinien_platzhalter(
     *,
     quelle_name: str = "",
     mit_unterseiten: bool = True,
+    einschuebe: list[dict] | None = None,
 ) -> str:
-    """Ersetzt alle `<!-- RICHTLINIEN <gruppe> -->` im Text; unbekannte Gruppen sind ein Fehler (`ValueError`)."""
+    """Ersetzt alle `<!-- RICHTLINIEN <gruppe> -->` im Text; unbekannte Gruppen sind ein Fehler (`ValueError`). Mit
+    `einschuebe` steht statt der Tabelle eine Marke `<div data-einschub="N"></div>` im Text und die Tabelle als Daten in
+    `einschuebe[N]` (für den Bau mit Astro, `site/build.py`)."""
     wo = f"{quelle_name}: " if quelle_name else ""
 
     def _ersetze(m: re.Match[str]) -> str:
@@ -326,7 +335,12 @@ def ersetze_richtlinien_platzhalter(
                 f"{wo}Platzhalter `<!-- RICHTLINIEN {gid} -->` nennt eine Gruppe ohne Eintrag in "
                 "quellen/richtlinien/gruppen.json."
             )
-        return gruppe_tabelle_html(gruppen_map[gid], register.get(gid, []), mit_unterseiten=mit_unterseiten)
+        g, eintraege = gruppen_map[gid], register.get(gid, [])
+        if einschuebe is None or not eintraege:
+            return gruppe_tabelle_html(g, eintraege, mit_unterseiten=mit_unterseiten)
+        einschuebe.append({"tabelle": {"klasse": "richtlinien", "labels": True, "spalten": gruppe_tabelle_spalten(g),
+                           "zeilen": [{"zellen": z} for z in gruppe_tabelle_zellen(g, eintraege, mit_unterseiten=mit_unterseiten)]}})
+        return f'\n<div data-einschub="{len(einschuebe) - 1}"></div>\n'
 
     return PLATZHALTER_RE.sub(_ersetze, text)
 
@@ -447,13 +461,18 @@ def baue_richtlinien_seiten(
             quelle_name=rel_quelle,
             mit_unterseiten=mit_unterseiten,
         )
+        einschuebe: list[dict] = []
+        text_einschub = ersetze_richtlinien_platzhalter(roh, gruppen_map, register, quelle_name=rel_quelle,
+                                                        mit_unterseiten=mit_unterseiten, einschuebe=einschuebe)
         if "<!-- RICHTLINIEN_GRUPPEN -->" in text:
             text = text.replace("<!-- RICHTLINIEN_GRUPPEN -->", uebersicht_md)
+            text_einschub = text_einschub.replace("<!-- RICHTLINIEN_GRUPPEN -->", uebersicht_md)
         unterseiten.append({
             "rel_url": g["seite"],
             "md": text,
             "quelle_datei": "",
             "titel": g["name"],
+            **({"md_einschub": text_einschub, "einschuebe": einschuebe} if einschuebe else {}),
         })
 
         if mit_unterseiten:

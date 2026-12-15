@@ -1,0 +1,7 @@
+---
+// Zelle „Lean-Module“: Links auf die Module, darunter „dazu 2 Fälle, 1 Frage“ (`modul_zelle` in tools/gesetze_seite.py).
+import { ziel } from '../lib/ziel';
+interface Props { module: { links: { name: string; href: string }[]; zusatz: string } }
+const { links, zusatz } = Astro.props.module;
+---
+{links.map((l, i) => <>{i > 0 && ', '}<a href={ziel(l.href)}>{l.name}</a></>)}{links.length > 0 && zusatz && <br>}{zusatz && <small>dazu {zusatz}</small>}

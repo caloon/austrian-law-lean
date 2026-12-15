@@ -12,7 +12,7 @@ Diese Seite trennt in drei Ebenen, was in diesem Projekt mathematisch bewiesen i
 automatisch oder redaktionell geprüft wird und was bewusst den Gerichten, Behörden und der
 juristischen Praxis überlassen bleibt. (Anregung: `WHAT_LEAN_PROVES.md` aus
 [pCwOrM/lean-tr-law](https://github.com/pCwOrM/lean-tr-law), siehe auch
-[Verwandte Projekte](verwandte.html#weitere-projekte-in-lean).)
+[Verwandte Projekte](verwandte/lean-projekte.html).)
 
 ## 1. Vom Lean-Kernel bewiesen
 

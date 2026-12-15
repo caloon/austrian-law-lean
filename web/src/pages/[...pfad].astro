@@ -1,11 +1,14 @@
 ---
-// Alle Seiten aus `.daten/seiten.json` (Schritt U1/U2: Textseiten als fertiges HTML-Fragment aus Python).
+// Alle Textseiten aus `.daten/seiten.json`: fertiges HTML-Fragment aus Python (`body`) oder Text mit Einschüben (`teile`: HTML-Teile,
+// dazwischen Tabellen und Karten aus Daten). Seiten anderer Art haben eigene Routen (gesetze/, steuern/, grundrechte/).
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import Seite from '../layouts/Seite.astro';
+import Tabelle from '../components/Tabelle.astro';
+import Karten from '../components/Karten.astro';
 
 export const getStaticPaths = (async () => {
-  const seiten = await getCollection('seiten');
+  const seiten = await getCollection('seiten', ({ data }) => data.art === 'text');
   return seiten.map(({ data }) => ({
     // „gesetze/abgb.html“ → „gesetze/abgb“; die Startseite hat keinen Pfad
     params: { pfad: data.pfad === 'index.html' ? undefined : data.pfad.replace(/\.html$/, '') },
@@ -15,4 +18,6 @@ export const getStaticPaths = (async () => {
 
 const { seite } = Astro.props;
 ---
-<Seite titel={seite.titel} aktuell={seite.aktuell}><Fragment set:html={seite.body} /></Seite>
+<Seite titel={seite.titel} aktuell={seite.aktuell}>{seite.teile
+  ? seite.teile.map((t) => ('html' in t ? <Fragment set:html={t.html} /> : 'tabelle' in t ? <Tabelle {...t.tabelle} /> : <Karten {...t.karten} />))
+  : <Fragment set:html={seite.body!} />}</Seite>
