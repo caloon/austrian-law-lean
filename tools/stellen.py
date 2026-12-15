@@ -46,8 +46,9 @@ import saetze  # noqa: E402
 ROOT = saetze.ROOT
 LEAN = ROOT / "AustrianLawLean"
 
-TAG = re.compile(r"@(key|nicht-modelliert)[ \t]+([^\n]*)")
-SCHLUESSEL = re.compile(r"(?:(\d{8})/)?((?:p|art|anl)\d+[a-z]*)((?:/[a-z]+\d*[a-z]*(?:-\d+)?)*)")
+# ein Tag reicht bis zum Zeilenende oder bis zum nächsten Tag derselben Zeile („@key p51/abs1 @nicht-modelliert p51/abs2: …“)
+TAG = re.compile(r"@(key|nicht-modelliert)[ \t]+((?:(?!@(?:key|nicht-modelliert)\b)[^\n])*)")
+SCHLUESSEL = re.compile(r"(?:(\d{8})/)?(" + saetze.PID + r")((?:/[a-z]+\d*[a-z]*(?:-\d+)?)*)")
 
 
 @dataclass
@@ -125,23 +126,21 @@ def tags_lesen(datei: Path) -> tuple[list[Tag], list[str]]:
     return tags, fehler
 
 
-def _nummer(pid: str) -> tuple[str, str]:
-    if pid.startswith("p"):
-        return "§", pid[1:]
-    if pid.startswith("art"):
-        return "Art", pid[3:]
-    return "Anl", pid[3:]
-
-
 _TEXTE: dict[str, list[saetze.Stelle]] = {}
 
 
 def stellen_von(gnr: str, pid: str, holen: bool = False) -> list[saetze.Stelle]:
+    """Stellen zu Gesetzesnummer und Kennung (`p466b`, `art10p1`, `art10@NOR12160107`); Schlüssel kanonisch."""
     k = f"{gnr}/{pid}"
     if k not in _TEXTE:
-        art, nr = _nummer(pid)
-        _TEXTE[k] = saetze.paragraph_stellen(kurz=gnr, nummer=nr, art=art, holen_erlaubt=holen)[0]
+        _TEXTE[k] = saetze.stellen_zu(gnr, pid, holen_erlaubt=holen)[0]
     return _TEXTE[k]
+
+
+def kanonisch(schluessel: str) -> str:
+    """Schlüssel mit kanonischer Kennung (`@NOR…` genau bei mehrdeutiger Bezeichnung); wirft saetze.TextFehlt."""
+    g, pid, *rest = schluessel.split("/")
+    return "/".join([g, saetze.aufloesen(g, pid)[1], *rest])
 
 
 def deckt(tag: str, stelle: saetze.Stelle) -> bool:
@@ -185,6 +184,16 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
         form += fe
     zielnamen = {_rel(Path(z)) for z in ziele} if ziele else set(pro_datei)
     erg = Ergebnis([f for f in form if f.split(":")[0] in zielnamen], [])
+    # Kennungen kanonisch machen (art10 → art10@NOR…, wenn mehrdeutig, ist ein Fehler; @NOR bei eindeutiger Bezeichnung fällt weg)
+    gueltig: list[Tag] = []
+    for t in alle_tags:
+        try:
+            t.schluessel = kanonisch(t.schluessel)
+            gueltig.append(t)
+        except saetze.TextFehlt as e:
+            if t.datei in zielnamen:
+                erg.fehler.append(f"{t.datei}:{t.zeile}: {e}")
+    alle_tags = gueltig
     # Paragraphen je Ziel-Datei
     paragraphen: dict[tuple[str, str], set[str]] = {}
     for name in sorted(zielnamen):
@@ -196,11 +205,16 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
             paragraphen.setdefault((g, pid), set()).add(name)
         for nor in fassung_nors(src):
             n = saetze.norm_zu_nor(nor)
-            if n and n.get("art") in ("§", "Art") and n.get("gesetzesnummer"):
-                pid = ("p" if n["art"] == "§" else "art") + str(n["nummer"])
+            if n and n.get("gesetzesnummer") and not saetze.norm_pid(n).startswith("anl"):
+                try:
+                    pid = saetze.aufloesen(n["gesetzesnummer"], f"{saetze.norm_pid(n)}@{nor}")[1]
+                except saetze.TextFehlt as e:
+                    erg.fehler.append(f"{name}: {e}")
+                    continue
                 paragraphen.setdefault((n["gesetzesnummer"], pid), set()).add(name)
             elif not n:
-                erg.warnungen.append(f"{name}: {nor} aus der Fassung-Zeile steht nicht in stand.json")
+                erg.warnungen.append(f"{name}: {nor} aus der Fassung-Zeile steht nicht in stand.json; seine Stellen werden "
+                                     f"erst danach geprüft (python3 tools/integrieren.py --eintraege {name})")
     # Schlüssel prüfen und Abdeckung
     for t in alle_tags:
         if t.datei not in zielnamen:
@@ -214,7 +228,7 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
         if not any(beruehrt(t.schluessel, s) for s in st):
             erg.fehler.append(f"{t.datei}:{t.zeile}: Schlüssel {t.schluessel} gibt es im Text nicht "
                               f"(vorhanden: {', '.join(sorted({s.absatz.split('/', 2)[-1] for s in st}))}; "
-                              f"python3 tools/saetze.py {g} {_nummer(pid)[1]})")
+                              f"python3 tools/saetze.py {g} {pid})")
     for (g, pid), namen in sorted(paragraphen.items()):
         try:
             st = stellen_von(g, pid, holen)
@@ -225,7 +239,6 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
         absaetze: dict[str, list[saetze.Stelle]] = {}
         for s in st:
             absaetze.setdefault(s.absatz, []).append(s)
-        bez = f"{_nummer(pid)[0]} {_nummer(pid)[1]}"
         for a, liste in absaetze.items():
             erg.absaetze += 1
             if any(beruehrt(t, s) for t in tags for s in liste):
@@ -241,7 +254,6 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
                     meldung = (f"{', '.join(sorted(namen))}: {s.bezeichnung} ({s.schluessel}) ohne Zuordnung: "
                                f"„{s.text[:90]}{'…' if len(s.text) > 90 else ''}“")
                     (erg.fehler if streng else erg.warnungen).append(meldung)
-        del bez
     return erg
 
 
@@ -298,8 +310,9 @@ def bericht(dateien: list[Path], paragraphen: list[tuple[str, str]] | None = Non
     srcs = {d.as_posix(): d.read_text(encoding="utf-8") for d in dateien}
     if paragraphen:
         for g, pid in paragraphen:
-            nr = _nummer(pid)[1]
-            n = saetze.nor_zu_norm(g, nr)
+            nor = saetze.pid_teile(pid)[1]
+            n = saetze.norm_zu_nor(nor) if nor else next(
+                (x for x in saetze.stand()["normen"] if x.get("gesetzesnummer") == g and saetze.norm_pid(x) == pid), None)
             namen = [x for x in (n or {}).get("dateien", []) if x.endswith(".lean")]
             for x in namen:
                 if x not in srcs and (ROOT / x).exists():
@@ -310,7 +323,11 @@ def bericht(dateien: list[Path], paragraphen: list[tuple[str, str]] | None = Non
             for nor in fassung_nors(src):
                 n = saetze.norm_zu_nor(nor)
                 if n and n.get("gesetzesnummer"):
-                    pid = ("p" if n["art"] == "§" else "art") + str(n["nummer"])
+                    try:
+                        pid = saetze.aufloesen(n["gesetzesnummer"], f"{saetze.norm_pid(n)}@{nor}")[1]
+                    except saetze.TextFehlt as e:
+                        zeilen.append(f"{name}: {e}")
+                        continue
                     namen = [x for x in n.get("dateien", []) if x.endswith(".lean") and x in srcs] or [name]
                     if (n["gesetzesnummer"], pid) not in [(a, b) for a, b, _ in ziele]:
                         ziele.append((n["gesetzesnummer"], pid, namen))
@@ -319,7 +336,7 @@ def bericht(dateien: list[Path], paragraphen: list[tuple[str, str]] | None = Non
         try:
             st = stellen_von(g, pid)
         except saetze.TextFehlt as e:
-            zeilen.append(f"{_nummer(pid)[0]} {_nummer(pid)[1]}: {e}")
+            zeilen.append(f"{saetze.pid_bezeichnung(pid)}: {e}")
             continue
         tags: list[str] = []
         erw: list[str] = []
@@ -327,7 +344,7 @@ def bericht(dateien: list[Path], paragraphen: list[tuple[str, str]] | None = Non
             src = srcs.get(x, "")
             if "@key" in src or "@nicht-modelliert" in src:
                 tags += [t.schluessel for t in tags_lesen(Path(x))[0]]
-            erw += [f"{g}/{pid}" + (f"/{e}" if e else "") for e in _erwaehnungen(src, _nummer(pid)[1])]
+            erw += [f"{g}/{pid}" + (f"/{e}" if e else "") for e in _erwaehnungen(src, saetze.pid_bezeichnung(pid).split()[-1])]
         # ein bloßes „§ N“ nennt nur bei einem Paragraphen mit einer einzigen Stelle diese Stelle
         spezifisch = [e for e in erw if e != f"{g}/{pid}" or len(st) == 1]
         offen = []
@@ -340,7 +357,7 @@ def bericht(dateien: list[Path], paragraphen: list[tuple[str, str]] | None = Non
                 continue
             offen.append(s)
         ohne += len(offen)
-        kopf = f"{_nummer(pid)[0]} {_nummer(pid)[1]} ({', '.join(Path(x).stem for x in namen) or 'kein Modul'}): " \
+        kopf = f"{saetze.pid_bezeichnung(pid)} ({', '.join(Path(x).stem for x in namen) or 'kein Modul'}): " \
                f"{len(st)} Stellen, {len(st) - len(offen)} genannt"
         zeilen.append(kopf + (", alle genannt" if not offen else ", ohne Nennung:"))
         for s in offen:
@@ -357,7 +374,12 @@ def _paket_paragraphen(nr: int, pfad: str) -> list[tuple[str, str]]:
     for bez, nor in p["dokumente"]:
         n = saetze.norm_zu_nor(nor)
         g = (n or {}).get("gesetzesnummer") or p.get("gesetzesnummer") or "10001622"
-        aus.append((g, "p" + bez.replace("§", "").strip()))
+        pid = saetze.bez_pid(bez)
+        try:
+            pid = saetze.aufloesen(g, f"{pid}@{nor}")[1]
+        except saetze.TextFehlt:
+            pass
+        aus.append((g, pid))
     return aus
 
 
