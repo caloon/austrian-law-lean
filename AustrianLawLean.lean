@@ -1710,3 +1710,12 @@ import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
+import AustrianLawLean.Fragen.Kriegsopfer
+import AustrianLawLean.KOVG.Anspruch
+import AustrianLawLean.KOVG.Minderung
+import AustrianLawLean.KOVG.Rente
+import AustrianLawLean.OFG.Anspruch
+import AustrianLawLean.OFG.Leistungen
+import AustrianLawLean.Fragen.Heimopfer
+import AustrianLawLean.HOG.Anspruch
+import AustrianLawLean.HOG.Rente

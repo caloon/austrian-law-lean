@@ -72383,6 +72383,204 @@
         "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
       ],
       "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12094283",
+      "hash": "sha256:798c916b685bc7478dc93e61056ee7484e28c3a22cda89e57c5b0fbfde68e497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12094285",
+      "hash": "sha256:a2e77db00559a2231df26dede7b89c549e44700dc579ab3d4f397960ed80f87b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12107075",
+      "hash": "sha256:f827b65c842cafddf945fe6d784a2dec331258995caabec4fcd7e9f8ce5369c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12094287",
+      "hash": "sha256:0177e81cfe0b92293e0b6449f0e53c11866969a2a796d84bd749d1417e7c453b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40094967",
+      "hash": "sha256:e5cd97c880c2287faa1660270beb1dbf979dcc5139d73e291866a07f1c29e0d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Minderung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40094968",
+      "hash": "sha256:2c7727f438b8b07bfe3f57b99a70afa161658f3e05073807780551b8afd402de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Minderung.lean",
+        "AustrianLawLean/KOVG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12094293",
+      "hash": "sha256:f2ed99ce0c65b19273fc901378d75498895370839550eedafa6edc5142cc1f26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40094969",
+      "hash": "sha256:876de1e8059ed5934ad75fe934a553bcf091dec1e77fb49aed5f8e6b767b0a83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40067003",
+      "hash": "sha256:3815dc15c19a4781ca5924650f40bbfa6b889d2616990b78b7c2c1bcb43ad196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OFG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40136925",
+      "hash": "sha256:762d06e185f9f861b070ab8452db984b03e1081bca7d4ac966b7abea5ac5f6c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40170130",
+      "hash": "sha256:717b4fecf1ecaab1e4d7f87292ef090796558ec972c623f8f3fe2dfb264ce33b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40250784",
+      "hash": "sha256:2aae54346eed16fe4e19e49327f7cfcfb59ce4f2046f6f129cb2facc0aaeb0f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260610",
+      "hash": "sha256:fafb71a5353ab099090e5634b619cfd78fbd721225da84c7e8e748f1bd3bf7dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204774",
+      "hash": "sha256:3b51f78ac965b214ed9109599535bde3b417f34a46b35f5150f9b3215428a3ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40206248",
+      "hash": "sha256:da573c6e4b61f0b568e2a249ac477595c4ee83a6eb76ec2d187a48f8ec357567",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean",
+        "AustrianLawLean/HOG/Rente.lean"
+      ],
+      "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
     }
   ],
   "judikatur": [
@@ -87223,6 +87421,54 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/EhepakteBegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Minderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Rente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG 1947 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OFG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG 1947 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
       ]
     }
   ],
