@@ -127,7 +127,7 @@ lake env lean verify/Axioms.lean     # nur die drei Standardaxiome propext, Clas
 python3 verify/test_ris.py           # Offline-Tests für tools/ris.py und stand.json
 ```
 
-Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle vier bei jedem Push aus.
+Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle vier bei jedem Push auf `main` und in jedem Pull Request aus.
 Kein `sorry`, kein `axiom`, kein `native_decide`.
 
 ## Gesetzestexte aus dem RIS holen
