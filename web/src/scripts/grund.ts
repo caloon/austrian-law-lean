@@ -75,6 +75,19 @@ const stapeln = () => tabellen.forEach((t) => {
 });
 stapeln(); schmal.addEventListener('change', stapeln);
 
+// Startzeilen für KI-Agenten (Startseite): Knopf „Kopieren“ nur mit Zwischenablage; ohne JavaScript bleibt die Zeile markierbar
+if (navigator.clipboard) document.querySelectorAll<HTMLElement>('.startzeile').forEach((z) => {
+  const zeile = z.querySelector('code'), knopf = z.querySelector('button');
+  if (!zeile || !knopf) return;
+  knopf.hidden = false;
+  knopf.addEventListener('click', () => {
+    navigator.clipboard.writeText(zeile.textContent!.trim()).then(
+      () => { knopf.textContent = 'Kopiert'; },
+      () => { knopf.textContent = 'Bitte markieren'; },
+    ).finally(() => setTimeout(() => { knopf.textContent = 'Kopieren'; }, 2000));
+  });
+});
+
 // Nur wo nötig nachladen
 const bilder = [...document.querySelectorAll<HTMLImageElement>('main img')].filter((b) => !b.closest('a'));
 if (bilder.length) import('./bild').then((m) => m.einrichten(bilder));
