@@ -26,18 +26,18 @@ Abfrage am 15. 12. 2026, Justiz, `ris.py judikatur "ABGB §522" --text --anzahl 
 
 **Rechtsprechung:** OGH RS0109358 (8 Ob 55/97i, zuletzt 2 Ob 114/24i, 25. 7. 2024): »Der Eigentümer darf die mit einem Wohnungsrecht belastete Liegenschaft nicht beliebig betreten […], sondern es muß jeweils im Einzelfall nach entsprechender Interessenabwägung geprüft werden, ob eine Duldungspflicht des Wohnungsberechtigten besteht.«
 
-**Modell:** Der Wortlaut knüpft nur an die „nöthige“ Aufsicht: Ist sie nötig, darf sie nicht erschwert werden (`Lesart522.wortlaut`). Der Rechtssatz verlangt zusätzlich eine Interessenabwägung im Einzelfall (`Lesart522.rechtsprechung`). Beide gehen genau auseinander, wenn die Aufsicht feststehend nötig ist und die Abwägung nicht zugunsten des Eigentümers ausgeht (`lesarten_522_weichen_ab`). Der Rechtssatz sagt nicht, ob die Abwägung auch bei nötiger Aufsicht zulasten des Eigentümers ausgehen kann; das Modell führt es als Möglichkeit, weil der Rechtssatz von „nicht beliebig“ spricht.
+**Modell:** Der Wortlaut knüpft nur an die „nöthige“ Aufsicht: Ist sie nötig, darf sie nicht erschwert werden; zur nicht nötigen Aufsicht sagt er nichts (`Lesart522.wortlaut` gibt dort `offen`). Die Wendung „Duldungspflicht“ stammt aus dem Rechtssatz, der Wortlaut sagt „nicht erschwert“; das Modell führt die Frage unter dem Namen `darfAufsichtNichtErschwertWerden`. Der Rechtssatz verlangt zusätzlich eine Interessenabwägung im Einzelfall (`Lesart522.rechtsprechung`). Bei feststehend nötiger Aufsicht gehen beide genau dann auseinander, wenn die Abwägung nicht feststehend zugunsten des Eigentümers ausgeht (`lesarten_522_weichen_ab`); ist die Notwendigkeit offen, geht die Rechtsprechungslesart auch dann auseinander, wenn die Abwägung feststehend gegen den Eigentümer ausfällt. Der Rechtssatz sagt nicht, ob die Abwägung auch bei nötiger Aufsicht zulasten des Eigentümers ausgehen kann; das Modell führt es als Möglichkeit, weil der Rechtssatz von „nicht beliebig“ spricht.
 
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 522 sagt „alle Theile des Hauses, die nicht zur eigentlichen Wohnung gehören“; was zur „eigentlichen Wohnung“ gehört (Nebenräume, Keller, Garten), regelt der Wortlaut nicht. Das Modell nimmt die Zugehörigkeit als Eingabe (`ZugehoerigkeitZurWohnung`), mit `offen` für den Zweifel.
 * § 522 sagt „In jedem Falle“; ob damit auch die Fruchtnießung des Wohngebäudes (§ 521 Satz 3) gemeint ist, sagt der Wortlaut nicht; das Modell führt es nicht.
-* § 522 sagt „nöthige Aufsicht“; die Notwendigkeit ist im Modell eine Wertung (Parameter aufsichtNoetig).
+* § 522 sagt „nöthige Aufsicht“; die Notwendigkeit ist im Modell eine Wertung (Eingabe aufsichtNoetig).
 
 ## Befunde
 
 * **Der Eigentümer behält das Verfügungsrecht über die Teile, die nicht zur eigentlichen Wohnung gehören; über die Wohnung trifft § 522 keine Aussage (`verfuegung_ausserhalb_wohnung`, `verfuegung_wohnung_keine_aussage`).**
-* **Die Aufsicht darf nicht erschwert werden, wenn sie nötig ist (Wortlaut); die Rechtsprechung verlangt zusätzlich eine Abwägung (`wortlaut_folgt_notwendigkeit`, `lesarten_522_weichen_ab`, `ohne_notwendigkeit_keine_pflicht`).**
-* **Das Aufsichtsrecht steht bei geteiltem Eigentum jedem Miteigentümer zu, im Rahmen des Notwendigen (`aufsichtsrecht_miteigentuemer`).**
+* **Die Aufsicht darf nicht erschwert werden, wenn sie nötig ist (Wortlaut); zur nicht nötigen Aufsicht sagt der Wortlaut nichts; die Rechtsprechung verlangt zusätzlich eine Abwägung (`wortlaut_folgt_notwendigkeit`, `lesarten_522_weichen_ab`, `ohne_notwendigkeit_keine_aussage`).**
+* **Das Aufsichtsrecht steht bei geteiltem Eigentum jedem Miteigentümer zu, soweit er es nur im Rahmen des notwendigen Ausmaßes ausübt; darüber hinaus sagt der Rechtssatz nichts ausdrücklich (`aufsichtsrecht_miteigentuemer`).**
 * **Nicht-Leerheit:** `beispiele_522` erreicht jeden Ausgang.
 
 **Annahmen:** (1) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (2) Die Lesart der Rechtsprechung nimmt die Abwägung als Wertung.
@@ -90,37 +90,45 @@ inductive Lesart522 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 522 Satz 2: Muss der Wohnungsberechtigte das Betreten durch den Eigentümer dulden? Wortlaut: genau, wenn die Aufsicht nötig ist. Rechtsprechung: wenn sie nötig ist und die Interessenabwägung zugunsten des Eigentümers ausgeht. -/
-def duldungspflicht (l : Lesart522) (aufsichtNoetig abwaegungFuerEigentuemer : Wertung) : Wertung :=
+/-- § 522 Satz 2: Darf die Aufsicht des Eigentümers nicht erschwert werden? Wortlaut: `ja`, wenn die Aufsicht „nöthig“ ist; sonst sagt der Wortlaut nichts (`offen`). Rechtsprechung (RS0109358, die von einer „Duldungspflicht“ des Wohnungsberechtigten spricht): bei nötiger Aufsicht so, wie die Interessenabwägung im Einzelfall ausfällt; bei feststehend nicht nötiger Aufsicht sagt das Modell nichts (`offen`, der Rechtssatz nennt die Notwendigkeit nicht); ist die Notwendigkeit offen, entscheidet eine feststehend gegen den Eigentümer ausfallende Abwägung (`nein`), sonst bleibt es `offen`. -/
+def darfAufsichtNichtErschwertWerden (l : Lesart522) (aufsichtNoetig abwaegungFuerEigentuemer : Wertung) : Wertung :=
   match l with
-  | .wortlaut => aufsichtNoetig
-  | .rechtsprechung => und aufsichtNoetig abwaegungFuerEigentuemer
+  | .wortlaut => (match aufsichtNoetig with | .ja => ja | _ => offen)
+  | .rechtsprechung => (match aufsichtNoetig with | .nein => offen | n => und n abwaegungFuerEigentuemer)
 
-/-- **Befund (§ 522 Satz 2):** Nach dem Wortlaut hängt die Duldungspflicht allein von der Notwendigkeit der Aufsicht ab. -/
-theorem wortlaut_folgt_notwendigkeit (n a : Wertung) : duldungspflicht .wortlaut n a = n := rfl
+/-- **Befund (§ 522 Satz 2):** Nach dem Wortlaut hängt die Aussage allein von der Notwendigkeit der Aufsicht ab: Ist sie feststehend nötig `ja`, sonst `offen`. -/
+theorem wortlaut_folgt_notwendigkeit (n a : Wertung) :
+    (darfAufsichtNichtErschwertWerden .wortlaut n a = ja ↔ n = ja) ∧
+    (n ≠ ja → darfAufsichtNichtErschwertWerden .wortlaut n a = offen) := by
+  cases n <;> simp [darfAufsichtNichtErschwertWerden]
 
-/-- **Befund (§ 522 Satz 2, Grenze):** Ist die Aufsicht feststehend nicht nötig, besteht in keiner Lesart eine Duldungspflicht. -/
-theorem ohne_notwendigkeit_keine_pflicht (l : Lesart522) (a : Wertung) : duldungspflicht l nein a = nein := by
-  cases l <;> cases a <;> rfl
+/-- **Befund (§ 522 Satz 2, Grenze):** Ist die Aufsicht feststehend nicht nötig, trifft der Wortlaut keine Aussage und das Modell auch in der Rechtsprechungslesart nicht: kein `nein`. -/
+theorem ohne_notwendigkeit_keine_aussage (l : Lesart522) (a : Wertung) :
+    darfAufsichtNichtErschwertWerden l nein a = offen := by
+  cases l <;> rfl
 
 /-- **Befund (Spannung Einschränkung):** Die Lesarten gehen bei feststehend nötiger Aufsicht genau dann auseinander, wenn die Abwägung nicht feststehend zugunsten des Eigentümers ausgeht. -/
 theorem lesarten_522_weichen_ab (a : Wertung) :
-    duldungspflicht .wortlaut ja a ≠ duldungspflicht .rechtsprechung ja a ↔ a ≠ ja := by
+    darfAufsichtNichtErschwertWerden .wortlaut ja a ≠ darfAufsichtNichtErschwertWerden .rechtsprechung ja a ↔ a ≠ ja := by
   cases a <;> decide
 
-/-- RS0044143: Das Aufsichtsrecht steht bei geteiltem Eigentum jedem Miteigentümer zu, soweit er es nur im Rahmen des notwendigen Ausmaßes ausübt. -/
-def aufsichtsrechtMiteigentuemer (ausmassNotwendig : Bool) : Wertung := ofBool ausmassNotwendig
+/-- RS0044143: Das Aufsichtsrecht steht bei geteiltem Eigentum jedem Miteigentümer zu, „soweit“ er davon „nur im Rahmen des notwendigen Ausmaßes“ Gebrauch macht (`ja`). Zum Gebrauch über das notwendige Ausmaß hinaus sagt der Rechtssatz nichts ausdrücklich (`offen`). -/
+def aufsichtsrechtMiteigentuemer (ausmassNotwendig : Bool) : Wertung :=
+  if ausmassNotwendig then ja else offen
 
-/-- **Befund (RS0044143):** Jeder Miteigentümer hat das Aufsichtsrecht genau im notwendigen Ausmaß. -/
+/-- **Befund (RS0044143):** Jeder Miteigentümer hat das Aufsichtsrecht im Rahmen des notwendigen Ausmaßes; darüber hinaus trifft der Rechtssatz keine ausdrückliche Aussage. -/
 theorem aufsichtsrecht_miteigentuemer :
-    aufsichtsrechtMiteigentuemer true = ja ∧ aufsichtsrechtMiteigentuemer false = nein := by
+    aufsichtsrechtMiteigentuemer true = ja ∧ aufsichtsrechtMiteigentuemer false = offen := by
   decide
 
-/-- **Beispiele (§ 522, jeder Ausgang):** Notwendig und Abwägung zugunsten des Eigentümers `ja`; notwendig ohne Abwägung zugunsten `nein` (Rechtsprechung) gegen `ja` (Wortlaut); Abwägung offen `offen`. -/
+/-- **Beispiele (§ 522, jeder Ausgang):** Notwendig und Abwägung zugunsten des Eigentümers `ja`; notwendig ohne Abwägung zugunsten `nein` (Rechtsprechung) gegen `ja` (Wortlaut); Abwägung offen `offen`; nicht notwendig `offen`; Notwendigkeit offen, Abwägung gegen den Eigentümer `nein` (Rechtsprechung). -/
 theorem beispiele_522 :
-    duldungspflicht .rechtsprechung ja ja = ja ∧ duldungspflicht .rechtsprechung ja nein = nein ∧
-    duldungspflicht .wortlaut ja nein = ja ∧ duldungspflicht .rechtsprechung ja offen = offen ∧
-    duldungspflicht .rechtsprechung nein ja = nein := by
+    darfAufsichtNichtErschwertWerden .rechtsprechung ja ja = ja ∧ darfAufsichtNichtErschwertWerden .rechtsprechung ja nein = nein ∧
+    darfAufsichtNichtErschwertWerden .wortlaut ja nein = ja ∧ darfAufsichtNichtErschwertWerden .rechtsprechung ja offen = offen ∧
+    darfAufsichtNichtErschwertWerden .rechtsprechung nein ja = offen ∧ darfAufsichtNichtErschwertWerden .wortlaut nein ja = offen ∧
+    darfAufsichtNichtErschwertWerden .wortlaut offen ja = offen ∧
+    darfAufsichtNichtErschwertWerden .rechtsprechung offen nein = nein ∧
+    darfAufsichtNichtErschwertWerden .rechtsprechung offen ja = offen := by
   decide
 
 end AustrianLawLean.ABGB.WohnungsrechtEigentuemer

@@ -45,10 +45,10 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 ## Befunde
 
-* **§§ 546, 547: Mit dem Tod setzt die Verlassenschaft die Rechtsposition fort, mit der Einantwortung (oder dem Übergabebeschluss bei Aneignung durch den Bund) folgt der Erbe oder der Bund nach; es gibt zu jedem Tag genau einen Rechtsträger (`rechtstraeger`, `genau_ein_rechtstraeger`, `rechtstraeger_gdw_phase`).**
+* **§§ 546, 547: Mit dem Tod setzt die Verlassenschaft die Rechtsposition fort, mit der Einantwortung (oder dem Übergabebeschluss bei Aneignung durch den Bund) folgt der Erbe oder der Bund nach; es gibt zu jedem Tag genau einen Rechtsträger (`rechtstraeger`, `verstorbener_gdw_vor_tod`, `rechtstraeger_gdw_phase`, `erbe_gdw_phase`).**
 * **§ 548: Geldstrafen gehen in keiner Lesart auf den Erben über; andere Verbindlichkeiten übernimmt der Erbe mit der Einantwortung, davor weichen Wortlaut und Rechtsprechung ab (`geldstrafe_nie`, `nach_einantwortung_uebernommen`, `lesarten_548_weichen_ab`).**
-* **§ 549: Das Begräbnis ist Last der Verlassenschaft genau dann, wenn Ortsüblichkeit, Angemessenheit zu den Lebensverhältnissen und Angemessenheit zum Vermögen feststehen; fehlt eine, nie (`begraebnis_last_gdw`, `begraebnis_ohne_angemessenheit_nie`).**
-* **§ 550: Der Anteil eines Miterben richtet sich nach seiner Erbquote und übersteigt nie die Verlassenschaft; Teilungsübereinkommen brauchen Einstimmigkeit, sonst die Teilungsklage (`erbteil_hoechstens_nachlass`, `erbteile_summe_hoechstens`, `teilungsweg_gdw`).**
+* **§ 549: Das Begräbnis ist Last der Verlassenschaft feststehend genau dann, wenn Ortsüblichkeit, Angemessenheit zu den Lebensverhältnissen und Angemessenheit zum Vermögen feststehen; fehlt eine, sagt § 549 nichts, ein `nein` spricht die Norm nie aus (`begraebnis_last_gdw`, `begraebnis_ohne_angemessenheit_keine_aussage`, `begraebnis_nie_nein`).**
+* **§ 550: Mehrere Erben bilden eine Erbengemeinschaft; der Anteil eines Miterben richtet sich nach seiner Erbquote und übersteigt nie die Verlassenschaft (`erbengemeinschaft_gdw`, `erbteil_hoechstens_nachlass`, `erbteile_summe_hoechstens`). Nach RS0012311 (nicht dem Wortlaut des § 550) brauchen Erbteilungsübereinkommen Einstimmigkeit, sonst gibt es die Erbteilungsklage (`teilungsweg_gdw`).**
 * **Nicht-Leerheit:** `beispiele_546_547`, `beispiele_548`, `beispiele_549`, `beispiele_550` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Zeitpunkte sind Tage als natürliche Zahlen; die Verlassenschaft besteht ab dem Todestag, der Erbe tritt ab dem Einantwortungstag (Rechtskraft) ein. (2) Beträge sind ganze Cent, Teile werden abgerundet. (3) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (4) Die Lesart der Rechtsprechung zu § 548 ist auf die geltende Fassung nicht geprüft.
@@ -117,26 +117,31 @@ theorem bund_bei_aneignung (t e : Nat) (hte : t ≤ e) : rechtstraeger ⟨t, som
   unfold rechtstraeger
   simp; omega
 
-/-- **Befund (§§ 546, 547):** Zu jedem Tag gibt es genau einen Rechtsträger: Verstorbener nur vor dem Tod, Verlassenschaft nur zwischen Tod und Einantwortung, Erbe und Bund nur danach. -/
-theorem genau_ein_rechtstraeger (n : Nachfolge) (h : Nat) :
-    (h < n.todestag → rechtstraeger n h = .verstorbener) ∧
-    (n.todestag ≤ h → rechtstraeger n h ≠ .verstorbener) := by
-  constructor
-  · intro hlt
-    unfold rechtstraeger
-    simp [hlt]
-  · intro hge
-    unfold rechtstraeger
-    have : ¬ h < n.todestag := by omega
-    simp only [this, ↓reduceIte]
-    cases n.einantwortungstag with
-    | none => simp
-    | some e => by_cases h1 : h < e <;> simp [h1] <;> cases n.aneignungDurchBund <;> simp
+/-- **Befund (§ 546):** Der Verstorbene ist genau vor seinem Tod der Rechtsträger, ab dem Todestag nie mehr. -/
+theorem verstorbener_gdw_vor_tod (n : Nachfolge) (h : Nat) :
+    rechtstraeger n h = .verstorbener ↔ h < n.todestag := by
+  obtain ⟨t, e, a⟩ := n
+  unfold rechtstraeger
+  cases e with
+  | none => by_cases h1 : h < t <;> simp [h1]
+  | some e =>
+    by_cases h1 : h < t <;> by_cases h2 : h < e <;> cases a <;> simp [h1, h2]
 
 /-- **Befund (§§ 546, 547):** Der Rechtsträger ist genau dann die Verlassenschaft, wenn der Tod eingetreten und die Einantwortung nicht erfolgt ist. -/
 theorem rechtstraeger_gdw_phase (n : Nachfolge) (h : Nat) :
     rechtstraeger n h = .verlassenschaft ↔
       (n.todestag ≤ h ∧ (n.einantwortungstag = none ∨ ∃ e, n.einantwortungstag = some e ∧ h < e)) := by
+  obtain ⟨t, e, a⟩ := n
+  unfold rechtstraeger
+  cases e with
+  | none => by_cases h1 : h < t <;> simp [h1] <;> omega
+  | some e =>
+    by_cases h1 : h < t <;> by_cases h2 : h < e <;> cases a <;> simp [h1, h2] <;> omega
+
+/-- **Befund (§ 547):** Der Erbe ist genau dann der Rechtsträger, wenn der Todestag erreicht, die Einantwortung (nicht durch den Bund) erfolgt und ihr Tag erreicht ist. -/
+theorem erbe_gdw_phase (n : Nachfolge) (h : Nat) :
+    rechtstraeger n h = .erbe ↔
+      (n.todestag ≤ h ∧ n.aneignungDurchBund = false ∧ ∃ e, n.einantwortungstag = some e ∧ e ≤ h) := by
   obtain ⟨t, e, a⟩ := n
   unfold rechtstraeger
   cases e with
@@ -200,27 +205,40 @@ theorem beispiele_548 :
 
 /-! ## § 549: Begräbniskosten -/
 
-/-- § 549: Gehören die Begräbniskosten zu den auf der Verlassenschaft haftenden Lasten? `ja`, wenn das Begräbnis ortsüblich und den Lebensverhältnissen sowie dem Vermögen des Verstorbenen angemessen ist. -/
+/-- § 549: Gehören die Begräbniskosten zu den auf der Verlassenschaft haftenden Lasten? `ja`, wenn das Begräbnis ortsüblich und den Lebensverhältnissen sowie dem Vermögen des Verstorbenen angemessen ist. Fehlt eine dieser Voraussetzungen oder steht sie nicht fest, sagt § 549 nichts (`offen`): Der Wortlaut nennt nur die Kosten eines solchen Begräbnisses, nicht, ob Kosten eines nicht ortsüblichen oder unangemessenen Begräbnisses ganz oder bis zur Angemessenheit Last sind (zum Umfang RS0012308, nicht modelliert). -/
 def begraebnisLast (ortsueblich angemessenLebensverhaeltnisse angemessenVermoegen : Wertung) : Wertung :=
-  und ortsueblich (und angemessenLebensverhaeltnisse angemessenVermoegen)
+  if und ortsueblich (und angemessenLebensverhaeltnisse angemessenVermoegen) = ja then ja else offen
 
 /-- **Befund (§ 549):** Die Begräbniskosten sind feststehend Last genau dann, wenn alle drei Voraussetzungen feststehen. -/
 theorem begraebnis_last_gdw (a b c : Wertung) :
     begraebnisLast a b c = ja ↔ (a = ja ∧ b = ja ∧ c = ja) := by
   cases a <;> cases b <;> cases c <;> decide
 
-/-- **Befund (§ 549, Grenze):** Steht eine Voraussetzung feststehend nicht vor, sind die Kosten nicht Last, was immer die anderen sind. -/
-theorem begraebnis_ohne_angemessenheit_nie (a c : Wertung) :
-    begraebnisLast a nein c = nein := by
+/-- **Befund (§ 549, Grenze):** Steht eine Voraussetzung feststehend nicht vor, sagt § 549 nichts: Das Ergebnis ist nie `nein`, was immer die anderen sind. -/
+theorem begraebnis_ohne_angemessenheit_keine_aussage (a c : Wertung) :
+    begraebnisLast a nein c = offen := by
   cases a <;> cases c <;> decide
 
-/-- **Beispiele (§ 549, jeder Ausgang):** Alles gegeben `ja`; unangemessen zum Vermögen `nein`; offene Ortsüblichkeit bei sonst gegebenen Voraussetzungen `offen`. -/
+/-- **Befund (§ 549):** Die Norm spricht nie ein `nein` aus: Kosten, die sie nicht nennt, sind nicht ausgeschlossen. -/
+theorem begraebnis_nie_nein (a b c : Wertung) : begraebnisLast a b c ≠ nein := by
+  cases a <;> cases b <;> cases c <;> decide
+
+/-- **Beispiele (§ 549, jeder Ausgang):** Alles gegeben `ja`; unangemessen zum Vermögen `offen`; offene Ortsüblichkeit bei sonst gegebenen Voraussetzungen `offen`. -/
 theorem beispiele_549 :
-    begraebnisLast ja ja ja = ja ∧ begraebnisLast ja ja nein = nein ∧ begraebnisLast offen ja ja = offen ∧
-    begraebnisLast offen nein ja = nein := by
+    begraebnisLast ja ja ja = ja ∧ begraebnisLast ja ja nein = offen ∧ begraebnisLast offen ja ja = offen ∧
+    begraebnisLast offen nein ja = offen := by
   decide
 
 /-! ## § 550: Erbengemeinschaft -/
+
+/-- § 550 Satz 1: Bilden die Erben eine Erbengemeinschaft? „Mehrere Erben“ bilden sie: Bei mindestens zwei Erben `ja`; bei weniger sagt der Satz nichts (`offen`). -/
+def bildenErbengemeinschaft (anzahlErben : Nat) : Wertung :=
+  if 2 ≤ anzahlErben then ja else offen
+
+/-- **Befund (§ 550 Satz 1, Grenze beidseitig):** Zwei Erben bilden eine Erbengemeinschaft, ein einziger Erbe nicht feststehend. -/
+theorem erbengemeinschaft_gdw (n : Nat) : bildenErbengemeinschaft n = ja ↔ 2 ≤ n := by
+  unfold bildenErbengemeinschaft
+  by_cases h : 2 ≤ n <;> simp [h]
 
 /-- § 550 Satz 2: Der Anteil eines Miterben am Nachlass (in ganzen Cent, abgerundet) richtet sich nach seiner Erbquote `zaehler / nenner`. -/
 def erbteilCent (nachlassCent zaehler nenner : Nat) : Nat := nachlassCent * zaehler / nenner
@@ -271,6 +289,7 @@ theorem teilungsweg_gdw (z : List Bool) :
 
 /-- **Beispiele (§ 550, jeder Ausgang):** Zwei Miterben zu je einem Drittel von 1000 Cent erhalten 333 Cent und ein Drittel bleibt offen; einstimmig `uebereinkommen`, ein Widerspruch `klage`. -/
 theorem beispiele_550 :
+    bildenErbengemeinschaft 2 = ja ∧ bildenErbengemeinschaft 1 = offen ∧
     erbteilCent 1000 1 3 = 333 ∧ erbteilCent 1000 3 3 = 1000 ∧ erbteilCent 1000 0 3 = 0 ∧
     teilungsweg [true, true] = .uebereinkommen ∧ teilungsweg [true, false] = .klage ∧ teilungsweg [] = .uebereinkommen := by
   decide

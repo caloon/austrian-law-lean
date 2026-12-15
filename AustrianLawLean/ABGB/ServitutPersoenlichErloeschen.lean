@@ -17,7 +17,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 529, OGH RS0011556** (`ECLI:AT:OGH0002:1980:RS0011556`, zuletzt 2026): »Persönliche Dienstbarkeiten haben als Subjekt eine bestimmte Person, der ein Vorteil verschafft werden soll. Das aus der Dienstbarkeit erfließende Recht endet daher spätestens mit dem Tod des Berechtigten, wenn nicht die Erstreckung des Rechtes auf die Erben ausdrücklich bedungen wurde. Bei den Grunddienstbarkeiten steht das Recht hingegen dem jeweiligen Eigentümer einer bestimmten Liegenschaft (des herrschenden Gutes) zu.« Das Modell führt es (`Servitutart`, `endetMitTod`).
 * **§ 529, OGH RS0062349** (`ECLI:AT:OGH0002:1995:RS0062349`, zuletzt 2014): »Die Erstreckung einer persönlichen Dienstbarkeit ist jedoch nur für die (ersten) gesetzlichen Erben vorgesehen.« Das Modell führt es (`geltungAufErben`).
 * **§ 529, OGH RS0011587** (`ECLI:AT:OGH0002:1958:RS0011587`, zuletzt 2010): Die enge Verwandtschaft zwischen den unregelmäßigen (§ 479) und den persönlichen (§ 478) Dienstbarkeiten rechtfertige es, auf sie die für die persönlichen Servituten geltenden Rechtsvorschriften anzuwenden, insbesondere § 529; »Daher erlischt im Zweifel auch eine unregelmäßige Dienstbarkeit mit dem Tode des Berechtigten.« Siehe Spannungen. **RS0011607** (`ECLI:AT:OGH0002:1958:RS0011607`, zuletzt 2026): Die Rechtsvermutung zugunsten der regelmäßigen Servitut (§ 479 Schlusssatz) werde nur bei eindeutiger Urkundenauslegung widerlegt; »Erst wenn die Rechtsvermutung des § 479 Schlusssatz widerlegt ist, können die Bestimmungen des § 529 ABGB eine Rolle spielen.«
-* **§ 529, OGH RS0011619** (`ECLI:AT:OGH0002:1982:RS0011619`, zuletzt 2021): Im Falle der Übertragung einer Personalservitut ihrer Ausübung nach als dingliches Recht bleibe allein der ursprünglich dinglich Berechtigte dem Eigentümer gegenüber berechtigt und verpflichtet; »mit seinem Tode ( bei einer juristischen Person: dem Ende ihres Bestehens ) erlischt das Recht.« Das Modell führt es als Folge des Endes (`endetMitTod`, `endeDerJuristischenPerson`). **RS0106151** (`ECLI:AT:OGH0002:1996:RS0106151`, zuletzt 2010): »Persönliche Dienstbarkeiten enden erst mit dem Tod des Berechtigten. Vorübergehender Nichtgebrauch - etwa aus gesundheitlichen Gründen - bedeutet noch nicht die völlige Zwecklosigkeit der Servitut für den Berechtigten und auch noch keinen (schlüssigen) Verzicht darauf.« Das Modell führt es (`nichtgebrauch_beendet_nicht`).
+* **§ 529, OGH RS0011619** (`ECLI:AT:OGH0002:1982:RS0011619`, zuletzt 2021): Im Falle der Übertragung einer Personalservitut ihrer Ausübung nach als dingliches Recht bleibe allein der ursprünglich dinglich Berechtigte dem Eigentümer gegenüber berechtigt und verpflichtet; »mit seinem Tode ( bei einer juristischen Person: dem Ende ihres Bestehens ) erlischt das Recht.« Das Modell führt es als Folge des Endes (`endetMitTod`, `bestehtBeiJuristischerPerson`). **RS0106151** (`ECLI:AT:OGH0002:1996:RS0106151`, zuletzt 2010): »Persönliche Dienstbarkeiten enden erst mit dem Tod des Berechtigten. Vorübergehender Nichtgebrauch - etwa aus gesundheitlichen Gründen - bedeutet noch nicht die völlige Zwecklosigkeit der Servitut für den Berechtigten und auch noch keinen (schlüssigen) Verzicht darauf.« Das Modell führt es als Frage, ob Nichtgebrauch zum Erlöschen führt (`erlischtDurchNichtgebrauch`).
 * **§ 529, OGH RS0030723, RS0011626, RS0011000, RS0103056** (je gelesen): Vorausvermächtnis an der Ehewohnung bei erlöschender persönlicher Dienstbarkeit (RS0030723), Übertragung der Ausübung des Fruchtnießungsrechts (RS0011626), Fischereirecht (RS0011000), entgeltliche Dienstbarkeit des Tourismusverbandes (RS0103056). Nicht modelliert.
 * **§ 530, OGH RS0105768** (`ECLI:AT:OGH0002:1996:RS0105768`, zuletzt 2024): »Typischer Inhalt einer Servitut ist die Verpflichtung des Eigentümers der dienenden Sache nur zu einem Dulden oder Unterlassen. Im Unterschied zur Reallast darf die Pflicht zu positiven Leistungen nicht Hauptinhalt sein, sondern nur Mittel zum Zweck; bei Dienstbarkeiten ist also ein Tun des Verpflichteten nur insoweit ausgeschlossen, als es den Hauptinhalt des Rechts bilden soll.« Das Modell führt es als Abgrenzung (`artNachHauptinhalt`). **RS0012180** (`ECLI:AT:OGH0002:1972:RS0012180`, zuletzt 2021): »Die Reallast ist die Belastung eines Grundstückes mit der Haftung des jeweiligen Eigentümers für die Leistungen.« **RS0011670:** § 482 sei nicht zwingendes Recht; wo der Eigentümer zu einer Leistung verpflichtet sei, enthalte die Dienstbarkeit reallastartige Elemente, ohne dass deshalb eine Reallast neben der Dienstbarkeit anzunehmen sei.
 * **§ 530, OGH RS0128561, RS0116184, RS0012178, RS0012190, RS0016305, RS0012170, RS0012193** (je gelesen): Begründung neuer Reallasten, wesentliche Merkmale der Reallast, Ertragsbezug, Wasserzufuhr, Fruchtgenuss neben dem Ausgedinge, Ausgedinge. Nicht modelliert.
@@ -36,13 +36,13 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 529 sagt „im Zweifel nur die ersten gesetzlichen Erben“; was der Zweifel ist und wer die „ersten“ gesetzlichen Erben sind (Parentelen, siehe `ABGB.Erbrecht`), regelt § 529 nicht. Das Modell nimmt die Eigenschaft „erster gesetzlicher Erbe“ als Eingabe.
 * § 529 sagt „ausdrücklich auf die Erben ausgedehnt“; ob eine stillschweigende Erstreckung genügt, sagt der Wortlaut nicht (RS0011556: „ausdrücklich bedungen“). Das Modell verlangt die ausdrückliche Erstreckung.
-* § 529 sagt „Familie“; wer Mitglied ist und bis wann das Recht besteht, sagt der Wortlaut nicht.
+* § 529 sagt „Familie“; wer Mitglied ist und bis wann das Recht besteht, sagt der Wortlaut nicht. Zu Personen, die nicht Mitglied sind, sagt Satz 3 nichts; das Modell gibt dort `offen`.
 * § 530 sagt „beständige jährliche Renten“; wann eine Rente beständig ist und was in der Rechtsprechung zur Reallast gehört (RS0128561), ist nicht modelliert.
 
 ## Befunde
 
-* **§ 529: Persönliche Servituten enden mit dem Tod des Berechtigten, vorübergehender Nichtgebrauch beendet sie nicht; ausdrücklich auf Erben ausgedehnt gehen sie im Zweifel nur auf die ersten gesetzlichen Erben über, das Recht der Familie auf alle Mitglieder, das der moralischen Person gilt, solange sie besteht (`endetMitTod`, `geltung_auf_erben_gdw`, `familie_alle_mitglieder`, `nichtgebrauch_beendet_nicht`, `lesarten_529_weichen_ab`).**
-* **§ 530: Eine beständige jährliche Rente ist keine persönliche Servitut und geht auf alle Nachfolger über; eine Pflicht zu positiven Leistungen im Hauptinhalt macht ein Recht zur Reallast, nicht zur Dienstbarkeit (`rente_nicht_persoenlich`, `rente_auf_nachfolger`, `art_nach_hauptinhalt_gdw`).**
+* **§ 529: Persönliche Servituten enden mit dem Tod des Berechtigten, vorübergehender Nichtgebrauch beendet sie nicht; ausdrücklich auf Erben ausgedehnt gehen sie im Zweifel nur auf die ersten gesetzlichen Erben über, das Recht der Familie auf alle Mitglieder (über Außenstehende sagt der Satz nichts), das der moralischen Person gilt, solange sie besteht (`endetMitTod`, `geltung_auf_erben_gdw`, `familie_alle_mitglieder`, `nichtgebrauch_beendet_nicht`, `lesarten_529_weichen_ab`).**
+* **§ 530: Eine beständige jährliche Rente ist keine persönliche Servitut und geht auf alle Nachfolger über; eine Pflicht zu positiven Leistungen im Hauptinhalt macht ein Recht zur Reallast, nicht zur Dienstbarkeit (`rente_nicht_persoenlich`, `rente_auf_nachfolger`, `rente_endet_nicht_mit_tod`, `art_nach_hauptinhalt_gdw`).**
 * **Nicht-Leerheit:** `beispiele_529` und `beispiele_530` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Alle Tatsachen sind Eingaben. (2) Ein Recht besteht „im Zweifel“, wenn nichts anderes bedungen ist; abweichende Bedingungen lässt das Modell als Eingabe zu. (3) Die Lesart der Rechtsprechung zur unregelmäßigen Dienstbarkeit gilt „im Zweifel“.
@@ -69,6 +69,8 @@ inductive Servitutart where
   | unregelmaessig
   /-- Regelmäßige Dienstbarkeit (Grunddienstbarkeit): Das Recht steht dem jeweiligen Eigentümer des herrschenden Gutes zu. -/
   | grunddienstbarkeit
+  /-- Beständige jährliche Rente (§ 530): keine persönliche Servitut. -/
+  | bestaendigeJaehrlicheRente
   deriving DecidableEq, Repr
 
 /-- Lesarten zur unregelmäßigen Dienstbarkeit (siehe Spannungen). -/
@@ -79,10 +81,11 @@ inductive Lesart529 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 529 Satz 1: Endet die Dienstbarkeit mit dem Tod des Berechtigten? Persönlich `ja`; Grunddienstbarkeit `nein` (RS0011556); unregelmäßig: Wortlaut `offen`, Rechtsprechung `ja`. -/
+/-- § 529 Satz 1: Endet das Recht mit dem Tod des Berechtigten? Persönlich `ja`; Grunddienstbarkeit `nein` (RS0011556); beständige jährliche Rente `nein` (§ 530: keine persönliche Servitut, „auf alle Nachfolger übertragen“; § 529 Satz 1 gilt für sie nicht); unregelmäßig: Wortlaut `offen`, Rechtsprechung `ja`. -/
 def endetMitTod (l : Lesart529) : Servitutart → Wertung
   | .persoenlich => ja
   | .grunddienstbarkeit => nein
+  | .bestaendigeJaehrlicheRente => nein
   | .unregelmaessig =>
       match l with
       | .wortlaut => offen
@@ -98,8 +101,17 @@ theorem lesarten_529_weichen_ab (a : Servitutart) :
     endetMitTod .wortlaut a ≠ endetMitTod .rechtsprechung a ↔ a = .unregelmaessig := by
   cases a <;> decide
 
-/-- **Befund (RS0106151):** Vorübergehender Nichtgebrauch (etwa aus gesundheitlichen Gründen) beendet die persönliche Dienstbarkeit nicht: Ihr Ende hängt allein vom Tod ab, nicht vom Gebrauch. Das Modell führt es als Unabhängigkeit des Endes vom Gebrauch. -/
-theorem nichtgebrauch_beendet_nicht (l : Lesart529) (_gebrauch : Bool) : endetMitTod l .persoenlich = ja := by
+/-- RS0106151: Erlischt die persönliche Dienstbarkeit durch Nichtgebrauch? Ein vorübergehender Nichtgebrauch (etwa aus gesundheitlichen Gründen) bedeutet weder völlige Zwecklosigkeit noch einen schlüssigen Verzicht: `nein`. Zum dauernden Nichtgebrauch sagt der Rechtssatz nichts (`offen`). -/
+def erlischtDurchNichtgebrauch (voruebergehend : Bool) : Wertung :=
+  if voruebergehend then nein else offen
+
+/-- **Befund (RS0106151):** Vorübergehender Nichtgebrauch beendet die persönliche Dienstbarkeit nicht; dauernden Nichtgebrauch entscheidet der Rechtssatz nicht. -/
+theorem nichtgebrauch_beendet_nicht :
+    erlischtDurchNichtgebrauch true = nein ∧ erlischtDurchNichtgebrauch false = offen := by
+  decide
+
+/-- **Befund (§ 530):** Die beständige jährliche Rente endet nicht mit dem Tod, in beiden Lesarten. -/
+theorem rente_endet_nicht_mit_tod (l : Lesart529) : endetMitTod l .bestaendigeJaehrlicheRente = nein := by
   cases l <;> rfl
 
 /-- § 529 Satz 2: Gilt die persönliche Servitut nach dem Tod für die Erben? Nur bei ausdrücklicher Ausdehnung und nur für die ersten gesetzlichen Erben „im Zweifel“; ist abweichend bestimmt, trifft § 529 keine Aussage (`offen`). -/
@@ -117,23 +129,26 @@ theorem geltung_auf_erben_gdw (a e b : Bool) :
 theorem ohne_ausdehnung_nie (e b : Bool) : geltungAufErben false e b = nein := by
   cases e <;> cases b <;> rfl
 
-/-- § 529 Satz 3: Das einer Familie verliehene Recht geht auf alle Mitglieder über. -/
-def familieAlleMitglieder (mitgliedDerFamilie : Bool) : Wertung := ofBool mitgliedDerFamilie
+/-- § 529 Satz 3: Das einer Familie verliehene Recht geht auf alle Mitglieder über (`ja`). Zu Personen, die nicht Mitglied sind, sagt der Satz nichts (`offen`). -/
+def familieAlleMitglieder (mitgliedDerFamilie : Bool) : Wertung :=
+  if mitgliedDerFamilie then ja else offen
 
-/-- **Befund (§ 529 Satz 3):** Jedes Mitglied der Familie, und kein Außenstehender, tritt in das Recht ein. -/
+/-- **Befund (§ 529 Satz 3):** Jedes Mitglied der Familie tritt in das Recht ein; über Außenstehende trifft der Satz keine Aussage (kein `nein`). -/
 theorem familie_alle_mitglieder :
-    familieAlleMitglieder true = ja ∧ familieAlleMitglieder false = nein := by
+    familieAlleMitglieder true = ja ∧ familieAlleMitglieder false = offen := by
   decide
 
 /-- § 529 Satz 4: Die von einer Gemeinde oder einer anderen moralischen Person erworbene persönliche Servitut dauert, solange die Person besteht (Tage als natürliche Zahlen; die Servitut besteht, solange der Tag vor dem Ende des Bestehens liegt). -/
-def endeDerJuristischenPerson (heute endeDesBestehens : Nat) : Bool := decide (heute < endeDesBestehens)
+def bestehtBeiJuristischerPerson (heute endeDesBestehens : Nat) : Bool := decide (heute < endeDesBestehens)
 
 /-- **Beispiele (§ 529, jeder Ausgang, Grenzen beidseitig):** Tod beendet die persönliche Servitut; die ersten gesetzlichen Erben erben bei ausdrücklicher Ausdehnung, andere nicht, bei abweichender Bestimmung offen; die juristische Person: im letzten Tag davor besteht das Recht, am Ende nicht mehr. -/
 theorem beispiele_529 :
     endetMitTod .rechtsprechung .unregelmaessig = ja ∧ endetMitTod .wortlaut .unregelmaessig = offen ∧
     geltungAufErben true true false = ja ∧ geltungAufErben true false false = nein ∧
     geltungAufErben true true true = offen ∧ geltungAufErben false true false = nein ∧
-    endeDerJuristischenPerson 99 100 = true ∧ endeDerJuristischenPerson 100 100 = false := by
+    familieAlleMitglieder true = ja ∧ familieAlleMitglieder false = offen ∧
+    erlischtDurchNichtgebrauch true = nein ∧
+    bestehtBeiJuristischerPerson 99 100 = true ∧ bestehtBeiJuristischerPerson 100 100 = false := by
   decide
 
 /-! ## § 530: Beständige jährliche Renten -/
@@ -154,24 +169,29 @@ def artNachHauptinhalt (positiveLeistungIstHauptinhalt : Bool) : Rechtsart :=
 theorem art_nach_hauptinhalt_gdw (b : Bool) : artNachHauptinhalt b = .reallast ↔ b = true := by
   cases b <;> decide
 
-/-- § 530: Ist die beständige jährliche Rente eine persönliche Servitut? Nie. -/
-def renteIstPersoenlicheServitut : Bool := false
+/-- § 530: Ist das Recht eine persönliche Servitut? Die persönliche selbst `ja`; die beständige jährliche Rente `nein` („sind keine persönliche Servitut“); die Grunddienstbarkeit `nein` (RS0011556: Das Recht steht dem jeweiligen Eigentümer des herrschenden Gutes zu, nicht einer bestimmten Person); die unregelmäßige Dienstbarkeit `offen` (siehe Spannungen). -/
+def istPersoenlicheServitut : Servitutart → Wertung
+  | .persoenlich => ja
+  | .bestaendigeJaehrlicheRente => nein
+  | .grunddienstbarkeit => nein
+  | .unregelmaessig => offen
 
-/-- § 530: Kann die beständige jährliche Rente auf alle Nachfolger übertragen werden? „ihrer Natur nach“ ja. -/
-def renteAufNachfolger : Bool := true
-
-/-- **Befund (§ 530):** Die beständige jährliche Rente ist keine persönliche Servitut. -/
-theorem rente_nicht_persoenlich : renteIstPersoenlicheServitut = false := rfl
-
-/-- **Befund (§ 530):** Sie kann also auf alle Nachfolger übertragen werden, anders als die persönliche Servitut, die mit dem Tod endet. -/
-theorem rente_auf_nachfolger :
-    renteAufNachfolger = true ∧ endetMitTod .wortlaut .persoenlich = ja := by
+/-- **Befund (§ 530, RS0011556):** Die beständige jährliche Rente ist keine persönliche Servitut, die persönliche Servitut selbst schon; ob die unregelmäßige eine ist, ist offen; die Grunddienstbarkeit ist keine. -/
+theorem rente_nicht_persoenlich :
+    istPersoenlicheServitut .bestaendigeJaehrlicheRente = nein ∧ istPersoenlicheServitut .persoenlich = ja ∧
+    istPersoenlicheServitut .unregelmaessig = offen ∧ istPersoenlicheServitut .grunddienstbarkeit = nein := by
   decide
+
+/-- **Befund (§ 530 gegenüber § 529):** Sie kann also auf alle Nachfolger übergehen, anders als die persönliche Servitut, die mit dem Tod endet: Nach dem Tod des Berechtigten gilt die Rente fort, die persönliche Servitut nicht. -/
+theorem rente_auf_nachfolger (l : Lesart529) :
+    endetMitTod l .bestaendigeJaehrlicheRente = nein ∧ endetMitTod l .persoenlich = ja := by
+  cases l <;> decide
 
 /-- **Beispiele (§ 530, jeder Ausgang):** Hauptinhalt positive Leistung: Reallast; nur Mittel zum Zweck: Dienstbarkeit. -/
 theorem beispiele_530 :
     artNachHauptinhalt true = .reallast ∧ artNachHauptinhalt false = .dienstbarkeit ∧
-    renteIstPersoenlicheServitut = false ∧ renteAufNachfolger = true := by
+    istPersoenlicheServitut .bestaendigeJaehrlicheRente = nein ∧ istPersoenlicheServitut .persoenlich = ja ∧
+    endetMitTod .wortlaut .bestaendigeJaehrlicheRente = nein ∧ endetMitTod .wortlaut .persoenlich = ja := by
   decide
 
 end AustrianLawLean.ABGB.ServitutPersoenlichErloeschen

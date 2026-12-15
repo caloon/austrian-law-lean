@@ -44,25 +44,28 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 514 sagt „nach Maß der dadurch verbesserten Fruchtnießung“; wie das Maß zu bestimmen ist, sagt der Wortlaut nicht. Das Modell nimmt es als Eingabe in Promille (`zinsenNachMass`).
-* § 515 sagt „Kann oder will der Eigenthümer dazu sich nicht verstehen“; ob eine Frist zu setzen ist und wann Weigerung vorliegt, sagt der Wortlaut nicht. Das Modell führt es als Tatsache (`eigentuemerBautAufAnzeige`).
+* § 515 sagt „Kann oder will der Eigenthümer dazu sich nicht verstehen“; ob eine Frist zu setzen ist und wann Weigerung vorliegt, sagt der Wortlaut nicht. Das Modell führt die Haltung des Eigentümers als dreiwertige Tatsache (`EigentuemerLage`): baut auf Anzeige (§ 514), versteht sich nicht dazu (kann nicht oder will nicht, § 515), noch offen. Können und Wollen sind ein Wert, weil beide dieselbe Folge haben. Fehlt die Anzeige oder die Erklärung, bleibt es bei „noch offen“: Daraus folgt weder Zinspflicht noch Wahlrecht.
+* § 514 und § 515 regeln nur die notwendige Bauführung. Ist die Bauführung nicht oder nicht feststehend notwendig, sagen sie nichts (das Modell gibt `offen`); für die nicht notwendige, ertragsfördernde Bauführung gilt § 516.
+* RS0110915 sagt, zur notwendigen Bauführung sei „ohneweiteres“ weder der Eigentümer noch der Fruchtnießer verpflichtet; ob ein besonderer Grund (etwa Vertrag) doch verpflichtet, sagt der Rechtssatz nicht. Das Modell gibt dann `offen` (`zurNotwendigenBauungVerpflichtet`).
 * § 515 sagt „gleich einem redlichen Besitzer“ und „angemessene Vergütung“; das Maß ist nicht modelliert.
-* § 516 sagt „vollständige Entschädigung“; was zu ihr gehört, ist nicht modelliert.
+* § 516 sagt „vollständige Entschädigung“; was zu ihr gehört, ist nicht modelliert. Die Tatbestandsmerkmale „nicht nothwendig“ und „zur Vermehrung des Ertrages gedeihlich“ nimmt das Modell als zwei Wertungen (`tatbestand516`); steht der Tatbestand nicht fest, sagt § 516 nichts.
+* § 517 sagt „zur Vermehrung fortdauernder Nutzungen verwendet“; ob das zutrifft, nimmt das Modell als Wertung. Ohne feststehende Verwendung dieser Art oder mit Einwilligung des Eigentümers sagt § 517 nichts.
 * § 517 verweist auf den „Geschäftsführer ohne Auftrag“; seine Ansprüche stehen im Recht der Geschäftsführung ohne Auftrag (`ABGB.GeschaeftsfuehrungOhneAuftrag`) und werden hier nicht wiederholt.
 
 ## Befunde
 
-* **§§ 514, 515: Bei notwendiger Bauführung gilt genau eines: Baut der Eigentümer auf Anzeige, schuldet der Fruchtnießer Zinsen (§ 514); sonst hat er das Wahlrecht des § 515; nie beides (`zinsen_gdw`, `wahlrecht_gdw`, `genau_eines_bei_notwendig`, `nie_beides`).**
-* **Weder Eigentümer noch Fruchtnießer sind zur notwendigen Bauführung verpflichtet, berechtigt ist zuerst der Eigentümer (`keine_baupflicht`, `eigentuemer_vor_fruchtniesser`).**
+* **§§ 514, 515: Bei notwendiger Bauführung gilt je nach Haltung des Eigentümers genau eines: Baut er auf Anzeige, schuldet der Fruchtnießer Zinsen (§ 514); versteht er sich nicht dazu, hat der Fruchtnießer das Wahlrecht des § 515; nie beides, und solange die Haltung offen ist, keines von beiden feststehend. Bei nicht notwendiger Bauführung sagen §§ 514, 515 nichts (`zinsen_gdw`, `wahlrecht_gdw`, `genau_eines_bei_notwendig`, `zinsen_und_wahlrecht_nie_beides`, `nicht_notwendig_keine_aussage`).**
+* **Ohne besonderen Verpflichtungsgrund ist weder Eigentümer noch Fruchtnießer zur notwendigen Bauführung verpflichtet; berechtigt ist der Eigentümer stets, der Fruchtnießer nachrangig, nur wenn der Eigentümer sich nicht dazu versteht (`keine_baupflicht_ohne_grund`, `eigentuemer_stets_berechtigt`, `fruchtniesser_nachrangig`, `fruchtniesser_je_lage`).**
 * **§ 514: Die Zinsen richten sich nach dem Maß der Verbesserung: keine Verbesserung keine Zinsen, volle Verbesserung die vollen Zinsen, nie mehr (`zinsen_ohne_verbesserung`, `zinsen_volle_verbesserung`, `zinsen_hoechstens_voll`).**
-* **§ 516: Ohne vollständige Entschädigung ist der Fruchtnießer in keiner Lesart zur Gestattung verpflichtet; mit Entschädigung weichen Wortlaut und Rechtsprechung ab (`ohne_entschaedigung_keine_pflicht`, `lesarten_516_weichen_ab`).**
-* **§ 517: Ohne Einwilligung des Eigentümers kann der Fruchtnießer zurücknehmen und eine Vergütung nur nach Geschäftsführung ohne Auftrag fordern; mit Einwilligung trifft die Norm keine Aussage (`zuruecknahme_ohne_einwilligung`, `mit_einwilligung_keine_aussage`). Der Ersatz vor Ende des Fruchtgenusses ist nach der Rechtsprechung ausgeschlossen (`lesarten_517_weichen_ab`).**
+* **§ 516: Bei erfülltem Tatbestand (nicht notwendig, ertragsfördernd) ist der Fruchtnießer ohne vollständige Entschädigung in keiner Lesart zur Gestattung verpflichtet; mit Entschädigung weichen Wortlaut und Rechtsprechung ab; ohne den Tatbestand sagt § 516 nichts (`ohne_entschaedigung_keine_pflicht`, `ohne_tatbestand_keine_aussage`, `lesarten_516_weichen_ab`).**
+* **§ 517: Ohne Einwilligung des Eigentümers kann der Fruchtnießer, was er zur Vermehrung fortdauernder Nutzungen verwendet hat, zurücknehmen und eine Vergütung nur nach Geschäftsführung ohne Auftrag fordern; mit Einwilligung oder ohne feststehende Verwendung dieser Art trifft die Norm keine Aussage (`zuruecknahme_ohne_einwilligung`, `mit_einwilligung_keine_aussage`, `ohne_fortdauernde_nutzungen_keine_aussage`). Der Ersatz vor Ende des Fruchtgenusses ist nach der Rechtsprechung ausgeschlossen (`lesarten_517_weichen_ab`).**
 * **Nicht-Leerheit:** `beispiele_514_515`, `beispiele_516`, `beispiele_517` erreichen jeden Ausgang.
 
-**Annahmen:** (1) Beträge sind ganze Cent, Anteile Promille, die Berechnung rundet ab. (2) Die Notwendigkeit der Bauführung ist eine Wertung, nie vorbelegt (RS0015321). (3) Alle Tatsachen sind Eingaben.
+**Annahmen:** (1) Beträge sind ganze Cent, Anteile Promille, die Berechnung rundet ab. (2) Die Notwendigkeit der Bauführung ist eine Wertung, nie vorbelegt (RS0015321). (3) Alle Tatsachen sind Eingaben. (4) Baut der Eigentümer nicht, entsteht kein vom Eigentümer verwendetes Kapital; die Zinspflicht des § 514 wird dann `nein` gegeben, weil ihr Tatbestand fehlt, nicht weil der Wortlaut es sagte. (5) Der Vorrang des Eigentümers vor dem Fruchtnießer stammt aus RS0110915 (zur Rechtslage, die der Rechtssatz beschreibt); der Wortlaut des § 515 nennt den Fruchtnießer nur für den Fall, dass der Eigentümer sich nicht dazu versteht.
 
 ## Nicht modelliert
 
-* § 514: Anzeige und Frist, das Maß der Verbesserung, die Rückführung (Tilgung) des verwendeten Kapitals.
+* § 514: Anzeige und Frist (die Anzeige ist im Wert „baut auf Anzeige“ der Haltung des Eigentümers enthalten, nicht einzeln geprüft), das Maß der Verbesserung, die Rückführung (Tilgung) des verwendeten Kapitals.
 * § 515: „gleich einem redlichen Besitzer“ (Ersatzmaß nach dem Besitzrecht), „angemessene Vergütung“, die Entscheidung, welche der beiden Wahlmöglichkeiten gewählt wird.
 * § 516: Entschädigungshöhe, die Frage, ob eine Störung vorliegt, im Einzelfall (RS0015323: Gebrauch, Nutzungsbezug).
 * § 517: Geschäftsführung ohne Auftrag im Einzelnen, die Anwendung auf Bauwerke (RS0011921), Rechtsfolgen für Bestandverträge (RS0011834).
@@ -85,58 +88,101 @@ inductive Bauherr where
   | fruchtniesser
   deriving DecidableEq, Repr
 
-/-- RS0110915: Zur notwendigen Bauführung ist weder der Eigentümer noch der Fruchtnießer „ohneweiteres“ verpflichtet. -/
-def zurNotwendigenBauungVerpflichtet (_ : Bauherr) : Wertung := nein
+/-- Wie sich der Eigentümer zur notwendigen Bauführung stellt (§§ 514, 515). -/
+inductive EigentuemerLage where
+  /-- § 514: Der Eigentümer besorgt die Bauführung auf Anzeige des Fruchtnießers auf seine Kosten. -/
+  | besorgtAufAnzeige
+  /-- § 515: Der Eigentümer kann oder will sich dazu nicht verstehen (kann nicht oder will nicht). -/
+  | verstehtSichNicht
+  /-- Noch keine Anzeige oder noch keine Erklärung des Eigentümers: dazu sagen §§ 514, 515 nichts. -/
+  | nochOffen
+  deriving DecidableEq, Repr
 
-/-- RS0110915 und § 515: Berechtigt zur notwendigen Bauführung ist der Eigentümer vor dem Fruchtnießer: Der Fruchtnießer nur, wenn der Eigentümer „dazu sich nicht verstehen“ kann oder will. -/
-def berechtigtZurNotwendigenBauung (wer : Bauherr) (eigentuemerKannOderWill : Bool) : Bool :=
+/-- RS0110915: Zur notwendigen Bauführung ist weder der Eigentümer noch der Fruchtnießer „ohneweiteres“ verpflichtet. Das gilt für beide Seiten gleich, deshalb ohne Bauherr als Eingabe. Ohne besonderen Verpflichtungsgrund (etwa Vertrag) `nein`; mit einem solchen sagt der Rechtssatz („ohneweiteres“) nichts (`offen`). -/
+def zurNotwendigenBauungVerpflichtet (besondererVerpflichtungsgrund : Bool) : Wertung :=
+  if besondererVerpflichtungsgrund then offen else nein
+
+/-- RS0110915 und § 515: Berechtigt zur notwendigen Bauführung ist „der Eigentümer vor dem Fruchtnießer“. Der Eigentümer ist es stets (`ja`). Der Fruchtnießer ist es nachrangig: `ja`, wenn der Eigentümer sich nicht dazu versteht (§ 515); `nein`, wenn der Eigentümer auf Anzeige baut (Vorrang des Eigentümers, RS0110915); sonst `offen`. -/
+def berechtigtZurNotwendigenBauung (wer : Bauherr) (lage : EigentuemerLage) : Wertung :=
   match wer with
-  | .eigentuemer => eigentuemerKannOderWill
-  | .fruchtniesser => !eigentuemerKannOderWill
+  | .eigentuemer => ja
+  | .fruchtniesser =>
+      match lage with
+      | .besorgtAufAnzeige => nein
+      | .verstehtSichNicht => ja
+      | .nochOffen => offen
 
-/-- **Befund (RS0110915):** Keine Seite ist zur notwendigen Bauführung verpflichtet. -/
-theorem keine_baupflicht (w : Bauherr) : zurNotwendigenBauungVerpflichtet w = nein := rfl
+/-- **Befund (RS0110915):** Ohne besonderen Verpflichtungsgrund ist keine Seite zur notwendigen Bauführung verpflichtet; mit einem solchen sagt der Rechtssatz nichts. -/
+theorem keine_baupflicht_ohne_grund :
+    zurNotwendigenBauungVerpflichtet false = nein ∧ zurNotwendigenBauungVerpflichtet true = offen := by
+  decide
 
-/-- **Befund (§ 515, RS0110915):** Der Fruchtnießer darf nur bauen, wenn der Eigentümer nicht kann oder will; sonst darf der Eigentümer. Genau eine Seite ist berechtigt. -/
-theorem eigentuemer_vor_fruchtniesser (k : Bool) :
-    berechtigtZurNotwendigenBauung .fruchtniesser k = !berechtigtZurNotwendigenBauung .eigentuemer k := by
-  cases k <;> rfl
+/-- **Befund (RS0110915):** Der Eigentümer ist zur notwendigen Bauführung stets berechtigt. -/
+theorem eigentuemer_stets_berechtigt (l : EigentuemerLage) :
+    berechtigtZurNotwendigenBauung .eigentuemer l = ja := by
+  cases l <;> rfl
+
+/-- **Befund (§ 515, RS0110915):** Der Fruchtnießer ist nur berechtigt, wenn der Eigentümer sich nicht dazu versteht; baut der Eigentümer auf Anzeige, ist der Fruchtnießer es nicht; ist die Lage offen, bleibt es offen. -/
+theorem fruchtniesser_nachrangig (l : EigentuemerLage) :
+    berechtigtZurNotwendigenBauung .fruchtniesser l = ja ↔ l = .verstehtSichNicht := by
+  cases l <;> decide
+
+/-- **Befund (§ 515, RS0110915):** Der Fruchtnießer ist nicht berechtigt, wenn der Eigentümer auf Anzeige baut; ist noch offen, wie sich der Eigentümer stellt, ist es auch die Berechtigung des Fruchtnießers. -/
+theorem fruchtniesser_je_lage :
+    berechtigtZurNotwendigenBauung .fruchtniesser .besorgtAufAnzeige = nein ∧
+    berechtigtZurNotwendigenBauung .fruchtniesser .nochOffen = offen ∧
+    berechtigtZurNotwendigenBauung .fruchtniesser .verstehtSichNicht = ja := by
+  decide
 
 /-- Die Lage einer Bauführung. Keine Voreinstellungen. -/
 structure BauAbsicht where
   /-- Die Bauführung ist notwendig (Alter des Gebäudes, Zufall, im Interesse der Erhaltung; RS0015321): Wertung. -/
   notwendig : Wertung
-  /-- Der Eigentümer besorgt die Bauführung auf Anzeige des Fruchtnießers auf seine Kosten. -/
-  eigentuemerBautAufAnzeige : Bool
+  /-- Wie sich der Eigentümer dazu stellt: Er baut auf Anzeige, er versteht sich nicht dazu, oder es ist noch offen. -/
+  eigentuemer : EigentuemerLage
 
-/-- § 514: Schuldet der Fruchtnießer dem Eigentümer die Zinsen des verwendeten Kapitals? `ja`, wenn die Bauführung notwendig ist und der Eigentümer auf Anzeige baut. -/
-def schuldetZinsen (b : BauAbsicht) : Wertung := und b.notwendig (ofBool b.eigentuemerBautAufAnzeige)
+/-- § 514: Schuldet der Fruchtnießer dem Eigentümer die Zinsen des verwendeten Kapitals? `ja`, wenn die Bauführung notwendig ist und der Eigentümer auf Anzeige baut. Baut der Eigentümer nicht (§ 515), fehlt der Tatbestand des § 514 feststehend (`nein`, es gibt kein vom Eigentümer verwendetes Kapital). Baut er auf Anzeige, ist die Bauführung aber nicht oder nicht feststehend notwendig, sagt § 514 (nur für notwendige Bauführungen) nichts (`offen`); ebenso, solange die Lage offen ist. -/
+def schuldetZinsen (b : BauAbsicht) : Wertung :=
+  match b.eigentuemer with
+  | .besorgtAufAnzeige => (match b.notwendig with | ja => ja | _ => offen)
+  | .verstehtSichNicht => nein
+  | .nochOffen => offen
 
-/-- § 515: Hat der Fruchtnießer das Wahlrecht (selbst bauen und später Ersatz fordern oder angemessene Vergütung verlangen)? `ja`, wenn die Bauführung notwendig ist und der Eigentümer nicht baut. -/
-def hatWahlrecht (b : BauAbsicht) : Wertung := und b.notwendig (ofBool (!b.eigentuemerBautAufAnzeige))
+/-- § 515: Hat der Fruchtnießer das Wahlrecht (selbst bauen und später Ersatz fordern oder angemessene Vergütung verlangen)? `ja`, wenn die Bauführung notwendig ist und der Eigentümer sich nicht dazu versteht. Baut der Eigentümer auf Anzeige, fehlt der Tatbestand des § 515 (`nein`). Versteht er sich nicht dazu, ist die Bauführung aber nicht oder nicht feststehend notwendig, sagt § 515 nichts (`offen`); ebenso, solange die Lage offen ist. -/
+def hatWahlrecht (b : BauAbsicht) : Wertung :=
+  match b.eigentuemer with
+  | .besorgtAufAnzeige => nein
+  | .verstehtSichNicht => (match b.notwendig with | ja => ja | _ => offen)
+  | .nochOffen => offen
 
 /-- **Befund (§ 514):** Der Fruchtnießer schuldet die Zinsen feststehend genau dann, wenn die Bauführung notwendig ist und der Eigentümer auf Anzeige baut. -/
 theorem zinsen_gdw (b : BauAbsicht) :
-    schuldetZinsen b = ja ↔ (b.notwendig = ja ∧ b.eigentuemerBautAufAnzeige = true) := by
+    schuldetZinsen b = ja ↔ (b.notwendig = ja ∧ b.eigentuemer = .besorgtAufAnzeige) := by
   obtain ⟨n, e⟩ := b
   cases n <;> cases e <;> decide
 
-/-- **Befund (§ 515):** Das Wahlrecht besteht feststehend genau dann, wenn die Bauführung notwendig ist und der Eigentümer nicht baut. -/
+/-- **Befund (§ 515):** Das Wahlrecht besteht feststehend genau dann, wenn die Bauführung notwendig ist und der Eigentümer sich nicht dazu versteht. -/
 theorem wahlrecht_gdw (b : BauAbsicht) :
-    hatWahlrecht b = ja ↔ (b.notwendig = ja ∧ b.eigentuemerBautAufAnzeige = false) := by
+    hatWahlrecht b = ja ↔ (b.notwendig = ja ∧ b.eigentuemer = .verstehtSichNicht) := by
   obtain ⟨n, e⟩ := b
   cases n <;> cases e <;> decide
 
-/-- **Befund (§§ 514, 515):** Bei feststehend notwendiger Bauführung gilt genau eines von beiden: Zinsen oder Wahlrecht. -/
-theorem genau_eines_bei_notwendig (e : Bool) :
+/-- **Befund (§§ 514, 515):** Bei feststehend notwendiger Bauführung gilt je nach Haltung des Eigentümers genau eines von beiden (Zinsen oder Wahlrecht) oder, solange die Haltung offen ist, keines von beiden feststehend. -/
+theorem genau_eines_bei_notwendig (e : EigentuemerLage) :
     (schuldetZinsen ⟨ja, e⟩ = ja ∧ hatWahlrecht ⟨ja, e⟩ = nein) ∨
-    (schuldetZinsen ⟨ja, e⟩ = nein ∧ hatWahlrecht ⟨ja, e⟩ = ja) := by
+    (schuldetZinsen ⟨ja, e⟩ = nein ∧ hatWahlrecht ⟨ja, e⟩ = ja) ∨
+    (schuldetZinsen ⟨ja, e⟩ = offen ∧ hatWahlrecht ⟨ja, e⟩ = offen) := by
   cases e <;> decide
 
 /-- **Befund (§§ 514, 515):** Beides zugleich gilt nie. -/
-theorem nie_beides (b : BauAbsicht) : ¬ (schuldetZinsen b = ja ∧ hatWahlrecht b = ja) := by
+theorem zinsen_und_wahlrecht_nie_beides (b : BauAbsicht) : ¬ (schuldetZinsen b = ja ∧ hatWahlrecht b = ja) := by
   obtain ⟨n, e⟩ := b
   cases n <;> cases e <;> decide
+
+/-- **Befund (§ 514, Grenze):** Baut der Eigentümer auf Anzeige, ist die Bauführung aber nicht (feststehend) notwendig, trifft § 514 keine Aussage: kein `nein`. -/
+theorem nicht_notwendig_keine_aussage (n : Wertung) (h : n ≠ ja) :
+    schuldetZinsen ⟨n, .besorgtAufAnzeige⟩ = offen ∧ hatWahlrecht ⟨n, .verstehtSichNicht⟩ = offen := by
+  cases n <;> simp_all [schuldetZinsen, hatWahlrecht]
 
 /-- § 514: Zinsen des verwendeten Kapitals „nach Maß der dadurch verbesserten Fruchtnießung“; das Maß in Promille (0 bis 1000), ganze Cent, abgerundet. -/
 def zinsenNachMass (zinsenGesamt verbesserungPromille : Nat) : Nat := zinsenGesamt * verbesserungPromille / 1000
@@ -156,12 +202,13 @@ theorem zinsen_hoechstens_voll (z p : Nat) (h : p ≤ 1000) : zinsenNachMass z p
   rw [Nat.mul_comm 1000 z]
   exact Nat.mul_le_mul_left z h
 
-/-- **Beispiele (§§ 514, 515, jeder Ausgang):** Eigentümer baut bei notwendiger Bauführung: Zinsen `ja`, Wahlrecht `nein`; baut nicht: umgekehrt; nicht notwendig: beides `nein`; Notwendigkeit offen: `offen`; Halbe Verbesserung halbiert die Zinsen. -/
+/-- **Beispiele (§§ 514, 515, jeder Ausgang):** Eigentümer baut bei notwendiger Bauführung auf Anzeige: Zinsen `ja`, Wahlrecht `nein`; versteht sich nicht dazu: umgekehrt; Lage offen: beides `offen`; nicht notwendig: `offen`; Notwendigkeit offen: `offen`; Halbe Verbesserung halbiert die Zinsen. -/
 theorem beispiele_514_515 :
-    schuldetZinsen ⟨ja, true⟩ = ja ∧ hatWahlrecht ⟨ja, true⟩ = nein ∧
-    schuldetZinsen ⟨ja, false⟩ = nein ∧ hatWahlrecht ⟨ja, false⟩ = ja ∧
-    schuldetZinsen ⟨nein, true⟩ = nein ∧ hatWahlrecht ⟨nein, false⟩ = nein ∧
-    schuldetZinsen ⟨offen, true⟩ = offen ∧ hatWahlrecht ⟨offen, false⟩ = offen ∧
+    schuldetZinsen ⟨ja, .besorgtAufAnzeige⟩ = ja ∧ hatWahlrecht ⟨ja, .besorgtAufAnzeige⟩ = nein ∧
+    schuldetZinsen ⟨ja, .verstehtSichNicht⟩ = nein ∧ hatWahlrecht ⟨ja, .verstehtSichNicht⟩ = ja ∧
+    schuldetZinsen ⟨ja, .nochOffen⟩ = offen ∧ hatWahlrecht ⟨ja, .nochOffen⟩ = offen ∧
+    schuldetZinsen ⟨nein, .besorgtAufAnzeige⟩ = offen ∧ hatWahlrecht ⟨nein, .verstehtSichNicht⟩ = offen ∧
+    schuldetZinsen ⟨offen, .besorgtAufAnzeige⟩ = offen ∧ hatWahlrecht ⟨offen, .verstehtSichNicht⟩ = offen ∧
     zinsenNachMass 400 500 = 200 := by
   decide
 
@@ -175,48 +222,67 @@ inductive Lesart516 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 516: Ist der Fruchtnießer verpflichtet, eine nicht notwendige, ertragsfördernde Bauführung des Eigentümers zu gestatten? Ohne vollständige Entschädigung `nein`. Mit ihr: Wortlaut `offen`; Rechtsprechung `ja`, wenn die Bauführung den Fruchtnießer nicht stört, sonst `nein`. -/
-def muessenGestatten (l : Lesart516) (vollstaendigEntschaedigt stoertFruchtniesser : Bool) : Wertung :=
-  if vollstaendigEntschaedigt then
-    (match l with
-      | .wortlaut => offen
-      | .rechtsprechung => if stoertFruchtniesser then nein else ja)
-  else nein
+/-- § 516, Tatbestand: Die Bauführung ist „nicht nothwendig, obgleich sonst zur Vermehrung des Ertrages gedeihlich“. Beides sind Wertungen; der Tatbestand steht fest (`ja`), wenn die Bauführung feststehend nicht notwendig und feststehend ertragsfördernd ist. -/
+def tatbestand516 (notwendig ertragsfoerdernd : Wertung) : Wertung := und (nicht notwendig) ertragsfoerdernd
 
-/-- **Befund (§ 516):** Ohne vollständige Entschädigung besteht in keiner Lesart eine Pflicht zur Gestattung. -/
-theorem ohne_entschaedigung_keine_pflicht (l : Lesart516) (s : Bool) : muessenGestatten l false s = nein := by
-  cases l <;> simp [muessenGestatten]
+/-- § 516: Ist der Fruchtnießer verpflichtet, eine nicht notwendige, ertragsfördernde Bauführung des Eigentümers zu gestatten? Steht der Tatbestand des § 516 fest: ohne vollständige Entschädigung `nein`; mit ihr Wortlaut `offen`, Rechtsprechung `ja`, wenn die Bauführung den Fruchtnießer nicht stört, sonst `nein`. Steht der Tatbestand nicht fest (notwendige Bauführung: §§ 514, 515; nicht ertragsfördernd), sagt § 516 nichts (`offen`). -/
+def muessenGestatten (l : Lesart516) (notwendig ertragsfoerdernd : Wertung)
+    (vollstaendigEntschaedigt stoertFruchtniesser : Bool) : Wertung :=
+  match tatbestand516 notwendig ertragsfoerdernd with
+  | ja =>
+      if vollstaendigEntschaedigt then
+        (match l with
+          | .wortlaut => offen
+          | .rechtsprechung => if stoertFruchtniesser then nein else ja)
+      else nein
+  | _ => offen
 
-/-- **Befund (Spannung Einschränkung):** Bei vollständiger Entschädigung gehen die Lesarten immer auseinander: Der Wortlaut sagt nichts, die Rechtsprechung entscheidet. -/
+/-- **Befund (§ 516):** Ohne vollständige Entschädigung besteht bei erfülltem Tatbestand in keiner Lesart eine Pflicht zur Gestattung. -/
+theorem ohne_entschaedigung_keine_pflicht (l : Lesart516) (s : Bool) :
+    muessenGestatten l nein ja false s = nein := by
+  cases l <;> simp [muessenGestatten, tatbestand516, nicht, und]
+
+/-- **Befund (§ 516, Grenze):** Ist die Bauführung feststehend notwendig oder nicht ertragsfördernd, trifft § 516 keine Aussage. -/
+theorem ohne_tatbestand_keine_aussage (l : Lesart516) (e s : Bool) :
+    muessenGestatten l ja ja e s = offen ∧ muessenGestatten l nein nein e s = offen := by
+  cases l <;> cases e <;> cases s <;> decide
+
+/-- **Befund (Spannung Einschränkung):** Bei erfülltem Tatbestand und vollständiger Entschädigung gehen die Lesarten immer auseinander: Der Wortlaut sagt nichts, die Rechtsprechung entscheidet. -/
 theorem lesarten_516_weichen_ab (s : Bool) :
-    muessenGestatten .wortlaut true s ≠ muessenGestatten .rechtsprechung true s := by
+    muessenGestatten .wortlaut nein ja true s ≠ muessenGestatten .rechtsprechung nein ja true s := by
   cases s <;> decide
 
-/-- **Beispiele (§ 516, Grenzen beidseitig):** Mit Entschädigung ohne Störung `ja` (Rechtsprechung), mit Störung `nein`, ohne Entschädigung `nein`, nach dem Wortlaut mit Entschädigung `offen`. -/
+/-- **Beispiele (§ 516, Grenzen beidseitig):** Mit Entschädigung ohne Störung `ja` (Rechtsprechung), mit Störung `nein`, ohne Entschädigung `nein`, nach dem Wortlaut mit Entschädigung `offen`; notwendige Bauführung oder offene Ertragsförderung: `offen`. -/
 theorem beispiele_516 :
-    muessenGestatten .rechtsprechung true false = ja ∧ muessenGestatten .rechtsprechung true true = nein ∧
-    muessenGestatten .rechtsprechung false false = nein ∧ muessenGestatten .wortlaut true false = offen := by
+    muessenGestatten .rechtsprechung nein ja true false = ja ∧ muessenGestatten .rechtsprechung nein ja true true = nein ∧
+    muessenGestatten .rechtsprechung nein ja false false = nein ∧ muessenGestatten .wortlaut nein ja true false = offen ∧
+    muessenGestatten .rechtsprechung ja ja true false = offen ∧ muessenGestatten .rechtsprechung nein offen true false = offen := by
   decide
 
 /-! ## § 517: Verbesserungen ohne Einwilligung des Eigentümers -/
 
-/-- § 517 Halbsatz 1: Kann der Fruchtnießer das ohne Einwilligung des Eigentümers Verwendete zurücknehmen? `ja` ohne Einwilligung; mit Einwilligung trifft die Norm keine Aussage (`offen`). -/
-def kannZuruecknehmen (einwilligungEigentuemer : Bool) : Wertung :=
-  if einwilligungEigentuemer then offen else ja
+/-- § 517 Halbsatz 1: Kann der Fruchtnießer zurücknehmen, was er ohne Einwilligung des Eigentümers „zur Vermehrung fortdauernder Nutzungen verwendet hat“? `ja` ohne Einwilligung bei feststehender Verwendung zur Vermehrung fortdauernder Nutzungen (Wertung); sonst trifft die Norm keine Aussage (`offen`). -/
+def kannZuruecknehmen (fortdauerndeNutzungen : Wertung) (einwilligungEigentuemer : Bool) : Wertung :=
+  if einwilligungEigentuemer then offen else (match fortdauerndeNutzungen with | ja => ja | _ => offen)
 
-/-- § 517 Halbsatz 2: Gilt für die Vergütung der noch bestehenden Nutzungen nur der Maßstab des Geschäftsführers ohne Auftrag? `ja` ohne Einwilligung des Eigentümers; mit Einwilligung `offen`. -/
-def verguetungNurWieGeschaeftsfuehrer (einwilligungEigentuemer : Bool) : Wertung :=
-  if einwilligungEigentuemer then offen else ja
+/-- § 517 Halbsatz 2: Gilt für die Vergütung der noch bestehenden Nutzungen nur der Maßstab des Geschäftsführers ohne Auftrag? `ja` ohne Einwilligung des Eigentümers bei feststehender Verwendung zur Vermehrung fortdauernder Nutzungen; sonst `offen`. -/
+def verguetungNurWieGeschaeftsfuehrer (fortdauerndeNutzungen : Wertung) (einwilligungEigentuemer : Bool) : Wertung :=
+  if einwilligungEigentuemer then offen else (match fortdauerndeNutzungen with | ja => ja | _ => offen)
 
 /-- **Befund (§ 517):** Ohne Einwilligung des Eigentümers kann der Fruchtnießer zurücknehmen, und eine Vergütung nur im Maß der Geschäftsführung ohne Auftrag fordern. -/
 theorem zuruecknahme_ohne_einwilligung :
-    kannZuruecknehmen false = ja ∧ verguetungNurWieGeschaeftsfuehrer false = ja := by
+    kannZuruecknehmen ja false = ja ∧ verguetungNurWieGeschaeftsfuehrer ja false = ja := by
   decide
 
 /-- **Befund (§ 517, Gegenprobe):** Mit Einwilligung trifft die Norm keine Aussage. -/
-theorem mit_einwilligung_keine_aussage :
-    kannZuruecknehmen true = offen ∧ verguetungNurWieGeschaeftsfuehrer true = offen := by
-  decide
+theorem mit_einwilligung_keine_aussage (w : Wertung) :
+    kannZuruecknehmen w true = offen ∧ verguetungNurWieGeschaeftsfuehrer w true = offen := by
+  simp [kannZuruecknehmen, verguetungNurWieGeschaeftsfuehrer]
+
+/-- **Befund (§ 517, Grenze):** Steht die Verwendung zur Vermehrung fortdauernder Nutzungen nicht fest, trifft die Norm keine Aussage. -/
+theorem ohne_fortdauernde_nutzungen_keine_aussage (w : Wertung) (h : w ≠ ja) (e : Bool) :
+    kannZuruecknehmen w e = offen ∧ verguetungNurWieGeschaeftsfuehrer w e = offen := by
+  cases w <;> cases e <;> simp_all [kannZuruecknehmen, verguetungNurWieGeschaeftsfuehrer]
 
 /-- Lesarten zum Zeitpunkt des Ersatzanspruchs (siehe Spannungen). -/
 inductive Lesart517 where
@@ -238,9 +304,10 @@ theorem lesarten_517_weichen_ab (b : Bool) :
     ersatzGeltendMachbar .wortlaut b ≠ ersatzGeltendMachbar .rechtsprechung b ↔ b = false := by
   cases b <;> decide
 
-/-- **Beispiele (§ 517, jeder Ausgang):** Ohne Einwilligung `ja`, mit Einwilligung `offen`; vor dem Ende nach der Rechtsprechung `nein`, nach dem Wortlaut `offen`, nach dem Ende `ja`. -/
+/-- **Beispiele (§ 517, jeder Ausgang):** Ohne Einwilligung bei Verwendung zur Vermehrung fortdauernder Nutzungen `ja`, mit Einwilligung oder ohne feststehende Verwendung `offen`; vor dem Ende nach der Rechtsprechung `nein`, nach dem Wortlaut `offen`, nach dem Ende `ja`. -/
 theorem beispiele_517 :
-    kannZuruecknehmen false = ja ∧ kannZuruecknehmen true = offen ∧
+    kannZuruecknehmen ja false = ja ∧ kannZuruecknehmen ja true = offen ∧ kannZuruecknehmen nein false = offen ∧
+    kannZuruecknehmen offen false = offen ∧
     ersatzGeltendMachbar .rechtsprechung false = nein ∧ ersatzGeltendMachbar .wortlaut false = offen ∧
     ersatzGeltendMachbar .rechtsprechung true = ja := by
   decide

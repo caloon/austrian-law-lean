@@ -51,8 +51,10 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 510 sagt nicht, was „Gebrauch“ oder „Fruchtnießung“ an Geld über das „nach Belieben verfügen“ und über die „Zinsen“ hinaus bedeutet; das Modell führt nur die Berechtigung als Aufzählung.
 * § 512 Satz 3 sagt „in so fern sie aus den … Nutzungen bestritten werden können“: Gemeint sein kann, dass jede Schuldigkeit ganz oder gar nicht auf den Fruchtnießer fällt, oder dass er bis zur Höhe der Nutzungen trägt. Das Modell folgt der zweiten Lesart, die RS0011885 stützt (»insoweit … als sie in den Erträgnissen Deckung finden«); wer den Rest trägt, sagt § 512 nicht (`ungedeckterRest` ist nur der Betrag).
+* § 512 Satz 4 sagt „er trägt auch die Kosten, ohne welche die Früchte nicht erzielet werden“, ohne die Wendung „in so fern“ des Satzes 3; ob auch diese Kosten nur bis zur Höhe der Nutzungen getragen werden, sagt der Wortlaut nicht. Das Modell führt Satz 4 nur als Frage, ob die Kosten zu tragen sind (`traegtErzielungskosten`), nicht als Höchstgrenze. Die Erzielungskosten für zum Ende der Fruchtnießung noch stehende Früchte ersetzt der Eigentümer nach § 519 Satz 1.
 * § 513 Satz 2 sagt „bloß durch den rechtmäßigen Genuß ohne Verschulden“; was ein rechtmäßiger Genuss ist und wann Verschulden vorliegt, regelt der Wortlaut nicht. Das Modell führt beides als Eingabe, das Verschulden als Wertung.
 * § 518 sagt „vermuthet“, nicht, ob die Vermutung widerlegbar ist. Das Modell gibt nur die Beweisgrundlage an (`beweisgrundlage`), nicht das Gegenbeweisrecht.
+* § 518 Satz 1 sagt „sollen … aufnehmen lassen“; die Norm knüpft nur die Vermutung des Satzes 2 an das Unterlassen, keine eigene Rechtsfolge (Sollvorschrift, Zweck: Beweiserleichterung). Das Modell führt die Pflicht nicht als eigene Aussage (siehe Nicht modelliert).
 * § 519 sagt „nach Maß der Dauer“, nicht, auf welchen Zeitraum die Dauer zu beziehen ist (Kalenderjahr, Erntejahr, Zahlungsperiode); das Modell nimmt Dauer und Gesamtdauer als Eingabe.
 
 ## Befunde
@@ -60,10 +62,11 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 510: Verbrauchbare Sachen sind nie Gegenstand von Gebrauch und Fruchtnießung, nur ihr Wert (`verbrauchbar_nie_gegenstand`); bares Geld steht zur Verfügung, anliegendes Kapital liefert nur Zinsen (`berechtigung_bargeld_kapital`).**
 * **§ 511: Gewöhnlicher und ungewöhnlicher Ertrag, die Bergwerksausbeute bei Beachtung der Bergwerksordnung und das forstmäßig geschlagene Holz gehören dem Fruchtnießer, der Schatz nie (`schatz_nie`, `ertrag_gehoert_gdw`, `ertrag_offen_nein_gdw`).**
 * **§ 512 und § 513: Der Fruchtnießer trägt Schuldigkeiten und Erhaltung nur aus den Nutzungen, nie mehr als die Nutzungen und nie mehr als die Schuldigkeit; sind die Nutzungen gleich null, trägt er nichts (`tragung_hoechstens_nutzungen`, `tragung_hoechstens_betrag`, `tragung_gdw`, `ohne_nutzungen_keine_tragung`, `rest_plus_tragung`).**
+* **§ 512 Satz 4: Die Kosten, ohne die die Früchte nicht erzielt werden, trägt der Fruchtnießer; sonst sagt der Satz nichts, er spricht den Fruchtnießer nie frei (`erzielungskosten_gdw`, `erzielungskosten_nie_nein`).**
 * **§ 513 Satz 2: Eine Wertminderung bloß durch rechtmäßigen Genuss ohne Verschulden hat der Fruchtnießer nie zu verantworten; die Norm sagt sonst nichts (`nie_ja_verantwortlich`, `genuss_ohne_verschulden_keine_verantwortung`, `ohne_genuss_keine_aussage`).**
-* **§ 518: Ohne beglaubte Beschreibung gilt die Vermutung des brauchbaren Zustands von mittlerer Beschaffenheit, mit Beschreibung nicht (`beweisgrundlage_gdw`).**
+* **§ 518 Satz 2: Ohne beglaubte Beschreibung gilt die Vermutung des brauchbaren Zustands von mittlerer Beschaffenheit, mit Beschreibung nicht (`beispiele_518`).**
 * **§ 519: Der Anspruch auf andere Nutzungen wächst mit der Dauer, ist nie größer als die gesamten Nutzungen und deckt sie bei voller Dauer ganz ab (`anteil_hoechstens_gesamt`, `anteil_volle_dauer`, `anteil_ohne_dauer`, `anteil_monoton`).**
-* **Nicht-Leerheit:** `beispiele_tragung`, `beispiele_ertrag` und `beispiele_anteil` erreichen jeden Ausgang ihrer Entscheidungsfunktionen.
+* **Nicht-Leerheit:** `beispiele_tragung`, `beispiele_erzielungskosten`, `beispiele_ertrag` und `beispiele_anteil` erreichen jeden Ausgang ihrer Entscheidungsfunktionen.
 
 **Annahmen:** (1) Beträge sind ganze Cent; die Teilung in § 519 rundet ab. (2) Alle Tatsachen und Wertungen sind Eingaben ohne Voreinstellung. (3) Die Lesart zu § 512 Satz 3 ist die der Höchstgrenze (siehe Wortlautfragen).
 
@@ -71,9 +74,9 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 * § 510: die Höhe der Zinsen, die Begründung der Fruchtnießung an Forderungen und Wertpapieren (RS0105021, Rechtssatz des Reichsgerichts von 1940, hier nicht modelliert), die Frage, ob eine Sache verbrauchbar ist (§ 301).
 * § 511: Bergwerksordnung und Forstrecht, Eintritt in Bestandverträge (RS0011849), Vermietungsrecht (RS0011877), Abwehrrechte (RS0011870).
-* § 512: das Ergebnis, wer den ungedeckten Rest trägt, die Berechnung des reinen Ertrags bei Eigenverbrauch (RS0011887) und die Haftung gegenüber Gläubigern des Eigentümers (RS0111162).
-* § 513: die Instandhaltung im Einzelnen (RS0011889), Substanzverletzung und Unterlassungsklage (RS0011917, RS0011906), die Verjährung des Schadenersatzes (RS0126595).
-* § 518: die förmliche Beschreibung selbst (Beglaubigung) und ihre Beweiskraft.
+* § 512: Satz 2 zweiter Halbsatz („mithin auch die Zinsen der darauf eingetragenen Capitalien“) ist eine Erläuterung der übernommenen Lasten, kein eigener Tatbestand; die eingetragene Last und ihre Zinsen sind im Modell eine Last (Feld bücherlich), die Tilgung des Kapitals selbst nennt der Satz nicht. Das Ergebnis, wer den ungedeckten Rest trägt, die Berechnung des reinen Ertrags bei Eigenverbrauch (RS0011887) und die Haftung gegenüber Gläubigern des Eigentümers (RS0111162).
+* § 513 Satz 1: das Gebot, die Sache „als ein guter Haushälter in dem Stande, in welchem er sie übernommen hat“ zu erhalten, ist ein unbestimmter Maßstab ohne messbare Eingabe; modelliert ist nur die Kostentragung „aus dem Ertrage“. Die Instandhaltung im Einzelnen (RS0011889), Substanzverletzung und Unterlassungsklage (RS0011917, RS0011906), die Verjährung des Schadenersatzes (RS0126595).
+* § 518 Satz 1: die Sollvorschrift an Eigentümer und Fruchtnießer, eine beglaubte Beschreibung aufnehmen zu lassen; sie hat keine eigene Rechtsfolge (nur die Vermutung des Satzes 2 knüpft am Unterlassen an). Die förmliche Beschreibung selbst (Beglaubigung) und ihre Beweiskraft.
 * § 519: Früchte und Nutzungen im Einzelnen (Unterscheidung, Zeitpunkt der Ernte), die Berechnung des Kostenersatzes „gleich einem redlichen Besitzer“ (§§ 330 ff), die Nacherbschaft (RS0015332).
 
 Keine Rechtsauskunft. Siehe README.
@@ -249,6 +252,26 @@ theorem ohne_nutzungen_keine_tragung (b : Nat) : ausNutzungenGetragen 0 b = 0 :=
 theorem rest_plus_tragung (n b : Nat) : ausNutzungenGetragen n b + ungedeckterRest n b = b := by
   unfold ungedeckterRest ausNutzungenGetragen; omega
 
+/-- § 512 Satz 4: Trägt der Fruchtnießer „die Kosten, ohne welche die Früchte nicht erzielet werden“? `ja`, wenn feststeht, dass die Früchte ohne diese Kosten nicht erzielt werden (Wertung); sonst sagt der Satz nichts (`offen`, auch bei feststehendem Gegenteil: Dann sind es keine Kosten im Sinn des Satzes). Ob die Höchstgrenze des Satzes 3 (Nutzungen) auch hier gilt, sagt der Wortlaut nicht (siehe Wortlautfragen). -/
+def traegtErzielungskosten (ohneKostenKeineFruechte : Wertung) : Wertung :=
+  match ohneKostenKeineFruechte with
+  | ja => ja
+  | _ => offen
+
+/-- **Befund (§ 512 Satz 4):** Der Fruchtnießer trägt die Erzielungskosten feststehend genau dann, wenn feststeht, dass die Früchte ohne sie nicht erzielt werden; sonst sagt der Satz nichts. -/
+theorem erzielungskosten_gdw (w : Wertung) :
+    traegtErzielungskosten w = ja ↔ w = ja := by
+  cases w <;> decide
+
+/-- **Befund (§ 512 Satz 4, Grenze):** Der Satz spricht den Fruchtnießer nie frei: Das Ergebnis ist nie `nein`. -/
+theorem erzielungskosten_nie_nein (w : Wertung) : traegtErzielungskosten w ≠ nein := by
+  cases w <;> decide
+
+/-- **Beispiele (§ 512 Satz 4, jeder Ausgang):** Feststehend notwendige Erzielungskosten `ja`; sonst `offen`. -/
+theorem beispiele_erzielungskosten :
+    traegtErzielungskosten ja = ja ∧ traegtErzielungskosten nein = offen ∧ traegtErzielungskosten offen = offen := by
+  decide
+
 /-- Lesarten zu den Lasten, die erst nach der Bewilligung entstehen (siehe Spannungen). -/
 inductive Lesart512 where
   /-- Wortlaut: § 512 nennt nur Lasten „zur Zeit der bewilligten Fruchtnießung“. -/
@@ -340,10 +363,10 @@ inductive Beweisgrundlage where
 def beweisgrundlage (beschreibungAufgenommen : Bool) : Beweisgrundlage :=
   if beschreibungAufgenommen then .beglaubteBeschreibung else .vermutungMittlereBeschaffenheit
 
-/-- **Befund (§ 518 Satz 2):** Die Vermutung gilt genau dann, wenn die Beschreibung unterlassen wurde. -/
-theorem beweisgrundlage_gdw (b : Bool) :
-    beweisgrundlage b = .vermutungMittlereBeschaffenheit ↔ b = false := by
-  cases b <;> decide
+/-- **Beispiele (§ 518 Satz 2, beide Seiten):** Mit beglaubter Beschreibung gilt sie, ohne sie die Vermutung eines brauchbaren Zustands von mittlerer Beschaffenheit. -/
+theorem beispiele_518 :
+    beweisgrundlage true = .beglaubteBeschreibung ∧ beweisgrundlage false = .vermutungMittlereBeschaffenheit := by
+  decide
 
 /-! ## § 519: Ende der Fruchtnießung -/
 
