@@ -38,7 +38,7 @@ für Justiz und VwGH: 0 Treffer.
   die Aufteilung des Aufschlags, nicht der Preis.
 * **Aufschlag und Entgelt (`zuschlag_zwei_vh`):** Der Aufschlag liegt für jedes Entgelt nie über 2 vH des Entgelts und weniger als
   1 Cent darunter (Rundung nach unten, Lesart); mehr Entgelt macht den Scheck nie billiger (`preis_monoton`).
-* **Der Preis übersteigt den Wert um den Aufschlag (`verwaltungskosten_traegt_dienstgeber`, ausgewiesen):** Arithmetik; wer
+* **Der Preis übersteigt den Wert um den Aufschlag (`preis_minus_wert_ist_aufschlag`, ausgewiesen):** Arithmetik; wer
   den Verwaltungskostenanteil trägt (der Dienstgeber, § 4 Abs 3 Satz 3), ist nicht modelliert.
 * **§ 4 Abs 6 (Scheck gilt auch ohne Arbeitsberechtigung) ist nicht modelliert:** Das Modell kennt keine Gültigkeit des Schecks. Es
   zeigt nur, dass ein Einsatz mit nicht arbeitsberechtigtem Arbeitnehmer nicht nach § 1 Abs 1 erfasst ist
@@ -129,7 +129,7 @@ theorem verwaltungskosten_le_zuschlag (uvSatz wert : Nat) :
 
 /-- Ausgewiesen (Arithmetik, § 4 Abs 3 Satz 3 selbst ist nicht modelliert): Der Preis übersteigt den Wert des Schecks genau um den
     Aufschlag. -/
-theorem verwaltungskosten_traegt_dienstgeber (e : Scheckentgelt) : preisFuer e - e.wert = zuschlag e.wert := by
+theorem preis_minus_wert_ist_aufschlag (e : Scheckentgelt) : preisFuer e - e.wert = zuschlag e.wert := by
   unfold preisFuer preis
   omega
 

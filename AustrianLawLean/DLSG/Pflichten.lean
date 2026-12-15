@@ -29,8 +29,8 @@ Abfragen: `ris.py judikatur "DLSG §1"` (VwGH, 3 Rechtssätze), siehe `DLSG.Gelt
   arbeitsberechtigt ist) erfasst und von einer Strafbarkeit nach § 28 AuslBG ausnimmt, ist die Anwendung dieser privilegierten
   Strafbestimmung ausgeschlossen und eine Übertretung nach § 28 AuslBG zu prüfen.« Das geht über den Wortlaut hinaus: Fällt das
   Arbeitsverhältnis nicht unter § 1 Abs 1 (dort: Bauarbeiten außen, J01), gilt die Privilegierung nicht. Das Modell setzt das in
-  `folge` um (Rechtsprechungssatz `ausserhalb_abs1_ist_auslbg`); die Übertragung auf jedes fehlende übrige Merkmal (nicht nur die
-  Haushaltstypik, die der Rechtssatz entscheidet) ist **Analogie**.
+  `folge` um (Satz `ausserhalb_abs1_ist_auslbg_analogie`); der Rechtssatz entscheidet nur die fehlende Haushaltstypik, die
+  Übertragung auf jedes andere fehlende übrige Merkmal (Frist, Entgeltgrenze, nicht vereinbarter Scheck) ist **Analogie**.
 
 ## Spannungen
 
@@ -58,9 +58,10 @@ Modell liest § 10 (wie der VwGH) so, dass alle übrigen Merkmale des § 1 Abs 1
 * **Beim ersten Mal nur Ermahnung, danach bis 200 Euro (`beispiel_folgen`):** Wer erstmals einen nicht arbeitsberechtigten
   Arbeitnehmer beschäftigt, wird ermahnt und nicht bestraft; jede weitere Übertretung kostet bis zu 200 Euro. Ist der
   Arbeitnehmer arbeitsberechtigt, liegt keine Übertretung vor (`arbeitsberechtigt_keine_uebertretung`).
-* **Außerhalb des Gesetzes gilt § 28 AuslBG (`ausserhalb_abs1_ist_auslbg`, Rechtsprechungssatz, VwGH Ro 2018/09/0007):** Wer
+* **Außerhalb des Gesetzes gilt § 28 AuslBG (`ausserhalb_abs1_ist_auslbg_analogie`, Analogie zu VwGH Ro 2018/09/0007):** Wer
   eine nicht haushaltstypische Arbeit mit einem nicht Arbeitsberechtigten vereinbart, wird nicht nach § 10 DLSG behandelt, auch nicht
-  „milder“; das Modell zeigt dann nur den Verweis auf § 28 AuslBG (`auslbgPruefen`), ohne ihn zu berechnen.
+  „milder“; das entscheidet der Rechtssatz (nur für die Haushaltstypik). Das Modell überträgt es auf jedes `nein` der übrigen
+  Merkmale (**Analogie**) und zeigt dann nur den Verweis auf § 28 AuslBG (`auslbgPruefen`), ohne ihn zu berechnen.
 * **Feststehend schlägt offen (`folge_monoton`):** Die Folge ist in der Wertung „übrige Merkmale“ monoton; ist der
   Arbeitnehmer berechtigt, ist sie auch bei offener Wertung entschieden.
 
@@ -169,10 +170,12 @@ theorem folge_monoton (b : Bool) (n : Nat) : Monoton (fun w : Wertung => folge b
     Wertung ausgeht, auch bei offener. -/
 theorem arbeitsberechtigt_keine_uebertretung (w : Wertung) (n : Nat) : folge true w n = .keineUebertretung := rfl
 
-/-- Ausgewiesen (entfaltet die Definition `folge`). **Rechtsprechungssatz (VwGH Ro 2018/09/0007, J02):** Fällt das Arbeitsverhältnis nicht unter § 1 Abs 1 (Wertung
-    `nein`), ist auch bei fehlender Arbeitsberechtigung weder Ermahnung noch Geldstrafe nach § 10 die Folge, sondern
+/-- Ausgewiesen (entfaltet die Definition `folge`). **Analogie zu VwGH Ro 2018/09/0007 (J02), kein Rechtsprechungssatz:**
+    Der Rechtssatz entscheidet nur den Fall, dass das Arbeitsverhältnis nicht haushaltstypisch ist (nicht unter § 1 Abs 1
+    fällt). Der Satz gilt hier für jedes `nein` der übrigen Merkmale (auch Frist, Entgeltgrenze, nicht vereinbarter
+    Scheck): Dann ist auch bei fehlender Arbeitsberechtigung weder Ermahnung noch Geldstrafe nach § 10 die Folge, sondern
     § 28 AuslBG zu prüfen. -/
-theorem ausserhalb_abs1_ist_auslbg (n : Nat) : folge false .nein n = .auslbgPruefen := rfl
+theorem ausserhalb_abs1_ist_auslbg_analogie (n : Nat) : folge false .nein n = .auslbgPruefen := rfl
 
 /-- **Satz (§ 10 Satz 3, Grenze beidseitig):** Die zweite Übertretung ist keine Ermahnung mehr, sondern kostet bis zu 200 Euro;
     die erste ist keine Geldstrafe. -/

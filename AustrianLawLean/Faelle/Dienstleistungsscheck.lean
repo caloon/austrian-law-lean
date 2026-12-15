@@ -22,7 +22,8 @@ Arbeitsberechtigung fehlte.
   obwohl das mehr ist als die Grenze; der Preis ist 622,20 Euro.
 * **Die Haushaltshilfe muss die Schecks bis zum 30. Juni 2026 einreichen (`fall_frist`).**
 * **Ohne Berechtigung und außerhalb des Gesetzes wäre § 28 AuslBG zu prüfen (`fall_verputzen`),** nicht die milde Folge des
-  § 10 DLSG (VwGH Ro 2018/09/0007, Anwendung).
+  § 10 DLSG (VwGH Ro 2018/09/0007: nicht haushaltstypische Arbeit, hier unmittelbar entschieden; `ausserhalb_abs1_ist_auslbg_analogie`
+  überträgt es im Modell auf jedes fehlende Merkmal).
 
 ## Verwendete Normen
 
@@ -71,7 +72,7 @@ theorem fall_frist :
     rechtzeitig ⟨2026, 5, 20⟩ ⟨2026, 7, 1⟩ = false := by
   decide
 
-/-- Die Variante: Anbau außen verputzen ohne Arbeitsberechtigung: nicht haushaltstypisch (VwGH Ro 2018/09/0007, Anwendung),
+/-- Die Variante: Anbau außen verputzen ohne Arbeitsberechtigung: nicht haushaltstypisch (VwGH Ro 2018/09/0007: der vom Rechtssatz entschiedene Fall, nicht die Analogie auf andere Merkmale),
     also fällt der Einsatz nicht unter das Gesetz und § 28 AuslBG ist zu prüfen, nicht die Ermahnung nach § 10 DLSG. -/
 theorem fall_verputzen :
     erfasst ASVG.Pflichtversicherung.grenze2026
