@@ -24,9 +24,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import saetze  # noqa: E402
+import zwischenspeicher  # noqa: E402
 
 ROOT = saetze.ROOT
-EIGEN = ROOT / ".ris-cache" / "judikatur"
+EIGEN = zwischenspeicher.schreibziel() / "judikatur"  # im Worktree der des Haupt-Checkouts
 
 
 def verzeichnisse() -> list[Path]:

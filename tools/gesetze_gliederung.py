@@ -35,10 +35,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ris  # noqa: E402
+import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 AUSGABE = ROOT / "site" / "gesetze"
-CACHE = ROOT / ".ris-cache" / "gesetze"
+CACHE = zwischenspeicher.schreibziel() / "gesetze"  # im Worktree der des Haupt-Checkouts
 QUELLE = "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom"
 NS = "{http://www.bka.gv.at}"
 LISTE = AUSGABE / "liste.json"
