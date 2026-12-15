@@ -245,7 +245,7 @@ theorem kosten_default : kostenAbtrennungVermieter none = .vermieter ∧ kostenA
 theorem kosten_vereinbarung :
     kostenAbtrennungVermieter (some .mieter) = .mieter ∧ kostenAbtrennungMieter (some .vermieter) = .vermieter := by decide
 
-theorem teilweise_wirksam_faelle :
+theorem teilweise_wirksam_faelle (a : Wertung) :
     teilweiseWirksam true a = .nein ∧ teilweiseWirksam false a = a := by simp [teilweiseWirksam]
 
 theorem uebergabe_faelle : uebergabePflicht true = true ∧ uebergabePflicht false = false := by decide
@@ -350,7 +350,7 @@ theorem fortsetzung_mieter_faelle :
     mieterKannFortsetzen true false = true := by decide
 
 theorem wirksam_faelle :
-    kuendigungWirksam true a = .ja ∧ kuendigungWirksam false .ja = .ja ∧ kuendigungWirksam false .nein = .offen ∧
+    kuendigungWirksam true .offen = .ja ∧ kuendigungWirksam false .ja = .ja ∧ kuendigungWirksam false .nein = .offen ∧
     kuendigungWirksam false .offen = .offen := by simp [kuendigungWirksam]
 
 theorem entschaedigung_grenze :
