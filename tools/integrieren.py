@@ -20,6 +20,23 @@ Dieses Skript übernimmt daraus:
 * `befund` als Punkt auf der Seite „Befunde“ (`site/befunde.md`, Abschnitt „Neu, noch nicht eingeordnet“).
 
 Danach meldet es zitierte Dokumentnummern, die noch in `stand.json` fehlen.
+
+**Übergabedateien für Pakete in eigenen Worktrees** (`uebergaben/<Gesetz>-<nr>.json`, im Repo versioniert, eine Datei
+je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `stand.json`, `AustrianLawLean.lean` und
+`site/module.md` haben, gilt für diese drei Dateien: Was ein Paket dort ändert, steht vollständig in seiner
+Übergabedatei, und beim Merge werden die drei Dateien aus der eigenen Fassung und den Übergabedateien neu erzeugt.
+
+    python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json [--basis main]
+        # im Worktree des Pakets: schreibt die Übergabe aus dem Unterschied der drei Dateien zur Basis
+        # (neue oder geänderte Einträge in stand.json, neue Importe, neue Zeilen der Modultabelle)
+    python3 tools/integrieren.py --trocken uebergaben/ABGB-25.json
+        # zeigt, was das Einpflegen ändern würde, ohne zu schreiben (Exit 1, wenn etwas fehlt)
+    python3 tools/integrieren.py --nach-merge
+        # beim Merge (nach `git merge`, auch mit Konflikten): die drei Dateien = Fassung von HEAD plus alle
+        # Übergabedateien, die der gemergte Branch gegenüber der Merge-Basis hinzufügt oder ändert; danach `git add`
+
+Das Einpflegen ist idempotent und von der Reihenfolge der Pakete unabhängig (gleiche Einträge werden zusammengeführt,
+neue Importe und Tabellenzeilen kommen hinter die letzte Zeile desselben Gesetzes).
 """
 
 from __future__ import annotations
@@ -30,6 +47,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+TROCKEN = False
+DREI = ("stand.json", "AustrianLawLean.lean", "site/module.md")
 
 
 def stand_mergen(paket: dict) -> None:
@@ -43,6 +64,16 @@ def stand_mergen(paket: dict) -> None:
             n["bekannt"] = [n["bekannt"]]
         if alt:
             alt["dateien"] = sorted(set(alt.get("dateien", [])) | set(n.get("dateien", [])))
+            for k, v in n.items():  # fehlende Felder (Hash nachgetragen, Kurzname …) übernehmen
+                if k in ("dateien", "bekannt", "historisch", "dokumentnummer"):
+                    continue
+                if k not in alt or alt[k] in (None, "", []):
+                    alt[k] = v
+            if n.get("hash") and alt.get("hash") != n["hash"] and n.get("hash_stand", "") > alt.get("hash_stand", ""):
+                for k in ("hash", "hash_art", "hash_stand"):
+                    if k in n:
+                        alt[k] = n[k]
+                print(f"HINWEIS: neuerer Hash für {n.get('dokumentnummer')} übernommen ({n.get('hash_stand')})")
             for k in ("bekannt", "historisch"):
                 if n.get(k):
                     alt[k] = sorted(set(alt.get(k, [])) | set(n[k]))
@@ -59,6 +90,8 @@ def stand_mergen(paket: dict) -> None:
             alt["dateien"] = sorted(set(alt.get("dateien", [])) | set(j.get("dateien", [])))
         else:
             s["judikatur"].append({"gesichtet": [], **j})
+    if TROCKEN:
+        return
     p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -74,30 +107,42 @@ def importe(dateien: list[str]) -> list[str]:
         m = f.removesuffix(".lean").replace("/", ".")
         if m not in vorhanden:
             neu.append(m)
-    if neu:
+    if neu and not TROCKEN:
         zeilen = t.splitlines()
-        letzte = max(i for i, z in enumerate(zeilen) if z.startswith("import "))
-        zeilen[letzte + 1:letzte + 1] = [f"import {m}" for m in neu]
+        for m in neu:
+            gesetz = ".".join(m.split(".")[:2]) + "."
+            gleich = [i for i, z in enumerate(zeilen) if z.startswith(f"import {gesetz}")]
+            letzte = max(gleich) if gleich else max(i for i, z in enumerate(zeilen) if z.startswith("import "))
+            zeilen.insert(letzte + 1, f"import {m}")
         p.write_text("\n".join(zeilen) + "\n", encoding="utf-8")
     return neu
 
 
-def readme(zeilen: list[str]) -> None:
+def readme(zeilen: list[str]) -> list[str]:
     p = ROOT / "site" / "module.md"
     t = p.read_text(encoding="utf-8").splitlines()
+    neu = []
     for z in zeilen:
-        if z in t:
-            continue
+        pfad = re.search(r"\]\((AustrianLawLean/[^)]+)\)", z)
+        if z in t or (pfad and any(f"]({pfad.group(1)})" in x for x in t)):
+            continue  # Zeile oder Zeile derselben Datei schon da
+        neu.append(z)
         if "(AustrianLawLean/Faelle/" in z or "(AustrianLawLean/Pruefungen/" in z:
             block = "(AustrianLawLean/Faelle/" if "Faelle/" in z else "(AustrianLawLean/Pruefungen/"
             i = max(i for i, x in enumerate(t) if block in x and x.startswith("|")) + 1
         else:
-            i = next(i for i, x in enumerate(t) if x.startswith("| [`Jugendschutz.lean`]"))
+            gesetz = re.search(r"\(AustrianLawLean/([^/)]+)/", z)
+            gleich = [i for i, x in enumerate(t) if gesetz and x.startswith("|") and f"(AustrianLawLean/{gesetz.group(1)}/" in x]
+            i = (max(gleich) + 1) if gleich else next(i for i, x in enumerate(t) if x.startswith("| [`Jugendschutz.lean`]"))
         t.insert(i, z)
-    p.write_text("\n".join(t) + "\n", encoding="utf-8")
+    if not TROCKEN:
+        p.write_text("\n".join(t) + "\n", encoding="utf-8")
+    return neu
 
 
 def plan(paket: dict, dateien: list[str]) -> None:
+    if "ap" not in paket:
+        return  # Übergabe eines Pakets ohne AP-Nummer (z. B. ABGB-Pakete): PLAN pflegt der Hauptagent
     p = ROOT / "PLAN.md"
     t = p.read_text(encoding="utf-8")
     m = re.search(rf"^- \*\*(AP {paket['ap']} — [^\n]*?:)\*\*", t, re.M)
@@ -150,23 +195,99 @@ def grundrechte_hinweis(dateien: list[str]) -> None:
               "dann python3 tools/grundrechte_karte.py --pruefen)")
 
 
+def _git(*args: str) -> str:
+    import subprocess
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def _key(x: dict) -> str:
+    return json.dumps(x, sort_keys=True, ensure_ascii=False)
+
+
+def uebergabe_schreiben(ziel: str, basis: str) -> int:
+    """Schreibt die Übergabe aus dem Unterschied der drei gemeinsamen Dateien (Arbeitsverzeichnis) zur Merge-Basis."""
+    mb = _git("merge-base", "HEAD", basis).strip()
+    alt_stand = json.loads(_git("show", f"{mb}:stand.json"))
+    neu_stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    def geaendert(feld: str) -> list[dict]:
+        alt = {_key(x) for x in alt_stand.get(feld, [])}
+        return [x for x in neu_stand.get(feld, []) if _key(x) not in alt]
+    alt_imp = set(re.findall(r"^import (\S+)$", _git("show", f"{mb}:AustrianLawLean.lean"), re.M))
+    neu_imp = re.findall(r"^import (\S+)$", (ROOT / "AustrianLawLean.lean").read_text(encoding="utf-8"), re.M)
+    alt_md = set(_git("show", f"{mb}:site/module.md").splitlines())
+    neu_md = [z for z in (ROOT / "site" / "module.md").read_text(encoding="utf-8").splitlines()
+              if z.startswith("| [") and z not in alt_md]
+    p = Path(ziel)
+    vorher = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    u = {**vorher, "paket": vorher.get("paket", p.stem), "basis": mb[:12],
+         "normen": geaendert("normen"), "judikatur": geaendert("judikatur"),
+         "importe": [m.replace(".", "/") + ".lean" for m in neu_imp if m not in alt_imp], "readme": neu_md}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(u, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{ziel}: {len(u['normen'])} Normen, {len(u['judikatur'])} Judikatur, {len(u['importe'])} Importe, "
+          f"{len(u['readme'])} Tabellenzeilen (Basis {mb[:12]})")
+    return 0
+
+
+def nach_merge() -> int:
+    """Die drei Dateien aus der eigenen Fassung neu erzeugen und die Übergaben des gemergten Branches einpflegen.
+
+    Während eines Merges (MERGE_HEAD vorhanden): eigene Fassung = HEAD. Nach einem Merge ohne Konflikt (HEAD ist ein
+    Merge-Commit): eigene Fassung = HEAD^1, gemergt = HEAD^2; danach `git commit --amend --no-edit`."""
+    import subprocess
+    r = subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode == 0:
+        ours, theirs = "HEAD", r.stdout.strip()
+    else:
+        eltern = _git("rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
+        if len(eltern) != 2:
+            print("kein Merge im Gang und HEAD ist kein Merge-Commit")
+            return 2
+        ours, theirs = eltern
+    mb = _git("merge-base", ours, theirs).strip()
+    for f in DREI:
+        (ROOT / f).write_text(_git("show", f"{ours}:{f}"), encoding="utf-8")
+    liste = [x for x in _git("diff", "--name-only", "--diff-filter=AM", mb, theirs, "--", "uebergaben/").split() if x.endswith(".json")]
+    rc = 0
+    for u in sorted(liste):
+        print(f"== {u}")
+        rc |= main([str(ROOT / u)])
+    json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))  # gültiges JSON
+    _git("add", *DREI)
+    print(f"nach Merge: {len(liste)} Übergabe(n) eingepflegt, {', '.join(DREI)} aus {ours} neu erzeugt und vorgemerkt"
+          + ("" if ours == "HEAD" else "; jetzt `git commit --amend --no-edit`"))
+    return rc
+
+
 def main(argv: list[str]) -> int:
+    global TROCKEN
     if not argv:
         print(__doc__)
         return 2
+    if argv[0] == "--uebergabe-schreiben":
+        basis = argv[argv.index("--basis") + 1] if "--basis" in argv else "main"
+        return uebergabe_schreiben(argv[1], basis)
+    if argv[0] == "--nach-merge":
+        return nach_merge()
+    if argv[0] == "--trocken":
+        TROCKEN = True
+        argv = argv[1:]
     roh = Path(argv[0]).read_text(encoding="utf-8")
     paket = json.loads(roh)
     dateien = sorted(set(re.findall(r"AustrianLawLean/[A-Za-z0-9_/]+\.lean", roh)) | set(argv[1:]))
     stand_mergen(paket)
     neu = importe(dateien)
-    readme(paket.get("readme", []))
-    plan(paket, dateien)
-    befund(paket.get("befund", ""))
-    print(f"AP {paket.get('ap')}: {len(paket.get('normen', []))} Normen, "
-          f"{len(paket.get('judikatur', []))} Judikatur-Einträge, {len(neu)} neue Importe")
+    zeilen = readme(paket.get("readme", []))
+    if not TROCKEN:
+        plan(paket, dateien)
+        befund(paket.get("befund", ""))
+    print(f"{'(trocken) ' if TROCKEN else ''}{paket.get('paket') or 'AP ' + str(paket.get('ap'))}: "
+          f"{len(paket.get('normen', []))} Normen, {len(paket.get('judikatur', []))} Judikatur-Einträge, "
+          f"{len(neu)} neue Importe, {len(zeilen)} neue Tabellenzeilen")
     for m in neu:
         print("  import", m)
-    fehlt = fehlende_nummern(dateien)
+    fehlt = [n for n in fehlende_nummern(dateien)
+             if not (TROCKEN and any(x.get("dokumentnummer") == n for x in paket.get("normen", [])))]
     for n in fehlt:
         print("FEHLT in stand.json:", n)
     grundrechte_hinweis(dateien)
