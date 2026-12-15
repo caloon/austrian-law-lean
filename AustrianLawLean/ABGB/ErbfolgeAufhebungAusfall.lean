@@ -58,7 +58,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 ## Nicht modelliert
 
 * § 725: der Umfang des „soweit sie … betreffen“ im Einzelnen (das Modell prüft die Verfügung als Ganzes oder gar nicht), die Verfügungen vor dem Eingehen der Beziehung im Einzelnen (RS0133760), die Rechtsfolgen bei Teilaufhebung, die Beweislast, die Vermutung des Widerrufs nach § 724 (siehe `ABGB.TestamentWiderruf`).
-* § 726: die Verteilung unter mehreren gesetzlichen Erben (siehe `ABGB.Erbrecht`), die Rangfolge von Erben und Nacherben, der Ausfall nur eines Teils der Erben und die Anwachsung (siehe das Modul ErbeinsetzungAnwachsung aus Paket 23, in diesem Zweig noch nicht enthalten), der Gehalt der „übrigen Verfügungen“ im Einzelnen.
+* § 726: die Verteilung unter mehreren gesetzlichen Erben (siehe `ABGB.Erbrecht`), die Rangfolge von Erben und Nacherben, der Ausfall nur eines Teils der Erben und die Anwachsung (siehe `ABGB.ErbeinsetzungAnwachsung`), der Gehalt der „übrigen Verfügungen“ im Einzelnen.
+* § 725 Abs 2: der Zeitbezug (Verfahren zu Lebzeiten eingeleitet, Verfügung davor errichtet); das Modell nimmt das Vorliegen des Verfahrens als Eingabe.
 * § 727: die Gründe der Ungültigkeit des letzten Willens (siehe `ABGB.TestamentForm`, `ABGB.Testierfaehigkeit`), die Gründe des Nichtannehmenkönnens (Erbunfähigkeit, Erbunwürdigkeit, siehe `ABGB.Erbunwuerdigkeit`).
 * § 728: die Aufteilung des gesetzlich zufallenden Teils (siehe `ABGB.Erbrecht`).
 
@@ -291,34 +292,26 @@ structure Berufener where
 /-- § 726, § 727: Der Berufene fällt aus, wenn er die Erbschaft nicht annehmen will oder nicht annehmen kann. -/
 def Berufener.faelltAus (b : Berufener) : Bool := !b.will || !b.kann
 
-/-- Die Folge nach § 726. -/
-structure Folge726 where
-  /-- Das Erbrecht fällt auf die gesetzlichen Erben (Satz 1). -/
-  erbrechtAnGesetzliche : Bool
-  /-- Die gesetzlichen Erben sind verpflichtet, die übrigen Verfügungen zu befolgen (Satz 2). -/
-  uebrigeVerfuegungenBefolgen : Bool
-  deriving DecidableEq, Repr
+/-- § 726: Fallen alle eingesetzten Erben und Nacherben aus, fällt das Erbrecht auf die gesetzlichen Erben, die die übrigen Verfügungen zu befolgen haben (`some true`). Nimmt einer an (will und kann), trifft § 726 keine Aussage (`none`); ebenso, wenn kein Erbe oder Nacherbe eingesetzt ist (leere Liste, dafür gelten §§ 727, 728). -/
+def ausfall726 (berufene : List Berufener) : Option Bool :=
+  if !berufene.isEmpty && berufene.all Berufener.faelltAus then some true else none
 
-/-- § 726: Fallen alle Erben und Nacherben aus, fällt das Erbrecht auf die gesetzlichen Erben, die die übrigen Verfügungen zu befolgen haben. Nimmt einer an (will und kann), trifft § 726 keine Aussage (`none`). -/
-def ausfall726 (berufene : List Berufener) : Option Folge726 :=
-  if berufene.all Berufener.faelltAus then some ⟨true, true⟩ else none
-
-/-- **Befund (§ 726):** Die Folge tritt genau dann ein, wenn jeder Berufene ausfällt; sonst keine Aussage. -/
+/-- **Befund (§ 726):** Die Folge tritt genau dann ein, wenn mindestens ein Erbe oder Nacherbe eingesetzt ist und jeder ausfällt; sonst keine Aussage. -/
 theorem ausfall726_gdw (bs : List Berufener) :
-    ausfall726 bs = some ⟨true, true⟩ ↔ bs.all Berufener.faelltAus = true := by
+    ausfall726 bs = some true ↔ (bs.isEmpty = false ∧ bs.all Berufener.faelltAus = true) := by
   unfold ausfall726
-  split <;> simp_all
+  cases h : bs.isEmpty <;> cases h2 : bs.all Berufener.faelltAus <;> simp_all
 
 /-- **Befund (§ 726):** Nimmt ein Erbe oder Nacherbe an (will und kann), trifft § 726 keine Aussage; auch ein einzelner annehmender unter mehreren ausfallenden genügt. -/
 theorem ausfall726_ein_annehmender_keine_aussage :
     ausfall726 [⟨true, true⟩] = none ∧ ausfall726 [⟨false, true⟩, ⟨true, true⟩] = none ∧
-    ausfall726 [⟨false, true⟩, ⟨true, false⟩] = some ⟨true, true⟩ := by
+    ausfall726 [⟨false, true⟩, ⟨true, false⟩] = some true := by
   decide
 
 /-- **Beispiele (§ 726, jeder Ausgang):** Nimmt keiner an: Folge; will einer, aber kann nicht, ebenso; nimmt einer an, keine Aussage. -/
 theorem beispiele_726 :
-    ausfall726 [⟨false, false⟩] = some ⟨true, true⟩ ∧ ausfall726 [⟨true, false⟩] = some ⟨true, true⟩ ∧
-    ausfall726 [⟨false, true⟩] = some ⟨true, true⟩ ∧ ausfall726 [⟨true, true⟩, ⟨false, false⟩] = none := by
+    ausfall726 [⟨false, false⟩] = some true ∧ ausfall726 [⟨true, false⟩] = some true ∧
+    ausfall726 [⟨false, true⟩] = some true ∧ ausfall726 [⟨true, true⟩, ⟨false, false⟩] = none ∧ ausfall726 [] = none := by
   decide
 
 /-! ## §§ 727 und 728: Fälle der gesetzlichen Erbfolge -/

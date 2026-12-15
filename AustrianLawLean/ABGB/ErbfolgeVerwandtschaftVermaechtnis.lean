@@ -1,5 +1,3 @@
-import AustrianLawLean.Grundlagen.Wertung
-
 /-!
 # Mehrfache Verwandtschaft, Beschränkung auf vier Linien, außerordentliches Erbrecht der Vermächtnisnehmer, Sonderregeln (§§ 742, 743, 749, 751 ABGB)
 

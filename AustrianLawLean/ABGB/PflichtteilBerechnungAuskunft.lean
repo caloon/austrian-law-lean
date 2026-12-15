@@ -49,21 +49,22 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 ## Befunde
 
-* **§ 779: Vermächtnisse, Pflegevermächtnisse und andere letztwillige Lasten ändern den reinen Nachlass und damit den Pflichtteil nicht (`letztwillige_last_aendert_nichts`); lebzeitige Lasten und Verlassenschaftskosten mindern ihn (`lebzeitige_last_mindert`); er sinkt nie unter null (`ueberschuldung_null`).**
+* **§ 779: Vermächtnisse, Pflegevermächtnisse und andere letztwillige Lasten ändern den reinen Nachlass und damit den Pflichtteil nicht (`letztwillige_last_aendert_nichts`); lebzeitige Lasten und Verlassenschaftskosten mindern ihn (`lebzeitige_last_mindert`); er sinkt nie unter null (`ueberschuldung_null`); ist bei einer Last offen, ob sie abzuziehen ist, ist der reine Nachlass offen (`none`, `beispiele_779`).**
 * **§ 779 Abs 1: Kosten sind nur abziehbar, wenn alle drei Voraussetzungen erfüllt sind; sonst keine Aussage (`abzugsfaehig779_tabelle`).**
-* **§ 778: Die Schätzung stellt auf den Wert am Todestag ab (`beispiele_778`); die Zinsen stehen vor der Erfüllung zu (`zinsanspruch778_grenze`); ohne Antrag keine Aussage (`antrag778`).**
+* **§ 778: Die Zinsen stehen ab dem Todestag bis zur Erfüllung zu (`zinsanspruch778_grenze`); ohne Antrag keine Aussage (`antrag778`).**
 * **§ 786: Die Rechtsprechung verlangt zusätzlich Indizien und schließt bei von vornherein ausgeschlossener Hinzurechnung aus (`lesarten_weichen_ab`); gegen Verlassenschaft, Erben und Geschenknehmer, nicht gegen andere (`gegner786_tabelle`).**
-* **§ 792: Haftung ausgeschlossen nur bei Schenkung mehr als zwei Jahre vor dem Tod und Geschenknehmer außerhalb des Kreises; genau zwei Jahre noch nicht (`haftungsausschlussGrenze792`).**
+* **§ 792: Die Haftung ist ausgeschlossen, wenn die Schenkung mehr als zwei Jahre vor dem Tod gemacht wurde und der Geschenknehmer nicht zum Kreis gehörte; sonst keine Aussage, bei genau zwei Jahren ebenso (`haftungsausschlussGrenze792`).**
 * **Nicht-Leerheit:** `beispiele_778`, `beispiele_779`, `beispiele_786`, `beispiele_792` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Beträge sind ganze Cent, Anteile werden abgerundet (`Erbrecht.Quote.centAnteil`). (2) Die Aktiva sind die frei vererblichen Vermögenswerte im Todeszeitpunkt (RS0153209) als Eingabe; die Pflichtteilsquote (§§ 756 bis 760) ist Eingabe. (3) Zinsen werden als einfache Zinsen mit einem Jahr zu 365 Tagen und einem Zinssatz in Basispunkten je Jahr gerechnet, abgerundet; ob und wie das Gesetz im Einzelnen rechnet, ist nicht Gegenstand von § 778. (4) Die Hinzurechnung von Schenkungen zum Nachlass (§§ 781 bis 791) fließt nicht in `pflichtteilCent` ein.
 
 ## Nicht modelliert
 
+* § 778 Abs 2 Satz 1: der Stichtag Todestag („Die Schätzung hat auf den Todestag des Verstorbenen abzustellen“); die Aktiva sind als Wert am Todestag Eingabe, eine Funktion dafür würde nur die Eingabe wiederholen.
 * § 778 Abs 1: das Verfahren der Beschreibung und Schätzung, Bewertungsmethoden; Abs 2 Satz 2: Beginn und Höhe der Zinsen im Einzelnen.
 * § 779: die Einordnung einer Last als schon zu Lebzeiten auf dem Vermögen haftend (Eingabe), Erbschaftsteuer, Pflichtteilsansprüche anderer als Last; Reihenfolge bei Überschuldung.
-* § 786: der Inhalt der Auskunft, Rechnungslegung und eidesstattliche Erklärung (Art XLII EGZPO), Auskunftsverpflichtung der Privatstiftung (RS0143724, RS0143725), der Zweck (RS0134043), Beweismaß bei engem Familienkreis, die Geltendmachung im Prozess.
-* § 792: der Kreis der Pflichtteilsberechtigten nach § 757 (Eingabe), die Frist im Verhältnis zu den anderen Schenkungsfristen (§ 782), die Rechtsfolge der Haftung im Einzelnen (siehe `ABGB.Schenkungsanrechnung`).
+* § 786: „bestimmter Schenkungen“ und „in Bezug auf diese“ (der Gegenstand der Auskunft, welche Schenkungen), der Inhalt der Auskunft, Rechnungslegung und eidesstattliche Erklärung (Art XLII EGZPO), Auskunftsverpflichtung der Privatstiftung (RS0143724, RS0143725), der Zweck (RS0134043), Beweismaß bei engem Familienkreis, die Geltendmachung im Prozess.
+* § 792: „wirklich gemacht“ (Zeitpunkt der Schenkung nach § 788; die Eingabe `schenkung` ist dieser Zeitpunkt), der Kreis der Pflichtteilsberechtigten nach § 757 (Eingabe), die Frist im Verhältnis zu den anderen Schenkungsfristen (§ 782), die Rechtsfolge der Haftung im Einzelnen (siehe `ABGB.Schenkungsanrechnung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,12 +81,9 @@ open AustrianLawLean.ABGB.Erbrecht (Quote)
 def antrag778 (antragVorhanden : Bool) : Option Bool :=
   if antragVorhanden then some true else none
 
-/-- § 778 Abs 2 Satz 1: Die Schätzung stellt auf den Todestag ab: der geschätzte Wert ist der Wert am Todestag. `wert` gibt den Wert des Gegenstands an einem Tag an. -/
-def schaetzung778 (wert : Datum → Nat) (tod : Datum) : Nat := wert tod
-
-/-- § 778 Abs 2 Satz 2: Bis zur Erfüllung des Geldpflichtteils stehen die gesetzlichen Zinsen zu. An einem Tag vor dem Erfüllungstag stehen sie zu (`some true`); am Erfüllungstag und danach trifft die Norm keine Aussage (`none`). -/
-def zinsanspruch778 (erfuellung heute : Datum) : Option Bool :=
-  if Datum.lt heute erfuellung then some true else none
+/-- § 778 Abs 2 Satz 2: Bis zur Erfüllung des Geldpflichtteils stehen die gesetzlichen Zinsen zu. An einem Tag ab dem Todestag und vor dem Erfüllungstag stehen sie zu (`some true`); vor dem Todestag (der Anspruch besteht noch nicht, § 765 Abs 1) sowie am Erfüllungstag und danach trifft die Norm keine Aussage (`none`). Ab wann die Zinsen laufen, sagt der Wortlaut nicht; der Todestag ist die frühestmögliche Grenze. -/
+def zinsanspruch778 (tod erfuellung heute : Datum) : Option Bool :=
+  if Datum.le tod heute && Datum.lt heute erfuellung then some true else none
 
 /-- § 778 Abs 2 Satz 2: Einfache Zinsen in Cent für `tage` Tage, Zinssatz in Basispunkten je Jahr (400 Basispunkte sind vier Prozent), ein Jahr zu 365 Tagen, abgerundet. Der Zinssatz ist Eingabe („gesetzliche Zinsen“). -/
 def zinsenCent (kapitalCent satzBasispunkte tage : Nat) : Nat :=
@@ -113,17 +111,18 @@ def abzugsfaehig779 : Last → Option Bool
   | .pflegevermaechtnis => some false
   | .letztwilligeLast => some false
 
-/-- Summe der nach § 779 abgezogenen Lasten in Cent (Posten: Art und Betrag). -/
-def abzug779 (lasten : List (Last × Nat)) : Nat :=
-  (lasten.map fun p => if abzugsfaehig779 p.1 = some true then p.2 else 0).sum
+/-- Summe der nach § 779 abgezogenen Lasten in Cent (Posten: Art und Betrag). Ist bei einer Last offen, ob sie abzuziehen ist (`abzugsfaehig779` ist `none`), trifft § 779 keine Aussage über die Summe: `none`. -/
+def abzug779 (lasten : List (Last × Nat)) : Option Nat :=
+  if lasten.any (fun p => (abzugsfaehig779 p.1).isNone) then none
+  else some (lasten.map fun p => if abzugsfaehig779 p.1 = some true then p.2 else 0).sum
 
-/-- § 779: Reiner Nachlass in Cent: die Aktiva (RS0153209: frei vererbliche Vermögenswerte im Todeszeitpunkt) abzüglich der nach § 779 Abs 1 abziehbaren Lasten, nie unter null. -/
-def reinerNachlassCent (aktivaCent : Nat) (lasten : List (Last × Nat)) : Nat :=
-  aktivaCent - min aktivaCent (abzug779 lasten)
+/-- § 779: Reiner Nachlass in Cent: die Aktiva (RS0153209: frei vererbliche Vermögenswerte im Todeszeitpunkt) abzüglich der nach § 779 Abs 1 abziehbaren Lasten, nie unter null; `none`, wenn bei einer Last offen ist, ob sie abzuziehen ist. -/
+def reinerNachlassCent (aktivaCent : Nat) (lasten : List (Last × Nat)) : Option Nat :=
+  (abzug779 lasten).map fun a => aktivaCent - min aktivaCent a
 
-/-- §§ 778, 779: Pflichtteil in Cent aus dem reinen Nachlass nach der gegebenen Pflichtteilsquote (ohne Hinzurechnung von Schenkungen). -/
-def pflichtteilCent (quote : Quote) (aktivaCent : Nat) (lasten : List (Last × Nat)) : Nat :=
-  Quote.centAnteil (reinerNachlassCent aktivaCent lasten) quote
+/-- §§ 778, 779: Pflichtteil in Cent aus dem reinen Nachlass nach der gegebenen Pflichtteilsquote (ohne Hinzurechnung von Schenkungen); `none`, wenn der reine Nachlass offen ist. -/
+def pflichtteilCent (quote : Quote) (aktivaCent : Nat) (lasten : List (Last × Nat)) : Option Nat :=
+  (reinerNachlassCent aktivaCent lasten).map fun n => Quote.centAnteil n quote
 
 /-- **Befund (§ 779 Abs 1):** Die Voraussetzungen der Kosten müssen alle drei erfüllt sein; Lasten, die schon zu Lebzeiten hafteten, werden abgezogen; letztwillige Lasten nie. -/
 theorem abzugsfaehig779_tabelle :
@@ -134,30 +133,42 @@ theorem abzugsfaehig779_tabelle :
     abzugsfaehig779 .letztwilligeLast = some false := by
   decide
 
+/-- Hilfssatz: Eine Last, die nach § 779 Abs 2 nie abgezogen wird, ändert die Summe der Abzüge nicht. -/
+theorem abzug779_cons_nie (l : Last) (h : abzugsfaehig779 l = some false) (b : Nat) (lasten : List (Last × Nat)) :
+    abzug779 ((l, b) :: lasten) = abzug779 lasten := by
+  unfold abzug779
+  simp only [List.any_cons, h, Option.isNone_some, Bool.false_or]
+  congr 2
+  simp [List.map_cons, List.sum_cons, h]
+
 /-- **Befund (§ 779 Abs 2):** Ein Vermächtnis, ein Pflegevermächtnis oder eine andere letztwillige Last ändert den reinen Nachlass nicht, gleich wie hoch sie ist. -/
 theorem letztwillige_last_aendert_nichts (aktiva : Nat) (lasten : List (Last × Nat)) (b : Nat) :
     reinerNachlassCent aktiva ((.vermaechtnis, b) :: lasten) = reinerNachlassCent aktiva lasten ∧
     reinerNachlassCent aktiva ((.pflegevermaechtnis, b) :: lasten) = reinerNachlassCent aktiva lasten ∧
     reinerNachlassCent aktiva ((.letztwilligeLast, b) :: lasten) = reinerNachlassCent aktiva lasten := by
-  simp [reinerNachlassCent, abzug779, abzugsfaehig779]
+  unfold reinerNachlassCent
+  rw [abzug779_cons_nie _ rfl, abzug779_cons_nie _ rfl, abzug779_cons_nie _ rfl]
+  simp
 
 /-- **Befund (§ 779 Abs 1):** Eine lebzeitige Last mindert den reinen Nachlass um ihren Betrag, soweit die Aktiva reichen; ein Cent mehr Last mindert um einen Cent mehr. -/
 theorem lebzeitige_last_mindert (aktiva b : Nat) (h : b ≤ aktiva) :
-    reinerNachlassCent aktiva [(.lebzeitig true, b)] = aktiva - b ∧
-    reinerNachlassCent aktiva [(.kosten true true true, b)] = aktiva - b := by
+    reinerNachlassCent aktiva [(.lebzeitig true, b)] = some (aktiva - b) ∧
+    reinerNachlassCent aktiva [(.kosten true true true, b)] = some (aktiva - b) := by
   simp [reinerNachlassCent, abzug779, abzugsfaehig779]
   omega
 
 /-- **Befund (§ 779, Grenze beidseitig):** Übersteigen die Lasten die Aktiva um einen Cent, ist der reine Nachlass null; decken sie sie genau, null; bleibt ein Cent übrig, ein Cent. -/
 theorem ueberschuldung_null :
-    reinerNachlassCent 1000 [(.lebzeitig true, 1001)] = 0 ∧ reinerNachlassCent 1000 [(.lebzeitig true, 1000)] = 0 ∧
-    reinerNachlassCent 1000 [(.lebzeitig true, 999)] = 1 := by
+    reinerNachlassCent 1000 [(.lebzeitig true, 1001)] = some 0 ∧ reinerNachlassCent 1000 [(.lebzeitig true, 1000)] = some 0 ∧
+    reinerNachlassCent 1000 [(.lebzeitig true, 999)] = some 1 := by
   decide
 
-/-- **Befund (§ 778 Abs 2 Satz 2, Grenze beidseitig):** Einen Tag vor der Erfüllung stehen die Zinsen zu, am Erfüllungstag und danach keine Aussage. -/
+/-- **Befund (§ 778 Abs 2 Satz 2, Grenze beidseitig):** Am Todestag und bis einen Tag vor der Erfüllung stehen die Zinsen zu, einen Tag vor dem Tod, am Erfüllungstag und danach keine Aussage. -/
 theorem zinsanspruch778_grenze :
-    zinsanspruch778 ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ = some true ∧ zinsanspruch778 ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ = none ∧
-    zinsanspruch778 ⟨2026, 6, 15⟩ ⟨2026, 6, 16⟩ = none := by
+    zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ = some true ∧ zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ = none ∧
+    zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 16⟩ = none ∧
+    zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2025, 3, 15⟩ = some true ∧
+    zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2025, 3, 14⟩ = none := by
   decide +kernel
 
 /-- **Befund (§ 778 Abs 2):** Ohne Zeit oder ohne Zinssatz keine Zinsen; Zinsen wachsen mit der Zeit (nicht streng wegen der Rundung). -/
@@ -166,20 +177,22 @@ theorem zinsenCent_monoton (k s t1 t2 : Nat) (h : t1 ≤ t2) : zinsenCent k s t1
   unfold zinsenCent
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
-/-- **Beispiele (§ 778, jeder Ausgang):** Antrag oder nicht; 100 000 Cent zu 400 Basispunkten für 365 Tage: 4000 Cent; Schätzung auf den Todestag. -/
+/-- **Beispiele (§ 778, jeder Ausgang):** Antrag oder nicht; 100 000 Cent zu 400 Basispunkten für 365 Tage: 4000 Cent. -/
 theorem beispiele_778 :
     antrag778 true = some true ∧ antrag778 false = none ∧ zinsenCent 100000 400 365 = 4000 ∧
-    zinsenCent 100000 400 364 = 3989 ∧ zinsenCent 10000000 400 365 = 400000 ∧ schaetzung778 (fun d => d.jahr) ⟨2025, 3, 15⟩ = 2025 ∧
-    zinsanspruch778 ⟨2026, 6, 15⟩ ⟨2026, 1, 1⟩ = some true := by
+    zinsenCent 100000 400 364 = 3989 ∧ zinsenCent 10000000 400 365 = 400000 ∧
+    zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 1, 1⟩ = some true := by
   decide +kernel
 
 /-- **Beispiele (§ 779, jeder Ausgang):** Aktiva 100 000 Cent, lebzeitige Last 20 000, Kosten 5000, Vermächtnis 30 000 (bleibt außer Betracht): reiner Nachlass 75 000, Pflichtteil bei Viertel 18 750; RS0012926: der Lohnanspruch zählt als lebzeitige Last, seine letztwillige Aufwertung nicht. -/
 theorem beispiele_779 :
-    reinerNachlassCent 100000 [(.lebzeitig true, 20000), (.kosten true true true, 5000), (.vermaechtnis, 30000)] = 75000 ∧
-    pflichtteilCent Quote.viertel 100000 [(.lebzeitig true, 20000), (.kosten true true true, 5000), (.vermaechtnis, 30000)] = 18750 ∧
-    reinerNachlassCent 100000 [(.lebzeitig true, 10000), (.letztwilligeLast, 5000)] = 90000 ∧
-    reinerNachlassCent 100000 [(.pflegevermaechtnis, 40000)] = 100000 ∧
-    reinerNachlassCent 100000 [(.kosten true false true, 5000)] = 100000 := by
+    reinerNachlassCent 100000 [(.lebzeitig true, 20000), (.kosten true true true, 5000), (.vermaechtnis, 30000)] = some 75000 ∧
+    pflichtteilCent Quote.viertel 100000 [(.lebzeitig true, 20000), (.kosten true true true, 5000), (.vermaechtnis, 30000)] = some 18750 ∧
+    reinerNachlassCent 100000 [(.lebzeitig true, 10000), (.letztwilligeLast, 5000)] = some 90000 ∧
+    reinerNachlassCent 100000 [(.pflegevermaechtnis, 40000)] = some 100000 ∧
+    reinerNachlassCent 100000 [(.kosten true false true, 5000)] = none ∧
+    reinerNachlassCent 100000 [(.lebzeitig false, 5000), (.lebzeitig true, 1000)] = none ∧
+    pflichtteilCent Quote.viertel 100000 [(.kosten true false true, 5000)] = none := by
   decide +kernel
 
 /-! ## § 786: Auskunftsanspruch -/

@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 816 (23 Treffer, die ersten zehn gelesen, 13 nicht abgefragt), § 817 (6 Treffer, alle gelesen), § 819 (33 Treffer, die ersten zehn gelesen, 23 nicht abgefragt). Nicht abgefragt: VwGH und VfGH.
+Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 816 (23 Treffer, die ersten zehn gelesen, 13 nicht abgefragt), § 817 (6 Treffer, alle gelesen), § 819 (33 Treffer, die ersten zehn gelesen, 23 nicht abgefragt). Nicht abgefragt: VwGH und VfGH. **Übertragung alter Rechtssätze:** RS0013001 (1987) und RS0011263 (1951) sind vor dem ErbRÄG 2015 ergangen; der Wortlaut des damaligen § 819 wurde nicht mit dem heutigen verglichen. Die Lesart `Lesart.rechtsprechung` zur Rechtskraft ist daher eine Übertragung, die das RIS selbst durch die Zuordnung des Rechtssatzes zu § 819 stützt, nicht eine belegte Entscheidung zum heutigen Wortlaut.
 * **§ 819, OGH RS0013001** (`ECLI:AT:OGH0002:1987:RS0013001`, 5Ob65/87): »Universalsukzession tritt erst mit (formeller) Rechtskraft der Einantwortungsurkunde ein.« Das Modell führt es (`Lesart.rechtsprechung`, `eigentumErworben819`), siehe Spannungen.
 * **§ 819, OGH RS0011263** (`ECLI:AT:OGH0002:1951:RS0011263`, 3Ob210/51): »Der Erbe erwirbt das Eigentum an den Nachlassgrundstücken schon durch die Einantwortung (früher ggt erst durch Verbücherung 1 Ob 174/30 SZ 12/75).« Das Modell führt es: Das Eigentum an unbeweglichen Sachen hängt nicht von der Eintragung ab (`eintragungspflicht819_gdw`).
 * **§ 819, OGH RS0008365** (`ECLI:AT:OGH0002:1970:RS0008365`, 5Ob216/69): »Durch die rechtswirksame Einantwortung eines Nachlasses wird das Abhandlungsverfahren beendet.« **RS0013117** (`ECLI:AT:OGH0002:1975:RS0013117`, 6Ob161/75): »Erst mit der Einantwortung hört der ruhende Nachlass auf.« Nicht modelliert (Beendigung des Verfahrens und des ruhenden Nachlasses).
@@ -38,14 +38,14 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 816 Satz 2 sagt „entweder … oder“; ob beide Wege nebeneinander gewählt werden dürfen, sagt er nicht. Das Modell verlangt mindestens einen der beiden.
 * § 816 sagt „Übernimmt der Testamentsvollstrecker diese Aufgabe“; die Annahme der Ernennung ist Eingabe. Ohne Annahme sagt § 816 Satz 2 nichts.
-* § 817 sagt „möglichst erfüllt“; ob der Erbe den Willen „möglichst“ erfüllt hat, ist eine Wertung und Eingabe. Fehlt der Nachweis, sagt § 817 nicht, welche Folge das hat; das Modell gibt `offen`, nicht `nein`.
+* § 817 sagt „möglichst erfüllt“; ob der Erbe den Willen „möglichst“ erfüllt hat, ist eine Wertung und Eingabe. Welche Folge ein fehlender Nachweis hat, sagt § 817 nicht; das Modell sagt nur, ob der Inhalt gegeben ist.
 * § 819 Satz 1 sagt „sobald … und die übrigen Voraussetzungen erfüllt sind“; die übrigen Voraussetzungen nennt er nicht (RS0130873, RS0008237). Das Modell nimmt sie als Wertung und Eingabe; fehlt eine Voraussetzung, sagt der Satz nichts (`offen`).
 * § 819 Satz 2 sagt „unbeweglichen Sachen“; für bewegliche Sachen und für Rechte sagt der Satz nichts (RS0013002). Das Modell gibt dort keine Aussage.
 
 ## Befunde
 
 * **§ 816: Die Ernennung ist letztwillig möglich; der übernehmende Vollstrecker muss entweder selbst vollziehen oder überwachen und den säumigen Erben veranlassen (`aufgabeErfuellt816_tabelle`).**
-* **§ 817: Ist kein Vollstrecker ernannt oder nimmt er nicht an, hat der Erbe nachzuweisen (`nachweispflicht817_tabelle`); der Nachweis gelingt durch möglichst vollständige Erfüllung oder Sicherheit (`nachweis817_tabelle`).**
+* **§ 817: Ist kein Vollstrecker ernannt oder nimmt er nicht an, hat der Erbe nachzuweisen (`nachweispflicht817_tabelle`); der Nachweis gelingt durch möglichst vollständige Erfüllung oder Sicherheit (`nachweisInhalt817_tabelle`).**
 * **§ 819: Die Einantwortung erfolgt, sobald Erklärungen, Erben, Quoten und übrige Voraussetzungen feststehen (`einantwortung819_tabelle`); die Erben haben ihr Eigentum an unbeweglichen Sachen eintragen zu lassen, unabhängig vom Eintragungsstand ist das Eigentum erworben (`eintragungspflicht819_gdw`); nach der Rechtsprechung erst ab Rechtskraft (`lesarten_weichen_ab`).**
 * **Nicht-Leerheit:** `beispiele_816`, `beispiele_817`, `beispiele_819` erreichen jeden Ausgang.
 
@@ -53,6 +53,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 ## Nicht modelliert
 
+* § 816 Satz 2: `ueberwachtUndVeranlasst` fasst „überwachen“ und „den säumigen Erben zur Vollziehung derselben zu veranlassen“ zusammen; beide Handlungen einzeln werden nicht unterschieden.
 * § 816: die Rechte und Pflichten des Testamentsvollstreckers im Einzelnen (Entgelt, Abberufung, Verwaltungsbefugnisse), die Wirksamkeit der Ernennung, die Rechtsstellung als Machthaber.
 * § 817: das Verfahren des Nachweises (Testamentserfüllungsausweis), die Art der Sicherheit, die Folgen eines fehlenden Nachweises.
 * § 819 Satz 1: die Beendigung des Abhandlungsverfahrens und die Wirkung auf den ruhenden Nachlass (RS0008365, RS0013117); Satz 2: die Verweisung auf § 436, die Form der Eintragung, der Eigentumserwerb an anderen Gegenständen.
@@ -106,9 +107,9 @@ def nachweispflicht817 : Vollstrecker → Option Bool
   | .ernanntNimmtNichtAn => some true
   | .nimmtAn => none
 
-/-- § 817: Ist der Nachweis erbracht? Ja, wenn der Erbe den Willen des Verstorbenen möglichst erfüllt hat (Wertung) oder Sicherheit geleistet hat; sonst sagt § 817 nichts: offen. -/
-def nachweis817 (willeMoeglichstErfuellt : Wertung) (sicherheitGeleistet : Bool) : Wertung :=
-  oder willeMoeglichstErfuellt (if sicherheitGeleistet then ja else offen)
+/-- § 817: Ist der Inhalt dessen gegeben, was der Erbe dem Gericht nachzuweisen hat? Er hat den Willen des Verstorbenen möglichst erfüllt (Wertung) oder Sicherheit geleistet: ist eines von beiden gegeben, ja; steht fest, dass weder das eine noch das andere gegeben ist, nein; sonst offen. Der Nachweis selbst gegenüber dem Gericht (Form, Verfahren) ist nicht modelliert. -/
+def nachweisInhalt817 (willeMoeglichstErfuellt : Wertung) (sicherheitGeleistet : Bool) : Wertung :=
+  oder willeMoeglichstErfuellt (if sicherheitGeleistet then ja else nein)
 
 /-- **Befund (§ 817):** Ohne Vollstrecker oder bei Nichtannahme besteht die Nachweispflicht des Erben; sonst keine Aussage. -/
 theorem nachweispflicht817_tabelle :
@@ -116,16 +117,16 @@ theorem nachweispflicht817_tabelle :
     nachweispflicht817 .nimmtAn = none := by
   decide
 
-/-- **Befund (§ 817):** Erfüllung oder Sicherheit genügt je für sich; fehlen beide, offen (nicht nein). -/
-theorem nachweis817_tabelle :
-    nachweis817 ja false = ja ∧ nachweis817 offen true = ja ∧ nachweis817 nein true = ja ∧ nachweis817 ja true = ja ∧
-    nachweis817 offen false = offen ∧ nachweis817 nein false = offen := by
+/-- **Befund (§ 817):** Erfüllung oder Sicherheit genügt je für sich; fehlen beide feststehend, nein; ist die Erfüllung offen und fehlt die Sicherheit, offen. -/
+theorem nachweisInhalt817_tabelle :
+    nachweisInhalt817 ja false = ja ∧ nachweisInhalt817 offen true = ja ∧ nachweisInhalt817 nein true = ja ∧ nachweisInhalt817 ja true = ja ∧
+    nachweisInhalt817 offen false = offen ∧ nachweisInhalt817 nein false = nein := by
   decide
 
-/-- **Beispiele (§ 817, jeder Ausgang):** Pflicht, keine Aussage, Nachweis geführt und offen. -/
+/-- **Beispiele (§ 817, jeder Ausgang):** Pflicht, keine Aussage, Inhalt gegeben, nicht gegeben und offen. -/
 theorem beispiele_817 :
     nachweispflicht817 .keiner = some true ∧ nachweispflicht817 .nimmtAn = none ∧
-    nachweis817 ja false = ja ∧ nachweis817 nein false = offen := by
+    nachweisInhalt817 ja false = ja ∧ nachweisInhalt817 nein false = nein ∧ nachweisInhalt817 offen false = offen := by
   decide
 
 /-! ## § 819: Einantwortung -/

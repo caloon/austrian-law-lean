@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.ErbfolgeVerwandtschaftVermaechtnis
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Leistung und Deckung des Pflichtteils, Bedingungen und Belastungen, Geldpflichtteil, Pflichtteilsschuldner, Anrechnung von Zuwendungen auf den Todesfall (§§ 761 bis 764, 780 ABGB)
@@ -17,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 761 (27 Treffer), § 762 (22 Treffer), § 763 (10 Treffer), § 764 (10 Treffer), § 780 (4 Treffer); gelesen sind jeweils die ersten zehn (bei § 780 alle), die übrigen 17 (§ 761) und 12 (§ 762) nicht abgefragt. Nicht abgefragt: VwGH und VfGH. Viele Rechtssätze unter diesen Nummern sind vor dem ErbRÄG 2015 ergangen und betreffen die damaligen Paragraphen gleicher Nummer (Pflichtteilsrecht, Aufgriffsrecht, Noterbenrecht); sie sind hier nicht auf den heutigen Wortlaut übertragen.
-* **§§ 761 Abs 2, 764 Abs 2, OGH RS0133677** (`ECLI:AT:OGH0002:2021:RS0133677`, 2Ob13/21g, 26. 5. 2021): »Der Gesetzgeber hat mit § 761 Abs 2 ABGB eine Zweifelsregel geschaffen, die bei einer Setzung auf den Pflichtteil gegen die Annahme eines Vermächtnisses spricht. […] Daraus folgt, dass das ‚Setzen auf den Pflichtteil‘ nun anders als nach altem Recht im Zweifel zu einer Beitragspflicht der Vermächtnisnehmer zur Erfüllung der vom Erblasser durch seine Verfügungen nicht (voll) gedeckten Pflichtteilsansprüche führt […]. Eine diese Vermutung widerlegende Auslegung des letzten Willens muss der sich darauf berufende Vermächtnisnehmer behaupten und beweisen.« Das Modell führt die Vermutung (`vermuteteArt761`) und die Beitragspflicht der übrigen Vermächtnisnehmer (`beitraege`).
+* **§§ 761 Abs 2, 764 Abs 2, OGH RS0133677** (`ECLI:AT:OGH0002:2021:RS0133677`, 2Ob13/21g, 26. 5. 2021): »Der Gesetzgeber hat mit § 761 Abs 2 ABGB eine Zweifelsregel geschaffen, die bei einer Setzung auf den Pflichtteil gegen die Annahme eines Vermächtnisses spricht. […] Daraus folgt, dass das ‚Setzen auf den Pflichtteil‘ nun anders als nach altem Recht im Zweifel zu einer Beitragspflicht der Vermächtnisnehmer zur Erfüllung der vom Erblasser durch seine Verfügungen nicht (voll) gedeckten Pflichtteilsansprüche führt […]. Eine diese Vermutung widerlegende Auslegung des letzten Willens muss der sich darauf berufende Vermächtnisnehmer behaupten und beweisen.« Das Modell führt die Vermutung (`vermuteteArt761`); die daraus folgende Beitragspflicht der Vermächtnisnehmer ist nicht verknüpft: `beitraege` nimmt die Beteiligten und ihre Gewichte als Eingabe.
 * **§ 764, OGH RS0012848** (`ECLI:AT:OGH0002:1975:RS0012848`, zuletzt 2Ob25/26d, 28. 4. 2026, Normen: `ABGB §762; ABGB §764`): »Der Anspruch auf Zahlung des Pflichtteils ist bis zur Einantwortung gegen den Nachlaß geltend zu machen und aus diesem zu berichtigen. Der Noterbe braucht nicht zu warten, bis der Nachlaß eingeantwortet oder auch nur eine Erbserklärung abgegeben ist.« Das Modell führt es (`schuldner764`). **RS0143770** (`ECLI:AT:OGH0002:2026:RS0143770`, 2Ob25/26d, 28. 4. 2026): Bei internationaler Zuständigkeit österreichischer Gerichte führe der Übergang von Teilen des Nachlasses nach dem Recht eines Drittstaats nicht dazu, dass sich der Pflichtteilsanspruch vor der Einantwortung gegen den Erben statt gegen die Verlassenschaft richte. Das Modell führt die Phase nur nach der Einantwortung.
 * **§ 764, OGH RS0012855** (`ECLI:AT:OGH0002:1976:RS0012855`, zuletzt 2Ob135/23a, 25. 7. 2023): Unter den pflichtteilsberechtigten Personen seien »nur zu verstehen, die im konkreten Fall tatsächlich pflichtteilsberechtigt (Noterben) sind«. Nicht modelliert (Kreis der Berechtigten, siehe `ABGB.Erbrecht`).
 * **§§ 762, 764, OGH RS0017959** (`ECLI:AT:OGH0002:1994:RS0017959`, 3Ob209/14b, 21. 1. 2015): »Auch der Pflichtteilsanspruch ist ein Geldanspruch.« Das Modell führt ihn als Geldforderung (`geldpflichtteil763`). Weitere gelesene Rechtssätze zu §§ 762 bis 764 (RS0012843, RS0114530, RS0005823, RS0120694, RS0012852, RS0003854, RS0017958, RS0012851, RS0131708, RS0131707, RS0012821, RS0012846, RS0012649, RS0012205, RS0012845) betreffen Entstehung, Verjährung, Übergang, Fälligkeit, Streitwert und Schenkungspflichtteil; nicht modelliert.
@@ -39,7 +40,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 762: Bedingungen und Belastungen schließen die Eignung zur Deckung nicht aus, mindern aber den bewerteten Wert; eine nutzlose Zuwendung ist geeignet und deckt nichts (`eignung762_gdw`, `belastung_mindert`, `nutzlose_zuwendung`).**
 * **§ 764 Abs 2: Den ungedeckten Teil tragen Erben und Vermächtnisnehmer verhältnismäßig, höchstens bis zum Wert der Verlassenschaft; die drei ausgenommenen Gruppen tragen nichts bei (`beitraege_summe_hoechstens`, `ausgenommene_tragen_nichts`).**
 * **§ 764 Abs 1: Vor der Einantwortung schuldet die Verlassenschaft, danach die Erben (`schuldner764_phasen`).**
-* **§ 780 Abs 2: Zuwendungen auf den Todesfall werden auf den Todeszeitpunkt bewertet, Schenkungen auf den Zeitpunkt der Schenkung (`bewertungszeitpunkt_todesfall`).**
+* **§ 780 Abs 2: Zuwendungen auf den Todesfall werden auf den Todeszeitpunkt bewertet (`bewertetAufTod780_tabelle`); die Bewertung der Schenkung (§ 788) ist nicht Teil von § 780 und nicht modelliert; der Wert ist jeweils Eingabe.**
 * **Nicht-Leerheit:** `beispiele_761_763`, `beispiele_762`, `beispiele_764`, `beispiele_780` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Beträge sind ganze Cent, Anteile werden abgerundet. (2) Der Pflichtteil, der Wert der Zuwendungen zum maßgeblichen Zeitpunkt, die Minderung des Nutzens durch Bedingungen und Belastungen und der Wert der Verlassenschaft sind Eingaben. (3) Die Summe der Beiträge der Beitragspflichtigen ist durch den Wert der Verlassenschaft begrenzt (siehe Wortlautfragen).
@@ -50,6 +51,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 762: die Bemessung des geminderten Nutzens (Wert einer Belastung, etwa einer Nacherbschaft); das Modell nimmt ihn als Eingabe.
 * § 763: Verzinsung und Fälligkeit (siehe `ABGB.PflichtteilFaelligkeitStundung`, `ABGB.PflichtteilBerechnungAuskunft`).
 * § 764: Rückgriffsansprüche der Erben gegen die Vermächtnisnehmer, die Beitragsbemessung im Einzelnen, die Haftung der Geschenknehmer (siehe `ABGB.Schenkungsanrechnung`, § 789).
+* § 764 Abs 2 mit § 761 Abs 2: die Verknüpfung der Setzung auf den Pflichtteil mit der Beitragspflicht (der Aufrufer bestimmt, wer als Vermächtnisnehmer beiträgt); sind alle Gewichte null, sind alle Beiträge null und der Fehlbetrag bleibt ungedeckt.
+* § 780 Abs 2: die Bewertung von Schenkungen (§ 788, Anpassung nach dem Verbraucherpreisindex).
 * § 780: die Bestimmung des Werts im Einzelnen (Bewertungsmethoden), vergleichbare Vermögensmassen im Ausland.
 
 Keine Rechtsauskunft. Siehe README.
@@ -74,18 +77,10 @@ inductive Deckungsart where
   | schenkung
   deriving DecidableEq, Repr
 
-/-- Zeitpunkt, auf den bewertet wird. -/
-inductive Zeitpunkt where
-  /-- Zeitpunkt des Todes des Verstorbenen (§ 780 Abs 2). -/
-  | tod
-  /-- Zeitpunkt, in dem die Schenkung wirklich gemacht wurde (§ 788, siehe `ABGB.Schenkungsanrechnung`). -/
-  | schenkung
-  deriving DecidableEq, Repr
-
-/-- § 780 Abs 2: Zuwendungen auf den Todesfall sind auf den Zeitpunkt des Todes zu bewerten; Schenkungen nach § 788 auf den Zeitpunkt der Schenkung. -/
-def bewertungszeitpunkt : Deckungsart → Zeitpunkt
-  | .schenkung => .schenkung
-  | _ => .tod
+/-- § 780 Abs 2: Zuwendungen auf den Todesfall (Erbteil, Vermächtnis, Stiftungsbegünstigung) sind auf den Zeitpunkt des Todes des Verstorbenen zu bewerten (`some true`). Für Schenkungen gilt nicht § 780 Abs 2, sondern § 788 (Wert zur Zeit der Schenkung, angepasst nach dem Verbraucherpreisindex, siehe `ABGB.Schenkungsanrechnung`): keine Aussage (`none`). -/
+def bewertetAufTod780 : Deckungsart → Option Bool
+  | .schenkung => none
+  | _ => some true
 
 /-- Eine Zuwendung zur Pflichtteilsdeckung. -/
 structure Zuwendung where
@@ -181,10 +176,10 @@ theorem forderungsart763_tabelle :
     forderungsart763 0 [⟨.erbteil, 5, 0⟩] = .keine := by
   decide
 
-/-- **Befund (§ 780 Abs 2):** Zuwendungen auf den Todesfall werden auf den Todeszeitpunkt bewertet, Schenkungen auf den Zeitpunkt der Schenkung. -/
-theorem bewertungszeitpunkt_todesfall :
-    bewertungszeitpunkt .erbteil = .tod ∧ bewertungszeitpunkt .vermaechtnis = .tod ∧
-    bewertungszeitpunkt .stiftungsbeguenstigung = .tod ∧ bewertungszeitpunkt .schenkung = .schenkung := by
+/-- **Befund (§ 780 Abs 2):** Zuwendungen auf den Todesfall werden auf den Todeszeitpunkt bewertet; für Schenkungen sagt § 780 Abs 2 nichts (§ 788). -/
+theorem bewertetAufTod780_tabelle :
+    bewertetAufTod780 .erbteil = some true ∧ bewertetAufTod780 .vermaechtnis = some true ∧
+    bewertetAufTod780 .stiftungsbeguenstigung = some true ∧ bewertetAufTod780 .schenkung = none := by
   decide
 
 /-- **Befund (§ 761 Abs 2):** Bei Setzung auf den Pflichtteil wird ein Geldanspruch vermutet, nie ein Vermächtnis; sonst keine Aussage. -/
@@ -205,10 +200,10 @@ theorem beispiele_762 :
     Zuwendung.bewertet ⟨.erbteil, 800, 0⟩ = 800 := by
   decide
 
-/-- **Beispiele (§ 780, jeder Ausgang):** Alle vier Arten decken; die Bewertungszeitpunkte unterscheiden sich nach Art. -/
+/-- **Beispiele (§ 780, jeder Ausgang):** Alle vier Arten decken; die Bewertung auf den Todestag gilt für die Zuwendungen auf den Todesfall, nicht für die Schenkung. -/
 theorem beispiele_780 :
     gedeckt [⟨.erbteil, 10, 0⟩, ⟨.vermaechtnis, 20, 0⟩, ⟨.stiftungsbeguenstigung, 30, 0⟩, ⟨.schenkung, 40, 0⟩] = 100 ∧
-    bewertungszeitpunkt .vermaechtnis = .tod ∧ bewertungszeitpunkt .schenkung = .schenkung := by
+    bewertetAufTod780 .vermaechtnis = some true ∧ bewertetAufTod780 .schenkung = none := by
   decide
 
 /-! ## § 764: Pflichtteilsschuldner -/

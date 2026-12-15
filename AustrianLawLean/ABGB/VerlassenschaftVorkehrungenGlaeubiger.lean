@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 810 (102 Treffer, die ersten zehn gelesen, 92 nicht abgefragt), § 811 (42 Treffer, die ersten zehn gelesen, 32 nicht abgefragt), § 812 (176 Treffer, die ersten zehn gelesen, 166 nicht abgefragt), § 813 (5 Treffer, alle gelesen), § 814 (5 Treffer, alle gelesen), § 815 (6 Treffer, alle gelesen). Nicht abgefragt: VwGH und VfGH. Die Rechtssätze zu §§ 811 bis 815 sprechen vielfach von „Erbserklärung“ (Recht vor dem ErbRÄG 2015) und werden nur dort übertragen, wo ausdrücklich angemerkt.
+Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 810 (102 Treffer, die ersten zehn gelesen, 92 nicht abgefragt), § 811 (42 Treffer, die ersten zehn gelesen, 32 nicht abgefragt), § 812 (176 Treffer, die ersten zehn gelesen, 166 nicht abgefragt), § 813 (5 Treffer, alle gelesen), § 814 (5 Treffer, alle gelesen), § 815 (6 Treffer, alle gelesen). Nicht abgefragt: VwGH und VfGH. Die Rechtssätze zu §§ 811 bis 815 sprechen vielfach von „Erbserklärung“ (Recht vor dem ErbRÄG 2015) und werden nur dort übertragen, wo ausdrücklich angemerkt. **Übertragung alter Rechtssätze:** RS0013049 (1983), RS0013076 (1955), RS0013073 (1976), RS0105648 (1996) zu § 812 und RS0122155 (2007, zuletzt 2025 bestätigt) zu § 810 sind ganz oder teilweise vor dem ErbRÄG 2015 ergangen; der Wortlaut des damaligen Paragraphen wurde nicht mit dem heutigen verglichen. Die jeweilige `Lesart.rechtsprechung` ist daher eine Übertragung, die das RIS durch die Zuordnung zu § 810 beziehungsweise § 812 stützt; RS0133697 (2021) zu § 811 ist zum heutigen Wortlaut ergangen.
 * **§ 810, OGH RS0122155** (`ECLI:AT:OGH0002:2007:RS0122155`, 6Ob87/07y, zuletzt 2Ob203/24b): »Nach Vorliegen von Erbantrittserklärungen zum gesamten Nachlass bedürfen auch Maßnahmen der außerordentlichen Verwaltung keiner Genehmigung mehr. Anderes gilt lediglich für Veräußerungen von Gegenständen aus dem Verlassenschaftsvermögen.« Das Modell führt es (`Lesart.rechtsprechung`, `genehmigungNoetig810`), siehe Spannungen.
 * **§ 810, OGH RS0135383** (`ECLI:AT:OGH0002:2025:RS0135383`, 2Ob203/24b): »Die Umschichtung von Buchgeld des Erblassers auf ein Anderkonto des Gerichtskommissärs durch nach § 810 ABGB verwaltende Erben bedarf keiner gerichtlichen Genehmigung. Hingegen bedarf die Veräußerung von Wertpapieren einer Genehmigung, wenn darin eine Maßnahme des außerordentlichen Wirtschaftsbetriebs liegt.« Das Modell nimmt die Zuordnung zum ordentlichen Wirtschaftsbetrieb als Eingabe. **RS0008167** (je zuletzt 2Ob203/24b): »Nach herrschender Ansicht hat der Erbe, der sein Erbrecht hinreichend ausgewiesen hat, ein subjektives Recht auf Einräumung der Verwaltung des Nachlasses.« Das Modell führt es (`recht810`).
 * **§ 810, übrige gelesene Rechtssätze:** RS0129074 (Vertretung durch den Kurator richtet sich nach § 167 Abs 3, nicht nach § 810 Abs 2), RS0117034 (Amt des Verlassenschaftskurators), RS0115929 (Verlassenschaftsabhandlung bei bescheinigtem Anspruch), RS0007872 (Übernahmsvertrag), RS0022006 (Prüfung der Genehmigung einer Klage), RS0123138 (Uneinigkeit der gemeinsam Berechtigten, das Gericht regelt Benützung und Verwaltung neu), RS0134264 (Genehmigung durch das Pflegschaftsgericht bei minderjährigen Erben). Nicht modelliert.
@@ -64,7 +64,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 810 Abs 3 sagt „erst veräußert werden, nachdem“; ob nach der Aufnahme in das Inventar die Veräußerung frei ist, sagt er nicht (die Genehmigung nach Abs 2 bleibt unberührt). Das Modell gibt dann keine Aussage.
 * § 812 Abs 3 sagt „angemessene Sicherheitsleistung“; die Angemessenheit ist Wertung und Eingabe. Auch ohne angemessene Sicherheit sagt der Satz nichts.
 * § 814 Satz 1 sagt „bewirkt“; ob auch nach der Erschöpfung mit angemeldeten Forderungen gegen den Erben persönlich gehaftet wird, regelt § 815. Das Modell sagt nur, dass gegen die Verlassenschaft kein weiterer Anspruch zusteht.
-* § 815 sagt „einige Gläubiger“ und „Überschuldung der Verlassenschaft“; ob die Ursächlichkeit der Unterlassung für den Ausfall eines Gläubigers feststeht, ist Eingabe (`verursacht`).
+* § 815 sagt „einige Gläubiger“ und „Überschuldung der Verlassenschaft“; ob die Unterlassung für den Ausfall eines Gläubigers ursächlich war („deshalb“), ist eine Wertung und Eingabe (`ursaechlich`). Dass § 815 den Betrag nach Abzug des tatsächlich Erhaltenen berechnet, ist eine Auslegung des Modells (`ausfall815Cent`), kein Wortlaut.
 
 ## Befunde
 
@@ -72,7 +72,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 810 Abs 1 und 3: Das Recht zu benützen, verwalten und vertreten hat der Erbe, der sein Erbrecht hinreichend ausweist, solange das Gericht nichts anderes anordnet; mehrere üben es gemeinsam aus, soweit sie nichts anderes vereinbaren; ein außerordentlicher Gegenstand darf bei zu erwartendem Inventar erst nach der Aufnahme veräußert werden (`recht810_tabelle`, `gemeinsam810_tabelle`, `inventarVeraeusserung810`).**
 * **§ 811: Die Gläubigerstellung hängt nach dem Wortlaut vom Bestehen, nach der Rechtsprechung von der Behauptung der Forderung ab; nach der Erbantrittserklärung sagt § 811 nichts (`lesarten_weichen_ab_811`).**
 * **§ 812: Absonderung nur vor der Einantwortung; nach der Rechtsprechung bei jeder Gefährdung (`lesarten_weichen_ab_812`); Haftung der Separationsgläubiger nur mit der abgesonderten Verlassenschaft, übrige wie bedingt (`haftung812_tabelle`); Aufhebungsgründe (`aufhebung812_tabelle`); Abwendung durch angemessene Sicherheit (`abwendung812`).**
-* **§ 813: Antrag durch Erbe oder Kurator; das Edikt muss den Hinweis auf das Innehalten enthalten (`antrag813_tabelle`).**
+* **§ 813: Antrag durch Erbe oder Kurator; über andere Personen keine Aussage (`antrag813_tabelle`).**
 * **§ 814: Ist die Verlassenschaft durch die angemeldeten Forderungen erschöpft, steht den nicht fristgerecht anmeldenden Gläubigern kein weiterer Anspruch zu, außer bei pfandrechtlicher Sicherung (`anspruch814_tabelle`).**
 * **§ 815: Der Erbe haftet für den Ausfall mit seinem ganzen Vermögen, höchstens in Höhe dessen, was bei gehöriger Aufforderung oder Befriedigung zu erhalten gewesen wäre (`ausfall815_grenze`, `ausfall815_hoechstens`).**
 * **Nicht-Leerheit:** `beispiele_810`, `beispiele_811`, `beispiele_812`, `beispiele_813`, `beispiele_814`, `beispiele_815` erreichen jeden Ausgang.
@@ -84,6 +84,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 810: Gerichtsverfahren der Genehmigung (Pflegschaftsgericht bei Minderjährigen, RS0134264), Kurator (RS0129074), Anordnungen des Gerichts im Einzelnen, Folgen eigenmächtiger Handlungen.
 * § 811: Inhalt der Befriedigung oder Sicherstellung, Bestellung und Aufgaben des Kurators, die Parteistellung des Gläubigers (RS0006604, RS0006611).
 * § 812 Abs 1 und 3: Art der Absonderung (Verwahrung durch das Gericht oder Verwaltung durch einen Kurator), Höhe des abgesonderten Teils („seiner Forderung entsprechend“), der Kreis der berechtigten Gläubiger (RS0013052), Verfahren, Sicherheit im Einzelnen; Abs 2: die Haftung nach den Arten der Erbantrittserklärung im Einzelnen (siehe `ABGB.Erbantritt`).
+* § 813 Satz 2: der Pflichtinhalt des Edikts (Hinweis, dass bis zum Fristablauf mit der Befriedigung innegehalten werden kann); er ist keine Rechenregel und nicht modelliert.
 * § 813: die Länge der „angemessenen Frist“, das Edikt im Einzelnen, die Wirkung der Aufforderung auf den Bestand der Forderungen (RS0013113).
 * § 814: Verhältnis zur quotenweisen Befriedigung, Pfandrechte im Einzelnen (RS0013008), Rechtsstellung nach Erschöpfung.
 * § 815: Berechnung des fiktiven Betrags im Einzelnen, quotenweise Befriedigung (RS0013015, RS0013019).
@@ -300,26 +301,25 @@ theorem beispiele_812 :
 def antrag813 (erbe kurator : Bool) : Option Bool :=
   if erbe || kurator then some true else none
 
-/-- § 813 Satz 2: Entspricht das Edikt dem Gesetz? Es hat den Hinweis zu enthalten, dass bis zum Ablauf der Frist mit der Befriedigung der Gläubiger innegehalten werden kann: enthält es ihn, entspricht es (`some true`) in diesem Punkt; fehlt er, nicht (`some false`). -/
-def ediktEntspricht813 (hinweisInnehalten : Bool) : Option Bool :=
-  some hinweisInnehalten
-
 /-- § 814: Steht den Gläubigern, die ihre Forderung nicht fristgerecht angemeldet haben, gegen die Verlassenschaft ein weiterer Anspruch zu? Kein weiterer Anspruch (`some false`) bei gerichtlicher Aufforderung, nicht fristgerechter Anmeldung und Erschöpfung der Verlassenschaft durch Befriedigung der angemeldeten Forderungen, nicht aber soweit die Forderung pfandrechtlich gesichert ist; sonst sagt § 814 nichts (`none`). -/
 def anspruch814 (gerichtlicheAufforderung nichtFristgerechtAngemeldet erschoepft pfandrechtlichGesichert : Bool) : Option Bool :=
   if gerichtlicheAufforderung && nichtFristgerechtAngemeldet && erschoepft && !pfandrechtlichGesichert then some false else none
 
-/-- § 815: Haftet der Erbe mit seinem ganzen Vermögen? Ja (`some true`), wenn er die Aufforderung unterlässt oder nur einige Gläubiger befriedigt, ohne auf die Rechte der anderen Rücksicht zu nehmen, und deshalb Gläubiger wegen Überschuldung der Verlassenschaft unbefriedigt bleiben (`verursacht`), ungeachtet einer bedingten Erbantrittserklärung; sonst sagt § 815 nichts (`none`). -/
-def haftet815 (aufforderungUnterlassen einigeOhneRuecksicht verursacht : Bool) : Option Bool :=
-  if (aufforderungUnterlassen || einigeOhneRuecksicht) && verursacht then some true else none
+/-- § 815: Haftet der Erbe mit seinem ganzen Vermögen? Ja, wenn er die Aufforderung unterlässt oder nur einige Gläubiger befriedigt, ohne auf die Rechte der anderen Rücksicht zu nehmen, Gläubiger wegen Überschuldung der Verlassenschaft unbefriedigt bleiben und das „deshalb“ so ist (`ursaechlich`, Wertung), ungeachtet einer bedingten Erbantrittserklärung. Fehlt eine der Tatsachen, sagt § 815 nichts: offen. -/
+def haftet815 (aufforderungUnterlassen einigeOhneRuecksicht ueberschuldet glaeubigerUnbefriedigt : Bool) (ursaechlich : Wertung) : Wertung :=
+  if (aufforderungUnterlassen || einigeOhneRuecksicht) && ueberschuldet && glaeubigerUnbefriedigt then
+    (match ursaechlich with
+     | ja => ja
+     | _ => offen)
+  else offen
 
-/-- § 815: Betrag in Cent, für den der Erbe haftet: der Betrag, den der Gläubiger bei gehöriger Aufforderung oder Befriedigung erhalten hätte, abzüglich des tatsächlich Erhaltenen, nie unter null. -/
+/-- § 815: Betrag in Cent, für den der Erbe haftet: der Betrag, den der Gläubiger bei gehöriger Aufforderung oder Befriedigung erhalten hätte, abzüglich des tatsächlich Erhaltenen, nie unter null. Der Abzug ist eine Auslegung: der Wortlaut nennt „denjenigen Betrag, den sie bei gehöriger Aufforderung oder Befriedigung erhalten hätten“ und sagt nichts zu bereits Erhaltenem. -/
 def ausfall815Cent (haetteErhaltenCent tatsaechlichErhaltenCent : Nat) : Nat :=
   haetteErhaltenCent - min haetteErhaltenCent tatsaechlichErhaltenCent
 
-/-- **Befund (§ 813):** Erbe oder Kurator; Edikt mit dem Hinweis entspricht, ohne ihn nicht. -/
+/-- **Befund (§ 813 Satz 1):** Erbe oder Kurator können den Antrag stellen; sonst keine Aussage. -/
 theorem antrag813_tabelle :
-    antrag813 true false = some true ∧ antrag813 false true = some true ∧ antrag813 false false = none ∧
-    ediktEntspricht813 true = some true ∧ ediktEntspricht813 false = some false := by
+    antrag813 true false = some true ∧ antrag813 false true = some true ∧ antrag813 false false = none := by
   decide
 
 /-- **Befund (§ 814):** Nur wenn alle Voraussetzungen vorliegen und die Forderung nicht pfandrechtlich gesichert ist, steht kein weiterer Anspruch zu; fehlt eine, keine Aussage. -/
@@ -331,8 +331,10 @@ theorem anspruch814_tabelle :
 
 /-- **Befund (§ 815):** Unterlassen oder einseitige Befriedigung mit Ausfall begründet die Haftung; ohne Ausfall oder ohne Unterlassen keine Aussage. -/
 theorem haftet815_tabelle :
-    haftet815 true false true = some true ∧ haftet815 false true true = some true ∧
-    haftet815 false false true = none ∧ haftet815 true true false = none := by
+    haftet815 true false true true ja = ja ∧ haftet815 false true true true ja = ja ∧
+    haftet815 false false true true ja = offen ∧ haftet815 true true false true ja = offen ∧
+    haftet815 true true true false ja = offen ∧ haftet815 true false true true nein = offen ∧
+    haftet815 true false true true offen = offen := by
   decide
 
 /-- **Befund (§ 815, Grenze beidseitig):** Der Ausfall ist der fehlende Betrag: Einen Cent weniger erhalten als hätte: ein Cent; genau gleich: null; mehr erhalten: null. -/
@@ -347,8 +349,7 @@ theorem ausfall815_hoechstens (h t : Nat) : ausfall815Cent h t ≤ h := by
 
 /-- **Beispiele (§§ 813 bis 815, jeder Ausgang):** Antrag, Edikt, Wirkung der Aufforderung, Haftung und Ausfall. -/
 theorem beispiele_813 :
-    antrag813 true false = some true ∧ antrag813 false false = none ∧
-    ediktEntspricht813 true = some true ∧ ediktEntspricht813 false = some false := by
+    antrag813 true false = some true ∧ antrag813 false false = none := by
   decide
 
 /-- **Beispiele (§ 814, jeder Ausgang):** Kein weiterer Anspruch und keine Aussage. -/
@@ -358,7 +359,7 @@ theorem beispiele_814 :
 
 /-- **Beispiele (§ 815, jeder Ausgang):** Haftung und Ausfall. -/
 theorem beispiele_815 :
-    haftet815 true false true = some true ∧ haftet815 true false false = none ∧ ausfall815Cent 5000 2000 = 3000 := by
+    haftet815 true false true true ja = ja ∧ haftet815 true false true true offen = offen ∧ ausfall815Cent 5000 2000 = 3000 := by
   decide
 
 end AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger

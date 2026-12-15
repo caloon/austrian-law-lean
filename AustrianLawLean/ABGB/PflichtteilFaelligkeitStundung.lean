@@ -47,7 +47,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 765 Abs 2: Vor dem ersten Jahrestag des Todes hindert die Frist das Zahlungsverlangen, am Jahrestag bleibt es offen, danach hindert sie nicht (`hindertFrist765_grenze`); die Verjährung beginnt frühestens am Jahrestag (`fruehesterVerjaehrungsbeginn_grenze`).**
 * **§ 766 Abs 1 und § 767 Abs 2: Eine Anordnung oder Bewilligung ist nur zulässig, wenn alle Zahlungstermine höchstens fünf Jahre nach dem Tod liegen, einen Tag später nicht (`innerhalbFuenfJahren_grenze`); die Verlängerung auf zehn Jahre ebenso (`verlaengerung_grenze`).**
 * **§ 766 Abs 2: Vor Ende des Stundungszeitraums hindert die Anordnung die Forderung, es sei denn, die Härte ist gegeben; die Härte beseitigt das Hindernis (`hindertStundung766_haerte`).**
-* **§ 767 Abs 1: Die gerichtliche Stundung setzt das Verlangen voraus; ohne Verlangen keine Aussage; Satz 3 gilt nur für den Geldpflichtteil (`stundung767_tabelle`).**
+* **§ 767 Abs 1: Die gerichtliche Stundung setzt das Verlangen voraus; ohne Verlangen keine Aussage; Satz 3 gilt nur für den Geldpflichtteil; fehlen beide Voraussetzungen feststehend, besteht der Anspruch nicht (`stundung767_tabelle`).**
 * **§ 768: Sicherstellung und Änderung nur auf Antrag, ohne Antrag keine Aussage (`sicherstellung768_antrag`, `aenderung768_antrag`).**
 * **Nicht-Leerheit:** `beispiele_765`, `beispiele_766`, `beispiele_767`, `beispiele_768` erreichen jeden Ausgang.
 
@@ -59,6 +59,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 765 Abs 2: Wirkung auf Zinsen und Verjährung im Einzelnen; die Verjährungsfrist selbst (§ 1487a) steht nicht in diesem Modul.
 * § 766 Abs 1 Satz 2: Erstreckung der Deckung durch eine Zuwendung; die zeitliche Grenze ist dieselbe wie bei der Stundung (`innerhalbFuenfJahren`), die Bewertung der gestreckten Deckung nicht.
 * § 766 Abs 2 Satz 2 und § 767 Abs 1 Satz 4: die angemessene Berücksichtigung der Interessen und der Vermögenslage des Schuldners beziehungsweise des Berechtigten; sie fließt in die Wertungen „unbillig hart“ und Ermessen ein.
+* § 766 Abs 1: ob eine Anordnung über fünf Jahre bis zur Fünfjahresgrenze wirksam bleibt (Teilwirksamkeit); das Modell sagt nur, dass sie als Ganzes nach Abs 1 nicht zulässig ist.
 * § 767 Abs 1: der Umfang „soweit“ (teilweise Stundung), die Regelbeispiele Satz 2 im Einzelnen, die Verfahrensart.
 * § 768 Satz 1: die Voraussetzungen der Sicherstellung (der Wortlaut nennt keine) und Art und Höhe der Sicherheit; Satz 2: die Informationspflicht (Inhalt, „unverzüglich“, Folgen der Verletzung).
 
@@ -195,22 +196,20 @@ theorem hindertStundung766_grenze :
     hindertStundung766 ⟨2030, 3, 15⟩ ⟨2030, 3, 16⟩ nein = nein := by
   decide +kernel
 
-/-- § 767 Abs 1: Hat der Pflichtteilsschuldner auf gerichtliche Stundung des Pflichtteilsanspruchs Anspruch? Nur auf Verlangen; Satz 1: soweit die Erfüllung unbillig hart träfe (`unbilligHart`); Satz 3: der Geldpflichtteilsanspruch, wenn die sofortige Entrichtung den Fortbestand eines Unternehmens erheblich gefährdet (`unternehmenGefaehrdet`). Ergibt eine der beiden Voraussetzungen ja, ist zu stunden; sonst keine Aussage. -/
+/-- § 767 Abs 1: Hat der Pflichtteilsschuldner auf gerichtliche Stundung des Pflichtteilsanspruchs Anspruch? Nur auf Verlangen; Satz 1: soweit die Erfüllung unbillig hart träfe (`unbilligHart`); Satz 3: der Geldpflichtteilsanspruch, wenn die sofortige Entrichtung den Fortbestand eines Unternehmens erheblich gefährdet (`unternehmenGefaehrdet`). Ergibt eine der beiden Voraussetzungen ja, ist zu stunden; stehen beide fest nicht (`nein`), besteht der Anspruch nach § 767 nicht („soweit“, „wenn“); Satz 3 gilt nur beim Geldpflichtteil. Ohne Verlangen sagt die Norm nichts (`offen`). -/
 def stundung767 (verlangt istGeldpflichtteil : Bool) (unbilligHart unternehmenGefaehrdet : Wertung) : Wertung :=
   if verlangt then
-    (match oder unbilligHart (if istGeldpflichtteil then unternehmenGefaehrdet else offen) with
-     | ja => ja
-     | _ => offen)
+    oder unbilligHart (if istGeldpflichtteil then unternehmenGefaehrdet else nein)
   else offen
 
-/-- **Befund (§ 767 Abs 1):** Ohne Verlangen keine Aussage; Satz 1 und Satz 3 begründen je für sich den Anspruch; Satz 3 nur beim Geldpflichtteil; fehlen beide Voraussetzungen, keine Aussage. -/
+/-- **Befund (§ 767 Abs 1):** Ohne Verlangen keine Aussage; Satz 1 und Satz 3 begründen je für sich den Anspruch; Satz 3 nur beim Geldpflichtteil; fehlen beide Voraussetzungen feststehend, nein. -/
 theorem stundung767_tabelle :
     stundung767 false true ja ja = offen ∧
     stundung767 true true ja nein = ja ∧
     stundung767 true true nein ja = ja ∧
-    stundung767 true false nein ja = offen ∧
+    stundung767 true false nein ja = nein ∧
     stundung767 true false ja nein = ja ∧
-    stundung767 true true nein nein = offen ∧
+    stundung767 true true nein nein = nein ∧
     stundung767 true true offen offen = offen := by
   decide
 
@@ -226,7 +225,7 @@ theorem beispiele_766 :
 /-- **Beispiele (§ 767, jeder Ausgang):** Verlangen mit Härte: Anspruch; ohne Verlangen: keine Aussage; Unternehmensgefährdung beim Geldpflichtteil: Anspruch; Verlängerung am Zehnjahresende. -/
 theorem beispiele_767 :
     stundung767 true true ja nein = ja ∧ stundung767 false true ja ja = offen ∧
-    stundung767 true true nein ja = ja ∧ stundung767 true false nein nein = offen ∧
+    stundung767 true true nein ja = ja ∧ stundung767 true false nein nein = nein ∧
     innerhalbFuenfJahren ⟨2025, 3, 15⟩ [⟨2028, 3, 15⟩, ⟨2030, 3, 15⟩] = some true ∧
     verlaengerung ⟨2025, 3, 15⟩ [⟨2035, 3, 15⟩] ja = ja := by
   decide +kernel

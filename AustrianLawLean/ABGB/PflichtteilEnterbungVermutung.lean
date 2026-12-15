@@ -52,7 +52,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * **§ 729 Abs 3: Bei gesetzlicher Erbfolge erben die Nachkommen des Enterbten an seiner Stelle (`abs3_nachkommen`).**
 * **§ 774: Steht der Enterbungsgrund nach dem Beweis des Pflichtteilsschuldners fest, wird seine Ursächlichkeit vermutet; ohne den Beweis ist die Frage offen (`beweis774`, `ursaechlichkeit_nur_bei_beweis`).**
 * **§ 775 Abs 1: Wer wegen eines Verhaltens enterbt wurde, das keinen Enterbungsgrund darstellt, wird im Zweifel auf den Pflichtteil gesetzt (`abs1_775_tabelle`).**
-* **§ 775 Abs 2: Das unbekannte Kind wird bedacht, mindestens wie das am mindesten bedachte Kind; war es das einzige, gilt die Verfügung als widerrufen, außer er hätte sie auch in Kenntnis errichtet (`satz2_kleinste`, `satz2_hoechstens_jedes`, `satz3_tabelle`, `satz1_lesarten_weichen_ab`).**
+* **§ 775 Abs 2: Das unbekannte Kind wird bedacht, mindestens wie das am mindesten bedachte Kind; war es das einzige, gilt die Verfügung als widerrufen, außer er hätte sie auch in Kenntnis errichtet (`satz2_kleinste`, `satz2_kleinste_le_jede`, `satz3_tabelle`, `satz1_lesarten_weichen_ab`).**
 * **Nicht-Leerheit:** `beispiele_729`, `beispiele_774`, `beispiele_775` erreichen jeden Ausgang.
 
 **Annahmen:** (1) Beträge sind ganze Cent. (2) Ob ein Verhalten einen Enterbungsgrund darstellt (`verhaltenIstGrund`) und ob der Verstorbene die Verfügung auch in Kenntnis errichtet hätte (`auchInKenntnis`), sind Wertungen als Eingaben. (3) Ein nach der Errichtung geborenes Kind gilt als unbekanntes Kind (RS0133177). (4) `ja` heißt bei den Vermutungen: Die Vermutung gilt; `offen`: keine Aussage; `nein`: Die Voraussetzung der Vermutung fehlt nach der Lesart.
@@ -62,6 +62,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 729 Abs 1: die Höhe des gebührenden Pflichtteils (siehe `ABGB.Erbrecht`), die Berechnung der Verkürzung im Einzelnen, die Frage, auf wen sich die Berufung auf das Gesetz richtet. § 729 Abs 3: die Verteilung unter mehreren Nachkommen (siehe `ABGB.Erbrecht`, §§ 733, 734).
 * § 769: die Gründe der Enterbung (§ 770, siehe `ABGB.Erbunwuerdigkeit`), die Form der letztwilligen Verfügung (siehe `ABGB.TestamentForm`).
 * § 774: die Widerlegung der Vermutung, die Beweiswürdigung, die Bestimmung des Pflichtteilsschuldners (siehe `ABGB.PflichtteilErfuellungDeckung`).
+* § 729 Abs 1: die Voraussetzung, dass die Person pflichtteilsberechtigt ist (§ 757), prüft `kannPflichtteilFordern` nicht; sie ist Aufrufersache. § 729 Abs 3: „auch wenn diese den Verstorbenen überlebt hat“ ist im Code nicht eigens belegt; die Funktion ändert ihr Ergebnis nicht danach, ob die enterbte Person überlebt hat.
 * § 775: der Wert der Zuwendungen im Einzelnen, die Wirkung eines teilweisen Widerrufs, die Rechtsfolgen der Setzung auf den Pflichtteil im Einzelnen (siehe `ABGB.PflichtteilErfuellungDeckung`, § 761 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
@@ -237,8 +238,8 @@ theorem kleinste_le (xs : List Nat) (x : Nat) (h : x ∈ xs) : ∃ m, kleinste x
       rw [hm1]
       exact ⟨min y m, rfl, Nat.le_trans (Nat.min_le_right _ _) hm2⟩
 
-/-- **Befund (§ 775 Abs 2 Satz 2):** Das unbekannte Kind erhält nach der Vermutung höchstens so viel wie jedes der anderen Kinder, mindestens aber so viel wie das am mindesten bedachte. -/
-theorem satz2_hoechstens_jedes (l : LageAbs2) (m : Nat) (h : satz2 .wortlaut l = some m) (x : Nat)
+/-- **Befund (§ 775 Abs 2 Satz 2):** Der Mindestbetrag, den das unbekannte Kind nach Satz 2 zumindest erhält (so viel wie das am mindesten bedachte Kind), ist höchstens so groß wie jeder der Beträge der anderen Kinder. Satz 2 setzt nur diese Untergrenze, keine Obergrenze. -/
+theorem satz2_kleinste_le_jede (l : LageAbs2) (m : Nat) (h : satz2 .wortlaut l = some m) (x : Nat)
     (hx : x ∈ l.zuwendungenAndere) (hu : l.unbekannt = true) : m ≤ x := by
   unfold satz2 at h
   have h1 : satz1 .wortlaut l = ja := by
