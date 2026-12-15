@@ -160,9 +160,12 @@ mit `Abs1 Z6`.
   Nachteils für sich selbst handeln kann und ob eine Person entscheidungsfähig ist (§ 24 Abs 2): Parameter.
   Auch Eignung und Zustimmung bei der Bestellung (§ 274), die Auswahl nach den Wünschen der Person
   (§ 273) und die Notarpflichten nach § 275.
-* Die Erwachsenenvertreter-Verfügung (§ 244), die Wirkung des Widerspruchs im Einzelnen, Vertretung vor
-  Gericht bei gewählter Vertretung (§ 265 Abs 4), das Gerichtsverfahren (AußStrG), Berichts- und
-  Rechnungslegungspflichten (§ 259), die Entschädigung (§ 276), Kuratel (§§ 277 ff).
+* Die Wirkung des Widerspruchs im Einzelnen und das Gerichtsverfahren (AußStrG). Die Erwachsenenvertreter-
+  Verfügung (§ 244) steht in `ABGB.ErwachsenenvertretungGrundsaetze`, die Vertretung vor Gericht bei
+  gewählter Vertretung (§ 265 Abs 4), die Auswahl (§ 273) und die Ablehnung durch Notare (§ 275) in
+  `ABGB.ErwachsenenvertretungBestellung`, Berichts- und Rechnungslegungspflichten (§ 259) in
+  `ABGB.ErwachsenenvertreterPflichten`, die Entschädigung (§ 276) in `ABGB.ErwachsenenvertreterEntschaedigung`,
+  die Kuratel (§§ 277 ff) in `ABGB.Kuratel`.
 * § 258 Abs 5: Für Vorsorgebevollmächtigte gilt die Gerichtsgenehmigung nur, wenn die Vollmacht das
   verfügt; das Modell gibt dafür `none` (kennt die Vollmacht nicht).
 * Der Vorsorgefall beim Wegfall der Entscheidungsfähigkeit im Einzelnen (ärztliches Zeugnis, § 140h NO).

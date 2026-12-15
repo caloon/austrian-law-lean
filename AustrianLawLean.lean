@@ -1819,3 +1819,14 @@ import AustrianLawLean.ABGB.EhegattenMitwirkung
 import AustrianLawLean.ABGB.AbstammungAllgemein
 import AustrianLawLean.ABGB.VaterschaftAnerkenntnis
 import AustrianLawLean.ABGB.VaterschaftFeststellung
+import AustrianLawLean.ABGB.ObsorgeAndere
+import AustrianLawLean.ABGB.ObsorgeHaftung
+import AustrianLawLean.ABGB.ObsorgeEntschaedigung
+import AustrianLawLean.ABGB.KindesvermoegenAufsicht
+import AustrianLawLean.ABGB.MuendelgeldAnlage
+import AustrianLawLean.ABGB.UnterhaltVerwandte
+import AustrianLawLean.ABGB.ErwachsenenvertretungGrundsaetze
+import AustrianLawLean.ABGB.ErwachsenenvertreterPflichten
+import AustrianLawLean.ABGB.ErwachsenenvertretungBestellung
+import AustrianLawLean.ABGB.ErwachsenenvertreterEntschaedigung
+import AustrianLawLean.ABGB.Kuratel
