@@ -91164,6 +91164,20 @@
       ]
     },
     {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11002554",
+      "hash": "sha256:3c8f0ebb870f9b09a7b73aafba112e56c00f0d111fc264446085af6baa03fec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11002554 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
       "kurz": "KSchG",
       "gesetzesnummer": "10002462",
       "art": "§",
