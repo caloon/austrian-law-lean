@@ -6833,6 +6833,9 @@
       "art": "§",
       "nummer": "41",
       "dokumentnummer": "NOR40274881",
+      "hash": "sha256:7b8dc6f87ae713bda2b0e8c97d76c8541600b6189480e8a53ce87a58810011e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/EStG/Veranlagung.lean",
@@ -31661,6 +31664,9 @@
       "art": "§",
       "nummer": "102",
       "dokumentnummer": "NOR40274903",
+      "hash": "sha256:0913bd9d6cf8e2a76499c253dbb353a4d758ad45156c90dde092347b1858c956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/EStG/VeranlagungBeschraenkt.lean"
@@ -94526,6 +94532,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "NOR40279887",
+      "hash": "sha256:f7b1203b1d8a6f8404c8e0e7e600957703571a6416e8f2b5acbd2cdc2d72c61b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/EStG/Gewinnfreibetrag.lean",
@@ -94543,6 +94552,9 @@
       "art": "§",
       "nummer": "16",
       "dokumentnummer": "NOR40274823",
+      "hash": "sha256:58ecdab79a4797d3c2e0ee2df2c79c705002e4f69559f33f77a99a84429ecb91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
@@ -94562,6 +94574,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40246516",
+      "hash": "sha256:ba4be1720e68002b4af666f0ad2eb812edb0d3f1328a24b802395e9d09e1885b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/BezugeG/Fortzahlung.lean",
         "AustrianLawLean/EStG/Einkunftsarten.lean",
@@ -94790,6 +94805,9 @@
       "art": "§",
       "nummer": "33",
       "dokumentnummer": "NOR40279893",
+      "hash": "sha256:d505d842097425c700c34d5e72c2ec2987654341938ed9ade51a040bcd39a28a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "bekannt": [
         "NOR40279911"
       ],
@@ -95044,6 +95062,9 @@
       "art": "§",
       "nummer": "67",
       "dokumentnummer": "NOR40280879",
+      "hash": "sha256:291b2df2493e90944eb8d020c11604d3fa993e7a3f4791788f94f42abc9815f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
         "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean",
