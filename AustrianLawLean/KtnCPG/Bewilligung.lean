@@ -20,7 +20,7 @@ Abgefragt am 14. Dezember 2026 im RIS (VwGH und Landesverwaltungsgerichte, Suchw
 
 * **Die Grenze liegt bei elf Gästen (`bewilligung_grenze`):** Zehn Campinggäste brauchen keine Bewilligung nach § 1 Abs 1, elf schon. Mehr Gäste verlangen nie weniger (`bewilligung_monoton`).
 * **Die Gültigkeit ist nach oben begrenzt (`dauer_grenzen`, `dauer_hoechstens_sechs`):** Ohne Verlängerung zwei Jahre, nach der ersten Verlängerung vier, nach der zweiten sechs; eine dritte gibt es nicht. Die Gültigkeitsdauer ist also nie länger als sechs Jahre.
-* **Das Modell verlangt ein Ergebnis, wo das Gesetz eines verlangt (`dauer_none_ab_drei`):** Nach drei Verlängerungen sagt das Modell „keine Dauer“ (`none`), nicht „unbegrenzt“.
+* **Eine dritte Verlängerung gibt es nicht (`dauer_none_ab_drei`):** Ab drei Verlängerungen liefert das Modell keine Dauer (`none`), nicht „unbegrenzt“; der Satz folgt aus der Definition (ausgewiesen).
 
 **Annahmen (Lesarten):** (1) „binnen zwei Jahren nach ihrer Rechtskraft“ wird als Frist in ganzen Jahren gelesen; die Zeitberechnung nach dem ABGB ist nicht modelliert. (2) „Mehr als zehn Campinggäste“ heißt: die Zahl der Gäste, für die der Platz bestimmt ist (Bestimmung, nicht die tatsächliche Belegung). (3) Das Modell kennt die Verlängerung nur als Zahl, nicht den Versagungsgrund.
 

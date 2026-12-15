@@ -38,8 +38,8 @@ theorem frage_kaernten_zehn :
   decide
 
 open KtnCPG.Bewilligung in
-/-- **Frage:** Unsere Errichtungsbewilligung ist rechtskräftig, und die Behörde hat beide möglichen Verlängerungen bewilligt. Gilt sie danach noch?
-    **Antwort:** Ja, sie gilt höchstens sechs Jahre ab Rechtskraft: zwei Jahre ohne Verlängerung, dazu zweimal zwei Jahre (§ 10 Abs 1 und 2 K-CPG). Eine dritte Verlängerung sieht das Gesetz nicht vor. **Annahme:** Die Jahre sind ganze Jahre (Lesart), und es ist kein Versagungsgrund eingetreten (§ 10 Abs 2), was das Modell als Tatsache annimmt. -/
+/-- **Frage:** Unsere Errichtungsbewilligung ist rechtskräftig, und die Behörde hat beide möglichen Verlängerungen bewilligt. Wie lange gilt sie höchstens?
+    **Antwort:** Sie gilt höchstens sechs Jahre ab Rechtskraft: zwei Jahre ohne Verlängerung, dazu zweimal zwei Jahre (§ 10 Abs 1 und 2 K-CPG). Eine dritte Verlängerung sieht das Gesetz nicht vor. Die Bewilligung wird außerdem unwirksam, wenn die Fertigstellung nicht fristgerecht angezeigt wird (§ 10 Abs 1). **Annahme:** Die Jahre sind ganze Jahre (Lesart), und es ist kein Versagungsgrund eingetreten (§ 10 Abs 2), was das Modell als Tatsache annimmt. -/
 theorem frage_kaernten_dauer :
     wirksamkeitsdauerJahre 2 = some 6 ∧ wirksamkeitsdauerJahre 3 = none := by
   decide
@@ -47,10 +47,10 @@ theorem frage_kaernten_dauer :
 /-! ## Salzburg -/
 
 open SbgCampG.Begriff in
-/-- **Frage:** Ein Bauer in Salzburg stellt neun Mobilheime auf einer Wiese auf, die für neun Gäste ausgerichtet ist und die er an 14 Tagen im Kalenderjahr vermietet. Ist das ein Campingplatz im Sinne des Gesetzes?
-    **Antwort:** Nein, neun Gäste sind zu wenig, denn die Bereitstellung muss auf mindestens zehn Gäste ausgerichtet sein (§ 2 Z 2 S.CampG). Die Mobilheime erleichtern nur die Stellplatz-Zahl. **Annahme:** Die Gästezahl ist die, auf die der Platz ausgerichtet ist (Lesart). -/
+/-- **Frage:** Ein Bauer in Salzburg stellt fünf Mobilheime auf einer Wiese auf, die für zwölf Gäste ausgerichtet ist und die er an 14 Tagen im Kalenderjahr vermietet. Ist das ein Campingplatz im Sinne des Gesetzes?
+    **Antwort:** Ja, die Bereitstellung dauert länger als eine Woche und ist auf mindestens zehn Gäste ausgerichtet; die sechs Stellplätze sind bei Mobilheimen schon ab dem ersten Stellplatz mit Mobilheim erfüllt (§ 2 Z 2 S.CampG). **Annahme:** Die Gästezahl ist die, auf die der Platz ausgerichtet ist. Ob die Mobilheim-Erleichterung auch die Gästezahl erfasst, ist eine Lesart, die diese Frage nicht berührt (siehe `SbgCampG.Begriff`). -/
 theorem frage_salzburg_begriff :
-    istCampingplatz ⟨14, 9, 0, 9⟩ = false := by
+    istCampingplatz ⟨14, 12, 0, 5⟩ = true := by
   decide
 
 open SbgCampG.Stellplatz in
