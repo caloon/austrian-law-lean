@@ -2193,3 +2193,14 @@ import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+import AustrianLawLean.EStG.NovellenAnwendung
+import AustrianLawLean.EStG.Uebergang1989
+import AustrianLawLean.EStG.Uebergang1990
+import AustrianLawLean.EStG.Uebergang1991
+import AustrianLawLean.EStG.Uebergang1992
+import AustrianLawLean.EStG.Uebergang1993
+import AustrianLawLean.EStG.Uebergang1993Steuerreform
+import AustrianLawLean.EStG.Uebergang1994
+import AustrianLawLean.EStG.Uebergang2000
+import AustrianLawLean.EStG.Uebergang2009
+import AustrianLawLean.EStG.UmsetzungshinweiseEU
