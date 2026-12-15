@@ -42,7 +42,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 ## Befunde
 
 * **Besitz nach Eintragung (`eintragung_gibt_besitz`, `ohne_eintragung_keine_aussage`):** Mit der Eintragung der Urkunde über das Eigentumsrecht tritt der neue Eigentümer in den rechtmäßigen Besitz; vorher sagt § 441 nichts.
-* **Lasten (`angemerkte_last_geht_ueber`, `nicht_angemerkte_last_geht_nicht_ueber`, `kenntnis_ohne_einfluss`, `persoenlicher_anspruch_geht_nie_ueber`):** Im Buch angemerkte Lasten gehen mit dem Eigentum über, unabhängig davon, ob der Erwerber das Buch eingesehen hat; persönliche Ansprüche gegen den Veräußerer gehen nie über.
+* **Lasten (`angemerkte_last_geht_ueber`, `nicht_angemerkte_last_keine_aussage`, `kenntnis_ohne_einfluss`, `persoenlicher_anspruch_geht_nie_ueber`):** Im Buch angemerkte Lasten gehen mit dem Eigentum über, unabhängig davon, ob der Erwerber das Buch eingesehen hat; persönliche Ansprüche gegen den Veräußerer gehen nie über.
 * **Verlust (`bewegliche_verlust_ohne_loeschung`, `buch_braucht_eintragung`, `ohne_grund_kein_verlust`, `lesarten_444_weichen_ab_gdw`, `beispiel_preisgabe`):** Bei Liegenschaften im Grundbuch hebt nur die Eintragung das Eigentum auf; welche Eintragung, hängt bei Preisgabe von der Lesart ab.
 
 **Annahmen:** Tatsachen (Eintragung, Grund des Verlusts, Anmerkung der Last, Kenntnis) sind Pflichtfelder ohne Voreinstellung. Ob der Gegenstand eine unbewegliche Sache im Grundbuch ist, ist eine Tatsache der Eingabe.
@@ -88,30 +88,31 @@ inductive Anspruch where
   | persoenlichGegenVorigen
   deriving DecidableEq, Repr
 
-/-- § 443: Geht der Anspruch auf den Erwerber über? Angemerkte Lasten werden übernommen, andere Forderungen und Ansprüche an den vorigen Eigentümer gehen nicht über. `erwerberHatBuchEingesehen`: ohne Einfluss (Satz 2, RS0011273). -/
-def gehtAufErwerberUeber (a : Anspruch) (erwerberHatBuchEingesehen : Bool) : Bool :=
+/-- § 443: Geht der Anspruch auf den Erwerber über? Angemerkte Lasten werden übernommen, andere Forderungen und Ansprüche an den vorigen Eigentümer gehen nicht über. `none`: Über eine nicht angemerkte Last sagt der Text nichts (kein Umkehrschluss; vgl. RS0011269 zu offenkundigen Dienstbarkeiten). `erwerberHatBuchEingesehen`: ohne Einfluss (Satz 2, RS0011273). -/
+def gehtAufErwerberUeber (a : Anspruch) (erwerberHatBuchEingesehen : Bool) : Option Bool :=
   let _ := erwerberHatBuchEingesehen
   match a with
-  | .last angemerkt => angemerkt
-  | .persoenlichGegenVorigen => false
+  | .last true => some true
+  | .last false => none
+  | .persoenlichGegenVorigen => some false
 
 /-- **Befund (§ 443 Satz 1):** Eine im Buch angemerkte Last geht mit dem Eigentum über. -/
-theorem angemerkte_last_geht_ueber (k : Bool) : gehtAufErwerberUeber (.last true) k = true := rfl
+theorem angemerkte_last_geht_ueber (k : Bool) : gehtAufErwerberUeber (.last true) k = some true := rfl
 
-/-- **Befund (§ 443 Satz 1, Annahme):** Eine nicht angemerkte Last geht nach dem Wortlaut nicht über. -/
-theorem nicht_angemerkte_last_geht_nicht_ueber (k : Bool) : gehtAufErwerberUeber (.last false) k = false := rfl
+/-- **Befund (§ 443 Satz 1, Annahme):** Über eine nicht angemerkte Last trifft der Wortlaut keine Aussage. -/
+theorem nicht_angemerkte_last_keine_aussage (k : Bool) : gehtAufErwerberUeber (.last false) k = none := rfl
 
 /-- **Befund (§ 443 Satz 2, RS0011273):** Ob der Erwerber das Buch eingesehen hat, ändert nichts. -/
 theorem kenntnis_ohne_einfluss (a : Anspruch) : gehtAufErwerberUeber a true = gehtAufErwerberUeber a false := by
   cases a <;> rfl
 
 /-- **Befund (§ 443 Satz 3):** Persönliche Ansprüche gegen den vorigen Eigentümer gehen nie über. -/
-theorem persoenlicher_anspruch_geht_nie_ueber (k : Bool) : gehtAufErwerberUeber .persoenlichGegenVorigen k = false := rfl
+theorem persoenlicher_anspruch_geht_nie_ueber (k : Bool) : gehtAufErwerberUeber .persoenlichGegenVorigen k = some false := rfl
 
-/-- Nicht-Leerheit: Die angemerkte Hypothek geht über, die nicht angemerkte nicht, die Forderung gegen den Veräußerer nicht. -/
+/-- Nicht-Leerheit: Die angemerkte Hypothek geht über, über die nicht angemerkte gibt es keine Aussage, die Forderung gegen den Veräußerer geht nicht über. -/
 theorem beispiel_lasten :
-    gehtAufErwerberUeber (.last true) false = true ∧ gehtAufErwerberUeber (.last false) true = false ∧
-    gehtAufErwerberUeber .persoenlichGegenVorigen true = false := ⟨rfl, rfl, rfl⟩
+    gehtAufErwerberUeber (.last true) false = some true ∧ gehtAufErwerberUeber (.last false) true = none ∧
+    gehtAufErwerberUeber .persoenlichGegenVorigen true = some false := ⟨rfl, rfl, rfl⟩
 
 /-! ## § 444: Verlust des Eigentums -/
 
