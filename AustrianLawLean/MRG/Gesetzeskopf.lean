@@ -9,7 +9,7 @@ Gesetzesnummer `10002531`): § 0 (`NOR11002554`, Kopfdokument des Gesetzes, mit 
 Zitate:
 * **§ 0 MRG (Kopfdokument), Titel:** „Bundesgesetz vom 12. November 1981 über das Mietrecht (Mietrechtsgesetz – MRG)“.
 * **§ 0 MRG, Stammfassung:** „StF: BGBl. Nr. 520/1981“.
-* **§ 0 MRG, jüngste genannte Novelle:** „5. Mietrechtliches Inflationslinderungsgesetz – 5. MILG (BGBl. I Nr. 114/2025)“.
+* **§ 0 MRG, jüngste genannte Novelle:** „BGBl. I Nr. 114/2025“ (das 5. Mietrechtliche Inflationslinderungsgesetz, 5. MILG).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -53,7 +53,7 @@ def beschluss : Datum := ⟨1981, 11, 12⟩
 /-- Inkrafttreten laut Kopfdokument („01.01.1982“). -/
 def inkrafttreten : Datum := ⟨1982, 1, 1⟩
 
-/-- Jüngste im Kopf genannte Novelle („5. MILG (BGBl. I Nr. 114/2025)“): Nummer 114 des Jahres 2025. -/
+/-- Jüngste im Kopf genannte Novelle („BGBl. I Nr. 114/2025“, 5. MILG): Nummer 114 des Jahres 2025. -/
 def juengsteNovelleBgbl : Nat × Nat := (114, 2025)
 
 /-- Befund (§ 0): Das Inkrafttreten liegt nach dem Tag des Beschlusses. -/

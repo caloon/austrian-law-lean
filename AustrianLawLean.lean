@@ -36,6 +36,11 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.EuWO.Mandatsverteilung
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.EuWO.Wahlvorschlag
+import AustrianLawLean.Faelle.Waehlerevidenz
+import AustrianLawLean.Fragen.Waehlerevidenz
+import AustrianLawLean.WEviG.Berichtigung
+import AustrianLawLean.WEviG.Eintragung
+import AustrianLawLean.WEviG.Kosten
 import AustrianLawLean.Faelle.Europawahl
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.OoeJSchG.Querschnitt
@@ -1907,6 +1912,7 @@ import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.BSchEG.Hoehe
 import AustrianLawLean.Faelle.Schlechtwetter
+import AustrianLawLean.Faelle.Dienstleistungsscheck
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.Campingplatz
 import AustrianLawLean.KtnCPG.Bewilligung
@@ -1931,6 +1937,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.Dienstleistungsscheck
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2074,6 +2081,9 @@ import AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
 import AustrianLawLean.ABGB.ErbantrittBindungInventar
 import AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
 import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
+import AustrianLawLean.DLSG.Geltungsbereich
+import AustrianLawLean.DLSG.Pflichten
+import AustrianLawLean.DLSG.Scheck
 import AustrianLawLean.ABGB.Uebergang1983
 import AustrianLawLean.ABGB.UebergangAbstammung2005
 import AustrianLawLean.ABGB.UebergangAnknuepfung
