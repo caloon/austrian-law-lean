@@ -1978,3 +1978,9 @@ Kosteninformation (§ 4 Abs 1 Z 9). Eine Verkürzung auf 1 Jahr bei Gebrauchtwar
 ausgehandelten Einzelvertrag.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
+| [`EStG/LohnsteuerkarteGemeinde.lean`](AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean) | §§ 49 bis 56, 60, 61 EStG 1988 (Lohnsteuerkarte, nur Bezugszeitraum bis 1993) | `berichtigung_monoton`, `selbstvornahme_monoton` |
+| [`EStG/LohnsteuerkarteAbsetzbetraege.lean`](AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean) | §§ 57 bis 59 EStG 1988 (Absetzbeträge auf der Lohnsteuerkarte, bis 1993) | `ausgleich_gleicht_aus`, `partnerschaft_beispiele` |
+| [`EStG/Freibetragsbescheid.lean`](AustrianLawLean/EStG/Freibetragsbescheid.lean) | §§ 63 bis 65 EStG 1988 (Freibetragsbescheid und Mitteilung) | `bescheid_monoton`, `abs3_monoton`, `keine_betraege_unter_90` |
+| [`EStG/LohnsteuerAbzugsposten.lean`](AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean) | §§ 62, 62a EStG 1988 (Abzugsposten, Nettolohnvereinbarung) | `nettolohn_monoton`, `nettolohn_ausnahme_schlaegt_offen` |
+| [`EStG/Lohnsteuertarif.lean`](AustrianLawLean/EStG/Lohnsteuertarif.lean) | § 66 EStG 1988 (Lohnsteuertarif) | `lohnsteuer_monoton`, `jahreseinkommen_monoton`, `lohnsteuer_ohne_absetzbetrag_nicht_negativ` |
+| [`EStG/SonstigeBezuegeSteuersaetze.lean`](AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean) | § 67 Abs 1 Satz 4, Abs 2 bis 6, 8 bis 11 EStG 1988; OGH RS0057947, RS0057948, RS0057960 | `fuenftel_beispiele`, `abs3_grundlagen`, `buag_beispiele`, `fester_steuersatz_nach_satz3` |

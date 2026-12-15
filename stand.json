@@ -14688,6 +14688,7 @@
       "dokumentnummer": "NOR40280879",
       "dateien": [
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
+        "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ],
       "bekannt": [
@@ -92351,6 +92352,257 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/MRG/AbgabenrechtlicheVorschriften.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12051431",
+      "hash": "sha256:d14c7a232269e4c670f2283bd9e6fe0f571192c9878a25e19fdb055dfab76d37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12051432",
+      "hash": "sha256:8fc8fb765b2dba1f9ef44c42dfb3557ecfe3e404888ef1867aa52888fc01fb28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12049943",
+      "hash": "sha256:e2cb76863c2a5f32fc2bf9806e38d544f533615e8b98fd4fec23217b97a6e218",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR12049945",
+      "hash": "sha256:f6eadf26971e5bc4a1bce30c460fedb72cf9db9b3084f3533c9e99d0a3115fe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12051433",
+      "hash": "sha256:012c4e050d3396cfd41bb40847d6ac977f19b6c58799cf1400fb96228e5fecf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12049949",
+      "hash": "sha256:062008267ce1a4f640c595f5e6bb2e113888e76816bec9f31de72f4045be4ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12049951",
+      "hash": "sha256:8946fc7f7b44b1eb55e26d3e8ef0319e57332510818902cacfe0b8c683f4ae0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12049953",
+      "hash": "sha256:6cf58c9e4920f834dc6f4085e09af26f5fbd65d824d6004e61a96f329a6a695c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12049960",
+      "hash": "sha256:54cc3b44f7a6d072b09e9b4548a5897f466c1bb54b3635317d57ab69818f672a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12049961",
+      "hash": "sha256:adee8cf526d2977cca587b7965ee8253149f52e85c6dcd803eba93a6dfe0f945",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteGemeinde.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12056912",
+      "hash": "sha256:473d127d88ff72ea539b3d0d812dc0f1152d5f208dc941a24d1328205cba5982",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12051435",
+      "hash": "sha256:931432bd229e65510bcda8d54f429fc95aac0e3a6a17f456a710663bd9bc9f43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12051436",
+      "hash": "sha256:3f4d2a349613dd9602928ec3698ee10a4605c507fcd75fb8b9ad796c602c9cc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerkarteAbsetzbetraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40274894",
+      "hash": "sha256:e9171b9c148daa1612a4afe7a7787e1fc7a4e299592d434c4b9df7871ca7747f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Freibetragsbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12052813",
+      "hash": "sha256:6f8b6843f60f81e28216380e846e950b0699868364670916dbeb18576f3d7721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Freibetragsbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12049967",
+      "hash": "sha256:ffb103d75bc2ee042d1af4d03376f1c2fa47681fc26a0e68230f86529ea33362",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Freibetragsbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40274893",
+      "hash": "sha256:8a3c9909a8156d0fa3390288d1230e59526257203b54e3ae6c50e11fcd26ea6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean"
+      ],
+      "bekannt": [
+        "NOR40280836"
+      ],
+      "notiz": "NOR40280836 (ab 2027-01-01): § 62 erhält Z 12 (Aktivitätsfreibetrag nach § 105a); Z 12 nicht modelliert, im Modul als Fassung ab 2027 genannt, übriger Wortlaut gleich."
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "62a",
+      "dokumentnummer": "NOR40190138",
+      "hash": "sha256:b6d7a7e195b9ff85eafe3c54e739897324a54ca566d2d513b7ad4bd95a49d815",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/LohnsteuerAbzugsposten.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40263369",
+      "hash": "sha256:0cae4b5fffa6cba4e0b82d16b13f2aff1c29f3a9859cb1bc324e18a0c7fd0a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Lohnsteuertarif.lean"
       ]
     }
   ],

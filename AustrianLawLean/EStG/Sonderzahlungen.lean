@@ -3,7 +3,7 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Sonderzahlungen, Jahressechstel und Abfertigungen (§ 67 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 67 (`NOR40280879`); für 2027
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40280879`); für 2027
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`). Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
 lit e erfasst dann auch „Zahlungen für Pensionsabfindungen aus Pensionskassen auf Grundlage von § 7 Abs. 2a
 Pensionskassenvorsorgegesetz“ (Hälfte des Steuersatzes); Abs 8 ist nicht modelliert, der übrige Wortlaut ist gleich.
@@ -82,12 +82,11 @@ des Abs 6 Z 2 liest das Modell »bei einer Dienstzeit von X Jahren« als »ab X 
 
 ## Nicht modelliert
 
-* Die Umrechnung der laufenden Bezüge auf das Jahr, steuerfreie Bezüge im Jahressechstel, die
-  Besonderheiten des § 77 Abs 4a (nicht mehr als ein Sechstel).
-* Abs 3 genauer (Abfertigungen von Gebietskörperschaften, Rentenübertragung), Abs 4 und 5 (Witwenpension,
-  BUAG), Abs 6 Z 4 bis 6, Abs 7 und 8 (Vergleichssummen, Nachzahlungen, Aktien), Abs 9 und 11.
-* Die Steuer „wie ein laufender Bezug“ nach Abs 10: Das Modell weist nur die Bemessungsgrundlage aus
-  (`tarifBasis`), nicht die Lohnsteuer des Kalendermonats.
+* @nicht-modelliert 20013291/p3/t1/satz1: Betragstabelle der Verordnung für viele Vorschriften (§ 1 Abs 4, § 33 und andere); in diesem Modul gelten nur die Werte für § 67 und § 41 Abs 4 (Satz 2), die übrigen Zeilen gehören zu anderen Paketen.
+* Die Umrechnung der laufenden Bezüge auf das Jahr (das Jahressechstel bekommt der Aufrufer fertig).
+  Die übrigen Stellen des § 67 (Abs 1 Satz 4, Abs 2 Satz 3 bis 6, Abs 3 genauer, Abs 4 und 5, Abs 6 Z 4 bis 7, Abs 8
+  bis 11) stehen in `SonstigeBezuegeSteuersaetze`; dort auch die Steuer „wie ein laufender Bezug“ nach Abs 10
+  (`zusatzLohnsteuer`). Hier weist das Modell nur die Bemessungsgrundlage aus (`tarifBasis`).
 * Der Zuordnungsweg der Sozialversicherung (Höchstbeitragsgrundlagen, Sonderzahlungs-Beiträge),
   Abs 6 Z 2 letzter Satz bei mehreren Arbeitgebern, die Höchstbeitragsgrundlage selbst (Parameter).
 
@@ -101,7 +100,8 @@ open Tarif (teil)
 /-! ## Beträge pro Kalenderjahr -/
 
 /-- Die jährlich angepassten Grenzen, die § 67 und § 41 Abs 4 EStG nennen (in ganzen Euro). Der
-    Freibetrag von 620 Euro und die Stufen des Abs 1 werden von der Verordnung nicht angepasst. -/
+    Freibetrag von 620 Euro und die Stufen des Abs 1 werden von der Verordnung nicht angepasst.
+    @key p67/abs1/satz3 -/
 structure Werte where
   jahr : Nat
   /-- § 67 Abs 1 Satz 2 und § 41 Abs 4 Satz 2: „2 615 Euro“ (2027: 2 675). -/
@@ -112,7 +112,10 @@ structure Werte where
 /-- Werte für 2026 laut Gesetzestext. -/
 def werte2026 : Werte := { jahr := 2026, freigrenzeEuro := 2615, grenze30Euro := 2490 }
 
-/-- Werte für 2027 laut § 3 Inflationsanpassungsverordnung 2027 (BGBl. II Nr. 260/2026). -/
+/-- Werte für 2027 laut § 3 Inflationsanpassungsverordnung 2027 (BGBl. II Nr. 260/2026).
+    @key p67/abs12/satz2
+    @key 20013291/p3/t1
+    @key 20013291/p3/t1/satz2 -/
 def werte2027 : Werte := { jahr := 2027, freigrenzeEuro := 2675, grenze30Euro := 2547 }
 
 /-- Die Freigrenze 2027 folgt aus der Rechenvorschrift der Verordnung (+2,2666 % periodisch, auf
@@ -133,7 +136,9 @@ def stufe4 : Nat := 8333300
 
 /-- § 67 Abs 1 Z 1 bis 4: Die feste Lohnsteuer für `x` Cent (nach Abzug der Beiträge nach Abs 12),
     exakt in Zehntausendstel Cent: 0 % bis 620 Euro, 6 % bis 25 000 Euro, 27 % bis 50 000 Euro,
-    35,75 % bis 83 333 Euro. Darüber gilt Abs 2 Satz 2 (Besteuerung nach Abs 10), also hier nichts. -/
+    35,75 % bis 83 333 Euro. Darüber gilt Abs 2 Satz 2 (Besteuerung nach Abs 10), also hier nichts.
+    @key p67/abs1/satz1
+    @key p67/abs1/satz2 -/
 def festSteuerGenau (x : Nat) : Nat :=
   600 * teil x stufe1 stufe2 + 2700 * teil x stufe2 stufe3 + 3575 * teil x stufe3 stufe4
 
@@ -172,7 +177,8 @@ structure Sonderzahlung where
   /-- Die laufenden Bezüge, auf das Kalenderjahr umgerechnet, in Cent (Abs 2 Satz 1). -/
   laufendJahrCent : Nat
 
-/-- § 67 Abs 2 Satz 1: Das Jahressechstel. -/
+/-- § 67 Abs 2 Satz 1: Das Jahressechstel.
+    @key p67/abs2/satz1 -/
 def jahressechstel (laufendJahrCent : Nat) : Nat := laufendJahrCent / 6
 
 /-- Wie ein sonstiger Bezug aufgeteilt wird. -/
@@ -196,7 +202,10 @@ def begruenstigt (w : Werte) (laufendJahrCent : Nat) : Bool :=
     Freigrenze, wird alles wie ein laufender Bezug besteuert (Abs 10, Anwendung des Satzes „Die
     Besteuerung der sonstigen Bezüge mit diesen festen Steuersätzen unterbleibt“). Sonst gehen höchstens das Jahressechstel (brutto) in die
     festen Sätze; vom Rest dieses Teils wird der SV-Abzug abgezogen und die Grenze von 83 333 Euro
-    angelegt. Alles darüber wird nach Abs 10 besteuert. -/
+    angelegt. Alles darüber wird nach Abs 10 besteuert (Abs 2 Satz 2).
+    @key p67/abs2/satz2
+    @key p67/abs12
+    @key p67/abs12/satz1 -/
 def aufteilen (w : Werte) (s : Sonderzahlung) : Aufteilung :=
   if begruenstigt w s.laufendJahrCent then
     let innerhalb := min s.sonstigeCent (jahressechstel s.laufendJahrCent)
@@ -269,9 +278,11 @@ theorem sv_anteil_hoechstens_gesamt (sv l s : Nat) : svAnteilSonstigeCent sv l s
 
 /-! ## Abfertigungen (Abs 3 und Abs 6) -/
 
-/-- § 67 Abs 3: Abfertigung alt. Die Lohnsteuer ist die tarifmäßige Lohnsteuer des laufenden
+/-- § 67 Abs 3 Satz 1 und 2: Abfertigung alt. Die Lohnsteuer ist die tarifmäßige Lohnsteuer des laufenden
     Arbeitslohnes mal dem Mehrfachen (`mehrfaches`); ist das weniger als 6 % der Abfertigung, gilt
-    6 %. Beträge in Cent, 6 % abgerundet. -/
+    6 %. Beträge in Cent, 6 % abgerundet.
+    @key p67/abs3/satz1
+    @key p67/abs3/satz2 -/
 def abfertigungAltCent (tarifLohnsteuerMonatCent mehrfaches abfertigungCent : Nat) : Nat :=
   max (tarifLohnsteuerMonatCent * mehrfaches) (6 * abfertigungCent / 100)
 
@@ -280,7 +291,8 @@ theorem abfertigung_alt_mindestens_6 (t m a : Nat) : 6 * a / 100 ≤ abfertigung
   unfold abfertigungAltCent
   exact Nat.le_max_right _ _
 
-/-- § 67 Abs 3: Kapitalbeträge aus BV-Kassen (Abfertigung neu): 6 %. -/
+/-- § 67 Abs 3 Schlussteil Satz 2: Abfertigungen und Kapitalbeträge aus BV-Kassen (Abfertigung neu): 6 %.
+    @key p67/abs3/s2/satz2 -/
 def bvKasseCent (kapitalCent : Nat) : Nat := 6 * kapitalCent / 100
 
 /-- § 67 Abs 6 Z 2: Zähler der Zwölftel zur Dienstzeit (in Jahren): 3 Jahre 2, 5 Jahre 3, 10 Jahre 4,
@@ -298,7 +310,12 @@ theorem dienstzeit_monoton {a b : Nat} (h : a ≤ b) : dienstzeitZwoelftel a ≤
     Z 1 ein Viertel der laufenden Bezüge der letzten zwölf Monate, höchstens das Neunfache der
     monatlichen Höchstbeitragsgrundlage; dazu Z 2 der Dienstzeit-Betrag (Zwölftel der laufenden
     Bezüge, höchstens die dreifache Höchstbeitragsgrundlage mal der Zahl der Zwölftel), vermindert
-    nach Z 3 um bereits erhaltene Abfertigungen. -/
+    nach Z 3 um bereits erhaltene Abfertigungen.
+    @key p67/abs6/z1
+    @key p67/abs6/z2/satz1
+    @key p67/abs6/z2/satz2
+    @key p67/abs6/z2/satz3
+    @key p67/abs6/z3 -/
 def beguenstigtCent (hbgMonatCent laufend12Cent dienstjahre schonErhaltenCent : Nat) : Nat :=
   let z1 := min (laufend12Cent / 4) (9 * hbgMonatCent)
   let k := dienstzeitZwoelftel dienstjahre
