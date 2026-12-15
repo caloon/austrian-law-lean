@@ -51,6 +51,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (0 Tre
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 75 Abs 1 sagt, die Kosten der Behörden seien von Amts wegen zu tragen, soweit sich aus §§ 76 bis 78 nichts anderes ergibt; § 75 Abs 2 erklärt jede andere Heranziehung der Beteiligten für unzulässig. Das Modell liefert für andere Leistungen `unzulaessig`, für die drei Leistungsarten „nach §§ 76 bis 78“ (die Voraussetzungen stehen dort).
 * § 76 Abs 2 Satz 2 sagt, bei einer von Amts wegen angeordneten Amtshandlung belasten die Auslagen den Beteiligten „dann“, wenn sie durch sein Verschulden herbeigeführt worden sind. Das Modell liest „dann, wenn“ als Bedingung: Ohne Verschulden trägt die Behörde (§ 75 Abs 1), nicht der Antragsteller nach Abs 1 (`traeger_beispiele`). Eine Rechtsprechungsstelle dazu wurde nicht abgefragt.
+* § 76 Abs 2 Satz 1 beginnt mit „jedoch“. Ob das Verschulden eines anderen Beteiligten auch dann den Verursacher belastet, wenn die Verwaltungsvorschriften die Auslagen nach Abs 1 Satz 1 von Amts wegen tragen lassen, sagt der Text nicht; das Modell lässt diesen Fall `offen` (`traeger_beispiele`), die Auslagen von Amts wegen stehen nur bei feststehend fehlendem Verschulden fest.
 * § 76 Abs 1 Satz 1 und Abs 2 verteilen die Barauslagen zwischen Antragsteller und anderem Beteiligten; wer bei Verschulden mehrerer zahlt, regelt Abs 3 („angemessen zu verteilen“), ohne Maßstab. Das Modell prüft nur, dass die Teile den Betrag decken (`verteilung_beispiele`), die Angemessenheit ist eine Wertung.
 * § 76 Abs 5 nennt den Rechtsträger, „in dessen Namen die Behörde in der Angelegenheit gehandelt hat“; wer das im Einzelfall ist, hängt von der Organisation ab. Das Modell führt ihn als Ergebnis `rechtstraeger`, ohne ihn zu bestimmen.
 * § 77 Abs 1 Satz 1 lässt Kommissionsgebühren „für Amtshandlungen der Behörden außerhalb des Amtes“ zu; für Amtshandlungen im Amt sagt der Text nichts, das Modell liefert dort `none`, nicht „unzulässig“ (die Unzulässigkeit folgt aus § 75 Abs 2).
@@ -237,7 +238,7 @@ def traeger (f : Fall) (verschulden : Wertung) : Barauslagentraeger :=
     (if f.beteiligteKommenAuf then .offen else .rechtstraeger)
   else
     let basis : Barauslagentraeger :=
-      if f.vonAmtsWegenNachVorschrift then .vonAmtsWegen
+      if f.vonAmtsWegenNachVorschrift then (match verschulden with | .nein => .vonAmtsWegen | _ => .offen)
       else match verschulden with
         | .ja => .verursacher
         | .nein => if f.vonAmtsWegenAngeordnet then .vonAmtsWegen else .antragsteller
@@ -249,17 +250,20 @@ def traeger (f : Fall) (verschulden : Wertung) : Barauslagentraeger :=
 theorem traeger_beispiele :
     traeger ⟨.sonstige, false, false, false⟩ .nein = .antragsteller ∧ traeger ⟨.sonstige, false, false, false⟩ .ja = .verursacher ∧
     traeger ⟨.sonstige, false, true, false⟩ .nein = .vonAmtsWegen ∧ traeger ⟨.sonstige, false, true, false⟩ .ja = .verursacher ∧
-    traeger ⟨.sonstige, true, false, false⟩ .ja = .vonAmtsWegen ∧ traeger ⟨.gutachter, true, false, false⟩ .nein = .rechtstraeger ∧
+    traeger ⟨.sonstige, true, false, false⟩ .nein = .vonAmtsWegen ∧ traeger ⟨.sonstige, true, false, false⟩ .ja = .offen ∧
+    traeger ⟨.sonstige, true, false, false⟩ .offen = .offen ∧ traeger ⟨.gutachter, true, false, false⟩ .nein = .rechtstraeger ∧
     traeger ⟨.dolmetsch, false, true, false⟩ .nein = .rechtstraeger ∧ traeger ⟨.kostenNach17a, false, false, false⟩ .ja = .rechtstraeger ∧
     traeger ⟨.kostenNach17a, false, false, true⟩ .nein = .offen ∧ traeger ⟨.sonstige, false, false, false⟩ .offen = .offen := by
   decide
 
-/-- **Satz (feststehend schlägt offen):** Nach einer Verwaltungsvorschrift von Amts wegen und bei Aufwand, der keine Barauslage ist, bleibt das Ergebnis auch bei
-    offenem Verschulden bestimmt. -/
-theorem traeger_feststehend (f : Fall) (h : f.vonAmtsWegenNachVorschrift = true ∨ istBarauslage f.art = false) (w : Wertung) :
+/-- **Satz (feststehend schlägt offen):** Bei Aufwand, der keine Barauslage ist, bleibt das Ergebnis auch bei offenem Verschulden bestimmt; ebenso nach einer
+    Verwaltungsvorschrift von Amts wegen, wenn das Verschulden eines anderen Beteiligten feststehend fehlt. -/
+theorem traeger_feststehend (f : Fall) (w : Wertung) (h : istBarauslage f.art = false ∨ (f.vonAmtsWegenNachVorschrift = true ∧ w = .nein)) :
     traeger f w = traeger f .nein := by
   rcases f with ⟨a, v, an, b⟩
-  cases a <;> cases v <;> cases an <;> cases b <;> cases w <;> simp_all [traeger, istBarauslage]
+  rcases h with h | ⟨h1, rfl⟩
+  · cases a <;> cases v <;> cases an <;> cases b <;> cases w <;> simp_all [traeger, istBarauslage]
+  · rfl
 
 /-- **Satz (Monotonie):** Entscheidet man das Verschulden, verfeinert sich der Träger. -/
 theorem traeger_monoton (f : Fall) : Monoton (fun w : Wertung => traeger f w) := by

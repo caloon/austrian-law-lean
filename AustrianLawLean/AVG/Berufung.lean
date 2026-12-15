@@ -51,6 +51,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 15. Dezember 2026, Justiz, mit Text, jeweils die ersten 10 Treffer: § 63 (6 Treffer), § 64 (10 Treffer, mehr als zehn möglich, nur die ersten 10 gelesen), § 64a (0), § 65 (2), § 66 (10, nur die ersten 10 gelesen), § 67 (0). Nicht abgefragt: VwGH und VfGH (für die Berufung wären sie die wichtigere Quelle; die Rechtssätze des OGH geben sie nur mittelbar wieder). Gelesen und behalten, was zur Modellierung beiträgt; gestrichen wurden RS0049520 (Rechtsmittelantrag im gerichtlichen Rechtsmittelverfahren), RS0049515 und RS0010241 (formelle Rechtskraft, Wirkung von Entscheidungen), RS0049518 (Instanzenzug als Hierarchie), RS0043556 (§ 502 ZPO), RS0049543 (Parteienbegriff), RS0036867 und RS0049522 und RS0026034 (Wirkung von Bescheiden vor Gerichten), RS0108076 (Rettungspflicht nach AHG), RS0108075 (Nebenausspruch, im Folgesatz enthalten), RS0049525 und RS0049528 (Wirkung der Behebung auf Strafverfügungen), RS0049530 (im Folgesatz enthalten), RS0049570 und RS0049561 und RS0049713 und RS0049533 (Einzelfälle zu Anträgen, Bauansuchen, Rückforderung, Enteignung).
 * § 64, OGH **RS0049521** (`ECLI:AT:OGH0002:1952:RS0049521`, 1Ob842/52; 5Ob287/64; 3Ob49/71; 1Ob229/02m; 3Ob91/25s; 3Ob82/26v; 2026-06-02): »Sowohl im Zivilprozeß als auch im Verwaltungsverfahren kommt nur rechtzeitig erhobenen, zulässigen Rechtsmitteln eine den Eintritt der Rechtskraft hemmende Wirkung zu.«
 * § 64, OGH **RS0049523** (`ECLI:AT:OGH0002:1982:RS0049523`, 1Ob658/82; 1Ob229/02m; 2002-12-13): »Durch die aufschiebende Wirkung der Berufung werden die an den Bescheid geknüpften Rechtswirkungen hinausgeschoben; bei rechtsgestaltenden Bescheiden tritt die Rechtsgestaltung vorläufig nicht ein.«
+* § 64, OGH **RS0108075** (`ECLI:AT:OGH0002:1997:RS0108075`, 1Ob145/97y; 1997-07-24): »Der Ausspruch gemäß § 64 Abs 2 AVG ist ein selbständiger Nebenausspruch der in der Hauptsache erlassenen Entscheidung im Sinne des § 59 Abs 1 AVG; er kann in Verbindung mit der Berufung in der Hauptsache bekämpft werden.«
 * § 64, OGH **RS0108079** (`ECLI:AT:OGH0002:1997:RS0108079`, 1Ob145/97y; 1997-07-24): »Die Anfechtung des Ausspruchs nach § 64 Abs 2 AVG unterliegt demselben Instanzenzug wie der Ausspruch in der Hauptsache. Die Verwaltungsbehörde erster Instanz kann jedoch den Ausschluß der aufschiebenden Wirkung auch mit gesondertem Bescheid anordnen. Genauso kann die Berufungsbehörde über das Rechtsmittel gegen einen solchen Ausspruch mit einem von der Hauptsache getrennten Bescheid erkennen.«
 * § 65, OGH **RS0049531** (`ECLI:AT:OGH0002:1993:RS0049531`, 1Ob8/93; 1993-06-22): »Die Berufungsbehörde hat nach § 66 Abs 4 AVG 1950 in Verbindung mit §§ 37, 39 und 56 AVG 1950 über die von Amts wegen vorzunehmende Feststellung des maßgebenden Sacherhalts die Änderung der Sachlage und Beweislage, welche erst nach Erlassung des erstinstanzlichen Bescheides eingetreten sind, zu berücksichtigen, auf neue Umstände Bedacht zu nehmen und in der Berufungsentscheidung zu berücksichtigen. Es besteht grundsätzlich kein Neuerungsverbot.«
 * § 66, OGH **RS0049564** (`ECLI:AT:OGH0002:1976:RS0049564`, 7Ob768/76; 3Ob175/88; 1Ob8/93; 1993-06-22): »"Sache" im Sinne des § 66 Abs 4 AVG ist die Angelegenheit, die den Inhalt des Spruches des Bescheides der Unterbehörde gebildet hat. Im Falle der Trennbarkeit des Bescheides ist "Sache" der vom Rechtsmittel erfaßte Teil.«
@@ -67,7 +68,7 @@ Die Rechtssätze stützen `aufschiebendeWirkung_beispiele` (RS0049521, RS0049523
 * § 63 Abs 5 Satz 2 sagt für die mündliche Verkündung „mit dieser“, wenn der Bescheid „bloß“ mündlich verkündet wurde; wird später noch eine Ausfertigung zugestellt, läuft die Frist ab der Zustellung. Das Modell folgt dem (`berufungsfristBeginn`).
 * § 64a Abs 3 Satz 1 lässt die Berufungsvorentscheidung „mit Einlangen“ des Vorlageantrags außer Kraft treten, Satz 3 verlangt die Zurückweisung verspäteter oder unzulässiger Vorlageanträge. Wie sich das für den verspäteten Vorlageantrag verträgt, sagt der Text nicht; das Modell liefert dort `none` (`bvAusserKraft`).
 * § 64 Abs 1 nennt die aufschiebende Wirkung nur für die rechtzeitig eingebrachte und zulässige Berufung; die Wirkung der verspäteten oder unzulässigen steht nicht im Text. Das Modell folgt RS0049521: nur rechtzeitig erhobene, zulässige Rechtsmittel hemmen den Eintritt der Rechtskraft.
-* § 66 Abs 4 Satz 2 erlaubt die Abänderung „nach jeder Richtung“; ob dazu auch die Verschlechterung für den Berufungswerber zählt, sagt der Wortlaut nicht ausdrücklich. Das Modell lässt die Richtung unerheblich (`abaenderung_richtung_egal`), beschränkt aber auf die „Sache“ (RS0049564, RS0049577, RS0049584).
+* § 66 Abs 4 Satz 2 erlaubt die Abänderung „nach jeder Richtung“; ob dazu auch die Verschlechterung für den Berufungswerber zählt, sagt der Wortlaut nicht ausdrücklich. Das Modell führt die Richtung nicht als Eingang (`abaenderungZulaessig`), beschränkt aber auf die „Sache“ (RS0049564, RS0049577, RS0049584).
 
 ## Befunde
 
@@ -87,7 +88,8 @@ Die Rechtssätze stützen `aufschiebendeWirkung_beispiele` (RS0049521, RS0049523
 ## Nicht modelliert
 
 * @nicht-modelliert p64/abs2/satz2: Soll-Vorschrift („tunlichst“) ohne Rechtsfolge bei Verstoß; der Ausspruch gehört nach RS0108075 und RS0108079 ohnedies zu den selbständigen Nebenaussprüchen. Nur zitiert.
-* @nicht-modelliert p64a/abs1/satz2: Aufzählung der möglichen Inhalte der Berufungsvorentscheidung (Zurückweisung, Aufhebung, Abänderung) im Ermessen der Behörde; keine Voraussetzung, die sich rechnen ließe. Nur zitiert.
+* @nicht-modelliert p63/abs1/satz1: Verweis für den eigenen Wirkungsbereich der Gemeinde auf die Verwaltungsvorschriften (Instanzenzug und Berufungsrecht); die Antwort liefert allein die fremde Vorschrift, der Text selbst enthält keine Voraussetzung, die sich rechnen ließe. Nur zitiert.
+* @nicht-modelliert p66/abs3: Befugnis zur eigenen Verhandlung und Beweisaufnahme bei „Ersparnis an Zeit und Kosten“; die Ersparnis ist eine reine Wertung der Behörde, das Modell würde sie nur unverändert zurückgeben. Nur zitiert.
 * @nicht-modelliert p66/abs1: Organisationsvorschrift (Durchführung durch eine untergeordnete Behörde oder durch die Berufungsbehörde selbst); keine Rechtsfolge, die sich vom Zustand unterscheidet. Nur zitiert.
 * Der Instanzenzug im eigenen Wirkungsbereich der Gemeinde (Verwaltungsvorschriften), der Inhalt der Berufungsvorentscheidung, die Verständigung der Parteien im Einzelnen (nur als Pflicht erfasst), die Zustellung, das Parteiengehör im Berufungsverfahren über die Äußerungsfrist hinaus, der Berufungsverzicht vor Zustellung, die Rechtsfolgen von Mängeln der Berufung (§ 13 Abs 3), die Bindung an die Rechtsansicht der Berufungsbehörde bei Zurückverweisung, der Übergang zum Beschwerdeverfahren vor dem Verwaltungsgericht (VwGVG).
 
@@ -147,14 +149,6 @@ theorem anfechtung_beispiele :
     anfechtung .wiedereinsetzungBewilligung = .ausgeschlossen ∧ anfechtung .verfahrensanordnung = .nurMitErledigung ∧
     anfechtung .sonstigeErledigung = .nichtGeregelt := by
   decide
-
-/-- Hinweis auf die Gemeinde: § 63 Abs 1 Satz 1 AVG verweist für den Instanzenzug in den Angelegenheiten des eigenen Wirkungsbereiches der Gemeinde
-    und das Recht zur Erhebung der Berufung auf die Verwaltungsvorschriften; das Ergebnis dort ist eine Wertung des Aufrufers.
-    @key p63/abs1/satz1 -/
-def berufungsrechtGemeinde (nachVerwaltungsvorschrift : Wertung) : Wertung := nachVerwaltungsvorschrift
-
-/-- **Satz (Weitergabe der Wertung, Monotonie):** Das Berufungsrecht im eigenen Wirkungsbereich ist genau die Wertung der Verwaltungsvorschrift; offen bleibt offen. -/
-theorem berufungsrechtGemeinde_weiter (w : Wertung) : berufungsrechtGemeinde w = w := rfl
 
 /-- § 63 Abs 3 AVG: Die Berufung hat den Bescheid zu bezeichnen, gegen den sie sich richtet, und einen begründeten Berufungsantrag zu enthalten.
     Fehlt ein Bestandteil, widerspricht sie der Bestimmung; „begründet“ ist eine Wertung.
@@ -328,6 +322,36 @@ theorem bvAusserKraft_beispiele :
     zurueckzuweisen false true = true ∧ zurueckzuweisen true false = true ∧ zurueckzuweisen true true = false := by
   decide
 
+/-- Die Inhalte, die § 64a Abs 1 Satz 2 AVG der Berufungsvorentscheidung zulässt. -/
+inductive BvInhalt where
+  /-- Zurückweisung der Berufung als unzulässig. -/
+  | zurueckweisungUnzulaessig
+  /-- Zurückweisung der Berufung als verspätet. -/
+  | zurueckweisungVerspaetet
+  /-- Aufhebung des Bescheides. -/
+  | aufhebung
+  /-- Abänderung nach jeder Richtung. -/
+  | abaenderung
+  deriving DecidableEq, Repr
+
+/-- § 64a Abs 1 Satz 2 AVG: Die Behörde kann die Berufung (nach Vornahme notwendiger Ergänzungen des Ermittlungsverfahrens) als unzulässig oder verspätet
+    zurückweisen, den Bescheid aufheben oder nach jeder Richtung abändern. Die Menge der zulässigen Inhalte; die Zurückweisung nur, soweit die Berufung
+    tatsächlich unzulässig beziehungsweise verspätet ist (so gelesen, der Text sagt es mit „als“). Die Ergänzung des Ermittlungsverfahrens ist keine Eingabe.
+    @key p64a/abs1/satz2 -/
+def bvInhaltZulaessig (i : BvInhalt) (unzulaessig verspaetet : Bool) : Bool :=
+  match i with
+  | .zurueckweisungUnzulaessig => unzulaessig
+  | .zurueckweisungVerspaetet => verspaetet
+  | .aufhebung => true
+  | .abaenderung => true
+
+/-- **Satz (beidseitig):** Aufhebung und Abänderung sind stets zulässige Inhalte; Zurückweisung nur bei Unzulässigkeit beziehungsweise Verspätung. -/
+theorem bvInhaltZulaessig_beispiele :
+    bvInhaltZulaessig .aufhebung false false = true ∧ bvInhaltZulaessig .abaenderung false false = true ∧
+    bvInhaltZulaessig .zurueckweisungUnzulaessig true false = true ∧ bvInhaltZulaessig .zurueckweisungUnzulaessig false true = false ∧
+    bvInhaltZulaessig .zurueckweisungVerspaetet false true = true ∧ bvInhaltZulaessig .zurueckweisungVerspaetet true false = false := by
+  decide
+
 /-! ## § 65 AVG: Mitteilung neuer Tatsachen -/
 
 /-- § 65 AVG: Werden in einer Berufung neue Tatsachen oder Beweise vorgebracht, die der Behörde erheblich scheinen, hat sie hievon unverzüglich die
@@ -383,9 +407,21 @@ inductive Entscheidungsweg where
 /-- `Entscheidungsweg` als flacher Ergebnistyp. -/
 instance : Verfeinerbar Entscheidungsweg := Verfeinerbar.flach Entscheidungsweg.offen
 
+/-- § 66 Abs 2 AVG (Rechtslage, nicht Wahl): Ob die Zurückverweisung zulässig ist. Bei unzulässiger oder verspäteter Berufung nein; sonst die
+    Wertung, ob die Durchführung oder Wiederholung einer mündlichen Verhandlung unvermeidlich erscheint (offen bleibt offen). -/
+def zurueckverweisungZulaessig (unzulaessigOderVerspaetet : Bool) (verhandlungUnvermeidlich : Wertung) : Wertung :=
+  if unzulaessigOderVerspaetet then .nein else verhandlungUnvermeidlich
+
+/-- **Satz (Rechtslage getrennt von der Wahl):** Die Zulässigkeit hängt nicht davon ab, ob die Behörde zurückverweist. -/
+theorem zurueckverweisungZulaessig_beispiele :
+    zurueckverweisungZulaessig false .ja = .ja ∧ zurueckverweisungZulaessig false .nein = .nein ∧ zurueckverweisungZulaessig false .offen = .offen ∧
+    zurueckverweisungZulaessig true .ja = .nein := by
+  decide
+
 /-- § 66 Abs 2 und 4 Satz 1 AVG: Ist der Sachverhalt so mangelhaft, dass die Durchführung oder Wiederholung einer mündlichen Verhandlung
     unvermeidlich erscheint (`verhandlungUnvermeidlich`, Wertung), kann die Berufungsbehörde den Bescheid beheben und zurückverweisen (`gewaehlt`:
-    sie tut es); außer in diesem Fall hat sie, sofern die Berufung nicht zurückzuweisen ist, immer in der Sache selbst zu entscheiden.
+    sie tut es; das ist eine Tatsache, die Rechtslage steht in `zurueckverweisungZulaessig`); außer in diesem Fall hat sie, sofern die Berufung nicht zurückzuweisen ist, immer in der Sache selbst zu entscheiden. Der Rückgabewert ist der Weg, den die Behörde mit der gegebenen Wahl einschlägt; wählt sie die Zurückverweisung
+    ohne Voraussetzung, ist das Ergebnis `sachentscheidung`, die Entscheidung bleibt in der Sache.
     @key p66/abs2
     @key p66/abs4/satz1 -/
 def entscheidungsweg (unzulaessigOderVerspaetet gewaehlt : Bool) (verhandlungUnvermeidlich : Wertung) : Entscheidungsweg :=
@@ -418,30 +454,18 @@ theorem entscheidungsweg_monoton (u g : Bool) : Monoton (fun w : Wertung => ents
   · cases u <;> cases g <;> cases a' <;> simp [entscheidungsweg]
   · exact Or.inr rfl
 
-/-- § 66 Abs 3 AVG: Die Berufungsbehörde kann die mündliche Verhandlung und unmittelbare Beweisaufnahme auch selbst durchführen, wenn hiemit eine
-    Ersparnis an Zeit und Kosten verbunden ist (Wertung).
-    @key p66/abs3 -/
-def selbstVerhandeln (ersparnis : Wertung) : Wertung := ersparnis
-
-/-- **Satz (Weitergabe der Wertung):** Die Befugnis hängt allein an der Ersparnis; offen bleibt offen. -/
-theorem selbstVerhandeln_weiter (w : Wertung) : selbstVerhandeln w = w := rfl
-
 /-- § 66 Abs 4 Satz 2 AVG: Die Berufungsbehörde ist berechtigt, im Spruch und in der Begründung ihre Anschauung an die Stelle jener der Unterbehörde
     zu setzen und den Bescheid nach jeder Richtung abzuändern. Die Grenze ist die „Sache“ (RS0049564, RS0049584); unangefochtene, trennbare Teile
-    darf sie nicht abändern (RS0049577). `zumNachteil`: die Abänderung verschlechtert die Lage des Berufungswerbers; sie ist unerheblich.
+    darf sie nicht abändern (RS0049577). `Die Richtung der Abänderung (zum Vorteil oder Nachteil des Berufungswerbers) ist kein Eingang: „nach jeder Richtung“ bindet sie nicht.
     @key p66/abs4/satz2 -/
-def abaenderungZulaessig (imRahmenDerSache trennbarerTeilUnangefochten zumNachteil : Bool) : Bool :=
-  imRahmenDerSache && !trennbarerTeilUnangefochten && (zumNachteil || true)
-
-/-- **Satz (Richtung unerheblich, „nach jeder Richtung“):** Ob die Abänderung zum Vorteil oder Nachteil geht, ändert nichts. -/
-theorem abaenderung_richtung_egal (a b : Bool) : abaenderungZulaessig a b true = abaenderungZulaessig a b false := by
-  simp [abaenderungZulaessig]
+def abaenderungZulaessig (imRahmenDerSache trennbarerTeilUnangefochten : Bool) : Bool :=
+  imRahmenDerSache && !trennbarerTeilUnangefochten && true
 
 /-- **Satz (Beispiele, beidseitig; RS0049564, RS0049577, RS0049584):** Im Rahmen der Sache zulässig; außerhalb nicht; unangefochtene trennbare Teile
     nicht. -/
 theorem abaenderung_beispiele :
-    abaenderungZulaessig true false true = true ∧ abaenderungZulaessig false false false = false ∧
-    abaenderungZulaessig true true false = false := by
+    abaenderungZulaessig true false = true ∧ abaenderungZulaessig false false = false ∧
+    abaenderungZulaessig true true = false := by
   decide
 
 /-! ## § 67 AVG: Bescheide der Berufungsbehörde -/

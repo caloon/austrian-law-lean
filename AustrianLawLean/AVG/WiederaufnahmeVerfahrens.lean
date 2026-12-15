@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.AVG.SonstigeAbaenderungBescheiden
+import AustrianLawLean.AVG.Berufung
 
 
 /-!
@@ -59,7 +60,7 @@ Die Rechtssätze stützen `zustaendigkeit_beispiele` (RS0131396: bei der Wiedera
 * **Von Amts wegen (`vonAmtsWegen_beispiele`):** Dieselben Voraussetzungen; nach drei Jahren nur mehr aus Z 1.
 * **Zuständigkeit (`zustaendigkeit_beispiele`):** Die Behörde, die in letzter Instanz erlassen hat.
 * **Inhalt der Bewilligung (`ausspruch_beispiele`, `wiederholungsverbot_beispiele`):** Ausspruch über Umfang und Instanz, wenn nicht auf Grund der Akten entschieden werden kann; Erhebungen, die von den Gründen nicht betroffen sind, werden nicht wiederholt.
-* **Wiedereinsetzung (`lage_nach_wiedereinsetzung`, `antrag_verlaengert_frist_nicht`, `berufungsbehandlung_beispiele`):** Bewilligung stellt die frühere Lage her; der Antrag gegen die Versäumung der mündlichen Verhandlung verlängert die Anfechtungsfrist nicht; die Berufung wird erst nach Abweisung des Antrags behandelt.
+* **Wiedereinsetzung (`lage_nach_wiedereinsetzung`, `anfechtung_wie_berufung`, `berufungsbehandlung_beispiele`):** Bewilligung stellt die frühere Lage her; der Antrag gegen die Versäumung der mündlichen Verhandlung verlängert die Anfechtungsfrist nicht; die Berufung wird erst nach Abweisung des Antrags behandelt.
 
 **Annahmen:**
 * Alle Fristen laufen in ganzen Tagen (`AVG.Fristen`); die Einbringung gilt nach § 33 Abs 3 Z 1 AVG mit der Übergabe an den Zustelldienst.
@@ -246,12 +247,17 @@ theorem lage_nach_wiedereinsetzung {L : Type} (v j : L) :
     lageNachWiedereinsetzung v j true = v ∧ lageNachWiedereinsetzung v j false = j := ⟨rfl, rfl⟩
 
 /-- § 72 Abs 2 AVG: Durch den Antrag auf Wiedereinsetzung gegen die Versäumung der mündlichen Verhandlung wird die Frist zur Anfechtung des infolge der Versäumung erlassenen
-    Bescheides nicht verlängert. Ende der Anfechtungsfrist (hier die Berufungsfrist von zwei Wochen ab Zustellung); der Antrag ist unerheblich.
+    Bescheides nicht verlängert. Ende der Anfechtungsfrist: die Berufungsfrist von zwei Wochen ab Zustellung (§ 63 Abs 5). Der Antrag geht bewusst nicht in die
+    Rechnung ein; die Anfechtung ist genau dann rechtzeitig, wie `AVG.Berufung.berufungRechtzeitig` es für die Berufung ohne Antrag bestimmt.
     @key p72/abs2 -/
-def anfechtungsfristEnde (k : Kalender) (zustellung : Tag) (_antragGestellt : Bool) : Tag := fristEndeWochen k zustellung 2
+def anfechtungsfristEnde (k : Kalender) (zustellung : Tag) : Tag := fristEndeWochen k zustellung 2
 
-/-- **Satz (Antrag verlängert die Frist nicht):** Mit und ohne Wiedereinsetzungsantrag endet die Anfechtungsfrist am selben Tag. -/
-theorem antrag_verlaengert_frist_nicht (k : Kalender) (z : Tag) : anfechtungsfristEnde k z true = anfechtungsfristEnde k z false := rfl
+/-- **Satz (Anfechtungsfrist wie die Berufungsfrist, ohne Verlängerung durch den Antrag):** Die Anfechtung bei der Behörde erster Instanz ist rechtzeitig genau dann,
+    wenn die Übergabe nicht nach dem Ende der Anfechtungsfrist liegt (mit Postlauf nach § 33 Abs 3). -/
+theorem anfechtung_wie_berufung (k : Kalender) (z u : Tag) :
+    AustrianLawLean.AVG.Berufung.berufungRechtzeitig k (some z) none .erstinstanz u =
+      some (rechtzeitigMitPostlauf (anfechtungsfristEnde k z) u) := by
+  simp [AustrianLawLean.AVG.Berufung.berufungRechtzeitig, AustrianLawLean.AVG.Berufung.berufungsfristBeginn, anfechtungsfristEnde]
 
 /-- Der Stand eines Wiedereinsetzungsantrags. -/
 inductive Antragsstand where
@@ -299,10 +305,9 @@ theorem berufungsbehandlung_beispiele :
 theorem beginnFrist_zustelltag : beginnFrist 20 (some 10) (some 20) = 20 ∧ beginnFrist 21 (some 10) (some 20) = 21 := by
   decide
 
-/-- **Satz (Anfechtungsfrist, Beispiel):** Zustellung Montag, 7. 12. 2026: Ende Montag, 21. 12. 2026, mit und ohne Antrag. -/
+/-- **Satz (Anfechtungsfrist, Beispiel):** Zustellung Montag, 7. 12. 2026: Ende Montag, 21. 12. 2026. -/
 theorem anfechtungsfristEnde_beispiel :
-    anfechtungsfristEnde kalender2026 (tagNr 2026 12 7) true = tagNr 2026 12 21 ∧
-    anfechtungsfristEnde kalender2026 (tagNr 2026 12 7) false = tagNr 2026 12 21 := by
+    anfechtungsfristEnde kalender2026 (tagNr 2026 12 7) = tagNr 2026 12 21 := by
   decide +kernel
 
 /-- **Satz (innerhalb der drei Jahre zählt jeder Grund):** Auch Z 2, Z 3 oder Z 4 allein tragen die Wiederaufnahme von Amts wegen (Erlassung am 4. 12. 2026, Verfügung am 4. 12. 2029). -/

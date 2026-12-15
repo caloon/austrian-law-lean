@@ -57,7 +57,6 @@ Die Rechtssätze stützen `nichtMehrBerufbar_beispiele` (RS0080109: die Gründe 
 * **§ 18a-Bescheide, Abs 2a (`abs2a_grenzen`):** Aufhebung oder Abänderung binnen zwei Monaten nach der Erlassung (Grenzfall beidseitig, Monatsende, Verschiebung); der neue Bescheid wird ohne § 18a erlassen (`neuerBescheidAusgeschlossen`).
 * **Andere Bescheide, Abs 3 (`voraussetzungen_abs3_beispiele`, `befugt_abs3_beispiele`):** Nur wegen Gefahr für Leben oder Gesundheit oder schwerer volkswirtschaftlicher Schädigung und nur insoweit, als es notwendig und unvermeidlich ist; die Behörde letzter Instanz oder die Oberbehörde.
 * **Nichtigerklärung, Abs 4 und 5 (`befugt_nichtigerklaerung_beispiele`, `nichtigerklaerung_z1_nach_drei_jahren`, `nichtigerklaerung_z2_ohne_frist`):** Nur die Oberbehörde; ein Grund der Z 1 bis 4 genügt; Z 1 verjährt nach drei Jahren ab Zustellung oder Verkündung (Grenzfälle beidseitig), die Z 2 bis 4 nicht.
-* **Kein Anspruch (`kein_anspruch`):** Auf die Ausübung der Befugnisse nach Abs 2 bis 4 hat niemand einen Anspruch.
 
 **Annahmen:**
 * Alle Fristen laufen in ganzen Tagen (`AVG.Fristen`); die Dreijahresgrenze endet mit Ablauf des Tages der gleichen Zahl (§ 32 Abs 2 AVG; ein fehlender 29. Februar wird zum 28. Februar).
@@ -66,6 +65,9 @@ Die Rechtssätze stützen `nichtMehrBerufbar_beispiele` (RS0080109: die Gründe 
 
 ## Nicht modelliert
 
+* @nicht-modelliert p68/abs2a/satz2: Gebot, mit möglichster Schonung erworbener Rechte vorzugehen; die Schonung ist eine Wertung der Behörde, das Modell würde sie nur unverändert zurückgeben. Nur zitiert.
+* @nicht-modelliert p68/abs3/satz2: dasselbe Schonungsgebot für Abs 3; reine Wertung der Behörde ohne Rechnung. Nur zitiert.
+* @nicht-modelliert p68/abs7/satz1: Negativaussage, dass auf die Ausübung der Befugnisse nach Abs 2 bis 4 niemandem ein Anspruch zusteht; sie enthält keine Voraussetzung und keine Frist, eine konstante Antwort wäre eine leere Hülle. Nur zitiert.
 * @nicht-modelliert p68/abs6: Unberührtheitsklausel zugunsten besonderer Befugnisse in den Verwaltungsvorschriften; sie verweist auf fremde Normen und enthält keine eigene Voraussetzung. Nur zitiert.
 * @nicht-modelliert p68/abs7/satz2: Verweisung auf die Ahndung mutwilliger Aufsichtsbeschwerden und Abänderungsanträge nach § 35 AVG (Ordnungs- und Mutwillensstrafen, aus einem anderen Paket); die Strafe selbst gehört dorthin. Nur zitiert.
 * Der Inhalt der Verfügung nach Abs 2 bis 4 im Einzelnen, das Verhältnis zur Wiederaufnahme und zur Wiedereinsetzung (§§ 69 bis 72), die Begriffe Missstand und volkswirtschaftliche Schädigung, die Wirkung der Nichtigerklärung (ex tunc oder ex nunc), die Bindung von Gerichten an Bescheide, die Zurückweisung wegen entschiedener Sache als verfahrensrechtlicher Bescheid (RS0130078), die Behörden des Landes und der Gemeinden im Einzelnen (nur der Aufbau Behörde, letzte Instanz, Oberbehörde).
@@ -192,15 +194,6 @@ theorem abs2a_grenzen :
     befugtAbs2a kalender2026 .andere (tagNr 2026 10 5) (tagNr 2026 10 6) = false := by
   decide +kernel
 
-/-- § 68 Abs 2a Satz 2 und Abs 3 Satz 2 AVG: Die Behörde hat mit möglichster Schonung erworbener Rechte vorzugehen. `schonend`: das Vorgehen
-    schont erworbene Rechte möglichst (Wertung).
-    @key p68/abs2a/satz2
-    @key p68/abs3/satz2 -/
-def schonungErworbenerRechte (schonend : Wertung) : Wertung := schonend
-
-/-- **Satz (Weitergabe der Wertung):** Die Schonung ist genau die Wertung; offen bleibt offen. -/
-theorem schonung_weiter (w : Wertung) : schonungErworbenerRechte w = w := rfl
-
 /-- § 68 Abs 2a Satz 3 AVG: Auf die Erlassung eines neuen Bescheides ist § 18a nicht anzuwenden: die ausdrücklich ausgeschlossene Bestimmung.
     @key p68/abs2a/satz3 -/
 def neuerBescheidAusgeschlossen : List Norm := [Norm.p18a]
@@ -237,7 +230,7 @@ def befugtAbs3 (b : Behoerde) (missstand schaden notwendigUnvermeidlich : Wertun
 /-- **Satz (Beispiele, beidseitig):** Letzte Instanz und Oberbehörde nach den Voraussetzungen; die erlassende Behörde erster Instanz oder eine andere
     nicht (der Wortlaut nennt nur die Behörde letzter Instanz und die Oberbehörde). -/
 theorem befugt_abs3_beispiele :
-    befugtAbs3 .letzteInstanz .ja .nein .ja = .ja ∧ befugtAbs3 .oberbehoerde .nein .ja .ja = .ja ∧
+    befugtAbs3 .letzteInstanz .ja .nein .ja = .ja ∧ befugtAbs3 .oberbehoerde .nein .ja .ja = .ja ∧ befugtAbs3 .oberbehoerde .ja .nein .ja = .ja ∧ befugtAbs3 .oberbehoerde .ja .ja .nein = .nein ∧
     befugtAbs3 .erlassende .ja .ja .ja = .nein ∧ befugtAbs3 .andere .ja .ja .ja = .nein ∧
     befugtAbs3 .letzteInstanz .offen .nein .ja = .offen := by
   decide
@@ -332,27 +325,5 @@ theorem befugt_nichtigerklaerung_mono (k : Kalender) (l : Lesart) (zeitpunkt heu
       (befugtNichtigerklaerung k l .oberbehoerde zeitpunkt heute a' b' c' d') := by
   simp only [befugtNichtigerklaerung]
   exact Wertung.oder_mono (Wertung.und_mono ha (Wertung.verfeinert_refl _)) (Wertung.oder_mono hb (Wertung.oder_mono hc hd))
-
-/-! ## § 68 Abs 7 Satz 1 AVG: kein Anspruch -/
-
-/-- Die Befugnisse, auf deren Ausübung § 68 Abs 7 keinen Anspruch gibt. -/
-inductive Befugnis where
-  /-- Aufhebung oder Abänderung nach Abs 2. -/
-  | abs2
-  /-- Aufhebung oder Abänderung nach Abs 2a. -/
-  | abs2a
-  /-- Abänderung nach Abs 3. -/
-  | abs3
-  /-- Nichtigerklärung nach Abs 4. -/
-  | abs4
-  deriving DecidableEq, Repr
-
-/-- § 68 Abs 7 Satz 1 AVG: Auf die Ausübung des der Behörde gemäß den Abs 2 bis 4 zustehenden Abänderungs- und Behebungsrechts steht niemandem ein
-    Anspruch zu. Das Ergebnis hängt von der Befugnis nicht ab.
-    @key p68/abs7/satz1 -/
-def anspruchAufAusuebung (_ : Befugnis) : Bool := false
-
-/-- **Satz (kein Anspruch, für jede Befugnis):** Niemand hat einen Anspruch auf die Ausübung. -/
-theorem kein_anspruch (b : Befugnis) : anspruchAufAusuebung b = false := rfl
 
 end AustrianLawLean.AVG.SonstigeAbaenderungBescheiden

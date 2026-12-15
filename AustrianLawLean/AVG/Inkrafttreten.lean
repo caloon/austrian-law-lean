@@ -76,7 +76,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 82 (0 Tre
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * „Mit Ablauf des Tages der Kundmachung“ (Abs 13a Z 1, 22, 24, 25, 27 Z 2, 29) und „mit Ablauf des Monats der Kundmachung“ (Abs 20 Z 1, 21) nennen kein Datum; der Tag der Kundmachung steht nicht im Text von § 82 (er ergibt sich aus dem Bundesgesetzblatt, das in diesem Paket nicht gelesen wurde). Das Modell nimmt ihn als Parameter und rechnet: wirksam ab dem darauffolgenden Tag (`ersterTagNachAblaufDesTages`) beziehungsweise ab dem Ersten des Folgemonats (`ersterTagNachAblaufDesMonats`).
 * „Mit Ablauf des 31. Dezember 2007 treten außer Kraft“ (Abs 15) und ähnliche Fassungen: Die Bestimmung gilt noch am 31. Dezember, nicht mehr am 1. Jänner; das Modell prüft beide Seiten (`ausserKraft_grenzen`).
-* Abs 13 Satz 2 („Zugleich treten § 13 Abs. 9 sowie § 14 Abs. 8 … außer Kraft“) lässt für diese beiden Bestimmungen das Datum des Satzes 1 (1. März 2004) gelten; im Modell steht der Termin des § 13 Abs 4a (30. Juni 2004).
+* Abs 13 Satz 2 („Zugleich treten § 13 Abs. 9 sowie § 14 Abs. 8 … außer Kraft“) lässt für diese beiden Bestimmungen das Datum des Satzes 1 (1. März 2004) gelten; das Modell führt beide Termine: für § 13 Abs 9 und § 14 Abs 8 den letzten Geltungstag 29. Februar 2004 (`abs13/satz2/zugleich`), für § 13 Abs 4a den 30. Juni 2004 (`abs13/satz2`). Ebenso steht das gleichzeitige Außerkrafttreten nach Abs 20 Z 2 zum 1. Jänner 2014 als letzter Geltungstag 31. Dezember 2013 (`abs20/z2/gleichzeitig`); das gleichzeitige Außerkrafttreten nach Abs 20 Z 1 hängt am Kundmachungsmonat und steht nicht in der Tabelle.
 * Abs 11 Z 2 Satz 1 spricht vom vierten der Kundmachung folgenden Monatsersten; das Modell liest das als den Ersten des vierten Monats nach dem Monat der Kundmachung (`monatsersterNach`), auch wenn die Kundmachung am Ersten eines Monats erfolgt.
 * Abs 7 Satz 2 („Dies gilt nicht, wenn diese Bestimmungen nach dem 30. Juni 1998 kundgemacht worden sind“) bezieht sich auf die Bestimmungen, die nach Satz 1 sonst außer Kraft träten; das Modell liest es so.
 
@@ -145,9 +145,9 @@ def termine : List Termin :=
   [ ⟨"abs1", some ⟨1993, 1, 1⟩, none⟩, ⟨"abs2", some ⟨1995, 7, 1⟩, none⟩, ⟨"abs3/satz1", some ⟨1996, 1, 1⟩, none⟩,
     ⟨"abs6/satz1", some ⟨1999, 1, 1⟩, none⟩, ⟨"abs6/satz2", none, some ⟨1998, 12, 31⟩⟩, ⟨"abs9", some ⟨2000, 6, 1⟩, none⟩,
     ⟨"abs10", some ⟨2002, 1, 1⟩, none⟩, ⟨"abs12/satz1", some ⟨2003, 1, 1⟩, none⟩, ⟨"abs13/satz1", some ⟨2004, 3, 1⟩, none⟩,
-    ⟨"abs13/satz2", none, some ⟨2004, 6, 30⟩⟩, ⟨"abs13a/z2", some ⟨2008, 7, 1⟩, none⟩, ⟨"abs14", some ⟨2008, 1, 1⟩, none⟩,
+    ⟨"abs13/satz2", none, some ⟨2004, 6, 30⟩⟩, ⟨"abs13/satz2/zugleich", none, some ⟨2004, 2, 29⟩⟩, ⟨"abs13a/z2", some ⟨2008, 7, 1⟩, none⟩, ⟨"abs14", some ⟨2008, 1, 1⟩, none⟩,
     ⟨"abs15", none, some ⟨2007, 12, 31⟩⟩, ⟨"abs16", none, some ⟨2010, 12, 31⟩⟩, ⟨"abs17", some ⟨2010, 1, 1⟩, none⟩,
-    ⟨"abs18", some ⟨2011, 1, 1⟩, none⟩, ⟨"abs19", some ⟨2012, 1, 1⟩, none⟩, ⟨"abs20/z2", some ⟨2014, 1, 1⟩, none⟩,
+    ⟨"abs18", some ⟨2011, 1, 1⟩, none⟩, ⟨"abs19", some ⟨2012, 1, 1⟩, none⟩, ⟨"abs20/z2", some ⟨2014, 1, 1⟩, none⟩, ⟨"abs20/z2/gleichzeitig", none, some ⟨2013, 12, 31⟩⟩,
     ⟨"abs23", some ⟨2018, 8, 1⟩, none⟩, ⟨"abs26", some ⟨2025, 9, 1⟩, none⟩, ⟨"abs27/z1/satz1", some ⟨2026, 1, 1⟩, none⟩,
     ⟨"abs27/z1/satz2", none, some ⟨2025, 12, 31⟩⟩ ]
 
@@ -168,11 +168,11 @@ theorem termine_zeilenweise :
         ("abs3/satz1", some 19960101, none), ("abs6/satz1", some 19990101, none),
         ("abs6/satz2", none, some 19981231), ("abs9", some 20000601, none),
         ("abs10", some 20020101, none), ("abs12/satz1", some 20030101, none),
-        ("abs13/satz1", some 20040301, none), ("abs13/satz2", none, some 20040630),
+        ("abs13/satz1", some 20040301, none), ("abs13/satz2", none, some 20040630), ("abs13/satz2/zugleich", none, some 20040229),
         ("abs13a/z2", some 20080701, none), ("abs14", some 20080101, none),
         ("abs15", none, some 20071231), ("abs16", none, some 20101231),
         ("abs17", some 20100101, none), ("abs18", some 20110101, none),
-        ("abs19", some 20120101, none), ("abs20/z2", some 20140101, none),
+        ("abs19", some 20120101, none), ("abs20/z2", some 20140101, none), ("abs20/z2/gleichzeitig", none, some 20131231),
         ("abs23", some 20180801, none), ("abs26", some 20250901, none),
         ("abs27/z1/satz1", some 20260101, none), ("abs27/z1/satz2", none, some 20251231) ] := by
   decide
@@ -188,7 +188,7 @@ theorem termine_beispiele :
   decide
 
 /-- **Satz (Außerkrafttreten mit Ablauf, beidseitig):** Abs 15: Am 31. 12. 2007 gilt die Bestimmung noch, am 1. 1. 2008 nicht mehr; Abs 16: am 31. 12. 2010
-    noch, am 1. 1. 2011 nicht mehr; Abs 13 Satz 2: am 30. 6. 2004 noch, am 1. 7. 2004 nicht mehr; ein Termin ohne Außerkrafttreten gibt `none`. -/
+    noch, am 1. 1. 2011 nicht mehr; Abs 13 Satz 2: am 30. 6. 2004 noch, am 1. 7. 2004 nicht mehr, gleichzeitig mit Satz 1 am 29. 2. 2004 noch, am 1. 3. 2004 nicht mehr; Abs 20 Z 2: am 31. 12. 2013 noch, am 1. 1. 2014 nicht mehr; ein Termin ohne Außerkrafttreten gibt `none`. -/
 theorem ausserKraft_grenzen :
     (termin "abs15").bind (fun t => ausserKraftGetreten t ⟨2007, 12, 31⟩) = some false ∧
     (termin "abs15").bind (fun t => ausserKraftGetreten t ⟨2008, 1, 1⟩) = some true ∧
@@ -196,6 +196,10 @@ theorem ausserKraft_grenzen :
     (termin "abs16").bind (fun t => ausserKraftGetreten t ⟨2011, 1, 1⟩) = some true ∧
     (termin "abs13/satz2").bind (fun t => ausserKraftGetreten t ⟨2004, 6, 30⟩) = some false ∧
     (termin "abs13/satz2").bind (fun t => ausserKraftGetreten t ⟨2004, 7, 1⟩) = some true ∧
+    (termin "abs13/satz2/zugleich").bind (fun t => ausserKraftGetreten t ⟨2004, 2, 29⟩) = some false ∧
+    (termin "abs13/satz2/zugleich").bind (fun t => ausserKraftGetreten t ⟨2004, 3, 1⟩) = some true ∧
+    (termin "abs20/z2/gleichzeitig").bind (fun t => ausserKraftGetreten t ⟨2013, 12, 31⟩) = some false ∧
+    (termin "abs20/z2/gleichzeitig").bind (fun t => ausserKraftGetreten t ⟨2014, 1, 1⟩) = some true ∧
     (termin "abs1").bind (fun t => ausserKraftGetreten t ⟨2000, 1, 1⟩) = none := by
   decide
 
