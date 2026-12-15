@@ -1,0 +1,73 @@
+{
+ "paket": "StGB-11",
+ "basis": "e0c8a8318e7f",
+ "normen": [
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "Art.",
+   "nummer": "12",
+   "dokumentnummer": "NOR40023269",
+   "hash": "sha256:7c6cc031d2b2341a1e2831639ed1e67471dd4665892ba5090b2be9dacb042d37",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Uebergang2001.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "Art.",
+   "nummer": "14",
+   "dokumentnummer": "NOR40105226",
+   "hash": "sha256:af8fa13e4e2ab3d76ed49dd42f8012f1485fcc54c416775d5b06d319634d1a26",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Uebergang2009Nr40.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "Art.",
+   "nummer": "20",
+   "dokumentnummer": "NOR12160231",
+   "hash": "sha256:fc19eed27106f203c5528135703a590230ef706486aecc22fe63e73022965c2a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Uebergang1987.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "Art.",
+   "nummer": "79",
+   "dokumentnummer": "NOR40114228",
+   "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Uebergang2009Nr135.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/StGB/UebergangUrteilsregel.lean",
+  "AustrianLawLean/StGB/Uebergang2001.lean",
+  "AustrianLawLean/StGB/Uebergang2009Nr40.lean",
+  "AustrianLawLean/StGB/Uebergang1987.lean",
+  "AustrianLawLean/StGB/Uebergang2009Nr135.lean"
+ ],
+ "readme": [
+  "| [`StGB/UebergangUrteilsregel.lean`](AustrianLawLean/StGB/UebergangUrteilsregel.lean) | Baustein: gleich lautende Übergangsregel der Anmerkungsartikel (Urteil erster Instanz vor dem Inkrafttreten, Aufhebung, §§ 1 und 61 StGB), OGH RS0112939, RS0088953 | `stichtag`, `aufgehoben_genannt`, `aufgehoben_ungenannt`, `erneuerung_unterscheidet` |",
+  "| [`StGB/Uebergang2001.lean`](AustrianLawLean/StGB/Uebergang2001.lean) | Art. 12 StGB (BGBl. I Nr. 130/2001: Urteil vor Inkrafttreten, §§ 53 und 54 bei bedingter Entlassung, zwei Lesarten), OGH RS0112939, RS0088953 | `urteilsregel_stichtag`, `paragraphen53und54_stichtag`, `lesarten_weichen_ab_am_inkrafttretenstag`, `lesarten_gleich_ausser_am_tag` |",
+  "| [`StGB/Uebergang2009Nr40.lean`](AustrianLawLean/StGB/Uebergang2009Nr40.lean) | Art. 14 StGB (BGBl. I Nr. 40/2009: Inkrafttreten Art. II, V Z 1 bis 15, XIII, Rückwirkung Art. V Z 8) | `inkraft_grenzen`, `z8_grenzen`, `erloschen_schlaegt_offen`, `angeordnet_nur_wenn_nicht_erloschen` |",
+  "| [`StGB/Uebergang1987.lean`](AustrianLawLean/StGB/Uebergang1987.lean) | Art. 20 StGB (BGBl. Nr. 605/1987: Urteil vor Inkrafttreten mit vier Gründen, Feststellung bei Unterbringung, Entlassung, Zuständigkeit, Strafregister, Verordnungen, Verweisungen) | `erneuerung_nicht_genannt`, `zustaendigkeit_faelle`, `beginn_grenzen`, `aufhebung_monoton` |",
+  "| [`StGB/Uebergang2009Nr135.lean`](AustrianLawLean/StGB/Uebergang2009Nr135.lean) | Art. 79 StGB (BGBl. I Nr. 135/2009: Inkrafttreten der aufgezählten Artikel, Urteil vor Inkrafttreten) | `inkraft_grenzen`, `art7_aufgezaehlt`, `urteilsregel_stichtag`, `stichtag_aus_abs1` |"
+ ]
+}

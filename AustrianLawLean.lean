@@ -1958,3 +1958,8 @@ import AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
 import AustrianLawLean.ABGB.ErbantrittBindungInventar
 import AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
 import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
+import AustrianLawLean.StGB.UebergangUrteilsregel
+import AustrianLawLean.StGB.Uebergang2001
+import AustrianLawLean.StGB.Uebergang2009Nr40
+import AustrianLawLean.StGB.Uebergang1987
+import AustrianLawLean.StGB.Uebergang2009Nr135
