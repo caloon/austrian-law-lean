@@ -57441,9 +57441,10 @@
       "nummer": "184",
       "dokumentnummer": "NOR12017905",
       "dateien": [
-        "AustrianLawLean/ABGB/AdoptionEnde.lean"
+        "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
       ],
-      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar. Seit 1. 2. 2013 steht unter § 184 ABGB ein anderer Gegenstand (Pflegeeltern, NOR40146796): kein Altverweis der Dokumentnummer und keine Textänderung, sondern dieselbe Paragraphennummer mit neuem Inhalt; in `bekannt`, damit `ris.py stand` sie nicht als neue Fassung meldet. Das Modell zitiert die Nummer nur für die alte Widerrufsregel.",
+      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar. Seit 1. 2. 2013 steht unter § 184 ABGB ein anderer Gegenstand (Pflegeeltern, NOR40146796): kein Altverweis der Dokumentnummer und keine Textänderung, sondern dieselbe Paragraphennummer mit neuem Inhalt; in `bekannt`, damit `ris.py stand` sie nicht als neue Fassung meldet. AdoptionEnde zitiert die Nummer für die alte Widerrufsregel; ObsorgePflegeeltern modelliert die heutige Fassung (NOR40146796, Textstand 15. 12. 2026, Hash sha256:16bf023c34bab935a1c6c3ca1bc2af1843a69e98abea06ed9163b1e28ff7a92e); eine neue Fassung meldet `ris.py stand` über die Dokumentnummer in `bekannt`.",
       "ausser_kraft": "2013-01-31",
       "bekannt": [
         "NOR40146796"
@@ -76864,6 +76865,513 @@
       "hash": "sha256:c94e79cea9f919bdf9a261fc664d373c85c28ccee9bab905c8c10822ea85e769",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40146738",
+      "hash": "sha256:c51aea64dad7fdd71571943e9b1922e708afe39704ffa84d30991e2686642ae6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40146739",
+      "hash": "sha256:2f68c6b989e32e651baf9af6383f22160ba0191e5e18df09d24ad8cd96bbecfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "152a",
+      "dokumentnummer": "NOR40258359",
+      "hash": "sha256:35e6eb05f1bec7b5e3fddbbd931d7bd887a9f0ac851ceb7f95a9a5cedb274dfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40192982",
+      "hash": "sha256:a193d9b009de90adb26f1b366de5ae15e2e431ba1a169513f354b64f975bb535",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40258358",
+      "hash": "sha256:b76ba887f829dd20c00a670b6bd1142778c8f52de02e1e33a4234a0f2251da99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AnerkenntnisUnwirksam.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "154a",
+      "dokumentnummer": "NOR40258360",
+      "hash": "sha256:e31b6e87e7fd30f00c8483d7671fbe7b5ac1b40944424b6eddc762103a538291",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/AnerkenntnisUnwirksam.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40192985",
+      "hash": "sha256:f31affd19281589a754164fe5f1cbd6c4c2d7e168c485a366e68a07810b1d0cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40146754",
+      "hash": "sha256:af3acc9f58f25f688863c3326ee36f6a4e9871cf0dc991027dc15a2eb72b65c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40146755",
+      "hash": "sha256:f247693a8028c3c4110197939d761b9aa483609744c63d5b98b66f80700896f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40146756",
+      "hash": "sha256:88c0250e444aace97aa42898d9a74043dfd109f23e76f1b2956fd9dd535181b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40146757",
+      "hash": "sha256:f6ed947c344965afb2280a1b9e3ec9bc0ad90c810abbd64a054e0300d550adf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40146758",
+      "hash": "sha256:5a75a87b51cb9b26709fb7fa53120023f9c460b447a3c0d11a5ddaae522dbb32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40192986",
+      "hash": "sha256:b5c10fb87b249573308340dfd078345042510183c245a790a3c495afe9ee48a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40204921",
+      "hash": "sha256:9d252f6355d3da58ec86a95c55983cac3e39def4abcba15f84f6db61786cb00a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40146778",
+      "hash": "sha256:90c11223b5bc42d3ca7fccd3f9cfcda34005ba30f602232143dc8fbc218fab82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR40146780",
+      "hash": "sha256:44b18fc9bcc976802232d33f2f146a9c1e6992aa80a02c1f2ba1ffbeaa8f40ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40146779",
+      "hash": "sha256:cf4fd02f2c1a5e2273ed7527671f1652cc2c1cb8a315d6b10676fcc9210852d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40146781",
+      "hash": "sha256:c10c7a41bd0434843290e9df9d3e7e3232a2952694df972add002343c9b31d29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40192987",
+      "hash": "sha256:068a436114b00b4d6c74b3cb17e9d38af5cc362427e888d7afcd74c01b29c364",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40192988",
+      "hash": "sha256:d2dfab52fac89c804bbd5ac0231a9b6ed30cd002b1107fadc9ef8380cfde3731",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40146787",
+      "hash": "sha256:b10de9a129eb0cc18eb3f7101af3e4c9d456772beaa3c660e54d3e7b2d91447b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40192989",
+      "hash": "sha256:446565987b11f3b2663fba59e4c9b24bc0436ca7e1edaadb4d20fed9de34d65e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40146794",
+      "hash": "sha256:dfe96e626da55c0ca913edfa2773bfe5116ef3a6ed70f552d200e9e29695cc99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40146795",
+      "hash": "sha256:8d535e4f07864a66a43f6914d41e054023e79a47c2728a707be21b1ac23ff562",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40192991",
+      "hash": "sha256:907dac6638032f4bc56372b9df1337a0ee593c7bdacabcf45cbc357c7eaea099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40146798",
+      "hash": "sha256:e08f669d634a7326d54c42935216f005313b027f5562889932ce58a7be788147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40192992",
+      "hash": "sha256:427d077584d25a393c5a651d182cd0e584b1f91a4dacb09f2b9306ba9dae1e74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40146801",
+      "hash": "sha256:d6ec05ecebbeed0b2b67282f96590a247e3302e62a234b980e1b0f4ff9329b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40146802",
+      "hash": "sha256:47e5367c8b240121dbfedf667faa9ce5da2c4ae533b98e58e0f779459a677c52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40251857",
+      "hash": "sha256:fd35876629882decc8836386a1029c3b916caa3d7c76152b39fd49c4002213f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40193000",
+      "hash": "sha256:e12a4250c80619fdbc96ae669e84cac3d761c5f2bc64d98c2dc3020b0f637d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "206",
+      "dokumentnummer": "NOR40146820",
+      "hash": "sha256:a2f60b55d20221e046538152b0817d0c0cc7db151b3c4443c424c52b2bf50759",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR40193003",
+      "hash": "sha256:dae7a027e58597d5d57bf3f1d1079bcc4528623a0dd7207ed11f0331b681e798",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40193044",
+      "hash": "sha256:e9cbb459095192fda535165e6a046068bcefdc7bddfdacb52827595dce086f8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtObsorgeGesetz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "207a",
+      "dokumentnummer": "NOR40277957",
+      "hash": "sha256:9010632e3fb0e70f77b3884656b709fbf57debe9e444e10991a137b076455cd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtObsorgeGesetz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40277956",
+      "hash": "sha256:e044ab25f24953929e69ce67e4f8c478a67d192ca4e680e6acd5eeeb473ddbff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtObsorgeGesetz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR40193002",
+      "hash": "sha256:749f6ac9656cc471e9fee3cfe968fa8006cea6722c3a91752bdd5c502ec8ed5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtAufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40193004",
+      "hash": "sha256:e72471026e0855823a325f14d6e460e8848bd06857710c049cf15af9d96a4b1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtAufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40233200",
+      "hash": "sha256:8d7dcf45328c5740b10ab81ebd3e246f66fc47d96a3ee5c42417f2c7db507dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtAufgaben.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -93792,6 +94300,326 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KtnCPG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §151",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §152",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §152a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §153",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AbstammungNichtabstammung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §154",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AnerkenntnisUnwirksam.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §154a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AnerkenntnisUnwirksam.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §158",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §159",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §160",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §161",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §162",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §163",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §164",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §165",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §166",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §168",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §167",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVertretung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §169",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindVertretung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §172",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §173",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §174",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §176",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §182",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §183",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §184",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §185",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §186",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §188",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §189",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §190",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KontakteInformation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §204",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §205",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §206",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §209",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAnderePerson.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §207",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtObsorgeGesetz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §207a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtObsorgeGesetz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §212",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtObsorgeGesetz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §208",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtAufgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §210",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtAufgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §211",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KjhtAufgaben.lean"
       ]
     }
   ],
