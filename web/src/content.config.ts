@@ -16,7 +16,18 @@ const seiten = defineCollection({
     bereich: z.string(),   // ihr Name im Menü (für die Suche)
     art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle', 'steuern', 'grundrechte']),
     body: z.string().optional(),
-  }).refine((s) => (s.art === 'text') === (s.body !== undefined), 'body genau bei Seiten der Art „text“'),
+    // Text mit Einschüben: HTML-Teile, dazwischen Tabellen aus Daten (`einschub_teile` in site/build.py)
+    teile: z.array(z.union([
+      z.object({ html: z.string() }),
+      z.object({ tabelle: z.object({
+        klasse: z.string(), labels: z.boolean(),
+        spalten: z.array(z.object({ titel: z.string(), filter: z.string().nullable() })),
+        zeilen: z.array(z.object({ id: z.string().optional(), wahl: z.string().optional(), zellen: z.array(z.string()) })),
+      }) }),
+      z.object({ karten: z.object({ eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
+    ])).optional(),
+  }).refine((s) => (s.art === 'text') === ((s.body === undefined) !== (s.teile === undefined)),
+            'body oder teile genau bei Seiten der Art „text“'),
 });
 
 // Seiten „Gesetze“ (tools/gesetze_seite.py): je Gesetz die Gliederung und die Seiten seiner Einheiten mit allen Paragraphen.
