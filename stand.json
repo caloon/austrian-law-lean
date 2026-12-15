@@ -66003,6 +66003,526 @@
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
+      "nummer": "421",
+      "dokumentnummer": "NOR12018148",
+      "hash": "sha256:24cf73dc750b299ced4d3a49ffce1346e3b195cb4a3602044ecab308258a608d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/BaumEigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "423",
+      "dokumentnummer": "NOR12018150",
+      "hash": "sha256:d61aea56a3d3a401622501faa376ca8c0411067ca3f940dde8947b1154e4059d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "424",
+      "dokumentnummer": "NOR12018151",
+      "hash": "sha256:f5d8a6bd4dedde13ea2bb64ada20a74559e341e004a2a58ab0f54f1f493d30fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "426",
+      "dokumentnummer": "NOR12018153",
+      "hash": "sha256:93aa949923bcd896cb53204d62415b89e9c4ea5202d08cba0ffb86a40c1539eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "427",
+      "dokumentnummer": "NOR12018154",
+      "hash": "sha256:57664b94ab193cd8b74665c64eb55b2a62c6abe504ad015a0000811b793d9a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "428",
+      "dokumentnummer": "NOR12018155",
+      "hash": "sha256:59ae52354c401c325e48be0e12d44faffca5b623672a68eea44df52db9853ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "429",
+      "dokumentnummer": "NOR40162130",
+      "hash": "sha256:3334fb900a6461418e3bb85601302cac13845f1f165ab74f66fb03f7d7d0aad3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "430",
+      "dokumentnummer": "NOR12018157",
+      "hash": "sha256:4036a7dd251376919f1cdaf4f100f9d087c6491918399dd941c250dc68c66be4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UebergabeArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "433",
+      "dokumentnummer": "NOR12018160",
+      "hash": "sha256:35a088549550fbec665abadadbeba14882e83f17bc9431928ba2d9a4701d8f62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "434",
+      "dokumentnummer": "NOR12018161",
+      "hash": "sha256:d081dfcd8500fb58b103aa40a04c749e9ac60d400e8eecf60724c4f220e5ebee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "435",
+      "dokumentnummer": "NOR12018162",
+      "hash": "sha256:443182d25d6063c740e93e942bf1384be6794c0310b5ea3d29a858a18370edb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "436",
+      "dokumentnummer": "NOR12018163",
+      "hash": "sha256:0c94d10bdddf7154cea5d42dec1b0ae950234de81c3330944a72115d60344e3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "437",
+      "dokumentnummer": "NOR12018164",
+      "hash": "sha256:ba2e77f9b26d4d853c6e6b58e802bb8e1c4fbcbb70506aacbedfc1073e0f0518",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "438",
+      "dokumentnummer": "NOR12018165",
+      "hash": "sha256:c8a9ffaa0cb84ed33c2282ac419647ce3447ccf1ce6a567929c56babcff7cb98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vormerkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "439",
+      "dokumentnummer": "NOR12018166",
+      "hash": "sha256:cc1fdde5449e7eee66f771540912fd6d7caf6936e23efa0ed78e060be5b875c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vormerkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "441",
+      "dokumentnummer": "NOR12018168",
+      "hash": "sha256:19c3d76fad9481b41ed54ac71663990825dfefa46b5268e80ab67974d6f8c06e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EigentumFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "443",
+      "dokumentnummer": "NOR12018170",
+      "hash": "sha256:693aada1dc63e4006dfa9b962c2c266dc7336b7d11d491f0ee852f318136c189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EigentumFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "444",
+      "dokumentnummer": "NOR12018171",
+      "hash": "sha256:908e17f60d9e13680c0e8328eb086f36255c87cd7efccaa142ffe41e935e1f1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EigentumFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "445",
+      "dokumentnummer": "NOR12018172",
+      "hash": "sha256:fce2f1a9580d7bc6c1bb27496d0474045a94d14debbf935d4a4f21e6b1d74f13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "446",
+      "dokumentnummer": "NOR12018173",
+      "hash": "sha256:c030060993615af59c096c3543065068caaa1afda6e865f1a217bf84d967d25e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinverleibungUrkunde.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "450",
+      "dokumentnummer": "NOR12018177",
+      "hash": "sha256:a69ac0458c08af40ba06a70b09aeccc3714a44d2b039db436db6156e278a8541",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandErwerbArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "452",
+      "dokumentnummer": "NOR12018179",
+      "hash": "sha256:a327ea83cb0257b0e3eb7448fe56ac095cc3f6cdbe11a53e2e78429b09a19006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandErwerbArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "453",
+      "dokumentnummer": "NOR12018180",
+      "hash": "sha256:3ee3b418b5771d6ff12349dea36395d7845097c0051c629612d2e6e987f15f18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Vormerkung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "454",
+      "dokumentnummer": "NOR12018181",
+      "hash": "sha256:d6a1bcf93b4630604e9bbbb0ab1501e7690817bddc378bd9c7f1a2db87ba625a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Afterpfand.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "455",
+      "dokumentnummer": "NOR12018182",
+      "hash": "sha256:59a5f4a73c73fe9d365546712e918d1ea3eec3a62e898a64adcdc128c033c5c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Afterpfand.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "456",
+      "dokumentnummer": "NOR40070094",
+      "hash": "sha256:f224d0dbd2fe742a95a515a0448a99f44f04688ccdb447fbe047e56ad15f1050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandErwerbArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "457",
+      "dokumentnummer": "NOR12018184",
+      "hash": "sha256:04be9d575fbc1764419926062a44470f2e7ee097e1d357365a664a654a758450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandRechteGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "458",
+      "dokumentnummer": "NOR12018185",
+      "hash": "sha256:f0893ba2462eb76041f9f15e873be787ef7a79b65d2f582e5bc9def3cda93dca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandRechteGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "459",
+      "dokumentnummer": "NOR12018186",
+      "hash": "sha256:cb36bc7b4da87670139d2b1c11056d0342480924109916ad6c2b630cf4d4db38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandRechteGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "460",
+      "dokumentnummer": "NOR12018187",
+      "hash": "sha256:5ec4a3418324df9fad62179e62adc4144279605e18a57dac05af4c497f730856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Afterpfand.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "460a",
+      "dokumentnummer": "NOR40070096",
+      "hash": "sha256:008389af030b88a3701ecde4563b73611f2b8525d30a019769fe908c2ab112af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungAussergerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "461",
+      "dokumentnummer": "NOR12018188",
+      "hash": "sha256:99a7710ad19334104721ae13f10648ea13648738849c7827584c04d15413cd33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungGericht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "462",
+      "dokumentnummer": "NOR12018189",
+      "hash": "sha256:36b93cbe89f32cfd387797f2467fc8f47604aac48ef2853e4511b2a9f544a7a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungGericht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "463",
+      "dokumentnummer": "NOR12018190",
+      "hash": "sha256:f0a29ea11e0c2122405c52fc8969565d4e432baf3b0f6229289b264293c768da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungGericht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "464",
+      "dokumentnummer": "NOR12018191",
+      "hash": "sha256:9aa2bb6f2b145959552616ce9810a214d093abe22f3218bf5b95c3c6f5bdb814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungGericht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "465",
+      "dokumentnummer": "NOR12018192",
+      "hash": "sha256:d34750bee0ea8e7b8c4ac5ab4cd53212b3c0d19bee5d646ea0c1398f1552b4b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungGericht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "466",
+      "dokumentnummer": "NOR12018193",
+      "hash": "sha256:a60632cfb1b50d7883d906be734fa6cfd814f93c979a31eafa75fae130b989ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandRechteGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "466a",
+      "dokumentnummer": "NOR40070098",
+      "hash": "sha256:afdae3eb148da4e52ff43220e002b23e2667757bda3f9a2096d1defe7ef0810a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungAussergerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "466b",
+      "dokumentnummer": "NOR40070099",
+      "hash": "sha256:7b7612d5dd11fc996a2d6d3cea47418b0f178b124a2c2749c1e9a4eeab57f4e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungAussergerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "466c",
+      "dokumentnummer": "NOR40070100",
+      "hash": "sha256:f7da47568d46e2936b07888883755a84ba89b297eb49e2551ebd1c16593fdbed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PfandVerwertungAussergerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
       "nummer": "220",
       "dokumentnummer": "NOR40193014",
       "hash": "sha256:bf77d0ea84ac4561f0c8678198ce04aec18e73052c3c28f0b912019a34eb6d81",
