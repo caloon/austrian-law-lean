@@ -696,6 +696,7 @@ import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.Rezeptgebuehr
+import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.Faelle.Krankengeldbezug
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.ASVG.Arbeitsunfall
