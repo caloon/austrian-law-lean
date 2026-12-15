@@ -168,8 +168,10 @@ def rahmen263 : Strafrahmen := ⟨0, 6, some 360⟩
 structure TaeuschungBeiWahl where
   /-- Abs 1: Täuscht der Täter über Tatsachen? -/
   taeuschungUeberTatsachen : Wertung := .offen
-  /-- Abs 1: Bewirkt oder versucht er zu bewirken, dass der andere bei der Stimmabgabe über den Inhalt seiner Erklärung irrt oder gegen seinen Willen eine ungültige Stimme abgibt? -/
-  irrtumOderUngueltigeStimme : Wertung := .offen
+  /-- Abs 1, erste Alternative: Bewirkt oder versucht er zu bewirken, dass der andere bei der Stimmabgabe über den Inhalt seiner Erklärung irrt? -/
+  irrtumUeberInhalt : Wertung := .offen
+  /-- Abs 1, zweite Alternative: Bewirkt oder versucht er zu bewirken, dass der andere gegen seinen Willen eine ungültige Stimme abgibt? -/
+  ungueltigeStimme : Wertung := .offen
   /-- Abs 2: Täuscht der Täter über einen die Durchführung der Wahl oder Volksabstimmung betreffenden Umstand? -/
   taeuschungUeberUmstand : Wertung := .offen
   /-- Abs 2: Bewirkt oder versucht er zu bewirken, dass der andere die Stimmabgabe unterlässt? -/
@@ -181,7 +183,7 @@ structure TaeuschungBeiWahl where
     @key p263/abs1, p263/abs2 -/
 def TaeuschungBeiWahl.tatbestand (t : TaeuschungBeiWahl) : Wertung :=
   und (ofBool t.gegenueberNatuerlicherPerson)
-    (oder (und t.taeuschungUeberTatsachen t.irrtumOderUngueltigeStimme)
+    (oder (und t.taeuschungUeberTatsachen (oder t.irrtumUeberInhalt t.ungueltigeStimme))
           (und t.taeuschungUeberUmstand t.stimmabgabeUnterlassen))
 
 /-- Prüfung des § 263.
@@ -202,8 +204,10 @@ theorem taeuschung_abs2_genuegt :
 
 /-- **Satz (Abs 1 genügt):** Ebenso Abs 1 allein. -/
 theorem taeuschung_abs1_genuegt :
-    ({ taeuschungUeberTatsachen := .ja, irrtumOderUngueltigeStimme := .ja, gegenueberNatuerlicherPerson := true } : TaeuschungBeiWahl).beurteile
-      = .tatbestandErfuellt rahmen263 := rfl
+    ({ taeuschungUeberTatsachen := .ja, irrtumUeberInhalt := .ja, gegenueberNatuerlicherPerson := true } : TaeuschungBeiWahl).beurteile
+      = .tatbestandErfuellt rahmen263 ∧
+    ({ taeuschungUeberTatsachen := .ja, irrtumUeberInhalt := .nein, ungueltigeStimme := .ja, gegenueberNatuerlicherPerson := true } : TaeuschungBeiWahl).beurteile
+      = .tatbestandErfuellt rahmen263 := ⟨rfl, rfl⟩
 
 /-- **Satz (keine natürliche Person):** Wirkt die Täuschung nicht auf eine natürliche Person, ist der Tatbestand nicht erfüllt, auch wenn alle anderen Merkmale offen sind (Nein schlägt Offen; Analogie zu RS0093208). -/
 theorem taeuschung_keine_person_kein_tatbestand :
@@ -215,7 +219,7 @@ theorem taeuschung_offen_nie_straflos :
 
 /-- **Satz (nur ein Teil der Merkmale):** Täuschung ohne (versuchte) Wirkung und ohne zweite Alternative ist nicht strafbar nach Abs 1. -/
 theorem taeuschung_ohne_erfolg :
-    ({ taeuschungUeberTatsachen := .ja, irrtumOderUngueltigeStimme := .nein, taeuschungUeberUmstand := .nein,
+    ({ taeuschungUeberTatsachen := .ja, irrtumUeberInhalt := .nein, ungueltigeStimme := .nein, taeuschungUeberUmstand := .nein,
        gegenueberNatuerlicherPerson := true } : TaeuschungBeiWahl).beurteile = .keinTatbestand := rfl
 
 /-! ### § 264: Verbreitung falscher Nachrichten bei einer Wahl oder Volksabstimmung -/

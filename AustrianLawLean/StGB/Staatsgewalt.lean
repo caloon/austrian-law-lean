@@ -39,7 +39,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 * § 269 Abs 4 nennt nur Abs 1 („Der Täter ist nach Abs. 1 nicht zu bestrafen“). Für die Nötigung zu einer Amtshandlung (Abs 2) sagt der Text nichts; das Modell wendet die Ausnahme dort nicht an. §§ 270, 271, 272 und 273 verweisen dagegen jeweils auf Abs 4 („gilt entsprechend“).
 * § 269 Abs 2 sagt „Ebenso ist zu bestrafen“; das Modell nimmt den Rahmen des Abs 1 einschließlich der Erhöhung bei schwerer Nötigung.
 * § 271 Abs 3, § 272 Abs 3 und § 273 Abs 3 sprechen davon, dass die Behörde „von seinem Verschulden erfahren“ hat; was als „Erfahren“ gilt, sagt der Text nicht (Wertung).
-* § 269 Abs 1 verlangt bei der Behörde „durch Drohung mit Gewalt“, beim Beamten „mit Gewalt oder durch gefährliche Drohung“; das Modell führt beides in einer Wertung `drohung` und nennt die Unterscheidung im Docstring.
+* § 269 Abs 1 verlangt bei der Behörde „durch Drohung mit Gewalt“, beim Beamten „mit Gewalt oder durch gefährliche Drohung“; das Modell trennt beides nach dem Adressaten: Drohung mit Gewalt nur gegen die Behörde, gefährliche Drohung nur gegen den Beamten.
 
 ## Befunde
 
@@ -148,6 +148,15 @@ inductive Handlung where
   | noetigen
   deriving DecidableEq, Repr
 
+/-- Der Adressat: die Behörde (Gewalt oder Drohung mit Gewalt) oder der Beamte (Gewalt oder gefährliche Drohung).
+    @key p269/abs1, p269/abs2 -/
+inductive Adressat where
+  /-- Gegen eine Behörde: Gewalt oder Drohung mit Gewalt. -/
+  | behoerde
+  /-- Gegen einen Beamten: Gewalt oder gefährliche Drohung. -/
+  | beamter
+  deriving DecidableEq, Repr
+
 /-- Der Rahmen nach der Frage der schweren Nötigung: ja schwerer Rahmen, nein Grundrahmen, offen unbekannt.
     @key p269/abs1 -/
 def rahmenNachNoetigung : Wertung → Option Strafrahmen
@@ -160,10 +169,14 @@ def rahmenNachNoetigung : Wertung → Option Strafrahmen
 structure Widerstand where
   /-- Abs 1 (hindern) oder Abs 2 (nötigen). -/
   handlung : Handlung
+  /-- Der Adressat (Tatsache): Behörde oder Beamter. -/
+  adressat : Adressat
   /-- Gewalt (Entfaltung physischer Kraft in an sich zur Überwindung der Gegenwirkung geeigneter Intensität, RS0094001). Bloß passiver Widerstand ist keine Gewalt (RS0095752). -/
   gewalt : Wertung := .offen
-  /-- Drohung: gegen die Behörde Drohung mit Gewalt, gegen den Beamten gefährliche Drohung. -/
-  drohung : Wertung := .offen
+  /-- Nur gegen die Behörde: Drohung mit Gewalt? -/
+  drohungMitGewalt : Wertung := .offen
+  /-- Nur gegen den Beamten: gefährliche Drohung? -/
+  gefaehrlicheDrohung : Wertung := .offen
   /-- Wird die Behörde oder der Beamte dadurch an einer Amtshandlung gehindert (Abs 1) beziehungsweise zu einer Amtshandlung genötigt (Abs 2)? -/
   hindertOderNoetigt : Wertung := .offen
   /-- Die Amtshandlung nach Abs 3. -/
@@ -176,7 +189,7 @@ structure Widerstand where
 /-- Der Tatbestand: (Gewalt oder Drohung), Hindern oder Nötigen, Amtshandlung nach Abs 3.
     @key p269/abs1, p269/abs2, p269/abs3 -/
 def Widerstand.tatbestand (w : Widerstand) : Wertung :=
-  und (oder w.gewalt w.drohung) (und w.hindertOderNoetigt w.amtshandlung.vorliegt)
+  und (oder w.gewalt (match w.adressat with | .behoerde => w.drohungMitGewalt | .beamter => w.gefaehrlicheDrohung)) (und w.hindertOderNoetigt w.amtshandlung.vorliegt)
 
 /-- Prüfung des § 269: Der Rahmen kommt aus der Frage der schweren Nötigung (auch für Abs 2: „Ebenso“); die Ausnahme des Abs 4 gilt nur für Abs 1 (Wortlaut „nach Abs. 1“).
     @key p269/abs1, p269/abs2, p269/abs4 -/
@@ -187,8 +200,8 @@ def Widerstand.beurteile (w : Widerstand) : Ergebnis :=
      | .noetigen => .nein)
 
 /-- Beispiel: Gewalt, Hinderung und Amtshandlung bejaht, schwere Nötigung und Ausnahme verneint. -/
-def musterWiderstand (h : Handlung) : Widerstand :=
-  { handlung := h, gewalt := .ja, hindertOderNoetigt := .ja,
+def musterWiderstand (h : Handlung) (a : Adressat := .beamter) : Widerstand :=
+  { handlung := h, adressat := a, gewalt := .ja, hindertOderNoetigt := .ja,
     amtshandlung := { organHoheitsverwaltungOderGerichtsbarkeit := .ja, befehlsOderZwangsgewalt := .ja },
     schwereNoetigung := .nein, ausnahme := { ihrerArtNachNichtBerechtigt := .nein, verstoesstGegenStrafgesetz := .nein } }
 
@@ -206,10 +219,14 @@ theorem widerstand_rahmen :
     { musterWiderstand .hindern with schwereNoetigung := .offen }.beurteile = .tatbestandRahmenOffen := by
   decide
 
-/-- **Satz (Drohung genügt statt Gewalt):** Gewalt oder Drohung; fehlen beide (Nein), kein Tatbestand. -/
+/-- **Satz (Drohung genügt statt Gewalt):** Gewalt oder Drohung, und zwar gegen die Behörde Drohung mit Gewalt, gegen den Beamten gefährliche Drohung (die jeweils andere genügt nicht); fehlen beide (Nein), kein Tatbestand. -/
 theorem widerstand_gewalt_oder_drohung :
-    { musterWiderstand .hindern with gewalt := .nein, drohung := .ja }.beurteile = .tatbestandErfuellt rahmen269 ∧
-    { musterWiderstand .hindern with gewalt := .nein, drohung := .nein }.beurteile = .keinTatbestand := by
+    { musterWiderstand .hindern with gewalt := .nein, gefaehrlicheDrohung := .ja }.beurteile = .tatbestandErfuellt rahmen269 ∧
+    { musterWiderstand .hindern with gewalt := .nein, gefaehrlicheDrohung := .nein }.beurteile = .keinTatbestand ∧
+    { musterWiderstand .hindern .behoerde with gewalt := .nein, drohungMitGewalt := .ja }.beurteile = .tatbestandErfuellt rahmen269 ∧
+    { musterWiderstand .hindern .behoerde with gewalt := .nein, drohungMitGewalt := .nein }.beurteile = .keinTatbestand ∧
+    { musterWiderstand .hindern .behoerde with gewalt := .nein, drohungMitGewalt := .nein, gefaehrlicheDrohung := .ja }.beurteile = .keinTatbestand ∧
+    { musterWiderstand .hindern with gewalt := .nein, drohungMitGewalt := .ja, gefaehrlicheDrohung := .nein }.beurteile = .keinTatbestand := by
   decide
 
 /-- **Satz (Ausnahme des Abs 4):** Bei Abs 1 genügt jede der beiden Alternativen für „nicht zu bestrafen“, auch bei erfülltem Tatbestand; ist die Ausnahme offen, bleibt das Ergebnis offen. -/
@@ -226,8 +243,8 @@ theorem widerstand_abs2_ohne_ausnahme :
 
 /-- **Satz (Nein schlägt Offen; offen ist nicht straflos):** Ohne Amtshandlung ist der Tatbestand nicht erfüllt, auch wenn alles andere offen ist; ohne Angaben bleibt das Ergebnis offen. -/
 theorem widerstand_offen_nie_straflos :
-    ({ handlung := .hindern, amtshandlung := { organHoheitsverwaltungOderGerichtsbarkeit := .nein } } : Widerstand).beurteile = .keinTatbestand ∧
-    ({ handlung := .hindern } : Widerstand).beurteile = .offen := by
+    ({ handlung := .hindern, adressat := .beamter, amtshandlung := { organHoheitsverwaltungOderGerichtsbarkeit := .nein } } : Widerstand).beurteile = .keinTatbestand ∧
+    ({ handlung := .hindern, adressat := .beamter } : Widerstand).beurteile = .offen := by
   decide
 
 /-! ### § 270: Tätlicher Angriff auf einen Beamten -/

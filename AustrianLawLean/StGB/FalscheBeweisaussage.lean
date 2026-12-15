@@ -42,7 +42,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 * **Rahmen (`beweisaussage_rahmen_grenzen`):** § 288 Abs 1 bis drei Jahre, mit Eid sechs Monate bis fünf Jahre; § 289 bis ein Jahr oder 720 Tagessätze; § 292 Abs 1 bis drei Jahre, Abs 2 bis ein Jahr oder 720 Tagessätze.
 * **Stellen und Rollen (`rolle_nach_stelle`, `beweisaussage_vor_gericht`, `beweisaussage_verwaltung`):** Vor Gericht, Untersuchungsausschuss und Disziplinarbehörde Zeuge, Auskunftsperson (soweit nicht Partei) und Sachverständiger; im Ermittlungsverfahren nur Zeuge und Sachverständiger; vor der Verwaltungsbehörde (Hoheitsverwaltung) nur Zeuge und Sachverständiger.
 * **Eid (`beweisaussage_eid`):** Unter Eid oder mit Eid bekräftigt hebt den Rahmen; bleibt die Eidesfrage offen, steht der Rahmen nicht fest.
-* **Aussagenotstand (`aussagenotstand_abs1`, `aussagenotstand_abs1a`, `aussagenotstand_ohne_befreiung`, `aussagenotstand_zumutbar`, `angehoeriger_ehe_bleibt`):** Der Täter ist nicht zu bestrafen, wenn er (zu Abwendung der Nachteile) falsch aussagt, vom Zeugnis befreit war oder hätte befreit werden können und eine der drei Ziffern vorliegt; ohne Befreiungsmöglichkeit gibt es keinen Aussagenotstand (RS0089370). Ist die Wahrheit zuzumuten (Abs 3), ist der Täter zu bestrafen. Abs 1a gilt ohne die Voraussetzungen des Abs 1 und ohne Abs 3 (RS0130508). Die Angehörigeneigenschaft durch Ehe bleibt aufrecht (Abs 2).
+* **Aussagenotstand (`aussagenotstand_abs1`, `aussagenotstand_abs1a`, `aussagenotstand_ohne_befreiung`, `aussagenotstand_zumutbar`):** Der Täter ist nicht zu bestrafen, wenn er (zu Abwendung der Nachteile) falsch aussagt, vom Zeugnis befreit war oder hätte befreit werden können und eine der drei Ziffern vorliegt; ohne Befreiungsmöglichkeit gibt es keinen Aussagenotstand (RS0089370). Ist die Wahrheit zuzumuten (Abs 3), ist der Täter zu bestrafen. Abs 1a gilt ohne die Voraussetzungen des Abs 1 und ohne Abs 3 (RS0130508).
 * **Tätige Reue (`reue_richtigstellung`):** Nur wer die unwahre Erklärung vor Beendigung der Vernehmung richtigstellt, ist nicht zu bestrafen; danach nicht.
 * **Eine Aussage (`anzahl_beweisaussagen`):** Alle falschen Angaben einer Vernehmung sind eine falsche Beweisaussage (RS0096208).
 * **Herbeiführung (`verleitung_merkmale`):** Täuschung über Tatsachen und gutgläubig abgelegte unrichtige Aussage; Rahmen nach Gericht und Verwaltungsbehörde unterschieden.
@@ -55,6 +55,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 ## Nicht modelliert
 
 * Vorsatz im Einzelnen (§ 5), der Begriff „Angehöriger“ (§ 72), die Verfahrensvorschriften über die förmliche Vernehmung, den Eid und die Entschlagung (StPO), der Begriff der Verwaltungsbehörde außer als Wertung.
+* § 288 Abs 2 Satz 1 dritte Alternative („sonst einen in den Gesetzen vorgesehenen Eid vor Gericht falsch schwört“): Die gesetzlich vorgesehenen Eide sind nicht aufgezählt; eine andere Rolle (`Rolle.andere`) ergibt bei Eid an einer Stelle mit Eid das Ergebnis offen (`beweisaussage_andere_rolle`), nie „kein Tatbestand“.
+* § 290 Abs 2 (Angehörigeneigenschaft nach Ende der Ehe): im Befund zu `umNachteilAbzuwenden` enthalten, ohne eigenes Ergebnis.
 * Konkurrenzen, Beteiligung, Versuch, Strafzumessung und Tagessatzhöhe.
 * Die Rechtsprechung zur Beweiswürdigung von Zeugenaussagen.
 
@@ -159,6 +161,14 @@ def eidMoeglich : Stelle → Bool
   | .disziplinarbehoerde => true
   | _ => false
 
+/-- Die Rolle als Wertung: Eine erfasste Rolle ist `ja`. Eine andere Rolle (weder Zeuge noch Auskunftsperson noch Sachverständiger) kommt nur über die dritte Alternative des Abs 2 Satz 1 in Betracht („sonst einen in den Gesetzen vorgesehenen Eid vor Gericht falsch schwört“), und nur dort, wo ein Eid möglich ist: ohne Eid (Nein) ist sie nicht erfasst, sonst bleibt es offen, weil das Modell die gesetzlich vorgesehenen Eide nicht aufzählt. An Stellen ohne Eid ist eine andere Rolle nicht erfasst.
+    @key p288/abs1, p288/abs2/satz1, p288/abs3, p288/abs4, p289/t1 -/
+def rolleWertung (s : Stelle) (r : Rolle) (eid : Wertung) : Wertung :=
+  match rolleErfasst s r, r with
+  | true, _ => .ja
+  | false, .andere => if eidMoeglich s then und eid .offen else .nein
+  | false, _ => .nein
+
 /-- Die falsche Beweisaussage nach §§ 288, 289.
     @key p288/abs1, p288/abs2/satz1, p288/abs2/satz2, p288/abs3, p288/abs4, p289/t1 -/
 structure Aussage where
@@ -182,8 +192,8 @@ structure Aussage where
 /-- Der Tatbestand des § 288 oder § 289: Stelle, Rolle, Vernehmung (außer beim Sachverständigen), Falschheit und bei der Verwaltungsbehörde die Hoheitsverwaltung.
     @key p288/abs1, p288/abs3, p288/abs4, p289/t1 -/
 def Aussage.tatbestand (a : Aussage) : Wertung :=
-  und (ofBool (rolleErfasst a.stelle a.rolle))
-    (und (match a.rolle with | .sachverstaendiger => .ja | _ => a.foermlicheVernehmung)
+  und (rolleWertung a.stelle a.rolle a.eid)
+    (und (match a.rolle with | .sachverstaendiger | .andere => .ja | _ => a.foermlicheVernehmung)
       (und a.falsch (match a.stelle with | .verwaltungsbehoerde => a.hoheitsverwaltung | _ => .ja)))
 
 /-- Der Rahmen: § 289 vor der Verwaltungsbehörde; § 288 Abs 2 bei Eid (soweit möglich), sonst Abs 1; bleibt der Eid offen, steht der Rahmen nicht fest.
@@ -229,7 +239,7 @@ theorem beweisaussage_rahmen_grenzen :
     rahmen292Abs2.geldstrafeZulaessig 720 = true ∧ rahmen292Abs2.geldstrafeZulaessig 721 = false := by
   decide
 
-/-- **Satz (Rollen nach Stelle):** Die Auskunftsperson ist erfasst, soweit sie nicht Partei ist, nicht im Ermittlungsverfahren und nicht vor der Verwaltungsbehörde; Zeuge und Sachverständiger überall; andere Rollen und Stellen nie. -/
+/-- **Satz (Rollen nach Stelle):** Die Auskunftsperson ist erfasst, soweit sie nicht Partei ist, nicht im Ermittlungsverfahren und nicht vor der Verwaltungsbehörde; Zeuge und Sachverständiger überall; andere Stellen nie; zu einer anderen Rolle siehe `beweisaussage_andere_rolle`. -/
 theorem rolle_nach_stelle :
     rolleErfasst .gericht (.auskunftsperson false) = true ∧ rolleErfasst .gericht (.auskunftsperson true) = false ∧
     rolleErfasst .untersuchungsausschuss (.auskunftsperson false) = true ∧
@@ -274,6 +284,15 @@ theorem beweisaussage_ausnahmen :
     { musterAussage with notstand := .ja, falsch := .nein }.beurteile = .keinTatbestand := by
   decide
 
+/-- **Satz (andere Rolle, dritte Alternative des Abs 2):** Wer weder Zeuge noch Auskunftsperson noch Sachverständiger ist, ist nicht von vornherein ausgeschlossen: Wo ein Eid möglich ist und geschworen wird, bleibt das Ergebnis offen (die gesetzlich vorgesehenen Eide sind nicht aufgezählt); ohne Eid oder an einer Stelle ohne Eid ist der Tatbestand nicht erfüllt. -/
+theorem beweisaussage_andere_rolle :
+    { musterAussage with rolle := .andere, eid := .ja }.beurteile = .offen ∧
+    { musterAussage with rolle := .andere, eid := .offen }.beurteile = .offen ∧
+    { musterAussage with rolle := .andere, eid := .nein }.beurteile = .keinTatbestand ∧
+    { musterAussage with rolle := .andere, eid := .ja, stelle := .ermittlungsverfahren }.beurteile = .keinTatbestand ∧
+    { musterAussage with rolle := .andere, eid := .ja, falsch := .nein }.beurteile = .keinTatbestand := by
+  decide
+
 /-- **Satz (offen ist nicht straflos):** Ohne Angaben bleibt das Ergebnis offen. -/
 theorem beweisaussage_offen_nie_straflos :
     ({ stelle := .gericht, rolle := .zeuge } : Aussage).beurteile = .offen := by
@@ -289,22 +308,9 @@ theorem anzahl_beweisaussagen :
 
 /-! ### § 290: Aussagenotstand -/
 
-/-- Die Herkunft der Angehörigeneigenschaft: durch Ehe oder eingetragene Partnerschaft begründet (`besteht` sagt, ob sie noch besteht), oder anders begründet.
-    @key p290/abs2 -/
-inductive Herkunft where
-  | eheOderPartnerschaft (besteht : Bool)
-  | andere
-  deriving DecidableEq, Repr
-
-/-- Abs 2: Die durch Ehe oder eingetragene Partnerschaft begründete Eigenschaft als Angehöriger bleibt aufrecht, auch wenn die Ehe oder Partnerschaft nicht mehr besteht; sonst entscheidet die übrige Wertung.
-    @key p290/abs2 -/
-def angehoerigerBleibt (h : Herkunft) (sonst : Wertung) : Wertung :=
-  match h with
-  | .eheOderPartnerschaft _ => .ja
-  | .andere => sonst
-
 /-- Der Aussagenotstand.
-    @key p290/abs1/satz1, p290/abs1/z1, p290/abs1/z2, p290/abs1/z3, p290/abs1a, p290/abs2, p290/abs3 -/
+    @key p290/abs1/satz1, p290/abs1/z1, p290/abs1/z2, p290/abs1/z3, p290/abs1a, p290/abs3
+    @nicht-modelliert p290/abs2: Die Angehörigeneigenschaft (auch nach Ende der Ehe oder eingetragenen Partnerschaft) steckt in der Wertung `umNachteilAbzuwenden`; Abs 2 stellt nur klar, dass die Eigenschaft nach dem Ende der Ehe bleibt, und hat kein eigenes Ergebnis. -/
 structure Aussagenotstand where
   /-- Legt der Täter die falsche Beweisaussage ab, um von sich oder einem Angehörigen Schande oder die Gefahr strafrechtlicher Verfolgung oder eines unmittelbaren und bedeutenden vermögensrechtlichen Nachteils abzuwenden? -/
   umNachteilAbzuwenden : Wertung := .offen
@@ -318,8 +324,17 @@ structure Aussagenotstand where
   z3 : Wertung := .offen
   /-- Abs 3: Ist es ihm insbesondere im Hinblick auf den einem anderen drohenden Nachteil dennoch zuzumuten, wahrheitsgemäß auszusagen? -/
   zumutbar : Wertung := .offen
-  /-- Abs 1a: Geht es um die Beweisaussage im Verfahren vor einem Untersuchungsausschuss (§ 288 Abs 3), hat sich die Untersuchung gemäß Art 53 B-VG gegen ihn gerichtet und hat er sie abgelegt, um die Gefahr strafrechtlicher Verfolgung von sich abzuwenden? -/
-  abs1a : Wertung := .offen
+  /-- Abs 1a: Wurde die Beweisaussage im Verfahren vor einem Untersuchungsausschuss des Nationalrates abgelegt (§ 288 Abs 3)? -/
+  imUntersuchungsausschuss : Wertung := .offen
+  /-- Abs 1a: Hat sich die Untersuchung des Ausschusses gemäß Art 53 B-VG gegen ihn gerichtet? -/
+  untersuchungGegenIhn : Wertung := .offen
+  /-- Abs 1a: Hat er die falsche Beweisaussage abgelegt, um die Gefahr strafrechtlicher Verfolgung von sich abzuwenden? -/
+  absichtEigeneVerfolgungAbzuwenden : Wertung := .offen
+
+/-- Die Voraussetzungen des Abs 1a: Untersuchungsausschuss, Untersuchung gegen ihn nach Art 53 B-VG und die Absicht, die eigene Verfolgung abzuwenden.
+    @key p290/abs1a -/
+def Aussagenotstand.abs1a (n : Aussagenotstand) : Wertung :=
+  und n.imUntersuchungsausschuss (und n.untersuchungGegenIhn n.absichtEigeneVerfolgungAbzuwenden)
 
 /-- Die Voraussetzungen des Abs 1: Absicht der Abwendung, Befreiungsmöglichkeit und eine der drei Ziffern.
     @key p290/abs1/satz1, p290/abs1/z1, p290/abs1/z2, p290/abs1/z3 -/
@@ -336,29 +351,26 @@ theorem aussagenotstand_abs1 :
     ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .ja, zumutbar := .nein } : Aussagenotstand).entschuldigt = .ja ∧
     ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .nein, z2 := .ja, zumutbar := .nein } : Aussagenotstand).entschuldigt = .ja ∧
     ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .nein, z2 := .nein, z3 := .ja, zumutbar := .nein } : Aussagenotstand).entschuldigt = .ja ∧
-    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .nein, z2 := .nein, z3 := .nein, zumutbar := .nein, abs1a := .nein } : Aussagenotstand).entschuldigt = .nein := by
+    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .nein, z2 := .nein, z3 := .nein, zumutbar := .nein, imUntersuchungsausschuss := .nein } : Aussagenotstand).entschuldigt = .nein := by
   decide
 
 /-- **Satz (ohne Befreiungsmöglichkeit kein Aussagenotstand, RS0089370):** Fehlt die Befreiungsmöglichkeit (Nein), gibt es keinen Aussagenotstand nach Abs 1, auch wenn alles andere bejaht ist. -/
 theorem aussagenotstand_ohne_befreiung :
-    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .nein, z1 := .ja, zumutbar := .nein, abs1a := .nein } : Aussagenotstand).entschuldigt = .nein := by
+    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .nein, z1 := .ja, zumutbar := .nein, imUntersuchungsausschuss := .nein } : Aussagenotstand).entschuldigt = .nein := by
   decide
 
 /-- **Satz (Zumutbarkeit, Abs 3):** Ist die Wahrheit zuzumuten, bleibt der Täter trotz der Voraussetzungen des Abs 1 strafbar; ist die Frage offen, bleibt das Ergebnis offen. -/
 theorem aussagenotstand_zumutbar :
-    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .ja, zumutbar := .ja, abs1a := .nein } : Aussagenotstand).entschuldigt = .nein ∧
-    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .ja, zumutbar := .offen, abs1a := .nein } : Aussagenotstand).entschuldigt = .offen := by
+    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .ja, zumutbar := .ja, imUntersuchungsausschuss := .nein } : Aussagenotstand).entschuldigt = .nein ∧
+    ({ umNachteilAbzuwenden := .ja, befreiungsmoeglich := .ja, z1 := .ja, zumutbar := .offen, imUntersuchungsausschuss := .nein } : Aussagenotstand).entschuldigt = .offen := by
   decide
 
-/-- **Satz (Abs 1a, RS0130508):** Der Notstand des Untersuchungsausschusses entschuldigt ohne die Voraussetzungen des Abs 1 und ohne die Abwägung des Abs 3. -/
+/-- **Satz (Abs 1a, RS0130508):** Der Notstand des Untersuchungsausschusses entschuldigt ohne die Voraussetzungen des Abs 1 und ohne die Abwägung des Abs 3; fehlt eine seiner drei Voraussetzungen (Nein), entschuldigt er nicht. -/
 theorem aussagenotstand_abs1a :
-    ({ abs1a := .ja, befreiungsmoeglich := .nein, zumutbar := .ja } : Aussagenotstand).entschuldigt = .ja := by
-  decide
-
-/-- **Satz (Angehörige, Abs 2):** Die durch Ehe oder Partnerschaft begründete Eigenschaft bleibt aufrecht, ob die Ehe besteht oder nicht; bei anderer Herkunft entscheidet die übrige Wertung. -/
-theorem angehoeriger_ehe_bleibt :
-    angehoerigerBleibt (.eheOderPartnerschaft true) .nein = .ja ∧ angehoerigerBleibt (.eheOderPartnerschaft false) .nein = .ja ∧
-    angehoerigerBleibt .andere .nein = .nein ∧ angehoerigerBleibt .andere .offen = .offen := by
+    ({ imUntersuchungsausschuss := .ja, untersuchungGegenIhn := .ja, absichtEigeneVerfolgungAbzuwenden := .ja, befreiungsmoeglich := .nein, zumutbar := .ja } : Aussagenotstand).entschuldigt = .ja ∧
+    ({ imUntersuchungsausschuss := .nein, untersuchungGegenIhn := .ja, absichtEigeneVerfolgungAbzuwenden := .ja, befreiungsmoeglich := .nein, zumutbar := .ja } : Aussagenotstand).entschuldigt = .nein ∧
+    ({ imUntersuchungsausschuss := .ja, untersuchungGegenIhn := .nein, absichtEigeneVerfolgungAbzuwenden := .ja, befreiungsmoeglich := .nein, zumutbar := .ja } : Aussagenotstand).entschuldigt = .nein ∧
+    ({ imUntersuchungsausschuss := .ja, untersuchungGegenIhn := .ja, absichtEigeneVerfolgungAbzuwenden := .nein, befreiungsmoeglich := .nein, zumutbar := .ja } : Aussagenotstand).entschuldigt = .nein := by
   decide
 
 /-! ### § 291: Tätige Reue -/

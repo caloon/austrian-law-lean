@@ -88,9 +88,12 @@ def rahmen286 : Strafrahmen := ⟨0, 24, none⟩
 /-- Die Schwelle des Abs 1: Die Tat ist mit einer ein Jahr (zwölf Monate) übersteigenden Freiheitsstrafe bedroht (Obergrenze des Strafrahmens, Annahme). -/
 def uebersteigtEinJahr (hoechststrafeMonate : Nat) : Bool := decide (12 < hoechststrafeMonate)
 
-/-- Abs 1 Satz 2: Die Strafe darf nach Maß nicht strenger sein als die für die nicht verhinderte Tat (Obergrenze `tatHoechst` in Monaten), und liegt im Rahmen des Satzes 1.
+/-- Abs 1 Satz 2: Die Strafe darf nach Maß nicht strenger sein als die für die nicht verhinderte Tat (Obergrenze `tatHoechst` in Monaten); der Rahmen des Ergebnisses hat daher als Obergrenze das kleinere von 24 Monaten (Satz 1) und `tatHoechst`.
     @key p286/abs1/satz2 -/
-def strafeZulaessig (tatHoechst m : Nat) : Bool := rahmen286.zulaessig m && decide (m ≤ tatHoechst)
+def rahmen286Gedeckelt (tatHoechst : Nat) : Strafrahmen := ⟨0, min 24 tatHoechst, none⟩
+
+/-- Ist eine Freiheitsstrafe von `m` Monaten zulässig (Satz 1 und Deckel des Satzes 2)? -/
+def strafeZulaessig (tatHoechst m : Nat) : Bool := (rahmen286Gedeckelt tatHoechst).zulaessig m
 
 /-- Die Unterlassung der Verhinderung.
     @key p286/abs1/satz1, p286/abs2 -/
@@ -125,10 +128,10 @@ def Unterlassen.tatbestand (u : Unterlassen) : Wertung :=
 def Unterlassen.ausschluss (u : Unterlassen) : Wertung :=
   oder u.abs2Z1 (oder u.abs2Z2 u.abs2Z3)
 
-/-- Prüfung des § 286.
-    @key p286/abs1/satz1, p286/abs2 -/
+/-- Prüfung des § 286 mit dem Deckel des Satzes 2 im Rahmen.
+    @key p286/abs1/satz1, p286/abs1/satz2, p286/abs2 -/
 def Unterlassen.beurteile (u : Unterlassen) : Ergebnis :=
-  auswerten u.tatbestand rahmen286 u.ausschluss
+  auswerten u.tatbestand (rahmen286Gedeckelt u.tatHoechststrafeMonate) u.ausschluss
 
 /-- Beispiel: Tat mit der Obergrenze `m` Monate, alle Merkmale bejaht, alle Ausschlussgründe verneint. -/
 def musterUnterlassen (m : Nat) : Unterlassen :=
@@ -143,7 +146,7 @@ theorem unterlassen_rahmen_grenzen :
 /-- **Satz (Schwelle beidseitig):** Zwölf Monate übersteigen ein Jahr nicht, dreizehn schon; entsprechend das Ergebnis. -/
 theorem unterlassen_schwelle :
     uebersteigtEinJahr 12 = false ∧ uebersteigtEinJahr 13 = true ∧
-    (musterUnterlassen 12).beurteile = .keinTatbestand ∧ (musterUnterlassen 13).beurteile = .tatbestandErfuellt rahmen286 := by
+    (musterUnterlassen 12).beurteile = .keinTatbestand ∧ (musterUnterlassen 13).beurteile = .tatbestandErfuellt (rahmen286Gedeckelt 13) := by
   decide
 
 /-- **Satz (Deckel, beidseitig):** Für eine Tat mit Obergrenze 18 Monate sind 18 Monate zulässig, 19 nicht; für eine schwere Tat gilt die Grenze von 24 Monaten. -/
@@ -157,7 +160,7 @@ theorem unterlassen_abs2 :
     { musterUnterlassen 13 with abs2Z1 := .ja }.beurteile = .nichtZuBestrafen ∧
     { musterUnterlassen 13 with abs2Z2 := .ja }.beurteile = .nichtZuBestrafen ∧
     { musterUnterlassen 13 with abs2Z3 := .ja }.beurteile = .nichtZuBestrafen ∧
-    (musterUnterlassen 13).beurteile = .tatbestandErfuellt rahmen286 ∧
+    (musterUnterlassen 13).beurteile = .tatbestandErfuellt (rahmen286Gedeckelt 13) ∧
     { musterUnterlassen 13 with abs2Z3 := .offen }.beurteile = .offen := by
   decide
 
@@ -234,14 +237,18 @@ def Volltrunkenheit.tatbestand (v : Volltrunkenheit) : Wertung :=
   und (und v.versetztSichInRausch v.ueberwiegendBerauschung)
     (und v.rauschSchliesstZurechnungsfaehigkeitAus v.rauschtatVerbrechenOderVergehen)
 
-/-- Prüfung des § 287.
-    @key p287/abs1/satz1 -/
-def Volltrunkenheit.beurteile (v : Volltrunkenheit) : Ergebnis :=
-  auswerten v.tatbestand rahmen287 .nein
-
-/-- Abs 1 Satz 2: Die Strafe darf nach Maß nicht strenger sein als die für die im Rausch begangene Tat (Obergrenze `tatHoechst`), und liegt im Rahmen des Satzes 1.
+/-- Abs 1 Satz 2: Die Strafe darf nach Maß nicht strenger sein als die für die im Rausch begangene Tat (Obergrenze `tatHoechst`). Der Rahmen des Ergebnisses hat als Obergrenze das kleinere von 36 Monaten (Satz 1) und `tatHoechst`.
     @key p287/abs1/satz2 -/
-def rauschStrafeZulaessig (tatHoechst m : Nat) : Bool := rahmen287.zulaessig m && decide (m ≤ tatHoechst)
+def rahmen287Gedeckelt (tatHoechst : Nat) : Strafrahmen := ⟨0, min 36 tatHoechst, none⟩
+
+/-- Ist eine Freiheitsstrafe von `m` Monaten zulässig (Satz 1 und Deckel des Satzes 2)?
+    @key p287/abs1/satz2 -/
+def rauschStrafeZulaessig (tatHoechst m : Nat) : Bool := (rahmen287Gedeckelt tatHoechst).zulaessig m
+
+/-- Prüfung des § 287 mit dem Deckel des Satzes 2 im Rahmen.
+    @key p287/abs1/satz1, p287/abs1/satz2 -/
+def Volltrunkenheit.beurteile (v : Volltrunkenheit) : Ergebnis :=
+  auswerten v.tatbestand (rahmen287Gedeckelt v.rauschtatHoechststrafeMonate) .nein
 
 /-- Beispiel: alle Merkmale bejaht. -/
 def musterRausch : Volltrunkenheit :=
@@ -257,7 +264,7 @@ theorem rausch_rahmen_grenzen :
 
 /-- **Satz (Tatbestand):** Alle vier Merkmale sind nötig: Ohne Ausschluss der Zurechnungsfähigkeit, ohne überwiegende Berauschung, ohne Rauschtat oder ohne Versetzen in den Rausch (jeweils Nein) ist § 287 nicht erfüllt. -/
 theorem rausch_tatbestand :
-    musterRausch.beurteile = .tatbestandErfuellt rahmen287 ∧
+    musterRausch.beurteile = .tatbestandErfuellt (rahmen287Gedeckelt 12) ∧
     { musterRausch with rauschSchliesstZurechnungsfaehigkeitAus := .nein }.beurteile = .keinTatbestand ∧
     { musterRausch with ueberwiegendBerauschung := .nein }.beurteile = .keinTatbestand ∧
     { musterRausch with rauschtatVerbrechenOderVergehen := .nein }.beurteile = .keinTatbestand ∧
@@ -290,6 +297,20 @@ theorem rausch_offen_nie_straflos :
 /-- **Satz (weitere Fälle):** Fehlt der Vorsatz bezüglich der Vorsatztat (Nein), ist § 286 nicht erfüllt, auch wenn die übrigen Merkmale bejaht sind. -/
 theorem unterlassungVerhinderung_weitere_faelle :
     { musterUnterlassen 13 with vorsatzVorsatztat := .nein }.beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (Deckel im Ergebnis, § 286):** Bei einer Tat mit Obergrenze 13 Monate ist das Höchstmaß im Ergebnis 13, bei 24 Monaten 24, und bei einer schweren Tat (60 Monate) bleibt es bei 24 (Satz 1). -/
+theorem unterlassen_deckel_im_ergebnis :
+    (musterUnterlassen 13).beurteile = .tatbestandErfuellt ⟨0, 13, none⟩ ∧
+    (musterUnterlassen 24).beurteile = .tatbestandErfuellt ⟨0, 24, none⟩ ∧
+    (musterUnterlassen 60).beurteile = .tatbestandErfuellt ⟨0, 24, none⟩ := by
+  decide
+
+/-- **Satz (Deckel im Ergebnis, § 287):** Bei einer Rauschtat mit Obergrenze 12 Monate ist das Höchstmaß im Ergebnis 12, bei 36 Monaten 36, und bei einer schweren Rauschtat (120 Monate) bleibt es bei 36 (Satz 1). -/
+theorem rausch_deckel_im_ergebnis :
+    musterRausch.beurteile = .tatbestandErfuellt ⟨0, 12, none⟩ ∧
+    { musterRausch with rauschtatHoechststrafeMonate := 36 }.beurteile = .tatbestandErfuellt ⟨0, 36, none⟩ ∧
+    { musterRausch with rauschtatHoechststrafeMonate := 120 }.beurteile = .tatbestandErfuellt ⟨0, 36, none⟩ := by
   decide
 
 /-- **Satz (Untergrenzen):** Die Untergrenze jedes Rahmens dieses Moduls gehört zum Rahmen; liegt sie über null, fällt der Monat darunter heraus. -/

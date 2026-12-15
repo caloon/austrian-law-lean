@@ -41,7 +41,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 274 Abs 2 sagt „an einer solchen Zusammenkunft“ und nennt weder „wissentlich“ noch die Bedingung „wenn es zu einer solchen Gewalttat gekommen ist“. Das Modell verlangt beides nur für Abs 1; ob es auch für Abs 2 gilt, sagt der Text nicht.
+* § 274 Abs 2 sagt „an einer solchen Zusammenkunft“ und nennt weder „wissentlich“ noch die Bedingung „wenn es zu einer solchen Gewalttat gekommen ist“; RS0128764 nennt das Erfordernis der Gewalttat allgemein eine objektive Bedingung der Strafbarkeit, ohne Abs 2 ausdrücklich zu nennen. Das Modell führt die Lesart als eigene Wertung `abs2WieAbs1` (offen, bis sie jemand setzt); solange sie offen ist und die Gewalttat nicht feststeht, ist Abs 2 nicht entschieden.
 * § 274 Abs 3 nimmt von Abs 1 aus, wer sich zurückzieht, „es sei denn, dass er … in der in Abs. 2 umschriebenen Weise teilgenommen hat“; das Modell lässt den Rücktritt nur zu, wenn die Teilnahme nach Abs 2 verneint ist.
 * § 275 Abs 3 sagt „Hat die Tat aber den Tod einer größeren Zahl von Menschen nach sich gezogen“; Abs 2 Z 3 nennt schon den Tod eines Menschen. Das Modell nimmt für den Fall beider Folgen den Rahmen des Abs 3.
 * § 282 Abs 2: „mit einer ein Jahr übersteigenden Freiheitsstrafe bedroht“ nennt weder Höchst- noch Mindeststrafe; das Modell nimmt die Obergrenze des Strafrahmens der gutgeheißenen Handlung (Annahme).
@@ -49,7 +49,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 
 ## Befunde
 
-* **Landfriedensbruch (`zusammenrottung_bedingung_der_strafbarkeit`, `zusammenrottung_abs2_ohne_gewalttat`):** Für Abs 1 ist die tatsächliche Gewalttat eine objektive Bedingung der Strafbarkeit (RS0128764): Ein Nein darauf macht den Tatbestand zum Nein, ein offenes Ergebnis bleibt offen. Der Rahmen steigt von zwei auf drei Jahre (`friedensstoerung_rahmen_grenzen`).
+* **Landfriedensbruch (`zusammenrottung_bedingung_der_strafbarkeit`, `zusammenrottung_abs2_ohne_gewalttat`):** Für Abs 1 ist die tatsächliche Gewalttat eine objektive Bedingung der Strafbarkeit (RS0128764): Ein Nein darauf macht den Tatbestand zum Nein, ein offenes Ergebnis bleibt offen (zu Abs 2: `zusammenrottung_abs2_ohne_gewalttat`). Der Rahmen steigt von zwei auf drei Jahre (`friedensstoerung_rahmen_grenzen`).
 * **Rücktritt (`zusammenrottung_ruecktritt`):** Wer sich freiwillig vor der Gewaltanwendung zurückzieht, ist nach Abs 1 nicht zu bestrafen, wenn er nicht nach Abs 2 teilgenommen hat.
 * **Landzwang (`landzwang_rahmen_nach_folgen`):** Grundrahmen bis drei Jahre, bei schwerer Folge sechs Monate bis fünf Jahre, bei Tod einer größeren Zahl ein bis zehn Jahre; bleibt eine Folge offen, steht der Rahmen nicht fest.
 * **Ansammeln von Kampfmitteln (`kampfmittel_ohne_absicht_kein_tatbestand`, `kampfmittel_reue`):** Ohne die Absicht, eine größere Zahl von Menschen zum Kampf auszurüsten, ist der Tatbestand nicht erfüllt; tätige Reue hebt die Strafbarkeit auf.
@@ -58,7 +58,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 
 **Annahmen:**
 * Alle Tatbestandsmerkmale sind Wertungen mit der Voreinstellung offen; die Entscheidung nennt der Aufrufer dort, wo der Leser das Ergebnis liest.
-* § 274: Der Täter ist nach Abs 2 zu beurteilen, wenn dessen Merkmale vorliegen, ohne dass die Gewalttat eingetreten sein muss (Wortlaut).
+* § 274: Der Täter ist nach Abs 2 zu beurteilen, wenn dessen Merkmale vorliegen; ob die Gewalttat eingetreten sein muss, hängt von der Lesart `abs2WieAbs1` ab (Entscheidung des Aufrufers); ohne Angabe steht das Ergebnis dann nicht fest.
 * § 282 Abs 2: Obergrenze des Strafrahmens der gutgeheißenen Handlung (siehe Spannungen).
 
 ## Nicht modelliert
@@ -144,6 +144,8 @@ structure Zusammenrottung where
   zieltRueckzug : Wertung := .offen
   /-- Abs 3: Geschieht das, bevor die Zusammenkunft zu einer Gewaltanwendung geführt hat? -/
   vorGewaltanwendung : Wertung := .offen
+  /-- Lesart zu Abs 2 (der Text schweigt): Verlangt Abs 2 wie Abs 1 die wissentliche Teilnahme und die eingetretene Gewalttat? `ja`: ja, `nein`: nein, nach dem Wortlaut „an einer solchen Zusammenkunft“ ohne diese Bedingungen; `offen`: nicht entschieden, dann steht Abs 2 ohne eingetretene Gewalttat nicht fest. -/
+  abs2WieAbs1 : Wertung := .offen
 
 /-- Die Zusammenkunft nach Abs 1: viele Menschen und Abzielen auf eine Gewalttat.
     @key p274/abs1 -/
@@ -155,10 +157,12 @@ def Zusammenrottung.zusammenkunft (z : Zusammenrottung) : Wertung :=
 def Zusammenrottung.abs1 (z : Zusammenrottung) : Wertung :=
   und z.zusammenkunft (und z.nimmtTeil (und z.wissentlich z.gewalttatEingetreten))
 
-/-- Der Tatbestand des Abs 2: Teilnahme in der qualifizierten Weise, ohne die Bedingung der eingetretenen Gewalttat (Wortlaut).
+/-- Der Tatbestand des Abs 2: Teilnahme in der qualifizierten Weise; ob zusätzlich wissentliche Teilnahme und eingetretene Gewalttat verlangt sind, hängt von der Lesart `abs2WieAbs1` ab (der Text schweigt; RS0128764 nennt die Gewalttat allgemein eine objektive Bedingung der Strafbarkeit).
     @key p274/abs2 -/
 def Zusammenrottung.abs2 (z : Zusammenrottung) : Wertung :=
-  und z.zusammenkunft (und z.nimmtTeil z.fuehrendAufstachelndOderAusfuehrend)
+  und z.zusammenkunft
+    (und z.nimmtTeil
+      (und z.fuehrendAufstachelndOderAusfuehrend (oder (nicht z.abs2WieAbs1) (und z.wissentlich z.gewalttatEingetreten))))
 
 /-- Der Rücktritt nach Abs 3: freiwillig vor der Gewaltanwendung, und nicht in der Weise des Abs 2 teilgenommen.
     @key p274/abs3 -/
@@ -171,7 +175,7 @@ def Zusammenrottung.beurteile (z : Zusammenrottung) : Ergebnis :=
   match z.abs2, z.abs1, z.ruecktritt with
   | .ja, _, _ => .tatbestandErfuellt rahmen274Abs2
   | .nein, .nein, _ => .keinTatbestand
-  | .nein, .ja, .ja => .nichtZuBestrafen
+  | .nein, _, .ja => .nichtZuBestrafen
   | .nein, .ja, .nein => .tatbestandErfuellt rahmen274Abs1
   | .offen, .ja, .nein => .tatbestandRahmenOffen
   | _, _, _ => .offen
@@ -195,10 +199,23 @@ theorem zusammenrottung_bedingung_der_strafbarkeit :
     { musterRottung with gewalttatEingetreten := .offen }.beurteile = .offen := by
   decide
 
-/-- **Satz (Abs 2 ohne Gewalttat):** Wer führend teilnimmt oder aufstachelt, erfüllt Abs 2 nach dem Wortlaut auch ohne eingetretene Gewalttat. -/
+/-- **Satz (Abs 2, Lesart):** Wer führend teilnimmt oder aufstachelt, erfüllt Abs 2 ohne eingetretene Gewalttat nur nach der Lesart nach dem bloßen Wortlaut (`abs2WieAbs1 := .nein`); nach der Lesart wie Abs 1 (`ja`) nicht; solange die Lesart offen ist, steht es nicht fest; ist die Gewalttat eingetreten, ist die Lesart ohne Wirkung. -/
 theorem zusammenrottung_abs2_ohne_gewalttat :
-    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .ja, gewalttatEingetreten := .nein }.beurteile
-      = .tatbestandErfuellt rahmen274Abs2 := by
+    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .ja, gewalttatEingetreten := .nein, abs2WieAbs1 := .nein }.beurteile
+      = .tatbestandErfuellt rahmen274Abs2 ∧
+    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .ja, gewalttatEingetreten := .nein, abs2WieAbs1 := .ja }.beurteile
+      = .keinTatbestand ∧
+    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .ja, gewalttatEingetreten := .nein }.beurteile = .offen ∧
+    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .ja, abs2WieAbs1 := .ja }.beurteile
+      = .tatbestandErfuellt rahmen274Abs2 ∧
+    { musterRottung with fuehrendAufstachelndOderAusfuehrend := .ja, wissentlich := .nein, abs2WieAbs1 := .ja }.beurteile
+      = .keinTatbestand := by
+  decide
+
+/-- **Satz (feststehender Rücktritt schlägt offenen Tatbestand):** Steht der Rücktritt nach Abs 3 fest und ist nur die Gewalttat noch offen, ist der Täter nicht zu bestrafen; ist der Tatbestand schon verneint (Nein), bleibt es bei „kein Tatbestand“. -/
+theorem zusammenrottung_ruecktritt_schlaegt_offen :
+    { musterRottung with zieltRueckzug := .ja, vorGewaltanwendung := .ja, gewalttatEingetreten := .offen }.beurteile = .nichtZuBestrafen ∧
+    { musterRottung with zieltRueckzug := .ja, vorGewaltanwendung := .ja, gewalttatEingetreten := .nein }.beurteile = .keinTatbestand := by
   decide
 
 /-- **Satz (Rücktritt, Abs 3):** Wer sich freiwillig vor der Gewaltanwendung zurückzieht, ist nach Abs 1 nicht zu bestrafen; wer in der Weise des Abs 2 teilgenommen hat, bleibt strafbar; wer sich erst nach der Gewaltanwendung zurückzieht (Nein), ebenso nach Abs 1. -/
@@ -241,8 +258,12 @@ structure Landzwang where
   stoerungOeffentlichesLeben : Wertung := .offen
   /-- Abs 2 Z 2: schwere Schädigung des Wirtschaftslebens als Folge? -/
   schaedigungWirtschaftsleben : Wertung := .offen
-  /-- Abs 2 Z 3: Tod eines Menschen oder schwere Körperverletzung (§ 84 Abs 1) einer größeren Zahl von Menschen als Folge, oder viele Menschen in Not versetzt? -/
-  todOderSchwereVerletzungOderNot : Wertung := .offen
+  /-- Abs 2 Z 3, erste Alternative: Tod eines Menschen als Folge (Wortlaut „den Tod eines Menschen“)? -/
+  todEinesMenschen : Wertung := .offen
+  /-- Abs 2 Z 3, zweite Alternative: schwere Körperverletzung (§ 84 Abs 1) einer größeren Zahl von Menschen als Folge? -/
+  schwereKoerperverletzungGroessererZahl : Wertung := .offen
+  /-- Abs 2 Z 3, dritte Alternative: Sind durch die Tat viele Menschen in Not versetzt worden? -/
+  vieleInNot : Wertung := .offen
   /-- Abs 3: Tod einer größeren Zahl von Menschen nach sich gezogen? -/
   todGroessererZahl : Wertung := .offen
 
@@ -254,7 +275,8 @@ def Landzwang.grundtatbestand (l : Landzwang) : Wertung :=
 /-- Die Folge des Abs 2: eine der drei Ziffern.
     @key p275/abs2 -/
 def Landzwang.folgeAbs2 (l : Landzwang) : Wertung :=
-  oder l.stoerungOeffentlichesLeben (oder l.schaedigungWirtschaftsleben l.todOderSchwereVerletzungOderNot)
+  oder l.stoerungOeffentlichesLeben
+    (oder l.schaedigungWirtschaftsleben (oder l.todEinesMenschen (oder l.schwereKoerperverletzungGroessererZahl l.vieleInNot)))
 
 /-- Der Rahmen nach den Folgen: Abs 3 vor Abs 2 vor Abs 1; solange eine Folge offen ist, steht er nicht fest.
     @key p275/abs1, p275/abs2, p275/abs3 -/
@@ -273,7 +295,8 @@ def Landzwang.beurteile (l : Landzwang) : Ergebnis :=
 /-- Beispiel: Grundtatbestand bejaht, Folgen verneint. -/
 def musterLandzwang : Landzwang :=
   { bevoelkerungOderGrosserPersonenkreis := .ja, drohungMitAngriff := .ja, inFurchtUndUnruhe := .ja, vorsatzFurchtUnruhe := .ja,
-    stoerungOeffentlichesLeben := .nein, schaedigungWirtschaftsleben := .nein, todOderSchwereVerletzungOderNot := .nein,
+    stoerungOeffentlichesLeben := .nein, schaedigungWirtschaftsleben := .nein, todEinesMenschen := .nein,
+    schwereKoerperverletzungGroessererZahl := .nein, vieleInNot := .nein,
     todGroessererZahl := .nein }
 
 /-- **Satz (Rahmen beidseitig):** Abs 1: 36 Monate; Abs 2: sechs bis 60 Monate; Abs 3: zwölf bis 120 Monate; jeweils beide Grenzen. -/
@@ -285,14 +308,16 @@ theorem landzwang_rahmen_grenzen :
     rahmen275Abs3.zulaessig 120 = true ∧ rahmen275Abs3.zulaessig 121 = false := by
   decide
 
-/-- **Satz (Rahmen nach Folgen):** Ohne Folgen der Grundrahmen; jede der drei Ziffern des Abs 2 hebt ihn; der Tod einer größeren Zahl hebt ihn weiter; bleibt eine Folge offen, steht der Rahmen nicht fest. -/
+/-- **Satz (Rahmen nach Folgen):** Ohne Folgen der Grundrahmen; jede der Folgen des Abs 2 (Z 1, Z 2 und die drei Alternativen der Z 3) hebt ihn; der Tod einer größeren Zahl hebt ihn weiter; bleibt eine Folge offen, steht der Rahmen nicht fest. -/
 theorem landzwang_rahmen_nach_folgen :
     musterLandzwang.beurteile = .tatbestandErfuellt rahmen275Abs1 ∧
     { musterLandzwang with stoerungOeffentlichesLeben := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs2 ∧
     { musterLandzwang with schaedigungWirtschaftsleben := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs2 ∧
-    { musterLandzwang with todOderSchwereVerletzungOderNot := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs2 ∧
+    { musterLandzwang with todEinesMenschen := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs2 ∧
+    { musterLandzwang with schwereKoerperverletzungGroessererZahl := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs2 ∧
+    { musterLandzwang with vieleInNot := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs2 ∧
     { musterLandzwang with todGroessererZahl := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs3 ∧
-    { musterLandzwang with todOderSchwereVerletzungOderNot := .ja, todGroessererZahl := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs3 ∧
+    { musterLandzwang with todEinesMenschen := .ja, todGroessererZahl := .ja }.beurteile = .tatbestandErfuellt rahmen275Abs3 ∧
     { musterLandzwang with schaedigungWirtschaftsleben := .offen }.beurteile = .tatbestandRahmenOffen ∧
     { musterLandzwang with todGroessererZahl := .offen }.beurteile = .tatbestandRahmenOffen := by
   decide
@@ -486,8 +511,14 @@ structure Versammlungsstoerung where
   verhindertOderErheblichGestoert : Wertung := .offen
   /-- Z 1: den Versammlungsraum unzugänglich machen. -/
   raumUnzugaenglich : Wertung := .offen
-  /-- Z 2: eine zur Teilnahme berechtigte Person am Zutritt hindern, ihr den Zutritt erschweren oder ihr die Teilnahme durch schwere Belästigungen unmöglich machen oder erschweren. -/
-  teilnehmerBehindert : Wertung := .offen
+  /-- Z 2, erste Alternative: eine zur Teilnahme berechtigte Person am Zutritt hindern. -/
+  zutrittVerhindert : Wertung := .offen
+  /-- Z 2, zweite Alternative: ihr den Zutritt erschweren. -/
+  zutrittErschwert : Wertung := .offen
+  /-- Z 2, dritte Alternative: ihr die Teilnahme an der Versammlung durch schwere Belästigungen unmöglich machen. -/
+  teilnahmeUnmoeglichDurchBelaestigung : Wertung := .offen
+  /-- Z 2, vierte Alternative: ihr die Teilnahme an der Versammlung durch schwere Belästigungen erschweren. -/
+  teilnahmeErschwertDurchBelaestigung : Wertung := .offen
   /-- Z 3: in die Versammlung unbefugt eindringen. -/
   unbefugtEingedrungen : Wertung := .offen
   /-- Z 4: eine zur Leitung oder Aufrechterhaltung der Ordnung berufene Person verdrängen oder sich einer ihrer Anordnungen tätlich widersetzen. -/
@@ -496,7 +527,9 @@ structure Versammlungsstoerung where
 /-- Eine der vier Arten (Z 1 bis Z 4), auf die das Verhindern oder Stören geschieht.
     @key p285/z1, p285/z2, p285/z3, p285/z4 -/
 def Versammlungsstoerung.art (v : Versammlungsstoerung) : Wertung :=
-  oder (oder v.raumUnzugaenglich v.teilnehmerBehindert) (oder v.unbefugtEingedrungen v.ordnerVerdraengt)
+  oder (oder v.raumUnzugaenglich
+      (oder (oder v.zutrittVerhindert v.zutrittErschwert) (oder v.teilnahmeUnmoeglichDurchBelaestigung v.teilnahmeErschwertDurchBelaestigung)))
+    (oder v.unbefugtEingedrungen v.ordnerVerdraengt)
 
 /-- Prüfung des § 285.
     @key p285/t1 -/
@@ -524,13 +557,17 @@ theorem sprengung_merkmale :
     ({} : Sprengung).beurteile = .offen := by
   decide
 
-/-- **Satz (§ 285, jede Ziffer genügt):** Jede der vier Arten genügt mit Verhindern oder erheblichem Stören; ohne jede Art (alle Nein) kein Tatbestand. -/
+/-- **Satz (§ 285, jede Ziffer genügt):** Jede der Arten (Z 1 bis Z 4, bei Z 2 jede der vier Alternativen) genügt mit Verhindern oder erheblichem Stören; ohne jede Art (alle Nein) kein Tatbestand. -/
 theorem versammlungsstoerung_arten :
     ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, raumUnzugaenglich := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
-    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, teilnehmerBehindert := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
+    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, zutrittVerhindert := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
+    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, zutrittErschwert := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
+    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, teilnahmeUnmoeglichDurchBelaestigung := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
+    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, teilnahmeErschwertDurchBelaestigung := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
     ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, unbefugtEingedrungen := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
     ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, ordnerVerdraengt := .ja } : Versammlungsstoerung).beurteile = .tatbestandErfuellt rahmen285 ∧
-    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, raumUnzugaenglich := .nein, teilnehmerBehindert := .nein,
+    ({ nichtVerboten := .ja, verhindertOderErheblichGestoert := .ja, raumUnzugaenglich := .nein, zutrittVerhindert := .nein, zutrittErschwert := .nein,
+       teilnahmeUnmoeglichDurchBelaestigung := .nein, teilnahmeErschwertDurchBelaestigung := .nein,
        unbefugtEingedrungen := .nein, ordnerVerdraengt := .nein } : Versammlungsstoerung).beurteile = .keinTatbestand := by
   decide
 

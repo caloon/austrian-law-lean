@@ -46,7 +46,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 * **Hinaufsetzung (`hoechstmass_angehoben`):** Das Höchstmaß wird um die Hälfte angehoben, höchstens auf zwanzig Jahre (240 Monate); lebenslang bleibt lebenslang (RS0134387). Die Grenzen sind beidseitig geprüft.
 * **Drohung (`drohung_rahmen_grenzen`):** Abs 2a: sechs Monate bis fünf Jahre.
 * **Finanzierung (`finanzierung_rahmen_grenzen`, `finanzierung_verdraengt`):** Ein bis zehn Jahre; bei strengerer Strafdrohung nach anderer Bestimmung gilt Abs 2.
-* **Ausbildung, Anleitung, Reisen (`ausbildung_rahmen_grenzen`, `deckel_nicht_strenger`):** Die Strafe darf nicht strenger sein als für die beabsichtigte Tat (§ 278e Abs 2, § 278g).
+* **Ausbildung, Anleitung, Reisen (`ausbildung_rahmen_grenzen`, `deckel_nicht_strenger`, `deckel_im_ergebnis`):** Die Strafe darf nicht strenger sein als für die beabsichtigte Tat (§ 278e Abs 2, § 278g).
 * **Aufforderung und Gutheißung (`aufforderung_sympathie`):** Sympathiebekundungen genügen nicht (RS0131683).
 
 **Annahmen:**
@@ -87,6 +87,13 @@ inductive Ergebnis where
 def ausTatbestand (tb : Wertung) (r : Strafrahmen) : Ergebnis :=
   match tb with
   | .ja => .tatbestandErfuellt r
+  | .nein => .keinTatbestand
+  | .offen => .offen
+
+/-- Tatbestand erfüllt, aber der Rahmen steht nicht fest, weil die Strafdrohung der beabsichtigten Tat fehlt. -/
+def rahmenOffen (tb : Wertung) : Ergebnis :=
+  match tb with
+  | .ja => .tatbestandRahmenOffen
   | .nein => .keinTatbestand
   | .offen => .offen
 
@@ -166,7 +173,7 @@ def TerroristischeVereinigung.beurteile (v : TerroristischeVereinigung) : Ergebn
   | .nein, _, _ => .keinTatbestand
   | .ja, .ja, _ => .tatbestandErfuellt rahmen278bAbs1
   | .ja, .nein, .ja => .tatbestandErfuellt rahmen278bAbs2
-  | .ja, .nein, .nein => .keinTatbestand
+  | _, .nein, .nein => .keinTatbestand
   | .ja, .offen, .ja => .tatbestandRahmenOffen
   | _, _, _ => .offen
 
@@ -188,11 +195,12 @@ theorem vereinigung_drei_personen :
     (musterVereinigung 3).beurteile = .tatbestandErfuellt rahmen278bAbs1 ∧ (musterVereinigung 2).beurteile = .keinTatbestand := by
   decide
 
-/-- **Satz (Anführen vor Mitglied):** Wer anführt, wird nach Abs 1 beurteilt, auch wenn er Mitglied ist; ein bloßes Mitglied nach Abs 2; wer weder anführt noch Mitglied ist, erfüllt nichts; bleibt das Anführen offen, steht der Rahmen nicht fest. -/
+/-- **Satz (Anführen vor Mitglied):** Wer anführt, wird nach Abs 1 beurteilt, auch wenn er Mitglied ist; ein bloßes Mitglied nach Abs 2; wer weder anführt noch Mitglied ist, erfüllt nichts, auch wenn die Vereinigung offen ist; bleibt das Anführen offen, steht der Rahmen nicht fest. -/
 theorem vereinigung_anfuehren_vor_mitglied :
     { musterVereinigung 3 with mitgliedschaft := .ja }.beurteile = .tatbestandErfuellt rahmen278bAbs1 ∧
     { musterVereinigung 3 with anfuehren := .nein, mitgliedschaft := .ja }.beurteile = .tatbestandErfuellt rahmen278bAbs2 ∧
     { musterVereinigung 3 with anfuehren := .nein, mitgliedschaft := .nein }.beurteile = .keinTatbestand ∧
+    { musterVereinigung 3 with anfuehren := .nein, mitgliedschaft := .nein, laengereZeit := .offen }.beurteile = .keinTatbestand ∧
     { musterVereinigung 3 with anfuehren := .offen, mitgliedschaft := .ja }.beurteile = .tatbestandRahmenOffen := by
   decide
 
@@ -209,11 +217,11 @@ inductive Hoechstmass where
   | lebenslang
   deriving DecidableEq, Repr
 
-/-- Ist eine zeitliche Freiheitsstrafe von `m` Monaten nach Abs 2 zulässig? Das Höchstmaß wird um die Hälfte hinaufgesetzt (ohne Rundung: `2 · m ≤ 3 · g`), höchstens auf zwanzig Jahre (240 Monate); ist das Höchstmaß lebenslang, bleibt es dabei (RS0134387; eine zeitliche Obergrenze für diesen Fall ist nicht modelliert).
+/-- Ist eine zeitliche Freiheitsstrafe von `m` Monaten nach Abs 2 zulässig? Das Höchstmaß wird um die Hälfte hinaufgesetzt (ohne Rundung: `2 · m ≤ 3 · g`), höchstens auf zwanzig Jahre (240 Monate); ist das Höchstmaß lebenslang, bleibt es bei der Grenze von zwanzig Jahren für zeitliche Freiheitsstrafen (§ 18, auf den RS0134387 verweist).
     @key p278c/abs2 -/
 def Hoechstmass.angehobenZulaessig (g : Hoechstmass) (m : Nat) : Bool :=
   match g with
-  | .lebenslang => true
+  | .lebenslang => decide (m ≤ 240)
   | .monate n => decide (2 * m ≤ 3 * n ∧ m ≤ 240)
 
 /-- Die Einstufung nach Abs 1 und Abs 3. -/
@@ -290,7 +298,7 @@ theorem hoechstmass_angehoben :
     (Hoechstmass.monate 160).angehobenZulaessig 240 = true ∧ (Hoechstmass.monate 160).angehobenZulaessig 241 = false ∧
     (Hoechstmass.monate 180).angehobenZulaessig 240 = true ∧ (Hoechstmass.monate 180).angehobenZulaessig 241 = false ∧
     (Hoechstmass.monate 240).angehobenZulaessig 240 = true ∧ (Hoechstmass.monate 240).angehobenZulaessig 241 = false ∧
-    Hoechstmass.lebenslang.angehobenZulaessig 240 = true := by
+    Hoechstmass.lebenslang.angehobenZulaessig 240 = true ∧ Hoechstmass.lebenslang.angehobenZulaessig 241 = false := by
   decide
 
 /-- § 278c Abs 2a: sechs Monate bis zu fünf Jahren. -/
@@ -307,20 +315,22 @@ structure Drohung where
   eignung : Wertung := .offen
   /-- Mit dem dort bezeichneten Vorsatz? -/
   vorsatz : Wertung := .offen
+  /-- Nur Z 6: Kann durch die angedrohte Tat eine Gefahr für das Leben eines anderen oder für fremdes Eigentum in großem Ausmaß entstehen, oder würden viele Computersysteme oder wesentliche Bestandteile der kritischen Infrastruktur beeinträchtigt? -/
+  z6Gefahr : Wertung := .offen
   /-- Abs 3: Ausrichtung auf demokratische Verhältnisse oder Menschenrechte. -/
   ausgerichtetAufDemokratieOderMenschenrechte : Wertung := .offen
 
 /-- Prüfung des Abs 2a samt Ausnahme des Abs 3 (die Tat gilt dann nicht als terroristische Straftat).
     @key p278c/abs2a, p278c/abs3 -/
 def Drohung.beurteile (d : Drohung) : Ergebnis :=
-  let tb := und (ofBool d.ziffer.imKatalog) (und d.droht (und d.eignung d.vorsatz))
+  let tb := und (und (ofBool d.ziffer.imKatalog) (match d.ziffer with | .z6 => d.z6Gefahr | _ => .ja)) (und d.droht (und d.eignung d.vorsatz))
   match tb, d.ausgerichtetAufDemokratieOderMenschenrechte with
   | .nein, _ => .keinTatbestand
   | _, .ja => .keinTatbestand
   | .ja, .nein => .tatbestandErfuellt rahmen278cAbs2a
   | _, _ => .offen
 
-/-- **Satz (Drohung):** Rahmen sechs bis 60 Monate beidseitig; Z 9a ist erfasst („Z 1 bis 10“); die Ausnahme des Abs 3 gilt auch hier. -/
+/-- **Satz (Drohung):** Rahmen sechs bis 60 Monate beidseitig; Z 9a ist erfasst („Z 1 bis 10“); bei Z 6 gehört die Gefahrvoraussetzung dazu; die Ausnahme des Abs 3 gilt auch hier. -/
 theorem drohung_rahmen_grenzen :
     rahmen278cAbs2a.zulaessig 6 = true ∧ rahmen278cAbs2a.zulaessig 5 = false ∧
     rahmen278cAbs2a.zulaessig 60 = true ∧ rahmen278cAbs2a.zulaessig 61 = false ∧
@@ -329,6 +339,10 @@ theorem drohung_rahmen_grenzen :
     ({ ziffer := .z1, droht := .ja, eignung := .ja, vorsatz := .ja, ausgerichtetAufDemokratieOderMenschenrechte := .ja } : Drohung).beurteile
       = .keinTatbestand ∧
     ({ ziffer := .andere, droht := .ja, eignung := .ja, vorsatz := .ja } : Drohung).beurteile = .keinTatbestand ∧
+    ({ ziffer := .z6, droht := .ja, eignung := .ja, vorsatz := .ja, z6Gefahr := .ja, ausgerichtetAufDemokratieOderMenschenrechte := .nein } : Drohung).beurteile
+      = .tatbestandErfuellt rahmen278cAbs2a ∧
+    ({ ziffer := .z6, droht := .ja, eignung := .ja, vorsatz := .ja, z6Gefahr := .nein } : Drohung).beurteile = .keinTatbestand ∧
+    ({ ziffer := .z6, droht := .ja, eignung := .ja, vorsatz := .ja } : Drohung).beurteile = .offen ∧
     ({ ziffer := .z1 } : Drohung).beurteile = .offen := by
   decide
 
@@ -434,12 +448,11 @@ theorem finanzierung_verdraengt :
 
 /-! ### §§ 278e bis 278g: Ausbildung, Anleitung, Reisen -/
 
-/-- Darf die Strafe von `m` Monaten nicht strenger sein als die Drohung der beabsichtigten Tat (§ 278e Abs 2 Satz 2, § 278g Satz 2)? Nur das Maß der Freiheitsstrafe, nicht die Art.
+/-- Der Rahmen `r`, gedeckelt durch die Strafdrohung der beabsichtigten Tat (nicht strenger als diese, § 278e Abs 2 Satz 2, § 278g Satz 2): Beide Grenzen höchstens das Höchstmaß der Tat; bei lebenslanger Drohung bleibt der Rahmen. Eine Geldstrafe sieht keiner dieser Rahmen vor.
     @key p278e/abs2/satz2, p278g/t1/satz2 -/
-def nichtStrengerAls (tat : Hoechstmass) (m : Nat) : Bool :=
-  match tat with
-  | .lebenslang => true
-  | .monate n => decide (m ≤ n)
+def gedeckelt (r : Strafrahmen) : Hoechstmass → Strafrahmen
+  | .lebenslang => r
+  | .monate n => ⟨min r.vonMonaten n, min r.bisMonaten n, none⟩
 
 /-- § 278e Abs 1: ein bis zu zehn Jahren. -/
 def rahmen278eAbs1 : Strafrahmen := ⟨12, 120, none⟩
@@ -469,6 +482,8 @@ structure Ausbildung where
   zweck : Wertung := .offen
   /-- Abs 1: Weiß der Unterweisende, dass die vermittelten Fähigkeiten für diesen Zweck eingesetzt werden sollen? -/
   weissUmEinsatz : Wertung := .offen
+  /-- Abs 2 Satz 2: Das Höchstmaß der Strafdrohung für die beabsichtigte Tat (Tatsache); `none`, solange es nicht feststeht. Nur beim Unterweisenlassen nötig. -/
+  beabsichtigteTat : Option Hoechstmass := none
 
 /-- Der Tatbestand: Ziffer im Wortlaut, Unterweisung, Zweck, und beim Unterweisenden das Wissen.
     @key p278e/abs1, p278e/abs2/satz1 -/
@@ -477,10 +492,13 @@ def Ausbildung.tatbestand (a : Ausbildung) : Wertung :=
     (und a.unterweisung
       (und a.zweck (match a.seite with | .unterweisen => a.weissUmEinsatz | .unterweisenLassen => .ja)))
 
-/-- Prüfung des § 278e: Abs 1 ein bis zehn Jahre, Abs 2 sechs Monate bis fünf Jahre.
-    @key p278e/abs1, p278e/abs2/satz1 -/
+/-- Prüfung des § 278e: Abs 1 ein bis zehn Jahre, Abs 2 sechs Monate bis fünf Jahre, bei Abs 2 gedeckelt durch die beabsichtigte Tat.
+    @key p278e/abs1, p278e/abs2/satz1, p278e/abs2/satz2 -/
 def Ausbildung.beurteile (a : Ausbildung) : Ergebnis :=
-  ausTatbestand a.tatbestand (match a.seite with | .unterweisen => rahmen278eAbs1 | .unterweisenLassen => rahmen278eAbs2)
+  match a.seite, a.beabsichtigteTat with
+  | .unterweisen, _ => ausTatbestand a.tatbestand rahmen278eAbs1
+  | .unterweisenLassen, some t => ausTatbestand a.tatbestand (gedeckelt rahmen278eAbs2 t)
+  | .unterweisenLassen, none => rahmenOffen a.tatbestand
 
 /-- Die Anleitung zur Begehung einer terroristischen Straftat.
     @key p278f/abs1, p278f/abs2 -/
@@ -504,11 +522,15 @@ structure Reise where
   reist : Wertung := .offen
   /-- Um eine strafbare Handlung nach §§ 278b, 278c, 278e oder 278f zu begehen? -/
   umStraftatZuBegehen : Wertung := .offen
+  /-- Satz 2: Das Höchstmaß der Strafdrohung für die beabsichtigte Tat (Tatsache); `none`, solange es nicht feststeht. -/
+  beabsichtigteTat : Option Hoechstmass := none
 
-/-- Prüfung des § 278g (Satz 1); der Deckel des Satzes 2 steht in `nichtStrengerAls`.
-    @key p278g/t1/satz1 -/
+/-- Prüfung des § 278g samt dem Deckel des Satzes 2 im Rahmen.
+    @key p278g/t1/satz1, p278g/t1/satz2 -/
 def Reise.beurteile (r : Reise) : Ergebnis :=
-  ausTatbestand (und r.reist r.umStraftatZuBegehen) rahmen278eAbs2
+  match r.beabsichtigteTat with
+  | some t => ausTatbestand (und r.reist r.umStraftatZuBegehen) (gedeckelt rahmen278eAbs2 t)
+  | none => rahmenOffen (und r.reist r.umStraftatZuBegehen)
 
 /-- **Satz (Rahmen beidseitig):** § 278e Abs 1: zwölf bis 120 Monate; Abs 2 und § 278g: sechs bis 60; § 278f: bis 24. -/
 theorem ausbildung_rahmen_grenzen :
@@ -521,8 +543,25 @@ theorem ausbildung_rahmen_grenzen :
 
 /-- **Satz (Deckel, beidseitig):** Die Strafe darf nicht strenger sein als die der beabsichtigten Tat: genau gleich ist zulässig, ein Monat mehr nicht; bei lebenslanger Drohung ist jede zeitliche Strafe zulässig. -/
 theorem deckel_nicht_strenger :
-    nichtStrengerAls (.monate 36) 36 = true ∧ nichtStrengerAls (.monate 36) 37 = false ∧
-    nichtStrengerAls .lebenslang 60 = true := by
+    (gedeckelt rahmen278eAbs2 (.monate 36)).zulaessig 36 = true ∧ (gedeckelt rahmen278eAbs2 (.monate 36)).zulaessig 37 = false ∧
+    (gedeckelt rahmen278eAbs2 .lebenslang).zulaessig 60 = true ∧ (gedeckelt rahmen278eAbs2 .lebenslang).zulaessig 61 = false := by
+  decide
+
+/-- **Satz (Deckel im Ergebnis, § 278e Abs 2 und § 278g):** Das Ergebnis ist durch die Strafdrohung der beabsichtigten Tat gedeckelt: bei 36 Monaten bis 36, bei drei Monaten (unter der Untergrenze) auf drei, bei lebenslanger Drohung bleibt der Rahmen; fehlt die Angabe, steht der Rahmen nicht fest. Abs 1 ist nicht gedeckelt. -/
+theorem deckel_im_ergebnis :
+    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .ja, zweck := .ja, beabsichtigteTat := some (.monate 36) } : Ausbildung).beurteile
+      = .tatbestandErfuellt ⟨6, 36, none⟩ ∧
+    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .ja, zweck := .ja, beabsichtigteTat := some (.monate 3) } : Ausbildung).beurteile
+      = .tatbestandErfuellt ⟨3, 3, none⟩ ∧
+    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .ja, zweck := .ja, beabsichtigteTat := some .lebenslang } : Ausbildung).beurteile
+      = .tatbestandErfuellt rahmen278eAbs2 ∧
+    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .ja, zweck := .ja } : Ausbildung).beurteile = .tatbestandRahmenOffen ∧
+    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .nein, zweck := .ja } : Ausbildung).beurteile = .keinTatbestand ∧
+    ({ seite := .unterweisen, ziffer := .z1, unterweisung := .ja, zweck := .ja, weissUmEinsatz := .ja, beabsichtigteTat := some (.monate 36) } : Ausbildung).beurteile
+      = .tatbestandErfuellt rahmen278eAbs1 ∧
+    ({ reist := .ja, umStraftatZuBegehen := .ja, beabsichtigteTat := some (.monate 36) } : Reise).beurteile = .tatbestandErfuellt ⟨6, 36, none⟩ ∧
+    ({ reist := .ja, umStraftatZuBegehen := .ja } : Reise).beurteile = .tatbestandRahmenOffen ∧
+    ({ reist := .nein, umStraftatZuBegehen := .ja } : Reise).beurteile = .keinTatbestand := by
   decide
 
 /-- **Satz (Ausbildung):** Der Unterweisende braucht das Wissen, der Unterwiesene nicht; Z 9a ist nach dem Wortlaut ausgenommen. -/
@@ -531,7 +570,7 @@ theorem ausbildung_seiten :
       = .tatbestandErfuellt rahmen278eAbs1 ∧
     ({ seite := .unterweisen, ziffer := .z1, unterweisung := .ja, zweck := .ja, weissUmEinsatz := .nein } : Ausbildung).beurteile
       = .keinTatbestand ∧
-    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .ja, zweck := .ja } : Ausbildung).beurteile
+    ({ seite := .unterweisenLassen, ziffer := .z1, unterweisung := .ja, zweck := .ja, beabsichtigteTat := some (.monate 120) } : Ausbildung).beurteile
       = .tatbestandErfuellt rahmen278eAbs2 ∧
     ({ seite := .unterweisenLassen, ziffer := .z9a, unterweisung := .ja, zweck := .ja } : Ausbildung).beurteile = .keinTatbestand ∧
     ({ seite := .unterweisen, ziffer := .z1 } : Ausbildung).beurteile = .offen := by
@@ -542,7 +581,7 @@ theorem anleitung_und_reise :
     ({ ziffer := .z1, anbieten := .ja } : Anleitung).beurteile = .tatbestandErfuellt rahmen278f ∧
     ({ ziffer := .z1, verschaffen := .ja } : Anleitung).beurteile = .tatbestandErfuellt rahmen278f ∧
     ({ ziffer := .z1, anbieten := .nein, verschaffen := .nein } : Anleitung).beurteile = .keinTatbestand ∧
-    ({ reist := .ja, umStraftatZuBegehen := .ja } : Reise).beurteile = .tatbestandErfuellt rahmen278eAbs2 ∧
+    ({ reist := .ja, umStraftatZuBegehen := .ja, beabsichtigteTat := some (.monate 120) } : Reise).beurteile = .tatbestandErfuellt rahmen278eAbs2 ∧
     ({ reist := .ja, umStraftatZuBegehen := .nein } : Reise).beurteile = .keinTatbestand ∧
     ({} : Reise).beurteile = .offen := by
   decide
