@@ -1,5 +1,6 @@
 ---
-// Gerüst jeder Seite: dasselbe HTML wie `seite()` in site/build.py.
+// Gerüst jeder Seite: dasselbe HTML wie `seite()` in site/build.py. Statt `seite.js` bündelt Vite das Grundmodul
+// `scripts/grund.ts` (als Modul im <head>, läuft nach dem Lesen der Seite); es lädt Weiteres nur bei Bedarf nach (Schritt U4).
 import { getEntry } from 'astro:content';
 
 interface Props { titel: string; aktuell: string }
@@ -9,9 +10,10 @@ const basis = import.meta.env.BASE_URL;
 const kopf = titel === allgemein.titel ? titel : `${titel} · ${allgemein.titel}`;
 const ziel = (z: string) => (z.startsWith('https:') ? z : basis + z);
 ---
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{kopf}</title><link rel="icon" href={`${basis}favicon.svg`}><link rel="stylesheet" href={`${basis}style.css`}><script is:inline src={`${basis}modus.js`}></script><script is:inline src={`${basis}seite.js`} data-basis={basis} defer></script></head><body class={aktuell === 'index.html' ? 'start' : undefined}><a class="sprung" href="#text">Zum Inhalt</a><header><a class="brand" href={`${basis}index.html`}>{allgemein.titel}</a><nav id="menue" popover aria-label="Menü">{allgemein.menue.map((g) => (<details name="m"><summary>{g.titel}</summary><div>{g.eintraege.map((e) => (<a href={ziel(e.ziel)} class={e.ziel === aktuell ? 'hier' : undefined}>{e.name}</a>))}</div></details>))}</nav><button class="menue-knopf" popovertarget="menue">Menü</button></header><div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft. <a href={`${basis}index.html#haftungsausschluss`}>Haftungsausschluss</a></div>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{kopf}</title><link rel="icon" href={`${basis}favicon.svg`}><link rel="stylesheet" href={`${basis}style.css`}><script is:inline src={`${basis}modus.js`}></script></head><body class={aktuell === 'index.html' ? 'start' : undefined}><a class="sprung" href="#text">Zum Inhalt</a><header><a class="brand" href={`${basis}index.html`}>{allgemein.titel}</a><nav id="menue" popover aria-label="Menü">{allgemein.menue.map((g) => (<details name="m"><summary>{g.titel}</summary><div>{g.eintraege.map((e) => (<a href={ziel(e.ziel)} class={e.ziel === aktuell ? 'hier' : undefined}>{e.name}</a>))}</div></details>))}</nav><button class="menue-knopf" popovertarget="menue">Menü</button></header><div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft. <a href={`${basis}index.html#haftungsausschluss`}>Haftungsausschluss</a></div>
 <main id="text">
 <slot />
 </main>
 <footer>Rechtsstand {allgemein.rechtsstand}. Gesetzestexte: RIS, CC BY 4.0. Code: <a href={allgemein.repo}>GitHub</a>, Apache-2.0. <a href={`${basis}impressum.html`}>Impressum und Datenschutz</a></footer>
+<script>import '../scripts/grund';</script>
 </body></html>

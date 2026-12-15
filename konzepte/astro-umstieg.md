@@ -7,7 +7,8 @@
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
 > Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
 > Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
-> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). Als Nächstes U4. Veröffentlicht wird weiter der Bau von `site/build.py`.
+> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 hat begonnen: Die Skripte sind Module mit Lazy Loading (Abschnitt 17). Veröffentlicht wird weiter
+> der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -401,3 +402,22 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
   `<!-- ABSTIMMUNG -->` mit Lean-Code, `<!-- RICHTLINIEN_GRUPPEN -->`, `<!-- DOT:… -->`, `<!-- LEAN:… -->`) und die Tabelle
   `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->` der Leserseite `was-lean-beweist.html` (rechtsbündige Spalte, die `Tabelle.astro` noch nicht
   kennt; Leserseiten haben keinen zweiten Durchgang). `<!-- UMFANG_KARTE -->` zieht mit U4 um (Daten nachgeladen).
+
+## 17. U4, erster Teil: Skripte als Module mit Lazy Loading (15. 12. 2026)
+
+* **Module** unter `web/src/scripts/` (TypeScript, aus `site/seite.js` übernommen, Verhalten gleich):
+  `grund.ts` (jede Seite: Inhaltsverzeichnis, Menü, Hell/Dunkel, Suchfeld, gestapelte Tabellen), `suche.ts`, `tabelle.ts`,
+  `bild.ts`, `beispiele.ts` (Reiter der Startseite) und `rechner/nationalrat.ts`, `rechner/wohnhaus.ts`,
+  `rechner/einkommensteuer.ts`; die Regeln der Rechner ohne DOM in `rechner/regeln.ts` (für den Test gegen Lean, nächster Teil).
+  `modus.js` bleibt ein kleines Skript im `<head>` vor dem ersten Zeichnen.
+* **Was wann lädt** (`import()`, Vite legt je Modul eine Datei mit Hash unter `_astro/` an): das Grundmodul auf jeder Seite
+  (5,1 KB statt 33 KB `seite.js`); den Code der Suche beim ersten Fokus oder Tippen ins Suchfeld (das Verzeichnis wie bisher dann);
+  Sortieren und Filtern nur, wenn die Seite eine Tabelle `sortierbar` hat (4,7 KB); die Bildansicht nur bei Bildern im Text;
+  auf der Startseite jeden Rechner erst, wenn er sichtbar wird (`IntersectionObserver`; ein verborgener Reiter lädt beim Wählen).
+  Ob eine Seite Tabellen oder Bilder hat, prüft das Grundmodul im Dokument, weil viele davon im HTML aus Python stehen.
+* **Gleichstand:** Text, Titel, Anker und Links aller 1728 Seiten gleich. Gewollte Abweichungen stehen mit Grund in `ERWARTET` in
+  `verify/gleichstand.py` und werden gezählt: `seite.js` gibt es in NEU nicht mehr (Datei und Skript auf 1727 Seiten), dafür das
+  Grundmodul aus `_astro/`. `site/build.py --daten` kopiert `seite.js` nicht mehr nach `web/.daten/statisch`.
+* **Geprüft im Browser** (Vorschau): Suche, Hell/Dunkel, Sortieren und Filtern auf `gesetze/alle.html`, Bildansicht auf
+  `diagramme/ablaeufe.html`, die drei Rechner und ihre Reiter; nachgeladen wurden jeweils nur die nötigen Module.
+* **Noch offen in U4:** Test der Rechner gegen Lean-Werte; Umfangskarte mit nachgeladenen Daten.
