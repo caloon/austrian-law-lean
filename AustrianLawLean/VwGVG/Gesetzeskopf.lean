@@ -8,7 +8,7 @@ Inhaltsverzeichnis).
 Zitate:
 * **§ 0 VwGVG (Kopfdokument), Titel:** „Bundesgesetz über das Verfahren der Verwaltungsgerichte (Verwaltungsgerichtsverfahrensgesetz – VwGVG)“.
 * **§ 0 VwGVG, Stammfassung:** „StF: BGBl. I Nr. 33/2013“.
-* **§ 0 VwGVG, Änderungen:** „BGBl. I Nr. 122/2013“, „BGBl. I Nr. 82/2015 (VfGH)“, „BGBl. I Nr. 2/2017 (VfGH)“, „BGBl. I Nr. 24/2017“,
+* **§ 0 VwGVG, Änderungen:** „BGBl. I Nr. 122/2013“, „BGBl. I Nr. 82/2015 (VfGH)“, „BGBl. I Nr. 2/2017 (VfGH)“, „BGBl. I Nr. 24/2017 idF BGBl. I Nr. 27/2019 (VFB)“,
   „BGBl. I Nr. 138/2017“, „BGBl. I Nr. 57/2018“, „BGBl. I Nr. 119/2020 (VfGH)“, „BGBl. I Nr. 109/2021“, „BGBl. I Nr. 88/2023“,
   „BGBl. I Nr. 147/2024 (VfGH)“.
 * **§ 0 VwGVG, Vermerk:** „zuletzt geändert durch BGBl. I Nr. 88/2023“.
@@ -45,6 +45,10 @@ Datum angegeben, die Inkrafttretensbestimmungen (§ 59) sind nicht Teil dieses M
   Nationalrat und Bundesrat, die CELEX-Nummern, das Inhaltsverzeichnis und der Hinweis auf die englische Übersetzung sind nur zitiert, nicht als Daten
   geführt.
 
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 73 Mutanten, alle gültig und alle getötet, keiner überlebt; die Datentabelle ist durch `aenderungen_wie_im_kopf` und `idf_zu_24_2017` festgenagelt.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -68,6 +72,10 @@ def stammfassungBgbl : Kundmachung := ⟨33, 2013, false⟩
 def aenderungen : List Kundmachung :=
   [⟨122, 2013, false⟩, ⟨82, 2015, true⟩, ⟨2, 2017, true⟩, ⟨24, 2017, false⟩, ⟨138, 2017, false⟩, ⟨57, 2018, false⟩,
    ⟨119, 2020, true⟩, ⟨109, 2021, false⟩, ⟨88, 2023, false⟩, ⟨147, 2024, true⟩]
+
+/-- Die Fassung, in der der Kopf die Änderung BGBl. I Nr. 24/2017 nennt: „idF BGBl. I Nr. 27/2019 (VFB)“. Der Kopf erklärt den Zusatz „(VFB)“
+    nicht; das Modul deutet ihn nicht und führt ihn nicht als Feld. -/
+def idfZu24Bgbl : Kundmachung := ⟨27, 2019, false⟩
 
 /-- Die im Vermerk „zuletzt geändert durch“ genannte Kundmachung (§ 0): BGBl. I Nr. 88/2023. -/
 def zuletztGeaendertBgbl : Kundmachung := ⟨88, 2023, false⟩
@@ -96,13 +104,19 @@ theorem vermerk_nicht_juengste :
 theorem vermerk_ist_juengste_ohne_vfgh :
     (aenderungen.filter (fun a => !a.vfgh)).getLast? = some zuletztGeaendertBgbl := by decide
 
-/-- Befund (§ 0, gegen den zitierten Text): Nummern und Jahre der zehn Änderungen so, wie der Kopf sie nennt (Zusatz „(VfGH)“ siehe
+/-- Befund (§ 0, gegen den zitierten Text): Nummern und Jahre der zehn Änderungen so, wie der Kopf sie nennt (die „idF“-Angabe zu 24/2017 siehe `idf_zu_24_2017`) (Zusatz „(VfGH)“ siehe
     `kopf_beispiel`), und die zuletzt aufgeführte Kundmachung. -/
 theorem aenderungen_wie_im_kopf :
     aenderungen.map (fun a => (a.nummer, a.jahr)) =
       [(122, 2013), (82, 2015), (2, 2017), (24, 2017), (138, 2017), (57, 2018), (119, 2020), (109, 2021), (88, 2023), (147, 2024)] ∧
     aenderungen.getLast? = some juengsteKundmachungBgbl ∧ zuletztGeaendertBgbl = ⟨88, 2023, false⟩ ∧
     juengsteKundmachungBgbl = ⟨147, 2024, true⟩ := by decide
+
+/-- Befund (§ 0): Die Kundmachung 27/2019, in deren Fassung der Kopf die Änderung 24/2017 nennt, liegt zwei Jahre nach dieser Änderung und
+    ist nicht selbst in der Liste der Änderungen aufgeführt. -/
+theorem idf_zu_24_2017 :
+    idfZu24Bgbl = ⟨27, 2019, false⟩ ∧ (aenderungen.any fun a => a.nummer == 24 && a.jahr == 2017) = true ∧
+    (aenderungen.any fun a => a.nummer == idfZu24Bgbl.nummer && a.jahr == idfZu24Bgbl.jahr) = false := by decide
 
 /-- Gegenprobe der Hilfsprüfung: Eine Liste mit absteigendem Jahr ist nicht geordnet, eine mit gleichen Jahren schon. -/
 theorem jahre_geordnet_gegenprobe :

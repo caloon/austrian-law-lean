@@ -80,6 +80,10 @@ Tageszahlen (`AVG/Fristen.lean`). Die Voraussetzungen und Wirkungen der Verfahre
 * @nicht-modelliert p8a/abs6/satz3: Auswahl des Vertreters im Einvernehmen mit dem namhaft gemachten Rechtsanwalt „nach Möglichkeit“: Ermessen der Rechtsanwaltskammer, keine prüfbare Voraussetzung.
 * @nicht-modelliert p8a/abs10: Zuordnung des Aufwands an den Rechtsträger, in dessen Namen das Verwaltungsgericht handelt: eine Zuordnung ohne Betrag oder Frist.
 
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 68 Mutanten, 62 gültig (6 ungültig), 61 getötet, 1 überlebt. Der Überlebende vertauscht in `bewilligung` die Operanden eines Kleene-`und`; die Verknüpfung ist kommutativ, der Mutant ist gleichwertig. `juristische_person_gleiche_pruefung` bricht keinen Mutanten (Gleichheitsaussage über alle Eingaben), `mittellos` hat keinen gültigen Mutanten.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

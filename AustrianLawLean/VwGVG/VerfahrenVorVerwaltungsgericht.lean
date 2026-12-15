@@ -83,6 +83,10 @@ der Aufrufer. Welche Paragraphen zum IV. Teil des AVG gehören, ist Eingabe (`im
 * Der Vorgang der Akteneinsicht selbst (Gewährung, Form): § 17 AVG, siehe `AVG.Akteneinsicht`.
 
 
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 62 Mutanten, 56 gültig (6 ungültig), 55 getötet, 1 überlebt. Der Überlebende vertauscht in `aenderungMoeglich` die Operanden von `und` bzw. `oder`; beide Verknüpfungen sind kommutativ, der Mutant ist gleichwertig. `einsicht_monoton` bricht keinen Mutanten (Aussage über alle Eingaben).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -139,12 +143,14 @@ inductive Fremdgesetz where
 
 /-- § 17 Satz 2 VwGVG (der Satz beginnt im RIS-Text mitten im Satz 1): BAO, AgrVG und DVG sind sinngemäß anzuwenden, im Übrigen jene
     verfahrensrechtlichen Bestimmungen, die die Behörde im vorangegangenen Verfahren angewendet hat oder anzuwenden gehabt hätte
-    (`behoerdeWandteAn`). Andere Gesetze erfasst der Satz nicht (`none`).
+    (`behoerdeWandteAn`). Andere Gesetze erfasst der Satz nicht (`none`). Für das Verhalten (Art 130 Abs 2 Z 1 B-VG) sagt § 17 nichts
+    (`none`), wie bei `avgAnwendung`.
     @key p17/t1/satz2 -/
-def sinngemaessAnwendbar (f : Fremdgesetz) (behoerdeWandteAn : Bool) : Option Bool :=
-  match f with
-  | .sonstiges => if behoerdeWandteAn then some true else none
-  | _ => some true
+def sinngemaessAnwendbar (g : Gegenstand) (f : Fremdgesetz) (behoerdeWandteAn : Bool) : Option Bool :=
+  match g, f with
+  | .verhalten, _ => none
+  | _, .sonstiges => if behoerdeWandteAn then some true else none
+  | _, _ => some true
 
 /-- Befund (§ 17 Satz 1, Grenzfälle): § 5 AVG ist ausgenommen, § 6 nicht; der IV. Teil ist ausgenommen; ein Sonderrecht geht vor; für
     das Verhalten sagt § 17 nichts. -/
@@ -154,11 +160,13 @@ theorem avg_beispiele :
     avgAnwendung .verhalten ⟨13, false⟩ false = none ∧ avgAnwendung .zwangsgewalt ⟨32, false⟩ false = some .anwendbar := by
   decide
 
-/-- Befund (§ 17 Satz 2): BAO, AgrVG und DVG gelten stets; andere Gesetze nur, wenn die Behörde sie angewendet hat. -/
+/-- Befund (§ 17 Satz 2): BAO, AgrVG und DVG gelten stets; andere Gesetze nur, wenn die Behörde sie angewendet hat; beim Verhalten
+    sagt § 17 nichts. -/
 theorem sinngemaess_beispiele :
-    sinngemaessAnwendbar .bao false = some true ∧ sinngemaessAnwendbar .agrvg false = some true ∧
-    sinngemaessAnwendbar .dvg false = some true ∧ sinngemaessAnwendbar .sonstiges true = some true ∧
-    sinngemaessAnwendbar .sonstiges false = none := by
+    sinngemaessAnwendbar .bescheid .bao false = some true ∧ sinngemaessAnwendbar .saeumnis .agrvg false = some true ∧
+    sinngemaessAnwendbar .zwangsgewalt .dvg false = some true ∧ sinngemaessAnwendbar .bescheid .sonstiges true = some true ∧
+    sinngemaessAnwendbar .bescheid .sonstiges false = none ∧
+    sinngemaessAnwendbar .verhalten .bao false = none ∧ sinngemaessAnwendbar .verhalten .sonstiges true = none := by
   decide
 
 /-- Befund (§ 17 mit § 32 und § 33 AVG): Diese Fristbestimmungen des AVG sind anwendbar (die Fristberechnung in `Beschwerde` und in

@@ -57,8 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 28 (1 Treffer), § 29 (0), § 30 (0), § 31 (0). Nicht abgefragt: VwGH und
-VfGH. Zu § 28 (Sachentscheidung oder Zurückverweisung) und zu § 29 (Revisionsvoraussetzung des Antrags auf Ausfertigung) ist die
-VwGH-Rechtsprechung maßgeblich; sie ist hier nicht abgefragt, das Modell stützt sich auf den Wortlaut.
+VfGH. Zu § 28 (Sachentscheidung oder Zurückverweisung) und zu § 29 (Revisionsvoraussetzung des Antrags auf Ausfertigung) wäre die
+VwGH-Rechtsprechung zu suchen; sie ist hier nicht abgefragt, das Modell stützt sich auf den Wortlaut.
 * § 28, OGH **RS0130586** (`ECLI:AT:OGH0002:2015:RS0130586`, 1Ob127/15f; 5Ob103/22s; 2023-01-26): »Liegt bereits ein Erkenntnis eines
   Verwaltungsgerichts vor, stellt sich nicht mehr die Frage nach der Rechtskraft des bei diesem angefochtenen Bescheids und einer
   allfälligen Bindung daran, sondern jene nach der Rechtskraft und damit der Bindungswirkung des verwaltungsgerichtlichen Erkenntnisses,
@@ -71,8 +71,9 @@ VwGH-Rechtsprechung maßgeblich; sie ist hier nicht abgefragt, das Modell stütz
 **Wortlautfragen, die das Modell nicht entscheidet:**
 * **§ 28 Abs 3 Satz 1 gegen Abs 4 (Ermessen):** Abs 3 Satz 1 verlangt die Sachentscheidung, wenn die Voraussetzungen des Abs 2 nicht
   vorliegen und die Behörde nicht widerspricht. Abs 4 verlangt bei Ermessen der Behörde in denselben Fällen Aufhebung und
-  Zurückverweisung. Das Modell liest Abs 4 als besondere Regel, die Abs 3 Satz 1 bei Ermessen vorgeht
-  (`sache_selbst_ohne_ermessen`, `ermessen_geht_vor`).
+  Zurückverweisung. Das Modell liest Abs 4 als besondere Regel, die Abs 3 Satz 1 bei Ermessen vorgeht,
+  außer die Beschwerde ist abzuweisen oder zurückzuweisen: Das nimmt Abs 4 Satz 1 ausdrücklich aus, dann gilt Abs 3 Satz 1
+  (`sache_selbst_ohne_ermessen`, `ermessen_geht_vor`, `erledigung_beispiele`).
 * **§ 28 Abs 3 Satz 1 gegen Satz 2:** Satz 1 verpflichtet zur Sachentscheidung, Satz 2 erlaubt bei unterlassenen Ermittlungen die
   Aufhebung. Das Modell führt beides als getrennte Wertungen (`aufhebungMoeglich` neben `sacheSelbst`).
 * **§ 29 Abs 5 „von mindestens einem der hiezu Berechtigten“:** Die Berechtigten ergeben sich aus Abs 2a; das Modell bekommt die
@@ -86,7 +87,7 @@ VwGH-Rechtsprechung maßgeblich; sie ist hier nicht abgefragt, das Modell stütz
 
 * **Sachentscheidung oder Zurückverweisung (`erledigung_beispiele`, `sache_selbst_ohne_ermessen`, `ermessen_geht_vor`):** Steht
   der Sachverhalt fest oder ist die Feststellung im Interesse der Raschheit oder mit erheblicher Kostenersparnis verbunden, wird in der Sache
-  selbst entschieden (Abs 2), sonst auch, wenn die Behörde nicht widerspricht, es sei denn, sie hat Ermessen (Abs 4); wurden notwendige
+  selbst entschieden (Abs 2), sonst auch, wenn die Behörde nicht widerspricht, es sei denn, sie hat Ermessen und die Beschwerde ist nicht abzuweisen (Abs 4); wurden notwendige
   Ermittlungen unterlassen, kann aufgehoben werden.
 * **Zwangsgewalt (`rechtswidrig_beispiele`, `herstellung_beispiele`):** Das Gericht erklärt sie für rechtswidrig und hebt sie
   gegebenenfalls auf; dauert sie an, hat die Behörde den Zustand herzustellen.
@@ -113,6 +114,10 @@ Aufrufer. Tage sind Tageszahlen (`AVG/Fristen.lean`).
 * @nicht-modelliert p28/abs5: Pflicht der Behörden, unverzüglich den der Rechtsanschauung entsprechenden Rechtszustand herzustellen: Pflicht ohne Zahl oder Frist; die „rechtlichen Mittel“ stehen in anderen Gesetzen.
 * @nicht-modelliert p28/abs7/satz3: Aufhebungsvermerk des RIS („Abs. 8 aufgehoben“), kein Norminhalt.
 * @nicht-modelliert p29/abs2b/satz2: Zustellung des Antrags an die übrigen Antragsberechtigten: Vorgang ohne Frist oder Zahl.
+
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 102 Mutanten, 98 gültig (4 ungültig), alle 98 getötet, keiner überlebt. `rechtswidrig_beispiele` bricht keinen Mutanten; `erkenntnis` und `rechtswidrigErklaeren` haben keinen gültigen Mutanten (einfache Weitergabe bzw. Konstanten).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -157,11 +162,13 @@ def abs2 (l : Lage) : Wertung := Wertung.oder l.sachverhaltSteht l.raschheitOder
 
 /-- § 28 Abs 2 und Abs 3 Satz 1 VwGVG: Das Verwaltungsgericht hat in der Sache selbst zu entscheiden, wenn ein Erkenntnis zu fällen ist und die
     Voraussetzungen des Abs 2 vorliegen, oder sie nicht vorliegen und die Behörde nicht widerspricht (Abs 3 Satz 1); bei
-    Ermessen der Behörde geht Abs 4 vor (Lesart, siehe Spannungen).
+    Ermessen der Behörde geht Abs 4 vor, außer die Beschwerde ist abzuweisen oder zurückzuweisen: Diesen Fall nimmt Abs 4 Satz 1
+    ausdrücklich aus, dann gilt Abs 3 Satz 1 (Lesart, siehe Spannungen).
     @key p28/abs3/satz1 -/
 def sacheSelbst (l : Lage) : Wertung :=
   Wertung.und (erkenntnis l)
-    (Wertung.oder (abs2 l) (Wertung.und (Wertung.nicht l.behoerdeWiderspricht) (Wertung.ofBool (!l.ermessen))))
+    (Wertung.oder (abs2 l)
+      (Wertung.und (Wertung.nicht l.behoerdeWiderspricht) (Wertung.oder (Wertung.ofBool (!l.ermessen)) l.zurueckOderAbweisen)))
 
 /-- § 28 Abs 4 Satz 1 VwGVG: Hat die Behörde Ermessen zu üben, ist der Bescheid mit Beschluss aufzuheben und die Angelegenheit zurückzuverweisen,
     wenn nicht nach Abs 2 in der Sache selbst zu entscheiden ist und die Beschwerde nicht zurückzuweisen oder abzuweisen ist.
@@ -205,12 +212,16 @@ theorem ermessen_geht_vor :
   decide
 
 /-- Beispiele (alle Ausgänge): Kein Erkenntnis (Zurückweisung): nichts davon; Abs 3 Satz 2: Aufhebung möglich bei unterlassenen
-    Ermittlungen; Abs 4: nicht bei Abweisung; offener Sachverhalt: offen. -/
+    Ermittlungen; Abs 4: nicht bei Abweisung, dann Sachentscheidung nach Abs 3 Satz 1 (beidseitig mit Nichtabweisung); offener Sachverhalt: offen. -/
 theorem erledigung_beispiele :
     sacheSelbst { muster with zurueckweisenOderEinstellen := .ja, sachverhaltSteht := .ja } = .nein ∧
     aufhebungMoeglich { muster with ermittlungenUnterlassen := .ja } = .ja ∧
     aufhebungMoeglich { muster with ermittlungenUnterlassen := .ja, sachverhaltSteht := .ja } = .nein ∧
     aufhebungGeboten { muster with ermessen := true, zurueckOderAbweisen := .ja } = .nein ∧
+    sacheSelbst { muster with ermessen := true, zurueckOderAbweisen := .ja } = .ja ∧
+    sacheSelbst { muster with ermessen := true, zurueckOderAbweisen := .nein } = .nein ∧
+    sacheSelbst { muster with ermessen := true, zurueckOderAbweisen := .offen } = .offen ∧
+    sacheSelbst { muster with ermessen := true, zurueckOderAbweisen := .ja, behoerdeWiderspricht := .ja } = .nein ∧
     sacheSelbst { muster with sachverhaltSteht := .offen, behoerdeWiderspricht := .ja } = .offen ∧
     aufhebungMoeglich { muster with sachverhaltSteht := .offen, ermittlungenUnterlassen := .ja } = .offen := by
   decide
@@ -221,12 +232,14 @@ theorem sacheSelbst_monoton (l l' : Lage) (hm : l.ermessen = l'.ermessen)
     (h1 : Wertung.Verfeinert l.zurueckweisenOderEinstellen l'.zurueckweisenOderEinstellen)
     (h2 : Wertung.Verfeinert l.sachverhaltSteht l'.sachverhaltSteht)
     (h3 : Wertung.Verfeinert l.raschheitOderKostenersparnis l'.raschheitOderKostenersparnis)
-    (h4 : Wertung.Verfeinert l.behoerdeWiderspricht l'.behoerdeWiderspricht) :
+    (h4 : Wertung.Verfeinert l.behoerdeWiderspricht l'.behoerdeWiderspricht)
+    (h5 : Wertung.Verfeinert l.zurueckOderAbweisen l'.zurueckOderAbweisen) :
     Wertung.Verfeinert (sacheSelbst l) (sacheSelbst l') := by
   unfold sacheSelbst erkenntnis abs2
   exact Wertung.und_mono (Wertung.nicht_mono h1)
     (Wertung.oder_mono (Wertung.oder_mono h2 h3)
-      (Wertung.und_mono (Wertung.nicht_mono h4) (by rw [hm]; exact Wertung.verfeinert_refl _)))
+      (Wertung.und_mono (Wertung.nicht_mono h4)
+        (Wertung.oder_mono (by rw [hm]; exact Wertung.verfeinert_refl _) h5)))
 
 /-- **Satz (Monotonie der gebotenen Aufhebung).** -/
 theorem aufhebungGeboten_monoton (l l' : Lage) (hm : l.ermessen = l'.ermessen)

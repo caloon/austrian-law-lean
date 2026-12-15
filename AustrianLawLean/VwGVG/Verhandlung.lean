@@ -136,6 +136,10 @@ nach dem GebAG ist nicht Teil des Moduls.
 * @nicht-modelliert p26/abs2/z2/satz1: Bekanntgabe der vorläufig berechneten Gebühr schriftlich oder mündlich: Form der Mitteilung, keine Frist oder Zahl.
 * @nicht-modelliert p26/abs4: Tragung der Zeugengebühren durch den Rechtsträger, in dessen Namen das Verwaltungsgericht gehandelt hat: Zuordnung ohne Betrag oder Frist.
 
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 164 Mutanten, 160 gültig (4 ungültig), 157 getötet, 3 überlebt. Die drei Überlebenden vertauschen Operanden der kommutativen Kleene-Verknüpfung (`ausschlussZulaessig`: `oder` in der Faltung, `weiterverbreitungVerboten`: `und`, `videoverhandlungMoeglich`: Operanden eines `und`); sie sind gleichwertig. `sprengel_unerheblich`, `ladung_beispiele` und `antragsfrist_grenze` brechen keinen Mutanten: `ladungBerechtigt` ignoriert den Sprengel mit Absicht (die Unerheblichkeit ist der Satz), `antragsfristGeeignet` ist eine Abkürzung für `BeschwerdeInhalt.aeusserungsfristGeeignet`; beide haben keinen gültigen Mutanten.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -478,17 +482,26 @@ theorem unterschrift_beispiele :
 def verhandlungWiederholen (senatZusammensetzungGeaendert anderemRichterZugewiesen : Bool) : Bool :=
   senatZusammensetzungGeaendert || anderemRichterZugewiesen
 
-/-- § 25 Abs 7 Satz 1 und 3 VwGVG: Das Erkenntnis kann nur von Mitgliedern gefällt werden, die an der Verhandlung teilgenommen haben
-    (Satz 1), und nimmt nur Rücksicht auf das, was in dieser Verhandlung vorgekommen ist (Satz 3).
-    @key p25/abs7/satz1
-    @key p25/abs7/satz3 -/
-def erkenntnisMitwirkung (teilgenommen : Bool) (inVerhandlungVorgekommen : Bool) : Bool := teilgenommen && inVerhandlungVorgekommen
+/-- § 25 Abs 7 Satz 1 VwGVG: Das Erkenntnis kann nur von Mitgliedern gefällt werden, die an der Verhandlung teilgenommen haben. Wer nicht
+    teilgenommen hat, kann nicht mitwirken (`some false`); der Satz nennt nur diese notwendige Bedingung, über Teilnehmende sagt er
+    nichts weiter (`none`).
+    @key p25/abs7/satz1 -/
+def mitwirkungMoeglich (mitgliedHatTeilgenommen : Bool) : Option Bool :=
+  if mitgliedHatTeilgenommen then none else some false
 
-/-- Befund (Abs 7): Wiederholung bei jeder Änderung; Mitwirkung und Berücksichtigung nur mit Teilnahme bzw. Vorkommen. -/
+/-- § 25 Abs 7 Satz 3 VwGVG: Das Erkenntnis nimmt nur Rücksicht auf das, was in der Verhandlung vorgekommen ist. Was dort nicht vorgekommen
+    ist, bleibt unberücksichtigt (`some false`); über Vorgekommenes sagt der Satz nur, dass es berücksichtigt werden darf, nicht muss
+    (`none`).
+    @key p25/abs7/satz3 -/
+def beruecksichtigungZulaessig (inVerhandlungVorgekommen : Bool) : Option Bool :=
+  if inVerhandlungVorgekommen then none else some false
+
+/-- Befund (Abs 7): Wiederholung bei jeder Änderung; Mitwirkung nur nach Teilnahme, Berücksichtigung nur des Vorgekommenen, beides
+    als notwendige Bedingung. -/
 theorem wiederholen_beispiele :
     verhandlungWiederholen false false = false ∧ verhandlungWiederholen true false = true ∧
-    verhandlungWiederholen false true = true ∧ erkenntnisMitwirkung true true = true ∧ erkenntnisMitwirkung false true = false ∧
-    erkenntnisMitwirkung true false = false := by
+    verhandlungWiederholen false true = true ∧ mitwirkungMoeglich true = none ∧ mitwirkungMoeglich false = some false ∧
+    beruecksichtigungZulaessig true = none ∧ beruecksichtigungZulaessig false = some false := by
   decide
 
 /-- Die Teile eines Verfahrens, soweit § 25 Abs 8 sie unterscheidet. -/
@@ -693,8 +706,11 @@ theorem amtswegig_beispiele :
     zurück, erlischt der Gebührenanspruch (Satz 2).
     @key p26/abs2/z3/satz1
     @key p26/abs2/z3/satz2 -/
-def antragOhneBekanntgabeMoeglich (k : Kalender) (geltendmachung : Tag) (bekanntgegeben : Bool) (heute : Tag) : Bool :=
-  !bekanntgegeben && decide (fristEndeWochen k geltendmachung 8 < heute)
+def antragOhneBekanntgabeMoeglich (k : Kalender) (geltendmachung : Tag) (bekanntgabe : Option Tag) (heute : Tag) : Bool :=
+  decide (fristEndeWochen k geltendmachung 8 < heute) &&
+    (match bekanntgabe with
+     | none => true
+     | some b => decide (fristEndeWochen k geltendmachung 8 < b))
 
 /-- Der Anspruch besteht nach der Rücknahme des Antrags nach Z 3 nicht mehr (`zurueckgezogen`). -/
 def anspruchBesteht (antragOhneBekanntgabeGestellt zurueckgezogen : Bool) : Bool :=
@@ -702,11 +718,12 @@ def anspruchBesteht (antragOhneBekanntgabeGestellt zurueckgezogen : Bool) : Bool
 
 /-- Befund (Abs 2 Z 3, beidseitige Grenzfälle): Geltendmachung am Freitag 4. Dezember 2026: Die acht Wochen enden am Freitag
     29. Jänner 2027; am 29. Jänner noch kein Antrag, am 30. Jänner (im Beispiel der Montag 1. Februar) ja; wurde die Gebühr
-    bekanntgegeben, nein; die Rücknahme lässt den Anspruch erlöschen. -/
+    am letzten Tag der Frist bekanntgegeben, nein, einen Tag später (nach den acht Wochen) ja; die Rücknahme lässt den Anspruch erlöschen. -/
 theorem z3_beispiele :
-    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) false (tagNr 2027 1 29) = false ∧
-    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) false (tagNr 2027 2 1) = true ∧
-    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) true (tagNr 2027 2 1) = false ∧
+    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) none (tagNr 2027 1 29) = false ∧
+    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) none (tagNr 2027 2 1) = true ∧
+    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) (some (tagNr 2027 1 29)) (tagNr 2027 2 1) = false ∧
+    antragOhneBekanntgabeMoeglich kalender2026 (tagNr 2026 12 4) (some (tagNr 2027 1 30)) (tagNr 2027 2 1) = true ∧
     anspruchBesteht true true = false ∧ anspruchBesteht true false = true ∧ anspruchBesteht false true = true := by
   decide
 

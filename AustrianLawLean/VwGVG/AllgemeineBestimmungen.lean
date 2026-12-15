@@ -88,6 +88,10 @@ Jede Stelle der §§ 1 bis 6 ist einer Definition zugeordnet (`@key`). Nicht mit
   Form; das Modell sagt nur, dass weitergeleitet bzw. unterrichtet wird.
 * Der Rechtspfleger im Klammerzusatz des § 2 und die Anzeige an den Präsidenten (§ 6) als Vorgang.
 
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 38 Mutanten, 26 gültig (12 ungültig, weil sie nicht übersetzen), alle 26 getötet, keiner überlebt. Sieben Sätze (`landessache_geht_vor`, `ohne_anknuepfung_wien`, `verhalten_ort_des_verhaltens`, `zustaendigkeit_monoton`, `ersuchender_unerheblich`, `auslaendischeRechtshilfe_monoton`, `person_unerheblich`) brechen für sich keinen Mutanten: Es sind für alle Eingaben geltende Aussagen (Vorrang, Unerheblichkeit, Monotonie), deren denkbare Fehler schon an den Beispielsätzen scheitern. `enthaltungNachAvg` hat keinen gültigen Mutanten, weil sie nur die Folgerung aus `AVG.Befangenheit.befangen` weiterreicht.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

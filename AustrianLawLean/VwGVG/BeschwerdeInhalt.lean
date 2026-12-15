@@ -66,6 +66,10 @@ Angaben (Mängelbehebung, Zurückweisung) nennt § 9 nicht und ist hier nicht mo
 * Die Aufhebung des § 9 Abs 3 (Anmerkung im RIS) hat keinen Norminhalt.
 
 
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 40 Mutanten, 38 gültig (2 ungültig), alle 38 getötet, keiner überlebt. `organ_statt_behoerde` und `organ_und_behoerde_nie_beide` brechen für sich keinen Mutanten (Aussagen über alle Eingaben); die Tabellenzeilen und die Vollständigkeit der Aufzählung töten sie über `erforderlich_zeilen_zwangsgewalt_verhalten`, `alle_angaben_vollstaendig` und die Beispiele.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

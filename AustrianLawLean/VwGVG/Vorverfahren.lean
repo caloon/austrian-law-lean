@@ -2,11 +2,12 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.VwGVG.AllgemeineBestimmungen
 import AustrianLawLean.VwGVG.BeschwerdeInhalt
+import AustrianLawLean.VwGVG.Verhandlung
 
 /-!
-# Vorverfahren (§§ 11, 12, 15, 16 VwGVG)
+# Vorverfahren (§§ 11, 12, 14, 15, 16 VwGVG)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, VwGVG (Gesetzesnummer `20008255`): § 11 (`NOR40147924`), § 12 (`NOR40147925`), § 15 (`NOR40235309`), § 16 (`NOR40235310`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, VwGVG (Gesetzesnummer `20008255`): § 11 (`NOR40147924`), § 12 (`NOR40147925`), § 14 (`NOR40235308`), § 15 (`NOR40235309`), § 16 (`NOR40235310`).
 
 Zitate:
 * **§ 11 VwGVG:**
@@ -14,6 +15,7 @@ Zitate:
 * **§ 12 VwGVG:**
   * § 12 Satz 1: „Bis zur Vorlage der Beschwerde an das Verwaltungsgericht sind die Schriftsätze bei der belangten Behörde einzubringen.“
   * § 12 Satz 2: „Dies gilt nicht in Rechtssachen gemäß Art. 130 Abs. 1 Z 2 B-VG.“
+* **§ 14 VwGVG:** „Im Verfahren über Beschwerden gemäß Art. 130 Abs. 1 Z 1 B-VG steht es der Behörde frei, den angefochtenen Bescheid innerhalb von zwei Monaten aufzuheben, abzuändern oder die Beschwerde zurückzuweisen oder abzuweisen (Beschwerdevorentscheidung). § 27 ist sinngemäß anzuwenden. […] Will die Behörde von der Erlassung einer Beschwerdevorentscheidung absehen, hat sie dem Verwaltungsgericht die Beschwerde unter Anschluss der Akten des Verwaltungsverfahrens vorzulegen. Gleichzeitig hat die Behörde den Parteien eine Mitteilung über die Vorlage der Beschwerde an das Verwaltungsgericht zuzustellen; diese Mitteilung hat den Hinweis zu enthalten, dass Schriftsätze ab Vorlage der Beschwerde an das Verwaltungsgericht unmittelbar bei diesem einzubringen sind.“
 * **§ 15 VwGVG:**
   * § 15 Abs 1 Satz 1: „Jede Partei kann binnen zwei Wochen nach Zustellung der Beschwerdevorentscheidung bei der Behörde den Antrag stellen, dass die Beschwerde dem Verwaltungsgericht zur Entscheidung vorgelegt wird (Vorlageantrag).“
   * § 15 Abs 1 Satz 2: „Wird der Vorlageantrag von einer anderen Partei als dem Beschwerdeführer gestellt, hat er die Gründe, auf die sich die Behauptung der Rechtswidrigkeit stützt (§ 9 Abs. 1 Z 3), und ein Begehren (§ 9 Abs. 1 Z 4) zu enthalten.“
@@ -36,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 11, § 12, § 15 und § 16 je 0 Treffer. Nicht abgefragt: VwGH und
 VfGH. 0 Treffer heißt nur, dass im RIS (Justiz) unter „VwGVG §11“, „§12“, „§15“ und „§16“ nichts verzeichnet ist. Das Vorverfahren
-(Beschwerdevorentscheidung, Vorlageantrag, Nachholung) wird vor allem vom VwGH ausgelegt; das ist hier nicht abgefragt. Das Modell stützt
+(Beschwerdevorentscheidung, Vorlageantrag, Nachholung): Rechtsprechung des VwGH ist hier nicht abgefragt. Das Modell stützt
 sich allein auf den Wortlaut.
 
 ## Spannungen
@@ -51,10 +53,16 @@ sich allein auf den Wortlaut.
   sie aus § 17 VwGVG. Das Modell wendet sie auf beide an (Analogie bei der Behördenfrist, wie bei der Entscheidungsfrist in
   `Beschwerde.entscheidungsfristEnde`).
 
+* **Beginn der Frist der Beschwerdevorentscheidung (§ 14 Abs 1 Satz 1):** Der Satz nennt „innerhalb von zwei Monaten“, aber nicht, ab wann. Das
+  Modell nimmt den Beginn als Parameter (`bveFristEnde`) und legt keinen fest.
+
 ## Befunde
 
 * **Schriftsätze bis zur Vorlage (`einbringung_beispiele`):** Bei der belangten Behörde, außer bei Zwangsgewalt; § 12 sagt dort nichts
   (`none`), § 20 bestimmt das Verwaltungsgericht (siehe `VerfahrenVorVerwaltungsgericht`).
+* **Beschwerdevorentscheidung (`bve_frist_beispiele`, `bve_pruefungsumfang_wie_paragraf27`, `vorlage_bei_absehen_beispiele`,
+  `mitteilung_maengel_beispiele`):** Zwei Monate, sinngemäß § 27; sieht die Behörde von ihr ab, legt sie vor und stellt gleichzeitig die
+  Mitteilung mit dem Hinweis zu.
 * **Vorlageantrag (`vorlageantrag_frist_beispiele`, `binnen_14_tagen_rechtzeitig`):** Zwei Wochen ab Zustellung der
   Beschwerdevorentscheidung; wer binnen 14 Tagen einbringt, ist stets rechtzeitig (Verschiebung kann das Ende nur nach hinten rücken).
 * **Erledigung des Vorlageantrags (`erledigung_beispiele`, `verspaetet_schlaegt_offen`):** Ein verspäteter Vorlageantrag wird
@@ -76,10 +84,12 @@ Einlangens nach § 33 Abs 3 AVG. Die Wertung „zulässig“ entscheidet der Auf
   Beschwerdevorentscheidung (§ 14, nur in `BBG/Verfahren.lean` teilweise zitiert, nicht Teil dieses Pakets) und der Vorgang der Vorlage
   samt Mitteilung an die Parteien (§ 15 Abs 2 Schlussteil, Abs 3 Satz 2 und 3, § 16 Abs 2 Satz 2).
 * @nicht-modelliert p11/t1: Verweis auf die Verfahrensvorschriften, die die Behörde im Verfahren vor der Beschwerde anzuwenden hat; diese stehen in anderen Gesetzen und sind je Sache verschieden.
-* @nicht-modelliert p15/abs2/s1/satz2: Pflicht der Behörde zur gleichzeitigen Zustellung einer Mitteilung samt Hinweis an die Parteien: Vorgang ohne Frist oder Zahl.
 * @nicht-modelliert p15/abs3/satz2: Pflicht der Behörde, bei Beschwerde gegen die Zurückweisung unverzüglich die Akten vorzulegen: Vorgang ohne Frist oder Zahl.
-* @nicht-modelliert p15/abs3/satz3: Pflicht der Behörde zur gleichzeitigen Zustellung der Vorlage-Mitteilung samt Hinweis an die Parteien: Vorgang ohne Frist oder Zahl.
-* @nicht-modelliert p16/abs2/satz2: Pflicht der Behörde zur gleichzeitigen Zustellung der Vorlage-Mitteilung samt Hinweis an die Parteien: Vorgang ohne Frist oder Zahl.
+* @nicht-modelliert p14/abs2/satz3: Aufhebungsvermerk des Gesetzgebers (Absatz 3 aufgehoben), keine Norm.
+
+## Mutationstest
+
+`tools/mutiere.py`, 16. Dezember 2026: 60 Mutanten, 50 gültig (10 ungültig), alle 50 getötet, keiner überlebt. `bve_pruefungsumfang_wie_paragraf27` bricht keinen Mutanten: `bvePruefungsumfang` ist die Weitergabe von `Verhandlung.pruefungsumfang` mit festem Ergebnistyp, jede Änderung bricht schon die Übersetzung (kein gültiger Mutant).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -115,6 +125,76 @@ def einbringungBisVorlage : Gegenstand → Option Einbringungsstelle
 theorem einbringung_beispiele :
     einbringungBisVorlage .bescheid = some .belangteBehoerde ∧ einbringungBisVorlage .saeumnis = some .belangteBehoerde ∧
     einbringungBisVorlage .verhalten = some .belangteBehoerde ∧ einbringungBisVorlage .zwangsgewalt = none := by
+  decide
+
+/-! ## Beschwerdevorentscheidung (§ 14) und Mitteilung der Vorlage -/
+
+/-- § 14 Abs 1 Satz 1 VwGVG: Ende der Frist, innerhalb der die Behörde die Beschwerdevorentscheidung erlassen kann: zwei Monate ab `beginn`
+    (der Beginn steht nicht im Satz, siehe Spannungen), mit der Verschiebung nach § 33 Abs 2 AVG (Analogie, wie bei § 16).
+    @key p14/abs1/satz1 -/
+def bveFristEnde (k : Kalender) (beginn : Datum) : Tag := fristEndeMonate k beginn 2
+
+/-- § 14 Abs 1 Satz 1 VwGVG: Die Behörde kann den angefochtenen Bescheid nur innerhalb der zwei Monate aufheben, abändern oder die
+    Beschwerde zurück- oder abweisen. Es steht ihr frei (`false` heißt: sie darf nicht mehr, nicht: sie muss). -/
+def bveMoeglich (k : Kalender) (beginn : Datum) (heute : Tag) : Bool := decide (heute ≤ bveFristEnde k beginn)
+
+/-- Beispiele (Abs 1 Satz 1, beidseitig): Beginn am 4. Dezember 2026, Ende der zwei Monate am Donnerstag 4. Februar 2027; an diesem Tag
+    ist die Beschwerdevorentscheidung noch möglich, am Tag danach nicht. -/
+theorem bve_frist_beispiele :
+    bveFristEnde kalender2026 ⟨2026, 12, 4⟩ = tagNr 2027 2 4 ∧ bveMoeglich kalender2026 ⟨2026, 12, 4⟩ (tagNr 2027 2 4) = true ∧
+    bveMoeglich kalender2026 ⟨2026, 12, 4⟩ (tagNr 2027 2 5) = false := by
+  decide
+
+/-- Befund (Abs 1 Satz 1): Das Fristende liegt nie vor dem rechnerischen Ende der zwei Monate; die Verschiebung nach § 33 Abs 2 AVG rückt es
+    nur nach hinten. -/
+theorem bve_frist_nie_frueher (k : Kalender) (beginn : Datum) :
+    (plusMonate beginn 2).toTag ≤ bveFristEnde k beginn := by
+  unfold bveFristEnde fristEndeMonate
+  exact verschiebe_nie_frueher k maxVerschiebung _
+
+/-- § 14 Abs 1 Satz 2 VwGVG: § 27 ist sinngemäß anzuwenden: Der Prüfungsumfang der Beschwerdevorentscheidung folgt dem des
+    Verwaltungsgerichts (`Verhandlung.pruefungsumfang`).
+    @key p14/abs1/satz2 -/
+def bvePruefungsumfang (unzustaendig : Wertung) : Verhandlung.Pruefung := Verhandlung.pruefungsumfang unzustaendig
+
+/-- Befund (Abs 1 Satz 2): Der Umfang ist der des § 27 in allen drei Ausgängen. -/
+theorem bve_pruefungsumfang_wie_paragraf27 (w : Wertung) :
+    bvePruefungsumfang w = Verhandlung.pruefungsumfang w ∧ bvePruefungsumfang .ja = .auchUnzustaendigkeit ∧
+    bvePruefungsumfang .nein = .beschwerdepunkte := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- § 14 Abs 2 Satz 1 VwGVG: Will die Behörde von der Erlassung einer Beschwerdevorentscheidung absehen, hat sie dem Verwaltungsgericht die
+    Beschwerde unter Anschluss der Akten vorzulegen (`some true`). Will sie nicht absehen, sagt der Satz nichts (`none`).
+    @key p14/abs2/satz1 -/
+def vorlageBeiAbsehen (willAbsehen : Bool) : Option Bool :=
+  if willAbsehen then some true else none
+
+/-- Beispiele (Abs 2 Satz 1). -/
+theorem vorlage_bei_absehen_beispiele : vorlageBeiAbsehen true = some true ∧ vorlageBeiAbsehen false = none := by
+  decide
+
+/-- Mängel der Mitteilung über die Vorlage der Beschwerde. -/
+inductive MitteilungMangel where
+  /-- Die Mitteilung wurde nicht gleichzeitig mit der Vorlage zugestellt. -/
+  | nichtGleichzeitig
+  /-- Der Hinweis fehlt, dass Schriftsätze ab Vorlage unmittelbar beim Verwaltungsgericht einzubringen sind. -/
+  | hinweisFehlt
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 2 Satz 2, § 15 Abs 2 Schlussteil Satz 2, § 15 Abs 3 Satz 3, § 16 Abs 2 Satz 2 VwGVG: Gleichzeitig mit der Vorlage hat die Behörde den
+    Parteien eine Mitteilung über die Vorlage zuzustellen, mit dem Hinweis, dass Schriftsätze ab Vorlage unmittelbar beim
+    Verwaltungsgericht einzubringen sind. Die Liste der Mängel der Mitteilung.
+    @key p14/abs2/satz2
+    @key p15/abs2/s1/satz2
+    @key p15/abs3/satz3
+    @key p16/abs2/satz2 -/
+def mitteilungMaengel (gleichzeitigZugestellt hinweisEnthalten : Bool) : List MitteilungMangel :=
+  (if gleichzeitigZugestellt then [] else [.nichtGleichzeitig]) ++ (if hinweisEnthalten then [] else [.hinweisFehlt])
+
+/-- Beispiele (alle Ausgänge). -/
+theorem mitteilung_maengel_beispiele :
+    mitteilungMaengel true true = [] ∧ mitteilungMaengel false true = [.nichtGleichzeitig] ∧
+    mitteilungMaengel true false = [.hinweisFehlt] ∧ mitteilungMaengel false false = [.nichtGleichzeitig, .hinweisFehlt] := by
   decide
 
 /-! ## Vorlageantrag (§ 15) -/

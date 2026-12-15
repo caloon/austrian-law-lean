@@ -10737,8 +10737,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VwGVG/Beschwerde.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/VwGVG/Beschwerde.lean"
       ]
     },
     {
@@ -19897,9 +19897,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BBG/Verfahren.lean"
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/VwGVG/Vorverfahren.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "Abs 1 und 2 satzweise in VwGVG/Vorverfahren.lean; BBG/Verfahren.lean zitiert nur Abs 1"
     },
     {
       "kurz": "Feststellung der Ausgleichstaxe 2026",

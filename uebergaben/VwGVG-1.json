@@ -20,6 +20,35 @@
    "kurz": "VwGVG",
    "gesetzesnummer": "20008255",
    "art": "§",
+   "nummer": "13",
+   "dokumentnummer": "NOR40235307",
+   "hash": "sha256:14f56fecdd5a09e0510085e5a5b727b8fd01abce87b16320c2f339fcdf03d230",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-13",
+   "dateien": [
+    "AustrianLawLean/Faelle/Strafverfuegung.lean",
+    "AustrianLawLean/VwGVG/Beschwerde.lean"
+   ]
+  },
+  {
+   "kurz": "VwGVG",
+   "gesetzesnummer": "20008255",
+   "art": "§",
+   "nummer": "14",
+   "dokumentnummer": "NOR40235308",
+   "hash": "sha256:64a3fc1db1c713c450a950f51ff115f27e1be35c0f7f98b0dbbe06d5d9242d1a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-13",
+   "dateien": [
+    "AustrianLawLean/BBG/Verfahren.lean",
+    "AustrianLawLean/VwGVG/Vorverfahren.lean"
+   ],
+   "notiz": "Abs 1 und 2 satzweise in VwGVG/Vorverfahren.lean; BBG/Verfahren.lean zitiert nur Abs 1"
+  },
+  {
+   "kurz": "VwGVG",
+   "gesetzesnummer": "20008255",
+   "art": "§",
    "nummer": "1",
    "dokumentnummer": "NOR40147914",
    "hash": "sha256:029121bd33104d3747c701607eab66692b7a198e828cc9dcd9ed2116afd92fe9",
