@@ -2158,6 +2158,13 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.EStG.StartUpBeteiligung
+import AustrianLawLean.EStG.Zuschlaege
+import AustrianLawLean.EStG.LohnsteuerBesondere
+import AustrianLawLean.EStG.Jahresausgleich
+import AustrianLawLean.EStG.LohnkontoEinbehaltung
+import AustrianLawLean.EStG.AbfuhrHaftung
+import AustrianLawLean.EStG.Lohnzettel
 import AustrianLawLean.EStG.Gesetzeskopf
 import AustrianLawLean.EStG.Einkunftsarten
 import AustrianLawLean.EStG.Spendenabzug
