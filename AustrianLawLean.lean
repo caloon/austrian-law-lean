@@ -1977,6 +1977,15 @@ import AustrianLawLean.StGB.Taetigkeitsverbot
 import AustrianLawLean.StGB.TierquaelereiGerichtlich
 import AustrianLawLean.StGB.Urkundenfaelschung
 import AustrianLawLean.StGB.Urkundennebendelikte
+import AustrianLawLean.StGB.Amtsanmassung
+import AustrianLawLean.StGB.Amtsmissbrauch
+import AustrianLawLean.StGB.Beguenstigung
+import AustrianLawLean.StGB.Beweismittel
+import AustrianLawLean.StGB.FremderStaat
+import AustrianLawLean.StGB.Gefangenenmisshandlung
+import AustrianLawLean.StGB.Korruption
+import AustrianLawLean.StGB.Verleumdung
+import AustrianLawLean.StGB.Voelkerstraftaten
 import AustrianLawLean.ABGB.LetzterWilleVoraussetzungen
 import AustrianLawLean.ABGB.LetzterWilleIrrtum
 import AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
