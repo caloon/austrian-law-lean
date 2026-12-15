@@ -88,7 +88,7 @@ Keine als Spannung geführt. Wortlautfragen ohne Rechtsprechung:
 
 **Annahmen:** (1) Dienstalter ist die Dauer der Mitgliedschaft in Tagen. (2) Der Feiertag ist Parameter. (3) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `offen` oder `none`.
 
-**Mutationstest:** Gleichbedeutende Mutanten: In `Bundesregierung.vertrauenVersagt` und `Bundesregierung.anklageBeschlossen` ist `<` statt `≤` für die Zahl der Mitglieder gleichbedeutend, weil 183 ungerade ist; in `Bundesregierung.naechsterWerktag` ändert die Suchweite von 9 bis 11 Tagen nichts, weil höchstens drei Tage in Folge keine Werktage sind. Der Satz `Bundesregierung.einvernehmen_unter_obersten_organen` hängt nur an `Vollziehung.einvernehmenZulaessig`, einer Definition eines anderen Moduls.
+**Mutationstest:** 178 Mutanten, 157 gültig, 153 getötet. Vier gleichbedeutende Überlebende: In `Bundesregierung.anklageBeschlossen` ersetzt ein Mutant den Aufruf durch `Bundesregierung.vertrauenVersagtBei`, das sich bei 183 Mitgliedern (ungerade) nicht unterscheidet; die Unterscheidung „die Hälfte“ gegen „mehr als die Hälfte“ ist deshalb an der geraden Zahl 10 geprüft (`Bundesregierung.haelfte_gegen_mehr_als_haelfte`). In `Bundesregierung.naechsterWerktag` ändert die Suchweite von 9 bis 11 Tagen nichts, weil höchstens drei Tage in Folge keine Werktage sind. `Bundesregierung.zweitnaechsterWerktag` hat keinen gültigen Mutanten (Verkettung von `Bundesregierung.naechsterWerktag`), geprüft durch `Bundesregierung.werktag_lesarten`. Der Satz `Bundesregierung.einvernehmen_unter_obersten_organen` hängt nur an `Vollziehung.einvernehmenZulaessig`, einer Definition eines anderen Moduls.
 
 ## Nicht modelliert
 

@@ -58,6 +58,8 @@ Keine als Spannung geführt. Wortlautfragen:
 
 **Annahmen:** (1) Die Frist des Art 70 Abs 3 beginnt mit der Einberufung. (2) Angelobung am Tag des Antritts liegt vor dem Antritt. (3) Wertungen sind `Wertung`; wo der Text schweigt, `offen`.
 
+**Mutationstest:** 62 Mutanten, 61 gültig, 61 getötet. Die Sätze `Regierungsbildung.ernennbar_zugehoerigkeit_unerheblich` und `Regierungsbildung.beteuerung_unerheblich` halten fest, dass ein Parameter nicht gelesen wird (Dokumentation des Textes, Beweis `rfl`); die Wirkung auf das Ergebnis prüfen `Regierungsbildung.zuordnung_faelle` und `Regierungsbildung.angelobung_faelle`, ein Mutant, der den Parameter liest, bricht beide Sätze.
+
 ## Nicht modelliert
 
 * @nicht-modelliert art67/abs1/satz2: Verweis an das einfache Gesetz, inwieweit die Bundesregierung an Vorschläge anderer Stellen gebunden ist; der Gehalt liegt im Gesetz, nicht im B-VG.

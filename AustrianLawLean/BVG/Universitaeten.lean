@@ -31,6 +31,8 @@ Keine als Spannung geführt. Wortlautfrage: Art 81c Abs 2 Satz 1 sagt, die Täti
 
 **Annahmen:** Wertungen sind `Wertung`; wo der Text schweigt, `offen`.
 
+**Mutationstest:** 12 Mutanten, 12 gültig, 12 getötet, keine Überlebenden, keine Sätze ohne brechenden Mutanten.
+
 ## Nicht modelliert
 
 * @nicht-modelliert art81c/abs1/satz1: Programmsatz (freie wissenschaftliche Forschung, Lehre und Erschließung der Künste) ohne Voraussetzung, Frist oder Ausnahme.

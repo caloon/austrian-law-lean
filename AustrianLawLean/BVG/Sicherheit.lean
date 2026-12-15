@@ -71,6 +71,8 @@ Keine als Spannung geführt. Wortlautfragen:
 
 **Annahmen:** (1) Das Einschreiten der zuständigen Behörde und das Wehrgesetz sind Eingaben. (2) Für den Bund als Errichter nach Art 78d Abs 2 sagt der Text nichts. (3) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `offen` oder `none` (so ohne Gefährdung bei Art 78a Abs 2 und ohne Merkmal bei Art 78b Abs 3).
 
+**Mutationstest:** 57 Mutanten, 52 gültig, 52 getötet, keine Überlebenden, keine Sätze ohne brechenden Mutanten.
+
 ## Nicht modelliert
 
 * @nicht-modelliert art79/abs1/satz2: Programmsatz für die Einrichtung nach den Grundsätzen eines Milizsystems ohne Voraussetzung, Frist oder Ausnahme.

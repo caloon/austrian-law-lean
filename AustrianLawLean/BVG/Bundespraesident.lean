@@ -79,7 +79,7 @@ Keine als Spannung geführt. Wortlautfragen:
 
 **Annahmen:** (1) Die Rangfolge der Präsidenten folgt der Reihenfolge der Nennung. (2) Die Dauer der Verhinderung ist Eingabe in Tagen. (3) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `none` oder `offen`, nicht `nein`. (4) Das Gnadenrecht folgt den genannten Rechtssätzen.
 
-**Mutationstest:** In `Bundespraesident.anklageBeschlossen` ist `≤` statt `<` für die Zahl der Mitglieder des Nationalrates gleichbedeutend, weil 183 ungerade ist.
+**Mutationstest:** 141 Mutanten, 134 gültig, 133 getötet. Der eine Überlebende ist gleichbedeutend: In `Bundespraesident.anklageBeschlossen` ist `≤` statt `<` für die Zahl der Mitglieder des Nationalrates gleichbedeutend, weil 183 ungerade ist. `Bundespraesident.gelobnisWortlaut` ist eine Konstante ohne gültigen Mutanten; ihr Wortlaut ist durch `Bundespraesident.gelobnis_faelle` und die Zitatprüfung gegen den Text des Art 62 gesichert.
 
 ## Nicht modelliert
 
