@@ -1,8 +1,9 @@
 name: Webseite
 
-# Baut die API-Dokumentation mit doc-gen4, die Deklarationskarte mit LeanViz und die Webseite aus
-# site/ und PLAN.md und veröffentlicht alles auf GitHub Pages
-# (Settings > Pages > Source: GitHub Actions). Übernommen aus math-convex-analysis.
+# Baut die API-Dokumentation mit doc-gen4, die Deklarationskarte mit LeanViz und die Webseite und veröffentlicht alles auf
+# GitHub Pages (Settings > Pages > Source: GitHub Actions). Übernommen aus math-convex-analysis.
+# Webseite (seit U5, konzepte/astro-umstieg.md): site/build.py liefert die Daten (web/.daten) und lokalisiert die API-Dokumentation,
+# Astro baut daraus web/dist; vor dem Veröffentlichen vergleicht die Gleichstand-Prüfung beide Bauten.
 
 on:
   push:
@@ -110,13 +111,34 @@ jobs:
           tools/pruefungen_ausgaben.sh "$RUNNER_TEMP/ausprobieren"
           tools/mathjax_holen.sh "$RUNNER_TEMP/mathjax"
           python3 site/build.py _site --api-docs docbuild/.lake/build/doc --mathjax "$RUNNER_TEMP/mathjax" --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
-            --ausprobieren "$RUNNER_TEMP/ausprobieren"
+            --ausprobieren "$RUNNER_TEMP/ausprobieren" --daten web/.daten
           du -sh _site
+      - name: Node für den Bau mit Astro (Version aus web/.nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+      - name: Webseite mit Astro bauen (web/dist)
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          corepack enable
+          cd web
+          pnpm install --frozen-lockfile
+          pnpm pruefen
+          pnpm bau
+      - name: Gleichstand mit dem Bau von site/build.py prüfen (gewollte Abweichungen in verify/gleichstand.py, ERWARTET)
+        run: python3 verify/gleichstand.py _site web/dist
+      - name: API-Dokumentation und Deklarationskarte dazulegen
+        run: |
+          mv _site/docs web/dist/docs
+          mv _site/leanviz web/dist/leanviz
+          du -sh web/dist
       - name: Seitengröße prüfen (Hinweis ab 100 KB, Fehler ab 1 MB)
-        run: verify/check_seitengroesse.sh
+        run: verify/check_seitengroesse.sh web/dist
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: web/dist
 
   deploy:
     needs: build

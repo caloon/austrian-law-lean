@@ -46,7 +46,8 @@ verify/check_seitengroesse.sh
 den Text eines Prüfberichts gewollt, bricht der Test mit einem Unterschied ab; dann `verify/check_snapshots.sh --aktualisieren`
 aufrufen, den Unterschied ansehen und die geänderten Schnappschüsse mitcommitten (`AGENTS.md`, Abschnitt 3a).
 
-`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite: ab 100 KB gibt es einen Hinweis (eine große Textseite wird besser
+`verify/check_seitengroesse.sh` baut die Webseite und misst jede Seite (in CI den Bau mit Astro, `verify/check_seitengroesse.sh web/dist`;
+wer an der Webseite selbst arbeitet, ruft dazu `verify/check_astro.sh` auf, das braucht Node 24 und pnpm): ab 100 KB gibt es einen Hinweis (eine große Textseite wird besser
 eine Übersicht mit Unterseiten, Muster: „Fehler“, `site/fehler/`), einen Fehler erst ab 1 MB (`AGENTS.md`, Abschnitt 3b). Listen und
 Tabellen dürfen lang sein.
 

@@ -220,8 +220,8 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand.json, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
-   verify/check_seitengroesse.sh   # baut die Webseite und misst jede Seite (3b): Hinweis ab 100 KB, Fehler ab 1 MB
-   verify/check_astro.sh   # nur bei Änderungen an der Webseite (braucht Node 24 und pnpm, läuft in lean.yml): baut die Seite zusätzlich mit Astro (web/) und vergleicht Dateien, Text und Linkziele mit dem Bau von site/build.py (konzepte/astro-umstieg.md)
+   verify/check_seitengroesse.sh   # baut die Webseite mit site/build.py und misst jede Seite (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst den Bau mit Astro (so in CI)
+   verify/check_astro.sh   # bei Änderungen an der Webseite (braucht Node 24 und pnpm, läuft in lean.yml): Daten aus site/build.py, Bau mit Astro (web/dist, das wird veröffentlicht), Test der Rechner gegen Lean, Gleichstand mit dem Bau von site/build.py; gewollte Abweichungen nur mit Grund in `ERWARTET` von verify/gleichstand.py (konzepte/astro-umstieg.md)
    tools/dot_export.sh --pruefen   # site/dot/*.dot gegen die Ausgabe von Lean; nach gewollter Änderung: tools/dot_export.sh (SVG braucht Graphviz)
    verify/check_negative.sh   # Negativkontrollen (#915): absichtlich falsche Aussagen unter NegativeControls/ und gefälschte Eingaben für die Prüfungen müssen scheitern; neue überlebende Mutanten aus Reviews als `NegativeControls/NCnn_….lean` mit `-- ERWARTET:`-Zeile ergänzen; etwa eine Minute, ändert keine Projektdatei
    verify/check_golden.sh   # Vergleichsrechnungen (#914): Lean-Tabellen (`verify/golden/*.lean`, per `lake env lean --run`) gegen UNABHÄNGIGE Python-Rechnungen (`verify/golden/*_ref.py`, aus dem Gesetzestext, nie aus dem Lean-Code übersetzt): Datum/Fristen/Fristende (`DatumJahre`), Valorisierung PartG (`GeldPartG`), AMPFG-Beiträge (`GeldAMPFG`); exakt gleich, sonst Ausgang 1 (erst die Norm im RIS lesen, dann entscheiden); belegte Lesarten nur in `verify/golden/ausnahmen.tsv` (Schlüssel mit Modulkürzel); etwa 15 Sekunden, ändert keine Projektdatei
@@ -301,9 +301,9 @@ prüfbar und aussagekräftig** ist:
    Länge zerlegt (eine lange Liste ist besser zu finden als Teile); getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz,
    Thema), z. B. `gesetze/alle.html`, `spannungen.html`, die Modultabellen unter `inhalt/`. Inhalt wird **nie** weggelassen, nur damit eine
    Seite klein bleibt. `verify/check_seitengroesse.sh` baut die Webseite (wie `verify/check_links.sh`) und misst jede HTML-Datei (ohne
-   `docs/` und `leanviz/`; läuft auch in `lean.yml` und `docs.yml`): ab 100 KB ein **Hinweis**, ein **Fehler** erst ab 1 MB
-   (Sicherheitsnetz gegen Ausreißer wie versehentlich eingebettete Daten; `karte.html` hat 4 MB, `EIGENE_GRENZE` in
-   `verify/check_seitengroesse.py`). Die frühere Ratsche (Ausnahmeliste `verify/seitengroesse.json`, große Seiten durften nur schrumpfen)
+   `docs/` und `leanviz/`; in `lean.yml` und `docs.yml` den Bau mit Astro, `web/dist`): ab 100 KB ein **Hinweis**, ein **Fehler** erst ab 1 MB
+   (Sicherheitsnetz gegen Ausreißer wie versehentlich eingebettete Daten; `karte.html` aus `site/build.py` hat die Daten der Karte
+   eingebettet, `EIGENE_GRENZE` in `verify/check_seitengroesse.py`; mit Astro lädt sie die Daten nach). Die frühere Ratsche (Ausnahmeliste `verify/seitengroesse.json`, große Seiten durften nur schrumpfen)
    ist abgeschafft. **Gewollt groß:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` (volle Beispiele, #922).
    **Plan-Seite:** `plan.html` ist seit 14. 12. 2026 eine kurze Übersicht aus `site/plan.md` (Ziel, Stand, Schwerpunkte, Verweis auf den
    Issue-Tracker), ohne Namen und ohne Sitzungsprotokoll; die ausführliche Arbeitsdatei `PLAN.md` bleibt im Repository, steht aber nicht auf
@@ -314,7 +314,8 @@ prüfbar und aussagekräftig** ist:
      dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
-   * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `site/seite.js` klickbare Spaltenköpfe und je Kopf
+   * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `web/src/scripts/tabelle.ts` (im alten Bau `site/seite.js`;
+     als Komponente `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
      mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
      `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/alle.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
@@ -322,6 +323,7 @@ prüfbar und aussagekräftig** ist:
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.
    * **Nichts von fremden Servern:** keine CDNs, Schriften, Bilder oder Skripte von außen, keine Cookies, keine Analyse. Das Impressum
      (`site/impressum.md`, Abschnitt „Datenschutz“) sagt das zu; `docs_lokal` in `site/build.py` setzt es für die API-Dokumentation durch.
+     Pakete von npm (`web/`) kommen nur beim Bau dazu; im Browser lädt die Seite nur Dateien von sich selbst (Vite bündelt sie nach `_astro/`).
      Wer daran etwas ändert, ändert im selben Commit auch den Datenschutzabschnitt. Als Wohnort steht dort nur „Wien“, nie eine Adresse.
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,

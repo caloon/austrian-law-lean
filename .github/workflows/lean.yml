@@ -38,8 +38,6 @@ jobs:
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
           verify/check_links.sh
-      - name: Seitengröße der Webseite prüfen (Hinweis ab 100 KB, Fehler ab 1 MB)
-        run: verify/check_seitengroesse.sh
       - name: Node für den Bau mit Astro (Version aus web/.nvmrc)
         uses: actions/setup-node@v4
         with:
@@ -51,6 +49,8 @@ jobs:
         run: |
           corepack enable
           verify/check_astro.sh
+      - name: Seitengröße der Webseite prüfen (Bau mit Astro; Hinweis ab 100 KB, Fehler ab 1 MB)
+        run: verify/check_seitengroesse.sh web/dist
       - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)
         env:
           BEGRENZT_MAX: 64G
