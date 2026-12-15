@@ -93662,6 +93662,266 @@
       "dateien": [
         "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
       ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "108d",
+      "dokumentnummer": "NOR40069485",
+      "hash": "sha256:6b9173233250a754e7d5fc81c5ba228a1230923875d5baa2c0ddb3986eb6667d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "108e",
+      "dokumentnummer": "NOR40051941",
+      "hash": "sha256:5bfe00ae78ed599620edc91153b2be0d09babe9b62678254c324249c9dd8619f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "108f",
+      "dokumentnummer": "NOR40099707",
+      "hash": "sha256:0e868d31dd42f592be4a74c09a776832504e888568edd4b222f6c0487382cdad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "108g",
+      "dokumentnummer": "NOR40263380",
+      "hash": "sha256:10ec30fd7e9ec3c9c3581eb98de3bd47b065cbb162a65314f8049873a3c9dd86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "108h",
+      "dokumentnummer": "NOR40263381",
+      "hash": "sha256:c8784cca1f7c924ffc252f985d849b35c557b77d964c03a6ca5c850b2f2fece4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "108i",
+      "dokumentnummer": "NOR40190146",
+      "hash": "sha256:8745d41f3a7e1b4a3a1868d53e95c9b5e93b58ccf0358a7cdaa3dc5a68aa7d6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/BefristeteSonderpraemienKatastrophenbedingte.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40174063",
+      "hash": "sha256:5c25bf651d72afe45ff4027420b52a62b4bf50bd6619a6eb51e5fb797cb1e00a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "109a",
+      "dokumentnummer": "NOR40263382",
+      "hash": "sha256:35fb29a796bf442f83422464666ea5d3fb6e52aee6db8112ce1a0799b62c231c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "109b",
+      "dokumentnummer": "NOR40263383",
+      "hash": "sha256:7b058090594438c41b95262e3958f841831f5066fff4454be00c2778f59ecd7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12050034",
+      "hash": "sha256:42352a83f65b37f19db8bb116724ca631410b03ab0f29b1612c5bfd5cfec9fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR12050036",
+      "hash": "sha256:17b54728a337c25aace09da41cd6ff4709c8eb4e09644eb12cf5a970aceb0df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12052841",
+      "hash": "sha256:8ea5376ce2253dba1ca42fa582a17bd7b5658c91d11a6d77843a2ae4ca394ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VerrechnungKinderabsetzbetraegenAbgeltungs.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "112a",
+      "dokumentnummer": "NOR12052842",
+      "hash": "sha256:bfd3bd49b8f0d3d49ed320eb6cbfbebc20d89e8b0700fedb02b8a7919ec46492",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR12050040",
+      "hash": "sha256:66fbd8b69fcc4ec3a08f01eb91fc18ee60e8d0c3e8c67f791607e2f29a36080f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12050042",
+      "hash": "sha256:7437b52834a998485aa028c978f61a017f1f14ac6d6907816ef77a0f9cb488bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR12050044",
+      "hash": "sha256:fb83158c4bed2301af9473ecb6eac7dfaf84f8806350be3bbcbabd52792bf284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40087707",
+      "hash": "sha256:82f3b5ec191a09548ac9afdecd4c9abc84a08c8e7f3fd8fb5562c49b2572d782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40096439",
+      "hash": "sha256:65235a9e629ea65229e6b4ef64c6aaabe9f5760d9369877c7161041b5ea37848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "NOR12055738",
+      "hash": "sha256:47f921dc64087f33302a0ca7b50b38edf2c7ff1e47349cb40c20da109852c23f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VeraeusserungsgewinneStilleReserven.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR12050049",
+      "hash": "sha256:282fadb87a43b5560b2e4ecd46bc602f592c8c4bbe82f55aed58efe427480933",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/EStG/VeraeusserungsgewinneStilleReserven.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -2150,3 +2150,7 @@ import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+import AustrianLawLean.EStG.BefristeteSonderpraemienKatastrophenbedingte
+import AustrianLawLean.EStG.VerrechnungKinderabsetzbetraegenAbgeltungs
+import AustrianLawLean.EStG.Bewertung
+import AustrianLawLean.EStG.VeraeusserungsgewinneStilleReserven
