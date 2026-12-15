@@ -2223,3 +2223,14 @@ import AustrianLawLean.EStG.PraemienZukunftsvorsorge
 import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
 import AustrianLawLean.EStG.Uebergangsvorschriften1989
 import AustrianLawLean.EStG.VerlustabzugStilleReserven
+import AustrianLawLean.UStG.Differenzbesteuerung
+import AustrianLawLean.UStG.Anlagegold
+import AustrianLawLean.UStG.Steuerlager
+import AustrianLawLean.UStG.Durchschnittssaetze
+import AustrianLawLean.UStG.Sonderregelungen
+import AustrianLawLean.UStG.EinfuhrVerfahren
+import AustrianLawLean.UStG.Haftung
+import AustrianLawLean.UStG.Schlussbestimmungen
+import AustrianLawLean.UStG.Anlagen
+import AustrianLawLean.UStG.Uebergang2001
+import AustrianLawLean.UStG.Uebergang2009
