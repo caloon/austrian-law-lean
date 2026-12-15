@@ -12,6 +12,7 @@ import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.FAGG.Verbraucherkauf
+import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.StGB.Delikte
@@ -683,6 +684,21 @@ theorem stgb_prothese_unwissenheits_paradoxon :
   decide
 
 /-! ## Verbraucherkauf, Fernabsatz und Gewährleistung -/
+
+/-- **Frage:** Ich habe im Webshop das Rücktrittsformular geöffnet, aber nicht abgeschickt.
+    Habe ich dadurch online den Rücktritt erklärt?
+    **Antwort:** Nein. Bloßes Öffnen genügt nicht (§ 13a Abs. 4 und 6 FAGG).
+    Andere Erklärungswege sind hier nicht geprüft. -/
+theorem fagg_formular_nur_geoeffnet :
+    FAGG.OnlineRuecktritt.onlineRechtzeitig .nichtAbgegeben none = .nein :=
+  FAGG.OnlineRuecktritt.bloss_geoeffnet_ist_nicht_abgegeben
+
+/-- **Frage:** Die Online-Erklärung wurde vor dem feststehenden Fristende abgegeben.
+    Wird sie verspätet, wenn der Shop erst danach ihren Eingang bestätigt?
+    **Antwort:** Nein. Maßgeblich ist die Abgabe (§ 13a Abs. 6 FAGG); die Pflicht zur
+    unverzüglichen Bestätigung nach Abs. 5 bleibt davon getrennt. -/
+theorem fagg_rechtzeitig_trotz_spaeter_bestaetigung :
+    FAGG.OnlineRuecktritt.onlineRechtzeitig (.abgegeben (some 59)) (some 60) = .ja := by decide
 
 /-- **Frage:** Ein Online-Shop hat mich bei der Bestellung nicht über mein Rücktrittsrecht
     (§ 4 Abs 1 Z 8 FAGG) belehrt, wohl aber über die Rücksendekosten (§ 4 Abs 1 Z 9). Wie lange

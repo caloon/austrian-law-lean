@@ -2019,6 +2019,34 @@
       "kurz": "FAGG",
       "gesetzesnummer": "20008847",
       "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40279256",
+      "hash": "sha256:1612e551382e8564be1162812ad4d8aae2feb422dc31eaeb1d3837cc006e10d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FAGG/OnlineRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40279262",
+      "hash": "sha256:3a2f549aefb9f0b405c00c90ccf21c70b0166cc2e2c5ff967d6a9b9c8f21c87f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FAGG/OnlineRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
       "nummer": "14",
       "dokumentnummer": "NOR40245433",
       "hash": "sha256:ec555d3010994af16983e4f9f55255321ea5d6617c27adde932adf8b0e94d954",

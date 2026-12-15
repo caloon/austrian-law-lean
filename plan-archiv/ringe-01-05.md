@@ -33,6 +33,8 @@ Keine Rechtsauskunft. Siehe [README](../README.md).
   Erledigt (`FAGG/Verbraucherkauf.lean` für FAGG §§ 11, 12, 14, 15, 18, VGG §§ 3, 10–12 inkl. „Recht auf
   Reparatur“ 2026 § 10 Abs 2a, ABGB §§ 922, 924, 932, 933, KSchG § 9 samt sechs OGH-Rechtssätzen,
   **Prüfung 3** `Pruefungen/OnlineShopAGB.lean`, Änderungstest 6 in `Aenderungen.lean` und vier Fragen).
+  Ergänzung: `FAGG/OnlineRuecktritt.lean` modelliert Teile von § 13a und § 20 Abs. 5 FAGG
+  mit Stichtagstest in `Aenderungen.lean` und zwei weiteren Fragen.
 - ~~**AP 3 — Gesetzliche Erbfolge, Pflichtteil, Erbunwürdigkeit, grober Undank & Schenkungsanrechnung
   (ABGB §§ 539–542, 730–789, 948–949; StGB § 166):**~~ Erledigt (`ABGB/Erbrecht.lean`,
   `ABGB/Erbunwuerdigkeit.lean`, `ABGB/Schenkungsanrechnung.lean` samt siebzehn OGH-Rechtssätzen;

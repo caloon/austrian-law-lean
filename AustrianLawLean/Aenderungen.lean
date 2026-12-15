@@ -3,6 +3,7 @@ import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.FAGG.Verbraucherkauf
+import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.KFG.Begutachtung
@@ -676,5 +677,11 @@ theorem test_motorboot_gewerbe_2027 :
     LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .ab2027 .geltend true true 7001 71 = true ∧
     LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .ab2027 .geltend true true 7001 70 = false := by
   decide
+
+/-- Vorher/Nachher nach § 20 Abs. 5 FAGG (NOR40279262) für die Pflicht aus § 13a Abs. 1
+    (NOR40279256): Bei sonst gleichen Sachverhalten entscheidet das Abschlussdatum. -/
+theorem test_fagg_online_ruecktritt_2026 :
+    FAGG.OnlineRuecktritt.funktionGeschuldet ⟨some ⟨2026, 9, 30⟩, some true, some true⟩ = .nein ∧
+    FAGG.OnlineRuecktritt.funktionGeschuldet ⟨some ⟨2026, 10, 1⟩, some true, some true⟩ = .ja := by decide
 
 end AustrianLawLean.Aenderungen
