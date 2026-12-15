@@ -61,16 +61,17 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 * **Ein Ausschuss braucht Präsident, Vizepräsident und die gesetzliche Zahl sonstiger Mitglieder (`bildungsorgan_grenzen`):** fehlt einer der drei, ist der Ausschuss nicht zulässig; die Vollversammlung ist immer zulässig. Dieselbe Regel gilt für die Senatsbildung und für die Geschäftsverteilung bei Verwaltungsgerichten und beim Verwaltungsgerichtshof.
 * **Die Abnahme einer Sache ist doppelt beschränkt (`abnahme_beispiele`):** nur durch das zuständige Organ und nur bei Verhinderung oder bei Überlastung; fehlt das zuständige Organ, ist es `nein`, auch wenn die Überlastung offen ist (feststehend schlägt offen, `abnahme_falsches_organ_nein`).
 * **Weisungen erhält der nichtrichterliche Bedienstete nur vom zuständigen Mitglied (`weisung_beispiele`);** das Mitglied kann die Erledigung jederzeit an sich ziehen (`an_sich_ziehen_beispiele`).
-* **Verfahrensgesetzgebung ist je Gericht verschieden (`verfahrensgrundlagen_beispiele`):** Landes- und Bundesverwaltungsgericht nach dem besonderen Bundesgesetz, das Bundesfinanzgericht nach einem Bundesgesetz, der Verwaltungsgerichtshof nach einem besonderen Bundesgesetz; für das Abgabenverfahren vor den Landesverwaltungsgerichten kann ein Bundesgesetz hinzukommen. Die Organisation der Landesverwaltungsgerichte ist Landessache, die der übrigen Bundessache (`organisationsgesetzgeber_beispiele`).
+* **Verfahrensgesetzgebung ist je Gericht verschieden (`verfahrensgrundlagen_beispiele`; die Liste führt nur die Hauptgrundlagen, ergänzende Regelungen nach Abs 2 Satz 3, Abs 3a und 3b stehen nicht darin):** Landes- und Bundesverwaltungsgericht nach dem besonderen Bundesgesetz, das Bundesfinanzgericht nach einem Bundesgesetz, der Verwaltungsgerichtshof nach einem besonderen Bundesgesetz; für das Abgabenverfahren vor den Landesverwaltungsgerichten kann ein Bundesgesetz hinzukommen. Die Organisation der Landesverwaltungsgerichte ist Landessache, die der übrigen Bundessache (`organisationsgesetzgeber_beispiele`).
 
 **Annahmen:** (1) Die Gerichte sind die aus `VerwaltungsgerichteRechtsschutz.Gericht`; Wien ist ein Land. (2) „Gesetzlich bestimmte Zahl“ ist Eingabe; was das Gesetz bestimmt, ist hier nicht modelliert. (3) Geschäftsverteilungsperioden und Beschlusstage sind Daten; die Dauer der Periode bestimmt das Gesetz („für die gesetzlich bestimmte Zeit“). (4) Verweise auf andere Artikel (Art 20 Abs 1, Art 89, Art 130) sind nicht aufgelöst.
 
-**Mutationstest** (`tools/mutiere.py`): siehe Bericht des Pakets.
+**Mutationstest** (`tools/mutiere.py`, 15. Dezember 2026, nach der Korrekturrunde): 54 Mutanten, 54 gültig, 51 getötet, 3 überlebt, 0 ungültig. Überlebende: Vertauschungen der Argumente von `Wertung.und` beziehungsweise `Wertung.oder` in `abnahmeZulaessig`, `geschaeftUebertragbar` und `zusatzregelungZulaessig`: gleichwertig, die Kleene-Verknüpfungen sind kommutativ. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
 * @nicht-modelliert art135/abs1/satz3: Verweis auf das Gesetz über die Organisation des Verwaltungsgerichtes für die Größe der Senate; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art135/abs4: Verweis auf die sinngemäße Anwendung des Art 89 auf Verwaltungsgerichte und Verwaltungsgerichtshof; die Rechenregel steht im verwiesenen Artikel (B-VG Art 82 bis 120c, anderes Paket)
+* @nicht-modelliert art135a/abs3/satz2: Verweis auf Art 20 Abs 1 dritter Satz (anderes Paket); die Rechenregel steht im verwiesenen Artikel
 * @nicht-modelliert art136/abs2/satz2: Pflicht des Bundes, den Ländern Gelegenheit zur Mitwirkung an der Vorbereitung zu geben, ohne Frist, Zahl oder Ausnahme
 * @nicht-modelliert art136/abs3a: Ermächtigung des Geschäftsordnungsgesetzes für das Verfahren des Bundesverwaltungsgerichtes nach Art 130 Abs 1a, ohne Voraussetzung; der verwiesene Artikel liegt außerhalb dieses Pakets
 * @nicht-modelliert art136/abs3b: Ermächtigung für besondere Bestimmungen in den Fällen des Art 130 Abs 2 Z 4, ohne Voraussetzung; der verwiesene Artikel liegt außerhalb dieses Pakets
@@ -167,16 +168,18 @@ theorem bildungsorgan_grenzen :
 
 /-- Art 135 Abs 1 Satz 4, zweiter Teil: Die Senate sind aus den Mitgliedern und, soweit in Gesetzen die Mitwirkung von
     fachkundigen Laienrichtern vorgesehen ist, aus einer in diesen zu bestimmenden Anzahl von Laienrichtern zu bilden.
-    Ist keine Mitwirkung vorgesehen, dürfen keine Laienrichter im Senat sitzen; ist sie vorgesehen, gilt die gesetzliche
-    Anzahl.
+    Ist die Mitwirkung vorgesehen, gilt die gesetzliche Anzahl (`ja`, sonst `nein`). Ist sie nicht vorgesehen, sind keine
+    Laienrichter im Senat in Ordnung (`ja`); sitzen dennoch welche, folgt das aus „soweit“ nur als Zuständigkeitsschluss
+    und bleibt `offen`.
     @key art135/abs1/satz4 -/
-def laienrichterZulaessig (vorgesehen : Bool) (anzahl gesetzlicheAnzahl : Nat) : Bool :=
-  if vorgesehen then decide (anzahl = gesetzlicheAnzahl) else decide (anzahl = 0)
+def laienrichterZulaessig (vorgesehen : Bool) (anzahl gesetzlicheAnzahl : Nat) : Wertung :=
+  if vorgesehen then (if anzahl = gesetzlicheAnzahl then .ja else .nein)
+  else if anzahl = 0 then .ja else .offen
 
 /-- Grenzfälle beidseitig. -/
 theorem laienrichter_grenzen :
-    laienrichterZulaessig true 2 2 = true ∧ laienrichterZulaessig true 1 2 = false ∧ laienrichterZulaessig true 3 2 = false ∧
-    laienrichterZulaessig false 0 2 = true ∧ laienrichterZulaessig false 2 2 = false := by
+    laienrichterZulaessig true 2 2 = .ja ∧ laienrichterZulaessig true 1 2 = .nein ∧ laienrichterZulaessig true 3 2 = .nein ∧
+    laienrichterZulaessig false 0 2 = .ja ∧ laienrichterZulaessig false 2 2 = .offen := by
   decide
 
 /-! ## Geschäftsverteilung und Abnahme (Art 135 Abs 2 und 3) -/
@@ -219,16 +222,18 @@ theorem abnahme_falsches_organ_nein (v : Bool) (w : Wertung) : abnahmeZulaessig 
 /-- Art 135a Abs 1: Im Gesetz über die Organisation des Verwaltungsgerichtes kann die Besorgung einzelner, genau zu
     bezeichnender Arten von Geschäften besonders ausgebildeten nichtrichterlichen Bediensteten übertragen werden.
     Übertragbar (`ja`), wenn das Organisationsgesetz es vorsieht, die Arten genau bezeichnet sind und die Bediensteten
-    besonders ausgebildet sind (Wertung); fehlt eines der beiden ersten, `nein`.
+    besonders ausgebildet sind (Wertung); sind die Arten nicht genau bezeichnet, `nein` („genau zu bezeichnender“).
+    Steht es nicht im Organisationsgesetz, ist das ein Zuständigkeitsschluss aus der Formulierung, dass im Gesetz übertragen werden kann,
+    und bleibt `offen`.
     @key art135a/abs1 -/
 def geschaeftUebertragbar (imOrganisationsgesetz genauBezeichneteArt : Bool) (besondersAusgebildet : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool imOrganisationsgesetz) (Wertung.und (Wertung.ofBool genauBezeichneteArt) besondersAusgebildet)
+  if imOrganisationsgesetz then Wertung.und (Wertung.ofBool genauBezeichneteArt) besondersAusgebildet else .offen
 
-/-- Alle Zweige: Ein fehlendes Merkmal macht es `nein`, auch bei offener Ausbildung; offene Ausbildung bei sonst
-    erfüllten Merkmalen bleibt offen. -/
+/-- Alle Zweige: Eine nicht genau bezeichnete Art macht es `nein`, auch bei offener Ausbildung; fehlt das
+    Organisationsgesetz, bleibt es offen; offene Ausbildung bei sonst erfüllten Merkmalen bleibt offen. -/
 theorem uebertragbar_beispiele :
     geschaeftUebertragbar true true .ja = .ja ∧ geschaeftUebertragbar true true .offen = .offen ∧
-    geschaeftUebertragbar true true .nein = .nein ∧ geschaeftUebertragbar false true .offen = .nein ∧
+    geschaeftUebertragbar true true .nein = .nein ∧ geschaeftUebertragbar false true .ja = .offen ∧ geschaeftUebertragbar false false .nein = .offen ∧
     geschaeftUebertragbar true false .offen = .nein := by
   decide
 
@@ -303,7 +308,9 @@ inductive Verfahrensgrundlage where
 /-- Art 136 Abs 2 Satz 1, Abs 3 und Abs 4: Das Verfahren der Verwaltungsgerichte mit Ausnahme des Bundesfinanzgerichtes
     regelt ein besonderes Bundesgesetz einheitlich; das Verfahren des Bundesfinanzgerichtes ein Bundesgesetz, und durch
     Bundesgesetz kann auch das Abgabenverfahren vor den Landesverwaltungsgerichten geregelt werden; das Verfahren des
-    Verwaltungsgerichtshofes regelt ein besonderes Bundesgesetz. Die Liste nennt die möglichen Grundlagen.
+    Verwaltungsgerichtshofes regelt ein besonderes Bundesgesetz. Die Liste nennt die Hauptgrundlagen. Die
+    ergänzenden Regelungen nach Abs 2 Satz 3 (Bundes- und Landesgesetze, siehe `zusatzregelungZulaessig`), das
+    Geschäftsordnungsgesetz nach Abs 3a und die besonderen Bestimmungen nach Abs 3b stehen nicht in der Liste.
     @key art136/abs2/satz1
     @key art136/abs3/satz1
     @key art136/abs3/satz2

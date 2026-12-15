@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, B-VG (Gesetzesnummer `10000138`): Art. 129 (`NOR40197299`), Art. 132 (`NOR40197302`), Art. 133 (`NOR40201324`).
 
-Das Modul erfasst, was an Art 129, 132 und 133 B-VG eine Rechenregel hat: die Zahl und Art der Verwaltungsgerichte (neun Landesverwaltungsgerichte, Bundesverwaltungsgericht, Bundesfinanzgericht), den Kreis der Beschwerdeberechtigten gegen Bescheide, gegen die Ausübung unmittelbarer Befehls- und Zwangsgewalt und wegen Verletzung der Entscheidungspflicht samt der Erschöpfung des Instanzenzuges im eigenen Wirkungsbereich der Gemeinde (Art 132), die Zuständigkeiten des Verwaltungsgerichtshofes samt Ausschluss der Rechtssachen des Verfassungsgerichtshofes, die Ermessensschranke, die Voraussetzungen der Revision (grundsätzliche Bedeutung, geringe Geldstrafe) und den Kreis der Revisionsberechtigten und Antragsberechtigten auf Fristsetzung (Art 133). Dazu gehört die Verbindung zu den vorhandenen Modulen: die Beschwerdefrist und die Säumnisbeschwerde nach dem VwGVG (`VwGVG.Beschwerde`), die Beschwerde an den Verfassungsgerichtshof nach Art 144 (`Beschwerde`) und die Individualbeschwerde (`Individualantrag`). Organisation, Besetzung und Geschäftsverteilung (Art 135 bis 136) stehen in `VerwaltungsgerichteOrganisation`. Art 130, 131 und 134 sind nicht Teil dieses Pakets und werden nur im Text genannt.
+Das Modul erfasst, was an Art 129, 132 und 133 B-VG eine Rechenregel hat: die Zahl und Art der Verwaltungsgerichte (neun Landesverwaltungsgerichte, Bundesverwaltungsgericht, Bundesfinanzgericht), den Kreis der Beschwerdeberechtigten gegen Bescheide, gegen die Ausübung unmittelbarer Befehls- und Zwangsgewalt und wegen Verletzung der Entscheidungspflicht samt der Erschöpfung des Instanzenzuges im eigenen Wirkungsbereich der Gemeinde (Art 132), die Zuständigkeiten des Verwaltungsgerichtshofes samt Ausschluss der Rechtssachen des Verfassungsgerichtshofes, die Ermessensschranke, die Voraussetzungen der Revision (grundsätzliche Bedeutung, geringe Geldstrafe) und den Kreis der Revisionsberechtigten und Antragsberechtigten auf Fristsetzung (Art 133). Verweise auf vorhandene Module stehen nur im Text, nicht im Code (keine Importe, keine Sätze dorthin): die Beschwerdefrist und die Säumnisbeschwerde nach dem VwGVG (`VwGVG.Beschwerde`), die Beschwerde an den Verfassungsgerichtshof nach Art 144 (`Beschwerde`) und die Individualbeschwerde (`Individualantrag`). Organisation, Besetzung und Geschäftsverteilung (Art 135 bis 136) stehen in `VerwaltungsgerichteOrganisation`. Art 130, 131 und 134 sind nicht Teil dieses Pakets und werden nur im Text genannt.
 
 Zitate:
 * **Art. 129 B-VG:**
@@ -49,7 +49,7 @@ Abgefragt am 15. Dezember 2026 (RIS Justiz, `ris.py judikatur`, je Artikel, mit 
 * OLG RG0000160 (`ECLI:AT:OLG0639:2019:RG0000160`, 5R154/18h; zu Art 132 und Art 133): »Eine Säumnisbeschwerde nach Art 132 Abs 3 B-VG an die Verwaltungsgerichte (Art 130 Abs 1 Z 3 B-VG) und ein Fristsetzungsantrag nach Art 133 Abs 7 B-VG an den Verwaltungsgerichtshof (Art 133 Abs 1 Z 2 B-VG) sind als Schadenersatzanspruch nach dem AHG jeweils analog TP 2 RAT zu entlohnen.« Der Rechtssatz zeigt die Zuordnung, die das Modell verwendet (Säumnisbeschwerde an das Verwaltungsgericht, Fristsetzungsantrag an den Verwaltungsgerichtshof); sein Gegenstand, die Entlohnung nach dem Rechtsanwaltstarif, ist nicht modelliert.
 * OGH RS0050264 (`ECLI:AT:OGH0002:1981:RS0050264`; zu Art 132): »Die Säumnisbeschwerde gemäß Art 132 B-VG ist ein Rechtsmittel im Sinne des § 2 Abs 2 AHG.« Betrifft das Amtshaftungsrecht und nicht die Berechtigung zur Beschwerde; nicht modelliert.
 * OGH RS0053662 (`ECLI:AT:OGH0002:1991:RS0053662`; zu Art 132): »Verletzt die Abgabenbehörde zweiter Instanz, gleichviel, ob sie als Rechtsmittelbehörde oder als funktionell erstinstanzliche Behörde einschreitet, ihre Entscheidungspflicht, kann ihre Untätigkeit nicht mehr im Verwaltungsverfahren, sondern nur mehr mit Säumnisbeschwerde an den VwGH nach Art 132 B-VG bekämpft werden.« Der Rechtssatz stammt aus 1991 und nennt den Verwaltungsgerichtshof als Adressaten der Säumnisbeschwerde; nach dem geltenden Wortlaut ist es das Verwaltungsgericht (siehe RG0000160). Als Rechtsprechung zur früheren Fassung eingeordnet, nicht angewendet.
-* OGH RS0054037 (`ECLI:AT:OGH0002:1984:RS0054037`; zu Art 132): »Die Säumnisbeschwerde gemäß Art 132 B-VG kann auch in Rechtsangelegenheiten erhoben werden, die in den eigenen Wirkungsbereich der Gemeinde fallen.« Der Rechtssatz stammt aus 1984 und betrifft die frühere Fassung (Beschwerde an den Verwaltungsgerichtshof). Der geltende Art 132 Abs 5 verlangt für „Beschwerde beim Verwaltungsgericht“ in diesen Angelegenheiten die Erschöpfung des Instanzenzuges und nimmt die Säumnisbeschwerde im Text nicht aus. Ob der Rechtssatz unter dem geltenden Wortlaut weiter gilt, ist nicht geprüft; das Modell wendet Abs 5 auf alle Beschwerdearten an (`gemeinde_instanzenzug_alle_wege`) und nennt die Frage unter den Wortlautfragen.
+* OGH RS0054037 (`ECLI:AT:OGH0002:1984:RS0054037`; zu Art 132): »Die Säumnisbeschwerde gemäß Art 132 B-VG kann auch in Rechtsangelegenheiten erhoben werden, die in den eigenen Wirkungsbereich der Gemeinde fallen.« Der Rechtssatz stammt aus 1984 und betrifft die frühere Fassung (Beschwerde an den Verwaltungsgerichtshof). Der geltende Art 132 Abs 5 verlangt für „Beschwerde beim Verwaltungsgericht“ in diesen Angelegenheiten die Erschöpfung des Instanzenzuges und nimmt die Säumnisbeschwerde im Text nicht aus. Ob der Rechtssatz unter dem geltenden Wortlaut weiter gilt, ist nicht geprüft; das Modell lässt die Säumnisbeschwerde vor der Erschöpfung `offen` (`gemeinde_instanzenzug_wege`) und nennt die Frage unter den Wortlautfragen.
 * RS0121338 (`ECLI:AT:AUSL000:2003:RS0121338`; zu Art 132): »Eine Säumnisbeschwerde nach Art 132 B-VG ist ein wirksamer Rechtsbehelf gegen eine überlange Verfahrensdauer« Der Rechtssatz fasst Rechtsprechung des Europäischen Gerichtshofes für Menschenrechte zusammen; nicht modelliert.
 * OGH RS0130585 (`ECLI:AT:OGH0002:2015:RS0130585`; zu Art 133): »Die außerordentliche Revision an den Verwaltungsgerichtshof nach der Verwaltungsgerichtsbarkeits-Novelle 2012 ist kein den Eintritt der Rechtskraft hemmendes Rechtsmittel« Betrifft die Bindung der Zivilgerichte an Erkenntnisse der Verwaltungsgerichte; die Rechtskraft ist nicht modelliert.
 * OGH RS0119640 (`ECLI:AT:OGH0002:2005:RS0119640`; zu Art 133), OGH RS0045740 (`ECLI:AT:OGH0002:1987:RS0045740`) und OGH RS0120749 (`ECLI:AT:OGH0002:2006:RS0120749`): Diese drei Rechtssätze betreffen die Oberste Berufungs- und Disziplinarkommission und weisungsfreie Kollegialbehörden mit richterlichem Einschlag, die der Rechtssatz unter Art 133 Z 4 beziehungsweise Art 133 Abs 4 (jeweils in einer früheren Fassung) einordnet. Der geltende Art 133 hat in Abs 1 nur die Ziffern 1 bis 3, Abs 4 regelt die Zulässigkeit der Revision; die Rechtssätze beziehen sich also auf eine Fassung vor der Verwaltungsgerichtsbarkeits-Novelle 2012 und sind für das Modell nicht einschlägig. Sie werden nicht zitiert.
@@ -61,7 +61,8 @@ Keine belegten Spannungen: Die einzige Rechtsprechung, die zu Art 132 und 133 vo
 ## Befunde
 
 **Wortlautfragen, die das Modell offenlässt (nicht entscheidet):**
-* Ob Art 132 Abs 5 (Erschöpfung des Instanzenzuges im eigenen Wirkungsbereich der Gemeinde) auch die Säumnisbeschwerde nach Abs 3 trifft, sagt der Text nicht ausdrücklich; Abs 5 spricht von „Beschwerde beim Verwaltungsgericht“ ohne Einschränkung, das Modell wendet ihn auf alle Wege an (`gemeinde_instanzenzug_alle_wege`).
+* Ob Art 132 Abs 5 (Erschöpfung des Instanzenzuges im eigenen Wirkungsbereich der Gemeinde) auch die Säumnisbeschwerde nach Abs 3 trifft, sagt der Text nicht ausdrücklich (Abs 5 spricht von „Beschwerde beim Verwaltungsgericht“ ohne Einschränkung, die Rechtsprechung zur früheren Fassung ging vom Gegenteil aus); das Modell wendet Abs 5 auf Bescheid, Befehls- und Zwangsgewalt und sonstige Fälle an und lässt die Säumnisbeschwerde vor der Erschöpfung `offen` (`gemeinde_instanzenzug_wege`).
+* Ob die Parteistellung für die Säumnisbeschwerde (im Verwaltungsverfahren, Abs 3) und für den Antrag auf Fristsetzung (im Verfahren vor dem Verwaltungsgericht, Art 133 Abs 7) dieselbe Person betrifft, sagt der Text nicht; das Modell führt zwei getrennte Eingaben (`fristsetzung_gleiche_form_getrennte_eingabe`).
 * Ob eine Behauptung, in Rechten verletzt zu sein, genügt oder die Verletzung bestehen muss, entscheidet der Wortlaut („zu sein behauptet“): Das Modell verlangt nur die Behauptung; ob die Beschwerde begründet ist, gehört zur Sache und ist nicht Teil der Berechtigung.
 * Was „geringe Geldstrafe“ (Art 133 Abs 4 Satz 2) ist, sagt der Text nicht; das Bundesgesetz bestimmt es, das Modell nimmt die Eigenschaft als Wertung.
 * Wann eine Rechtsfrage „grundsätzliche Bedeutung“ hat, ist unbestimmt; „insbesondere“ nennt drei Beispiele (Abweichung von der Rechtsprechung, fehlende Rechtsprechung, uneinheitliche Rechtsprechung), die Aufzählung ist nicht abschließend, und das Modell hat dafür ein eigenes Feld.
@@ -69,16 +70,16 @@ Keine belegten Spannungen: Die einzige Rechtsprechung, die zu Art 132 und 133 vo
 **Befunde zu den Rechenregeln:**
 * **Elf Verwaltungsgerichte (`elf_verwaltungsgerichte`):** Neun Länder haben je eines, der Bund zwei; der Verwaltungsgerichtshof ist keines davon (`verwaltungsgerichtshof_kein_verwaltungsgericht`).
 * **Der Bundesminister darf nur in den genannten Angelegenheiten Beschwerde und Revision erheben (`minister_nur_in_den_angelegenheiten`):** Art 11, 12, 14 Abs 2 und 3, 14a Abs 3 und 4; für andere Angelegenheiten sagt Art 132 Abs 1 Z 2 nichts (`offen`). Beschwerde und Revision haben denselben Kreis (`minister_beschwerde_wie_revision`), weil Art 133 Abs 6 Z 3 auf Art 132 Abs 1 Z 2 verweist.
-* **Feststehend schlägt offen (`gemeinde_vor_erschoepfung_nein`):** Im eigenen Wirkungsbereich der Gemeinde ist die Beschwerde vor der Erschöpfung des Instanzenzuges `nein`, auch wenn die Berechtigung sonst offen wäre.
-* **Fristsetzungsantrag und Säumnisbeschwerde haben dieselbe Berechtigung (`fristsetzung_wie_saeumnisbeschwerde`):** Wer behauptet, als Partei zur Geltendmachung der Entscheidungspflicht berechtigt zu sein.
+* **Feststehend schlägt offen (`gemeinde_vor_erschoepfung_nein`):** Im eigenen Wirkungsbereich der Gemeinde ist die Beschwerde (außer der Säumnisbeschwerde) vor der Erschöpfung des Instanzenzuges `nein`, auch wenn die Berechtigung sonst offen wäre.
+* **Fristsetzungsantrag und Säumnisbeschwerde haben dieselbe Form, aber getrennte Eingaben (`fristsetzung_gleiche_form_getrennte_eingabe`):** Wer behauptet, im jeweiligen Verfahren als Partei zur Geltendmachung der Entscheidungspflicht berechtigt zu sein.
 * **Der Verwaltungsgerichtshof ist nicht zuständig, wenn der Verfassungsgerichtshof es ist (`vfgh_zustaendig_schliesst_aus`),** auch wenn die Art des Verfahrens sonst zum Verwaltungsgerichtshof passt.
 * **Ermessen schließt Rechtswidrigkeit nur aus, wenn es im Sinn des Gesetzes geübt wurde (`ermessen_beispiele`);** wurde es nicht geübt, bleibt es offen.
-* **Die Revision bei geringer Geldstrafe fällt nur weg, wenn ein Bundesgesetz das vorsieht (`revision_geringe_geldstrafe`):** Ohne Bundesgesetz hilft die geringe Geldstrafe nicht; mit Bundesgesetz schlägt sie auch offene Voraussetzungen.
+* **Die Revision bei geringer Geldstrafe fällt nur weg, wenn ein Bundesgesetz das vorsieht (`revision_geringe_geldstrafe`):** Ohne Bundesgesetz hilft die geringe Geldstrafe nicht; mit Bundesgesetz schlägt sie auch offene Voraussetzungen; bei offener Geringfügigkeit bleibt es offen.
 * **Die Revisionsberechtigung der Behörde hängt an keiner Behauptung (`revisionsberechtigt_beispiele`):** Die belangte Behörde ist berechtigt, der Betroffene nur, wenn er die Verletzung behauptet.
 
 **Annahmen:** (1) Die Zahl der Länder ist neun (Art 2 Abs 2); Wien ist ein Land. (2) „Behauptet“ ist eine Tatsache der Eingabe (Bool); ob die Behauptung zutrifft, ist nicht Gegenstand. (3) Wertungen (gesetzliche Vorsehung, grundsätzliche Bedeutung, geringe Geldstrafe, Zuständigkeit des Verfassungsgerichtshofes, Ermessensübung) sind `Wertung` mit Voreinstellung `offen` oder ohne Voreinstellung. (4) Die Fristen der Beschwerde (vier und sechs Wochen) und die Säumnisfrist stehen im VwGVG (`VwGVG.Beschwerde`), nicht im B-VG; die Revisionsfrist steht im VwGG und ist nicht modelliert. (5) Art 130 und 131 (Gegenstände der Beschwerde, Zuständigkeit der Verwaltungsgerichte) sind nicht Teil dieses Pakets; Art 132 Abs 1 bis 3 wird in dieser Form gelesen.
 
-**Mutationstest** (`tools/mutiere.py`): siehe Bericht des Pakets.
+**Mutationstest** (`tools/mutiere.py`, 15. Dezember 2026, nach der Korrekturrunde): 59 Mutanten, 57 gültig, 52 getötet, 5 überlebt, 2 ungültig (Fehler in einer Definition). Überlebende: (1) `berechtigungOhneGemeindeschranke`, `saeumnisBerechtigung` gegen `fristsetzungsantragBerechtigt` im Weg `saeumnis`: gleichwertig, beide Funktionen haben denselben Rumpf (`fristsetzung_gleiche_form_getrennte_eingabe`); sie sind getrennt, weil die Eingaben verschieden sind. (2) bis (5) `vwghZustaendig`, `grundsaetzlicheBedeutung` (Umordnung der Verknüpfung) und zwei Vertauschungen in `revisionZulaessig`: gleichwertig, `Wertung.und` und `Wertung.oder` sind kommutativ und assoziativ. Sätze ohne brechenden Mutanten: `jedes_land_hat_eines` und `verwaltungsgerichtshof_kein_verwaltungsgericht`; die von Hand gebauten Mutanten (Bundesfinanzgericht durch Verwaltungsgerichtshof ersetzt; Wien aus `alleLaender` gestrichen) brechen sie (1 beziehungsweise 2 Fehler). Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -183,7 +184,8 @@ structure Beschwerdefall where
       Rechten verletzt zu sein? -/
   behauptetRechtsverletzung : Bool
   /-- Behauptet die Person, im Verwaltungsverfahren als Partei zur Geltendmachung der Entscheidungspflicht berechtigt
-      zu sein? -/
+      zu sein (Abs 3)? Die Parteistellung im Verfahren vor dem Verwaltungsgericht (Art 133 Abs 7) ist eine eigene
+      Eingabe von `fristsetzungsantragBerechtigt`. -/
   behauptetParteiBerechtigt : Bool
   /-- Ist die Person der zuständige Bundesminister? -/
   zustaendigerBundesminister : Bool
@@ -197,13 +199,20 @@ structure Beschwerdefall where
   instanzenzugErschoepft : Bool
   deriving DecidableEq, Repr
 
-/-- Art 132 Abs 3 und Art 133 Abs 7: Beschwerde wegen Verletzung der Entscheidungspflicht (beziehungsweise Antrag auf
-    Fristsetzung) kann erheben, wer im Verfahren als Partei zur Geltendmachung der Entscheidungspflicht berechtigt
-    zu sein behauptet. Die Behauptung genügt (`ja`); ohne sie sagt der Text nichts (`offen`).
-    @key art132/abs3
+/-- Art 132 Abs 3: Wegen Verletzung der Entscheidungspflicht kann Beschwerde erheben, wer im Verwaltungsverfahren als
+    Partei zur Geltendmachung der Entscheidungspflicht berechtigt zu sein behauptet. Die Behauptung genügt (`ja`);
+    ohne sie sagt der Text nichts (`offen`).
+    @key art132/abs3 -/
+def saeumnisBerechtigung (behauptetParteiImVerwaltungsverfahren : Bool) : Wertung :=
+  if behauptetParteiImVerwaltungsverfahren then .ja else .offen
+
+/-- Art 133 Abs 7: Wegen Verletzung der Entscheidungspflicht kann einen Antrag auf Fristsetzung stellen, wer im
+    Verfahren vor dem Verwaltungsgericht als Partei zur Geltendmachung der Entscheidungspflicht berechtigt zu sein
+    behauptet. Eigene Eingabe, weil es um die Parteistellung im Verfahren vor dem Verwaltungsgericht geht, nicht im
+    Verwaltungsverfahren. Die Behauptung genügt (`ja`); ohne sie `offen`.
     @key art133/abs7 -/
-def saeumnisBerechtigung (behauptetParteiBerechtigt : Bool) : Wertung :=
-  if behauptetParteiBerechtigt then .ja else .offen
+def fristsetzungsantragBerechtigt (behauptetParteiImVerfahrenVorDemVerwaltungsgericht : Bool) : Wertung :=
+  if behauptetParteiImVerfahrenVorDemVerwaltungsgericht then .ja else .offen
 
 /-- Die Berechtigung ohne die Gemeindeschranke des Abs 5. -/
 def berechtigungOhneGemeindeschranke (f : Beschwerdefall) : Wertung :=
@@ -222,14 +231,17 @@ def berechtigungOhneGemeindeschranke (f : Beschwerdefall) : Wertung :=
     der Entscheidungspflicht berechtigt zu sein behauptet; Abs 4: in anderen Fällen die Gesetze (Wertung); Abs 5: im
     eigenen Wirkungsbereich der Gemeinde erst nach Erschöpfung des Instanzenzuges. Feststehend schlägt offen: Vor der
     Erschöpfung ist die Beschwerde im eigenen Wirkungsbereich der Gemeinde `nein`, auch wenn die Berechtigung
-    sonst offen ist. Wer keinen der Gründe erfüllt, bleibt `offen` (nie `nein`).
+    sonst offen ist. Ausgenommen ist die Säumnisbeschwerde (Abs 3): Ob Abs 5 sie trifft, sagt der Text nicht
+    ausdrücklich und die Rechtsprechung zur früheren Fassung ging vom Gegenteil aus (RS0054037), daher bleibt sie
+    vor der Erschöpfung `offen`. Wer keinen der Gründe erfüllt, bleibt `offen` (nie `nein`).
     @key art132/abs1/satz1
     @key art132/abs1/z1
     @key art132/abs2
     @key art132/abs4
     @key art132/abs5 -/
 def beschwerdeberechtigt (f : Beschwerdefall) : Wertung :=
-  if f.eigenerWirkungsbereichGemeinde && !f.instanzenzugErschoepft then .nein
+  if f.eigenerWirkungsbereichGemeinde && !f.instanzenzugErschoepft then
+    (if f.weg = .saeumnis then Wertung.und (berechtigungOhneGemeindeschranke f) .offen else .nein)
   else berechtigungOhneGemeindeschranke f
 
 /-- Beispielfall: Bescheid, die Person behauptet eine Rechtsverletzung. -/
@@ -266,8 +278,8 @@ theorem minister_nur_in_den_angelegenheiten :
 /-- Feststehend schlägt offen: Im eigenen Wirkungsbereich der Gemeinde ist die Beschwerde vor der Erschöpfung des
     Instanzenzuges `nein`, auch bei offener Berechtigung; nach der Erschöpfung gilt die allgemeine Berechtigung. -/
 theorem gemeinde_vor_erschoepfung_nein (f : Beschwerdefall) (h1 : f.eigenerWirkungsbereichGemeinde = true)
-    (h2 : f.instanzenzugErschoepft = false) : beschwerdeberechtigt f = .nein := by
-  simp [beschwerdeberechtigt, h1, h2]
+    (h2 : f.instanzenzugErschoepft = false) (h3 : f.weg ≠ .saeumnis) : beschwerdeberechtigt f = .nein := by
+  simp [beschwerdeberechtigt, h1, h2, h3]
 
 /-- Nach der Erschöpfung entscheidet allein die allgemeine Berechtigung. -/
 theorem gemeinde_nach_erschoepfung (f : Beschwerdefall) (h2 : f.instanzenzugErschoepft = true) :
@@ -278,11 +290,16 @@ theorem gemeinde_nach_erschoepfung (f : Beschwerdefall) (h2 : f.instanzenzugErsc
 def beispielGemeinde (w : Rechtsschutzweg) (erschoepft : Bool) : Beschwerdefall :=
   { beispielBescheid with weg := w, eigenerWirkungsbereichGemeinde := true, instanzenzugErschoepft := erschoepft, behauptetParteiBerechtigt := true, gesetzlichVorgesehen := .ja }
 
-/-- Die Schranke gilt für alle Wege: Vor der Erschöpfung ist keiner offen oder `ja`, danach sind alle `ja`. -/
-theorem gemeinde_instanzenzug_alle_wege :
-    (∀ w : Rechtsschutzweg, beschwerdeberechtigt (beispielGemeinde w false) = .nein) ∧
+/-- Die Schranke gilt für Bescheid, Befehls- und Zwangsgewalt und sonstige Fälle: Vor der Erschöpfung ist die
+    Beschwerde `nein`; bei der Säumnisbeschwerde bleibt sie `offen`; nach der Erschöpfung sind alle `ja`. -/
+theorem gemeinde_instanzenzug_wege :
+    beschwerdeberechtigt (beispielGemeinde .bescheid false) = .nein ∧
+    beschwerdeberechtigt (beispielGemeinde .befehlsUndZwangsgewalt false) = .nein ∧
+    beschwerdeberechtigt (beispielGemeinde .sonstigerFall false) = .nein ∧
+    beschwerdeberechtigt (beispielGemeinde .saeumnis false) = .offen ∧
     (∀ w : Rechtsschutzweg, beschwerdeberechtigt (beispielGemeinde w true) = .ja) := by
-  constructor <;> intro w <;> cases w <;> decide
+  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
+  intro w; cases w <;> decide
 
 /-- Voreinstellung: Ohne Entscheidung der gesetzlichen Vorsehung ist der sonstige Fall offen. -/
 theorem sonstiger_fall_voreinstellung_offen :
@@ -388,13 +405,14 @@ def grundsaetzlicheBedeutung (r : Rechtsfrage) : Wertung :=
     der grundsätzliche Bedeutung zukommt (Satz 1). Hat das Erkenntnis nur eine geringe Geldstrafe zum Gegenstand, kann
     durch Bundesgesetz vorgesehen werden, dass die Revision unzulässig ist (Satz 2): Sieht das Bundesgesetz es vor
     (`bundesgesetzSchliesstAus`) und ist die Geldstrafe feststehend gering, ist die Revision `nein`, auch wenn die
-    Voraussetzungen des Satzes 1 offen sind (feststehend schlägt offen). Ohne Bundesgesetz hilft die geringe Geldstrafe
-    nicht.
+    Voraussetzungen des Satzes 1 offen sind (feststehend schlägt offen). Ist die Geringfügigkeit offen und schließt ein
+    Bundesgesetz aus, bleibt die Revision `offen` (Kleene), auch wenn Satz 1 erfüllt ist. Ohne Bundesgesetz hilft die
+    geringe Geldstrafe nicht.
     @key art133/abs4/satz1
     @key art133/abs4/satz2 -/
 def revisionZulaessig (r : Rechtsfrage) (geringeGeldstrafe : Wertung) (bundesgesetzSchliesstAus : Bool) : Wertung :=
-  if geringeGeldstrafe = .ja && bundesgesetzSchliesstAus then .nein
-  else Wertung.und r.abhaengtVonRechtsfrage (grundsaetzlicheBedeutung r)
+  Wertung.und (Wertung.und r.abhaengtVonRechtsfrage (grundsaetzlicheBedeutung r))
+    (Wertung.nicht (Wertung.und geringeGeldstrafe (Wertung.ofBool bundesgesetzSchliesstAus)))
 
 /-- Beispiel: Die Revision hängt von einer Rechtsfrage ab, die Rechtsprechung fehlt. -/
 def beispielRechtsfrage : Rechtsfrage :=
@@ -418,10 +436,12 @@ theorem revision_zulaessig_beispiele :
   decide
 
 /-- Die geringe Geldstrafe: Nur mit Bundesgesetz und feststehend geringer Strafe fällt die Revision weg, auch wenn
-    sonst alles offen ist; ohne Bundesgesetz oder bei offener Geringfügigkeit gilt Satz 1. -/
+    sonst alles offen ist; bei offener Geringfügigkeit und Ausschluss durch Bundesgesetz bleibt es offen; ohne
+    Bundesgesetz oder bei feststehend nicht geringer Strafe gilt Satz 1. -/
 theorem revision_geringe_geldstrafe :
     revisionZulaessig beispielRechtsfrage .ja true = .nein ∧ revisionZulaessig {} .ja true = .nein ∧
-    revisionZulaessig beispielRechtsfrage .ja false = .ja ∧ revisionZulaessig beispielRechtsfrage .offen true = .ja ∧
+    revisionZulaessig beispielRechtsfrage .ja false = .ja ∧ revisionZulaessig beispielRechtsfrage .offen true = .offen ∧
+    revisionZulaessig beispielRechtsfrage .offen false = .ja ∧ revisionZulaessig beispielOhneBedeutung .offen true = .nein ∧
     revisionZulaessig beispielRechtsfrage .nein true = .ja := by
   decide
 
@@ -466,11 +486,12 @@ theorem minister_beschwerde_wie_revision (k : Kompetenzgrundlage) :
     beschwerdeberechtigt (beispielMinister k) = revisionsberechtigt (.bundesminister (ministerAngelegenheit k)) := by
   cases k <;> decide
 
-/-- Der Antrag auf Fristsetzung hat dieselbe Berechtigung wie die Säumnisbeschwerde (beide über
-    `saeumnisBerechtigung`). -/
-theorem fristsetzung_wie_saeumnisbeschwerde (b : Bool) :
-    beschwerdeberechtigt { beispielBescheid with weg := .saeumnis, behauptetParteiBerechtigt := b } =
-      saeumnisBerechtigung b := by
-  cases b <;> decide
+/-- Antrag auf Fristsetzung und Säumnisbeschwerde haben dieselbe Form (Behauptung genügt, sonst offen), aber getrennte
+    Eingaben: Wer nur im Verwaltungsverfahren Partei war, ist für den Antrag nicht berechtigt (`offen`) und umgekehrt. -/
+theorem fristsetzung_gleiche_form_getrennte_eingabe (b c : Bool) :
+    fristsetzungsantragBerechtigt b = saeumnisBerechtigung b ∧
+    beschwerdeberechtigt { beispielBescheid with weg := .saeumnis, behauptetParteiBerechtigt := c } = saeumnisBerechtigung c ∧
+    fristsetzungsantragBerechtigt false = .offen ∧ saeumnisBerechtigung true = .ja := by
+  refine ⟨?_, ?_, rfl, rfl⟩ <;> cases b <;> cases c <;> decide
 
 end AustrianLawLean.BVG.VerwaltungsgerichteRechtsschutz

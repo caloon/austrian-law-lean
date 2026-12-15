@@ -67,7 +67,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 * Was ‚allgemeiner Vertretungskörper‘ in Art 122 Abs 5 umfasst, ist Wertung (Eingabe, Voreinstellung `.offen`); das Europäische Parlament nennt der Text ausdrücklich.
 * Ob am Tag, an dem die fünf Jahre seit dem Ende einer Regierungsmitgliedschaft genau abgelaufen sind, die Wählbarkeit besteht, ist Wortlautfrage („in den letzten fünf Jahren“): `regierungsmitgliedschaftInLetztenFuenfJahren` liefert dort `offen` (`fuenfjahresgrenze_beidseitig`).
 * Ob die Angelobung am selben Tag wie der Amtsantritt noch „vor Antritt“ ist, sagt der Text nicht (`angelobungVorAntritt` liefert `offen`).
-* Ob „jedes zweite Jahr“ in Art 121 Abs 4 einen Abstand von genau zwei Jahren meint oder jedes zweite Kalenderjahr nach einem festen Raster, sagt der Text nicht; das Modell rechnet den Abstand von zwei Jahren zum letzten Bericht.
+* Ob „jedes zweite Jahr“ in Art 121 Abs 4 einen Abstand von zwei Jahren zum letzten Bericht meint oder jedes zweite Kalenderjahr nach einem festen Raster, sagt der Text nicht; war der letzte Bericht verspätet, gehen beide Lesarten verschieden aus, und `einkommensberichtFaellig` liefert dort `offen` (`einkommensbericht_grenzen`).
+* Ob der Präsident des Rechnungshofes ohne Ermächtigung Beamte ernennen darf, sagt der Text nur als Zuweisung an den Bundespräsidenten; das Modell führt es als `offen` (Zuständigkeitsschluss, `ernennung_beispiele`).
 
 **Befunde zu den Rechenregeln:**
 * **Wahl und Abberufung des Präsidenten haben dasselbe Quorum (`abberufung_wie_wahl`):** Hälfte der Mitglieder anwesend, zwei Drittel der abgegebenen Stimmen (Art 122 Abs 4 Satz 3, Art 123 Abs 2); beim Vorschlag des Hauptausschusses zählt dessen Mitgliederzahl (`vorschlag_braucht_zweidrittel`).
@@ -80,7 +81,7 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 
 **Annahmen:** (1) Die Mitgliederzahl des Nationalrates ist 183 (`Verfassungsgesetz.mitglieder`); die des Hauptausschusses ist Parameter. (2) „Abgegebene Stimmen“ sind Ja plus Nein; mindestens eine Ja-Stimme ist Modellannahme (wie in `Bundesrat.zweidrittelBeschluss`). (3) Die zwölf Jahre laufen vom Amtsantritt; am gleichnamigen Tag zwölf Jahre später (`Datum.plusJahre`, mit Klemmregel für den 29. Februar) endet die Funktionsperiode, der Tag selbst gehört nicht mehr dazu. (4) Unbestimmte Merkmale (allgemeiner Vertretungskörper, Wählbarkeit zum Nationalrat, unverzüglich, auf Gewinn gerichtet, Information von allgemeinem Interesse, Geheimhaltung nach Art 22a Abs 2 zweiter Satz) sind Eingaben vom Typ `Wertung`. (5) „Möglichst vier Monate vor“ ist eine Sollvorschrift; `ausschreibungZeitgerecht` stellt fest, ob das Soll erfüllt ist, und sagt nichts über die Gültigkeit einer späteren Wahl.
 
-**Mutationstest** (`tools/mutiere.py`): siehe Bericht des Pakets.
+**Mutationstest** (`tools/mutiere.py`, 15. Dezember 2026, nach der Korrekturrunde): 114 Mutanten, 107 gültig, 104 getötet, 3 überlebt, 7 ungültig (Fehler in einer Definition). Überlebende: (1) `einkommensberichtFaellig`, `(aktuellesJahr - letzterBericht) % 2` gegen `(aktuellesJahr + letzterBericht) % 2`: gleichwertig, denn in diesem Zweig ist `aktuellesJahr ≥ letzterBericht + 2`, und Summe und Differenz haben dieselbe Parität. (2) `veroeffentlichungspflicht`, Argumente von `Wertung.und` vertauscht: gleichwertig, `Wertung.und` ist kommutativ. (3) `praesidentGewaehlt`, `nationalratWahl` gegen `abberufungBeschlossen`: gleichwertig, beide Definitionen sind gleich (`abberufung_wie_wahl`). Sätze ohne brechenden Mutanten: `gesondert_ausgewiesen_grenzen` und `gesondert_ausgewiesen_iff`, weil das Werkzeug für `gesondertAusgewiesen` keinen gültigen Mutanten erzeugt; der von Hand gebaute Mutant `List.all` gegen `List.any` bricht beide (2 Fehler). Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -269,20 +270,25 @@ theorem gegenzeichnung_lediglich :
 /-- Art 121 Abs 4 Satz 1: Bei Unternehmungen und Einrichtungen, die der Kontrolle des Rechnungshofes unterliegen und für
     die eine Berichterstattungspflicht an den Nationalrat besteht, sind „jedes zweite Jahr“ die durchschnittlichen
     Einkommen zu erheben und dem Nationalrat zu berichten. Das Modell rechnet den Abstand von zwei Jahren zum letzten
-    Bericht (`letzterBericht + 2 ≤ aktuellesJahr`). Fehlt eine der beiden Voraussetzungen, regelt Abs 4 nichts
-    (`offen`).
+    Bericht: Vor `letzterBericht + 2` ist er nicht fällig (`nein`); im Jahr `letzterBericht + 2` und jedem zweiten
+    Jahr danach fällig (`ja`); in einem dazwischen liegenden Jahr (der letzte Bericht war verspätet) gehen die Lesarten
+    „Abstand von zwei Jahren“ und „festes Raster“ verschieden aus (`offen`). Fehlt eine der beiden Voraussetzungen,
+    regelt Abs 4 nichts (`offen`).
     @key art121/abs4/satz1 -/
 def einkommensberichtFaellig (unterKontrolle berichtspflichtNationalrat : Bool) (letzterBericht aktuellesJahr : Nat) :
     Wertung :=
   if unterKontrolle && berichtspflichtNationalrat then
-    (if letzterBericht + 2 ≤ aktuellesJahr then .ja else .nein)
+    (if aktuellesJahr < letzterBericht + 2 then .nein
+     else if (aktuellesJahr - letzterBericht) % 2 = 0 then .ja else .offen)
   else .offen
 
-/-- Grenzfälle beidseitig: zwei Jahre nach dem letzten Bericht ist er fällig, ein Jahr danach nicht; ohne Kontrolle
-    oder ohne Berichterstattungspflicht ist es offen. -/
+/-- Grenzfälle beidseitig: zwei Jahre nach dem letzten Bericht ist er fällig, ein Jahr danach nicht; im dritten Jahr
+    gehen die Lesarten auseinander (`offen`), im vierten ist er wieder fällig; ohne Kontrolle oder ohne
+    Berichterstattungspflicht ist es offen. -/
 theorem einkommensbericht_grenzen :
     einkommensberichtFaellig true true 2024 2026 = .ja ∧ einkommensberichtFaellig true true 2024 2025 = .nein ∧
-    einkommensberichtFaellig true true 2024 2027 = .ja ∧
+    einkommensberichtFaellig true true 2024 2024 = .nein ∧
+    einkommensberichtFaellig true true 2024 2027 = .offen ∧ einkommensberichtFaellig true true 2024 2028 = .ja ∧
     einkommensberichtFaellig false true 2024 2026 = .offen ∧ einkommensberichtFaellig true false 2024 2026 = .offen := by
   decide
 
@@ -615,24 +621,30 @@ inductive Organ where
 
 /-- Art 125 Abs 1 und 2: Die Beamten ernennt auf Vorschlag und unter Gegenzeichnung des Präsidenten der
     Bundespräsident; der Bundespräsident kann den Präsidenten ermächtigen, Beamte bestimmter Kategorien zu ernennen
-    (`ermaechtigt`: für die Kategorie dieses Beamten). Die Hilfskräfte ernennt der Präsident. Ob der Bundespräsident bei
-    einer Ermächtigung selbst noch ernennen darf und ob er Hilfskräfte ernennen darf, sagt der Text nicht (`offen`).
+    (`ermaechtigt`: für die Kategorie dieses Beamten). Die Hilfskräfte ernennt der Präsident. Die Ernennung durch den
+    Bundespräsidenten setzt Vorschlag und Gegenzeichnung des Präsidenten voraus (`vorschlagUndGegenzeichnung`, sonst
+    `nein`: Wortlaut „auf Vorschlag und unter Gegenzeichnung“). Ohne Ermächtigung durch den Bundespräsidenten steht
+    dem Präsidenten die Ernennung von Beamten nicht zu; das ist ein Zuständigkeitsschluss aus der Zuweisung an den
+    Bundespräsidenten und wird als `offen` geführt, nicht als `nein`. Ob der Bundespräsident bei einer Ermächtigung
+    selbst noch ernennen darf und ob er Hilfskräfte ernennen darf, sagt der Text nicht (`offen`).
     @key art125/abs1/satz1
     @key art125/abs1/satz2
     @key art125/abs2 -/
-def darfErnennen (b : Bedienstete) (ermaechtigt : Bool) (o : Organ) : Wertung :=
+def darfErnennen (b : Bedienstete) (ermaechtigt vorschlagUndGegenzeichnung : Bool) (o : Organ) : Wertung :=
   match b, o with
-  | .beamter, .bundespraesident => if ermaechtigt then .offen else .ja
-  | .beamter, .praesidentRechnungshof => if ermaechtigt then .ja else .nein
+  | .beamter, .bundespraesident =>
+    if ermaechtigt then .offen else if vorschlagUndGegenzeichnung then .ja else .nein
+  | .beamter, .praesidentRechnungshof => if ermaechtigt then .ja else .offen
   | .hilfskraft, .praesidentRechnungshof => .ja
   | .hilfskraft, .bundespraesident => .offen
 
-/-- Alle Zeilen der Tabelle, beide Seiten der Ermächtigung. -/
+/-- Alle Zeilen der Tabelle, beide Seiten der Ermächtigung und der Voraussetzung von Vorschlag und Gegenzeichnung. -/
 theorem ernennung_beispiele :
-    darfErnennen .beamter false .bundespraesident = .ja ∧ darfErnennen .beamter false .praesidentRechnungshof = .nein ∧
-    darfErnennen .beamter true .praesidentRechnungshof = .ja ∧ darfErnennen .beamter true .bundespraesident = .offen ∧
-    darfErnennen .hilfskraft false .praesidentRechnungshof = .ja ∧ darfErnennen .hilfskraft true .praesidentRechnungshof = .ja ∧
-    darfErnennen .hilfskraft false .bundespraesident = .offen := by
+    darfErnennen .beamter false true .bundespraesident = .ja ∧ darfErnennen .beamter false false .bundespraesident = .nein ∧
+    darfErnennen .beamter false true .praesidentRechnungshof = .offen ∧
+    darfErnennen .beamter true true .praesidentRechnungshof = .ja ∧ darfErnennen .beamter true true .bundespraesident = .offen ∧
+    darfErnennen .hilfskraft false true .praesidentRechnungshof = .ja ∧ darfErnennen .hilfskraft true false .praesidentRechnungshof = .ja ∧
+    darfErnennen .hilfskraft false true .bundespraesident = .offen := by
   decide
 
 /-- Art 125 Abs 3: Die Diensthoheit des Bundes gegenüber den beim Rechnungshof Bediensteten wird vom Präsidenten des

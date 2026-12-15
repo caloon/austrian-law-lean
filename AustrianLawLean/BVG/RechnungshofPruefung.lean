@@ -107,11 +107,13 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 * Ob die zwei Ersuchen der Landesregierung (Art 127a Abs 7) und die zwei Anträge des Landtages (Abs 8) je für sich oder zusammen gezählt werden, sagt der Text nicht; `ersuchenZulaessig` zählt nur, was der Aufrufer für den jeweiligen Weg übergibt. Ebenso offen ist, wie die Einwohnerzahl zu ermitteln ist (Stichtag) und wann eine Entwicklung „auffällig“ ist (Wertung).
 * Ob die zwei Beschlüsse und das Verlangen der Mitglieder des Nationalrates (Art 126b Abs 4) eine Mindestzahl haben, überlässt der Text dem Geschäftsordnungsgesetz; `besondererAktBund` liefert bei einem Verlangen von Mitgliedern `offen`.
 * Ab wann die drei Monate laufen (Art 127 Abs 5, Art 127a Abs 5) und ob der Tag der Bekanntgabe mitzählt, sagt der Text nicht; das Modell zählt von der Bekanntgabe an mit `Datum.plusMonate` (gleichnamiger Tag, Klemmregel am Monatsende) und lässt Wochenenden und Feiertage außer Acht.
+* Ob die Grenze von 10 000 Einwohnern in Art 127a Abs 1 Satz 1 nur für die Gemeinden selbst gilt oder auch für ihre Stiftungen, Fonds und Anstalten („mit mindestens 10 000 Einwohnern“ steht hinter „Gemeinden“), sagt der Text nicht; das Modell liefert für kleinere Gemeinden in allen Fällen `offen` (`gemeinde_gebarung_grenzen`).
+* Bei Gemeinden unter 10 000 Einwohnern wenden Art 127a Abs 7 und 8 die Abs 1 und 3 bis 6 sinngemäß auf Ersuchen und Beschlüsse an, und eine Beteiligung anderer Rechtsträger kann die Zuständigkeit begründen; deshalb liefern `gemeindeUnternehmungPruefbar` und `koerperschaftBefugt` dort `offen`, nicht `nein`.
 * Wie die Einwohnerzahl eines Gemeindeverbandes zu bestimmen ist (Art 127a Abs 9 „sinngemäß“), sagt der Text nicht.
 
 **Befunde zu den Rechenregeln:**
 * **Die Schwelle von 50 vH ist dieselbe wie bei Art 52 Abs 2 (`pruefbar_ist_kontrollierbar`):** Wer prüfbar ist und unter der Kontrolle des Rechnungshofes steht, ist nach `Kontrolle.kontrollierbar` kontrollierbar; genau 50 vH genügen, 49,99 vH nicht (`schwelle_grenzen`), und das Betreiben ersetzt die Beteiligung.
-* **Kleine Gemeinden sind nicht unmittelbar zuständig (`gemeinde_zugang_grenzen`):** 10 000 Einwohner genügen, 9 999 nicht; für sie gibt es das Ersuchen der Landesregierung und den Beschluss des Landtages, zwei im Jahr, nur bei auffälliger Entwicklung (`ersuchen_grenzen`). Art 121 Abs 1 nennt Gemeinden allgemein; die Einschränkung steht erst in Art 127a.
+* **Kleine Gemeinden sind nicht unmittelbar zuständig (`gemeinde_zugang_grenzen`), die Prüfbarkeit bleibt dort aber offen:** 10 000 Einwohner genügen, 9 999 nicht; für sie gibt es das Ersuchen der Landesregierung und den Beschluss des Landtages, zwei im Jahr, nur bei auffälliger Entwicklung (`ersuchen_grenzen`). Art 121 Abs 1 nennt Gemeinden allgemein; die Einschränkung steht erst in Art 127a.
 * **Der Prüfmaßstab unterscheidet sich je Bereich (`massstab_beispiele`):** Bei den Berufsvertretungen fehlt die Zweckmäßigkeit im Text (Art 127b Abs 3), bei Bund und Land und Gemeinde steht sie; was ein fehlender Maßstab bedeutet, sagt der Text nicht, das Modell liefert `offen`. Die Beschlüsse der Vertretungskörper (Land) und die Beschlüsse der Interessenvertretung (Berufsvertretung) sind ausdrücklich ausgenommen (`beschluesse_ausgenommen`); bei Bund und Gemeinde schweigt der Text.
 * **Bericht bis zum 31. Dezember (`bericht_frist_grenzen`):** am 31. Dezember rechtzeitig, am 1. Jänner des nächsten Jahres nicht; die Mitteilung an Bundeskanzler, Landesregierung und Bundesregierung geschieht gleichzeitig mit der Vorlage (`mitteilung_gleichzeitig_grenzen`).
 * **Für Wien treten Gemeinderat und Stadtsenat an die Stelle von Landtag und Landesregierung (`wien_ersetzt`).**
@@ -120,7 +122,7 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 
 **Annahmen:** (1) Beteiligungen stehen in Basispunkten (100 Basispunkte sind 1 vH); ob die Beteiligung unmittelbar oder mittelbar gemeint ist, sagt der Text nicht, das Modell nimmt die Zahl als gegeben. (2) Beherrschung, Auffälligkeit, Verlangen und Mitteilung sind Eingaben; Beherrschung und Auffälligkeit sind `Wertung` mit Voreinstellung `offen`. (3) Die Zahl der Mitglieder des Landtages ist Parameter. (4) Fristen rechnen mit `Datum.plusMonate`; ein Aufschub bei Wochenenden oder Feiertagen ist nicht modelliert. (5) Art 127 und 127a gelten für die Stadt Wien mit den Ersetzungen des Art 127 Abs 8; sonst gibt es keine Landesunterschiede. (6) Rechnungshofkontrolle über Art 126b ff hinaus (etwa nach einfachen Gesetzen) ist nicht modelliert.
 
-**Mutationstest** (`tools/mutiere.py`): siehe Bericht des Pakets.
+**Mutationstest** (`tools/mutiere.py`, 15. Dezember 2026, nach der Korrekturrunde): 151 Mutanten, 135 gültig, 135 getötet, 0 überlebt, 16 ungültig (Fehler in einer Definition). Satz ohne brechenden Mutanten: `mitteilung_gleichzeitig_grenzen`; der von Hand gebaute Mutant `mitteilung = vorlage` gegen `mitteilung ≠ vorlage` bricht ihn. Definitionen ohne gültigen Mutanten, mit Handmutanten geprüft (jeder bricht mindestens einen Satz): `kettePruefbar` (`stufen.reverse.map`, bricht `kette_lesarten_offen`), `berichtRechtzeitig` (`le` gegen `lt`, bricht `bericht_frist_grenzen`), `mitteilungGleichzeitig` (siehe oben), `mitteilungRechtzeitig` (`le` gegen `lt`) und `stellungnahmeFristEnde` (`plusMonate 3` gegen `plusMonate 4`, bricht `mitteilung_frist_grenzen`). Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -287,19 +289,20 @@ theorem gemeinde_zugang_grenzen :
 
 /-- Art 127a Abs 3 Satz 1: Unternehmungen, an denen eine Gemeinde mit mindestens 10 000 Einwohnern beteiligt ist, sind
     nach den Regeln des Art 126b Abs 2 unmittelbar prüfbar; bei einer kleineren Gemeinde begründet Abs 3 die
-    unmittelbare Zuständigkeit nicht (`nein`; Ersuchen und Beschluss nach Abs 7 und 8 bleiben unberührt, siehe
-    `ersuchenZulaessig`).
+    unmittelbare Zuständigkeit nicht, sagt aber auch nichts dagegen: Ersuchen und Beschluss nach Abs 7 und 8 wenden
+    Abs 3 sinngemäß an (siehe `ersuchenZulaessig`), und eine Beteiligung anderer Rechtsträger kann die Zuständigkeit
+    begründen (Art 126b Abs 2, Art 127 Abs 3); das Ergebnis ist `offen`.
     @key art127a/abs3/satz1 -/
 def gemeindeUnternehmungPruefbar (einwohner : Nat) (u : Beteiligung) : Wertung :=
   match gemeindeZugang einwohner with
   | .unmittelbar => unternehmungPruefbar u
-  | .nurAufErsuchenOderBeschluss => .nein
+  | .nurAufErsuchenOderBeschluss => .offen
 
-/-- Beide Seiten: unter der Einwohnergrenze nie unmittelbar, darüber nach der Beteiligung. -/
+/-- Beide Seiten: unter der Einwohnergrenze begründet Abs 3 nichts (`offen`), darüber entscheidet die Beteiligung. -/
 theorem gemeinde_unternehmung_grenzen :
     gemeindeUnternehmungPruefbar 10000 ⟨5000, false, .nein⟩ = .ja ∧
     gemeindeUnternehmungPruefbar 10000 ⟨4999, false, .nein⟩ = .nein ∧
-    gemeindeUnternehmungPruefbar 9999 ⟨5000, false, .nein⟩ = .nein := by
+    gemeindeUnternehmungPruefbar 9999 ⟨5000, false, .nein⟩ = .offen := by
   decide
 
 /-! ## Gebarung, Stiftungen, Körperschaften (Art 126b Abs 1 und 3, 126c, 127 Abs 1 und 4, 127a Abs 1 und 4) -/
@@ -319,25 +322,30 @@ theorem gebarung_pflicht_beispiele :
     gebarungPruefpflicht false false true = .ja ∧ gebarungPruefpflicht false false false = .offen := by
   decide
 
-/-- Art 127a Abs 1 Satz 1, zweiter Teil: Bei Gemeinden gilt dasselbe für Stiftungen, Fonds und Anstalten der Gemeinde, aber
-    nur für Gemeinden ab 10 000 Einwohnern; bei kleineren steht der Weg nach Abs 7 und 8 offen. Die Gebarung der
-    Gemeinde selbst (`kerngebarung`) und die Stiftungen unterliegen derselben Grenze.
+/-- Art 127a Abs 1 Satz 1: Der Kontrolle unterliegt die Gebarung der Gemeinden mit mindestens 10 000 Einwohnern sowie die
+    Gebarung von Stiftungen, Fonds und Anstalten, die von Organen einer Gemeinde oder von hiezu bestellten Personen
+    verwaltet werden. Ab 10 000 Einwohnern gilt die allgemeine Regel `gebarungPruefpflicht`. Bei kleineren Gemeinden
+    ist es `offen`: Für die Gebarung der Gemeinde selbst kommt der Weg nach Abs 7 und 8 in Betracht; ob die Grenze
+    („mit mindestens 10 000 Einwohnern“) auch für die Stiftungen, Fonds und Anstalten gilt, ist Lesart und wird nicht
+    entschieden (Wortlautfrage, siehe Befunde).
     @key art127a/abs1/satz1 -/
 def gemeindeGebarungPruefpflicht (einwohner : Nat) (kerngebarung verwaltetVonOrganen verwaltetVonBestellten : Bool) :
     Wertung :=
   match gemeindeZugang einwohner with
   | .unmittelbar => gebarungPruefpflicht kerngebarung verwaltetVonOrganen verwaltetVonBestellten
-  | .nurAufErsuchenOderBeschluss => .nein
+  | .nurAufErsuchenOderBeschluss => .offen
 
-/-- Beide Seiten der Grenze. -/
+/-- Beide Seiten der Grenze: darüber die allgemeine Regel, darunter offen (auch für Stiftungen). -/
 theorem gemeinde_gebarung_grenzen :
-    gemeindeGebarungPruefpflicht 10000 true false false = .ja ∧ gemeindeGebarungPruefpflicht 9999 true false false = .nein ∧
+    gemeindeGebarungPruefpflicht 10000 true false false = .ja ∧ gemeindeGebarungPruefpflicht 9999 true false false = .offen ∧
+    gemeindeGebarungPruefpflicht 9999 false true false = .offen ∧
     gemeindeGebarungPruefpflicht 10000 false false false = .offen := by
   decide
 
 /-- Art 126b Abs 3, Art 127 Abs 4, Art 127a Abs 4: Der Rechnungshof ist befugt, die Gebarung öffentlich-rechtlicher
     Körperschaften mit Mitteln des Bundes, des Landes beziehungsweise einer Gemeinde mit mindestens 10 000
-    Einwohnern zu überprüfen. Mit Mitteln: `ja`; sonst sagt der Text nichts (`offen`). `einwohner` ist nur bei
+    Einwohnern zu überprüfen. Mit Mitteln: `ja`; sonst sagt der Text nichts (`offen`). Bei Mitteln einer kleineren
+    Gemeinde ebenfalls `offen`: Abs 7 und 8 wenden Abs 4 sinngemäß auf Ersuchen und Beschlüsse an. `einwohner` ist nur bei
     Gemeinden von Belang (`none` bei Bund und Land).
     @key art126b/abs3
     @key art127/abs4
@@ -345,12 +353,12 @@ theorem gemeinde_gebarung_grenzen :
 def koerperschaftBefugt (einwohner : Option Nat) (mitMitteln : Bool) : Wertung :=
   match einwohner with
   | none => if mitMitteln then .ja else .offen
-  | some e => if 10000 ≤ e then (if mitMitteln then .ja else .offen) else .nein
+  | some e => if 10000 ≤ e then (if mitMitteln then .ja else .offen) else .offen
 
 /-- Alle Zweige: Bund und Land nach den Mitteln, Gemeinde zusätzlich nach der Einwohnerschwelle. -/
 theorem koerperschaft_grenzen :
     koerperschaftBefugt none true = .ja ∧ koerperschaftBefugt none false = .offen ∧
-    koerperschaftBefugt (some 10000) true = .ja ∧ koerperschaftBefugt (some 9999) true = .nein ∧
+    koerperschaftBefugt (some 10000) true = .ja ∧ koerperschaftBefugt (some 9999) true = .offen ∧
     koerperschaftBefugt (some 10000) false = .offen := by
   decide
 
