@@ -1780,3 +1780,13 @@ import AustrianLawLean.ABGB.Anweisung
 import AustrianLawLean.ABGB.SchuldUebernahme
 import AustrianLawLean.ABGB.Unternehmenserwerb
 import AustrianLawLean.ABGB.Zahlung
+import AustrianLawLean.ABGB.ErsitzungVoraussetzungen
+import AustrianLawLean.ABGB.ErsitzungZeit
+import AustrianLawLean.ABGB.ErsitzungWirkung
+import AustrianLawLean.ABGB.VerjaehrungAusnahmen
+import AustrianLawLean.ABGB.VerjaehrungPfandDienstbarkeit
+import AustrianLawLean.ABGB.VerjaehrungKurzeFristen
+import AustrianLawLean.ABGB.EinleitungGeltung
+import AustrianLawLean.ABGB.EinleitungRechtsquellen
+import AustrianLawLean.ABGB.EinleitungPersonen
+import AustrianLawLean.ABGB.Gesetzeskopf
