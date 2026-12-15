@@ -1,0 +1,467 @@
+{
+ "paket": "B-VG-2",
+ "basis": "aa0b49a7355c",
+ "normen": [
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art",
+   "nummer": "50",
+   "dokumentnummer": "NOR40139667",
+   "hash": "sha256:2b962793e96527eca128320edccdcdb1528a05aef245725c9f192fefa5324ef0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-13",
+   "dateien": [
+    "AustrianLawLean/BVG/Staatsvertraege.lean",
+    "AustrianLawLean/Grundlagen/Stufenbau.lean"
+   ],
+   "notiz": "Abs 1 Z 2 zitiert"
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "24",
+   "dokumentnummer": "NOR40045753",
+   "hash": "sha256:3a0aea7c513b2a776c5b87d6ae65578f6675b4b876a967e4e18532ec2b429e74",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Nationalrat.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "25",
+   "dokumentnummer": "NOR12002699",
+   "hash": "sha256:2bcd4993a143b459e260a87af42d2dad3b75a6d62c1010cbc862f0e40ab0dd76",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Nationalrat.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "26a",
+   "dokumentnummer": "NOR40188241",
+   "hash": "sha256:131887ca4f07c0277ff95b7d9cc16c75fb80d9437e3dbf7c8320c2008a30c35a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Nationalrat.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "27",
+   "dokumentnummer": "NOR40087977",
+   "hash": "sha256:19572b19b2f3c0a764dad3774a4c67cdf158b5064a4d619130715bd7642f68a8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Nationalrat.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "28",
+   "dokumentnummer": "NOR40105271",
+   "hash": "sha256:e8ad9c75bc4e08c848d2c741a041438ca489a6cb9930779d43fff160a6f62fa7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Nationalrat.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "29",
+   "dokumentnummer": "NOR40045757",
+   "hash": "sha256:f74e1723814a9c42356fcfc1b33e37ff379d57a608cde56ca5f9be204e5758b0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Nationalrat.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "30",
+   "dokumentnummer": "NOR40260253",
+   "hash": "sha256:3712ef609100de38d0eb82bccd22f928a2b8aebf4ce63962eca8e174b1afa6bf",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "30a",
+   "dokumentnummer": "NOR40262607",
+   "hash": "sha256:7a9fdc1be20906772428538a412c95f6889bb00f70fd972e75621255fa362532",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "30b",
+   "dokumentnummer": "NOR40262608",
+   "hash": "sha256:c7a172aa051658da7c001eed9b3c0234772c0080a02b7a693c0dba38b326d39e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "32",
+   "dokumentnummer": "NOR12012624",
+   "hash": "sha256:c164581cc86eb09a73d8b1babae74585a1de8ace0875bd059978359a12cceff9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "33",
+   "dokumentnummer": "NOR12002707",
+   "hash": "sha256:80b8ae67cbe9eba975a9e033755194dad12f371dd6e13ba7b16d39f83f2028e0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "35",
+   "dokumentnummer": "NOR40045759",
+   "hash": "sha256:7a10797f405ba67d1a21f7223c5ba01298a4cea61efb9890ffcf3a1c11a87580",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/ParlamentOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "36",
+   "dokumentnummer": "NOR40065228",
+   "hash": "sha256:777465d1a436a5091012c3c5ce0990d07699c74ba310d0bf2b190689da478765",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/BundesratVorsitz.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "37",
+   "dokumentnummer": "NOR40045761",
+   "hash": "sha256:bbf6cd2a398bc8bd0a4a426fb0aa9321c176383bbc71fbf89a30ac7fe825627a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/BundesratVorsitz.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "38",
+   "dokumentnummer": "NOR40045762",
+   "hash": "sha256:b1c92b984f78b71f6d2e34775dfd6794d7d6e7d335095e451773ee5aea86b81f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/BundesratVorsitz.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "39",
+   "dokumentnummer": "NOR40045763",
+   "hash": "sha256:b1a7189fc3fe73c1fddc4052146c9eb2791d875864a18209931fd896c2630296",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/BundesratVorsitz.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "40",
+   "dokumentnummer": "NOR12002714",
+   "hash": "sha256:4facd7142a24f9775e51ac2f520f7c82f59927b2a4642b37c13f2761fa416433",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/BundesratVorsitz.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "42a",
+   "dokumentnummer": "NOR40139713",
+   "hash": "sha256:76cdc9edf526d1581d24495aba55d281fecaf13688cbfb0140b5a6b156d87450",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/BundesratVorsitz.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "49a",
+   "dokumentnummer": "NOR40045769",
+   "hash": "sha256:aa413d99cc56c036fb0041dc48a2055a0258b60e02e1adadd5a35667adc734c3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Staatsvertraege.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "50a",
+   "dokumentnummer": "NOR40140920",
+   "hash": "sha256:b91d9d11160db3542f1de4d6925cfdb95a81fb5d84caec694ae160b2e23183d5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Staatsvertraege.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "50b",
+   "dokumentnummer": "NOR40140921",
+   "hash": "sha256:8fb00053decdf413cc7276b6834b0d6bf70a1daf826eb02b74b1e0e1ada2ae68",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Staatsvertraege.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "50c",
+   "dokumentnummer": "NOR40140922",
+   "hash": "sha256:f2cc14ee019f8dd086e2ab281ed0a058be5d919de5a0b63d187c4794665da570",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Staatsvertraege.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "50d",
+   "dokumentnummer": "NOR40140923",
+   "hash": "sha256:524e4d03d3f04542bae5ab19d49df4c9ff5573120cbfdec9eebb420d688182c5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Staatsvertraege.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "51",
+   "dokumentnummer": "NOR40094603",
+   "hash": "sha256:7e758c3da0524e99dad5a440e57ecd8f723846ffb2152c38526ee1aeb016137c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Bundeshaushalt.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "51a",
+   "dokumentnummer": "NOR40094604",
+   "hash": "sha256:1ed8afb65975c038ec3b80b2c25711b6c04e933a88f2d593549c852191446010",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Bundeshaushalt.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "51b",
+   "dokumentnummer": "NOR40094606",
+   "hash": "sha256:b77e22fb0958330f573194c1cf7dc3a7e888c159f69b1093d6bdb386d59af7e5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Bundeshaushalt.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "51c",
+   "dokumentnummer": "NOR40094607",
+   "hash": "sha256:64e9193f758b86010a48bdf2e7e356f83c836a4583323d7c7c35f3a19fa12eb6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Bundeshaushalt.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "51d",
+   "dokumentnummer": "NOR40094608",
+   "hash": "sha256:4179e591ffc06e34158c32fdc55549d894ecdd49e45ac0ffa1a4aff95f9d5766",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Bundeshaushalt.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "52",
+   "dokumentnummer": "NOR40260254",
+   "hash": "sha256:c9b474475bb8f67fa4c8c75ad23fb27205c54e6791224e159ca902a2038dbb77",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Kontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "52a",
+   "dokumentnummer": "NOR40045776",
+   "hash": "sha256:a6f56ab039a88b134697bcb5ea1fdb826b8b86fe726e9a70928b03f10f269639",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Kontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "52b",
+   "dokumentnummer": "NOR40045777",
+   "hash": "sha256:4ca3713669be18ee68f87a506af7bd4988d0e35e5c0a6113901da38e5a8dcba3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Kontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "53",
+   "dokumentnummer": "NOR40166546",
+   "hash": "sha256:9bdd1fc9896593a7cc2a54573e679a4c1bab1f35b47363488007f2ba297ce384",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Kontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "55",
+   "dokumentnummer": "NOR40045779",
+   "hash": "sha256:488f5f3a9f3cb8193393159b6c59068a6dc6664b00df96f2675ce9d48918f770",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Kontrolle.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/BVG/Nationalrat.lean",
+  "AustrianLawLean/BVG/ParlamentOrganisation.lean",
+  "AustrianLawLean/BVG/BundesratVorsitz.lean",
+  "AustrianLawLean/BVG/Staatsvertraege.lean",
+  "AustrianLawLean/BVG/Bundeshaushalt.lean",
+  "AustrianLawLean/BVG/Kontrolle.lean"
+ ],
+ "readme": [
+  "| [`BVG/Nationalrat.lean`](AustrianLawLean/BVG/Nationalrat.lean) | Art 24 bis 29 B-VG: Sitz, Wahlbehörden (Beisitzer), Gesetzgebungsperiode (fünf Jahre, offener Zusammentrittstag), Einberufung binnen 30 Tagen, Tagungen, Verlangen (Drittel, zwei Wochen), Auflösung (100 Tage), Selbstauflösung ohne Bundesrat | `bruchteile_grenzen`, `nach_zeitablauf`, `nach_aufloesung`, `verlangen_grenzen`, `neuwahl_grenze`, `selbstaufloesung_ohne_bundesrat` |",
+  "| [`BVG/ParlamentOrganisation.lean`](AustrianLawLean/BVG/ParlamentOrganisation.lean) | Art 30 bis 35 B-VG, Bausteine für Art 50d, 51d, 52a, 52b, 55: Quorum „Hälfte anwesend, zwei Drittel“ für Geschäfts- und Informationsordnung (`quorumBeiderKammern`), Öffentlichkeit, sachliche Immunität der Berichte (OGH RS0113402, RS0053366, RS0125193), Wahl der Bundesratsmitglieder (zweitstärkste Partei, Los), Änderung von Art 34 und 35 (vier Länder), Veröffentlichungspflicht, Unterausschüsse | `quorum_braucht_nationalrat`, `quorum_braucht_bundesrat`, `geschaeftsordnung_strenger_als_einfach`, `bericht_beispiele`, `zweitstaerkste_beispiele`, `aenderung_grenzen`, `unterausschuss_beispiele` |",
+  "| [`BVG/BundesratVorsitz.lean`](AustrianLawLean/BVG/BundesratVorsitz.lean) | Art 36 bis 42a B-VG: Vorsitz im Bundesrat (halbjährlich alphabetisch, Vorsitzpartei, Viertel für die Einberufung), Beschlüsse und Geschäftsordnung des Bundesrates, Bundesversammlung (Einberufer, Vorsitz), Zustimmung der Länder (acht Wochen, Kundmachungssperre) | `vorsitz_nach_neun_halbjahren`, `beschluss_wie_nationalrat`, `geschaeftsordnung_strenger`, `zustimmungsstand_grenzen`, `kundmachung_braucht_jedes` |",
+  "| [`BVG/Staatsvertraege.lean`](AustrianLawLean/BVG/Staatsvertraege.lean) | Art 49a bis 50d B-VG: Wiederverlautbarung (B-VG ausgenommen, sechs Änderungen), Genehmigung von Staatsverträgen (drei Ausgänge, Länderzustimmung, Sprachfassungen, Quorum des Art 50 Abs 4 Satz 2 gleich `EUBeschluesse.beschlussMitQuorum`), Europäischer Stabilitätsmechanismus (Ermächtigung des Vertreters, Stellungnahme) | `quorum_art50_gleich`, `genehmigung_monoton`, `sprachgrundlage_nie_nein`, `muss_ablehnen_gdw_nicht_zustimmen`, `geltungstag_wie_art49` |",
+  "| [`BVG/Bundeshaushalt.lean`](AustrianLawLean/BVG/Bundeshaushalt.lean) | Art 51 bis 51d B-VG: Vorlagefristen (zehn Wochen), Rahmen über vier Jahre, Obergrenzen, Zusatzmittel (2 vT bei Gefahr im Verzug, 10 vH im Verteidigungsfall, Einvernehmen nach zwei Wochen), Haushalt ohne Bundesfinanzgesetz (Hälfte der Höchstbeträge), Bindung, Überschreitungen, Berichtsfristen | `vorlage_grenze`, `rahmen_vier_jahre`, `zusatzmittel_grenzen`, `einvernehmen_grenzen`, `schulden_grenzen`, `uebertragbar_beispiele` |",
+  "| [`BVG/Kontrolle.lean`](AustrianLawLean/BVG/Kontrolle.lean) | Art 52 bis 55 B-VG: Kontrollrechte, Unternehmungen ab 50 vH, Gründe für den Wegfall der Auskunftspflicht, Aktenvorlage und Beweisersuchen (OGH RS0053457), Untersuchungsausschuss (Viertel), Quorum des Hauptausschusses | `kontrollierbar_grenzen`, `kettePruefen_vs_einzeln`, `auskunftspflicht_beispiele`, `einsetzung_grenzen`, `hauptausschuss_grenzen` |"
+ ]
+}
