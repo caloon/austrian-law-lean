@@ -41,7 +41,7 @@ offen sein (`WMG.Gesamtleistung.offen_gdw`).
   fallen an der Klippe um 4,99 Euro, bevor sie mit dem Einkommen wieder steigen. Mit Mietbeihilfe ist das Ergebnis im Fenster unter fünf Euro nicht entschieden (`WMG.Gesamtleistung.offen_gdw`); die Sätze hier sagen darüber nichts.
 * **Die Rundung ist keine Quelle von Abweichungen über einen halben Cent** (`rund_scharf`): Die Beträge der Verordnung sind die auf ganze Cent gerundeten Promilleanteile; das Gesetz
   selbst sagt zur Rundung nichts, die Verordnung nennt nur die Beträge (`Mindeststandards.vo2026_stimmt_mit_prozentsaetzen` prüft sie für die neun Konstellationen).
-* **Ein Paar bekommt zusammen 140 % des Werts nach Z 1** (`paar_zusammen_140_prozent`): zwei Beträge zu je 70 % (860,92 Euro, zusammen 1 721,84 Euro) gegenüber 1 229,89 Euro für
+* **Ein Paar bekommt zusammen 140 % des Werts nach Z 1** (`paar_zusammen_140_prozent`): zwei Beträge zu je 70 % (860,92 Euro, zusammen 1 721,84 Euro, bis auf einen Cent Rundung 140 % von 1 229,89 Euro) gegenüber 1 229,89 Euro für
   eine alleinstehende Person. Aussage über die Beträge, nicht über die Zurechnung zur Bedarfsgemeinschaft (nicht modelliert).
 
 ## Nicht modelliert
@@ -156,7 +156,7 @@ theorem vo2026_monoton_im_promillesatz (k k' : Konstellation) (h : k.promille �
 example : vo2026 .unter25GemeinschaftOhne ≤ vo2026 .paarDauerhaft :=
   vo2026_monoton_im_promillesatz _ _ (by decide)
 
-/-- **Zwei Beträge zu 70 vH sind 140 vH, bis auf einen Cent:** Für jede Basis liegt das Doppelte des gerundeten 70-vH-Betrags (§ 8 Abs 2 Z 2 lit a) um weniger als einen Cent neben 140 vH der Basis.
+/-- **Zwei Beträge zu 70 vH sind 140 vH, bis auf einen Cent:** Für jede Basis liegt das Doppelte des gerundeten 70-vH-Betrags (§ 8 Abs 2 Z 2 lit a) um höchstens einen Cent über (einschließlich genau ein Cent, etwa bei Basis 5 Cent) und um weniger als einen Cent unter 140 vH der Basis.
     Allaussage über `Mindeststandards.rund`, folgt aus `rund_scharf`. -/
 theorem zweimal_siebzig_prozent (basis : Nat) :
     1000 * (2 * rund basis 700) ≤ 1400 * basis + 1000 ∧ 1400 * basis < 1000 * (2 * rund basis 700) + 1000 := by

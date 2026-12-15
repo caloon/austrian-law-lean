@@ -13,8 +13,8 @@ open AustrianLawLean.WMG.Mindeststandards AustrianLawLean.WMG.MindeststandardsAl
 /-- **Frage:** Ich bin über 25, lebe allein in Wien, bekomme Mindestsicherung und habe monatlich 1 224,89 Euro angerechnetes Einkommen. Steigt es um einen Cent, habe ich dann
     insgesamt weniger Geld im Monat?
     **Antwort:** Ja, 4,99 Euro weniger (im Modell ohne Mietbeihilfe; Lesart: der errechnete Betrag nach § 4 Abs 2 WMG ist Mindeststandard minus angerechnetes Einkommen): Bei 1 224,89 Euro ergänzt die Mindestsicherung auf 1 229,89 Euro (5,00 Euro), bei 1 224,90 Euro
-    liegt der errechnete Betrag unter fünf Euro, und es gibt gar nichts (§ 4 Abs 2 WMG). Die Rechnung gilt für jeden Mindeststandard
-    (`gesamteinkommen_sprung_an_der_klippe`), nicht nur für diesen. -/
+    liegt der errechnete Betrag unter fünf Euro, und es gibt gar nichts (§ 4 Abs 2 WMG). Die Rechnung gilt für jeden Mindeststandard ab fünf Euro
+    (`gesamteinkommen_sprung_an_der_klippe` mit der Voraussetzung `500 ≤ ms`; sie trifft auf alle Beträge der WMG-VO 2026 zu), nicht nur für diesen. -/
 theorem frage_klippe_weniger_geld :
     122489 + monatsleistung (vo2026 .alleinstehend) 122489 = 122989 ∧
     122490 + monatsleistung (vo2026 .alleinstehend) 122490 = 122490 := by

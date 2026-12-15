@@ -27,8 +27,8 @@ letzte Tag. Das Gesetz sagt das nicht ausdrücklich; es ist die Lesart des Modul
   (Montag, Dienstag, Sonntag: 10; Samstag: 11; Mittwoch bis Freitag: 12), und endet an einem Werktag. Das Modell hat
   keinen Wochentag, an dem die Frist am Wochenende endet.
 * **Voraussetzung (`begrenzt_wenn_keine_drei`, `begrenzt_ohne_feiertage`):** `Begrenzt` folgt daraus, dass nie drei Feiertage an drei
-  aufeinanderfolgenden Tagen liegen (`KeineDrei`), also auch ohne Feiertage. Ohne diese Voraussetzung stimmt die Zählung nicht
-  (`rueckfall_beispiel`).
+  aufeinanderfolgenden Tagen liegen (`KeineDrei`), also auch ohne Feiertage. `KeineDrei` ist dafür hinreichend, nicht notwendig. Ohne `Begrenzt` stimmt die Zählung im Allgemeinen nicht (`rueckfall_beispiel`:
+  ein Kalender, in dem alle Tage frei sind).
 
 ## Rechtsprechung
 

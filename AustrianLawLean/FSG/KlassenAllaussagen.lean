@@ -19,11 +19,11 @@ Bewiesen wird eine Eigenschaft des Modells (`umfasst`, `inKlasse`, `deckt`), nic
   Dreirad umfasst (`a_deckt_jedes_motorrad`, `a_deckt_jedes_dreirad`), ist das für A jedes Kraftrad. Dass
   jede Klasse außer AM auch die Klasse AM umfasst (Z 7), steht schon in `FSG.Klassen.alle_umfassen_am`.
 * **Die Lücke aus `FSG.Klassen` ist geschlossen (`a2_deckt_a1_fahrzeug`):** Jedes Fahrzeug der Klasse A1 ist durch den Besitz von A2 gedeckt, auch ein Motorrad, das die Grenzen der Klasse A1
-  einhält (höchstens 125 ccm, 11 kW, 0,1 kW/kg), aber von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet ist und deshalb selbst nicht in A2 fällt (`a2_abgeleitet_nur_ueber_a1`). Ein abgeleitetes Motorrad, das auch A1 nicht einhält, ist durch A2 nicht gedeckt. Die Lücke beruht nur darauf, dass A2 die Klasse A1 umfasst (Abs 3), nicht auf dem
+  einhält (höchstens 125 ccm, 11 kW, 0,1 kW/kg), aber von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet ist und deshalb selbst nicht in A2 fällt (`a2_abgeleitet_nur_ueber_a1`). Ein abgeleitetes Motorrad, das auch A1 nicht einhält, ist im Modell durch A2 nicht gedeckt (folgt aus `deckt_a2_gdw`, nicht eigens als Satz oder Beispiel gezeigt). Die Lücke beruht nur darauf, dass A2 die Klasse A1 umfasst (Abs 3), nicht auf dem
   Fahrzeug.
 * **Leistungsgrenzen des Besitzes (`a1_besitz_grenze`, `a2_besitz_grenze`):** Ein Motorrad mit mehr als 11 kW wird von A1 allein nie gedeckt, eines mit mehr als 35 kW von A2 allein nie; Klasse A
   deckt es immer (`a_deckt_jedes_motorrad`). Für Motorräder gilt eine Kette: was A1 deckt, deckt A2, was A2 deckt, deckt A (`kette_a1_a2_a`, die Implikationen); dass die Umkehrungen nicht gelten, zeigt nur das Beispiel nach `kette_a1_a2_a` (11 000, 11 001 und 35 001 W), kein Satz.
-* **Kraftwagen (`deckt_b_kraftwagen`, `deckt_c1_kraftwagen`, `deckt_c_kraftwagen`, `deckt_d_kraftwagen`):** Für einen Kraftwagen deckt B genau die Klasse B (`inB`, höchstens 3500 kg und acht Plätze; ohne die
+* **Kraftwagen (`deckt_b_kraftwagen`, `deckt_c1_kraftwagen`, `deckt_c_kraftwagen`, `deckt_d_kraftwagen`):** Für einen Kraftwagen deckt B genau die Klasse B (`inB`, höchstens 3500 kg und acht Plätze außer dem Lenkerplatz; ohne die
   Erweiterung des Abs 1a, die in `deckt` nicht eingebaut ist), C1 genau die Klasse C1, C genau die Klasse C (C1 liegt in C), D die Klassen D und D1. Insbesondere deckt C1 nie einen Kraftwagen über
   7500 kg (`c1_nie_ueber_7500`) und B nie einen über 3500 kg (`b_nie_ueber_3500`), wie schwer er auch ist.
 
@@ -98,7 +98,7 @@ theorem umfasst_d (k' : Klasse) :
     umfasst .D k' ([Klasse.D].contains .D) = true ↔ (k' = .D ∨ k' = .D1 ∨ k' = .AM) := by
   cases k' <;> decide
 
-/-- **Befund (für jedes Fahrzeug):** Der Besitz von A1 allein deckt ein Fahrzeug genau dann, wenn es in A1 oder in AM fällt (§ 2 Abs 3 Z 2: A2 umfasst A1, aber nicht umgekehrt;
+/-- **Befund (für jedes Fahrzeug; im Beweis `deckt_einzel` mit `umfasst_a1`, also eine Zusammensetzung der Entfaltungen):** Der Besitz von A1 allein deckt ein Fahrzeug genau dann, wenn es in A1 oder in AM fällt (§ 2 Abs 3 Z 2: A2 umfasst A1, aber nicht umgekehrt;
     Z 7: jede Klasse außer AM umfasst AM). -/
 theorem deckt_a1_gdw (f : Fahrzeug) :
     deckt [.A1] f = true ↔ (inKlasse .A1 f = true ∨ inKlasse .AM f = true) := by
@@ -112,7 +112,7 @@ theorem deckt_a1_gdw (f : Fahrzeug) :
     · exact ⟨.A1, (umfasst_a1 _).2 (Or.inl rfl), h⟩
     · exact ⟨.AM, (umfasst_a1 _).2 (Or.inr rfl), h⟩
 
-/-- **Befund (für jedes Fahrzeug):** Der Besitz von A2 allein deckt ein Fahrzeug genau dann, wenn es in A2, A1 oder AM fällt (§ 2 Abs 3 Z 2, Z 7). -/
+/-- **Befund (für jedes Fahrzeug; Zusammensetzung von `deckt_einzel` und `umfasst_a2`):** Der Besitz von A2 allein deckt ein Fahrzeug genau dann, wenn es in A2, A1 oder AM fällt (§ 2 Abs 3 Z 2, Z 7). -/
 theorem deckt_a2_gdw (f : Fahrzeug) :
     deckt [.A2] f = true ↔ (inKlasse .A2 f = true ∨ inKlasse .A1 f = true ∨ inKlasse .AM f = true) := by
   rw [deckt_einzel]
@@ -127,7 +127,7 @@ theorem deckt_a2_gdw (f : Fahrzeug) :
     · exact ⟨.A1, (umfasst_a2 _).2 (Or.inr (Or.inl rfl)), h⟩
     · exact ⟨.AM, (umfasst_a2 _).2 (Or.inr (Or.inr rfl)), h⟩
 
-/-- **Befund (für jedes Fahrzeug):** Der Besitz von A allein deckt ein Fahrzeug genau dann, wenn es in A, A2, A1 oder AM fällt (§ 2 Abs 3 Z 1, Z 7). -/
+/-- **Befund (für jedes Fahrzeug; Zusammensetzung von `deckt_einzel` und `umfasst_a`):** Der Besitz von A allein deckt ein Fahrzeug genau dann, wenn es in A, A2, A1 oder AM fällt (§ 2 Abs 3 Z 1, Z 7). -/
 theorem deckt_a_gdw (f : Fahrzeug) :
     deckt [.A] f = true ↔
       (inKlasse .A f = true ∨ inKlasse .A2 f = true ∨ inKlasse .A1 f = true ∨ inKlasse .AM f = true) := by
