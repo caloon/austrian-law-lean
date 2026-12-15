@@ -142,8 +142,8 @@ Frage als der Wortlaut des § 25a. Ob die Rechtsprechung des Verwaltungsgerichts
 * **Lesart zu § 25a Abs 4a Satz 3:** Die Frist von drei Tagen rechnet vom Tag der Abgabe des Verzichts; ihr rechnerisches Ende
   ist der dritte Tag danach (der Tag der Abgabe zählt nicht mit, § 32 Abs 1 AVG). Fällt das Ende auf einen Samstag, Sonntag oder
   Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG; für das Verfahren vor dem Verwaltungsgerichtshof gilt das AVG nach
-  § 62 Abs 1 VwGG). Das Modell rechnet das mit derselben Funktion wie `Revisionsfrist.fristende` (`fristEndeTage` mit einem
-  Kalender); der Kalender ist Eingabe (`widerruf_montag_nach_wochenende`). Der frühere Verweis auf „§ 33 VwGG“ war falsch: § 33 VwGG
+  § 62 Abs 1 VwGG). Das Modell rechnet das mit `fristEndeTage` aus `AVG.Fristen`, also mit derselben Verschiebung wie
+  `Revisionsfrist.fristende` (dort über `fristEndeWochen`); der Kalender ist Eingabe (`widerruf_montag_nach_wochenende`). Der frühere Verweis auf „§ 33 VwGG“ war falsch: § 33 VwGG
   regelt die Einstellung wegen Gegenstandslosigkeit, nicht die Fristberechnung.
 * **Lesart zu § 25a Abs 4a Satz 2:** Das Modell behandelt die schriftliche Bekanntgabe oder Erklärung zu Protokoll als Voraussetzung
   der Wirkung; der Wortlaut nennt für ihr Fehlen keine ausdrückliche Folge.
