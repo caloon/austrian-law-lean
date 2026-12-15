@@ -1780,3 +1780,13 @@ import AustrianLawLean.ABGB.Anweisung
 import AustrianLawLean.ABGB.SchuldUebernahme
 import AustrianLawLean.ABGB.Unternehmenserwerb
 import AustrianLawLean.ABGB.Zahlung
+import AustrianLawLean.ABGB.Persoenlichkeitsrechte
+import AustrianLawLean.ABGB.Rechtsfaehigkeit
+import AustrianLawLean.ABGB.Verwandtschaft
+import AustrianLawLean.ABGB.Verloebnis
+import AustrianLawLean.ABGB.EheLebensgemeinschaft
+import AustrianLawLean.ABGB.EhegattenVertretung
+import AustrianLawLean.ABGB.EhegattenMitwirkung
+import AustrianLawLean.ABGB.AbstammungAllgemein
+import AustrianLawLean.ABGB.VaterschaftAnerkenntnis
+import AustrianLawLean.ABGB.VaterschaftFeststellung
