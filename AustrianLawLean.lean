@@ -1956,6 +1956,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2130,3 +2131,7 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.BgldJagdG.Jagdkarte
+import AustrianLawLean.StmkJagdG.Jagdkarte
+import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.VbgJagdG.Jagdkarte
