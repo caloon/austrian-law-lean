@@ -14216,6 +14216,500 @@
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
+      "nummer": "667",
+      "dokumentnummer": "NOR40172902",
+      "hash": "sha256:fe23965b52912f9773361f8038df86f6ec5950487eb1b02f0600fa4d830b88ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisSchuldUnterhaltAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "672",
+      "dokumentnummer": "NOR40172903",
+      "hash": "sha256:e28ea3a68a0a2aec0091ae420c6734c58a6239655efed6712c160749a84128e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisSchuldUnterhaltAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "673",
+      "dokumentnummer": "NOR40172904",
+      "hash": "sha256:8270e1d371df21aae461a8eac20524da8a0d40d85c8228e20f614adbdec16690",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisSchuldUnterhaltAusbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "674",
+      "dokumentnummer": "NOR40172905",
+      "hash": "sha256:b35af82fd112b8749fcbee4e8f8b1aa65c591e615bf24acefe32ea8b354e7ccf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisMoebelBehaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "675",
+      "dokumentnummer": "NOR40172906",
+      "hash": "sha256:1e0a9f60e6f2053a88b850ad75141427dcdcff742c3a690c0d156b6681ae5ff2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisMoebelBehaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "676",
+      "dokumentnummer": "NOR40172907",
+      "hash": "sha256:b1066b856d65ea2c603792b9066bcff0962b442cf3aeb3439baa68a60668ea82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisMoebelBehaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "677",
+      "dokumentnummer": "NOR40172908",
+      "hash": "sha256:66f8ef01f518eea8274c246720c6cf0c58692db98e7e9db1459390119cbe83ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflegevermaechtnisGesetzlich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "678",
+      "dokumentnummer": "NOR40172909",
+      "hash": "sha256:c52b318a46eb863221880481b98be83e9a6a020d353bf2a139b31e604a6db11f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/PflegevermaechtnisGesetzlich.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "681",
+      "dokumentnummer": "NOR40172910",
+      "hash": "sha256:e5268e03dd3101d9b7deee8e73207a84176b6ffe521a6102277b64e8ff8414c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisBegriffeAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "682",
+      "dokumentnummer": "NOR40172911",
+      "hash": "sha256:6be21182a915850fd901a42754eca220c2ed62a8a40f930aad594fe40758ae43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisBegriffeAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "683",
+      "dokumentnummer": "NOR40172912",
+      "hash": "sha256:d7fbb7b2f2b61e4431513e05ff69be747a157520de29918f81207a6c723c99a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisBegriffeAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "684",
+      "dokumentnummer": "NOR40172913",
+      "hash": "sha256:be4c938fa7d0ebb392f06710180d5e2029a1025b5919104f0820877ba31fe8fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisAnfallFaelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "685",
+      "dokumentnummer": "NOR40172914",
+      "hash": "sha256:1f016d3bc547af822c343a9f8ef8554895527cf76e0b333a5d5b8623a60b3310",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisAnfallFaelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "686",
+      "dokumentnummer": "NOR40172915",
+      "hash": "sha256:c4f983678fb1b69654043b2f310cfa38f2eb7fa38916024e5d2dbbfe82ba24a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisAnfallFaelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "687",
+      "dokumentnummer": "NOR40172916",
+      "hash": "sha256:b1955efac2ff225a34e385be8c961affec4610b2e9329a01f609efdb31c16610",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisAnfallFaelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "688",
+      "dokumentnummer": "NOR40172917",
+      "hash": "sha256:acdf11088d9ade620af60c805a80a0098601f9249a10ecfde724dc90bd1dbe3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisAnfallFaelligkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "689",
+      "dokumentnummer": "NOR40172918",
+      "hash": "sha256:7a197e96dcd76df1b3d65214768250e8f078126fc98c65ce36873438cbf9d3e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFreiwerdenKuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "690",
+      "dokumentnummer": "NOR40172919",
+      "hash": "sha256:c20ca169ae9a7ecc56185e1da6b29e1457ecc9ddbe511085ba3765f7844ce866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFreiwerdenKuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "691",
+      "dokumentnummer": "NOR40172920",
+      "hash": "sha256:7224bd42fca275ce860c9a64e300998fc5107725b779ebc7432bdf881a45edc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFreiwerdenKuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "692",
+      "dokumentnummer": "NOR40172921",
+      "hash": "sha256:0a0ebcd9f9bcbc471668a7b86fd8c18048de07ff33a90aa6accab3537384352d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFreiwerdenKuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "693",
+      "dokumentnummer": "NOR40172922",
+      "hash": "sha256:d0ebb02216bdb7211115f0fc8fe005c39aa804b8c33f2005bb0325aa09a45a45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFreiwerdenKuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "694",
+      "dokumentnummer": "NOR40172923",
+      "hash": "sha256:e883c9459bffd7488c3fba3378f126bd2befcfc984092978d542bf2ec5465085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFreiwerdenKuerzung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "695",
+      "dokumentnummer": "NOR40172924",
+      "hash": "sha256:e0566bf62ea85da9c4cd967182937bf9d3e5eab977d509a8cfcfa49b7a9ab36d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "696",
+      "dokumentnummer": "NOR40172925",
+      "hash": "sha256:4706d29d5ff91c544431f5f27f49cc1dc9e0924818222f0eb79e8bff9dcb6271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "697",
+      "dokumentnummer": "NOR40172926",
+      "hash": "sha256:cce4a34f38fba7c34ad3e0a49f5e2baa80b71cbedda57d037e92299e00f2f449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "698",
+      "dokumentnummer": "NOR40172927",
+      "hash": "sha256:a9211896dd98d3d64c0e89fffee77284ce3eec0bdef2d70a85de7251e305c9bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "699",
+      "dokumentnummer": "NOR40172928",
+      "hash": "sha256:e79e4e57ce6aa49b877b7a0b2114cc2e1412dff00811f8a5d36201040a32f0a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungArten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "701",
+      "dokumentnummer": "NOR40172929",
+      "hash": "sha256:2712f890ff412bb974f6034f8d9d66b6915faaaace143bf9e0d26a4bcd1cf4fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungErfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "702",
+      "dokumentnummer": "NOR40172930",
+      "hash": "sha256:f4523abe067cbf31d8d410f77403d568e0fcb952f408dbfeacefdc2c55a6abf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungErfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "703",
+      "dokumentnummer": "NOR40172931",
+      "hash": "sha256:ab45e55b7113b8c08e916dd6e338792e8b62bfdc5a813078b52dd4573f9192d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBedingungErfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "705",
+      "dokumentnummer": "NOR40193074",
+      "hash": "sha256:9cccfb61323b21c4bc58fe765ed728d72dab8cb7d2e5726ab7c815ee2fd0e300",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "706",
+      "dokumentnummer": "NOR40172933",
+      "hash": "sha256:5b015c76d65a6014f2da34350e3328c6e9c5277b03be63a23aae92e746c99006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "707",
+      "dokumentnummer": "NOR40172934",
+      "hash": "sha256:815ade25d05d7d2d6c1c85501c51149fe0d6ae06fa1e965d65405a2510834bcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "708",
+      "dokumentnummer": "NOR40172935",
+      "hash": "sha256:9248088226ddca7dfe2b4ff5fe70fbe23758bab0ecbf307af53daceeae47e20b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "709",
+      "dokumentnummer": "NOR40172936",
+      "hash": "sha256:8b7945e46aa72ce02f569aa175329a2b9b1687c8eba188c75559b77c5d186f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungAuflage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "710",
+      "dokumentnummer": "NOR40172937",
+      "hash": "sha256:13ba6df69784a51792a93896d0926251f61440504229f599f0ead9290b74c061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungAuflage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "711",
+      "dokumentnummer": "NOR40172938",
+      "hash": "sha256:4269b474e89d8c899209210c59b01d905f9ea374f5cdc8bdd359e30621102911",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungAuflage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "712",
+      "dokumentnummer": "NOR40172939",
+      "hash": "sha256:f94b37359bf8521aeb0915439ba7211af0d679cc85fcac78c68b68577009b952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungAuflage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
       "nummer": "713",
       "dokumentnummer": "NOR40172940",
       "hash": "sha256:057c0ad2bab6462b4ffb6e3f18dd68b895d8bc78b750f4b18acfc3099d243f3d",
@@ -14236,6 +14730,32 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "715",
+      "dokumentnummer": "NOR40172942",
+      "hash": "sha256:c8c30603c885b652ab06d20d2d38ea00d1b026d721540beb5a26943101b91ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungMehrereVerfuegungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "716",
+      "dokumentnummer": "NOR40172943",
+      "hash": "sha256:c72975f646feff069eec10f1264aa9f2ee2afbe1af1d5eaccb7ecf86f9ab84e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/EinschraenkungMehrereVerfuegungen.lean"
       ]
     },
     {
