@@ -77958,6 +77958,514 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "564",
+      "dokumentnummer": "NOR40172843",
+      "hash": "sha256:0cdf167e57f5c079677f1c6a22ae6dd296cbd96bd5e7fc3a4e293b56e7cfb085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "565",
+      "dokumentnummer": "NOR40172844",
+      "hash": "sha256:947cc81f45b5ae2f0559c3ecf32d77f68a2211426256cf7b910daf9c1531d9c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "567",
+      "dokumentnummer": "NOR40172846",
+      "hash": "sha256:f5d73b17375782d43fe6fb1521f227d657e5e9bb9470b89c65310ad9c0c2f155",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "570",
+      "dokumentnummer": "NOR40172849",
+      "hash": "sha256:4bc1b01f6c496abed100e6b99f52d5ae0e41c0c77a148d56dff1277887311168",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "571",
+      "dokumentnummer": "NOR40172850",
+      "hash": "sha256:4bef326e05f104086ab631093084a621dde69887a2d2a3efc8ad102523cac282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "572",
+      "dokumentnummer": "NOR40172851",
+      "hash": "sha256:74ec77343139b54f3fab5cf8d6fd58e92d8435a44e140f8ea30057bc7b767e5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "575",
+      "dokumentnummer": "NOR40172852",
+      "hash": "sha256:205307afc5f553db1f82be8419d07e21308728da6d9f6c0dac0b004582ce754b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean",
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "576",
+      "dokumentnummer": "NOR40172853",
+      "hash": "sha256:f9825a9ae5a898e35d2f0ebd23368da9f2a80d86b569fb5ab7621a8f9d09e11c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "585",
+      "dokumentnummer": "NOR40173036",
+      "hash": "sha256:80951ad5c07b98768e419a7ce954f07470394211fef4ce05e9011c01ee437da4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVerweisGemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "586",
+      "dokumentnummer": "NOR40173037",
+      "hash": "sha256:47c5fc8c59f5452dce71ca131386a209e859a34cffa4c0ebcd6c0d82a8c37d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVerweisGemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "601",
+      "dokumentnummer": "NOR40172866",
+      "hash": "sha256:98c9935b2e1fab9544ac4f463fb724e916071cbf6d4bc98072a7f1200244cd65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "603",
+      "dokumentnummer": "NOR40172868",
+      "hash": "sha256:13b4774165b29978817dce61895018bd2e3389a7711bf4a3691d9e64e98cc2b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungTodesfallNotariatsakt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "604",
+      "dokumentnummer": "NOR40172869",
+      "hash": "sha256:15b0b3256bd5e52867dc0b8b04f946238a5bc3ffbda7b3b41a5693177bc398b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "605",
+      "dokumentnummer": "NOR40172870",
+      "hash": "sha256:c10d41ecaa7f30a5597879215cede98605752a07b91c33b6b1c31ac38b63529f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "606",
+      "dokumentnummer": "NOR40172871",
+      "hash": "sha256:fa54a7b443584211ce7e440ab4987bab5998c3cb81e851f479154becd676bdc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "607",
+      "dokumentnummer": "NOR40172872",
+      "hash": "sha256:267320650f072be198838cd2c5d7acaa6270c3a579274f63afc4bf1f60caec36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "608",
+      "dokumentnummer": "NOR40172873",
+      "hash": "sha256:7989d7d6c30ca2da3a3eea1c65d93a735accf2495e3953da04c22f6dd04257b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "609",
+      "dokumentnummer": "NOR40172874",
+      "hash": "sha256:98f06f81f7881d67c048911ed1215fcf1b08ecf967aba24dec5f5a8b4b0b89ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "610",
+      "dokumentnummer": "NOR40172875",
+      "hash": "sha256:fbe6e482151e6105f2666e068396068ace1a4a1e07196101733b479de91d6f6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "611",
+      "dokumentnummer": "NOR40172876",
+      "hash": "sha256:8aa62f5bbe81debe3ee8db52d9a54dee90d650eb94995721bbcbc672b0d52e74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "612",
+      "dokumentnummer": "NOR40172877",
+      "hash": "sha256:675a2d4f183932651bb2e6e2c478b41319c9a53997353d67b272a65aac339f24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "613",
+      "dokumentnummer": "NOR40172878",
+      "hash": "sha256:de513942013b263ec947f306cef0f4e069371c6c155e33de4360ae29d795b4a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "614",
+      "dokumentnummer": "NOR40172879",
+      "hash": "sha256:81e988714672985908dcb461c95a3d54fb44448acc5bf3c304b7ad95c376e16c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "615",
+      "dokumentnummer": "NOR40172880",
+      "hash": "sha256:6e2900e92075dac664cad67e769a68fc74b0ddf24527b78aecd8de237325e124",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "616",
+      "dokumentnummer": "NOR40172881",
+      "hash": "sha256:1db1563d93fedfc5b39379bbfd95e343f8a3d832bd5c0d548ea2005ea42aa71b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "617",
+      "dokumentnummer": "NOR40172882",
+      "hash": "sha256:851d72cc0740e09782057594b76dd7c72c9a4b869795ff972375f60daec13cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "652",
+      "dokumentnummer": "NOR40172888",
+      "hash": "sha256:bf0c22326cf4e2f3642bc8e53dbd4513c14610b1c496d70af1b730207efe6f2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "654",
+      "dokumentnummer": "NOR40172890",
+      "hash": "sha256:71970de9f4b5294f4027145c18fed190bda87f35ee75d0ef2c96eecac075dc92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "656",
+      "dokumentnummer": "NOR40172891",
+      "hash": "sha256:bce5fb4da974a175aede7c9a98269754ebc89b28cce6c6fed8e585b0a3d5d88e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "657",
+      "dokumentnummer": "NOR40172892",
+      "hash": "sha256:2266b983f77e13ae1b7830af330d27873e8294b8b62d5f194d6158bd45e4402e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "658",
+      "dokumentnummer": "NOR40172893",
+      "hash": "sha256:b56e08e48c61f67fbbcea4eb5f114df1704a12f937f1723e2897f89af5071cbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "659",
+      "dokumentnummer": "NOR40172894",
+      "hash": "sha256:c15074c8e3a238f0f5e4f91c7cf8c5b4431258f5c4e872d615e04f53447b8a92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "660",
+      "dokumentnummer": "NOR40172895",
+      "hash": "sha256:a4d1167ec3b501db3b203a2cc443cbbb6b2f94cdc7e80861add1235df739d723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "661",
+      "dokumentnummer": "NOR40172896",
+      "hash": "sha256:bc7bc6946028cfd01040793b695448d21d9b114bc39314b2246ef2862e9ceedc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "662",
+      "dokumentnummer": "NOR40172897",
+      "hash": "sha256:1213b9e63fefeadb09684b52ce6692d6b337e60db88175d4e25a1e635fd92e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "663",
+      "dokumentnummer": "NOR40172898",
+      "hash": "sha256:cb738aa52f10dc67a03cff572cd554cba119cc102a23783825a49c3aa66662d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "664",
+      "dokumentnummer": "NOR40172899",
+      "hash": "sha256:17e2456798f3e5b4d5415e4b034723be6633c64ac71a1b4e8900a5fd4bc22f0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "665",
+      "dokumentnummer": "NOR40172900",
+      "hash": "sha256:4a89604d7cfb77a0cdd2e7cc8385454780e0656aac54f41110b635cd83ac12bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "666",
+      "dokumentnummer": "NOR40172901",
+      "hash": "sha256:ca4542ba386140081182fd12f427750315049eabbf959f0c64de98aa5fb815c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
@@ -98972,6 +99480,319 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §564",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §565",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §567",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §570",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §571",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §572",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §575",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean",
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §576",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §585",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVerweisGemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §586",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVerweisGemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §601",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/LetzterWilleVoraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §603",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/SchenkungTodesfallNotariatsakt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §604",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §605",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §606",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §607",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErsatzerbschaftRegeln.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §608",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §609",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §610",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §611",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §612",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §613",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftVorerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §614",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §615",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §616",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §617",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/NacherbschaftAuslegungErloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §652",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §654",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §656",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §657",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §658",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §659",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §660",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §661",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisGattungWahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §662",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §663",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §664",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §665",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §666",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
       ]
     }
   ],
