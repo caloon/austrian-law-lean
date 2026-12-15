@@ -57,7 +57,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 304 (44 T
 * § 305, OGH **RS0131549** (`ECLI:AT:OGH0002:2017:RS0131549`): § 59 Abs 2 BDG nehme orts- oder landesübliche Aufmerksamkeiten von geringem Wert vom Geschenkannahmeverbot aus; die Annahme sei daher »iSd § 305 Abs 4 Z 1 StGB gesetzlich erlaubt«, die Legaldefinition nach Z 3 »kommt insoweit nicht zur Anwendung.« Im Modell das Feld `Vorteilsart.erlaubnisnormen` (Z 3 gilt nur „in Ermangelung von Erlaubnisnormen“).
 * § 305 bis § 307b, OGH **RS0134840** (`ECLI:AT:OGH0002:2024:RS0134840`): Die Subsumtion nach § 305 Abs 1 oder § 306 Abs 1 setze in den Varianten des Annehmens und Sich-Versprechen-Lassens, jene nach § 307a Abs 1 oder § 307b Abs 1 »in allen Tatvarianten (auch) einen auf die Ungebührlichkeit des Vorteils gerichteten Vorsatz des Täters voraus.« Wertung `ungebuehrlichVorsatz`.
 * § 306 und § 307b, OGH **RS0133424** (`ECLI:AT:OGH0002:2020:RS0133424`): »Der Vorteil muss sich auf die künftige Tätigkeit als Amtsträger beziehen.« Zu `beeinflussungsvorsatz`.
-* § 306, OGH **RS0096152** (`ECLI:AT:OGH0002:1978:RS0096152`): »Es muß ein erkennbarer Zusammenhang zwischen Vermögenszuwendung an den Beamten und einem Amtsgeschäft bestehen.« Der Rechtssatz stand in der Trefferliste zu § 306; ob er auf § 306 (der kein bestimmtes Amtsgeschäft nennt) übertragbar ist, ist nicht festgestellt, daher hat `Beeinflussung` kein Zusammenhangsfeld.
+* § 306, OGH **RS0096152** (`ECLI:AT:OGH0002:1983:RS0096152`): »Es muß ein erkennbarer Zusammenhang zwischen Vermögenszuwendung an den Beamten und einem Amtsgeschäft bestehen.« Der Rechtssatz stand in der Trefferliste zu § 306; ob er auf § 306 (der kein bestimmtes Amtsgeschäft nennt) übertragbar ist, ist nicht festgestellt, daher hat `Beeinflussung` kein Zusammenhangsfeld.
 * § 306 und § 307a, OGH **RS0129093** (`ECLI:AT:OGH0002:2013:RS0129093`): Mitglieder des Europäischen Parlaments seien »auch "Gemeinschaftsbeamte" im Sinn des § 74 Abs 1 Z 4b StGB«; diese Begriffsbestimmung spiele für die Einordnung als Tatsubjekt der §§ 304 bis 307b StGB jedoch keine Rolle mehr. Der Täterkreis steht in der Wertung `amtstraeger` (Begriff nach § 74, nicht in diesem Paket).
 * § 307, OGH **RS0133490** (`ECLI:AT:OGH0002:2021:RS0133490`): »Indirekte Vorteilsgewährung an den Amtsträger (etwa über einen Mittelsmann) begründet nicht unmittelbare, sondern – bei Vorliegen der übrigen Voraussetzungen – Bestimmungstäterschaft nach § 12 zweiter Fall StGB.« Beteiligung, nicht modelliert.
 * § 307 bis § 309, OGH **RS0132513** (`ECLI:AT:OGH0002:2019:RS0132513`): »Aktive Korruption durch einen Machthaber begründet (auch wenn sie strafrechtlich relevant ist) für sich allein noch keinen Befugnismissbrauch im Sinn des Untreuetatbestands.« Zur Untreue (§ 153), nicht modelliert.
@@ -197,6 +197,8 @@ def gesamtwert (vorteile : List Nat) : Nat := vorteile.foldl (· + ·) 0
 /-- Befund (RS0096174): Zwei Geschenke zu je 2 000 Euro aus einem Anlass haben den Gesamtwert 4 000 Euro und fallen in die Stufe über 3 000 Euro; einzeln blieben sie darunter. -/
 theorem gesamtwert_hebt :
     rahmenNachWert staffelPflichtwidrig (gesamtwert [200000]) = ⟨0, 36⟩ ∧
+    gesamtwert [] = 0 ∧
+    rahmenNachWert staffelPflichtwidrig (gesamtwert [300000]) = ⟨0, 36⟩ ∧
     rahmenNachWert staffelPflichtwidrig (gesamtwert [200000, 200000]) = ⟨6, 60⟩ := by
   decide
 
@@ -516,6 +518,7 @@ theorem beispiele306 :
     beurteile306 { muster306 with vorteil := .nein } = .keinTatbestand ∧
     beurteile306 { muster306 with beeinflussungsvorsatz := .nein } = .keinTatbestand ∧
     beurteile306 { muster306 with ungebuehrlichVorsatz := .nein } = .keinTatbestand ∧
+    beurteile306 { muster306 with wertCent := 30000001 } = .strafbar ⟨12, 120⟩ ∧
     beurteile306 { muster306 with nach304Oder305 := .ja } = .nachAndererNorm ∧
     beurteile306 { muster306 with nach304Oder305 := .offen } = .offen ∧
     beurteile306 { muster306 with beeinflussungsvorsatz := .offen } = .offen := by
@@ -670,6 +673,7 @@ def muster307b : ZuwendungBeeinflussung :=
 theorem beispiele307b :
     beurteile307b muster307b = .strafbar ⟨0, 24⟩ ∧
     beurteile307b { muster307b with wertCent := 5000001 } = .strafbar ⟨6, 60⟩ ∧
+    beurteile307b { muster307b with wertCent := 30000001 } = .strafbar ⟨12, 120⟩ ∧
     beurteile307b { muster307b with amtstraeger := .nein } = .keinTatbestand ∧
     beurteile307b { muster307b with handlung := .andere } = .keinTatbestand ∧
     beurteile307b { muster307b with vorteil := .nein } = .keinTatbestand ∧

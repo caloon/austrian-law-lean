@@ -446,6 +446,13 @@ theorem schaerfung_grenze :
     erweitertesGeldHoechstmass 360 = 540 := by
   decide
 
+/-- Befund (§ 313, Ausgänge): Bei Ausnützung der Amtsstellung gilt die erweiterte Obergrenze für die Freiheitsstrafe (hier 180 Monate gleich 240, nicht 270 wie bei der Geldstrafe); sonst nicht anwendbar oder offen. -/
+theorem beispiele313_grenze :
+    schaerfung313 .ja .ja .ja 180 = .moeglich 240 ∧
+    schaerfung313 .nein .ja .ja 180 = .nichtAnwendbar ∧
+    schaerfung313 .ja .ja .offen 180 = .offen := by
+  decide
+
 /-- **Satz (nie über zwanzig Jahre):** Die erweiterte Obergrenze übersteigt nie 240 Monate. -/
 theorem schaerfung_hoechstens_zwanzig (h : Nat) : erweitertesHoechstmass h ≤ 240 := by
   unfold erweitertesHoechstmass grenzeMonate
