@@ -115,7 +115,7 @@ namespace AustrianLawLean.KSchG.Anmerkungsartikel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Hilfssatz: Ein `nein` links macht jedes „und“ zu `nein` (Kleene). -/
+/-- Hilfssatz: Ein `nein` links macht jedes „und“ zu `nein` (Kleene). Er hat keine Konstante, die eine Mutation ändern könnte; `ausschluss_braucht_erfassung` verwendet ihn. -/
 theorem und_nein_links (a : Wertung) : und .nein a = .nein := by cases a <;> rfl
 
 /-- @key art5p2/t1

@@ -268,7 +268,8 @@ def ruecktrittsfristEnde (f : Frist30a) : Datum :=
 
     § 30a Abs 4: Die Zahlung eines Angelds, Reugelds oder einer Anzahlung „vor Ablauf der Rücktrittsfrist“ kann nicht wirksam vereinbart werden. Maßgeblich ist der vereinbarte **Zahlungstermin** (bei sofortiger Fälligkeit der Tag der Vereinbarung),
     nicht der Tag, an dem die Vereinbarung getroffen wird: Liegt der Termin bis zum letzten Tag der Rücktrittsfrist (bei einem freien Tag am Fristende: bis zum nächsten Werktag), ist die Vereinbarung unwirksam (`nein`).
-    Danach sagt die Bestimmung nichts (`offen`, nie `ja`); ebenso, wenn nur die Notifikation des Karfreitags über die Lage des Termins entscheidet. -/
+    Danach sagt die Bestimmung nichts (`offen`, nie `ja`); ebenso, wenn nur die Notifikation des Karfreitags über die Lage des Termins entscheidet.
+    **Voraussetzung:** Ein Rücktrittsrecht nach Abs 1 bis 3 besteht; das prüft der Aufrufer mit `hatRuecktrittsrecht` (diese Funktion rechnet nur die Frist). -/
 def zahlungsvereinbarungWirksam (f : Frist30a) (zahlungstermin : Datum) (karfreitag : Wertung := .offen) : Wertung :=
   match bisZumEnde karfreitag (ruecktrittsfristEnde f) zahlungstermin with
   | .ja => .nein

@@ -128,11 +128,11 @@ theorem grenzfall_stichtag :
     kschgAnwendbar ⟨⟨1979, 9, 30⟩, false, none⟩ = false ∧ kschgAnwendbar ⟨⟨1979, 10, 1⟩, false, none⟩ = true := by
   decide
 
-/-- Rechtsprechungssatz (RS0128856): Ob der Vertrag ein Dauerschuldverhältnis ist, ist unerheblich. -/
+/-- Rechtsprechungssatz (RS0128856): Ob der Vertrag ein Dauerschuldverhältnis ist, ist unerheblich. Das ist eine **Dokumentation der Rechtsprechung, kein Test**: Das Feld kommt im Code nicht vor, der Satz gilt per Konstruktion (`rfl`). -/
 theorem dauerschuldverhaeltnis_unerheblich (v : Vertrag) :
     kschgAnwendbar { v with dauerschuldverhaeltnis := true } = kschgAnwendbar { v with dauerschuldverhaeltnis := false } := rfl
 
-/-- Rechtsprechungssatz (RS0052430): Eine spätere Handlung (Saldofeststellung) ändert die Anwendbarkeit nicht. -/
+/-- Rechtsprechungssatz (RS0052430): Eine spätere Handlung (Saldofeststellung) ändert die Anwendbarkeit nicht. Das ist eine **Dokumentation der Rechtsprechung, kein Test**: Das Feld kommt im Code nicht vor, der Satz gilt per Konstruktion (`rfl`). -/
 theorem spaetere_handlung_unerheblich (v : Vertrag) (d : Option Datum) :
     kschgAnwendbar { v with spaetereHandlung := d } = kschgAnwendbar v := rfl
 
