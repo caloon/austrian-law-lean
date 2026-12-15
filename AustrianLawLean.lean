@@ -1959,6 +1959,11 @@ import AustrianLawLean.StGB.Schlussbestimmungen
 import AustrianLawLean.StGB.UebergangStammfassung
 import AustrianLawLean.StGB.VerbrechenAggression
 import AustrianLawLean.StGB.VorgesetztenAufsicht
+import AustrianLawLean.StGB.Uebergang1987
+import AustrianLawLean.StGB.Uebergang2001
+import AustrianLawLean.StGB.Uebergang2009Nr135
+import AustrianLawLean.StGB.Uebergang2009Nr40
+import AustrianLawLean.StGB.UebergangUrteilsregel
 import AustrianLawLean.ABGB.LetzterWilleVoraussetzungen
 import AustrianLawLean.ABGB.LetzterWilleIrrtum
 import AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
