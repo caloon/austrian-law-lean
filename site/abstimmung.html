@@ -5,22 +5,22 @@
 <blockquote>„… nur in Anwesenheit von mindestens der Hälfte der Mitglieder und mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen …“ <cite>Art 44 Abs 1 B-VG</cite></blockquote>
 <div class="sitze" aria-hidden="true"></div>
 <div class="regler">
-<label class="ja">Ja <output>122</output><input type="range" min="0" max="183" value="122"></label>
-<label class="nein">Nein <output>61</output><input type="range" min="0" max="183" value="61"></label>
+<label class="ja">Ja <output>105</output><input type="range" min="0" max="183" value="105"></label>
+<label class="nein">Nein <output>42</output><input type="range" min="0" max="183" value="42"></label>
 </div>
-<p class="ergebnis" role="status"><b>Beschlossen.</b> 122 von 183 abgegebenen Stimmen sind genau zwei Drittel.</p>
+<p class="ergebnis" role="status"><b>Beschlossen.</b> 105 von 147 abgegebenen Stimmen sind mehr als zwei Drittel.</p>
 </div>
 <div class="beweis">
 <h2>Dieselbe Regel in Lean</h2>
 <!-- LEAN BVG/Verfassungsgesetz.lean#beschlossen -->
 <p>Mit den gewählten Stimmen eingesetzt (wer nicht abstimmt, gilt hier als abwesend):</p>
 <ul class="probe">
-<li><code>2 * 183 ≥ 183</code><span>die Hälfte ist anwesend</span></li>
-<li><code>0 &lt; 122</code><span>jemand stimmt mit Ja</span></li>
-<li><code>3 * 122 ≥ 2 * (122 + 61)</code><span>zwei Drittel sind dafür</span></li>
-<li><code>122 + 61 ≤ 183</code><span>nur Anwesende stimmen ab</span></li>
+<li><code>2 * 147 ≥ 183</code><span>die Hälfte ist anwesend</span></li>
+<li><code>0 &lt; 105</code><span>jemand stimmt mit Ja</span></li>
+<li><code>3 * 105 ≥ 2 * (105 + 42)</code><span>zwei Drittel sind dafür</span></li>
+<li><code>105 + 42 ≤ 147</code><span>nur Anwesende stimmen ab</span></li>
 </ul>
-<div class="highlight beispiel"><pre><b class="k">example</b> : beschlossen 183 <b class="j">122</b> <b class="n">61</b> := <b class="k">by</b> decide</pre></div>
+<div class="highlight beispiel"><pre><b class="k">example</b> : beschlossen 147 <b class="j">105</b> <b class="n">42</b> := <b class="k">by</b> decide</pre></div>
 <p class="womit">Lean rechnet diesen einen Fall aus.</p>
 <h2>Und ein Beweis für alle Fälle</h2>
 <!-- LEAN BVG/Verfassungsgesetz.lean#sperrminoritaet -->

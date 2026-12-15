@@ -40,6 +40,17 @@ jobs:
           verify/check_links.sh
       - name: Seitengröße der Webseite prüfen (Hinweis ab 100 KB, Fehler ab 1 MB)
         run: verify/check_seitengroesse.sh
+      - name: Node für den Bau mit Astro (Version aus web/.nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+      - name: Webseite mit Astro bauen und mit dem Bau von site/build.py vergleichen (konzepte/astro-umstieg.md)
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          corepack enable
+          verify/check_astro.sh
       - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)
         env:
           BEGRENZT_MAX: 64G
