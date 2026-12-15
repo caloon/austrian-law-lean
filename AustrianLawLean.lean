@@ -2163,3 +2163,11 @@ import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+import AustrianLawLean.EStG.UebergangEinkuenfte
+import AustrianLawLean.EStG.UebergangVorauszahlung
+import AustrianLawLean.EStG.UebergangKapitalertrag
+import AustrianLawLean.EStG.Anwendungsbeginn
+import AustrianLawLean.EStG.Arbeitgebererklaerung
+import AustrianLawLean.EStG.Anlage1Unterstuetzung
+import AustrianLawLean.EStG.Anlage2MutterTochter
+import AustrianLawLean.EStG.Uebergang2005
