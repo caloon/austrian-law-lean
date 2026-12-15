@@ -4,17 +4,24 @@
 Aufruf (aus dem Repo-Wurzelverzeichnis):
 
     python3 tools/paket_vorbereiten.py <nr> --pakete PAKETE.json --aus VERZEICHNIS [--ohne-rechtsprechung]
-        [--gesetz ABGB] [--offenes-recht]
+        [--gesetz ABGB] [--offenes-recht] [--offline]
 
 `PAKETE.json` ist eine Liste von Paketen `{"nr": 21, "dokumente": [["§ 421", "NOR…"], …]}`. Geschrieben wird nach
-`VERZEICHNIS/<nr>/`:
+`VERZEICHNIS/` selbst (z. B. `--aus ~/scratch/pakete/28`; früher kam noch `<nr>/` dazu). Der Text jedes Dokuments kommt aus
+dem Dokument seiner Dokumentnummer (fehlt es im Zwischenspeicher, wird es einmal vom RIS geholt, außer mit `--offline`),
+sonst aus der Gesamtfassung, aber nur, wenn es die Bezeichnung dort genau einmal gibt. Gelingt beides nicht oder passt die
+Bezeichnung im Dokumentkopf nicht zur Paketliste, steht beim Dokument `TEXT FEHLT` und der Lauf endet mit Exit 1; es
+wird nie ein anderer Artikel gleicher Nummer genommen.
 
 * `stellen.md`: je Paragraph Überschrift, Dokumentnummer, Stand in `stand.json` (schon erfasst in …) und der Text
   Stelle für Stelle mit Schlüssel (`tools/saetze.py`); `stellen.json` dasselbe maschinenlesbar.
-* `rechtsprechung.md`: je Paragraph die Trefferzahl im RIS (Justiz) und die ersten zehn Treffer mit Rechtssatznummer,
-  ECLI, Geschäftszahl, Datum und Text (über `tools/rechtsprechung.py`, mindestens 1 s Pause je Abfrage; schon
-  gespeicherte Abfragen werden nicht wiederholt).
-* `module/<Name>.kopf.lean`: Vorschlag je Modul (Paragraphen nach den Überschriften des RIS gruppiert): Kopf mit Titel,
+* `rechtsprechung.md`: je Paragraph die Abfrage, die Trefferzahl im RIS (Justiz) und die ersten zehn Treffer mit
+  Rechtssatznummer, ECLI, Geschäftszahl, Datum und Text (über `tools/rechtsprechung.py`, mindestens 1 s Pause je Abfrage;
+  schon gespeicherte Abfragen werden nicht wiederholt). Übergangsbestimmungen aus Änderungsgesetzen („Art. 10“ beim ABGB,
+  im Dokument „(Anm.: aus BGBl. …)“) werden nicht abgefragt: Das RIS führt ihre Rechtsprechung nicht unter „ABGB Art. 10“,
+  eine Abfrage ergäbe 0 Treffer, und das hieße nicht „keine Rechtsprechung“. Dort steht „nicht abgefragt“ mit Grund.
+* `module/<Name>.kopf.lean`: Vorschlag je Modul (Paragraphen nach den Überschriften des RIS gruppiert, Übergangsbestimmungen
+  nach dem Änderungsgesetz, Name `Uebergang<Jahr>` bzw. `Uebergang<Jahr>Nr<Nr>`): Kopf mit Titel,
   Fassung, wörtlichen Zitaten aus dem Zwischenspeicher, Rechtsprechung mit Marker `UNGELESEN` je Rechtssatz und je Stelle
   eine Zeile `@nicht-modelliert <Schlüssel>: ZUORDNEN`. Beide Marker meldet `tools/hinweise.py` als Fehler, bis der
   Agent jeden Rechtssatz gelesen und eingeordnet und jede Stelle zugeordnet hat (`@key` an der Definition oder eine echte
@@ -97,7 +104,13 @@ def vorhandene_module(gesetz_dir: str) -> dict[str, set[str]]:
 
 
 def gruppieren(pars: list[dict], max_je_modul: int = 6) -> list[list[dict]]:
-    """Folge der Paragraphen nach Überschriften (neue Überschrift, neues Modul), große Gruppen geteilt."""
+    """Folge der Paragraphen nach Überschriften (neue Überschrift, neues Modul), große Gruppen geteilt.
+    Übergangsbestimmungen aus Änderungsgesetzen (Feld `bgbl`) bilden je Änderungsgesetz eine Gruppe."""
+    nach_bgbl: dict[str, list[dict]] = {}
+    for p in pars:
+        if p.get("bgbl"):
+            nach_bgbl.setdefault(p["bgbl"], []).append(p)
+    pars = [p for p in pars if not p.get("bgbl")]
     gruppen: list[list[dict]] = []
     for p in pars:
         if not gruppen or p["ueberschriften"] or len(gruppen[-1]) >= max_je_modul:
@@ -113,7 +126,34 @@ def gruppieren(pars: list[dict], max_je_modul: int = 6) -> list[list[dict]]:
             aus[-1] += g
         else:
             aus.append(g)
-    return aus
+    return aus + list(nach_bgbl.values())
+
+
+def uebergang_name(bgbl: str, alle: list[str]) -> str:
+    """„BGBl. Nr. 136/1983“ → Uebergang1983; gibt es im Paket mehrere Änderungsgesetze desselben Jahres: Uebergang1983Nr136."""
+    m = re.search(r"Nr\.\s*(\d+)/(\d{4})", bgbl)
+    if not m:
+        return "Uebergang"
+    gleich = {b for b in alle if re.search(r"/" + m.group(2) + r"$", b)}
+    return f"Uebergang{m.group(2)}" + (f"Nr{m.group(1)}" if len(gleich) > 1 else "")
+
+
+def rechtsprechung_norm(gesetz: str, p: dict) -> str | None:
+    """Die Norm für die Abfrage der Rechtsprechung („ABGB §466b“, „B-VG Art7“), None für Übergangsbestimmungen aus
+    Änderungsgesetzen (die das RIS nicht unter dem geänderten Gesetz führt)."""
+    if p.get("bgbl"):
+        return None
+    m = re.fullmatch(r"art(\d+[a-oq-z]*)(?:p(.+))?", p.get("pid", "").split("@")[0])
+    if m:
+        return f"{gesetz} Art{m.group(1)}" + (f" §{m.group(2)}" if m.group(2) else "")
+    return f"{gesetz} {p['art']}{p['nummer']}"
+
+
+def nicht_abfragbar(gesetz: str, p: dict) -> str:
+    return (f"Übergangsbestimmung aus {p['bgbl']}. Das RIS führt Rechtsprechung dazu nicht unter „{gesetz} "
+            f"{p['bezeichnung']}“ (eine solche Abfrage ergibt 0 Treffer, das hieße nicht „keine Rechtsprechung“), sondern "
+            f"allenfalls unter dem Änderungsgesetz; von Hand suchen, etwa `python3 tools/ris.py judikatur --suchworte "
+            f"\"{p['bgbl']}\" --text`, oder als nicht abgefragt vermerken")
 
 
 def rs_block(e: dict) -> str:
@@ -133,10 +173,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--ohne-rechtsprechung", action="store_true")
     ap.add_argument("--anzahl", type=int, default=10)
     ap.add_argument("--offenes-recht", action="store_true", help="Gliederung mit offenesrecht.at abgleichen (Cache im Ausgabeverzeichnis)")
+    ap.add_argument("--offline", action="store_true", help="fehlende Dokumente nicht vom RIS holen")
     a = ap.parse_args(argv)
 
     paket = next(p for p in json.loads(Path(a.pakete).read_text(encoding="utf-8")) if p.get("nr") == a.nr)
-    aus = Path(a.aus) / str(a.nr)
+    aus = Path(a.aus)
     (aus / "module").mkdir(parents=True, exist_ok=True)
     gesnr = saetze.gesetzesnummer_zu(a.gesetz) or ""
 
@@ -144,27 +185,35 @@ def main(argv: list[str]) -> int:
     md = [f"# Paket {a.nr}: {paket['dokumente'][0][0]} bis {paket['dokumente'][-1][0]} ({len(paket['dokumente'])} Dokumente)\n"]
     fehlt = 0
     for bez, nor in paket["dokumente"]:
-        eintrag = saetze.norm_zu_nor(nor) or {}
+        eintrag = saetze.norm_zu_nor(nor, historisch=False) or {}
         art = "Art" if bez.startswith("Art") else "§"
         nummer = bez.split()[-1]
+        pid = saetze.bez_pid(bez)
+        bgbl = None
         try:
-            st, quelle = saetze.paragraph_stellen(nor=nor, kurz=a.gesetz, nummer=nummer, art=art)
+            st, quelle = saetze.paragraph_stellen(nor=nor, kurz=a.gesetz, pid=pid, holen_erlaubt=not a.offline)
             roh = saetze.rohtext(nor, ueberschriften=False) or " ".join(s.text for s in st)
+            if quelle.endswith(f"{nor}.html"):
+                html_ = Path(quelle).read_text(encoding="utf-8", errors="replace")
+                bgbl = saetze.nor_bgbl(html_) if art == "Art" else None
         except saetze.TextFehlt as e:
             st, quelle, roh = [], "", ""
             fehlt += 1
+            print(f"TEXT FEHLT: {bez} ({nor}): {e}", file=sys.stderr)
             md.append(f"## {bez} ({nor})\n\nTEXT FEHLT: {e}\n")
-        ue = ueberschriften(gesnr, bez) if art == "§" else []
+        ue = ueberschriften(gesnr, bez) if art == "§" else ([f"Übergangsbestimmungen aus {bgbl}"] if bgbl else [])
         erfasst = [d for d in eintrag.get("dateien", []) if d.endswith(".lean")]
-        p = {"bezeichnung": bez, "nor": nor, "art": art, "nummer": nummer, "ueberschriften": ue,
-             "erfasst_in": erfasst, "hash": bool(eintrag.get("hash")), "rohtext": roh,
+        schluessel_pid = st[0].schluessel.split("/")[1] if st else pid
+        p = {"bezeichnung": bez, "nor": nor, "art": art, "nummer": nummer, "pid": schluessel_pid, "bgbl": bgbl,
+             "ueberschriften": ue, "erfasst_in": erfasst, "hash": bool(eintrag.get("hash")), "rohtext": roh,
              "stellen": [s.__dict__ for s in st], "quelle": Path(quelle).name if quelle else ""}
         if a.offenes_recht and st:
-            units = saetze.offenes_recht_einheiten(gesnr, nummer, aus / "offenesrecht")
+            or_pid = saetze.offenes_recht_pid(gesnr, schluessel_pid)
+            units = saetze.offenes_recht_einheiten(gesnr, or_pid, aus / "offenesrecht") if or_pid else None
             p["offenes_recht"] = saetze.abgleich(st, units) if units is not None else ["nicht abgerufen"]
         pars.append(p)
         if st:
-            md.append(f"## {bez} ({nor})" + (f" – {' / '.join(ue)}" if ue else "") + "\n")
+            md.append(f"## {bez} ({nor}, Schlüssel `{gesnr}/{schluessel_pid}`)" + (f" – {' / '.join(ue)}" if ue else "") + "\n")
             md.append(f"Stand: {'schon erfasst in ' + ', '.join(erfasst) if erfasst else 'nicht erfasst'}"
                       f"{' (mit Hash)' if p['hash'] else ''}; Quelle {p['quelle']}\n")
             md += [f"* `{s.schluessel}` ({s.bezeichnung}): {s.text}" for s in st]
@@ -177,18 +226,28 @@ def main(argv: list[str]) -> int:
     # Rechtsprechung
     rs_je_par: dict[str, list[dict]] = {}
     treffer: dict[str, int | None] = {}
+    nicht_abgefragt: dict[str, str] = {}
     if not a.ohne_rechtsprechung:
         import rechtsprechung  # noqa: E402
         rmd = [f"# Rechtsprechung Paket {a.nr} (RIS Justiz, erste {a.anzahl} Treffer je Paragraph)\n",
                "Nicht abgefragt: VwGH und VfGH. Jeder Rechtssatz ist zu lesen und einzuordnen (zu welcher Stelle, "
                "Lesart, Analogie oder nicht einschlägig); erst dann den Marker UNGELESEN im Modul entfernen.\n"]
         for p in pars:
-            norm = f"{a.gesetz} {p['art']}{p['nummer']}"
+            norm = rechtsprechung_norm(a.gesetz, p)
+            if norm is None:
+                grund = nicht_abfragbar(a.gesetz, p)
+                nicht_abgefragt[p["bezeichnung"]] = grund
+                rmd.append(f"## {p['bezeichnung']} ({p['nor']}): nicht abgefragt\n\n{grund}\n")
+                continue
             q = rechtsprechung.abfrage_lesen(norm, "Justiz", a.anzahl) or rechtsprechung.norm_abfragen(norm, "Justiz", a.anzahl)
             docs = [d for d in (rechtsprechung.dokument(i) for i in q["dokumente"]) if d]
             rs_je_par[p["bezeichnung"]] = docs
             treffer[p["bezeichnung"]] = q["treffer"]
-            rmd.append(f"## {p['bezeichnung']}: {q['treffer']} Treffer, {len(docs)} gespeichert (abgerufen {q['abgerufen']})\n")
+            rmd.append(f"## {p['bezeichnung']}: Abfrage „{norm}“, {q['treffer']} Treffer, {len(docs)} gespeichert "
+                       f"(abgerufen {q['abgerufen']})\n")
+            if not q["treffer"]:
+                rmd.append(f"0 Treffer heißt nur: Unter der Norm „{norm}“ ist im RIS (Justiz) nichts verzeichnet. "
+                           "Ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, ist damit nicht geprüft.\n")
             rmd += [f"* {rs_block(d)}" for d in docs]
             rmd.append("")
         (aus / "rechtsprechung.md").write_text("\n".join(rmd) + "\n", encoding="utf-8")
@@ -198,9 +257,16 @@ def main(argv: list[str]) -> int:
     namen_md = [f"# Modulnamen Paket {a.nr}\n", "Vorschlag | Paragraphen | schon vorhanden",
                 "---|---|---"]
     verwendet: set[str] = set()
+    alle_bgbl = sorted({p["bgbl"] for p in pars if p.get("bgbl")})
     for g in gruppieren([p for p in pars if p["stellen"]]):
         ue = next((u for p in g for u in reversed(p["ueberschriften"]) if u), "")
-        name = modulname(ue) if ue else f"Paragraph{_ascii(g[0]['nummer']).capitalize()}"
+        if g[0].get("bgbl"):
+            name = uebergang_name(g[0]["bgbl"], alle_bgbl)
+        elif ue:
+            name = modulname(ue)
+        else:
+            nr = saetze.pid_bezeichnung(g[0]["pid"]).split(" ", 1)[1].replace(" § ", "Par").replace(" ", "")
+            name = ("Paragraph" if g[0]["art"] == "§" else "Artikel") + _ascii(nr)
         ue = ue or g[0]["bezeichnung"]
         basis, i = name, 2
         while name in verwendet:
@@ -214,16 +280,21 @@ def main(argv: list[str]) -> int:
                 f"# {ue} (§§ {bez} {a.gesetz})" if len(g) > 1 else f"# {ue} ({g[0]['bezeichnung']} {a.gesetz})", "",
                 f"Fassung: RIS, geltende Fassung vom <Datum>, CC BY 4.0, (Gesetzesnummer `{gesnr}`): "
                 + ", ".join(f"{p['bezeichnung']} (`{p['nor']}`)" for p in g) + ".", "", "Zitate:"]
-        kopf += [f"* **{p['bezeichnung']} {a.gesetz}:** „{p['rohtext']}“" for p in g]
+        kopf += [f"* **{p['bezeichnung']} {a.gesetz}{' (' + p['bgbl'] + ')' if p.get('bgbl') else ''}:** „{p['rohtext']}“"
+                 for p in g]
         kopf += ["", "Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.", "", "## Rechtsprechung", ""]
-        if rs_je_par:
+        abgefragt = [p for p in g if p["bezeichnung"] in treffer]
+        if abgefragt:
             kopf.append("Abgefragt am <Datum>, Justiz, mit Text, erste " + str(a.anzahl) + " Treffer: "
-                        + ", ".join(f"{p['bezeichnung']} ({treffer.get(p['bezeichnung'])} Treffer)" for p in g)
+                        + ", ".join(f"{p['bezeichnung']} ({treffer.get(p['bezeichnung'])} Treffer)" for p in abgefragt)
                         + ". Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:")
-            for p in g:
+            for p in abgefragt:
                 for d in rs_je_par.get(p["bezeichnung"], []):
                     kopf.append(f"* UNGELESEN {p['bezeichnung']}, OGH {rs_block(d)}")
-        else:
+        for p in g:
+            if p["bezeichnung"] in nicht_abgefragt:
+                kopf.append(f"* {p['bezeichnung']}: nicht abgefragt ({nicht_abgefragt[p['bezeichnung']]})")
+        if not abgefragt and not any(p["bezeichnung"] in nicht_abgefragt for p in g):
             kopf.append("(nicht vorbereitet)")
         kopf += ["", "## Spannungen", "", "## Befunde", "", "**Annahmen:**", "", "## Nicht modelliert", ""]
         for p in g:
@@ -234,7 +305,10 @@ def main(argv: list[str]) -> int:
         (aus / "module" / f"{name}.kopf.lean").write_text("\n".join(kopf), encoding="utf-8")
     (aus / "namen.md").write_text("\n".join(namen_md) + "\n", encoding="utf-8")
     print(f"Paket {a.nr}: {len(pars)} Dokumente, {sum(len(p['stellen']) for p in pars)} Stellen, {fehlt} ohne Text, "
-          f"{len(verwendet)} Modulvorschläge, Rechtsprechung {'ja' if rs_je_par else 'nein'} -> {aus}")
+          f"{len(verwendet)} Modulvorschläge, Rechtsprechung {'ja' if treffer else 'nein'}"
+          + (f" ({len(nicht_abgefragt)} Übergangsbestimmungen nicht abgefragt)" if nicht_abgefragt else "") + f" -> {aus}")
+    if fehlt:
+        print(f"FEHLER: {fehlt} Dokument(e) ohne Text (siehe TEXT FEHLT in {aus / 'stellen.md'}); nichts geraten", file=sys.stderr)
     return 1 if fehlt else 0
 
 

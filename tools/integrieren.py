@@ -31,6 +31,9 @@ je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `sta
         # (neue oder geänderte Einträge in stand.json, neue Importe, neue Zeilen der Modultabelle)
     python3 tools/integrieren.py --trocken uebergaben/ABGB-25.json
         # zeigt, was das Einpflegen ändern würde, ohne zu schreiben (Exit 1, wenn etwas fehlt)
+    python3 tools/integrieren.py [--trocken] --entfalten
+        # Einträge, die früher fälschlich als ältere Fassung gefaltet wurden (gleiche Bezeichnung, anderes
+        # Änderungsgesetz, etwa ABGB „Art. 10“), wieder als eigene Einträge; danach ris.py stand --hash-nachtragen
     python3 tools/integrieren.py --nach-merge
         # beim Merge (nach `git merge`, auch mit Konflikten): die drei Dateien = Fassung von HEAD plus alle
         # Übergabedateien, die der gemergte Branch gegenüber der Merge-Basis hinzufügt oder ändert; danach `git add`
@@ -53,13 +56,43 @@ TROCKEN = False
 DREI = ("stand.json", "AustrianLawLean.lean", "site/module.md")
 
 
+def _gleich_bezeichnet_mehrmals(n: dict, paket: dict) -> bool:
+    """Gibt es die Bezeichnung von `n` im Gesetz mehrmals (Übergangsbestimmungen verschiedener Änderungsgesetze, etwa
+    „Art. 10“ beim ABGB)? Dann ist ein Eintrag mit anderer Dokumentnummer eine eigene Norm, keine ältere Fassung.
+    Belege (offline): die Gesamtfassung im Zwischenspeicher hat die Bezeichnung mehrmals, oder die Übergabe selbst führt
+    sie mit mehreren Dokumentnummern."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import saetze  # noqa: E402
+    pid = saetze.pid_fuer(n.get("art", ""), str(n.get("nummer", "")))
+    im_paket = {x.get("dokumentnummer") for x in paket.get("normen", [])
+                if x.get("gesetzesnummer") == n.get("gesetzesnummer") and x.get("land") == n.get("land")
+                and saetze.pid_fuer(x.get("art", ""), str(x.get("nummer", ""))) == pid}
+    if len(im_paket) > 1:
+        return True
+    if n.get("land") or not n.get("gesetzesnummer"):
+        return False
+    return sum(1 for p_, _ in saetze.gf_bloecke(n["gesetzesnummer"]) if p_ == pid) > 1
+
+
 def stand_mergen(paket: dict) -> None:
     p = ROOT / "stand.json"
     s = json.loads(p.read_text(encoding="utf-8"))
     for n in paket.get("normen", []):
         alt = next((x for x in s["normen"] if x.get("dokumentnummer") == n.get("dokumentnummer")
-                    or (x.get("gesetzesnummer") == n.get("gesetzesnummer") and x.get("land") == n.get("land")
-                        and x.get("art") == n.get("art") and x.get("nummer") == n.get("nummer"))), None)
+                    or n.get("dokumentnummer") in x.get("historisch", [])), None)
+        mehrmals = _gleich_bezeichnet_mehrmals(n, paket)
+        if alt is not None and alt.get("dokumentnummer") != n.get("dokumentnummer") and mehrmals:
+            # früher fälschlich als ältere Fassung gefaltet: wieder ein eigener Eintrag
+            alt["historisch"] = [x for x in alt["historisch"] if x != n.get("dokumentnummer")]
+            if not alt["historisch"]:
+                del alt["historisch"]
+            print(f"HINWEIS: {n['dokumentnummer']} war als historisch zu {alt.get('dokumentnummer')} eingetragen; "
+                  f"die Bezeichnung {n.get('art')} {n.get('nummer')} gibt es mehrmals, jetzt eigener Eintrag")
+            alt = None
+        if alt is None and not mehrmals:
+            alt = next((x for x in s["normen"]
+                        if x.get("gesetzesnummer") == n.get("gesetzesnummer") and x.get("land") == n.get("land")
+                        and x.get("art") == n.get("art") and x.get("nummer") == n.get("nummer")), None)
         if isinstance(n.get("bekannt"), str):
             n["bekannt"] = [n["bekannt"]]
         if alt:
@@ -77,7 +110,8 @@ def stand_mergen(paket: dict) -> None:
             for k in ("bekannt", "historisch"):
                 if n.get(k):
                     alt[k] = sorted(set(alt.get(k, [])) | set(n[k]))
-            if n.get("dokumentnummer") and n["dokumentnummer"] != alt.get("dokumentnummer"):
+            if n.get("dokumentnummer") and n["dokumentnummer"] != alt.get("dokumentnummer") \
+                    and n["dokumentnummer"] not in alt.get("historisch", []):
                 # zweite Fassung derselben Norm (meist eine Altfassung zum Vergleich)
                 alt["historisch"] = sorted(set(alt.get("historisch", [])) | {n["dokumentnummer"]})
                 print(f"HINWEIS: {n['dokumentnummer']} als historisch zu {alt.get('dokumentnummer')} "
@@ -93,6 +127,43 @@ def stand_mergen(paket: dict) -> None:
     if TROCKEN:
         return
     p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def entfalten() -> int:
+    """Macht Einträge wieder eigenständig, die früher fälschlich als ältere Fassung (`historisch`) gefaltet wurden: eine
+    Dokumentnummer unter `historisch`, deren Bezeichnung die Gesamtfassung im Zwischenspeicher mehrmals hat (etwa „Art. 10“
+    beim ABGB aus zwei Änderungsgesetzen). Der neue Eintrag bekommt die Dateien, die die Dokumentnummer nennen; den Hash
+    trägt danach `python3 tools/ris.py stand --hash-nachtragen --gesetz <KURZ>` nach (über die Dokumentnummer)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import saetze  # noqa: E402
+    p = ROOT / "stand.json"
+    s = json.loads(p.read_text(encoding="utf-8"))
+    lean = {f.relative_to(ROOT).as_posix(): f.read_text(encoding="utf-8") for f in (ROOT / "AustrianLawLean").rglob("*.lean")}
+    neu = []
+    for n in s["normen"]:
+        if not n.get("historisch") or n.get("land") or not n.get("gesetzesnummer"):
+            continue
+        pid = saetze.pid_fuer(n.get("art", ""), str(n.get("nummer", "")))
+        if sum(1 for p_, _ in saetze.gf_bloecke(n["gesetzesnummer"]) if p_ == pid) < 2:
+            continue
+        for h in list(n["historisch"]):
+            if any(x.get("dokumentnummer") == h for x in s["normen"]):
+                continue
+            dateien = sorted(f for f, src in lean.items() if h in src)
+            e = {k: n[k] for k in ("kurz", "gesetzesnummer", "art", "nummer") if k in n}
+            e.update({"dokumentnummer": h, "dateien": dateien})
+            neu.append(e)
+            n["historisch"].remove(h)
+            print(f"entfaltet: {h} ({n.get('kurz')} {n.get('art')} {n.get('nummer')}) war historisch zu {n['dokumentnummer']}; "
+                  f"eigener Eintrag, Dateien: {', '.join(dateien) or 'keine'}")
+        if not n["historisch"]:
+            del n["historisch"]
+    if neu and not TROCKEN:
+        s["normen"] += neu
+        p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{'(trocken) ' if TROCKEN else ''}{len(neu)} Einträge entfaltet"
+          + ("; jetzt python3 tools/ris.py stand --hash-nachtragen --gesetz <KURZ>" if neu else ""))
+    return 0
 
 
 def importe(dateien: list[str]) -> list[str]:
@@ -264,6 +335,14 @@ def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 2
+    if argv[0] in ("-h", "--help", "-help", "hilfe"):
+        print(__doc__)
+        return 0
+    bekannt = {"--uebergabe-schreiben", "--basis", "--nach-merge", "--trocken", "--entfalten"}
+    falsch = [x for x in argv if x.startswith("-") and x not in bekannt]
+    if falsch:
+        print(f"unbekannte Option {falsch[0]} (Hilfe: python3 tools/integrieren.py --help)", file=sys.stderr)
+        return 2
     if argv[0] == "--uebergabe-schreiben":
         basis = argv[argv.index("--basis") + 1] if "--basis" in argv else "main"
         return uebergabe_schreiben(argv[1], basis)
@@ -272,6 +351,8 @@ def main(argv: list[str]) -> int:
     if argv[0] == "--trocken":
         TROCKEN = True
         argv = argv[1:]
+    if argv[:1] == ["--entfalten"]:
+        return entfalten()
     roh = Path(argv[0]).read_text(encoding="utf-8")
     paket = json.loads(roh)
     dateien = sorted(set(re.findall(r"AustrianLawLean/[A-Za-z0-9_/]+\.lean", roh)) | set(argv[1:]))

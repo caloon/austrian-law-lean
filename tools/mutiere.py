@@ -13,7 +13,13 @@ Aufruf (aus dem Repo-Wurzelverzeichnis, nach `lake build` der importierten Modul
 `und`↔`oder`, `min`↔`max`, `+`↔`-`), `negation` (`!`/`nicht` weg, `!` vor einen Bool-Parameter), `wertung`
 (`true`↔`false`, `ja`/`nein`/`offen` reihum), `konstruktor` (`.k` gegen den nächsten Konstruktor desselben
 `inductive` der Datei), `option` (`some …`→`none`, `none`→`some true`/`some false`), `zweige` (`then a else b` →
-`then b else a`).
+`then b else a`), `argumente` (zwei einfache Argumente eines Aufrufs tauschen: `vor tag stichtag` → `vor stichtag tag`),
+`funktion` (Aufruf einer Definition gegen die nächste Definition der Datei mit gleicher Signatur: `vor` ↔ `nach`, eine
+Datumskonstante gegen eine andere; `Datum.lt` ↔ `Datum.le`), `datum` (Datumskonstante `⟨2005, 6, 1⟩`, `Datum.mk 2005 6 1`
+oder `{ jahr := …, monat := …, tag := … }` einen Kalendertag oder ein Jahr früher oder später; die Zahlen darin bekommen
+keine `zahl±1`-Mutanten, die einen Tag 32 oder Monat 13 ergäben), `liste` (erstes oder letztes Element einer
+Listenkonstante weglassen). Definitionen durch Fallunterscheidung ohne `:=`
+(`def f : A → B` und Zeilen `| .x => …`) werden ab dem ersten `|` mutiert, das Muster vor `=>` nie.
 
 **Zählkriterium (eines):** Jeder Mutant wird als Kopie unter `--mut` mit `tools/begrenzt.sh lake env lean -M 2048`
 übersetzt. *Ungültig* ist ein Mutant, der schon in einer Definition (`def`, `abbrev`, `structure`, `inductive`,
@@ -144,6 +150,54 @@ def _params(kopfzeilen: str) -> list[str]:
 
 
 WERTUNG = {"ja": "nein", "nein": "offen", "offen": "ja"}
+SCHLUESSELWORT = {"if", "then", "else", "match", "with", "fun", "let", "do", "return", "some", "none", "not", "by", "at",
+                  "in", "and", "or", "nicht", "und", "oder", "min", "max", "true", "false", "decide", "show", "from",
+                  "have", "λ", "where", "for", "mut", "pure", "Nat.min", "Nat.max", "Option.some"}
+ATOM = r"(?:[A-Za-z_][\w.']*|\d+|\([^()]*\)|⟨[^⟨⟩]*⟩)"
+ARG_PAAR = re.compile(r"(?<![\w.'])(?P<f>[A-Za-z_][\w.']*)\s+(?P<a>" + ATOM + r")\s+(?P<b>" + ATOM + r")"
+                      r"(?=\s*(?:$|\)|\]|,|then\b|else\b|with\b|&&|\|\||∧|∨|=>|==|!=|=|<|>|≤|≥|\+|-))")
+DATUM = re.compile(r"⟨\s*(?P<j>\d{4})\s*,\s*(?P<m>\d{1,2})\s*,\s*(?P<t>\d{1,2})\s*⟩"
+                   r"|Datum\.mk\s+(?P<j2>\d{4})\s+(?P<m2>\d{1,2})\s+(?P<t2>\d{1,2})(?![\w.'])"
+                   r"|\{\s*jahr\s*:=\s*(?P<j3>\d{4})\s*,\s*monat\s*:=\s*(?P<m3>\d{1,2})\s*,\s*tag\s*:=\s*(?P<t3>\d{1,2})\s*\}")
+
+
+def _datum_verschoben(j: int, m: int, t: int, tage: int = 0, jahre: int = 0) -> tuple[int, int, int]:
+    import datetime
+    if jahre:
+        j += jahre
+        if m == 2 and t == 29 and not (j % 4 == 0 and (j % 100 != 0 or j % 400 == 0)):
+            t = 28
+        return j, m, t
+    d = datetime.date(j, m, t) + datetime.timedelta(days=tage)
+    return d.year, d.month, d.day
+
+
+def _datum_text(m: re.Match, j: int, mo: int, t: int) -> str:
+    if m.group("j"):
+        return f"⟨{j}, {mo}, {t}⟩"
+    if m.group("j2"):
+        return f"Datum.mk {j} {mo} {t}"
+    return f"{{ jahr := {j}, monat := {mo}, tag := {t} }}"
+
+
+def _signatur(kopf: str, name: str) -> str | None:
+    """Signatur einer Definition ohne Parameternamen: „(a b : Datum) : Bool“ → „Datum→Datum→Bool“; None bei impliziten
+    oder Instanz-Parametern (dort ist ein Tausch selten typgleich)."""
+    i = kopf.find(name)
+    if i < 0:
+        return None
+    rest = kopf[i + len(name):]
+    rest = rest.split(":=", 1)[0]
+    rest = re.split(r"\n\s*\|", rest, 1)[0]
+    if "{" in rest or "[" in rest:
+        return None
+    typen: list[str] = []
+    for grp, typ in re.findall(r"\(([^():]+):\s*([^()]+?)\)", rest):
+        typen += [re.sub(r"\s+", " ", typ.strip())] * len(grp.split())
+    erg = re.sub(r"\([^()]*\)", "", rest)
+    if ":" not in erg:
+        return None
+    return "→".join(typen + [re.sub(r"\s+", " ", erg.split(":", 1)[1].strip())])
 TAUSCH = [("&&", "||", "verknuepfung"), ("||", "&&", "verknuepfung"), ("≤", "<", "vergleich"), ("<", "≤", "vergleich"),
           ("≥", ">", "vergleich"), (">", "≥", "vergleich"), ("==", "!=", "vergleich"), ("!=", "==", "vergleich")]
 
@@ -159,22 +213,42 @@ def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
         if z != zeilen[i - 1]:
             aus.append(Mutant(len(aus), art, i, d.name, zeilen[i - 1], z))
 
+    # Definitionen gleicher Signatur (für `funktion`): Name -> nächster Name derselben Signatur (reihum)
+    sig: dict[str, list[str]] = {}
+    for d in dekl:
+        if d.art in ("def", "abbrev"):
+            kurz = d.name.split(".")[-1]
+            s = _signatur("\n".join(zeilen[d.start - 1:d.ende]), d.name)
+            if s:
+                sig.setdefault(s, []).append(kurz)
+    tausch_fn: dict[str, str] = {}
+    for namen in sig.values():
+        if len(namen) >= 2:
+            for k, n in enumerate(namen):
+                tausch_fn[n] = namen[(k + 1) % len(namen)]
+
     for d in dekl:
         if d.art not in ("def", "abbrev") or (nur and d.name.split(".")[-1] not in nur and d.name not in nur):
             continue
         kopf_txt = "\n".join(zeilen[d.start - 1:d.ende])
         ps = _params(kopf_txt.split(":=", 1)[0])
         rumpf_ab = False
+        kopf_gesehen = False
         for i in range(d.start, d.ende + 1):
             z = zeilen[i - 1]
             if z.strip().startswith(("/--", "--", "deriving")):
                 continue
             code, rest = _code_teil(z)
             start = 0
+            if KOPF.match(z):
+                kopf_gesehen = True
             if not rumpf_ab:
-                if ":=" not in code:
+                if ":=" in code:
+                    start = code.index(":=") + 2
+                elif kopf_gesehen and not KOPF.match(z) and code.lstrip().startswith("|"):
+                    start = 0   # Definition durch Fallunterscheidung: der Rumpf beginnt mit dem ersten Zweig
+                else:
                     continue
-                start = code.index(":=") + 2
                 rumpf_ab = True
             # Zeichenketten ausblenden
             maske = re.sub(r'"[^"]*"', lambda m: " " * len(m.group(0)), code)
@@ -184,7 +258,23 @@ def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
             def treffer(pat: str):
                 for m in re.finditer(pat, body):
                     yield start + m.start(), start + m.end(), m
+            daten = []
+            for a, b, m in treffer(DATUM.pattern):
+                if a - start < len(muster):
+                    continue
+                j, mo, tg = (int(m.group(k) or m.group(k + "2") or m.group(k + "3")) for k in ("j", "m", "t"))
+                daten.append((a, b))
+                try:
+                    for art_, verschoben in (("datum-1", _datum_verschoben(j, mo, tg, tage=-1)),
+                                             ("datum+1", _datum_verschoben(j, mo, tg, tage=1)),
+                                             ("datum-1", _datum_verschoben(j, mo, tg, jahre=-1)),
+                                             ("datum+1", _datum_verschoben(j, mo, tg, jahre=1))):
+                        neu(art_, i, d, code, rest, a, b, _datum_text(m, *verschoben))
+                except ValueError:
+                    pass   # kein gültiges Datum (dann ist es keine Datumskonstante)
             for a, b, m in treffer(r"(?<![\w.'])(\d+)(?![\w.'])"):
+                if a - start < len(muster) or any(x <= a < y for x, y in daten):
+                    continue   # Zahl im Muster eines Zweigs oder in einer Datumskonstante
                 n = int(m.group(1))
                 neu("zahl+1", i, d, code, rest, a, b, str(n + 1))
                 if n > 0:
@@ -199,6 +289,8 @@ def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
                 for a, b, _ in treffer(rf"(?<![\w.']){w1}(?![\w'])"):
                     neu("verknuepfung", i, d, code, rest, a, b, w2)
             for a, b, _ in treffer(r"(?<=\s)[+-](?=\s)"):
+                if a - start < len(muster):
+                    continue   # `n + 1` im Muster: ergäbe nur ein ungültiges Muster
                 neu("verknuepfung", i, d, code, rest, a, b, "-" if code[a] == "+" else "+")
             for a, b, _ in treffer(r"(?<![\w.'!=])!(?=[\w(])"):
                 neu("negation", i, d, code, rest, a, b, "")
@@ -208,9 +300,11 @@ def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
                 for a, b, _ in treffer(rf"(?<![\w.'!]){re.escape(p)}(?![\w'])"):
                     neu("negation", i, d, code, rest, a, b, f"(!{p})")
             for a, b, m in treffer(r"(?<![\w'])(true|false)(?![\w'])"):
+                if a - start < len(muster):
+                    continue
                 neu("wertung", i, d, code, rest, a, b, "false" if m.group(1) == "true" else "true")
             for a, b, m in treffer(r"(?<![\w'])(\.?)(ja|nein|offen)(?![\w'])"):
-                if code[max(0, a - 1)] == "." and not m.group(1):
+                if (code[max(0, a - 1)] == "." and not m.group(1)) or a - start < len(muster):
                     continue
                 neu("wertung", i, d, code, rest, a, b, m.group(1) + WERTUNG[m.group(2)])
             for a, b, m in treffer(r"(?<![\w'])\.([a-zA-Z_][\w']*)"):
@@ -229,6 +323,38 @@ def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
                     continue
                 neu("option", i, d, code, rest, a, b, "some true")
                 neu("option", i, d, code, rest, a, b, "some false")
+            for a, b, m in treffer(ARG_PAAR.pattern):
+                if a - start < len(muster):
+                    continue
+                f, x, y = m.group("f"), m.group("a"), m.group("b")
+                if f in SCHLUESSELWORT or x in SCHLUESSELWORT or y in SCHLUESSELWORT or x == y or f.split(".")[-1] in ("min", "max"):
+                    continue
+                if f in ps or re.fullmatch(r"\d+", f):
+                    continue
+                neu("argumente", i, d, code, rest, start + m.start("a"), start + m.end("b"), f"{y}{code[start + m.end('a'):start + m.start('b')]}{x}")
+            for kurz, anderer in tausch_fn.items():
+                if kurz == d.name.split(".")[-1]:
+                    continue
+                for a, b, _ in treffer(rf"(?<![\w.']){re.escape(kurz)}(?![\w'])"):
+                    if a - start < len(muster):
+                        continue
+                    neu("funktion", i, d, code, rest, a, b, anderer)
+            for a, b, m in treffer(r"\[([^\[\]]+)\]"):
+                if a - start < len(muster):
+                    continue
+                innen = code[a + 1:b - 1]
+                teile, tiefe, s0 = [], 0, 0
+                for k, c in enumerate(maske[a + 1:b - 1]):
+                    tiefe += (c in "(⟨{") - (c in ")⟩}")
+                    if c == "," and tiefe == 0:
+                        teile.append(innen[s0:k])
+                        s0 = k + 1
+                teile.append(innen[s0:])
+                if len(teile) >= 2:   # Listenkonstante: erstes oder letztes Element weglassen
+                    neu("liste", i, d, code, rest, a, b, "[" + ",".join(teile[1:]).strip() + "]")
+                    neu("liste", i, d, code, rest, a, b, "[" + ",".join(teile[:-1]).strip() + "]")
+            for a, b, m in treffer(r"(?:(?<=Datum\.)|(?<=\)\.))(lt|le)(?![\w'])"):
+                neu("funktion", i, d, code, rest, a, b, "le" if m.group(1) == "lt" else "lt")
             mm = re.search(r"\bthen\s+(.+?)\s+else\s+(.+?)\s*$", body)
             if mm and "then" not in mm.group(1) and " else " not in mm.group(2) and "if" not in mm.group(2) \
                     and _balanciert(mm.group(1)) and _balanciert(mm.group(2)):

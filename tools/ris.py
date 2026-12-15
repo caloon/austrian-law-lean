@@ -323,19 +323,34 @@ def _nach_paragraph(docs: list[dict], art: str, nummer: str, land: str | None) -
     return fassung_aus_dokument(kandidaten[0]) if len(kandidaten) == 1 else None
 
 
-def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | None = None) -> dict | None:
+def _bevorzugt(treffer: list[dict], bekannt: set[str] | None) -> dict:
+    """Bei mehreren gleich bezeichneten Bestimmungen (Übergangsbestimmungen verschiedener Änderungsgesetze, etwa „Art. 10“
+    beim ABGB) die mit bekannter Dokumentnummer; sonst die erste."""
+    if len(treffer) > 1 and bekannt:
+        for d in treffer:
+            if d["Data"]["Metadaten"]["Technisch"]["ID"] in bekannt:
+                return d
+    return treffer[0]
+
+
+def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | None = None,
+                          bekannt: set[str] | None = None) -> dict | None:
     """Sucht eine Bestimmung lokal in einer bereits abgerufenen Liste geltender Bestimmungen."""
     gesucht = norm_nummer(f"{art} {nummer}")
     ist_art = art.lower().startswith("art") and "§" not in art
+    treffer = []
     for d in docs:
         bez = bezeichnung(d).strip()
         bez_ist_art = bez.lower().startswith("art") and "§" not in bez
         if bez_ist_art == ist_art and norm_nummer(bez) == gesucht and im_land(d, land):
-            return fassung_aus_dokument(d)
+            treffer.append(d)
+    if treffer:
+        return fassung_aus_dokument(_bevorzugt(treffer, bekannt))
     return _nach_paragraph(docs, art, nummer, land)
 
 
-def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | None = None) -> dict | None:
+def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | None = None,
+            bekannt: set[str] | None = None) -> dict | None:
     """Die Fassung einer Bestimmung, die an `datum` gilt (auch ein künftiges Datum), oder None."""
     endpunkt, params = konsolidiert(land)
     _, docs = abfrage(endpunkt, {
@@ -347,9 +362,9 @@ def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | 
         "Fassung.FassungVom": datum,
     })
     gesucht = norm_nummer(f"{art} {nummer}")
-    for d in docs:
-        if norm_nummer(bezeichnung(d)) == gesucht and im_land(d, land):
-            return fassung_aus_dokument(d)
+    treffer = [d for d in docs if norm_nummer(bezeichnung(d)) == gesucht and im_land(d, land)]
+    if treffer:
+        return fassung_aus_dokument(_bevorzugt(treffer, bekannt))
     return _nach_paragraph(docs, art, nummer, land)
 
 
@@ -567,12 +582,12 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
         # bis dahin wird ihre Fassung an diesem Tag abgefragt statt „gilt heute nicht mehr“ zu melden.
         pruef_tag = max(heute.isoformat(), n.get("gilt_ab", ""))
         if key in gesetz_cache and pruef_tag == heute.isoformat():
-            f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land)
+            f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land, bekannt)
         else:
-            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], pruef_tag, land)
+            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], pruef_tag, land, bekannt)
             if f_ is None and pruef_tag == heute.isoformat() and key not in gesetz_cache and key in alle_gruppiert:
                 gesetz_cache[key] = geltende_bestimmungen(n["gesetzesnummer"], heute.isoformat(), land)
-                f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land)
+                f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land, bekannt)
         if f_ is None:
             # `ausser_kraft` in stand.json: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
             if not (n.get("ausser_kraft") and n["ausser_kraft"] < heute.isoformat()):
@@ -586,7 +601,7 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
                 break
             bis = f_["bis"]
             tag = (datetime.date.fromisoformat(bis) + datetime.timedelta(days=1)).isoformat()
-            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag, land)
+            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag, land, bekannt)
             if f_ is None:
                 if bis != n.get("befristet"):
                     meldungen.append(f"tritt mit Ablauf des {bis} außer Kraft, keine Folgefassung")

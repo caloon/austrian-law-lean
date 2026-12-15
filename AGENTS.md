@@ -237,6 +237,16 @@ prüfbar und aussagekräftig** ist:
      `lit<x>`, `s<N>` (Schlussteil nach einer Aufzählung) und `t1` (ungegliederter Text). Feiner als dort zählen wir Sätze mit
      `/satz<M>` (nie `s`, das ist der Schlussteil): `10001622/p466b/abs1/satz2`. `python3 tools/saetze.py ABGB 466b` zeigt alle Stellen eines
      Paragraphen mit Schlüssel und Text (offline aus `.ris-cache/`, sonst `--holen`).
+   * **Artikel und gleich bezeichnete Bestimmungen** (seit Paket 28): „Art. 10“ ist `art10`, „Art. 10 § 1“ ist `art10p1` (offenesrecht.at:
+     `art101`). Gibt es eine Bezeichnung im Gesetz mehrmals (Übergangsbestimmungen verschiedener Änderungsgesetze, etwa ABGB „Art. 10“ aus
+     BGBl. Nr. 566/1983 und Nr. 136/1983), trägt der Schlüssel die Dokumentnummer: `10001622/art10@NOR12160107/z3/abs1` (offenesrecht.at
+     hängt beim zweiten die letzten vier Ziffern an: `art10_0107`). Kanonisch ist `@NOR…` genau dann, wenn die Bezeichnung mehrdeutig ist
+     (die Gesamtfassung hat sie mehrmals oder stand.json kennt mehrere Dokumentnummern); ein mehrdeutiger Schlüssel ohne `@NOR…` ist ein
+     Fehler. Der Text kommt immer aus dem Dokument dieser Dokumentnummer, nie aus einem anderen Artikel gleicher Nummer
+     (`python3 tools/saetze.py ABGB art10@NOR12160107`). Alte Änderungsgesetze zählen in solchen Artikeln Ziffern: `z3/abs1/satz2`.
+     In stand.json sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
+     Dokumentnummer, wenn dessen Text einer der gleich bezeichneten Bestimmungen der Gesamtfassung gleicht. Früher fälschlich als ältere
+     Fassung gefaltete Einträge trennt `python3 tools/integrieren.py [--trocken] --entfalten`.
    * **Tags im Doc-Kommentar** einer Definition oder eines Satzes: `@key 10001622/p466b/abs1/satz2` (die Stelle ist hier modelliert) oder
      `@nicht-modelliert 10001622/p466b/abs4: Begründung` (bewusst nicht, mit Grund). Steht im Modulkopf genau eine Gesetzesnummer, genügt die
      Kurzform `@key p466b/abs1/satz2`; Bereiche `satz1-3` sind erlaubt. Ein Schlüssel auf einer höheren Ebene deckt alle Stellen darunter.
@@ -248,15 +258,19 @@ prüfbar und aussagekräftig** ist:
      Zitate in »…« nach einer Rechtssatz- oder ECLI-Nummer, die nicht im zwischengespeicherten Text stehen (`tools/rechtsprechung.py`), und
      stehen gebliebene Gerüst-Marken `UNGELESEN`/`ZUORDNEN`. Nur Hinweise (zum Lesen, nicht zum Abarbeiten): Umkehrschluss mit `false` statt
      `none`/`.offen`, wirkungslose Parameter (`let _ := …`), Namen, die nicht zum Ergebnis passen.
-   * **`tools/paket_vorbereiten.py <Nr> --pakete <Liste> --aus <Verzeichnis>`** schreibt vor der Arbeit an einem Paket die Liste der Stellen,
-     die Rechtsprechung je Paragraph (`rechtsprechung.md`, Wortlaut der Rechtssätze), Modulköpfe mit wörtlichen Zitaten und je Stelle einem
-     `@nicht-modelliert …: ZUORDNEN` sowie eine Prüfung der Namen gegen alle Zweige. Die Marken müssen vor dem Commit ersetzt sein.
+   * **`tools/paket_vorbereiten.py <Nr> --pakete <Liste> --aus <Verzeichnis>`** schreibt (direkt in `<Verzeichnis>`) vor der Arbeit an
+     einem Paket die Liste der Stellen, die Rechtsprechung je Paragraph (`rechtsprechung.md`, Wortlaut der Rechtssätze), Modulköpfe mit
+     wörtlichen Zitaten und je Stelle einem `@nicht-modelliert …: ZUORDNEN` sowie eine Prüfung der Namen gegen alle Zweige. Die Marken müssen
+     vor dem Commit ersetzt sein. Fehlt ein Text (auch nach dem Holen vom RIS; `--offline`: nicht holen), steht `TEXT FEHLT` und der Lauf
+     endet mit Exit 1. Übergangsbestimmungen aus Änderungsgesetzen werden je Gesetz zu `Uebergang<Jahr>` gruppiert; ihre Rechtsprechung
+     steht als „nicht abgefragt“ mit Grund (das RIS führt sie nicht unter „ABGB Art. 10“; 0 Treffer hieße dort nichts).
    * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (stand.json, Importe, Zeilen in `site/module.md`) zusätzlich als
      `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
      mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
      geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
-     Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige) in Definitionen. Ein Mutant mit Fehler in einer Definition ist ungültig,
+     Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.
+     `Datum.lt`/`le` tauschen, Listenelement weglassen) in Definitionen. Ein Mutant mit Fehler in einer Definition ist ungültig,
      einer mit Fehler nur in Sätzen getötet. Bericht: Sätze ohne brechenden Mutanten, Definitionen ohne Killer, Überlebende mit Zeile
      (Ausgang 1, wenn etwas davon nicht leer ist). Jeder Überlebende wird erklärt (gleichwertige Mutation, wirkungsloser Parameter) oder
      durch einen Satz getötet.
