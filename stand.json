@@ -89350,6 +89350,487 @@
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40205605",
+      "hash": "sha256:2904c4b96ae7296e37de0c54508058f5be68c6f1b29ae0ce90ae973f81d213ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Angehoerige.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12063044",
+      "hash": "sha256:d35dd30fa42d7b4e7427488a405d5a06659d753ab4a04d9797bbcdf1e9451230",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Augenschein.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12063045",
+      "hash": "sha256:b9507ce0c5a0ffecb4444e345a4e553cec1993b657f5d6b2942a576eafae2e3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Augenschein.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40267269",
+      "hash": "sha256:11ebdf095b77b0d8f3e14e3003c5383a27f6038e419804596edb5bce5185561a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Augenschein.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12063033",
+      "hash": "sha256:b120fe8d07b00f162384df70073cafd9cd350d94e79f5507681950d7a2054d43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Beweise.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12063034",
+      "hash": "sha256:3334fadaa6bd7ef2f78c67bd356d4f27bab480c608f221f82a32e271e635ed24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Beweise.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR12064998",
+      "hash": "sha256:bbbc8cc8416cd8223c5d1037440a7c7f0ff1660f2cc744d50d472bac8e525a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Beweise.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "NOR40272695",
+      "hash": "sha256:3f2358600e203d15f30e06a69a07835dc063fbe9680ed9e1554c3d48fe28bd20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44b",
+      "dokumentnummer": "NOR40272696",
+      "hash": "sha256:ee3daee950dacaf90ca698f0ca81020855cde259866da340f692687513557410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44c",
+      "dokumentnummer": "NOR12066802",
+      "hash": "sha256:fac2cd39b28fa6583c4172dfc4d961b498d2f6cf3fc9e4d1bb059798211dc590",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44d",
+      "dokumentnummer": "NOR40272697",
+      "hash": "sha256:9c976348bd1117fe35be45101a21bad26ab4859b96ba581fae30c7038ff91aa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44e",
+      "dokumentnummer": "NOR40272698",
+      "hash": "sha256:cdb51e0ab71848f515fcb8d18d78b5463cfce05af7cfd6a777c6302a1298db54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44f",
+      "dokumentnummer": "NOR40272699",
+      "hash": "sha256:fe9008f52b15624a5c4e48b8215fc2f882d5bd946080c6b0465333861ba87ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44g",
+      "dokumentnummer": "NOR40272700",
+      "hash": "sha256:09540518282d6bbc93b4cb6a961717b0ace8c0c62dcd806f1800219e88784d3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40205607",
+      "hash": "sha256:c401be523cecff793c9de966f5c8a694664c7e97823cd1695ae665ce8e484474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/MuendlicheVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40254632",
+      "hash": "sha256:d680be75c282cff12e61af64f657ab27d4cf578800efdd514434280be611e16d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/MuendlicheVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40148220",
+      "hash": "sha256:82df43c9de1d0dced56e3b4ce258e8625a78862527225a85ad2cac9cff0162be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/MuendlicheVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12066798",
+      "hash": "sha256:2270e80b2b485ea9c3c349666edd6f1aeb9993324ae273949d60c41bc00ea217",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/MuendlicheVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40254633",
+      "hash": "sha256:8d7a89fff7433908b777620e261f14eff2c9e1b18213135e3708cf396cc5ea7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/MuendlicheVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40254637",
+      "hash": "sha256:77ad351315cc393e7cb40572087b56fbbd1d549dc66a84cbf7caaa75e1e6ee89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/MuendlicheVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40024011",
+      "hash": "sha256:8026929ace2e44568e5013f9b13d90450a59fb7f4c7931bba7544e2ebc5a6df3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/OrdnungsMutwillensstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40024012",
+      "hash": "sha256:562114e17a3889782b34f938a557d9c29813b4c7018b938e806c4e22c63e15f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/OrdnungsMutwillensstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40104714",
+      "hash": "sha256:781bd36a2e1200e11135196b4f22469fbb89f3eba65e5de90f769cd35b9ae5df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/OrdnungsMutwillensstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40272701",
+      "hash": "sha256:e09cabe93d9dfef2d9dd6821f126535261b324b8cf0d6b98e64fd78e1bfa2351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40270754",
+      "hash": "sha256:9828f0815fd85d32a3aac4bf1e2812deb45d2c8d0b5c6d7bbb66ef6b004685a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "53a",
+      "dokumentnummer": "NOR40154650",
+      "hash": "sha256:bbaaa4ebc7f70ecd9ab55436d8f2ef2bd2550b76b1aafefb4cd0bc99042bb415",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/SachverstaendigenGebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "53b",
+      "dokumentnummer": "NOR40154652",
+      "hash": "sha256:ba6752378e4969b95e949469f90e19581d9fabeaef76ad48cf7d848e16356e56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/SachverstaendigenGebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40270753",
+      "hash": "sha256:a1dd995af9efb1cb09ebc10b357348b5d50ad5da316a4c1847ca58d4000c720e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Zeugen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40205609",
+      "hash": "sha256:106e469c78d86a73ecd8b0afbe30f7a9a787a48575f4b3ab29d028acf1c5b04c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Zeugen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12063038",
+      "hash": "sha256:00aea3fadeb4c8ef53ed27ce7a8a35eca4c97a2c8ebbfe6a80e4189e8297d96d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Zeugen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12063039",
+      "hash": "sha256:3d8bdedd85d26242764797b33763044df2306909fc705e88fe1707b895e6cadc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Zeugen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "51a",
+      "dokumentnummer": "NOR40205612",
+      "hash": "sha256:8b754048f1f6c74e4128d06844954ad9b8c5beb46dc4031418f792442aac1348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/Zeugen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12066794",
+      "hash": "sha256:b9423cf8f5162ada2fca0d0ec416d3cd21b656dfdfb8bc18bae32cd2fded8a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/ZweckGangErmittlungsverfahrens.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40148218",
+      "hash": "sha256:478e90fc8028a305e7ad9bce8fe04f6e86013ad191b903ea6913d4d34e3d8e91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/ZweckGangErmittlungsverfahrens.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40132476",
+      "hash": "sha256:c5a9ff19b3fb11bdc6a33f91ccc8360bcdadce2bd1f034426be253de439c6288",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/ZweckGangErmittlungsverfahrens.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40205606",
+      "hash": "sha256:a447357e72657034ebb3e765eef2b2689fc519ec658b006520b407645eaad5b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/ZweckGangErmittlungsverfahrens.lean"
+      ]
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40272694",
+      "hash": "sha256:0ff119b3ec684dbc716ee6e509a214fcbae2b29f2c6d70f900f1f2f2aead2703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/AVG/ZweckGangErmittlungsverfahrens.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -2050,3 +2050,13 @@ import AustrianLawLean.ABGB.UebergangFundHaftung
 import AustrianLawLean.ABGB.UebergangObsorge2001
 import AustrianLawLean.ABGB.UebergangSachwalter
 import AustrianLawLean.ABGB.UebergangVormundschaft1989
+import AustrianLawLean.AVG.OrdnungsMutwillensstrafen
+import AustrianLawLean.AVG.Angehoerige
+import AustrianLawLean.AVG.ZweckGangErmittlungsverfahrens
+import AustrianLawLean.AVG.MuendlicheVerhandlung
+import AustrianLawLean.AVG.Grossverfahren
+import AustrianLawLean.AVG.Beweise
+import AustrianLawLean.AVG.Zeugen
+import AustrianLawLean.AVG.Sachverstaendige
+import AustrianLawLean.AVG.SachverstaendigenGebuehren
+import AustrianLawLean.AVG.Augenschein
