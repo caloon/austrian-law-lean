@@ -28,7 +28,7 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 
 **Beiträge brauchen ein Review.** Jeder Beitrag, auch von einem Agenten, wird vor dem Mergen an den Quellen geprüft (CONTRIBUTING.md). Reviews stehen im Verzeichnis `reviews/`.
 
-**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen mit `site/build.py` erzeugt; die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
+**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen mit `site/build.py` erzeugt (bis der Umstieg auf Astro abgeschlossen ist, siehe unten); die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
 
 ## Lean-Modulsystem (`module`-Header): nicht verwendet
 
@@ -49,6 +49,16 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 **Entscheidung (15. 12. 2026, Harald):** Wir wechseln nur auf fertige Lean-Releases (zum Beispiel `v4.37.0`), nicht auf `-rc`-Versionen. Aktuell steht `lean-toolchain` noch auf `v4.37.0-rc1`.
 
 **Folgen beim Wechsel:** `docbuild/lean-toolchain` und den doc-gen4-Tag in `docbuild/lakefile.toml` nachziehen und dort `lake update` laufen lassen; das holt auch die neuere `UnicodeBasic` (Abhängigkeit von doc-gen4, enthält die Korrektur zum Archiv der C-Tabellen, `fgdorais/lean4-unicode-basic#234`).
+
+## Webseite: Umstieg auf Astro
+
+**Entscheidung (15. 12. 2026, Harald):** Die Webseite wird auf Astro umgestellt, statisch gebaut, mit einer pnpm-Umgebung für
+JavaScript und TypeScript. Python liefert die Daten (JSON mit Schema), Astro baut daraus die Seiten und bündelt Skripte und Daten mit
+Lazy Loading. URLs, „nichts von fremden Servern“ und „ohne JavaScript lesbar“ bleiben. Bisher brauchte der Bau der Seite nur
+Python; künftig braucht, wer an der Seite arbeitet, auch Node und pnpm. Die Lean-Arbeit und ihr Gate kommen ohne aus.
+
+**Stand:** Konzept in [konzepte/astro-umstieg.md](konzepte/astro-umstieg.md) (Architektur, Schritte U0 bis U6, Gate, offene Fragen).
+Bis zum Umschalten (U5) baut und veröffentlicht `site/build.py` die Seite wie bisher.
 
 ## Seiten: Listen und Tabellen nicht nach Länge zerlegen
 

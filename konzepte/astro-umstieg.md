@@ -1,0 +1,273 @@
+# Webseite mit Astro: Konzept für den Umstieg
+
+> **Stand der Entscheidungen (15. Dezember 2026):** Entschieden (Harald): Die Webseite wird auf **Astro** umgestellt, statisch gebaut,
+> mit einer **pnpm**-Umgebung für JavaScript und TypeScript. **Python liefert die Daten**, Astro baut daraus HTML und bündelt Skripte und
+> Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Offen sind die Fragen in Abschnitt 8.
+> **Stand der Umsetzung:** noch nichts umgesetzt; bis zum Abschluss baut `site/build.py` die Seite wie bisher.
+
+## 0. Kurzfassung
+
+* **Was bleibt:** statische Seiten auf GitHub Pages, dieselben URLs (`gesetze/abgb.html` und so weiter), nichts von fremden Servern,
+  jede Seite ohne JavaScript lesbar, deutsch, die Farben und Regeln aus AGENTS.md 3c. Lean, doc-gen4 und LeanViz bleiben unberührt.
+* **Was sich ändert:** `site/build.py` schreibt kein HTML mehr, sondern **JSON-Dateien** (eine je Seitenart). Ein Astro-Projekt unter
+  `web/` liest sie, prüft sie gegen ein Schema und baut die Seiten. Kopf, Menü, Fuß, Tabellen, Karten und Rechner werden
+  **Astro-Komponenten**; das JavaScript (heute 33 KB `seite.js` auf jeder Seite) wird in TypeScript-Module zerlegt, die nur auf den
+  Seiten geladen werden, die sie brauchen.
+* **Lazy Loading konkret:** die Umfangskarte (heute 1,75 MB Daten in `karte.html`) lädt ihre Daten als eigene JSON-Datei erst, wenn sie
+  sichtbar wird; der Tabellenfilter nur auf Seiten mit sortierbarer Tabelle; die Rechner der Startseite erst beim Hinsehen; das
+  Suchverzeichnis wie heute erst beim ersten Tippen.
+* **Was Python behält:** alles, was am Lean-Code und an den Quellen hängt (API-Index, Auflösung der Namen in Code-Schrift mit Fehlerliste,
+  Pygments für Lean, RIS-Links, Zählungen aus `stand.json`, Ausgaben der Prüfungen). Textseiten kommen im ersten Durchgang als fertiges
+  HTML-Fragment im JSON; Tabellen, Listen und Karten als strukturierte Daten.
+* **Weg:** sieben Schritte (U0 bis U6, Abschnitt 6). Ab U2 baut CI beide Fassungen und vergleicht sie (**Gleichstand-Prüfung**: gleiche
+  URLs, gleicher sichtbarer Text). Umgeschaltet wird erst, wenn der Vergleich sauber ist; danach fällt der alte HTML-Teil von `build.py` weg.
+
+## 1. Ausgangslage (gemessen am 15. 12. 2026, Bau von `c7382da0`)
+
+| Was | Heute |
+|---|---|
+| Seiten (ohne `docs/`, `leanviz/`) | 1676 HTML-Dateien, zusammen 16,8 MB |
+| Größte Gruppen | `inhalt/` 358, `spannungen/` 341, `fragen/` 262, `befunde/` 259, `faelle/` 193, `gesetze/` 133 Seiten |
+| Bauwerkzeug | `site/build.py` (1909 Zeilen), dazu `tools/gesetze_seite.py`, `tools/richtlinien_seite.py`, `tools/grundrechte_karte.py`, `tools/umfang_karte.py`; Python-Markdown 3.7, Pygments 2.21 |
+| HTML-Gerüst | Zeichenketten in `seite()` (`site/build.py`), Platzhalter `<!-- … -->` in den Markdown-Quellen |
+| JavaScript | `site/seite.js` (447 Zeilen, 33 KB: Menü, Hell/Dunkel, Suche, Stapeltabellen, Bildansicht, sortierbare Tabellen, drei Rechner der Startseite), `site/modus.js`; auf **jeder** Seite geladen |
+| CSS | `site/style.css` (34 KB), eine Datei für alles |
+| Große Einzelstücke | `karte.html` 1,75 MB (Daten der Treemap eingebettet), `suche.json` 226 KB (schon nachgeladen), `gesetze/alle.html` 222 KB |
+| Prüfungen am Bau | API-Auflösung (`verify/check_links.sh` = `build.py --check-only`), Größenwächter (`verify/check_seitengroesse.sh`), `verify/test_gesetze.py`, `verify/test_richtlinien.py`, `tools/grundrechte_karte.py --pruefen`, Schnappschüsse der Prüfungsausgaben |
+| Veröffentlichung | `.github/workflows/docs.yml`: Lean bauen, doc-gen4, LeanViz (.NET), `build.py`, Größenwächter, GitHub Pages |
+
+Was daran stört: Jede neue Seitenart ist Zeichenkettenbau in Python (Beispiel: die sortierbaren Tabellen, #1078 und #1079, brauchten
+Änderungen in vier Generatoren); jede Seite lädt alles JavaScript; Daten und Darstellung sind vermischt, sodass die Umfangskarte ihre
+Daten ins HTML schreiben muss; es gibt keine Typprüfung für das Skript im Browser.
+
+## 2. Ziel und Grenzen
+
+**Ziele:**
+
+1. Python liefert Daten, Astro baut die Seiten: eine klare, geprüfte Schnittstelle (JSON mit Schema) statt HTML-Zeichenketten.
+2. Wiederverwendbare Komponenten (Seitengerüst, Menü, sortierbare Tabelle, Übersichtskarten, Status-Abzeichen, Lean-Codeblock).
+3. Skript und Daten nur dort laden, wo sie gebraucht werden (Abschnitt 3e), TypeScript mit Typprüfung im Gate.
+4. Der Bau bleibt in CI und lokal mit einem Befehl aufrufbar.
+
+**Grenzen (gelten unverändert, AGENTS.md 3c):**
+
+* **Statisch.** Kein Server, keine Funktionen am Rand, kein SSR. Ausgabe: ein Verzeichnis für GitHub Pages.
+* **Nichts von fremden Servern** beim Besuch der Seite: keine CDNs, Schriften, Skripte, Cookies, keine Analyse. Pakete von npm werden
+  beim **Bau** geholt und ins Bündel geschrieben; im Browser kommt alles von der eigenen Seite. Neu dazu kommt eine Prüfung der Ausgabe
+  (Abschnitt 5). Astro sammelt beim Bau Telemetrie; sie wird abgeschaltet (`ASTRO_TELEMETRY_DISABLED=1` in CI und in den Skripten von
+  `package.json`). Der Datenschutzabschnitt in `site/impressum.md` bleibt gültig und wird nicht geändert, solange das gilt.
+* **Ohne JavaScript benutzbar.** Jede Seite steht vollständig im HTML (Tabellen in der Reihenfolge aus dem Bau, Rechner zeigen ein
+  vorgerechnetes Beispiel). Skripte verbessern, sie tragen keinen Inhalt. Ausnahme wie heute: die Treemap der Umfangskarte (daneben bleibt
+  das Bild `umfang.svg`).
+* **URLs bleiben.** Jede heutige Adresse liefert dieselbe Seite (Abschnitt 3f).
+* **Keine UI-Bibliothek** (React, Vue, Svelte) im ersten Durchgang: Astro-Komponenten und schlichtes TypeScript reichen für Menü,
+  Tabellen, Suche und Rechner. Eine kleine Bibliothek (etwa Preact) kommt nur dazu, wenn eine Insel wirklich Zustand im Browser braucht,
+  und dann als eigene Entscheidung.
+
+## 3. Zielarchitektur
+
+```
+Lean-Quellen ──lake──▶ API-Index, Prüfungsausgaben ─┐
+site/*.md, site/*.json, stand.json, quellen/ ───────┤
+                                                    ▼
+                        Python: site/daten.py (heute build.py)
+                        prüft (API-Namen, Zählungen, Zitate) und schreibt
+                                                    ▼
+                        web/.daten/*.json   (erzeugt, nicht eingecheckt)
+                                                    ▼
+                        Astro: web/  (Schema prüfen, Seiten bauen, Vite bündelt TS/CSS)
+                                                    ▼
+                        web/dist/  + docs/ (doc-gen4, wie bisher lokalisiert) + leanviz/
+                                                    ▼
+                        Gate auf dist/ (Links, Größe, fremde Server, Gleichstand)  ──▶  GitHub Pages
+```
+
+### 3a. Wer macht was
+
+| Aufgabe | Heute | Danach |
+|---|---|---|
+| Namen in Code-Schrift gegen die API auflösen, Fehlerliste | `build.py` | **Python** (unverändert, bricht vor Astro ab) |
+| Lean-Code hervorheben, Namen im Code verlinken | Pygments in `build.py` | **Python**, als HTML-Fragment im JSON |
+| Markdown der Textseiten (`site/*.md`, Dateiköpfe der Fälle, Fragen, Befunde …) | Python-Markdown | **Python** im ersten Durchgang (HTML-Fragment); Umzug nach Astro nur, wenn es sich lohnt (Frage 8.4) |
+| Zählungen, Status je Paragraph, Abdeckung, Themenzuordnung | Python | **Python**, als Zahlen und Felder im JSON |
+| Seitengerüst, Menü, Inhaltsverzeichnis, Fuß | `seite()`, `menue()` | **Astro** (`Seite.astro`, `Menue.astro`); `MENUE` kommt als `menue.json` aus Python oder zieht nach `web/src/menue.ts` (Frage 8.5) |
+| Tabellen (Gesetze, Paragraphen, Steuern, Grundrechte, Richtlinien, Module) | HTML-Zeichenketten in vier Dateien | **Astro**: eine Komponente `Tabelle.astro` mit Spaltenbeschreibung (Sortierart, Filter, Einheit) |
+| Übersichtskarten (Themen, Fälle, Fragen, Spannungen, Fehler) | `uebersicht_karten_html` | **Astro** (`Karten.astro`) aus Daten |
+| Umfangskarte (Treemap) | `tools/umfang_karte.py` schreibt HTML, JS und Daten in eine Seite | Rechnen (Squarify, Abdeckung) in **Python** → `umfang.json`; Zeichnen und Zoomen als **TS-Insel**, Daten nachgeladen |
+| Suchverzeichnis | `SUCHE` in `build.py` → `suche.json` | **Astro**-Endpunkt `suche.json.ts` aus denselben Seitendaten |
+| Prüfungsseiten (Ausprobieren) | `build.py` liest Lean-Datei und Ausgabe | **Python** liefert Eingabe, Befehl und Ausgabe als Felder |
+| doc-gen4 lokalisieren (`docs_lokal`) | `build.py` | **Python**, unverändert, als eigener Schritt nach dem Astro-Bau |
+
+Faustregel: Was etwas über das Recht, die Quellen oder den Lean-Code **weiß oder prüft**, bleibt in Python und ist mit den bestehenden
+Tests abgedeckt. Was nur **darstellt**, kommt nach Astro.
+
+### 3b. Die Schnittstelle: JSON mit Schema
+
+* Python schreibt nach `web/.daten/` (in `.gitignore`): `seiten.json` (Textseiten: Pfad, Titel, Menüpunkt, Inhaltsverzeichnis,
+  HTML-Fragment), `gesetze/<kurz>.json` (Gliederung mit Status je Paragraph), `gesetze.json` (Liste aller Gesetze mit Anteil und Zahl im
+  Modell), `steuern.json`, `grundrechte.json`, `richtlinien.json`, `umfang.json`, `menue.json`, `kennzahlen.json`, `stand.json`.
+  Die genaue Aufteilung ergibt sich in U1/U3; Regel: eine Datei je Seitenart, große Sammlungen (Gesetze) eine Datei je Einheit.
+* Astro liest sie über Content Collections (`file()`- und `glob()`-Lader in `web/src/content.config.ts`) mit einem **Zod-Schema** je
+  Datei. Weicht Python vom Schema ab (Feld fehlt, falscher Typ, unbekannter Status), bricht der Bau ab. Das Schema ist damit die
+  Dokumentation der Schnittstelle. Ob ein Schemafehler in Astro 7 den Bau wirklich mit Ausgang ≠ 0 beendet, prüft U1 ausdrücklich
+  (die Doku sagt nur „hilfreiche Fehlermeldung“).
+* HTML-Fragmente aus Python werden mit `set:html` eingesetzt. Sie stammen nur aus dem Repository (Markdown, Lean), nie aus Eingaben
+  von außen; Python maskiert wie heute.
+* Versionsfeld `"format": 1` in jeder Datei, damit eine Änderung der Schnittstelle auf beiden Seiten sichtbar wird.
+
+### 3c. Verzeichnisse
+
+```
+web/                         Astro-Projekt (eigenes package.json, getrennt von Lean)
+  package.json  pnpm-lock.yaml  astro.config.mjs  tsconfig.json  .npmrc
+  src/content.config.ts      Schemas der JSON-Dateien aus Python
+  src/layouts/Seite.astro    Kopf, Menü, Suche, Hell/Dunkel, Fuß (heute seite() in build.py)
+  src/components/            Tabelle, Karten, Status, LeanCode, Inhaltsverzeichnis, Umfangskarte …
+  src/pages/                 Routen; [...pfad].astro für Textseiten, gesetze/[kurz].astro usw. mit getStaticPaths
+  src/scripts/               aus seite.js: menue.ts, modus.ts, suche.ts, tabelle.ts, bild.ts, rechner/*.ts, karte.ts
+  src/styles/style.css       heute site/style.css (später je Komponente geteilt, wo es sich lohnt)
+  public/                    favicon.svg, logo.svg, schriften/, umfang.svg, dot/
+  .daten/                    erzeugt von Python, nicht eingecheckt
+site/                        bleibt die Quelle der Texte und Daten (*.md, *.json, fehler/, pruefungen/ …)
+site/daten.py                heute site/build.py, schreibt JSON statt HTML
+```
+
+Warum ein Unterordner und nicht die Wurzel: Das Repository ist zuerst ein Lean-Projekt. `web/` hält `node_modules`, Lockfile und
+Konfiguration zusammen, und die Lean-Arbeit (Gate ohne Webseite) braucht kein Node.
+
+### 3d. Komponenten und Skripte
+
+* **`Seite.astro`** ersetzt `seite()`: Titel, Kopf, `<nav id="menue" popover>`, Suche, Modus-Schalter, Inhaltsverzeichnis, Fuß. `modus.js`
+  bleibt ein kleines Skript im `<head>` **vor** dem ersten Zeichnen (als `is:inline`), damit nichts hell aufblitzt; der Schlüssel `theme`
+  bleibt derselbe wie in doc-gen4.
+* **`Tabelle.astro`** bekommt Zeilen und eine Spaltenbeschreibung (`{titel, art: "text"|"zahl", filter: "text"|"wahl"|"zahl"|null,
+  einheit?, wert?, wahl?}`) und erzeugt dasselbe Markup wie heute (`table.sortierbar`, `data-filter`, `data-wert`, `aria-sort`,
+  Gruppenzeilen mit `data-tiefe`). Das Skript `tabelle.ts` hängt an der Komponente, Vite bündelt es also nur auf Seiten mit einer solchen
+  Tabelle. Die Regel „Sortierbare Tabellen“ in AGENTS.md 3c wird auf die Komponente umgeschrieben.
+* **Rechner der Startseite** (Wohnhaus, Einkommensteuer, Nationalrat): je eine Komponente, das Skript wird erst geladen, wenn der Rechner
+  sichtbar wird (Abschnitt 3e). Die Regeln bleiben aus den Lean-Dateien abgeschrieben wie heute; ein Test vergleicht die TS-Rechnung mit
+  den Lean-Werten aus einer kleinen Tabelle (wie `verify/golden/`), damit beide nicht auseinanderlaufen.
+* **Keine Hydrierung ohne Grund:** Astro-Komponenten erzeugen reines HTML. Skripte sind schlichte Module (`<script>` in der Komponente,
+  von Vite gebündelt und je Seite nur einmal eingebunden).
+
+### 3e. Lazy Loading: was wann geladen wird
+
+| Teil | Heute | Danach |
+|---|---|---|
+| Menü, Hell/Dunkel, Stapeltabellen | in `seite.js`, jede Seite | kleines Grundmodul je Seite (Ziel: unter 5 KB) |
+| Sortieren und Filtern | in `seite.js`, jede Seite | `tabelle.ts`, nur auf Seiten mit `Tabelle.astro` |
+| Suche | Verzeichnis beim ersten Tippen, Code immer | Code und Verzeichnis beim ersten Fokus auf das Suchfeld (`import()`) |
+| Bildansicht | in `seite.js`, jede Seite | nur auf Seiten mit Bildern im Text |
+| Rechner der Startseite | in `seite.js`, jede Seite | je Rechner ein Modul, geladen bei Sichtbarkeit (`IntersectionObserver` + `import()`) |
+| Umfangskarte | 1,75 MB Daten im HTML | HTML klein, `umfang.json` und `karte.ts` bei Sichtbarkeit; ohne JS das Bild `umfang.svg` |
+| Lange Tabellen (`gesetze/alle.html`) | vollständig im HTML | bleibt vollständig im HTML (Suchmaschinen, ohne JS lesbar); nur das Skript wird nachgeladen |
+
+Vite teilt den Code selbst in Stücke (`import()` erzeugt eigene Dateien mit Hash im Namen); die Stücke kommen von der eigenen Seite.
+Zahlen zum Vergleich misst U2 (Bytes JS je Seite vorher und nachher).
+
+### 3f. URLs und Links
+
+* `build.format: 'file'` erzeugt `seite.html` statt `seite/index.html`; damit bleiben alle Adressen gleich (für verschachtelte Pfade wie
+  `gesetze/abgb/zwoelftes-hauptstueck-….html` prüft U1 das ausdrücklich).
+* Heute sind alle Links **relativ** (`basis = "../"`), die Seite läuft unter jedem Pfad. Astro baut wurzelrelative Links mit `base`
+  (`/austrian-law-lean/`). Das passt zu GitHub Pages; lokal heißt es `pnpm preview` statt Dateien direkt zu öffnen. Ob relative
+  Links mit vertretbarem Aufwand gehen (eigener Helfer `href()`), klärt U1 (Frage 8.3).
+* Die Weiterleitung `dot.html` → `diagramme/ablaeufe.html` bleibt (Astro `redirects` oder eine kleine Seite).
+* `docs/` und `leanviz/` werden nach dem Astro-Bau in `dist/` kopiert (nicht über `public/`, das wäre bei Tausenden Dateien langsam);
+  `docs_lokal` läuft danach wie heute.
+* **Leerraum:** Astro 7 verdichtet HTML standardmäßig (`compressHTML: 'jsx'`), dabei verschwindet der Leerraum zwischen Inline-Elementen
+  (`<a>…</a> <code>…</code>` würde zusammengeschrieben). Für deutsche Fließtexte mit vielen Links und Code ist das falsch; U1 setzt die
+  Einstellung so, dass Leerraum erhalten bleibt, und die Gleichstand-Prüfung fängt Abweichungen.
+
+## 4. Werkzeuge und Abhängigkeiten
+
+* **Node.js 24** (aktuelle LTS; Astro 7 braucht mindestens 22.23.4), festgehalten in `web/.nvmrc` und `engines`. **pnpm** über Corepack,
+  Version im Feld `packageManager` von `web/package.json`.
+* **Astro 7** (heute 7.5.1), **TypeScript**, `@astrojs/check` für die Typprüfung. Sonst nichts im ersten Durchgang. Versionen exakt
+  festgelegt (`save-exact`), `pnpm-lock.yaml` eingecheckt, in CI `pnpm install --frozen-lockfile`.
+* **Lieferkette klein halten:** pnpm führt Installationsskripte von Paketen nur für ausdrücklich erlaubte Pakete aus
+  (`onlyBuiltDependencies`, etwa `esbuild`); neue Paketversionen erst nach einer Wartezeit (`minimumReleaseAge`, Frage 8.6).
+  Jede neue Abhängigkeit braucht eine Zeile Begründung im PR.
+* **Bilder:** Die Seite optimiert keine Bilder. Astro nimmt dafür standardmäßig `sharp`; U1 prüft, ob der Durchreich-Dienst ohne `sharp`
+  genügt, damit keine native Bibliothek installiert werden muss.
+* **Python** bleibt wie heute (Markdown 3.7, Pygments 2.21, Aufruf über `uv run --no-project --with …` wo nicht installiert).
+* **Ein Befehl für alles:** `web/package.json` bekommt `pnpm bau` (Python-Export, Astro-Bau, docs/leanviz kopieren) und `pnpm vorschau`;
+  die Shellskripte unter `verify/` rufen ihn auf, damit AGENTS.md 3 nur einen Weg kennt.
+
+## 5. Gate und CI
+
+| Prüfung | Heute | Danach |
+|---|---|---|
+| API-Auflösung (`verify/check_links.sh`) | `build.py --check-only` | `site/daten.py --pruefen` (dieselbe Logik, braucht kein Node; bleibt im Lean-Workflow schnell) |
+| Schnittstelle | – | Zod-Schemas beim Astro-Bau, `astro check` für Typen |
+| Links in der Ausgabe | nur API-Namen | **neu:** jeder interne Link und Anker in `dist/` zeigt auf etwas, das es gibt (kleines Skript über `dist/`) |
+| Nichts von fremden Servern | `docs_lokal` für doc-gen4 | **neu:** Prüfung über `dist/`: kein `src`/`href` von Skript, Stil, Schrift, Bild auf eine fremde Adresse; Verweise (`<a>`) sind erlaubt |
+| Seitengröße (`verify/check_seitengroesse.sh`) | misst `_site/` | misst `dist/`, Regeln aus AGENTS.md 3b unverändert; zusätzlich ein Hinweis, wenn eine Seite mehr als einen festen Betrag JS lädt (Hinweis, kein Fehler) |
+| `verify/test_gesetze.py`, `test_richtlinien.py`, `grundrechte_karte.py --pruefen` | prüfen Python und HTML | prüfen das JSON (Zahlen gegen `stand.json`); was am HTML hing, übernimmt die Gleichstand-Prüfung bzw. ein Test über `dist/` |
+| Schnappschüsse der Prüfungsausgaben | unabhängig von der Seite | unverändert |
+| Gleichstand (nur während der Umstellung) | – | **neu:** beide Bauten vergleichen: gleiche URL-Menge, gleicher sichtbarer Text je Seite (normalisiert), Liste der Unterschiede; fällt nach U5 weg |
+
+**CI:** `docs.yml` und `lean.yml` bekommen `actions/setup-node` (Node aus `web/.nvmrc`), Corepack und einen Cache für den pnpm-Speicher.
+Der Lean-Workflow braucht Node nur für die Schritte, die die Seite bauen (Größenwächter, Links in der Ausgabe); die API-Auflösung läuft
+ohne. Bauzeit: Astro für rund 1700 Seiten liegt erfahrungsgemäß im Bereich von Sekunden bis wenigen Minuten, klein gegen doc-gen4 und
+LeanViz; U2 misst es.
+
+## 6. Reihenfolge der Umstellung
+
+Jeder Schritt ist ein eigener PR mit grünem Gate. Bis U5 veröffentlicht weiter der alte Bau.
+
+* **U0 – dieses Konzept** (PR nur mit dieser Datei und einem Eintrag in DEVELOPMENT.md).
+* **U1 – Gerüst und Spike.** `web/` mit Astro, pnpm, TypeScript, `Seite.astro`, Schema für `seiten.json`; `build.py` schreibt zusätzlich
+  `web/.daten/seiten.json` (Textseiten als Fragment). Ziel: drei Seiten (Startseite, `impressum.html`, eine Fallseite) sehen gleich aus.
+  Dabei klären: `build.format: 'file'` mit verschachtelten Pfaden, relative Links (8.3), Leerraum (`compressHTML`), Schemafehler bricht
+  den Bau ab, `sharp` vermeidbar, Telemetrie aus. Ergebnis als kurzer Bericht unten in dieser Datei.
+* **U2 – alle Textseiten über Astro** (Seiten aus `SEITEN`, Fälle, Fragen, Praxisfälle, Befunde, Spannungen, Fehler, Prüfungen, Diagramme,
+  Leserseiten): rund 1500 der 1676 Seiten, alle noch mit Python-Fragment. Gleichstand-Prüfung in CI (nicht blockierend: sie listet
+  Unterschiede, bis sie sauber ist). Messung: Bauzeit, Bytes JS je Seite.
+* **U3 – Tabellen und Listen als Daten.** `Tabelle.astro`, `Karten.astro`; Gesetze (`gesetze/*.json`, `alle.html`, Paragraphentabellen),
+  Steuern, Grundrechte, Richtlinien, Modultabellen unter `inhalt/`. Python liefert Zeilen statt HTML; die HTML-Teile von
+  `tools/gesetze_seite.py`, `tools/richtlinien_seite.py`, `tools/grundrechte_karte.py` und die Steuertabellen in `build.py` entfallen.
+  Reihenfolge: zuerst Gesetze (größter Gewinn, klarste Daten), dann Steuern, Grundrechte, Richtlinien, Module.
+* **U4 – Skripte und Lazy Loading.** `seite.js` in Module zerlegen (Abschnitt 3e), Umfangskarte mit nachgeladenen Daten, Suche als
+  Endpunkt und nachgeladen, Rechner als Inseln samt Test gegen Lean-Werte.
+* **U5 – Umschalten.** Gleichstand sauber (oder jede Abweichung begründet), `docs.yml` veröffentlicht `web/dist/`, Gate-Skripte zeigen auf
+  `dist/`, AGENTS.md 3, 3b, 3c, CONTRIBUTING.md und DEVELOPMENT.md auf den neuen Weg umgeschrieben. Der HTML-Teil von `build.py` fällt weg,
+  die Datei heißt danach `site/daten.py`.
+* **U6 – Nacharbeiten nach Bedarf** (eigene Entscheidungen, nicht Teil der Umstellung): Markdown der Textseiten nach Astro (8.4),
+  Volltextsuche, Zustand von Sortierung und Filter in der URL, Sortieren auch in der gestapelten Telefonansicht, Aufteilung von
+  `style.css` je Komponente.
+
+## 7. Risiken
+
+* **Zwei Sprachen im Bau.** Wer an der Seite arbeitet, braucht Python und Node. Gemildert durch einen Befehl (`pnpm bau`), klare
+  Faustregel (3a) und dadurch, dass die Lean-Arbeit ohne Node auskommt.
+* **Lieferkette von npm.** Astro zieht viele Pakete nach sich. Gemildert durch Lockfile, exakte Versionen, erlaubte Installationsskripte,
+  Wartezeit für neue Versionen und keine weiteren Abhängigkeiten ohne Begründung. Im Browser landet nur, was Vite bündelt.
+* **Schnelle Hauptversionen von Astro** (6 und 7 kurz hintereinander, jeweils mit Brüchen wie neuer Markdown-Verarbeitung, Vite-Wechsel,
+  Verdichtung des HTML). Gemildert dadurch, dass Astro hier wenig tut (kein Markdown, keine Bilder, keine Inseln mit Bibliothek); ein
+  Wechsel der Hauptversion ist ein eigener PR mit Gleichstand-Prüfung gegen den letzten Bau.
+* **Stille Unterschiede beim Umbau** (fehlende Seite, verlorener Abschnitt, anderer Leerraum). Gemildert durch die Gleichstand-Prüfung und
+  den Linkprüfer über `dist/`.
+* **Wurzelrelative Links** binden die Seite an den Pfad `/austrian-law-lean/`. Ein Umzug auf eine eigene Domain ist eine Zeile in
+  `astro.config.mjs`, das Öffnen einzelner Dateien ohne Server geht aber nicht mehr (8.3).
+
+## 8. Offene Entscheidungen (für Harald)
+
+1. **Node-Version:** Vorschlag Node 24 LTS (lokal schon da, in CI über `setup-node`).
+2. **Ort des Astro-Projekts:** Vorschlag `web/` (Abschnitt 3c). Alternative: Wurzel des Repositorys.
+3. **Relative oder wurzelrelative Links:** Vorschlag wurzelrelativ mit `base`, wie Astro es vorsieht; relative Links nur, wenn U1 zeigt,
+   dass ein kleiner Helfer genügt.
+4. **Markdown der Textseiten:** Vorschlag im ersten Durchgang in Python lassen (API-Auflösung, Pygments, RIS-Links hängen daran, und
+   Astro 7 hat die Markdown-Verarbeitung gerade gewechselt); später neu entscheiden.
+5. **Menü (`MENUE`):** in Python lassen (der Bau prüft heute, dass jede Hauptseite genau einmal darin steht) oder nach TypeScript ziehen.
+   Vorschlag: in Python lassen, als `menue.json`, bis U5.
+6. **Wartezeit für neue npm-Versionen** (`minimumReleaseAge`): Vorschlag sieben Tage.
+7. **Gleichstand-Prüfung:** blockierend ab wann? Vorschlag: ab U3 blockierend für Seiten, die schon sauber sind.
+
+## 9. Was in DEVELOPMENT.md und AGENTS.md geändert wird
+
+* **Jetzt (U0):** DEVELOPMENT.md bekommt den Abschnitt „Webseite: Umstieg auf Astro“ mit der Entscheidung und dem Verweis hierher; der
+  Absatz „Webseite aus dem Repository“ sagt, dass `site/build.py` bis zum Abschluss baut.
+* **Mit U1:** DEVELOPMENT.md hält die Werkzeuge fest (Node 24, pnpm, Astro, TypeScript, keine UI-Bibliothek) und den lokalen Aufruf.
+* **Mit U5:** AGENTS.md 3 (Gate-Befehle), 3b (Größenwächter auf `dist/`), 3c (Menü, sortierbare Tabellen als Komponente, Prüfung auf
+  fremde Server), CONTRIBUTING.md (lokaler Bau) und die Kopfkommentare der Werkzeuge werden umgeschrieben.
