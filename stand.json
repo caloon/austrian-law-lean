@@ -11837,22 +11837,6 @@
       ]
     },
     {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "274",
-      "dokumentnummer": "NOR40269689",
-      "dateien": [
-        "AustrianLawLean/ABGB/Erwachsenenschutz.lean"
-      ],
-      "notiz": "gilt laut RIS bis 31.12.2028 (Abs 5 aufgehoben durch BGBl I 25/2025); NOR40272240 ab 2029-01-01: Abs 1 bis 4 wörtlich gleich, Abs 5 (Notar oder Rechtsanwalt vor allem bei vorwiegend Rechtskenntnissen) kehrt zurück (§ 1503 Abs 27, NOR40279769; bis 31.12.2028 steht der Inhalt in § 275 Abs 1, NOR40269690, ab 2029 NOR40272241); das Modell nutzt Abs 1 bis 4, Modell unverändert",
-      "bekannt": [
-        "NOR40272240",
-        "NOR40269690",
-        "NOR40272241"
-      ]
-    },
-    {
       "kurz": "PatVG",
       "gesetzesnummer": "20004723",
       "art": "§",
@@ -74847,6 +74831,533 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "274",
+      "dokumentnummer": "NOR40269689",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ],
+      "notiz": "gilt laut RIS bis 31.12.2028 (Abs 5 aufgehoben durch BGBl I 25/2025); NOR40272240 ab 2029-01-01: Abs 1 bis 4 wörtlich gleich, Abs 5 (Notar oder Rechtsanwalt vor allem bei vorwiegend Rechtskenntnissen) kehrt zurück (§ 1503 Abs 27, NOR40279769; bis 31.12.2028 steht der Inhalt in § 275 Abs 1, NOR40269690, ab 2029 NOR40272241); das Modell nutzt Abs 1 bis 4, Modell unverändert; Abs 4 ergänzt in ErwachsenenvertretungBestellung",
+      "bekannt": [
+        "NOR40272240"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40193007",
+      "hash": "sha256:027f0c7cb786bf48a7144fc421163973e899da946cf9d084b968e53fc2e2a532",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40193019",
+      "hash": "sha256:06e51689c67025e5a65bb5dbcf5d5acecff0a1f5b0b15785e92ca5ec92634060",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "225a",
+      "dokumentnummer": "NOR40277958",
+      "hash": "sha256:cc5e8893a8dfa4fe7575c461d2cef5a7d7e9ae68bc62559c75ecc965ee68066b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40146840",
+      "hash": "sha256:bdf4369cfeaedbfe502cb509edc0181dd4d55739cc4e51dc65fa52d3d2b7ab3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40146841",
+      "hash": "sha256:fd1d44ba57717378ee343d64c91ac65444387d48a26a6f67c9f0a71430443973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40193020",
+      "hash": "sha256:3a3650a362244371e6c452fc4fe4de036ee6ca2903ca6c31697f9e9500899c42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40193021",
+      "hash": "sha256:b96d1bd8c22dd2211f43f99c266fb72642811a99d0fe5b3f42438bff63088789",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeEntschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40193022",
+      "hash": "sha256:0e75ce68f77f2aa24f79c6f01c36514843fb38c8adfcd661faa22f04e83d09c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeEntschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "214",
+      "dokumentnummer": "NOR40204922",
+      "hash": "sha256:c1add99b126d0a2e14e533de312b36080a5d34dc7a9c34732538d8220513fc14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40193016",
+      "hash": "sha256:87de261f59c4b1a8d825a7c8d67b6124cb12551187dc4c8d1e9d2d394b13d283",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "223",
+      "dokumentnummer": "NOR40193017",
+      "hash": "sha256:1ca515eb78faa06ad144782edd029b74dafa3cdf21c3d19845aeeb4ec60ea8e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "224",
+      "dokumentnummer": "NOR40193018",
+      "hash": "sha256:0bed3c54736d885bac1057b4974cd63c1b543539dee73aea1c7008633ced3d08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR40193009",
+      "hash": "sha256:7830ca491fc2896c52f7084213d7f0e8b6bc981d2dbb91d5e0da3b4017506eed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR40193010",
+      "hash": "sha256:36ae29b81f83ff1465ce9b117f045d9640c9b4ead1965afef6ad445ab05851aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40193011",
+      "hash": "sha256:81fe2da8abc4e2fef3463d61ebaf3c3379b89a0b3d307ad2336fc8598b94a838",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR40193015",
+      "hash": "sha256:d1240ef50a0babd60a3fa55ccefabb2d2dd99dc2666bb68d9829b72095b0da80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40146846",
+      "hash": "sha256:6417f2d6b90b6b716e4dc4d372a05990486d77f54074fcacfe0ed60a38a981a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "233",
+      "dokumentnummer": "NOR40172812",
+      "hash": "sha256:c715eb6764c90fc15085686127bf97305fe2ace732df23c5c227e59d77228fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "234",
+      "dokumentnummer": "NOR40146848",
+      "hash": "sha256:2fff2c7d40190c23c19ee8c44891318f7edb611b9e459caa18643f62489e6014",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR40146849",
+      "hash": "sha256:a11dca23ffbea66265c340841c5cf786612bae5b8f2e98941e64071eb5424c02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR40193045",
+      "hash": "sha256:ea59613e54bb989eacbaea7449903b6c81e727566071251597255bbc2acf3d2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR40193046",
+      "hash": "sha256:2841458e538a0380e7b8630870ee5762aaa570a73cef8fb8cce6ecd2896a7ca4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR40193047",
+      "hash": "sha256:9bef2c90884e2b6d1c9c55500d48a8da84a0c61e1319d0a71c0fafd152c13740",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40193049",
+      "hash": "sha256:f57ccef5dd3726f8f667120eda06f51a071007b545395a87621785d233d7bb9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40193050",
+      "hash": "sha256:e41b2cd1eeb2a855c19adfeb22f2afdbe006f38ae303c5eafb9c395f082281e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR40193053",
+      "hash": "sha256:e1a285f31484c01b0fc88225dbff69f3eb388f8500655c6791369a651db18ffc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40193054",
+      "hash": "sha256:52c5c3e469dcfea340cfcee790ee1d9ef5f2c62f005446dde3c7a2fa97f3f2aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40204923",
+      "hash": "sha256:9a5196628bb6f38c27fa28f23a0abd52f2faff8c62cc9ca7c15a6406df0d2e41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40193056",
+      "hash": "sha256:edc4ebae684863a4c0d22241b1375542c27dcf8b5f8509bc2ba007843b27bc87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40193057",
+      "hash": "sha256:fbf24c2806c9deb2936893eafb3e31620f5d29ec1c569d86db50c91953eac482",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40193065",
+      "hash": "sha256:9b6e8b90e54f187ee30d8f723e33800e66a0f9a3e3d9bab38f35ac739a296129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "261",
+      "dokumentnummer": "NOR40193067",
+      "hash": "sha256:062576545ada7c691b8fb13143549c19372601328e406ab3224a105e2960603b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR40193071",
+      "hash": "sha256:81e6ce1ffc584f452559989e91f85c62bef5ed80b98d131d54d90977402795d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "272",
+      "dokumentnummer": "NOR40193027",
+      "hash": "sha256:eaac622d398f3b528c5f93a0fbd5b66f524bd523c0cab5aac4b7aaa10d09de6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR40193028",
+      "hash": "sha256:a75dbe5a5b37a96aeccb1552f10d6af8e96db8a918b6e42f29cb295ed6f7c00d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "275",
+      "dokumentnummer": "NOR40269690",
+      "hash": "sha256:c300546e10a8c3e78901dd4885ac594392fc2fd29d58cda3d0fcbdc4a403459b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ],
+      "notiz": "gilt laut RIS vom 2025-07-01 bis 2028-12-31 (Fassung mit zwei Ablehnungsgründen, BGBl I 25/2025); davor NOR40193030, ab 2029-01-01 NOR40272241 (drei Ablehnungsgründe); das Modell bildet beide Fassungen ab (kannAblehnen)",
+      "bekannt": [
+        "NOR40193030",
+        "NOR40272241"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "276",
+      "dokumentnummer": "NOR40193031",
+      "hash": "sha256:61a1716032fd7c58da55eb86256018faec6fa420abcfe2f97bfa2f48d02d81a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterEntschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR40193032",
+      "hash": "sha256:63449f98eb40a360b6b4271d2f29f745cb2ac7f06d31343027e9a6f1d49a5460",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR40193033",
+      "hash": "sha256:b67a9a736ab7a2b154e7f646c3890f6f63d50ee926937ca3bf5b947e184c0f6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
       "kurz": "IVF-Fonds-Gesetz",
       "gesetzesnummer": "10005158",
       "art": "§",
@@ -95541,6 +96052,326 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/RATG/Tarif.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §213",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §225",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §225a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §226",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeAndere.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §227",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §228",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeHaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §229",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeEntschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §230",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ObsorgeEntschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §214",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §222",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §223",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §224",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/KindesvermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §215",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §216",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §217",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §221",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/MuendelgeldAnlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §232",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §233",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §234",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §235",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §239",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §240",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §241",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §243",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §244",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungGrundsaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §247",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §248",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §249",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §250",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §251",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §259",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §261",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §265",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §272",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §273",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §274",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §275",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertretungBestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §276",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenvertreterEntschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §277",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §278",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kuratel.lean"
       ]
     }
   ],
