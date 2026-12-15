@@ -1809,3 +1809,5 @@ import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
+import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.RATG.Tarif
