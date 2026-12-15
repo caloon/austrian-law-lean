@@ -33,31 +33,34 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 608 Abs 2 „nichts anderes verfügt“: Der Wortlaut nennt keine anderen Zeitpunkte; das Modell nimmt den verfügten Zeitpunkt als Eingabe.
 * § 609 „nach dem Willen des Verstorbenen“: Wie dieser Wille festgestellt wird, regelt § 614 (`ABGB.NacherbschaftAuslegungErloeschen`); das Modell nimmt ihn als Eingabe.
 * § 610 Abs 1 „im Zweifel“ und „über die Verlassenschaft zu testieren“: Der Wortlaut nennt Verbote und Gebote, die die ganze Verlassenschaft betreffen; ob auch Teile gemeint sind, sagt er nicht.
+* § 610 Abs 1 „zugunsten einer bestimmten Person“: Der Wortlaut erfasst das Gebot nur, wenn es zugunsten einer bestimmten Person ergeht; ein Gebot ohne bestimmte Person nennt er nicht (das Modell gibt dafür keine Aussage; RS0012351 deutet ein Testiergebot sinngemäß in eine Substitution »zugunsten der zu bedenkenden Personen« um, ohne darüber hinaus etwas zu verlangen).
+* § 609 „nach dem Willen des Verstorbenen nur das erhalten soll, was beim Ableben des Vorerben noch übrig ist“: § 609 definiert die Nacherbschaft auf den Überrest; das Modell führt die Art der Nacherbschaft als Eingabe (voll oder Überrest) und prüft den Tatbestand nicht; der Wille wird nach § 614 festgestellt.
 * § 611 gegen § 612 „Zeitpunkt“: § 611 spricht vom „Zeitpunkt der Errichtung der Nacherbschaft“, § 612 vom „Zeitpunkt der Errichtung der letztwilligen Verfügung“; ob beide Zeitpunkte dasselbe meinen, sagt der Wortlaut nicht. Das Modell nimmt beide als denselben Zeitpunkt.
 * § 611 „bereits gezeugt (§ 22) oder geboren“: Der Wortlaut sagt nicht, ob der Tag der Zeugung oder der Errichtung selbst zählt; das Modell führt den Tag der Zeugung und den der Errichtung als Zahlen und zählt Gleichheit als Zeitgenossenschaft.
 * § 612 „Nacherbfälle“: RS0012544 spricht noch von „Grad“ und „Erbfolgefällen“ und zählt den Instituten (Erstberufenen) mit; das Modell zählt nur die Nacherben, die keine Zeitgenossen sind, und folgt damit RS0012543 und RS0012544.
 * § 612 „Geld und anderen beweglichen Sachen“ gegen „unbeweglichen Sachen“: Der Wortlaut sagt nichts über Ersatzsachen; RS0012546 hält Kapital an Stelle unbeweglichen Vermögens in der Grenze für unbewegliche Sachen. Das Modell führt es als eigenen Fall (Gut612).
-* § 613 Abs 2 „Verfügungen“: Der Wortlaut spricht von Verfügungen allgemein, Abs 4 für den Überrest ausdrücklich von Verfügungen „unter Lebenden“. Ob Abs 4 auch Verfügungen von Todes wegen erlaubt, sagt der Wortlaut nicht; das Modell lässt sie nach Abs 2 prüfen.
+* § 613 Abs 2 „Verfügungen“: Der Wortlaut spricht von Verfügungen allgemein, Abs 4 für den Überrest ausdrücklich von Verfügungen „unter Lebenden“. Ob Abs 4 auch Verfügungen von Todes wegen erlaubt, sagt der Wortlaut nicht. Das Modell gibt für eine Verfügung von Todes wegen bei der Nacherbschaft auf den Überrest, die weder Zustimmung noch einen Zweck des Abs 2 hat, keine Aussage (`none`); bei der vollen Nacherbschaft sind nach Abs 2 („sonst nur“) nur Zustimmung und die drei Zwecke zulässig.
+* § 613 Abs 1 „das eingeschränkte Eigentumsrecht mit den Rechten und Verbindlichkeiten eines Fruchtnießers“: Das Modell bildet nur ab, wie weit Verfügungen des Vorerben reichen (Abs 2, 4); die Rechte und Verbindlichkeiten eines Fruchtnießers im Einzelnen (§§ 509 ff, auch RS0012549) sind nicht modelliert.
 * § 613 Abs 3 „im Zweifel“: wie bei § 608 Abs 1.
 * § 613 Abs 2 „ordentliche Verwaltung“, „Schäden“: unbestimmte Begriffe; das Modell nimmt den Zweck als Eingabe.
 
 ## Befunde
 
 * **§ 608: Der Nacherbfall tritt mit dem Tod des Vorerben ein, wenn der Verstorbene nichts anderes verfügt hat (`nacherbfall_ist_tod_im_zweifel`, `nacherbfall_verfuegt_geht_vor`); der Nacherbe ist im Zweifel auch Ersatzerbe (`nacherbe_im_zweifel_ersatzerbe`).**
-* **§ 610: Ein Testierverbot wird im Zweifel in eine Nacherbschaft auf den Überrest zugunsten der gesetzlichen Erben umgedeutet, ein Testiergebot in eine zugunsten der bestimmten Person (`umdeutung610_im_zweifel`, `umdeutung610_nur_im_zweifel`); ein Veräußerungsverbot schließt das Testieren im Zweifel nicht aus (`veraeusserungsverbot_schliesst_testieren_nicht_aus`).**
+* **§ 610: Ein Testierverbot wird im Zweifel in eine Nacherbschaft auf den Überrest zugunsten der gesetzlichen Erben umgedeutet, ein Testiergebot zugunsten einer bestimmten Person in eine zugunsten dieser Person (`umdeutung610_im_zweifel`, `umdeutung610_nur_im_zweifel`); ein Gebot ohne bestimmte Person erfasst der Wortlaut nicht (`gebot_ohne_person_keine_aussage`); ein Veräußerungsverbot schließt das Testieren im Zweifel nicht aus (`veraeusserungsverbot_schliesst_testieren_nicht_aus`).**
 * **§§ 611, 612: Zeitgenossen können unbeschränkt eingesetzt werden (`zeitgenossen_unbeschraenkt`); sind die Nacherben keine Zeitgenossen, sind zwei Nacherbfälle bei beweglichen Sachen und einer bei unbeweglichen Sachen zulässig (`beweglich_zwei_grade`, `unbeweglich_ein_grad`); Zeitgenossen zählen dabei nicht (`zeitgenossen_zaehlen_nicht`); der Tag der Errichtung selbst zählt als Zeitgenossenschaft (`zeitgenosse_grenze`).**
-* **§ 613: Der Vorerbe darf über Sachen der Verlassenschaft nur mit Zustimmung des Nacherben oder zu den genannten Zwecken verfügen (`voll_nur_mit_zustimmung_oder_zweck`, `zustimmung_genuegt`); bei einer Nacherbschaft auf den Überrest darf er unter Lebenden wie jeder Eigentümer verfügen (`ueberrest_unter_lebenden_frei`); der Überrest ist nie strenger als die volle Nacherbschaft (`ueberrest_nie_strenger`), aber er ist großzügiger (`ueberrest_strenger_nicht_umgekehrt`); die Ersatzsache wird im Zweifel Teil der Verlassenschaft (`ersatzsache_im_zweifel_nachlass`).**
+* **§ 613: Der Vorerbe darf über Sachen der Verlassenschaft nur mit Zustimmung des Nacherben oder zu den genannten Zwecken verfügen (`voll_nur_mit_zustimmung_oder_zweck`, `zustimmung_genuegt`); bei einer Nacherbschaft auf den Überrest darf er unter Lebenden wie jeder Eigentümer verfügen (`ueberrest_unter_lebenden_frei`), für Verfügungen von Todes wegen ohne Zustimmung und Zweck trifft § 613 dort keine Aussage (`ueberrest_von_todes_wegen_keine_aussage`); der Überrest ist nie strenger als die volle Nacherbschaft (`ueberrest_nie_strenger`), aber er ist großzügiger (`ueberrest_grosszuegiger`); die Ersatzsache wird im Zweifel Teil der Verlassenschaft (`ersatzsache_im_zweifel_nachlass`).**
 
-**Annahmen:** (1) Zeitpunkte sind ganze Zahlen (Tage); die Personen der Kette der Nacherben werden nur als „Zeitgenosse oder nicht“ geführt. (2) Zweck und Zustimmung bei Verfügungen des Vorerben, der verfügte Zeitpunkt des Nacherbfalls und der Wille des Verstorbenen sind Tatsachen und Eingaben ohne Voreinstellung. (3) „Im Zweifel“ folgt der Zweifelsregel aus `ABGB.ErsatzerbschaftRegeln`. (4) Eine Nacherbschaft ist „voll“ (volle fideikommissarische Substitution) oder „auf den Überrest“. (5) Die Zahl der Nacherbfälle wird als Zahl der Nacherben gezählt, die keine Zeitgenossen sind.
+**Annahmen:** (1) Zeitpunkte sind ganze Zahlen (Tage); die Personen der Kette der Nacherben werden nur als „Zeitgenosse oder nicht“ geführt. (2) Zweck und Zustimmung bei Verfügungen des Vorerben, der verfügte Zeitpunkt des Nacherbfalls und der Wille des Verstorbenen sind Tatsachen und Eingaben ohne Voreinstellung. (3) „Im Zweifel“ folgt der Zweifelsregel aus `ABGB.ErsatzerbschaftRegeln`; der Wille wird dort immer auf die Rechtsfolge bezogen, die die Funktion mit `true` ausweist (hier: der Nacherbe ist auch Ersatzerbe, das Testieren trotz Veräußerungsverbot ist erlaubt, die Ersatzsache wird Teil der Verlassenschaft, es wird auf den Überrest umgedeutet). (4) Eine Nacherbschaft ist „voll“ (volle fideikommissarische Substitution) oder „auf den Überrest“. (5) Die Zahl der Nacherbfälle wird als Zahl der Nacherben gezählt, die keine Zeitgenossen sind.
 
 ## Nicht modelliert
 
-* § 608: Die Rechtsstellung des Nacherben im Verlassenschaftsverfahren (RS0133655, RS0007905, RS0007939), Gesamtrechtsnachfolge (RS0012564), Anwartschaftsrecht (RS0012536).
-* § 609: Die Feststellung des Willens im Einzelfall (§ 614).
-* § 610: Umdeutung bei Teilverboten, Veräußerungsverbote und Verbücherung (RS0010780).
+* § 608 Abs 1 Satz 1: Die Ermächtigung, einen Erben so einzusetzen, dass er erst nach einem anderen erbt, ist die Begriffsbestimmung der Nacherbschaft; das Modell führt die Nacherbschaft als gegeben. § 608: Die Rechtsstellung des Nacherben im Verlassenschaftsverfahren (RS0133655, RS0007905, RS0007939), Gesamtrechtsnachfolge (RS0012564), Anwartschaftsrecht (RS0012536).
+* § 609: Der Tatbestand der Nacherbschaft auf den Überrest („nach dem Willen des Verstorbenen nur das erhalten soll, was beim Ableben des Vorerben noch übrig ist“) ist eine Begriffsbestimmung; das Modell führt die Art der Nacherbschaft als Eingabe (Nacherbschaft auf den Überrest) und prüft den Willen nicht, seine Feststellung im Einzelfall ist § 614.
+* § 610: Umdeutung bei Teilverboten, das Gebot ohne bestimmte Person über den Wortlaut hinaus (RS0012351), Veräußerungsverbote und Verbücherung (RS0010780).
 * § 611: Die Zeitgenossenschaft juristischer Personen (RS0012546 zur Stiftung: nur gelesen).
 * § 612: Posteritätskurator, Geburt als Bedingung (RS0041403, RS0041417, RS0041420).
-* § 613: Der Fruchtnießer (§§ 509 ff) im Einzelnen, Pflichtteilsansprüche (RS0012558), Vertretung (RS0012541), Grundbuch (RS0083797, RS0012539), Ersatzsachen im Einzelnen.
+* § 613: Abs 1 (das eingeschränkte Eigentumsrecht mit den Rechten und Verbindlichkeiten eines Fruchtnießers, §§ 509 ff, RS0012549) im Einzelnen, Pflichtteilsansprüche (RS0012558), Vertretung (RS0012541), Grundbuch (RS0083797, RS0012539), Ersatzsachen im Einzelnen, Verfügungen von Todes wegen beim Überrest (Abs 4 schweigt).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -68,12 +71,12 @@ open AustrianLawLean.ABGB.ErsatzerbschaftRegeln
 
 /-! ## Nacherbschaft und Nacherbfall (§ 608 ABGB) -/
 
-/-- § 608 Abs 1 Satz 2: Der Nacherbe ist im Zweifel auch Ersatzerbe. -/
+/-- § 608 Abs 1 Satz 2: Der Nacherbe ist im Zweifel auch Ersatzerbe (`true`). `w` ist der Wille des Verstorbenen, dass der Nacherbe auch Ersatzerbe ist. -/
 def nacherbeAuchErsatzerbe (w : WilleZweifel) : Bool := folgeImZweifel true w
 
 /-- **Befund (§ 608 Abs 1):** Bei unklarem Willen ist der Nacherbe auch Ersatzerbe; ein ausdrücklicher Wille geht vor. -/
 theorem nacherbe_im_zweifel_ersatzerbe :
-    nacherbeAuchErsatzerbe .unklar = true ∧ nacherbeAuchErsatzerbe .verneint = false ∧ nacherbeAuchErsatzerbe .bejaht = true := by
+    nacherbeAuchErsatzerbe .unklar = true ∧ nacherbeAuchErsatzerbe .gegenFolge = false ∧ nacherbeAuchErsatzerbe .fuerFolge = true := by
   decide
 
 /-- § 608 Abs 2: Der Zeitpunkt des Nacherbfalls: der verfügte Zeitpunkt, sonst der Tod des Vorerben (Tage als Zahl). -/
@@ -102,8 +105,8 @@ inductive Nacherbschaft where
 inductive Testieranordnung where
   /-- Der Erbe darf über die Verlassenschaft nicht testieren. -/
   | testierverbot
-  /-- Der Erbe muss zugunsten einer bestimmten Person testieren. -/
-  | testiergebot
+  /-- Der Erbe muss testieren; `bestimmtePerson`: zugunsten einer bestimmten Person (Wortlaut des Abs 1). -/
+  | testiergebot (bestimmtePerson : Bool)
   deriving DecidableEq, Repr
 
 /-- Ergebnis einer Umdeutung (§ 610 Abs 1). -/
@@ -114,35 +117,45 @@ inductive Umdeutung where
   | ueberrestFuerBestimmtePerson
   /-- Keine Umdeutung, weil der Wille anders feststeht. -/
   | keineUmdeutung
+  /-- § 610 Abs 1 trifft keine Aussage (Gebot ohne bestimmte Person). -/
+  | keineAussage
   deriving DecidableEq, Repr
 
-/-- § 610 Abs 1: Ein Testierverbot oder -gebot wird im Zweifel in eine Nacherbschaft auf den Überrest umgedeutet. -/
+/-- § 610 Abs 1: Ein Testierverbot oder ein Testiergebot zugunsten einer bestimmten Person wird im Zweifel in eine Nacherbschaft auf den Überrest umgedeutet
+    (`true`; `w` ist der Wille, dass umgedeutet wird). Ein Gebot ohne bestimmte Person nennt der Wortlaut nicht (`keineAussage`). -/
 def umdeutung610 (a : Testieranordnung) (w : WilleZweifel) : Umdeutung :=
-  if folgeImZweifel true w then
-    match a with
-    | .testierverbot => .ueberrestFuerGesetzlicheErben
-    | .testiergebot => .ueberrestFuerBestimmtePerson
-  else .keineUmdeutung
+  match a with
+  | .testiergebot false => .keineAussage
+  | _ =>
+    if folgeImZweifel true w then
+      match a with
+      | .testierverbot => .ueberrestFuerGesetzlicheErben
+      | .testiergebot _ => .ueberrestFuerBestimmtePerson
+    else .keineUmdeutung
 
 /-- **Befund (§ 610 Abs 1):** Im Zweifel wird das Verbot zugunsten der gesetzlichen Erben, das Gebot zugunsten der bestimmten Person umgedeutet
     (OGH RS0012351, `ECLI:AT:OGH0002:1988:RS0012351`, für das Gebot). -/
 theorem umdeutung610_im_zweifel :
     umdeutung610 .testierverbot .unklar = .ueberrestFuerGesetzlicheErben ∧
-    umdeutung610 .testiergebot .unklar = .ueberrestFuerBestimmtePerson := by
+    umdeutung610 (.testiergebot true) .unklar = .ueberrestFuerBestimmtePerson := by
   decide
 
 /-- **Befund (§ 610 Abs 1):** Eine Umdeutung findet nur im Zweifel statt: Ist der gegenteilige Wille erkennbar, bleibt sie aus. -/
-theorem umdeutung610_nur_im_zweifel (a : Testieranordnung) :
-    umdeutung610 a .verneint = .keineUmdeutung := by
-  cases a <;> rfl
+theorem umdeutung610_nur_im_zweifel :
+    umdeutung610 .testierverbot .gegenFolge = .keineUmdeutung ∧ umdeutung610 (.testiergebot true) .gegenFolge = .keineUmdeutung := by
+  decide
+
+/-- **Befund (§ 610 Abs 1):** Ein Testiergebot ohne bestimmte Person nennt der Wortlaut nicht: keine Aussage, was auch immer der Wille ist. -/
+theorem gebot_ohne_person_keine_aussage (w : WilleZweifel) : umdeutung610 (.testiergebot false) w = .keineAussage := by
+  cases w <;> rfl
 
 /-- § 610 Abs 2: Das Verbot, eine Sache zu veräußern, schließt im Zweifel das Recht, letztwillig darüber zu verfügen, nicht aus. Ergebnis: Darf der
-    Erbe letztwillig verfügen? -/
+    Erbe letztwillig verfügen (`true`)? `w` ist der Wille, dass er es darf. -/
 def darfTestierenTrotzVeraeusserungsverbot (w : WilleZweifel) : Bool := folgeImZweifel true w
 
 /-- **Befund (§ 610 Abs 2):** Im Zweifel schließt das Veräußerungsverbot das Testieren nicht aus, ein gegenteiliger Wille schon. -/
 theorem veraeusserungsverbot_schliesst_testieren_nicht_aus :
-    darfTestierenTrotzVeraeusserungsverbot .unklar = true ∧ darfTestierenTrotzVeraeusserungsverbot .verneint = false := by
+    darfTestierenTrotzVeraeusserungsverbot .unklar = true ∧ darfTestierenTrotzVeraeusserungsverbot .gegenFolge = false := by
   decide
 
 /-! ## Zeitgenossen und Grenzen der Nacherbschaft (§§ 611, 612 ABGB) -/
@@ -229,7 +242,7 @@ structure Verfuegung613 where
   nacherbeStimmtZu : Bool
   /-- Der Zweck der Verfügung. -/
   zweck : Zweck613
-  /-- Die Verfügung erfolgt unter Lebenden (Abs 4). -/
+  /-- Die Verfügung erfolgt unter Lebenden (Abs 4); sonst von Todes wegen. -/
   unterLebenden : Bool
   deriving DecidableEq, Repr
 
@@ -237,57 +250,66 @@ structure Verfuegung613 where
 def Verfuegung613.nachAbsatz2 (v : Verfuegung613) : Bool :=
   v.nacherbeStimmtZu || decide (v.zweck ≠ .sonstiger)
 
-/-- § 613 Abs 2 und 4: Ist die Verfügung des Vorerben zulässig? Bei der Nacherbschaft auf den Überrest darf er unter Lebenden wie jeder Eigentümer
-    verfügen (Abs 4); sonst gilt Abs 2. -/
-def zulaessigVerfuegung (art : Nacherbschaft) (v : Verfuegung613) : Bool :=
+/-- § 613 Abs 2 und 4: Ist die Verfügung des Vorerben zulässig? Bei der vollen Nacherbschaft gilt Abs 2 („sonst nur“): zulässig nur mit Zustimmung oder zu einem
+    der drei Zwecke. Bei der Nacherbschaft auf den Überrest darf er unter Lebenden wie jeder Eigentümer verfügen (Abs 4); eine Verfügung von Todes wegen ist
+    dort zulässig, wenn Abs 2 sie deckt, sonst trifft § 613 keine Aussage (`none`). -/
+def zulaessigVerfuegung (art : Nacherbschaft) (v : Verfuegung613) : Option Bool :=
   match art with
-  | .voll => v.nachAbsatz2
-  | .ueberrest => v.unterLebenden || v.nachAbsatz2
+  | .voll => some v.nachAbsatz2
+  | .ueberrest => if v.unterLebenden || v.nachAbsatz2 then some true else none
 
 /-- **Befund (§ 613 Abs 2):** Bei der vollen Nacherbschaft ist die Verfügung nur mit Zustimmung des Nacherben oder zu einem der drei Zwecke zulässig. -/
 theorem voll_nur_mit_zustimmung_oder_zweck (v : Verfuegung613) :
-    zulaessigVerfuegung .voll v = true ↔ v.nacherbeStimmtZu = true ∨ v.zweck ≠ .sonstiger := by
+    zulaessigVerfuegung .voll v = some true ↔ v.nacherbeStimmtZu = true ∨ v.zweck ≠ .sonstiger := by
   cases v with
   | mk a z u => cases a <;> cases z <;> simp [zulaessigVerfuegung, Verfuegung613.nachAbsatz2]
 
 /-- **Befund (§ 613 Abs 2):** Die Zustimmung des Nacherben genügt für jeden Zweck. -/
 theorem zustimmung_genuegt (art : Nacherbschaft) (z : Zweck613) (u : Bool) :
-    zulaessigVerfuegung art ⟨true, z, u⟩ = true := by
+    zulaessigVerfuegung art ⟨true, z, u⟩ = some true := by
   cases art <;> simp [zulaessigVerfuegung, Verfuegung613.nachAbsatz2]
 
 /-- **Befund (§ 613 Abs 4):** Bei der Nacherbschaft auf den Überrest darf der Vorerbe unter Lebenden wie jeder Eigentümer verfügen, auch ohne Zustimmung und
     ohne die Zwecke des Abs 2. -/
 theorem ueberrest_unter_lebenden_frei (a : Bool) (z : Zweck613) :
-    zulaessigVerfuegung .ueberrest ⟨a, z, true⟩ = true := by
+    zulaessigVerfuegung .ueberrest ⟨a, z, true⟩ = some true := by
   simp [zulaessigVerfuegung]
+
+/-- **Befund (§ 613 Abs 4 gegen Abs 2):** Bei der Nacherbschaft auf den Überrest trifft § 613 für eine Verfügung von Todes wegen ohne Zustimmung und ohne
+    einen der Zwecke des Abs 2 keine Aussage. -/
+theorem ueberrest_von_todes_wegen_keine_aussage :
+    zulaessigVerfuegung .ueberrest ⟨false, .sonstiger, false⟩ = none := by
+  decide
 
 /-- **Rechtsprechung (OGH RS0012535, `ECLI:AT:OGH0002:1978:RS0012535`):** Beim Überrest ist der Vorerbe von den Beschränkungen des Fruchtnießers befreit: Was
     bei der vollen Nacherbschaft zulässig ist, ist es auch beim Überrest. -/
-theorem ueberrest_nie_strenger (v : Verfuegung613) (h : zulaessigVerfuegung .voll v = true) :
-    zulaessigVerfuegung .ueberrest v = true := by
-  have h' : v.nachAbsatz2 = true := h
+theorem ueberrest_nie_strenger (v : Verfuegung613) (h : zulaessigVerfuegung .voll v = some true) :
+    zulaessigVerfuegung .ueberrest v = some true := by
+  have h' : v.nachAbsatz2 = true := by simpa [zulaessigVerfuegung] using h
   simp [zulaessigVerfuegung, h']
 
 /-- Der Überrest ist großzügiger: Es gibt eine Verfügung, die dort zulässig, bei der vollen Nacherbschaft aber unzulässig ist. -/
-theorem ueberrest_strenger_nicht_umgekehrt :
-    zulaessigVerfuegung .ueberrest ⟨false, .sonstiger, true⟩ = true ∧ zulaessigVerfuegung .voll ⟨false, .sonstiger, true⟩ = false := by
+theorem ueberrest_grosszuegiger :
+    zulaessigVerfuegung .ueberrest ⟨false, .sonstiger, true⟩ = some true ∧ zulaessigVerfuegung .voll ⟨false, .sonstiger, true⟩ = some false := by
   decide
 
-/-- Nicht-Leerheit: die vier Zwecke bei der vollen Nacherbschaft ohne Zustimmung (Grenze beidseitig: nur der sonstige Zweck ist unzulässig). -/
+/-- Nicht-Leerheit: die vier Zwecke bei der vollen Nacherbschaft ohne Zustimmung (Grenze beidseitig: nur der sonstige Zweck ist unzulässig); beim Überrest
+    ohne Zweck und von Todes wegen keine Aussage. -/
 theorem zweck613_beispiele :
-    zulaessigVerfuegung .voll ⟨false, .verbindlichkeitErfuellen, false⟩ = true ∧
-    zulaessigVerfuegung .voll ⟨false, .schadenVermeiden, false⟩ = true ∧
-    zulaessigVerfuegung .voll ⟨false, .ordentlicheVerwaltung, false⟩ = true ∧
-    zulaessigVerfuegung .voll ⟨false, .sonstiger, false⟩ = false ∧
-    zulaessigVerfuegung .ueberrest ⟨false, .sonstiger, false⟩ = false := by
+    zulaessigVerfuegung .voll ⟨false, .verbindlichkeitErfuellen, false⟩ = some true ∧
+    zulaessigVerfuegung .voll ⟨false, .schadenVermeiden, false⟩ = some true ∧
+    zulaessigVerfuegung .voll ⟨false, .ordentlicheVerwaltung, false⟩ = some true ∧
+    zulaessigVerfuegung .voll ⟨false, .sonstiger, false⟩ = some false ∧
+    zulaessigVerfuegung .ueberrest ⟨false, .schadenVermeiden, false⟩ = some true ∧
+    zulaessigVerfuegung .ueberrest ⟨false, .sonstiger, false⟩ = none := by
   decide
 
-/-- § 613 Abs 3: Die Ersatzsache wird im Zweifel Teil der Verlassenschaft. -/
+/-- § 613 Abs 3: Die Ersatzsache wird im Zweifel Teil der Verlassenschaft (`true`). `w` ist der Wille, dass sie Teil der Verlassenschaft wird. -/
 def ersatzsacheTeilDerVerlassenschaft (w : WilleZweifel) : Bool := folgeImZweifel true w
 
 /-- **Befund (§ 613 Abs 3):** Im Zweifel wird die Ersatzsache Teil der Verlassenschaft; ein gegenteiliger Wille geht vor. -/
 theorem ersatzsache_im_zweifel_nachlass :
-    ersatzsacheTeilDerVerlassenschaft .unklar = true ∧ ersatzsacheTeilDerVerlassenschaft .verneint = false := by
+    ersatzsacheTeilDerVerlassenschaft .unklar = true ∧ ersatzsacheTeilDerVerlassenschaft .gegenFolge = false := by
   decide
 
 end AustrianLawLean.ABGB.NacherbschaftVorerbe

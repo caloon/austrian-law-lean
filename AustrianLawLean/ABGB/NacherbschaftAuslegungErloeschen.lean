@@ -45,24 +45,27 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 * § 615 Abs 1: Der Wortlaut nennt zwei Erlöschensgründe; RS0012573 lässt andere Auflösungsgründe zu, RS0012563 die Auflösung durch Übereinkommen von Vor- und Nacherben. Das Modell führt sie als weiteren Grund.
 * § 616 „vermeintlich testierunfähig“: Der Wortlaut sagt nicht, wessen Annahme maßgeblich ist; das Modell nimmt die Testierfähigkeit bei Errichtung als Eingabe (Testierfähigkeit: `ABGB.Testierfaehigkeit`).
 * § 616 Abs 2 „später“: Der Wortlaut nennt keinen Endzeitpunkt (Tod, Nacherbfall); das Modell nimmt die spätere Entwicklung als Liste.
+* § 616 Abs 2 Satz 2 „lebt nicht wieder auf“: Der Satz hat kein eigenes „im Zweifel“; das Modell liest ihn als Folge des Satzes 1 und damit ebenfalls im Zweifel.
+* § 615 Abs 1 und § 616, die Folge im Zweifel (erlischt, ungültig): Der Wortlaut sagt nur, wann die Folge eintritt; ob sie ohne die genannten Voraussetzungen aus anderen Gründen eintritt, sagt er nicht. Das Modell gibt dafür keine Aussage (`none`), nicht „besteht fort“ oder „gültig“.
 * § 617 „erbfähige Kinder“, „später“: Der Wortlaut nennt keinen Zeitpunkt der Erbfähigkeit; RS0012519 stellt auf den Tod des eingesetzten Kindes ab. Das Modell nimmt als Eingabe, ob erbfähige Kinder hinterlassen werden.
+* § 617 „seinem Kind“: Der Wortlaut verlangt, dass die Ersatz- oder Nacherbschaft für ein Kind des letztwillig Verfügenden angeordnet wurde; das Modell nimmt das als Eingabe (Wahlkinder: RS0048793, alte Rechtslage, nicht modelliert). Trifft es nicht zu, gibt das Modell keine Aussage.
 
 ## Befunde
 
 * **§ 614: Aus den möglichen Auslegungen gilt die, die die Freiheit des Erben am wenigsten einschränkt (`freieste_minimal`, `freieste_nicht_leer`); bei Zweifel zwischen Ersatz- und Nacherbschaft bleibt es bei der Ersatzerbschaft (`zweifel_nacherbschaft_oder_ersatz`); der Überrest geht der vollen Nacherbschaft vor (`ueberrest_vor_voll`); ein feststehender Wille geht vor (`feststehender_wille_geht_vor`).**
-* **§ 615 Abs 1: Die Ersatzerbschaft erlischt im Zweifel mit dem Antritt des Erben (`ersatzerbschaft_erlischt_im_zweifel`); die Nacherbschaft erlischt, wenn kein berufener Nacherbe mehr vorhanden ist oder die aufschiebende Bedingung endgültig ausfällt (`nacherbschaft_erloschen_gdw`), auch durch Übereinkommen (`einvernehmlich_beendet`).**
+* **§ 615 Abs 1: Die Ersatzerbschaft erlischt im Zweifel mit dem Antritt des Erben, ohne Antritt trifft Satz 1 keine Aussage (`ersatzerbschaft_erlischt_im_zweifel`); die Nacherbschaft erlischt, wenn kein berufener Nacherbe mehr vorhanden ist oder die aufschiebende Bedingung endgültig ausfällt (`nacherbschaft_erlischt_aus_den_gruenden`); liegt keiner der beiden Gründe vor, trifft der Wortlaut keine Aussage (`ohne_grund_keine_aussage`); sie endet auch durch Übereinkommen (`einvernehmlich_beendet`).**
 * **§ 615 Abs 2: Das Recht des Nacherben geht im Zweifel auf seine Erben über; bei einem ungewissen Ereignis im Zweifel nicht (`lesarten_615_weichen_nur_ab`).**
-* **§ 616: Die Nacherbschaft für eine vermeintlich testierunfähige Person ist im Zweifel ungültig, wenn sie bei Errichtung testierfähig war (`ungueltig616_gdw`); die für eine tatsächlich Testierunfähige erlischt im Zweifel mit späterer Testierfähigkeit und lebt nicht wieder auf (`erloschen_bleibt_erloschen`, `besteht_ohne_spaetere_faehigkeit`).**
-* **§ 617: Die für ein kinderloses Kind angeordnete Ersatz- oder Nacherbschaft erlischt im Zweifel, wenn es erbfähige Kinder hinterlässt (`erlischt617_gdw`).**
+* **§ 616: Die Nacherbschaft für eine vermeintlich testierunfähige Person ist im Zweifel ungültig, wenn sie bei Errichtung testierfähig war (`ungueltig616_im_zweifel`, `ungueltig616_ohne_voraussetzung`); die für eine tatsächlich Testierunfähige erlischt im Zweifel mit späterer Testierfähigkeit und lebt nicht wieder auf (`erloschen_bleibt_erloschen`); wird die Person nie testierfähig, trifft Abs 2 keine Aussage (`ohne_spaetere_faehigkeit_keine_aussage`).**
+* **§ 617: Die für ein kinderloses Kind des Verfügenden angeordnete Ersatz- oder Nacherbschaft erlischt im Zweifel, wenn es erbfähige Kinder hinterlässt (`erlischt617_im_zweifel`); fehlt eine Voraussetzung, trifft § 617 keine Aussage (`erlischt617_ohne_voraussetzung`).**
 
-**Annahmen:** (1) Die Liste der möglichen Auslegungen, ob der eingesetzte Erbe angetreten hat, die Zahl der berufenen Nacherben, der Fall des Nacherbfalls, die spätere Testierfähigkeit und ob erbfähige Kinder hinterlassen wurden, sind Tatsachen und Eingaben ohne Voreinstellung. (2) „Im Zweifel“ folgt der Zweifelsregel aus `ABGB.ErsatzerbschaftRegeln` (ein feststehender Wille geht vor). (3) Der Nacherbe stirbt vor dem Nacherbfall (nur dann stellt sich die Frage des § 615 Abs 2). (4) Der Rang einer Auslegung nach der Beschränkung steht oben bei den Wortlautfragen; er folgt dem Wortlaut „am wenigsten eingeschränkt“ und den Regeln des § 613, nicht einer eigenen Aussage der Rechtsprechung.
+**Annahmen:** (1) Die Liste der möglichen Auslegungen, ob der eingesetzte Erbe angetreten hat, die Zahl der berufenen Nacherben, der Fall des Nacherbfalls, die spätere Testierfähigkeit und ob erbfähige Kinder hinterlassen wurden, sind Tatsachen und Eingaben ohne Voreinstellung. (2) „Im Zweifel“ folgt der Zweifelsregel aus `ABGB.ErsatzerbschaftRegeln` (ein feststehender Wille geht vor; der Wille wird auf die Rechtsfolge bezogen, die die Funktion mit `true` oder als „geht über“ ausweist: erlischt, ungültig, geht über). (3) Der Nacherbe stirbt vor dem Nacherbfall (nur dann stellt sich die Frage des § 615 Abs 2). (4) Der Rang einer Auslegung nach der Beschränkung steht oben bei den Wortlautfragen; er folgt dem Wortlaut „am wenigsten eingeschränkt“ und den Regeln des § 613, nicht einer eigenen Aussage der Rechtsprechung. (5) Der Ausgang `none` heißt: Die Vorschrift trifft keine Aussage; ohne die genannten Voraussetzungen wird nicht auf „besteht fort“ geschlossen.
 
 ## Nicht modelliert
 
 * § 614: Die Auslegung im Einzelfall, das Verlassenschaftsverfahren (RS0006601, RS0006035, RS0087085), die Auslegungsregel des § 681 (RS0012550).
 * § 615: Zuständigkeit der Substitutionsbehörde, Grundbuch, Löschung (RS0007570, RS0130064, RS0127620, RS0127622); das Eintrittsrecht der Erben (§ 537); die Bedingungen (§§ 703, 705).
 * § 616: Die Feststellung der Testierunfähigkeit (§§ 566 bis 568: `ABGB.Testierfaehigkeit`); keine Rechtsprechung abgefragt gefunden (0 Treffer).
-* § 617: Wahlkinder (RS0048793, alte Rechtslage), Beweis des abweichenden Willens.
+* § 617: Wahlkinder (RS0048793, alte Rechtslage), Beweis des abweichenden Willens; ob das Kind ein Kind des Verfügenden ist, ist nur eine Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -174,35 +177,47 @@ theorem feststehender_wille_geht_vor (m : Moeglichkeit614) (ls : List Moeglichke
 
 /-! ## Erlöschen (§ 615 ABGB) -/
 
-/-- § 615 Abs 1 Satz 1: Die Ersatzerbschaft erlischt im Zweifel, sobald der eingesetzte Erbe die Erbschaft angetreten hat. -/
-def ersatzerbschaftErloschen (eingesetzterHatAngetreten : Bool) (w : WilleZweifel) : Bool :=
-  eingesetzterHatAngetreten && folgeImZweifel true w
+/-- § 615 Abs 1 Satz 1: Die Ersatzerbschaft erlischt im Zweifel (`true`: sie erlischt), sobald der eingesetzte Erbe die Erbschaft angetreten hat; `w` ist der
+    Wille, dass sie dann erlischt. Ohne Antritt trifft Satz 1 keine Aussage (`none`). -/
+def ersatzerbschaftErloschen (eingesetzterHatAngetreten : Bool) (w : WilleZweifel) : Option Bool :=
+  if eingesetzterHatAngetreten then some (folgeImZweifel true w) else none
 
-/-- **Befund (§ 615 Abs 1):** Ohne Antritt erlischt sie nicht; mit Antritt im Zweifel; ein gegenteiliger Wille geht vor. -/
+/-- **Befund (§ 615 Abs 1):** Ohne Antritt keine Aussage; mit Antritt erlischt sie im Zweifel; ein gegenteiliger Wille geht vor. -/
 theorem ersatzerbschaft_erlischt_im_zweifel :
-    ersatzerbschaftErloschen false .unklar = false ∧ ersatzerbschaftErloschen true .unklar = true ∧
-    ersatzerbschaftErloschen true .verneint = false := by
+    ersatzerbschaftErloschen false .unklar = none ∧ ersatzerbschaftErloschen true .unklar = some true ∧
+    ersatzerbschaftErloschen true .gegenFolge = some false := by
   decide
 
-/-- § 615 Abs 1 Satz 2: Die Nacherbschaft erlischt, wenn kein berufener Nacherbe mehr vorhanden ist (OGH RS0127621: Transmissare und Ersatznacherben
-    zählen mit) oder wenn die aufschiebende Bedingung endgültig nicht eintreten kann. -/
-def nacherbschaftErloschen (berufeneNacherbenVorhanden : Nat) (bedingungEndgueltigAusgefallen : Bool) : Bool :=
-  berufeneNacherbenVorhanden == 0 || bedingungEndgueltigAusgefallen
+/-- § 615 Abs 1 Satz 2: Die Nacherbschaft erlischt (`some true`), wenn kein berufener Nacherbe mehr vorhanden ist (OGH RS0127621: Transmissare und Ersatznacherben
+    zählen mit) oder wenn die aufschiebende Bedingung endgültig nicht eintreten kann. Liegt keiner der beiden Gründe vor, trifft Satz 2 keine Aussage (`none`):
+    Andere Auflösungsgründe bleiben zulässig (OGH RS0012573). -/
+def nacherbschaftErloschen (berufeneNacherbenVorhanden : Nat) (bedingungEndgueltigAusgefallen : Bool) : Option Bool :=
+  if berufeneNacherbenVorhanden == 0 || bedingungEndgueltigAusgefallen then some true else none
 
-/-- **Befund (§ 615 Abs 1):** Die Nacherbschaft erlischt genau dann, wenn niemand mehr berufen ist oder die Bedingung endgültig ausfällt. -/
-theorem nacherbschaft_erloschen_gdw (n : Nat) (b : Bool) :
-    nacherbschaftErloschen n b = true ↔ n = 0 ∨ b = true := by
+/-- **Befund (§ 615 Abs 1 Satz 2):** Das Modell leitet das Erlöschen genau aus diesen beiden Gründen ab: niemand mehr berufen oder Bedingung endgültig
+    ausgefallen. -/
+theorem nacherbschaft_erlischt_aus_den_gruenden (n : Nat) (b : Bool) :
+    nacherbschaftErloschen n b = some true ↔ n = 0 ∨ b = true := by
   cases b <;> simp [nacherbschaftErloschen]
 
-/-- Die Nacherbschaft ist beendet: nach § 615 Abs 1 erloschen oder einvernehmlich aufgelöst (OGH RS0012573, RS0012563). -/
-def nacherbschaftBeendet (n : Nat) (bedingungAusgefallen einvernehmlichAufgeloest : Bool) : Bool :=
-  nacherbschaftErloschen n bedingungAusgefallen || einvernehmlichAufgeloest
+/-- **Befund (§ 615 Abs 1 Satz 2):** Ist jemand berufen und die Bedingung nicht ausgefallen, trifft der Wortlaut keine Aussage (kein „besteht fort“). -/
+theorem ohne_grund_keine_aussage (n : Nat) (hn : 0 < n) : nacherbschaftErloschen n false = none := by
+  simp [nacherbschaftErloschen, Nat.pos_iff_ne_zero.mp hn]
+
+/-- Die Nacherbschaft ist beendet (`some true`): nach § 615 Abs 1 erloschen oder einvernehmlich aufgelöst (OGH RS0012573, RS0012563). Sonst keine Aussage. -/
+def nacherbschaftBeendet (n : Nat) (bedingungAusgefallen einvernehmlichAufgeloest : Bool) : Option Bool :=
+  if einvernehmlichAufgeloest then some true else nacherbschaftErloschen n bedingungAusgefallen
 
 /-- **Rechtsprechung (OGH RS0012563, `ECLI:AT:OGH0002:1964:RS0012563`):** Die Substitution kann durch Übereinkommen von Vorerben und Nacherben aufgelöst
     werden, auch wenn § 615 Abs 1 keinen der beiden Gründe erfüllt. -/
 theorem einvernehmlich_beendet (n : Nat) (hn : 0 < n) :
-    nacherbschaftErloschen n false = false ∧ nacherbschaftBeendet n false true = true := by
+    nacherbschaftErloschen n false = none ∧ nacherbschaftBeendet n false true = some true := by
   simp [nacherbschaftErloschen, nacherbschaftBeendet, Nat.pos_iff_ne_zero.mp hn]
+
+/-- **Befund (§ 615 Abs 1):** Ohne Übereinkommen ist die Nacherbschaft genau dann als beendet ableitbar, wenn § 615 Abs 1 Satz 2 sie erlöschen lässt. -/
+theorem beendet_ohne_uebereinkommen (n : Nat) (b : Bool) :
+    nacherbschaftBeendet n b false = nacherbschaftErloschen n b := by
+  simp [nacherbschaftBeendet]
 
 /-! ## Übergang des Rechts des Nacherben auf seine Erben (§ 615 Abs 2 ABGB, siehe Spannungen) -/
 
@@ -234,7 +249,8 @@ inductive Uebergang615 where
   | keineAussage
   deriving DecidableEq, Repr
 
-/-- § 615 Abs 2: Geht das Recht des vor dem Nacherbfall verstorbenen Nacherben im Zweifel auf seine Erben über? -/
+/-- § 615 Abs 2: Geht das Recht des vor dem Nacherbfall verstorbenen Nacherben im Zweifel auf seine Erben über (`gehtUeber` = `true`)? `w` ist der Wille, dass
+    das Recht auf die Erben übergeht. Bei ungewissem Ereignis spricht die Vermutung nach der Rechtsprechung (RS0012568) dagegen. -/
 def uebergang615 (les : Lesart615) (fall : Nacherbfall615) (w : WilleZweifel) : Uebergang615 :=
   let ueber (b : Bool) : Uebergang615 := if b then .gehtUeber else .gehtNichtUeber
   match les with
@@ -263,55 +279,75 @@ theorem uebergang615_beispiele :
     uebergang615 .wortlaut .ungewissesEreignis .unklar = .gehtUeber ∧
     uebergang615 .mitRechtsprechung .ungewissesEreignis .unklar = .gehtNichtUeber ∧
     uebergang615 .mitRechtsprechung .aufschiebendeBedingung .unklar = .keineAussage ∧
-    uebergang615 .mitRechtsprechung .ungewissesEreignis .bejaht = .gehtUeber := by
+    uebergang615 .mitRechtsprechung .ungewissesEreignis .fuerFolge = .gehtUeber := by
   decide
 
 /-! ## Vermeintlich testierunfähige Person (§ 616 ABGB) -/
 
-/-- § 616 Abs 1: Die Nacherbschaft für eine vermeintlich testierunfähige Person ist im Zweifel ungültig, wenn diese bei Errichtung testierfähig war. -/
-def ungueltig616 (vermeintlichUnfaehig testierfaehigBeiErrichtung : Bool) (w : WilleZweifel) : Bool :=
-  vermeintlichUnfaehig && testierfaehigBeiErrichtung && folgeImZweifel true w
+/-- § 616 Abs 1: Die Nacherbschaft für eine vermeintlich testierunfähige Person ist im Zweifel ungültig (`true`), wenn diese bei Errichtung testierfähig war;
+    `w` ist der Wille, dass sie ungültig sein soll. Fehlt eine der beiden Voraussetzungen, trifft Abs 1 keine Aussage (`none`). -/
+def ungueltig616 (vermeintlichUnfaehig testierfaehigBeiErrichtung : Bool) (w : WilleZweifel) : Option Bool :=
+  if vermeintlichUnfaehig && testierfaehigBeiErrichtung then some (folgeImZweifel true w) else none
 
-/-- **Befund (§ 616 Abs 1):** Ungültig im Zweifel genau dann, wenn die Person vermeintlich unfähig, aber bei Errichtung testierfähig war. -/
-theorem ungueltig616_gdw (v t : Bool) :
-    ungueltig616 v t .unklar = true ↔ v = true ∧ t = true := by
-  cases v <;> cases t <;> simp [ungueltig616, folgeImZweifel]
+/-- **Befund (§ 616 Abs 1):** Im Zweifel ungültig, wenn die Person vermeintlich unfähig, aber bei Errichtung testierfähig war. -/
+theorem ungueltig616_im_zweifel : ungueltig616 true true .unklar = some true ∧ ungueltig616 true true .gegenFolge = some false := by
+  decide
 
-/-- § 616 Abs 2: Verlauf der Testierfähigkeit nach Errichtung (`true` = testierfähig) für eine tatsächlich testierunfähige Person: Besteht die
-    Nacherbschaft noch? Sie erlischt im Zweifel, sobald die Person testierfähig wird, und lebt dann nicht wieder auf. -/
-def besteht616 (w : WilleZweifel) (verlauf : List Bool) : Bool :=
-  verlauf.all (fun f => !f) || !folgeImZweifel true w
+/-- **Befund (§ 616 Abs 1):** Fehlt eine Voraussetzung, trifft Abs 1 keine Aussage (nicht „gültig“). -/
+theorem ungueltig616_ohne_voraussetzung (v t : Bool) (w : WilleZweifel) (h : v = false ∨ t = false) : ungueltig616 v t w = none := by
+  rcases h with h | h <;> simp [ungueltig616, h]
 
-/-- **Befund (§ 616 Abs 2 Satz 1):** Wird die Person nie testierfähig, besteht die Nacherbschaft. -/
-theorem besteht_ohne_spaetere_faehigkeit (w : WilleZweifel) (n : Nat) :
-    besteht616 w (List.replicate n false) = true := by
-  simp [besteht616]
+/-- § 616 Abs 2: Verlauf der Testierfähigkeit nach Errichtung (`true` = testierfähig) für eine tatsächlich testierunfähige Person: Erlischt die Nacherbschaft
+    (`true`)? Sie erlischt im Zweifel, sobald die Person testierfähig wird, und lebt dann nicht wieder auf; `w` ist der Wille, dass sie erlischt. Wird die Person
+    nie testierfähig, trifft Abs 2 keine Aussage (`none`). -/
+def erlischt616 (w : WilleZweifel) (verlauf : List Bool) : Option Bool :=
+  if verlauf.any id then some (folgeImZweifel true w) else none
+
+/-- **Befund (§ 616 Abs 2 Satz 1):** Wird die Person nie testierfähig, trifft Abs 2 keine Aussage. -/
+theorem ohne_spaetere_faehigkeit_keine_aussage (w : WilleZweifel) (n : Nat) :
+    erlischt616 w (List.replicate n false) = none := by
+  simp [erlischt616]
 
 /-- **Befund (§ 616 Abs 2 Satz 2):** Ist sie einmal im Zweifel erloschen, lebt sie auch bei erneuter Testierunfähigkeit nicht wieder auf, gleich was vorher
     oder nachher im Verlauf steht. -/
 theorem erloschen_bleibt_erloschen (vorher nachher : List Bool) :
-    besteht616 .unklar (vorher ++ true :: nachher) = false := by
-  simp [besteht616, folgeImZweifel, List.all_append]
+    erlischt616 .unklar (vorher ++ true :: nachher) = some true := by
+  simp [erlischt616, folgeImZweifel, List.any_append]
 
 /-- Nicht-Leerheit und Grenze beidseitig: Ein gegenteiliger Wille hält die Nacherbschaft aufrecht; die Reihenfolge im Verlauf ändert nichts. -/
-theorem besteht616_beispiele :
-    besteht616 .unklar [false, false] = true ∧ besteht616 .unklar [false, true] = false ∧
-    besteht616 .unklar [true, false] = false ∧ besteht616 .verneint [false, true] = true := by
+theorem erlischt616_beispiele :
+    erlischt616 .unklar [false, false] = none ∧ erlischt616 .unklar [false, true] = some true ∧
+    erlischt616 .unklar [true, false] = some true ∧ erlischt616 .gegenFolge [false, true] = some false := by
   decide
 
 /-! ## Nacherbschaft für ein kinderloses Kind (§ 617 ABGB) -/
 
-/-- § 617: Die einem Kind angeordnete Ersatz- oder Nacherbschaft, als es noch keine Kinder hatte, erlischt im Zweifel, wenn es später doch erbfähige
-    Kinder hinterlassen hat (OGH RS0012570: Auslegungsregel). -/
-def erlischt617 (angeordnetBeiKinderlosem hinterlaesstErbfaehigeKinder : Bool) (w : WilleZweifel) : Bool :=
-  angeordnetBeiKinderlosem && hinterlaesstErbfaehigeKinder && folgeImZweifel true w
+/-- § 617: Die einem Kind des Verfügenden angeordnete Ersatz- oder Nacherbschaft, als es noch keine Kinder hatte, erlischt im Zweifel (`true`), wenn es später
+    doch erbfähige Kinder hinterlassen hat (OGH RS0012570: Auslegungsregel); `w` ist der Wille, dass sie erlischt. Fehlt eine Voraussetzung (auch: die Anordnung
+    galt nicht dem Kind des Verfügenden), trifft § 617 keine Aussage (`none`). -/
+def erlischt617 (fuerKindDesVerfuegenden angeordnetBeiKinderlosem hinterlaesstErbfaehigeKinder : Bool) (w : WilleZweifel) : Option Bool :=
+  if fuerKindDesVerfuegenden && angeordnetBeiKinderlosem && hinterlaesstErbfaehigeKinder then some (folgeImZweifel true w) else none
 
-/-- **Befund (§ 617):** Im Zweifel erlischt sie genau, wenn sie bei Kinderlosigkeit angeordnet war und erbfähige Kinder hinterlassen werden. -/
-theorem erlischt617_gdw (a h : Bool) : erlischt617 a h .unklar = true ↔ a = true ∧ h = true := by
-  cases a <;> cases h <;> simp [erlischt617, folgeImZweifel]
+/-- **Befund (§ 617):** Im Zweifel erlischt sie genau dann (als Ableitung des Modells), wenn sie einem Kind des Verfügenden bei Kinderlosigkeit angeordnet war und
+    erbfähige Kinder hinterlassen werden. -/
+theorem erlischt617_im_zweifel (k a h : Bool) :
+    erlischt617 k a h .unklar = some true ↔ k = true ∧ a = true ∧ h = true := by
+  cases k <;> cases a <;> cases h <;> simp [erlischt617, folgeImZweifel]
+
+/-- **Befund (§ 617):** Fehlt eine Voraussetzung (Kind des Verfügenden, Anordnung bei Kinderlosigkeit, erbfähige Kinder), trifft § 617 keine Aussage. -/
+theorem erlischt617_ohne_voraussetzung (k a h : Bool) (w : WilleZweifel) (hf : k = false ∨ a = false ∨ h = false) :
+    erlischt617 k a h w = none := by
+  rcases hf with hf | hf | hf <;> simp [erlischt617, hf]
 
 /-- **Rechtsprechung (OGH RS0012570, `ECLI:AT:OGH0002:1958:RS0012570`):** Die Regel tritt zurück, wenn ein anderer Wille erkennbar ist. -/
-theorem erlischt617_wille_geht_vor (a h : Bool) : erlischt617 a h .verneint = false := by
-  cases a <;> cases h <;> rfl
+theorem erlischt617_wille_geht_vor : erlischt617 true true true .gegenFolge = some false := by
+  decide
+
+/-- Nicht-Leerheit: alle Ausgänge. -/
+theorem erlischt617_beispiele :
+    erlischt617 true true true .unklar = some true ∧ erlischt617 false true true .unklar = none ∧
+    erlischt617 true false true .unklar = none ∧ erlischt617 true true false .unklar = none := by
+  decide
+
 
 end AustrianLawLean.ABGB.NacherbschaftAuslegungErloeschen

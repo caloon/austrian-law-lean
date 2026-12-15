@@ -44,10 +44,10 @@ Abfrage am 15. 12. 2026, Justiz, `ris.py judikatur "ABGB §603" --text --anzahl 
 
 * **§ 603: Die Schenkung auf den Todesfall ist auch nach dem Tod als Vertrag anzusehen, wenn kein Widerrufsrecht vorbehalten ist und sie als Notariatsakt aufgenommen wurde; fehlt eines von beiden, trifft der Wortlaut keine Aussage (`vertrag_gdw`, `ohne_notariatsakt_kein_vertrag`, `widerrufsvorbehalt_kein_vertrag`, `potestativbedingung_wie_vorbehalt`).**
 * **RS0018840: Ist die Schenkung zu Lebzeiten vollzogen, liegt eine Schenkung unter Lebenden vor (`vollzogen_unter_lebenden`).**
-* **RS0103394: Ohne Übergabe, bei Liegenschaften ohne Einverleibung, geht das Eigentum auch mit dem Tod nicht über (`eigentum_nur_mit_uebergabe`, `eigentum_liegenschaft_nur_mit_einverleibung`, `tod_allein_genuegt_nicht`).**
+* **RS0103394: Ohne Übergabe, bei Liegenschaften ohne Einverleibung, geht das Eigentum auch mit dem Tod nicht über (`eigentum_nur_mit_uebergabe`, `eigentum_liegenschaft_nur_mit_einverleibung`); der Tod ist im Modell keine Eingabe des Eigentumserwerbs, er ersetzt Übergabe und Einverleibung also nicht (durch die Eingaben ausgedrückt, nicht als eigener Satz bewiesen); sind Übergabe oder Einverleibung vorhanden, trifft der Rechtssatz keine Aussage über die weiteren Voraussetzungen des Erwerbs.**
 * **RS0134367: Die Folgen des ErbRÄG 2015 gelten auch für vor 2017 errichtete Schenkungen, wenn der Erblasser nach dem 31. 12. 2016 starb (`erbRAeGAnwendbar_grenze`).**
 
-**Annahmen:** (1) Alle Tatsachen sind Eingaben ohne Voreinstellung: Notariatsakt, Widerrufsvorbehalt, Potestativbedingung, Vollzug zu Lebzeiten, Übergabe, Einverleibung, Art der Sache und das Todesjahr. (2) Der Tod tritt vor dem Vertragsschluss nie ein: Die Eingabe „Vollzug zu Lebzeiten“ schließt die Schenkung auf den Todesfall aus. (3) Ausgang `none`: § 603 trifft die Aussage nicht.
+**Annahmen:** (1) Alle Tatsachen sind Eingaben ohne Voreinstellung: Notariatsakt, Widerrufsvorbehalt, Potestativbedingung, Vollzug zu Lebzeiten, Übergabe, Einverleibung, Art der Sache und das Todesjahr. Der Eintritt des Todes ist für den Eigentumserwerb (RS0103394) keine Eingabe. (2) Der Tod tritt vor dem Vertragsschluss nie ein: Die Eingabe „Vollzug zu Lebzeiten“ schließt die Schenkung auf den Todesfall aus. (3) Ausgang `none`: § 603 trifft die Aussage nicht.
 
 ## Nicht modelliert
 
@@ -139,25 +139,28 @@ inductive Sachart where
   | liegenschaft
   deriving DecidableEq, Repr
 
-/-- RS0103394: Erwirbt der Beschenkte das Eigentum? Bewegliche Sachen: mit Übergabe; Liegenschaften: mit Einverleibung. Der Tod des Geschenkgebers allein
-    genügt nicht (der Tod ändert nichts). -/
-def erwirbtEigentum (art : Sachart) (_todEingetreten uebergeben einverleibt : Bool) : Bool :=
+/-- RS0103394: Notwendige Voraussetzung des Eigentumserwerbs durch den Beschenkten: bei beweglichen Sachen die Übergabe, bei Liegenschaften die Einverleibung. `some false`:
+    Die Voraussetzung fehlt, das Eigentum ist (auch nach dem Tod des Geschenkgebers) nicht übergegangen. `none`: Die Voraussetzung ist erfüllt; ob damit das Eigentum
+    übergeht, sagt der Rechtssatz nicht (weitere Voraussetzungen nicht modelliert). Der Tod ist keine Eingabe. -/
+def erwirbtEigentum (art : Sachart) (uebergeben einverleibt : Bool) : Option Bool :=
   match art with
-  | .beweglich => uebergeben
-  | .liegenschaft => einverleibt
+  | .beweglich => if uebergeben then none else some false
+  | .liegenschaft => if einverleibt then none else some false
 
-/-- **Befund (RS0103394):** Bewegliche Sachen gehen nur mit Übergabe über. -/
-theorem eigentum_nur_mit_uebergabe (t e : Bool) : erwirbtEigentum .beweglich t false e = false ∧ erwirbtEigentum .beweglich t true e = true := by
-  cases t <;> simp [erwirbtEigentum]
+/-- **Befund (RS0103394):** Bewegliche Sachen gehen nur mit Übergabe über: ohne Übergabe nicht; mit Übergabe trifft der Rechtssatz keine Aussage über den Erwerb. -/
+theorem eigentum_nur_mit_uebergabe (e : Bool) : erwirbtEigentum .beweglich false e = some false ∧ erwirbtEigentum .beweglich true e = none := by
+  simp [erwirbtEigentum]
 
 /-- **Befund (RS0103394):** Liegenschaften gehen nur mit Einverleibung über, nicht schon mit der Übergabe. -/
-theorem eigentum_liegenschaft_nur_mit_einverleibung (t u : Bool) :
-    erwirbtEigentum .liegenschaft t u false = false ∧ erwirbtEigentum .liegenschaft t u true = true := by
-  cases t <;> simp [erwirbtEigentum]
+theorem eigentum_liegenschaft_nur_mit_einverleibung (u : Bool) :
+    erwirbtEigentum .liegenschaft u false = some false ∧ erwirbtEigentum .liegenschaft u true = none := by
+  simp [erwirbtEigentum]
 
-/-- **Befund (RS0103394):** Der Tod des Geschenkgebers allein bewirkt keinen Eigentumsübergang. -/
-theorem tod_allein_genuegt_nicht (a : Sachart) : erwirbtEigentum a true false false = false := by
-  cases a <;> rfl
+/-- Nicht-Leerheit: beide Sachen, beide Voraussetzungen. -/
+theorem erwirbtEigentum_beispiele :
+    erwirbtEigentum .beweglich false true = some false ∧ erwirbtEigentum .beweglich true false = none ∧
+    erwirbtEigentum .liegenschaft true false = some false ∧ erwirbtEigentum .liegenschaft false true = none := by
+  decide
 
 /-! ## Zeitlicher Anwendungsbereich (RS0134367) -/
 

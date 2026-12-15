@@ -143,7 +143,9 @@ theorem falsche_bezeichnung_gueltig (lz : LesartZeit) (la : LesartAngabe) (i : I
   cases lz <;> simp [gueltigkeit, grund, h]
 
 /-- **Befund (§ 572):** Ein angegebener falscher Beweggrund macht die Verfügung genau dann ungültig, wenn der Wille einzig und allein
-    darauf beruht (Wortlaut der Zeit, damit die spätere Sachlage keine Rolle spielt). -/
+    darauf beruht (Wortlaut der Zeit, damit die spätere Sachlage keine Rolle spielt). Die Richtung „nur dann ungültig“ ist der Wortlaut „bleibt die Verfügung gültig, es sei denn“,
+    die Richtung „dann ungültig“ gibt RS0012445 ausdrücklich an (»War der irrtümliche Beweggrund der einzige, so macht der Nachweis des Irrtums die letztwillige
+    Verfügung ungültig«). -/
 theorem motivirrtum_gdw (la : LesartAngabe) (i : Irrtum) (h : i.abweichung = .beweggrund)
     (hg : i.beweggrundAngegeben = true) :
     gueltigkeit .wortlaut la i = some nein ↔ i.einzigUndAllein = true := by
@@ -163,8 +165,7 @@ theorem sonstiger_irrtum_folgt_wertung (la : LesartAngabe) (i : Irrtum) (h : i.a
     gueltigkeit .wortlaut la i = some (nicht i.wesentlich) := by
   simp [gueltigkeit, grund, h]
 
-/-- **Rechtsprechung (OGH RS0015408, `ECLI:AT:OGH0002:1964:RS0015408`):** Ein allein auf Gedächtnislücken beruhendes Verkennen des Umfangs
-    des frei verfügbaren Vermögens ist ein Fall der irrtümlichen Bezeichnung (§ 571). -/
+/-- Anlass des Irrtums, soweit die Rechtsprechung ihn einordnet (OGH RS0015408). -/
 inductive Anlass where
   /-- Gedächtnislücken des Testators über den Umfang des frei verfügbaren Vermögens. -/
   | gedaechtnisluecke
@@ -177,10 +178,19 @@ def Anlass.einordnung : Anlass → Abweichung
   | .gedaechtnisluecke => .nurUnrichtigBenannt
   | .andere a => a
 
-/-- **Rechtsprechung (OGH RS0015408):** Wegen Gedächtnislücken ist die Verfügung gültig. -/
-theorem gedaechtnisluecke_ist_falsche_bezeichnung (lz : LesartZeit) (la : LesartAngabe) (i : Irrtum)
-    (h : i.abweichung = Anlass.gedaechtnisluecke.einordnung) : gueltigkeit lz la i = some ja :=
-  falsche_bezeichnung_gueltig lz la i h
+/-- Der Irrtum zu einem Anlass: Die Einordnung folgt dem Anlass, die übrigen Felder sind frei. -/
+def Irrtum.vonAnlass (a : Anlass) (wesentlich : Wertung) (einzigUndAllein beweggrundAngegeben sachlageBisTodEingetreten : Bool) : Irrtum :=
+  ⟨a.einordnung, wesentlich, einzigUndAllein, beweggrundAngegeben, sachlageBisTodEingetreten⟩
+
+/-- **Rechtsprechung (OGH RS0015408, `ECLI:AT:OGH0002:1964:RS0015408`):** Ein allein auf Gedächtnislücken beruhendes Verkennen des Umfangs des frei verfügbaren
+    Vermögens ist ein Fall der irrtümlichen Bezeichnung (§ 571): Die Verfügung ist gültig, in jeder Lesart und gleich welche übrigen Angaben vorliegen. -/
+theorem gedaechtnisluecke_ist_falsche_bezeichnung (lz : LesartZeit) (la : LesartAngabe) (w : Wertung) (e g s : Bool) :
+    gueltigkeit lz la (Irrtum.vonAnlass .gedaechtnisluecke w e g s) = some ja :=
+  falsche_bezeichnung_gueltig lz la _ rfl
+
+/-- **Befund (RS0015408):** Jeder andere Anlass behält seine Einordnung. -/
+theorem anderer_anlass_behaelt_einordnung (a : Abweichung) (w : Wertung) (e g s : Bool) :
+    (Irrtum.vonAnlass (.andere a) w e g s).abweichung = a := rfl
 
 /-! ## Lesarten (siehe Spannungen) -/
 

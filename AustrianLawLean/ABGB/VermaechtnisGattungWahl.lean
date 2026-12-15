@@ -36,14 +36,16 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 **Rechtsprechung:** OGH RS0012607 (2Ob162/52 u. a., zuletzt 2Ob124/17z, 27. 7. 2017): »Hat der Erblasser einen bestimmten Geldbetrag aus einem näher bestimmten Teil seines Vermögens vermacht und wird der Betrag derart im Nachlaß nicht vorgefunden, so ist das Vermächtnis wirkungslos und kann nicht aus einem anderen Vermögensteil verlangt werden; § 658 ABGB ist unanwendbar.«
 
-**Modell:** `geldvermaechtnis` mit der Lesart Wortlaut schuldet die Summe in jedem Fall; mit der Lesart Rechtsprechung ist das Vermächtnis wirkungslos, wenn es aus einem bestimmten Vermögensteil vermacht und der Betrag dort nicht vorgefunden wird (`lesarten_geld_weichen_nur_ab`, `bargeld_unerheblich`).
+**Modell:** `geldvermaechtnis` mit der Lesart Wortlaut schuldet die Summe in jedem Fall, das Bargeld in der Verlassenschaft ist keine Eingabe (`geld_wortlaut_zahlt_summe`); mit der Lesart Rechtsprechung ist das Vermächtnis wirkungslos, wenn es aus einem bestimmten Vermögensteil vermacht und der Betrag dort nicht vorgefunden wird (`lesarten_geld_weichen_nur_ab`).
 
 **Wortlautfragen, die das Modell offenlässt:**
 * § 654 Satz 2 gegen Satz 1: Satz 2 knüpft nicht an das Fehlen eines Verschuldens an; das Modell wendet Satz 2 daher unabhängig vom Verschulden an (Eingabe). Ob bei Verschulden außerdem Schadenersatz gebührt, regelt § 654 nicht (Ausgang „keine Aussage“).
 * § 654 Satz 1 „ohne Verschulden des Vermächtnisschuldners oder eines Dritten“: Ob das Verschulden des Vermächtnisnehmers selbst gemeint ist, sagt der Wortlaut nicht; das Modell nimmt es mit dem Verschulden des Dritten zusammen.
 * § 656 „mehrere solche Sachen in der Verlassenschaft“: Der Wortlaut sagt nicht, was gilt, wenn nur eine solche Sache vorhanden ist (§ 657: nicht vorhanden); das Modell führt es nicht als Wahl (Ausgang „keine Aussage“).
-* § 656 Satz 3, Bedürfnisse des Vermächtnisnehmers: ein unbestimmter Rechtsbegriff; das Modell führt ihn als Wertung.
-* § 656 Satz 2, im Zweifel: Das Modell nimmt als Eingabe, ob jemand als Wahlberechtigter bestimmt wurde; ohne Bestimmung wählt der Erbe.
+* § 656 Satz 3, Bedürfnisse des Vermächtnisnehmers „unter Beachtung des letzten Willens“: ein unbestimmter Rechtsbegriff; das Modell führt ihn als Wertung. Die Beachtung des letzten Willens ist nicht gesondert abgebildet; sie geht in diese Wertung ein (Eingabe).
+* § 656 Satz 2, im Zweifel: Das Modell nimmt als Eingabe, ob jemand als Wahlberechtigter bestimmt wurde; ohne Bestimmung wählt der Erbe. Dieses „im Zweifel“ hat keinen Willensparameter (anders § 660 Abs 1 Satz 2: Zweifelsregel).
+* § 660 Abs 2 „Wie beim Gattungsvermächtnis“: Der Wortlaut sagt nur, dass die Wahl aus mehreren bestimmten Sachen einem Erben, Vermächtnisnehmer oder Dritten überlassen werden kann; er sagt nicht, ob auch das „im Zweifel“ des § 656 Satz 2 und die Bindung an die Bedürfnisse (Satz 3) oder § 659 entsprechend gelten. Das Modell nimmt die Bestimmung des Wahlberechtigten als Eingabe und gibt ohne Bestimmung bei bestimmten Sachen keine Aussage (`none`); die Zweifelsregel des § 656 Satz 2 gilt dort nur für das Gattungsvermächtnis.
+* § 658 Abs 1 „in einer dessen Bedürfnissen entsprechenden Eigenschaft“ und § 659 „mit Rücksicht auf die Bedürfnisse des Vermächtnisnehmers“: Der Maßstab für die Eigenschaft der zu verschaffenden Stücke und für die gerichtliche Bestimmung ist ein unbestimmter Rechtsbegriff; das Modell zählt nur Stücke und nennt den Maßstab unter Nicht modelliert.
 * § 657 Satz 2, § 658 Abs 1 „solche Sachen […] nicht in der Verlassenschaft“: Ob der Erbe nur beschaffen muss, wenn keine der vermachten Sachen vorhanden ist, oder nur die fehlenden, wenn ein Teil vorhanden ist, sagt der Wortlaut nicht ausdrücklich. Das Modell führt beide Lesarten (`lesarten_658_weichen_nur_ab`).
 * § 658 Abs 1 „nicht ausdrücklich aus seinem Eigentum“ gegen § 657 „nach dem Willen des Verstorbenen dessen Eigentum entstammen sollen“: Der Wortlaut unterscheidet „ausdrücklich“ in § 658 und „nach dem Willen“ in § 657; ob der Wille ohne Ausdrücklichkeit genügt, sagt er nicht. Das Modell führt die Herkunft aus dem Eigentum als eine Eingabe (Herkunft).
 * § 659, Dritter oder Vermächtnisnehmer kann oder will nicht wählen: Der Wortlaut nennt den Erben nicht; das Modell lässt für den Erben, der nicht wählen kann oder will, die Antwort offen (`gericht_nur_bei_dritten_und_nehmer`).
@@ -54,21 +56,23 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 ## Befunde
 
 * **§ 654: Ist die Leistung ohne Verschulden unmöglich, gibt es keinen Ersatz; verkehrsfähige Sachen, die der Nehmer aus rechtlichen Gründen nicht erwerben kann, werden mit dem Verkehrswert ersetzt (`unmoeglich_ohne_verschulden_kein_ersatz`, `rechtlich_nicht_erwerbbar_verkehrswert`, `verschuldet_keine_aussage`).**
-* **§ 656: Im Zweifel wählt der Erbe (`wahl_im_zweifel_erbe`); Erbe und Dritter müssen ein bedürfnisgerechtes Stück wählen, der Vermächtnisnehmer jedes (`nehmer_waehlt_frei`, `erbe_dritter_bedarfsgerecht`).**
-* **§§ 657, 658: Soll die Gattung aus dem Eigentum des Verstorbenen stammen, ist das Vermächtnis ungültig, wenn nichts vorhanden ist, sonst gebührt das Vorhandene; stammt sie nicht ausdrücklich daraus, muss der Erbe das Fehlende verschaffen (`eigentum_nichts_vorhanden_ungueltig`, `eigentum_nur_vorhandene`, `ohne_bestimmung_vollstaendig`); ein Geldvermächtnis ist unabhängig vom Bargeld zu zahlen (`bargeld_unerheblich`).**
+* **§ 656: Im Zweifel wählt der Erbe (`wahl_im_zweifel_erbe`); Erbe und Dritter müssen ein bedürfnisgerechtes Stück wählen, der Vermächtnisnehmer jedes (`nehmer_waehlt_frei`, `erbe_dritter_bedarfsgerecht`). § 660 Abs 2: Auch bei mehreren bestimmten Sachen kann die Wahl überlassen werden; ohne Bestimmung trifft der Wortlaut keine Aussage, wer wählt (`bestimmte_sachen_wahl_ueberlassen`, `bestimmte_sachen_im_zweifel_keine_aussage`).**
+* **§§ 657, 658: Soll die Gattung aus dem Eigentum des Verstorbenen stammen, ist das Vermächtnis ungültig, wenn nichts vorhanden ist, sonst gebührt das Vorhandene; stammt sie nicht ausdrücklich daraus, muss der Erbe das Fehlende verschaffen (`eigentum_nichts_vorhanden_ungueltig`, `eigentum_nur_vorhandene`, `ohne_bestimmung_vollstaendig`); ein Geldvermächtnis ist nach dem Wortlaut in jedem Fall in der bestimmten Summe zu zahlen (`geld_wortlaut_zahlt_summe`).**
 * **§ 659: Das Gericht bestimmt, wenn der Dritte oder der wahlberechtigte Vermächtnisnehmer nicht wählen kann oder will, nicht, wenn der Erbe nicht wählt (`gericht_nur_bei_dritten_und_nehmer`).**
 * **§ 660: Eine bestimmte Sache gebührt höchstens einmal, auch wenn sie mehrfach vermacht ist (`bestimmte_sache_hoechstens_einmal`); andere Vermächtnisse gebühren im Zweifel so oft, wie sie wiederholt wurden (`andere_im_zweifel_so_oft`, `ausdruecklich_einmal`).**
 * **§ 661: Stand die Sache bei Errichtung schon im Eigentum des Nehmers, ist das Vermächtnis ungültig; hat er sie später erworben, gebührt der Verkehrswert; hat er sie vom Verstorbenen unentgeltlich erhalten, ist es aufgehoben (`erwerb661_beispiele`, `unentgeltlich_hebt_auf`).**
 
-**Annahmen:** (1) Ob die Leistung unmöglich und verschuldet ist, ob die Sache verkehrsfähig und rechtlich nicht erwerbbar ist, die Zahlen vermachter und vorhandener Sachen, die Herkunft aus dem Eigentum des Verstorbenen, die Zahl der Wiederholungen, der Zeitpunkt und die Art des Erwerbs durch den Nehmer und der Verkehrswert in Cent sind Tatsachen und Eingaben ohne Voreinstellung. (2) Ob ein Stück den Bedürfnissen des Nehmers entspricht, ist eine Wertung (ja, nein, offen). (3) „Im Zweifel“ folgt der Zweifelsregel aus `ABGB.ErsatzerbschaftRegeln` (ein feststehender Wille geht vor). (4) Ausgang `none` oder „keine Aussage“: Die Vorschrift trifft die Aussage nicht.
+**Annahmen:** (1) Ob die Leistung unmöglich und verschuldet ist, ob die Sache verkehrsfähig und rechtlich nicht erwerbbar ist, die Zahlen vermachter und vorhandener Sachen, die Herkunft aus dem Eigentum des Verstorbenen, die Zahl der Wiederholungen, der Zeitpunkt und die Art des Erwerbs durch den Nehmer und der Verkehrswert in Cent sind Tatsachen und Eingaben ohne Voreinstellung. (2) Ob ein Stück den Bedürfnissen des Nehmers entspricht, ist eine Wertung (ja, nein, offen). (3) „Im Zweifel“ folgt in § 660 Abs 1 Satz 2 der Zweifelsregel aus `ABGB.ErsatzerbschaftRegeln` (ein feststehender Wille geht vor; der Wille wird auf die Rechtsfolge, dass das Vermächtnis so oft gebührt, wie es wiederholt wurde, bezogen); in § 656 Satz 2 steht das „im Zweifel“ als Eingabe (ist ein Wahlberechtigter bestimmt?). (4) Ausgang `none` oder „keine Aussage“: Die Vorschrift trifft die Aussage nicht.
 
 ## Nicht modelliert
 
 * § 652: Nur zitiert. Die Vorschrift verweist sinngemäß auf das Zehnte Hauptstück (§§ 604 bis 617: Ersatzerbschaft, Nacherbschaft; siehe die drei Module oben) und enthält selbst keine Rechenregel. Die Rechtsprechung (uneigentliches Nachlegat, RS0107196, RS0007574; Pflichtteil, RS0153209, RS0153210; Annahme, RS0012593) ist gelesen; ihre Anwendung auf die einzelnen Vorschriften ist nicht modelliert.
 * § 654: Wann Unmöglichkeit vorliegt, Verschulden, Schadenersatz nach allgemeinen Regeln (`ABGB.Unmoeglichkeit`).
-* § 656: Die Bedürfnisse des Vermächtnisnehmers im Einzelfall, das Wahlrecht des Legatars im Einzelnen (RS0012605), das beste Stück.
+* § 656: Die Bedürfnisse des Vermächtnisnehmers im Einzelfall (nur als Wertung als Eingabe), die Beachtung des letzten Willens bei der Wahl, das Wahlrecht des Legatars im Einzelnen (RS0012605), das beste Stück.
+* § 658 Abs 1: Der Maßstab „in einer dessen Bedürfnissen entsprechenden Eigenschaft“ für die zu verschaffenden Stücke (das Modell zählt nur Stücke).
 * §§ 657, 658: Bestimmbarkeit des Vermächtnisgegenstandes (RS0012612), Abgrenzung Vermächtnis, Auflage und Bedingung (RS0012236, RS0015286), Verschaffung im Einzelnen.
-* § 659: Verfahren der gerichtlichen Bestimmung.
+* § 659: Verfahren der gerichtlichen Bestimmung und der Maßstab „mit Rücksicht auf die Bedürfnisse des Vermächtnisnehmers“.
+* § 660 Abs 2: Welche Regeln des Gattungsvermächtnisses (§§ 656, 659) bei der Wahl aus bestimmten Sachen entsprechend gelten (siehe Wortlautfragen); die Wahl selbst und ihre Bindung an die Bedürfnisse sind für bestimmte Sachen nicht abgebildet.
 * §§ 660, 661: Wert und Form der Erfüllung in Natur oder Wert; Verkehrswert im Einzelfall. §§ 654, 659, 660, 661: keine Rechtsprechung abgefragt gefunden (0 Treffer).
 
 Keine Rechtsauskunft. Siehe README.
@@ -128,19 +132,36 @@ inductive Wer where
   | vermaechtnisnehmer
   deriving DecidableEq, Repr
 
-/-- § 656 Satz 2: Im Zweifel steht dem Erben die Wahl zu; sonst dem, dem sie überlassen wurde. -/
-def wahlberechtigter (bestimmt : Option Wer) : Wer :=
-  match bestimmt with
-  | some w => w
-  | none => .erbe
+/-- Woraus gewählt wird. -/
+inductive Wahlgegenstand where
+  /-- Eine oder mehrere Sachen einer Gattung ohne nähere Bestimmung (§ 656). -/
+  | gattung
+  /-- Mehrere bestimmte Sachen (§ 660 Abs 2). -/
+  | bestimmteSachen
+  deriving DecidableEq, Repr
 
-/-- **Befund (§ 656 Satz 2):** Ohne Bestimmung wählt der Erbe; eine Bestimmung geht vor. -/
-theorem wahl_im_zweifel_erbe (w : Wer) : wahlberechtigter none = .erbe ∧ wahlberechtigter (some w) = w := by
+/-- § 656 Satz 2 und § 660 Abs 2: Wer wählt? Wurde die Wahl jemandem überlassen (`bestimmt`), dem; beim Gattungsvermächtnis steht die Wahl im Zweifel dem Erben zu
+    (§ 656 Satz 2). Bei mehreren bestimmten Sachen sagt § 660 Abs 2 nur, dass die Wahl überlassen werden kann, nicht, wer sonst wählt (`none`). -/
+def wahlberechtigter (g : Wahlgegenstand) (bestimmt : Option Wer) : Option Wer :=
+  match g, bestimmt with
+  | _, some w => some w
+  | .gattung, none => some .erbe
+  | .bestimmteSachen, none => none
+
+/-- **Befund (§ 656 Satz 2):** Beim Gattungsvermächtnis wählt ohne Bestimmung der Erbe; eine Bestimmung geht vor. -/
+theorem wahl_im_zweifel_erbe (w : Wer) : wahlberechtigter .gattung none = some .erbe ∧ wahlberechtigter .gattung (some w) = some w := by
   exact ⟨rfl, rfl⟩
 
+/-- **Befund (§ 660 Abs 2):** Die Wahl aus mehreren bestimmten Sachen kann einem Erben, Vermächtnisnehmer oder Dritten überlassen werden. -/
+theorem bestimmte_sachen_wahl_ueberlassen (w : Wer) : wahlberechtigter .bestimmteSachen (some w) = some w := rfl
+
+/-- **Befund (§ 660 Abs 2):** Ohne Bestimmung trifft der Wortlaut des Abs 2 keine Aussage, wer aus bestimmten Sachen wählt (die Zweifelsregel des § 656 Satz 2 gilt
+    nach dem Wortlaut für das Gattungsvermächtnis). -/
+theorem bestimmte_sachen_im_zweifel_keine_aussage : wahlberechtigter .bestimmteSachen none = none := rfl
+
 /-- § 656 Satz 1, 3, 4: Darf die gewählte Sache gewählt werden? Voraussetzung ist, dass sich mehrere solche Sachen in der Verlassenschaft befinden
-    (sonst `none`: keine Aussage). Erbe und Dritter müssen ein Stück wählen, das den Bedürfnissen des Vermächtnisnehmers entspricht (Wertung);
-    der Vermächtnisnehmer kann auch das beste Stück wählen. -/
+    (sonst `none`: keine Aussage). Erbe und Dritter müssen ein Stück wählen, das unter Beachtung des letzten Willens den Bedürfnissen des Vermächtnisnehmers
+    entspricht (Wertung `entsprichtBeduerfnissen`, die den letzten Willen einschließt); der Vermächtnisnehmer kann auch das beste Stück wählen. -/
 def wahlZulaessig (wer : Wer) (mehrereVorhanden : Bool) (entsprichtBeduerfnissen : Wertung) : Option Wertung :=
   if mehrereVorhanden then
     match wer with
@@ -169,8 +190,9 @@ inductive Wahlende where
   | gericht
   deriving DecidableEq, Repr
 
-/-- § 659: Kann oder will der Dritte oder der wahlberechtigte Vermächtnisnehmer nicht wählen, bestimmt das Gericht. Für den Erben, der nicht wählen kann
-    oder will, trifft § 659 keine Aussage (`none`). -/
+/-- § 659: Kann oder will der Dritte oder der wahlberechtigte Vermächtnisnehmer nicht wählen, bestimmt das Gericht. `kannUndWill`: Der Wahlberechtigte kann
+    wählen und will es (`false`: er kann nicht oder will nicht, das ist die Verneinung von „kann und will“ des Wortlauts „kann oder will nicht“). Für den Erben,
+    der nicht wählen kann oder will, trifft § 659 keine Aussage (`none`). -/
 def wahlende659 (wer : Wer) (kannUndWill : Bool) : Option Wahlende :=
   match wer with
   | .erbe => if kannUndWill then some .erbe else none
@@ -186,7 +208,8 @@ theorem gericht_nur_bei_dritten_und_nehmer (w : Wer) (k : Bool) :
 theorem erbe_nicht_erfasst : wahlende659 .erbe false = none := rfl
 
 /-- § 660 Abs 1: Wie oft gebührt das Vermächtnis, wenn es `wiederholungen`-mal angeordnet wurde? Eine bestimmte Sache: höchstens einmal. Andere
-    Vermächtnisse (Sache derselben Art oder derselbe Betrag): im Zweifel so oft, wie sie wiederholt wurden. -/
+    Vermächtnisse (Sache derselben Art oder derselbe Betrag): im Zweifel so oft, wie sie wiederholt wurden; `w` ist der Wille, dass das Vermächtnis so oft gebührt,
+    wie es wiederholt wurde. -/
 def gebuehrtSooft (bestimmteSache : Bool) (wiederholungen : Nat) (w : WilleZweifel) : Nat :=
   if bestimmteSache then min wiederholungen 1
   else if folgeImZweifel true w then wiederholungen else min wiederholungen 1
@@ -201,13 +224,13 @@ theorem andere_im_zweifel_so_oft (n : Nat) : gebuehrtSooft false n .unklar = n :
   simp [gebuehrtSooft, folgeImZweifel]
 
 /-- **Befund (§ 660 Abs 1 Satz 2):** Ein erkennbarer Wille, es nur einmal zu geben, geht vor. -/
-theorem ausdruecklich_einmal (n : Nat) : gebuehrtSooft false n .verneint ≤ 1 := by
+theorem ausdruecklich_einmal (n : Nat) : gebuehrtSooft false n .gegenFolge ≤ 1 := by
   simp [gebuehrtSooft, folgeImZweifel]
   exact Nat.min_le_right _ _
 
 /-- Nicht-Leerheit: dreimal vermacht. -/
 theorem gebuehrt_beispiele :
-    gebuehrtSooft true 3 .unklar = 1 ∧ gebuehrtSooft false 3 .unklar = 3 ∧ gebuehrtSooft false 3 .verneint = 1 ∧
+    gebuehrtSooft true 3 .unklar = 1 ∧ gebuehrtSooft false 3 .unklar = 3 ∧ gebuehrtSooft false 3 .gegenFolge = 1 ∧
     gebuehrtSooft false 0 .unklar = 0 := by
   decide
 
@@ -315,28 +338,26 @@ inductive LesartGeld where
   deriving DecidableEq, Repr
 
 /-- § 658 Abs 2: Welche Summe schuldet der Erbe (in Cent)? `ausBestimmtemTeil`: Der Betrag wurde aus einem näher bestimmten Teil des Vermögens
-    vermacht; `betragVorgefunden`: Er wird dort vorgefunden. `bargeld`: das Bargeld in der Verlassenschaft (ohne Einfluss). -/
-def geldvermaechtnis (les : LesartGeld) (summe _bargeld : Nat) (ausBestimmtemTeil betragVorgefunden : Bool) : Nat :=
+    vermacht; `betragVorgefunden`: Er wird dort vorgefunden. Das Bargeld in der Verlassenschaft ist keine Eingabe: Der Wortlaut verpflichtet „ohne Rücksicht“ darauf. -/
+def geldvermaechtnis (les : LesartGeld) (summe : Nat) (ausBestimmtemTeil betragVorgefunden : Bool) : Nat :=
   match les with
   | .wortlaut => summe
   | .mitRechtsprechung => if ausBestimmtemTeil && !betragVorgefunden then 0 else summe
 
-/-- **Befund (§ 658 Abs 2):** Das Bargeld in der Verlassenschaft ist für die Höhe der Zahlung ohne Bedeutung. -/
-theorem bargeld_unerheblich (les : LesartGeld) (s b b' : Nat) (a v : Bool) :
-    geldvermaechtnis les s b a v = geldvermaechtnis les s b' a v := by
-  cases les <;> rfl
+/-- **Befund (§ 658 Abs 2):** Nach dem Wortlaut schuldet der Erbe die bestimmte Summe in jedem Fall, auch wenn der Betrag nicht vorgefunden wird. -/
+theorem geld_wortlaut_zahlt_summe (s : Nat) (a v : Bool) : geldvermaechtnis .wortlaut s a v = s := rfl
 
 /-- **Befund (Lesarten):** Die Lesarten weichen nur ab, wenn die Summe größer als 0 ist, das Vermächtnis aus einem bestimmten Vermögensteil
     stammt und der Betrag dort nicht vorgefunden wird. -/
-theorem lesarten_geld_weichen_nur_ab (s b : Nat) (a v : Bool) :
-    geldvermaechtnis .wortlaut s b a v ≠ geldvermaechtnis .mitRechtsprechung s b a v ↔
+theorem lesarten_geld_weichen_nur_ab (s : Nat) (a v : Bool) :
+    geldvermaechtnis .wortlaut s a v ≠ geldvermaechtnis .mitRechtsprechung s a v ↔
       0 < s ∧ a = true ∧ v = false := by
   cases a <;> cases v <;> simp [geldvermaechtnis, Nat.pos_iff_ne_zero]
 
 /-- Nicht-Leerheit: 10 000 Cent aus einem bestimmten Konto, das leer ist: Wortlaut zahlt, Rechtsprechung wirkungslos. -/
 theorem geld_beispiele :
-    geldvermaechtnis .wortlaut 10000 0 true false = 10000 ∧ geldvermaechtnis .mitRechtsprechung 10000 0 true false = 0 ∧
-    geldvermaechtnis .mitRechtsprechung 10000 0 true true = 10000 ∧ geldvermaechtnis .mitRechtsprechung 10000 0 false false = 10000 := by
+    geldvermaechtnis .wortlaut 10000 true false = 10000 ∧ geldvermaechtnis .mitRechtsprechung 10000 true false = 0 ∧
+    geldvermaechtnis .mitRechtsprechung 10000 true true = 10000 ∧ geldvermaechtnis .mitRechtsprechung 10000 false false = 10000 := by
   decide
 
 /-! ## Erwerb der vermachten Sache durch den Vermächtnisnehmer (§ 661 ABGB) -/
