@@ -2,6 +2,34 @@
 
 Kurze Liste technischer Entscheidungen mit Begründung und Stand. „Vorläufig“ heißt: Sie gelten, bis es einen Grund gibt, sie zu überprüfen (neue Lean-Version, neues Problem). Wer eine ändert, trägt Datum und Grund hier ein.
 
+Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), der Plan in [PLAN.md](PLAN.md). Diese Datei sammelt die **Gründe** hinter den Grundentscheidungen, damit man sie nicht aus dem Code erraten muss. Nichts davon ist in Stein gemeißelt.
+
+## Grundentscheidungen, denen das Projekt schon folgt
+
+**Reines Lean-4-Core, kein Mathlib.** Wenige Abhängigkeiten, schneller Bau, jeder kann den Code ohne große Bibliothek nachvollziehen. Geld rechnen wir in ganzen Cent (`Int`/`Nat`), Quoten als `Rat` oder durch ganzzahlige Kreuzmultiplikation; für lineare Arithmetik reichen `omega` und `grind`. Fehlt etwas, bauen wir es klein selbst (siehe `AustrianLawLean/Grundlagen/`), statt Mathlib zu holen. Gilt, solange es ohne geht.
+
+**Sprache: Deutsch.** Kommentare, Bezeichner, Commits, Webseite und Dokumentation sind deutsch, weil das Zielpublikum die deutschsprachige Community ist. Dateinamen ohne Umlaute. Österreichische Rechtsbegriffe bleiben deutsch; Englisch steht nur dort, wo ein englischer Text nötig ist (Kurzfassung in der README, technischer Bericht).
+
+**Die Quelle ist das RIS, nie das Gedächtnis.** Jeder Normtext und jede Rechtsprechung wird vor dem Zitieren am RIS (OGD, CC BY 4.0) gelesen; Zitate sind wörtlich, mit Dokumentnummer und Stichtag in `stand.json`. Was nicht gelesen wurde, steht als „nicht abgefragt“ da. `tools/zitate.py` und das Gate prüfen Zitate gegen den Text. Das RIS wird sparsam abgefragt (Pausen, keine Massenabrufe).
+
+**Wertungen sind dreiwertig, nichts wird erfunden.** Unbestimmte Rechtsbegriffe und Ermessen sind Parameter vom Typ `Grundlagen.Wertung` (`ja`, `nein`, `offen`), nie ein stilles `Bool`. Tatsachen sind Pflichtfelder ohne Voreinstellung; als Voreinstellung ist nur `.offen` erlaubt. Steht aus den Tatsachen fest, dass eine Voraussetzung fehlt, ist die Antwort „nein“, nicht „offen“. Wer eine Wertung entscheidet, nennt die Annahme dort, wo der Leser das Ergebnis liest. Das macht sichtbar, wo das Recht auf menschliche Wertung angewiesen ist. Einzelheiten: AGENTS.md Abschnitt 3, `Grundlagen/Wertung.lean`.
+
+**Ein Beweis gilt im Modell.** Wir behaupten nie, dass das Modell das Gesetz richtig wiedergibt, nur dass eine Eigenschaft im Modell gilt. Deshalb nennt jedes Modul, was es nicht modelliert und welche Annahmen es trifft, und führt Spannungen (Wortlaut gegen Rechtsprechung, Mehrdeutigkeiten) **benennend, nicht entscheidend** auf. Mehrdeutiger Wortlaut wird als Lesart mit Beweis geführt, damit man sieht, wo die Lesarten abweichen. Jede Datei endet mit „Keine Rechtsauskunft. Siehe README.“
+
+**Keine Abkürzungen im Kernel.** Kein `sorry`, kein eigenes `axiom`, kein `native_decide`, kein `#exit`, kein `debug.*`; geprüft werden nur die drei Standardaxiome.
+
+**Sätze müssen etwas sagen.** Ein Satz, der nur eine Entfaltung der Definition ist, schützt nichts. Neue Sätze sollen durch Mutationen (Grenze um eins verschoben, vertauschte Verknüpfung, entfernte Bedingung) gebrochen werden können; Grenzfälle werden beidseitig geprüft. Zahlen und Fristen werden zusätzlich am RIS-Text nachgesehen, Vergleichsrechnungen in Python (`verify/golden/`) sind von Lean unabhängig.
+
+**Datum und Fristen.** Daten und Fristenden rechnen wir mit `Grundlagen.Datum` und `Grundlagen.Fristende` (Fristende am gleichen Kalendertag; Klemmregel am 29. Februar). Die Verschiebung bei Samstag, Sonntag und Feiertag ist nur dort modelliert, wo ein Modul es ausdrücklich sagt.
+
+**Breite vor Tiefe.** Zuerst möglichst viele Gesetze erfassen (Ringe: Alltag natürlicher Personen, Bürger und Verwaltung, Unternehmen), Vertiefung und Reviews danach. „Erfasst“ heißt: Eintrag mit Hash in `stand.json` und von mindestens einem Modul zitiert; reine Definitions-, Organisations- und Verweisvorschriften dürfen nur zitiert werden, mit Begründung unter „Nicht modelliert“.
+
+**Prüfung vor Veröffentlichung (Gate und Ratschen).** Jede Änderung läuft durch dasselbe Gate (Bau, Quellprüfung, Zitate und Hashes, Verweise, Schnappschüsse der Webseite, Größenwächter, Negativkontrollen, Vergleichsrechnungen; AGENTS.md Abschnitt 3). Wo ein Altbestand nicht sofort sauber ist, steht eine **Ratsche**: Die Liste darf nur schrumpfen (Beispiele: `verify/bool_defaults.json`, `verify/seitengroesse.json`). Neue Module sind von Anfang an sauber.
+
+**Beiträge brauchen ein Review.** Jeder Beitrag, auch von einem Agenten, wird vor dem Mergen an den Quellen geprüft (CONTRIBUTING.md). Reviews stehen im Verzeichnis `reviews/`.
+
+**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen mit `site/build.py` erzeugt; die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Neue Seiten bleiben unter 100 KB, außer Listen (siehe unten).
+
 ## Lean-Modulsystem (`module`-Header): nicht verwendet
 
 **Entscheidung (15. 12. 2026, Harald):** Alle Dateien bleiben klassische Lean-Dateien ohne `module`-Header. Keine Migration.
