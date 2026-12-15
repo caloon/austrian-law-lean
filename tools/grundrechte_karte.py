@@ -612,6 +612,20 @@ def einfach_links(b: dict, urls: Urls) -> str:
 
 
 def eintrag_zeile(k: dict, e: dict, daten: dict, b: dict, urls: Urls) -> str:
+    zellen = eintrag_zellen(k, e, daten, b, urls)
+    # `data-wahl`: der Stand ohne Lücken und Grund, für Auswahlfilter und Ordnung in `site/seite.js`
+    tds = "".join(f'<td data-label="{esc(l)}"' + (f' data-wahl="{esc(STAND_TEXT[e["stand"]])}"' if l == "Stand der Modellierung" else "")
+                  + f">{c}</td>" for l, c in zellen)
+    return f'<tr id="gr-{esc(e["id"])}">{tds}</tr>'
+
+
+SPALTEN = ("Bestimmung", "Stand der Modellierung", "Modul und Schablone", "Rang (nur belegt)", "Einfachgesetze",
+           "Fragen, Fälle, Praxisfälle")
+SPALTEN_FILTER = ("text", "wahl", "text", "text", "text", "text")
+
+
+def eintrag_zellen(k: dict, e: dict, daten: dict, b: dict, urls: Urls) -> list[tuple[str, str]]:
+    """Die sechs Zellen einer Zeile als (Spalte, HTML); auch für den Bau mit Astro (`site/build.py`, `grundrechte_daten`)."""
     stand = e["stand"]
     dok = b["dokumente"]
     if not dok:
@@ -660,12 +674,7 @@ def eintrag_zeile(k: dict, e: dict, daten: dict, b: dict, urls: Urls) -> str:
     else:
         c5 = einfach_links(b, urls)
         c6 = sammlung_links(e, b, urls)
-    zellen = [("Bestimmung", c1), ("Stand der Modellierung", c2), ("Modul und Schablone", c3), ("Rang (nur belegt)", c4),
-              ("Einfachgesetze", c5), ("Fragen, Fälle, Praxisfälle", c6)]
-    # `data-wahl`: der Stand ohne Lücken und Grund, für Auswahlfilter und Ordnung in `site/seite.js`
-    tds = "".join(f'<td data-label="{esc(l)}"' + (f' data-wahl="{esc(STAND_TEXT[stand])}"' if l == "Stand der Modellierung" else "")
-                  + f">{c}</td>" for l, c in zellen)
-    return f'<tr id="gr-{esc(e["id"])}">{tds}</tr>'
+    return list(zip(SPALTEN, (c1, c2, c3, c4, c5, c6)))
 
 
 def _kontext() -> tuple[dict, dict, dict, dict, dict]:
@@ -840,6 +849,7 @@ def seite_katalog(kid: str, urls: Urls | None = None) -> dict:
         schritte.append(f'<a href="../{esc(katalog_url(nach["id"]))}">{esc(nach["titel"])} →</a>')
     fuss = '<p class="quelle">' + " · ".join(schritte) + "</p>\n"
     aus = [brot, f"# {k['titel']}\n"]
+    einleitung_start = len(aus)
     aus.append(f"<p>{esc(k['text'])}</p>")
     aus.append(f"<p>{esc(katalog_kurz(k, c))}. Die Zählung aller Kataloge, die Lücken und die Prüfschablonen stehen auf der "
                '<a href="../grundrechte.html">Übersicht</a>. Keine Rechtsauskunft.</p>')
@@ -848,16 +858,25 @@ def seite_katalog(kid: str, urls: Urls | None = None) -> dict:
         gel = f", gelesen {esc(r['gelesen'])}" if r.get("gelesen") else ""
         aus.append(f'<p><b>Rang des Katalogs, soweit nicht in der Zeile anders vermerkt:</b> {esc(r["text"])} '
                    f'({beleg_link(r, urls)}{gel}).</p>')
-    zeilen = []
+    einleitung = "\n".join(aus[einleitung_start:])
+    zeilen, zeilen_daten = [], []
     for e in k["eintraege"]:
         b = beziehungen(e, stand, sammlungen, graph, haeufig)
         zeilen.append(eintrag_zeile(k, e, daten, b, urls))
+        zeilen_daten.append({"id": f"gr-{e['id']}", "wahl": STAND_TEXT[e["stand"]],
+                             "zellen": [c for _, c in eintrag_zellen(k, e, daten, b, urls)]})
     kopf = ('<thead><tr><th data-filter="text">Bestimmung</th><th data-filter="wahl">Stand der Modellierung</th>'
             '<th data-filter="text">Modul und Schablone</th><th data-filter="text">Rang (nur belegt)</th>'
             '<th data-filter="text">Einfachgesetze</th><th data-filter="text">Fragen, Fälle, Praxisfälle</th></tr></thead>')
     aus.append(f'<div class="table-wrap"><table class="grundrechte sortierbar">{kopf}<tbody>{"".join(zeilen)}</tbody></table></div>\n')
     aus.append(fuss)
-    return {"titel": k["titel"], "kurz": katalog_kurz(k, c), "rel_url": katalog_url(kid), "md": "\n".join(aus)}
+    # Dieselbe Seite als Daten für den Bau mit Astro; HTML-Teile mit Links wie im Markdown oben (`site/build.py` löst sie auf)
+    nachbar = lambda x: {"titel": x["titel"], "pfad": katalog_url(x["id"])}  # noqa: E731
+    daten_astro = {"id": kid, "pfad": katalog_url(kid), "titel": k["titel"], "einleitung": einleitung, "zeilen": zeilen_daten,
+                   "vor": nachbar(kataloge[i - 1]) if i > 0 else None,
+                   "nach": nachbar(kataloge[i + 1]) if i + 1 < len(kataloge) else None}
+    return {"titel": k["titel"], "kurz": katalog_kurz(k, c), "rel_url": katalog_url(kid), "md": "\n".join(aus),
+            "daten": daten_astro}
 
 
 def katalog_seiten(urls: Urls | None = None) -> list[dict]:

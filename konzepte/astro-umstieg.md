@@ -324,8 +324,7 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Gleichstand:** alle Seiten gleich, jetzt auch mit Vergleich der Anker (`id`). Einziger gewollter Unterschied im Markup: Die
   Tabellen der Gesetzesseiten steckten im alten Bau doppelt in `<div class="table-wrap">` (`md_zu_html` packte schon eingepackte
   Tabellen noch einmal ein); in Astro ist es ein Rahmen.
-* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python),
-  Grundrechte, Richtlinien, Modultabellen, Übersichtskarten. Mit U5 entfallen die HTML-Teile von `tools/gesetze_seite.py`; die
+* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python), Richtlinien, Modultabellen, Übersichtskarten. Mit U5 entfallen die HTML-Teile von `tools/gesetze_seite.py`; die
   Aufteilung in Seiten braucht dann ein Maß ohne HTML-Länge (etwa Zeilen und Zeichen der Überschriften).
 
 ## 12. U3, zweiter Teil: Seiten „Steuern“ aus Daten (15. 12. 2026)
@@ -339,4 +338,16 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Nachgeholt:** Die Steuertabellen sind jetzt sortier- und filterbar (Spalte „Im Modell“ als Auswahl), im alten wie im neuen Bau. Die
   Änderung war für #1079 gedacht und ging dort beim Zurückbauen wegen der damaligen Ratsche verloren.
 * **Gleichstand:** 1708 von 1708 Seiten gleich.
+
+## 13. U3, dritter Teil: Grundrechtskataloge mit `Tabelle.astro` (15. 12. 2026)
+
+* **Allgemeine Komponente** `web/src/components/Tabelle.astro`: sortier- und filterbare Tabelle aus Spalten (Titel, Filter) und Zeilen
+  (Id, Wert für den Auswahlfilter, Zellen als HTML); auf Wunsch `data-label` je Zelle für die gestapelte Ansicht.
+* **Grundrechte:** Die sechs Seiten `grundrechte/<katalog>.html` baut Astro aus Daten (Gerüst, Spalten, Navigation). Einleitung und Zellen
+  sind Fließtext mit Links auf Module, das RIS und die API; sie kommen als HTML aus Python, aufgelöst mit `fragment_aufloesen` (die
+  Schritte nach Markdown aus `md_zu_html`) zeilenweise, damit mehrdeutige Namen denselben Zusammenhang haben wie im HTML.
+  `tools/grundrechte_karte.py`: `eintrag_zellen` liefert die Zellen, `eintrag_zeile` und die Daten nutzen sie beide.
+* **Gleichstand:** 1714 von 1714 Seiten gleich.
+* **Nächster Schritt:** Einschübe in Textseiten (Platzhalter wie `<!-- RICHTLINIEN bmf-findok -->`, `<!-- INHALT -->`, `<!-- STEUERN_… -->`,
+  `<!-- GRUNDRECHTE_… -->`, `<!-- GESETZE_… -->`): Python liefert den Text in Teilen, dazwischen Daten für Astro-Komponenten.
 
