@@ -295,12 +295,16 @@ def mutanten(src: str, nur: set[str] | None = None, ohne: list[str] | None = Non
             for alt_op, neu_op, art in TAUSCH:
                 pat = re.escape(alt_op)
                 if alt_op in ("<", ">"):
-                    pat = r"(?<![<>=-])" + pat + r"(?![=>-])"
+                    pat = r"(?<![<>=|-])" + pat + r"(?![=>|-])"   # nicht in `|>`, `<|`, `->`, `<-`
                 for a, b, _ in treffer(pat):
                     neu(art, i, d, code, rest, a, b, neu_op)
             for w1, w2 in (("und", "oder"), ("oder", "und"), ("min", "max"), ("max", "min")):
-                for a, b, _ in treffer(rf"(?<![\w.']){w1}(?![\w'])"):
+                # auch als Feld/Methode: `Wertung.und x y`, `a |>.oder b`
+                for a, b, _ in treffer(rf"(?<![\w'])(?<![\w']\.[\w']){w1}(?![\w'])"):
                     neu("verknuepfung", i, d, code, rest, a, b, w2)
+            for a, b, m in treffer(r"(?<=\s)[*/](?=\s)"):
+                if a - start >= len(muster):
+                    neu("verknuepfung", i, d, code, rest, a, b, "/" if m.group(0) == "*" else "*")
             for a, b, _ in treffer(r"(?<=\s)[+-](?=\s)"):
                 if a - start < len(muster):
                     continue   # `n + 1` im Muster: ergäbe nur ein ungültiges Muster
@@ -317,7 +321,8 @@ def mutanten(src: str, nur: set[str] | None = None, ohne: list[str] | None = Non
                     continue
                 neu("wertung", i, d, code, rest, a, b, "false" if m.group(1) == "true" else "true")
             for a, b, m in treffer(r"(?<![\w'])(\.?)(ja|nein|offen)(?![\w'])"):
-                if (code[max(0, a - 1)] == "." and not m.group(1)) or a - start < len(muster):
+                qualifiziert = code[max(0, a - 8):a] == "Wertung."
+                if (code[max(0, a - 1)] == "." and not m.group(1) and not qualifiziert) or a - start < len(muster):
                     continue
                 neu("wertung", i, d, code, rest, a, b, m.group(1) + WERTUNG[m.group(2)])
             for a, b, m in treffer(r"(?<![\w'])\.([a-zA-Z_][\w']*)"):

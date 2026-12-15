@@ -127,5 +127,19 @@ pruefe(any(m.dekl == "musterFall" for m in mutiere.mutanten(SRCM)), "ohne Ausnah
 pruefe(any(m.dekl == "musterFall" for m in mutiere.mutanten(SRCM, nur={"musterFall"}, ohne=mutiere.OHNE_STANDARD)),
        "--def geht vor --ohne")
 
+# Rückmeldung StGB Paket 3/5: qualifizierte Wertung, Methoden und/oder, `|>` kein Vergleich, * und /
+SRC5 = """namespace P
+def w : Wertung := Wertung.offen
+def f (a b : Nat) : Nat := a * b / 100
+def k (c : Nat) : Wertung :=
+  wertung (c ≥ 3) |>.oder .nein
+end P
+"""
+n5 = {(m.dekl, m.neu.strip()) for m in mutiere.mutanten(SRC5)}
+pruefe(("w", "def w : Wertung := Wertung.ja") in n5, "Wertung.offen → Wertung.ja")
+pruefe(("f", "def f (a b : Nat) : Nat := a / b / 100") in n5, "* → /")
+pruefe(("k", "wertung (c ≥ 3) |>.und .nein") in n5, ".oder → .und")
+pruefe(not any("|≥" in x for _, x in n5), f"`|>` ist kein Vergleich: {n5}")
+
 print("OK: mutiere" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

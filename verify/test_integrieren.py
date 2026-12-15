@@ -156,6 +156,21 @@ def gleich_bezeichnet() -> None:
         integrieren.stand_mergen({"normen": [{**e("NOR40079126", dateien=["c.lean"]), "art": "Art. 10 §", "nummer": "1"}]})
         n = json.loads((d / "stand.json").read_text(encoding="utf-8"))["normen"]
         pruefe(len(n) == 1 and n[0]["dateien"] == ["c.lean"], f"eindeutige Bezeichnung wird weiter zusammengeführt: {n}")
+        # --eintraege: Einträge aus der Fassung-Zeile anlegen (Rückmeldung StGB: --hash-nachtragen legt keine an)
+        (d / "stand.json").write_text(json.dumps({"normen": [{"kurz": "StGB", "gesetzesnummer": "10002296", "art": "§",
+                                                              "nummer": "43", "dokumentnummer": "NOR40217845"}]}),
+                                      encoding="utf-8")
+        (d / "AustrianLawLean" / "StGB").mkdir()
+        (d / "AustrianLawLean" / "StGB" / "Weisungen.lean").write_text(
+            "/-!\n# W\n\nFassung: RIS, CC BY 4.0, StGB (Gesetzesnummer `10002296`): § 43 (`NOR40217845`), § 51 (`NOR40250135`),"
+            "\n§ 52a (`NOR40235980`).\n\n-/\n", encoding="utf-8")
+        integrieren.eintraege(["AustrianLawLean/StGB/Weisungen.lean"])
+        integrieren.eintraege(["AustrianLawLean/StGB/Weisungen.lean"])   # idempotent
+        n = json.loads((d / "stand.json").read_text(encoding="utf-8"))["normen"]
+        pruefe([(x["nummer"], x["dokumentnummer"], x.get("dateien")) for x in n]
+               == [("43", "NOR40217845", ["AustrianLawLean/StGB/Weisungen.lean"]),
+                   ("51", "NOR40250135", ["AustrianLawLean/StGB/Weisungen.lean"]),
+                   ("52a", "NOR40235980", ["AustrianLawLean/StGB/Weisungen.lean"])], f"--eintraege: {n}")
     finally:
         integrieren.ROOT, saetze.cache_verzeichnisse = alt_root, alt_cache
         saetze._GF_INDEX.clear()

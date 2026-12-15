@@ -86,7 +86,7 @@ def norm_abfragen(norm: str, gericht: str = "Justiz", anzahl: int = 10, mit_text
     import ris  # noqa: E402
     hits, docs = ris.abfrage("Judikatur", ris.judikatur_params(norm, None, gericht, anzahl))
     ids = []
-    for d in docs:
+    for d in docs[:anzahl]:
         e = _eintrag(d, gericht, mit_text)
         _speichern(e)
         ids.append(e["id"])

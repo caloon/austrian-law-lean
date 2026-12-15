@@ -46,7 +46,8 @@ import saetze  # noqa: E402
 ROOT = saetze.ROOT
 LEAN = ROOT / "AustrianLawLean"
 
-TAG = re.compile(r"@(key|nicht-modelliert)[ \t]+([^\n]*)")
+# ein Tag reicht bis zum Zeilenende oder bis zum nächsten Tag derselben Zeile („@key p51/abs1 @nicht-modelliert p51/abs2: …“)
+TAG = re.compile(r"@(key|nicht-modelliert)[ \t]+((?:(?!@(?:key|nicht-modelliert)\b)[^\n])*)")
 SCHLUESSEL = re.compile(r"(?:(\d{8})/)?(" + saetze.PID + r")((?:/[a-z]+\d*[a-z]*(?:-\d+)?)*)")
 
 
@@ -212,7 +213,8 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
                     continue
                 paragraphen.setdefault((n["gesetzesnummer"], pid), set()).add(name)
             elif not n:
-                erg.warnungen.append(f"{name}: {nor} aus der Fassung-Zeile steht nicht in stand.json")
+                erg.warnungen.append(f"{name}: {nor} aus der Fassung-Zeile steht nicht in stand.json; seine Stellen werden "
+                                     f"erst danach geprüft (python3 tools/integrieren.py --eintraege {name})")
     # Schlüssel prüfen und Abdeckung
     for t in alle_tags:
         if t.datei not in zielnamen:

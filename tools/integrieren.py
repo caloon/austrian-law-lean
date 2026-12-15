@@ -34,6 +34,9 @@ je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `sta
     python3 tools/integrieren.py [--trocken] --entfalten
         # Einträge, die früher fälschlich als ältere Fassung gefaltet wurden (gleiche Bezeichnung, anderes
         # Änderungsgesetz, etwa ABGB „Art. 10“), wieder als eigene Einträge; danach ris.py stand --hash-nachtragen
+    python3 tools/integrieren.py [--trocken] --eintraege AustrianLawLean/StGB/Weisungen.lean […]
+        # legt für jede Bestimmung der „Fassung:“-Zeile („§ 51 (`NOR40250135`)“, Gesetzesnummer im selben Absatz) den
+        # Eintrag in stand.json an oder ergänzt `dateien`; den Hash trägt danach ris.py stand --hash-nachtragen nach
     python3 tools/integrieren.py --nach-merge
         # beim Merge (nach `git merge`, auch mit Konflikten): die drei Dateien = Fassung von HEAD plus alle
         # Übergabedateien, die der gemergte Branch gegenüber der Merge-Basis hinzufügt oder ändert; danach `git add`
@@ -127,6 +130,49 @@ def stand_mergen(paket: dict) -> None:
     if TROCKEN:
         return
     p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+FASSUNG_BEST = re.compile(r"(§|Art\.?(?:\s*\d+[a-z]*\s*§)?|Anl(?:age|\.)?)\s*(\d+[a-z]*)\s*\(`(NOR\d{8})`\)")
+
+
+def eintraege(module: list[str]) -> int:
+    """stand.json-Einträge aus den „Fassung:“-Zeilen der Module (Bund): neue Bestimmungen anlegen, `dateien` ergänzen.
+    Kurzname aus vorhandenen Einträgen derselben Gesetzesnummer. Danach `ris.py stand --hash-nachtragen --gesetz KURZ`."""
+    s = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    kurz_zu = {n["gesetzesnummer"]: n["kurz"] for n in s["normen"] if n.get("kurz") and n.get("gesetzesnummer")
+               and not n.get("land")}
+    normen, rc = [], 0
+    for f in module:
+        rel = Path(f).resolve().relative_to(ROOT).as_posix() if Path(f).is_absolute() else f
+        src = (ROOT / rel).read_text(encoding="utf-8")
+        m = re.search(r"^Fassung:.*?(?=\n\s*\n)", src, re.M | re.S)
+        if not m:
+            print(f"{rel}: keine Zeile „Fassung:“", file=sys.stderr)
+            rc = 1
+            continue
+        g = re.findall(r"Gesetzesnummer[^`\n]{0,20}`(\d{8})`", m.group(0))
+        if len(g) != 1 or g[0] not in kurz_zu:
+            print(f"{rel}: Gesetzesnummer {'unbekannt' if g else 'fehlt'} ({', '.join(g) or '–'}); Eintrag von Hand anlegen",
+                  file=sys.stderr)
+            rc = 1
+            continue
+        for art, nummer, nor in FASSUNG_BEST.findall(m.group(0)):
+            art = re.sub(r"\s+", " ", art.strip())
+            art = "Art." if art in ("Art", "Art.") else ("Anl." if art.startswith("Anl") else art.replace("Art ", "Art. "))
+            normen.append({"kurz": kurz_zu[g[0]], "gesetzesnummer": g[0], "art": art, "nummer": nummer,
+                           "dokumentnummer": nor, "dateien": [rel]})
+    vorher = {n.get("dokumentnummer") for n in s["normen"]}
+    paket = {"normen": normen}
+    if TROCKEN:
+        for n in normen:
+            print(f"(trocken) {'neu' if n['dokumentnummer'] not in vorher else 'dateien'}: {n['kurz']} {n['art']} "
+                  f"{n['nummer']} ({n['dokumentnummer']}) {n['dateien'][0]}")
+        return rc
+    stand_mergen(paket)
+    neu = [n for n in normen if n["dokumentnummer"] not in vorher]
+    print(f"{len(normen)} Bestimmungen aus {len(module)} Modul(en), {len(neu)} neu in stand.json"
+          + (f"; jetzt python3 tools/ris.py stand --hash-nachtragen --gesetz {neu[0]['kurz']}" if neu else ""))
+    return rc
 
 
 def entfalten() -> int:
@@ -338,7 +384,7 @@ def main(argv: list[str]) -> int:
     if argv[0] in ("-h", "--help", "-help", "hilfe"):
         print(__doc__)
         return 0
-    bekannt = {"--uebergabe-schreiben", "--basis", "--nach-merge", "--trocken", "--entfalten"}
+    bekannt = {"--uebergabe-schreiben", "--basis", "--nach-merge", "--trocken", "--entfalten", "--eintraege"}
     falsch = [x for x in argv if x.startswith("-") and x not in bekannt]
     if falsch:
         print(f"unbekannte Option {falsch[0]} (Hilfe: python3 tools/integrieren.py --help)", file=sys.stderr)
@@ -353,6 +399,8 @@ def main(argv: list[str]) -> int:
         argv = argv[1:]
     if argv[:1] == ["--entfalten"]:
         return entfalten()
+    if argv[:1] == ["--eintraege"]:
+        return eintraege(argv[1:])
     roh = Path(argv[0]).read_text(encoding="utf-8")
     paket = json.loads(roh)
     dateien = sorted(set(re.findall(r"AustrianLawLean/[A-Za-z0-9_/]+\.lean", roh)) | set(argv[1:]))

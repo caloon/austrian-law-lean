@@ -264,6 +264,9 @@ prüfbar und aussagekräftig** ist:
      vor dem Commit ersetzt sein. Fehlt ein Text (auch nach dem Holen vom RIS; `--offline`: nicht holen), steht `TEXT FEHLT` und der Lauf
      endet mit Exit 1. Übergangsbestimmungen aus Änderungsgesetzen werden je Gesetz zu `Uebergang<Jahr>` gruppiert; ihre Rechtsprechung
      steht als „nicht abgefragt“ mit Grund (das RIS führt sie nicht unter „ABGB Art. 10“; 0 Treffer hieße dort nichts).
+   * **stand.json-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
+     für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
+     `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.
    * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (stand.json, Importe, Zeilen in `site/module.md`) zusätzlich als
      `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
      mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle

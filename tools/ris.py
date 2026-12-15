@@ -257,7 +257,8 @@ def gesetz(titel: str, gesetzesnummer: str | None, datum: str, land: str | None,
 
 def judikatur_params(norm: str | None, suchworte: str | None, gericht: str, anzahl: int) -> dict:
     """Abfrageparameter der Judikatur: Norm und/oder Suchworte (OGD-API v2.6, Parameter `Suchworte`)."""
-    params = {"Applikation": gericht, "DokumenteProSeite": SEITE[anzahl]}
+    # das RIS kennt nur 10/20/50/100 je Seite: die nächstgrößere Seite (gekürzt wird beim Aufrufer)
+    params = {"Applikation": gericht, "DokumenteProSeite": SEITE[min([k for k in SEITE if k >= anzahl] or [max(SEITE)])]}
     if norm:
         params["Norm"] = norm
     if suchworte:
