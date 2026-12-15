@@ -24,6 +24,8 @@ jobs:
         run: python3 verify/test_ris.py -v
       - name: Offline-Tests für die höfliche HTTP-Schicht (tools/hoeflich.py)
         run: python3 verify/test_hoeflich.py -v
+      - name: Offline-Tests für den Verweisgraphen (tools/verweisgraph.py, Fixtures ohne Netz)
+        run: python3 verify/test_verweisgraph.py -v
       - name: Ausgaben der Prüfungsseiten gegen die Schnappschüsse prüfen (verify/snapshots/pruefungen)
         env:
           # Ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher); eine kleine Grenze lässt Lean
