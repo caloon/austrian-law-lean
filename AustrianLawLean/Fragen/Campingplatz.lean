@@ -39,7 +39,7 @@ theorem frage_kaernten_zehn :
 
 open KtnCPG.Bewilligung in
 /-- **Frage:** Unsere Errichtungsbewilligung in Kärnten ist rechtskräftig, und die Behörde hat beide möglichen Verlängerungen bewilligt. Bis wann müssen wir die Fertigstellung des Campingplatzes anzeigen, damit die Bewilligung nicht unwirksam wird?
-    **Antwort:** Binnen sechs Jahren ab Rechtskraft: zwei Jahre ohne Verlängerung, dazu zweimal zwei Jahre (§ 10 Abs 1 und 2 K-CPG). Eine dritte Verlängerung sieht das Gesetz nicht vor. Wird die Fertigstellung rechtzeitig angezeigt, wird die Bewilligung nach § 10 nicht unwirksam. **Annahme:** Die Jahre sind ganze Jahre (Lesart), und die Verlängerungen sind bewilligt (ob ein Versagungsgrund eingetreten ist, prüft das Modell nicht). -/
+    **Antwort:** Binnen sechs Jahren ab Rechtskraft: zwei Jahre ohne Verlängerung, dazu zweimal zwei Jahre (§ 10 Abs 1 und 2 K-CPG). Eine dritte Verlängerung sieht das Gesetz nicht vor. Wird die Fertigstellung rechtzeitig angezeigt, wird die Bewilligung nach § 10 nicht unwirksam. Unabhängig davon ist die Fertigstellung unverzüglich anzuzeigen (§ 11 Abs 2); wer damit bis knapp vor Ablauf der sechs Jahre wartet, behält die Bewilligung, kann aber eine Verwaltungsübertretung begehen (§ 15 Abs 1 lit d). **Annahme:** Die Jahre sind ganze Jahre (Lesart), und die Verlängerungen sind bewilligt (ob ein Versagungsgrund eingetreten ist, prüft das Modell nicht). -/
 theorem frage_kaernten_dauer :
     wirksamkeitsdauerJahre 2 = some 6 ∧ wirksamkeitsdauerJahre 3 = none := by
   decide
