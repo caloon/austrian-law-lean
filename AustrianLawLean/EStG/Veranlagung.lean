@@ -165,7 +165,9 @@ Abgefragt: `ris.py judikatur "EStG 1988 §41" --gericht Vwgh` (54 Treffer) und
 Veranlagungszeitraums“ heißt: Antragsjahr höchstens Veranlagungsjahr plus fünf (das Ende des
 Veranlagungszeitraums ist der 31. Dezember). Die Tatbestände des § 41 Abs 1 sind Wahrheitswerte des
 Aufrufers; wie die Voraussetzungen im Einzelnen aussehen (§ 3 Abs 1 Z 32, 38, 42, § 69 usw.), ist
-nicht modelliert. Das Siebentel (Abs 4 Satz 5 und 6) rundet das Modell ab, der Text nennt keine Rundung. Die Bagatellgrenze
+nicht modelliert. Abs 2a Z 1 gilt nach dem Wortlaut („vorangegangenen Veranlagungsjahr“) nur im Jahr nach dem Veranlagungsjahr; im zweiten Folgejahr
+gibt es bis zu dessen Ablauf keine antragslose Veranlagung (die Lücke füllt das Modell nicht). Abs 4 Satz 4 knüpft an das Jahressechstel an: `neuberechnung`
+nimmt die Bemessungsgrundlage als Maßstab (Annahme), `neuberechnungMitSechstel` das Jahressechstel. Das Siebentel (Abs 4 Satz 5 und 6) rundet das Modell ab, der Text nennt keine Rundung. Die Bagatellgrenze
 des § 39 Abs 1 dritter Satz wirkt im Modell auf den Gesamtbetrag der anderen Einkünfte (Z 1). Beträge in Cent.
 
 ## Mutationstest
@@ -176,10 +178,15 @@ festen Mutationsarten nicht auf „Pflicht“ zu kippen; die Grenze der Z 1 bric
 über alle Jahre; die Mutanten von `antragRechtzeitig` bricht `antrag_frist_beispiel`). Beide stehen, weil sie die Aussage allgemein
 beweisen, nicht nur an Beispielen. Die Überlebenden des ersten Laufs (Grenzfälle von `z1Antragslos`, `z2Antragslos`,
 `erklaerungspflicht`, `neuberechnung` und die Jahreszahlen der Grenzen) töten `antragslos_grenzfaelle`,
-`erklaerungspflicht_jede_ziffer` und `neuberechnung_obergrenze`.
+`erklaerungspflicht_jede_ziffer` und `neuberechnung_obergrenze`. Nach den Review-Korrekturen (197 Mutanten, 187 gültig): die neuen Überlebenden töten `erklaerungspflicht_aus_tatbestaenden`
+und `sechstel_grenzfaelle`; `pflichtveranlagungMitBuchstaben` hat keinen gültigen Mutanten des Werkzeugs, der Satz `buchstabe_loest_pflicht_aus` prüft
+beide Richtungen (ein Mutant `z12 := true` bräche ihn).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p41/abs1/satz1: Eingangsbedingung „Sind im Einkommen lohnsteuerpflichtige Einkünfte enthalten“: `pflichtveranlagung` und `art` setzen sie voraus und prüfen sie nicht; ohne solche Einkünfte gilt § 41 nach dem Text gar nicht (§ 39 Abs 1 Satz 2), das Modell liefert dann trotzdem eine Antwort, wenn der Aufrufer Tatbestände setzt.
+* @nicht-modelliert p41/abs2/satz2: Verweis auf § 39 Abs 1 dritter Satz bei der Antragsveranlagung: Reichweite offen (welche Beträge des Antrags die 22-Euro-Grenze betrifft, sagt der Text nicht); `art` ruft `kapitalUeberschussImAnsatzCent` nicht auf. Ebenso nicht verknüpft: Z 6 (Kapitalerträge ohne KESt, Wahrheitswert des Aufrufers) und § 42 Abs 1 Z 4.
+* @nicht-modelliert p42/abs1/z4: Der Ausnahmefall „es sei denn, eine Regelbesteuerung gemäß § 27a Abs 5 ergäbe keine Steuerpflicht“ ist nicht modelliert; das Feld `kapitalOhneKESt` ist nur wahr, wenn der Aufrufer den Ausnahmefall schon ausgeschlossen hat (§ 27a gehört nicht zu diesem Paket).
 * @nicht-modelliert p41/abs1/s1: Der Verweis auf § 39 Abs 1 dritter Satz ist nur in seiner Wirkung auf die anderen Einkünfte der Z 1 modelliert (`kapitalUeberschussImAnsatzCent`); wohin der Verweis sonst reicht, sagt der Text nicht.
 * @nicht-modelliert p41/abs2a/z4: Z 4 erstreckt Z 3 und Z 5 auf einen Bescheid, der nach nachträglich übermittelten Daten durch einen neuen Bescheid ersetzt wurde; `folgenNachAntragsloser` fragt nicht danach, ob der Bescheid ein ersetzender ist, denn die Folgen sind in beiden Fällen dieselben.
 * @nicht-modelliert p41/abs2a/z6: Die Steuererklärungspflicht (§ 42) bleibt auch nach der antragslosen Veranlagung aufrecht: Die Prüfung `erklaerungspflicht` hat keine Eingabe „schon veranlagt“, die Pflicht hängt also im Modell nicht davon ab; ein eigener Satz dafür fehlt.
@@ -205,8 +212,8 @@ open Sonderzahlungen (Werte)
 
 /-- Die Tatbestände des § 41 Abs 1 Z 1 bis 12 für einen Steuerpflichtigen mit lohnsteuerpflichtigen
     Einkünften („Sind im Einkommen lohnsteuerpflichtige Einkünfte enthalten“: diese Voraussetzung des Einleitungssatzes
-    ist die Eingangsbedingung der ganzen Prüfung, die der Aufrufer herstellt). Die Wahrheitswerte stellt der Aufrufer fest.
-    @key p41/abs1/satz1 -/
+    ist die Eingangsbedingung der ganzen Prüfung, die der Aufrufer herstellt; sie ist nicht Teil des Modells, siehe
+    „Nicht modelliert“). Die Wahrheitswerte stellt der Aufrufer fest. -/
 structure Tatbestaende where
   /-- Z 1: Gesamtbetrag anderer Einkünfte in Cent (Pflicht erst über 730 Euro). @key p41/abs1/z1 -/
   andereEinkuenfteCent : Nat := 0
@@ -220,7 +227,8 @@ structure Tatbestaende where
   z4 : Bool := false
   /-- Z 5: Voraussetzungen nach § 3 Abs 1 Z 42 lagen nicht vor. @key p41/abs1/z5 -/
   z5 : Bool := false
-  /-- Z 6: Kapitalerträge ohne Kapitalertragsteuerabzug. @key p41/abs1/z6 -/
+  /-- Z 6: Kapitalerträge ohne Kapitalertragsteuerabzug (Wahrheitswert des Aufrufers; die 22-Euro-Grenze des § 39 Abs 1
+      dritter Satz ist hier nicht verknüpft, siehe „Nicht modelliert“). @key p41/abs1/z6 -/
   z6 : Bool := false
   /-- Z 7: private Grundstücksveräußerung ohne Immobilienertragsteuer. @key p41/abs1/z7 -/
   z7 : Bool := false
@@ -242,8 +250,9 @@ structure Tatbestaende where
     angepasst). @key p41/abs1/z1 -/
 def z1 (t : Tatbestaende) : Bool := 73000 < t.andereEinkuenfteCent
 
-/-- § 41 Abs 1: Der Steuerpflichtige ist zu veranlagen, wenn einer der zwölf Tatbestände vorliegt.
-    @key p41/abs1/satz1 -/
+/-- § 41 Abs 1: Der Steuerpflichtige ist zu veranlagen, wenn einer der zwölf Tatbestände vorliegt. Voraussetzung der
+    Anwendung ist, dass im Einkommen lohnsteuerpflichtige Einkünfte enthalten sind (Einleitungssatz); das prüft diese Funktion
+    nicht, sie liefert auch ohne solche Einkünfte `true`, wenn etwa nur Z 6 gesetzt ist. -/
 def pflichtveranlagung (t : Tatbestaende) : Bool :=
   z1 t || t.gleichzeitigGesondert || t.z3 || t.z4 || t.z5 || t.z6 || t.z7 || t.z8 || t.z9 || t.z10 ||
     t.z11 || t.z12
@@ -342,7 +351,7 @@ theorem buchstabe_loest_pflicht_aus :
     steht in § 39 Abs 1 (kein Gegenstand dieses Pakets); hier zählt, wie er in die Veranlagung hineinwirkt: Einkünfte, die
     außer Ansatz bleiben, zählen nicht zu den anderen Einkünften der Z 1. Der Verweis sagt nicht ausdrücklich, auf welche
     Beträge des § 41 der Satz wirkt; das Modell wendet ihn auf den Gesamtbetrag der anderen Einkünfte an (Annahme).
-    @key p41/abs1/s1 @key p41/abs2/satz2 -/
+    @key p41/abs1/s1 -/
 def kapitalUeberschussImAnsatzCent (ueberschussCent : Nat) : Nat :=
   if ueberschussCent ≤ 2200 then 0 else ueberschussCent
 
@@ -431,11 +440,13 @@ structure Antragslos where
   bedenken : Bool := false
 
 /-- § 41 Abs 2a Z 1: Nach Ende Juni des Folgejahres (also ab Juli) ohne Erklärung, mit
-    Voraussetzungen und einer Gutschrift von mindestens fünf Euro. Die Einleitung der Z 1 („Folgende Voraussetzungen müssen
+    Voraussetzungen und einer Gutschrift von mindestens fünf Euro. Satz 1 spricht vom „vorangegangenen Veranlagungsjahr“; das
+    Modell liest das wörtlich: Z 1 gilt nur im Jahr nach dem Veranlagungsjahr (ab Juli). Im zweiten Folgejahr kennt der Text
+    nur noch Z 2 (nach dessen Ablauf); das Modell füllt diese Lücke nicht (Annahme „Wortlaut“). Die Einleitung der Z 1 („Folgende Voraussetzungen müssen
     vorliegen“) verlangt alle drei Striche zugleich. @key p41/abs2a/z1/satz1 -/
 def z1Antragslos (a : Antragslos) : Bool :=
   !a.erklaerungEingereicht &&
-    (a.jahr > a.veranlagungsjahr + 1 || (a.jahr == a.veranlagungsjahr + 1 && 6 < a.monat)) &&
+    (a.jahr == a.veranlagungsjahr + 1 && 6 < a.monat) &&
     a.nurLohnsteuerpflichtig && 500 ≤ a.gutschriftCent && a.nichtHoehereGutschrift
 
 /-- § 41 Abs 2a Z 2: Nach Ablauf des zweitfolgenden Kalenderjahres ohne Erklärung: jedenfalls, wenn
@@ -504,18 +515,19 @@ theorem folgen_grenzfaelle :
     folgenNachAntragsloser 2021 2026 false false false = ⟨false, false⟩ := by
   decide
 
-/-- Grenzfälle der Z 1 und Z 2: Im Jahr nach dem Veranlagungsjahr gilt Z 1 erst ab Juli (Monat 7), im zweiten Jahr danach in jedem
-    Monat; die Gutschrift muss bei Z 1 genau fünf Euro (500 Cent) erreichen, bei Z 2 genügt ein Cent, null nicht; Z 2 gilt erst
+/-- Grenzfälle der Z 1 und Z 2: Im Jahr nach dem Veranlagungsjahr gilt Z 1 erst ab Juli (Monat 7), im zweiten Jahr danach gar nicht
+    (Wortlaut: nur Z 2, nach Ablauf dieses Jahres); die Gutschrift muss bei Z 1 genau fünf Euro (500 Cent) erreichen, bei Z 2 genügt ein Cent, null nicht; Z 2 gilt erst
     im dritten Jahr nach dem Veranlagungsjahr (nach Ablauf des zweitfolgenden Kalenderjahres). -/
 theorem antragslos_grenzfaelle :
     let a : Antragslos := { veranlagungsjahr := 2022, jahr := 2024, monat := 1, erklaerungEingereicht := false,
                             nurLohnsteuerpflichtig := true, gutschriftCent := 30000,
                             nichtHoehereGutschrift := true }
-    z1Antragslos a = true ∧ z1Antragslos { a with jahr := 2023, monat := 1 } = false ∧
+    z1Antragslos a = false ∧ z1Antragslos { a with jahr := 2023, monat := 1 } = false ∧
     z1Antragslos { a with jahr := 2023, monat := 7 } = true ∧ z1Antragslos { a with jahr := 2023, monat := 6 } = false ∧
-    z1Antragslos { a with gutschriftCent := 500 } = true ∧ z1Antragslos { a with gutschriftCent := 499 } = false ∧
-    z1Antragslos { a with nurLohnsteuerpflichtig := false } = false ∧
-    z1Antragslos { a with nichtHoehereGutschrift := false } = false ∧
+    z1Antragslos { a with jahr := 2023, monat := 7, gutschriftCent := 500 } = true ∧
+    z1Antragslos { a with jahr := 2023, monat := 7, gutschriftCent := 499 } = false ∧
+    z1Antragslos { a with jahr := 2023, monat := 7, nurLohnsteuerpflichtig := false } = false ∧
+    z1Antragslos { a with jahr := 2023, monat := 7, nichtHoehereGutschrift := false } = false ∧
     z2Antragslos { a with jahr := 2025 } = true ∧ z2Antragslos { a with jahr := 2024 } = false ∧
     z2Antragslos { a with jahr := 2025, gutschriftCent := 1 } = true ∧
     z2Antragslos { a with jahr := 2025, gutschriftCent := 0 } = false := by
@@ -549,6 +561,20 @@ theorem grenze_mit_lohn_2027_nach_verordnung :
     grenzen2027.mitLohn = Tarif.anheben2027 grenzen2026.mitLohn := by
   decide
 
+/-- Die Voraussetzungen des § 41 Abs 1, die § 42 Abs 1 Z 3 nennt: Z 1, 2, 4, 5, 9 oder 12 (aus den Tatbeständen abgeleitet). -/
+def z41Voraussetzung (t : Tatbestaende) : Bool :=
+  z1 t || t.gleichzeitigGesondert || t.z4 || t.z5 || t.z9 || t.z12
+
+/-- Genau die Ziffern 1, 2, 4, 5, 9 und 12 wählen aus; Z 3, 6, 7, 8, 10 und 11 allein nicht. -/
+theorem z41Voraussetzung_waehlt_aus :
+    z41Voraussetzung { andereEinkuenfteCent := 73001 } = true ∧ z41Voraussetzung { andereEinkuenfteCent := 73000 } = false ∧
+    z41Voraussetzung { gleichzeitigGesondert := true } = true ∧ z41Voraussetzung { z4 := true } = true ∧
+    z41Voraussetzung { z5 := true } = true ∧ z41Voraussetzung { z9 := true } = true ∧ z41Voraussetzung { z12 := true } = true ∧
+    z41Voraussetzung { z3 := true } = false ∧ z41Voraussetzung { z6 := true } = false ∧ z41Voraussetzung { z7 := true } = false ∧
+    z41Voraussetzung { z8 := true } = false ∧ z41Voraussetzung { z10 := true } = false ∧
+    z41Voraussetzung { z11 := true } = false := by
+  decide
+
 /-- Die Angaben zur Erklärungspflicht. -/
 structure Erklaerung where
   /-- Z 1: Aufforderung durch das Finanzamt. @key p42/abs1/z1 -/
@@ -558,7 +584,8 @@ structure Erklaerung where
   bilanzierend : Bool := false
   /-- Das Einkommen enthält lohnsteuerpflichtige Einkünfte. -/
   hatLohnsteuerpflichtige : Bool := false
-  /-- Eine der Voraussetzungen des § 41 Abs 1 Z 1, 2, 4, 5, 9 oder 12 liegt vor. -/
+  /-- Eine der Voraussetzungen des § 41 Abs 1 Z 1, 2, 4, 5, 9 oder 12 liegt vor; abgeleitet aus den Tatbeständen:
+      `erklaerungspflichtAus` setzt dieses Feld aus `z41Voraussetzung`. -/
   z41Voraussetzung : Bool := false
   /-- Das (zu veranlagende) Einkommen in Cent. -/
   einkommenCent : Nat := 0
@@ -593,6 +620,25 @@ theorem pflicht_ohne_erklaerungspflicht :
     erklaerungspflicht grenzen2026 { einkommenCent := 1353901 } = true ∧
     erklaerungspflicht grenzen2026 { hatLohnsteuerpflichtige := true, z41Voraussetzung := true,
                                      einkommenCent := 1400000, aufgefordert := true } = true := by
+  decide
+
+/-- § 42 Abs 1 mit der Voraussetzung nach § 41 aus den Tatbeständen abgeleitet statt frei gesetzt: Das Feld
+    `z41Voraussetzung` der Erklärung wird mit `z41Voraussetzung t` überschrieben. -/
+def erklaerungspflichtAus (g : Grenzen) (t : Tatbestaende) (e : Erklaerung) : Bool :=
+  erklaerungspflicht g { e with z41Voraussetzung := z41Voraussetzung t }
+
+/-- Mit lohnsteuerpflichtigen Einkünften und einem Einkommen von 14 000 Euro: bei Z 2 (gleichzeitig) keine Pflicht (unter
+    14 769 Euro), bei Einkommen 15 000 Euro Pflicht; allein Z 3 löst die höhere Grenze nicht aus, dann gar keine Grenze
+    (lohnsteuerpflichtig und keine der Ziffern). -/
+theorem erklaerungspflicht_aus_tatbestaenden :
+    erklaerungspflichtAus grenzen2026 { gleichzeitigGesondert := true }
+      { hatLohnsteuerpflichtige := true, einkommenCent := 1500000 } = true ∧
+    erklaerungspflichtAus grenzen2026 { gleichzeitigGesondert := true }
+      { hatLohnsteuerpflichtige := true, einkommenCent := 1400000 } = false ∧
+    erklaerungspflichtAus grenzen2026 { z3 := true }
+      { hatLohnsteuerpflichtige := true, einkommenCent := 1500000 } = false ∧
+    erklaerungspflichtAus grenzen2026 {} { aufgefordert := true } = true ∧
+    erklaerungspflichtAus grenzen2026 {} { kapitalOhneKESt := true } = true := by
   decide
 
 /-- Jede der Z 1, 2, 4 und 5 des § 42 Abs 1 genügt allein; ohne jede von ihnen und ohne Einkommensgrenze besteht keine Pflicht;
@@ -692,11 +738,10 @@ inductive Sechstelsteuer where
   | keineNeuberechnung
   /-- Neu berechnete Steuer in Cent. -/
   | neuberechnet (steuerCent : Nat)
-  /-- Bemessungsgrundlage über 25 000 Euro. Satz 4 nennt als Bereich ein „Jahressechstel“ bis 25 000 Euro;
-      das Modell prüft stattdessen die Bemessungsgrundlage (sie liegt nie über dem Jahressechstel, und
-      bis 25 000 Euro gilt in beiden Fällen der Satz von 6 %). Darüber hilft der Wortlaut von Satz 4
-      nicht weiter, das Modell weiß es nicht (`Lohnsteuer.rechne` nimmt dort die feste Steuer nach § 67
-      Abs 1, auf die Satz 1 verweist). -/
+  /-- Außerhalb dessen, was Satz 4 regelt: Satz 4 nennt als Bereich ein „Jahressechstel“ bis 25 000 Euro. Darüber sagt der
+      Wortlaut nichts, das Modell weiß es nicht (`Lohnsteuer.rechne` nimmt dort die feste Steuer nach § 67 Abs 1, auf die
+      Satz 1 verweist). `neuberechnung` prüft nur die Bemessungsgrundlage (Annahme), `neuberechnungMitSechstel` auch das
+      Jahressechstel. -/
   | ausserhalbModell
   deriving DecidableEq, Repr
 
@@ -707,11 +752,36 @@ def neuSteuerCent (w : Werte) (bemessungCent : Nat) : Nat :=
       (3000 * (bemessungCent - 100 * w.grenze30Euro)) / 10000
 
 /-- § 41 Abs 4 Satz 2: Neuberechnung, wenn die sonstigen Bezüge die Freigrenze (2 615 Euro) übersteigen,
-    sonst keine („entfällt“); für Bemessungsgrundlagen über 25 000 Euro `ausserhalbModell`. @key p41/abs4/satz2 -/
+    sonst keine („entfällt“); für Bemessungsgrundlagen über 25 000 Euro `ausserhalbModell`. Satz 4 knüpft an das
+    Jahressechstel von 25 000 Euro an, nicht an die Bemessungsgrundlage; diese Funktion nimmt die Bemessungsgrundlage als
+    Maßstab (Annahme, bestehender Aufruf) und liefert bei einem Jahressechstel über 25 000 Euro mit kleiner Bemessungsgrundlage
+    trotzdem `neuberechnet`: dort sagt der Text nichts, `neuberechnungMitSechstel` unterscheidet das. @key p41/abs4/satz2 -/
 def neuberechnung (w : Werte) (sonstigeCent bemessungCent : Nat) : Sechstelsteuer :=
   if sonstigeCent ≤ 100 * w.freigrenzeEuro then .keineNeuberechnung
   else if 2500000 < bemessungCent then .ausserhalbModell
   else .neuberechnet (neuSteuerCent w bemessungCent)
+
+/-- Wie `neuberechnung`, aber mit dem Jahressechstel als eigener Eingabe: Satz 4 gilt „bis zu einem Jahressechstel von
+    25 000 Euro“; liegt das Jahressechstel darüber, schweigt der Text, das Ergebnis ist `ausserhalbModell`. -/
+def neuberechnungMitSechstel (w : Werte) (sonstigeCent jahressechstelCent bemessungCent : Nat) : Sechstelsteuer :=
+  if sonstigeCent ≤ 100 * w.freigrenzeEuro then .keineNeuberechnung
+  else if 2500000 < jahressechstelCent then .ausserhalbModell
+  else neuberechnung w sonstigeCent bemessungCent
+
+/-- Das Jahressechstel entscheidet: bei 25 000 Euro wird gerechnet, bei 25 000,01 Euro nicht, auch wenn die Bemessungsgrundlage
+    klein ist; bis zur Freigrenze gibt es keine Neuberechnung. -/
+theorem sechstel_grenzfaelle :
+    neuberechnungMitSechstel Sonderzahlungen.werte2026 270000 2500000 260000 = .neuberechnet 3300 ∧
+    neuberechnungMitSechstel Sonderzahlungen.werte2026 270000 2500001 260000 = .ausserhalbModell ∧
+    neuberechnungMitSechstel Sonderzahlungen.werte2026 261500 2500001 260000 = .keineNeuberechnung ∧
+    neuberechnungMitSechstel Sonderzahlungen.werte2026 262000 2500001 260000 = .ausserhalbModell := by
+  decide
+
+/-- Die 30-%-Grenze 2027 (2 547 Euro): Bei Bemessungsgrundlage 2 700 Euro sind es 30 % von 153 Euro, 45,90 Euro; 2026 (2 490 Euro)
+    wären es 63 Euro. -/
+theorem grenze30_2027_beispiel :
+    neuSteuerCent Sonderzahlungen.werte2027 270000 = 4590 ∧ neuSteuerCent Sonderzahlungen.werte2026 270000 = 6300 := by
+  decide
 
 set_option maxRecDepth 100000 in
 /-- Die neu berechnete Steuer ist nie höher als die feste Steuer nach § 67 Abs 1 auf dieselbe
