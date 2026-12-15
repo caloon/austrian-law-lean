@@ -1661,6 +1661,11 @@ import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Auslandsbezug
 import AustrianLawLean.KSchG.Interzession
 import AustrianLawLean.KSchG.Verbesserungsort
+import AustrianLawLean.KSchG.Anmerkungsartikel
+import AustrianLawLean.KSchG.Immobiliengeschaefte
+import AustrianLawLean.KSchG.Strafbestimmungen
+import AustrianLawLean.KSchG.Uebergangsrecht
+import AustrianLawLean.KSchG.Verbandsklage
 import AustrianLawLean.FMedG.Spende
 import AustrianLawLean.FMedG.Verfahren
 import AustrianLawLean.FMedG.Zulaessigkeit
