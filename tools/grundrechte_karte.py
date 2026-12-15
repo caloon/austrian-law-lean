@@ -662,7 +662,9 @@ def eintrag_zeile(k: dict, e: dict, daten: dict, b: dict, urls: Urls) -> str:
         c6 = sammlung_links(e, b, urls)
     zellen = [("Bestimmung", c1), ("Stand der Modellierung", c2), ("Modul und Schablone", c3), ("Rang (nur belegt)", c4),
               ("Einfachgesetze", c5), ("Fragen, Fälle, Praxisfälle", c6)]
-    tds = "".join(f'<td data-label="{esc(l)}">{c}</td>' for l, c in zellen)
+    # `data-wahl`: der Stand ohne Lücken und Grund, für Auswahlfilter und Ordnung in `site/seite.js`
+    tds = "".join(f'<td data-label="{esc(l)}"' + (f' data-wahl="{esc(STAND_TEXT[stand])}"' if l == "Stand der Modellierung" else "")
+                  + f">{c}</td>" for l, c in zellen)
     return f'<tr id="gr-{esc(e["id"])}">{tds}</tr>'
 
 
@@ -850,9 +852,10 @@ def seite_katalog(kid: str, urls: Urls | None = None) -> dict:
     for e in k["eintraege"]:
         b = beziehungen(e, stand, sammlungen, graph, haeufig)
         zeilen.append(eintrag_zeile(k, e, daten, b, urls))
-    kopf = ("<thead><tr><th>Bestimmung</th><th>Stand der Modellierung</th><th>Modul und Schablone</th><th>Rang (nur belegt)</th>"
-            "<th>Einfachgesetze</th><th>Fragen, Fälle, Praxisfälle</th></tr></thead>")
-    aus.append(f'<div class="table-wrap"><table class="grundrechte">{kopf}<tbody>{"".join(zeilen)}</tbody></table></div>\n')
+    kopf = ('<thead><tr><th data-filter="text">Bestimmung</th><th data-filter="wahl">Stand der Modellierung</th>'
+            '<th data-filter="text">Modul und Schablone</th><th data-filter="text">Rang (nur belegt)</th>'
+            '<th data-filter="text">Einfachgesetze</th><th data-filter="text">Fragen, Fälle, Praxisfälle</th></tr></thead>')
+    aus.append(f'<div class="table-wrap"><table class="grundrechte sortierbar">{kopf}<tbody>{"".join(zeilen)}</tbody></table></div>\n')
     aus.append(fuss)
     return {"titel": k["titel"], "kurz": katalog_kurz(k, c), "rel_url": katalog_url(kid), "md": "\n".join(aus)}
 

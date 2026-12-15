@@ -121,16 +121,22 @@
 
   // Tabellen mit Klasse `sortierbar` (z. B. gesetze/alle.html): Klick auf den Spaltenkopf ordnet, der Trichter filtert.
   // Angaben am Kopf: `data-art="zahl"` (nach `data-wert` der Zellen, zuerst absteigend), `data-filter` = text | wahl | zahl,
-  // `data-einheit` (für die Zahlenfelder). `aria-sort` aus dem Bau sagt, wonach die Tabelle schon geordnet ist.
+  // `data-einheit` (für die Zahlenfelder). `aria-sort` aus dem Bau sagt, wonach die Tabelle schon geordnet ist. An einer Zelle
+  // ersetzt `data-wahl` den Text für Auswahlfilter und Ordnung. Zwischenzeilen `tr.gruppe` (Gliederung, `data-tiefe`) bleiben
+  // nur in der Reihenfolge aus dem Bau stehen; der dritte Klick auf einen Kopf stellt sie wieder her.
   const trichter = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17l-6.6 7.6v5.6l-3.8 1.9v-7.5z"/></svg>';
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let filterZaehler = 0;
   document.querySelectorAll('table.sortierbar').forEach(t => {
-    const koepfe = [...t.tHead.rows[0].cells], body = t.tBodies[0], zeilen = [...body.rows];
+    const koepfe = [...t.tHead.rows[0].cells], body = t.tBodies[0], alle = [...body.rows];
+    const zeilen = alle.filter(z => !z.classList.contains('gruppe'));
     zeilen.forEach((z, i) => { z.dataset.nr = i; });  // ursprüngliche Reihenfolge, bei Gleichstand entscheidet sie
+    const start = koepfe.findIndex(k => k.hasAttribute('aria-sort'));
+    let gebaut = true;  // Reihenfolge aus dem Bau
     const ordnung = new Intl.Collator('de', { numeric: true, sensitivity: 'base' }).compare;
     const zahlig = i => koepfe[i].dataset.art === 'zahl';
     const text = (z, i) => z.cells[i].textContent.trim();
+    const schluessel = (z, i) => z.cells[i].dataset.wahl ?? text(z, i);
     const zahlwert = (z, i) => parseFloat(z.cells[i].dataset.wert ?? text(z, i).replace(/\s/g, '').replace(',', '.'));
     const filter = new Map();  // Spalte → Prüfung je Zeile
 
@@ -140,6 +146,17 @@
     const anwenden = () => {
       let sichtbar = 0;
       for (const z of zeilen) { const ja = [...filter.values()].every(f => f(z)); z.hidden = !ja; sichtbar += ja; }
+      // eine Gliederungszeile steht nur, wenn bis zur nächsten gleich hohen Einheit eine Zeile sichtbar ist
+      const tiefe = z => +(z.dataset.tiefe || 0);
+      alle.forEach((g, gi) => {
+        if (!g.classList.contains('gruppe')) return;
+        let da = false;
+        for (let j = gi + 1; j < alle.length && !da; j++) {
+          const z = alle[j];
+          if (z.classList.contains('gruppe')) { if (tiefe(z) <= tiefe(g)) break; } else da = !z.hidden;
+        }
+        g.hidden = !gebaut || !da;
+      });
       koepfe.forEach((k, i) => k.querySelector('.trichter')?.classList.toggle('aktiv', filter.has(i)));
       stand.hidden = !filter.size;
       if (filter.size) {
@@ -149,20 +166,29 @@
     };
 
     const ordnen = (i, richtung) => {
-      const r = richtung === 'ascending' ? 1 : -1;
-      const wert = zahlig(i) ? (a, b) => (zahlwert(a, i) || 0) - (zahlwert(b, i) || 0) : (a, b) => ordnung(text(a, i), text(b, i));
-      zeilen.sort((a, b) => r * wert(a, b) || a.dataset.nr - b.dataset.nr);
-      body.append(...zeilen);
-      koepfe.forEach((k, j) => { if (j === i) k.setAttribute('aria-sort', richtung); else k.removeAttribute('aria-sort'); });
+      gebaut = !richtung;
+      if (gebaut) {
+        zeilen.sort((a, b) => a.dataset.nr - b.dataset.nr); body.append(...alle);
+        i = start; richtung = start >= 0 && koepfe[start].dataset.startSort;
+      } else {
+        const r = richtung === 'ascending' ? 1 : -1;
+        const wert = zahlig(i) ? (a, b) => (zahlwert(a, i) || 0) - (zahlwert(b, i) || 0) : (a, b) => ordnung(schluessel(a, i), schluessel(b, i));
+        zeilen.sort((a, b) => r * wert(a, b) || a.dataset.nr - b.dataset.nr);
+        body.append(...zeilen);
+      }
+      koepfe.forEach((k, j) => { if (j === i && richtung) k.setAttribute('aria-sort', richtung); else k.removeAttribute('aria-sort'); });
+      anwenden();
     };
+    if (start >= 0) koepfe[start].dataset.startSort = koepfe[start].getAttribute('aria-sort');
 
     koepfe.forEach((k, i) => {
       const name = k.textContent.trim();
       const knopf = document.createElement('button');
       knopf.type = 'button'; knopf.className = 'ordnen'; knopf.textContent = name; knopf.title = `Nach „${name}“ ordnen`;
+      // erster Klick: A–Z bzw. größte Zahl zuerst, zweiter: umgekehrt, dritter: wieder wie gebaut
       knopf.addEventListener('click', () => {
-        const jetzt = k.getAttribute('aria-sort');
-        ordnen(i, jetzt ? (jetzt === 'ascending' ? 'descending' : 'ascending') : (zahlig(i) ? 'descending' : 'ascending'));
+        const jetzt = k.getAttribute('aria-sort'), erste = zahlig(i) ? 'descending' : 'ascending';
+        ordnen(i, !jetzt ? erste : jetzt === erste ? (erste === 'ascending' ? 'descending' : 'ascending') : null);
       });
       k.replaceChildren(knopf);
       const art = k.dataset.filter, n = esc(name);
@@ -194,7 +220,7 @@
         k.leeren = () => { ein.value = ''; };
       } else if (art === 'wahl') {
         const anzahl = new Map();
-        zeilen.forEach(z => anzahl.set(text(z, i), (anzahl.get(text(z, i)) || 0) + 1));
+        zeilen.forEach(z => anzahl.set(schluessel(z, i), (anzahl.get(schluessel(z, i)) || 0) + 1));
         const werte = [...anzahl.keys()].sort(ordnung);
         feld.innerHTML = `<fieldset><legend>${n}</legend>` + werte.map(w =>
           `<label><input type="checkbox" checked value="${esc(w)}"> ${esc(w)} <small>${anzahl.get(w)}</small></label>`).join('')
@@ -202,7 +228,7 @@
         const kaestchen = [...feld.querySelectorAll('input')];
         const lesen = () => {
           const an = new Set(kaestchen.filter(c => c.checked).map(c => c.value));
-          if (an.size === kaestchen.length) filter.delete(i); else filter.set(i, z => an.has(text(z, i)));
+          if (an.size === kaestchen.length) filter.delete(i); else filter.set(i, z => an.has(schluessel(z, i)));
           anwenden();
         };
         feld.addEventListener('change', lesen);

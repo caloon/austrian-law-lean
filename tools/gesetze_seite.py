@@ -248,7 +248,8 @@ def zeile_html(d: dict, norm: dict | None) -> str:
 
 
 def gruppenzeile(k: Knoten, kurz: str, anzahl: int, erfasst: int) -> str:
-    return (f'<tr id="g{k.nr}" class="gruppe"><th colspan="4">{e(k.name)} '
+    # `data-tiefe`: Rang in der Gliederung, damit `site/seite.js` beim Filtern leere Einheiten ausblendet
+    return (f'<tr id="g{k.nr}" class="gruppe" data-tiefe="{len(k.pfad())}"><th colspan="4">{e(k.name)} '
             f'<span class="zahl">({zahl(erfasst)} von {zahl(anzahl)})</span></th></tr>')
 
 
@@ -347,8 +348,9 @@ def tabelle_html(s: Seite, stand_map: dict[str, dict]) -> str:
                 reihen.append(gruppenzeile(k, "", n, x))
             letzter = pfad
         reihen.append(zeile_html(d, stand_map.get(d["nor"])))
-    return ('<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Überschrift</th>'
-            "<th>Status</th><th>Lean-Module</th></tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
+    return ('<div class="table-wrap"><table class="gesetze sortierbar"><thead><tr><th data-filter="text">§ / Art.</th>'
+            '<th data-filter="text">Überschrift</th><th data-filter="wahl">Status</th><th data-filter="text">Lean-Module</th>'
+            "</tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
 
 
 def erfasst_ist_d(d: dict, stand_map: dict[str, dict]) -> bool:
@@ -582,7 +584,7 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
         seiten += s
         detail.append(z)
     zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
-    # Die ganze Liste auf einer Seite (Haralds Vorgabe; ohne Größengrenze, verify/check_seitengroesse.py)
+    # Die ganze Liste auf einer Seite (Haralds Vorgabe; Listen werden nicht nach Länge zerlegt, AGENTS.md 3b)
     seiten.append({"rel_url": "gesetze/alle.html", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
                    f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet. "

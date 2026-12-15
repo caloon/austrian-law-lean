@@ -298,9 +298,10 @@ def gruppe_tabelle_html(
             "</tr>"
         )
     return (
-        '<table class="richtlinien"><thead><tr>'
-        "<th>Richtlinie</th><th>Rz</th><th>Fassung</th>"
-        f"<th>{esc(quelle_name)}</th><th>Lean-Module</th>"
+        # sortier- und filterbar über `site/seite.js` (AGENTS.md 3c)
+        '<table class="richtlinien sortierbar"><thead><tr>'
+        '<th data-filter="wahl">Richtlinie</th><th data-filter="text">Rz</th><th data-filter="wahl">Fassung</th>'
+        f'<th>{esc(quelle_name)}</th><th data-filter="text">Lean-Module</th>'
         "</tr></thead><tbody>"
         + "".join(reihen)
         + "</tbody></table>\n"

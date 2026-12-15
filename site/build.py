@@ -776,6 +776,22 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
     return "".join(aus)
 
 
+# Markdown-Tabellen, die sortier- und filterbar werden (`site/seite.js`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
+SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text")}
+
+
+def md_tabellen_sortierbar(body: str) -> str:
+    """Setzt Klasse `sortierbar` und `data-filter` an Markdown-Tabellen mit einer Kopfzeile aus `SORTIERBARE_MD_TABELLEN`."""
+    def ersetzen(m: re.Match) -> str:
+        koepfe = re.findall(r"<th(?: [^>]*)?>(.*?)</th>", m.group(1), re.S)
+        filter_ = SORTIERBARE_MD_TABELLEN.get(tuple(html.unescape(re.sub(r"<[^>]+>", "", k)).strip() for k in koepfe))
+        if not filter_:
+            return m.group(0)
+        ths = "".join(f'<th data-filter="{f}">{k}</th>' if f else f"<th>{k}</th>" for k, f in zip(koepfe, filter_))
+        return f'<table class="sortierbar">\n<thead>\n<tr>{ths}</tr>'
+    return re.sub(r"<table>\s*<thead>\s*<tr>(.*?)</tr>", ersetzen, body, flags=re.S)
+
+
 def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
                eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> tuple[str, str]:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "md_in_html"],
@@ -786,6 +802,7 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
                       body, count=1)
     body = re.sub(r'(href|src)="([^"]*)"',
                   lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
+    body = md_tabellen_sortierbar(body)
     body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
     body = ris_links(body)
     body = ohne_ballast(api_links(body, basis, seite, eigenes_modul, importe))

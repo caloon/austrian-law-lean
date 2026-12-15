@@ -38,7 +38,7 @@ jobs:
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
           verify/check_links.sh
-      - name: Seitengröße der Webseite prüfen (neue Seiten höchstens 100 KB, große Seiten nur schrumpfend)
+      - name: Seitengröße der Webseite prüfen (Hinweis ab 100 KB, Fehler ab 1 MB)
         run: verify/check_seitengroesse.sh
       - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)
         env:

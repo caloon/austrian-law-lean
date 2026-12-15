@@ -428,7 +428,7 @@ table.gesetze tr.gruppe th { background: var(--code-bg); font-size: 0.9rem; bord
 table.gesetze small { color: var(--muted); }
 
 /* Sortierbare Tabellen (site/seite.js, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
-table.sortierbar th { white-space: nowrap; }
+table.sortierbar thead th { white-space: nowrap; }
 .sortierbar .ordnen { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .sortierbar .ordnen:hover { color: var(--accent); }
 .sortierbar .ordnen::after { content: "↕"; display: inline-block; width: 1em; margin-left: .2rem; text-align: center; color: var(--muted); opacity: .55; font-weight: 400; }
