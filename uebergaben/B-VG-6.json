@@ -1,0 +1,364 @@
+{
+ "paket": "B-VG-6",
+ "basis": "9c529eca6470",
+ "normen": [
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "137",
+   "dokumentnummer": "NOR40139699",
+   "hash": "sha256:7bcf88b9553abb34e4c5d1b6eda5039578fb84a6cb28d8f17cfcbe68f17830c8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "138",
+   "dokumentnummer": "NOR40139700",
+   "hash": "sha256:e4d7527ab4174ba4365624aa2b920a3b362d47d2f20a01066df6d98f4658e5bb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "138a",
+   "dokumentnummer": "NOR40045847",
+   "hash": "sha256:6023cf1f7ebc1aca6d29fe85db8a99ba68866fd44d144221682f24688700ce43",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "138b",
+   "dokumentnummer": "NOR40166551",
+   "hash": "sha256:06d9ad03fec2383b1c39934d57c672df75d291bb84408731d994d99ddb7504cc",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "139a",
+   "dokumentnummer": "NOR40139702",
+   "hash": "sha256:d62c201d02f2f627e6f6c288dc8a990fadbd1918ee2b8b369b9e39346c6edf46",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "140a",
+   "dokumentnummer": "NOR40139704",
+   "hash": "sha256:7904645f5242416c0da3ec97e6a6b88a56d3b7ce7198853658cc60c3210c61da",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "141",
+   "dokumentnummer": "NOR40180901",
+   "hash": "sha256:d2f6541b022ba76d31020a63e5cf9f374d8ace3648b01b4b5151c3adb4e0ce68",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHWahlen.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "142",
+   "dokumentnummer": "NOR40197304",
+   "hash": "sha256:ab889bf0573890711d89c076e26538c3d8c89e0dafeb52232967b4396ef29b38",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHAnklage.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "143",
+   "dokumentnummer": "NOR40045854",
+   "hash": "sha256:1e809fad5b9e7f1f7166529cf3b9dc1b3b60bdb00ab435ffec1321d388764a16",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHAnklage.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "145",
+   "dokumentnummer": "NOR12002824",
+   "hash": "sha256:4539da88ce6ed719b7b011ca9af458857aa74b02ba65bdace2cd9390849b10b7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHAnklage.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "146",
+   "dokumentnummer": "NOR40123317",
+   "hash": "sha256:e0be5516db665668315ff22c5f45838b3918359b4f6d1c2f97e31cd6a67f1145",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHAnklage.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "147",
+   "dokumentnummer": "NOR40263245",
+   "hash": "sha256:a7fc99419b073f9b5259dca4dc2640e09505cc6f7a19a1ca4f09b6254c5c798b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148",
+   "dokumentnummer": "NOR40045858",
+   "hash": "sha256:2737a07f9d481a8142bb55a8d76e2039458f615813fb56b9154d0f172081a36d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VfGHOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148a",
+   "dokumentnummer": "NOR40277962",
+   "hash": "sha256:7bb1daa207b41ed1d0271cd528eab271ea16383c41fde2305f47edc932c7e3bf",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Volksanwaltschaft.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148b",
+   "dokumentnummer": "NOR40277963",
+   "hash": "sha256:a64b7b1abb7f2b85e09c52b35fa62cd504cfb463334892d1c2d118d728538591",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Volksanwaltschaft.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148c",
+   "dokumentnummer": "NOR40277964",
+   "hash": "sha256:2d77005ee11e7904cd6d078f410dcbe5e1ba8c74c8b69d864210a1bc8906ed5d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Volksanwaltschaft.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148d",
+   "dokumentnummer": "NOR40135023",
+   "hash": "sha256:682d6530134a17ea48c23bcd0307744c6d28404fd1f4e083a5f6235fc0280c78",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Volksanwaltschaft.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148e",
+   "dokumentnummer": "NOR40260261",
+   "hash": "sha256:c6158818feda4330beeb015cbecfc12ef4cab1b441a98c093737196235eb7d36",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Volksanwaltschaft.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148f",
+   "dokumentnummer": "NOR40152551",
+   "hash": "sha256:cfdb315123c3e93eefd373268d61f532468ccb43170107342ace6b25f593d745",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148g",
+   "dokumentnummer": "NOR40180903",
+   "hash": "sha256:6764866150e6653db35c07860611b1cab40c7b79afcf0c2b28a0247b82beb280",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148h",
+   "dokumentnummer": "NOR40277965",
+   "hash": "sha256:a712ac3e70eeb2221e7bc7fc80035a61050bfbfa4c972d2cfd80a0414728f113",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148i",
+   "dokumentnummer": "NOR40277966",
+   "hash": "sha256:8c6fbd05e799151e9c7f8b9dc0b035f8b5ba0b750fa6858c11cebeb3e78b7fc4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "148j",
+   "dokumentnummer": "NOR40262610",
+   "hash": "sha256:8be24bd9344e45ac1c063e463576f8ff764b74f6bc8ffe0fe86edf3f09282ccd",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "150",
+   "dokumentnummer": "NOR12015145",
+   "hash": "sha256:1315a936d6312493c1398de456cc993e3ef645a32cf5669b802763f530e9bad8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Schlussbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Art.",
+   "nummer": "152",
+   "dokumentnummer": "NOR12013625",
+   "hash": "sha256:797400c0313f9d5117118dce373523d898045197c4858dd6b73adeddc767e556",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Schlussbestimmungen.lean"
+   ]
+  },
+  {
+   "kurz": "B-VG",
+   "gesetzesnummer": "10000138",
+   "art": "Anl.",
+   "nummer": "1",
+   "dokumentnummer": "NOR40139720",
+   "hash": "sha256:41780d1084e06205aebec16e0aa74c8f7e70867ede88f172fc2185cc6dbb0029",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/BVG/Schlussbestimmungen.lean"
+   ],
+   "notiz": "Anlage 1 (Aufzählung der Kollegialbehörden mit richterlichem Einschlag); Hash von Hand über den Text des Einzeldokuments NOR40139720 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht"
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/BVG/VfGHZustaendigkeit.lean",
+  "AustrianLawLean/BVG/VfGHWahlen.lean",
+  "AustrianLawLean/BVG/VfGHAnklage.lean",
+  "AustrianLawLean/BVG/VfGHOrganisation.lean",
+  "AustrianLawLean/BVG/Volksanwaltschaft.lean",
+  "AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean",
+  "AustrianLawLean/BVG/Schlussbestimmungen.lean"
+ ],
+ "readme": [
+  "| [`BVG/VfGHZustaendigkeit.lean`](AustrianLawLean/BVG/VfGHZustaendigkeit.lean) | Art 137, 138, 138a, 138b, 139a, 140a B-VG: Zuständigkeit des VfGH für vermögensrechtliche Ansprüche, Kompetenzkonflikte, Feststellungen, Viertelanträge, Fristen und Wirkung von Erkenntnissen | `vfghZustaendigArt137`, `kompetenzkonflikt_symmetrisch`, `antragsberechtigt138b`, `fristHoechstdauer` |",
+  "| [`BVG/VfGHWahlen.lean`](AustrianLawLean/BVG/VfGHWahlen.lean) | Art 141 B-VG: Anfechtung von Wahlen, Antragsteller, Drittel- und Hälfte-Quoren, Wiederholungswahl binnen 100 Tagen, Mandatsverlust | `antragsberechtigt`, `wiederholungswahlFrist`, `mandatsverlust` |",
+  "| [`BVG/VfGHAnklage.lean`](AustrianLawLean/BVG/VfGHAnklage.lean) | Art 142, 143, 145, 146 B-VG: Anklageorgane je Fall, Folgen des Erkenntnisses, Begnadigung, Strafverfahren und Vollstreckung der Erkenntnisse | `anklageorgane`, `kannAnklagen`, `folgeZulaessig`, `zustaendigArt145` |",
+  "| [`BVG/VfGHOrganisation.lean`](AustrianLawLean/BVG/VfGHOrganisation.lean) | Art 147, 148 B-VG: Zahl der Mitglieder und Ersatzmitglieder, Ernennungswege, Berufskreise, Wohnsitzquote, Unvereinbarkeit, Altersgrenze, Verlust des Amtes, Teilnahme- und Anhörungsrecht | `ernennbar`, `karenzHindernis`, `amtImJahrDerAltersgrenze`, `feststellungVerlust` |",
+  "| [`BVG/Volksanwaltschaft.lean`](AustrianLawLean/BVG/Volksanwaltschaft.lean) | Art 148a bis 148e B-VG: Aufgaben, Beschwerden, Mitteilungs- und Auskunftspflichten, Empfehlungen, Berichte, Menschenrechtsaufgaben | `bereichZustaendig`, `beschwerdeZulaessig`, `saeumnisbeschwerdeZulaessig`, `rechtsnatur_unabhaengig` |",
+  "| [`BVG/VolksanwaltschaftOrganisation.lean`](AustrianLawLean/BVG/VolksanwaltschaftOrganisation.lean) | Art 148f bis 148j B-VG: Zuständigkeitsstreit vor dem VfGH, Mitglieder (drei, sechs Jahre, einmalige Wiederwahl, Mandatsstärke, Vorsitzrotation, Nachfolge, Unvereinbarkeit), Bedienstete, Menschenrechtsbeirat, Rentenkommission, Länder | `funktionsperiode_grenzen`, `vorsitz_zyklus`, `staerker_beispiele`, `voraussetzungen_beispiele`, `land_pflicht_beispiele` |",
+  "| [`BVG/Schlussbestimmungen.lean`](AustrianLawLean/BVG/Schlussbestimmungen.lean) | Art 150, 152, Anl. 1 B-VG: Erlassung und Inkrafttreten von Gesetzen, die erst einer neuen Fassung bundesverfassungsgesetzlicher Bestimmungen entsprechen; Vollziehung | `erlassung_grenzen`, `inkrafttreten_grenzen`, `vollziehung_beispiele` |"
+ ]
+}
