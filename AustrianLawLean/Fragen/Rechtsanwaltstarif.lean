@@ -32,7 +32,7 @@ theorem frage_streitig_800 :
 open RATG.Tarif in
 /-- **Frage:** Ich klage am 1. Februar 2031. Gilt für mich die Fassung des RATG, die 40 Euro für Kraftfahrzeug-Fälle
     vorsieht?
-    **Antwort:** Nein, nach § 26a Abs 8 Z 1 RATG gilt die Fassung BGBl. I Nr. 112/2025 nur für Klagen, die vor dem
+    **Antwort:** Nein, nach § 26a Abs 8 Z 1 RATG ordnet die Fassung BGBl. I Nr. 112/2025 ihre Anwendung nur für Klagen an, die vor dem
     1. Jänner 2031 eingebracht werden. Was ab dann gilt, sagt das Modell nicht (siehe Dateikopf, Lesart zu § 26a Abs 8
     Z 2). -/
 theorem frage_nach_2030 :

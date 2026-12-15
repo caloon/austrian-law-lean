@@ -27,11 +27,11 @@ Abgefragt außerdem: Norm „RATG“ beim OGH (347 Treffer, erste Seite gelesen)
 
 ## Befunde
 
-* **Der Betrag hängt von zwei Tatsachen ab, nicht nur von der Klageart.** Eine Besitzstörungsklage ist mit 800 € zu bewerten (`bewertung`, Fall Z 1), außer die Störung erfolgt mittels Kraftfahrzeugs und es kommt in der ersten Tagsatzung noch vor der Erörterung zu einem Versäumungs- oder Anerkenntnisurteil, einem entsprechenden Endbeschluss oder einem Vergleich. Dann gilt 40 € (`bewertung`).
+* **Der Betrag hängt von zwei Tatsachen ab, nicht nur von der Klageart.** Eine Besitzstörungsklage ist mit 800 € zu bewerten (`bewertung`, Fall Z 1), außer die Störung erfolgt mittels Kraftfahrzeugs und es kommt in der ersten Tagsatzung noch vor der Erörterung zu einem Versäumungs- oder Anerkenntnisurteil, einem entsprechenden Endbeschluss oder einem Vergleich. Dann gilt 40 € (`bewertung`, `z1a_hinreichend`).
 * **Die Herabsetzung wirkt nur im frühen Ende.** Eine Besitzstörungsklage mit Kraftfahrzeug, die streitig bleibt oder erst nach der Erörterung endet, behält den Betrag 800 €: die Bedingung des Frühendes ist Teil des Tatbestands (`kfz_streitig_bleibt_800`, Beweis mit `besitzstoerung = true`).
 * **Die Bestimmung fasst Besitz- und Eigentumsstörungen nicht auseinander.** Der Wortlaut der Z 1a sagt „Klagen … mit einem … Rechtsschutzziel“ und nennt den Besitz nicht; so kann auch eine Eigentumsstörung durch ein Kraftfahrzeug unter Z 1a fallen (`bewertung`). Der VfGH spricht ebenfalls von „Besitz- bzw Eigentumsstörungen“. Das ist eine **Lesart** (siehe unten).
 * **Ohne Besitzstörung und ohne Kraftfahrzeug gibt es in § 10 Z 1 und 1a keinen Betrag** (`sonst_nicht_bewertet`): das Modell sagt dann „nicht geregelt“ (`none`), nicht „kostenlos“ oder „0 €“.
-* **Zeitliche Anwendung (§ 26a Abs 8 Z 1):** die Fassung 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden (`fassung112Anwendbar`, Grenzen beidseitig). Außerhalb dieses Zeitraums sagt das Modell nichts über den Betrag.
+* **Zeitliche Anwendung (§ 26a Abs 8 Z 1):** die Fassung 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden (`fassung112Anwendbar`, Satz `fassung112_grenzen`, Grenzen beidseitig). `bewertung` ist nicht an das Datum gekoppelt: die Beträge gelten nur für Klagen mit `fassung112Anwendbar = true`. Für andere Klagen sagt das Modell nichts über den Betrag; `false` bedeutet nur, dass § 26a Abs 8 Z 1 die Fassung nicht anordnet.
 
 ## Annahmen und Lesarten
 
@@ -74,23 +74,26 @@ def bewertung (k : Stoerungsklage) : Option Nat :=
   else if k.besitzstoerung then some 80000
   else none
 
-/-- § 26a Abs 8 Z 1 RATG: die Fassung BGBl. I Nr. 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden. Die Grenzen sind beidseitig ausgerechnet (Lesart, siehe Dateikopf). -/
+/-- § 26a Abs 8 Z 1 RATG: die Fassung BGBl. I Nr. 112/2025 gilt für Klagen, die nach dem 31. Dezember 2025 und vor dem 1. Jänner 2031 eingebracht werden. Die Grenzen sind beidseitig ausgerechnet (Lesart, siehe Dateikopf). `false` heißt nur: § 26a Abs 8 Z 1 ordnet die Anwendung der Fassung 112/2025 für diese Klage nicht an; welcher Betrag dann gilt, sagt das Modell nicht (`bewertung` ist vom Datum unabhängig und gilt nur für Klagen, für die dieses Prädikat `true` ist). -/
 def fassung112Anwendbar (eingebracht : Datum) : Bool :=
   Datum.lt ⟨2025, 12, 31⟩ eingebracht && Datum.lt eingebracht ⟨2031, 1, 1⟩
 
 /-! ## Sätze -/
 
-/-- § 10 Z 1a: der Betrag 40 € setzt eine Kraftfahrzeug-Störung und ein frühes Ende voraus, ohne eines von beiden nie. -/
+/-- Ausgewiesene Entfaltung der Definition `bewertung`: § 10 Z 1a: der Betrag 40 € setzt eine Kraftfahrzeug-Störung und ein frühes Ende voraus, ohne eines von beiden nie. -/
 theorem z1a_nur_mit_kfz_und_fruehem_ende :
     ∀ b c d : Bool, bewertung ⟨b, c, d⟩ = some 4000 → c = true ∧ d = true := by decide
 
-/-- § 10 Z 1 (Besitzstörungsklage): Eine Besitzstörung mit Kraftfahrzeug ohne frühes Ende bleibt bei 800 €; eine Besitzstörungsklage ohne Kraftfahrzeug bleibt bei 800 €, unabhängig vom Ende. -/
+/-- Ausgewiesene Entfaltung der Definition `bewertung` an Einzelfällen: § 10 Z 1 (Besitzstörungsklage): Eine Besitzstörung mit Kraftfahrzeug ohne frühes Ende bleibt bei 800 €; eine Besitzstörungsklage ohne Kraftfahrzeug bleibt bei 800 €, unabhängig vom Ende. -/
 theorem kfz_streitig_bleibt_800 :
     ∀ d : Bool, bewertung ⟨true, true, false⟩ = some 80000 ∧ bewertung ⟨true, false, d⟩ = some 80000 := by decide
 
-/-- Ohne Besitzstörung und ohne Z 1a-Tatbestand sagt das Modell nichts über den Betrag: `none`, nicht 0 €. -/
+/-- Ausgewiesene Entfaltung der Definition `bewertung` an Einzelfällen: Ohne Besitzstörung und ohne Z 1a-Tatbestand sagt das Modell nichts über den Betrag: `none`, nicht 0 €. -/
 theorem sonst_nicht_bewertet :
     ∀ d : Bool, bewertung ⟨false, false, d⟩ = none ∧ bewertung ⟨false, true, false⟩ = none := by decide
+
+/-- Hinreichende Richtung zu `z1a_nur_mit_kfz_und_fruehem_ende` (ausgewiesene Entfaltung der Definition): Kraftfahrzeug und frühes Ende ergeben 40 €, auch ohne Besitzstörung (Lesart zur Eigentumsstörung, siehe Dateikopf). -/
+theorem z1a_hinreichend : ∀ b : Bool, bewertung ⟨b, true, true⟩ = some 4000 := by decide
 
 /-- Nicht-Leerheit der Fallunterscheidung: Z 1a, Z 1 und „nicht erfasst“ kommen alle vor. -/
 theorem drei_ausgaenge_erreicht :
