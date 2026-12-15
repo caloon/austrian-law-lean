@@ -807,6 +807,15 @@ def md_tabellen_sortierbar(body: str) -> str:
     return re.sub(r"<table>\s*<thead>\s*<tr>(.*?)</tr>", ersetzen, body, flags=re.S)
 
 
+def fragment_aufloesen(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
+    """Die Schritte nach Markdown: Links der Quellen auf Ziele der Seite (`link`), Dokumentnummern auf das RIS, Namen in
+    Code-Schrift auf die API. Auch für HTML-Teile, die als Daten zu Astro gehen (dieselbe Seite, also derselbe `basis`)."""
+    body = re.sub(r'(href|src)="([^"]*)"',
+                  lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
+    body = ris_links(body)
+    return ohne_ballast(api_links(body, basis, seite, eigenes_modul, importe))
+
+
 def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
                eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> tuple[str, str]:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "md_in_html"],
@@ -815,12 +824,9 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
     if toc and md.toc_tokens:
         body = re.sub(r"(</h1>)", r'\1<details class="toc" open><summary>Inhalt</summary>' + md.toc + "</details>",
                       body, count=1)
-    body = re.sub(r'(href|src)="([^"]*)"',
-                  lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
     body = md_tabellen_sortierbar(body)
     body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
-    body = ris_links(body)
-    body = ohne_ballast(api_links(body, basis, seite, eigenes_modul, importe))
+    body = fragment_aufloesen(body, basis, seite, eigenes_modul, importe)
     m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     titel = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else TITEL
     return titel, body
@@ -1422,6 +1428,7 @@ SUCHE: list[list[str]] = []
 DATEN_SEITEN: list[dict] = []
 DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
 DATEN_STEUERN: list[dict] = []   # je Steuergruppe eine Seite (steuern_daten)
+DATEN_GRUNDRECHTE: list[dict] = []   # je Katalog eine Seite (grundrechte_daten)
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
@@ -1716,7 +1723,29 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
             if h not in ziele:
                 API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
     return bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
-                      "quelle_datei": ""} for n, u in enumerate(unterseiten)]
+                      "quelle_datei": "", "daten": u["daten"]} for n, u in enumerate(unterseiten)]
+
+
+def grundrechte_daten(liste: list[dict]) -> list[dict]:
+    """Die Katalogseiten als Daten für Astro: Gerüst, Spalten und Navigation als Daten, Einleitung und Zellen als HTML mit
+    aufgelösten Links (Fließtext mit Modulen, RIS und API; Namen in Code-Schrift zeilenweise aufgelöst wie im HTML)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import grundrechte_karte as gk
+    aus = []
+    for u in liste:
+        d = dict(u["daten"])
+        d["einleitung"] = fragment_aufloesen(d["einleitung"], "../", d["pfad"])
+        zeilen = []
+        for z in d["zeilen"]:
+            reihe = fragment_aufloesen(f'<tr id="{z["id"]}">' + "".join(f"<td>{c}</td>" for c in z["zellen"]) + "</tr>", "../", d["pfad"])
+            zellen = re.findall(r"<td>(.*?)</td>", reihe, re.S)
+            if len(zellen) != len(gk.SPALTEN):
+                raise SystemExit(f"FEHLER (Grundrechte): {d['pfad']} {z['id']}: {len(zellen)} Zellen statt {len(gk.SPALTEN)}")
+            zeilen.append({**z, "zellen": zellen})
+        d["zeilen"] = zeilen
+        d["spalten"] = [{"titel": s, "filter": f} for s, f in zip(gk.SPALTEN, gk.SPALTEN_FILTER)]
+        aus.append(d)
+    return aus
 
 
 def umfang_karte_block() -> str:
@@ -1827,6 +1856,9 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     (ziel / "steuern").mkdir(exist_ok=True)
     for s in DATEN_STEUERN:
         (ziel / "steuern" / f"{s['id']}.json").write_text(json.dumps(s, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ziel / "grundrechte").mkdir(exist_ok=True)
+    for k in DATEN_GRUNDRECHTE:
+        (ziel / "grundrechte" / f"{k['id']}.json").write_text(json.dumps(k, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
 
@@ -1892,6 +1924,8 @@ def main() -> None:
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
     grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
+    if a.daten is not None:
+        DATEN_GRUNDRECHTE.extend(grundrechte_daten(grundrechte_liste))
     sys.path.insert(0, str(ROOT / "tools"))
     import richtlinien_seite
     try:
@@ -1980,7 +2014,7 @@ def main() -> None:
                 assert aus is not None
                 ziel = aus / e["rel_url"]
                 ziel.parent.mkdir(parents=True, exist_ok=True)
-                art = "steuern" if aktuell == "steuern.html" else "text"
+                art = {"steuern.html": "steuern", "grundrechte.html": "grundrechte"}.get(aktuell, "text")
                 ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../", pfad=e["rel_url"], art=art),
                                 encoding="utf-8")
 
