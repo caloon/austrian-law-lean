@@ -25,9 +25,9 @@ Gelesen, nicht übernommen: RS0089014 (Vergleich der Strafdrohungen), RS0089011,
 Keine Spannung zwischen Wortlaut und gelesener Rechtsprechung festgestellt; zu Art. 12 selbst wurde keine Rechtsprechung gefunden.
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* Abs 2 verlangt, dass die bedingte Entlassung „nach dem In-Kraft-Treten“ ausgesprochen wird. Ob eine Entlassung am Tag des Inkrafttretens selbst „nach“ dem Inkrafttreten liegt, sagt der Text nicht; das Modell führt beide Lesarten (`Lesart.amTag`, `Lesart.erstDanach`) und beweist, dass sie sich genau am Tag des Inkrafttretens unterscheiden (`lesarten_weichen_ab_am_inkrafttretenstag`).
+* Abs 2 verlangt, dass die bedingte Entlassung „nach dem In-Kraft-Treten“ ausgesprochen wird. Ob eine Entlassung am Tag des Inkrafttretens selbst „nach“ dem Inkrafttreten liegt, sagt der Text nicht; das Modell führt beide Lesarten und beweist, dass sie sich genau am Tag des Inkrafttretens unterscheiden.
 * Der Artikel nennt den Tag des Inkrafttretens nicht (er steht im Änderungsgesetz selbst, das hier nicht gelesen wurde); er ist deshalb in jedem Satz ein Parameter.
-* Abs 1 Satz 2 nennt „Berufung“ ohne Einschränkung. Das Modell unterscheidet nicht, ob die Berufung die Schuld oder nur die Strafe betrifft (`StGB.UebergangUrteilsregel.Aufhebung.berufung`); ob eine Aufhebung des Urteils auch bei einer Berufung nur gegen die Strafe vorliegt, ist keine Frage des Modells (Eingabe `Schicksal`).
+* Abs 1 Satz 2 nennt „Berufung“ ohne Einschränkung. Das Modell unterscheidet nicht, ob die Berufung die Schuld oder nur die Strafe betrifft; ob eine Aufhebung des Urteils auch bei einer Berufung nur gegen die Strafe vorliegt, ist keine Frage des Modells (Eingabe Schicksal).
 
 ## Befunde
 

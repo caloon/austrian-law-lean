@@ -35,10 +35,12 @@ RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten „BGBl. Nr
 Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rechtsprechung zum Artikel gelesen wurde.
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* Abs 1 Satz 2 nennt die Erneuerung des Strafverfahrens nicht (anders als die gleich lautende Regel in Art. 12). Eine Aufhebung aus diesem Grund fällt nach dem Wortlaut nicht unter den zweiten Satz; das Modell lässt dann den ersten Satz stehen (`erneuerung_nicht_genannt`), eine Lesart, die der Text nahelegt, aber nicht ausdrücklich sagt.
+* Abs 1 Satz 2 nennt die Erneuerung des Strafverfahrens nicht (anders als die gleich lautende Regel in Art. 12). Eine Aufhebung aus diesem Grund fällt nach dem Wortlaut nicht unter den zweiten Satz; das Modell lässt dann den ersten Satz stehen, eine Lesart, die der Text nahelegt, aber nicht ausdrücklich sagt.
+* Abs 5 sagt „bis zum Inkrafttreten“: Das Modell liest das als Tage vor dem Tag des Inkrafttretens; am Tag des Inkrafttretens sagt es nichts.
+* Abs 6 sagt „kann nur durch eine neue Verurteilung aufgehoben werden, die entweder … oder …“ und nennt damit eine notwendige Bedingung. Das Modell liest die beiden Bedingungen zugleich als hinreichend (ist eine erfüllt, ist die Beschränkung aufgehoben); der Text sagt es nicht ausdrücklich.
 * Der Artikel nennt den Tag des Inkrafttretens nicht; Abs 2, 3 und 7 setzen den 1. März 1988 als frühesten Wirksamkeitstag. Das Modell nimmt das Inkrafttreten in Abs 1, 4 und 5 als Parameter und setzt es nicht gleich dem 1. März 1988.
-* Abs 4 Satz 3 sagt „Dieses Gericht“; nächstliegend ist das nach Satz 2 „nunmehr zuständige“ Gericht. Das Modell folgt dem (`zustaendigesGericht`).
-* Abs 7 Satz 2 nennt „Art. XIX Abs. 2 und 3“ und „Art. XIX Abs. 4“ des Änderungsgesetzes; was dort steht, ist im Dokument nicht enthalten. Das Modell führt die Grundlagen als Aufzählung (`Grundlage`).
+* Abs 4 Satz 3 sagt „Dieses Gericht“; nächstliegend ist das nach Satz 2 „nunmehr zuständige“ Gericht. Das Modell folgt dem.
+* Abs 7 Satz 2 nennt „Art. XIX Abs. 2 und 3“ und „Art. XIX Abs. 4“ des Änderungsgesetzes; was dort steht, ist im Dokument nicht enthalten. Das Modell führt die Grundlagen als Aufzählung.
 * Abs 2 Satz 1 sagt „von Amts wegen oder auf Antrag des öffentlichen Anklägers oder des Verurteilten“; wer wann den Antrag stellen darf und in welcher Reihenfolge, sagt der Text nicht. Das Modell führt nur die Zuständigkeit, nicht die Einleitung.
 
 ## Befunde
@@ -50,7 +52,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 * **Zuständigkeit bei anhängigen Verfahren (`zustaendigesGericht`):** Bisheriges Gericht bleibt, wenn die Anklage eingebracht ist; sonst und nach Aufhebung aus den vier Gründen das nunmehr zuständige Gericht.
 * **Verordnungen (`fruehesterBeginn`, `verordnungInKraftZulaessig`):** Drei Grenzen: 1. März 1988, 1. Jänner 1989 (Art. XIX Abs. 2 und 3), 1. Jänner 1990 (Art. XIX Abs. 4); in der Reihenfolge nicht fallend (`beginn_geordnet`).
 * **Strafregister (`beschraenkungAufgehoben`):** Eine eingetretene Beschränkung hebt nur eine neue Verurteilung auf (ohne neue Verurteilung: bleibt); mit neuer Verurteilung genügt eine der beiden Bedingungen; die Wertung ist in beiden monoton (`aufhebung_monoton`).
-* **Verweisungen (`dynamisch`, `neueBestimmung`):** Dynamisch heißt: maßgeblich ist die Fassung am Anwendungstag, nicht am Kundmachungstag (`dynamisch_nicht_statisch`); eine Bestimmung ohne Ersatz ergibt `none`.
+* **Verweisungen (`neueBestimmung`):** Eine Bestimmung ohne Ersatz ergibt `none`, nicht „entfallen“ (Abs 8 Satz 2). Abs 8 Satz 1 (dynamische Verweisung) ist nicht modelliert.
 
 **Annahmen:** (1) Das Inkrafttreten (Abs 1, 4, 5) ist Parameter. (2) „Vor dem Inkrafttreten“ heißt vor dem Tag des Inkrafttretens. (3) Die Tatsache, ob jemand untergebracht ist, ist eine Eingabe; ob die Voraussetzungen „entfallen“ sind, eine Wertung. (4) Die „Beschränkung der Auskunft“ und ihre Zulässigkeit nach neuem Recht sind Wertungen (der Artikel enthält die Regeln der Beschränkung nicht).
 
@@ -58,6 +60,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 
 * Der Inhalt der geänderten Bestimmungen (§§ 23, 24, 46 StGB und die Anstalt für gefährliche Rückfallstäter), die Änderungsanweisungen des Änderungsgesetzes und seine Art. XIX.
 * Abs 2 Satz 1: wer das Verfahren einleitet (von Amts wegen, auf Antrag des öffentlichen Anklägers oder des Verurteilten) und die Einzelheiten der Verweise auf das StVG; Verfahrensrecht.
+* @nicht-modelliert art20/abs8/satz1: Auslegungsregel für Verweisungen (maßgeblich ist die jeweils geltende Fassung); sie ist Verweisungstechnik und kein Rechenschritt, ein Modell wäre die Identität und würde nichts über den Text beweisen.
 * @nicht-modelliert art20/abs2/satz3: Verweis auf § 17 Abs 3 bis 5 StVG, ein anderes Gesetz; dessen Wortlaut ist nicht Gegenstand dieses Pakets.
 
 Keine Rechtsauskunft. Siehe README.
@@ -125,11 +128,14 @@ inductive Gericht where
     bleibt); war zum Inkrafttreten noch keine Anklageschrift oder kein Strafantrag eingebracht (`anklageEingebracht = some false`),
     ist das nunmehr zuständige Gericht zuständig (Satz 2); dieses Gericht ist auch zuständig, wenn nach dem Inkrafttreten ein Urteil
     aus einem der vier Gründe aufgehoben wird (Satz 3; Lesart: „dieses Gericht“ ist das nunmehr zuständige). Fehlt die Eingabe, ist
-    das Ergebnis `none`; eine Aufhebung aus einem ungenannten Grund (Erneuerung) ändert Satz 1 nicht.
+    das Ergebnis `none`, außer nach einer Aufhebung aus einem der vier Gründe: dann ist das nunmehr zuständige Gericht zuständig, ob
+    die Anklage eingebracht war (Satz 3) oder nicht (Satz 2). Eine Aufhebung aus einem ungenannten Grund (Erneuerung) ändert Satz 1 nicht.
     @key art20/abs4/satz1, art20/abs4/satz2, art20/abs4/satz3 -/
 def zustaendigesGericht (anklageEingebracht : Option Bool) (nachInkraft : Option Schicksal) : Option Gericht :=
   match anklageEingebracht, nachInkraft with
   | some false, _ => some .nunmehriges
+  | none, some (.aufgehoben g) =>
+    if decide (g ∈ gruendeOhneErneuerung) then some .nunmehriges else none
   | some true, some (.aufgehoben g) =>
     if decide (g ∈ gruendeOhneErneuerung) then some .nunmehriges else some .bisheriges
   | some true, some .bestehend => some .bisheriges
@@ -138,8 +144,9 @@ def zustaendigesGericht (anklageEingebracht : Option Bool) (nachInkraft : Option
 /-- Art 20 Abs 5: Art. III des Strafvollzugsanpassungsgesetzes ist bis zum Inkrafttreten mit der Maßgabe anzuwenden, dass im Abs. 1
     „31. Dezember 1987“ durch „29. Feber 1988“ ersetzt wird. `heute` ist der Tag der Anwendung, `inkraft` das Inkrafttreten; ab dem
     Inkrafttreten sagt Abs 5 nichts (`none`).
+    Der Name ist neutral: Das Strafvollzugsanpassungsgesetz wurde nicht gelesen, ob „31. Dezember 1987“ dort das Fristende ist, ist nicht geprüft.
     @key art20/abs5 -/
-def artIIIFristende (heute inkraft : Datum) : Option Datum :=
+def ersetzungsausdruck (heute inkraft : Datum) : Option Datum :=
   if Datum.lt heute inkraft then some ⟨1988, 2, 29⟩ else none
 
 /-- Art 20 Abs 6: Eine nach früherem Recht eingetretene Beschränkung der Auskunft aus dem Strafregister kann nur durch eine neue Verurteilung
@@ -174,14 +181,6 @@ def fruehesterBeginn : Grundlage → Datum
 
 /-- Art 20 Abs 7 Satz 2: Eine Verordnung darf mit dem Tag `inKraft` frühestens am frühesten Tag ihrer Grundlage in Kraft treten. -/
 def verordnungInKraftZulaessig (g : Grundlage) (inKraft : Datum) : Bool := Datum.le (fruehesterBeginn g) inKraft
-
-/-- Art 20 Abs 8 Satz 1: Eine Verweisung auf eine andere Rechtsvorschrift des Bundes ist dynamisch: Maßgeblich ist die Fassung am Tag der
-    Anwendung (`anwendungstag`); `fassung` ordnet jedem Tag den Inhalt der Vorschrift zu.
-    @key art20/abs8/satz1 -/
-def dynamisch {α : Type} (fassung : Datum → α) (anwendungstag : Datum) : α := fassung anwendungstag
-
-/-- Gegenstück zur dynamischen Verweisung (nur zum Vergleich): die Fassung am Tag der Kundmachung. Der Artikel ordnet das nicht an. -/
-def statisch {α : Type} (fassung : Datum → α) (kundmachung : Datum) : α := fassung kundmachung
 
 /-- Art 20 Abs 8 Satz 2: Wird in anderen Bundesgesetzen auf eine Bestimmung (`alt`, Nummer) verwiesen, an deren Stelle neue treten, ist die
     Verweisung auf die entsprechende neue Bestimmung zu beziehen. `ersetzung` ist die Zuordnung alt zu neu; ohne Eintrag sagt Abs 8
@@ -236,14 +235,16 @@ theorem zustaendigkeit_faelle :
     zustaendigesGericht (some true) (some (.aufgehoben .erneuerung)) = some .bisheriges ∧
     zustaendigesGericht (some false) none = some .nunmehriges ∧
     zustaendigesGericht (some false) (some .bestehend) = some .nunmehriges ∧
-    zustaendigesGericht none (some .bestehend) = none ∧ zustaendigesGericht (some true) none = none := by
+    zustaendigesGericht none (some .bestehend) = none ∧
+    zustaendigesGericht none (some (.aufgehoben .berufung)) = some .nunmehriges ∧
+    zustaendigesGericht none (some (.aufgehoben .erneuerung)) = none ∧ zustaendigesGericht (some true) none = none := by
   decide
 
 /-- **Satz (Artikel III, Abs 5):** Vor dem Inkrafttreten gilt der 29. Februar 1988 als Fristende (1988 ist ein Schaltjahr, der Tag existiert);
     am Tag des Inkrafttretens sagt Abs 5 nichts. -/
 theorem artIII_grenzen :
-    artIIIFristende ⟨1988, 2, 29⟩ ⟨1988, 3, 1⟩ = some ⟨1988, 2, 29⟩ ∧
-    artIIIFristende ⟨1988, 3, 1⟩ ⟨1988, 3, 1⟩ = none ∧
+    ersetzungsausdruck ⟨1988, 2, 29⟩ ⟨1988, 3, 1⟩ = some ⟨1988, 2, 29⟩ ∧
+    ersetzungsausdruck ⟨1988, 3, 1⟩ ⟨1988, 3, 1⟩ = none ∧
     (Datum.gueltig ⟨1988, 2, 29⟩) = true := by
   decide
 
@@ -289,14 +290,6 @@ theorem beginn_grenzen :
 theorem beginn_geordnet :
     Datum.lt (fruehesterBeginn .sonstige) (fruehesterBeginn .artXIXAbs2und3) = true ∧
     Datum.lt (fruehesterBeginn .artXIXAbs2und3) (fruehesterBeginn .artXIXAbs4) = true := by
-  decide
-
-/-- **Satz (dynamisch gegen statisch):** Ändert sich die Fassung nach der Kundmachung, gibt die dynamische Verweisung die neue Fassung wieder,
-    eine statische die alte. (Beispiel: die Fassung nennt ab 1. Jänner 1989 die Zahl 2 statt 1.) -/
-theorem dynamisch_nicht_statisch :
-    let fassung : Datum → Nat := fun d => if Datum.lt d ⟨1989, 1, 1⟩ then 1 else 2
-    dynamisch fassung ⟨1990, 1, 1⟩ = 2 ∧ statisch fassung ⟨1987, 12, 31⟩ = 1 ∧
-    dynamisch fassung ⟨1990, 1, 1⟩ ≠ statisch fassung ⟨1987, 12, 31⟩ := by
   decide
 
 /-- **Satz (Verweisung auf neue Bestimmung):** Eine ersetzte Bestimmung führt zur neuen; ohne Ersetzung sagt Abs 8 nichts (nicht „entfallen“). -/

@@ -21,9 +21,9 @@ RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten „BGBl. I 
 Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rechtsprechung zum Artikel gelesen wurde.
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* Abs 2 verlangt, dass die Strafbarkeit „zu diesem Zeitpunkt noch nicht erloschen ist“; „zu diesem Zeitpunkt“ ist der Zeitpunkt des Inkrafttretens. Wann Strafbarkeit erlischt (zum Beispiel durch Verjährung), regelt der Artikel nicht; das Modell führt es als Wertung `erloschen`.
-* Abs 1 nennt Art. V „Z 1 bis Z 15“; was Art. V darüber hinaus enthält (etwa Z 16 und folgende), regelt Abs 1 nicht. Das Modell gibt dafür `none` (nicht: später oder nie in Kraft).
-* Abs 2 sagt nichts über Taten nach dem Inkrafttreten; für sie gilt das neue Recht ohne Übergangsregel. Das Modell nennt das `nichtAngeordnet` (nicht einschlägig), nicht „nicht anzuwenden“.
+* Abs 2 verlangt, dass die Strafbarkeit „zu diesem Zeitpunkt noch nicht erloschen ist“; „zu diesem Zeitpunkt“ ist der Zeitpunkt des Inkrafttretens. Wann Strafbarkeit erlischt (zum Beispiel durch Verjährung), regelt der Artikel nicht; das Modell führt es als Wertung erloschen.
+* Abs 1 nennt Art. V „Z 1 bis Z 15“; was Art. V darüber hinaus enthält (etwa Z 16 und folgende), regelt Abs 1 nicht. Das Modell gibt dafür none (nicht: später oder nie in Kraft).
+* Abs 2 sagt nichts über Taten nach dem Inkrafttreten; für sie gilt das neue Recht ohne Übergangsregel. Das Modell nennt das nichtAngeordnet (nicht einschlägig), nicht „nicht anzuwenden“.
 
 ## Befunde
 

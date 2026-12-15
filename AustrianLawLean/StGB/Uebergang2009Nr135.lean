@@ -22,9 +22,9 @@ RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten „BGBl. I 
 Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rechtsprechung zum Artikel gelesen wurde.
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* Abs 2 spricht von den „durch dieses Bundesgesetz geänderten Strafbestimmungen“, ohne sie zu nennen. Das Änderungsgesetz ändert nach Abs 1 das Strafgesetzbuch in seinem Art. 7; ob auch Strafbestimmungen anderer Artikel (etwa Art. 61 bis 63 und 72 bis 78) gemeint sind, sagt der Text nicht. Das Modell nimmt das Inkrafttreten als Parameter (`urteilsregel`), Abs 1 als eigene Auflistung (`inkraftDatum`).
-* Abs 1 nennt nur einen Teil der Artikel des Änderungsgesetzes. Für andere Artikel (hier etwa Art. 1, 5, 8) sagt Abs 1 nichts; das Modell gibt `none` (nicht „nie in Kraft“, nicht „anderer Tag“).
-* Abs 2 Satz 2 nennt „Berufung“ ohne Einschränkung; das Modell unterscheidet nicht, ob sie die Schuld oder nur die Strafe betrifft (wie in `StGB.Uebergang2001`).
+* Abs 2 spricht von den „durch dieses Bundesgesetz geänderten Strafbestimmungen“, ohne sie zu nennen. Das Änderungsgesetz ändert nach Abs 1 das Strafgesetzbuch in seinem Art. 7; ob auch Strafbestimmungen anderer Artikel (etwa Art. 61 bis 63 und 72 bis 78) gemeint sind, sagt der Text nicht. Das Modell nimmt das Inkrafttreten als Parameter, Abs 1 als eigene Auflistung.
+* Abs 1 nennt nur einen Teil der Artikel des Änderungsgesetzes. Für andere Artikel (hier etwa Art. 1, 5, 8) sagt Abs 1 nichts; das Modell gibt none (nicht „nie in Kraft“, nicht „anderer Tag“).
+* Abs 2 Satz 2 nennt „Berufung“ ohne Einschränkung; das Modell unterscheidet nicht, ob sie die Schuld oder nur die Strafe betrifft (wie in StGB.Uebergang2001).
 
 ## Befunde
 
