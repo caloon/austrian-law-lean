@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Verbandsklage: Unterlassungsanspruch und Klageberechtigung (§§ 28, 28a, 29, 30 KSchG)
@@ -75,13 +76,19 @@ RS0127688 (Parallelprozesse mehrerer Verbände; keine Rechtsfolge im Modell), RS
 
 ## Spannungen
 
-Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Auseinandergehen belegt.
+### Die Gefahr entfällt nur durch vollständige Unterwerfung, nicht schon bei erfüllten Merkmalen des § 28 Abs 2
+**Art:** Einschränkung
+
+**Wortlaut:** § 28 Abs 2 (`NOR40045313`): „Die Gefahr einer Verwendung und Empfehlung derartiger Bedingungen besteht nicht mehr, wenn der Unternehmer nach Abmahnung durch eine gemäß § 29 klageberechtigte Einrichtung binnen angemessener Frist eine mit angemessener Konventionalstrafe (§ 1336 ABGB) besicherte Unterlassungserklärung abgibt.“ (Nach dem Wortlaut sind Abmahnung, angemessene Frist und angemessen besicherte Unterlassungserklärung hinreichend.) § 28a Abs 2 (`NOR40279533`): „§ 28 Abs. 2 ist anzuwenden.“
+
+**Rechtsprechung:** OGH RS0111637 (`ECLI:AT:OGH0002:1999:RS0111637`): »Nur durch vollständige Unterwerfung unter den Anspruch einer gemäß § 29 KSchG klageberechtigten Einrichtung kann die Wiederholungsgefahr beseitigt werden.« OGH RS0128187 (`ECLI:AT:OGH0002:2012:RS0128187`): Mit nicht sinngleichen Ersatzklauseln liegt keine vollständige Unterwerfung vor, »die die Wiederholungsgefahr beseitigt«. OGH RS0124304 (`ECLI:AT:OGH0002:2008:RS0124304`): Eine bloße Änderung der Geschäftsbedingungen reicht »keinesfalls« aus.
+
+**Modell:** Die Rechtsprechung fügt dem Wortlaut ein weiteres Merkmal hinzu (die vollständige Unterwerfung, `vollstaendigeUnterwerfung`) und macht es notwendig („nur durch“). Fehlt die Unterlassungserklärung oder ist die Unterwerfung feststehend nicht vollständig, besteht die Gefahr fort (`nein`; `aenderung_ohne_erklaerung`, `nicht_vollstaendig_besteht_fort`), auch wenn die drei Merkmale des Wortlauts erfüllt wären (`wortlaut_allein_haette_entfallen`). Sind alle vier Merkmale erfüllt, ist die Gefahr entfallen (`ja`).
+Fehlt ein anderes Merkmal des Abs 2 (Abmahnung, Frist, Besicherung) bei nicht feststehend unvollständiger Unterwerfung, bleibt der Ausgang `offen`: Der Wortlaut nennt diese Merkmale als hinreichend, die Rechtsprechung (RS0111637) nur die Unterwerfung als notwendig; ob die übrigen notwendig sind, sagt keiner der beiden Texte.
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* § 28 Abs 2 sagt, die Gefahr bestehe nicht mehr, „wenn“ die Erklärung nach Abmahnung abgegeben wird. Das ist nach dem Wortlaut eine hinreichende Bedingung. Die Rechtsprechung (RS0111637, RS0124304)
-  verlangt für den Wegfall der Gefahr immer die vollständige Unterwerfung. Das Modell verbindet beides: sind alle vier Merkmale des Abs 2 erfüllt, ist die Gefahr entfallen; fehlt die vollständige Unterwerfung feststehend, besteht
-  sie fort; fehlt ein anderes Merkmal des Abs 2, bleibt der Ausgang offen (der Text sagt dazu nichts, ein Wegfall nach allgemeinen Regeln wird nicht ausgeschlossen).
-* § 28 Abs 3 nennt „binnen vier Wochen“, ohne den Beginn zu nennen. Das Modell lässt die Frist mit dem Tag des Verlangens beginnen (Tag des Verlangens nicht mitgezählt, wie § 902 Abs 1 ABGB), Annahme.
+* § 28 Abs 3 nennt „binnen vier Wochen“, ohne den Beginn zu nennen. Das Modell lässt die Frist mit dem Tag des Verlangens beginnen (Tag des Verlangens nicht mitgezählt, wie § 902 Abs 1 ABGB), Annahme. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag,
+  rückt er nach `Grundlagen.Fristende` (`Regel.zivilrecht`, Art 5 EuFrÜb, Voreinstellung des Zivilrechts) auf den nächsten Werktag (Annahme 2; Karfreitag offen, Issue #832).
 * § 28a Abs 1 verbindet die Bereiche mit „gegen ein gesetzliches Gebot oder Verbot verstößt“. Bei der alternativen Streitbeilegung und der Offenlegung von Nachhaltigkeitsinformationen steht stattdessen „Informationspflichten verletzt“,
   beim Dienstleistungsbinnenmarkt „gegen ein gesetzliches Gebot oder Verbot auf Grund der Richtlinie 2006/123/EG“. Ob in einem Bereich auch die jeweils andere Verhaltensart genügt, sagt der Wortlaut nicht; das Modell
   führt das als `Bereich.erfasst` mit offenem Ausgang für die nicht genannte Verhaltensart.
@@ -94,21 +101,21 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Ausein
   Ohne Abmahnung ist Abs 2 nicht erfüllt, die Gefahr kann dann nie als entfallen gelten (`ohne_abmahnung_nie_entfallen`).
 * **Anspruch (§ 28 Abs 1): Er braucht Tatbestand und Gefahr (`anspruch_braucht_gefahr`); fehlt eines der Tatbestandsmerkmale, ist er nein (`ohne_geschaeftlichen_verkehr_nein`); ein Einwand abweichender Praxis ändert nichts (`praxis_unerheblich`).**
   Das Verbot, sich auf die Bedingung zu berufen (Satz 2), setzt den Anspruch voraus (`berufung_braucht_anspruch`).
-* **Ausfolgung (§ 28 Abs 3): Frist vier Wochen (28 Tage) ab Verlangen, beidseitig geprüft (`ausfolgefrist_grenzfall`).** Die Pflicht besteht nur bei glaubhaft gemachter Erforderlichkeit (`ohne_glaubhaftmachung_keine_pflicht`).
+* **Ausfolgung (§ 28 Abs 3): Frist vier Wochen (28 Tage) ab Verlangen, beidseitig geprüft (`ausfolgefrist_grenzfall`).** Die Pflicht besteht nur bei glaubhaft gemachter Erforderlichkeit (`ohne_glaubhaftmachung_keine_pflicht`). Fällt das Ende auf einen freien Tag, gilt der nächste Werktag (`ausfolgefrist_ende_samstag`).
 * **Katalog (§ 28a): Außerhalb des Katalogs gibt es keinen Anspruch nach § 28a (`ausserhalb_katalog_nein`); § 28 Abs 1 bleibt unberührt („unbeschadet“), das Modell prüft ihn getrennt.**
   Heimverträge (Abs 1a) sind ein eigener Bereich (`heimvertrag_im_katalog`).
-* **Klageberechtigung (§ 29): Die sieben Einrichtungen des Abs 1 sind immer klageberechtigt (`inland_immer_klageberechtigt`); ausländische Einrichtungen nur bei Ursprung in Österreich und Veröffentlichung durch die Kommission (`auslaendisch_ohne_ursprung_nein`).**
+* **Klageberechtigung (§ 29): Die sieben Einrichtungen des Abs 1 sind immer klageberechtigt (`inland_immer_klageberechtigt`); ausländische Einrichtungen nur bei Ursprung in Österreich und Veröffentlichung durch die Kommission (`auslaendisch_ohne_ursprung_nein`, `auslaendisch_ohne_veroeffentlichung_nein`).**
 * **Nicht-Leerheit:** `beispiele_gefahr` erreicht alle drei Ausgänge des Wegfalls, `beispiele_klageberechtigung` alle drei der Klageberechtigung.
 
 **Annahmen:** (1) Ob eine Klausel gegen ein Verbot oder die guten Sitten verstößt (§ 28 Abs 1), ob die Interessen der Verbraucher beeinträchtigt sind (§ 28a Abs 1), ob Frist und
 Konventionalstrafe angemessen sind und ob die Unterwerfung vollständig ist, sind Wertungen (Eingaben, Voreinstellung gibt es nicht). (2) Die Frist des § 28 Abs 3 wird in Kalendertagen
-(28) ab dem Tag nach dem Verlangen gerechnet. (3) Die „Abmahnung durch eine gemäß § 29 klageberechtigte Einrichtung“ ist als Tatsache `abgemahnt` Eingabe; ob die abmahnende Einrichtung klageberechtigt
+(28) ab dem Tag nach dem Verlangen gerechnet; ein Ende auf einem freien Tag rückt auf den nächsten Werktag (Daten ab dem Jahr 2000). (3) Die „Abmahnung durch eine gemäß § 29 klageberechtigte Einrichtung“ ist als Tatsache `abgemahnt` Eingabe; ob die abmahnende Einrichtung klageberechtigt
 war, prüft `klageberechtigt`.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p30/abs1: Verweis auf §§ 24, 25 Abs 3 bis 7 und 26 UWG (Urteilsveröffentlichung, Verfahren). Der Wortlaut dieser Bestimmungen ist hier nicht gelesen; die Ansprüche nach dem UWG stehen in `UWG.Ansprueche`.
-* @nicht-modelliert p30/abs2: Ausschluss von § 7 Abs 2 erster Satz und § 8 Abs 2 JN (Zuständigkeitsvorschriften); der Wortlaut der JN-Bestimmung ist hier nicht gelesen.
+* @nicht-modelliert p30/abs1: Verfahrensrecht außerhalb des Modells: Die sinngemäße Geltung der §§ 24, 25 Abs 3 bis 7 und 26 UWG (einstweilige Verfügung, Urteilsveröffentlichung, Verfahren) hat Rechtsfolgen, ist aber Prozessrecht; die Zielnormen sind noch nicht bearbeitet (`UWG.Ansprueche` enthält §§ 24 bis 26 nicht). Sie gehören in ein künftiges Paket zum UWG.
+* @nicht-modelliert p30/abs2: Verfahrensrecht außerhalb des Modells: Der Ausschluss von § 7 Abs 2 erster Satz und § 8 Abs 2 JN (Zuständigkeit) hat Rechtsfolgen für die Gerichtszuständigkeit, ist aber Prozessrecht; die Zielnorm (JN) ist noch nicht bearbeitet (`JN.Zustaendigkeit` enthält nur § 49 und § 54). Sie gehört in ein künftiges Paket zur JN.
 * Die Zuständigkeit, das Verfahren und die Urteilsveröffentlichung der Verbandsklage; die Klauselkontrolle (§ 6 KSchG, § 879 ABGB) selbst.
 
 Keine Rechtsauskunft. Siehe README.
@@ -118,7 +125,7 @@ namespace AustrianLawLean.KSchG.Verbandsklage
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Hilfssatz: Ein `nein` rechts macht jedes „und“ zu `nein` (Kleene). -/
+/-- Hilfssatz: Ein `nein` rechts macht jedes „und“ zu `nein` (Kleene). Er hat keine Konstante, die eine Mutation ändern könnte; die Sätze, die ihn verwenden, werden von Mutanten gebrochen. -/
 theorem und_nein_rechts (a : Wertung) : und a .nein = .nein := by cases a <;> rfl
 
 /-! ## Wegfall der Gefahr (§ 28 Abs 2, § 28a Abs 2) -/
@@ -152,7 +159,8 @@ def abs2Erfuellt (e : Unterlassungserklaerung) : Wertung :=
 /-- @key p28/abs2, p28a/abs2
 
     Ist die Gefahr der Verwendung oder Empfehlung entfallen? `ja`: alle Merkmale des § 28 Abs 2 sind erfüllt. `nein`: es gibt keine Erklärung (RS0124304: eine bloße Änderung der Bedingungen genügt nicht)
-    oder die Unterwerfung ist feststehend nicht vollständig (RS0111637: ‚nur durch vollständige Unterwerfung‘). Sonst `offen`: Abs 2 sagt nicht, dass die Gefahr bei fehlendem Merkmal fortbesteht. -/
+    oder die Unterwerfung ist feststehend nicht vollständig (RS0111637: ‚nur durch vollständige Unterwerfung‘). Sonst `offen`: Der Wortlaut nennt die übrigen Merkmale (Abmahnung, Frist, Besicherung) als hinreichend, die Rechtsprechung die
+    Unterwerfung als notwendig; ob ein fehlendes übriges Merkmal die Gefahr fortbestehen lässt, sagt keiner der beiden Texte (Spannung im Kopf). -/
 def gefahrEntfallen : Option Unterlassungserklaerung → Wertung
   | none => .nein
   | some e =>
@@ -162,6 +170,13 @@ def gefahrEntfallen : Option Unterlassungserklaerung → Wertung
       match abs2Erfuellt e with
       | .ja => .ja
       | _ => .offen
+
+/-- Spannung (§ 28 Abs 2): Nach dem Wortlaut allein (Abmahnung, angemessene Frist, angemessen besicherte Erklärung) wäre die Gefahr entfallen; nach der Rechtsprechung (RS0111637) nicht, wenn die Unterwerfung feststehend nicht vollständig ist.
+    Der Wortlaut ohne die vollständige Unterwerfung ist `ja`, das Modell `nein`. -/
+theorem wortlaut_allein_haette_entfallen :
+    let e : Unterlassungserklaerung := ⟨true, .ja, .ja, .nein, none⟩
+    und (und (ofBool e.abgemahnt) e.binnenAngemessenerFrist) e.konventionalstrafeAngemessen = .ja ∧ gefahrEntfallen (some e) = .nein := by
+  decide
 
 /-- Rechtsprechungssatz (RS0124304): Ohne Unterlassungserklärung, bloß durch Änderung der Geschäftsbedingungen, ist die Gefahr nicht beseitigt. -/
 theorem aenderung_ohne_erklaerung : gefahrEntfallen none = .nein := rfl
@@ -248,7 +263,8 @@ theorem anspruch_braucht_gefahr (v : Verwendung) (e : Option Unterlassungserklae
     unterlassungsanspruch v e = .nein := by
   simp [unterlassungsanspruch, h, nicht, und_nein_rechts]
 
-/-- Rechtsprechungssatz (RS0121943): Ob die Klausel in der Praxis anders gehandhabt wird, ist unerheblich. -/
+/-- Rechtsprechungssatz (RS0121943): Ob die Klausel in der Praxis anders gehandhabt wird, ist unerheblich. Das ist eine **Dokumentation der Rechtsprechung, kein Test**: Das Feld `inPraxisAndersGehandhabt` kommt im Code
+    nicht vor, der Satz gilt per Konstruktion (`rfl`) und kann von keiner Mutation gebrochen werden. -/
 theorem praxis_unerheblich (v : Verwendung) (e : Option Unterlassungserklaerung) :
     unterlassungsanspruch { v with inPraxisAndersGehandhabt := true } e = unterlassungsanspruch { v with inPraxisAndersGehandhabt := false } e := rfl
 
@@ -281,17 +297,39 @@ def ausfolgepflicht (v : Verlangen) : Wertung :=
 /-- § 28 Abs 3: Letzter Tag der Frist von vier Wochen (28 Tage; der Tag des Verlangens zählt nicht mit, Annahme 2). -/
 def ausfolgefrist (verlangtAm : Datum) : Datum := Datum.plusTage verlangtAm 28
 
-/-- § 28 Abs 3: Rechtzeitig ist die Ausfolgung bis einschließlich zum letzten Tag der Frist. -/
-def ausfolgungRechtzeitig (verlangtAm tag : Datum) : Bool := Datum.le tag (ausfolgefrist verlangtAm)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende) in
+/-- § 28 Abs 3: Das Fristende nach der Verschiebung auf den nächsten Werktag, wenn der letzte Tag auf einen Samstag, Sonntag oder Feiertag fällt (`Grundlagen.Fristende`, `Regel.zivilrecht`; Annahme 2). `karfreitag` ist die Wertung, ob der
+    notifizierte Karfreitag noch wie ein Feiertag behandelt wird (Issue #832). -/
+def ausfolgefristEnde (verlangtAm : Datum) (karfreitag : Wertung := .offen) : Ende :=
+  Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (ausfolgefrist verlangtAm))
+
+/-- § 28 Abs 3: Rechtzeitig ist die Ausfolgung bis einschließlich zum letzten Tag der Frist (bei einem freien Tag am Ende: bis zum nächsten Werktag). `offen`, wenn das Ergebnis nur an der Notifikation des Karfreitags hängt. -/
+def ausfolgungRechtzeitig (verlangtAm tag : Datum) (karfreitag : Wertung := .offen) : Wertung :=
+  (ausfolgefristEnde verlangtAm karfreitag).rechtzeitig (Datum.toTag tag)
 
 /-- Befund (§ 28 Abs 3): Wird nicht glaubhaft gemacht, dass die Kenntnis erforderlich ist, besteht keine Pflicht. -/
 theorem ohne_glaubhaftmachung_keine_pflicht (v : Verlangen) (h : v.erforderlichGlaubhaft = .nein) : ausfolgepflicht v = .nein := by
   simp [ausfolgepflicht, h, und]
   cases v.einrichtungKlagebefugt <;> cases v.verwenderOderEmpfehler <;> rfl
 
-/-- Grenzfall (§ 28 Abs 3, beidseitig): Verlangt am 1. 12. 2026: am 29. 12. 2026 (28. Tag) rechtzeitig, am 30. 12. 2026 nicht. -/
+/-- Grenzfall (§ 28 Abs 3, beidseitig): Verlangt am 1. 12. 2026 (Dienstag): am 29. 12. 2026 (28. Tag, Dienstag) rechtzeitig, am 30. 12. 2026 nicht. -/
 theorem ausfolgefrist_grenzfall :
-    ausfolgungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 29⟩ = true ∧ ausfolgungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = false := by
+    ausfolgungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 29⟩ = .ja ∧ ausfolgungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .nein := by
+  decide +kernel
+
+/-- Grenzfall (§ 28 Abs 3, Fristende an einem freien Tag): Verlangt am Samstag, 5. 12. 2026: Die Frist endet rechnerisch am Samstag, 2. 1. 2027, und schließt den Montag, 4. 1. 2027 ein (Sonntag, 3. 1. ist frei).
+    Am 2. 1. und am 4. 1. rechtzeitig, am 5. 1. nicht. -/
+theorem ausfolgefrist_ende_samstag :
+    ausfolgungRechtzeitig ⟨2026, 12, 5⟩ ⟨2027, 1, 2⟩ = .ja ∧ ausfolgungRechtzeitig ⟨2026, 12, 5⟩ ⟨2027, 1, 4⟩ = .ja ∧
+    ausfolgungRechtzeitig ⟨2026, 12, 5⟩ ⟨2027, 1, 5⟩ = .nein := by
+  decide +kernel
+
+/-- Grenzfall (§ 28 Abs 3, Karfreitag): Verlangt am Freitag, 6. 3. 2026: Die Frist endet rechnerisch am Karfreitag, 3. 4. 2026. Am 3. 4. rechtzeitig; am Dienstag, 7. 4. (nach Ostermontag) bei offener Notifikation `offen`,
+    gilt der Karfreitag als notifiziert `ja`, sonst `nein`. -/
+theorem ausfolgefrist_karfreitag :
+    ausfolgungRechtzeitig ⟨2026, 3, 6⟩ ⟨2026, 4, 3⟩ = .ja ∧ ausfolgungRechtzeitig ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = .offen ∧
+    ausfolgungRechtzeitig ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ .ja = .ja ∧ ausfolgungRechtzeitig ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ .nein = .nein ∧
+    ausfolgefristEnde ⟨2026, 3, 6⟩ = .offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩) := by
   decide +kernel
 
 /-! ## Katalog der Bereiche (§ 28a Abs 1 und 1a) -/
@@ -448,10 +486,17 @@ theorem ohne_nachweis_nie_ja (u k : Bool) (s i : Wertung) : klageberechtigt (.au
   simp only [klageberechtigt]
   cases u <;> cases k <;> cases s <;> cases i <;> simp [und]
 
-/-- Beispiele (alle Ausgänge): Inländische Einrichtung: ja. Ausländische mit allen Merkmalen und Nachweis: ja. Ohne Ursprung in Österreich: nein. Ohne Nachweis: offen. -/
+/-- Befund (§ 29 Abs 2): Ohne Veröffentlichung durch die Kommission ist die ausländische Einrichtung nicht klageberechtigt, auch wenn der Ursprung des Verstoßes in Österreich liegt und alles Übrige vorliegt. -/
+theorem auslaendisch_ohne_veroeffentlichung_nein (s i : Wertung) (n : Bool) :
+    klageberechtigt (.auslaendisch true false s i n) = .nein := by
+  simp [klageberechtigt]
+
+/-- Beispiele (alle Ausgänge): Inländische Einrichtung: ja. Ausländische mit allen Merkmalen und Nachweis: ja. Ohne Ursprung in Österreich: nein. Ursprung in Österreich, aber ohne Veröffentlichung durch die Kommission: nein.
+    Ohne Nachweis: offen. -/
 theorem beispiele_klageberechtigung :
     klageberechtigt .seniorenrat = .ja ∧ klageberechtigt (.auslaendisch true true .ja .ja true) = .ja ∧
-    klageberechtigt (.auslaendisch false true .ja .ja true) = .nein ∧ klageberechtigt (.auslaendisch true true .ja .ja false) = .offen := by
+    klageberechtigt (.auslaendisch false true .ja .ja true) = .nein ∧ klageberechtigt (.auslaendisch true false .ja .ja true) = .nein ∧
+    klageberechtigt (.auslaendisch true true .ja .ja false) = .offen := by
   decide
 
 end AustrianLawLean.KSchG.Verbandsklage

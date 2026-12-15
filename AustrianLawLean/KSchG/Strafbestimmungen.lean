@@ -63,7 +63,9 @@ Keine Rechtsprechung gelesen, daher keine Spannung zwischen Wortlaut und Rechtsp
   (`LesartAbs2`, `obergrenzeAbs2Cent`) und beweist, dass sie bei großen Beträgen verschieden ausgehen (`lesarten_weichen_ab`) und beide mindestens das Doppelte ergeben (`beide_mindestens_doppelt`).
   Dass „das Doppelte“ sich auf die Grundgrenze und nicht auf den Betrag bezieht, ist Annahme 2.
 * § 32 Abs 5 und § 32a Abs 2 sprechen von Geldstrafen „bis zu 4 %“ des Jahresumsatzes. Bei kleinem Jahresumsatz liegt dieser Wert unter der Grundgrenze von 1 450 Euro (`kleiner_umsatz_unter_grundgrenze`). Der Wortlaut sagt nicht, ob die Grundgrenze dann weiter gilt
-  oder ob die Umsatzgrenze sie ersetzt. Das Modell folgt dem Wortlaut (die Umsatzgrenze gilt, wenn die Voraussetzungen vorliegen) und benennt den Fall, ohne ihn zu entscheiden.
+  oder ob die Umsatzgrenze sie ersetzt (Satz 1 führt mit „können … verhängt werden“ eine Möglichkeit ein, sagt aber nicht, dass sie die allgemeine Grenze des Abs 1 verdrängt und senkt; bei § 32a Abs 2 „abweichend von § 359 Abs. 1 EO … erreichen“ ebenso).
+  Das Modell nimmt die Lesart „zusätzliche Möglichkeit“: Die Obergrenze ist das **Maximum** von Grundgrenze und Umsatzgrenze (`hoechststrafeCent`, `obergrenze32aCent`; `kleiner_umsatz_hoechststrafe_grundgrenze`, `hoechststrafe_ge_beide`).
+  Wer die Lesart „Ersetzung“ vertritt, rechnet mit `umsatzgrenzeCent` allein; beide fallen erst ab einem Jahresumsatz von 36 250 Euro zusammen (4 % sind dann 1 450 Euro).
 * § 32 Abs 3 nennt für Z 3 die wechselmäßige Geltendmachung sowie die Rückstellung oder Vernichtung des Wechsels; für Z 4 die Geltendmachung der abgetretenen Forderung und den Zeitpunkt, an dem die Abtretung rückgängig gemacht wird. Das Modell nimmt jeweils
   den früheren der eingetretenen Zeitpunkte; ob schon der Eintritt eines einzigen genügt, ist der Sinn von „je nachdem, welcher Zeitpunkt früher liegt“. Die Dauer der Frist nennt § 32 nicht.
 * § 32a Abs 1 und § 32 Abs 4 wiederholen die fünf Bemessungsfaktoren; § 32 Abs 4 gilt nur für Z 1 lit a und b, § 32a nur für die Unterlassungsexekution wegen einer Vertragsbestimmung, die gegen § 6 KSchG oder § 879 Abs 3 ABGB verstößt.
@@ -71,7 +73,7 @@ Keine Rechtsprechung gelesen, daher keine Spannung zwischen Wortlaut und Rechtsp
 ## Befunde
 
 * **Verwaltungsübertretung (§ 32 Abs 1): Ist die Tat gerichtlich strafbar, ist sie keine Verwaltungsübertretung, auch wenn der Tatbestand offen ist; ohne Unternehmer oder Vertreter als Täter ebenso nicht (`gerichtlich_strafbar_nein`, `kein_taeter_nein`).**
-* **Strafrahmen: Grenze 1 450 Euro, bei Z 1 lit a und b im Sanktionsverfahren der Verordnung (EU) 2017/2394 4 % des Jahresumsatzes, ohne Umsatzangabe zwei Millionen Euro (`grundgrenze`, `umsatzgrenze_beispiele`, `nur_z1ab_umsatzbezogen`).**
+* **Strafrahmen: Grenze 1 450 Euro, bei Z 1 lit a und b im Sanktionsverfahren der Verordnung (EU) 2017/2394 4 % des Jahresumsatzes, ohne Umsatzangabe zwei Millionen Euro (`grundgrenze`, `umsatzgrenze_beispiele`, `nur_z1ab_umsatzbezogen`); bei kleinem Umsatz bleibt es bei der Grundgrenze (`kleiner_umsatz_hoechststrafe_grundgrenze`, Wortlautfrage).**
   Die Umsatzgrenze wächst mit dem Umsatz (`umsatzgrenze_mono`).
 * **Verjährungsbeginn (§ 32 Abs 3): der früheste eingetretene Zeitpunkt; ohne Ereignis kein Beginn (`verjaehrungsbeginn_ohne_ereignis`, `verjaehrungsbeginn_frueher`).**
 * **Bemessung (§ 32 Abs 4, § 32a Abs 1): Immer zu berücksichtigen sind Art, Schwere, Umfang und Dauer, Schadensminderung und frühere Verstöße; finanzielle Vorteile und Sanktionen in anderen Mitgliedstaaten nur, wenn die Daten verfügbar sind (`bemessung_immer`, `bemessung_nur_bei_daten`).**
@@ -183,9 +185,9 @@ def umsatzgrenzeCent : Option Nat → Nat
 /-- @key p32/abs5/satz1, p32/abs5/satz2, p32/abs5/satz3
 
     § 32 Abs 1 und 5: Die Obergrenze der Geldstrafe in Cent. Bei Z 1 lit a und b, wenn das Verfahren im Rahmen der Verhängung von Sanktionen nach Artikel 21 der Verordnung (EU) 2017/2394 geführt wird (`sanktionsverfahren`),
-    die umsatzbezogene Grenze; sonst die Grundgrenze. -/
+    das Maximum aus Grundgrenze und umsatzbezogener Grenze (Wortlautfrage: Abs 5 führt eine zusätzliche Möglichkeit ein, die bei kleinem Umsatz nicht unter die Grundgrenze senkt); sonst die Grundgrenze. -/
 def hoechststrafeCent (t : Tatbestand) (sanktionsverfahren : Bool) (jahresumsatzCent : Option Nat) : Nat :=
-  if sanktionsverfahren && (decide (t = .z1a) || decide (t = .z1b)) then umsatzgrenzeCent jahresumsatzCent else grundgrenzeCent
+  if sanktionsverfahren && (decide (t = .z1a) || decide (t = .z1b)) then max grundgrenzeCent (umsatzgrenzeCent jahresumsatzCent) else grundgrenzeCent
 
 /-- Befund (§ 32 Abs 1): Ohne Sanktionsverfahren gilt die Grundgrenze von 1 450 Euro. -/
 theorem grundgrenze (t : Tatbestand) (u : Option Nat) : hoechststrafeCent t false u = 145000 := by
@@ -196,13 +198,14 @@ theorem nur_z1ab_umsatzbezogen (t : Tatbestand) (ht : t ≠ .z1a ∧ t ≠ .z1b)
     hoechststrafeCent t true u = grundgrenzeCent := by
   simp [hoechststrafeCent, ht.1, ht.2]
 
-/-- Beispiele (§ 32 Abs 5, beidseitig): Jahresumsatz 100 Millionen Euro (10 000 000 000 Cent): 4 % sind vier Millionen Euro. Ohne Umsatzangabe: zwei Millionen Euro. -/
+/-- Beispiele (§ 32 Abs 5, beidseitig): Jahresumsatz 100 Millionen Euro (10 000 000 000 Cent): 4 % sind vier Millionen Euro. Ohne Umsatzangabe: zwei Millionen Euro. Bei einem Umsatz von genau 36 250 Euro (3 625 000 Cent) sind 4 % genau
+    1 450 Euro, darüber (3 625 100 Cent) 1 450,04 Euro. -/
 theorem umsatzgrenze_beispiele :
     hoechststrafeCent .z1a true (some 10000000000) = 400000000 ∧ hoechststrafeCent .z1b true none = 200000000 ∧
-    hoechststrafeCent .z2 true none = 145000 := by
+    hoechststrafeCent .z2 true none = 145000 ∧ umsatzgrenzeCent (some 3625000) = 145000 ∧ umsatzgrenzeCent (some 3625100) = 145004 := by
   decide
 
-/-- Befund (§ 32 Abs 5): Je größer der Jahresumsatz, desto höher die Umsatzgrenze. -/
+/-- Befund (§ 32 Abs 5): Je größer der Jahresumsatz, desto höher die Umsatzgrenze. Strukturelle Eigenschaft: Eine Mutation der Zahlen (4 oder 100) lässt sie wahr; die Zahlen prüft `umsatzgrenze_beispiele`. -/
 theorem umsatzgrenze_mono (a b : Nat) (h : a ≤ b) : umsatzgrenzeCent (some a) ≤ umsatzgrenzeCent (some b) := by
   simp only [umsatzgrenzeCent]
   omega
@@ -210,6 +213,16 @@ theorem umsatzgrenze_mono (a b : Nat) (h : a ≤ b) : umsatzgrenzeCent (some a) 
 /-- Wortlautfrage (§ 32 Abs 5): Bei einem Jahresumsatz von 30 000 Euro liegt die Umsatzgrenze (1 200 Euro) unter der Grundgrenze von 1 450 Euro. -/
 theorem kleiner_umsatz_unter_grundgrenze : umsatzgrenzeCent (some 3000000) < grundgrenzeCent := by
   decide
+
+/-- Wortlautfrage (§ 32 Abs 5): Bei kleinem Jahresumsatz bleibt die Obergrenze die Grundgrenze (Lesart „zusätzliche Möglichkeit“); sie sinkt nie unter 1 450 Euro. -/
+theorem kleiner_umsatz_hoechststrafe_grundgrenze :
+    hoechststrafeCent .z1a true (some 3000000) = grundgrenzeCent ∧ hoechststrafeCent .z1b true (some 0) = grundgrenzeCent := by
+  decide
+
+/-- Befund (§ 32 Abs 5): Im Sanktionsverfahren ist die Obergrenze bei Z 1 lit a und b nie niedriger als die Grundgrenze und nie niedriger als die Umsatzgrenze. -/
+theorem hoechststrafe_ge_beide (t : Tatbestand) (u : Option Nat) :
+    grundgrenzeCent ≤ hoechststrafeCent t true u ∧ (t = .z1a ∨ t = .z1b → umsatzgrenzeCent u ≤ hoechststrafeCent t true u) := by
+  cases t <;> simp [hoechststrafeCent] <;> omega
 
 /-- Die Lesarten des § 32 Abs 2 (siehe Wortlautfragen). -/
 inductive LesartAbs2 where
@@ -270,7 +283,7 @@ def verjaehrungsbeginnZ3 (wechselmaessigGeltendgemacht rueckstellung vernichtung
 def verjaehrungsbeginnZ4 (geltendmachungGegenDienstgeber abtretungRueckgaengig : Option Datum) : Option Datum :=
   fruehesterZeitpunkt geltendmachungGegenDienstgeber abtretungRueckgaengig
 
-/-- Befund (§ 32 Abs 3): Ist noch kein Ereignis eingetreten, gibt es keinen Beginn. -/
+/-- Befund (§ 32 Abs 3): Ist noch kein Ereignis eingetreten, gibt es keinen Beginn. Beide Zweige liefern `none`; keine Mutation ändert einen Wert, die Zweige mit Ereignis prüft `verjaehrungsbeginn_frueher`. -/
 theorem verjaehrungsbeginn_ohne_ereignis : verjaehrungsbeginnZ3 none none none = none ∧ verjaehrungsbeginnZ4 none none = none := ⟨rfl, rfl⟩
 
 /-- Befund (§ 32 Abs 3, beidseitig): Geltendmachung am 7. 3. 2026, Rückgängigmachung am 5. 3. 2026: Beginn am 5. 3.; umgekehrt am 5. 3. Gleicher Tag: dieser Tag. Nur ein Ereignis: dessen Tag. -/
@@ -341,17 +354,24 @@ theorem abs4_nur_z1ab (b : Bemessungsfaktor) (d : Bool) : pflichtAbs4 .z2 b d = 
 /-- @key p32a/abs2/satz1, p32a/abs2/satz2, p32a/abs2/satz3
 
     § 32a Abs 2: Die Obergrenze der Geldstrafen der Unterlassungsexekution in Cent. In den Fällen des Abs 1 (`fallAbs1`) und wenn die Unterlassungsexekution im Rahmen der Verhängung von Sanktionen nach Artikel 21 der Verordnung (EU) 2017/2394 geführt wird
-    (`sanktionsverfahren`), die umsatzbezogene Grenze; sonst die Grenze des § 359 Abs 1 EO (`grenzeEoCent`, Eingabe, Annahme 4). Außerhalb der Fälle des Abs 1 sagt § 32a nichts (`none`). -/
+    (`sanktionsverfahren`), das Maximum aus der umsatzbezogenen Grenze und der Grenze des § 359 Abs 1 EO (Wortlautfrage wie bei § 32 Abs 5: „abweichend“ nennt die Möglichkeit, senkt aber nicht); sonst die Grenze des § 359 Abs 1 EO
+    (`grenzeEoCent`, Eingabe, Annahme 4). Außerhalb der Fälle des Abs 1 sagt § 32a nichts (`none`). -/
 def obergrenze32aCent (fallAbs1 sanktionsverfahren : Bool) (jahresumsatzCent : Option Nat) (grenzeEoCent : Nat) : Option Nat :=
-  if fallAbs1 then some (if sanktionsverfahren then umsatzgrenzeCent jahresumsatzCent else grenzeEoCent) else none
+  if fallAbs1 then some (if sanktionsverfahren then max grenzeEoCent (umsatzgrenzeCent jahresumsatzCent) else grenzeEoCent) else none
 
 /-- Befund (§ 32a Abs 2): Außerhalb der Fälle des Abs 1 gibt § 32a keine Grenze an. -/
 theorem ausserhalb_abs1_keine_regel (s : Bool) (u : Option Nat) (g : Nat) : obergrenze32aCent false s u g = none := by
   simp [obergrenze32aCent]
 
-/-- Befund (§ 32a Abs 2): Im Sanktionsverfahren gilt die umsatzbezogene Grenze (4 % des Jahresumsatzes, ohne Angabe zwei Millionen Euro), sonst die Grenze des § 359 Abs 1 EO. -/
+/-- Befund (§ 32a Abs 2): Im Sanktionsverfahren gilt das Maximum aus der umsatzbezogenen Grenze (4 % des Jahresumsatzes, ohne Angabe zwei Millionen Euro) und der Grenze des § 359 Abs 1 EO, sonst diese Grenze. -/
 theorem grenze32a_umsatz (u : Option Nat) (g : Nat) :
-    obergrenze32aCent true true u g = some (umsatzgrenzeCent u) ∧ obergrenze32aCent true false u g = some g := by
+    obergrenze32aCent true true u g = some (max g (umsatzgrenzeCent u)) ∧ obergrenze32aCent true false u g = some g := by
   simp [obergrenze32aCent]
+
+/-- Befund (§ 32a Abs 2, Wortlautfrage): Bei kleinem Jahresumsatz (30 000 Euro) und einer EO-Grenze von 1 450 Euro bleibt es bei dieser Grenze; bei 100 Millionen Euro Umsatz gelten vier Millionen Euro; ohne Umsatzangabe zwei Millionen Euro. -/
+theorem grenze32a_beispiele :
+    obergrenze32aCent true true (some 3000000) 145000 = some 145000 ∧ obergrenze32aCent true true (some 10000000000) 145000 = some 400000000 ∧
+    obergrenze32aCent true true none 145000 = some 200000000 := by
+  decide
 
 end AustrianLawLean.KSchG.Strafbestimmungen

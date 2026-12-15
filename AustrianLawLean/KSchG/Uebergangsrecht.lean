@@ -48,7 +48,7 @@ führt die Zuständigkeit für die Vollziehung nach § 42 an. Das Gesetz knüpft
 ## Rechtsprechung
 
 Abfragen am 15. 12. 2026 (`tools/paket_vorbereiten.py`, RIS Justiz, mit Text): § 38, § 40, § 41, § 42: je 0 Treffer; § 39: 5 Treffer. 0 Treffer heißt nur, dass das RIS unter „KSchG §…“ nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, ist nicht geprüft.
-Art. 2, Art. 4 § 2 und Art. 32: nicht abgefragt (Übergangsbestimmungen aus Änderungsgesetzen; das RIS führt Rechtsprechung dazu nicht unter „KSchG Art. …“, eine solche Abfrage ergäbe 0 Treffer, das hieße nicht „keine Rechtsprechung“; von Hand zu suchen unter
+Art. 2, Art. 4 § 2 und Art. 32: nicht abgefragt (Übergangsbestimmungen aus Änderungsgesetzen; Rechtsprechung dazu ist nicht abgefragt (vermutlich unter dem jeweiligen Änderungsgesetz, nicht unter „KSchG Art. …“; das ist eine Vermutung, nicht geprüft); von Hand zu suchen unter
 „BGBl. Nr. 456/1984“, „BGBl. Nr. 481/1985“ und „BGBl. I Nr. 140/1997“). VwGH und VfGH: nicht abgefragt. Alle fünf abgerufenen Rechtssätze zu § 39 wurden gelesen und behalten.
 * **OGH RS0128856** (`ECLI:AT:OGH0002:2013:RS0128856`): »§ 39 KSchG nimmt alle Altverträge explizit und einheitlich vom Anwendungsbereich des KSchG aus.« Die intertemporale Anknüpfung gilt »nach dem Datum ihres Abschlusses« für Ziel- und Dauerschuldverhältnisse, bestätigt die Zweifelsregel des § 5 ABGB (keine Rückwirkung).
   Das Modell: `dauerschuldverhaeltnis_unerheblich`.
@@ -80,7 +80,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * **Klagen nach Art. 32 Z 8: Die genannten Änderungen gelten für Klagen, die nach dem 31. Dezember 1997 angebracht werden, also ab 1. Jänner 1998 (`klage_grenzfall`).**
 * **Nicht-Leerheit:** `grenzfall_stichtag`, `paragraph37_anwendbar` und `anwendbarVerfahrensregel_beispiele` erreichen alle Ausgänge.
 
-**Annahmen:** (1) Inkrafttreten wirkt mit Beginn des genannten Tages; „nach dem Inkrafttreten“ heißt am Tag des Inkrafttretens oder später. (2) „Nach dem 30. September 1979“ heißt ab 1. Oktober 1979. (3) „Nach dem 31. Dezember 1997“
+**Annahmen:** (1) Inkrafttreten wirkt mit Beginn des genannten Tages; „nach dem Inkrafttreten“ heißt am Tag des Inkrafttretens oder später. (2) „Nach dem 30. September 1979“ heißt ab 1. Oktober 1979. Beide Annahmen stimmen für gültige Daten überein (`nachStichtag_eq_nachInkrafttreten`). (3) „Nach dem 31. Dezember 1997“
 heißt ab 1. Jänner 1998. (4) Die Ressortbezeichnungen sind die im Gesetz genannten (Stand der Bezeichnung bei Kundmachung); die heutige Zuständigkeit nach dem Bundesministeriengesetz ist nicht modelliert.
 
 ## Nicht modelliert
@@ -104,11 +104,8 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
     § 38: Das Bundesgesetz tritt mit dem 1. Oktober 1979 in Kraft. -/
 def inkrafttretenKSchG : Datum := ⟨1979, 10, 1⟩
 
-/-- Nach dem Inkrafttreten: ab dem Tag des Inkrafttretens (Annahme 1). -/
+/-- Nach dem Inkrafttreten: ab dem Tag des Inkrafttretens (Annahme 1). Auch § 39 Abs 1 (und Art. 2 Z 2 für den dortigen Stichtag): Das Gesetz ist auf Verträge anzuwenden, die nicht vor dem Inkrafttreten geschlossen worden sind. -/
 def nachInkrafttreten (inkrafttreten ereignis : Datum) : Bool := Datum.le inkrafttreten ereignis
-
-/-- § 39 Abs 1 (und Art. 2 Z 2 für den dortigen Stichtag): Das Gesetz ist auf Verträge anzuwenden, die nicht vor dem Inkrafttreten geschlossen worden sind. -/
-def anwendbarAufVertrag (inkrafttreten abschluss : Datum) : Bool := nachInkrafttreten inkrafttreten abschluss
 
 /-- @key p39/abs1
 
@@ -124,7 +121,7 @@ structure Vertrag where
 /-- @key p39/abs1
 
     § 39 Abs 1: Ist das KSchG auf den Vertrag anzuwenden? Nur nach dem Abschluss entscheidet. -/
-def kschgAnwendbar (v : Vertrag) : Bool := anwendbarAufVertrag inkrafttretenKSchG v.abschluss
+def kschgAnwendbar (v : Vertrag) : Bool := nachInkrafttreten inkrafttretenKSchG v.abschluss
 
 /-- Grenzfall (§ 38, § 39 Abs 1, beidseitig): Am 30. September 1979 geschlossen: nicht anzuwenden; am 1. Oktober 1979: anzuwenden. -/
 theorem grenzfall_stichtag :
@@ -141,7 +138,7 @@ theorem spaetere_handlung_unerheblich (v : Vertrag) (d : Option Datum) :
 
 /-- Rechtsprechungssatz (RS0046868): Eine nach dem Inkrafttreten geschlossene Vereinbarung ist erfasst, auch wenn der Grundvertrag älter ist. -/
 theorem spaetere_vereinbarung_erfasst (vereinbarung : Datum) (h : Datum.le inkrafttretenKSchG vereinbarung = true) :
-    anwendbarAufVertrag inkrafttretenKSchG vereinbarung = true := h
+    nachInkrafttreten inkrafttretenKSchG vereinbarung = true := h
 
 /-- @key art2/z1, art2/z2
 
@@ -151,7 +148,7 @@ def inkrafttretenArt2 : Datum := ⟨1985, 1, 1⟩
 /-- @key art2/z2
 
     Art. 2 Z 2 (BGBl. Nr. 456/1984): Anwendbar auf Verträge ab dem 1. Jänner 1985. -/
-def anwendbarArt2 (abschluss : Datum) : Bool := anwendbarAufVertrag inkrafttretenArt2 abschluss
+def anwendbarArt2 (abschluss : Datum) : Bool := nachInkrafttreten inkrafttretenArt2 abschluss
 
 /-- Grenzfall (Art. 2 Z 1 und 2, beidseitig): Am 31. Dezember 1984 geschlossen: nicht anzuwenden; am 1. Jänner 1985 und danach: anzuwenden. -/
 theorem art2_grenzfall : anwendbarArt2 ⟨1984, 12, 31⟩ = false ∧ anwendbarArt2 ⟨1985, 1, 1⟩ = true ∧ anwendbarArt2 ⟨1985, 1, 2⟩ = true := by
@@ -184,6 +181,22 @@ def stichtagVerfahren : Datum := ⟨1979, 9, 30⟩
 
 /-- Liegt das Ereignis nach dem 30. September 1979? -/
 def nachStichtag (ereignis : Datum) : Bool := Datum.lt stichtagVerfahren ereignis
+
+/-- Befund (§ 38, § 39 Abs 2, Annahmen 1 und 2): Für gültige Daten ist „nach dem 30. September 1979“ (§ 39 Abs 2) dasselbe wie „ab dem 1. Oktober 1979“ (§ 38, § 39 Abs 1): `nachStichtag` und `nachInkrafttreten inkrafttretenKSchG` stimmen überein.
+    Die beiden Annahmen widersprechen einander also nicht. -/
+theorem nachStichtag_eq_nachInkrafttreten (e : Datum) (h : e.gueltig = true) :
+    nachStichtag e = nachInkrafttreten inkrafttretenKSchG e := by
+  simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+  have h9 : e.monat = 9 → e.tag ≤ 30 := by
+    intro hm
+    rw [hm] at h4
+    simpa [Datum.tageImMonat] using h4
+  simp only [nachStichtag, nachInkrafttreten, stichtagVerfahren, inkrafttretenKSchG]
+  rw [Bool.eq_iff_iff]
+  simp only [Datum.lt, Datum.le, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq]
+  simp only [decide_eq_true_eq]
+  omega
 
 /-- @key p39/abs2/satz1, p39/abs2/z1, p39/abs2/z2, p39/abs2/z3, p39/abs2/z4
 

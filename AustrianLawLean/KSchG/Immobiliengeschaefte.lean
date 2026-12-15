@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Immobiliengeschäfte: Rücktritt, Aufklärung des Maklers, Alleinvermittlung, Schriftform (§§ 30a, 30b, 30c, 31 KSchG)
@@ -86,25 +87,34 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Ausein
   lässt sie ohne Erhalt von Zweitschrift und Belehrung gar nicht laufen (dann gilt nur die Monatsfrist).
 * § 31 Abs 1 verlangt „ausdrücklich und schriftlich“, nennt aber keine Unterschrift. Nach RS0129488 gehören die Unterschriften der Parteien zur Schriftform; bei der Übersicht nach § 30b verlangt RS0131958 keine Unterfertigung. Das Modell trennt beides:
   die Vereinbarung nach § 31 Abs 1 braucht die Unterschriften (Rechtsprechung), die Übersicht nach § 30b nicht (`unterfertigung_unerheblich`).
-* § 30b Abs 1 Satz 5 sagt nur, es gelte § 3 Abs 4 MaklerG. Dessen Wortlaut ist hier nicht gelesen; das Modell führt als Rechtsfolge, dass diese Bestimmung gilt (`folgeParagraph3Abs4MaklerG`), und die Mäßigung nach RS0111058 als Wertung.
+* § 30b Abs 1 Satz 5 sagt nur, es gelte § 3 Abs 4 MaklerG, wenn der Makler die Pflichten „nicht spätestens vor einer Vertragserklärung des Auftraggebers zum vermittelten Geschäft“ erfüllt. Dessen Wortlaut ist hier nicht gelesen;
+  das Modell führt als Rechtsfolge, dass diese Bestimmung gilt (`folgeParagraph3Abs4MaklerG`), und die Mäßigung nach RS0111058 als Wertung. Die Rechtsfolge hängt nur an der Lage gegenüber der Vertragserklärung: Eine Übersicht
+  nach dem Abschluss des Maklervertrags, aber vor der Vertragserklärung verletzt Satz 1 („vor Abschluß des Maklervertrags“), löst aber nach dem Wortlaut des Satzes 5 die Rechtsfolge nicht aus; ob sie aus Satz 1 allein folgt,
+  sagt der Text nicht (`offen`, `uebersicht_zwischen_maklervertrag_und_vertragserklaerung`).
 * § 30a Abs 4 spricht vom „Ablauf der Rücktrittsfrist“. Läuft die Wochenfrist des Abs 2 (noch) nicht, weil Zweitschrift und Belehrung fehlen, bleibt offen, welche Frist gemeint ist. Das Modell nimmt den früheren
   der beiden Tage, Wochenfrist und Erlöschen (`ruecktrittsfristEnde`).
+* § 30a Abs 4 verbietet, die „Zahlung“ vor Ablauf der Rücktrittsfrist zu vereinbaren. Maßgeblich ist nach dem Wortlaut der vereinbarte Zahlungstermin, nicht der Tag der Vereinbarung: Ein Termin bis zum Fristende ist unwirksam
+  (`nein`); ein Termin danach fällt nicht unter den Wortlaut (`offen`, nie `ja`), auch wenn die Vereinbarung innerhalb der Frist getroffen wurde (`zahlungsvereinbarung_zahlung_nach_fristablauf_offen`).
+* **Fristende an einem Samstag, Sonntag oder Feiertag** (§ 30a Abs 2 und 3): Das Modell rechnet mit `Grundlagen.Fristende` (`Regel.zivilrecht`, Art 5 EuFrÜb, Voreinstellung des Zivilrechts nach Haralds Entscheidung 12./13. 12. 2026): Die Frist
+  schließt den nächsten Werktag ein. Das gilt für die Erklärungsfrist des Abs 2 und, als Annahme, auch für das Erlöschen nach Abs 3 Satz 2 (Erklärung bis zum letzten Tag). Der Karfreitag ist offen (Notifikation, Issue #832), die Ergebnisse
+  sind dann `offen` (`karfreitag_ende_offen`). Den Wortlaut der Spannung zwischen § 903 Satz 3 ABGB und Art 5 EuFrÜb führt `Grundlagen.Fristende`.
 * § 30c Abs 1 spricht von „Monaten“, ohne Beginn und Berechnung zu nennen; das Modell rechnet in ganzen Monaten (Annahme 4).
 
 ## Befunde
 
 * **Rücktritt (§ 30a): Dasselbe Datum von Besichtigung und Vertragserklärung begründet das Recht, der Folgetag nur bei fehlender Gelegenheit zum Abwägen, später nie (`tagesBezug_selber_tag`, `tagesBezug_spaeter_nein`, `tagesBezug_folgetag`).**
   Ohne Verbraucher, ohne einen Erwerb der genannten Art oder ohne Wohnung, Einfamilienwohnhaus oder geeignetes Grundstück gibt es das Recht nicht (`kein_verbraucher_kein_recht`).
-* **Frist (§ 30a Abs 2 und 3): eine Woche ab dem späteren von Vertragserklärung und Erhalt der Belehrung, nie über einen Monat nach der Besichtigung (`nach_erloeschen_kein_ruecktritt`, `ohne_belehrung_nur_monatsfrist`, `frist_grenzfaelle`).**
+* **Frist (§ 30a Abs 2 und 3): eine Woche ab dem späteren von Vertragserklärung und Erhalt der Belehrung, nie über einen Monat nach der Besichtigung; ein Fristende auf einem freien Tag rückt auf den nächsten Werktag (`nach_erloeschen_kein_ruecktritt`, `ohne_belehrung_nur_monatsfrist`, `frist_grenzfaelle`, `frist_ende_samstag`, `erloeschen_monatsende`).**
+  **Zahlung (Abs 4): Maßgeblich ist der Zahlungstermin; bis zum Fristende `nein`, danach `offen` (`zahlungsvereinbarung_grenzfall`, `zahlungsvereinbarung_zahlung_nach_fristablauf_offen`).**
 * **Übersicht (§ 30b): Ohne Schriftlichkeit oder Zeitpunkt vor Vertragserklärung ist die Pflicht nicht erfüllt (`nicht_schriftlich_nicht_erfuellt`); die Unterschrift des Verbrauchers ist unerheblich (`unterfertigung_unerheblich`);
-  die Rechtsfolge des Satzes 5 tritt bei verspäteter Übergabe ein, was sonst der Inhalt sagt (`verspaetet_folge_ja`).** Der Abs 2 Satz 2 sagt „jedenfalls“: wesentliche Umstände gehören zu den Nachrichten, unwesentliche sind offen, nicht nein (`unwesentlich_nicht_nein`).
+  die Rechtsfolge des Satzes 5 tritt bei Übergabe nicht spätestens vor der Vertragserklärung ein, was sonst der Inhalt sagt (`verspaetet_folge_ja`); eine Übergabe zwischen Maklervertrag und Vertragserklärung verletzt Satz 1, die Rechtsfolge bleibt `offen` (`uebersicht_zwischen_maklervertrag_und_vertragserklaerung`).** Der Abs 2 Satz 2 sagt „jedenfalls“: wesentliche Umstände gehören zu den Nachrichten, unwesentliche sind offen, nicht nein (`unwesentlich_nicht_nein`).
 * **Alleinvermittlung (§ 30c): drei Monate für Bestand an Wohnungen, sechs für Veräußerung und Erwerb; länger nur bei besonderen Umständen, und dann bleibt das Maß offen (`dauer_grenzfaelle`, `laenger_ohne_umstaende_nein`, `laenger_mit_umstaenden_offen`).**
 * **Schriftform (§ 31): ohne Schriftform oder Unterschriften sind die Vereinbarungen unwirksam (`ohne_schriftform_unwirksam`); sonstige Vereinbarungen regelt § 31 nicht (`sonstige_offen`).**
-  Nachteilige Abweichung von den zwingenden Bestimmungen ist unwirksam, vorteilhafte nicht (`nachteil_unwirksam`, `vorteil_wirksam`).
+  Nachteilige Abweichung von den zwingenden Bestimmungen ist unwirksam (`nachteil_unwirksam`); über günstige Abweichungen sagt § 31 Abs 2 nichts (`offen`, `vorteil_offen`).
 * **Nicht-Leerheit:** `beispiele_ruecktritt`, `beispiele_dauer`, `beispiele_form` erreichen alle drei Ausgänge.
 
-**Annahmen:** (1) Die Rücktrittserklärung ist an keine Form gebunden und die Frist gewahrt, wenn die Erklärung bis zum letzten Tag abgesendet wird (§ 30a Abs 2 Satz 3 mit § 3 Abs 4, `kannErklaeren`).
-(2) Der letzte Tag der Monatsfrist ist der gleichnamige Tag des Folgemonats (`Grundlagen.Datum.plusMonate`); der letzte Tag der Wochenfrist ist der siebte Tag nach dem Beginn (der Tag des Beginns zählt nicht mit).
+**Annahmen:** (1) Die Rücktrittserklärung ist an keine Form gebunden und die Frist gewahrt, wenn die Erklärung bis zum letzten Tag abgesendet wird (§ 30a Abs 2 Satz 3 mit § 3 Abs 4, `kannErklaeren`); fällt der letzte Tag auf einen freien Tag, gilt der nächste Werktag (`Grundlagen.Fristende`).
+(2) Der letzte Tag der Monatsfrist ist der gleichnamige Tag des Folgemonats (`Grundlagen.Datum.plusMonate`); der letzte Tag der Wochenfrist ist der siebte Tag nach dem Beginn (der Tag des Beginns zählt nicht mit). Daten ab dem Jahr 2000 (Tageszählung `Datum.toTag`).
 (3) Zeitpunkte des § 30b sind natürliche Zahlen in beliebiger Einheit, kleiner heißt früher; gleichzeitig ist nicht „vor“. (4) Die Dauer eines Alleinvermittlungsauftrags wird in ganzen Monaten angegeben.
 (5) Ob die Voraussetzungen des Abs 1 des § 30a durch den Verbraucher oder einen nahen Angehörigen erfüllt sind (dringendes Wohnbedürfnis), ist Wertung.
 
@@ -119,6 +129,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KSchG.Immobiliengeschaefte
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Hilfssatz: Ein `nein` rechts macht jedes „und“ zu `nein` (Kleene). -/
+theorem und_nein_rechts (a : Wertung) : und a .nein = .nein := by cases a <;> rfl
 
 /-! ## Rücktritt bei Besichtigung und Vertragserklärung am selben Tag (§ 30a) -/
 
@@ -174,6 +187,15 @@ theorem tagesBezug_folgetag (l : Lage30a) (h : l.vertragserklaerung = Datum.folg
     (h2 : Datum.folgetag l.erstbesichtigung ≠ l.erstbesichtigung) : tagesBezug l = l.keineGelegenheitZumAbwaegen := by
   simp [tagesBezug, h, h2]
 
+/-- Beispiele (§ 30a Abs 1, Folgetag, auch über das Monatsende): Am Folgetag der Besichtigung (31. 10. 2026, Folgetag 1. 11.) gibt das Merkmal die Wertung der besonderen Umstände weiter: `ja`, `nein`, `offen`.
+    Zwei Tage danach: `nein`. Das ergänzt den Satz `tagesBezug_folgetag`, den eine Mutation der Definition nicht prüfen kann (keine Konstante im Satz). -/
+theorem beispiele_folgetag :
+    tagesBezug ⟨true, true, .wohnung, ⟨2026, 10, 31⟩, ⟨2026, 11, 1⟩, .ja, .ja⟩ = .ja ∧
+    tagesBezug ⟨true, true, .wohnung, ⟨2026, 10, 31⟩, ⟨2026, 11, 1⟩, .nein, .ja⟩ = .nein ∧
+    tagesBezug ⟨true, true, .wohnung, ⟨2026, 10, 31⟩, ⟨2026, 11, 1⟩, .offen, .ja⟩ = .offen ∧
+    tagesBezug ⟨true, true, .wohnung, ⟨2026, 10, 31⟩, ⟨2026, 11, 2⟩, .ja, .ja⟩ = .nein := by
+  decide +kernel
+
 /-- Befund (§ 30a Abs 1): Mehr als einen Tag danach gibt es das Recht nicht (sofern die Vertragserklärung weder am Tag noch am Folgetag liegt). -/
 theorem tagesBezug_spaeter_nein (l : Lage30a) (h1 : l.vertragserklaerung ≠ l.erstbesichtigung)
     (h2 : l.vertragserklaerung ≠ Datum.folgetag l.erstbesichtigung) : tagesBezug l = .nein := by
@@ -201,29 +223,42 @@ def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
 def wochenfristEnde (f : Frist30a) : Option Datum :=
   f.zweitschriftUndBelehrung.map fun b => Datum.plusTage (spaeter f.vertragserklaerung b) 7
 
-/-- § 30a Abs 3 Satz 2: Letzter Tag des Rücktrittsrechts: einen Monat nach dem Tag der erstmaligen Besichtigung (Annahme 2). -/
+/-- § 30a Abs 3 Satz 2: Letzter Tag des Rücktrittsrechts (rechnerisch): einen Monat nach dem Tag der erstmaligen Besichtigung (Annahme 2); fehlt der Tag im Folgemonat, der letzte Tag des Monats. -/
 def erloeschenEnde (f : Frist30a) : Datum := Datum.plusMonate f.erstbesichtigung 1
+
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende) in
+/-- Das Fristende nach der Verschiebung auf den nächsten Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`): `karfreitag` ist die Wertung, ob der notifizierte Karfreitag noch ein Tag ist, der wie ein
+    gesetzlicher Feiertag behandelt wird (Voreinstellung `offen`, Issue #832). -/
+def verschobenesEnde (karfreitag : Wertung) (rechnerisch : Datum) : Ende :=
+  Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag rechnerisch)
+
+open AustrianLawLean.Grundlagen.Fristende (Ende) in
+/-- Ist ein Absenden am `tag` bis zum verschobenen Fristende rechtzeitig? `ja` bis zum frühesten möglichen, `nein` nach dem spätesten, dazwischen `offen`. -/
+def bisZumEnde (karfreitag : Wertung) (rechnerisch tag : Datum) : Wertung :=
+  (verschobenesEnde karfreitag rechnerisch).rechtzeitig (Datum.toTag tag)
 
 /-- @key p30a/abs2/satz3
 
-    § 30a Abs 2 Satz 3 mit § 3 Abs 4: Ist die Rücktrittserklärung am Absendetag noch rechtzeitig? Formfrei; die Frist ist gewahrt, wenn bis zum letzten Tag abgesendet wird. -/
-def kannErklaeren (f : Frist30a) (absendetag : Datum) : Bool :=
-  (match wochenfristEnde f with
-    | none => true
-    | some e => Datum.le absendetag e) &&
-  Datum.le absendetag (erloeschenEnde f)
+    § 30a Abs 2 Satz 3 mit § 3 Abs 4: Ist die Rücktrittserklärung am Absendetag noch rechtzeitig? Formfrei; die Frist ist gewahrt, wenn bis zum letzten Tag abgesendet wird; fällt dieser auf einen Samstag, Sonntag oder
+    Feiertag, gilt der nächste Werktag (Annahme 1). `offen`, wenn das Ergebnis nur an der Notifikation des Karfreitags hängt. -/
+def kannErklaeren (f : Frist30a) (absendetag : Datum) (karfreitag : Wertung := .offen) : Wertung :=
+  und (match wochenfristEnde f with
+    | none => .ja
+    | some e => bisZumEnde karfreitag e absendetag)
+    (bisZumEnde karfreitag (erloeschenEnde f) absendetag)
 
 /-- Befund (§ 30a Abs 3 Satz 2): Nach dem Erlöschen ist der Rücktritt nie rechtzeitig, auch wenn die Belehrung fehlt oder spät kam. -/
-theorem nach_erloeschen_kein_ruecktritt (f : Frist30a) (t : Datum) (h : Datum.le t (erloeschenEnde f) = false) :
-    kannErklaeren f t = false := by
-  simp [kannErklaeren, h]
+theorem nach_erloeschen_kein_ruecktritt (f : Frist30a) (t : Datum) (k : Wertung) (h : bisZumEnde k (erloeschenEnde f) t = .nein) :
+    kannErklaeren f t k = .nein := by
+  simp [kannErklaeren, h, und_nein_rechts]
 
 /-- Befund (§ 30a Abs 3 Satz 1 und 2): Ohne Zweitschrift und Belehrung läuft die Wochenfrist nicht; es gilt nur die Monatsfrist. -/
-theorem ohne_belehrung_nur_monatsfrist (f : Frist30a) (h : f.zweitschriftUndBelehrung = none) (t : Datum) :
-    kannErklaeren f t = Datum.le t (erloeschenEnde f) := by
-  simp [kannErklaeren, wochenfristEnde, h]
+theorem ohne_belehrung_nur_monatsfrist (f : Frist30a) (h : f.zweitschriftUndBelehrung = none) (t : Datum) (k : Wertung) :
+    kannErklaeren f t k = bisZumEnde k (erloeschenEnde f) t := by
+  simp [kannErklaeren, wochenfristEnde, h, und]
+  cases bisZumEnde k (erloeschenEnde f) t <;> rfl
 
-/-- § 30a Abs 4: Letzter Tag der Rücktrittsfrist, die für das Verbot der Zahlungsvereinbarung maßgeblich ist: der frühere von Ende der Wochenfrist und Erlöschen; läuft die Wochenfrist nicht, das Erlöschen (Wortlautfrage). -/
+/-- § 30a Abs 4: Letzter Tag der Rücktrittsfrist (rechnerisch), die für das Verbot der Zahlungsvereinbarung maßgeblich ist: der frühere von Ende der Wochenfrist und Erlöschen; läuft die Wochenfrist nicht, das Erlöschen (Wortlautfrage). -/
 def ruecktrittsfristEnde (f : Frist30a) : Datum :=
   match wochenfristEnde f with
   | none => erloeschenEnde f
@@ -231,26 +266,79 @@ def ruecktrittsfristEnde (f : Frist30a) : Datum :=
 
 /-- @key p30a/abs4
 
-    § 30a Abs 4: Eine Vereinbarung über die Zahlung eines Angelds, Reugelds oder einer Anzahlung vor Ablauf der Rücktrittsfrist ist nicht wirksam (`nein`, bis einschließlich zum letzten Tag der Frist);
-    danach sagt die Bestimmung nichts (`offen`, nie `ja`). -/
-def zahlungsvereinbarungWirksam (f : Frist30a) (vereinbartAm : Datum) : Wertung :=
-  if Datum.le vereinbartAm (ruecktrittsfristEnde f) then .nein else .offen
+    § 30a Abs 4: Die Zahlung eines Angelds, Reugelds oder einer Anzahlung „vor Ablauf der Rücktrittsfrist“ kann nicht wirksam vereinbart werden. Maßgeblich ist der vereinbarte **Zahlungstermin** (bei sofortiger Fälligkeit der Tag der Vereinbarung),
+    nicht der Tag, an dem die Vereinbarung getroffen wird: Liegt der Termin bis zum letzten Tag der Rücktrittsfrist (bei einem freien Tag am Fristende: bis zum nächsten Werktag), ist die Vereinbarung unwirksam (`nein`).
+    Danach sagt die Bestimmung nichts (`offen`, nie `ja`); ebenso, wenn nur die Notifikation des Karfreitags über die Lage des Termins entscheidet. -/
+def zahlungsvereinbarungWirksam (f : Frist30a) (zahlungstermin : Datum) (karfreitag : Wertung := .offen) : Wertung :=
+  match bisZumEnde karfreitag (ruecktrittsfristEnde f) zahlungstermin with
+  | .ja => .nein
+  | _ => .offen
 
-/-- Befund (§ 30a Abs 4, beidseitig): Besichtigung, Vertragserklärung und Belehrung am 1. 10. 2026: Eine Zahlungsvereinbarung bis zum 8. 10. ist unwirksam, am 9. 10. bleibt die Wirksamkeit offen. -/
+/-- Befund (§ 30a Abs 4, beidseitig): Besichtigung, Vertragserklärung und Belehrung am 1. 10. 2026: Ein Zahlungstermin bis zum 8. 10. ist unwirksam, am 9. 10. bleibt die Wirksamkeit offen. -/
 theorem zahlungsvereinbarung_grenzfall :
     zahlungsvereinbarungWirksam ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 8⟩ = .nein ∧
     zahlungsvereinbarungWirksam ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 9⟩ = .offen := by
   decide +kernel
 
-/-- Grenzfälle (§ 30a Abs 2 und 3, beidseitig): Besichtigung, Vertragserklärung und Belehrung am 1. 10. 2026: am 8. 10. rechtzeitig, am 9. 10. nicht. Belehrung erst am 20. 10.: Wochenfrist bis 27. 10., Ende der
-    Monatsfrist 1. 11. 2026: am 27. 10. rechtzeitig, am 28. 10. nicht. Belehrung erst am 30. 10.: die Wochenfrist reicht über das Ende der Monatsfrist hinaus; am 1. 11. rechtzeitig, am 2. 11. nicht. -/
+/-- Befund (§ 30a Abs 4): Maßgeblich ist der Zahlungstermin, nicht der Tag der Vereinbarung: Eine am dritten Tag der Frist getroffene Vereinbarung über eine Zahlung am 20. 10. 2026 (nach Fristablauf)
+    ist vom Wortlaut nicht erfasst (`offen`), eine Zahlung am 3. 10. 2026 (innerhalb der Frist) ist unwirksam (`nein`). -/
+theorem zahlungsvereinbarung_zahlung_nach_fristablauf_offen :
+    zahlungsvereinbarungWirksam ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 20⟩ = .offen ∧
+    zahlungsvereinbarungWirksam ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Befund (§ 30a Abs 4): Liegt das Fristende auf einem Wochenende, reicht das Verbot bis zum nächsten Werktag: Besichtigung, Vertragserklärung und Belehrung am Samstag, 3. 10. 2026: Wochenfrist rechnerisch bis Samstag, 10. 10.,
+    verschoben auf Montag, 12. 10.; ein Zahlungstermin am 12. 10. ist unwirksam, am 13. 10. offen. -/
+theorem zahlungsvereinbarung_fristende_samstag :
+    zahlungsvereinbarungWirksam ⟨⟨2026, 10, 3⟩, ⟨2026, 10, 3⟩, some ⟨2026, 10, 3⟩⟩ ⟨2026, 10, 12⟩ = .nein ∧
+    zahlungsvereinbarungWirksam ⟨⟨2026, 10, 3⟩, ⟨2026, 10, 3⟩, some ⟨2026, 10, 3⟩⟩ ⟨2026, 10, 13⟩ = .offen := by
+  decide +kernel
+
+/-- Befund (§ 30a Abs 4, Karfreitag): Besichtigung, Vertragserklärung und Belehrung am 27. 3. 2026: Die Wochenfrist endet rechnerisch am Karfreitag, 3. 4. 2026. Ein Zahlungstermin am 3. 4. ist unwirksam (`nein`); am 7. 4. (nach Ostermontag)
+    nur dann, wenn der Karfreitag noch als notifiziert gilt (`ja` für die Notifikation: `nein`), sonst und bei offener Notifikation `offen`. -/
+theorem zahlungsvereinbarung_karfreitag :
+    zahlungsvereinbarungWirksam ⟨⟨2026, 3, 27⟩, ⟨2026, 3, 27⟩, some ⟨2026, 3, 27⟩⟩ ⟨2026, 4, 3⟩ = .nein ∧
+    zahlungsvereinbarungWirksam ⟨⟨2026, 3, 27⟩, ⟨2026, 3, 27⟩, some ⟨2026, 3, 27⟩⟩ ⟨2026, 4, 7⟩ = .offen ∧
+    zahlungsvereinbarungWirksam ⟨⟨2026, 3, 27⟩, ⟨2026, 3, 27⟩, some ⟨2026, 3, 27⟩⟩ ⟨2026, 4, 7⟩ .ja = .nein ∧
+    zahlungsvereinbarungWirksam ⟨⟨2026, 3, 27⟩, ⟨2026, 3, 27⟩, some ⟨2026, 3, 27⟩⟩ ⟨2026, 4, 7⟩ .nein = .offen := by
+  decide +kernel
+
+/-- Grenzfälle (§ 30a Abs 2 und 3, beidseitig): Besichtigung, Vertragserklärung und Belehrung am 1. 10. 2026 (Donnerstag): am 8. 10. rechtzeitig, am 9. 10. nicht. Belehrung erst am 20. 10.: Wochenfrist bis 27. 10.,
+    Ende der Monatsfrist 1. 11. 2026 (Sonntag, verschoben auf Montag, 2. 11.): am 27. 10. rechtzeitig, am 28. 10. nicht. Belehrung erst am 30. 10.: die Wochenfrist reicht über das Ende der Monatsfrist hinaus; am 2. 11. rechtzeitig,
+    am 3. 11. nicht. -/
 theorem frist_grenzfaelle :
-    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 8⟩ = true ∧
-    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 9⟩ = false ∧
-    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 20⟩⟩ ⟨2026, 10, 27⟩ = true ∧
-    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 20⟩⟩ ⟨2026, 10, 28⟩ = false ∧
-    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 30⟩⟩ ⟨2026, 11, 1⟩ = true ∧
-    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 30⟩⟩ ⟨2026, 11, 2⟩ = false := by
+    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 8⟩ = .ja ∧
+    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 1⟩⟩ ⟨2026, 10, 9⟩ = .nein ∧
+    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 20⟩⟩ ⟨2026, 10, 27⟩ = .ja ∧
+    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 20⟩⟩ ⟨2026, 10, 28⟩ = .nein ∧
+    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 30⟩⟩ ⟨2026, 11, 2⟩ = .ja ∧
+    kannErklaeren ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, some ⟨2026, 10, 30⟩⟩ ⟨2026, 11, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Befund (§ 30a Abs 2, Fristende an einem freien Tag): Besichtigung, Vertragserklärung und Belehrung am Samstag, 3. 10. 2026: Die Wochenfrist endet rechnerisch am Samstag, 10. 10.; sie schließt den Montag, 12. 10. ein
+    (Sonntag, 11. 10. ist frei). Am 12. 10. rechtzeitig, am 13. 10. nicht. Am Freitag, dem 9. 10., und am 10. 10. ebenfalls rechtzeitig. -/
+theorem frist_ende_samstag :
+    kannErklaeren ⟨⟨2026, 10, 3⟩, ⟨2026, 10, 3⟩, some ⟨2026, 10, 3⟩⟩ ⟨2026, 10, 10⟩ = .ja ∧
+    kannErklaeren ⟨⟨2026, 10, 3⟩, ⟨2026, 10, 3⟩, some ⟨2026, 10, 3⟩⟩ ⟨2026, 10, 12⟩ = .ja ∧
+    kannErklaeren ⟨⟨2026, 10, 3⟩, ⟨2026, 10, 3⟩, some ⟨2026, 10, 3⟩⟩ ⟨2026, 10, 13⟩ = .nein := by
+  decide +kernel
+
+/-- Befund (§ 30a Abs 3 Satz 2, Fristende am Monatsende): Die Klemmregel von `Datum.plusMonate`: Besichtigung am 31. 10. 2026 gibt als Ende der Monatsfrist den 30. 11. 2026, am 31. 1. 2027 den 28. 2. 2027 und
+    am 31. 1. 2028 (Schaltjahr) den 29. 2. 2028; bei Besichtigung am 15. 10. 2026 den 15. 11. 2026. -/
+theorem erloeschen_monatsende :
+    erloeschenEnde ⟨⟨2026, 10, 31⟩, ⟨2026, 10, 31⟩, none⟩ = ⟨2026, 11, 30⟩ ∧
+    erloeschenEnde ⟨⟨2027, 1, 31⟩, ⟨2027, 1, 31⟩, none⟩ = ⟨2027, 2, 28⟩ ∧
+    erloeschenEnde ⟨⟨2028, 1, 31⟩, ⟨2028, 1, 31⟩, none⟩ = ⟨2028, 2, 29⟩ ∧
+    erloeschenEnde ⟨⟨2026, 10, 15⟩, ⟨2026, 10, 15⟩, none⟩ = ⟨2026, 11, 15⟩ := by
+  decide +kernel
+
+/-- Befund (§ 30a Abs 3 Satz 2, Karfreitag): Endet das Erlöschen rechnerisch am Karfreitag, 3. 4. 2026, hängt das Ergebnis von der offenen Notifikation ab: Besichtigung am 3. 3. 2026, ohne Belehrung (nur Monatsfrist):
+    ein Absenden am 3. 4. 2026 ist rechtzeitig (`ja`, das rechnerische Ende ist noch nicht überschritten), am 7. 4. 2026 (Dienstag nach Ostern) bei offener Notifikation `offen`, wenn sie gilt, `ja`, und wenn nicht, `nein`. -/
+theorem karfreitag_ende_offen :
+    kannErklaeren ⟨⟨2026, 3, 3⟩, ⟨2026, 3, 3⟩, none⟩ ⟨2026, 4, 3⟩ = .ja ∧
+    kannErklaeren ⟨⟨2026, 3, 3⟩, ⟨2026, 3, 3⟩, none⟩ ⟨2026, 4, 7⟩ = .offen ∧
+    kannErklaeren ⟨⟨2026, 3, 3⟩, ⟨2026, 3, 3⟩, none⟩ ⟨2026, 4, 7⟩ .ja = .ja ∧
+    kannErklaeren ⟨⟨2026, 3, 3⟩, ⟨2026, 3, 3⟩, none⟩ ⟨2026, 4, 7⟩ .nein = .nein := by
   decide +kernel
 
 /-- @key p30a/abs2/satz2
@@ -322,11 +410,20 @@ def inhaltErfuellt (u : Uebersicht) : Wertung :=
       hinweisErfuellt u.doppelmaklerMoeglichUndHinweis && hinweisErfuellt u.erheblicheAenderungUndRichtigstellung))
     u.kostenVollstaendig
 
-/-- § 30b Abs 1 Satz 1 und Satz 5: Die Übersicht liegt vor, bevor der Auftraggeber die Vertragserklärung zum vermittelten Geschäft abgibt (spätestens vor, nicht gleichzeitig), und vor Abschluss des Maklervertrags. -/
-def zeitErfuellt (u : Uebersicht) : Bool :=
+/-- § 30b Abs 1 Satz 5: Die Übersicht liegt „spätestens vor einer Vertragserklärung des Auftraggebers zum vermittelten Geschäft“ vor (spätestens vor, nicht gleichzeitig; Annahme 3). -/
+def zeitVorVertragserklaerung (u : Uebersicht) : Bool :=
   match u.uebergabe with
   | none => false
-  | some t => decide (t < u.maklervertrag) && decide (t < u.vertragserklaerungZumGeschaeft)
+  | some t => decide (t < u.vertragserklaerungZumGeschaeft)
+
+/-- § 30b Abs 1 Satz 1: Die Übersicht liegt „vor Abschluß des Maklervertrags“ vor. -/
+def zeitVorMaklervertrag (u : Uebersicht) : Bool :=
+  match u.uebergabe with
+  | none => false
+  | some t => decide (t < u.maklervertrag)
+
+/-- § 30b Abs 1 Satz 1 und Satz 5: Die Übersicht liegt vor Abschluss des Maklervertrags und vor der Vertragserklärung vor. -/
+def zeitErfuellt (u : Uebersicht) : Bool := zeitVorMaklervertrag u && zeitVorVertragserklaerung u
 
 /-- @key p30b/abs1/satz1, p30b/abs1/satz5
 
@@ -334,10 +431,19 @@ def zeitErfuellt (u : Uebersicht) : Bool :=
 def pflichtErfuellt (u : Uebersicht) : Wertung :=
   if u.auftraggeberVerbraucher then und (ofBool (zeitErfuellt u)) (inhaltErfuellt u) else .offen
 
+/-- § 30b Abs 1 Satz 5: Hat der Makler die Pflichten „spätestens vor einer Vertragserklärung“ erfüllt (Inhalt und Übergabe vor der Vertragserklärung)? Ohne Verbraucher `offen`. -/
+def pflichtVorVertragserklaerung (u : Uebersicht) : Wertung :=
+  if u.auftraggeberVerbraucher then und (ofBool (zeitVorVertragserklaerung u)) (inhaltErfuellt u) else .offen
+
 /-- @key p30b/abs1/satz5
 
-    § 30b Abs 1 Satz 5: Erfüllt der Makler die Pflichten nicht, gilt § 3 Abs 4 MaklerG (`ja`: die Rechtsfolge tritt ein; `nein`: die Pflichten sind erfüllt). -/
-def folgeParagraph3Abs4MaklerG (u : Uebersicht) : Wertung := nicht (pflichtErfuellt u)
+    § 30b Abs 1 Satz 5: Erfüllt der Makler die Pflichten nicht spätestens vor einer Vertragserklärung, gilt § 3 Abs 4 MaklerG. `ja`: die Rechtsfolge tritt ein; `nein`: die Pflichten sind rechtzeitig erfüllt.
+    Die Rechtsfolge hängt nur an der Lage gegenüber der Vertragserklärung. Wurde die Übersicht rechtzeitig, aber nicht vor Abschluss des Maklervertrags übergeben, ist Satz 1 verletzt; ob daraus die Rechtsfolge folgt,
+    sagt der Text nicht (`offen`). -/
+def folgeParagraph3Abs4MaklerG (u : Uebersicht) : Wertung :=
+  match pflichtVorVertragserklaerung u with
+  | .ja => if zeitVorMaklervertrag u then .nein else .offen
+  | w => nicht w
 
 /-- Rechtsprechungssatz (RS0111058): Mäßigung des Provisionsanspruchs nur, wenn die Verdienstlichkeit durch den Pflichtverstoß geringer ist als ohne ihn (Wertung). -/
 def maessigungMoeglich (u : Uebersicht) (verdienstlichkeitGeringer : Wertung) : Wertung :=
@@ -349,19 +455,20 @@ theorem nicht_schriftlich_nicht_erfuellt (u : Uebersicht) (h1 : u.auftraggeberVe
   simp [pflichtErfuellt, inhaltErfuellt, h1, h, und, ofBool]
   cases zeitErfuellt u <;> cases u.kostenVollstaendig <;> rfl
 
-/-- Befund (§ 30b Abs 1 Satz 5): Wurde die Übersicht verspätet oder nicht übergeben, tritt die Rechtsfolge ein, was der Inhalt sagt. -/
-theorem verspaetet_folge_ja (u : Uebersicht) (h1 : u.auftraggeberVerbraucher = true) (h : zeitErfuellt u = false) :
+/-- Befund (§ 30b Abs 1 Satz 5): Wurde die Übersicht nicht spätestens vor der Vertragserklärung übergeben (oder gar nicht), tritt die Rechtsfolge ein, was der Inhalt sagt. -/
+theorem verspaetet_folge_ja (u : Uebersicht) (h1 : u.auftraggeberVerbraucher = true) (h : zeitVorVertragserklaerung u = false) :
     folgeParagraph3Abs4MaklerG u = .ja := by
-  simp [folgeParagraph3Abs4MaklerG, pflichtErfuellt, h1, h, und, ofBool, nicht]
+  simp [folgeParagraph3Abs4MaklerG, pflichtVorVertragserklaerung, h1, h, und, ofBool, nicht]
 
-/-- Rechtsprechungssatz (RS0131958): Die Unterschrift des Verbrauchers ist für die Pflicht nicht erforderlich. -/
+/-- Rechtsprechungssatz (RS0131958): Die Unterschrift des Verbrauchers ist für die Pflicht nicht erforderlich. Das ist eine **Dokumentation der Rechtsprechung, kein Test**: Das Feld `vomVerbraucherUnterfertigt`
+    kommt im Code nicht vor, der Satz gilt per Konstruktion (`rfl`) und kann von keiner Mutation gebrochen werden. -/
 theorem unterfertigung_unerheblich (u : Uebersicht) :
     pflichtErfuellt { u with vomVerbraucherUnterfertigt := true } = pflichtErfuellt { u with vomVerbraucherUnterfertigt := false } := rfl
 
 /-- Befund (§ 30b Abs 1 Satz 5): Gleichzeitig mit der Vertragserklärung genügt nicht („spätestens vor“). -/
 theorem gleichzeitig_nicht_rechtzeitig (u : Uebersicht) (t : Nat) (h : u.uebergabe = some t)
-    (h2 : t = u.vertragserklaerungZumGeschaeft) : zeitErfuellt u = false := by
-  simp [zeitErfuellt, h, h2]
+    (h2 : t = u.vertragserklaerungZumGeschaeft) : zeitVorVertragserklaerung u = false := by
+  simp [zeitVorVertragserklaerung, h, h2]
 
 /-- Muster einer vollständigen Übersicht (Beispiel, nicht mutiert): Verbraucher, schriftlich, Übergabe zum Zeitpunkt 1 vor Maklervertrag (5) und Vertragserklärung (10), Kosten vollständig, Provision gesondert,
     Naheverhältnis und Doppelmakler nicht gegeben, keine erhebliche Änderung. -/
@@ -386,8 +493,27 @@ theorem beispiele_uebersicht :
     pflichtErfuellt { musterUebersicht with uebergabe := some 5 } = .nein ∧
     pflichtErfuellt { musterUebersicht with uebergabe := some 4 } = .ja ∧
     pflichtErfuellt { musterUebersicht with uebergabe := some 10, maklervertrag := 20 } = .nein ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with uebergabe := some 10, maklervertrag := 20 } = .ja ∧
     pflichtErfuellt { musterUebersicht with kostenVollstaendig := .offen } = .offen ∧
     pflichtErfuellt { musterUebersicht with auftraggeberVerbraucher := false } = .offen := by
+  decide
+
+/-- Befund (§ 30b Abs 1 Satz 1 und 5): Eine Übersicht zwischen Abschluss des Maklervertrags und Vertragserklärung (hier Maklervertrag 5, Übergabe 5 oder 7, Vertragserklärung 10) verletzt Satz 1 (die Pflicht ist
+    nicht erfüllt, `nein`), löst aber die Rechtsfolge des Satzes 5 nicht aus; ob sie aus Satz 1 allein folgt, sagt der Text nicht (`offen`, nie `ja`). Die Rechtsfolge nach der Vertragserklärung (Übergabe 10 oder 11) ist `ja`. -/
+theorem uebersicht_zwischen_maklervertrag_und_vertragserklaerung :
+    pflichtErfuellt { musterUebersicht with uebergabe := some 5 } = .nein ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with uebergabe := some 5 } = .offen ∧
+    pflichtErfuellt { musterUebersicht with uebergabe := some 7 } = .nein ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with uebergabe := some 7 } = .offen ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with uebergabe := some 4 } = .nein ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with uebergabe := some 10 } = .ja ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with uebergabe := some 11 } = .ja := by
+  decide
+
+/-- Befund (§ 30b Abs 1 Satz 5): Für einen Auftraggeber, der nicht Verbraucher ist, gilt § 30b nicht: die Rechtsfolge ist `offen`, auch bei verspäteter Übergabe. -/
+theorem folge_kein_verbraucher_offen :
+    folgeParagraph3Abs4MaklerG { musterUebersicht with auftraggeberVerbraucher := false } = .offen ∧
+    folgeParagraph3Abs4MaklerG { musterUebersicht with auftraggeberVerbraucher := false, uebergabe := none } = .offen := by
   decide
 
 /-- Befund (§ 30b Abs 1 Satz 2 bis 4): Ein Hinweis, der nicht nötig ist, fehlt nicht; ein nötiger, aber nicht gegebener, fehlt. -/
@@ -550,20 +676,23 @@ inductive Vorschrift where
 
 /-- @key p31/abs2
 
-    § 31 Abs 2: Darf von der Vorschrift abgegangen werden, wenn die Abweichung (`nachteil`) für den Verbraucher nachteilig ist? Bei den genannten Vorschriften: nachteilig `nein`, sonst `ja` (nur der Nachteil ist verboten); sonst regelt § 31 Abs 2 nichts (`offen`). -/
+    § 31 Abs 2: Ist die Abweichung von der Vorschrift wirksam, wenn sie (`nachteil`) für den Verbraucher nachteilig ist? Bei den genannten Vorschriften: nachteilig `nein` (darf nicht abgegangen werden). Über die Wirksamkeit einer
+    Abweichung, die nicht nachteilig ist, sagt § 31 Abs 2 nichts (`offen`; ein Umkehrschluss auf `ja` wäre keine Aussage des Textes); ebenso, wenn der Nachteil offen ist. Sonst regelt § 31 Abs 2 nichts (`offen`). -/
 def abweichungWirksam (verbrauchervertrag : Bool) (v : Vorschrift) (nachteil : Wertung) : Wertung :=
   if !verbrauchervertrag then .offen
   else match v with
     | .andere => .offen
-    | _ => nicht nachteil
+    | _ => match nachteil with
+      | .ja => .nein
+      | _ => .offen
 
 /-- Befund (§ 31 Abs 2): Eine nachteilige Abweichung von einer zwingenden Bestimmung ist unwirksam. -/
 theorem nachteil_unwirksam (v : Vorschrift) (h : v ≠ .andere) : abweichungWirksam true v .ja = .nein := by
-  cases v <;> simp_all [abweichungWirksam, nicht]
+  cases v <;> simp_all [abweichungWirksam]
 
-/-- Befund (§ 31 Abs 2): Eine Abweichung, die den Verbraucher nicht benachteiligt, ist nicht ausgeschlossen. -/
-theorem vorteil_wirksam (v : Vorschrift) (h : v ≠ .andere) : abweichungWirksam true v .nein = .ja := by
-  cases v <;> simp_all [abweichungWirksam, nicht]
+/-- Befund (§ 31 Abs 2): Über eine Abweichung, die den Verbraucher nicht benachteiligt, sagt der Text nichts: `offen`, nicht `ja` (kein Umkehrschluss) und nicht `nein`. -/
+theorem vorteil_offen (v : Vorschrift) (h : v ≠ .andere) : abweichungWirksam true v .nein = .offen := by
+  cases v <;> simp_all [abweichungWirksam]
 
 /-- Befund (§ 31 Abs 2): Außerhalb des Verbrauchervertrags und für andere Vorschriften sagt die Bestimmung nichts (`offen`). -/
 theorem abweichung_nicht_geregelt (v : Vorschrift) (n : Wertung) :
