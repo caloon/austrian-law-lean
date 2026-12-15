@@ -51,7 +51,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 * **§ 779: Vermächtnisse, Pflegevermächtnisse und andere letztwillige Lasten ändern den reinen Nachlass und damit den Pflichtteil nicht (`letztwillige_last_aendert_nichts`); lebzeitige Lasten und Verlassenschaftskosten mindern ihn (`lebzeitige_last_mindert`); er sinkt nie unter null (`ueberschuldung_null`); ist bei einer Last offen, ob sie abzuziehen ist, ist der reine Nachlass offen (`none`, `beispiele_779`).**
 * **§ 779 Abs 1: Kosten sind nur abziehbar, wenn alle drei Voraussetzungen erfüllt sind; sonst keine Aussage (`abzugsfaehig779_tabelle`).**
-* **§ 778: Die Zinsen stehen ab dem Todestag bis zur Erfüllung zu (`zinsanspruch778_grenze`); ohne Antrag keine Aussage (`antrag778`).**
+* **§ 778: Die Zinsen stehen bis zur Erfüllung zu; ihren Beginn nimmt das Modell als Eingabe (`zinsanspruch778_grenze`); ohne Antrag keine Aussage (`antrag778`).**
 * **§ 786: Die Rechtsprechung verlangt zusätzlich Indizien und schließt bei von vornherein ausgeschlossener Hinzurechnung aus (`lesarten_weichen_ab`); gegen Verlassenschaft, Erben und Geschenknehmer, nicht gegen andere (`gegner786_tabelle`).**
 * **§ 792: Die Haftung ist ausgeschlossen, wenn die Schenkung mehr als zwei Jahre vor dem Tod gemacht wurde und der Geschenknehmer nicht zum Kreis gehörte; sonst keine Aussage, bei genau zwei Jahren ebenso (`haftungsausschlussGrenze792`).**
 * **Nicht-Leerheit:** `beispiele_778`, `beispiele_779`, `beispiele_786`, `beispiele_792` erreichen jeden Ausgang.
@@ -61,7 +61,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 ## Nicht modelliert
 
 * § 778 Abs 2 Satz 1: der Stichtag Todestag („Die Schätzung hat auf den Todestag des Verstorbenen abzustellen“); die Aktiva sind als Wert am Todestag Eingabe, eine Funktion dafür würde nur die Eingabe wiederholen.
-* § 778 Abs 1: das Verfahren der Beschreibung und Schätzung, Bewertungsmethoden; Abs 2 Satz 2: Beginn und Höhe der Zinsen im Einzelnen.
+* § 778 Abs 1: das Verfahren der Beschreibung und Schätzung, Bewertungsmethoden; Abs 2 Satz 2: Beginn der Zinsen (Eingabe `beginn`; weder Todestag noch Fälligkeit nach § 765 Abs 2 ist festgelegt) und Höhe im Einzelnen.
 * § 779: die Einordnung einer Last als schon zu Lebzeiten auf dem Vermögen haftend (Eingabe), Erbschaftsteuer, Pflichtteilsansprüche anderer als Last; Reihenfolge bei Überschuldung.
 * § 786: „bestimmter Schenkungen“ und „in Bezug auf diese“ (der Gegenstand der Auskunft, welche Schenkungen), der Inhalt der Auskunft, Rechnungslegung und eidesstattliche Erklärung (Art XLII EGZPO), Auskunftsverpflichtung der Privatstiftung (RS0143724, RS0143725), der Zweck (RS0134043), Beweismaß bei engem Familienkreis, die Geltendmachung im Prozess.
 * § 792: „wirklich gemacht“ (Zeitpunkt der Schenkung nach § 788; die Eingabe `schenkung` ist dieser Zeitpunkt), der Kreis der Pflichtteilsberechtigten nach § 757 (Eingabe), die Frist im Verhältnis zu den anderen Schenkungsfristen (§ 782), die Rechtsfolge der Haftung im Einzelnen (siehe `ABGB.Schenkungsanrechnung`).
@@ -81,9 +81,9 @@ open AustrianLawLean.ABGB.Erbrecht (Quote)
 def antrag778 (antragVorhanden : Bool) : Option Bool :=
   if antragVorhanden then some true else none
 
-/-- § 778 Abs 2 Satz 2: Bis zur Erfüllung des Geldpflichtteils stehen die gesetzlichen Zinsen zu. An einem Tag ab dem Todestag und vor dem Erfüllungstag stehen sie zu (`some true`); vor dem Todestag (der Anspruch besteht noch nicht, § 765 Abs 1) sowie am Erfüllungstag und danach trifft die Norm keine Aussage (`none`). Ab wann die Zinsen laufen, sagt der Wortlaut nicht; der Todestag ist die frühestmögliche Grenze. -/
-def zinsanspruch778 (tod erfuellung heute : Datum) : Option Bool :=
-  if Datum.le tod heute && Datum.lt heute erfuellung then some true else none
+/-- § 778 Abs 2 Satz 2: Bis zur Erfüllung des Geldpflichtteils stehen die gesetzlichen Zinsen zu. Ab wann die Zinsen laufen, sagt der Wortlaut nicht (Todestag, Fälligkeit nach § 765 Abs 2 oder Anforderung) und ich habe keinen Rechtssatz dazu gelesen; der Beginn ist deshalb Eingabe des Aufrufers. An einem Tag ab `beginn` und vor dem Erfüllungstag stehen sie zu (`some true`); davor sowie am Erfüllungstag und danach trifft die Norm keine Aussage (`none`). -/
+def zinsanspruch778 (beginn erfuellung heute : Datum) : Option Bool :=
+  if Datum.le beginn heute && Datum.lt heute erfuellung then some true else none
 
 /-- § 778 Abs 2 Satz 2: Einfache Zinsen in Cent für `tage` Tage, Zinssatz in Basispunkten je Jahr (400 Basispunkte sind vier Prozent), ein Jahr zu 365 Tagen, abgerundet. Der Zinssatz ist Eingabe („gesetzliche Zinsen“). -/
 def zinsenCent (kapitalCent satzBasispunkte tage : Nat) : Nat :=
@@ -163,7 +163,7 @@ theorem ueberschuldung_null :
     reinerNachlassCent 1000 [(.lebzeitig true, 999)] = some 1 := by
   decide
 
-/-- **Befund (§ 778 Abs 2 Satz 2, Grenze beidseitig):** Am Todestag und bis einen Tag vor der Erfüllung stehen die Zinsen zu, einen Tag vor dem Tod, am Erfüllungstag und danach keine Aussage. -/
+/-- **Befund (§ 778 Abs 2 Satz 2, Grenze beidseitig):** Vom gewählten Beginn bis einen Tag vor der Erfüllung stehen die Zinsen zu, einen Tag vor dem Beginn, am Erfüllungstag und danach keine Aussage. -/
 theorem zinsanspruch778_grenze :
     zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ = some true ∧ zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ = none ∧
     zinsanspruch778 ⟨2025, 3, 15⟩ ⟨2026, 6, 15⟩ ⟨2026, 6, 16⟩ = none ∧

@@ -27,9 +27,9 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 
 **Wortlaut:** § 747 „gegen die Verlassenschaft und nach Einantwortung gegen die Erben bis zum Wert der Verlassenschaft einen Anspruch auf Unterhalt“ (`NOR40173043`)
 
-**Rechtsprechung:** OGH RS0131314 (2Ob128/16m, 28. 3. 2017): »Der Unterhaltsschuld kommt Vorrang gegenüber den Vermächtnissen, nicht aber gegenüber Pflichtteilsansprüchen zu«; RS0015444: der Anspruch gehe ‚den Ansprüchen aller Legatare und Erben‘ vor.
+**Rechtsprechung:** OGH RS0131314 (2Ob128/16m, 28. 3. 2017): »Der Unterhaltsschuld kommt Vorrang gegenüber den Vermächtnissen, nicht aber gegenüber Pflichtteilsansprüchen zu«; RS0015444 sagt dagegen, der Anspruch gehe ‚den Ansprüchen aller Legatare und Erben, auch der versorgten Noterben‘ vor (also auch dem Pflichtteil; Rechtssatz zum früheren § 796). Beide haben im RIS 2Ob128/16m als letzte Entscheidung; dass sie einander widersprechen, ist die Deutung dieses Moduls.
 
-**Modell:** Der Wortlaut nennt keinen Rang (`Lesart.wortlaut` gibt für jede Anspruchsart `offen`), die Rechtsprechung ordnet ihn: vor Vermächtnissen und Erben, nicht vor dem Pflichtteil (`Lesart.rechtsprechung`). Die Lesarten gehen bei allen drei Anspruchsarten auseinander (`lesarten_747_weichen_ab`).
+**Modell:** Das Modell folgt dem jüngeren RS0131314 (Pflichtteil geht vor) und nicht RS0015444; eine eigene Lesart für RS0015444 gibt es nicht (Wahl des Moduls). Der Wortlaut nennt keinen Rang (`Lesart.wortlaut` gibt für jede Anspruchsart `offen`), die Rechtsprechung ordnet ihn: vor Vermächtnissen und Erben, nicht vor dem Pflichtteil (`Lesart.rechtsprechung`). Die Lesarten gehen bei allen drei Anspruchsarten auseinander (`lesarten_747_weichen_ab`).
 
 **Wortlautfragen, die das Modell offenlässt (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 747 sagt „nach den sinngemäß anzuwendenden Grundsätzen des § 94 oder des § 12 EPG“; die Höhe des Unterhalts nach diesen Grundsätzen ist Eingabe (`unterhaltBedarfCent`).
@@ -185,7 +185,7 @@ inductive Anspruchsart where
 inductive Lesart where
   /-- Wortlaut: § 747 nennt keinen Rang. -/
   | wortlaut
-  /-- OGH RS0131314 und RS0015444. -/
+  /-- OGH RS0131314 (RS0015444 ist nicht modelliert, siehe Spannungen). -/
   | rechtsprechung
   deriving DecidableEq, Repr
 

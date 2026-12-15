@@ -77,7 +77,7 @@ inductive Deckungsart where
   | schenkung
   deriving DecidableEq, Repr
 
-/-- § 780 Abs 2: Zuwendungen auf den Todesfall (Erbteil, Vermächtnis, Stiftungsbegünstigung) sind auf den Zeitpunkt des Todes des Verstorbenen zu bewerten (`some true`). Für Schenkungen gilt nicht § 780 Abs 2, sondern § 788 (Wert zur Zeit der Schenkung, angepasst nach dem Verbraucherpreisindex, siehe `ABGB.Schenkungsanrechnung`): keine Aussage (`none`). -/
+/-- § 780 Abs 2: Zuwendungen auf den Todesfall (Erbteil, Vermächtnis, Stiftungsbegünstigung; dass die Stiftungsbegünstigung eine solche Zuwendung ist, ist eine Auslegung, Abs 1 nennt sie „nach dem Erbfall … als Begünstigter“) sind auf den Zeitpunkt des Todes des Verstorbenen zu bewerten (`some true`). Für Schenkungen gilt nicht § 780 Abs 2, sondern § 788 (Wert zur Zeit der Schenkung, angepasst nach dem Verbraucherpreisindex, siehe `ABGB.Schenkungsanrechnung`): keine Aussage (`none`). -/
 def bewertetAufTod780 : Deckungsart → Option Bool
   | .schenkung => none
   | _ => some true
