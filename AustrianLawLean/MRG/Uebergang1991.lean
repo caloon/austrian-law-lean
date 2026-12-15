@@ -40,7 +40,7 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Abs 3 Z 1 lit a erfasst Aufwendungen „vor dem 1. Jänner 1982“, lit c Aufwendungen „nach dem 1. Jänner 1982“; Aufwendungen genau am 1. Jänner 1982 (ohne öffentliche Mittel) fallen in keine der beiden. Z 2 erklärt die „übrigen“, durch Z 1 nicht erfassten Ansprüche für unanwendbar; das Modell gibt dort `.neuGiltNicht` (`ersatz_grenzen`).
+* **Lücke zwischen zwei Datumsbereichen (Abs 3 Z 1 lit a und lit c):** Abs 3 Z 1 lit a erfasst Aufwendungen „vor dem 1. Jänner 1982“, lit c Aufwendungen „nach dem 1. Jänner 1982“; Aufwendungen genau am 1. Jänner 1982 (ohne öffentliche Mittel) fallen in keine der beiden. Z 2 erklärt die „übrigen“, durch Z 1 nicht erfassten Ansprüche für unanwendbar; das Modell gibt dort `.neuGiltNicht` (`ersatz_grenzen`).
 * Z 1 knüpft an „die Ansprüche nach dem 1. März 1991 fällig werden“; Ansprüche, die am 1. März 1991 selbst fällig werden, erfasst Z 1 nicht (das Modell folgt dem Wortlaut »nach dem«); für sie gilt Z 2 (`.neuGiltNicht`).
 * lit a spricht von Aufwendungen „nach dem 28. Februar 1991“, lit c von Aufwendungen „vor dem 1. März 1991“: Aufwendungen am 28. Februar 1991 fallen damit in lit c (mit Zwanzigstel), solche ab 1. März 1991 in lit a (neu); es gibt keine Lücke.
 * Abs 3 Satz 1 sagt „soweit Art. I Z 1 und Z 8 keine gesonderten Regelungen vorsehen“; diese Regelungen stehen nicht im Text von Art. 5 und werden im Modell nicht geführt (Eingabe `abweichend` bei Abs 2).

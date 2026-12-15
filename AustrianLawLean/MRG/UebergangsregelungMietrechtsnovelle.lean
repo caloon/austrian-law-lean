@@ -2,6 +2,8 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ABGB.UebergangAnknuepfung
 import AustrianLawLean.MRG.Ausserkrafttreten
+import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege
+import AustrianLawLean.MRG.Uebergang2021
 
 /-!
 # Übergangsregelung zur Mietrechtsnovelle 2001 (§§ 49d, 49e, 49f, 49g, 49h, 49i MRG)
@@ -92,6 +94,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ABGB.UebergangAnknuepfung (Anwendung vor nach)
 open AustrianLawLean.MRG.Ausserkrafttreten (auchVorherBegruendet neuWennNach neuNachSonstBisherig neuWennAnhaengigNach)
+open AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege (fristbeginnAnhebung)
+open AustrianLawLean.MRG.Uebergang2021 (abs6aBleibtAnwendbar)
 
 /-! ## § 49d: Mietrechtsnovelle 2001 (BGBl. I Nr. 161/2001) -/
 
@@ -177,9 +181,9 @@ def p10Abs4 (aufgeloestAm : Datum) : Anwendung := neuWennNach ⟨2006, 9, 30⟩ 
 
 /-- § 49e Abs 5 MRG:
     @key p49e/abs5
-    Die neuen Fristen gelten auch, wenn die Anhebung vor dem 1. Oktober 2006 stattgefunden hat; die dreijährige Frist beginnt dann erst mit dem 1. Oktober 2006 (der spätere der beiden Tage), außer bei der Frist nach § 16 Abs 9 (`none`: die Regel steht in § 16 Abs 9). -/
+    Die neuen Fristen gelten auch, wenn die Anhebung vor dem 1. Oktober 2006 stattgefunden hat; die dreijährige Frist beginnt dann erst mit dem 1. Oktober 2006 (sonst, wie in `fristbeginnAnhebung`, mit dem Anhebungsbegehren), außer bei der Frist nach § 16 Abs 9 (`none`: die Regel steht in § 16 Abs 9). -/
 def fristbeginn (anhebungAm : Datum) (nachP16Abs9 : Bool) : Option Datum :=
-  if nachP16Abs9 then none else some (if Datum.le anhebungAm inkraft2006 then inkraft2006 else anhebungAm)
+  if nachP16Abs9 then none else some (if Datum.lt anhebungAm inkraft2006 then inkraft2006 else fristbeginnAnhebung anhebungAm)
 
 /-- § 49e Abs 6 Satz 1 und 2 MRG:
     @key p49e/abs6/satz1
@@ -214,7 +218,7 @@ theorem abs49e_grenzen :
     p1Abs4Z2 false ⟨2002, 1, 1⟩ = .neu ∧ p1Abs4Z2 false ⟨2001, 12, 31⟩ = .ungeregelt ∧
     neuFuerVertraegeNach2006 ⟨2006, 10, 1⟩ = .neu ∧ neuFuerVertraegeNach2006 ⟨2006, 9, 30⟩ = .ungeregelt ∧
     p10Abs4 ⟨2006, 10, 1⟩ = .neu ∧ p10Abs4 ⟨2006, 9, 30⟩ = .ungeregelt ∧
-    fristbeginn ⟨2006, 5, 1⟩ false = some ⟨2006, 10, 1⟩ ∧ fristbeginn ⟨2006, 10, 1⟩ false = some ⟨2006, 10, 1⟩ ∧
+    fristbeginn ⟨2006, 5, 1⟩ false = some ⟨2006, 10, 1⟩ ∧ fristbeginn ⟨2006, 9, 30⟩ false = some ⟨2006, 10, 1⟩ ∧ fristbeginn ⟨2006, 10, 1⟩ false = some ⟨2006, 10, 1⟩ ∧
     fristbeginn ⟨2006, 11, 1⟩ false = some ⟨2006, 11, 1⟩ ∧ fristbeginn ⟨2006, 5, 1⟩ true = none ∧
     p20Abs1Z2litF 2005 = .neu ∧ p20Abs1Z2litF 2004 = .bisherig ∧
     p29Abs3 ⟨2006, 10, 1⟩ = .neu ∧ p29Abs3 ⟨2006, 9, 30⟩ = .ungeregelt ∧
@@ -328,15 +332,14 @@ def valorisierung (wirksamAm : Datum) : Anwendung := neuNachSonstBisherig ⟨202
 
 /-- § 49i Abs 2 Satz 2 MRG:
     @key p49i/abs2/satz2
-    § 16 Abs 6a bleibt für die nach dieser Bestimmung vorgenommenen Valorisierungen weiter anwendbar (`.bleibtUnberuehrt`); sonst sagt Satz 2 nichts (`.ungeregelt`). -/
-def abs6aBleibt (nachAbs6aVorgenommen : Bool) : Anwendung :=
-  if nachAbs6aVorgenommen then .bleibtUnberuehrt else .ungeregelt
+    § 16 Abs 6a bleibt für die nach dieser Bestimmung vorgenommenen Valorisierungen weiter anwendbar: dieselbe Regel wie Art. 3 § 2 Satz 2 (BGBl. I Nr. 59/2021), daher dieselbe Funktion `abs6aBleibtAnwendbar` des Moduls `Uebergang2021` (`.bisherig` bis zum 31. März 2025, sonst `.ungeregelt`). -/
+def abs6aBleibt (vorgenommenAm : Datum) : Anwendung := abs6aBleibtAnwendbar vorgenommenAm
 
 theorem abs49h_i_grenzen :
     verfahren2018 none = .neu ∧ verfahren2018 (some ⟨2018, 8, 1⟩) = .neu ∧ verfahren2018 (some ⟨2018, 7, 31⟩) = .ungeregelt ∧
     inkraft2023 ⟨2023, 12, 31⟩ = ⟨2024, 1, 1⟩ ∧ inkraft2023 ⟨2023, 6, 14⟩ = ⟨2023, 6, 15⟩ ∧
     valorisierung ⟨2023, 7, 2⟩ = .neu ∧ valorisierung ⟨2023, 7, 1⟩ = .bisherig ∧ valorisierung ⟨2022, 4, 1⟩ = .bisherig ∧
-    abs6aBleibt true = .bleibtUnberuehrt ∧ abs6aBleibt false = .ungeregelt := by
+    abs6aBleibt ⟨2025, 3, 31⟩ = .bisherig ∧ abs6aBleibt ⟨2025, 4, 1⟩ = .ungeregelt := by
   decide
 
 end AustrianLawLean.MRG.UebergangsregelungMietrechtsnovelle

@@ -114,7 +114,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 (4 Tre
 * **Wohnrechtsänderungsgesetz 1997 (§ 49b; `abs49b_grenzen`):** Stichtag 28. Februar beziehungsweise 1. März 1997; Verfahren nach dem Stichtag neu, anhängige bisherig.
 * **Wohnrechtsnovelle 2000 (§ 49c; `abs49c_grenzen`, `verminderung_ausweisung_unerheblich`):** Stichtag 30. Juni beziehungsweise 1. Juli 2000; Hausbesorger-Dienstverhältnisse bleiben bis zu ihrem Ende beim bisherigen Recht.
 
-**Annahmen:** Alle Tage sind Eingaben ohne Voreinstellung; Tatsachen wie `warMietengesetz19`, `ausgeschlossen` und `angehoertUndFestgestellt` sind Pflichtfelder. Die Höhe von Ersatzansprüchen ist nur in Gestalt des Höchstbetrags (`ersatzbetrag`) modelliert.
+**Annahmen:** Lesart zu § 48 Abs 1 Satz 2: »Innerhalb eines Jahres nach dem Inkrafttreten« reicht bis zum Tag gleicher Zahl ein Jahr danach einschließlich, also bis 1. Jänner 1983 (`folgeverfahren`); der Wortlaut sagt es nicht. Alle Tage sind Eingaben ohne Voreinstellung; Tatsachen wie `warMietengesetz19`, `ausgeschlossen` und `angehoertUndFestgestellt` sind Pflichtfelder. Die Höhe von Ersatzansprüchen ist nur in Gestalt des Höchstbetrags (`ersatzbetrag`) modelliert.
 
 ## Nicht modelliert
 
@@ -212,9 +212,10 @@ def verordnungMoeglich (tag : Datum) (angehoertUndFestgestellt : Bool) : Bool :=
 /-- § 49 Abs 1 Z 2 Satz 1 und 2 MRG:
     @key p49/abs1/z2/satz1
     @key p49/abs1/z2/satz2
-    Endet das Mietverhältnis mit oder nach dem 31. Dezember 1988 durch Kündigung des Vermieters oder Zeitablauf, hat der Mieter Anspruch auf Ersatz baulicher Aufwendungen, die über die Mietdauer wirksam und von Nutzen sind (`nuetzlich`, Wertung); er besteht nicht, wenn der Vermieter die Zustimmung verweigert oder an die Wiederherstellung gebunden hat oder daran durch die fehlende Anzeige verhindert war (`ausgeschlossen`). -/
-def ersatzanspruch (endeAm : Datum) (durchKuendigungOderZeitablauf : Bool) (nuetzlich : Wertung) (ausgeschlossen : Bool) : Wertung :=
-  if ausgeschlossen then nein
+    Endet das Mietverhältnis mit oder nach dem 31. Dezember 1988 durch Kündigung des Vermieters oder Zeitablauf, hat der Mieter Anspruch auf Ersatz baulicher Aufwendungen, die über die Mietdauer wirksam und von Nutzen sind (`nuetzlich`, Wertung); er besteht nicht, wenn der Vermieter die Zustimmung verweigert oder an die Wiederherstellung gebunden hat oder daran durch die fehlende Anzeige verhindert war (`ausgeschlossen`). Voraussetzung ist ein Mietverhältnis, für das nach Satz 2 die §§ 19 bis 23 des Mietengesetzes weitergelten oder für das eine Verordnung nach Z 1 gilt (`mietengesetzWeiterOderVerordnung`); sonst sagt Z 2 nichts (`offen`). -/
+def ersatzanspruch (mietengesetzWeiterOderVerordnung : Bool) (endeAm : Datum) (durchKuendigungOderZeitablauf : Bool) (nuetzlich : Wertung) (ausgeschlossen : Bool) : Wertung :=
+  if !mietengesetzWeiterOderVerordnung then offen
+  else if ausgeschlossen then nein
   else if durchKuendigungOderZeitablauf && Datum.le mietengesetzBis endeAm then nuetzlich else offen
 
 /-- § 49 Abs 1 Z 2 Satz 3 MRG:
@@ -265,9 +266,10 @@ theorem kuendigungsschutz_grenzen :
     uebungsplaetze ⟨1981, 12, 31⟩ = .neu ∧ uebungsplaetze ⟨1982, 1, 1⟩ = .ungeregelt ∧
     mietengesetzWeiter true ⟨1988, 12, 31⟩ = .bisherig ∧ mietengesetzWeiter true ⟨1989, 1, 1⟩ = .ungeregelt ∧ mietengesetzWeiter false ⟨1985, 1, 1⟩ = .ungeregelt ∧
     verordnungMoeglich ⟨1990, 12, 31⟩ true = true ∧ verordnungMoeglich ⟨1991, 1, 1⟩ true = false ∧ verordnungMoeglich ⟨1989, 1, 1⟩ false = false ∧
-    ersatzanspruch ⟨1988, 12, 31⟩ true ja false = ja ∧ ersatzanspruch ⟨1988, 12, 30⟩ true ja false = offen ∧
-    ersatzanspruch ⟨1990, 1, 1⟩ true ja true = nein ∧ ersatzanspruch ⟨1990, 1, 1⟩ false ja false = offen ∧
-    ersatzanspruch ⟨1990, 1, 1⟩ true offen false = offen ∧ ersatzanspruch ⟨1990, 1, 1⟩ true nein false = nein ∧
+    ersatzanspruch false ⟨1990, 1, 1⟩ true ja false = offen ∧ ersatzanspruch false ⟨1990, 1, 1⟩ true ja true = offen ∧
+    ersatzanspruch true ⟨1988, 12, 31⟩ true ja false = ja ∧ ersatzanspruch true ⟨1988, 12, 30⟩ true ja false = offen ∧
+    ersatzanspruch true ⟨1990, 1, 1⟩ true ja true = nein ∧ ersatzanspruch true ⟨1990, 1, 1⟩ false ja false = offen ∧
+    ersatzanspruch true ⟨1990, 1, 1⟩ true offen false = offen ∧ ersatzanspruch true ⟨1990, 1, 1⟩ true nein false = nein ∧
     ersatzbetrag 100 80 = 80 ∧ ersatzbetrag 80 100 = 80 ∧
     kuendigungsschutz muster49 = ja ∧
     kuendigungsschutz { muster49 with anbotZugegangenAm := some ⟨1982, 6, 30⟩ } = nein ∧
@@ -416,16 +418,17 @@ theorem inkraft2000_tag : inkraft2000 = ⟨2000, 7, 1⟩ := rfl
 def dienstverhaeltnisBesteht (beginn : Datum) (beendetAm : Option Datum) (tag : Datum) : Bool :=
   vor beginn inkraft2000 && Datum.le inkraft2000 tag && (match beendetAm with | none => true | some e => Datum.le tag e)
 
-/-- § 49c Abs 2 Satz 1 MRG:
-    @key p49c/abs2/satz1
-    Solange auf Grund eines vor dem 1. Juli 2000 eingegangenen, nach dem 30. Juni 2000 weiter aufrechten Dienstverhältnisses nach dem Hausbesorgergesetz eine Wohnung als Hausbesorgerdienstwohnung benützt wird, zählt sie zu den allgemeinen Teilen des Hauses (`ja`); sonst sagt Satz 1 nichts (`offen`). -/
-def zaehltZuAllgemeinenTeilen (beginn : Datum) (beendetAm : Option Datum) (tag : Datum) : Wertung :=
-  if dienstverhaeltnisBesteht beginn beendetAm tag then ja else offen
-
 /-- § 49c Abs 2 Satz 2 MRG:
     @key p49c/abs2/satz2
     Die durch die Beendigung des Dienstverhältnisses eintretende Änderung wird erst ab der der Beendigung nachfolgenden Abrechnungsperiode wirksam: der Tag nach dem Ende der Abrechnungsperiode, in die die Beendigung fällt (`periodenEnde`). -/
 def aenderungWirksamAb (periodenEnde : Datum) : Datum := Datum.folgetag periodenEnde
+
+/-- § 49c Abs 2 Satz 1 und 2 MRG:
+    @key p49c/abs2/satz1
+    Solange auf Grund eines vor dem 1. Juli 2000 eingegangenen, nach dem 30. Juni 2000 weiter aufrechten Dienstverhältnisses nach dem Hausbesorgergesetz eine Wohnung als Hausbesorgerdienstwohnung benützt wird, zählt sie zu den allgemeinen Teilen des Hauses (`ja`). Nach Satz 2 wirkt die Beendigung erst ab der folgenden Abrechnungsperiode (`aenderungWirksamAb`): Bis zum Ende der Abrechnungsperiode der Beendigung (`periodenEnde`) zählt die Wohnung weiter dazu. Sonst sagt Satz 1 nichts (`offen`). -/
+def zaehltZuAllgemeinenTeilen (beginn : Datum) (beendetAm : Option Datum) (periodenEnde tag : Datum) : Wertung :=
+  if vor beginn inkraft2000 && Datum.le inkraft2000 tag &&
+      (match beendetAm with | none => true | some _ => Datum.lt tag (aenderungWirksamAb periodenEnde)) then ja else offen
 
 /-- § 49c Abs 3 Satz 1 MRG:
     @key p49c/abs3/satz1
@@ -434,9 +437,11 @@ def neuNach2000 (beginn : Datum) : Anwendung := neuWennNach ⟨2000, 6, 30⟩ be
 
 /-- § 49c Abs 3 Satz 2 MRG:
     @key p49c/abs3/satz2
-    Bei einem vor dem 1. Juli 2000 begonnenen befristeten Mietverhältnis gilt eine Verminderung des höchstzulässigen Mietzinses ab der Umwandlung in einen unbefristeten Vertrag nicht mehr (`ja`); ob die Verminderung schriftlich ausgewiesen war, ist ausdrücklich unerheblich (kein Parameter, siehe `verminderung_ausweisung_unerheblich`). Für später begonnene sagt Satz 2 nichts (`offen`). -/
-def verminderungEntfaellt (begonnenAm : Datum) : Wertung :=
-  if vor begonnenAm inkraft2000 then ja else offen
+    Bei einem vor dem 1. Juli 2000 begonnenen befristeten Mietverhältnis (`befristet`) gilt eine Verminderung des höchstzulässigen Mietzinses ab dem Zeitpunkt der Umwandlung in einen Mietvertrag auf unbestimmte Zeit (`umwandlungAm`) nicht mehr (`ja`, ab dem Umwandlungstag); ob die Verminderung schriftlich ausgewiesen war, ist ausdrücklich unerheblich (kein Parameter, siehe `verminderung_ausweisung_unerheblich`). Sonst sagt Satz 2 nichts (`offen`). -/
+def verminderungEntfaellt (begonnenAm : Datum) (befristet : Bool) (umwandlungAm : Option Datum) (tag : Datum) : Wertung :=
+  match umwandlungAm with
+  | some u => if vor begonnenAm inkraft2000 && befristet && Datum.le u tag then ja else offen
+  | none => offen
 
 /-- § 49c Abs 4 und 7 MRG:
     @key p49c/abs4
@@ -469,17 +474,21 @@ def auchFruehereVertraege2000 (abschluss tag : Datum) (abweichend : Bool) : Anwe
   auchVorherBegruendet inkraft2000 abschluss tag abweichend
 
 /-- Die Ausweisung der Verminderung spielt für § 49c Abs 3 Satz 2 keine Rolle: das Ergebnis hängt allein vom Beginn des Mietverhältnisses ab. -/
-theorem verminderung_ausweisung_unerheblich (b : Datum) :
-    verminderungEntfaellt b = (if vor b inkraft2000 then ja else offen) := rfl
+theorem verminderung_ausweisung_unerheblich (b : Datum) (f : Bool) (u : Option Datum) (t : Datum) :
+    verminderungEntfaellt b f u t = (match u with | some u' => if vor b inkraft2000 && f && Datum.le u' t then ja else offen | none => offen) := rfl
 
 theorem abs49c_grenzen :
     dienstverhaeltnisBesteht ⟨1999, 1, 1⟩ none ⟨2000, 7, 1⟩ = true ∧ dienstverhaeltnisBesteht ⟨1999, 1, 1⟩ none ⟨2000, 6, 30⟩ = false ∧
     dienstverhaeltnisBesteht ⟨2000, 7, 1⟩ none ⟨2000, 7, 1⟩ = false ∧
     dienstverhaeltnisBesteht ⟨1999, 1, 1⟩ (some ⟨2000, 8, 1⟩) ⟨2000, 8, 1⟩ = true ∧ dienstverhaeltnisBesteht ⟨1999, 1, 1⟩ (some ⟨2000, 8, 1⟩) ⟨2000, 8, 2⟩ = false ∧
-    zaehltZuAllgemeinenTeilen ⟨1999, 1, 1⟩ none ⟨2001, 1, 1⟩ = ja ∧ zaehltZuAllgemeinenTeilen ⟨2001, 1, 1⟩ none ⟨2001, 2, 1⟩ = offen ∧
+    zaehltZuAllgemeinenTeilen ⟨1999, 1, 1⟩ none ⟨2001, 12, 31⟩ ⟨2001, 1, 1⟩ = ja ∧ zaehltZuAllgemeinenTeilen ⟨1999, 1, 1⟩ none ⟨2001, 12, 31⟩ ⟨2000, 7, 1⟩ = ja ∧ zaehltZuAllgemeinenTeilen ⟨2001, 1, 1⟩ none ⟨2001, 12, 31⟩ ⟨2001, 2, 1⟩ = offen ∧
+    zaehltZuAllgemeinenTeilen ⟨1999, 1, 1⟩ (some ⟨2001, 3, 15⟩) ⟨2001, 6, 30⟩ ⟨2001, 6, 30⟩ = ja ∧ zaehltZuAllgemeinenTeilen ⟨1999, 1, 1⟩ (some ⟨2001, 3, 15⟩) ⟨2001, 6, 30⟩ ⟨2001, 7, 1⟩ = offen ∧
+    zaehltZuAllgemeinenTeilen ⟨1999, 1, 1⟩ none ⟨2001, 12, 31⟩ ⟨2000, 6, 30⟩ = offen ∧
     aenderungWirksamAb ⟨2001, 12, 31⟩ = ⟨2002, 1, 1⟩ ∧
     neuNach2000 ⟨2000, 7, 1⟩ = .neu ∧ neuNach2000 ⟨2000, 6, 30⟩ = .ungeregelt ∧
-    verminderungEntfaellt ⟨2000, 6, 30⟩ = ja ∧ verminderungEntfaellt ⟨2000, 7, 1⟩ = offen ∧
+    verminderungEntfaellt ⟨2000, 6, 30⟩ true (some ⟨2001, 1, 1⟩) ⟨2001, 1, 1⟩ = ja ∧ verminderungEntfaellt ⟨2000, 6, 30⟩ true (some ⟨2001, 1, 1⟩) ⟨2000, 12, 31⟩ = offen ∧
+    verminderungEntfaellt ⟨2000, 7, 1⟩ true (some ⟨2001, 1, 1⟩) ⟨2001, 1, 1⟩ = offen ∧ verminderungEntfaellt ⟨2000, 6, 30⟩ false (some ⟨2001, 1, 1⟩) ⟨2001, 1, 1⟩ = offen ∧
+    verminderungEntfaellt ⟨2000, 6, 30⟩ true none ⟨2001, 1, 1⟩ = offen ∧
     bisherigFuerZeitraum ⟨2000, 6, 30⟩ = .bisherig ∧ bisherigFuerZeitraum ⟨2000, 7, 1⟩ = .ungeregelt ∧
     hausbesorgerBisherig ⟨1999, 1, 1⟩ none ⟨2000, 7, 1⟩ = .bisherig ∧ hausbesorgerBisherig ⟨1999, 1, 1⟩ (some ⟨2000, 7, 1⟩) ⟨2000, 7, 2⟩ = .ungeregelt ∧
     hausbesorgerBisherig ⟨2000, 7, 1⟩ none ⟨2000, 7, 2⟩ = .ungeregelt ∧

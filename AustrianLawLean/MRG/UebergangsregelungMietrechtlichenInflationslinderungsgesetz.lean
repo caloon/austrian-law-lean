@@ -114,7 +114,7 @@ def vorrangBetrag (begruendetAm : Datum) (pfandbetrag verwendet : Nat) : Option 
 
 theorem abs51_52a_grenzen :
     verrechnungsbeginn ⟨1982, 1, 1⟩ ⟨1970, 1, 1⟩ = ⟨1975, 1, 1⟩ ∧ verrechnungsbeginn ⟨1984, 12, 31⟩ ⟨1970, 1, 1⟩ = ⟨1975, 1, 1⟩ ∧
-    verrechnungsbeginn ⟨1985, 1, 1⟩ ⟨1970, 1, 1⟩ = ⟨1970, 1, 1⟩ ∧ verrechnungsbeginn ⟨1981, 12, 31⟩ ⟨1970, 1, 1⟩ = ⟨1970, 1, 1⟩ ∧
+    verrechnungsbeginn ⟨1983, 1, 1⟩ ⟨1975, 6, 1⟩ = ⟨1975, 6, 1⟩ ∧ verrechnungsbeginn ⟨1985, 1, 1⟩ ⟨1970, 1, 1⟩ = ⟨1970, 1, 1⟩ ∧ verrechnungsbeginn ⟨1981, 12, 31⟩ ⟨1970, 1, 1⟩ = ⟨1970, 1, 1⟩ ∧
     verrechnungsbeginn ⟨1983, 1, 1⟩ ⟨1975, 1, 1⟩ = ⟨1975, 1, 1⟩ ∧ verrechnungsbeginn ⟨1983, 1, 1⟩ ⟨1976, 1, 1⟩ = ⟨1976, 1, 1⟩ ∧
     verrechnungsbeginn ⟨1983, 1, 1⟩ ⟨1974, 12, 31⟩ = ⟨1975, 1, 1⟩ ∧
     mietzinsreserveBisherig ⟨1981, 12, 31⟩ = .bisherig ∧ mietzinsreserveBisherig ⟨1982, 1, 1⟩ = .ungeregelt ∧

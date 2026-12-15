@@ -199,7 +199,7 @@ theorem z7_grenzen :
     kostenAufheben true true = true ∧ kostenAufheben true false = false ∧ kostenAufheben false true = false := by
   decide +kernel
 
-/-- Satz 4 sagt, die rechtskräftige Entscheidung stehe der Anwendung nicht entgegen: Ob und wann das Verfahren rechtskräftig wurde, ändert nichts. -/
+/-- **Dokumentationssatz:** Satz 4 sagt, die rechtskräftige Entscheidung stehe der Anwendung nicht entgegen: Ob und wann das Verfahren rechtskräftig wurde, ändert nichts. Der Beweis ist `rfl` über einen unbenutzten Parameter; die Mutationsprüfung kann diesen Satz nicht brechen, die inhaltliche Aussage tragen die Grenzfälle in `z7_grenzen`. -/
 theorem p16a_rechtskraft_unerheblich (r r' : Option Datum) (tag : Datum) : p16aAnwendbar r tag = p16aAnwendbar r' tag := by
   rfl
 

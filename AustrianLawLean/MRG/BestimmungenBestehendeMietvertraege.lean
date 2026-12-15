@@ -105,7 +105,9 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 46a Abs 4 nennt drei Voraussetzungen in Z 1 bis 3; ob sie kumulativ gelten oder Z 2 und 3 alternativ, sagt der Satzbau nicht eindeutig. Das Modell liest Z 1 und (Z 2 oder Z 3) (`abs4_grenzen`); die Lesart ist Annahme.
 * § 45 Abs 2 setzt voraus, dass der bisher zulässige Hauptmietzins niedriger als der Betrag der Geschäftsräumlichkeit ist; die Zulässigkeit nach bisherigem Recht ist als Eingabe `bisher` modelliert.
-* § 46b Satz 3 rundet Beträge, die einen halben Cent nicht übersteigen, ab; `Mietzins.monatsbetrag` rundet dagegen stets ab. Beide Regeln stehen nebeneinander (`runde_abweichung`).
+* § 46b Satz 3 rundet Beträge, die einen halben Cent nicht übersteigen, ab (`runde_abweichung`). Das gilt nur für die Berechnung nach den §§ 46 und 46a. Die Abrundung in `Mietzins.monatsbetrag` ist dagegen eine Modellkonvention ohne eigene Rechtsgrundlage im Text und betrifft Beträge nach § 16; beide Rechnungen werden hier nicht zusammengeführt (`runde` und `angehobenerMonatszins` sind mit keinem Anhebungsergebnis verbunden).
+* § 45 Abs 3 Satz 2 spricht von »diesem Zeitpunkt«; das Modell liest den Zinstermin, zu dem die Anhebung begehrt wird (`hauptstueck_ab_begehren_grenzen`). Die Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2 rechnet das Modell in vollen Monaten ab dem Begehren (`ueberpruefung_nach_anhebung_grenzen`); wie die Monate zu zählen sind, sagt der Text nicht.
+* § 46b Satz 1 spricht vom Anhebungsbegehren; ein nicht schriftliches Begehren ist kein Begehren im Sinn des Satzes, das Modell gibt dann `.ungeregelt`. Die schrittweise Anhebung nach § 46a Abs 5 ist von der Ausnahme »Abs 2 bis 4« nicht erfasst.
 
 ## Befunde
 
@@ -120,12 +122,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
 
 ## Nicht modelliert
 
-* @nicht-modelliert p45/abs1/satz4: Verweis auf die Frist des § 16 Abs. 8 für die Geltendmachung der Unwirksamkeit (Präklusion); die Frist selbst steht im Paragraphen 16 und gehört zu Paket 1; nur zitiert.
-* @nicht-modelliert p45/abs3/satz2: Verweis auf die für die Mietgegenstände des § 1 Abs. 4 Z 1 geltenden Sonderregeln (Anwendungsbereich); nur zitiert.
 * @nicht-modelliert p45/abs3/satz3: Absetzbarkeit von Beträgen in der Hauptmietzinsabrechnung (§ 20); Abrechnung ist nicht modelliert; nur zitiert.
-* @nicht-modelliert p46/abs2/satz6: Verweis auf die Frist des § 16 Abs. 8 für die Geltendmachung der Unwirksamkeit; nur zitiert.
 * @nicht-modelliert p46a/abs6/satz1: Sinngemäße Anwendung von § 12a Abs. 7 (Verweis auf eine Regel außerhalb des Pakets); nur zitiert.
-* @nicht-modelliert p46a/abs6/satz2: Verweis auf die Frist des § 16 Abs. 8 für die Geltendmachung der Unwirksamkeit; nur zitiert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -136,9 +134,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ABGB.UebergangAnknuepfung (Anwendung vor nach)
 open AustrianLawLean.MRG.Ausserkrafttreten (inkraft auchVorherBegruendet neuWennNach)
-open AustrianLawLean.MRG.Mietzins (Kategorie)
+open AustrianLawLean.MRG.Mietzins (Kategorie ueberpruefungRechtzeitig)
 
-/-- Der letzte Tag vor dem 1. März 1994 (Stichtag des 3. Wohnrechtsänderungsgesetzes in den §§ 45 bis 46c). -/
+/-- Der 1. März 1994: Stichtag des 3. Wohnrechtsänderungsgesetzes in den §§ 45 bis 46c (»vor dem 1. März 1994« heißt streng davor). -/
 def maerz1994 : Datum := ⟨1994, 3, 1⟩
 
 /-! ## § 43: Altverträge und Mietzinsvereinbarungen -/
@@ -191,7 +189,7 @@ structure Satz45 where
   schwelle : Nat
   deriving DecidableEq, Repr
 
-/-- § 45 Abs 1 Satz 1 und Abs 2 Satz 1 MRG: die Zahlen des Gesetzestextes (Stand der Stammfassung der Bestimmung): 1,75, 1,32, 0,88, 0,66 und 2,64 Euro. -/
+/-- § 45 Abs 1 Satz 1 und Abs 2 Satz 1 MRG: die Beträge des geltenden Gesetzestextes (vor Valorisierung): 1,75, 1,32, 0,88, 0,66 und 2,64 Euro. -/
 def grundbetraege : Satz45 := ⟨175, 132, 88, 66, 264⟩
 
 /-- § 45 Abs 3 Satz 4 MRG (Anmerkungen 1 bis 5 des RIS):
@@ -260,6 +258,53 @@ def anhebung45Geschaeft (s : Satz45) (abschluss : Datum) (zulaessig bisher : Nat
 def begehrenRechtzeitig (schriftlich : Bool) (zugang zinstermin : Datum) : Bool :=
   schriftlich && Datum.le (Datum.plusMonate zugang 1) zinstermin
 
+/-- Ganze Monate von `von` bis `bis` (0, wenn `bis` vor `von` liegt, wegen der abgeschnittenen Nat-Subtraktion; ist der Tag im Monat von `bis` kleiner als der von `von`, fehlt der letzte Monat noch). -/
+def monateZwischen (von bis : Datum) : Nat :=
+  (bis.jahr * 12 + bis.monat - (von.jahr * 12 + von.monat)) - (if bis.tag < von.tag then 1 else 0)
+
+/-- Der Beginn der Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2: Die Fristen laufen »ab dem Anhebungsbegehren« (bei § 46a Abs 6 ab dem jeweiligen Begehren). Auch § 49e Abs 5 baut darauf auf. -/
+def fristbeginnAnhebung (begehren : Datum) : Datum := begehren
+
+/-- § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2 MRG:
+    @key p45/abs1/satz4
+    @key p46/abs2/satz6
+    @key p46a/abs6/satz2
+    Eine sich aus der Anhebung ergebende Unwirksamkeit des Hauptmietzinses ist innerhalb der in § 16 Abs 8 genannten Fristen ab dem Anhebungsbegehren (bei § 46a Abs 6: dem jeweiligen Begehren) gerichtlich geltend zu machen. Das Modell wendet `Mietzins.ueberpruefungRechtzeitig` an, mit den Monaten seit dem Begehren (`monateZwischen`) als Fristlauf; `monateSeitEnde` ist wie dort die Zeit seit Auflösung oder Umwandlung bei Befristung. -/
+def ueberpruefungNachAnhebung (befristet : Bool) (begehren heute : Datum) (monateSeitEnde : Option Nat) : Bool :=
+  ueberpruefungRechtzeitig befristet (monateZwischen (fristbeginnAnhebung begehren) heute) monateSeitEnde
+
+/-- Die Bereiche des Mietgegenstands für § 45 Abs 3 Satz 2. -/
+inductive Bereich where
+  /-- Die Mietzinsbildung nach § 16 Abs 2 bis 7 und 10 und die Richtwerte nach dem Richtwertgesetz. -/
+  | mietzinsbildungUndRichtwerte
+  /-- Die übrigen Bestimmungen des I. Hauptstücks. -/
+  | uebrigesHauptstueckI
+  deriving DecidableEq, Repr
+
+/-- § 45 Abs 3 Satz 2 MRG:
+    @key p45/abs3/satz2
+    Begehrt der Vermieter die Anhebung für einen in § 1 Abs 4 Z 1 genannten Mietgegenstand (`imBereichP1Abs4Z1`), gelten für die Mietgegenstände des Hauses ab »diesem Zeitpunkt« die Bestimmungen des I. Hauptstücks mit Ausnahme der Mietzinsbildung und der Richtwerte. Lesart: »dieser Zeitpunkt« ist der Zinstermin, zu dem die Anhebung begehrt wird (Satz 1); `ja`: gilt, `nein`: gilt nicht (die Ausnahme), `offen`: Satz 2 sagt nichts. -/
+def hauptstueckIAbBegehren (imBereichP1Abs4Z1 : Bool) (zinstermin tag : Datum) (b : Bereich) : Wertung :=
+  if imBereichP1Abs4Z1 && Datum.le zinstermin tag then
+    (match b with | .uebrigesHauptstueckI => ja | .mietzinsbildungUndRichtwerte => nein)
+  else offen
+
+/-- **Befund (§ 45 Abs 1 Satz 4 und Parallelstellen):** 36 volle Monate nach dem Begehren sind noch rechtzeitig, 37 nicht (unbefristet); bei Befristung gilt die längere Frist. Das Vollmonatsende: Begehren am 15. Jänner 2020, 15. Jänner 2023 ist 36 Monate, 14. Jänner 2023 erst 35. -/
+theorem ueberpruefung_nach_anhebung_grenzen :
+    monateZwischen ⟨2020, 1, 15⟩ ⟨2023, 1, 15⟩ = 36 ∧ monateZwischen ⟨2020, 1, 15⟩ ⟨2023, 1, 14⟩ = 35 ∧ monateZwischen ⟨2020, 1, 15⟩ ⟨2019, 1, 1⟩ = 0 ∧
+    ueberpruefungNachAnhebung false ⟨2020, 1, 15⟩ ⟨2023, 1, 15⟩ none = true ∧ ueberpruefungNachAnhebung false ⟨2020, 1, 15⟩ ⟨2023, 2, 15⟩ none = false ∧
+    ueberpruefungNachAnhebung true ⟨2020, 1, 15⟩ ⟨2023, 2, 15⟩ none = true ∧ ueberpruefungNachAnhebung true ⟨2020, 1, 15⟩ ⟨2023, 2, 15⟩ (some 7) = false ∧
+    fristbeginnAnhebung ⟨2020, 1, 15⟩ = ⟨2020, 1, 15⟩ := by
+  decide
+
+/-- **Befund (§ 45 Abs 3 Satz 2):** Ab dem Zinstermin gilt für die übrigen Bestimmungen des I. Hauptstücks `ja`, für Mietzinsbildung und Richtwerte `nein`; vorher oder ohne Begehren für einen Gegenstand nach § 1 Abs 4 Z 1 `offen`. -/
+theorem hauptstueck_ab_begehren_grenzen :
+    hauptstueckIAbBegehren true ⟨2024, 6, 1⟩ ⟨2024, 6, 1⟩ .uebrigesHauptstueckI = ja ∧
+    hauptstueckIAbBegehren true ⟨2024, 6, 1⟩ ⟨2024, 6, 1⟩ .mietzinsbildungUndRichtwerte = nein ∧
+    hauptstueckIAbBegehren true ⟨2024, 6, 1⟩ ⟨2024, 5, 31⟩ .uebrigesHauptstueckI = offen ∧
+    hauptstueckIAbBegehren false ⟨2024, 6, 1⟩ ⟨2024, 7, 1⟩ .uebrigesHauptstueckI = offen := by
+  decide
+
 /-- **Befund (§ 45 Abs 1):** Ein Altvertrag vom 28. Februar 1994 wird auf den Betrag der Kategorie angehoben, wenn der bisherige Zins niedriger ist; bei
     gleichem Zins nicht; ein Vertrag vom 1. März 1994 ist nicht erfasst; Abbruch hindert. Je Zeile ein Fall. -/
 theorem anhebung45_grenzen :
@@ -267,6 +312,7 @@ theorem anhebung45_grenzen :
     anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .a true 175 false = .bisherNichtNiedriger ∧
     anhebung45 grundbetraege ⟨1994, 3, 1⟩ false .a true 100 false = .nichtErfasst ∧
     anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .a true 100 true = .abbruchHindert ∧
+    anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .a true 175 true = .abbruchHindert ∧
     anhebung45 grundbetraege ⟨1994, 2, 28⟩ true .d false 100 false = .auf 175 ∧
     anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .b true 131 false = .auf 132 ∧
     anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .c true 87 false = .auf 88 ∧
@@ -381,6 +427,7 @@ theorem zins46_beispiele :
     zins46 grundbetraege true (⟨false, false, true⟩ : Eintretende) false 400 263 false = .erhoehungBis 264 ∧
     zins46 grundbetraege true (⟨false, false, true⟩ : Eintretende) false 200 200 false = .bisherNichtNiedriger ∧
     zins46 grundbetraege true (⟨false, false, true⟩ : Eintretende) false 400 100 true = .gehindertDurchErsatz ∧
+    zins46 grundbetraege true (⟨false, false, true⟩ : Eintretende) false 400 264 true = .bisherNichtNiedriger ∧
     zins46 grundbetraege false (⟨false, false, true⟩ : Eintretende) false 400 100 false = .nichtErfasst ∧
     zins46 grundbetraege true ⟨false, false, false⟩ false 400 100 false = .nichtErfasst := by
   decide
@@ -404,8 +451,9 @@ theorem hoechstbetrag_2023 : betraegeAb2023.schwelle = 447 ∧ zins46 betraegeAb
 /-- § 46a Abs 1 MRG:
     @key p46a/abs1
     Bei einem am 1. März 1994 bestehenden Hauptmietvertrag über eine Geschäftsräumlichkeit ist § 12a Abs 3 mit der Maßgabe anzuwenden, dass Änderungen
-    unberücksichtigt bleiben, die vor dem 1. Oktober 1993 eingetreten sind: Eine Änderung zählt, wenn sie nicht vor dem 1. Oktober 1993 eingetreten ist. -/
-def aenderungZaehlt (eingetreten : Datum) : Bool := !(vor eingetreten ⟨1993, 10, 1⟩)
+    unberücksichtigt bleiben, die vor dem 1. Oktober 1993 eingetreten sind: Eine Änderung zählt, wenn der Vertrag am 1. März 1994 bestand (`bestandAm1Maerz1994`), eine Geschäftsräumlichkeit betrifft (`geschaeftsraum`) und sie nicht vor dem 1. Oktober 1993 eingetreten ist. -/
+def aenderungZaehlt (bestandAm1Maerz1994 geschaeftsraum : Bool) (eingetreten : Datum) : Bool :=
+  bestandAm1Maerz1994 && geschaeftsraum && !(vor eingetreten ⟨1993, 10, 1⟩)
 
 /-- Der erste Tag der schrittweisen Anhebung: „ab dem auf den Todesfall“ (Abs 2) beziehungsweise „auf das Anhebungsbegehren folgenden 1. Jänner“ (Abs 3 bis 5). -/
 def folgenderJaenner (ereignis : Datum) : Datum := ⟨ereignis.jahr + 1, 1, 1⟩
@@ -457,8 +505,8 @@ def pachtvertragNeu (abschluss : Datum) : Anwendung := neuWennNach ⟨1994, 2, 2
     @key p46a/abs3/satz3
     Hat der Hauptmieter sein Unternehmen vor dem 1. März 1994 verpachtet und ist das Pachtverhältnis nach dem 28. Februar 1994 noch aufrecht, darf der Vermieter (bei
     niedrigerem bisherigem Zins) die schrittweise Anhebung verlangen; Satz 3: das Recht besteht nur für die Dauer des Pachtverhältnisses (`tag` nicht nach dem Pachtende). -/
-def pachtAnhebungMoeglich (verpachtetAm : Datum) (pachtEnde : Option Datum) (tag : Datum) : Bool :=
-  vor verpachtetAm maerz1994 &&
+def pachtAnhebungMoeglich (bisherNiedriger : Bool) (verpachtetAm : Datum) (pachtEnde : Option Datum) (tag : Datum) : Bool :=
+  bisherNiedriger && vor verpachtetAm maerz1994 &&
     (match pachtEnde with
      | none => true
      | some e => Datum.le maerz1994 e && Datum.le tag e)
@@ -518,7 +566,7 @@ theorem abs4_grenzen :
     Ist durch die Veräußerung des Unternehmens ohne Übergang der Hauptmietrechte vor dem 1. Jänner 1982 ein Mietverhältnis entstanden, bei dem im Innenverhältnis die
     Rechte und Pflichten auf den Erwerber übertragen wurden, darf der Vermieter (bei niedrigerem bisherigem Zins) mit schriftlichem Anhebungsbegehren die schrittweise Anhebung
     verlangen, wenn er mit dem Begehren den Erwerber als neuen Hauptmieter anerkennt (`anerkennt`). Satz 2: Mit der Anerkennung erlischt das Hauptmietverhältnis zum Veräußerer
-    (`.erlischt`; ohne Anerkennung ordnet Satz 2 nichts an: `.ungeregelt`). Ausgang: ob die Anhebung möglich ist. -/
+    (siehe `veraeussererVerhaeltnis`). Ausgang: ob die Anhebung nach dieser Bestimmung möglich ist (Wahrheitswert). -/
 def anhebungNachVeraeusserung (veraeussertAm : Datum) (innenverhaeltnisUebertragen schriftlich anerkennt bisherNiedriger : Bool) : Bool :=
   vor veraeussertAm inkraft && innenverhaeltnisUebertragen && schriftlich && anerkennt && bisherNiedriger
 
@@ -529,11 +577,12 @@ def veraeussererVerhaeltnis (anerkennt : Bool) : Wertung := ofBool anerkennt
     am 28. Februar 1994 nicht; nach dem Pachtende kein Recht; Veräußerung vor dem 1. Jänner 1982: möglich; am 1. Jänner 1982 nicht; Anerkennung beendet das Verhältnis. -/
 theorem pacht_und_veraeusserung_grenzen :
     pachtvertragNeu ⟨1994, 3, 1⟩ = .neu ∧ pachtvertragNeu ⟨1994, 2, 28⟩ = .ungeregelt ∧
-    pachtAnhebungMoeglich ⟨1994, 2, 28⟩ none ⟨2000, 1, 1⟩ = true ∧ pachtAnhebungMoeglich ⟨1994, 3, 1⟩ none ⟨2000, 1, 1⟩ = false ∧
-    pachtAnhebungMoeglich ⟨1994, 2, 28⟩ (some ⟨1994, 3, 1⟩) ⟨1994, 3, 1⟩ = true ∧
-    pachtAnhebungMoeglich ⟨1994, 2, 28⟩ (some ⟨1994, 2, 28⟩) ⟨1994, 2, 28⟩ = false ∧
-    pachtAnhebungMoeglich ⟨1994, 2, 28⟩ (some ⟨2000, 1, 1⟩) ⟨2000, 1, 2⟩ = false ∧
-    pachtAnhebungMoeglich ⟨1994, 2, 28⟩ (some ⟨2000, 1, 1⟩) ⟨2000, 1, 1⟩ = true ∧
+    pachtAnhebungMoeglich false ⟨1994, 2, 28⟩ none ⟨2000, 1, 1⟩ = false ∧
+    pachtAnhebungMoeglich true ⟨1994, 2, 28⟩ none ⟨2000, 1, 1⟩ = true ∧ pachtAnhebungMoeglich true ⟨1994, 3, 1⟩ none ⟨2000, 1, 1⟩ = false ∧
+    pachtAnhebungMoeglich true ⟨1994, 2, 28⟩ (some ⟨1994, 3, 1⟩) ⟨1994, 3, 1⟩ = true ∧
+    pachtAnhebungMoeglich true ⟨1994, 2, 28⟩ (some ⟨1994, 2, 28⟩) ⟨1994, 2, 28⟩ = false ∧
+    pachtAnhebungMoeglich true ⟨1994, 2, 28⟩ (some ⟨2000, 1, 1⟩) ⟨2000, 1, 2⟩ = false ∧
+    pachtAnhebungMoeglich true ⟨1994, 2, 28⟩ (some ⟨2000, 1, 1⟩) ⟨2000, 1, 1⟩ = true ∧
     anhebungNachVeraeusserung ⟨1981, 12, 31⟩ true true true true = true ∧ anhebungNachVeraeusserung ⟨1982, 1, 1⟩ true true true true = false ∧
     anhebungNachVeraeusserung ⟨1981, 12, 31⟩ true true false true = false ∧ anhebungNachVeraeusserung ⟨1981, 12, 31⟩ false true true true = false ∧
     anhebungNachVeraeusserung ⟨1981, 12, 31⟩ true false true true = false ∧ anhebungNachVeraeusserung ⟨1981, 12, 31⟩ true true true false = false ∧
@@ -543,7 +592,8 @@ theorem pacht_und_veraeusserung_grenzen :
 /-- **Befund (§ 46a Abs 1 und Abs 2 Satz 2, Beginn):** Eine Änderung am 30. September 1993 zählt nicht, am 1. Oktober 1993 zählt sie; die Geschäftsart wird nur bei
     Fortführung ohne Änderung berücksichtigt; die Anhebung beginnt am 1. Jänner nach dem Todestag. -/
 theorem aenderung_art_beginn :
-    aenderungZaehlt ⟨1993, 9, 30⟩ = false ∧ aenderungZaehlt ⟨1993, 10, 1⟩ = true ∧
+    aenderungZaehlt true true ⟨1993, 9, 30⟩ = false ∧ aenderungZaehlt true true ⟨1993, 10, 1⟩ = true ∧
+    aenderungZaehlt false true ⟨1993, 10, 1⟩ = false ∧ aenderungZaehlt true false ⟨1993, 10, 1⟩ = false ∧
     geschaeftsartBeruecksichtigen true false = ja ∧ geschaeftsartBeruecksichtigen true true = nein ∧
     geschaeftsartBeruecksichtigen false false = nein ∧ folgenderJaenner ⟨2030, 12, 31⟩ = ⟨2031, 1, 1⟩ := by
   decide
@@ -563,9 +613,10 @@ inductive Wirkung46b where
 /-- § 46b Satz 1 MRG:
     @key p46b/t1/satz1
     Das Anhebungsbegehren ist spätestens einen Monat vor dem Zinstermin schriftlich bekanntzugeben (`begehrenRechtzeitig`); bei schrittweiser Anhebung nach § 46a
-    Abs 2 bis 4 bewirkt ein verspätetes Begehren nicht den Verlust des Anhebungsrechts für das gesamte Kalenderjahr. -/
+    Abs 2 bis 4 bewirkt ein verspätetes Begehren nicht den Verlust des Anhebungsrechts für das gesamte Kalenderjahr. Ein formloses (nicht schriftliches) Begehren ist kein Begehren im Sinn des Satzes (`.ungeregelt`). `schrittweiseAnhebung` darf nur für Anhebungen nach § 46a Abs 2 bis 4 gesetzt werden; die schrittweise Anhebung nach Abs 5 ist von der Ausnahme nicht erfasst. -/
 def wirkung46b (schriftlich : Bool) (zugang zinstermin : Datum) (schrittweiseAnhebung : Bool) : Wirkung46b :=
-  if begehrenRechtzeitig schriftlich zugang zinstermin then .zumZinstermin
+  if !schriftlich then .ungeregelt
+  else if begehrenRechtzeitig schriftlich zugang zinstermin then .zumZinstermin
   else if schrittweiseAnhebung then .keinVerlustFuerKalenderjahr
   else .ungeregelt
 
@@ -599,7 +650,8 @@ def angehobenerMonatszins (jeQmCent flaecheHundertstelQm : Nat) : Nat := runde (
     verspätetes sonst ist ungeregelt; ohne Schriftform ist auch ein früher Zugang verspätet. -/
 theorem wirkung46b_beispiele :
     wirkung46b true ⟨2024, 5, 1⟩ ⟨2024, 6, 1⟩ false = .zumZinstermin ∧ wirkung46b true ⟨2024, 5, 2⟩ ⟨2024, 6, 1⟩ true = .keinVerlustFuerKalenderjahr ∧
-    wirkung46b true ⟨2024, 5, 2⟩ ⟨2024, 6, 1⟩ false = .ungeregelt ∧ wirkung46b false ⟨2024, 4, 1⟩ ⟨2024, 6, 1⟩ false = .ungeregelt := by
+    wirkung46b true ⟨2024, 5, 2⟩ ⟨2024, 6, 1⟩ false = .ungeregelt ∧ wirkung46b false ⟨2024, 4, 1⟩ ⟨2024, 6, 1⟩ false = .ungeregelt ∧
+    wirkung46b false ⟨2024, 4, 1⟩ ⟨2024, 6, 1⟩ true = .ungeregelt := by
   decide +kernel
 
 /-- **Befund (§ 46b Satz 2):** Höhe und Nutzfläche sind stets nötig, die Berechnung nur gegebenenfalls. -/

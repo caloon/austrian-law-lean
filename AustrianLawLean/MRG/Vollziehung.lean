@@ -24,7 +24,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 59 (0 Tre
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Z 4 nennt § 29a, den die Wohnrechtsnovelle 2000 aufgehoben hat (§ 49c Abs 1: »die Aufhebung der §§ 29a und 44«); der Verweis steht im geltenden Text. Das Modell führt die Stelle (`Stelle.p29a`), weil der Wortlaut sie nennt.
+* **Verweis auf eine aufgehobene Bestimmung (Z 4):** Z 4 nennt § 29a, den die Wohnrechtsnovelle 2000 aufgehoben hat (§ 49c Abs 1: »die Aufhebung der §§ 29a und 44«); der Verweis steht im geltenden Text. Das Modell führt die Stelle (`Stelle.p29a`), weil der Wortlaut sie nennt.
 * Z 4 nennt den „Bundesminister für Bauten und Technik“; welches Ministerium heute die Rechte des Bundes nach Art. 15 Abs. 8 B-VG wahrnimmt, sagt der Wortlaut nicht, das Modell übernimmt die Bezeichnung des Textes (`BundesRechte`).
 * Z 2 nennt »die im § 30 Abs. 2 Z 15 geregelten Bescheide der Bezirksverwaltungsbehörde«; das Modell führt sie als eine Stelle (`Stelle.bescheideP30abs2z15`), ohne § 30 Abs 2 Z 15 zu prüfen.
 
