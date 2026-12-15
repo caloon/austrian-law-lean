@@ -561,6 +561,8 @@ theorem deckel_im_ergebnis :
       = .tatbestandErfuellt rahmen278eAbs1 ∧
     ({ reist := .ja, umStraftatZuBegehen := .ja, beabsichtigteTat := some (.monate 36) } : Reise).beurteile = .tatbestandErfuellt ⟨6, 36, none⟩ ∧
     ({ reist := .ja, umStraftatZuBegehen := .ja } : Reise).beurteile = .tatbestandRahmenOffen ∧
+    ({ reist := .nein, umStraftatZuBegehen := .ja, beabsichtigteTat := some (.monate 36) } : Reise).beurteile = .keinTatbestand ∧
+    ({ reist := .ja, umStraftatZuBegehen := .nein, beabsichtigteTat := some (.monate 36) } : Reise).beurteile = .keinTatbestand ∧
     ({ reist := .nein, umStraftatZuBegehen := .ja } : Reise).beurteile = .keinTatbestand := by
   decide
 

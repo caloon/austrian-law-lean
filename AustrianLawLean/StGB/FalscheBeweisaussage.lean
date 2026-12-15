@@ -290,7 +290,8 @@ theorem beweisaussage_andere_rolle :
     { musterAussage with rolle := .andere, eid := .offen }.beurteile = .offen ∧
     { musterAussage with rolle := .andere, eid := .nein }.beurteile = .keinTatbestand ∧
     { musterAussage with rolle := .andere, eid := .ja, stelle := .ermittlungsverfahren }.beurteile = .keinTatbestand ∧
-    { musterAussage with rolle := .andere, eid := .ja, falsch := .nein }.beurteile = .keinTatbestand := by
+    { musterAussage with rolle := .andere, eid := .ja, falsch := .nein }.beurteile = .keinTatbestand ∧
+    { musterAussage with rolle := .auskunftsperson true, eid := .ja }.beurteile = .keinTatbestand := by
   decide
 
 /-- **Satz (offen ist nicht straflos):** Ohne Angaben bleibt das Ergebnis offen. -/

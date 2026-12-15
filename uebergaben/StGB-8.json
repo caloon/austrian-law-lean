@@ -1,6 +1,6 @@
 {
  "paket": "StGB-8",
- "basis": "88aa0463f0c5",
+ "basis": "e0c8a8318e7f",
  "normen": [
   {
    "kurz": "StGB",
@@ -525,14 +525,14 @@
  ],
  "judikatur": [],
  "importe": [
-  "AustrianLawLean/StGB/Wahldelikte.lean",
-  "AustrianLawLean/StGB/Staatsgewalt.lean",
+  "AustrianLawLean/StGB/Exekutionsdelikte.lean",
+  "AustrianLawLean/StGB/FalscheBeweisaussage.lean",
   "AustrianLawLean/StGB/Friedensstoerung.lean",
   "AustrianLawLean/StGB/KriminelleVereinigung.lean",
+  "AustrianLawLean/StGB/Staatsgewalt.lean",
   "AustrianLawLean/StGB/Terrorismus.lean",
   "AustrianLawLean/StGB/UnterlassungVerhinderung.lean",
-  "AustrianLawLean/StGB/FalscheBeweisaussage.lean",
-  "AustrianLawLean/StGB/Exekutionsdelikte.lean"
+  "AustrianLawLean/StGB/Wahldelikte.lean"
  ],
  "readme": [
   "| [`StGB/Wahldelikte.lean`](AustrianLawLean/StGB/Wahldelikte.lean) | §§ 262 bis 268 StGB (Wahlbehinderung, Täuschung, falsche Nachricht, Wahlbestechung, Mandatskauf, Wahlfälschung, Verhinderung, Wahlgeheimnis) als Kleene-Prüfung mit Offen-Ausgang; Wertgrenze 5 000 000 Cent; Verdrängung durch §§ 302 und 310 | `wahlbehinderung_abs1_grenzen`, `mandatskauf_wertgrenze`, `mandatskauf_abs5_verdraengt`, `faelschung_verdraengt_durch_302` |",
