@@ -9,8 +9,6 @@ Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gese
 Wer Beiträge an eine inländische Bausparkasse leistet, bekommt auf Antrag Einkommensteuer (Lohnsteuer) pauschal erstattet: ein jährlich festgesetzter Prozentsatz der Beiträge, höchstens aus 1 200 Euro, für Partner und Kinder zusätzlich je bis 1 200 Euro. Wird das
 Guthaben zu früh zurückgezahlt, ist die Erstattung zurückzufordern. Die pensionsbezogene Parallelvorschrift (§ 108a, Prozentsatz 2,75 % zuzüglich des Satzes des § 108 Abs 1) steht in `EStG.PensionsvorsorgePraemie`.
 
-**Zur Zählung der Schlüssel:** Die Gliederung der Dokumentnummer zählt die Ziffern der Abgabenerklärung (Abs 3 Z 1 bis 4) unter Abs 2: `p108/abs2/z1` bis `z4` sind Abs 3 Z 1 bis 4 (im Text verweisen Abs 2 und Abs 4 auf „Abs. 3“).
-
 Zitate:
 * **§ 108 EStG 1988:**
   * § 108 Abs 1 Satz 1: „Leistet ein unbeschränkt Steuerpflichtiger (§ 1 Abs. 2) Beiträge an eine Bausparkasse, die ihre Geschäftsleitung oder ihren Sitz im Inland hat, so wird ihm auf Antrag Einkommensteuer (Lohnsteuer) erstattet.“
@@ -33,13 +31,13 @@ Zitate:
   * § 108 Abs 2 Satz 9: „Im Kalenderjahr der Auflösung des Vertrages dürfen die in der Abgabenerklärung für die Erhöhung der Erstattung berücksichtigten Personen abweichend von den Bestimmungen des zweiten und dritten Satzes nach erfolgter Vertragsauflösung insoweit eine Einkommen(Lohn)steuererstattung geltend machen, als eine Einkommen(Lohn)steuererstattung nicht im Rahmen des aufgelösten Vertrages für sie in Anspruch genommen wurde.“
   * § 108 Abs 2 Satz 10: „Die im Jahr der Auflösung des Vertrages geltend gemachte Einkommen(Lohn) steuererstattung ist dabei gleichmäßig auf den Steuerpflichtigen und die mitberücksichtigten Personen aufzuteilen.“
   * § 108 Abs 2 Satz 11: „Im Kalenderjahr der Auflösung stehen nur so viele Zwölftel der Erstattung zu, als volle Kalendermonate bis zur Rückzahlung des Guthabens oder von Teilen desselben vergangen sind.“
-  * § 108 Abs 2 Z 1 Satz 1: „Der Steuerpflichtige hat die Erstattung auf dem amtlichen Vordruck im Wege der Bausparkasse bei der Abgabenbehörde zu beantragen und dabei zu erklären, dass die in den Abs. 1 und 2 angeführten Voraussetzungen vorliegen.“
-  * § 108 Abs 2 Z 1 Satz 2: „Diese Abgabenerklärung ist mit dem Antrag auf Abschluss des Bausparvertrages, auf Grund dessen die Einkommensteuer (Lohnsteuer) erstattet werden soll, abzugeben.“
-  * § 108 Abs 2 Z 2 Satz 1: „In der Abgabenerklärung sind die Sozialversicherungsnummer des Antragstellers und die Versicherungsnummern jener Personen, für die Erhöhungsbeträge geltend gemacht werden, anzuführen.“
-  * § 108 Abs 2 Z 2 Satz 2: „Wurde eine Sozialversicherungsnummer nicht vergeben, ist jeweils das Geburtsdatum anstelle der Sozialversicherungsnummer anzuführen.“
-  * § 108 Abs 2 Z 3: „Mit dem Todestag des Steuerpflichtigen sowie mit dem Tag der Übertragung eines Bausparvertrages bei Aufteilung ehelichen Gebrauchsvermögens und ehelicher Ersparnisse anlässlich der Scheidung, Aufhebung oder Nichtigerklärung der Ehe oder der Übertragung auf einen eingetragenen Partner bei Aufteilung des partnerschaftlichen Gebrauchsvermögens und der partnerschaftlichen Ersparnisse anlässlich der Auflösung oder Nichtigerklärung der eingetragenen Partnerschaft, verliert die Abgabenerklärung ihre Wirksamkeit.“
-  * § 108 Abs 2 Z 4 Satz 1: „Die Abgabenerklärung kann widerrufen werden; ebenso kann auf Erhöhungsbeträge (Abs. 2) verzichtet werden.“
-  * § 108 Abs 2 Z 4 Satz 2: „Sowohl der Widerruf als auch der Verzicht sind erst mit Beginn des nächstfolgenden Kalenderjahres wirksam.“
+  * § 108 Abs 3 Z 1 Satz 1: „Der Steuerpflichtige hat die Erstattung auf dem amtlichen Vordruck im Wege der Bausparkasse bei der Abgabenbehörde zu beantragen und dabei zu erklären, dass die in den Abs. 1 und 2 angeführten Voraussetzungen vorliegen.“
+  * § 108 Abs 3 Z 1 Satz 2: „Diese Abgabenerklärung ist mit dem Antrag auf Abschluss des Bausparvertrages, auf Grund dessen die Einkommensteuer (Lohnsteuer) erstattet werden soll, abzugeben.“
+  * § 108 Abs 3 Z 2 Satz 1: „In der Abgabenerklärung sind die Sozialversicherungsnummer des Antragstellers und die Versicherungsnummern jener Personen, für die Erhöhungsbeträge geltend gemacht werden, anzuführen.“
+  * § 108 Abs 3 Z 2 Satz 2: „Wurde eine Sozialversicherungsnummer nicht vergeben, ist jeweils das Geburtsdatum anstelle der Sozialversicherungsnummer anzuführen.“
+  * § 108 Abs 3 Z 3: „Mit dem Todestag des Steuerpflichtigen sowie mit dem Tag der Übertragung eines Bausparvertrages bei Aufteilung ehelichen Gebrauchsvermögens und ehelicher Ersparnisse anlässlich der Scheidung, Aufhebung oder Nichtigerklärung der Ehe oder der Übertragung auf einen eingetragenen Partner bei Aufteilung des partnerschaftlichen Gebrauchsvermögens und der partnerschaftlichen Ersparnisse anlässlich der Auflösung oder Nichtigerklärung der eingetragenen Partnerschaft, verliert die Abgabenerklärung ihre Wirksamkeit.“
+  * § 108 Abs 3 Z 4 Satz 1: „Die Abgabenerklärung kann widerrufen werden; ebenso kann auf Erhöhungsbeträge (Abs. 2) verzichtet werden.“
+  * § 108 Abs 3 Z 4 Satz 2: „Sowohl der Widerruf als auch der Verzicht sind erst mit Beginn des nächstfolgenden Kalenderjahres wirksam.“
   * § 108 Abs 4 Satz 1: „Erhöhungsbeträge (Abs. 2), die erst nach einer Antragstellung im Sinne des Abs. 3 geltend gemacht werden, sind erst ab jenem Kalenderjahr zu berücksichtigen, zu dessen Beginn die maßgeblichen Voraussetzungen gegeben waren, sofern ein entsprechender Antrag spätestens bis 31. Jänner dieses Jahres gestellt wird.“
   * § 108 Abs 4 Satz 2: „Der Steuerpflichtige hat den Wegfall der für die Erstattung bzw. für die Gewährung von Erhöhungsbeträgen maßgeblichen Voraussetzungen im Wege der Bausparkasse innerhalb eines Monats der Abgabenbehörde mitzuteilen.“
   * § 108 Abs 4 Satz 3: „Eine solche Änderung ist erst nach Ablauf des Kalenderjahres zu berücksichtigen, in dem sie eingetreten ist.“
@@ -106,8 +104,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 ## Nicht modelliert
 
-* @nicht-modelliert p108/abs2/z1/satz1: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
-* @nicht-modelliert p108/abs2/z1/satz2: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
+* @nicht-modelliert p108/abs3/z1/satz1: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
+* @nicht-modelliert p108/abs3/z1/satz2: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
 * @nicht-modelliert p108/abs5/satz1: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz2: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
 * @nicht-modelliert p108/abs5/satz3: Verfahren der Erstattung über die Bausparkasse und das Finanzamt für Großbetriebe (Organisation, Datenmeldung, Verordnungsermächtigung)
@@ -130,7 +128,7 @@ namespace AustrianLawLean.EStG.Bausparpraemie
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 
-/-- Die Angabe zur Person in der Abgabenerklärung (Abs 2 Z 2). -/
+/-- Die Angabe zur Person in der Abgabenerklärung (Abs 3 Z 2). -/
 inductive Personenkennung where
   /-- Die Sozialversicherungsnummer (bei Erhöhungsbeträgen: die Versicherungsnummer). -/
   | versicherungsnummer
@@ -346,9 +344,9 @@ theorem eigene_erstattung_beispiele :
     eigeneErstattungZulaessig true false 1800 0 = 0 ∧ eigeneErstattungZulaessig false false 1800 0 = 1800 ∧
     eigeneErstattungZulaessig true true 1800 500 = 1300 ∧ eigeneErstattungZulaessig true true 1800 2000 = 0 ∧ eigeneErstattungZulaessig false true 1800 500 = 1800 := by decide
 
-/-- § 108 Abs 2 Z 2: Anzugeben sind die Sozialversicherungsnummer des Antragstellers und die Versicherungsnummern der Personen mit Erhöhungsbeträgen; wurde eine Sozialversicherungsnummer nicht vergeben, ist jeweils das Geburtsdatum anzugeben.
-    @key p108/abs2/z2/satz1
-    @key p108/abs2/z2/satz2 -/
+/-- § 108 Abs 3 Z 2: Anzugeben sind die Sozialversicherungsnummer des Antragstellers und die Versicherungsnummern der Personen mit Erhöhungsbeträgen; wurde eine Sozialversicherungsnummer nicht vergeben, ist jeweils das Geburtsdatum anzugeben.
+    @key p108/abs3/z2/satz1
+    @key p108/abs3/z2/satz2 -/
 def anzugebendeKennung (versicherungsnummerVergeben : Bool) : Personenkennung :=
   if versicherungsnummerVergeben then .versicherungsnummer else .geburtsdatum
 
@@ -375,15 +373,15 @@ theorem aufteilung_geht_auf (e n a r : Nat) (h : aufteilung e n = some (a, r)) :
 /-! ## Abs 3 Z 3 und 4: Wirksamkeit der Abgabenerklärung -/
 
 /-- § 108 Abs 3 Z 3: Mit dem Todestag des Steuerpflichtigen und mit dem Tag der Übertragung des Bausparvertrages bei Aufteilung nach Scheidung oder Auflösung der eingetragenen Partnerschaft verliert die Abgabenerklärung ihre Wirksamkeit: am Tag des Ereignisses ist sie nicht mehr wirksam.
-    @key p108/abs2/z3 -/
+    @key p108/abs3/z3 -/
 def erklaerungWirksam (tag : Datum) (ereignis : Option Datum) : Bool :=
   match ereignis with
   | none => true
   | some e => tag.lt e
 
 /-- § 108 Abs 3 Z 4: Widerruf und Verzicht sind erst mit Beginn des nächstfolgenden Kalenderjahres wirksam: der erste wirksame Tag.
-    @key p108/abs2/z4/satz1
-    @key p108/abs2/z4/satz2 -/
+    @key p108/abs3/z4/satz1
+    @key p108/abs3/z4/satz2 -/
 def wirksamAb (erklaerungsjahr : Nat) : Datum := ⟨erklaerungsjahr + 1, 1, 1⟩
 
 /-- **Satz (Wirksamkeit):** Ohne Ereignis bleibt die Erklärung wirksam; am Todestag nicht mehr, am Tag davor noch; Widerruf 2026: wirksam ab 1. Jänner 2027. -/
