@@ -279,8 +279,10 @@ def rangliste_html(umfang: dict, stand: dict, n: int = 20, mindest: int = 30) ->
     )
 
 
-def interaktiv(umfang: dict, stand: dict, seiten: dict[str, str] | None = None) -> str:
-    """Block für die Webseite: Treemap mit Hover, Klick-Zoom und Suche, in reinem HTML/JS ohne Fremdbibliothek."""
+def karte_daten(umfang: dict, stand: dict, seiten: dict[str, str] | None = None) -> dict:
+    """Die Daten der Treemap: Stand und je Gesetz `[Kreis, Gesetzesnummer, Titel, Dokumente, im Modell, Kürzel]`, dazu `d`
+    (Gesetzesnummer → Detailseite). Im Bau mit Python stehen sie in der Seite, im Bau mit Astro als eigene Datei
+    `umfang-karte.json`, die `web/src/scripts/umfangkarte.ts` erst lädt, wenn die Karte sichtbar wird."""
     gesetze = umfang["gesetze"]
     vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
     deckung, namen, _ = abgedeckt(stand, vorhanden)
@@ -290,7 +292,12 @@ def interaktiv(umfang: dict, stand: dict, seiten: dict[str, str] | None = None) 
     kopf = {"stand": umfang.get("stand"), "gesetze": zeilen}
     if seiten:  # Gesetze mit Detailseite (Bund): Gesetzesnummer -> Seite, für den Link „Paragraph für Paragraph“
         kopf["d"] = seiten
-    daten = json.dumps(kopf, ensure_ascii=False, separators=(",", ":"))
+    return kopf
+
+
+def interaktiv(umfang: dict, stand: dict, seiten: dict[str, str] | None = None) -> str:
+    """Block für die Webseite: Treemap mit Hover, Klick-Zoom und Suche, in reinem HTML/JS ohne Fremdbibliothek."""
+    daten = json.dumps(karte_daten(umfang, stand, seiten), ensure_ascii=False, separators=(",", ":"))
     seite = SEITE_HTML.replace("__LEGENDE__", legende_html()).replace("__DATEN__", daten.replace("</", "<\\/"))
     return seite + rangliste_html(umfang, stand)
 

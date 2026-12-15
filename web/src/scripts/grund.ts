@@ -1,6 +1,7 @@
 // Grundmodul jeder Seite (aus site/seite.js, konzepte/astro-umstieg.md Abschnitt 3e): Inhaltsverzeichnis, Menü, Hell/Dunkel,
 // Suchfeld und gestapelte Tabellen. Alles Weitere lädt es nur, wenn die Seite es braucht: den Code der Suche beim ersten Fokus,
-// Sortieren und Filtern bei Tabellen mit Klasse `sortierbar`, die Bildansicht bei Bildern im Text, die Beispiele der Startseite.
+// Sortieren und Filtern bei Tabellen mit Klasse `sortierbar`, die Bildansicht bei Bildern im Text, die Beispiele der Startseite,
+// die Umfangskarte samt Daten, wenn sie sichtbar wird.
 // Ohne JavaScript bleiben Menü und alle Seiten benutzbar.
 const basis = import.meta.env.BASE_URL;
 const menue = document.getElementById('menue')!;
@@ -81,3 +82,12 @@ const sortierbar = document.querySelectorAll<HTMLTableElement>('table.sortierbar
 if (sortierbar.length) import('./tabelle').then((m) => m.einrichten(sortierbar));
 const beispiele = document.getElementById('beispiele');
 if (beispiele) import('./beispiele').then((m) => m.einrichten(beispiele));
+const karte = document.getElementById('umfang-karte');
+if (karte?.dataset.daten) {  // Umfangskarte: Skript und Daten erst, wenn sie sichtbar wird
+  const beobachter = new IntersectionObserver((e) => {
+    if (!e.some((x) => x.isIntersecting)) return;
+    beobachter.disconnect();
+    import('./umfangkarte').then((m) => m.einrichten(karte));
+  }, { rootMargin: '200px' });
+  beobachter.observe(karte);
+}

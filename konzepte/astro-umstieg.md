@@ -7,7 +7,8 @@
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
 > Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
 > Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
-> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 hat begonnen: Die Skripte sind Module mit Lazy Loading, die Rechner sind gegen Lean getestet (Abschnitte 17, 18). Veröffentlicht wird weiter
+> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 ist umgesetzt: Die Skripte sind Module mit Lazy Loading, die Rechner sind gegen Lean getestet, die Umfangskarte lädt ihre
+> Daten nach (Abschnitte 17 bis 19). Als Nächstes U5 (Umschalten). Veröffentlicht wird weiter
 > der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
@@ -420,7 +421,7 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
   Grundmodul aus `_astro/`. `site/build.py --daten` kopiert `seite.js` nicht mehr nach `web/.daten/statisch`.
 * **Geprüft im Browser** (Vorschau): Suche, Hell/Dunkel, Sortieren und Filtern auf `gesetze/alle.html`, Bildansicht auf
   `diagramme/ablaeufe.html`, die drei Rechner und ihre Reiter; nachgeladen wurden jeweils nur die nötigen Module.
-* **Noch offen in U4:** Test der Rechner gegen Lean-Werte (Abschnitt 18); Umfangskarte mit nachgeladenen Daten.
+* **Noch offen in U4:** Test der Rechner gegen Lean-Werte (Abschnitt 18); Umfangskarte mit nachgeladenen Daten (Abschnitt 19).
 
 ## 18. U4, zweiter Teil: Rechner der Startseite gegen Lean getestet (15. 12. 2026)
 
@@ -435,3 +436,18 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Mutanten** (von Hand): `≥` statt `>` bei den zwei Dritteln, `<` statt `≤` beim Drittel aller Anteile, eine verschobene Tarifgrenze
   fallen auf; `>` statt `≥` an der oberen Grenze des Zuschlags ist gleichwertig (der Zuschlag ist dort ohnehin null).
 * **Gleichstand:** unverändert (alle Seiten gleich, Abweichungen nur die aus Abschnitt 17).
+
+## 19. U4, dritter Teil: Umfangskarte mit nachgeladenen Daten (15. 12. 2026)
+
+* **Python:** `karte_daten` in `tools/umfang_karte.py` liefert die Daten der Treemap (bisher nur ins HTML geschrieben).
+  `umfang_karte_block(astro=True)` setzt im zweiten Durchgang einen Einschub `umfangKarte` (Pfad der Daten und die Rangliste als
+  HTML) und legt die Daten in `DATEN_UMFANG`; `daten_schreiben` schreibt sie als `web/.daten/statisch/umfang-karte.json`.
+* **Astro:** `web/src/components/Umfangskarte.astro` (Gerüst, Stil und Legende wie bisher, ohne eingebettete Daten);
+  `web/src/scripts/umfangkarte.ts` (das Skript aus `SEITE_HTML`, als Modul). `grund.ts` lädt Skript und Daten, wenn die Karte
+  sichtbar wird (`IntersectionObserver`).
+* **Größe:** `karte.html` 11 KB statt 1,75 MB; die Daten (1,7 MB, auf dem Server meist komprimiert ausgeliefert) kommen nur, wenn
+  jemand die Karte ansieht. Ohne JavaScript steht wie bisher das Bild `umfang.svg` auf der Seite.
+* **Gleichstand:** alle Seiten gleich; neue gewollte Abweichungen in `ERWARTET`: `umfang-karte.json` nur in NEU, der Anker
+  `uk-daten` (das Skript mit den eingebetteten Daten) nur in ALT.
+* **Geprüft im Browser:** Karte zeichnet (rund 19 000 Kästen), Suche („abgb“: 3 Treffer), Klick auf ein Gesetz zeigt Einzelheiten
+  mit Link ins RIS und auf die Seite des Gesetzes, die Summe unter der Legende stimmt.
