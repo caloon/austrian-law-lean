@@ -14,7 +14,7 @@ const seiten = defineCollection({
     titel: z.string().min(1),
     aktuell: z.string(),   // die Hauptseite im Menü
     bereich: z.string(),   // ihr Name im Menü (für die Suche)
-    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle']),
+    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle', 'steuern']),
     body: z.string().optional(),
   }).refine((s) => (s.art === 'text') === (s.body !== undefined), 'body genau bei Seiten der Art „text“'),
 });
@@ -68,4 +68,28 @@ const allgemein = defineCollection({
   }),
 });
 
-export const collections = { seiten, allgemein, gesetze, gesetzeAlle };
+// Seiten steuern/<gruppe>.html (`steuern_daten` in site/build.py). Felder mit `Html` am Ende des Kommentars sind maskiertes HTML aus
+// Python mit Links auf Dokumentnummern des RIS; alles andere ist reiner Text.
+const steuern = defineCollection({
+  loader: glob({ pattern: '*.json', base: '.daten/steuern' }),
+  schema: z.object({
+    pfad: z.string().regex(/^steuern\/[a-z0-9-]+\.html$/), gruppe: z.string(),
+    n: z.number().int().positive(), modelliert: z.number().int().nonnegative(),
+    abschnitte: z.array(z.object({
+      anker: z.string().nullable(), kopf: z.string().nullable(),
+      zeilen: z.array(z.object({
+        name: z.string(), volksmund: z.array(z.string()),
+        belege: z.string().nullable(),    // Html
+        anmerkung: z.string().nullable(), // Html
+        quelle: z.string(),               // Html
+        grundlage: z.array(z.object({ href: z.url(), text: z.string() })),
+        satz: z.object({ kurz: z.string(), rest: z.string().nullable() }).nullable(),  // Html
+        erhebung: z.string().nullable(),  // Html
+        module: z.array(z.object({ name: z.string(), href: z.string() })),
+        satzname: z.object({ name: z.string(), href: z.string().nullable() }).nullable(),
+      })).min(1),
+    })).min(1),
+  }),
+});
+
+export const collections = { seiten, allgemein, gesetze, gesetzeAlle, steuern };

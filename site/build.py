@@ -1147,18 +1147,24 @@ def steuern_laender(zeilen: list[dict]) -> str:
     return "\n".join(teile)
 
 
+def satz_teilen(text: str, grenze: int = 60) -> tuple[str, str | None]:
+    """Teilt eine lange Satz-/Betragsangabe in Vorschau (rund zwei Zeilen) und Rest; kurze bleiben ganz."""
+    if len(text) <= grenze:
+        return text, None
+    schnitt = max(text.rfind(" ", 30, grenze), text.rfind(";", 30, grenze), text.rfind(",", 30, grenze))
+    if schnitt < 30:
+        schnitt = grenze
+    return text[:schnitt].rstrip(" ,;:"), text[schnitt:].lstrip()
+
+
 def kuerze_satz(text: str, grenze: int = 60) -> str:
     """Zeigt bei langen Satz-/Betragsangaben nur ~2 Zeilen Vorschau und klappt den Rest per „mehr …“ auf."""
     e = html.escape
     if not text:
         return '<span class="leer">nicht angegeben</span>'
-    if len(text) <= grenze:
-        return e(text)
-    schnitt = max(text.rfind(" ", 30, grenze), text.rfind(";", 30, grenze), text.rfind(",", 30, grenze))
-    if schnitt < 30:
-        schnitt = grenze
-    kurz = text[:schnitt].rstrip(" ,;:")
-    rest = text[schnitt:].lstrip()
+    kurz, rest = satz_teilen(text, grenze)
+    if rest is None:
+        return e(kurz)
     return (f'{e(kurz)} …'
             f'<details class="satz-mehr"><summary>mehr …</summary><p>{e(rest)}</p></details>')
 
@@ -1184,6 +1190,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
                 modell += f'<br><span class="satzname">Definition oder Satz: <code>{e(z["satzname"])}</code></span>'
         else:
             modell = '<span class="leer">nicht modelliert</span>'
+        im_modell = "modelliert" if z["module"] else "nicht modelliert"   # Auswahlfilter der Spalte (site/seite.js)
         auch = ""
         belege = ""
         if z.get("volksmund"):
@@ -1200,10 +1207,67 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
             f'<td>{grundlage}</td>'
             f'<td>{satz}</td>'
             f'<td>{erhebung}</td>'
-            f'<td>{modell}</td></tr>')
-    return ('<table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
-            '<th>Satz oder Betrag</th><th>Erhebung und Ertrag</th><th>Im Modell</th></tr></thead><tbody>'
-            + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
+            f'<td data-wahl="{im_modell}">{modell}</td></tr>')
+    return (STEUERN_KOPF + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
+
+
+# Kopf der Steuertabellen: sortier- und filterbar (site/seite.js, AGENTS.md 3c); dasselbe in web/src/pages/steuern/[gruppe].astro
+STEUERN_KOPF = ('<table class="steuern sortierbar"><thead><tr><th data-filter="text">Name</th><th data-filter="text">Rechtsgrundlage</th>'
+                '<th data-filter="text">Satz oder Betrag</th><th data-filter="text">Erhebung und Ertrag</th>'
+                '<th data-filter="wahl">Im Modell</th></tr></thead><tbody>')
+
+
+def ris_text(text: str, davor: str = " ") -> str:
+    """Freitext als HTML mit Links auf Dokumentnummern des RIS, wie ihn `ris_links` im Fluss der Seite setzt (`davor`: das
+    Zeichen vor dem Text im alten HTML, es entscheidet, ob eine Nummer am Anfang verlinkt wird)."""
+    return ris_links(davor + html.escape(text))[len(davor):]
+
+
+def steuer_zeile_daten(z: dict, modul_seiten: dict[str, str], pfad: str) -> dict:
+    """Eine Zeile der Steuertabelle als Daten für Astro (konzepte/astro-umstieg.md, U3). Freitext kommt als HTML mit RIS-Links,
+    der Name aus `satzname` mit dem Ziel in der API, aufgelöst wie im HTML (`api_links` über dieselbe Zeile)."""
+    if RIS_NR.search(z["name"]):
+        raise SystemExit(f"FEHLER (Steuern): Dokumentnummer im Namen {z['name']!r}; der Bau mit Astro verlinkt sie dort nicht")
+    satzname = None
+    if z["module"] and z["satzname"]:
+        zeile = api_links(steuern_tabelle([z], modul_seiten), "", pfad)
+        m = re.search(r'<a class="apiref" href="([^"]+)"><code>' + re.escape(html.escape(z["satzname"])) + "</code>", zeile)
+        satzname = {"name": z["satzname"], "href": html.unescape(m.group(1)) if m else None}
+    kurz, rest = satz_teilen(z["satz"]) if z["satz"] else ("", None)
+    return {
+        "name": z["name"], "volksmund": z.get("volksmund") or [],
+        "belege": "; ".join(ris_text(q, " ") for q in z["volksmund_quelle"]) if z.get("volksmund") else None,
+        "anmerkung": ris_text(z["anmerkung"], ">") if z["anmerkung"] else None,
+        "quelle": ris_text(z["quelle"], " "),
+        "grundlage": [{"href": g["url"], "text": f'{g["kurz"]} {g["norm"]}'} for g in z["grundlage"]],
+        "satz": {"kurz": ris_text(kurz, ">"), "rest": ris_text(rest, ">") if rest is not None else None} if z["satz"] else None,
+        "erhebung": ris_text(z["erhebung"], ">") if z["erhebung"] else None,
+        "module": [{"name": m.removeprefix("AustrianLawLean/").removesuffix(".lean"),
+                    "href": modul_seiten.get(m.removeprefix("AustrianLawLean/"), f"{REPO}/blob/main/{m}")} for m in z["module"]],
+        "satzname": satzname,
+    }
+
+
+def steuern_daten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict]:
+    """Die Seiten `steuern/<gruppe>.html` als Daten (wie `steuern_seiten`)."""
+    seiten = []
+    for gruppe in STEUER_GRUPPEN:
+        drin = [z for z in zeilen if z["gruppe"] == gruppe]
+        if not drin:
+            continue
+        pfad = f"steuern/{slugify(gruppe)}.html"
+        def abschnitt(zs: list[dict], land: str | None) -> dict:
+            return {"anker": slugify(land) if land else None,
+                    "kopf": ("Bundesweit, Bundesgesetze" if land == "Bundesweit" else land) if land else None,
+                    "zeilen": [steuer_zeile_daten(z, modul_seiten, pfad) for z in sorted(zs, key=lambda x: x["name"])]}
+        if gruppe in STEUER_LAND_GRUPPEN:
+            abschnitte = [abschnitt([z for z in drin if z["land"] == land], land) for land in STEUER_LAENDER
+                          if any(z["land"] == land for z in drin)]
+        else:
+            abschnitte = [abschnitt(drin, None)]
+        seiten.append({"id": slugify(gruppe), "pfad": pfad, "gruppe": gruppe, "n": len(drin),
+                       "modelliert": sum(1 for z in drin if z["module"]), "abschnitte": abschnitte})
+    return seiten
 
 
 def steuern_seiten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict]:
@@ -1345,6 +1409,7 @@ SUCHE: list[list[str]] = []
 # wer die Seite in Astro baut: "text" mit dem HTML-Fragment aus Python, sonst eine eigene Route aus eigenen Daten (U3).
 DATEN_SEITEN: list[dict] = []
 DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
+DATEN_STEUERN: list[dict] = []   # je Steuergruppe eine Seite (steuern_daten)
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
@@ -1747,6 +1812,9 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     (ziel / "gesetze").mkdir(exist_ok=True)
     for g in DATEN_GESETZE["gesetze"]:
         (ziel / "gesetze" / f"{g['id']}.json").write_text(json.dumps(g, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ziel / "steuern").mkdir(exist_ok=True)
+    for s in DATEN_STEUERN:
+        (ziel / "steuern" / f"{s['id']}.json").write_text(json.dumps(s, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
 
@@ -1834,6 +1902,8 @@ def main() -> None:
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
     steuer_liste = steuern_seiten(steuer_zeilen, modul_seiten)
+    if a.daten is not None:
+        DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
 
     for quelle, ausgabe in SEITEN:
         text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
@@ -1898,7 +1968,9 @@ def main() -> None:
                 assert aus is not None
                 ziel = aus / e["rel_url"]
                 ziel.parent.mkdir(parents=True, exist_ok=True)
-                ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../", pfad=e["rel_url"]), encoding="utf-8")
+                art = "steuern" if aktuell == "steuern.html" else "text"
+                ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../", pfad=e["rel_url"], art=art),
+                                encoding="utf-8")
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:
