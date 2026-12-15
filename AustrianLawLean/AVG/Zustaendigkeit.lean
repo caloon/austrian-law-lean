@@ -51,11 +51,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung in den gelesenen Ste
 * **Das AVG füllt nur Lücken (`oertlich_nach_vorschrift`, `sachlich_nach_vorschrift`):** Bestimmen die Verwaltungsvorschriften die Zuständigkeit, sagt das Modell nichts anderes; § 2 AVG und § 3 AVG greifen nur, „soweit“ sie schweigen.
 * **Die Stufenleiter des § 3 Z 3 (`z3_leiter_beispiele`):** Die erste Stufe, für die ein Zuständigkeitsgrund vorliegt, entscheidet. Fehlt jede Stufe, ist die Behörde nach dem Anlass zum Einschreiten zuständig (`z3_ohne_grund_anlass`); ist auch das nicht bestimmbar, die oberste Behörde (`z3_ohne_anlass_oberste`).
 * **Gefahr im Verzug schlägt die Leiter (`gefahr_schlaegt_leiter`):** Bei feststehender Gefahr im Verzug gilt der Anlass auch dann, wenn ein Wohnsitz bekannt ist; bei feststehend keiner Gefahr bleibt es bei der Leiter (`keine_gefahr_leiter`); bei offener Gefahr ist das Ergebnis nur dann offen, wenn die Antwort davon abhängt (`oertlich_monoton`, `gefahr_offen_nur_wenn_grund`).
-* **Vereinbarung ändert nichts (`vereinbarung_aendert_nichts`):** § 6 Abs 2 AVG.
 * **Eine unzuständige Behörde behandelt nie selbst (`unzustaendig_nie_selbst`, `zustaendig_selbst`).**
 * **Mehrere Behörden (`mehrere_stufen`):** Einvernehmen, dann Oberbehörde, dann gemeinsame Oberbehörde; ohne Oberbehörde bleibt das ausdrücklich ungeregelt (`ohne_oberbehoerde_ungeregelt`), nicht „keine Zuständigkeit“.
 
-**Annahmen:** Welche Verwaltungsvorschriften die Zuständigkeit bestimmen und ob es eine Bundes- oder Landesangelegenheit ist, liefert der Aufrufer als Tatsache. „Gefahr im Verzug“ und „notwendig“ sind unbestimmte Rechtsbegriffe und daher Wertungen ohne Voreinstellung. Die Rangfolge des § 3 Z 3 ist so modelliert, dass Gefahr im Verzug die Leiter überspringt („wenn aber keiner dieser Zuständigkeitsgründe in Betracht kommen kann oder Gefahr im Verzug ist, nach dem Anlaß zum Einschreiten“); zu dieser Lesart habe ich keine Rechtsprechung gelesen. Behörden sind im Modell Zahlen (Kennungen).
+**Annahmen:** Welche Verwaltungsvorschriften die Zuständigkeit bestimmen und ob es eine Bundes- oder Landesangelegenheit ist, liefert der Aufrufer als Tatsache. „Gefahr im Verzug“ und „notwendig“ sind unbestimmte Rechtsbegriffe und daher Wertungen ohne Voreinstellung. Die Rangfolge des § 3 Z 3 ist so modelliert, dass Gefahr im Verzug die Leiter überspringt („wenn aber keiner dieser Zuständigkeitsgründe in Betracht kommen kann oder Gefahr im Verzug ist, nach dem Anlaß zum Einschreiten“); zu dieser Lesart habe ich keine Rechtsprechung gelesen. Behörden sind im Modell Zahlen (Kennungen). Dass mehrere Behörden örtlich zuständig sind und die Verwaltungsvorschriften dazu nichts anderes bestimmen (§ 4 Abs 1), ist eine Tatsache des Aufrufers (`nichtsAnderesBestimmt`).
 
 ## Nicht modelliert
 
@@ -63,6 +62,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung in den gelesenen Ste
 * Der Zeitpunkt, auf den es für die Zuständigkeit ankommt (RS0105556, RS0105555), und der Zuständigkeitsübergang nach § 73 Abs 2 AVG (anderes Paket).
 * Der Verfahrensablauf einer Entscheidung über einen Zuständigkeitsstreit (§ 5 Abs 1): Das Modell gibt nur an, wer entscheidet.
 * @nicht-modelliert p1/t1: Verweisvorschrift; die Zuständigkeit richtet sich nach den Vorschriften, im Modell der Ausgang `nachVorschrift`. Welche Vorschrift gilt, regelt anderes Recht.
+* @nicht-modelliert p6/abs2: Dass eine Vereinbarung der Parteien die Zuständigkeit weder begründet noch ändert, ist keine Rechenregel (die gesetzliche Zuständigkeit steht ohnehin fest; eine Funktion, die ihre Eingabe zurückgibt, würde nichts prüfen).
 * @nicht-modelliert p6/abs1: Die Pflicht, Anbringen „ohne unnötigen Aufschub“ weiterzuleiten, hat keine Zahl; das Modell hält nur die Art der Behandlung fest.
 
 Keine Rechtsauskunft. Siehe README.
@@ -257,6 +257,8 @@ theorem oertlich_monoton (v : Bool) (a : Sachart) (l : Z3Lage) : Monoton (oertli
 
 /-- Wer bei mehreren örtlich zuständigen Behörden vorgeht. -/
 inductive Mehrere where
+  /-- Die Verwaltungsvorschriften bestimmen etwas anderes: § 4 Abs 1 und 2 greifen nicht. -/
+  | andersBestimmt
   /-- Abs 1: die Behörden gehen einvernehmlich vor. -/
   | einvernehmlich
   /-- Abs 2 erster Teil: Die Zuständigkeit geht auf die sachlich in Betracht kommende Oberbehörde über. -/
@@ -271,6 +273,8 @@ inductive Mehrere where
 
 /-- Die Tatsachen für § 4 Abs 1 und 2. -/
 structure MehrereLage where
+  /-- Mehrere Behörden sind örtlich zuständig und die Verwaltungsvorschriften bestimmen für diesen Fall nichts anderes (Abs 1, Vorbehalt anderer Bestimmungen). -/
+  nichtsAnderesBestimmt : Bool
   /-- Die Behörden kommen zu einem Einvernehmen. -/
   einvernehmen : Bool
   /-- Es gibt eine sachlich in Betracht kommende Oberbehörde. -/
@@ -285,7 +289,8 @@ structure MehrereLage where
     @key p4/abs1
     @key p4/abs2 -/
 def mehrere (l : MehrereLage) : Mehrere :=
-  if l.einvernehmen then .einvernehmlich
+  if !l.nichtsAnderesBestimmt then .andersBestimmt
+  else if l.einvernehmen then .einvernehmlich
   else if !l.oberbehoerdeVorhanden then .keineOberbehoerde
   else if !l.verschiedeneOberbehoerden then .oberbehoerde
   else if l.oberbehoerdenEinig then .verschiedeneOberbehoerdenEinig
@@ -294,17 +299,23 @@ def mehrere (l : MehrereLage) : Mehrere :=
 /-- **Satz (jede Stufe, beidseitig):** Mit Einvernehmen entscheiden die Behörden selbst; ohne Einvernehmen die Oberbehörde; ohne Einigung auch der Oberbehörden die gemeinsame; ohne Oberbehörde bleibt es
     ungeregelt. -/
 theorem mehrere_stufen :
-    mehrere { einvernehmen := true, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := true, oberbehoerdenEinig := false } = .einvernehmlich ∧
-    mehrere { einvernehmen := false, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := false, oberbehoerdenEinig := false } = .oberbehoerde ∧
-    mehrere { einvernehmen := false, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := true, oberbehoerdenEinig := true } =
+    mehrere { nichtsAnderesBestimmt := true, einvernehmen := true, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := true, oberbehoerdenEinig := false } = .einvernehmlich ∧
+    mehrere { nichtsAnderesBestimmt := true, einvernehmen := false, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := false, oberbehoerdenEinig := false } = .oberbehoerde ∧
+    mehrere { nichtsAnderesBestimmt := true, einvernehmen := false, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := true, oberbehoerdenEinig := true } =
       .verschiedeneOberbehoerdenEinig ∧
-    mehrere { einvernehmen := false, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := true, oberbehoerdenEinig := false } =
+    mehrere { nichtsAnderesBestimmt := true, einvernehmen := false, oberbehoerdeVorhanden := true, verschiedeneOberbehoerden := true, oberbehoerdenEinig := false } =
       .gemeinsameOberbehoerde := by
   decide
 
+/-- **Satz (Abs 1, Vorrang anderer Bestimmungen):** Bestimmen die Verwaltungsvorschriften etwas anderes, greift weder das Einvernehmen noch die Oberbehörde. -/
+theorem anders_bestimmt_geht_vor (e o v g : Bool) :
+    mehrere { nichtsAnderesBestimmt := false, einvernehmen := e, oberbehoerdeVorhanden := o, verschiedeneOberbehoerden := v, oberbehoerdenEinig := g } =
+      .andersBestimmt := by
+  rfl
+
 /-- **Satz (RS0116484):** Ohne sachlich in Betracht kommende Oberbehörde geht ohne Einvernehmen nichts über; das Modell sagt „ungeregelt“ und nicht „unzuständig“. -/
 theorem ohne_oberbehoerde_ungeregelt (v e : Bool) :
-    mehrere { einvernehmen := false, oberbehoerdeVorhanden := false, verschiedeneOberbehoerden := v, oberbehoerdenEinig := e } =
+    mehrere { nichtsAnderesBestimmt := true, einvernehmen := false, oberbehoerdeVorhanden := false, verschiedeneOberbehoerden := v, oberbehoerdenEinig := e } =
       .keineOberbehoerde := by
   cases v <;> cases e <;> rfl
 
@@ -419,19 +430,6 @@ theorem behandlung_monoton (w : Weg) : Monoton (fun z => behandlung z w) := by
   rcases h with rfl | rfl
   · exact Or.inl rfl
   · exact Or.inr rfl
-
-/-- § 6 Abs 2 AVG: Die zuständige Behörde (Kennung) ist die, die sich aus dem Gesetz ergibt; eine Vereinbarung der Parteien (`vereinbart`) begründet oder ändert die Zuständigkeit
-    weder, die Wirkung der Vereinbarung ist null (`vereinbarung_aendert_nichts`).
-    @key p6/abs2 -/
-def zustaendigeBehoerde (gesetzlich : Nat) (_vereinbart : Option Nat) : Nat := gesetzlich
-
-/-- **Satz (§ 6 Abs 2):** Welche Behörde die Parteien vereinbaren, ändert nichts. -/
-theorem vereinbarung_aendert_nichts (g : Nat) (v w : Option Nat) : zustaendigeBehoerde g v = zustaendigeBehoerde g w := by
-  rfl
-
-/-- **Beispiel (Nicht-Leerheit):** Behörde 7 ist gesetzlich zuständig; die Parteien vereinbaren Behörde 9; es bleibt bei 7. -/
-theorem vereinbarung_beispiel : zustaendigeBehoerde 7 (some 9) = 7 := by
-  rfl
 
 end AustrianLawLean.AVG.Zustaendigkeit
 

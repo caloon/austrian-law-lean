@@ -64,7 +64,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Löschung der Aufzeichnung (`loeschung_grenzfaelle`):** Frühestens nach einem Monat, gerechnet ab Ablauf der Einwendungsfrist (bei beantragter Zustellung) oder ab der Übertragung.
 * **Beweiskraft (`beweiskraft_beispiele`):** Volle Beweiskraft nur für eine Niederschrift gemäß § 14, soweit keine Einwendungen erhoben sind; der Gegenbeweis bleibt zulässig (`gegenbeweis_bei_voller_beweiskraft`). Für erhobene Einwendungen trifft Satz 1 keine Aussage (`einwendungen_nichtErfasst`).
 
-**Annahmen:** Zeitpunkte sind Tage (`AVG.Fristen.Tag`); die Löschung „frühestens einen Monat nach“ ist so gelesen, dass die Monatsfrist nach § 32 Abs 2 AVG am Ende des Einwendungs- oder Übertragungstags beginnt und die Löschung ab dem Folgetag des Fristendes zulässig ist (eine andere Lesart, die den Fristendtag selbst zulässt, ist nicht belegt). Ob eine Änderung „erheblich“ ist, ob ein Anbringen zu protokollieren „erforderlich“ ist und der Anlass für eine Niederschrift sind Wertungen. Die Beteiligten sind als Zahl modelliert.
+**Annahmen:** Die Unterschriftenlage muss stimmig sein (die Zahl der Unterschriften übersteigt nicht die der Beteiligten; haben alle unterschrieben, so auch der anwesende Antragsteller); sonst ist das Ergebnis `eingabeUnstimmig`. Zeitpunkte sind Tage (`AVG.Fristen.Tag`); die Löschung „frühestens einen Monat nach“ ist so gelesen, dass die Monatsfrist nach § 32 Abs 2 AVG am Ende des Einwendungs- oder Übertragungstags beginnt und die Löschung ab dem Folgetag des Fristendes zulässig ist (eine andere Lesart, die den Fristendtag selbst zulässt, ist nicht belegt). Ob eine Änderung „erheblich“ ist, ob ein Anbringen zu protokollieren „erforderlich“ ist und der Anlass für eine Niederschrift sind Wertungen. Die Beteiligten sind als Zahl modelliert.
 
 ## Nicht modelliert
 
@@ -286,6 +286,8 @@ structure Unterschriftenlage where
 
 /-- Ergebnis der Prüfung der Unterschriften. -/
 inductive Unterschrift where
+  /-- Die Eingabe ist unstimmig (mehr Unterschriften als Beteiligte, oder alle haben unterschrieben, aber der anwesende Antragsteller nicht): Das Modell entscheidet nicht. -/
+  | eingabeUnstimmig
   | genuegt
   /-- Satz 2: Kann dem nicht entsprochen werden, sind die dafür maßgeblichen Gründe in der Niederschrift festzuhalten. -/
   | gruendeFestzuhalten
@@ -297,6 +299,8 @@ inductive Unterschrift where
     @key p14/abs5/satz2
     @key p14/abs5/satz3 -/
 def unterschriften (l : Unterschriftenlage) : Unterschrift :=
+  if l.beteiligte < l.unterschrieben || (l.antragstellerAnwesend && !l.antragstellerUnterschrieben && l.unterschrieben = l.beteiligte) ||
+     (l.antragstellerUnterschrieben && l.unterschrieben = 0) then .eingabeUnstimmig else
   let beteiligteGenuegen : Bool :=
     if l.beteiligte ≤ 3 then decide (l.unterschrieben = l.beteiligte)
     else if l.antragstellerAnwesend then l.antragstellerUnterschrieben && decide (3 ≤ l.unterschrieben)
@@ -326,7 +330,9 @@ theorem unterschriften_beispiele :
     unterschriften { unterschriftenBasis with leiterUnterschrieben := false, elektronischErstellt := false, nachweisverfahren := true } = .gruendeFestzuhalten ∧
     unterschriften { unterschriftenBasis with leiterUnterschrieben := false, elektronischErstellt := true, nachweisverfahren := false } = .gruendeFestzuhalten ∧
     unterschriften { unterschriftenBasis with leiterUnterschrieben := false, nachweisverfahren := true } = .gruendeFestzuhalten ∧
-    unterschriften { unterschriftenBasis with leiterUnterschrieben := false, elektronischErstellt := true } = .gruendeFestzuhalten := by
+    unterschriften { unterschriftenBasis with leiterUnterschrieben := false, elektronischErstellt := true } = .gruendeFestzuhalten ∧
+    unterschriften { unterschriftenBasis with beteiligte := 3, unterschrieben := 4 } = .eingabeUnstimmig ∧
+    unterschriften { unterschriftenBasis with beteiligte := 3, unterschrieben := 3, antragstellerUnterschrieben := false } = .eingabeUnstimmig := by
   decide
 
 /-! ## Ausfertigung, Schallträger und Kurzschrift (§ 14 Abs 6, 7) -/
@@ -393,10 +399,12 @@ def fruehesteLoeschung (k : Kalender) (zustellungBeantragt : Bool) (zustellung u
   else fristEndeMonate k (Grundlagen.Datum.ofTag uebertragung) 1 + 1
 
 /-- **Satz (Abs 7 Satz 5, beidseitig):** Ohne Antrag: ein Monat nach der Übertragung (Übertragung am 7. 12. 2026: Monatsfrist bis zum 7. 1. 2027, frühestens der 8. 1.); mit Antrag: ein Monat nach Ablauf der Einwendungsfrist
-    (Zustellung am 4. 12. 2026, Frist bis zum 18. 12., Monatsfrist bis zum 18. 1. 2027 ohne Verschiebung, frühestens der 19. 1.). -/
+    (Zustellung am 4. 12. 2026, Frist bis zum 18. 12., Monatsfrist bis zum 18. 1. 2027 ohne Verschiebung, frühestens der 19. 1.); Monatsende: Übertragung am 30. oder 31. 1. 2026, die Monatsfrist endet am 28. 2. 2026 (kürzerer Monat), einem Samstag, wird auf Montag, den 2. 3., verschoben, frühestens der 3. 3. -/
 theorem loeschung_grenzfaelle :
     fruehesteLoeschung kalender2026 false (tagNr 2026 12 4) (tagNr 2026 12 7) = tagNr 2027 1 8 ∧
-    fruehesteLoeschung kalender2026 true (tagNr 2026 12 4) (tagNr 2026 12 7) = tagNr 2027 1 19 := by
+    fruehesteLoeschung kalender2026 true (tagNr 2026 12 4) (tagNr 2026 12 7) = tagNr 2027 1 19 ∧
+    fruehesteLoeschung kalender2026 false (tagNr 2026 1 5) (tagNr 2026 1 30) = tagNr 2026 3 3 ∧
+    fruehesteLoeschung kalender2026 false (tagNr 2026 1 5) (tagNr 2026 1 31) = tagNr 2026 3 3 := by
   decide +kernel
 
 /-! ## Beweiskraft (§ 15) -/

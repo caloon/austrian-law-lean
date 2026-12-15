@@ -92,13 +92,17 @@ def z4 (l : Lage) : Bool := l.imBerufungsverfahren && l.mitgewirkt
     @key p7/abs1/z3 -/
 def z3 (l : Lage) : Wertung := l.wichtigeGruende
 
+/-- § 7 Abs 1 Z 1, 2 und 4 zusammen (ohne die Wertung der Z 3): Eine der Tatsachenziffern trifft zu. Dafür gedacht, dass andere Vorschriften, die auf die Befangenheitsgründe verweisen, hierauf zurückgreifen können.
+    @key p7/abs1/satz1 -/
+def ausgeschlossen (l : Lage) : Bool := z1 l || z2 l || z4 l
+
 /-- § 7 Abs 1: Das Organ ist befangen, wenn eine der Ziffern 1, 2 oder 4 zutrifft (Tatsachen) oder die Wertung der Z 3 es sagt. Eine feststehende Ziffer schlägt die offene Wertung.
     @key p7/abs1/satz1 -/
 def befangen (l : Lage) : Wertung :=
-  Wertung.oder (Wertung.ofBool (z1 l || z2 l || z4 l)) (z3 l)
+  Wertung.oder (Wertung.ofBool (ausgeschlossen l)) (z3 l)
 
 /-- Hilfssatz: Trifft eine Tatsachenziffer zu, ist das Ergebnis `ja`. -/
-theorem befangen_ja_von_ziffer (l : Lage) (h : (z1 l || z2 l || z4 l) = true) : befangen l = .ja := by
+theorem befangen_ja_von_ziffer (l : Lage) (h : ausgeschlossen l = true) : befangen l = .ja := by
   unfold befangen
   rw [h]
   rfl
@@ -106,35 +110,35 @@ theorem befangen_ja_von_ziffer (l : Lage) (h : (z1 l || z2 l || z4 l) = true) : 
 /-- **Satz (Z 1):** Beteiligung des Organs selbst macht es befangen, gleich wie die Wertung der Z 3 ausgeht. -/
 theorem z1_genuegt (l : Lage) (h : l.selbstBeteiligt = true) : befangen l = .ja := by
   apply befangen_ja_von_ziffer
-  simp [z1, h]
+  simp [ausgeschlossen, z1, h]
 
 /-- **Satz (Z 1, Angehöriger und vertretene Person):** Auch die Beteiligung eines Angehörigen oder einer vertretenen schutzberechtigten Person macht befangen, je für sich. -/
 theorem z1_angehoeriger_vertretener_genuegt (l : Lage) (h : l.angehoerigerBeteiligt = true ∨ l.vertretenePersonBeteiligt = true) :
     befangen l = .ja := by
   apply befangen_ja_von_ziffer
-  rcases h with h | h <;> simp [z1, h]
+  rcases h with h | h <;> simp [ausgeschlossen, z1, h]
 
 /-- **Satz (Z 2):** Wer Bevollmächtigter der Partei war oder ist, ist befangen. -/
 theorem z2_genuegt (l : Lage) (h : l.alsBevollmaechtigterBestellt = true) : befangen l = .ja := by
   apply befangen_ja_von_ziffer
-  simp [z2, h]
+  simp [ausgeschlossen, z2, h]
 
 /-- **Satz (Z 4):** Wer im Berufungsverfahren an der Erlassung des angefochtenen Bescheids mitgewirkt hat, ist befangen. -/
 theorem z4_genuegt (l : Lage) (h1 : l.imBerufungsverfahren = true) (h2 : l.mitgewirkt = true) : befangen l = .ja := by
   apply befangen_ja_von_ziffer
-  simp [z4, h1, h2]
+  simp [ausgeschlossen, z4, h1, h2]
 
 /-- **Satz (Z 4 braucht beide Merkmale):** Ohne Berufungsverfahren oder ohne Mitwirkung trifft die Z 4 nicht zu. -/
 theorem z4_braucht_beides (l : Lage) (h : l.imBerufungsverfahren = false ∨ l.mitgewirkt = false) : z4 l = false := by
   rcases h with h | h <;> simp [z4, h]
 
 /-- **Satz (feststehend schlägt offen):** Steht eine Ziffer fest, ändert die Wertung der Z 3 nichts. -/
-theorem befangen_feststehend_schlaegt_offen (l : Lage) (w w' : Wertung) (h : (z1 l || z2 l || z4 l) = true) :
+theorem befangen_feststehend_schlaegt_offen (l : Lage) (w w' : Wertung) (h : ausgeschlossen l = true) :
     befangen { l with wichtigeGruende := w } = befangen { l with wichtigeGruende := w' } := by
   rw [befangen_ja_von_ziffer { l with wichtigeGruende := w } h, befangen_ja_von_ziffer { l with wichtigeGruende := w' } h]
 
 /-- **Satz (ohne Ziffer entscheidet die Wertung):** Trifft keine der Ziffern 1, 2, 4 zu, ist das Ergebnis die Wertung der Z 3 (auch `offen`). -/
-theorem keine_ziffer_wertung_entscheidet (l : Lage) (h : (z1 l || z2 l || z4 l) = false) : befangen l = l.wichtigeGruende := by
+theorem keine_ziffer_wertung_entscheidet (l : Lage) (h : ausgeschlossen l = false) : befangen l = l.wichtigeGruende := by
   unfold befangen
   rw [h]
   cases hw : z3 l <;> simp_all [z3, Wertung.oder, Wertung.ofBool]

@@ -55,7 +55,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Der Nachweis der Vollmacht hat vier Wege (`nachweis_wege`):** Schriftliche, auf Namen oder Firma lautende Vollmacht; mündlich vor der Behörde mit Aktenvermerk; Berufung des berufsmäßigen Parteienvertreters; ausnahmsweise Absehen der Behörde (Abs 4). Fehlt jeder, folgt kein Zurückweisen, sondern die Behebung des Mangels von Amts wegen (`mangel_ist_verbesserung`).
 * **Persönliches Erscheinen schließt die Vertretung aus, unbefugte Erwerbsvertretung auch (`persoenliches_erscheinen_schliesst_aus`, `unbefugte_erwerbsvertretung_nie_zugelassen`):** In beiden Fällen ist das Ergebnis `nein`, auch wenn Handlungsfähigkeit oder Unbefugtheit offen sind (feststehend schlägt offen).
 * **Eine Erwachsenenvertretung im Bereich schließt eine natürliche Person als Vertreter aus (`erwachsenenvertretung_schliesst_aus`),** die juristische Person und die eingetragene Personengesellschaft nicht (`juristische_personen_ohne_alterspruefung`).
-* **Der Vollmachtgeber bleibt erklärungsbefugt (`bevollmaechtigter_aendert_nichts`):** Ob ein Bevollmächtigter bestellt ist, ändert an der Befugnis des Vollmachtgebers, im eigenen Namen zu erklären, nichts (§ 10 Abs 6).
+* **Der Vollmachtgeber bleibt erklärungsbefugt (`bestellung_schliesst_nicht_aus`):** Die Bestellung eines Bevollmächtigten schließt Erklärungen des Vollmachtgebers im eigenen Namen nicht aus (§ 10 Abs 6); die Wirksamkeit bestimmt § 9, nicht Abs 6.
 
 **Annahmen:** Volljährigkeit, Erwachsenenvertretung, Bestellung und mündliche Erteilung sind Tatsachen ohne Voreinstellung. Handlungsfähigkeit nach bürgerlichem Recht, „unbefugt“ (Abs 3), „Wichtigkeit der Sache“ (§ 11) und „amtsbekannt“ (Abs 4: als Tatsache `voraussetzungAbs4`) sind Rechts- oder Tatfragen, die der Aufrufer entscheidet. Andere Vertreterarten als die drei in Abs 1 Satz 1 genannten sind im Modell `offen` (das Gesetz sagt dazu nichts).
 
@@ -259,15 +259,16 @@ def rechtsbeistandErlaubt (beteiligter : Bool) : Option Bool :=
 theorem rechtsbeistand_beispiele : rechtsbeistandErlaubt true = some true ∧ rechtsbeistandErlaubt false = none := by
   decide
 
-/-- § 10 Abs 6 AVG: Die Bestellung eines Bevollmächtigten (`bevollmaechtigterBestellt`) schließt nicht aus, dass der Vollmachtgeber im eigenen Namen Erklärungen abgibt; ob die Erklärung
-    wirksam ist, hängt nur an seiner Handlungsfähigkeit (§ 9).
+/-- § 10 Abs 6 AVG: Die Bestellung eines Bevollmächtigten (`bevollmaechtigterBestellt`) schließt nicht aus, dass der Vollmachtgeber im eigenen Namen Erklärungen abgibt. Ergebnis: `some true`, wenn die Bestellung die Erklärung
+    nicht ausschließt; `none`, wenn keine Bestellung vorliegt (dann sagt Abs 6 nichts). Ob die Erklärung wirksam ist, sagt Abs 6 nicht; das richtet sich nach § 9 (Handlungsfähigkeit).
     @key p10/abs6 -/
-def vollmachtgeberKannErklaeren (handlungsfaehig : Wertung) (_bevollmaechtigterBestellt : Bool) : Wertung := handlungsfaehig
+def vollmachtgeberErklaerungNichtAusgeschlossen (bevollmaechtigterBestellt : Bool) : Option Bool :=
+  if bevollmaechtigterBestellt then some true else none
 
-/-- **Satz (Abs 6):** Ob ein Bevollmächtigter bestellt ist, ändert nichts. -/
-theorem bevollmaechtigter_aendert_nichts (h : Wertung) :
-    vollmachtgeberKannErklaeren h true = vollmachtgeberKannErklaeren h false := by
-  rfl
+/-- **Satz (Abs 6):** Mit Bestellung schließt § 10 Abs 6 die Erklärung nicht aus; ohne Bestellung sagt er nichts. -/
+theorem bestellung_schliesst_nicht_aus :
+    vollmachtgeberErklaerungNichtAusgeschlossen true = some true ∧ vollmachtgeberErklaerungNichtAusgeschlossen false = none := by
+  decide
 
 /-- Die Rollen, auf die § 12 abstellt. -/
 inductive Rolle where

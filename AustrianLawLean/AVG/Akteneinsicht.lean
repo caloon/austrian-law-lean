@@ -36,7 +36,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (der Wortlaut des Ab
 
 * **Das Recht hängt an Parteistellung in einem konkreten Verfahren (`einsicht_beispiele`):** Fehlt eines von beidem, gibt § 17 kein Recht; das Modell sagt `keinRechtNachParagraf17`, nicht „verboten“.
 * **Die Ausnahmen des Abs 3 sind Wertungen (`ausnahme_beispiele`):** Schädigung berechtigter Interessen, Gefährdung der Aufgaben der Behörde oder Beeinträchtigung des Verfahrenszwecks: Jede genügt (Kleene-`oder`); steht eine fest, schlägt sie die offenen (`ausnahme_feststehend_schlaegt_offen`).
-* **Gleicher Umfang (`gleicher_umfang`):** Ob jemand Partei A oder Partei B ist, ändert am Umfang der Einsicht nichts (Abs 2).
 * **Form der Verweigerung (`verweigerungsform_beispiele`):** In einem anhängigen Verfahren durch Verfahrensanordnung; sonst sagt Abs 4 nichts.
 * **Blinde Beteiligte (`blinde_beispiele`):** Verlesung ist immer zulässig, die sonst geeignete Weise nur nach Maßgabe der vorhandenen technischen Möglichkeiten.
 
@@ -44,6 +43,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (der Wortlaut des Ab
 
 ## Nicht modelliert
 
+* @nicht-modelliert p17/abs2: Die Gleichbehandlung der Parteien (gleicher Umfang der Akteneinsicht) ist keine Rechenregel; der Umfang selbst ist keine Zahl, die das Gesetz festlegt.
 * Die Verfahrensanordnung selbst (Rechtsschutz dagegen, § 63 Abs 2 AVG), Kosten der Kopien (die Höhe), Akteneinsicht in anderen Verfahrensarten (Gerichtsverfahren, Auskunftspflicht).
 * Der Begriff „Akten“ (RS0049607) und die Frage, wer „Partei“ ist (§ 8 AVG, `AVG.Bescheid`).
 
@@ -144,19 +144,6 @@ theorem elektronische_form_beispiele :
     jedeTechnischeFormMoeglich true true = some true ∧ jedeTechnischeFormMoeglich true false = none ∧
     jedeTechnischeFormMoeglich false true = none := by
   decide
-
-/-- § 17 Abs 2 AVG: Allen an einem Verfahren beteiligten Parteien muss auf Verlangen die Akteneinsicht in gleichem Umfang gewährt werden. Der Umfang (hier eine Zahl, etwa die Seitenzahl der einsehbaren Akten) hängt nur vom Verfahren
-    ab, nicht von der Partei (`partei` bleibt ohne Wirkung, `gleicher_umfang`).
-    @key p17/abs2 -/
-def umfang (aktenumfang : Nat) (_partei : Nat) : Nat := aktenumfang
-
-/-- **Satz (Abs 2):** Jede Partei bekommt denselben Umfang. -/
-theorem gleicher_umfang (n p q : Nat) : umfang n p = umfang n q := by
-  rfl
-
-/-- **Beispiel (Nicht-Leerheit):** Aktenumfang 120 Seiten für Partei 1 und Partei 2. -/
-theorem umfang_beispiel : umfang 120 1 = 120 ∧ umfang 120 2 = 120 := by
-  exact ⟨rfl, rfl⟩
 
 /-- Die Form der Verweigerung. -/
 inductive Verweigerungsform where

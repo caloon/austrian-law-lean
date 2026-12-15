@@ -47,6 +47,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Rechtsprechung 
 
 * Die Zwangsmittel selbst (Zwangsstrafe, Vorführung), ihre Anwendung durch die Vollstreckungsbehörden (Abs 3 Satz 2 zweiter Teil), das Verfahren vor dem Verwaltungsgericht und die zivilrechtliche Haftung des ungerechtfertigt Ausbleibenden.
 * Die Zustellung zu eigenen Handen im Einzelnen (`AustrianLawLean.AVG.Zustellung`, § 22 AVG; ZustG).
+Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.AVG.Ladung
@@ -116,6 +117,17 @@ theorem fehlend_satz1_gdw (l : Ladungsinhalt) :
 theorem fehlend_satz2_gdw (l : Ladungsinhalt) : fehlendSatz2 l = [] ↔ (l.persoenlich && l.folgen) = true := by
   rcases l with ⟨a, b, c, d, e, f, g⟩
   cases f <;> cases g <;> simp [fehlendSatz2]
+
+/-- **Satz (Abs 2, je Angabe):** Fehlt genau eine der sieben Angaben, wird genau sie gemeldet. -/
+theorem fehlend_je_angabe :
+    fehlendSatz1 ⟨false, true, true, true, true, true, true⟩ = [Angabe.ort] ∧
+    fehlendSatz1 ⟨true, false, true, true, true, true, true⟩ = [Angabe.zeit] ∧
+    fehlendSatz1 ⟨true, true, false, true, true, true, true⟩ = [Angabe.gegenstand] ∧
+    fehlendSatz1 ⟨true, true, true, false, true, true, true⟩ = [Angabe.eigenschaft] ∧
+    fehlendSatz1 ⟨true, true, true, true, false, true, true⟩ = [Angabe.behelfeUndBeweismittel] ∧
+    fehlendSatz2 ⟨true, true, true, true, true, false, true⟩ = [Angabe.persoenlichesErscheinen] ∧
+    fehlendSatz2 ⟨true, true, true, true, true, true, false⟩ = [Angabe.folgenDesAusbleibens] := by
+  decide
 
 /-- **Beispiel (Abs 2):** Fehlen Ort und Folgen, werden genau diese gemeldet. -/
 theorem fehlend_beispiel :

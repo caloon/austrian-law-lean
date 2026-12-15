@@ -73,6 +73,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Eine Wortlautfrage,
 * @nicht-modelliert p29/t1: „Entfällt“, keine Regelung (Art. III Abs. 2 der Kundmachung).
 * @nicht-modelliert p30/t1: „Entfällt“, keine Regelung (Art. III Abs. 2 der Kundmachung).
 * @nicht-modelliert p31/t1: „Entfällt“, keine Regelung (Art. III Abs. 2 der Kundmachung).
+
+Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.AVG.Zustellung

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.AVG.Entscheidungsfrist
 
 /-!
 # Anbringen, Mängel, Antragsänderung und Rechtsbelehrung (§§ 13, 13a AVG)
@@ -41,7 +42,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 13 (5 Tre
 * § 13a, OGH **RS0111135** (`ECLI:AT:OGH0002:1998:RS0111135`, 1Ob77/98z; 1Ob231/03g; 1Ob64/08f; 1Ob138/19d; 2019-10-23): »Die Belehrungspflicht im Sinn des § 13a AVG ist ausdrücklich auf verfahrensrechtliche Angelegenheiten eingeschränkt und bezieht sich nicht auch auf die Belehrung in der Sache selbst. Sie hat nicht etwa zum Inhalt, eine Partei darüber zu belehren, welche Anträge sie zu stellen hat, um alle gesetzlich erforderlichen Bewilligungen zum Bau beziehungsweise Betrieb von Anlagen zu erreichen.« Einordnung: zu § 13a: Die Belehrungspflicht ist auf verfahrensrechtliche Angelegenheiten beschränkt; im Modell `belehrungspflicht` (Sache: `nichtVerpflichtet`).
 * § 13a, OGH **RS0111133** (`ECLI:AT:OGH0002:1998:RS0111133`, 1Ob77/98z; 1998-10-30): »Die zur Erteilung einer eisenbahnbaubehördlichen Genehmigung zuständige Behörde ist nicht verpflichtet, vor Erlassung eines Bewilligungsbescheids die Erteilung einer für das Bauvorhaben allenfalls nötigen wasserrechtlichen Bewilligung abzuwarten. Es besteht auch keine Manuduktionspflicht dahin, den Bauwerber zu einem Antrag auf wasserrechtliche Bewilligung anzuleiten.« Einordnung: Anwendung zu § 13a (keine Anleitung zu einem Antrag nach anderem Gesetz); durch die Beschränkung auf verfahrensrechtliche Angelegenheiten abgedeckt.
 * **VwGH Ra 2024/22/0122** (11. November 2026, ECLI:AT:VWGH:2026:RA2024220122.L01, Stammrechtssatz): »Die Entscheidungsfrist des § 73 Abs. 1 AVG beginnt grundsätzlich mit dem Einlangen des verbesserten Antrags.« Siehe die Spannung unten.
-* **VwGH Ra 2026/22/0018** (21. Oktober 2026, ECLI:AT:VWGH:2026:RA2026220018.L01, Stammrechtssatz): »Ein Verbesserungsauftrag nach § 13 Abs. 3 AVG ist immer nur dann gesetzmäßig, wenn der angenommene Mangel tatsächlich vorliegt.« Im Modell: Ohne Mangel ist das Ergebnis `sachlichBehandeln` (`ohne_mangel_sachlich`).
+* **VwGH Ra 2026/22/0018** (21. Oktober 2026, ECLI:AT:VWGH:2026:RA2026220018.L01, Stammrechtssatz): »Ein Verbesserungsauftrag nach § 13 Abs. 3 AVG ist immer nur dann gesetzmäßig, wenn der angenommene Mangel tatsächlich vorliegt.« Im Modell: Ohne Mangel und ohne Zweifel ist das Ergebnis `sachlichBehandeln` (`ohne_mangel_sachlich`).
 * **VwGH Ra 2025/10/0075** (10. September 2026, ECLI:AT:VWGH:2026:RA2025100075.L03): »Eingaben mit von vornherein nicht verbesserungsfähigen Mängeln sind als unzulässig zurückzuweisen« Im Modell der Ausgang `unzulaessigZurueckweisen`; „nicht verbesserungsfähig“ ist eine Tatsache des Aufrufers (`behebbar`), die der Wortlaut des § 13 Abs 3 nicht nennt (Ergänzung durch Rechtsprechung).
 * **VwGH Ra 2025/10/0075** (ECLI:AT:VWGH:2026:RA2025100075.L02, Stammrechtssatz): »Es ist der Behörde nicht in die Hand gegeben, im Wege eines Auftrages nach § 13 Abs. 3 AVG einen Antragsteller zu einer inhaltlichen Modifizierung seines Vorhabens zu verhalten« Das Modell kennt den Auftrag nur als Behebung eines Mangels; die Grenze zur Antragsänderung (Abs 8) liegt beim Aufrufer.
 * **VwGH Fr 2026/09/0007** (9. November 2026, ECLI:AT:VWGH:2026:FR2026090007.F03): »Ein auf einem rechtlich nicht zugelassenen Weg eingebrachtes Anbringen gilt als nicht eingebracht« Im Modell der Ausgang `wegNichtVorgesehen` der Definition `gesprochenesAnbringen`.
@@ -58,7 +59,16 @@ Gelesen und gestrichen: RS0049587 (Strafrecht, Rechtfertigungsgrund bei Anzeige)
 
 **Rechtsprechung:** VwGH Ra 2024/22/0122, 11. 11. 2026 (ECLI:AT:VWGH:2026:RA2024220122.L01): »Die Entscheidungsfrist des § 73 Abs. 1 AVG beginnt grundsätzlich mit dem Einlangen des verbesserten Antrags.«
 
-**Modell:** Das Modell hält beide Aussagen auseinander: `ursprunglichRichtigBeginn` folgt dem Wortlaut (Anbringen gilt ab der ersten Einbringung als richtig), `beginnEntscheidungsfrist` der Rechtsprechung (Beginn mit dem Einlangen des verbesserten Antrags); `beginn_wortlaut_ungleich_rechtsprechung` zeigt den Unterschied an einem Beispiel. Die Frist selbst steht in `AVG.Entscheidungsfrist`.
+**Modell:** Das Modell hält beide Aussagen auseinander: `beginnWortlaut` folgt dem Wortlaut (Anbringen gilt ab der ersten Einbringung als richtig), `beginnRechtsprechung` der Rechtsprechung (Beginn mit dem Einlangen des verbesserten Antrags); `beginn_wortlaut_ungleich_rechtsprechung` zeigt den Unterschied im Fristende, gerechnet mit `AVG.Entscheidungsfrist.fristEnde`.
+
+### Von vornherein nicht behebbare Mängel werden zurückgewiesen, obwohl Mängel nicht zur Zurückweisung ermächtigen
+**Art:** Einschränkung
+
+**Wortlaut:** § 13 Abs 3 Satz 1 AVG (NOR40280794): Mängel ermächtigen die Behörde nicht zur Zurückweisung (Satz 1 ohne Einschränkung auf behebbare Mängel).
+
+**Rechtsprechung:** VwGH Ra 2025/10/0075, 10. 9. 2026 (ECLI:AT:VWGH:2026:RA2025100075.L03): »Eingaben mit von vornherein nicht verbesserungsfähigen Mängeln sind als unzulässig zurückzuweisen«
+
+**Modell:** Das Modell folgt der Rechtsprechung: Ist der Mangel nicht behebbar (`behebbar = false`), ist das Ergebnis `unzulaessigZurueckweisen`, auch ohne Auftrag und Frist (`abs3_beispiele`); der Wortlaut des Satzes 1 kennt diese Ausnahme nicht.
 
 ## Befunde
 
@@ -67,7 +77,7 @@ Gelesen und gestrichen: RS0049587 (Strafrecht, Rechtfertigungsgrund bei Anzeige)
 * **Fristgebundene Anbringen und Rechtsmittel brauchen Schriftform (`fristgebunden_nur_schriftlich`).** Ein bloß gesprochenes Anbringen ist dann nicht zu entscheiden, nicht „abzuweisen“ (`gesprochen_bei_schriftform_nicht_zu_entscheiden`).
 * **E-Mail nur, wenn keine besondere Übermittlungsform vorgesehen ist (`email_nur_ohne_besondere_form`).**
 * **Antragsänderung (`aenderung_beispiele`):** Bis zur Schließung des Ermittlungsverfahrens zulässig, solange weder die Sache dem Wesen nach noch die Zuständigkeit berührt wird; nach der Schließung bleibt es ungeregelt (`nach_schliessung_nicht_vorgesehen`), nicht „unzulässig“. Eine feststehende Berührung der Zuständigkeit schlägt eine offene Wesensfrage (`zustaendigkeit_schlaegt_offen`).
-* **Annahmen:** Die Behebung „innerhalb einer angemessenen Frist“, „unverzüglich“ und die Länge der Fristen sind nicht modelliert; Tatsachen wie `behobenRechtzeitig` und `fristAbgelaufen` setzt der Aufrufer. Ob ein Mangel vorliegt (`mangelVorhanden`) und ob er behebbar ist, sind Tatsachen nach Auffassung des Aufrufers; die Rechtsprechung (Ra 2026/22/0018) macht daraus eine Voraussetzung der Rechtmäßigkeit des Auftrags. „Tunlich“ (§ 13 Abs 2), „Gefahr im Verzug“ (Abs 5) und „Wesen der Sache“ (Abs 8) sind Wertungen ohne Voreinstellung.
+* **Annahmen:** Die Behebung „innerhalb einer angemessenen Frist“, „unverzüglich“ und die Länge der Fristen sind nicht modelliert; Zweifel nach Abs 4 gelten wegen „sinngemäß“ als Anlass für denselben Ablauf wie ein Mangel; die Reihenfolge, dass ein nicht behebbarer Mangel der Zurückziehung und der Heilung nach Abs 3 vorgeht, ist eine Lesart (belegt nur durch VwGH Ra 2025/10/0075 L03 für Mängel, nicht für Zweifel, `abs4_reihenfolge`). Tatsachen wie `behobenRechtzeitig` und `fristAbgelaufen` setzt der Aufrufer. Ob ein Mangel vorliegt (`mangelVorhanden`) und ob er behebbar ist, sind Tatsachen nach Auffassung des Aufrufers; die Rechtsprechung (Ra 2026/22/0018) macht daraus eine Voraussetzung der Rechtmäßigkeit des Auftrags. „Tunlich“ (§ 13 Abs 2), „Gefahr im Verzug“ (Abs 5) und „Wesen der Sache“ (Abs 8) sind Wertungen ohne Voreinstellung.
 
 ## Nicht modelliert
 
@@ -265,7 +275,7 @@ theorem dialogsystem_beispiele :
 
 /-- Die Tatsachen zu einem Anbringen mit möglichem Mangel. Keine Voreinstellung. -/
 structure Mangellage where
-  /-- Ein Mangel liegt tatsächlich vor (VwGH Ra 2026/22/0018). -/
+  /-- Ein Mangel liegt tatsächlich vor (VwGH Ra 2026/22/0018). Zweifel nach Abs 4 zählen unabhängig davon als Anlass (`identitaetsZweifel`). -/
   mangelVorhanden : Bool
   /-- Der Mangel ist behebbar (VwGH Ra 2025/10/0075). -/
   behebbar : Bool
@@ -303,7 +313,7 @@ inductive Folge3 where
     @key p13/abs3/satz3
     @key p13/abs4 -/
 def abs3 (l : Mangellage) : Folge3 :=
-  if !l.mangelVorhanden then .sachlichBehandeln
+  if !(l.mangelVorhanden || l.identitaetsZweifel) then .sachlichBehandeln
   else if !l.behebbar then .unzulaessigZurueckweisen
   else if l.behobenRechtzeitig then .urspruenglichRichtig
   else if !l.fristMitWirkungGesetzt then .behebungVeranlassen
@@ -317,13 +327,13 @@ def mangelOhneAuftrag : Mangellage :=
     identitaetsZweifel := false }
 
 /-- **Satz (kein Mangel, Ra 2026/22/0018):** Ohne Mangel wird sachlich behandelt, gleich was sonst gesetzt ist. -/
-theorem ohne_mangel_sachlich (l : Mangellage) (h : l.mangelVorhanden = false) : abs3 l = .sachlichBehandeln := by
-  simp [abs3, h]
+theorem ohne_mangel_sachlich (l : Mangellage) (h : l.mangelVorhanden = false) (hz : l.identitaetsZweifel = false) : abs3 l = .sachlichBehandeln := by
+  simp [abs3, h, hz]
 
 /-- **Satz (Abs 3 Satz 1):** Ohne gesetzte Behebungsfrist folgt aus einem behebbaren Mangel nie die Zurückweisung. -/
 theorem mangel_allein_nie_zurueckweisung (l : Mangellage) (h : l.fristMitWirkungGesetzt = false) (hb : l.behebbar = true) :
     abs3 l ≠ .zurueckweisen ∧ abs3 l ≠ .giltAlsZurueckgezogen := by
-  cases hm : l.mangelVorhanden <;> cases hr : l.behobenRechtzeitig <;> simp [abs3, h, hb, hm, hr]
+  cases hm : l.mangelVorhanden <;> cases hr : l.behobenRechtzeitig <;> cases hz : l.identitaetsZweifel <;> simp [abs3, h, hb, hm, hr, hz]
 
 /-- **Satz (Abs 3 Satz 3):** Rechtzeitig behobene behebbare Mängel heilen. -/
 theorem rechtzeitige_behebung_heilt (l : Mangellage) (hm : l.mangelVorhanden = true) (hb : l.behebbar = true)
@@ -348,15 +358,33 @@ theorem abs3_beispiele :
     abs3 { mangelOhneAuftrag with mangelVorhanden := false } = .sachlichBehandeln := by
   decide
 
-/-- Der Beginn der Entscheidungsfrist nach dem Wortlaut des § 13 Abs 3 Satz 3: Das Anbringen gilt als ursprünglich richtig eingebracht, die Frist beginnt mit dem ersten Einlangen (Tag `eingelangt`). -/
-def ursprunglichRichtigBeginn (eingelangt _behoben : Nat) : Nat := eingelangt
+/-- **Satz (Abs 4, Reihenfolge):** Zweifel allein ohne sonstigen Mangel lösen den Behebungsauftrag aus (Abs 4: Abs 3 gilt sinngemäß); ein von vornherein nicht behebbarer Mangel geht der Zurückziehung vor (Lesart, siehe Annahmen); die rechtzeitige Behebung
+    heilt auch bei Zweifeln. -/
+theorem abs4_reihenfolge :
+    abs3 { mangelOhneAuftrag with mangelVorhanden := false, identitaetsZweifel := true } = .behebungVeranlassen ∧
+    abs3 { mangelOhneAuftrag with behebbar := false, fristMitWirkungGesetzt := true, fristAbgelaufen := true, identitaetsZweifel := true } = .unzulaessigZurueckweisen ∧
+    abs3 { mangelOhneAuftrag with fristMitWirkungGesetzt := true, behobenRechtzeitig := true, identitaetsZweifel := true } = .urspruenglichRichtig := by
+  decide
 
-/-- Der Beginn der Entscheidungsfrist nach VwGH Ra 2024/22/0122: mit dem Einlangen des verbesserten Antrags (Tag `behoben`). -/
-def beginnEntscheidungsfrist (_eingelangt behoben : Nat) : Nat := behoben
+/-- Die Tage der Einlangen: wann das Anbringen erstmals und wann es verbessert einlangte. -/
+structure Einlangen where
+  erstmals : AustrianLawLean.Grundlagen.Datum
+  verbessert : AustrianLawLean.Grundlagen.Datum
 
-/-- **Satz (Spannung):** Wortlaut und Rechtsprechung gehen verschieden aus: Eingelangt am Tag 10, behoben am Tag 20. -/
+/-- Der Beginn der Entscheidungsfrist nach dem Wortlaut des § 13 Abs 3 Satz 3: Das Anbringen gilt als ursprünglich richtig eingebracht, die Frist beginnt mit dem ersten Einlangen. -/
+def beginnWortlaut (e : Einlangen) : AustrianLawLean.Grundlagen.Datum := e.erstmals
+
+/-- Der Beginn der Entscheidungsfrist nach VwGH Ra 2024/22/0122: mit dem Einlangen des verbesserten Antrags. -/
+def beginnRechtsprechung (e : Einlangen) : AustrianLawLean.Grundlagen.Datum := e.verbessert
+
+/-- Das Ende der Entscheidungsfrist von `monate` Monaten (§ 73 Abs 1 AVG) ab dem jeweiligen Beginn, gerechnet nach `AVG.Entscheidungsfrist.fristEnde` (Lesart `nichtGezaehlt`). -/
+def entscheidungsfristEnde (k : AustrianLawLean.AVG.Fristen.Kalender) (monate : Nat) (beginn : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.AVG.Fristen.Tag :=
+  AustrianLawLean.AVG.Entscheidungsfrist.fristEnde k .nichtGezaehlt monate beginn
+
+/-- **Satz (Spannung):** Wortlaut und Rechtsprechung führen zu verschiedenen Fristenden: Erstmals eingelangt am 1. Juni 2026, verbessert am 15. Juni 2026, sechs Monate: Ende am 1. Dezember bzw. am 15. Dezember 2026. -/
 theorem beginn_wortlaut_ungleich_rechtsprechung :
-    ursprunglichRichtigBeginn 10 20 ≠ beginnEntscheidungsfrist 10 20 := by
+    entscheidungsfristEnde AustrianLawLean.AVG.Fristen.kalender2026 6 (beginnWortlaut ⟨⟨2026, 6, 1⟩, ⟨2026, 6, 15⟩⟩) = AustrianLawLean.AVG.Fristen.tagNr 2026 12 1 ∧
+    entscheidungsfristEnde AustrianLawLean.AVG.Fristen.kalender2026 6 (beginnRechtsprechung ⟨⟨2026, 6, 1⟩, ⟨2026, 6, 15⟩⟩) = AustrianLawLean.AVG.Fristen.tagNr 2026 12 15 := by
   decide
 
 /-! ## Amtsstunden, Behandlung, Zurückziehung, Antragsänderung (Abs 5 bis 8) -/

@@ -65,7 +65,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Eine Wortlautfrage,
 * **Vollständig automatisierte Erledigung (`automatisiert_beispiele`):** Jeder der feststehenden Hinderungsgründe (keine Verordnung, Teil IV, Art 9 DSGVO ohne Rechtfertigung, kein bestimmender Einfluss, keine Bekanntmachung, Verfahren vor der Bekanntmachung) macht sie unzulässig, auch wenn die Eignung der Sache offen ist (`hindernis_schlaegt_offene_eignung`). Fehlt kein Hindernis, entscheidet allein die Eignung der Sache (`ohne_hindernis_eignung_entscheidet`).
 * **Keine Genehmigung bei Automatisierung (`genehmigung_nur_ohne_automatisierung`):** § 18a Abs 3 Satz 1 nimmt die automatisierte Erledigung von der Genehmigung nach § 18 Abs 3 aus; die Amtssignatur und die Angaben des Abs 3 Satz 3 bleiben verlangt (`automatisierte_ausfertigung_beispiele`).
 
-**Annahmen:** „Soweit in den Verwaltungsvorschriften nicht anderes bestimmt ist“ (§ 18a Abs 1) setzt der Aufrufer voraus; das Modell fragt nur nach der Verordnung. Die Eignung der Sache (§ 18a Abs 2 Satz 1) ist eine Wertung ohne Voreinstellung. Die Z 1 bis 4 des § 18a Abs 4 sind Tatsachen; „bestimmender Einfluss“ ist im Modell genau dann sichergestellt, wenn alle fünf Teilmerkmale (Z 1, Z 2, Z 3, Z 4 lit a, Z 4 lit b) vorliegen.
+**Annahmen:** Das Ergebnis „zulässig“ (`.ja`) von `zulaessigkeit` heißt nur: § 18a steht nicht entgegen, weil Abs 2, 4 und 5 notwendige, keine hinreichenden Bedingungen nennen. „Soweit in den Verwaltungsvorschriften nicht anderes bestimmt ist“ (§ 18a Abs 1) setzt der Aufrufer voraus; das Modell fragt nur nach der Verordnung. Die Eignung der Sache (§ 18a Abs 2 Satz 1) ist eine Wertung ohne Voreinstellung. Die Z 1 bis 4 des § 18a Abs 4 sind Tatsachen; „bestimmender Einfluss“ ist im Modell genau dann sichergestellt, wenn alle fünf Teilmerkmale (Z 1, Z 2, Z 3, Z 4 lit a, Z 4 lit b) vorliegen.
 
 ## Nicht modelliert
 
@@ -267,7 +267,7 @@ def hindernisse (a : Automatisierung) : List Hindernis :=
   (if a.bekanntgemacht then [] else [.nichtBekanntgemacht]) ++
   (if a.verfahrenNachBekanntmachung then [] else [.verfahrenVorBekanntmachung])
 
-/-- § 18a AVG: Zulässig ist eine vollständig automatisierte schriftliche Erledigung, wenn kein Hinderungsgrund feststeht und die Sache geeignet ist (Abs 2 Satz 1, Wertung). Ein feststehendes Hindernis schlägt die offene Eignung.
+/-- § 18a AVG: Die Bedingungen der Abs 2, 4 und 5 sind „nur zulässig, wenn“-Voraussetzungen, also notwendig. Das Ergebnis `.ja` heißt deshalb nur: § 18a steht der vollständig automatisierten schriftlichen Erledigung nicht entgegen (kein Hindernis steht fest und die Sache ist geeignet, Abs 2 Satz 1, Wertung); `.nein`: ein Hindernis steht fest oder die Sache ist nicht geeignet. Ein feststehendes Hindernis schlägt die offene Eignung.
     @key p18a/abs2/satz1 -/
 def zulaessigkeit (a : Automatisierung) : Wertung :=
   if (hindernisse a).isEmpty then a.sacheGeeignet else .nein
