@@ -21,7 +21,7 @@ Es enthält keine Beratung zu Straftaten, nur ein Modell der Rechtslage und besc
 Abgefragt am 15. Dezember 2026, Justiz, mit Text: § 207a (11 Treffer, zehn gelesen, ein Treffer nicht gelesen). Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 * § 207a, OGH **RS0128662** (`ECLI:AT:OGH0002:2013:RS0128662`, 14Os26/13z; 14Os44/14y; 13Os62/14p; 15Os51/15m; 11Os54/21g; 12Os22/23m; 11Os59/25y; 2025-09-09): »§ 207a StGB pönalisiert den Besitz pornographischer Darstellungen (mündiger und unmündiger) Minderjähriger, deren Definition sich in Abs 4 dieser Bestimmung findet. Zur Subsumtion von Lichtbildern und Videos unter den Tatbestand des § 207a StGB bedarf es daher jeweils den Kriterien dieses normativen Tatbestandsmerkmals entsprechender (deskriptiver) Sachverhaltsfeststellungen, die jedoch einer Entscheidung, die sich insoweit in der bloßen Anführung der verba legalia […] erschöpft, nicht zu entnehmen sind.« Zur Subsumtion unter Abs 4: Es braucht Feststellungen zu den Kriterien der Begriffsbestimmung, die bloße Wiederholung ‚pornographische Darstellungen Minderjähriger‘ genügt nicht. Im Modell die Wertung `abs4Erfuellt`, die der Aufrufer nach den Kriterien des Abs 4 entscheidet.
 * § 207a, OGH **RS0132691** (`ECLI:AT:OGH0002:2019:RS0132691`, 11Os60/19m; 15Os22/26p; 2026-03-25): »Strafbarer Besitz von Gegenständen ist idR als Dauerdelikt konzipiert.« Besitz ist idR Dauerdelikt: Das Modell beurteilt den Besitz zu einem Zeitpunkt (Tat zur Zeit des Besitzes); die Dauer ist nicht modelliert.
-* § 207a, OGH **RS0132692** (`ECLI:AT:OGH0002:2019:RS0132692`, 11Os60/19m; 13Os71/19v; 12Os145/24a; 11Os150/24d; 11Os13/25h; 11Os59/25y; 14Os71/25k; 14Os8/26x; 2026-03-17): »Mehrere Begehungsformen eines alternativen Mischdelikts können - weil sie eine strafbare Handlung bilden - nicht in (Konkurrenz oder) Scheinkonkurrenz zueinander stehen. Verschafft sich der Täter eine verpönte Darstellung (als Tatobjekt des § 207a Abs 3 erster Satz StGB) und besitzt er sie anschließend, wird diese - eine strafbare Handlung begründende - eine Tat demnach bis zu dem Zeitpunkt begangen (§ 67 Abs 1 StGB), in dem der Besitz endet. Erstreckt sich die Tat über den zeitlichen Geltungsbereich verschiedener Normenlagen, ist das für den Günstigkeitsvergleich (§ 61 StGB) maßgebliche Tatzeitrecht jenes, das zu dem Zeitpunkt in Geltung stand, als sie zuletzt begangen wurde.« Verschaffen und Besitzen bilden eine Tat (alternatives Mischdelikt); das Modell führt beides als eine Tat (`Tat207a.verschaffenBesitzen`).
+* § 207a, OGH **RS0132692** (`ECLI:AT:OGH0002:2019:RS0132692`, 11Os60/19m; 13Os71/19v; 12Os145/24a; 11Os150/24d; 11Os13/25h; 11Os59/25y; 14Os71/25k; 14Os8/26x; 2026-03-17): »Mehrere Begehungsformen eines alternativen Mischdelikts können - weil sie eine strafbare Handlung bilden - nicht in (Konkurrenz oder) Scheinkonkurrenz zueinander stehen. Verschafft sich der Täter eine verpönte Darstellung (als Tatobjekt des § 207a Abs 3 erster Satz StGB) und besitzt er sie anschließend, wird diese - eine strafbare Handlung begründende - eine Tat demnach bis zu dem Zeitpunkt begangen (§ 67 Abs 1 StGB), in dem der Besitz endet. Erstreckt sich die Tat über den zeitlichen Geltungsbereich verschiedener Normenlagen, ist das für den Günstigkeitsvergleich (§ 61 StGB) maßgebliche Tatzeitrecht jenes, das zu dem Zeitpunkt in Geltung stand, als sie zuletzt begangen wurde.« Verschaffen und Besitzen bilden eine Tat (alternatives Mischdelikt); das Modell führt beides als getrennte Tatformen mit gleichem Rahmen (`Tat207a.verschaffen`, `Tat207a.besitzen`), weil die Ausschlüsse nur das Besitzen nennen.
 * § 207a, OGH **RS0130262** (`ECLI:AT:OGH0002:2015:RS0130262`, 15Os51/15m; 13Os139/17s; 11Os59/25y; 14Os142/25a; 2026-02-17): »Der Besitz (§ 207a Abs 3 StGB) pornographischer Darstellungen Minderjähriger wird nur insoweit von der Herstellung dieses Materials (§ 207a Abs 1 Z 1 StGB) konsumiert, als er bereits mit der Herstellung notwendig einhergeht. Denn der (darüber hinausgehende) Besitz einer solchen Darstellung prolongiert die Verletzung der Interessen der konkret betroffenen minderjährigen Personen und erhöht auch die Gefahr, dass das Material weitere Verbreitung findet.« Konkurrenz: Besitz wird von der Herstellung nur insoweit konsumiert, als er mit ihr notwendig einhergeht. Nicht modelliert.
 * § 207a, OGH **RS0127379** (`ECLI:AT:OGH0002:2011:RS0127379`, 11Os152/11d; 15Os103/13f; 15Os51/15m; 13Os139/17s; 14Os53/21g; 13Os1/23f; 14Os71/25k; 2025-09-04): »Der Besitz (§ 207a Abs 3 StGB) einer zuvor selbst hergestellten pornografischen Darstellung mit Unmündigen ist eine vorbestrafte Nachtat zu § 207a Abs 1 Z 1 StGB.« Konkurrenz: Besitz einer selbst hergestellten Darstellung ist mitbestrafte Nachtat zu Abs 1 Z 1 (frühere Fassung). Nicht modelliert.
 * § 207a, OGH **RS0123352** (`ECLI:AT:OGH0002:2008:RS0123352`, 11Os21/08k (11Os22/08g); 2008-04-01): »§ 207a Abs 1 Z 3 StGB ist als alternatives Mischdelikt konzipiert. Es sollen im Sinne eines umfassenden Rechtsgutschutzes alle Handlungen umfasst werden, durch die das verpönte Material zur Kenntnis Dritter gelangen kann, vor allem die Verbreitung im Wege aktueller Informationstechnologie (WK-StGB - 2 § 207a Rz 1, 5, 18, 19). Wer also etwa einschlägige Inhalte auf einer einschränkungslos erreichbaren Internetseite abrufbar macht, handelt tatbildlich im Sinn von § 207a Abs 1 Z 3 StGB. Wurden durch die Veröffentlichung der Bilder auf der Website die pornographischen Darstellungen lediglich einem bewusst auf die Website zugreifenden Personenkreis zugänglich gemacht, verwirklicht das Versenden eines Hyperlinks dieser Homepage an eine weitere Person den empfängerorientierten (arg […]) Tatbestand des § 207a Abs 1 Z 3 StGB neuerlich - wegen des quantitativ und qualitativ höheren Unrechtgehalts in echter Realkonkurrenz.« Zum früheren Abs 1 Z 3 (Zugänglichmachen im Internet) als alternatives Mischdelikt; das heutige Abs 1 Z 2 nennt „zugänglich macht“. Das Modell führt `Tat207a.zugaenglichMachen`.
@@ -34,10 +34,11 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 **Wortlautfragen:**
 * Abs 2 Satz 2 beginnt mit „die Tat“ (als Mitglied einer kriminellen Vereinigung oder mit besonders schwerem Nachteil). Der Wortlaut sagt nicht, ob „die Tat“ nur die Taten des Abs 2 Satz 1 oder auch die des Abs 1 meint; das Modell
-  liest „die Tat“ als Tat nach Abs 2 Satz 1 (Zweck der Verbreitung oder gewerbsmäßige Tat nach Abs 1; `qualifikationAbs2Satz2`). Die zweite Alternative („ebenso … unter Anwendung schwerer Gewalt herstellt“) gilt für das Herstellen.
-* Abs 3b nennt für die „viele Abbildungen“ keine Zahl; das Modell führt „viele“ als Wertung `viele`.
-* Abs 6 Z 1 umfasst „Abs. 3“ und „Abs. 3b“, nicht „Abs. 3a“ (Zugreifen im Internet); das Modell wendet Abs 6 daher auf `Tat207a.internetZugriff` nicht an.
-* Abs 5 nennt „Abs. 1, Abs. 1a, Abs. 3, Abs. 3a und Abs. 3b“, nicht Abs 2; die Ausschlüsse des Abs 5 greifen im Modell daher nicht bei `Tat207a.verbreitungsvorbereitung`.
+  liest „die Tat“ als Tat nach Abs 2 Satz 1 (Zweck der Verbreitung oder gewerbsmäßige Tat nach Abs 1; qualifikationAbs2Satz2). Die zweite Alternative („ebenso … unter Anwendung schwerer Gewalt herstellt“) gilt für das Herstellen.
+* Abs 3b nennt für die „viele Abbildungen“ keine Zahl; das Modell führt „viele“ als Wertung viele.
+* Abs 6 Z 1 umfasst „Abs. 3“ und „Abs. 3b“, nicht „Abs. 3a“ (Zugreifen im Internet); das Modell wendet Abs 6 daher auf Tat207a.internetZugriff nicht an.
+* Abs 5 nennt „Abs. 1, Abs. 1a, Abs. 3, Abs. 3a und Abs. 3b“, nicht Abs 2; die Ausschlüsse des Abs 5 greifen im Modell daher nicht bei der Verbreitungsvorbereitung. Abs 6 Z 1 nennt Abs 2 nur im „ersten Fall“; bei gewerbsmäßigem Herstellen oder Zugänglichmachen (Abs 2 zweiter Fall) greifen Abs 5 und Abs 6 Z 1 im Modell nicht.
+* Abs 5 und Abs 6 Z 2 nennen nur „herstellt oder besitzt“ beziehungsweise „besitzt“, nicht „sich verschafft“; das Modell trennt deshalb Verschaffen und Besitzen (gleicher Rahmen nach Abs 3).
 
 ## Befunde
 
@@ -121,8 +122,10 @@ inductive Tat207a where
   | zugaenglichMachen
   /-- Zum Zweck der Verbreitung herstellen, einführen, befördern oder ausführen (Abs 2 Satz 1). -/
   | verbreitungsvorbereitung
-  /-- Sich verschaffen oder besitzen (Abs 3). -/
-  | verschaffenBesitzen
+  /-- Sich verschaffen (Abs 3). -/
+  | verschaffen
+  /-- Besitzen (Abs 3). -/
+  | besitzen
   /-- Im Internet wissentlich zugreifen (Abs 3a). -/
   | internetZugriff
   deriving DecidableEq, Repr
@@ -185,7 +188,8 @@ def istAbs12 (t : Tat207a) : Bool :=
   | .herstellen => true
   | .zugaenglichMachen => true
   | .verbreitungsvorbereitung => true
-  | .verschaffenBesitzen => false
+  | .verschaffen => false
+  | .besitzen => false
   | .internetZugriff => false
 
 /-- Ist die Tat eine Tat nach Abs 2 Satz 1: zum Zweck der Verbreitung herstellen, einführen, befördern, ausführen, oder gewerbsmäßig nach Abs 1?
@@ -209,14 +213,14 @@ def qualifikationAbs2Satz2 (s : Material) : Wertung :=
     @key p207a/abs1/z2
     @key p207a/abs1/s1
     @key p207a/abs3a
-    @key p207a/abs4/satz1
-    @key p207a/abs4/z1
-    @key p207a/abs4/z2
-    @key p207a/abs4/z3/satz1
-    @key p207a/abs4/z3/lita
-    @key p207a/abs4/z3/litb
-    @key p207a/abs4/z3/s1
-    @key p207a/abs4/z4 -/
+    @nicht-modelliert p207a/abs4/satz1: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z1: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z2: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z3/satz1: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z3/lita: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z3/litb: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z3/s1: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet
+    @nicht-modelliert p207a/abs4/z4: Die Merkmale der Abbildung oder Darstellung sind als eine Wertung (`abs4Erfuellt`) zusammengefasst, die der Aufrufer nach Abs 4 entscheidet -/
 def tatbestand207a (s : Material) : Wertung :=
   und (ofBool (!(s.dargestellt == .muendig && (s.ziffer == .z1 || s.ziffer == .z2)))) (und s.abs4Erfuellt s.vorsatz)
 
@@ -250,12 +254,14 @@ def strafe207a (s : Material) : Ergebnis :=
     @key p207a/abs6/z2 -/
 def ausschluss207a (s : Material) : Wertung :=
   let muendig := s.dargestellt == .muendig
-  let herstellenOderBesitz := s.tat == .herstellen || s.tat == .verschaffenBesitzen
-  let abs5z1 := und (ofBool (muendig && herstellenOderBesitz && s.ziffer == .z3)) s.einwilligungEigenerGebrauch
-  let abs5z2 := und (ofBool (muendig && herstellenOderBesitz && s.ziffer == .z4)) s.eigenerGebrauchOhneVerbreitung
-  let abs6z1 := und (ofBool (muendig && (s.ziffer == .z3 || s.ziffer == .z4) && s.tat != .internetZugriff)) (und s.vonSichSelbst
-    (if s.tat == .zugaenglichMachen then s.nurEigenerGebrauchDerAnderen else ja))
-  let abs6z2 := und (ofBool (s.dargestellt == .unmuendig && s.tat == .verschaffenBesitzen)) s.vonSichSelbst
+  -- Abs 5 nennt Abs 2 nicht, Abs 6 Z 1 nur den ersten Fall: Bei gewerbsmäßigem Herstellen oder Zugänglichmachen (Abs 1 gewerbsmäßig = Abs 2 zweiter Fall) greifen sie nicht.
+  let nichtGewerbsmaessig := nicht (und (ofBool (s.tat == .herstellen || s.tat == .zugaenglichMachen)) s.gewerbsmaessig)
+  let herstellenOderBesitzen := s.tat == .herstellen || s.tat == .besitzen
+  let abs5z1 := und nichtGewerbsmaessig (und (ofBool (muendig && herstellenOderBesitzen && s.ziffer == .z3)) s.einwilligungEigenerGebrauch)
+  let abs5z2 := und nichtGewerbsmaessig (und (ofBool (muendig && herstellenOderBesitzen && s.ziffer == .z4)) s.eigenerGebrauchOhneVerbreitung)
+  let abs6z1 := und nichtGewerbsmaessig (und (ofBool (muendig && (s.ziffer == .z3 || s.ziffer == .z4) && s.tat != .internetZugriff)) (und s.vonSichSelbst
+    (if s.tat == .zugaenglichMachen then s.nurEigenerGebrauchDerAnderen else ja)))
+  let abs6z2 := und (ofBool (s.dargestellt == .unmuendig && s.tat == .besitzen)) s.vonSichSelbst
   oder (oder abs5z1 abs5z2) (oder abs6z1 abs6z2)
 
 /-- Prüfung von § 207a.
@@ -287,13 +293,13 @@ theorem beispiele_207a :
     beurteile207a { voll207a with viele := .offen } = .strafbarRahmenOffen ⟨6, 36⟩ ∧
     beurteile207a { voll207a with viele := .offen, gewerbsmaessig := .ja } = .strafbarRahmenOffen ⟨12, 60⟩ ∧
     beurteile207a { voll207a with gewerbsmaessig := .offen } = .strafbarRahmenOffen ⟨6, 36⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen } = .strafbar ⟨0, 36⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, dargestellt := .muendig, ziffer := .z3 } = .strafbar ⟨0, 24⟩ ∧
+    beurteile207a { voll207a with tat := .besitzen } = .strafbar ⟨0, 36⟩ ∧
+    beurteile207a { voll207a with tat := .besitzen, dargestellt := .muendig, ziffer := .z3 } = .strafbar ⟨0, 24⟩ ∧
     beurteile207a { voll207a with tat := .internetZugriff, dargestellt := .muendig, ziffer := .z4 } = .strafbar ⟨0, 24⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, viele := .ja } = .strafbar ⟨6, 60⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, viele := .ja, dargestellt := .muendig, ziffer := .z3 } = .strafbar ⟨6, 36⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, viele := .offen, dargestellt := .muendig, ziffer := .z3 } = .strafbarRahmenOffen ⟨0, 24⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, viele := .offen } = .strafbarRahmenOffen ⟨0, 36⟩ ∧
+    beurteile207a { voll207a with tat := .besitzen, viele := .ja } = .strafbar ⟨6, 60⟩ ∧
+    beurteile207a { voll207a with tat := .besitzen, viele := .ja, dargestellt := .muendig, ziffer := .z3 } = .strafbar ⟨6, 36⟩ ∧
+    beurteile207a { voll207a with tat := .besitzen, viele := .offen, dargestellt := .muendig, ziffer := .z3 } = .strafbarRahmenOffen ⟨0, 24⟩ ∧
+    beurteile207a { voll207a with tat := .besitzen, viele := .offen } = .strafbarRahmenOffen ⟨0, 36⟩ ∧
     beurteile207a { voll207a with dargestellt := .muendig, ziffer := .z1 } = .keinTatbestand ∧
     beurteile207a { voll207a with dargestellt := .muendig, ziffer := .z2 } = .keinTatbestand ∧
     beurteile207a { voll207a with dargestellt := .muendig, ziffer := .z3 } = .strafbar ⟨6, 36⟩ ∧
@@ -305,7 +311,7 @@ theorem beispiele_207a :
 /-- Befund (§ 207a Abs 5 und 6): Die Ausschlüsse gelten nur bei mündigen Minderjährigen (Abs 5, Abs 6 Z 1) beziehungsweise für den Besitz der eigenen Abbildung (Abs 6 Z 2); nicht bei der Verbreitungsvorbereitung (Abs 5) und nicht beim Zugreifen im Internet (Abs 6). -/
 theorem ausschluesse_207a :
     beurteile207a { voll207a with tat := .herstellen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .nichtZuBestrafen ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .nichtZuBestrafen ∧
+    beurteile207a { voll207a with tat := .besitzen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .verbreitungsvorbereitung, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .strafbar ⟨12, 60⟩ ∧
     beurteile207a { voll207a with tat := .herstellen, dargestellt := .muendig, ziffer := .z4, eigenerGebrauchOhneVerbreitung := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .herstellen, dargestellt := .muendig, ziffer := .z3, eigenerGebrauchOhneVerbreitung := .ja } = .strafbar ⟨6, 36⟩ ∧
@@ -315,10 +321,16 @@ theorem ausschluesse_207a :
     beurteile207a { voll207a with tat := .zugaenglichMachen, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .strafbar ⟨6, 36⟩ ∧
     beurteile207a { voll207a with tat := .zugaenglichMachen, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja, nurEigenerGebrauchDerAnderen := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .internetZugriff, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .strafbar ⟨0, 24⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, dargestellt := .unmuendig, vonSichSelbst := .ja } = .nichtZuBestrafen ∧
+    beurteile207a { voll207a with tat := .besitzen, dargestellt := .unmuendig, vonSichSelbst := .ja } = .nichtZuBestrafen ∧
     beurteile207a { voll207a with tat := .herstellen, dargestellt := .unmuendig, vonSichSelbst := .ja } = .strafbar ⟨6, 36⟩ ∧
-    beurteile207a { voll207a with tat := .verschaffenBesitzen, dargestellt := .unmuendig, vonSichSelbst := .offen } = .offen ∧
-    beurteile207a { voll207a with tat := .herstellen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .offen } = .offen := by
+    beurteile207a { voll207a with tat := .besitzen, dargestellt := .unmuendig, vonSichSelbst := .offen } = .offen ∧
+    beurteile207a { voll207a with tat := .herstellen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .offen } = .offen ∧
+    beurteile207a { voll207a with tat := .verschaffen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .strafbar ⟨0, 24⟩ ∧
+    beurteile207a { voll207a with tat := .verschaffen, dargestellt := .unmuendig, vonSichSelbst := .ja } = .strafbar ⟨0, 36⟩ ∧
+    beurteile207a { voll207a with tat := .herstellen, gewerbsmaessig := .ja, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .strafbar ⟨12, 60⟩ ∧
+    beurteile207a { voll207a with tat := .herstellen, gewerbsmaessig := .ja, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja } = .strafbar ⟨12, 60⟩ ∧
+    beurteile207a { voll207a with tat := .zugaenglichMachen, gewerbsmaessig := .ja, dargestellt := .muendig, ziffer := .z3, vonSichSelbst := .ja, nurEigenerGebrauchDerAnderen := .ja } = .strafbar ⟨12, 60⟩ ∧
+    beurteile207a { voll207a with tat := .herstellen, gewerbsmaessig := .offen, dargestellt := .muendig, ziffer := .z3, einwilligungEigenerGebrauch := .ja } = .offen := by
   decide
 
 /-- Befund: Die Ausgänge als Wertung (`strafbarW`): jede Form der Strafbarkeit ist `ja`, fehlender Tatbestand und Strafausschluss sind `nein`, offen bleibt offen. -/
@@ -332,7 +344,8 @@ theorem strafbarW_ausgaenge :
 
 /-- Befund (Abs 2 Satz 1): Nur Verbreitungsvorbereitung oder gewerbsmäßiges Herstellen und Zugänglichmachen; Besitz und Internetzugriff nie (auch bei Gewerbsmäßigkeit). -/
 theorem abs2_satz1_grenzen :
-    abs2Satz1 { voll207a with tat := .verschaffenBesitzen, gewerbsmaessig := .ja } = nein ∧
+    abs2Satz1 { voll207a with tat := .besitzen, gewerbsmaessig := .ja } = nein ∧
+    abs2Satz1 { voll207a with tat := .verschaffen, gewerbsmaessig := .ja } = nein ∧
     abs2Satz1 { voll207a with tat := .internetZugriff, gewerbsmaessig := .ja } = nein ∧
     abs2Satz1 { voll207a with tat := .herstellen, gewerbsmaessig := .ja } = ja ∧
     abs2Satz1 { voll207a with tat := .zugaenglichMachen, gewerbsmaessig := .nein } = nein ∧

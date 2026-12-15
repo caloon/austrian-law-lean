@@ -60,7 +60,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **§ 231 (`beispiele_231`):** sechs Monate oder 360 Tagessätze; Abs 3 gilt nur für Abs 2.
 
 **Annahmen:**
-* § 226 Abs 1 und 2 stehen im Modul `Urkundenfaelschung`; hier steht die tätige Reue als eigene Wertung je Paragraph (`reue`), die Eingabe fasst die Voraussetzungen („freiwillig“, „vor dem Gebrauch“, „Gefahr beseitigt“) zusammen, weil die Verweise (§ 227 Abs 2 Satz 2, § 228 Abs 3) auf § 226 nur „entsprechend“ gelten.
+* § 226 Abs 1 und 2 stehen im Modul `Urkundenfaelschung`; hier steht die tätige Reue je Paragraph als eigene Eingabe. Bei §§ 227 und 228 (Verweis auf § 226 „entsprechend“) mit den Merkmalen von § 226 Abs 1 und 2 (Reue226), bei §§ 229, 230 und 231 mit „freiwillig“ und „rechtzeitig beseitigt“ (Reue).
 * § 231 Abs 3 nimmt nur Abs 2 aus (nicht Abs 1).
 
 ## Nicht modelliert
@@ -130,6 +130,24 @@ structure Reue where
 /-- Die tätige Reue greift ein. -/
 def Reue.greift (r : Reue) : Wertung := und r.freiwillig r.rechtzeitigBeseitigt
 
+/-- Tätige Reue nach § 226 (Eingabe für § 227 Abs 2 Satz 2 und § 228 Abs 3, die § 226 beziehungsweise dessen Abs 2 „entsprechend“ anwenden): Abs 1 (freiwillig, rechtzeitig Gefahr beseitigt)
+    oder Abs 2 (Gefahr bestand nicht oder wurde ohne Zutun beseitigt, der Täter bemüht sich in Unkenntnis freiwillig und ernstlich). -/
+structure Reue226 where
+  /-- Freiwilligkeit (RS0090002). -/
+  freiwillig : Wertung := .offen
+  /-- Die Gefahr wurde rechtzeitig (vor dem Gebrauch) beseitigt (Abs 1). -/
+  rechtzeitigBeseitigt : Wertung := .offen
+  /-- Die Gefahr bestand nicht oder wurde ohne Zutun des Täters beseitigt, und der Täter wusste das nicht (Abs 2). -/
+  gefahrBestandNichtUnkenntnis : Wertung := .offen
+  /-- Der Täter bemüht sich ernstlich, die Gefahr zu beseitigen (Abs 2). -/
+  ernstlichBemueht : Wertung := .offen
+  deriving Repr
+
+/-- Die tätige Reue nach § 226 Abs 1 oder 2 greift ein.
+    @key p227/abs2/satz2 -/
+def Reue226.greift (r : Reue226) : Wertung :=
+  oder (und r.freiwillig r.rechtzeitigBeseitigt) (und (und r.freiwillig r.ernstlichBemueht) r.gefahrBestandNichtUnkenntnis)
+
 /-- Sachverhalt zu § 227. -/
 structure Vorbereitung where
   /-- Vorsatz, sich oder einem anderen eine Fälschung einer inländischen öffentlichen Urkunde, einer gleichgestellten ausländischen öffentlichen Urkunde oder eines Beglaubigungszeichens zu ermöglichen. -/
@@ -138,8 +156,8 @@ structure Vorbereitung where
   mittelBeschaffen : Wertung := .offen
   /-- Anfertigen, Übernehmen, Verschaffen, Überlassen oder sonst Besitzen. -/
   handlung : Wertung := .offen
-  /-- Tätige Reue (Abs 2): vor dem Gebrauch des Mittels. -/
-  reue : Reue := {}
+  /-- Tätige Reue (Abs 2 Satz 1: vor dem Gebrauch des Mittels; Satz 2: § 226 Abs 2 entsprechend). -/
+  reue : Reue226 := {}
   deriving Repr
 
 /-- Tatbestand § 227 Abs 1.
@@ -148,8 +166,7 @@ def tatbestand227 (s : Vorbereitung) : Wertung :=
   und (und s.vorsatz s.mittelBeschaffen) s.handlung
 
 /-- Ergebnis § 227, mit tätiger Reue nach Abs 2.
-    @key p227/abs2/satz1
-    @key p227/abs2/satz2 -/
+    @key p227/abs2/satz1 -/
 def beurteile227 (s : Vorbereitung) : Ergebnis :=
   entscheide (tatbestand227 s) s.reue.greift (.strafbar rahmenEinJahr)
 
@@ -163,8 +180,8 @@ structure Beurkundung where
   gebrauchsvorsatz : Wertung := .offen
   /-- Abs 2: Gebrauch einer gutgläubig hergestellten unrichtigen Urkunde oder Sache, deren Unrichtigkeit vorsätzlich bewirkt wurde. -/
   gebraucht : Wertung := .offen
-  /-- Tätige Reue (Abs 3 verweist auf § 226). -/
-  reue : Reue := {}
+  /-- Tätige Reue (Abs 3: § 226 gilt entsprechend). -/
+  reue : Reue226 := {}
   deriving Repr
 
 /-- Tatbestand § 228 Abs 1 und 2.
@@ -240,8 +257,12 @@ structure Ausweis where
   tat : Tat231
   /-- Der Gegenstand ist ein amtlicher Ausweis (RS0095709; Gewerbeschein nicht, RS0061360). -/
   amtlicherAusweis : Wertung := .offen
-  /-- Der Ausweis ist für einen anderen ausgestellt und wird im Rechtsverkehr gebraucht, als wäre er für den Täter ausgestellt (Abs 1; RS0093441), beziehungsweise überlassen mit dem entsprechenden Vorsatz (Abs 2). -/
+  /-- Der für einen anderen ausgestellte Ausweis wird im Rechtsverkehr gebraucht, als wäre er für den Täter ausgestellt (Abs 1; RS0093441). -/
   gebrauchtAlsEigener : Wertung := .offen
+  /-- Der Ausweis wird einem anderen überlassen (Abs 2). -/
+  ueberlassen : Wertung := .offen
+  /-- Vorsatz, dass der Ausweis von einem Nichtberechtigten im Rechtsverkehr gebraucht werde, als wäre er für ihn ausgestellt (Abs 2). -/
+  ueberlassungsvorsatz : Wertung := .offen
   /-- Tätige Reue (Abs 3, nur bei Abs 2): zurückgenommen oder die Gefahr sonst beseitigt, bevor ihn ein Nichtberechtigter gebraucht hat. -/
   reue : Reue := {}
   deriving Repr
@@ -249,7 +270,10 @@ structure Ausweis where
 /-- Tatbestand § 231 Abs 1 und 2.
     @key p231/abs1
     @key p231/abs2 -/
-def tatbestand231 (s : Ausweis) : Wertung := und s.amtlicherAusweis s.gebrauchtAlsEigener
+def tatbestand231 (s : Ausweis) : Wertung :=
+  match s.tat with
+  | .gebrauchen => und s.amtlicherAusweis s.gebrauchtAlsEigener
+  | .ueberlassen => und s.amtlicherAusweis (und s.ueberlassen s.ueberlassungsvorsatz)
 
 /-- Ergebnis § 231: Die tätige Reue gilt nur für Abs 2.
     @key p231/abs3 -/
@@ -261,28 +285,43 @@ def beurteile231 (s : Ausweis) : Ergebnis :=
 /-- Reue, die greift (Beispiel). -/
 def reueJa : Reue := ⟨.ja, .ja⟩
 
+/-- Keine Reue im Sinn von Abs 3 (Beispiel). -/
+def beispielReue226NeinR : Reue := ⟨.nein, .nein⟩
+
+/-- Reue nach § 226 Abs 1, die greift (Beispiel). -/
+def beispielReue226Ja : Reue226 := ⟨.ja, .ja, .nein, .nein⟩
+
+/-- Keine Reue nach § 226 (Beispiel). -/
+def beispielReue226Nein : Reue226 := ⟨.nein, .nein, .nein, .nein⟩
+
 /-- Befund (§ 227): Mit Vorsatz, geeignetem Mittel und Handlung ein Jahr; ohne Vorsatz kein Tatbestand; tätige Reue vor Gebrauch: nicht zu bestrafen; Freiwilligkeit fehlt: strafbar. -/
 theorem beispiele_227 :
     beurteile227 ⟨.ja, .ja, .ja, {}⟩ = .offen ∧
-    beurteile227 ⟨.ja, .ja, .ja, ⟨.nein, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
-    beurteile227 ⟨.nein, .ja, .ja, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile227 ⟨.ja, .nein, .ja, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile227 ⟨.ja, .ja, .nein, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile227 ⟨.ja, .ja, .ja, reueJa⟩ = .nichtZuBestrafen ∧
-    beurteile227 ⟨.ja, .ja, .ja, ⟨.nein, .ja⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
-    beurteile227 ⟨.ja, .ja, .ja, ⟨.ja, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
-    beurteile227 ⟨.nein, .ja, .ja, reueJa⟩ = .keinTatbestand := by
+    beurteile227 ⟨.ja, .ja, .ja, beispielReue226Nein⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile227 ⟨.nein, .ja, .ja, beispielReue226Nein⟩ = .keinTatbestand ∧
+    beurteile227 ⟨.ja, .nein, .ja, beispielReue226Nein⟩ = .keinTatbestand ∧
+    beurteile227 ⟨.ja, .ja, .nein, beispielReue226Nein⟩ = .keinTatbestand ∧
+    beurteile227 ⟨.ja, .ja, .ja, beispielReue226Ja⟩ = .nichtZuBestrafen ∧
+    beurteile227 ⟨.ja, .ja, .ja, ⟨.nein, .ja, .nein, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile227 ⟨.ja, .ja, .ja, ⟨.ja, .nein, .nein, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile227 ⟨.nein, .ja, .ja, beispielReue226Ja⟩ = .keinTatbestand ∧
+    beurteile227 ⟨.ja, .ja, .ja, ⟨.ja, .nein, .ja, .ja⟩⟩ = .nichtZuBestrafen ∧
+    beurteile227 ⟨.ja, .ja, .ja, ⟨.ja, .nein, .ja, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile227 ⟨.ja, .ja, .ja, ⟨.ja, .nein, .nein, .ja⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile227 ⟨.ja, .ja, .ja, ⟨.nein, .nein, .ja, .ja⟩⟩ = .strafbar ⟨12, some 720⟩ := by
   decide
 
 /-- Befund (§ 228): Abs 1 mit Vorsatz oder Abs 2 mit Gebrauch; Reue nach Abs 3. -/
 theorem beispiele_228 :
-    beurteile228 ⟨.ja, .ja, .ja, .nein, ⟨.nein, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
-    beurteile228 ⟨.ja, .nein, .ja, .nein, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile228 ⟨.ja, .ja, .nein, .nein, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile228 ⟨.ja, .nein, .nein, .ja, ⟨.nein, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ ∧
-    beurteile228 ⟨.nein, .ja, .ja, .ja, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile228 ⟨.ja, .ja, .ja, .nein, reueJa⟩ = .nichtZuBestrafen ∧
-    beurteile228 ⟨.ja, .ja, .ja, .nein, {}⟩ = .offen := by
+    beurteile228 ⟨.ja, .ja, .ja, .nein, beispielReue226Nein⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile228 ⟨.ja, .nein, .ja, .nein, beispielReue226Nein⟩ = .keinTatbestand ∧
+    beurteile228 ⟨.ja, .ja, .nein, .nein, beispielReue226Nein⟩ = .keinTatbestand ∧
+    beurteile228 ⟨.ja, .nein, .nein, .ja, beispielReue226Nein⟩ = .strafbar ⟨12, some 720⟩ ∧
+    beurteile228 ⟨.nein, .ja, .ja, .ja, beispielReue226Nein⟩ = .keinTatbestand ∧
+    beurteile228 ⟨.ja, .ja, .ja, .nein, beispielReue226Ja⟩ = .nichtZuBestrafen ∧
+    beurteile228 ⟨.ja, .ja, .ja, .nein, {}⟩ = .offen ∧
+    beurteile228 ⟨.ja, .ja, .ja, .nein, ⟨.ja, .nein, .ja, .ja⟩⟩ = .nichtZuBestrafen ∧
+    beurteile228 ⟨.ja, .ja, .ja, .nein, ⟨.ja, .nein, .ja, .nein⟩⟩ = .strafbar ⟨12, some 720⟩ := by
   decide
 
 /-- Befund (§ 229): Alle Merkmale nötig; abgelaufene Urkunde ist kein Tatobjekt; tätige Reue. -/
@@ -311,14 +350,18 @@ theorem beispiele_230 :
 
 /-- Befund (§ 231): Gebrauch oder Überlassen sechs Monate oder 360 Tagessätze; tätige Reue nur bei Überlassen. -/
 theorem beispiele_231 :
-    beurteile231 ⟨.gebrauchen, .ja, .ja, ⟨.nein, .nein⟩⟩ = .strafbar ⟨6, some 360⟩ ∧
-    beurteile231 ⟨.ueberlassen, .ja, .ja, ⟨.nein, .nein⟩⟩ = .strafbar ⟨6, some 360⟩ ∧
-    beurteile231 ⟨.ueberlassen, .ja, .ja, reueJa⟩ = .nichtZuBestrafen ∧
-    beurteile231 ⟨.gebrauchen, .ja, .ja, reueJa⟩ = .strafbar ⟨6, some 360⟩ ∧
-    beurteile231 ⟨.gebrauchen, .nein, .ja, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile231 ⟨.ueberlassen, .ja, .nein, ⟨.nein, .nein⟩⟩ = .keinTatbestand ∧
-    beurteile231 ⟨.gebrauchen, .offen, .ja, ⟨.nein, .nein⟩⟩ = .offen ∧
-    beurteile231 ⟨.ueberlassen, .ja, .ja, {}⟩ = .offen := by
+    beurteile231 { tat := .gebrauchen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .ja, ueberlassen := .nein, ueberlassungsvorsatz := .nein, reue := beispielReue226NeinR } = .strafbar ⟨6, some 360⟩ ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .ja, reue := beispielReue226NeinR } = .strafbar ⟨6, some 360⟩ ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .ja, reue := reueJa } = .nichtZuBestrafen ∧
+    beurteile231 { tat := .gebrauchen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .ja, ueberlassen := .nein, ueberlassungsvorsatz := .nein, reue := reueJa } = .strafbar ⟨6, some 360⟩ ∧
+    beurteile231 { tat := .gebrauchen, amtlicherAusweis := .nein, gebrauchtAlsEigener := .ja, ueberlassen := .nein, ueberlassungsvorsatz := .nein, reue := beispielReue226NeinR } = .keinTatbestand ∧
+    beurteile231 { tat := .gebrauchen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .ja, reue := beispielReue226NeinR } = .keinTatbestand ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .ja, ueberlassen := .nein, ueberlassungsvorsatz := .ja, reue := beispielReue226NeinR } = .keinTatbestand ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .nein, reue := beispielReue226NeinR } = .keinTatbestand ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .nein, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .ja, reue := beispielReue226NeinR } = .keinTatbestand ∧
+    beurteile231 { tat := .gebrauchen, amtlicherAusweis := .offen, gebrauchtAlsEigener := .ja, ueberlassen := .nein, ueberlassungsvorsatz := .nein, reue := beispielReue226NeinR } = .offen ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .offen, reue := beispielReue226NeinR } = .offen ∧
+    beurteile231 { tat := .ueberlassen, amtlicherAusweis := .ja, gebrauchtAlsEigener := .nein, ueberlassen := .ja, ueberlassungsvorsatz := .ja } = .offen := by
   decide
 
 /-- Befund: Die Ausgänge als Wertung (`strafbarW`). -/

@@ -146,13 +146,13 @@ structure Sachverhalt where
   zeichenManipuliert : Wertung := .offen
   /-- Eine Sache mit nachgemachtem, verfälschtem oder unterschobenem Zeichen oder nach der Anbringung wesentlich verändert wird im Rechtsverkehr gebraucht (§ 225 Abs 2). -/
   zeichenSacheGebraucht : Wertung := .offen
-  /-- Falsche Daten werden hergestellt oder echte verfälscht, mit Beweisvorsatz (§ 225a; RS0122091). -/
+  /-- Falsche Daten werden durch Eingabe, Veränderung, Löschung oder Unterdrückung von Daten hergestellt oder echte verfälscht (§ 225a; RS0122091); der Vorsatz des Gebrauchs zum Beweis steht in `gebrauchsvorsatz`. -/
   datenHergestellt : Wertung := .offen
   /-- Freiwilligkeit (RS0090002, RS0090150). -/
   freiwillig : Wertung := .offen
   /-- Die Gefahr, dass Urkunde, Sache oder Daten gebraucht werden, wurde beseitigt (Abs 1; RS0095518, RS0095516). -/
   gefahrBeseitigt : Wertung := .offen
-  /-- Die Urkunde, Sache oder Daten sind schon im Rechtsverkehr gebraucht worden (RS0095874). -/
+  /-- Die Urkunde, Sache oder Daten sind schon im Rechtsverkehr gebraucht worden (RS0095874); ist die Tat selbst der Gebrauch (`gebraucht`), gilt das ebenfalls. -/
   schonGebraucht : Wertung := .offen
   /-- Die Gefahr des Gebrauchs bestand nicht oder wurde ohne Zutun des Täters beseitigt, und der Täter wusste das nicht (Abs 2). -/
   gefahrBestandNichtUnkenntnis : Wertung := .offen
@@ -184,12 +184,12 @@ def tatbestand225 (s : Sachverhalt) : Wertung :=
 
 /-- Tatbestand § 225a: falsche oder verfälschte Daten.
     @key p225a/t1 -/
-def tatbestand225a (s : Sachverhalt) : Wertung := s.datenHergestellt
+def tatbestand225a (s : Sachverhalt) : Wertung := und s.datenHergestellt s.gebrauchsvorsatz
 
 /-- Tätige Reue Abs 1: freiwillig, vor dem Gebrauch, Gefahr beseitigt.
     @key p226/abs1 -/
 def reueAbs1 (s : Sachverhalt) : Wertung :=
-  und s.freiwillig (und (nicht s.schonGebraucht) s.gefahrBeseitigt)
+  und s.freiwillig (und (nicht (oder s.schonGebraucht s.gebraucht)) s.gefahrBeseitigt)
 
 /-- Tätige Reue Abs 2: Die Gefahr bestand nicht oder ist ohne Zutun beseitigt; der Täter bemüht sich in Unkenntnis freiwillig und ernstlich.
     @key p226/abs2 -/
@@ -208,14 +208,13 @@ def rahmenZweiJahre : Rahmen := ⟨24, none⟩
 /-- Strafe nach der strengsten erfüllten Stufe. -/
 def strafe (s : Sachverhalt) : Ergebnis :=
   stufenErgebnis
-    [(tatbestand224 s, rahmenZweiJahre), (tatbestand225 s, rahmenZweiJahre),
-     (tatbestand223 s, rahmenEinJahr), (tatbestand224a s, rahmenEinJahr), (tatbestand225a s, rahmenEinJahr)]
+    [(tatbestand224 s, rahmenZweiJahre), (tatbestand225 s, rahmenZweiJahre)]
     rahmenEinJahr
 
 /-- Gesamtergebnis der §§ 223 bis 226. -/
 def beurteile (s : Sachverhalt) : Ergebnis :=
   entscheide
-    (oder (oder (oder (oder (tatbestand223 s) (tatbestand224 s)) (tatbestand224a s)) (tatbestand225 s)) (tatbestand225a s))
+    (oder (oder (oder (tatbestand223 s) (tatbestand224a s)) (tatbestand225 s)) (tatbestand225a s))
     (ausschluss226 s) (strafe s)
 
 /-- Ein vollständig bestimmter Sachverhalt ohne Tatbestand (Ausgangspunkt der Beispiele). -/
@@ -249,14 +248,15 @@ theorem beispiele_zeichen_daten :
     beurteile { voll with zeichenManipuliert := .ja, gebrauchsvorsatz := .nein } = .keinTatbestand ∧
     beurteile { voll with zeichenSacheGebraucht := .ja, oeffentlichesZeichen := .nein } = .keinTatbestand ∧
     beurteile { voll with zeichenSacheGebraucht := .ja, oeffentlichesZeichen := .offen } = .offen ∧
-    beurteile { voll with datenHergestellt := .ja } = .strafbar ⟨12, some 720⟩ ∧
-    beurteile { voll with datenHergestellt := .ja, zeichenSacheGebraucht := .ja } = .strafbar ⟨24, none⟩ ∧
-    beurteile { voll with datenHergestellt := .offen } = .offen := by
+    beurteile { voll with datenHergestellt := .ja, gebrauchsvorsatz := .ja } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile { voll with datenHergestellt := .ja, gebrauchsvorsatz := .nein } = .keinTatbestand ∧
+    beurteile { voll with datenHergestellt := .ja, gebrauchsvorsatz := .ja, zeichenSacheGebraucht := .ja } = .strafbar ⟨24, none⟩ ∧
+    beurteile { voll with datenHergestellt := .offen, gebrauchsvorsatz := .ja } = .offen := by
   decide
 
 /-- Befund (§ 226): tätige Reue nach Abs 1 und Abs 2; sie lässt den Tatbestand unberührt, schließt aber die Strafe aus (`nichtZuBestrafen`, nicht: kein Tatbestand). -/
 theorem reue_beispiele :
-    beurteile { voll with gebraucht := .ja, freiwillig := .ja, gefahrBeseitigt := .ja } = .nichtZuBestrafen ∧
+    beurteile { voll with gebraucht := .ja, freiwillig := .ja, gefahrBeseitigt := .ja } = .strafbar ⟨12, some 720⟩ ∧
     beurteile { voll with hergestelltVerfaelscht := .ja, gebrauchsvorsatz := .ja, freiwillig := .ja, gefahrBeseitigt := .ja } = .nichtZuBestrafen ∧
     beurteile { voll with hergestelltVerfaelscht := .ja, gebrauchsvorsatz := .ja, freiwillig := .ja, gefahrBeseitigt := .ja, schonGebraucht := .ja } = .strafbar ⟨12, some 720⟩ ∧
     beurteile { voll with hergestelltVerfaelscht := .ja, gebrauchsvorsatz := .ja, freiwillig := .nein, gefahrBeseitigt := .ja } = .strafbar ⟨12, some 720⟩ ∧
@@ -268,11 +268,17 @@ theorem reue_beispiele :
     beurteile { voll with hergestelltVerfaelscht := .ja, gebrauchsvorsatz := .ja, gebraucht := .nein, freiwillig := .ja, gefahrBeseitigt := .ja, besondersGeschuetzt := .ja } = .nichtZuBestrafen := by
   decide
 
-/-- Satz (RS0095874): Wer die Urkunde schon gebraucht hat, kann sich nicht auf Abs 1 berufen; ohne Abs 2 bleibt die Strafe bestehen (hier: gilt für jede Eingabe). -/
+/-- Satz (RS0095874): Wer die Urkunde schon gebraucht hat, kann sich nicht auf Abs 1 berufen (gilt für jede Eingabe). -/
 theorem reue_nach_gebrauch_nicht (s : Sachverhalt) (h : s.schonGebraucht = Wertung.ja) : reueAbs1 s = Wertung.nein := by
   unfold reueAbs1
   rw [h]
-  cases s.freiwillig <;> cases s.gefahrBeseitigt <;> rfl
+  cases s.gebraucht <;> cases s.freiwillig <;> cases s.gefahrBeseitigt <;> rfl
+
+/-- Satz (zu `reue_nach_gebrauch_nicht`): Ist die Tat selbst der Gebrauch (§ 223 Abs 2), ist Abs 1 ausgeschlossen. -/
+theorem reue_bei_gebrauchstat_nicht (s : Sachverhalt) (h : s.gebraucht = Wertung.ja) : reueAbs1 s = Wertung.nein := by
+  unfold reueAbs1
+  rw [h]
+  cases s.schonGebraucht <;> cases s.freiwillig <;> cases s.gefahrBeseitigt <;> rfl
 
 /-- Befund: Die Ausgänge als Wertung (`strafbarW`). -/
 theorem strafbarW_ausgaenge :

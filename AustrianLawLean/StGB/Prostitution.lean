@@ -53,16 +53,15 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 **Wortlautfragen und Rechtssätze zur Konkurrenz:**
 * RS0095454 (die §§ 216 und 215 gehen in § 217 auf) und RS0091339 (§ 216 konsumiert § 215 nicht) betreffen verschiedene Paare (§ 217 gegen §§ 215 und 216; § 216 gegen § 215), widersprechen sich nicht; das Modell prüft keine Konkurrenz.
-* § 215a Abs 1 nennt „mag sie auch bereits der Prostitution nachgehen“ (die Bereitschaft der Person ist unerheblich); § 217 Abs 1 ebenso. Das Modell hat keinen Parameter dafür, weil der Wortlaut sie als unerheblich bezeichnet (`bereitschaft_unerheblich`).
-* § 217 Abs 1 spricht vom Ausmaß der Staaten (‚anderer Staat als der der Staatsangehörigkeit oder des gewöhnlichen Aufenthalts‘); das Modell führt das als eine Wertung `anderenStaat`.
-* § 215a Abs 3 definiert das Mitwirken an einer pornographischen Darbietung; das Modell setzt die Merkmale der Begriffsbestimmung in `Mitwirkung` und `mitwirkt` um.
+* § 215a Abs 1 nennt „mag sie auch bereits der Prostitution nachgehen“ (die Bereitschaft der Person ist unerheblich); § 217 Abs 1 ebenso. Das Modell hat keinen Parameter dafür, weil der Wortlaut sie als unerheblich bezeichnet; ein Satz darüber wäre ohne Parameter eine Tautologie und ist daher nicht aufgenommen.
+* § 217 Abs 1 spricht vom Ausmaß der Staaten (‚anderer Staat als der der Staatsangehörigkeit oder des gewöhnlichen Aufenthalts‘); das Modell führt das als eine Wertung anderenStaat.
+* § 215a Abs 3 definiert das Mitwirken an einer pornographischen Darbietung; das Modell setzt die Merkmale der Begriffsbestimmung in Mitwirkung und mitwirkt um.
 
 ## Befunde
 
 * **Stufen des § 215a (`beispiele_215a`):** Grundrahmen sechs Monate bis fünf Jahre; Qualifikation (unmündig, kriminelle Vereinigung, schwere Gewalt, Lebensgefährdung, besonders schwerer Nachteil) ein bis zehn Jahre; das Betrachten (Abs 2a) bis zu einem Jahr oder 720 Tagessätze bei Mündigen (14 bis 17), bis zu zwei Jahren bei Unmündigen (Grenzfall 13/14).
 * **Zuhälterei (`beispiele_216`):** Ausnützen zwei Jahre, Ausbeuten und Einschüchtern drei Jahre, als Mitglied einer kriminellen Vereinigung sechs Monate bis fünf Jahre; Abs 4 sechs Monate bis fünf Jahre.
 * **Prostitutionshandel (`beispiele_217`):** sechs Monate bis fünf Jahre, gewerbsmäßig oder nach Abs 2 ein bis zehn Jahre.
-* **Bereitschaft unerheblich (`bereitschaft_unerheblich`):** Dass die Person bereits der Prostitution nachgeht, ändert das Ergebnis nicht (der Wortlaut nennt es unerheblich); das Modell hat dafür keinen Parameter, der Satz zeigt, dass zwei Sachverhalte gleich ausgehen, die sich nur in der Wertung der Vorerfahrung unterscheiden würden.
 
 **Annahmen:**
 * Unbestimmte Begriffe (Zuführen, Anwerben, Ausnützen, Ausbeuten, gewerbsmäßig, kriminelle Vereinigung, Gefährdung des Lebens, besonders schwerer Nachteil, Vorsatz) sind Wertungen mit der Voreinstellung `offen`.
@@ -176,8 +175,12 @@ structure Foerderung where
   tat : Tat215a
   /-- Die Tathandlung (Anwerben, Ausnützen oder Betrachten) ist verwirklicht (Wertung). -/
   handlung : Wertung := .offen
-  /-- Die Prostitution ist der Zweck (Abs 1; Wertung); die Alternative ist die Mitwirkung an einer Darbietung. -/
+  /-- Die Prostitution ist der Zweck (Abs 1 Satz 1; Wertung); die Alternative ist die Mitwirkung an einer Darbietung. -/
   zweckProstitution : Wertung := .offen
+  /-- Die ausgenützte Person geht der Prostitution nach oder wirkt an einer pornographischen Darbietung mit (Abs 1 Satz 2; Wertung). -/
+  opferGehtNachOderWirktMit : Wertung := .offen
+  /-- Das Ausnützen geschieht, um sich oder einem anderen einen Vermögensvorteil zuzuwenden (Abs 1 Satz 2; Wertung). -/
+  vermoegensvorteil : Wertung := .offen
   /-- Die Darbietung, an der die Person mitwirkt (Abs 3). -/
   darbietung : Mitwirkung := {}
   /-- Vorsatz, bei Abs 2a wissentlich (§ 7 Abs 1 StGB; Wertung). -/
@@ -200,7 +203,8 @@ structure Foerderung where
 def tatbestand215a (s : Foerderung) : Wertung :=
   match s.tat with
   | .betrachten => und (ofBool (decide (s.opferAlterJahre < 18))) (und (und s.handlung (mitwirkt s.darbietung)) s.vorsatz)
-  | _ => und (ofBool (decide (s.opferAlterJahre < 18))) (und (und s.handlung (oder s.zweckProstitution (mitwirkt s.darbietung))) s.vorsatz)
+  | .ausnuetzen => und (ofBool (decide (s.opferAlterJahre < 18))) (und (und s.handlung (und s.opferGehtNachOderWirktMit s.vermoegensvorteil)) s.vorsatz)
+  | .anwerben => und (ofBool (decide (s.opferAlterJahre < 18))) (und (und s.handlung (oder s.zweckProstitution (mitwirkt s.darbietung))) s.vorsatz)
 
 /-- Strafrahmen: Abs 1 sechs Monate bis fünf Jahre, bei einer Qualifikation des Abs 2 (unmündig, kriminelle Vereinigung, schwere Gewalt, Lebensgefährdung, besonders schwerer Nachteil) ein bis zehn Jahre;
     Abs 2a Satz 1 (mündige Minderjährige, ab 14) bis zu einem Jahr oder 720 Tagessätze, Satz 2 (unmündig) bis zu zwei Jahren.
@@ -225,7 +229,7 @@ def beurteile215a (s : Foerderung) : Ergebnis :=
 
 /-- Ein Sachverhalt, in dem Abs 1 Satz 1 voll erfüllt ist: sechzehnjährig, ohne Qualifikation (Beispiel). -/
 def voll215a : Foerderung :=
-  { opferAlterJahre := 16, tat := .anwerben, handlung := .ja, zweckProstitution := .ja, darbietung := ⟨.nein, .nein, .nein⟩, vorsatz := .ja,
+  { opferAlterJahre := 16, tat := .anwerben, handlung := .ja, zweckProstitution := .ja, opferGehtNachOderWirktMit := .ja, vermoegensvorteil := .ja, darbietung := ⟨.nein, .nein, .nein⟩, vorsatz := .ja,
     kriminelleVereinigung := .nein, schwereGewalt := .nein, lebensgefaehrdung := .nein, besondersSchwererNachteil := .nein }
 
 /-- Eine Darbietung, an der die Person mitwirkt (Beispiel). -/
@@ -245,6 +249,13 @@ theorem beispiele_215a :
     beurteile215a { voll215a with zweckProstitution := .nein } = .keinTatbestand ∧
     beurteile215a { voll215a with zweckProstitution := .nein, darbietung := darbietungJa } = .strafbar ⟨6, 60, none⟩ ∧
     beurteile215a { voll215a with tat := .ausnuetzen } = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile215a { voll215a with tat := .ausnuetzen, zweckProstitution := .nein } = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile215a { voll215a with tat := .ausnuetzen, opferAlterJahre := 17 } = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile215a { voll215a with tat := .ausnuetzen, opferAlterJahre := 18 } = .keinTatbestand ∧
+    beurteile215a { voll215a with tat := .ausnuetzen, opferGehtNachOderWirktMit := .nein } = .keinTatbestand ∧
+    beurteile215a { voll215a with tat := .ausnuetzen, vermoegensvorteil := .nein } = .keinTatbestand ∧
+    beurteile215a { voll215a with tat := .ausnuetzen, vermoegensvorteil := .offen } = .offen ∧
+    beurteile215a { voll215a with tat := .anwerben, opferGehtNachOderWirktMit := .nein, vermoegensvorteil := .nein } = .strafbar ⟨6, 60, none⟩ ∧
     beurteile215a { voll215a with handlung := .nein } = .keinTatbestand ∧
     beurteile215a { voll215a with vorsatz := .nein } = .keinTatbestand ∧
     beurteile215a { voll215a with vorsatz := .offen } = .offen ∧
@@ -400,16 +411,6 @@ theorem beispiele_217 :
     beurteile217 { voll217 with zufuehrenOderAnwerben := .nein, mittelAbs2 := .offen } = .offen ∧
     beurteile217 { voll217 with anderenStaat := .offen } = .offen := by
   decide
-
-/-- **Satz (Bereitschaft unerheblich):** § 215a Abs 1 und § 217 Abs 1 gelten, „mag sie auch bereits der Prostitution nachgehen“; das Ergebnis hängt von der Vorerfahrung nicht ab, weil sie kein Parameter ist:
-    zwei Sachverhalte, die sich nur in der Beschreibung unterscheiden, ergeben dasselbe. Hier an der Anwerbung: gleiche Wertungen, gleiches Ergebnis. -/
-theorem bereitschaft_unerheblich (s t : Handel) (h1 : s.zufuehrenOderAnwerben = t.zufuehrenOderAnwerben) (h2 : s.anderenStaat = t.anderenStaat)
-    (h3 : s.gewerbsmaessig = t.gewerbsmaessig) (h4 : s.mittelAbs2 = t.mittelAbs2) (h5 : s.vorsatz = t.vorsatz) :
-    beurteile217 s = beurteile217 t := by
-  simp [beurteile217, tatbestand217Abs1, tatbestand217Abs2, h1, h2, h3, h4, h5]
-
-/-- Nicht-Leerheit von `bereitschaft_unerheblich`: Ein Sachverhalt mit anderer Gewerbsmäßigkeit geht anders aus. -/
-example : beurteile217 voll217 ≠ beurteile217 { voll217 with gewerbsmaessig := .ja } := by decide
 
 /-- Befund: Die Ausgänge als Wertung (`strafbarW`): jede Form der Strafbarkeit ist `ja`, fehlender Tatbestand und Strafausschluss sind `nein`, offen bleibt offen. -/
 theorem strafbarW_ausgaenge :

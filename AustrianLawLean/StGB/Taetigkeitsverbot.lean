@@ -18,7 +18,7 @@ und nie „straflos“ oder „erlaubt“; fehlende Angaben (Wertungen) führen 
 ## Rechtsprechung
 
 Abgefragt am 15. Dezember 2026, Justiz, mit Text: § 220b (3 Treffer, alle gelesen). Nicht abgefragt: VwGH und VfGH. Eingeordnet:
-* § 220b, OGH **RS0128602** (`ECLI:AT:OGH0002:2013:RS0128602`, 14Os107/12k; 15Os103/13f; 2013-08-21): »Das unbefristete Tätigkeitsverbot nach § 220b Abs 2 StGB stellt eine vorbeugende Maßnahme dar, die zunächst voraussetzt, dass der Angeklagte eine nach dem Zehnten Abschnitt des Besonderen Teiles des StGB strafbare Handlung zum Nachteil einer minderjährigen Person begangen und im Tatzeitpunkt eine in § 220b Abs 1 StGB genannte Tätigkeit ausgeübt hat (Anlasstat). Besteht darüber hinaus die Gefahr, dass er bei Ausübung einer derartigen Tätigkeit strafbare Handlungen (mindestens zwei) der genannten Art (also solcher gegen die sexuelle Integrität und Selbstbestimmung Minderjähriger) mit schweren Folgen begehen werde (Prognosetaten), so ist das Tätigkeitsverbot auf unbestimmte Zeit auszusprechen. Da der Begriff „Gefahr“ nichts anderes meint als „Befürchtung“ im Sinn der §§ 21 bis 23 StGB, erfordert die Gefährlichkeitsprognose auch hier ein hohes Maß an Wahrscheinlichkeit für die Tatwiederholung.« Voraussetzungen des Verbots: Anlasstat, Tätigkeit im Tatzeitpunkt, Gefahr mit hohem Maß an Wahrscheinlichkeit (siehe Spannungen). Das Modell führt die Tätigkeit zur Tatzeit (`taetigkeitZurTatzeit`) und die Gefahr (`gefahr`) als Wertungen.
+* § 220b, OGH **RS0128602** (`ECLI:AT:OGH0002:2013:RS0128602`, 14Os107/12k; 15Os103/13f; 2013-08-21): »Das unbefristete Tätigkeitsverbot nach § 220b Abs 2 StGB stellt eine vorbeugende Maßnahme dar, die zunächst voraussetzt, dass der Angeklagte eine nach dem Zehnten Abschnitt des Besonderen Teiles des StGB strafbare Handlung zum Nachteil einer minderjährigen Person begangen und im Tatzeitpunkt eine in § 220b Abs 1 StGB genannte Tätigkeit ausgeübt hat (Anlasstat). Besteht darüber hinaus die Gefahr, dass er bei Ausübung einer derartigen Tätigkeit strafbare Handlungen (mindestens zwei) der genannten Art (also solcher gegen die sexuelle Integrität und Selbstbestimmung Minderjähriger) mit schweren Folgen begehen werde (Prognosetaten), so ist das Tätigkeitsverbot auf unbestimmte Zeit auszusprechen. Da der Begriff „Gefahr“ nichts anderes meint als „Befürchtung“ im Sinn der §§ 21 bis 23 StGB, erfordert die Gefährlichkeitsprognose auch hier ein hohes Maß an Wahrscheinlichkeit für die Tatwiederholung.« Voraussetzungen des Verbots: Anlasstat, Tätigkeit im Tatzeitpunkt, Gefahr mit hohem Maß an Wahrscheinlichkeit (siehe Spannungen). Das Modell führt die Tätigkeit zur Tatzeit (`taetigkeitZurTatzeit`) als zusätzliche Lesart neben dem Wortlaut und die Gefahr (`gefahr`) als Wertung.
 * § 220b, OGH **RS0128997** (`ECLI:AT:OGH0002:2013:RS0128997`, 15Os103/13f; 15Os43/14h; 11Os50/16m; 2016-05-10): »Das unbefristete Tätigkeitsverbot nach § 220b Abs 2 StGB stellt eine vorbeugende Maßnahme dar, die zunächst voraussetzt, dass der Angeklagte eine nach dem Zehnten Abschnitt des Besonderen Teils des StGB strafbare Handlung zum Nachteil einer minderjährigen Person begangen und im Tatzeitpunkt eine in § 220b Abs 1 StGB genannte Tätigkeit ausgeübt hat (Anlasstat). Besteht darüber hinaus die Gefahr, dass er bei Ausübung einer derartigen Tätigkeit strafbare Handlungen (mindestens zwei) der genannten Art mit schweren Folgen begehen werde (Prognosetaten), so ist das Tätigkeitsverbot auszusprechen. Da der Begriff „Gefahr“ nichts anderes meint als „Befürchtung“ im Sinn der §§ 21 bis 23 StGB, erfordert die Gefährlichkeitsprognose auch hier ein hohes Maß an Wahrscheinlichkeit für die Tatwiederholung.« Gleiche Aussage wie RS0128602, ohne den Klammerzusatz zu den Prognosetaten (siehe Spannungen).
 * § 220b, OGH **RS0135416** (`ECLI:AT:OGH0002:2025:RS0135416`, 13Os25/25p; 2025-06-04): »Die Prognoseentscheidung nach § 220b StGB ist - anders als bei den freiheitsentziehenden vorbeugenden Maßnahmen der §§ 21 bis 23 StGB - mangels eines konkret genannten gesetzlichen Bezugspunkts bloß Gegenstand der Berufung.« Verfahrensrecht (Prognose nur Gegenstand der Berufung): nicht modelliert.
 
@@ -31,13 +31,13 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text: § 220b (3 Treffer, alle geles
 
 **Rechtsprechung:** OGH 14Os107/12k, 21. 8. 2013, RS0128602: »Das unbefristete Tätigkeitsverbot nach § 220b Abs 2 StGB stellt eine vorbeugende Maßnahme dar, die zunächst voraussetzt, dass der Angeklagte eine nach dem Zehnten Abschnitt des Besonderen Teiles des StGB strafbare Handlung zum Nachteil einer minderjährigen Person begangen und im Tatzeitpunkt eine in § 220b Abs 1 StGB genannte Tätigkeit ausgeübt hat (Anlasstat).«
 
-**Modell:** Das Modell verlangt zusätzlich zum Wortlaut die Tätigkeit zur Tatzeit (`taetigkeitZurTatzeit`); `verbotGebotenWortlaut` lässt sie weg, `wortlaut_ohne_taetigkeit_weiter` zeigt den Unterschied. Nicht abgebildet sind die weiteren Aussagen des Rechtssatzes (Anlasstat nur nach dem Zehnten Abschnitt, mindestens zwei Prognosetaten mit schweren Folgen, hohes Maß an Wahrscheinlichkeit); der Rechtssatz nennt noch Abs 2, ob er auf den heutigen Aufbau passt, ist nicht geprüft.
+**Modell:** Das Modell führt die Prüfung nach dem Wortlaut als Hauptantwort und die Lesart des Rechtssatzes (zusätzlich Tätigkeit zur Tatzeit) daneben. Stimmen beide überein, gilt das Ergebnis; fehlt die Tätigkeit zur Tatzeit oder ist sie offen und der Wortlaut ist erfüllt, weichen die Lesarten ab und das Ergebnis bleibt offen. Nicht abgebildet sind die weiteren Aussagen des Rechtssatzes (Anlasstat nur nach dem Zehnten Abschnitt, mindestens zwei Prognosetaten mit schweren Folgen, hohes Maß an Wahrscheinlichkeit); der Rechtssatz nennt noch Abs 2 als Verbot, ob er auf den heutigen Aufbau passt, ist nicht geprüft.
 
 ## Befunde
 
-* **Verbot nur bei erfüllten Voraussetzungen (`beispiele_verbot`):** Anlasstat gegen Leib, Leben, Freiheit oder sexuelle Integrität, vorsätzlich, mit mehr als einem Jahr bedroht (13 Monate genügen, 12 nicht), Minderjährige (Abs 1) oder wehrlose Person (Abs 2) als Opfer und Gefahr; sonst „nein“, bei offenen Wertungen „offen“.
+* **Verbot nur bei erfüllten Voraussetzungen (`beispiele_verbot`):** Anlasstat gegen Leib, Leben, Freiheit oder sexuelle Integrität, vorsätzlich, mit mehr als einem Jahr bedroht (13 Monate genügen, 12 nicht), Minderjährige (Abs 1) oder wehrlose Person (Abs 2) als Opfer und Gefahr; sonst „nein“, bei offenen Wertungen „offen“. Fehlt die Tätigkeit zur Tatzeit bei erfülltem Wortlaut, weichen die Lesarten ab und das Ergebnis ist „offen“ (nicht „nein“).
 * **Überprüfung (`pruefung_ueberfaellig`):** Die Überprüfung ist spätestens nach fünf Jahren (60 Monaten) fällig; nach 61 Monaten ohne Überprüfung ist sie überfällig.
-* **Aufhebung (`aufhebung_beispiele`):** Fällt eine Voraussetzung nachträglich weg, ist das Verbot aufzuheben; besteht sie weiter, nicht.
+* **Aufhebung (`aufhebung_beispiele`):** Fällt eine Voraussetzung nachträglich weg, ist das Verbot aufzuheben; besteht sie weiter, nicht; bei abweichenden Lesarten (Tätigkeit zur Tatzeit fehlt) bleibt die Aufhebung offen.
 * **Zuwiderhandeln (`beispiele_zuwiderhandeln`):** sechs Monate oder 360 Tagessätze, nur bei bestehendem Verbot und ausgeübter Tätigkeit.
 
 **Annahmen:**
@@ -63,6 +63,16 @@ structure Rahmen where
   bisMonate : Nat
   /-- Obergrenze der wahlweisen Geldstrafe in Tagessätzen. -/
   tagessaetze : Option Nat
+  deriving DecidableEq, Repr
+
+/-- Ergebnis zu Abs 4: kein Tatbestand ist etwas anderes als offen. -/
+inductive Folge where
+  /-- Der Tatbestand ist nicht erfüllt (nicht: straflos). -/
+  | keinTatbestand
+  /-- Tatbestand erfüllt, Strafdrohung nach dem Rahmen. -/
+  | strafbar (r : Rahmen)
+  /-- Mindestens eine Wertung ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Art der Anlasstat. -/
@@ -111,15 +121,22 @@ def anlasstatTauglich (s : Anlass) : Wertung :=
   | .sexuelleIntegritaet => ja
   | .andere => nein
 
-/-- Das Tätigkeitsverbot ist zu verhängen (Wertung): taugliche Anlasstat, minderjähriges oder wehrloses Opfer, Tätigkeit zur Tatzeit (RS0128602) und Gefahr.
+/-- Prüfung nach dem Wortlaut: taugliche Anlasstat, minderjähriges oder wehrloses Opfer und Gefahr.
     @key p220b/abs1
     @key p220b/abs2 -/
-def verbotGeboten (s : Anlass) : Wertung :=
-  und (und (anlasstatTauglich s) (ofBool (s.opfer != .anderes))) (und s.taetigkeitZurTatzeit s.gefahr)
-
-/-- Dieselbe Prüfung nur nach dem Wortlaut (ohne die Anforderung der Tätigkeit zur Tatzeit), zum Vergleich in der Spannung. -/
 def verbotGebotenWortlaut (s : Anlass) : Wertung :=
   und (und (anlasstatTauglich s) (ofBool (s.opfer != .anderes))) s.gefahr
+
+/-- Lesart des Rechtssatzes (RS0128602): zusätzlich muss der Täter im Tatzeitpunkt eine solche Tätigkeit ausgeübt haben. -/
+def verbotGebotenRechtssatz (s : Anlass) : Wertung :=
+  und (verbotGebotenWortlaut s) s.taetigkeitZurTatzeit
+
+/-- Das Tätigkeitsverbot ist zu verhängen (Wertung): Stimmen Wortlaut und Lesart des Rechtssatzes überein, gilt das Ergebnis; weichen sie ab, ist das Ergebnis `offen`. -/
+def verbotGeboten (s : Anlass) : Wertung :=
+  match verbotGebotenWortlaut s, verbotGebotenRechtssatz s with
+  | nein, _ => nein
+  | ja, ja => ja
+  | _, _ => offen
 
 /-- Beginn: Das Verbot beginnt mit Rechtskraft der Entscheidung (Abs 3 Satz 1): Vor der Rechtskraft besteht kein Verbot.
     @key p220b/abs3/satz1 -/
@@ -139,10 +156,11 @@ def aufhebungGeboten (neuerSachverhalt : Anlass) : Wertung :=
 
 /-- Zuwiderhandeln (Abs 4): Freiheitsstrafe bis zu sechs Monaten oder Geldstrafe bis zu 360 Tagessätzen, bei bestehendem Verbot und ausgeübter Tätigkeit mit Vorsatz.
     @key p220b/abs4 -/
-def zuwiderhandeln (verbotBesteht : Bool) (taetigkeitAusgeuebt vorsatz : Wertung) : Option Rahmen :=
+def zuwiderhandeln (verbotBesteht : Bool) (taetigkeitAusgeuebt vorsatz : Wertung) : Folge :=
   match und (und (ofBool verbotBesteht) taetigkeitAusgeuebt) vorsatz with
-  | ja => some ⟨6, some 360⟩
-  | _ => none
+  | ja => .strafbar ⟨6, some 360⟩
+  | nein => .keinTatbestand
+  | offen => .offen
 
 /-- Ein Sachverhalt, in dem das Verbot nach Abs 1 geboten ist (Beispiel). -/
 def voll : Anlass :=
@@ -160,22 +178,23 @@ theorem beispiele_verbot :
     verbotGeboten { voll with anlasstatArt := .leibLebenFreiheit, strafdrohungObergrenzeMonate := 12 } = nein ∧
     verbotGeboten { voll with anlasstatArt := .leibLebenFreiheit, anlasstatVorsaetzlich := .nein } = nein ∧
     verbotGeboten { voll with anlasstatArt := .leibLebenFreiheit, anlasstatVorsaetzlich := .offen } = offen ∧
-    verbotGeboten { voll with taetigkeitZurTatzeit := .nein } = nein ∧
+    verbotGeboten { voll with taetigkeitZurTatzeit := .nein } = offen ∧
+    verbotGeboten { voll with taetigkeitZurTatzeit := .offen } = offen ∧
+    verbotGeboten { voll with taetigkeitZurTatzeit := .nein, gefahr := .nein } = nein ∧
     verbotGeboten { voll with gefahr := .nein } = nein ∧
     verbotGeboten { voll with gefahr := .offen } = offen ∧
     verbotGeboten { voll with gefahr := .offen, opfer := .anderes } = nein := by
   decide
 
-/-- **Satz (Spannung, RS0128602):** Ohne eine Tätigkeit zur Tatzeit ist das Verbot nach dem Rechtssatz nicht geboten, gleich wie die übrigen Merkmale sind. -/
-theorem ohne_taetigkeit_zur_tatzeit_nicht_geboten (s : Anlass) (h : s.taetigkeitZurTatzeit = nein) : verbotGeboten s = nein := by
+/-- **Satz (Wortlaut schlägt ab):** Ist der Wortlaut nicht erfüllt, ist auch die Lesart des Rechtssatzes nicht erfüllt, und das Verbot ist nicht geboten. -/
+theorem wortlaut_nein_dann_nein (s : Anlass) (h : verbotGebotenWortlaut s = nein) : verbotGeboten s = nein := by
   unfold verbotGeboten
-  generalize anlasstatTauglich s = a
-  generalize ofBool (s.opfer != .anderes) = b
-  cases a <;> cases b <;> cases s.gefahr <;> simp [h, und]
+  rw [h]
 
-/-- Der Unterschied zum bloßen Wortlaut an einem Sachverhalt: Ohne Tätigkeit zur Tatzeit wäre das Verbot nach dem Wortlaut geboten, nach dem Rechtssatz nicht. -/
+/-- Der Unterschied zwischen den Lesarten an einem Sachverhalt: Ohne Tätigkeit zur Tatzeit wäre das Verbot nach dem Wortlaut geboten, nach dem Rechtssatz nicht; das Gesamtergebnis ist offen. -/
 theorem wortlaut_ohne_taetigkeit_weiter :
-    verbotGebotenWortlaut { voll with taetigkeitZurTatzeit := .nein } = ja ∧ verbotGeboten { voll with taetigkeitZurTatzeit := .nein } = nein := by
+    verbotGebotenWortlaut { voll with taetigkeitZurTatzeit := .nein } = ja ∧ verbotGebotenRechtssatz { voll with taetigkeitZurTatzeit := .nein } = nein ∧
+    verbotGeboten { voll with taetigkeitZurTatzeit := .nein } = offen := by
   decide
 
 /-- Befund (Abs 3 Satz 1): Vor Rechtskraft oder nach Aufhebung besteht kein Verbot. -/
@@ -190,16 +209,19 @@ theorem pruefung_ueberfaellig :
 
 /-- Befund (Abs 3 Satz 3): Fällt die Gefahr nachträglich weg, ist das Verbot aufzuheben; besteht sie fort, nicht; ist sie offen, bleibt es offen. -/
 theorem aufhebung_beispiele :
+    aufhebungGeboten { voll with taetigkeitZurTatzeit := .nein } = offen ∧
     aufhebungGeboten { voll with gefahr := .nein } = ja ∧ aufhebungGeboten voll = nein ∧ aufhebungGeboten { voll with gefahr := .offen } = offen := by
   decide
 
 /-- Befund (Abs 4): Zuwiderhandeln ist mit sechs Monaten oder 360 Tagessätzen bedroht, nur bei bestehendem Verbot, ausgeübter Tätigkeit und Vorsatz; sonst `none` (nicht: straflos). -/
 theorem beispiele_zuwiderhandeln :
-    zuwiderhandeln true .ja .ja = some ⟨6, some 360⟩ ∧
-    zuwiderhandeln false .ja .ja = none ∧
-    zuwiderhandeln true .nein .ja = none ∧
-    zuwiderhandeln true .ja .nein = none ∧
-    zuwiderhandeln true .ja .offen = none := by
+    zuwiderhandeln true .ja .ja = .strafbar ⟨6, some 360⟩ ∧
+    zuwiderhandeln false .ja .ja = .keinTatbestand ∧
+    zuwiderhandeln true .nein .ja = .keinTatbestand ∧
+    zuwiderhandeln true .ja .nein = .keinTatbestand ∧
+    zuwiderhandeln true .ja .offen = .offen ∧
+    zuwiderhandeln true .offen .ja = .offen ∧
+    zuwiderhandeln false .offen .offen = .keinTatbestand := by
   decide
 
 /-- Befund (Wortlaut ohne Tätigkeit zur Tatzeit): Die Prüfung nach dem bloßen Wortlaut verlangt weiter Anlasstat, Opfer und Gefahr. -/

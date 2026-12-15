@@ -118,12 +118,24 @@ structure Sachverhalt where
   intensiveBeruehrungKoerperstelle : Wertung := .offen
   /-- Die Würde der Person wird verletzt (Abs 1a; objektiver Maßstab, RS0134495). -/
   wuerdeVerletzt : Wertung := .offen
-  /-- Bildaufnahme mit wesentlich menschlichen Genitalien im Wege einer Telekommunikation oder eines Computersystems unaufgefordert und absichtlich übermittelt (Abs 1b). -/
-  bildUebermittelt : Wertung := .offen
+  /-- Die Bildaufnahme zeigt wesentlich menschliche Genitalien (oder ist eine vergleichbare bearbeitete Aufnahme oder künstlich erstelltes Material; Abs 1b). -/
+  bildGenitalien : Wertung := .offen
+  /-- Die Bildaufnahme wird im Wege einer Telekommunikation oder unter Verwendung eines Computersystems übermittelt (Abs 1b). -/
+  bildUeberTelekommunikation : Wertung := .offen
+  /-- Die Übermittlung geschieht unaufgefordert (Abs 1b). -/
+  bildUnaufgefordert : Wertung := .offen
+  /-- Die Übermittlung geschieht absichtlich (Abs 1b). -/
+  bildAbsichtlich : Wertung := .offen
   /-- Die Handlung geschieht öffentlich und unter Umständen, die geeignet sind, durch unmittelbare Wahrnehmung berechtigtes Ärgernis zu erregen (Abs 2; RS0091902, RS0095648). -/
   oeffentlichAergernis : Wertung := .offen
-  /-- Wissentliche Teilnahme an einer Zusammenkunft mehrerer Menschen, die auf eine Tat nach Abs 1 Z 1 oder Abs 1a abzielt, und es kam zu einer solchen Tat (Abs 2a). -/
-  zusammenkunftTat : Wertung := .offen
+  /-- Teilnahme an einer Zusammenkunft mehrerer Menschen (Abs 2a). -/
+  zusammenkunftTeilnahme : Wertung := .offen
+  /-- Die Teilnahme geschieht wissentlich in Bezug auf das Abzielen der Zusammenkunft (Abs 2a). -/
+  zusammenkunftWissentlich : Wertung := .offen
+  /-- Die Zusammenkunft zielt darauf ab, dass eine sexuelle Belästigung nach Abs 1 Z 1 oder Abs 1a begangen werde (Abs 2a). -/
+  zusammenkunftZielt : Wertung := .offen
+  /-- Es ist zu einer solchen Tat gekommen (Abs 2a). -/
+  tatBegangen : Wertung := .offen
   /-- Tat nach Abs 1 Z 1 oder Abs 1a mit mindestens einer weiteren Person in verabredeter Verbindung (Abs 2b). -/
   verabredeteVerbindung : Wertung := .offen
   /-- Vorsatz, der alle Tatbildmerkmale umfasst (RS0095660). -/
@@ -144,10 +156,10 @@ def tatbestand1 (s : Sachverhalt) : Wertung :=
 def tatbestand1a (s : Sachverhalt) : Wertung :=
   und (und s.intensiveBeruehrungKoerperstelle s.wuerdeVerletzt) s.vorsatz
 
-/-- Tatbestand Abs 1b: Übermittlung einer Bildaufnahme (Absicht und unaufgefordert sind in der Wertung enthalten).
+/-- Tatbestand Abs 1b: Belästigung durch unaufgeforderte und absichtliche Übermittlung einer Bildaufnahme mit Genitalien im Wege einer Telekommunikation oder eines Computersystems.
     @key p218/abs1b -/
 def tatbestand1b (s : Sachverhalt) : Wertung :=
-  und s.bildUebermittelt s.vorsatz
+  und (und (und s.bildGenitalien s.bildUeberTelekommunikation) (und s.bildUnaufgefordert s.bildAbsichtlich)) (und s.belaestigt s.vorsatz)
 
 /-- Tatbestand Abs 2: öffentliche geschlechtliche Handlung.
     @key p218/abs2 -/
@@ -156,12 +168,13 @@ def tatbestand2 (s : Sachverhalt) : Wertung :=
 
 /-- Tatbestand Abs 2a: Teilnahme an einer Zusammenkunft, wenn es zu der Tat gekommen ist.
     @key p218/abs2a -/
-def tatbestand2a (s : Sachverhalt) : Wertung := s.zusammenkunftTat
+def tatbestand2a (s : Sachverhalt) : Wertung :=
+  und (und s.zusammenkunftTeilnahme s.zusammenkunftWissentlich) (und s.zusammenkunftZielt s.tatBegangen)
 
 /-- Tatbestand Abs 2b: Tat nach Abs 1 Z 1 oder 1a in verabredeter Verbindung.
     @key p218/abs2b -/
 def tatbestand2b (s : Sachverhalt) : Wertung :=
-  und (oder (und (und s.geschlechtlicheHandlung s.anIhr) s.belaestigt) (tatbestand1a s)) s.verabredeteVerbindung
+  und (oder (und (und (und s.geschlechtlicheHandlung s.anIhr) s.belaestigt) s.vorsatz) (tatbestand1a s)) s.verabredeteVerbindung
 
 /-- Strafdrohung Abs 1, 1a, 1b und 2: Freiheitsstrafe bis zu sechs Monaten oder Geldstrafe bis zu 360 Tagessätzen.
     @key p218/abs1/s1 -/
@@ -182,12 +195,12 @@ def strafbarGrund (s : Sachverhalt) : Wertung :=
 
 /-- Ergebnis: kein Tatbestand, verdrängt oder die Strafe nach der strengsten erfüllten Stufe. -/
 def beurteile (s : Sachverhalt) : Ergebnis :=
-  let tb := oder (oder (oder (oder (tatbestand1 s) (tatbestand1a s)) (tatbestand1b s)) (oder (tatbestand2 s) (tatbestand2a s))) (tatbestand2b s)
+  let tb := oder (oder (oder (tatbestand1 s) (tatbestand1a s)) (tatbestand1b s)) (oder (tatbestand2 s) (tatbestand2a s))
   let st := oder (oder (strafbarGrund s) (tatbestand2a s)) (tatbestand2b s)
   match tb, st with
   | nein, _ => .keinTatbestand
-  | ja, nein => .verdraengt
-  | _, ja => stufenErgebnis [(tatbestand2b s, rahmen2b), (tatbestand2a s, rahmen2a), (strafbarGrund s, rahmenGrund)] rahmenGrund
+  | _, nein => .verdraengt
+  | _, ja => stufenErgebnis [(tatbestand2b s, rahmen2b), (tatbestand2a s, rahmen2a)] rahmenGrund
   | _, _ => .offen
 
 /-- Die Absätze, bei denen die Verfolgung eine Ermächtigung verlangt. -/
@@ -207,8 +220,8 @@ def verfolgbar (a : Absatz) (ermaechtigung : Bool) : Bool :=
 /-- Ein vollständig bestimmter Sachverhalt ohne Tatbestand (Ausgangspunkt der Beispiele). -/
 def voll : Sachverhalt :=
   { geschlechtlicheHandlung := .ja, anIhr := .nein, vorIhrAergernis := .nein, belaestigt := .nein,
-    intensiveBeruehrungKoerperstelle := .nein, wuerdeVerletzt := .nein, bildUebermittelt := .nein,
-    oeffentlichAergernis := .nein, zusammenkunftTat := .nein, verabredeteVerbindung := .nein,
+    intensiveBeruehrungKoerperstelle := .nein, wuerdeVerletzt := .nein, bildGenitalien := .nein, bildUeberTelekommunikation := .ja, bildUnaufgefordert := .ja, bildAbsichtlich := .ja,
+    oeffentlichAergernis := .nein, zusammenkunftTeilnahme := .ja, zusammenkunftWissentlich := .ja, zusammenkunftZielt := .ja, tatBegangen := .nein, verabredeteVerbindung := .nein,
     vorsatz := .ja, strengereBestimmung := .nein }
 
 /-- Befund: jede Begehungsform mit ihrem Rahmen; fehlendes Tatbestandsmerkmal: kein Tatbestand; offene Wertungen bleiben offen. -/
@@ -221,27 +234,28 @@ theorem beispiele_218 :
     beurteile { voll with anIhr := .ja, belaestigt := .ja, geschlechtlicheHandlung := .nein } = .keinTatbestand ∧
     beurteile { voll with intensiveBeruehrungKoerperstelle := .ja, wuerdeVerletzt := .ja } = .strafbar ⟨6, some 360⟩ ∧
     beurteile { voll with intensiveBeruehrungKoerperstelle := .ja, wuerdeVerletzt := .nein } = .keinTatbestand ∧
-    beurteile { voll with bildUebermittelt := .ja } = .strafbar ⟨6, some 360⟩ ∧
+    beurteile { voll with bildGenitalien := .ja, belaestigt := .ja } = .strafbar ⟨6, some 360⟩ ∧
     beurteile { voll with oeffentlichAergernis := .ja } = .strafbar ⟨6, some 360⟩ ∧
     beurteile { voll with oeffentlichAergernis := .ja, vorsatz := .nein } = .keinTatbestand ∧
-    beurteile { voll with zusammenkunftTat := .ja } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile { voll with tatBegangen := .ja } = .strafbar ⟨12, some 720⟩ ∧
     beurteile { voll with anIhr := .ja, belaestigt := .ja, verabredeteVerbindung := .ja } = .strafbar ⟨24, none⟩ ∧
     beurteile { voll with anIhr := .ja, belaestigt := .ja, verabredeteVerbindung := .nein } = .strafbar ⟨6, some 360⟩ ∧
     beurteile { voll with intensiveBeruehrungKoerperstelle := .ja, wuerdeVerletzt := .ja, verabredeteVerbindung := .ja } = .strafbar ⟨24, none⟩ ∧
     beurteile { voll with anIhr := .ja, belaestigt := .offen } = .offen ∧
     beurteile { voll with anIhr := .ja, belaestigt := .ja, verabredeteVerbindung := .offen } = .strafbarRahmenOffen ⟨6, some 360⟩ ∧
-    beurteile { voll with anIhr := .ja, belaestigt := .ja, zusammenkunftTat := .offen } = .strafbarRahmenOffen ⟨6, some 360⟩ := by
+    beurteile { voll with anIhr := .ja, belaestigt := .ja, tatBegangen := .offen } = .strafbarRahmenOffen ⟨6, some 360⟩ := by
   decide
 
 /-- Befund (Abs 3 Satz 1): Eine strengere Bestimmung verdrängt Abs 1, 1a und 1b, nicht Abs 2, 2a und 2b; „verdrängt“ ist nicht „straflos“. -/
 theorem subsidiaritaet :
     beurteile { voll with anIhr := .ja, belaestigt := .ja, strengereBestimmung := .ja } = .verdraengt ∧
-    beurteile { voll with bildUebermittelt := .ja, strengereBestimmung := .ja } = .verdraengt ∧
+    beurteile { voll with bildGenitalien := .ja, belaestigt := .ja, strengereBestimmung := .ja } = .verdraengt ∧
     beurteile { voll with intensiveBeruehrungKoerperstelle := .ja, wuerdeVerletzt := .ja, strengereBestimmung := .ja } = .verdraengt ∧
     beurteile { voll with oeffentlichAergernis := .ja, strengereBestimmung := .ja } = .strafbar ⟨6, some 360⟩ ∧
-    beurteile { voll with zusammenkunftTat := .ja, strengereBestimmung := .ja } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile { voll with tatBegangen := .ja, strengereBestimmung := .ja } = .strafbar ⟨12, some 720⟩ ∧
     beurteile { voll with anIhr := .ja, belaestigt := .ja, verabredeteVerbindung := .ja, strengereBestimmung := .ja } = .strafbar ⟨24, none⟩ ∧
     beurteile { voll with anIhr := .ja, belaestigt := .ja, strengereBestimmung := .offen } = .offen ∧
+    beurteile { voll with anIhr := .ja, belaestigt := .offen, strengereBestimmung := .ja } = .verdraengt ∧
     beurteile { voll with strengereBestimmung := .ja } = .keinTatbestand := by
   decide
 
@@ -290,13 +304,24 @@ theorem beispiele_219 :
 theorem verabredete_verbindung_2b :
     tatbestand2b { voll with anIhr := .ja, belaestigt := .ja, verabredeteVerbindung := .ja } = ja ∧
     tatbestand2b { voll with anIhr := .ja, belaestigt := .nein, verabredeteVerbindung := .ja } = nein ∧
+    tatbestand2b { voll with anIhr := .ja, belaestigt := .ja, vorsatz := .nein, verabredeteVerbindung := .ja } = nein ∧
+    beurteile { voll with anIhr := .ja, belaestigt := .ja, vorsatz := .nein, verabredeteVerbindung := .ja } = .keinTatbestand ∧
     tatbestand2b { voll with anIhr := .nein, belaestigt := .ja, verabredeteVerbindung := .ja } = nein ∧
     tatbestand2b { voll with anIhr := .ja, belaestigt := .ja, geschlechtlicheHandlung := .nein, verabredeteVerbindung := .ja } = nein ∧
     tatbestand2b { voll with vorIhrAergernis := .ja, belaestigt := .ja, verabredeteVerbindung := .ja } = nein ∧
     tatbestand2b { voll with intensiveBeruehrungKoerperstelle := .ja, wuerdeVerletzt := .ja, verabredeteVerbindung := .ja } = ja ∧
     tatbestand2b { voll with intensiveBeruehrungKoerperstelle := .ja, wuerdeVerletzt := .ja, verabredeteVerbindung := .nein } = nein ∧
-    tatbestand2a { voll with zusammenkunftTat := .ja } = ja ∧ tatbestand2a { voll with zusammenkunftTat := .nein } = nein ∧
-    tatbestand2a { voll with zusammenkunftTat := .offen } = offen := by
+    tatbestand2a { voll with tatBegangen := .ja } = ja ∧ tatbestand2a { voll with tatBegangen := .nein } = nein ∧
+    tatbestand2a { voll with tatBegangen := .offen } = offen ∧
+    tatbestand2a { voll with tatBegangen := .ja, zusammenkunftTeilnahme := .nein } = nein ∧
+    tatbestand2a { voll with tatBegangen := .ja, zusammenkunftWissentlich := .nein } = nein ∧
+    tatbestand2a { voll with tatBegangen := .ja, zusammenkunftZielt := .nein } = nein ∧
+    tatbestand1b { voll with bildGenitalien := .ja, belaestigt := .ja } = ja ∧
+    tatbestand1b { voll with bildGenitalien := .ja, belaestigt := .ja, bildUeberTelekommunikation := .nein } = nein ∧
+    tatbestand1b { voll with bildGenitalien := .ja, belaestigt := .ja, bildUnaufgefordert := .nein } = nein ∧
+    tatbestand1b { voll with bildGenitalien := .ja, belaestigt := .ja, bildAbsichtlich := .nein } = nein ∧
+    tatbestand1b { voll with bildGenitalien := .ja, belaestigt := .nein } = nein ∧
+    tatbestand1b { voll with bildGenitalien := .ja, belaestigt := .ja, vorsatz := .nein } = nein := by
   decide
 
 end AustrianLawLean.StGB.SexuelleBelaestigung

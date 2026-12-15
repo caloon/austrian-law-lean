@@ -24,7 +24,7 @@ Rahmen offen“. Das Modul legt keinen allgemeinen Baustein an; `Rahmen` und `Er
 und `qualifiziere` des Allgemeinen Teils, Paket 1). Es enthält keine Beratung zu Straftaten, nur ein Modell der Rechtslage.
 
 Der Begriff „geschlechtliche Handlung“ und die Gleichstellung mit dem Beischlaf stehen als Eingabe `Art` (der Aufrufer ordnet ein), die Rechtssätze unten
-nennen die Auslegung. Alter wird in vollendeten Lebensmonaten geführt (Annahme: vollendete Monate genügen für „mehr als drei Jahre“ und die Altersgrenzen).
+nennen die Auslegung. Alter wird in vollendeten Lebensmonaten geführt (Altersgrenzen sind in vollendeten Monaten genau; beim Altersabstand ‚nicht um mehr als drei/vier Jahre‘ lässt der Grenzmonat die Tage offen, das Ergebnis ist dort `offen`).
 
 ## Rechtsprechung
 
@@ -80,13 +80,13 @@ Bei allen Paragraphen mit mehr als zehn Treffern sind nur die ersten zehn gelese
 
 **Rechtsprechung:** OGH RS0118877: »§ 207b StGB kommt nur bei jugendlichen Personen, die also das 14. Lebensjahr bereits vollendet haben, zum Tragen. Wenn aber unmündige Personen von der Tat betroffen sind, ist nur § 207 StGB anzuwenden.«
 
-**Modell:** Das Modell folgt dem Rechtssatz: § 207b gilt ab dem vollendeten 14. Lebensjahr (Grenzfall 167 und 168 Monate in `beispiele_207b`); bei Unmündigen gilt § 207.
+**Modell:** Das Modell folgt dem Rechtssatz: § 207b gilt ab dem vollendeten 14. Lebensjahr (Grenzfall 167 und 168 Monate in beispiele_207b); bei Unmündigen gilt § 207.
 
 **Wortlautfragen und Hinweise zu Rechtssätzen:**
 * § 206 Abs 4 nennt die Schwangerschaft nicht unter den Folgen, die den Strafausschluss hindern (nur qualvoller Zustand, Erniedrigung, schwere Körperverletzung, Tod). Abs 3 nennt sie als Folge.
-  Der Wortlaut sagt nicht, ob bei einer Schwangerschaft der Strafausschluss gilt; das Modell lässt das Ergebnis dann `offen` (`ausschluss206`) und entscheidet nicht.
+  Der Wortlaut sagt nicht, ob bei einer Schwangerschaft der Strafausschluss gilt; das Modell lässt das Ergebnis dann offen (ausschluss206) und entscheidet nicht.
 * § 207 Abs 4 stellt auf „keine der Folgen des Abs 3“ ab; Abs 3 kennt die Schwangerschaft nicht, daher fehlt sie dort auch im Strafausschluss.
-* RS0114590 sagt, § 205 gelte bei Opfern, die das 14. Lebensjahr „überschritten“ haben; das Modell liest das als vollendetes vierzehntes Lebensjahr (Unmündigkeit: unter 14, § 1 JGG, vgl. `JGG.Strafmuendigkeit`).
+* RS0114590 sagt, § 205 gelte bei Opfern, die das 14. Lebensjahr „überschritten“ haben; das Modell liest das als vollendetes vierzehntes Lebensjahr (Unmündigkeit: unter 14, § 1 JGG, vgl. JGG.Strafmuendigkeit).
   Ein Opfer im vierzehnten Lebensjahr (13 Jahre und mehr) ist nach dieser Lesart noch unmündig und fällt unter § 207; ob „überschritten“ etwas anderes meint, sagt der Rechtssatz nicht.
 * RS0120169 beschreibt die Zwangslage bei § 207b Abs 2 für eine ‚unter sechzehn Jahre alte Person‘; der heutige Abs 2 nennt Personen unter achtzehn Jahren. Der Rechtssatz stammt aus der Zeit vor der Änderung der Altersgrenze; das Modell wendet die
   Auslegung der Zwangslage unverändert an, die Altersgrenze folgt dem heutigen Wortlaut.
@@ -96,7 +96,7 @@ Bei allen Paragraphen mit mehr als zehn Treffern sind nur die ersten zehn gelese
 
 * **Stufen der Folgen (`beispiele_201`):** § 201 hat die Rahmen 2 bis 10 Jahre, 5 bis 15 Jahre (Folge) und 10 bis 20 Jahre oder lebenslang (Tod); eine offene Folge ergibt „strafbar, Rahmen offen“ mit der nächstniedrigeren Stufe als Untergrenze der Aussage.
 * **Vorrang des § 201 vor § 202 (`vorrang_201_202`):** Wer den Tatbestand des § 201 erfüllt, erfüllt § 202 nicht.
-* **Altersdifferenz bei Unmündigen (`ausschluss_206_grenzen`, `ausschluss_207_grenzen`):** Der Strafausschluss gilt bei einer Altersdifferenz bis einschließlich drei (§ 206) oder vier Jahre (§ 207), aber nur, wenn das Opfer
+* **Altersdifferenz bei Unmündigen (`ausschluss_206_grenzen`, `ausschluss_207_grenzen`):** Der Strafausschluss gilt bei einer Altersdifferenz von unter drei (§ 206) oder vier Jahren (§ 207) in vollendeten Monaten, bei genau drei beziehungsweise vier Jahren in Monaten bleibt er offen, aber nur, wenn das Opfer
   das 13. (§ 206) beziehungsweise 12. Lebensjahr (§ 207) vollendet hat und keine der genannten Folgen eintrat; die Grenzen sind beidseitig geprüft.
 * **Jugendliche (`beispiele_207b`):** § 207b setzt ein vollendetes vierzehntes Lebensjahr voraus (RS0118877); Abs 1 gilt bis 16 Jahre (ein Jahr oder 720 Tagessätze), Abs 2 und 3 bis 18 Jahre (drei Jahre).
 * **Subsidiarität des § 205a (`beispiele_205a`):** Bei einer strengeren Strafdrohung nach anderer Bestimmung ist § 205a verdrängt (`verdraengt`), nicht „straflos“.
@@ -444,6 +444,12 @@ def tatbestand206 (s : Unmuendige) : Wertung :=
 def tatbestand207 (s : Unmuendige) : Wertung :=
   und (ofBool (decide (s.opferAlterMonate < jahre 14))) (und (ofBool (s.art == .geschlechtlich)) (und s.handlung s.vorsatz))
 
+/-- Altersabstand „nicht um mehr als n Jahre“ bei Alter in vollendeten Monaten: Ein Unterschied von weniger als n Jahren in Monaten ist sicher erfüllt, über n Jahre sicher nicht;
+    bei genau n Jahren in vollendeten Monaten hängt es von den Tagen ab, das Ergebnis bleibt `offen`. -/
+def abstandHoechstens (taeterMonate opferMonate n : Nat) : Wertung :=
+  if taeterMonate + 1 ≤ opferMonate + jahre n then ja
+  else if taeterMonate = opferMonate + jahre n then offen else nein
+
 /-- Hilfsfunktion der Schwangerschaft bei § 206 Abs 4: Der Wortlaut nennt die Schwangerschaft dort nicht; liegt sie vor oder ist sie offen, bleibt der Strafausschluss offen. -/
 def schwangerschaftUnklar (w : Wertung) : Wertung :=
   match w with
@@ -454,7 +460,7 @@ def schwangerschaftUnklar (w : Wertung) : Wertung :=
     und die Person hat das 13. Lebensjahr vollendet; die Schwangerschaft nennt der Wortlaut nicht (Spannungen).
     @key p206/abs4 -/
 def ausschluss206 (s : Unmuendige) : Wertung :=
-  und (und (ofBool (decide (s.taeterAlterMonate ≤ s.opferAlterMonate + jahre 3))) (ofBool (decide (jahre 13 ≤ s.opferAlterMonate))))
+  und (und (abstandHoechstens s.taeterAlterMonate s.opferAlterMonate 3) (ofBool (decide (jahre 13 ≤ s.opferAlterMonate))))
     (und (und (nicht s.folgen.qualvollerZustand) (nicht s.folgen.erniedrigung))
       (und (und (nicht s.folgen.schwereKoerperverletzung) (nicht s.folgen.tod)) (schwangerschaftUnklar s.folgen.schwangerschaft)))
 
@@ -466,7 +472,7 @@ def beurteile206 (s : Unmuendige) : Ergebnis :=
 /-- Strafausschluss des § 207 Abs 4: Altersdifferenz bis vier Jahre, keine der Folgen des Abs 3, die Person hat das 12. Lebensjahr vollendet.
     @key p207/abs4 -/
 def ausschluss207 (s : Unmuendige) : Wertung :=
-  und (und (ofBool (decide (s.taeterAlterMonate ≤ s.opferAlterMonate + jahre 4))) (ofBool (decide (jahre 12 ≤ s.opferAlterMonate))))
+  und (und (abstandHoechstens s.taeterAlterMonate s.opferAlterMonate 4) (ofBool (decide (jahre 12 ≤ s.opferAlterMonate))))
     (und (und (nicht s.folgen.qualvollerZustand) (nicht s.folgen.erniedrigung)) (und (nicht s.folgen.schwereKoerperverletzung) (nicht s.folgen.tod)))
 
 /-- Prüfung von § 207: Grundrahmen sechs Monate bis fünf Jahre; Folgen nach Abs 3 (ohne Schwangerschaft); Strafausschluss nach Abs 4.
@@ -492,19 +498,20 @@ theorem beispiele_206 :
     beurteile206 { voll206 with vorsatz := .offen } = .offen := by
   decide
 
-/-- Befund (§ 206 Abs 4): Der Strafausschluss gilt bei einer Altersdifferenz von genau drei Jahren (nicht „mehr als“), nicht bei drei Jahren und einem Monat; nicht, wenn das Opfer das 13. Lebensjahr nicht vollendet hat
+/-- Befund (§ 206 Abs 4): Der Strafausschluss gilt bei einer Altersdifferenz bis 35 vollendete Monate Unterschied, bei genau 36 Monaten bleibt er offen (Tage unbekannt), ab 37 gilt er nicht; nicht, wenn das Opfer das 13. Lebensjahr nicht vollendet hat
     (155/156 Monate); nicht bei den Folgen; bei einer Schwangerschaft bleibt er offen (Wortlautfrage). -/
 theorem ausschluss_206_grenzen :
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192 } = .nichtZuBestrafen ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191 } = .nichtZuBestrafen ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192 } = .offen ∧
     beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 193 } = .strafbar ⟨12, 120, false, none⟩ ∧
     beurteile206 { voll206 with opferAlterMonate := 155, taeterAlterMonate := 156 } = .strafbar ⟨12, 120, false, none⟩ ∧
     beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 156 } = .nichtZuBestrafen ∧
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192, folgen := { keineFolgen with qualvollerZustand := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192, folgen := { keineFolgen with erniedrigung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192, folgen := { keineFolgen with schwereKoerperverletzung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192, folgen := { keineFolgen with tod := .ja } } = .strafbar ⟨120, 240, true, none⟩ ∧
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192, folgen := { keineFolgen with schwangerschaft := .ja } } = .offen ∧
-    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 192, folgen := { keineFolgen with tod := .offen } } = .offen := by
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191, folgen := { keineFolgen with qualvollerZustand := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191, folgen := { keineFolgen with erniedrigung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191, folgen := { keineFolgen with schwereKoerperverletzung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191, folgen := { keineFolgen with tod := .ja } } = .strafbar ⟨120, 240, true, none⟩ ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191, folgen := { keineFolgen with schwangerschaft := .ja } } = .offen ∧
+    beurteile206 { voll206 with opferAlterMonate := 156, taeterAlterMonate := 191, folgen := { keineFolgen with tod := .offen } } = .offen := by
   decide
 
 /-- Ein Sachverhalt, in dem § 207 voll erfüllt ist: Opfer elf Jahre, Täter zwanzig Jahre (Beispiel). -/
@@ -524,16 +531,17 @@ theorem beispiele_207 :
     beurteile207 { voll207 with vorsatz := .offen } = .offen := by
   decide
 
-/-- Befund (§ 207 Abs 4): Der Strafausschluss gilt bei einer Altersdifferenz bis genau vier Jahre, ab zwölf vollendeten Jahren (143/144 Monate) und ohne die Folgen des Abs 3. -/
+/-- Befund (§ 207 Abs 4): Der Strafausschluss gilt bei einem Unterschied bis 47 vollendete Monate, bei genau 48 Monaten bleibt er offen, darüber gilt er nicht; ab zwölf vollendeten Jahren (143/144 Monate) und ohne die Folgen des Abs 3. -/
 theorem ausschluss_207_grenzen :
-    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192 } = .nichtZuBestrafen ∧
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 191 } = .nichtZuBestrafen ∧
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192 } = .offen ∧
     beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 193 } = .strafbar ⟨6, 60, false, none⟩ ∧
     beurteile207 { voll207 with opferAlterMonate := 143, taeterAlterMonate := 144 } = .strafbar ⟨6, 60, false, none⟩ ∧
-    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192, folgen := { keineFolgen with qualvollerZustand := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
-    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192, folgen := { keineFolgen with erniedrigung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
-    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192, folgen := { keineFolgen with schwereKoerperverletzung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
-    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192, folgen := { keineFolgen with tod := .ja } } = .strafbar ⟨120, 240, true, none⟩ ∧
-    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 192, folgen := { keineFolgen with schwangerschaft := .ja } } = .nichtZuBestrafen := by
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 191, folgen := { keineFolgen with qualvollerZustand := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 191, folgen := { keineFolgen with erniedrigung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 191, folgen := { keineFolgen with schwereKoerperverletzung := .ja } } = .strafbar ⟨60, 180, false, none⟩ ∧
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 191, folgen := { keineFolgen with tod := .ja } } = .strafbar ⟨120, 240, true, none⟩ ∧
+    beurteile207 { voll207 with opferAlterMonate := 144, taeterAlterMonate := 191, folgen := { keineFolgen with schwangerschaft := .ja } } = .nichtZuBestrafen := by
   decide
 
 /-! ## § 207b: Sexueller Missbrauch von Jugendlichen -/

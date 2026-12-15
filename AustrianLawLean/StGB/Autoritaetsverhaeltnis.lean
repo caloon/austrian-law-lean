@@ -53,10 +53,10 @@ gelesen, die übrigen nicht. Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 („entgegen 10 Os 9/76“). Beide Rechtssätze stehen im RIS; welcher gilt, entscheidet das Modell nicht, weil es keine Konkurrenz prüft.
 
 **Wortlautfragen:**
-* § 211 Abs 2 („zum Beischlaf verführt“) ist ein Verführen, Abs 1 ein Vollziehen; nach RS0095106 setzt auch Abs 2 vollzogenen Beischlaf voraus. Das Modell verlangt für alle Absätze die Wertung `beischlafVollzogen`.
-* § 211 Abs 1 und Abs 2 überlappen, wenn der Täter den Nachkommen zum Beischlaf verführt; das Modell wendet den strengeren Rahmen des Abs 2 an (`beispiele_211`).
+* § 211 Abs 2 („zum Beischlaf verführt“) ist ein Verführen, Abs 1 ein Vollziehen; nach RS0095106 setzt auch Abs 2 vollzogenen Beischlaf voraus. Das Modell verlangt für alle Absätze die Wertung beischlafVollzogen.
+* § 211 Abs 1 und Abs 2 überlappen, wenn der Täter den Nachkommen zum Beischlaf verführt; das Modell wendet den strengeren Rahmen des Abs 2 an (beispiele_211).
 * § 211 Abs 4 nimmt nur den „zur Tat Verführten“ unter neunzehn Jahren aus; wer die Tat auf eigene Initiative begeht, bleibt erfasst.
-* § 212 Abs 3 verlangt die „Umstände des Abs 1 oder 2“, also ein Verhältnis samt Altersgrenze und Ausnützung; für Abs 3 setzt das Modell dieselben Voraussetzungen wie für Abs 1 und 2 (`voraussetzungen212`).
+* § 212 Abs 3 verlangt die „Umstände des Abs 1 oder 2“, also ein Verhältnis samt Altersgrenze und Ausnützung; für Abs 3 setzt das Modell dieselben Voraussetzungen wie für Abs 1 und 2 (voraussetzungen212).
 
 ## Befunde
 

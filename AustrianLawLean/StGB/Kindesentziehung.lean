@@ -45,7 +45,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
   Aufenthalt unterrichtet und kontaktfähig ist) betonen unterschiedliche Gesichtspunkte; wie sie zusammenspielen, bleibt der Wertung des Aufrufers überlassen.
 * § 195 Abs 3 Satz 2 spricht nur vom Entziehen („Entzieht er diesem eine Person, die das vierzehnte Lebensjahr vollendet hat“). Ob auch die
   übrigen Tathandlungen (Verborgenhalten, Verleiten, Hilfeleistung) die zusätzliche Ermächtigung erfordern, sagt der Wortlaut nicht; das Modell folgt dem
-  Wortlaut (`verfolgbar195`, Satz 2 nur bei `Tat195.entziehen`).
+  Wortlaut (verfolgbar195, Satz 2 nur bei Tat195.entziehen).
 * § 194 Abs 3 nimmt Annehmende und Wahlkinder nur „als Beteiligte (§ 12 StGB)“ aus. Als unmittelbare Täter bleiben sie nach dem Wortlaut erfasst.
 * § 194 Abs 1 Z 1 verlangt, dass eine „zustimmungsberechtigte Person gegen Gewährung eines Vorteils … der Adoption … zustimmt“; ob jeder Vorteil
   genügt oder ein Vermögensvorteil, unterscheidet erst Abs 2 (Absicht, einen Vermögensvorteil zu verschaffen).

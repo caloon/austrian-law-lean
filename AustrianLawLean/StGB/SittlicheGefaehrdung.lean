@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das Modul beschreibt die Tatbestände, die Strafdrohungen als `Rahmen` (lokal und schmal, kein allgemeiner Baustein), den Strafausschluss wegen ausgeschlossener Gefährdung (§ 208 Abs 1 letzter Satzteil), den Altersabstand (§ 208 Abs 4)
 und die tätige Reue (§ 208a Abs 2). „Tatbestand nicht erfüllt“ ist ein eigener Ausgang und nie „straflos“; „nicht zu bestrafen“ ist ein weiterer, getrennter Ausgang. Fehlende Angaben führen zu `offen`.
-Alter steht in Jahren. Es gibt keinen Rat zu Straftaten; das Modul bildet nur die Rechtslage ab.
+Alter steht bei § 208 in vollendeten Monaten (Altersabstand), bei § 208a in Jahren. Es gibt keinen Rat zu Straftaten; das Modul bildet nur die Rechtslage ab.
 
 ## Rechtsprechung
 
@@ -37,14 +37,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Einige Rechtssätze
 ## Befunde
 
 * **§ 208 Abs 1 (`beispiele_208_abs1`):** Vor einer unmündigen oder unterstehenden Person unter sechzehn Jahren; Absicht der Erregung; Rahmen bis zu einem Jahr oder 720 Tagessätze; ausgeschlossene Gefährdung: nicht zu bestrafen.
-* **§ 208 Abs 4 (`altersabstand_208`):** Vier Jahre Abstand sind erlaubt, fünf nicht; unter zwölf Jahren hilft der Abstand nicht.
+* **§ 208 Abs 4 (`altersabstand_208`):** Bis 47 Monate Unterschied (vollendete Monate) sind sicher geschont, ab 49 Monaten sicher nicht; bei genau 48 Monaten bleibt das Ergebnis offen (der wahre Abstand kann je nach Tagen unter oder über vier Jahren liegen); unter zwölf Jahren hilft der Abstand nicht.
 * **§ 208 Abs 3 (`beispiele_208_abs3`):** Zwei Jahre bei Wahrnehmung einer strafbaren Handlung nach §§ 201 bis 207 oder 207b.
 * **§ 208a (`beispiele_208a`):** Anbahnung mit Vorbereitungshandlung (zwei Jahre), Kontaktherstellung zur Missbrauchsdarstellung (ein Jahr oder 720 Tagessätze), tätige Reue.
 
 **Annahmen:**
-* Alter des Täters und des Opfers stehen in Jahren (ganze Jahre); der Altersabstand wird nur in ganzen Jahren verglichen.
+* Alter des Täters und des Opfers (§ 208) stehen in vollendeten Monaten; „nicht um mehr als vier Jahre“ ist bei 47 Monaten Unterschied sicher erfüllt, bei 49 sicher nicht, bei 48 nicht entscheidbar (Ergebnis `offen`); das Modell entscheidet den Grenzfall nicht.
 * Abs 4 nimmt nach dem Wortlaut nur den ersten Fall des Abs 1 (unmündige Person) und Abs 2 aus; ein Opfer von 14 oder 15 Jahren in Erziehung, Ausbildung oder Aufsicht ist davon nicht erfasst; Abs 3 ist nicht genannt.
-* Die Wahrnehmung (Abs 2 und 3) setzt Unmündigkeit voraus (unter 14 Jahren).
+* Die Wahrnehmung (Abs 2 und 3) setzt Unmündigkeit voraus (unter 14 Jahren, also unter 168 Monaten).
 
 ## Nicht modelliert
 
@@ -103,15 +103,17 @@ def stufenErgebnis (stufen : List (Wertung × Rahmen)) (grund : Rahmen) : Ergebn
 
 /-- Altersabstand (§ 208 Abs 4): Das Alter des Täters übersteigt das Alter der unmündigen Person nicht um mehr als vier Jahre, und die unmündige Person hat das zwölfte Lebensjahr vollendet.
     @key p208/abs4 -/
-def altersabstandSchont (alterTaeter alterOpfer : Nat) : Bool :=
-  decide (alterTaeter ≤ alterOpfer + 4) && decide (12 ≤ alterOpfer)
+def altersabstandSchont (alterTaeterMonate alterOpferMonate : Nat) : Wertung :=
+  und (ofBool (decide (144 ≤ alterOpferMonate)))
+    (if alterTaeterMonate ≤ alterOpferMonate + 47 then ja
+     else if alterTaeterMonate = alterOpferMonate + 48 then offen else nein)
 
 /-- Sachverhalt zu § 208. -/
 structure Sachverhalt208 where
-  /-- Alter der geschützten Person in Jahren. -/
-  alterOpfer : Nat
-  /-- Alter des Täters in Jahren. -/
-  alterTaeter : Nat
+  /-- Alter der geschützten Person in vollendeten Monaten. -/
+  alterOpferMonate : Nat
+  /-- Alter des Täters in vollendeten Monaten. -/
+  alterTaeterMonate : Nat
   /-- Die Person untersteht der Erziehung, Ausbildung oder Aufsicht des Täters (Abs 1, zweiter Fall). -/
   untersteht : Wertung := .offen
   /-- Die Handlung ist geeignet, die sittliche, seelische oder gesundheitliche Entwicklung zu gefährden (RS0095333, RS0095349). -/
@@ -131,11 +133,11 @@ structure Sachverhalt208 where
   deriving Repr
 
 /-- Die Person ist unmündig (unter vierzehn Jahren). -/
-def unmuendig (s : Sachverhalt208) : Wertung := ofBool (decide (s.alterOpfer < 14))
+def unmuendig (s : Sachverhalt208) : Wertung := ofBool (decide (s.alterOpferMonate < 168))
 
 /-- Die Person ist geschützt nach Abs 1: unmündig oder unter sechzehn und der Aufsicht des Täters unterstehend. -/
 def geschuetzt1 (s : Sachverhalt208) : Wertung :=
-  oder (unmuendig s) (und (ofBool (decide (s.alterOpfer < 16))) s.untersteht)
+  oder (unmuendig s) (und (ofBool (decide (s.alterOpferMonate < 192))) s.untersteht)
 
 /-- Tatbestand Abs 1.
     @key p208/abs1 -/
@@ -157,13 +159,13 @@ def tatbestand3 (s : Sachverhalt208) : Wertung :=
 def strafbar1 (s : Sachverhalt208) : Wertung :=
   und (tatbestand1 s)
     (und (nicht s.gefaehrdungAusgeschlossen)
-      (nicht (und (unmuendig s) (ofBool (altersabstandSchont s.alterTaeter s.alterOpfer)))))
+      (nicht (und (unmuendig s) (altersabstandSchont s.alterTaeterMonate s.alterOpferMonate))))
 
 /-- Strafbarkeit nach Abs 2 (Abs 4: Altersabstand).
     @key p208/abs2
     @key p208/abs4 -/
 def strafbar2 (s : Sachverhalt208) : Wertung :=
-  und (tatbestand2 s) (nicht (ofBool (altersabstandSchont s.alterTaeter s.alterOpfer)))
+  und (tatbestand2 s) (nicht (altersabstandSchont s.alterTaeterMonate s.alterOpferMonate))
 
 /-- Strafbarkeit nach Abs 3 (Abs 4 nennt Abs 3 nicht).
     @key p208/abs3 -/
@@ -181,13 +183,13 @@ def beurteile208 (s : Sachverhalt208) : Ergebnis :=
   let st := oder (oder (strafbar1 s) (strafbar2 s)) (strafbar3 s)
   match tb, st with
   | nein, _ => .keinTatbestand
-  | ja, nein => .nichtZuBestrafen
-  | _, ja => stufenErgebnis [(strafbar3 s, rahmen3), (strafbar1 s, rahmen12), (strafbar2 s, rahmen12)] rahmen12
+  | _, nein => .nichtZuBestrafen
+  | _, ja => stufenErgebnis [(strafbar3 s, rahmen3)] rahmen12
   | _, _ => .offen
 
 /-- Ein vollständig bestimmter Sachverhalt, in dem Abs 1 erfüllt ist (Beispiel): Täter 30, Opfer 10. -/
 def voll208 : Sachverhalt208 :=
-  { alterOpfer := 10, alterTaeter := 30, untersteht := .nein, handlungGeeignet := .ja, vorOpfer := .ja,
+  { alterOpferMonate := 120, alterTaeterMonate := 360, untersteht := .nein, handlungGeeignet := .ja, vorOpfer := .ja,
     erregungsabsicht := .ja, vorsatz := .ja, gefaehrdungAusgeschlossen := .nein,
     wahrnehmungGeschlechtlicheHandlung := .nein, wahrnehmungStrafbareHandlung := .nein }
 
@@ -196,33 +198,44 @@ theorem beispiele_208_abs1 :
     beurteile208 voll208 = .strafbar ⟨12, some 720⟩ ∧
     beurteile208 { voll208 with gefaehrdungAusgeschlossen := .ja } = .nichtZuBestrafen ∧
     beurteile208 { voll208 with gefaehrdungAusgeschlossen := .offen } = .offen ∧
+    beurteile208 { voll208 with gefaehrdungAusgeschlossen := .ja, vorsatz := .offen } = .nichtZuBestrafen ∧
+    beurteile208 { voll208 with gefaehrdungAusgeschlossen := .ja, vorsatz := .nein } = .keinTatbestand ∧
     beurteile208 { voll208 with erregungsabsicht := .nein } = .keinTatbestand ∧
     beurteile208 { voll208 with handlungGeeignet := .nein } = .keinTatbestand ∧
     beurteile208 { voll208 with vorOpfer := .nein } = .keinTatbestand ∧
     beurteile208 { voll208 with vorsatz := .nein } = .keinTatbestand ∧
-    beurteile208 { voll208 with alterOpfer := 15, untersteht := .ja } = .strafbar ⟨12, some 720⟩ ∧
-    beurteile208 { voll208 with alterOpfer := 15, untersteht := .nein } = .keinTatbestand ∧
-    beurteile208 { voll208 with alterOpfer := 16, untersteht := .ja } = .keinTatbestand ∧
-    beurteile208 { voll208 with alterOpfer := 13 } = .strafbar ⟨12, some 720⟩ ∧
-    beurteile208 { voll208 with alterOpfer := 14, untersteht := .offen } = .offen := by
+    beurteile208 { voll208 with alterOpferMonate := 180, untersteht := .ja } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 180, untersteht := .nein } = .keinTatbestand ∧
+    beurteile208 { voll208 with alterOpferMonate := 192, untersteht := .ja } = .keinTatbestand ∧
+    beurteile208 { voll208 with alterOpferMonate := 191, untersteht := .ja } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 167, untersteht := .nein } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 168, untersteht := .nein } = .keinTatbestand ∧
+    beurteile208 { voll208 with alterOpferMonate := 168, untersteht := .ja, handlungGeeignet := .nein, wahrnehmungGeschlechtlicheHandlung := .ja } = .keinTatbestand ∧
+    beurteile208 { voll208 with alterOpferMonate := 168, untersteht := .ja, handlungGeeignet := .nein, wahrnehmungStrafbareHandlung := .ja } = .keinTatbestand ∧
+    beurteile208 { voll208 with alterOpferMonate := 167, handlungGeeignet := .nein, wahrnehmungGeschlechtlicheHandlung := .ja } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 167, handlungGeeignet := .nein, wahrnehmungStrafbareHandlung := .ja } = .strafbar ⟨24, none⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 156 } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 168, untersteht := .offen } = .offen := by
   decide
 
 /-- Befund (Abs 4): Vier Jahre Unterschied werden geschont (nicht zu bestrafen), fünf nicht; unter zwölf Jahren hilft der Abstand nicht; beim zweiten Fall (14 bis 15) gilt der Altersabstand nicht. -/
 theorem altersabstand_208 :
-    altersabstandSchont 14 10 = false ∧ altersabstandSchont 16 12 = true ∧ altersabstandSchont 17 12 = false ∧
-    altersabstandSchont 11 11 = false ∧ altersabstandSchont 12 12 = true ∧
-    beurteile208 { voll208 with alterOpfer := 12, alterTaeter := 16 } = .nichtZuBestrafen ∧
-    beurteile208 { voll208 with alterOpfer := 12, alterTaeter := 17 } = .strafbar ⟨12, some 720⟩ ∧
-    beurteile208 { voll208 with alterOpfer := 11, alterTaeter := 13 } = .strafbar ⟨12, some 720⟩ ∧
-    beurteile208 { voll208 with alterOpfer := 15, untersteht := .ja, alterTaeter := 16 } = .strafbar ⟨12, some 720⟩ := by
+    altersabstandSchont 168 120 = nein ∧ altersabstandSchont 191 144 = ja ∧ altersabstandSchont 192 144 = offen ∧ altersabstandSchont 193 144 = nein ∧
+    altersabstandSchont 143 143 = nein ∧ altersabstandSchont 144 144 = ja ∧ altersabstandSchont 150 143 = nein ∧
+    beurteile208 { voll208 with alterOpferMonate := 144, alterTaeterMonate := 191 } = .nichtZuBestrafen ∧
+    beurteile208 { voll208 with alterOpferMonate := 144, alterTaeterMonate := 192 } = .offen ∧
+    beurteile208 { voll208 with alterOpferMonate := 144, alterTaeterMonate := 193 } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 132, alterTaeterMonate := 156 } = .strafbar ⟨12, some 720⟩ ∧
+    beurteile208 { voll208 with alterOpferMonate := 180, untersteht := .ja, alterTaeterMonate := 192 } = .strafbar ⟨12, some 720⟩ := by
   decide
 
 /-- Befund (Abs 2 und 3): Wahrnehmung einer geschlechtlichen Handlung, Rahmen ein Jahr; Wahrnehmung einer strafbaren Handlung, Rahmen zwei Jahre, ohne Altersabstand. -/
 theorem beispiele_208_abs3 :
     beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungGeschlechtlicheHandlung := .ja } = .strafbar ⟨12, some 720⟩ ∧
-    beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungGeschlechtlicheHandlung := .ja, alterOpfer := 13, alterTaeter := 17 } = .nichtZuBestrafen ∧
+    beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungGeschlechtlicheHandlung := .ja, alterOpferMonate := 156, alterTaeterMonate := 203 } = .nichtZuBestrafen ∧
+    beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungGeschlechtlicheHandlung := .ja, alterOpferMonate := 156, alterTaeterMonate := 204 } = .offen ∧
     beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungStrafbareHandlung := .ja } = .strafbar ⟨24, none⟩ ∧
-    beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungStrafbareHandlung := .ja, alterOpfer := 13, alterTaeter := 17 } = .strafbar ⟨24, none⟩ ∧
+    beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungStrafbareHandlung := .ja, alterOpferMonate := 156, alterTaeterMonate := 204 } = .strafbar ⟨24, none⟩ ∧
     beurteile208 { voll208 with handlungGeeignet := .nein, vorOpfer := .nein, wahrnehmungStrafbareHandlung := .offen } = .offen ∧
     beurteile208 { voll208 with wahrnehmungStrafbareHandlung := .offen } = .strafbarRahmenOffen ⟨12, some 720⟩ ∧
     beurteile208 { voll208 with wahrnehmungStrafbareHandlung := .ja, erregungsabsicht := .nein } = .keinTatbestand := by
@@ -274,7 +287,7 @@ def beurteile208a (s : Sachverhalt208a) : Ergebnis :=
   match tb, s.taetigeReue with
   | nein, _ => .keinTatbestand
   | _, ja => .nichtZuBestrafen
-  | ja, nein => stufenErgebnis [(tatbestand208a1 s, rahmen208a1), (tatbestand208a1a s, rahmen208a1a)] rahmen208a1a
+  | ja, nein => stufenErgebnis [(tatbestand208a1 s, rahmen208a1)] rahmen208a1a
   | _, _ => .offen
 
 /-- Ein vollständig bestimmter Sachverhalt zu § 208a Abs 1 (Beispiel). -/

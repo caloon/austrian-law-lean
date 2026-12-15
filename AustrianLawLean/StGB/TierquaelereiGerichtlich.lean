@@ -32,13 +32,13 @@ Gelesen und gestrichen: RS0110046 (betrifft die Ehre und nicht § 222).
 
 ## Spannungen
 
-* Das Oberlandesgericht (RW0000985, 2019) weicht ausdrücklich von RS0096656, RS0096657, RS0096658, RS0096659 und RS0096660 ab (Schächtung ohne Einhaltung der Auflagen nach § 32 Abs 5 TSchG kann Tierquälerei sein). Das Modell entscheidet das nicht; die Sozialadäquanz ist eine Eingabe (`sozialAdaequat`), eine Wertung des Sachverhalts.
+* Das Oberlandesgericht (RW0000985, 2019) weicht ausdrücklich von RS0096656, RS0096657, RS0096658, RS0096659 und RS0096660 ab (Schächtung ohne Einhaltung der Auflagen nach § 32 Abs 5 TSchG kann Tierquälerei sein). Das Modell entscheidet das nicht; die Sozialadäquanz ist eine Eingabe (sozialAdaequat), eine Wertung des Sachverhalts.
   Es gibt keine belegte Abweichung des Wortlauts von der Rechtsprechung.
 
 ## Befunde
 
-* **Abs 1 (`beispiele_abs1`):** Jede der drei Begehungsformen ergibt Freiheitsstrafe bis zu zwei Jahren; mit sozialadäquatem Verhalten (RS0096658) ist der Tatbestand nicht erfüllt.
-* **Abs 2 (`beispiele_abs2`):** Auch fahrlässig bei der Beförderung mehrerer Tiere (Mehrzahl, längere Zeit, qualvoller Zustand).
+* **Abs 1 (`beispiele_abs1`):** Mit Vorsatz ergibt jede der drei Begehungsformen Freiheitsstrafe bis zu zwei Jahren; mit sozialadäquatem Verhalten (RS0096658) ist der Tatbestand nicht erfüllt.
+* **Abs 2 (`beispiele_abs2`):** Auch fahrlässig (Vorsatz nicht verlangt); verlangt sind mehrere Tiere, Beförderung, qualvoller Zustand und längere Zeit je als eigenes Merkmal.
 * **Abs 3 (`beispiele_abs3`):** Mutwilliges Töten eines Wirbeltiers (nicht anderer Tiere).
 
 **Annahmen:**
@@ -95,32 +95,43 @@ structure Sachverhalt where
   ausgesetztUnfaehig : Wertung := .offen
   /-- Hetzen auf ein anderes Tier mit dem Vorsatz, dass ein Tier Qualen erleide (Abs 1 Z 3). -/
   gehetztMitVorsatz : Wertung := .offen
-  /-- Qualvoller Zustand mehrerer Tiere längere Zeit hindurch im Zusammenhang mit der Beförderung (Abs 2; auch fahrlässig). -/
-  befoerderungQualvoll : Wertung := .offen
+  /-- Es sind mehrere Tiere betroffen (Abs 2). -/
+  mehrereTiere : Wertung := .offen
+  /-- Das Verhalten geschieht im Zusammenhang mit der Beförderung der Tiere (Abs 2). -/
+  befoerderung : Wertung := .offen
+  /-- Die Tiere werden einem qualvollen Zustand ausgesetzt, zum Beispiel durch Unterlassen von Fütterung oder Tränke (Abs 2). -/
+  qualvollerZustand : Wertung := .offen
+  /-- Der qualvolle Zustand besteht längere Zeit hindurch (Abs 2). -/
+  laengereZeit : Wertung := .offen
+  /-- Vorsatz (Abs 1 und 3; bei Abs 2 genügt Fahrlässigkeit und der Vorsatz ist nicht verlangt). -/
+  vorsatz : Wertung := .offen
+  /-- Zumindest Fahrlässigkeit (Abs 2). -/
+  fahrlaessig : Wertung := .offen
   /-- Mutwilliges Töten (Abs 3). -/
   mutwilligGetoetet : Wertung := .offen
   /-- Das Verhalten ist sozial adäquat (RS0096658; schließt die Rechtswidrigkeit als negatives Merkmal aus). -/
   sozialAdaequat : Wertung := .offen
   deriving Repr
 
-/-- Abs 1 Z 1 bis 3: Tatbestand; Vorsatz ist bei Z 1 und 2 vorausgesetzt (hier in der Wertung enthalten), bei Z 3 ausdrücklich verlangt.
+/-- Abs 1 Z 1 bis 3: Tatbestand; Vorsatz (§ 7 Abs 1) ist für alle Begehungsformen verlangt, bei Z 3 zusätzlich der besondere Vorsatz (`gehetztMitVorsatz`).
     @key p222/abs1/satz1
     @key p222/abs1/z1
     @key p222/abs1/z2
     @key p222/abs1/z3 -/
 def tatbestandAbs1 (s : Sachverhalt) : Wertung :=
-  und (und s.tier (nicht s.sozialAdaequat))
+  und (und (und s.tier (nicht s.sozialAdaequat)) s.vorsatz)
     (oder (oder s.rohMisshandelt s.unnoetigeQualen) (oder s.ausgesetztUnfaehig s.gehetztMitVorsatz))
 
 /-- Abs 2: Beförderung mehrerer Tiere, auch fahrlässig.
     @key p222/abs2 -/
 def tatbestandAbs2 (s : Sachverhalt) : Wertung :=
-  und (und s.tier (nicht s.sozialAdaequat)) s.befoerderungQualvoll
+  und (und s.tier (nicht s.sozialAdaequat))
+    (und (und s.mehrereTiere s.befoerderung) (und (und s.qualvollerZustand s.laengereZeit) s.fahrlaessig))
 
 /-- Abs 3: mutwilliges Töten eines Wirbeltiers.
     @key p222/abs3 -/
 def tatbestandAbs3 (s : Sachverhalt) : Wertung :=
-  und (und s.wirbeltier (nicht s.sozialAdaequat)) s.mutwilligGetoetet
+  und (und (und s.wirbeltier (nicht s.sozialAdaequat)) s.vorsatz) s.mutwilligGetoetet
 
 /-- Strafdrohung: Freiheitsstrafe bis zu zwei Jahren (24 Monate); Abs 2 und 3 „ebenso“.
     @key p222/abs1/s1 -/
@@ -136,7 +147,8 @@ def beurteile (s : Sachverhalt) : Ergebnis :=
 /-- Ein vollständig bestimmter Sachverhalt ohne Tatbestand (Ausgangspunkt der Beispiele). -/
 def voll : Sachverhalt :=
   { tier := .ja, wirbeltier := .ja, rohMisshandelt := .nein, unnoetigeQualen := .nein, ausgesetztUnfaehig := .nein,
-    gehetztMitVorsatz := .nein, befoerderungQualvoll := .nein, mutwilligGetoetet := .nein, sozialAdaequat := .nein }
+    gehetztMitVorsatz := .nein, mehrereTiere := .ja, befoerderung := .ja, qualvollerZustand := .nein, laengereZeit := .ja,
+    vorsatz := .ja, fahrlaessig := .ja, mutwilligGetoetet := .nein, sozialAdaequat := .nein }
 
 /-- Befund (Abs 1): Jede Begehungsform allein ist strafbar; ohne sie kein Tatbestand; sozialadäquates Verhalten schließt den Tatbestand aus; offene Wertungen bleiben offen. -/
 theorem beispiele_abs1 :
@@ -147,6 +159,8 @@ theorem beispiele_abs1 :
     beurteile { voll with gehetztMitVorsatz := .ja } = .strafbar ⟨24, none⟩ ∧
     beurteile { voll with rohMisshandelt := .ja, sozialAdaequat := .ja } = .keinTatbestand ∧
     beurteile { voll with rohMisshandelt := .ja, tier := .nein } = .keinTatbestand ∧
+    beurteile { voll with rohMisshandelt := .ja, vorsatz := .nein } = .keinTatbestand ∧
+    beurteile { voll with rohMisshandelt := .ja, vorsatz := .offen } = .offen ∧
     beurteile { voll with rohMisshandelt := .offen } = .offen ∧
     beurteile { voll with rohMisshandelt := .ja, sozialAdaequat := .offen } = .offen ∧
     beurteile { voll with rohMisshandelt := .offen, unnoetigeQualen := .ja } = .strafbar ⟨24, none⟩ := by
@@ -154,9 +168,15 @@ theorem beispiele_abs1 :
 
 /-- Befund (Abs 2): Qualvoller Zustand bei der Beförderung genügt; sozialadäquat ausgeschlossen. -/
 theorem beispiele_abs2 :
-    beurteile { voll with befoerderungQualvoll := .ja } = .strafbar ⟨24, none⟩ ∧
-    beurteile { voll with befoerderungQualvoll := .ja, sozialAdaequat := .ja } = .keinTatbestand ∧
-    beurteile { voll with befoerderungQualvoll := .offen } = .offen := by
+    beurteile { voll with qualvollerZustand := .ja } = .strafbar ⟨24, none⟩ ∧
+    beurteile { voll with qualvollerZustand := .ja, sozialAdaequat := .ja } = .keinTatbestand ∧
+    beurteile { voll with qualvollerZustand := .offen } = .offen ∧
+    beurteile { voll with qualvollerZustand := .ja, mehrereTiere := .nein } = .keinTatbestand ∧
+    beurteile { voll with qualvollerZustand := .ja, befoerderung := .nein } = .keinTatbestand ∧
+    beurteile { voll with qualvollerZustand := .ja, laengereZeit := .nein } = .keinTatbestand ∧
+    beurteile { voll with qualvollerZustand := .ja, laengereZeit := .offen } = .offen ∧
+    beurteile { voll with qualvollerZustand := .ja, vorsatz := .nein } = .strafbar ⟨24, none⟩ ∧
+    beurteile { voll with qualvollerZustand := .ja, vorsatz := .nein, fahrlaessig := .nein } = .keinTatbestand := by
   decide
 
 /-- Befund (Abs 3): Mutwilliges Töten nur eines Wirbeltiers; bei einem anderen Tier (zum Beispiel Insekt) kein Tatbestand dieses Absatzes. -/
@@ -164,7 +184,8 @@ theorem beispiele_abs3 :
     beurteile { voll with mutwilligGetoetet := .ja } = .strafbar ⟨24, none⟩ ∧
     beurteile { voll with mutwilligGetoetet := .ja, wirbeltier := .nein } = .keinTatbestand ∧
     beurteile { voll with mutwilligGetoetet := .ja, wirbeltier := .offen } = .offen ∧
-    beurteile { voll with mutwilligGetoetet := .ja, sozialAdaequat := .ja } = .keinTatbestand := by
+    beurteile { voll with mutwilligGetoetet := .ja, sozialAdaequat := .ja } = .keinTatbestand ∧
+    beurteile { voll with mutwilligGetoetet := .ja, vorsatz := .nein } = .keinTatbestand := by
   decide
 
 /-- Befund: Die Ausgänge als Wertung (`strafbarW`). -/

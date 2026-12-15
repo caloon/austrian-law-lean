@@ -27,9 +27,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (kein Rechtssatz).
 
 **Wortlautfragen:**
 * „Tatsachen, derentwegen die Auflösung der eingetragenen Partnerschaft begehrt werden kann“: Der Wortlaut nennt die Tatsachen nicht
-  selbst, er verweist auf das Auflösungsrecht (EPG). Das Modell überlässt die Einordnung dem Aufrufer (Wertung `taeuschungUeberAufloesungsgrund`).
+  selbst, er verweist auf das Auflösungsrecht (EPG). Das Modell überlässt die Einordnung dem Aufrufer (Wertung taeuschungUeberAufloesungsgrund).
 * Abs 2 Satz 1 („erfolgreich aufgelöst“): Ob eine noch laufende oder erst später erfolgende Auflösung genügt, sagt der Wortlaut nicht;
-  das Modell kennt nur den Stand ‚aufgelöst wegen der Täuschung‘ (Wertung) und liefert sonst `bedingungFehlt` oder `offen`.
+  das Modell kennt nur den Stand ‚aufgelöst wegen der Täuschung‘ (Wertung) und liefert sonst bedingungFehlt oder offen.
 
 ## Befunde
 

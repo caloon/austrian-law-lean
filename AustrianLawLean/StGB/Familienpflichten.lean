@@ -37,10 +37,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 **Wortlautfragen:**
 * § 198 Abs 3 sagt „nicht nach Abs. 1 zu bestrafen“. Ob die Zahlung bis zum Schluss der Verhandlung auch die Qualifikationen des Abs 2 (rückfällig, Verwahrlosung, Tod) beseitigt, sagt der
-  Wortlaut nicht. Das Modell führt beide Lesarten (`Lesart.nurAbs1`: der Strafausschluss gilt nur, wenn Abs 2 nicht erfüllt ist; `Lesart.auchAbs2`: er gilt für die ganze Tat) und beweist, wo sie sich
-  unterscheiden (`lesarten_unterscheiden_sich`, `lesarten_gleich_ohne_qualifikation`).
+  Wortlaut nicht. Das Modell führt beide Lesarten (Lesart.nurAbs1: der Strafausschluss gilt nur, wenn Abs 2 nicht erfüllt ist; Lesart.auchAbs2: er gilt für die ganze Tat) und beweist, wo sie sich
+  unterscheiden (lesarten_unterscheiden_sich, lesarten_gleich_ohne_qualifikation).
 * § 198 Abs 1 Satz 2 nennt das Unterlassen eines Erwerbs als Form der Verletzung („verletzt insbesondere auch“). Ob damit auch das Merkmal „gröblich“ entfällt, sagt der Wortlaut nicht;
-  das Modell verlangt `groeblich` weiterhin (Satz 2 erweitert nur die Verletzungshandlung).
+  das Modell verlangt groeblich weiterhin (Satz 2 erweitert nur die Verletzungshandlung).
 * § 199 verlangt Fahrlässigkeit hinsichtlich der Verwahrlosung („wenn auch nur fahrlässig“); der Vorsatz bezieht sich nach § 7 Abs 1 auf die gröbliche Vernachlässigung.
 
 ## Befunde
