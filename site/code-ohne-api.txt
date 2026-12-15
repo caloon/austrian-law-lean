@@ -19,3 +19,8 @@ landOderGemeinde  # Parameter von anteilLandGemeinde (GebG.Reisedokumente), kein
 grundBestandBeiAmtshandlung  # Parameter von gebuehrenNachRechtsprechung (AbgEO.Gebuehren), im Text der Spannung zu § 26 Abs 6, keine eigene Deklaration
 standardAHSGenuegtJedePositive  # Parameter von uebertritt (SchOG.Uebertritt), im Text der Spannung zu § 40 Abs 2 und 3 und im Fall Mia, keine eigene Deklaration
 adoptionErfasst  # Parameter von status und klageberechtigtW (EPG.Nichtigkeit), im Text der Spannung zu § 19 Abs 2 Z 4 und auf der Fehlerseite, keine eigene Deklaration
+by_status  # Feld der öffentlichen API von Offenes Recht (Seite verwandte/offenes-recht), keine Deklaration
+in_force_since  # Feld der öffentlichen API von Offenes Recht (Seite verwandte/offenes-recht), keine Deklaration
+laws_total  # Feld der öffentlichen API von Offenes Recht (Seite verwandte/offenes-recht), keine Deklaration
+laws_touched  # Feld der öffentlichen API von Offenes Recht (Seite verwandte/offenes-recht), keine Deklaration
+per_day  # Feld der öffentlichen API von Offenes Recht (Seite verwandte/offenes-recht), keine Deklaration

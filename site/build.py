@@ -37,6 +37,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Gruppenseiten und Unterseiten je Richtlinie unter `richtlinien/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
+Unterseiten ohne Platzhalter: `DIAGRAMM_SEITEN` (unter `diagramme/`) und `VERWANDTE_SEITEN` (je Projekt eine Datei
+`site/verwandte/<name>.md`, Ausgabe `verwandte/<name>.html`, Übersicht `site/verwandte.md`).
+
 Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
 (`mietzins_monoton`, `MRG.Mietzins`), wird mit `--api-index` (Datei aus `verify/ApiIndex.lean`) beim Bauen
 aufgelöst und zu einem relativen Link auf die API-Dokumentation (`docs/…#Name`). Existiert der Name nicht mehr
@@ -143,6 +146,14 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
 ]
+# Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
+VERWANDTE_SEITEN = [
+    ("site/verwandte/offenes-recht.md", "verwandte/offenes-recht.html"),
+    ("site/verwandte/usa-kanada-italien.md", "verwandte/usa-kanada-italien.html"),
+    ("site/verwandte/leanvidhan.md", "verwandte/leanvidhan.html"),
+    ("site/verwandte/weitere-arbeiten.md", "verwandte/weitere-arbeiten.html"),
+    ("site/verwandte/lean-projekte.md", "verwandte/lean-projekte.html"),
+]
 # Einzelne Leserseiten (im Menü unter „Lean“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
@@ -162,7 +173,7 @@ def link(href: str, basis: str = "") -> str:
         return basis + pfad
     if pfad in ("dot.md", "dot.html"):
         return basis + "diagramme/ablaeufe.html" + anker
-    for quelle, ausgabe in DIAGRAMM_SEITEN:
+    for quelle, ausgabe in DIAGRAMM_SEITEN + VERWANDTE_SEITEN:
         if pfad in (quelle, Path(quelle).name):
             return basis + ausgabe + anker
     for quelle, ausgabe, _ in LESER_SEITEN:
@@ -780,7 +791,8 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
 
 
 # Markdown-Tabellen, die sortier- und filterbar werden (`site/seite.js`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
-SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text")}
+SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
+                           ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text")}
 
 
 def md_tabellen_sortierbar(body: str) -> str:
@@ -1910,6 +1922,14 @@ def main() -> None:
             ziel = aus / ausgabe
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
+    # Unterseiten unter Verwandte Projekte (VERWANDTE_SEITEN)
+    for quelle, ausgabe in VERWANDTE_SEITEN:
+        v_titel, v_body = md_zu_html((ROOT / quelle).read_text(encoding="utf-8"), toc=True, basis="../", seite=ausgabe)
+        if not CHECK_ONLY:
+            assert aus is not None
+            ziel = aus / ausgabe
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            ziel.write_text(seite(v_titel, v_body, "verwandte.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
     # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
     for quelle, ausgabe, aktuell in LESER_SEITEN:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
