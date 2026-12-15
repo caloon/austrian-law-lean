@@ -18355,8 +18355,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KSchG/Heimvertrag.lean",
-        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean",
+        "AustrianLawLean/Fragen/Befunde.lean",
+        "AustrianLawLean/KSchG/Heimvertrag.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -70238,8 +70240,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/ABGB/KaufAufProbe.lean"
-      ]
+        "AustrianLawLean/ABGB/BessererKaeufer.lean",
+        "AustrianLawLean/ABGB/KaufAufProbe.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "historisch": [
+        "NOR12018811"
+      ],
+      "notiz": "Fassung seit 1.1.2007 (BGBl. I Nr. 120/2005); Fassung bis 31.12.2006 (NOR12018811) im Kopf von BessererKaeufer zitiert"
     },
     {
       "kurz": "ABGB",
@@ -70264,7 +70272,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/ABGB/BessererKaeufer.lean"
+        "AustrianLawLean/ABGB/BessererKaeufer.lean",
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Fragen/Befunde.lean"
       ]
     },
     {
