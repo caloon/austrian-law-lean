@@ -305,7 +305,7 @@ def antrag813 (erbe kurator : Bool) : Option Bool :=
 def anspruch814 (gerichtlicheAufforderung nichtFristgerechtAngemeldet erschoepft pfandrechtlichGesichert : Bool) : Option Bool :=
   if gerichtlicheAufforderung && nichtFristgerechtAngemeldet && erschoepft && !pfandrechtlichGesichert then some false else none
 
-/-- § 815: Haftet der Erbe mit seinem ganzen Vermögen? Ja, wenn er die Aufforderung unterlässt oder nur einige Gläubiger befriedigt, ohne auf die Rechte der anderen Rücksicht zu nehmen, Gläubiger wegen Überschuldung der Verlassenschaft unbefriedigt bleiben und das „deshalb“ so ist (`ursaechlich`, Wertung), ungeachtet einer bedingten Erbantrittserklärung. Fehlt eine der Tatsachen (auch feststehend) oder ist die Ursächlichkeit nicht `ja`, sagt § 815 nichts; `offen` heißt hier „§ 815 trifft keine Aussage“ (kein Umkehrschluss auf „haftet nicht“), nicht „unentschieden“. -/
+/-- § 815: Haftet der Erbe mit seinem ganzen Vermögen? Ja, wenn er die Aufforderung unterlässt oder nur einige Gläubiger befriedigt, ohne auf die Rechte der anderen Rücksicht zu nehmen, Gläubiger wegen Überschuldung der Verlassenschaft unbefriedigt bleiben und das „deshalb“ so ist (`ursaechlich`, Wertung), ungeachtet einer bedingten Erbantrittserklärung. Fehlt eine der Tatsachen (auch feststehend) oder ist die Ursächlichkeit nicht `ja`, sagt § 815 nichts; `offen` heißt hier § 815 trifft keine Aussage (kein Umkehrschluss auf „haftet nicht“), nicht „unentschieden“. -/
 def haftet815 (aufforderungUnterlassen einigeOhneRuecksicht ueberschuldet glaeubigerUnbefriedigt : Bool) (ursaechlich : Wertung) : Wertung :=
   if (aufforderungUnterlassen || einigeOhneRuecksicht) && ueberschuldet && glaeubigerUnbefriedigt then
     (match ursaechlich with
