@@ -1610,6 +1610,15 @@ import AustrianLawLean.StGB.Strafbemessung
 import AustrianLawLean.StGB.Strafrahmenaenderung
 import AustrianLawLean.StGB.NachtraeglicheVerurteilung
 import AustrianLawLean.StGB.BedingteNachsicht
+import AustrianLawLean.StGB.GefahrRahmen
+import AustrianLawLean.StGB.Gemeingefaehrdung
+import AustrianLawLean.StGB.Kernmaterial
+import AustrianLawLean.StGB.UebertragbareKrankheiten
+import AustrianLawLean.StGB.Umwelt
+import AustrianLawLean.StGB.Kurpfuscherei
+import AustrianLawLean.StGB.Luftfahrt
+import AustrianLawLean.StGB.ReligionTotenruhe
+import AustrianLawLean.StGB.Ehedelikte
 import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.UnechterBesitz
 import AustrianLawLean.ABGB.BesitzTitel
