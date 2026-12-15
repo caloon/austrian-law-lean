@@ -5,8 +5,8 @@
 > Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
 > Vorschlägen entschieden.
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
-> Alle 1692 Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). Veröffentlicht wird
-> weiter der Bau von `site/build.py`.
+> Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 hat mit den Seiten
+> „Gesetze“ begonnen (Abschnitt 11). Veröffentlicht wird weiter der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
 
@@ -310,3 +310,21 @@ Jeder Schritt ist ein eigener PR mit grünem Gate. Bis U5 veröffentlicht weiter
 laufen. Weiter geht es mit U3 (Tabellen und Listen als Daten, zuerst die Gesetze). Die Komponenten sollen dabei denselben Text und dieselben
 Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewollte Abweichung wird im PR einzeln begründet.
 `verify/check_astro.sh` blockiert in CI schon jetzt (Entscheidung 8.7: sauber ist hier jede Seite).
+
+## 11. U3, erster Teil: Seiten „Gesetze“ aus Daten (15. 12. 2026)
+
+* **Python:** `tools/gesetze_seite.py` liefert zusätzlich zum HTML dieselben Seiten als Daten (je Gesetz Gliederung, Seiten der
+  Einheiten mit allen Zeilen, Bestimmungen außerhalb der geltenden Fassung; dazu die Liste aller Gesetze). Beide Ausgaben kommen aus
+  derselben Rechnung (`tabelle_reihen`, `gliederung`), die Aufteilung in Seiten richtet sich weiter nach der Länge des alten HTML.
+  `site/build.py --daten` schreibt `web/.daten/gesetze/<kürzel>.json` und `web/.daten/gesetze-alle.json`; im Seitenregister
+  (`seiten.json`) stehen diese Seiten mit ihrer `art` und ohne HTML.
+* **Astro:** `web/src/pages/gesetze/[kurz].astro` (Gliederung), `gesetze/[kurz]/[einheit].astro` (Paragraphen),
+  `gesetze/alle.astro`; Komponenten `Balken.astro` und `Module.astro`; `web/src/lib/zahlen.ts` rechnet Zahlen, Prozent, Farbe und
+  Anker wie Python (Runden bei genau ,5 auf die gerade Zahl wie Pythons `round`, Anker wie Python-Markdown).
+* **Gleichstand:** alle Seiten gleich, jetzt auch mit Vergleich der Anker (`id`). Einziger gewollter Unterschied im Markup: Die
+  Tabellen der Gesetzesseiten steckten im alten Bau doppelt in `<div class="table-wrap">` (`md_zu_html` packte schon eingepackte
+  Tabellen noch einmal ein); in Astro ist es ein Rahmen.
+* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python), Steuern,
+  Grundrechte, Richtlinien, Modultabellen, Übersichtskarten. Mit U5 entfallen die HTML-Teile von `tools/gesetze_seite.py`; die
+  Aufteilung in Seiten braucht dann ein Maß ohne HTML-Länge (etwa Zeilen und Zeichen der Überschriften).
+
