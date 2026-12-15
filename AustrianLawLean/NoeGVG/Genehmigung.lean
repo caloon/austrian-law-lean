@@ -57,7 +57,7 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
 
 * **Eigentum und Nutzungsüberlassung haben verschiedene Flächengrenzen:** Für die Eigentumsübertragung gilt die Grenze von
   3.000 m² (bei Weinbaufluren 1.000 m²), für die Überlassung zur Nutzung die Grenze von 2 ha (§ 5 Abs 1 Z 8). Dieselbe Fläche
-  von 3.000 m² bis 2 ha ist also als Überlassung zur Nutzung genehmigungsfrei, als Eigentumsübertragung dagegen nicht (Z 7
+  von über 3.000 m² bis 2 ha ist also als Überlassung zur Nutzung genehmigungsfrei, als Eigentumsübertragung dagegen nicht (Z 7
   gilt nur bei Eigentum).
 * **Grenzen beidseitig (`eigentum_grenze_3000`, Beispiele):** Genau 3.000 m² beim Eigentum sind noch genehmigungsfrei, 3.001 m²
   nicht mehr; genau 1.000 m² bei Weinbaufluren ebenso; genau 20.000 m² bei Überlassung ebenso (Z 7 und Z 8, „nicht übersteigt“).
@@ -70,7 +70,7 @@ behandelt („erteilen, wenn …“); ob die Gründe kumulativ gelten, sagt der 
 vorliegt. Das ist eine Eingabe des Aufrufers, keine berechnete Tatsache. Zweite Lesart: Die Versagungsgründe des § 6 Abs 2
 Z 1 bis 4 („insbesondere nicht zu erteilen“) gelten nach dem Modell für alle Erteilungen, also auch nach § 6 Abs 1; der
 Wortlaut sagt nicht ausdrücklich, dass sie dort durchschlagen. Das ändert das Ergebnis, etwa bei einem Gewerbebetrieb mit
-überhöhtem Preis (Beispiel `versagen`).
+überhöhtem Preis (das Beispiel mit `preisUeberhoeht := .ja` unten).
 
 **Annahmen:** (1) Alle Tatsachen (Flächen, Weinbaufluren, Agrarbehördenbescheide, Verwandtschaft, Dauer nach der
 Scheidung) sind Pflichtfelder ohne Voreinstellung. (2) Die Wertungen des § 6 sind Parameter vom Typ `Wertung`, Voreinstellung
@@ -83,8 +83,8 @@ von der Staatsangehörigkeit.
   Rechtsfolge im Modell.
 * § 5 Abs 1 Z 1 (Liegenschaftsteilungsgesetz §§ 13, 15) und Z 2 (Geh-, Fahr- und Leitungsrechte) sind nicht modelliert. Z 9
   (Agrarbehörde) ist als Tatsache erfasst; ob die Zuteilung oder Flurbereinigung vorliegt, prüft das Modell nicht.
-* § 6 Abs 1 Z 1 bis 2 „es sei denn“-Klauseln im Einzelnen (siehe Lesart), § 6 Abs 3 und 4.
-* § 2 (Begriffe, Hauptwohnsitz, ausländische Personen), § 3 (Begriff des land- und forstwirtschaftlichen Grundstücks), das
+* § 6 Abs 1 Z 1 bis 2 „es sei denn“-Klauseln im Einzelnen (siehe Lesart), § 6 Abs 2 Satz 2 nur mit der Vorbedingung als Wertung `bauernstandInteresseBesteht`.
+* § 2 (Geltungsbereich), § 3 (Begriffsbestimmungen, darunter ausländische Personen und der Begriff des land- und forstwirtschaftlichen Grundstücks), das
   Verfahren, die Fristen und die Rechtsmittel.
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,6 +134,9 @@ structure Wertungen where
   gewerblich : Wertung := .offen
   /-- § 6 Abs 2 Satz 1: dem Interesse am leistungsfähigen Bauernstand wird nicht widersprochen. -/
   bauernstandNichtWidersprochen : Wertung := .offen
+  /-- § 6 Abs 2 Satz 2 (Vorbedingung „Soweit ein solches Interesse im Einzelfall nicht besteht“): Im Einzelfall besteht
+      ein allgemeines Interesse am leistungsfähigen Bauernstand (Satz 1). Nur wenn es `nein` ist, trägt Satz 2. -/
+  bauernstandInteresseBesteht : Wertung := .offen
   /-- § 6 Abs 2 Satz 2: dem Interesse am wirtschaftlich gesunden Grundbesitz wird nicht widersprochen. -/
   grundbesitzNichtWidersprochen : Wertung := .offen
   /-- § 6 Abs 2 Z 1: Erwerberin oder Erwerber ist kein Landwirt, und ein Interessent ist vorhanden. -/
@@ -178,7 +181,8 @@ def ergebnis (r : Rechtsgeschaeft) (w : Wertungen) : Ergebnis :=
         (Wertung.oder w.bewirtschaftungUnsicher w.preisUeberhoeht))
     let erteilung := Wertung.oder w.wohnbauOderOeffentlich
       (Wertung.oder w.gewerblich
-        (Wertung.oder w.bauernstandNichtWidersprochen w.grundbesitzNichtWidersprochen))
+        (Wertung.oder w.bauernstandNichtWidersprochen
+          (Wertung.und (Wertung.nicht w.bauernstandInteresseBesteht) w.grundbesitzNichtWidersprochen)))
     match versagungsgrund with
     | .ja => .versagen
     | .nein =>
@@ -279,7 +283,7 @@ example : ergebnis
       ueberlassungM2 := 0, agrarbehoerde := false } {} = .offen := by
   decide
 
-/-- Ausnahme nach § 5 Abs 1 Z 5 (Angehörige): `frei`, unabhängig von den Wertungen. -/
+/-- Ausnahme nach § 5 Abs 1 Z 5 (Angehörige): `frei`, auch bei überhöhtem Preis (nur dieses Beispiel, kein Satz für alle Wertungen). -/
 example : ergebnis
     { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,
       angehoerige := true, scheidungsaufteilung := false, flaecheM2 := 90000, weinbauflur := false,

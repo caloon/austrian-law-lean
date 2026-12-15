@@ -65,7 +65,7 @@ theorem frage_ooe_eltern_eigentum :
       werber := .natuerlichePerson,
       vorhaben := .eigenheime,
       foerderbar := true,
-      ueberlassungAnFoerderbare := true,
+      ueberlassungAnFoerderbare := true, ueberlassungAbweichend1bc := false,
       erwerbsart := .eigentumserwerb,
       verwandterInGeraderLinie := true
     }) = false ∧
@@ -73,7 +73,7 @@ theorem frage_ooe_eltern_eigentum :
       werber := .natuerlichePerson,
       vorhaben := .eigenheime,
       foerderbar := true,
-      ueberlassungAnFoerderbare := true,
+      ueberlassungAnFoerderbare := true, ueberlassungAbweichend1bc := false,
       erwerbsart := .miete,
       verwandterInGeraderLinie := true
     }) = true := by
@@ -89,7 +89,7 @@ theorem frage_ooe_foerderbar :
       werber := .natuerlichePerson,
       vorhaben := .eigenheime,
       foerderbar := true,
-      ueberlassungAnFoerderbare := true,
+      ueberlassungAnFoerderbare := true, ueberlassungAbweichend1bc := false,
       erwerbsart := .miete,
       verwandterInGeraderLinie := false
     }) = .offen := by

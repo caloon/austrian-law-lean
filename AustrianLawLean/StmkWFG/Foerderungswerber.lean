@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Steiermärkisches Wohnbauförderungsgesetz 1993: Förderungswerber (§ 7 Abs 1 bis 3 und 5)
 
 Fassung: RIS, Landesrecht Steiermark, Wohnbauförderungsgesetz 1993 (Gesetzesnummer 20000948), abgefragt am
-14. Dezember 2026. § 7 in der Fassung mit LGBl. Nr. 106/2016 (Dokumentnummer `LST40020308`, geltend ab der Abfrage).
+14. Dezember 2026. § 7 in der Fassung mit LGBl. Nr. 106/2016 (Dokumentnummer `LST40020308`, geltend seit 1. September 2016).
 § 6 (Gesamtbaukosten, `LST40014106`, LGBl. Nr. 38/1994 und 75/1998) wird nur als Begriff zitiert.
 
 Zitate (wörtlich, RIS, CC BY 4.0):
@@ -54,7 +54,7 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Vwg
 * **Mietwohnungen gehen nicht an natürliche Personen** (`mietwohnung_keine_natuerliche_person`): Z 2 nennt nur Gemeinden,
   Gemeindeverbände und gemeinnützige Bauvereinigungen. Der Satz folgt unmittelbar aus `inAbs1` (ausgewiesen).
 * **Gemeindeverbände fallen nicht unter Z 1 lit a** (`gemeindeverband_keine_eigentumswohnung`): Eigentumswohnungen nennen
-  nur Gemeinden und gemeinnützige Bauvereinigungen.
+  nur Gemeinden und gemeinnützige Bauvereinigungen (der Satz folgt unmittelbar aus `inAbs1`, ausgewiesen).
 
 ## Nicht modelliert
 
@@ -244,7 +244,7 @@ example : ergebnis beispielEigenheim = .ja ∧ ergebnis beispielEigenheimOhneSta
   decide
 
 /-- § 7 Abs 2 Satz 2 gilt nur für natürliche Personen bei Eigenheimen: bei einer Gemeinde ohne Eigentum gibt es
-    keine Ausnahme, auch wenn die Eigentumsfrage bejaht würde. -/
+    keine Ausnahme, auch wenn ein nahestehender Eigentümer vorhanden ist (zweites Argument von `eigentumsNachweis`). -/
 theorem nahestehend_nur_eigenheim :
     eigentumsNachweis false true .gemeinde .mietwohnungen = .fehlt ∧
       eigentumsNachweis false true .gemeinde .eigenheim = .fehlt ∧
@@ -254,11 +254,11 @@ theorem nahestehend_nur_eigenheim :
 /-- Lesart Abs 2 Satz 2: Eine natürliche Person, Eigenheim, ohne eigenes Eigentum, aber mit nahestehendem Eigentümer,
     mit Staatsbürgerschaft, Begünstigung und Wohnversorgung ergibt `offen` (Ermessen), nie `ja` und nie `nein`. -/
 theorem ergebnis_nahestehend_offen (f : Fall) (h1 : f.werber = .natuerlichePerson) (h2 : f.vorhaben = .eigenheim)
-    (h3 : f.wohnungenImBauvorhaben = 1) (h4 : f.eigentumOderBaurecht = false) (h5 : f.naheStehendeEigentuemer = true)
+    (h4 : f.eigentumOderBaurecht = false) (h5 : f.naheStehendeEigentuemer = true)
     (h6 : f.zurEigenenWohnversorgung = true) (h7 : f.staatsbuergerOderGleichgestellt = true)
     (h8 : f.beguenstigt = true) : ergebnis f = .offen := by
   unfold ergebnis abs3Verstoss wohnversorgungVerstoss
-  simp [inAbs1, eigentumsNachweis, h1, h2, h3, h4, h5, h6, h7, h8]
+  simp [inAbs1, eigentumsNachweis, h1, h2, h4, h5, h6, h7, h8]
 
 /-- Ohne eigenes Eigentum und ohne Ausnahme (Satz 2) gibt es nur bei Eigenheimen natürlicher Personen eine Ausnahme: für
     alle anderen Werber und Vorhaben ist der Nachweis `fehlt`. Der Satz gilt für jede Kombination. -/

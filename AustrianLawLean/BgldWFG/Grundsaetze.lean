@@ -18,8 +18,8 @@ Zitate (wörtlich, RIS, CC BY 4.0):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Nicht zitiert: § 4 Abs 1 Z 2 bis 4 und 7 bis 8 (Barrierefreiheit, Energiestandards, Ausnahmen der Landesregierung,
-Mängel gemeinnütziger Bauvereinigungen). Sie stehen unter „Nicht modelliert“.
+Nicht zitiert: § 4 Abs 1 Z 2 bis 4 und 7 bis 9 (Barrierefreiheit, Energiestandards, Ausnahmen der Landesregierung,
+Mängel gemeinnütziger Bauvereinigungen, Erfüllungsgarantie der Bauträger). Sie stehen unter „Nicht modelliert“.
 
 ## Rechtsprechung
 
@@ -43,11 +43,13 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Lvw
 
 ## Nicht modelliert
 
+* Ob die Finanzierung „gesichert“ ist (Z 1, prognostische Beurteilung): Das Modell nimmt sie als Tatsache `Bool` entgegen
+  (`Bauvorhaben.finanzierungGesichert`), der Aufrufer entscheidet.
 * Die Gesamtbaukosten selbst: Das Modell nimmt sie als Zahl in Cent entgegen. Ob ein Posten zu den Gesamtbaukosten
   gehört, entscheidet der Aufrufer (Begriff nicht geprüft).
 * Die Ausnahmen der Landesregierung nach § 4 Abs 1 Z 7 (begründete Sonderfälle bei natürlichen Personen).
 * Die Barrierefreiheit (Z 2), die Qualitätsstandards und Mindeststandards (Z 3 und 4), die Mängel gemeinnütziger
-  Bauvereinigungen (Z 8) und die Zuschüsse und Sonderförderaktionen, die Z 6 ausnimmt.
+  Bauvereinigungen (Z 8), die Erfüllungsgarantie der Bauträger (Z 9) und die Zuschüsse und Sonderförderaktionen, die Z 6 ausnimmt.
 * Die Richtlinien nach § 16, in denen die Förderkriterien weiter festgelegt sind.
 * Die Förderungshöhe und die Darlehenskonditionen.
 

@@ -32,17 +32,18 @@ Entscheidung.
 ## Befunde
 
 * **Ermessen statt Anspruch** (`ergebnis_nie_ja`): Nach dem Wortlaut („kann gewährt werden“) ist keine Konstellation
-  durch § 7 Abs 1 allein ein Anspruch. Die Förderung bleibt `offen`, wo die Werbervoraussetzung erfüllt ist.
-  Das gilt für alle Fälle, auch den Fall, dass alle Tatsachen für die Förderung sprechen.
+  durch § 7 Abs 1 allein ein Anspruch. Der Satz beweist nur, dass `ergebnis` nie `ja` ist (er folgt unmittelbar aus der Definition, ausgewiesen); dass die
+  Förderung bei erfüllter Werbervoraussetzung `offen` bleibt, zeigen die Beispiele, kein Satz.
 * **Wohnheime sind nur für Z 2 genannt** (`natuerlich_kein_wohnheim`): Natürliche Personen (Z 1) kommen nur für Wohnungen,
-  Wohnhäuser, Eigenheime und Reihenhäuser in Frage, nicht für Wohnheime.
+  Wohnhäuser, Eigenheime und Reihenhäuser in Frage, nicht für Wohnheime (nur `inAbs1`, ausgewiesen; ob Förderbarkeit hinzukommt, prüft der Satz nicht).
 * **Lesart zur Überlassungsregel** (`ueberlassung_nein_bei_verstoss`): Der `wobei`-Satz von Z 2 verlangt die Überlassung
   an förderbare Personen für Wohnungen, Wohnhäuser, Eigenheime und Reihenhäuser, nicht für Wohnheime. Das Modell liest
   ihn als Voraussetzung der Förderung: Ist die Überlassung dort nicht gesichert, ergibt sich `nein`. Der Wortlaut sagt nicht ausdrücklich, dass die Förderung deswegen
   versagt wird; das ist eine Lesart.
 * **Verwandtenerwerb hebt die Einkommensgrenze auf** (`verwandter_eigentumserwerb_ohne_grenze`): Abs 1a nimmt nur den
   Eigentumserwerb durch Verwandte in gerader Linie (einschließlich Wahlkinder) aus. Miete durch Verwandte bleibt
-  unter der Grenze.
+  unter der Grenze (nur durch zwei Beispiele belegt, kein Satz für alle Fälle). Der Satz `verwandter_eigentumserwerb_ohne_grenze`
+  folgt unmittelbar aus `einkommensgrenzeAnwendbar` (ausgewiesen).
 
 ## Nicht modelliert
 
@@ -102,6 +103,9 @@ structure Fall where
   foerderbar : Bool
   /-- Tatsache: die geförderten Objekte werden nur an förderbare Personen überlassen (§ 7 Abs 1 Z 2, nur für Z 2). -/
   ueberlassungAnFoerderbare : Bool
+  /-- Tatsache: Überlassung an einen Träger nach dem Oö. Chancengleichheitsgesetz oder dem Oö. Sozialhilfegesetz 1998
+      (§ 7 Abs 1b, 1c „Abweichend von Abs. 1 Z 2“); die Voraussetzungen im Einzelnen prüft das Modell nicht. -/
+  ueberlassungAbweichend1bc : Bool
   erwerbsart : Erwerbsart
   /-- Tatsache: Verwandter in gerader Linie einschließlich der Wahlkinder (§ 7 Abs 1a). -/
   verwandterInGeraderLinie : Bool
@@ -122,11 +126,11 @@ def einkommensgrenzeAnwendbar (f : Fall) : Bool :=
 /-- Ergebnis für die Förderungsfrage nach § 7 Abs 1. Der Werber fällt nicht unter Abs 1: `nein`. Natürliche Person
     ohne Förderbarkeit: `nein`. Gemeinde, Bauvereinigung oder Bauträger ohne Überlassung an förderbare Personen, bei
     Wohnungen, Wohnhäusern, Eigenheimen und Reihenhäusern (Z 2, Wohnheime sind im `wobei`-Satz nicht genannt): `nein`
-    (Lesart, siehe `ueberlassungOk`). Sonst: `offen`, weil die Förderung im Ermessen liegt („kann“). -/
+    (Lesart, siehe `ueberlassungOk`; Abs 1b und 1c nur als Tatsache `ueberlassungAbweichend1bc`). Sonst: `offen`, weil die Förderung im Ermessen liegt („kann“). -/
 def ueberlassungOk (f : Fall) : Bool :=
   match f.vorhaben with
   | .wohnheime => true
-  | _ => f.ueberlassungAnFoerderbare
+  | _ => f.ueberlassungAnFoerderbare || f.ueberlassungAbweichend1bc
 
 def ergebnis (f : Fall) : Wertung :=
   if inAbs1 f.werber f.vorhaben = false then .nein
@@ -140,7 +144,7 @@ def ergebnis (f : Fall) : Wertung :=
 /-- Eine förderbare Person baut ein Eigenheim, Erwerb durch Miete, keine Verwandten. -/
 def beispielFoerderbareMiete : Fall :=
   { werber := .natuerlichePerson, vorhaben := .eigenheime, foerderbar := true,
-    ueberlassungAnFoerderbare := true, erwerbsart := .miete, verwandterInGeraderLinie := false }
+    ueberlassungAnFoerderbare := true, ueberlassungAbweichend1bc := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
 
 /-- Wie `beispielFoerderbareMiete`, aber nicht förderbar. -/
 def beispielNichtFoerderbar : Fall :=
@@ -157,17 +161,17 @@ def beispielElternMiete : Fall :=
 /-- Eine gemeinnützige Bauvereinigung baut Wohnheime, nur an förderbare Personen überlassen. -/
 def beispielBauvereinigungWohnheim : Fall :=
   { werber := .gemeinnuetzigeBauvereinigung, vorhaben := .wohnheime, foerderbar := false,
-    ueberlassungAnFoerderbare := true, erwerbsart := .miete, verwandterInGeraderLinie := false }
+    ueberlassungAnFoerderbare := true, ueberlassungAbweichend1bc := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
 
 /-- Ein privater Bauträger, der die Wohnungen nicht nur an förderbare Personen überlässt (Lesart: nein). -/
 def beispielPrivatOhneUeberlassung : Fall :=
   { werber := .privaterBautraeger, vorhaben := .wohnungen, foerderbar := false,
-    ueberlassungAnFoerderbare := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
+    ueberlassungAnFoerderbare := false, ueberlassungAbweichend1bc := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
 
 /-- Wohnheim einer Bauvereinigung ohne Überlassung: Wohnheime sind im `wobei`-Satz nicht genannt, die Regel gilt nicht. -/
 def beispielWohnheimOhneUeberlassung : Fall :=
   { werber := .gemeinnuetzigeBauvereinigung, vorhaben := .wohnheime, foerderbar := false,
-    ueberlassungAnFoerderbare := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
+    ueberlassungAnFoerderbare := false, ueberlassungAbweichend1bc := false, erwerbsart := .miete, verwandterInGeraderLinie := false }
 
 /-! ## Sätze -/
 

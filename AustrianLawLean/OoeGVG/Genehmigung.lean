@@ -66,10 +66,11 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
 * **Lit e hat eine harte Grenze bei 1.000 m²:** Genau 1.000 m² sind noch ausgenommen, 1.001 m² nicht mehr (Gesamtausmaß
   innerhalb von zehn Jahren, ohne die Erwerbe nach lit a bis d). Die Beispiele zu `ausnahmeFestgestellt` zeigen beide Seiten.
 * **Untersagung geht vor Genehmigung (`untersagung_geht_vor`):** Ist ein Untersagungsgrund nach § 4 Abs 6 festgestellt, ist
-  das Ergebnis `untersagen`, auch wenn Abs 2 erfüllt wäre.
+  das Ergebnis `untersagen`, auch wenn Abs 2 erfüllt wäre (für genehmigungspflichtige Erwerbe ohne feststehende
+  Ausnahme nach lit a bis e; sonst ist das Ergebnis `frei`).
 * **Freizeitwohnsitz ohne Ausnahme ist unzulässig (`zweitwohnsitz_ohne_ausnahme_nicht_frei`):** Im Vorbehaltsgebiet ist der
   Freizeitwohnsitz an einem Baugrundstück unzulässig, wenn keine Ausnahme nach § 7 Abs 2 greift und die Ortslage (Abs 3)
-  ausdrücklich verneint ist. Bei offener Ortslage bleibt das Ergebnis `offen`.
+  ausdrücklich verneint ist. Bei offener Ortslage entscheidet das Modell nicht; das zeigt nur ein Beispiel, kein Satz.
 
 **Annahmen:** (1) Die Tatsachen (Freigebiet, Lage, Flächen, Verwandtschaft, Dauer des Eigentums) sind Eingaben und
 werden nicht geprüft. (2) Die Wertungen des § 4 Abs 2 und Abs 6 (öffentliche Interessen, glaubhafte
@@ -201,6 +202,14 @@ example : ergebnis
     { art := .eigentum, landForstlich := true, freigebiet := true, anMiteigentuemer := false,
       fuehrtNichtZurTeilung := false, ehegattenOderPartner := false, betriebAnNaheAngehoerige := false,
       flaecheZehnJahre := 0, angrenzend := false, anderenBereitsGenutzt := false } {} = .frei := by
+  decide
+
+/-- Beispiel: Erwerb mit öffentlichem Interesse, Selbstbewirtschaftung und ohne Untersagungsgrund: `genehmigen`. -/
+example : ergebnis
+    { art := .eigentum, landForstlich := true, freigebiet := false, anMiteigentuemer := false,
+      fuehrtNichtZurTeilung := false, ehegattenOderPartner := false, betriebAnNaheAngehoerige := false,
+      flaecheZehnJahre := 5000, angrenzend := false, anderenBereitsGenutzt := false }
+    { oeffentlicheInteressen := .ja, selbstBewirtschaftet := .ja, untersagungsgrund := .nein } = .genehmigen := by
   decide
 
 /-! ## Satz 2: Untersagung geht vor Genehmigung -/

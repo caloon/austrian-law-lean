@@ -51,16 +51,19 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
 
 * **Keine Genehmigung, wenn keine Voraussetzung gilt (`versagen_wenn_keine_voraussetzung`):** § 4 Abs 2 sagt „darf nur
   erteilt werden, wenn […]“ und verbindet Z 1, 2 und 3 mit „oder“. Gilt keine der drei Voraussetzungen, ist das Ergebnis
-  `versagen`, auch wenn ein Untersagungsgrund nach Abs 3 offen ist.
+  `versagen`, auch wenn ein Untersagungsgrund nach Abs 3 offen ist (für genehmigungspflichtige Erwerbe ohne feststehende
+  Ausnahme und ohne feststehenden Untersagungsgrund nach Abs 3).
 * **Untersagung vor Genehmigung (`untersagen_geht_vor`, `untersagen_geht_vor_verkehrswert`):** Liegt ein Untersagungsgrund nach
   Abs 3 fest vor (Spekulation, Z 1; erheblich überhöhter Preis, Z 2), ist das Ergebnis `untersagen`, auch wenn Abs 2 erfüllt ist.
   Die Gründe Z 4 und Z 5 sind im Modell gleich behandelt, ohne eigenen Satz; Z 3 (Großbetrieb) ist nicht modelliert.
 * **Offen bleibt offen (`ergebnis`):** Ist ein Untersagungsgrund offen und Abs 2 erfüllt, bleibt das Ergebnis `offen`;
   weder Genehmigung noch Untersagung wird ohne Entscheidung der Wertung ausgesprochen.
-* **Die Grenze von fünf ha ist beidseitig gesichert (`ergebnis`-Beispiele):** Die Bestandnahme wird erst über 50.000 m² (fünf
+* **Die Grenze von fünf ha ist beidseitig gesichert (`genehmigungspflichtFestgestellt`-Beispiele):** Die Bestandnahme wird erst über 50.000 m² (fünf
   ha) genehmigungspflichtig; 50.000 m² sind noch frei, 50.001 m² nicht mehr.
 * **Die 0,2-ha-Grenze der Z 9 und Z 10 ist Tatsache:** Das Modell rechnet die Fläche nicht nach; die Eingabe muss die
-  Schwelle schon beachten (`gartenflaeche`, `anhaengendeFlaeche`).
+  Schwelle schon beachten (`gartenflaeche`, `anhaengendeFlaeche`). Beide Felder fassen auch wertende Begriffe der Z 9 und 10
+  („lediglich zur gartenmäßigen Bewirtschaftung geeignet“, „räumliche und wirtschaftliche Einheit“, „wesentlich geringer“)
+  als Tatsache `Bool` zusammen: Das ist eine Annahme, die der Aufrufer trifft; das Modell prüft sie nicht.
 
 **Annahmen:** (1) Die Tatsachen (Ausnahmen nach § 5, Flächen, Lage) sind Eingaben und werden nicht geprüft; jede
 Ausnahme ist ein Pflichtfeld ohne Voreinstellung. (2) Alle Wertungen des § 4 Abs 2 und 3 sind Parameter vom Typ
@@ -226,9 +229,9 @@ theorem untersagen_geht_vor_verkehrswert (e : Erwerb) (w : Wertungen)
 
 /-! ## Satz 3: Grenzen -/
 
-/-- Bestandnahme: genau fünf ha überschreiten die Grenze nicht (kein Erwerb nach Z 4), 5,01 ha schon. -/
+/-- Bestandnahme: genau fünf ha (50.000 m²) überschreiten die Grenze nicht (kein Erwerb nach Z 4), 50.001 m² schon. -/
 example : genehmigungspflichtFestgestellt
-    { art := .bestand, landwirtschaftlich := true, ueberlassungM2 := 0, gesetzlicheErbin := false,
+    { art := .bestand, landwirtschaftlich := true, ueberlassungM2 := 50000, gesetzlicheErbin := false,
       aufteilung := false, oeffentlicherZweck := false, agrarverfahren := false, liegenschaftsteilung := false,
       bergbau := false, miteigentuemer := false, gartenflaeche := false, anhaengendeFlaeche := false } = false := by
   decide
@@ -256,7 +259,7 @@ example : ergebnis
     { verkehrswertUeberschritten := .ja } = .untersagen := by
   decide
 
-/-- Keine Voraussetzung nach Abs 2 (alle drei nein), kein Untersagungsgrund: `versagen`. -/
+/-- Keine Voraussetzung nach Abs 2 (alle drei nein), Untersagungsgründe offen (Voreinstellung), keiner feststehend: `versagen`. -/
 example : ergebnis
     { art := .eigentum, landwirtschaftlich := true, ueberlassungM2 := 0, gesetzlicheErbin := false,
       aufteilung := false, oeffentlicherZweck := false, agrarverfahren := false, liegenschaftsteilung := false,
@@ -279,20 +282,6 @@ example : ergebnis
       aufteilung := false, oeffentlicherZweck := false, agrarverfahren := false, liegenschaftsteilung := false,
       bergbau := false, miteigentuemer := true, gartenflaeche := false, anhaengendeFlaeche := false }
     { spekulation := .ja } = .frei := by
-  decide
-
-/-! ## Satz 3: Grenze fünf ha (50.000 m² noch frei, 50.001 m² nicht mehr) -/
-
-example : genehmigungspflichtFestgestellt
-    { art := .bestand, landwirtschaftlich := true, ueberlassungM2 := 50000, gesetzlicheErbin := false,
-      aufteilung := false, oeffentlicherZweck := false, agrarverfahren := false, liegenschaftsteilung := false,
-      bergbau := false, miteigentuemer := false, gartenflaeche := false, anhaengendeFlaeche := false } = false := by
-  decide
-
-example : genehmigungspflichtFestgestellt
-    { art := .bestand, landwirtschaftlich := true, ueberlassungM2 := 50001, gesetzlicheErbin := false,
-      aufteilung := false, oeffentlicherZweck := false, agrarverfahren := false, liegenschaftsteilung := false,
-      bergbau := false, miteigentuemer := false, gartenflaeche := false, anhaengendeFlaeche := false } = true := by
   decide
 
 end AustrianLawLean.BglGVG.Genehmigung

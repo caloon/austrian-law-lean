@@ -246,7 +246,7 @@ example : ergebnis
     { interesseNichtWidersprochen := .ja, keinLandwirt := .ja } = .versagen := by
   decide
 
-/-- Ein Agrarverfahren (§ 8 Abs 2 lit a): `frei`, unabhängig von den Wertungen. -/
+/-- Ein Agrarverfahren (§ 8 Abs 2 lit a): `frei`, auch bei Spekulation (nur dieses Beispiel, kein Satz für alle Wertungen). -/
 example : ergebnis
     { art := .eigentum, landwirtschaftlich := true, agrarverfahren := true, liegenschaftsteilung := false,
       oeffentlicherZweck := false, ohneWirtschaftsgebaeude := false, ueberlassungM2 := 0, arrondierungZweck := false,

@@ -82,7 +82,8 @@ open AustrianLawLean.NoeGVG.Genehmigung in
     überhöhten Preis. Wird die Genehmigung erteilt?
     **Antwort:** Nein, nach § 6 Abs 2 Z 4 NÖ GVG 2007 ist die Genehmigung nicht zu erteilen, wenn die Gegenleistung den
     ortsüblichen Verkehrswert ohne ausreichende Begründung erheblich übersteigt (Annahme: der Preis ist als Versagungsgrund
-    eingegeben). -/
+    eingegeben; Lesart: die Versagungsgründe des Abs 2 gehen auch den Erteilungsgründen des Abs 1 vor, der Wortlaut sagt das nicht
+    ausdrücklich, siehe Modulkopf). -/
 theorem frage_noe_ueberhoehter_preis :
     ergebnis
       { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,
