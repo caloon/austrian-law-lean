@@ -59,7 +59,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * **Obergrenze (`gesamthaftung_hoechstens_wert`, `gesamthaftung_hoechstens_forderung`):** Bei unteilbarer Schuld haften die Erben insgesamt höchstens bis zum Wert der eingeantworteten Verlassenschaft.
 * **Erbschaftsklage (`besseres_oder_gleiches_recht_klagbar`, `schlechteres_recht_keine_aussage`, `einzelstueck_eigentumsklage`, `erbschaft_erbschaftsklage`, `volle_berechtigung_ganze_erbschaft`):** Wer ein besseres oder gleichwertiges Erbrecht behauptet, kann den Erwerber der Verlassenschaft belangen; das Eigentum an einem einzelnen Erbschaftstück geht nur mit der Eigentumsklage.
 * **Aneignungsklage (`bund_gegen_eingeantworteten_erben`, `bund_gegen_anderen_keine_aussage`):** Der Bund kann gegen den eingeantworteten Erben das Aneignungsrecht geltend machen.
-* **Besitzerregeln (`verurteilung_noetig_fuer_besitzerregeln`, `besitzerregeln_je_redlichkeit`) und dritter Erwerber (`dritter_redlicher_erwerber_niemandem`, `unredlicher_dritter_keine_aussage`):** Nur bei Verurteilung zur Herausgabe gelten die Besitzerregeln, je nach Redlichkeit; ein redlicher dritter Erwerber ist für in der Zwischenzeit erworbene Erbstücke niemandem verantwortlich.
+* **Besitzerregeln (`verurteilung_noetig_fuer_besitzerregeln`, `besitzerregeln_je_redlichkeit`, `redlichkeit_offen_keine_aussage`) und dritter Erwerber (`dritter_redlicher_erwerber_niemandem`, `unredlicher_dritter_keine_aussage`):** Nur bei Verurteilung zur Herausgabe gelten die Besitzerregeln, je nach Redlichkeit; ein redlicher dritter Erwerber ist für in der Zwischenzeit erworbene Erbstücke niemandem verantwortlich.
+
+**Weitere Annahme zu Grenzfällen:** Bei einer Division durch 0 (Erbteilsnenner 0) ist der Innenanteil 0; `umfang` verlangt nicht, dass der Zähler den Nenner nicht übersteigt.
 
 **Annahmen:** (1) Erbteile sind ganze Zähler über einem gemeinsamen Nenner. (2) Geldbeträge in Cent; die Verteilung rundet ab. (3) Tatsachen (Art der Erbantrittserklärung, Inventar, Einantwortung, Verurteilung, Erwerb in der Zwischenzeit) sind Pflichtfelder ohne Voreinstellung. (4) Die Redlichkeit des dritten Erwerbers ist eine `Wertung`, ebenso die Teilbarkeit der Schuld.
 
@@ -323,16 +325,24 @@ theorem bund_gegen_anderen_keine_aussage : bundKannAneignungGeltendMachen false 
 
 /-! ## § 824: Wirkung der Erbschafts- und Aneignungsklage -/
 
-/-- § 824 Satz 1: Nach welchen Grundsätzen sind Früchte, Aufwendungen und Kosten zu beurteilen? Wenn der Beklagte ganz oder zum Teil zur Herausgabe der Verlassenschaft verurteilt wird (`verurteilt`), nach den Grundsätzen für den redlichen oder den unredlichen Besitzer (`besitzer`, siehe `ABGB.BesitzerRechte.Behandlung`); `none`: ohne Verurteilung trifft Satz 1 keine Aussage. -/
-def massgeblicheGrundsaetze (verurteilt : Bool) (besitzer : ABGB.BesitzerRechte.Behandlung) : Option ABGB.BesitzerRechte.Behandlung :=
-  if verurteilt then some besitzer else none
+/-- § 824 Satz 1: Nach welchen Grundsätzen sind Früchte, Aufwendungen und Kosten zu beurteilen? Wenn der Beklagte ganz oder zum Teil zur Herausgabe der Verlassenschaft verurteilt wird (`verurteilt`), nach den Grundsätzen für den redlichen Besitzer, wenn der Beklagte redlich ist (`redlich`, Wertung), sonst für den unredlichen (siehe `ABGB.BesitzerRechte.Behandlung`); `none`: ohne Verurteilung und bei offener Redlichkeit trifft Satz 1 keine Aussage. -/
+def massgeblicheGrundsaetze (verurteilt : Bool) (redlich : Wertung) : Option ABGB.BesitzerRechte.Behandlung :=
+  if verurteilt then
+    (match redlich with
+     | .ja => some .redlich
+     | .nein => some .unredlich
+     | .offen => none)
+  else none
 
 /-- **Befund (§ 824 Satz 1):** Ohne Verurteilung zur Herausgabe sagt Satz 1 nichts. -/
-theorem verurteilung_noetig_fuer_besitzerregeln (b : ABGB.BesitzerRechte.Behandlung) : massgeblicheGrundsaetze false b = none := rfl
+theorem verurteilung_noetig_fuer_besitzerregeln (r : Wertung) : massgeblicheGrundsaetze false r = none := rfl
 
 /-- **Befund (§ 824 Satz 1):** Nach Verurteilung gelten die Grundsätze des redlichen Besitzers für den redlichen, die des unredlichen für den unredlichen Beklagten. -/
 theorem besitzerregeln_je_redlichkeit :
-    massgeblicheGrundsaetze true .redlich = some .redlich ∧ massgeblicheGrundsaetze true .unredlich = some .unredlich := ⟨rfl, rfl⟩
+    massgeblicheGrundsaetze true .ja = some .redlich ∧ massgeblicheGrundsaetze true .nein = some .unredlich := ⟨rfl, rfl⟩
+
+/-- **Befund (§ 824 Satz 1, Wertungsregel):** Ist die Redlichkeit offen, sagt der Satz nichts. -/
+theorem redlichkeit_offen_keine_aussage : massgeblicheGrundsaetze true .offen = none := rfl
 
 /-- § 824 Satz 2: Ist der dritte Erwerber (`dritter`) redlich (`redlich`, Wertung nach `ABGB.BesitzRedlichkeit`) und liegt der Erwerb der Erbstücke in der Zwischenzeit (`inDerZwischenzeit`), ist er niemandem verantwortlich (`some false`: nicht verantwortlich). `none`: sonst keine Aussage des Satzes (unredlicher oder nicht feststehend redlicher Erwerber, kein dritter Erwerber, Erwerb nicht in der Zwischenzeit). -/
 def verantwortlich (dritter inDerZwischenzeit : Bool) (redlich : Wertung) : Option Bool :=

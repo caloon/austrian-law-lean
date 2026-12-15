@@ -59,7 +59,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 847 Satz 1 „Dritten“ und „nach wie vor der Teilung ausgeübt“: Das Modell führt nur, dass Pfand-, Servituts- und andere dingliche Rechte eines Dritten bei bloßer Teilung nach wie vor ausgeübt werden. Über persönliche Rechte sagt § 847 nichts (dazu § 848); das Modell nennt dort keine Aussage. RS0013866 (»sinngemäß auch auf örtlich beschränkte Dienstbarkeiten und Reallasten«) und RS0011719 (»aber nicht auf persönliche Dienstbarkeiten«, entgegen EvBl 1962/89 = 1 Ob 126/61) sprechen über die Reichweite von Satz 2 verschieden; das Modell folgt dem Wortlaut (nur Grunddienstbarkeiten) und führt keine Erweiterung.
 * § 847 Satz 2 „nur ein Teilstück“ und § 844 Satz 5 „nur einzelnen Teilen zugute“ regeln dieselbe Rechtsfolge für die Teilung des herrschenden beziehungsweise des gemeinschaftlichen Gutes; das Modell führt beide mit derselben Funktion (`erlischtHinsichtlichUebriger`).
 * § 848 Satz 1 „ungeachtet des erfolgten Austrittes“: Das Modell prüft nur, ob ein persönliches Recht gegen die Gemeinschaft besteht und ein Austritt erfolgt ist. § 848 sagt nach RS0013876 nichts darüber, ob die Rechte des Dritten Teil- oder Solidarforderungen sind; RS0013874 behandelt Forderungen einer Gemeinschaft in Verbindung mit § 848 als Gesamthandforderungen; das Modell führt keine Forderungsart.
-* § 848 Satz 2 und 3 „jenen, der sie ordentlich vorstellt“: „ordentlich“ ist eine Wertung (Vertretungsbefugnis); das Modell führt sie als `Wertung` (`Empfaenger.vorsteller`). Der Wortlaut sagt „kann … nicht entrichten“ für den einzelnen Teilnehmer und „müssen … abgetragen werden“ für die Gemeinschaft oder den ordentlichen Vorsteller; das Modell führt beide als Aussage, wer als Empfänger zulässig ist (`zahlungZulaessig`), nicht als Aussage über die Befreiung des Schuldners.
+* § 848 Satz 2 und 3 „jenen, der sie ordentlich vorstellt“: „ordentlich“ ist eine Wertung (Vertretungsbefugnis); das Modell führt sie als `Wertung` (`Empfaenger.vorsteller`). Der Wortlaut sagt „kann … nicht entrichten“ für den einzelnen Teilnehmer und „müssen … abgetragen werden“ für die Gemeinschaft oder den ordentlichen Vorsteller; das Modell führt für den einzelnen Teilnehmer `some false`, für Gemeinschaft und feststehend ordentlichen Vorsteller `some true` und sagt für einen Vorsteller, der nicht (feststehend) ordentlich vorstellt, nichts (`none`; „müssen … abgetragen werden“ nennt nur die zulässigen Empfänger). Die Aussage betrifft, wer als Empfänger zulässig ist (`zahlungZulaessig`), nicht die Befreiung des Schuldners.
 * § 848a Satz 1 „Anspruch auf Nutzungen“ ist Voraussetzung; fehlt der Nutzungsanspruch, sagt der Satz nichts (`none`). Satz 2 verlangt „ohne Erschwerung der Last“ und eine Regelung, „wie es allen Interessen billigerweise entspricht“; „billigerweise“ ist eine Wertung. Die Gesichtspunkte (Natur und Zweckbestimmung des Rechtes, Größenverhältnis, wirtschaftliche Besonderheit) sind nicht einzeln modelliert. RS0015846 verneint die Anwendung bei Verlegung aus anderem Anlass als der Teilung (nicht modelliert).
 * § 849 „läßt sich auch … anwenden“ ist eine Verweisung (kann-Bestimmung) auf die Regeln der Gemeinschaft für Familien; das Modell sagt nur, dass sie auf die Rechte und Sachen einer Familie als Gemeinschaft angewendet werden können (`some true`), nicht, in welchem Umfang.
 
@@ -73,6 +73,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * **Urkunde und Buch (`ohne_einverleibung_kein_dingliches_recht`, `mit_einverleibung_dingliches_recht`, `einverleibt_ohne_urkunde_keine_aussage`, `bewegliche_sache_keine_aussage`):** An einer unbeweglichen Sache entsteht das dingliche Recht des Teilhabers erst mit der Einverleibung der Teilungsurkunde.
 * **Rechte Dritter (`dingliche_rechte_bleiben`, `keine_blosse_teilung_keine_aussage`, `persoenliches_recht_nicht_von_847`, `persoenliches_recht_bleibt`, `kein_austritt_keine_aussage`, `einzelner_teilnehmer_nicht`, `gemeinschaft_und_vorsteller`):** Dingliche Rechte Dritter werden nach der bloßen Teilung nach wie vor ausgeübt, persönliche Rechte gegen die Gemeinschaft bleiben trotz Austritts bestehen; an einen einzelnen Teilnehmer kann nicht gezahlt werden.
 * **Regelung der Ausübung (`antragsrecht_genannte_faelle`, `lesarten_848a_weichen_ab_gdw`, `erschwerung_schlaegt_billigkeit`, `ohne_nutzungsanspruch_keine_aussage`):** Bei Teilung kann der Berechtigte oder der Belastete des geteilten Grundstücks eine gerichtliche Regelung begehren; sie darf die Last nicht erschweren.
+
+**Weitere Sätze:** `liegende_gruende_entscheiden_schiedsmann_oder_richter` und die übrigen Sätze zu § 842, `urkunden_sind_zu_errichten` (§ 846 Satz 1), `ohne_schuld_keine_aussage` (§ 848), `ohne_erschwerung_entscheidet_billigkeit` (§ 848a Satz 2), `familie_gemeinschaftsregeln` (§ 849) und die Nicht-Leerheits-Beispiele (`beispiel_…`).
 
 **Annahmen:** (1) Tatsachen (Teilung, Gegenstand, Alter der Teilhaber, Vereinbarung, Einverleibung, Austritt, Nutzungsanspruch) sind Pflichtfelder ohne Voreinstellung; Wertungen („entsprechend“, „deutlich“, „unwandelbar“, „gedacht oder zu denken“, „unbedeutend“, „ordentlich“, „billigerweise“) sind `Wertung` ohne Voreinstellung. (2) Das Alter eines Teilhabers wird in Jahren geführt. (3) Bei einer `Wertung` als Ergebnis heißt `offen`: Das Modell trifft keine Aussage.
 
@@ -185,25 +187,27 @@ def erhaeltAbschriftAufEigeneKosten (aufbewahrer : Bool) : Option Bool :=
 /-- **Befund (§ 844 Satz 3):** Die übrigen Teilhaber erhalten beglaubigte Abschriften auf ihre Kosten. -/
 theorem uebrige_erhalten_abschrift : erhaeltAbschriftAufEigeneKosten false = some true ∧ erhaeltAbschriftAufEigeneKosten true = none := ⟨rfl, rfl⟩
 
-/-- § 844 Satz 4: Bestehen die Grunddienstbarkeiten zugunsten aller Teile fort? „Mangels Vereinbarung“: `some true`; gibt es eine Vereinbarung (`vereinbart`), sagt der Satz nichts (`none`). -/
-def bestehtZugunstenAllerTeileFort (vereinbart : Bool) : Option Bool :=
-  if vereinbart then none else some true
+/-- § 844 Satz 4: Bestehen die Grunddienstbarkeiten zugunsten aller Teile fort? Für eine Grunddienstbarkeit (`grunddienstbarkeit`) „mangels Vereinbarung“: `some true`; gibt es eine Vereinbarung (`vereinbart`) oder ist das Recht keine Grunddienstbarkeit, sagt der Satz nichts (`none`). -/
+def bestehtZugunstenAllerTeileFort (grunddienstbarkeit vereinbart : Bool) : Option Bool :=
+  if grunddienstbarkeit && !vereinbart then some true else none
 
 /-- **Befund (§ 844 Satz 4):** Ohne Vereinbarung bestehen die Grunddienstbarkeiten zugunsten aller Teile fort. -/
-theorem ohne_vereinbarung_fortbestand : bestehtZugunstenAllerTeileFort false = some true := rfl
+theorem ohne_vereinbarung_fortbestand : bestehtZugunstenAllerTeileFort true false = some true := rfl
 
-/-- **Befund (§ 844 Satz 4, Annahme):** Mit einer Vereinbarung sagt der Satz nichts. -/
-theorem vereinbarung_keine_aussage : bestehtZugunstenAllerTeileFort true = none := rfl
+/-- **Befund (§ 844 Satz 4, Annahme):** Mit einer Vereinbarung oder für ein Recht, das keine Grunddienstbarkeit ist, sagt der Satz nichts. -/
+theorem vereinbarung_keine_aussage (g : Bool) : bestehtZugunstenAllerTeileFort g true = none ∧ bestehtZugunstenAllerTeileFort false false = none := by
+  cases g <;> exact ⟨rfl, rfl⟩
 
-/-- § 844 Satz 5 und § 847 Satz 2: Erlischt die Grunddienstbarkeit hinsichtlich eines Teils? `nurEinzelnenTeilenZugute`: Die Ausübung kommt nur einzelnen Teilen zugute (§ 844 Satz 5), beziehungsweise trifft nur ein Teilstück (§ 847 Satz 2); `teilKommtZugute`: Dieser Teil ist einer der Teile, denen die Ausübung zugute kommt. Für die „übrigen“ Teile (denen sie nicht zugute kommt) erlischt das Recht (`some true`); für die begünstigten Teile und wenn sie allen Teilen zugute kommt, sagt der Satz nichts (`none`). -/
-def erlischtHinsichtlichUebriger (nurEinzelnenTeilenZugute teilKommtZugute : Bool) : Option Bool :=
-  if nurEinzelnenTeilenZugute && !teilKommtZugute then some true else none
+/-- § 844 Satz 5 und § 847 Satz 2: Erlischt die Grunddienstbarkeit (`grunddienstbarkeit`: das Recht ist eine Grunddienstbarkeit; sonst `none`) hinsichtlich eines Teils? `nurEinzelnenTeilenZugute`: Die Ausübung kommt nur einzelnen Teilen zugute (§ 844 Satz 5), beziehungsweise trifft nur ein Teilstück (§ 847 Satz 2); `teilKommtZugute`: Dieser Teil ist einer der Teile, denen die Ausübung zugute kommt. Für die „übrigen“ Teile (denen sie nicht zugute kommt) erlischt das Recht (`some true`); für die begünstigten Teile und wenn sie allen Teilen zugute kommt, sagt der Satz nichts (`none`). -/
+def erlischtHinsichtlichUebriger (grunddienstbarkeit nurEinzelnenTeilenZugute teilKommtZugute : Bool) : Option Bool :=
+  if grunddienstbarkeit && nurEinzelnenTeilenZugute && !teilKommtZugute then some true else none
 
 /-- **Befund (§ 844 Satz 5, § 847 Satz 2):** Die Dienstbarkeit erlischt hinsichtlich der Teile, denen die Ausübung nicht zugute kommt. -/
-theorem uebrige_erloeschen : erlischtHinsichtlichUebriger true false = some true := rfl
+theorem uebrige_erloeschen : erlischtHinsichtlichUebriger true true false = some true := rfl
 
-/-- **Befund (§ 844 Satz 5, § 847 Satz 2, Annahme):** Für die begünstigten Teile und wenn die Ausübung allen Teilen zugute kommt, sagt der Satz nichts. -/
-theorem begunstigte_keine_aussage (t : Bool) : erlischtHinsichtlichUebriger true true = none ∧ erlischtHinsichtlichUebriger false t = none := by
+/-- **Befund (§ 844 Satz 5, § 847 Satz 2, Annahme):** Für die begünstigten Teile, wenn die Ausübung allen Teilen zugute kommt und für Rechte, die keine Grunddienstbarkeit sind, sagt der Satz nichts. -/
+theorem begunstigte_keine_aussage (t : Bool) :
+    erlischtHinsichtlichUebriger true true true = none ∧ erlischtHinsichtlichUebriger true false t = none ∧ erlischtHinsichtlichUebriger false true false = none := by
   simp [erlischtHinsichtlichUebriger]
 
 /-- Die Lesarten zu § 844 Satz 4 (siehe Spannung im Dateikopf). -/
@@ -350,22 +354,24 @@ inductive Empfaenger where
   | vorsteller (ordentlich : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 848 Satz 2 und 3: Ist der Empfänger zulässig für Schulden an die Gemeinschaft? `schuldetGemeinschaft`: Der Schuldner ist der Gemeinschaft schuldig (sonst `none`). Ein einzelner Teilnehmer: nein („kann … nicht … entrichten“); die ganze Gemeinschaft: ja; der Vorsteller: so, wie er sie ordentlich vorstellt. -/
-def zahlungZulaessig (schuldetGemeinschaft : Bool) (e : Empfaenger) : Option Wertung :=
+/-- § 848 Satz 2 und 3: Ist der Empfänger zulässig für Schulden an die Gemeinschaft? `schuldetGemeinschaft`: Der Schuldner ist der Gemeinschaft schuldig (sonst `none`). Ein einzelner Teilnehmer: nein („kann … nicht … entrichten“, `some false`); die ganze Gemeinschaft: ja (`some true`); der Vorsteller: ja, wenn er die Gemeinschaft feststehend ordentlich vorstellt; sonst sagt der Satz nichts (`none`, kein Umkehrschluss: Zahlung unzulässig). -/
+def zahlungZulaessig (schuldetGemeinschaft : Bool) (e : Empfaenger) : Option Bool :=
   if schuldetGemeinschaft then
-    some (match e with
-          | .einzelnerTeilnehmer => nein
-          | .ganzeGemeinschaft => ja
-          | .vorsteller o => o)
+    (match e with
+     | .einzelnerTeilnehmer => some false
+     | .ganzeGemeinschaft => some true
+     | .vorsteller o => (match o with
+                         | ja => some true
+                         | _ => none))
   else none
 
 /-- **Befund (§ 848 Satz 2):** Die Zahlung an einzelne Teilnehmer ist nicht zulässig. -/
-theorem einzelner_teilnehmer_nicht : zahlungZulaessig true .einzelnerTeilnehmer = some nein := rfl
+theorem einzelner_teilnehmer_nicht : zahlungZulaessig true .einzelnerTeilnehmer = some false := rfl
 
 /-- **Befund (§ 848 Satz 3):** An die ganze Gemeinschaft oder an den, der sie ordentlich vorstellt, wird abgetragen. -/
 theorem gemeinschaft_und_vorsteller :
-    zahlungZulaessig true .ganzeGemeinschaft = some ja ∧ zahlungZulaessig true (.vorsteller ja) = some ja ∧
-    zahlungZulaessig true (.vorsteller nein) = some nein ∧ zahlungZulaessig true (.vorsteller offen) = some offen := ⟨rfl, rfl, rfl, rfl⟩
+    zahlungZulaessig true .ganzeGemeinschaft = some true ∧ zahlungZulaessig true (.vorsteller ja) = some true ∧
+    zahlungZulaessig true (.vorsteller nein) = none ∧ zahlungZulaessig true (.vorsteller offen) = none := ⟨rfl, rfl, rfl, rfl⟩
 
 /-- **Befund (§ 848, Annahme):** Schuldet der Zahlende der Gemeinschaft nichts, sagt der Satz nichts. -/
 theorem ohne_schuld_keine_aussage (e : Empfaenger) : zahlungZulaessig false e = none := rfl

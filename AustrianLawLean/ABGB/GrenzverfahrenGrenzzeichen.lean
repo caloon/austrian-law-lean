@@ -53,7 +53,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * **Kostenauferlegung (`stoerung_gericht_kann_auferlegen`):** Das Gericht kann die Kosten der Partei auferlegen, die den Streit durch Störung des ruhigen Besitzes veranlasst hat.
 * **Grenzkataster (`grenzkataster_bestimmungen_unanwendbar`, `ausserhalb_grenzkataster_keine_aussage`):** Für Grenzen im Grenzkataster sind §§ 850 bis 853 nicht anwendbar.
 
-**Annahmen:** (1) Tatsachen (Grenzkataster, Ladung, Besitzstand feststellbar, Verfahren notwendig, Bereitschaft zur Vermarkung, Bestreiten) sind Pflichtfelder ohne Voreinstellung; Wertungen („unkenntlich werden könnten“, „unkennbar“, „streitig“, „hinlänglich kenntlich“) sind `Wertung` ohne Voreinstellung. (2) Die Kostenanteile werden in ganzen Einheiten abgerundet. (3) Bei einer `Wertung` als Ergebnis heißt `offen`: Das Modell trifft keine Aussage.
+**Annahmen:** (1) Tatsachen (Grenzkataster, Ladung, Besitzstand feststellbar, Verfahren notwendig, Bereitschaft zur Vermarkung, Bestreiten) sind Pflichtfelder ohne Voreinstellung; Wertungen („unkenntlich werden könnten“, „unkennbar“, „streitig“, „hinlänglich kenntlich“) sind `Wertung` ohne Voreinstellung. (2) Die Kostenanteile werden in ganzen Einheiten abgerundet. (3) Bei einer `Wertung` als Ergebnis heißt `offen`: Das Modell trifft keine Aussage. (4) § 853a nimmt Grenzen im Grenzkataster von §§ 850 bis 853 insgesamt aus; er ist nur in `rechtAufErneuerung` und `bestimmungenAnwendbar` ausgewertet, die übrigen Funktionen (Ladung, Festsetzung, Verfahrensart, Kosten) beschreiben das Verfahren nach § 850 und setzen voraus, dass dieses Verfahren nach § 853a eröffnet ist, tragen also keinen eigenen Grenzkataster-Parameter.
 
 ## Nicht modelliert
 
@@ -157,26 +157,27 @@ inductive Verfahrensart where
   | streitig
   deriving DecidableEq, Repr
 
-/-- Welches Verfahren gilt bei unkennbarer oder streitiger Grenze (`unkennbarOderStreitig`)? Wortlaut: das Verfahren außer Streitsachen. Rechtsprechung: das streitige Verfahren, wenn der Antragsteller eine bestimmte Grenze als richtig behauptet (`bestimmteGrenzeBehauptet`), sonst das Verfahren außer Streitsachen. Ist die Grenze weder unkennbar noch streitig, sagen beide Lesarten nichts (`none`). -/
-def verfahrensart (l : Lesart) (unkennbarOderStreitig bestimmteGrenzeBehauptet : Bool) : Option Verfahrensart :=
-  if unkennbarOderStreitig then
+/-- Welches Verfahren gilt bei feststehend unkennbarer oder streitiger Grenze (`unkennbarOderStreitig`, Wertung wie bei `festsetzung`)? Wortlaut: das Verfahren außer Streitsachen. Rechtsprechung: das streitige Verfahren, wenn der Antragsteller eine bestimmte Grenze als richtig behauptet (`bestimmteGrenzeBehauptet`), sonst das Verfahren außer Streitsachen. Ist die Grenze nicht feststehend unkennbar oder streitig, sagen beide Lesarten nichts (`none`). -/
+def verfahrensart (l : Lesart) (unkennbarOderStreitig : Wertung) (bestimmteGrenzeBehauptet : Bool) : Option Verfahrensart :=
+  match unkennbarOderStreitig with
+  | ja =>
     (match l with
      | .wortlaut => some .ausserstreit
      | .rechtsprechung => if bestimmteGrenzeBehauptet then some .streitig else some .ausserstreit)
-  else none
+  | _ => none
 
 /-- **Befund (Spannung zu §§ 850, 851, Wortlaut):** Nach dem Wortlaut gilt bei unkennbarer oder streitiger Grenze immer das Verfahren außer Streitsachen. -/
-theorem wortlaut_ausserstreit (b : Bool) : verfahrensart .wortlaut true b = some .ausserstreit := rfl
+theorem wortlaut_ausserstreit (b : Bool) : verfahrensart .wortlaut ja b = some .ausserstreit := rfl
 
 /-- **Befund (Spannung zu §§ 850, 851, RS0013882):** Die Lesarten weichen genau dann ab, wenn die Grenze unkennbar oder streitig ist und der Antragsteller eine bestimmte Grenze behauptet. -/
-theorem lesarten_verfahrensart_weichen_ab_gdw (u b : Bool) :
-    verfahrensart .wortlaut u b ≠ verfahrensart .rechtsprechung u b ↔ (u = true ∧ b = true) := by
+theorem lesarten_verfahrensart_weichen_ab_gdw (u : Wertung) (b : Bool) :
+    verfahrensart .wortlaut u b ≠ verfahrensart .rechtsprechung u b ↔ (u = ja ∧ b = true) := by
   cases u <;> cases b <;> simp [verfahrensart]
 
 /-- Nicht-Leerheit: Alle Ausgänge der Rechtsprechungslesart und die abweichende Wortlautlesart. -/
 theorem beispiel_verfahrensart :
-    verfahrensart .rechtsprechung true true = some .streitig ∧ verfahrensart .rechtsprechung true false = some .ausserstreit ∧
-    verfahrensart .wortlaut true true = some .ausserstreit ∧ verfahrensart .rechtsprechung false true = none := by
+    verfahrensart .rechtsprechung ja true = some .streitig ∧ verfahrensart .rechtsprechung ja false = some .ausserstreit ∧
+    verfahrensart .wortlaut ja true = some .ausserstreit ∧ verfahrensart .rechtsprechung nein true = none ∧ verfahrensart .rechtsprechung offen true = none := by
   decide
 
 /-! ## § 853: Kosten des Verfahrens -/

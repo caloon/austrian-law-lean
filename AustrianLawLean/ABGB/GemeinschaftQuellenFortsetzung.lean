@@ -36,7 +36,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 826 Satz 2 sagt „nur dann, wenn“: Ohne ausdrückliche Vereinbarung gelten die Bestimmungen des 27. Hauptstücks für eine bloße Miteigentumsgemeinschaft nicht (`some false`); mit ausdrücklicher Vereinbarung sagt der Satz nur, dass die notwendige Bedingung erfüllt ist, nicht, dass sie gelten (`none`, kein „genau dann“). Für eine Gemeinschaft, die keine bloße Miteigentumsgemeinschaft ist, sagt der Satz nichts (`none`).
 * § 827 knüpft an „es von den übrigen Theilnehmern widersprochen wird“. Wird nicht widersprochen, sagt der Satz nichts; das Modell nennt dort keine Aussage (`none`), nicht „kein Beweis nötig“. „Beweisen“ ist Beweislast, nicht Beweiswürdigung; ob der Beweis gelingt, ist nicht modelliert.
 * § 831 „vor Verlauf der Zeit“ setzt eine bestimmte Zeit voraus, auf die sich die Verbindlichkeit bezieht; der Wortlaut sagt nicht, was für eine Verbindlichkeit ohne bestimmte Zeit gilt (zur immerwährenden Gemeinschaft siehe § 832 Satz 2). Das Modell nimmt als Tatsache, ob die Zeit verstrichen ist.
-* § 831 „wie andere Verbindlichkeiten, aufgehoben“: Das Modell führt die Aufhebung als Tatsache (aufgehoben); die Gründe regelt das Obligationenrecht. RS0013376 und RS0098749 nennen den wichtigen Grund als Grund vorzeitiger Auflösung, RS0013369 verlangt vom auseinandersetzungswilligen Teilhaber Behauptung und Beweis konkreter Umstände; beides ist nicht modelliert.
+* § 831 „wie andere Verbindlichkeiten, aufgehoben“: Das Modell führt die Aufhebung als Wertung (aufgehoben); die Gründe regelt das Obligationenrecht. RS0013376 und RS0098749 nennen den wichtigen Grund als Grund vorzeitiger Auflösung, RS0013369 verlangt vom auseinandersetzungswilligen Teilhaber Behauptung und Beweis konkreter Umstände; beides ist nicht modelliert.
 * § 831 „erstreckt sich nicht auf die Erben, wenn diese nicht selbst dazu eingewilliget haben“ sagt nicht, was gilt, wenn die Erben eingewilligt haben; das Modell nennt dort keine Aussage (`none`).
 * § 832 Satz 1 sagt „muß … von den ersten Theilhabern … befolgt werden“; die Rechtsfolge bei Nichtbefolgung nennt der Wortlaut nicht. Das Modell führt nur die Befolgungspflicht.
 * § 832 Satz 2 „immerwährend“ ist ein unbestimmter Begriff (eine bloß unbefristete Bindung ist nicht ohne Weiteres immerwährend); das Modell führt ihn als `Wertung`.
@@ -104,35 +104,37 @@ theorem ohne_anspruch_keine_aussage (w : Bool) : beweispflichtig false w = none 
 
 /-! ## § 831: Bindung zur Fortsetzung der Gemeinschaft -/
 
-/-- § 831 Satz 1: Kann der Teilhaber austreten? Hat er sich zur Fortsetzung verbunden (`verbunden`), die Zeit ist noch nicht verstrichen (`zeitVerstrichen`) und die Verbindlichkeit nicht aufgehoben (`aufgehoben`, „wie andere Verbindlichkeiten“), dann „kann er … vor Verlauf der Zeit nicht austreten“ (`some false`). `none`: sonst sagt § 831 nichts (dann gilt § 830). -/
-def kannAustreten (verbunden zeitVerstrichen aufgehoben : Bool) : Option Bool :=
-  if verbunden && !zeitVerstrichen && !aufgehoben then some false else none
+/-- § 831 Satz 1: Kann der Teilhaber austreten? Hat er sich zur Fortsetzung verbunden (`verbunden`), die Zeit ist noch nicht verstrichen (`zeitVerstrichen`) und die Verbindlichkeit ist feststehend nicht aufgehoben (`aufgehoben`, Wertung, „wie andere Verbindlichkeiten“; bei `ja` oder `offen` keine Aussage), dann „kann er … vor Verlauf der Zeit nicht austreten“ (`some false`). `none`: sonst sagt § 831 nichts (dann gilt § 830). -/
+def kannAustreten (verbunden zeitVerstrichen : Bool) (aufgehoben : Wertung) : Option Bool :=
+  match aufgehoben with
+  | .nein => if verbunden && !zeitVerstrichen then some false else none
+  | _ => none
 
 /-- **Befund (§ 831 Satz 1):** Wer sich zur Fortsetzung verbunden hat, kann vor Verlauf der Zeit nicht austreten, solange die Verbindlichkeit nicht aufgehoben ist. -/
-theorem bindung_schliesst_austritt_aus : kannAustreten true false false = some false := rfl
+theorem bindung_schliesst_austritt_aus : kannAustreten true false nein = some false := rfl
 
 /-- **Befund (§ 831 Satz 1, Annahme):** Ohne Verbindlichkeit zur Fortsetzung sagt der Satz nichts über den Austritt. -/
-theorem ohne_bindung_keine_aussage (z a : Bool) : kannAustreten false z a = none := by
-  simp [kannAustreten]
+theorem ohne_bindung_keine_aussage (z : Bool) (a : Wertung) : kannAustreten false z a = none := by
+  cases a <;> simp [kannAustreten]
 
 /-- **Befund (§ 831 Satz 1, „wie andere Verbindlichkeiten, aufgehoben“):** Ist die Verbindlichkeit aufgehoben oder die Zeit verstrichen, trifft der Satz keine Aussage mehr über den Austritt. -/
-theorem aufhebung_beendet_bindung (v : Bool) : kannAustreten v true true = none ∧ kannAustreten v false true = none ∧ kannAustreten v true false = none := by
+theorem aufhebung_beendet_bindung (v : Bool) : kannAustreten v false ja = none ∧ kannAustreten v false offen = none ∧ kannAustreten v true nein = none := by
   simp [kannAustreten]
 
-/-- § 831 Satz 2: Erstreckt sich die Verbindlichkeit auf die Erben? `erbenHabenEingewilligt`: Die Erben haben selbst eingewilligt. Ohne Einwilligung `some false`; mit Einwilligung sagt der Satz nichts (`none`). -/
+/-- § 831 Satz 1, zweiter Teil: Erstreckt sich die Verbindlichkeit auf die Erben? `erbenHabenEingewilligt`: Die Erben haben selbst eingewilligt. Ohne Einwilligung `some false`; mit Einwilligung sagt der Satz nichts (`none`). -/
 def erstrecktSichAufErben (erbenHabenEingewilligt : Bool) : Option Bool :=
   if erbenHabenEingewilligt then none else some false
 
-/-- **Befund (§ 831 Satz 2):** Ohne eigene Einwilligung der Erben erstreckt sich die Verbindlichkeit nicht auf sie. -/
+/-- **Befund (§ 831 Satz 1, zweiter Teil):** Ohne eigene Einwilligung der Erben erstreckt sich die Verbindlichkeit nicht auf sie. -/
 theorem erben_ohne_einwilligung_nicht_gebunden : erstrecktSichAufErben false = some false := rfl
 
-/-- **Befund (§ 831 Satz 2, Annahme):** Haben die Erben eingewilligt, sagt der Satz nichts (kein Umkehrschluss: gebunden). -/
+/-- **Befund (§ 831 Satz 1, zweiter Teil, Annahme):** Haben die Erben eingewilligt, sagt der Satz nichts (kein Umkehrschluss: gebunden). -/
 theorem erben_mit_einwilligung_keine_aussage : erstrecktSichAufErben true = none := rfl
 
 /-- Nicht-Leerheit für § 831: Alle Ausgänge von `kannAustreten` und `erstrecktSichAufErben`. -/
 theorem beispiel_bindung :
-    kannAustreten true false false = some false ∧ kannAustreten true true false = none ∧ kannAustreten true false true = none ∧
-    kannAustreten false false false = none ∧ erstrecktSichAufErben false = some false ∧ erstrecktSichAufErben true = none := by
+    kannAustreten true false nein = some false ∧ kannAustreten true true nein = none ∧ kannAustreten true false ja = none ∧
+    kannAustreten true false offen = none ∧ kannAustreten false false nein = none ∧ erstrecktSichAufErben false = some false ∧ erstrecktSichAufErben true = none := by
   decide
 
 /-! ## § 832: Anordnung eines Dritten und immerwährende Gemeinschaft -/

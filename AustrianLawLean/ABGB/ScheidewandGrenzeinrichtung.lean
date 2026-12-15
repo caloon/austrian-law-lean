@@ -62,13 +62,13 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 ## Befunde
 
 * **Vermutung (`gemeinschaftliches_eigentum_vermutet`, `gegenbeweis_keine_aussage`, `keine_scheidewand_keine_aussage`):** Scheidewände zwischen benachbarten Grundstücken gelten als gemeinschaftliches Eigentum, wenn nicht das Gegenteil bewiesen ist.
-* **Benützung (`gefahr_oder_hinderung_verbietet`, `bis_zur_haelfte_ohne_hindernis`, `gefahr_offen_bleibt_offen`, `mehr_als_haelfte_keine_aussage`, `blindtuer_nur_wo_gegenueber_frei`, `keine_gemeinschaftliche_mauer_keine_aussage`):** Jeder Mitgenosse kann die Mauer auf seiner Seite bis zur halben Dicke benützen, solange keine Gefahr und keine Hinderung besteht.
+* **Benützung (`gefahr_oder_hinderung_verbietet`, `bis_zur_haelfte_ohne_hindernis`, `gefahr_offen_bleibt_offen`, `mehr_als_haelfte_keine_aussage`, `blindtuer_gegenueber_belegt_keine_aussage`, `keine_gemeinschaftliche_mauer_keine_aussage`):** Jeder Mitgenosse kann die Mauer auf seiner Seite bis zur halben Dicke benützen, solange keine Gefahr und keine Hinderung besteht.
 * **Erhaltungskosten (`erhaltungsanteil_hoechstens_kosten`, `gleiche_laenge_haelfte`, `verhaeltnismaessig_bei_gemeinschaft`, `jeder_fuer_eigenes`, `ohne_gemeinschaft_keine_aussage`):** Miteigentümer tragen die Erhaltung nach Grenzlänge; wo Scheidewände doppelt sind oder das Eigentum geteilt ist, trägt jeder die Kosten für das Seine.
 * **Eigentumsvermutung bei einseitiger Stellung (`einseitige_anzeichen_alleineigentum`, `gegenteil_entfaellt`, `satz2_ausschliessender_besitzer`, `widerstreit_keine_aussage`, `lesarten_857_weichen_ab_gdw`):** Bei einseitiger Stellung der Scheidewand wird Alleineigentum auf dieser Seite vermutet; wer eine gleich fortlaufende Mauer unstreitig besitzt, gilt als ausschließender Besitzer.
 * **Erhaltungspflicht des ausschließenden Besitzers (`kein_schaden_keine_pflicht`, `wortlaut_nur_dann_notwendig`, `rechtsprechung_schaden_pflicht`, `lesarten_858_weichen_ab_gdw`):** Ohne drohenden Schaden besteht keine Pflicht; bei drohendem Schaden gilt nach der Rechtsprechung eine Pflicht.
 * **Einschließung (`wortlaut_rechts_pflicht`, `andere_seite_keine_aussage`, `lesarten_einschliessung_weichen_ab_gdw`):** Jeder Eigentümer sorgt auf der rechten Seite seines Haupteinganges für die nötige Einschließung.
 
-**Annahmen:** (1) Tatsachen (Scheidewand zwischen benachbarten Grundstücken, Gegenbeweis, Anzeichen, Gegenteil erhellt, Dicke, Tiefe, Grenzlänge) sind Pflichtfelder ohne Voreinstellung; Wertungen („Gefahr“, „gehindert“, „Schaden zu befürchten“) sind `Wertung` ohne Voreinstellung. (2) Maße und Kosten werden in ganzen Einheiten geführt, Kostenanteile abgerundet. (3) Bei einer `Wertung` als Ergebnis heißt `offen`: Das Modell trifft keine Aussage.
+**Annahmen:** (1) Tatsachen (Scheidewand zwischen benachbarten Grundstücken, Gegenbeweis, Anzeichen, Gegenteil erhellt, Dicke, Tiefe, Grenzlänge) sind Pflichtfelder ohne Voreinstellung; Wertungen („Gefahr“, „gehindert“, „Schaden zu befürchten“) sind `Wertung` ohne Voreinstellung. (2) Maße und Kosten werden in ganzen Einheiten geführt, Kostenanteile abgerundet; bei gesamter Grenzlänge 0 ist der Anteil 0. (3) Bei einer `Wertung` als Ergebnis heißt `offen`: Das Modell trifft keine Aussage.
 
 ## Nicht modelliert
 
@@ -152,7 +152,7 @@ theorem gefahr_offen_bleibt_offen (d t : Nat) (b f : Bool) : darfBenuetzen true 
   constructor <;> rfl
 
 /-- **Befund (§ 855 Satz 1):** Blindtüren und Wandschränke dürfen nur dort angebracht werden, wo auf der entgegengesetzten Seite noch keine angebracht sind; sonst sagt der Satz nichts. -/
-theorem blindtuer_nur_wo_gegenueber_frei (d t : Nat) : darfBenuetzen true d t true false nein nein = offen := by
+theorem blindtuer_gegenueber_belegt_keine_aussage (d t : Nat) : darfBenuetzen true d t true false nein nein = offen := by
   simp [darfBenuetzen, oder]
 
 /-- **Befund (§ 855, Annahme):** Für eine nicht gemeinschaftliche Mauer sagt § 855 nichts (RS0109842). -/
@@ -204,21 +204,21 @@ theorem ohne_gemeinschaft_keine_aussage : erhaltung false false false = none := 
 
 /-! ## § 857: Alleineigentum bei einseitiger Stellung -/
 
-/-- § 857: Auf welcher Seite wird das Alleineigentum vermutet? `satz1`: Auf welcher Seite die Ziegel, Latten oder Steine nur vorlaufen oder abhängen oder die Pfeiler, Säulen, Ständer, Bachställe eingegraben sind (`none`: auf keiner Seite einseitig); `gegenteilErhellt`: Das Gegenteil erhellt aus beiderseitiger Belastung, Einfügung, anderen Kennzeichen oder sonstigen Beweisen (dann entfällt Satz 1); `satz2`: Die Seite dessen, der eine gleich fortlaufende Mauer gleicher Höhe und Dicke unstreitig besitzt (`none`: keiner); `benutztVonBeiden`: Beide Nachbarn benützen die Scheidewand. Wortlaut: Satz 2 gilt, wenn seine Merkmale gegeben sind; Rechtsprechung (RS0013904): nicht, wenn beide benützen. Weisen die Vermutungen auf verschiedene Seiten, sagt der Paragraph nichts (`none`). -/
-def vermutung857 (l : Lesart) (satz1 : Option Seite) (gegenteilErhellt : Bool) (satz2 : Option Seite) (benutztVonBeiden : Bool) : Option Seite :=
+/-- § 857: Wessen Alleineigentum (`Eigentum.allein`, Seite) wird vermutet? `satz1`: Auf welcher Seite die Ziegel, Latten oder Steine nur vorlaufen oder abhängen oder die Pfeiler, Säulen, Ständer, Bachställe eingegraben sind (`none`: auf keiner Seite einseitig); `gegenteilErhellt`: Das Gegenteil erhellt aus beiderseitiger Belastung, Einfügung, anderen Kennzeichen oder sonstigen Beweisen (dann entfällt Satz 1); `satz2`: Die Seite dessen, der eine gleich fortlaufende Mauer gleicher Höhe und Dicke unstreitig besitzt (`none`: keiner); `benutztVonBeiden`: Beide Nachbarn benützen die Scheidewand. Wortlaut: Satz 2 gilt, wenn seine Merkmale gegeben sind; Rechtsprechung (RS0013904): nicht, wenn beide benützen. Weisen die Vermutungen auf verschiedene Seiten, sagt der Paragraph nichts (`none`). -/
+def vermutung857 (l : Lesart) (satz1 : Option Seite) (gegenteilErhellt : Bool) (satz2 : Option Seite) (benutztVonBeiden : Bool) : Option Eigentum :=
   let s1 : Option Seite := if gegenteilErhellt then none else satz1
   let s2 : Option Seite :=
     match l with
     | .wortlaut => satz2
     | .rechtsprechung => if benutztVonBeiden then none else satz2
   match s1, s2 with
-  | some a, some b => if a = b then some a else none
-  | some a, none => some a
-  | none, some b => some b
+  | some a, some b => if a = b then some (.allein a) else none
+  | some a, none => some (.allein a)
+  | none, some b => some (.allein b)
   | none, none => none
 
 /-- **Befund (§ 857 Satz 1):** Bei einseitiger Stellung wird das Alleineigentum auf dieser Seite vermutet (beide Lesarten). -/
-theorem einseitige_anzeichen_alleineigentum (l : Lesart) (a : Seite) : vermutung857 l (some a) false none false = some a := by
+theorem einseitige_anzeichen_alleineigentum (l : Lesart) (a : Seite) : vermutung857 l (some a) false none false = some (.allein a) := by
   cases l <;> rfl
 
 /-- **Befund (§ 857 Satz 1):** Erhellt das Gegenteil, entfällt die Vermutung des Satzes 1. -/
@@ -226,7 +226,7 @@ theorem gegenteil_entfaellt (l : Lesart) (a : Seite) : vermutung857 l (some a) t
   cases l <;> rfl
 
 /-- **Befund (§ 857 Satz 2, Wortlaut):** Wer eine gleich fortlaufende Mauer gleicher Höhe und Dicke unstreitig besitzt, wird für den ausschließenden Besitzer gehalten (Wortlaut, auch bei Benützung durch beide). -/
-theorem satz2_ausschliessender_besitzer (a : Seite) : vermutung857 .wortlaut none false (some a) true = some a := rfl
+theorem satz2_ausschliessender_besitzer (a : Seite) : vermutung857 .wortlaut none false (some a) true = some (.allein a) := rfl
 
 /-- **Befund (§ 857, Annahme):** Weisen die Vermutungen der Sätze 1 und 2 auf verschiedene Seiten, sagt der Paragraph nichts. -/
 theorem widerstreit_keine_aussage (l : Lesart) : vermutung857 l (some .nachbarA) false (some .nachbarB) false = none := by
@@ -240,9 +240,9 @@ theorem lesarten_857_weichen_ab_gdw (s1 : Option Seite) (g : Bool) (s2 : Option 
 
 /-- Nicht-Leerheit: Die Lesarten bei Benützung durch beide und ohne Satz 1. -/
 theorem beispiel_vermutung857 :
-    vermutung857 .wortlaut none false (some .nachbarA) true = some .nachbarA ∧
+    vermutung857 .wortlaut none false (some .nachbarA) true = some (.allein .nachbarA) ∧
     vermutung857 .rechtsprechung none false (some .nachbarA) true = none ∧
-    vermutung857 .rechtsprechung none false (some .nachbarA) false = some .nachbarA := by
+    vermutung857 .rechtsprechung none false (some .nachbarA) false = some (.allein .nachbarA) := by
   decide
 
 /-! ## § 858: Erhaltung der Mauer, Einschließung -/
