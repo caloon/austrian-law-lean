@@ -70,6 +70,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from typing import Callable
 
 import markdown
 from pygments import highlight
@@ -811,21 +812,27 @@ def md_tabellen_sortierbar(body: str) -> str:
     return re.sub(r"<table>\s*<thead>\s*<tr>(.*?)</tr>", ersetzen, body, flags=re.S)
 
 
-def md_tabelle_daten(md: str, klasse: str) -> dict:
-    """Eine Markdown-Tabelle (Kopf, Trennzeile, Zeilen) als Einschub für `Tabelle.astro`: Spalten mit den Filtern aus
-    `SORTIERBARE_MD_TABELLEN`, Zellen als HTML wie im Markdown-Ergebnis (Links noch wie in den Quellen; `einschub_teile` löst sie
-    zeilenweise auf wie im HTML der Seite)."""
+def md_tabelle_daten(md: str, klasse: str = "") -> dict:
+    """Eine Markdown-Tabelle (Kopf, Trennzeile, Zeilen) als Einschub für `Tabelle.astro`: Spalten (sortier- und filterbar, wenn
+    der Kopf in `SORTIERBARE_MD_TABELLEN` steht, wie `md_tabellen_sortierbar`), Zellen als HTML wie im Markdown-Ergebnis (Links
+    noch wie in den Quellen; `einschub_teile` löst sie zeilenweise auf wie im HTML der Seite). Ein Kopf mit Auszeichnung (Links)
+    kommt zusätzlich als `html`."""
     body = markdown.Markdown(extensions=["tables"]).convert(md)
-    koepfe = [html.unescape(re.sub(r"<[^>]+>", "", k)).strip() for k in re.findall(r"<th(?: [^>]*)?>(.*?)</th>", body, re.S)]
+    koepfe_html = re.findall(r"<th(?: [^>]*)?>(.*?)</th>", body, re.S)
+    koepfe = [html.unescape(re.sub(r"<[^>]+>", "", k)).strip() for k in koepfe_html]
     filter_ = SORTIERBARE_MD_TABELLEN.get(tuple(koepfe))
-    if not filter_:
-        raise SystemExit(f"FEHLER (Daten für Astro): Tabelle mit Kopf {koepfe} steht nicht in SORTIERBARE_MD_TABELLEN")
     tbody = body.split("<tbody>", 1)[1]
     zeilen = [{"zellen": re.findall(r"<td(?: [^>]*)?>(.*?)</td>", z, re.S)} for z in re.findall(r"<tr>(.*?)</tr>", tbody, re.S)]
     if any(len(z["zellen"]) != len(koepfe) for z in zeilen):
         raise SystemExit(f"FEHLER (Daten für Astro): Tabelle mit Kopf {koepfe}: Zeile mit falscher Zahl von Zellen")
-    return {"tabelle": {"klasse": klasse, "labels": False,
-                        "spalten": [{"titel": k, "filter": f} for k, f in zip(koepfe, filter_)], "zeilen": zeilen}}
+    spalten = [{"titel": k, "filter": f, **({"html": h} if "<" in h else {})}
+               for k, h, f in zip(koepfe, koepfe_html, filter_ or [None] * len(koepfe))]
+    return {"tabelle": {"klasse": klasse, "labels": False, "sortierbar": filter_ is not None, "spalten": spalten, "zeilen": zeilen}}
+
+
+def md_tabelle_einschub(md: str) -> str:
+    """Markdown-Tabelle eines Platzhalters: im zweiten Durchgang für Astro als Einschub (`md_tabelle_daten`), sonst unverändert."""
+    return einschub(md_tabelle_daten(md), md) if EINSCHUEBE is not None else md
 
 
 def fragment_aufloesen(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
@@ -1166,9 +1173,10 @@ def steuern_kennzahl(zeilen: list[dict]) -> str:
     alle, abgeschafft, modelliert = steuern_zahlen(zeilen)
     land = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN)
     bund = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN and z["land"] == "Bundesweit")
-    return (f'<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu {abgeschafft} abgeschaffte. '
-            f"{land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die übrigen aus den neun Ländern, "
-            f"je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>")
+    daten = {"steuernKennzahl": {"alle": alle, "abgeschafft": abgeschafft, "land": land, "bund": bund, "modelliert": modelliert}}
+    return einschub(daten, f'<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu '
+                    f"{abgeschafft} abgeschaffte. {land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die "
+                    f"übrigen aus den neun Ländern, je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>")
 
 
 def steuern_uebersicht(zeilen: list[dict]) -> str:
@@ -1180,7 +1188,7 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
             teile.append(f"| [{gruppe}]({url}) | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
     alle, _, modelliert = steuern_zahlen(zeilen)
     teile.append(f"| **Zusammen** | **{alle}** | **{modelliert}** |")
-    return "\n".join(teile)
+    return md_tabelle_einschub("\n".join(teile))
 
 
 def steuern_laender(zeilen: list[dict]) -> str:
@@ -1198,7 +1206,7 @@ def steuern_laender(zeilen: list[dict]) -> str:
         ge_cell = f"[{ge}]({url_ge}#{slugify(land)})" if ge else "0"
         teile.append(f"| {land} | {la_cell} | {ge_cell} | {la + ge} |")
     teile.append(f"| **Zusammen** | **{summen[0]}** | **{summen[1]}** | **{sum(summen)}** |")
-    return "\n".join(teile)
+    return md_tabelle_einschub("\n".join(teile))
 
 
 def satz_teilen(text: str, grenze: int = 60) -> tuple[str, str | None]:
@@ -1714,11 +1722,13 @@ def ausprobieren_tabelle(seiten: list[dict]) -> str:
     zeilen = ["| Prüfung | Beispiel mit Ausgabe | Was geprüft wird |", "|---|---|---|"]
     zeilen += [f"| {e['nummer']} | [{e['titel'].removeprefix('Ausprobieren: ')}]({e['rel_url']}) | {e['kurz']} |"
                for e in seiten]
-    return "\n".join(zeilen)
+    return md_tabelle_einschub("\n".join(zeilen))
 
 
-def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> tuple[dict[str, str], list[dict]]:
-    """Die drei Blöcke der Übersicht „Grundrechte“ und je Katalog eine Unterseite `grundrechte/<id>.html`
+def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]
+                       ) -> tuple[dict[str, Callable[[], str]], dict[str, str], list[dict]]:
+    """Die drei Blöcke der Übersicht „Grundrechte“ (als Erzeuger, die im zweiten Durchgang für Astro Einschübe setzen, und einmal
+    erzeugt als Text) und je Katalog eine Unterseite `grundrechte/<id>.html`
     (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`). Links auf Fragen, Fälle und Praxisfälle zeigen auf
     die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es nicht gibt, bricht den Bau ab."""
     sys.path.insert(0, str(ROOT / "tools"))
@@ -1745,8 +1755,11 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
             return self._ziel("fragen", datei, super().fragen(datei))
 
     urls = BauUrls()
-    bloecke = {"ZAEHLUNG": gk.seite_zaehlung(urls), "SCHABLONEN": gk.seite_schablonen(urls),
-               "KATALOGE": gk.seite_kataloge(urls)}
+    erzeuger: dict[str, Callable[[], str]] = {
+        "ZAEHLUNG": lambda: gk.seite_zaehlung(urls, einschub=einschub),
+        "SCHABLONEN": lambda: gk.seite_schablonen(urls, einschub=einschub),
+        "KATALOGE": lambda: gk.seite_kataloge(urls, einschub=einschub)}
+    bloecke = {name: f() for name, f in erzeuger.items()}
     unterseiten = gk.katalog_seiten(urls)
     vorhanden = {e["rel_url"] for liste in (fragen, faelle, praxisfaelle) for e in liste}
     for quelle, text in [("grundrechte.md", t) for t in bloecke.values()] + [(u["rel_url"], u["md"]) for u in unterseiten]:
@@ -1758,7 +1771,7 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
         for h in re.findall(r'href="(grundrechte/[^"#]+)', text):
             if h not in ziele:
                 API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
-    return bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
+    return erzeuger, bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
                       "quelle_datei": "", "daten": u["daten"]} for n, u in enumerate(unterseiten)]
 
 
@@ -1787,7 +1800,8 @@ def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite
     for m in EINSCHUB_MARKE.finditer(body):
         e = einschuebe[int(m.group(1))]
         if "tabelle" in e:
-            e = {"tabelle": {**e["tabelle"], "zeilen": zeilen_aufloesen(e["tabelle"]["zeilen"], basis, seite)}}
+            spalten = [{**s, "html": fragment_aufloesen(s["html"], basis, seite)} if "html" in s else s for s in e["tabelle"]["spalten"]]
+            e = {"tabelle": {**e["tabelle"], "spalten": spalten, "zeilen": zeilen_aufloesen(e["tabelle"]["zeilen"], basis, seite)}}
         teile += [{"html": body[pos:m.start()]}, e]
         pos = m.end()
     if len(teile) != 2 * len(einschuebe):
@@ -1985,7 +1999,7 @@ def main() -> None:
                                           f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
-    grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
+    grundrechte_bloecke, grundrechte_alt, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
     if a.daten is not None:
         DATEN_GRUNDRECHTE.extend(grundrechte_daten(grundrechte_liste))
     sys.path.insert(0, str(ROOT / "tools"))
@@ -2032,15 +2046,21 @@ def main() -> None:
                 text = text.replace(f"<!-- {marke} -->", themen_karten_md(liste, einheit))
         if "<!-- DOT:" in text or "<!-- LEAN:" in text:
             text = dot_platzhalter(text)
-        text = text.replace("<!-- GESETZE_KARTEN -->", gesetze_karten).replace("<!-- GESETZE_TABELLE -->", gesetze_tabelle)
-        text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
-        text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
-        text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
-        for name, block in grundrechte_bloecke.items():
-            text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
+        platzhalter = {
+            "GESETZE_KARTEN": lambda: einschub({"gesetzeKarten": {"eintraege": gesetze_zahlen["karten_daten"]}}, gesetze_karten),
+            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}, gesetze_tabelle),
+            "STEUERN_KENNZAHL": lambda: steuern_kennzahl(steuer_zeilen),
+            "STEUERN_UEBERSICHT": lambda: steuern_uebersicht(steuer_zeilen),
+            "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
+            "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
+            **{f"GRUNDRECHTE_{name}": (block if zweiter else lambda b=grundrechte_alt[name]: b)
+               for name, block in grundrechte_bloecke.items()},
+        }
+        for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (Einschübe im zweiten Durchgang)
+            if f"<!-- {name} -->" in text:
+                text = text.replace(f"<!-- {name} -->", erzeugen())
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
-        text = text.replace("<!-- AUSPROBIEREN_BEISPIELE -->", ausprobieren_tabelle(ausprobieren_liste))
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:

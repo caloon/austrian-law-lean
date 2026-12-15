@@ -1,11 +1,14 @@
 ---
 // Alle Textseiten aus `.daten/seiten.json`: fertiges HTML-Fragment aus Python (`body`) oder Text mit Einschüben (`teile`: HTML-Teile,
-// dazwischen Tabellen und Karten aus Daten). Seiten anderer Art haben eigene Routen (gesetze/, steuern/, grundrechte/).
+// dazwischen Tabellen, Karten und Blöcke aus Daten). Seiten anderer Art haben eigene Routen (gesetze/, steuern/, grundrechte/).
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import Seite from '../layouts/Seite.astro';
 import Tabelle from '../components/Tabelle.astro';
 import Karten from '../components/Karten.astro';
+import GesetzeKarten from '../components/GesetzeKarten.astro';
+import GesetzeUebersicht from '../components/GesetzeUebersicht.astro';
+import SteuernKennzahl from '../components/SteuernKennzahl.astro';
 
 export const getStaticPaths = (async () => {
   const seiten = await getCollection('seiten', ({ data }) => data.art === 'text');
@@ -19,5 +22,10 @@ export const getStaticPaths = (async () => {
 const { seite } = Astro.props;
 ---
 <Seite titel={seite.titel} aktuell={seite.aktuell}>{seite.teile
-  ? seite.teile.map((t) => ('html' in t ? <Fragment set:html={t.html} /> : 'tabelle' in t ? <Tabelle {...t.tabelle} /> : <Karten {...t.karten} />))
+  ? seite.teile.map((t) => ('html' in t ? <Fragment set:html={t.html} />
+    : 'tabelle' in t ? <Tabelle {...t.tabelle} />
+    : 'karten' in t ? <Karten {...t.karten} />
+    : 'gesetzeKarten' in t ? <GesetzeKarten {...t.gesetzeKarten} />
+    : 'gesetzeUebersicht' in t ? <GesetzeUebersicht {...t.gesetzeUebersicht} />
+    : <SteuernKennzahl {...t.steuernKennzahl} />))
   : <Fragment set:html={seite.body!} />}</Seite>
