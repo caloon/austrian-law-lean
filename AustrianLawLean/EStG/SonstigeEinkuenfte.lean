@@ -91,7 +91,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p32/abs1/z1: Entschädigungen als Einkünfte (Ersatz für entgangene Einnahmen, Aufgabe einer Tätigkeit, Aufgabe von Bestandrechten): Zuordnung zu den Einkunftsarten ohne Betragsregel; die Arten der Entschädigung (und die Verteilung nach § 37 Abs 2) stehen in `EStG.Progressionsermaessigung`.
 * @nicht-modelliert p32/abs1/z2: Nachträgliche Einkünfte aus ehemaliger betrieblicher oder nichtselbständiger Tätigkeit und früheren Rechtsverhältnissen, auch beim Rechtsnachfolger; Besteuerung beim verstorbenen Arbeitnehmer nach den Merkmalen des Arbeitgebers: Zuordnungs- und Zurechnungsregel ohne Betragsregel (Zurechnung an Personen, keine Rechenschritte).
 * @nicht-modelliert p32/abs1/z3/satz2: Anmerkung: Z 4 aufgehoben, kein Normtext.
-* @nicht-modelliert p32/abs2: Behandlung von Übertragungen bei Personengesellschaften als Veräußerung, Entnahme oder Einlage: Zurechnungs- und Gewinnermittlungsvorschrift ohne Rechenregel; hängt an § 6 Z 4 und Z 5 und am Betriebsvermögen.
+* @nicht-modelliert p32/abs2: Anschaffung oder Veräußerung einer Beteiligung an einer Personengesellschaft gilt als Anschaffung oder Veräußerung der anteiligen Wirtschaftsgüter: Zurechnungsvorschrift ohne Rechenregel.
+* @nicht-modelliert p32/abs3: Behandlung von Übertragungen bei Personengesellschaften als Veräußerung, Entnahme oder Einlage: Zurechnungs- und Gewinnermittlungsvorschrift ohne Rechenregel; hängt an § 6 Z 4 und Z 5 und am Betriebsvermögen.
 * @nicht-modelliert p32/abs4/s1: Begriffsbestimmung: Zentralverwahrer sind juristische Personen nach der Verordnung (EU) Nr. 909/2014; Verweis auf Unionsrecht.
 
 Keine Rechtsauskunft. Siehe README.

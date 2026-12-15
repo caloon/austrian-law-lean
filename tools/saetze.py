@@ -195,6 +195,10 @@ class _Zerleger(HTMLParser):
         self.schluss_ebene: int | None = None
         self.aktuell: Einheit | None = None
         self.strich_zaehler: dict[int, int] = {}
+        # Absatzzahl als Aufzählungssymbol („(7)“ in SymE1, die Ziffer „1.“ steht erst im Text, § 117 EStG 1988):
+        # Ebene, auf der die nächste Einheit ihre Ziffer aus dem Textanfang nimmt
+        self.ziffer_aus_text: int | None = None
+        self.ziffer_text_ebene: int | None = None   # Ebene der so gewonnenen Ziffer (die Folgeziffern stehen eine Ebene tiefer)
 
     # Pfad der aktuellen Einheit
     def _pfad(self, tiefe: int) -> list[tuple[str, str]]:
@@ -266,11 +270,22 @@ class _Zerleger(HTMLParser):
                 if m:
                     self.abs = m.group(1)
                     self.ebenen = {}
+                    self.ziffer_text_ebene = None
                     self._neu(self._pfad(0))
             elif rolle.startswith("sym"):
                 e = int(rolle[3:])
                 art = _label_art(self.label)
-                if art:
+                m_abs = re.fullmatch(r"\((\d+[a-z]*)\)", self.label.strip().replace("\xa0", " "))
+                if m_abs and not art:
+                    self.abs = m_abs.group(1)
+                    self.ebenen = {}
+                    self.ziffer_aus_text = e
+                    self.ziffer_text_ebene = None
+                elif art:
+                    if art[0] == "Z" and self.ziffer_text_ebene is not None and e == self.ziffer_text_ebene + 1 \
+                            and self.ebenen.get(e - 1, ("", ""))[0] == "Z":
+                        # „(2) 1. …“ und danach „2.“ eine Ebene tiefer: Geschwister der Ziffer 1, nicht Unterpunkt
+                        e = e - 1
                     if art[0] == "Strich":
                         self.strich_zaehler[e] = self.strich_zaehler.get(e, 0) + 1 if e in self.ebenen else 1
                         art = ("Strich", str(self.strich_zaehler[e]))
@@ -289,6 +304,15 @@ class _Zerleger(HTMLParser):
             if not data.strip():
                 return
             self._neu(self._pfad(0))
+        if self.ziffer_aus_text is not None and data.strip():
+            e = self.ziffer_aus_text
+            self.ziffer_aus_text = None
+            m = re.match(r"\s*(\d+[a-z]*)\.\s+", data)
+            if m and not self.aktuell.text.strip():
+                self.ebenen = {e: ("Z", m.group(1))}
+                self.ziffer_text_ebene = e
+                self.aktuell.pfad = self._pfad(e)
+                data = data[m.end():]
         self.aktuell.text += data
 
 
