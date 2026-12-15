@@ -84,7 +84,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 56 (1 T
 
 **Rechtsprechung:** OGH RS0053493 (`ECLI:AT:OGH0002:1987:RS0053493`): Die sachliche Reichweite der beruflichen Immunität »ist eng auszulegen und beschränkt sich auf Äußerungen der Abgeordneten im Rahmen ihrer Tätigkeit im Plenum oder in den Ausschüssen«. RS0053459 (`ECLI:AT:OGH0002:1987:RS0053459`): »Äußerungen, die in Massenmedien oder bei Pressekonferenzen abgegeben werden, sind nicht durch die berufliche, sondern durch die außerberufliche Immunität geschützt.«
 
-**Modell:** Das Modell folgt der Rechtsprechung: Plenum und Ausschuss sind „in diesem Beruf“ (`ja`), Massenmedien nicht (`nein`), anderes bleibt `offen` (`Mandatare.inDiesemBeruf`). Der Satz `Mandatare.pressekonferenz_nicht_beruflich` zeigt, dass Abs 1 für eine Äußerung in Massenmedien nicht greift, gleich welche Handlung und welche Verfolgung.
+**Modell:** Das Modell folgt der Rechtsprechung: Plenum und Ausschuss sind „in diesem Beruf“ (`ja`), Massenmedien nicht (`nein`), anderes bleibt `offen` (`Mandatare.inDiesemBeruf`). Dass anderes `offen` und nicht `nein` bleibt, ist vorsichtig: Nach „beschränkt sich auf“ in RS0053493 wäre für Klubräume oder ein Interview auch `nein` vertretbar; der Rechtssatz verlangt außerdem, dass die Äußerung im Rahmen der Tätigkeit liegt (Annahme 1). Der Satz `Mandatare.pressekonferenz_nicht_beruflich` zeigt, dass Abs 1 für eine Äußerung in Massenmedien nicht greift, gleich welche Handlung und welche Verfolgung.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Art 56 Abs 2 „binnen acht Tagen“: Wann die Frist beginnt, sagt der Text nicht; das Modell zählt vom Tag des Ausscheidens, der Enthebung oder der Nichtannahme (Tag 0) und lässt den Verzicht bis zum achten Tag gelten (`Mandatare.zuweisung_faelle`). Ein späterer Verzicht ändert die Zuweisung nach dem Wortlaut nicht.
@@ -103,13 +103,13 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 56 (1 T
 * **Erneute Zuweisung (`Mandatare.zuweisung`, `Mandatare.zuweisung_faelle`, `Mandatare.nicht_angenommene_wahl_wie_verzicht`, `Mandatare.mandatDesVertretersEndet`, `Mandatare.vertreter_faelle`):** Nach dem Ausscheiden oder der Enthebung ist das Mandat zuzuweisen, außer der Betreffende verzichtet binnen acht Tagen; die nicht angenommene Wahl steht dem Verzicht gleich; der Vertreter verliert sein Mandat, außer bei einer Vertretungserklärung.
 * **Berufliche Immunität (`Mandatare.inDiesemBeruf`, `Mandatare.verantwortung`, `Mandatare.abstimmung_niemals`, `Mandatare.aeusserung_faelle`, `Mandatare.pressekonferenz_nicht_beruflich`, `Mandatare.schuetztVorZivilrechtlicherVerantwortung`):** Abstimmungen im Beruf niemals, Äußerungen nur der Nationalrat, außer bei Verleumdung und Informationsordnung; die Art der Verfolgung ist nur bei Äußerungen erheblich; Äußerungen in Massenmedien sind nicht beruflich geschützt.
 * **Außerberufliche Immunität (`Mandatare.zustimmungErforderlich`, `Mandatare.zustimmung_faelle`, `Mandatare.entscheidungEinzuholen`, `Mandatare.drittel_grenze`, `Mandatare.verfolgungMussUnterbleiben`, `Mandatare.hindertVerfolgung`, `Mandatare.verfolgungshindernis_faelle`):** Die Verhaftung braucht die Zustimmung des Nationalrates, außer bei Ergreifung auf frischer Tat bei einem Verbrechen; die Hausdurchsuchung braucht sie immer; jede andere Verfolgung nur, wenn ein Zusammenhang mit der politischen Tätigkeit nicht offensichtlich fehlt; feststehend schlägt offen.
-* **Zustimmungsfiktion (`Mandatare.zustimmungsfristEnde`, `Mandatare.spaetesteAbstimmung`, `Mandatare.zustimmungsstand`, `Mandatare.zustimmungsfrist_grenze`, `Mandatare.zustimmungsfrist_tagungsfrei`):** Acht Wochen (56 Tage) ab dem Ersuchen ohne die tagungsfreie Zeit; am letzten Tag ist die Zustimmung noch ausstehend, am Tag danach gilt sie als erteilt; der Präsident hat spätestens am vorletzten Tag abstimmen zu lassen.
+* **Zustimmungsfiktion (`Mandatare.zustimmungsfristEnde`, `Mandatare.spaetesteAbstimmung`, `Mandatare.zustimmungsstand`, `Mandatare.zustimmungsfrist_grenze`, `Mandatare.zustimmungsfrist_tagungsfrei`, `Mandatare.spaetesteAbstimmung_hemmung`):** Acht Wochen (56 Tage) ab dem Ersuchen ohne die tagungsfreie Zeit; am letzten Tag ist die Zustimmung noch ausstehend, am Tag danach gilt sie als erteilt; der Präsident hat spätestens am vorletzten zählenden Tag abstimmen zu lassen (mit Hemmung: Ersuchen am 21. 5. 2027 mit Sommerpause, Fristende 15. 9., vorletzter Tag 15. 7.; `Mandatare.spaetesteAbstimmung_hemmung`).
 * **Frischer Tat (`Mandatare.verhaftungBekanntzugeben`, `Mandatare.haftAufzuheben`, `Mandatare.haft_verlangen_faelle`) und Ende der Immunität (`Mandatare.immunitaetsende`, `Mandatare.immunitaetBesteht`, `Mandatare.immunitaet_grenze`):** Das Verlangen des Ausschusses wirkt nur in der tagungsfreien Zeit; die Immunität endet mit dem Zusammentritt des neuen Nationalrates, bei längerer Funktion mit deren Erlöschen.
 * **Bundesrat und Unvereinbarkeit (`Mandatare.immunitaetBundesrat`, `Mandatare.zugehoerigkeitenVereinbar`, `Mandatare.unvereinbarkeit_faelle`):** Die Mitglieder des Bundesrates haben die Immunität der Landtagsmitglieder; höchstens eine der drei Zugehörigkeiten ist vereinbar.
-* **Öffentlich Bedienstete (`Mandatare.freieZeitFuerBewerbung`, `Mandatare.freistellungGeboten`, `Mandatare.bezugsanteilVH`, `Mandatare.hoechstanteilVH`, `Mandatare.bezugsanteil_faelle`, `Mandatare.bezugsanteil_unter_grenze`, `Mandatare.zuweisungZulaessig`, `Mandatare.zuweisung_zulaessig_faelle`, `Mandatare.massgeblicheTaetigkeit`):** Bei Dienstfreistellung gebühren höchstens 75 vH, bei Außerdienststellung nichts; die Zuweisung einer nicht gleichwertigen Tätigkeit braucht die Zustimmung; die Bezüge folgen der tatsächlichen Tätigkeit.
+* **Öffentlich Bedienstete (`Mandatare.freieZeitFuerBewerbung`, `Mandatare.freistellungGeboten`, `Mandatare.bezugsanteilVH`, `Mandatare.hoechstanteilVH`, `Mandatare.bezugsanteil_faelle`, `Mandatare.bezugsanteil_unter_grenze`, `Mandatare.zuweisungGetragen`, `Mandatare.zuweisung_getragen_faelle`, `Mandatare.massgeblicheTaetigkeit`):** Bei Dienstfreistellung gebühren höchstens 75 vH, bei Außerdienststellung nichts; die Zuweisung nach Abs 3 ist nur getragen, wenn der Bedienstete wegen des Mandats am bisherigen Arbeitsplatz nicht eingesetzt werden kann, mit Zustimmung auch eine nicht gleichwertige Tätigkeit, sonst bleibt der Fall offen; die Bezüge folgen der tatsächlichen Tätigkeit.
 * **Kommission (`Mandatare.mitgliederzahl`, `Mandatare.mitgliederzahl_faelle`, `Mandatare.voraussetzungenErfuellt`, `Mandatare.mitgliedschaftBesteht`, `Mandatare.antragsberechtigt`, `Mandatare.kommissionZustaendig`, `Mandatare.mitteilungspflicht`, `Mandatare.berichtsempfaenger`):** Zehn Mitglieder bei drei Präsidenten; Voraussetzungen je Gruppe; die Mitgliedschaft endet erst, wenn die Periode zu Ende und das neue Mitglied bestimmt ist.
 
-**Annahmen:** (1) Ob eine Äußerung „in diesem Beruf“ geschah, folgt dem Ort (Plenum, Ausschuss, Massenmedien); das Modell prüft nicht, ob die Äußerung den Gegenstand der Verhandlung betrifft. (2) Die Ergebnisse `Option Bool` sind `none`, wenn der Satz den Fall nicht erfasst; das ist kein „nein“. (3) Wer verfolgt (Strafgericht, Disziplinarbehörde), ist Eingabe. (4) Die Frist von acht Wochen wird in Tagen gezählt (56) ohne den Tag des Ersuchens; die tagungsfreie Zeit (`frei`) ist Parameter (kein Gesetzeswert). (5) Das Dienstalter und die Zahl der Präsidenten sind Eingaben. (6) Zu den Lesarten siehe Spannungen.
+**Annahmen:** (1) Ob eine Äußerung „in diesem Beruf“ geschah, folgt dem Ort (Plenum, Ausschuss, Massenmedien); das Modell prüft nicht, ob die Äußerung den Gegenstand der Verhandlung betrifft. (2) Die Ergebnisse `Option Bool` sind `none`, wenn der Satz den Fall nicht erfasst; das ist kein „nein“. (3) Wer verfolgt (Strafgericht, Disziplinarbehörde), ist Eingabe. (4) Die Frist von acht Wochen wird in Tagen gezählt (56) ohne den Tag des Ersuchens; die tagungsfreie Zeit ist Parameter (kein Gesetzeswert). (5) Das Dienstalter und die Zahl der Präsidenten sind Eingaben. (6) Zu den Lesarten siehe Spannungen.
 
 **Mutationstest:** Überlebende Mutanten, die gleichbedeutend sind: In `Mandatare.immunitaetsende` ist `<` statt `≤` gleichbedeutend (bei gleichen Daten kommt dasselbe heraus); in `Mandatare.mitgliederzahl` ist das Vertauschen der Gruppen Länder, Gemeinden und Vorsitzende des Bundesrates gleichbedeutend, weil jede dieser Gruppen zwei Mitglieder hat.
 
@@ -273,8 +273,9 @@ inductive Verantwortung where
   | niemals
   /-- Nur vom Nationalrat verantwortlich zu machen (Satz 2, erster Halbsatz). -/
   | nurNationalrat
-  /-- Behördliche Verfolgung ist möglich (Satz 2, zweiter Halbsatz: Verleumdung oder Informationsordnung). -/
-  | behoerdlicheVerfolgungMoeglich
+  /-- Nur die Beschränkung des Abs 1 Satz 2 (nur der Nationalrat) entfällt (zweiter Halbsatz: Verleumdung oder Informationsordnung). Die außerberufliche Immunität (Abs 2 bis 6) bleibt: Die
+      Verfolgung bedarf nach Abs 3 der Zustimmung des Nationalrates, wenn der Zusammenhang mit der politischen Tätigkeit nicht offensichtlich fehlt. -/
+  | beruflicheBeschraenkungEntfaellt
   /-- Abs 1 regelt den Fall nicht (die Handlung geschah nicht „in diesem Beruf“); die außerberufliche Immunität (Abs 2 bis 6) bleibt zu prüfen. -/
   | nichtGeregelt
   /-- Es hängt davon ab, ob die Handlung „in diesem Beruf“ geschah (offene Wertung). -/
@@ -294,7 +295,7 @@ def verantwortung (h : Handlung) (beruf : Wertung) (v : Verfolgung) : Verantwort
     | .abstimmung => .niemals
     | .aeusserung =>
       match v with
-      | .verleumdung | .informationsordnung => .behoerdlicheVerfolgungMoeglich
+      | .verleumdung | .informationsordnung => .beruflicheBeschraenkungEntfaellt
       | .sonstige => .nurNationalrat
   | offen =>
     match h with
@@ -308,8 +309,8 @@ theorem abstimmung_niemals (v : Verfolgung) : verantwortung .abstimmung (inDiese
 /-- Äußerungen im Plenum: nur der Nationalrat, außer bei Verleumdung und Informationsordnung (beide Seiten). -/
 theorem aeusserung_faelle :
     verantwortung .aeusserung (inDiesemBeruf .plenum) .sonstige = .nurNationalrat ∧
-    verantwortung .aeusserung (inDiesemBeruf .ausschuss) .verleumdung = .behoerdlicheVerfolgungMoeglich ∧
-    verantwortung .aeusserung (inDiesemBeruf .plenum) .informationsordnung = .behoerdlicheVerfolgungMoeglich ∧
+    verantwortung .aeusserung (inDiesemBeruf .ausschuss) .verleumdung = .beruflicheBeschraenkungEntfaellt ∧
+    verantwortung .aeusserung (inDiesemBeruf .plenum) .informationsordnung = .beruflicheBeschraenkungEntfaellt ∧
     verantwortung .aeusserung (inDiesemBeruf .sonstiger) .sonstige = .offen := by decide
 
 /-- OGH RS0053459 und RS0113402: Die Wiederholung einer Äußerung auf einer Pressekonferenz (Massenmedien) ist nicht beruflich geschützt, gleich was verfolgt wird;
@@ -379,10 +380,12 @@ def zustimmungsfristTage : Nat := 56
 def zustimmungsfristEnde (frei : Datum → Bool) (ersuchen : Datum) : Datum :=
   GOGNR.Fristen.endeTageMitHemmung frei ersuchen zustimmungsfristTage
 
-/-- Art 57 Abs 4 Satz 1 zweiter Halbsatz: Der Präsident hat das Ersuchen spätestens am vorletzten Tag der Frist zur Abstimmung zu stellen.
+/-- Art 57 Abs 4 Satz 1 zweiter Halbsatz: Der Präsident hat das Ersuchen spätestens am vorletzten Tag der Frist zur Abstimmung zu stellen. Der vorletzte Tag der Frist ist der vorletzte
+    zählende Tag: Die tagungsfreie Zeit (`frei`) hemmt die Frist, ein Tag in ihr ist kein Tag der Frist. Das Modell zählt einen Tag weniger als bis zum Fristende
+    (`zustimmungsfristEnde`), nicht den Kalendervortag des Fristendes.
     @key art57/abs4/satz1 -/
 def spaetesteAbstimmung (frei : Datum → Bool) (ersuchen : Datum) : Datum :=
-  Datum.vortag (zustimmungsfristEnde frei ersuchen)
+  GOGNR.Fristen.endeTageMitHemmung frei ersuchen (zustimmungsfristTage - 1)
 
 /-- Der Stand der Zustimmung. -/
 inductive Zustimmung where
@@ -421,6 +424,18 @@ theorem zustimmungsfrist_grenze :
 theorem zustimmungsfrist_tagungsfrei :
     zustimmungsfristEnde GOGNR.Fristen.sommerpause ⟨2027, 7, 20⟩ = ⟨2027, 11, 9⟩ ∧
     zustimmungsfristEnde (fun _ => false) ⟨2027, 7, 20⟩ = ⟨2027, 9, 14⟩ := by
+  decide +kernel
+
+/-- Die Hemmung wirkt auch auf den vorletzten Tag: Ersuchen am 21. Mai 2027 mit der Sommerpause (16. Juli bis 14. September) als tagungsfreier Zeit: Das Fristende ist der 15. September, der
+    vorletzte zählende Tag der 15. Juli (nicht der 14. September, der in die tagungsfreie Zeit fällt). Ein Ersuchen am 20. Juli (Beginn in der Pause): Fristende 9. November, vorletzter Tag
+    8. November. Ein Ersuchen nach der Pause (1. Oktober 2027): Fristende 26. November, vorletzter Tag 25. November, wie ohne Pause. -/
+theorem spaetesteAbstimmung_hemmung :
+    zustimmungsfristEnde GOGNR.Fristen.sommerpause ⟨2027, 5, 21⟩ = ⟨2027, 9, 15⟩ ∧
+    spaetesteAbstimmung GOGNR.Fristen.sommerpause ⟨2027, 5, 21⟩ = ⟨2027, 7, 15⟩ ∧
+    spaetesteAbstimmung GOGNR.Fristen.sommerpause ⟨2027, 7, 20⟩ = ⟨2027, 11, 8⟩ ∧
+    zustimmungsfristEnde GOGNR.Fristen.sommerpause ⟨2027, 10, 1⟩ = ⟨2027, 11, 26⟩ ∧
+    spaetesteAbstimmung GOGNR.Fristen.sommerpause ⟨2027, 10, 1⟩ = ⟨2027, 11, 25⟩ ∧
+    spaetesteAbstimmung (fun _ => false) ⟨2027, 5, 21⟩ = ⟨2027, 7, 15⟩ := by
   decide +kernel
 
 /-- Art 57 Abs 5 Satz 1: Wurde ein Abgeordneter auf frischer Tat bei Verübung eines Verbrechens ergriffen und verhaftet, hat die Behörde dem Präsidenten des Nationalrates sogleich die
@@ -599,23 +614,29 @@ theorem bezugsanteil_faelle :
 theorem bezugsanteil_unter_grenze (d : Dienststellung) (l : Nat) (n : Nat) (h : bezugsanteilVH d l = some n) : n ≤ hoechstanteilVH d := by
   cases d <;> simp [bezugsanteilVH, hoechstanteilVH] at h ⊢ <;> (try omega)
 
-/-- Art 59a Abs 3 Satz 1: Kann der Bedienstete am bisherigen Arbeitsplatz nicht eingesetzt werden, kann ihm eine zumutbar gleichwertige Tätigkeit zugewiesen werden, mit seiner
-    Zustimmung auch eine nicht gleichwertige. Ob die Zuweisung den Anspruch erfüllt (`ja`), ob sie nicht zulässig ist (`nein`: nicht gleichwertig und ohne Zustimmung) oder offen ist.
-    Feststehend schlägt offen: Mit Zustimmung ist auch die nicht gleichwertige Tätigkeit zulässig.
+/-- Art 59a Abs 3 Satz 1: Kann der Bedienstete wegen der Ausübung seines Mandates an seinem bisherigen Arbeitsplatz nicht eingesetzt werden (`kannNichtEingesetztWerden`), kann ihm eine zumutbar
+    gleichwertige Tätigkeit zugewiesen werden, mit seiner Zustimmung auch eine nicht gleichwertige. Das Ergebnis sagt, ob die Zuweisung vom Satz getragen ist (`ja`); wo die Voraussetzung nicht
+    vorliegt oder die Tätigkeit weder gleichwertig ist noch zugestimmt wurde, regelt der Satz den Fall nicht (`offen`, kein `nein`: Der Satz verbietet nichts, er begründet die Möglichkeit).
+    Feststehend schlägt offen: Mit Zustimmung ist auch die nicht gleichwertige Tätigkeit getragen.
     @key art59a/abs3/satz1 -/
-def zuweisungZulaessig (zumutbarGleichwertig : Wertung) (zustimmung : Bool) : Wertung :=
-  if zustimmung then ja else zumutbarGleichwertig
+def zuweisungGetragen (kannNichtEingesetztWerden : Bool) (zumutbarGleichwertig : Wertung) (zustimmung : Bool) : Wertung :=
+  if !kannNichtEingesetztWerden then offen
+  else if zustimmung then ja
+  else match zumutbarGleichwertig with
+    | ja => ja
+    | _ => offen
 
-/-- Mit Zustimmung ist jede Zuweisung zulässig, ohne Zustimmung nur die zumutbar gleichwertige. -/
-theorem zuweisung_zulaessig_faelle :
-    zuweisungZulaessig nein true = ja ∧ zuweisungZulaessig nein false = nein ∧ zuweisungZulaessig ja false = ja ∧ zuweisungZulaessig offen false = offen ∧
-    zuweisungZulaessig offen true = ja := by decide
+/-- Die Zuweisung ist nur getragen, wenn der Bedienstete am bisherigen Arbeitsplatz nicht eingesetzt werden kann; dann mit Zustimmung jede, sonst nur die zumutbar gleichwertige. -/
+theorem zuweisung_getragen_faelle :
+    zuweisungGetragen true nein true = ja ∧ zuweisungGetragen true nein false = offen ∧ zuweisungGetragen true ja false = ja ∧
+    zuweisungGetragen true offen false = offen ∧ zuweisungGetragen true offen true = ja ∧
+    zuweisungGetragen false ja true = offen ∧ zuweisungGetragen false ja false = offen := by decide
 
 /-- Art 59a Abs 3 Satz 2: Die Dienstbezüge richten sich nach der tatsächlich ausgeübten Tätigkeit, nicht nach der bisherigen.
     @key art59a/abs3/satz2 -/
 def massgeblicheTaetigkeit {α : Type} (tatsaechlich _bisherige : α) : α := tatsaechlich
 
-/-- Die bisherige Tätigkeit ist unerheblich. -/
+/-- Die bisherige Tätigkeit ist unerheblich. Dokumentation des Textes, kein Rechenwert: Der Beweis ist `rfl`, weil der Parameter nicht gelesen wird. -/
 theorem bisherige_taetigkeit_unerheblich {α : Type} (t b b' : α) : massgeblicheTaetigkeit t b = massgeblicheTaetigkeit t b' := rfl
 
 /-! ### Art 59b: Kommission zur Kontrolle der Bezüge -/
@@ -662,11 +683,33 @@ theorem mitgliederzahl_faelle :
 
 /-- Art 59b Abs 1 Satz 1 und Schlussteil Satz 1: Die Kommission wird bei der Parlamentsdirektion eingerichtet; die Mitglieder gemäß Z 3 bis 5 ernennt der Bundespräsident, die
     der Z 1 und 2 werden namhaft gemacht.
-    @key art59b/abs1/satz1
-    @key art59b/abs1/s1/satz1 -/
+    @key art59b/abs1/satz1 -/
 def vomBundespraesidentenZuErnennen : Gruppe → Bool
   | .praesidentenNationalrat | .vorsitzenderBundesrat => false
   | .laender | .gemeinden | .richter => true
+
+/-- Wessen Vorschlag die Bundesregierung bei der Ernennung binden kann (Art 59b Abs 1 Schlussteil Satz 1). -/
+inductive Vorschlagsgeber where
+  /-- Der gemeinsame Vorschlag der Landeshauptleute (Z 3). -/
+  | landeshauptleute
+  /-- Der Vorschlag des Österreichischen Gemeindebundes (Z 4). -/
+  | gemeindebund
+  /-- Der Vorschlag des Österreichischen Städtebundes (Z 4). -/
+  | staedtebund
+  deriving DecidableEq, Repr
+
+/-- Art 59b Abs 1 Schlussteil Satz 1: Die Bundesregierung ist bei ihren Vorschlägen (Art 67) im Falle der Z 3 an einen gemeinsamen Vorschlag der Landeshauptleute und im Falle der Z 4 an einen
+    Vorschlag des Gemeindebundes und an einen Vorschlag des Städtebundes gebunden. Für Z 5 nennt der Satz keine Bindung (leere Liste: der Satz bindet nicht, er verbietet nichts).
+    @key art59b/abs1/s1/satz1 -/
+def bindendeVorschlaege : Gruppe → List Vorschlagsgeber
+  | .laender => [.landeshauptleute]
+  | .gemeinden => [.gemeindebund, .staedtebund]
+  | .praesidentenNationalrat | .vorsitzenderBundesrat | .richter => []
+
+/-- Z 3 braucht einen Vorschlag, Z 4 zwei; für Z 1, 2 und 5 nennt der Satz keine Bindung. -/
+theorem bindung_faelle :
+    bindendeVorschlaege .laender = [.landeshauptleute] ∧ bindendeVorschlaege .gemeinden = [.gemeindebund, .staedtebund] ∧
+    bindendeVorschlaege .richter = [] ∧ bindendeVorschlaege .praesidentenNationalrat = [] ∧ bindendeVorschlaege .vorsitzenderBundesrat = [] := by decide
 
 /-- Art 59b Abs 1 Schlussteil Satz 2 und 3, Z 5: Die Voraussetzungen der Mitgliedschaft in der Kommission: Die Mitglieder der Z 1 bis 4 müssen früher eine Funktion im Sinne des
     Art 19 Abs 2 ausgeübt haben; das Mitglied der Z 5 früher ein richterliches Amt; Mitglied kann nicht sein, wer einen Beruf mit Erwerbsabsicht ausübt. Ob die Person bestellt ist,
@@ -794,7 +837,7 @@ theorem drittel_und_ausserdienst :
 theorem immunitaetsende_spaeter :
     immunitaetsende ⟨2027, 11, 9⟩ (some ⟨2027, 12, 31⟩) = ⟨2027, 12, 31⟩ ∧ immunitaetsende ⟨2027, 11, 9⟩ (some ⟨2027, 10, 1⟩) = ⟨2027, 11, 9⟩ := by decide +kernel
 
-/-- Die bisherige Tätigkeit ändert die maßgebliche nicht: Die tatsächliche zählt. -/
+/-- Die bisherige Tätigkeit ändert die maßgebliche nicht: Die tatsächliche zählt (Dokumentation an Zahlen, kein Rechenwert). -/
 theorem massgebliche_faelle : massgeblicheTaetigkeit (1 : Nat) 2 = 1 ∧ massgeblicheTaetigkeit (2 : Nat) 1 = 2 := ⟨rfl, rfl⟩
 
 end AustrianLawLean.BVG.Mandatare

@@ -52,7 +52,7 @@ Keine als Spannung geführt. Wortlautfragen:
 ## Befunde
 
 * **Form der Akte (`Regierungsbildung.vorschlagFuer`, `Regierungsbildung.gegenzeichnungFuer`, `Regierungsbildung.formvoraussetzungen`, `Regierungsbildung.formvoraussetzungen_faelle`, `Regierungsbildung.entlassung_ohne_gegenzeichnung`, `Regierungsbildung.ernennung_neubestellter`):** Alle Akte brauchen den Vorschlag der Bundesregierung oder des ermächtigten Bundesministers und die Gegenzeichnung, soweit nicht anderes bestimmt ist; die Ernennung eines Mitglieds geschieht auf Vorschlag des Bundeskanzlers, die Entlassung des Bundeskanzlers oder der Regierung ohne Vorschlag, die Entlassung ohne Gegenzeichnung; für drei Akte der Präsidentschaftskanzlei gilt Art 67 nicht; fehlt eine verlangte Form, ist das Ergebnis `nein`, fehlt nur der im Text nicht genannte Vorschlag, `offen`.
-* **Wählbarkeit und Vorstellung (`Regierungsbildung.ernennbar`, `Regierungsbildung.ernennbar_zugehoerigkeit_unerheblich`, `Regierungsbildung.vorstellungFristTage`, `Regierungsbildung.vorstellungEinzuberufen`, `Regierungsbildung.zusammentrittFristgerecht`, `Regierungsbildung.zusammentritt_grenze`, `Regierungsbildung.vorstellung_faelle`):** Ernennbar ist, wer zum Nationalrat wählbar ist, gleich ob er ihm angehört; tagt der Nationalrat nicht, ist er zur Vorstellung einzuberufen; er hat binnen sieben Tagen zusammenzutreten.
+* **Wählbarkeit und Vorstellung (`Regierungsbildung.ernennbar`, `Regierungsbildung.ernennbar_zugehoerigkeit_unerheblich`, `Regierungsbildung.vorstellungFristTage`, `Regierungsbildung.vorstellungEinzuberufen`, `Regierungsbildung.zusammentrittFristgerecht`, `Regierungsbildung.zusammentritt_grenze`, `Regierungsbildung.vorstellung_faelle`, `Regierungsbildung.zuordnung_faelle`):** Ernennbar ist, wer zum Nationalrat wählbar ist, gleich ob er ihm angehört; tagt der Nationalrat nicht, ist er zur Vorstellung einzuberufen; er hat binnen sieben Tagen zusammenzutreten.
 * **Fortführung der Verwaltung (`Regierungsbildung.betrauungMoeglich`, `Regierungsbildung.vorsitzMoeglich`, `Regierungsbildung.betrauung_faelle`, `Regierungsbildung.ministerVerantwortung`, `Regierungsbildung.beauftragter_wie_bundesminister`):** Mitglieder der scheidenden Regierung können betraut werden, beigegebene Staatssekretäre und leitende Beamte des Ministeriums gleichfalls; über andere sagt der Text nichts; der Vorsitz in der einstweiligen Bundesregierung bei Ausscheiden der gesamten Regierung; der Beauftragte trägt die Verantwortung eines Bundesministers.
 * **Angelobung (`Regierungsbildung.angelobungVorAntritt`, `Regierungsbildung.angelobung_faelle`, `Regierungsbildung.beteuerung_unerheblich`, `Regierungsbildung.bestallungsurkundeRichtig`, `Regierungsbildung.bestallungsurkunde_faelle`):** Die Angelobung geht dem Amtsantritt voraus; eine religiöse Beteuerung ändert nichts; die Bestallungsurkunde trägt den Tag der Angelobung und die Gegenzeichnung des neubestellten Bundeskanzlers.
 
@@ -194,7 +194,7 @@ theorem ernennung_neubestellter :
     @key art70/abs2 -/
 def ernennbar (_gehoertDemNationalratAn waehlbarZumNationalrat : Bool) : Bool := waehlbarZumNationalrat
 
-/-- Die Zugehörigkeit zum Nationalrat ändert nichts; die Wählbarkeit entscheidet. -/
+/-- Die Zugehörigkeit zum Nationalrat ändert nichts; die Wählbarkeit entscheidet. Dokumentation des Textes (Beweis `rfl`, der Parameter wird nicht gelesen); die Wirkung prüft `Regierungsbildung.zuordnung_faelle`. -/
 theorem ernennbar_zugehoerigkeit_unerheblich (w : Bool) : ernennbar true w = ernennbar false w := rfl
 
 /-- Die Frist von einer Woche (sieben Tage). -/
@@ -311,7 +311,7 @@ theorem angelobung_faelle (b : Bool) :
     angelobungVorAntritt .sonstiger ⟨2027, 12, 1⟩ ⟨2027, 12, 2⟩ b = offen := by
   cases b <;> decide
 
-/-- Die Beifügung einer religiösen Beteuerung ist unerheblich. -/
+/-- Die Beifügung einer religiösen Beteuerung ist unerheblich. Dokumentation des Textes (Beweis `rfl`, der Parameter wird nicht gelesen); die Wirkung auf das Ergebnis prüft `Regierungsbildung.angelobung_faelle`. -/
 theorem beteuerung_unerheblich (r : Rolle) (a b : Datum) :
     angelobungVorAntritt r a b true = angelobungVorAntritt r a b false := rfl
 

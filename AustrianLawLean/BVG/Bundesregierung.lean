@@ -72,9 +72,9 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 Keine als Spannung geführt. Wortlautfragen ohne Rechtsprechung:
 * Art 69 Abs 3 Satz 1 „einstimmig“: Ob eine Enthaltung die Einstimmigkeit hindert, sagt der Text nicht; das Modell führt beide Lesarten (`Bundesregierung.Lesart`, `Bundesregierung.beschluss_faelle`).
 * Art 69 Abs 2 Satz 2 „dienstältestes“ Mitglied: Das Modell nimmt die Dauer der Mitgliedschaft in der Bundesregierung in Tagen (Annahme in `Bundesregierung.Mitglied`); bei gleichem Dienstalter das an Jahren älteste.
-* Art 74 Abs 2 Satz 1 „die Hälfte der Mitglieder“: Das Modell liest „mindestens die Hälfte“ (91,5 aufgerundet auf 92 von 183; `Bundesregierung.vertrauenVersagt`, `Bundesregierung.vertrauen_grenzen`); die Mehrheit sagt Art 74 nicht, das Modell nimmt Art 31 (Annahme).
+* Art 74 Abs 2 Satz 1 „die Hälfte der Mitglieder“: Das Modell liest „mindestens die Hälfte“ (91,5 aufgerundet auf 92 von 183; `Bundesregierung.vertrauenVersagt`, `Bundesregierung.vertrauen_grenzen`); die Mehrheit sagt Art 74 nicht, sie folgt unmittelbar aus Art 31 (Art 31 gilt, soweit das B-VG nichts anderes bestimmt; Art 74 Abs 2 bestimmt nur die Anwesenheit; den zweiten Vorbehalt des Art 31, die Geschäftsordnung, prüft das Modell nicht). Bei einer geraden Mitgliederzahl unterscheiden sich „die Hälfte“ und „mehr als die Hälfte“ (Art 76): `Bundesregierung.haelfte_gegen_mehr_als_haelfte`, mit der Mitgliederzahl als Parameter in `Bundesregierung.vertrauenVersagtBei`.
 * Art 74 Abs 2 Satz 2 „Werktag“: Montag bis Samstag oder Montag bis Freitag (`Bundesregierung.WerktagLesart`, `Bundesregierung.werktag_lesarten`); der Feiertag ist Parameter.
-* Art 76 Abs 2: Die Mehrheit nennt der Text nicht; das Modell nimmt Art 31 (Annahme in `Bundesregierung.anklageBeschlossen`).
+* Art 76 Abs 2: Die Mehrheit nennt der Text nicht; sie folgt unmittelbar aus Art 31 (`Bundesregierung.anklageBeschlossen`, mit Mitgliederzahl als Parameter in `Bundesregierung.anklageBeschlossenBei`).
 * Art 73 Abs 3 „Bundesminister“ gegenüber „Mitglied der Bundesregierung“: Das Modell folgt der Unterscheidung des Textes (`Bundesregierung.stimmrechtUebertragbar`).
 
 ## Befunde
@@ -82,11 +82,11 @@ Keine als Spannung geführt. Wortlautfragen ohne Rechtsprechung:
 * **Zusammensetzung und Vertretung (`Bundesregierung.mitgliedDerBundesregierung`, `Bundesregierung.vorsitz`, `Bundesregierung.zusammensetzung_faelle`, `Bundesregierung.vertreterDesBundeskanzlers`, `Bundesregierung.vertreter_faelle`, `Bundesregierung.vertreter_nicht_verhindert`):** Bundeskanzler, Vizekanzler und die übrigen Bundesminister bilden die Regierung, der Staatssekretär gehört nicht dazu; der Vizekanzler vertritt, sind beide verhindert, das dienstälteste, bei gleichem Dienstalter das an Jahren älteste nicht verhinderte Mitglied.
 * **Beschlussfassung (`Bundesregierung.beschlussfaehig`, `Bundesregierung.einstimmig`, `Bundesregierung.beschlossen`, `Bundesregierung.beschluss_faelle`):** Beschlussfähig, wenn mehr als die Hälfte der Mitglieder anwesend ist (im Umlauf keine Anwesenheit nötig); einstimmig in zwei Lesarten.
 * **Vertretung der Bundesminister (`Bundesregierung.auftragVoraussetzungen`, `Bundesregierung.auftrag_faelle`, `Bundesregierung.einvernehmen_unter_obersten_organen`, `Bundesregierung.kenntnisAn`, `Bundesregierung.vertreterVerantwortung`, `Bundesregierung.vertreter_wie_bundesminister`, `Bundesregierung.ratsbefugnisUebertragbar`, `Bundesregierung.wahrnehmungImParlament`, `Bundesregierung.stimmrechtUebertragbar`, `Bundesregierung.stimmrecht_faelle`, `Bundesregierung.uebertragung_faelle`):** Der Auftrag braucht Verhinderung, Einvernehmen und Kenntnisgabe; ein Aufenthalt in der Union ist keine Verhinderung; der Vertreter trägt dieselbe Verantwortung; das Stimmrecht ist nur einem Bundesminister übertragbar, der niemanden vertritt und noch keines erhalten hat.
-* **Vertrauen (`Bundesregierung.vertrauenVersagt`, `Bundesregierung.vertrauen_grenzen`, `Bundesregierung.vertrauen_staerker_als_art31`, `Bundesregierung.enthebungGeboten`, `Bundesregierung.enthebungAufWunschOderGesetz`, `Bundesregierung.enthebung_faelle`, `Bundesregierung.istWerktag`, `Bundesregierung.naechsterWerktag`, `Bundesregierung.zweitnaechsterWerktag`, `Bundesregierung.vertagung`, `Bundesregierung.vertagung_faelle`):** Die Anwesenheit der Hälfte der Mitglieder und eine Mehrheit der Stimmen; die Abstimmung wird auf Verlangen eines Fünftels auf den zweitnächsten Werktag vertagt, eine zweite Vertagung nur durch Beschluss.
+* **Vertrauen (`Bundesregierung.vertrauenVersagt`, `Bundesregierung.vertrauenVersagtBei`, `Bundesregierung.anklageBeschlossenBei`, `Bundesregierung.haelfte_gegen_mehr_als_haelfte`, `Bundesregierung.einstimmig_und_anklage_faelle`, `Bundesregierung.vertrauen_grenzen`, `Bundesregierung.vertrauen_staerker_als_art31`, `Bundesregierung.enthebungGeboten`, `Bundesregierung.enthebungAufWunschOderGesetz`, `Bundesregierung.enthebung_faelle`, `Bundesregierung.istWerktag`, `Bundesregierung.naechsterWerktag`, `Bundesregierung.zweitnaechsterWerktag`, `Bundesregierung.vertagung`, `Bundesregierung.vertagung_faelle`):** Die Anwesenheit der Hälfte der Mitglieder und eine Mehrheit der Stimmen; die Abstimmung wird auf Verlangen eines Fünftels auf den zweitnächsten Werktag vertagt, eine zweite Vertagung nur durch Beschluss.
 * **Teilnahme und Verantwortlichkeit (`Bundesregierung.teilnahmeberechtigt`, `Bundesregierung.anwesenheitVerlangbar`, `Bundesregierung.teilnahme_faelle`, `Bundesregierung.verantwortlichDemNationalrat`, `Bundesregierung.verantwortung_wie_art71`, `Bundesregierung.anklageBeschlossen`, `Bundesregierung.anklage_grenzen`):** Teilnahme an allen Verhandlungen, außer im ständigen Unterausschuss und in Untersuchungsausschüssen ohne Einladung; Anklage mit mehr als der Hälfte der Mitglieder anwesend.
 * **Ministerien und Staatssekretäre (`Bundesregierung.leitungMoeglich`, `Bundesregierung.leitung_faelle`, `Bundesregierung.stellungZustaendigerMinister`, `Bundesregierung.sachliche_leitung_faelle`, `Bundesregierung.wahrnehmungDurchStaatssekretaer`, `Bundesregierung.aktFuerStaatssekretaer`, `Bundesregierung.staatssekretaer_wie_minister`, `Bundesregierung.betrauungMitAufgaben`, `Bundesregierung.weisungsgebunden`, `Bundesregierung.weisungsbindung_unveraendert`, `Bundesregierung.staatssekretaer_faelle`):** Ein Bundesminister leitet in der Regel ein Ministerium, zwei nur ausnahmsweise; die Übertragung der sachlichen Leitung lässt die Zugehörigkeit zum Bundeskanzleramt unberührt; der Staatssekretär wird wie ein Bundesminister bestellt und bleibt weisungsgebunden.
 
-**Annahmen:** (1) Dienstalter ist die Dauer der Mitgliedschaft in Tagen. (2) Für Art 74 und 76 gilt die Mehrheit des Art 31. (3) Der Feiertag ist Parameter. (4) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `offen` oder `none`.
+**Annahmen:** (1) Dienstalter ist die Dauer der Mitgliedschaft in Tagen. (2) Der Feiertag ist Parameter. (3) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `offen` oder `none`.
 
 **Mutationstest:** Gleichbedeutende Mutanten: In `Bundesregierung.vertrauenVersagt` und `Bundesregierung.anklageBeschlossen` ist `<` statt `≤` für die Zahl der Mitglieder gleichbedeutend, weil 183 ungerade ist; in `Bundesregierung.naechsterWerktag` ändert die Suchweite von 9 bis 11 Tagen nichts, weil höchstens drei Tage in Folge keine Werktage sind. Der Satz `Bundesregierung.einvernehmen_unter_obersten_organen` hängt nur an `Vollziehung.einvernehmenZulaessig`, einer Definition eines anderen Moduls.
 
@@ -396,10 +396,14 @@ theorem uebertragung_faelle :
 /-! ### Art 74: Misstrauen -/
 
 /-- Art 74 Abs 2 Satz 1: Zu einem Beschluss des Nationalrates, mit dem das Vertrauen versagt wird, ist die Anwesenheit der Hälfte der Mitglieder erforderlich. „Die Hälfte“ lesen wir als mindestens die Hälfte
-    (bei 183 Mitgliedern 92). Die Mehrheit regelt Art 74 nicht; es gilt Art 31 (mehr Ja- als Nein-Stimmen, siehe `Gesetzgebung.beschlussEinfach`), nur die Anwesenheit ist verschärft (Annahme).
+    (bei 183 Mitgliedern 92). Die Mehrheit regelt Art 74 nicht; es gilt Art 31 (mehr Ja- als Nein-Stimmen, siehe `Gesetzgebung.beschlussEinfach`), nur die Anwesenheit ist verschärft.
     @key art74/abs2/satz1 -/
+def vertrauenVersagtBei (mitglieder anwesend ja nein : Nat) : Bool :=
+  decide (mitglieder ≤ 2 * anwesend ∧ nein < ja ∧ ja + nein ≤ anwesend)
+
+/-- Art 74 Abs 2 Satz 1 für den Nationalrat mit seiner Mitgliederzahl (`Verfassungsgesetz.mitglieder`). -/
 def vertrauenVersagt (anwesend ja nein : Nat) : Bool :=
-  decide (Verfassungsgesetz.mitglieder ≤ 2 * anwesend ∧ nein < ja ∧ ja + nein ≤ anwesend)
+  vertrauenVersagtBei Verfassungsgesetz.mitglieder anwesend ja nein
 
 /-- Grenzfälle bei 183 Mitgliedern: 91 Anwesende genügen nicht, 92 schon; gleich viele Ja- wie Nein-Stimmen genügen nicht. -/
 theorem vertrauen_grenzen :
@@ -531,10 +535,21 @@ theorem verantwortung_wie_art71 (r : Regierungsbildung.Rolle) : verantwortlichDe
   cases r <;> rfl
 
 /-- Art 76 Abs 2: Zu einem Beschluss, mit dem eine Anklage gemäß Art 142 erhoben wird, bedarf es der Anwesenheit von mehr als der Hälfte der Mitglieder. Die Mehrheit nennt Art 76 nicht; es gilt Art 31
-    (Annahme: mehr Ja- als Nein-Stimmen).
+    (mehr Ja- als Nein-Stimmen, Art 31).
     @key art76/abs2 -/
+def anklageBeschlossenBei (mitglieder anwesend ja nein : Nat) : Bool :=
+  decide (mitglieder < 2 * anwesend ∧ nein < ja ∧ ja + nein ≤ anwesend)
+
+/-- Art 76 Abs 2 für den Nationalrat mit seiner Mitgliederzahl (`Verfassungsgesetz.mitglieder`). -/
 def anklageBeschlossen (anwesend ja nein : Nat) : Bool :=
-  decide (Verfassungsgesetz.mitglieder < 2 * anwesend ∧ nein < ja ∧ ja + nein ≤ anwesend)
+  anklageBeschlossenBei Verfassungsgesetz.mitglieder anwesend ja nein
+
+/-- Bei einer geraden Mitgliederzahl (10) unterscheiden sich „die Hälfte“ (Art 74 Abs 2: 5 Anwesende genügen) und „mehr als die Hälfte“ (Art 76 Abs 2: 5 genügen nicht, 6 schon). Die Mehrheit ist
+    in beiden Fällen dieselbe (mehr Ja- als Nein-Stimmen). -/
+theorem haelfte_gegen_mehr_als_haelfte :
+    vertrauenVersagtBei 10 5 3 2 = true ∧ vertrauenVersagtBei 10 4 3 1 = false ∧
+    anklageBeschlossenBei 10 5 3 2 = false ∧ anklageBeschlossenBei 10 6 4 2 = true ∧
+    vertrauenVersagtBei 10 5 2 3 = false ∧ anklageBeschlossenBei 10 6 3 3 = false := by decide
 
 /-- Grenzfälle bei 183 Mitgliedern: 91 Anwesende genügen nicht, 92 schon (mehr als die Hälfte). -/
 theorem anklage_grenzen :

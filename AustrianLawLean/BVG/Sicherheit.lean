@@ -69,7 +69,7 @@ Keine als Spannung geführt. Wortlautfragen:
 * **Wachkörper (`Sicherheit.istWachkoerper`, `Sicherheit.wachkoerper_faelle`, `Sicherheit.errichtungZulaessig`, `Sicherheit.errichtung_faelle`):** Ein Wachkörper hat eines der drei Merkmale und polizeilichen Charakter; die ausdrücklich genannten Gruppen zählen nicht dazu; in Gemeinden mit Landespolizeidirektion als Behörde erster Instanz dürfen Länder und Gemeinden keinen Wachkörper errichten.
 * **Bundesheer (`Sicherheit.aufgabeDesBundesheeres`, `Sicherheit.aufgabe_faelle`, `Sicherheit.selbstaendigesEinschreiten`, `Sicherheit.einschreiten_faelle`, `Sicherheit.inhaber`, `Sicherheit.heeresbefugnisse_faelle`):** Die militärische Landesverteidigung ist immer Aufgabe, die weiteren Zwecke nur auf Inanspruchnahme durch die zivile Gewalt; selbständiges Einschreiten nur bei Angriff oder Widerstand oder bei höherer Gewalt mit drohendem nicht wieder gutzumachendem Schaden; Oberbefehl beim Bundespräsidenten, Befehlsgewalt beim Bundesminister.
 
-**Annahmen:** (1) Das Einschreiten der zuständigen Behörde und das Wehrgesetz sind Eingaben. (2) Für den Bund als Errichter nach Art 78d Abs 2 sagt der Text nichts. (3) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `offen` oder `none`.
+**Annahmen:** (1) Das Einschreiten der zuständigen Behörde und das Wehrgesetz sind Eingaben. (2) Für den Bund als Errichter nach Art 78d Abs 2 sagt der Text nichts. (3) Wertungen sind `Wertung` oder `Option`; wo der Text schweigt, `offen` oder `none` (so ohne Gefährdung bei Art 78a Abs 2 und ohne Merkmal bei Art 78b Abs 3).
 
 ## Nicht modelliert
 
@@ -144,24 +144,24 @@ inductive Gefaehrdung where
   deriving DecidableEq, Repr
 
 /-- Art 78a Abs 2: Sind Leben, Gesundheit, Freiheit oder Eigentum von Menschen gegenwärtig gefährdet oder steht eine solche Gefährdung unmittelbar bevor, sind die Sicherheitsbehörden ungeachtet der Zuständigkeit einer
-    anderen Behörde bis zum Einschreiten der zuständigen Behörde zur ersten allgemeinen Hilfeleistung zuständig (`ja`). Die Zuständigkeit endet mit dem Einschreiten (`nein`); ohne Gefährdung besteht sie nicht (`nein`); für
+    anderen Behörde bis zum Einschreiten der zuständigen Behörde zur ersten allgemeinen Hilfeleistung zuständig (`ja`). Die Zuständigkeit endet mit dem Einschreiten (`nein`); ohne Gefährdung regelt der Absatz sie nicht (`offen`, andere Zuständigkeiten stehen im einfachen Recht); für
     andere Rechtsgüter sagt der Text nichts (`offen`). Feststehend schlägt offen: Schreitet die zuständige Behörde ein, ist das Ergebnis `nein`, auch bei einem anderen Rechtsgut.
     @key art78a/abs2 -/
 def ersteHilfeZustaendig (g : Rechtsgut) (gef : Gefaehrdung) (zustaendigeBehoerdeSchreitetEin : Bool) : Wertung :=
   if zustaendigeBehoerdeSchreitetEin then nein
   else
     match gef with
-    | .keine => nein
+    | .keine => offen
     | _ =>
       match g with
       | .sonstiges => offen
       | _ => ja
 
-/-- Grenzfälle: jedes der vier Rechtsgüter, gegenwärtig und unmittelbar bevorstehend; mit dem Einschreiten endet die Zuständigkeit; ohne Gefährdung keine; ein anderes Rechtsgut bleibt offen. -/
+/-- Grenzfälle: jedes der vier Rechtsgüter, gegenwärtig und unmittelbar bevorstehend; mit dem Einschreiten endet die Zuständigkeit; ohne Gefährdung regelt Abs 2 es nicht (`offen`); ein anderes Rechtsgut bleibt offen. -/
 theorem hilfeleistung_faelle :
     ersteHilfeZustaendig .leben .gegenwaertig false = ja ∧ ersteHilfeZustaendig .gesundheit .unmittelbarBevorstehend false = ja ∧
     ersteHilfeZustaendig .freiheit .gegenwaertig false = ja ∧ ersteHilfeZustaendig .eigentum .unmittelbarBevorstehend false = ja ∧
-    ersteHilfeZustaendig .leben .gegenwaertig true = nein ∧ ersteHilfeZustaendig .leben .keine false = nein ∧
+    ersteHilfeZustaendig .leben .gegenwaertig true = nein ∧ ersteHilfeZustaendig .leben .keine false = offen ∧
     ersteHilfeZustaendig .sonstiges .gegenwaertig false = offen ∧ ersteHilfeZustaendig .sonstiges .gegenwaertig true = nein := by decide
 
 /-! ### Art 78b bis 78d: Landespolizeidirektionen, Wachkörper -/
@@ -187,14 +187,16 @@ def bestellungNormgemaess (vomBundesministerInneres einvernehmenMitLandeshauptma
   vomBundesministerInneres && einvernehmenMitLandeshauptmann
 
 /-- Art 78b Abs 3: Jede staatspolitisch wichtige oder für die Aufrechterhaltung der öffentlichen Ruhe, Ordnung und Sicherheit im gesamten Land maßgebliche Weisung an einen Landespolizeidirektor hat der Bundesminister für Inneres
-    dem Landeshauptmann mitzuteilen (`ja`: mitzuteilen). Beide Merkmale sind Wertungen; ist eines erfüllt, ist mitzuteilen, sonst nicht (`nein`), solange keines feststeht, `offen`.
+    dem Landeshauptmann mitzuteilen (`ja`: mitzuteilen). Beide Merkmale sind Wertungen; ist eines erfüllt, ist mitzuteilen (`ja`). Liegt keines vor, besteht die Pflicht nach Abs 3 nicht, ob andere Weisungen mitzuteilen sind, sagt der Text nicht (`offen`).
     @key art78b/abs3 -/
 def mitteilungAnLandeshauptmann (staatspolitischWichtig massgeblichFuerGanzesLand : Wertung) : Wertung :=
-  oder staatspolitischWichtig massgeblichFuerGanzesLand
+  match oder staatspolitischWichtig massgeblichFuerGanzesLand with
+  | ja => ja
+  | _ => offen
 
-/-- Mitzuteilen ist bei jedem der beiden Merkmale; stehen beide fest nicht fest, nicht; feststehend schlägt offen. -/
+/-- Mitzuteilen ist bei jedem der beiden Merkmale; stehen beide fest nicht fest, regelt Abs 3 den Fall nicht (`offen`); feststehend schlägt offen. -/
 theorem mitteilung_faelle :
-    mitteilungAnLandeshauptmann ja nein = ja ∧ mitteilungAnLandeshauptmann nein ja = ja ∧ mitteilungAnLandeshauptmann nein nein = nein ∧
+    mitteilungAnLandeshauptmann ja nein = ja ∧ mitteilungAnLandeshauptmann nein ja = ja ∧ mitteilungAnLandeshauptmann nein nein = offen ∧
     mitteilungAnLandeshauptmann offen ja = ja ∧ mitteilungAnLandeshauptmann offen nein = offen ∧ mitteilungAnLandeshauptmann offen offen = offen := by decide
 
 /-- Beide Voraussetzungen der Bestellung sind nötig. -/
