@@ -11,26 +11,23 @@ Einkünfte aus der Einräumung von Leitungsrechten an Infrastrukturbetreiber und
 Das Modul ergänzt `EStG.Abzugsteuer` (Abzugsteuer bei beschränkter Steuerpflicht, §§ 99 bis 101): Die Haftung des Abzugsverpflichteten und die ausnahmsweise Vorschreibung an den Empfänger (Abs 6, Abs 10) haben denselben Wortlaut wie § 100 Abs 2 und 3, deshalb wird
 `Abzugsteuer.inanspruchnahme` wiederverwendet (Satz `vorschreibung_wie_paragraph_100`).
 
-**Zur Zählung der Schlüssel:** Die Gliederung der Dokumentnummer stellt den Abs 2 (Begriffe) und Abs 3 unter Abs 1 Z 2 ein: `p107/abs1/z2/z1/…` ist Abs 2 Z 1 („Infrastrukturbetreiber sind“) und `p107/abs1/z2/z2/…` Abs 2 Z 2 („Rechtsträger sind“).
-Diese Schlüssel stehen unverändert in den Tags; im Text heißen die Stellen Abs 2 Z 1 und Z 2.
-
 Zitate:
 * **§ 107 EStG 1988:**
   * § 107 Abs 1 Satz 1: „Einkünfte gemäß § 21, § 22, § 23, § 27, § 28 oder § 29 Z 3 in Zusammenhang mit“
   * § 107 Abs 1 Z 1: „dem einem Infrastrukturbetreiber gemäß Abs. 2 Z 1 eingeräumten Recht, Grund und Boden zur Errichtung und zum Betrieb von ober- oder unterirdischen Leitungen im öffentlichen Interesse (Abs. 3 Z 1) zu nutzen, sowie“
   * § 107 Abs 1 Z 2 Satz 1: „dem einem Rechtsträger gemäß Abs. 2 Z 2 eingeräumten Recht, Grund und Boden nach Maßgabe der Bestimmungen des Wasserrechtsgesetzes – WRG 1959, BGBl. Nr. 215/1959, zur Abwehr von Hochwasserschäden durch Retentionsflächen, Retentionsanlagen und Schutz- und Regulierungswasserbauten (Hochwasserschutzanlagen) im öffentlichen Interesse (Abs. 3 Z 2) zu nutzen,“
   * § 107 Abs 1 Schlussteil: „unterliegen einer Abzugsteuer und sind bei der Berechnung der Einkommensteuer des von der Rechtseinräumung unmittelbar betroffenen Grundstückseigentümers oder -bewirtschafters weder beim Gesamtbetrag der Einkünfte noch beim Einkommen (§ 2 Abs. 2) zu berücksichtigen, sofern nicht die Regelbesteuerung (Abs. 11) beantragt wird.“
-  * § 107 Abs 1 Z 2 Z 1 Satz 1: „Infrastrukturbetreiber sind:“
-  * § 107 Abs 1 Z 2 Z 1 lit a: „Elektrizitätsunternehmen (§ 7 Abs. 1 Z 11 Elektrizitätswirtschafts- und -organisationsgesetz 2010 – ElWOG 2010, BGBl. I Nr. 110/2010);“
-  * § 107 Abs 1 Z 2 Z 1 lit b: „Erdgasunternehmen (§ 7 Abs. 1 Z 16 Gaswirtschaftsgesetz 2011 – GWG 2011, BGBl. I Nr. 107/2011);“
-  * § 107 Abs 1 Z 2 Z 1 lit c: „dem Mineralrohstoffgesetz – MinroG, BGBl. I Nr. 38/1999, unterliegende Unternehmen, die Leitungsanlagen zum Zwecke des Transportes gasförmiger oder flüssiger Kohlenwasserstoffe betreiben;“
-  * § 107 Abs 1 Z 2 Z 1 lit d: „Fernwärmeversorgungsunternehmen; das sind Unternehmen, die zum Zwecke der entgeltlichen Versorgung Dritter Anlagen zur Erzeugung, Leitung und Verteilung von Fernwärme (Fernwärmeanlagen) betreiben.“
-  * § 107 Abs 1 Z 2 Z 2 Satz 1: „Rechtsträger gemäß Abs. 1 Z 2 sind:“
-  * § 107 Abs 1 Z 2 Z 2 lit a: „Gebietskörperschaften;“
-  * § 107 Abs 1 Z 2 Z 2 lit b: „Wassergenossenschaften (§§ 73 ff WRG 1959);“
-  * § 107 Abs 1 Z 2 Z 2 lit c: „Wasserverbände (§§ 87 ff WRG 1959);“
-  * § 107 Abs 1 Z 2 Z 2 lit d: „juristische Personen des Privatrechts, an denen eine Körperschaft gemäß lit. a bis c mehrheitlich beteiligt ist und deren Zweck die Errichtung oder der Betrieb einer Hochwasserschutzanlage ist;“
-  * § 107 Abs 1 Z 2 Z 2 lit e: „Elektrizitätsunternehmen (Z 1 lit. a).“
+  * § 107 Abs 2 Z 1 Satz 1: „Infrastrukturbetreiber sind:“
+  * § 107 Abs 2 Z 1 lit a: „Elektrizitätsunternehmen (§ 7 Abs. 1 Z 11 Elektrizitätswirtschafts- und -organisationsgesetz 2010 – ElWOG 2010, BGBl. I Nr. 110/2010);“
+  * § 107 Abs 2 Z 1 lit b: „Erdgasunternehmen (§ 7 Abs. 1 Z 16 Gaswirtschaftsgesetz 2011 – GWG 2011, BGBl. I Nr. 107/2011);“
+  * § 107 Abs 2 Z 1 lit c: „dem Mineralrohstoffgesetz – MinroG, BGBl. I Nr. 38/1999, unterliegende Unternehmen, die Leitungsanlagen zum Zwecke des Transportes gasförmiger oder flüssiger Kohlenwasserstoffe betreiben;“
+  * § 107 Abs 2 Z 1 lit d: „Fernwärmeversorgungsunternehmen; das sind Unternehmen, die zum Zwecke der entgeltlichen Versorgung Dritter Anlagen zur Erzeugung, Leitung und Verteilung von Fernwärme (Fernwärmeanlagen) betreiben.“
+  * § 107 Abs 2 Z 2 Satz 1: „Rechtsträger gemäß Abs. 1 Z 2 sind:“
+  * § 107 Abs 2 Z 2 lit a: „Gebietskörperschaften;“
+  * § 107 Abs 2 Z 2 lit b: „Wassergenossenschaften (§§ 73 ff WRG 1959);“
+  * § 107 Abs 2 Z 2 lit c: „Wasserverbände (§§ 87 ff WRG 1959);“
+  * § 107 Abs 2 Z 2 lit d: „juristische Personen des Privatrechts, an denen eine Körperschaft gemäß lit. a bis c mehrheitlich beteiligt ist und deren Zweck die Errichtung oder der Betrieb einer Hochwasserschutzanlage ist;“
+  * § 107 Abs 2 Z 2 lit e: „Elektrizitätsunternehmen (Z 1 lit. a).“
   * § 107 Abs 3 Satz 1: „Die Nutzung von Grund und Boden liegt unter folgenden Voraussetzungen im öffentlichen Interesse:“
   * § 107 Abs 3 Z 1: „Bei Maßnahmen im Zusammenhang mit der Einräumung von Leitungsrechten (Abs. 1 Z 1), wenn diese von Infrastrukturbetreibern zur Errichtung und zum Betrieb von ober- oder unterirdischen Leitungen insbesondere nach Maßgabe der Bestimmungen des ELWOG 2010, des GWG 2011 oder des MinroG durchgeführt werden.“
   * § 107 Abs 3 Z 2: „Bei Maßnahmen zur Abwehr von Hochwasserschäden (Abs. 1 Z 2), wenn die Dienstbarkeit von der Wasserrechtsbehörde zwangsweise eingeräumt wurde oder eingeräumt hätte werden können, weil dies überwiegende Vorteile im allgemeinen Interesse erwarten lässt (§ 63 lit. b WRG 1959).“
@@ -148,11 +145,11 @@ inductive Infrastrukturbetreiber where
 
 /-- § 107 Abs 2 Z 1: Infrastrukturbetreiber sind die vier genannten Unternehmensarten; für ein anderes Unternehmen sagt die Aufzählung nichts (`none`).
     @key p107/abs1/z1
-    @key p107/abs1/z2/z1/satz1
-    @key p107/abs1/z2/z1/lita
-    @key p107/abs1/z2/z1/litb
-    @key p107/abs1/z2/z1/litc
-    @key p107/abs1/z2/z1/litd -/
+    @key p107/abs2/z1/satz1
+    @key p107/abs2/z1/lita
+    @key p107/abs2/z1/litb
+    @key p107/abs2/z1/litc
+    @key p107/abs2/z1/litd -/
 def istInfrastrukturbetreiber : Infrastrukturbetreiber → Option Bool
   | .sonstiges => none
   | _ => some true
@@ -174,12 +171,12 @@ inductive Rechtstraeger where
   deriving DecidableEq, Repr
 
 /-- § 107 Abs 2 Z 2: ob jemand Rechtsträger ist: die Fälle lit a bis c und e sind es; lit d nur mit beiden Merkmalen; für andere sagt die Aufzählung nichts (`none`).
-    @key p107/abs1/z2/z2/satz1
-    @key p107/abs1/z2/z2/lita
-    @key p107/abs1/z2/z2/litb
-    @key p107/abs1/z2/z2/litc
-    @key p107/abs1/z2/z2/litd
-    @key p107/abs1/z2/z2/lite -/
+    @key p107/abs2/z2/satz1
+    @key p107/abs2/z2/lita
+    @key p107/abs2/z2/litb
+    @key p107/abs2/z2/litc
+    @key p107/abs2/z2/litd
+    @key p107/abs2/z2/lite -/
 def istRechtstraeger : Rechtstraeger → Option Bool
   | .juristischePersonPrivatrecht m z => some (m && z)
   | .sonstiger => none

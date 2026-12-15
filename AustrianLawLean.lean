@@ -2193,3 +2193,7 @@ import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+import AustrianLawLean.EStG.PraemienZukunftsvorsorge
+import AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
+import AustrianLawLean.EStG.Uebergangsvorschriften1989
+import AustrianLawLean.EStG.VerlustabzugStilleReserven
