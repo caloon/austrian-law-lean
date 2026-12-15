@@ -140,7 +140,7 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 139 Mutanten, 133 gültig, 127 getötet, 6
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.VwGVG.Verhandlung
+namespace AustrianLawLean.VwGVG.VerhandlungStrafsachen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
@@ -718,4 +718,4 @@ theorem und_assoziativ (x y z : Wertung) : Wertung.und (Wertung.und x y) z = Wer
 theorem oder_assoziativ (x y z : Wertung) : Wertung.oder (Wertung.oder x y) z = Wertung.oder x (Wertung.oder y z) := by
   cases x <;> cases y <;> cases z <;> rfl
 
-end AustrianLawLean.VwGVG.Verhandlung
+end AustrianLawLean.VwGVG.VerhandlungStrafsachen

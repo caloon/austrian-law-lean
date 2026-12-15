@@ -359,7 +359,7 @@ import AustrianLawLean.VwGVG.Wiederaufnahme
 import AustrianLawLean.VwGVG.Entscheidungspflicht
 import AustrianLawLean.VwGVG.Kosten
 import AustrianLawLean.VwGVG.Strafsachen
-import AustrianLawLean.VwGVG.Verhandlung
+import AustrianLawLean.VwGVG.VerhandlungStrafsachen
 import AustrianLawLean.VwGVG.BesondereBestimmungen
 import AustrianLawLean.VwGVG.Schlussbestimmungen
 import AustrianLawLean.ZustG.Zustellung
