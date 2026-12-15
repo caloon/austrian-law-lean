@@ -33,7 +33,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 **Rechtsprechung:** OGH RS0012664 (zuletzt 25. 10. 2011): »Die Vorschriften über die Legatsreduktion (§§ 690 ff ABGB) gelten analog für den ruhenden Nachlass.« Der Rechtssatz stammt aus einer Zeit vor dem Erbrechts-Änderungsgesetz 2015; ob er zur geltenden Fassung des § 692 (mit dem Verweis auf § 802) fortgilt, sagt er nicht.
 
-**Modell:** `abzugBerechtigt` hat zwei Lesarten (`Lesart692`): `wortlaut` (nur bei beschränkter Haftung) und `rechtsprechung` (auch beim ruhenden Nachlass). Sie gehen genau dann auseinander, wenn die Haftung der Erben der ruhende Nachlass ist (`lesarten_692_weichen_ab_gdw`, `beispiel_692`). Bei unbeschränkter Haftung trifft § 692 keine Aussage (`unbeschraenkt_keine_aussage`); RS0012644 (nur dem bedingt erbserklärten Erben) sagt ausdrücklich, dass das Kürzungsrecht nur ihm zusteht; das Modell führt es nicht.
+**Modell:** `abzugBerechtigt` hat zwei Lesarten (`Lesart692`): `wortlaut` (nur bei beschränkter Haftung) und `rechtsprechung` (auch beim ruhenden Nachlass). Sie gehen genau dann auseinander, wenn die Haftung der Erben der ruhende Nachlass ist (`lesarten_692_weichen_ab_gdw`, `beispiel_692`). Bei unbeschränkter Haftung trifft § 692 keine Aussage (`unbeschraenkt_keine_aussage`). RS0012644 sagt, das Kürzungsrecht stehe nur dem bedingt erbserklärten Erben zu; das entspricht `beschraenkt`, und für `unbeschraenkt` gibt das Modell in beiden Lesarten keine Aussage (none), ebenso `verteilungNachHaftung` für die Verteilung der §§ 691, 692 (`verteilung_nach_haftung`). Wie sich RS0012644 (nur der bedingt erbserklärte Erbe) zu RS0012664 (auch der ruhende Nachlass) verhält, sagen die Rechtssätze nicht; das Modell lässt beide nebeneinander stehen. Ob die Verlassenschaft nicht reicht, ist keine Eingabe, sondern wird aus den Beträgen gerechnet (`reichtNicht`, `voll_gdw_reicht`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 689 Satz 1 „nicht annehmen kann oder will“: Die Gründe (Tod vor dem Anfall, Erbunfähigkeit, Ausschlagung) nennt § 689 nicht; das Modell setzt voraus, dass das Vermächtnis frei geworden ist. Ob ein Nachberufener vorhanden ist, nimmt es als Tatsache.
@@ -41,29 +41,30 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 689 Satz 3 „Außer diesen beiden Fällen“: Das Modell liest es so, dass das Vermächtnis in der Verlassenschaft bleibt, wenn es weder einen Nachberufenen gibt noch das gesamte Vermächtnis mehreren zugedacht wurde.
 * § 690 „Wenn die gesamte Verlassenschaft durch Vermächtnisse erschöpft ist“: Satz 1 nennt „nur“ zwei Ansprüche des beschränkt haftenden Erben; Satz 2 „Will er die Verlassenschaft nicht selbst verwalten“ knüpft an dieselbe Lage an. Ob Satz 2 auch gilt, wenn die Verlassenschaft nicht erschöpft ist, sagt der Wortlaut nicht (keine Aussage). Ob die Auslagen „zum Besten der Verlassenschaft“ gemacht wurden und die Belohnung „angemessen“ ist, sind Wertungen; sie stehen nicht im Modell.
 * § 691 „Können nicht alle Vermächtnisnehmer aus der Verlassenschaft befriedigt werden, so wird das Vermächtnis des Unterhalts vor allen anderen entrichtet“: RS0015327 sagt, der Vorrang gelte nicht gegenüber Pflichtteilsberechtigten; das Modell führt den Vorrang nur unter den Vermächtnisnehmern. Ob der Unterhaltsvermächtnisnehmer auch dann voll bedient wird, wenn selbst der Unterhalt die Verlassenschaft übersteigt, sagt der Wortlaut nicht; das Modell lässt ihn so viel erhalten wie vorhanden ist.
-* § 691 „diesem Vermächtnisnehmer gebührt der Unterhalt mit dem Erbfall“ sagt, dass der Unterhalt vom Erbfall an läuft; die Fälligkeit nach § 685 bleibt davon unberührt (siehe das Modul `VermaechtnisAnfallFaelligkeit`).
+* § 691 „diesem Vermächtnisnehmer gebührt der Unterhalt mit dem Erbfall“: Der Satzteil ist nicht modelliert (siehe „Nicht modelliert“); die Fälligkeit nach § 685 bleibt davon unberührt (siehe das Modul `VermaechtnisAnfallFaelligkeit`).
+* § 691 mit § 692: Dass nur der nach dem Unterhaltsvermächtnis verbleibende Rest verhältnismäßig auf die anderen Vermächtnisnehmer verteilt wird, ist die übliche Zusammenschau beider Paragraphen; ausdrücklich sagt das keiner von beiden. Das Modell rechnet so (`verteilung`) und liest den Unterhalt dabei nicht in den verhältnismäßigen Abzug hinein.
 * § 692 „verhältnismäßigen Abzug“: Wie bei Nichtteilbarkeit und Rundung zu verfahren ist, sagt der Wortlaut nicht (RS0125595 zu Sachvermächtnissen); das Modell rechnet nur mit Beträgen in ganzen Cent, abgerundet.
 * § 692 „pflichtmäßiger Auslagen“: Welche Auslagen es sind, sagt der Wortlaut nicht; RS0012654 nennt Begräbniskosten, Kosten der Verlassenschaftsabhandlung und Pflichtteilsansprüche. Das Modell nimmt den Gesamtbetrag der Schulden und pflichtmäßigen Auslagen als Eingabe.
 * § 692 Satz 2 „auch nur gegen Sicherstellung leisten“: Das Modell stellt nur das Recht fest; die Einrede nach RS0012633 und die Beweislast stehen nicht im Modell.
 * § 693 „nach dem Wert, den das Vermächtnis zum Zeitpunkt des Empfangs hatte, und den daraus gezogenen Nutzungen“: Der Wortlaut sagt nicht, wann bei Liegenschaften der Empfang liegt; RS0012659 nennt den Zeitpunkt, zu dem der Legatar die Einverleibung beantragen kann. Das Modell nimmt den Wert im Zeitpunkt des Empfangs als Eingabe.
-* § 693 sagt nicht, nach welchem Wert die noch nicht empfangenen Vermächtnisse in den Abzug eingehen; das Modell nimmt deren Wert (Eingabe) und rechnet beide gleich.
+* § 693 sagt nicht, nach welchem Wert die noch nicht empfangenen Vermächtnisse in den Abzug eingehen; das Modell nimmt deren Wert (Eingabe) und rechnet beide gleich. `verteilungMitEmpfang` setzt für jedes Vermächtnis die Abzugsgrundlage nach § 693 in die Verteilung ein (Annahme: Auch die Grundlagen der schon empfangenen Vermächtnisse zählen in der Summe der Verteilung mit; das Gesetz sagt es nicht ausdrücklich).
 * § 694 „das Vermächtnis oder den in § 693 angeführten Wert und die bezogenen Nutzungen“: Ob „oder“ zwischen dem Vermächtnis (der Sache) und dem Wert samt Nutzungen steht oder die Nutzungen auch bei der Rückstellung der Sache gemeint sind, sagt der Wortlaut nicht ausdrücklich; das Modell liest „oder“ als Alternative zwischen Sache und Wert samt Nutzungen, rechnet aber nur, dass die Zahlung entfällt.
 
 ## Befunde
 
 * **Frei gewordenes Vermächtnis (`nachberufener_geht_vor`, `anwachsung_ohne_nachberufenen`, `anwachsung_ohne_uebrige_keine_aussage`, `sonst_bleibt_in_verlassenschaft`, `beispiel_689`):** Ein frei gewordenes Vermächtnis fällt zuerst dem Nachberufenen zu, sonst wächst es den übrigen Vermächtnisnehmern an (wenn es mehreren gesamt zugedacht ist und es welche gibt), sonst bleibt es in der Verlassenschaft.
 * **Erschöpfte Verlassenschaft (`erbe_nur_auslagen_und_belohnung`, `erbe_nicht_erschoepft_keine_aussage`, `kurator_wenn_nicht_selbst`, `kurator_selbst_keine_aussage`, `beispiel_690`):** Ist die Verlassenschaft durch Vermächtnisse erschöpft, kann der beschränkt haftende Erbe nur seine Auslagen und eine angemessene Belohnung fordern und muss einen Kurator beantragen, wenn er nicht selbst verwaltet.
-* **Verteilung bei Unterdeckung (`unterhalt_vor_anderen`, `unterhalt_nie_mehr_als_vorhanden`, `alle_voll_wenn_es_reicht`, `summe_hoechstens_verfuegbar`, `anteil_monoton`, `unterhalt_ab_erbfall`, `beispiel_691`):** Der Unterhaltsvermächtnisnehmer wird zuerst bedient; der Rest wird auf die anderen verhältnismäßig verteilt, die Summe überschreitet nie das Vorhandene.
-* **Abzug nach Haftung (`lesarten_692_weichen_ab_gdw`, `unbeschraenkt_keine_aussage`, `sicherstellung_nur_bei_gefahr`, `beispiel_692`):** Der Abzug und das Recht, nur gegen Sicherstellung zu leisten, stehen dem beschränkt haftenden Erben zu; nach der Rechtsprechung auch beim ruhenden Nachlass.
-* **Abzug bei schon empfangenen Vermächtnissen und Rückstellung (`basis_empfangen`, `abzug_hoechstens_basis`, `abzug_null_wenn_es_reicht`, `anteil_plus_abzug`, `zurueckstellen_vermeidet_zahlung`, `zahlen_schuldet_abzug`, `beispiel_693_694`):** Bei empfangenen Vermächtnissen zählt der Wert beim Empfang samt Nutzungen; der Vermächtnisnehmer schuldet den Abzug, kann ihn aber durch Rückstellung vermeiden.
+* **Verteilung bei Unterdeckung (`unterhalt_vor_anderen`, `unterhalt_nie_mehr_als_vorhanden`, `alle_voll_wenn_es_reicht`, `summe_hoechstens_verfuegbar`, `anteil_monoton`, `voll_gdw_reicht`, `beispiel_691`):** Der Unterhaltsvermächtnisnehmer wird zuerst bedient; der Rest wird auf die anderen verhältnismäßig verteilt, die Summe überschreitet nie das Vorhandene.
+* **Abzug nach Haftung (`lesarten_692_weichen_ab_gdw`, `unbeschraenkt_keine_aussage`, `verteilung_nach_haftung`, `verteilung_ruhender_nachlass`, `sicherstellung_nur_bei_gefahr`, `beispiel_692`):** Der Abzug (und die Verteilung der §§ 691, 692) und das Recht, nur gegen Sicherstellung zu leisten, stehen dem beschränkt haftenden Erben zu; nach der Rechtsprechung auch beim ruhenden Nachlass; bei unbeschränkter Haftung keine Aussage.
+* **Abzug bei schon empfangenen Vermächtnissen und Rückstellung (`basis_empfangen`, `abzug_hoechstens_basis`, `abzug_null_wenn_es_reicht`, `anteil_plus_abzug`, `anteile_nach_grundlage`, `zurueckstellen_vermeidet_zahlung`, `zahlen_schuldet_abzug`, `beispiel_693_694`):** Bei empfangenen Vermächtnissen zählt der Wert beim Empfang samt Nutzungen; der Vermächtnisnehmer schuldet den Abzug, kann ihn aber durch Rückstellung vermeiden.
 
-**Annahmen:** Alle Beträge sind ganze Cent, die Teilung rundet ab; der Rest bleibt unverteilt. Ob ein Nachberufener vorhanden ist, ob das Vermächtnis dem Ganzen nach mehreren zugedacht ist, ob die Verlassenschaft erschöpft ist und ob der Erbe selbst verwaltet, sind Tatsachen (Eingaben, ohne Voreinstellung). Die Gefahr der Unzulänglichkeit ist eine Wertung (`Wertung`); das Ergebnis lässt `offen` zu. „Vor allen anderen“ (§ 691) ist als Vorrang unter den Vermächtnisnehmern modelliert; der Unterhaltsvermächtnisnehmer erhält so viel, wie vorhanden ist, höchstens sein Vermächtnis.
+**Annahmen:** Alle Beträge sind ganze Cent, die Teilung rundet ab; der Rest bleibt unverteilt. Ob ein Nachberufener vorhanden ist, ob das Vermächtnis dem Ganzen nach mehreren zugedacht ist, ob die Verlassenschaft erschöpft ist und ob der Erbe selbst verwaltet, sind Tatsachen (Eingaben, ohne Voreinstellung). Die Gefahr der Unzulänglichkeit ist eine Wertung (`Wertung`); das Ergebnis lässt `offen` zu. „Vor allen anderen“ (§ 691) ist als Vorrang unter den Vermächtnisnehmern modelliert; der Unterhaltsvermächtnisnehmer erhält so viel, wie vorhanden ist, höchstens sein Vermächtnis. Die Verbindung von § 691 mit § 692 (nur der Rest wird verhältnismäßig verteilt) ist die übliche Zusammenschau, kein Wortlaut. Die Rechensätze zur Verteilung (`verteilung`) gelten für sich; als Rechtsfolge der §§ 691, 692 gilt die Verteilung nur, wenn der Abzug nach Haftung und Lesart berechtigt ist (`verteilungNachHaftung`).
 
 ## Nicht modelliert
 
-* § 689: die Gründe des Freiwerdens (Annahme und Ausschlagung nach §§ 647 ff, Erbunfähigkeit), das Ersatz- und Nachvermächtnis im Einzelnen (§ 652 und das Zehnte Hauptstück), Teilausschlagung (RS0107758), die Folgen für das Untervermächtnis (RS0107759, siehe `ABGB.TestamentVermaechtnis` zu § 650).
+* § 689: der Betrag der Anteile bei Anwachsung (Satz 2 sagt nicht, in welchem Verhältnis die übrigen den Anteil erhalten), die Gründe des Freiwerdens (Annahme und Ausschlagung nach §§ 647 ff, Erbunfähigkeit), das Ersatz- und Nachvermächtnis im Einzelnen (§ 652 und das Zehnte Hauptstück), Teilausschlagung (RS0107758), die Folgen für das Untervermächtnis (RS0107759, siehe `ABGB.TestamentVermaechtnis` zu § 650).
 * § 690: die Vergütung und Belohnung im Einzelnen (Höhe, Angemessenheit), die Bestellung des Kurators (Verfahren), die Haftung des Erben (`ABGB.Erbantritt`).
-* § 691: das Verhältnis zum Pflichtteil (RS0015327), die Fälligkeit des Unterhalts im Einzelnen, der Betrag des Unterhalts.
+* § 691: der Satzteil „diesem Vermächtnisnehmer gebührt der Unterhalt mit dem Erbfall“ (Beginn des Unterhaltsanspruchs; ein Datum ist keine Eingabe), das Verhältnis zum Pflichtteil (RS0015327), die Fälligkeit des Unterhalts im Einzelnen, der Betrag des Unterhalts.
 * § 692: die Naturalkürzung von Sachvermächtnissen und die Zahlung an den Nachlass (RS0125595), die Bewertung der Aktiven und Passiven (RS0012654), die Einrede und ihr Beweis (RS0012633, RS0133737), das Verhältnis zur Kürzung nach § 783 (RS0012649), die Verfahrensfragen (RS0006607).
 * § 693 und § 694: der Zeitpunkt des Empfangs im Einzelnen (RS0012659), die Rückstellung nach § 783 (RS0012656), die Behandlung der Verbesserungen und Verschlechterungen wie bei einem redlichen Besitzer (Verweis, `ABGB.BesitzerRechte`), der Wert der Sache bei der Rückstellung im Einzelnen.
 
@@ -172,8 +173,13 @@ def verteilung (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat
   let rest := vorhanden - unterhalt
   (unterhalt, andere.map (kuerzungsanteil rest andere.sum))
 
-/-- § 691 zweiter Teil: Der Tag (Zählung in Tagen), ab dem der Unterhalt gebührt: der Erbfall. -/
-def unterhaltGebuehrtAb (erbfall : Nat) : Nat := erbfall
+/-- Der Rest, den sich die anderen Vermächtnisnehmer nach dem Unterhaltsvermächtnis teilen (§ 691, § 692). -/
+def restFuerAndere (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat) : Nat :=
+  verlassenschaft - schuldenUndAuslagen - min (verlassenschaft - schuldenUndAuslagen) unterhaltsvermaechtnis
+
+/-- § 692 Satz 1 ABGB: Reicht die Verlassenschaft nach Schulden und pflichtmäßigen Auslagen nicht zur Leistung aller Vermächtnisse aus? Ja, wenn das Vorhandene kleiner ist als das Unterhaltsvermächtnis und die anderen Vermächtnisse zusammen; sonst nein. -/
+def reichtNicht (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat) (andere : List Nat) : Wertung :=
+  ofBool (verlassenschaft - schuldenUndAuslagen < unterhaltsvermaechtnis + andere.sum)
 
 /-- Hilfssatz: Die abgerundeten Anteile mal Nenner ergeben höchstens die Summe mal Zähler. -/
 theorem summe_anteile_mul_le (r t : Nat) (l : List Nat) :
@@ -236,14 +242,30 @@ theorem anteil_monoton (rest summe v w : Nat) (h : v ≤ w) : kuerzungsanteil re
   · simp only [hs, ite_false]
     exact Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
 
-/-- **Befund (§ 691):** Der Unterhalt gebührt ab dem Erbfall. -/
-theorem unterhalt_ab_erbfall (t : Nat) : unterhaltGebuehrtAb t = t := rfl
+/-- **Befund (§ 692 Satz 1):** Die Vermächtnisse werden genau dann voll geleistet, wenn die Verlassenschaft nach Schulden und Auslagen für alle reicht; reicht sie nicht, erhält mindestens ein Vermächtnisnehmer weniger. -/
+theorem voll_gdw_reicht (v s u : Nat) (a : List Nat) :
+    verteilung v s u a = (u, a) ↔ reichtNicht v s u a = nein := by
+  constructor
+  · intro h
+    have h1 := summe_hoechstens_verfuegbar v s u a
+    rw [h] at h1
+    simp only [reichtNicht, ofBool]
+    have : ¬ (v - s < u + a.sum) := by simp only at h1; omega
+    simp [this]
+  · intro h
+    apply alle_voll_wenn_es_reicht
+    simp only [reichtNicht, ofBool] at h
+    by_cases hc : v - s < u + a.sum
+    · simp [hc] at h
+    · omega
 
 /-- Nicht-Leerheit: Verlassenschaft 100 000 Euro, Schulden und Auslagen 40 000 Euro, Unterhaltsvermächtnis 10 000 Euro, zwei andere Vermächtnisse zu 40 000 und 20 000 Euro (in Cent): Der Unterhalt erhält 10 000, den Rest von 50 000 teilen die anderen im Verhältnis 2 : 1 (33 333,33 und 16 666,66 Euro, abgerundet). Reicht es für alle, bekommt jeder alles. Reicht es nicht einmal für den Unterhalt, bekommt er den Rest und die anderen nichts. -/
 theorem beispiel_691 :
     verteilung 10000000 4000000 1000000 [4000000, 2000000] = (1000000, [3333333, 1666666]) ∧
     verteilung 10000000 4000000 1000000 [1000000, 2000000] = (1000000, [1000000, 2000000]) ∧
-    verteilung 10000000 9500000 1000000 [4000000, 2000000] = (500000, [0, 0]) := by
+    verteilung 10000000 9500000 1000000 [4000000, 2000000] = (500000, [0, 0]) ∧
+    reichtNicht 10000000 4000000 1000000 [4000000, 2000000] = ja ∧
+    reichtNicht 10000000 4000000 1000000 [1000000, 2000000] = nein := by
   decide
 
 /-- Die Lesarten zum Abzug (siehe Spannung im Dateikopf). -/
@@ -281,6 +303,23 @@ def leistungNurGegenSicherstellung (l : Lesart692) (h : Haftung) (gefahr : Wertu
      | .offen => some offen
      | .nein => none)
   | _ => none
+
+/-- §§ 691, 692 ABGB: Die Verteilung (`verteilung`) gibt es nur, wenn der Abzug nach `abzugBerechtigt` berechtigt ist; bei unbeschränkter Haftung und, nach dem Wortlaut, beim ruhenden Nachlass trifft § 692 keine Aussage (none). Reicht die Verlassenschaft für alle, ist die Verteilung die volle Leistung (`voll_gdw_reicht`). -/
+def verteilungNachHaftung (l : Lesart692) (h : Haftung) (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat)
+    (andere : List Nat) : Option (Nat × List Nat) :=
+  match abzugBerechtigt l h with
+  | some true => some (verteilung verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis andere)
+  | _ => none
+
+/-- **Befund (§ 692 Satz 1, Verbindung mit der Haftung):** Bei beschränkter Haftung gilt die Verteilung in beiden Lesarten; bei unbeschränkter Haftung gibt es keine Aussage; die Lesarten gehen bei der Verteilung genau dann auseinander, wenn der Nachlass ruht. -/
+theorem verteilung_nach_haftung (l : Lesart692) (v s u : Nat) (a : List Nat) :
+    verteilungNachHaftung l .beschraenkt v s u a = some (verteilung v s u a) ∧ verteilungNachHaftung l .unbeschraenkt v s u a = none := by
+  cases l <;> exact ⟨rfl, rfl⟩
+
+/-- **Befund (Spannung zu § 692, RS0012664):** Beim ruhenden Nachlass verteilt nur die Rechtsprechung (Analogie); der Wortlaut sagt dazu nichts. -/
+theorem verteilung_ruhender_nachlass (v s u : Nat) (a : List Nat) :
+    verteilungNachHaftung .wortlaut .ruhenderNachlass v s u a = none ∧
+    verteilungNachHaftung .rechtsprechung .ruhenderNachlass v s u a = some (verteilung v s u a) := ⟨rfl, rfl⟩
 
 /-- **Befund (Spannung zu § 692, RS0012664):** Die Lesarten gehen genau dann auseinander, wenn es der ruhende Nachlass ist. -/
 theorem lesarten_692_weichen_ab_gdw (h : Haftung) :
@@ -320,6 +359,11 @@ def abzugsgrundlage (v : Vermaechtnis) : Nat :=
   match v.empfangen with
   | some (w, n) => w + n
   | none => v.wert
+
+/-- Die Anteile der anderen Vermächtnisnehmer, wenn die Grundlage für jeden `abzugsgrundlage` ist (§ 693 mit §§ 691, 692): Die Verteilung rechnet mit den Grundlagen statt mit den Werten. -/
+def verteilungMitEmpfang (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat) (andere : List Vermaechtnis) :
+    Nat × List Nat :=
+  verteilung verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis (andere.map abzugsgrundlage)
 
 /-- Der Abzug (Betrag, den der Vermächtnisnehmer nicht behalten darf oder erhält), wenn die Grundlage `g` ist, der Rest `rest` und die Summe der Grundlagen `summe`. -/
 def abzugsbetrag (rest summe g : Nat) : Nat := g - kuerzungsanteil rest summe g
@@ -368,6 +412,13 @@ theorem anteil_plus_abzug (r s g : Nat) : kuerzungsanteil r s g + abzugsbetrag r
           omega)
     omega
 
+/-- **Befund (§ 693 mit § 692):** Die Anteile der anderen Vermächtnisnehmer bei schon empfangenen Vermächtnissen sind der verhältnismäßige Anteil an der Summe der Grundlagen; Anteil und Abzug des einzelnen ergeben seine Grundlage. -/
+theorem anteile_nach_grundlage (v s u : Nat) (andere : List Vermaechtnis) :
+    (verteilungMitEmpfang v s u andere).2 =
+      andere.map (fun x => kuerzungsanteil (restFuerAndere v s u) (andere.map abzugsgrundlage).sum (abzugsgrundlage x)) := by
+  simp only [verteilungMitEmpfang, verteilung, restFuerAndere, List.map_map]
+  rfl
+
 /-- **Befund (§ 694):** Stellt der Vermächtnisnehmer zurück, entfällt die Zahlung, wie hoch der Abzug auch ist. -/
 theorem zurueckstellen_vermeidet_zahlung (a : Nat) :
     zahlungAnVerlassenschaft .sacheZurueckstellen a = 0 ∧ zahlungAnVerlassenschaft .wertUndNutzungenZurueckstellen a = 0 := ⟨rfl, rfl⟩
@@ -379,7 +430,8 @@ theorem zahlen_schuldet_abzug (a : Nat) : zahlungAnVerlassenschaft .zahlen a = a
 theorem beispiel_693_694 :
     kuerzungsanteil 6000000 8000000 8000000 = 6000000 ∧ abzugsbetrag 6000000 8000000 8000000 = 2000000 ∧
     abzugsgrundlage ⟨0, some (7000000, 500000)⟩ = 7500000 ∧ abzugsbetrag 6000000 7500000 7500000 = 1500000 ∧
-    zahlungAnVerlassenschaft .zahlen 1500000 = 1500000 ∧ zahlungAnVerlassenschaft .sacheZurueckstellen 1500000 = 0 := by
+    zahlungAnVerlassenschaft .zahlen 1500000 = 1500000 ∧ zahlungAnVerlassenschaft .sacheZurueckstellen 1500000 = 0 ∧
+    verteilungMitEmpfang 10000000 4000000 1000000 [⟨0, some (7000000, 500000)⟩, ⟨2000000, none⟩] = (1000000, [3947368, 1052631]) := by
   decide
 
 end AustrianLawLean.ABGB.VermaechtnisFreiwerdenKuerzung

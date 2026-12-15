@@ -1,5 +1,3 @@
-import AustrianLawLean.Grundlagen.Wertung
-
 /-!
 # Auslegung bestimmter Begriffe im Vermächtnis: Kinder, Verwandte, Dienstnehmer (§§ 681 bis 683 ABGB)
 
@@ -26,7 +24,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 681 „nur dessen Söhne und Töchter“ (Kinder eines anderen) und „auch die an deren Stelle tretenden Nachkommen“ (eigene Kinder): Ob Adoptivkinder, Stiefkinder oder Wahlkinder „Söhne und Töchter“ sind, sagt § 681 nicht (RS0009306 betrifft einen anderen Text). Das Modell kennt nur Söhne und Töchter und die an ihre Stelle tretenden Nachkommen.
 * § 681 „die beim Ableben des Verstorbenen schon gezeugt waren“: Der Relativsatz steht hinter „Nachkommen“; ob er sich auch auf die Kinder selbst bezieht, sagt der Wortlaut nicht ausdrücklich. Das Modell bezieht ihn nur auf die an Stelle tretenden Nachkommen. Ein Nachkomme, der beim Ableben nicht gezeugt war, ist vom „auch“-Teil nicht erfasst; ob er sonst vom Wort „Kinder“ gedeckt ist, sagt § 681 nicht (keine Aussage, nie „nein“).
 * § 681 „an deren Stelle tretenden“: ob jemand an die Stelle tritt (Vorversterben, Ausschlagung, Erbunwürdigkeit), ist hier Tatsache; § 681 sagt nicht, in welchen Fällen.
-* § 682 „ohne nähere Bestimmung“: Ob ein Hinweis wie „meine Nichten und Neffen“ schon eine nähere Bestimmung ist, sagt der Wortlaut nicht; das Modell nimmt sie als Tatsache.
+* § 682 „ohne nähere Bestimmung“: Ob ein Hinweis wie „meine Nichten und Neffen“ schon eine nähere Bestimmung ist, sagt der Wortlaut nicht; das Modell nimmt sie als Tatsache (Eingabe, Annahme: keine Wertung, obwohl es eine Auslegungsfrage ist).
 * § 682 „den nach der gesetzlichen Erbfolge nächsten Verwandten“: Ob „nächste“ nach dem Grad der Verwandtschaft oder nach der Ordnung der gesetzlichen Erbfolge (Linien) zu verstehen ist, sagt der Wortlaut nicht ausdrücklich; die Wendung „nach der gesetzlichen Erbfolge“ spricht für die Ordnung der Erbfolge. Das Modell lässt den Rang als Eingabe (kleiner heißt näher) und hängt von der Wahl des Aufrufers ab. Ehegatten sind nicht Verwandte im Sinn der Norm; ob sie hier mitgemeint sind, sagt § 682 nicht, das Modell führt sie nicht.
 * § 682 Satz 2 „§ 555 ist sinngemäß anzuwenden“: § 555 regelt die unbestimmt eingesetzten Erben („zu gleichen Teilen“). Das Modell liest „sinngemäß“ so, dass mehrere gleich nahe Verwandte zu gleichen Teilen bedacht werden; die Rundung bei Beträgen (Rest) steht nicht im Gesetz.
 * § 683 „bloß durch das Dienstverhältnis bezeichnet“: Wenn die Dienstnehmer auch anders bezeichnet sind (Namen, Funktion), greift die Vermutung nicht (keine Aussage). Nach dem Wortlaut gilt die Vermutung für die Dienstnehmer im Zeitpunkt des Ablebens; über früher Ausgeschiedene sagt § 683 nichts ausdrücklich, das Modell gibt dafür keine Aussage aus und schließt sie nicht aus.
@@ -34,7 +32,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 ## Befunde
 
 * **Kinder (`fremde_kinder_nur_soehne_toechter`, `eigene_kinder_nachkomme_gezeugt`, `eigene_kinder_nachkomme_ungezeugt_keine_aussage`, `soehne_toechter_immer_erfasst`, `beispiel_681`):** Bei den Kindern eines anderen sind nur Söhne und Töchter gemeint; bei eigenen Kindern auch die an ihre Stelle tretenden Nachkommen, die beim Ableben schon gezeugt waren; für später Gezeugte trifft § 681 keine Aussage.
-* **Verwandte (`naechste_gdw`, `naechste_nie_leer`, `ohne_nahere_bestimmung_naechste`, `gleiche_teile_summe_hoechstens`, `beispiel_682`):** Ein Vermächtnis für „die Verwandten“ geht ohne nähere Bestimmung an die nächsten nach der Erbfolge, bei mehreren zu gleichen Teilen; mit näherer Bestimmung trifft § 682 keine Aussage.
+* **Verwandte (`naechste_gdw`, `naechste_nie_leer`, `ohne_nahere_bestimmung_naechste`, `ohne_verwandte_keine_aussage`, `gleiche_teile_summe_hoechstens`, `beispiel_682`):** Ein Vermächtnis für „die Verwandten“ geht ohne nähere Bestimmung an die nächsten nach der Erbfolge, bei mehreren zu gleichen Teilen; mit näherer Bestimmung (oder ohne Verwandte) trifft § 682 keine Aussage.
 * **Dienstnehmer (`dienstnehmer_vermutet`, `dienstnehmer_ausgeschieden_keine_aussage`, `dienstnehmer_anders_bezeichnet_keine_aussage`, `beispiel_683`):** Sind die Dienstnehmer bloß durch das Dienstverhältnis bezeichnet, wird vermutet, dass es die im Zeitpunkt des Ablebens Beschäftigten erhalten sollen.
 
 **Annahmen:** Alle Eingaben sind Tatsachen (Zeugung beim Ableben, nähere Bestimmung, Dienstverhältnis beim Ableben, Rang), ohne Voreinstellung. „Vermutet“ ist als Regel für den Fall ohne abweichenden Beweis modelliert, nicht als Beweisregel. Der Rang in der Erbfolge ist eine Zahl, die der Aufrufer aus der gesetzlichen Erbfolge bestimmt (`ABGB.Erbrecht`); die Beträge sind ganze Cent, die Teilung rundet ab.
@@ -112,9 +110,12 @@ structure Verwandter where
 def naechste (vs : List Verwandter) : List Verwandter :=
   vs.filter fun v => vs.all fun w => decide (v.rang ≤ w.rang)
 
-/-- § 682 Satz 1 ABGB: Wem wird ein „ohne nähere Bestimmung für die Verwandten“ ausgesetztes Vermächtnis zugewendet? Den nächsten Verwandten. Gibt es eine nähere Bestimmung, trifft § 682 keine Aussage (none). -/
+/-- § 682 Satz 1 ABGB: Wem wird ein „ohne nähere Bestimmung für die Verwandten“ ausgesetztes Vermächtnis zugewendet? Den nächsten Verwandten. Gibt es eine nähere Bestimmung oder gar keinen Verwandten (die Liste ist leer), trifft § 682 keine Aussage (none); „keine Empfänger“ wird nicht behauptet. -/
 def empfaenger (nahereBestimmung : Bool) (vs : List Verwandter) : Option (List Verwandter) :=
-  if nahereBestimmung then none else some (naechste vs)
+  if nahereBestimmung then none
+  else match naechste vs with
+    | [] => none
+    | l => some l
 
 /-- § 682 Satz 2 mit § 555 ABGB (sinngemäß): der Anteil eines der gleich nahen Verwandten an einem Betrag (ganze Cent, abgerundet). -/
 def gleicheTeile (betrag : Nat) (nae : List Verwandter) : Nat := betrag / nae.length
@@ -153,8 +154,16 @@ theorem naechste_nie_leer (vs : List Verwandter) (h : vs ≠ []) : naechste vs �
   rw [hne] at this
   exact absurd this (by simp)
 
-/-- **Befund (§ 682):** Ohne nähere Bestimmung gehen die Vermächtnisse an die nächsten Verwandten. -/
-theorem ohne_nahere_bestimmung_naechste (vs : List Verwandter) : empfaenger false vs = some (naechste vs) := rfl
+/-- **Befund (§ 682):** Ohne nähere Bestimmung gehen die Vermächtnisse an die nächsten Verwandten, wenn es welche gibt. -/
+theorem ohne_nahere_bestimmung_naechste (vs : List Verwandter) (h : vs ≠ []) : empfaenger false vs = some (naechste vs) := by
+  have hne := naechste_nie_leer vs h
+  simp only [empfaenger]
+  cases hn : naechste vs with
+  | nil => exact absurd hn hne
+  | cons a t => simp
+
+/-- **Befund (§ 682):** Gibt es keine Verwandten, trifft § 682 keine Aussage; es wird weder ein Empfänger noch „niemand“ festgestellt. -/
+theorem ohne_verwandte_keine_aussage : empfaenger false [] = none := rfl
 
 /-- **Befund (§ 682):** Mit näherer Bestimmung trifft § 682 keine Aussage. -/
 theorem mit_naherer_bestimmung_keine_aussage (vs : List Verwandter) : empfaenger true vs = none := rfl
@@ -165,11 +174,11 @@ theorem gleiche_teile_summe_hoechstens (betrag : Nat) (nae : List Verwandter) :
   simp only [gleicheTeile]
   exact Nat.mul_div_le betrag nae.length
 
-/-- Nicht-Leerheit: Hinterlässt der Verstorbene Kinder (Rang 1) und Geschwister (Rang 3), erhalten die Kinder das Vermächtnis „für die Verwandten“; sind es zwei Kinder, zu je der Hälfte von 10 000 Euro (in Cent). Mit näherer Bestimmung trifft § 682 keine Aussage. -/
+/-- Nicht-Leerheit: Hinterlässt der Verstorbene Kinder (Rang 1) und Geschwister (Rang 3), erhalten die Kinder das Vermächtnis „für die Verwandten“; sind es zwei Kinder, zu je der Hälfte von 10 000 Euro (in Cent). Mit näherer Bestimmung oder ohne Verwandte trifft § 682 keine Aussage. -/
 theorem beispiel_682 :
     empfaenger false [⟨1, 1⟩, ⟨2, 1⟩, ⟨3, 3⟩] = some [⟨1, 1⟩, ⟨2, 1⟩] ∧
     gleicheTeile 1000000 [⟨1, 1⟩, ⟨2, 1⟩] = 500000 ∧ empfaenger true [⟨1, 1⟩] = none ∧
-    empfaenger false [⟨3, 3⟩] = some [⟨3, 3⟩] ∧ empfaenger false [] = some [] := by
+    empfaenger false [⟨3, 3⟩] = some [⟨3, 3⟩] ∧ empfaenger false [] = none := by
   decide
 
 /-! ## § 683: Dienstnehmer -/

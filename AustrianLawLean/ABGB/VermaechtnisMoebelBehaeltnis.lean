@@ -26,13 +26,14 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 674 Satz 1 „nur die zum gewöhnlichen Gebrauch der Wohnung“ und „die zur Führung des Haushalts erforderlichen“: Beide Maßstäbe sind Wertungen; was „gewöhnlich“ und „erforderlich“ ist, sagt § 674 nicht (zu „Möbel“ siehe RS0038304 oben, die für ein anderes Gesetz ergangen sind).
 * § 674 Satz 2 „Sachen zum Betrieb eines Unternehmens“: Ob eine Sache zugleich dem Haushalt und dem Betrieb dient, sagt der Wortlaut nicht; das Modell erfasst nur den Fall, dass die Sache dem Betrieb dient (Wertung).
 * § 675 „das Behältnis seiner Natur nach bestimmt oder vom Verstorbenen gewöhnlich verwendet worden ist“: Das Modell liest „oder“ als Alternative (eine der beiden Eigenschaften genügt) und führt sie zusammen als Wertung; ob die Schublade nach ihrer Natur oder nach der Gewohnheit gemeint ist, bleibt der Auslegung überlassen.
-* § 675 „vermutet, dass nur diejenigen Sachen erfasst sind“ ist eine Vermutung; was bei abweichendem Willen gilt, ist nicht geregelt. Das Modell lässt eine Anordnung des Verstorbenen vorgehen.
+* § 675 „vermutet, dass nur diejenigen Sachen erfasst sind“ ist eine Vermutung mit „nur“: eine notwendige, keine hinreichende Voraussetzung. Das Modell sagt deshalb nur, dass eine Sache ohne Voraussetzung nicht erfasst ist (some nein), und gibt für eine Sache, die sie erfüllt, keine Aussage aus (none, `vermutung_nie_ja`). Was bei abweichendem Willen gilt, ist nicht geregelt; das Modell lässt eine Anordnung des Verstorbenen vorgehen.
+* § 674 Satz 1 „werden nur … verstanden“ ist als Begriffsbestimmung gelesen: Erfüllt die Sache das Merkmal (ja), ist sie vom Begriff erfasst; ob „nur“ allein eine notwendige Voraussetzung nennt, sagt der Wortlaut nicht (Annahme des Modells). Ob der Verstorbene die Betriebssache einbeziehen wollte, ist eine Tatsache (Eingabe), keine Wertung.
 * § 675 und § 676 stellen auf „für sich selbst besteht“ ab; ob ein Behältnis „für sich selbst“ besteht, ist eine Wertung; das Gesetz nennt nur Beispiele (Schublade, Kasten).
 
 ## Befunde
 
 * **Möbel, Einrichtung, Hausrat (`moebel_nur_gebrauch`, `hausrat_nur_erforderlich`, `betriebssache_im_zweifel_nicht`, `betriebssache_abweichender_wille`, `beispiel_674`):** Eine Sache gehört zu den Möbeln oder zur Einrichtung nur, wenn sie zum gewöhnlichen Gebrauch der Wohnung dient, zum Hausrat nur, wenn sie zur Führung des Haushalts erforderlich ist; Sachen zum Betrieb eines Unternehmens gehören im Zweifel nicht dazu, außer der Verstorbene wollte sie einbeziehen.
-* **Behältnis (`schublade_inhalt`, `kasten_inhalt`, `inhalt_nicht_darin_nie_erfasst`, `anordnung_geht_vor`, `beispiel_675_676`):** Beim Behältnis, das nicht für sich selbst besteht, sind im Zweifel nur Sachen erfasst, die sich bei Ableben darin befanden und zu deren Aufbewahrung das Behältnis bestimmt oder gewöhnlich verwendet war; beim Behältnis, das für sich selbst besteht, im Zweifel nur das Behältnis, nicht der Inhalt.
+* **Behältnis (`schublade_inhalt`, `vermutung_nie_ja`, `kasten_inhalt`, `inhalt_nicht_darin_nie_erfasst`, `anordnung_geht_vor`, `beispiel_675_676`):** Beim Behältnis, das nicht für sich selbst besteht, sind im Zweifel nur Sachen erfasst, die sich bei Ableben darin befanden und zu deren Aufbewahrung das Behältnis bestimmt oder gewöhnlich verwendet war (notwendige Voraussetzung: fehlt sie, ist die Sache nicht erfasst; liegt sie vor, keine Aussage); beim Behältnis, das für sich selbst besteht, im Zweifel nur das Behältnis, nicht der Inhalt.
 
 **Annahmen:** Der Gebrauch der Wohnung, die Erforderlichkeit, die Zweckbestimmung des Behältnisses und ob es für sich selbst besteht sind Wertungen (`Wertung`), das Ergebnis lässt `offen` zu. Ob sich eine Sache beim Ableben im Behältnis befand und ob der Verstorbene etwas anderes wollte, sind Tatsachen (Eingaben). „Vermutet“ und „im Zweifel“ sind als Regel für den Fall ohne abweichenden Willen modelliert, nicht als Beweisregel.
 
@@ -103,34 +104,46 @@ theorem beispiel_674 :
 
 /-! ## §§ 675, 676: Vermächtnis eines Behältnisses -/
 
-/-- §§ 675, 676 ABGB: Sind die Sachen im Behältnis vom Vermächtnis des Behältnisses erfasst? Besteht das Behältnis nicht für sich selbst (§ 675), sind es im Zweifel nur Sachen, die sich beim Ableben darin befanden und zu deren Aufbewahrung das Behältnis bestimmt oder gewöhnlich verwendet war; besteht es für sich selbst (§ 676), im Zweifel nur das Behältnis. Ordnet der Verstorbene etwas an, gilt seine Anordnung: Er hat die Sache einbezogen (some true) oder nicht (some false). -/
-def inhaltErfasst (bestehtFuerSichSelbst : Wertung) (sichBeiAblebenDarin : Bool) (zurAufbewahrungBestimmtOderGewoehnlich : Wertung)
-    (angeordnet : Option Bool) : Wertung :=
-  match angeordnet with
-  | some w => ofBool w
-  | none => und (ofBool sichBeiAblebenDarin) (und zurAufbewahrungBestimmtOderGewoehnlich (nicht bestehtFuerSichSelbst))
+/-- Aus einer notwendigen Voraussetzung („nur“): Fehlt sie (nein), gilt die Folge nicht (some nein); ist sie offen, ist das Ergebnis offen; liegt sie vor (ja), trifft das Gesetz keine Aussage (none), weil „nur“ nichts darüber sagt, ob die Folge dann eintritt. -/
+def nurAusschluss (voraussetzung : Wertung) : Option Wertung :=
+  match voraussetzung with
+  | nein => some nein
+  | offen => some offen
+  | ja => none
 
-/-- **Befund (§ 675):** Beim Behältnis, das nicht für sich selbst besteht, ist der Inhalt im Zweifel genau dann erfasst, wenn die Sache beim Ableben darin war und der Zweck oder die Gewohnheit passt (Schublade). -/
-theorem schublade_inhalt (b : Bool) (z : Wertung) :
-    inhaltErfasst nein b z none = und (ofBool b) z := by
-  cases b <;> cases z <;> rfl
+/-- §§ 675, 676 ABGB: Sind die Sachen im Behältnis vom Vermächtnis des Behältnisses erfasst? Die Vermutung der §§ 675, 676 sagt „nur“: Besteht das Behältnis nicht für sich selbst (§ 675), sind im Zweifel nur Sachen erfasst, die sich beim Ableben darin befanden und zu deren Aufbewahrung das Behältnis bestimmt oder gewöhnlich verwendet war; besteht es für sich selbst (§ 676), im Zweifel nur das Behältnis. Das ist eine notwendige Voraussetzung: Fehlt sie, ist die Sache nicht erfasst (some nein); liegt sie vor, sagt das Gesetz nichts (none). Ordnet der Verstorbene etwas an, gilt seine Anordnung: Er hat die Sache einbezogen (some ja) oder nicht (some nein). -/
+def inhaltErfasst (bestehtFuerSichSelbst : Wertung) (sichBeiAblebenDarin : Bool) (zurAufbewahrungBestimmtOderGewoehnlich : Wertung)
+    (angeordnet : Option Bool) : Option Wertung :=
+  match angeordnet with
+  | some w => some (ofBool w)
+  | none => nurAusschluss (und (ofBool sichBeiAblebenDarin) (und zurAufbewahrungBestimmtOderGewoehnlich (nicht bestehtFuerSichSelbst)))
+
+/-- **Befund (§ 675):** Beim Behältnis, das nicht für sich selbst besteht (Schublade), sagt die Vermutung ohne Anordnung nur etwas, wenn die Sache nicht darin war oder der Zweck oder die Gewohnheit nicht passt: dann ist sie nicht erfasst. War sie darin und passt der Zweck, trifft § 675 keine Aussage (none; die Vermutung nennt nur eine notwendige Voraussetzung). Ist die Zweckbestimmung offen, ist es auch das Ergebnis. -/
+theorem schublade_inhalt (z : Wertung) :
+    inhaltErfasst nein false z none = some nein ∧ inhaltErfasst nein true nein none = some nein ∧
+    inhaltErfasst nein true ja none = none ∧ inhaltErfasst nein true offen none = some offen := by
+  cases z <;> exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Befund (§§ 675, 676):** Ohne Anordnung ist die Sache nie als erfasst festgestellt: die Vermutung nennt nur Voraussetzungen, nie eine hinreichende. -/
+theorem vermutung_nie_ja (f z : Wertung) (b : Bool) : inhaltErfasst f b z none ≠ some ja := by
+  cases f <;> cases b <;> cases z <;> simp [inhaltErfasst, nurAusschluss, und, nicht, ofBool]
 
 /-- **Befund (§ 676):** Beim Behältnis, das für sich selbst besteht, ist der Inhalt im Zweifel nicht erfasst (Kasten), welche Wertungen auch zur Zweckbestimmung vorliegen und ob die Sache darin war. -/
-theorem kasten_inhalt (b : Bool) (z : Wertung) : inhaltErfasst ja b z none = nein := by
+theorem kasten_inhalt (b : Bool) (z : Wertung) : inhaltErfasst ja b z none = some nein := by
   cases b <;> cases z <;> rfl
 
 /-- **Befund (§ 675):** Eine Sache, die sich beim Ableben nicht im Behältnis befand, ist im Zweifel nie erfasst. -/
-theorem inhalt_nicht_darin_nie_erfasst (f z : Wertung) : inhaltErfasst f false z none = nein := by
+theorem inhalt_nicht_darin_nie_erfasst (f z : Wertung) : inhaltErfasst f false z none = some nein := by
   cases f <;> cases z <;> rfl
 
 /-- **Befund (§§ 675, 676 „vermutet“, „im Zweifel“):** Eine Anordnung des Verstorbenen geht der Vermutung vor, welche Wertungen auch vorliegen. -/
-theorem anordnung_geht_vor (f z : Wertung) (b w : Bool) : inhaltErfasst f b z (some w) = ofBool w := rfl
+theorem anordnung_geht_vor (f z : Wertung) (b w : Bool) : inhaltErfasst f b z (some w) = some (ofBool w) := rfl
 
-/-- Nicht-Leerheit: Schublade, die sich beim Ableben darin befindende Sache (bestimmt zur Aufbewahrung): erfasst. Kasten: die Sache nicht, außer der Verstorbene hat sie einbezogen. Ist offen, ob das Behältnis für sich selbst besteht, und war die Sache darin, bleibt es offen. Eine Schublade, deren Zweckbestimmung offen ist: offen. -/
+/-- Nicht-Leerheit: Schublade, die sich beim Ableben darin befindende Sache (bestimmt zur Aufbewahrung): keine Aussage (die Vermutung schließt sie nicht aus). Kasten: die Sache nicht, außer der Verstorbene hat sie einbezogen. Ist offen, ob das Behältnis für sich selbst besteht, und war die Sache darin, bleibt es offen. Eine Schublade, deren Zweckbestimmung offen ist: offen. -/
 theorem beispiel_675_676 :
-    inhaltErfasst nein true ja none = ja ∧ inhaltErfasst ja true ja none = nein ∧ inhaltErfasst ja true ja (some true) = ja ∧
-    inhaltErfasst offen true ja none = offen ∧ inhaltErfasst nein true offen none = offen ∧
-    inhaltErfasst nein true nein none = nein ∧ inhaltErfasst nein true ja (some false) = nein := by
+    inhaltErfasst nein true ja none = none ∧ inhaltErfasst ja true ja none = some nein ∧ inhaltErfasst ja true ja (some true) = some ja ∧
+    inhaltErfasst offen true ja none = some offen ∧ inhaltErfasst nein true offen none = some offen ∧
+    inhaltErfasst nein true nein none = some nein ∧ inhaltErfasst nein true ja (some false) = some nein := by
   decide
 
 end AustrianLawLean.ABGB.VermaechtnisMoebelBehaeltnis

@@ -46,20 +46,20 @@ Im Modell: Zuwendung und Höhe als Lesarten (siehe Spannungen); der Vorrang vor 
 * § 677 Abs 2 „jede Tätigkeit, die dazu dient“: RS0135398 sagt, bloße Besuche und Telefongespräche seien »in der Regel« keine Pflege; das Modell führt „Pflege“ als Wertung und entscheidet nicht, ob Besuche darunter fallen.
 * § 677 Abs 3 „Nahe stehend sind Personen aus dem Kreis der gesetzlichen Erben des Verstorbenen“: ob es auf die Zugehörigkeit zum abstrakten Kreis oder auf das tatsächliche Erben ankommt, sagt der Wortlaut nicht; das Modell erfasst die Eigenschaft „gesetzlicher Erbe“ als Beziehung der Person und entscheidet nicht, ob der Kreis auch einen Nachrangigen einschließt, der wegen Vorrangiger nicht erbt. Ebenso offen ist, ob sich „deren Kinder“ auf die gesetzlichen Erben oder auch auf deren Ehegatten bezieht.
 * § 677 Abs 3 zählt „nahe stehend“ auf; ob die Aufzählung abschließend ist, sagt der Wortlaut nicht ausdrücklich. Das Modell gibt für andere Personen keine Aussage aus (none) und macht die Anspruchsprüfung dann offen.
-* § 678 Abs 2 Satz 1 „neben anderen Leistungen aus der Verlassenschaft nur dann nicht, wenn der Verstorbene das verfügt hat“: Wie die Verfügung beschaffen sein muss (Form, Ausdrücklichkeit), sagt der Wortlaut nicht; das Modell nimmt sie als Tatsache.
+* § 678 Abs 2 Satz 1 „neben anderen Leistungen aus der Verlassenschaft nur dann nicht, wenn der Verstorbene das verfügt hat“: Wie die Verfügung beschaffen sein muss (Form, Ausdrücklichkeit), sagt der Wortlaut nicht; das Modell nimmt sie als Tatsache. „nur dann nicht, wenn“ nennt die Verfügung als notwendige Voraussetzung des Ausschlusses; hat der Verstorbene sie getroffen, folgt der Ausschluss daraus nicht ausdrücklich (keine Aussage, none).
 * § 678 Abs 2 Satz 2 „nur bei Vorliegen eines Enterbungsgrundes entzogen werden“ nennt eine notwendige, keine hinreichende Voraussetzung; das Modell sagt nur, dass die Entziehung ohne Enterbungsgrund ausgeschlossen ist, und trifft keine Aussage, wenn ein Grund vorliegt.
 
 ## Befunde
 
 * **Anspruch dem Grunde nach (`unter_sechs_monate_nein`, `geringfuegig_nein`, `grenze_sechs_monate`, `andere_person_offen`, `nahestehend_aufzaehlung`, `beispiel_677`):** Die Person muss nahe stehend sein, die Tätigkeit Pflege, mindestens sechs Monate in den letzten drei Jahren und nicht bloß geringfügig; unter sechs Monaten oder bei feststehend geringfügigem Ausmaß besteht der Anspruch nicht; bei einer Person außerhalb der Aufzählung bleibt er offen.
 * **Höhe (`hoehe_nie_ueber_wert`, `hoehe_null_wenn_gegenleistung_reicht`, `hoehe_ohne_gegenleistung`, `lesarten_zuwendung_weichen_ab_gdw`, `lesarten_hoehe_weichen_ab_gdw`, `lesarten_wert_weichen_ab_gdw`, `beispiel_zuwendung`, `beispiel_hoehe`):** Der Anspruch ist der Wert der Pflege abzüglich Zuwendung und vereinbartem Entgelt, nie negativ; nach der Rechtsprechung zählt nur die Zuwendung im Kausalzusammenhang und der Wert ist durch die objektiv erforderliche Pflege begrenzt.
-* **Neben anderen Leistungen (`neben_pflichtteil_jedenfalls`, `neben_anderen_nur_ohne_verfuegung`, `entziehung_ohne_grund_ausgeschlossen`, `entziehung_mit_grund_keine_aussage`, `beispiel_678`):** Das Vermächtnis gebührt neben dem Pflichtteil immer, neben anderen Leistungen aus der Verlassenschaft nur dann nicht, wenn der Verstorbene das verfügt hat; ohne Enterbungsgrund kann es nicht entzogen werden.
+* **Neben anderen Leistungen (`neben_pflichtteil_jedenfalls`, `neben_anderen_verfuegung_keine_aussage`, `entziehung_ohne_grund_ausgeschlossen`, `entziehung_mit_grund_keine_aussage`, `beispiel_678`):** Das Vermächtnis gebührt neben dem Pflichtteil immer, neben anderen Leistungen aus der Verlassenschaft gebührt es, wenn der Verstorbene den Ausschluss nicht verfügt hat (hat er ihn verfügt, keine Aussage); ohne Enterbungsgrund kann es nicht entzogen werden.
 
-**Annahmen:** Pflege, nicht bloß geringfügiges Ausmaß und Enterbungsgrund sind Wertungen (`Wertung`), das Ergebnis lässt `offen` zu. Die Beziehung der Person und die Monate sind Tatsachen (Eingaben, ohne Voreinstellung). Der Wert der Leistungen nach Art, Dauer und Umfang, der Wert der objektiv erforderlichen Pflege, die Zuwendung und das Entgelt sind Beträge in Cent, die der Aufrufer ermittelt; die Ausmittlung selbst (richterliches Ermessen nach § 273 ZPO, Lohn in Anlehnung an § 1152 ABGB, RS0133714) ist nicht modelliert.
+**Annahmen:** Pflege, nicht bloß geringfügiges Ausmaß und Enterbungsgrund sind Wertungen (`Wertung`), das Ergebnis lässt `offen` zu. Die Beziehung der Person, die Monate, die Verfügung des Verstorbenen und der Kausalzusammenhang der Zuwendung mit der Pflege (`anzurechnen`) sind Tatsachen (Eingaben, ohne Voreinstellung); der Kausalzusammenhang ist dabei eine Annahme, weil er im Einzelfall eine Wertung sein kann und das Modell ihn nicht als offen führt. Der Wert der Leistungen nach Art, Dauer und Umfang, der Wert der objektiv erforderlichen Pflege, die Zuwendung und das Entgelt sind Beträge in Cent, die der Aufrufer ermittelt; die Ausmittlung selbst (richterliches Ermessen nach § 273 ZPO, Lohn in Anlehnung an § 1152 ABGB, RS0133714) ist nicht modelliert.
 
 ## Nicht modelliert
 
-* § 677 Abs 1: der Zeitraum selbst (die letzten drei Jahre vor dem Tod, Berechnung der Monate im Einzelnen), die Abgrenzung von Pflege und Betreuung im Einzelfall, die Ausmittlung der Höhe (RS0133714).
+* § 677 Abs 1: „dafür“ (die Pflege muss dem Verstorbenen gegolten haben; das Modell prüft nicht, wem sie galt), der Zeitraum selbst (die letzten drei Jahre vor dem Tod, Berechnung der Monate im Einzelnen), die Abgrenzung von Pflege und Betreuung im Einzelfall, die Pflegebedürftigkeit des Verstorbenen (Abs 2 „einer pflegebedürftigen Person“; sie geht nur über `istPflege` und den Wert der objektiv erforderlichen Pflege ein, RS0133721, RS0133722), die Ausmittlung der Höhe (RS0133714).
 * § 677 Abs 3: der Kreis der gesetzlichen Erben im Einzelnen (Parentelensystem, siehe `ABGB.Erbrecht`), die Frage, ob die Aufzählung abschließend ist, und der Begriff des Lebensgefährten.
 * § 678 Abs 2: Form und Inhalt der Verfügung, der Enterbungsgrund im Einzelnen (Enterbung, §§ 770 ff, nicht Teil dieses Pakets), die Berücksichtigung beim Pflichtteil (RS0133432), die Inanspruchnahme des Geschenknehmers (RS0143709) und die Fälligkeit (RS0134221, Modul `VermaechtnisAnfallFaelligkeit`).
 
@@ -237,11 +237,11 @@ inductive Leistung where
   | andereAusVerlassenschaft
   deriving DecidableEq, Repr
 
-/-- § 678 Abs 2 Satz 1 ABGB: Gebührt das Vermächtnis neben der Leistung? Neben dem Pflichtteil „jedenfalls“; neben anderen Leistungen aus der Verlassenschaft nur dann nicht, wenn der Verstorbene das verfügt hat. -/
-def gebuehrtNeben (l : Leistung) (verstorbenerHatAusschlussVerfuegt : Bool) : Bool :=
+/-- § 678 Abs 2 Satz 1 ABGB: Gebührt das Vermächtnis neben der Leistung? Neben dem Pflichtteil „jedenfalls“ (some true); neben anderen Leistungen aus der Verlassenschaft gebührt es, wenn der Verstorbene den Ausschluss nicht verfügt hat (some true). Hat er ihn verfügt, trifft das Gesetz keine Aussage (none): „nur dann nicht, wenn“ nennt die Verfügung als notwendige, nicht als hinreichende Voraussetzung des Ausschlusses. -/
+def gebuehrtNeben (l : Leistung) (verstorbenerHatAusschlussVerfuegt : Bool) : Option Bool :=
   match l with
-  | .pflichtteil => true
-  | .andereAusVerlassenschaft => !verstorbenerHatAusschlussVerfuegt
+  | .pflichtteil => some true
+  | .andereAusVerlassenschaft => if verstorbenerHatAusschlussVerfuegt then none else some true
 
 /-- § 678 Abs 2 Satz 2 ABGB: Die Entziehung des Vermächtnisses ist ausgeschlossen (some true), wenn kein Enterbungsgrund vorliegt. Liegt einer vor, trifft Satz 2 keine Aussage (none); ist die Wertung offen, ebenso keine. Nie some false. -/
 def entziehungAusgeschlossen (enterbungsgrund : Wertung) : Option Bool :=
@@ -250,11 +250,11 @@ def entziehungAusgeschlossen (enterbungsgrund : Wertung) : Option Bool :=
   | _ => none
 
 /-- **Befund (§ 678 Abs 2 Satz 1):** Neben dem Pflichtteil gebührt das Vermächtnis immer, auch wenn der Verstorbene etwas verfügt hat. -/
-theorem neben_pflichtteil_jedenfalls (b : Bool) : gebuehrtNeben .pflichtteil b = true := rfl
+theorem neben_pflichtteil_jedenfalls (b : Bool) : gebuehrtNeben .pflichtteil b = some true := rfl
 
-/-- **Befund (§ 678 Abs 2 Satz 1):** Neben anderen Leistungen aus der Verlassenschaft gebührt es genau dann nicht, wenn der Verstorbene das verfügt hat. -/
-theorem neben_anderen_nur_ohne_verfuegung (b : Bool) : gebuehrtNeben .andereAusVerlassenschaft b = false ↔ b = true := by
-  cases b <;> simp [gebuehrtNeben]
+/-- **Befund (§ 678 Abs 2 Satz 1):** Neben anderen Leistungen aus der Verlassenschaft gebührt es, wenn der Verstorbene den Ausschluss nicht verfügt hat; hat er ihn verfügt, trifft § 678 keine Aussage (es gilt weder als ausgeschlossen noch als erhalten). -/
+theorem neben_anderen_verfuegung_keine_aussage :
+    gebuehrtNeben .andereAusVerlassenschaft false = some true ∧ gebuehrtNeben .andereAusVerlassenschaft true = none := ⟨rfl, rfl⟩
 
 /-- **Befund (§ 678 Abs 2 Satz 2):** Ohne Enterbungsgrund ist die Entziehung ausgeschlossen. -/
 theorem entziehung_ohne_grund_ausgeschlossen : entziehungAusgeschlossen nein = some true := rfl
@@ -263,10 +263,10 @@ theorem entziehung_ohne_grund_ausgeschlossen : entziehungAusgeschlossen nein = s
 theorem entziehung_mit_grund_keine_aussage : entziehungAusgeschlossen ja = none ∧ entziehungAusgeschlossen offen = none :=
   ⟨rfl, rfl⟩
 
-/-- Nicht-Leerheit: Das Pflegevermächtnis und der Pflichtteil des Sohnes: beides. Neben einem Erbteil gebührt es, außer der Verstorbene hat es ausgeschlossen. Ohne Enterbungsgrund: Entziehung ausgeschlossen; mit Grund: keine Aussage. -/
+/-- Nicht-Leerheit: Das Pflegevermächtnis und der Pflichtteil des Sohnes: beides. Neben einem Erbteil gebührt es, wenn der Verstorbene es nicht ausgeschlossen hat; hat er es ausgeschlossen: keine Aussage. Ohne Enterbungsgrund: Entziehung ausgeschlossen; mit Grund: keine Aussage. -/
 theorem beispiel_678 :
-    gebuehrtNeben .pflichtteil true = true ∧ gebuehrtNeben .andereAusVerlassenschaft false = true ∧
-    gebuehrtNeben .andereAusVerlassenschaft true = false ∧
+    gebuehrtNeben .pflichtteil true = some true ∧ gebuehrtNeben .andereAusVerlassenschaft false = some true ∧
+    gebuehrtNeben .andereAusVerlassenschaft true = none ∧
     entziehungAusgeschlossen nein = some true ∧ entziehungAusgeschlossen ja = none := by
   decide
 

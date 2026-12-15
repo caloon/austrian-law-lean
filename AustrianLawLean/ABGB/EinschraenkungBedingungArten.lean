@@ -39,9 +39,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 **Wortlaut:** § 699 „mögen sie vom Zufall oder vom Willen des bedachten Erben, Vermächtnisnehmers oder eines Dritten abhängen“ (`NOR40172928`)
 
-**Rechtsprechung:** OGH RS0012711 (4 Ob 534/74; 14. 5. 1974): »Letztwillige Verfügungen, die auf den Willen eines Dritten abgestellte Bedingungen für Ansprüche auf Grund der Verfügung enthalten, sind ungültig.« OGH RS0012718 (6 Ob 66/73 u. a., zuletzt 21. 9. 1976): »eine Erbeinsetzung unter der Bedingung einer ganz oder zum Teil von der Willkür eines Dritten abhängigen Handlung ist gültig.« Beide Rechtssätze sind im RIS zu § 698 geführt; ob die späteren Entscheidungen den einen oder anderen Satz verlassen haben, ist aus den Rechtssätzen nicht ersichtlich.
+**Rechtsprechung:** OGH RS0012711 (4 Ob 534/74; 14. 5. 1974): »Letztwillige Verfügungen, die auf den Willen eines Dritten abgestellte Bedingungen für Ansprüche auf Grund der Verfügung enthalten, sind ungültig.« OGH RS0012718 (6 Ob 66/73 u. a., zuletzt 21. 9. 1976): »eine Erbeinsetzung unter der Bedingung einer ganz oder zum Teil von der Willkür eines Dritten abhängigen Handlung ist gültig.« OGH RS0012716 (4 Ob 534/74; 14. 5. 1974): »Eine Bestimmung, wonach der Erbe oder Legatar, wenn er ohne Zustimmung eines Dritten eine Lebensgemeinschaft eingeht, die Ansprüche aus der letztwilligen Verfügung verliert, ist ungültig.« Die Rechtssätze sind im RIS zu § 698 geführt; ob die späteren Entscheidungen den einen oder anderen Satz verlassen haben, ist aus den Rechtssätzen nicht ersichtlich. Ob beide Sätze denselben Fall betreffen, sagen sie nicht: RS0012711 und RS0012716 (dieselbe Entscheidung) sprechen von einer auf den Willen eines Dritten *abgestellten* Bedingung beziehungsweise von der Zustimmung eines Dritten, RS0012718 von einer Handlung, die ganz oder zum Teil von der Willkür eines Dritten *abhängt*. Auch der Wortlaut des § 699 steht RS0012711 gegenüber: § 699 nennt Bedingungen, die vom Willen eines Dritten abhängen, ausdrücklich bei den möglichen und erlaubten Bedingungen.
 
-**Modell:** `ungueltigWegenDrittwille` hat zwei Lesarten (`LesartDrittwille`): `ungueltig` (RS0012711) und `gueltig` (RS0012718). Sie gehen genau dann auseinander, wenn die Bedingung auf den Willen eines Dritten abgestellt ist (`lesarten_drittwille_weichen_ab_gdw`). Der Wortlaut des § 699 (zweite Satzhälfte) sagt, dass auch eine vom Willen eines Dritten abhängende Bedingung genau zu erfüllen ist; das Modell führt ihn nicht als dritte Lesart, weil er die Gültigkeit nicht ausdrücklich ausspricht.
+**Modell:** `ungueltigWegenDrittwille` hat zwei Lesarten (`LesartDrittwille`): `ungueltig` (RS0012711) und `gueltig` (RS0012718). Sie gehen genau dann auseinander, wenn die Bedingung auf den Willen eines Dritten abgestellt ist (`lesarten_drittwille_weichen_ab_gdw`). Der Wortlaut des § 699 (zweite Satzhälfte) sagt, dass auch eine vom Willen eines Dritten abhängende Bedingung genau zu erfüllen ist; das Modell führt ihn nicht als dritte Lesart, weil er die Gültigkeit nicht ausdrücklich ausspricht. Das Modell bildet beide Rechtssätze auf dieselbe Wertung (aufDrittwilleAbgestellt (Eingabe)) ab; das ist eine Annahme, die die Rechtssätze nicht tragen. Die Funktion ist an `erwerbAusgeschlossen699` nicht angeschlossen: Sie betrifft die Ungültigkeit der ganzen Verfügung (RS0012711, RS0012716) beziehungsweise ihre Gültigkeit (RS0012718), `erwerbAusgeschlossen699` den Erwerb des abhängenden Rechts.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 695 Satz 1 „etwa durch eine Bedingung, eine Befristung oder eine Auflage“: Die Aufzählung ist beispielhaft („etwa“); das Modell sagt für andere Einschränkungen nichts (keine Aussage, none). Welche Rechte außer denen der Erben und Vermächtnisnehmer einschränkbar sind, sagt § 695 nicht.
@@ -51,7 +51,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 696 sagt nicht, wann bei der verneinenden Bedingung der Nichteintritt feststeht; das Modell nimmt dafür den Stand „endgültig ausgeblieben“ als Eingabe.
 * § 697 „unbestimmte“: Der Wortlaut sagt nicht, wo die Grenze zu „unverständlich“ liegt; das Modell führt alle vier Mängel als getrennte Wertungen und verbindet sie mit „oder“; dass kein Mangel vorliegt, ist nicht dasselbe wie „nicht nicht beigesetzt“ (keine Aussage, none).
 * § 697 „gelten als nicht beigesetzt“: Die Bedingung wird gestrichen, die Verfügung bleibt; das Modell sagt dafür nur, dass § 696 für diese Bedingung keine Aussage über die Wirksamkeit trifft (`nicht_beigesetzt_ohne_wirkung`). Dass die Verfügung als unbedingte wirksam ist, wäre eine weitere Aussage (sie hängt von der Auslegung ab, RS0012601) und steht nicht im Modell.
-* § 698 Satz 1 „selbst wenn die Erfüllung der Bedingung erst in der Folge unmöglich und die Unmöglichkeit dem Verstorbenen bekannt geworden war“: Das Modell macht den Zeitpunkt der Unmöglichkeit und die Kenntnis des Erblassers ohne Einfluss (`zeitpunkt_und_kenntnis_ohne_einfluss`; ein Satz dieser Art ist keine Evidenz, er zeigt nur, dass das Modell die beiden Umstände ignoriert). Wer „Verstorbener“ ist und wann ihm die Unmöglichkeit bekannt wurde, sagt der Wortlaut nicht.
+* § 698 Satz 1 „selbst wenn die Erfüllung der Bedingung erst in der Folge unmöglich und die Unmöglichkeit dem Verstorbenen bekannt geworden war“: Das Modell nimmt den Zeitpunkt der Unmöglichkeit und die Kenntnis des Erblassers nicht als Eingabe; die Funktion `ungueltigNach698` hängt davon nicht ab (Modellentscheidung nach dem Wortlaut „selbst wenn“, kein bewiesener Satz). Wer „Verstorbener“ ist und wann ihm die Unmöglichkeit bekannt wurde, sagt der Wortlaut nicht.
 * § 698 „unmöglich“: Wann eine Bedingung unmöglich ist, sagt der Wortlaut nicht; RS0012718 nennt »nur absurde« Verfügungen unmöglich. Das Modell nimmt die Unmöglichkeit als Wertung (Eingabe).
 * § 698 Satz 2 „als nicht beigesetzt anzusehen“: wie bei § 697.
 * § 699 „genaue Erfüllung“: RS0012724 sagt, § 699 sei keine Auslegungsregel; die Erfüllung sei idR nur genau nach dem Willen des Erblassers, nicht in äquivalenter Weise möglich. RS0012603 und RS0015335 lassen unter Umständen die kirchliche Trauung beziehungsweise den wirtschaftlichen Effekt genügen; die Rechtssätze benennen die Voraussetzungen nicht allgemein, das Modell führt „genau erfüllt“ als Wertung (Eingabe) und modelliert die Ausnahmen nicht.
@@ -61,9 +61,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 * **Befugnis (`einschraenkung_ist_befugnis`, `andere_einschraenkung_keine_aussage`):** Bedingung, Befristung und Auflage sind Einschränkungen, die der Erblasser anordnen kann; für andere trifft § 695 keine Aussage (die Aufzählung ist beispielhaft).
 * **Bedingung (`bejahend_verneinend_gegenlaeufig`, `aufschiebend_nicht_erfuellt_unwirksam`, `aufschiebend_erfuellt_keine_aussage`, `aufloesend_eintritt_ist_verlust`, `aufloesend_sonst_keine_aussage`, `gewisses_ereignis_keine_bedingung`, `ungewisses_abhaengiges_ereignis_ist_bedingung`, `beispiel_696`):** Eine Bedingung ist ein ungewisses Ereignis, von dem ein Recht abhängig gemacht wird; bejahend und verneinend sind gegenläufig; aufschiebend heißt: vor Erfüllung kein wirksames Recht; auflösend heißt: bei Eintritt verloren.
-* **Unverständliche und gesetz- oder sittenwidrige Bedingungen (`jeder_mangel_genuegt`, `kein_mangel_keine_aussage`, `nur_zweifel_offen`, `nicht_beigesetzt_ohne_wirkung`, `ohne_mangel_wie_696`, `beispiel_697`):** Jeder der vier Mängel lässt die Bedingung als nicht beigesetzt gelten; ohne Mangel trifft § 697 keine Aussage.
-* **Unmögliche Bedingungen (`aufschiebend_unmoeglich_ungueltig`, `aufloesend_unmoeglich_nicht_beigesetzt`, `zeitpunkt_und_kenntnis_ohne_einfluss`, `moeglich_keine_aussage_698`, `beispiel_698`):** Unter aufschiebender unmöglicher Bedingung ist die Anordnung ungültig, wann die Unmöglichkeit eintrat und ob der Erblasser sie kannte; bei der auflösenden gilt die Bedingung als nicht beigesetzt.
-* **Mögliche und erlaubte Bedingungen (`ohne_erfuellung_ausgeschlossen`, `genaue_erfuellung_keine_aussage`, `nicht_moeglich_keine_aussage_699`, `ohne_treuwidrigkeit_gleich`, `vereitelung_weicht_ab`, `herbeifuehrung_weicht_ab`, `lesarten_699_weichen_nur_bei_treuwidrigkeit_ab`, `lesarten_drittwille_weichen_ab_gdw`, `beispiel_699`):** Nur die genaue Erfüllung führt zum Erwerb; die Rechtsprechung lässt die treuwidrige Vereitelung als Eintritt und die treuwidrige Herbeiführung als Nichteintritt gelten (Spannung); zur Drittwille-Bedingung gehen zwei Rechtssätze auseinander (Spannung).
+* **Unverständliche und gesetz- oder sittenwidrige Bedingungen (`jeder_mangel_genuegt`, `kein_mangel_keine_aussage`, `nur_zweifel_offen`, `nicht_beigesetzt_ohne_wirkung`, `ohne_mangel_wie_696`, `offener_mangel_keine_aussage`, `beispiel_697`):** Jeder der vier Mängel lässt die Bedingung als nicht beigesetzt gelten; ohne Mangel trifft § 697 keine Aussage; bei offenem Mangel bleibt auch die Wirksamkeit offen (keine Aussage).
+* **Unmögliche Bedingungen (`aufschiebend_unmoeglich_ungueltig`, `aufloesend_unmoeglich_nicht_beigesetzt`, `moeglich_keine_aussage_698`, `beispiel_698`):** Unter aufschiebender unmöglicher Bedingung ist die Anordnung ungültig (ohne Rücksicht darauf, wann die Unmöglichkeit eintrat und ob der Erblasser sie kannte, siehe die Wortlautfragen); bei der auflösenden gilt die Bedingung als nicht beigesetzt.
+* **Mögliche und erlaubte Bedingungen (`ohne_erfuellung_ausgeschlossen`, `genaue_erfuellung_keine_aussage`, `nicht_moeglich_keine_aussage_699`, `moeglich_und_erlaubt_zusammenhang`, `ohne_treuwidrigkeit_gleich`, `vereitelung_weicht_ab`, `herbeifuehrung_weicht_ab`, `lesarten_699_weichen_nur_bei_treuwidrigkeit_ab`, `lesarten_drittwille_weichen_ab_gdw`, `beispiel_699`):** Nur die genaue Erfüllung führt zum Erwerb; die Rechtsprechung lässt die treuwidrige Vereitelung als Eintritt und die treuwidrige Herbeiführung als Nichteintritt gelten (Spannung); zur Drittwille-Bedingung gehen zwei Rechtssätze auseinander (Spannung).
 
 **Annahmen:** Rechtliche Merkmale (ungewiss, unverständlich, unbestimmt, gesetz- oder sittenwidrig, unmöglich, möglich und erlaubt, genau erfüllt, treuwidrig, Drittwille) sind Wertungen (`Wertung`, mit `offen`) und Eingaben ohne Voreinstellung. Ergebnisse der Form `Option Wertung` oder `Option Bool` sagen mit `none`, dass die Norm nichts sagt. Der Stand des Ereignisses ist eine Tatsache: eingetreten, ausstehend oder endgültig ausgeblieben.
 
@@ -230,11 +230,11 @@ structure Maengel697 where
 def nichtBeigesetzt697 (m : Maengel697) : Option Wertung :=
   uebernehmen (oder (oder m.unverstaendlich m.unbestimmt) (oder m.gesetzwidrig m.sittenwidrig))
 
-/-- § 697 mit § 696: Ist das Recht wirksam, wenn die Bedingung gilt als nicht beigesetzt? Dann bestimmt sie die Wirksamkeit nicht (none); sonst gilt § 696. -/
+/-- § 697 mit § 696: Ist das Recht wirksam? Gilt die Bedingung als nicht beigesetzt (some ja), bestimmt sie die Wirksamkeit nicht (none). Ist offen, ob sie als nicht beigesetzt gilt (some offen), ist auch das Ergebnis offen: das Modell entscheidet nichts (none). Nur wenn § 697 keinen Mangel feststellt (none), gilt § 696. -/
 def wirksamMitPruefung (w : Wirkung) (z : Zustand) (nichtBeigesetzt : Option Wertung) : Option Bool :=
   match nichtBeigesetzt with
-  | some .ja => none
-  | _ => rechtWirksam w z
+  | none => rechtWirksam w z
+  | some _ => none
 
 /-- **Befund (§ 697):** Jeder der vier Mängel genügt für sich, wie die anderen auch sind. -/
 theorem jeder_mangel_genuegt (a b c : Wertung) :
@@ -252,33 +252,25 @@ theorem nur_zweifel_offen : nichtBeigesetzt697 ⟨nein, offen, nein, nein⟩ = s
 theorem nicht_beigesetzt_ohne_wirkung (w : Wirkung) (z : Zustand) : wirksamMitPruefung w z (some ja) = none := by
   rfl
 
-/-- **Befund (§ 697 mit § 696):** Ist die Bedingung nicht als nicht beigesetzt festgestellt (none oder offen), gilt § 696. -/
-theorem ohne_mangel_wie_696 (w : Wirkung) (z : Zustand) :
-    wirksamMitPruefung w z none = rechtWirksam w z ∧ wirksamMitPruefung w z (some offen) = rechtWirksam w z := ⟨rfl, rfl⟩
+/-- **Befund (§ 697 mit § 696):** Stellt § 697 keinen Mangel fest (none), gilt § 696. -/
+theorem ohne_mangel_wie_696 (w : Wirkung) (z : Zustand) : wirksamMitPruefung w z none = rechtWirksam w z := rfl
 
-/-- Nicht-Leerheit: Eine unverständliche aufschiebende Bedingung im Schwebezustand: gilt als nicht beigesetzt, also keine Aussage zur Wirksamkeit; wäre sie verständlich, wäre das Recht nicht wirksam. Eine sittenwidrige: ebenso. Eine verständliche, bestimmte, erlaubte: keine Aussage von § 697. -/
+/-- **Befund (§ 697 mit § 696):** Ist offen, ob die Bedingung als nicht beigesetzt gilt, entscheidet das Modell die Wirksamkeit nicht (keine Aussage), auch wenn § 696 allein (aufschiebend, schwebend) sie als nicht gegeben ansähe. -/
+theorem offener_mangel_keine_aussage (w : Wirkung) (z : Zustand) : wirksamMitPruefung w z (some offen) = none := rfl
+
+/-- Nicht-Leerheit: Eine unverständliche aufschiebende Bedingung im Schwebezustand: gilt als nicht beigesetzt, also keine Aussage zur Wirksamkeit; wäre sie verständlich, wäre das Recht nicht wirksam. Eine sittenwidrige: ebenso. Eine verständliche, bestimmte, erlaubte: keine Aussage von § 697, das Recht ist nicht wirksam. Ist offen, ob sie bestimmt genug ist: keine Aussage. -/
 theorem beispiel_697 :
     nichtBeigesetzt697 ⟨ja, nein, nein, nein⟩ = some ja ∧ nichtBeigesetzt697 ⟨nein, nein, nein, ja⟩ = some ja ∧
     nichtBeigesetzt697 ⟨nein, nein, nein, nein⟩ = none ∧
     wirksamMitPruefung .aufschiebend .schwebend (nichtBeigesetzt697 ⟨ja, nein, nein, nein⟩) = none ∧
-    wirksamMitPruefung .aufschiebend .schwebend (nichtBeigesetzt697 ⟨nein, nein, nein, nein⟩) = some false := by
+    wirksamMitPruefung .aufschiebend .schwebend (nichtBeigesetzt697 ⟨nein, nein, nein, nein⟩) = some false ∧
+    wirksamMitPruefung .aufschiebend .schwebend (nichtBeigesetzt697 ⟨nein, offen, nein, nein⟩) = none := by
   decide
 
 /-! ## § 698: Unmögliche Bedingungen -/
 
-/-- Seit wann die Bedingung unmöglich ist. -/
-inductive Unmoeglichkeitsbeginn where
-  /-- Schon bei Errichtung der letztwilligen Verfügung. -/
-  | beiErrichtung
-  /-- Erst später („in der Folge“). -/
-  | erstSpaeter
-  deriving DecidableEq, Repr
-
-/-- § 698 Satz 1 ABGB: Ist die Anordnung ungültig? Unter aufschiebender unmöglicher Bedingung ja, gleich wann die Erfüllung unmöglich wurde und ob der Erblasser die Unmöglichkeit kannte. Unter auflösender Bedingung trifft Satz 1 keine Aussage (none); ist die Bedingung nicht unmöglich, ebenfalls keine (none). -/
-def ungueltigNach698 (w : Wirkung) (unmoeglich : Wertung) (beginn : Unmoeglichkeitsbeginn) (erblasserKannteUnmoeglichkeit : Bool) :
-    Option Wertung :=
-  let _ := beginn
-  let _ := erblasserKannteUnmoeglichkeit
+/-- § 698 Satz 1 ABGB: Ist die Anordnung ungültig? Unter aufschiebender unmöglicher Bedingung ja. Der Zeitpunkt, zu dem die Erfüllung unmöglich wurde, und die Kenntnis des Verstorbenen sind keine Eingaben („selbst wenn“): sie ändern nichts. Unter auflösender Bedingung trifft Satz 1 keine Aussage (none); ist die Bedingung nicht unmöglich, ebenfalls keine (none). -/
+def ungueltigNach698 (w : Wirkung) (unmoeglich : Wertung) : Option Wertung :=
   match w with
   | .aufschiebend => uebernehmen unmoeglich
   | .aufloesend => none
@@ -290,25 +282,19 @@ def nichtBeigesetzt698 (w : Wirkung) (unmoeglich : Wertung) : Option Wertung :=
   | .aufschiebend => none
 
 /-- **Befund (§ 698 Satz 1):** Die Anordnung unter aufschiebender unmöglicher Bedingung ist ungültig. -/
-theorem aufschiebend_unmoeglich_ungueltig (b : Unmoeglichkeitsbeginn) (k : Bool) :
-    ungueltigNach698 .aufschiebend ja b k = some ja := rfl
+theorem aufschiebend_unmoeglich_ungueltig : ungueltigNach698 .aufschiebend ja = some ja := rfl
 
 /-- **Befund (§ 698 Satz 2):** Die auflösende unmögliche Bedingung gilt als nicht beigesetzt. -/
 theorem aufloesend_unmoeglich_nicht_beigesetzt : nichtBeigesetzt698 .aufloesend ja = some ja := rfl
 
-/-- **Befund (§ 698 Satz 1, „selbst wenn“; kein Beleg für eine Rechtsfrage, sondern die Aussage, dass das Modell die beiden Umstände ignoriert):** Der Zeitpunkt der Unmöglichkeit und die Kenntnis des Erblassers ändern das Ergebnis nicht. -/
-theorem zeitpunkt_und_kenntnis_ohne_einfluss (w : Wirkung) (u : Wertung) (b b' : Unmoeglichkeitsbeginn) (k k' : Bool) :
-    ungueltigNach698 w u b k = ungueltigNach698 w u b' k' := by
-  cases w <;> rfl
-
 /-- **Befund (§ 698):** Ist die Bedingung nicht unmöglich, trifft § 698 keine Aussage. -/
-theorem moeglich_keine_aussage_698 (b : Unmoeglichkeitsbeginn) (k : Bool) :
-    ungueltigNach698 .aufschiebend nein b k = none ∧ nichtBeigesetzt698 .aufloesend nein = none := ⟨rfl, rfl⟩
+theorem moeglich_keine_aussage_698 :
+    ungueltigNach698 .aufschiebend nein = none ∧ nichtBeigesetzt698 .aufloesend nein = none := ⟨rfl, rfl⟩
 
-/-- Nicht-Leerheit: Aufschiebend unmöglich: ungültig, auch erst später unmöglich geworden und vom Erblasser gekannt. Aufschiebend, Unmöglichkeit offen: offen. Auflösend unmöglich: nicht beigesetzt, nicht ungültig (Satz 1 keine Aussage). -/
+/-- Nicht-Leerheit: Aufschiebend unmöglich: ungültig. Aufschiebend, Unmöglichkeit offen: offen. Auflösend unmöglich: nicht beigesetzt, nicht ungültig (Satz 1 keine Aussage). -/
 theorem beispiel_698 :
-    ungueltigNach698 .aufschiebend ja .erstSpaeter true = some ja ∧ ungueltigNach698 .aufschiebend offen .beiErrichtung false = some offen ∧
-    ungueltigNach698 .aufloesend ja .beiErrichtung false = none ∧ nichtBeigesetzt698 .aufloesend ja = some ja ∧
+    ungueltigNach698 .aufschiebend ja = some ja ∧ ungueltigNach698 .aufschiebend offen = some offen ∧
+    ungueltigNach698 .aufloesend ja = none ∧ nichtBeigesetzt698 .aufloesend ja = some ja ∧
     nichtBeigesetzt698 .aufschiebend ja = none := by
   decide
 
@@ -327,6 +313,10 @@ def giltAlsErfuellt (l : Lesart699) (genau vereitelt herbeigefuehrt : Wertung) :
   match l with
   | .wortlaut => genau
   | .rechtsprechung => und (oder genau vereitelt) (nicht herbeigefuehrt)
+
+/-- § 699 ABGB: Sind die Bedingungen „möglich und erlaubt“? Möglich, wenn sie nicht unmöglich sind (§ 698), und erlaubt, wenn sie weder gesetz- noch sittenwidrig sind (§ 697); unverständliche und unbestimmte Bedingungen (§ 697) nennt § 699 nicht und das Ergebnis hängt von ihnen nicht ab. Das Kleene-Und der drei Gegenteile. -/
+def moeglichUndErlaubt (m : Maengel697) (unmoeglich : Wertung) : Wertung :=
+  und (nicht unmoeglich) (und (nicht m.gesetzwidrig) (nicht m.sittenwidrig))
 
 /-- § 699 ABGB: Ist der Erwerb des abhängenden Rechts ausgeschlossen? Sind die Bedingungen möglich und erlaubt und gilt keine als erfüllt, ja; die genaue Erfüllung ist nur notwendig, daher bei Erfüllung keine Aussage (none); sind die Bedingungen nicht möglich oder nicht erlaubt, ebenfalls keine Aussage (none). -/
 def erwerbAusgeschlossen699 (l : Lesart699) (moeglichUndErlaubt genau vereitelt herbeigefuehrt : Wertung) : Option Wertung :=
@@ -352,6 +342,13 @@ def ungueltigWegenDrittwille (l : LesartDrittwille) (aufDrittwilleAbgestellt : W
 theorem ohne_erfuellung_ausgeschlossen (l : Lesart699) :
     erwerbAusgeschlossen699 l ja nein nein nein = some ja := by
   cases l <;> rfl
+
+/-- **Befund (§ 699 mit §§ 697, 698):** Eine Bedingung ist möglich und erlaubt, wenn keines der drei Merkmale (unmöglich, gesetzwidrig, sittenwidrig) vorliegt; bei jedem sicher vorliegenden Merkmal nicht, bei bloß Offenem offen. Unverständlich oder unbestimmt ändert nichts. -/
+theorem moeglich_und_erlaubt_zusammenhang (a b : Wertung) :
+    moeglichUndErlaubt ⟨a, b, nein, nein⟩ nein = ja ∧ moeglichUndErlaubt ⟨a, b, ja, nein⟩ nein = nein ∧
+    moeglichUndErlaubt ⟨a, b, nein, ja⟩ nein = nein ∧ moeglichUndErlaubt ⟨a, b, nein, nein⟩ ja = nein ∧
+    moeglichUndErlaubt ⟨a, b, nein, nein⟩ offen = offen := by
+  cases a <;> cases b <;> decide
 
 /-- **Befund (§ 699):** Die genaue Erfüllung ist nur notwendig; ist sie erfüllt, trifft § 699 keine Aussage. -/
 theorem genaue_erfuellung_keine_aussage : erwerbAusgeschlossen699 .wortlaut ja ja nein nein = none := rfl

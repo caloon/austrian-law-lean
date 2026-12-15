@@ -24,7 +24,7 @@ Keine Spannung im Sinn von AGENTS.md (Wortlaut und Rechtsprechung stehen nicht b
 * § 715 Satz 1 „soweit sie nebeneinander bestehen können“: Der Wortlaut sagt nicht, ob einander widersprechende Erbeinsetzungen nebeneinander bestehen können. RS0113001 lässt in dem entschiedenen Fall zwei einander widersprechende Universalerbeinsetzungen bestehen und führt zu einer ideellen Beteiligung nach den Grundsätzen der Gemeinschaft; der Rechtssatz nennt daneben die Voraussetzung, dass es nach dem Inhalt möglich ist und sich die Anordnungen noch harmonisieren lassen. Das Modell führt „nebeneinander bestehen können“ als Wertung (Eingabe) und enthält die Entscheidung des Rechtssatzes nur als Beispiel (`beispiel_715`), nicht als allgemeine Regel.
 * § 715 Satz 1 „Kann nicht festgestellt werden“: Wer die Feststellung trifft und wie sicher sie sein muss, sagt der Wortlaut nicht; RS0113001 nennt die Datierung in erster Linie, sonst sonstige Umstände (Erwähnung von Ereignissen, Ausdrucksweise, Handschrift, Schreibmaterial). Das Modell folgt dem Rechtssatz: sind beide Verfügungen datiert und die Daten verschieden, entscheidet die Datierung; sonst die sonstigen Umstände (Eingabe); sonst ist die Reihenfolge nicht feststellbar.
 * § 715 Satz 1 „mehreren letztwilligen Verfügungen“: Der Wortlaut sagt nicht, ob auch gleich datierte Verfügungen gemeint sind; das Modell behandelt gleiche Daten wie fehlende Daten (Reihenfolge aus Datierung nicht feststellbar). Mehr als zwei Verfügungen bildet das Modell nicht ab (paarweise).
-* § 715 Satz 2 „gelten entsprechend“: Der Wortlaut nennt weder die Fälle noch die Bestimmungen des Sechzehnten Hauptstücks (Gemeinschaft des Eigentums); das Modell sagt nur, dass sie dort gelten, wo die Verfügungen nach Satz 1 nebeneinander gelten, und nichts über die einzelnen Bestimmungen.
+* § 715 Satz 2 „gelten entsprechend“: Der Wortlaut nennt weder die Fälle noch die Bestimmungen des Sechzehnten Hauptstücks (Gemeinschaft des Eigentums); das Modell bildet Satz 2 nicht ab (eine Funktion, die nur Satz 1 wiederholt, wäre eine Identität ohne Inhalt); er steht unter „Nicht modelliert“.
 * § 715 sagt nicht, was für den Teil der Verfügungen gilt, der nicht nebeneinander bestehen kann (keine Aussage, none); er gilt weder als aufgehoben noch als bestehend. Welche der §§ 713 und 714 dort anzuwenden ist, regelt § 715 nicht.
 * § 716 „überhaupt oder dann unwirksam sein soll, wenn sie nicht in einer besonderen Form errichtet oder besonders gekennzeichnet wird“: Das Modell nennt die drei Fälle des Wortlauts (jede spätere Verfügung; nur ohne besondere Form; nur ohne besondere Kennzeichnung) und lässt andere Klauseln (etwa ein Verbot, nur bestimmte Anordnungen zu ändern) unberührt (keine Aussage, none).
 * § 716 „gilt als nicht beigesetzt“: Das Modell liest es wie bei den Bedingungen (§ 697): Die Klausel hindert die spätere Verfügung nicht; ob die spätere Verfügung im Übrigen wirksam ist, sagt § 716 nicht (keine Aussage, none).
@@ -32,14 +32,14 @@ Keine Spannung im Sinn von AGENTS.md (Wortlaut und Rechtsprechung stehen nicht b
 
 ## Befunde
 
-* **Reihenfolge und Geltung nebeneinander (`datierung_geht_vor`, `gleiche_daten_nicht_feststellbar`, `ohne_datierung_sonstige_umstaende`, `ohne_alles_nicht_feststellbar`, `nicht_feststellbar_nebeneinander`, `feststellbar_keine_aussage_715`, `nicht_nebeneinander_keine_aussage`, `gemeinschaftsregeln_wie_satz_1`, `beispiel_715`):** Ist die zeitliche Reihenfolge nicht feststellbar, gelten alle Verfügungen, soweit sie nebeneinander bestehen können; die Datierung geht den sonstigen Umständen vor; bei feststellbarer Reihenfolge trifft § 715 keine Aussage.
+* **Reihenfolge und Geltung nebeneinander (`datierung_geht_vor`, `gleiche_daten_nicht_feststellbar`, `ohne_datierung_sonstige_umstaende`, `ohne_alles_nicht_feststellbar`, `nicht_feststellbar_nebeneinander`, `feststellbar_keine_aussage_715`, `nicht_nebeneinander_keine_aussage`, `beispiel_715`):** Ist die zeitliche Reihenfolge nicht feststellbar, gelten alle Verfügungen, soweit sie nebeneinander bestehen können; die Datierung geht den sonstigen Umständen vor; bei feststellbarer Reihenfolge trifft § 715 keine Aussage.
 * **Unabänderlichkeitsklausel (`klausel_gilt_als_nicht_beigesetzt`, `andere_klausel_keine_aussage`, `nicht_beigesetzt_hindert_nicht`, `formloser_vorbehalt_unwirksam`, `sonst_keine_aussage_716`, `beispiel_716`):** Die Erklärung, jede spätere Verfügung oder die ohne besondere Form oder Kennzeichnung sei unwirksam, gilt als nicht beigesetzt.
 
 **Annahmen:** Rechtliche Merkmale (nebeneinander bestehen, Formlosigkeit, Formgerechtheit) sind Wertungen (`Wertung`, mit `offen`) und Eingaben ohne Voreinstellung. Die Datierung ist ein Kalendertag (`Datum`, gültige Daten angenommen); die sonstigen Umstände sind eine Eingabe mit dem Ergebnis der Feststellung. Ergebnisse der Form `Option Wertung` oder `Option Bool` sagen mit `none`, dass die Norm nichts sagt.
 
 ## Nicht modelliert
 
-* § 715: die Voraussetzung, dass die Anordnungen sich harmonisieren lassen (RS0113001), das Zusammentreffen von Testamenten mit Kodizillen, die Beteiligung nach den Grundsätzen der Gemeinschaft im Einzelnen (Sechzehntes Hauptstück, siehe `ABGB.Miteigentum`), die Anwendung auf mehr als zwei Verfügungen, die Beweisführung über die Reihenfolge.
+* § 715: Satz 2 (entsprechende Geltung des Sechzehnten Hauptstücks), die Teilgeltung („soweit sie nebeneinander bestehen können“: das Modell führt nur die Wertung für die Verfügungen als Ganze), die Voraussetzung, dass die Anordnungen sich harmonisieren lassen (RS0113001), das Zusammentreffen von Testamenten mit Kodizillen, die Beteiligung nach den Grundsätzen der Gemeinschaft im Einzelnen (Sechzehntes Hauptstück, siehe `ABGB.Miteigentum`), die Anwendung auf mehr als zwei Verfügungen, die Beweisführung über die Reihenfolge.
 * § 716: die Form der besonderen Errichtung oder Kennzeichnung, das Verhältnis zum Widerruf (siehe `ABGB.TestamentWiderruf`), die Frage, welche Folgen sich für den Rest der Verfügung ergeben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -81,9 +81,6 @@ def geltenNebeneinander (f : Feststellung) (nebeneinanderBestehenKoennen : Wertu
      | .nein => none)
   | _ => none
 
-/-- § 715 Satz 2 ABGB: Gelten die Bestimmungen des Sechzehnten Hauptstücks entsprechend? Ja, wo die Verfügungen nach Satz 1 nebeneinander gelten; sonst keine Aussage (none). -/
-def gemeinschaftsregeln715 (gelten : Option Wertung) : Option Wertung := gelten
-
 /-- **Befund (RS0113001):** Sind beide Verfügungen datiert und die Daten verschieden, entscheidet die Datierung, wie die sonstigen Umstände auch sind. -/
 theorem datierung_geht_vor (a b : Datum) (s : Option Feststellung) (h : Datum.lt a b = true) :
     reihenfolge (some a) (some b) s = .aFrueher := by
@@ -111,10 +108,6 @@ theorem feststellbar_keine_aussage_715 (w : Wertung) : geltenNebeneinander .aFru
 
 /-- **Befund (§ 715 Satz 1):** Können die Verfügungen nicht nebeneinander bestehen, trifft § 715 keine Aussage. -/
 theorem nicht_nebeneinander_keine_aussage : geltenNebeneinander .nichtFeststellbar nein = none := rfl
-
-/-- **Befund (§ 715 Satz 2):** Die Gemeinschaftsregeln gelten dort, wo die Verfügungen nebeneinander gelten, und sonst nicht (keine Aussage). -/
-theorem gemeinschaftsregeln_wie_satz_1 (f : Feststellung) (w : Wertung) :
-    gemeinschaftsregeln715 (geltenNebeneinander f w) = geltenNebeneinander f w := rfl
 
 /-- Nicht-Leerheit: Zwei Testamente vom 1. 3. 2020 und vom 1. 3. 2021: die Datierung entscheidet (das frühere ist A); beide ohne Datum und ohne Umstände: nicht feststellbar, sie gelten nebeneinander, soweit sie nebeneinander bestehen können (der Fall des Rechtssatzes: zwei einander widersprechende Universalerbeinsetzungen); gleiche Daten, aber die Handschrift spricht für B als das frühere: B früher. Ist die Reihenfolge feststellbar, keine Aussage. -/
 theorem beispiel_715 :

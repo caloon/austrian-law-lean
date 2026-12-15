@@ -33,7 +33,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 **Rechtsprechung:** OGH RS0125594 (zuletzt 23. 4. 2015): »Soweit nach den Bestimmungen über die Legatskürzung (§§ 692 ff ABGB) die Befriedigung des Legatars aufgeschoben werden kann, gebühren dem Legatar auch keine Erträgnisse.« Der Rechtssatz sagt nicht, auf welche Fassung der §§ 692 ff er sich bezieht; seine jüngste Entscheidung (2015) liegt vor dem Inkrafttreten des Erbrechts-Änderungsgesetzes 2015 (1. 1. 2017), und § 692 Satz 2 kennt nun die Leistung „nur gegen Sicherstellung“.
 
-**Modell:** `nutzungenGebuehren` hat zwei Lesarten (`Lesart686`): `wortlaut` (bei einer Sache aus der Verlassenschaft stets) und `rechtsprechung` (nicht, soweit die Befriedigung aufgeschoben werden kann). Sie gehen genau dann auseinander, wenn es sich um eine Sache aus der Verlassenschaft handelt und die Befriedigung aufgeschoben werden kann (`lesarten_686_weichen_ab_gdw`, `beispiel_686`). Wann die Befriedigung aufgeschoben werden kann, ist Eingabe (siehe `VermaechtnisFreiwerdenKuerzung`); das Modell entscheidet nicht, welche Lesart nach der Neufassung gilt.
+**Modell:** `nutzungenGebuehren` hat zwei Lesarten (`Lesart686`): `wortlaut` (bei einer Sache aus der Verlassenschaft stets) und `rechtsprechung` (nicht, soweit die Befriedigung aufgeschoben werden kann). Sie gehen genau dann auseinander, wenn es sich um eine Sache aus der Verlassenschaft handelt und die Befriedigung aufgeschoben werden kann oder das offen ist (`lesarten_686_weichen_ab_gdw`, `beispiel_686`). Ob die Befriedigung aufgeschoben werden kann, ist eine Eingabe als `Wertung` (siehe `VermaechtnisFreiwerdenKuerzung`); das Modell entscheidet nicht, welche Lesart nach der Neufassung gilt. `wertFuerVermaechtnisnehmer` rechnet die Nutzungen als Zahl mit und ist von `nutzungenGebuehren` unabhängig: Wer die Nutzungen nach der Lesart nicht erhält, setzt sie dort mit null ein.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 684 Abs 1 „in der Regel (§ 699)“: Welche Ausnahmen gemeint sind, sagt § 684 nicht; der Verweis betrifft die Bedingung. Das Modell lässt bei aufschiebender Bedingung keine Aussage zum Tag des Erwerbs zu (none).
@@ -42,15 +42,16 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 685 Satz 2 „nach Ablauf eines Jahres“: Die Fristberechnung (Klemmregel des 29. Februars, Wochenende, Feiertag) nach den §§ 902 f ABGB gehört nicht zu diesem Paket; das Modell nimmt als Ende der Frist den Tag des Folgejahres, der dem Todestag entspricht (`Datum.plusJahre`) und als ersten Tag der Geltendmachung den folgenden Tag.
 * § 685 Satz 2 „Sachen, die sich nicht in der Verlassenschaft befinden“: Das Modell führt sie als eigene Art von Gegenständen; ob unbewegliche Sachen darunter fallen, sagt RS0015318: ja.
 * § 686 „Zinsen“: RS0125594 meint »aus der Sache erlöste Benützungsentgelte«; die Verzugszinsen bei Geldvermächtnissen (RS0012640, ab Fälligkeit, ein Jahr nach dem Tod) sind nicht Gegenstand von § 686.
-* § 686 „ohne Verschulden eines Dritten“: Ist die Minderung von einem Dritten verschuldet, trifft § 686 keine Aussage über den Verlust (RS0106225 behandelt den Verzug des Belasteten); das Modell gibt dafür keine Aussage aus (none).
+* § 686 Satz 2 „ohne Verschulden eines Dritten“: Ist die Minderung von einem Dritten verschuldet oder ist das offen, trifft § 686 keine Aussage über den Verlust (RS0106225 behandelt den Verzug des Belasteten); das Modell gibt dafür keine Aussage aus (none). Die Eingabe ist eine `Wertung`.
+* § 686 Satz 2 „gänzlich unmöglich“: Das Modell rechnet nur die Minderung (`wertFuerVermaechtnisnehmer`); die gänzlich unmögliche Leistung ist nicht modelliert (siehe „Nicht modelliert“).
 * § 687 „Recht auf den ganzen Betrag für den Zeitraum, dessen Anfang er erlebt hat“: Der Wortlaut sagt nicht, ob der Tag des Todes noch zum erlebten Anfang zählt; das Modell zählt den Anfang als erlebt, wenn der Vermächtnisnehmer am Anfangstag oder später stirbt (beidseitig geprüft). Für Zeiträume, deren Anfang er nicht erlebt hat, trifft § 687 keine ausdrückliche Aussage (none).
-* § 687 „erst mit Ende des Zeitraums fordern“: Das Modell lässt den Betrag am ersten Tag nach dem Zeitraum fordern; die Zeiträume sind gleich lange Tagesabschnitte (Annahme, bei Monaten ungleich lang).
+* § 687 „erst mit Ende des Zeitraums fordern“: Das Modell lässt den Betrag am ersten Tag nach dem Zeitraum fordern; die Zeiträume sind gleich lange Tagesabschnitte, gezählt als Natürliche Zahlen (Annahme: Das Modell rechnet nicht mit Kalendermonaten oder -jahren, die ungleich lang sind; die Länge ist Eingabe, siehe „Nicht modelliert“). Der Anfangstag eines Zeitraums zählt als erlebt, wenn der Vermächtnisnehmer an diesem Tag noch lebt; das stützt sich auf § 903 Satz 1 ABGB (ein Recht, dessen Erwerbung an einen bestimmten Tag gebunden ist, wird mit dem Anfang dieses Tages erworben), ist aber eine Modellentscheidung. Ob es sich überhaupt um ein Rentenvermächtnis handelt (Tatbestand), prüft das Modell nicht.
 * § 688 „In allen Fällen, in denen ein Gläubiger von einem Schuldner Sicherstellung fordern kann“: Das Gesetz nennt diese Fälle nicht; das Modell nimmt die Wertung als Eingabe. Kann der Gläubiger nicht fordern, trifft § 688 keine Aussage (none).
 
 ## Befunde
 
-* **Anfall (`anfall_am_todestag`, `anfall_bedingt_keine_aussage`, `annahme_ohne_einfluss`, `nachfolger_erleben_anfall`, `nachfolger_erleben_nicht_keine_aussage`, `beispiel_684`):** Das Recht auf das Vermächtnis entsteht in der Regel mit dem Tod, unabhängig von der Annahme, und geht auf die Nachfolger über, wenn der Vermächtnisnehmer den Anfall erlebt.
-* **Fälligkeit (`ohne_anordnung_faellig_mit_tod`, `anordnung_geht_vor`, `geld_nach_einem_jahr`, `sache_in_verlassenschaft_ab_faelligkeit`, `jahresfrist_grenzfaelle`, `beispiel_685`):** Im Zweifel ist das Vermächtnis sofort fällig; Geldvermächtnisse und Sachen außerhalb der Verlassenschaft können erst nach Ablauf eines Jahres geltend gemacht werden, auch nach dem Schalttag.
+* **Anfall (`anfall_am_todestag`, `anfall_bedingt_keine_aussage`, `nachfolger_erleben_anfall`, `nachfolger_erleben_nicht_keine_aussage`, `beispiel_684`):** Das Recht auf das Vermächtnis entsteht in der Regel mit dem Tod und geht auf die Nachfolger über, wenn der Vermächtnisnehmer den Anfall erlebt.
+* **Fälligkeit (`ohne_anordnung_faellig_mit_tod`, `anordnung_geht_vor`, `tagNachJahr_nicht_vor_tod`, `geld_nach_einem_jahr`, `sache_in_verlassenschaft_ab_faelligkeit`, `jahresfrist_grenzfaelle`, `beispiel_685`):** Im Zweifel ist das Vermächtnis sofort fällig; Geldvermächtnisse und Sachen außerhalb der Verlassenschaft können erst nach Ablauf eines Jahres geltend gemacht werden, auch nach dem Schalttag.
 * **Nutzungen und Verlust (`sache_in_verlassenschaft_nutzungen`, `anderes_nutzungen_keine_aussage`, `lesarten_686_weichen_ab_gdw`, `verlust_ohne_verschulden_traegt_vermaechtnisnehmer`, `verlust_drittverschulden_keine_aussage`, `wert_nach_lasten_und_zuwachs`, `beispiel_686`):** Bei Sachen aus der Verlassenschaft gebühren die Nutzungen und der Zuwachs seit dem Tod; Lasten und unverschuldeter Verlust gehen zu Lasten des Vermächtnisnehmers.
 * **Rente (`erster_zeitraum_beginnt_mit_tod`, `anzahl_zeitraeume_gdw`, `forderbar_nach_ende`, `rente_ohne_erlebten_anfang_keine_aussage`, `beispiel_687`):** Der Vermächtnisnehmer hat Anspruch auf den ganzen Betrag jedes Zeitraums, dessen Anfang er erlebt; fordern kann er ihn erst nach dessen Ende.
 * **Sicherstellung (`sicherstellung_wie_glaeubiger`, `sicherstellung_nein_keine_aussage`, `beispiel_688`):** Kann ein Gläubiger Sicherstellung verlangen, kann es auch der Vermächtnisnehmer; sonst trifft § 688 keine Aussage.
@@ -59,11 +60,11 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 ## Nicht modelliert
 
-* § 684 Abs 1: der Tag des Erwerbs bei Bedingung (§ 699), Annahme und Ausschlagung (§§ 647 ff), das Schicksal des Rechts, wenn der Vermächtnisnehmer den Anfall nicht erlebt, das Damnationslegat im Einzelnen (RS0109864).
+* § 684 Abs 1: der Tag des Erwerbs bei Bedingung (§ 699), Annahme und Ausschlagung (§§ 647 ff; nach RS0012606 ist die Annahme keine Voraussetzung des Rechtserwerbs, zum Mietrechtsvermächtnis; das Modell hat die Annahme deshalb nicht als Eingabe), das Schicksal des Rechts, wenn der Vermächtnisnehmer den Anfall nicht erlebt, das Damnationslegat im Einzelnen (RS0109864).
 * § 684 Abs 2: der Erwerb des Eigentums nach den Bestimmungen des Fünften Hauptstücks (Titel und Modus, Einverleibung, `ABGB.Eigentum`, `ABGB.UebergabeArten`); der Absatz ist eine reine Verweisvorschrift (RS0012630, RS0012641).
 * § 685: der Verzug und die Zinsen ab dem Ende des Jahres (RS0012640), die Hemmung durch die Einrede der Unzulänglichkeit (RS0012633, siehe das Modul `VermaechtnisFreiwerdenKuerzung`), die Verjährung (RS0134222), die Ediktalfrist (RS0008113), Wochenend- und Feiertagsverschiebung.
-* § 686: die Verzugszinsen, der Wertersatz für verbrauchte Nutzungen, der Verlust bei Verzug des Belasteten (RS0106225), Lasten im Einzelnen (RS0116775, `ABGB.TestamentVermaechtnis` zu § 653 Abs 2).
-* § 687: die Aufwertung von Renten (RS0015305, RS0015324), die Abgrenzung von Unterhalts- und Rentenvermächtnis (RS0015302, siehe `VermaechtnisSchuldUnterhaltAusbildung`), die Höhe des Betrags, Zeiträume gleicher Länge in Monaten.
+* § 686: die gänzlich unmögliche Leistung (Satz 2, als eigene Rechtsfolge neben der Minderung), die Verzugszinsen, der Wertersatz für verbrauchte Nutzungen, der Verlust bei Verzug des Belasteten (RS0106225), Lasten im Einzelnen (RS0116775, `ABGB.TestamentVermaechtnis` zu § 653 Abs 2).
+* § 687: die Aufwertung von Renten (RS0015305, RS0015324), die Abgrenzung von Unterhalts- und Rentenvermächtnis (RS0015302, siehe `VermaechtnisSchuldUnterhaltAusbildung`), die Höhe des Betrags, Zeiträume in echten Kalendermonaten oder -jahren (das Modell kennt nur gleich lange Tageszählungen), die Prüfung, ob ein Rentenvermächtnis vorliegt.
 * § 688: die Fälle der Sicherstellung selbst (nicht im Paket), die Sicherstellung privilegierter Legate und für Minderjährige (RS0008212, RS0008236), die Reallast (RS0008242).
 
 Keine Rechtsauskunft. Siehe README.
@@ -76,9 +77,8 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## § 684: Anfall -/
 
-/-- § 684 Abs 1 ABGB: Der Tag, an dem der Vermächtnisnehmer in der Regel das Recht auf das Vermächtnis erwirbt: der Tod des Vermächtnisgebers. Bei aufschiebender Bedingung verweist § 684 auf § 699; dazu trifft er keine Aussage (none). Ob der Vermächtnisnehmer das Vermächtnis angenommen hat (RS0012606), ist ohne Einfluss. -/
-def anfallstag (todestag : Datum) (aufschiebendBedingt : Bool) (angenommen : Bool) : Option Datum :=
-  let _ := angenommen
+/-- § 684 Abs 1 ABGB: Der Tag, an dem der Vermächtnisnehmer in der Regel das Recht auf das Vermächtnis erwirbt: der Tod des Vermächtnisgebers. Bei aufschiebender Bedingung verweist § 684 auf § 699; dazu trifft er keine Aussage (none). Die Annahme des Vermächtnisses ist keine Eingabe (siehe „Nicht modelliert“, RS0012606). -/
+def anfallstag (todestag : Datum) (aufschiebendBedingt : Bool) : Option Datum :=
   if aufschiebendBedingt then none else some todestag
 
 /-- § 684 Abs 1 ABGB („für sich und seine Nachfolger“): Geht das Recht auf die Nachfolger über? Ja, wenn der Vermächtnisnehmer den Anfall erlebt hat. Hat er ihn nicht erlebt, trifft § 684 keine Aussage (none). -/
@@ -86,13 +86,10 @@ def geltendAufNachfolger (vermaechtnisnehmerErlebtAnfall : Bool) : Option Bool :
   if vermaechtnisnehmerErlebtAnfall then some true else none
 
 /-- **Befund (§ 684 Abs 1):** Ohne Bedingung entsteht das Recht am Todestag. -/
-theorem anfall_am_todestag (t : Datum) (a : Bool) : anfallstag t false a = some t := rfl
+theorem anfall_am_todestag (t : Datum) : anfallstag t false = some t := rfl
 
 /-- **Befund (§ 684 Abs 1):** Bei aufschiebender Bedingung trifft § 684 keine Aussage zum Tag des Erwerbs, auch wenn die Bedingung schon eingetreten ist (der Eintritt ist keine Eingabe). -/
-theorem anfall_bedingt_keine_aussage (t : Datum) (a : Bool) : anfallstag t true a = none := rfl
-
-/-- **Befund (RS0012606):** Die Annahme ändert den Anfallstag nie. -/
-theorem annahme_ohne_einfluss (t : Datum) (b : Bool) : anfallstag t b true = anfallstag t b false := rfl
+theorem anfall_bedingt_keine_aussage (t : Datum) : anfallstag t true = none := rfl
 
 /-- **Befund (§ 684 Abs 1):** Wer den Anfall erlebt, vererbt das Recht auf seine Nachfolger. -/
 theorem nachfolger_erleben_anfall : geltendAufNachfolger true = some true := rfl
@@ -100,10 +97,10 @@ theorem nachfolger_erleben_anfall : geltendAufNachfolger true = some true := rfl
 /-- **Befund (§ 684 Abs 1):** Wer den Anfall nicht erlebt, begründet keine Aussage zu den Nachfolgern; sie gelten nicht als ausgeschlossen. -/
 theorem nachfolger_erleben_nicht_keine_aussage : geltendAufNachfolger false = none := rfl
 
-/-- Nicht-Leerheit: Tod am 15. März 2026, keine Bedingung: Anfall am 15. März 2026, ob angenommen oder nicht; bedingt: keine Aussage. -/
+/-- Nicht-Leerheit: Tod am 15. März 2026, keine Bedingung: Anfall am 15. März 2026; bedingt: keine Aussage. -/
 theorem beispiel_684 :
-    anfallstag ⟨2026, 3, 15⟩ false true = some ⟨2026, 3, 15⟩ ∧ anfallstag ⟨2026, 3, 15⟩ false false = some ⟨2026, 3, 15⟩ ∧
-    anfallstag ⟨2026, 3, 15⟩ true true = none ∧ geltendAufNachfolger true = some true ∧ geltendAufNachfolger false = none := by
+    anfallstag ⟨2026, 3, 15⟩ false = some ⟨2026, 3, 15⟩ ∧
+    anfallstag ⟨2026, 3, 15⟩ true = none ∧ geltendAufNachfolger true = some true ∧ geltendAufNachfolger false = none := by
   decide
 
 /-! ## § 685: Fälligkeit -/
@@ -148,10 +145,21 @@ theorem ohne_anordnung_faellig_mit_tod (t : Datum) : faelligkeit t none = t := r
 /-- **Befund (§ 685 Satz 1 „im Zweifel“):** Eine Anordnung des Verstorbenen geht vor. -/
 theorem anordnung_geht_vor (t a : Datum) : faelligkeit t (some a) = a := rfl
 
-/-- **Befund (§ 685 Satz 2):** Ein Geldvermächtnis kann ohne Anordnung nicht vor dem Tag nach Ablauf eines Jahres geltend gemacht werden, wenn dieser Tag nicht vor dem Todestag liegt (das ist bei gültigen Kalendertagen immer der Fall; geprüft in `jahresfrist_grenzfaelle`). -/
-theorem geld_nach_einem_jahr (t : Datum) (h : Datum.le t (tagNachJahr t) = true) :
+/-- Der Tag nach Ablauf eines Jahres liegt für jeden Todestag nicht vor dem Todestag (das Jahr der Frist ist größer als das Todesjahr). -/
+theorem tagNachJahr_nicht_vor_tod (t : Datum) : Datum.le t (tagNachJahr t) = true := by
+  have h : t.jahr < (Datum.plusJahre t 1).jahr := by
+    simp only [Datum.plusJahre, Datum.plusMonate]; omega
+  have h2 : (Datum.plusJahre t 1).jahr ≤ (tagNachJahr t).jahr := by
+    simp only [tagNachJahr, Datum.folgetag]
+    split <;> try split
+    all_goals simp
+  simp only [Datum.le, Bool.or_eq_true, decide_eq_true_eq]
+  exact Or.inl (by omega)
+
+/-- **Befund (§ 685 Satz 2):** Ein Geldvermächtnis kann ohne Anordnung für jeden Todestag erst am Tag nach Ablauf eines Jahres geltend gemacht werden (Annahme zur Fristberechnung im Dateikopf; die Einzelfälle stehen in `jahresfrist_grenzfaelle`). -/
+theorem geld_nach_einem_jahr (t : Datum) :
     geltendmachungFruehestens .geld t none = tagNachJahr t := by
-  simp [geltendmachungFruehestens, faelligkeit, spaeter, h]
+  simp [geltendmachungFruehestens, faelligkeit, spaeter, tagNachJahr_nicht_vor_tod t]
 
 /-- **Befund (§ 685 Satz 2 mit Satz 1):** Bei einer Sache in der Verlassenschaft und anderen Vermächtnissen gilt die Jahresfrist nicht; sie sind ab Fälligkeit geltend zu machen. -/
 theorem sache_in_verlassenschaft_ab_faelligkeit (t : Datum) (a : Option Datum) :
@@ -185,13 +193,13 @@ inductive Lesart686 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 686 Satz 1 ABGB: Gebühren dem Vermächtnisnehmer die seit dem Tod laufenden Zinsen, Nutzungen und der Zuwachs? Nur bei einer Sache aus der Verlassenschaft; für andere Gegenstände trifft § 686 keine Aussage (none). Nach der Rechtsprechung nicht, soweit die Befriedigung aufgeschoben werden kann. -/
-def nutzungenGebuehren (l : Lesart686) (g : Gegenstand) (befriedigungAufschiebbar : Bool) : Option Bool :=
+/-- § 686 Satz 1 ABGB: Gebühren dem Vermächtnisnehmer die seit dem Tod laufenden Zinsen, Nutzungen und der Zuwachs? Nur bei einer Sache aus der Verlassenschaft; für andere Gegenstände trifft § 686 keine Aussage (none). Nach der Rechtsprechung nicht, soweit die Befriedigung aufgeschoben werden kann (Wertung als Eingabe; ist sie offen, ist es auch das Ergebnis). -/
+def nutzungenGebuehren (l : Lesart686) (g : Gegenstand) (befriedigungAufschiebbar : Wertung) : Option Wertung :=
   match g with
   | .sacheInVerlassenschaft =>
     match l with
-    | .wortlaut => some true
-    | .rechtsprechung => some (!befriedigungAufschiebbar)
+    | .wortlaut => some ja
+    | .rechtsprechung => some (nicht befriedigungAufschiebbar)
   | _ => none
 
 /-- Wer den Verlust trägt. -/
@@ -200,33 +208,35 @@ inductive Traeger where
   | vermaechtnisnehmer
   deriving DecidableEq, Repr
 
-/-- § 686 Satz 2 ABGB: Wer trägt den Verlust, wenn das Vermächtnis gemindert oder die Leistung gänzlich unmöglich wird? Der Vermächtnisnehmer, wenn es ohne Verschulden eines Dritten geschieht; sonst trifft § 686 keine Aussage (none). -/
-def verlusttraeger (verschuldetVonDrittem : Bool) : Option Traeger :=
-  if verschuldetVonDrittem then none else some .vermaechtnisnehmer
+/-- § 686 Satz 2 ABGB: Wer trägt den Verlust, wenn das Vermächtnis gemindert wird (die gänzlich unmögliche Leistung ist nicht modelliert)? Der Vermächtnisnehmer, wenn es ohne Verschulden eines Dritten geschieht; ist ein Verschulden eines Dritten gegeben oder offen, trifft § 686 keine Aussage (none). -/
+def verlusttraeger (verschuldetVonDrittem : Wertung) : Option Traeger :=
+  match verschuldetVonDrittem with
+  | nein => some .vermaechtnisnehmer
+  | _ => none
 
 /-- § 686 Satz 1 und 2 ABGB: Der Wert für den Vermächtnisnehmer in Cent (kann negativ sein): Wert beim Tod, dazu Nutzungen seit dem Tod und Zuwachs, abzüglich der Lasten und der unverschuldeten Minderung. -/
 def wertFuerVermaechtnisnehmer (wertBeiTod nutzungenSeitTod zuwachs lasten unverschuldeteMinderung : Nat) : Int :=
   (wertBeiTod : Int) + nutzungenSeitTod + zuwachs - lasten - unverschuldeteMinderung
 
 /-- **Befund (§ 686 Satz 1):** Bei einer Sache aus der Verlassenschaft gebühren die Nutzungen nach dem Wortlaut, auch wenn die Befriedigung aufgeschoben werden kann. -/
-theorem sache_in_verlassenschaft_nutzungen (b : Bool) : nutzungenGebuehren .wortlaut .sacheInVerlassenschaft b = some true := rfl
+theorem sache_in_verlassenschaft_nutzungen (b : Wertung) : nutzungenGebuehren .wortlaut .sacheInVerlassenschaft b = some ja := rfl
 
 /-- **Befund (§ 686 Satz 1):** Für andere Gegenstände trifft § 686 keine Aussage; sie gelten weder als mit noch ohne Nutzungen. -/
-theorem anderes_nutzungen_keine_aussage (l : Lesart686) (b : Bool) :
+theorem anderes_nutzungen_keine_aussage (l : Lesart686) (b : Wertung) :
     nutzungenGebuehren l .geld b = none ∧ nutzungenGebuehren l .sacheNichtInVerlassenschaft b = none ∧
     nutzungenGebuehren l .anderes b = none := by
   cases l <;> exact ⟨rfl, rfl, rfl⟩
 
-/-- **Befund (Spannung zu § 686, RS0125594):** Die Lesarten gehen genau dann auseinander, wenn es eine Sache aus der Verlassenschaft ist und die Befriedigung aufgeschoben werden kann. -/
-theorem lesarten_686_weichen_ab_gdw (g : Gegenstand) (b : Bool) :
-    nutzungenGebuehren .wortlaut g b ≠ nutzungenGebuehren .rechtsprechung g b ↔ (g = .sacheInVerlassenschaft ∧ b = true) := by
-  cases g <;> cases b <;> simp [nutzungenGebuehren]
+/-- **Befund (Spannung zu § 686, RS0125594):** Die Lesarten gehen genau dann auseinander, wenn es eine Sache aus der Verlassenschaft ist und die Befriedigung aufgeschoben werden kann oder das offen ist. -/
+theorem lesarten_686_weichen_ab_gdw (g : Gegenstand) (b : Wertung) :
+    nutzungenGebuehren .wortlaut g b ≠ nutzungenGebuehren .rechtsprechung g b ↔ (g = .sacheInVerlassenschaft ∧ b ≠ nein) := by
+  cases g <;> cases b <;> simp [nutzungenGebuehren, Wertung.nicht]
 
 /-- **Befund (§ 686 Satz 2):** Ohne Verschulden eines Dritten trägt der Vermächtnisnehmer den Verlust. -/
-theorem verlust_ohne_verschulden_traegt_vermaechtnisnehmer : verlusttraeger false = some .vermaechtnisnehmer := rfl
+theorem verlust_ohne_verschulden_traegt_vermaechtnisnehmer : verlusttraeger nein = some .vermaechtnisnehmer := rfl
 
-/-- **Befund (§ 686 Satz 2):** Bei Verschulden eines Dritten trifft § 686 keine Aussage; der Verlust wird weder dem Vermächtnisnehmer noch dem Dritten zugewiesen. -/
-theorem verlust_drittverschulden_keine_aussage : verlusttraeger true = none := rfl
+/-- **Befund (§ 686 Satz 2):** Bei Verschulden eines Dritten oder wenn das offen ist, trifft § 686 keine Aussage; der Verlust wird weder dem Vermächtnisnehmer noch dem Dritten zugewiesen. -/
+theorem verlust_drittverschulden_keine_aussage : verlusttraeger ja = none ∧ verlusttraeger offen = none := ⟨rfl, rfl⟩
 
 /-- **Befund (§ 686):** Jede Last mindert den Wert für den Vermächtnisnehmer um genau ihren Betrag; Nutzungen und Zuwachs erhöhen ihn um genau ihren Betrag. -/
 theorem wert_nach_lasten_und_zuwachs (w n z l m : Nat) :
@@ -240,10 +250,11 @@ theorem wert_nach_lasten_und_zuwachs (w n z l m : Nat) :
 /-- Nicht-Leerheit: Ein Mietshaus im Wert von 300 000 Euro, in den ersten drei Monaten 6 000 Euro Mieteinnahmen, 20 000 Euro Hypothek, 10 000 Euro Brandschaden ohne Verschulden eines Dritten (in Cent). Rechtsprechung: Ist die Befriedigung aufschiebbar, gebühren die Mieten nicht. -/
 theorem beispiel_686 :
     wertFuerVermaechtnisnehmer 30000000 600000 0 2000000 1000000 = 27600000 ∧
-    nutzungenGebuehren .rechtsprechung .sacheInVerlassenschaft true = some false ∧
-    nutzungenGebuehren .rechtsprechung .sacheInVerlassenschaft false = some true ∧
-    nutzungenGebuehren .wortlaut .sacheInVerlassenschaft true = some true ∧
-    verlusttraeger false = some .vermaechtnisnehmer ∧ verlusttraeger true = none := by
+    nutzungenGebuehren .rechtsprechung .sacheInVerlassenschaft ja = some nein ∧
+    nutzungenGebuehren .rechtsprechung .sacheInVerlassenschaft nein = some ja ∧
+    nutzungenGebuehren .rechtsprechung .sacheInVerlassenschaft offen = some offen ∧
+    nutzungenGebuehren .wortlaut .sacheInVerlassenschaft ja = some ja ∧
+    verlusttraeger nein = some .vermaechtnisnehmer ∧ verlusttraeger ja = none := by
   decide
 
 /-! ## § 687: Rentenvermächtnis -/
@@ -283,11 +294,12 @@ theorem anzahl_zeitraeume_gdw (t l d k : Nat) (hl : 0 < l) :
       have : t ≤ t + k * l := Nat.le_add_right _ _
       omega
 
-/-- **Befund (§ 687 Satz 2):** Der Betrag eines Zeitraums ist erst nach dessen Ende zu fordern: später als sein Anfang. -/
-theorem forderbar_nach_ende (t l k : Nat) (hl : 0 < l) : zeitraumBeginn t l k < forderbarAb t l k := by
+/-- **Befund (§ 687 Satz 2):** Der Betrag eines Zeitraums ist ab dem Tag nach dessen Ende zu fordern: Anfang des Zeitraums plus seine Länge; bei positiver Länge also später als sein Anfang. -/
+theorem forderbar_nach_ende (t l k : Nat) :
+    forderbarAb t l k = zeitraumBeginn t l k + l ∧ (0 < l → zeitraumBeginn t l k < forderbarAb t l k) := by
   simp only [forderbarAb, zeitraumBeginn]
   have : (k + 1) * l = k * l + l := by rw [Nat.add_mul, Nat.one_mul]
-  omega
+  constructor <;> omega
 
 /-- **Befund (§ 687 Satz 1):** Für einen Zeitraum, dessen Anfang er nicht erlebt hat, trifft § 687 keine ausdrückliche Aussage; es heißt nicht, dass er nichts erhält. -/
 theorem rente_ohne_erlebten_anfang_keine_aussage (b t l k d : Nat) (h : d < zeitraumBeginn t l k) :

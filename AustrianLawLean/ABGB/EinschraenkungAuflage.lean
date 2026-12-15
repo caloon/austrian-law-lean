@@ -42,15 +42,17 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * § 710 „nicht oder nicht vollständig erfüllt“: Ob eine teilweise Erfüllung die Auflage nur teilweise auflösend bedingt macht, sagt § 710 nicht; das Modell trennt nicht zwischen „nicht“ und „nicht vollständig“.
 * § 710 „als auflösende Bedingung (§ 696) zu behandeln“: Wann die Auflage zu „behandeln“ ist (mit der Nichterfüllung oder erst mit dem Alleinverschulden), sagt § 710 nicht ausdrücklich; das Modell verbindet beides in einer Wertung und lässt die Wirkung nach § 696 eintreten (Verlust des Rechts, `rechtWirksamNach710`).
 * § 711 „durch Auslegung zu ermitteln“: Das Ergebnis der Auslegung ist eine Eingabe; der Wortlaut sagt nicht, was im Zweifel gilt. Bei einer Verpflichtung sagt § 711 nichts über die Folge der Nichteinhaltung (keine Aussage, none); nur beim Rat, Wunsch oder der Bitte „keinen Nachteil“.
+* § 712 Abs 1 Tatbestand (Anordnung eines Vermächtnisses an einen Dritten für den Fall der Nichtbefolgung einer Auflage): `strafvermaechtnisGueltig` setzt ihn voraus und prüft ihn nicht; es bewertet nur „möglich und erlaubt“.
 * § 712 Abs 1 „wenn er eine Auflage nicht befolgt“: Ob die Nichtbefolgung verschuldet sein muss, sagt der Wortlaut nicht (anders § 710 „Alleinverschulden“); das Modell sagt zur Verschuldensfrage nichts.
 * § 712 Abs 1 „insoweit gültig, als die Auflage möglich und erlaubt ist“: Das Modell liest es als hinreichende Bedingung der Gültigkeit; sind Möglichkeit und Erlaubtheit nicht gegeben, sagt es nichts (none); die Teilgültigkeit („insoweit“) bildet es nicht ab.
+* § 712 Abs 2 „die Echtheit oder der Sinn der letztwilligen Verfügung und die Auslegung des Bestreitungsverbots“: Der Wortlaut lässt offen, ob „und“ drei einzelne Ausnahmen oder eine kumulative Voraussetzung (nur wenn Echtheit oder Sinn der Verfügung und die Auslegung des Verbots angefochten werden) meint; das Modell liest sie als drei einzelne Ausnahmen.
 * § 712 Abs 2 „insoweit unwirksam, als nur …“: Das Modell prüft jede Bestreitung einzeln (Teilunwirksamkeit „insoweit“) und sagt nichts über die ganze Klausel, wenn gemischte Bestreitungen vorliegen; ob das Bestreitungsverbot dann als Ganzes wirksam bleibt, sagt der Wortlaut nicht.
 
 ## Befunde
 
 * **Auflage (`auflage_pflicht`, `ohne_auflage_keine_aussage`, `ohne_erhalt_nicht_faellig`, `vor_erhalt_nicht_faellig`, `ab_erhalt_keine_aussage`, `anspruch_des_berechtigten_keine_auflage`, `kein_anspruch_keine_aussage_709`, `beispiel_709`):** Wer die Verlassenschaft unter Auflage erhält, muss sie möglichst genau erfüllen; sie wird nach der Rechtsprechung nie vor dem Erhalt der Zuwendung fällig; hat ein Berechtigter einen Anspruch auf die Leistung, ist es keine Auflage.
 * **Nichterfüllung (`alleinverschulden_im_zweifel_aufloesend`, `abweichender_wille_keine_aussage`, `ohne_alleinverschulden_keine_aussage`, `erfuellt_keine_aussage_710`, `nichterfuellung_ist_verlust`, `beispiel_710`):** Bei Nichterfüllung aus Alleinverschulden ist die Auflage im Zweifel eine auflösende Bedingung und das Recht geht verloren; bei abweichendem Willen oder fehlendem Alleinverschulden sagt § 710 nichts.
-* **Beweggründe (`rat_ohne_nachteil`, `verpflichtung_keine_aussage_711`, `ohne_auslegungsergebnis_keine_aussage`, `bestimmte_anordnung_wirksam`, `wunschform_ohne_einfluss`, `beispiel_711`):** Ob eine Erklärung eine Verpflichtung ist oder nur Rat, Wunsch oder Bitte, ist durch Auslegung zu ermitteln; nur beim Rat, Wunsch oder der Bitte bewirkt die Nichteinhaltung keinen Nachteil; eine bestimmt ausgedrückte Anordnung bleibt in Wunschform wirksam.
+* **Beweggründe (`rat_ohne_nachteil`, `verpflichtung_keine_aussage_711`, `ohne_auslegungsergebnis_keine_aussage`, `beispiel_711`):** Ob eine Erklärung eine Verpflichtung ist oder nur Rat, Wunsch oder Bitte, ist durch Auslegung zu ermitteln; nur beim Rat, Wunsch oder der Bitte bewirkt die Nichteinhaltung keinen Nachteil.
 * **Strafvermächtnis und Bestreitungsverbot (`strafvermaechtnis_gueltig`, `strafvermaechtnis_unmoeglich_keine_aussage`, `lesarten_712_weichen_ab_gdw`, `ohne_verbot_keine_aussage_712`, `echtheit_unwirksam`, `sonstiges_keine_aussage`, `beispiel_712`):** Das Strafvermächtnis ist gültig, soweit die Auflage möglich und erlaubt ist; das Bestreitungsverbot ist unwirksam, soweit nur Echtheit, Sinn, Auslegung, Sittenwidrigkeit, gesetzliche Verbote oder Formverstöße geltend gemacht werden (Spannung zu den Formvorschriften).
 
 **Annahmen:** Rechtliche Merkmale (Zuwendung unter Auflage, Anspruch des Berechtigten, Alleinverschulden, nicht oder nicht vollständig erfüllt, möglich, erlaubt, Bestreitungsverbot mit Entziehungsandrohung, Formvorschrift betrifft die letztwillige Verfügung) sind Wertungen (`Wertung`, mit `offen`) und Eingaben ohne Voreinstellung. Der Erhalt der Zuwendung ist ein Kalendertag (`Datum`, gültige Daten angenommen); bei der Erbschaft ist es die Einantwortung (RS0123304). Ergebnisse der Form `Option Wertung` oder `Option Bool` sagen mit `none`, dass die Norm nichts sagt.
@@ -59,7 +61,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 * § 709: der Inhalt der Auflage und die Art der Erfüllung, die Klagebefugnis (RS0012650), das Verlassenschaftsverfahren (RS0006335), die Abgrenzung zum Nachvermächtnis und zur Substitution (RS0107757, RS0012394), die Stiftung als Auflage (RS0106746), die Auflage bei der Schenkung (siehe `ABGB.SchenkungRueckforderung`).
 * § 710: das Trachten nach dem Auftrag bei Unmöglichkeit (RS0112797, RS0085859), die Wirkung auf Dritte und die Rückabwicklung, die Teilverwirkung.
-* § 711: die Methode der Auslegung (siehe die allgemeinen Regeln), die Sperrverfügung (RS0099316), die Substitution (RS0012540).
+* § 711: die Methode der Auslegung (siehe die allgemeinen Regeln), die Wunschform einer bestimmt ausgedrückten Anordnung (RS0012356, RS0126383: das Modell führt die Wirksamkeit nicht; ein Satz, dass jede bestimmt ausgedrückte Anordnung wirksam sei, ginge über den Rechtssatz hinaus, weil Testierfähigkeit, Form usw. offen blieben), die Sperrverfügung (RS0099316), die Substitution (RS0012540).
 * § 712: die Folgen der Verwirkung bei kassatorischen Klauseln für gesetzliche Erben (RS0134704), Pflichtteilsansprüche, die Teilgültigkeit des Strafvermächtnisses im Einzelnen, die Verschuldensfrage.
 
 Keine Rechtsauskunft. Siehe README.
@@ -176,13 +178,6 @@ def nachteilBeiNichteinhaltung711 (auslegung : Option Erklaerungsart) : Option B
   | some .ratWunschBitte => some false
   | _ => none
 
-/-- Nach RS0012356: Ist die bestimmt ausgedrückte Anordnung wirksam? Ist sie bestimmt ausgedrückt, ja, auch in Wunschform (some true); sonst keine Aussage (none). Ob sie in Wunschform gefasst ist, ändert nichts. -/
-def anordnungWirksam (bestimmtAusgedrueckt : Wertung) (inWunschform : Bool) : Option Bool :=
-  let _ := inWunschform
-  match bestimmtAusgedrueckt with
-  | .ja => some true
-  | _ => none
-
 /-- **Befund (§ 711):** Ein bloßer Rat, Wunsch oder eine Bitte bewirkt bei Nichteinhaltung keinen Nachteil. -/
 theorem rat_ohne_nachteil : nachteilBeiNichteinhaltung711 (some .ratWunschBitte) = some false := rfl
 
@@ -192,17 +187,10 @@ theorem verpflichtung_keine_aussage_711 : nachteilBeiNichteinhaltung711 (some .v
 /-- **Befund (§ 711):** Ohne Auslegungsergebnis trifft § 711 keine Aussage. -/
 theorem ohne_auslegungsergebnis_keine_aussage : nachteilBeiNichteinhaltung711 none = none := rfl
 
-/-- **Befund (RS0012356):** Eine bestimmt ausgedrückte Anordnung ist wirksam. -/
-theorem bestimmte_anordnung_wirksam (w : Bool) : anordnungWirksam ja w = some true := rfl
-
-/-- **Befund (RS0012356, kein Beleg für eine Rechtsfrage, sondern die Aussage, dass das Modell die Wunschform ignoriert):** Die Wunschform ändert nichts. -/
-theorem wunschform_ohne_einfluss (b : Wertung) : anordnungWirksam b true = anordnungWirksam b false := by
-  cases b <;> rfl
-
-/-- Nicht-Leerheit: Die Auslegung ergibt einen Wunsch: kein Nachteil. Sie ergibt eine Verpflichtung: keine Aussage. Eine bestimmt formulierte Anordnung in Wunschform (etwa: Ich wünsche, dass mein Neffe das Haus bekommt) ist wirksam. -/
+/-- Nicht-Leerheit: Die Auslegung ergibt einen Wunsch: kein Nachteil. Sie ergibt eine Verpflichtung: keine Aussage. Ist die Auslegung ergebnislos: keine Aussage. -/
 theorem beispiel_711 :
     nachteilBeiNichteinhaltung711 (some .ratWunschBitte) = some false ∧ nachteilBeiNichteinhaltung711 (some .verpflichtung) = none ∧
-    nachteilBeiNichteinhaltung711 none = none ∧ anordnungWirksam ja true = some true ∧ anordnungWirksam nein true = none := by
+    nachteilBeiNichteinhaltung711 none = none := by
   decide
 
 /-! ## § 712: Strafvermächtnis und Bestreitungsverbot -/
