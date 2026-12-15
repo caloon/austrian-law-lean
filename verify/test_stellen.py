@@ -226,5 +226,27 @@ with tempfile.TemporaryDirectory() as d:
     pruefe(mods == ["Uebergang1983Nr136.kopf.lean", "Uebergang1983Nr566.kopf.lean", "Uebergang2005.kopf.lean"], f"Module: {mods}")
 saetze._STAND = stand_alt
 
+# Rückmeldung StGB Paket 2: Leerzeichen an Blockgrenzen, Kopf-Zitate, erster Lauf der Rechtsprechung
+e = saetze.einheiten_aus_html('<div class="Abs AlignJustify"><span>Die Frist beträgt</span></div><p class="ErlText">'
+                              'fünfzehn Jahre,</p><div class="SchlussteilE0_5">wenn auf … erkannt worden ist;</div>')
+pruefe(e and e[0].text.startswith("Die Frist beträgt fünfzehn Jahre, wenn"), f"Blockgrenze ist Wortgrenze: {e}")
+pruefe(pv.zitat("Er sagt „ja“ (Anm.: Abs. 5 aufgehoben durch BGBl. I Nr. 1/2020) und geht.") == "Er sagt … ja … und geht.",
+       pv.zitat("Er sagt „ja“ (Anm.: Abs. 5 aufgehoben durch BGBl. I Nr. 1/2020) und geht."))
+pruefe(pv.anfang("Besteht eine solche Befürchtung, so ist in einem forensisch-therapeutischen Zentrum unterzubringen.")
+       == "Besteht eine solche Befürchtung, so ist in einem …", pv.anfang("Besteht eine solche Befürchtung, so ist in "
+       "einem forensisch-therapeutischen Zentrum unterzubringen."))
+import zitate  # noqa: E402
+pruefe(zitate.norm("BGBl. Nr. 210/1958 , entsprechenden ( § 5 )") == zitate.norm("BGBl. Nr. 210/1958, entsprechenden (§ 5)"),
+       "zitate.norm: Leerraum an Tag-Grenzen")
+import rechtsprechung  # noqa: E402
+with tempfile.TemporaryDirectory() as d:
+    alt_eigen = rechtsprechung.EIGEN
+    rechtsprechung.EIGEN = Path(d) / "neu" / "judikatur"   # gibt es beim Start noch nicht
+    try:
+        rechtsprechung._speichern({"id": "JJR_TEST", "rs": ["RS0000001"], "text": "x"})
+        pruefe(rechtsprechung.dokument("JJR_TEST") is not None, "eben gespeicherter Rechtssatz wird im selben Lauf gefunden")
+    finally:
+        rechtsprechung.EIGEN = alt_eigen
+
 print("OK: stellen" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

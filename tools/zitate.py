@@ -121,6 +121,9 @@ def norm(s: str) -> str:
     s = s.replace(" ", " ").replace("–", "-").replace("‑", "-").replace("„", "").replace("“", "")
     s = re.sub(r"(\w)- ?(\w)", r"\1\2", s)  # Silbentrennung im RIS („vorzuneh-men“), beidseitig
     s = re.sub(r"\s+", " ", s).replace("Abs. ", "Abs ").replace("Z. ", "Z ").replace("lit. ", "lit ")
+    # Leerraum an Tag-Grenzen des RIS („BGBl. Nr. 210/1958</a>, …“ ergibt „1958 ,“): vor Satzzeichen, nach Klammer auf
+    s = re.sub(r"\s+([,.;:!?)\]])", r"\1", s)
+    s = re.sub(r"([(\[])\s+", r"\1", s)
     return s.strip().lower()
 
 

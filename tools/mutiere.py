@@ -7,6 +7,8 @@ Aufruf (aus dem Repo-Wurzelverzeichnis, nach `lake build` der importierten Modul
     python3 tools/mutiere.py AustrianLawLean/ABGB/X.lean [weitere …] --mut /tmp/mut/p25 [-j 2] [--json bericht.json]
     python3 tools/mutiere.py … --nur-zaehlen          # nur die Mutanten zählen, nichts bauen
     python3 tools/mutiere.py … --def verkaufZulaessig  # nur diese Definition(en)
+    python3 tools/mutiere.py … --ohne 'fall*'          # Definitionen ausnehmen (Glob); Vorgabe: muster*, beispiel*
+    python3 tools/mutiere.py … --alle                  # auch Musterfälle und Beispiele mutieren
 
 **Mutationsarten** (nur in Rümpfen von `def`/`abbrev`, ohne Kommentare und Zeichenketten; je Fundstelle ein Mutant):
 `zahl+1`/`zahl-1` (Grenze ±1 bei Zahlen), `vergleich` (`≤`↔`<`, `≥`↔`>`, `==`↔`!=`), `verknuepfung` (`&&`↔`||`,
@@ -37,6 +39,7 @@ fehlender Satz im Gesetz erzeugt keinen Mutanten (dafür `tools/stellen.py`).
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import os
 import re
@@ -188,7 +191,7 @@ def _signatur(kopf: str, name: str) -> str | None:
         return None
     rest = kopf[i + len(name):]
     rest = rest.split(":=", 1)[0]
-    rest = re.split(r"\n\s*\|", rest, 1)[0]
+    rest = re.split(r"\n\s*\|", rest, maxsplit=1)[0]
     if "{" in rest or "[" in rest:
         return None
     typen: list[str] = []
@@ -202,7 +205,15 @@ TAUSCH = [("&&", "||", "verknuepfung"), ("||", "&&", "verknuepfung"), ("≤", "<
           ("≥", ">", "vergleich"), (">", "≥", "vergleich"), ("==", "!=", "vergleich"), ("!=", "==", "vergleich")]
 
 
-def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
+OHNE_STANDARD = ["muster*", "beispiel*"]   # Musterfälle und Beispieldaten: Eingaben der Sätze, keine Regel
+
+
+def ausgenommen(name: str, ohne: list[str] | None) -> bool:
+    kurz = name.split(".")[-1]
+    return any(fnmatch.fnmatchcase(kurz, g) or fnmatch.fnmatchcase(name, g) for g in (ohne or []))
+
+
+def mutanten(src: str, nur: set[str] | None = None, ohne: list[str] | None = None) -> list[Mutant]:
     zeilen = src.split("\n")
     dekl = deklarationen(zeilen)
     ind = _inductives(src)
@@ -229,6 +240,8 @@ def mutanten(src: str, nur: set[str] | None = None) -> list[Mutant]:
 
     for d in dekl:
         if d.art not in ("def", "abbrev") or (nur and d.name.split(".")[-1] not in nur and d.name not in nur):
+            continue
+        if not nur and ausgenommen(d.name, ohne):
             continue
         kopf_txt = "\n".join(zeilen[d.start - 1:d.ende])
         ps = _params(kopf_txt.split(":=", 1)[0])
@@ -402,11 +415,12 @@ def auswerten(m: Mutant, fehlerzeilen: list[int], dekl: list[Dekl]) -> None:
         m.gebrochen = sorted(saetze)
 
 
-def pruefen(datei: Path, mut: Path, jobs: int, nur: set[str] | None, nur_zaehlen: bool) -> dict:
+def pruefen(datei: Path, mut: Path, jobs: int, nur: set[str] | None, nur_zaehlen: bool,
+            ohne: list[str] | None = None) -> dict:
     src = datei.read_text(encoding="utf-8")
     zeilen = src.split("\n")
     dekl = deklarationen(zeilen)
-    ms = mutanten(src, nur)
+    ms = mutanten(src, nur, ohne)
     modul = datei.stem
     ergebnis: dict = {"datei": datei.as_posix(), "mutanten": len(ms)}
     if nur_zaehlen:
@@ -434,7 +448,8 @@ def pruefen(datei: Path, mut: Path, jobs: int, nur: set[str] | None, nur_zaehlen
         ms = list(ex.map(lauf, ms))
     saetze = [d.name for d in dekl if d.art in ("theorem", "lemma")]
     gebrochen = {s for m in ms for s in m.gebrochen}
-    defs = [d.name for d in dekl if d.art in ("def", "abbrev")]
+    defs = [d.name for d in dekl if d.art in ("def", "abbrev") and (nur or not ausgenommen(d.name, ohne))]
+    ergebnis["ausgenommen"] = [d.name for d in dekl if d.art in ("def", "abbrev") and not nur and ausgenommen(d.name, ohne)]
     gueltig_je_def = {d: [m for m in ms if m.dekl == d and m.status != "ungueltig"] for d in defs}
     ergebnis.update({
         "gueltig": sum(m.status != "ungueltig" for m in ms),
@@ -458,6 +473,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--def", dest="defs", action="append", help="nur diese Definition(en)")
     ap.add_argument("--json", help="Bericht als JSON-Datei")
     ap.add_argument("--nur-zaehlen", action="store_true")
+    ap.add_argument("--ohne", action="append", default=None, metavar="MUSTER",
+                    help=f"Definitionen nicht mutieren (Glob, mehrfach; Vorgabe: {' '.join(OHNE_STANDARD)})")
+    ap.add_argument("--alle", action="store_true", help="auch Musterfälle und Beispiele mutieren (keine Vorgabe für --ohne)")
     a = ap.parse_args(argv)
     if not a.nur_zaehlen and not a.mut:
         ap.error("--mut VERZEICHNIS fehlt")
@@ -465,7 +483,8 @@ def main(argv: list[str]) -> int:
     berichte = []
     rc = 0
     for f in a.dateien:
-        e = pruefen(Path(f), Path(a.mut or "."), jobs, set(a.defs) if a.defs else None, a.nur_zaehlen)
+        ohne = (a.ohne or []) + ([] if a.alle else OHNE_STANDARD)
+        e = pruefen(Path(f), Path(a.mut or "."), jobs, set(a.defs) if a.defs else None, a.nur_zaehlen, ohne)
         berichte.append(e)
         if "fehler" in e:
             print(f"{f}: {e['fehler']}")
@@ -481,6 +500,8 @@ def main(argv: list[str]) -> int:
         print(f"  Definitionen ohne Killer ({len(e['defs_ohne_killer'])}): {', '.join(e['defs_ohne_killer']) or '–'}")
         if e["defs_ohne_mutant"]:
             print(f"  Definitionen ohne gültigen Mutanten: {', '.join(e['defs_ohne_mutant'])}")
+        if e.get("ausgenommen"):
+            print(f"  nicht mutiert (--ohne): {', '.join(e['ausgenommen'])}")
         for u in e["ueberlebt"]:
             print(f"  überlebt {f}:{u['zeile']} [{u['art']}] {u['def']}: {u['alt'][:90]}  →  {u['neu'][:90]}")
         if e["saetze_ohne_bruch"] or e["defs_ohne_killer"] or e["ueberlebt"]:

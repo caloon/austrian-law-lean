@@ -270,7 +270,9 @@ prüfbar und aussagekräftig** ist:
      geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
      Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.
-     `Datum.lt`/`le` tauschen, Listenelement weglassen) in Definitionen. Ein Mutant mit Fehler in einer Definition ist ungültig,
+     `Datum.lt`/`le` tauschen, Listenelement weglassen) in Definitionen. Musterfälle und Beispieldaten (`muster*`, `beispiel*`) werden
+     nicht mutiert (`--ohne GLOB` für weitere, `--alle` für alle). Sätze über Datumsrechnung (`Datum.plusTage` u. Ä.) mit
+     `decide +kernel` statt `decide` (sonst Rekursionsgrenze des Elaborators). Ein Mutant mit Fehler in einer Definition ist ungültig,
      einer mit Fehler nur in Sätzen getötet. Bericht: Sätze ohne brechenden Mutanten, Definitionen ohne Killer, Überlebende mit Zeile
      (Ausgang 1, wenn etwas davon nicht leer ist). Jeder Überlebende wird erklärt (gleichwertige Mutation, wirkungsloser Parameter) oder
      durch einen Satz getötet.

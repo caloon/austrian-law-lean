@@ -244,6 +244,10 @@ class _Zerleger(HTMLParser):
             # so bleibt „1. …“ und „(2) …“ am Anfang eines Blocks erkennbar (Artikel alter Änderungsgesetze)
             self.ebenen = {}
             self._neu(self._pfad(0))
+        if tag in ("p", "div", "li", "td") and self.aktuell is not None and self.aktuell.text \
+                and not self.aktuell.text[-1].isspace():
+            # Blockgrenze ist Wortgrenze („oder</span></div>…<p>einer“, „beträgt</div><p>fünfzehn Jahre,</p><div>wenn“)
+            self.aktuell.text += " "
         if tag in ("br", "img", "hr"):
             return
         self.stapel.append((tag, rolle))

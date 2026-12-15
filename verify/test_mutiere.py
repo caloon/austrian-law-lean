@@ -119,5 +119,13 @@ pruefe(any(m.neu.strip() == "| 0 => false" for m in f) and any(m.neu.strip() == 
 pruefe(all(m.alt.split("=>")[0] == m.neu.split("=>")[0] for m in f), "Muster der Fallunterscheidung bleiben")
 pruefe(not any(m.dekl == "t" for m in ms), "Sätze bleiben unverändert")
 
+# Musterfälle (Rückmeldung StGB Paket 2): Vorgabe `muster*`/`beispiel*` nicht mutieren, `--def` geht vor
+SRCM = SRC.replace("end Probe", "def musterFall : Nat := 7\n\ndef beispielTag : Bool := true\n\nend Probe")
+ms = mutiere.mutanten(SRCM, ohne=mutiere.OHNE_STANDARD)
+pruefe(not any(m.dekl in ("musterFall", "beispielTag") for m in ms), "Musterfälle ausgenommen")
+pruefe(any(m.dekl == "musterFall" for m in mutiere.mutanten(SRCM)), "ohne Ausnahme: Musterfall mutiert")
+pruefe(any(m.dekl == "musterFall" for m in mutiere.mutanten(SRCM, nur={"musterFall"}, ohne=mutiere.OHNE_STANDARD)),
+       "--def geht vor --ohne")
+
 print("OK: mutiere" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

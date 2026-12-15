@@ -156,6 +156,25 @@ def nicht_abfragbar(gesetz: str, p: dict) -> str:
             f"\"{p['bgbl']}\" --text`, oder als nicht abgefragt vermerken")
 
 
+def zitat(text: str) -> str:
+    """Text einer Stelle als Zitat, das `tools/zitate.py` wiederfindet: ohne Anmerkungen des RIS („(Anm.: …)“, an ihrer
+    Stelle „…“) und ohne Anführungszeichen im Gesetzestext (sie beendeten das Zitat; dort ebenfalls „…“)."""
+    t = re.sub(r"\s*\(Anm\.?:?\s(?:[^()]|\([^()]*\))*\)\s*", " … ", text)
+    t = re.sub(r"\s*[„“”‚‘»«\"]\s*", " … ", t)
+    t = re.sub(r"(\s*…\s*)+", " … ", t).strip(" …")
+    return t
+
+
+def anfang(text: str, n: int = 60) -> str:
+    """Anfang einer Stelle für die ZUORDNEN-Zeile, an einer Wortgrenze gekürzt (sonst fände `tools/zitate.py` das
+    Bruchstück „forensisch-…“ nicht)."""
+    z = zitat(text) or "…"
+    if len(z) <= n:
+        return z
+    k = z.rfind(" ", 0, n)
+    return z[:k if k > 20 else n].rstrip(" ,;:-") + " …"
+
+
 def rs_block(e: dict) -> str:
     rs = ", ".join(e.get("rs", [])) or e.get("id", "")
     gz = "; ".join(e.get("geschaeftszahl", []))
@@ -280,8 +299,13 @@ def main(argv: list[str]) -> int:
                 f"# {ue} (§§ {bez} {a.gesetz})" if len(g) > 1 else f"# {ue} ({g[0]['bezeichnung']} {a.gesetz})", "",
                 f"Fassung: RIS, geltende Fassung vom <Datum>, CC BY 4.0, (Gesetzesnummer `{gesnr}`): "
                 + ", ".join(f"{p['bezeichnung']} (`{p['nor']}`)" for p in g) + ".", "", "Zitate:"]
-        kopf += [f"* **{p['bezeichnung']} {a.gesetz}{' (' + p['bgbl'] + ')' if p.get('bgbl') else ''}:** „{p['rohtext']}“"
-                 for p in g]
+        for p in g:
+            kopf.append(f"* **{p['bezeichnung']} {a.gesetz}{' (' + p['bgbl'] + ')' if p.get('bgbl') else ''}:**"
+                        + ("" if p["stellen"] else f" „{zitat(p['rohtext'])}“"))
+            if p["pid"] == "p0":   # „§ 0“: Titel und Fundstellen der Gesamtfassung, kein Normtext zum Zitieren
+                kopf[-1] += " Titel und Fundstellen (nicht zitiert)."
+                continue
+            kopf += [f"  * {s['bezeichnung']}: „{zitat(s['text'])}“" for s in p["stellen"] if len(zitat(s["text"])) > 3]
         kopf += ["", "Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.", "", "## Rechtsprechung", ""]
         abgefragt = [p for p in g if p["bezeichnung"] in treffer]
         if abgefragt:
@@ -299,7 +323,7 @@ def main(argv: list[str]) -> int:
         kopf += ["", "## Spannungen", "", "## Befunde", "", "**Annahmen:**", "", "## Nicht modelliert", ""]
         for p in g:
             kopf += [f"* @nicht-modelliert {s['schluessel'].split('/', 1)[1]}: ZUORDNEN ({s['bezeichnung']}: "
-                     f"„{s['text'][:60]}{'…' if len(s['text']) > 60 else ''}“)" for s in p["stellen"]]
+                     + (f"„{anfang(s['text'])}“)" if p["pid"] != "p0" else "Titel und Fundstellen)") for s in p["stellen"]]
         kopf += ["", "Keine Rechtsauskunft. Siehe README.", "-/", "",
                  f"namespace AustrianLawLean.{a.gesetz}.{name}", "", f"end AustrianLawLean.{a.gesetz}.{name}", ""]
         (aus / "module" / f"{name}.kopf.lean").write_text("\n".join(kopf), encoding="utf-8")
