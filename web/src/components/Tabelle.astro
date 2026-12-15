@@ -2,11 +2,11 @@
 // Sortier- und filterbare Tabelle (site/seite.js, AGENTS.md 3c) mit Zellen als HTML aus Python (Links schon aufgelöst).
 // Je Spalte: `filter` (text, wahl, zahl oder keiner) für den Trichter im Kopf. Die Spalte mit `filter: 'wahl'` bekommt je Zeile
 // `data-wahl` aus `wahl` der Zeile (der Wert ohne Zusätze, wonach gefiltert und geordnet wird). Mit `labels` trägt jede Zelle den
-// Namen ihrer Spalte (`data-label`, für die gestapelte Ansicht am Telefon).
+// Namen ihrer Spalte (`data-label`, für die gestapelte Ansicht am Telefon). `klasse` darf leer sein (nur `sortierbar`).
 interface Spalte { titel: string; filter: string | null }
 interface Zeile { id?: string; wahl?: string; zellen: string[] }
 interface Props { klasse: string; spalten: Spalte[]; zeilen: Zeile[]; labels?: boolean }
 const { klasse, spalten, zeilen, labels = false } = Astro.props;
 ---
-<div class="table-wrap"><table class={`${klasse} sortierbar`}><thead><tr>{spalten.map((s) => <th data-filter={s.filter ?? undefined}>{s.titel}</th>)}</tr></thead><tbody>{zeilen.map((z) =>
+<div class="table-wrap"><table class={klasse ? `${klasse} sortierbar` : 'sortierbar'}><thead><tr>{spalten.map((s) => <th data-filter={s.filter ?? undefined}>{s.titel}</th>)}</tr></thead><tbody>{zeilen.map((z) =>
 <tr id={z.id}>{z.zellen.map((html, i) => <td data-label={labels ? spalten[i]!.titel : undefined} data-wahl={spalten[i]!.filter === 'wahl' ? z.wahl : undefined} set:html={html} />)}</tr>)}</tbody></table></div>

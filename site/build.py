@@ -447,10 +447,14 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         if len(kurz) > 140:
             kurz = kurz[:140].rsplit(" ", 1)[0].rstrip(",") + " …"
         zurueck = '<p class="quelle"><a href="../inhalt.html">← Alles, was erfasst ist</a></p>\n\n'
-        md = (zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
-              + "\n".join(kopf + reihen) + "\n\n" + zurueck)
+        kopf_md = zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
+        tabelle_md = "\n".join(kopf + reihen)
+        md = kopf_md + tabelle_md + "\n\n" + zurueck
+        # Für den Bau mit Astro: dieselbe Seite mit einer Marke statt der Tabelle, die Tabelle als Daten (`einschub_teile`)
+        md_einschub = kopf_md + '<div data-einschub="0"></div>\n\n' + zurueck
         seiten.append({"sort_key": (thema, teil - 1, gesetz), "titel": titel, "kurz": kurz,
                        "rel_url": f"inhalt/{slug}.html", "md": md,
+                       "md_einschub": md_einschub, "einschuebe": [md_tabelle_daten(tabelle_md, "")],
                        "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
     if rest:
@@ -805,6 +809,23 @@ def md_tabellen_sortierbar(body: str) -> str:
         ths = "".join(f'<th data-filter="{f}">{k}</th>' if f else f"<th>{k}</th>" for k, f in zip(koepfe, filter_))
         return f'<table class="sortierbar">\n<thead>\n<tr>{ths}</tr>'
     return re.sub(r"<table>\s*<thead>\s*<tr>(.*?)</tr>", ersetzen, body, flags=re.S)
+
+
+def md_tabelle_daten(md: str, klasse: str) -> dict:
+    """Eine Markdown-Tabelle (Kopf, Trennzeile, Zeilen) als Einschub für `Tabelle.astro`: Spalten mit den Filtern aus
+    `SORTIERBARE_MD_TABELLEN`, Zellen als HTML wie im Markdown-Ergebnis (Links noch wie in den Quellen; `einschub_teile` löst sie
+    zeilenweise auf wie im HTML der Seite)."""
+    body = markdown.Markdown(extensions=["tables"]).convert(md)
+    koepfe = [html.unescape(re.sub(r"<[^>]+>", "", k)).strip() for k in re.findall(r"<th(?: [^>]*)?>(.*?)</th>", body, re.S)]
+    filter_ = SORTIERBARE_MD_TABELLEN.get(tuple(koepfe))
+    if not filter_:
+        raise SystemExit(f"FEHLER (Daten für Astro): Tabelle mit Kopf {koepfe} steht nicht in SORTIERBARE_MD_TABELLEN")
+    tbody = body.split("<tbody>", 1)[1]
+    zeilen = [{"zellen": re.findall(r"<td(?: [^>]*)?>(.*?)</td>", z, re.S)} for z in re.findall(r"<tr>(.*?)</tr>", tbody, re.S)]
+    if any(len(z["zellen"]) != len(koepfe) for z in zeilen):
+        raise SystemExit(f"FEHLER (Daten für Astro): Tabelle mit Kopf {koepfe}: Zeile mit falscher Zahl von Zellen")
+    return {"tabelle": {"klasse": klasse, "labels": False,
+                        "spalten": [{"titel": k, "filter": f} for k, f in zip(koepfe, filter_)], "zeilen": zeilen}}
 
 
 def fragment_aufloesen(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
