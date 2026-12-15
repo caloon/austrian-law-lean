@@ -1,9 +1,16 @@
 name: Lean build
 
+# Push nur auf main; PR-Branches laufen über pull_request (sonst zwei gleiche Läufe je Push).
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+
+# Ein neuer Push in denselben PR bricht den älteren Lauf ab; auf main läuft jeder Lauf zu Ende.
+concurrency:
+  group: lean-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
