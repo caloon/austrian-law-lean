@@ -29,7 +29,7 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 
 ## Befunde
 
-* **Selbständiger Augenschein (`selbstaendiger_augenschein`):** Amtssachverständige können mit dem selbständigen Augenschein betraut werden, außer in einer mündlichen Verhandlung.
+* **Selbständiger Augenschein (`selbstaendiger_augenschein`):** Amtssachverständige können mit dem selbständigen Augenschein betraut werden, außer in einer mündlichen Verhandlung; für die Verhandlung gibt der Satz kein Ergebnis (`offen`).
 * **Ersuchen an Gerichte (`gericht_nur_besonders_bestimmt`):** Gerichte dürfen nur in den gesetzlich besonders bestimmten Fällen um Beweisaufnahme ersucht werden.
 * **Datenübermittlung (`daten_ersuchen`, `ersuchen_inhalt`):** Die Behörde kann Kriminalpolizei, Staatsanwaltschaften und Gerichte um Übermittlung der nach der StPO ermittelten personenbezogenen Daten ersuchen, soweit erforderlich und nicht unverhältnismäßig; das Ersuchen nennt alle Angaben einschließlich des Zwecks und ist begründet.
 
@@ -56,9 +56,11 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- § 55 Abs 1 Satz 2: Amtssachverständige können außer in einer mündlichen Verhandlung mit der selbständigen Vornahme eines
-    Augenscheins betraut werden (Möglichkeit nach diesem Satz).
+    Augenscheins betraut werden. `ja`: außerhalb einer mündlichen Verhandlung möglich; `offen`: in einer mündlichen Verhandlung
+    schließt der Satz es nicht aus, regelt aber auch nichts anderes; ein Ergebnis gibt der Satz dort nicht.
     @key p55/abs1/satz2 -/
-def selbstaendigerAugenscheinMoeglich (inMuendlicherVerhandlung : Bool) : Bool := !inMuendlicherVerhandlung
+def selbstaendigerAugenscheinMoeglich (inMuendlicherVerhandlung : Bool) : Wertung :=
+  if inMuendlicherVerhandlung then offen else ja
 
 /-- § 55 Abs 2: Die Gerichte dürfen um die Aufnahme von Beweisen nur in den gesetzlich besonders bestimmten Fällen ersucht
     werden. `ja`: zulässig; `nein`: nach dem AVG nicht.
@@ -91,7 +93,7 @@ def datenErsuchenMoeglich (adressat : Adressat) (erforderlich unverhaeltnismaess
 def ersuchenInhaltOk (alleAngaben zweckAngegeben begruendet : Bool) : Bool := alleAngaben && zweckAngegeben && begruendet
 
 theorem selbstaendiger_augenschein :
-    selbstaendigerAugenscheinMoeglich false = true ∧ selbstaendigerAugenscheinMoeglich true = false := by decide
+    selbstaendigerAugenscheinMoeglich false = ja ∧ selbstaendigerAugenscheinMoeglich true = offen := by decide
 
 theorem gericht_nur_besonders_bestimmt :
     gerichtErsuchenZulaessig true = ja ∧ gerichtErsuchenZulaessig false = nein := by decide

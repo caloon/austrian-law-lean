@@ -85,6 +85,7 @@ Keine belegte Spannung mit dem heutigen Wortlaut: RS0034840 stammt von 1956 und 
 * Ob der Zeitpunkt der „rechtskräftigen Entscheidung“ in Abs 3 noch eine Einwendung am selben Tag erlaubt, sagt der Text nicht; das Modell lässt den Tag selbst zu (`nachtrag_zwei_wochen`).
 * Ob bei einem Vorrang der Verwaltungsvorschriften über die Form der Kundmachung („besondere Form“) die eigene Wirksamkeitsprüfung des Abs 1 Satz 2 entfällt, ist nicht geklärt; das Modell prüft nur die vorgeschriebene Form.
 
+* Ob § 33 Abs 2 AVG (freie Tage am Fristende) auf die nach Wochen bestimmte Frist des § 42 Abs 3 anwendbar ist, sagt der Text nicht; das Modell rechnet sie wie jede nach Wochen bestimmte Frist mit der Verschiebung (`fristEndeWochen`), ebenso wie die übrigen Wochenfristen des AVG in diesen Modulen (§ 39 Abs 5, § 44e Abs 3, § 44f Abs 1 Satz 3, § 44g).
 **Annahmen:**
 * Zeiten sind ganze Tage (`AVG.Fristen`); der Aufrufer nennt den Kalender der freien Tage. Ob eine Kundmachung „geeignet“ ist, ist eine Wertung mit der Voreinstellung offen (Abs 1a); Unbekanntheit und Verständigung sind Tatsachen.
 * Das Ergebnis `ja` bei `parteistellungBleibt` heißt: Die Parteistellung besteht fort; `nein`: sie ist nach § 42 verloren.
@@ -93,13 +94,11 @@ Keine belegte Spannung mit dem heutigen Wortlaut: RS0034840 stammt von 1956 und 
 
 * @nicht-modelliert p40/abs1/satz3: Sollvorschrift („tunlichst gemeinsam“) für verbundene Verfahren ohne messbare Voraussetzung.
 * @nicht-modelliert p40/abs2: Aufsichtspflicht der Behörde („hat darüber zu wachen“) ohne Tatbestand und Rechtsfolge.
-* @nicht-modelliert p41/abs2/satz4: Hinweispflicht zur Einsicht von Plänen; sie steht als Teil der Inhaltsprüfung in `anberaumungInhaltVollstaendig`.
 * @nicht-modelliert p42/abs4: Ermessensalternative (Verhandlung in Abwesenheit oder Verlegung auf Kosten des Antragstellers) ohne Voraussetzungen, die zu rechnen wären; die Kostentragung hängt vom Ermessen ab.
 * @nicht-modelliert p43/abs1: Prüfpflicht des Verhandlungsleiters (Identität, Stellung, Vertretungsbefugnis) ohne eigene Rechtsfolge.
 * @nicht-modelliert p43/abs2/satz1: Befugnis zur Eröffnung und Darlegung des Gegenstands, organisatorisch.
 * @nicht-modelliert p43/abs2/satz2: Befugnis zur Gliederung der Verhandlung, im Ermessen.
 * @nicht-modelliert p43/abs2/satz3: Befugnis zur Bestimmung der Reihenfolge, im Ermessen.
-* @nicht-modelliert p43/abs2/satz4: Pflicht, offenbar unerhebliche Beweisanträge zurückzuweisen; ob ein Antrag „offenbar unerheblich“ ist, ist selbst die Wertung des Verhandlungsleiters, eine Rechenregel gäbe es nicht.
 * @nicht-modelliert p42/abs1a/satz2: Eignung sonstiger Formen der Kundmachung (sie müssen sicherstellen, dass ein Beteiligter von der Verhandlung voraussichtlich Kenntnis erlangt); die Eignung ist selbst die Wertung `Kundmachung.geeigneteForm`.
 * @nicht-modelliert p43/abs2/satz5: Befugnis zur Unterbrechung und Vertagung, im Ermessen.
 * @nicht-modelliert p43/abs3/satz1: Leitlinie („zügig“, „unter steter Bedachtnahme“); das Recht auf Gehör steht als Gelegenheiten in `Gehoer`, die Zügigkeit ist nicht messbar.
@@ -263,26 +262,35 @@ structure Beteiligter where
   einwendung : Einwendung
   /-- Das Projekt wurde nach der Kundmachung erheblich geändert (RS0049782). -/
   projektErheblichGeaendert : Bool
+  /-- Die nachträgliche Einwendung nach § 42 Abs 3 ist zulässig (siehe `nachtragZulaessig`); die Einwendung gilt dann als
+      rechtzeitig erhoben. Der Aufrufer nennt das Ergebnis dieser Prüfung, ohne Nachtrag `nein`. -/
+  nachtrag : Wertung
 
-/-- § 42 Abs 1 und 2: Bleibt die Parteistellung bestehen? Wer rechtzeitig Einwendungen erhebt oder bei erheblicher Projektänderung
-    (RS0049782) behält sie. Sonst verliert sie, wer rechtzeitig verständigt wurde (Abs 1, Abs 2); ein bekannter, nicht
-    verständigter Beteiligter verliert sie nicht (Abs 2, RS0034840); ein unbekannter verliert sie nur bei wirksamer
-    Kundmachung (Abs 1).
-    @key p42/abs1/satz1, p42/abs2 -/
+/-- § 42 Abs 1 bis 3: Bleibt die Parteistellung bestehen? Wer rechtzeitig Einwendungen erhebt, bei erheblicher Projektänderung
+    (RS0049782) oder auf Grund einer zulässigen nachträglichen Einwendung (Abs 3: die Einwendung „gelten als rechtzeitig erhoben“)
+    behält sie. Sonst verliert sie, wer rechtzeitig verständigt wurde (Abs 1, Abs 2); ein bekannter, nicht verständigter
+    Beteiligter verliert sie nicht (Abs 2, RS0034840); ein unbekannter verliert sie nur bei wirksamer Kundmachung (Abs 1). Ist der
+    Nachtrag offen, ist ein sonst feststehender Verlust offen.
+    @key p42/abs1/satz1, p42/abs2, p42/abs3/satz2 -/
 def parteistellungBleibt (k : Kundmachung) (b : Beteiligter) (beginn : Tag) : Wertung :=
   if b.einwendung.rechtzeitig beginn || b.projektErheblichGeaendert then ja
-  else if b.verstaendigtRechtzeitig then nein
-  else if b.bekannt then ja
-  else nicht k.wirksam
+  else
+    oder b.nachtrag
+      (if b.verstaendigtRechtzeitig then nein
+       else if b.bekannt then ja
+       else nicht k.wirksam)
 
-/-- § 42 Abs 3: Nachträgliche Einwendung binnen zwei Wochen nach Wegfall des Hindernisses, längstens bis zur rechtskräftigen
-    Entscheidung (einschließlich dieses Tages); Voraussetzung ist das unvorhergesehene oder unabwendbare Ereignis ohne
-    Verschulden oder mit nur minderem Grad des Versehens (glaubhaft gemacht).
+/-- § 42 Abs 3: Eine nachträgliche Einwendung ist zulässig, wenn die Partei glaubhaft macht, dass sie durch ein unvorhergesehenes
+    oder unabwendbares Ereignis ohne ihr Verschulden oder nur mit einem minderen Grad des Versehens (Satz 1) verhindert war, und
+    sie binnen zwei Wochen nach Wegfall des Hindernisses (Satz 2, mit § 33 Abs 2 nach `AVG.Fristen`), längstens bis zur
+    rechtskräftigen Entscheidung (einschließlich dieses Tages) erhoben wird. Drei Wertungen bilden das Hindernis: das Ereignis,
+    der Grad des Verschuldens und die Glaubhaftmachung. Das Ergebnis geht als `Beteiligter.nachtrag` in `parteistellungBleibt` ein.
     @key p42/abs3/satz1, p42/abs3/satz2 -/
-def nachtragZulaessig (k : Kalender) (hindernisGlaubhaft : Wertung) (wegfall einwendungTag : Tag) (rechtskraft : Option Tag) : Wertung :=
-  und hindernisGlaubhaft
+def nachtragZulaessig (k : Kalender) (ereignisUnvorhergesehenOderUnabwendbar keinOderMinderesVerschulden glaubhaftGemacht : Wertung)
+    (wegfall einwendungTag : Tag) (rechtskraft : Option Tag) : Wertung :=
+  und ereignisUnvorhergesehenOderUnabwendbar (und keinOderMinderesVerschulden (und glaubhaftGemacht
     (ofBool (decide (einwendungTag ≤ fristEndeWochen k wegfall 2) &&
-      (match rechtskraft with | none => true | some r => decide (einwendungTag ≤ r))))
+      (match rechtskraft with | none => true | some r => decide (einwendungTag ≤ r))))))
 
 /-- Einwendung am Tag vor Beginn der Verhandlung in den Amtsstunden ist rechtzeitig, am Verhandlungstag selbst nicht (ausgenommen
     in der Verhandlung), und außerhalb der Amtsstunden nicht. -/
@@ -304,6 +312,7 @@ def musterBeteiligter : Beteiligter where
   verstaendigtRechtzeitig := true
   einwendung := .keine
   projektErheblichGeaendert := false
+  nachtrag := .nein
 
 /-- Verständigt und ohne rechtzeitige Einwendung verliert er die Parteistellung; mit Einwendung behält er sie. -/
 theorem praeklusion_verstaendigter :
@@ -315,7 +324,7 @@ theorem praeklusion_verstaendigter :
 /-- RS0034840 und Abs 2: Ein bekannter, nicht verständigter Beteiligter bleibt Partei, auch bei wirksamer Kundmachung. -/
 theorem unverstaendigt_bekannter_beteiligter_bleibt_partei (k : Kundmachung) :
     parteistellungBleibt k { musterBeteiligter with verstaendigtRechtzeitig := false } 100 = ja := by
-  simp [parteistellungBleibt, musterBeteiligter, Einwendung.rechtzeitig]
+  simp [parteistellungBleibt, musterBeteiligter, Einwendung.rechtzeitig, oder]
 
 /-- Abs 1: Ein unbekannter, nicht verständigter Beteiligter verliert die Parteistellung nur bei wirksamer Kundmachung; ist die
     Wirksamkeit offen, ist es auch das Ergebnis. -/
@@ -342,15 +351,48 @@ theorem internet_geeignet_hinweis : internetGeeignet true = ja ∧ internetGeeig
 /-- Zwei Wochen nach Wegfall des Hindernisses (Montag, 7. Dezember 2026) endet am Montag, 21. Dezember 2026; am letzten Tag ist die
     Einwendung zulässig, einen Tag später nicht; nach der Rechtskraft nicht mehr; ohne glaubhaftes Hindernis nicht. -/
 theorem nachtrag_zwei_wochen :
-    nachtragZulaessig kalender2026 .ja (tagNr 2026 12 7) (tagNr 2026 12 21) none = ja ∧
-    nachtragZulaessig kalender2026 .ja (tagNr 2026 12 7) (tagNr 2026 12 22) none = nein ∧
-    nachtragZulaessig kalender2026 .ja (tagNr 2026 12 7) (tagNr 2026 12 15) (some (tagNr 2026 12 15)) = ja ∧
-    nachtragZulaessig kalender2026 .ja (tagNr 2026 12 7) (tagNr 2026 12 16) (some (tagNr 2026 12 15)) = nein ∧
-    nachtragZulaessig kalender2026 .nein (tagNr 2026 12 7) (tagNr 2026 12 8) none = nein ∧
-    nachtragZulaessig kalender2026 .offen (tagNr 2026 12 7) (tagNr 2026 12 8) none = offen := by
+    nachtragZulaessig kalender2026 .ja .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 21) none = ja ∧
+    nachtragZulaessig kalender2026 .ja .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 22) none = nein ∧
+    nachtragZulaessig kalender2026 .ja .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 15) (some (tagNr 2026 12 15)) = ja ∧
+    nachtragZulaessig kalender2026 .ja .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 16) (some (tagNr 2026 12 15)) = nein := by
+  decide +kernel
+
+/-- Jede der drei Wertungen des Hindernisses ist nötig: ein feststehendes Nein schlägt ein offenes Merkmal, ein offenes macht das
+    Ergebnis offen. -/
+theorem nachtrag_drei_merkmale :
+    nachtragZulaessig kalender2026 .nein .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 8) none = nein ∧
+    nachtragZulaessig kalender2026 .ja .nein .ja (tagNr 2026 12 7) (tagNr 2026 12 8) none = nein ∧
+    nachtragZulaessig kalender2026 .ja .ja .nein (tagNr 2026 12 7) (tagNr 2026 12 8) none = nein ∧
+    nachtragZulaessig kalender2026 .offen .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 8) none = offen ∧
+    nachtragZulaessig kalender2026 .ja .offen .ja (tagNr 2026 12 7) (tagNr 2026 12 8) none = offen ∧
+    nachtragZulaessig kalender2026 .ja .ja .offen (tagNr 2026 12 7) (tagNr 2026 12 8) none = offen ∧
+    nachtragZulaessig kalender2026 .offen .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 22) none = nein := by
+  decide +kernel
+
+/-- § 42 Abs 3: Eine zulässige nachträgliche Einwendung erhält die Parteistellung auch eines verständigten Beteiligten, der die
+    Frist versäumt hat; ein offener Nachtrag macht den Verlust offen; ein unzulässiger ändert nichts. -/
+theorem nachtrag_erhaelt_parteistellung :
+    parteistellungBleibt musterKundmachung { musterBeteiligter with nachtrag := .ja } 100 = ja ∧
+    parteistellungBleibt musterKundmachung { musterBeteiligter with nachtrag := .offen } 100 = offen ∧
+    parteistellungBleibt musterKundmachung { musterBeteiligter with nachtrag := .nein } 100 = nein ∧
+    parteistellungBleibt musterKundmachung { musterBeteiligter with nachtrag := nachtragZulaessig kalender2026 .ja .ja .ja 20 30 none } 100 = ja := by
   decide +kernel
 
 /-! ### § 43: Leitung der Verhandlung -/
+
+/-- § 43 Abs 2 Satz 4: Der Verhandlungsleiter entscheidet über die Beweisanträge und hat offenbar unerhebliche Anträge zurückzuweisen.
+    Die Pflicht ist erfüllt (`ja`), wenn er entschieden hat und jeder offenbar unerhebliche Antrag zurückgewiesen wurde; ob ein Antrag
+    „offenbar unerheblich“ ist, ist die Wertung des Aufrufers.
+    @key p43/abs2/satz4 -/
+def beweisantragPflichtErfuellt (entschieden : Bool) (offenbarUnerheblich zurueckgewiesen : Wertung) : Wertung :=
+  und (ofBool entschieden) (oder (nicht offenbarUnerheblich) zurueckgewiesen)
+
+/-- Die Pflicht verlangt die Entscheidung und die Zurückweisung offenbar unerheblicher Anträge; ein erheblicher Antrag braucht keine
+    Zurückweisung. -/
+theorem beweisantrag_pflicht :
+    beweisantragPflichtErfuellt true .ja .ja = ja ∧ beweisantragPflichtErfuellt true .ja .nein = nein ∧
+    beweisantragPflichtErfuellt true .nein .nein = ja ∧ beweisantragPflichtErfuellt false .nein .nein = nein ∧
+    beweisantragPflichtErfuellt true .offen .nein = offen ∧ beweisantragPflichtErfuellt true .offen .ja = ja := by decide
 
 /-- § 43 Abs 3 Satz 2: Wer an der Sache nicht beteiligt ist, darf in der Verhandlung nicht das Wort ergreifen. `ja`: gesperrt;
     ist die Beteiligung an der Sache offen, ist die Sperre offen.

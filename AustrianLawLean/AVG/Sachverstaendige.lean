@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.AVG.Zeugen
 
 /-!
 # Sachverständige: Beiziehung, Ausschluss und Befangenheit, Geheimhaltung (§§ 52, 53 AVG)
@@ -41,6 +42,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * **Beiziehung (`amtssv_beizuziehen`, `nichtamtlich_ausnahmsweise`):** Amtssachverständige sind beizuziehen, wenn sie zur Verfügung stehen; nichtamtliche nur ausnahmsweise in den drei Fällen, im dritten nur mit Beschleunigung, Anregung des Antragstellers und Kosten im Rahmen des von der Partei bestimmten Betrags (Betrag beidseitig geprüft).
 * **Pflicht und Beeidigung (`bestellung_folgepflicht`, `beeidigung_nur_ohne_allgemeine`):** Wer öffentlich bestellt ist oder das Fach öffentlich als Erwerb ausübt oder öffentlich angestellt ist, muss der Bestellung Folge leisten; zu beeiden sind nichtamtliche Sachverständige, die nicht allgemein beeidet sind.
 * **Ausschluss und Ablehnung (`ausschluss_gruende`, `amtssv_z3_nichtamtlicher_nicht`, `ablehnung_rechtzeitig`):** Bei Amtssachverständigen gelten alle Befangenheitsgründe des § 7, bei den anderen nur Z 1, 2 und 4; Z 3 (sonstige wichtige Gründe) wirkt dort nur über die Ablehnung durch die Partei, die vor der Vernehmung möglich ist, später nur mit Glaubhaftmachung.
+* **Weigerung und Belehrung (`sachverstaendiger_wie_zeuge`):** Nichtamtliche Sachverständige haben das Weigerungsrecht und die Belehrung nach §§ 49 und 50 wie Zeugen (Rolle `nichtamtlicherSachverstaendiger` in `AVG.Zeugen`).
 * **Geheimhaltung (`geheimhaltung_alle_drei`):** Die Pflicht besteht, soweit und solange ein Grund nach § 6 Abs 1 IFG vorliegt und sie erforderlich und verhältnismäßig ist.
 
 **Wortlautfragen, die das Modell nicht entscheidet:**
@@ -53,8 +55,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p52/abs3/satz3: Verweis auf §§ 49 und 50 (Aussageverweigerung, Belehrung); sie stehen in `AVG.Zeugen` und sind dort für Zeugen modelliert, die Übertragung auf Sachverständige ist nur zitiert.
-* @nicht-modelliert p53/abs1/satz1: Verweis auf § 7 (Befangenheit der Verwaltungsorgane); die Anwendung auf Amtssachverständige steht in `amtssachverstaendigerAusgeschlossen`, der Wortlaut des § 7 selbst gehört nicht zu diesem Paket.
 * @nicht-modelliert p53/abs2: Die Entscheidung über die Ablehnung ergeht durch Verfahrensanordnung, eine Formvorschrift ohne Rechenregel.
 * Die Wahl des Sachverständigen, sein Gutachten und dessen Beweiswürdigung, die Zusammensetzung des Kreises der öffentlich Bestellten und das Verfahren der Beeidigung.
 
@@ -65,6 +65,7 @@ namespace AustrianLawLean.AVG.Sachverstaendige
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.AVG.Zeugen (Weigerung Rolle Belehrung)
 
 /-- § 52 Abs 1: Ist die Aufnahme eines Beweises durch Sachverständige notwendig, sind die der Behörde beigegebenen oder zur
     Verfügung stehenden Amtssachverständigen beizuziehen (`ja`); stehen keine zur Verfügung, gilt Abs 2 (`nein`).
@@ -108,7 +109,10 @@ def folgepflicht (oeffentlichBestellt oeffentlichAlsErwerb oeffentlichAngestellt
     @key p52/abs3/satz2 -/
 def beeidigungNoetig (allgemeinBeeidet : Bool) : Bool := !allgemeinBeeidet
 
-/-- Die Gründe des § 7 Abs 1 Z 1, 2 und 4, die für Sachverständige gelten. -/
+/-- Die Gründe des § 7 Abs 1 Z 1, 2 und 4, die für Sachverständige gelten.
+
+    Hinweis zur Pflege: Diese Gründe sind hier vorläufig selbst definiert. Sie sind später auf AVG.Befangenheit (Paket 1 des
+    AVG, noch nicht im Hauptzweig; hier bewusst nicht importiert) umzustellen. -/
 structure Ausschlussgruende where
   /-- Z 1: Der Sachverständige ist an der Sache selbst beteiligt. -/
   selbstBeteiligt : Bool
@@ -119,13 +123,13 @@ structure Ausschlussgruende where
   /-- Z 4: Er hat im Berufungsverfahren an der Erlassung des angefochtenen Bescheides oder der Berufungsvorentscheidung mitgewirkt. -/
   imBerufungsverfahrenMitgewirkt : Bool
 
-/-- Einer der Gründe der Z 1, 2 und 4 trifft zu.
+/-- Einer der Gründe der Z 1, 2 und 4 trifft zu (später auf das Befangenheitsmodul des AVG umzustellen, siehe `Ausschlussgruende`).
     @key p53/abs1/satz2 -/
 def Ausschlussgruende.ausgeschlossen (g : Ausschlussgruende) : Wertung :=
   oder (oder (ofBool g.selbstBeteiligt) g.angehoerigerOderSchutzberechtigterBeteiligt)
     (oder (ofBool g.bevollmaechtigterEinerPartei) (ofBool g.imBerufungsverfahrenMitgewirkt))
 
-/-- § 53 Abs 1 Satz 1: Auf Amtssachverständige ist § 7 anzuwenden: Zu den Gründen der Z 1, 2 und 4 kommt Z 3 (sonstige wichtige
+/-- § 53 Abs 1 Satz 1: Auf Amtssachverständige ist § 7 anzuwenden (später auf das Befangenheitsmodul des AVG umzustellen, siehe `Ausschlussgruende`): Zu den Gründen der Z 1, 2 und 4 kommt Z 3 (sonstige wichtige
     Gründe, die die volle Unbefangenheit in Zweifel ziehen).
     @key p53/abs1/satz1 -/
 def amtssachverstaendigerAusgeschlossen (g : Ausschlussgruende) (sonstigeWichtigeGruende : Wertung) : Wertung :=
@@ -164,6 +168,11 @@ def ablehnungMoeglich (umstandGeeignetWertung : Wertung) (glaubhaftGemacht vorVe
     @key p53/abs3 -/
 def geheimhaltungspflicht (grundNachIFG erforderlich verhaeltnismaessig : Wertung) : Wertung :=
   und grundNachIFG (und erforderlich verhaeltnismaessig)
+
+/-- § 52 Abs 3 Satz 3: Die §§ 49 und 50 gelten auch für nichtamtliche Sachverständige. Das Weigerungsrecht richtet sich daher nach
+    `AVG.Zeugen.Weigerung` mit der Rolle `nichtamtlicherSachverstaendiger`; die Belehrung ist `AVG.Zeugen.Belehrung`.
+    @key p52/abs3/satz3 -/
+def weigerungsrecht (w : Weigerung) : Wertung := Weigerung.recht { w with rolle := Rolle.nichtamtlicherSachverstaendiger }
 
 /-- Ein Beispiel für eine Beschleunigung: erwartet, angeregt, Kosten im Rahmen. -/
 def musterBeschleunigung : Beschleunigung where
@@ -227,6 +236,15 @@ theorem ablehnung_rechtzeitig :
     ablehnungMoeglich .ja true true .nein = ja ∧ ablehnungMoeglich .ja true false .ja = ja ∧
     ablehnungMoeglich .ja true false .nein = nein ∧ ablehnungMoeglich .ja false true .ja = nein ∧
     ablehnungMoeglich .nein true true .ja = nein ∧ ablehnungMoeglich .offen true true .ja = offen := by decide
+
+/-- § 52 Abs 3 Satz 3: Der nichtamtliche Sachverständige hat dasselbe Weigerungsrecht wie ein Zeuge (Vermögensnachteil zählt, anders
+    als beim Beteiligten nach § 51), und die Belehrung nach § 50 verlangt dieselben sechs Bestandteile. -/
+theorem sachverstaendiger_wie_zeuge (w : Weigerung) :
+    weigerungsrecht w = Weigerung.recht { w with rolle := Rolle.zeuge } ∧
+    (Belehrung.mk true true true true true true).vollstaendig = true ∧
+    (Belehrung.mk true true true true true false).vollstaendig = false := by
+  refine ⟨?_, by decide, by decide⟩
+  simp [weigerungsrecht, Weigerung.recht, Weigerung.grundZ1, Weigerung.grundZ2, Weigerung.grundZ3, Weigerung.grundAbs2]
 
 theorem geheimhaltung_alle_drei :
     geheimhaltungspflicht .ja .ja .ja = ja ∧ geheimhaltungspflicht .nein .ja .ja = nein ∧

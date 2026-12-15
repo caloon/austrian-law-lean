@@ -36,22 +36,28 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer je Paragraph: § 48 (0 Treffer), § 49 (5), § 50 (4), § 51 (0), § 51a (0). Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur, dass unter der jeweiligen Norm im RIS (Justiz) nichts verzeichnet ist.
-* **§ 49 Abs 1 Z 1, Rechtsprechungssatz zur Verwaltungsverfolgung:** RS0049773 (OGH 11Os83/77, 6. 9. 1977): »Die Gefahr einer verwaltungsbehördlichen Verfolgung auf Grund wahrheitsgemäßer Aussage begründet an sich kein Entschlagungsrecht.« Das Modell setzt das um (`verwaltungsverfolgung_allein_kein_recht`); es geht über den Wortlaut „strafrechtlichen Verfolgung“ hinaus.
-* **§ 49 Abs 1 Z 1, nicht umgesetzt:** RS0049731 (OGH 11Os83/77, 21. 6. 1979): »Die Gefahr einer Bestrafung (durch die Verwaltungsbehörde) kann nur dann einen drohenden, die Zeugnisverweigerung begründenden Vermögensnachteil darstellen, wenn konkret zu besorgen ist, daß 1) die Aussage für das Straferkenntnis unmittelbar kausal ist und 2) dieses Erkenntnis am Vermögen des Zeugen (anders § 321 Abs 1 Z 1 ZPO) einen bedeutenden Schaden verursacht.« RS0049729 (OGH 11Os83/77, 6. 9. 1977): »Bedeutender vermögensrechtlicher Schaden liegt nur bei einer auf längerer Zeit hin wirksamen nachhaltigen Beeinträchtigung der wirtschaftlichen Gesamtsituation vor.« Beide nennen einen „bedeutenden“ Schaden, den der Wortlaut des § 49 Abs 1 Z 1 („unmittelbaren Vermögensnachteil“) nicht nennt; aus dem Rechtssatz geht nicht hervor, ob er § 49 AVG oder eine andere Vorschrift auslegt (das RIS führt die Rechtssätze unter „AVG §49 Abs1“ und „StPO §153“; Entscheidungstext nicht gelesen). Der Unmittelbarkeits- und Erheblichkeitsmaßstab bleibt als Wertung des Aufrufers (`Nachteil.vermoegensnachteil`).
+* **§ 49 Abs 1 Z 1, nicht umgesetzt (drei Rechtssätze zum Vermögensnachteil und zur Verwaltungsverfolgung):** RS0049773 (OGH 11Os83/77, 6. 9. 1977): »Die Gefahr einer verwaltungsbehördlichen Verfolgung auf Grund wahrheitsgemäßer Aussage begründet an sich kein Entschlagungsrecht.« RS0049731 (OGH 11Os83/77, 21. 6. 1979): »Die Gefahr einer Bestrafung (durch die Verwaltungsbehörde) kann nur dann einen drohenden, die Zeugnisverweigerung begründenden Vermögensnachteil darstellen, wenn konkret zu besorgen ist, daß 1) die Aussage für das Straferkenntnis unmittelbar kausal ist und 2) dieses Erkenntnis am Vermögen des Zeugen (anders § 321 Abs 1 Z 1 ZPO) einen bedeutenden Schaden verursacht.« RS0049729 (OGH 11Os83/77, 6. 9. 1977): »Bedeutender vermögensrechtlicher Schaden liegt nur bei einer auf längerer Zeit hin wirksamen nachhaltigen Beeinträchtigung der wirtschaftlichen Gesamtsituation vor.« Das Modell behandelt alle drei gleich: Es setzt keinen davon als Rechenregel um. Ob ein Vermögensnachteil, die Gefahr einer strafrechtlichen Verfolgung oder die Unehre droht, ist eine Wertung des Aufrufers, auch wenn nur eine Verwaltungsverfolgung in Frage steht. Aus den Rechtssätzen geht nicht hervor, ob sie § 49 AVG oder eine andere Vorschrift auslegen (das RIS führt sie unter „AVG §49 Abs1“ und „StPO §153“); der Entscheidungstext wurde nicht gelesen. Siehe die Spannung unten.
 * **§ 49, ohne Umsetzung:** RS0049769 (OGH 11Os127/95 u. a., 12. 12. 1995): »Unterlassene Belehrung über Entschlagungsrecht vor Verwaltungsbehörde - kein Nichtigkeitsgrund.« (Strafverfahren.) RS0049775 (Verzicht auf das Zeugnisverweigerungsrecht des Ehegatten als Eheverfehlung) und RS0049753 (Verlesung polizeilicher Vernehmungsprotokolle; „§ 94 AVG“ in früherer Zählung) betreffen andere Fragen und tragen zur Rechenregel nichts bei.
 * **§ 50, ohne Umsetzung:** RS0038794 (OGH 5Ob680/81 u. a., 27. 2. 2014): »Daher zivilrechtlicher Haftung eines Zeugen, der in einem derartigen Verfahren ungerechtfertigt sein Erscheinen oder die Aussage verweigert, für den dadurch schuldhaft verursachten Schaden.« (Erscheinens- und Aussagepflicht als Schutzgesetz im Sinn des § 1311 ABGB; die Haftung steht im ABGB.) RS0049478 (OGH 8Os13/59, 6. 2. 1959): »Trotz unterbliebener Belehrung über den § 50 Abs 1 AVG unterliegt die vor einer Gemeindebehörde abgelegte Zeugenaussage der Strafdrohung des Art IX EGVG.« (Art IX EGVG ist nicht modelliert.)
 
 ## Spannungen
 
-Keine belegte Spannung: Die Rechtssätze zu § 49 setzen Maßstäbe, die der Wortlaut nicht nennt; ob sie sich auf § 49 AVG beziehen, ist aus dem Rechtssatz nicht belegt (siehe oben).
+### Vermögensnachteil nach dem Wortlaut „unmittelbar“, nach dem OGH-Strafsenat nur bei „bedeutendem“ Schaden
+**Art:** Einschränkung
+
+**Wortlaut:** § 49 Abs 1 Z 1 (NOR40205609): „einen unmittelbaren Vermögensnachteil oder die Gefahr einer strafrechtlichen Verfolgung zuziehen“
+
+**Rechtsprechung:** OGH 11Os83/77, 21. 6. 1979 (RS0049731): »Die Gefahr einer Bestrafung (durch die Verwaltungsbehörde) kann nur dann einen drohenden, die Zeugnisverweigerung begründenden Vermögensnachteil darstellen, wenn konkret zu besorgen ist, daß 1) die Aussage für das Straferkenntnis unmittelbar kausal ist und 2) dieses Erkenntnis am Vermögen des Zeugen (anders § 321 Abs 1 Z 1 ZPO) einen bedeutenden Schaden verursacht.« Dazu OGH 11Os83/77, 6. 9. 1977 (RS0049729): »Bedeutender vermögensrechtlicher Schaden liegt nur bei einer auf längerer Zeit hin wirksamen nachhaltigen Beeinträchtigung der wirtschaftlichen Gesamtsituation vor.« Der Wortlaut nennt das Merkmal „bedeutend“ nicht. Die Entscheidung stammt vom Strafsenat des OGH (Zeugnisverweigerung im Strafverfahren; das RIS führt die Rechtssätze unter „AVG §49 Abs1“ und „StPO §153“). Verwaltungsgerichtliche Rechtsprechung (VwGH) wurde nicht abgefragt, der Entscheidungstext nicht gelesen.
+
+**Modell:** Das Modell folgt keiner der beiden Lesarten selbst: `Nachteil.vermoegensnachteil` ist eine Wertung des Aufrufers, die nicht auf „unmittelbar“ oder „bedeutend“ geprüft wird. Wer dem Wortlaut folgt, setzt sie schon bei jedem unmittelbaren Vermögensnachteil auf `ja`, wer dem Rechtssatz folgt, erst bei einem bedeutenden Schaden; beides ist mit dem Modell darstellbar (`vermoegensnachteil_wertung_des_aufrufers`).
 
 ## Befunde
 
 * **Zeugenverbote (`zeugenverbot_gruende`, `zeugenverbot_organ_entbunden`):** Wahrnehmungsunfähige, Geistliche über Beichtgeheimnisse und Organe mit Geheimhaltungspflicht dürfen nicht vernommen werden, Organe nur, solange sie nicht entbunden sind.
-* **Aussageverweigerung (`weigerung_z1_zeuge`, `personenstand_ohne_vermoegen`, `verwaltungsverfolgung_allein_kein_recht`):** Gefahr eines Vermögensnachteils, strafrechtlicher Verfolgung oder Unehre für den Zeugen oder einen Angehörigen; bei Geburten, Eheschließungen und Sterbefällen zählt der Vermögensnachteil nicht; die Gefahr bloßer Verwaltungsverfolgung genügt allein nicht (RS0049773).
+* **Aussageverweigerung (`weigerung_z1_zeuge`, `personenstand_ohne_vermoegen`, `vermoegensnachteil_wertung_des_aufrufers`):** Gefahr eines Vermögensnachteils, strafrechtlicher Verfolgung oder Unehre für den Zeugen oder einen Angehörigen; bei Geburten, Eheschließungen und Sterbefällen zählt der Vermögensnachteil nicht; ob der Nachteil „unmittelbar“ oder „bedeutend“ sein muss, entscheidet der Aufrufer (siehe Spannungen).
 * **Weigerung gerechtfertigt (`weigerung_glaubhaft`):** Der Grund muss glaubhaft gemacht werden.
 * **Folgen (`kosten_und_ordnungsstrafe`):** Kosten kann auferlegt werden bei Nichterscheinen ohne Entschuldigung und bei unbegründeter oder unbegründet beharrender Verweigerung; eine Ordnungsstrafe nur bei ungerechtfertigter Aussageverweigerung und nur bis 726 Euro.
-* **Beteiligte (`beteiligte_ohne_vermoegensnachteil`, `beteiligter_vermoegen_unerheblich`):** Bei der Vernehmung von Beteiligten gilt der Weigerungsgrund des Vermögensnachteils nicht; ob der Nachteil droht, ist dann unerheblich.
+* **Beteiligte (`beteiligte_ohne_vermoegensnachteil`, `beteiligter_vermoegen_unerheblich`, `zeugenverbot_gilt_fuer_beteiligte`):** Auf die Vernehmung von Beteiligten sind die §§ 48 und 49 anzuwenden; der Weigerungsgrund des Vermögensnachteils gilt nicht, ob der Nachteil droht, ist dann unerheblich.
 * **Belehrung (`belehrung_vollstaendig`):** Alle fünf Bestandteile der Belehrung nach § 50 sind nötig.
 
 **Wortlautfragen, die das Modell nicht entscheidet:**
@@ -65,7 +71,6 @@ Keine belegte Spannung: Die Rechtssätze zu § 49 setzen Maßstäbe, die der Wor
 
 ## Nicht modelliert
 
-* @nicht-modelliert p49/abs1/satz1: Einleitungssatz der Aufzählung; die Z 1 bis 3 sind in `Weigerung.grundZ1`, `Weigerung.grundZ2` und `Weigerung.grundZ3` umgesetzt.
 * Die Strafbarkeit der falschen Aussage, die zivilrechtliche Haftung des Zeugen nach ABGB, die Entbindung von der Verschwiegenheit im Einzelnen und die Zeugengebühr.
 
 Keine Rechtsauskunft. Siehe README.
@@ -80,8 +85,20 @@ open AustrianLawLean.AVG.OrdnungsMutwillensstrafen (imRahmen)
 
 /-! ### § 48: Zeugenverbote -/
 
+/-- In welcher Rolle der Befragte vernommen wird: als Zeuge, (§ 51) als Beteiligter zum Zweck der Beweisführung oder (§ 52 Abs 3 Satz 3) als nichtamtlicher Sachverständiger. -/
+inductive Rolle where
+  /-- Zeuge. -/
+  | zeuge
+  /-- Beteiligter. -/
+  | beteiligter
+  /-- Nichtamtlicher Sachverständiger: § 52 Abs 3 Satz 3 erklärt die §§ 49 und 50 auch für ihn für anwendbar. -/
+  | nichtamtlicherSachverstaendiger
+  deriving DecidableEq, Repr
+
 /-- Die Lage eines möglichen Zeugen im Blick auf § 48. -/
 structure Zeugenverbot where
+  /-- Zeuge oder (§ 51 Satz 1) Beteiligter zum Zweck der Beweisführung: § 48 gilt für beide. -/
+  rolle : Rolle
   /-- Z 1: Die Person ist zur Mitteilung ihrer Wahrnehmungen unfähig. -/
   unfaehigZurMitteilung : Wertung := .offen
   /-- Z 1: Die Person war zur Zeit, auf die sich die Aussage beziehen soll, zur Wahrnehmung der Tatsache unfähig. -/
@@ -96,6 +113,7 @@ structure Zeugenverbot where
   entbunden : Bool
 
 /-- § 48: Nicht vernommen werden dürfen die Personen der Z 1 bis 3 (`ja`: Vernehmung verboten).
+    Die Rolle ändert nichts: Nach § 51 ist § 48 auch auf die Vernehmung von Beteiligten anzuwenden.
     @key p48/t1/satz1, p48/z1, p48/z2, p48/z3 -/
 def Zeugenverbot.verboten (z : Zeugenverbot) : Wertung :=
   oder (oder z.unfaehigZurMitteilung z.unfaehigZurWahrnehmung)
@@ -135,25 +153,16 @@ structure Nachteil where
   vermoegensnachteil : Wertung := .offen
   /-- Die Antwort würde die Gefahr einer strafrechtlichen Verfolgung zuziehen. -/
   strafrechtlicheVerfolgung : Wertung := .offen
-  /-- Die Gefahr besteht nur in einer verwaltungsbehördlichen Verfolgung auf Grund wahrheitsgemäßer Aussage (RS0049773). -/
-  nurVerwaltungsverfolgung : Bool
   /-- Die Antwort würde zur Unehre gereichen. -/
   unehre : Wertung := .offen
 
 /-- Ob ein Nachteil der Z 1 droht. Bei Fragen nach Geburten, Eheschließungen und Sterbefällen zählt der Vermögensnachteil nicht
-    (Abs 3); die Gefahr bloßer Verwaltungsverfolgung begründet allein nichts (RS0049773).
+    (Abs 3). Ob der Vermögensnachteil „unmittelbar“ ist oder „bedeutend“ sein muss, und ob eine Verwaltungsverfolgung die Gefahr
+    einer strafrechtlichen Verfolgung bedeutet, entscheidet der Aufrufer in den Wertungen (siehe Spannungen).
     @key p49/abs1/z1, p49/abs3 -/
 def Nachteil.droht (n : Nachteil) (personenstandsfrage : Bool) : Wertung :=
   oder (if personenstandsfrage then nein else n.vermoegensnachteil)
-    (oder (if n.nurVerwaltungsverfolgung then nein else n.strafrechtlicheVerfolgung) n.unehre)
-
-/-- In welcher Rolle der Befragte vernommen wird: als Zeuge oder (§ 51) als Beteiligter zum Zweck der Beweisführung. -/
-inductive Rolle where
-  /-- Zeuge. -/
-  | zeuge
-  /-- Beteiligter. -/
-  | beteiligter
-  deriving DecidableEq, Repr
+    (oder n.strafrechtlicheVerfolgung n.unehre)
 
 /-- Die Lage einer Aussageverweigerung. -/
 structure Weigerung where
@@ -182,6 +191,7 @@ structure Weigerung where
 def Weigerung.grundZ1 (w : Weigerung) : Wertung :=
   let n := match w.rolle with
     | .zeuge => w.nachteil
+    | .nichtamtlicherSachverstaendiger => w.nachteil
     | .beteiligter => { w.nachteil with vermoegensnachteil := .nein }
   und w.betroffener.nenntZ1 (n.droht w.personenstandsfrage)
 
@@ -256,6 +266,7 @@ def videoVernehmungZulaessig (technischMoeglich : Bool) (persoenlichZweckmaessig
 
 /-- Ein Beispiel: ein Zeuge ohne Verbot. -/
 def musterZeugenverbot : Zeugenverbot where
+  rolle := .zeuge
   unfaehigZurMitteilung := .nein
   unfaehigZurWahrnehmung := .nein
   geistlicherUeberAnvertrautes := false
@@ -266,7 +277,7 @@ def musterZeugenverbot : Zeugenverbot where
 def musterWeigerung : Weigerung where
   rolle := .zeuge
   betroffener := .zeuge
-  nachteil := { vermoegensnachteil := .nein, strafrechtlicheVerfolgung := .nein, nurVerwaltungsverfolgung := false, unehre := .nein }
+  nachteil := { vermoegensnachteil := .nein, strafrechtlicheVerfolgung := .nein, unehre := .nein }
   personenstandsfrage := false
   verschwiegenheitspflicht := false
   gueltigEntbunden := false
@@ -317,10 +328,16 @@ theorem personenstand_ohne_vermoegen :
     { musterWeigerung with personenstandsfrage := true, nachteil := { musterWeigerung.nachteil with unehre := .ja } }.recht = ja := by
   decide
 
-/-- RS0049773: Die Gefahr bloßer Verwaltungsverfolgung auf Grund wahrheitsgemäßer Aussage begründet allein kein Recht. -/
-theorem verwaltungsverfolgung_allein_kein_recht :
-    { musterWeigerung with nachteil := { musterWeigerung.nachteil with strafrechtlicheVerfolgung := .ja, nurVerwaltungsverfolgung := true } }.recht = nein ∧
-    { musterWeigerung with nachteil := { musterWeigerung.nachteil with strafrechtlicheVerfolgung := .ja, nurVerwaltungsverfolgung := false } }.recht = ja := by decide
+/-- Spannung: Der Wortlaut nennt den „unmittelbaren Vermögensnachteil“, der OGH-Strafsenat (RS0049731) einen „bedeutenden“ Schaden.
+    Das Modell rechnet nicht selbst nach dem Maßstab; es gibt dieselbe Antwort, welcher Lesart der Aufrufer bei der Wertung
+    folgt. Bei einem Nachteil, den die eine Lesart bejaht und die andere verneint, kommt der Aufrufer zu `ja` oder `nein`. -/
+theorem vermoegensnachteil_wertung_des_aufrufers :
+    { musterWeigerung with nachteil := { musterWeigerung.nachteil with vermoegensnachteil := .ja } }.recht = ja ∧
+    { musterWeigerung with nachteil := { musterWeigerung.nachteil with vermoegensnachteil := .nein } }.recht = nein ∧
+    { musterWeigerung with nachteil := { musterWeigerung.nachteil with vermoegensnachteil := .offen } }.recht = offen := by decide
+
+/-- § 51 Satz 1: Das Zeugenverbot gilt für Beteiligte wie für Zeugen. -/
+theorem zeugenverbot_gilt_fuer_beteiligte (z : Zeugenverbot) (r : Rolle) : { z with rolle := r }.verboten = z.verboten := rfl
 
 /-- Z 2 und Z 3 und Abs 2: Verschwiegenheitspflicht (nicht entbunden), Geheimnis, Wahlgeheimnis und anvertraute Mitteilung sind
     je für sich ein Grund. -/

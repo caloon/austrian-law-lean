@@ -56,12 +56,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Rechtssätze be
 * **Vorabentscheidung (`vorabentscheidung_beschraenkt`):** Nach der Vorlage an den EuGH sind bis zum Einlangen nur Handlungen zulässig, die die Entscheidung nicht beeinflusst, oder die die Frage nicht abschließend regeln und keinen Aufschub dulden.
 * **Verbindung der Verfahren (`verbindung_geboten`):** Mehrere Bewilligungen, unter einem beantragt, sind zu verbinden, außer die getrennte Führung ist zweckmäßig.
 * **Schluss des Verfahrens (`schluss_grenze_acht_wochen`, `schluss_ende_verschoben`):** Der Bescheid muss binnen acht Wochen ab der ersten Schlusserklärung erlassen werden, sonst gilt das Ermittlungsverfahren als nicht geschlossen; der letzte Tag der Frist ist noch rechtzeitig, der Folgetag nicht, und ein freier Endtag verschiebt das Ende nach § 33 Abs 2.
-* **Fortsetzung (`fortsetzung_braucht_alle_drei`):** Der Antrag auf Fortsetzung verlangt glaubhaft gemachte Schuldlosigkeit und einen voraussichtlich anders lautenden Spruch.
+* **Fortsetzung (`fortsetzung_braucht_antrag_und_merkmale`):** Die Fortsetzung auf Antrag verlangt den Antrag, die Glaubhaftmachung, das fehlende Verschulden und einen voraussichtlich anders lautenden Spruch.
 
 **Wortlautfragen, die das Modell nicht entscheidet:**
 * Ob § 33 Abs 2 AVG (freie Tage am Fristende) auf die Achtwochenfrist des Abs 5 anwendbar ist, sagt der Text nicht; das Modell rechnet sie wie jede nach Wochen bestimmte Frist (`achtWochenEnde`).
 * Ob der Vorbehalt „Sofern die Gesetze nicht anderes bestimmen“ in § 38 Satz 1 auch für die Aussetzung nach Satz 2 gilt, sagt der Text nicht; das Modell liest Satz 2 als davon unabhängig (`aussetzung_unabhaengig_vom_vorbehalt`).
 * Ob die zweite Alternative des § 38a Abs 1 („keinen Aufschub gestatten“) bedeutet, dass die Handlung keinen Aufschub duldet, ist eine Auslegung des Wortlauts; das Modell liest es so.
+
+* Auf welche Dolmetscher der Verweis des § 39a Abs 1 Satz 2 auf §§ 52 Abs 2 und 3 und 53 zielt (Amtsdolmetscher oder nichtamtliche), sagt der Text nicht; das Modell überträgt die Regeln nicht (siehe Nicht modelliert).
 
 **Annahmen:**
 * Zeiten sind ganze Tage ab dem Zeitpunkt der Erklärung und der Erlassung; der Aufrufer nennt den Kalender der freien Tage (`AVG.Fristen`). `ja` beim Schluss heißt: Das Ermittlungsverfahren gilt als geschlossen; `offen` heißt: kein Bescheid, aber die Frist läuft noch.
@@ -69,8 +71,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Rechtssätze be
 
 ## Nicht modelliert
 
-* @nicht-modelliert p37/t1/satz1: Zweckbestimmung ohne Tatbestand und Rechtsfolge; sie ist Auslegungsmaßstab für die übrigen Vorschriften dieses Moduls.
-* @nicht-modelliert p39/abs1: Verweis auf die Verwaltungsvorschriften; ihre Maßgeblichkeit steckt im Vorrang von `quelleDerRegel`.
 * @nicht-modelliert p39/abs2/satz2: Aufzählung von Befugnissen im Ermessen der Behörde („kann“) ohne Voraussetzungen, die rechnerisch zu prüfen wären.
 * @nicht-modelliert p39/abs2/satz3: Leitlinie für die Behörde (Zweckmäßigkeit, Raschheit, Einfachheit, Kostenersparnis), eine Auslegungsregel ohne Rechenregel; die Zweckmäßigkeit geht in `verbindungGeboten` als Wertung ein.
 * @nicht-modelliert p39/abs2a: Mitwirkungspflicht der Partei („Verfahrensförderungspflicht“) ohne eigene Rechtsfolge im Text; Folgen (Präklusion nach § 39 Abs 3 in Verbindung mit § 41 Abs 2 Satz 3) stehen in `AVG.MuendlicheVerhandlung`.
@@ -78,7 +78,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Rechtssätze be
 * @nicht-modelliert p39/abs3/satz2: Formvorschrift für die Schlusserklärung („nach Möglichkeit in der mündlichen Verhandlung“), eine Sollvorschrift ohne messbare Voraussetzung.
 * @nicht-modelliert p39/abs4/satz2: Die Entscheidung über den Fortsetzungsantrag ergeht durch Verfahrensanordnung, eine Formvorschrift ohne Rechenregel.
 * @nicht-modelliert p39/abs4/satz3: Ermessensnorm ohne Voraussetzungen („jederzeit“).
-* @nicht-modelliert p39a/abs1/satz2: Verweis auf §§ 52 Abs 2 und 3 und 53; Ausschluss und Befangenheit von Sachverständigen stehen in `AVG.Sachverstaendige`, die Übertragung auf Dolmetscher ist nicht eigens abgebildet.
+* @nicht-modelliert p39a/abs1/satz2: Verweis „Die §§ 52 Abs. 2 und 3 und 53 sind anzuwenden.“ Die Rechenregeln dieser Vorschriften stehen in `AVG.Sachverstaendige`. Auf Dolmetscher übertragen sind sie hier nicht, weil der Text offen lässt, welcher Dolmetscher gemeint ist: Satz 1 nennt den Amtsdolmetscher, § 52 Abs 2 und 3 betreffen nach ihrem Wortlaut nichtamtliche Sachverständige (§ 53 Abs 1 unterscheidet Amts- und andere Sachverständige). Eine Zuordnung wäre eine Lesart des Aufrufers und kein Ergebnis aus dem Wortlaut.
 * @nicht-modelliert p39a/abs2: Begriffsbestimmung (Übersetzer gelten als Dolmetscher) ohne Rechenregel.
 * Die Wiederaufnahme des Verfahrens, die Verbindung im Einzelnen (Koordinierung mit anderen Behörden) und die Folgen der Verfahrensanordnung im Rechtsmittel.
 
@@ -237,12 +237,14 @@ def quelleDerRegel (vorschriftEnthaeltAnordnung : Bool) : Quelle :=
 def verbindungGeboten (mehrereErforderlich untereinemBeantragt : Bool) (getrenntZweckmaessig : Wertung) : Wertung :=
   und (ofBool (mehrereErforderlich && untereinemBeantragt)) (nicht getrenntZweckmaessig)
 
-/-- § 39 Abs 4 Satz 1: Fortsetzung auf Antrag, wenn die Partei glaubhaft macht, dass Tatsachen oder Beweismittel ohne ihr
-    Verschulden nicht geltend gemacht werden konnten, und sie allein oder mit dem sonstigen Ergebnis voraussichtlich einen im
-    Hauptinhalt des Spruches anders lautenden Bescheid herbeiführen würden.
+/-- § 39 Abs 4 Satz 1: Das Ermittlungsverfahren ist auf Antrag fortzusetzen, wenn eine Partei glaubhaft macht, dass Tatsachen oder
+    Beweismittel ohne ihr Verschulden nicht geltend gemacht werden konnten, und diese allein oder mit dem sonstigen Ergebnis voraussichtlich
+    einen im Hauptinhalt des Spruches anders lautenden Bescheid herbeiführen würden. Vier Merkmale: der Antrag (Tatsache), die
+    Glaubhaftmachung, das fehlende Verschulden und die voraussichtlich andere Entscheidung (je Wertung mit der Voreinstellung offen).
+    `nein`: Ohne Antrag gebietet dieser Satz keine Fortsetzung (Satz 3 lässt sie von Amts wegen zu).
     @key p39/abs4/satz1 -/
-def fortsetzungGeboten (glaubhaftOhneVerschulden anderslautendVoraussichtlich : Wertung) : Wertung :=
-  und glaubhaftOhneVerschulden anderslautendVoraussichtlich
+def fortsetzungGeboten (antrag : Bool) (glaubhaftGemacht ohneVerschulden anderslautendVoraussichtlich : Wertung) : Wertung :=
+  und (ofBool antrag) (und glaubhaftGemacht (und ohneVerschulden anderslautendVoraussichtlich))
 
 /-- § 39 Abs 5: Das Ende der Achtwochenfrist ab der ersten Schlusserklärung (nach `AVG.Fristen`). -/
 def achtWochenEnde (k : Kalender) (erstmalsGeschlossen : Tag) : Tag := fristEndeWochen k erstmalsGeschlossen 8
@@ -275,10 +277,14 @@ theorem verbindung_geboten :
 theorem verbindung_ohne_mehrere_nein (u : Bool) (w : Wertung) : verbindungGeboten false u w = nein := by
   simp [verbindungGeboten, ofBool, und]
 
-/-- Die Fortsetzung braucht beide Merkmale; ein feststehendes Nein schlägt das offene. -/
-theorem fortsetzung_braucht_alle_drei :
-    fortsetzungGeboten .ja .ja = ja ∧ fortsetzungGeboten .ja .nein = nein ∧ fortsetzungGeboten .nein .offen = nein ∧
-    fortsetzungGeboten .ja .offen = offen := by decide
+/-- Die Fortsetzung braucht den Antrag und alle drei Merkmale; je ein feststehendes Nein schlägt ein offenes Merkmal, ein offenes
+    Merkmal macht das Ergebnis offen. -/
+theorem fortsetzung_braucht_antrag_und_merkmale :
+    fortsetzungGeboten true .ja .ja .ja = ja ∧ fortsetzungGeboten false .ja .ja .ja = nein ∧
+    fortsetzungGeboten true .nein .ja .ja = nein ∧ fortsetzungGeboten true .ja .nein .ja = nein ∧
+    fortsetzungGeboten true .ja .ja .nein = nein ∧ fortsetzungGeboten true .offen .ja .ja = offen ∧
+    fortsetzungGeboten true .ja .offen .ja = offen ∧ fortsetzungGeboten true .ja .ja .offen = offen ∧
+    fortsetzungGeboten false .offen .offen .offen = nein ∧ fortsetzungGeboten true .nein .offen .offen = nein := by decide
 
 /-- Grenzfall der Achtwochenfrist: Die Schlusserklärung am Montag, 7. Dezember 2026, ergibt das Ende am Montag, 1. Februar 2027;
     am Fristende erlassen genügt, einen Tag später nicht. -/

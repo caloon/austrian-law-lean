@@ -35,14 +35,15 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung: Die Rechtssätze zu
 * **Beweisbedürftigkeit (`beweis_entbehrlich`):** Offenkundige Tatsachen und gesetzlich vermutete Tatsachen bedürfen keines Beweises; ob eine Tatsache offenkundig ist, ist eine Wertung der Behörde.
 * **Gehör (`gehoer_nachtraegliche_beweisaufnahme`, `gehoer_beide_noetig`):** Die Partei muss vom Ergebnis der Beweisaufnahme Kenntnis erhalten und dazu Stellung nehmen können; die Kenntnis betrifft auch nachträgliche Beweisaufnahmen (RS0049652).
 * **Beweismittel (`beweismittel_beide_merkmale`):** Beweismittel ist, was geeignet und zweckdienlich ist; fehlt eines von beiden feststehend, kommt es nicht in Betracht, auch wenn das andere offen ist.
-* **Urkunden (`urkunde_liefert_beweis`, `urkunde_bedenken`):** Inländische öffentliche Urkunden beweisen auch die ausdrücklich genannten Voraussetzungen ihrer Ausstellung; bei Bedenken kann die Behörde der Partei auftragen, den Beweis anders zu führen.
+* **Urkunden (`urkunde_liefert_beweis`):** Inländische öffentliche Urkunden beweisen auch die ausdrücklich genannten Voraussetzungen ihrer Ausstellung; fehlt ein Merkmal, gibt das Modell `offen`.
 
 **Wortlautfragen, die das Modell nicht entscheidet:**
 * Ob die Aufzählung des § 45 Abs 1 („bei der Behörde offenkundig“ und gesetzliche Vermutung) auch notorische Tatsachen ohne Offenkundigkeit bei der Behörde meint, sagt der Text nicht; das Modell folgt dem Wortlaut („bei der Behörde offenkundig“).
-* Ob § 47 Satz 2 die Rechtsfolge auch für ausländische öffentliche Urkunden ausschließt oder nur nicht regelt, sagt der Text nicht; das Modell gibt dort kein Ergebnis über die Maßgabe hinaus (`offen`).
+* Ob § 47 Satz 2 die Rechtsfolge auch für ausländische öffentliche Urkunden ausschließt oder nur nicht regelt, sagt der Text nicht; das Modell gibt dort kein Ergebnis über die Maßgabe hinaus (`offen`), ebenso wenn die Voraussetzung der Ausstellung nicht ausdrücklich genannt ist.
+* Der Auftrag an die Partei, den Beweis anders zu führen, hängt nach dem Wortlaut allein an den Bedenken der Behörde („im Hinblick auf die besonderen Umstände des Einzelfalles“); das Modell fügt keine weitere Bedingung hinzu und rechnet den Auftrag nicht (nur Ermessen, siehe unten).
 
 **Annahmen:**
-* Offenkundigkeit, Eignung, Zweckdienlichkeit und die Bedenken der Behörde sind Wertungen mit der Voreinstellung offen; die Eigenschaften der Urkunde (inländisch, öffentlich, ausdrücklich genannt) sind Tatsachen.
+* Offenkundigkeit, Eignung und Zweckdienlichkeit sind Wertungen mit der Voreinstellung offen; die Eigenschaften der Urkunde (inländisch, öffentlich, ausdrücklich genannt) sind Tatsachen.
 
 ## Nicht modelliert
 
@@ -77,17 +78,13 @@ def gehoerGewahrt (ergebnisseAllerBeweisaufnahmenBekannt stellungnahmeMoeglich :
 def beweismittelInBetracht (geeignet zweckdienlich : Wertung) : Wertung := und geeignet zweckdienlich
 
 /-- § 47 Satz 2: Eine inländische öffentliche Urkunde liefert den Beweis auch über die Tatsachen und Rechtsverhältnisse, die
-    Voraussetzung ihrer Ausstellung waren und in der Urkunde ausdrücklich genannt sind. Für andere Urkunden sagt die Maßgabe
-    nichts: offen.
+    Voraussetzung ihrer Ausstellung waren und in der Urkunde ausdrücklich genannt sind. `ja`, wenn alle drei Merkmale vorliegen;
+    sonst sagt die Maßgabe nichts und das Modell gibt `offen` (auch für ausländische oder nicht öffentliche Urkunden, und wenn die
+    Voraussetzung nicht ausdrücklich genannt ist). Der zweite Teil des Satzes (Bedenken der Behörde, Auftrag an die Partei, den
+    Beweis anders zu führen) ist ein Ermessen auf Grund einer reinen Wertung und nicht modelliert.
     @key p47/t1/satz2 -/
 def urkundeLiefertBeweisUeberAusstellung (inlaendisch oeffentlich ausdruecklichGenannt : Bool) : Wertung :=
-  if inlaendisch && oeffentlich then ofBool ausdruecklichGenannt else offen
-
-/-- § 47 Satz 2, zweiter Teil: Hat die Behörde nach den Umständen des Einzelfalles Bedenken, kann sie der Partei auftragen, den
-    Beweis auf andere Weise zu führen. Das setzt voraus, dass die Urkunde den Beweis nach der Maßgabe liefert; steht das nicht fest, bleibt auch das offen.
-    @key p47/t1/satz2 -/
-def anderenBeweisAuftragen (liefertBeweis : Wertung) (bedenken : Wertung) : Wertung :=
-  und liefertBeweis bedenken
+  if inlaendisch && oeffentlich && ausdruecklichGenannt then ja else offen
 
 theorem beweis_entbehrlich :
     beweisEntbehrlich .ja false = ja ∧ beweisEntbehrlich .nein true = ja ∧ beweisEntbehrlich .nein false = nein ∧
@@ -105,16 +102,10 @@ theorem beweismittel_beide_merkmale :
     beweismittelInBetracht .ja .ja = ja ∧ beweismittelInBetracht .ja .nein = nein ∧
     beweismittelInBetracht .nein .offen = nein ∧ beweismittelInBetracht .ja .offen = offen := by decide
 
-/-- Die Maßgabe gilt nur für inländische öffentliche Urkunden mit ausdrücklich genannter Voraussetzung. -/
+/-- Die Maßgabe liefert nur für inländische öffentliche Urkunden mit ausdrücklich genannter Voraussetzung ein `ja`; sonst schweigt sie. -/
 theorem urkunde_liefert_beweis :
-    urkundeLiefertBeweisUeberAusstellung true true true = ja ∧ urkundeLiefertBeweisUeberAusstellung true true false = nein ∧
+    urkundeLiefertBeweisUeberAusstellung true true true = ja ∧ urkundeLiefertBeweisUeberAusstellung true true false = offen ∧
     urkundeLiefertBeweisUeberAusstellung false true true = offen ∧ urkundeLiefertBeweisUeberAusstellung true false true = offen := by
   decide
-
-/-- Bedenken können nur auftragen lassen, wenn die Urkunde den Beweis nach der Maßgabe liefern würde; bei offenen Bedenken
-    bleibt es offen. -/
-theorem urkunde_bedenken :
-    anderenBeweisAuftragen .ja .ja = ja ∧ anderenBeweisAuftragen .ja .nein = nein ∧ anderenBeweisAuftragen .nein .ja = nein ∧
-    anderenBeweisAuftragen .offen .ja = offen ∧ anderenBeweisAuftragen .ja .offen = offen := by decide
 
 end AustrianLawLean.AVG.Beweise

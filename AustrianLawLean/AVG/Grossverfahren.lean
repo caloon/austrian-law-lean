@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.AVG.MuendlicheVerhandlung
+import AustrianLawLean.AVG.ZweckGangErmittlungsverfahrens
 
 /-!
 # Großverfahren: Edikt, Erörterung, Zustellung durch Edikt (§§ 44a bis 44g AVG)
@@ -73,9 +75,9 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 
 ## Befunde
 
-* **Edikt (`edikt_grenze_fuenfzig`, `edikt_inhalt_grenzen`, `edikt_verlautbarung`):** Das Edikt ist ab mehr als 50 voraussichtlich Beteiligten möglich (50 beidseitig geprüft); die Einwendungsfrist beträgt mindestens sechs Wochen; zu verlautbaren ist in zwei Tageszeitungen und im Amtsblatt.
-* **Präklusion (`einwendung_edikt_grenze`):** Wer nicht rechtzeitig schriftlich Einwendungen erhebt, verliert die Parteistellung; am Fristende ist es noch rechtzeitig.
-* **Wegfall von Regeln (`abs5_nicht_anwendbar`):** Im Großverfahren gelten die Fortsetzung auf Antrag (§ 39 Abs 4 Satz 1 und 2) und die Achtwochenregel (§ 39 Abs 5) nicht.
+* **Edikt (`edikt_grenze_fuenfzig`, `edikt_inhalt_grenzen`, `edikt_verlautbarung`):** Das Edikt ist ab mehr als 50 voraussichtlich Beteiligten möglich (50 beidseitig geprüft); die Einwendungsfrist beträgt mindestens sechs Wochen; zu verlautbaren ist in zwei Tageszeitungen und im Amtsblatt; Inhalt des Edikts zur Verhandlung (`verhandlung_edikt_inhalt`) und der Verlautbarung eines Schriftstücks (`verlautbarung_schriftstueck`) sind geprüft.
+* **Präklusion (`einwendung_edikt_grenze`):** Wer nicht rechtzeitig schriftlich Einwendungen erhebt, verliert die Parteistellung; am Fristende ist es noch rechtzeitig; die nachträgliche Einwendung nach § 42 Abs 3 gilt sinngemäß (`AVG.MuendlicheVerhandlung.nachtragZulaessig`).
+* **Wegfall von Regeln (`abs5_nicht_anwendbar`):** Im Großverfahren gelten die Fortsetzung auf Antrag (§ 39 Abs 4 Satz 1 und 2) und die Achtwochenregel (§ 39 Abs 5) nicht; die Modelle `fortsetzungGeboten` und `schlussGilt` aus `AVG.ZweckGangErmittlungsverfahrens` liefern dort `nein` beziehungsweise `offen`.
 * **Weiteres Vorbringen (`vorbringen_frist_eine_woche`, `vorbringen_nach_frist`):** Die Frist für weiteres Vorbringen muss spätestens eine Woche vor der Verhandlung enden; später erstattetes Vorbringen ist nicht zu berücksichtigen, aber nur, wenn das Edikt darauf hinweist.
 * **Verhandlungsschrift (`auflage_rechtzeitig_grenze`):** Auflage spätestens zwei Wochen nach dem Schluss, mindestens vier Wochen lang.
 * **Zustellung durch Edikt (`zustellung_edikt_zwei_wochen`, `fruehere_zustellung_unwirksam`):** Das Schriftstück gilt mit Ablauf von zwei Wochen nach der Verlautbarung als zugestellt; frühere Zustellungen werden unwirksam.
@@ -84,7 +86,7 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 **Wortlautfragen, die das Modell nicht entscheidet:**
 * Ab wann die Einwendungsfrist des Edikts läuft, bestimmt § 44a Abs 2 Z 2 nicht; das Modell lässt den Aufrufer den Beginn (letzte Verlautbarung) nennen.
 * Ob „zweier … Tageszeitungen“ genau zwei oder mindestens zwei bedeutet, sagt der Text nicht; das Modell verlangt mindestens zwei.
-* Ob die Zustellung nach § 44f Abs 1 Satz 3 („mit Ablauf von zwei Wochen“) am vierzehnten Tag nach der Verlautbarung oder am Tag danach eintritt, ist nicht ausdrücklich; das Modell nimmt den vierzehnten Tag und wendet § 33 Abs 2 nicht an.
+* Ob § 33 Abs 2 AVG (freie Tage am Fristende) auf die nach Wochen bestimmten Fristen und Zeitpunkte dieser Paragraphen anwendbar ist (§ 44e Abs 3 Satz 1, § 44f Abs 1 Satz 3, § 44g Satz 2 und 3), sagt der Text nicht; das Modell rechnet sie wie jede nach Wochen bestimmte Frist mit der Verschiebung (`fristEndeWochen`), einheitlich mit § 39 Abs 5 und § 42 Abs 3. Bei § 44f Abs 1 Satz 3 („mit Ablauf von zwei Wochen“) kommt hinzu, dass der Text nicht sagt, ob die Zustellung am vierzehnten Tag oder am Tag danach eintritt; das Modell nimmt den Tag, an dem die Frist endet.
 * Ob die Zahlungsfrist des § 44g Satz 2 mit der Aufforderung beginnt, ist nicht ausdrücklich; das Modell nimmt es an.
 * Ob die Wirksamkeit des Edikts davon abhängt, dass es ordnungsgemäß verlautbart wurde, sagt § 44b Abs 1 nicht; das Modell führt das als Wertung (`ediktRechtmaessig`).
 
@@ -94,8 +96,6 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p44a/abs3/satz2: Verweis auf die besondere Kundmachungsform der Verwaltungsvorschriften und Auffangregel („jede geeignete Form“); die Prüfung der besonderen Form steht in `ediktVerlautbarungOk`, die Eignung einer Form im Einzelfall ist eine Wertung des Aufrufers.
-* @nicht-modelliert p44b/abs1/satz2: Verweis auf die sinngemäße Anwendung des § 42 Abs 3; die nachträgliche Einwendung steht in `AVG.MuendlicheVerhandlung`.
 * @nicht-modelliert p44b/abs2/satz2: Recht der Beteiligten auf Abschriften und Kopien, ohne Tatbestand.
 * @nicht-modelliert p44b/abs2/satz3: Form der Akteneinsicht bei elektronischer Aktenführung („in jeder technisch möglichen Form“), im Ermessen.
 * @nicht-modelliert p44b/abs2/satz4: Organisationspflicht der Behörde gegenüber der Gemeinde („erforderlichenfalls“) ohne messbaren Maßstab.
@@ -103,13 +103,11 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 * @nicht-modelliert p44c/abs2/satz1: Befugnis, Sachverständige beizuziehen („können“).
 * @nicht-modelliert p44c/abs2/satz2: Recht jedermanns auf Fragen und Äußerung, ohne Voraussetzung und Rechtsfolge, die zu rechnen wären.
 * @nicht-modelliert p44c/abs3: Negativaussage (keine Niederschrift).
-* @nicht-modelliert p44d/abs2: Inhaltsangabe des Edikts zur Verhandlung (Gegenstand, Beschreibung, Zeitplan, Ort und Zeit), eine Aufzählung von Angaben ohne Rechenregel; die Angaben des Edikts zum Antrag stehen in `ediktInhaltOk`.
 * @nicht-modelliert p44e/abs1: Öffentlichkeit der durch Edikt anberaumten Verhandlung: ein Merkmal ohne Voraussetzung, das nichts zu berechnen lässt.
 * @nicht-modelliert p44e/abs2: Verweis auf § 25 Abs 1 bis 4 VwGVG; das VwGVG-Modul dieses Paketes enthält die Vorschrift nicht, der Verweis ist nur zitiert.
 * @nicht-modelliert p44e/abs3/satz3: Recht auf Abschriften und Kopien auf eigene Kosten, ohne Tatbestand.
 * @nicht-modelliert p44e/abs3/satz4: Organisationspflicht gegenüber der Gemeinde („erforderlichenfalls“) ohne messbaren Maßstab.
 * @nicht-modelliert p44e/abs3/satz5: Pflicht „nach Maßgabe der vorhandenen technischen Möglichkeiten“, also nach einem Maßstab, den der Text nicht festlegt.
-* @nicht-modelliert p44f/abs1/satz2: Inhalt der Verlautbarung (Auflage des Schriftstücks, Hinweis auf Abs 2).
 * @nicht-modelliert p44f/abs2/satz2: Pflicht zur Ausfolgung und Zusendung auf Verlangen, ohne Frist („unverzüglich“) und ohne Rechenregel.
 * @nicht-modelliert p44f/abs2/satz3: Pflicht „nach Maßgabe der vorhandenen technischen Möglichkeiten“, kein Maßstab im Text.
 * @nicht-modelliert p44g/t1/satz1: Kostentragungsregel (von Amts wegen) ohne Beträge und Zuordnung zu rechnen.
@@ -123,6 +121,8 @@ namespace AustrianLawLean.AVG.Grossverfahren
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.AVG.Fristen (Kalender Tag fristEndeWochen kalender2026 tagNr)
+open AustrianLawLean.AVG.MuendlicheVerhandlung (nachtragZulaessig)
+open AustrianLawLean.AVG.ZweckGangErmittlungsverfahrens (schlussGilt fortsetzungGeboten)
 
 /-- Die Schwelle: mehr als 50 voraussichtlich beteiligte Personen. -/
 def schwelleBeteiligte : Nat := 50
@@ -150,14 +150,17 @@ def ediktInhaltOk (gegenstandUndBeschreibung : Bool) (einwendungsfristWochen : N
 def ediktVerlautbarungOk (zeitungen : Nat) (amtsblatt besondereFormVorgeschrieben besondereFormEingehalten : Bool) : Bool :=
   decide (2 ≤ zeitungen) && amtsblatt && (!besondereFormVorgeschrieben || besondereFormEingehalten)
 
-/-- § 44b Abs 1 Satz 1: Wer nicht rechtzeitig schriftlich bei der Behörde Einwendungen erhebt, verliert die Parteistellung.
-    `einwendungEinlangen` ist der Tag, an dem die Einwendung bei der Behörde einlangte (`none`: keine), `fristEnde` das Ende der
-    Einwendungsfrist. Ist das Edikt nicht rechtmäßig verlautbart (`ediktRechtmaessig`), entfällt der Verlust.
-    @key p44b/abs1/satz1 -/
-def parteistellungBleibtBeiEdikt (ediktRechtmaessig : Wertung) (einwendungEinlangen : Option Tag) (fristEnde : Tag) : Wertung :=
+/-- § 44b Abs 1 Satz 1 und 2: Wer nicht rechtzeitig schriftlich bei der Behörde Einwendungen erhebt, verliert die Parteistellung;
+    § 42 Abs 3 (nachträgliche Einwendung) ist sinngemäß anzuwenden. `einwendungEinlangen` ist der Tag, an dem die Einwendung bei der
+    Behörde einlangte (`none`: keine), `fristEnde` das Ende der Einwendungsfrist, `nachtrag` das Ergebnis von
+    `AVG.MuendlicheVerhandlung.nachtragZulaessig` (die Frist und die Voraussetzungen nach § 42 Abs 3 gelten sinngemäß unverändert).
+    Ist das Edikt nicht rechtmäßig verlautbart (`ediktRechtmaessig`), entfällt der Verlust.
+    @key p44b/abs1/satz1, p44b/abs1/satz2 -/
+def parteistellungBleibtBeiEdikt (ediktRechtmaessig : Wertung) (einwendungEinlangen : Option Tag) (fristEnde : Tag) (nachtrag : Wertung) :
+    Wertung :=
   match einwendungEinlangen with
-  | some t => if t ≤ fristEnde then ja else nicht ediktRechtmaessig
-  | none => nicht ediktRechtmaessig
+  | some t => if t ≤ fristEnde then ja else oder nachtrag (nicht ediktRechtmaessig)
+  | none => oder nachtrag (nicht ediktRechtmaessig)
 
 /-- § 44b Abs 2 Satz 1: Antrag, Unterlagen und Gutachten sind während der Einwendungsfrist bei der Behörde und bei der Gemeinde
     öffentlich aufzulegen (soweit nicht von der Akteneinsicht ausgenommen).
@@ -169,20 +172,33 @@ def auflageOk (beiBehoerde beiGemeinde : Bool) : Bool := beiBehoerde && beiGemei
     @key p44b/abs3/satz1 -/
 def teilschlussZulaessig (grossverfahren : Bool) : Wertung := if grossverfahren then ja else offen
 
-/-- § 44b Abs 3 Satz 2: Im Großverfahren sind § 39 Abs 4 Satz 1 und 2 (Fortsetzung auf Antrag) und § 39 Abs 5 (Achtwochenregel)
-    nicht anzuwenden.
+/-- § 44b Abs 3 Satz 2, Abs 5: Im Großverfahren ist § 39 Abs 5 nicht anzuwenden. Das Ergebnis von
+    `AVG.ZweckGangErmittlungsverfahrens.schlussGilt` (Verfahren gilt als geschlossen oder nicht geschlossen) gibt es dann nicht: Das
+    Modell liefert `offen` (ob das Verfahren geschlossen ist, bestimmt dann § 39 Abs 3 allein). Außerhalb des Großverfahrens gilt
+    `schlussGilt` unverändert.
     @key p44b/abs3/satz2 -/
-def achtWochenRegelAnwendbar (grossverfahren : Bool) : Bool := !grossverfahren
+def schlussGiltImGrossverfahren (grossverfahren : Bool) (k : Kalender) (erstmalsGeschlossen : Tag) (erlassen : Option Tag) (heute : Tag)
+    (vorschriftBestimmtAnderes : Bool) : Wertung :=
+  if grossverfahren then offen else schlussGilt k erstmalsGeschlossen erlassen heute vorschriftBestimmtAnderes
 
-/-- Die Fortsetzung auf Antrag nach § 39 Abs 4 Satz 1 und 2 ist im Großverfahren ausgeschlossen (Abs 4 Satz 3 bleibt: die Behörde kann
-    das Verfahren von Amts wegen fortsetzen).
+/-- § 44b Abs 3 Satz 2: Im Großverfahren sind § 39 Abs 4 Satz 1 und 2 (Fortsetzung auf Antrag) nicht anzuwenden: Der Antrag gebietet
+    keine Fortsetzung (`nein`; Abs 4 Satz 3, die Fortsetzung von Amts wegen, bleibt unberührt). Außerhalb des Großverfahrens gilt
+    `AVG.ZweckGangErmittlungsverfahrens.fortsetzungGeboten` unverändert.
     @key p44b/abs3/satz2 -/
-def fortsetzungAufAntragAnwendbar (grossverfahren : Bool) : Bool := !grossverfahren
+def fortsetzungGebotenImGrossverfahren (grossverfahren antrag : Bool) (glaubhaftGemacht ohneVerschulden anderslautendVoraussichtlich : Wertung) :
+    Wertung :=
+  if grossverfahren then nein else fortsetzungGeboten antrag glaubhaftGemacht ohneVerschulden anderslautendVoraussichtlich
 
 /-- § 44d Abs 1: Die Behörde kann die Verhandlung durch Edikt anberaumen, wenn der Antrag nach § 44a Abs 1 kundgemacht wurde
     oder gleichzeitig kundgemacht wird.
     @key p44d/abs1 -/
 def verhandlungDurchEdiktMoeglich (antragKundgemacht gleichzeitigKundgemacht : Bool) : Bool := antragKundgemacht || gleichzeitigKundgemacht
+
+/-- § 44d Abs 2: Das Edikt hat zu enthalten: den Gegenstand der Verhandlung, eine Beschreibung des Vorhabens und einen etwaigen
+    Zeitplan (Z 1) sowie Ort und Zeit der Verhandlung (Z 2). Ein Zeitplan ist nur anzugeben, wenn es einen gibt.
+    @key p44d/abs2 -/
+def verhandlungsEdiktInhaltOk (gegenstand beschreibung zeitplanVorhanden zeitplanAngegeben ort zeit : Bool) : Bool :=
+  gegenstand && beschreibung && (!zeitplanVorhanden || zeitplanAngegeben) && ort && zeit
 
 /-- § 44d Abs 3 Satz 1: Die Frist für weiteres schriftliches Vorbringen muss spätestens eine Woche vor dem Verhandlungstag enden. -/
 def vorbringenFristZulaessig (fristEnde verhandlungstag : Tag) : Bool := decide (fristEnde + 7 ≤ verhandlungstag)
@@ -208,12 +224,20 @@ def auflageDauerOk (wochen : Nat) : Bool := decide (4 ≤ wochen)
 def uebertragungsEinwendungMoeglich (uebertragen : Bool) (auflageBeginn auflageEnde einwendungTag : Tag) : Bool :=
   uebertragen && decide (auflageBeginn ≤ einwendungTag) && decide (einwendungTag ≤ auflageEnde)
 
-/-- § 44f Abs 1 Satz 3: Mit Ablauf von zwei Wochen nach der Verlautbarung gilt das Schriftstück als zugestellt (vierzehnter Tag,
-    siehe Wortlautfragen). Voraussetzung ist, dass der Antrag nach § 44a Abs 1 kundgemacht wurde; sonst gibt es diese
-    Zustellform nicht (`none`).
+/-- § 44f Abs 1 Satz 2: Die Verlautbarung erfolgt gemäß § 44a Abs 3 (wie das Edikt, siehe `ediktVerlautbarungOk`) und enthält die
+    Angabe, dass ein Schriftstück bestimmten Inhalts bei der Behörde zur öffentlichen Einsicht aufliegt, sowie den Hinweis auf die
+    Bestimmungen des Abs 2.
+    @key p44f/abs1/satz2 -/
+def schriftstueckVerlautbarungOk (zeitungen : Nat) (amtsblatt besondereFormVorgeschrieben besondereFormEingehalten : Bool)
+    (hinweisAufliegen hinweisAufAbs2 : Bool) : Bool :=
+  ediktVerlautbarungOk zeitungen amtsblatt besondereFormVorgeschrieben besondereFormEingehalten && hinweisAufliegen && hinweisAufAbs2
+
+/-- § 44f Abs 1 Satz 3: Mit Ablauf von zwei Wochen nach der Verlautbarung gilt das Schriftstück als zugestellt; das Modell rechnet
+    die Frist wie jede nach Wochen bestimmte (`fristEndeWochen`, mit der Verschiebung nach § 33 Abs 2, siehe Wortlautfragen).
+    Voraussetzung ist, dass der Antrag nach § 44a Abs 1 kundgemacht wurde; sonst gibt es diese Zustellform nicht (`none`).
     @key p44f/abs1/satz1, p44f/abs1/satz3 -/
-def zustellungDurchEdikt (antragKundgemacht : Bool) (verlautbarung : Tag) : Option Tag :=
-  if antragKundgemacht then some (verlautbarung + 14) else none
+def zustellungDurchEdikt (k : Kalender) (antragKundgemacht : Bool) (verlautbarung : Tag) : Option Tag :=
+  if antragKundgemacht then some (fristEndeWochen k verlautbarung 2) else none
 
 /-- § 44f Abs 1 Satz 4: Frühere Zustellungen desselben Schriftstücks werden mit der Zustellung durch Edikt unwirksam.
     @key p44f/abs1/satz4 -/
@@ -248,12 +272,17 @@ theorem edikt_verlautbarung :
     ediktVerlautbarungOk 2 true true true = true := by decide
 
 /-- Einwendung am Fristende rechtzeitig, am Folgetag nicht; ohne Einwendung verloren, ist das Edikt rechtmäßig; ein
-    unrechtmäßiges Edikt führt nicht zum Verlust; offene Rechtmäßigkeit bleibt offen. -/
+    unrechtmäßiges Edikt führt nicht zum Verlust; offene Rechtmäßigkeit bleibt offen. Nach § 44b Abs 1 Satz 2 erhält eine zulässige
+    nachträgliche Einwendung (`AVG.MuendlicheVerhandlung.nachtragZulaessig`) die Parteistellung. -/
 theorem einwendung_edikt_grenze :
-    parteistellungBleibtBeiEdikt .ja (some 10) 10 = ja ∧ parteistellungBleibtBeiEdikt .ja (some 11) 10 = nein ∧
-    parteistellungBleibtBeiEdikt .ja none 10 = nein ∧ parteistellungBleibtBeiEdikt .nein none 10 = ja ∧
-    parteistellungBleibtBeiEdikt .offen none 10 = offen ∧ parteistellungBleibtBeiEdikt .offen (some 10) 10 = ja := by
-  decide
+    parteistellungBleibtBeiEdikt .ja (some 10) 10 .nein = ja ∧ parteistellungBleibtBeiEdikt .ja (some 11) 10 .nein = nein ∧
+    parteistellungBleibtBeiEdikt .ja none 10 .nein = nein ∧ parteistellungBleibtBeiEdikt .nein none 10 .nein = ja ∧
+    parteistellungBleibtBeiEdikt .offen none 10 .nein = offen ∧ parteistellungBleibtBeiEdikt .offen (some 10) 10 .nein = ja ∧
+    parteistellungBleibtBeiEdikt .ja (some 11) 10 .ja = ja ∧ parteistellungBleibtBeiEdikt .ja none 10 .ja = ja ∧
+    parteistellungBleibtBeiEdikt .ja (some 11) 10 .offen = offen ∧
+    parteistellungBleibtBeiEdikt .ja (some 40) 10 (nachtragZulaessig kalender2026 .ja .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 21) none) = ja ∧
+    parteistellungBleibtBeiEdikt .ja (some 40) 10 (nachtragZulaessig kalender2026 .ja .ja .ja (tagNr 2026 12 7) (tagNr 2026 12 22) none) = nein := by
+  decide +kernel
 
 theorem auflage_beide :
     auflageOk true true = true ∧ auflageOk true false = false ∧ auflageOk false true = false := by decide
@@ -261,10 +290,17 @@ theorem auflage_beide :
 theorem teilschluss_im_grossverfahren :
     teilschlussZulaessig true = ja ∧ teilschlussZulaessig false = offen := by decide
 
-/-- § 44b Abs 3 Satz 2: Die Achtwochenregel und die Fortsetzung auf Antrag gelten im Großverfahren nicht. -/
+/-- § 44b Abs 3 Satz 2: Im Großverfahren gelten die Achtwochenregel und die Fortsetzung auf Antrag nicht; außerhalb gelten
+    `schlussGilt` und `fortsetzungGeboten` unverändert. Beispiel: Ein Bescheid einen Tag nach dem Ende der Achtwochenfrist
+    (Schlusserklärung Montag, 7. Dezember 2026, Ende Montag, 1. Februar 2027) lässt das Verfahren sonst als nicht geschlossen
+    gelten, im Großverfahren steht nichts fest. -/
 theorem abs5_nicht_anwendbar :
-    achtWochenRegelAnwendbar true = false ∧ achtWochenRegelAnwendbar false = true ∧
-    fortsetzungAufAntragAnwendbar true = false ∧ fortsetzungAufAntragAnwendbar false = true := by decide
+    schlussGiltImGrossverfahren false kalender2026 (tagNr 2026 12 7) (some (tagNr 2027 2 2)) (tagNr 2027 2 2) false = nein ∧
+    schlussGiltImGrossverfahren true kalender2026 (tagNr 2026 12 7) (some (tagNr 2027 2 2)) (tagNr 2027 2 2) false = offen ∧
+    schlussGiltImGrossverfahren false kalender2026 (tagNr 2026 12 7) (some (tagNr 2027 2 1)) (tagNr 2027 2 1) false = ja ∧
+    schlussGiltImGrossverfahren true kalender2026 (tagNr 2026 12 7) (some (tagNr 2027 2 1)) (tagNr 2027 2 1) false = offen ∧
+    fortsetzungGebotenImGrossverfahren false true .ja .ja .ja = ja ∧ fortsetzungGebotenImGrossverfahren true true .ja .ja .ja = nein := by
+  decide +kernel
 
 theorem verhandlung_durch_edikt :
     verhandlungDurchEdiktMoeglich true false = true ∧ verhandlungDurchEdiktMoeglich false true = true ∧
@@ -293,7 +329,20 @@ theorem uebertragung_einwendung :
 
 /-- Zustellung durch Edikt zwei Wochen nach der Verlautbarung; frühere Zustellungen sind dann unwirksam. -/
 theorem zustellung_edikt_zwei_wochen :
-    zustellungDurchEdikt true 100 = some 114 ∧ zustellungDurchEdikt false 100 = none := by decide
+    zustellungDurchEdikt kalender2026 true (tagNr 2026 12 7) = some (tagNr 2026 12 21) ∧
+    zustellungDurchEdikt kalender2026 true (tagNr 2026 12 5) = some (tagNr 2026 12 21) ∧
+    zustellungDurchEdikt kalender2026 false (tagNr 2026 12 7) = none := by decide +kernel
+
+theorem verlautbarung_schriftstueck :
+    schriftstueckVerlautbarungOk 2 true false false true true = true ∧ schriftstueckVerlautbarungOk 1 true false false true true = false ∧
+    schriftstueckVerlautbarungOk 2 true false false false true = false ∧ schriftstueckVerlautbarungOk 2 true false false true false = false ∧
+    schriftstueckVerlautbarungOk 2 true true false true true = false := by decide
+
+theorem verhandlung_edikt_inhalt :
+    verhandlungsEdiktInhaltOk true true true true true true = true ∧ verhandlungsEdiktInhaltOk true true false false true true = true ∧
+    verhandlungsEdiktInhaltOk true true true false true true = false ∧ verhandlungsEdiktInhaltOk false true false false true true = false ∧
+    verhandlungsEdiktInhaltOk true false false false true true = false ∧ verhandlungsEdiktInhaltOk true true false false false true = false ∧
+    verhandlungsEdiktInhaltOk true true false false true false = false := by decide
 
 theorem fruehere_zustellung_unwirksam :
     fruehereZustellungWirksam true = false ∧ fruehereZustellungWirksam false = true := by decide
