@@ -7,5 +7,13 @@
   {"kurz": "KSchG", "gesetzesnummer": "10002462", "titel": "Konsumentenschutzgesetz", "hervorgehoben": true},
   {"kurz": "B-VG", "gesetzesnummer": "10000138", "titel": "Bundes-Verfassungsgesetz", "hervorgehoben": true},
   {"kurz": "MRG", "gesetzesnummer": "10002531", "titel": "Mietrechtsgesetz", "hervorgehoben": true},
-  {"kurz": "EPG", "gesetzesnummer": "20006586", "titel": "Eingetragene Partnerschaft-Gesetz", "hervorgehoben": false}
+  {"kurz": "EPG", "gesetzesnummer": "20006586", "titel": "Eingetragene Partnerschaft-Gesetz", "hervorgehoben": false},
+  {"kurz": "EStG 1988", "gesetzesnummer": "10004570", "titel": "Einkommensteuergesetz 1988", "hervorgehoben": false},
+  {"kurz": "UStG 1994", "gesetzesnummer": "10004873", "titel": "Umsatzsteuergesetz 1994", "hervorgehoben": false},
+  {"kurz": "VwGVG", "gesetzesnummer": "20008255", "titel": "Verwaltungsgerichtsverfahrensgesetz", "hervorgehoben": false},
+  {"kurz": "VwGG", "gesetzesnummer": "10000795", "titel": "Verwaltungsgerichtshofgesetz 1985", "hervorgehoben": false},
+  {"kurz": "AlVG", "gesetzesnummer": "10008407", "titel": "Arbeitslosenversicherungsgesetz 1977", "hervorgehoben": false},
+  {"kurz": "KBGG", "gesetzesnummer": "20001474", "titel": "Kinderbetreuungsgeldgesetz", "hervorgehoben": false},
+  {"kurz": "BPGG", "gesetzesnummer": "10008859", "titel": "Bundespflegegeldgesetz", "hervorgehoben": false},
+  {"kurz": "VfGG", "gesetzesnummer": "10000245", "titel": "Verfassungsgerichtshofgesetz 1953", "hervorgehoben": false}
  ]}

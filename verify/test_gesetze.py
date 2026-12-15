@@ -146,7 +146,7 @@ class TestSeiten(unittest.TestCase):
         cls.stand = stand_laden()
 
     def seiten_von(self, kurz: str) -> list[dict]:
-        return [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{kurz.lower()}/")]
+        return [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{gs.gesetz_seitenname(kurz)}/")]
 
     def test_zahlen_wie_stand_json(self) -> None:
         """Unabhängig nachgezählt: erfasst = Norm in stand.json mit Hash und Modulen, deren Dokumentnummer in der Liste steht."""
@@ -169,7 +169,7 @@ class TestSeiten(unittest.TestCase):
                 auf_seiten += NOR_LINK.findall(s["md"])
             self.assertEqual(sorted(auf_seiten), sorted(e["nor"] for e in daten["eintraege"]),
                              f"{z['kurz']}: Tabellen und Datei stimmen nicht überein")
-            haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{z['kurz'].lower()}.html")
+            haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{gs.gesetz_seitenname(z['kurz'])}.html")
             gezeigt = set(auf_seiten) | set(NOR_LINK.findall(haupt["md"]))
             nors = {e["nor"] for e in daten["eintraege"]}
             for n in self.stand["normen"]:
