@@ -1584,6 +1584,15 @@ import AustrianLawLean.ZustG.ElektronischeZustellung
 import AustrianLawLean.ZustG.Zustelldienste
 import AustrianLawLean.ZustG.Schlussbestimmungen
 import AustrianLawLean.StGB.Bewaehrungshilfe
+import AustrianLawLean.StGB.Amtsanmassung
+import AustrianLawLean.StGB.Amtsmissbrauch
+import AustrianLawLean.StGB.Beguenstigung
+import AustrianLawLean.StGB.Beweismittel
+import AustrianLawLean.StGB.FremderStaat
+import AustrianLawLean.StGB.Gefangenenmisshandlung
+import AustrianLawLean.StGB.Korruption
+import AustrianLawLean.StGB.Verleumdung
+import AustrianLawLean.StGB.Voelkerstraftaten
 import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.UnechterBesitz
 import AustrianLawLean.ABGB.BesitzTitel
