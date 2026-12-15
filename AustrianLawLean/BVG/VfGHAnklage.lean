@@ -52,7 +52,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 15. Dezember 2026 (RIS Justiz, `ris.py judikatur`, mit Text, erste zehn Treffer): Art 142 (2 Treffer), Art 143 (2 Treffer, dieselben beiden Rechtssätze), Art 145 und Art 146 (je 0 Treffer; 0 Treffer heißt nur: unter dieser Norm ist im RIS Justiz nichts verzeichnet). VwGH und VfGH nicht abgefragt. Von den zwei verschiedenen Rechtssätzen ist einer übernommen und eingeordnet, einer gelesen und gestrichen (RS0053524: betrifft § 302 StGB und das Kontrollrecht des Nationalrates, nennt weder Art 142 noch Art 143 als Gegenstand).
 
-* Art. 142, OGH **RS0108015** (`ECLI:AT:OGH0002:1997:RS0108015`, 9ObA2300/96t; 1997-05-28): »Die Zuständigkeit der Zivilgerichte für Ersatzansprüche nach dem OrgHG schließt die Geltendmachung von Ersatzansprüchen vor dem Verfassungsgerichthof (Anklage gegen den Landeshauptmann oder dessen Stellvertreter nach den Art 142, 143 B-VG) nicht aus. Der Rechtsweg ist daher in diesen Fällen jedenfalls auch zulässig.« — Einordnung: Eigener Satz: Die Anklage vor dem VfGH schließt Ersatzansprüche nach dem Organhaftpflichtgesetz vor den Zivilgerichten nicht aus; der Rechtsweg ist in diesen Fällen jedenfalls auch zulässig (`rechtswegNebenAnklage`). Der Wortlaut der Art 142 und 143 sagt dazu nichts; die Rechtsprechung ergänzt ihn.
+* Art. 142, OGH **RS0108015** (`ECLI:AT:OGH0002:1997:RS0108015`, 9ObA2300/96t; 1997-05-28): »Die Zuständigkeit der Zivilgerichte für Ersatzansprüche nach dem OrgHG schließt die Geltendmachung von Ersatzansprüchen vor dem Verfassungsgerichthof (Anklage gegen den Landeshauptmann oder dessen Stellvertreter nach den Art 142, 143 B-VG) nicht aus. Der Rechtsweg ist daher in diesen Fällen jedenfalls auch zulässig.« — Einordnung: Eigener Satz: Die Zuständigkeit der Zivilgerichte für Ersatzansprüche nach dem Organhaftpflichtgesetz schließt die Anklage gegen den Landeshauptmann oder dessen Stellvertreter vor dem VfGH nicht aus; der Rechtsweg ist in diesen Fällen jedenfalls auch zulässig; für andere Angeklagte sagt der Rechtssatz nichts (`rechtswegNebenAnklage`). Der Wortlaut der Art 142 und 143 sagt dazu nichts; die Rechtsprechung ergänzt ihn.
 
 ## Spannungen
 
@@ -76,7 +76,7 @@ Keine belegten Spannungen: Der einzige gelesene und übernommene Rechtssatz (RS0
 
 **Annahmen:** (1) Jede Prüfung beantwortet die Frage, ob diese Stelle die Rechtsfolge begründet: `nein` heißt, dass ein Merkmal feststehend fehlt, nicht, dass andere Normen das Ergebnis nicht herbeiführen können. (2) Wer nicht genannt ist (Antragsteller, Organ), ist `offen`. (3) „Mitglied der Landesregierung“ in lit d und i ist ein Mitglied nach Art 103 Abs 2 und 3 nur insoweit, als lit e das ausdrücklich nennt. (4) Der Zeitpunkt „bis zur Fällung des Erkenntnisses“ ist Tatsache (Eingabe, ob schon gefällt).
 
-**Mutationstest** (`tools/mutiere.py`): 77 Mutanten, 76 gültig, 74 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 80 Mutanten, 79 gültig, 77 getötet, 2 überlebt, 1 ungültig. Überlebt haben die Operandentausche in `anklageWegenStrafbarerHandlung` und `untersuchungGehtUeber` (`Wertung.und` beziehungsweise `&&` sind vertauschbar, gleichwertig). Den Satz `buchstabe_beispiele` bricht kein Werkzeugmutant, weil das Werkzeug an `buchstabe` keinen gültigen Mutanten erzeugt; der eigene Mutant `landeshauptmannGesetz => .f` bricht ihn.
 
 ## Nicht modelliert
 
@@ -253,19 +253,23 @@ theorem lesarten_gehen_auseinander :
 /-- Art 142 Abs 3: Wird von der Bundesregierung gemäß Abs 2 lit e die Anklage nur gegen einen Landeshauptmann oder dessen
     Stellvertreter erhoben und erweist es sich, dass einem anderen nach Art 103 Abs 2 mit Angelegenheiten der mittelbaren
     Bundesverwaltung befassten Mitglied der Landesregierung ein Verschulden zur Last fällt, kann die Bundesregierung ihre
-    Anklage jederzeit bis zur Fällung des Erkenntnisses auf dieses Mitglied ausdehnen. Alle drei Voraussetzungen; ein
-    feststehend fehlendes macht das Ergebnis `nein`.
+    Anklage jederzeit bis zur Fällung des Erkenntnisses auf dieses Mitglied ausdehnen. Alle vier Voraussetzungen (Anklage nur gegen den Landeshauptmann oder Stellvertreter, Verschulden des
+    anderen Mitgliedes, Befassung nach Art 103 Abs 2, Erkenntnis noch nicht gefällt); ein feststehend fehlendes macht das
+    Ergebnis `nein`.
     @key art142/abs3 -/
-def ausdehnungMoeglich (anklageNurGegenLandeshauptmannOderStellvertreter : Bool) (verschuldenDesAnderenMitgliedes : Wertung)
+def ausdehnungMoeglich (anklageNurGegenLandeshauptmannOderStellvertreter : Bool) (verschuldenDesAnderenMitgliedes befasstNachArt103Abs2 : Wertung)
     (erkenntnisGefaellt : Bool) : Wertung :=
   Wertung.und (Wertung.ofBool anklageNurGegenLandeshauptmannOderStellvertreter)
-    (Wertung.und verschuldenDesAnderenMitgliedes (Wertung.ofBool (!erkenntnisGefaellt)))
+    (Wertung.und verschuldenDesAnderenMitgliedes
+      (Wertung.und befasstNachArt103Abs2 (Wertung.ofBool (!erkenntnisGefaellt))))
 
-/-- Jede Voraussetzung einzeln fehlend; Verschulden offen. -/
+/-- Jede Voraussetzung einzeln fehlend; Verschulden und Befassung nach Art 103 Abs 2 je offen. -/
 theorem ausdehnung_beispiele :
-    ausdehnungMoeglich true .ja false = .ja ∧ ausdehnungMoeglich false .ja false = .nein ∧
-    ausdehnungMoeglich true .nein false = .nein ∧ ausdehnungMoeglich true .ja true = .nein ∧
-    ausdehnungMoeglich true .offen false = .offen ∧ ausdehnungMoeglich true .offen true = .nein := by
+    ausdehnungMoeglich true .ja .ja false = .ja ∧ ausdehnungMoeglich false .ja .ja false = .nein ∧
+    ausdehnungMoeglich true .nein .ja false = .nein ∧ ausdehnungMoeglich true .ja .nein false = .nein ∧
+    ausdehnungMoeglich true .ja .ja true = .nein ∧
+    ausdehnungMoeglich true .offen .ja false = .offen ∧ ausdehnungMoeglich true .ja .offen false = .offen ∧
+    ausdehnungMoeglich true .offen .ja true = .nein ∧ ausdehnungMoeglich true .ja .nein true = .nein := by
   decide
 
 /-- Der Inhalt des Erkenntnisses (Abs 4 Satz 1). -/
@@ -348,14 +352,18 @@ theorem begnadigung_voraussetzungen :
     begnadigungVoraussetzungenErfuellt .zustaendigerLandtag .bundesregierung true = false := by
   decide
 
-/-- RS0108015: Neben der Anklage vor dem VfGH ist der Rechtsweg für Ersatzansprüche nach dem Organhaftpflichtgesetz
-    zulässig. Für andere Ansprüche sagt der Rechtssatz nichts (`offen`).
+/-- RS0108015: Neben der Anklage gegen den Landeshauptmann oder dessen Stellvertreter nach Art 142, 143 ist der Rechtsweg
+    für Ersatzansprüche nach dem Organhaftpflichtgesetz in diesen Fällen jedenfalls zulässig. Für andere Anklagen (andere
+    Organe) und andere Ansprüche sagt der Rechtssatz nichts (`offen`).
     -/
-def rechtswegNebenAnklage (ersatzanspruchNachOrganhaftpflichtgesetz : Bool) : Wertung :=
-  if ersatzanspruchNachOrganhaftpflichtgesetz then .ja else .offen
+def rechtswegNebenAnklage (anklageGegenLandeshauptmannOderStellvertreter ersatzanspruchNachOrganhaftpflichtgesetz : Bool) :
+    Wertung :=
+  if anklageGegenLandeshauptmannOderStellvertreter && ersatzanspruchNachOrganhaftpflichtgesetz then .ja else .offen
 
-/-- Beide Seiten. -/
-theorem rechtsweg_beispiele : rechtswegNebenAnklage true = .ja ∧ rechtswegNebenAnklage false = .offen := by
+/-- Beide Seiten, jede Voraussetzung einzeln fehlend. -/
+theorem rechtsweg_beispiele :
+    rechtswegNebenAnklage true true = .ja ∧ rechtswegNebenAnklage true false = .offen ∧
+    rechtswegNebenAnklage false true = .offen ∧ rechtswegNebenAnklage false false = .offen := by
   decide
 
 /-! ## Anklage wegen strafbarer Handlungen (Art 143) -/

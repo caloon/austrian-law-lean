@@ -63,7 +63,7 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 **Befunde zu den Rechenregeln:**
 * **Die Ernennungswege ergeben die Gesamtzahl (`ernennungswege_summieren`):** Bundesregierung (Präsident, Vizepräsident, sechs Mitglieder, drei Ersatzmitglieder), Nationalrat (drei und zwei) und Bundesrat (drei und eins) ergeben Präsident, Vizepräsident, zwölf weitere Mitglieder und sechs Ersatzmitglieder (Art 147 Abs 1).
 * **Der Berufskreis gilt nur für den Vorschlag der Bundesregierung (`berufskreis_beispiele`):** Richter, Verwaltungsbeamte und Professoren eines rechtswissenschaftlichen Faches an einer Universität; für die Vorschläge des Nationalrates und des Bundesrates nennt Abs 2 Satz 1 keinen Kreis.
-* **Ernannt wird, wer Studium und zehn Jahre Erfahrung hat (`ernennbar_grenzen`):** neun Jahre reichen nicht, zehn reichen.
+* **Ernannt wird, wer Studium und zehn Jahre Erfahrung hat (`ernennbarNachAbs3_grenzen`):** neun Jahre reichen nicht, zehn reichen.
 * **Die Karenzzeit ist für das Präsidium länger (`karenz_grenzen`):** fünf Jahre für Präsident und Vizepräsident, drei für die übrigen Mitglieder und die Ersatzmitglieder.
 * **Der Mandatsverzicht beendet die Unvereinbarkeit nicht (`verzicht_beispiele`):** wer auf eine bestimmte Periode gewählt war, bleibt bis zu deren Ablauf unvereinbar, auch nach vorzeitigem Verzicht.
 * **Die Altersgrenze ist ein fester Kalendertag (`altersgrenze_grenzen`):** der 31. Dezember des Jahres, in dem das 70. Lebensjahr vollendet wird; am Tag davor besteht das Amt, am Tag danach nicht.
@@ -71,7 +71,7 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 
 **Annahmen:** (1) Die Zahlen des Abs 1 sind Mindest- und Höchstzahl zugleich (genau 14 Mitglieder, 6 Ersatzmitglieder). (2) Unbestimmte Merkmale (Funktionär einer politischen Partei, genügende Entschuldigung) sind Eingaben vom Typ `Wertung`. (3) Fristen von Jahren rechnen nach `Datum.plusJahre` mit Klemmregel. (4) Die Aufteilung nach Abs 2 Satz 2 nimmt „drei Mitglieder und zwei Ersatzmitglieder“ (Nationalrat) und „drei Mitglieder und ein Ersatzmitglied“ (Bundesrat) als Zahlen; welche Personen das sind, regelt der Text nicht.
 
-**Mutationstest** (`tools/mutiere.py`): 117 Mutanten, 117 gültig, 112 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 117 Mutanten, 117 gültig, 112 getötet, 5 überlebt, 0 ungültig. Überlebt haben vier Datumsmutanten in `amtImJahrDerAltersgrenze` (Monat 13 oder Tag 32 statt 12 und 31; vor dem Vergleich mit Daten bis zum 31. Dezember wirkungslos, gleichwertig) und ein Operandentausch in `feststellungVerlust` (gleichwertig). Alle Sätze haben einen brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -218,14 +218,16 @@ theorem ausser_dienst_beispiele :
 
 /-- Art 147 Abs 3: Die Mitglieder und Ersatzmitglieder müssen das Studium der Rechtswissenschaften oder die rechts- und
     staatswissenschaftlichen Studien abgeschlossen haben und über eine zehnjährige juristische Berufserfahrung verfügen.
+    Geprüft wird nur Abs 3; die Unvereinbarkeiten und die Karenz (Abs 4 und 5) sind getrennt zu prüfen
+    (`unvereinbarMitMitgliedschaft`, `karenzHindernis`).
     @key art147/abs3 -/
-def ernennbar (studiumAbgeschlossen : Bool) (jahreJuristischerBerufserfahrung : Nat) : Wertung :=
+def ernennbarNachAbs3 (studiumAbgeschlossen : Bool) (jahreJuristischerBerufserfahrung : Nat) : Wertung :=
   Wertung.und (Wertung.ofBool studiumAbgeschlossen) (Wertung.ofBool (decide (10 ≤ jahreJuristischerBerufserfahrung)))
 
 /-- Beidseitig: zehn Jahre reichen, neun nicht; ohne Studium nie. -/
-theorem ernennbar_grenzen :
-    ernennbar true 10 = .ja ∧ ernennbar true 9 = .nein ∧ ernennbar true 0 = .nein ∧ ernennbar false 10 = .nein ∧
-    ernennbar false 9 = .nein ∧ ernennbar true 30 = .ja := by
+theorem ernennbarNachAbs3_grenzen :
+    ernennbarNachAbs3 true 10 = .ja ∧ ernennbarNachAbs3 true 9 = .nein ∧ ernennbarNachAbs3 true 0 = .nein ∧ ernennbarNachAbs3 false 10 = .nein ∧
+    ernennbarNachAbs3 false 9 = .nein ∧ ernennbarNachAbs3 true 30 = .ja := by
   decide
 
 /-- Funktionen, die mit einer Mitgliedschaft unvereinbar sind (Art 147 Abs 4). -/

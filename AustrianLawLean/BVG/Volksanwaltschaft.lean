@@ -84,7 +84,7 @@ Abgefragt am 15. Dezember 2026 (RIS Justiz, `ris.py judikatur`, mit Text, erste 
 
 **Annahmen:** (1) Jede Prüfung beantwortet die Frage, ob diese Stelle die Rechtsfolge begründet: `nein` heißt, dass ein Merkmal feststehend fehlt, nicht, dass andere Normen das Ergebnis nicht herbeiführen können. (2) Wer nicht genannt ist (Organ, Bereich, Gremium), ist `offen`. (3) Unbestimmte Merkmale (Missstand, erforderliche Auskunft, nationale Sicherheit, überwiegende berechtigte Interessen, allgemeines Interesse) sind Eingaben vom Typ `Wertung`. (4) „Jährlich“ heißt: in jedem Kalenderjahr des Zeitraums ein Bericht.
 
-**Mutationstest** (`tools/mutiere.py`): 91 Mutanten, 89 gültig, 82 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 91 Mutanten, 89 gültig, 82 getötet, 7 überlebt, 2 ungültig. Überlebt haben sechs Operandentausche in `Wertung.und`/`Wertung.oder` (gleichwertig) und `rechtsnatur`, dessen Parameter gewollt wirkungslos ist (Satz `rechtsnatur_unabhaengig`, RS0118966). Alle Sätze haben einen brechenden Mutanten.
 
 ## Nicht modelliert
 

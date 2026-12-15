@@ -89,9 +89,9 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 * **Ein feststehender Mangel schlägt offene Merkmale (`voraussetzungen_beispiele`):** Zugehörigkeit zu einem Vertretungskörper, zum Europäischen Parlament, zu einer Regierung oder ein anderer Beruf machen das Ergebnis `nein`, auch wenn Kenntnisse offen sind.
 * **Die Länder haben eine Auswahl, keine Wahl (`land_pflicht_beispiele`):** Entweder das Land erklärt die Volksanwaltschaft für die Menschenrechtsaufgaben zuständig oder es schafft eine eigene Einrichtung samt Regelungen nach Art 148c und 148d.
 
-**Annahmen:** (1) Jede Prüfung beantwortet die Frage, ob diese Stelle die Rechtsfolge begründet: `nein` heißt, dass ein Merkmal feststehend fehlt, nicht, dass andere Normen das Ergebnis nicht herbeiführen können. (2) Wer nicht genannt ist (Antragsteller, Form), ist `offen`. (3) Die Mandatsstärke zählt die Mandate bei der letzten Nationalratswahl; die Zahl der Stimmen ist die bei dieser Wahl abgegebene. (4) Die Funktionsperiode läuft vom Amtsantritt; ihr Jahrestag gehört nicht mehr dazu (`Datum.plusJahre`, wie in `Rechnungshof`). (5) Die Zahl der Mitglieder ist drei (Art 148g Abs 1 Satz 2).
+**Annahmen:** (1) Jede Prüfung beantwortet die Frage, ob diese Stelle die Rechtsfolge begründet: `nein` heißt, dass ein Merkmal feststehend fehlt, nicht, dass andere Normen das Ergebnis nicht herbeiführen können. (2) Wer nicht genannt ist (Antragsteller, Form), ist `offen`. (3) Die Mandatsstärke zählt die Mandate bei der letzten Nationalratswahl; die Zahl der Stimmen ist die bei dieser Wahl abgegebene. (4) Die Funktionsperiode läuft vom Amtsantritt; ihr Jahrestag gehört nicht mehr dazu (`Datum.plusJahre`, wie in `Rechnungshof`). (5) Die Zahl der Mitglieder ist drei (Art 148g Abs 1 Satz 2); `einstimmig` nimmt die aktuelle Zahl der Mitglieder als Eingabe. (6) Der Vorsitz beginnt mit dem Mitglied der mandatsstärksten Partei (`vorsitzRang` 0 im ersten Jahr); Art 148g Abs 3 sagt nur „in der Reihenfolge der Mandatsstärke“, nicht, wer beginnt; die Gegenlesart (schwächste Partei zuerst) ist nicht modelliert, die Reihenfolge und der Dreierzyklus sind davon unabhängig.
 
-**Mutationstest** (`tools/mutiere.py`): 93 Mutanten, 93 gültig, 93 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 96 Mutanten, 96 gültig, 96 getötet, 0 überlebt, 0 ungültig (nicht mutiert: `beispielGeeignet`). Den Satz `verantwortlichkeit_wie_bundesregierung` bricht kein Werkzeugmutant, weil das Werkzeug an `anklagefallVolksanwalt` und `vorsitzRang` keinen gültigen Mutanten erzeugt; die eigenen Mutanten `.bundespraesidentVerfassung` statt `.bundesregierungGesetz` und `(jahrNachBeginn + 1) % sollMitglieder` brechen `verantwortlichkeit_wie_bundesregierung` beziehungsweise `vorsitz_zyklus`.
 
 ## Nicht modelliert
 
@@ -514,13 +514,15 @@ theorem rentenkommission_beispiele :
   decide
 
 /-- Art 148h Abs 5 Satz 2: Die Beschlussfassung über die Geschäftsordnung und die Geschäftsverteilung erfordert Einstimmigkeit der
-    Mitglieder der Volksanwaltschaft: alle `sollMitglieder` stimmen zu.
+    Mitglieder der Volksanwaltschaft: alle im Amt befindlichen Mitglieder stimmen zu. `imAmt` ist die aktuelle Zahl der
+    Mitglieder (normal drei, bei vorzeitigem Ausscheiden bis zur Nachfolge weniger); ohne Mitglied gibt es keinen Beschluss.
     @key art148h/abs5/satz2 -/
-def einstimmig (zustimmende : Nat) : Bool := zustimmende == sollMitglieder
+def einstimmig (imAmt zustimmende : Nat) : Bool := decide (0 < imAmt) && zustimmende == imAmt
 
-/-- Beidseitig: zwei von drei reichen nicht, drei schon; mehr als drei gibt es nicht. -/
+/-- Beidseitig: bei drei Mitgliedern reichen zwei nicht, drei schon; bei vorzeitigem Ausscheiden genügen alle zwei verbliebenen. -/
 theorem einstimmig_grenzen :
-    einstimmig 3 = true ∧ einstimmig 2 = false ∧ einstimmig 0 = false ∧ einstimmig 4 = false := by
+    einstimmig 3 3 = true ∧ einstimmig 3 2 = false ∧ einstimmig 3 0 = false ∧ einstimmig 3 4 = false ∧
+    einstimmig 2 2 = true ∧ einstimmig 2 1 = false ∧ einstimmig 1 1 = true ∧ einstimmig 0 0 = false := by
   decide
 
 /-! ## Die Länder (Art 148i) -/

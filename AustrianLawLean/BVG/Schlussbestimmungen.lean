@@ -178,7 +178,7 @@ Keine belegten Spannungen.
 
 **Annahmen:** Jede Prüfung beantwortet die Frage, ob diese Stelle die Rechtsfolge begründet; wer nicht genannt ist, ist `offen`.
 
-**Mutationstest** (`tools/mutiere.py`): 8 Mutanten, 8 gültig, 8 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 8 Mutanten, 8 gültig, 8 getötet, 0 überlebt, 0 ungültig; alle Sätze haben einen brechenden Mutanten, keine Definition ohne Killer.
 
 ## Nicht modelliert
 

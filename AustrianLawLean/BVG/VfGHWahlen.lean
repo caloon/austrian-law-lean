@@ -62,7 +62,7 @@ Keine belegten Spannungen: Zu Art 141 liegt im Zwischenspeicher keine Rechtsprec
 
 **Annahmen:** (1) „Drittel“ und „Hälfte“ sind Mindestzahlen (aufgerundet). (2) Fristen nach Tagen laufen ohne den Tag der Zustellung (`Datum.plusTage`); der 100. Tag nach der Zustellung ist der letzte rechtzeitige. (3) Merkmale wie „Einfluss“ sind Eingaben vom Typ `Wertung`. (4) Der Mandatsverlust nach Abs 2 setzt voraus, dass einer Anfechtung nach Abs 1 lit a stattgegeben wurde und die Wiederholung erforderlich ist.
 
-**Mutationstest** (`tools/mutiere.py`): 65 Mutanten, 65 gültig, 64 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 66 Mutanten, 66 gültig, 65 getötet, 1 überlebt, 0 ungültig. Überlebt hat der Operandentausch in `stattgabepflicht` (`Wertung.und` ist vertauschbar, gleichwertig). Alle Sätze haben einen brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -246,15 +246,23 @@ theorem antragsberechtigt_beispiele :
     und auf das Verfahrensergebnis von Einfluss war. Ausgewiesen ist die Pflicht aus Satz 2: sie besteht (`ja`), wenn
     beides feststeht; fehlt die Rechtswidrigkeit oder steht fest, dass sie ohne Einfluss war, begründet Satz 2 keine
     Pflicht (`nein`, das heißt nicht, dass die Anfechtung aus anderen Gründen scheitern müsste); ist der Einfluss offen,
-    bleibt es `offen`.
+    bleibt es `offen`. Satz 2 spricht von der Anfechtung und gilt daher für lit a, b, h, i und j; für die Anträge nach lit c bis g
+    (Mandats- und Amtsverlust) sagt er nichts (`offen`).
     @key art141/abs1/s1/satz2 -/
-def stattgabepflicht (rechtswidrigkeitErwiesen : Bool) (einfluss : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool rechtswidrigkeitErwiesen) einfluss
+def stattgabepflicht (lit : Lit) (rechtswidrigkeitErwiesen : Bool) (einfluss : Wertung) : Wertung :=
+  match lit with
+  | .a | .b | .h | .i | .j => Wertung.und (Wertung.ofBool rechtswidrigkeitErwiesen) einfluss
+  | _ => .offen
 
-/-- Alle Ausgänge: beides feststehend, Rechtswidrigkeit nicht erwiesen, ohne Einfluss, Einfluss offen. -/
+/-- Alle Ausgänge bei der Anfechtung (lit a, b, h, i, j): beides feststehend, Rechtswidrigkeit nicht erwiesen, ohne Einfluss, Einfluss
+    offen; bei den Anträgen nach lit c bis g sagt Satz 2 nichts. -/
 theorem stattgabepflicht_beide :
-    stattgabepflicht true .ja = .ja ∧ stattgabepflicht false .ja = .nein ∧ stattgabepflicht true .nein = .nein ∧
-    stattgabepflicht true .offen = .offen ∧ stattgabepflicht false .offen = .nein := by
+    stattgabepflicht .a true .ja = .ja ∧ stattgabepflicht .a false .ja = .nein ∧ stattgabepflicht .a true .nein = .nein ∧
+    stattgabepflicht .a true .offen = .offen ∧ stattgabepflicht .a false .offen = .nein ∧
+    stattgabepflicht .b true .ja = .ja ∧ stattgabepflicht .h true .ja = .ja ∧ stattgabepflicht .i true .ja = .ja ∧
+    stattgabepflicht .j true .ja = .ja ∧ stattgabepflicht .j false .ja = .nein ∧
+    stattgabepflicht .c true .ja = .offen ∧ stattgabepflicht .d true .ja = .offen ∧ stattgabepflicht .e true .ja = .offen ∧
+    stattgabepflicht .f true .ja = .offen ∧ stattgabepflicht .g true .ja = .offen := by
   decide
 
 /-- Wer hat im Verfahren vor der Verwaltungsbehörde Parteistellung (Satz 3)? -/

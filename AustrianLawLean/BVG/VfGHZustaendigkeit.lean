@@ -82,7 +82,7 @@ Keine belegten Spannungen: Die gelesenen Rechtssätze füllen Wortlautmerkmale (
 
 **Wortlautfragen, die das Modell offenlässt (nicht entscheidet):**
 * Ob „Gerichte“ in Art 138 Abs 1 Z 1 die Verwaltungsgerichte und den VfGH einschließt, sagt der Text nicht ausdrücklich; Z 2 nennt sie gesondert. Das Modell liest Z 1 weit (jedes Gericht gegen eine Verwaltungsbehörde); für Paarungen, die keine Ziffer nennt (zwei ordentliche Gerichte, zwei Verwaltungsbehörden, Bund gegen Gemeinde), liefert `kompetenzkonfliktZustaendig` `offen`, nie `nein` (`kompetenzkonflikt_beispiele`).
-* Ob „ein Viertel“ eine Mindestzahl ist, sagt der Text nicht; das Modell nimmt die kleinste ganze Zahl, die ein Viertel erreicht (bei 183 Mitgliedern 46, `viertel_grenzen`). Wessen Mitglieder in Art 138b Abs 1 Z 4 („seiner Mitglieder“) gemeint sind, die des Untersuchungsausschusses oder des Nationalrates, sagt der Text nicht: `antragsberechtigt138b` rechnet das Viertel des Ausschusses und lässt das Viertel des Nationalrates dort `offen` (`z4_lesarten`).
+* Ob „ein Viertel“ eine Mindestzahl ist, sagt der Text nicht; das Modell nimmt die kleinste ganze Zahl, die ein Viertel erreicht (bei 183 Mitgliedern 46, `viertel_grenzen`). Wessen Mitglieder in Art 138b Abs 1 Z 3, 4 und 5 („seiner Mitglieder“; bei Z 1 und 2 sind es die des Nationalrates) gemeint sind, die des Untersuchungsausschusses oder des Nationalrates, sagt der Text nicht: `antragsberechtigt138b` rechnet dort das Viertel des Ausschusses (nach dem Satzbau, in dem „seiner“ auf den Untersuchungsausschuss zurückgeht) und lässt das Viertel des Nationalrates `offen` (`z4_lesarten`).
 * Wann die Frist nach Art 140a Z 1 beginnt (am Tag der Kundmachung oder mit Ablauf dieses Tages), sagt der Text nicht; am Tag, der genau zwei beziehungsweise ein Jahr nach der Kundmachung liegt, gehen die Lesarten verschieden aus, und `fristHoechstdauer` liefert dort `offen` (`frist_grenzen`).
 * Ob der letzte Tag der gesetzten Frist noch zur Anwendung berechtigt, ist als Eingabe festgelegt (`letzterTag` der Frist ist der letzte Anwendungstag); das Gesetz sagt nur, dass der VfGH eine „Frist“ bestimmt.
 
@@ -97,7 +97,7 @@ Keine belegten Spannungen: Die gelesenen Rechtssätze füllen Wortlautmerkmale (
 
 **Annahmen:** (1) Die Zahl der Mitglieder des Nationalrates ist 183 (`Verfassungsgesetz.mitglieder`). (2) Rechtsweg, Bescheidzuständigkeit und Privatwirtschaftsverwaltung sind Wertungen (Eingabe, `offen` als Voreinstellung des Aufrufers); der Gegner „anderer“ als die genannten Gebietskörperschaften ist `offen`. (3) „Ein Viertel“ ist die kleinste ganze Zahl `n` mit `gesamt ≤ 4 * n`. (4) Die Fristen nach Art 140a Z 1 laufen vom Tag der Kundmachung (`Datum.plusJahre`, Klemmregel für den 29. Februar). (5) Die Unterbrechung nach RS0053665 nehmen wir als Folge der Mitteilung; Tatsachen des Einzelfalls (Zeitpunkt) sind nicht modelliert.
 
-**Mutationstest** (`tools/mutiere.py`): 146 Mutanten, 143 gültig, 139 getötet; die überlebenden sind gleichwertig (vertauschte Operanden der symmetrischen Verknüpfungen, Monat 13 oder Tag 32 im Datum vor dem Vergleich, gewollt wirkungsloser Parameter in `rechtsnatur`) und die Definitionen ohne gültigen Mutanten durch gezielte Mutanten geprüft.
+**Mutationstest** (`tools/mutiere.py`): 148 Mutanten, 145 gültig, 141 getötet, 4 überlebt, 3 ungültig. Überlebt haben ein Operandentausch in der symmetrischen Verknüpfung `Wertung.und` bei `vfghZustaendigArt137` und drei Argumenttausche in `kompetenzkonfliktZustaendig`; alle vier sind gleichwertig (`Wertung.und` ist vertauschbar, die Ziffern 1 bis 3 sind in beide Richtungen gleich, bewiesen durch `kompetenzkonflikt_symmetrisch`). Die Sätze `anwendung_grenzen` und `erfuellungsanordnung_nicht_verlaengert` brach kein Werkzeugmutant, weil das Werkzeug an `nochAnzuwenden` und `erfuellungsanordnungWirksam` keinen gültigen Mutanten erzeugt; die eigenen Mutanten `heute.lt kundmachung` in beiden Definitionen brechen sie (Übersetzungsfehler im Beweis).
 
 ## Nicht modelliert
 
@@ -474,7 +474,7 @@ theorem feststellung138a_beispiele :
 /-- Ein Viertel der Mitglieder: `n` Mitglieder von `gesamt` sind ein Viertel, wenn `gesamt ≤ 4 * n`. -/
 def viertelErreicht (gesamt n : Nat) : Bool := decide (gesamt ≤ 4 * n)
 
-/-- Ein Viertel der Mitglieder des Nationalrates: 46 von 183 (Art 138b Abs 1 Z 1, 2, 3 und 5). -/
+/-- Ein Viertel der Mitglieder des Nationalrates: 46 von 183 (Art 138b Abs 1 Z 1 und 2). -/
 def viertelNationalrat (n : Nat) : Bool := viertelErreicht Verfassungsgesetz.mitglieder n
 
 /-- Beidseitig: 46 Mitglieder sind ein Viertel von 183, 45 nicht; 4 von 15 sind eins, 3 nicht; null nie (bei
@@ -517,10 +517,11 @@ inductive Antragsteller138b where
   | andere
   deriving DecidableEq, Repr
 
-/-- Art 138b Abs 1 Z 1 bis 6: Wer darf den Antrag stellen? Z 1, 2, 3 und 5: ein Viertel der Mitglieder des Nationalrates
-    (je nach Ziffer ein Viertel der Mitglieder im Sinn des Verlangens). Z 4: der Untersuchungsausschuss, ein
-    Viertel „seiner Mitglieder“ (Lesart: des Ausschusses; ein Viertel des Nationalrates ist hier `offen`) oder das
-    informationspflichtige Organ. Z 6: der Untersuchungsausschuss oder der Bundesminister für Justiz. Wer nicht genannt
+/-- Art 138b Abs 1 Z 1 bis 6: Wer darf den Antrag stellen? Z 1 und 2: ein Viertel der Mitglieder des Nationalrates
+    (Z 2 verweist auf Z 1). Z 3 und 5: das Verlangen stützende Viertel „seiner Mitglieder“, nach dem Satzbau („Beschlusses
+    eines Untersuchungsausschusses … Verlangens eines Viertels seiner Mitglieder“) die Mitglieder des Ausschusses (Lesart;
+    ein Viertel des Nationalrates ist dort `offen`). Z 4: der Untersuchungsausschuss, ein Viertel „seiner Mitglieder“
+    (Lesart wie Z 3: des Ausschusses; ein Viertel des Nationalrates ist hier `offen`) oder das informationspflichtige Organ. Z 6: der Untersuchungsausschuss oder der Bundesminister für Justiz. Wer nicht genannt
     ist, ist `offen`; wer genannt ist, aber das Quorum verfehlt, `nein`.
     @key art138b/abs1/z1
     @key art138b/abs1/z2
@@ -532,8 +533,8 @@ inductive Antragsteller138b where
 def antragsberechtigt138b : Verfahren138b → Antragsteller138b → Wertung
   | .z1, .mitgliederNationalrat n => Wertung.ofBool (viertelNationalrat n)
   | .z2, .mitgliederNationalrat n => Wertung.ofBool (viertelNationalrat n)
-  | .z3, .mitgliederNationalrat n => Wertung.ofBool (viertelNationalrat n)
-  | .z5, .mitgliederNationalrat n => Wertung.ofBool (viertelNationalrat n)
+  | .z3, .mitgliederAusschuss n gesamt => Wertung.ofBool (viertelErreicht gesamt n)
+  | .z5, .mitgliederAusschuss n gesamt => Wertung.ofBool (viertelErreicht gesamt n)
   | .z4, .untersuchungsausschuss => .ja
   | .z4, .mitgliederAusschuss n gesamt => Wertung.ofBool (viertelErreicht gesamt n)
   | .z4, .informationspflichtigesOrgan => .ja
@@ -546,8 +547,8 @@ theorem antragsberechtigt138b_beispiele :
     antragsberechtigt138b .z1 (.mitgliederNationalrat 46) = .ja ∧
     antragsberechtigt138b .z1 (.mitgliederNationalrat 45) = .nein ∧
     antragsberechtigt138b .z2 (.mitgliederNationalrat 46) = .ja ∧
-    antragsberechtigt138b .z3 (.mitgliederNationalrat 183) = .ja ∧
-    antragsberechtigt138b .z5 (.mitgliederNationalrat 45) = .nein ∧
+    antragsberechtigt138b .z3 (.mitgliederAusschuss 3 11) = .ja ∧
+    antragsberechtigt138b .z5 (.mitgliederAusschuss 2 11) = .nein ∧
     antragsberechtigt138b .z4 .untersuchungsausschuss = .ja ∧
     antragsberechtigt138b .z4 .informationspflichtigesOrgan = .ja ∧
     antragsberechtigt138b .z6 .untersuchungsausschuss = .ja ∧
@@ -557,12 +558,15 @@ theorem antragsberechtigt138b_beispiele :
     antragsberechtigt138b .z1 .untersuchungsausschuss = .offen := by
   decide
 
-/-- Die Lesarten von „seiner Mitglieder“ in Z 4: Ein Viertel des Ausschusses wird gerechnet (3 von 11 sind ein Viertel,
-    2 nicht); ein Viertel des Nationalrates lässt das Modell offen. -/
+/-- Die Lesarten von „seiner Mitglieder“ in Z 3, 4 und 5: Ein Viertel des Ausschusses wird gerechnet (3 von 11 sind ein
+    Viertel, 2 nicht); ein Viertel des Nationalrates lässt das Modell offen. -/
 theorem z4_lesarten :
     antragsberechtigt138b .z4 (.mitgliederAusschuss 3 11) = .ja ∧
     antragsberechtigt138b .z4 (.mitgliederAusschuss 2 11) = .nein ∧
-    antragsberechtigt138b .z4 (.mitgliederNationalrat 46) = .offen := by
+    antragsberechtigt138b .z4 (.mitgliederNationalrat 46) = .offen ∧
+    antragsberechtigt138b .z3 (.mitgliederAusschuss 3 11) = .ja ∧ antragsberechtigt138b .z3 (.mitgliederAusschuss 2 11) = .nein ∧
+    antragsberechtigt138b .z5 (.mitgliederAusschuss 3 11) = .ja ∧ antragsberechtigt138b .z5 (.mitgliederAusschuss 2 11) = .nein ∧
+    antragsberechtigt138b .z3 (.mitgliederNationalrat 183) = .offen ∧ antragsberechtigt138b .z5 (.mitgliederNationalrat 183) = .offen := by
   decide
 
 /-- Wessen Verhalten wird mit der Beschwerde nach Z 7 angegriffen? -/
