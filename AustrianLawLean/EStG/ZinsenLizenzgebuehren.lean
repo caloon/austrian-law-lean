@@ -80,6 +80,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
   Betriebsstätte sind Tatsachen des Aufrufers; das Modell hat weder den Anhang noch Art 3 der Richtlinie 2003/49/EG im Text.
 * Bestätigungen: Das Modell nimmt ein einziges Ausstellungsdatum für alle drei Bestätigungen (das älteste, wenn sie verschieden sind).
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 87 Mutanten, 85 gültig, 85 getötet, 0 überlebt (2 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p99a/abs1/satz2: Begriffsbestimmung „Lizenzgebühren“ (Aufzählung von Rechten und Vergütungen); die Einordnung einer Zahlung als Lizenzgebühr ist Eingabe (`Zahlungsart`), keine Rechenregel

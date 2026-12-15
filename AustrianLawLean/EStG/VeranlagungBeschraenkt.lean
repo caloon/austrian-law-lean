@@ -73,6 +73,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * Beträge in Cent. Die Zuordnung der Einkünfte zu einem Fall (`Einkunftsfall`) ist Eingabe. Der Tarif ist `Tarif.tarif2026` und `Tarif.tarif2027`; andere Jahre gibt das Modell nicht her (`none`).
 * Die Frist des Antrags rechnet mit dem Kalenderjahr wie `Abzugsteuer.antragBis`.
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 120 Mutanten, 112 gültig, 107 getötet, 5 überlebt (8 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Die fünf Überlebenden sind äquivalente Mutanten: Vertauschte Argumente bei den symmetrischen Verknüpfungen `||` und `&&` (`lohnVeranlagungspflicht` Zeilen 144 und 145, `veranlagungsart` bei `lohnsteuerZ1` und `grundstueck`: die beiden Bool-Umstände stehen jeweils nur in `||`/`&&`), sowie `Wertung.ofBool (… Oder …)` gegen `… Und …` im Zweig, der nur betreten wird, wenn beide Lesarten gleich sind (also gleiche Werte).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p102/abs1/z2/litb/s1: Verweis: § 39 Abs 5 ist sinngemäß anzuwenden (Veranlagung nach Lohnsteuerabzug); § 39 gehört nicht zu diesem Paket

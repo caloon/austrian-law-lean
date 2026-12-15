@@ -100,6 +100,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * Beträge in Cent, Prozentsätze in Hundertstel Prozent (Basispunkten; 150 sind 1,5 %). Die Rundung auf Cent folgt Abs 9 (unter 0,5 Cent ab-, ab 0,5 Cent aufrunden), also kaufmännisch.
 * Die Eigenschaft einer Person als Partner im Sinn des § 106 Abs 3 oder Kind im Sinn des § 106 ist Eingabe (siehe `EStG.Kinderzuschlag`: `istPartner`, `istKind`).
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 151 Mutanten, 143 gültig, 142 getötet, 1 überlebt (8 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Der eine Überlebende ändert in `erhoehungAbJahr` den Tag 31 in 32 in einem Datumsvergleich: Es gibt keinen 32. Jänner, daher kein Unterschied für gültige Daten (äquivalent).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p108/abs2/z1/satz1: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel
@@ -437,7 +441,7 @@ theorem rueckforderung_ausnahmen :
 def kannGrundlageBilden (guthabenZurueckgezahltOderSicherstellung keineSteuerMehrNachSechsJahren : Bool) : Option Bool :=
   if guthabenZurueckgezahltOderSicherstellung || keineSteuerMehrNachSechsJahren then some false else none
 
-/-- **Satz (Vertrag als Grundlage):** Mit einem der beiden Umstände kann der Vertrag nicht mehr Grundlage sein; ohne beide sagt der Text nichts (`none`). -/
+/-- **Satz (Vertrag als Grundlage):** Mit einem der beiden Umstände kann der Vertrag nicht mehr Grundlage sein; ohne beide ist nichts festgelegt (`none`). -/
 theorem grundlage_nur_ohne_beides :
     kannGrundlageBilden false false = none ∧ kannGrundlageBilden true false = some false ∧ kannGrundlageBilden false true = some false ∧
     kannGrundlageBilden true true = some false := by decide

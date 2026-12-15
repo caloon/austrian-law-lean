@@ -87,6 +87,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * Ob die Einkünfte unter § 21, 22, 23, 27, 28 oder 29 Z 3 fallen, ob der Schuldner Infrastrukturbetreiber oder Rechtsträger ist und ob die Nutzung im öffentlichen Interesse liegt, sind Eingaben (die letzte als Wertung).
 * Der 15. Februar des Folgejahres ist ein Kalendertag; eine Verschiebung bei Wochenende oder Feiertag regelt § 107 nicht.
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 82 Mutanten, 73 gültig, 70 getötet, 3 überlebt (9 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Ohne gültigen Mutanten ist `anmeldungRechtzeitig` (ein Datumsvergleich ohne Zahl im Rumpf, jede Abwandlung erzeugt einen Fehler in der Definition). Die drei Überlebenden vertauschen die Argumente von `Wertung.und` beziehungsweise `Wertung.oder` (`oeffentlichesInteresseLeitung`, `oeffentlichesInteresseHochwasser`, `abzugsteuerpflichtig`); beide Verknüpfungen sind kommutativ, die Mutanten sind äquivalent.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p107/abs7/satz3: Organisationsnorm: Zahlt eine andere dafür zuständige Einrichtung, kann diese einbehalten, abführen und anmelden; keine Zahl, Frist oder Ausnahme über die Frist des Satzes 2 hinaus

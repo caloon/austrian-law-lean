@@ -115,6 +115,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (nur ein Rechtssatz,
 * Fristen rechnet das Modell mit `Datum.plusTage`; der Anfragetag zählt nicht mit (wie § 108 Abs 1 BAO; die BAO ist hier nicht gelesen, die Rechnung ist eine Annahme).
 * Die Feiertage für § 89 Abs 6 sind Eingabe; das Modell kennt keinen Kalender.
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 92 Mutanten, 86 gültig, 86 getötet, 0 überlebt (6 ungültig, Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Ohne gültigen Mutanten sind `lohnzettelFruehere` und `pauschalMoeglich`: Beide sind bewusst Identitäten (Konstruktor beziehungsweise die Wertung der Voraussetzung selbst), weil der Text keine Rechenregel nennt; der Satz sagt gerade, dass nichts abgezogen oder verändert wird (`lohnzettel_fruehere_unabhaengig`, `pauschal_folgt_voraussetzung`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p86/abs1/s2/satz1: Verweis auf das PLABG, das nicht Teil dieses Pakets ist

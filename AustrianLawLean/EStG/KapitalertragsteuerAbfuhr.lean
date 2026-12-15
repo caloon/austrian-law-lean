@@ -84,6 +84,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 * Die Ertragsart (lit a bis d, Z 2, Z 3) ist Eingabe; wann ein Schuldner „Abzugsverpflichteter (§ 95 Abs. 2 Z 1 lit. a)“ ist, steht in § 95 (im Modul `EStG.Kapitalertraege` nur zum Teil), und das Verhältnis der lit a, b und d bei Überschneidung sagt der Text nicht.
 * Fristen rechnet das Modell mit `Datum.plusTage` und `Datum.plusMonate`; eine Woche sind sieben Tage (Fristbeginn am Tag des Zufließens, Ende am Tag derselben Benennung; so § 108 Abs 2 BAO, hier nicht gelesen).
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 111 Mutanten, 104 gültig, 104 getötet, 0 überlebt (7 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p96/abs2: Zuständigkeit: Abfuhr an das Finanzamt, das für die Erhebung der Einkommen- oder Körperschaftsteuer des Abzugsverpflichteten zuständig ist; Zuständigkeitsverweis ohne Zahl, Frist oder Ausnahme

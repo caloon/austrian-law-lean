@@ -83,6 +83,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 **Annahmen:** Beträge in Cent, Sätze in Basispunkten (Hundertstel Prozent); Rundung nach § 108 Abs 9 (`rundeCent`).
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 102 Mutanten, 101 gültig, 101 getötet, 0 überlebt (1 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Überlebende: keine; der frühere Überlebende bei `anforderungBis` ist durch die direkte Konstruktion des letzten Februartags und Beispiele für Jahr 2024, 2026, 2000 und 2100 getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p108a/abs3/satz1: Form, Inhalt und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, Weg über den Rechtsträger): Formvorschrift ohne Zahl oder Rechenregel; die Kennung (Satz 3 und 4) ist modelliert
@@ -201,7 +205,7 @@ def abfuehrungBis (jahr monat : Nat) : Datum := ((Datum.mk jahr monat 1).plusMon
 
 /-- **Satz (Fristen und Rückforderung):** Anforderung für 2027 bis 28. Februar 2027, für 2028 bis 29. Februar 2028; Abführung für Dezember 2026 bis 15. Jänner 2027; Kapitalabfindung bei einer Pensionskasse: Satz 2 greift, bei der Höherversicherung ist offen. -/
 theorem fristen_rueckforderung :
-    anforderungBis 2027 = ⟨2027, 2, 28⟩ ∧ anforderungBis 2028 = ⟨2028, 2, 29⟩ ∧ anforderungBis 2100 = ⟨2100, 2, 28⟩ ∧ anforderungBis 2000 = ⟨2000, 2, 29⟩ ∧ abfuehrungBis 2026 12 = ⟨2027, 1, 15⟩ ∧
+    anforderungBis 2027 = ⟨2027, 2, 28⟩ ∧ anforderungBis 2028 = ⟨2028, 2, 29⟩ ∧ anforderungBis 2100 = ⟨2100, 2, 28⟩ ∧ anforderungBis 2024 = ⟨2024, 2, 29⟩ ∧ anforderungBis 2026 = ⟨2026, 2, 28⟩ ∧ anforderungBis 2000 = ⟨2000, 2, 29⟩ ∧ abfuehrungBis 2026 12 = ⟨2027, 1, 15⟩ ∧
     abfuehrungBis 2026 3 = ⟨2026, 4, 15⟩ ∧
     zuUnrechtErstattet .pensionskasse true = .ja ∧ zuUnrechtErstattet .hoeherversicherung true = .offen ∧
     zuUnrechtErstattet .pensionskasse false = .offen := by decide +kernel

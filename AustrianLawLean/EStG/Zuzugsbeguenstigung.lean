@@ -53,6 +53,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * Beträge in Cent. Der Freibetrag wird auf ganze Cent abgerundet (der Text sagt dazu nichts). Der Satz der Verordnung nach Abs 3 ist in Promille angegeben (15 % sind 150).
 * Ob der Zuzug der Förderung dient und im öffentlichen Interesse liegt, ist eine Wertung (`Wertung`), die erst die Verordnung nach Abs 3 näher bestimmt; die Verordnung ist hier nicht gelesen.
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 43 Mutanten, 43 gültig, 42 getötet, 1 überlebt (0 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Der eine Überlebende vertauscht die Argumente von `Wertung.und` in `voraussetzungenAbs1`; `Wertung.und` ist kommutativ, der Mutant ist äquivalent.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p103/abs1/satz2: Ermessen: Das Finanzamt „kann“ die Besteuerungsgrundlage oder die Steuer mit einem Pauschbetrag festsetzen; der Text nennt keine Höhe, Frist oder Voraussetzung

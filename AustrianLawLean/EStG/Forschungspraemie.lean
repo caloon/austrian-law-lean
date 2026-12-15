@@ -95,6 +95,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 **Annahmen:** Beträge in Cent. Die Wirtschaftsjahre sind Eingabe (Anzahl der Monate und letzter Tag).
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 103 Mutanten, 96 gültig, 96 getötet, 0 überlebt (7 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Ohne gültigen Mutanten ist `gutschriftWirktAuf`: eine Identität mit Absicht (die Gutschrift wirkt auf den Tag der Antragstellung zurück, Abs 4 Satz 2); der Satz nennt keine Rechenregel, die man abwandeln könnte.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p108c/abs2/satz1: Einleitungssatz (Aufzählung der prämienbegünstigten Forschung in Z 1 und Z 2)
@@ -316,6 +320,9 @@ theorem verknuepfung_beispiele :
     auftragspraemie true none 100000000 ⟨2026, 12, 31⟩ 100000000 0 6 = none ∧
     auftragspraemie true (some ⟨2027, 1, 1⟩) 100000000 ⟨2026, 12, 31⟩ 100000000 0 6 = none ∧
     eigenbetrieblichePraemie true true true [(⟨2001, 12, 31⟩, 100000), (⟨2002, 1, 1⟩, 100000)] = some 14000 ∧
+    eigenbetrieblichePraemie true true true [(⟨2002, 1, 1⟩, 100000), (⟨2003, 5, 5⟩, 50000)] = some 21000 ∧
+    eigenbetrieblichePraemie true true true [(⟨2002, 1, 1⟩, 7)] = some 0 ∧ eigenbetrieblichePraemie true true true [(⟨2002, 1, 1⟩, 8)] = some 1 ∧
+    eigenbetrieblichePraemie true true true [] = some 0 ∧
     eigenbetrieblichePraemie true true false [(⟨2002, 1, 1⟩, 100000)] = none ∧ eigenbetrieblichePraemie false true true [(⟨2002, 1, 1⟩, 100000)] = none ∧
     eigenbetrieblichePraemie true false true [(⟨2002, 1, 1⟩, 100000)] = none := by decide +kernel
 

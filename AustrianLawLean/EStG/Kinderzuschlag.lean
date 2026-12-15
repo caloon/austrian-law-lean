@@ -65,6 +65,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * Beträge in Cent, Grenzbeträge ebenso. Der Anpassungsfaktor wird als Bruch aus Zähler und Nenner übergeben. Der Kinderzuschlag ist ab Juli 2025 modelliert; vor Juli 2025 gibt das Modell keinen Wert (`betragOffen`). Für Monate nach Dezember 2027 und Bescheidjahre nach 2026 ebenso.
 * Dass einem Steuerpflichtigen für den Monat der Kinderabsetzbetrag „gewährt wird“, ist Eingabe (`Fall.kinderabsetzbetragGewaehrt`; das Modul `EStG.Absetzbetraege` berechnet den Kinderabsetzbetrag).
 
+## Mutationstest
+
+`tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 158 Mutanten, 149 gültig, 147 getötet, 2 überlebt (9 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Überlebende: (1) `kinderzuschlagBetrag` mit der Schwelle 2024 statt 2025 im `||`: Das Jahr 2024 fällt dann in den letzten Zweig `none`, das Ergebnis ist gleich (äquivalent). (2) Vertauschte Argumente in `z1Erfuellt` (`||`, kommutativ; äquivalent).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p104/abs5/satz1: Verweis auf § 26 FLAG (Rückforderung zu Unrecht bezogener Beträge); das FLAG ist nicht Teil dieses Pakets
@@ -94,7 +98,7 @@ theorem bescheidjahr_beispiele :
     bescheidjahr 2027 7 = 2026 ∧ bescheidjahr 2026 6 = 2024 := by decide
 
 /-- § 104 Abs 1 Satz 2: Ab Beginn des Kalendermonats, in dem das Kind das 18. Lebensjahr vollendet, steht kein Kinderzuschlag mehr zu. Im Monat (`jahr`, `monat`) steht er zu, wenn dieser Monat vor dem Monat des 18. Geburtstags liegt. Ob das Lebensjahr am Geburtstag selbst oder erst mit Ablauf des Vortags vollendet ist,
-    sagt der Text nicht: Bei einem Geburtstag am Monatsersten ist daher der Vormonat `offen` (die Lesart „vollendet mit Ablauf des Vortags“ machte ihn zum ersten Monat ohne Anspruch). Ab dem Monat des Geburtstags: `nein`.
+    sagt der Text nicht: Bei einem Geburtstag am Monatsersten ist daher der Vormonat `offen` (die Lesart, dass das Lebensjahr mit Ablauf des Vortags vollendet ist, machte ihn zum ersten Monat ohne Anspruch). Ab dem Monat des Geburtstags: `nein`.
     @key p104/abs1/satz2 -/
 def vorAchtzehntemGeburtstagsmonat (geburt : Datum) (jahr monat : Nat) : Wertung :=
   let m18 := monatsnummer (geburt.jahr + 18) geburt.monat
