@@ -338,6 +338,15 @@ theorem novellen_stichtage :
     art5_153_urteil false (some ⟨1998, 10, 1⟩) none = none ∧ art5_153_urteil true (some ⟨1990, 1, 1⟩) none = none := by
   decide
 
+/-- **Satz (fünf Gründe bei den Novellen mit eigenem Datum):** Bei diesen Novellen zählen auch Erneuerung und Einspruch (anders als bei Art. IX). -/
+theorem novellen_alle_gruende :
+    art3_58_urteil (some ⟨2000, 7, 31⟩) (some .einspruch) = some .nachParagraphen1Und61 ∧
+    art3_58_urteil (some ⟨2000, 7, 31⟩) (some .erneuerung) = some .nachParagraphen1Und61 ∧
+    art4_98_urteil false (some ⟨2009, 8, 31⟩) (some .einspruch) = some .nachParagraphen1Und61 ∧
+    art5_153_urteil false (some ⟨1998, 9, 30⟩) (some .erneuerung) = some .nachParagraphen1Und61 ∧
+    art4_19_urteil ⟨2001, 7, 1⟩ .ja (some ⟨2001, 6, 30⟩) (some .einspruch) = .vorgehen .nachParagraphen1Und61 := by
+  decide
+
 /-- **Satz (Art. 4, 19/2001, enger Bereich):** Nur für Strafdrohung und Strafbemessung greift die Regel; betrifft die Bestimmung das fest nicht, sagt Abs. 2 nichts; ist es offen, bleibt es offen; ohne Urteil vor dem Inkrafttreten sagt die Regel nichts, auch wenn der Bereich offen ist. -/
 theorem art4_19_bereich :
     art4_19_urteil ⟨2001, 7, 1⟩ .ja (some ⟨2001, 6, 30⟩) none = .vorgehen .nichtAnzuwenden ∧
@@ -375,7 +384,7 @@ theorem paragraph58_grenzen :
     paragraph58Z3Anwendbar (some ⟨1998, 10, 1⟩) .nein = .keineAussage ∧
     paragraph58Z3Anwendbar (some ⟨1998, 9, 30⟩) .ja = .keineAussage ∧
     paragraph58Z3Anwendbar (some ⟨1998, 9, 30⟩) .offen = .offen ∧
-    paragraph58Z3Anwendbar none .nein = .offen ∧ paragraph58Z3Anwendbar none .ja = .keineAussage ∧
+    paragraph58Z3Anwendbar (some ⟨1998, 9, 30⟩) = .offen ∧ paragraph58Z3Anwendbar none .nein = .offen ∧ paragraph58Z3Anwendbar none .ja = .keineAussage ∧
     paragraph58Z3Anwendbar (some ⟨1998, 10, 1⟩) .offen = .keineAussage := by
   decide
 
@@ -388,6 +397,7 @@ theorem nichtVerjaehrt_grenzen :
     nichtVerjaehrt (some ⟨2014, 12, 31⟩) .nein .nein .nein = .keineAussage ∧
     nichtVerjaehrt (some ⟨2014, 12, 31⟩) .offen .nein .ja = .offen ∧
     nichtVerjaehrt (some ⟨2015, 1, 1⟩) .offen .offen .offen = .keineAussage ∧
+    nichtVerjaehrt (some ⟨2014, 12, 31⟩) = .offen ∧ nichtVerjaehrt (some ⟨2014, 12, 31⟩) .nein .nein = .offen ∧
     nichtVerjaehrt none .nein .nein .ja = .offen := by
   decide
 

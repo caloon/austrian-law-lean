@@ -91,6 +91,14 @@ def datumNach (d : Option Datum) (grenze : Datum) : Wertung :=
   | none => .offen
   | some t => ofBool (Datum.lt grenze t)
 
+/-- **Satz (Stichtagsvergleiche):** Ein Tag vor dem Stichtag ist `ja`, der Stichtag selbst und spätere Tage sind `nein`; bei `datumNach` umgekehrt (der Stichtag selbst ist nicht "nach" ihm); ein unbekannter Tag ist `offen`. -/
+theorem datum_hilfen :
+    datumVor (some ⟨2000, 1, 1⟩) ⟨2000, 1, 2⟩ = .ja ∧ datumVor (some ⟨2000, 1, 2⟩) ⟨2000, 1, 2⟩ = .nein ∧
+    datumVor (some ⟨2000, 1, 3⟩) ⟨2000, 1, 2⟩ = .nein ∧ datumVor none ⟨2000, 1, 2⟩ = .offen ∧
+    datumNach (some ⟨2000, 1, 3⟩) ⟨2000, 1, 2⟩ = .ja ∧ datumNach (some ⟨2000, 1, 2⟩) ⟨2000, 1, 2⟩ = .nein ∧
+    datumNach (some ⟨2000, 1, 1⟩) ⟨2000, 1, 2⟩ = .nein ∧ datumNach none ⟨2000, 1, 2⟩ = .offen := by
+  decide
+
 /-- Ob das Paragraph des Allgemeinen Teils in der Liste von Abs. 1 steht: §§ 27, 28, 31 bis 38 und 40 bis 56 (ganze Paragraphennummern).
     @key p326/abs1 -/
 def inListeAbs1 (nummer : Nat) : Bool :=
