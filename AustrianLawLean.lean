@@ -1567,12 +1567,6 @@ import AustrianLawLean.BVG.BundesratVorsitz
 import AustrianLawLean.BVG.Staatsvertraege
 import AustrianLawLean.BVG.Bundeshaushalt
 import AustrianLawLean.BVG.Kontrolle
-import AustrianLawLean.BVG.Bundespraesident
-import AustrianLawLean.BVG.Bundesregierung
-import AustrianLawLean.BVG.Mandatare
-import AustrianLawLean.BVG.Regierungsbildung
-import AustrianLawLean.BVG.Sicherheit
-import AustrianLawLean.BVG.Universitaeten
 import AustrianLawLean.BVG.Gerichtsbarkeit
 import AustrianLawLean.BVG.Justiz
 import AustrianLawLean.BVG.Landesgesetz
