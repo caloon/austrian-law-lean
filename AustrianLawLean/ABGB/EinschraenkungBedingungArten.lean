@@ -314,7 +314,7 @@ def giltAlsErfuellt (l : Lesart699) (genau vereitelt herbeigefuehrt : Wertung) :
   | .wortlaut => genau
   | .rechtsprechung => und (oder genau vereitelt) (nicht herbeigefuehrt)
 
-/-- § 699 ABGB: Sind die Bedingungen „möglich und erlaubt“? Möglich, wenn sie nicht unmöglich sind (§ 698), und erlaubt, wenn sie weder gesetz- noch sittenwidrig sind (§ 697); unverständliche und unbestimmte Bedingungen (§ 697) nennt § 699 nicht und das Ergebnis hängt von ihnen nicht ab. Das Kleene-Und der drei Gegenteile. -/
+/-- § 699 ABGB: Sind die Bedingungen „möglich und erlaubt“? Möglich, wenn sie nicht unmöglich sind (§ 698), und erlaubt, wenn sie weder gesetz- noch sittenwidrig sind (§ 697); unverständliche und unbestimmte Bedingungen (§ 697) nennt § 699 nicht und das Ergebnis hängt von ihnen nicht ab. Das Kleene-Und der drei Gegenteile. Die Funktion wird im Modul nicht aufgerufen: `erwerbAusgeschlossen699` nimmt ihr Ergebnis als Eingabe, der Aufrufer setzt es selbst ein. -/
 def moeglichUndErlaubt (m : Maengel697) (unmoeglich : Wertung) : Wertung :=
   und (nicht unmoeglich) (und (nicht m.gesetzwidrig) (nicht m.sittenwidrig))
 

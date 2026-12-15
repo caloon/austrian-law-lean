@@ -177,7 +177,7 @@ def verteilung (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat
 def restFuerAndere (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat) : Nat :=
   verlassenschaft - schuldenUndAuslagen - min (verlassenschaft - schuldenUndAuslagen) unterhaltsvermaechtnis
 
-/-- § 692 Satz 1 ABGB: Reicht die Verlassenschaft nach Schulden und pflichtmäßigen Auslagen nicht zur Leistung aller Vermächtnisse aus? Ja, wenn das Vorhandene kleiner ist als das Unterhaltsvermächtnis und die anderen Vermächtnisse zusammen; sonst nein. -/
+/-- § 692 Satz 1 ABGB: Reicht die Verlassenschaft nach Schulden und pflichtmäßigen Auslagen nicht zur Leistung aller Vermächtnisse aus? Ja, wenn das Vorhandene kleiner ist als das Unterhaltsvermächtnis und die anderen Vermächtnisse zusammen; sonst nein. Übersteigen die Schulden die Verlassenschaft und gibt es keine Vermächtnisse, ergibt die abgeschnittene Subtraktion `nein`; dieser Fall hat nach § 692 keine Rechtsfolge. -/
 def reichtNicht (verlassenschaft schuldenUndAuslagen unterhaltsvermaechtnis : Nat) (andere : List Nat) : Wertung :=
   ofBool (verlassenschaft - schuldenUndAuslagen < unterhaltsvermaechtnis + andere.sum)
 
