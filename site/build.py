@@ -418,13 +418,9 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         gruppen.setdefault((modul_thema(datei), gesetz), []).append(z)
     rest = "\n".join(z for z in zeilen if not z.startswith("|")).strip()
     seiten = []
-    # Große Gruppen (Seitengrenze 100 KB, AGENTS.md 3b) werden in Teile zu höchstens MAX_ZEILEN Zeilen zerlegt.
-    MAX_ZEILEN = 60
-    teile = []
-    for (thema, gesetz), alle in sorted(gruppen.items()):
-        n = (len(alle) + MAX_ZEILEN - 1) // MAX_ZEILEN
-        for i in range(n):
-            teile.append((thema, gesetz, alle[i * len(alle) // n:(i + 1) * len(alle) // n], i + 1, n))
+    # Modultabellen werden nicht nach Länge zerlegt (Haralds Entscheidung 15. 12. 2026, AGENTS.md 3b): eine lange Liste auf
+    # einer Seite ist besser auffindbar als Teile; zerlegt wird nur nach Gesetz und Thema.
+    teile = [(thema, gesetz, alle, 1, 1) for (thema, gesetz), alle in sorted(gruppen.items())]
     for thema, gesetz, reihen, teil, von in teile:
         mehrere = sum(1 for (_, g) in gruppen if g == gesetz) > 1
         titel = f"{gesetz} ({themen().get(thema, 'Weitere')})" if mehrere else gesetz
