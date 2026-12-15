@@ -96,7 +96,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112a (0 T
 
 **Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Entscheidung abgefragt). Offene Wortlautfragen, vom Modell nicht entschieden:**
 
-* § 116 Abs 3 Z 4: Der Relativsatz „deren Ausgabewert niedriger ist als 90 % des Nennbetrages“ kann sich nur auf die vor dem Kapitalmarktgesetz ausgegebenen Schuldverschreibungen (so die grammatische Bindung) oder auf beide Gruppen beziehen; das Modell führt beide Lesarten als `Z4Lesart` und entscheidet nicht (`deckungBisEnde1995`).
+* § 116 Abs 3 Z 4: Der Relativsatz „deren Ausgabewert niedriger ist als 90% des Nennbetrages“ kann sich nur auf die vor dem Kapitalmarktgesetz ausgegebenen Schuldverschreibungen (so die grammatische Bindung) oder auf beide Gruppen beziehen; das Modell führt beide Lesarten als `Z4Lesart` und entscheidet nicht (`deckungBisEnde1995`).
 * § 116 Abs 1 Satz 5 lässt den Zuschlag „um je 5% für jedes Wirtschaftsjahr ab der Bildung“ wachsen; ob das Jahr der Bildung mitzählt, sagt der Text nicht. Bei Auflösung im vierten Jahr nach der Bildung ergibt das 20 % oder 25 % (`ruecklage_beispiele`, `Zaehlung`).
 * § 116 Abs 4 Z 2 Satz 1 lässt den Unterdeckungsbetrag „jährlich um 5%“ sinken; linear (5 % des ursprünglichen Betrags je Jahr) oder fortlaufend (5 % des jeweiligen Rests) kommen nach zwei Jahren zu 9 000 bzw. 9 025 von 10 000 (`minderung_lesarten`).
 * § 117 Abs 6 Satz 1 spricht vom „Inkrafttreten dieses Bundesgesetzes“, ohne den Tag zu nennen; er ist ein Parameter (`verlustabzugAuchFuerAltverlust`).
@@ -461,7 +461,7 @@ theorem verrechne_summe (r : Nat) (a : Aufwandsgruppen) :
 def hoechstausmassErhoehung (alterAmEnde : Nat) (wirtschaftsjahrEndeJahr : Nat) : Nat :=
   if 50 ≤ alterAmEnde then min 10 (2 * (wirtschaftsjahrEndeJahr - 1993)) else 0
 
-/-- Wie der Relativsatz „deren Ausgabewert niedriger ist als 90 % des Nennbetrages“ in Z 4 gelesen wird: nur
+/-- Wie der Relativsatz „deren Ausgabewert niedriger ist als 90% des Nennbetrages“ in Z 4 gelesen wird: nur
     auf die vor dem Inkrafttreten des Kapitalmarktgesetzes ausgegebenen Schuldverschreibungen (zweite Gruppe,
     so die grammatische Bindung) oder auf beide Gruppen. -/
 inductive Z4Lesart where
