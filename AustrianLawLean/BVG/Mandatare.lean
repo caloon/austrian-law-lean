@@ -383,7 +383,8 @@ def zustimmungsfristEnde (frei : Datum → Bool) (ersuchen : Datum) : Datum :=
 /-- Art 57 Abs 4 Satz 1 zweiter Halbsatz: Der Präsident hat das Ersuchen spätestens am vorletzten Tag der Frist zur Abstimmung zu stellen. Der vorletzte Tag der Frist ist der vorletzte
     zählende Tag: Die tagungsfreie Zeit (`frei`) hemmt die Frist, ein Tag in ihr ist kein Tag der Frist. Das Modell zählt einen Tag weniger als bis zum Fristende
     (`zustimmungsfristEnde`), nicht den Kalendervortag des Fristendes.
-    @key art57/abs4/satz1 -/
+    @key art57/abs4/satz1
+    @key art57/abs4/satz2 -/
 def spaetesteAbstimmung (frei : Datum → Bool) (ersuchen : Datum) : Datum :=
   GOGNR.Fristen.endeTageMitHemmung frei ersuchen (zustimmungsfristTage - 1)
 
@@ -614,9 +615,9 @@ theorem bezugsanteil_faelle :
 theorem bezugsanteil_unter_grenze (d : Dienststellung) (l : Nat) (n : Nat) (h : bezugsanteilVH d l = some n) : n ≤ hoechstanteilVH d := by
   cases d <;> simp [bezugsanteilVH, hoechstanteilVH] at h ⊢ <;> (try omega)
 
-/-- Art 59a Abs 3 Satz 1: Kann der Bedienstete wegen der Ausübung seines Mandates an seinem bisherigen Arbeitsplatz nicht eingesetzt werden (`kannNichtEingesetztWerden`), kann ihm eine zumutbar
-    gleichwertige Tätigkeit zugewiesen werden, mit seiner Zustimmung auch eine nicht gleichwertige. Das Ergebnis sagt, ob die Zuweisung vom Satz getragen ist (`ja`); wo die Voraussetzung nicht
-    vorliegt oder die Tätigkeit weder gleichwertig ist noch zugestimmt wurde, regelt der Satz den Fall nicht (`offen`, kein `nein`: Der Satz verbietet nichts, er begründet die Möglichkeit).
+/-- Art 59a Abs 3 Satz 1: Kann der Bedienstete wegen der Ausübung seines Mandates an seinem bisherigen Arbeitsplatz nicht eingesetzt werden (`kannNichtEingesetztWerden`), hat er Anspruch darauf,
+    dass ihm eine zumutbar gleichwertige Tätigkeit zugewiesen wird, mit seiner Zustimmung auch eine nicht gleichwertige. Das Ergebnis sagt, ob die Zuweisung vom Satz getragen ist (`ja`); wo die Voraussetzung nicht
+    vorliegt oder die Tätigkeit weder gleichwertig ist noch zugestimmt wurde, regelt der Satz den Fall nicht (`offen`, kein `nein`: Der Satz verbietet nichts, er begründet einen Anspruch des Bediensteten).
     Feststehend schlägt offen: Mit Zustimmung ist auch die nicht gleichwertige Tätigkeit getragen.
     @key art59a/abs3/satz1 -/
 def zuweisungGetragen (kannNichtEingesetztWerden : Bool) (zumutbarGleichwertig : Wertung) (zustimmung : Bool) : Wertung :=
