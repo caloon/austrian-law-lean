@@ -1584,6 +1584,16 @@ import AustrianLawLean.ZustG.ElektronischeZustellung
 import AustrianLawLean.ZustG.Zustelldienste
 import AustrianLawLean.ZustG.Schlussbestimmungen
 import AustrianLawLean.StGB.Bewaehrungshilfe
+import AustrianLawLean.StGB.Bausteine
+import AustrianLawLean.StGB.Strafbarkeit
+import AustrianLawLean.StGB.Beteiligung
+import AustrianLawLean.StGB.VerfallEinziehung
+import AustrianLawLean.StGB.VorbeugendeMassnahmen
+import AustrianLawLean.StGB.Amtsverlust
+import AustrianLawLean.StGB.Strafbemessung
+import AustrianLawLean.StGB.Strafrahmenaenderung
+import AustrianLawLean.StGB.NachtraeglicheVerurteilung
+import AustrianLawLean.StGB.BedingteNachsicht
 import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.UnechterBesitz
 import AustrianLawLean.ABGB.BesitzTitel
