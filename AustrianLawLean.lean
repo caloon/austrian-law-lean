@@ -1729,3 +1729,16 @@ import AustrianLawLean.OFG.Leistungen
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
+import AustrianLawLean.ABGB.Versicherungsvertrag
+import AustrianLawLean.ABGB.Sachverstaendige
+import AustrianLawLean.ABGB.SchadenMehrere
+import AustrianLawLean.ABGB.SchadenOhneVerschulden
+import AustrianLawLean.ABGB.Deliktsunfaehigkeit
+import AustrianLawLean.ABGB.HaftungFremdeHandlungen
+import AustrianLawLean.ABGB.WohnungBaumHaftung
+import AustrianLawLean.ABGB.Viehpfaendung
+import AustrianLawLean.ABGB.ErsatzUmfang
+import AustrianLawLean.ABGB.VerunstaltungTodFreiheit
+import AustrianLawLean.ABGB.SelbstbestimmungPrivatsphaere
+import AustrianLawLean.ABGB.Verzugszinsen
+import AustrianLawLean.ABGB.Konventionalstrafe
