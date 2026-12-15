@@ -57,8 +57,8 @@ nimmt Abs 1a nicht aus; Rechtsprechung dazu nicht abgefragt).
 Rechnungsausstellung für im übrigen Gemeinschaftsgebiet ausgeführte Lieferungen und sonstige Leistungen, ist eine
 vereinfachte Rechnungsausstellung ausgeschlossen.“ Das Modul `UStG.Rechnung` schließt die Kleinbetragsrechnung nur
 bei Leistungen im übrigen Gemeinschaftsgebiet **mit Steuerschuld des Empfängers** aus (`reverseChargeEu`); der
-Wortlaut sagt das nicht, und die Richtlinie UStR 2000 Rz 1625 nennt weitere Fälle (innergemeinschaftliche Lieferungen,
-Versandhandel, Dreiecksgeschäfte; Verwaltungspraxis ohne Bindungswirkung, im Modul `UStG.Rechnung`). Die Checkliste
+Wortlaut sagt das nicht, und die im Modul `UStG.Rechnung` zitierte Richtlinie des BMF nennt weitere Fälle (innergemeinschaftliche Lieferungen,
+Versandhandel, Dreiecksgeschäfte; Verwaltungspraxis ohne Bindungswirkung). Die Checkliste
 und die Berichte gelten daher nur für Rechnungen im Inland; für Leistungen im übrigen Gemeinschaftsgebiet ist die
 Prüfung nicht vollständig modelliert.
 
