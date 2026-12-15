@@ -72,7 +72,10 @@ Abgefragt: RIS-Suche nach „Jagdkarte“ mit Land Tirol, Vwgh (15. 12. 2026). G
 
 **Annahmen:** Alle Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Wertungen (lit a: „nicht als verlässlich“, „besorgen
 lässt“; die Geringfügigkeit) hat der Aufrufer zu entscheiden; das Modell wertet sie nicht. Die Ausbildung zum Berufsjäger ist
-Tatsache. Die Dauer nach lit b, d, e und f ist als Spanne gemodelt (`Dauer`), die Wahl innerhalb der Spanne nicht.
+Tatsache. Die Dauer nach lit b, d, e und f ist als Spanne gemodelt (`Dauer`), die Wahl innerhalb der Spanne nicht: Ob die
+Versagungsdauer noch läuft, gibt der Aufrufer mit der Tatsache selbst an (die Felder der lit b, d, e und f sind nur `true`, solange
+sie läuft). Nach Ablauf der Obergrenze verweigert die Tatsache nicht mehr; zwischen Unter- und Obergrenze hängt das von der
+Bemessung durch die Behörde ab, die das Modell nicht vornimmt.
 Lesart: Die Einziehung nach § 29 Abs 2 folgt einem Mangel nach § 28 oder einem Grund nach Abs 1 (`einzuziehen`);
 die Dauer rechnet das Gesetz ab Rechtskraft der Entscheidung über die Ungültigerklärung (nicht modelliert).
 
@@ -144,15 +147,19 @@ structure Bewerber where
   unzuverlaessigWaffG : Wertung
   /-- § 29 Abs 1 lit a, letzter Teil: bisheriges Verhalten lässt besorgen, dass die öffentliche Sicherheit gefährdet wird (Wertung). -/
   gefahrVerhalten : Wertung
-  /-- § 29 Abs 1 lit b: wiederholt wegen jagdrechtlicher Übertretung bestraft. -/
+  /-- § 29 Abs 1 lit b: wiederholt wegen jagdrechtlicher Übertretung bestraft, und die Versagungsdauer (mindestens ein,
+      längstens drei Jahre ab Rechtskraft der zuletzt ergangenen Entscheidung) läuft noch (Tatsache, die der Aufrufer angibt). -/
   wiederholtJagdUebertretung : Bool
   /-- § 29 Abs 1 lit c: Fähigkeit zum Erwerb einer Jagdkarte durch Entscheidung nach § 70 Abs 5 abgesprochen. -/
   faehigkeitAbgesprochen : Bool
-  /-- § 29 Abs 1 lit d: Verurteilung wegen Eingriffs in fremdes Jagdrecht (§§ 137 ff StGB). -/
+  /-- § 29 Abs 1 lit d: Verurteilung wegen Eingriffs in fremdes Jagdrecht (§§ 137 ff StGB), und die Versagungsdauer (mindestens
+      ein, längstens sechs Jahre ab Rechtskraft des Urteils) läuft noch (Tatsache, die der Aufrufer angibt). -/
   eingriffFremdesJagdrecht : Bool
-  /-- § 29 Abs 1 lit e: rechtskräftig der strenge Verweis nach § 64 Abs 3 lit c. -/
+  /-- § 29 Abs 1 lit e: rechtskräftig der strenge Verweis nach § 64 Abs 3 lit c, und die Versagungsdauer (mindestens ein,
+      längstens sechs Jahre ab Rechtskraft) läuft noch (Tatsache, die der Aufrufer angibt). -/
   strengerVerweis : Bool
-  /-- § 29 Abs 1 lit f: in einem anderen Land oder Staat mangels Verlässlichkeit verweigert oder entzogen. -/
+  /-- § 29 Abs 1 lit f: in einem anderen Land oder Staat mangels Verlässlichkeit verweigert oder entzogen, und die
+      Versagungsdauer (mindestens ein, längstens drei Jahre ab Rechtskraft) läuft noch (Tatsache, die der Aufrufer angibt). -/
   auslandsEntzug : Bool
   /-- § 29 Abs 1 letzter Satz: Geringfügigkeit, die Versagung stünde außer Verhältnis (Wertung). -/
   geringfuegig : Wertung
@@ -298,7 +305,9 @@ structure Gast where
   auslaendischeBerechtigung : Bool
   deriving Repr
 
-/-- § 27a Abs 2: Die Gastkarte darf ausgegeben werden, wenn das Mindestalter erreicht ist und eine der beiden Berechtigungen vorliegt. -/
+/-- § 27a Abs 2: Die Voraussetzungen des Abs 2 liegen vor (Mindestalter und eine der beiden Berechtigungen). Abs 2 nennt nur
+    notwendige Bedingungen („dürfen nur“); ob ausgegeben wird, entscheidet der Jagdausübungsberechtigte (Abs 1: „kann“). `true`
+    heißt daher nicht, dass die Karte ausgegeben werden muss; `false` heißt, dass sie nicht ausgegeben werden darf. -/
 def gastkarte (g : Gast) : Bool :=
   mindestalterGast ≤ g.lebensjahre && (g.jagdkarteAnderesLand || g.auslaendischeBerechtigung)
 

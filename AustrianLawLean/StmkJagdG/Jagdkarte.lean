@@ -250,7 +250,9 @@ def Geltung.tage : Geltung → Nat
   | .dreiTage => 3
   | .vierWochen => 28
 
-/-- § 39 Abs 3: Die Jagdgastkarte gilt nur zusammen mit der gültigen Jagdkarte eines anderen Landes. -/
+/-- § 39 Abs 3: Die Jagdgastkarte gilt nur zusammen mit der gültigen Jagdkarte eines anderen Landes. Beide Geltungsarten sind
+    zulässig (die Bedingung „höchstens 28 Tage“ ist für beide erfüllt); Jagdpachtperiode und Jagdgebiet des Ausstellers prüft das Modell
+    nicht, `true` heißt daher nur, dass die Bindung an die Jagdkarte erfüllt ist. -/
 def gastGilt (jagdkarteAnderesLand : Bool) (g : Geltung) : Bool := jagdkarteAnderesLand && g.tage ≤ 28
 
 /-- § 39 Abs 3: Ohne Jagdkarte eines anderen Landes gilt die Gastkarte nicht. -/

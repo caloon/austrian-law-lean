@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Vorarlberg, geltende Fassung am 15. Dezember 2026. Jagdgesetz (Vorarlberg, 1988),
 Gesetzesnummer 20000567, StF LGBl. Nr. 32/1988; zuletzt geändert durch LGBl. Nr. 24/2026. Dokumentnummern der
-Einzelbestimmungen (RIS, Liste vom 15. 12. 2026): § 24 `LVB40007394` (gültig ab 01.10.2008; die Fußnote des Gesetzestextes nennt
-zuletzt LGBl. Nr. 24/2026, das ist vor einer Freigabe zu prüfen), § 25 `LVB40041909` (08.12.2021), § 26 `LVB40042188` (01.07.2022).
+Einzelbestimmungen (RIS, Liste vom 15. 12. 2026): § 24 `LVB40007394` (01.10.2008; Fußnote in der Gesamtfassung: „Fassung LGBl.Nr.
+67/1993, 54/2008“; die Novelle LGBl. Nr. 24/2026 betrifft § 23, nicht § 24), § 25 `LVB40041909` (08.12.2021), § 26 `LVB40042188` (01.07.2022).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 24 Abs 2:** „Eine Jagdkarte kann nur erlangen, wer die jagdliche Eignung (§ 25) und die jagdliche Verlässlichkeit (§ 26)
@@ -44,10 +44,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: RIS-Suche nach „Jagdkarte Vorarlberg“, Vwgh (15. 12. 2026); zwei Treffer, beide gelesen.
-* **VwGH 99/03/0046** (ECLI:AT:VWGH:1999:1999030046.X03): Die Entziehung einer Jagdkarte nach § 24 Abs 5 Vlbg JagdG 1988 ist
-  „keine Strafe, sondern eine Administrativentscheidung“. Das ist ein Rechtsprechungssatz zur Einordnung, nicht zum Wortlaut.
-  Für das Modell folgt daraus: Die Entziehung ist keine Strafe; die Dauer des Ausschlusses folgt aus § 26 Abs 3 (Fristen ab
-  Rechtskraft für die Umstände lit c und lit e).
+* **VwGH 99/03/0046** (Erkenntnis 26. 5. 1999, ECLI:AT:VWGH:1999:1999030046.X03): Die Entziehung einer Jagdkarte nach § 24 Abs 5
+  Vlbg JagdG 1988 (damalige Absatzzählung; die Versagung und Entziehung steht heute in § 24 Abs 6) ist „keine Strafe, sondern eine
+  Administrativentscheidung“. Das ist ein Rechtsprechungssatz zur Einordnung, nicht zum Wortlaut; im Modell gibt es keine
+  eigene Entziehungsfunktion, er steht hier als Quelle. Die Dauer des Ausschlusses folgt nicht aus ihm, sondern aus § 26 Abs 3.
   Der Treffer 92/03/0238 betrifft § 64 AVG und ist hier nicht einschlägig.
 
 ## Befunde
@@ -59,16 +59,18 @@ Abgefragt: RIS-Suche nach „Jagdkarte Vorarlberg“, Vwgh (15. 12. 2026); zwei 
 * **Ein feststehender Mangel schlägt offene Wertung (`verurteilt_schlaegt_offen`, `waffenverbot_nein`):** Eine rechtskräftige
   Verurteilung nach lit c innerhalb der zehn Jahre des § 26 Abs 3 oder ein Waffenverbot nach lit d verweigert, auch wenn die
   Gesundheit offen ist (`waffenverbot_schlaegt_offen`). Nach Fristende verweigert die Verurteilung nicht mehr (`frist_abgelaufen_ja`).
-* **Die Gästejagdkarte: höchstens eine Woche, höchstens dreimal im Jagdjahr (`gast_konstanten`):** Die Grenzen sind als
-  Konstanten festgehalten, das Modell prüft die Zählung nicht.
+* **Die Gästejagdkarte: höchstens eine Woche, höchstens dreimal im Jagdjahr, nur mit Jagderlaubnis (`gast_konstanten`,
+  `gast_vierte_nein`, `gast_ohne_jagderlaubnis_nein`):** Die vierte Gästejagdkarte im selben Jagdjahr und eine Karte ohne
+  Jagderlaubnis nach § 23 scheiden aus; die Wochengrenze ist als Konstante festgehalten.
 
 **Annahmen:** Tatsachen sind Pflichtfelder (keine Voreinstellung). Die Gesundheit (lit b) ist eine Wertung, die der Aufrufer
 entscheidet. Die Häufigkeit (lit e: „in den letzten fünf Jahren mehr als zweimal“) gibt der Aufrufer als Tatsache ein. Die
-Eignung nach § 25 Abs 2 (anderes Land, EU-Ausbildung) ist als Tatsache „eignung“ übernommen.
+Eignung nach § 25 Abs 2 (anderes Land, EU-Ausbildung) ist als Tatsache „eignung“ übernommen. Die Jagderlaubnis nach § 23 und die
+Zahl der im Jagdjahr schon ausgestellten Gästejagdkarten sind Tatsachen.
 
 ## Nicht modelliert
 
-* § 23 (Jagdgäste, Jagderlaubnis) und § 24 Abs 4 (Jagdhaftpflichtversicherung im Einzelnen, Mindestversicherungssummen).
+* § 23 (Jagdgäste, Jagderlaubnis; nur als Tatsache `jagderlaubnis`), § 24 Abs 3 letzter Satz (Jagen nur in Begleitung) und § 24 Abs 4 (Jagdhaftpflichtversicherung im Einzelnen, Mindestversicherungssummen).
 * § 24 Abs 7 und 8 (Mitführen, Mitteilung an andere Länder) und § 25 Abs 3 bis 10 (Jagdprüfungskommission, Wiederholung, Verordnung).
 * Die Entziehung im Verfahren (Bescheid, Rückgabe) und die Festsetzung des Zeitpunkts im Bescheid (§ 26 Abs 3 Satz 2). Die Fristen
   selbst gibt der Aufrufer als Tatsache ein (`schwerFristLaeuft`, `vorsatzFristLaeuft`).
@@ -123,6 +125,10 @@ structure Bewerber where
   mehrfachFahrlaessig : Bool
   /-- § 26 Abs 3: die fünf Jahre ab Rechtskraft (Umstände nach lit e, auch der zweite Teil) laufen noch. -/
   vorsatzFristLaeuft : Bool
+  /-- § 24 Abs 3 Satz 2 (nur Gästejagdkarte): eine Jagderlaubnis nach § 23 für bestimmte Jagdgebiete liegt vor. -/
+  jagderlaubnis : Bool
+  /-- § 24 Abs 3 Satz 3 (nur Gästejagdkarte): so viele Gästejagdkarten wurden dieser Person im laufenden Jagdjahr schon ausgestellt. -/
+  gastkartenImJagdjahr : Nat
   deriving Repr
 
 /-- § 26: Die jagdliche Verlässlichkeit mangelt (`ja`), fehlt nicht (`nein`) oder ist offen (nur bei lit b). -/
@@ -136,11 +142,14 @@ def verlaesslichkeitMangelt (b : Bewerber) : Wertung :=
 def jagdkarte (b : Bewerber) : Wertung :=
   und (ofBool (b.eignung && b.haftpflicht && b.beitragEntrichtet)) (nicht (verlaesslichkeitMangelt b))
 
-/-- § 24 Abs 3 und 5: Die Gästejagdkarte braucht Verlässlichkeit, Haftpflicht und den Jagdförderungsbeitrag, keine Jagdprüfung. -/
+/-- § 24 Abs 3 und 5: Die Gästejagdkarte braucht Verlässlichkeit, Haftpflicht, den Jagdförderungsbeitrag und eine Jagderlaubnis
+    nach § 23 (Satz 2), keine Jagdprüfung; im Jagdjahr dürfen vorher höchstens zwei ausgestellt worden sein (Satz 3: höchstens dreimal). -/
 def gaestejagdkarte (b : Bewerber) : Wertung :=
-  und (ofBool (b.haftpflicht && b.beitragEntrichtet)) (nicht (verlaesslichkeitMangelt b))
+  und (ofBool (b.haftpflicht && b.beitragEntrichtet && b.jagderlaubnis && decide (b.gastkartenImJagdjahr < gastMaxProJahr)))
+    (nicht (verlaesslichkeitMangelt b))
 
-/-- Musterperson: erwachsen, geeignet, versichert, Beitrag bezahlt, kein Mangel, Gesundheit `nein` (keine Beeinträchtigung). -/
+/-- Musterperson: erwachsen, geeignet, versichert, Beitrag bezahlt, kein Mangel, Gesundheit `nein` (keine Beeinträchtigung);
+    Jagderlaubnis vorhanden, im Jagdjahr noch keine Gästejagdkarte. -/
 def beispiel (lebensjahre : Nat) : Bewerber where
   lebensjahre := lebensjahre
   eignung := true
@@ -153,6 +162,8 @@ def beispiel (lebensjahre : Nat) : Bewerber where
   vorsatzUebertretung := false
   mehrfachFahrlaessig := false
   vorsatzFristLaeuft := false
+  jagderlaubnis := true
+  gastkartenImJagdjahr := 0
 
 /-- § 26 lit a: Unter 18 mangelt die Verlässlichkeit; die Jagdkarte scheidet aus, auch mit bestandener Prüfung. -/
 theorem unter_18_nein (b : Bewerber) (h : b.lebensjahre < 18) : jagdkarte b = nein := by
@@ -175,7 +186,7 @@ theorem gast_unter_18_nein (b : Bewerber) (h : b.lebensjahre < 18) : gaestejagdk
     simp [h, ofBool, oder]
   unfold gaestejagdkarte
   rw [hm]
-  cases (b.haftpflicht && b.beitragEntrichtet) <;> rfl
+  cases (b.haftpflicht && b.beitragEntrichtet && b.jagderlaubnis && decide (b.gastkartenImJagdjahr < gastMaxProJahr)) <;> rfl
 
 /-- § 26 lit b: Eine offene Gesundheitsfrage lässt die Karte offen. -/
 theorem gesundheit_offen_offen : jagdkarte { beispiel 30 with gesundheitMangel := offen } = offen := by
@@ -219,5 +230,17 @@ theorem jagdjahre_grenzen : jahreMin = 1 ∧ jahreMax = 6 ∧ jahreMin ≤ jahre
 
 /-- § 24 Abs 3: Die Gästejagdkarte gilt höchstens eine Woche (sieben Tage), höchstens dreimal im Jagdjahr. -/
 theorem gast_konstanten : gastMaxTage = 7 ∧ gastMaxProJahr = 3 := by decide
+
+/-- § 24 Abs 3 Satz 3: Die dritte Gästejagdkarte im Jagdjahr ist noch möglich, die vierte nicht (Grenze, sonst alles erfüllt). -/
+theorem gast_vierte_nein :
+    gaestejagdkarte { beispiel 30 with gastkartenImJagdjahr := 2 } = ja ∧
+    gaestejagdkarte { beispiel 30 with gastkartenImJagdjahr := 3 } = nein := by
+  decide
+
+/-- § 24 Abs 3 Satz 2: Ohne Jagderlaubnis nach § 23 keine Gästejagdkarte; für die Jagdkarte spielt sie keine Rolle. -/
+theorem gast_ohne_jagderlaubnis_nein :
+    gaestejagdkarte { beispiel 30 with jagderlaubnis := false } = nein ∧
+    jagdkarte { beispiel 30 with jagderlaubnis := false } = ja := by
+  decide
 
 end AustrianLawLean.VbgJagdG.Jagdkarte

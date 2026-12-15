@@ -76,10 +76,13 @@ theorem frage_vbg_siebzehn :
 open VbgJagdG.Jagdkarte in
 /-- **Frage:** Ich habe keine Jagdprüfung, bin aber 30 Jahre alt, versichert und habe den Beitrag bezahlt. Ich habe keine
     Verurteilung und keine gesundheitlichen Einschränkungen. Darf ich in Vorarlberg eine Gästejagdkarte für eine Woche bekommen?
-    **Antwort:** Ja, soweit es auf die Eignung ankommt: für die Gästejagdkarte genügt die jagdliche Verlässlichkeit, nicht die Jagdprüfung (§ 24 Abs 3); die Jagderlaubnis nach § 23, an die die Karte gebunden ist, setzt die Antwort voraus und prüft das Modell nicht. Die Karte
-    gilt höchstens eine Woche; die Höchstzahl von drei Karten je Jagdjahr prüft das Modell nicht. -/
+    **Antwort:** Ja, wenn der Jagdnutzungsberechtigte eine Jagderlaubnis nach § 23 erteilt hat und es nicht schon die vierte
+    Gästejagdkarte im Jagdjahr wäre: für die Gästejagdkarte genügt die jagdliche Verlässlichkeit, nicht die Jagdprüfung (§ 24 Abs 3
+    Vorarlberger Jagdgesetz 1988). Die Karte gilt höchstens eine Woche und berechtigt nur zum Jagen in Begleitung. Ohne
+    Jagderlaubnis: Nein. -/
 theorem frage_vbg_gast_ohne_pruefung :
-    gaestejagdkarte { beispiel 30 with eignung := false } = ja := by
+    gaestejagdkarte { beispiel 30 with eignung := false } = ja ∧
+    gaestejagdkarte { beispiel 30 with eignung := false, jagderlaubnis := false } = nein := by
   decide
 
 /-! ## Burgenland: Fünfzehnjähriger und Gastkarte -/

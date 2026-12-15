@@ -21,9 +21,9 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 61 Abs 7:** „Die Bezirksverwaltungsbehörde hat eine Jagdkarte auszustellen, wenn die Voraussetzungen des Abs. 3 vorliegen
   und die Jagdkartenwerberin oder der Jagdkartenwerber die Entrichtung der Jagdkartenabgabe und den Bestand einer
   Jagdhaftpflichtversicherung nachweist.“
-* **§ 62 (Gastkarten, Satz 1 Z 1):** „an Jagdgäste, die eine Jagdkarte eines anderen Bundeslandes besitzen, wenn das Bestehen
+* **§ 62 Abs 1 Z 1 (Gastkarten):** „an Jagdgäste, die eine Jagdkarte eines anderen Bundeslandes besitzen, wenn das Bestehen
   einer Jagdhaftpflichtversicherung nachgewiesen wird,“
-* **§ 62 (Gültigkeitsdauer):** „Die Jagdgastkarte hat eine Gültigkeitsdauer von 24 Stunden ab dem Zeitpunkt der Ausstellung
+* **§ 62 Abs 3 (Gültigkeitsdauer):** „Die Jagdgastkarte hat eine Gültigkeitsdauer von 24 Stunden ab dem Zeitpunkt der Ausstellung
   durch die Jagdausübungsberechtigte oder den Jagdausübungsberechtigten oder von einem Monat, gerechnet vom Tag der Ausfolgung
   an den Jagdgast, und gilt für das gesamte Land Burgenland.“
 * **§ 64 Abs 1 Z 2 bis 4:** „denen der Besitz von Waffen nach den waffenrechtlichen Vorschriften verboten wurde;“ „die das
@@ -77,13 +77,15 @@ Abgefragt: RIS-Suche nach „Jagdkarte Burgenland“, Vwgh (15. 12. 2026); die j
 **Annahmen:** Alle Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Wertungen Z 5 bis 7 und Z 10 (verabscheuungswürdig)
 gibt der Aufrufer ein. Die Dreijahresfristen nach Z 8, Z 9 und Z 10 (zweiter Fall) sind Tatsachen („läuft noch“); das Modell rechnet
 sie nicht aus. Lesart: „Die Verweigerung ist auf mindestens ein Jahr auszusprechen“ (§ 64 Abs 2) gilt für die Verweigerung insgesamt,
-also auch für Z 8 bis 11.
+also auch für Z 8 bis 11. Die Entziehung nach § 65 (`entziehen`) umfasst auch Z 1, das Fehlen einer Voraussetzung nach § 61
+(`entziehen_ohne_waffenausnahme`).
 
 ## Nicht modelliert
 
 * § 64 Abs 3 und 4 (Verfahren); § 64 Abs 1 Z 10 nur als Auszug.
 * § 61 Abs 1 und 2 (Ausstellung, Kosten), Abs 5 Satz 2 (Hochschulprüfungen als Eignungsnachweis) und Abs 6 (Ausländer).
-* § 62 Z 2 und 3 (Gastkarten an Staatsangehörige des EWR und Ausland) und die Verordnung über Vordrucke.
+* § 62 Abs 1 Z 2 und 3 (Gastkarten an Staatsangehörige des EWR und Ausland), Abs 2 (Ausfolgung durch die Bezirksverwaltungsbehörde
+  auf Antrag der oder des Jagdausübungsberechtigten), Abs 4 und 6 und die Verordnung über Vordrucke.
 * § 63 (Jagdprüfung im Einzelnen), § 65 Satz 2 bis 4 (Dauer der Entziehung und Rückerstattung der Jagdkartenabgabe).
 
 Keine Rechtsauskunft. Siehe README.
@@ -161,15 +163,22 @@ def verweigert (b : Bewerber) : Wertung :=
   oder (ofBool (altersgrund b || festerGrund b))
     (oder b.koerperlichUnfaehig (oder b.suchtmissbrauch (oder b.psychischKrank b.tierschutzVerabscheuungswuerdig)))
 
+/-- § 61 Abs 3 Z 2 und 3, Abs 7: die Voraussetzungen nach § 61 außer dem Fehlen eines Verweigerungsgrundes (Eignung,
+    Waffen-Ausnahme, Haftpflicht, Abgabe). Fehlt eine, ist das ein Verweigerungsgrund nach § 64 Abs 1 Z 1 (Lesart: auch die
+    Nachweise nach Abs 7 zählen zu den „im § 61 geforderten Voraussetzungen“; für Abgabe und Haftpflicht regelt Abs 1 zusätzlich
+    die Gültigkeit der Karte im Jagdjahr). -/
+def voraussetzungen61 (b : Bewerber) : Bool :=
+  b.jagdlicheEignung && b.waffenAusnahmeOk && b.haftpflichtNachgewiesen && b.abgabeEntrichtet
+
 /-- § 61 Abs 3 und 7: Die Jagdkarte darf ausgestellt werden (`ja`), darf nicht (`nein`) oder ist offen. -/
 def ausstellbar (b : Bewerber) : Wertung :=
-  und (ofBool (b.jagdlicheEignung && b.waffenAusnahmeOk && b.haftpflichtNachgewiesen && b.abgabeEntrichtet))
-    (nicht (verweigert b))
+  und (ofBool (voraussetzungen61 b)) (nicht (verweigert b))
 
-/-- § 65: Die Entziehung folgt denselben Gründen wie die Verweigerung (§ 64 sinngemäß für die Dauer des Entzugs). -/
-def entziehen (b : Bewerber) : Wertung := verweigert b
+/-- § 65 Satz 1: Tritt nach der Ausstellung ein Umstand ein, derentwegen die Ausstellung zu verweigern ist (§ 64 Abs 1 Z 1:
+    fehlende Voraussetzung nach § 61, oder Z 2 bis 11), ist die Karte zu entziehen (`ja`, wenn ein Umstand feststeht). -/
+def entziehen (b : Bewerber) : Wertung := oder (ofBool (!voraussetzungen61 b)) (verweigert b)
 
-/-- § 62 Z 1: Die Gastkarte steht nach Z 1 fest (Jagdgast mit Jagdkarte eines anderen Bundeslandes und Haftpflicht). `false`
+/-- § 62 Abs 1 Z 1: Die Gastkarte steht nach Z 1 fest (Jagdgast mit Jagdkarte eines anderen Bundeslandes und Haftpflicht). `false`
     heißt nur: Z 1 ist nicht erfüllt; Z 2 und Z 3 (Jagdgäste mit Wohnsitz ausschließlich im Ausland) sind nicht modelliert. -/
 def gastkarteFestgestellt (b : Bewerber) : Bool := b.jagdkarteAnderesLand && b.haftpflichtNachgewiesen
 
@@ -209,7 +218,7 @@ theorem unter_sechzehn_nein (b : Bewerber) (h : b.lebensjahre < 16) : ausstellba
     simp [ha, ofBool, oder]
   unfold ausstellbar
   rw [hv]
-  cases (b.jagdlicheEignung && b.waffenAusnahmeOk && b.haftpflichtNachgewiesen && b.abgabeEntrichtet) <;> rfl
+  cases (voraussetzungen61 b) <;> rfl
 
 /-- § 64 Abs 1 Z 3 und Z 4 an der Grenze: 15 Jahre nein, 16 Jahre ohne Zustimmung nein, mit Zustimmung ja. -/
 theorem grenzen_altersgruende :
@@ -255,22 +264,31 @@ theorem dauer_grenzen : dauerUntergrenze = 1 ∧ dauerObergrenze = 3 ∧ dauerUn
 theorem entzogen_verweigert : ausstellbar { beispiel 30 with entzogen := true } = nein := by
   decide
 
-/-- § 65: Die Entziehung folgt denselben Gründen wie die Verweigerung. -/
-theorem entziehen_wie_verweigern (b : Bewerber) : entziehen b = verweigert b := rfl
+/-- § 65: Liegen die Voraussetzungen nach § 61 vor, folgt die Entziehung denselben Gründen wie die Verweigerung nach § 64 Abs 1
+    Z 2 bis 11. -/
+theorem entziehen_wie_verweigern (b : Bewerber) (h : voraussetzungen61 b = true) : entziehen b = verweigert b := by
+  unfold entziehen
+  rw [h]
+  cases verweigert b <;> rfl
+
+/-- § 65 mit § 64 Abs 1 Z 1 und § 61 Abs 3 Z 3: Fällt nach der Ausstellung die erforderliche waffenrechtliche
+    Ausnahmebewilligung weg, ist die Karte zu entziehen, auch ohne Grund nach Z 2 bis 11. -/
+theorem entziehen_ohne_waffenausnahme : entziehen { beispiel 30 with waffenAusnahmeOk := false } = ja := by
+  decide
 
 /-- § 61 Abs 7: Ohne nachgewiesene Haftpflicht verweigert die Behörde die Karte, auch bei voller Eignung. -/
 theorem ohne_haftpflicht_nein : ausstellbar { beispiel 30 with haftpflichtNachgewiesen := false } = nein := by
   decide
 
-/-- § 62 Z 1: Ohne Jagdkarte eines anderen Bundeslandes gibt es keine Gastkarte. -/
+/-- § 62 Abs 1 Z 1: Ohne Jagdkarte eines anderen Bundeslandes ist Z 1 nicht erfüllt (ob Z 2 oder Z 3 greift, ist nicht modelliert). -/
 theorem gast_ohne_jagdkarte_nein : gastkarteFestgestellt { beispiel 30 with jagdkarteAnderesLand := false } = false := by
   decide
 
-/-- § 62 Z 1: Mit Jagdkarte eines anderen Bundeslandes und Haftpflicht gibt es die Gastkarte. -/
+/-- § 62 Abs 1 Z 1: Mit Jagdkarte eines anderen Bundeslandes und Haftpflicht ist Z 1 erfüllt. -/
 theorem gast_mit_karte_ja : gastkarteFestgestellt (beispiel 30) = true := by
   decide
 
-/-- § 62 Z 1: Ohne nachgewiesene Haftpflicht gibt es keine Gastkarte. -/
+/-- § 62 Abs 1 Z 1: Ohne nachgewiesene Haftpflicht ist Z 1 nicht erfüllt. -/
 theorem gast_ohne_haftpflicht_nein : gastkarteFestgestellt { beispiel 30 with haftpflichtNachgewiesen := false } = false := by
   decide
 
