@@ -7,7 +7,7 @@
 > **Stand der Umsetzung (15. 12. 2026):** U0 (dieses Konzept) und U1 sind umgesetzt; U1 hat den Kern von U2 gleich mit erledigt:
 > Alle Seiten entstehen auch mit Astro, und die Gleichstand-Prüfung ist sauber (Bericht in Abschnitt 10). U3 ist fertig:
 > Gesetze, Steuern, Grundrechte, Richtlinien, Übersichtskarten, die Modultabellen unter `inhalt/` und die Tabellen und Blöcke der
-> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 hat begonnen: Die Skripte sind Module mit Lazy Loading (Abschnitt 17). Veröffentlicht wird weiter
+> Platzhalter kommen aus Daten (Abschnitte 11 bis 16). U4 hat begonnen: Die Skripte sind Module mit Lazy Loading, die Rechner sind gegen Lean getestet (Abschnitte 17, 18). Veröffentlicht wird weiter
 > der Bau von `site/build.py`.
 
 ## 0. Kurzfassung
@@ -420,4 +420,18 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
   Grundmodul aus `_astro/`. `site/build.py --daten` kopiert `seite.js` nicht mehr nach `web/.daten/statisch`.
 * **Geprüft im Browser** (Vorschau): Suche, Hell/Dunkel, Sortieren und Filtern auf `gesetze/alle.html`, Bildansicht auf
   `diagramme/ablaeufe.html`, die drei Rechner und ihre Reiter; nachgeladen wurden jeweils nur die nötigen Module.
-* **Noch offen in U4:** Test der Rechner gegen Lean-Werte; Umfangskarte mit nachgeladenen Daten.
+* **Noch offen in U4:** Test der Rechner gegen Lean-Werte (Abschnitt 18); Umfangskarte mit nachgeladenen Daten.
+
+## 18. U4, zweiter Teil: Rechner der Startseite gegen Lean getestet (15. 12. 2026)
+
+* **Lean-Seite:** `verify/RechnerWerte.lean` rechnet mit den Lean-Definitionen dieselben Fälle wie die Rechner und gibt sie als JSON
+  aus (wie `verify/ApiIndex.lean` mit `lake env lean --run`, kein eingecheckter Schnappschuss, also immer der Stand des Codes):
+  Nationalrat jede Abstimmung mit höchstens 183 Stimmen (`BVG.Verfassungsgesetz.beschlossen`), Wohnhaus jede Verteilung der
+  1680 Anteile in Schritten von 5 (`WEG.Beschluss.ergebnis`), Tarif und Verkehrsabsetzbetrag für jedes Einkommen von 0 bis 120 000 Euro,
+  AVAB, Familienbonus Plus und `steuerNachAbsetzbetraegen` für alle Schalter des Rechners in Schritten von 100 Euro.
+* **TypeScript-Seite:** `web/test/rechner.test.ts` vergleicht `web/src/scripts/rechner/regeln.ts` damit, mit `node --test` (Node 24
+  liest TypeScript selbst; keine neue Abhängigkeit). `pnpm test` mit `RECHNER_WERTE=<json>`; `verify/check_astro.sh` ruft beides auf,
+  also auch in CI.
+* **Mutanten** (von Hand): `≥` statt `>` bei den zwei Dritteln, `<` statt `≤` beim Drittel aller Anteile, eine verschobene Tarifgrenze
+  fallen auf; `>` statt `≥` an der oberen Grenze des Zuschlags ist gleichwertig (der Zuschlag ist dort ohnehin null).
+* **Gleichstand:** unverändert (alle Seiten gleich, Abweichungen nur die aus Abschnitt 17).
