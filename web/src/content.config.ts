@@ -14,9 +14,20 @@ const seiten = defineCollection({
     titel: z.string().min(1),
     aktuell: z.string(),   // die Hauptseite im Menü
     bereich: z.string(),   // ihr Name im Menü (für die Suche)
-    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle']),
+    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle', 'steuern', 'grundrechte']),
     body: z.string().optional(),
-  }).refine((s) => (s.art === 'text') === (s.body !== undefined), 'body genau bei Seiten der Art „text“'),
+    // Text mit Einschüben: HTML-Teile, dazwischen Tabellen aus Daten (`einschub_teile` in site/build.py)
+    teile: z.array(z.union([
+      z.object({ html: z.string() }),
+      z.object({ tabelle: z.object({
+        klasse: z.string(), labels: z.boolean(),
+        spalten: z.array(z.object({ titel: z.string(), filter: z.string().nullable() })),
+        zeilen: z.array(z.object({ id: z.string().optional(), wahl: z.string().optional(), zellen: z.array(z.string()) })),
+      }) }),
+      z.object({ karten: z.object({ eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
+    ])).optional(),
+  }).refine((s) => (s.art === 'text') === ((s.body === undefined) !== (s.teile === undefined)),
+            'body oder teile genau bei Seiten der Art „text“'),
 });
 
 // Seiten „Gesetze“ (tools/gesetze_seite.py): je Gesetz die Gliederung und die Seiten seiner Einheiten mit allen Paragraphen.
@@ -68,4 +79,41 @@ const allgemein = defineCollection({
   }),
 });
 
-export const collections = { seiten, allgemein, gesetze, gesetzeAlle };
+// Seiten steuern/<gruppe>.html (`steuern_daten` in site/build.py). Felder mit `Html` am Ende des Kommentars sind maskiertes HTML aus
+// Python mit Links auf Dokumentnummern des RIS; alles andere ist reiner Text.
+const steuern = defineCollection({
+  loader: glob({ pattern: '*.json', base: '.daten/steuern' }),
+  schema: z.object({
+    pfad: z.string().regex(/^steuern\/[a-z0-9-]+\.html$/), gruppe: z.string(),
+    n: z.number().int().positive(), modelliert: z.number().int().nonnegative(),
+    abschnitte: z.array(z.object({
+      anker: z.string().nullable(), kopf: z.string().nullable(),
+      zeilen: z.array(z.object({
+        name: z.string(), volksmund: z.array(z.string()),
+        belege: z.string().nullable(),    // Html
+        anmerkung: z.string().nullable(), // Html
+        quelle: z.string(),               // Html
+        grundlage: z.array(z.object({ href: z.url(), text: z.string() })),
+        satz: z.object({ kurz: z.string(), rest: z.string().nullable() }).nullable(),  // Html
+        erhebung: z.string().nullable(),  // Html
+        module: z.array(z.object({ name: z.string(), href: z.string() })),
+        satzname: z.object({ name: z.string(), href: z.string().nullable() }).nullable(),
+      })).min(1),
+    })).min(1),
+  }),
+});
+
+// Seiten grundrechte/<katalog>.html (`grundrechte_daten` in site/build.py, tools/grundrechte_karte.py). Einleitung und Zellen sind
+// HTML aus Python mit aufgelösten, relativen Links (die Seite liegt unter demselben Pfad wie im Bau mit Python).
+const nachbar = z.object({ titel: z.string(), pfad: z.string() }).nullable();
+const grundrechte = defineCollection({
+  loader: glob({ pattern: '*.json', base: '.daten/grundrechte' }),
+  schema: z.object({
+    pfad: z.string().regex(/^grundrechte\/[a-z0-9-]+\.html$/), titel: z.string(), einleitung: z.string(),
+    spalten: z.array(z.object({ titel: z.string(), filter: z.string().nullable() })).length(6),
+    zeilen: z.array(z.object({ id: z.string(), wahl: z.string(), zellen: z.array(z.string()).length(6) })),
+    vor: nachbar, nach: nachbar,
+  }),
+});
+
+export const collections = { seiten, allgemein, gesetze, gesetzeAlle, steuern, grundrechte };

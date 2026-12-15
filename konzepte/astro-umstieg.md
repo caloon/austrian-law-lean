@@ -324,7 +324,46 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Gleichstand:** alle Seiten gleich, jetzt auch mit Vergleich der Anker (`id`). Einziger gewollter Unterschied im Markup: Die
   Tabellen der Gesetzesseiten steckten im alten Bau doppelt in `<div class="table-wrap">` (`md_zu_html` packte schon eingepackte
   Tabellen noch einmal ein); in Astro ist es ein Rahmen.
-* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python), Steuern,
-  Grundrechte, Richtlinien, Modultabellen, Übersichtskarten. Mit U5 entfallen die HTML-Teile von `tools/gesetze_seite.py`; die
+* **Noch offen in U3:** `gesetze.html` selbst (Karten und die ersten 40 Gesetze stehen noch als Fragment aus Python), Richtlinien, Modultabellen, Übersichtskarten. Mit U5 entfallen die HTML-Teile von `tools/gesetze_seite.py`; die
   Aufteilung in Seiten braucht dann ein Maß ohne HTML-Länge (etwa Zeilen und Zeichen der Überschriften).
+
+## 12. U3, zweiter Teil: Seiten „Steuern“ aus Daten (15. 12. 2026)
+
+* **Python:** `steuern_daten` in `site/build.py` liefert die zehn Seiten `steuern/<gruppe>.html` als Daten (Abschnitte je Land, Zeilen
+  mit Name, Rechtsgrundlage, Satz in Vorschau und Rest, Erhebung, Module). Satz teilen (`satz_teilen`) ist dieselbe Rechnung wie im HTML.
+  Zwei Dinge bleiben bewusst in Python: Freitext mit Dokumentnummern kommt als maskiertes HTML mit den Links von `ris_links`
+  (`ris_text`), und das Ziel von „Definition oder Satz“ löst `api_links` über dieselbe Zeile auf (bei mehrdeutigen Namen entscheiden
+  die Module der Zeile).
+* **Astro:** `web/src/pages/steuern/[gruppe].astro`, Schema `steuern` in `web/src/content.config.ts`.
+* **Nachgeholt:** Die Steuertabellen sind jetzt sortier- und filterbar (Spalte „Im Modell“ als Auswahl), im alten wie im neuen Bau. Die
+  Änderung war für #1079 gedacht und ging dort beim Zurückbauen wegen der damaligen Ratsche verloren.
+* **Gleichstand:** 1708 von 1708 Seiten gleich.
+
+## 13. U3, dritter Teil: Grundrechtskataloge mit `Tabelle.astro` (15. 12. 2026)
+
+* **Allgemeine Komponente** `web/src/components/Tabelle.astro`: sortier- und filterbare Tabelle aus Spalten (Titel, Filter) und Zeilen
+  (Id, Wert für den Auswahlfilter, Zellen als HTML); auf Wunsch `data-label` je Zelle für die gestapelte Ansicht.
+* **Grundrechte:** Die sechs Seiten `grundrechte/<katalog>.html` baut Astro aus Daten (Gerüst, Spalten, Navigation). Einleitung und Zellen
+  sind Fließtext mit Links auf Module, das RIS und die API; sie kommen als HTML aus Python, aufgelöst mit `fragment_aufloesen` (die
+  Schritte nach Markdown aus `md_zu_html`) zeilenweise, damit mehrdeutige Namen denselben Zusammenhang haben wie im HTML.
+  `tools/grundrechte_karte.py`: `eintrag_zellen` liefert die Zellen, `eintrag_zeile` und die Daten nutzen sie beide.
+* **Gleichstand:** 1714 von 1714 Seiten gleich.
+* **Nächster Schritt:** Einschübe in Textseiten (Platzhalter wie `<!-- RICHTLINIEN bmf-findok -->`, `<!-- INHALT -->`, `<!-- STEUERN_… -->`,
+  `<!-- GRUNDRECHTE_… -->`, `<!-- GESETZE_… -->`): Python liefert den Text in Teilen, dazwischen Daten für Astro-Komponenten.
+
+## 14. U3, vierter Teil: Einschübe in Textseiten, Richtlinien und Übersichtskarten (15. 12. 2026)
+
+* **Weg:** Ein Platzhalter, der eine Tabelle in eine Textseite setzt, schreibt für den Bau mit Astro eine Marke
+  `<div data-einschub="N"></div>` und legt die Tabelle als Daten ab (Spalten, Zeilen mit Zellen). `einschub_teile` in `site/build.py`
+  setzt den Text mit Marken durch Markdown und zerlegt ihn an den Marken in `teile` (HTML-Teile, dazwischen Tabellen; Zellen mit
+  `zeilen_aufloesen` wie bei den Grundrechten). Die Textroute `web/src/pages/[...pfad].astro` zeichnet `teile` mit `Tabelle.astro`.
+* **Übersichtskarten:** `uebersicht_karten_html` setzt über `einschub` eine Marke, solange `EINSCHUEBE` sammelt (zweiter Durchgang
+  einer Hauptseite in `site/build.py`, nur mit `--daten`); `web/src/components/Karten.astro` zeichnet sie. Damit kommen `inhalt.html`,
+  `befunde.html`, `spannungen.html`, `fehler.html`, `fragen.html`, `faelle.html`, `praxisfaelle.html` und `pruefungen.html` aus Text
+  und Daten. Der zweite Durchgang erzeugt die Übersichten neu; der erste schreibt das HTML wie bisher.
+* **Richtlinien:** `<!-- RICHTLINIEN <gruppe> -->` (`tools/richtlinien_seite.py`: `gruppe_tabelle_spalten`, `gruppe_tabelle_zellen`
+  für HTML und Daten); `richtlinien/bmf.html` kommt so aus Text und Daten. Die Unterseiten je Richtlinie sind Textseiten und bleiben es.
+* **Gleichstand:** 1714 von 1714 Seiten gleich.
+* **Noch offen in U3:** die Modultabellen der Seiten `inhalt/<gesetz>.html` (Markdown-Tabellen aus `site/module.md`), die übrigen
+  Platzhalter (`<!-- STEUERN_… -->`, `<!-- GESETZE_… -->`, `<!-- GRUNDRECHTE_… -->`, `<!-- AUSPROBIEREN_BEISPIELE -->`), dann ist U3 fertig.
 

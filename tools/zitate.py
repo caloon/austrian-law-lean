@@ -121,6 +121,14 @@ def norm(s: str) -> str:
     s = s.replace(" ", " ").replace("–", "-").replace("‑", "-").replace("„", "").replace("“", "")
     s = re.sub(r"(\w)- ?(\w)", r"\1\2", s)  # Silbentrennung im RIS („vorzuneh-men“), beidseitig
     s = re.sub(r"\s+", " ", s).replace("Abs. ", "Abs ").replace("Z. ", "Z ").replace("lit. ", "lit ")
+    # Leerraum an Tag-Grenzen des RIS („BGBl. Nr. 210/1958</a>, …“ ergibt „1958 ,“): vor Satzzeichen, nach Klammer auf
+    s = re.sub(r"\s+([,.;:!?)\]])", r"\1", s)
+    s = re.sub(r"([(\[])\s+", r"\1", s)
+    # Gliederungszeichen zwischen Absätzen und Litera („… zu zahlen. (2) Der …“, „a) …“): ein Zitat über mehrere
+    # Absätze ohne diese Zeichen gilt als gefunden (beidseitig entfernt; Ziffern „1.“ bleiben wegen Datumsangaben)
+    s = re.sub(r"(^|\s)\(\d+[a-z]?\)(?=\s)", r"\1", s)
+    s = re.sub(r"(^|(?<!lit)(?<!lit\.)\s)[a-z]\)(?=\s)", r"\1", s)   # nicht „(… lit. a)“
+    s = re.sub(r"\s+", " ", s)
     return s.strip().lower()
 
 
