@@ -1353,12 +1353,14 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
 
 # Suchverzeichnis (`suche.json`): [Titel, Pfad, Menüname] je erzeugter Seite, in der Reihenfolge des Baus.
 SUCHE: list[list[str]] = []
-# Mit `--daten`: jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md, Schritt U1).
+# Mit `--daten`: jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md, Schritt U1). `art` sagt,
+# wer die Seite in Astro baut: "text" mit dem HTML-Fragment aus Python, sonst eine eigene Route aus eigenen Daten (U3).
 DATEN_SEITEN: list[dict] = []
+DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
 
 
 def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
-          basis: str = "", pfad: str = "") -> str:
+          basis: str = "", pfad: str = "", art: str = "text") -> str:
     """Das Gerüst jeder Seite. `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst (Standard: `aktuell`)."""
     nav = []
     bereich = ""
@@ -1372,7 +1374,8 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
             links.append(f'<a href="{ziel}"{" class=hier" if hier else ""}>{n}</a>')
         nav.append(f'<details name="m"><summary>{gruppe}</summary><div>{"".join(links)}</div></details>')
     SUCHE.append([titel, pfad or aktuell, bereich])
-    DATEN_SEITEN.append({"pfad": pfad or aktuell, "titel": titel, "aktuell": aktuell, "bereich": bereich, "body": body})
+    DATEN_SEITEN.append({"pfad": pfad or aktuell, "titel": titel, "aktuell": aktuell, "bereich": bereich, "art": art,
+                         **({"body": body} if art == "text" else {})})
     kopf = TITEL if titel == TITEL else f"{titel} · {TITEL}"
     start = " class=start" if aktuell == "index.html" else ""
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8">'
@@ -1753,6 +1756,11 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
         raise SystemExit(f"FEHLER: Seiten doppelt erzeugt: {doppelt}")
     seiten = [{"id": s["pfad"], "nr": nr, **s} for nr, s in enumerate(DATEN_SEITEN)]  # nr: Reihenfolge des Baus (Suche)
     (ziel / "seiten.json").write_text(json.dumps(seiten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ziel / "gesetze").mkdir(exist_ok=True)
+    for g in DATEN_GESETZE["gesetze"]:
+        (ziel / "gesetze" / f"{g['id']}.json").write_text(json.dumps(g, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
+                                            encoding="utf-8")
 
 
 def main() -> None:
@@ -1826,7 +1834,8 @@ def main() -> None:
         raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
     import gesetze_seite
     try:
-        gesetze_karten, gesetze_tabelle, gesetze_liste, _ = gesetze_seite.baue(ROOT)
+        gesetze_karten, gesetze_tabelle, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT)
+        DATEN_GESETZE.update(gesetze=[d["daten"] for d in gesetze_zahlen["detail"]], alle=gesetze_zahlen["alle_daten"])
     except ValueError as exc:
         raise SystemExit(f"FEHLER (Gesetze): {exc}") from exc
     inhalt_text, inhalt_liste = inhalt_seiten()
@@ -1911,7 +1920,9 @@ def main() -> None:
             assert aus is not None
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis, pfad=e["rel_url"]), encoding="utf-8")
+            art = "gesetze-alle" if e["rel_url"] == "gesetze/alle.html" else f"gesetz-{e['tiefe']}"
+            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis, pfad=e["rel_url"], art=art),
+                            encoding="utf-8")
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN: Abläufe aus site/dot.md, Stufenbau aus site/stufenbau.md)
     for quelle, ausgabe in DIAGRAMM_SEITEN:

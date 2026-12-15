@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 import Seite from '../layouts/Seite.astro';
 
 export const getStaticPaths = (async () => {
-  const seiten = await getCollection('seiten');
+  const seiten = await getCollection('seiten', ({ data }) => data.art === 'text');
   return seiten.map(({ data }) => ({
     // „gesetze/abgb.html“ → „gesetze/abgb“; die Startseite hat keinen Pfad
     params: { pfad: data.pfad === 'index.html' ? undefined : data.pfad.replace(/\.html$/, '') },
@@ -15,4 +15,4 @@ export const getStaticPaths = (async () => {
 
 const { seite } = Astro.props;
 ---
-<Seite titel={seite.titel} aktuell={seite.aktuell}><Fragment set:html={seite.body} /></Seite>
+<Seite titel={seite.titel} aktuell={seite.aktuell}><Fragment set:html={seite.body!} /></Seite>

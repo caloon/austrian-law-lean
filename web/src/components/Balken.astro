@@ -1,0 +1,7 @@
+---
+// Anteilsbalken: x von y (Stil in style.css, Abschnitt „Seiten Gesetze“).
+import { balkenStil } from '../lib/zahlen';
+interface Props { x: number; n: number }
+const { x, n } = Astro.props;
+---
+<span class="balken"><i style={balkenStil(x, n)}></i></span>
