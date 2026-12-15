@@ -3,7 +3,7 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Steuerabsetzbeträge und Familienbonus Plus (§ 33 Abs 2, 3a, 4 bis 8 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 3. Dezember 2026
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026
 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893>) sowie bereits kundgemachte Fassung ab
 1. Jänner 2027 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279911>) und
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3
