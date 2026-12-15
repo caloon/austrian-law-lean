@@ -471,3 +471,12 @@ table.sortierbar thead th { white-space: nowrap; }
   border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
 .tabellenstand { margin: .5rem 0 -.5rem; color: var(--muted); }
 .tabellenstand button { margin-left: .6rem; }
+
+/* Unterseiten der Befunde (site/build.py, befund_bausteine): Erklärung oben, Wortlaut aus dem Kopf des Moduls, Lean-Code */
+.befund-was { margin: 1rem 0; padding: .45rem 1rem; border-left: 4px solid var(--accent); background: var(--code-bg);
+  border-radius: 4px; font-family: var(--sans); font-size: .95rem; }
+.befund-was p { margin: .25rem 0; }
+.befund-wortlaut blockquote { margin: .8rem 0 .4rem; padding: .1rem 1rem; border-left: 3px solid var(--rule); }
+.befund-lean { margin: 1rem 0 1.5rem; }
+.befund-lean p.satz-titel { margin: 0 0 .2rem; font-family: var(--sans); }
+.befund-lean p.satz-titel .quelle { color: var(--muted); font-size: .9rem; }

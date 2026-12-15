@@ -63,6 +63,7 @@ Bau mit Astro unter `web/` (konzepte/astro-umstieg.md); `verify/check_astro.sh` 
 """
 
 import argparse
+import functools
 import datetime
 import html
 import json
@@ -464,12 +465,402 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
 
 
 # --- Befunde: Quelle site/befunde.md, je Befund eine Unterseite ------------------------------------
+#
+# Eine Unterseite zeigt den Text des Befunds und dazu, was sich aus dem Repository ergibt: die Deklarationen, die der Text in
+# Code-Schrift nennt (über den API-Index aufgelöst), ihren Lean-Code mit Link auf Doku und Quelltext, die Module dieser
+# Deklarationen, die betroffenen Normen (aus `stand.json`: die Normen des Moduls, die der Text nennt), den Wortlaut aus dem Kopf
+# des Moduls, den Eintrag im Register der Befunde (`Befunde/Register.lean`) und die Meldung bei Offenes Recht. Erfunden wird
+# nichts: Was sich nicht zuordnen lässt, fehlt auf der Seite.
+
+BEFUND_WAS = ("Ein **Befund** hält fest, was beim Übersetzen eines Gesetzes in Lean sichtbar wurde und beim bloßen Lesen leicht "
+              "untergeht: ein Stichtag, eine Rundung, ein Grenzfall, eine Lücke, ein Wortlaut mit zwei Lesarten oder ein mutmaßlicher "
+              "Fehler. Belegt ist er durch Sätze, die Lean geprüft hat; er gilt im Modell und unter dessen Annahmen. "
+              "[Alle Befunde und wie sie entstehen](befunde.html)")
+BEFUND_DEKL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
+                         r"(theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([^\s:({\[]+)")
+BEFUND_ART = {"theorem": "Satz", "lemma": "Satz", "def": "Definition", "abbrev": "Definition", "structure": "Struktur",
+              "inductive": "Typ", "instance": "Instanz", "class": "Klasse"}
+BEFUND_MAX_ZEILEN = 30   # längere Definitionen zeigt die Seite nur mit ihrer Signatur
 
 
-def befunde_seiten(text: str) -> tuple[str, list[dict]]:
+@functools.cache
+def lean_zeilen(datei: str) -> list[str]:
+    pfad = ROOT / datei
+    return pfad.read_text(encoding="utf-8").splitlines() if pfad.is_file() else []
+
+
+def modul_datei(modul: str) -> str:
+    """`AustrianLawLean.GebG.Mietvertrag` → `AustrianLawLean/GebG/Mietvertrag.lean`."""
+    return modul.replace(".", "/") + ".lean"
+
+
+@functools.cache
+def modul_kopf(datei: str) -> str:
+    """Der Dateikopf (`/-! … -/` am Anfang) einer Lean-Datei als Text."""
+    m = re.search(r"/-!(.*?)-/", "\n".join(lean_zeilen(datei)), re.S)
+    return m.group(1) if m else ""
+
+
+def modul_titel(datei: str) -> str:
+    m = re.search(r"^#\s+(.+)$", modul_kopf(datei), re.M)
+    return m.group(1).strip() if m else ""
+
+
+def bis_zuweisung(code: str) -> str:
+    """Die Aussage eines Satzes ohne Beweis: alles vor dem ersten `:=` außerhalb von Klammern, das nicht zu einem `let` gehört."""
+    tiefe, offene_let, i = 0, 0, 0
+    while i < len(code):
+        c = code[i]
+        if c in "([{⟨":
+            tiefe += 1
+        elif c in ")]}⟩":
+            tiefe -= 1
+        elif tiefe == 0 and re.match(r"\blet\b", code[i:]) and (i == 0 or not (code[i - 1].isalnum() or code[i - 1] == "_")):
+            offene_let += 1
+        elif tiefe == 0 and code.startswith(":=", i):
+            if offene_let:
+                offene_let -= 1
+            else:
+                return code[:i].rstrip() + " := …"
+        i += 1
+    return code
+
+
+def deklaration_finden(voll: str, modul: str) -> dict | None:
+    """Sucht die Deklaration `voll` (voller Name) in der Datei ihres Moduls: Zeilen (ab 1), Art, Code mit Docstring. Satz: nur
+    die Aussage; Definition, Struktur, Typ: ganz, wenn kurz, sonst nur die Signatur. `None`, wenn sie nicht in einer eigenen
+    Zeile steht (Konstruktor, Feld, erzeugte Deklaration)."""
+    datei = modul_datei(modul)
+    zeilen = lean_zeilen(datei)
+    teile = voll.split(".")
+    for k in range(len(teile) - 1, 0, -1):
+        kurz = ".".join(teile[-k:])
+        start = next((i for i, z in enumerate(zeilen) if (m := BEFUND_DEKL.match(z)) and m.group(2) == kurz), None)
+        if start is not None:
+            break
+    else:
+        return None
+    art = BEFUND_DEKL.match(zeilen[start]).group(1)
+    ende = start + 1
+    while ende < len(zeilen) and zeilen[ende].strip():
+        ende += 1
+    anfang = start
+    if start > 0 and zeilen[start - 1].rstrip().endswith("-/"):
+        j = start - 1
+        while j > 0 and not zeilen[j].lstrip().startswith("/--"):
+            j -= 1
+        if zeilen[j].lstrip().startswith("/--"):
+            anfang = j
+    doc, code = "\n".join(zeilen[anfang:start]), "\n".join(zeilen[start:ende])
+    if art in ("theorem", "lemma", "instance"):
+        code = bis_zuweisung(code)
+    elif ende - start > BEFUND_MAX_ZEILEN:
+        kopf = bis_zuweisung(code) if art in ("def", "abbrev") else "\n".join(zeilen[start:start + 1])
+        code = kopf if kopf.endswith("…") else kopf + "\n  -- … (gekürzt, ganzer Text im Quelltext)"
+    return {"voll": voll, "modul": modul, "datei": datei, "art": art, "von": anfang + 1, "bis": ende,
+            "code": (doc + "\n" if doc else "") + code}
+
+
+def lesart_typen(datei: str, code: str) -> list[str]:
+    """Typen im Modul, deren Name „Lesart“ enthält und die der Code verwendet (die Lesarten eines Befunds)."""
+    namen = []
+    for z in lean_zeilen(datei):
+        m = re.match(r"inductive\s+([A-Za-z0-9_]*Lesart[A-Za-z0-9_]*)", z)
+        if m and re.search(rf"\b{re.escape(m.group(1))}\b", code):
+            namen.append(m.group(1))
+    return namen
+
+
+@functools.cache
+def stand_normen() -> list[dict]:
+    return json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))["normen"]
+
+
+ZITAT_NR = re.compile(r"(§§?|Art\.?)\s*(\d+[a-z]?)((?:\s*(?:,|und|bis|–|-)\s*\d+[a-z]?\b)*)"
+                      r"(?:\s+(?:Tarifpost|TP)\s+\d+)?(?:\s+Abs\.?\s*(\d+[a-z]?))?")
+
+
+def zitierte_stellen(text: str) -> dict[tuple[str, str], set[str]]:
+    """Die im Text genannten Stellen: (Art, Nummer) → genannte Absätze (`§ 33 Tarifpost 5 Abs 4` → {("§", "33"): {"4"}})."""
+    stellen: dict[tuple[str, str], set[str]] = {}
+    for m in ZITAT_NR.finditer(text):
+        art = "Art" if m.group(1).startswith("Art") else "§"
+        nummern = [m.group(2)] + re.findall(r"\d+[a-z]?", m.group(3) or "")
+        for i, nr in enumerate(nummern):
+            absaetze = stellen.setdefault((art, nr), set())
+            if i == 0 and m.group(4):
+                absaetze.add(m.group(4))
+    return stellen
+
+
+def norm_name(n: dict) -> str:
+    if n.get("anzeige"):
+        return n["anzeige"]
+    art = "Art." if n.get("art", "§").startswith("Art") else "§"
+    return f"{n['kurz']} {art} {n['nummer']}"
+
+
+def befund_normen(dateien: list[str], text: str) -> tuple[list[dict], bool]:
+    """Die Normen aus `stand.json`, die eine der Dateien zitiert und die der Text nennt (Paragraph oder Artikel; nennt der Text
+    ein Gesetzeskürzel, nur die Normen dieses Gesetzes). Nennt der Text keine davon, alle Normen der Dateien; der zweite Wert
+    sagt, ob die Auswahl aus dem Text stammt."""
+    stellen = zitierte_stellen(text)
+    alle = [n for n in stand_normen() if any(d in n.get("dateien", []) for d in dateien) and n.get("dokumentnummer")]
+    genannt = [n for n in alle if ("Art" if n.get("art", "§").startswith("Art") else "§", n["nummer"]) in stellen]
+    mit_kuerzel = [n for n in genannt if re.search(rf"(?<![\w-]){re.escape(n['kurz'].split()[0])}(?![\w-])", text)]
+    if mit_kuerzel:
+        genannt = mit_kuerzel
+    gesehen, aus = set(), []
+    for n in genannt or alle:
+        if n["dokumentnummer"] not in gesehen:
+            gesehen.add(n["dokumentnummer"])
+            aus.append(n)
+    return aus, bool(genannt)
+
+
+def kopf_zitate(datei: str) -> list[dict]:
+    """Die Wortlaut-Zitate im Kopf eines Moduls: Listenpunkte und Absätze mit „…“, deren Anfang eine Stelle nennt
+    (`**§ 27g Abs 1 KSchG:** „…“`, `**Abs 4:** „…“`, `§ 33 Abs 1: „…“`). Nennt der Anfang keinen Paragraphen, gilt der des
+    vorigen Zitats oder, wenn der Titel des Moduls genau einen nennt, dieser."""
+    kopf = modul_kopf(datei)
+    vor_abschnitten = re.split(r"^## ", kopf, maxsplit=1, flags=re.M)[0]
+    bloecke = re.split(r"\n\s*\n|\n(?=\* )", vor_abschnitten)
+    titel_stellen = zitierte_stellen(modul_titel(datei))
+    vorig = set(titel_stellen) if len(titel_stellen) == 1 else set()
+    aus = []
+    for b in bloecke:
+        b = re.sub(r"\s*\n\s*", " ", b.strip()).removeprefix("* ").strip()
+        if "„" not in b:
+            continue
+        m = re.match(r"(\*\*[^*]+\*\*|(?:§|Art\.?|Abs\.?)[^„:]{0,80}:)", b)
+        if not m:
+            continue
+        marke = m.group(1)
+        if not re.search(r"§|\bArt\b|\bAbs\b", marke) or re.search(r"\bRz\b", marke):
+            continue  # nur Gesetzesstellen; Richtlinien (`GebR 2025 Rz 1346`) und Rechtsprechung sind kein Wortlaut des Gesetzes
+        stellen = zitierte_stellen(marke)
+        if stellen:
+            vorig = set(stellen)
+        absaetze = set(re.findall(r"Abs\.?\s*(\d+[a-z]?)", marke))
+        aus.append({"text": b, "stellen": set(stellen) or set(vorig), "absaetze": absaetze})
+    return aus
+
+
+def befund_wortlaut(dateien: list[str], normen: list[dict], text: str) -> list[tuple[str, str]]:
+    """Die Zitate aus den Köpfen der Module zu den Normen, die der Text nennt; nennt der Text einen Absatz, nur Zitate dieses
+    Absatzes (und solche ohne Absatz). Ergebnis: (Datei, Zitat als Markdown)."""
+    stellen = zitierte_stellen(text)
+    gesucht = {("Art" if n.get("art", "§").startswith("Art") else "§", n["nummer"]) for n in normen} & set(stellen)
+    aus = []
+    for d in dateien:
+        for z in kopf_zitate(d):
+            treffer = z["stellen"] & gesucht
+            if not treffer:
+                continue
+            absaetze = set().union(*(stellen[s] for s in treffer))
+            if absaetze and z["absaetze"] and not (absaetze & z["absaetze"]):
+                continue
+            aus.append((d, z["text"]))
+    return aus
+
+
+@functools.cache
+def register_eintraege() -> list[dict]:
+    """Das Register der Befunde aus `AustrianLawLean/Befunde/Register.lean`: die Einträge der Liste `belegte` (Art, Titel, Normen,
+    Modul, Satz, Offenes Recht) und aus der Tabelle im Kopf der Satz des Moduls, auf den sich der Registersatz stützt."""
+    quelle = "\n".join(lean_zeilen("AustrianLawLean/Befunde/Register.lean"))
+    stuetze, arten = {}, {}
+    for m in re.finditer(r"^\| ([^|]+?) \|[^|]*\| `(befund_\w+)` \| `([^`]+)` \|", quelle, re.M):
+        arten[m.group(2)] = m.group(1).strip()
+        stuetze[m.group(2)] = "AustrianLawLean." + m.group(3)
+    eintraege = []
+    for m in re.finditer(r'\{ art := \.(\w+), titel := "([^"]*)",\s*normen := \[([^\]]*)\], modul := "([^"]*)",\s*'
+                         r'satz := "([^"]*)", offenesRecht := (none|some "([^"]*)") \}', quelle):
+        satz = m.group(5)
+        kurz = satz.rsplit(".", 1)[-1]
+        eintraege.append({"art": arten.get(kurz, m.group(1)), "titel": m.group(2),
+                          "normen": re.findall(r'"([^"]*)"', m.group(3)), "modul": m.group(4), "satz": satz,
+                          "stuetze": stuetze.get(kurz), "offenes_recht": m.group(7)})
+    return eintraege
+
+
+def inhalt_seite(datei: str, modul_seiten: dict[str, str]) -> str | None:
+    """Die Seite unter „Inhalt“ mit der Tabelle der Module zum Gesetz einer Lean-Datei (`site/module.md`)."""
+    return modul_seiten.get(datei.removeprefix("AustrianLawLean/"))
+
+
+def api_link_html(voll: str, text: str) -> str:
+    """Link auf die Doku einer Deklaration (Pfad ab der Wurzel der Webseite; `link` setzt die Basis davor)."""
+    modul = API.modul[voll] if API is not None and voll in API.modul else voll.rsplit(".", 1)[0]
+    return (f'<a class="apiref" href="docs/{modul.replace(".", "/")}.html#{html.escape(voll, quote=True)}">'
+            f"<code>{html.escape(text)}</code></a>")
+
+
+def quelltext_url(datei: str, von: int | None = None, bis: int | None = None) -> str:
+    zeilen = f"#L{von}-L{bis}" if von else ""
+    return f"{REPO}/blob/main/{datei}{zeilen}"
+
+
+def befund_bausteine(titel: str, koerper: str, rel_url: str, thema: str, modul_seiten: dict[str, str],
+                     nor_seiten: dict[str, str]) -> dict:
+    """Die Abschnitte einer Befund-Unterseite unter dem Text (Markdown mit HTML) und die Normen für die Karte. Ohne API-Index
+    (`--api-index`) bleiben nur die Abschnitte, die ohne Auflösung der Namen auskommen."""
+    _, body = md_zu_html(f"**{titel}.** {koerper}", basis="../", seite=rel_url)
+    dekl: list[str] = []
+    module: list[str] = []
+    for m in re.finditer(r'href="\.\./docs/(AustrianLawLean/[A-Za-z0-9_/]+)\.html(?:#([^"]+))?"', body):
+        modul = m.group(1).replace("/", ".")
+        voll = html.unescape(m.group(2) or "")
+        if voll.startswith("AustrianLawLean.") and voll not in dekl:
+            dekl.append(voll)
+        if modul not in module:
+            module.append(modul)
+    offenes_recht = list(dict.fromkeys(re.findall(r"https://offenesrecht\.at/#/code/befund/\d+", koerper)))
+    register = [r for r in register_eintraege()
+                if r["satz"] in dekl or (r["stuetze"] and r["stuetze"] in dekl) or r["offenes_recht"] in offenes_recht]
+    if 0 < len(register) <= 3:  # Registersatz (Form der Befundart, Lesarten) und Modulsatz, auf den er sich stützt
+        for r in register:
+            for n in (r["satz"], r["stuetze"]):
+                if n and n not in dekl and API is not None and n in API.modul:
+                    dekl.append(n)
+                    if API.modul[n] not in module:
+                        module.append(API.modul[n])
+    for r in register:
+        modul = "AustrianLawLean." + r["modul"]
+        if (ROOT / modul_datei(modul)).is_file() and modul not in module:
+            module.append(modul)
+        if r["offenes_recht"] and r["offenes_recht"] not in offenes_recht:
+            offenes_recht.append(r["offenes_recht"])
+    dateien = [modul_datei(m) for m in module if (ROOT / modul_datei(m)).is_file()]
+    norm_dateien = [d for d in dateien if not d.startswith(("AustrianLawLean/Befunde/", "AustrianLawLean/Grundlagen/"))]
+    teile: list[str] = []
+
+    # Normen und Wortlaut
+    normen, aus_text = befund_normen(norm_dateien, koerper)
+    if register:  # die Normen der Registereinträge (mit Dokumentnummer) gehören dazu, auch wenn der Text sie nicht nennt
+        nach_nr = {n["dokumentnummer"]: n for n in stand_normen() if n.get("dokumentnummer")}
+        if not aus_text:
+            normen, aus_text = [], True
+        for r in register:
+            for s in r["normen"]:
+                m = re.search(r"\((NOR\d{8})\)", s)
+                if m and m.group(1) not in {n["dokumentnummer"] for n in normen}:
+                    normen.append(nach_nr.get(m.group(1))
+                                  or {"dokumentnummer": m.group(1), "dateien": [], "anzeige": s[:m.start()].strip()})
+    if normen and (aus_text or len(normen) <= 10):
+        zeilen = []
+        for n in normen:
+            nr = n["dokumentnummer"]
+            ziele = [f"Wortlaut im RIS: `{nr}`"]
+            if nr in nor_seiten:
+                ziele.append(f"[Gesetz im Projekt]({nor_seiten[nr]})")
+            else:
+                seite_modul = next((inhalt_seite(d, modul_seiten) for d in n.get("dateien", [])
+                                    if d in norm_dateien and inhalt_seite(d, modul_seiten)), None)
+                if seite_modul:
+                    ziele.append(f"[Module zum Gesetz]({seite_modul})")
+            notiz = f" ({n['notiz']})" if n.get("notiz") and len(n["notiz"]) <= 120 else ""
+            zeilen.append(f"- **{norm_name(n)}**{notiz}: " + " · ".join(ziele))
+        vorspann = ("Die Bestimmungen, die der Text nennt und das Modul zitiert"
+                    if aus_text else "Der Text nennt keine Bestimmung einzeln; das Modul zitiert diese")
+        teile.append(f"## Betroffene Normen\n\n{vorspann} (Fassung und Dokumentnummer aus `stand.json`):\n\n" + "\n".join(zeilen))
+    elif normen:
+        seiten_modul = sorted({s for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
+        verweis = " und ".join(f"[Module zum Gesetz]({s})" for s in seiten_modul[:2])
+        teile.append(f"## Betroffene Normen\n\nDer Text nennt keine Bestimmung einzeln; das Modul zitiert {len(normen)} Bestimmungen"
+                     + (f" ({verweis})." if verweis else "."))
+    wortlaut = befund_wortlaut(norm_dateien, [n for n in normen if "nummer" in n] if aus_text else [], koerper)
+    if wortlaut:
+        bloecke = []
+        for d in dict.fromkeys(d for d, _ in wortlaut):
+            zitate = '<div class="befund-wortlaut" markdown="1">\n\n' + "\n\n".join("> " + z for dd, z in wortlaut if dd == d) + "\n\n</div>"
+            name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
+            bloecke.append(f"<!--api-modul:{d.removesuffix('.lean')}-->\n\n{zitate}\n\n"
+                           f'<p class="quelle">Zitiert im Kopf von <a href="{d}">{html.escape(name)}</a> '
+                           f'(<a href="{quelltext_url(d)}">Quelltext</a>); Quelle: RIS, CC BY 4.0.</p>')
+        teile.append("## Wortlaut\n\n" + "\n\n".join(bloecke))
+
+    # Lean-Code
+    funde = []
+    for voll in dekl:
+        if API is None or voll not in API.modul:
+            continue
+        f = deklaration_finden(voll, API.modul[voll])
+        if f:
+            funde.append(f)
+    for modul in module:  # Typen der Lesarten, die der Code verwendet, vorneweg
+        datei = modul_datei(modul)
+        code = "\n".join(f["code"] for f in funde if f["datei"] == datei)
+        for name in reversed(lesart_typen(datei, code) if code else []):
+            voll = next((k for k in (API.kandidaten(name) if API else []) if API.modul[k] == modul), None)
+            if voll and not any(f["voll"] == voll for f in funde) and (f := deklaration_finden(voll, modul)):
+                funde.insert(0, f)
+    if funde:
+        bloecke = []
+        for f in funde:
+            kurz = f["voll"].removeprefix(f["modul"] + ".")
+            titel = (f'{BEFUND_ART.get(f["art"], f["art"])} {api_link_html(f["voll"], kurz)} '
+                     f'<span class="quelle">in {html.escape(f["modul"].removeprefix("AustrianLawLean."))} · '
+                     f'<a href="{quelltext_url(f["datei"], f["von"], f["bis"])}">Quelltext, Zeile {f["von"]}</a></span>')
+            bloecke.append(f'<div class="befund-lean"><!--api-modul:{f["datei"].removesuffix(".lean")}-->'
+                           f'<p class="satz-titel">{titel}</p>{lean_html(f["code"])}</div>')
+        saetze = sum(1 for f in funde if f["art"] in ("theorem", "lemma"))
+        erklaerung = ("Die Deklarationen, die der Text nennt, mit Docstring; bei Sätzen steht nur die Aussage, der Beweis "
+                      "(„…“) steht im Quelltext. Ein Klick auf einen Namen führt in die Doku.")
+        teile.append(f"## In Lean\n\n{erklaerung}\n\n" + "\n\n".join(bloecke))
+    else:
+        saetze = 0
+
+    # Herkunft und Stand
+    punkte = []
+    for d in dateien:
+        name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
+        titel = modul_titel(d)
+        fassung = re.search(r"[Gg]eltende Fassung am (\d{1,2}\. \w+ \d{4})", modul_kopf(d))
+        punkte.append(f"- **Belegt im Modul** [{name}]({d})" + (f": {titel}" if titel else "")
+                      + f" ([Quelltext]({quelltext_url(d)})"
+                      + (f", [Module zum Gesetz]({inhalt_seite(d, modul_seiten)})" if inhalt_seite(d, modul_seiten) else "") + ")" + (f"; Rechtsstand: geltende Fassung am {fassung.group(1)}" if fassung else ""))
+    for u in offenes_recht:
+        punkte.append(f"- **Auch gemeldet bei Offenes Recht:** [Befund {u.rsplit('/', 1)[-1]}]({u}) "
+                      "([über die Plattform](verwandte/offenes-recht.html))")
+    for r in register:
+        geklaert = re.search(r"\((geklärt durch [^)]*)\)", r["titel"])
+        satz = r["satz"].rsplit(".", 1)[-1]
+        stuetze = (f", gestützt auf {api_link_html(r['stuetze'], r['stuetze'].removeprefix('AustrianLawLean.'))}"
+                   if r["stuetze"] and API is not None and r["stuetze"] in API.modul else "")
+        normen_r = ", ".join(r["normen"])
+        punkte.append(f"- **Register der Befunde:** {html.escape(r['art'])}, „{html.escape(r['titel'])}“ ({normen_r}); "
+                      f"Satz {api_link_html(r['satz'], satz) if API is not None and r['satz'] in API.modul else f'`{satz}`'}{stuetze}"
+                      + (f". *{geklaert.group(1).capitalize()}.*" if geklaert else ""))
+    if saetze:
+        punkte.append(f"- **Stand:** {saetze} {'Satz' if saetze == 1 else 'Sätze'} im Modell bewiesen, vom Lean-Kernel geprüft "
+                      "(ohne `sorry` und eigene Axiome)")
+    elif funde:
+        punkte.append("- **Stand:** Der Text nennt Definitionen, aber keinen eigenen Satz; das Ergebnis folgt aus der Rechnung des Modells")
+    if thema.startswith("Neu"):
+        punkte.append("- **Thema:** noch nicht eingeordnet")
+    if punkte:
+        teile.append("## Herkunft und Stand\n\n" + "\n".join(punkte))
+    karte = ", ".join(dict.fromkeys(norm_name(n) for n in normen[:3])) if aus_text else ""
+    return {"md": "\n\n".join(teile), "karte": karte}
+
+
+def nor_seiten_aus(gesetze_liste: list[dict]) -> dict[str, str]:
+    """Dokumentnummer → Seite des Gesetzes im Projekt (Tabellenseiten aus `tools/gesetze_seite.py`)."""
+    aus: dict[str, str] = {}
+    for s in gesetze_liste:
+        if s.get("tiefe") == 2:
+            for nr in re.findall(r"/(NOR\d{8})/", s["md"]):
+                aus.setdefault(nr, s["rel_url"])
+    return aus
+
+
+def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
+                   nor_seiten: dict[str, str] | None = None) -> tuple[str, list[dict]]:
     """Zerlegt `site/befunde.md`: Jeder Listenpunkt „- **Titel.** Text“ unter einer Überschrift „## …“ wird
     eine Unterseite `befunde/<slug>.html`; die Übersicht behält Einleitung und Überschriften und zeigt je
-    Abschnitt Karten. Leere Abschnitte (etwa „Neu, noch nicht eingeordnet“) entfallen."""
+    Abschnitt Karten. Leere Abschnitte (etwa „Neu, noch nicht eingeordnet“) entfallen. Unter dem Text jeder Unterseite stehen
+    Normen, Wortlaut, Lean-Code, Herkunft und Stand (`befund_bausteine`)."""
     m = re.search(r"^## ", text, re.M)
     einleitung, rest = (text[:m.start()], text[m.start():]) if m else (text, "")
     uebersicht, seiten, vergeben = [einleitung.rstrip() + "\n"], [], set()
@@ -490,14 +881,19 @@ def befunde_seiten(text: str) -> tuple[str, list[dict]]:
             while slug in vergeben:
                 slug += "-2"
             vergeben.add(slug)
+            rel_url = f"befunde/{slug}.html"
+            b = befund_bausteine(titel, koerper, rel_url, thema, modul_seiten or {}, nor_seiten or {})
             zurueck = '<p class="quelle"><a href="../befunde.html">← Alle Befunde</a></p>\n\n'
-            md = (zurueck + f"# {titel}\n\n*Thema: {thema}*\n\n{koerper}\n\n"
-                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei.\n\n" + zurueck)
+            md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
+                  f"{koerper}\n\n{b['md']}\n\n"
+                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei. Keine Rechtsauskunft.\n\n" + zurueck)
             klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", koerper))
             klar = re.sub(r"\s+", " ", klar).strip()
-            kurz = klar if len(klar) <= 140 else klar[:140].rsplit(" ", 1)[0] + " …"
-            e = {"sort_key": (nr, len(karten), titel), "titel": titel, "kurz": kurz,
-                 "rel_url": f"befunde/{slug}.html", "md": md}
+            grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
+            kurz = klar if len(klar) <= grenze else klar[:grenze].rsplit(" ", 1)[0] + " …"
+            if b["karte"]:
+                kurz = f"{b['karte']} · {kurz}"
+            e = {"sort_key": (nr, len(karten), titel), "titel": titel, "kurz": kurz, "rel_url": rel_url, "md": md}
             karten.append(e)
             seiten.append(e)
         if karten:
@@ -2031,9 +2427,11 @@ def main() -> None:
     for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
     pruefungen.sort(key=lambda e: e["sort_key"])
-    befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
+    nor_seiten = nor_seiten_aus(gesetze_liste)
+    befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"),
+                                                 modul_seiten, nor_seiten)
     steuer_liste = steuern_seiten(steuer_zeilen, modul_seiten)
     if a.daten is not None:
         DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
@@ -2043,7 +2441,8 @@ def main() -> None:
         werden Übersichten mit Karten neu erzeugt, damit sie Marken statt HTML setzen."""
         zweiter = EINSCHUEBE is not None
         if quelle == "site/befunde.md":
-            text = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))[0] if zweiter else befunde_text
+            text = (befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"), modul_seiten, nor_seiten)[0]
+                    if zweiter else befunde_text)
         else:
             text = (ROOT / quelle).read_text(encoding="utf-8")
         # Übersichten nur erzeugen, wo ihr Platzhalter steht (im zweiten Durchgang setzt jede erzeugte Übersicht Einschübe)
