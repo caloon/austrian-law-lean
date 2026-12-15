@@ -1,6 +1,6 @@
 {
  "paket": "StGB-4",
- "basis": "8dceebbce622",
+ "basis": "88aa0463f0c5",
  "normen": [
   {
    "kurz": "StGB",
@@ -534,332 +534,332 @@
    ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §139",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Wilderei.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §140",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Wilderei.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §143",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/RaubErpressung.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §144",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/RaubErpressung.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §145",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/RaubErpressung.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §148",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Betrugsdelikte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §148a",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Betrugsdelikte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §149",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Betrugsdelikte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §150",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Betrugsdelikte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §151",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Betrugsdelikte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §152",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Betrugsdelikte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §153",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Untreue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §153a",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Untreue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §153b",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Untreue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §153c",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Untreue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §153d",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Untreue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §153e",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Untreue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §154",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Wucher.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §156",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §157",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §158",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §159",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §160",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §161",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §162",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §163",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Krida.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §163a",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Verbandsberichte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §163b",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Verbandsberichte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §163c",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Verbandsberichte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §163d",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Verbandsberichte.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §164",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Hehlerei.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §165",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Hehlerei.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §165a",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Hehlerei.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §167",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/TaetigeReue.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §168a",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/PyramidenspielVergabe.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §168b",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/PyramidenspielVergabe.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §168f",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/EuFinanzInteressen.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §168g",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/EuFinanzInteressen.lean"
-   ],
-   "gesichtet": []
+   ]
   },
   {
+   "gesichtet": [],
    "norm": "StGB §169",
    "gericht": "Justiz",
    "dateien": [
     "AustrianLawLean/StGB/Brandstiftung.lean"
-   ],
-   "gesichtet": []
+   ]
   }
  ],
  "importe": [
+  "AustrianLawLean/StGB/Betrugsdelikte.lean",
+  "AustrianLawLean/StGB/Brandstiftung.lean",
+  "AustrianLawLean/StGB/EuFinanzInteressen.lean",
+  "AustrianLawLean/StGB/Hehlerei.lean",
+  "AustrianLawLean/StGB/Krida.lean",
+  "AustrianLawLean/StGB/PyramidenspielVergabe.lean",
+  "AustrianLawLean/StGB/RaubErpressung.lean",
+  "AustrianLawLean/StGB/TaetigeReue.lean",
+  "AustrianLawLean/StGB/Untreue.lean",
+  "AustrianLawLean/StGB/Verbandsberichte.lean",
   "AustrianLawLean/StGB/Vermoegensrahmen.lean",
   "AustrianLawLean/StGB/Wilderei.lean",
-  "AustrianLawLean/StGB/RaubErpressung.lean",
-  "AustrianLawLean/StGB/Betrugsdelikte.lean",
-  "AustrianLawLean/StGB/Untreue.lean",
-  "AustrianLawLean/StGB/Wucher.lean",
-  "AustrianLawLean/StGB/Krida.lean",
-  "AustrianLawLean/StGB/Verbandsberichte.lean",
-  "AustrianLawLean/StGB/Hehlerei.lean",
-  "AustrianLawLean/StGB/TaetigeReue.lean",
-  "AustrianLawLean/StGB/PyramidenspielVergabe.lean",
-  "AustrianLawLean/StGB/EuFinanzInteressen.lean",
-  "AustrianLawLean/StGB/Brandstiftung.lean"
+  "AustrianLawLean/StGB/Wucher.lean"
  ],
  "readme": [
   "| [`StGB/Vermoegensrahmen.lean`](AustrianLawLean/StGB/Vermoegensrahmen.lean) | (lokale Schnittstelle, keine Norm) | `strenger_eq`, `strenger_obergrenze`, `uebersteigt_grenze_klein`, `uebersteigt_grenze_gross` |",

@@ -56,7 +56,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (es gibt keine Recht
 
 ## Nicht modelliert
 
-* @nicht-modelliert p168f/abs5/satz2: Fundstelle der Verordnung im Amtsblatt (Abkürzungszerlegung der Satzzählung), kein Rechtssatz.
 * Beteiligung, Versuch, Konkurrenzen, Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -118,7 +117,7 @@ structure Betrug where
 
 /-- § 168f Abs 1 und 2: Tatbestand. Außerhalb der Auftragsvergabe genügt die Handlung (Abs 1); innerhalb verlangt Abs 2 zusätzlich
     den Bereicherungsvorsatz.
-    @key p168f/abs1/satz1 p168f/abs1/z1 p168f/abs1/z2 p168f/abs2 p168f/abs5/satz1 -/
+    @key p168f/abs1/satz1 p168f/abs1/z1 p168f/abs1/z2 p168f/abs2 p168f/abs5 -/
 def tatbestand168f (t : Betrug) : Wertung :=
   Wertung.und t.unionsmittel
     (Wertung.und (Wertung.oder t.z1ErlangtOderZurueckbehalten t.z2Missbraeuchlich)

@@ -230,8 +230,7 @@ theorem hehlerei_privileg :
 /-- Wertgrenze des § 165 Abs 4: 50 000 Euro (in Cent). -/
 def wertgrenzeGeldwaescherei : Nat := 5000000
 
-/-- § 165 Abs 5: Kriminelle Tätigkeit (der Verweis auf die Richtlinie läuft in der Gesamtfassung über zwei Sätze).
-    @key p165/abs5/z2/satz2 -/
+/-- § 165 Abs 5: Kriminelle Tätigkeit. -/
 structure KriminelleTaetigkeit where
   /-- Höchststrafe der Tat in Monaten (Freiheitsstrafe). -/
   drohungBisMonate : Nat
@@ -249,7 +248,7 @@ structure KriminelleTaetigkeit where
 
 /-- § 165 Abs 5: Kriminelle Tätigkeiten sind mit mehr als einjähriger Freiheitsstrafe oder nach den aufgezählten Vorschriften mit
     Strafe bedrohte Handlungen, wenn sie Z 1 oder Z 2 erfüllen. Ob jemand verurteilt werden kann, ist nicht verlangt (Satz 3).
-    @key p165/abs5/satz1 p165/abs5/z1 p165/abs5/z2/satz1 p165/abs5/z2/satz3 -/
+    @key p165/abs5/satz1 p165/abs5/z1 p165/abs5/z2/satz1 p165/abs5/z2/satz2 -/
 def istKriminelleTaetigkeit (k : KriminelleTaetigkeit) : Bool :=
   (decide (12 < k.drohungBisMonate) || k.aufgezaehlteTat) &&
     (k.inlandUndRechtswidrig || (k.auslandNachOesterreichischemRecht && (k.tatortStrafbar || k.richtlinientat)))

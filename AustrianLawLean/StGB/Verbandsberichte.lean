@@ -56,8 +56,6 @@ Keine. Keine Rechtsprechung zu diesen Paragraphen gefunden.
   Modell gibt für sie keine tätige Reue (`Gelegenheit.andererBericht`). Ob das gewollt ist, sagt der Text nicht.
 * § 163d Abs 2 nennt nur § 163b Abs 1 Z 2 (Vortrag oder Auskunft in der Versammlung) und das Nachtragen verschwiegener Angaben; für
   die übrigen Fälle des § 163b gibt es keine tätige Reue.
-* Die in § 163a Abs 1 Schlussteil gesetzten Verweise (dRGBl., ABl.) zerlegen die Sätze der Gesamtfassung künstlich; das Modell
-  behandelt den Schlussteil als einen Satz.
 
 ## Befunde
 
@@ -194,7 +192,7 @@ def tatbestand163a (t : Darstellung) : Wertung :=
   Wertung.und (Wertung.ofBool (t.verband.erfasst && t.taeterkreis)) (Wertung.oder (abs1Erfuellt t) t.sonderberichtNichtErstattet)
 
 /-- § 163a Abs 1 und 3: bis zu zwei Jahren, bei börsennotiertem Verband bis zu drei Jahren.
-    @key p163a/abs3/satz1 p163a/abs3/satz2 -/
+    @key p163a/abs3 -/
 def rahmen163a (t : Darstellung) : Rahmen := if t.boerse.zugelassen then Rahmen.bis' 36 else Rahmen.bis' 24
 
 /-- § 163a: Prüfausgang. -/
