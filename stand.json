@@ -75213,6 +75213,362 @@
         "AustrianLawLean/HOG/Rente.lean"
       ],
       "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40018975",
+      "hash": "sha256:c1a73a44ccbb53c80214508b0160a13a9d80439a29426dedd0d7ab3646cbd936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 (Ziele, Geltungsbereich)"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40022310",
+      "hash": "sha256:3791819af4651f785a711be053a2febe7f79ef33d1c5945688fc3f51f0c3b2f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Grundstücksbegriff), Abs 4 (Ausländer, nur Eingabe)"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40018977",
+      "hash": "sha256:83d70580e096e920a8d02b1eeb26a97b69f0077ffc1073d3c8167b1b690b3233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 lit a bis e, Abs 2, 5, 6 (Untersagung)"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40018979",
+      "hash": "sha256:782a5416171828965bfc82fdde4351467001547be66d8081385ab1019fea96e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Vorbehaltsgebiet als Tatsache)"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40003919",
+      "hash": "sha256:bf4038cafe107a3ece2ae6b8d2bae92bde95bce77faa053100a03c8923331b26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (Freizeitwohnsitz)"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40008787",
+      "hash": "sha256:4ab29a8b3710a904536f1c1567f558e2359cebbcbb7d8f76df13669a3ec4d40d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Ziel)"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40007697",
+      "hash": "sha256:8b4d8728c3114b921c9e5451d92af348d000b6c1d6e594138e570be88ba628b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 4, Abs 2, Abs 3 Z 1, 2, 4, 5"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40016162",
+      "hash": "sha256:958fff6196b95b4a5b458d431df17679ecdf85a8c317536373008dc3dba0ec5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2, 3, 5 bis 10 (Auszug), Abs 2"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40041028",
+      "hash": "sha256:08eb649f3de432094e0f8bbded9567638206a9de4569ba5b4c699c399b19a289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1; Abs 2 (Umgehung) nicht modelliert"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40041029",
+      "hash": "sha256:200de2d48c39664ea49a8dc713e659bfc016fc948e21239e573f8fefacfc48a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Z 3 bis 9 (Auszug), Abs 2"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40041030",
+      "hash": "sha256:1959abce74aae85c92ef337ab0d3927d5206edbe29eb0b14869d4384ed2bffef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2 (Erteilung), Abs 2 (Versagung Z 1 bis 4)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40004061",
+      "hash": "sha256:59c575f147a3fcf32f06f5a404a4cd20a9e2657d44d4b48593f238fb4ccb8a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "lit a (Geltungsbereich)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40004066",
+      "hash": "sha256:6f41f92bce193ea1f2ae6acca0df4896bc53a6b7d82a2a4b68a8ca565f6d6ecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Auszug, nicht ausgewertet)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015102",
+      "hash": "sha256:46d836a2cd6f468f704b1569b14f70746a223886b1a55b65baf6afdb23132d69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 lit a bis d, Abs 2 lit a, b, c, j (Auszug), Abs 3"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40007466",
+      "hash": "sha256:f1e8fa4357880a28d39a35ea5fda9503ba820f2354a1175f23005f78a36ca1ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 lit a, b, c, k (Auszug)"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40007696",
+      "hash": "sha256:e772a361225fe2210fcbf15baefe8dda4dacefa6fa2e5d906c7eddcbc8d796f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "§ 3 (Gleichstellung, nur erwähnt; nicht ausgewertet)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40016619",
+      "hash": "sha256:cb077f5ec5380ba1d68371fec0a68710e19dde717a09149e1a3689b0209ce776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Begriff, nur erwähnt; Grundstücksbegriff als Eingabe)"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40012331",
+      "hash": "sha256:354c65c443416395ed9330b8f3097aab8d2c1ac2da2b2b9e31d329646af386e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Ziele (Kopf)"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40012332",
+      "hash": "sha256:2e2a95bf067add2acb2e859f943cca37dbe59002704195268a9827e5d7d6d612",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Geltungsbereich (Kopf)"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40041027",
+      "hash": "sha256:5c24d3c86fc444f877ed2d7623d7986659df548162cc036317251c28e23001a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Begriffe (Kopf, nur Eingabe)"
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40020308",
+      "hash": "sha256:65e1c5baf1971f0be05dc13e2dbb3ad8bc0f8bfbc5ff72ba6aecf3f573978907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40014106",
+      "hash": "sha256:753ae8cb70cd4d34e8615406acf05e77dc802cd88612126e2533df4036a0dd1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40022900",
+      "hash": "sha256:8e5299100435e49b48e7c8bca4cba5ff9aaaf5f20b741be320d4ec6d7aa6d00f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40020306",
+      "hash": "sha256:2f4679ebdecbff272abceb18bd3fe2ffffd90e6875c37a31080bd1909ba09efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Grundsaetze.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -91702,6 +92058,27 @@
       "dateien": [
         "AustrianLawLean/ABGB/ErsitzungGrundsatz.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Landesrecht, Suchworte)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean",
+        "AustrianLawLean/BglGVG/Genehmigung.lean",
+        "AustrianLawLean/NoeGVG/Genehmigung.lean",
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage am 14. 12. 2026: ein Treffer, Tirol; kein Treffer zu den vier Gesetzen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehr Freizeitwohnsitz (Suchworte)",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage am 14. 12. 2026: Treffer Vorarlberg und Tirol; keiner zu Oberösterreich"
     }
   ],
   "abdeckung": [
