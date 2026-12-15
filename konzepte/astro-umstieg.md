@@ -2,7 +2,8 @@
 
 > **Stand der Entscheidungen (15. Dezember 2026):** Entschieden (Harald): Die Webseite wird auf **Astro** umgestellt, statisch gebaut,
 > mit einer **pnpm**-Umgebung für JavaScript und TypeScript. **Python liefert die Daten**, Astro baut daraus HTML und bündelt Skripte und
-> Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Offen sind die Fragen in Abschnitt 8.
+> Daten mit Lazy Loading. Zuerst dieses Konzept, dann die Umstellung in Schritten. Die sieben Fragen aus Abschnitt 8 sind am selben Tag nach den
+> Vorschlägen entschieden.
 > **Stand der Umsetzung:** noch nichts umgesetzt; bis zum Abschluss baut `site/build.py` die Seite wie bisher.
 
 ## 0. Kurzfassung
@@ -88,9 +89,9 @@ site/*.md, site/*.json, stand.json, quellen/ ───────┤
 |---|---|---|
 | Namen in Code-Schrift gegen die API auflösen, Fehlerliste | `build.py` | **Python** (unverändert, bricht vor Astro ab) |
 | Lean-Code hervorheben, Namen im Code verlinken | Pygments in `build.py` | **Python**, als HTML-Fragment im JSON |
-| Markdown der Textseiten (`site/*.md`, Dateiköpfe der Fälle, Fragen, Befunde …) | Python-Markdown | **Python** im ersten Durchgang (HTML-Fragment); Umzug nach Astro nur, wenn es sich lohnt (Frage 8.4) |
+| Markdown der Textseiten (`site/*.md`, Dateiköpfe der Fälle, Fragen, Befunde …) | Python-Markdown | **Python** im ersten Durchgang (HTML-Fragment); Umzug nach Astro nur, wenn es sich lohnt (Entscheidung 8.4) |
 | Zählungen, Status je Paragraph, Abdeckung, Themenzuordnung | Python | **Python**, als Zahlen und Felder im JSON |
-| Seitengerüst, Menü, Inhaltsverzeichnis, Fuß | `seite()`, `menue()` | **Astro** (`Seite.astro`, `Menue.astro`); `MENUE` kommt als `menue.json` aus Python oder zieht nach `web/src/menue.ts` (Frage 8.5) |
+| Seitengerüst, Menü, Inhaltsverzeichnis, Fuß | `seite()`, `menue()` | **Astro** (`Seite.astro`, `Menue.astro`); `MENUE` kommt als `menue.json` aus Python (Entscheidung 8.5) |
 | Tabellen (Gesetze, Paragraphen, Steuern, Grundrechte, Richtlinien, Module) | HTML-Zeichenketten in vier Dateien | **Astro**: eine Komponente `Tabelle.astro` mit Spaltenbeschreibung (Sortierart, Filter, Einheit) |
 | Übersichtskarten (Themen, Fälle, Fragen, Spannungen, Fehler) | `uebersicht_karten_html` | **Astro** (`Karten.astro`) aus Daten |
 | Umfangskarte (Treemap) | `tools/umfang_karte.py` schreibt HTML, JS und Daten in eine Seite | Rechnen (Squarify, Abdeckung) in **Python** → `umfang.json`; Zeichnen und Zoomen als **TS-Insel**, Daten nachgeladen |
@@ -171,7 +172,7 @@ Zahlen zum Vergleich misst U2 (Bytes JS je Seite vorher und nachher).
   `gesetze/abgb/zwoelftes-hauptstueck-….html` prüft U1 das ausdrücklich).
 * Heute sind alle Links **relativ** (`basis = "../"`), die Seite läuft unter jedem Pfad. Astro baut wurzelrelative Links mit `base`
   (`/austrian-law-lean/`). Das passt zu GitHub Pages; lokal heißt es `pnpm preview` statt Dateien direkt zu öffnen. Ob relative
-  Links mit vertretbarem Aufwand gehen (eigener Helfer `href()`), klärt U1 (Frage 8.3).
+  Links mit vertretbarem Aufwand gehen (eigener Helfer `href()`), klärt U1 (Entscheidung 8.3).
 * Die Weiterleitung `dot.html` → `diagramme/ablaeufe.html` bleibt (Astro `redirects` oder eine kleine Seite).
 * `docs/` und `leanviz/` werden nach dem Astro-Bau in `dist/` kopiert (nicht über `public/`, das wäre bei Tausenden Dateien langsam);
   `docs_lokal` läuft danach wie heute.
@@ -186,7 +187,7 @@ Zahlen zum Vergleich misst U2 (Bytes JS je Seite vorher und nachher).
 * **Astro 7** (heute 7.5.1), **TypeScript**, `@astrojs/check` für die Typprüfung. Sonst nichts im ersten Durchgang. Versionen exakt
   festgelegt (`save-exact`), `pnpm-lock.yaml` eingecheckt, in CI `pnpm install --frozen-lockfile`.
 * **Lieferkette klein halten:** pnpm führt Installationsskripte von Paketen nur für ausdrücklich erlaubte Pakete aus
-  (`onlyBuiltDependencies`, etwa `esbuild`); neue Paketversionen erst nach einer Wartezeit (`minimumReleaseAge`, Frage 8.6).
+  (`onlyBuiltDependencies`, etwa `esbuild`); neue Paketversionen erst nach einer Wartezeit (`minimumReleaseAge`, Entscheidung 8.6).
   Jede neue Abhängigkeit braucht eine Zeile Begründung im PR.
 * **Bilder:** Die Seite optimiert keine Bilder. Astro nimmt dafür standardmäßig `sharp`; U1 prüft, ob der Durchreich-Dienst ohne `sharp`
   genügt, damit keine native Bibliothek installiert werden muss.
@@ -251,18 +252,18 @@ Jeder Schritt ist ein eigener PR mit grünem Gate. Bis U5 veröffentlicht weiter
 * **Wurzelrelative Links** binden die Seite an den Pfad `/austrian-law-lean/`. Ein Umzug auf eine eigene Domain ist eine Zeile in
   `astro.config.mjs`, das Öffnen einzelner Dateien ohne Server geht aber nicht mehr (8.3).
 
-## 8. Offene Entscheidungen (für Harald)
+## 8. Entscheidungen (15. 12. 2026, Harald: alle sieben nach Vorschlag)
 
-1. **Node-Version:** Vorschlag Node 24 LTS (lokal schon da, in CI über `setup-node`).
-2. **Ort des Astro-Projekts:** Vorschlag `web/` (Abschnitt 3c). Alternative: Wurzel des Repositorys.
-3. **Relative oder wurzelrelative Links:** Vorschlag wurzelrelativ mit `base`, wie Astro es vorsieht; relative Links nur, wenn U1 zeigt,
-   dass ein kleiner Helfer genügt.
-4. **Markdown der Textseiten:** Vorschlag im ersten Durchgang in Python lassen (API-Auflösung, Pygments, RIS-Links hängen daran, und
-   Astro 7 hat die Markdown-Verarbeitung gerade gewechselt); später neu entscheiden.
-5. **Menü (`MENUE`):** in Python lassen (der Bau prüft heute, dass jede Hauptseite genau einmal darin steht) oder nach TypeScript ziehen.
-   Vorschlag: in Python lassen, als `menue.json`, bis U5.
-6. **Wartezeit für neue npm-Versionen** (`minimumReleaseAge`): Vorschlag sieben Tage.
-7. **Gleichstand-Prüfung:** blockierend ab wann? Vorschlag: ab U3 blockierend für Seiten, die schon sauber sind.
+1. **Node-Version:** Node 24 LTS (lokal schon da, in CI über `setup-node`).
+2. **Ort des Astro-Projekts:** `web/` (Abschnitt 3c), nicht die Wurzel des Repositorys.
+3. **Links:** wurzelrelativ mit `base`, wie Astro es vorsieht; relative Links nur, wenn U1 zeigt, dass ein kleiner Helfer genügt.
+   Einzelne Dateien lassen sich dann ohne Server nicht mehr öffnen (`pnpm vorschau`).
+4. **Markdown der Textseiten:** im ersten Durchgang in Python (API-Auflösung, Pygments, RIS-Links hängen daran, und Astro 7 hat die
+   Markdown-Verarbeitung gerade gewechselt); später neu entscheiden.
+5. **Menü (`MENUE`):** bleibt in Python (der Bau prüft dort, dass jede Hauptseite genau einmal darin steht) und kommt als `menue.json`,
+   mindestens bis U5.
+6. **Wartezeit für neue npm-Versionen** (`minimumReleaseAge`): sieben Tage.
+7. **Gleichstand-Prüfung:** ab U3 blockierend für Seiten, die schon sauber sind; davor listet sie nur.
 
 ## 9. Was in DEVELOPMENT.md und AGENTS.md geändert wird
 
