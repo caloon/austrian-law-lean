@@ -76,3 +76,23 @@ verify/check_astro.sh                                # alles zusammen samt Typpr
 **Entscheidung (15. 12. 2026, Harald):** Listen und Tabellen (zum Beispiel die Modultabellen unter `inhalt/`, `gesetze/alle.html`, `spannungen.html`) werden nicht nach Länge in Teile zerlegt. Getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz, Thema). Der Größenwächter gibt für sie keinen Hinweis (`OHNE_HINWEIS` in `verify/check_seitengroesse.py`, AGENTS.md 3b).
 
 **Offen:** Eine bessere Einteilung der Liste aller Gesetze (kleine, gleichartige Gesetze zu Gruppenseiten bündeln, bei räumlichem Bezug mit Österreich-Karte). Noch nicht umgesetzt.
+
+## Satzabdeckung als Prüfung, Hinweise und gemeinsamer Mutationstest
+
+**Entscheidung (15. 12. 2026, Harald):** Was bisher von Hand geprüft wurde (ist jeder Satz eines Paragraphen modelliert oder bewusst
+ausgelassen, stimmen Zitate von Rechtssätzen, gibt es den genannten Modulverweis, töten die Sätze die üblichen Mutanten), prüfen Werkzeuge.
+Keine Prüfung fällt weg; gewonnen wird nur Handarbeit. Einzelheiten in AGENTS.md 3d.
+
+* **Schlüssel der Stellen:** übernommen aus dem öffentlich dokumentierten Schema von offenesrecht.at
+  (`<Gesetzesnummer>/p<Nr>/abs<N>/z<N>/lit<x>`, `s<N>` Schlussteil, `t1` ungegliederter Text), damit Abdeckung und Verweise mit dortigen
+  Schlüsseln vergleichbar sind. Wir übernehmen nur das Format, keinen Code. Unsere Erweiterung ist die Satzebene `/satz<M>`; die Zerlegung
+  in Sätze ist eine Heuristik (Abkürzungen, Ordnungszahlen) und daher nur eine Warnung, die Absatzebene ist scharf.
+  `tools/saetze.py --offenes-recht` vergleicht auf Wunsch mit der dortigen Zerlegung (zwischengespeichert, nie im Gate, das ohne Netz läuft).
+* **Opt-in:** Die Spalte `stellen` gilt nur für Module mit Tags, damit der Bestand nicht auf einmal nachgezogen werden muss. Neue Pakete
+  tragen Tags; ältere Module bekommen sie bei der nächsten Vertiefung.
+* **Hinweise statt Regeln, wo es Heuristik ist:** `tools/hinweise.py` bricht nur bei eindeutigen Fehlern ab (Verweis ins Leere, Zitat nicht
+  im Text, Gerüst-Marke); Umkehrschluss, wirkungslose Parameter und Namen sind Hinweise für Autor und Review.
+* **Zitate offline im Gate:** `verify/zitate_gate.py` prüft alle Wortlaut-Zitate gegen den lokalen Zwischenspeicher. Der Bestand älterer
+  Abweichungen (meist sinngemäß wiedergegebene Rechtsprechung in „…“) steht in `verify/zitate_bestand.json` und darf nur schrumpfen.
+* **Mutationstest:** ein Werkzeug (`tools/mutiere.py`) mit festen Mutationsarten statt eigener Skripte je Review. Kriterium: Ein Mutant,
+  der schon eine Definition bricht, zählt nicht als getötet.
