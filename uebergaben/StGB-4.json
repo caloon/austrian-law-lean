@@ -1,0 +1,879 @@
+{
+ "paket": "StGB-4",
+ "basis": "8dceebbce622",
+ "normen": [
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "139",
+   "dokumentnummer": "NOR12029683",
+   "hash": "sha256:fd9153b73fafc2b1d847e11c3b7d0da26517466345ca2eb343e4432d2d4ff2f3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wilderei.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "140",
+   "dokumentnummer": "NOR12029684",
+   "hash": "sha256:207237a262f855aa26c69dea699dd803cbf9c15f1622ddce746e57098247486b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wilderei.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "143",
+   "dokumentnummer": "NOR40177263",
+   "hash": "sha256:df2c2d25de667a577eb0bd630753e1052c608181fc0c2f318a75d193dd0e7b0a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/RaubErpressung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "144",
+   "dokumentnummer": "NOR12029688",
+   "hash": "sha256:c57846d1aefe39549e69bf62dab510da8c2e31038f824e2ac35ca487a4dccdf6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/RaubErpressung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "145",
+   "dokumentnummer": "NOR12029689",
+   "hash": "sha256:a30ac4fce24552eb12dd7b440a895808b9bd08689690adff850e595bd617e4b0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/RaubErpressung.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "148",
+   "dokumentnummer": "NOR40173655",
+   "hash": "sha256:363a7f1fa1927d1235ab556404210753bd4e8458b74557495a0008549d3f8680",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "148a",
+   "dokumentnummer": "NOR40239800",
+   "hash": "sha256:84d81094d6fc66577c7a7262e5a18a69568617a210005d08e7d24bbff328ab6f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "149",
+   "dokumentnummer": "NOR12029694",
+   "hash": "sha256:46df0d441fda1685fc6326b080bf7897feb6eb618d6d648825455106f5b65c0d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "150",
+   "dokumentnummer": "NOR40114223",
+   "hash": "sha256:26b426666becd19849498c5a87da5519b0c302c25aaefb24d43e0ae518feb3e2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "151",
+   "dokumentnummer": "NOR12029696",
+   "hash": "sha256:8c6a6bb3c2f3a0df41ec435506cb8b033a82d90a931bb44d90189b732d360a82",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "152",
+   "dokumentnummer": "NOR40173657",
+   "hash": "sha256:7565360b01fef44236526d2af93aa1d1bd216a5e631782e2d9b6b72fd05418d8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "153",
+   "dokumentnummer": "NOR40177265",
+   "hash": "sha256:c719dbc9fb6e26c3c57c43bd174d888e0f4ee43457ece2280dd998d2b5ff01df",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "153a",
+   "dokumentnummer": "NOR40173659",
+   "hash": "sha256:847d89929299f644399451223a1bde57d51f3cc17d808e1dea5e2c7928652d10",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "153b",
+   "dokumentnummer": "NOR40219964",
+   "hash": "sha256:2b4e09a99467e0262f45d4aa3d9a8ecece3944ca86d6cbfa96677f04839e5a35",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "153c",
+   "dokumentnummer": "NOR40173661",
+   "hash": "sha256:7efeaf544582788f5b431e657bb1aa5759f1b9d9588a9473a5b1d5da640d100b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "153d",
+   "dokumentnummer": "NOR40173662",
+   "hash": "sha256:a90783578b83987e43b8becd115848cf1481d7df0397ba66b4ffa1922614f9f8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "153e",
+   "dokumentnummer": "NOR40110124",
+   "hash": "sha256:d70a2583804a924d443b1d4a2854635f4c25390cfaf4c327a9c845a51249c085",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "154",
+   "dokumentnummer": "NOR40173663",
+   "hash": "sha256:4b6588ca726e3e22f52df946f665cd6e501179b4d4f7f93c769178c15faa73ee",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wucher.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "155",
+   "dokumentnummer": "NOR40173664",
+   "hash": "sha256:6ee19145cc095e85994b054b0b4027b93ca6bf3e469c8818f612ea3cb02ae08d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Wucher.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "156",
+   "dokumentnummer": "NOR40173665",
+   "hash": "sha256:ce1bc21f0bb622d62eb2fd63979dd9022dd08a6ec2cb6d82e2835cd1ee6d1503",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "157",
+   "dokumentnummer": "NOR12029703",
+   "hash": "sha256:ae61a4b2219f0a00fcf4bc5bc06ddf55035a34f007b16e106577a1893642c6a0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "158",
+   "dokumentnummer": "NOR12029704",
+   "hash": "sha256:f8799b7a4c84909d7818e511efd685b504508daf0e4da95baa9dcb1024c4b0eb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "159",
+   "dokumentnummer": "NOR40173666",
+   "hash": "sha256:8bbb9603c0bc63e635eab0abbd1a2ba26679d683fb3c6f1c4d41811e0c52555b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "160",
+   "dokumentnummer": "NOR40173667",
+   "hash": "sha256:5e832feea800056e7604d6361816c8e0d836773b5073d2f5b42589288d772f69",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "161",
+   "dokumentnummer": "NOR40110125",
+   "hash": "sha256:43303af86e387432be5823a1bf5434ba3943e783b50c535c4e8fdba0ca2e2989",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "162",
+   "dokumentnummer": "NOR40173668",
+   "hash": "sha256:7569e8d8fe28f61bf656dab31e02cd4df3983816b062b3419fda01a2d7b1b432",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "163",
+   "dokumentnummer": "NOR12029709",
+   "hash": "sha256:aee1bf3b88f13c949c7ddc48f66cfba613625cfa543ede6965a94e4de7c70d73",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "163a",
+   "dokumentnummer": "NOR40173741",
+   "hash": "sha256:d623a70c9e6d5d7a056ae5cf50760513bc356f3a54c58a3ce18f83ee1385bbc4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "163b",
+   "dokumentnummer": "NOR40173742",
+   "hash": "sha256:431845f649074057ec3b2ed3c010fd76a3e68065cd0662f8c488ab99c5a81c4f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "163c",
+   "dokumentnummer": "NOR40173743",
+   "hash": "sha256:04550ee200a028f068e377a5700b8704a86032d19a68da4f3a2e0bac8197b212",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "163d",
+   "dokumentnummer": "NOR40173744",
+   "hash": "sha256:6b495c4ef644f72f17aaa717f9b59b9acdb110cbd55cc2c2640b5cb177cceac9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "164",
+   "dokumentnummer": "NOR40173669",
+   "hash": "sha256:760c9804d923ac6beed5c23d41ee244d51750f78652f02749b0565ab07ce38fa",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hehlerei.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "165",
+   "dokumentnummer": "NOR40235982",
+   "hash": "sha256:e8359a9719f1ea40e90ce50ea3e0e57066de7f6a29d21e0c9c3d1f83da105e17",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hehlerei.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "165a",
+   "dokumentnummer": "NOR12036318",
+   "hash": "sha256:9f15d8f1e8a1698b65bee44ee21bd616eafafc01207e0585bf9d9a3d3196ec74",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Hehlerei.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "167",
+   "dokumentnummer": "NOR40177267",
+   "hash": "sha256:6071c2280ead14ff47ce0abacd16f7684ac4b5c31f710ed4e2e5609cef721074",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/TaetigeReue.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "168a",
+   "dokumentnummer": "NOR12039051",
+   "hash": "sha256:39f2f0a76a2ca6729009aee05fe9738159f0d4a1b9a1b00a498caaedde4fe7c9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/PyramidenspielVergabe.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "168b",
+   "dokumentnummer": "NOR40029499",
+   "hash": "sha256:9bb2fc2439b9559256a408fd4d3512e368d590ca1f3e9057d9bee1e7a843d997",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/PyramidenspielVergabe.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "168f",
+   "dokumentnummer": "NOR40234380",
+   "hash": "sha256:cd3562ef3e50a93b2fa11a0c27a3513baf3d9ba5b30bf4d582de76f94b48922f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/EuFinanzInteressen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "168g",
+   "dokumentnummer": "NOR40234377",
+   "hash": "sha256:bbe2171e1659b9daff5021d36edd922ca504aacc73bd89ec3a70f8ddada4d867",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/EuFinanzInteressen.lean"
+   ]
+  },
+  {
+   "kurz": "StGB",
+   "gesetzesnummer": "10002296",
+   "art": "§",
+   "nummer": "169",
+   "dokumentnummer": "NOR40173671",
+   "hash": "sha256:cd559c98ed6bbbd50b61e85393f0ed5c126eb337b720d24b62c268418fe7ca9c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/StGB/Brandstiftung.lean"
+   ]
+  }
+ ],
+ "judikatur": [
+  {
+   "gesichtet": [],
+   "norm": "StGB §155",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/FahrlaessigeToetung.lean",
+    "AustrianLawLean/StGB/Wucher.lean"
+   ]
+  },
+  {
+   "norm": "StGB §139",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Wilderei.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §140",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Wilderei.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §143",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/RaubErpressung.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §144",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/RaubErpressung.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §145",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/RaubErpressung.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §148",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §148a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §149",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §150",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §151",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §152",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Betrugsdelikte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §153",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §153a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §153b",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §153c",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §153d",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §153e",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Untreue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §154",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Wucher.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §156",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §157",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §158",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §159",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §160",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §161",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §162",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §163",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Krida.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §163a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §163b",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §163c",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §163d",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Verbandsberichte.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §164",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Hehlerei.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §165",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Hehlerei.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §165a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Hehlerei.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §167",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/TaetigeReue.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §168a",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/PyramidenspielVergabe.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §168b",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/PyramidenspielVergabe.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §168f",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/EuFinanzInteressen.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §168g",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/EuFinanzInteressen.lean"
+   ],
+   "gesichtet": []
+  },
+  {
+   "norm": "StGB §169",
+   "gericht": "Justiz",
+   "dateien": [
+    "AustrianLawLean/StGB/Brandstiftung.lean"
+   ],
+   "gesichtet": []
+  }
+ ],
+ "importe": [
+  "AustrianLawLean/StGB/Vermoegensrahmen.lean",
+  "AustrianLawLean/StGB/Wilderei.lean",
+  "AustrianLawLean/StGB/RaubErpressung.lean",
+  "AustrianLawLean/StGB/Betrugsdelikte.lean",
+  "AustrianLawLean/StGB/Untreue.lean",
+  "AustrianLawLean/StGB/Wucher.lean",
+  "AustrianLawLean/StGB/Krida.lean",
+  "AustrianLawLean/StGB/Verbandsberichte.lean",
+  "AustrianLawLean/StGB/Hehlerei.lean",
+  "AustrianLawLean/StGB/TaetigeReue.lean",
+  "AustrianLawLean/StGB/PyramidenspielVergabe.lean",
+  "AustrianLawLean/StGB/EuFinanzInteressen.lean",
+  "AustrianLawLean/StGB/Brandstiftung.lean"
+ ],
+ "readme": [
+  "| [`StGB/Vermoegensrahmen.lean`](AustrianLawLean/StGB/Vermoegensrahmen.lean) | (lokale Schnittstelle, keine Norm) | `strenger_eq`, `strenger_obergrenze`, `uebersteigt_grenze_klein`, `uebersteigt_grenze_gross` |",
+  "| [`StGB/Wilderei.lean`](AustrianLawLean/StGB/Wilderei.lean) | §§ 139, 140 StGB | `verfolgung139_unabhaengig_vom_tatbestand`, `rahmen140_immer_verbrechen`, `gewaltWilderer_folge`, `gewaltWilderer_ohne_beuteabsicht` |",
+  "| [`StGB/RaubErpressung.lean`](AustrianLawLean/StGB/RaubErpressung.lean) | §§ 143, 144, 145 StGB, OGH RS0093928, RS0081899, RS0093914, RS0094191, RS0094036, RS0128224, RS0090945, RS0131845 | `schwererRaub_immer_verbrechen`, `rahmen143_folge_monoton`, `schwererRaub_ohne_qualifikation`, `schwererRaub_waffe` |",
+  "| [`StGB/Betrugsdelikte.lean`](AustrianLawLean/StGB/Betrugsdelikte.lean) | §§ 148, 148a, 149, 150, 151, 152 StGB, OGH RS0092444, RS0130850, RS0090687, RS0094708, RS0090968, RS0120530, RS0094263, RS0094395 | `gewerbsmaessigerBetrug_grenze`, `gewerbsmaessigerBetrug_gewerbsmaessigkeit`, `datenverarbeitung_stufen`, `datenverarbeitung_unmittelbarkeit` |",
+  "| [`StGB/Untreue.lean`](AustrianLawLean/StGB/Untreue.lean) | §§ 153, 153a, 153b, 153c, 153d, 153e StGB, OGH RS0094545, RS0094733, RS0094595, RS0130418, RS0105921, RS0094836, RS0094723, RS0094387 | `untreue_stufen`, `untreue_wissentlich`, `geschenkannahme_pruefung`, `foerderungsmissbrauch_stufen` |",
+  "| [`StGB/Wucher.lean`](AustrianLawLean/StGB/Wucher.lean) | §§ 154, 155 StGB, OGH RS0016896, RS0016875, RS0016874, RS0094571, RS0089583, RS0094573, RS0038793, RS0096842 | `geldwucher_gewerbsmaessig`, `geldwucher_vollendung`, `geldwucher_schwaeche`, `geldwucher_forderungsverwertung` |",
+  "| [`StGB/Krida.lean`](AustrianLawLean/StGB/Krida.lean) | §§ 156 bis 163 StGB, OGH RS0118270, RS0115184, RS0128147, RS0095308, RS0128145, RS0120085, RS0094773, RS0094690 | `taeter_genau_eine_norm`, `leitender_angestellter_gleich`, `krida_stufe_grenze`, `krida_ohne_krise` |",
+  "| [`StGB/Verbandsberichte.lean`](AustrianLawLean/StGB/Verbandsberichte.lean) | §§ 163a bis 163d StGB | `verband_erfasst`, `darstellung_rahmen`, `sonderbericht_abs2`, `taetigeReue_bericht` |",
+  "| [`StGB/Hehlerei.lean`](AustrianLawLean/StGB/Hehlerei.lean) | §§ 164, 165, 165a StGB, OGH RS0120218, RS0119272, RS0094947, RS0095357, RS0091358, RS0090397, RS0090384, RS0094974 | `hehlerei_stufen`, `hehlerei_vortat`, `hehlerei_privileg`, `kriminelleTaetigkeit_grenze` |",
+  "| [`StGB/TaetigeReue.lean`](AustrianLawLean/StGB/TaetigeReue.lean) | § 167 StGB, OGH RS0095085, RS0095070, RS0095274, RS0112227, RS0095387, RS0095360, RS0095524, RS0095505 | `katalog_grenzen`, `reue_pruefung`, `selbstanzeige_erlag`, `reue_verpflichtung` |",
+  "| [`StGB/PyramidenspielVergabe.lean`](AustrianLawLean/StGB/PyramidenspielVergabe.lean) | §§ 168a, 168b StGB, OGH RS0134721, RS0134720, RS0134601, RS0107038, RS0131862 | `pyramide_ausnahmen`, `pyramide_foerdern`, `pyramide_schwer`, `absprache_aufhebung` |",
+  "| [`StGB/EuFinanzInteressen.lean`](AustrianLawLean/StGB/EuFinanzInteressen.lean) | §§ 168f, 168g StGB | `stufe_grenzen`, `stufe_vereinigung`, `betrug168f_abs1_abs2`, `betrug168f_stufen` |",
+  "| [`StGB/Brandstiftung.lean`](AustrianLawLean/StGB/Brandstiftung.lean) | § 169 StGB, OGH RS0094944, RS0094826, RS0105885, RS0094987, RS0090314, RS0133325, RS0094956, RS0094899 | `brand_abs1`, `brand_abs2`, `brand_folgen` |"
+ ]
+}
