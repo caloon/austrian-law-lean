@@ -112,7 +112,7 @@ structure Schuld where
 def Schuld.wirksam (s : Schuld) : Wertung :=
   und s.uebrige (oder (nicht s.irrtum) (oder s.nichtBekanntGemacht s.irrtumSonstVorzuwerfen))
 
-/-- Die Normen dieses Moduls, für die § 183a (Abs 1 oder Abs 2) und § 183b gelten oder nicht gelten. -/
+/-- Die Normen dieses Moduls, für die § 183b gilt oder nicht gilt. -/
 inductive Norm where
   | n180 | n181 | n181a | n181b | n181c12 | n181c3 | n181d | n181e | n181f | n181g | n181h | n181i | n182 | n183
   deriving DecidableEq, Repr

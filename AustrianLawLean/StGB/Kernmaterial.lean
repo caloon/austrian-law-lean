@@ -35,7 +35,7 @@ radioaktive Stoffe, Strahleneinrichtungen, „entstehen kann“, gewerbsmäßig)
 
 ## Spannungen
 
-Keine belegten. Der Wortlaut von § 177b Abs 4 Satz 2 („Hat die Tat eine der im § 169 Abs. 3 genannten Folgen“) lässt offen, welche Tat gemeint ist
+Keine belegten. Der Wortlaut von § 177b Abs 4 Satz 2 und § 177c Abs 2 Satz 2 („Hat die Tat eine der im § 169 Abs. 3 genannten Folgen“, bei § 177c Abs 2 Satz 2 mit § 170 Abs. 2) lässt offen, welche Tat gemeint ist
 (siehe Befunde, Annahmen); eine Rechtsprechung dazu liegt nicht vor.
 
 ## Befunde
@@ -46,7 +46,7 @@ Keine belegten. Der Wortlaut von § 177b Abs 4 Satz 2 („Hat die Tat eine der i
 * **Fahrlässig nie strenger (`fahrlaessig_nie_strenger`):** § 177c hat in jeder Stufe eine niedrigere Obergrenze als § 177b.
 * **Die Grenze von 50 000 Euro (`abs2_grenze_50000`):** „übersteigt“ ist streng: genau 50 000 Euro Beseitigungsaufwand genügen für Abs 2 Z 4 nicht, ein Cent mehr genügt.
 * **Vergehen und Verbrechen (`verbrechen_oder_vergehen`):** Abs 1 und 2 des § 177b (drei Jahre) sind noch Vergehen, Abs 3 (fünf Jahre) ist ein Verbrechen.
-* **Annahmen:** Alle Merkmale sind Wertungen (Voreinstellung `offen`); der Vorsatz ist ein Parameter (§ 7 Abs 1), bei § 177a Abs 2 das Wissen. „Die Tat“ in § 177b Abs 4 Satz 2 und § 177c Abs 2 Satz 2 ist wie in §§ 180 bis 181e ein Parameter (`FolgenBezug`, `folgenBezug_lesarten`): die Grundtat oder nur die Tat nach Satz 1 mit Erfolg; die Sätze
+* **Annahmen:** Alle Merkmale sind Wertungen (Voreinstellung `offen`); der Vorsatz ist ein Parameter (§ 7 Abs 1), bei § 177a Abs 2 das Wissen. „Die Tat“ in § 177b Abs 4 Satz 2 und § 177c Abs 2 Satz 2 ist wie in §§ 180 bis 181e ein Parameter (`FolgenBezug`, `folgenBezug_lesarten`): die Grundtat (bei § 177b Abs 4 Satz 2 die Handlung nach Abs 1 oder 2, nicht nach Abs 3, wie Abs 4 Satz 1 sagt; Wortlautfrage: ob Abs 3 zur Grundtat zählt, ist nicht entschieden, das Modell folgt dem Wortlaut des Abs 4 Satz 1) oder nur die Tat nach Satz 1 mit Erfolg; die Sätze
   `beurteile177b_stufen` und `beurteile177c_stufen` gehen von der Tat mit Erfolg aus. § 177c Abs 1 wird auf alle Handlungen des § 177b Abs 1 bis 3 bezogen, einschließlich der gewerbsmäßigen nach Abs 3 Satz 2, wie der Wortlaut
   sagt („Abs. 1, 2 oder 3“). Die Fahrlässigkeit ist eine einzige Wertung (keine Lesarten wie in §§ 170, 174; dazu liegt keine Rechtsprechung vor).
 
@@ -317,6 +317,19 @@ theorem folgenBezug_lesarten :
     beurteile177b .anErfolg u .ja e f = .strafbar (Rahmen.bis' 36) ∧
     beurteile177c .anTat u .ja e f = .strafbar (Rahmen.vonBis 6 60) ∧
     beurteile177c .anErfolg u .ja e f = .strafbar (Rahmen.bisOderGeld 12 720) := by decide
+
+/-- **Satz (Zweige von `.anTat`):** Als „Grundtat“ des § 177b Abs 4 Satz 2 zählen die Handlungen des Abs 1 und des Abs 2, nicht die des Abs 3 (Abs 4 Satz 1 nennt „Abs. 1 oder 2“);
+    bei § 177c Abs 2 Satz 2 zählt jede Handlung des § 177b Abs 1 bis 3. -/
+theorem folgenBezug_zweige :
+    let u2 : Umgang := { beispielUmgangAbs2 with gefahr := { beispielUmgangAbs2.gefahr with leibLebenGesundheit := .ja } }
+    let u3 : Umgang := { beispielUmgang with umgangKernmaterial := .nein, umgangRadioaktiveStoffe := .ja, zugaenglichMassenvernichtung := .ja }
+    let e : Umwelterfolg := ⟨.nein, .nein, .nein, none⟩
+    let f : Folgen := { keineFolgen with todGroesserZahl := .ja }
+    beurteile177b .anTat u2 .ja e f = .strafbar (Rahmen.vonBis 120 240) ∧
+    beurteile177b .anTat u3 .ja e f = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177c .anTat u2 .ja e f = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177c .anTat u3 .ja e f = .strafbar (Rahmen.vonBis 6 60) ∧
+    beurteile177c .anErfolg u3 .ja e f = .strafbar (Rahmen.bisOderGeld 12 720) := by decide
 
 /-- **Satz:** Ist eine strengere Stufe offen, bleibt der Ausgang offen (nicht der Grundrahmen). -/
 theorem beurteile177b_offene_stufe :

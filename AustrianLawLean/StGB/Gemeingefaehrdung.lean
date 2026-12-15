@@ -668,7 +668,7 @@ theorem besondere_handlung_schliesst_176_aus (g : Gemeingefahr) (h : g.durchHand
     vorsaetzlich176 g v = .nichtErfuellt := by
   simp [vorsaetzlich176, Gemeingefahr.tatbestand176, h, und, nicht, Stufenrahmen.beurteile, Stufenrahmen.beurteileStufe]
 
-/-- **Satz (Subsidiarität in § 177):** Eine Handlung nach §§ 170, 172, 174 schließt § 177 aus; die für § 176 genannten Handlungen tun das nicht. -/
+/-- **Satz (Subsidiarität in § 177):** Eine Handlung nach §§ 170, 172, 174 schließt § 177 aus (die Abgrenzung zu den Handlungen des § 176 zeigt `tatbestaende_und`). -/
 theorem besondere_handlung_schliesst_177_aus (l : Lesart) (g : Gemeingefahr) (h : g.durchHandlung170_172_174 = .ja) (f : Fahrlaessigkeit) :
     fahrlaessig177 l g f = .nichtErfuellt := by
   simp [fahrlaessig177, Gemeingefahr.tatbestand177, h, und, nicht, Stufenrahmen.beurteile, Stufenrahmen.beurteileStufe]

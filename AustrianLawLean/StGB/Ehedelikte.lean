@@ -192,6 +192,13 @@ theorem verfolgung_nur_auf_verlangen :
     { e with vorsatz := .nein }.beurteile .nein = .nichtErfuellt ∧
     { e with nichtigOderAufgehoben := .nein }.beurteile .nein = .derzeitNichtStrafbar (Rahmen.bisOderGeld 12 720) := by decide
 
+/-- **Satz (Mischfälle mit offenem Grund):** Ist die Bedingung des Satzes 1 offen, bleibt der Ausgang offen, auch wenn das Verlangen feststehend fehlt; ist der
+    Vorsatz offen, bleibt er offen, auch wenn die Bedingung feststehend fehlt (feststehend schlägt offen gilt hier nur für fehlende Handlung oder Vorsatz). -/
+theorem ehetaeuschung_mischfaelle :
+    let e : Ehetaeuschung := ⟨.verschweigen, .ja, .nein, .ja, .ja⟩
+    { e with nichtigOderAufgehoben := .offen }.beurteile .nein = .offen ∧
+    { e with vorsatz := .offen, nichtigOderAufgehoben := .nein }.beurteile .nein = .offen := by decide
+
 /-- **Satz (§ 17):** Beide Delikte sind Vergehen; § 192 mit drei Jahren liegt genau auf der Grenze. -/
 theorem vergehen_grenzen :
     deliktsart true rahmen192.strafdrohung = .vergehen ∧ deliktsart true rahmen193.strafdrohung = .vergehen ∧
