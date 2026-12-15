@@ -256,14 +256,16 @@ prüfbar und aussagekräftig** ist:
      welche Stellen nirgends erwähnt sind.
    * **`tools/hinweise.py`** (Gate-Spalte `hinweise`, Ausgang ≠ 0 nur bei Fehlern): Fehler sind Modulverweise in Kommentaren, die es nicht gibt,
      Zitate in »…« nach einer Rechtssatz- oder ECLI-Nummer, die nicht im zwischengespeicherten Text stehen (`tools/rechtsprechung.py`), und
-     stehen gebliebene Gerüst-Marken `UNGELESEN`/`ZUORDNEN`. Nur Hinweise (zum Lesen, nicht zum Abarbeiten): Umkehrschluss mit `false` statt
+     stehen gebliebene Gerüst-Marken `UNGELESEN`/`ZUORDNEN`, ECLI und Geschäftszahlen hinter einer RS-Nummer, die nicht zum gespeicherten
+     Rechtssatz gehören (ein Datum, das zu keiner Geschäftszahl der Kette passt, ist nur ein Hinweis). Nur Hinweise (zum Lesen, nicht zum Abarbeiten): Umkehrschluss mit `false` statt
      `none`/`.offen`, wirkungslose Parameter (`let _ := …`), Namen, die nicht zum Ergebnis passen.
    * **`tools/paket_vorbereiten.py <Nr> --pakete <Liste> --aus <Verzeichnis>`** schreibt (direkt in `<Verzeichnis>`) vor der Arbeit an
      einem Paket die Liste der Stellen, die Rechtsprechung je Paragraph (`rechtsprechung.md`, Wortlaut der Rechtssätze), Modulköpfe mit
      wörtlichen Zitaten und je Stelle einem `@nicht-modelliert …: ZUORDNEN` sowie eine Prüfung der Namen gegen alle Zweige. Die Marken müssen
      vor dem Commit ersetzt sein. Fehlt ein Text (auch nach dem Holen vom RIS; `--offline`: nicht holen), steht `TEXT FEHLT` und der Lauf
      endet mit Exit 1. Übergangsbestimmungen aus Änderungsgesetzen werden je Gesetz zu `Uebergang<Jahr>` gruppiert; ihre Rechtsprechung
-     steht als „nicht abgefragt“ mit Grund (das RIS führt sie nicht unter „ABGB Art. 10“; 0 Treffer hieße dort nichts).
+     steht als „nicht abgefragt“ mit Grund (das RIS führt sie nicht unter „ABGB Art. 10“; 0 Treffer hieße dort nichts). „§ 0“ (Titel mit
+     Novellenliste, nicht hashbar) wird nicht angeboten. Kopf-Zitate stehen je Stelle (ohne „(Anm.: …)“), so dass `tools/zitate.py` sie findet.
    * **stand.json-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
      für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
      `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.

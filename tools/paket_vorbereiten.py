@@ -38,6 +38,7 @@ Ohne Netz läuft alles außer der Rechtsprechung (`--ohne-rechtsprechung`); der 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import subprocess
@@ -103,30 +104,53 @@ def vorhandene_module(gesetz_dir: str) -> dict[str, set[str]]:
     return aus
 
 
+ABSCHNITT = re.compile(r"\b(Abschnitt|Hauptstück|Hauptstueck|Teil|Unterabschnitt|Kapitel|Titel)\b")
+
+
+def abschnitt(p: dict) -> str | None:
+    """Überschrift einer höheren Ebene („Vierter Abschnitt Strafbemessung“), mit der der Paragraph beginnt."""
+    return next((u for u in p["ueberschriften"] if ABSCHNITT.search(u)), None)
+
+
 def gruppieren(pars: list[dict], max_je_modul: int = 6) -> list[list[dict]]:
-    """Folge der Paragraphen nach Überschriften (neue Überschrift, neues Modul), große Gruppen geteilt.
-    Übergangsbestimmungen aus Änderungsgesetzen (Feld `bgbl`) bilden je Änderungsgesetz eine Gruppe."""
+    """Folge der Paragraphen in Module. Übergangsbestimmungen aus Änderungsgesetzen (Feld `bgbl`) bilden je
+    Änderungsgesetz eine Gruppe. Sonst: Hat fast jeder Paragraph eine eigene Überschrift (StGB), trennen nur Überschriften
+    höherer Ebene (Abschnitt, Hauptstück) und die Größe (`max_je_modul`); sind Überschriften seltener (ABGB: Überschrift
+    über einer Gruppe von Paragraphen), beginnt jede Überschrift ein neues Modul. Der Agent gruppiert danach frei."""
     nach_bgbl: dict[str, list[dict]] = {}
     for p in pars:
         if p.get("bgbl"):
             nach_bgbl.setdefault(p["bgbl"], []).append(p)
     pars = [p for p in pars if not p.get("bgbl")]
+    je_paragraph = bool(pars) and sum(1 for p in pars if p["ueberschriften"]) > 0.6 * len(pars)
     gruppen: list[list[dict]] = []
     for p in pars:
-        if not gruppen or p["ueberschriften"] or len(gruppen[-1]) >= max_je_modul:
-            if gruppen and len(gruppen[-1]) == 1 and not gruppen[-1][0]["ueberschriften"] and p["ueberschriften"]:
-                pass
+        grenze = abschnitt(p) is not None if je_paragraph else bool(p["ueberschriften"])
+        if not gruppen or grenze or len(gruppen[-1]) >= max_je_modul:
             gruppen.append([p])
         else:
             gruppen[-1].append(p)
-    # sehr kleine Gruppen mit dem Vorgänger zusammenlegen, wenn er Platz hat
-    aus: list[list[dict]] = []
-    for g in gruppen:
-        if aus and len(g) == 1 and len(aus[-1]) < 3:
-            aus[-1] += g
-        else:
-            aus.append(g)
-    return aus + list(nach_bgbl.values())
+    if not je_paragraph:
+        # sehr kleine Gruppen mit dem Vorgänger zusammenlegen, wenn er Platz hat
+        aus: list[list[dict]] = []
+        for g in gruppen:
+            if aus and len(g) == 1 and len(aus[-1]) < 3:
+                aus[-1] += g
+            else:
+                aus.append(g)
+        gruppen = aus
+    return gruppen + list(nach_bgbl.values())
+
+
+def gruppen_ueberschrift(g: list[dict]) -> str:
+    """Name gebende Überschrift: Titel des Abschnitts, mit dem die Gruppe beginnt, sonst die des ersten Paragraphen."""
+    a = abschnitt(g[0])
+    if a:
+        rest = ABSCHNITT.split(a)[-1].strip()   # „Besonderer Teil Erster Abschnitt Strafbare …“ → „Strafbare …“
+        if rest:
+            return rest
+    return next((u for u in g[0]["ueberschriften"] if not ABSCHNITT.search(u)), "") \
+        or next((u for p in g for u in reversed(p["ueberschriften"]) if u), "")
 
 
 def uebergang_name(bgbl: str, alle: list[str]) -> str:
@@ -204,6 +228,11 @@ def main(argv: list[str]) -> int:
     md = [f"# Paket {a.nr}: {paket['dokumente'][0][0]} bis {paket['dokumente'][-1][0]} ({len(paket['dokumente'])} Dokumente)\n"]
     fehlt = 0
     for bez, nor in paket["dokumente"]:
+        if saetze.bez_pid(bez) == "p0":
+            # „§ 0“ der Gesamtfassung: Titel samt Liste aller Novellen, kein Normtext; nicht hashbar (Ratsche)
+            md.append(f"## {bez} ({nor})\n\nnicht angeboten: Titel und Fundstellen, kein Normtext (nicht hashbar)\n")
+            print(f"übersprungen: {bez} ({nor}): Titel und Fundstellen", file=sys.stderr)
+            continue
         eintrag = saetze.norm_zu_nor(nor, historisch=False) or {}
         art = "Art" if bez.startswith("Art") else "§"
         nummer = bez.split()[-1]
@@ -245,6 +274,7 @@ def main(argv: list[str]) -> int:
     # Rechtsprechung
     rs_je_par: dict[str, list[dict]] = {}
     treffer: dict[str, int | None] = {}
+    abgerufen: dict[str, str] = {}
     nicht_abgefragt: dict[str, str] = {}
     if not a.ohne_rechtsprechung:
         import rechtsprechung  # noqa: E402
@@ -262,6 +292,7 @@ def main(argv: list[str]) -> int:
             docs = [d for d in (rechtsprechung.dokument(i) for i in q["dokumente"]) if d]
             rs_je_par[p["bezeichnung"]] = docs
             treffer[p["bezeichnung"]] = q["treffer"]
+            abgerufen[p["bezeichnung"]] = q.get("abgerufen") or dt.date.today().isoformat()
             rmd.append(f"## {p['bezeichnung']}: Abfrage „{norm}“, {q['treffer']} Treffer, {len(docs)} gespeichert "
                        f"(abgerufen {q['abgerufen']})\n")
             if not q["treffer"]:
@@ -272,13 +303,22 @@ def main(argv: list[str]) -> int:
         (aus / "rechtsprechung.md").write_text("\n".join(rmd) + "\n", encoding="utf-8")
 
     # Module
+    monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November",
+              "Dezember"]
+    d = dt.date.today()
+    gf_tage = sorted(m.group(1) for p in pars if (m := re.search(r"_(\d{4}-\d\d-\d\d)\.html$", p["quelle"])))
+    if gf_tage:   # Text aus der Gesamtfassung: deren Datum (Dokumente der Dokumentnummer: Tag der Vorbereitung)
+        d = dt.date.fromisoformat(gf_tage[-1])
+    heute = f"{d.day}. {monate[d.month - 1]} {d.year}"
+    tage = sorted(abgerufen.values())
+    abgefragt_am = (lambda x: f"{x.day}. {monate[x.month - 1]} {x.year}")(dt.date.fromisoformat(tage[-1])) if tage else heute
     vorhanden = vorhandene_module(a.gesetz)
     namen_md = [f"# Modulnamen Paket {a.nr}\n", "Vorschlag | Paragraphen | schon vorhanden",
                 "---|---|---"]
     verwendet: set[str] = set()
     alle_bgbl = sorted({p["bgbl"] for p in pars if p.get("bgbl")})
     for g in gruppieren([p for p in pars if p["stellen"]]):
-        ue = next((u for p in g for u in reversed(p["ueberschriften"]) if u), "")
+        ue = gruppen_ueberschrift(g)
         if g[0].get("bgbl"):
             name = uebergang_name(g[0]["bgbl"], alle_bgbl)
         elif ue:
@@ -297,19 +337,16 @@ def main(argv: list[str]) -> int:
         bez = ", ".join(p["bezeichnung"].replace("§ ", "") for p in g)
         kopf = ["import AustrianLawLean.Grundlagen.Wertung", "", "/-!",
                 f"# {ue} (§§ {bez} {a.gesetz})" if len(g) > 1 else f"# {ue} ({g[0]['bezeichnung']} {a.gesetz})", "",
-                f"Fassung: RIS, geltende Fassung vom <Datum>, CC BY 4.0, (Gesetzesnummer `{gesnr}`): "
+                f"Fassung: RIS, geltende Fassung vom {heute}, CC BY 4.0, {a.gesetz} (Gesetzesnummer `{gesnr}`): "
                 + ", ".join(f"{p['bezeichnung']} (`{p['nor']}`)" for p in g) + ".", "", "Zitate:"]
         for p in g:
             kopf.append(f"* **{p['bezeichnung']} {a.gesetz}{' (' + p['bgbl'] + ')' if p.get('bgbl') else ''}:**"
                         + ("" if p["stellen"] else f" „{zitat(p['rohtext'])}“"))
-            if p["pid"] == "p0":   # „§ 0“: Titel und Fundstellen der Gesamtfassung, kein Normtext zum Zitieren
-                kopf[-1] += " Titel und Fundstellen (nicht zitiert)."
-                continue
             kopf += [f"  * {s['bezeichnung']}: „{zitat(s['text'])}“" for s in p["stellen"] if len(zitat(s["text"])) > 3]
         kopf += ["", "Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.", "", "## Rechtsprechung", ""]
         abgefragt = [p for p in g if p["bezeichnung"] in treffer]
         if abgefragt:
-            kopf.append("Abgefragt am <Datum>, Justiz, mit Text, erste " + str(a.anzahl) + " Treffer: "
+            kopf.append(f"Abgefragt am {abgefragt_am}, Justiz, mit Text, erste " + str(a.anzahl) + " Treffer: "
                         + ", ".join(f"{p['bezeichnung']} ({treffer.get(p['bezeichnung'])} Treffer)" for p in abgefragt)
                         + ". Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:")
             for p in abgefragt:
@@ -323,7 +360,7 @@ def main(argv: list[str]) -> int:
         kopf += ["", "## Spannungen", "", "## Befunde", "", "**Annahmen:**", "", "## Nicht modelliert", ""]
         for p in g:
             kopf += [f"* @nicht-modelliert {s['schluessel'].split('/', 1)[1]}: ZUORDNEN ({s['bezeichnung']}: "
-                     + (f"„{anfang(s['text'])}“)" if p["pid"] != "p0" else "Titel und Fundstellen)") for s in p["stellen"]]
+                     + f"„{anfang(s['text'])}“)" for s in p["stellen"]]
         kopf += ["", "Keine Rechtsauskunft. Siehe README.", "-/", "",
                  f"namespace AustrianLawLean.{a.gesetz}.{name}", "", f"end AustrianLawLean.{a.gesetz}.{name}", ""]
         (aus / "module" / f"{name}.kopf.lean").write_text("\n".join(kopf), encoding="utf-8")

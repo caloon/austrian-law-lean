@@ -213,7 +213,7 @@ pruefe(pv.rechtsprechung_norm("ABGB", pu) is None and "nicht abgefragt" in pv.ni
 pruefe(pv.rechtsprechung_norm("ABGB", dict(pu, bgbl=None, pid="art10p1")) == "ABGB Art10 §1", "Art. 10 § 1 abfragbar")
 with tempfile.TemporaryDirectory() as d:
     pk = Path(d) / "pakete.json"
-    pk.write_text('[{"nr": 28, "dokumente": [["Art. 10", "NOR12160106"], ["Art. 10", "NOR12160107"], '
+    pk.write_text('[{"nr": 28, "dokumente": [["§ 0", "NOR11002319"], ["Art. 10", "NOR12160106"], ["Art. 10", "NOR12160107"], '
                   '["Art. 32", "NOR40070134"], ["Art. 3", "NOR99999999"]]}]', encoding="utf-8")
     import contextlib
     import io
@@ -224,6 +224,8 @@ with tempfile.TemporaryDirectory() as d:
     pruefe(rc == 1 and "TEXT FEHLT: Art. 3 (NOR99999999)" in err.getvalue(), f"fehlender Text laut: rc={rc} {err.getvalue()}")
     pruefe((aus / "stellen.md").exists() and not (aus / "28").exists(), "Ausgabe nicht verschachtelt")
     md = (aus / "stellen.md").read_text(encoding="utf-8")
+    pruefe("nicht angeboten: Titel und Fundstellen" in md, "§ 0 nicht angeboten")
+    pruefe("<Datum>" not in "".join(x.read_text(encoding="utf-8") for x in (aus / "module").iterdir()), "kein <Datum>")
     pruefe("art10@NOR12160106/z1" in md and "art10@NOR12160107/z1" in md and "art32@NOR40070134" in md, "Schlüssel in stellen.md")
     mods = sorted(x.name for x in (aus / "module").iterdir())
     pruefe(mods == ["Uebergang1983Nr136.kopf.lean", "Uebergang1983Nr566.kopf.lean", "Uebergang2005.kopf.lean"], f"Module: {mods}")

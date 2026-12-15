@@ -127,7 +127,7 @@ def norm(s: str) -> str:
     # Gliederungszeichen zwischen Absätzen und Litera („… zu zahlen. (2) Der …“, „a) …“): ein Zitat über mehrere
     # Absätze ohne diese Zeichen gilt als gefunden (beidseitig entfernt; Ziffern „1.“ bleiben wegen Datumsangaben)
     s = re.sub(r"(^|\s)\(\d+[a-z]?\)(?=\s)", r"\1", s)
-    s = re.sub(r"(^|\s)[a-z]\)(?=\s)", r"\1", s)
+    s = re.sub(r"(^|(?<!lit)(?<!lit\.)\s)[a-z]\)(?=\s)", r"\1", s)   # nicht „(… lit. a)“
     s = re.sub(r"\s+", " ", s)
     return s.strip().lower()
 
