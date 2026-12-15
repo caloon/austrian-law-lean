@@ -204,6 +204,10 @@ prüfbar und aussagekräftig** ist:
        (`Wochengeld.neutraleTage`). Wer eine Deklaration umbenennt, muss die Texte nachziehen, der Bau meldet sie.
        In den Codeblöcken verlinkt der Bau eindeutig auflösbare Namen der Bibliothek ohne Fehlermeldung.
 3. **Qualitätsprüfung (Pre-Commit-Gate):**
+   **Blockiert eine Regel des Gates (Ratsche, Grenze, Ausnahmeliste) eine gewollte Verbesserung, wird die Arbeit nicht still
+   zurückgebaut oder gekürzt.** Den Konflikt benennen (was die Regel verhindert, was sie kostet) und Harald entscheiden lassen,
+   ob die Regel bleibt, aufgeweicht oder gestrichen wird (im PR oder Issue; Anlass: Ratsche der Seitengröße, abgeschafft am
+   15. 12. 2026). Eine Grenze still anzuheben ist genauso wenig erlaubt wie Inhalt still wegzulassen.
    Vor jedem Commit lokal (ohne RIS-Last):
    ```sh
    source ~/scratch/lean/env.sh
