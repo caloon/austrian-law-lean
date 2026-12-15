@@ -338,6 +338,7 @@ theorem beispiele320 :
     beurteile320 { muster320 with handlung := .nein } = .keinTatbestand ∧
     beurteile320 { muster320 with entgegenVorschriften := .nein } = .keinTatbestand ∧
     beurteile320 { muster320 with art := .ausruesten, entgegenVorschriften := .nein } = .strafbar ⟨6, 60, none⟩ ∧
+    beurteile320 { muster320 with art := .freiwilligenkorps, entgegenVorschriften := .nein } = .strafbar ⟨6, 60, none⟩ ∧
     beurteile320 { muster320 with art := .finanzkredit, fuerMilitaerischeZwecke := .nein } = .keinTatbestand ∧
     beurteile320 { muster320 with art := .finanzkredit, fuerMilitaerischeZwecke := .ja } = .strafbar ⟨6, 60, none⟩ ∧
     beurteile320 { muster320 with art := .nachricht, unbefugt := .nein } = .keinTatbestand ∧
