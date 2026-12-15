@@ -68,7 +68,9 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
 **Annahmen:** (1) Die Tatsachen (Ausnahmen nach § 5, Flächen, Lage) sind Eingaben und werden nicht geprüft; jede
 Ausnahme ist ein Pflichtfeld ohne Voreinstellung. (2) Alle Wertungen des § 4 Abs 2 und 3 sind Parameter vom Typ
 `Wertung` mit der Voreinstellung `offen`. (3) „Ausländer“ und der Anwendungsbereich nach § 3 (Gleichstellung von
-EU-Staatsangehörigen) sind nicht modelliert; das Modell erfasst alle Erwerbe, wie das Gesetz sie in § 4 nennt.
+EU-Staatsangehörigen) sind nicht modelliert; das Modell erfasst alle Erwerbe, wie das Gesetz sie in § 4 nennt. Den Verkehr
+mit Baugrundstücken und den Erwerb durch ausländische Staatsangehörige regelt das Gesetz gesondert (§ 1 Abs 2 Z 2 und 3);
+`frei` heißt deshalb nur: nach §§ 4 und 5 keine Genehmigung nötig.
 (4) Die Auslegung, dass die Genehmigung nur bei Erfüllung von Abs 2 Z 1 oder 2 oder 3 erteilt wird, als Alternativen folgt dem Wortlaut
 („oder“ zwischen den Ziffern); sie ist Lesart des Modells, nicht Rechtsprechung.
 
@@ -134,7 +136,8 @@ structure Wertungen where
   zielGewahrt : Wertung := .offen
   /-- § 4 Abs 2 Z 2: gewerblicher, Bauland- oder gemeinnütziger Zweck, mit überwiegendem öffentlichem Interesse. -/
   neueVerwendung : Wertung := .offen
-  /-- § 4 Abs 2 Z 3: Geldinstitut im Zuge einer Zwangsversteigerung zur Rettung seiner Forderung. -/
+  /-- § 4 Abs 2 Z 3: Geldinstitut im Zuge einer Zwangsversteigerung zur Rettung seiner Forderung, mit Weiterveräußerung
+      ohne grundlose Verzögerung an eine Erwerberin oder einen Erwerber nach Z 1. -/
   geldinstitut : Wertung := .offen
   /-- § 4 Abs 3 Z 1: vorwiegend spekulative Kapitalsanlage. -/
   spekulation : Wertung := .offen
@@ -162,7 +165,8 @@ def genehmigungspflichtFestgestellt (e : Erwerb) : Bool :=
 
 /-- Ergebnis nach § 4 Abs 1 bis 3. `versagen` heißt: die Genehmigung darf nach Abs 2 nicht erteilt werden. -/
 inductive Ergebnis where
-  /-- Keine Genehmigung nötig (§ 5 Abs 1 oder keine Genehmigungspflicht nach § 4 Abs 1). -/
+  /-- Nach §§ 4 und 5 keine Genehmigung nötig (§ 5 Abs 1 oder keine Genehmigungspflicht nach § 4 Abs 1). Die gesonderten
+      Regeln für Baugrundstücke und ausländische Staatsangehörige (§ 1 Abs 2 Z 2 und 3) prüft das Modell nicht. -/
   | frei
   /-- § 4 Abs 3: jedenfalls zu untersagen. -/
   | untersagen

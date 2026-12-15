@@ -51,7 +51,10 @@ Entscheidung.
   Das Modell sagt nur, ob die Grenze überhaupt anzuwenden ist (`einkommensgrenzeAnwendbar`).
 * Der Begriff „förderbare Person“ (§ 6 Abs 9 und § 2 Z 13). Er ist im Modell eine Tatsache (`foerderbar`).
 * Die Gleichstellung nach § 6 Abs 9 mit dem Aufenthaltstitel „Daueraufenthalt EU“.
-* Die Ausnahmen für Träger nach dem Oö. Chancengleichheitsgesetz und dem Oö. Sozialhilfegesetz (§ 7 Abs 1b und 1c).
+* Die Ausnahmen für Träger nach dem Oö. Chancengleichheitsgesetz und dem Oö. Sozialhilfegesetz (§ 7 Abs 1b und 1c) im Einzelnen; das Modell nimmt nur die Tatsache `ueberlassungAbweichend1bc` entgegen.
+* § 7 Abs 2 bis 5 (soziale Vergabekriterien bei Mietwohnungen, Nachweis von Eigentum oder Baurecht und des
+  Belastungsverbots, Mängel gemeinnütziger Bauvereinigungen, Ausnahmen für Gemeinden und Eigenheime): Sie können eine
+  Förderung zusätzlich ausschließen; das Modell gibt bei erfüllter Werbervoraussetzung deshalb nur `offen` aus.
 * Die Förderungshöhe, die Richtlinien und die Wohnungsgrößen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -123,15 +126,18 @@ def einkommensgrenzeAnwendbar (f : Fall) : Bool :=
   | .eigentumserwerb, true => false
   | _, _ => true
 
-/-- Ergebnis für die Förderungsfrage nach § 7 Abs 1. Der Werber fällt nicht unter Abs 1: `nein`. Natürliche Person
-    ohne Förderbarkeit: `nein`. Gemeinde, Bauvereinigung oder Bauträger ohne Überlassung an förderbare Personen, bei
-    Wohnungen, Wohnhäusern, Eigenheimen und Reihenhäusern (Z 2, Wohnheime sind im `wobei`-Satz nicht genannt): `nein`
-    (Lesart, siehe `ueberlassungOk`; Abs 1b und 1c nur als Tatsache `ueberlassungAbweichend1bc`). Sonst: `offen`, weil die Förderung im Ermessen liegt („kann“). -/
+/-- § 7 Abs 1 Z 2 `wobei`-Satz (Lesart): Wohnungen, Wohnhäuser, Eigenheime und Reihenhäuser werden nur an förderbare
+    Personen überlassen, oder abweichend nach Abs 1b oder 1c an einen Träger. Für Wohnheime gilt die Regel nicht. -/
 def ueberlassungOk (f : Fall) : Bool :=
   match f.vorhaben with
   | .wohnheime => true
   | _ => f.ueberlassungAnFoerderbare || f.ueberlassungAbweichend1bc
 
+/-- Ergebnis für die Förderungsfrage nach § 7 Abs 1. Der Werber fällt nicht unter Abs 1: `nein`. Natürliche Person
+    ohne Förderbarkeit: `nein`. Gemeinde, Bauvereinigung oder Bauträger ohne Überlassung an förderbare Personen, bei
+    Wohnungen, Wohnhäusern, Eigenheimen und Reihenhäusern (Z 2, Wohnheime sind im `wobei`-Satz nicht genannt): `nein`
+    (Lesart, siehe `ueberlassungOk`; Abs 1b und 1c nur als Tatsache `ueberlassungAbweichend1bc`). Sonst: `offen`, weil
+    die Förderung im Ermessen liegt („kann“) und Abs 2 bis 5 nicht geprüft sind. -/
 def ergebnis (f : Fall) : Wertung :=
   if inAbs1 f.werber f.vorhaben = false then .nein
   else

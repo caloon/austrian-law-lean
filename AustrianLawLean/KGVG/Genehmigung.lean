@@ -69,7 +69,8 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
 Genehmigung unabhängig von der Staatsangehörigkeit; das Modell wendet § 8 deshalb nicht auf Ausländer beschränkt an.
 (2) Die Gleichstellung nach § 7 Abs 1 (EU- und EWR-Angehörige) wird im Modell nicht ausgewertet, weil die Frage, welche
 Ausübung der Grundfreiheiten vorliegt, eine Tatsachen- und Rechtsfrage zugleich ist. (3) Die Wertungen des § 10 sind
-Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Lit b in § 10 Abs 2 („kein Landwirt“) ist eine Wertung (`keinLandwirt`), weil die Rechtsfrage nach Abs 4 und die „es sei denn“-Klausel (Beurteilung nach lit l) nicht als Tatsache feststehen.
+Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Ist Abs 1 verneint (das Rechtsgeschäft widerspricht dem Interesse), ist das Ergebnis `versagen`;
+§ 10 Abs 1 Satz 1 nennt den Widerspruch als einzige Schranke. (5) Lit b in § 10 Abs 2 („kein Landwirt“) ist eine Wertung (`keinLandwirt`), weil die Rechtsfrage nach Abs 4 und die „es sei denn“-Klausel (Beurteilung nach lit l) nicht als Tatsache feststehen.
 
 ## Nicht modelliert
 
@@ -151,9 +152,11 @@ def genehmigungspflichtFestgestellt (r : Rechtsgeschaeft) : Bool :=
 
 /-- Ergebnis nach § 10. -/
 inductive Ergebnis where
-  /-- Keine Genehmigung nötig (§ 8 Abs 2 oder 3). -/
+  /-- Nach § 8 keine Genehmigung nötig (Ausnahme nach Abs 2 oder 3, oder kein land- oder forstwirtschaftliches
+      Grundstück). Den Erwerb durch Ausländer an allen Grundstücken (§ 2 lit b, 3. Abschnitt) prüft das Modell nicht. -/
   | frei
-  /-- § 10 Abs 2: widerspricht jedenfalls dem Interesse (ein Grund lit a, b, c oder k). -/
+  /-- § 10 Abs 2: widerspricht jedenfalls dem Interesse (ein Grund lit a, b, c oder k), oder Abs 1 ist verneint (das
+      Rechtsgeschäft widerspricht dem Interesse). -/
   | versagen
   /-- § 10 Abs 1: genehmigen, weil nichts widerspricht. -/
   | genehmigen
@@ -161,7 +164,10 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ergebnis: Vorrang feststehender Ausnahme, dann Versagung (ein Grund des § 10 Abs 2 reicht), dann Genehmigung, sonst offen. -/
+/-- Ergebnis: Vorrang feststehender Ausnahme, dann Versagung (ein Grund des § 10 Abs 2 reicht, oder Abs 1 ist verneint:
+    „zu genehmigen, wenn es … nicht widerspricht“), dann Genehmigung, sonst offen. Ein Widerspruch, der nach Abs 1 Satz 2
+    (vorübergehender Bergbau, Sand oder Schotter) jedenfalls nicht vorliegt, ist als `interesseNichtWidersprochen := .ja`
+    einzugeben. -/
 def ergebnis (r : Rechtsgeschaeft) (w : Wertungen) : Ergebnis :=
   if !genehmigungspflichtFestgestellt r then .frei
   else
@@ -172,8 +178,12 @@ def ergebnis (r : Rechtsgeschaeft) (w : Wertungen) : Ergebnis :=
     | .nein =>
       match w.interesseNichtWidersprochen with
       | .ja => .genehmigen
+      | .nein => .versagen
+      | .offen => .offen
+    | .offen =>
+      match w.interesseNichtWidersprochen with
+      | .nein => .versagen
       | _ => .offen
-    | .offen => .offen
 
 /-- Ein `ja` links macht eine Oder-Verknüpfung `ja`. -/
 theorem ja_oder (x : Wertung) : Wertung.oder .ja x = .ja := by
@@ -244,6 +254,14 @@ example : ergebnis
       oeffentlicherZweck := false, ohneWirtschaftsgebaeude := false, ueberlassungM2 := 0, arrondierungZweck := false,
       arrondierungM2 := 0 }
     { interesseNichtWidersprochen := .ja, keinLandwirt := .ja } = .versagen := by
+  decide
+
+/-- Abs 1 verneint, kein Grund nach Abs 2 bejaht: `versagen` (nicht `offen`). -/
+example : ergebnis
+    { art := .eigentum, landwirtschaftlich := true, agrarverfahren := false, liegenschaftsteilung := false,
+      oeffentlicherZweck := false, ohneWirtschaftsgebaeude := false, ueberlassungM2 := 0, arrondierungZweck := false,
+      arrondierungM2 := 0 }
+    { interesseNichtWidersprochen := .nein } = .versagen := by
   decide
 
 /-- Ein Agrarverfahren (§ 8 Abs 2 lit a): `frei`, auch bei Spekulation (nur dieses Beispiel, kein Satz für alle Wertungen). -/

@@ -20,7 +20,7 @@ open AustrianLawLean.OoeGVG.Genehmigung in
 /-- **Frage:** Kauft jemand in Oberösterreich einen 800 m² großen Acker, der an seine eigene Wiese angrenzt, und
     hat er in den letzten zehn Jahren keinen anderen Zukauf getätigt: braucht er eine Genehmigung?
     **Antwort:** Nein, nach § 4 Abs 1 lit e Oö. GVG 1994 ist der Erwerb bis 1.000 m² innerhalb von zehn Jahren
-    genehmigungsfrei, wenn die Grundstücke angrenzen (Annahme: kein anderer Eigentümer hat den Tatbestand schon genutzt). -/
+    genehmigungsfrei, wenn die Grundstücke angrenzen (Annahme: kein anderer Eigentümer hat den Tatbestand schon genutzt; der Käufer ist kein Ausländer im Sinn des § 2 Abs 4, dessen Erwerb das Gesetz gesondert regelt). -/
 theorem frage_ooe_angrenzend_800 :
     ausnahmeFestgestellt
       { art := .eigentum, landForstlich := true, freigebiet := false, anMiteigentuemer := false,
@@ -45,7 +45,7 @@ open AustrianLawLean.BglGVG.Genehmigung in
 /-- **Frage:** Ein Bauer verpachtet im Burgenland 4 ha Acker an einen Nachbarn; die Pacht dauert zehn Jahre. Braucht es
     dafür eine Genehmigung?
     **Antwort:** Nein, nach § 4 Abs 1 Z 4 Bgld. GVG 2007 nur dann, wenn die überlassene Fläche fünf ha überschreitet
-    (Annahme: die 4 ha sind die einzige Überlassung, keine früheren Flächen werden hinzugerechnet). -/
+    (Annahme: die 4 ha sind die einzige Überlassung, keine früheren Flächen werden hinzugerechnet; der Pächter ist kein ausländischer Staatsangehöriger, dessen Erwerb das Gesetz gesondert regelt). -/
 theorem frage_bgld_pacht_vier_ha :
     genehmigungspflichtFestgestellt
       { art := .bestand, landwirtschaftlich := true, ueberlassungM2 := 40000, gesetzlicheErbin := false,
@@ -56,7 +56,7 @@ theorem frage_bgld_pacht_vier_ha :
 open AustrianLawLean.BglGVG.Genehmigung in
 /-- **Frage:** Ein Ehepaar verkauft im Burgenland einen Acker an den Sohn, der gesetzlicher Erbe ist. Ist das
     genehmigungsfrei?
-    **Antwort:** Ja, nach § 5 Abs 1 Z 1 Bgld. GVG 2007 (Annahme: der Sohn ist unmittelbar gesetzlicher Erbe). -/
+    **Antwort:** Ja, nach § 5 Abs 1 Z 1 Bgld. GVG 2007 (Annahme: der Sohn ist unmittelbar gesetzlicher Erbe und kein ausländischer Staatsangehöriger, dessen Erwerb das Gesetz gesondert regelt). -/
 theorem frage_bgld_sohn_erbe :
     ergebnis
       { art := .eigentum, landwirtschaftlich := true, ueberlassungM2 := 0, gesetzlicheErbin := true,
@@ -80,16 +80,17 @@ theorem frage_noe_eigentum_3001 :
 open AustrianLawLean.NoeGVG.Genehmigung in
 /-- **Frage:** Ein Gewerbebetrieb in Niederösterreich kauft 5.000 m² Acker, will dort eine Halle bauen und zahlt einen
     überhöhten Preis. Wird die Genehmigung erteilt?
-    **Antwort:** Nein, nach § 6 Abs 2 Z 4 NÖ GVG 2007 ist die Genehmigung nicht zu erteilen, wenn die Gegenleistung den
-    ortsüblichen Verkehrswert ohne ausreichende Begründung erheblich übersteigt (Annahme: der Preis ist als Versagungsgrund
-    eingegeben; Lesart: die Versagungsgründe des Abs 2 gehen auch den Erteilungsgründen des Abs 1 vor, der Wortlaut sagt das nicht
-    ausdrücklich, siehe Modulkopf). -/
+    **Antwort:** Ja, nach der Lesart des Modells: § 6 Abs 1 Z 2 NÖ GVG 2007 verlangt die Genehmigung für die Errichtung
+    einer gewerblichen Anlage, es sei denn, es werden mehr Grundflächen als notwendig in Anspruch genommen; der überhöhte
+    Preis ist ein Versagungsgrund des Abs 2 Z 4, den das Modell nur im Weg des Abs 2 anwendet (Annahme: der gewerbliche
+    Zweck ist ohne die Ausnahme bejaht; Lesart, der Wortlaut ordnet das Verhältnis der Absätze nicht ausdrücklich, siehe
+    Modulkopf). Ohne den gewerblichen Zweck wäre die Antwort Nein (`versagen_ohne_abs1`). -/
 theorem frage_noe_ueberhoehter_preis :
     ergebnis
       { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,
         angehoerige := false, scheidungsaufteilung := false, flaecheM2 := 5000, weinbauflur := false,
         ueberlassungM2 := 0, agrarbehoerde := false }
-      { gewerblich := .ja, preisUeberhoeht := .ja } = .versagen := by
+      { gewerblich := .ja, preisUeberhoeht := .ja } = .genehmigen := by
   decide
 
 /-! ## Kärnten -/

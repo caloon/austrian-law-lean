@@ -129,7 +129,7 @@ Funde: Klasse 1: 0, Klasse 2: 3, Klasse 3: 8, Klasse 4: 6
 | 2.2 Bgld `Bool`-Felder | Als Annahme im Befund ausgewiesen: Der Aufrufer entscheidet die wertenden Teile der Z 9 und 10. Typ nicht geändert. |
 | 2.3 Stmk `nahestehend_nur_eigenheim` | Kein Fehler im Satz: das zweite Argument von `eigentumsNachweis` ist der nahestehende Eigentümer. Docstring präzisiert. |
 | 3.1 Oö Ortslage offen | Prosa gesagt, dass der Fall `offen` nur ein Beispiel belegt, kein Satz. |
-| 3.2, 3.3 Voraussetzungen der Vorrangsätze | Prosa in allen vier Modulen nennt die Einschränkung auf genehmigungspflichtige Erwerbe ohne feststehende Ausnahme. |
+| 3.2, 3.3 Voraussetzungen der Vorrangsätze | Prosa in allen vier Modulen nennt die Einschränkung auf genehmigungspflichtige Erwerbe ohne feststehende Ausnahme. Für Niederösterreich ist `versagen_geht_vor` bei der Schlussprüfung durch `abs1_traegt` und `versagen_ohne_abs1` ersetzt (siehe Bericht zum Gesetz, Fund 3.1). |
 | 3.4, 3.5 „unabhängig von den Wertungen“ | Docstrings auf „nur dieses Beispiel“ geändert. |
 | 3.6 Stmk h3 | Hypothese entfernt. |
 | 3.7, 3.8 Oö. WBFG | Befunde sagen nun, was der Satz beweist (nie `ja`, ausgewiesen) und was nur Beispiele zeigen. |

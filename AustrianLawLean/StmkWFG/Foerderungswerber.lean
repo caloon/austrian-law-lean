@@ -47,6 +47,8 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Vwg
 * **Die Eigentumsausnahme gilt nur für natürliche Personen bei Eigenheimen** (`nahestehend_nur_eigenheim`,
   `keine_ausnahme_ausser_eigenheim`): Abs 2 Satz 2 verweist ausdrücklich auf Abs 1 Z 3. Für alle anderen Werber und
   Vorhaben gibt es ohne Eigentumsnachweis keine Ausnahme (für jede Kombination, nicht nur für Beispiele).
+* **`ja` ist kein Anspruch:** Abs 1 bis 3 sagen „dürfen nur gewährt werden“, nennen also notwendige Voraussetzungen.
+  `ergebnis = .ja` heißt nur, dass § 7 der Förderung nicht entgegensteht.
 * **Lesart: die Ausnahme ist eine Ermessensfrage** (`ergebnis_nahestehend_offen`): Das Wort „kann“ in Abs 2 Satz 2 wird als
   Ermessen gelesen und macht die Förderung `offen`; das Modell entscheidet das Ermessen nicht. `ergebnis` liefert dann `Wertung.offen`, nie `ja`.
 * **Die Grenze von drei Wohnungen** (`eigentumswohnungen_grenze`): Eigentumswohnungen sind nur in Bauvorhaben mit mindestens
@@ -164,8 +166,9 @@ def wohnversorgungVerstoss (f : Fall) : Bool :=
 
 /-- Ergebnis für die Förderungsfrage. Feststehende Ausschlüsse (Abs 1 und Abs 3) ergeben `nein`, bevor die offene
     Ausnahme nach Abs 2 Satz 2 zählt (`feststehend schlägt offen`). Eine Ausnahme nach Abs 2 Satz 2 ist `offen`
-    (Ermessen). Erfüllt der Fall alle hier geprüften Voraussetzungen, ist das Ergebnis `ja`; weitere Förderbedingungen (Richtlinien,
-    Einkommen) sind nicht geprüft. -/
+    (Ermessen). Erfüllt der Fall alle hier geprüften Voraussetzungen, ist das Ergebnis `ja`. `ja` heißt nur: § 7 Abs 1 bis 3
+    steht der Förderung nicht entgegen („dürfen nur gewährt werden“ nennt notwendige Voraussetzungen); ein Anspruch auf
+    die Förderung folgt daraus nicht, und weitere Förderbedingungen (Abs 6, Richtlinien, Einkommen) sind nicht geprüft. -/
 def ergebnis (f : Fall) : Wertung :=
   if (inAbs1 f.werber f.vorhaben f.wohnungenImBauvorhaben = false) || abs3Verstoss f || wohnversorgungVerstoss f then .nein
   else
@@ -176,7 +179,8 @@ def ergebnis (f : Fall) : Wertung :=
 
 /-! ## Beispiele (Nicht-Leerheit, beide Seiten jeder Grenze) -/
 
-/-- Eine Gemeinde baut ein Mietwohnhaus mit eigenem Grund: gefördert (§ 7 Abs 1 Z 2 lit a, Abs 2 Satz 1). -/
+/-- Eine Gemeinde baut ein Mietwohnhaus mit eigenem Grund: § 7 steht der Förderung nicht entgegen (Abs 1 Z 2 lit a,
+    Abs 2 Satz 1). -/
 def beispielGemeindeMiete : Fall :=
   { werber := .gemeinde, vorhaben := .mietwohnungen, wohnungenImBauvorhaben := 4,
     eigentumOderBaurecht := true, naheStehendeEigentuemer := false,

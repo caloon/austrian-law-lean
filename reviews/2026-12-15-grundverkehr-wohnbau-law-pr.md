@@ -86,7 +86,7 @@ Funde: Klasse 1: 0, Klasse 2: 4, Klasse 3: 2, Klasse 4: 7
 | 2.2 Bgld Grenzbeispiel | Richtig: erstes Beispiel auf 50.000 m² gesetzt, Docstring auf 50.001 m² korrigiert, das doppelte Schlussstück entfernt. |
 | 2.3 NÖ „Nicht modelliert“ | Richtig: § 6 hat nur Abs 1 und 2; § 2 ist Geltungsbereich, § 3 Begriffsbestimmungen. Text korrigiert. |
 | 2.4 Befund Stmk | Richtig: Eigentum oder Baurecht; die nahestehende Person nur bei Eigenheimen natürlicher Personen und im Ermessen. Befund korrigiert. |
-| 3.1 Frage NÖ überhöhter Preis | Antwort trägt jetzt den Zusatz „Lesart“ (Versagungsgründe des Abs 2 gehen auch Abs 1 vor). |
+| 3.1 Frage NÖ überhöhter Preis | Zuerst trug die Antwort den Zusatz „Lesart“. Bei der Schlussprüfung weiter geändert: Das Modell folgt jetzt der Lesart, nach der § 6 Abs 1 die Genehmigung allein trägt und die Versagungsgründe des Abs 2 Z 1 bis 4 nur das Interesse nach Abs 2 Satz 1 und 2 konkretisieren (Abs 1 Z 1 und 2 haben eigene Schranken; Abs 2 Z 1 schlösse sonst fast jeden Erwerb zum Wohnbau aus; auch die blinde Nachrechnung las den Text so). Neue Sätze `abs1_traegt` und `versagen_ohne_abs1` statt `versagen_geht_vor`; die Frage antwortet mit Ja und nennt die Lesart. Ohne jeden Erteilungsgrund ist das Ergebnis jetzt `versagen` statt `offen` (ebenfalls als Lesart markiert). |
 | 3.2 Oö. WBFG Abs 1b, 1c | Neues Pflichtfeld `ueberlassungAbweichend1bc` (Tatsache); `ueberlassungOk` lässt die Überlassung nach Abs 1b und 1c zu. |
 | 4.1 bis 4.2 | Befundtext (über 3.000 m²) und Beispielverweis korrigiert. |
 | 4.3 Frage Oö. „laut Verordnung“ | Bewusst nicht geändert: Die Antwort nennt die Annahme (Einzelfallbeurteilung als Eingabe) ausdrücklich. |

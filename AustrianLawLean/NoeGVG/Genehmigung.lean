@@ -61,21 +61,28 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
   gilt nur bei Eigentum).
 * **Grenzen beidseitig (`eigentum_grenze_3000`, Beispiele):** Genau 3.000 m² beim Eigentum sind noch genehmigungsfrei, 3.001 m²
   nicht mehr; genau 1.000 m² bei Weinbaufluren ebenso; genau 20.000 m² bei Überlassung ebenso (Z 7 und Z 8, „nicht übersteigt“).
-* **Versagung geht vor Genehmigung (`versagen_geht_vor`):** Der Versagungsgrund des § 6 Abs 2 Z 4 (überhöhter Preis) schlägt
-  die Erteilungsgründe. Die Sätze für Z 1 bis 3 sind nicht eigens bewiesen; das Modell behandelt sie gleich.
+* **Abs 1 trägt die Genehmigung allein (`abs1_traegt`):** Ist der Zweck nach § 6 Abs 1 Z 1 oder 2 bejaht (Wohnbau,
+  öffentliche Aufgaben, gewerbliche Anlage, jeweils ohne die „es sei denn“-Fälle), ist zu genehmigen, auch wenn ein Grund
+  nach § 6 Abs 2 Z 1 bis 4 vorliegt (Lesart, siehe unten).
+* **Versagung im Weg des Abs 2 (`versagen_ohne_abs1`):** Trägt Abs 1 nicht (beide Zwecke verneint), schlägt ein
+  Versagungsgrund des § 6 Abs 2 Z 1 bis 4 (bewiesen für Z 4, überhöhter Preis) die Erteilung nach Abs 2 Satz 1 und 2.
 
-**Lesart (ausdrücklich):** Die Erteilungsgründe des § 6 Abs 1 und Abs 2 Satz 1 werden im Modell als Alternativen
-behandelt („erteilen, wenn …“); ob die Gründe kumulativ gelten, sagt der Wortlaut nicht. Die „es sei denn“-Klauseln des
-§ 6 Abs 1 Z 1 und Z 2 stecken im Parameter: `wohnbauOderOeffentlich` darf nur `ja` sein, wenn keine dieser Ausnahmen
-vorliegt. Das ist eine Eingabe des Aufrufers, keine berechnete Tatsache. Zweite Lesart: Die Versagungsgründe des § 6 Abs 2
-Z 1 bis 4 („insbesondere nicht zu erteilen“) gelten nach dem Modell für alle Erteilungen, also auch nach § 6 Abs 1; der
-Wortlaut sagt nicht ausdrücklich, dass sie dort durchschlagen. Das ändert das Ergebnis, etwa bei einem Gewerbebetrieb mit
-überhöhtem Preis (das Beispiel mit `preisUeberhoeht := .ja` unten).
+**Lesart (ausdrücklich):** Die Erteilungsgründe des § 6 Abs 1 Z 1, Z 2 und Abs 2 Satz 1 und 2 werden im Modell als
+Alternativen behandelt („erteilen, wenn …“). Die Versagungsgründe des Abs 2 Z 1 bis 4 („insbesondere nicht zu erteilen“)
+stehen im Abs 2 und werden als Konkretisierung des Interesses nach Abs 2 Satz 1 und 2 gelesen; sie gelten nach dem Modell
+nicht für die Erteilung nach Abs 1. Der Wortlaut ordnet das Verhältnis nicht ausdrücklich. Für diese Lesart spricht, dass
+Abs 1 Z 1 und 2 eigene Grenzen haben („es sei denn …“) und dass Abs 2 Z 1 (kein Landwirt, ein Interessent vorhanden) sonst
+fast jeden Erwerb zum Wohnbau ausschlösse; eine Entscheidung dazu ist nicht gefunden. Ist keiner der Erteilungsgründe
+gegeben (alle verneint), ist das Ergebnis `versagen`: Ohne Erteilungsgrund wird die Genehmigung nicht erteilt (auch das
+ist Lesart, § 6 sagt „hat zu erteilen, wenn“, nicht „nur, wenn“). Die „es sei denn“-Klauseln des § 6 Abs 1 Z 1 und Z 2
+stecken im Parameter: `wohnbauOderOeffentlich` darf nur `ja` sein, wenn keine dieser Ausnahmen vorliegt. Das ist eine
+Eingabe des Aufrufers, keine berechnete Tatsache.
 
 **Annahmen:** (1) Alle Tatsachen (Flächen, Weinbaufluren, Agrarbehördenbescheide, Verwandtschaft, Dauer nach der
 Scheidung) sind Pflichtfelder ohne Voreinstellung. (2) Die Wertungen des § 6 sind Parameter vom Typ `Wertung`, Voreinstellung
-`offen`. (3) „Ausländische Personen“ (§ 2 Z 2 und § 3) spielt im Modell keine Rolle; das Modell prüft Erwerbe unabhängig
-von der Staatsangehörigkeit.
+`offen`. (3) Das Modell erfasst nur den Erwerb an land- und forstwirtschaftlichen Grundstücken nach §§ 4 bis 6. Erwerbe durch
+ausländische Personen (§ 2 Z 2, § 3) können nach dem Gesetz zusätzlich genehmigungspflichtig sein, an allen Grundstücken;
+das ist nicht modelliert. `frei` heißt deshalb nur: nach §§ 4 und 5 keine Genehmigung nötig.
 
 ## Nicht modelliert
 
@@ -161,34 +168,43 @@ def genehmigungspflichtFestgestellt (r : Rechtsgeschaeft) : Bool :=
 
 /-- Ergebnis nach § 6. -/
 inductive Ergebnis where
-  /-- Genehmigungsfrei (§ 5 Abs 1), oder kein land- oder forstwirtschaftliches Grundstück. -/
+  /-- Nach §§ 4 und 5 keine Genehmigung nötig (Ausnahme nach § 5 Abs 1, oder kein land- oder forstwirtschaftliches
+      Grundstück). Andere Genehmigungspflichten des Gesetzes (Erwerb durch ausländische Personen) prüft das Modell nicht. -/
   | frei
-  /-- § 6 Abs 2 „insbesondere nicht zu erteilen“: einer der vier Versagungsgründe. -/
+  /-- Kein Erteilungsgrund: Abs 1 trägt nicht, und Abs 2 scheitert an einem der vier Versagungsgründe oder am
+      verneinten Interesse (Lesart, siehe Modulkopf). -/
   | versagen
-  /-- § 6 Abs 1 oder Abs 2 Satz 1 oder 2 erfüllt, kein Versagungsgrund. -/
+  /-- § 6 Abs 1 Z 1 oder 2 erfüllt, oder Abs 2 Satz 1 oder 2 erfüllt ohne Versagungsgrund. -/
   | genehmigen
-  /-- Die Wertungen sind nicht entschieden. -/
+  /-- Die Wertungen sind nicht so weit entschieden, dass ein Ergebnis feststeht. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- Ergebnis: Vorrang feststehender Ausnahme, dann Versagung (ein Grund nach § 6 Abs 2 Z 1 bis 4 reicht),
-    dann Genehmigung (Erteilungsgründe), sonst offen. -/
+/-- Ein Grund nach § 6 Abs 2 Z 1 bis 4 (einer reicht). -/
+def versagungsgrund (w : Wertungen) : Wertung :=
+  Wertung.oder w.keinLandwirtMitInteressent
+    (Wertung.oder w.baeuerlicheBetriebeUeberwiegen
+      (Wertung.oder w.bewirtschaftungUnsicher w.preisUeberhoeht))
+
+/-- § 6 Abs 1: Zweck nach Z 1 oder Z 2 (ohne die „es sei denn“-Fälle). -/
+def abs1 (w : Wertungen) : Wertung :=
+  Wertung.oder w.wohnbauOderOeffentlich w.gewerblich
+
+/-- § 6 Abs 2: Satz 1 oder (wenn das Interesse nach Satz 1 im Einzelfall nicht besteht) Satz 2, und kein
+    Versagungsgrund nach Z 1 bis 4 (Lesart: die Versagungsgründe konkretisieren Abs 2). -/
+def abs2 (w : Wertungen) : Wertung :=
+  Wertung.und (Wertung.nicht (versagungsgrund w))
+    (Wertung.oder w.bauernstandNichtWidersprochen
+      (Wertung.und (Wertung.nicht w.bauernstandInteresseBesteht) w.grundbesitzNichtWidersprochen))
+
+/-- Ergebnis: Vorrang feststehender Ausnahme (`frei`); sonst genehmigen, wenn Abs 1 oder Abs 2 trägt, versagen, wenn
+    beide feststehend nicht tragen, sonst offen. -/
 def ergebnis (r : Rechtsgeschaeft) (w : Wertungen) : Ergebnis :=
   if !genehmigungspflichtFestgestellt r then .frei
   else
-    let versagungsgrund := Wertung.oder w.keinLandwirtMitInteressent
-      (Wertung.oder w.baeuerlicheBetriebeUeberwiegen
-        (Wertung.oder w.bewirtschaftungUnsicher w.preisUeberhoeht))
-    let erteilung := Wertung.oder w.wohnbauOderOeffentlich
-      (Wertung.oder w.gewerblich
-        (Wertung.oder w.bauernstandNichtWidersprochen
-          (Wertung.und (Wertung.nicht w.bauernstandInteresseBesteht) w.grundbesitzNichtWidersprochen)))
-    match versagungsgrund with
-    | .ja => .versagen
-    | .nein =>
-      match erteilung with
-      | .ja => .genehmigen
-      | _ => .offen
+    match Wertung.oder (abs1 w) (abs2 w) with
+    | .ja => .genehmigen
+    | .nein => .versagen
     | .offen => .offen
 
 /-- Ein `ja` rechts macht eine Oder-Verknüpfung `ja` (für die Versagung). -/
@@ -248,14 +264,29 @@ example : genehmigungspflichtFestgestellt
       ueberlassungM2 := 20001, agrarbehoerde := false } = true := by
   decide
 
-/-! ## Satz 3: Versagung geht vor Genehmigung -/
+/-! ## Satz 3: Abs 1 trägt allein; Versagung nur im Weg des Abs 2 -/
 
-/-- Ein Versagungsgrund (§ 6 Abs 2 Z 4, überhöhter Preis) schlägt die Erteilungsgründe. -/
-theorem versagen_geht_vor (r : Rechtsgeschaeft) (w : Wertungen)
-    (hp : genehmigungspflichtFestgestellt r = true) (hv : w.preisUeberhoeht = .ja) :
+/-- Ein `ja` links macht eine Oder-Verknüpfung `ja`. -/
+theorem ja_oder (x : Wertung) : Wertung.oder .ja x = .ja := by
+  cases x <;> rfl
+
+/-- Lesart: Ist ein Zweck nach § 6 Abs 1 Z 1 bejaht, ist zu genehmigen, gleich wie die Versagungsgründe des Abs 2
+    stehen. -/
+theorem abs1_traegt (r : Rechtsgeschaeft) (w : Wertungen)
+    (hp : genehmigungspflichtFestgestellt r = true) (h : w.wohnbauOderOeffentlich = .ja) :
+    ergebnis r w = .genehmigen := by
+  unfold ergebnis abs1
+  simp [hp, h, ja_oder]
+
+/-- Ein Versagungsgrund (§ 6 Abs 2 Z 4, überhöhter Preis) schlägt die Erteilung nach Abs 2, wenn Abs 1 nicht trägt
+    (beide Zwecke verneint). -/
+theorem versagen_ohne_abs1 (r : Rechtsgeschaeft) (w : Wertungen)
+    (hp : genehmigungspflichtFestgestellt r = true) (hv : w.preisUeberhoeht = .ja)
+    (h1 : w.wohnbauOderOeffentlich = .nein) (h2 : w.gewerblich = .nein) :
     ergebnis r w = .versagen := by
-  unfold ergebnis
-  simp [hp, hv, oder_ja_rechts]
+  unfold ergebnis abs1 abs2 versagungsgrund
+  simp [hp, hv, h1, h2, oder_ja_rechts]
+  rfl
 
 /-! ## Beispiele: jeder Ausgang erreicht -/
 
@@ -268,12 +299,30 @@ example : ergebnis
       bewirtschaftungUnsicher := .nein, preisUeberhoeht := .nein } = .genehmigen := by
   decide
 
-/-- Gleiche Fläche, Gegenleistung überhöht: `versagen`. -/
+/-- Gleiche Fläche, Wohnbauzweck bejaht, Gegenleistung überhöht: nach der Lesart `genehmigen` (Abs 1 trägt). -/
 example : ergebnis
     { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,
       angehoerige := false, scheidungsaufteilung := false, flaecheM2 := 5000, weinbauflur := false,
       ueberlassungM2 := 0, agrarbehoerde := false }
-    { wohnbauOderOeffentlich := .ja, preisUeberhoeht := .ja } = .versagen := by
+    { wohnbauOderOeffentlich := .ja, preisUeberhoeht := .ja } = .genehmigen := by
+  decide
+
+/-- Gleiche Fläche, kein Zweck nach Abs 1, Bauernstand nicht widersprochen, aber Gegenleistung überhöht: `versagen`. -/
+example : ergebnis
+    { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,
+      angehoerige := false, scheidungsaufteilung := false, flaecheM2 := 5000, weinbauflur := false,
+      ueberlassungM2 := 0, agrarbehoerde := false }
+    { wohnbauOderOeffentlich := .nein, gewerblich := .nein, bauernstandNichtWidersprochen := .ja,
+      preisUeberhoeht := .ja } = .versagen := by
+  decide
+
+/-- Gleiche Fläche, Abs 2 Satz 1 bejaht, kein Versagungsgrund, Abs 1 offen: `genehmigen` (Abs 2 trägt). -/
+example : ergebnis
+    { art := .eigentum, landwirtschaftlich := true, miteigentumAufhebung := false, oeffentlicherZweck := false,
+      angehoerige := false, scheidungsaufteilung := false, flaecheM2 := 5000, weinbauflur := false,
+      ueberlassungM2 := 0, agrarbehoerde := false }
+    { bauernstandNichtWidersprochen := .ja, keinLandwirtMitInteressent := .nein, baeuerlicheBetriebeUeberwiegen := .nein,
+      bewirtschaftungUnsicher := .nein, preisUeberhoeht := .nein } = .genehmigen := by
   decide
 
 /-- Gleiche Fläche, nichts entschieden: `offen`. -/

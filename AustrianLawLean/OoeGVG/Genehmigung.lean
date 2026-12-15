@@ -76,7 +76,9 @@ Abgefragt am 14. 12. 2026 (`ris.py judikatur`, VwGH mit Suchworten Grundverkehrs
 werden nicht geprüft. (2) Die Wertungen des § 4 Abs 2 und Abs 6 (öffentliche Interessen, glaubhafte
 Bewirtschaftung, Spekulation, Verkehrswert) und § 7 Abs 3 (Ortslage) sind Parameter vom Typ `Wertung`; das Modell
 entscheidet sie nicht. (3) „Ausländer“ (§ 2 Abs 4) spielt in diesem Modul keine Rolle: das Gesetz knüpft die
-Genehmigung nach § 4 an die Lage des Grundstücks und die Bewirtschaftung, nicht an die Staatsangehörigkeit.
+Genehmigung nach § 4 an die Lage des Grundstücks und die Bewirtschaftung, nicht an die Staatsangehörigkeit. Rechtserwerbe
+durch Ausländer beschränkt das Gesetz gesondert (§ 1 Abs 1 Z 7); das ist nicht modelliert, und `frei` heißt deshalb nur:
+nach § 4 keine Genehmigung nötig.
 
 ## Nicht modelliert
 
@@ -167,7 +169,8 @@ def genehmigungspflichtFestgestellt (e : Erwerb) : Bool :=
 /-- Ergebnis für einen Erwerb nach § 4. `offen` heißt: Das Modell entscheidet nicht (Abs 2 oder Abs 5 ist
     eine Wertung). -/
 inductive Ergebnis where
-  /-- Keine Genehmigung nötig (§ 4 Abs 1 Ausnahme, oder keine Eigentumsübertragung an Agrarland). -/
+  /-- Nach § 4 keine Genehmigung nötig (Ausnahme nach Abs 1, oder keine Eigentumsübertragung an Agrarland). Andere
+      Beschränkungen des Gesetzes (Erwerb durch Ausländer, Freizeitwohnsitze nach § 7) prüft `ergebnis` nicht. -/
   | frei
   /-- § 4 Abs 2: zu genehmigen. -/
   | genehmigen

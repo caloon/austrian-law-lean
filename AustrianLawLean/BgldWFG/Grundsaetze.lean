@@ -47,7 +47,9 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Lvw
   (`Bauvorhaben.finanzierungGesichert`), der Aufrufer entscheidet.
 * Die Gesamtbaukosten selbst: Das Modell nimmt sie als Zahl in Cent entgegen. Ob ein Posten zu den Gesamtbaukosten
   gehört, entscheidet der Aufrufer (Begriff nicht geprüft).
-* Die Ausnahmen der Landesregierung nach § 4 Abs 1 Z 7 (begründete Sonderfälle bei natürlichen Personen).
+* Die Ausnahmen der Landesregierung nach § 4 Abs 1 Z 7 (begründete Sonderfälle bei natürlichen Personen, „um sonstige
+  Fördervoraussetzungen“): Sie können auch einen Ausschluss nach Z 1, 5 oder 6 aufheben; `nein` im Modell steht unter diesem
+  Vorbehalt.
 * Die Barrierefreiheit (Z 2), die Qualitätsstandards und Mindeststandards (Z 3 und 4), die Mängel gemeinnütziger
   Bauvereinigungen (Z 8), die Erfüllungsgarantie der Bauträger (Z 9) und die Zuschüsse und Sonderförderaktionen, die Z 6 ausnimmt.
 * Die Richtlinien nach § 16, in denen die Förderkriterien weiter festgelegt sind.
@@ -89,7 +91,9 @@ structure Bauvorhaben where
   deriving Repr
 
 /-- Ergebnis der Grundsätze nach § 4 Abs 1 Z 1, 5 und 6. Feststehende Ausschlüsse (Finanzierung, Eigenmittel) ergeben
-    `nein`, bevor die offene Ausnahme wirkt. Sonst entscheidet das Darlehen nach `darlehenZulaessig`. -/
+    `nein`, bevor die offene Ausnahme wirkt. Sonst entscheidet das Darlehen nach `darlehenZulaessig`. `ja` heißt nur, dass
+    diese drei Grundsätze der Förderung nicht entgegenstehen. `nein` gilt vorbehaltlich einer Ausnahme, die die
+    Landesregierung für natürliche Personen in begründeten Sonderfällen nach Z 7 bewilligen kann (nicht modelliert). -/
 def ergebnis (b : Bauvorhaben) (ausnahme : Wertung) : Wertung :=
   if b.finanzierungGesichert = false then .nein
   else if eigenmittelAusreichend b.gesamtbaukostenCent b.eigenmittelCent = false then .nein
