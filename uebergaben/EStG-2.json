@@ -1,0 +1,281 @@
+{
+ "paket": "EStG-2",
+ "basis": "aa0b49a7355c",
+ "normen": [
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "33",
+   "dokumentnummer": "NOR40279893",
+   "bekannt": [
+    "NOR40279911"
+   ],
+   "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
+   "dateien": [
+    "AustrianLawLean/EStG/Absetzbetraege.lean",
+    "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
+    "AustrianLawLean/EStG/Tarif.lean",
+    "AustrianLawLean/EStG/Tarifstellen.lean",
+    "AustrianLawLean/EStG/Werbungskosten.lean",
+    "AustrianLawLean/Faelle/Nebenberuflich.lean",
+    "AustrianLawLean/KStG/Vergleich.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "26",
+   "dokumentnummer": "NOR40280877",
+   "hash": "sha256:3bcd3b09baa42a25865ed7bde37b91c8b8e78489521d9dc81b0860d2b4625af1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Arbeitgeberleistungen.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "47",
+   "dokumentnummer": "NOR40230861",
+   "hash": "sha256:52b3bcc9780ccba739489285dd5056f8bc94d5c36a32ea5b3778912536ab34ff",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Dienstverhaeltnis.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "48",
+   "dokumentnummer": "NOR40174046",
+   "hash": "sha256:e7ce968f8c360da26468f486c16c4820c125fa7f0e7ff4bbd9cfaf7f0b35fc49",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Dienstverhaeltnis.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "30b",
+   "dokumentnummer": "NOR40279892",
+   "hash": "sha256:cc9325f514135dbe4606c720e65d234375666124fa115740f2482564d443f2f4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/ImmoEStParteienvertreter.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "30c",
+   "dokumentnummer": "NOR40254903",
+   "hash": "sha256:b4c42afebd1b5745c3a378e7bb3bdeb9e6e44f6f9b5f4fed55746d764e1c06a6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/ImmoEStParteienvertreter.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "23a",
+   "dokumentnummer": "NOR40205185",
+   "hash": "sha256:b9b2bedb0b26c0fb2917e4e90ce9654781f48cd4fafe29a4e163c3106ee1d0f5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Mitunternehmerverluste.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "24",
+   "dokumentnummer": "NOR40263360",
+   "hash": "sha256:43a2c78b9d7e22d4181502ed2a481fb4d77bfec8339c3356526e087b1f137859",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Mitunternehmerverluste.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "36",
+   "dokumentnummer": "NOR40240429",
+   "hash": "sha256:68286c5ec33258f2c8d301cb63a88496a45d2e45ca83d6161dac04b1b83256f2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Progressionsermaessigung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "37",
+   "dokumentnummer": "NOR40275480",
+   "hash": "sha256:4822a154b985d24eef51cc28ce6197c86c21f0c412d8603c9d51dee0b0fe6c7e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Progressionsermaessigung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "38",
+   "dokumentnummer": "NOR40087697",
+   "hash": "sha256:c939d7a79794e1ec2ecef80c91d1147af13f24151116094ac76624e024b02520",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Progressionsermaessigung.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "29",
+   "dokumentnummer": "NOR40274851",
+   "hash": "sha256:bfd5456cdbc592a93bb1db5780c648ddb86e040615143ba43a3759bc5a2a3420",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/SonstigeEinkuenfte.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "32",
+   "dokumentnummer": "NOR40263363",
+   "hash": "sha256:c19def91ea9605db7ab59bff75e80f605b25dcabcd25fa0731a108077e6b2264",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/SonstigeEinkuenfte.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "33a",
+   "dokumentnummer": "NOR40247560",
+   "hash": "sha256:f65ba0fc4acd13d5d66b071a67fa16320e724ae96e2236b38cec19cf6c92d81c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Tarifstellen.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "40",
+   "dokumentnummer": "NOR40124309",
+   "hash": "sha256:bceaa7057889bd21076159d5a0278eb97c29299dbf91c13c2c3d28dc363a9973",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "43",
+   "dokumentnummer": "NOR40105842",
+   "hash": "sha256:24a2ba7a8d8adc291cdcdad616b7917b77615729421c97a73af2d4a874bbc98e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "44",
+   "dokumentnummer": "NOR40263367",
+   "hash": "sha256:370e00f1044b7dc25d700dc3968de916da98069ccb85388076479825902fc929",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "45",
+   "dokumentnummer": "NOR40174045",
+   "hash": "sha256:9241a16f6a5ffd390f85e2c8fe1e33c47eee7347118a3a9d9163c3e0a237ce34",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+   ]
+  },
+  {
+   "kurz": "EStG 1988",
+   "gesetzesnummer": "10004570",
+   "art": "§",
+   "nummer": "46",
+   "dokumentnummer": "NOR40246167",
+   "hash": "sha256:551f34abd7491658888f90ded9650a2e01d0ce14effb88a7d8609c2d6ce08d05",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-15",
+   "dateien": [
+    "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/EStG/Arbeitgeberleistungen.lean",
+  "AustrianLawLean/EStG/Dienstverhaeltnis.lean",
+  "AustrianLawLean/EStG/ImmoEStParteienvertreter.lean",
+  "AustrianLawLean/EStG/Mitunternehmerverluste.lean",
+  "AustrianLawLean/EStG/Progressionsermaessigung.lean",
+  "AustrianLawLean/EStG/SonstigeEinkuenfte.lean",
+  "AustrianLawLean/EStG/Tarifstellen.lean",
+  "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
+ ],
+ "readme": [
+  "| [`EStG/Arbeitgeberleistungen.lean`](AustrianLawLean/EStG/Arbeitgeberleistungen.lean) | § 26 EStG 1988 | `lehrausbildung_nie_steuerfrei`, `tagesgeld_grenzfaelle`, `telearbeit_hoechstens_300`, `bv_kasse_beispiel` |",
+  "| [`EStG/Dienstverhaeltnis.lean`](AustrianLawLean/EStG/Dienstverhaeltnis.lean) | §§ 47, 48 EStG 1988 | `dienstverhaeltnis_beispiele`, `lohnsteuerabzug_beispiele`, `barzahlung_beispiele` |",
+  "| [`EStG/ImmoEStParteienvertreter.lean`](AustrianLawLean/EStG/ImmoEStParteienvertreter.lean) | §§ 30b, 30c EStG 1988 | `abrunden_auf_volle_euro`, `faelligkeit_beispiele`, `veranlagungsoption_hoechstens_eines`, `erloeschen_grenzfall` |",
+  "| [`EStG/Mitunternehmerverluste.lean`](AustrianLawLean/EStG/Mitunternehmerverluste.lean) | §§ 23a, 24 EStG 1988, RS0114748, RS0117186 | `grenzfall_kapitalkonto`, `wartetaste_nur_ueber_kapitalkonto`, `haftungswechsel_loest_alles`, `freibetrag_grenzfall` |",
+  "| [`EStG/Progressionsermaessigung.lean`](AustrianLawLean/EStG/Progressionsermaessigung.lean) | §§ 36 bis 38 EStG 1988 | `schulderlass_grenzfaelle`, `verteilung_beispiele`, `abs5_grenzfaelle`, `patent_beispiele` |",
+  "| [`EStG/SonstigeEinkuenfte.lean`](AustrianLawLean/EStG/SonstigeEinkuenfte.lean) | §§ 29, 32 EStG 1988 | `renten_grenzfall`, `z3_freigrenze`, `z3_ausgleich_nie_negativ`, `anrechnung_grenzfaelle` |",
+  "| [`EStG/Tarifstellen.lean`](AustrianLawLean/EStG/Tarifstellen.lean) | §§ 33, 33a EStG 1988, RS0121799 | `abs1_stufen_2026`, `abs3a_betraege_und_aufteilung`, `abs7_erstattung_2026`, `anpassung_2027_ist_verordnung` |",
+  "| [`EStG/Veranlagungsverfahren.lean`](AustrianLawLean/EStG/Veranlagungsverfahren.lean) | §§ 40, 43 bis 46 EStG 1988 | `zahllast_oder_gutschrift`, `saldo`, `vorauszahlung_beispiele`, `fristen_beispiele` |"
+ ]
+}
