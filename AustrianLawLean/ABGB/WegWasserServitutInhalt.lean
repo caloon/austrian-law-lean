@@ -32,9 +32,10 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 492 (70 Treffer, die erst
 **Wortlautfragen, die das Modell offenlässt oder ausdrücklich liest:**
 * § 492: Das Modell liest die Aufzählung als die drei genannten Verbindungen (Fußsteig mit Gehen, Tragenlassen und Besuch; Viehtrieb mit dem Schiebkarren; Fahrweg mit dem Fahren mit Zügen). Ob der Viehtrieb auch das Gehen und der Fahrweg auch das Gehen umfasst, sagt der Wortlaut nicht; das Modell trifft dafür keine Aussage (`none`).
 * § 493: „ohne besondere Bewilligung“ nennt nicht, wer sie erteilt und in welcher Form; das Modell nimmt sie als Tatsache der Eingabe, die genau die geprüfte Befugnis deckt. „schwere Lasten“ und „frey gelassenes Vieh“ sind Tatsachenfragen der Eingabe.
-* § 495 Satz 1: „nöthigen Gebrauche“ und „Umständen des Ortes“ sind unbestimmte Rechtsbegriffe; das Modell führt sie als zwei Wertungen mit Kleene-Verknüpfung (`angemessen_nach_massstaeben`).
+* § 495 Satz 1: „nöthigen Gebrauche“ und „Umständen des Ortes“ sind unbestimmte Rechtsbegriffe; das Modell führt sie als zwei Wertungen mit Kleene-Verknüpfung (`angemessen_nach_massstaeben`): Die Eingaben sagen, ob der Raum dem nötigen Gebrauch beziehungsweise den Umständen des Ortes genügt, nicht, wie der Gebrauch oder der Ort beschaffen ist. „Diese drey Servituten“ sind Fußsteig, Viehtrieb und Fahrweg (`Wegart`); die Funktionen haben keinen Wegart-Parameter, weil sie für alle drei gleich rechnen.
 * § 495 Satz 2: „Zufall“ und „Vorkehrung“ der politischen Behörde sind Tatsachen der Eingabe; „bis zu der Herstellung in den vorigen Stand“ begrenzt den Raum zeitlich und ist hier nicht gerechnet.
 * § 496: Der Zugang ist „gestattet“; ob er unentgeltlich ist und welchen Weg er nimmt, sagt der Wortlaut nicht.
+* § 497 Satz 1: „ist auch berechtigt, … anzulegen“ ist eine Befugnis des Leitungsberechtigten (`anlageBefugt497`); „auf eigene Kosten“ legt den Kostenträger fest (`anlagenKosten497`).
 * § 497 Satz 2: „Bedürfniß des herrschenden Grundes“ ist als Zahl in gemeinsamer Einheit geführt (`masszulaessig497`); wie das Bedürfnis bestimmt wird, ist offen.
 
 ### Schleifen schwerer Lasten auf dem Fahrweg
@@ -62,15 +63,15 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 492 (70 Treffer, die erst
 
 **Rechtsprechung:** OGH RS0011812 (`ECLI:AT:OGH0002:1982:RS0011812`) und RS0011764 (`ECLI:AT:OGH0002:1970:RS0011764`): Das Wasserleitungsrecht umfasse das Betreten des dienenden Grundstücks zur Reinigung und Instandhaltung; der Eigentümer sei zu verständigen, sofern nicht Gefahr im Verzug ist.
 
-**Modell:** Der Wortlaut trifft keine Aussage; die Rechtsprechung lässt das Betreten nach Verständigung oder bei Gefahr im Verzug zu. `Lesart497` führt beide (`wortlaut_schweigt_zum_betreten`, `betreten_nur_nach_verstaendigung_oder_gefahr`). Dass die Rechtsprechung das Betreten ohne Verständigung und ohne Gefahr im Verzug unzulässig nennt, ist die Schlussfolgerung aus dem Nebensatz über die Gefahr im Verzug; die Rechtssätze sagen es nicht ausdrücklich.
+**Modell:** Der Wortlaut trifft keine Aussage; die Rechtsprechung gibt dem Leitungsberechtigten das Betretungsrecht zur Reinigung und Instandhaltung und legt ihm die Pflicht auf, den Eigentümer zu verständigen, sofern nicht Gefahr im Verzug ist. `Lesart497` führt beide (`wortlaut_schweigt_zum_betreten`, `betretungsrecht_nach_rechtsprechung`, `verstaendigungspflicht_ausser_gefahr`). Die Verständigung ist nach dem Rechtssatz eine Pflicht, keine Bedingung des Betretungsrechts; das Modell sagt nicht, das Betreten ohne Verständigung sei unzulässig (der Rechtssatz sagt es nicht ausdrücklich).
 
 ## Befunde
 
 * **§ 492: Ausdrücklich verbunden sind das Gehen, Tragenlassen und der Besuch mit dem Fußsteig, der Schiebkarren mit dem Viehtrieb und das Fahren mit Zügen mit dem Fahrweg (`ausdruecklich_verbunden_492`).**
-* **§ 493: Ohne besondere Bewilligung gehören Reiten, Tragenlassen durch Tiere, Schleifen schwerer Lasten beim Viehtrieb und das Treiben freien Viehs beim Fahrweg nicht dazu (`ohne_bewilligung_nicht_ausgedehnt_493`); mit besonderer Bewilligung gehört die Befugnis dazu (`mit_bewilligung_umfasst`); die Lesarten weichen nur beim Schleifen auf dem Fahrweg ab (`lesarten_493_weichen_nur_ab`).**
+* **§ 493: Ohne besondere Bewilligung gehören Reiten, Tragenlassen durch Tiere, Schleifen schwerer Lasten beim Viehtrieb und das Treiben freien Viehs beim Fahrweg nicht dazu (`ohne_bewilligung_nicht_ausgedehnt_493`); mit besonderer Bewilligung ist die Befugnis Inhalt des eingeräumten Rechts (Annahme 3, `mit_bewilligung_umfasst`; das ist die Einräumung selbst, keine eigene Aussage des § 493); die Lesarten weichen nur beim Schleifen auf dem Fahrweg ab (`lesarten_493_weichen_nur_ab`).**
 * **§ 495: Der Ersatzraum ist anzuweisen, wenn der Weg zufällig unbrauchbar ist und die Behörde nicht vorgesorgt hat (`ersatzraum_gdw`); ohne Zufall trifft § 495 keine Aussage (`ohne_zufall_keine_aussage`); die Lesarten weichen nur bei dauernder Unbrauchbarkeit ab (`lesarten_495_weichen_nur_ab`); die Angemessenheit folgt aus zwei Wertungen (`angemessen_nach_massstaeben`).**
 * **§ 496: Mit dem Schöpfrecht ist der Zugang gestattet (`zugang_mit_schoepfrecht`).**
-* **§ 497: Die Anlagen legt der Berechtigte auf eigene Kosten an (`anlagen_eigene_kosten`); das Maß ist durch den Bedarf des herrschenden Grundes begrenzt (`mass497_gdw`); das Betreten zur Instandhaltung ist nach der Rechtsprechung nach Verständigung oder bei Gefahr im Verzug zulässig (`betreten_nur_nach_verstaendigung_oder_gefahr`).**
+* **§ 497: Der Leitungsberechtigte ist berechtigt, die Anlagen auf eigene Kosten anzulegen (`anlagen_eigene_kosten`); das Maß ist durch den Bedarf des herrschenden Grundes begrenzt (`mass497_gdw`); nach der Rechtsprechung umfasst das Leitungsrecht das Betreten zur Reinigung und Instandhaltung (`betretungsrecht_nach_rechtsprechung`), und der Eigentümer ist zu verständigen, sofern nicht Gefahr im Verzug ist (`verstaendigungspflicht_ausser_gefahr`).**
 
 **Annahmen:** (1) Alle Tatsachen sind Eingaben ohne Voreinstellung; Angemessenheit ist eine Wertung. (2) `none` und keineAussage heißen nur: Die Vorschrift regelt den Fall nicht; sie heißen nicht „nein“. (3) „Besondere Bewilligung“ deckt in `umfasst492` genau die geprüfte Befugnis. (4) Maße und Bedürfnisse sind Zahlen in einer gemeinsamen Einheit; das Bedürfnis des herrschenden Grundes ist eine Eingabe.
 
@@ -79,7 +80,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 492 (70 Treffer, die erst
 * § 492, § 493: Umfang und Maß der Wegedienstbarkeit im Einzelnen, Interessenabwägung (RS0011741, RS0011725, RS0016367, RS0011733), Ersitzung, Miteigentum und Duldung (RS0011563, RS0011528, RS0011661, RS0011574, RS0011542), nicht ausschließliches Recht (RS0011791).
 * § 495: Lage des Weges, Verlegung, Begriff der Herstellung (RS0011758, RS0015248, RS0011674), Zeitgrenze „bis zu der Herstellung“.
 * § 496: Beschaffenheit des Wassers, Wasserbezug neben Gemeindeleitung, Wasserrecht (RS0011761, RS0011760, RS0016619, RS0009010, RS0011762, RS0015254).
-* § 497: Instandhaltungspflicht und Beitrag (RS0015186, RS0011679), Zwecklosigkeit, Abstehen vom Vertrag, obligatorische Einräumung (RS0011606, RS0011519, RS0011659), natürlicher Wasserablauf (RS0015017).
+* § 497: Die Befugnis zum Betreten außerhalb der Reinigung und Instandhaltung, die Folge unterlassener Verständigung (die Rechtssätze nennen keine), Instandhaltungspflicht und Beitrag (RS0015186, RS0011679), Zwecklosigkeit, Abstehen vom Vertrag, obligatorische Einräumung (RS0011606, RS0011519, RS0011659), natürlicher Wasserablauf (RS0015017).
 * Rechtsprechung zu diesen Paragraphen jenseits der ersten zehn gelesenen Treffer (§§ 492, 497), VwGH und VfGH.
 
 Keine Rechtsauskunft. Siehe README.
@@ -208,8 +209,8 @@ def ersatzraum495 (l : Lesart495) (x : Lage495) : Ersatzraum495 :=
 
 /-- § 495 ABGB Satz 1: Der Raum muss dem nötigen Gebrauch und den Umständen des Ortes angemessen sein. Der Raum ist angemessen, wenn beide Maßstäbe erfüllt sind; ein offener
     Maßstab lässt das Ergebnis offen, sofern der andere nicht verneint (Kleene-Verknüpfung). -/
-def raumAngemessen495 (noetigerGebrauch umstaendeDesOrtes : Wertung) : Wertung :=
-  und noetigerGebrauch umstaendeDesOrtes
+def raumAngemessen495 (genuegtDemNoetigenGebrauch genuegtDenUmstaendenDesOrtes : Wertung) : Wertung :=
+  und genuegtDemNoetigenGebrauch genuegtDenUmstaendenDesOrtes
 
 /-- **Befund (§ 495):** Ersatzraum ist anzuweisen, wenn der Weg zufällig unbrauchbar ist und keine Behörde vorgesorgt hat; die Lesart der Rechtsprechung nimmt dauernde Unbrauchbarkeit aus. -/
 theorem ersatzraum_gdw (l : Lesart495) (x : Lage495) :
@@ -243,10 +244,16 @@ def zugangGestattet496 (hatSchoepfrecht : Bool) : Option Bool :=
 /-- Wer die Kosten der Anlagen trägt. -/
 inductive Traeger497 where
   | leitungsberechtigter
+  | eigentuemerDesDienendenGrundes
   deriving DecidableEq, Repr
 
-/-- § 497 ABGB Satz 1: Wer das Recht hat, Wasser von fremdem Grund auf den seinigen oder von seinem Grund auf fremden zu leiten, ist auch berechtigt, die nötigen Röhren, Rinnen und Schleusen auf eigene
-    Kosten anzulegen. Ohne Leitungsrecht regelt § 497 die Anlagen nicht (`none`). -/
+/-- § 497 ABGB Satz 1 erster Teil: Wer das Recht hat, Wasser von fremdem Grund auf den seinigen oder von seinem Grund auf fremden zu leiten, ist auch berechtigt, die nötigen Röhren,
+    Rinnen und Schleusen anzulegen (`some true`). Ohne Leitungsrecht regelt § 497 die Befugnis nicht (`none`). -/
+def anlageBefugt497 (hatLeitungsrecht : Bool) : Option Bool :=
+  if hatLeitungsrecht then some true else none
+
+/-- § 497 ABGB Satz 1 zweiter Teil: Der Leitungsberechtigte legt die Anlagen „auf eigene Kosten“ an: Er trägt sie, nicht der Eigentümer des dienenden Grundes. Ohne Leitungsrecht
+    regelt § 497 die Anlagen nicht (`none`). -/
 def anlagenKosten497 (hatLeitungsrecht : Bool) : Option Traeger497 :=
   if hatLeitungsrecht then some .leitungsberechtigter else none
 
@@ -260,42 +267,50 @@ inductive Lesart497 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- Ausgang der Frage nach dem Betreten. -/
-inductive Betreten497 where
-  /-- Das Betreten ist zulässig. -/
-  | zulaessig
-  /-- Das Betreten ist (noch) nicht zulässig: Der Eigentümer des dienenden Grundes ist nicht verständigt und es ist keine Gefahr im Verzug. -/
-  | nichtZulaessig
-  /-- Die Vorschrift regelt das Betreten nicht. -/
-  | keineAussage
-  deriving DecidableEq, Repr
-
-/-- Betreten des dienenden Grundes zur Reinigung und Instandhaltung der Leitung: In der Lesart der Rechtsprechung zulässig, wenn der Eigentümer verständigt wurde oder Gefahr im Verzug ist; der
-    Wortlaut des § 497 trifft keine Aussage. -/
-def betreten497 (l : Lesart497) (eigentuemerVerstaendigt gefahrImVerzug : Bool) : Betreten497 :=
+/-- § 497 mit RS0011812: Das Wasserleitungsrecht umfasst nach der Rechtsprechung auch das Recht, das dienende Grundstück zur Reinigung und Instandhaltung (auch zur Überprüfung der
+    Funktionstüchtigkeit) zu betreten (`some true`). Der Wortlaut des § 497 trifft keine Aussage (`none`), ebenso wenig der Rechtssatz für andere Zwecke des Betretens. -/
+def betretungsrecht497 (l : Lesart497) (zweckReinigungOderInstandhaltung : Bool) : Option Bool :=
   match l with
-  | .wortlaut => .keineAussage
-  | .rechtsprechung => if eigentuemerVerstaendigt || gefahrImVerzug then .zulaessig else .nichtZulaessig
+  | .wortlaut => none
+  | .rechtsprechung => if zweckReinigungOderInstandhaltung then some true else none
+
+/-- RS0011812: Von einer solchen Maßnahme ist, sofern nicht Gefahr im Verzug ist, der Eigentümer des dienenden Grundstücks zu verständigen. Die Verständigung ist eine Pflicht des
+    Berechtigten, keine Bedingung seines Betretungsrechts (`some true`: Pflicht besteht; `some false`: bei Gefahr im Verzug besteht sie nicht). Der Wortlaut des § 497 und der Rechtssatz
+    für andere Zwecke sagen dazu nichts (`none`). -/
+def verstaendigungspflicht497 (l : Lesart497) (zweckReinigungOderInstandhaltung gefahrImVerzug : Bool) : Option Bool :=
+  match l with
+  | .wortlaut => none
+  | .rechtsprechung => if zweckReinigungOderInstandhaltung then some (!gefahrImVerzug) else none
 
 /-- **Befund (§ 496):** Mit dem Schöpfrecht ist der Zugang gestattet. -/
 theorem zugang_mit_schoepfrecht : zugangGestattet496 true = some true ∧ zugangGestattet496 false = none := by
   simp [zugangGestattet496]
 
-/-- **Befund (§ 497):** Die Anlagen legt der Leitungsberechtigte auf eigene Kosten an. -/
-theorem anlagen_eigene_kosten : anlagenKosten497 true = some .leitungsberechtigter ∧ anlagenKosten497 false = none := by
-  simp [anlagenKosten497]
+/-- **Befund (§ 497):** Der Leitungsberechtigte ist zur Anlage berechtigt und legt die Anlagen auf eigene Kosten an, nicht der Eigentümer des dienenden Grundes. -/
+theorem anlagen_eigene_kosten :
+    anlageBefugt497 true = some true ∧ anlageBefugt497 false = none ∧
+    anlagenKosten497 true = some .leitungsberechtigter ∧ anlagenKosten497 true ≠ some .eigentuemerDesDienendenGrundes ∧ anlagenKosten497 false = none := by
+  simp [anlagenKosten497, anlageBefugt497]
 
 /-- **Befund (§ 497):** Das Maß ist zulässig, solange es den Bedarf nicht übersteigt. -/
 theorem mass497_gdw (a b : Nat) : masszulaessig497 a b = true ↔ a ≤ b := by
   simp [masszulaessig497]
 
-/-- **Befund (§ 497):** Die Rechtsprechung lässt das Betreten nach Verständigung oder bei Gefahr im Verzug zu, der Wortlaut sagt nichts. -/
-theorem betreten_nur_nach_verstaendigung_oder_gefahr (v g : Bool) :
-    betreten497 .rechtsprechung v g = .zulaessig ↔ (v = true ∨ g = true) := by
-  cases v <;> cases g <;> simp [betreten497]
+/-- **Befund (§ 497, RS0011812):** Nach der Rechtsprechung umfasst das Leitungsrecht das Betreten zur Reinigung und Instandhaltung; zu anderen Zwecken sagt der Rechtssatz nichts. -/
+theorem betretungsrecht_nach_rechtsprechung :
+    betretungsrecht497 .rechtsprechung true = some true ∧ betretungsrecht497 .rechtsprechung false = none := by
+  decide
 
-/-- **Befund (§ 497):** Der Wortlaut trifft keine Aussage über das Betreten. -/
-theorem wortlaut_schweigt_zum_betreten (v g : Bool) : betreten497 .wortlaut v g = .keineAussage := rfl
+/-- **Befund (§ 497, RS0011812):** Der Eigentümer ist zu verständigen, sofern nicht Gefahr im Verzug ist; bei Gefahr im Verzug entfällt die Pflicht. Die Verständigung ist Pflicht, nicht
+    Bedingung des Betretungsrechts: Das Betretungsrecht hängt von der Verständigung nicht ab. -/
+theorem verstaendigungspflicht_ausser_gefahr (z : Bool) :
+    verstaendigungspflicht497 .rechtsprechung true false = some true ∧ verstaendigungspflicht497 .rechtsprechung true true = some false ∧
+    verstaendigungspflicht497 .rechtsprechung false z = none ∧ betretungsrecht497 .rechtsprechung true = some true := by
+  cases z <;> decide
+
+/-- **Befund (§ 497):** Der Wortlaut trifft keine Aussage über das Betreten und die Verständigung. -/
+theorem wortlaut_schweigt_zum_betreten (z g : Bool) :
+    betretungsrecht497 .wortlaut z = none ∧ verstaendigungspflicht497 .wortlaut z g = none := ⟨rfl, rfl⟩
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -309,9 +324,11 @@ theorem beispiele_weg_wasser_servitut :
     raumAngemessen495 ja ja = ja ∧ raumAngemessen495 ja nein = nein ∧ raumAngemessen495 ja offen = offen ∧
     zugangGestattet496 true = some true ∧ zugangGestattet496 false = none ∧
     anlagenKosten497 true = some .leitungsberechtigter ∧ anlagenKosten497 false = none ∧
+    anlageBefugt497 true = some true ∧ anlageBefugt497 false = none ∧
     masszulaessig497 5 5 = true ∧ masszulaessig497 6 5 = false ∧
-    betreten497 .wortlaut true true = .keineAussage ∧ betreten497 .rechtsprechung true false = .zulaessig ∧
-    betreten497 .rechtsprechung false true = .zulaessig ∧ betreten497 .rechtsprechung false false = .nichtZulaessig := by
+    betretungsrecht497 .wortlaut true = none ∧ betretungsrecht497 .rechtsprechung true = some true ∧ betretungsrecht497 .rechtsprechung false = none ∧
+    verstaendigungspflicht497 .rechtsprechung true false = some true ∧ verstaendigungspflicht497 .rechtsprechung true true = some false ∧
+    verstaendigungspflicht497 .rechtsprechung false false = none ∧ verstaendigungspflicht497 .wortlaut true false = none := by
   decide
 
 end AustrianLawLean.ABGB.WegWasserServitutInhalt

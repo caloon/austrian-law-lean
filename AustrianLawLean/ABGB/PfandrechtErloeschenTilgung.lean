@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Pfandrecht
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Pfandrecht: Erlöschen, Tilgung der Schuld, Hypothek und Verfügungsrecht des Eigentümers (§§ 467, 468, 469, 469a, 470 ABGB)
@@ -31,10 +32,11 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 467 (11 Treffer), § 469 
 
 **Wortlautfragen, die das Modell offenlässt oder ausdrücklich liest:**
 * § 467 sagt „ohne Vorbehalt zurückstellt“; die Rückstellung unter Vorbehalt ist nicht geregelt. Das Modell führt beide Lesarten (`Lesart467`, `lesarten_467_weichen_nur_ab`).
-* § 467: Ob der Verzicht „gesetzmäßig“ ist, ist eine Rechtsfrage und im Modell eine Eingabe (`verzichtGesetzmaessig`), keine Wertung des Moduls.
+* § 467: „gesetzmäßig“ ist ein unbestimmter Rechtsbegriff und im Modell eine Wertung der Eingabe (`verzichtGesetzmaessig`); ist sie offen, bleibt die Folge offen, außer das Pfandrecht erlischt ohnehin aus einem anderen Grund (`verzicht_offen_bleibt_offen`). Dass die Schuldforderung nach dem Erlöschen „noch besteht“ (Halbsatz 2), ist nicht modelliert: Das Modul rechnet nur das Pfandrecht.
 * § 468: „wenn anders dieser Umstand dem Gläubiger bekannt war“ steht nach „folglich auch mit dem zeitlichen Rechte des Pfandgebers“; das Modell bezieht die Bedingung nur auf das Recht des Pfandgebers, nicht auf die Zeit, auf die das Pfandrecht eingeschränkt war (`folge468`).
-* § 469 Satz 2: „Pfand“ ist nach § 448 im engen Sinn das Handpfand; ob die Rückstellung Zug um Zug auch bei der Hypothek (Löschungsfähige Urkunde) gilt, sagt der Wortlaut nicht. Das Modell wendet sie allgemein an (`mussTilgen469`).
+* § 469 Satz 2 sagt „nur gegen“: Das ist eine notwendige Bedingung der Tilgungspflicht. Fehlt die Rückstellung des Pfandes, besteht die Pflicht nicht (`some false`); ist es zurückgestellt, folgt aus Satz 2 keine Pflicht (`none`), ob sie besteht, hängt von der Schuld ab (`tilgungspflicht469`, `ohne_rueckstellung_keine_tilgungspflicht`). „Pfand“ ist nach § 448 im engen Sinn das Handpfand; ob die Rückstellung Zug um Zug auch bei der Hypothek (löschungsfähige Urkunde) gilt, sagt der Wortlaut nicht. Das Modell wendet Satz 2 allgemein an.
 * § 469 Satz 4: Das Hypothekargut bleibt verhaftet, „bis die Schuld aus den öffentlichen Büchern gelöscht ist“; der Wortlaut spricht von der Schuld, nicht vom Pfandrecht. Das Modell setzt die Löschung des Pfandrechts im Grundbuch gleich (Eingabe „buchlich gelöscht“).
+* § 469a Satz 2 sagt „nur dann … wenn“: Das ist eine notwendige Bedingung. Fehlt der vertragliche Vorbehalt oder seine Anmerkung, darf der Eigentümer nicht verfügen (`some false`); sind beide vorhanden, folgt daraus allein noch kein Verfügungsrecht (`none`, andere Voraussetzungen offen; `darfVerfuegen469a`).
 * § 469a Satz 1: „auf dieses Verfügungsrecht“ verweist auf das Verfügungsrecht des Eigentümers nach § 469; das Modell liest es so. Für einen späteren Verzicht sagt der Satz nichts (`verzichtWirksam469a`).
 * § 470 Satz 2: „insoweit“ lässt offen, ob die Zuweisung an den Eigentümer den fortbestehenden oder zu ersetzenden Betrag deckelt; das Modell liest es als Obergrenze (`zuweisungAnEigentuemer470`, `zuweisung_obergrenzen`).
 
@@ -58,17 +60,17 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 467 (11 Treffer), § 469 
 
 ## Befunde
 
-* **§ 467: Zerstörung der Sache und gesetzmäßiger Verzicht lassen das Pfandrecht erlöschen (`zerstoerung_erloescht`, `verzicht_erloescht`); die Rückstellung nur ohne Vorbehalt (`rueckstellung_wortlaut`); die Lesarten weichen nur bei Rückgabe unter Vorbehalt, vorübergehender Überlassung oder Abhandenkommen ab (`lesarten_467_weichen_nur_ab`); die Schuldforderung bleibt (`erloeschen_beruehrt_forderung_nicht`).**
+* **§ 467: Zerstörung der Sache und gesetzmäßiger Verzicht lassen das Pfandrecht erlöschen (`zerstoerung_erloescht`, `verzicht_erloescht`); die Rückstellung nur ohne Vorbehalt (`rueckstellung_wortlaut`); die Lesarten weichen nur bei Rückgabe unter Vorbehalt, vorübergehender Überlassung oder Abhandenkommen ab (`lesarten_467_weichen_nur_ab`); bei offener Wertung, ob der Verzicht gesetzmäßig ist, bleibt die Folge offen, wenn nichts anderes das Pfandrecht beendet (`verzicht_offen_bleibt_offen`).**
 * **§ 468: Der Zeitablauf lässt das Pfandrecht erlöschen (`zeitablauf_erloescht`); das Ende des zeitlichen Rechts des Pfandgebers nur bei Kenntnis oder Erkennbarkeit aus den Büchern (`pfandgeberrecht_nur_bei_kenntnis`, `unbekanntes_ende_keine_aussage`).**
-* **§ 469: Die Tilgung beendet ein Handpfand, eine Hypothek bleibt bis zur Löschung verhaftet (`tilgung_handpfand_hypothek`, `hypothek_erloescht_gdw`, `tilgung_allein_hebt_hypothek_nicht_auf`); die Tilgungspflicht besteht nur Zug um Zug (`ohne_rueckstellung_keine_tilgungspflicht`); die Übertragung auf eine neue Forderung ist bis zum eingetragenen Betrag möglich (`uebertragung469_grenze`, `uebertragung_voraussetzungen`).**
-* **§ 469a: Der Verzicht bei der Bestellung ist unwirksam (`verzicht_bei_bestellung_unwirksam`); mit einem eingetragenen nachfolgenden Recht darf der Eigentümer nur mit vertraglichem und angemerktem Vorbehalt verfügen (`verfuegung_braucht_vorbehalt_und_anmerkung`, `ohne_buchrecht_keine_aussage`).**
+* **§ 469: Die Tilgung beendet ein Handpfand, eine Hypothek bleibt bis zur Löschung verhaftet (`tilgung_handpfand_hypothek`, `hypothek_erloescht_gdw`, `tilgung_allein_hebt_hypothek_nicht_auf`); ohne Rückstellung des Pfandes besteht keine Tilgungspflicht („nur gegen“, `ohne_rueckstellung_keine_tilgungspflicht`); die Übertragung auf eine neue Forderung ist bis zum eingetragenen Betrag möglich (`uebertragung469_grenze`, `uebertragung_voraussetzungen`).**
+* **§ 469a: Der Verzicht bei der Bestellung ist unwirksam (`verzicht_bei_bestellung_unwirksam`); mit einem eingetragenen nachfolgenden Recht darf der Eigentümer „nur dann“ verfügen, wenn der Vorbehalt vertraglich vereinbart und angemerkt ist: Fehlt einer, darf er nicht; sind beide da, sagt § 469a nichts weiter (`verfuegung_braucht_vorbehalt_und_anmerkung`, `ohne_buchrecht_keine_aussage`).**
 * **§ 470: Das getilgte Pfandrecht bekommt bei der Verteilung nichts (`getilgtes_pfandrecht_bekommt_nichts`); der Eigentümer bekommt höchstens den kleineren der beiden Beträge (`zuweisung_obergrenzen`, `zuweisung_ist_minimum`); ohne die Voraussetzungen sagt § 470 nichts (`ohne_voraussetzung_keine_aussage`).**
 
-**Annahmen:** (1) Alle Tatsachen (Zerstörung, Verzicht, Rückgabe, Zeitablauf, Kenntnis, Tilgung, Löschung, Urkunde, Eintragungen, Beträge in Cent) und die Rechtsfragen, ob ein Verzicht gesetzmäßig ist, sind Eingaben ohne Voreinstellung. (2) „Keine Aussage“ heißt nur: Die Vorschrift regelt den Fall nicht; es heißt nicht „besteht fort“ oder „darf nicht“. (3) § 470 wird auf eine Verteilung mit einem einzigen auf das Pfandrecht entfallenden Betrag angewandt.
+**Annahmen:** (1) Alle Tatsachen (Zerstörung, Verzicht, Rückgabe, Zeitablauf, Kenntnis, Tilgung, Löschung, Urkunde, Eintragungen, Pfandart, Beträge in Cent) sind Eingaben ohne Voreinstellung; ob ein Verzicht gesetzmäßig ist, ist eine Wertung der Eingabe. (2) „Keine Aussage“ heißt nur: Die Vorschrift regelt den Fall nicht; es heißt nicht „besteht fort“ oder „darf nicht“. (3) § 470 wird auf eine Verteilung mit einem einzigen auf das Pfandrecht entfallenden Betrag angewandt.
 
 ## Nicht modelliert
 
-* § 467: Verzichtserklärung und Löschung im Einzelnen, symbolische Übergabe (RS0016491, RS0107696), Enteignung (RS0037821), Rückgriffshaftung Mithaftender (RS0087235), Novation (RS0011366).
+* § 467: Dass die Schuldforderung nach dem Erlöschen des Pfandrechts „noch besteht“ (Halbsatz 2), Verzichtserklärung und Löschung im Einzelnen, symbolische Übergabe (RS0016491, RS0107696), Enteignung (RS0037821), Rückgriffshaftung Mithaftender (RS0087235), Novation (RS0011366).
 * § 468: Eintragung der Befristung im Grundbuch und Löschung (RS0011460), Vertrauensschutz (RS0002486, RS0002498).
 * § 469: Kredithypothek und Kontokorrent (RS0104885), Pfandentlassung (RS0003457), Rang und Verteilungsverfahren (RS0011465, RS0003367), Wohnungseigentümergemeinschaft (RS0110931), Hypothekenregister (RS0133819), Löschungsbegehren (RS0060428), ungeteilte Pfandhaftung (RS0011341).
 * § 469a: Löschungsverpflichtung der früheren Fassung (RS0011475, RS0107990, RS0011473, RS0011472, RS0011471, RS0011432, RS0011474, RS0011476, RS0015208).
@@ -80,12 +82,16 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ABGB.PfandrechtErloeschenTilgung
 
 open AustrianLawLean.ABGB.Pfandrecht (Pfandart)
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Ausgang der Erlöschensregeln der §§ 467 und 468: erloschen, besteht weiter oder die Vorschrift trifft keine Aussage. -/
+/-- Ausgang der Erlöschensregeln der §§ 467 und 468: erloschen, besteht weiter, die Vorschrift trifft keine Aussage oder das Ergebnis ist offen, weil eine
+    Wertung offen ist. -/
 inductive Folge where
   | erloschen
   | besteht
   | keineAussage
+  /-- Offen, weil die Wertung, ob der Verzicht gesetzmäßig ist, offen ist. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-! ## Erlöschen durch Untergang, Verzicht oder Rückstellung (§ 467 ABGB) -/
@@ -114,54 +120,64 @@ inductive Lesart467 where
 structure Vorgang467 where
   /-- „Wenn die verpfändete Sache zerstört wird“. -/
   zerstoert : Bool
-  /-- „wenn sich der Gläubiger seines Rechtes darauf gesetzmäßig begibt“; ob der Verzicht gesetzmäßig ist, ist Eingabe. -/
-  verzichtGesetzmaessig : Bool
+  /-- „wenn sich der Gläubiger seines Rechtes darauf gesetzmäßig begibt“; ob der Verzicht gesetzmäßig ist, ist eine Wertung der Eingabe. -/
+  verzichtGesetzmaessig : Wertung
   /-- Rückgabe an den Schuldner. -/
   rueckgabe : Rueckgabe
   deriving DecidableEq, Repr
 
 /-- § 467 ABGB: Das Pfandrecht erlischt, wenn die Sache zerstört wird, der Gläubiger sich seines Rechtes gesetzmäßig begibt oder die Sache dem
     Schuldner ohne Vorbehalt zurückstellt. Die Rechtsprechung erweitert die Rückstellung auf die unbefristete Rückgabe unter Vorbehalt (RS0010363)
-    und lässt das Pfandrecht bei bloß vorübergehender Überlassung (RS0015189) und beim Abhandenkommen ohne Willen des Gläubigers (RS0011459)
-    bestehen. Sonst trifft § 467 keine Aussage. -/
+    bestehen. Sonst trifft § 467 keine Aussage. Steht der Untergang der Sache oder ein gesetzmäßiger Verzicht fest, erlischt das Pfandrecht (feststehend
+    schlägt offen); ist die Gesetzmäßigkeit des Verzichts offen und erlischt das Pfandrecht nicht ohnehin durch die Rückgabe, bleibt die Folge offen. -/
 def folge467 (l : Lesart467) (v : Vorgang467) : Folge :=
-  if v.zerstoert || v.verzichtGesetzmaessig then .erloschen
-  else match l, v.rueckgabe with
-    | _, .ohneVorbehalt => .erloschen
-    | .rechtsprechung, .unterVorbehaltAufUnbestimmteZeit => .erloschen
-    | .rechtsprechung, .voruebergehendMitRueckgabepflicht => .besteht
-    | .rechtsprechung, .ohneWillenDesGlaeubigersAbhanden => .besteht
-    | _, _ => .keineAussage
-
-/-- § 467 ABGB: „so erlischt zwar das Pfandrecht, aber die Schuldforderung besteht noch“. Die Schuldforderung bleibt, wie sie war. -/
-def schuldforderungNach467 (bestandVorher : Bool) : Bool := bestandVorher
+  if v.zerstoert then .erloschen
+  else
+    let ohneVerzicht : Folge :=
+      match l, v.rueckgabe with
+      | _, .ohneVorbehalt => .erloschen
+      | .rechtsprechung, .unterVorbehaltAufUnbestimmteZeit => .erloschen
+      | .rechtsprechung, .voruebergehendMitRueckgabepflicht => .besteht
+      | .rechtsprechung, .ohneWillenDesGlaeubigersAbhanden => .besteht
+      | _, _ => .keineAussage
+    match v.verzichtGesetzmaessig with
+    | ja => .erloschen
+    | nein => ohneVerzicht
+    | offen => if ohneVerzicht = .erloschen then .erloschen else .offen
 
 /-- **Befund (§ 467):** Zerstörung der Sache lässt das Pfandrecht in jeder Lesart und bei jeder Rückgabe erlöschen. -/
-theorem zerstoerung_erloescht (l : Lesart467) (g : Bool) (r : Rueckgabe) :
+theorem zerstoerung_erloescht (l : Lesart467) (g : Wertung) (r : Rueckgabe) :
     folge467 l ⟨true, g, r⟩ = .erloschen := by
   simp [folge467]
 
 /-- **Befund (§ 467):** Der gesetzmäßige Verzicht des Gläubigers lässt das Pfandrecht in jeder Lesart erlöschen. -/
 theorem verzicht_erloescht (l : Lesart467) (z : Bool) (r : Rueckgabe) :
-    folge467 l ⟨z, true, r⟩ = .erloschen := by
-  simp [folge467]
+    folge467 l ⟨z, ja, r⟩ = .erloschen := by
+  cases z <;> simp [folge467]
 
 /-- **Befund (§ 467):** Ohne Zerstörung und ohne Verzicht erlischt das Pfandrecht nach dem Wortlaut genau bei der Rückstellung ohne Vorbehalt. -/
 theorem rueckstellung_wortlaut (r : Rueckgabe) :
-    folge467 .wortlaut ⟨false, false, r⟩ = .erloschen ↔ r = .ohneVorbehalt := by
+    folge467 .wortlaut ⟨false, nein, r⟩ = .erloschen ↔ r = .ohneVorbehalt := by
   cases r <;> simp [folge467]
 
 /-- **Befund (Lesarten zu § 467):** Die beiden Lesarten weichen nur ab, wenn weder Zerstörung noch Verzicht vorliegen und die Sache unter Vorbehalt
     unbefristet, bloß vorübergehend oder ohne Willen des Gläubigers aus dessen Gewahrsam gelangt ist. -/
 theorem lesarten_467_weichen_nur_ab (v : Vorgang467) (h : folge467 .wortlaut v ≠ folge467 .rechtsprechung v) :
-    v.zerstoert = false ∧ v.verzichtGesetzmaessig = false ∧
+    v.zerstoert = false ∧ v.verzichtGesetzmaessig ≠ ja ∧
       (v.rueckgabe = .unterVorbehaltAufUnbestimmteZeit ∨ v.rueckgabe = .voruebergehendMitRueckgabepflicht ∨
         v.rueckgabe = .ohneWillenDesGlaeubigersAbhanden) := by
   obtain ⟨a, b, r⟩ := v
   cases a <;> cases b <;> cases r <;> simp_all [folge467]
 
-/-- **Befund (§ 467):** Das Erlöschen des Pfandrechts lässt die Schuldforderung unberührt. -/
-theorem erloeschen_beruehrt_forderung_nicht (b : Bool) : schuldforderungNach467 b = b := rfl
+/-- **Befund (§ 467):** Ist offen, ob der Verzicht gesetzmäßig ist, bleibt die Folge offen, wenn die Rückgabe das Pfandrecht nicht ohnehin erlöschen lässt;
+    erlischt es ohnehin (Rückgabe ohne Vorbehalt), bleibt es beim Erlöschen. -/
+theorem verzicht_offen_bleibt_offen :
+    folge467 .wortlaut ⟨false, offen, .keine⟩ = .offen ∧ folge467 .wortlaut ⟨false, offen, .unterVorbehaltAufUnbestimmteZeit⟩ = .offen ∧
+    folge467 .rechtsprechung ⟨false, offen, .voruebergehendMitRueckgabepflicht⟩ = .offen ∧
+    folge467 .wortlaut ⟨false, offen, .ohneVorbehalt⟩ = .erloschen ∧
+    folge467 .rechtsprechung ⟨false, offen, .unterVorbehaltAufUnbestimmteZeit⟩ = .erloschen ∧
+    folge467 .wortlaut ⟨true, offen, .keine⟩ = .erloschen := by
+  decide
 
 /-! ## Erlöschen durch Zeitablauf (§ 468 ABGB) -/
 
@@ -220,14 +236,17 @@ def bestand469 (art : Pfandart) (schuldGetilgt buchlichGeloescht : Bool) : Besta
     | .handpfand => .erloschen
     | .hypothek => if buchlichGeloescht then .erloschen else .verhaftetBisLoeschung
 
-/-- § 469 ABGB Satz 2: Der Pfandgeber ist die Schuld nur gegen die Zug um Zug zu bewirkende Rückstellung des Pfandes zu tilgen verbunden. -/
-def mussTilgen469 (pfandZugleichZurueckgestellt : Bool) : Bool := pfandZugleichZurueckgestellt
+/-- § 469 ABGB Satz 2: Der Pfandgeber ist die Schuld „nur gegen“ die Zug um Zug zu bewirkende Rückstellung des Pfandes zu tilgen verbunden. Das ist eine
+    notwendige Bedingung: Wird das Pfand nicht zugleich zurückgestellt, besteht die Pflicht nicht (`some false`); wird es zurückgestellt, folgt daraus allein
+    keine Pflicht (`none`). -/
+def tilgungspflicht469 (pfandZugleichZurueckgestellt : Bool) : Option Bool :=
+  if pfandZugleichZurueckgestellt then none else some false
 
-/-- § 469 ABGB Sätze 5 und 6: Bis zur Löschung kann der Eigentümer des Gutes auf Grund einer Quittung oder einer anderen, das Erlöschen der
+/-- § 469 ABGB Satz 5 (Hypothekargut): Bis zur Löschung kann der Eigentümer des Gutes auf Grund einer Quittung oder einer anderen, das Erlöschen der
     Pfandschuld dartuenden Urkunde das Pfandrecht auf eine neue Forderung übertragen, die den Betrag der eingetragenen Pfandforderung nicht
-    übersteigt (Beträge in Cent). Sonst gibt § 469 dieses Recht nicht (`none`). -/
-def kannUebertragen469 (istEigentuemer buchlichGeloescht urkundeUeberErloeschen : Bool) (neueForderungCent eingetrageneCent : Nat) : Option Bool :=
-  if istEigentuemer && !buchlichGeloescht && urkundeUeberErloeschen && neueForderungCent ≤ eingetrageneCent then some true else none
+    übersteigt (Beträge in Cent). Sonst gibt § 469 dieses Recht nicht (`none`); beim Handpfand gilt Satz 5 nicht. -/
+def kannUebertragen469 (art : Pfandart) (istEigentuemer buchlichGeloescht urkundeUeberErloeschen : Bool) (neueForderungCent eingetrageneCent : Nat) : Option Bool :=
+  if art = .hypothek && istEigentuemer && !buchlichGeloescht && urkundeUeberErloeschen && neueForderungCent ≤ eingetrageneCent then some true else none
 
 /-- **Befund (§ 469):** Bei getilgter Schuld erlischt ein Handpfand, eine Hypothek bleibt bis zur Löschung verhaftet. -/
 theorem tilgung_handpfand_hypothek (g : Bool) :
@@ -246,18 +265,20 @@ theorem tilgung_allein_hebt_hypothek_nicht_auf (g : Bool) (h : g = false) :
     bestand469 .hypothek true g ≠ .erloschen := by
   subst h; decide
 
-/-- **Befund (§ 469):** Ohne Rückstellung des Pfandes ist der Pfandgeber nicht zur Tilgung verbunden. -/
-theorem ohne_rueckstellung_keine_tilgungspflicht : mussTilgen469 false = false ∧ mussTilgen469 true = true := ⟨rfl, rfl⟩
+/-- **Befund (§ 469):** Ohne Rückstellung des Pfandes ist der Pfandgeber nicht zur Tilgung verbunden („nur gegen“); mit Rückstellung folgt aus Satz 2 allein
+    keine Pflicht. -/
+theorem ohne_rueckstellung_keine_tilgungspflicht : tilgungspflicht469 false = some false ∧ tilgungspflicht469 true = none := by
+  decide
 
 /-- **Befund (§ 469):** Übertragen werden darf höchstens bis zum Betrag der eingetragenen Forderung (Grenzfall beidseitig). -/
 theorem uebertragung469_grenze (e : Nat) :
-    kannUebertragen469 true false true e e = some true ∧ kannUebertragen469 true false true (e + 1) e = none := by
+    kannUebertragen469 .hypothek true false true e e = some true ∧ kannUebertragen469 .hypothek true false true (e + 1) e = none := by
   simp [kannUebertragen469]
 
-/-- **Befund (§ 469):** Nach der Löschung kann nicht mehr übertragen werden, ebenso wenig durch einen Nichteigentümer oder ohne Urkunde. -/
+/-- **Befund (§ 469):** Nach der Löschung kann nicht mehr übertragen werden, ebenso wenig durch einen Nichteigentümer, ohne Urkunde oder beim Handpfand. -/
 theorem uebertragung_voraussetzungen (n e : Nat) :
-    kannUebertragen469 true true true n e = none ∧ kannUebertragen469 false false true n e = none ∧
-    kannUebertragen469 true false false n e = none := by
+    kannUebertragen469 .hypothek true true true n e = none ∧ kannUebertragen469 .hypothek false false true n e = none ∧
+    kannUebertragen469 .hypothek true false false n e = none ∧ kannUebertragen469 .handpfand true false true n e = none := by
   simp [kannUebertragen469]
 
 /-! ## Verfügungsrecht über die Hypothek (§ 469a ABGB) -/
@@ -277,21 +298,27 @@ structure Buchrecht where
 def verzichtWirksam469a (beiBestellung : Bool) : Option Bool :=
   if beiBestellung then some false else none
 
-/-- § 469a ABGB Satz 2: Ist ein solches Recht eingetragen, darf der Eigentümer nur verfügen, wenn er sich das Verfügungsrecht gegenüber dem
-    Buchberechtigten vertraglich vorbehalten hat und der Vorbehalt bei der Hypothek angemerkt ist. Ohne ein solches Recht regelt § 469a das
-    Verfügungsrecht nicht (`none`). -/
+/-- § 469a ABGB Satz 2: Ist ein solches Recht eingetragen, kann der Eigentümer über die Hypothek „nur dann“ verfügen, wenn er sich das Verfügungsrecht
+    gegenüber dem Buchberechtigten vertraglich vorbehalten hat und der Vorbehalt bei der Hypothek angemerkt ist. Das ist eine notwendige Bedingung: Fehlt einer
+    der beiden Vorbehalte, darf er nicht verfügen (`some false`); sind beide vorhanden, folgt daraus allein noch kein Verfügungsrecht (`none`). Ohne ein
+    solches Buchrecht regelt § 469a das Verfügungsrecht nicht (`none`). -/
 def darfVerfuegen469a (r : Buchrecht) (vorbehaltVertraglich vorbehaltAngemerkt : Bool) : Option Bool :=
-  if r.nachfolgendOderGleichrangig && r.rechtsgeschaeftlichBestellt && r.eingetragen then some (vorbehaltVertraglich && vorbehaltAngemerkt)
+  if r.nachfolgendOderGleichrangig && r.rechtsgeschaeftlichBestellt && r.eingetragen then
+    (if vorbehaltVertraglich && vorbehaltAngemerkt then none else some false)
   else none
 
 /-- **Befund (§ 469a):** Bei der Bestellung ist ein Verzicht auf das Verfügungsrecht unwirksam. -/
 theorem verzicht_bei_bestellung_unwirksam : verzichtWirksam469a true = some false := rfl
 
-/-- **Befund (§ 469a):** Mit einem eingetragenen nachfolgenden Recht darf der Eigentümer nur verfügen, wenn der Vorbehalt vertraglich vereinbart und
-    angemerkt ist; das Vertragliche allein genügt nicht. -/
+/-- **Befund (§ 469a):** Mit einem eingetragenen nachfolgenden Recht darf der Eigentümer „nur dann“ verfügen, wenn der Vorbehalt vertraglich vereinbart und
+    angemerkt ist: Fehlt einer, darf er nicht verfügen; das Vertragliche allein genügt nicht. Sind beide vorhanden, sagt § 469a nichts weiter. -/
 theorem verfuegung_braucht_vorbehalt_und_anmerkung (v a : Bool) :
-    darfVerfuegen469a ⟨true, true, true⟩ v a = some true ↔ (v = true ∧ a = true) := by
+    darfVerfuegen469a ⟨true, true, true⟩ v a = some false ↔ (v = false ∨ a = false) := by
   cases v <;> cases a <;> simp [darfVerfuegen469a]
+
+/-- **Befund (§ 469a):** Sind Vorbehalt und Anmerkung vorhanden, schweigt § 469a zum Verfügungsrecht (kein „darf“). -/
+theorem mit_beiden_vorbehalten_keine_aussage : darfVerfuegen469a ⟨true, true, true⟩ true true = none := by
+  decide
 
 /-- **Befund (§ 469a):** Fehlt eine der Eigenschaften des Buchrechts, sagt § 469a nichts. -/
 theorem ohne_buchrecht_keine_aussage (v a : Bool) :
@@ -355,24 +382,25 @@ theorem ohne_voraussetzung_keine_aussage (e f : Nat) :
 
 /-- Alle Ausgänge der Entscheidungsfunktionen dieses Moduls. -/
 theorem beispiele_pfand_erloeschen :
-    folge467 .wortlaut ⟨true, false, .keine⟩ = .erloschen ∧
-    folge467 .wortlaut ⟨false, false, .ohneVorbehalt⟩ = .erloschen ∧
-    folge467 .wortlaut ⟨false, false, .unterVorbehaltAufUnbestimmteZeit⟩ = .keineAussage ∧
-    folge467 .rechtsprechung ⟨false, false, .unterVorbehaltAufUnbestimmteZeit⟩ = .erloschen ∧
-    folge467 .rechtsprechung ⟨false, false, .voruebergehendMitRueckgabepflicht⟩ = .besteht ∧
-    folge467 .wortlaut ⟨false, false, .voruebergehendMitRueckgabepflicht⟩ = .keineAussage ∧
-    folge467 .rechtsprechung ⟨false, false, .ohneWillenDesGlaeubigersAbhanden⟩ = .besteht ∧
-    folge467 .wortlaut ⟨false, false, .ohneWillenDesGlaeubigersAbhanden⟩ = .keineAussage ∧
-    schuldforderungNach467 true = true ∧
+    folge467 .wortlaut ⟨true, nein, .keine⟩ = .erloschen ∧
+    folge467 .wortlaut ⟨false, nein, .ohneVorbehalt⟩ = .erloschen ∧
+    folge467 .wortlaut ⟨false, nein, .unterVorbehaltAufUnbestimmteZeit⟩ = .keineAussage ∧
+    folge467 .rechtsprechung ⟨false, nein, .unterVorbehaltAufUnbestimmteZeit⟩ = .erloschen ∧
+    folge467 .rechtsprechung ⟨false, nein, .voruebergehendMitRueckgabepflicht⟩ = .besteht ∧
+    folge467 .wortlaut ⟨false, nein, .voruebergehendMitRueckgabepflicht⟩ = .keineAussage ∧
+    folge467 .rechtsprechung ⟨false, nein, .ohneWillenDesGlaeubigersAbhanden⟩ = .besteht ∧
+    folge467 .wortlaut ⟨false, nein, .ohneWillenDesGlaeubigersAbhanden⟩ = .keineAussage ∧
+    folge467 .wortlaut ⟨false, offen, .keine⟩ = .offen ∧ folge467 .wortlaut ⟨false, ja, .keine⟩ = .erloschen ∧
     folge468 ⟨true, false, false, false⟩ = .erloschen ∧
     folge468 ⟨false, true, true, false⟩ = .erloschen ∧
     folge468 ⟨false, true, false, true⟩ = .erloschen ∧
     folge468 ⟨false, false, false, false⟩ = .keineAussage ∧
     bestand469 .handpfand false false = .keineAussage ∧
-    kannUebertragen469 true false true 100 100 = some true ∧
+    tilgungspflicht469 false = some false ∧ tilgungspflicht469 true = none ∧
+    kannUebertragen469 .hypothek true false true 100 100 = some true ∧ kannUebertragen469 .handpfand true false true 100 100 = none ∧
     verzichtWirksam469a false = none ∧
     darfVerfuegen469a ⟨true, true, true⟩ true false = some false ∧
-    darfVerfuegen469a ⟨true, true, true⟩ true true = some true ∧
+    darfVerfuegen469a ⟨true, true, true⟩ true true = none ∧ darfVerfuegen469a ⟨true, true, true⟩ false true = some false ∧
     anteilPfandrecht470 ⟨true, true, true, true⟩ = some 0 ∧
     zuweisungAnEigentuemer470 ⟨true, true, true, true⟩ 500 300 = some 300 ∧
     zuweisungAnEigentuemer470 ⟨true, true, true, true⟩ 200 300 = some 200 ∧
