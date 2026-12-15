@@ -41,6 +41,7 @@ def kopie_mit(aenderung) -> Path:
     shutil.copytree(ROOT / "site" / "gesetze", wurzel / "site" / "gesetze")
     shutil.copy(ROOT / "stand.json", wurzel / "stand.json")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
+    shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze/alle.html
     aenderung(wurzel)
     return wurzel
 

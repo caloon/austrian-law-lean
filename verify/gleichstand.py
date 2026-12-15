@@ -38,7 +38,8 @@ ERWARTET = {
     "skript nur in NEU": {"_astro/"},  # Präfix: Dateinamen mit Hash
     # U4: Die Daten der Umfangskarte (karte.html) stehen in NEU nicht in der Seite, sondern als eigene Datei, die
     # web/src/scripts/umfangkarte.ts erst lädt, wenn die Karte sichtbar wird.
-    "datei nur in NEU": {"umfang-karte.json"},
+    # Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): neue Seiten, die nur Astro baut (der alte Bau entfällt mit U6).
+    "datei nur in NEU": {"umfang-karte.json", "gesetze/gruppen.html", "gesetze/gruppen/"},
     "anker nur in ALT": {"uk-daten"},  # das <script id="uk-daten"> mit den eingebetteten Daten
 }
 

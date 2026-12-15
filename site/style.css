@@ -456,3 +456,42 @@ table.sortierbar thead th { white-space: nowrap; }
   border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
 .tabellenstand { margin: .5rem 0 -.5rem; color: var(--muted); }
 .tabellenstand button { margin-left: .6rem; }
+
+/* Gruppen kleiner Gesetze (tools/gesetzesgruppen.py, web/src/components/GruppenKarte.astro): Karte mit eigener Farbskala (ein
+   Blauton, hell nach dunkel, farbenblind-tauglich; Grün, Rot und Ocker bleiben ja, nein und offen). Im dunklen Modus wird die
+   Skala zur Fläche hin dunkler, sodass mehr Einträge mehr Kontrast bedeuten. */
+:root {
+  --karte-0: light-dark(#eef0f5, #262a37);
+  --karte-1: light-dark(#cce3fd, #173a6b);
+  --karte-2: light-dark(#9dc8f7, #1d5aa6);
+  --karte-3: light-dark(#6aabf1, #2f7fdb);
+  --karte-4: light-dark(#338ced, #6aabf1);
+  --karte-5: light-dark(#1b64be, #b6d5f8);
+  --karte-grenze: light-dark(#ffffff, #171923);
+  --karte-punkt: light-dark(#1c1e2b, #f3f4f9);
+}
+.gruppen-liste { columns: 2 24rem; }
+.gruppen-karte { margin: 1rem 0 1.5rem; }
+.gruppen-karte svg { display: block; width: 100%; max-width: 56rem; height: auto; }
+.gruppen-karte .land path { stroke: var(--karte-grenze); stroke-width: .9; stroke-linejoin: round; }
+.gruppen-karte .stufe-0, .gruppen-karte .stufe-0 path { fill: var(--karte-0); background: var(--karte-0); }
+.gruppen-karte .stufe-1, .gruppen-karte .stufe-1 path { fill: var(--karte-1); background: var(--karte-1); }
+.gruppen-karte .stufe-2, .gruppen-karte .stufe-2 path { fill: var(--karte-2); background: var(--karte-2); }
+.gruppen-karte .stufe-3, .gruppen-karte .stufe-3 path { fill: var(--karte-3); background: var(--karte-3); }
+.gruppen-karte .stufe-4, .gruppen-karte .stufe-4 path { fill: var(--karte-4); background: var(--karte-4); }
+.gruppen-karte .stufe-5, .gruppen-karte .stufe-5 path { fill: var(--karte-5); background: var(--karte-5); }
+.gruppen-karte .land, .gruppen-karte .ort { cursor: pointer; outline: none; }
+.gruppen-karte .land:is(:hover, :focus-visible, .gewaehlt) path { stroke: var(--accent); stroke-width: 2.4; }
+.gruppen-karte .ort { fill: var(--karte-punkt); fill-opacity: .8; stroke: var(--karte-grenze); stroke-width: .8; }
+.gruppen-karte .ort:is(:hover, :focus-visible, .gewaehlt) { fill: var(--accent); fill-opacity: 1; stroke-width: 1.6; }
+.gruppen-karte .zahlen text { font: 700 11px var(--sans); text-anchor: middle; dominant-baseline: middle; fill: var(--fg);
+  stroke: var(--bg); stroke-width: 3px; paint-order: stroke; pointer-events: none; }
+.gruppen-karte .legende { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; font-size: .9rem; }
+.gruppen-karte .legende i { display: inline-block; width: 1.1rem; height: .8rem; margin-right: .3rem; vertical-align: -.05rem;
+  border: 1px solid var(--rule); border-radius: 2px; }
+.gruppen-karte .legende i.punkt { width: .7rem; height: .7rem; border-radius: 50%; background: var(--karte-punkt); }
+.gruppen-karte .legende .titel { color: var(--muted); }
+.karte-info { min-height: 3rem; margin: .6rem 0; padding: .5rem .8rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--code-bg); max-height: 16rem; overflow-y: auto; }
+.karte-info ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+.karte-hinweis { padding: .6rem .9rem; border-left: 4px solid var(--accent); background: var(--code-bg); }
