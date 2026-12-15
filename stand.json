@@ -15152,33 +15152,36 @@
       "notiz": "Vermögensfreibetrag"
     },
     {
-      "kurz": "K-LMFG 2024",
+      "kurz": "WWBG",
+      "land": "Wien",
       "gesetzesnummer": "20000697",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LKT40018503",
-      "hash": "sha256:9f2181c926d1c1459843ce20f7e92a4b1cd63777323d87a05576977be3d4aec2",
+      "dokumentnummer": "LWI40017897",
+      "hash": "sha256:32d99f72184d2746f4fba0c440c653750e7706c728a0d323c1269d5baf50e7b1",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
-        "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
       ],
-      "land": "Kärnten"
+      "notiz": "Wiener Wohnbeihilfegesetz; Abs 4 Satz 1 und Abs 5 zitiert"
     },
     {
-      "kurz": "K-LMFG 2024",
+      "kurz": "WWBG",
+      "land": "Wien",
       "gesetzesnummer": "20000697",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "LKT40018504",
-      "hash": "sha256:6c65bda5f2f1e428c3b83d426880c1bcbf46e55a77ae0ea1a04cc7903bb7707f",
+      "dokumentnummer": "LWI40017898",
+      "hash": "sha256:517e935f46c57fc27dc2ef4c235146c801992243c3ec757c3f95087716b489f0",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
       ],
-      "land": "Kärnten"
+      "notiz": "Abs 1 bis 4 zitiert"
     },
     {
       "kurz": "WWBG",
@@ -17198,18 +17201,20 @@
       "land": "Burgenland"
     },
     {
-      "kurz": "Stmk. LAG 2003",
+      "kurz": "Sbg. Rundfunkabgabegesetz",
       "gesetzesnummer": "20000046",
+      "land": "Salzburg",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "LST40019478",
-      "hash": "sha256:b3cb485ad0b3c529ca71000563e31938735744fb89d9b99325f394451db0e65d",
+      "dokumentnummer": "LSB40001037",
+      "hash": "sha256:9755a8365ef9302060febc272d2c1343d1bad334ce7ca061dbeeff2c0ee682a3",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/Rundfunkabgabe.lean"
       ],
-      "land": "Steiermark"
+      "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
     },
     {
       "kurz": "Sbg. Rundfunkabgabegesetz",
@@ -30771,18 +30776,19 @@
       "notiz": "Tarif 0,5 Prozent (7. Abschnitt); Fassung ab 15.2.2018"
     },
     {
-      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "kurz": "Wiener Wohnbauförderungsbeitragstarif 2018",
       "gesetzesnummer": "20000563",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "LNO40004058",
-      "hash": "sha256:e93fd82cf314156219cfe7d508cda0df4d2cb5116fdbc322178cd70de5e600f6",
+      "dokumentnummer": "LWI40017920",
+      "hash": "sha256:e798d9387c23ba39f2c3470a28adbb9b863e2c6681c1cddb9f49f8efefd903f7",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
       ],
-      "land": "Niederösterreich"
+      "land": "Wien",
+      "notiz": "Abs 1: Tarif 0,75 Prozent; Fassung ab 1.1.2026"
     },
     {
       "kurz": "WKG",
@@ -35715,18 +35721,19 @@
       "land": "Niederösterreich"
     },
     {
-      "kurz": "K-CPG",
-      "land": "Kärnten",
+      "kurz": "Oö. IBG 1958",
       "gesetzesnummer": "10000040",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "LKT40015697",
-      "dateien": [
-        "AustrianLawLean/KtnCPG/Bewilligung.lean"
-      ],
-      "hash": "sha256:c57b5526a27d54e6454bebe9b3b44b4754f45a855d6307001a758b28f91eccd1",
+      "dokumentnummer": "LOO12000393",
+      "hash": "sha256:93ef55a8dd635d23aeb5c9f532c24f6a06dc6a7b67a1ee3cd36049c90cf95c3d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14"
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Oberösterreich"
     },
     {
       "kurz": "Oö. ROG 1994",
