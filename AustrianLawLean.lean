@@ -1594,6 +1594,16 @@ import AustrianLawLean.ABGB.BesitzEnde
 import AustrianLawLean.ABGB.EigentumSchranken
 import AustrianLawLean.ABGB.Uferbefestigung
 import AustrianLawLean.ABGB.ErsitzungDreissigJahre
+import AustrianLawLean.ABGB.BaumEigentum
+import AustrianLawLean.ABGB.UebergabeArten
+import AustrianLawLean.ABGB.EinverleibungUrkunde
+import AustrianLawLean.ABGB.Vormerkung
+import AustrianLawLean.ABGB.EigentumFolgen
+import AustrianLawLean.ABGB.PfandErwerbArten
+import AustrianLawLean.ABGB.Afterpfand
+import AustrianLawLean.ABGB.PfandRechteGlaeubiger
+import AustrianLawLean.ABGB.PfandVerwertungGericht
+import AustrianLawLean.ABGB.PfandVerwertungAussergerichtlich
 import AustrianLawLean.KSchG.Gesetzeskopf
 import AustrianLawLean.KSchG.Ruecktrittsfolgen
 import AustrianLawLean.KSchG.Verzug
