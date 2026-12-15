@@ -1586,6 +1586,12 @@ import AustrianLawLean.ZustG.Schlussbestimmungen
 import AustrianLawLean.StGB.Bewaehrungshilfe
 import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.UnechterBesitz
+import AustrianLawLean.ABGB.BesitzTitel
+import AustrianLawLean.ABGB.BesitzRedlichkeit
+import AustrianLawLean.ABGB.BesitzerRechte
+import AustrianLawLean.ABGB.Besitzschutz
+import AustrianLawLean.ABGB.BesitzEnde
+import AustrianLawLean.ABGB.EigentumSchranken
 import AustrianLawLean.ABGB.Uferbefestigung
 import AustrianLawLean.ABGB.ErsitzungDreissigJahre
 import AustrianLawLean.KSchG.Gesetzeskopf
