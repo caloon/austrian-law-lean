@@ -26,7 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt (13. 12. 2026): OGH (Justiz) zu „ASVG § 108“, sechs Rechtssätze (RS0084436, RS0122212, RS0115810, RS0031664, RS0007902, RS0037288); keiner
-betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Die Ergebnisse stützen sich daher allein auf Wortlaut und Kundmachungen.
+betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Zu „ASVG § 136“ fand die Abfrage für `ASVG.Rezeptgebuehr` (5. 12. 2026) nur
+Rechtssätze zum Begriff des Heilmittels, keinen zur Höhe der Rezeptgebühr. Die Ergebnisse stützen sich daher allein auf Wortlaut und Kundmachungen.
 
 ## Befunde
 
@@ -37,6 +38,9 @@ betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Die 
 * **Ausgang von der gerundeten Vorjahreszahl (`fortschreibung`):** Gerechnet wird mit dem am 31. Dezember geltenden, bereits auf fünf Cent
   gerundeten Betrag, nicht mit einem ungerundeten Rechenwert (§ 108 Abs 6 Satz 1; `kundgemacht_nachgerechnet` zeigt, dass diese Lesart die
   Kundmachungen trifft).
+* **Zwei Rundungen, ein Ergebnis (`auf5Runden_ueber_cent`, ∀):** § 108 Abs 6 Satz 2 verlangt die Rundung des vervielfachten Betrags auf Cent,
+  § 136 Abs 3 Satz 3 die auf fünf Cent. Ob zuerst auf Cent und dann auf fünf Cent oder gleich auf fünf Cent gerundet wird, gibt für jedes Produkt
+  dasselbe Ergebnis (beide Rundungen kaufmännisch gelesen); das Modell muss die Reihenfolge daher nicht entscheiden.
 * **Für 2026 würde die Formel 8,10 Euro ergeben, das Gesetz bestimmt 7,55 Euro (`ohne_809_waere_2026_810`):** Erst § 809 Abs 3 ASVG hält die
   Aufwertung mit 1,073 für 2026 an.
 * **Für alle Aufwertungszahlen und Vorjahresbeträge (∀):** Das Ergebnis ist ein Vielfaches von fünf Cent (`fortschreibung_vielfaches`), weicht vom
@@ -44,7 +48,8 @@ betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Die 
   (`fortschreibung_mono_az`, `fortschreibung_mono_betrag`) und liegt bei einer Aufwertungszahl von mindestens 1,000 nie unter dem Vorjahresbetrag
   (`fortschreibung_nie_unter_vorjahr`), sofern dieser ein Vielfaches von fünf Cent ist (für 7,52 Euro und 1,000 ergäbe die Rundung 7,50 Euro).
 * **Schwelle für 2027 (`gebuehr2027_schwelle`):** Mit 7,55 Euro als Betrag vom 31. Dezember 2026 bleibt die Gebühr bei Aufwertungszahlen von 1,000
-  bis 1,003 bei 7,55 Euro und steigt ab 1,004 auf mindestens 7,60 Euro (Annahme: die Aufwertungszahl 2027 ist 1,000 oder mehr, § 108a Abs 1 Satz 3).
+  bis 1,003 bei 7,55 Euro und steigt ab 1,004 auf mindestens 7,60 Euro (Annahme: die Aufwertungszahl 2027 ist 1,000 oder mehr, § 108a Abs 1 Satz 3;
+  Fassung am 13. Dezember 2026, in der die Ausnahme des § 809 Abs 3 nur das Jahr 2026 betrifft).
   Die Aufwertungszahl 2027 steht in der Anmerkung 1 zu § 108a ASVG (RIS-Text, abgerufen am 14. Dezember 2026) nicht; ob eine Kundmachung außerhalb dieser Anmerkung vorliegt, ist nicht festgestellt. Sie bleibt daher Parameter.
 
 **Annahmen:** Beträge in Cent, Aufwertungszahlen in Tausendsteln (1,073 ist 1073). **Lesart:** „Auf fünf Cent zu runden“ ist kaufmännisch (ab 2,5 Cent
@@ -129,6 +134,21 @@ aufgerundet; das ist die kaufmännische **Lesart**, der Wortlaut sagt zum Halbfa
 theorem auf5Runden_halbfall : auf5Runden 2499 = 0 ∧ auf5Runden 2500 = 5 ∧ auf5Runden 7499 = 5 ∧ auf5Runden 7500 = 10 := by
   decide
 
+/-- **Satz (erst auf Cent, dann auf fünf Cent: dasselbe, ∀):** § 108 Abs 6 Satz 2 ASVG „Der vervielfachte Betrag ist auf Cent zu runden.“ und § 136 Abs 3
+Satz 3 „Der vervielfachte Betrag ist auf fünf Cent zu runden.“ Wird das Produkt `p` (Tausendstel-Cent) zuerst kaufmännisch auf ganze Cent gerundet
+(`(p + 500) / 1000`) und dieser Cent-Betrag dann kaufmännisch auf fünf Cent (bei ganzen Cent: Rest 0 bis 2 ab, 3 und 4 auf, also `(c + 2) / 5 * 5`), ergibt
+sich für jedes `p` dasselbe wie mit `auf5Runden`. Die doppelte Rundung verschiebt den Halbfall nicht: Ein Produkt ab 2,5 Cent über einem Vielfachen von
+fünf Cent wird auf Cent gerundet mindestens 3 Cent darüber, eines darunter höchstens 2 Cent. -/
+theorem auf5Runden_ueber_cent (p : Nat) : ((p + 500) / 1000 + 2) / 5 * 5 = auf5Runden p := by
+  unfold auf5Runden
+  omega
+
+/-- Beispiele am Halbfall (Produkte in Tausendstel-Cent): 7,52499 Euro gibt auf Cent 7,52 Euro und dann auf fünf Cent 7,50 Euro, 7,52500 Euro auf Cent
+7,53 Euro und dann 7,55 Euro; direkt auf fünf Cent gerundet ergibt sich jeweils dasselbe. 7,54999 Euro gibt 7,55 Euro. -/
+example : auf5Runden 754999 = 755 ∧ auf5Runden 752499 = 750 ∧ auf5Runden 752500 = 755 ∧
+    ((752499 + 500) / 1000 + 2) / 5 * 5 = 750 ∧ ((752500 + 500) / 1000 + 2) / 5 * 5 = 755 := by
+  decide
+
 /-- **Satz (Vielfaches von fünf Cent, ∀):** Jede Fortschreibung ist ein Vielfaches von fünf Cent. Das folgt schon aus der Form der Rundung
 (`auf5Runden` endet mit „mal 5“); der Satz hält es fest, ist aber keine eigene Einsicht über das Gesetz. -/
 theorem fortschreibung_vielfaches (v az : Nat) : fortschreibung v az % 5 = 0 := by
@@ -142,6 +162,11 @@ theorem fortschreibung_abweichung (v az : Nat) :
   unfold fortschreibung auf5Runden
   omega
 
+/-- Angewandt auf 2025 (7,10 Euro mal 1,063 = 7,5473 Euro): 7,55 Euro liegt höchstens 2,5 Cent daneben, und es ist ein Vielfaches von fünf Cent. -/
+example : 1000 * fortschreibung 710 1063 ≤ 710 * 1063 + 2500 ∧ 710 * 1063 ≤ 1000 * fortschreibung 710 1063 + 2500 ∧
+    fortschreibung 710 1063 % 5 = 0 :=
+  ⟨(fortschreibung_abweichung 710 1063).1, (fortschreibung_abweichung 710 1063).2, fortschreibung_vielfaches 710 1063⟩
+
 /-- **Satz (Monotonie in der Aufwertungszahl, ∀):** Eine höhere Aufwertungszahl gibt nie eine niedrigere Gebühr. -/
 theorem fortschreibung_mono_az (v a b : Nat) (h : a ≤ b) : fortschreibung v a ≤ fortschreibung v b := by
   unfold fortschreibung auf5Runden
@@ -154,6 +179,11 @@ theorem fortschreibung_mono_betrag (u v az : Nat) (h : u ≤ v) : fortschreibung
   have : u * az ≤ v * az := Nat.mul_le_mul_right az h
   omega
 
+/-- Angewandt: Auf 7,55 Euro gibt die Aufwertungszahl 1,063 (wie 2025) nicht mehr als 1,073 (wie 2026), und mit 1,073 gibt der Betrag 2024
+(7,10 Euro) nicht mehr als der Betrag 2025 (7,55 Euro). -/
+example : fortschreibung 755 1063 ≤ fortschreibung 755 1073 ∧ fortschreibung 710 1073 ≤ fortschreibung 755 1073 :=
+  ⟨fortschreibung_mono_az 755 1063 1073 (by decide), fortschreibung_mono_betrag 710 755 1073 (by decide)⟩
+
 /-- **Satz (nie unter dem Vorjahr, ∀):** Bei einer Aufwertungszahl von mindestens 1,000 (§ 108a Abs 1 Satz 3) und einem Vorjahresbetrag, der ein Vielfaches
 von fünf Cent ist (so sind die Beträge, § 136 Abs 3 Satz 3), sinkt die Gebühr nie. -/
 theorem fortschreibung_nie_unter_vorjahr (v az : Nat) (hv : v % 5 = 0) (ha : 1000 ≤ az) : v ≤ fortschreibung v az := by
@@ -161,8 +191,13 @@ theorem fortschreibung_nie_unter_vorjahr (v az : Nat) (hv : v % 5 = 0) (ha : 100
   have : v * 1000 ≤ v * az := Nat.mul_le_mul_left v ha
   omega
 
+/-- Angewandt auf 2022 (6,50 Euro, Aufwertungszahl 1,021): Die Gebühr fällt nicht unter 6,50 Euro. Ohne die Voraussetzung „Vielfaches von fünf Cent“
+ginge es nicht: 7,52 Euro mal 1,000 gibt 7,50 Euro. -/
+example : 650 ≤ fortschreibung 650 1021 ∧ fortschreibung 752 1000 = 750 :=
+  ⟨fortschreibung_nie_unter_vorjahr 650 1021 (by decide) (by decide), by decide⟩
+
 /-- **Satz (Schwelle 2027, beidseitig, ∀):** Bei Aufwertungszahlen von 1,000 bis 1,003 bleibt die Gebühr 2027 bei 7,55 Euro; ab 1,004 ist sie
-mindestens 7,60 Euro. -/
+mindestens 7,60 Euro (Fassung am 13. Dezember 2026: § 809 Abs 3 nimmt nur 2026 von der Vervielfachung aus). -/
 theorem gebuehr2027_schwelle (az : Nat) :
     (1000 ≤ az → az ≤ 1003 → gebuehr2027 az = 755) ∧ (1004 ≤ az → 760 ≤ gebuehr2027 az) := by
   unfold gebuehr2027 fortschreibung auf5Runden ASVG.Rezeptgebuehr.gebuehr2026 ASVG.Rezeptgebuehr.gebuehr2025
