@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Umsatzsteuergesetz 1994 (UStG 1994, Gesetzesnummer `10004873`): § 27 (`NOR40246180`).
 
-Die Bestimmungen über die Haftung stehen neben der Steuerschuld des § 19 (anderes Paket). Verordnungen nach § 27 Abs 1 und Abs 7 sind nicht gelesen.
+Die Bestimmungen über die Haftung stehen neben der Steuerschuld des § 19 (anderes Paket). Der Inhalt der Verordnungen nach § 27 Abs 1 und Abs 7 steht nicht im Gesetz und ist nicht Gegenstand dieses Moduls.
 
 Zitate:
 * **§ 27 UStG:**
@@ -40,7 +40,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 27 (0 Tre
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 27 Abs 7 Satz 3: „Das gilt nicht, wenn …“ kann die Pflicht des Satzes 2 oder auch die Möglichkeit des Satzes 1 meinen; das Modell nimmt nur die Pflicht aus.
 * § 27 Abs 8: Die Aufzählung der Zugelassenen („Zugelassene Fiskalvertreter sind …“) ist dem Wortlaut nach abschließend; das Modell nimmt das an.
-* § 27 Abs 1 Schlussteil: Wann „keine ausreichende Sorgfalt“ vorliegt, bestimmt eine Verordnung (nicht gelesen); die Sorgfalt ist daher eine Wertung.
+* § 27 Abs 1 Schlussteil: Wann „keine ausreichende Sorgfalt“ vorliegt, bestimmt eine Verordnung, deren Inhalt nicht im Gesetz steht; die Sorgfalt ist daher eine Wertung.
 * Im Text des Abs 1 steht die Anmerkung zur Aufhebung der Abs 2 und 3 (BGBl. I Nr. 62/2018) unter derselben Stellenbezeichnung wie der Satz über die Verordnung.
 
 ## Befunde
@@ -52,12 +52,16 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 27 (0 Tre
 
 **Annahmen:** Die Sorgfalt (Abs 1) und die Eignung des sonstigen Unternehmers (Abs 8 Satz 2) sind Wertungen und haben keine Voreinstellung. Dass die Aufzählung des Abs 8 abschließend ist und „Das gilt nicht“ nur die Pflicht des Abs 7 Satz 2 betrifft, ist Annahme.
 
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 28 Mutanten, 28 gültig, 28 getötet, 0 überlebt. Nicht mutiert (`--ohne`): `Haftung.beispielDrittland` (Beispielwert).
+
 ## Nicht modelliert
 
-* @nicht-modelliert p27/abs1/s1: Verordnung des Bundesministers für Finanzen über die ausreichende Sorgfalt und die beteiligten Unternehmer; nicht gelesen.
+* @nicht-modelliert p27/abs1/s1: Verordnung des Bundesministers für Finanzen über die ausreichende Sorgfalt und die beteiligten Unternehmer: Verordnungsermächtigung, deren Inhalt in der Verordnung und nicht im Gesetz steht (die Sorgfalt ist daher eine Wertung).
 * @nicht-modelliert p27/abs5: Duldung der Besichtigung von Transportmitteln und Einsicht in Geschäftspapiere, Ausweispflicht der Organe: Duldungs- und Verfahrenspflicht ohne Zahl oder Frist.
 * @nicht-modelliert p27/abs6: Auskunftspflicht der Postdienste und Auskunftsrecht der Abgabenbehörde: Verfahrenspflicht ohne Zahl oder Frist.
-* @nicht-modelliert p27/abs7/satz4: Verordnung des Bundesministers für Finanzen, die Amtshilfevereinbarungen feststellt; nicht gelesen (das Bestehen ist Eingabe `Haftung.Unternehmer.amtshilfevereinbarung`).
+* @nicht-modelliert p27/abs7/satz4: Verordnung des Bundesministers für Finanzen, die Amtshilfevereinbarungen feststellt: Inhalt liegt in der Verordnung und nicht im Gesetz (das Bestehen ist Eingabe `Haftung.Unternehmer.amtshilfevereinbarung`).
 * @nicht-modelliert p27/abs9: Sonderregelung Art. 25a des Anhangs (Binnenmarkt) und Steuervertreter nach der Richtlinie 2006/112/EG: Verweisung auf Anhang und Unionsrecht.
 
 Keine Rechtsauskunft. Siehe README.

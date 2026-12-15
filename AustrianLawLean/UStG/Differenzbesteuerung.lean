@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UStG.Steuersatz
 
@@ -67,8 +68,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 24 (3 Tre
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 24 Abs 3 Satz 2 und 3: „mindestens zwei Kalenderjahre“. Ob das Kalenderjahr der Erklärung mitzählt, sagt der Text nicht; das Modell führt beide Lesarten (`Differenzbesteuerung.lesarten_gehen_auseinander`).
-* § 24 Abs 3 Satz 4: Die Frist für den Widerruf knüpft wörtlich an das Kalenderjahr an, „in dem erstmals eine Lieferung im Sinne des Abs. 2 getätigt worden ist“ (also das Jahr der Erklärung), nicht an das Jahr, mit dessen Beginn der Widerruf wirken soll. Das Modell rechnet die Frist nicht.
+* § 24 Abs 3 Satz 2 und 3: „mindestens zwei Kalenderjahre“. Ob das Kalenderjahr der ersten Lieferung mitzählt, sagt der Text nicht; das Modell führt beide Lesarten (`Differenzbesteuerung.lesarten_gehen_auseinander`).
+* § 24 Abs 3 Satz 1 und 4: Maßgebend ist das Kalenderjahr der ersten Lieferung nach Abs 2; die Erklärung darf bis zum Ende der Voranmeldungsfrist für diesen Zeitraum abgegeben werden. Jahr der Lieferung und Jahr der Abgabe können auseinanderfallen (bei einer Lieferung im Dezember wird die Erklärung erst im Folgejahr fällig). Das Modell rechnet die Bindung vom Jahr der ersten Lieferung und nimmt das Fristende als Eingabe (`Differenzbesteuerung.erklaerungRechtzeitig`). Satz 4 knüpft die Frist des Widerrufs wörtlich ebenfalls an das Jahr der ersten Lieferung, nicht an das Jahr, mit dessen Beginn der Widerruf wirken soll; das Modell nimmt das Fristende des Widerrufs als Eingabe und prüft nur den Vergleich (`Differenzbesteuerung.widerrufRechtzeitig`).
 * § 24 Abs 4: Übersteigt der Verkaufspreis den Einkaufspreis nicht, nennt der Text keinen Betrag; das Modell gibt `none` (weder null noch einen negativen Betrag).
 * § 24 Abs 4 Schlussteil: Dass die Differenz ein Bruttobetrag ist, folgt nur mittelbar aus dem Satz „Die Umsatzsteuer gehört nicht zur Bemessungsgrundlage“; das Modell rechnet so und rundet nach unten.
 * § 24 Abs 5 Satz 2 und 3: Wie Gegenstände mit einem Einkaufspreis über 220 Euro im selben Zeitraum zu bemessen sind, sagt Satz 2 nicht; das Modell bemisst sie einzeln nach Abs 4 (Satz 3).
@@ -85,16 +86,19 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 24 (3 Tre
 * **Der Satz ist 20 % oder 19 % (`Differenzbesteuerung.nur_normalsatz_oder_jungholz`), die Ausfuhrbefreiung (§ 7) lässt die Steuer entfallen (`Differenzbesteuerung.befreiung_keine_steuer`).**
 * **Die Rechnung braucht den Hinweis, nicht den Steuerausweis (`Differenzbesteuerung.ausweis_unerheblich`).**
 * **Vorsteuer des Abnehmers (`Differenzbesteuerung.abnehmer_kein_abzug`, `Differenzbesteuerung.abnehmer_sonst_nicht_geregelt`, `Differenzbesteuerung.abs10_beidseitig`):** Bei Differenzbesteuerung kein Abzug; sonst regelt Abs 8 nichts.
+* **Erklärung und Widerruf am letzten Fristtag noch rechtzeitig (`Differenzbesteuerung.erklaerung_beidseitig`),** das Fristende ist Eingabe.
 * **Verzicht (`Differenzbesteuerung.verzicht_beidseitig`):** Wer die Gesamtdifferenz anwendet, kann nicht verzichten.
 
 **Annahmen:** Beträge in ganzen Cent. Die Differenz ist ein Bruttobetrag (Steuer enthalten), die Rundung der Bemessungsgrundlage nach unten (§ 24 regelt keine Rundung). Der Posten mit einem Einkaufspreis über 220 Euro bleibt außerhalb der Gesamtdifferenz und wird einzeln bemessen. Für die Bindung der Erklärung sind beide Lesarten im Modell (`Differenzbesteuerung.Lesart`). Zeiträume (Abs 10) als fortlaufende Monatsnummer. Die Fassung gilt für Umsätze nach dem 31. Dezember 2001 (Art. 3 Z 3 BGBl. I Nr. 59/2001 für Abs 5, siehe `UStG.Uebergang2001`).
+
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 93 Mutanten, 81 gültig, 81 getötet, 0 überlebt, 12 ungültig (Fehler in der Definition). Satz ohne brechenden Mutanten: `Differenzbesteuerung.ausweis_unerheblich`. Er sagt ausdrücklich, dass der Parameter des Steuerausweises in `Differenzbesteuerung.rechnungGenuegt` wirkungslos ist (§ 24 Abs 7 Schlussteil: § 11 Abs 1 findet keine Anwendung); ein Mutant, der den Parameter benutzt, würde den Satz brechen, aber `mutiere.py` mutiert keine Parameter in dieser Richtung. Nicht mutiert (`--ohne`): die Beispielwerte `Differenzbesteuerung.beispielKunst` und `Differenzbesteuerung.beispielLieferung`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p24/t1/satz1: Zwischenüberschrift des Gesetzes („Differenzbesteuerung“), ohne Regelungsgehalt
 * @nicht-modelliert p24/abs1/z2/litb/satz2: Zwischenüberschrift des Gesetzes („Differenzbesteuerung in besonderen Fällen“), ohne Regelungsgehalt
-* @nicht-modelliert p24/abs3/satz1: Form und Frist der Erklärung (schriftlich, innerhalb der Frist zur Abgabe der Voranmeldung nach § 21, anderes Paket); die Frist ist hier nicht modelliert, die Bindung steht in `Differenzbesteuerung.fruehesterWiderrufsbeginn`.
-* @nicht-modelliert p24/abs3/satz4: Frist des Widerrufs: dieselbe Voranmeldungsfrist (§ 21, anderes Paket); der Wortlaut knüpft an das Jahr der ersten Lieferung an (siehe Spannungen), die Frist wird nicht gerechnet.
 * @nicht-modelliert p24/abs3/satz5: Zwischenüberschrift des Gesetzes („Bemessungsgrundlage“), ohne Regelungsgehalt
 * @nicht-modelliert p24/abs5/satz4: Zwischenüberschrift des Gesetzes („Steuerbefreiung und Steuersatz“), ohne Regelungsgehalt
 * @nicht-modelliert p24/abs6/satz2: Zwischenüberschrift des Gesetzes („Rechnung“), ohne Regelungsgehalt
@@ -112,6 +116,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UStG.Differenzbesteuerung
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.UStG.Steuersatz
 
 /-! ## Anwendungsbereich (Abs 1 und 2) -/
@@ -208,7 +213,23 @@ theorem abs2_nicht_vom_wiederverkaeufer (l : Lieferung) (e : Bool) :
 
 /-! ## Bindung an die Erklärung (Abs 3 Satz 2 und 3) -/
 
-/-- Lesart der Bindungsfrist „mindestens zwei Kalenderjahre“: Zählt das Kalenderjahr der Erklärung mit? -/
+/-- Abs 3 Satz 1: Die Erklärung ist rechtzeitig, wenn sie spätestens am letzten Tag der Frist zur Abgabe der Voranmeldung für den
+    Voranmeldungszeitraum eines Kalenderjahres, in dem erstmals eine Lieferung nach Abs 2 getätigt wurde, beim Finanzamt eingeht. Die Frist selbst
+    steht in § 21 UStG (anderes Paket) und ist eine Eingabe. Die Schriftform ist nicht Teil der Rechnung.
+    @key p24/abs3/satz1 -/
+def erklaerungRechtzeitig (eingang fristende : Datum) : Bool := Datum.le eingang fristende
+
+/-- Abs 3 Satz 4: Der Widerruf ist innerhalb der Frist zur Abgabe der Voranmeldung für den Voranmeldungszeitraum des Kalenderjahres, in dem
+    erstmals eine Lieferung nach Abs 2 getätigt wurde, zu erklären; das Fristende ist Eingabe (siehe Spannungen zum Bezugsjahr).
+    @key p24/abs3/satz4 -/
+def widerrufRechtzeitig (eingang fristende : Datum) : Bool := Datum.le eingang fristende
+
+theorem erklaerung_beidseitig :
+    erklaerungRechtzeitig ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ = true ∧ erklaerungRechtzeitig ⟨2027, 2, 16⟩ ⟨2027, 2, 15⟩ = false ∧
+      widerrufRechtzeitig ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ = true ∧ widerrufRechtzeitig ⟨2027, 2, 16⟩ ⟨2027, 2, 15⟩ = false := by
+  decide
+
+/-- Lesart der Bindungsfrist „mindestens zwei Kalenderjahre“: Zählt das Kalenderjahr der ersten Lieferung nach Abs 2 mit? -/
 inductive Lesart where
   /-- Das Kalenderjahr der ersten Lieferung nach Abs 2 ist das erste der zwei Kalenderjahre. -/
   | erklaerungsjahrZaehltMit
@@ -216,18 +237,18 @@ inductive Lesart where
   | erklaerungsjahrZaehltNicht
   deriving DecidableEq, Repr
 
-/-- Das erste Kalenderjahr, mit dessen Beginn ein Widerruf wirken kann (Abs 3 Satz 2 und 3: die Erklärung bindet für
+/-- Das erste Kalenderjahr, mit dessen Beginn ein Widerruf wirken kann, gerechnet vom Kalenderjahr der ersten Lieferung nach Abs 2 (Abs 3 Satz 1 bis 3: die Erklärung bindet für
     mindestens zwei Kalenderjahre, der Widerruf wirkt nur vom Beginn eines Kalenderjahres an). Der Text sagt nicht, ob
-    das Jahr der Erklärung mitzählt; beide Lesarten stehen nebeneinander.
+    das Jahr der ersten Lieferung mitzählt; beide Lesarten stehen nebeneinander.
     @key p24/abs3/satz2, p24/abs3/satz3 -/
-def fruehesterWiderrufsbeginn (l : Lesart) (erklaerungsjahr : Nat) : Nat :=
+def fruehesterWiderrufsbeginn (l : Lesart) (jahrDerErstenLieferung : Nat) : Nat :=
   match l with
-  | .erklaerungsjahrZaehltMit => erklaerungsjahr + 2
-  | .erklaerungsjahrZaehltNicht => erklaerungsjahr + 3
+  | .erklaerungsjahrZaehltMit => jahrDerErstenLieferung + 2
+  | .erklaerungsjahrZaehltNicht => jahrDerErstenLieferung + 3
 
 /-- Ein Widerruf mit Wirkung vom 1. Jänner `wirkungsjahr` ist frühestens zulässig, wenn die Bindung abgelaufen ist. -/
-def widerrufMoeglich (l : Lesart) (erklaerungsjahr wirkungsjahr : Nat) : Bool :=
-  decide (fruehesterWiderrufsbeginn l erklaerungsjahr ≤ wirkungsjahr)
+def widerrufMoeglich (l : Lesart) (jahrDerErstenLieferung wirkungsjahr : Nat) : Bool :=
+  decide (fruehesterWiderrufsbeginn l jahrDerErstenLieferung ≤ wirkungsjahr)
 
 theorem widerruf_beidseitig_zaehltMit :
     widerrufMoeglich .erklaerungsjahrZaehltMit 2026 2027 = false ∧

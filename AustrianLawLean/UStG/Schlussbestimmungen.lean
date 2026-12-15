@@ -50,18 +50,23 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 29 (1 Tre
 * § 29 Abs 7 zählt drei Zeiträume auf („vor dem 1. Jänner 2001, nach dem 8. Mai 2001 und vor dem 1. April 2002“). Als Und-Verknüpfung dreier Bedingungen wäre die Menge leer; das Modell liest sie als zwei Zeiträume (vor dem 1. Jänner 2001 oder nach dem 8. Mai 2001 und vor dem 1. April 2002). Art. 3 Z 3 BGBl. I Nr. 59/2001 (Modul `UStG.Uebergang2001`) lässt § 4 Abs 9 in der Fassung des BGBl. I Nr. 59/2001 auf Umsätze nach dem 31. Dezember 2001 anwenden; wie das für Umsätze vom 1. Jänner bis 31. März 2002 mit § 29 Abs 7 zusammenpasst, sagt der Text nicht.
 * § 29 Abs 4: Die Bestimmung gibt den früheren Wortlaut des § 6 Abs 1 Z 26 wieder; das Modell rechnet nur dessen Merkmale, nicht den Gesetzestext der heutigen Fassung.
 * § 30 Abs 1: Die Zeitpunkte, an die der Ausgleich anknüpft, hängen am „im § 28 Abs. 1 erster Satz genannten Zeitpunkt“; § 28 ist hier nicht gelesen (Eingabe).
+* § 30 Abs 1: RS0133369 betrifft nur den Erwerb eines Hauses mit Eintritt in den Mietvertrag; die Übertragung auf andere Änderungen ist eine Analogie, das Modell führt das Merkmal „beruht auf dem Gesetz“ als Wertung mit `.offen` als Voreinstellung.
 * § 30 Abs 1 Satz 2: „auch bei Kenntnis der Änderungen kein anderes Entgelt vereinbart hätten“ ist eine hypothetische Wertung; das Modell führt sie als offene Eingabe.
 
 ## Befunde
 
 * **Stichtag 1. Jänner 1997 beidseitig (`Schlussbestimmungen.stichtag1997_beidseitig`, `Schlussbestimmungen.abs3_und_abs5_beidseitig`).**
 * **Abs 7: Lücke vom 1. Jänner bis 8. Mai 2001 (`Schlussbestimmungen.abs7_beidseitig`):** Der 8. Mai 2001 ist nicht erfasst, der 9. Mai schon.
-* **Fernmeldewesen (`Schlussbestimmungen.fernmelde_beidseitig`):** befreit vom 1. Jänner 1987 bis 30. April 1996, ohne Fernsprechnebenstellenanlagen der Post.
+* **Fernmeldewesen (`Schlussbestimmungen.fernmelde_beidseitig`, `Schlussbestimmungen.fiktion_gewerblich_beidseitig`):** Die Tätigkeit gilt ab 1. Jänner 1987 als gewerblich oder beruflich; befreit vom 1. Jänner 1987 bis 30. April 1996, ohne Fernsprechnebenstellenanlagen der Post.
 * **Alte Z 26 (`Schlussbestimmungen.z26_alt_beidseitig`):** lit a verlangt „kein Vorsteuerabzug“, lit b nicht.
 * **Ausgleich (`Schlussbestimmungen.ausgleich_grenzen`):** Vertrag vor, Leistung nach dem Stichtag; die Grenztage beidseitig.
-* **Feststehende Ausschlüsse schlagen die offene Wertung (`Schlussbestimmungen.ausschluss_schlaegt_offen`):** Ist anderes vereinbart oder beruht die Änderung nicht auf dem Gesetz, besteht der Anspruch nicht.
+* **Feststehende Ausschlüsse schlagen die offene Wertung (`Schlussbestimmungen.ausschluss_schlaegt_offen`):** Ist anderes vereinbart oder gilt der Erwerbsfall der Rechtsprechung, besteht der Anspruch nicht; ob die Änderung auf dem Gesetz beruht, ist ohne Angabe offen (`Schlussbestimmungen.analogie_bleibt_offen`).
 
 **Annahmen:** Der Stichtag des § 30 (§ 28 Abs 1 erster Satz) ist Eingabe. Ein Vertrag am Stichtag ist nicht „vor“ dem Stichtag, eine Leistung am Stichtag nicht „nach“ ihm (strenge Vergleiche). Die Höhe des angemessenen Ausgleichs ist nicht modelliert. Der Anspruch ist `ja`, wenn alle Merkmale feststehen und die hypothetische Wertung `nein` ausfällt.
+
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 100 Mutanten, 100 gültig, 99 getötet, 1 überlebt. Der Überlebende vertauscht die Argumente von `Wertung.und` in `Schlussbestimmungen.ausgleichsanspruch` (`beruhtAufGesetz` und die negierte Wertung zur Kenntnis). Er ist äquivalent: Die Kleene-Verknüpfung `Wertung.und` ist kommutativ. Nicht mutiert (`--ohne`): `Schlussbestimmungen.beispielFall`.
 
 ## Nicht modelliert
 
@@ -135,8 +140,16 @@ theorem abs7_beidseitig :
       abs7Erfasst ⟨2001, 5, 9⟩ = true ∧ abs7Erfasst ⟨2002, 3, 31⟩ = true ∧ abs7Erfasst ⟨2002, 4, 1⟩ = false := by
   decide
 
-/-- § 29 Abs 9: Für § 12 Abs 10 und 11 gilt die Tätigkeit des Bundes im Rahmen des Fernmeldewesens ab 1. Jänner 1987 als gewerblich oder
-    beruflich; die Umsätze nach § 1 Abs 1 Z 1 und 2 UStG 1972 aus dieser Tätigkeit, die nach dem 31. Dezember 1986 und vor dem 1. Mai 1996 ausgeführt
+/-- § 29 Abs 9 erster Halbsatz: Für § 12 Abs 10 und 11 gilt die Tätigkeit des Bundes im Rahmen des Fernmeldewesens ab 1. Jänner 1987 als
+    gewerblich oder beruflich (Fiktion; `true` ab dem 1. Jänner 1987).
+    @key p29/abs9 -/
+def fernmeldewesenGewerblich (zeitpunkt : Datum) : Bool := Datum.le ⟨1987, 1, 1⟩ zeitpunkt
+
+theorem fiktion_gewerblich_beidseitig :
+    fernmeldewesenGewerblich ⟨1986, 12, 31⟩ = false ∧ fernmeldewesenGewerblich ⟨1987, 1, 1⟩ = true := by
+  decide
+
+/-- § 29 Abs 9 zweiter Halbsatz: Die Umsätze nach § 1 Abs 1 Z 1 und 2 UStG 1972 aus dieser Tätigkeit, die nach dem 31. Dezember 1986 und vor dem 1. Mai 1996 ausgeführt
     wurden, gelten als befreit, ausgenommen die Lieferung von Fernsprechnebenstellenanlagen durch die Post.
     @key p29/abs9 -/
 def fernmeldeumsatzBefreit (ausgefuehrt : Datum) (nebenstellenanlageDurchPost : Bool) : Bool :=
@@ -184,8 +197,10 @@ structure Ausgleichsfall where
   leistung : Datum
   /-- Nach dem Gesetz ist ein anderer Steuersatz anzuwenden, oder der Umsatz wird steuerpflichtig, steuerfrei oder nicht steuerbar. -/
   steuerlicheBehandlungAendertSich : Bool
-  /-- Die Änderung beruht auf der Gesetzeslage (und nicht, wie in RS0133369, auf einem Erwerb des Hauses mit Eintritt in den Mietvertrag). -/
-  beruhtAufGesetz : Bool
+  /-- Die Änderung beruht auf der Gesetzeslage. RS0133369 schließt den Ausgleich nur für den Erwerb eines Hauses mit Eintritt in den Mietvertrag
+      aus; die Übertragung auf andere Fälle ist eine Analogie und daher eine Wertung (`.offen` ohne Angabe; `.nein` nur für den Erwerbsfall der
+      Rechtsprechung). -/
+  beruhtAufGesetz : Wertung := .offen
   /-- Die Parteien haben ausdrücklich oder schlüssig etwas anderes vereinbart. -/
   anderesVereinbart : Bool
   deriving Repr
@@ -198,13 +213,13 @@ structure Ausgleichsfall where
     @key p30/abs1/satz1, p30/abs1/satz2, p30/abs2 -/
 def ausgleichsanspruch (f : Ausgleichsfall) (keinAnderesEntgeltBeiKenntnis : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (Datum.lt f.vertragsabschluss f.stichtag && Datum.lt f.stichtag f.leistung &&
-      f.steuerlicheBehandlungAendertSich && f.beruhtAufGesetz && !f.anderesVereinbart))
-    (Wertung.nicht keinAnderesEntgeltBeiKenntnis)
+      f.steuerlicheBehandlungAendertSich && !f.anderesVereinbart))
+    (Wertung.und f.beruhtAufGesetz (Wertung.nicht keinAnderesEntgeltBeiKenntnis))
 
 /-- Beispiel: Vertrag Ende 2022, Leistung 2023, Stichtag 1. Jänner 2023, Änderung durch Gesetz. -/
 def beispielFall : Ausgleichsfall :=
   { stichtag := ⟨2023, 1, 1⟩, vertragsabschluss := ⟨2022, 12, 31⟩, leistung := ⟨2023, 1, 2⟩,
-    steuerlicheBehandlungAendertSich := true, beruhtAufGesetz := true, anderesVereinbart := false }
+    steuerlicheBehandlungAendertSich := true, beruhtAufGesetz := .ja, anderesVereinbart := false }
 
 theorem ausgleich_grenzen :
     ausgleichsanspruch beispielFall .nein = .ja ∧ ausgleichsanspruch beispielFall .offen = .offen ∧
@@ -213,12 +228,19 @@ theorem ausgleich_grenzen :
       ausgleichsanspruch { beispielFall with leistung := ⟨2023, 1, 1⟩ } .nein = .nein := by
   decide
 
-/-- Feststehende Ausschlüsse schlagen die offene Wertung: Ist anderes vereinbart oder beruht die Änderung nicht auf dem Gesetz, besteht der
-    Anspruch nicht, gleichgültig wie die Wertung ausgeht. -/
+/-- Feststehende Ausschlüsse schlagen die offene Wertung: Ist anderes vereinbart oder gilt der Erwerbsfall der Rechtsprechung (beruhtAufGesetz
+    ist `.nein`), besteht der Anspruch nicht, gleichgültig wie die Wertung ausgeht. -/
 theorem ausschluss_schlaegt_offen (w : Wertung) :
     ausgleichsanspruch { beispielFall with anderesVereinbart := true } w = .nein ∧
-      ausgleichsanspruch { beispielFall with beruhtAufGesetz := false } w = .nein := by
+      ausgleichsanspruch { beispielFall with beruhtAufGesetz := .nein } w = .nein := by
   cases w <;> decide
+
+/-- Ob die Änderung auf dem Gesetz beruht, ist bei fehlender Angabe offen; die Übertragung der Rechtsprechung auf andere Fälle ist eine Analogie
+    und entscheidet den Anspruch nicht. -/
+theorem analogie_bleibt_offen :
+    ausgleichsanspruch { beispielFall with beruhtAufGesetz := .offen } .nein = .offen ∧
+      ausgleichsanspruch { beispielFall with beruhtAufGesetz := .offen } .ja = .nein := by
+  decide
 
 theorem befreiung_erst_alle_ziffern :
     (List.range' 17 7).map (fun z => befreiungErstAnwendbar z false ⟨1996, 12, 31⟩) =

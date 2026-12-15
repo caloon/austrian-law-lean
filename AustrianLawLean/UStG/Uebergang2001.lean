@@ -28,6 +28,10 @@ Art. 3: nicht abgefragt (Übergangsbestimmung aus BGBl. I Nr. 59/2001; das RIS f
 
 **Annahmen:** Die Liste der Bestimmungen ist so geführt, wie der Text sie aufzählt („§ 14 Abs. 1 Z 1 lit. a und lit. b“ als ein Eintrag).
 
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 6 Mutanten, 6 gültig, 6 getötet, 0 überlebt. `Uebergang2001.vorschriften` (Liste von 19 Zeichenketten) hat keinen gültigen Mutanten; die Sätze `Uebergang2001.neunzehn_eintraege` und `Uebergang2001.differenzbesteuerung_und_anlagegold_erfasst` hängen an ihr. Eigene Mutanten: das Entfernen von „§ 24 Abs. 5“ oder von „§ 24a Abs. 3“ bricht jeweils beide Sätze (je 2 Fehler).
+
 ## Nicht modelliert
 
 * @nicht-modelliert art3/t1/satz1: Anmerkung des RIS zu einer aufgehobenen Bestimmung, ohne Regelungsgehalt

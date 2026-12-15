@@ -105,7 +105,7 @@ Abgefragt am 15. Dezember 2026, Justiz: Die für die Anlagen gebildeten Abfragen
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Speisesalz (Unterposition 2501 00 91) steht in Anlage 1 (Z 25) und in Anlage 3 (Z 12); der Vorrang des § 10 Abs 1a vor Abs 2 entscheidet (4,9 %), siehe `Anlagen.speisesalz_doppelt`.
+* Mehrere Waren stehen in Anlage 1 und in Anlage 3 zugleich (nach der Durchsicht Anlage 1 Z 4, 5, 6, 8, 9, 19 und 25 mit Anlage 3 Z 1 bis 12: Milch, Joghurt, Butter, Eier, Gemüse, Obst, Reis, Mehl, Teigwaren, Brot, Speisesalz). Für sie geht § 10 Abs 1a (4,9 %) vor Abs 2 (10 %); Abs 1a Satz 2 verlangt dazu eine Ausschließlichkeitsprüfung. Das Modell nimmt das Ergebnis dieser Prüfung als Eingabe `auchAnlage3` (`Anlagen.satzEinfuhr`, `Anlagen.satzLieferung`, ohne Angabe `none`); die Überschneidung am Beispiel Speisesalz zeigt `Anlagen.speisesalz_doppelt`.
 * Anlage 2 Z 10 bis 13 (Kunstgegenstände, Sammlungsstücke, Antiquitäten): Die Einfuhr ist ermäßigt, die Lieferung nur bei Z 10 unter den Bedingungen des § 10 Abs 3 Z 1 lit c, nicht bei Z 11 bis 13 (`Anlagen.sammlungsstuecke_lieferung_ohne_ermaessigung`).
 * Die Bezeichnungen enthalten „aus Unterposition …“ (nur Teile einer Position); wo eine Position eingeschränkt ist, entscheidet der Zolltarif, nicht die Liste.
 
@@ -113,9 +113,13 @@ Abgefragt am 15. Dezember 2026, Justiz: Die für die Anlagen gebildeten Abfragen
 
 * **Zahl der Ziffern (`Anlagen.anlage1_vierunddreissig_ziffern`, `Anlagen.anlage2_dreizehn_ziffern`, `Anlagen.anlage3_zwoelf_ziffern`):** 34, 13 und 12, lückenlos nummeriert; die aufgehobene Z 35 der Anlage 1 fehlt (`Anlagen.anlage1_ohne_ziffer35`).
 * **Satz je Anlage (`Anlagen.kunstgegenstand_lieferung_nur_unter_bedingung`, `Anlagen.tiere_pflanzen_immer_dreizehn`):** Anlage 1 zehn, Anlage 2 dreizehn, Anlage 3 4,9 Prozent; bei Anlage 2 Z 10 bis 13 gilt die Ermäßigung der Lieferung nur für Z 1 bis 9 und (unter Bedingungen) Z 10.
-* **Überschneidung (`Anlagen.speisesalz_doppelt`):** Speisesalz in zwei Anlagen, 4,9 Prozent.
+* **Überschneidung (`Anlagen.speisesalz_doppelt`, `Anlagen.satz_je_anlage_einfuhr`):** Speisesalz in zwei Anlagen, 4,9 Prozent; ohne Angabe zur Anlage 3 bleibt der Satz offen.
 
 **Annahmen:** Die Bezeichnung einer Ziffer ist der Wortlaut samt Untergliederung a), b) … in einer Zeile. Die Sätze folgen § 10 Abs 1a, Abs 2 Z 1 und Abs 3 Z 1, gelesen im RIS am 15. Dezember 2026 (nicht Gegenstand der Zitate dieses Moduls, § 10 steht im Modul `UStG.Steuersatz`). Der Beginn der Anwendung der Anlage 3 (1. Juli 2026, nach dem Modul `UStG.Steuersatz`) ist nicht modelliert.
+
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 144 Mutanten, 138 gültig, 138 getötet, 0 überlebt, 6 ungültig. Keine Zeile offen; `Anlagen.satzEinfuhr` und `Anlagen.satzLieferung` sind mit allen drei Werten der Wertung zur Anlage 3 belegt (`Anlagen.satz_je_anlage_einfuhr`).
 
 ## Nicht modelliert
 
@@ -126,6 +130,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UStG.Anlagen
 
+open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.UStG.Steuersatz
 
 /-- Eine Position (Ziffer) einer Anlage: ihre Nummer und ihre Bezeichnung. Die Bezeichnung nennt die Waren und in Klammern die Position oder
@@ -239,39 +244,47 @@ theorem anlage3_zwoelf_ziffern : anlage3.map (·.nr) = List.range' 1 12 := by de
 /-- Die aufgehobene Z 35 der Anlage 1 (Art. 58 Z 4 BGBl. I Nr. 25/2025) steht nicht mehr in der Liste. -/
 theorem anlage1_ohne_ziffer35 : Anlage.eins.hatZiffer 35 = false ∧ Anlage.eins.hatZiffer 34 = true := by decide
 
-/-- Der Satz für die Einfuhr der Gegenstände einer Anlage: 10 % für Anlage 1 (§ 10 Abs 2 Z 1 lit a), 13 % für alle Ziffern der Anlage 2 (§ 10 Abs 3
-    Z 1 lit a für Z 1 bis 9, lit b für Z 10 bis 13), 4,9 % für Anlage 3 (§ 10 Abs 1a). Der Vorrang bei mehreren Anlagen (Abs 1a vor Abs 2 vor Abs 3)
-    folgt aus `Steuersatz.anzuwenden`; der Beginn der Anwendung von Anlage 3 ist hier nicht modelliert. -/
-def satzEinfuhr : Anlage → Satz
-  | .eins => .zehn
-  | .zwei => .dreizehn
-  | .drei => .viereinhalbNeun
+/-- Der Satz für die Einfuhr einer Ware, die in Anlage `a` steht: 10 % für Anlage 1 (§ 10 Abs 2 Z 1 lit a), 13 % für alle Ziffern der Anlage 2
+    (§ 10 Abs 3 Z 1 lit a für Z 1 bis 9, lit b für Z 10 bis 13), 4,9 % für Anlage 3 (§ 10 Abs 1a). Steht die Ware zugleich in Anlage 3, geht
+    Abs 1a vor; ob das zutrifft (einschließlich der Ausschließlichkeitsprüfung des Abs 1a Satz 2), ist die Eingabe `auchAnlage3`.
+    Ohne Angabe (`.offen`) bleibt das Ergebnis `none`. Der Beginn der Anwendung der Anlage 3 ist hier nicht modelliert. -/
+def satzEinfuhr (a : Anlage) (auchAnlage3 : Wertung) : Option Satz :=
+  match a, auchAnlage3 with
+  | .drei, _ => some .viereinhalbNeun
+  | _, .ja => some .viereinhalbNeun
+  | .eins, .nein => some .zehn
+  | .zwei, .nein => some .dreizehn
+  | _, .offen => none
 
 /-- Der Satz für die Lieferung der Gegenstände einer Ziffer: bei Anlage 2 Z 1 bis 9 immer 13 %, bei Z 10 (Kunstgegenstände) nur, wenn sie der Urheber
     oder sein Rechtsnachfolger oder ein Unternehmer liefert, der kein Wiederverkäufer ist und den Gegenstand selbst eingeführt, vom Urheber erworben
     hat oder zum vollen Vorsteuerabzug berechtigt war (§ 10 Abs 3 Z 1 lit c; z10Bedingung); bei Z 11 bis 13 nennt § 10 keine Ermäßigung der
     Lieferung (`none`: die Anlage verleiht dafür keinen ermäßigten Satz).
-    Anlage 1 und 3: Lieferung und Einfuhr (§ 10 Abs 2 Z 1 lit a, Abs 1a). -/
-def satzLieferung (a : Anlage) (z : Nat) (z10Bedingung : Bool) : Option Satz :=
-  match a with
-  | .eins => some .zehn
-  | .drei => some .viereinhalbNeun
-  | .zwei => if z ≤ 9 then some .dreizehn else if z = 10 && z10Bedingung then some .dreizehn else none
+    Anlage 1 und 3: Lieferung und Einfuhr (§ 10 Abs 2 Z 1 lit a, Abs 1a). Der Vorrang der Anlage 3 (Abs 1a) wird wie bei `Anlagen.satzEinfuhr`
+    über die Eingabe `auchAnlage3` berücksichtigt; ohne Angabe (`.offen`) ist das Ergebnis `none`. -/
+def satzLieferung (a : Anlage) (z : Nat) (z10Bedingung : Bool) (auchAnlage3 : Wertung) : Option Satz :=
+  match a, auchAnlage3 with
+  | .drei, _ => some .viereinhalbNeun
+  | _, .ja => some .viereinhalbNeun
+  | _, .offen => none
+  | .eins, .nein => some .zehn
+  | .zwei, .nein => if z ≤ 9 then some .dreizehn else if z = 10 && z10Bedingung then some .dreizehn else none
 
 theorem kunstgegenstand_lieferung_nur_unter_bedingung :
-    satzLieferung .zwei 10 true = some .dreizehn ∧ satzLieferung .zwei 10 false = none ∧ satzEinfuhr .zwei = .dreizehn := by
+    satzLieferung .zwei 10 true .nein = some .dreizehn ∧ satzLieferung .zwei 10 false .nein = none ∧ satzEinfuhr .zwei .nein = some .dreizehn := by
   decide
 
 theorem sammlungsstuecke_lieferung_ohne_ermaessigung (b : Bool) :
-    satzLieferung .zwei 11 b = none ∧ satzLieferung .zwei 12 b = none ∧ satzLieferung .zwei 13 b = none := by
+    satzLieferung .zwei 11 b .nein = none ∧ satzLieferung .zwei 12 b .nein = none ∧ satzLieferung .zwei 13 b .nein = none := by
   cases b <;> decide
 
-theorem tiere_pflanzen_immer_dreizehn (z : Nat) (hz : z ≤ 9) (b : Bool) : satzLieferung .zwei z b = some .dreizehn := by
+theorem tiere_pflanzen_immer_dreizehn (z : Nat) (hz : z ≤ 9) (b : Bool) : satzLieferung .zwei z b .nein = some .dreizehn := by
   simp [satzLieferung, hz]
 
 /-- Speisesalz steht in Anlage 1 (Z 25) und Anlage 3 (Z 12) mit derselben Bezeichnung; nach dem Vorrang des § 10 Abs 1a gilt 4,9 %. -/
 theorem speisesalz_doppelt :
     (anlage1.find? (·.nr == 25)).map (·.bezeichnung) = (anlage3.find? (·.nr == 12)).map (·.bezeichnung) ∧
+      satzEinfuhr .eins .ja = some .viereinhalbNeun ∧ satzLieferung .eins 25 false .ja = some .viereinhalbNeun ∧
       Steuersatz.anzuwenden true true false = .viereinhalbNeun := by
   decide
 
@@ -279,12 +292,17 @@ theorem positionen_je_anlage :
     Anlage.eins.positionen = anlage1 ∧ Anlage.zwei.positionen = anlage2 ∧ Anlage.drei.positionen = anlage3 :=
   ⟨rfl, rfl, rfl⟩
 
+/-- Ohne Überschneidung mit Anlage 3 gilt der Satz der Anlage; die Überschneidung (Abs 1a) geht vor; ohne Angabe bleibt es offen. -/
 theorem satz_je_anlage_einfuhr :
-    satzEinfuhr .eins = .zehn ∧ satzEinfuhr .zwei = .dreizehn ∧ satzEinfuhr .drei = .viereinhalbNeun := by
+    satzEinfuhr .eins .nein = some .zehn ∧ satzEinfuhr .zwei .nein = some .dreizehn ∧ satzEinfuhr .drei .nein = some .viereinhalbNeun ∧
+    satzEinfuhr .eins .ja = some .viereinhalbNeun ∧ satzEinfuhr .zwei .ja = some .viereinhalbNeun ∧
+    satzEinfuhr .eins .offen = none ∧ satzEinfuhr .zwei .offen = none ∧ satzEinfuhr .drei .offen = some .viereinhalbNeun := by
   decide
 
 theorem satz_lieferung_anlage_1_und_3 (z : Nat) (b : Bool) :
-    satzLieferung .eins z b = some .zehn ∧ satzLieferung .drei z b = some .viereinhalbNeun := by
+    satzLieferung .eins z b .nein = some .zehn ∧ satzLieferung .drei z b .nein = some .viereinhalbNeun ∧
+    satzLieferung .eins z b .ja = some .viereinhalbNeun ∧ satzLieferung .zwei z b .ja = some .viereinhalbNeun ∧
+    satzLieferung .eins z b .offen = none ∧ satzLieferung .zwei z b .offen = none := by
   simp [satzLieferung]
 
 end AustrianLawLean.UStG.Anlagen

@@ -49,6 +49,10 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 26 (2 Tre
 
 **Annahmen:** Die Fälle des Zollkodex sind Eingaben; die Rechtsfolge „findet statt“ ist `some true`, „findet nicht statt“ `some false`. Der Fehlbetrag ist ein Betrag in Cent.
 
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 14 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 2 ungültig. Keine Zeile offen.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p26/abs1/satz1: Siehe Modul `Einfuhr.Einfuhrumsatzsteuer`: Die sinngemäße Geltung der Zollvorschriften und die Beschränkung auf die Einfuhr aus dem Drittland in das Inland (`Einfuhrumsatzsteuer.einfuhr_nur_inland`) stehen dort; die Ausnahmen (passiver Veredlungsverkehr, Art. 124 Abs. 1 lit. e) sind Verweisungen auf das Zollrecht.

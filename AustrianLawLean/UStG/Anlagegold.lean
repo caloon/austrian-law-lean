@@ -45,6 +45,10 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 24a (0 Tr
 
 **Annahmen:** Beträge in ganzen Cent. Ob die Ausgangslieferung nach § 6 Abs 1 Z 8 lit j steuerfrei ist, ist eine Eingabe; ohne sie regelt § 24a nichts (`Anlagegold.Abzug.nichtGeregelt`). Die Aufbewahrungsdauer ist die Zahl der Jahre, der Beginn offen.
 
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 32 Mutanten, 30 gültig, 30 getötet, 0 überlebt, 2 ungültig. Keine Zeile offen.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p24a/abs3/satz3: Verweisung auf § 132 BAO (Aufbewahrungsfrist); die BAO ist nicht Gegenstand dieses Pakets.

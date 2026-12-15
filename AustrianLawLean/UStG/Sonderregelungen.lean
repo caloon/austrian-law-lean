@@ -134,10 +134,12 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25a, § 2
 * § 25a Abs 6 und § 25b Abs 12: „innerhalb von drei Jahren ab dem Tag“: ob der Tag drei Jahre danach noch zählt, ist offen; das Modell zählt ihn mit (`Sonderregelungen.aenderung_beidseitig`).
 * § 25a Abs 9 Schlussteil und § 25b Abs 7 Z 1: Beim Ausschluss wegen wiederholten Verstoßes wirkt der Ausschluss nach § 25b ab dem Tag nach der Übermittlung, nach § 25a nach dem Wortlaut erst ab dem Vierteljahr danach; das Modell folgt je dem Wortlaut (`Sonderregelungen.ausschluss_wirkung_beispiele`).
 * § 25b Abs 13 Satz 2: Der Fälligkeitstag knüpft an den „folgenden Monat“ der Zahlungsannahme an; bei einem Monat als Erklärungszeitraum fällt das mit der Frist des Abs 3 zusammen.
+* § 25b Abs 6 Satz 4 und Abs 7 Z 1 Schlussteil Satz 3: „wenn dies für die Einfuhr von Gegenständen notwendig ist“ ist eine Wertung; das Modell führt sie als Eingabe mit `.offen` ohne Angabe (`Sonderregelungen.nummer_gueltigkeit_faelle`, `Sonderregelungen.nummer_nach_ausschluss_faelle`). Die sinngemäße Anwendung nach einem Ausschluss ohne lit d ist als `Sonderregelungen.nummerNachAusschluss` modelliert.
 * § 26a Abs 4: Der Satz nach Abs 1 (20 %) wird nicht genannt, folgt aber daraus, dass § 10 Abs 1a bis 4 nicht gilt (`Sonderregelungen.satz26a_kein_ermaessigter`).
 
 ## Befunde
 
+* **Nullerklärung, Festsetzung, Steuerschuld und Beginn (`Sonderregelungen.nullerklaerung_noetig`, `Sonderregelungen.festsetzung_gruende`, `Sonderregelungen.steuerschuld_beidseitig`, `Sonderregelungen.anwendbar_beidseitig`, `Sonderregelungen.monatserklaerung_summe`):** Die Erklärungspflicht hängt nicht von den Umsätzen ab; die festgesetzte Steuer hat dieselbe Frist wie die Erklärung.
 * **Die Erklärung ist am letzten Tag des Folgemonats fällig (`Sonderregelungen.frist_quartal_beidseitig`, `Sonderregelungen.rechtzeitig_beidseitig`),** beim Vierteljahr vom 31. Jänner des Folgejahres im vierten Quartal.
 * **Beginn der Sonderregelung (`Sonderregelungen.beginn_regel`, `Sonderregelungen.beginn_abweichung_beidseitig`):** Regel: erster Tag des nächsten Vierteljahres; wer die erste Leistung bis zum 10. des Folgemonats meldet, beginnt am Tag der Leistung.
 * **Beendigung (`Sonderregelungen.beendigung_beidseitig`):** nur zum Beginn einer Periode und mit Erklärung bis fünfzehn Tage vor Ablauf der vorangehenden.
@@ -147,6 +149,10 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25a, § 2
 * **Fälligkeit der Einfuhrregelung (`Sonderregelungen.faelligkeit26a_beispiele`):** am 15. des Folgemonats.
 
 **Annahmen:** Beträge in ganzen Cent, Tage als Kalenderdaten (`Datum`). Die Fristen sind rechnerische Tage ohne Verschiebung auf einen Werktag (die Bestimmungen nennen keine). Erste Lesart der Fünfzehn-Tage-Frist: Ablauf der Vorperiode = ihr letzter Tag. Die Sperre endet am Tag vor dem zweiten Jahrestag. Die Zahl der Jahre der Aufbewahrung (10 bzw. 7) ist festgehalten, ihr Beginn offen.
+
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 221 Mutanten, 205 gültig, 205 getötet, 0 überlebt, 16 ungültig. Ohne gültigen Mutanten sind `Sonderregelungen.monatsletzter` und `Sonderregelungen.satz26a` (Konstante); der Satz `Sonderregelungen.satz26a_kein_ermaessigter` ohne brechenden Mutanten hängt daran. Eigene Mutanten: `satz26a` mit `.zehn` statt `.normal`: Satz bricht; `monatsletzter` mit festem Tag 30 statt `Datum.tageImMonat`: 2 Fehler.
 
 ## Nicht modelliert
 
@@ -166,7 +172,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25a, § 2
 * @nicht-modelliert p25b/abs1/satz3: Antrag über das Portal des Bundesministeriums für Finanzen: Form ohne Rechenregel.
 * @nicht-modelliert p25b/abs1/z1: Kreis der Unternehmer, die die Sonderregelung in Anspruch nehmen können (Verweis auf Art. 25a des Anhangs, Drittländer mit Amtshilfeabkommen, Vertreter): Verweisungen auf andere Teile des Gesetzes und Unionsrecht.
 * @nicht-modelliert p25b/abs1/z2: Begriff des Vertreters (Verweis auf Art. 25a des Anhangs und § 27 Abs 8, Sperrfristen): Verweisung ohne eigene Rechenregel.
-* @nicht-modelliert p25b/abs2: Erteilung einer Identifikationsnummer und Beginn ab ihrer Erteilung: Verwaltungsakt, dessen Tag eine Eingabe wäre (Eingabe gleich Ergebnis).
+* @nicht-modelliert p25b/abs2/satz1: Pflicht zur Erteilung der Identifikationsnummer, wenn die Voraussetzungen des Abs 1 vorliegen: Verwaltungsakt; die Voraussetzungen stehen in Abs 1 (siehe dort), die Erteilung selbst hat keine Rechenregel.
 * @nicht-modelliert p25b/abs3/satz2: Pflicht zur Nullerklärung ohne Zahl oder Frist über die des Satzes 1 hinaus.
 * @nicht-modelliert p25b/abs4: Inhalt der Steuererklärung (Identifikationsnummer, Umsätze je Mitgliedstaat nach Steuersätzen): Formvorschrift ohne Rechenregel.
 * @nicht-modelliert p25b/abs5/satz1: Beträge in Euro: Formvorschrift.
@@ -191,6 +197,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UStG.Sonderregelungen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.UStG.Steuersatz
 
 /-! ## Gemeinsame Rechenbausteine der Fristen -/
@@ -232,7 +239,8 @@ def periodenende (p : Periode) (j n : Nat) : Datum :=
 
 /-- Die Frist zur Abgabe der Steuererklärung und zugleich der Fälligkeitstag: der letzte Tag des Monats, der auf den
     Erklärungszeitraum folgt (§ 25a Abs 3 Satz 1 und Abs 7 Satz 1, § 25b Abs 3 Satz 1 und Abs 13 Satz 2).
-    @key p25a/abs3/satz1, p25a/abs3/satz4, p25a/abs7/satz1, p25b/abs3/satz1, p25b/abs3/satz3, p25b/abs13/satz2 -/
+    Die festgesetzte Steuer hat denselben Fälligkeitstag (§ 25a Abs 13 Satz 2, § 25b Abs 14 Satz 2).
+    @key p25a/abs3/satz1, p25a/abs3/satz4, p25a/abs7/satz1, p25b/abs3/satz1, p25b/abs3/satz3, p25b/abs13/satz2, p25a/abs13/satz2, p25b/abs14/satz2 -/
 def erklaerungsfrist (p : Periode) (j n : Nat) : Datum :=
   let e := periodenende p j n
   folgemonatsletzter e.jahr e.monat
@@ -249,6 +257,46 @@ def erklaerungRechtzeitig (p : Periode) (j n : Nat) (abgabe : Datum) : Bool :=
 theorem rechtzeitig_beidseitig :
     erklaerungRechtzeitig .quartal 2026 3 ⟨2026, 10, 31⟩ = true ∧
       erklaerungRechtzeitig .quartal 2026 3 ⟨2026, 11, 1⟩ = false := by
+  decide
+
+/-- § 25a Abs 3 Satz 2 und § 25b Abs 3 Satz 2: Wer die Sonderregelung in Anspruch nimmt, muss eine Steuererklärung auch dann abgeben, wenn im
+    Erklärungszeitraum keine Umsätze ausgeführt worden sind. Die Zahl der Umsätze ist daher ohne Einfluss (absichtlich unbenutzter Parameter,
+    siehe `Sonderregelungen.nullerklaerung_noetig`).
+    @key p25a/abs3/satz2, p25b/abs3/satz2 -/
+def erklaerungspflichtig (inAnspruchGenommen : Bool) (_umsaetze : Nat) : Bool := inAnspruchGenommen
+
+theorem nullerklaerung_noetig (n : Nat) :
+    erklaerungspflichtig true 0 = true ∧ erklaerungspflichtig true n = true ∧ erklaerungspflichtig false n = false := by
+  simp [erklaerungspflichtig]
+
+/-- § 25a Abs 13 Satz 1 und § 25b Abs 14 Satz 1: Das Finanzamt hat die Steuer festzusetzen, wenn der Unternehmer (oder sein Vertreter) die
+    Steuererklärung pflichtwidrig nicht einreicht, sie unvollständig ist oder die Selbstberechnung unrichtig ist. Den Fälligkeitstag der
+    festgesetzten Steuer gibt `Sonderregelungen.erklaerungsfrist`.
+    @key p25a/abs13/satz1, p25b/abs14/satz1 -/
+def festsetzungNoetig (unterlassen unvollstaendig unrichtig : Bool) : Bool := unterlassen || unvollstaendig || unrichtig
+
+theorem festsetzung_gruende :
+    festsetzungNoetig true false false = true ∧ festsetzungNoetig false true false = true ∧ festsetzungNoetig false false true = true ∧
+      festsetzungNoetig false false false = false := by
+  decide
+
+theorem festsetzung_faellig_wie_erklaerung : erklaerungsfrist .quartal 2026 4 = ⟨2027, 1, 31⟩ := by decide
+
+/-- § 25a Abs 14 (Zeitpunkt der Leistung) und § 25b Abs 13 Satz 1 (Zeitpunkt der Zahlungsannahme): Die Steuerschuld ist entstanden, sobald
+    der maßgebende Zeitpunkt erreicht ist.
+    @key p25a/abs14, p25b/abs13/satz1 -/
+def steuerschuldEntstanden (zeitpunkt heute : Datum) : Bool := Datum.le zeitpunkt heute
+
+theorem steuerschuld_beidseitig :
+    steuerschuldEntstanden ⟨2026, 11, 20⟩ ⟨2026, 11, 19⟩ = false ∧ steuerschuldEntstanden ⟨2026, 11, 20⟩ ⟨2026, 11, 20⟩ = true := by
+  decide
+
+/-- § 25b Abs 2 Satz 2: Die Sonderregelung ist ab dem Tag der Erteilung der Identifikationsnummer anwendbar.
+    @key p25b/abs2/satz2 -/
+def sonderregelungAnwendbar (erteilung heute : Datum) : Bool := Datum.le erteilung heute
+
+theorem anwendbar_beidseitig :
+    sonderregelungAnwendbar ⟨2026, 11, 20⟩ ⟨2026, 11, 19⟩ = false ∧ sonderregelungAnwendbar ⟨2026, 11, 20⟩ ⟨2026, 11, 20⟩ = true := by
   decide
 
 /-! ## Beginn der Sonderregelung (§ 25a Abs 2) -/
@@ -318,6 +366,20 @@ theorem lesarten_beendigung_ein_tag : beendigungsfristLesartB ⟨2027, 1, 1⟩ =
     @key p25b/abs6/satz4 -/
 def identifikationsnummerGueltigBis (wirkung : Datum) : Datum := Datum.plusMonate wirkung 2
 
+/-- Die Identifikationsnummer ist nach der Beendigung (oder dem Ausschluss) noch gültig, wenn der Tag nicht nach dem Ende der Zweimonatsfrist
+    liegt und die Fortgeltung für die Einfuhr von Gegenständen notwendig ist, die vor der Wirksamkeit geliefert wurden. Die Bedingung der Notwendigkeit für die Einfuhr ist eine Wertung (`.offen` ohne Angabe); ein Tag nach der Frist entscheidet feststehend mit `nein`.
+    @key p25b/abs6/satz4 -/
+def identifikationsnummerNochGueltig (wirkung heute : Datum) (fuerEinfuhrNotwendig : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (Datum.le heute (identifikationsnummerGueltigBis wirkung))) fuerEinfuhrNotwendig
+
+theorem nummer_gueltigkeit_faelle :
+    identifikationsnummerNochGueltig ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ .ja = .ja ∧
+      identifikationsnummerNochGueltig ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ .nein = .nein ∧
+      identifikationsnummerNochGueltig ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen ∧
+      identifikationsnummerNochGueltig ⟨2026, 11, 1⟩ ⟨2027, 1, 2⟩ .ja = .nein ∧
+      identifikationsnummerNochGueltig ⟨2026, 11, 1⟩ ⟨2027, 1, 2⟩ .offen = .nein := by
+  decide
+
 /-! ## Ausschluss und Sperre -/
 
 /-- § 25a Abs 9 Satz 1 und § 25b Abs 7 Z 1 lit a bis d: Ein Unternehmer ist auszuschließen, wenn einer der vier Gründe vorliegt
@@ -355,6 +417,18 @@ def ausschlussWirkung25b (wiederholterVerstoss : Bool) (uebermittlung : Datum) (
   match aenderung with
   | some d => d
   | none => if wiederholterVerstoss then Datum.folgetag uebermittlung else periodenbeginnNach .monat uebermittlung
+
+/-- § 25b Abs 7 Z 1 Schlussteil Satz 3 zweiter Halbsatz: Wird ein Unternehmer ausgeschlossen, aber nicht wegen wiederholten Verstoßes (lit d),
+    gilt § 25b Abs 6 letzter Satz sinngemäß: die Nummer bleibt zwei Monate nach Wirksamkeit gültig, wenn das für die Einfuhr notwendig ist.
+    Bei einem Ausschluss nach lit d gilt das nicht (`nein`).
+    @key p25b/abs7/z1/s1/satz3 -/
+def nummerNachAusschluss (wiederholterVerstoss : Bool) (wirkung heute : Datum) (fuerEinfuhrNotwendig : Wertung) : Wertung :=
+  if wiederholterVerstoss then .nein else identifikationsnummerNochGueltig wirkung heute fuerEinfuhrNotwendig
+
+theorem nummer_nach_ausschluss_faelle :
+    nummerNachAusschluss true ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ .ja = .nein ∧ nummerNachAusschluss false ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ .ja = .ja ∧
+      nummerNachAusschluss false ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen := by
+  decide
 
 theorem ausschluss_wirkung_beispiele :
     ausschlussWirkung25a ⟨2026, 11, 20⟩ none = ⟨2027, 1, 1⟩ ∧
@@ -462,6 +536,13 @@ def satz26a : Satz := .normal
 theorem satz26a_kein_ermaessigter : satz26a = .normal ∧ satz26a ≠ .viereinhalbNeun ∧ satz26a ≠ .zehn ∧ satz26a ≠ .dreizehn ∧
     satz26a ≠ .jungholzMittelberg := by
   decide
+
+/-- § 26a Abs 5 Satz 3: Die Summe der einzelnen Zollanmeldungen des Monats für die unter die Sonderregelung fallenden Einfuhren (Mehrwertsteuer je
+    Anmeldung in Cent) gilt als monatliche Erklärung.
+    @key p26a/abs5/satz3 -/
+def monatserklaerung26a (anmeldungen : List Nat) : Nat := anmeldungen.foldl (· + ·) 0
+
+theorem monatserklaerung_summe : monatserklaerung26a [] = 0 ∧ monatserklaerung26a [1500, 250, 40] = 1790 := by decide
 
 /-- § 26a Abs 5 Satz 4: Die Steuer ist spätestens am 15. des Folgemonats zu entrichten.
     @key p26a/abs5/satz4 -/

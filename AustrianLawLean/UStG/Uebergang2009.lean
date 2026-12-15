@@ -32,6 +32,10 @@ Art. 79: nicht abgefragt (Übergangsbestimmung aus BGBl. I Nr. 135/2009; das RIS
 
 **Annahmen:** Die Artikelnummern sind so geführt, wie der Text sie nennt. Das Modell prüft nur den Tag, nicht den Inhalt der anderen Gesetze.
 
+## Mutationstest
+
+Letzter Lauf (`tools/mutiere.py`): 55 Mutanten, 55 gültig, 55 getötet, 0 überlebt. Keine Zeile offen.
+
 ## Nicht modelliert
 
 
