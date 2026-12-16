@@ -98,7 +98,7 @@ class Zaehlung(unittest.TestCase):
     def test_uebersicht_und_lean_module(self) -> None:
         zeilen, weg = gg.uebersicht()
         self.assertEqual({z["id"]: z["n"] for z in zeilen}, {i: d["n"] for i, d in self.daten.items()})
-        stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+        stand = gg._stand(ROOT)
         self.assertFalse(weg & gg.im_modell(stand), "Gesetze mit Lean-Modulen bleiben einzeln in der Liste")
         # künstlich: ein Mitglied mit Lean-Modul bleibt einzeln
         gruppen = [{"id": "x", "regel": {"titel": "^Errichtung"}}]
