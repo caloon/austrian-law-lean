@@ -36,6 +36,8 @@ for f in sorted(Path("AustrianLawLean").rglob("*.lean")):
         print(f"nicht in AustrianLawLean.lean importiert: {mod}")
         bad = True
     src = f.read_text(encoding="utf-8")
+    if f.parent.name == "Gruppen" and f.name.endswith("Daten.lean"):
+        continue   # erzeugte Instanzen einer Gruppe (tools/gruppen_formal.py): die Gruppe zählt im Stand, nicht jede Instanz
     for m in nor_re.finditer(src):
         gefunden_nors.add(m.group(0))
 

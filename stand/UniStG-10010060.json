@@ -1,0 +1,56 @@
+{
+  "gesetzesnummer": "10010060",
+  "indizes": [
+    "72/02 Studienrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "UniStG",
+      "gesetzesnummer": "10010060",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40022708",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AkademischeGrade.lean"
+      ],
+      "ausser_kraft": "2003-12-31",
+      "notiz": "Rechtsgrundlage der Gruppe akademische-grade (Fassung bis 2003-12-31; Gesetz ohne geltende Gesamtfassung, daher kein Hash)"
+    },
+    {
+      "kurz": "UniStG",
+      "gesetzesnummer": "10010060",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12128762",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AkademischeGrade.lean"
+      ],
+      "ausser_kraft": "2001-08-31",
+      "notiz": "Rechtsgrundlage der Gruppe akademische-grade (Fassung bis 2001-08-31; Gesetz ohne geltende Gesamtfassung, daher kein Hash)"
+    },
+    {
+      "kurz": "UniStG",
+      "gesetzesnummer": "10010060",
+      "art": "§",
+      "nummer": "79a",
+      "dokumentnummer": "NOR40022743",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AkademischeGrade.lean"
+      ],
+      "ausser_kraft": "2003-12-31",
+      "notiz": "Rechtsgrundlage der Gruppe akademische-grade (Fassung bis 2003-12-31; Gesetz ohne geltende Gesamtfassung, daher kein Hash)"
+    },
+    {
+      "kurz": "UniStG",
+      "gesetzesnummer": "10010060",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12127938",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AkademischeGrade.lean"
+      ],
+      "ausser_kraft": "2003-12-31",
+      "notiz": "Rechtsgrundlage der Gruppe akademische-grade (Fassung bis 2003-12-31; Gesetz ohne geltende Gesamtfassung, daher kein Hash)"
+    }
+  ]
+}

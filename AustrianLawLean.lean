@@ -1431,6 +1431,13 @@ import AustrianLawLean.Grundlagen.Unionsrecht
 import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Gruppen.AkademischeGrade
+import AustrianLawLean.Gruppen.AkademischeGradeDaten
+import AustrianLawLean.Gruppen.AkademischeGradePruefung
+import AustrianLawLean.Gruppen.Fundstelle
+import AustrianLawLean.Gruppen.Rechnungsabschluesse
+import AustrianLawLean.Gruppen.RechnungsabschluesseDaten
+import AustrianLawLean.Gruppen.RechnungsabschluessePruefung
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
 import AustrianLawLean.GSpG.Abgabenschuld
