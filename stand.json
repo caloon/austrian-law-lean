@@ -22140,6 +22140,384 @@
       ]
     },
     {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40198908",
+      "hash": "sha256:6dd963716a869a7f9b8a558ff57bb9b633248e072e6a927eb227c5c48913ecd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den normalisierten Text des Abschnitts Langtitel des Einzeldokuments NOR40198908 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "56",
+      "dokumentnummer": "NOR40168302",
+      "hash": "sha256:e3d96014262beff7fddb3e7469d59576c682e5ee28ce6b5818566da0c200306a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/VerfahrenAMS56.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "57",
+      "dokumentnummer": "NOR12115453",
+      "hash": "sha256:d0b2980b4696efabd5e74ff4996d50bd86917b16377472ebe2583f0afdb1e98d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/VerfahrenAMS56.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "58",
+      "dokumentnummer": "NOR12113802",
+      "hash": "sha256:2f6779fb73e457f29044b055800fa4bc40bb2bc71f930a50ad4a50e350da8291",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/VerfahrenAMS56.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 4 §",
+      "nummer": "66",
+      "dokumentnummer": "NOR40245102",
+      "hash": "sha256:e1f1398f88e267e9a9d18013add3114f743be025410a058207898dceef96676b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Einmalzahlungen66.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 5 §",
+      "nummer": "66a",
+      "dokumentnummer": "NOR40210717",
+      "hash": "sha256:cad225fc14b318840054bace063fc06b8b19507352508765494fbf3a8347cb21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafgefangene66a.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "67",
+      "dokumentnummer": "NOR12109077",
+      "hash": "sha256:7256e7c0d76f212e991338acdf7b4290b38f1cd4c887cfc2e34850c704fb2dc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "68",
+      "dokumentnummer": "NOR40069447",
+      "hash": "sha256:d843bd0c585e2057b4d1f079e5dcf8a1ad079227248d42071faee9cdb89c491c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "69",
+      "dokumentnummer": "NOR40210718",
+      "hash": "sha256:f063ee37da1d019dfca5bf9324f09841d5291d53c1f6bac6c7bdd175a79b00b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "70",
+      "dokumentnummer": "NOR40174010",
+      "hash": "sha256:39ae745ede72797d885b9eeb30b2f4a7a4bf4e4a8e0d47a708aa4be143158f98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "71",
+      "dokumentnummer": "NOR40053750",
+      "hash": "sha256:89b582fdfda8445c50de746698b1a4877839dd068d5ff52d8a27ed19366722c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafbestimmungen71.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "72",
+      "dokumentnummer": "NOR40013505",
+      "hash": "sha256:8e9bbb299f6473a820d3df78ea682c9be6f99aeeff0587c54619902e9b9ffb54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafbestimmungen71.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "73",
+      "dokumentnummer": "NOR40013506",
+      "hash": "sha256:78f3e68984a110e75bb29bf45dbd29e71c3072ed56a6ae4c0ae1b9893761d78b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafbestimmungen71.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "74",
+      "dokumentnummer": "NOR12098242",
+      "hash": "sha256:2a5b98a020ff13648c5eb462401535b3ee2278f5a6b66d3bc5013723d6ce9c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "75",
+      "dokumentnummer": "NOR12098243",
+      "hash": "sha256:eb5301574528637ecac86e8b197faa8a158e6d4325373db4e53f51ff433eb201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "76",
+      "dokumentnummer": "NOR12109103",
+      "hash": "sha256:022f6ec1697df6b8d0e6b7e5c74f55abbaced74d1ae0902f10092aec1cb569d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "76a",
+      "dokumentnummer": "NOR12098245",
+      "hash": "sha256:da404691246738535c587fa6c0bd22d858c706ed134c43a8c18322e2865f2fbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "77",
+      "dokumentnummer": "NOR12098246",
+      "hash": "sha256:b17f4e1bf6b453f388b9a48e0afc3fc75a76fccb768f06d0e76c83f49dad2206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "78",
+      "dokumentnummer": "NOR40210714",
+      "hash": "sha256:444dd724df5863c6264044deb00929dc03c4900cc649062ab0b507865dcff48b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "79",
+      "dokumentnummer": "NOR40280226",
+      "hash": "sha256:145cc8e0189ea52501890ea3352e610487fc8d4add765ae8e1b0cb6641d48836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Inkrafttreten79.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "82",
+      "dokumentnummer": "NOR40280228",
+      "hash": "sha256:5fe5b2a2ed98b20eec5db657142963d0bcb0e6dd44627a56ac1f058784b324f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Altersteilzeit82.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "83",
+      "dokumentnummer": "NOR40163672",
+      "hash": "sha256:7b01fe5a2a0ff1ca781d77fc5b1ac4f6b75c4ed1c003b605aec6d69a24140cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Evaluierung83.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "84",
+      "dokumentnummer": "NOR40174014",
+      "hash": "sha256:3ef58920bdf8ef7b48734837d8b5c8a648f4717719de621e46e91a51e4e56544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Evaluierung83.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161260",
+      "hash": "sha256:0da5fe4c2651e03a91a3342315f2853992eca32d37a1c8f1915b363d67aa61cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1988.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR12161261",
+      "hash": "sha256:11fb3d09b48b71ca313a5a86c40f7fa404430c622924f647488ad657007ea096",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1989.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "24",
+      "dokumentnummer": "NOR12161615",
+      "hash": "sha256:2cd748ca40645bc7159ab11ba15f0f9427c9870a6afdadeb5e3df4b47722e96e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1990.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161262",
+      "hash": "sha256:3818ef1c1a862c81b29d2cd094060409942d8fb65798e19159109a46371e2631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1991Nr681.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161263",
+      "hash": "sha256:03c03b43ee95d1aac5b21986260ddaab60c85af877ba041cb2483db3b040408c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1991Nr682.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40112862",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang2009.lean"
+      ]
+    },
+    {
       "kurz": "UVG",
       "gesetzesnummer": "10002710",
       "art": "§",
@@ -54491,6 +54869,462 @@
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40030158",
+      "hash": "sha256:38cfcbbbca90e969e46e0fdd93ba8542037d0bee22bbd97aa3d1883db9145001",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Auktorbenennung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40030159",
+      "hash": "sha256:4f10a8008f993dd1e40850e78d811506c6be60732660fd9b47ca10e556bc611e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Auktorbenennung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40030160",
+      "hash": "sha256:81e99c519ef8ac5481ed16e6f3b0365d4e5c0101b5c795fe5517960a97ecf097",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Auktorbenennung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12020156",
+      "hash": "sha256:2091c02e7a28cee20bc2777ef893987634db7afe6643133f21ec72b420744a8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Auktorbenennung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12020148",
+      "hash": "sha256:d38d12cce0ae93dc0f5c122ba4615fbbbecd745aa33e6e073352080dd963c0ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Nebenintervention.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40105038",
+      "hash": "sha256:0de4437e88a122d05e821d1186c28b783b2b9c49533c24813a49ca019fa30512",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Nebenintervention.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12020150",
+      "hash": "sha256:2adfa5517b4079f83029d0fbdcd77fd1633fb4659d96f7ea761ea59bb89b33f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Nebenintervention.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12020151",
+      "hash": "sha256:b50e46da3cfc504d8331941bcf219454ee708f81b5f0c7a1b95a3d7e09b82132",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Nebenintervention.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12020152",
+      "hash": "sha256:2ccc5a5fdbd6652ae4039089c3ac789326e6ed4715320cf4f23563c98e22b487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Nebenintervention.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40192647",
+      "hash": "sha256:3be2dac9be87c8026db671e288f5e9f4966785edf406e4a75e5a11225f70adf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12020131",
+      "hash": "sha256:1e5ff7b039e66fd2c000d7475408d2c054012e35ef1f8a97ace604e1bba770e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40205009",
+      "hash": "sha256:72feb79110bf24661c96e04ac98a3ae026a1ac5174afb2e38850800ccb241ac9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12020133",
+      "hash": "sha256:7e8bc189bcee7a939f6d933ffaac4a0a4c12f382638d1db6f6799b4f50a6de53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40192648",
+      "hash": "sha256:1563e5ce1df2c090b5bfb7a802ef6e500cc466dae95d64fc2a1c96172223d8f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12020135",
+      "hash": "sha256:e8c646f57845bdc84d8da114b28b4046c4051a03de7c82fd63f90fe71ef9fdef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12020136",
+      "hash": "sha256:f6191aa89d5b6c418cbddff83a18dd1cdfade1d9929341732c9c55b84dd7e1df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40192649",
+      "hash": "sha256:da675ecb77c57ff138df7b9fd7645e72d8e475d220e8bec4075c50a7fb057777",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12020138",
+      "hash": "sha256:91c51eced89508deb23ba3b32e865870ee4603bf15cb6aaa79a455f17b60adb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12020139",
+      "hash": "sha256:17d617e59415c8763c9243e89aabd339bef37f4d372470f851eb30934be8c24e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12020140",
+      "hash": "sha256:cb2e4aa3203ce8b829b8d3edca8f68435beb83504251b42870e84f6caa17a73b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12020141",
+      "hash": "sha256:74d23d63a6e78775df288b2d796a5e0244df3fb88c461fe7675915f577d5d78f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12020157",
+      "hash": "sha256:bc888d833dfa2c4f16073c78761441657e9838cd34a2c5f776ab089d32354e5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12020159",
+      "hash": "sha256:73824bbd26f7e7b28a2b7e4a0642cf516bf5772c811e4b85bcf0ed345732b6f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40192650",
+      "hash": "sha256:a66b802a6361ecac0cf2043ab5b00aee0128943a553e6614861aba3bdb47a2ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40192651",
+      "hash": "sha256:0d20532ab3ecde53a8b2601cad799f43125f457bac2b7e99f0c64199e98bbe8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvollmacht.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40030162",
+      "hash": "sha256:7dcb10f05827c0bd40b13a29b544ad6ef551798f922375ea5fa5dd1ed99389ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvollmacht.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12020163",
+      "hash": "sha256:4992017082c65ba8ef1b9a8912610217e2187d3348f1a1d2af15ff6c111870e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvollmacht.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12020164",
+      "hash": "sha256:abde78be371b713c60527ea87c6d6a18b42747115cf313fa8f8fc868ebd9adbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Prozessvollmacht.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12020142",
+      "hash": "sha256:f7d60f2a234d85eee2def102b099fe2e12dbe403d43606849c6a7adad2805615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Streitgenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12020143",
+      "hash": "sha256:2d5a9a0d6ab2e10bb44dce5b5ed2c32190e73f2dcd9e1a7760249a32cb485666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Streitgenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12020144",
+      "hash": "sha256:147da7deacf68cac182b57515057de3335bf2fdebac5b71c86f5c15eca8d8e14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Streitgenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12020145",
+      "hash": "sha256:9e0fb4ae9ff69188889bcfa2bc7f2547226cb64fb9057d8fe3cc128cfceafe8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Streitgenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12020146",
+      "hash": "sha256:8f3f6a6e51402d3c10ed5e6fc9a06927efc8220e719473e3a7bbe2f9134d91a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Streitgenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12020147",
+      "hash": "sha256:6888fb477a8470240f35ac9869f99dfaebabe8775cc1cfd735a2dc150b155fb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Streitgenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30004070",
+      "hash": "sha256:57725b0a071f1805bc457dc3ac04155589d91ac772f4cf575b43a657076b369a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR30004070 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     },
     {
       "kurz": "NISG 2026",
@@ -104049,6 +104883,461 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/ZeitlicheBegrenzungHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40069812",
+      "hash": "sha256:fd2065fb3306fb7a12e9356e556ff4e7a2690beb7ddf2c01f8dd699ec8a2bf64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40069813",
+      "hash": "sha256:f885b4842676584bc2ffcdccd6d8cadf364008153582e01814f2f12284ed8ef1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40069814",
+      "hash": "sha256:0c5faa5534b77d866fbd74dc3eba0c455c3d7cb9f8552370fd671bc7801980d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40069815",
+      "hash": "sha256:b03b2cbb45a4bbc313a574cd9d571b4e5e515371a9f4e74711587d9dd8edced1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40069816",
+      "hash": "sha256:e6ac3c8121a3ed5c394c84563f2977195fc3bf7d44e4700b5a50d18cc1926716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40069817",
+      "hash": "sha256:7193320ddd7c50d051746a9f818c483106221a14cfc5c65cbf7bfa51bb0fa59f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40069818",
+      "hash": "sha256:82cce4461c135347bab2c50a11b19cccc4319835ead77f2b9eb1c32ee9617428",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40069819",
+      "hash": "sha256:8c830ef57f9fdc40050733cafbad05c32a1cb109fb861b8622ae9cc1f0cf4f8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40069820",
+      "hash": "sha256:8012758dab10d240ef14b398072323ebe87ea00fb18ebe4e5fd70cefeae71aea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40069822",
+      "hash": "sha256:4db407d7b4fe10e079dfb07247e76bcd8796d022426520c23ce34dbf6004266b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40069823",
+      "hash": "sha256:a86228db8edf152274b75ef1c56d41260fb8c95d45aec1218003c4fa0564fb1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40165277",
+      "hash": "sha256:b748d854732dc7e73ebbcc71efe6616b1befcf21fdcfe6984091d0789337b3d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40165296",
+      "hash": "sha256:5fdae11b9467cc8c1fa98fde885cc7cdad2a619fa960cb3a762832fee5aef3c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40165283",
+      "hash": "sha256:eb11884e48edfc064b001cc1f0637ff5ead71073ceebe205e4092e6d88dac132",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGBeschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40069826",
+      "hash": "sha256:0a87808ea58daa1df1712ff3c7a6009d162c8ac95735156c9e2dc56205d702b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40069827",
+      "hash": "sha256:b5b5daf70fdf660c772404d3cc7efdbad8993e91ec6f20ae50d79b3e6ad3f0bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40165278",
+      "hash": "sha256:22c7d129c8ed5fa50b3231809372135b9614a55cd5ecae2b5db2516faf709cc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40165279",
+      "hash": "sha256:993c2705459c482974e8708c56c3c5c158cf717e5497c8f9c704f1ad173f967f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40069830",
+      "hash": "sha256:532405ece43bcd64f33b6d9f64c5380c0e873e45e344c0d35858761a43654baf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40069831",
+      "hash": "sha256:05406287974071e7a75e8946f42f9467c91943f633ccb0466ec7ef7779c4d7ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40165280",
+      "hash": "sha256:aa6140212ee82585e146b85b67701ac24657ba7765cd1a4d99d988c3e426e91d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40165281",
+      "hash": "sha256:c3cfb3be98725821b9474fa2b7174e770b0ae4cde00f1dc4dc40bdaed9c9a578",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40165282",
+      "hash": "sha256:f4dfe0f7214eeb3be916609bee752305e30f643d20d9b995e4e47b980efefc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40069836",
+      "hash": "sha256:648baff687d1ad3d05f59979c99476aa023d31e0e18178c3c8ef749bbb724f97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40165284",
+      "hash": "sha256:27c69fd99a04ede5d1f7b9a4044304b6d9deaae312009b247ebdbcd8b9433d83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40069838",
+      "hash": "sha256:8a788d3bd127d1f929412d34194ccaecc07485f330a832451dd7eb8fe095a91f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40069840",
+      "hash": "sha256:f4b73c5248da8bb843e025b626396700f5c9b5b9a977ff879dc4ef583ef41f7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40069842",
+      "hash": "sha256:047e12f2c0d1f6cbcb305e3f49197c36f2549d92347ae38114c6ce2046b03a30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40165285",
+      "hash": "sha256:e2ec88ec439b54f3601e2c58e8b317336d3752de4d877bb85d5ff414a5b1c3d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40165286",
+      "hash": "sha256:5cf3fe1731b56eedbd73024e1974a3b966d25caec04923a137244a32d097771e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGHaftungEinwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40069846",
+      "hash": "sha256:9b8746b7a15682201d57e21df5adb8e2e84f63313c6d98fadc8d643ecc830943",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGHaftungEinwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40167589",
+      "hash": "sha256:b3465c6e491d6208b1fb134b42d11203dbc648e23d0ba9dca9fbd64d9bcef1c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40069848",
+      "hash": "sha256:d78f5bea1e85fbbe846f32a312774dd4bb305aa51c97a79588106b79515d31e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40165288",
+      "hash": "sha256:48cb626022a2ca506ff328fc542566d32ba8fb4799f880a10fa6262f140501c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40069850",
+      "hash": "sha256:634b1cb315d42f65447c60a6685951ca269adcfeb271f85d5cec015e66b35c81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/OGAufloesung.lean"
       ]
     }
   ],
