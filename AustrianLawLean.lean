@@ -532,6 +532,7 @@ import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
+import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
 import AustrianLawLean.BKUVG.Angehoerige
@@ -1115,6 +1116,7 @@ import AustrianLawLean.Fragen.Betriebsrat
 import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
+import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
@@ -1196,6 +1198,7 @@ import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
+import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -1239,6 +1242,7 @@ import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
 import AustrianLawLean.Fragen.ParteienMeldung
@@ -1542,6 +1546,7 @@ import AustrianLawLean.KflG.Konzession
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
+import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KHVG.Direktanspruch
@@ -1741,6 +1746,7 @@ import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
+import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NVG.Beitrag
@@ -1767,6 +1773,7 @@ import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
 import AustrianLawLean.OTPG.Verstorbene
 import AustrianLawLean.PakStG.Steuer
+import AustrianLawLean.PakStG.SteuerAllaussagen
 import AustrianLawLean.PakStG.Verfahren
 import AustrianLawLean.PartG.Foerderung
 import AustrianLawLean.PartG.Meldung
@@ -2146,6 +2153,7 @@ import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
 import AustrianLawLean.UGB.EigenkapitalGuV
+import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2155,6 +2163,7 @@ import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.Gesetzeskopf
 import AustrianLawLean.UGB.Gewinnausschuettung
+import AustrianLawLean.UGB.GremiumUmsetzung
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
@@ -2170,6 +2179,7 @@ import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
+import AustrianLawLean.UGB.OffenlegungKleineMittelgrosse
 import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.UGB.OGBeschlussfassung
@@ -2189,11 +2199,16 @@ import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
+import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 import AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
+import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
 import AustrianLawLean.UGB.UnternehmensuebergangHaftung
 import AustrianLawLean.UGB.Unternehmer
+import AustrianLawLean.UGB.Warenkauf
+import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
+import AustrianLawLean.UGB.Zurueckbehaltungsrecht
 import AustrianLawLean.UIG.Begriff
 import AustrianLawLean.UIG.Schranken
 import AustrianLawLean.UIG.Verfahren
@@ -2272,6 +2287,8 @@ import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
+import AustrianLawLean.VersG.Gesetzeskopf
+import AustrianLawLean.VersG.Inkrafttreten
 import AustrianLawLean.VersG.Ordnung
 import AustrianLawLean.VersG.Untersagung
 import AustrianLawLean.VersStG.Gegenstand
@@ -2460,19 +2477,25 @@ import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Freiwilligendienst
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZPO.Akten218
 import AustrianLawLean.ZPO.Auktorbenennung
 import AustrianLawLean.ZPO.Auslandszustellung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.ZPO.Feiertagsruhe221
 import AustrianLawLean.ZPO.FristenFestsetzung
 import AustrianLawLean.ZPO.FristenTagsatzungenGemeinsam
 import AustrianLawLean.ZPO.Gebaerdensprachdolmetscher
 import AustrianLawLean.ZPO.Gesetzeskopf
+import AustrianLawLean.ZPO.Klage226
+import AustrianLawLean.ZPO.Klagsaenderung235
+import AustrianLawLean.ZPO.Klagsruecknahme237
 import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Kostenentscheidung48
 import AustrianLawLean.ZPO.Kostentragung40
 import AustrianLawLean.ZPO.Kostenzinsen54a
 import AustrianLawLean.ZPO.Nebenintervention
 import AustrianLawLean.ZPO.Parteienvortraege176
+import AustrianLawLean.ZPO.ProtokollWiderspruch210
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.ZPO.Prozessfaehigkeitsmangel
 import AustrianLawLean.ZPO.Prozessleitung180
@@ -2484,6 +2507,9 @@ import AustrianLawLean.ZPO.SchriftsatzBeleidigung
 import AustrianLawLean.ZPO.SchriftsatzInhalt
 import AustrianLawLean.ZPO.SchriftsatzVerbesserung
 import AustrianLawLean.ZPO.Sicherheitsleistung56
+import AustrianLawLean.ZPO.Sitzungspolizei197
+import AustrianLawLean.ZPO.Strafen220
+import AustrianLawLean.ZPO.Streitanhaengigkeit232
 import AustrianLawLean.ZPO.Streitgenossenschaft
 import AustrianLawLean.ZPO.TagsatzungAnberaumung
 import AustrianLawLean.ZPO.TagsatzungErstreckung
@@ -2496,9 +2522,12 @@ import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.ZPO.Verfahrenshilfe69
 import AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
 import AustrianLawLean.ZPO.Verfahrenshilfeverlauf62
+import AustrianLawLean.ZPO.Vergleich204
 import AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171
+import AustrianLawLean.ZPO.Verhandlungsprotokoll207
 import AustrianLawLean.ZPO.VerhandlungsSchluss193
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
+import AustrianLawLean.ZPO.Wiedereroeffnung194
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Zustellungsbevollmaechtigter
 import AustrianLawLean.ZPO.ZustellungZivilprozess

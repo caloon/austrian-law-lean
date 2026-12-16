@@ -10,10 +10,9 @@ entfernt, damit sie nichts vortäuschen) geprüft:
 * Der Rumpf verwendet einen der Parameter, und zwar, wenn es einen gibt, einen Parameter, der nicht vom Typ `String`
   ist (der Wert, nicht nur der Titel). So hilft `def formularText (_x : Unit) : String := "hand"` nicht.
 * Eine `#eval`-Zeile ruft `formularText` mit einem Wert auf (mindestens ein Argument, das kein String-Literal ist).
-* Bestehende Altfälle (`ALT_BESTAND`) mit parameterlosem `formularText` sind geduldet, dürfen aber nicht wachsen. Wird
-  ein Altfall umgestellt (oder aus `site/pruefungen.json` gestrichen), meldet das Gate „Bestand kann gesenkt werden“
-  und bricht ab (Ausgang 1), damit ein umgestellter Altfall nicht unbemerkt zurückfällt: Eintrag aus `ALT_BESTAND`
-  streichen.
+* `ALT_BESTAND` (Altfälle mit parameterlosem `formularText`) ist seit 16. 12. 2026 leer (alle umgestellt, #903) und darf
+  nicht wachsen. Stünde dort ein Eintrag, der umgestellt oder aus `site/pruefungen.json` gestrichen wurde, meldete das Gate
+  „Bestand kann gesenkt werden“ und bräche ab (Ausgang 1): Eintrag streichen.
 
 Grenzen (kleiner Fix, kein Beweis): Das Gate prüft die Form, nicht, ob jeder Satz des Textes zum Wert passt; das
 sichern die Gegenbeispiele und der Schnappschuss (`verify/check_snapshots.sh`). Wer das Gate absichtlich umgeht
@@ -35,13 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Bestehende Prüfungsseiten von vor #903 mit parameterlosem `def formularText : String :=`.
-# Neue Seiten dürfen hier nicht eingetragen werden; umgestellte Seiten sind zu streichen.
-ALT_BESTAND: frozenset[str] = frozenset({
-    "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
-    "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
-    "AustrianLawLean/Pruefungen/Rechnung.lean",
-    "AustrianLawLean/Pruefungen/Vereinsstatuten.lean",
-})
+# Alle Altfälle wurden umgestellt (Bestand 0); neue Seiten dürfen hier nicht eingetragen werden.
+ALT_BESTAND: frozenset[str] = frozenset()
 
 DEF_RE = re.compile(r"(?m)^[ \t]*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*def\s+formularText\b")
 OEFFNER, SCHLIESSER = "([{⟨⦃", ")]}⟩⦄"

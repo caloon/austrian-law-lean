@@ -81,7 +81,7 @@ def lage : Lage := { titelAlterMonate := some 19, schuldnerZahltNichtGanz := tru
 /-- Die Eingaben für die Höhe bei 400 Euro Titel (Höchstbetrag 2026). -/
 def bem400 : Bemessung :=
   { hoechst := hoechstbetrag2026, alterMonate := miaMonate, beantragt := 40000, titelbetrag := 40000,
-    gesetzlich := 40000 }
+    gesetzlich := 40000, begehrt := none }
 
 /-- Teil 1: Mia hat Anspruch, der Grund ist § 3, der Vorschuss beträgt 400 Euro. -/
 theorem mia_titelvorschuss :

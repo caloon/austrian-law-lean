@@ -73,8 +73,8 @@ structure Gesellschafteranspruch where
   faelligAm : Datum
   /-- Dauer der kürzeren Verjährung des Anspruchs gegen die Gesellschaft in Monaten, falls er einer kürzeren Verjährung unterliegt. -/
   kuerzereVerjaehrungMonate : Option Nat := none
-  /-- Beginn der kürzeren Verjährung nach den für den Anspruch gegen die Gesellschaft geltenden Regeln, falls bekannt. -/
-  beginnGegenGesellschaft : Option Datum := none
+  /-- Beginn der kürzeren Verjährung nach den für den Anspruch gegen die Gesellschaft geltenden Regeln, falls bekannt. Pflichtfeld; `none`: nicht erheblich. Bei `kuerzereVerjaehrungMonate = some k` mit `k < 60` und `none` entscheidet `endeDerVerjaehrung` allein nach Lesart B (Beginn nach Abs 2 und 3), nicht `offen`. -/
+  beginnGegenGesellschaft : Option Datum
 
 /-- § 159 Abs 2 und 3: Die Verjährung beginnt mit dem Ende des Tages, an dem die Auflösung in das Firmenbuch eingetragen wird; wird der Anspruch gegen die Gesellschaft erst nach der Eintragung fällig, mit dem Zeitpunkt der Fälligkeit.
     Beide Zeitpunkte werden als Kalendertag gerechnet (Annahme).
@@ -84,7 +84,7 @@ def verjaehrungsbeginn (eintragung faellig : Datum) : Datum :=
   if Datum.lt eintragung faellig then faellig else eintragung
 
 /-- § 159 Abs 1: Das Ende der Verjährung der Ansprüche gegen einen Gesellschafter: fünf Jahre nach dem Beginn, sofern nicht der Anspruch gegen die Gesellschaft einer kürzeren Verjährung unterliegt; dann zwei Lesarten (kürzere Dauer ab dem Beginn nach Abs 2 und 3, oder kürzere
-    Verjährung mit dem Beginn gegen die Gesellschaft), zwischen denen das Ende `offen` ist. `none`, wenn die Auflösung noch nicht eingetragen ist (die Verjährung hat nach § 159 nicht begonnen).
+    Verjährung mit dem Beginn gegen die Gesellschaft), zwischen denen das Ende `offen` ist (bei `beginnGegenGesellschaft = none` und `k < 60` gilt allein Lesart B). `none`, wenn die Auflösung noch nicht eingetragen ist (die Verjährung hat nach § 159 nicht begonnen).
     @key p159/abs1 -/
 def endeDerVerjaehrung (a : Gesellschafteranspruch) : Option Ende :=
   match a.aufloesungEingetragenAm with
@@ -122,7 +122,7 @@ theorem nachhaftung_beginn_beispiele :
     verjaehrungsbeginn ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = ⟨2027, 3, 15⟩ := by decide
 
 /-- Beispiel: Eintragung am Montag, 15. 3. 2027, Fälligkeit davor. -/
-def beispielFrueh : Gesellschafteranspruch := { aufloesungEingetragenAm := some ⟨2027, 3, 15⟩, faelligAm := ⟨2027, 1, 1⟩ }
+def beispielFrueh : Gesellschafteranspruch := { aufloesungEingetragenAm := some ⟨2027, 3, 15⟩, faelligAm := ⟨2027, 1, 1⟩, beginnGegenGesellschaft := none }
 
 /-- Grenzfall (§ 159 Abs 1 und 2, beidseitig): Eintragung am 15. 3. 2027, Ende am Montag, 15. 3. 2032: An diesem Tag nicht verjährt, am nächsten Tag verjährt; ein Tag vor dem Ende nicht verjährt. -/
 theorem grenzfall_fuenf_jahre :
