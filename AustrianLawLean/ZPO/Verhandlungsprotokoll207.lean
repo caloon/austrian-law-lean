@@ -55,7 +55,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Rechtsprechung:** OLG Linz RI0100143: Die Parteienunterschrift ist Voraussetzung der prozessualen Wirksamkeit des Prozessvergleichs. OGH RS0037390 (2009, zu § 213 mit § 209 gelesen): Die Unterschrift der Parteien auf dem Verhandlungsprotokoll ist erwünscht, aber kein Gültigkeitserfordernis.
 
-**Modell:** `unterschriftErforderlich` verlangt die Parteiunterschrift nur beim Vergleich (`besteht`), sonst regelt § 209 Abs 3 sie nicht (`nichtGeregelt`); `vergleichProzessualWirksam` hält fest, dass ohne Parteiunterschrift die Wirksamkeit ausgeschlossen ist. Die beiden Aussagen betreffen verschiedene Gegenstände (Vergleich gegen Protokoll insgesamt); der Rechtssatz RS0037390 ist deshalb nur als Spannung zur Kenntnis genommen (`parteiunterschrift_vergleich_und_protokoll`).
+**Modell:** `unterschriftErforderlich` verlangt die Parteiunterschrift nur beim Vergleich (`besteht`), sonst regelt § 209 Abs 3 sie nicht (`Prozessfaehigkeit.Ausgang.nichtGeregelt`); `vergleichProzessualWirksam` hält fest, dass ohne Parteiunterschrift die Wirksamkeit ausgeschlossen ist. Die beiden Aussagen betreffen verschiedene Gegenstände (Vergleich gegen Protokoll insgesamt); der Rechtssatz RS0037390 ist deshalb nur als Spannung zur Kenntnis genommen (`parteiunterschrift_vergleich_und_protokoll`).
 
 **Wortlautfragen:**
 
