@@ -178,8 +178,9 @@ tools/git_einrichten.sh --pruefen   # ist er eingerichtet?
 Ohne Einrichtung nimmt git den Textmerge. Der gibt Konflikte und hat schon einmal still Felder
 benachbarter Einträge vertauscht. Ändern beide Seiten dasselbe Feld eines Eintrags verschieden, meldet der Treiber den Konflikt
 mit Eintrag und allen drei Werten und setzt Marker in die Datei; das löst man von Hand. Beim Rebase ist „eigen“ der
-Zielzweig. Der Merge-Knopf auf GitHub kennt den Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den
-Branch mergt.
+Zielzweig. Der Merge-Knopf auf GitHub kennt die Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den
+Branch mergt. Textkonflikte in `AustrianLawLean.lean` und `site/module.md`: eine Seite nehmen
+(`git checkout --theirs -- AustrianLawLean.lean site/module.md`), dann `python3 tools/module_erzeugen.py`, `git add`, committen.
 
 ## Quellen und Lizenzen
 

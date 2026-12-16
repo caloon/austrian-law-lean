@@ -60,7 +60,7 @@ Keine in diesem Modul. Das Verhältnis von Art 68 zum Elementarunterricht nach A
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 68 St. Germain: Erleichterungen für den Volksschulunterricht in der Minderheitensprache bei „verhältnismäßig beträchtlicher Zahl“ (Wertung mit Offen-Ausgang, keine gelesene Zahl), Deutsch als Pflichtgegenstand, angemessener Teil öffentlicher Mittel | `schwelle_offen_nie_anspruch`, `erleichterungen_genau_bei_schwelle`, `ergebnis_nur_erleichterungen`, `anzahl_offen_nie_gesichert`, `art68_herleitbar`
+-- Modultabelle: Art 68 St. Germain: Erleichterungen für den Volksschulunterricht in der Minderheitensprache (Schwelle: „verhältnismäßig beträchtliche Zahl“, Wertung mit Offen-Ausgang, keine gelesene Zahl), Deutsch als Pflichtgegenstand, angemessener Teil öffentlicher Mittel | `schwelle_offen_nie_anspruch`, `erleichterungen_genau_bei_schwelle`, `ergebnis_nur_erleichterungen`, `anzahl_offen_nie_gesichert`, `art68_herleitbar`
 
 namespace AustrianLawLean.StVStGermain.Volksschule
 

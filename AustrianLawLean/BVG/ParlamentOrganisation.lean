@@ -95,7 +95,7 @@ Abgefragt am 15. Dezember 2026 (OGH, `ris.py judikatur`, je Artikel): Art 30 ein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 30 bis 35 B-VG, Bausteine für Art 50d, 51d, 52a, 52b, 55: Quorum „Hälfte anwesend, zwei Drittel“ für Geschäfts- und Informationsordnung (`quorumBeiderKammern`), Öffentlichkeit, sachliche Immunität der Berichte (OGH RS0113402, RS0053366, RS0125193), Wahl der Bundesratsmitglieder (zweitstärkste Partei, Los), Änderung von Art 34 und 35 (vier Länder), Veröffentlichungspflicht, Unterausschüsse | `quorum_braucht_nationalrat`, `quorum_braucht_bundesrat`, `geschaeftsordnung_strenger_als_einfach`, `bericht_beispiele`, `zweitstaerkste_beispiele`, `aenderung_grenzen`, `unterausschuss_beispiele`
+-- Modultabelle: Art 30 bis 35 B-VG, Bausteine für Art 50d, 51d, 52a, 52b, 55: Quorum ‚Hälfte anwesend, zwei Drittel‘ für Geschäfts- und Informationsordnung (`quorumBeiderKammern`), Öffentlichkeit, sachliche Immunität der Berichte (OGH RS0113402, RS0053366, RS0125193), Wahl der Bundesratsmitglieder (zweitstärkste Partei, Los), Änderung von Art 34 und 35 (vier Länder), Veröffentlichungspflicht, Unterausschüsse | `quorum_braucht_nationalrat`, `quorum_braucht_bundesrat`, `geschaeftsordnung_strenger_als_einfach`, `bericht_beispiele`, `zweitstaerkste_beispiele`, `aenderung_grenzen`, `unterausschuss_beispiele`
 
 namespace AustrianLawLean.BVG.ParlamentOrganisation
 

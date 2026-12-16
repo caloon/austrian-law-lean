@@ -75,7 +75,7 @@ class Kopfzeile(unittest.TestCase):
         self.assertIn("-- Modultabelle-Zeile: " + roh, (self.w / "AustrianLawLean/ABGB/B.lean").read_text(encoding="utf-8"))
         me.schreiben(self.w)
         md = (self.w / me.TABELLE).read_text(encoding="utf-8")
-        self.assertEqual([x for x in md.splitlines() if x.startswith("| [")], [z, roh])
+        self.assertEqual([x for x in md.splitlines() if x.startswith("| [")], [roh, z])   # nach dem ersten Link
         self.assertTrue(md.endswith("\nEin Absatz.\n"))
         self.assertEqual(me.pruefen(self.w), [])
         lean = (self.w / me.WURZEL).read_text(encoding="utf-8")
@@ -87,6 +87,13 @@ class Kopfzeile(unittest.TestCase):
         self.assertTrue(any("mehr als eine Zeile" in f for f in me.pruefen(self.w)))
         self.a.write_text("-- Modultabelle-Zeile: | [`X.lean`](AustrianLawLean/X.lean) | a | b |\n", encoding="utf-8")
         self.assertTrue(any("Link auf die Datei" in f for f in me.pruefen(self.w)))
+        self.a.write_text("-- Modultabelle-Zeile: | [`ABGB/A.lean`](AustrianLawLean/ABGB/A.lean) | a | b | c |\n",
+                          encoding="utf-8")
+        self.assertTrue(any("genau drei Spalten" in f for f in me.pruefen(self.w)))
+        self.a.write_text("def x := 1\n  -- Modultabelle: a | b\n", encoding="utf-8")
+        self.assertTrue(any("eingerückt" in f for f in me.pruefen(self.w)))
+        self.a.write_text("-- Modultabelle: ZUORDNEN | b\n", encoding="utf-8")
+        self.assertTrue(any("ZUORDNEN" in f for f in me.pruefen(self.w)))
 
     def test_pruefen_veraltet(self):
         me.schreiben(self.w)
@@ -123,6 +130,39 @@ class Treiber(unittest.TestCase):
         self.assertEqual(erg, md([z("A", "a2"), z("B", "b"), z("C", "c"), z("D", "d")], "Text.\nMehr.\n"))
         rc, erg = self.mergen("site/module.md", o, md([z("A", "x"), z("B", "b")]), md([z("A", "y"), z("B", "b")]))
         self.assertEqual(rc, 1)
+
+
+class GleicheReihenfolge(unittest.TestCase):
+    """Treiber und Erzeuger ordnen gleich, auch eine Verzeichniszeile: zwei Branches mit je neuen Modulen, gemergt vom
+    Treiber, ergeben genau die erzeugte Tabelle."""
+
+    def test_treiber_wie_erzeuger(self):
+        with tempfile.TemporaryDirectory() as d:
+            w = Path(d)
+            (w / "AustrianLawLean" / "Grundlagen").mkdir(parents=True)
+            (w / "site").mkdir()
+            g = w / "AustrianLawLean" / "Grundlagen"
+            (g / "Bundesland.lean").write_text("-- Modultabelle-Zeile: | [`Grundlagen/`](AustrianLawLean/Grundlagen) | alles | `x` |\n",
+                                               encoding="utf-8")
+            (g / "Abgaben.lean").write_text("-- Modultabelle: a | `a`\n", encoding="utf-8")
+            me.schreiben(w)
+            basis = {n: (w / n).read_text(encoding="utf-8") for n in (me.WURZEL, me.TABELLE)}
+            (g / "Aaa.lean").write_text("-- Modultabelle: neu1 | `n1`\n", encoding="utf-8")
+            me.schreiben(w)
+            eins = {n: (w / n).read_text(encoding="utf-8") for n in (me.WURZEL, me.TABELLE)}
+            (g / "Aaa.lean").unlink()
+            (g / "Zzz.lean").write_text("-- Modultabelle: neu2 | `n2`\n", encoding="utf-8")
+            me.schreiben(w)
+            zwei = {n: (w / n).read_text(encoding="utf-8") for n in (me.WURZEL, me.TABELLE)}
+            (g / "Aaa.lean").write_text("-- Modultabelle: neu1 | `n1`\n", encoding="utf-8")
+            for n in (me.WURZEL, me.TABELLE):
+                with tempfile.TemporaryDirectory() as d2:
+                    pf = [Path(d2) / x for x in ("o", "a", "b")]
+                    for p_, x in zip(pf, (basis[n], eins[n], zwei[n])):
+                        p_.write_text(x, encoding="utf-8")
+                    self.assertEqual(me.treiber(*map(str, pf), n), 0)
+                    (w / n).write_text(pf[1].read_text(encoding="utf-8"), encoding="utf-8")
+            self.assertEqual(me.pruefen(w), [])
 
 
 class Nachziehen(unittest.TestCase):

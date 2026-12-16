@@ -16,7 +16,7 @@
 #    Kontrolle selbst kaputt und würde sonst still als „abgelehnt“ gelten. Voraussetzung: `lake build AustrianLawLean` ist durch.
 # 2. Außerhalb von Lean, ohne Netz: ein erfundenes Zitat muss tools/zitate.py melden (Normtext als Fixture, kein RIS-Zugriff);
 #    in einer Kopie des Projekts (Temp-Verzeichnis, KEINE Projektdatei wird geändert) muss verify/check_sources.sh `native_decide`,
-#    ein nicht importiertes Modul, eine Modultabelle, die nicht neu erzeugt wurde, eine Dokumentnummer ohne Eintrag im Stand (stand/), ein altes stand.json, eine Norm in der Datei eines anderen Gesetzes, eine stille `Wertung := .ja` und eine neue
+#    ein nicht importiertes Modul, eine Modultabelle, die nicht neu erzeugt wurde oder noch ZUORDNEN enthält, eine Dokumentnummer ohne Eintrag im Stand (stand/), ein altes stand.json, eine Norm in der Datei eines anderen Gesetzes, eine stille `Wertung := .ja` und eine neue
 #    `Bool := true`-Voreinstellung ablehnen, und der Bau der Webseite (wie verify/check_links.sh) einen Verweis ins Leere.
 #
 # Für die Gegenprobe (Mutationstest) gibt es zwei Umgebungsvariablen: NEGATIV_DIR (anderes Verzeichnis mit Kontrollen statt
@@ -141,6 +141,10 @@ EOF
   sed -i 's/^-- Modultabelle: /-- Modultabelle: geändert, ohne neu zu erzeugen, /' "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "check_sources.sh: Modultabelle nicht neu erzeugt" "site/module.md entspricht nicht der erzeugten Fassung" "$?" "$TMP/aus.txt"; zurueck
+
+  sed -i 's/^-- Modultabelle: .* | /-- Modultabelle: ZUORDNEN | /' "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "check_sources.sh: Modultabelle mit ZUORDNEN" "enthält noch den Platzhalter ZUORDNEN" "$?" "$TMP/aus.txt"; zurueck
 
   printf '\n-- zitiert NOR99999999\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1

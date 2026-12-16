@@ -45,7 +45,7 @@ Spruch: Der Revision wird nicht Folge gegeben; es bleibt bei der Stattgebung des
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Praxisfall 18: OGH 6 Ob 246/10k (Ausschlusskriterium „Vollendung des 55. Lebensjahres“ bei der Vertragsarztstelle, § 17 Abs 1 iVm § 20 Abs 3 GlBG) | `ausschlusskriterium_erfuellt`, `tatbestand_wie_entschieden`, `gegenstueck_ohne_wertung_der_eignung`, `beweislast_wie_entschieden`
+-- Modultabelle: Praxisfall 18: OGH 6 Ob 246/10k (Ausschlusskriterium ‚Vollendung des 55. Lebensjahres‘ bei der Vertragsarztstelle, § 17 Abs 1 iVm § 20 Abs 3 GlBG) | `ausschlusskriterium_erfuellt`, `tatbestand_wie_entschieden`, `gegenstueck_ohne_wertung_der_eignung`, `beweislast_wie_entschieden`
 
 namespace AustrianLawLean.Praxisfaelle.GlBGAlter55
 

@@ -101,7 +101,8 @@ die Fragen.
    nächsten freien Nummer `M` darin; im Text auf andere Fälle ebenso verweisen („siehe Fall 6.3“).
    **Keine Namen echter Privatpersonen** (AGENTS.md 4.12), auch nicht aus Quellen: Rollen (Mieterin,
    Dienstgeber) oder Person A, Person B bzw. Kläger 1, Kläger 2.
-6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten).
+6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten). Gemeint ist in dieser Datei immer diese Paketdatei für den
+   Hauptagenten; das frühere Verzeichnis `uebergaben/` für Pakete in eigenen Branches gibt es nicht mehr.
 
 ## Regeln für paralleles Arbeiten
 
@@ -145,7 +146,7 @@ die Fragen.
   (`verify/check_sources.sh` verlangt den Registereintrag; `tools/zitate.py` prüft Zitate auch gegen
   das Register).
 
-## Übergabedatei `paket/AP<nn>.json`
+## Übergabedatei `paket/AP<nn>.json` (Paketdatei, nicht `uebergaben/`)
 
 ```json
 {

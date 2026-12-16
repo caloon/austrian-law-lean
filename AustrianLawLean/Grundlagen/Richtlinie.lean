@@ -54,7 +54,7 @@ Ergebnisse. Es wird dort von Hand gesetzt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Richtlinien neben dem Gesetz: Fundstelle (`Stelle`), `Verhaeltnis` und `Beurteilung` „nach Gesetz / nach Richtlinie“ (reine Logik, keine Norm; Grundlage `Grundlagen.Auslegungsquellen`) | `aus_ohne_regelung`, `aus_ohne_regelung_nicht_deckt`, `aus_deckt_iff`, `aus_enger_iff`, `aus_weiter_iff`, `aus_nicht_weiter_iff`, `stelle_ohne_rang`, `stelle_bindet_nicht`
+-- Modultabelle: Richtlinien neben dem Gesetz: Fundstelle (`Stelle`), `Verhaeltnis` und `Beurteilung` ‚nach Gesetz / nach Richtlinie‘ (reine Logik, keine Norm; Grundlage `Grundlagen.Auslegungsquellen`) | `aus_ohne_regelung`, `aus_ohne_regelung_nicht_deckt`, `aus_deckt_iff`, `aus_enger_iff`, `aus_weiter_iff`, `aus_nicht_weiter_iff`, `stelle_ohne_rang`, `stelle_bindet_nicht`
 
 namespace AustrianLawLean.Grundlagen.Richtlinie
 

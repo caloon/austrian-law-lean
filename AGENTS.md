@@ -339,7 +339,10 @@ prüfbar und aussagekräftig** ist:
      Nach einem Textmerge warnt es und wendet die Änderungen der anderen Seite je Eintrag auf die eigene Fassung an
      (`tools/stand_daten.py nachmergen`).
      Der Treiber greift auch in Branches von vor seiner Einführung (`info/attributes` und eine Kopie im gemeinsamen
-     git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub. **Rebase und Cherry-pick:** Dort ist „eigen“ in Markern und
+     git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub. **Merge-Knopf auf GitHub:** Er kennt keinen der Treiber.
+     Textkonflikte in `AustrianLawLean.lean` und `site/module.md` löst man lokal: eine Seite nehmen
+     (`git checkout --theirs -- AustrianLawLean.lean site/module.md`), dann `python3 tools/module_erzeugen.py`, `git add`,
+     committen. **Rebase und Cherry-pick:** Dort ist „eigen“ in Markern und
      Meldungen der Zielzweig (beim Rebase eines Paket-Branches also main) und „andere“ der übertragene Commit.
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
      Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.

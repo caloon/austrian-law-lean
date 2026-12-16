@@ -5,7 +5,7 @@ Beide Dateien sind eingecheckt, aber nie von Hand zu ändern:
 
 * `AustrianLawLean.lean` importiert jede Datei unter `AustrianLawLean/`, alphabetisch.
 * `site/module.md` (Quelle der Inhaltsseiten der Webseite, `site/build.py`) ist die Tabelle der Module, alphabetisch nach
-  Datei, danach der Fließtext aus `site/module-text.md`. Die Zeile eines Moduls steht in der Datei des Moduls, direkt
+  dem ersten Link der Zeile (der Datei; bei einer ganzen Zeile ihrem Ziel), danach der Fließtext aus `site/module-text.md`. Die Zeile eines Moduls steht in der Datei des Moduls, direkt
   unter dem Modulkopf (`/-! … -/`), als Zeilenkommentar:
 
       -- Modultabelle: §§ 366, 367 ABGB, vier Rechtssätze des OGH | `nemo_plus`, `vom_dieb`
@@ -55,6 +55,7 @@ TABELLENKOPF = "| Datei | Bestimmungen | Beispiele für Sätze |\n|---|---|---|\
 
 KURZ = re.compile(r"^-- Modultabelle: (.*\S)\s*$", re.M)
 ROH = re.compile(r"^-- Modultabelle-Zeile: (\| .*\|)\s*$", re.M)
+JEDE = re.compile(r"^[ \t]*--[ \t]*Modultabelle.*$", re.M)   # auch eingerückt oder verschrieben: dann Fehler
 ERSTER_LINK = re.compile(r"^\| \[`[^`]+`\]\((AustrianLawLean/[^)]*)\)")
 STANDARD = re.compile(r"^\| \[`([^`]+)`\]\(AustrianLawLean/([^)]+)\) \| (.*?) \| (.*) \|$")
 
@@ -81,6 +82,9 @@ def wurzel_text(wurzel: Path) -> str:
 def zeile_aus_kopf(pfad: str, text: str) -> str | None:
     """Die Tabellenzeile eines Moduls aus seiner Datei, None ohne Zeile. Fehler bei zwei Zeilen oder falscher Form."""
     kurz, roh = KURZ.findall(text), ROH.findall(text)
+    if len(JEDE.findall(text)) != len(kurz) + len(roh):
+        raise Fehler(f"{pfad}: Zeile „-- Modultabelle“ eingerückt oder nicht in der Form `-- Modultabelle: … | …` bzw. "
+                     "`-- Modultabelle-Zeile: | … | … | … |` (am Zeilenanfang)")
     if len(kurz) + len(roh) > 1:
         raise Fehler(f"{pfad}: mehr als eine Zeile „-- Modultabelle“")
     if kurz:
@@ -96,12 +100,15 @@ def zeile_aus_kopf(pfad: str, text: str) -> str | None:
         ziel = m.group(1) if m else ""
         if not m or not (ziel == pfad or pfad.startswith(ziel.rstrip("/") + "/")):
             raise Fehler(f"{pfad}: „-- Modultabelle-Zeile:“ muss mit einem Link auf die Datei oder ihr Verzeichnis beginnen")
+        if len(roh[0].removeprefix("| ").removesuffix(" |").split(" | ")) != 3:
+            raise Fehler(f"{pfad}: „-- Modultabelle-Zeile:“ braucht genau drei Spalten (Datei | Bestimmungen | Sätze)")
         return roh[0]
     return None
 
 
 def tabelle_text(wurzel: Path) -> str:
-    zeilen, fehler = [], []
+    """Die Tabelle, sortiert nach dem ersten Link jeder Zeile (wie der Merge-Treiber, `_zeilen_nach_datei`)."""
+    nach_link, fehler = {}, []
     for m in module(wurzel):
         try:
             z = zeile_aus_kopf(m, (wurzel / m).read_text(encoding="utf-8"))
@@ -109,9 +116,13 @@ def tabelle_text(wurzel: Path) -> str:
             fehler.append(str(e))
             continue
         if z:
-            zeilen.append(z)
+            k = ERSTER_LINK.match(z).group(1)
+            if k in nach_link:
+                fehler.append(f"{m}: zwei Zeilen mit demselben ersten Link {k}")
+            nach_link[k] = z
     if fehler:
         raise Fehler("\n".join(fehler))
+    zeilen = [nach_link[k] for k in _sortiert(nach_link)]
     text = (wurzel / TEXT).read_text(encoding="utf-8") if (wurzel / TEXT).exists() else ""
     return KOPF_MD + "\n" + TABELLENKOPF + "".join(z + "\n" for z in zeilen) + ("\n" + text if text.strip() else "")
 

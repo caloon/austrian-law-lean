@@ -48,6 +48,8 @@ def paket(repo: Path, name: str, nor: str, modul: str, bestehend: str, treiber: 
     sh(repo, "git", "checkout", "-q", "-b", name, "main")
     (repo / "AustrianLawLean" / "ABGB" / f"{modul}.lean").write_text(
         f"/-!\n# {modul}\n\n{nor}\n-/\n\n-- Modultabelle: § {name} ABGB | `satz_{name}`\n", encoding="utf-8")
+    (repo / "AustrianLawLean" / "Grundlagen" / f"{modul}Hilfe.lean").write_text(   # zweites neues Modul, neben der Verzeichniszeile
+        f"/-!\n# {modul}Hilfe\n-/\n\n-- Modultabelle: Hilfe {name} | `hilfe_{name}`\n", encoding="utf-8")
     s = stand_daten.laden(repo)
     s["normen"].append({"kurz": "ABGB", "gesetzesnummer": "10001622", "art": "§", "nummer": name, "dokumentnummer": nor,
                         "hash": "sha256:" + "0" * 64, "hash_art": "norm-text-v1", "hash_stand": "2026-12-15",
@@ -173,8 +175,10 @@ def lauf(reihenfolge: list[str], treiber: bool = False) -> tuple:
             if r.returncode != 0 or not treiber:
                 r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
                 pruefe(r.returncode == 0, f"--nach-merge {b}: {r.stdout}{r.stderr}")
-            else:
-                r = sh(repo, "python3", "tools/module_erzeugen.py")   # nach einem Merge ohne Konflikt: erzeugen
+            else:   # Merge-Treiber, ohne Konflikt: die gemergten Dateien sind schon wie erzeugt
+                p = sh(repo, "python3", "tools/module_erzeugen.py", "--pruefen", ok=False)
+                pruefe(p.returncode == 0, f"nach konfliktfreiem Merge von {b} mit Treiber --pruefen grün: {p.stdout[-400:]}")
+                r = sh(repo, "python3", "tools/module_erzeugen.py")
                 sh(repo, "git", "add", "-A", "AustrianLawLean.lean", "site/module.md")
             pruefe(stand_daten.laden(repo) is not None, "Stand gültig")
             offen = sh(repo, "git", "diff", "--name-only", "--diff-filter=U").stdout.split()
@@ -193,7 +197,9 @@ def lauf(reihenfolge: list[str], treiber: bool = False) -> tuple:
         pruefe({"AustrianLawLean/ABGB/TestPaketA.lean", "AustrianLawLean/ABGB/TestPaketB.lean"}
                <= set(nors["NOR40070099"]["dateien"]), "bestehende Norm: dateien beider Pakete")
         pruefe(s.get("stand") == "2026-12-22", f"Kopfdaten: das spätere Datum ({s.get('stand')})")
-        pruefe(sum("TestPaketA" in x for x in z[1]) == 1 and sum("TestPaketB" in x for x in z[1]) == 1, "Importe je einmal")
+        pruefe(all(f"import AustrianLawLean.{m}" in z[1] for m in ("ABGB.TestPaketA", "ABGB.TestPaketB",
+                                                                   "Grundlagen.TestPaketAHilfe", "Grundlagen.TestPaketBHilfe")),
+               "Importe aller vier neuen Module")
         pruefe(sum("TestPaketA.lean" in x for x in z[2]) == 1 and sum("TestPaketB.lean" in x for x in z[2]) == 1,
                "Tabellenzeilen je einmal")
         r = sh(repo, "python3", "tools/module_erzeugen.py", "--pruefen", ok=False)

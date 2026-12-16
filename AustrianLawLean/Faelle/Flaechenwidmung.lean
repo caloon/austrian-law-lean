@@ -63,7 +63,7 @@ Rechtsprechung: VwGH Ro 2025/13/0042 (26. 2. 2026), Rechtssatz 4 (`ECLI:AT:VWGH:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fiktiver Fall „Darf ich auf meinem Grundstück bauen?“ in einer Salzburger Gemeinde mit Zahlen (Widmung, Befristung, Vorbehaltsfläche, Infrastruktur-Bereitstellungsbeitrag) | `teil_a_gartenhaus`, `teil_b_beitrag`, `teil_c_befristung`, `teil_d_vorbehalt`, `teil_d_bauen`
+-- Modultabelle: Fiktiver Fall ‚Darf ich auf meinem Grundstück bauen?‘ in einer Salzburger Gemeinde mit Zahlen (Widmung, Befristung, Vorbehaltsfläche, Infrastruktur-Bereitstellungsbeitrag) | `teil_a_gartenhaus`, `teil_b_beitrag`, `teil_c_befristung`, `teil_d_vorbehalt`, `teil_d_bauen`
 
 namespace AustrianLawLean.Faelle.Flaechenwidmung
 
