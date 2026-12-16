@@ -293,11 +293,14 @@ prüfbar und aussagekräftig** ist:
      `--uebergabe-schreiben`) gibt es nicht mehr: Der Stand mergt je Eintrag, die erzeugten Dateien mergt der Treiber
      `merge=erzeugt` (Importe als Menge, Tabellenzeilen je Modul); danach `python3 tools/module_erzeugen.py`.
      **Branches von vor der Umstellung** (Tabelle von Hand, Import von Hand, Übergabedatei): nach `git merge`
-     `python3 tools/integrieren.py --nach-merge`. Es wendet die Änderungen des Branches an `site/module.md` (neue und
+     `python3 tools/integrieren.py --nach-merge`, in beiden Richtungen (alter Branch in main oder, wie im PR-Verfahren,
+     `git merge origin/main` im alten Branch), auch wenn der Merge ohne Konflikt durchging: Sonst gehen Zeilen von Modulen
+     ohne `-- Modultabelle` beim Erzeugen still verloren. Der Treiber `merge=erzeugt` endet deshalb mit Konflikt, wenn eine
+     Seite die Tabelle noch von Hand pflegt. `--nach-merge` wendet die Änderungen des Branches an `site/module.md` (neue und
      geänderte Zeilen, gegen die Merge-Basis) auf die Köpfe seiner Module an, seine Änderungen am Fließtext auf
      `site/module-text.md`, nimmt Zeilen aus seinen Übergabedateien für Module ohne Zeile, entfernt `uebergaben/` und
      erzeugt beide Dateien. Eine Zeile, die beide Seiten verschieden geändert haben, meldet es als Konflikt (im Kopf bleibt
-     die eigene). Ohne Merge (etwa ein alter Stand in einer Kopie): `python3 tools/module_erzeugen.py --uebernehmen <alte site/module.md>`
+     die der neuen Seite). Ohne Merge (etwa ein alter Stand in einer Kopie): `python3 tools/module_erzeugen.py --uebernehmen <alte site/module.md>`
      schreibt fehlende Zeilen in die Köpfe.
    * **Rechtsstand je Gesetz (`stand/`, seit 16. 12. 2026):** Statt eines `stand.json` liegt der Stand in `stand/`:
      `kopf.json` (Stichtag `stand`, `geprueft`, `offen`, …), je Gesetz `<Kurz>-<Gesetzesnummer>.json` mit `land` (bei
@@ -308,8 +311,8 @@ prüfbar und aussagekräftig** ist:
      `python3 tools/stand_daten.py pruefen` (auch in `verify/check_sources.sh`) prüft Format und Zuordnung, `ordnen`
      verschiebt falsch abgelegte Einträge, `zusammen` gibt den ganzen Stand als ein JSON aus.
      **Zweige von vor der Umstellung** (noch mit `stand.json`): Der Merge endet mit einem Konflikt auf `stand.json`
-     (bei uns gelöscht, im Zweig geändert). `python3 tools/integrieren.py --nach-merge` (oder `python3 tools/stand_daten.py
-     nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
+     (bei uns gelöscht, im Zweig geändert; mergt man main in den alten Zweig, umgekehrt). `python3 tools/integrieren.py --nach-merge` (oder, nur für den alten
+     Zweig in main, `python3 tools/stand_daten.py nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
      Merge-Treibers auf `stand/` an und entfernt `stand.json`; was main seither geändert hat, bleibt. Bei einem echten
      Konflikt stehen Marker in der Datei: von Hand lösen, `python3 tools/stand_daten.py ordnen`, `git rm stand.json`,
      `git add stand`. **Nicht** `teilen`: Das schreibt `stand/` ganz aus dem `stand.json` des Zweigs neu und verliert

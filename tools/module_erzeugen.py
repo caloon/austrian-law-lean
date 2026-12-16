@@ -26,7 +26,9 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
         # Für Branches von vor der Umstellung (siehe AGENTS.md 3d); `tools/integrieren.py --nach-merge` ruft es auf.
     python3 tools/module_erzeugen.py --treiber %O %A %B %P
         # Merge-Treiber `merge=erzeugt` (tools/git_einrichten.sh): Importe als Menge, Tabellenzeilen je Datei
-        # dreiseitig, Fließtext wie git merge-file; Ergebnis in der Form des Erzeugers. Danach erzeugt
+        # dreiseitig, Fließtext wie git merge-file; Ergebnis in der Form des Erzeugers. Ist eine Seite noch eine von
+        # Hand gepflegte Tabelle (Branch von vor der Erzeugung), endet er mit Konflikt: Ihre Zeilen stehen in keinem
+        # Modulkopf, erst `tools/integrieren.py --nach-merge` schreibt sie dorthin. Danach erzeugt
         # `python3 tools/module_erzeugen.py` (oder das Gate) die Dateien ohnehin aus den gemergten Modulen.
 
 Das Skript braucht nur die Standardbibliothek (der Merge-Treiber läuft auch als Kopie im git-Verzeichnis).
@@ -251,9 +253,9 @@ def _kopf_setzen(pfad: Path, rel: str, zeile: str | None) -> None:
 
 
 def nachziehen(basis: str, zweig: str, wurzel: Path = ROOT, weitere: list[str] = ()) -> tuple[list[str], list[str]]:
-    """Merge eines Branches von vor der Erzeugung: dessen Änderungen an der von Hand gepflegten `site/module.md`
-    (Basis → Zweig; Quellen wie bei --uebernehmen) dreiseitig auf die Köpfe der Module und auf `site/module-text.md`
-    anwenden. `weitere`: Zeilen aus Übergabedateien des Zweigs (nur für Module ohne Zeile). (geändert, Konflikte)"""
+    """Merge eines Branches von vor der Erzeugung (in welcher Richtung auch immer: `zweig` ist die alte Seite, HEAD oder
+    MERGE_HEAD): dessen Änderungen an der von Hand gepflegten `site/module.md` (Basis → Zweig; Quellen wie bei
+    --uebernehmen) dreiseitig auf die Köpfe der Module und auf `site/module-text.md` anwenden. `weitere`: Zeilen aus Übergabedateien des Zweigs (nur für Module ohne Zeile). (geändert, Konflikte)"""
     zb, tb = zeilen_aus(basis, wurzel)
     zz, tz = zeilen_aus(zweig, wurzel)
     rb, rz = _zeilen_nach_datei("\n".join(zb)), _zeilen_nach_datei("\n".join(zz))
@@ -271,7 +273,8 @@ def nachziehen(basis: str, zweig: str, wurzel: Path = ROOT, weitere: list[str] =
             continue
         if ist not in (b, None) or (ist is None and b is not None and z is None):
             if ist is not None:
-                konflikte.append(f"{t}: Zeile auf beiden Seiten geändert; im Kopf bleibt die eigene, die des Branches: {z or '(entfernt)'}")
+                konflikte.append(f"{t}: Zeile auf beiden Seiten geändert; im Kopf bleibt die der neuen Seite, die der alten "
+                                 f"(von Hand gepflegten) Tabelle: {z or '(entfernt)'}")
             continue
         _kopf_setzen(wurzel / t, t, z)
         geaendert.append(t)
@@ -328,6 +331,11 @@ def _rest(text: str) -> str:
     return rest + "\n" if rest else ""
 
 
+def _von_hand(text: str) -> bool:
+    """Eine `site/module.md` von vor der Erzeugung: Tabellenzeilen, aber nicht der Kopf des Erzeugers."""
+    return bool(_zeilen_nach_datei(text)) and not text.startswith(KOPF_MD.split("\n", 1)[0])
+
+
 def treiber(o_pfad: str, a_pfad: str, b_pfad: str, name: str) -> int:
     O, A, B = (Path(x).read_text(encoding="utf-8") if Path(x).exists() else "" for x in (o_pfad, a_pfad, b_pfad))
     konflikte = []
@@ -344,6 +352,12 @@ def treiber(o_pfad: str, a_pfad: str, b_pfad: str, name: str) -> int:
                 konflikte.append(f"{name}: Zeile zu {k} auf beiden Seiten verschieden geändert (eigene behalten)")
             if w is not None:
                 zeilen.append(w)
+        for seite, t in (("eigene", A), ("andere", B)):
+            if _von_hand(t):
+                # Branch von vor der Erzeugung: seine Zeilen stehen nur hier, nicht in den Modulköpfen. Das Erzeugen danach
+                # würde sie still verwerfen; daher Konflikt, den `tools/integrieren.py --nach-merge` löst
+                konflikte.append(f"{name}: die {seite} Seite ist eine von Hand gepflegte Tabelle (Branch von vor der "
+                                 "Erzeugung); `python3 tools/integrieren.py --nach-merge` schreibt ihre Zeilen in die Modulköpfe")
         ro, ra, rb = _rest(O), _rest(A), _rest(B)
         rest, k_ = _drei(ro, ra, rb)
         if k_:
