@@ -3504,6 +3504,461 @@
       "dateien": [
         "AustrianLawLean/UGB/UeberwachungUebermittlungspflicht.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "376",
+      "dokumentnummer": "NOR40069981",
+      "hash": "sha256:6f25b812d2e2c60f573c993b86e2b0a07ebc12d4f8a67284110f1e948a132042",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/SchadenersatzWegenNichterfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "378",
+      "dokumentnummer": "NOR40069983",
+      "hash": "sha256:c46e34c3af48506ec9e83fca1917519dc8202455696c8ec2b802ef4c25618eba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/RuegeAliudAufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "379",
+      "dokumentnummer": "NOR40069984",
+      "hash": "sha256:b3390fbc2cae2e629a14bdbbc1c4ea8e28590d2801dd040fc10a124d0d9eb340",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/RuegeAliudAufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "381",
+      "dokumentnummer": "NOR40070000",
+      "hash": "sha256:d36f3a8bc65db43593da587ad8bbf67441c42e63e8e603ff2e36e28a65755b20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/RuegeAliudAufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "383",
+      "dokumentnummer": "NOR40070001",
+      "hash": "sha256:e77d64938fe1e2e75f08f68303f205e16b25ee603c8088c287c0d62573af3969",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Kommissionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "384",
+      "dokumentnummer": "NOR40070002",
+      "hash": "sha256:7124fe6b19561d0ae75818be33f32f73c0024c3400f57ab595e56a82943d1460",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Kommissionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "385",
+      "dokumentnummer": "NOR40070003",
+      "hash": "sha256:e32904622dc622738a5d34cce7afb77628c0ac285349d13447f25d7a1bb151d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Kommissionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "386",
+      "dokumentnummer": "NOR40070004",
+      "hash": "sha256:b8d0c9218b958523e01ee8d179d45920df76aca6d29a05e6e07304e42cdceda7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Kommissionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "387",
+      "dokumentnummer": "NOR40070005",
+      "hash": "sha256:1065237f3ad3b2d6fba2e5e6cc1139f7cce4a78f169a6b2c7bdd1cd57d9b20b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Kommissionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "388",
+      "dokumentnummer": "NOR40070006",
+      "hash": "sha256:01a90daf11212e685632dbd3dc89042da6362b99ad3619b034d5179ab17169b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Kommissionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "389",
+      "dokumentnummer": "NOR40070007",
+      "hash": "sha256:308b127611abeb65d594d4f7253e9c14db4ac1b4b66849c07326ba145ed152bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionHaftungForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "390",
+      "dokumentnummer": "NOR40070008",
+      "hash": "sha256:ec30e6d7cf56e3b23c05e2b27ee59ca3e048ad647ab947c1d5cc137539f7e266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionHaftungForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "391",
+      "dokumentnummer": "NOR40070009",
+      "hash": "sha256:02ad9813668e3778030cc642f3615d1047eb31624945ab0e34b7eda845477ecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionHaftungForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "392",
+      "dokumentnummer": "NOR40070010",
+      "hash": "sha256:ee66eec758908b7fb10d64f791ed0dd2adbde7e743a1cbf85741729088a8e31a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionHaftungForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "393",
+      "dokumentnummer": "NOR40070011",
+      "hash": "sha256:a3c1da323ee2129c76f4795f8b772f79437178b55faa2fc17a15bf454d88d79b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionHaftungForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "394",
+      "dokumentnummer": "NOR40070012",
+      "hash": "sha256:9fda620408e67be4a51955126bdf0e7bfeac9e2c21e958cde1031a241a7d2b9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionHaftungForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "395",
+      "dokumentnummer": "NOR40070013",
+      "hash": "sha256:7ca8ca530aaae2d26d53ca78accb7c3e282b137642a6e2469f258547a8de37c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionProvisionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "396",
+      "dokumentnummer": "NOR40070014",
+      "hash": "sha256:c1e563d23c865e31908aea0c997376a000db4f835d89180536614c1c070f97a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionProvisionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "397",
+      "dokumentnummer": "NOR40070015",
+      "hash": "sha256:fda505b7fddcb4c53f1645921b0af2496a32da3b8485c2e964e9fad3fc0dd769",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionProvisionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "398",
+      "dokumentnummer": "NOR40070016",
+      "hash": "sha256:c2319093a1656e2faefc9a1a2fb7e79608b5a939b0b4d3eeeab9e944db8f14d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionProvisionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "399",
+      "dokumentnummer": "NOR40070017",
+      "hash": "sha256:db13b203c0d5944fa60fe947e46e447b916f27ee3e8c8a4115eb92f79cab0e84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionProvisionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "400",
+      "dokumentnummer": "NOR40070018",
+      "hash": "sha256:4f4f88a14a7264254a3c0b4623fd264d15eb02e257309a1f9c0a9e9fca7023da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionSelbsteintritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "401",
+      "dokumentnummer": "NOR40070019",
+      "hash": "sha256:f5239119ef4abb9116189dda2501f9871dcead9057c5977125830e4831ddfc9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionSelbsteintritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "402",
+      "dokumentnummer": "NOR40070020",
+      "hash": "sha256:1393b273d693574980dcf71fb005cf0e014bdb1aa109afd4b4d18ae46be93db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionSelbsteintritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "403",
+      "dokumentnummer": "NOR40070021",
+      "hash": "sha256:cb414f9a1803dd2fd3116e9862047c51cd3dee2bbda8b20eb41db3b6d50ed947",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionSelbsteintritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "404",
+      "dokumentnummer": "NOR40070022",
+      "hash": "sha256:1cbda62256b306b8c7f8bbaeb342813508b610f3b918a58b3252c98d246aeeb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionSelbsteintritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "405",
+      "dokumentnummer": "NOR40070023",
+      "hash": "sha256:6427c95bea34279e8a6450a7852b3b399e24963314cc771ef4a1f22ecf051429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KommissionSelbsteintritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "407",
+      "dokumentnummer": "NOR40070032",
+      "hash": "sha256:9b2d930ad57929dfb24fb5b7a86905476acb9d11474cb5aebd87872f59a4cf90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Speditionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "408",
+      "dokumentnummer": "NOR40070033",
+      "hash": "sha256:f3923aa3944cd165695fea3ae92b8d3ab78895b5842b4b11089f0e9541927536",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Speditionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "409",
+      "dokumentnummer": "NOR40070034",
+      "hash": "sha256:42d7801f4ce32cff3fe5ee8c7290bdd2e1f969313b67b0c34812f0a1de66aea8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Speditionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "410",
+      "dokumentnummer": "NOR40070035",
+      "hash": "sha256:50ec3e49fb411c7d5d3293df11e9ae3c97aa6b3f68cb5730754596327663932d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Speditionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "411",
+      "dokumentnummer": "NOR40070036",
+      "hash": "sha256:43e93a50f069835b291c73f6b6227ae5d6a7da511bc32fc301be430b84bb1bfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Speditionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "412",
+      "dokumentnummer": "NOR40070037",
+      "hash": "sha256:f0a3a25431b57800282a8d5686f2aeba904bdda1c4997bed36c30dd4e18d5633",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/Speditionsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "413",
+      "dokumentnummer": "NOR40070038",
+      "hash": "sha256:6d73907fece4f8c1fe8e0a3166c9cbebb7a3d83949330e54a83e98c9c59a161f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/SpeditionFesteSpesenVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "414",
+      "dokumentnummer": "NOR40070039",
+      "hash": "sha256:06dfddaefd534fc6ec72558dbdce287545d3a41e8854a87b44fed4e82f451df3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/SpeditionFesteSpesenVerjaehrung.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -1332,6 +1332,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.Wohnbaufoerderung
@@ -1638,6 +1639,7 @@ import AustrianLawLean.LandesAbg.UmlagenAllaussagen
 import AustrianLawLean.LandesAbg.Verwaltungsabgaben
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.Windkraft
+import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
@@ -2190,6 +2192,10 @@ import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
+import AustrianLawLean.UGB.KommissionHaftungForderungen
+import AustrianLawLean.UGB.KommissionProvisionPfandrecht
+import AustrianLawLean.UGB.KommissionSelbsteintritt
+import AustrianLawLean.UGB.Kommissionsgeschaeft
 import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
@@ -2217,6 +2223,10 @@ import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
+import AustrianLawLean.UGB.RuegeAliudAufbewahrung
+import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
+import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
+import AustrianLawLean.UGB.Speditionsgeschaeft
 import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
