@@ -1,0 +1,117 @@
+{
+ "_hinweis": "Gruppen gleichartiger kleiner Gesetze und Verordnungen (AGENTS.md 3b: Listen nur nach einer logischen Regel teilen). Jeder Eintrag aus site/umfang.json gehört höchstens einer Gruppe an (tools/gesetzesgruppen.py, getestet in verify/test_gesetzesgruppen.py). Regel: `titel` ist ein regulärer Ausdruck (Python, re.search) auf den Kurztitel des RIS, `typ` und `kreis` schränken optional ein, `ohne` nimmt Gesetzesnummern aus, `liste` nimmt Einträge [Rechtskreis, Gesetzesnummer] ausdrücklich auf. `karte`: null oder die Art der Karte (`notare`: Orte aus dem Titel, `gemeinden`: Gemeinde im Titel nach `ort_muster`). Gesetze mit Lean-Modulen bleiben immer auch einzeln in den Listen.",
+ "gruppen": [
+  {
+   "id": "notare",
+   "name": "Notarstellen-Verordnungen",
+   "einheit": ["Verordnung", "Verordnungen"],
+   "beschreibung": "Verordnungen des Justizministeriums, die eine Notarstelle errichten, verlegen oder auflassen, die Notarstellen eines Sprengels festlegen oder das Verfahren bei der Bewerbung und Besetzung regeln. Jede ist für sich sehr kurz (meist ein Paragraph und das Kopfdokument).",
+   "regel": {"titel": "Notarstelle", "typ": ["V"], "kreis": ["Bund"]},
+   "regel_text": "Typ V (Verordnung) im Bundesrecht, Kurztitel enthält „Notarstelle“ oder „Notarstellen“.",
+   "rechtsgrundlagen": [["Bund", "10001677"], ["Bund", "10002267"], ["Bund", "10001679"], ["Bund", "10002803"], ["Bund", "20010533"], ["Bund", "20010541"]],
+   "karte": "notare"
+  },
+  {
+   "id": "gemeindewappen-noe",
+   "name": "Gemeindewappen und Gemeindefarben in Niederösterreich",
+   "einheit": ["Kundmachung", "Kundmachungen"],
+   "beschreibung": "Kundmachungen über die Verleihung eines Wappens und die Festlegung der Farben einer niederösterreichischen Gemeinde. Jede nennt eine Gemeinde im Titel.",
+   "regel": {"titel": "^Wappen Gemeindefarben ", "kreis": ["Niederösterreich"]},
+   "regel_text": "Landesrecht Niederösterreich, Kurztitel beginnt mit „Wappen Gemeindefarben“.",
+   "ort_muster": "^Wappen Gemeindefarben (.+)$",
+   "ort_land": "Niederösterreich",
+   "rechtsgrundlagen": [],
+   "karte": "gemeinden"
+  },
+  {
+   "id": "vfgh-kundmachungen",
+   "name": "Kundmachungen von Entscheidungen des VfGH",
+   "einheit": ["Kundmachung", "Kundmachungen"],
+   "beschreibung": "Kundmachungen, mit denen eine Aufhebung, ein Ausspruch der Verfassungs- oder Gesetzwidrigkeit oder eine Kompetenzfeststellung des Verfassungsgerichtshofs verlautbart wird. Sie regeln nichts Neues, sondern machen eine Entscheidung bekannt.",
+   "regel": {"titel": "^(VfGH|Kompetenzfeststellung durch den VfGH)", "typ": ["K", "k"]},
+   "regel_text": "Typ K (Kundmachung), Kurztitel beginnt mit „VfGH“ oder „Kompetenzfeststellung durch den VfGH“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "kaufkraftausgleichszulagen",
+   "name": "Hundertsätze der Kaufkraftausgleichszulagen",
+   "einheit": ["Verordnung", "Verordnungen"],
+   "beschreibung": "Monatliche Verordnungen, die die Hundertsätze für die Kaufkraftausgleichszulagen von im Ausland verwendeten Bundesbediensteten festsetzen, je Monat eine.",
+   "regel": {"titel": "^Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen", "typ": ["V"], "kreis": ["Bund"]},
+   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "strassenverlauf",
+   "name": "Bestimmungen des Straßenverlaufs",
+   "einheit": ["Verordnung", "Verordnungen"],
+   "beschreibung": "Verordnungen, die den Verlauf einer Bundesstraße (Autobahn, Schnellstraße) oder einer Landesstraße in einem bestimmten Abschnitt festlegen.",
+   "regel": {"titel": "^Bestimmung des Straßenverlaufes", "typ": ["V"]},
+   "regel_text": "Typ V, Kurztitel beginnt mit „Bestimmung des Straßenverlaufes“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "scheidemuenzen",
+   "name": "Ausgabe von Scheidemünzen (Schilling)",
+   "einheit": ["Bundesgesetz", "Bundesgesetze"],
+   "beschreibung": "Bundesgesetze über die Ausgabe einzelner Scheidemünzen in Schilling, meist Gedenkmünzen. Das Scheidemünzengesetz 1988 selbst gehört nicht dazu.",
+   "regel": {"titel": "^Ausgabe von Scheidemünzen", "typ": ["BG"], "kreis": ["Bund"]},
+   "regel_text": "Typ BG im Bundesrecht, Kurztitel beginnt mit „Ausgabe von Scheidemünzen“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "akademische-grade",
+   "name": "Akademische Grade von Universitätslehrgängen",
+   "einheit": ["Verordnung", "Verordnungen"],
+   "beschreibung": "Verordnungen, die für einen bestimmten Universitätslehrgang oder Lehrgang den zu verleihenden akademischen Grad (etwa „Master of Science“) festlegen.",
+   "regel": {"titel": "^Akademischer Grad", "typ": ["V"], "kreis": ["Bund"]},
+   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Akademischer Grad“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "adr-kundmachungen",
+   "name": "Kundmachungen zum ADR",
+   "einheit": ["Kundmachung", "Kundmachungen"],
+   "beschreibung": "Kundmachungen zum Übereinkommen über die internationale Beförderung gefährlicher Güter auf der Straße (ADR), vor allem Sondervereinbarungen und ihr Widerruf. Das ADR selbst (ein Staatsvertrag) gehört nicht dazu.",
+   "regel": {"titel": "^ADR", "typ": ["K"], "kreis": ["Bund"]},
+   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „ADR“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "section-control",
+   "name": "Section-Control-Messstrecken",
+   "einheit": ["Verordnung", "Verordnungen"],
+   "beschreibung": "Verordnungen, die eine Messstrecke für die abschnittsbezogene Geschwindigkeitsüberwachung (Section Control) auf einer Autobahn oder Schnellstraße festlegen.",
+   "regel": {"titel": "^Section Control-Messstreckenverordnung", "typ": ["V"], "kreis": ["Bund"]},
+   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Section Control-Messstreckenverordnung“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "embleme",
+   "name": "Schutz von Namen und Emblemen internationaler Organisationen",
+   "einheit": ["Kundmachung", "Kundmachungen"],
+   "beschreibung": "Kundmachungen, mit denen Name, Abkürzung und Emblem einer internationalen Organisation oder eines Übereinkommens mitgeteilt werden.",
+   "regel": {"titel": "^Name, Abkürzung", "typ": ["K"], "kreis": ["Bund"]},
+   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „Name, Abkürzung“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  },
+  {
+   "id": "bundesrechnungsabschluesse",
+   "name": "Genehmigungen des Bundesrechnungsabschlusses",
+   "einheit": ["Bundesgesetz", "Bundesgesetze"],
+   "beschreibung": "Bundesgesetze, mit denen der Nationalrat den Bundesrechnungsabschluss eines Jahres genehmigt, je Jahr eines.",
+   "regel": {"titel": "^Genehmigung des Bundesrechnungsabschlusses", "typ": ["BG"], "kreis": ["Bund"]},
+   "regel_text": "Typ BG im Bundesrecht, Kurztitel beginnt mit „Genehmigung des Bundesrechnungsabschlusses“.",
+   "rechtsgrundlagen": [],
+   "karte": null
+  }
+ ]
+}

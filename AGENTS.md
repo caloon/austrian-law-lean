@@ -120,6 +120,7 @@ prüfbar und aussagekräftig** ist:
    * Landesrecht: `python3 tools/ris.py "<Titel>" § <Nr> --land <Bundesland>`.
    * Ganzes Gesetz: `python3 tools/ris.py gesetz "<Titel>" [--land <Land>]`.
    * Rechtsprechung: `python3 tools/ris.py judikatur "<Norm>" [--gericht Justiz|Vwgh|Vfgh|Lvwg] --text`.
+   * EU-Recht (Verordnungen, Richtlinien): `python3 tools/cellar.py <CELEX> --art <Nr>` (z. B. `32021R0782 --art 19`; `--volltext`, `--json`, `--sprache`). Ruft CELLAR höflich ab (1 s Pause), legt das Roh-HTML in `.ris-cache/cellar/` ab und gibt SHA-256 (`eu-text-v1`) von Gesamttext und Artikel aus; Zitate aus EU-Recht werden so geprüft.
    * **Sparsam abfragen** (1–2 Aufrufe pro Norm, keine Massenabrufe; OGD-FAQ des RIS beachten).
 2. **Modellierungsregeln in Lean 4:**
    * Reiner **Lean-4-Core ohne Mathlib** (`lean-toolchain` beachten; `autoImplicit = false`,
@@ -151,7 +152,10 @@ prüfbar und aussagekräftig** ist:
      * **Das Gate prüft das (Ratchet).** `verify/check_sources.sh` ruft `verify/kernlogik.py` auf: `: Wertung := .ja/.nein` und
        `: Wertung := true/false` in `structure`-Feldern und Funktionsparametern sind ein harter Fehler; `Bool := true/false` in
        `structure`-Feldern darf je Datei nicht über den Bestand in `verify/bool_defaults.json` steigen (eine neue Datei darf keinen
-       Treffer haben). Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
+       Treffer haben). Ebenso zählt der Ratchet `verify/option_defaults.json` `Option … := none` (auch `.none`, `Option.none`,
+       Umbruch vor `:=`) in `structure`-Feldern, aber **nur** `Option Bool` und Felder, deren Name „ziel“ enthält (derzeit 6 Felder);
+       die übrigen rund 190 Vorkommen (`Option Nat`, `Option Datum`, `Option Tag` u. a.) sind noch nicht gesichtet. Das ist eine
+       Teilumsetzung von #951 (Issue bleibt offen). `verify/test_kernlogik.py` testet das. Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
        schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
        Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
      * **Schnittstelle für Offen-Ausgänge (seit 11. 12. 2026, AP 209b und AP 203).** Neue Fach-Ergebnistypen mit offenem Ausgang
@@ -189,7 +193,9 @@ prüfbar und aussagekräftig** ist:
      Register (`quellen/richtlinien/<gruppe>.json`) eingetragen; `verify/check_sources.sh` prüft
      Register, Pflichtfelder, Zukunftsdaten, Alter (Warnung ab 180 Tagen) und den Ratchet
      `verify/richtlinien_bestand.json` offline, und `tools/zitate.py` gleicht Zitate auch gegen das
-     Register ab. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
+     Register ab. Wörtliche Zitate in „…“ hinter einer Fundstelle prüft `verify/richtlinien_gate.py` gegen
+     den Registerwortlaut; übersprungene Zitate (Klammern, Normverweis im Text, zu kurz, ohne Wortlaut)
+     zählt die Schlusszeile je Grund. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
      Sitzung, nie im Gate oder CI; Hash und Wortlaut werden nur nach bewusster Prüfung mit
      `--uebernehmen <id>` überschrieben).
    * **Bekannte Lean-4-Kniffe in diesem Repo:**
@@ -201,6 +207,13 @@ prüfbar und aussagekräftig** ist:
        `tools/begrenzt.sh lake env lean -M 2048 paket/tmp-…/Test.lean`. Kein `decide`/`decide +kernel`
        über große Fallzahlen (z. B. alle Tage von 400 Jahren) und kein `omega` mit vielen Divisionen;
        solche Aussagen mit kleinen Fällen, `#eval` in einer Testdatei oder einem echten Beweis zeigen.
+       **Fallback ohne `systemd-run --user`** (GitHub-Runner, `CI=true` gilt genauso): `begrenzt.sh` setzt
+       `ulimit -v` auf `max(4 · BEGRENZT_MAX, 32G)`. Das ist virtueller Speicher, kein echter Verbrauch; Lean
+       reserviert viel Adressraum, eine engere Grenze verhindert das Anlegen von Threads (Issue #902). Die
+       Untergrenze 32G bleibt bewusst auch bei `BEGRENZT_MAX=5G` (Entscheidung Harald, 16. 12. 2026); der
+       eigentliche Schutz ist dort `-M 3072` aus `lakefile.toml`. Schlägt `ulimit -v` fehl (Exit 3) oder ist
+       `BEGRENZT_MAX` ungültig (Exit 2), läuft der Befehl nicht. Die Workflows setzen `BEGRENZT_MAX: 64G`
+       (256G virtuell), weil 32G auf dem Runner ungetestet sind.
      * Kein `set`-Tactic im Lean-Core (`let` verwenden; bei `omega` ggf. `dsimp only` oder
        `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
      * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
@@ -224,7 +237,9 @@ prüfbar und aussagekräftig** ist:
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    python3 verify/test_richtlinien.py
+   python3 verify/test_kernlogik.py   # Ratchets Bool-/Option-Voreinstellungen (läuft auch in verify/check_sources.sh)
    python3 verify/test_hoeflich.py
+   python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
    python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
@@ -293,11 +308,14 @@ prüfbar und aussagekräftig** ist:
      `--uebergabe-schreiben`) gibt es nicht mehr: Der Stand mergt je Eintrag, die erzeugten Dateien mergt der Treiber
      `merge=erzeugt` (Importe als Menge, Tabellenzeilen je Modul); danach `python3 tools/module_erzeugen.py`.
      **Branches von vor der Umstellung** (Tabelle von Hand, Import von Hand, Übergabedatei): nach `git merge`
-     `python3 tools/integrieren.py --nach-merge`. Es wendet die Änderungen des Branches an `site/module.md` (neue und
+     `python3 tools/integrieren.py --nach-merge`, in beiden Richtungen (alter Branch in main oder, wie im PR-Verfahren,
+     `git merge origin/main` im alten Branch), auch wenn der Merge ohne Konflikt durchging: Sonst gehen Zeilen von Modulen
+     ohne `-- Modultabelle` beim Erzeugen still verloren. Der Treiber `merge=erzeugt` endet deshalb mit Konflikt, wenn eine
+     Seite die Tabelle noch von Hand pflegt. `--nach-merge` wendet die Änderungen des Branches an `site/module.md` (neue und
      geänderte Zeilen, gegen die Merge-Basis) auf die Köpfe seiner Module an, seine Änderungen am Fließtext auf
      `site/module-text.md`, nimmt Zeilen aus seinen Übergabedateien für Module ohne Zeile, entfernt `uebergaben/` und
      erzeugt beide Dateien. Eine Zeile, die beide Seiten verschieden geändert haben, meldet es als Konflikt (im Kopf bleibt
-     die eigene). Ohne Merge (etwa ein alter Stand in einer Kopie): `python3 tools/module_erzeugen.py --uebernehmen <alte site/module.md>`
+     die der neuen Seite). Ohne Merge (etwa ein alter Stand in einer Kopie): `python3 tools/module_erzeugen.py --uebernehmen <alte site/module.md>`
      schreibt fehlende Zeilen in die Köpfe.
    * **Rechtsstand je Gesetz (`stand/`, seit 16. 12. 2026):** Statt eines `stand.json` liegt der Stand in `stand/`:
      `kopf.json` (Stichtag `stand`, `geprueft`, `offen`, …), je Gesetz `<Kurz>-<Gesetzesnummer>.json` mit `land` (bei
@@ -308,8 +326,8 @@ prüfbar und aussagekräftig** ist:
      `python3 tools/stand_daten.py pruefen` (auch in `verify/check_sources.sh`) prüft Format und Zuordnung, `ordnen`
      verschiebt falsch abgelegte Einträge, `zusammen` gibt den ganzen Stand als ein JSON aus.
      **Zweige von vor der Umstellung** (noch mit `stand.json`): Der Merge endet mit einem Konflikt auf `stand.json`
-     (bei uns gelöscht, im Zweig geändert). `python3 tools/integrieren.py --nach-merge` (oder `python3 tools/stand_daten.py
-     nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
+     (bei uns gelöscht, im Zweig geändert; mergt man main in den alten Zweig, umgekehrt). `python3 tools/integrieren.py --nach-merge` (oder, nur für den alten
+     Zweig in main, `python3 tools/stand_daten.py nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
      Merge-Treibers auf `stand/` an und entfernt `stand.json`; was main seither geändert hat, bleibt. Bei einem echten
      Konflikt stehen Marker in der Datei: von Hand lösen, `python3 tools/stand_daten.py ordnen`, `git rm stand.json`,
      `git add stand`. **Nicht** `teilen`: Das schreibt `stand/` ganz aus dem `stand.json` des Zweigs neu und verliert
@@ -610,9 +628,10 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
 * 2026-12-04 (AP 20): RIS-HTML (von `tools/zitate.py` gelesen) und API-Text (`tools/ris.py`) weichen
   manchmal ab, etwa in WiEReG § 2 „natürliche“ gegenüber „natürlichen Personen“. `zitate.py` sollte
   beide Fassungen versuchen oder den API-Text verwenden.
-* 2026-12-04: `tools/zitate.py` prüft bisher nur Normtexte (NOR…, L??…). Zitate aus Urteilen und
-  Rechtssätzen (RS…, ECLI) ergeben Fehlalarme. Diese Dokumente sollten ebenfalls geholt und
-  zwischengespeichert werden.
+* 2026-12-04 (Stand 16. 12. 2026): `tools/zitate.py` prüft „…“ gegen Normtexte (NOR…, L??…), Richtlinienregister
+  und im Zwischenspeicher gespeicherte Rechtssatz-/Entscheidungstexte (RS…, ECLI, JJx_…); die Rechtsprechungstexte
+  zählen nur zusätzlich zu einem Normtext in derselben Datei. Fehlt ein genannter Text im Zwischenspeicher, ist die
+  Datei nicht prüfbar (übersprungen und gezählt). Die Form »…« (Rechtsprechung) prüft weiter `tools/hinweise.py`.
 * 2026-12-04: Beim ersten Lauf über die vorhandenen Dateien wurde ein Zitat in
   `FSG/Mindestalter.lean` (§ 19 Abs 1 FSG) nicht im RIS-Text gefunden. Wahrscheinlich ist es eine
   ältere Fassung; das ist zu prüfen.

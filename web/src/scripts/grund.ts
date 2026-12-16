@@ -95,6 +95,8 @@ const sortierbar = document.querySelectorAll<HTMLTableElement>('table.sortierbar
 if (sortierbar.length) import('./tabelle').then((m) => m.einrichten(sortierbar));
 const beispiele = document.getElementById('beispiele');
 if (beispiele) import('./beispiele').then((m) => m.einrichten(beispiele));
+const gruppenKarte = document.querySelector<HTMLElement>('.gruppen-karte');  // Karte einer Gesetzesgruppe: Hover und Fokus
+if (gruppenKarte) import('./gruppenkarte').then((m) => m.einrichten(gruppenKarte));
 const karte = document.getElementById('umfang-karte');
 if (karte?.dataset.daten) {  // Umfangskarte: Skript und Daten erst, wenn sie sichtbar wird
   const beobachter = new IntersectionObserver((e) => {

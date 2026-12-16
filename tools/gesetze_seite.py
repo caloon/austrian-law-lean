@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gesetze_gliederung as gg  # noqa: E402
+import gesetzesgruppen  # noqa: E402
 from umfang_karte import farbe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -631,6 +632,15 @@ def karten_html(detail: list[dict], hervorgehoben: set[str]) -> str:
     return '<div class="entry">' + "".join(karten) + "</div>"
 
 
+def gruppen_html(gruppen: list[dict]) -> str:
+    """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze/alle.html` (dasselbe baut `web/src/pages/gesetze/alle.astro`)."""
+    punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
+                     f'{zahl(g["dokumente"])} Dokumente</li>' for g in gruppen)
+    return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in dieser Liste, sondern je Gruppe auf einer '
+            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>); ist eines davon im Modell, steht es auch hier:</p>'
+            f'<ul class="gruppen-liste">{punkte}</ul>')
+
+
 TOP = 40  # (auch in der Überschrift in site/gesetze.md) so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle.html`
 
 
@@ -651,6 +661,10 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
         seiten += s
         detail.append(z)
     zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
+    # Gruppen gleichartiger kleiner Gesetze (site/gesetzesgruppen.json): je Gruppe eine Zeile mit Link auf ihre Seite; ihre
+    # Mitglieder ohne Lean-Modul stehen nicht mehr einzeln in der Liste (AGENTS.md 3b)
+    gruppen, gruppiert = gesetzesgruppen.uebersicht(root)
+    zeilen = [z for z in zeilen if (z["kreis"], z["nr"]) not in gruppiert]
     # Die ganze Liste auf einer Seite (Haralds Vorgabe; Listen werden nicht nach Länge zerlegt, AGENTS.md 3b)
     seiten.append({"rel_url": "gesetze/alle.html", "titel": "Alle Gesetze im Modell", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
@@ -658,13 +672,13 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
                    "Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. "
                    "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. "
                    f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-                   "(wie auf der [Karte](karte.html)).\n\n"
+                   "(wie auf der [Karte](karte.html)).\n\n" + gruppen_html(gruppen) + "\n\n"
                    + tabelle_rahmen([tabellenzeile(z) for z in zeilen], sortierbar=True) + "\n"})
     hervor = {g["kurz"] for g in liste if g.get("hervorgehoben")}
     tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
     weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
               f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>')
-    alle_daten = {"ausserhalb": ausserhalb, "zeilen": [
+    alle_daten = {"ausserhalb": ausserhalb, "gruppen": gruppen, "zeilen": [
         {"kurz": z["kurz"], "titel": z["titel"][:90], "kreis": z["kreis"], "x": z["x"], "n": z["gesamt"],
          "href": z["detail"] or RIS_GESETZ.format(kreis="Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], ""),
                                                   nr=z["nr"]),

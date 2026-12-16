@@ -1,5 +1,6 @@
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
+import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 
 /-!
 # Fragen: Bauen am eigenen Grund
@@ -104,7 +105,7 @@ open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark liegt mein Gartenhaus mit 40 m² im Bauland, aber die Abstandsflächen
     sind nicht eingehalten. Sagt das Modell, dass es dann weniger streng behandelt wird als ein
     Gartenhaus mit 41 m²?
-    **Antwort:** Nein, das Modell sagt es nicht (Offen im Modell). Es kennt für das 41-m²-Häuschen die vereinfachte Baubewilligung, für das
+    **Antwort:** Offen: das Modell sagt es nicht. Es kennt für das 41-m²-Häuschen die vereinfachte Baubewilligung, für das
     40-m²-Häuschen ohne eingehaltene Abstandsflächen aber keine Antwort (`none`;
     `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Das ist eine Lücke
     des Modells, kein Satz des Gesetzes; deshalb verlangt `kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
@@ -113,6 +114,39 @@ theorem gartenhaus_stmk_abstandsflaechen_offen :
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none ∧
     StmkBauG.verfahren (.gartenhaus (qm 41) 250 300 true)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht := by
+  decide
+
+/-! ## Schwimmbecken und Carport: kleiner ist nie strenger -/
+
+open Grundlagen Grundlagen.Bauen in
+/-- **Frage:** Wenn ich mein Schwimmbecken kleiner baue (weniger Rauminhalt, Wasserfläche, Tiefe und Höhe über dem Gelände), kann es dann
+    in einem der neun Länder ein strengeres Verfahren auslösen?
+    **Antwort:** Nein, im Modell nicht: Bei sonst gleichen Umständen (Hausgarten, Abstandsflächen eingehalten) ist
+    ein Becken, das in allen vier Maßen kleiner oder gleich ist, in keinem Land strenger behandelt, in der Reihenfolge
+    frei, Mitteilung, Anzeige, vereinfachte Bewilligung, Bewilligung (Lesart,
+    `SchwimmbeckenCarportMonoton.schwimmbecken_kleiner_nie_strenger`). Salzburg und Tirol kennen im Modell für kein Becken
+    eine Antwort (`none`); der Satz sagt dort nur, dass es dabei bleibt. Im Burgenland hat das Modell für ein größeres Becken
+    (über 1,8 m Tiefe oder über 50 m² Wasserfläche) keine Antwort, der Satz sagt dort nichts. Das Beispiel
+    zeigt es für 30 m³ gegenüber 40 m³, für das nur Salzburg und Tirol keine Antwort haben. -/
+theorem schwimmbecken_kleiner_nicht_strenger (land : Bundesland) :
+    Bauordnung.GartenhausMonoton.rang
+        (Bauordnung.verfahren land (.schwimmbecken (kubikmeter 30) (qm 15) 120 0) Lage.hausgarten) ≤
+      Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land Bauordnung.pool40 Lage.hausgarten) :=
+  Bauordnung.SchwimmbeckenCarportMonoton.schwimmbecken_kleiner_nie_strenger land (kubikmeter 40) (qm 20) 140 0
+    (kubikmeter 30) (qm 15) 120 0 Lage.hausgarten (by simp [kubikmeter]) (by simp [qm]) (by omega) (by omega) rfl
+
+open Grundlagen Grundlagen.Bauen in
+/-- **Frage:** In der Steiermark ist mein Carport mit 40 m² bei eingehaltenen Abstandsflächen mitteilungspflichtig
+    (`StmkBauG.carport_einfriedung_randfaelle`).
+    Wenn die Abstandsflächen nicht eingehalten sind (Hausgarten, Höhe 2,50 m, keine Schutzzone): Sagt das Modell, dass ein Carport mit 40 m² dann weniger streng behandelt wird als einer mit 41 m²?
+    **Antwort:** Offen: das Modell sagt es nicht. Für 41 m² kennt es die vereinfachte Baubewilligung, für 40 m²
+    ohne eingehaltene Abstandsflächen keine Antwort (`none`, `StmkBauG.meldung`). Das ist eine Lücke des Modells, kein Satz des
+    Gesetzes; deshalb verlangt `carport_kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
+theorem steiermark_carport_ohne_abstand_offen :
+    Bauordnung.verfahren .steiermark (.carport (qm 41) 250)
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht ∧
+    Bauordnung.verfahren .steiermark (.carport (qm 40) 250)
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
   decide
 
 end AustrianLawLean.Fragen.Bauen
