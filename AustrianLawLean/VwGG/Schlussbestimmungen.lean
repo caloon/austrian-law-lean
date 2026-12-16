@@ -35,6 +35,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, da keine Recht
 ## Befunde
 
 * **Vollziehung (`vollziehung_beispiele`):** § 24a der Bundesminister für Finanzen; die sonstigen Bestimmungen die Bundesregierung; für die §§ 49 und 54 bis 56 bestimmt die Bestimmung selbst das Organ, das Modell sagt dazu nichts (`none`).
+* **Datenschutz (`datenschutz_beispiele`):** Über behauptete Verletzungen der Datenschutzrechte entscheidet ein Senat; ohne behauptete Verletzung sagt § 76a nichts (`none`). Die sinngemäß geltenden §§ 84 und 85 GOG sind nicht Teil dieses Gesetzes und nicht modelliert.
 * **Dynamische Verweisung (`fassung_beispiele`):** Maßgeblich ist die am Anwendungstag geltende Fassung; vor der ersten Fassung gibt es keine; am Tag des Inkrafttretens gilt die neue Fassung schon (Grenze beidseitig).
 
 **Annahmen:**
@@ -43,7 +44,6 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, da keine Recht
 
 ## Nicht modelliert
 
-* @nicht-modelliert p76a/t1: Sinngemäße Geltung der §§ 84 und 85 GOG mit Entscheidung durch einen Senat; reine Zuständigkeits- und Verweisungsvorschrift ohne Voraussetzung und Rechenregel, die Bestimmungen des GOG sind nicht Teil dieses Gesetzes.
 * @nicht-modelliert p77/t1/satz1: Sprachliche Gleichbehandlung (männliche Bezeichnungen gelten für alle); Auslegungsregel ohne Rechenregel.
 * @nicht-modelliert p77/t1/satz2: Pflicht, bei bestimmten Personen die geschlechtsspezifische Form zu verwenden; Formulierungsvorschrift ohne Rechtsfolge.
 * @nicht-modelliert art25/t1: Vermerk über die Notifikation nach der Richtlinie (EU) 2015/1535 (Notifikationsnummer 2016/142/A); Feststellung über die Entstehung des Gesetzes, keine Rechtsfolge.
@@ -54,6 +54,20 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VwGG.Schlussbestimmungen
 
 open AustrianLawLean.Grundlagen
+
+/-! ## § 76a: Datenschutz -/
+
+/-- Wer über behauptete Verletzungen der Datenschutzrechte entscheidet. -/
+inductive Entscheider where
+  /-- Ein Senat des Verwaltungsgerichtshofes nach den Bestimmungen des VwGG. -/
+  | senat
+  deriving DecidableEq, Repr
+
+/-- Über behauptete Verletzungen der Rechte nach den §§ 84 und 85 GOG (Art. 133 Abs. 2a B-VG) entscheidet ein Senat; ohne behauptete
+Verletzung sagt § 76a nichts (`none`).
+@key p76a/t1 -/
+def datenschutzEntscheider (verletzungBehauptet : Bool) : Option Entscheider :=
+  if verletzungBehauptet then some .senat else none
 
 /-! ## § 78: Vollziehung -/
 
@@ -89,6 +103,10 @@ def geltendeFassung (fassungen : List Datum) (anwendungstag : Datum) : Option Da
     none
 
 /-! ## Beispiele und Sätze -/
+
+/-- Beispiel (beide Zweige): bei behaupteter Verletzung der Senat, sonst nichts. -/
+theorem datenschutz_beispiele : datenschutzEntscheider true = some .senat ∧ datenschutzEntscheider false = none := by
+  decide
 
 /-- Beispiel (alle Zweige): § 24a, sonstige und die vier Ausnahmen; auch die Nachbarn 48 und 57. -/
 theorem vollziehung_beispiele :

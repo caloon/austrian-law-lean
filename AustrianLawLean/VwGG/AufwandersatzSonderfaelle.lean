@@ -73,7 +73,6 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 * **Wiederaufnahme (`wiederaufnahme_beispiele`):** Anspruch nur bei Bewilligung aus den Gründen des Abs 1 und feststehender Erschleichung; der Schriftsatzaufwand hat dann den halben Pauschalbetrag (`wiederaufnahme_schriftsatz_haelfte`).
 * **Fristsetzungsantrag (`fristsetzung_beispiele`):** Hat der Gerichtshof nach § 42a vorgegangen, gilt die Beurteilung wie bei Aufhebung, ohne Kürzung; bei Einstellung nach Nachholung ist der Pauschalbetrag zur Hälfte zu bemessen. Eine feststehende Ausnahme nach Abs 2 schlägt eine offene (`fristsetzung_feststehend_schlaegt_offen`), und ein Fall außerhalb von Abs 1 ist nie offen (`fristsetzung_sonst_nie_offen`).
 * **Schriftsatzaufwand nur mit Anwalt (`schriftsatzbetrag_ohne_anwalt`):** Wer im Fristsetzungsverfahren nicht anwaltlich vertreten war, bekommt keinen Schriftsatzaufwand (Fr 2024/11/0006).
-* **Entlohnungsanspruch unberührt (`entlohnung_unabhaengig`):** Der Aufwandersatz ändert den Anspruch des Vertreters gegen die Partei nicht, nur den, den die Partei am Ende selbst trägt.
 
 **Annahmen:**
 * Geld in ganzen Cent, Pauschalbeträge als Eingaben (Verordnung nach § 49 Abs 1).
@@ -85,7 +84,7 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 * **Wer den Aufwandersatz trägt (§ 47 Abs 5, Fr 2026/12/0024):** eine Zuordnung zu Rechtsträgern ohne Rechenregel; nur im Text.
 * **Höhe der Geldleistungen nach § 54 Abs 1 Z 2:** die Summe der Geldleistungen nach den §§ 47 bis 59 im früheren Verfahren ist eine Eingabe, nicht selbst gerechnet.
 * @nicht-modelliert p54/abs4: Verweis auf die allgemeinen Bestimmungen über den Aufwandersatz (§§ 47 ff); keine eigene Rechtsfolge.
-* @nicht-modelliert p57/t1: Der Entlohnungsanspruch des Vertreters gegen die Partei ist eine zivilrechtliche Frage; modelliert ist nur, dass der Aufwandersatz ihn nicht ändert (`entlohnung_unabhaengig`), nicht seine Höhe.
+* @nicht-modelliert p57/t1: Der Satz sagt nur, dass der Anspruch des Vertreters auf Entlohnung durch den Aufwandersatz nicht berührt wird. Der Anspruch und seine Höhe sind zivilrechtlich und hier nicht geregelt; eine Aussage, was die Partei am Ende selbst trägt, folgt aus dem Text nicht und wird nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -283,22 +282,6 @@ def fristsetzung (e : Erledigung) (a : Ausnahmen) (eingebracht : Datum) : Folge 
 def schriftsatzbetrag (anwaltlichVertreten : Bool) (pauschale : Nat) : Nat :=
   if anwaltlichVertreten then pauschale else 0
 
-/-! ## § 57: Entlohnung des Vertreters -/
-
-/-- Die Abrechnung zwischen Vertreter und Partei in Cent. -/
-structure Abrechnung where
-  /-- Was der Vertreter von der Partei verlangen kann. -/
-  anwalt : Nat
-  /-- Was die Partei nach Aufwandersatz selbst trägt. -/
-  partei : Nat
-  deriving DecidableEq, Repr
-
-/-- Der Entlohnungsanspruch des Vertreters gegen die Partei bleibt unberührt; der Aufwandersatz mindert nur, was die Partei
-selbst trägt.
-@key p57/t1 -/
-def abrechnung (honorar aufwandersatz : Nat) : Abrechnung :=
-  ⟨honorar, honorar - aufwandersatz⟩
-
 /-! ## Beispiele -/
 
 /-- Beispiel (Kürzungen, beidseitig): Eine Hälfte von 1000 ist 500, nicht 499 oder 501; drei Viertel von 1000 sind 750; ein Betrag,
@@ -442,14 +425,6 @@ theorem fristsetzung_monoton (e : Erledigung) (g : Wertung) (b : Option Datum) (
 /-- Ohne Anwalt kein Schriftsatzaufwand (Fr 2024/11/0006). -/
 theorem schriftsatzbetrag_ohne_anwalt (p : Nat) : schriftsatzbetrag false p = 0 ∧ schriftsatzbetrag true p = p := by
   exact ⟨rfl, rfl⟩
-
-/-- Der Entlohnungsanspruch des Vertreters hängt nicht vom Aufwandersatz ab (§ 57); die Partei trägt nur, was nicht ersetzt wird. -/
-theorem entlohnung_unabhaengig (h a b : Nat) : (abrechnung h a).anwalt = (abrechnung h b).anwalt := by
-  rfl
-
-/-- Beispiel zu § 57: Bei 1000 Cent Honorar und 600 Cent Aufwandersatz verlangt der Vertreter 1000 Cent, die Partei trägt 400. -/
-theorem abrechnung_beispiel : abrechnung 1000 600 = ⟨1000, 400⟩ ∧ abrechnung 1000 1200 = ⟨1000, 0⟩ := by
-  decide
 
 /-- Beispiel zu Abs 3 (sinngemäß § 53): bei gemeinsamem Antrag an den Erstangeführten; getrennt durch denselben Vertreter an die
 niedrigste Geschäftszahl; getrennt durch verschiedene Vertreter gesondert. -/

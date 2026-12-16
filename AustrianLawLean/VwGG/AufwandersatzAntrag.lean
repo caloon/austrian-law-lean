@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Aufwandersatz: Kostentragung, Wegfall des Rechtsschutzinteresses und Antrag (§§ 58, 59 VwGG)
@@ -48,9 +49,9 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 59 Abs 2 Z 3 nennt Kommissionsgebühren und Barauslagen, nicht die Eingabengebühr; § 59 Abs 3 Satz 3 nennt dagegen die Eingabengebühr und die Kommissionsgebühren, nicht die Barauslagen. Das Modell folgt dem Wortlaut je Stelle: Für die Eingabengebühr gibt es keine Antragsfrist (`rechtzeitig` liefert `none`), und Barauslagen gehören nicht zu den „jedenfalls“ zuzusprechenden Beträgen (`jedenfallsZuzusprechen`).
-* § 59 Abs 2 Z 3: „binnen einer Woche nach dem Entstehen der Leistungspflicht“ lässt offen, ob der Tag des Entstehens mitzählt; das Modell zählt ihn nicht mit (Ende am siebten Tag danach, `woche`, Annahme).
+* § 59 Abs 2 Z 3: „binnen einer Woche nach dem Entstehen der Leistungspflicht“ lässt offen, ob der Tag des Entstehens mitzählt; das Modell zählt ihn nicht mit (gleicher Wochentag eine Woche später, `woche`, Annahme).
 * § 59 Abs 2 Schlussteil: Die Rechtsfolge eines nicht schriftlich gestellten oder nicht begründeten Antrags nennt der Text nicht; das Modell gibt `Entscheidung.formverletzung` aus und entscheidet nicht, ob ein Verbesserungsverfahren folgt.
-* § 59 Abs 4 Satz 1: Der Beginn der Leistungsfrist von zwei Wochen ist nicht genannt; das Modell nimmt ihn als Eingabe (`leistungsfristEnde`).
+* § 59 Abs 4 Satz 1: Der Beginn der Leistungsfrist von zwei Wochen ist nicht genannt; das Modell nimmt ihn als Eingabe (`leistungsfristEnde`); das Ende verschiebt sich nach § 33 Abs 2 AVG (über § 62 Abs 1 VwGG) von einem freien Tag auf den nächsten Werktag.
 * § 58 Abs 2: „unverhältnismäßigen Aufwand“ ist eine Wertung (Eingabe `Wertung`, offen möglich).
 
 ## Befunde
@@ -62,12 +63,11 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 * **Offen ist offen (`abs2_monoton`):** Hängt der Weg nur an der offenen Wertung „unverhältnismäßig“, ist das Ergebnis offen; entschieden bleibt entschieden.
 
 **Annahmen:**
-* Der Antragstag und der Tag des Entstehens der Leistungspflicht sind Daten (`Datum`); die Woche ist sieben Tage ohne Verschiebung über freie Tage (Fristende nach § 32 AVG ist für das VwGG nicht geprüft).
-* Die Eingabe „Antrag gestellt“ (irgendein Antrag) und „allgemeiner Antrag“ sind Tatsachen, die der Aufrufer angibt.
+* Der Antragstag und der Tag des Entstehens der Leistungspflicht sind Daten (`Datum`); die Woche endet nach § 32 Abs 2 AVG am gleichen Wochentag und verschiebt sich nach § 33 Abs 2 AVG (über § 62 Abs 1 VwGG, wie in `AustrianLawLean.VwGG.Revisionsfrist.fristende`) von einem freien Tag auf den nächsten Werktag. Der Kalender der freien Tage ist eine Eingabe (`AustrianLawLean.AVG.Fristen.Kalender`); ob § 33 Abs 2 AVG auf die Antragsfrist des § 59 Abs 2 Z 3 anzuwenden ist, ist eine Rechtsfrage ohne Rechtssatz, das Modell folgt § 62 Abs 1.
+* Die Art des Antrags (keiner, allgemein oder bestimmt) ist eine Tatsache, die der Aufrufer angibt; ein allgemeiner Antrag ist ein Antrag.
 
 ## Nicht modelliert
 
-* **Frist- und Zählregeln anderer Stellen:** Fristende bei freien Tagen (siehe `AustrianLawLean.AVG.Fristen`).
 * @nicht-modelliert p59/abs4/satz2: Zuständigkeit der ordentlichen Gerichte für die Exekution; reine Zuständigkeitsvorschrift ohne Voraussetzung.
 * @nicht-modelliert p59/abs4/satz3: Pflicht der Geschäftsstelle, die Vollstreckbarkeit auf der Ausfertigung zu bestätigen; Organisationsvorschrift, der Text nennt keine Folgen einer fehlenden Bestätigung.
 
@@ -77,6 +77,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VwGG.AufwandersatzAntrag
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.AVG.Fristen (Kalender fristEndeWochen tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 
@@ -146,9 +147,10 @@ structure Antragslage where
   /-- Der Antrag ist schriftlich gestellt und begründet. -/
   schriftlichBegruendet : Bool
 
-/-- Das Ende der Woche nach dem Entstehen der Leistungspflicht: der siebte Tag danach (der Tag des Entstehens zählt nicht mit;
-Annahme). -/
-def woche (entstandenAm : Datum) : Datum := Datum.plusTage entstandenAm 7
+/-- Das Ende der Woche nach dem Entstehen der Leistungspflicht: gleicher Wochentag eine Woche später (der Tag des Entstehens
+zählt nicht mit; Annahme), bei einem freien Tag des Kalenders der nächste Werktag (§ 32 Abs 2, § 33 Abs 2 AVG über § 62 Abs 1). -/
+def woche (k : Kalender) (entstandenAm : Datum) : Datum :=
+  Datum.ofTag (fristEndeWochen k (Datum.toTag entstandenAm) 1)
 
 /-- Ob der Antrag für die Kostenart rechtzeitig gestellt ist (Abs 2 Z 1 bis 3); `none` für die Eingabengebühr, für die Abs 2
 keine Frist nennt (nicht „verspätet“).
@@ -156,11 +158,11 @@ keine Frist nennt (nicht „verspätet“).
 @key p59/abs2/z1
 @key p59/abs2/z2
 @key p59/abs2/z3 -/
-def rechtzeitig (art : Kostenart) (l : Antragslage) : Option Bool :=
+def rechtzeitig (k : Kalender) (art : Kostenart) (l : Antragslage) : Option Bool :=
   match art with
   | .schriftsatz => some l.imSchriftsatz
   | .verhandlung | .reisekosten => some l.amVerhandlungsschluss
-  | .kommission | .barauslagen => some (Datum.le l.antragAm (woche l.entstandenAm))
+  | .kommission | .barauslagen => some (Datum.le l.antragAm (woche k l.entstandenAm))
   | .eingabengebuehr => none
 
 /-- Die Kostenarten, die bei einem allgemeinen Antrag bis zur Entscheidung „jedenfalls“ zuzusprechen sind (Abs 3 Satz 3): die
@@ -170,6 +172,16 @@ Eingabengebühr; nicht Reisekosten und Barauslagen.
 def jedenfallsZuzusprechen : Kostenart → Bool
   | .schriftsatz | .verhandlung | .kommission | .eingabengebuehr => true
   | .reisekosten | .barauslagen => false
+
+/-- Die Art des gestellten Antrags auf Aufwandersatz. -/
+inductive Antragsart where
+  /-- Es wurde kein Antrag gestellt. -/
+  | keiner
+  /-- Ein allgemeiner Antrag (ohne bestimmte Kostenart), er ist ein Antrag (Abs 3 Satz 3). -/
+  | allgemein
+  /-- Ein bestimmter Antrag. -/
+  | bestimmt
+  deriving DecidableEq, Repr
 
 /-- Das Ergebnis der Entscheidung über einen Antrag. -/
 inductive Entscheidung where
@@ -194,55 +206,73 @@ ein allgemeiner Antrag vor und die Kostenart gehört zu den „jedenfalls“ zuz
 @key p59/abs2/s1
 @key p59/abs3/satz1
 @key p59/abs3/satz2 -/
-def entscheidung (antragGestellt allgemeinerAntrag : Bool) (art : Kostenart) (l : Antragslage) : Entscheidung :=
-  if !antragGestellt then .keinZuspruch
+def entscheidung (k : Kalender) (antrag : Antragsart) (art : Kostenart) (l : Antragslage) : Entscheidung :=
+  if antrag = .keiner then .keinZuspruch
   else if !l.schriftlichBegruendet then .formverletzung
-  else match rechtzeitig art l with
+  else match rechtzeitig k art l with
     | some true => .zuEntscheiden
-    | some false => if allgemeinerAntrag && jedenfallsZuzusprechen art then .jedenfalls else .zurueckweisen
-    | none => if allgemeinerAntrag then .jedenfalls else .nichtGeregelt
+    | some false => if antrag = .allgemein && jedenfallsZuzusprechen art then .jedenfalls else .zurueckweisen
+    | none => if antrag = .allgemein then .jedenfalls else .nichtGeregelt
 
 /-- Die Leistungsfrist von zwei Wochen, festgesetzt in der Entscheidung; `beginn` ist der Tag, ab dem sie läuft (der Text nennt
-ihn nicht).
+ihn nicht). Das Ende verschiebt sich von einem freien Tag auf den nächsten Werktag (§ 33 Abs 2 AVG über § 62 Abs 1).
 @key p59/abs4/satz1 -/
-def leistungsfristEnde (beginn : Datum) : Datum := Datum.plusTage beginn 14
+def leistungsfristEnde (k : Kalender) (beginn : Datum) : Datum :=
+  Datum.ofTag (fristEndeWochen k (Datum.toTag beginn) 2)
 
 /-! ## Beispiele -/
 
 /-- Eine Antragslage zum Probieren: Antrag nicht im Schriftsatz, nicht am Verhandlungsschluss, am 10. Mai 2026, Leistungspflicht
-am 3. Mai 2026 entstanden, schriftlich und begründet. -/
+am Montag, dem 4. Mai 2026 entstanden, schriftlich und begründet. -/
 def musterLage : Antragslage :=
-  { imSchriftsatz := false, amVerhandlungsschluss := false, antragAm := ⟨2026, 5, 10⟩, entstandenAm := ⟨2026, 5, 3⟩,
+  { imSchriftsatz := false, amVerhandlungsschluss := false, antragAm := ⟨2026, 5, 10⟩, entstandenAm := ⟨2026, 5, 4⟩,
     schriftlichBegruendet := true }
 
-/-- Beispiel (Fristen je Kostenart, beide Seiten): Am siebten Tag noch rechtzeitig, am achten nicht mehr; Schriftsatzaufwand nur im
-Schriftsatz; die Eingabengebühr hat keine Frist. -/
+/-- Der Kalender ohne zusätzliche freie Tage: nur Samstag und Sonntag sind frei. -/
+def ohneFeiertage : Kalender := {}
+
+/-- Beispiel (Fristen je Kostenart, beide Seiten): Die Woche ab Montag, 4. 5. endet am Montag, 11. 5.; am 11. noch rechtzeitig, am
+12. nicht mehr; Schriftsatzaufwand nur im Schriftsatz; die Eingabengebühr hat keine Frist. -/
 theorem rechtzeitig_beispiele :
-    rechtzeitig .kommission musterLage = some true ∧
-    rechtzeitig .barauslagen { musterLage with antragAm := ⟨2026, 5, 11⟩ } = some false ∧
-    rechtzeitig .schriftsatz { musterLage with imSchriftsatz := true } = some true ∧
-    rechtzeitig .schriftsatz musterLage = some false ∧
-    rechtzeitig .reisekosten { musterLage with amVerhandlungsschluss := true } = some true ∧
-    rechtzeitig .verhandlung musterLage = some false ∧
-    rechtzeitig .eingabengebuehr musterLage = none := by
-  decide
+    rechtzeitig ohneFeiertage .kommission musterLage = some true ∧
+    rechtzeitig ohneFeiertage .kommission { musterLage with antragAm := ⟨2026, 5, 11⟩ } = some true ∧
+    rechtzeitig ohneFeiertage .barauslagen { musterLage with antragAm := ⟨2026, 5, 12⟩ } = some false ∧
+    rechtzeitig ohneFeiertage .schriftsatz { musterLage with imSchriftsatz := true } = some true ∧
+    rechtzeitig ohneFeiertage .schriftsatz musterLage = some false ∧
+    rechtzeitig ohneFeiertage .reisekosten { musterLage with amVerhandlungsschluss := true } = some true ∧
+    rechtzeitig ohneFeiertage .verhandlung musterLage = some false ∧
+    rechtzeitig ohneFeiertage .eingabengebuehr musterLage = none := by
+  decide +kernel
 
 /-- Grenzfall über den Monatswechsel: Entstanden am 28. 5., Antrag am 4. 6. noch, am 5. 6. nicht mehr. -/
 theorem rechtzeitig_woche_grenze :
-    rechtzeitig .kommission { musterLage with entstandenAm := ⟨2026, 5, 28⟩, antragAm := ⟨2026, 6, 4⟩ } = some true ∧
-    rechtzeitig .kommission { musterLage with entstandenAm := ⟨2026, 5, 28⟩, antragAm := ⟨2026, 6, 5⟩ } = some false := by
-  decide
+    rechtzeitig ohneFeiertage .kommission { musterLage with entstandenAm := ⟨2026, 5, 28⟩, antragAm := ⟨2026, 6, 4⟩ } = some true ∧
+    rechtzeitig ohneFeiertage .kommission { musterLage with entstandenAm := ⟨2026, 5, 28⟩, antragAm := ⟨2026, 6, 5⟩ } = some false := by
+  decide +kernel
+
+/-- Fristende auf einem Wochenende (§ 33 Abs 2 AVG): Entstanden am Samstag, 2. 5., endet die Woche rechnerisch am Samstag, 9. 5.,
+und damit am Montag, 11. 5.; der Antrag am 11. ist rechtzeitig, am 12. nicht. Ist der 11. 5. ein Feiertag im Kalender, endet sie am
+12. 5. -/
+theorem rechtzeitig_wochenende :
+    let l : Antragslage := { musterLage with entstandenAm := ⟨2026, 5, 2⟩ }
+    let frei : Kalender := { freieTage := [tagNr 2026 5 11] }
+    rechtzeitig ohneFeiertage .kommission { l with antragAm := ⟨2026, 5, 9⟩ } = some true ∧
+    rechtzeitig ohneFeiertage .kommission { l with antragAm := ⟨2026, 5, 11⟩ } = some true ∧
+    rechtzeitig ohneFeiertage .kommission { l with antragAm := ⟨2026, 5, 12⟩ } = some false ∧
+    rechtzeitig frei .kommission { l with antragAm := ⟨2026, 5, 12⟩ } = some true ∧
+    rechtzeitig frei .kommission { l with antragAm := ⟨2026, 5, 13⟩ } = some false := by
+  decide +kernel
 
 /-- Beispiel (jeder Ausgang von `entscheidung`). -/
 theorem entscheidung_beispiele :
-    entscheidung false true .schriftsatz musterLage = .keinZuspruch ∧
-    entscheidung true true .schriftsatz { musterLage with schriftlichBegruendet := false } = .formverletzung ∧
-    entscheidung true false .kommission musterLage = .zuEntscheiden ∧
-    entscheidung true true .schriftsatz musterLage = .jedenfalls ∧
-    entscheidung true false .schriftsatz musterLage = .zurueckweisen ∧
-    entscheidung true false .eingabengebuehr musterLage = .nichtGeregelt ∧
-    entscheidung true true .eingabengebuehr musterLage = .jedenfalls := by
-  decide
+    entscheidung ohneFeiertage .keiner .schriftsatz musterLage = .keinZuspruch ∧
+    entscheidung ohneFeiertage .allgemein .schriftsatz { musterLage with schriftlichBegruendet := false } = .formverletzung ∧
+    entscheidung ohneFeiertage .bestimmt .kommission musterLage = .zuEntscheiden ∧
+    entscheidung ohneFeiertage .allgemein .schriftsatz musterLage = .jedenfalls ∧
+    entscheidung ohneFeiertage .bestimmt .schriftsatz musterLage = .zurueckweisen ∧
+    entscheidung ohneFeiertage .bestimmt .eingabengebuehr musterLage = .nichtGeregelt ∧
+    entscheidung ohneFeiertage .allgemein .eingabengebuehr musterLage = .jedenfalls := by
+  decide +kernel
 
 /-- Beispiel (Wegfall, jeder Ausgang). -/
 theorem abs2_beispiele :
@@ -253,9 +283,9 @@ theorem abs2_beispiele :
 /-! ## Sätze -/
 
 /-- Ohne Antrag gibt es keinen Zuspruch, für jede Kostenart und jede Lage (§ 59 Abs 1). -/
-theorem entscheidung_ohne_antrag (a : Bool) (k : Kostenart) (l : Antragslage) :
-    entscheidung false a k l = .keinZuspruch := by
-  rfl
+theorem entscheidung_ohne_antrag (kal : Kalender) (k : Kostenart) (l : Antragslage) :
+    entscheidung kal .keiner k l = .keinZuspruch := by
+  simp [entscheidung]
 
 /-- Reisekosten und Barauslagen sind auch bei einem allgemeinen Antrag nicht „jedenfalls“ zuzusprechen; die anderen vier
 Kostenarten schon (Abs 3 Satz 3). -/
@@ -266,8 +296,8 @@ theorem jedenfalls_nur_diese :
   decide
 
 /-- Verspätete Reisekosten sind trotz allgemeinen Antrags zurückzuweisen. -/
-theorem verspaetete_reisekosten_zurueckweisen (l : Antragslage) (h : l.schriftlichBegruendet = true)
-    (hv : l.amVerhandlungsschluss = false) : entscheidung true true .reisekosten l = .zurueckweisen := by
+theorem verspaetete_reisekosten_zurueckweisen (kal : Kalender) (l : Antragslage) (h : l.schriftlichBegruendet = true)
+    (hv : l.amVerhandlungsschluss = false) : entscheidung kal .allgemein .reisekosten l = .zurueckweisen := by
   simp [entscheidung, rechtzeitig, jedenfallsZuzusprechen, h, hv]
 
 /-- Feststehend schlägt offen: Ohne Wegfall des Rechtsschutzinteresses ist die Wertung gleichgültig. -/
@@ -300,9 +330,12 @@ theorem zuerkennung_uebung_nicht_wortlaut :
 theorem selbstTragen_beispiele : selbstTragen true = false ∧ selbstTragen false = true := by
   decide
 
-/-- Die Leistungsfrist beträgt zwei Wochen: 14 Tage ab dem Beginn, über den Monatswechsel gerechnet. -/
+/-- Die Leistungsfrist beträgt zwei Wochen: Das Ende ab Montag, 25. 5. ist Montag, 8. 6.; ab Sonntag, 20. 12. 2026 ist es der
+rechnerische Sonntag, 3. 1. 2027 und damit der Montag, 4. 1.; mit dem Feiertag am 4. 1. der Dienstag, 5. 1. -/
 theorem leistungsfrist_beispiel :
-    leistungsfristEnde ⟨2026, 5, 25⟩ = ⟨2026, 6, 8⟩ ∧ leistungsfristEnde ⟨2026, 12, 20⟩ = ⟨2027, 1, 3⟩ := by
+    leistungsfristEnde ohneFeiertage ⟨2026, 5, 25⟩ = ⟨2026, 6, 8⟩ ∧
+    leistungsfristEnde ohneFeiertage ⟨2026, 12, 20⟩ = ⟨2027, 1, 4⟩ ∧
+    leistungsfristEnde { freieTage := [tagNr 2027 1 4] } ⟨2026, 12, 20⟩ = ⟨2027, 1, 5⟩ := by
   decide +kernel
 
 end AustrianLawLean.VwGG.AufwandersatzAntrag

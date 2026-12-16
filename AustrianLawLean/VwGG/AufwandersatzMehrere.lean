@@ -47,7 +47,7 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 
 **Rechtsprechung:** VwGH Ra 2024/01/0289, 22. 10. 2024 (`ECLI:AT:VWGH:2024:RA2024010289.L02`): »Es entspricht dem Wesen der Pauschalierung des Verhandlungsaufwandes, dass es [bloß] auf die Dauer der Verhandlung und auf die Zahl der Verhandlungstermine nicht ankommt.«
 
-**Modell:** Die beiden Aussagen müssen sich nicht widersprechen: Der Rechtssatz steht in einem Verfahren nach § 35 VwGVG und sagt etwas über den Pauschalbetrag je Verhandlung, nicht über die Zahl der Verhandlungen, für die er zusteht. Das Modell zählt die Verhandlungen (`verhandlungseinheiten`) und lässt den Betrag je Verhandlung außerhalb. Ob zwei Verhandlungen am selben Tag zwei Pauschalbeträge auslösen, sagt der Rechtssatz nicht ausdrücklich; der Wortlaut sagt „jede mündliche Verhandlung“ (`verhandlungseinheiten_gleicher_tag`).
+**Modell:** Die beiden Aussagen müssen sich nicht widersprechen: Der Rechtssatz steht in einem Verfahren nach § 35 VwGVG und sagt etwas über den Pauschalbetrag je Verhandlung, nicht über die Zahl der Verhandlungen, für die er zusteht. Das Modell zählt die Verhandlungen (`verhandlungseinheiten`) und lässt den Betrag je Verhandlung außerhalb. Das Modell führt die Verhandlungen als Liste der Verhandlungstage, je Eintrag eine Verhandlung (Lesart); eine Verhandlung, die sich über mehrere Termine erstreckt, ist damit nicht ausdrückbar und würde nach dem Rechtssatz nur einmal zählen (Eingabe: ein Eintrag je Verhandlung). Ob zwei Verhandlungen am selben Tag zwei Pauschalbeträge auslösen, sagt der Rechtssatz nicht ausdrücklich; der Wortlaut sagt „jede mündliche Verhandlung“; das Beispiel `verhandlungseinheiten_gleicher_tag` zeigt nur diese Lesart.
 
 ### Mehrere Revisionswerber in einer Revision: der Wortlaut kennt keine Einschränkung auf gleiches Schicksal
 **Art:** Einschränkung
@@ -118,14 +118,16 @@ Verhandlungen fällt.
 @key p52/abs2/satz2 -/
 def aufenthaltseinheiten (tage : List Nat) : Nat := tage.eraseDups.length
 
-/-- Die Zahl der Verhandlungsaufwände: für jede mündliche Verhandlung einer.
+/-- Die Zahl der Verhandlungsaufwände: für jede mündliche Verhandlung einer; die Eingabe führt je Verhandlung einen Eintrag (Lesart,
+siehe Spannungen).
 @key p52/abs2/satz2 -/
 def verhandlungseinheiten (tage : List Nat) : Nat := tage.length
 
-/-- Der Ersatz von Eingabengebühr nach § 24a in ganzen Euro: genau das tatsächlich Entrichtete (`Eingabengebuehr.entrichtet`).
+/-- Der Ersatz von Eingabengebühr nach § 24a in Cent: genau das tatsächlich Entrichtete (`Eingabengebuehr.entrichtet`, in ganzen
+Euro, daher mal 100).
 @key p52/abs2/satz3 -/
 def gebuehrErsatz (a : AustrianLawLean.VwGG.Eingabengebuehr.Ausgang) : Nat :=
-  AustrianLawLean.VwGG.Eingabengebuehr.entrichtet a
+  AustrianLawLean.VwGG.Eingabengebuehr.entrichtet a * 100
 
 /-- Der Ersatz von Kommissionsgebühren und Barauslagen in Cent: höchstens im tatsächlich entrichteten Ausmaß, und nur im
 beantragten (§ 59 Abs 1: Aufwandersatz nur auf Antrag).
@@ -234,7 +236,8 @@ theorem fahrtkosten_grenzfaelle :
 /-- Beispiel (Kette): Drei Tage hintereinander sind eine Fahrtkosteneinheit (Annahme zur Kette, siehe Spannungen). -/
 theorem fahrtkosten_kette : fahrtkosteneinheiten [10, 11, 12] = 1 := by decide
 
-/-- Beispiel: Zwei Verhandlungen am selben Tag sind ein Aufenthaltstag, aber zwei Verhandlungsaufwände. -/
+/-- Beispiel (Lesart: je Eintrag eine Verhandlung): Zwei Verhandlungen am selben Tag sind ein Aufenthaltstag, aber zwei
+Verhandlungsaufwände; den Wortlaut „jede mündliche Verhandlung“ nimmt das Beispiel beim Wort, der Rechtssatz entscheidet es nicht. -/
 theorem verhandlungseinheiten_gleicher_tag :
     aufenthaltseinheiten [10, 10] = 1 ∧ verhandlungseinheiten [10, 10] = 2 := by
   decide
@@ -272,10 +275,11 @@ theorem schriftsatzaufwand_ohne_zuschlag (p : Nat) (e : List Bool) (rws : List N
   | nil => exact absurd rfl h
   | cons r _ => exact ⟨r, rfl⟩
 
-/-- Der Ersatz der Eingabengebühr ist, was entrichtet wurde: bei Befreiung nichts, sonst der Betrag. -/
+/-- Der Ersatz der Eingabengebühr ist, was entrichtet wurde: bei Befreiung nichts, sonst der Betrag, in Cent (340 Euro sind 34 000 Cent). -/
 theorem gebuehrErsatz_befreit (g : AustrianLawLean.VwGG.Eingabengebuehr.Befreiungsgrund) (e : Nat) :
-    gebuehrErsatz (.befreit g) = 0 ∧ gebuehrErsatz (.einstweilenBefreit e) = 0 ∧ gebuehrErsatz (.gebuehr e) = e := by
-  exact ⟨rfl, rfl, rfl⟩
+    gebuehrErsatz (.befreit g) = 0 ∧ gebuehrErsatz (.einstweilenBefreit e) = 0 ∧ gebuehrErsatz (.gebuehr e) = e * 100 ∧
+    gebuehrErsatz (.gebuehr 340) = 34000 := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Der Ersatz von Kommissionsgebühren und Barauslagen übersteigt weder das Entrichtete noch das Beantragte; wer alles
 beantragt, bekommt das Entrichtete. -/

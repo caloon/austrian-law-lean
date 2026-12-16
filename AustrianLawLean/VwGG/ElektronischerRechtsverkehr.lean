@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.VwGG.Eingabengebuehr
 
 /-!
 # Elektronischer Rechtsverkehr beim Verwaltungsgerichtshof (§§ 72 bis 76 VwGG)
@@ -57,7 +58,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 ## Befunde
 
 * **Zeitpunkt der Einbringung (`einbringung_beispiele`):** Maßgeblich ist das vollständige Einlangen bei der Bundesrechenzentrum GmbH; bei vorgesehener Übermittlungsstelle der Zeitpunkt der Rückmeldung; fehlt die Rückmeldung, gilt das Einlangen; ohne vollständiges Einlangen gilt nichts.
-* **Zustellungszeitpunkt (`zustellung_beispiele`):** Der auf das Einlangen folgende Werktag; Samstage und freie Tage werden übersprungen (Freitag auf Montag, Feiertag am Montag auf Dienstag).
+* **Zustellungszeitpunkt (`zustellung_beispiele`, `zustellung_ist_werktag`):** Der auf das Einlangen folgende Werktag; Samstage und freie Tage werden übersprungen (Freitag auf Montag, Feiertag am Montag auf Dienstag). Der Zustellungstag ist immer ein Werktag; findet sich innerhalb der Zählschranke von vierzehn Tagen keiner, gibt es kein Ergebnis (`zustellung_schranke`).
+* **Gebührenschuld bei elektronischer Einbringung (`schuld_ueber_erv`):** Die Rückmeldung der Übermittlungsstelle am 30. 6. 2025 bestimmt den Einbringungszeitpunkt und damit den Satz von 240 Euro, obwohl die Daten erst am 1. 7. bei der Bundesrechenzentrum GmbH einlangen.
 * **Formmangel der Teilnehmer (`formmangel_beispiele`):** Wer verpflichtet ist und den elektronischen Rechtsverkehr nicht nutzt, begeht einen Formmangel; ist offen, ob die Verpflichtung besteht, ist der Formmangel offen (`formmangel_monoton`); wer ihn nutzt, hat keinen (`formmangel_feststehend_schlaegt_offen`).
 * **Einstellung (`einstellung_beispiele`):** Erst wenn der Formmangel nicht innerhalb der Frist verbessert wird.
 
@@ -68,7 +70,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p72/abs1/satz2: Ermächtigung des Gerichtshofes, Ausfertigungen im elektronischen Rechtsverkehr zu übermitteln (Kann-Vorschrift ohne Voraussetzungen und ohne Rechenregel).
+* @nicht-modelliert p72/abs1/satz2: Ermächtigung des Gerichtshofes, Ausfertigungen im elektronischen Rechtsverkehr zu übermitteln. Es ist eine Kann-Vorschrift im Ermessen des Gerichtshofes ohne genannte Voraussetzung; das Modell rechnet nicht, ob er davon Gebrauch macht (ob der Weg verfügbar ist, steht in `ervVerfuegbar`).
 * @nicht-modelliert p73/t1/satz1: Verordnungsermächtigung des Präsidenten mit Ermessens- und Verwaltungsmaßstäben (einfache und sparsame Verwaltung); der Inhalt der Verordnung ist Eingabe.
 * @nicht-modelliert p73/t1/satz2: Aufzählung des Verordnungsinhalts (Formate, Signaturen, Anschriftcode) ohne eigene Rechtsfolge.
 * @nicht-modelliert p74/abs2/satz2: Verweis auf das Signatur- und Vertrauensdienstegesetz und die eIDAS-Verordnung; keine eigene Rechenregel.
@@ -215,14 +217,16 @@ def eingebrachtAm (v : Verordnung) (zurGaenzeEingelangt : Bool) (einlangen : Dat
 def werktag (feiertag : Datum → Bool) (d : Datum) : Bool :=
   decide (d.wochentag < 5) && !feiertag d
 
-/-- Der nächste Werktag nach `d`, mit Zählschranke gegen Endlosschleifen. -/
-def naechsterWerktag (feiertag : Datum → Bool) : Nat → Datum → Datum
-  | 0, d => d.folgetag
-  | n + 1, d => if werktag feiertag d.folgetag then d.folgetag else naechsterWerktag feiertag n d.folgetag
+/-- Der nächste Werktag nach `d`, mit Zählschranke gegen Endlosschleifen; ist sie erschöpft, gibt es kein Ergebnis (`none`), nicht
+einen Nicht-Werktag. -/
+def naechsterWerktag (feiertag : Datum → Bool) : Nat → Datum → Option Datum
+  | 0, _ => none
+  | n + 1, d => if werktag feiertag d.folgetag then some d.folgetag else naechsterWerktag feiertag n d.folgetag
 
-/-- Der Zustellungszeitpunkt: der auf das Einlangen im Verfügungsbereich folgende Werktag.
+/-- Der Zustellungszeitpunkt: der auf das Einlangen im Verfügungsbereich folgende Werktag (`none`, wenn innerhalb von vierzehn Tagen
+keiner liegt).
 @key p75/abs2 -/
-def zustellungstag (feiertag : Datum → Bool) (einlangen : Datum) : Datum :=
+def zustellungstag (feiertag : Datum → Bool) (einlangen : Datum) : Option Datum :=
   naechsterWerktag feiertag 14 einlangen
 
 /-- Ob die Frist mit der Einbringung gewahrt ist (`none`, wenn nichts als eingebracht gilt). -/
@@ -316,14 +320,48 @@ bei Feiertag am Montag wird es Dienstag. -/
 theorem zustellung_beispiele :
     let kein : Datum → Bool := fun _ => false
     let montagFrei : Datum → Bool := fun d => d == ⟨2026, 3, 9⟩
-    zustellungstag kein ⟨2026, 3, 6⟩ = ⟨2026, 3, 9⟩ ∧ zustellungstag kein ⟨2026, 3, 8⟩ = ⟨2026, 3, 9⟩ ∧
-    zustellungstag kein ⟨2026, 3, 5⟩ = ⟨2026, 3, 6⟩ ∧ zustellungstag montagFrei ⟨2026, 3, 6⟩ = ⟨2026, 3, 10⟩ := by
+    zustellungstag kein ⟨2026, 3, 6⟩ = some ⟨2026, 3, 9⟩ ∧ zustellungstag kein ⟨2026, 3, 8⟩ = some ⟨2026, 3, 9⟩ ∧
+    zustellungstag kein ⟨2026, 3, 5⟩ = some ⟨2026, 3, 6⟩ ∧ zustellungstag montagFrei ⟨2026, 3, 6⟩ = some ⟨2026, 3, 10⟩ := by
   decide +kernel
 
-/-- Der Zustellungstag liegt immer nach dem Einlangen (Beispiele über eine Woche). -/
-theorem zustellung_nach_einlangen :
-    ∀ t : Fin 14, Datum.lt ⟨2026, 3, 1 + t.val⟩ (zustellungstag (fun _ => false) ⟨2026, 3, 1 + t.val⟩) = true := by
+/-- Der Zustellungstag ist immer ein Werktag. -/
+theorem naechsterWerktag_ist_werktag (feiertag : Datum → Bool) :
+    ∀ (n : Nat) (d z : Datum), naechsterWerktag feiertag n d = some z → werktag feiertag z = true
+  | 0, d, z, h => by simp [naechsterWerktag] at h
+  | n + 1, d, z, h => by
+    unfold naechsterWerktag at h
+    cases hw : werktag feiertag d.folgetag
+    · simp only [hw, Bool.false_eq_true, ↓reduceIte] at h
+      exact naechsterWerktag_ist_werktag feiertag n _ z h
+    · simp only [hw, ↓reduceIte, Option.some.injEq] at h
+      subst h
+      exact hw
+
+/-- Der Zustellungstag ist ein Werktag, auch bei beliebigem Feiertagskalender. -/
+theorem zustellung_ist_werktag (feiertag : Datum → Bool) (e z : Datum) (h : zustellungstag feiertag e = some z) :
+    werktag feiertag z = true :=
+  naechsterWerktag_ist_werktag feiertag 14 e z h
+
+/-- Die Zählschranke (Beispiel beidseitig): Sind die dreizehn Tage nach Montag, 2. 3. 2026 frei, ist der vierzehnte Tag der
+Zustellungstag; sind es vierzehn, gibt es kein Ergebnis; sind alle Tage frei, ebenfalls keines. -/
+theorem zustellung_schranke :
+    let frei13 : Datum → Bool := fun d => Datum.le ⟨2026, 3, 3⟩ d && Datum.le d ⟨2026, 3, 15⟩
+    let frei14 : Datum → Bool := fun d => Datum.le ⟨2026, 3, 3⟩ d && Datum.le d ⟨2026, 3, 16⟩
+    zustellungstag frei13 ⟨2026, 3, 2⟩ = some ⟨2026, 3, 16⟩ ∧ zustellungstag frei14 ⟨2026, 3, 2⟩ = none ∧
+    zustellungstag (fun _ => true) ⟨2026, 3, 2⟩ = none := by
   decide +kernel
+
+/-- Verbindung zu § 24a Z 3: Meldet die Übermittlungsstelle am 30. 6. 2025 die Übernahme zurück und langen die Daten am 1. 7. 2025
+bei der Bundesrechenzentrum GmbH ein, ist die Eingabe am 30. 6. eingebracht und der Satz der Gebühr 240 Euro; ohne Rückmeldung
+gilt das Einlangen am 1. 7. und der Satz ist 340 Euro. -/
+theorem schuld_ueber_erv :
+    (eingebrachtAm evv2015 true ⟨2025, 7, 1⟩ (some ⟨2025, 6, 30⟩)).map
+      (fun e => AustrianLawLean.VwGG.Eingabengebuehr.satz (AustrianLawLean.VwGG.Eingabengebuehr.schuldTag true ⟨2025, 6, 29⟩ e)) =
+        some 240 ∧
+    (eingebrachtAm evv2015 true ⟨2025, 7, 1⟩ none).map
+      (fun e => AustrianLawLean.VwGG.Eingabengebuehr.satz (AustrianLawLean.VwGG.Eingabengebuehr.schuldTag true ⟨2025, 6, 29⟩ e)) =
+        some 340 := by
+  decide
 
 /-- Die Beschränkung des vierten Unterabschnitts: Nicht unmittelbar beim Gerichtshof einzubringende Schriftsätze sind
 nicht erfasst. -/

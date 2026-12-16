@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Feststellungsanträge in Amtshaftungs-, Organhaftungs- und Vergabesachen (§§ 64 bis 70 VwGG)
@@ -49,23 +50,23 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 70: „die §§ 22 bis 25“: Ob die dazwischen liegende Bestimmung des § 24a (Eingabengebühr) mitgemeint ist, sagt der Text nicht; das Modell lässt sie offen (`erfasst`: `Wertung.offen`). Ob für den Feststellungsantrag eine Eingabengebühr nach § 24a anfällt, ist damit im Modell offen; § 24a nennt den Feststellungsantrag auch nicht (siehe `AustrianLawLean.VwGG.Eingabengebuehr`, Antrag „sonstige“).
 * § 70: „Soweit sich aus den §§ 64 bis 69 nicht anderes ergibt“: Welche der verwiesenen Bestimmungen durch §§ 64 bis 69 verdrängt werden, ist eine Auslegungsfrage des Einzelfalls; das Modell nimmt sie als Eingabe von `anwendung`.
-* § 65 Abs 1 Satz 2: „binnen zwei Wochen nach Rechtskraft“ lässt offen, ob der Tag der Rechtskraft mitzählt; das Modell zählt ihn nicht mit (`ergaenzungsfristEnde`, Annahme).
-* § 65 Abs 3 Satz 1: Der Beginn der Zweiwochenfrist zur Aktenvorlage ist nicht genannt; das Modell nimmt den Tag der Aufforderung (`aktenfristEnde`, Annahme).
+* § 65 Abs 1 Satz 2: „binnen zwei Wochen nach Rechtskraft“ lässt offen, ob der Tag der Rechtskraft mitzählt; das Modell zählt ihn nicht mit (gleicher Wochentag zwei Wochen später, `ergaenzungsfristEnde`, Annahme).
+* § 65 Abs 3 Satz 1: Der Beginn der Zweiwochenfrist zur Aktenvorlage ist nicht genannt; das Modell nimmt den Tag der Aufforderung (`aktenfristEnde`, Annahme). Beide Fristen verschieben sich nach § 33 Abs 2 AVG (über § 70 mit § 62 Abs 1 VwGG) von einem freien Tag auf den nächsten Werktag.
 * § 64: „Parteien im Verfahren nach diesem Unterabschnitt sind“: Ob die Aufzählung abschließend ist, sagt der Text nicht; für nicht genannte Beteiligte gibt `partei` `none` aus, nicht `false`.
-* § 65 Abs 3 Satz 2: kann: Der Gerichtshof ist nicht verpflichtet, auf Grund der Akten und Behauptungen zu entscheiden (`Moeglichkeit.moeglich`).
-* § 66 „bleibt dem Gerichtshof überlassen“: Das Gesetz überlässt die Durchführung dem Gerichtshof; eine Pflicht und ein Verbot sind ausgeschlossen (`verhandlung_im_ermessen`).
+* § 65 Abs 3 Satz 2: kann: Der Gerichtshof ist nicht verpflichtet, auf Grund der Akten und Behauptungen zu entscheiden (`Moeglichkeit.moeglich`), und erst, wenn die Behörde der Aufforderung nicht nachgekommen ist, also nach Ablauf der Zweiwochenfrist ohne Vorlage.
+* § 66 „bleibt dem Gerichtshof überlassen“: Das Gesetz überlässt die Durchführung dem Gerichtshof; eine Pflicht und ein Verbot sind ausgeschlossen (`verhandlung`).
 
 ## Befunde
 
 * **Parteien (`partei_beispiele`):** Das antragstellende Gericht, die Stelle, die entschieden hat, und die Parteien des Rechtsstreits; für andere ist § 64 stumm (`none`).
 * **Antrag nur nach rechtskräftiger Unterbrechung (`antragPflicht_beispiele`):** Davor gibt es keine Pflicht; danach ist zu stellen.
-* **Zwei Wochen beidseitig (`ergaenzung_grenze`):** Ergänzende Ausführungen am vierzehnten Tag nach Rechtskraft sind noch rechtzeitig, am fünfzehnten nicht.
-* **Folgen der Nichtvorlage (`beschluss_beispiele`):** Wer sich auf welche Behauptungen stützt, hängt von der Grundlage ab: Kläger im Amtshaftungsverfahren, Beklagter im Organhaftungsverfahren, die Parteien des Rechtsstreits in den Vergabe- und Fernsehverfahren.
-* **Nur feststellend, Kosten wie im Rechtsstreit, Verfahrenshilfe gilt weiter (`wirkung_feststellend`, `kosten_des_rechtsstreits`, `verfahrenshilfe_gilt`).**
+* **Zwei Wochen beidseitig (`ergaenzung_grenze`, `ergaenzung_wochenende`):** Ergänzende Ausführungen am vierzehnten Tag nach Rechtskraft sind noch rechtzeitig, am fünfzehnten nicht; fällt das Ende auf ein Wochenende, gilt der Montag.
+* **Folgen der Nichtvorlage (`beschluss_beispiele`, `abs3_nicht_vor_fristablauf`):** Erst nach Ablauf der Frist ohne Vorlage kann beschlossen werden; wer sich auf welche Behauptungen stützt, hängt von der Grundlage ab: Kläger im Amtshaftungsverfahren, Beklagter im Organhaftungsverfahren, die Parteien des Rechtsstreits in den Vergabe- und Fernsehverfahren.
+* **Nur feststellend, Kosten wie im Rechtsstreit (`wirkung`, `kosten`), Verfahrenshilfe gilt weiter (`verfahrenshilfe_gilt`):** Die ersten beiden sind reine Festlegungen des Textes ohne Rechenregel und deshalb nur als Definition, nicht als Satz geführt.
 * **Verweisliste (`verweis_beispiele`):** § 43 Abs 6 und § 33 Abs 1 sind nicht verwiesen, § 43 Abs 5 und 7 schon; § 24a ist offen.
 
 **Annahmen:**
-* Datumsrechnung mit Tagen, ohne Verschiebung über freie Tage.
+* Der Kalender der freien Tage ist eine Eingabe (`AustrianLawLean.AVG.Fristen.Kalender`); die Fristen enden am gleichen Wochentag und verschieben sich nach § 33 Abs 2 AVG.
 * Die Verfahrensbeteiligten werden nur als Rollen geführt.
 
 ## Nicht modelliert
@@ -80,6 +81,7 @@ namespace AustrianLawLean.VwGG.FeststellungAmtshaftung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.AVG.Fristen (Kalender fristEndeWochen tagNr)
 
 /-- Die Rechtsgrundlage des Verfahrens vor dem antragstellenden Gericht. -/
 inductive Grundlage where
@@ -122,12 +124,13 @@ def antragPflicht (unterbrechungRechtskraeftig : Bool) : Option Bool :=
   if unterbrechungRechtskraeftig then some true else none
 
 /-- Das Ende der Frist von zwei Wochen, binnen der die übrigen Parteien ergänzende Ausführungen machen können (der Tag der Rechtskraft
-zählt nicht mit; Annahme).
+zählt nicht mit; Annahme): gleicher Wochentag zwei Wochen später, bei einem freien Tag der nächste Werktag (§ 33 Abs 2 AVG).
 @key p65/abs1/satz2 -/
-def ergaenzungsfristEnde (rechtskraft : Datum) : Datum := Datum.plusTage rechtskraft 14
+def ergaenzungsfristEnde (k : Kalender) (rechtskraft : Datum) : Datum :=
+  Datum.ofTag (fristEndeWochen k (Datum.toTag rechtskraft) 2)
 
 /-- Ob ergänzende Ausführungen am Tag `am` rechtzeitig sind. -/
-def ergaenzungRechtzeitig (rechtskraft am : Datum) : Bool := Datum.le am (ergaenzungsfristEnde rechtskraft)
+def ergaenzungRechtzeitig (k : Kalender) (rechtskraft am : Datum) : Bool := Datum.le am (ergaenzungsfristEnde k rechtskraft)
 
 /-- Ein Mangel des Antrags nach Abs 2. -/
 inductive Mangel where
@@ -145,9 +148,11 @@ def antragMaengel (entscheidungBezeichnet aktenAngeschlossen : Bool) : List Mang
   (if entscheidungBezeichnet then [] else [Mangel.entscheidungNichtBezeichnet]) ++
   (if aktenAngeschlossen then [] else [Mangel.aktenFehlen])
 
-/-- Das Ende der Frist von zwei Wochen zur Vorlage der Verwaltungsakten, gerechnet ab dem Tag der Aufforderung (Annahme).
+/-- Das Ende der Frist von zwei Wochen zur Vorlage der Verwaltungsakten, gerechnet ab dem Tag der Aufforderung (Annahme), bei einem freien Tag
+der nächste Werktag (§ 33 Abs 2 AVG).
 @key p65/abs3/satz1 -/
-def aktenfristEnde (aufforderung : Datum) : Datum := Datum.plusTage aufforderung 14
+def aktenfristEnde (k : Kalender) (aufforderung : Datum) : Datum :=
+  Datum.ofTag (fristEndeWochen k (Datum.toTag aufforderung) 2)
 
 /-- Auf wessen Behauptungen der Gerichtshof seinen Beschluss stützen kann. -/
 inductive Behauptungen where
@@ -172,17 +177,25 @@ def behauptungen : Grundlage → Behauptungen
 inductive Moeglichkeit where
   /-- Die Akten wurden vorgelegt: Satz 2 ist nicht einschlägig. -/
   | nichtEinschlaegig
+  /-- Die Behörde wurde nicht aufgefordert: Satz 2 ist nicht einschlägig. -/
+  | keineAufforderung
+  /-- Die Frist zur Vorlage läuft noch: die Behörde ist der Aufforderung noch nicht „nicht nachgekommen“. -/
+  | fristLaeuft
   /-- Die Behörde ist der Aufforderung nicht nachgekommen: der Gerichtshof kann auf Grund der vorliegenden Akten und der Behauptungen
   entscheiden (kann, nicht muss). -/
   | moeglich (behauptungen : Behauptungen)
   deriving DecidableEq, Repr
 
-/-- Satz 2 mit Schlussteil: Kommt die Behörde der Aufforderung nicht nach, kann der Gerichtshof seinen Beschluss auf Grund der
+/-- Satz 2 mit Schlussteil: Kommt die Behörde der Aufforderung nicht nach (also nach Ablauf der Frist ohne Vorlage), kann der Gerichtshof seinen Beschluss auf Grund der
 Akten und der Behauptungen fassen.
 @key p65/abs3/satz2
 @key p65/abs3/s1 -/
-def abs3Beschluss (g : Grundlage) (aktenVorgelegt : Bool) : Moeglichkeit :=
-  if aktenVorgelegt then .nichtEinschlaegig else .moeglich (behauptungen g)
+def abs3Beschluss (k : Kalender) (g : Grundlage) (aufforderung : Option Datum) (heute : Datum) (aktenVorgelegt : Bool) :
+    Moeglichkeit :=
+  if aktenVorgelegt then .nichtEinschlaegig
+  else match aufforderung with
+    | none => .keineAufforderung
+    | some a => if Datum.lt (aktenfristEnde k a) heute then .moeglich (behauptungen g) else .fristLaeuft
 
 /-! ## §§ 66 bis 69 -/
 
@@ -294,7 +307,14 @@ theorem antragPflicht_beispiele : antragPflicht true = some true ∧ antragPflic
 /-- Grenzfall: Am vierzehnten Tag nach der Rechtskraft sind ergänzende Ausführungen noch rechtzeitig, am fünfzehnten nicht;
 über den Monatswechsel gerechnet. -/
 theorem ergaenzung_grenze :
-    ergaenzungRechtzeitig ⟨2026, 5, 20⟩ ⟨2026, 6, 3⟩ = true ∧ ergaenzungRechtzeitig ⟨2026, 5, 20⟩ ⟨2026, 6, 4⟩ = false := by
+    ergaenzungRechtzeitig {} ⟨2026, 5, 20⟩ ⟨2026, 6, 3⟩ = true ∧ ergaenzungRechtzeitig {} ⟨2026, 5, 20⟩ ⟨2026, 6, 4⟩ = false := by
+  decide +kernel
+
+/-- Fristende auf einem Wochenende: Rechtskraft am Samstag, 2. 5. 2026; das rechnerische Ende Samstag, 16. 5. verschiebt sich auf
+Montag, 18. 5.; mit Feiertag am 18. 5. auf Dienstag, 19. 5. -/
+theorem ergaenzung_wochenende :
+    ergaenzungRechtzeitig {} ⟨2026, 5, 2⟩ ⟨2026, 5, 18⟩ = true ∧ ergaenzungRechtzeitig {} ⟨2026, 5, 2⟩ ⟨2026, 5, 19⟩ = false ∧
+    ergaenzungRechtzeitig { freieTage := [tagNr 2026 5 18] } ⟨2026, 5, 2⟩ ⟨2026, 5, 19⟩ = true := by
   decide +kernel
 
 /-- Beispiel (Mängel des Antrags): ohne Bezeichnung, ohne Akten, beides, keiner. -/
@@ -303,11 +323,16 @@ theorem maengel_beispiele :
     antragMaengel false false = [.entscheidungNichtBezeichnet, .aktenFehlen] ∧ antragMaengel true true = [] := by
   decide
 
-/-- Beispiel (alle Ausgänge von `abs3Beschluss`). -/
+/-- Beispiel (alle Ausgänge von `abs3Beschluss`): Aufforderung am 1. 3. 2026, die Frist endet am Montag, 16. 3.; am 17. 3. kann
+beschlossen werden, am 16. noch nicht; ohne Aufforderung oder mit vorgelegten Akten nie. -/
 theorem beschluss_beispiele :
-    abs3Beschluss .ahg11 false = .moeglich .klaeger ∧ abs3Beschluss .orghg9 false = .moeglich .beklagter ∧
-    abs3Beschluss .fergOderVergabe false = .moeglich .parteien ∧ abs3Beschluss .ahg11 true = .nichtEinschlaegig := by
-  decide
+    abs3Beschluss {} .ahg11 (some ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ false = .moeglich .klaeger ∧
+    abs3Beschluss {} .orghg9 (some ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ false = .moeglich .beklagter ∧
+    abs3Beschluss {} .fergOderVergabe (some ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ false = .moeglich .parteien ∧
+    abs3Beschluss {} .ahg11 (some ⟨2026, 3, 2⟩) ⟨2026, 3, 16⟩ false = .fristLaeuft ∧
+    abs3Beschluss {} .ahg11 none ⟨2026, 3, 17⟩ false = .keineAufforderung ∧
+    abs3Beschluss {} .ahg11 (some ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ true = .nichtEinschlaegig := by
+  decide +kernel
 
 /-- Beispiel zur Verweisliste, jede Stelle beidseitig: die ganz verwiesenen Paragraphen und ihre Nachbarn, die Grenzen der
 Absatzbereiche bei § 43 und § 62. -/
@@ -320,9 +345,11 @@ theorem verweis_grenzen :
     erfasst "62" 2 = .nein ∧ erfasst "33" 2 = .ja ∧ erfasst "33" 3 = .nein := by
   decide +kernel
 
-/-- Beispiel zur Frist der Aktenvorlage: 14 Tage, über einen Monatswechsel. -/
+/-- Beispiel zur Frist der Aktenvorlage: zwei Wochen, über einen Monatswechsel; ein rechnerisches Ende am Sonntag, 29. 3. 2026
+verschiebt sich auf Montag, 30. 3. -/
 theorem aktenfrist_beispiele :
-    aktenfristEnde ⟨2026, 3, 1⟩ = ⟨2026, 3, 15⟩ ∧ aktenfristEnde ⟨2026, 3, 18⟩ = ⟨2026, 4, 1⟩ := by
+    aktenfristEnde {} ⟨2026, 3, 2⟩ = ⟨2026, 3, 16⟩ ∧ aktenfristEnde {} ⟨2026, 3, 18⟩ = ⟨2026, 4, 1⟩ ∧
+    aktenfristEnde {} ⟨2026, 3, 15⟩ = ⟨2026, 3, 30⟩ := by
   decide +kernel
 
 /-- Beispiel zur Verweisliste: § 43 Abs 5 und 7 sind verwiesen, Abs 6 nicht; § 33 nur Abs 2; § 62 nur Abs 1; § 24a offen. -/
@@ -334,29 +361,13 @@ theorem verweis_beispiele :
 
 /-! ## Sätze -/
 
-/-- Das Erkenntnis ist nur feststellend; es wird je Partei einmal ausgefertigt. -/
-theorem wirkung_feststellend : wirkung = .feststellend ∧ wirkung ≠ .gestaltend ∧ ausfertigungen 3 = 3 := by
-  refine ⟨rfl, ?_, rfl⟩
-  intro h
-  cases h
-
-/-- Die Kosten sind die des Rechtsstreits vor dem antragstellenden Gericht. -/
-theorem kosten_des_rechtsstreits : kosten = .rechtsstreitVorAntragstellendemGericht := rfl
-
 /-- Die Verfahrenshilfe gilt weiter, wenn sie für den Rechtsstreit bewilligt ist; sonst sagt § 69 nichts. -/
 theorem verfahrenshilfe_gilt : verfahrenshilfeGilt true = some true ∧ verfahrenshilfeGilt false = none := by decide
 
-/-- Die Durchführung einer Verhandlung ist weder Pflicht noch Verbot. -/
-theorem verhandlung_im_ermessen : verhandlung ≠ .pflicht ∧ verhandlung ≠ .verbot := by
-  constructor <;> intro h <;> cases h
-
-/-- Ein Verfahren ohne vorgelegte Akten lässt den Beschluss nur zu (kann), er ist nie zwingend: Mit vorgelegten Akten ist die
-Stelle nicht einschlägig. -/
-theorem abs3_nur_ohne_akten (g : Grundlage) : abs3Beschluss g true = .nichtEinschlaegig ∧ abs3Beschluss g false ≠ .nichtEinschlaegig := by
-  cases g <;> exact ⟨rfl, by intro h; cases h⟩
-
-/-- Die Zahl der Ausfertigungen wächst mit den Parteien (je Partei eine). -/
-theorem ausfertigungen_je_partei (n : Nat) : ausfertigungen (n + 1) = ausfertigungen n + 1 := rfl
+/-- Nicht vor Ablauf der Frist: Am Tag des Fristendes und davor ist der Beschluss nach Satz 2 nie möglich, für jede Grundlage. -/
+theorem abs3_nicht_vor_fristablauf (k : Kalender) (g : Grundlage) (a heute : Datum) (h : Datum.lt (aktenfristEnde k a) heute = false) :
+    abs3Beschluss k g (some a) heute false = .fristLaeuft := by
+  simp [abs3Beschluss, h]
 
 /-- Feststehend schlägt offen: Eine nicht verwiesene Bestimmung bleibt es, ob etwas anderes bestimmt ist oder nicht. -/
 theorem anwendung_feststehend_schlaegt_offen (b b' : Bool) :

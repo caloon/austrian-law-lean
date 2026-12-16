@@ -53,7 +53,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.VwGG.Kompetenzkonflikt
 
-open AustrianLawLean.VwGG.AufwandersatzAntrag (Antragslage Kostenart Entscheidung entscheidung musterLage)
+open AustrianLawLean.AVG.Fristen (Kalender)
+open AustrianLawLean.VwGG.AufwandersatzAntrag (Antragslage Antragsart Kostenart Entscheidung entscheidung musterLage ohneFeiertage)
 
 /-- Ob eine Bestimmung des VfGG durch § 71 verwiesen ist. -/
 inductive Anwendung where
@@ -78,8 +79,8 @@ def antragZulaessig (beideAblehnend revisionAbgeschlossen zustaendigkeitBindendB
 
 /-- Aufwandersatz im Kompetenzkonflikt: nur auf Antrag (Ko 2026/03/0002 mit § 59 Abs 1 VwGG); ohne Antrag kein Zuspruch.
 Mit Antrag richtet sich die Entscheidung nach `AustrianLawLean.VwGG.AufwandersatzAntrag.entscheidung`. -/
-def aufwandersatz (antragGestellt allgemeinerAntrag : Bool) (art : Kostenart) (l : Antragslage) : Entscheidung :=
-  entscheidung antragGestellt allgemeinerAntrag art l
+def aufwandersatz (k : Kalender) (antrag : Antragsart) (art : Kostenart) (l : Antragslage) : Entscheidung :=
+  entscheidung k antrag art l
 
 /-! ## Beispiele und Sätze -/
 
@@ -108,14 +109,14 @@ theorem zulaessig_nicht_leer : ∃ a b c, antragZulaessig a b c = true := ⟨tru
 /-- Beispiel (der allgemeine Antrag wirkt): Eine Eingabengebühr ohne Frist wird mit allgemeinem Antrag jedenfalls zugesprochen,
 ohne ihn ist es nicht geregelt. -/
 theorem aufwandersatz_beispiele :
-    aufwandersatz true true .eingabengebuehr musterLage = .jedenfalls ∧
-    aufwandersatz true false .eingabengebuehr musterLage = .nichtGeregelt := by
-  decide
+    aufwandersatz ohneFeiertage .allgemein .eingabengebuehr musterLage = .jedenfalls ∧
+    aufwandersatz ohneFeiertage .bestimmt .eingabengebuehr musterLage = .nichtGeregelt := by
+  decide +kernel
 
 /-- Ohne Antrag kein Aufwandersatz im Kompetenzkonflikt. -/
-theorem aufwandersatz_ohne_antrag (a : Bool) (k : Kostenart) (l : Antragslage) :
-    aufwandersatz false a k l = .keinZuspruch := by
-  rfl
+theorem aufwandersatz_ohne_antrag (kal : Kalender) (k : Kostenart) (l : Antragslage) :
+    aufwandersatz kal .keiner k l = .keinZuspruch := by
+  simp [aufwandersatz, entscheidung]
 
 /-- Die Verweisliste und die Zulässigkeit sind getrennte Größen: Dieselbe Verweisung gilt bei jeder Eingabelage. -/
 theorem verweisung_unabhaengig_von_eingaben (a b c : Bool) :

@@ -1,4 +1,6 @@
 import AustrianLawLean.VfGG.Eingabengebuehr
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Eingabengebühr beim Verwaltungsgerichtshof (§ 24a VwGG, § 61 VwGG, § 64 Abs 3 ZPO)
@@ -35,6 +37,13 @@ Zitate:
 * **§ 61 Abs 1 VwGG:** „Soweit im Folgenden nicht anderes bestimmt ist, sind die Voraussetzungen und die Wirkungen
   der Bewilligung der Verfahrenshilfe nach den Vorschriften der Zivilprozessordnung – ZPO, RGBl. Nr. 113/1895, zu
   beurteilen.“
+* **§ 61 Abs 1a, 2, 3 und 4 VwGG** (Zuständigkeit und Zulässigkeit des Antrags auf Verfahrenshilfe, nur sinngemäß zusammengefasst
+  im Modell): Abs 1a: Ist das Erkenntnis mündlich verkündet, ist der Antrag auf Verfahrenshilfe nur nach einem Antrag auf
+  Ausfertigung (§ 29 Abs 4 VwGVG) zulässig, ein Nachweis ist anzuschließen. Abs 2: Hat das Verwaltungsgericht die Revision für
+  zulässig erklärt, entscheidet es über den Antrag, die Erfolgsaussichten (§ 63 Abs 1 ZPO) sind nicht maßgeblich. Abs 3: Hat es
+  sie für nicht zulässig erklärt, entscheidet der Verwaltungsgerichtshof, im Antrag ist, soweit zumutbar, kurz zu begründen,
+  warum die Revision zulässig sei. Abs 4: Für den Fristsetzungsantrag und den Kompetenzkonfliktantrag entscheidet der
+  Verwaltungsgerichtshof.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -75,11 +84,14 @@ Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Tr
 
 ## Modellannahmen
 
-* Die Gebührenschuld entsteht mit der Überreichung (Z 3, `Datum`); die elektronische Einbringung (Zeitpunkt der
-  Einbringung beim VwGH, § 75 Abs 1) ist nicht modelliert. Die Revision wird beim Verwaltungsgericht eingebracht
-  (§ 24 Abs 1 VwGG, siehe Ko 2025/03/0002); hier zählt der Tag, an dem die Gebührenschuld entsteht.
+* Die Gebührenschuld entsteht mit der Überreichung oder, bei elektronischer Einbringung, mit dem Zeitpunkt der Einbringung
+  beim VwGH (`schuldTag`, Z 3). Der Zeitpunkt der elektronischen Einbringung (§ 75 Abs 1) ist hier eine Eingabe; seine Berechnung
+  aus dem Einlangen und der Rückmeldung der Übermittlungsstelle steht in `AustrianLawLean.VwGG.ElektronischerRechtsverkehr.eingebrachtAm`,
+  die Verbindung zur Gebühr in `AustrianLawLean.VwGG.ElektronischerRechtsverkehr.schuld_ueber_erv`. Die Revision wird beim
+  Verwaltungsgericht eingebracht (§ 24 Abs 1 VwGG, siehe Ko 2025/03/0002); hier zählt der Tag, an dem die Gebührenschuld entsteht.
 * Die Beträge 240 und 340 Euro sind dieselben wie beim VfGH; die Rechenregel für eine Erhöhung ist
-  `AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`.
+  `AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`; `valorisiert` wendet sie auf den Satz `satz` des VwGG an (Lesart: der
+  Wortlaut der Z 1 Satz 3 bis 5 stimmt mit § 17a Z 1 VfGG überein, wie oben vermerkt).
 
 ## Lesarten
 
@@ -102,6 +114,12 @@ Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Tr
   kann auch keinen Ersatz der Gebühr verlangen (Ra 2026/14/0025, Fr 2025/15/0001).
 * **Verordnung zur Valorisierung nicht gefunden:** Im RIS ist keine Verordnung über die Erhöhung des Satzes nach Z 1
   gefunden worden (siehe `AustrianLawLean.VfGG.Eingabengebuehr`).
+* **Valorisierung (`valorisiert_beispiele`):** Der Satz von 340 Euro wird mit dem Quotienten der Indexzahlen vervielfacht und
+  kaufmännisch auf ganze Euro gerundet, wie beim VfGH; bei gleichen Indexzahlen bleibt er (`valorisiert_gleich`).
+* **Verfahrenshilfe (`abs1a_beispiele`, `zustaendigkeit_beispiele`):** Bei mündlich verkündetem Erkenntnis ist der Antrag nur
+  nach einem Ausfertigungsantrag zulässig; über den Antrag entscheidet das Verwaltungsgericht, wenn es die Revision für zulässig
+  erklärt hat, sonst der Verwaltungsgerichtshof (ebenso beim Fristsetzungs- und Kompetenzkonfliktantrag); ohne Ausspruch sagt § 61
+  nichts (`none`).
 * **Zuständigkeit:** Die Erhebung der Gebühr liegt beim Finanzamt Österreich (Z 6), nicht beim Gerichtshof; die
   Zahlungsaufforderung der Geschäftsstelle ist keine bescheidmäßige Festsetzung (Ra 2022/16/0095, RS 1).
 
@@ -115,51 +133,44 @@ Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Tr
   Entscheidung eines Kompetenzkonfliktes): sie gelten im Modell als `sonstige` ohne Gebühr nach Wortlaut des § 24a.
 
 * @nicht-modelliert 10000795/p24a/z1/satz2: Verordnungsermächtigung des Bundeskanzlers und des Bundesministers für Finanzen; keine Rechenregel, eine Verordnung ist nicht gefunden (siehe Befunde).
-* @nicht-modelliert 10000795/p24a/z1/satz3: Rechenvorschrift der Valorisierung; sie steht (wortgleich) in `AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`, hier nicht wiederholt.
-* @nicht-modelliert 10000795/p24a/z1/satz4: Wahl des Verbraucherpreisindex; Teil der Valorisierung (siehe `AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`).
-* @nicht-modelliert 10000795/p24a/z1/satz5: Rundung der Valorisierung auf ganze Euro; ebenda.
 * @nicht-modelliert 10000795/p24a/z4: Entrichtungsart und Nachweis (Überweisung, Zahlungsbeleg); Formvorschriften ohne Rechenregel.
 * @nicht-modelliert 10000795/p24a/z5: Abbuchung und Einziehung im elektronischen Rechtsverkehr, Verordnung des Präsidenten; Verfahrens- und Verordnungsvorschriften.
 * @nicht-modelliert 10000795/p24a/z6: Zuständigkeit des Finanzamtes Österreich für die Erhebung; im Befund erwähnt, nicht als Rechenregel.
 * @nicht-modelliert 10000795/p24a/z7: Verweis auf das Gebührengesetz 1957 (Eingaben, ohne §§ 11 Z 1 und 14).
 * @nicht-modelliert 10000795/p61/abs1/satz2: Umfang der Verfahrenshilfe (Rechtsanwalt für Abfassung und Einbringung); keine Rechenregel.
-* @nicht-modelliert 10000795/p61/abs1a: Voraussetzung eines Antrags auf Ausfertigung bei mündlich verkündetem Erkenntnis; Verfahrensvorschrift, nicht gerechnet.
-* @nicht-modelliert 10000795/p61/abs2: Zuständigkeit des Verwaltungsgerichts bei zulässiger Revision; Zuständigkeitsvorschrift.
-* @nicht-modelliert 10000795/p61/abs3: Zuständigkeit des Verwaltungsgerichtshofes bei unzulässiger Revision und Begründungspflicht; Zuständigkeitsvorschrift.
-* @nicht-modelliert 10000795/p61/abs4: Zuständigkeit des Verwaltungsgerichtshofes für Fristsetzungs- und Kompetenzkonfliktanträge.
 * @nicht-modelliert 10000795/p61/abs5: Benachrichtigung der Rechtsanwaltskammer und Auswahl des Rechtsanwalts; Organisation.
 * @nicht-modelliert 10000795/p61/abs6: Mitteilung über die Bestellung eines anderen Rechtsanwalts (§ 45 Abs 4 RAO); Organisation.
 * @nicht-modelliert 10000795/p61/abs7: Fortgelten der Verfahrenshilfe bei Abtretung durch den Verfassungsgerichtshof; Verfahrensvorschrift.
 * @nicht-modelliert 10000795/p79/abs29/satz1: Inkrafttreten mit Ablauf des Tages der Kundmachung; der Betrag blieb unverändert, daher für die Rechnung ohne Wirkung (siehe `satz`).
 * @nicht-modelliert 10001699/p64: § 64 ZPO ist in `AustrianLawLean.VfGG.Eingabengebuehr` modelliert (Zitate, Befreiung, Beweise); hier wird nur `verfahrenshilfeBefreit` daraus benutzt.
 * @nicht-modelliert 20008715/p1: VwGH-Aufwandersatzverordnung 2014 § 1 (Pauschalbeträge) nur erwähnt; die Beträge sind Eingaben der Module zu den §§ 47 ff VwGG (siehe `AustrianLawLean.VwGG.AufwandersatzMehrere`).
-* @nicht-modelliert 10000795/p79/abs1: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs2: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs3: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs4: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs5: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs6: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs7: Außerkrafttreten älterer Übergangsrechte und Novellen; ohne Bezug zur Eingabengebühr.
-* @nicht-modelliert 10000795/p79/abs8: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs9: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs10: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs11: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs12: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs13: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs14: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs15: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs16: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs17: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs18: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs1: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs2: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs3: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs4: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs5: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs6: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs7: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs8: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs9: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs10: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs11: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs12: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs13: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs14: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs15: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs16: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs17: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs18: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
 * @nicht-modelliert 10000795/p79/abs19: Inkrafttreten von § 24a Z 4 und 6 (Entrichtung und Zuständigkeit) mit 1. Juli 2020; das Modul rechnet nur die Gebühr, nicht ihre Entrichtungsart.
-* @nicht-modelliert 10000795/p79/abs20: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs21: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs22: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs23: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs24: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
-* @nicht-modelliert 10000795/p79/abs25: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs20: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs21: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs22: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs23: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs24: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
+* @nicht-modelliert 10000795/p79/abs25: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
 * @nicht-modelliert 10000795/p79/abs26: Inkrafttreten von § 24a Z 2 in der Fassung BGBl. I Nr. 70/2024 mit 15. Juli 2024; die Befreiung (`befreiung`) wird ohne Stichtag nach heutigem Wortlaut geprüft.
-* @nicht-modelliert 10000795/p79/abs27: Inkrafttretens- oder Außerkrafttretensregel zu anderen Bestimmungen des VwGG (Änderungsgesetz); ohne Bezug zur Eingabengebühr, nicht gerechnet.
+* @nicht-modelliert 10000795/p79/abs27: Inkrafttreten früherer Novellen; das Modell rechnet nur mit der geltenden Fassung, ein Inkrafttretensstichtag wird nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -167,6 +178,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VwGG.Eingabengebuehr
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Monoton)
 open AustrianLawLean.VfGG.Eingabengebuehr (Verfahrenshilfe verfahrenshilfeBefreit)
 
 /-- Der Gebührensatz in ganzen Euro nach dem Tag der Gebührenschuld: 240 Euro bis einschließlich 30. Juni 2025, 340 Euro
@@ -178,12 +191,102 @@ danach (§ 79 Abs 28 VwGG). Der Betrag gilt nach Abs 29 auch in der Fassung des 
 def satz (schuld : Datum) : Nat :=
   if Datum.le schuld ⟨2025, 6, 30⟩ then 240 else 340
 
-/-- Der Tag, an dem die Gebührenschuld entsteht und die Gebühr fällig wird: der Tag der Überreichung, bei elektronischer Einbringung
-der Tag der Einbringung beim Verwaltungsgerichtshof (§ 75 Abs 1).
-@key 10000795/p24a/z3/satz1
-@key 10000795/p24a/z3/satz2 -/
+/-- Z 1 Satz 3 bis 5: der erhöhte Satz in ganzen Euro aus dem Satz des VwGG am Tag der Schuld und den Indexzahlen (`indexAlt`
+für Jänner 2025 oder den Jänner des Jahres der letzten Erhöhung, `indexNeu` für die Neufestsetzung), kaufmännisch gerundet;
+dieselbe Rechenregel wie beim VfGH (`AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz`).
+@key 10000795/p24a/z1/satz3
+@key 10000795/p24a/z1/satz4
+@key 10000795/p24a/z1/satz5 -/
+def valorisiert (schuld : Datum) (indexAlt indexNeu : Nat) : Nat :=
+  AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz (satz schuld) indexAlt indexNeu
+
+/-- Der Tag, an dem die Gebührenschuld entsteht: der Tag der Überreichung, bei elektronischer Einbringung der Tag der
+Einbringung beim Verwaltungsgerichtshof (§ 75 Abs 1).
+@key 10000795/p24a/z3/satz1 -/
 def schuldTag (elektronisch : Bool) (ueberreichung einbringung : Datum) : Datum :=
   if elektronisch then einbringung else ueberreichung
+
+/-- Ob die Gebühr am Tag `heute` fällig ist: mit dem Zeitpunkt der Schuld (Z 3 Satz 2; Ko 2025/03/0002: bereits im Zeitpunkt der
+Überreichung der Eingabe).
+@key 10000795/p24a/z3/satz2 -/
+def istFaellig (elektronisch : Bool) (ueberreichung einbringung heute : Datum) : Bool :=
+  Datum.le (schuldTag elektronisch ueberreichung einbringung) heute
+
+/-! ## § 61: Verfahrenshilfe, Zulässigkeit und Zuständigkeit -/
+
+/-- Das Ergebnis der Prüfung des Abs 1a. -/
+inductive Abs1a where
+  /-- Das Erkenntnis wurde nicht mündlich verkündet: Abs 1a gilt nicht. -/
+  | nichtEinschlaegig
+  /-- Der Antrag ist zulässig. -/
+  | zulaessig
+  /-- Nach mündlicher Verkündung ohne vorherigen Antrag auf Ausfertigung: unzulässig. -/
+  | unzulaessig
+  /-- Zulässig, aber der Nachweis über den Ausfertigungsantrag fehlt; die Rechtsfolge nennt der Text nicht. -/
+  | nachweisFehlt
+  deriving DecidableEq, Repr
+
+/-- Abs 1a: Bei mündlich verkündetem Erkenntnis ist der Antrag auf Verfahrenshilfe nur nach einem Antrag auf Ausfertigung durch
+einen Berechtigten zulässig; der Nachweis ist anzuschließen.
+@key 10000795/p61/abs1a -/
+def abs1a (muendlichVerkuendet ausfertigungBeantragt nachweisAngeschlossen : Bool) : Abs1a :=
+  if !muendlichVerkuendet then .nichtEinschlaegig
+  else if !ausfertigungBeantragt then .unzulaessig
+  else if nachweisAngeschlossen then .zulaessig
+  else .nachweisFehlt
+
+/-- Was der Verwaltungsgerichtshof oder das Verwaltungsgericht über die Zulässigkeit der Revision ausgesprochen hat. -/
+inductive Ausspruch where
+  /-- Die Revision ist zulässig. -/
+  | zulaessig
+  /-- Die Revision ist nicht zulässig. -/
+  | nichtZulaessig
+  /-- Es liegt kein Ausspruch vor. -/
+  | keiner
+  deriving DecidableEq, Repr
+
+/-- Wofür Verfahrenshilfe beantragt wird. -/
+inductive Hilfeart where
+  /-- Für die Abfassung und Einbringung einer Revision. -/
+  | revision (ausspruch : Ausspruch)
+  /-- Für einen Fristsetzungsantrag. -/
+  | fristsetzung
+  /-- Für einen Antrag auf Entscheidung eines Kompetenzkonfliktes. -/
+  | kompetenzkonflikt
+  deriving DecidableEq, Repr
+
+/-- Das Gericht, das über den Antrag auf Verfahrenshilfe entscheidet. -/
+inductive Gericht where
+  /-- Das Verwaltungsgericht. -/
+  | verwaltungsgericht
+  /-- Der Verwaltungsgerichtshof. -/
+  | verwaltungsgerichtshof
+  deriving DecidableEq, Repr
+
+/-- Abs 2 bis 4: Bei zulässiger Revision entscheidet das Verwaltungsgericht, bei nicht zulässiger der Verwaltungsgerichtshof, über
+Fristsetzungs- und Kompetenzkonfliktanträge der Verwaltungsgerichtshof; ohne Ausspruch sagt § 61 nichts (`none`).
+@key 10000795/p61/abs2/satz1
+@key 10000795/p61/abs3/satz1
+@key 10000795/p61/abs4 -/
+def zustaendigkeit : Hilfeart → Option Gericht
+  | .revision .zulaessig => some .verwaltungsgericht
+  | .revision .nichtZulaessig => some .verwaltungsgerichtshof
+  | .revision .keiner => none
+  | .fristsetzung => some .verwaltungsgerichtshof
+  | .kompetenzkonflikt => some .verwaltungsgerichtshof
+
+/-- Abs 2 Satz 2: Die Erfolgsaussichten der Rechtsverfolgung (§ 63 Abs 1 ZPO) sind für die Entscheidung des Verwaltungsgerichts
+nicht maßgeblich (`some false`); für die anderen Entscheidungen sagt Abs 2 nichts (`none`), es gilt Abs 1 mit der ZPO.
+@key 10000795/p61/abs2/satz2 -/
+def erfolgsaussichtenMassgeblich : Hilfeart → Option Bool
+  | .revision .zulaessig => some false
+  | _ => none
+
+/-- Abs 3 Satz 2: Es fehlt die Begründung, warum entgegen dem Ausspruch die Revision zulässig sei, wenn sie dem Antragsteller zumutbar
+war (eine Wertung, Voreinstellung offen) und nicht gegeben wurde.
+@key 10000795/p61/abs3/satz2 -/
+def begruendungFehlt (zumutbar : Wertung) (begruendet : Bool) : Wertung :=
+  Wertung.und zumutbar (Wertung.ofBool !begruendet)
 
 /-- Die Eingabe, für die § 24a gilt, oder eine andere.
 @key 10000795/p24a/t1/satz1 -/
@@ -275,6 +378,50 @@ theorem schuldTag_beispiele :
     schuldTag false ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = ⟨2025, 6, 30⟩ ∧ schuldTag true ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = ⟨2025, 7, 1⟩ ∧
     satz (schuldTag false ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩) = 240 ∧ satz (schuldTag true ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩) = 340 := by
   decide
+
+/-- Beispiel (Fälligkeit, Grenzen beidseitig): Die Gebühr ist am Tag der Überreichung fällig, am Vortag nicht; bei elektronischer
+Einbringung zählt der Tag der Einbringung. -/
+theorem faellig_beispiele :
+    istFaellig false ⟨2026, 5, 4⟩ ⟨2026, 5, 6⟩ ⟨2026, 5, 4⟩ = true ∧ istFaellig false ⟨2026, 5, 4⟩ ⟨2026, 5, 6⟩ ⟨2026, 5, 3⟩ = false ∧
+    istFaellig true ⟨2026, 5, 4⟩ ⟨2026, 5, 6⟩ ⟨2026, 5, 5⟩ = false ∧ istFaellig true ⟨2026, 5, 4⟩ ⟨2026, 5, 6⟩ ⟨2026, 5, 6⟩ = true := by
+  decide
+
+/-- Beispiel (Valorisierung, kaufmännische Rundung): 340 Euro bei 103 zu 100 sind 350,2, also 350; bei 107 zu 100 sind es 363,8,
+also 364; vor dem 1. Juli 2025 geht die Rechnung vom Satz 240 aus. -/
+theorem valorisiert_beispiele :
+    valorisiert ⟨2026, 1, 1⟩ 100 103 = 350 ∧ valorisiert ⟨2026, 1, 1⟩ 100 107 = 364 ∧ valorisiert ⟨2026, 1, 1⟩ 100 110 = 374 ∧
+    valorisiert ⟨2025, 6, 30⟩ 100 110 = 264 := by
+  decide
+
+/-- Bei gleichen Indexzahlen bleibt der Satz des VwGG, wie er ist. -/
+theorem valorisiert_gleich (d : Datum) (i : Nat) (hi : 0 < i) : valorisiert d i i = satz d :=
+  AustrianLawLean.VfGG.Eingabengebuehr.neuerSatz_gleich (satz d) i hi
+
+/-- Beispiel (Abs 1a, alle Ausgänge). -/
+theorem abs1a_beispiele :
+    abs1a false false false = .nichtEinschlaegig ∧ abs1a true false true = .unzulaessig ∧ abs1a true true true = .zulaessig ∧
+    abs1a true true false = .nachweisFehlt := by
+  decide
+
+/-- Beispiel (Zuständigkeit, alle Fälle). -/
+theorem zustaendigkeit_beispiele :
+    zustaendigkeit (.revision .zulaessig) = some .verwaltungsgericht ∧
+    zustaendigkeit (.revision .nichtZulaessig) = some .verwaltungsgerichtshof ∧ zustaendigkeit (.revision .keiner) = none ∧
+    zustaendigkeit .fristsetzung = some .verwaltungsgerichtshof ∧ zustaendigkeit .kompetenzkonflikt = some .verwaltungsgerichtshof ∧
+    erfolgsaussichtenMassgeblich (.revision .zulaessig) = some false ∧
+    erfolgsaussichtenMassgeblich (.revision .nichtZulaessig) = none ∧ erfolgsaussichtenMassgeblich .fristsetzung = none := by
+  decide
+
+/-- Beispiel (Begründung nach Abs 3 Satz 2): fehlt, wenn zumutbar und nicht gegeben; nicht, wenn gegeben oder unzumutbar; offen,
+wenn die Zumutbarkeit offen ist und die Begründung fehlt. -/
+theorem begruendung_beispiele :
+    begruendungFehlt .ja false = .ja ∧ begruendungFehlt .ja true = .nein ∧ begruendungFehlt .nein false = .nein ∧
+    begruendungFehlt .offen false = .offen ∧ begruendungFehlt .offen true = .nein := by
+  decide
+
+/-- Monotonie (AGENTS.md 3.2): Wird die Zumutbarkeit entschieden, bleibt ein entschiedener Begründungsmangel gleich. -/
+theorem begruendungFehlt_monoton (b : Bool) : Monoton (fun z => begruendungFehlt z b) :=
+  fun _ _ h => Wertung.und_mono h (Wertung.verfeinert_refl _)
 
 /-! ## Beispiele (jeder Ausgang kommt vor) -/
 
