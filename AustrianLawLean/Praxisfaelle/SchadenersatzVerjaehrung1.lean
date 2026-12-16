@@ -83,14 +83,14 @@ def spaetestens2019 : Wissen := { beiErkundigung := some ⟨2019, 12, 31⟩ }
 def tueren : Fall :=
   { handlung := ⟨2010, 2, 9⟩, schadenseintritt := ⟨2013, 1, 1⟩,
     schaden := spaetestens2019, schaediger := spaetestens2019, ursache := spaetestens2019,
-    geburt := none }
+    geburt := none, hindernis := .keines }
 
 /-- Tag der Klage: 8. 2. 2024. -/
 def klagetag : Tag := tagNr 2024 2 8
 
 /-- **Frage:** Ist die am 8. 2. 2024 eingebrachte Klage gegen die Generalplanerin verspätet, wenn die Klägerin bei zumutbarer Erkundigung spätestens 2019 Kenntnis von Schaden, Schädiger und Ursache hatte? **Antwort:** Ja, die Frist von drei Jahren endete spätestens am 31. 12. 2022; so die Ansicht des Berufungsgerichts, die der OGH in 7 Ob 219/25v nicht beanstandet, und das Ergebnis des OGH (verjährt). -/
 theorem tueren_wie_entschieden :
-    ende tueren ≤ tagNr 2022 12 31 ∧ rechtzeitig tueren klagetag = false := by
+    ende tueren = some (tagNr 2022 12 31) ∧ rechtzeitig tueren klagetag = .nein := by
   decide
 
 /-- Gegenstück mit anderem Zeitpunkt der Kenntnis. -/
@@ -101,17 +101,17 @@ def tueren2021 : Fall :=
     ursache := { tatsaechlich := some ⟨2021, 2, 12⟩ } }
 
 /-- **Frage:** Wäre dieselbe Klage rechtzeitig gewesen, wenn die Klägerin erst am 12. 2. 2021 Kenntnis von Schaden, Schädiger und Ursache erlangt hätte? **Antwort:** Ja, im Modell endet die Frist dann am 12. 2. 2024; das ist eine Rechnung des Modells, keine Aussage des Gerichts über diesen anderen Sachverhalt. -/
-theorem tueren_gegenstueck : rechtzeitig tueren2021 klagetag = true := by
+theorem tueren_gegenstueck : rechtzeitig tueren2021 klagetag = .ja := by
   decide
 
 /-- **Frage:** Ist die Klage vom 8. 2. 2024 verspätet, wenn der Klägerin weitere Erkundigungen ohne Überspannung schon am 7. 2. 2021 zumutbar waren (mehr als drei Jahre vor der Klage, Rz 18), und rechtzeitig, wenn erst am 8. 2. 2021? **Antwort:** Ja, am 7. 2. 2021 endet die Frist am 7. 2. 2024, die Klage kommt einen Tag zu spät; am 8. 2. 2021 endet sie am Klagetag (die Grenze folgt aus dem Fristende des Modells, der OGH nennt sie nicht). -/
 theorem tueren_rz18 :
     rechtzeitig { tueren with schaden := { beiErkundigung := some ⟨2021, 2, 7⟩ },
                               schaediger := { beiErkundigung := some ⟨2021, 2, 7⟩ },
-                              ursache := { beiErkundigung := some ⟨2021, 2, 7⟩ } } klagetag = false ∧
+                              ursache := { beiErkundigung := some ⟨2021, 2, 7⟩ } } klagetag = .nein ∧
     rechtzeitig { tueren with schaden := { beiErkundigung := some ⟨2021, 2, 8⟩ },
                               schaediger := { beiErkundigung := some ⟨2021, 2, 8⟩ },
-                              ursache := { beiErkundigung := some ⟨2021, 2, 8⟩ } } klagetag = true := by
+                              ursache := { beiErkundigung := some ⟨2021, 2, 8⟩ } } klagetag = .ja := by
   decide
 
 end AustrianLawLean.Praxisfaelle.SchadenersatzVerjaehrung1

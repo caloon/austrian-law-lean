@@ -153,7 +153,7 @@ theorem eigentum_boerse :
 
 /-- Ingos Forderung: Reparatur im gewerblichen Betrieb (§ 1486 Z 1), Werk vollendet am 20. November
     2023 (Beginn nach RS0034206). -/
-def ingo : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩ }
+def ingo : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .keines }
 
 /-- Heute im Fall: der 5. Dezember 2026. -/
 def heute : Tag := tagNr 2026 12 5

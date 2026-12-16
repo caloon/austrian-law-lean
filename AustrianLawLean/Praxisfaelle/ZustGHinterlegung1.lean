@@ -73,7 +73,7 @@ open AustrianLawLean.ZustG.Zustellung
 
 /-- Die Hinterlegung: Abholfrist vom 27. Mai bis 14. Juni 2021 (19 Tage), Verständigung ordnungsgemäß. -/
 def hinterlegung : Hinterlegung :=
-  { beginn := tagNr 2021 5 27, abholfristTage := 19 }
+  { beginn := tagNr 2021 5 27, abholfristTage := 19, rueckkehr := .keine }
 
 /-- Kalender für Mai und Juni 2021 um die Fristenden: nur Samstag und Sonntag (der Feiertag Fronleichnam,
     3. Juni 2021, liegt vor dem Fristende). -/

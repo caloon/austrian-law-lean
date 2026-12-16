@@ -132,6 +132,16 @@ inductive Ausnahme where
   | kleinesGebaeude
   deriving DecidableEq, Repr
 
+/-- Inhalt einer allfälligen Anzeige nach § 3 EAVG für die Ausnahme des § 5 Z 2 EAVG (Abbruchreife). -/
+inductive AnzeigeAbbruchreife where
+  /-- Es gibt keine Anzeige nach § 3 EAVG. -/
+  | keineAnzeige
+  /-- Eine Anzeige nach § 3 existiert und bezeichnet das Gebäude als abbruchreif. -/
+  | bezeichnet
+  /-- Eine Anzeige nach § 3 existiert, bezeichnet das Gebäude aber nicht als abbruchreif. -/
+  | nichtBezeichnet
+  deriving DecidableEq, Repr
+
 /-- Das Gebäude, soweit § 5 EAVG an seine Eigenschaften anknüpft. Alle Felder sind Angaben des Aufrufers;
     die Voreinstellungen beschreiben ein gewöhnliches, nicht ausgenommenes Wohnhaus. -/
 structure Gebaeude where
@@ -141,9 +151,8 @@ structure Gebaeude where
   objektivAbbruchreif : Bool := false
   /-- Z 2: Der Kaufvertrag geht davon aus, dass der Käufer es binnen dreier Jahre nach Vertragsabschluss abbricht. -/
   vertragGehtVonAbbruchAus : Bool := false
-  /-- Z 2: `none` = es gibt keine Anzeige nach § 3; `some b` = es gibt eine, und `b` sagt, ob sie das Gebäude als
-      abbruchreif bezeichnet („allfällige Anzeige“). -/
-  anzeigeBezeichnetAbbruchreif : Option Bool := none
+  /-- Z 2: Allfällige Anzeige nach § 3 EAVG (`keineAnzeige`, `bezeichnet` oder `nichtBezeichnet`). -/
+  anzeigeBezeichnetAbbruchreif : AnzeigeAbbruchreife := .keineAnzeige
   /-- Z 3: Es wird ausschließlich für Gottesdienste und sonstige religiöse Zwecke genutzt. -/
   ausschliesslichReligioes : Bool := false
   /-- Z 4: Geplante Nutzungsdauer in Monaten, wenn es provisorisch errichtet wurde; `none`: nicht provisorisch. -/
@@ -169,7 +178,7 @@ structure Gebaeude where
 def ausnahmen (a : Geschaeftsart) (g : Gebaeude) : List Ausnahme :=
   (if g.nurFrostfrei then [Ausnahme.frostfrei] else []) ++
   (if istVerkauf a && g.objektivAbbruchreif && g.vertragGehtVonAbbruchAus &&
-      (match g.anzeigeBezeichnetAbbruchreif with | none => true | some b => b)
+      (match g.anzeigeBezeichnetAbbruchreif with | .keineAnzeige | .bezeichnet => true | .nichtBezeichnet => false)
    then [Ausnahme.abbruchreif] else []) ++
   (if g.ausschliesslichReligioes then [Ausnahme.religioes] else []) ++
   (match g.provisorischGeplanteMonate with
@@ -241,9 +250,9 @@ theorem ausnahmen_beispiele :
     ausnahmen .verkauf { objektivAbbruchreif := true, vertragGehtVonAbbruchAus := true } = [.abbruchreif] ∧
     ausnahmen .bestandgabe { objektivAbbruchreif := true, vertragGehtVonAbbruchAus := true } = [] ∧
     ausnahmen .verkauf { objektivAbbruchreif := true, vertragGehtVonAbbruchAus := true,
-                         anzeigeBezeichnetAbbruchreif := some false } = [] ∧
+                         anzeigeBezeichnetAbbruchreif := .nichtBezeichnet } = [] ∧
     ausnahmen .verkauf { objektivAbbruchreif := true, vertragGehtVonAbbruchAus := true,
-                         anzeigeBezeichnetAbbruchreif := some true } = [.abbruchreif] ∧
+                         anzeigeBezeichnetAbbruchreif := .bezeichnet } = [.abbruchreif] ∧
     ausnahmen .verkauf { objektivAbbruchreif := true, vertragGehtVonAbbruchAus := false } = [] ∧
     ausnahmen .bestandgabe { ausschliesslichReligioes := true } = [.religioes] ∧
     ausnahmen .bestandgabe { provisorischGeplanteMonate := some 24 } = [.provisorisch] ∧

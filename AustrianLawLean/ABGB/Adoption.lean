@@ -193,7 +193,7 @@ besitzt zwei entschiedene Verfeinerungen mit verschiedenem Ergebnis): `Ausnahme.
 * `Annehmender.entscheidungsfaehig : Bool := true` (Status- und Fähigkeitsparameter zu § 191 Abs 1 Satz 1
   ABGB; Voreinstellung `true` = permissiv, stützt sich für den mindestens 25-jährigen Annehmenden auf die
   gesetzliche Zweifelsvermutung für Volljährige nach § 24 Abs 2 Satz 2 ABGB, wie in `OTPG.Lebendspende`;
-  `Wahlkind.entscheidungsfaehigFestgestellt : Option Bool := none` folgt der gesetzlichen Vermutung des
+  `Wahlkind.entscheidungsfaehigFestgestellt : EntscheidungsfaehigkeitFeststellung := .keineFeststellung` folgt der gesetzlichen Vermutung des
   § 192 Abs 2 Satz 2 ABGB über `ABGB.Name.entscheidungsfaehig`).
 * `Annehmender.vermoegenssorgeOffen : Bool := false` (Tatsachen- und Verfahrensparameter zu § 191 Abs 3:
   gerichtliche Betrauung mit der Vermögenssorge ohne Entbindung; Voreinstellung `false` = permissiv).
@@ -349,12 +349,23 @@ def Antrag.Verfeinert (a a' : Antrag) : Prop :=
 /-- Alle Wertungsfelder in `Antrag` sind entschieden. -/
 def Antrag.entschieden (a : Antrag) : Prop := a.ehe.entschieden
 
+/-- Feststellung zur Entscheidungsfähigkeit des Wahlkindes (§ 192 Abs 2 Satz 2, § 865 Abs 1 Satz 2 ABGB):
+    ohne abweichende Feststellung gilt die gesetzliche Vermutung. -/
+inductive EntscheidungsfaehigkeitFeststellung where
+  /-- Keine abweichende Feststellung: gesetzliche Vermutung gilt. -/
+  | keineFeststellung
+  /-- Entscheidungsfähigkeit ausdrücklich festgestellt. -/
+  | entscheidungsfaehig
+  /-- Fehlende Entscheidungsfähigkeit ausdrücklich festgestellt. -/
+  | nicht
+  deriving DecidableEq, Repr
+
 /-- Das Wahlkind. -/
 structure Wahlkind where
   geburt : Datum
   /-- Ergebnis einer Prüfung der Entscheidungsfähigkeit, die die gesetzliche Vermutung ersetzt (zum
       Beispiel bei einem unmündigen oder einem volljährigen Wahlkind ohne Entscheidungsfähigkeit). -/
-  entscheidungsfaehigFestgestellt : Option Bool := none
+  entscheidungsfaehigFestgestellt : EntscheidungsfaehigkeitFeststellung := .keineFeststellung
   deriving DecidableEq, Repr
 
 /-- Vollendete Lebensjahre des Wahlkindes am Stichtag (§ 903 Satz 1 ABGB). -/
@@ -369,7 +380,10 @@ def Wahlkind.minderjaehrig (w : Wahlkind) (stichtag : Datum) : Bool :=
     entscheidungsfähig, solange nichts anderes festgestellt ist (§ 865 Abs 1 Satz 2). -/
 def Wahlkind.entscheidungsfaehig (w : Wahlkind) (stichtag : Datum) : Bool :=
   ABGB.Name.entscheidungsfaehig (!Geschaeftsfaehigkeit.unmuendig (w.alter stichtag))
-    w.entscheidungsfaehigFestgestellt
+    (match w.entscheidungsfaehigFestgestellt with
+     | .keineFeststellung => none
+     | .entscheidungsfaehig => some true
+     | .nicht => some false)
 
 /-- Wer den Annahmevertrag für das Wahlkind schließt. -/
 inductive Vertragsschluss where
@@ -1500,8 +1514,10 @@ example : ({ lageLebensgefaehrten with antrag := { lageLebensgefaehrten.antrag w
 /-- Wer schließt den Vertrag: das Kind mit 12 nicht, mit 15 schon (Vermutung bei Mündigen). -/
 example : jonas.schliesst heute = .gesetzlicherVertreter := by decide
 example : ({ geburt := ⟨2011, 6, 1⟩ } : Wahlkind).schliesst heute = .wahlkindSelbst := by decide
-example : ({ geburt := ⟨2011, 6, 1⟩, entscheidungsfaehigFestgestellt := some false } : Wahlkind).schliesst heute =
-    .gesetzlicherVertreter := by decide
+example : ({ geburt := ⟨2011, 6, 1⟩, entscheidungsfaehigFestgestellt := .nicht } : Wahlkind).schliesst heute =
+    .gesetzlicherVertreter ∧
+    ({ geburt := ⟨2018, 6, 1⟩, entscheidungsfaehigFestgestellt := .entscheidungsfaehig } : Wahlkind).schliesst heute =
+    .wahlkindSelbst := by decide
 example : ({ geburt := ⟨1990, 6, 1⟩ } : Wahlkind).schliesst heute = .wahlkindSelbst := by decide
 
 /-- Einwilligung des Vertreters (alle vier Ausgänge). -/
