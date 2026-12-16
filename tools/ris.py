@@ -504,10 +504,14 @@ def judikatur_meldung(jd: dict, gericht: str | None = None) -> str:
 
 
 def hinweis_neubelegung(norm: dict, neu: dict) -> str | None:
-    """Ein Datum nach der dokumentierten Aufhebung ist ein Hinweis, kein Beweis für einen anderen Inhalt."""
+    """Ein Datum nach der dokumentierten Aufhebung ist ein Hinweis, kein Beweis für einen anderen Inhalt.
+
+    `ausser_kraft` ist der letzte Geltungstag der modellierten Fassung (JJJJ-MM-TT, wie `ab` aus dem RIS); erst eine
+    Fassung, die danach beginnt, kann eine Neubelegung der Nummer sein. Der Hinweis zählt nicht als offen, wird aber
+    am Ende des Laufs gezählt, damit eine falsch gesetzte `ausser_kraft` keine echte Änderung still verdeckt."""
     ende, beginn = norm.get("ausser_kraft"), neu.get("ab")
-    # `bekannt` kann eine heute modellierte Neubelegung enthalten (z. B. ABGB § 184).
-    # Deren nächste Änderung muss dann weiterhin als offen gemeldet werden.
+    # `bekannt` kann eine heute modellierte Neubelegung enthalten (z. B. ABGB § 184): dann gilt die Neubelegung als
+    # schon gesichtet, und deren nächste Änderung muss weiterhin als offen gemeldet werden.
     if ende and beginn and beginn > ende and not norm.get("bekannt"):
         return (f'[INFO] Mögliche Neubelegung nach Außerkrafttreten am {ende}: '
                 f'{neu["nor"]} ab {beginn} ({neu["kundmachung"]})')
@@ -574,6 +578,7 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
     heute = datetime.date.today()
     seit = cfg["stand"]
     offen: list[dict] = []
+    neubelegungen = 0  # Hinweise auf mögliche Neubelegung (zählen nicht als offen, werden aber gemeldet)
 
     # Gesetze mit >= 3 Normen oder Abdeckung einmal pro Gesetz laden und lokal abgleichen
     ziel_cfg = {"normen": ziel_normen, "abdeckung": ziel_abdeckung}
@@ -592,7 +597,7 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
         ausser_kraft = n.get("ausser_kraft")
         land = n.get("land")
         key = (land, n["gesetzesnummer"])
-        # `gilt_ab` in stand.json: die Norm ist kundgemacht, gilt aber erst ab diesem Tag (Jahreswechsel-Verordnungen);
+        # `gilt_ab` im Stand: die Norm ist kundgemacht, gilt aber erst ab diesem Tag (Jahreswechsel-Verordnungen);
         # bis dahin wird ihre Fassung an diesem Tag abgefragt statt „gilt heute nicht mehr“ zu melden.
         pruef_tag = max(heute.isoformat(), n.get("gilt_ab", ""))
         if key in gesetz_cache and pruef_tag == heute.isoformat():
@@ -603,7 +608,7 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
                 gesetz_cache[key] = geltende_bestimmungen(n["gesetzesnummer"], heute.isoformat(), land)
                 f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land, bekannt)
         if f_ is None:
-            # `ausser_kraft` in stand.json: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
+            # `ausser_kraft` im Stand: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
             if not (ausser_kraft and ausser_kraft < heute.isoformat()):
                 meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
         elif f_["nor"] not in bekannt:
@@ -630,6 +635,7 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
                 meldungen.append(f'angekündigte Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
         status = "OFFEN" if meldungen else "INFO " if hinweise else "ok   "
         print(f"  {status} {name} ({n['dokumentnummer']})")
+        neubelegungen += len(hinweise)
         for hinweis in hinweise:
             print(f"        {hinweis}")
         for m in meldungen:
@@ -683,6 +689,9 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
         offen += neu
 
     print(f"\n{len(offen)} offen. ({_ABFRAGEN} RIS-Abfragen)")
+    if neubelegungen:
+        print(f"{neubelegungen} Hinweise auf mögliche Neubelegung (zählen nicht als offen): von Hand prüfen, "
+              "ob `ausser_kraft` stimmt und die neue Fassung wirklich einen anderen Inhalt hat.")
     if speichern:
         cfg["geprueft"] = heute.isoformat()
         cfg["offen"] = offen
