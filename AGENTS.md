@@ -203,6 +203,13 @@ prüfbar und aussagekräftig** ist:
        `tools/begrenzt.sh lake env lean -M 2048 paket/tmp-…/Test.lean`. Kein `decide`/`decide +kernel`
        über große Fallzahlen (z. B. alle Tage von 400 Jahren) und kein `omega` mit vielen Divisionen;
        solche Aussagen mit kleinen Fällen, `#eval` in einer Testdatei oder einem echten Beweis zeigen.
+       **Fallback ohne `systemd-run --user`** (GitHub-Runner, `CI=true` gilt genauso): `begrenzt.sh` setzt
+       `ulimit -v` auf `max(4 · BEGRENZT_MAX, 32G)`. Das ist virtueller Speicher, kein echter Verbrauch; Lean
+       reserviert viel Adressraum, eine engere Grenze verhindert das Anlegen von Threads (Issue #902). Die
+       Untergrenze 32G bleibt bewusst auch bei `BEGRENZT_MAX=5G` (Entscheidung Harald, 16. 12. 2026); der
+       eigentliche Schutz ist dort `-M 3072` aus `lakefile.toml`. Schlägt `ulimit -v` fehl (Exit 3) oder ist
+       `BEGRENZT_MAX` ungültig (Exit 2), läuft der Befehl nicht. Die Workflows setzen `BEGRENZT_MAX: 64G`
+       (256G virtuell), weil 32G auf dem Runner ungetestet sind.
      * Kein `set`-Tactic im Lean-Core (`let` verwenden; bei `omega` ggf. `dsimp only` oder
        `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
      * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
