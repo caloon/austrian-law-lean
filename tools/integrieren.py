@@ -30,7 +30,8 @@ danach `python3 tools/module_erzeugen.py`).
         # legt für jede Bestimmung der „Fassung:“-Zeile („§ 51 (`NOR40250135`)“, Gesetzesnummer im selben Absatz) den
         # Eintrag in stand/ an oder ergänzt `dateien`; den Hash trägt danach ris.py stand --hash-nachtragen nach
     python3 tools/integrieren.py --nach-merge
-        # nach `git merge` (auch mit Konflikten), vor allem für Branches von vor der Umstellung:
+        # nach `git merge` (auch mit Konflikten), vor allem für Branches von vor der Umstellung, in beiden Richtungen
+        # (alter Branch in main oder main in den alten Branch):
         # stand/ behalten, wenn der Merge-Treiber nachweislich jede beidseitig geänderte Datei gemergt hat, sonst die
         # Änderungen des Branches je Eintrag nachmergen (auch aus einem alten stand.json; tools/stand_daten.py
         # nachmergen); bei echten Konflikten Abbruch. Ein Branch mit von Hand gepflegter site/module.md oder
@@ -342,8 +343,10 @@ def nach_merge() -> int:
 
     * `stand/`: behalten, wenn der Merge-Treiber nachweislich jede beidseitig geänderte Datei gemergt hat; sonst (Textmerge,
       Branch von vor der Aufteilung mit `stand.json`) die Änderungen des gemergten Branches je Eintrag auf die eigene
-      Fassung anwenden (`tools/stand_daten.py nachmergen`).
-    * Branch von vor der Erzeugung (`site/module.md` von Hand, Übergabedateien): seine Tabellenzeilen in die Köpfe seiner
+      Fassung anwenden (`tools/stand_daten.py nachmergen`). Ist die eigene Seite der Branch mit `stand.json` (main in den
+      alten Branch gemergt), umgekehrt: seine Änderungen auf den Stand von main.
+    * Branch von vor der Erzeugung (`site/module.md` von Hand, Übergabedateien; auf der eigenen oder der gemergten
+      Seite): seine Tabellenzeilen in die Köpfe seiner
       Module (`module_erzeugen.nachziehen`, dreiseitig gegen die Merge-Basis), seine Änderungen am Fließtext nach `site/module-text.md`, seine
       Übergabedateien (`uebergaben/`) entfernen.
     * `AustrianLawLean.lean` und `site/module.md` neu erzeugen; alles vormerken.
@@ -365,16 +368,28 @@ def nach_merge() -> int:
 
     def hat(rev: str, pfad: str) -> bool:
         return subprocess.run(["git", "cat-file", "-e", f"{rev}:{pfad}"], cwd=ROOT, capture_output=True).returncode == 0
+
+    def von_hand(rev: str) -> bool:   # site/module.md von Hand gepflegt (Seite von vor der Erzeugung)
+        return hat(rev, module_erzeugen.TABELLE) and not hat(rev, module_erzeugen.TEXT)
+    alte = [rev for rev in (theirs, ours) if von_hand(rev)] if hat(mb, module_erzeugen.TABELLE) else []
+    if len(alte) == 2:
+        print("Beide Seiten pflegen site/module.md noch von Hand (zwei Branches von vor der Erzeugung): erst einen davon "
+              "mit main mergen. Nichts geändert.")
+        return 1
     offen = _git("diff", "--name-only", "--diff-filter=U").split()
     offen_stand = [f for f in offen if f == stand_daten.ALT or f.startswith(STAND + "/")]
-    alt = hat(theirs, stand_daten.ALT) and not hat(ours, stand_daten.ALT)
+    # Branch von vor der Aufteilung (stand.json) auf einer der beiden Seiten: main in den alten Branch gemergt (HEAD alt,
+    # git meldet „von uns geändert, von ihnen gelöscht“) oder der alte Branch in main (MERGE_HEAD alt, umgekehrt)
+    alt_ours = hat(ours, stand_daten.ALT) and not hat(theirs, stand_daten.ALT)
+    alt = alt_ours or (hat(theirs, stand_daten.ALT) and not hat(ours, stand_daten.ALT))
+    zweig, eigen = (ours, theirs) if alt_ours else (theirs, ours)   # Änderungen von `zweig` auf den Stand von `eigen`
     stand_meldung = "stand/ aus dem Merge behalten (Treiber oder nur eine Seite geändert)"
-    if alt and not offen_stand and not (ROOT / stand_daten.ALT).exists():
+    if alt and not offen_stand and not (ROOT / stand_daten.ALT).exists() and not alt_ours:
         stand_meldung = "stand.json des alten Zweigs ist schon aufgelöst: stand/ bleibt, wie es ist"
     elif alt or not _stand_vom_treiber(ours, theirs, mb):
-        print(f"Änderungen von {theirs[:10]} am Stand werden je Eintrag auf die Fassung von {ours} angewandt "
+        print(f"Änderungen von {zweig[:10]} am Stand werden je Eintrag auf die Fassung von {eigen[:10]} angewandt "
               + ("(Branch mit stand.json)" if alt else "(kein Treiber-Merge)"))
-        if stand_daten.nachmergen_befehl(ROOT, theirs, mb, ours) != 0:
+        if stand_daten.nachmergen_befehl(ROOT, zweig, mb, eigen) != 0:
             print("Konflikte im Stand (siehe oben): von Hand lösen, `python3 tools/stand_daten.py ordnen`, "
                   "`git rm --ignore-unmatch stand.json`, `git add stand`, dann `python3 tools/integrieren.py --nach-merge` noch einmal.")
             return 1
@@ -385,18 +400,20 @@ def nach_merge() -> int:
         return 1
     rc = 0
     geschrieben: list[str] = []
-    if hat(theirs, module_erzeugen.TABELLE) and not hat(theirs, module_erzeugen.TEXT) and hat(mb, module_erzeugen.TABELLE):
-        # Branch von vor der Erzeugung: seine Änderungen an site/module.md (und Zeilen seiner Übergaben) in die Köpfe
+    for rev in alte:
+        # Branch von vor der Erzeugung (MERGE_HEAD oder HEAD): seine Änderungen an site/module.md (und Zeilen seiner
+        # Übergaben) in die Köpfe; sonst gingen Zeilen von Modulen ohne `-- Modultabelle` beim Erzeugen still verloren
         weitere = []
-        for x in _git("diff", "--name-only", "--diff-filter=AM", mb, theirs, "--", "uebergaben/").split():
+        for x in _git("diff", "--name-only", "--diff-filter=AM", mb, rev, "--", "uebergaben/").split():
             if x.endswith(".json"):
-                weitere += module_erzeugen.zeilen_aus(f"{theirs}:{x}", ROOT)[0]
+                weitere += module_erzeugen.zeilen_aus(f"{rev}:{x}", ROOT)[0]
         geschrieben, konflikte = module_erzeugen.nachziehen(f"{mb}:{module_erzeugen.TABELLE}",
-                                                          f"{theirs}:{module_erzeugen.TABELLE}", ROOT, weitere)
+                                                          f"{rev}:{module_erzeugen.TABELLE}", ROOT, weitere)
         for k in konflikte:
             print("KONFLIKT:", k)
         rc = 1 if konflikte else 0
-        print(f"Branch von vor der Erzeugung: {len(geschrieben)} Modulköpfe bzw. Fließtext nachgezogen")
+        print(f"{'Die eigene' if rev == ours else 'Die gemergte'} Seite ist ein Branch von vor der Erzeugung: "
+              f"{len(geschrieben)} Modulköpfe bzw. Fließtext nachgezogen")
     if (ROOT / "uebergaben").exists():
         subprocess.run(["git", "rm", "-r", "-q", "-f", "--ignore-unmatch", "uebergaben"], cwd=ROOT, capture_output=True)
         shutil.rmtree(ROOT / "uebergaben", ignore_errors=True)
