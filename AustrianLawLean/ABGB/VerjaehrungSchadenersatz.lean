@@ -163,7 +163,9 @@ structure Fall where
   /-- § 1489 Satz 2 zweiter Fall: Schaden aus einer nur vorsätzlich begehbaren Straftat mit mehr als
       einjähriger Freiheitsstrafe. -/
   vorsatzstraftat : Bool := false
-  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt (`none`, wenn nicht erheblich oder nicht angegeben). -/
+  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt. Pflichtfeld; `none`: nicht erheblich (kein Minderjähriger oder keine Vorsatzstraftat). Bei
+      `vorsatzstraftat = true` und `geburt = none` rechnet `langBeginn` ab der Handlung, als wäre der Geschädigte
+      bei der Handlung volljährig gewesen. -/
   geburt : Option Datum
   /-- Wegfall eines Hindernisses nach § 1494 (Ablaufhemmung, Abs 3), falls ein solches bestand. -/
   hindernisWegfall : Option Datum := none
@@ -200,7 +202,8 @@ def satz2Anwendbar (f : Fall) : Bool :=
   decide (tagNr 2020 1 1 ≤ Verjaehrung.endeNach 30 f.handlung)
 
 /-- Beginn der 30 Jahre: die Handlung (RS0034502); bei Vorsatzstraftat eines Minderjährigen nicht vor dem 18.
-    Geburtstag (§ 1494 Abs 2 Satz 2, mit Übergangsrecht § 1503 Abs 14). -/
+    Geburtstag (§ 1494 Abs 2 Satz 2, mit Übergangsrecht § 1503 Abs 14). Bei `vorsatzstraftat = true` und
+    `geburt = none` gilt die Handlung als Beginn (der Geschädigte wird wie ein Volljähriger behandelt). -/
 def langBeginn (f : Fall) : Datum :=
   match f.vorsatzstraftat, f.geburt with
   | true, some g => if satz2Anwendbar f then spaeter f.handlung (plusJahre g 18) else f.handlung

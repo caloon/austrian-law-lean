@@ -2,16 +2,20 @@
 
 **Datum:** 2026-12-16  
 **Basis:** `origin/main` (`3097145f`, nach PR #1129)  
-**Umfang:** Alle **193** Vorkommen von `feld : Option T := none` in `structure`/`class`-Blöcken in **85** Dateien unter `AustrianLawLean/` (ermittelt mit `verify/kernlogik.py`).
+**Umfang:** Alle **193** Vorkommen von `feld : Option T := none` in `structure`/`class`-Blöcken in **85** Dateien unter `AustrianLawLean/` (ermittelt mit `verify/kernlogik.py`). Die Zeilenangaben der Liste beziehen sich auf diesen Stand; durch die Änderungen dieses PR verschieben sich einzelne Zeilen in den drei umgestellten Dateien. Nach dem Umstellen der 3 Pflichtfelder bleiben **190** Felder in 84 Dateien; sie sind je Datei in `verify/option_alle.json` gedeckelt.
 
 ## Zusammenfassung
 
 | Klasse | Anzahl | Anteil | Bedeutung |
 |---|---:|---:|---|
-| `harmlos` | 181 | 93,8 % | `none` bedeutet sachlich „nicht vorhanden / nicht eingetreten / nicht angegeben“, und jede lesende Funktion behandelt `none` ausdrücklich und zutreffend (oder meldet einen Mangel / `offen`). |
+| `harmlos` | 183 | 94,8 % | `none` bedeutet sachlich „nicht vorhanden / nicht eingetreten / nicht angegeben“, und jede lesende Funktion behandelt `none` ausdrücklich und zutreffend (oder meldet einen Mangel / `offen`). |
 | `riskant` | 3 | 1,6 % | Pflichtangabe im jeweiligen Tatbestandszweig; `none` führt still zu einem bestimmten Ergebnis statt zu `offen` (selbes Muster wie Grundrechts-`ziel` in #950). In diesem PR wird die stille Voreinstellung `:= none` entfernt. |
-| `unklar` | 9 | 4,7 % | Erfordert eine Modellierungsentscheidung (darunter alle 3 `Option Bool := none`-Bestandsfälle aus `verify/option_defaults.json`); bleibt zunächst unverändert und wird im PR begründet. |
+| `unklar` | 7 | 3,6 % | Erfordert eine Modellierungsentscheidung (darunter alle 3 `Option Bool := none`-Bestandsfälle aus `verify/option_defaults.json`); bleibt zunächst unverändert und wird im PR begründet. |
 | **Gesamt** | **193** | **100 %** | |
+
+### Kriterium
+
+Maßgeblich ist, was `none` bedeutet. `harmlos`: `none` ist ein **echter Wert** („nie / nicht vorhanden / nicht eingetreten“), das Modul sagt das im Docstring, und jede lesende Funktion behandelt ihn ausdrücklich. `riskant`: `none` steht für eine **Pflichtangabe in einem Tatbestandszweig**, die der Aufrufer weglassen kann, und das Modell rechnet dann still mit einem bestimmten Ergebnis weiter, statt `offen` zu melden. `unklar`: beide Lesarten sind möglich (etwa „kein Hindernis“ und „Hindernis dauert an“ zugleich), oder `Option Bool := none` versteckt einen dreiwertigen Zustand. Zusätzlich wird die **Richtung** des stillen Ergebnisses notiert: Ist das Ergebnis bei `none` für die Partei günstig (etwa „keine Sperrfrist“), ist `none` als Wert „noch nie“ meist zutreffend und dokumentiert; ist es streng (Strafbarkeit, volle Auszahlung ohne Deckel), fällt ein vergessenes Feld nicht auf und die Pflichtangabe ist riskanter.
 
 ### Die 3 riskanten Felder (in diesem PR zu Pflichtfeldern gemacht)
 
@@ -19,16 +23,16 @@
 2. `AustrianLawLean/UGB/ZeitlicheBegrenzungHaftung.lean:77` — `Gesellschafteranspruch.beginnGegenGesellschaft : Option Datum` (bisher `:= none`): Bei `kuerzereVerjaehrungMonate = some k` mit `k < 60` lässt `none` Lesart A still fallen und entscheidet allein nach Lesart B (`.nein`/`.ja` statt `.offen`).
 3. `AustrianLawLean/UVG/Hoehe.lean:200` — `Bemessung.begehrt : Option Nat` (bisher `:= none`): Bei `vorschuss .abstammung` (§ 4 Z 4 iVm § 5 Abs 4 UVG) deckelt `sondervorschuss` bei `none` still nicht (`bis := basis`), sodass der volle Staffelbetrag ausgegeben wird.
 
-### Die 9 unklaren Felder (Entscheidungsbedarf)
+### Die 7 unklaren Felder (Entscheidungsbedarf)
 
 1. `AustrianLawLean/ABGB/Adoption.lean:357` (`Wahlkind.entscheidungsfaehigFestgestellt : Option Bool := none`, im Ratchet): `none` greift auf die gesetzliche Vermutung (§ 192 Abs 2 / § 865 Abs 1 ABGB) zurück, vermischt aber „keine abweichende Feststellung“ mit „ungeprüft“ (`Bool` statt `offen`).
 2. `AustrianLawLean/ABGB/Verjaehrung.lean:251` (`Sachverhalt.hindernisWegfall : Option Datum := none`) und `AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean:169` (`Fall.hindernisWegfall : Option Datum := none`): `none` heißt „kein Hindernis bestand“; bei einem noch fortdauernden Hindernis nach § 1494 Abs 3 ABGB liegt ebenfalls noch kein Wegfalldatum vor, `stand`/`rechtzeitig` kann aber `.verjaehrt`/`false` liefern.
 3. `AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean:140` (`Wissen.beiErkundigung : Option Datum := none`): Laut Docstring trifft der Aufrufer die Wertung „ohne nennenswerte Mühe“ (RS0034327) durch Füllen oder Leerlassen; `none` unterstellt still keine Erkundigungsobliegenheit statt `offen`.
 4. `AustrianLawLean/EAVG/Anwendung.lean:146` (`Gebaeude.anzeigeBezeichnetAbbruchreif : Option Bool := none`, im Ratchet): `none` („keine Anzeige nach § 3 vorhanden“) wird in `ausnahmen` zu `true`, wodurch bei Abbruchreife + Abbruchklausel still `Ausnahme.abbruchreif` greift; ein eigener Summentyp (`keineAnzeige | bezeichnet | nichtBezeichnet`) wäre klarer.
-5. `AustrianLawLean/MRG/Kuendigung.lean:198` (`Eigenbedarf.jahreSeitErwerbUnterLebenden : Option Nat := none`): `none` („nicht unter Lebenden erworben, z. B. Erbschaft“) ergibt `zehnJahreErfuellt = true`; im Modul selbst als permissive Tatsachen-Voreinstellung zugunsten des Vermieters dokumentiert.
-6. `AustrianLawLean/MSchG/Entlassungsschutz.lean:224` (`Verfahren.nachtraeglich : Option Bool := none`, im Ratchet): `none` steht für den Verfahrensstand „Klage anhängig“ (`.schwebend` / `.unverzueglichkeitOffen` bei Z 4/5); ein eigener Summentyp wäre klarer als `Option Bool := none`.
-7. `AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean:299` (`Bewegung.rueckzug : Option Rueckzug := none`): `beurteileBewegung` setzt `none => nein` (`.strafbar`), während andere Strafaufhebungs-/Subsidiaritätsfragen (`strengerBedroht`) als `Wertung := .offen` modelliert sind.
-8. `AustrianLawLean/ZustG/Zustellung.lean:168` (`Hinterlegung.rueckkehr : Option Tag := none`): `none` wird als „nicht abwesend“ gedeutet (`.zugestellt h.beginn`), obwohl bei andauernder Abwesenheit (§ 17 Abs 3 Satz 4 ZustG) ebenfalls noch kein Rückkehrtag vorliegt.
+5. `AustrianLawLean/MSchG/Entlassungsschutz.lean:224` (`Verfahren.nachtraeglich : Option Bool := none`, im Ratchet): `none` steht für den Verfahrensstand „Klage anhängig“ (`.schwebend` / `.unverzueglichkeitOffen` bei Z 4/5); ein eigener Summentyp wäre klarer als `Option Bool := none`.
+6. `AustrianLawLean/ZustG/Zustellung.lean:168` (`Hinterlegung.rueckkehr : Option Tag := none`): `none` wird als „nicht abwesend“ gedeutet (`.zugestellt h.beginn`), obwohl bei andauernder Abwesenheit (§ 17 Abs 3 Satz 4 ZustG) ebenfalls noch kein Rückkehrtag vorliegt.
+
+Als `harmlos` (echter Wert, dokumentiert) eingestuft, obwohl die Richtung nicht neutral ist: `MRG/Kuendigung.lean:198` (`jahreSeitErwerbUnterLebenden`, `none` = nicht unter Lebenden erworben, im Modul als Voreinstellung zugunsten des Vermieters dokumentiert) und `StGB/StaatsfeindlicheVerbindungen.lean:299` (`rueckzug`, `none` = kein Rückzug; `strengerBedroht` ist eine eigene `Wertung` mit `.offen`, `rueckzug` ein Sachverhalt: es gab ihn oder nicht).
 
 ---
 
@@ -100,7 +104,7 @@
 | 62 | `AustrianLawLean/EStG/KryptoAbzug.lean:137` | `Angaben.kosten` | `Option Nat` | `harmlos` | `none` = Anschaffungskosten nicht bekannt/nicht angegeben; `ansatz` setzt gesetzlich exakt (§ 93 Abs 4a Z 2 EStG) `erloes / 2` und `abgeltung := false`. |
 | 63 | `AustrianLawLean/EWG/Verbot.lean:122` | `Uebergang.erwerbAbgeschlossenAm` | `Option Datum` | `harmlos` | `none` = Erwerbsgeschäft nicht abgeschlossen; `uebergangsgrund` wertet `none` zu `false` aus (keine Übergangsausnahme nach § 3 Abs 2 lit a). |
 | 64 | `AustrianLawLean/EWG/Verbot.lean:124` | `Uebergang.zulassungBeantragtAm` | `Option Datum` | `harmlos` | `none` = Zulassung nicht beantragt; `uebergangsgrund` wertet `none` zu `false` aus (keine Übergangsausnahme nach § 3 Abs 2 lit b). |
-| 65 | `AustrianLawLean/FSG/Erteilung.lean:224` | `Antrag.entziehungEnde` | `Option Datum` | `harmlos` | `none` = Lenkberechtigung früher nicht entzogen; `entziehungAbgelaufen` liefert `true` (kein Hindernis nach § 3 Abs 2 FSG). |
+| 65 | `AustrianLawLean/FSG/Erteilung.lean:224` | `Antrag.entziehungEnde` | `Option Datum` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = Lenkberechtigung früher nicht entzogen; `entziehungAbgelaufen` liefert `true` (kein Hindernis nach § 3 Abs 2 FSG). |
 | 66 | `AustrianLawLean/FSG/Erteilung.lean:226` | `Antrag.gutachten` | `Option Gutachten` | `harmlos` | `none` = noch kein Gutachten vorgelegt; `pruefe _ .gesundheit` liefert `.offen`, `ergebnis` liefert `.offen [.gesundheit]`. |
 | 67 | `AustrianLawLean/FSG/Gutachten.lean:233` | `Gutachten.ausspruch` | `Option Ausspruch` | `harmlos` | `none` = Ausspruch noch offen; `tragtErteilung` liefert `.offen` (wenn nicht abgelaufen). |
 | 68 | `AustrianLawLean/FSG/Gutachten.lean:235` | `Gutachten.befristungMonate` | `Option Nat` | `harmlos` | `none` = keine Befristung; reines Metadatenfeld, wird von keiner Entscheidungsfunktion gelesen. |
@@ -118,8 +122,8 @@
 | 80 | `AustrianLawLean/Grundlagen/Diagramm.lean:164` | `Kante.nachGruppe` | `Option String` | `harmlos` | Reines Technik-Feld für DOT-Export; `none` = kein `lhead`-Attribut. |
 | 81 | `AustrianLawLean/IFG/Geheimhaltung.lean:127` | `Z7.personenbezogen` | `Option Grundrecht.Datum` | `harmlos` | `none` = keine personenbezogenen Daten enthalten (`Z7.interesseBetroffen` liefert `.nein`); `some {}` bleibt `.offen` (mit Monotonie/Exaktheit bewiesen). |
 | 82 | `AustrianLawLean/IFG/Pflicht.lean:192` | `Information.vertragswertCent` | `Option Nat` | `harmlos` | `none` = kein Vertrag; `allgemeinesInteresse` prüft dann nur `allgemeinerPersonenkreis`. |
-| 83 | `AustrianLawLean/IO/Abschoepfung.lean:187` | `Hindernisse.jahreSeitAbschoepfung` | `Option Nat` | `harmlos` | `none` = noch nie ein Abschöpfungsverfahren eingeleitet; `innerhalbSperre` liefert `false`. |
-| 84 | `AustrianLawLean/IO/Schuldenregulierung.lean:131` | `Antrag.jahreSeitAbschoepfung` | `Option Nat` | `harmlos` | `none` = noch nie ein Abschöpfungsverfahren eingeleitet; `abschoepfungInSperre` liefert `false`. |
+| 83 | `AustrianLawLean/IO/Abschoepfung.lean:187` | `Hindernisse.jahreSeitAbschoepfung` | `Option Nat` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = noch nie ein Abschöpfungsverfahren eingeleitet; `innerhalbSperre` liefert `false`. |
+| 84 | `AustrianLawLean/IO/Schuldenregulierung.lean:131` | `Antrag.jahreSeitAbschoepfung` | `Option Nat` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = noch nie ein Abschöpfungsverfahren eingeleitet; `abschoepfungInSperre` liefert `false`. |
 | 85 | `AustrianLawLean/JN/Zustaendigkeit.lean:161` | `Gerichtsstandslage.liegenschaft` | `Option Nat` | `harmlos` | `none` = keine Liegenschaft betroffen/angegeben; `moeglicheGerichte` liefert bei `dinglich = true` `[]` (erfindet kein Gericht). |
 | 86 | `AustrianLawLean/JN/Zustaendigkeit.lean:163` | `Gerichtsstandslage.erfuellungsort` | `Option Nat` | `harmlos` | `none` = kein vereinbarter Erfüllungsort; `moeglicheGerichte` ergänzt `[]`. |
 | 87 | `AustrianLawLean/JN/Zustaendigkeit.lean:166` | `Gerichtsstandslage.vereinbart` | `Option Nat` | `harmlos` | `none` = keine Gerichtsstandsvereinbarung; `prorogationWirksam` gibt `false`, `moeglicheGerichte` ergänzt `[]`. |
@@ -134,9 +138,9 @@
 | 96 | `AustrianLawLean/KartG/Pruefverfahren.lean:138` | `Anmeldung.gremiumAm` | `Option Tag` | `harmlos` | `none` = keine Mitteilung über Befassung des Gremiums; `inGrundfrist` liefert `false`. |
 | 97 | `AustrianLawLean/KartG/Pruefverfahren.lean:266` | `Stand.ausgang` | `Option Ausgang` | `harmlos` | `none` = noch kein Ausgang des Prüfungsverfahrens; `durchfuehrung` liefert bei `antragGestellt = true` `.verboten`. |
 | 98 | `AustrianLawLean/MRG/Anwendungsbereich.lean:170` | `Objekt.befristetMonate` | `Option Nat` | `harmlos` | `none` = unbefristeter Mietvertrag; `ausnahmeZ3` gibt `false` (keine Vollausnahme nach § 1 Abs 2 Z 3). |
-| 99 | `AustrianLawLean/MRG/Kuendigung.lean:198` | `Eigenbedarf.jahreSeitErwerbUnterLebenden` | `Option Nat` | `unklar` | `none` = nicht unter Lebenden erworben (z. B. Erbschaft) → `zehnJahreErfuellt = true`; im Modul als permissive Tatsachen-Voreinstellung zugunsten des Vermieters dokumentiert. |
+| 99 | `AustrianLawLean/MRG/Kuendigung.lean:198` | `Eigenbedarf.jahreSeitErwerbUnterLebenden` | `Option Nat` | `harmlos` | Echter Wert, dokumentiert: `none` = nicht unter Lebenden erworben (z. B. Erbschaft) → `zehnJahreErfuellt = true`; im Modul ausdrücklich als Voreinstellung zugunsten des Vermieters dokumentiert. |
 | 100 | `AustrianLawLean/MSchG/Entlassungsschutz.lean:224` | `Verfahren.nachtraeglich` | `Option Bool` | `unklar` | `Option Bool := none` (Ratchet); `none` = Klage anhängig (`.schwebend` / `.unverzueglichkeitOffen` bei Z 4/5); eigener Summentyp wäre klarer. |
-| 101 | `AustrianLawLean/NAeG/Namensaenderung.lean:229` | `Hindernisse.monateSeitEigenerAenderung` | `Option Nat` | `harmlos` | `none` = kein früherer eigener Antrag; `versagungenBei` liefert `[]` (keine 10-Jahres-Sperre nach § 3 Abs 1 Z 8 NÄG). |
+| 101 | `AustrianLawLean/NAeG/Namensaenderung.lean:229` | `Hindernisse.monateSeitEigenerAenderung` | `Option Nat` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = kein früherer eigener Antrag; `versagungenBei` liefert `[]` (keine 10-Jahres-Sperre nach § 3 Abs 1 Z 8 NÄG). |
 | 102 | `AustrianLawLean/NOeKGG/Pflichtjahr.lean:322` | `Haeuslich.anzeigeMonat` | `Option Nat` | `harmlos` | `none` = nicht angezeigt; `anzeigeRechtzeitig` gibt `false`, `haeuslichLage` meldet ausdrücklich `.anzeigeFehlt`. |
 | 103 | `AustrianLawLean/NoVAG/Abgabe.lean:198` | `Sachverhalt.tageszulassungMonate` | `Option Nat` | `harmlos` | `none` = keine Tageszulassung; `tageszulassungBefreit` liefert `false` (keine Befreiung nach § 3 Abs 1 Z 2 NoVAG). |
 | 104 | `AustrianLawLean/NoVAG/Abgabe.lean:205` | `Sachverhalt.beguenstigteVerwendungProzent` | `Option Nat` | `harmlos` | `none` = kein begünstigter Zweck; `vorwiegendBeguenstigt` liefert `false` (§ 3 Abs 3 NoVAG greift nicht). |
@@ -176,7 +180,7 @@
 | 138 | `AustrianLawLean/Pruefungen/Mietzins.lean:102` | `Klausel.richtwertCent` | `Option Nat` | `harmlos` | Dokumentenprüfung: `vollstaendigkeitsMaengel` meldet bei Kat. A–C im Vollanwendungsbereich bei `none` ausdrücklich `.fehltRichtwert`. |
 | 139 | `AustrianLawLean/Pruefungen/Mietzins.lean:110` | `Klausel.mietzinsCent` | `Option Nat` | `harmlos` | Dokumentenprüfung: `vollstaendigkeitsMaengel` meldet bei `none` immer `.fehltMietzins`. |
 | 140 | `AustrianLawLean/Pruefungen/Mietzins.lean:113` | `Klausel.unbefristeterZinsAusgewiesenCent` | `Option Nat` | `harmlos` | Dokumentenprüfung: `hinweise` meldet bei Befristung und `none` ausdrücklich `.abschlagWegfallNichtAusgewiesen`. |
-| 141 | `AustrianLawLean/SMG/Suchtgift.lean:224` | `Tat.ermoeglichtMinderjaehrigem` | `Option Nat` | `harmlos` | `none` = keinem Minderjährigen ermöglicht; `Tat.abs4Z1` liefert `false`. |
+| 141 | `AustrianLawLean/SMG/Suchtgift.lean:224` | `Tat.ermoeglichtMinderjaehrigem` | `Option Nat` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = keinem Minderjährigen ermöglicht; `Tat.abs4Z1` liefert `false`. |
 | 142 | `AustrianLawLean/SchPflG/Schulpflicht.lean:384` | `Fernbleiben.verhinderung` | `Option Verhinderung` | `harmlos` | `none` = kein Verhinderungsgrund; `zulaessig` liefert für den Rechtfertigungszweig `false`. |
 | 143 | `AustrianLawLean/SchPflG/Schulpflicht.lean:387` | `Fernbleiben.erlaubnis` | `Option Organ` | `harmlos` | `none` = keine Erlaubnis erteilt; `zulaessig` liefert für den Erlaubniszweig `false`. |
 | 144 | `AustrianLawLean/SchPflG/Schulpflicht.lean:457` | `Haeuslich.anzeigeTage` | `Option Nat` | `harmlos` | `none` = nicht angezeigt; `anzeigeRechtzeitig` liefert `false`, `haeuslichLage` meldet `.anzeigeFehlt`. |
@@ -188,7 +192,7 @@
 | 150 | `AustrianLawLean/StGB/Gemeingefaehrdung.lean:333` | `Umweltgefahr.betragCent` | `Option Nat` | `harmlos` | `none` = Betrag unbekannt; `uebersteigt50000` liefert `.offen` in `Umweltgefahr.moeglich`. |
 | 151 | `AustrianLawLean/StGB/Gemeingefaehrdung.lean:349` | `Umwelterfolg.betragCent` | `Option Nat` | `harmlos` | `none` = Betrag unbekannt; `uebersteigt50000` liefert `.offen` in `Umwelterfolg.mitBetrag`. |
 | 152 | `AustrianLawLean/StGB/Jagdrecht.lean:121` | `Eingriff.wertCent` | `Option Nat` | `harmlos` | `none` = Wert unbekannt; `schwelle` liefert `.offen`, `beurteile137_138` liefert `.rahmenOffen`. |
-| 153 | `AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean:299` | `Bewegung.rueckzug` | `Option Rueckzug` | `unklar` | `beurteileBewegung` setzt `none => nein` und macht `vollerSachverhaltB` still zu `.strafbar`, während `strengerBedroht` als `Wertung := .offen` geführt wird. |
+| 153 | `AustrianLawLean/StGB/StaatsfeindlicheVerbindungen.lean:299` | `Bewegung.rueckzug` | `Option Rueckzug` | `harmlos` | Echter Wert, dokumentiert: `none` = kein Rückzug nach Abs 5 → `beurteileBewegung` setzt `none => nein` (`.strafbar`); ein Rückzug ist ein Sachverhalt (er liegt vor oder nicht), keine Wertung, `strengerBedroht` bleibt als `Wertung := .offen` getrennt. |
 | 154 | `AustrianLawLean/StGB/Terrorismus.lean:488` | `Ausbildung.beabsichtigteTat` | `Option Hoechstmass` | `harmlos` | `none` = steht noch nicht fest; bei `.unterweisenLassen` liefert `beurteile` `rahmenOffen`. |
 | 155 | `AustrianLawLean/StGB/Terrorismus.lean:528` | `Reise.beabsichtigteTat` | `Option Hoechstmass` | `harmlos` | `none` = steht noch nicht fest; `Reise.beurteile` liefert `rahmenOffen`. |
 | 156 | `AustrianLawLean/StGB/Vermoegensentziehung.lean:193` | `Energie.wertCent` | `Option Nat` | `harmlos` | `none` = Wert unbekannt; `schwelle` liefert `.offen`, `beurteile132` liefert `.rahmenOffen`. |
@@ -198,7 +202,7 @@
 | 160 | `AustrianLawLean/StGB/Wahldelikte.lean:366` | `Mandatskauf.entgeltWertCent` | `Option Nat` | `harmlos` | `none` = nicht bekannt; `Mandatskauf.rahmen` liefert `none`, `beurteile` liefert `.tatbestandRahmenOffen`. |
 | 161 | `AustrianLawLean/StPO/Sicherstellung.lean:163` | `SacheLage.befugnis` | `Option EigeneBefugnis` | `harmlos` | `none` = kein Fall nach § 110 Abs 3 gegeben; ohne Anordnung ausdrücklich `.unzulaessig .keineBewilligungKeineGefahr`. |
 | 162 | `AustrianLawLean/StPO/Sicherstellung.lean:196` | `DatenLage.gefahrFall` | `Option GefahrFall` | `harmlos` | `none` = kein Fall nach § 115f Abs 4 gegeben; ohne Anordnung+Bewilligung `.unzulaessig`. |
-| 163 | `AustrianLawLean/StVO/Alkohol.lean:341` | `Vorgeschichte.letztesDeliktBinnenFuenfJahren` | `Option Delikt` | `harmlos` | `none` = keine Vortat binnen 5 Jahren (Ersttat nach § 26 Abs 5 FSG); in `entziehungsdauer` ausdrücklich behandelt. |
+| 163 | `AustrianLawLean/StVO/Alkohol.lean:341` | `Vorgeschichte.letztesDeliktBinnenFuenfJahren` | `Option Delikt` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = keine Vortat binnen 5 Jahren (Ersttat nach § 26 Abs 5 FSG); in `entziehungsdauer` ausdrücklich behandelt. |
 | 164 | `AustrianLawLean/TNRSG/Rauchverbot.lean:220` | `Situation.raucherraum` | `Option Raucherraum` | `harmlos` | `none` = nicht in einem Raucherraum; in `.hotel` und `.sonstigerOeffentlicherOrt` via `.getD false` als Verbot behandelt. |
 | 165 | `AustrianLawLean/TilgG/Tilgungsfrist.lean:230` | `Verurteilung.bedingtAb` | `Option Nat` | `harmlos` | `none` = keine bedingte Nachsicht/Entlassung; `TilgG/Auskunft.lean` (`beschraenkungsbeginn`) zählt ab `beginn v`. |
 | 166 | `AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean:357` | `Erbe.vertreterBestelltAm` | `Option Datum` | `harmlos` | `none` = gesetzlicher Vertreter noch nicht bestellt; bei beidem `none` liefert `fristbeginn` `.nochNichtBegonnen` → `.offen`. |
@@ -216,7 +220,7 @@
 | 178 | `AustrianLawLean/UrhG/Schutzdauer.lean:148` | `AnonymesWerk.veroeffentlicht` | `Option Nat` | `harmlos` | `none` = nicht veröffentlicht; `endeAbSchaffung` rechnet 70 Jahre ab Schaffung (§ 61 Abs 1 Satz 1 UrhG). |
 | 179 | `AustrianLawLean/UrhG/Schutzdauer.lean:150` | `AnonymesWerk.offenbart` | `Option Nat` | `harmlos` | `none` = Identität nicht offenbart; `fristende61` wendet § 61 Abs 1 statt § 60 an. |
 | 180 | `AustrianLawLean/UrhG/Schutzdauer.lean:155` | `AnonymesWerk.todesjahr` | `Option Nat` | `harmlos` | `none` = Todesjahr unbekannt; bei Anwendbarkeit von § 60 liefert `fristende61` ausdrücklich `.todesjahrFehlt`. |
-| 181 | `AustrianLawLean/VKrG/Verbraucherkredit.lean:124` | `Rucktritt.infoTag` | `Option Nat` | `harmlos` | `none` = Informationen nie erhalten; `fristbeginn` liefert `none`, sodass nach § 25 Abs 2 VKrG nur die Höchstfrist gilt. |
+| 181 | `AustrianLawLean/VKrG/Verbraucherkredit.lean:124` | `Rucktritt.infoTag` | `Option Nat` | `harmlos` | Echter Wert, dokumentiert, Richtung günstig: `none` = Informationen nie erhalten; `fristbeginn` liefert `none`, sodass nach § 25 Abs 2 VKrG nur die Höchstfrist gilt. |
 | 182 | `AustrianLawLean/VOG/Antrag.lean:116` | `Antrag.monatEndeStrafverfahren` | `Option Nat` | `harmlos` | `none` = kein beendetes/eingestelltes Strafverfahren; `abs1aErfuellt` ist `false`. |
 | 183 | `AustrianLawLean/VStG/Verjaehrung.lean:139` | `Tat.erfolgSpaeter` | `Option Datum` | `harmlos` | `none` = kein später eingetretener Erfolg; `Tat.beginn` verwendet `t.abgeschlossen` (§ 31 Abs 1 Satz 2 VStG). |
 | 184 | `AustrianLawLean/Vermoegen/Belastung.lean:196` | `Grundstueck.bwagBefreiung` | `Option BWAG.Abgabe.Befreiungsgrund` | `harmlos` | `none` = kein Befreiungsgrund nach § 3 Abs 2 Z 2 BWAG; in `BWAG.Abgabe.beurteile` als „keine Befreiung“ behandelt. |
@@ -229,5 +233,35 @@
 | 191 | `AustrianLawLean/ZDG/Zivildiensterklaerung.lean:134` | `Lage.ende` | `Option Datum` | `harmlos` | `none` = noch keine Entlassung/Behebung; bei `zustellung = some _` bleibt `ruhtWegenEinberufung` `true`. |
 | 192 | `AustrianLawLean/ZDG/Zivildiensterklaerung.lean:137` | `Lage.gwdEinberufungstag` | `Option Datum` | `harmlos` | `none` = GWD nicht vollständig geleistet; weder 3-Jahres-Ruhen noch 1-Jahres-Frist in `wirksamAb`. |
 | 193 | `AustrianLawLean/ZustG/Zustellung.lean:168` | `Hinterlegung.rueckkehr` | `Option Tag` | `unklar` | `none` wird als „nicht abwesend“ gedeutet (`.zugestellt h.beginn`), obwohl bei andauernder Abwesenheit (§ 17 Abs 3 Satz 4 ZustG) ebenfalls noch kein Rückkehrtag vorliegt. |
+
+---
+
+## Folgearbeit
+
+Aus der Sichtung folgen drei Modellierungsaufgaben (Vorschlag für ein Folge-Issue) und drei Fragen an Harald. Kein Verhalten dieses PR hängt davon ab.
+
+**(a) Modelllücke „fortdauerndes Hindernis“ (§ 1494 Abs 3 ABGB).** `ABGB/Verjaehrung.lean:251` (`Sachverhalt.hindernisWegfall`) und `ABGB/VerjaehrungSchadenersatz.lean:169` (`Fall.hindernisWegfall`): `none` heißt „kein Hindernis bestand“ und zugleich (unabsichtlich) „Hindernis besteht noch, Wegfalldatum unbekannt“; im zweiten Fall kann `stand`/`rechtzeitig` still `.verjaehrt`/`false` liefern. Vorschlag: Summentyp `Hindernis := keines | dauertAn | weggefallen (d : Datum)`; `dauertAn` ergibt für die Ablaufhemmung `offen` (die Frist ist noch gehemmt, das Ende steht nicht fest).
+
+**(b) `ZustG/Zustellung.lean:168` (`Hinterlegung.rueckkehr`).** `none` wird als „nicht abwesend“ gedeutet (`.zugestellt h.beginn`), obwohl bei andauernder Abwesenheit (§ 17 Abs 3 Satz 4 ZustG) ebenfalls kein Rückkehrtag vorliegt. Vorschlag: `Rueckkehr := keine | andauernd | zurueckAm (t : Tag)`; `andauernd` ergibt „noch nicht zugestellt“ bzw. `offen`.
+
+**(c) Summentypen statt `Option Bool := none`** (die drei Bestandsfälle aus `verify/option_defaults.json`): `ABGB/Adoption.lean:357` (`entscheidungsfaehigFestgestellt`: `keineFeststellung | entscheidungsfaehig | nicht`), `EAVG/Anwendung.lean:146` (`anzeigeBezeichnetAbbruchreif`: `keineAnzeige | bezeichnet | nichtBezeichnet`), `MSchG/Entlassungsschutz.lean:224` (`nachtraeglich`: Verfahrensstand `anhaengig | zugestimmt | verweigert`). Danach sinkt der Bestand in `verify/option_defaults.json` auf 0.
+
+**(d) Fragen an Harald** (nur wo eine Änderung das rechtliche Ergebnis ändern würde; stehen auch im PR-Text):
+1. `ABGB/VerjaehrungSchadenersatz.lean` (`Fall.geburt`): Soll `vorsatzstraftat = true` mit `geburt = none` künftig `offen` ergeben (oder `langEnde : Option Tag`), statt die Handlung als Beginn der 30 Jahre zu nehmen?
+2. `UGB/ZeitlicheBegrenzungHaftung.lean` (`beginnGegenGesellschaft`): Soll bei `k < 60` und `none` weiter allein Lesart B gelten oder `endeDerVerjaehrung` `offen` liefern?
+3. `UVG/Hoehe.lean` (`begehrt`): Soll `begehrt = none` bei `vorschuss .abstammung` (§ 5 Abs 4 UVG) einen eigenen Ausgang liefern statt des ungedeckelten Staffelbetrags?
+
+Ebenfalls offen und unter den 7 `unklar` geführt: `ABGB/VerjaehrungSchadenersatz.lean:140` (`beiErkundigung`, RS0034327: `none` unterstellt keine Erkundigungsobliegenheit statt `offen`).
+
+## Review
+
+Befunde des Reviews dieses PR (16. 12. 2026) und ihre Behandlung:
+
+| Befund | Behandlung |
+|---|---|
+| Docstrings der drei Pflichtfelder sagten „nicht erheblich oder nicht angegeben“, obwohl `none` nur „nicht erheblich“ bedeutet; das Verhalten bei `none` in `langBeginn`, `endeDerVerjaehrung`, `sondervorschuss` war nicht genannt. | Docstrings an `geburt`, `beginnGegenGesellschaft`, `begehrt` und an den lesenden Funktionen ergänzt; das Verhalten bleibt unverändert. |
+| Die Ratsche deckelte nur die Namensliste (und mit Teilstring-Treffern: `geburt` träfe auch `geburtsort`, `ziel` auch `zielgruppe`); neue harmlose `Option … := none`-Felder blieben ungezählt. | Neue Gesamt-Ratsche je Datei über alle `Option … := none`-Felder (`verify/option_alle.json`, 190 Felder in 84 Dateien, nur Senken); Namensliste nach ganzen Wörtern des camelCase-Feldnamens; Tests ergänzt. |
+| Der Absatz in AGENTS.md war zu lang und nannte den Bestand statt der Regel. | Auf die Regel gekürzt. |
+| Bericht ohne Kriterium; uneinheitliche Einstufung (MRG `jahreSeitErwerbUnterLebenden` und StGB `rueckzug` als `unklar`, obwohl echte Werte; gleichartige Fälle wie `IO/Abschoepfung` als `harmlos`). | Kriterium ergänzt; beide Felder als `harmlos` (echter Wert, dokumentiert) eingestuft, die gleichartigen Fälle ausdrücklich als „echter Wert, dokumentiert, Richtung günstig“ gekennzeichnet; Zahlen nachgezogen (183 / 3 / 7); Folgearbeit als eigener Abschnitt. |
 
 Inoffiziell, keine Rechtsauskunft.

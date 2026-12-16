@@ -196,7 +196,8 @@ structure Bemessung where
   /-- § 7 Abs 1 Z 2: selbsterhaltungsfähig. -/
   selbsterhaltungsfaehig : Bool := false
   /-- § 5 Abs 4: im Antrag auf Unterhaltsfestsetzung begehrte oder im Vergleich vereinbarte Höhe
-      (für § 4 Z 4; `none`, wenn nicht einschlägig oder nicht angegeben). -/
+      (für § 4 Z 4). Pflichtfeld; `none`: nicht erheblich (kein Fall des § 4 Z 4). Bei `vorschuss .abstammung` und
+      `begehrt = none` deckelt `sondervorschuss` nicht und zahlt den vollen Staffelbetrag. -/
   begehrt : Option Nat
   deriving DecidableEq, Repr
 
@@ -207,7 +208,7 @@ def titelvorschuss (b : Bemessung) : Nat :=
   min (min b.beantragt (min b.titelbetrag b.gesetzlich)) b.hoechst
 
 /-- § 4 Z 2 bis 4: Vorschuss nach der Staffel des § 6 Abs 2, bei Z 4 höchstens der begehrte oder
-    vereinbarte Betrag (§ 5 Abs 4, `begrenzt`), dann nach § 7 Abs 1 Z 2 gemindert um eigene Einkünfte;
+    vereinbarte Betrag (§ 5 Abs 4, `begrenzt`; bei `begehrt = none` entfällt die Deckelung), dann nach § 7 Abs 1 Z 2 gemindert um eigene Einkünfte;
     bei Selbsterhaltungsfähigkeit null. -/
 def sondervorschuss (b : Bemessung) (begrenzt : Bool) : Nat :=
   let basis := staffelbetrag b.hoechst b.alterMonate
