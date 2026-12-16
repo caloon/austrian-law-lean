@@ -12,6 +12,10 @@ Wegwerf-Kopie des Repos (git clone --shared nach /tmp, ändert das Repo nicht).
 * Ein Branch von vor der Umstellung (Tabelle von Hand, Übergabedatei, `AustrianLawLean.lean` von Hand): `--nach-merge`
   übernimmt seine neue und seine geänderte Tabellenzeile in die Modulköpfe, seinen Fließtext nach `site/module-text.md`,
   entfernt `uebergaben/`.
+* Alte Branches in beiden Richtungen (alter Branch in main und main in den alten Branch, wie im PR-Verfahren), von vor der
+  Erzeugung und von vor der Aufteilung des Stands, mit Konflikt (Treiber meldet die von Hand gepflegte Tabelle,
+  `stand.json` gelöscht gegen geändert) und ohne: Die Zeile eines neuen Moduls ohne Kopfzeile landet in seinem Kopf,
+  die Norm des alten Branches im Stand, der Stand von main bleibt.
 Aufruf: `python3 verify/test_integrieren.py` (etwa 30 bis 60 Sekunden).
 """
 
@@ -258,6 +262,94 @@ def alter_branch() -> None:
         shutil.rmtree(d, ignore_errors=True)
 
 
+def _vor(pfad: str) -> str | None:
+    """Die Revision direkt vor dem Commit, der `pfad` angelegt hat (None, wenn es ihn noch nicht gibt)."""
+    r = sh(ROOT, "git", "log", "--diff-filter=A", "--format=%H", "--", pfad, ok=False)
+    return r.stdout.split()[-1] + "^" if r.stdout.split() else None
+
+
+def _alter_zweig(repo: Path, name: str, basis: str, modul: str, nor: str) -> str:
+    """Branch `name` von `basis` (vor der Erzeugung, vielleicht auch vor der Aufteilung des Stands): neues Modul ohne
+    Kopfzeile, seine Zeile nur in der von Hand gepflegten site/module.md, eine geänderte Zeile (Eigentum), ein Satz im
+    Fließtext, Import von Hand, eine neue Norm im Stand (stand.json oder stand/). Gibt die neue Tabellenzeile zurück."""
+    sh(repo, "git", "checkout", "-q", "-b", name, basis)
+    (repo / "AustrianLawLean" / "ABGB" / f"{modul}.lean").write_text(f"/-!\n# {modul}\n\n{nor}\n-/\n", encoding="utf-8")
+    lean = repo / "AustrianLawLean.lean"
+    lean.write_text(lean.read_text(encoding="utf-8") + f"import AustrianLawLean.ABGB.{modul}\n", encoding="utf-8")
+    md = repo / "site" / "module.md"
+    t = md.read_text(encoding="utf-8")
+    neu = f"| [`ABGB/{modul}.lean`](AustrianLawLean/ABGB/{modul}.lean) | § 9977 ABGB | `{name}_satz` |"
+    eig = next(z for z in t.splitlines() if z.startswith("| [`ABGB/Eigentum.lean`]"))
+    t = t.replace(eig, eig.replace("vier Rechtssätze", f"vier Rechtssätze ({name})") + "\n" + neu)
+    md.write_text(t.rstrip("\n") + f"\n\nEin Satz aus {name}.\n", encoding="utf-8")
+    norm = {"kurz": "ABGB", "gesetzesnummer": "10001622", "art": "§", "nummer": "9977", "dokumentnummer": nor,
+            "dateien": [f"AustrianLawLean/ABGB/{modul}.lean"]}
+    if (repo / stand_daten.ALT).exists():
+        s = json.loads((repo / stand_daten.ALT).read_text(encoding="utf-8"))
+        s["normen"].append(norm)
+        (repo / stand_daten.ALT).write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    else:
+        s = stand_daten.laden(repo)
+        s["normen"].append(norm)
+        stand_daten.speichern(s, repo)
+    sh(repo, "git", "add", "-A")
+    sh(repo, "git", "commit", "-q", "-m", name)
+    return neu
+
+
+def alte_zweige_beide_richtungen() -> None:
+    """Branch von vor der Erzeugung (und vor der Aufteilung des Stands) in beiden Richtungen: alter Branch in main
+    (MERGE_HEAD alt) und main in den alten Branch (HEAD alt, so geht das PR-Verfahren; PR #1110/#1111). Mit Konflikt
+    (Treiber meldet die von Hand gepflegte Tabelle, stand.json gelöscht gegen geändert) und ohne Konflikt (Merge geht
+    durch, etwa mit einer älteren Kopie des Treibers; hier `merge=union`): Nach `--nach-merge` steht die Zeile des neuen
+    Moduls ohne Kopfzeile in seinem Kopf, nichts geht still verloren."""
+    vor_erzeugung, vor_aufteilung = _vor("site/module-text.md"), _vor("stand/kopf.json")
+    if not vor_erzeugung or not vor_aufteilung:
+        print("alte Zweige: übersprungen (Umstellung noch nicht committet)")
+        return
+    faelle = [("aufteilung-in-main", vor_aufteilung, False, True), ("main-in-aufteilung", vor_aufteilung, True, True),
+              ("erzeugung-in-main", vor_erzeugung, False, False), ("main-in-erzeugung", vor_erzeugung, True, False)]
+    for i, (name, basis, umgekehrt, mit_konflikt) in enumerate(faelle):
+        d = Path(tempfile.mkdtemp(prefix="integrieren-richtung-"))
+        try:
+            repo = klon(d, True)
+            modul, nor = f"AltZweig{i}", f"NOR9999007{i}"
+            neu = _alter_zweig(repo, name, basis, modul, nor)
+            attr = Path(sh(repo, "git", "rev-parse", "--git-common-dir").stdout.strip())
+            attr = (attr if attr.is_absolute() else repo / attr) / "info" / "attributes"
+            if not mit_konflikt:   # Merge ohne Konflikt wie mit einer älteren Kopie des Treibers
+                attr.write_text(attr.read_text(encoding="utf-8") + "site/module.md merge=union\n", encoding="utf-8")
+            sh(repo, "git", "checkout", "-q", name if umgekehrt else "main")
+            r = sh(repo, "git", "merge", "--no-ff", "-q", "--no-edit", "main" if umgekehrt else name, ok=False)
+            pruefe((r.returncode != 0) == mit_konflikt, f"{name}: Merge {'mit' if mit_konflikt else 'ohne'} Konflikt erwartet: "
+                   f"{r.stdout[-300:]}{r.stderr[-300:]}")
+            if mit_konflikt:
+                pruefe("von Hand gepflegte Tabelle" in r.stderr, f"{name}: Treiber meldet die alte Tabelle: {r.stderr[-400:]}")
+            r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
+            pruefe(r.returncode == 0, f"{name}: --nach-merge: {r.stdout}{r.stderr}")
+            pruefe(sh(repo, "git", "diff", "--name-only", "--diff-filter=U").stdout.split() == [], f"{name}: alles gelöst")
+            sh(repo, "git", "commit", "-q", "--no-edit", *([] if mit_konflikt else ["--amend"]))
+            kopf = (repo / "AustrianLawLean" / "ABGB" / f"{modul}.lean").read_text(encoding="utf-8")
+            pruefe(f"-- Modultabelle: § 9977 ABGB | `{name}_satz`" in kopf, f"{name}: Zeile des neuen Moduls im Kopf")
+            pruefe(f"vier Rechtssätze ({name})" in (repo / "AustrianLawLean/ABGB/Eigentum.lean").read_text(encoding="utf-8"),
+                   f"{name}: geänderte Zeile im Kopf")
+            pruefe(f"Ein Satz aus {name}." in (repo / "site" / "module-text.md").read_text(encoding="utf-8"), f"{name}: Fließtext")
+            pruefe(neu in (repo / "site" / "module.md").read_text(encoding="utf-8"), f"{name}: Zeile in der Tabelle")
+            r = sh(repo, "python3", "tools/module_erzeugen.py", "--pruefen", ok=False)
+            pruefe(r.returncode == 0, f"{name}: erzeugte Dateien aktuell: {r.stdout[-400:]}")
+            pruefe(not (repo / stand_daten.ALT).exists() and stand_daten.pruefen(repo) == [],
+                   f"{name}: stand/ in Ordnung, kein stand.json: {stand_daten.pruefen(repo)[:3]}")
+            s = stand_daten.laden(repo)
+            hauptlinie = stand_daten.laden_rev("main", repo) if umgekehrt else stand_daten.laden_rev("HEAD^1", repo)
+            pruefe(any(n.get("dokumentnummer") == nor for n in s["normen"]), f"{name}: Norm des alten Zweigs im Stand")
+            pruefe(len(s["normen"]) == len(hauptlinie["normen"]) + 1, f"{name}: Stand von main bleibt "
+                   f"({len(s['normen'])} gegen {len(hauptlinie['normen'])} + 1)")
+            pruefe(sh(repo, "git", "status", "--porcelain").stdout.strip() == "", f"{name}: alles committet")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    print("alte Zweige in beiden Richtungen, mit und ohne Konflikt: Zeilen in den Modulköpfen, Stand nachgemergt")
+
+
 def gleich_bezeichnet() -> None:
     """Paket 28: ABGB „Art. 10“ gibt es zweimal (BGBl. Nr. 566/1983 und 136/1983). Eine Übergabe mit dem zweiten darf ihn
     nicht als ältere Fassung des ersten falten; ein früher so gefalteter Eintrag wird wieder eigenständig."""
@@ -329,6 +421,7 @@ pruefe(a == b, "Ergebnis hängt von der Reihenfolge ab")
 c = lauf(["9001", "9002"], treiber=True)
 treiber_faelle()
 alter_branch()
+alte_zweige_beide_richtungen()
 pruefe(c[0] == a[0], "mit Merge-Treiber: andere Einträge im Stand als ohne")
 print("OK: integrieren" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)
