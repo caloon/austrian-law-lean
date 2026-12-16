@@ -2275,3 +2275,10 @@ import AustrianLawLean.UStG.Schlussbestimmungen
 import AustrianLawLean.UStG.Anlagen
 import AustrianLawLean.UStG.Uebergang2001
 import AustrianLawLean.UStG.Uebergang2009
+import AustrianLawLean.VfGG.FristberechnungVfGH
+import AustrianLawLean.VfGG.MuendlicheVerhandlungVfGH
+import AustrianLawLean.VfGG.KostenOrdnungsstrafenVfGH
+import AustrianLawLean.VfGG.BeratungAbstimmungProtokollVfGH
+import AustrianLawLean.VfGG.RechnungshofMeinungsverschiedenheitVfGH
+import AustrianLawLean.VfGG.KlageVermoegensrechtlichVfGH
+import AustrianLawLean.VfGG.KompetenzkonfliktVerfahrenVfGH
