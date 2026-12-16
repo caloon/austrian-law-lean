@@ -38,25 +38,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 437 (0 Treffer), § 438 (0 Treffer), § 439 (1 Treffer, gelesen), § 439a (3 Treffer, alle gelesen). Nicht abgefragt: VwGH und VfGH. Gelesen wurden nur die Rechtssatztexte, nicht die Entscheidungen. Zu § 437 und § 438 keine Rechtssätze gefunden (0 Treffer heißt nur: unter „UGB §437“ und „UGB §438“ ist im RIS nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmungen anders zitiert, ist nicht geprüft). Rechtssätze im Wortlaut:
-* § 439, OGH **RS0132093** (`ECLI:AT:OGH0002:2018:RS0132093`, 7Ob116/17k; 2018-04-20): »Die Vereinbarung der Verjährungsfrist des § 64 AÖSp ist eine dem § 662 UGB widersprechende und daher unzulässige Begünstigung des Frächters. Für Schäden im Anwendungsbereich des § 663 Abs 2 Z 2 UGB ist eine Verkürzung der Verjährungsfrist gemäß § 64 AÖSp zulässig und wirksam.« Einordnung: Der Rechtssatz betrifft die Verjährung nach § 662 UGB (Seefrachtrecht, nicht Gegenstand dieses Pakets) und die Allgemeinen Österreichischen Spediteurbedingungen, nicht den Wortlaut des § 439; er wird für § 439 nicht herangezogen (keine Modellaussage daraus).
+* § 439, OGH **RS0132093** (`ECLI:AT:OGH0002:2018:RS0132093`, 7Ob116/17k; 2018-04-20): »Die Vereinbarung der Verjährungsfrist des § 64 AÖSp ist eine dem § 662 UGB widersprechende und daher unzulässige Begünstigung des Frächters. Für Schäden im Anwendungsbereich des § 663 Abs 2 Z 2 UGB ist eine Verkürzung der Verjährungsfrist gemäß § 64 AÖSp zulässig und wirksam.« Einordnung: Der Rechtssatz betrifft die Vereinbarung einer verkürzten Verjährungsfrist (§ 64 AÖSp) und ihre Zulässigkeit; § 662 UGB regelt die Unabdingbarkeit der Verfrachterhaftung beim Konnossement (Seefrachtrecht, nicht Gegenstand dieses Pakets), nicht die Verjährung selbst; die Verjährungsvereinbarung ist der Gegenstand. Der zweite Satz des Rechtssatzes (§ 663 Abs 2 Z 2 UGB: Pflichten des Verfrachters in der Zeit vor der Einladung und nach der Ausladung) betrifft die Landphasen der Beförderung, für die nach dem Network-System (RS0126556) die Haftungsordnung der Landstrecke in Betracht kommt, also auch die §§ 425 ff; das Modell leitet daraus nichts ab. Der Rechtssatz sagt nichts zum Wortlaut des § 439 und wird für § 439 nicht herangezogen (keine Modellaussage daraus).
 * § 439a, OGH **RS0126558** (`ECLI:AT:OGH0002:2011:RS0126558`, 7Ob145/10i; 7Ob98/10b; 7Ob2/16v; 7Ob183/25z; 2025-12-17): »Mit § 439a UGB wollte der Gesetzgeber nur den Transport für das österreichische Inland regeln, sodass der nicht grenzüberschreitende Transport im Ausland bei Anwendbarkeit österreichischen Rechts auch unter Berücksichtigung dieser Bestimmung nicht der CMR unterliegt.« Modelliert in `cmrKraftPara439aAnwendbar` (liegt einer der beiden vertraglichen Orte im Ausland, gilt § 439a nicht: `nein`).
-* § 439a, OGH **RS0131136** (`ECLI:AT:OGH0002:2016:RS0131136`, 7Ob2/16v; 2016-11-30): »Im Fall eines Distanzschadens ist zur Beurteilung der schadenstiftenden Handlung nach den am betreffenden Ort geltenden Verhaltenspflichten auf den Handlungsort als unmittelbaren Ausgangspunkt und erstes Element des Schadens abzustellen. Ist das direkt den späteren Schaden auslösende Verhalten (die „Grundursache“) eines Distanzschadens im Rahmen eines multimodalen Transports einer ganz bestimmten Teilstrecke zuzuordnen, dann gilt für die Beurteilung der schadenauslösenden Handlung das für diese Teilstrecke maßgebliche Haftungsregime.« Einordnung: ergänzt den Rechtssatz RS0126556 (§ 425, Schadensort), der bei bekanntem Schadensort auf die Teilstrecke abstellt, auf der der Schaden eingetreten ist; bei einem Distanzschaden zählt nach diesem Rechtssatz die Teilstrecke der Grundursache. Modelliert in `massgeblicherSchadensort` und `ugbFrachtrechtBeiDistanzschaden`.
+* § 439a, OGH **RS0131136** (`ECLI:AT:OGH0002:2016:RS0131136`, 7Ob2/16v; 2016-11-30): »Im Fall eines Distanzschadens ist zur Beurteilung der schadenstiftenden Handlung nach den am betreffenden Ort geltenden Verhaltenspflichten auf den Handlungsort als unmittelbaren Ausgangspunkt und erstes Element des Schadens abzustellen. Ist das direkt den späteren Schaden auslösende Verhalten (die „Grundursache“) eines Distanzschadens im Rahmen eines multimodalen Transports einer ganz bestimmten Teilstrecke zuzuordnen, dann gilt für die Beurteilung der schadenauslösenden Handlung das für diese Teilstrecke maßgebliche Haftungsregime.« Einordnung: ergänzt den Rechtssatz RS0126556 (§ 425, Schadensort), der bei bekanntem Schadensort auf die Teilstrecke abstellt, auf der der Schaden eingetreten ist; bei einem Distanzschaden zählt nach diesem Rechtssatz die Teilstrecke der Grundursache. Modelliert in `massgeblicherSchadensort` und `frachtrechtPara425ffBeiDistanzschaden`.
 * § 439a, OGH **RS0128577** (`ECLI:AT:OGH0002:2012:RS0128577`, 7Ob174/12g; 2012-12-19): »Mit § 439a HGB (nunmehr UGB) wurde allein die Beförderung im Straßengüterverkehr für innerösterreichische Transporte, nicht jedoch die Haftung der Frachtführer schlechthin ‑ also nicht auch dann, wenn gar keine Beförderung von Gütern auf der Straße erfolgt ‑ den Regeln der CMR unterstellt.« Modelliert in `cmrKraftPara439aAnwendbar` (ohne Beförderung auf der Straße: `nein`).
 
 ## Spannungen
 
-Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: RS0126558 und RS0128577 bestätigen den Wortlaut des § 439a Abs 1 („auch dann … im Inland“, „Güter auf der Straße“); RS0131136 ergänzt § 425 für Distanzschäden (siehe Einordnung); RS0132093 betrifft § 662 UGB.
+Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: RS0126558 und RS0128577 bestätigen den Wortlaut des § 439a Abs 1 („auch dann … im Inland“, „Güter auf der Straße“); RS0131136 ergänzt § 425 für Distanzschäden (siehe Einordnung); RS0132093 betrifft die Vereinbarung der Verjährung beim Seefrachtrecht (§ 662, § 663 Abs 2 Z 2 UGB).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 437 Abs 2 Satz 2 sagt, der Frachtführer könne das Gut bei Verderb und Gefahr im Verzug „auch“ verkaufen lassen. Ob dazu zusätzlich die Voraussetzungen des Satzes 1 vorliegen müssen (Anweisung nicht tunlich, Absender säumig oder Anweisung nicht ausführbar), sagt der Text nicht; das Modell führt beide Lesarten (`VerkaufLesart`) und entscheidet nicht, welche gilt. Dass ein Ablieferungshindernis nach Abs 1 vorliegt, setzen beide Lesarten voraus (der Satz steht im Zusammenhang des Hindernisses).
+* § 437 Abs 2 Satz 2 nennt „dem Verderben ausgesetzt“ und „Gefahr im Verzug“ als zwei Voraussetzungen; das Modell führt jede als eigene Wertung (`verderbAusgesetzt`, `gefahrImVerzug`). Bei § 437 Abs 2 Satz 2 sagt der Text nichts zum Fall ohne Verderb oder ohne Gefahr im Verzug (`offen`); wenn die Anweisung einholbar ist, gehen Abs 1 und Abs 2 Satz 1 vor; als Lesart nennt das der Kopf nicht, im Modell entscheidet `VerkaufLesart`.
 * § 437 Abs 2 Satz 2 verweist auf § 373 Abs 2 bis 4: Das Modell übernimmt aus Abs 2 die zulässige Verkaufsart und die Androhung (`verkaufswegZulaessig`, wie `Warenkauf.verkaufsartZulaessig` und `Warenkauf.androhungGenuegt`); die Abs 3 und 4 des § 373 (Mitbieten und Rechnung des Verkaufs) sind nicht auf Frachtführer und Absender übertragen, weil die Rollen („Verkäufer“, „Käufer“) nicht eindeutig zugeordnet sind.
 * § 437 Abs 3 nennt für die Ersatzpflicht bei Unterlassung kein Verschulden („im Falle der Unterlassung ist er zum Schadensersatze verpflichtet“): Das Modell führt beide Lesarten (`Verschuldenslesart` aus `Lagergeschaeft`): ohne Verschulden genügt die Unterlassung, mit Verschulden braucht es zusätzlich ein Verschulden.
-* § 438 Abs 1 lässt die Ansprüche erlöschen, wenn „die Fracht nebst den sonst auf dem Gute haftenden Forderungen bezahlt und das Gut angenommen“ ist: Das Modell prüft nur, ob beides vorliegt (Eingaben), nicht, in welcher Reihenfolge oder bei Teilzahlung.
-* § 438 Abs 2 gilt „soweit“ die Beschädigung oder Minderung durch amtlich bestellte Sachverständige festgestellt ist: Das Modell führt dies als Ausnahme für den ganzen Anspruch; eine teilweise Ausnahme (nur für den festgestellten Teil) ist nicht abgebildet.
-* § 438 Abs 3 Satz 1 verlangt, dass der Antrag „spätestens binnen einer Woche nach der Annahme“ gestellt wird: Das Modell rechnet die Woche als 7 Tage nach dem Annahmetag und das Ende nach Art 5 EuFrÜb (Handlung, die vor Ablauf der Frist vorzunehmen ist); ob der Karfreitag als freier Tag gilt, ist offen und führt zu `offen` zwischen den beiden Enden (`Grundlagen.Fristende`).
+* § 438 Abs 1 lässt die Ansprüche erlöschen, wenn „die Fracht nebst den sonst auf dem Gute haftenden Forderungen bezahlt und das Gut angenommen“ ist: Das Modell prüft nur, ob beides vorliegt (Eingaben), nicht, in welcher Reihenfolge oder bei Teilzahlung. Bezahlung und Annahme sind eine hinreichende Bedingung des Erlöschens („sind erloschen, wenn“): Fehlt eines von beiden, tritt das Erlöschen nach Abs 1 nicht ein, ob die Ansprüche aus einem anderen Grund erloschen sind, sagt § 438 nicht (`offen`, nicht `nein`; `erloschenNachAbs1`).
+* § 438 Abs 2 gilt „soweit“ die Beschädigung oder Minderung durch amtlich bestellte Sachverständige festgestellt ist, und Abs 3 gilt „wegen einer Beschädigung oder Minderung“: Beides ist ein Teil-Bezug, der Wortlaut ist hier nicht offen. Das Modell rechnet darum je Beschädigung oder Minderung (`Mangel`) und je festgestelltem Teil in Cent: Die Ausnahme des Abs 2 nimmt nur den festgestellten Teil des Mangels aus (`Mangel.festgestellterTeil`), die des Abs 3 gilt je Mangel (`Mangel.ausnahmeAbs3`). Ergebnis ist der nach § 438 erloschene Betrag in Cent (`erloschenerBetragNachPara438`, `erloschenerGesamtbetrag`); fehlt der Bezug (`festgestellterTeil = none`) und hängt das Ergebnis davon ab, ist der Betrag unbestimmt (`none`).
+* § 438 Abs 3 Satz 1 verlangt, dass der Antrag „spätestens binnen einer Woche nach der Annahme“ gestellt wird: Das Modell rechnet die Woche als 7 Tage nach dem Annahmetag und das Ende nach Art 5 EuFrÜb (Handlung, die vor Ablauf der Frist vorzunehmen ist); ob der Karfreitag als freier Tag gilt, ist offen und führt zu `offen` zwischen den beiden Enden (`Grundlagen.Fristende`). Die Regel zum Fristende ist Eingabe (`Regel`, Voreinstellung `Regel.zivilrecht`); dieselbe Voreinstellung rechnen alle Fristen dieses Pakets einheitlich (`Lagergeschaeft`, `Frachtgeschaeft`, `PfandrechtFrachtfuehrer`); das UGB ordnet zum Samstag nichts an.
 * § 438 Abs 3 Satz 1 nennt die Entdeckung „unverzüglich“; „unverzüglich“ ist eine Wertung der Eingabe, nicht aus Tagen berechnet.
 * § 438 Abs 4 sagt, die Kosten „sind von dem Frachtführer zu tragen, wenn“ ein ersatzpflichtiger Verlust oder eine ersatzpflichtige Beschädigung ermittelt wird: nur die Bedingung für die Kostentragung durch den Frachtführer; sonst sagt der Text nicht, wer die Kosten trägt (`offen`).
-* § 438 Abs 5 sagt, der Frachtführer könne sich „auf diese Vorschriften“ nicht berufen; das Modell bezieht das auf das Erlöschen (Abs 1 bis 3) und lässt die Frage, ob auch Formerfordernisse des Abs 3 (Antrag, Anzeige) gegen den Frachtführer wirken, aus, weil sie den Anspruchsteller betreffen.
+* § 438 Abs 5 sagt, der Frachtführer könne sich „auf diese Vorschriften“ nicht berufen; das Modell bezieht das auf das Erlöschen (Abs 1 bis 3) und lässt die Frage, ob auch Formerfordernisse des Abs 3 (Antrag, Anzeige) gegen den Frachtführer wirken, aus, weil sie den Anspruchsteller betreffen. Abs 5 sagt nur, wann er sich nicht berufen kann; das Modell führt es als Frage, ob Abs 5 der Berufung entgegensteht (`berufungNichtAusgeschlossenNachAbs5`), nicht als Aussage, dass er sich sonst berufen kann.
 * § 439 Satz 1 verweist für Verlust, Minderung, Beschädigung und verspätete Ablieferung auf § 414 „entsprechend“; das Modell übernimmt die Regeln des Spediteurs unverändert (`SpeditionFesteSpesenVerjaehrung`), nur der Frachtführer steht anstelle des Spediteurs. Satz 2 nimmt die Ansprüche nach § 432 Abs 3 (Rückgriff unter den Frachtführern) aus; was für sie gilt, sagt der Text nicht (`offen`).
 * § 439a Abs 2 sagt, „unter Fahrzeugen“ seien die vier genannten Arten „zu verstehen“; ob die Aufzählung abschließend ist, sagt der Text nicht (andere Arten: `offen`). Die Begriffe Art I lit p, q, r und u des Übereinkommens über den Straßenverkehr (BGBl. Nr. 289/1982) sind nicht gelesen; das Modell kennt nur die Namen der Arten.
 * § 439a Abs 1 nennt „Umzugsgut“ ohne Begriffsbestimmung (Wertung der Eingabe); die CMR-Artikel ohne Nummern 1, 31 und 42 ff. gelten kraft § 439a nicht; ob sie auf anderem Weg gelten (Art 1 CMR unmittelbar), sagt § 439a nicht und das Modell lässt es offen (`nein` heißt nur: nicht kraft § 439a).
@@ -66,11 +67,11 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: RS0126558 und RS0128
 * **Hindernis und Information (`hindernis_beispiele`, `informationspflicht_beispiele`):** Nicht zu ermitteln, Annahmeverweigerung oder sonstiges Hindernis lösen die Pflicht aus, den Absender zu informieren; ohne Hindernis besteht sie nicht.
 * **Hinterlegung und Verkauf (`hinterlegung_beispiele`, `verkauf_lesarten`, `verkaufsweg_beispiele`):** Bei einem Hindernis darf hinterlegt werden, wenn die Anweisung nicht tunlich, der Absender säumig oder die Anweisung nicht ausführbar ist, in einem öffentlichen Lagerhaus oder sonst sicher; verkauft werden darf bei Verderb und Gefahr im Verzug (ob zusätzlich die Voraussetzungen des Satzes 1 nötig sind, hängt von der Lesart ab).
 * **Benachrichtigung und Schadenersatz (`benachrichtigung_beispiele`, `schadenersatz_lesarten`):** Nach Hinterlegung oder Verkauf sind Absender und Empfänger unverzüglich zu benachrichtigen, es sei denn, das ist untunlich; bei Unterlassung folgt Ersatz dem Grunde nach (mit oder ohne Verschulden je nach Lesart).
-* **Erlöschen (`erloschen_beispiele`, `ausnahme_beispiele`, `anspruch_erloschen_beispiele`, `berufung_beispiele`):** Mit Bezahlung und Annahme erlöschen die Ansprüche, außer bei amtlich festgestellter Beschädigung, bei verdecktem Mangel mit rechtzeitigem Antrag, und gegenüber einem Frachtführer, der vorsätzlich oder grob fahrlässig gehandelt hat.
-* **Wochenfrist (`wochenfrist_beispiele`, `wochenfrist_wochenende`, `wochenfrist_karfreitag`, `antrag_beispiele`):** Der Antrag auf Feststellung ist innerhalb einer Woche nach der Annahme zu stellen (ein Ende am Wochenende rückt auf den nächsten Werktag, mit offenem Karfreitag), und unverzüglich nach der Entdeckung; bei Anzeige an den Frachtführer genügt der Antrag unverzüglich nach dem Zeitpunkt der erwartbaren Antwort.
+* **Erlöschen (`erloschen_beispiele`, `ausnahme_beispiele`, `anspruch_erloschen_beispiele`, `mehrere_maengel`, `berufung_beispiele`):** Mit Bezahlung und Annahme erlöschen die Ansprüche nach Abs 1 (fehlt eines von beiden, `offen`); das gilt je Beschädigung oder Minderung nur für den Teil, der nicht vor der Annahme durch amtlich bestellte Sachverständige festgestellt ist (Abs 2 „soweit“), nicht bei verdecktem Mangel mit rechtzeitigem Antrag (Abs 3, je Mangel), und nicht gegenüber einem Frachtführer, der vorsätzlich oder grob fahrlässig gehandelt hat (Abs 5). Ergebnis ist der erloschene Betrag in Cent; fehlt der Bezug, ist er unbestimmt.
+* **Wochenfrist (`wochenfrist_beispiele`, `wochenfrist_wochenende`, `wochenfrist_karfreitag`, `antrag_beispiele`):** Der Antrag auf Feststellung ist innerhalb einer Woche nach der Annahme zu stellen (ein Ende am Wochenende rückt nach der Regel, Voreinstellung `Regel.zivilrecht`, auf den nächsten Werktag, mit offenem Karfreitag; `wochenfrist_regel_unterscheidet`), und unverzüglich nach der Entdeckung; bei Anzeige an den Frachtführer genügt der Antrag unverzüglich nach dem Zeitpunkt der erwartbaren Antwort.
 * **Kosten (`kosten_beispiele`):** Der Frachtführer trägt die Kosten der beantragten Feststellung, wenn ein von ihm zu ersetzender Verlust oder eine Beschädigung ermittelt wird.
 * **Verjährung (`verjaehrung_beispiele`, `verjaehrung_wie_spediteur`, `verjaehrung_ausnahme_432`, `aufrechnung_beispiele`):** Die Verjährung beginnt und endet wie beim Spediteur (§ 414, ein Jahr, Beginn bei Beschädigung mit der Ablieferung, bei Verlust mit dem Tag, an dem die Ablieferung hätte erfolgen müssen); die Ansprüche nach § 432 Abs 3 sind ausgenommen.
-* **CMR im Inland (`fahrzeug_beispiele`, `cmr_beispiele`, `cmr_artikel_beispiele`, `distanzschaden_beispiele`):** Die CMR gilt kraft § 439a nur für entgeltliche Beförderung von Gütern auf der Straße mit Fahrzeugen, ohne Umzugsgut, zwischen zwei inländischen Orten; die Artikel 1, 31 und 42 ff. sind ausgenommen; bei Distanzschäden entscheidet die Teilstrecke der Grundursache.
+* **CMR im Inland (`fahrzeug_beispiele`, `cmr_beispiele`, `cmr_artikel_beispiele`, `distanzschaden_beispiele`):** Die CMR gilt kraft § 439a nur für entgeltliche Beförderung von Gütern auf der Straße mit Fahrzeugen, ohne Umzugsgut, zwischen zwei inländischen Orten; die Artikel 1, 31 und 42 ff. sind ausgenommen; bei Distanzschäden entscheidet die Teilstrecke der Grundursache; ob dort die §§ 425 ff gelten, hängt zusätzlich davon ab, ob ein Sonderrecht (etwa die CMR) greift.
 
 **Annahmen:**
 * Geld in ganzen Cent; Tage sind Kalendertage; Fristen rechnen nach `Grundlagen.Datum` und `Grundlagen.Fristende`.
@@ -86,7 +87,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: RS0126558 und RS0128
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 437 bis 439a UGB (Ablieferungshindernis mit Hinterlegung, Verkauf und Benachrichtigung, Erlöschen der Ansprüche mit Wochenfrist, Verjährung wie § 414, CMR im Inland, OGH RS0126558, RS0131136, RS0128577) | `hindernis_beispiele`, `hinterlegung_beispiele`, `verkauf_lesarten`, `benachrichtigung_beispiele`, `schadenersatz_lesarten`, `erloschen_beispiele`, `wochenfrist_beispiele`, `wochenfrist_wochenende`, `anspruch_erloschen_beispiele`, `verjaehrung_beispiele`, `cmr_beispiele`, `cmr_artikel_beispiele`, `distanzschaden_beispiele`
+-- Modultabelle: §§ 437 bis 439a UGB (Ablieferungshindernis mit Hinterlegung, Verkauf und Benachrichtigung, Erlöschen der Ansprüche mit Wochenfrist, Verjährung wie § 414, CMR im Inland, OGH RS0126558, RS0131136, RS0128577) | `hindernis_beispiele`, `hinterlegung_beispiele`, `verkauf_lesarten`, `benachrichtigung_beispiele`, `schadenersatz_lesarten`, `erloschen_beispiele`, `wochenfrist_beispiele`, `wochenfrist_wochenende`, `anspruch_erloschen_beispiele`, `mehrere_maengel`, `verjaehrung_beispiele`, `cmr_beispiele`, `cmr_artikel_beispiele`, `distanzschaden_beispiele`
 
 namespace AustrianLawLean.UGB.Ablieferungshindernisse
 
@@ -140,36 +141,41 @@ inductive VerkaufLesart where
   | mitVoraussetzungenSatz1
   deriving DecidableEq, Repr
 
-/-- § 437 Abs 2 Satz 2: Der Frachtführer kann, falls das Gut dem Verderben ausgesetzt und Gefahr im Verzug ist, das Gut auch verkaufen lassen: bei einem Hindernis (und je nach Lesart zusätzlich bei nicht einholbarer Anweisung) `ja`; ohne Verderb und Gefahr im Verzug sagt der Satz nichts (`offen`).
+/-- § 437 Abs 2 Satz 2: Der Frachtführer kann, falls das Gut dem Verderben ausgesetzt und Gefahr im Verzug ist, das Gut auch verkaufen lassen: bei einem Hindernis (und je nach Lesart zusätzlich bei nicht einholbarer Anweisung) `ja`; steht fest, dass das Gut nicht dem Verderben ausgesetzt oder keine Gefahr im Verzug ist, sagt der Satz nichts (`offen`). „Dem Verderben ausgesetzt“ und „Gefahr im Verzug“ sind zwei Wertungen (Kleene-„und“); ergibt die Lesart schon `nein` (kein Hindernis), bleibt es `nein`.
     @key p437/abs2/satz2 -/
-def verkaufBefugt (l : VerkaufLesart) (hindernis anweisungNichtEinholbar : Wertung) (verderbUndGefahrImVerzug : Bool) : Wertung :=
-  if verderbUndGefahrImVerzug then
-    (match l with
-      | .ohneVoraussetzungenSatz1 => hindernis
-      | .mitVoraussetzungenSatz1 => Wertung.und hindernis anweisungNichtEinholbar)
-  else .offen
+def verkaufBefugt (l : VerkaufLesart) (hindernis anweisungNichtEinholbar : Wertung) (verderbAusgesetzt gefahrImVerzug : Wertung) : Wertung :=
+  let lesart := match l with
+    | .ohneVoraussetzungenSatz1 => hindernis
+    | .mitVoraussetzungenSatz1 => Wertung.und hindernis anweisungNichtEinholbar
+  match Wertung.und verderbAusgesetzt gefahrImVerzug with
+  | .nein => .offen
+  | w => Wertung.und w lesart
 
-/-- § 437 Abs 2 Satz 2 (Verweis auf § 373 Abs 2): Der Verkauf geschieht in einer nach § 373 Abs 2 zulässigen Art (öffentliche Versteigerung, oder freihändig bei Börsen- oder Marktpreis zum laufenden Preis) und nach Androhung; die Androhung ist bei Verderb und Gefahr im Verzug entbehrlich, oder wenn sie untunlich ist (`Warenkauf.androhungGenuegt`, `Warenkauf.androhungEntbehrlich`).
+/-- § 437 Abs 2 Satz 2 (Verweis auf § 373 Abs 2): Der Verkauf geschieht in einer nach § 373 Abs 2 zulässigen Art (öffentliche Versteigerung, oder freihändig bei Börsen- oder Marktpreis zum laufenden Preis) und nach Androhung; die Androhung ist bei Verderb und Gefahr im Verzug entbehrlich, oder wenn sie untunlich ist (`Warenkauf.androhungGenuegt`; die Entbehrlichkeit rechnet das Modell wie `Warenkauf.androhungEntbehrlich`, aber mit zwei Wertungen statt einer `Bool`).
     @key p437/abs2/satz2 -/
-def verkaufswegZulaessig (art : Warenkauf.Verkaufsart) (hatBoersenOderMarktpreis zumLaufendenPreis androhungErfolgt verderbUndGefahrImVerzug : Bool) (androhungUntunlich : Wertung) : Wertung :=
+def verkaufswegZulaessig (art : Warenkauf.Verkaufsart) (hatBoersenOderMarktpreis zumLaufendenPreis androhungErfolgt : Bool)
+    (verderbAusgesetzt gefahrImVerzug androhungUntunlich : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (Warenkauf.verkaufsartZulaessig hatBoersenOderMarktpreis zumLaufendenPreis art))
-    (Warenkauf.androhungGenuegt androhungErfolgt (Warenkauf.androhungEntbehrlich verderbUndGefahrImVerzug androhungUntunlich))
+    (Warenkauf.androhungGenuegt androhungErfolgt (Wertung.oder (Wertung.und verderbAusgesetzt gefahrImVerzug) androhungUntunlich))
 
 /-- Beispiele: Bei Verderb und Gefahr im Verzug ist der Verkauf bei Hindernis `ja`; ohne Verderb `offen`; ist die Anweisung einholbar, unterscheiden sich die Lesarten (ohne Voraussetzungen `ja`, mit Voraussetzungen `nein`); ist sie nicht einholbar, stimmen sie überein; ist sie offen, ist es nur die Lesart mit Voraussetzungen. -/
 theorem verkauf_lesarten :
-    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .nein true = .ja ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .nein true = .nein ∧
-    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .ja true = .ja ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .ja true = .ja ∧
-    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .offen true = .ja ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .offen true = .offen ∧
-    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .ja false = .offen ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .ja false = .offen ∧
-    verkaufBefugt .ohneVoraussetzungenSatz1 .nein .ja true = .nein ∧ verkaufBefugt .mitVoraussetzungenSatz1 .nein .ja true = .nein := by decide
+    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .nein .ja .ja = .ja ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .nein .ja .ja = .nein ∧
+    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .ja .ja .ja = .ja ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .ja .ja .ja = .ja ∧
+    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .offen .ja .ja = .ja ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .offen .ja .ja = .offen ∧
+    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .ja .nein .ja = .offen ∧ verkaufBefugt .mitVoraussetzungenSatz1 .ja .ja .ja .nein = .offen ∧
+    verkaufBefugt .ohneVoraussetzungenSatz1 .nein .ja .ja .ja = .nein ∧ verkaufBefugt .mitVoraussetzungenSatz1 .nein .ja .ja .ja = .nein ∧
+    verkaufBefugt .ohneVoraussetzungenSatz1 .ja .ja .offen .ja = .offen ∧ verkaufBefugt .ohneVoraussetzungenSatz1 .nein .ja .ja .offen = .nein := by decide
 
 theorem verkaufsweg_beispiele :
-    verkaufswegZulaessig .oeffentlicheVersteigerung false false true false .nein = .ja ∧
-    verkaufswegZulaessig .oeffentlicheVersteigerung false false false true .nein = .ja ∧
-    verkaufswegZulaessig .oeffentlicheVersteigerung false false false false .nein = .nein ∧
-    verkaufswegZulaessig .oeffentlicheVersteigerung false false false false .ja = .ja ∧
-    verkaufswegZulaessig .freihaendig true true true false .nein = .ja ∧ verkaufswegZulaessig .freihaendig true false true false .nein = .nein ∧
-    verkaufswegZulaessig .freihaendig false true true false .nein = .nein := by decide
+    verkaufswegZulaessig .oeffentlicheVersteigerung false false true .nein .nein .nein = .ja ∧
+    verkaufswegZulaessig .oeffentlicheVersteigerung false false false .ja .ja .nein = .ja ∧
+    verkaufswegZulaessig .oeffentlicheVersteigerung false false false .ja .nein .nein = .nein ∧
+    verkaufswegZulaessig .oeffentlicheVersteigerung false false false .nein .ja .nein = .nein ∧
+    verkaufswegZulaessig .oeffentlicheVersteigerung false false false .nein .nein .nein = .nein ∧
+    verkaufswegZulaessig .oeffentlicheVersteigerung false false false .nein .nein .ja = .ja ∧
+    verkaufswegZulaessig .freihaendig true true true .nein .nein .nein = .ja ∧ verkaufswegZulaessig .freihaendig true false true .nein .nein .nein = .nein ∧
+    verkaufswegZulaessig .freihaendig false true true .nein .nein .nein = .nein := by decide
 
 /-- § 437 Abs 3 Satz 1: Von der Hinterlegung und dem Verkauf hat der Frachtführer den Absender und den Empfänger unverzüglich zu benachrichtigen, es sei denn, dass dies untunlich ist: die Pflicht besteht, wenn hinterlegt oder verkauft wurde und die Benachrichtigung nicht untunlich ist; ohne Hinterlegung und Verkauf `nein`.
     @key p437/abs3 -/
@@ -206,48 +212,60 @@ theorem schadenersatz_lesarten :
 
 /-! ## § 438: Erlöschen der Ansprüche gegen den Frachtführer -/
 
-/-- § 438 Abs 1: Sind die Fracht samt den sonst auf dem Gut haftenden Forderungen bezahlt und das Gut angenommen, sind alle Ansprüche gegen den Frachtführer aus dem Frachtvertrag erloschen: das Erlöschen nach dieser Regel (ohne Bezahlung oder Annahme tritt es nach ihr nicht ein: `nein`; andere Gründe des Erlöschens sind hier nicht geprüft).
+/-- § 438 Abs 1: Sind die Fracht samt den sonst auf dem Gut haftenden Forderungen bezahlt und das Gut angenommen, sind alle Ansprüche gegen den Frachtführer aus dem Frachtvertrag erloschen: Das Erlöschen nach Abs 1 tritt dann ein (`ja`). Fehlt Bezahlung oder Annahme, tritt es nach Abs 1 nicht ein; ob die Ansprüche aus einem anderen Grund erloschen sind, sagt § 438 nicht (`offen`, nicht `nein`: „wenn“ nennt eine hinreichende Bedingung).
     @key p438/abs1 -/
 def erloschenNachAbs1 (frachtUndForderungenBezahlt gutAngenommen : Bool) : Wertung :=
-  Wertung.ofBool (frachtUndForderungenBezahlt && gutAngenommen)
+  if frachtUndForderungenBezahlt && gutAngenommen then .ja else .offen
 
-/-- § 438 Abs 2: Diese Vorschrift findet keine Anwendung, soweit die Beschädigung oder Minderung des Gutes vor dessen Annahme durch amtlich bestellte Sachverständige festgestellt ist: die Ausnahme besteht, wenn sie festgestellt ist (ganzer Anspruch, nicht nur der festgestellte Teil), sonst nicht.
+/-- Eine Beschädigung oder Minderung des Gutes (ein Mangel): Bezugsgröße für § 438 Abs 2 („soweit“ die Beschädigung oder Minderung festgestellt ist) und Abs 3 („wegen einer Beschädigung oder Minderung“). -/
+structure Mangel where
+  /-- Der Betrag des Anspruchs wegen dieses Mangels in Cent. -/
+  betrag : Nat
+  /-- Der Teil des Mangels in Cent, der vor der Annahme durch amtlich bestellte Sachverständige festgestellt ist (Abs 2); `none`: nicht bekannt, welcher Teil (der Bezug fehlt). -/
+  festgestellterTeil : Option Nat
+  /-- Besteht für diesen Mangel die Ausnahme des Abs 3 (verdeckter Mangel mit rechtzeitigem Antrag, `ausnahmeVerdeckterMangel`)? -/
+  ausnahmeAbs3 : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 438 Abs 2: Diese Vorschrift findet keine Anwendung, soweit die Beschädigung oder Minderung des Gutes vor dessen Annahme durch amtlich bestellte Sachverständige festgestellt ist: der Teil des Mangels in Cent, den die Ausnahme ausnimmt (höchstens der Betrag des Mangels); ist der festgestellte Teil nicht bekannt, `none`.
     @key p438/abs2 -/
-def ausnahmeFeststellungVorAnnahme (vorAnnahmeDurchSachverstaendigeFestgestellt : Bool) : Wertung :=
-  Wertung.ofBool vorAnnahmeDurchSachverstaendigeFestgestellt
+def ausnahmeFeststellungVorAnnahme (m : Mangel) : Option Nat :=
+  m.festgestellterTeil.map fun t => min t m.betrag
 
-/-- Das Ende der Wochenfrist nach der Annahme: sieben Tage nach dem Annahmetag, mit Fristende nach Art 5 EuFrÜb (die Handlung, hier der Antrag, ist vor Ablauf der Frist vorzunehmen), Karfreitag offen.
+/-- Das Ende der Wochenfrist nach der Annahme: sieben Tage nach dem Annahmetag, mit Fristende nach der Regel `r` aus `Grundlagen.Fristende` (Voreinstellung `Regel.zivilrecht`, Art 5 EuFrÜb: die Handlung, hier der Antrag, ist vor Ablauf der Frist vorzunehmen; das UGB ordnet zum Samstag nichts an), Karfreitag offen.
     @key p438/abs3/satz1 -/
-def wochenfristEnde (annahme : Datum) : Ende :=
-  Regel.zivilrecht.ende (argKalender .offen) (Datum.plusTage annahme 7).toTag
+def wochenfristEnde (annahme : Datum) (r : Regel := Regel.zivilrecht) : Ende :=
+  r.ende (argKalender .offen) (Datum.plusTage annahme 7).toTag
 
 /-- § 438 Abs 3 Satz 1 („spätestens binnen einer Woche nach der Annahme“): Ist der Antrag am Tag `antrag` noch innerhalb der Woche gestellt? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, dazwischen `offen`.
     @key p438/abs3/satz1 -/
-def antragInnerhalbWoche (annahme antrag : Datum) : Wertung :=
-  (wochenfristEnde annahme).rechtzeitig antrag.toTag
+def antragInnerhalbWoche (annahme antrag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  (wochenfristEnde annahme r).rechtzeitig antrag.toTag
 
 /-- § 438 Abs 3 Satz 1: Der Antrag auf Feststellung durch amtlich bestellte Sachverständige genügt, wenn er unverzüglich nach der Entdeckung und spätestens binnen einer Woche nach der Annahme beantragt wird.
     @key p438/abs3/satz1 -/
-def antragGenuegtNachSatz1 (annahme antrag : Datum) (antragUnverzueglichNachEntdeckung : Wertung) : Wertung :=
-  Wertung.und antragUnverzueglichNachEntdeckung (antragInnerhalbWoche annahme antrag)
+def antragGenuegtNachSatz1 (annahme antrag : Datum) (antragUnverzueglichNachEntdeckung : Wertung) (r : Regel := Regel.zivilrecht) : Wertung :=
+  Wertung.und antragUnverzueglichNachEntdeckung (antragInnerhalbWoche annahme antrag r)
 
 /-- § 438 Abs 3 Satz 2 (Voraussetzung): Der Mangel ist dem Frachtführer unverzüglich nach der Entdeckung und binnen der bezeichneten Frist (einer Woche nach der Annahme) angezeigt; ohne Anzeige `nein`.
     @key p438/abs3/satz2 -/
-def anzeigeRechtzeitig (annahme : Datum) (anzeige : Option Datum) (anzeigeUnverzueglichNachEntdeckung : Wertung) : Wertung :=
+def anzeigeRechtzeitig (annahme : Datum) (anzeige : Option Datum) (anzeigeUnverzueglichNachEntdeckung : Wertung) (r : Regel := Regel.zivilrecht) : Wertung :=
   match anzeige with
   | none => .nein
-  | some a => Wertung.und anzeigeUnverzueglichNachEntdeckung (antragInnerhalbWoche annahme a)
+  | some a => Wertung.und anzeigeUnverzueglichNachEntdeckung (antragInnerhalbWoche annahme a r)
 
 /-- § 438 Abs 3 Satz 2: Bei rechtzeitiger Anzeige genügt es, wenn die Feststellung unverzüglich nach dem Zeitpunkt beantragt wird, bis zu dem der Eingang einer Antwort des Frachtführers unter regelmäßigen Umständen erwartet werden darf.
     @key p438/abs3/satz2 -/
-def antragGenuegtNachSatz2 (annahme : Datum) (anzeige : Option Datum) (anzeigeUnverzueglichNachEntdeckung antragUnverzueglichNachAntwortzeitpunkt : Wertung) : Wertung :=
-  Wertung.und (anzeigeRechtzeitig annahme anzeige anzeigeUnverzueglichNachEntdeckung) antragUnverzueglichNachAntwortzeitpunkt
+def antragGenuegtNachSatz2 (annahme : Datum) (anzeige : Option Datum) (anzeigeUnverzueglichNachEntdeckung antragUnverzueglichNachAntwortzeitpunkt : Wertung)
+    (r : Regel := Regel.zivilrecht) : Wertung :=
+  Wertung.und (anzeigeRechtzeitig annahme anzeige anzeigeUnverzueglichNachEntdeckung r) antragUnverzueglichNachAntwortzeitpunkt
 
 /-- § 438 Abs 3 Satz 1 und 2: Der Antrag genügt nach Satz 1 oder nach Satz 2 (Kleene-Oder).
     @key p438/abs3/satz1, p438/abs3/satz2 -/
-def antragGenuegt (annahme antrag : Datum) (anzeige : Option Datum) (antragUnverzueglichNachEntdeckung anzeigeUnverzueglichNachEntdeckung antragUnverzueglichNachAntwortzeitpunkt : Wertung) : Wertung :=
-  Wertung.oder (antragGenuegtNachSatz1 annahme antrag antragUnverzueglichNachEntdeckung)
-    (antragGenuegtNachSatz2 annahme anzeige anzeigeUnverzueglichNachEntdeckung antragUnverzueglichNachAntwortzeitpunkt)
+def antragGenuegt (annahme antrag : Datum) (anzeige : Option Datum) (antragUnverzueglichNachEntdeckung anzeigeUnverzueglichNachEntdeckung antragUnverzueglichNachAntwortzeitpunkt : Wertung)
+    (r : Regel := Regel.zivilrecht) : Wertung :=
+  Wertung.oder (antragGenuegtNachSatz1 annahme antrag antragUnverzueglichNachEntdeckung r)
+    (antragGenuegtNachSatz2 annahme anzeige anzeigeUnverzueglichNachEntdeckung antragUnverzueglichNachAntwortzeitpunkt r)
 
 /-- § 438 Abs 3 Satz 1: Wegen einer Beschädigung oder Minderung, die bei der Annahme äußerlich nicht erkennbar ist, kann der Frachtführer auch nach der Annahme und der Bezahlung in Anspruch genommen werden, wenn der Mangel zwischen Übernahme und Ablieferung entstanden ist und der Antrag genügt: die Ausnahme besteht, wenn alle Voraussetzungen vorliegen; fehlt eine feststehend, besteht sie nicht.
     @key p438/abs3/satz1 -/
@@ -255,15 +273,27 @@ def ausnahmeVerdeckterMangel (beschaedigungOderMinderung : Bool) (aeusserlichNic
   Wertung.und (Wertung.ofBool beschaedigungOderMinderung)
     (Wertung.und aeusserlichNichtErkennbar (Wertung.und mangelZwischenUebernahmeUndAblieferungEntstanden antragGenuegt))
 
-/-- § 438 Abs 5: Der Frachtführer kann sich auf diese Vorschriften nicht berufen, wenn er den Schaden durch Vorsatz oder grobe Fahrlässigkeit herbeigeführt hat: er kann sich berufen, wenn er weder vorsätzlich noch grob fahrlässig gehandelt hat (Verneinung der Wertung).
+/-- § 438 Abs 5: Der Frachtführer kann sich auf diese Vorschriften nicht berufen, wenn er den Schaden durch Vorsatz oder grobe Fahrlässigkeit herbeigeführt hat. Abs 5 sagt nur, wann er sich nicht berufen kann; ob er sich sonst berufen kann, folgt aus Abs 1 bis 3. Die Frage hier: Steht Abs 5 der Berufung nicht entgegen? `ja`, wenn Vorsatz und grobe Fahrlässigkeit feststehend fehlen (Verneinung der Wertung), `nein` bei Vorsatz oder grober Fahrlässigkeit, `offen` sonst.
     @key p438/abs5 -/
-def frachtfuehrerKannSichBerufen (vorsatzOderGrobeFahrlaessigkeit : Wertung) : Wertung :=
+def berufungNichtAusgeschlossenNachAbs5 (vorsatzOderGrobeFahrlaessigkeit : Wertung) : Wertung :=
   Wertung.nicht vorsatzOderGrobeFahrlaessigkeit
 
-/-- § 438 Abs 1 bis 3 und 5: Die Ansprüche sind erloschen, wenn Abs 1 zutrifft, keine der Ausnahmen (Abs 2 Feststellung vor Annahme, Abs 3 verdeckter Mangel) besteht und sich der Frachtführer berufen kann (Abs 5).
+/-- § 438 Abs 1 bis 3 und 5, je Beschädigung oder Minderung (`Mangel`): Der Betrag in Cent, der nach § 438 erloschen ist. Er ist der Teil des Mangels, den Abs 2 nicht ausnimmt (Betrag abzüglich des festgestellten Teils), wenn Abs 1 zutrifft (`erloschenAbs1`), die Ausnahme des Abs 3 für diesen Mangel nicht besteht und Abs 5 der Berufung nicht entgegensteht (`abs5StehtNichtEntgegen`, `berufungNichtAusgeschlossenNachAbs5`). Steht fest, dass § 438 nicht wirkt (eine Voraussetzung fehlt feststehend, oder der ganze Mangel ist festgestellt), ist es `some 0` (‚nach § 438 nichts erloschen‘: das sagt nichts über andere Erlöschensgründe). Hängt das Ergebnis von einer offenen Wertung ab oder fehlt der Bezug (`festgestellterTeil = none`), ist der Betrag unbestimmt (`none`).
     @key p438/abs1, p438/abs2, p438/abs3/satz1, p438/abs5 -/
-def anspruchErloschen (erloschenAbs1 ausnahmeAbs2 ausnahmeAbs3 kannSichBerufen : Wertung) : Wertung :=
-  Wertung.und erloschenAbs1 (Wertung.und (Wertung.nicht ausnahmeAbs2) (Wertung.und (Wertung.nicht ausnahmeAbs3) kannSichBerufen))
+def erloschenerBetragNachPara438 (erloschenAbs1 abs5StehtNichtEntgegen : Wertung) (m : Mangel) : Option Nat :=
+  match Wertung.und erloschenAbs1 (Wertung.und (Wertung.nicht m.ausnahmeAbs3) abs5StehtNichtEntgegen) with
+  | .nein => some 0
+  | w =>
+    match m.festgestellterTeil with
+    | none => none
+    | some t => if m.betrag ≤ t then some 0 else (match w with | .ja => some (m.betrag - t) | _ => none)
+
+/-- § 438 für mehrere Beschädigungen oder Minderungen: die Summe der nach § 438 erloschenen Beträge; ist der Betrag eines Mangels unbestimmt, ist es auch die Summe (`none`). -/
+def erloschenerGesamtbetrag (erloschenAbs1 abs5StehtNichtEntgegen : Wertung) (ms : List Mangel) : Option Nat :=
+  ms.foldr (fun m acc => do
+    let a ← erloschenerBetragNachPara438 erloschenAbs1 abs5StehtNichtEntgegen m
+    let b ← acc
+    pure (a + b)) (some 0)
 
 /-- § 438 Abs 4: Die Kosten einer von dem Empfangsberechtigten beantragten Feststellung sind von dem Frachtführer zu tragen, wenn ein Verlust oder eine Beschädigung ermittelt wird, für welche der Frachtführer Ersatz leisten muss: dann `ja`; sonst sagt der Text nicht, wer die Kosten trägt (`offen`).
     @key p438/abs4 -/
@@ -271,8 +301,10 @@ def frachtfuehrerTraegtKosten (verlustOderBeschaedigungErmittelt frachtfuehrerEr
   if Wertung.und verlustOderBeschaedigungErmittelt frachtfuehrerErsatzpflichtig = .ja then .ja else .offen
 
 theorem erloschen_beispiele :
-    erloschenNachAbs1 true true = .ja ∧ erloschenNachAbs1 true false = .nein ∧ erloschenNachAbs1 false true = .nein ∧ erloschenNachAbs1 false false = .nein ∧
-    ausnahmeFeststellungVorAnnahme true = .ja ∧ ausnahmeFeststellungVorAnnahme false = .nein := by decide
+    erloschenNachAbs1 true true = .ja ∧ erloschenNachAbs1 true false = .offen ∧ erloschenNachAbs1 false true = .offen ∧ erloschenNachAbs1 false false = .offen ∧
+    ausnahmeFeststellungVorAnnahme ⟨1000, some 400, .nein⟩ = some 400 ∧ ausnahmeFeststellungVorAnnahme ⟨1000, some 0, .nein⟩ = some 0 ∧
+    ausnahmeFeststellungVorAnnahme ⟨1000, some 1000, .nein⟩ = some 1000 ∧ ausnahmeFeststellungVorAnnahme ⟨1000, some 1500, .nein⟩ = some 1000 ∧
+    ausnahmeFeststellungVorAnnahme ⟨1000, none, .nein⟩ = none := by decide
 
 /-- Beispiele (Annahme Montag, 12. 4. 2027, Ende Montag, 19. 4. 2027): Antrag am 19. 4. noch rechtzeitig, am 20. 4. nicht mehr. -/
 theorem wochenfrist_beispiele :
@@ -288,6 +320,12 @@ theorem wochenfrist_wochenende :
 theorem wochenfrist_karfreitag :
     antragInnerhalbWoche ⟨2027, 3, 19⟩ ⟨2027, 3, 26⟩ = .ja ∧ antragInnerhalbWoche ⟨2027, 3, 19⟩ ⟨2027, 3, 27⟩ = .offen ∧
     antragInnerhalbWoche ⟨2027, 3, 19⟩ ⟨2027, 3, 30⟩ = .offen ∧ antragInnerhalbWoche ⟨2027, 3, 19⟩ ⟨2027, 3, 31⟩ = .nein := by decide +kernel
+
+/-- Die Regel ist Eingabe: Fällt das Ende der Woche auf einen Samstag (Annahme Samstag, 17. 4. 2027, Ende Samstag, 24. 4.), rückt es unter `Regel.zivilrecht` auf Montag, 26. 4.; unter `Regel.abgb903` (Samstag nicht erwähnt) bleibt es am Samstag, der Antrag am Montag ist zu spät. Fällt es auf einen Sonntag (Annahme Sonntag, 18. 4., Ende 25. 4.), rückt es unter beiden auf Montag, 26. 4. -/
+theorem wochenfrist_regel_unterscheidet :
+    antragInnerhalbWoche ⟨2027, 4, 17⟩ ⟨2027, 4, 24⟩ Regel.abgb903 = .ja ∧ antragInnerhalbWoche ⟨2027, 4, 17⟩ ⟨2027, 4, 26⟩ Regel.abgb903 = .nein ∧
+    antragInnerhalbWoche ⟨2027, 4, 17⟩ ⟨2027, 4, 26⟩ Regel.zivilrecht = .ja ∧
+    antragInnerhalbWoche ⟨2027, 4, 18⟩ ⟨2027, 4, 26⟩ Regel.abgb903 = .ja ∧ antragInnerhalbWoche ⟨2027, 4, 18⟩ ⟨2027, 4, 27⟩ Regel.abgb903 = .nein := by decide +kernel
 
 /-- Der Antrag genügt nach Satz 1 (unverzüglich und binnen einer Woche), nach Satz 2 nur bei rechtzeitiger Anzeige und unverzüglichem Antrag nach dem Antwortzeitpunkt: Am 3. 5. 2027 (zu spät nach Satz 1) genügt er bei Anzeige am 15. 4. und unverzüglichem Antrag nach der Antwortfrist. -/
 theorem antrag_beispiele :
@@ -306,16 +344,32 @@ theorem ausnahme_beispiele :
     ausnahmeVerdeckterMangel true .ja .ja .nein = .nein ∧ ausnahmeVerdeckterMangel true .ja .ja .offen = .offen := by decide
 
 theorem berufung_beispiele :
-    frachtfuehrerKannSichBerufen .ja = .nein ∧ frachtfuehrerKannSichBerufen .nein = .ja ∧ frachtfuehrerKannSichBerufen .offen = .offen := by decide
+    berufungNichtAusgeschlossenNachAbs5 .ja = .nein ∧ berufungNichtAusgeschlossenNachAbs5 .nein = .ja ∧ berufungNichtAusgeschlossenNachAbs5 .offen = .offen := by decide
 
+/-- Beispiele (Betrag je Mangel 1000 Cent, Abs 1 trifft zu, Abs 5 steht nicht entgegen): Ist nichts festgestellt, ist alles erloschen; ist ein Teil festgestellt, nur der Rest (beidseitig an der Grenze: 999 festgestellt lässt 1 Cent, 1000 festgestellt nichts); die Ausnahme des Abs 3 nimmt den ganzen Mangel aus; fehlt der Bezug, ist der Betrag unbestimmt, außer wenn feststeht, dass § 438 nicht wirkt. -/
 theorem anspruch_erloschen_beispiele :
-    anspruchErloschen .ja .nein .nein .ja = .ja ∧ anspruchErloschen .ja .ja .nein .ja = .nein ∧ anspruchErloschen .ja .nein .ja .ja = .nein ∧
-    anspruchErloschen .ja .nein .nein .nein = .nein ∧ anspruchErloschen .nein .nein .nein .ja = .nein ∧
-    anspruchErloschen .ja .nein .offen .ja = .offen ∧ anspruchErloschen .ja .offen .nein .ja = .offen ∧ anspruchErloschen .ja .nein .nein .offen = .offen := by decide
+    erloschenerBetragNachPara438 .ja .ja ⟨1000, some 0, .nein⟩ = some 1000 ∧ erloschenerBetragNachPara438 .ja .ja ⟨1000, some 400, .nein⟩ = some 600 ∧
+    erloschenerBetragNachPara438 .ja .ja ⟨1000, some 999, .nein⟩ = some 1 ∧ erloschenerBetragNachPara438 .ja .ja ⟨1000, some 1000, .nein⟩ = some 0 ∧
+    erloschenerBetragNachPara438 .ja .ja ⟨1000, some 0, .ja⟩ = some 0 ∧ erloschenerBetragNachPara438 .ja .ja ⟨1000, some 0, .offen⟩ = none ∧
+    erloschenerBetragNachPara438 .nein .ja ⟨1000, some 0, .nein⟩ = some 0 ∧ erloschenerBetragNachPara438 .offen .ja ⟨1000, some 0, .nein⟩ = none ∧
+    erloschenerBetragNachPara438 .ja .nein ⟨1000, some 0, .nein⟩ = some 0 ∧ erloschenerBetragNachPara438 .ja .offen ⟨1000, some 0, .nein⟩ = none ∧
+    erloschenerBetragNachPara438 .ja .ja ⟨1000, none, .nein⟩ = none ∧ erloschenerBetragNachPara438 .nein .ja ⟨1000, none, .nein⟩ = some 0 ∧
+    erloschenerBetragNachPara438 .ja .ja ⟨1000, none, .ja⟩ = some 0 ∧
+    erloschenerBetragNachPara438 .offen .ja ⟨1000, some 1000, .nein⟩ = some 0 ∧ erloschenerBetragNachPara438 .offen .ja ⟨1000, some 999, .nein⟩ = none := by decide
 
-/-- Beim vorsätzlich handelnden Frachtführer ist der Anspruch nie nach § 438 erloschen. -/
-theorem vorsatz_verhindert_erloeschen (a b c : Wertung) : anspruchErloschen a b c (frachtfuehrerKannSichBerufen .ja) = .nein := by
-  cases a <;> cases b <;> cases c <;> rfl
+/-- Zwei Beschädigungen, von denen nur eine vor der Annahme festgestellt wurde (600 Cent ganz festgestellt, 400 Cent nicht): Nach § 438 ist nur der Anspruch wegen der anderen erloschen (400 Cent), nicht der ganze Anspruch; fehlt bei einer der Bezug, ist die Summe unbestimmt. -/
+theorem mehrere_maengel :
+    erloschenerGesamtbetrag .ja .ja [⟨600, some 600, .nein⟩, ⟨400, some 0, .nein⟩] = some 400 ∧
+    erloschenerGesamtbetrag .ja .ja [⟨600, some 600, .nein⟩, ⟨400, some 0, .ja⟩] = some 0 ∧
+    erloschenerGesamtbetrag .ja .ja [⟨600, some 100, .nein⟩, ⟨400, some 0, .nein⟩] = some 900 ∧
+    erloschenerGesamtbetrag .ja .ja [⟨600, none, .nein⟩, ⟨400, some 0, .nein⟩] = none ∧
+    erloschenerGesamtbetrag .ja .ja [] = some 0 := by decide
+
+/-- Beim vorsätzlich oder grob fahrlässig handelnden Frachtführer ist nach § 438 nichts erloschen (Abs 5), welche Wertungen zu Abs 1 und 3 auch gelten. -/
+theorem vorsatz_verhindert_erloeschen (a : Wertung) (m : Mangel) :
+    erloschenerBetragNachPara438 a (berufungNichtAusgeschlossenNachAbs5 .ja) m = some 0 := by
+  obtain ⟨b, f, w⟩ := m
+  cases a <;> cases w <;> rfl
 
 theorem kosten_beispiele :
     frachtfuehrerTraegtKosten .ja .ja = .ja ∧ frachtfuehrerTraegtKosten .ja .nein = .offen ∧ frachtfuehrerTraegtKosten .nein .ja = .offen ∧
@@ -415,10 +469,10 @@ def cmrArtikelKraftPara439a (artikel : Nat) (voraussetzungen : Wertung) : Wertun
 def massgeblicherSchadensort (distanzschaden : Bool) (grundursache schadenseintritt : Option Befoerderungsweg) : Option Befoerderungsweg :=
   if distanzschaden then grundursache else schadenseintritt
 
-/-- Rechtssatz RS0131136 mit RS0126556: Gilt das Frachtrecht des UGB für den Schaden, wenn die Teilstrecke nach `massgeblicherSchadensort` bestimmt wird? Ist sie nicht bekannt, sagen die Rechtssätze nichts (`offen`).
+/-- Rechtssatz RS0131136 mit RS0126556: Gelten für den Schaden die §§ 425 ff UGB, wenn die Teilstrecke nach `massgeblicherSchadensort` bestimmt wird? Auf einer Land- oder Binnenstrecke nur, wenn kein Sonderrecht (etwa die CMR, siehe `cmrKraftPara439aAnwendbar`) greift (`sonderrechtGreift = .nein`), sonst `offen`; auf einer See- oder Luftstrecke nicht (`nein`); ist die Teilstrecke nicht bekannt, sagen die Rechtssätze nichts (`offen`). Siehe `Frachtgeschaeft.frachtrechtPara425ffMassgeblich`.
     @key p439a/abs1 -/
-def ugbFrachtrechtBeiDistanzschaden (distanzschaden : Bool) (grundursache schadenseintritt : Option Befoerderungsweg) : Wertung :=
-  Frachtgeschaeft.ugbFrachtrechtMassgeblich (massgeblicherSchadensort distanzschaden grundursache schadenseintritt)
+def frachtrechtPara425ffBeiDistanzschaden (distanzschaden : Bool) (grundursache schadenseintritt : Option Befoerderungsweg) (sonderrechtGreift : Wertung) : Wertung :=
+  Frachtgeschaeft.frachtrechtPara425ffMassgeblich (massgeblicherSchadensort distanzschaden grundursache schadenseintritt) sonderrechtGreift
 
 /-- Beispiele (Straße, Kraftfahrzeug, entgeltlich, kein Umzugsgut, beide Orte im Inland): die CMR gilt kraft § 439a; fehlt eine Voraussetzung feststehend, nicht; ist das Umzugsgut offen, bleibt es offen; ein anderes Fahrzeug ist offen. -/
 theorem cmr_beispiele :
@@ -441,10 +495,14 @@ theorem cmr_artikel_beispiele :
     cmrArtikelKraftPara439a 42 .ja = .nein ∧ cmrArtikelKraftPara439a 2 .nein = .nein ∧ cmrArtikelKraftPara439a 2 .offen = .offen ∧
     cmrArtikelKraftPara439a 33 .offen = .offen := by decide
 
-/-- Distanzschaden: Die Handlung geschah auf der Landstrecke, der Schaden trat auf der Seestrecke ein: bei Distanzschaden gilt das UGB-Frachtrecht (Handlungsort Land), sonst nicht; ist die Grundursache unbekannt, `offen`. -/
+/-- Distanzschaden: Die Handlung geschah auf der Landstrecke, der Schaden trat auf der Seestrecke ein: bei Distanzschaden zählt die Landstrecke (Handlungsort), ohne Sonderrecht gelten dort die §§ 425 ff (`ja`); greift die CMR (hier kraft § 439a im Inland auf der Straße), ist es `offen`; ohne Distanzschaden zählt die Seestrecke (`nein`); ist die Grundursache unbekannt, `offen`. -/
 theorem distanzschaden_beispiele :
-    ugbFrachtrechtBeiDistanzschaden true (some .zuLande) (some .zurSee) = .ja ∧ ugbFrachtrechtBeiDistanzschaden false (some .zuLande) (some .zurSee) = .nein ∧
-    ugbFrachtrechtBeiDistanzschaden true (some .zurSee) (some .zuLande) = .nein ∧ ugbFrachtrechtBeiDistanzschaden true none (some .zuLande) = .offen ∧
+    frachtrechtPara425ffBeiDistanzschaden true (some .zuLande) (some .zurSee) .nein = .ja ∧
+    frachtrechtPara425ffBeiDistanzschaden false (some .zuLande) (some .zurSee) .nein = .nein ∧
+    frachtrechtPara425ffBeiDistanzschaden true (some .zurSee) (some .zuLande) .nein = .nein ∧
+    frachtrechtPara425ffBeiDistanzschaden true none (some .zuLande) .nein = .offen ∧
+    frachtrechtPara425ffBeiDistanzschaden true (some .zuLande) (some .zurSee) (cmrKraftPara439aAnwendbar true true .kraftfahrzeug .nein true true) = .offen ∧
+    frachtrechtPara425ffBeiDistanzschaden true (some .zuLande) (some .zurSee) .offen = .offen ∧
     massgeblicherSchadensort true (some .luft) none = some .luft ∧ massgeblicherSchadensort false (some .luft) (some .zuLande) = some .zuLande := by decide
 
 end AustrianLawLean.UGB.Ablieferungshindernisse

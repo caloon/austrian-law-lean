@@ -40,15 +40,17 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 433 Abs 1 Satz 2 sagt, die Mehrkosten seien „dem Frachtführer zu erstatten“, ohne den Verpflichteten zu nennen; das Modell nimmt den Absender, der verfügt (Annahme, siehe Modell: `mehrkosten`).
 * § 433 Abs 1 Satz 1 zählt drei Weisungen auf („anzuhalten, zurückzugeben oder an einen anderen als den im Frachtbriefe bezeichneten Empfänger auszuliefern“); für andere Weisungen sagt der Text nichts (`offen`).
 * § 434 Satz 2 sagt, der Empfänger könne vor der Ankunft die Auslieferung „nur“ fordern, wenn der Absender den Frachtführer dazu ermächtigt hat: notwendige Bedingung. Ohne Ermächtigung `nein`; mit Ermächtigung sagt der Satz nicht, dass der Anspruch besteht (`offen`).
-* § 435 Satz 3 lässt das Recht des Empfängers erlöschen, wenn der Absender „eine nach § 433 noch zulässige entgegenstehende Anweisung“ erteilt; da das Verfügungsrecht mit der Klage des Empfängers nach § 435 erlischt (§ 433 Abs 2), entscheidet die Reihenfolge der Ereignisse; das Modell führt sie nach Tagen und lässt den Gleichtag `offen`.
+* § 435 Satz 1 gibt dem Empfänger die Rechte „gegen Erfüllung der sich daraus ergebenden Verpflichtungen“ (Zug um Zug, etwa mit der Fracht nach § 436): Das Modell führt die Erfüllung als Wertung der Eingabe (`erfuellungAngeboten`); `ja` nur mit ihr, ohne Angabe `offen`, bei feststehend fehlender Erfüllung `nein`.
+* § 433 Abs 2 Satz 2 sagt: „verletzt er diese Verpflichtung, so ist er dem Empfänger für das Gut verhaftet“. Das ist eine hinreichende Bedingung; ohne Verletzung sagt der Satz nichts über eine Haftung aus anderem Grund (`offen`, `verhaftetNachAbs2Satz2`).
+* § 435 Satz 3 lässt das Recht des Empfängers erlöschen, wenn der Absender „eine nach § 433 noch zulässige entgegenstehende Anweisung“ erteilt; das ist eine hinreichende Bedingung des Erlöschens: Ohne Anweisung greift Satz 3 nicht ein (`rechtErloschenNachSatz3`: `nein` heißt nur „nicht nach Satz 3“, nicht „erlischt aus keinem Grund“; andere Erlöschensgründe prüft das Modell nicht); da das Verfügungsrecht mit der Klage des Empfängers nach § 435 erlischt (§ 433 Abs 2), entscheidet die Reihenfolge der Ereignisse; das Modell führt sie nach Tagen und lässt den Gleichtag `offen`.
 * § 436 verpflichtet den Empfänger „durch Annahme des Gutes und des Frachtbriefs“; nimmt er nur eines von beiden an, sagt der Text nichts (`offen`). Die Zahlung „nach Maßgabe des Frachtbriefs“ umfasst im Modell die Fracht (und ihre Vorausbezahlung nach dem Vermerk), nicht Nachnahmen und Auslagen.
 
 ## Befunde
 
 * **Verfügungsrecht (`verfuegungsrecht_beispiele`, `verfuegungsrecht_gleichtag`, `weisung_beispiele`):** Vor der Ankunft des Gutes besteht das Verfügungsrecht; nach der Ankunft erlischt es, sobald der Frachtbrief dem Empfänger übergeben oder von ihm Klage erhoben ist (Übergabe vor der Weisung: erloschen; nach der Weisung: besteht; am Tag der Weisung `offen`).
-* **Mehrkosten und Empfänger-Anweisung (`mehrkosten_beispiele`, `mehrkosten_nie_negativ`, `empfaenger_anweisung_beispiele`):** Die Mehrkosten sind die Differenz der Kosten mit und ohne Verfügung, nie negativ; nach dem Erlöschen sind nur noch Anweisungen des Empfängers zu beachten, sonst haftet der Frachtführer dem Empfänger.
+* **Mehrkosten und Empfänger-Anweisung (`mehrkosten_beispiele`, `mehrkosten_hoechstens_kosten`, `mehrkosten_summe`, `empfaenger_anweisung_beispiele`):** Die Mehrkosten sind die Differenz der Kosten mit und ohne Verfügung (nicht negativ gerechnet, `mehrkosten_summe`); nach dem Erlöschen sind nur noch Anweisungen des Empfängers zu beachten, bei Verletzung ist der Frachtführer dem Empfänger verhaftet (ohne Verletzung sagt der Satz nichts: `offen`).
 * **Vor der Ankunft (`vor_ankunft_beispiele`):** Der Empfänger darf erforderliche Sicherstellungsmaßnahmen ergreifen; Auslieferung nur bei Ermächtigung (ohne sie `nein`, mit ihr `offen`).
-* **Nach der Ankunft (`empfaenger_recht_beispiele`, `interesse_unerheblich`, `verlangen_beispiele`):** Nach der Ankunft kann der Empfänger die Rechte in eigenem Namen geltend machen, gleich ob im eigenen oder fremden Interesse; sie erlöschen, wenn der Absender vorher eine noch zulässige entgegenstehende Anweisung erteilt.
+* **Nach der Ankunft (`empfaenger_recht_beispiele`, `interesse_unerheblich`, `verlangen_beispiele`, `verlangen_unabhaengig`, `erfuellung_noetig`):** Nach der Ankunft kann der Empfänger die Rechte in eigenem Namen geltend machen, gleich ob im eigenen oder fremden Interesse, aber nur gegen Erfüllung seiner Verpflichtungen (ohne Angabe der Erfüllung `offen`); sie erlöschen nach Satz 3, wenn der Absender vorher eine noch zulässige entgegenstehende Anweisung erteilt.
 * **Zahlung (`zahlung_beispiele`):** Annahme von Gut und Frachtbrief verpflichten zur Zahlung nach dem Frachtbrief; ist die Fracht vorausbezahlt vermerkt, bleibt nichts zu zahlen.
 
 **Annahmen:**
@@ -121,10 +123,10 @@ def anweisungDesEmpfaengersBeachtlich (erloschen : Wertung) : Wertung :=
   | .ja => .ja
   | _ => .offen
 
-/-- § 433 Abs 2 Satz 2 (zweiter Halbsatz): Verletzt der Frachtführer diese Verpflichtung, ist er dem Empfänger für das Gut verhaftet: bei erloschenem Verfügungsrecht und verletzter Verpflichtung `ja`; ohne Verletzung `nein`; sonst `offen`.
+/-- § 433 Abs 2 Satz 2 (zweiter Halbsatz): Verletzt der Frachtführer diese Verpflichtung, ist er dem Empfänger für das Gut verhaftet: bei erloschenem Verfügungsrecht und verletzter Verpflichtung `ja`; sonst `offen`, auch ohne Verletzung (der Satz nennt die Verletzung als hinreichenden Grund; ob der Frachtführer aus anderem Grund verhaftet ist, sagt er nicht).
     @key p433/abs2/satz2 -/
-def verhaftetDemEmpfaenger (erloschen : Wertung) (anweisungDesEmpfaengersMissachtet : Bool) : Wertung :=
-  if anweisungDesEmpfaengersMissachtet then (match erloschen with | .ja => .ja | _ => .offen) else .nein
+def verhaftetNachAbs2Satz2 (erloschen : Wertung) (anweisungDesEmpfaengersMissachtet : Bool) : Wertung :=
+  if anweisungDesEmpfaengersMissachtet then (match erloschen with | .ja => .ja | _ => .offen) else .offen
 
 /-- Beispiele (Ankunft am Mittwoch, 3. 3. 2027; Weisung am Freitag, 5. 3. 2027): Wurde der Frachtbrief am 4. 3. übergeben, ist das Verfügungsrecht erloschen; am 5. 3. (Tag der Weisung) ist es `offen`; am 6. 3. besteht es noch; eine Übergabe vor der Ankunft (2. 3.) wirkt nicht; am Tag der Ankunft ist es `offen`. -/
 theorem verfuegungsrecht_beispiele :
@@ -148,15 +150,22 @@ theorem weisung_beispiele :
 theorem mehrkosten_beispiele :
     mehrkosten 1200 1000 = 200 ∧ mehrkosten 1000 1000 = 0 ∧ mehrkosten 900 1000 = 0 := by decide
 
-/-- Die Mehrkosten sind nie negativ und nie höher als die Kosten mit Verfügung. -/
-theorem mehrkosten_nie_negativ (a b : Nat) : mehrkosten a b ≤ a := by
+/-- Die Mehrkosten übersteigen die Kosten mit Verfügung nie (ausgewiesen: folgt aus der Definition der Subtraktion). -/
+theorem mehrkosten_hoechstens_kosten (a b : Nat) : mehrkosten a b ≤ a := by
   unfold mehrkosten
   omega
+
+/-- Sind die Kosten mit Verfügung nicht niedriger als ohne sie, ergeben die Mehrkosten und die Kosten ohne Verfügung wieder die Kosten mit Verfügung (die Differenz ist genau die Mehrkosten); sind sie niedriger, sind die Mehrkosten null (ausgewiesen: Rechnung mit `Nat`). -/
+theorem mehrkosten_summe (a b : Nat) :
+    (b ≤ a → mehrkosten a b + b = a) ∧ (a ≤ b → mehrkosten a b = 0) := by
+  unfold mehrkosten
+  constructor <;> intro h <;> omega
 
 theorem empfaenger_anweisung_beispiele :
     anweisungDesEmpfaengersBeachtlich .ja = .ja ∧ anweisungDesEmpfaengersBeachtlich .nein = .offen ∧
     anweisungDesEmpfaengersBeachtlich .offen = .offen ∧
-    verhaftetDemEmpfaenger .ja true = .ja ∧ verhaftetDemEmpfaenger .ja false = .nein ∧ verhaftetDemEmpfaenger .nein true = .offen := by decide
+    verhaftetNachAbs2Satz2 .ja true = .ja ∧ verhaftetNachAbs2Satz2 .ja false = .offen ∧ verhaftetNachAbs2Satz2 .nein true = .offen ∧
+    verhaftetNachAbs2Satz2 .nein false = .offen ∧ verhaftetNachAbs2Satz2 .offen true = .offen := by decide
 
 /-! ## § 434: Rechte des Empfängers vor der Ankunft des Gutes -/
 
@@ -178,15 +187,15 @@ theorem vor_ankunft_beispiele :
 
 /-! ## § 435: Rechte des Empfängers nach der Ankunft des Gutes -/
 
-/-- § 435 Satz 3: Das Recht des Empfängers erlischt, wenn der Absender dem Frachtführer eine nach § 433 noch zulässige entgegenstehende Anweisung erteilt: Das Recht ist erloschen, wenn eine Anweisung erteilt wurde und das Verfügungsrecht zum Zeitpunkt der Anweisung noch bestand (`Wertung.nicht` von `verfuegungsrechtErloschen`); ohne Anweisung `nein`.
+/-- § 435 Satz 3: Das Recht des Empfängers erlischt, wenn der Absender dem Frachtführer eine nach § 433 noch zulässige entgegenstehende Anweisung erteilt: Greift Satz 3 ein? Ja, wenn eine Anweisung erteilt wurde und das Verfügungsrecht zum Zeitpunkt der Anweisung noch bestand (`Wertung.nicht` von `verfuegungsrechtErloschen`); ohne Anweisung greift Satz 3 nicht ein (`nein`: nicht nach Satz 3; ob das Recht aus anderem Grund erlischt, sagt § 435 nicht).
     @key p435/t1/satz3 -/
-def empfaengerRechtErloschen (absenderHatAngewiesen : Bool) (verfuegungsrechtErloschenBeiWeisung : Wertung) : Wertung :=
+def rechtErloschenNachSatz3 (absenderHatAngewiesen : Bool) (verfuegungsrechtErloschenBeiWeisung : Wertung) : Wertung :=
   if absenderHatAngewiesen then Wertung.nicht verfuegungsrechtErloschenBeiWeisung else .nein
 
-/-- § 435 Satz 1: Nach der Ankunft des Gutes am Ort der Ablieferung ist der Empfänger berechtigt, die durch den Frachtvertrag begründeten Rechte gegen Erfüllung der sich daraus ergebenden Verpflichtungen in eigenem Namen gegen den Frachtführer geltend zu machen, ohne Unterschied, ob er in eigenem oder fremdem Interesse handelt: nach der Ankunft `ja`, solange das Recht nicht nach Satz 3 erloschen ist; vor der Ankunft sagt Satz 1 nichts (`offen`). Das Interesse ist ohne Wirkung (`interesse_unerheblich`).
+/-- § 435 Satz 1: Nach der Ankunft des Gutes am Ort der Ablieferung ist der Empfänger berechtigt, die durch den Frachtvertrag begründeten Rechte gegen Erfüllung der sich daraus ergebenden Verpflichtungen in eigenem Namen gegen den Frachtführer geltend zu machen, ohne Unterschied, ob er in eigenem oder fremdem Interesse handelt: nach der Ankunft `ja`, wenn die Erfüllung der Verpflichtungen angeboten ist (`erfuellungAngeboten`, Wertung der Eingabe; ohne Angabe `offen`, bei feststehend fehlender Erfüllung `nein`) und das Recht nicht nach Satz 3 erloschen ist (`erloschenNachSatz3`); vor der Ankunft sagt Satz 1 nichts (`offen`). Das Interesse ist ohne Wirkung (`interesse_unerheblich`). Das `ja` gilt nach den Sätzen 1 und 3; andere Ausschlussgründe prüft das Modell nicht.
     @key p435/t1/satz1, p435/t1/satz3 -/
-def empfaengerKannRechteGeltendMachen (gutAngekommen : Bool) (_imEigenenInteresse : Bool) (erloschen : Wertung) : Wertung :=
-  if gutAngekommen then Wertung.nicht erloschen else .offen
+def empfaengerKannRechteGeltendMachen (gutAngekommen : Bool) (_imEigenenInteresse : Bool) (erfuellungAngeboten erloschenNachSatz3 : Wertung) : Wertung :=
+  if gutAngekommen then Wertung.und erfuellungAngeboten (Wertung.nicht erloschenNachSatz3) else .offen
 
 /-- Was der Empfänger nach der Ankunft insbesondere verlangen kann. -/
 inductive Verlangen where
@@ -196,29 +205,40 @@ inductive Verlangen where
   | auslieferungGut
   deriving DecidableEq, Repr
 
-/-- § 435 Satz 2: Der Empfänger ist insbesondere berechtigt, von dem Frachtführer die Übergabe des Frachtbriefs und die Auslieferung des Gutes zu verlangen: wie Satz 1 (nach der Ankunft, solange das Recht nicht erloschen ist), für beide Gegenstände.
+/-- § 435 Satz 2: Der Empfänger ist insbesondere berechtigt, von dem Frachtführer die Übergabe des Frachtbriefs und die Auslieferung des Gutes zu verlangen: wie Satz 1 (nach der Ankunft, gegen Erfüllung, solange das Recht nicht nach Satz 3 erloschen ist), für beide Gegenstände; der Gegenstand (`_v`) und das Interesse (`_imEigenenInteresse`) haben keine Wirkung (`verlangen_unabhaengig`).
     @key p435/t1/satz2 -/
-def empfaengerKannVerlangen (_v : Verlangen) (gutAngekommen : Bool) (erloschen : Wertung) : Wertung :=
-  empfaengerKannRechteGeltendMachen gutAngekommen true erloschen
+def empfaengerKannVerlangen (_v : Verlangen) (gutAngekommen : Bool) (_imEigenenInteresse : Bool) (erfuellungAngeboten erloschenNachSatz3 : Wertung) : Wertung :=
+  empfaengerKannRechteGeltendMachen gutAngekommen _imEigenenInteresse erfuellungAngeboten erloschenNachSatz3
 
 theorem empfaenger_recht_beispiele :
-    empfaengerKannRechteGeltendMachen true true .nein = .ja ∧ empfaengerKannRechteGeltendMachen true true .ja = .nein ∧
-    empfaengerKannRechteGeltendMachen true true .offen = .offen ∧ empfaengerKannRechteGeltendMachen false true .nein = .offen ∧
-    empfaengerRechtErloschen false .nein = .nein ∧ empfaengerRechtErloschen true .nein = .ja ∧
-    empfaengerRechtErloschen true .ja = .nein ∧ empfaengerRechtErloschen true .offen = .offen := by decide
+    empfaengerKannRechteGeltendMachen true true .ja .nein = .ja ∧ empfaengerKannRechteGeltendMachen true true .ja .ja = .nein ∧
+    empfaengerKannRechteGeltendMachen true true .ja .offen = .offen ∧ empfaengerKannRechteGeltendMachen false true .ja .nein = .offen ∧
+    rechtErloschenNachSatz3 false .nein = .nein ∧ rechtErloschenNachSatz3 true .nein = .ja ∧
+    rechtErloschenNachSatz3 true .ja = .nein ∧ rechtErloschenNachSatz3 true .offen = .offen := by decide
 
-/-- Das Interesse (eigenes oder fremdes) hat auf das Recht keine Wirkung: „ohne Unterschied“. -/
-theorem interesse_unerheblich (a : Bool) (e : Wertung) :
-    empfaengerKannRechteGeltendMachen a true e = empfaengerKannRechteGeltendMachen a false e := rfl
+/-- Die Erfüllung der Verpflichtungen gehört zur Berechtigung („gegen Erfüllung“): Ohne Angabe dazu ist sie `offen`, bei feststehend fehlender Erfüllung `nein`, auch wenn das Recht nicht erloschen ist; nach Satz 3 erloschenes Recht bleibt erloschen, welche Erfüllung auch angeboten ist. -/
+theorem erfuellung_noetig :
+    empfaengerKannRechteGeltendMachen true true .offen .nein = .offen ∧ empfaengerKannRechteGeltendMachen true true .nein .nein = .nein ∧
+    empfaengerKannRechteGeltendMachen true true .ja .nein = .ja ∧ empfaengerKannRechteGeltendMachen true true .ja .ja = .nein ∧
+    empfaengerKannRechteGeltendMachen true true .offen .ja = .nein := by decide
+
+/-- Das Interesse (eigenes oder fremdes) hat auf das Recht keine Wirkung: „ohne Unterschied“ (ausgewiesen: `rfl`, der Parameter wird nicht gelesen). -/
+theorem interesse_unerheblich (a : Bool) (f e : Wertung) :
+    empfaengerKannRechteGeltendMachen a true f e = empfaengerKannRechteGeltendMachen a false f e := rfl
+
+/-- Weder der Gegenstand des Verlangens noch das Interesse wirken auf das Ergebnis (ausgewiesen: `rfl`, beide Parameter werden nicht gelesen). -/
+theorem verlangen_unabhaengig (v w : Verlangen) (a : Bool) (i j : Bool) (f e : Wertung) :
+    empfaengerKannVerlangen v a i f e = empfaengerKannVerlangen w a j f e := rfl
 
 theorem verlangen_beispiele :
-    empfaengerKannVerlangen .uebergabeFrachtbrief true .nein = .ja ∧ empfaengerKannVerlangen .auslieferungGut true .nein = .ja ∧
-    empfaengerKannVerlangen .auslieferungGut true .ja = .nein ∧ empfaengerKannVerlangen .auslieferungGut false .nein = .offen := by decide
+    empfaengerKannVerlangen .uebergabeFrachtbrief true true .ja .nein = .ja ∧ empfaengerKannVerlangen .auslieferungGut true false .ja .nein = .ja ∧
+    empfaengerKannVerlangen .auslieferungGut true true .ja .ja = .nein ∧ empfaengerKannVerlangen .auslieferungGut false true .ja .nein = .offen ∧
+    empfaengerKannVerlangen .auslieferungGut true true .offen .nein = .offen ∧ empfaengerKannVerlangen .auslieferungGut true true .nein .nein = .nein := by decide
 
 /-- Die Weisung des Absenders und die Klage des Empfängers: Weist der Absender am 5. 3. 2027 an, ohne dass Frachtbrief oder Klage vorliegen, bleibt das Verfügungsrecht (nicht erloschen) und das Recht des Empfängers erlischt. -/
 theorem weisung_vor_klage_gewinnt :
-    empfaengerRechtErloschen true (verfuegungsrechtErloschen ⟨2027, 3, 3⟩ none none ⟨2027, 3, 5⟩) = .ja ∧
-    empfaengerRechtErloschen true (verfuegungsrechtErloschen ⟨2027, 3, 3⟩ none (some ⟨2027, 3, 4⟩) ⟨2027, 3, 5⟩) = .nein := by decide +kernel
+    rechtErloschenNachSatz3 true (verfuegungsrechtErloschen ⟨2027, 3, 3⟩ none none ⟨2027, 3, 5⟩) = .ja ∧
+    rechtErloschenNachSatz3 true (verfuegungsrechtErloschen ⟨2027, 3, 3⟩ none (some ⟨2027, 3, 4⟩) ⟨2027, 3, 5⟩) = .nein := by decide +kernel
 
 /-! ## § 436: Zahlungspflicht des Empfängers -/
 

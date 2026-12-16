@@ -37,7 +37,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Der Rechtssatz zu §
 
 ## Befunde
 
-* **Gehilfen (`gehilfen_beispiele`, `leute_unabhaengig_von_bedienung`, `gehilfe_wie_eigenes`):** Das Verschulden der Leute zählt immer, das anderer Personen nur, wenn er sich ihrer bei der Ausführung der Beförderung bedient; steht ein Verschulden eines Gehilfen fest, ist es wie eigenes zu vertreten, auch für die Frage des vollen Schadens (`gehilfe_grob_wie_eigene`).
+* **Gehilfen (`gehilfen_beispiele`, `leute_unabhaengig_von_bedienung`, `gehilfe_wie_eigenes`, `gehilfe_grad_wie_eigener`):** Das Verschulden der Leute zählt immer, das anderer Personen nur, wenn er sich ihrer bei der Ausführung der Beförderung bedient; steht ein Verschulden eines Gehilfen fest, ist es wie eigenes zu vertreten. Annahme: „in gleichem Umfange“ bezieht das Modell auch auf den Grad des Verschuldens (Vorsatz oder grobe Fahrlässigkeit des § 430 Abs 3); der Wortlaut des § 431 sagt nur „Verschulden“, die Übertragung auf den Grad ist eine Auslegung (`gehilfe_grad_wie_eigener`: für jede Wertung dasselbe Ergebnis, ob der Gehilfe oder der Frachtführer selbst so handelte).
 * **Kette (`kette_beispiele`, `nachfolger_beispiele`, `rueckgriff_beispiele`):** Der erste Frachtführer haftet nach Übergabe bis zur Ablieferung; der Nachfolger tritt nur bei Annahme mit dem ursprünglichen Frachtbrief ein; der Rückgriff geht gegen den Verschulder, ohne Ersatzleistung gibt es ihn nicht.
 * **Gemeinsame Tragung (`tragung_beispiele`, `tragung_rest`, `ausgeschiedener_traegt_nichts`, `einziger_traegt_alles`):** Ist der Verschulder nicht zu ermitteln, trägt jeder Beteiligte seinen Anteil nach dem Verhältnis der Frachtanteile; wer feststeht nicht verursacht zu haben, trägt nichts, und der Schaden verteilt sich auf die übrigen; ein Rundungsrest bleibt unverteilt.
 
@@ -54,7 +54,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Der Rechtssatz zu §
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 431, 432 UGB, OGH RS0131137 (Zurechnung von Gehilfenverschulden, Haftung der Kette, Rückgriff und gemeinsame Tragung nach Frachtanteilen) | `gehilfen_beispiele`, `gehilfe_wie_eigenes`, `kette_beispiele`, `nachfolger_beispiele`, `rueckgriff_beispiele`, `tragung_beispiele`, `ausgeschiedener_traegt_nichts`
+-- Modultabelle: §§ 431, 432 UGB (Zurechnung von Gehilfenverschulden, Haftung der Kette, Rückgriff und gemeinsame Tragung nach Frachtanteilen) | `gehilfen_beispiele`, `gehilfe_wie_eigenes`, `kette_beispiele`, `nachfolger_beispiele`, `rueckgriff_beispiele`, `tragung_beispiele`, `ausgeschiedener_traegt_nichts`
 
 namespace AustrianLawLean.UGB.HaftungGehilfenFolgefrachtfuehrer
 
@@ -96,10 +96,11 @@ theorem leute_unabhaengig_von_bedienung (v : Wertung) : zugerechnet .leute true 
 theorem gehilfe_wie_eigenes :
     vertretenesVerschulden .nein [zugerechnet .leute true .ja] = vertretenesVerschulden .ja [] := by decide
 
-/-- Auch für die Frage des vollen Schadens (§ 430 Abs 3) zählt das Verschulden des Gehilfen wie eigenes: Hat ein Gehilfe vorsätzlich oder grob fahrlässig gehandelt, ist der volle Schaden zu ersetzen. -/
-theorem gehilfe_grob_wie_eigene (begrenzt voll : Nat) :
-    Frachtgeschaeft.ersatzbetrag begrenzt voll (vertretenesVerschulden .nein [zugerechnet .leute true .ja]) = some voll := by
-  rfl
+/-- Annahme (Auslegung von „in gleichem Umfange“, nicht Wortlaut): Auch der Grad des Verschuldens eines Gehilfen wird zugerechnet. Setzt man als Wertung ‚Vorsatz oder grobe Fahrlässigkeit‘ ein, ist der Ersatzbetrag nach § 430 Abs 3 (`Frachtgeschaeft.ersatzbetrag`) derselbe, ob der Leute-Gehilfe so gehandelt hat (zugerechnet) oder der Frachtführer selbst, für jede Wertung `w`. Der Satz zeigt die Verknüpfung, die das Modell annimmt; er sagt nicht, dass das Recht sie anordnet. -/
+theorem gehilfe_grad_wie_eigener (begrenzt voll : Nat) (w : Wertung) :
+    Frachtgeschaeft.ersatzbetrag begrenzt voll (vertretenesVerschulden .nein [zugerechnet .leute true w]) =
+      Frachtgeschaeft.ersatzbetrag begrenzt voll (vertretenesVerschulden w []) := by
+  cases w <;> rfl
 
 /-! ## § 432: Mehrere aufeinanderfolgende Frachtführer -/
 

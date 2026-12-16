@@ -48,11 +48,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 425 (3 Treffer, alle gelesen), § 426 bis § 428 (je 0 Treffer), § 429 (3 Treffer, alle gelesen), § 430 (0 Treffer). Nicht abgefragt: VwGH und VfGH. Gelesen wurden nur die Rechtssatztexte, nicht die Entscheidungen. Zu § 426 bis § 428 und § 430 keine Rechtssätze gefunden (0 Treffer heißt nur: unter „UGB §426“ usw. ist im RIS nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmungen anders zitiert, ist nicht geprüft). Rechtssätze im Wortlaut:
-* § 425, OGH **RS0126555** (`ECLI:AT:OGH0002:2011:RS0126555`, 7Ob145/10i; 7Ob2/16v; 7Ob45/20y; 2020-05-27): »Die für die jeweiligen Teilstrecken geltenden Haftungsbestimmungen sind nicht nur dann maßgeblich, wenn von vornherein feststeht, dass der Transport mit verschiedenen Transportmitteln durchgeführt werden soll, sondern auch dann, wenn der Frachtführer in Ausübung seines pflichtgemäßen Ermessens bestimmte Transportarten und ‑wege gewählt hat. Auch in diesem Fall ist für die Beurteilung auf die vom Frachtführer in Ausübung seines pflichtgemäßen Ermessens gewählten Transportarten und ‑wege abzustellen.« Einordnung: erweitert den Fall, in dem bei mehreren Teilstrecken das Recht der jeweiligen Teilstrecke gilt, auf den Fall, dass der Frachtführer die Transportarten selbst gewählt hat; das Modell trägt das über den Schadensort (`ugbFrachtrechtMassgeblich`: maßgeblich ist die Teilstrecke, auf der der Schaden eintrat, gleich ob vereinbart oder vom Frachtführer gewählt).
+* § 425, OGH **RS0126555** (`ECLI:AT:OGH0002:2011:RS0126555`, 7Ob145/10i; 7Ob2/16v; 7Ob45/20y; 2020-05-27): »Die für die jeweiligen Teilstrecken geltenden Haftungsbestimmungen sind nicht nur dann maßgeblich, wenn von vornherein feststeht, dass der Transport mit verschiedenen Transportmitteln durchgeführt werden soll, sondern auch dann, wenn der Frachtführer in Ausübung seines pflichtgemäßen Ermessens bestimmte Transportarten und ‑wege gewählt hat. Auch in diesem Fall ist für die Beurteilung auf die vom Frachtführer in Ausübung seines pflichtgemäßen Ermessens gewählten Transportarten und ‑wege abzustellen.« Einordnung: erweitert den Fall, in dem bei mehreren Teilstrecken das Recht der jeweiligen Teilstrecke gilt, auf den Fall, dass der Frachtführer die Transportarten selbst gewählt hat; das Modell trägt das über den Schadensort (`frachtrechtPara425ffMassgeblich`: maßgeblich ist die Teilstrecke, auf der der Schaden eintrat, gleich ob vereinbart oder vom Frachtführer gewählt).
 * § 425, OGH **RS0128795** (`ECLI:AT:OGH0002:2013:RS0128795`, 7Ob45/13p; 7Ob105/14p; 2014-06-25): »Das Entgelt für Stehtage gehört zum Frachtlohn. Generell sind vereinbarte Standgelder ein Teil der Vergütung des Frachtführers.« Modelliert in `frachtlohn` (Standgeld, wenn vereinbart, zählt zum Frachtlohn).
-* § 425, OGH **RS0126556** (`ECLI:AT:OGH0002:2011:RS0126556`, 7Ob145/10i; 2011-01-19): »Das Network‑System ist für die Ermittlung der Haftungsordnung bestimmend. Es ist daher bei bekanntem Schadensort auf den zwischen den Parteien des multimodalen Frachtvertrags hypothetisch abgeschlossenen Vertrag über die Beförderung auf derjenigen Teilstrecke abzustellen, auf der der Schaden eingetreten ist. Anstelle des Übernahme‑ und Auslieferungsorts der multimodalen Beförderung treten der Ort des Beginns und des Endes der betreffenden Teilstrecke.« Modelliert in `ugbFrachtrechtMassgeblich` (bekannter Schadensort: Recht der Teilstrecke; unbekannter Schadensort: `offen`, der Rechtssatz sagt dazu nichts); die Ersetzung der Orte (Übernahme- und Auslieferungsort durch Beginn und Ende der Teilstrecke) ist nicht modelliert (keine Ortsangaben im Modell).
+* § 425, OGH **RS0126556** (`ECLI:AT:OGH0002:2011:RS0126556`, 7Ob145/10i; 2011-01-19): »Das Network‑System ist für die Ermittlung der Haftungsordnung bestimmend. Es ist daher bei bekanntem Schadensort auf den zwischen den Parteien des multimodalen Frachtvertrags hypothetisch abgeschlossenen Vertrag über die Beförderung auf derjenigen Teilstrecke abzustellen, auf der der Schaden eingetreten ist. Anstelle des Übernahme‑ und Auslieferungsorts der multimodalen Beförderung treten der Ort des Beginns und des Endes der betreffenden Teilstrecke.« Modelliert in `frachtrechtPara425ffMassgeblich` (bekannter Schadensort: Recht der Teilstrecke; unbekannter Schadensort: `offen`, der Rechtssatz sagt dazu nichts); die Ersetzung der Orte (Übernahme- und Auslieferungsort durch Beginn und Ende der Teilstrecke) ist nicht modelliert (keine Ortsangaben im Modell).
 * § 429, OGH **RS0062591** (`ECLI:AT:OGH0002:1993:RS0062591`, 7Ob540/93; 1Ob503/96; 6Ob2200/96i; 7Ob376/97p; 1Ob66/98g; 6Ob349/97k; 7Ob145/98v; 5Ob74/99i; 2Ob232/97g; 8Ob97/98t; 7Ob160/00f; 7Ob184/01m; 8Ob65/01v; 6Ob267/01k; 4Ob252/03t; 6Ob232/04t; 9Ob133/04f; 9Ob12/05p; 4Ob77/06m; 4Ob180/07k; 6Ob257/07y; 7Ob268/08z; 7Ob126/09v; 7Ob186/10v; 7Ob216/10f; 7Ob5/13f; 7Ob230/12t; 7Ob222/13t; 7Ob46/14m; 7Ob229/15z; 7Ob181/16t; 7Ob160/17f; 7Ob184/18m; 7Ob118/21k; 7Ob150/21s; 7Ob115/22w; 7Ob54/26f; 2026-06-24): »Die Entlastungspflicht für mangelndes Verschulden trifft gemäß § 429 Abs 1 den Frachtführer. Diese Regelung über die Umkehr der Beweislast erfasst jedoch nur das leichte Verschulden. Vorsatz und grobe Fahrlässigkeit müssen auch hier grundsätzlich vom Geschädigten behauptet und bewiesen werden. Die besondere frachtrechtliche Situation kann jedoch dazu führen, dass der Geschädigte mit dem Beweis von Umständen belastet wird, die in der Sphäre des Frachtführers liegen und die er ohne ausreichende Aufklärung nicht kennen kann. Den Frachtführer trifft in diesen Fällen nach Treu und Glauben eine Darlegungspflicht über die Organisation in seinem Unternehmen zur Sicherung des übernommenen Gutes und über die im konkreten Fall gepflogenen Maßnahmen. Nach dem österreichischen Recht steht grobe Fahrlässigkeit dem Vorsatz gleich.« Modelliert: Der Entlastungsbeweis liegt beim Frachtführer (`haftungFrachtfuehrer`: gelingt er nicht, haftet er); Vorsatz oder grobe Fahrlässigkeit bleibt als eigene Wertung der Eingabe (`ersatzbetrag`), ihre Beweislast beim Geschädigten ist nicht abgebildet (Beweislast ist keine Frage der Rechenregel).
-* § 429, OGH **RS0062452** (`ECLI:AT:OGH0002:1991:RS0062452`, 7Ob687/90; 9Ob133/04f; 6Ob257/07y; 7Ob126/09v; 7Ob104/11m; 7Ob108/12a; 7Ob159/16g; 2016-11-09): »Zur Hauptleistungspflicht des Frachtführers gehört die Obhutspflicht, die dem Frachtführer gebietet, alle handelsüblichen und nach den Umständen des Falles zumutbaren Maßnahmen zum Schutz des Gutes etwa vor Witterungseinflüssen, Verderb, Diebstahl etc zu treffen. Daneben können sich aus dem Frachtvertrag Nebenpflichten ergeben, so zum Beispiel Schutzpflichten für das Gut wie Kühlung, Belüftung, Bewachung und dergleichen.« Einordnung: erläutert den Inhalt der Sorgfalt, auf die § 429 Abs 1 abstellt; der Inhalt der Obhutspflicht im Einzelfall geht als Wertung in den Entlastungsbeweis ein (`haftungFrachtfuehrer`: Eingabe `entlastungsbeweis`), das Modell zählt die Maßnahmen nicht auf.
+* § 429, OGH **RS0062452** (`ECLI:AT:OGH0002:1991:RS0062452`, 7Ob687/90; 9Ob133/04f; 6Ob257/07y; 7Ob126/09v; 7Ob104/11m; 7Ob108/12a; 7Ob159/16g; 2016-11-09): »Zur Hauptleistungspflicht des Frachtführers gehört die Obhutspflicht, die dem Frachtführer gebietet, alle handelsüblichen und nach den Umständen des Falles zumutbaren Maßnahmen zum Schutz des Gutes etwa vor Witterungseinflüssen, Verderb, Diebstahl etc zu treffen. Daneben können sich aus dem Frachtvertrag Nebenpflichten ergeben, so zum Beispiel Schutzpflichten für das Gut wie Kühlung, Belüftung, Bewachung und dergleichen.« Einordnung: erläutert den Inhalt der Sorgfalt, auf die § 429 Abs 1 abstellt; der Inhalt der Obhutspflicht im Einzelfall geht als Wertung in den Entlastungsbeweis ein (`haftungFrachtfuehrer`: Eingabe `entlastungsbeweisGelungen`), das Modell zählt die Maßnahmen nicht auf.
 * § 429, OGH **RS0123252** (`ECLI:AT:OGH0002:2008:RS0123252`, 6Ob257/07y; 6Ob178/08g; 2008-11-06): »§ 429 Abs 2 UGB dient dazu, den Frachtführer vor ruinösen Schadenersatzpflichten zu bewahren. Es soll ihm die Möglichkeit gegeben werden, den Transport besonders schadensanfälliger Güter abzulehnen bzw entsprechende Sicherungsmaßnahmen zu treffen. Dazu muss das Risiko jedoch für den Frachtführer erkennbar sein. Nicht auf § 429 Abs 2 UGB berufen kann sich der, dem auch ohne entsprechende Angaben der Wert des Frachtguts bekannt ist, so zB aus einer laufenden Geschäftsbeziehung oder aus sonstigen Umständen wie etwa der Branche des Absenders.« Modelliert in `kenntnisDesFrachtfuehrers` (Angabe oder anderweitige Kenntnis); siehe Spannungen.
 
 ## Spannungen
@@ -67,9 +67,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 425 (3 Tr
 **Modell:** Der Wortlaut verlangt eine Angabe „bei der Übergabe“, der Rechtssatz lässt die Kenntnis aus anderen Umständen genügen. `kenntnisDesFrachtfuehrers` ist `ja` bei Angabe oder bei feststehender anderweitiger Kenntnis; nur ohne beides kann sich der Frachtführer auf Abs 2 berufen (`haftungsfreiNachAbs2`, Satz `kenntnis_ersetzt_angabe`). Die anderweitige Kenntnis ist eine Wertung der Eingabe.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 425 sagt nichts darüber, ob jemand, der Güter nur auf dem See- oder Luftweg befördert, Frachtführer im Sinn des UGB ist: § 425 nennt „zu Lande oder auf Flüssen oder sonstigen Binnengewässern“. Das Modell sagt für andere Wege nur, dass die Begriffsbestimmung des § 425 nicht erfüllt ist (`istFrachtfuehrer`: `false`), nicht, dass es sich um kein Frachtgeschäft nach anderem Recht handelt.
+* § 425 sagt nichts darüber, ob jemand, der Güter nur auf dem See- oder Luftweg befördert, Frachtführer im Sinn des UGB ist: § 425 nennt „zu Lande oder auf Flüssen oder sonstigen Binnengewässern“. Das Modell lässt das für andere Wege `offen` (`istFrachtfuehrer`: `Wertung`); es sagt nicht, dass es sich um kein Frachtgeschäft nach anderem Recht handelt.
+* RS0126555 und RS0126556 sagen nur, dass bei bekanntem Schadensort die Haftungsordnung der Teilstrecke entscheidet (Network-System). Dass auf jeder Landstrecke die §§ 425 ff gelten, sagen sie nicht: Im Inland gilt auf der Straße im selben Paket die CMR kraft § 439a, grenzüberschreitend die CMR unmittelbar, auf der Schiene die COTIF, im Ausland fremdes Recht. Das Modell führt darum die Frage, ob ein Sonderrecht greift, als Eingabe: ohne Sonderrecht auf einer Land- oder Binnenstrecke `ja`, sonst `offen`; auf See- oder Luftstrecke gelten nicht die §§ 425 ff (`nein`, das Seerecht steht ebenfalls im UGB, aber in anderen Bestimmungen); bei unbekanntem Schadensort `offen` (`frachtrechtPara425ffMassgeblich`).
+* Fristen (Lieferfrist, § 428): Ob ein Fristende an einem Samstag, Sonntag oder Feiertag verschoben wird, bestimmt die Regel aus `Grundlagen.Fristende`; `lieferfristEnde` und `lieferzeitVersaeumt` nehmen sie als Eingabe mit der Voreinstellung `Regel.zivilrecht` (Art 5 EuFrÜb, Haralds Entscheidung Paket G). Dieselbe Voreinstellung rechnen alle Fristen dieses Pakets (`Lagergeschaeft`, `Ablieferungshindernisse`, `PfandrechtFrachtfuehrer`); die Lieferfrist ist eine Leistungsfrist im Sinn des § 903 Satz 3 ABGB, bei der der Samstag nur über Art 5 EuFrÜb rückt.
 * § 426 Abs 2 sagt, der Frachtbrief „soll“ die neun Angaben enthalten; die Rechtsfolge fehlender Angaben nennt der Text nicht (das Modell zeigt nur, welche fehlen, `fehlendeAngaben`, und trifft keine Aussage zu Wirksamkeit oder Haftung). § 426 Abs 1 gibt nur dem Frachtführer das Recht, die Ausstellung zu verlangen; für Absender und Empfänger sagt der Text nichts (`offen`).
-* § 426 Abs 3 und § 427 Satz 2 nennen für die Haftung des Absenders kein Verschulden des Absenders; das Modell führt die Lesarten `Verschuldenslesart`. In § 427 Satz 2 schließt ein Verschulden des Frachtführers die Haftung aus („sofern nicht diesem ein Verschulden zur Last fällt“); ob es sie ganz ausschließt oder nur mindert, sagt der Text nicht (`Entlastungslesart`: bei Minderung ist die Haftung bei Verschulden des Frachtführers dem Grunde nach `offen`).
+* § 426 Abs 3 und § 427 Satz 2 nennen für die Haftung des Absenders kein Verschulden des Absenders; das Modell führt in beiden Vorschriften dieselben Lesarten (`Verschuldenslesart`, `absenderHaftetFuerAngaben`, `absenderHaftetFuerPapiere`; `papiere_verschuldenslesarten` zeigt den Unterschied). In § 427 Satz 2 schließt ein Verschulden des Frachtführers die Haftung aus („sofern nicht diesem ein Verschulden zur Last fällt“); ob es sie ganz ausschließt oder nur mindert, sagt der Text nicht (`Entlastungslesart`: bei Minderung ist die Haftung bei Verschulden des Frachtführers dem Grunde nach `offen`).
 * § 428 Abs 1 nennt für die Lieferfrist keine Tage; das Modell nimmt die vereinbarte, sonst die ortsübliche, sonst eine Eingabe als „angemessene“ Frist (`fristTage`); der Text sagt „bedungen“, „Ortsgebrauch“ und „angemessen“ in dieser Reihenfolge.
 * § 428 Abs 2 Satz 2: Die Höhe der Entschädigung bestimmt der Ortsgebrauch, sonst eine den Umständen nach angemessene; das Modell ordnet in dieser Reihenfolge (`entschaedigungshoehe`).
 * § 429 Abs 1 „in der Zeit von der Annahme bis zur Ablieferung“ ist nach Tagen gerechnet; am Tag der Annahme und am Tag der Ablieferung ist die Reihenfolge innerhalb des Tages nicht bestimmt (`imObhutszeitraum`: `offen`).
@@ -78,11 +80,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 425 (3 Tr
 
 ## Befunde
 
-* **Frachtführer und Teilstrecken (`frachtfuehrer_beispiele`, `teilstrecke_beispiele`, `frachtlohn_beispiele`):** Wer die Beförderung zu Lande oder auf Binnengewässern übernimmt, ist Frachtführer im Sinn des § 425; bei mehreren Teilstrecken gilt das Frachtrecht des UGB, wenn der Schaden auf einer Landstrecke oder Binnenstrecke eintrat; bei unbekanntem Schadensort ist es `offen`; Standgelder zählen, wenn vereinbart, zum Frachtlohn.
-* **Frachtbrief (`frachtbrief_beispiele`, `unterschrift_beispiele`, `absender_haftung_beispiele`):** Nur der Frachtführer hat nach dem Text das Recht, den Frachtbrief zu verlangen; es fehlen genau die Angaben, die nicht vorhanden sind; eine mechanisch vervielfältigte Unterschrift genügt, eine fehlende nicht; ist alles richtig, haftet der Absender nach Abs 3 nicht, sonst nach der Lesart.
-* **Begleitpapiere (`begleitpapiere_beispiele`, `absender_haftung_papiere`):** Die Übergabepflicht folgt der Wertung, ob die Papiere erforderlich sind (nur für Zoll-, Steuer- und Polizeivorschriften); die Haftung des Absenders entfällt ohne Mangel, bei Verschulden des Frachtführers je nach Lesart.
-* **Lieferfrist und Verhinderung (`lieferfrist_beispiele`, `lieferzeit_grenzfaelle`, `lieferzeit_karfreitag`, `ruecktritt_beispiele`, `entschaedigung_beispiele`):** Die Frist ist vereinbart, sonst ortsüblich, sonst angemessen; die Frist ist am letzten Tag (bei einem Ende an einem freien Tag am nächsten Werktag, Karfreitag offen) noch gewahrt; bei zeitweiliger Verhinderung ohne Verschulden des Absenders kann er zurücktreten und schuldet bei Rücktritt die Entschädigung, wenn den Frachtführer kein Verschulden trifft.
-* **Haftung (`obhut_grenzfaelle`, `haftung_beispiele`, `kostbarkeit_beispiele`, `kenntnis_ersetzt_angabe`, `sondergesetz_beispiele`):** Der Frachtführer haftet für Schäden in der Obhutszeit und für Versäumung der Lieferzeit, wenn ihm der Entlastungsbeweis nicht gelingt (Beweislast beim Frachtführer, RS0062591); für Kostbarkeiten nur bei Angabe oder Kenntnis (RS0123252); Sondergesetze bleiben unberührt.
+* **Frachtführer und Teilstrecken (`frachtfuehrer_beispiele`, `teilstrecke_beispiele`, `frachtlohn_beispiele`):** Wer die Beförderung zu Lande oder auf Binnengewässern übernimmt, ist Frachtführer im Sinn des § 425; bei mehreren Teilstrecken entscheidet bei bekanntem Schadensort die Haftungsordnung der Teilstrecke; auf einer Land- oder Binnenstrecke gelten die §§ 425 ff nur, wenn kein Sonderrecht (etwa die CMR) greift (sonst `offen`), auf See- oder Luftstrecke nicht, bei unbekanntem Schadensort ist es `offen`; Standgelder zählen, wenn vereinbart, zum Frachtlohn.
+* **Frachtbrief (`frachtbrief_beispiele`, `unterschrift_beispiele`, `absender_haftung_beispiele`):** Nur der Frachtführer hat nach dem Text das Recht, den Frachtbrief zu verlangen; es fehlen genau die Angaben, die nicht vorhanden sind; eine mechanisch vervielfältigte Unterschrift genügt, eine fehlende nicht; ist alles richtig, haftet der Absender nach Abs 3 nicht, sonst nach der Lesart zum Verschulden.
+* **Begleitpapiere (`begleitpapiere_beispiele`, `absender_haftung_papiere`):** Die Übergabepflicht folgt der Wertung, ob die Papiere erforderlich sind (nur für Zoll-, Steuer- und Polizeivorschriften); die Haftung des Absenders entfällt ohne Mangel, bei Verschulden des Frachtführers je nach Lesart, und braucht je nach Lesart ein Verschulden des Absenders (`papiere_verschuldenslesarten`).
+* **Lieferfrist und Verhinderung (`lieferfrist_beispiele`, `lieferzeit_grenzfaelle`, `lieferzeit_karfreitag`, `lieferzeit_regel_unterscheidet`, `ruecktritt_beispiele`, `entschaedigung_beispiele`):** Die Frist ist vereinbart, sonst ortsüblich, sonst angemessen; die Frist ist am letzten Tag (bei einem Ende an einem freien Tag am nächsten Werktag nach der Regel, Voreinstellung `Regel.zivilrecht`; Karfreitag offen) noch gewahrt; bei zeitweiliger Verhinderung ohne Verschulden des Absenders kann er zurücktreten und schuldet bei Rücktritt die Entschädigung, wenn den Frachtführer kein Verschulden trifft.
+* **Haftung (`obhut_grenzfaelle`, `haftung_beispiele`, `kostbarkeit_beispiele`, `kostbarkeit_haftung`, `kenntnis_ersetzt_angabe`, `sondergesetz_beispiele`, `haftung_gesamt_kostbarkeit`):** Der Frachtführer haftet für Schäden in der Obhutszeit und für Versäumung der Lieferzeit, wenn ihm der Entlastungsbeweis nicht gelingt (Beweislast beim Frachtführer, RS0062591); für Kostbarkeiten, Kunstgegenstände, Geld und Wertpapiere nach dem UGB nur bei Angabe oder Kenntnis (RS0123252; `haftungNachUgb` verknüpft Abs 1 und Abs 2, ohne Angabe und Kenntnis ergibt es `nein`); Sondergesetze bleiben unberührt (`haftungGesamt`).
 * **Umfang (`ersatz_verlust_beispiele`, `ersatz_beschaedigung_beispiele`, `ersatz_hoechstens_wert`, `ersatzbetrag_beispiele`):** Bei Verlust der Handelswert (sonst der gemeine Wert) abzüglich Ersparnissen, bei Beschädigung die Wertdifferenz abzüglich Ersparnissen, bei Vorsatz oder grober Fahrlässigkeit der volle Schaden.
 
 **Annahmen:**
@@ -107,7 +109,7 @@ namespace AustrianLawLean.UGB.Frachtgeschaeft
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende)
-open AustrianLawLean.UGB.Lagergeschaeft (Verschuldenslesart haftungDemGrunde)
+open AustrianLawLean.UGB.Lagergeschaeft (Verschuldenslesart haftungDemGrunde mitLesart)
 
 /-! ## § 425: Frachtführer -/
 
@@ -123,31 +125,35 @@ inductive Befoerderungsweg where
   | luft
   deriving DecidableEq, Repr
 
-/-- § 425: Frachtführer ist, wer es übernimmt, die Beförderung von Gütern zu Lande oder auf Flüssen oder sonstigen Binnengewässern auszuführen. Ist der Weg ein anderer (See, Luft), ist die Begriffsbestimmung des § 425 nicht erfüllt (`false`; das sagt nichts über andere Regelungen).
+/-- § 425: Frachtführer ist, wer es übernimmt, die Beförderung von Gütern zu Lande oder auf Flüssen oder sonstigen Binnengewässern auszuführen. Wer die Beförderung übernimmt und zu Lande oder auf Binnengewässern ausführt, ist es (`ja`); wer sie nicht übernimmt, nicht (`nein`); bei einer Beförderung zur See oder auf dem Luftweg ist die Begriffsbestimmung des § 425 nicht erfüllt, ob die Person dennoch Frachtführer im Sinn des UGB ist oder ein anderes Recht gilt, sagt der Text nicht (`offen`).
     @key p425/t1 -/
-def istFrachtfuehrer (uebernimmtBefoerderung : Bool) (weg : Befoerderungsweg) : Bool :=
-  uebernimmtBefoerderung && (match weg with | .zuLande => true | .binnengewaesser => true | .zurSee => false | .luft => false)
+def istFrachtfuehrer (uebernimmtBefoerderung : Bool) (weg : Befoerderungsweg) : Wertung :=
+  if uebernimmtBefoerderung then
+    (match weg with | .zuLande => .ja | .binnengewaesser => .ja | .zurSee => .offen | .luft => .offen)
+  else .nein
 
 theorem frachtfuehrer_beispiele :
-    istFrachtfuehrer true .zuLande = true ∧ istFrachtfuehrer true .binnengewaesser = true ∧ istFrachtfuehrer true .zurSee = false ∧
-    istFrachtfuehrer true .luft = false ∧ istFrachtfuehrer false .zuLande = false := by decide
+    istFrachtfuehrer true .zuLande = .ja ∧ istFrachtfuehrer true .binnengewaesser = .ja ∧ istFrachtfuehrer true .zurSee = .offen ∧
+    istFrachtfuehrer true .luft = .offen ∧ istFrachtfuehrer false .zuLande = .nein ∧ istFrachtfuehrer false .zurSee = .nein := by decide
 
-/-- Rechtssätze RS0126555 und RS0126556 (Network-System bei mehreren Teilstrecken): Gilt für den Schaden das Frachtrecht des UGB? Bei bekanntem Schadensort ist das Haftungsrecht der Teilstrecke maßgeblich, auf der der Schaden eintrat (auch wenn der Frachtführer die Transportart gewählt hat): auf einer Landstrecke oder Binnenstrecke `ja`, auf einer See- oder Luftstrecke `nein`; bei unbekanntem Schadensort sagen die Rechtssätze nichts (`offen`).
+/-- Rechtssätze RS0126555 und RS0126556 (Network-System bei mehreren Teilstrecken): Gelten für den Schaden die §§ 425 ff UGB? Bei bekanntem Schadensort entscheidet die Haftungsordnung der Teilstrecke, auf der der Schaden eintrat (auch wenn der Frachtführer die Transportart gewählt hat). Die Rechtssätze sagen nicht, dass auf jeder Landstrecke die §§ 425 ff gelten: Auf einer Land- oder Binnenstrecke ist es nur dann `ja`, wenn kein Sonderrecht greift (`sonderrechtGreift = .nein`: weder die CMR, etwa kraft § 439a oder unmittelbar, noch die COTIF, noch fremdes Recht); greift eines, ist es `offen`, ebenso bei offener Frage. Auf einer See- oder Luftstrecke gelten die §§ 425 ff nicht (`nein`; das heißt nicht, dass kein UGB-Recht gilt: das Seerecht steht in anderen Bestimmungen des UGB); bei unbekanntem Schadensort sagen die Rechtssätze nichts (`offen`).
     @key p425/t1 -/
-def ugbFrachtrechtMassgeblich (schadensort : Option Befoerderungsweg) : Wertung :=
+def frachtrechtPara425ffMassgeblich (schadensort : Option Befoerderungsweg) (sonderrechtGreift : Wertung) : Wertung :=
   match schadensort with
   | none => .offen
-  | some .zuLande => .ja
-  | some .binnengewaesser => .ja
+  | some .zuLande => (match sonderrechtGreift with | .nein => .ja | _ => .offen)
+  | some .binnengewaesser => (match sonderrechtGreift with | .nein => .ja | _ => .offen)
   | some .zurSee => .nein
   | some .luft => .nein
 
 theorem teilstrecke_beispiele :
-    ugbFrachtrechtMassgeblich (some .zuLande) = .ja ∧ ugbFrachtrechtMassgeblich (some .binnengewaesser) = .ja ∧
-    ugbFrachtrechtMassgeblich (some .zurSee) = .nein ∧ ugbFrachtrechtMassgeblich (some .luft) = .nein ∧
-    ugbFrachtrechtMassgeblich none = .offen := by decide
+    frachtrechtPara425ffMassgeblich (some .zuLande) .nein = .ja ∧ frachtrechtPara425ffMassgeblich (some .binnengewaesser) .nein = .ja ∧
+    frachtrechtPara425ffMassgeblich (some .zuLande) .ja = .offen ∧ frachtrechtPara425ffMassgeblich (some .zuLande) .offen = .offen ∧
+    frachtrechtPara425ffMassgeblich (some .binnengewaesser) .ja = .offen ∧
+    frachtrechtPara425ffMassgeblich (some .zurSee) .nein = .nein ∧ frachtrechtPara425ffMassgeblich (some .luft) .nein = .nein ∧
+    frachtrechtPara425ffMassgeblich (some .zurSee) .ja = .nein ∧ frachtrechtPara425ffMassgeblich none .nein = .offen := by decide
 
-/-- Rechtssatz RS0128795: Das Entgelt für Stehtage gehört zum Frachtlohn; vereinbarte Standgelder sind Teil der Vergütung des Frachtführers: der Frachtlohn in Cent ist die Fracht, dazu das Standgeld, wenn eines vereinbart ist.
+/-- Rechtssatz RS0128795: Das Entgelt für Stehtage gehört zum Frachtlohn; vereinbarte Standgelder sind Teil der Vergütung des Frachtführers: der Frachtlohn in Cent ist die Fracht, dazu das Standgeld, wenn eines vereinbart ist. **Annahme:** Ist kein Standgeld vereinbart (`none`), rechnet das Modell mit dem Frachtlohn ohne Standgeld; der Rechtssatz sagt nur, dass vereinbartes Standgeld dazugehört, nicht, dass sonst keines geschuldet wäre.
     @key p425/t1 -/
 def frachtlohn (fracht : Nat) (vereinbartesStandgeld : Option Nat) : Nat :=
   fracht + vereinbartesStandgeld.getD 0
@@ -276,20 +282,35 @@ inductive Entlastungslesart where
   | minderung
   deriving DecidableEq, Repr
 
-/-- § 427 Satz 2: Der Absender haftet dem Frachtführer, sofern nicht diesem ein Verschulden zur Last fällt, für alle Folgen, die aus dem Mangel, der Unzulänglichkeit oder der Unrichtigkeit der Papiere entstehen: ohne Mangel besteht die Haftung nach dieser Vorschrift nicht (`nein`); sonst folgt sie, unter der Lesart, dem Verschulden des Frachtführers (Verschulden des Absenders verlangt der Text nicht).
+/-- § 427 Satz 2: Der Absender haftet dem Frachtführer, sofern nicht diesem ein Verschulden zur Last fällt, für alle Folgen, die aus dem Mangel, der Unzulänglichkeit oder der Unrichtigkeit der Papiere entstehen: ohne Mangel besteht die Haftung nach dieser Vorschrift nicht (`nein`); sonst folgt sie, unter der Lesart `l`, dem Verschulden des Frachtführers. Ob zur Haftung des Absenders ein Verschulden des Absenders gehört, sagt der Text nicht (wie bei § 426 Abs 3): Unter `Verschuldenslesart.ohneVerschulden` genügt der Mangel, unter `mitVerschulden` braucht es zusätzlich ein Verschulden des Absenders (Kleene-„und“).
     @key p427/t1/satz2 -/
-def absenderHaftetFuerPapiere (papiereMangelhaft : Bool) (l : Entlastungslesart) (verschuldenDesFrachtfuehrers : Wertung) : Wertung :=
+def absenderHaftetFuerPapiere (papiereMangelhaft : Bool) (l : Entlastungslesart) (verschuldenDesFrachtfuehrers : Wertung)
+    (vl : Verschuldenslesart) (verschuldenDesAbsenders : Wertung) : Wertung :=
   if papiereMangelhaft then
-    (match l with
-      | .ausschluss => Wertung.nicht verschuldenDesFrachtfuehrers
-      | .minderung => (match verschuldenDesFrachtfuehrers with | .nein => .ja | _ => .offen))
+    mitLesart vl
+      (match l with
+        | .ausschluss => Wertung.nicht verschuldenDesFrachtfuehrers
+        | .minderung => (match verschuldenDesFrachtfuehrers with | .nein => .ja | _ => .offen))
+      verschuldenDesAbsenders
   else .nein
 
 theorem absender_haftung_papiere :
-    absenderHaftetFuerPapiere false .ausschluss .nein = .nein ∧ absenderHaftetFuerPapiere true .ausschluss .nein = .ja ∧
-    absenderHaftetFuerPapiere true .ausschluss .ja = .nein ∧ absenderHaftetFuerPapiere true .ausschluss .offen = .offen ∧
-    absenderHaftetFuerPapiere true .minderung .nein = .ja ∧ absenderHaftetFuerPapiere true .minderung .ja = .offen ∧
-    absenderHaftetFuerPapiere true .minderung .offen = .offen := by decide
+    absenderHaftetFuerPapiere false .ausschluss .nein .ohneVerschulden .ja = .nein ∧
+    absenderHaftetFuerPapiere true .ausschluss .nein .ohneVerschulden .nein = .ja ∧
+    absenderHaftetFuerPapiere true .ausschluss .ja .ohneVerschulden .nein = .nein ∧
+    absenderHaftetFuerPapiere true .ausschluss .offen .ohneVerschulden .nein = .offen ∧
+    absenderHaftetFuerPapiere true .minderung .nein .ohneVerschulden .nein = .ja ∧
+    absenderHaftetFuerPapiere true .minderung .ja .ohneVerschulden .nein = .offen ∧
+    absenderHaftetFuerPapiere true .minderung .offen .ohneVerschulden .nein = .offen := by decide
+
+/-- Die Lesarten zum Verschulden des Absenders gehen auch bei § 427 Satz 2 auseinander: Ist der Mangel da, trifft den Frachtführer kein Verschulden und den Absender keines, haftet er ohne Verschuldenserfordernis (`ja`), mit ihm nicht (`nein`); ist das Verschulden des Absenders offen, ist es mit dem Erfordernis `offen`, ohne es `ja`. -/
+theorem papiere_verschuldenslesarten :
+    absenderHaftetFuerPapiere true .ausschluss .nein .ohneVerschulden .nein = .ja ∧
+    absenderHaftetFuerPapiere true .ausschluss .nein .mitVerschulden .nein = .nein ∧
+    absenderHaftetFuerPapiere true .ausschluss .nein .mitVerschulden .ja = .ja ∧
+    absenderHaftetFuerPapiere true .ausschluss .nein .mitVerschulden .offen = .offen ∧
+    absenderHaftetFuerPapiere true .ausschluss .nein .ohneVerschulden .offen = .ja ∧
+    absenderHaftetFuerPapiere false .ausschluss .nein .mitVerschulden .ja = .nein := by decide
 
 /-! ## § 428: Lieferfrist; Verhinderung der Beförderung -/
 
@@ -300,17 +321,17 @@ def fristTage (bedungen ortsgebrauch angemessen : Option Nat) : Option Nat :=
   | some t => some t
   | none => (match ortsgebrauch with | some t => some t | none => angemessen)
 
-/-- § 428 Abs 1: Das Ende der Frist, innerhalb deren der Frachtführer die Reise anzutreten und zu vollenden hat: der Tag der Annahme plus die Frist in Tagen, bei einem Ende an einem Samstag, Sonntag oder Feiertag nach `Regel.zivilrecht` (Art 5 EuFrÜb); `karfreitag` ist die offene Wertung zum Karfreitag (Issue #832).
+/-- § 428 Abs 1: Das Ende der Frist, innerhalb deren der Frachtführer die Reise anzutreten und zu vollenden hat: der Tag der Annahme plus die Frist in Tagen, bei einem Ende an einem Samstag, Sonntag oder Feiertag nach der Regel `r` aus `Grundlagen.Fristende` (Voreinstellung `Regel.zivilrecht`, Art 5 EuFrÜb; das UGB ordnet dazu nichts an, die Lieferfrist ist eine Leistungsfrist im Sinn des § 903 Satz 3 ABGB); `karfreitag` ist die offene Wertung zum Karfreitag (Issue #832).
     @key p428/abs1/satz1, p428/abs1/satz2 -/
-def lieferfristEnde (annahme : Datum) (tage : Nat) (karfreitag : Wertung := .offen) : Ende :=
-  Regel.zivilrecht.ende (argKalender karfreitag) (Datum.plusTage annahme tage).toTag
+def lieferfristEnde (annahme : Datum) (tage : Nat) (karfreitag : Wertung := .offen) (r : Regel := Regel.zivilrecht) : Ende :=
+  r.ende (argKalender karfreitag) (Datum.plusTage annahme tage).toTag
 
 /-- § 429 Abs 1 („Versäumung der Lieferzeit“): Wurde die Lieferzeit versäumt, wenn abgeliefert wird am `ablieferung`? `nein` bis zum letzten Tag, `ja` danach, bei offenem Karfreitag dazwischen `offen`; ist keine Frist bestimmt (`none`), `offen`.
     @key p429/abs1 -/
-def lieferzeitVersaeumt (frist : Option Nat) (annahme ablieferung : Datum) (karfreitag : Wertung := .offen) : Wertung :=
+def lieferzeitVersaeumt (frist : Option Nat) (annahme ablieferung : Datum) (karfreitag : Wertung := .offen) (r : Regel := Regel.zivilrecht) : Wertung :=
   match frist with
   | none => .offen
-  | some t => Wertung.nicht ((lieferfristEnde annahme t karfreitag).rechtzeitig ablieferung.toTag)
+  | some t => Wertung.nicht ((lieferfristEnde annahme t karfreitag r).rechtzeitig ablieferung.toTag)
 
 theorem lieferfrist_beispiele :
     fristTage (some 3) (some 5) (some 7) = some 3 ∧ fristTage none (some 5) (some 7) = some 5 ∧
@@ -328,6 +349,14 @@ theorem lieferzeit_karfreitag :
     lieferzeitVersaeumt (some 4) ⟨2027, 3, 22⟩ ⟨2027, 3, 26⟩ = .nein ∧ lieferzeitVersaeumt (some 4) ⟨2027, 3, 22⟩ ⟨2027, 3, 27⟩ = .offen ∧
     lieferzeitVersaeumt (some 4) ⟨2027, 3, 22⟩ ⟨2027, 3, 30⟩ = .offen ∧ lieferzeitVersaeumt (some 4) ⟨2027, 3, 22⟩ ⟨2027, 3, 31⟩ = .ja ∧
     (lieferfristEnde ⟨2027, 3, 22⟩ 4).rechtzeitig (Datum.toTag ⟨2027, 3, 27⟩) = .offen ∧ (lieferfristEnde ⟨2027, 3, 22⟩ 4).rechtzeitig (Datum.toTag ⟨2027, 3, 31⟩) = .nein := by decide +kernel
+
+/-- Die Regel ist Eingabe: Fällt das Ende auf einen Samstag (Annahme Mittwoch, 3. 3. 2027, drei Tage: Samstag, 6. 3.), rückt es unter `Regel.zivilrecht` (Art 5 EuFrÜb) auf Montag, 8. 3.; unter `Regel.abgb903` (Samstag nicht erwähnt) bleibt es am Samstag, und am Sonntag ist die Lieferzeit schon versäumt. Auf einen Sonntag (Ende 7. 3.) rückt es unter beiden. -/
+theorem lieferzeit_regel_unterscheidet :
+    lieferzeitVersaeumt (some 3) ⟨2027, 3, 3⟩ ⟨2027, 3, 7⟩ .offen Regel.abgb903 = .ja ∧
+    lieferzeitVersaeumt (some 3) ⟨2027, 3, 3⟩ ⟨2027, 3, 7⟩ .offen Regel.zivilrecht = .nein ∧
+    lieferzeitVersaeumt (some 3) ⟨2027, 3, 3⟩ ⟨2027, 3, 6⟩ .offen Regel.abgb903 = .nein ∧
+    lieferzeitVersaeumt (some 4) ⟨2027, 3, 3⟩ ⟨2027, 3, 8⟩ .offen Regel.abgb903 = .nein ∧
+    lieferzeitVersaeumt (some 4) ⟨2027, 3, 3⟩ ⟨2027, 3, 9⟩ .offen Regel.abgb903 = .ja := by decide +kernel
 
 /-- § 428 Abs 2 Satz 1 (Rücktritt): Wird der Antritt oder die Fortsetzung der Reise ohne Verschulden des Absenders zeitweilig verhindert, kann der Absender von dem Vertrag zurücktreten: `ja` bei zeitweiliger Verhinderung ohne Verschulden des Absenders; bei Verschulden `nein` (Abs 2 gibt das Recht dann nicht); ohne Verhinderung `nein`.
     @key p428/abs2/satz1 -/
@@ -391,7 +420,7 @@ theorem haftung_beispiele :
 theorem entlastung_entscheidet (s : Bool) (a b : Wertung) : haftungFrachtfuehrer s a b .ja = .nein := by
   cases s <;> cases a <;> cases b <;> rfl
 
-/-- § 429 Abs 2 (Rechtssatz RS0123252): Der Frachtführer kennt die Beschaffenheit oder den Wert, wenn sie ihm bei der Übergabe angegeben wurden oder ihm auch ohne Angabe bekannt sind (laufende Geschäftsbeziehung, Branche des Absenders): `ja` bei Angabe, sonst die Wertung zur anderweitigen Kenntnis.
+/-- § 429 Abs 2 (Rechtssatz RS0123252): Der Frachtführer kennt die Beschaffenheit oder den Wert, wenn sie ihm bei der Übergabe angegeben wurden oder ihm auch ohne Angabe bekannt sind (laufende Geschäftsbeziehung, Branche des Absenders): `ja` bei Angabe, sonst die Wertung zur anderweitigen Kenntnis. **Reichweite:** Der Rechtssatz spricht von der Kenntnis des „Werts des Frachtguts“; der Wortlaut des Abs 2 nennt „Beschaffenheit oder Wert“. Das Modell überträgt die Kenntnisregel auf beide (Analogie, nicht vom Rechtssatz gedeckt). Der reine Wortlaut („angegeben“) ist als eigener Wert ablesbar: `angegebenBeiUebergabe` ist ein eigener Parameter, `kenntnisDesFrachtfuehrers false …` ist die Rechtssatz-Lesart.
     @key p429/abs2 -/
 def kenntnisDesFrachtfuehrers (angegebenBeiUebergabe : Bool) (andersBekannt : Wertung) : Wertung :=
   Wertung.oder (Wertung.ofBool angegebenBeiUebergabe) andersBekannt
@@ -413,13 +442,35 @@ theorem kenntnis_ersetzt_angabe (k : Wertung) :
     haftungsfreiNachAbs2 k (kenntnisDesFrachtfuehrers true .nein) = haftungsfreiNachAbs2 k (kenntnisDesFrachtfuehrers false .ja) := by
   cases k <;> decide
 
-/-- § 429 Abs 3: Sondergesetzliche Haftungsansprüche bleiben unberührt: Die Haftung im Ganzen besteht, wenn sie nach dem UGB oder nach einem Sondergesetz besteht (feststehend `ja` schlägt offen).
+/-- § 429 Abs 1 und 2 zusammen: Die Haftung nach dem UGB besteht, wenn sie nach Abs 1 besteht (`haftungFrachtfuehrer`) und der Frachtführer sich nicht auf Abs 2 berufen kann (`haftungsfreiNachAbs2`: bei einer Kostbarkeit ohne Angabe und ohne Kenntnis haftet er „nur“ nicht). Kleene-„und“: Ein feststehendes `nein` einer Seite entscheidet.
+    @key p429/abs1, p429/abs2 -/
+def haftungNachUgb (schadenEntstanden : Bool) (schadenInObhutszeit lieferzeitVersaeumt entlastungsbeweisGelungen : Wertung)
+    (kostbarkeit : Wertung) (angegebenBeiUebergabe : Bool) (andersBekannt : Wertung) : Wertung :=
+  Wertung.und (haftungFrachtfuehrer schadenEntstanden schadenInObhutszeit lieferzeitVersaeumt entlastungsbeweisGelungen)
+    (Wertung.nicht (haftungsfreiNachAbs2 kostbarkeit (kenntnisDesFrachtfuehrers angegebenBeiUebergabe andersBekannt)))
+
+/-- Eine Kostbarkeit ohne Angabe und ohne Kenntnis führt zu `nein`, auch wenn Abs 1 die Haftung ergibt; mit Angabe oder Kenntnis oder ohne Kostbarkeit bleibt es bei Abs 1. -/
+theorem kostbarkeit_haftung :
+    haftungNachUgb true .ja .nein .nein .ja false .nein = .nein ∧
+    haftungNachUgb true .ja .nein .nein .ja true .nein = .ja ∧
+    haftungNachUgb true .ja .nein .nein .ja false .ja = .ja ∧
+    haftungNachUgb true .ja .nein .nein .nein false .nein = .ja ∧
+    haftungNachUgb true .ja .nein .nein .offen false .nein = .offen ∧
+    haftungNachUgb true .ja .nein .ja .ja false .nein = .nein ∧
+    haftungNachUgb false .ja .nein .nein .ja true .nein = .nein := by decide
+
+/-- § 429 Abs 3: Sondergesetzliche Haftungsansprüche bleiben unberührt: Die Haftung im Ganzen besteht, wenn sie nach dem UGB (`haftungNachUgb`, Abs 1 und 2) oder nach einem Sondergesetz besteht (feststehend `ja` schlägt offen).
     @key p429/abs3 -/
 def haftungGesamt (nachUgb nachSondergesetz : Wertung) : Wertung := Wertung.oder nachUgb nachSondergesetz
 
 theorem sondergesetz_beispiele :
     haftungGesamt .nein .ja = .ja ∧ haftungGesamt .ja .nein = .ja ∧ haftungGesamt .nein .nein = .nein ∧
     haftungGesamt .offen .ja = .ja ∧ haftungGesamt .offen .nein = .offen := by decide
+
+/-- Die Haftung im Ganzen baut auf `haftungNachUgb` auf: Eine nicht angegebene, nicht bekannte Kostbarkeit lässt die Haftung nach dem UGB entfallen; ein Sondergesetz kann sie dennoch ergeben. -/
+theorem haftung_gesamt_kostbarkeit :
+    haftungGesamt (haftungNachUgb true .ja .nein .nein .ja false .nein) .nein = .nein ∧
+    haftungGesamt (haftungNachUgb true .ja .nein .nein .ja false .nein) .ja = .ja := by decide
 
 /-! ## § 430: Umfang des Ersatzes -/
 

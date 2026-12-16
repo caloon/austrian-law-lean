@@ -5,7 +5,7 @@ import AustrianLawLean.UGB.VerfuegungsrechtEmpfaenger
 /-!
 # Ladeschein: Ausstellung, Inhalt, Wirkung, Legitimation und Ablieferung gegen Rückgabe (§§ 444 bis 449 UGB)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 444 (`NOR40070068`), § 445 (`NOR40070069`), § 446 (`NOR40070070`), § 447 (`NOR40070071`)., § 448 (`NOR40070072`), § 449 (`NOR40070073`).
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 444 (`NOR40070068`), § 445 (`NOR40070069`), § 446 (`NOR40070070`), § 447 (`NOR40070071`), § 448 (`NOR40070072`), § 449 (`NOR40070073`).
 
 Viertes Buch, Sechster Abschnitt „Frachtgeschäft“, sechster Teil. Modelliert ist, dass der Frachtführer über die Verpflichtung zur Auslieferung des Gutes einen Ladeschein ausstellen kann (§ 444); was der Ladeschein enthalten soll (sieben Angaben, mit der Regel, dass bei einem nur an Order gestellten Ladeschein der Absender als Empfänger gilt), die Unterzeichnung durch den Frachtführer und die Abschrift des Absenders (§ 445); dass der Ladeschein im Verhältnis zum Empfänger entscheidet, im Verhältnis zum Absender der Frachtvertrag (§ 446); wer zum Empfang legitimiert ist, dass er schon vor der Ankunft die Verfügungsrechte hat und dass der Frachtführer Anweisungen des Absenders nur gegen Rückgabe des Ladescheins befolgen darf (§ 447); dass der Frachtführer zur Ablieferung nur gegen Rückgabe des Ladescheins mit bescheinigter Ablieferung verpflichtet ist (§ 448); und dass der nachfolgende Frachtführer, der das Gut aufgrund des Ladescheins übernimmt, nach Maßgabe des Scheins verpflichtet wird (§ 449). Der Frachtbrief (§ 426) steht in `Frachtgeschaeft`, die Verfügungsrechte des Absenders in `VerfuegungsrechtEmpfaenger` (dessen `Weisung` hier wiederverwendet wird), die Kette der Frachtführer in `HaftungGehilfenFolgefrachtfuehrer`. Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen` oder `none`, nie `nein`, es sei denn, eine notwendige Bedingung der Vorschrift fehlt feststehend.
 
@@ -50,18 +50,18 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 445 Abs 1 sagt, der Ladeschein „soll“ die sieben Angaben enthalten; die Rechtsfolge fehlender Angaben nennt der Text nicht (das Modell zeigt nur, welche fehlen: `fehlendeAngaben`). Nach Z 4 gilt der Absender als der Empfänger, „wenn der Ladeschein nur an Order gestellt ist“: dann zählt die Angabe als vorhanden und der Absender als Empfänger (`empfaengerLautLadeschein`).
 * § 445 Abs 2 sagt, der Ladeschein „muß“ vom Frachtführer unterzeichnet sein; die Rechtsfolge fehlender Unterzeichnung (Unwirksamkeit des Ladescheins) nennt der Text nicht. Ob eine mechanisch vervielfältigte Unterschrift genügt (beim Frachtbrief erlaubt § 426 Abs 2 Z 9 es für den Absender ausdrücklich), sagt § 445 nicht (`offen`).
 * § 445 Abs 3 verpflichtet den Absender, dem Frachtführer „auf Verlangen“ eine „unterschriebene“ Abschrift auszuhändigen: eigenhändig oder mechanisch ist offen (wie bei Abs 2).
-* § 446 Abs 1 sagt, die nicht in den Ladeschein aufgenommenen Bestimmungen des Frachtvertrags seien dem Empfänger gegenüber „unwirksam, sofern nicht der Ladeschein ausdrücklich auf sie Bezug nimmt“: aufgenommene Bestimmungen wirken (`ja`), nicht aufgenommene ohne Bezug nicht (`nein`); bei ausdrücklichem Bezug entfällt die Unwirksamkeit, ob die Bestimmung dem Empfänger gegenüber damit wirksam ist, sagt der Satz nicht (`offen`).
+* § 446 Abs 1 sagt, die nicht in den Ladeschein aufgenommenen Bestimmungen des Frachtvertrags seien dem Empfänger gegenüber „unwirksam, sofern nicht der Ladeschein ausdrücklich auf sie Bezug nimmt“: nicht aufgenommene Bestimmungen ohne ausdrücklichen Bezug sind unwirksam (`nein` zur Wirksamkeit nach Abs 1). Für aufgenommene Bestimmungen sagt der Satz nichts (andere Unwirksamkeitsgründe bleiben möglich): `offen`, nicht `ja` (kein Umkehrschluss); bei ausdrücklichem Bezug entfällt die Unwirksamkeit, ob die Bestimmung dem Empfänger gegenüber damit wirksam ist, sagt der Satz nicht (`offen`; `bestimmungWirksamNachAbs1`).
 * § 447 Abs 1 nennt als Legitimierte denjenigen, an den das Gut nach dem Ladeschein abgeliefert werden soll, und bei Orderladeschein den, auf den er durch Indossament übertragen ist: Ob noch andere (etwa Bevollmächtigte) legitimiert sein können, sagt der Text nicht (`offen`).
 * § 447 Abs 2 nennt die Rechte, „welche dem Absender in Ansehung der Verfügung über das Gut zustehen, wenn ein Ladeschein nicht ausgestellt ist“; das Modell liest das als: der Legitimierte hat die Verfügungsrechte, die der Absender ohne Ladeschein nach § 433 hätte, und zwar schon vor der Ankunft (die Ankunft ändert daran nichts).
-* § 447 Abs 3: Der Frachtführer darf der Anweisung „nur Folge leisten, wenn ihm der Ladeschein zurückgegeben wird“: notwendige Bedingung (ohne Rückgabe `nein`, mit Rückgabe sagt der Text nicht, dass er befolgen muss: `offen`). Die Verhaftung gegenüber dem rechtmäßigen Besitzer des Ladescheins „für das Gut“ nennt keine Höhe (nur dem Grunde nach).
+* § 447 Abs 3: Der Frachtführer darf der Anweisung „nur Folge leisten, wenn ihm der Ladeschein zurückgegeben wird“: notwendige Bedingung (ohne Rückgabe `nein`, mit Rückgabe sagt der Text nicht, dass er befolgen muss: `offen`). Die Verhaftung gegenüber dem rechtmäßigen Besitzer des Ladescheins „für das Gut“ nennt keine Höhe (nur dem Grunde nach) und folgt aus der Verletzung der Pflicht („verletzt er diese Verpflichtung, so ist er … verhaftet“, hinreichende Bedingung): Ohne Befolgung ohne Rückgabe sagt der Satz nichts über eine Verhaftung aus anderem Grund (`offen`, `verhaftetNachAbs3`).
 * § 448 sagt, der Frachtführer sei „nur gegen Rückgabe des Ladescheins, auf dem die Ablieferung des Gutes bescheinigt ist“ zur Ablieferung verpflichtet: notwendige Bedingung, ohne Rückgabe oder ohne bescheinigte Ablieferung ist er nicht verpflichtet (`nein`), sonst folgt aus dem Satz allein keine Pflicht (`offen`). Dass Rückgabe und Ablieferung Zug um Zug geschehen, sagt der Text nicht.
 * § 449 verpflichtet den nachfolgenden Frachtführer „nach Maßgabe des Scheines“: Das Modell sagt nur, dass der Schein, nicht der Frachtbrief, der Maßstab ist (`massgeblicheUrkunde`); den Umfang im Einzelnen nicht.
 
 ## Befunde
 
 * **Ausstellung und Inhalt (`ausstellung_beispiele`, `inhalt_vollstaendig`, `inhalt_beispiele`, `empfaenger_beispiele`, `unterschrift_beispiele`, `abschrift_beispiele`):** Der Frachtführer kann einen Ladeschein ausstellen; fehlende Angaben des Soll-Inhalts werden aufgezeigt, bei reinem Orderladeschein gilt der Absender als Empfänger; die Unterschrift des Frachtführers ist erforderlich, mechanische ist offen.
-* **Wirkung (`wirkung_beispiele`, `quelle_beispiele`):** Zwischen Frachtführer und Empfänger entscheidet der Ladeschein, zwischen Frachtführer und Absender der Frachtvertrag; nicht aufgenommene Bestimmungen wirken dem Empfänger gegenüber nicht, außer bei ausdrücklichem Bezug (offen).
-* **Legitimation (`legitimation_beispiele`, `verfuegung_beispiele`, `ankunft_unerheblich`, `weisung_beispiele`, `verhaftung_beispiele`):** Legitimiert ist der Genannte oder der durch Indossament Berechtigte; der Legitimierte hat die Verfügungsrechte schon vor der Ankunft; der Frachtführer darf Weisungen des Absenders nur gegen Rückgabe des Ladescheins befolgen und haftet sonst dem rechtmäßigen Besitzer.
+* **Wirkung (`wirkung_beispiele`, `quelle_beispiele`):** Zwischen Frachtführer und Empfänger entscheidet der Ladeschein, zwischen Frachtführer und Absender der Frachtvertrag; nicht aufgenommene Bestimmungen wirken dem Empfänger gegenüber nicht, außer bei ausdrücklichem Bezug (offen); für aufgenommene sagt § 446 Abs 1 nichts (`offen`).
+* **Legitimation (`legitimation_beispiele`, `verfuegung_beispiele`, `ankunft_unerheblich`, `weisung_beispiele`, `verhaftung_beispiele`):** Legitimiert ist der Genannte oder der durch Indossament Berechtigte; der Legitimierte hat die Verfügungsrechte schon vor der Ankunft; der Frachtführer darf Weisungen des Absenders nur gegen Rückgabe des Ladescheins befolgen und haftet sonst dem rechtmäßigen Besitzer (ohne Verstoß sagt der Satz nichts: `offen`).
 * **Ablieferung (`ablieferung_beispiele`, `nachfolger_beispiele`):** Ablieferung nur gegen Rückgabe des Ladescheins mit bescheinigter Ablieferung; der Nachfolger, der aufgrund des Ladescheins übernimmt, ist nach dem Schein verpflichtet.
 
 **Annahmen:**
@@ -190,14 +190,14 @@ def massgeblicheQuelle (ladescheinAusgestellt : Bool) : Verhaeltnis → Option Q
   | .frachtfuehrerEmpfaenger => if ladescheinAusgestellt then some .ladeschein else none
   | .frachtfuehrerAbsender => some .frachtvertrag
 
-/-- § 446 Abs 1 Halbsatz 2: Eine Bestimmung des Frachtvertrags ist dem Empfänger gegenüber wirksam, wenn sie in den Ladeschein aufgenommen ist (`ja`); sonst unwirksam (`nein`), sofern nicht der Ladeschein ausdrücklich auf sie Bezug nimmt (dann entfällt die Unwirksamkeit, die Wirksamkeit ist `offen`).
+/-- § 446 Abs 1 Halbsatz 2: Die nicht in den Ladeschein aufgenommenen Bestimmungen des Frachtvertrags sind dem Empfänger gegenüber unwirksam, sofern nicht der Ladeschein ausdrücklich auf sie Bezug nimmt. Ist die Bestimmung nicht aufgenommen und fehlt der ausdrückliche Bezug, ist sie nach Abs 1 unwirksam (`nein` zur Wirksamkeit); für aufgenommene Bestimmungen sagt Abs 1 nichts (andere Unwirksamkeitsgründe bleiben unberührt: `offen`, nicht `ja`); bei ausdrücklichem Bezug entfällt die Unwirksamkeit nach Abs 1, ob die Bestimmung damit wirksam ist, sagt der Text nicht (`offen`).
     @key p446/abs1 -/
-def bestimmungWirksamGegenEmpfaenger (imLadescheinAufgenommen ausdruecklichBezugGenommen : Bool) : Wertung :=
-  if imLadescheinAufgenommen then .ja else if ausdruecklichBezugGenommen then .offen else .nein
+def bestimmungWirksamNachAbs1 (imLadescheinAufgenommen ausdruecklichBezugGenommen : Bool) : Wertung :=
+  if imLadescheinAufgenommen || ausdruecklichBezugGenommen then .offen else .nein
 
 theorem wirkung_beispiele :
-    bestimmungWirksamGegenEmpfaenger true false = .ja ∧ bestimmungWirksamGegenEmpfaenger true true = .ja ∧
-    bestimmungWirksamGegenEmpfaenger false true = .offen ∧ bestimmungWirksamGegenEmpfaenger false false = .nein := by decide
+    bestimmungWirksamNachAbs1 true false = .offen ∧ bestimmungWirksamNachAbs1 true true = .offen ∧
+    bestimmungWirksamNachAbs1 false true = .offen ∧ bestimmungWirksamNachAbs1 false false = .nein := by decide
 
 theorem quelle_beispiele :
     massgeblicheQuelle true .frachtfuehrerEmpfaenger = some .ladeschein ∧ massgeblicheQuelle false .frachtfuehrerEmpfaenger = none ∧
@@ -210,7 +210,7 @@ theorem quelle_beispiele :
 def legitimiert (nachLadescheinGenannt lautetAnOrder durchIndossamentUebertragen : Bool) : Wertung :=
   if nachLadescheinGenannt || (lautetAnOrder && durchIndossamentUebertragen) then .ja else .offen
 
-/-- § 447 Abs 2: Der zum Empfang Legitimierte hat schon vor der Ankunft des Gutes am Ablieferungsort die Rechte, die dem Absender in Ansehung der Verfügung über das Gut zustehen: bei ausgestelltem Ladeschein und Legitimation `ja`, ohne Ladeschein sagt die Vorschrift nichts (`offen`), die Ankunft des Gutes ist ohne Wirkung (`ankunft_unerheblich`).
+/-- § 447 Abs 2: Der zum Empfang Legitimierte hat schon vor der Ankunft des Gutes am Ablieferungsort die Rechte, die dem Absender in Ansehung der Verfügung über das Gut zustehen: bei ausgestelltem Ladeschein folgt das Ergebnis der Legitimation (`ja`, `offen`; `legitimiert` ergibt nie `nein`), ohne Ladeschein sagt die Vorschrift nichts (`offen`), die Ankunft des Gutes ist ohne Wirkung (`ankunft_unerheblich`).
     @key p447/abs2 -/
 def inhaberHatVerfuegungsrechte (ladescheinAusgestellt : Bool) (legitimiert : Wertung) (_gutAngekommen : Bool) : Wertung :=
   if ladescheinAusgestellt then legitimiert else .offen
@@ -222,22 +222,24 @@ def darfAnweisungBefolgen (w : Weisung) (ladescheinZurueckgegeben : Bool) : Wert
   | .andere => .offen
   | _ => if ladescheinZurueckgegeben then .offen else .nein
 
-/-- § 447 Abs 3 (Satz, zweiter Teil): Verletzt der Frachtführer diese Verpflichtung, so ist er dem rechtmäßigen Besitzer des Ladescheins für das Gut verhaftet (dem Grunde nach): bei einer der drei Weisungen, die ohne Rückgabe des Ladescheins befolgt wurde, `ja`; sonst `nein`; für andere Weisungen `offen`.
+/-- § 447 Abs 3 (Satz, zweiter Teil): Verletzt der Frachtführer diese Verpflichtung, so ist er dem rechtmäßigen Besitzer des Ladescheins für das Gut verhaftet (dem Grunde nach): bei einer der drei Weisungen, die ohne Rückgabe des Ladescheins befolgt wurde, `ja`; sonst sagt der Satz nichts (`offen`, nicht `nein`: die Verletzung ist hinreichender Grund, ob er aus anderem Grund verhaftet ist, sagt der Text nicht); für andere Weisungen `offen`.
     @key p447/abs3 -/
-def verhaftetDemBesitzer (w : Weisung) (ohneRueckgabeBefolgt : Bool) : Wertung :=
+def verhaftetNachAbs3 (w : Weisung) (ohneRueckgabeBefolgt : Bool) : Wertung :=
   match w with
   | .andere => .offen
-  | _ => Wertung.ofBool ohneRueckgabeBefolgt
+  | _ => if ohneRueckgabeBefolgt then .ja else .offen
 
 theorem legitimation_beispiele :
     legitimiert true false false = .ja ∧ legitimiert false true true = .ja ∧ legitimiert false true false = .offen ∧
     legitimiert false false true = .offen ∧ legitimiert true true true = .ja := by decide
 
+/-- Mit ausgestelltem Ladeschein folgt das Ergebnis der Legitimation (`legitimiert`), ohne Ladeschein ist es `offen`: Beispiele mit den Werten, die `legitimiert` tatsächlich ergibt. -/
 theorem verfuegung_beispiele :
-    inhaberHatVerfuegungsrechte true .ja false = .ja ∧ inhaberHatVerfuegungsrechte true .offen false = .offen ∧
-    inhaberHatVerfuegungsrechte true .nein false = .nein ∧ inhaberHatVerfuegungsrechte false .ja false = .offen := by decide
+    inhaberHatVerfuegungsrechte true (legitimiert true false false) false = .ja ∧ inhaberHatVerfuegungsrechte true (legitimiert false true true) true = .ja ∧
+    inhaberHatVerfuegungsrechte true (legitimiert false true false) false = .offen ∧ inhaberHatVerfuegungsrechte true (legitimiert false false false) true = .offen ∧
+    inhaberHatVerfuegungsrechte false (legitimiert true false false) false = .offen := by decide
 
-/-- Die Ankunft des Gutes ändert an den Verfügungsrechten des Legitimierten nichts (§ 447 Abs 2: „schon vor der Ankunft“). -/
+/-- Die Ankunft des Gutes ändert an den Verfügungsrechten des Legitimierten nichts (§ 447 Abs 2: „schon vor der Ankunft“; ausgewiesen: `rfl`, der Parameter wird nicht gelesen). -/
 theorem ankunft_unerheblich (a : Bool) (l : Wertung) (x y : Bool) : inhaberHatVerfuegungsrechte a l x = inhaberHatVerfuegungsrechte a l y := rfl
 
 theorem weisung_beispiele :
@@ -246,8 +248,9 @@ theorem weisung_beispiele :
     darfAnweisungBefolgen .andererEmpfaenger true = .offen ∧ darfAnweisungBefolgen .andere false = .offen ∧ darfAnweisungBefolgen .andere true = .offen := by decide
 
 theorem verhaftung_beispiele :
-    verhaftetDemBesitzer .anhalten true = .ja ∧ verhaftetDemBesitzer .anhalten false = .nein ∧ verhaftetDemBesitzer .zurueckgeben true = .ja ∧
-    verhaftetDemBesitzer .andererEmpfaenger true = .ja ∧ verhaftetDemBesitzer .andere true = .offen ∧ verhaftetDemBesitzer .andere false = .offen := by decide
+    verhaftetNachAbs3 .anhalten true = .ja ∧ verhaftetNachAbs3 .anhalten false = .offen ∧ verhaftetNachAbs3 .zurueckgeben true = .ja ∧
+    verhaftetNachAbs3 .zurueckgeben false = .offen ∧ verhaftetNachAbs3 .andererEmpfaenger true = .ja ∧ verhaftetNachAbs3 .andererEmpfaenger false = .offen ∧
+    verhaftetNachAbs3 .andere true = .offen ∧ verhaftetNachAbs3 .andere false = .offen := by decide
 
 /-! ## §§ 448 und 449: Ablieferung gegen Rückgabe, Nachfolger -/
 

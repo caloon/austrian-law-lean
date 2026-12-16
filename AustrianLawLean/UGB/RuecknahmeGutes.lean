@@ -9,7 +9,7 @@ import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 422 (`NOR40070046`), § 423 (`NOR40070047`), § 424 (`NOR40070048`).
 
-Viertes Buch, Fünfter Abschnitt „Lagergeschäft“, zweiter Teil. Modelliert ist, wann der Lagerhalter die Rücknahme des Gutes verlangen kann: nicht vor dem Ablauf der bedungenen Lagerzeit und, falls keine bedungen ist, nicht vor dem Ablauf von drei Monaten nach der Einlieferung, sonst nur nach vorgängiger Kündigung mit einmonatiger Kündigungsfrist, bei wichtigem Grund jederzeit (§ 422); die Verjährung der Ansprüche gegen den Lagerhalter, die § 414 entsprechend folgt, und der Beginn bei gänzlichem Verlust mit der Anzeige (§ 423); und die Wirkung der Übergabe eines indossablen Lagerscheins (§ 424). Die Verjährung nach § 414 steht in `SpeditionFesteSpesenVerjaehrung` und wird hier wiederverwendet (Dauer, Beginn, Vorsatz, Aufrechnung nach Vollendung); die Fristenrechnung nach `Grundlagen.Fristende` (Art 5 EuFrÜb als Voreinstellung des Zivilrechts) mit offenem Karfreitag. Der übrige Lagerhalterteil steht in `Lagergeschaeft`. Wo der Text einen unbestimmten Begriff nennt („wichtiger Grund“), ist es eine `Wertung`-Eingabe; wo er zu einem Fall schweigt, ist das Ergebnis `offen` oder `none`, nie `nein`, es sei denn, eine notwendige Bedingung der Vorschrift fehlt feststehend.
+Viertes Buch, Fünfter Abschnitt „Lagergeschäft“, zweiter Teil. Modelliert ist, wann der Lagerhalter die Rücknahme des Gutes verlangen kann: nicht vor dem Ablauf der bedungenen Lagerzeit und, falls keine bedungen ist, nicht vor dem Ablauf von drei Monaten nach der Einlieferung, sonst nur nach vorgängiger Kündigung mit einmonatiger Kündigungsfrist, bei wichtigem Grund jederzeit (§ 422); die Verjährung der Ansprüche gegen den Lagerhalter, die § 414 entsprechend folgt, und der Beginn bei gänzlichem Verlust mit der Anzeige (§ 423); und die Wirkung der Übergabe eines indossablen Lagerscheins (§ 424). Die Verjährung nach § 414 steht in `SpeditionFesteSpesenVerjaehrung` und wird hier wiederverwendet (Dauer, Beginn, Vorsatz, Aufrechnung nach Vollendung); die Fristenrechnung nach `Grundlagen.Fristende` (Sperre und Kündigungsfrist mit der Regel `Regel.zivilrecht` als Voreinstellung, Art 5 EuFrÜb, einheitlich mit den übrigen Fristen des Pakets; die Verjährung mit dem Fristende des Spediteurs) mit offenem Karfreitag. Der übrige Lagerhalterteil steht in `Lagergeschaeft`. Wo der Text einen unbestimmten Begriff nennt („wichtiger Grund“), ist es eine `Wertung`-Eingabe; wo er zu einem Fall schweigt, ist das Ergebnis `offen` oder `none`, nie `nein`, es sei denn, eine notwendige Bedingung der Vorschrift fehlt feststehend.
 
 Zitate:
 * **§ 422 UGB:**
@@ -35,16 +35,16 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 422 Abs 1 sagt, der Lagerhalter könne die Rücknahme „nur“ nach vorgängiger Kündigung „verlangen“, und nicht vor Ablauf der Lagerzeit: notwendige Bedingungen. Das Modell sagt, wenn eine fehlt, `nein`; sind alle erfüllt, sagt der Text nicht ausdrücklich, dass der Anspruch besteht (`offen`, `ruecknahmeNachAbs1`); nur der wichtige Grund (Abs 2) „berechtigt“ ausdrücklich zum Verlangen (`ja`).
 * § 422 Abs 1 Satz 2 spricht von einer Kündigung, wenn der Lagerhalter das Gut „nach dem Ablaufe der bedungenen Lagerzeit“ auf dem Lager behält. Ob eine Kündigung schon während der bedungenen Lagerzeit wirkt, sagt der Text nicht; das Modell lässt die Wirkung einer Kündigung vor dem Ablauf offen (`kuendigungWirksam`).
-* § 422 Abs 1: Ob ein Fristende an einem Samstag, Sonntag oder Feiertag (die Dreimonatsfrist, die Kündigungsfrist von einem Monat) auf den nächsten Werktag rückt, ist für diese Fristen nicht entschieden; das Modell rechnet beide Lesarten (`Lagergeschaeft.zeitraumEnde`) und lässt dazwischen `offen`.
+* § 422 Abs 1: Ob ein Fristende an einem Samstag, Sonntag oder Feiertag (die Dreimonatsfrist, die Kündigungsfrist von einem Monat) auf den nächsten Werktag rückt, ordnet das UGB nicht an; das Modell rechnet es einheitlich wie die übrigen Fristen des Pakets nach der Regel aus `Grundlagen.Fristende` als Eingabe `r` mit der Voreinstellung `Regel.zivilrecht` (`Lagergeschaeft.zeitraumEnde`, Näheres dort), Karfreitag offen. Die Verjährung (§ 423) übernimmt das Fristende des Spediteurs (ein Ende an einem freien Tag `offen`, Entscheidung von `SpeditionFesteSpesenVerjaehrung`), nicht diese Regel.
 * § 423 Satz 1 verweist auf § 414 „entsprechende“ Anwendung. Das Modell wendet § 414 Abs 1 bis 4 insgesamt an (Dauer ein Jahr und Verlängerung durch Vertrag, Beginn, Aufrechnung nach Vollendung, Vorsatz) und setzt nur den Beginn bei gänzlichem Verlust nach Satz 2 an die Stelle; eine vereinbarte Verkürzung bleibt wie dort `offen`.
-* § 423 Satz 2: Erfolgt bei gänzlichem Verlust keine Anzeige des Lagerhalters, beginnt die Verjährung nicht (`nein`, noch nicht verjährt); das Modell bildet das als feststehend ab, der Text nennt keine Höchstfrist.
+* § 423 Satz 2 sagt nur, die Verjährung beginne bei gänzlichem Verlust „mit dem Ablaufe des Tages, an welchem der Lagerhalter dem Einlagerer Anzeige von dem Verluste macht“. Was ohne Anzeige gilt, sagt der Text nicht: Die Verjährung könnte nie beginnen, nach Satz 1 mit § 414 Abs 2 (Tag, an dem die Ablieferung hätte erfolgen müssen) laufen oder nach der allgemeinen Verjährung des ABGB (nicht modelliert). Das Modell führt die Lesart als Eingabe `OhneAnzeigeLesart` mit der Voreinstellung `.offen`: ohne Anzeige ist die Verjährung dann `offen`; `beginntNie` ergibt `nein` (nie verjährt), `beginntNachSatz1` rechnet wie bei § 414 Abs 2 (`verjaehrung_ohne_anzeige`). Mit Anzeige gilt Satz 2 unabhängig von der Lesart.
 * § 424 nennt als Voraussetzungen einen durch Indossament übertragbaren Lagerschein, die Übernahme des Gutes und die Übergabe an den durch den Schein zur Empfangnahme Legitimierten; sind sie erfüllt, hat die Übergabe „dieselben Wirkungen wie die Übergabe des Gutes“ (`ja`); fehlt eine, folgt daraus nichts (`offen`).
 
 ## Befunde
 
 * **Rücknahme (`ruecknahme_beispiele`, `ruecknahme_wichtiger_grund`, `ruecknahme_bedungene_lagerzeit`):** Vor Ablauf der Dreimonatsfrist (am Ende selbst und davor) kann die Rücknahme nicht verlangt werden; ohne Kündigung auch danach nicht; bei Kündigung muss auch die Kündigungsfrist von einem Monat abgelaufen sein. Ein wichtiger Grund berechtigt jederzeit.
-* **Fristende am Wochenende (`ruecknahme_wochenende`):** Endet die Dreimonatsfrist an einem Samstag, ist die Rücknahme am Sonntag und Montag je nach Lesart `offen`, erst ab Dienstag nicht mehr gesperrt.
-* **Verjährung (`verjaehrung_beispiele`, `verjaehrung_verlust_anzeige`, `verjaehrung_wie_spediteur`):** Die Ansprüche verjähren in einem Jahr nach dem Beginn, den § 414 Abs 2 bestimmt; bei gänzlichem Verlust ab der Anzeige des Lagerhalters (ohne Anzeige beginnt sie nicht); Vorsatz nimmt die Vorschriften aus (`offen`).
+* **Fristende am Wochenende (`ruecknahme_wochenende`):** Endet die Dreimonatsfrist an einem Samstag, rückt das Ende nach der Regel (Voreinstellung `Regel.zivilrecht`) auf Montag: bis Montag noch gesperrt, ab Dienstag nicht mehr; nach `Regel.abgb903` endet sie am Samstag.
+* **Verjährung (`verjaehrung_beispiele`, `verjaehrung_verlust_anzeige`, `verjaehrung_ohne_anzeige`, `verjaehrung_wie_spediteur`):** Die Ansprüche verjähren in einem Jahr nach dem Beginn, den § 414 Abs 2 bestimmt; bei gänzlichem Verlust ab der Anzeige des Lagerhalters (ohne Anzeige je nach Lesart `offen`, nie oder wie Satz 1); Vorsatz nimmt die Vorschriften aus (`offen`).
 * **Aufrechnung nach Vollendung (`aufrechnung_beispiele`):** Wie bei § 414 Abs 3 bleibt eine Anzeige oder ein gleichgestellter Schritt vor dem Ende der Verjährung erhalten, die Aufrechnung danach ist sonst ausgeschlossen.
 * **Lagerschein (`lagerschein_beispiele`):** Die Übergabe wirkt wie die Übergabe des Gutes, wenn alle drei Voraussetzungen vorliegen.
 
@@ -67,7 +67,7 @@ namespace AustrianLawLean.UGB.RuecknahmeGutes
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel)
 open AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung (Schadensart)
 
 /-! ## § 422: Rücknahme des Gutes -/
@@ -78,10 +78,10 @@ def sperreEnde (einlieferung : Datum) (bedungenesEnde : Option Datum) : Datum :=
   | some e => e
   | none => Datum.plusMonate einlieferung 3
 
-/-- § 422 Abs 1 Satz 1: Der Lagerhalter kann nicht verlangen, dass der Einlagerer das Gut vor dem Ablauf der bedungenen Lagerzeit und, falls keine bedungen ist, vor dem Ablauf von drei Monaten nach der Einlieferung zurücknehme: Ist die Sperre am `tag` abgelaufen? `nein` bis zum Ende einschließlich, `ja` danach (bei einem Ende an einem freien Tag dazwischen `offen`).
+/-- § 422 Abs 1 Satz 1: Der Lagerhalter kann nicht verlangen, dass der Einlagerer das Gut vor dem Ablauf der bedungenen Lagerzeit und, falls keine bedungen ist, vor dem Ablauf von drei Monaten nach der Einlieferung zurücknehme: Ist die Sperre am `tag` abgelaufen? `nein` bis zum Ende einschließlich, `ja` danach; ein Ende an einem freien Tag rückt nach der Regel `r` (Voreinstellung `Regel.zivilrecht`), bei offenem Karfreitag dazwischen `offen`.
     @key p422/abs1/satz1 -/
-def sperreAbgelaufen (einlieferung : Datum) (bedungenesEnde : Option Datum) (tag : Datum) : Wertung :=
-  Lagergeschaeft.zeitraumAbgelaufen (sperreEnde einlieferung bedungenesEnde) tag
+def sperreAbgelaufen (einlieferung : Datum) (bedungenesEnde : Option Datum) (tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  Lagergeschaeft.zeitraumAbgelaufen (sperreEnde einlieferung bedungenesEnde) tag r
 
 /-- § 422 Abs 1 Satz 2: Ist eine Lagerzeit nicht bedungen oder behält der Lagerhalter nach dem Ablauf der bedungenen Lagerzeit das Gut auf dem Lager, ist eine Kündigung erforderlich.
     @key p422/abs1/satz2 -/
@@ -96,27 +96,27 @@ def kuendigungWirksam (bedungenesEnde : Option Datum) (kuendigung : Datum) : Wer
   | some e => if Datum.lt e kuendigung then .ja else .offen
 
 /-- § 422 Abs 1 Satz 2: Ist die Kündigungsfrist von einem Monat (Monatsfrist ab der Kündigung) am `tag` abgelaufen? -/
-def kuendigungsfristAbgelaufen (kuendigung tag : Datum) : Wertung :=
-  Lagergeschaeft.zeitraumAbgelaufen (Datum.plusMonate kuendigung 1) tag
+def kuendigungsfristAbgelaufen (kuendigung tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  Lagergeschaeft.zeitraumAbgelaufen (Datum.plusMonate kuendigung 1) tag r
 
 /-- § 422 Abs 1: Die notwendigen Bedingungen für das Verlangen der Rücknahme (ohne wichtigen Grund): Sperre abgelaufen und, wo eine Kündigung erforderlich ist, eine wirksame Kündigung, deren Frist abgelaufen ist. Fehlt eine feststehend, `nein`; sind sie erfüllt, sagt der Text nicht, dass der Anspruch besteht (`offen`, „nur“ ist eine notwendige Bedingung).
     @key p422/abs1/satz1, p422/abs1/satz2 -/
 def ruecknahmeNachAbs1 (einlieferung : Datum) (bedungenesEnde : Option Datum) (gutNachAblaufBehalten : Bool)
-    (kuendigungAm : Option Datum) (tag : Datum) : Wertung :=
-  let sperre := sperreAbgelaufen einlieferung bedungenesEnde tag
+    (kuendigungAm : Option Datum) (tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  let sperre := sperreAbgelaufen einlieferung bedungenesEnde tag r
   let kuendigung :=
     if kuendigungErforderlich bedungenesEnde gutNachAblaufBehalten then
       (match kuendigungAm with
         | none => Wertung.nein
-        | some k => Wertung.und (kuendigungWirksam bedungenesEnde k) (kuendigungsfristAbgelaufen k tag))
+        | some k => Wertung.und (kuendigungWirksam bedungenesEnde k) (kuendigungsfristAbgelaufen k tag r))
     else Wertung.ja
   Wertung.und (Wertung.und sperre kuendigung) .offen
 
 /-- § 422 Abs 2: Der Lagerhalter ist berechtigt, die Rücknahme des Gutes vor dem Ablauf der Lagerzeit und ohne Einhaltung einer Kündigungsfrist zu verlangen, wenn ein wichtiger Grund vorliegt: Ein wichtiger Grund (`ja`) berechtigt, auch wenn Abs 1 `nein` sagt (feststehend schlägt offen); sonst gilt Abs 1.
     @key p422/abs2 -/
 def ruecknahmeVerlangbar (einlieferung : Datum) (bedungenesEnde : Option Datum) (gutNachAblaufBehalten : Bool)
-    (kuendigungAm : Option Datum) (wichtigerGrund : Wertung) (tag : Datum) : Wertung :=
-  Wertung.oder (ruecknahmeNachAbs1 einlieferung bedungenesEnde gutNachAblaufBehalten kuendigungAm tag) wichtigerGrund
+    (kuendigungAm : Option Datum) (wichtigerGrund : Wertung) (tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  Wertung.oder (ruecknahmeNachAbs1 einlieferung bedungenesEnde gutNachAblaufBehalten kuendigungAm tag r) wichtigerGrund
 
 /-- Beispiele (Einlieferung am Freitag, 15. 1. 2027; die Dreimonatsfrist endet am Donnerstag, 15. 4. 2027): Ohne Kündigung ist die Rücknahme nie verlangbar; mit Kündigung am 1. 2. 2027 (Frist bis 1. 3. 2027) ist sie am Ende der Sperre selbst `nein`, am Tag danach `offen`; mit Kündigung am 20. 3. 2027 (Frist bis 20. 4. 2027) am 20. 4. noch `nein`, am 21. 4. `offen`. -/
 theorem ruecknahme_beispiele :
@@ -127,12 +127,13 @@ theorem ruecknahme_beispiele :
     ruecknahmeNachAbs1 ⟨2027, 1, 15⟩ none false (some ⟨2027, 3, 20⟩) ⟨2027, 4, 20⟩ = .nein ∧
     ruecknahmeNachAbs1 ⟨2027, 1, 15⟩ none false (some ⟨2027, 3, 20⟩) ⟨2027, 4, 21⟩ = .offen := by decide +kernel
 
-/-- Beispiel (Fristende am Wochenende): Einlieferung am Sonntag, 17. 1. 2027; die Sperre endet rechnerisch am Samstag, 17. 4. 2027, verschoben am Montag, 19. 4. 2027. Mit früher Kündigung: am Samstag `nein`, am Sonntag und Montag `offen` (je nach Lesart), ab Dienstag `offen` (alle Bedingungen erfüllt; der Anspruch selbst bleibt offen). Das Ergebnis `offen` durch die Lesart ist von dem durch die notwendige Bedingung zu unterscheiden: Die Sperre selbst ist am Samstag `nein`, am Sonntag und Montag `offen`, am Dienstag `ja`. -/
+/-- Beispiel (Fristende am Wochenende): Einlieferung am Sonntag, 17. 1. 2027; die Sperre endet rechnerisch am Samstag, 17. 4. 2027, nach `Regel.zivilrecht` (Voreinstellung) am Montag, 19. 4. 2027. Mit früher Kündigung: bis Montag `nein`, ab Dienstag `offen` (alle Bedingungen erfüllt; der Anspruch selbst bleibt offen). Die Sperre selbst ist bis Montag `nein`, am Dienstag `ja`. Nach `Regel.abgb903` endet sie am Samstag: am Sonntag schon abgelaufen. -/
 theorem ruecknahme_wochenende :
-    sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 17⟩ = .nein ∧ sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 18⟩ = .offen ∧
-    sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 19⟩ = .offen ∧ sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 20⟩ = .ja ∧
+    sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 17⟩ = .nein ∧ sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 18⟩ = .nein ∧
+    sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 19⟩ = .nein ∧ sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 20⟩ = .ja ∧
+    sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 17⟩ Regel.abgb903 = .nein ∧ sperreAbgelaufen ⟨2027, 1, 17⟩ none ⟨2027, 4, 18⟩ Regel.abgb903 = .ja ∧
     ruecknahmeNachAbs1 ⟨2027, 1, 17⟩ none false (some ⟨2027, 2, 1⟩) ⟨2027, 4, 17⟩ = .nein ∧
-    ruecknahmeNachAbs1 ⟨2027, 1, 17⟩ none false (some ⟨2027, 2, 1⟩) ⟨2027, 4, 18⟩ = .offen ∧
+    ruecknahmeNachAbs1 ⟨2027, 1, 17⟩ none false (some ⟨2027, 2, 1⟩) ⟨2027, 4, 19⟩ = .nein ∧
     ruecknahmeNachAbs1 ⟨2027, 1, 17⟩ none false (some ⟨2027, 2, 1⟩) ⟨2027, 4, 20⟩ = .offen := by decide +kernel
 
 /-- Beispiele zur bedungenen Lagerzeit (letzter Tag Mittwoch, 30. 6. 2027): Wird das Gut nicht über das Ende hinaus behalten, braucht es keine Kündigung, aber die Sperre muss abgelaufen sein; wird es behalten, braucht es eine Kündigung nach dem Ablauf (am 10. 7. 2027, Frist bis 10. 8. 2027); eine Kündigung davor (1. 6. 2027) bleibt `offen`. -/
@@ -164,31 +165,48 @@ inductive Anspruchsgrund where
   | anderer (art : Schadensart)
   deriving DecidableEq, Repr
 
-/-- § 423 Satz 1 und 2: Der Beginn der Verjährung: bei gänzlichem Verlust der Ablauf des Tages der Anzeige des Verlustes an den Einlagerer (ohne Anzeige beginnt sie nicht: `none`), sonst nach § 414 Abs 2 (entsprechend).
+/-- Die Lesarten zu § 423 Satz 2, wenn bei gänzlichem Verlust keine Anzeige des Lagerhalters vorliegt: Der Text sagt nur, wann die Verjährung mit Anzeige beginnt, nicht, was ohne sie gilt. Das Modell entscheidet nicht (Voreinstellung `.offen`). -/
+inductive OhneAnzeigeLesart where
+  /-- Offen, ob und wann die Verjährung ohne Anzeige beginnt (Voreinstellung). -/
+  | offen
+  /-- Ohne Anzeige beginnt die Verjährung nie. -/
+  | beginntNie
+  /-- Ohne Anzeige beginnt sie nach Satz 1 mit § 414 Abs 2 an dem Tag, an dem die Ablieferung hätte erfolgen müssen. -/
+  | beginntNachSatz1
+  deriving DecidableEq, Repr
+
+/-- § 423 Satz 1 und 2: Der Beginn der Verjährung: bei gänzlichem Verlust mit Anzeige der Ablauf des Tages der Anzeige des Verlustes an den Einlagerer; ohne Anzeige sagt der Text nichts: je nach Lesart `none` (`offen`, `beginntNie`: es gibt keinen Beginn) oder wie nach § 414 Abs 2 (`beginntNachSatz1`); bei anderen Schäden nach § 414 Abs 2 (entsprechend).
     @key p423/t1/satz1, p423/t1/satz2 -/
-def verjaehrungsbeginn (g : Anspruchsgrund) (ablieferung ablieferungHaetteSeinMuessen : Datum) (anzeigeDesVerlustes : Option Datum) : Option Datum :=
+def verjaehrungsbeginn (g : Anspruchsgrund) (ablieferung ablieferungHaetteSeinMuessen : Datum) (anzeigeDesVerlustes : Option Datum)
+    (l : OhneAnzeigeLesart := .offen) : Option Datum :=
   match g with
-  | .gaenzlicherVerlust => anzeigeDesVerlustes
+  | .gaenzlicherVerlust =>
+    (match anzeigeDesVerlustes with
+      | some a => some a
+      | none =>
+        (match l with
+          | .beginntNachSatz1 => some (SpeditionFesteSpesenVerjaehrung.verjaehrungsbeginn .verlust ablieferung ablieferungHaetteSeinMuessen)
+          | _ => none))
   | .anderer art => some (SpeditionFesteSpesenVerjaehrung.verjaehrungsbeginn art ablieferung ablieferungHaetteSeinMuessen)
 
-/-- § 423 Satz 1 (mit § 414 Abs 1): Das Ende der Verjährung: Beginn plus die Dauer in Monaten (zwölf oder die vertraglich verlängerte), mit dem Fristende beider Lesarten (`OGGesellschafterpflichten.verjaehrungsende`); `none`, wenn sie nicht beginnt oder die vereinbarte Dauer nicht geregelt ist.
+/-- § 423 Satz 1 (mit § 414 Abs 1): Das Ende der Verjährung: Beginn plus die Dauer in Monaten (zwölf oder die vertraglich verlängerte), mit dem Fristende beider Lesarten (`OGGesellschafterpflichten.verjaehrungsende`); `none`, wenn sie nicht oder nicht bestimmbar beginnt oder die vereinbarte Dauer nicht geregelt ist.
     @key p423/t1/satz1 -/
 def verjaehrungsende (g : Anspruchsgrund) (ablieferung ablieferungHaetteSeinMuessen : Datum) (anzeigeDesVerlustes : Option Datum)
-    (vereinbarteMonate : Option Nat) : Option Ende :=
-  match verjaehrungsbeginn g ablieferung ablieferungHaetteSeinMuessen anzeigeDesVerlustes,
+    (vereinbarteMonate : Option Nat) (l : OhneAnzeigeLesart := .offen) : Option Ende :=
+  match verjaehrungsbeginn g ablieferung ablieferungHaetteSeinMuessen anzeigeDesVerlustes l,
     SpeditionFesteSpesenVerjaehrung.dauerInMonaten vereinbarteMonate with
   | some b, some m => some (OGGesellschafterpflichten.verjaehrungsende (Datum.plusMonate b m))
   | _, _ => none
 
-/-- § 423 (mit § 414 Abs 1 und 4): Ist der Anspruch am `tag` verjährt? Bei Vorsatz des Lagerhalters gelten die Vorschriften nicht (`offen`); beginnt die Verjährung nicht (gänzlicher Verlust ohne Anzeige), `nein`; ist die vereinbarte Dauer nicht geregelt, `offen`; sonst `nein` bis zum Ende, `ja` danach, dazwischen `offen`.
+/-- § 423 (mit § 414 Abs 1 und 4): Ist der Anspruch am `tag` verjährt? Bei Vorsatz des Lagerhalters gelten die Vorschriften nicht (`offen`); beginnt die Verjährung bei gänzlichem Verlust ohne Anzeige nicht bestimmbar, `offen` (Lesart `offen`) oder `nein` (Lesart `beginntNie`); ist die vereinbarte Dauer nicht geregelt, `offen`; sonst `nein` bis zum Ende, `ja` danach, dazwischen `offen`.
     @key p423/t1/satz1, p423/t1/satz2 -/
 def anspruchVerjaehrt (g : Anspruchsgrund) (ablieferung ablieferungHaetteSeinMuessen : Datum) (anzeigeDesVerlustes : Option Datum)
-    (vereinbarteMonate : Option Nat) (lagerhalterHandeltVorsaetzlich : Bool) (tag : Datum) : Wertung :=
+    (vereinbarteMonate : Option Nat) (lagerhalterHandeltVorsaetzlich : Bool) (tag : Datum) (l : OhneAnzeigeLesart := .offen) : Wertung :=
   if lagerhalterHandeltVorsaetzlich then .offen
-  else match verjaehrungsbeginn g ablieferung ablieferungHaetteSeinMuessen anzeigeDesVerlustes with
-    | none => .nein
+  else match verjaehrungsbeginn g ablieferung ablieferungHaetteSeinMuessen anzeigeDesVerlustes l with
+    | none => (match l with | .beginntNie => .nein | _ => .offen)
     | some _ =>
-      (match verjaehrungsende g ablieferung ablieferungHaetteSeinMuessen anzeigeDesVerlustes vereinbarteMonate with
+      (match verjaehrungsende g ablieferung ablieferungHaetteSeinMuessen anzeigeDesVerlustes vereinbarteMonate l with
         | none => .offen
         | some e => Wertung.nicht (e.rechtzeitig tag.toTag))
 
@@ -208,14 +226,27 @@ theorem verjaehrung_beispiele :
     anspruchVerjaehrt (.anderer .beschaedigung) ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none (some 24) false ⟨2029, 3, 15⟩ = .nein ∧
     anspruchVerjaehrt (.anderer .beschaedigung) ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none (some 24) false ⟨2029, 3, 16⟩ = .ja := by decide +kernel
 
-/-- Beispiele zum gänzlichen Verlust (§ 423 Satz 2): Die Verjährung beginnt mit der Anzeige des Lagerhalters am 10. 5. 2027 (Montag) und endet am 10. 5. 2028 (Mittwoch); ohne Anzeige ist der Anspruch zu jedem Zeitpunkt nicht verjährt, auch lange nach dem Tag, an dem die Ablieferung hätte erfolgen müssen. -/
+/-- Beispiele zum gänzlichen Verlust (§ 423 Satz 2) mit Anzeige: Die Verjährung beginnt mit der Anzeige des Lagerhalters am 10. 5. 2027 (Montag) und endet am 10. 5. 2028 (Mittwoch); die Lesart zur fehlenden Anzeige spielt dabei keine Rolle. -/
 theorem verjaehrung_verlust_anzeige :
     anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 10⟩) none false ⟨2028, 5, 10⟩ = .nein ∧
     anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 10⟩) none false ⟨2028, 5, 11⟩ = .ja ∧
-    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none none false ⟨2030, 1, 1⟩ = .nein ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 10⟩) none false ⟨2028, 5, 10⟩ .beginntNie = .nein ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 10⟩) none false ⟨2028, 5, 11⟩ .beginntNachSatz1 = .ja ∧
     anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 10⟩) none true ⟨2028, 5, 11⟩ = .offen ∧
-    verjaehrungsbeginn .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none = none ∧
     verjaehrungsbeginn .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 10⟩) = some ⟨2027, 5, 10⟩ := by decide +kernel
+
+/-- Ohne Anzeige sagt der Text nichts (`verjaehrung_ohne_anzeige`): Mit der Voreinstellung (`.offen`) ist die Verjährung zu jedem Zeitpunkt `offen`; nach der Lesart `beginntNie` nie verjährt (`nein`); nach der Lesart `beginntNachSatz1` beginnt sie am Tag, an dem die Ablieferung hätte erfolgen müssen (hier 3. 5. 2027), und endet am 3. 5. 2028: am Ende selbst nicht verjährt, am Tag danach verjährt. Die Lesarten gehen auseinander (2030: `offen`, `nein`, `ja`). -/
+theorem verjaehrung_ohne_anzeige :
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none false ⟨2030, 1, 1⟩ = .offen ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none false ⟨2030, 1, 1⟩ .offen = .offen ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none false ⟨2030, 1, 1⟩ .beginntNie = .nein ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none false ⟨2030, 1, 1⟩ .beginntNachSatz1 = .ja ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none false ⟨2028, 5, 3⟩ .beginntNachSatz1 = .nein ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none false ⟨2028, 5, 4⟩ .beginntNachSatz1 = .ja ∧
+    anspruchVerjaehrt .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none none true ⟨2028, 5, 4⟩ .beginntNie = .offen ∧
+    verjaehrungsbeginn .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none = none ∧
+    verjaehrungsbeginn .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none .beginntNie = none ∧
+    verjaehrungsbeginn .gaenzlicherVerlust ⟨2027, 3, 15⟩ ⟨2027, 5, 3⟩ none .beginntNachSatz1 = some ⟨2027, 5, 3⟩ := by decide +kernel
 
 /-- Ein anderer Schaden als der gänzliche Verlust verjährt beim Lagerhalter wie beim Spediteur (§ 423 Satz 1: „entsprechende Anwendung“ von § 414): Das Ergebnis ist das von `SpeditionFesteSpesenVerjaehrung.verjaehrt` (ohne Vorsatz). -/
 theorem verjaehrung_wie_spediteur (art : Schadensart) (abl haette : Datum) (anzeige : Option Datum) (m : Option Nat) (tag : Datum) :
