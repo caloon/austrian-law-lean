@@ -98,7 +98,7 @@ Zitate (Wortlaut RIS):
 * **Vorarlberg: nur Grundbetrag.** Die Beträge ändern sich jährlich mit dem VPI 2020 (§ 5 Abs 3), und die Landesregierung veröffentlicht die Kategorie der Gemeinde auf ihrer
   Homepage (§ 5 Abs 2); beides steht nicht im RIS-Landesrecht. Für den geltenden Wert antwortet das Modell mit `geltenderWertNichtGelesen`.
 * **Steiermark: der Höchstbetrag wächst linear mit der Nutzfläche** („erhöht bzw. vermindert sich dieser Betrag entsprechend“): 10 Euro je m² (`stmk_linear`).
-* **Tirol Leerstandsabgabe: der Höchstsatz hängt vom Basismietwert der Gemeinde ab,** den die Verordnung LGBl. Nr. 47/2025 enthält; das Modell nimmt ihn als Eingabe. Fehlt die Eingabe (der Aufrufer gibt ausdrücklich `basismietwert = 0` an; das Feld hat seit Paket H1 keine Voreinstellung), antwortet es mit `geltenderWertNichtGelesen`
+* **Tirol Leerstandsabgabe: der Höchstsatz hängt vom Basismietwert der Gemeinde ab,** den die Verordnung LGBl. Nr. 47/2025 enthält; das Modell nimmt ihn als Eingabe (`Option Nat`). Fehlt die Eingabe (`basismietwert = none`; Pflichtfeld ohne Voreinstellung), antwortet es mit `geltenderWertNichtGelesen`
   (`tirol_leerstand_ohne_basismietwert`), nicht mit einem Höchstbetrag von null.
 
 * **Vertiefung: Stufen für jede Fläche (`tirol_stufen`, `sbg_stufen`, `ktn_stufen`).** Das Modell zählt die Stufengrenzen unter der Nutzfläche; für jede Fläche
@@ -198,10 +198,10 @@ structure Wohnung where
   neubau : Bool
   /-- Kategorie der Gemeinde (Vorarlberg). Pflichtfeld ohne Voreinstellung (Tatsache, AGENTS.md 3.2). -/
   kat : Kat
-  /-- Basismietwert der Gemeinde in Cent je m² und Monat (Tirol-Leerstand). Pflichtfeld ohne Voreinstellung (Paket H1); `0` heißt
-      ausdrücklich »nicht angegeben« (`Ergebnis.geltenderWertNichtGelesen`), es gibt keinen Basismietwert von null. Nur der Tiroler
-      Leerstand liest das Feld, die anderen Rahmen ignorieren es. -/
-  basismietwert : Nat
+  /-- Basismietwert der Gemeinde in Cent je m² und Monat (Tirol-Leerstand). Pflichtfeld ohne Voreinstellung: `none` heißt
+      »nicht angegeben« (`Ergebnis.geltenderWertNichtGelesen`), `some b` ist der ausdrücklich angegebene Wert in Cent (einschließlich
+      `some 0` → Höchstbetrag 0, kein Sentinel). Nur der Tiroler Leerstand liest das Feld, die anderen Rahmen ignorieren es. -/
+  basismietwert : Option Nat
   deriving DecidableEq, Repr
 
 /-- Der Rahmen für die Jahresabgabe in Cent. -/
@@ -216,7 +216,7 @@ structure Rahmen where
 inductive Ergebnis where
   /-- Der Rahmen der Jahresabgabe in Cent. -/
   | rahmen (r : Rahmen)
-  /-- Der geltende Wert steht nicht im gelesenen Landesrecht (Vorarlberg: VPI und Kategorie; Tirol-Leerstand: Basismietwert der Gemeinde ausdrücklich nicht angegeben, `basismietwert = 0`). -/
+  /-- Der geltende Wert steht nicht im gelesenen Landesrecht (Vorarlberg: VPI und Kategorie; Tirol-Leerstand: Basismietwert der Gemeinde nicht angegeben, `basismietwert = none`). -/
   | geltenderWertNichtGelesen
   /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
   | nichtGefunden
@@ -279,8 +279,9 @@ def rahmen (l : Land) (a : Art) (f : Fassung) (s : Stufe) (w : Wohnung) : Ergebn
       let i := stufe tirolGrenzen w.nutzflaeche
       .rahmen ⟨wert tirolMin i, wert (match s with | .grundbetrag => tirolMaxGrund | .geltend => tirolMaxGeltend) i⟩
   | .tirol, .leerstand =>
-      if w.basismietwert = 0 then .geltenderWertNichtGelesen
-      else .rahmen ⟨0, ((30 * w.basismietwert + 50) / 100) * w.nutzflaeche * w.monate⟩
+      match w.basismietwert with
+      | none => .geltenderWertNichtGelesen
+      | some b => .rahmen ⟨0, ((30 * b + 50) / 100) * w.nutzflaeche * w.monate⟩
   | .steiermark, _ => .rahmen ⟨0, 1000 * w.nutzflaeche⟩
   | .salzburg, art =>
       let i := stufe sbgGrenzen w.nutzflaeche
@@ -386,68 +387,68 @@ def nachAbschlag (betrag prozent : Nat) : Nat := betrag - betrag * prozent / 100
 
 /-- Tirol: Staffel des Gesetzes: bis 30 m² 115 bis 280 Euro, über 30 bis 60 m² 230 bis 560 Euro, über 250 m² 1.060 bis 2.530 Euro. -/
 theorem tirol_staffel :
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 28000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨31, 12, false, .c, 0⟩ = .rahmen ⟨23000, 56000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, false, .c, 0⟩ = .rahmen ⟨49000, 115000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨251, 12, false, .c, 0⟩ = .rahmen ⟨106000, 253000⟩ := by decide
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ = .rahmen ⟨11500, 28000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨31, 12, false, .c, none⟩ = .rahmen ⟨23000, 56000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, false, .c, none⟩ = .rahmen ⟨49000, 115000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨251, 12, false, .c, none⟩ = .rahmen ⟨106000, 253000⟩ := by decide
 
 /-- Tirol: Der geltende Höchstbetrag (Verordnung LGBl. Nr. 85/2025) liegt über dem Grundbetrag des Gesetzes, der Mindestbetrag bleibt;
     das gilt im Modell für beide Fassungen (eine Verordnung für 2027 ist nicht kundgemacht). -/
 theorem tirol_geltend_beide_fassungen :
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 30900⟩ ∧
-    rahmen .tirol .zweitwohnsitz .ab2027 .geltend ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 30900⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨251, 12, false, .c, 0⟩ = .rahmen ⟨106000, 278800⟩ := by decide
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ = .rahmen ⟨11500, 30900⟩ ∧
+    rahmen .tirol .zweitwohnsitz .ab2027 .geltend ⟨30, 12, false, .c, none⟩ = .rahmen ⟨11500, 30900⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨251, 12, false, .c, none⟩ = .rahmen ⟨106000, 278800⟩ := by decide
 
 /-- Tirol, Leerstand: Bei einem Basismietwert von 10 Euro je m² (1000 Cent) beträgt der Höchstsatz 3 Euro je m² und Monat;
     für 65 m² und zwölf Monate 2.340 Euro. -/
 theorem tirol_leerstand_dreissig_prozent :
-    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, 1000⟩ = .rahmen ⟨0, 234000⟩ := by decide
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, some 1000⟩ = .rahmen ⟨0, 234000⟩ := by decide
 
 /-- Tirol: Ein Satz unter dem Mindestbetrag ist unzulässig, ebenso einer über dem Höchstbetrag (Grundbetrag 280 Euro, geltend 309 Euro). -/
 theorem tirol_pruefung :
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ 11499 = .ausserhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ 11500 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ 28000 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ 28001 = .ausserhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 28001 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 30901 = .ausserhalb := by decide
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ 11499 = .ausserhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ 11500 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ 28000 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ 28001 = .ausserhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ 28001 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ 30901 = .ausserhalb := by decide
 
 /-- Steiermark: Der Höchstbetrag wächst linear mit der Nutzfläche, 1000 Euro je 100 m²: 10 Euro je m². -/
 theorem stmk_linear :
-    rahmen .steiermark .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, false, .c, 0⟩ = .rahmen ⟨0, 100000⟩ ∧
-    rahmen .steiermark .leerstand .ab2027 .geltend ⟨150, 12, false, .c, 0⟩ = .rahmen ⟨0, 150000⟩ ∧
-    pruefe .steiermark .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, false, .c, 0⟩ 100001 = .ausserhalb := by decide
+    rahmen .steiermark .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, false, .c, none⟩ = .rahmen ⟨0, 100000⟩ ∧
+    rahmen .steiermark .leerstand .ab2027 .geltend ⟨150, 12, false, .c, none⟩ = .rahmen ⟨0, 150000⟩ ∧
+    pruefe .steiermark .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, false, .c, none⟩ 100001 = .ausserhalb := by decide
 
 /-- Salzburg, Zweitwohnsitz, 40 m²: Gesetz 400 Euro, Verordnung 2026 420 Euro, Verordnung ab 2027 441 Euro; über 220 m²: 2.500, 2.625 und 2.756 Euro. -/
 theorem sbg_drei_stufen :
-    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨40, 12, false, .c, 0⟩ = .rahmen ⟨0, 40000⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .stichtag2026 .geltend ⟨40, 12, false, .c, 0⟩ = .rahmen ⟨0, 42000⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨40, 12, false, .c, 0⟩ = .rahmen ⟨0, 44100⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨221, 12, false, .c, 0⟩ = .rahmen ⟨0, 250000⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .stichtag2026 .geltend ⟨221, 12, false, .c, 0⟩ = .rahmen ⟨0, 262500⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨221, 12, false, .c, 0⟩ = .rahmen ⟨0, 275600⟩ := by decide
+    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨40, 12, false, .c, none⟩ = .rahmen ⟨0, 40000⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .stichtag2026 .geltend ⟨40, 12, false, .c, none⟩ = .rahmen ⟨0, 42000⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨40, 12, false, .c, none⟩ = .rahmen ⟨0, 44100⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨221, 12, false, .c, none⟩ = .rahmen ⟨0, 250000⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .stichtag2026 .geltend ⟨221, 12, false, .c, none⟩ = .rahmen ⟨0, 262500⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨221, 12, false, .c, none⟩ = .rahmen ⟨0, 275600⟩ := by decide
 
 /-- Salzburg, Leerstand, Neubauwohnung: das Doppelte (Gesetz und Verordnung 2026), ab 2027 laut Verordnung nicht überall das Doppelte:
     100 m² sonstige Wohnung 1.103 Euro, Neubau 2.205 Euro und nicht 2.206 Euro. -/
 theorem sbg_neubau_2027_nicht_doppelt :
-    rahmen .salzburg .leerstand .stichtag2026 .geltend ⟨100, 12, true, .c, 0⟩ = .rahmen ⟨0, 210000⟩ ∧
-    rahmen .salzburg .leerstand .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ = .rahmen ⟨0, 110300⟩ ∧
-    rahmen .salzburg .leerstand .ab2027 .geltend ⟨100, 12, true, .c, 0⟩ = .rahmen ⟨0, 220500⟩ ∧
+    rahmen .salzburg .leerstand .stichtag2026 .geltend ⟨100, 12, true, .c, none⟩ = .rahmen ⟨0, 210000⟩ ∧
+    rahmen .salzburg .leerstand .ab2027 .geltend ⟨100, 12, false, .c, none⟩ = .rahmen ⟨0, 110300⟩ ∧
+    rahmen .salzburg .leerstand .ab2027 .geltend ⟨100, 12, true, .c, none⟩ = .rahmen ⟨0, 220500⟩ ∧
     220500 ≠ 2 * 110300 := by decide
 
 /-- Vorarlberg: 150 m² in einer Gemeinde der Kategorie a: 18,50 Euro je m² ergeben 2.775 Euro, genau der Jahreshöchstbetrag;
     ab 151 m² begrenzt der Jahreshöchstbetrag; 50 m² in Kategorie c: 410 Euro. Der geltende Wert (VPI) ist nicht gelesen. -/
 theorem vbg_hoechstbetrag :
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨50, 12, false, .c, 0⟩ = .rahmen ⟨0, 41000⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .geltend ⟨150, 12, false, .a, 0⟩ = .geltenderWertNichtGelesen := by decide
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨50, 12, false, .c, none⟩ = .rahmen ⟨0, 41000⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .geltend ⟨150, 12, false, .a, none⟩ = .geltenderWertNichtGelesen := by decide
 
 /-- Kärnten 2026: 30 m² zwölf Monate: Gesetz 120 Euro, geltend (K-ZwaHV) 141,60 Euro; 2027: 288 Euro. -/
 theorem ktn_2026_und_2027 :
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨0, 12000⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨0, 14160⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨0, 28800⟩ := by decide
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ = .rahmen ⟨0, 12000⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ = .rahmen ⟨0, 14160⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨30, 12, false, .c, none⟩ = .rahmen ⟨0, 28800⟩ := by decide
 
 /-- Kärnten: Die Höchstsätze 2027 liegen in jeder Stufe über dem geltenden Wert 2026 (Stufen 1 bis 4, je Monat). -/
 theorem ktn_2027_hoeher :
@@ -455,8 +456,8 @@ theorem ktn_2027_hoeher :
 
 /-- Kärnten 2027: Genau 90 m² fallen unter Z 3 und Z 4; das Modell wendet den niedrigeren Höchstsatz (83 Euro) an, ab 91 m² gelten 130 Euro. -/
 theorem ktn_2027_neunzig_quadratmeter :
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨90, 1, false, .c, 0⟩ = .rahmen ⟨0, 8300⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨91, 1, false, .c, 0⟩ = .rahmen ⟨0, 13000⟩ := by decide
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨90, 1, false, .c, none⟩ = .rahmen ⟨0, 8300⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨91, 1, false, .c, none⟩ = .rahmen ⟨0, 13000⟩ := by decide
 
 /-- Kärnten kennt im Wortlaut keine Leerstandsabgabe; Burgenland, Niederösterreich, Oberösterreich und Wien: kein Gesetz gefunden. -/
 theorem nicht_gefunden (a : Art) (f : Fassung) (s : Stufe) (w : Wohnung) :
@@ -471,10 +472,12 @@ theorem schwelle_ktn_2027 :
     ueberSchwelle .kaernten .zweitwohnsitz .ab2027 12 = some false ∧ ueberSchwelle .kaernten .zweitwohnsitz .ab2027 13 = some true ∧
     ueberSchwelle .kaernten .zweitwohnsitz .stichtag2026 52 = none ∧ ueberSchwelle .steiermark .leerstand .ab2027 27 = some true := by decide
 
-/-- Tirol-Leerstand: ohne Angabe des Basismietwerts (`basismietwert = 0`) liefert das Modell keinen Rahmen, statt eines Höchstbetrags von null. -/
+/-- Tirol-Leerstand: ohne Angabe des Basismietwerts (`basismietwert = none`) liefert das Modell keinen Rahmen, statt eines
+    Höchstbetrags von null; ein ausdrücklich angegebener Wert `some 0` liefert den berechneten Rahmen `⟨0, 0⟩` (kein Sentinel). -/
 theorem tirol_leerstand_ohne_basismietwert :
-    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, 0⟩ = .geltenderWertNichtGelesen ∧
-    pruefe .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, 0⟩ 100 = .geltenderWertNichtGelesen := by decide
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, none⟩ = .geltenderWertNichtGelesen ∧
+    pruefe .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, none⟩ 100 = .geltenderWertNichtGelesen ∧
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, some 0⟩ = .rahmen ⟨0, 0⟩ := by decide
 
 /-- Schuldner: Tirol Inhaber erst bei Überlassung für länger als zwölf Monate, Steiermark und Salzburg ab sechs Monaten, unbefristet immer. -/
 theorem schuldner_ueberlassung :
@@ -577,46 +580,46 @@ example : stufe tirolGrenzen 30 = 0 ∧ stufe tirolGrenzen 31 = 1 ∧ stufe tiro
 /-- Tirol, geltende Höchstbeträge (Verordnung LGBl. Nr. 85/2025), **beide Seiten jeder Stufengrenze**: 60 und 61 m², 90 und
     91 m², 150 und 151 m², 200 und 201 m², 250 und 251 m² (30 und 31 m²: `tirol_staffel`, `tirol_pruefung`). -/
 theorem tirol_grenzen_beidseitig :
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨60, 12, false, .c, 0⟩ = .rahmen ⟨23000, 61700⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨61, 12, false, .c, 0⟩ = .rahmen ⟨34000, 89300⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨90, 12, false, .c, 0⟩ = .rahmen ⟨34000, 89300⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨91, 12, false, .c, 0⟩ = .rahmen ⟨49000, 126700⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨150, 12, false, .c, 0⟩ = .rahmen ⟨49000, 126700⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨151, 12, false, .c, 0⟩ = .rahmen ⟨68000, 177400⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨200, 12, false, .c, 0⟩ = .rahmen ⟨68000, 177400⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨201, 12, false, .c, 0⟩ = .rahmen ⟨88000, 228100⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨250, 12, false, .c, 0⟩ = .rahmen ⟨88000, 228100⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨251, 12, false, .c, 0⟩ = .rahmen ⟨106000, 278800⟩ := by
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨60, 12, false, .c, none⟩ = .rahmen ⟨23000, 61700⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨61, 12, false, .c, none⟩ = .rahmen ⟨34000, 89300⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨90, 12, false, .c, none⟩ = .rahmen ⟨34000, 89300⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨91, 12, false, .c, none⟩ = .rahmen ⟨49000, 126700⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨150, 12, false, .c, none⟩ = .rahmen ⟨49000, 126700⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨151, 12, false, .c, none⟩ = .rahmen ⟨68000, 177400⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨200, 12, false, .c, none⟩ = .rahmen ⟨68000, 177400⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨201, 12, false, .c, none⟩ = .rahmen ⟨88000, 228100⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨250, 12, false, .c, none⟩ = .rahmen ⟨88000, 228100⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨251, 12, false, .c, none⟩ = .rahmen ⟨106000, 278800⟩ := by
   decide
 
 /-- Salzburg ab 2027 (Verordnung LGBl. Nr. 114/2026, sonstige Wohnungen), **beide Seiten jeder Zeilengrenze**: 40/41, 70/71,
     100/101, 130/131, 160/161, 190/191 und 220/221 m². -/
 theorem sbg_grenzen_beidseitig :
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨40, 12, false, .c, 0⟩ = .rahmen ⟨0, 44100⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨41, 12, false, .c, 0⟩ = .rahmen ⟨0, 77200⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨70, 12, false, .c, 0⟩ = .rahmen ⟨0, 77200⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨71, 12, false, .c, 0⟩ = .rahmen ⟨0, 110300⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ = .rahmen ⟨0, 110300⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨101, 12, false, .c, 0⟩ = .rahmen ⟨0, 143300⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨130, 12, false, .c, 0⟩ = .rahmen ⟨0, 143300⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨131, 12, false, .c, 0⟩ = .rahmen ⟨0, 176400⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨160, 12, false, .c, 0⟩ = .rahmen ⟨0, 176400⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨161, 12, false, .c, 0⟩ = .rahmen ⟨0, 209500⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨190, 12, false, .c, 0⟩ = .rahmen ⟨0, 209500⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨191, 12, false, .c, 0⟩ = .rahmen ⟨0, 242600⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨220, 12, false, .c, 0⟩ = .rahmen ⟨0, 242600⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨221, 12, false, .c, 0⟩ = .rahmen ⟨0, 275600⟩ := by
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨40, 12, false, .c, none⟩ = .rahmen ⟨0, 44100⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨41, 12, false, .c, none⟩ = .rahmen ⟨0, 77200⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨70, 12, false, .c, none⟩ = .rahmen ⟨0, 77200⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨71, 12, false, .c, none⟩ = .rahmen ⟨0, 110300⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, none⟩ = .rahmen ⟨0, 110300⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨101, 12, false, .c, none⟩ = .rahmen ⟨0, 143300⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨130, 12, false, .c, none⟩ = .rahmen ⟨0, 143300⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨131, 12, false, .c, none⟩ = .rahmen ⟨0, 176400⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨160, 12, false, .c, none⟩ = .rahmen ⟨0, 176400⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨161, 12, false, .c, none⟩ = .rahmen ⟨0, 209500⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨190, 12, false, .c, none⟩ = .rahmen ⟨0, 209500⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨191, 12, false, .c, none⟩ = .rahmen ⟨0, 242600⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨220, 12, false, .c, none⟩ = .rahmen ⟨0, 242600⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨221, 12, false, .c, none⟩ = .rahmen ⟨0, 275600⟩ := by
   decide
 
 /-- Kärnten bis 31. 12. 2026 (geltende Höchstsätze der K-ZwaHV, je Monat), **beide Seiten jeder Stufengrenze**: 30/31, 60/61 und
     90/91 m² (für 2027 siehe `ktn_2027_neunzig_quadratmeter`). -/
 theorem ktn_grenzen_beidseitig :
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨30, 1, false, .c, 0⟩ = .rahmen ⟨0, 1180⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨31, 1, false, .c, 0⟩ = .rahmen ⟨0, 2360⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨60, 1, false, .c, 0⟩ = .rahmen ⟨0, 2360⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨61, 1, false, .c, 0⟩ = .rahmen ⟨0, 4130⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨90, 1, false, .c, 0⟩ = .rahmen ⟨0, 4130⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨91, 1, false, .c, 0⟩ = .rahmen ⟨0, 6480⟩ := by
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨30, 1, false, .c, none⟩ = .rahmen ⟨0, 1180⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨31, 1, false, .c, none⟩ = .rahmen ⟨0, 2360⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨60, 1, false, .c, none⟩ = .rahmen ⟨0, 2360⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨61, 1, false, .c, none⟩ = .rahmen ⟨0, 4130⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨90, 1, false, .c, none⟩ = .rahmen ⟨0, 4130⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .geltend ⟨91, 1, false, .c, none⟩ = .rahmen ⟨0, 6480⟩ := by
   decide
 
 /-- Hilfssatz: Ist eine Betragsliste aufsteigend (geprüft für alle Stellen bis zur Zahl der Stufen), dann ist der Betrag der Stufe
@@ -685,9 +688,10 @@ theorem rahmen_monoton (l : Land) (a : Art) (f : Fassung) (s : Stufe) (w : Wohnu
       | exact ⟨wert_stufe_mono tirolGrenzen _ ht.1 h, wert_stufe_mono tirolGrenzen _ ht.2.1 h⟩
       | exact ⟨wert_stufe_mono tirolGrenzen _ ht.1 h, wert_stufe_mono tirolGrenzen _ ht.2.2 h⟩
   case tirol.leerstand =>
-    by_cases hb : b = 0
-    · simp [hb] at hr
-    · simp only [hb, ↓reduceIte] at hr hr'
+    cases b with
+    | none => simp at hr
+    | some b =>
+      simp only at hr hr'
       cases hr; cases hr'
       exact ⟨Nat.le_refl _, Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h)⟩
   case steiermark.zweitwohnsitz =>
@@ -711,13 +715,13 @@ theorem rahmen_monoton (l : Land) (a : Art) (f : Fassung) (s : Stufe) (w : Wohnu
 /-- Beispiel zu `rahmen_monoton`: Salzburg ab 2027, 100 m² und 101 m²: der Höchstbetrag steigt von 1.103 auf 1.433 Euro
     (Mindestbetrag in beiden Fällen null); Tirol, 30 und 31 m²: Mindestbetrag 115 und 230 Euro, Höchstbetrag 309 und 617 Euro. -/
 example : (44100 : Nat) ≤ 77200 ∧ (110300 : Nat) ≤ 143300 :=
-  ⟨(rahmen_monoton .salzburg .zweitwohnsitz .ab2027 .geltend ⟨40, 12, false, .c, 0⟩ 41 (by decide)
+  ⟨(rahmen_monoton .salzburg .zweitwohnsitz .ab2027 .geltend ⟨40, 12, false, .c, none⟩ 41 (by decide)
       (r := ⟨0, 44100⟩) (r' := ⟨0, 77200⟩) (by decide) (by decide)).2,
-    (rahmen_monoton .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ 101 (by decide)
+    (rahmen_monoton .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, none⟩ 101 (by decide)
       (r := ⟨0, 110300⟩) (r' := ⟨0, 143300⟩) (by decide) (by decide)).2⟩
 
 example : (11500 : Nat) ≤ 23000 ∧ (30900 : Nat) ≤ 61700 :=
-  rahmen_monoton .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 31 (by decide)
+  rahmen_monoton .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ 31 (by decide)
     (r := ⟨11500, 30900⟩) (r' := ⟨23000, 61700⟩) (by decide) (by decide)
 
 /-- Hilfssatz: Ob das Modell einen Rahmen liefert, hängt nicht von der Nutzfläche ab (nur von Land, Art, Stufe und, im Tiroler
@@ -726,7 +730,7 @@ theorem rahmen_unabhaengig_von_flaeche (l : Land) (a : Art) (f : Fassung) (s : S
     (hr : rahmen l a f s w = .rahmen r) : ∃ r', rahmen l a f s { w with nutzflaeche := n } = .rahmen r' := by
   obtain ⟨m, mo, nb, k, b⟩ := w
   cases l <;> cases a <;> cases f <;> cases s <;> cases nb <;> simp only [rahmen] at hr ⊢ <;>
-    (try (by_cases hb : b = 0 <;> simp [hb] at hr ⊢)) <;>
+    (try (cases b <;> simp at hr ⊢)) <;>
     (try simp at hr) <;> (try simp) <;> (try exact hr)
 
 /-- Hilfssatz: Außerhalb der Tiroler Freizeitwohnsitzabgabe hat jeder Rahmen den Mindestbetrag null. -/
@@ -734,17 +738,17 @@ theorem min_null_ausser_tirol (l : Land) (a : Art) (f : Fassung) (s : Stufe) (w 
     (hl : ¬ (l = .tirol ∧ a = .zweitwohnsitz)) (hr : rahmen l a f s w = .rahmen r) : r.min = 0 := by
   obtain ⟨m, mo, nb, k, b⟩ := w
   cases l <;> cases a <;> cases f <;> cases s <;> cases nb <;> simp only [rahmen] at hr <;>
-    (try (by_cases hb : b = 0 <;> simp [hb] at hr)) <;>
+    (try (cases b <;> simp at hr)) <;>
     (try simp at hr) <;> (try simp at hl) <;> (try (cases hr; rfl)) <;> (try (obtain ⟨_, rfl⟩ := hr; rfl))
 
 /-- Beispiele zu `rahmen_unabhaengig_von_flaeche` und `min_null_ausser_tirol`: Salzburg ab 2027 liefert für 100 m² einen Rahmen
     (bis 1.103 Euro), also auch für 500 m²; sein Mindestbetrag ist null. -/
-example : ∃ r', rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨500, 12, false, .c, 0⟩ = .rahmen r' :=
-  rahmen_unabhaengig_von_flaeche .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ 500
+example : ∃ r', rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨500, 12, false, .c, none⟩ = .rahmen r' :=
+  rahmen_unabhaengig_von_flaeche .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, none⟩ 500
     (r := ⟨0, 110300⟩) (by decide)
 
 example : (⟨0, 110300⟩ : Rahmen).min = 0 :=
-  min_null_ausser_tirol .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ (by decide) (by decide)
+  min_null_ausser_tirol .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, none⟩ (by decide) (by decide)
 
 /-- **Befund: Ein Jahresbetrag, der für eine Wohnung im Rahmen liegt, liegt es auch für jede größere, außer in Tirol.** Für jedes
     Land und jede Art außer der Tiroler Freizeitwohnsitzabgabe, jede Fassung und Stufe: Liegt `betrag` für die Wohnung im Rahmen,
@@ -772,8 +776,8 @@ theorem innerhalb_bleibt_ausser_tirol (l : Land) (a : Art) (f : Fassung) (s : St
 
 /-- Beispiel zu `innerhalb_bleibt_ausser_tirol`: Salzburg ab 2027, 1.000 Euro für 100 m² liegen im Rahmen (1.103 Euro), also auch
     für 150 m². -/
-example : pruefe .salzburg .zweitwohnsitz .ab2027 .geltend ⟨150, 12, false, .c, 0⟩ 100000 = .innerhalb :=
-  innerhalb_bleibt_ausser_tirol .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ 150 100000
+example : pruefe .salzburg .zweitwohnsitz .ab2027 .geltend ⟨150, 12, false, .c, none⟩ 100000 = .innerhalb :=
+  innerhalb_bleibt_ausser_tirol .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, none⟩ 150 100000
     (by decide) (by decide) (by decide)
 
 /-- **Grenze des Befunds (Tirol): Der Mindestbetrag steigt mit der Fläche.** 200 Euro im Jahr liegen für einen Freizeitwohnsitz
@@ -781,10 +785,10 @@ example : pruefe .salzburg .zweitwohnsitz .ab2027 .geltend ⟨150, 12, false, .c
     kleineren Stufe, der unter dem Mindestbetrag der nächsten liegt, passt also nicht für die größere Wohnung; einer zwischen 230 und
     309 Euro passt für beide (250 Euro). -/
 theorem tirol_mindestbetrag_steigt :
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 20000 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 20000 = .ausserhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 25000 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 25000 = .innerhalb := by
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ 20000 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, none⟩ 20000 = .ausserhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ 25000 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, none⟩ 25000 = .innerhalb := by
   decide
 
 /-! ### Vorarlberg: der Jahreshöchstbetrag wirkt wie eine Flächengrenze von 150 m² -/
@@ -795,29 +799,29 @@ theorem tirol_mindestbetrag_steigt :
     mehr. Das steht so nicht im Gesetz, es folgt aus seinen Zahlen. Nach § 5 Abs 3 ZAG (`LVB40043985`) ändern sich alle Beträge des Abs 1 „in dem
     Ausmaß“ der Indexänderung, also Sätze und Höchstbeträge im selben Verhältnis; ohne Rundung bliebe die Grenze bei 150 m². Eine
     Rundungsregel nennt Abs 3 nicht, die indexierten Werte sind nicht gelesen; für sie ist der Satz nicht bewiesen. -/
-theorem vbg_deckel_150 (a : Art) (f : Fassung) (n mo b : Nat) (nb : Bool) (k : Kat) :
+theorem vbg_deckel_150 (a : Art) (f : Fassung) (n mo : Nat) (b : Option Nat) (nb : Bool) (k : Kat) :
     vbgJahr k = 150 * vbgJeQm k ∧
     rahmen .vorarlberg a f .grundbetrag ⟨n, mo, nb, k, b⟩ = .rahmen ⟨0, vbgJeQm k * Nat.min n 150⟩ := by
   cases k <;> refine ⟨rfl, ?_⟩ <;> simp only [rahmen, vbgJeQm, vbgJahr] <;>
     congr 2 <;> simp only [Nat.min_def] <;> split <;> split <;> omega
 
 /-- Beispiel zu `vbg_deckel_150`: Für 200 m² in Kategorie a ist der Höchstbetrag 18,50 Euro mal 150, also 2.775 Euro. -/
-example : rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ :=
-  (vbg_deckel_150 .zweitwohnsitz .stichtag2026 200 12 0 false .a).2
+example : rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ :=
+  (vbg_deckel_150 .zweitwohnsitz .stichtag2026 200 12 none false .a).2
 
 /-- Vorarlberg, beide Seiten der 150 m² in jeder Kategorie: bei 149 m² liegt der Höchstbetrag unter dem Jahreshöchstbetrag
     (2.756,50, 2.100,90 und 1.221,80 Euro), bei 150 m² ist er zugleich Flächenbetrag und Jahreshöchstbetrag, bei 151 m² bleibt er
     gleich (statt 2.793,50, 2.129,10 oder 1.238,20 Euro nach dem Satz je m²). -/
 theorem vbg_150_beidseitig :
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨149, 12, false, .a, 0⟩ = .rahmen ⟨0, 275650⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨149, 12, false, .b, 0⟩ = .rahmen ⟨0, 210090⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨149, 12, false, .c, 0⟩ = .rahmen ⟨0, 122180⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨151, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .b, 0⟩ = .rahmen ⟨0, 211500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨151, 12, false, .b, 0⟩ = .rahmen ⟨0, 211500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .c, 0⟩ = .rahmen ⟨0, 123000⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨151, 12, false, .c, 0⟩ = .rahmen ⟨0, 123000⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨149, 12, false, .a, none⟩ = .rahmen ⟨0, 275650⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨149, 12, false, .b, none⟩ = .rahmen ⟨0, 210090⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨149, 12, false, .c, none⟩ = .rahmen ⟨0, 122180⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨151, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .b, none⟩ = .rahmen ⟨0, 211500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨151, 12, false, .b, none⟩ = .rahmen ⟨0, 211500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .c, none⟩ = .rahmen ⟨0, 123000⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨151, 12, false, .c, none⟩ = .rahmen ⟨0, 123000⟩ ∧
     vbgJeQm .a * 151 = 279350 ∧ vbgJeQm .b * 151 = 212910 ∧ vbgJeQm .c * 151 = 123820 := by
   decide
 
@@ -939,47 +943,47 @@ Kärnten, Neubau nur im Leerstand, Schwellen, Schuldner, Rundung); sie ändern k
 /-- Tirol, Grundbetrag (Höchstbeträge des Gesetzes, § 4 Abs 3 lit a bis g TFLAG), jede Stufe an ihrer oberen Grenze und die
     erste Fläche der obersten Stufe: Mindest- und Höchstbetrag in Cent. -/
 example :
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 28000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨60, 12, false, .c, 0⟩ = .rahmen ⟨23000, 56000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨90, 12, false, .c, 0⟩ = .rahmen ⟨34000, 81000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .c, 0⟩ = .rahmen ⟨49000, 115000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .c, 0⟩ = .rahmen ⟨68000, 161000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨250, 12, false, .c, 0⟩ = .rahmen ⟨88000, 207000⟩ ∧
-    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨251, 12, false, .c, 0⟩ = .rahmen ⟨106000, 253000⟩ := by
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, none⟩ = .rahmen ⟨11500, 28000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨60, 12, false, .c, none⟩ = .rahmen ⟨23000, 56000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨90, 12, false, .c, none⟩ = .rahmen ⟨34000, 81000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .c, none⟩ = .rahmen ⟨49000, 115000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .c, none⟩ = .rahmen ⟨68000, 161000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨250, 12, false, .c, none⟩ = .rahmen ⟨88000, 207000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨251, 12, false, .c, none⟩ = .rahmen ⟨106000, 253000⟩ := by
   decide
 
 /-- Kärnten: Höchstsätze je Monat in jeder Stufe, Grundbetrag bis 2026 (§ 7 Abs 2 lit a bis d K-ZWAG: 10, 20, 35, 55 Euro) und
     ab 2027 (§ 8 Abs 1 K-ZWAG 2027: 24, 47, 83, 130 Euro), je an der oberen Grenze der Stufe und eine Fläche darüber. -/
 example :
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 1, false, .c, 0⟩ = .rahmen ⟨0, 1000⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨60, 1, false, .c, 0⟩ = .rahmen ⟨0, 2000⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨90, 1, false, .c, 0⟩ = .rahmen ⟨0, 3500⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨91, 1, false, .c, 0⟩ = .rahmen ⟨0, 5500⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨30, 1, false, .c, 0⟩ = .rahmen ⟨0, 2400⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨31, 1, false, .c, 0⟩ = .rahmen ⟨0, 4700⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨60, 1, false, .c, 0⟩ = .rahmen ⟨0, 4700⟩ ∧
-    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨61, 1, false, .c, 0⟩ = .rahmen ⟨0, 8300⟩ := by
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 1, false, .c, none⟩ = .rahmen ⟨0, 1000⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨60, 1, false, .c, none⟩ = .rahmen ⟨0, 2000⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨90, 1, false, .c, none⟩ = .rahmen ⟨0, 3500⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨91, 1, false, .c, none⟩ = .rahmen ⟨0, 5500⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨30, 1, false, .c, none⟩ = .rahmen ⟨0, 2400⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨31, 1, false, .c, none⟩ = .rahmen ⟨0, 4700⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨60, 1, false, .c, none⟩ = .rahmen ⟨0, 4700⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨61, 1, false, .c, none⟩ = .rahmen ⟨0, 8300⟩ := by
   decide
 
 /-- Tirol-Leerstand: 30 v.H. des Basismietwerts, kaufmännisch auf ganze Cent gerundet: 30 % von 15 Cent sind 4,5 Cent, gerundet
     5 Cent (10 m², zwölf Monate: 6,00 Euro); 30 % von 14 Cent sind 4,2 Cent, gerundet 4 Cent (4,80 Euro). -/
 example :
-    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨10, 12, false, .c, 15⟩ = .rahmen ⟨0, 600⟩ ∧
-    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨10, 12, false, .c, 14⟩ = .rahmen ⟨0, 480⟩ := by
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨10, 12, false, .c, some 15⟩ = .rahmen ⟨0, 600⟩ ∧
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨10, 12, false, .c, some 14⟩ = .rahmen ⟨0, 480⟩ := by
   decide
 
 /-- Salzburg, Grundbetrag: Nur beim Leerstand gilt für Neubauwohnungen das Doppelte (§ 13 Abs 2 ZWAG: 2.000 statt 1.000 Euro für
     mehr als 70 bis 100 m²); bei der Zweitwohnsitzabgabe (§ 7 Abs 2) gibt es keine Neubau-Spalte. -/
 example :
-    rahmen .salzburg .leerstand .stichtag2026 .grundbetrag ⟨100, 12, true, .c, 0⟩ = .rahmen ⟨0, 200000⟩ ∧
-    rahmen .salzburg .leerstand .stichtag2026 .grundbetrag ⟨100, 12, false, .c, 0⟩ = .rahmen ⟨0, 100000⟩ ∧
-    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, true, .c, 0⟩ = .rahmen ⟨0, 100000⟩ := by
+    rahmen .salzburg .leerstand .stichtag2026 .grundbetrag ⟨100, 12, true, .c, none⟩ = .rahmen ⟨0, 200000⟩ ∧
+    rahmen .salzburg .leerstand .stichtag2026 .grundbetrag ⟨100, 12, false, .c, none⟩ = .rahmen ⟨0, 100000⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, true, .c, none⟩ = .rahmen ⟨0, 100000⟩ := by
   decide
 
 /-- Ohne gelesenes Landesgesetz bleibt es bei `nichtGefunden`, auch in der Prüfung (nicht `geltenderWertNichtGelesen`). -/
 example :
-    pruefe .burgenland .zweitwohnsitz .stichtag2026 .geltend ⟨50, 12, false, .c, 0⟩ 1000 = .nichtGefunden ∧
-    pruefe .kaernten .leerstand .stichtag2026 .geltend ⟨50, 12, false, .c, 0⟩ 1000 = .nichtGefunden := by
+    pruefe .burgenland .zweitwohnsitz .stichtag2026 .geltend ⟨50, 12, false, .c, none⟩ 1000 = .nichtGefunden ∧
+    pruefe .kaernten .leerstand .stichtag2026 .geltend ⟨50, 12, false, .c, none⟩ 1000 = .nichtGefunden := by
   decide
 
 /-- Wochenschwellen an beiden Seiten: Steiermark und Salzburg (Leerstand) 26 Wochen; Vorarlberg 26 (`schwelle_ktn_2027`);
