@@ -125,7 +125,9 @@ open Grundlagen Grundlagen.Bauen in
     ein Becken, das in allen vier Maßen kleiner oder gleich ist, in keinem Land strenger behandelt, in der Reihenfolge
     frei, Mitteilung, Anzeige, vereinfachte Bewilligung, Bewilligung (Lesart,
     `SchwimmbeckenCarportMonoton.schwimmbecken_kleiner_nie_strenger`). Salzburg und Tirol kennen im Modell für kein Becken
-    eine Antwort (`none`); der Satz sagt dort nur, dass es dabei bleibt. Das Beispiel zeigt es für 30 m³ gegenüber 40 m³. -/
+    eine Antwort (`none`); der Satz sagt dort nur, dass es dabei bleibt. Im Burgenland hat das Modell für ein größeres Becken
+    (über 1,8 m Tiefe oder über 50 m² Wasserfläche) keine Antwort, der Satz sagt dort nichts. Das Beispiel
+    zeigt es für 30 m³ gegenüber 40 m³, für das nur Salzburg und Tirol keine Antwort haben. -/
 theorem schwimmbecken_kleiner_nicht_strenger (land : Bundesland) :
     Bauordnung.GartenhausMonoton.rang
         (Bauordnung.verfahren land (.schwimmbecken (kubikmeter 30) (qm 15) 120 0) Lage.hausgarten) ≤
@@ -134,7 +136,8 @@ theorem schwimmbecken_kleiner_nicht_strenger (land : Bundesland) :
     (kubikmeter 30) (qm 15) 120 0 Lage.hausgarten (by simp [kubikmeter]) (by simp [qm]) (by omega) (by omega) rfl
 
 open Grundlagen Grundlagen.Bauen in
-/-- **Frage:** In der Steiermark ist mein Carport mit 40 m² bei eingehaltenen Abstandsflächen mitteilungspflichtig.
+/-- **Frage:** In der Steiermark ist mein Carport mit 40 m² bei eingehaltenen Abstandsflächen mitteilungspflichtig
+    (`StmkBauG.carport_einfriedung_randfaelle`).
     Wenn die Abstandsflächen nicht eingehalten sind (Hausgarten, Höhe 2,50 m, keine Schutzzone): Sagt das Modell, dass ein Carport mit 40 m² dann weniger streng behandelt wird als einer mit 41 m²?
     **Antwort:** Offen: das Modell sagt es nicht. Für 41 m² kennt es die vereinfachte Baubewilligung, für 40 m²
     ohne eingehaltene Abstandsflächen keine Antwort (`none`, `StmkBauG.meldung`). Das ist eine Lücke des Modells, kein Satz des

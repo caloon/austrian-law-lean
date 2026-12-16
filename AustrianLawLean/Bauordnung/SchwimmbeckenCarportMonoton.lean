@@ -25,8 +25,8 @@ Bewilligung; `none` zählt als größter Wert) und keine Aussage eines Gesetzes.
   `none`, Vorarlberg bei eingehaltenen Abstandsflächen und ohne Schutzzone immer die Anzeige
   (`laender_ohne_groessenabhaengigkeit`).
 * **Carport (`carport_kleiner_nie_strenger`):** Dasselbe für überdeckte Fläche und Höhe. Niederösterreich und
-  Salzburg liefern für jeden Carport `none`; Vorarlberg nur bei Schutzzone oder eingehaltenen Abstandsflächen
-  (bei Abstandsflächen-Verstoß: Bewilligung; `laender_ohne_groessenabhaengigkeit`).
+  Salzburg liefern für jeden Carport `none`; Vorarlberg `none` bei Schutzzone oder eingehaltenen
+  Abstandsflächen und die Bewilligung bei Abstandsflächen-Verstoß (`laender_ohne_groessenabhaengigkeit`).
 * **Wo das Modell das größere Vorhaben kennt, kennt es das kleinere (`schwimmbecken_bleibt_modelliert`,
   `carport_bleibt_modelliert`).**
 * **Die Voraussetzung eingehaltener Abstandsflächen ist in der Steiermark nötig
