@@ -315,6 +315,61 @@
         "AustrianLawLean/GelverkG/Tarif.lean"
       ],
       "notiz": "17 Treffer, die ersten zehn gelesen: Entscheidungen 1995 und 1996 zu § 14 Abs 1 Z 6 in früherer Fassung (Betriebsordnung); keine zur geltenden Fassung. Die Abfrage `GelVerkG 1996 §14` brachte 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "4 Treffer; VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02) und Ra 2022/03/0201 (ECLI:AT:VWGH:2022:RA2022030201.L01) wörtlich zitiert: keine Konzession ohne Fahrzeugzahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "1 Treffer (Ra 2023/09/0023, betrifft die Betriebsstätte nach den COVID-19-Maßnahmen, nicht verwendet)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "2 Treffer; VwGH Ra 2020/03/0074 (ECLI:AT:VWGH:2020:RA2020030074.L01) wörtlich zitiert: nicht kundgemachtes Protokoll ist keine Rechtsnorm"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 18c und § 18d)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "2 Treffer, beide Ra 2016/03/0063; ECLI:AT:VWGH:2017:RA2016030063.L09 wörtlich zitiert (Widerruf der Ermächtigung nicht wegen Qualitätssicherungssystem allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean",
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "17 Treffer, die ersten zehn gesehen: Ra 2020/03/0074 und Ra 2016/04/0002 anderswo verwendet, die übrigen (2005 bis 2015) betreffen § 15 Abs 1 Z 6 in früherer Fassung (Landesbetriebsordnungen); keine Regel übernommen"
     }
   ]
 }

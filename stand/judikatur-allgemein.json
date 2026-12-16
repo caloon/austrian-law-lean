@@ -185,14 +185,6 @@
     },
     {
       "gesichtet": [],
-      "norm": "ParkometerG Wr 2006 §2",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/WrParkG/Parkometer.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
       "norm": "Behindertenpässe Ausstellung 2014 §1",
       "gericht": "Vwgh",
       "dateien": [
@@ -595,174 +587,11 @@
     },
     {
       "gesichtet": [],
-      "norm": "GelVerkG 1996 §4",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/GelverkG/Konzession.lean"
-      ],
-      "notiz": "4 Treffer; VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02) und Ra 2022/03/0201 (ECLI:AT:VWGH:2022:RA2022030201.L01) wörtlich zitiert: keine Konzession ohne Fahrzeugzahl"
-    },
-    {
-      "gesichtet": [],
-      "norm": "GelVerkG 1996 §10",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/GelverkG/Ausuebung.lean"
-      ],
-      "notiz": "1 Treffer (Ra 2023/09/0023, betrifft die Betriebsstätte nach den COVID-19-Maßnahmen, nicht verwendet)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "GelVerkG 1996 §11",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/GelverkG/Ausuebung.lean"
-      ],
-      "notiz": "2 Treffer; VwGH Ra 2020/03/0074 (ECLI:AT:VWGH:2020:RA2020030074.L01) wörtlich zitiert: nicht kundgemachtes Protokoll ist keine Rechtsnorm"
-    },
-    {
-      "gesichtet": [],
-      "norm": "GelVerkG 1996 §14a",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/GelverkG/Lenker.lean"
-      ],
-      "notiz": "0 Treffer (ebenso § 18c und § 18d)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "GelVerkG 1996 §14c",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/GelverkG/Lenker.lean"
-      ],
-      "notiz": "2 Treffer, beide Ra 2016/03/0063; ECLI:AT:VWGH:2017:RA2016030063.L09 wörtlich zitiert (Widerruf der Ermächtigung nicht wegen Qualitätssicherungssystem allein)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "GelVerkG 1996 §15",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/GelverkG/Strafen.lean",
-        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
-      ],
-      "notiz": "17 Treffer, die ersten zehn gesehen: Ra 2020/03/0074 und Ra 2016/04/0002 anderswo verwendet, die übrigen (2005 bis 2015) betreffen § 15 Abs 1 Z 6 in früherer Fassung (Landesbetriebsordnungen); keine Regel übernommen"
-    },
-    {
-      "gesichtet": [],
       "norm": "BewHG §2",
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
       ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §1",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
-      ],
-      "notiz": "0 Treffer (ebenso §§ 2, 3)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §1",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
-      ],
-      "notiz": "0 Treffer (ebenso §§ 2, 3)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §19",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Beitraege.lean"
-      ],
-      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §19",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Beitraege.lean"
-      ],
-      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §43",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Leistungen.lean"
-      ],
-      "notiz": "0 Treffer (ebenso § 85)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §43",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Leistungen.lean"
-      ],
-      "notiz": "0 Treffer (ebenso § 85)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §56",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Angehoerige.lean"
-      ],
-      "notiz": "3 Treffer; OGH RS0086022 (ECLI:AT:OGH0002:1990:RS0086022) wörtlich zitiert: eigener Anspruch der Angehörigen; VwGH 0 Treffer"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §63",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Leistungen.lean"
-      ],
-      "notiz": "OGH RS0112720 (ECLI:AT:OGH0002:1999:RS0112720, 3 Ob 306/98s) wörtlich zitiert: Behandlungsbeitrag trifft den Versicherten, nicht den Angehörigen; RS0112721 und RS0112722 (Unterhaltsanrechnung) nicht modelliert"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §90",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Dienstunfall.lean"
-      ],
-      "notiz": "42 Treffer, die ersten zehn gelesen; OGH RS0084686 (ECLI:AT:OGH0002:1988:RS0084686) und RS0133633 (ECLI:AT:OGH0002:2021:RS0133633) wörtlich zitiert; VwGH 0 Treffer"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §95",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
-      ],
-      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §95",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
-      ],
-      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
-    },
-    {
-      "gesichtet": [],
-      "norm": "B-KUVG §115",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
-      ],
-      "notiz": "1 Treffer: OGH RS0084457 (ECLI:AT:OGH0002:1981:RS0084457) wörtlich zitiert (höhere Sätze für doppelt Verwaiste auch bei nicht sozialversichertem zweiten Elternteil); §§ 111, 112, 116 0 Treffer; VwGH 0 Treffer"
     },
     {
       "gesichtet": [],

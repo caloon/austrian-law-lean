@@ -43,7 +43,8 @@ je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `sta
         # Mit Merge-Treiber (tools/git_einrichten.sh, tools/merge_stand.py) bleibt stand/, wie git es gemergt hat,
         # wenn der Treiber nachweislich jede beidseitig geänderte Datei gemergt hat (die Übergaben
         # kommen idempotent dazu); bei echten Konflikten dort bricht es ohne Änderung ab. Lief der Merge ohne Treiber,
-        # gilt mit Warnung die alte Regel (HEAD plus Übergaben).
+        # gilt mit Warnung die alte Regel (HEAD plus Übergaben). Ein Branch von vor der Aufteilung (noch mit stand.json):
+        # dessen Änderungen an stand.json je Eintrag auf stand/ (tools/stand_daten.py nachmergen), stand.json entfernt.
 
 Das Einpflegen ist idempotent und von der Reihenfolge der Pakete unabhängig (gleiche Einträge werden zusammengeführt,
 neue Importe und Tabellenzeilen kommen hinter die letzte Zeile desselben Gesetzes).
@@ -404,7 +405,22 @@ def nach_merge() -> int:
         ours, theirs = eltern
     mb = _git("merge-base", ours, theirs).strip()
     behalten = set()
-    if _stand_vom_treiber(ours, theirs, mb):
+
+    def hat(rev: str, pfad: str) -> bool:
+        return subprocess.run(["git", "cat-file", "-e", f"{rev}:{pfad}"], cwd=ROOT, capture_output=True).returncode == 0
+    offen_alt = any(f == "stand.json" or f.startswith(STAND + "/") for f in _git("diff", "--name-only", "--diff-filter=U").split())
+    if hat(theirs, "stand.json") and not hat(ours, "stand.json") and not offen_alt and not (ROOT / "stand.json").exists():
+        print("stand.json des alten Zweigs ist schon aufgelöst (nachmergen und Handlösung): stand/ bleibt, wie es ist")
+        behalten.add(STAND)
+    elif hat(theirs, "stand.json") and not hat(ours, "stand.json"):
+        # Zweig von vor der Aufteilung: seine Änderungen an stand.json je Eintrag auf stand/ anwenden (nicht verwerfen)
+        print(f"{theirs[:10]} hat noch stand.json: Änderungen des Zweigs werden je Eintrag auf stand/ angewandt")
+        if stand_daten.nachmergen_befehl(ROOT, theirs, mb, ours) != 0:
+            print("Konflikte im Stand (siehe oben): von Hand lösen, `python3 tools/stand_daten.py ordnen`, "
+                  "`git rm stand.json`, `git add stand`, dann `python3 tools/integrieren.py --nach-merge` noch einmal.")
+            return 1
+        behalten.add(STAND)
+    elif _stand_vom_treiber(ours, theirs, mb):
         offen = [f for f in _git("diff", "--name-only", "--diff-filter=U").split() if f.startswith(STAND + "/")]
         if offen:
             print(f"{', '.join(offen)}: echte Konflikte aus dem Merge-Treiber (Marker in der Datei, Meldungen beim Merge): von "

@@ -323,5 +323,115 @@
       ],
       "notiz": "Höchstausmaß 80 v. H. der Bemessungsgrundlage, verhältnismäßige Kürzung"
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "3 Treffer; OGH RS0086022 (ECLI:AT:OGH0002:1990:RS0086022) wörtlich zitiert: eigener Anspruch der Angehörigen; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "OGH RS0112720 (ECLI:AT:OGH0002:1999:RS0112720, 3 Ob 306/98s) wörtlich zitiert: Behandlungsbeitrag trifft den Versicherten, nicht den Angehörigen; RS0112721 und RS0112722 (Unterhaltsanrechnung) nicht modelliert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Dienstunfall.lean"
+      ],
+      "notiz": "42 Treffer, die ersten zehn gelesen; OGH RS0084686 (ECLI:AT:OGH0002:1988:RS0084686) und RS0133633 (ECLI:AT:OGH0002:2021:RS0133633) wörtlich zitiert; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "1 Treffer: OGH RS0084457 (ECLI:AT:OGH0002:1981:RS0084457) wörtlich zitiert (höhere Sätze für doppelt Verwaiste auch bei nicht sozialversichertem zweiten Elternteil); §§ 111, 112, 116 0 Treffer; VwGH 0 Treffer"
+    }
   ]
 }

@@ -7,6 +7,8 @@
 * Ein anderer Kurzname behält den Dateinamen (Zuordnung über Land und Gesetzesnummer im Kopf der Datei).
 * Gleiche Gesetzesnummer in zwei Ländern: zwei Dateien.
 * `pruefen` meldet ein altes stand.json und eine Norm in der Datei eines anderen Gesetzes.
+* Ein neuer Dateiname weicht einem bestehenden aus (gleicher Kurzname und Nummer, anderes Land); Judikatur über Alias.
+* `nachmergen`: Merge eines Zweigs von vor der Aufteilung behält die Änderungen beider Seiten; Konflikt mit Markern.
 * `laden_rev` liest den Stand aus git, auch aus einer Revision mit dem alten stand.json.
 """
 import json
@@ -94,6 +96,104 @@ class SpeichernTest(unittest.TestCase):
         stgb["normen"].append(abgb["normen"][0])
         stgb_pfad.write_text(stand_daten.formatieren(stgb), encoding="utf-8")
         self.assertTrue(any("Einträge gehören in andere Dateien" in f for f in stand_daten.pruefen(w)))
+
+
+    def test_neuer_name_weicht_bestehendem_aus(self):
+        # Kärnten hat die Datei schon; ein Burgenländer Gesetz mit gleichem Kurznamen und gleicher Nummer (Land
+        # alphabetisch davor) darf ihren Namen nicht bekommen
+        w = self.tmp
+        d = {"stand": "2026-12-01", "normen": [norm("K-CPG", "10000040", "1", "LKT1", "Kärnten")]}
+        stand_daten.speichern(d, w / "stand")
+        self.assertTrue((w / "stand" / "K-CPG-10000040.json").exists())
+        d["normen"].append(norm("K-CPG", "10000040", "1", "LBG1", "Burgenland"))
+        self.assertEqual(stand_daten.speichern(d, w / "stand"), ["K-CPG-Burgenland-10000040.json"])
+        kaernten = json.loads((w / "stand" / "K-CPG-10000040.json").read_text(encoding="utf-8"))
+        self.assertEqual(kaernten["land"], "Kärnten")
+        self.assertEqual(stand_daten.pruefen(w), [])
+
+    def test_judikatur_alias(self):
+        d = {"normen": [norm("BKUVG", "10008215", "1", "NOR1")],
+             "judikatur": [{"norm": "B-KUVG §1", "gericht": "Vwgh"}, {"norm": "EMRK Art6", "gericht": "Vfgh"}]}
+        v = stand_daten.verteilen(d)
+        self.assertEqual(v["BKUVG-10008215.json"]["judikatur"], [d["judikatur"][0]])
+        self.assertEqual(v[stand_daten.ALLGEMEIN]["judikatur"], [d["judikatur"][1]])
+
+
+def git(w: Path, *a: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(w), *a], capture_output=True, text=True)
+
+
+class NachmergenTest(unittest.TestCase):
+    """Ein Zweig von vor der Aufteilung (stand.json) wird in den neuen Stand gemergt: main hat seither einen Eintrag
+    geändert (wie die wiederhergestellten `dateien`), der Zweig einen anderen und eine neue Norm angelegt."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        w = self.w = Path(self.tmp.name)
+        git(w, "init", "-q", "-b", "main")
+        git(w, "config", "user.email", "t@example.invalid")
+        git(w, "config", "user.name", "Test")
+        self.basis = {"stand": "2026-12-01", "normen": [norm("ABGB", "10001622", "1", "NOR1"),
+                                                         norm("ABGB", "10001622", "2", "NOR2"),
+                                                         norm("StGB", "10002296", "1", "NOR3")],
+                      "judikatur": [{"norm": "ABGB §1", "gericht": "Justiz", "bekannt": []}], "abdeckung": []}
+        (w / "stand.json").write_text(stand_daten.formatieren(self.basis), encoding="utf-8")
+        git(w, "add", "-A")
+        git(w, "commit", "-qm", "basis")
+        git(w, "branch", "alt")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def alt_aendern(self, f):
+        w = self.w
+        git(w, "checkout", "-q", "alt")
+        d = json.loads((w / "stand.json").read_text(encoding="utf-8"))
+        f(d)
+        (w / "stand.json").write_text(stand_daten.formatieren(d), encoding="utf-8")
+        git(w, "commit", "-qam", "alt")
+        git(w, "checkout", "-q", "main")
+
+    def main_aufteilen(self, f):
+        w = self.w
+        d = stand_daten.laden(w / "stand.json")
+        (w / "stand.json").unlink()
+        f(d)
+        stand_daten.speichern(d, w / "stand")
+        git(w, "add", "-A")
+        git(w, "commit", "-qm", "aufgeteilt")
+
+    def test_beide_aenderungen_bleiben(self):
+        def alt(d):
+            d["normen"][2]["dateien"] = ["AustrianLawLean/StGB/A.lean"]
+            d["normen"].append(norm("ABGB", "10001622", "3", "NOR4"))
+            d["judikatur"][0]["bekannt"] = ["JJR_1"]
+
+        def neu(d):
+            d["normen"][1]["dateien"] = ["AustrianLawLean/Befunde/Register.lean"]
+            d["geprueft"] = "2026-12-10"
+        self.alt_aendern(alt)
+        self.main_aufteilen(neu)
+        self.assertNotEqual(git(self.w, "merge", "-q", "alt").returncode, 0)   # von uns gelöscht, im Zweig geändert
+        self.assertEqual(stand_daten.nachmergen_befehl(self.w), 0)
+        d = stand_daten.laden(self.w)
+        nach_nor = {n["dokumentnummer"]: n for n in d["normen"]}
+        self.assertEqual(nach_nor["NOR2"]["dateien"], ["AustrianLawLean/Befunde/Register.lean"])   # main
+        self.assertEqual(nach_nor["NOR3"]["dateien"], ["AustrianLawLean/StGB/A.lean"])             # Zweig
+        self.assertIn("NOR4", nach_nor)
+        self.assertEqual(d["judikatur"][0]["bekannt"], ["JJR_1"])
+        self.assertEqual(d["geprueft"], "2026-12-10")
+        self.assertFalse((self.w / "stand.json").exists())
+        self.assertEqual(git(self.w, "diff", "--name-only", "--diff-filter=U").stdout, "")
+        self.assertEqual(stand_daten.pruefen(self.w), [])
+
+    def test_konflikt_mit_markern(self):
+        self.alt_aendern(lambda d: d["normen"][0].__setitem__("notiz", "Zweig"))
+        self.main_aufteilen(lambda d: d["normen"][0].__setitem__("notiz", "main"))
+        git(self.w, "merge", "-q", "alt")
+        self.assertEqual(stand_daten.nachmergen_befehl(self.w), 1)
+        self.assertIn("<<<<<<<", (self.w / "stand" / "ABGB-10001622.json").read_text(encoding="utf-8"))
+        self.assertTrue(stand_daten.pruefen(self.w))   # bleibt rot, bis von Hand gelöst
 
 
 class LadenRevTest(unittest.TestCase):

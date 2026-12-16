@@ -79,5 +79,15 @@
       ],
       "notiz": "nur Abs 7 Satz 1 zitiert"
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ParkometerG Wr 2006 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ]
+    }
   ]
 }
