@@ -120,6 +120,7 @@ prüfbar und aussagekräftig** ist:
    * Landesrecht: `python3 tools/ris.py "<Titel>" § <Nr> --land <Bundesland>`.
    * Ganzes Gesetz: `python3 tools/ris.py gesetz "<Titel>" [--land <Land>]`.
    * Rechtsprechung: `python3 tools/ris.py judikatur "<Norm>" [--gericht Justiz|Vwgh|Vfgh|Lvwg] --text`.
+   * EU-Recht (Verordnungen, Richtlinien): `python3 tools/cellar.py <CELEX> --art <Nr>` (z. B. `32021R0782 --art 19`; `--volltext`, `--json`, `--sprache`). Ruft CELLAR höflich ab (1 s Pause), legt das Roh-HTML in `.ris-cache/cellar/` ab und gibt SHA-256 (`eu-text-v1`) von Gesamttext und Artikel aus; Zitate aus EU-Recht werden so geprüft.
    * **Sparsam abfragen** (1–2 Aufrufe pro Norm, keine Massenabrufe; OGD-FAQ des RIS beachten).
 2. **Modellierungsregeln in Lean 4:**
    * Reiner **Lean-4-Core ohne Mathlib** (`lean-toolchain` beachten; `autoImplicit = false`,
@@ -238,6 +239,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_richtlinien.py
    python3 verify/test_kernlogik.py   # Ratchets Bool-/Option-Voreinstellungen (läuft auch in verify/check_sources.sh)
    python3 verify/test_hoeflich.py
+   python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
    python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
