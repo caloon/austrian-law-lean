@@ -4,7 +4,7 @@ import AustrianLawLean.VfGG.GrundbausteineVfGH
 /-!
 # Wahlanfechtung, Volksbegehren, Volksabstimmung, Wählerevidenzen: Gegenstand, Berechtigung, aufschiebende Wirkung (§ 67 VfGG, Art 141 B-VG)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, VfGG (Gesetzesnummer `10000245`): § 67 (`NOR40166685`).
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, VfGG (Gesetzesnummer `10000245`): § 67 (`NOR40166685`), § 85 (`NOR40153308`).
 
 Das Modul erfasst den Eingangsparagraphen des Abschnitts J des VfGG: was angefochten werden kann (die Wahl des Bundespräsidenten, die Wahlen zu den allgemeinen Vertretungskörpern, zum Europäischen Parlament und zu den satzungsgebenden Organen der
 gesetzlichen beruflichen Vertretungen, die Wahlen in die Landesregierung und in den Gemeindevorstand und die Ergebnisse von Volksbegehren, Volksabstimmungen, Volksbefragungen und Europäischen Bürgerinitiativen), den Inhalt der Anfechtung, wer
@@ -20,7 +20,7 @@ Zitate:
   * § 67 Abs 2 Satz 3: „Sieht die Wahlordnung keine derartige Anmeldung von Wahlvorschlägen vor, so richtet sich die Berechtigung zur Anfechtung von Wahlen vor dem Verfassungsgerichtshof nach den besonderen Bestimmungen solcher Wahlordnungen.“
   * § 67 Abs 2 Satz 4: „Eine Wahlanfechtung kann auch der Wahlwerber einbringen, der behauptet, dass ihm die Wählbarkeit im Wahlverfahren rechtswidrig aberkannt wurde.“
   * § 67 Abs 3 Satz 1: „Der Verfassungsgerichtshof hat einer auf die Rechtswidrigkeit eines Bescheides oder einer Entscheidung einer Verwaltungsbehörde oder eines Erkenntnisses oder Beschlusses eines Verwaltungsgerichtes gegründeten Wahlanfechtung auf Antrag der anfechtenden Partei in sinngemäßer Anwendung des § 85 Abs. 2 erster Satz die aufschiebende Wirkung zuzuerkennen.“
-  * § 85 Abs 2 Satz 1 (nur als Maßstab der sinngemäßen Anwendung nach § 67 Abs 3 Satz 1; die Modellierung des § 85 selbst gehört zu Paket 4): Danach ist die aufschiebende Wirkung auf Antrag zuzuerkennen, wenn keine zwingenden öffentlichen Interessen entgegenstehen und dem Antragsteller nach Abwägung der berührten Interessen ein unverhältnismäßiger Nachteil drohte (sinngemäß wiedergegeben; der Wortlaut wird mit Paket 4 zitiert).
+  * § 85 Abs 2 Satz 1 (Maßstab der sinngemäßen Anwendung nach § 67 Abs 3 Satz 1; modelliert in `AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH`): „Der Verfassungsgerichtshof hat der Beschwerde auf Antrag des Beschwerdeführers die aufschiebende Wirkung mit Beschluss zuzuerkennen, wenn dem nicht zwingende öffentliche Interessen entgegenstehen und nach Abwägung der berührten öffentlichen Interessen und Interessen anderer Parteien mit dem Vollzug des angefochtenen Erkenntnisses oder mit der Ausübung der durch das angefochtene Erkenntnis eingeräumten Berechtigung für den Beschwerdeführer ein unverhältnismäßiger Nachteil verbunden wäre.“
   * § 67 Abs 3 Satz 2: „§ 85 Abs. 2 zweiter Satz, Abs. 3 und Abs. 4 ist sinngemäß anzuwenden.“
   * § 67 Abs 4: „Auf das Verfahren über die Aufnahme von Personen in Wählerevidenzen und die Streichung von Personen aus Wählerevidenzen sind die Bestimmungen dieses Abschnittes über Wahlanfechtungen, die auf die Rechtswidrigkeit eines Bescheides oder einer Entscheidung einer Verwaltungsbehörde oder eines Erkenntnisses oder Beschlusses eines Verwaltungsgerichtes gegründet werden, sinngemäß anzuwenden.“
 
@@ -50,7 +50,7 @@ ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH (zur Legitimation zur W
 
 **Annahmen:**
 * Die Zahl der Mitglieder des Landtages bzw. Gemeinderates ist Eingabe (sie ist nach Land und Gemeinde verschieden).
-* Die Voraussetzungen der aufschiebenden Wirkung nach § 85 Abs 2 VfGG (zwingende öffentliche Interessen, unverhältnismäßiger Nachteil) sind Wertungen und stehen als Eingaben da. § 85 Abs 2 Satz 1 ist oben nur als Maßstab zitiert; die Voraussetzungen werden hier nicht ein zweites Mal definiert, die Modellierung des § 85 kommt mit Paket 4. Die Abwägung mit den Interessen anderer Parteien steckt in der Eingabe `unverhaeltnismaessigerNachteil`.
+* Die Voraussetzungen der aufschiebenden Wirkung nach § 85 Abs 2 VfGG (zwingende öffentliche Interessen, unverhältnismäßiger Nachteil) sind Wertungen und stehen als Eingaben da. § 85 Abs 2 Satz 1 ist oben nur als Maßstab zitiert; die Bedingung ist hier nicht neu erfunden, sondern die des § 85 Abs 2 Satz 1 in sinngemäßer Anwendung (Beschwerdeführer: anfechtende Partei; angefochtenes Erkenntnis: der Bescheid, die Entscheidung oder das Erkenntnis). `AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH.zuerkennung` modelliert denselben Satz für die Beschwerde und stimmt mit `aufschiebendeWirkungZuzuerkennen` in den Fällen mit Antrag überein (`AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH.zuerkennung_wie_wahlanfechtung`); beim Fehlen eines Antrags gehen die Ausgänge bewusst auseinander (§ 67: `nein`, § 85: `nichtGeregelt`). Die Abwägung mit den Interessen anderer Parteien steckt in der Eingabe `unverhaeltnismaessigerNachteil`.
 * **`keineAnmeldung` ist Pflicht des Aufrufers:** Bei Volksbegehren, Volksabstimmung, Volksbefragung und Bürgerinitiative gibt es keine Wahlvorschläge; dort ist `keineAnmeldung := true` zu übergeben (Satz 3, `offen`). Die Funktion leitet das nicht aus dem Gegenstand ab, weil die Wahlordnung (nicht das VfGG) bestimmt, ob eine Anmeldung vorgesehen ist.
 
 ## Mutationstest
@@ -59,7 +59,7 @@ ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH (zur Legitimation zur W
 
 ## Nicht modelliert
 
-* @nicht-modelliert p67/abs3/satz2: Verweis auf § 85 Abs 2 zweiter Satz, Abs 3 und 4 VfGG (Begründungspflicht, Zustellung der Beschlüsse, Vollzug, Entscheidung des Präsidenten bei nicht versammeltem Gerichtshof); der Inhalt steht in § 85 und gehört nicht zu diesem Paket.
+* @nicht-modelliert p67/abs3/satz2: Verweis auf § 85 Abs 2 zweiter Satz, Abs 3 und 4 VfGG (Begründungspflicht, Zustellung der Beschlüsse, Vollzug, Entscheidung des Präsidenten bei nicht versammeltem Gerichtshof); der Inhalt steht in § 85 (`AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH`).
 * Die Frist der Wahlanfechtung und das weitere Verfahren (§ 68 ff VfGG): andere Pakete.
 * Die Begründung der Anfechtung und die Entscheidung in der Sache (Rechtswidrigkeit des Wahlverfahrens und ihr Einfluss auf das Ergebnis: `BVG.VfGHWahlen`).
 
