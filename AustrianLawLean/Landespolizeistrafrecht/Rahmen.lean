@@ -16,14 +16,17 @@ Die Aussage, dass ohne angedrohte Freiheitsstrafe zwei Wochen gelten, ist eine A
 Landesgesetze. Die Annahme, dass das VStG auf Übertretungen nach Landesrecht anzuwenden ist, ist nicht geprüft:
 VStG § 1 und die Vorschrift, die den Anwendungsbereich für die Landesverwaltung regelt, wurden nicht abgerufen.
 
-Keine Rechtsprechung abgefragt (VwGH, 15. Dezember 2026): Suche „Landes-Sicherheitsgesetz“ nur
-Rechtssätze ohne Treffer; Suche „Polizeistrafgesetz“ nur Rechtssätze: 24 Treffer, keiner zur
-Strafbestimmung des Oö. Polizeistrafgesetzes (VwGH 2002/09/0156 betrifft §§ 58, 60 AVG).
+Keine Rechtsprechung zu den Strafbestimmungen gefunden (VwGH, 15. Dezember 2026): Suche
+„Landes-Sicherheitsgesetz“ nur Rechtssätze ohne Treffer; Suche „Polizeistrafgesetz“ nur Rechtssätze: 24 Treffer,
+keiner zur Strafbestimmung des Oö. Polizeistrafgesetzes (VwGH 2002/09/0156 betrifft §§ 58, 60 AVG).
+Rechtsprechung des VfGH und Entscheidungen zu den Tatbeständen (nicht modelliert) sind nicht abgefragt.
 
 ## Befunde
 
-* `essZulaessig_wochen_iff`: Eine Ersatzfreiheitsstrafe von `n` Wochen ist genau dann zulässig, wenn
-  `n ≤ 6`; die Grenze liegt bei sechs Wochen, bei sieben nicht mehr.
+* `essZulaessig_wochen_iff`: Eine angedrohte Ersatzfreiheitsstrafe von `n` Wochen hält die Obergrenze des
+  § 16 Abs 2 Satz 2 VStG genau dann ein, wenn `n ≤ 6`; sechs Wochen ja, sieben nicht (ausgewiesen, entfaltet die
+  Definition). Geprüft wird nur diese Obergrenze, nicht der erste Satz (Höchstmaß einer angedrohten
+  Freiheitsstrafe, sonst zwei Wochen, wenn nicht anderes bestimmt ist).
 * `Ersatz.hoechstWochen_nichtBestimmt`: Ohne Regelung im Landesgesetz sind es zwei Wochen (ausgewiesen, unter der Annahme, dass § 16 Abs 2 VStG
   auf diese Landesverwaltungsübertretungen anzuwenden ist; im Modell nicht geprüft).
 
@@ -64,7 +67,8 @@ structure Strafrahmen where
   ersatz : Ersatz
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 2 VStG: die Ersatzfreiheitsstrafe übersteigt sechs Wochen nie. -/
+/-- § 16 Abs 2 Satz 2 VStG: die Ersatzfreiheitsstrafe übersteigt sechs Wochen nie. Nur diese Obergrenze wird
+geprüft, nicht der erste Satz. -/
 def Strafrahmen.essZulaessig (r : Strafrahmen) : Bool :=
   match r.ersatz.hoechstWochen with
   | none => true
@@ -73,7 +77,8 @@ def Strafrahmen.essZulaessig (r : Strafrahmen) : Bool :=
 /-- Ausgewiesen: ohne Regelung im Landesgesetz gelten zwei Wochen. -/
 theorem Ersatz.hoechstWochen_nichtBestimmt : Ersatz.hoechstWochen .nichtBestimmt = some 2 := rfl
 
-/-- § 16 Abs 2 VStG, beidseitig an der Grenze: sechs Wochen sind zulässig, sieben nicht. -/
+/-- § 16 Abs 2 Satz 2 VStG, beidseitig an der Grenze: sechs Wochen sind zulässig, sieben nicht (ausgewiesen,
+entfaltet die Definition `Strafrahmen.essZulaessig`). -/
 theorem essZulaessig_wochen_iff (g n : Nat) :
     (Strafrahmen.mk g (.wochen n)).essZulaessig = true ↔ n ≤ 6 := by
   unfold Strafrahmen.essZulaessig Ersatz.hoechstWochen

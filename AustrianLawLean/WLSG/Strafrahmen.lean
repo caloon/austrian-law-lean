@@ -34,12 +34,15 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 
 ## Befunde
 
-* `wien_einheitlich`: Alle vier Tatbestände haben denselben Strafrahmen (700 Euro, eine Woche).
-* `wien_ess_zulaessig`: Jeder Strafrahmen liegt innerhalb von § 16 Abs 2 VStG.
+* `wien_einheitlich`: Alle vier Zeilen haben denselben Strafrahmen (700 Euro, eine Woche); ausgewiesen, folgt
+  aus der Definition, die für jede Zeile dasselbe liefert.
+* `wien_ess_zulaessig`: Kein Strafrahmen übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG).
 * `bettelei_700`, `bettelei_701`: Die Geldstrafe für Bettelei ist bei 700 Euro noch zulässig, bei 701 nicht.
 * `betteleiVerwaltungsrechtlich_gerichtlich`: Ist die Tat gerichtlich strafbar oder nach dem
-  Sammlungsgesetz zu bestrafen, gibt es keine Verwaltungsübertretung (`none`), nie einen Strafrahmen.
-* `wegweisungVerwaltungsrechtlich_gerichtlich`: Dieselbe Subsidiarität für § 3 Abs 4 (gerichtlich strafbare Handlung).
+  Sammlungsgesetz zu bestrafen, gibt es keine Verwaltungsübertretung (`none`), nie einen Strafrahmen (ausgewiesen,
+  gibt § 2 Abs 3 wieder).
+* `wegweisungVerwaltungsrechtlich_gerichtlich`: Dieselbe Subsidiarität für § 3 Abs 4 (gerichtlich strafbare Handlung;
+  ausgewiesen).
 
 ## Nicht modelliert
 
@@ -90,11 +93,11 @@ def wegweisungVerwaltungsrechtlich (gerichtlichStrafbar : Bool) : Option Strafra
 def geldstrafeZulaessig (t : Tatbestand) (betrag : Nat) : Bool :=
   decide (betrag ≤ (strafrahmen t).geldstrafeEuro)
 
-/-- Befund: Alle vier Tatbestände haben denselben Rahmen. -/
+/-- Ausgewiesen (entfaltet die Definition): Alle vier Zeilen haben denselben Rahmen. -/
 theorem wien_einheitlich : ∀ t : Tatbestand, strafrahmen t = strafrahmen .bettelei := by
   intro t; cases t <;> rfl
 
-/-- Befund: Jeder Strafrahmen des WLSG liegt innerhalb von § 16 Abs 2 VStG. -/
+/-- Kein Strafrahmen des WLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). -/
 theorem wien_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by
   intro t; cases t <;> decide
 
@@ -109,10 +112,10 @@ example : strafrahmen .bettelei = ⟨700, .wochen 1⟩ := rfl
 /-- Beispiel: gerichtlich strafbare Bettelei ist keine Verwaltungsübertretung. -/
 example : betteleiVerwaltungsrechtlich true = none := rfl
 
-/-- Befund: Gerichtlich strafbare Bettelei ist keine Verwaltungsübertretung. -/
+/-- Ausgewiesen (§ 2 Abs 3): Gerichtlich strafbare Bettelei ist keine Verwaltungsübertretung. -/
 theorem betteleiVerwaltungsrechtlich_gerichtlich : betteleiVerwaltungsrechtlich true = none := rfl
 
-/-- Befund: Gerichtlich strafbares Widersetzen ist keine Verwaltungsübertretung. -/
+/-- Ausgewiesen (§ 3 Abs 4): Gerichtlich strafbares Widersetzen ist keine Verwaltungsübertretung. -/
 theorem wegweisungVerwaltungsrechtlich_gerichtlich : wegweisungVerwaltungsrechtlich true = none := rfl
 
 /-- Beispiel: sonstige Bettelei hat den Strafrahmen. -/

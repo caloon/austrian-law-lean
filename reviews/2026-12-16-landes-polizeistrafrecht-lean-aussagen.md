@@ -60,3 +60,17 @@ Klasse 1: 0. Klasse 2: 2. Klasse 3: 4. Klasse 4: 5 Punkte (gebündelt).
 * **Klasse 4:** Vorbehalt zur Anwendung von § 16 Abs 2 VStG im Befund von `Rahmen.lean` ergänzt; die übrigen Punkte
   (Vollständigkeitssatz für `alleRahmen`, zweiseitige Grenzbeispiele) bleiben offen und sind keine Fehler.
 * Die Änderung an `Pruefungen/Umlaufbeschluss.lean` im Diff kam nur daher, dass der Zweig hinter dem Hauptzweig lag.
+
+## Nachtrag zur Erledigung (Schlussprüfung)
+
+* **3.1:** behoben. `essZulaessig`, `essZulaessig_wochen_iff`, `wien_ess_zulaessig`, `stmk_ess_zulaessig`, `oo_ess_zulaessig` und
+  `alle_ess_zulaessig` sagen jetzt „übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG) nicht“; der Kopf von
+  `Rahmen.lean` sagt, dass der erste Satz nicht geprüft wird.
+* **3.2:** behoben. Sätze, die nur die Definition entfalten oder den Wortlaut wiedergeben (`wien_einheitlich`,
+  `betteleiVerwaltungsrechtlich_gerichtlich`, `wegweisungVerwaltungsrechtlich_gerichtlich`, `stmk_jugend_keine_ersatzfreiheit`,
+  `veranlassen_hoeher`, `bettelei_rahmen`, `essZulaessig_wochen_iff`), heißen jetzt „ausgewiesen“, nicht „Befund“.
+* **3.3:** behoben. Die Wiener Frage nennt die Voraussetzung des § 2 Abs 3, die steirische die begangene Verwaltungsübertretung
+  und die soziale Leistung nach § 4a Abs 1, die oberösterreichische Antwort sagt, dass sechs Wochen das Höchstmaß sind.
+* Blinde Nachrechnung der Fragen (ein Modell, das nur die Gesetzestexte und die Fragen ohne Antworten bekam): dieselben
+  Antworten, dazu zwei Wochen für eine Übertretung nach § 4 Abs 1 StLSG (wie `Ersatz.hoechstWochen_nichtBestimmt`).
+* Der Kurzname des steirischen Gesetzes im Rechtsstand ist jetzt „StLSG“, wie im Titel des Gesetzes („… erlassen wird (StLSG)“).

@@ -32,8 +32,9 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden. Der einzige Oö-Treff
 * `veranlassen_einzige_sechs_wochen`: Nur das Veranlassen zum Betteln (§ 1a Abs 2) hat eine
   Ersatzfreiheitsstrafe von sechs Wochen.
 * `veranlassen_hoeher`: Die Geldstrafe für das Veranlassen (14.500 Euro) liegt weit über der für die
-  Bettelei selbst (720 Euro).
-* `oo_ess_zulaessig`: Jeder Strafrahmen liegt innerhalb von § 16 Abs 2 VStG (sechs Wochen sind die Grenze).
+  Bettelei selbst und das Widersetzen nach § 2 Abs 2 (lit b, 720 Euro); ausgewiesen, Vergleich zweier Zahlen des § 10.
+* `oo_ess_zulaessig`: Kein Strafrahmen übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG);
+  lit c erreicht sie genau.
 
 ## Nicht modelliert
 
@@ -91,12 +92,13 @@ theorem veranlassen_einzige_sechs_wochen : ∀ t : Tatbestand,
     (strafrahmen t).ersatz = .wochen 6 ↔ t = .betteleiVeranlassen := by
   intro t; cases t <;> decide
 
-/-- Befund: Das Veranlassen zum Betteln ist mit 14 500 Euro weit höher bewehrt als die Bettelei. -/
+/-- Ausgewiesen (Vergleich zweier Zahlen des § 10 Abs 1): Das Veranlassen zum Betteln ist mit 14 500 Euro weit
+höher bewehrt als lit b (720 Euro). -/
 theorem veranlassen_hoeher :
     (strafrahmen .bettelei).geldstrafeEuro < (strafrahmen .betteleiVeranlassen).geldstrafeEuro := by
   decide
 
-/-- Befund: Jeder Strafrahmen des Oö. PolStG liegt innerhalb von § 16 Abs 2 VStG. -/
+/-- Kein Strafrahmen des Oö. PolStG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). -/
 theorem oo_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by
   intro t; cases t <;> decide
 
@@ -131,7 +133,7 @@ theorem veranlassen_14500 : geldstrafeZulaessig .betteleiVeranlassen 14500 = tru
 
 theorem veranlassen_14501 : geldstrafeZulaessig .betteleiVeranlassen 14501 = false := by decide
 
-/-- Befund: die Bettelei lit b (§ 1a Abs 1, 3, 4) mit 720 Euro und einer Woche. -/
+/-- Ausgewiesen (entfaltet die Definition): lit b (§ 1a Abs 1, 3, 4 und § 2 Abs 2) mit 720 Euro und einer Woche. -/
 theorem bettelei_rahmen : strafrahmen .bettelei = ⟨720, .wochen 1⟩ := rfl
 
 /-- Beispiel (nicht leer): das Veranlassen zum Betteln hat sechs Wochen Ersatzfreiheitsstrafe. -/

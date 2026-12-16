@@ -39,7 +39,8 @@ def alleRahmen : List Strafrahmen :=
     AustrianLawLean.OoePolStG.Strafen.strafrahmen .tiereNach6,
     AustrianLawLean.OoePolStG.Strafen.strafrahmen .bewilligungsinhaber ]
 
-/-- Befund: Kein modellierter Strafrahmen verletzt § 16 Abs 2 VStG (sechs Wochen als Obergrenze). -/
+/-- Befund: Kein modellierter Strafrahmen übersteigt die Obergrenze von sechs Wochen des § 16 Abs 2 Satz 2 VStG
+(nur diese Grenze ist geprüft). -/
 theorem alle_ess_zulaessig : alleRahmen.all (fun r => r.essZulaessig) = true := by
   decide
 

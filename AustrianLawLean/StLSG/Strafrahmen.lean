@@ -27,9 +27,11 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 
 * `stmk_ess_nur_vstg`: Das Landesgesetz nennt keine Ersatzfreiheitsstrafe; in allen Zeilen außer dem Jugendlichen-Fall
   gilt deshalb § 16 Abs 2 VStG mit zwei Wochen (beim Jugendlichen ist sie verboten). Das ist eine Anwendung des Bundesrechts (siehe Rahmen).
-* `stmk_jugend_keine_ersatzfreiheit`: Wer als Jugendlicher die soziale Leistung nicht erbringt, bekommt
-  höchstens 218 Euro und keine Ersatzfreiheitsstrafe.
-* `stmk_ess_zulaessig`: Jeder Strafrahmen des StLSG liegt innerhalb von § 16 Abs 2 VStG.
+* `stmk_jugend_keine_ersatzfreiheit`: Im Fall des § 4a Abs 3 (soziale Leistung nicht wirkungsvoll oder nicht
+  zugestimmt) bekommt der Jugendliche höchstens 218 Euro und keine Ersatzfreiheitsstrafe (ausgewiesen, gibt § 4a
+  Abs 3 wieder).
+* `stmk_ess_zulaessig`: Kein Strafrahmen des StLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2
+  VStG).
 
 ## Nicht modelliert
 
@@ -81,11 +83,12 @@ theorem stmk_ess_nur_vstg : ∀ t : Tatbestand,
     (strafrahmen t).ersatz = .nichtBestimmt ↔ t ≠ .jugendlicherOhneLeistung := by
   intro t; cases t <;> decide
 
-/-- Befund: Jugendliche im Fall des § 4a Abs 3 bekommen höchstens 218 Euro und keine Ersatzfreiheitsstrafe. -/
+/-- Ausgewiesen (§ 4a Abs 3): Jugendliche im Fall des § 4a Abs 3 bekommen höchstens 218 Euro und keine
+Ersatzfreiheitsstrafe. -/
 theorem stmk_jugend_keine_ersatzfreiheit :
     strafrahmen .jugendlicherOhneLeistung = ⟨218, .verboten⟩ := rfl
 
-/-- Befund: Jeder Strafrahmen des StLSG liegt innerhalb von § 16 Abs 2 VStG. -/
+/-- Kein Strafrahmen des StLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). -/
 theorem stmk_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by
   intro t; cases t <;> decide
 
