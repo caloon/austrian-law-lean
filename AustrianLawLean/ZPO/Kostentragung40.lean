@@ -212,7 +212,7 @@ auch wenn sie nach der Hauptsache obsiegt hätte. Dass „ganzer Ersatz“ als v
 (siehe Wortlautfragen). Fehlt die Ermächtigung (`nein`), schweigt § 44 (`none`); die Kostenfolge der Hauptsache gilt dann nach §§ 41 ff.,
 nicht nach § 44. In den übrigen Fällen (Ermächtigung offen; Ermächtigung ohne Auferlegung des ganzen Ersatzes, also Teil oder nichts, Ermessen)
 sagt das Modell nichts (`none`). -/
-def kostenfolgeNach44 (hauptsache : Kostenfolge) (verspaetet : Partei44) (ermaechtigt : Wertung) (ganzenErsatzAuferlegt : Bool) :
+def kostenfolgeNach44 (_hauptsache : Kostenfolge) (verspaetet : Partei44) (ermaechtigt : Wertung) (ganzenErsatzAuferlegt : Bool) :
     Option Kostenfolge :=
   match ermaechtigt with
   | .nein => none
