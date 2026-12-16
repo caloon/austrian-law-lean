@@ -7286,21 +7286,6 @@
       "kurz": "KBGG",
       "gesetzesnummer": "20001474",
       "art": "§",
-      "nummer": "2",
-      "dokumentnummer": "NOR40280960",
-      "dateien": [
-        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
-      ],
-      "bekannt": [
-        "NOR40280961"
-      ],
-      "notiz": "geltend vom 1. Juli 2026 bis 3. März 2028; ab 4. März 2028 NOR40280961 (nicht verglichen)"
-    },
-    {
-      "kurz": "KBGG",
-      "gesetzesnummer": "20001474",
-      "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40269655",
       "hash": "sha256:7dcc8337f378d2266571130a06ba68f21138045bb6b7ee571581fc27c417ae9a",
@@ -7436,6 +7421,361 @@
       "bekannt": [
         "NOR40280965"
       ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280960",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ],
+      "bekannt": [
+        "NOR40280961"
+      ],
+      "notiz": "geltend vom 1. Juli 2026 bis 3. März 2028; ab 4. März 2028 NOR40280961 (nicht verglichen)"
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40182272",
+      "hash": "sha256:71d8eb9e712dc8fbaa28add257d3f4abb27ad1cd9c38182ae94cb72251362282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Leistungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24e",
+      "dokumentnummer": "NOR40254088",
+      "hash": "sha256:4c5c958f7f8a6795b2046bfe93a1d9dc27c4b4904ee44566d555a3e14743ff8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Leistungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40213399",
+      "hash": "sha256:ffd5b8cb23b5188de47bfed645a1470c6c1207d3f607e70c645edff325237f40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40254079",
+      "hash": "sha256:23b8138bba81859d846bb166f5ee24469a29326425a24ccf8c9d8ec6e00820d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40182276",
+      "hash": "sha256:9fe83cd7558f43c0784949e201e6f449fb61f0019f1b3ccee3720452fd2cef67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40182307",
+      "hash": "sha256:e2035693f0d10a7db2090dce7f0340248b17cf477062f7920b43bf28c49f731a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40182280",
+      "hash": "sha256:12ca0716a55891dd2cd3ac39452e4e2fa5aad658bb95ce71292917ff07db9f1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5d",
+      "dokumentnummer": "NOR40182308",
+      "hash": "sha256:3a9ac0c95080a93c8e76415551c2e54efd4121546faec48bae24ddce40181d1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/GleichzeitigerBezug.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254086",
+      "hash": "sha256:e6f01a6a705f565d1e8ebc93f79f73c5922ece2ed429db26e58d3428525a212d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ElternKindPass.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24c",
+      "dokumentnummer": "NOR40255889",
+      "hash": "sha256:e5ca63587745320c5872bdb080f206628af946699ccf811b208299851a390bde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ElternKindPass.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40182283",
+      "hash": "sha256:2a8b6235970a8f7416e1a14214325cea3805d8bef4f1e93553f3a696d4d54d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MassgeblicheEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40111561",
+      "hash": "sha256:eaa417e5e93a551cbb03187a4743068256d6a667398f4c264541d8d90b516489",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MassgeblicheEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40247572",
+      "hash": "sha256:1822f84cbe00b22e79e7ed28ce24f0c2135f3e11be807dd02e39d6a9a7a27efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MassgeblicheEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40268782",
+      "hash": "sha256:9de58adf9d600201a9194b6b03ea0b3c620d5d72e851ec24e8ce06098f187211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40111563",
+      "hash": "sha256:7658e6c334a504314a6bc01222246edb2cb585b2af209853a6c6a6efce8bc4c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40111564",
+      "hash": "sha256:cdf55ca5e1fc9caa07174e97a2924c65134ca4369e4e2d45064584c6941a5a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40249542",
+      "hash": "sha256:a55bfd4a2dd0c84d956393392110bceccedd3bab6a037756b2ef3474781b6e90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40111566",
+      "hash": "sha256:f4cd2fe0b6613b22e4c02c0a995f16389e89ac9c526c06b54e10a9e1f86bd332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40182286",
+      "hash": "sha256:00aa2e601237f5098c94e2f1f2b4ab9fd1dd998206ad982b8bcebf7f2159b8f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40111568",
+      "hash": "sha256:c815c1a637b1119472e0c66caf8c7335d987b6b4b4aac7912703e1ed25c31429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Verstaendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40021467",
+      "hash": "sha256:febf6b29f46cae34e8b2940f168aae17adf2f576bd21025957120f37a64fba95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Verstaendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40021468",
+      "hash": "sha256:4421d73994ae85e27593236bef7b18f39040b4fb0bd59452f18ce274ed3da0bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Verstaendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40210508",
+      "hash": "sha256:71a2589c5750bf38388ce9775df6806feeaf48835a1f95db84df563f9d6fc6ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40182292",
+      "hash": "sha256:74f18c0fb1875b42950d9c65d97b680656ff260e219de1260065d50f79ba33f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40182293",
+      "hash": "sha256:26d8ba0e7298fe34bbdd132d6a572986529a26b99954b882a38afcca2b2d2238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30001602",
+      "hash": "sha256:d88cfe97e0460aa714ed07470225275fc4ce8dcf891539ca892b0b64acb68119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR30001602 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     },
     {
       "kurz": "FLAG 1967",
@@ -99467,6 +99807,449 @@
       "dateien": [
         "AustrianLawLean/VfGG/KompetenzkonfliktVerfahrenVfGH.lean"
       ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263280",
+      "hash": "sha256:6990ff8516a457ce368b15caf19474d4046cfb4cfe7c430a2fa4e8f430e752db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Zusammensetzung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40270772",
+      "hash": "sha256:065c7846f7c99bcf0554b22f13c59e3ca4f0db51983db18312474b600095257a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Zusammensetzung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40147799",
+      "hash": "sha256:169ca4134af22309d05a73d297d6c934e850e64bbcc49a29cd0310c51a62f646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Zusammensetzung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40270773",
+      "hash": "sha256:1f8e2b16bbd97890fed3a038b21d6a463e3953268f375c29910047c2f4881ba5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40263281",
+      "hash": "sha256:637454b432bafb9756dcb44e11d6b89edf1457faaa42aa75b7f7dc9cbc4621a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40034300",
+      "hash": "sha256:c0b7aa92b9f383b47bc59096ce765655ce7d408016a15563a05efc29339d0495",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40263287",
+      "hash": "sha256:280253c3ba36e8b16de5c702958f63e7e046bb2d24eda4ca4e59f22b944eb246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40263283",
+      "hash": "sha256:c972d1319b25e759f47ab10d55d7341557e8670fa20ba5dcbf693cf20cccaf79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40147803",
+      "hash": "sha256:ae752a18597fcd6c5f98fe78d165e62280ffb01d833f0d0e8ee199aaa417a5b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12004570",
+      "hash": "sha256:2b2bddc904b84cc0db36ca61b2ba7c1dcd834fabc601ad951ea652a96498285e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Leitung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40270774",
+      "hash": "sha256:440a609d0f4394f3929b2621c0176f90117d33990bce6c5816d53da2f761f7de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Geldentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40270775",
+      "hash": "sha256:0e933f526184f1589ba88072b9cb267f6c0036c6257a9793894dd2fbe6e79252",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Geldentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40147796",
+      "hash": "sha256:7bce5563c06f80760f6c2fe37b646b9adf816a8153799a49b4afcd734c8bcbdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40147797",
+      "hash": "sha256:37f4ee3647285f7315185daaeeccf3de537c9637ce727c036abd49366edbeb24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5e",
+      "dokumentnummer": "NOR40147798",
+      "hash": "sha256:93cda0513ac472790098310b81c690d971bfa767a23dc97e79c33dd131faf101",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5f",
+      "dokumentnummer": "NOR40072836",
+      "hash": "sha256:4a7aaa699d2d0c35b1759bf73335e232b33f2df88f7d48dea89acdf404eaabfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5g",
+      "dokumentnummer": "NOR40067175",
+      "hash": "sha256:8ae40563f9237e0fdc37dd18fa131d558ee2e6c4af744f428b62e3e2f5fad845",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5h",
+      "dokumentnummer": "NOR40163054",
+      "hash": "sha256:2db95c60b7174695a724df82ab490943877199c92882bbe3d2fd3a85f20e4ff2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "5i",
+      "dokumentnummer": "NOR40263282",
+      "hash": "sha256:955aaaa9c56ed29c3ab226ed4ba796858e6a4cf9eda1fa6fe8a753878b3d98bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Bezugsgrenze.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40221570",
+      "hash": "sha256:08ef3beb8386861c03034dea079206a72b196827601c72d6aaf9ae1c56f560bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Beschlussfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40095746",
+      "hash": "sha256:5b780975de9c2a0decc77a7c06d05e3878b0add21f5c01e50007d78ecc316108",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Amtspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40270780",
+      "hash": "sha256:64487970c966535fa1bfcd772aef9a44423d0d24f3ca82ddaec4b6a70b419466",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Amtspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12004563",
+      "hash": "sha256:0398585364dca364c7ade8bf92f335b73988b96d2e2433a9fe0dfb69224feab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Amtspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40166304",
+      "hash": "sha256:f926de7b7abdc1fb5884cbfa7f6e2ccbca0220b515c65d128080eaaf1c2674f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Amtspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40270776",
+      "hash": "sha256:bb2a65307f112f1da0bc02c12c5d6405a011d8333664be7337b6d729030a736d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Enthebung.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40166286",
+      "hash": "sha256:fb52f4e6b8d4ef53baf975e6e8ba0d792688baebeb7ff86b1cd4ed5acde5b304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Ausschluss.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40201332",
+      "hash": "sha256:c8642fcd1e922d14ffd3487af7caccd60200da212cecd7f2d031954c0e6ec17d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Schriftsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40189025",
+      "hash": "sha256:0ff03540bd6ab12dde5b20493edef04df7f6e8504f737241b4a362a52707173d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Schriftsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40189026",
+      "hash": "sha256:8e88d78baffd51a76f3acd5f3d5e52f3ed1cdfc8191b9a5c62dead38e73c797d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Schriftsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40189027",
+      "hash": "sha256:8f3adfc4d841e7ef02ef48730d2287a0609ff6fae942b0f632178b216cb3cb17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Entscheidungsform.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40147809",
+      "hash": "sha256:7f53469eccd6db6f676b99485107d7880af9086fe07323bcabcac8af5c164cea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Entscheidungsform.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40254658",
+      "hash": "sha256:a82c4bfd11c38dd299197de129fd58934042b9c4c6af90c9d7c769ac750654d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Entscheidungsform.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40166305",
+      "hash": "sha256:3f650652155084e243313e5d33f1559a677d227b739b1e519b4434d88c8042af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Entscheidungsform.lean"
+      ]
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30001678",
+      "hash": "sha256:4bac76029e21acd39542e976d66fdd7ae0a5edfa90339ea05ff45f641b1216f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VfGG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR30001678 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     }
   ],
   "judikatur": [
