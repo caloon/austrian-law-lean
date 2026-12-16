@@ -86,7 +86,7 @@ Kündigungsschutzgesetze) bleiben offen (siehe `ArbVG.Kuendigungsanfechtung`).
   (`ArbVG.Kuendigungsanfechtung`), Entlassungsanfechtung nach § 106 Abs 2 im Einzelnen, Wirkung der Klage bei unzuständigem Gericht (§ 105 Abs 4a), Kündigung von Betriebsratsmitgliedern
   (`ArbVG.Betriebsratsschutz`), Kündigung während des Verfahrens, Arbeitnehmer ohne Betriebsrat in Betrieben unter fünf Arbeitnehmern (andere Rechtsgrundlagen),
   die Pflicht zur Beratung auf Verlangen des Betriebsrats innerhalb der Frist (§ 105 Abs 2 Satz 1), die Pflicht, den Betriebsrat vom Ausspruch der Kündigung zu verständigen (§ 105 Abs 4 Satz 1; im Modell
-  ist nur der Tag dieser Verständigung ein Eingabewert der Frist), die Klagsrücknahme des Betriebsrats (Abs 4 Satz 4) und der Vergleich sozialer Gesichtspunkte (Abs 3c, Abs 4 Satz 3).
+  ist nur der Tag dieser Verständigung ein Eingabewert der Frist), die Klagsrücknahme des Betriebsrats (Abs 4 Satz 5) und der Vergleich sozialer Gesichtspunkte (Abs 3c, Abs 4 Satz 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
