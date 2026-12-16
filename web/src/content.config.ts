@@ -71,6 +71,9 @@ const gesetzeAlle = defineCollection({
   loader: file('.daten/gesetze-alle.json', { parser: (text) => [{ id: 'alle', ...JSON.parse(text) }] }),
   schema: z.object({
     ausserhalb: z.number().int().nonnegative(),
+    // Gruppen kleiner Gesetze (tools/gesetzesgruppen.py, `uebersicht`): je Gruppe eine Zeile mit Link auf ihre Seite
+    gruppen: z.array(z.object({ id: z.string(), name: z.string(), href: z.string(), n: z.number().int().positive(),
+                                einheit: z.string(), dokumente: z.number().int().positive() })),
     zeilen: z.array(z.object({ kurz: z.string(), titel: z.string(), kreis: z.string(), href: z.string(), ris: z.boolean(), ...anteil })),
   }),
 });
@@ -127,4 +130,33 @@ const grundrechte = defineCollection({
   }),
 });
 
-export const collections = { seiten, allgemein, gesetze, gesetzeAlle, steuern, grundrechte };
+// Seiten gesetze/gruppen/<id>.html (tools/gesetzesgruppen.py, Regeln in site/gesetzesgruppen.json): gleichartige kleine Gesetze
+// und Verordnungen je Gruppe in einer Tabelle, bei räumlichem Bezug mit Karte (Geodaten: site/gruppen-geo.json, Statistik Austria).
+const ortZ = z.object({ name: z.string().nullable(), gemeinde: z.string().nullable(), land: z.string().nullable(),
+                        x: z.number().nullable(), y: z.number().nullable() });
+const gruppen = defineCollection({
+  loader: glob({ pattern: '*.json', base: '.daten/gruppen' }),
+  schema: z.object({
+    id: z.string(), pfad: z.string().regex(/^gesetze\/gruppen\/[a-z0-9-]+\.html$/), name: z.string(),
+    stand: z.string(),  // Stand von site/umfang.json (Zahl der Dokumente im RIS)
+    einheit: z.tuple([z.string(), z.string()]), beschreibung: z.string(), regel: z.string(),
+    n: z.number().int().positive(), dokumente: z.number().int().positive(), im_modell: z.number().int().nonnegative(),
+    kreise: z.array(z.string()), rechtsgrundlagen: z.array(z.object({ titel: z.string(), href: z.url() })),
+    art: z.enum(['notare', 'gemeinden']).nullable(),
+    zeilen: z.array(z.object({
+      titel: z.string(), href: z.url(), kreis: z.string(), typ: z.string(), nr: z.string(), dokumente: z.number().int().positive(),
+      gekuerzt: z.boolean(), modell: z.boolean(), art: z.string().nullable(), orte: z.array(ortZ),
+    })).min(1),
+    nicht_zugeordnet: z.array(z.object({ zeile: z.number().int().nonnegative(), ort: z.string().nullable(), grund: z.string() })),
+    karte: z.object({
+      breite: z.number(), hoehe: z.number(), stufen: z.array(z.string()),
+      laender: z.array(z.object({ name: z.string(), d: z.string(), mitte: z.tuple([z.number(), z.number()]),
+                                  n: z.number().int(), stufe: z.number().int(), zeilen: z.array(z.number().int()) })),
+      orte: z.array(z.object({ name: z.string(), land: z.string(), x: z.number(), y: z.number(), n: z.number().int(),
+                               zeilen: z.array(z.number().int()) })),
+      quelle: z.string(), lizenz: z.string(), lizenz_url: z.url(), meta_url: z.url(),
+    }).nullable(),
+  }),
+});
+
+export const collections = { seiten, allgemein, gesetze, gesetzeAlle, steuern, grundrechte, gruppen };

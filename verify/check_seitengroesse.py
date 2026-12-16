@@ -31,7 +31,9 @@ EIGENE_GRENZE: dict[str, int] = {
 UEBERSPRINGEN = ("docs", "leanviz")
 OHNE_HINWEIS = ("gesetze/alle.html", "spannungen.html", "karte.html",
                 "pruefungen/arbeitsvertragscheck.html", "pruefungen/mietvertragscheck.html")  # Listen und gewollt volle Beispiele (#922)
-OHNE_HINWEIS_VORSATZ = ("inhalt/", "steuern/")  # Modultabellen je Gesetz und Thema, Tabellen der Abgaben je Gruppe
+# Modultabellen je Gesetz und Thema, Tabellen der Abgaben je Gruppe, je Gruppe kleiner Gesetze eine Tabelle aller Einträge
+# (gesetze/gruppen/, tools/gesetzesgruppen.py; geteilt nach Thema, nie nach Länge)
+OHNE_HINWEIS_VORSATZ = ("inhalt/", "steuern/", "gesetze/gruppen/")
 
 
 def messen(ausgabe: Path) -> dict[str, int]:

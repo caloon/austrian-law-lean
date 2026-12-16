@@ -43,6 +43,7 @@ def kopie_mit(aenderung) -> Path:
     import stand_daten   # der ganze Stand als eine Datei: so lässt er sich im Test leicht verfälschen
     (wurzel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
+    shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze/alle.html
     aenderung(wurzel)
     return wurzel
 
