@@ -55,8 +55,11 @@ RIS-Liste der geltenden Bestimmungen enthält nach § 10a keinen § 10b mehr, de
 GmbHG ist „§ 10b samt Überschrift“ mit Ablauf des 31. Dezember 2023 außer Kraft getreten. Für
 Altgesellschaften gilt er aber weiter: „Auf Gesellschaften, bei denen die Inanspruchnahme der
 Gründungsprivilegierung am 1. Jänner 2024 im Firmenbuch eingetragen ist, ist § 10b mit der Maßgabe
-weiter anzuwenden“, dass es zu keiner Beendigung durch Zeitablauf kommt (§ 127 Abs 30 GmbHG,
-`NOR40275547`). Die vereinfachte Gründung
+weiter anzuwenden“, dass es zu keiner Beendigung durch Zeitablauf kommt (§ 127 Abs 30 Satz 1
+GmbHG, `NOR40275547`). Nach Satz 2 gilt das nur bis zur nächsten Änderung des Gesellschaftsvertrags:
+„In einer solchen Gesellschaft kann eine Abänderung des Gesellschaftsvertrags, die nach dem
+31. Dezember 2024 zum Firmenbuch angemeldet wird, nur eingetragen werden, wenn im abgeänderten
+Gesellschaftsvertrag die Bestimmungen über die Gründungsprivilegierung beseitigt wurden.“ Die vereinfachte Gründung
 des § 9a gilt nur für eine natürliche Person als einzigen Gesellschafter und Geschäftsführer.
 
 ## Rechtsprechung

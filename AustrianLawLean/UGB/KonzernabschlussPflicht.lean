@@ -113,7 +113,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 244 (2 Tr
 * **Pflicht, Befreiung und Verzicht als `Regelungslage`:** Wo die Voraussetzung fehlt, sagt die Stelle nichts (`Regelungslage.nichtGeregelt`); nur wo der Text ausdrücklich ausnimmt (§ 245 Abs 3, § 246 Abs 3, § 247 Abs 1), steht `Regelungslage.ausgeschlossen`.
 * **Befreiung nach § 245 (`befreiung`):** Abs 1 sagt „braucht … wenn“, Abs 2 „nur befreiende Wirkung nach Abs. 1, wenn alle nachstehenden Voraussetzungen erfüllt sind“, Abs 3 verbietet die Inanspruchnahme für kapitalmarktorientierte Gesellschaften. Das Modell lässt die Befreiung nur zu, wenn Abs 1 und Abs 2 vollständig erfüllt sind; fehlt eine Voraussetzung des Abs 2, ist sie ausgeschlossen.
 * **Zurückgerechnete Frist (§ 245 Abs 1 Z 1 lit c, Z 2):** „spätestens sechs Monate vor dem Ablauf“ rechnet das Modell wie § 132 Abs 1 (`OGAufloesung.kuendigungRechtzeitig`), mit den zwei Lesarten der Monatsrechnung und der möglichen Verschiebung eines freien Tages (Art 5 EuFrÜb); `ja`, `nein` oder `offen`.
-* **Schwellen nach Jahr (§ 246 Abs 1, Abs 4):** Die Anmerkungen 1 bis 4 geben ab 2024 höhere Schwellen (30, 60, 25 und 50 Millionen Euro) an. Das Modell hat vier Schwellensätze (`bruttoBis2023`, `nettoBis2023`, `bruttoAb2024`, `nettoAb2024`) und schaltet nicht nach dem Jahr um; welcher gilt, wählt der Aufrufer (`schwellenFuerJahr`). Ab welchem Geschäftsjahr oder Stichtag die höheren Schwellen gelten, sagen die Anmerkungen nicht erkennbar; das Modell lässt es unentschieden. Wie die Schwellensätze auf die Befreiung wirken, zeigt `befreitFuerJahr` (`konzernpflicht_schwellen_wirkung`). Die Verordnungsermächtigung des § 221 Abs 7, die Abs 4 sinngemäß nennt, setzt das Modell nicht um.
+* **Schwellen nach Jahr (§ 246 Abs 1, Abs 4):** Die Anmerkungen 1 bis 4 geben ab 2024 höhere Schwellen (30, 60, 25 und 50 Millionen Euro) an. Das Modell hat vier Schwellensätze (`bruttoBis2023`, `nettoBis2023`, `bruttoAb2024`, `nettoAb2024`) und schaltet nicht nach dem Jahr um; welcher gilt, wählt der Aufrufer (`schwellenFuerJahr`). Ab welchem Geschäftsjahr oder Stichtag die höheren Schwellen gelten, sagen die Anmerkungen nicht erkennbar; das Modell lässt es unentschieden. Wie die Schwellensätze auf die Befreiung wirken, zeigt `befreitNachKennzahlen` (`konzernpflicht_schwellen_wirkung`); die zeitliche Wirkung (ab dem folgenden Geschäftsjahr) kommt erst mit `wirksamBefreit` und `groessenbefreiung`. Die Verordnungsermächtigung des § 221 Abs 7, die Abs 4 sinngemäß nennt, setzt das Modell nicht um.
 * **§ 246 Abs 1 und Abs 2 (RS0125598):** Nach dem Wortlaut genügt Abs 1 das Zutreffen an zwei Stichtagen; Abs 2 verschiebt die Rechtsfolge auf das folgende Geschäftsjahr. Der Oberste Gerichtshof sieht keinen Widerspruch. Das Modell hat dazu eine Stufe (`wirksamBefreit`): Der Stand wechselt nur, wenn die Merkmale an zwei Stichtagen übereinstimmend zutreffen oder nicht zutreffen.
 * **Abs 5 Satz 2 des § 244 (Anm.: Abs. 6 aufgehoben):** kein geltender Text.
 
@@ -124,12 +124,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 244 (2 Tr
 * Die Prüfung des Konzernabschlusses einer Privatstiftung durch den Stiftungsprüfer (RS0124997): nicht Teil des Pakets.
 * Die Anwendung des § 222 Abs 1 zweiter und dritter Satz auf den Konzern (§ 244 Abs 1 Satz 2) im Einzelnen und die Verweisungen des § 245a Abs 1 auf andere Paragraphen (§ 193 Abs 4, § 194, § 247 Abs 3, §§ 265 bis 267b): kein Inhalt dieses Pakets.
 
-@nicht-modelliert 10001702/p244/abs7/satz3: Die sinngemäße Geltung der Antragsberechtigung für Personengesellschaften im Sinn des § 189 Abs 1 Z 2 UGB verlangt eine Übertragung von Vorstand, Aufsichtsrat und Nennkapital auf Personengesellschaften, die der Wortlaut nicht vorgibt; ohne Quelle für diese Übertragung bleibt sie dem Aufrufer überlassen.
+@nicht-modelliert 10001702/p244/abs7/satz3: Satz 3 sagt, „diese Regelung“, also der ganze Abs 7 (Zuständigkeit des Gerichtshofs und Antragsberechtigung), gelte sinngemäß für Personengesellschaften im Sinn des § 189 Abs 1 Z 2 UGB. Das ist keine Rechenregel, sondern eine Anordnung sinngemäßer Geltung; was „sinngemäß“ für Vorstand, Aufsichtsrat und Nennkapital einer Personengesellschaft heißt, gibt der Wortlaut nicht vor. Die vorhandenen Funktionen (`zustaendigkeitGerichtshof`, `antragsberechtigtWortlaut`) sind rechtsformunabhängig in ihren Eingaben und dürfen vom Aufrufer sinngemäß angewandt werden; das Modell trifft darüber keine Aussage.
 @nicht-modelliert 10001702/p244/abs5/satz2: Anmerkung zur Aufhebung des Abs. 6 durch BGBl. I Nr. 22/2015: kein geltender Rechtstext, nur ein Vermerk.
 
 ## Mutationstest
 
-Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen oder bei einer rein assoziativen Verknüpfung umstellen (`beherrschung`, `voraussetzungenAbs2`, `verzichtNachAbs1`) und das Vertauschen der Kennzahlen von Abschlussstichtag und Vorjahr in `befreitFuerJahr` (`&&` ist kommutativ), sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ und assoziativ. Die übrigen Überlebenden tötet jetzt `konzernpflicht_beherrschung` (Verknüpfungen von `beherrschung`), `konzernpflicht_minderheit_knapp` (Faktoren 20 und 10), `konzernpflicht_voraussetzungen_je` (Verknüpfung in `voraussetzungenAbs2`) und `konzernpflicht_schwellen_grenzen` (die Zahlen der vier Schwellensätze). `konzernpflicht_monoton` ist eine Aussage für alle Eingaben und bricht keinen Mutanten.
+Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen oder bei einer rein assoziativen Verknüpfung umstellen (`beherrschung`, `voraussetzungenAbs2`, `verzichtNachAbs1`) und das Vertauschen der Kennzahlen von Abschlussstichtag und Vorjahr in `befreitNachKennzahlen` (`&&` ist kommutativ), sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ und assoziativ. Die übrigen Überlebenden tötet jetzt `konzernpflicht_beherrschung` (Verknüpfungen von `beherrschung`), `konzernpflicht_minderheit_knapp` (Faktoren 20 und 10), `konzernpflicht_voraussetzungen_je` (Verknüpfung in `voraussetzungenAbs2`) und `konzernpflicht_schwellen_grenzen` (die Zahlen der vier Schwellensätze). `konzernpflicht_monoton` ist eine Aussage für alle Eingaben und bricht keinen Mutanten.
 
 Für Definitionen ohne gültigen Werkzeugmutanten wurde je ein Mutant von Hand gebildet und geprüft, dass ein Satz bricht: `istKapitalgesellschaft` (umgekehrt), `massgeblicheRechtsform` (Andere als Aktiengesellschaft), `antragsberechtigtMitRechtsprechung` (Stiftungsbeirat immer berechtigt), `aenderungKonsolidierungskreis` (ohne `nurWenn`), `vergleichbarkeitsangaben`, `auskunftVerlangen` und `pflichtEntfaellt` (Wertung verneint).
 
@@ -332,7 +332,7 @@ def groessenbefreiung (verbundenesUnternehmenVonOeffentlichemInteresse befreitNa
   if verbundenesUnternehmenVonOeffentlichemInteresse then .ausgeschlossen else if befreitNachAbs1 then .besteht else .nichtGeregelt
 
 /-- Abs 4 Satz 1: § 221 Abs 7 gilt sinngemäß für die Merkmale: Die Anpassung der Schwellenwerte durch Verordnung. Ab welchem Geschäftsjahr oder Stichtag die höheren Schwellen gelten, sagen die Anmerkungen nicht erkennbar;
-    das Modell entscheidet das nicht, sondern der Aufrufer wählt den Schwellensatz (`nachVerordnung`). Die Auswirkung auf die Befreiung zeigt `befreitFuerJahr`.
+    das Modell entscheidet das nicht, sondern der Aufrufer wählt den Schwellensatz (`nachVerordnung`). Die Auswirkung auf die Befreiung zeigt `befreitNachKennzahlen`.
     @key 10001702/p246/abs4/satz1, 10001702/p246/abs4/satz2 -/
 def schwellenFuerJahr (nachVerordnung : Bool) (bisher neu : Schwellen) : Schwellen := if nachVerordnung then neu else bisher
 
@@ -344,9 +344,11 @@ structure Kennzahlen where
   deriving DecidableEq, Repr
 
 /-- Abs 1 Z 1 und 2 mit den Schwellen für ein Jahr (Abs 4): Die Kennzahlen am Abschlussstichtag und am vorhergehenden Abschlussstichtag, nach der Bruttomethode (Summe) und der Nettomethode (Konzern), gegen die
-    gewählten Schwellensätze. Verbindet `merkmaleZutreffen` und `befreitNachMerkmalen`.
+    gewählten Schwellensätze. Verbindet `merkmaleZutreffen` und `befreitNachMerkmalen`. Das Ergebnis sagt nur, ob die Merkmale an den beiden Stichtagen zutreffen; es trägt keine Jahresangabe. Die zeitliche Wirkung nach Abs 2 kommt erst durch
+    `wirksamBefreit` (das Ergebnis ist dort als `zJahr`, das des Vorjahrs als `zVorjahr` einzusetzen; die Rechtsfolge gilt ab dem folgenden Geschäftsjahr) und danach `groessenbefreiung` (Abs 3, `befreitNachAbs1`). Das Modell behandelt die beiden Stichtage
+    des Abs 1 und die zwei aufeinanderfolgenden Geschäftsjahre des Abs 2 als dieselbe Folge von Stichtagen; einen Beleg dafür gibt es nicht.
     @key 10001702/p246/abs1/satz1, 10001702/p246/abs1/z1/satz1, 10001702/p246/abs1/z2/satz1 -/
-def befreitFuerJahr (brutto netto : Schwellen) (bruttoAktuell bruttoVorjahr nettoAktuell nettoVorjahr : Kennzahlen) : Bool :=
+def befreitNachKennzahlen (brutto netto : Schwellen) (bruttoAktuell bruttoVorjahr nettoAktuell nettoVorjahr : Kennzahlen) : Bool :=
   befreitNachMerkmalen (merkmaleZutreffen brutto bruttoAktuell.bilanzsumme bruttoAktuell.umsatz bruttoAktuell.arbeitnehmer) (merkmaleZutreffen brutto bruttoVorjahr.bilanzsumme bruttoVorjahr.umsatz bruttoVorjahr.arbeitnehmer)
     (merkmaleZutreffen netto nettoAktuell.bilanzsumme nettoAktuell.umsatz nettoAktuell.arbeitnehmer) (merkmaleZutreffen netto nettoVorjahr.bilanzsumme nettoVorjahr.umsatz nettoVorjahr.arbeitnehmer)
 
@@ -469,15 +471,15 @@ theorem konzernpflicht_groessenbefreiung :
     groessenbefreiung false true = .besteht ∧ groessenbefreiung true true = .ausgeschlossen ∧ groessenbefreiung false false = .nichtGeregelt ∧
     schwellenFuerJahr true bruttoBis2023 bruttoAb2024 = bruttoAb2024 ∧ schwellenFuerJahr false bruttoBis2023 bruttoAb2024 = bruttoBis2023 := by decide
 
-/-- § 246 Abs 1 mit Abs 4: Dieselben Kennzahlen (Bilanzsumme 28 Millionen Euro, Umsatz 55 Millionen Euro, 100 Arbeitnehmer an beiden Stichtagen) befreien nach den Schwellen ab 2024, nicht nach denen bis 2023 (die
+/-- § 246 Abs 1 mit Abs 4: Dieselben Kennzahlen (Bilanzsumme 28 Millionen Euro, Umsatz 55 Millionen Euro, 100 Arbeitnehmer an beiden Stichtagen) erfüllen die Merkmale nach den Schwellen ab 2024, nicht nach denen bis 2023 (die
     Nettokennzahlen liegen weit darüber); zwei überschrittene Merkmale an einem Stichtag verhindern die Befreiung. Welche Schwellen für ein Geschäftsjahr gelten, bleibt Eingabe. -/
 theorem konzernpflicht_schwellen_wirkung :
-    befreitFuerJahr bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false ∧
-    befreitFuerJahr bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = true ∧
-    befreitFuerJahr bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨3100000000, 6100000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false ∧
-    befreitFuerJahr bruttoAb2024 nettoAb2024 ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ ⟨2400000000, 4900000000, 100⟩ ⟨2400000000, 4900000000, 100⟩ = true ∧
-    befreitFuerJahr bruttoBis2023 nettoBis2023 ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ ⟨2400000000, 4900000000, 100⟩ ⟨2400000000, 4900000000, 100⟩ = false ∧
-    befreitFuerJahr bruttoAb2024 nettoAb2024 ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 4900000000, 100⟩ ⟨9000000000, 4900000000, 100⟩ = true := by decide
+    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false ∧
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = true ∧
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨3100000000, 6100000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false ∧
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ ⟨2400000000, 4900000000, 100⟩ ⟨2400000000, 4900000000, 100⟩ = true ∧
+    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ ⟨2400000000, 4900000000, 100⟩ ⟨2400000000, 4900000000, 100⟩ = false ∧
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 4900000000, 100⟩ ⟨9000000000, 4900000000, 100⟩ = true := by decide
 
 /-- § 247 und § 249: Einbeziehung, Konsolidierungskreis, Verzicht. -/
 theorem konzernpflicht_einbeziehung :
