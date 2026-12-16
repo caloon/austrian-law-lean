@@ -34,16 +34,16 @@ theorem frage_schutzweg :
 
 /-- **Frage:** Ich parke in einer Straße mit Gegenverkehr; zwischen meinem Auto und der Gegenseite bleiben 4,60 m frei. Ist das zu wenig?
     **Antwort:** Ja, im Modell: Bei geradem Verlauf müssen nach § 24 Abs 3 lit d zwei Fahrstreifen freibleiben, und davon kann nur bei mindestens 5 m Restbreite gesprochen werden (VwGH 1352/67, 88/03/0138). Ab 5,00 m ist es nicht mehr sicher zu wenig; ob die Breite samt Sicherheitsabstand reicht, ist dann
-    eine Wertung (`StVO.HaltenParken.gegenverkehr_gdw`, `gegenverkehr_nein_gdw`). In einer Kurve sagt das Modul nichts (`kurvig_offen`). Vorausgesetzt ist, dass kein Zeichen und keine Bodenmarkierung etwas anderes ergibt (Abs 2). -/
+    eine Wertung (`StVO.HaltenParken.gegenverkehr_gdw`, `gegenverkehr_nein_gdw`). In einer Kurve sagt das Modul nichts (`kurvig_offen`). Auch bei 9 m Restbreite ist ohne Angabe von `restbreiteReicht` nichts entschieden (`offen`): Bei Gegenverkehr ist die Grenze von 5 m nur eine untere, und ob 2,60 m je Fahrstreifen auch dort gelten, sagt kein gelesener Rechtssatz. Vorausgesetzt ist, dass kein Zeichen und keine Bodenmarkierung etwas anderes ergibt (Abs 2). -/
 theorem frage_fahrstreifen :
     StVO.HaltenParken.zuWenigRestbreite .gegenverkehr true 460 offen = ja ∧ StVO.HaltenParken.zuWenigRestbreite .gegenverkehr true 500 offen = offen ∧
-    StVO.HaltenParken.zuWenigRestbreite .gegenverkehr true 500 ja = nein ∧ StVO.HaltenParken.zuWenigRestbreite .gegenverkehr false 460 offen = offen ∧
+    StVO.HaltenParken.zuWenigRestbreite .gegenverkehr true 500 ja = nein ∧ StVO.HaltenParken.zuWenigRestbreite .gegenverkehr true 900 offen = offen ∧ StVO.HaltenParken.zuWenigRestbreite .gegenverkehr false 460 offen = offen ∧
     StVO.HaltenParken.pruefe .parken (StVO.HaltenParken.lageNur .abs3d (StVO.HaltenParken.zuWenigRestbreite .gegenverkehr true 460 offen)) = .verboten .abs3d := by
   decide
 
-/-- **Frage:** Ich parke links in einer 5,90 m breiten, geraden Einbahnstraße. Rechts ist eine Ladezone, in der gerade niemand steht. Darf ich damit rechnen, dass genug Platz bleibt?
+/-- **Frage:** Ich parke links in einer 5,90 m breiten, geraden Einbahnstraße. Rechts darf geparkt werden (im Fall von VwGH 93/02/0042 war es eine Ladezone für Lkw), es steht dort gerade niemand. Darf ich damit rechnen, dass genug Platz bleibt?
     **Antwort:** Nein, im Modell: Rechts geht vor. Es zählt, was neben einem rechts zulässigerweise abgestellten, auch breiteren Fahrzeug frei bliebe (VwGH 93/02/0042), und frei bleiben müssen 2,60 m samt Sicherheitsabstand (VwGH 2003/02/0240). Mit angenommen 1,70 m für das eigene Auto und 2,50 m für einen Lkw rechts
-    bleiben 1,70 m: verboten nach § 24 Abs 3 lit e (`StVO.HaltenParken.rechts_frei_genuegt_nicht`, `links_breiteres_fahrzeug`). Ist nicht bekannt, was rechts stehen darf, bleibt es offen. -/
+    bleiben 1,70 m: verboten nach § 24 Abs 3 lit e (`StVO.HaltenParken.rechts_frei_genuegt_nicht`, `links_breiteres_fahrzeug`). Ist nicht bekannt, was rechts stehen darf, bleibt es offen. Dass hier 5,90 m Fahrbahn und eine Ladezone angenommen sind, entspricht dem Fall von VwGH 93/02/0042 (so im Entscheidungstext `JWT_1993020042_19930630X00`, nicht im Rechtssatz); die Antwort hängt nicht von der Ladezone ab. -/
 theorem frage_einbahn_links :
     let e : StVO.HaltenParken.EinbahnLinks := { fahrbahnCm := 590, eigenesCm := 170, rechtsZulaessigCm := some 250, geraderVerlauf := true }
     StVO.HaltenParken.parkenLinksZuWenig e = ja ∧ StVO.HaltenParken.parkenLinksZuWenig { e with rechtsZulaessigCm := none } = offen := by

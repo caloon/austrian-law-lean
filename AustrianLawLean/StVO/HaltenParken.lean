@@ -36,8 +36,8 @@ nicht durch die Verkehrslage oder durch sonstige wichtige Umstände erzwungene F
   sind Verbote im Bereich bestimmter Zeichen, Stellen und Lagen (Vorschriftszeichen, enge Stellen, Brücken, Hauptfahrbahnen, Nebel, Fußgängerzonen, Radwege, Sperrflächen, gelbe Linien); das Modul
   führt jedes als `Verbot` und lässt den Aufrufer entscheiden, ob es zutrifft.
 * **Abs 2:** „Die in Abs. 1 lit. b bis n und Abs. 3 lit. d angeführten Verbote gelten nicht, wenn sich aus Straßenverkehrszeichen oder Bodenmarkierungen etwas anderes ergibt.“
-* **Abs 2a:** „Im Bereich des im Abs. 1 lit. e genannten Halteverbotes sowie im Bereich einer Ladezone (§ 43 Abs. 1 lit. c) oder eines Taxistandplatzes (§ 96 Abs. 4) darf zum Aus-
-  oder Einsteigen kurz gehalten werden.“
+* **Abs 2a:** „Im Bereich des im Abs. 1 lit. e genannten Halteverbotes sowie im Bereich einer Ladezone (§ 43 Abs. 1 lit. c) oder eines Taxistandplatzes (§ 96 Abs. 4) darf zum
+  Aus- oder Einsteigen kurz gehalten werden.“
 * **Abs 3 (zusätzlich Parken verboten),** Auszug: „b) vor Haus- und Grundstückseinfahrten, […] d) auf Fahrbahnen mit Gegenverkehr, wenn nicht mindestens zwei Fahrstreifen für den fließenden
   Verkehr freibleiben, e) auf der linken Seite von Einbahnstraßen, wenn nicht mindestens ein Fahrstreifen für den fließenden Verkehr freibleibt“. Eingeleitet wird Abs 3 mit
   „Das Parken ist außer in den im Abs. 1 angeführten Fällen noch verboten“; die Buchstaben a, c, f bis i betreffen Zeichen, Gleise und Busstreifen, Lkw und Omnibusse in Wohngebieten nachts,
@@ -86,25 +86,29 @@ Abgefragt mit `ris.py judikatur` am 16. Dezember 2026: VwGH „StVO 1960 §24 Ab
   § 24 Abs 1 lit a StVO 1960 und § 8 Abs 4 leg cit, weshalb der Beschuldigte zu Recht in Anwendung des § 22 VStG 1950 zweier Verwaltungsübertretungen schuldig erkannt und über ihn zwei Strafen verhängt wurden.“ Ebenso VwGH 95/03/0149
   (`ECLI:AT:VWGH:1995:1995030149.X02`, Dokumentnummer `JWR_1995030149_19951108X02`): „Das Abstellen eines Fahrzeuges in einem beschilderten Halteverbot mit zwei Rädern auf dem Gehsteig verstößt zwar gegen § 8 Abs 4 StVO, doch steht in einem
   solchen Fall der Annahme weiterer, durch die teilweise Abstellung des Fahrzeuges auch auf der Fahrbahn begangener Verstöße gegen straßenpolizeiliche Vorschriften nichts entgegen“ (`gehsteigAufstellen`).
-* **Mindestbreite eines Fahrstreifens und Subsidiarität des Parkens links (VwGH 93/02/0042, 30. 6. 1993, `ECLI:AT:VWGH:1993:1993020042.X04`, Dokumentnummer `JWR_1993020042_19930630X04`):** „Nach der stRsp des VwGH ist die
+* **Mindestbreite eines Fahrstreifens und Subsidiarität des Parkens links (VwGH 93/02/0042, 30. 6. 1993, `ECLI:AT:VWGH:1993:1993020042.X04`, Dokumentnummer `JWR_1993020042_19930630X04`):** »Nach der stRsp des VwGH ist die
   Mindestbreite eines Fahrstreifens bei geradem Straßenverlauf mit 2,50 m anzunehmen. § 24 Abs 3 lit e StVO ordnet somit das Parken in Einbahnstraßen derart, daß jedenfalls ein Fahrstreifen für den fließenden Verkehr frei bleiben muß, daß ferner
   primär auf der rechten Straßenseite geparkt werden muß und das Parken am linken Fahrbahnrand nur dann zulässig ist, wenn ungeachtet des von der betreffenden Person am linken Fahrbahnrand geparkten Fahrzeuges und ungeachtet eines allenfalls am
   rechten Fahrbahnrand zulässigerweise abgestellten Fahrzeuges noch 2,50 m frei bleiben (Hinweis E 13.6.1985, 85/02/0049). Wenn auch zum Zeitpunkt, zu dem der Pkw am linken Fahrbahnrand abgestellt wurde, tatsächlich trotz beiderseitiger Verparkung
   ein Fahrstreifen von 2,5 m freigeblieben sein sollte, so hätte der Lenker angesichts der Subsidiarität des Parkens am linken Fahrbahnrand davon ausgehen müssen, daß am rechten Fahrbahnrand in der Folge ein breiteres Fahrzeug abgestellt werden und
-  dadurch - wie die Verhältnisse am nächsten Vormittag zeigten - nicht mindestens ein Fahrstreifen für den fließenden Verkehr frei bleiben könnte“ (`EinbahnLinks.rechtsZulaessigCm`, `rechts_frei_genuegt_nicht`).
-* **Kurze Lücken rechts, gerader Fahrstreifen (VwGH 85/02/0049, 13. 6. 1985, `ECLI:AT:VWGH:1985:1985020049.X01`, Dokumentnummer `JWR_1985020049_19850613X01`):** „Dabei kommt es nicht darauf an, ob am rechten Fahrbahnrand auf kurzen Strecken
-  (hier eine Hauseinfahrt) nicht geparkt wird oder nicht geparkt werden darf. Der freizuhaltende Fahrstreifen muss insofern gerade sein, als ein sich darauf bewegendes Fahrzeug nicht zu einem "Zick-Zack-Kurs" gezwungen werden darf.“
+  dadurch - wie die Verhältnisse am nächsten Vormittag zeigten - nicht mindestens ein Fahrstreifen für den fließenden Verkehr frei bleiben könnte« (`EinbahnLinks.rechtsZulaessigCm`, `rechts_frei_genuegt_nicht`).
+* **Kurze Lücken rechts, gerader Fahrstreifen (VwGH 85/02/0049, 13. 6. 1985, `ECLI:AT:VWGH:1985:1985020049.X01`, Dokumentnummer `JWR_1985020049_19850613X01`):** »Dabei kommt es nicht darauf an, ob am rechten Fahrbahnrand auf kurzen Strecken
+  (hier eine Hauseinfahrt) nicht geparkt wird oder nicht geparkt werden darf. Der freizuhaltende Fahrstreifen muss insofern gerade sein, als ein sich darauf bewegendes Fahrzeug nicht zu einem "Zick-Zack-Kurs" gezwungen werden darf.«
 * **2,50 m korrigiert auf 2,60 m samt Sicherheitsabstand (VwGH 2003/02/0240, 21. 11. 2003, `ECLI:AT:VWGH:2003:2003020240.X02`, Dokumentnummer `JWR_2003020240_20031121X02`):** Der Rechtssatz übernimmt die ersten zwei Sätze von 93/02/0042, sagt aber, dass die
-  Aussage wegen der größeren zulässigen Breiten nach dem KFG „insofern zu korrigieren ist, dass nunmehr 2,60 m samt zusätzlichem Sicherheitsabstand frei zu bleiben haben“. „Bleiben nur 2,40 m frei, so besteht die begründete Besorgnis einer Hinderung des Verkehrs zurecht.“
-  Wie breit der Sicherheitsabstand sein muss, sagt der Rechtssatz nicht (`zuWenigRestbreite`: bis 2,60 m sicher zu wenig, darüber Wertung `restbreiteReicht`). Anhaltspunkt für diese Wertung, aber zum Abschleppen (§ 89a Abs 2), nicht zu § 24: VwGH 2006/02/0165, 22. 12. 2006,
-  `ECLI:AT:VWGH:2006:2006020165.X02`: „Beträgt der erforderliche Sicherheitsabstand für ein durchfahrendes Fahrzeug insgesamt - also links und rechts in Summe - höchstens 10 cm, so liegt es auf der Hand, dass damit ein "risikoloses" Vorbeifahren (Hinweis E 18.10.1989, 89/02/0026) nicht möglich ist.“
-* **Gegenverkehr: mindestens 5 m (VwGH 1352/67, 20. 5. 1968, VwSlg 7356 A/1968, `ECLI:AT:VWGH:1968:1967001352.X01`, Dokumentnummer `JWR_1967001352_19680520X01`; übernommen in VwGH 88/03/0138, 15. 3. 1989, `ECLI:AT:VWGH:1989:1988030138.X05`):** „Vom Freibleiben zweier Fahrstreifen kann nur dann
-  gesprochen werden, wenn die restliche Fahrbahnbreite mindestens 5 m beträgt“. Das ist eine notwendige Bedingung („nur dann“); ob 5 m seit der Korrektur in 2003/02/0240 noch genügen, wurde in keinem gelesenen Rechtssatz zu lit d gefunden (Lesart 2).
-* **Kurzes Halten zum Aus- oder Einsteigen, nur in den genannten Bereichen (VwGH 93/02/0071, 24. 11. 1993, `ECLI:AT:VWGH:1993:1993020071.X03`, Dokumentnummer `JWR_1993020071_19931124X03`):** Das Aussteigenlassen hebt die Rechtswidrigkeit des Abstellens im verordneten Halteverbot (Abs 1 lit a) nicht auf; „solches wäre
-  gemäß § 24 Abs 2a StVO nur in Ansehung von Haltestellen und Massenbeförderungsmitteln (§ 24 Abs 1 lit e StVO), in Ladezonen und auf Taxistandplätzen der Fall“ (`ausnahmeKurz`, `abs2a_nur_lit_e`). **Warten zählt nicht (VwGH 2009/02/0307, 18. 12. 2009, `ECLI:AT:VWGH:2009:2009020307.X03`):**
-  „Das Warten auf einen Fahrgast ist nicht von der Ausnahme vom Halteverbot zum Zweck des raschen Ein- oder raschen Aussteigens erfasst.“ (Dann ist `kurzAusEinsteigen` mit `nein` anzugeben.)
-* **„Angehalten“ in § 23 Abs 3a meint Halten (VwGH 2001/02/0102, 11. 6. 2001, `ECLI:AT:VWGH:2001:2001020102.X01`, Dokumentnummer `JWR_2001020102_20010611X01`):** „Der Begriff "angehalten" in § 23 Abs. 3a StVO ist wegen der gesetzlichen Bestimmung des Begriffes "Anhalten" missverständlich.“ Die Befugnis
-  besteht „nur für die zum Ein- und Aussteigenlassen der Fahrgäste unbedingt notwendige Dauer“ (gesagt zum Halten in „zweiter Spur“). **Aufsuchen des Fahrgastes zählt nicht (VwGH 90/02/0150, 23. 1. 1991, `ECLI:AT:VWGH:1991:1990020150.X02`):** Unter den Begriff kann „nicht auch das darüber hinausgehende Aufsuchen eines
+  Aussage wegen der größeren zulässigen Breiten nach dem KFG »insofern zu korrigieren ist, dass nunmehr 2,60 m samt zusätzlichem Sicherheitsabstand frei zu bleiben haben«. »Bleiben nur 2,40 m frei, so besteht die begründete Besorgnis einer Hinderung des Verkehrs zurecht.«
+  Wie breit der Sicherheitsabstand sein muss, sagt der Rechtssatz nicht (`zuWenigRestbreite`: bis 2,60 m sicher zu wenig, darüber Wertung `restbreiteReicht`). Er bleibt eine Wertung: Anhaltspunkte gibt nur die Rechtsprechung zum Abschleppen (§ 89a Abs 2), nicht zu § 24,
+  und sie nennt keine feste Grenze. VwGH 2006/02/0165, 22. 12. 2006 (`ECLI:AT:VWGH:2006:2006020165.X01`, Dokumentnummer `JWR_2006020165_20061222X01`), bestätigt die 2,60 m: »Mit der Benützung von Fahrbahnen/Fahrstreifen durch Fahrzeuge, die eine dem § 4 Abs. 6 Z. 2 lit. a KFG 1967 entsprechende
+  größte zulässige Breite aufweisen, ist grundsätzlich jederzeit zu rechnen, sodass insoweit 2,60 m samt "zusätzlichem" Sicherheitsabstand frei zu bleiben haben (Hinweis E 21.11.2003, 2003/02/0240).« Ebenso VwGH 2007/02/0296, 14. 12. 2007 (`ECLI:AT:VWGH:2007:2007020296.X01`,
+  Dokumentnummer `JWR_2007020296_20071214X01`, im RIS als gleichlautender Rechtssatz mit 2006/02/0165 RS 1 gekennzeichnet). Zum Sicherheitsabstand: `ECLI:AT:VWGH:2006:2006020165.X02` (Dokumentnummer `JWR_2006020165_20061222X02`; ebenso 2007/02/0296 `.X02`, `JWR_2007020296_20071214X02`):
+  »Beträgt der erforderliche Sicherheitsabstand für ein durchfahrendes Fahrzeug insgesamt - also links und rechts in Summe - höchstens 10 cm, so liegt es auf der Hand, dass damit ein "risikoloses" Vorbeifahren (Hinweis E 18.10.1989, 89/02/0026) nicht möglich ist.« Im entschiedenen Fall verblieb
+  nach dem Rechtssatz eine Restbreite von höchstens 2,70 m, also 10 cm in Summe. Das ist ein starker Anhaltspunkt, dass 10 cm zu wenig sind, aber kein Rechtssatz zu § 24 und keine Grenze für das Modell.
+* **Gegenverkehr: mindestens 5 m (VwGH 1352/67, 20. 5. 1968, VwSlg 7356 A/1968, `ECLI:AT:VWGH:1968:1967001352.X01`, Dokumentnummer `JWR_1967001352_19680520X01`; übernommen in VwGH 88/03/0138, 15. 3. 1989, `ECLI:AT:VWGH:1989:1988030138.X05`):** »Vom Freibleiben zweier Fahrstreifen kann nur dann
+  gesprochen werden, wenn die restliche Fahrbahnbreite mindestens 5 m beträgt«. Das ist eine notwendige Bedingung (»nur dann«); ob 5 m seit der Korrektur in 2003/02/0240 noch genügen, wurde in keinem gelesenen Rechtssatz zu lit d gefunden (Lesart 2).
+* **Kurzes Halten zum Aus- oder Einsteigen, nur in den genannten Bereichen (VwGH 93/02/0071, 24. 11. 1993, `ECLI:AT:VWGH:1993:1993020071.X03`, Dokumentnummer `JWR_1993020071_19931124X03`):** Das Aussteigenlassen hebt die Rechtswidrigkeit des Abstellens im verordneten Halteverbot (Abs 1 lit a) nicht auf; »solches wäre
+  gemäß § 24 Abs 2a StVO nur in Ansehung von Haltestellen und Massenbeförderungsmitteln (§ 24 Abs 1 lit e StVO), in Ladezonen und auf Taxistandplätzen der Fall« (`ausnahmeKurz`, `abs2a_nur_lit_e`). **Warten zählt nicht (VwGH 2009/02/0307, 18. 12. 2009, `ECLI:AT:VWGH:2009:2009020307.X03`):**
+  »Das Warten auf einen Fahrgast ist nicht von der Ausnahme vom Halteverbot zum Zweck des raschen Ein- oder raschen Aussteigens erfasst.« (Dann ist `kurzAusEinsteigen` mit `nein` anzugeben.)
+* **»Angehalten« in § 23 Abs 3a meint Halten (VwGH 2001/02/0102, 11. 6. 2001, `ECLI:AT:VWGH:2001:2001020102.X01`, Dokumentnummer `JWR_2001020102_20010611X01`):** »Der Begriff "angehalten" in § 23 Abs. 3a StVO ist wegen der gesetzlichen Bestimmung des Begriffes "Anhalten" missverständlich.« Die Befugnis
+  besteht »nur für die zum Ein- und Aussteigenlassen der Fahrgäste unbedingt notwendige Dauer« (gesagt zum Halten in »zweiter Spur«). **Aufsuchen des Fahrgastes zählt nicht (VwGH 90/02/0150, 23. 1. 1991, `ECLI:AT:VWGH:1991:1990020150.X02`):** Unter den Begriff kann »nicht auch das darüber hinausgehende Aufsuchen eines
   (späteren) Fahrgastes in einem Gebäude verstanden werden“ (dann ist `Abs3aLage.kurzAusEinsteigenlassen` mit `nein` anzugeben).
 * **Arzt im Dienst (VwGH 89/17/0124, 21. 12. 1990, `ECLI:AT:VWGH:1990:1989170124.X02`, Dokumentnummer `JWR_1989170124_19901221X02`):** „Bei einer Fahrt zur Leistung ärztlicher Hilfe muß es sich um einen konkreten Fall der ärztlichen Hilfeleistung handeln.“ Und VwGH 89/18/0134 (19. 3. 1990, `ECLI:AT:VWGH:1990:1989180134.X02`, Dokumentnummer `JWR_1989180134_19900319X02`): „§ 24 Abs 5 StVO setzt nicht voraus, daß es sich um eine dringende Leistung ärztlicher Hilfe handelt.“ (`arztAusnahme`: `fahrtZurHilfe` meint einen konkreten Fall; Dringlichkeit ist keine Voraussetzung.) Zur Tafel nach Satz 2 wurde kein Rechtssatz gefunden (VwGH „StVO 1960 §24 Abs5“, 5 Treffer, alle gelesen).
 * **Parkplatz (OGH RS0075113, `ECLI:AT:OGH0002:1968:RS0075113`):** „Als Parkplatz ist eine Verkehrsfläche anzusehen, die im Sinn der Bestimmungen der StVO für das Parken bestimmt und auf der das Parken zufolge ausdrücklicher behördlicher
@@ -114,8 +118,10 @@ Abgefragt mit `ris.py judikatur` am 16. Dezember 2026: VwGH „StVO 1960 §24 Ab
 
 1. **Restbreite links in der Einbahnstraße (Abs 3 lit e):** Maßgeblich ist nicht, was beim Abstellen gerade frei ist, sondern was bei einem rechts zulässigerweise abgestellten, auch breiteren Fahrzeug frei bliebe (VwGH 93/02/0042). Welche Breite dafür anzusetzen ist, sagt der Rechtssatz nicht allgemein; sie ist
    Eingabe (`rechtsZulaessigCm`), unbekannt bleibt das Ergebnis offen, außer es ist schon ohne Fahrzeug rechts zu eng.
-2. **Gegenverkehr (Abs 3 lit d):** Unter 5 m Restbreite ist das Parken verboten (VwGH 1352/67, 88/03/0138). Ab 5 m entscheidet die Wertung `restbreiteReicht`: Die Korrektur auf 2,60 m samt Sicherheitsabstand (2003/02/0240) betrifft lit e; sie auf zwei Fahrstreifen zu übertragen wäre eine Analogie. VwGH 97/02/0489
-   (31. 7. 1998, `ECLI:AT:VWGH:1998:1997020489.X01`) hält „Eine Fahrbahnbreite von 4,83 m in einer Nebengasse“ für „in der Regel ausreichend, um den dort zulässigen Gegenverkehr abwickeln zu können“; das betrifft die Breite der ganzen Fahrbahn (ob dort Gegenverkehr stattfindet), nicht die Restbreite neben dem geparkten
+2. **Gegenverkehr (Abs 3 lit d):** Unter 5 m Restbreite ist das Parken verboten (VwGH 1352/67, 88/03/0138). Ab 5 m entscheidet die Wertung `restbreiteReicht`: Die Korrektur auf 2,60 m samt Sicherheitsabstand (2003/02/0240) betrifft lit e; ob sie auch bei Gegenverkehr gilt (zwei Fahrstreifen, also mehr als 5,20 m), sagt kein gelesener Rechtssatz, und sie zu übertragen wäre eine Analogie. Zu lit d
+   hat VwGH 81/03/0051, 21. 9. 1983 (`ECLI:AT:VWGH:1983:1981030051.X01`, Dokumentnummer `JWR_1981030051_19830921X01`) entschieden: »Das Abstellen eines 1,70 m breiten Pkws auf einer höchstens 6,10 m breiten Fahrbahn, sodaß für den in beiden Richtungen fließenden Verkehr nur mehr eine Fahrbahnbreit von 4,40 m verbleibt, ist gesetzwidrig (§ 24 Abs 3 lit d StVO).
+   Handelt es sich um eine Durchzugsstraße in einem Wintersportort, die zu frequentierten Wintersportstätten führt, die auch von Autobussen angefahren werden, so müssen zwei Fahrstreifen a' 2,50 m frei bleiben.« Dort waren 4,40 m zu wenig, begründet mit dem Busverkehr (zwei Fahrstreifen à 2,50 m, zusammen 5 m); das liegt unter der Grenze von 5 m, ersetzt aber die Wertung ab 5 m nicht. VwGH 97/02/0489
+   (31. 7. 1998, `ECLI:AT:VWGH:1998:1997020489.X01`) hält »Eine Fahrbahnbreite von 4,83 m in einer Nebengasse« für »in der Regel ausreichend, um den dort zulässigen Gegenverkehr abwickeln zu können«; das betrifft die Breite der ganzen Fahrbahn (ob dort Gegenverkehr stattfindet), nicht die Restbreite neben dem geparkten
    Fahrzeug (so auch VwGH Ra 2017/02/0272, 19. 12. 2018, `ECLI:AT:VWGH:2018:RA2017020272.L01`), und ändert die Grenze hier nicht.
 3. **Kurzes Halten (§ 24 Abs 2a, § 23 Abs 3a):** Beide Ausnahmen wirken nur beim Halten, nie beim Parken: Abs 2a sagt „kurz gehalten“, § 23 Abs 3a meint nach VwGH 2001/02/0102 ebenfalls das Halten. Ob „kurz“ erfüllt ist, ist eine Wertung und folgt nicht schon aus den zehn Minuten des § 2 Abs 1 Z 27.
 
@@ -704,8 +710,8 @@ def zuWenigFahrstreifen (f : Fahrbahn) (frei : Option Nat) : Wertung :=
   | .gegenverkehr, some n => if n < 2 then ja else nein
   | .einbahnLinks, some n => if n < 1 then ja else nein
 
-/-- Restbreite, bei der (gerader Verlauf) sicher zu wenig Fahrstreifen freibleiben: links in der Einbahnstraße bis 260 cm, denn es müssen „2,60 m samt zusätzlichem Sicherheitsabstand“ frei bleiben (VwGH 2003/02/0240; bei genau
-    260 cm bleibt kein Sicherheitsabstand); bei Gegenverkehr unter 500 cm (VwGH 1352/67, 88/03/0138: „mindestens 5 m“). -/
+/-- Restbreite, bei der (gerader Verlauf) sicher zu wenig Fahrstreifen freibleiben: links in der Einbahnstraße bis 260 cm, denn es müssen »2,60 m samt zusätzlichem Sicherheitsabstand« frei bleiben (VwGH 2003/02/0240; bei genau
+    260 cm bleibt kein Sicherheitsabstand); bei Gegenverkehr unter 500 cm (VwGH 1352/67, 88/03/0138: »mindestens 5 m«). -/
 def restbreiteSicherZuWenig : Fahrbahn → Nat → Bool
   | .gegenverkehr, r => decide (r < 500)
   | .einbahnLinks, r => decide (r ≤ 260)
@@ -727,7 +733,7 @@ structure EinbahnLinks where
   /-- Breite, die ein rechts **zulässigerweise** abgestelltes Fahrzeug beansprucht, auch ein breiteres, das erst später kommt (VwGH 93/02/0042); nicht bloß das, was gerade dort steht. Kurze Strecken ohne Parken rechts, etwa eine Hauseinfahrt, zählen nicht
       (VwGH 85/02/0049). `some 0`: rechts darf nicht geparkt werden; `none`: nicht bekannt. -/
   rechtsZulaessigCm : Option Nat
-  /-- Gerader Verlauf (auch kein „Zick-Zack-Kurs“, VwGH 85/02/0049). -/
+  /-- Gerader Verlauf (auch kein »Zick-Zack-Kurs«, VwGH 85/02/0049). -/
   geraderVerlauf : Bool
   /-- Die verbleibende Breite reicht samt Sicherheitsabstand für einen Fahrstreifen. -/
   restbreiteReicht : Wertung := offen
@@ -755,7 +761,7 @@ theorem restbreite_grenze :
     zuWenigRestbreite .einbahnLinks false 240 ja = offen ∧ zuWenigRestbreite .andere true 100 offen = nein := by
   decide
 
-/-- Rechtsprechungssatz (VwGH 93/02/0042, Subsidiarität): Es genügt nicht, dass jetzt genug frei ist. Fahrbahn 5,90 m wie im entschiedenen Fall; die Fahrzeugbreiten (links 1,70 m, rechts ein Pkw mit 1,60 m oder ein Lkw mit 2,50 m) sind angenommen. Darf rechts niemand stehen (4,20 m frei)
+/-- Rechtsprechungssatz (VwGH 93/02/0042, Subsidiarität): Es genügt nicht, dass jetzt genug frei ist. Fahrbahn 5,90 m wie im entschiedenen Fall (so im Entscheidungstext, `JWT_1993020042_19930630X00`, nicht im Rechtssatz); die Fahrzeugbreiten (links 1,70 m, rechts ein Pkw mit 1,60 m oder ein Lkw mit 2,50 m) sind angenommen. Darf rechts niemand stehen (4,20 m frei)
     und reicht das, trifft lit e nicht zu; darf rechts ein Lkw stehen (1,70 m frei), ist das Parken links verboten, auch wenn er noch nicht da ist. Schon neben dem Pkw (2,60 m frei) ist es seit VwGH 2003/02/0240 zu eng. Unbekannt, was rechts stehen darf: `offen`. -/
 theorem rechts_frei_genuegt_nicht :
     let e : EinbahnLinks := { fahrbahnCm := 590, eigenesCm := 170, rechtsZulaessigCm := some 0, geraderVerlauf := true, restbreiteReicht := ja }
