@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "47",
       "dokumentnummer": "LKT40018195",
+      "hash": "sha256:15f6037cb17f6c97fe5b18c7c6b40999ba0e04dff827b186bd63f1a0cfccdd97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
@@ -24,6 +27,9 @@
       "art": "§",
       "nummer": "48",
       "dokumentnummer": "LKT40018194",
+      "hash": "sha256:bd09f084844466d4707c66e6618a966dd287ea37092a108c4ea7c1ecff638be4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
@@ -36,6 +42,9 @@
       "art": "§",
       "nummer": "49",
       "dokumentnummer": "LKT40011382",
+      "hash": "sha256:a11c1197bf708bee32762d41e356602fc87a192d6a36995b0837a690aaabacfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],

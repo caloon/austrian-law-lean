@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LOO40024687",
+      "hash": "sha256:d99a4a98be80e6747bec287a8bbde2a4c7d782b20954bf1f908303a269d73871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/OoeStrG/Bauabstand.lean"
       ],
@@ -24,6 +27,9 @@
       "art": "§",
       "nummer": "18",
       "dokumentnummer": "LOO40024696",
+      "hash": "sha256:56fdc72c395b5890e1000b7c324cc06f00c9d591cbcff617444cb2a93585704b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/OoeStrG/Bauabstand.lean"
       ],
@@ -36,6 +42,9 @@
       "art": "§",
       "nummer": "40a",
       "dokumentnummer": "LOO40008793",
+      "hash": "sha256:c7d569e47ddcdcf7e2ff9e2de6c27bcabc85332beb0c2c8fa388e67121829d64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/OoeStrG/Bauabstand.lean"
       ],

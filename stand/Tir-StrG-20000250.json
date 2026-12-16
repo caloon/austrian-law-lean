@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LTI40050623",
+      "hash": "sha256:0e533e2681ceca80a64d2e18cb169cbe4668cee93cc21a5d4fe20eadb4a3cc0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/TirStrG/Bauabstand.lean"
       ],
@@ -24,6 +27,9 @@
       "art": "§",
       "nummer": "49",
       "dokumentnummer": "LTI40050630",
+      "hash": "sha256:933224dec0c7154f617c5eb87d3591a5a65bfbdd88abbb20236cae1bd41b1ca7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/TirStrG/Bauabstand.lean"
       ],
