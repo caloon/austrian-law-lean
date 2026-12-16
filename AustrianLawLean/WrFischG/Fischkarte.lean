@@ -40,7 +40,8 @@ namespace AustrianLawLean.WrFischG
 
 /-- § 27 Abs 2: Unmündigen von 6 bis unter 14 Jahren darf das Fischen unter Aufsicht gestattet werden (Lesart
 der Obergrenze, siehe Dateikopf). `gestattet` (Tatsache): ein Fischereiausübungsberechtigter nach § 27 Abs 1 hat es
-gestattet; `aufsicht` (Tatsache): volljährige, zur Fischerei berechtigte Aufsichtsperson. Ohne Voreinstellung. -/
+gestattet; `aufsicht` (Tatsache): volljährige, zur Fischerei berechtigte Aufsichtsperson. Ohne Voreinstellung.
+`false` heißt nur: § 27 Abs 2 greift nicht; ob die Person nach Abs 1 oder § 27a fischen darf, sagt das Modell nicht. -/
 def unmuendigFischenGestattet (alter : Nat) (gestattet aufsicht : Bool) : Bool :=
   decide (6 ≤ alter) && decide (alter < 14) && gestattet && aufsicht
 

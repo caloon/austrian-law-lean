@@ -33,11 +33,16 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   § 27 lit b verweigert nur den Antrag *ohne* Zustimmung; mit Zustimmung greift die Verweigerung nicht. Das Modell
   prüft nur die Altersgrenze und die Zustimmung; die übrigen Voraussetzungen der Ausstellung (§ 26) sind nicht geprüft.
 * **Aufsichtsfischen (`aufsichtsFischenZulaessig`):** Ab 7 Jahren fischt ein Kind mit Aufsicht ohne eigene Karte
-  (§ 25 Abs 2: die Aufsichtsperson muss Karte und Erlaubnisschein haben), ab 10 nur mit eigener Karte (§ 25 Abs 2a: die
+  (§ 25 Abs 2: die Aufsichtsperson muss voll handlungsfähig sein sowie Karte und Erlaubnisschein haben), ab 10 nur mit eigener Karte (§ 25 Abs 2a: die
   Aufsichtsperson muss nur voll handlungsfähig sein). Unter 7 regelt das Gesetz nichts (`none`); ab 14 greift
   § 25 Abs 1 (eigene Karte), das Modell gibt dafür `none` zurück.
   **Lesart:** Das Gesetz sagt „bis zum vollendeten 10. Lebensjahr“ nicht ausdrücklich; die Altersgrenzen 7, 10, 14
   werden als `alter < X` gelesen, wie bei § 27 lit a.
+
+## Nicht modelliert
+
+* § 25 Abs 2b (Fischen in Begleitung bei Behinderung ohne Karte), § 25 Abs 3 (Mitführen der Karte), § 26 Abs 3 bis 9
+  (Verlässlichkeit, fachliche Eignung, Zuständigkeit, Abgabe), § 27 ab lit c, § 30 (Gastkarte) und Schonzeiten (§ 34).
 -/
 
 -- Modultabelle: K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefung`, `aufsichtsFischenZulaessig`
@@ -91,18 +96,19 @@ example : kartePruefung 15 false = .nichtVerweigert := by decide
 
 /-- Aufsichtsfischen nach § 25 Abs 2 (7 bis unter 10, ohne eigene Karte) und Abs 2a (10 bis unter 14, mit eigener Karte).
 `erlaubnisschein`, `aufsichtsperson` (Karte und Erlaubnisschein, nur Abs 2), `aufsichtHandlungsfaehig` (voll
-handlungsfähig, nur Abs 2a) und `eigeneKarte` sind Tatsachen ohne Voreinstellung. `none` heißt: das Gesetz regelt
+handlungsfähig, Abs 2 und Abs 2a) und `eigeneKarte` sind Tatsachen ohne Voreinstellung. `none` heißt: das Gesetz regelt
 diese Lage nicht (unter 7) oder nicht in diesem Paragraphen (ab 14). -/
 def aufsichtsFischenZulaessig (alter : Nat) (erlaubnisschein aufsichtsperson aufsichtHandlungsfaehig eigeneKarte : Bool) :
     Option Bool :=
   if alter < 7 then none
-  else if alter < 10 then some (erlaubnisschein && aufsichtsperson)
+  else if alter < 10 then some (erlaubnisschein && aufsichtsperson && aufsichtHandlungsfaehig)
   else if alter < 14 then some (eigeneKarte && erlaubnisschein && aufsichtHandlungsfaehig)
   else none
 
-/-- § 25 Abs 2 bis unter 10: ohne Karte, wenn Kind und Aufsichtsperson die Voraussetzungen erfüllen. -/
+/-- § 25 Abs 2 bis unter 10: ohne Karte, wenn das Kind einen Erlaubnisschein hat und die Aufsichtsperson voll handlungsfähig
+ist sowie Karte und Erlaubnisschein hat. -/
 theorem aufsichtsFischenZulaessig_sieben_bis_neun (alter : Nat) (e a h k : Bool) (h1 : 7 ≤ alter) (h2 : alter < 10) :
-    aufsichtsFischenZulaessig alter e a h k = some (e && a) := by
+    aufsichtsFischenZulaessig alter e a h k = some (e && a && h) := by
   have h3 : ¬ alter < 7 := by omega
   simp [aufsichtsFischenZulaessig, h3, h2]
 
@@ -120,6 +126,7 @@ theorem aufsichtsFischenZulaessig_unter_sieben (alter : Nat) (e a ha k : Bool) (
 
 example : aufsichtsFischenZulaessig 8 true true true false = some true := by decide
 example : aufsichtsFischenZulaessig 8 false true true false = some false := by decide
+example : aufsichtsFischenZulaessig 8 true true false false = some false := by decide
 example : aufsichtsFischenZulaessig 12 true true true false = some false := by decide
 example : aufsichtsFischenZulaessig 12 true true true true = some true := by decide
 example : aufsichtsFischenZulaessig 5 true true true true = none := by decide

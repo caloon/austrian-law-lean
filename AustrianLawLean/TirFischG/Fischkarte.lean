@@ -34,13 +34,25 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   psychischer Einschränkung nach lit b) dürfen mit schriftlicher Zustimmung des Fischereiausübungsberechtigten ohne
   die Voraussetzungen nach § 28 Abs 1 fischen, wenn sie von einer Person begleitet werden, die rechtmäßig fischt.
   Das Modell erfasst nur die Ausstellung der Karte, nicht diese Begleitregel.
+
+**Lesart:** `true` heißt nur: die in § 16 Abs 2 und § 18 Abs 1 geprüften Voraussetzungen liegen vor; Zuständigkeit
+(§ 16 Abs 1), Nachweis (§ 16 Abs 3) und Antrag sind nicht geprüft. `versagungsgrund` meint einen Grund, der nach § 18
+Abs 1 tatsächlich zur Versagung führt, also einschließlich der Bemessung der Dauer und der Ausnahme im letzten Satz
+des Abs 1; diese Bewertung nimmt das Modell nicht vor.
+
+## Nicht modelliert
+
+* § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
+  Prüfung); § 18 Abs 1 letzter Satz bis Abs 3 (Dauer und Ausnahme der Versagung, Einziehung); § 28 (Begleitfischen);
+  § 32 (Schonzeiten und Brittelmaße, Verordnung).
 -/
 
 -- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteAusstellbar`
 
 namespace AustrianLawLean.TirFischG
 
-/-- § 16 Abs 2 und § 18 Abs 1: die Tiroler Fischerkarte setzt das vollendete 14. Lebensjahr und fachliche Eignung voraus;
+/-- § 16 Abs 2 und § 18 Abs 1: `true` heißt, dass die hier geprüften Voraussetzungen vorliegen (nicht: dass die Karte
+ausgestellt wird; Zuständigkeit, Nachweis und Antrag sind nicht geprüft). Die Tiroler Fischerkarte setzt das vollendete 14. Lebensjahr und fachliche Eignung voraus;
 `versagungsgrund` (§ 18 Abs 1, Tatsache) verhindert die Ausstellung trotz Voraussetzungen. `alter` in vollendeten Jahren. -/
 def tirolKarteAusstellbar (alter : Nat) (geeignet versagungsgrund : Bool) : Bool :=
   decide (14 ≤ alter) && geeignet && !versagungsgrund

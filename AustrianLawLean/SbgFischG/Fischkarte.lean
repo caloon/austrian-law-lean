@@ -36,6 +36,16 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   Bewirtschafters. Das Modell übernimmt diese Berechtigung als Tatsache (`berechtigt`).
 * **Jahresfischerkarte (§ 16 Abs 3):** Alle vier Voraussetzungen lit a bis d sind als Tatsachen (`geeignet`,
   `verlaesslich`, `umlage`) und Alter eingegeben; das Modell prüft nicht, ob sie zutreffen.
+
+**Lesart:** „bis zum vollendeten 15. Lebensjahr“ (§ 15 Abs 3 Z 1) wird als `alter < 15` gelesen, „das 12. Lebensjahr
+vollendet haben“ (§ 16 Abs 3 lit a) als `12 ≤ alter`; für die erste Formulierung gibt das Gesetz die Grenze nicht
+ausdrücklich an.
+
+## Nicht modelliert
+
+* § 15 Abs 2 (Erlaubnis des Bewirtschafters), Abs 3 Z 2 (Behinderung) und Z 3 (Ausbildung), Abs 4 (Mitführen), Abs 5
+  (Elektrobefischung); § 16 Abs 1 Z 2 und 3, Abs 4 und 5 (Gastfischerkarten, ab 12); § 17 bis § 20 (Eignung, Prüfung,
+  Verlängerung, Entziehung); § 21 (Schonzeiten und Mindestlängen, Verordnung).
 -/
 
 -- Modultabelle: Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteAusstellbar`

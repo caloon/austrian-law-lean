@@ -32,14 +32,23 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   Erlaubnisse (nicht länger als zwei Wochen) verlangen nach dem Wortlaut dieses Satzes keinen Ausweis.
 * **Fachliche Eignung als Tatsache:** Das Modell übernimmt, ob der Ausweis vorliegt, als Parameter; ob er
   rechtmäßig ausgestellt wurde, wird nicht geprüft. Die Ausnahme für Personen mit Behinderung (§ 12 Abs 2 Satz 2)
-  ist nicht modelliert.
+  ist nicht modelliert: für Personen mit Behinderung kann eine Erlaubnis über zwei Wochen auch ohne Ausweis zulässig
+  sein (nur in Begleitung einer fachlich geeigneten Person), das Modell gibt dort `false`. Ob eine Verordnung nach
+  § 12 Abs 6 weitere Voraussetzungen stellt, ist nicht geprüft; `true` heißt nur, dass § 12 Abs 2 Satz 1 und 3 nicht
+  entgegenstehen.
+
+## Nicht modelliert
+
+* § 12 Abs 1 und 3 bis 6 (Erlaubnis im Revier, Inhalt, Aufzeichnungen, Mitführen, Verordnung); § 12 Abs 2 Satz 2
+  (Behinderung); § 14 (Ausstellung und Entzug des Fischerausweises, geringere Anforderungen unter 16); § 15
+  (Schonzeiten, Mindestfangmaße, Verordnung).
 -/
 
 -- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Fischerausweis) | `erlaubnisZulaessig`
 
 namespace AustrianLawLean.VbgFischG
 
-/-- § 12 Abs 2 Satz 1 und 3: eine Erlaubnis ist an Personen unter sieben Jahren nie zulässig (Satz 3); eine Erlaubnis
+/-- § 12 Abs 2 Satz 1 und 3 (ohne die Ausnahme für Personen mit Behinderung in Satz 2, die hier fehlt): eine Erlaubnis ist an Personen unter sieben Jahren nie zulässig (Satz 3); eine Erlaubnis
 für mehr als zwei Wochen (`laengerAlsZweiWochen`) braucht den Fischerausweis (Satz 1). `alter` in vollendeten Jahren,
 `fischerausweis` ist eine Tatsache ohne Voreinstellung. -/
 def erlaubnisZulaessig (alter : Nat) (laengerAlsZweiWochen fischerausweis : Bool) : Bool :=
@@ -51,7 +60,8 @@ theorem erlaubnisZulaessig_unter_sieben (alter : Nat) (l f : Bool) (h : alter < 
   have h3 : ¬ 7 ≤ alter := by omega
   simp [erlaubnisZulaessig, h3]
 
-/-- § 12 Abs 2 Satz 1: eine Erlaubnis für länger als zwei Wochen ohne Ausweis ist unzulässig (ab sieben). -/
+/-- § 12 Abs 2 Satz 1: eine Erlaubnis für länger als zwei Wochen ohne Ausweis ist unzulässig (ab sieben), außer für Personen
+mit Behinderung nach Satz 2, die das Modell nicht kennt. -/
 theorem erlaubnisZulaessig_lang_ohne_ausweis (alter : Nat) (h : 7 ≤ alter) :
     erlaubnisZulaessig alter true false = false := by
   simp [erlaubnisZulaessig, h]
