@@ -1,0 +1,58 @@
+---
+// Grafik einer Gesetzesgruppe aus den Titeln (tools/gesetzesgruppen.py, `grafik_*`): Raster Jahr × Monat, Jahresleiste oder Balken.
+// Statisches HTML und CSS ohne Skript und fremde Dateien; Farben aus den Karten-Variablen (site/style.css, light-dark). Farbe ist nie
+// die einzige Information: Jedes Feld und jeder Balken trägt seine Zahl als Text, Lücken sind gestrichelt und als „kein Eintrag“
+// beschriftet, und was sich nicht lesen ließ („ohne“), steht als Liste mit Link zur Tabelle. Jede Zahl, die auf einen Eintrag zeigt,
+// verlinkt dessen Zeile in der Tabelle der Seite (`#z<Nr>`).
+interface Zellen { n: number; zeilen: number[]; status: 'da' | 'luecke' | 'aussen' }
+interface Ohne { zeile: number; grund: string }
+interface Eintrag { label: string; n: number; zeilen: number[] }
+interface Props {
+  grafik: {
+    art: 'raster' | 'leiste' | 'balken'; titel: string; was: string; text: string[];
+    raster: { spalten: string[]; monate: string[]; ohne: Ohne[]; zeilen: { label: string; zellen: Zellen[] }[] } | null;
+    leiste: { ohne: Ohne[]; punkte: Eintrag[] } | null;
+    tafeln: { titel: string; hinweis: string; ohne: Ohne[]; eintraege: Eintrag[] }[];
+  };
+  einheit: [string, string];
+  zeilen: { titel: string }[];
+}
+const { grafik, einheit, zeilen } = Astro.props;
+const [eine, viele] = einheit;
+const wort = (n: number) => `${n} ${n === 1 ? eine : viele}`;
+const ZEIGE = 15;  // so viele Balken je Tafel stehen offen, der Rest in „weitere“
+const breite = (n: number, alle: Eintrag[]) => `${((100 * n) / Math.max(1, ...alle.map((e) => e.n))).toFixed(1)}%`;
+const ohneListe = grafik.raster?.ohne ?? grafik.leiste?.ohne ?? [];
+---
+<figure class="gruppen-grafik">
+<p class="karte-hinweis"><b>Was die Grafik zeigt:</b> {grafik.was} Sie <b>zählt Titel</b> im RIS-Datensatz (geltende Fassung am Stichtag der Seite) und ist keine Aussage darüber, welche {viele} heute gelten. Alle Zahlen stehen auch als Text; jede Zahl, die auf einen einzelnen Eintrag führt, ist ein Link zu seiner Zeile in der Tabelle.</p>
+{grafik.text.map((t) => <p>{t}</p>)}
+{grafik.raster && <div class="table-wrap"><table class="raster">
+<caption>Zeile: Jahr, Spalte: Monat; Zahl im Feld: {viele} dieses Monats; „–“: Monat ohne Eintrag zwischen dem ersten und dem letzten.</caption>
+<thead><tr><th scope="col">Jahr</th>{grafik.raster.spalten.map((m, i) => <th scope="col"><abbr title={grafik.raster!.monate[i]}>{m}</abbr></th>)}</tr></thead>
+<tbody>{grafik.raster.zeilen.map((r) => <tr><th scope="row">{r.label}</th>{r.zellen.map((c, i) => {
+  const monat = `${grafik.raster!.monate[i]} ${r.label}`;
+  return c.status === 'da'
+    ? <td class={c.n > 1 ? 'da mehrfach' : 'da'}><a href={`#z${c.zeilen[0]}`} aria-label={`${monat}: ${wort(c.n)}`} title={`${monat}: ${wort(c.n)}`}>{c.n}</a></td>
+    : c.status === 'luecke'
+      ? <td class="luecke"><span aria-label={`${monat}: kein Eintrag`} title={`${monat}: kein Eintrag`}>–</span></td>
+      : <td class="aussen"></td>;
+})}</tr>)}</tbody></table></div>}
+{grafik.leiste && <ol class="leiste" aria-label={grafik.titel}>{grafik.leiste.punkte.map((p) =>
+  p.n > 0
+    ? <li class="da"><a href={`#z${p.zeilen[0]}`} aria-label={`${p.label}: ${wort(p.n)}`} title={`${p.label}: ${wort(p.n)}`}>{p.label}</a></li>
+    : <li class="luecke"><span aria-label={`${p.label}: kein Eintrag`} title={`${p.label}: kein Eintrag`}>{p.label}</span></li>)}</ol>}
+{grafik.tafeln.map((t) => <section class="balken-tafel">
+<h3>{t.titel}</h3>
+{t.hinweis && <p class="quelle">{t.hinweis}</p>}
+<ul class="gruppen-balken">{t.eintraege.slice(0, ZEIGE).map((e) =>
+  <li><span class="name">{e.n === 1 ? <a href={`#z${e.zeilen[0]}`}>{e.label}</a> : e.label}</span><span class="spur" aria-hidden="true"><i style={`width:${breite(e.n, t.eintraege)}`}></i></span><span class="zahl">{e.n}</span></li>)}</ul>
+{t.eintraege.length > ZEIGE && <details><summary>{t.eintraege.length - ZEIGE} weitere</summary>
+<ul class="gruppen-balken">{t.eintraege.slice(ZEIGE).map((e) =>
+  <li><span class="name">{e.n === 1 ? <a href={`#z${e.zeilen[0]}`}>{e.label}</a> : e.label}</span><span class="spur" aria-hidden="true"><i style={`width:${breite(e.n, t.eintraege)}`}></i></span><span class="zahl">{e.n}</span></li>)}</ul></details>}
+{t.ohne.length > 0 && <details><summary>{wort(t.ohne.length)} ohne Wert in dieser Auswertung ({[...new Set(t.ohne.map((o) => o.grund))].join('; ')})</summary>
+<ul>{t.ohne.map((o) => <li><a class="ris" href={`#z${o.zeile}`}>{zeilen[o.zeile]!.titel}</a></li>)}</ul></details>}
+</section>)}
+{ohneListe.length > 0 && <details open><summary>{wort(ohneListe.length)} ohne lesbaren Wert im Titel (nicht in der Grafik)</summary>
+<ul>{ohneListe.map((o) => <li><a class="ris" href={`#z${o.zeile}`}>{zeilen[o.zeile]!.titel}</a>: {o.grund}</li>)}</ul></details>}
+</figure>

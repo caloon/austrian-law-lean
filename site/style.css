@@ -546,6 +546,33 @@ table.sortierbar thead th { white-space: nowrap; }
 .karte-info ul { margin: .3rem 0 0; padding-left: 1.2rem; }
 .karte-hinweis { padding: .6rem .9rem; border-left: 4px solid var(--accent); background: var(--code-bg); }
 
+/* Grafiken der Gruppen (web/src/components/GruppenGrafik.astro): Raster, Leiste und Balken in den Blautönen der Karte */
+.gruppen-grafik { margin: 1rem 0 1.5rem; }
+.gruppen-grafik h3 { margin: 1.2rem 0 .3rem; font: 650 1.05rem var(--sans); }
+.gruppen-grafik table.raster { border-collapse: separate; border-spacing: 2px; width: auto; font: .9rem var(--sans); }
+.gruppen-grafik table.raster caption { caption-side: bottom; padding-top: .4rem; text-align: left; color: var(--muted); }
+.gruppen-grafik table.raster th { min-width: 0; padding: .1rem .3rem; font-weight: 600; text-align: center; border: 0; background: none; }
+.gruppen-grafik table.raster th[scope=row] { text-align: right; }
+.gruppen-grafik table.raster td { min-width: 0; width: 2.1rem; padding: 0; text-align: center; border: 1px solid transparent; border-radius: 3px; }
+.gruppen-grafik table.raster td.da, .gruppen-grafik .leiste li.da { background: var(--karte-2); color: var(--fg); }
+.gruppen-grafik table.raster td.mehrfach { font-weight: 800; border: 2px solid var(--accent); }
+.gruppen-grafik table.raster td a, .gruppen-grafik table.raster td span { display: block; padding: .15rem .1rem; color: inherit; text-decoration: none; }
+.gruppen-grafik table.raster td.da a:hover, .gruppen-grafik .leiste li a:hover, .gruppen-grafik table.raster td.da a:focus-visible { text-decoration: underline; }
+.gruppen-grafik table.raster td.luecke, .gruppen-grafik .leiste li.luecke { border: 1px dashed var(--muted); color: var(--muted); background: transparent; }
+.gruppen-grafik table.raster td.aussen { background: transparent; }
+.gruppen-grafik .leiste { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1rem 0; padding: 0; list-style: none; font: .9rem var(--sans); }
+.gruppen-grafik .leiste li { border: 1px solid transparent; border-radius: 3px; }
+.gruppen-grafik .leiste li a, .gruppen-grafik .leiste li span { display: block; padding: .25rem .5rem; color: inherit; text-decoration: none; }
+.gruppen-grafik ul.gruppen-balken { margin: .3rem 0; padding: 0; list-style: none; font: .95rem var(--sans); max-width: 40rem; }
+.gruppen-grafik .gruppen-balken li { display: grid; grid-template-columns: minmax(6rem, 14rem) 1fr 3rem; align-items: center; gap: .6rem; padding: .12rem 0; }
+.gruppen-grafik .gruppen-balken .name { overflow-wrap: anywhere; }
+.gruppen-grafik .gruppen-balken .spur { display: block; height: .8rem; background: var(--karte-0); border-radius: 3px; overflow: hidden; }
+.gruppen-grafik .gruppen-balken .spur i { display: block; height: 100%; min-width: 2px; background: var(--karte-4); }
+.gruppen-grafik .gruppen-balken .zahl { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+.gruppen-grafik details { margin: .4rem 0; font-family: var(--sans); }
+.gruppen-grafik details summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 34rem) { .gruppen-grafik .gruppen-balken li { grid-template-columns: minmax(5rem, 9rem) 1fr 2.4rem; } }
+
 /* Unterseiten der Befunde (site/build.py, befund_bausteine): Erklärung oben, Wortlaut aus dem Kopf des Moduls, Lean-Code */
 .befund-was { margin: 1rem 0; padding: .45rem 1rem; border-left: 4px solid var(--accent); background: var(--code-bg);
   border-radius: 4px; font-family: var(--sans); font-size: .95rem; }

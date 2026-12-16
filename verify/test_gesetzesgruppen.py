@@ -8,7 +8,9 @@ Geprüft wird: die Regel einer Gruppe (Titelmuster, Typ, Rechtskreis, Ausnahmen,
 `site/umfang.json` höchstens einer Gruppe angehört und eine doppelte Zuordnung den Bau abbricht; die Zählungen der Seiten
 gegen `site/umfang.json` (unabhängig nachgezählt) und dass die Summen der Umfangskarte gleich bleiben; dass Gesetze mit
 Lean-Modulen in der Liste aller Gesetze einzeln bleiben; die Orte aus den Titeln der Notarstellen-Verordnungen und ihre
-Zuordnung zu Gemeinde und Bundesland (Wiener Bezirke zu Wien, nichts geraten); und die Karte (Stufen, Zahlen je Land).
+Zuordnung zu Gemeinde und Bundesland (Wiener Bezirke zu Wien, nichts geraten); die Karte (Stufen, Zahlen je Land); und die Grafiken
+(Monat, Jahr, Straße, Gemeinden, Grad, Nennwert, VfGH-Art aus den Titeln: echte Beispiele und Grenzfälle, nichts geraten, jede
+Verordnung zählt genau einmal, Lücken stimmen).
 """
 from __future__ import annotations
 
@@ -198,6 +200,263 @@ class Karte(unittest.TestCase):
         self.assertEqual(sorted(l["name"] for l in GEO["laender"]), sorted(GEO["land_nach_ziffer"].values()))
         self.assertLess(sum(len(l["d"]) for l in GEO["laender"]), 30000, "Grenzen stark vereinfacht")
         self.assertEqual(GEO["gemeinden"]["Wien-Döbling"][0][0][0], "9")
+
+
+class Titelparser(unittest.TestCase):
+    """Die Auswertungen der Grafiken lesen nur, was im Titel eindeutig steht (echte Titel aus site/umfang.json und
+    site/gruppen-titel.json, dazu Grenzfälle)."""
+
+    def test_kaufkraft_monat(self) -> None:
+        f = gg.kaufkraft_monat
+        pre = "Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen"
+        self.assertEqual(f(pre + " - April 2010"), (2010, 4))
+        self.assertEqual(f(pre + "  - Oktober 2017"), (2017, 10), "doppeltes Leerzeichen")
+        self.assertEqual(f(pre + " für im Ausland verwendete Beamte  und Vertragsbedienstete des Bundes – Jänner 2022 "), (2022, 1))
+        self.assertEqual(f(pre + " - Januar 2022"), (2022, 1), "Januar wie Jänner")
+        self.assertIsNone(f(pre + " für im Ausland verwen"), "abgeschnitten: kein Monat, nicht geraten")
+        self.assertIsNone(f(pre + " - Mai"), "ohne Jahr")
+        self.assertIsNone(f(pre + " - Smarch 2010"))
+
+    def test_rechnungsabschluss(self) -> None:
+        f = gg.rechnungsabschluss_jahr
+        self.assertEqual(f("Genehmigung des Bundesrechnungsabschlusses für das Jahr 1993"), 1993)
+        self.assertIsNone(f("Genehmigung des Bundesrechnungsabschlusses für die Jahre 1993 und 1994"))
+        self.assertIsNone(f("Genehmigung des Bundesrechnungsabschlusses"))
+
+    def test_jahr_im_titel(self) -> None:
+        f = gg.jahr_im_titel
+        self.assertEqual(f("Section Control-Messstreckenverordnung A 9 Schartnerkogeltunnel 2023"), 2023)
+        self.assertEqual(f("Section Control-Messstreckenverordnung A 4 Knoten Prater 2026 Phase 4"), 2026, "„Phase 4“ ist kein Jahr")
+        self.assertIsNone(f("Section Control-Messstreckenverordnung Tunnel Donnersberg 2018-2019"), "zwei Jahre: nicht geraten")
+        self.assertIsNone(f("Section Control-Messstreckenverordnung Ybbs"))
+
+    def test_strassen(self) -> None:
+        f = gg.strassen_im_titel
+        self.assertEqual(f("Bestimmung des Straßenverlaufes der A 2 Süd Autobahn – Anschlußstelle Velden/West"), ["A 2"])
+        self.assertEqual(f("Bestimmung des Straßenverlaufes der A4 Ost Autobahn im Bereich der Gemeinden X"), ["A 4"], "A4 wie A 4")
+        self.assertEqual(f("… der B 3 Donau Straße und der B 227 Donaukanal Straße im Bereich …"), ["B 3", "B 227"])
+        self.assertEqual(f("… der A 2 Süd Autobahn – Anschlußstelle Wolfsberg/Nord und der B 70 b Packer Straße"), ["A 2", "B 70b"])
+        self.assertEqual(f("… der B 61a Pullendorfer Straße"), ["B 61a"])
+        self.assertEqual(f("… Knoten Eibesbrunn A 5/S 1/B 7 im Bereich …"), ["A 5", "S 1", "B 7"])
+        self.assertEqual(f("Section Control-Messstreckenverordnung II Generalerneuerung 2016 A 4"), ["A 4"])
+        self.assertEqual(f("Section Control-Messstreckenverordnung Plabutschtunnel"), [], "keine Straße im Titel")
+        self.assertEqual(f("Phase 4 des Bauvorhabens"), [], "„Phase 4“ ist keine Straße")
+        self.assertEqual(sorted(["B 1", "A 10", "S 2", "A 2", "L 209"], key=gg.strassen_schluessel),
+                         ["A 2", "A 10", "S 2", "B 1", "L 209"])
+
+    def test_strassen_orte(self) -> None:
+        f = gg.strassen_orte
+        self.assertEqual(f("Bestimmung des Straßenverlaufes der A 11 Karawanken Autobahn im Bereich der Stadt Villach"), (["Villach"], False))
+        self.assertEqual(f("… der B 81 Bleiburger Straße im Bereich der Gemeinden Eberndorf und Globasnitz"), (["Eberndorf", "Globasnitz"], False))
+        lang = ("… der A 4 Ost Autobahn im Bereich der Gemeinden Fischamend, Haslau-Maria Ellend, Enzersdorf an der Fischa "
+                "und Göttlesbrunn-Arbesthal")
+        self.assertEqual(f(lang)[0], ["Fischamend", "Haslau-Maria Ellend", "Enzersdorf an der Fischa", "Göttlesbrunn-Arbesthal"])
+        self.assertTrue(f(lang)[1], "ab 100 Zeichen gilt der Titel als möglicherweise abgeschnitten (nur ohne vollen Titel relevant)")
+        self.assertEqual(f("… der A 2 Süd Autobahn im Bereich der Stadtgemeinde Völkermarkt"), (["Völkermarkt"], False))
+        self.assertEqual(f("… der S 31 Burgenland Schnellstraße im Bereich der Freistadt Eisenstadt"), (["Eisenstadt"], False))
+        self.assertEqual(f("… der A 23 Südosttangente Wien im Bereich der Stadt Wien"), (["Wien"], False))
+        self.assertEqual(f("… der A 2 Süd Autobahn – Anschlußstelle Gailtal"), ([], False), "kein Bereich im Titel")
+        self.assertEqual(f("Bestimmung des Straßenverlaufes der B 50, Änderung des Straßenverlaufes der L 209 und Verlängerung d"), ([], False))
+
+    def test_strassen_orte_nicht_geraten(self) -> None:
+        orte = gg.Orte(GEO)
+        self.assertIsNone(orte.suchen("Keniaten in Tirol")[0], "Schreibfehler im RIS-Titel wird nicht korrigiert")
+        self.assertIsNotNone(orte.suchen("Villach")[0])
+        self.assertEqual(orte.suchen("Wien")[0]["land"], "Wien")
+
+    def test_grad(self) -> None:
+        f = gg.grad_art
+        self.assertEqual(f("Akademischer Grad „Master of Science“, Universitätslehrgang „Nursing Science“"), "Master of Science")
+        self.assertEqual(f("Akademischer Grad „Master of Science (Orale Chirurgie)“, Universitätslehrgang „Orale Chirurgie“"), "Master of Science")
+        self.assertEqual(f("Akademischer Grad „Master of Advanced Studies (Organisationsentwicklung in Dienstleistungsunternehme"),
+                         "Master of Advanced Studies", "abgeschnitten, aber der Grad steht davor")
+        self.assertEqual(f("Akademischer Grad und Universitätslehrgang „Master of Fine Arts in New Media“ der Donau-Universität"),
+                         "Master of Fine Arts in New Media")
+        self.assertEqual(f("Akademischer Grad „Master of Science“ – „MSc“, Universitätslehrgang „Interdisziplinäre Zahnmedizin“"), "Master of Science")
+        self.assertIsNone(f("Akademischer Grad „Master of Science, Universitätslehrgang „Nachhaltiger Urbanismus (MSc)“"),
+                          "Anführungszeichen im RIS-Titel falsch gesetzt: nicht geraten")
+
+    def test_nennwert(self) -> None:
+        f = gg.nennwert
+        self.assertEqual(f("Ausgabe von Scheidemünzen zu 500 Schilling „100 Jahre Wiener Rathaus“"), ("Schilling", 500))
+        self.assertEqual(f("Ausgabe von Scheidemünzen zu 10 Groschen"), ("Groschen", 10))
+        self.assertEqual(f("Ausgabe von Scheidemünzen zu 50 Schilling  „WIG 74 – Wiener Internationale Gartenschau 1974“"), ("Schilling", 50))
+        self.assertIsNone(f("Ausgabe von Scheidemünzen"))
+
+    def test_vfgh(self) -> None:
+        a, w = gg.vfgh_art, gg.vfgh_wortlaut
+        self.assertEqual(a("Kompetenzfeststellung durch den VfGH"), "Kompetenzfeststellung")
+        self.assertEqual(a("VfGH - Aufhebung des § 2 Abs. 1 erster Satz der Verordnung der Gemeinde Jois"), "Aufhebung")
+        self.assertEqual(a("VfGH-Aufhebung Erlaß d. BMLv"), "Aufhebung")
+        self.assertEqual(a("VfGH-Ausspruch, dass § 135a des Allgemeinen Sozialversicherungsgesetzes verfassungswidrig war"), "Ausspruch")
+        self.assertEqual(a("VfGH-Feststellung einer Verfassungswidrigkeit"), "Feststellung")
+        self.assertEqual(a("VfGH-elektronischer Verkehr-Geschäftsordnung"), "andere")
+        self.assertEqual(a("VfGH - teilweise Aufhebung der Verordnungen der Marktgemeinde Podersdorf am See"), "andere")
+        self.assertEqual(w("VfGH-Ausspruch, dass § 135a des ASVG verfassungswidrig war"), "verfassungswidrig")
+        self.assertEqual(w("VfGH-Feststellung einer Gesetzwidrigkeit"), "gesetzwidrig")
+        self.assertEqual(w("VfGH-Ausspruch, dass die Verordnung gesetzwidrig und § 4 verfassungswidrig war"), "verfassungswidrig und gesetzwidrig")
+        self.assertEqual(w("VfGH-Ausspruch, dass Wortfolgen in § 2 Abs. 1 der Verordnung für die befristete Beschäftigung von Au"), "nicht im Titel")
+
+
+class Grafiken(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.daten = {d["id"]: d for d in gg.alle_daten()}
+
+    def test_jede_grafik_bekannt_und_nur_wo_sinnvoll(self) -> None:
+        mit = {i for i, d in self.daten.items() if d["grafik"]}
+        self.assertEqual(mit, {"kaufkraftausgleichszulagen", "bundesrechnungsabschluesse", "section-control", "strassenverlauf",
+                               "akademische-grade", "scheidemuenzen", "vfgh-kundmachungen"})
+        for i in ("notare", "gemeindewappen-noe"):
+            self.assertIsNone(self.daten[i]["grafik"], "die Karten von Notarstellen und Gemeindewappen bleiben, wie sie sind")
+        for i in ("adr-kundmachungen", "embleme"):
+            self.assertIsNone(self.daten[i]["grafik"], "bewusst keine Grafik")
+            self.assertIsNone(self.daten[i]["karte"])
+
+    def test_unbekannte_grafik_bricht_ab(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "site").mkdir()
+            (Path(t) / "site" / "gesetzesgruppen.json").write_text(json.dumps({"gruppen": [
+                {"id": "x", "regel": {"titel": "x"}, "grafik": "gibt-es-nicht"}]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                gg.laden(Path(t))
+
+    def test_zeilen_zeigen_auf_gueltige_eintraege(self) -> None:
+        """Jeder Index in einer Grafik zeigt auf eine Zeile der Tabelle, und die Zahl stimmt mit den Zeilen überein."""
+        for i, d in self.daten.items():
+            g = d["grafik"]
+            if not g:
+                continue
+            n = len(d["zeilen"])
+            eintraege = []
+            if g["raster"]:
+                eintraege += [c for r in g["raster"]["zeilen"] for c in r["zellen"]]
+                eintraege += [{"n": 0, "zeilen": [o["zeile"]]} for o in g["raster"]["ohne"]]
+            if g["leiste"]:
+                eintraege += g["leiste"]["punkte"]
+            for t in g["tafeln"]:
+                eintraege += t["eintraege"]
+            for e in eintraege:
+                self.assertTrue(all(0 <= z < n for z in e["zeilen"]), i)
+                if "n" in e and e.get("status") != "x":
+                    self.assertTrue(e["n"] == len(e["zeilen"]) or e["n"] == 0, i)
+            self.assertTrue(g["was"] and g["titel"], i)
+
+    def test_kaufkraft_raster(self) -> None:
+        d = self.daten["kaufkraftausgleichszulagen"]
+        r = d["grafik"]["raster"]
+        monate = [kaufkraft for kaufkraft in (gg.kaufkraft_monat(z["titel"]) for z in d["zeilen"])]
+        self.assertEqual(r["ohne"], [], "alle Titel tragen einen Monat (volle Titel aus site/gruppen-titel.json)")
+        da = sum(1 for row in r["zeilen"] for c in row["zellen"] if c["status"] == "da")
+        self.assertEqual(da, len(set(monate)), "ein Feld je verschiedenem Monat")
+        self.assertEqual(sum(c["n"] for row in r["zeilen"] for c in row["zellen"]), d["n"], "jede Verordnung zählt genau einmal")
+        luecken = [(row["label"], k + 1) for row in r["zeilen"] for k, c in enumerate(row["zellen"]) if c["status"] == "luecke"]
+        erster, letzter = min(monate), max(monate)
+        soll = [(j, m) for j in range(erster[0], letzter[0] + 1) for m in range(1, 13)
+                if erster <= (j, m) <= letzter and (j, m) not in set(monate)]
+        self.assertEqual([(int(j), m) for j, m in luecken], soll)
+        for row in r["zeilen"]:
+            for k, c in enumerate(row["zellen"]):
+                for i in c["zeilen"]:
+                    self.assertEqual(gg.kaufkraft_monat(d["zeilen"][i]["titel"]), (int(row["label"]), k + 1))
+
+    def test_kaufkraft_luecken_synthetisch(self) -> None:
+        zeilen = [{"titel": f"Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen - {m} 2020"}
+                  for m in ("Jänner", "März", "März", "Mai")]
+        g = gg.grafik_kaufkraft(zeilen)
+        zellen = g["raster"]["zeilen"][0]["zellen"]
+        self.assertEqual([c["status"] for c in zellen], ["da", "luecke", "da", "luecke", "da"] + ["aussen"] * 7)
+        self.assertEqual(zellen[2]["n"], 2)
+        self.assertIn("Monat hat mehr als einen Eintrag", " ".join(g["text"]))
+
+    def test_rechnungsabschluesse_leiste(self) -> None:
+        d = self.daten["bundesrechnungsabschluesse"]
+        p = d["grafik"]["leiste"]["punkte"]
+        jahre = {gg.rechnungsabschluss_jahr(z["titel"]) for z in d["zeilen"]}
+        self.assertEqual([int(x["label"]) for x in p if x["n"]], sorted(jahre))
+        self.assertEqual([x["label"] for x in p if x["n"] == 0], [str(j) for j in range(min(jahre), max(jahre) + 1) if j not in jahre])
+
+    def test_balken_zaehlen_alle(self) -> None:
+        d = self.daten["scheidemuenzen"]
+        t = d["grafik"]["tafeln"][0]
+        self.assertEqual(sum(e["n"] for e in t["eintraege"]) + len(t["ohne"]), d["n"])
+        self.assertEqual([e["label"] for e in t["eintraege"]][:2], ["1 Groschen", "2 Groschen"], "Groschen vor Schilling, nach Wert")
+        d = self.daten["vfgh-kundmachungen"]
+        t = d["grafik"]["tafeln"][0]
+        self.assertEqual(sum(e["n"] for e in t["eintraege"]), d["n"])
+        d = self.daten["akademische-grade"]
+        t = d["grafik"]["tafeln"][0]
+        self.assertEqual(sum(e["n"] for e in t["eintraege"]) + len(t["ohne"]), d["n"])
+
+    def test_section_control_keine_karte(self) -> None:
+        d = self.daten["section-control"]
+        self.assertIsNone(d["karte"])
+        t = d["grafik"]["tafeln"][0]
+        self.assertEqual(sum(e["n"] for e in t["eintraege"]), sum(1 for z in d["zeilen"] if gg.strassen_im_titel(z["titel"])))
+        self.assertEqual(len(t["ohne"]), sum(1 for z in d["zeilen"] if not gg.strassen_im_titel(z["titel"])))
+
+    def test_strassenverlauf_karte_und_balken(self) -> None:
+        d = self.daten["strassenverlauf"]
+        self.assertEqual(d["art"], "strassen")
+        k = d["karte"]
+        for land in k["laender"]:
+            soll = sum(1 for z in d["zeilen"] if any(o["land"] == land["name"] for o in z["orte"]))
+            self.assertEqual(land["n"], soll, land["name"])
+        keys = {n["zeile"] for n in d["nicht_zugeordnet"]}
+        for i, z in enumerate(d["zeilen"]):
+            for o in z["orte"]:
+                self.assertEqual(o["land"] is None, o["gemeinde"] is None)
+                if o["land"] is None:
+                    self.assertIn(i, keys, "was sich nicht zuordnen lässt, steht unter „nicht zugeordnet“")
+        self.assertTrue(any(z["art"] == "A 2" for z in d["zeilen"]))
+        self.assertEqual(d["spalte_art"], "Straße")
+        a, b = d["grafik"]["tafeln"]
+        self.assertTrue(all(e["label"][0] in "AS" for e in a["eintraege"]))
+        self.assertTrue(all(e["label"][0] in "BL" for e in b["eintraege"]))
+
+    def test_volle_titel(self) -> None:
+        voll = gg.volle_titel()
+        self.assertTrue(voll)
+        e = {"kreis": "Bund", "gesetzesnummer": next(k.split("|")[1] for k in voll), "titel": "x" * 100, "typ": "V", "dokumente": 2}
+        t = gg.titel_voll(e, voll)
+        self.assertFalse(t["gekuerzt"])
+        self.assertGreater(len(t["titel"]), 0)
+        e2 = {**e, "gesetzesnummer": "0"}
+        self.assertEqual(gg.titel_voll(e2, voll), e2, "ohne vollen Titel bleibt der Eintrag unverändert")
+        d = self.daten["kaufkraftausgleichszulagen"]
+        self.assertFalse(any(z["gekuerzt"] for z in d["zeilen"]), "alle vollen Titel bekannt")
+        self.assertFalse(any(len(z["titel"]) >= gg.TITEL_MAX and not z["gekuerzt"] for z in self.daten["notare"]["zeilen"]))
+
+
+class VolleTitel(unittest.TestCase):
+    """tools/gruppen_titel.py (offline: nur das Lesen der Antwort und der Cache, kein Abruf)."""
+
+    def test_kurztitel_aus_antwort(self) -> None:
+        import gruppen_titel as gt
+        doc = {"Data": {"Metadaten": {"Bundesrecht": {"Kurztitel": "Festsetzung  von Hundertsätzen – April 2022 ",
+                                                      "BrKons": {"Gesetzesnummer": "20011887"}}}}}
+        self.assertEqual(gt.kurztitel(doc), ("20011887", "Festsetzung von Hundertsätzen – April 2022"))
+        self.assertIsNone(gt.kurztitel({"Data": {"Metadaten": {"Landesrecht": {}}}}), "Landesrecht wird nicht gelesen")
+
+    def test_cache_ohne_abruf(self) -> None:
+        import tempfile
+        import gruppen_titel as gt
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "Wort-2026-01-01-001.json"
+            f.write_text(json.dumps({"treffer": 1, "titel": [["1", "A"]]}), encoding="utf-8")
+            self.assertEqual(gt.seite("Wort", "2026-01-01", 1, Path(t)), (1, [("1", "A")]))
+
+    def test_datei_passt_zu_umfang(self) -> None:
+        voll = gg.volle_titel()
+        nr = {e["gesetzesnummer"]: e["titel"] for e in UMFANG["gesetze"] if e["kreis"] == "Bund"}
+        for k, t in voll.items():
+            kreis, n = k.split("|")
+            self.assertEqual(kreis, "Bund")
+            self.assertIn(n, nr, k)
+            self.assertTrue(t.startswith(nr[n].strip()[:60].split("  ")[0].split(" ")[0]), k)
+            self.assertEqual(t, gg.glatt(t), "keine doppelten Leerzeichen")
+            self.assertGreaterEqual(len(t), len(" ".join(nr[n].split())) - 1, "der volle Titel ist nie kürzer als der gekürzte")
 
 
 if __name__ == "__main__":
