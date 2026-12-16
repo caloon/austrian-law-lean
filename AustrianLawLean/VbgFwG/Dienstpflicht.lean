@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Gesetz über das Feuerpolizeiwesen im Lande Vorarlberg (Feuerpolizeiordnung; Gesetzesnummer 20000264;
 Gesetz selbst, nicht ein ‚Feuerwehrgesetz‘). Gesamtfassung abgerufen am 15. Dezember 2026, letzte Änderung LGBl. Nr. 43/2022.
-§ 15 Abs 1 `LVB40003639` (gültig ab 1. Jänner 2014). § 15 steht im II. Hauptstück („Brandbekämpfung“), die Feuerwehr
+§ 15 Abs 1 `LVB40003639` (gültig ab 1. Jänner 2014). Zitiert, nicht modelliert: § 30 Abs 1 `LVB40003642`, § 36 Abs 3 `LVB40003646` (beide Fassung LGBl.Nr. 44/2013). § 15 steht im II. Hauptstück („Brandbekämpfung“), die Feuerwehr
 selbst im III. Hauptstück.
 
 **§ 15 Abs 1 Feuerpolizeiordnung (Wortlaut):** „Alle in der Gemeinde ständig wohnhaften Männer im Alter von 18 bis
