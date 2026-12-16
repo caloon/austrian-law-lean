@@ -69,6 +69,12 @@ Nicht abgefragt: VwGH und VfGH; gerade zu Meinungsverschiedenheiten über die Zu
 * Der Feiertagskalender ist der des § 7 Abs 2 ARG (`AustrianLawLean.Grundlagen.Fristende.argKalender`); Parteien und Regierungen sind durch Zahlen bezeichnet.
 * Das Auftreten der Meinungsverschiedenheit ist ein bekanntes Datum.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 38 Mutanten, 35 gültig, 35 getötet, 0 überlebt, 3 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `beizuziehen_faelle`, `zugestellt_faelle` (Fallsätze; die Definitionen werden von anderen Sätzen getötet).
+* Definitionen ohne gültigen Mutanten: `beizuziehen`, `zugestelltAnAlle`. Handmutanten: beide GETÖTET.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p36g/t1/satz2: Verweisnorm: Die Bestimmungen dieses Abschnitts (§ 36a bis § 36f) sind „sinngemäß“ anzuwenden; die Prüfungen dieses Moduls (Frist, Parteien, Aufschub, Kosten) sind es ohne eigene Anpassung, die sinngemäße Übertragung auf die politische Partei (Rechtsträger, Gebarung) ist nicht ausgearbeitet

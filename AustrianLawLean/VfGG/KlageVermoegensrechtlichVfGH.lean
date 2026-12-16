@@ -53,6 +53,13 @@ Nicht abgefragt: VwGH und VfGH. Die Rechtsprechung des OGH zur Abgrenzung des Ar
 * Tageszahlen zählen fortlaufend; die Rechnung des Fristendes (Verschiebung auf einen Werktag) steht in `AustrianLawLean.VfGG.FristberechnungVfGH`, hier nicht benötigt.
 * Das Ende der Gegenschriftfrist ist eine Eingabe (Tageszahl).
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 31 Mutanten, 31 gültig, 30 getötet, 1 überlebt, 0 ungültig.
+* Überlebender: `feststellungsklageZulaessig`, Vertauschen der Argumente von `Wertung.und`: gleichwertig, die Kleene-Verknüpfung ist kommutativ.
+* Sätze ohne brechenden Mutanten: `verlaengerung_zustimmung_unerheblich` (Unerheblichkeit) und `verlaengerung_faelle` (Fallsatz).
+* Definition ohne gültigen Mutanten: `verlaengerungMoeglich`. Handmutant: GETÖTET.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p39/abs2: Befugnis des Gerichtshofes („kann“) ohne Voraussetzung und ohne Mindestfrist („innerhalb zu bestimmender Fristen“); Rechenregel gibt es nicht

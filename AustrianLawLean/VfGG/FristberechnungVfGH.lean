@@ -61,6 +61,13 @@ Berechnung von Fristen nach § 35 VfGG und zur Frage, welche Fristregel dort gil
 * Die Rechnung gilt für Tageszahlen ab 2000 (`Grundlagen.Datum.toTag`). Der Feiertagskalender ist der des § 7 Abs 2 ARG (`Grundlagen.Fristende.argKalender`); Landesfeiertage zählen nicht.
 * Die Ereignistage sind Eingaben des Aufrufers (Zustellung, Kenntnis, Auftreten).
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 18 Mutanten, 14 gültig, 13 getötet, 1 überlebt, 4 ungültig (Fehler in einer Definition).
+* Überlebender: `verschiebeEnde`, `Regel.zpo126.verschiebe k false t` zu `… true t`: gleichwertig, bewiesen in `zpo126_unabhaengig_von_karfreitagsannahme` (die ZPO-Regel kennt den Karfreitag ausdrücklich, die Karfreitag-Annahme spielt keine Rolle).
+* Sätze ohne brechenden Mutanten: `zpo126_unabhaengig_von_karfreitagsannahme` (derselbe Grund), `verschiebeEnde_nie_frueher` und `postlauf_unerheblich` (Strukturbeweise bzw. Unerheblichkeit: das Feld kommt in der Definition nicht vor).
+* Definitionen ohne gültigen Mutanten: `monatsfristEnde`, `massgeblicherTag`. Handmutanten (Ergebnis verändert): beide GETÖTET (Übersetzungsfehler in einem Satz).
+
 ## Nicht modelliert
 
 * @nicht-modelliert 10000245/p35/abs1: Verweisnorm (sinngemäße Anwendung der ZPO auf das Verfahren); der Verweis wirkt über die einzelnen Verfahrensmodule, die Gebührenseite steht in `AustrianLawLean.VfGG.Eingabengebuehr`

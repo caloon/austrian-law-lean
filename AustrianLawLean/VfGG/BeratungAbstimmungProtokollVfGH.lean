@@ -66,6 +66,14 @@ Nicht abgefragt: VwGH und VfGH; zur Beschlussfassung im Gerichtshof gibt es kein
 * Die Summen in § 31 Satz 5 sind ganze Zahlen (etwa Euro).
 * Beschlüsse nach § 19 Abs 3 Z 1 sind die Ablehnung der Behandlung eines Antrages oder einer Beschwerde nach Art 139 Abs 1b, Art 140 Abs 1b und Art 144 Abs 2 B-VG (`AustrianLawLean.VfGG.BeratungAbstimmungProtokollVfGH.Beschlussart.ablehnungBehandlung`).
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 93 Mutanten, 85 gültig, 83 getötet, 2 überlebt, 8 ungültig (Fehler in einer Definition).
+* Überlebender 1: `rang`, `.abstimmung => 2` zu `3`: gleichwertig, denn `rang` wird nur zum Vergleich der Reihenfolge benutzt (`nichtFallend`); die Abstimmung bleibt der höchste Rang.
+* Überlebender 2: `einstimmig`, Startindex von `stellenMit` `0` zu `1`: gleichwertig, bewiesen in `stellenMit_length_start` (die Zahl der Stellen hängt nicht vom Startindex ab). Der frühere Mutant `0 ≤` entfiel, weil der redundante Konjunkt `0 < gesamtStimmen` entfernt wurde.
+* Sätze ohne brechenden Mutanten: `einfuegen_length`, `foldl_einfuegen_length`, `stimmreihenfolge_length` (Längenbeweise über die Struktur der Funktionen).
+* Definition ohne gültigen Mutanten: `stimmreihenfolge`. Handmutanten (zwei): beide GETÖTET.
+
 ## Nicht modelliert
 
 * Die Ordnung, in der über mehrere Anträge abgestimmt wird (Sachfrage ohne Rechenregel), Stimmenthaltung, die Beschlussfähigkeit des Gerichtshofes (andere Bestimmungen) und die Form der Protokolle.
@@ -282,6 +290,15 @@ def gesamtStimmen (a : Abstimmung) : Nat := a.stimmen.foldl (· + ·) 0
 def stellenMit (p : Nat → Bool) : List Nat → Nat → List Nat
   | [], _ => []
   | m :: r, i => (if p m then [i] else []) ++ stellenMit p r (i + 1)
+
+/-- Die Zahl der Stellen hängt nicht vom Startindex ab; er verschiebt nur die Nummern (macht den Mutanten `stellenMit … 0 → 1` in `einstimmig` gleichwertig). -/
+theorem stellenMit_length_start (p : Nat → Bool) (l : List Nat) (i j : Nat) :
+    (stellenMit p l i).length = (stellenMit p l j).length := by
+  induction l generalizing i j with
+  | nil => rfl
+  | cons m r ih =>
+    simp only [stellenMit, List.length_append, ih (i + 1) (j + 1)]
+    by_cases h : p m = true <;> simp [h]
 
 /-- § 31 Satz 1 VfGG: „unbedingter Stimmenmehrheit“: mehr als die Hälfte der Stimmen (`m` von `n`). -/
 def unbedingteMehrheit (n m : Nat) : Bool := decide (n < 2 * m)

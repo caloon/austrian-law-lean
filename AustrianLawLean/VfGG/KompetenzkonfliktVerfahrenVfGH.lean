@@ -85,6 +85,12 @@ Nicht abgefragt: VwGH und VfGH. Der Treffer zu § 42 und § 44 ist derselbe und 
 * Konfliktparteien und die Merkmale „dieselbe Sache“ und „beansprucht“ folgen `AustrianLawLean.BVG.VfGHZustaendigkeit` (Art 138 B-VG); Tageszahlen zählen fortlaufend; der Kalender ist der des § 7 Abs 2 ARG (`AustrianLawLean.Grundlagen.Fristende.argKalender`).
 * Die Frist beginnt in der Hauptlesart mit dem Tag der Kenntnis, bei der zweiten Frist des § 48 mit dem (verschobenen) Endtag der ersten.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 134 Mutanten, 123 gültig, 117 getötet, 6 überlebt, 11 ungültig (Fehler in einer Definition).
+* Überlebende: sechs Argumenttausche bei `konfliktZ1`, `konfliktZ2`, `konfliktZ3` in `bejahendNach42`, `bejahendNach43`, `verneinendNach46` (zweimal), `bejahendNach47` und `verneinendNach50`. Gleichwertig: die Konfliktrelation ist symmetrisch (`AustrianLawLean.BVG.VfGHZustaendigkeit.kompetenzkonflikt_symmetrisch`).
+* Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 * Die Verhandlung selbst und die Entscheidung des Kompetenzkonfliktes (Inhalt des Erkenntnisses) sowie die Verfahrensregeln, die § 35 VfGG über die ZPO hereinholt.

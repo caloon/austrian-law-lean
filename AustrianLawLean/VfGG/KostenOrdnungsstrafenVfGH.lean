@@ -48,6 +48,12 @@ Beide Treffer zu § 27 sind gelesen und eingeordnet:
 * Beträge in ganzen Euro, Haft in ganzen Tagen. Die Höchstgrenzen sind die Zahlen des Textes (109 Euro, drei Tage).
 * „Erschwerende Umstände“ und „erfolglose Ermahnung“ sind Eingaben (Tatsachen), keine Wertung des Modells.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 42 Mutanten, 42 gültig, 42 getötet, 0 überlebt, 0 ungültig.
+* Satz ohne brechenden Mutanten: `verhaengungMoeglich_ermahnung_nur_bei_stoerung` (Aussage über die Gesamtheit der Fälle, die Einzelfälle werden von `strafart_faelle` getötet).
+* Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 * Die Höhe der Strafe im Einzelfall (Ermessen innerhalb der Grenzen), die Dauer der Ersatzhaft bei Teilzahlung, Rechtsmittel gegen Beschlüsse nach § 28, die Zuständigkeit der ordentlichen Gerichte im Einzelnen (Exekutionsordnung).

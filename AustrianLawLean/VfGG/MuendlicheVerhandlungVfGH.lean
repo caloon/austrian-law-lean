@@ -72,6 +72,12 @@ Nicht abgefragt: VwGH und VfGH; gerade zum Verfahren vor dem Verfassungsgerichts
 * Tageszahlen (Kundmachung, Verhandlung) zählen fortlaufend; die Rechnung dazwischen liegt beim Aufrufer.
 * Erhebliche Gründe, „wenn möglich“ und die sachliche Zuständigkeit des Ministers sind Eingaben ohne Voreinstellung.
 
+## Mutationstest
+
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 71 Mutanten, 70 gültig, 70 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `verlegungMoeglich_zustimmung_unerheblich`, `website_unerheblich`, `verkuendung_anwesenheit_unerheblich` (Unerheblichkeit: das Feld kommt in der Definition nicht vor) sowie `verlegungMoeglich_faelle` und `verkuendungsweise_faelle` (Fallsätze; die Definitionen werden von anderen Sätzen getötet).
+* Definitionen ohne gültigen Mutanten: `verlegungMoeglich`, `verkuendungVorgesehen`. Handmutanten: beide GETÖTET.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p24/abs6: Nachweispflicht der Bevollmächtigung ohne Frist und ohne eigene Rechtsfolge; Folgen eines fehlenden Nachweises ergeben sich aus der sinngemäß anzuwendenden ZPO (§ 35 Abs 1), die hier nicht gelesen ist
