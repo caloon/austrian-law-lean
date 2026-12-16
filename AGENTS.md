@@ -237,6 +237,7 @@ prüfbar und aussagekräftig** ist:
    python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
    python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
    python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
+   python3 verify/test_merge_stand.py   # Merge-Treiber für stand.json (3d); läuft auch in verify/check_sources.sh
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
@@ -280,6 +281,32 @@ prüfbar und aussagekräftig** ist:
      `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
      mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
      geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
+   * **Merge-Treiber für stand.json (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon `tools/git_einrichten.sh`
+     aufrufen. Das gilt einmal für alle Worktrees. `--pruefen` zeigt, ob es eingerichtet ist; nach einer Änderung an
+     `tools/merge_stand.py` erneut aufrufen; eine fremde `merge.stand.driver`-Einstellung ersetzt es nur mit `--erzwingen`.
+     Danach mergt git `stand.json` je Eintrag (`.gitattributes`: `merge=stand`). Schlüssel wie in `verify/test_ris.py`:
+     (land, gesetzesnummer, art, nummer), bei mehrfach bezeichneten Artikeln mit Dokumentnummer; `judikatur` (norm,
+     gericht), `abdeckung` (land, gesetzesnummer). Übernommen werden Änderungen nur einer Seite, neue Einträge beider Seiten
+     und Löschungen; eine geänderte `art`/`nummer` bei gleicher Dokumentnummer gilt als derselbe Eintrag. Ändern beide Seiten
+     denselben Eintrag, führt der Treiber **nur diese Felder** ohne Rückfrage zusammen:
+     - Listen (`dateien`, `historisch`, `bekannt`, `gesichtet`, `offen`) als Mengen;
+     - `bestimmungen` (in `abdeckung`) je Schlüssel;
+     - `stand` und `geprueft` im Kopf mit dem späteren Datum;
+     - `hash`, `hash_art` und `hash_stand` nur gemeinsam von einer Seite (bei gleichem `hash` der spätere `hash_stand`).
+     Alles andere, was beide Seiten verschieden ändern, ist ein **echter Konflikt**, ebenso gelöscht gegen geändert. Dann
+     gibt es eine Meldung mit Eintrag und allen drei Werten, Marker in der Datei, und git zeigt `stand.json` als Konflikt:
+     beide Werte gegen das RIS prüfen, von Hand lösen, `git add stand.json`. Kann der Treiber nicht je Eintrag mergen (kein
+     gültiges JSON, doppelter Schlüssel), fällt er auf den Textmerge zurück, endet aber immer mit Konflikt: Ergebnis prüfen
+     (`python3 verify/test_ris.py`), dann `git add`.
+     Ohne Einrichtung nimmt git den Textmerge: Konflikte, im schlimmsten Fall still vertauschte Felder.
+     `--nach-merge` behält `stand.json` aus dem Merge, wenn der Treiber nachweislich diesen Merge gemacht hat (Spur
+     `merge_stand.json` im git-Verzeichnis) oder nur eine Seite die Datei geändert hat. Dann gehen auch Änderungen der
+     anderen Seite ohne Übergabe nicht verloren, etwa neue Hashes, und neu erzeugt werden nur `AustrianLawLean.lean` und
+     `site/module.md`. Bei einem Konflikt des Treibers bricht `--nach-merge` ohne Änderung ab. Nach einem Textmerge warnt
+     es und nimmt die alte Regel (HEAD plus Übergaben).
+     Der Treiber greift auch in Branches von vor seiner Einführung (`info/attributes` und eine Kopie im gemeinsamen
+     git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub. **Rebase und Cherry-pick:** Dort ist „eigen“ in Markern und
+     Meldungen der Zielzweig (beim Rebase eines Paket-Branches also main) und „andere“ der übertragene Commit.
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
      Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.
      `Datum.lt`/`le` tauschen, Listenelement weglassen) in Definitionen. Musterfälle und Beispieldaten (`muster*`, `beispiel*`) werden
