@@ -257,7 +257,7 @@ theorem wartefrist_gesetzlich_beispiele :
     wartefristGesetzlichesPfandrecht .sonstiger true true = none := by decide
 
 /-- Der Verkauf ist nach Ablauf der Wartefrist zulässig: bei einer Woche frühestens am siebenten Tag nach der Androhung (`Zurueckbehaltungsrecht.verkaufNachWochenfrist`), bei einem Monat frühestens am gleichen Tag des Folgemonats.
-    Die Rechnung steht für sich: Das ABGB-Modul `ABGB.PfandVerwertungAussergerichtlich` (§ 466b Abs 1 ABGB) hat die Monatsfrist fest und rechnet mit „Monaten seit der Androhung“ als Zahl (`verkaufZulaessig`); es kennt keine Wochenfrist.
+    Die Rechnung steht für sich: Das ABGB-Modul `ABGB.PfandVerwertungAussergerichtlich` (§ 466b Abs 1 ABGB) hat die Monatsfrist fest und rechnet mit ‚Monaten seit der Androhung‘ als Zahl (`verkaufZulaessig`); es kennt keine Wochenfrist.
     Dieses Modul importiert das ABGB-Modul nicht; die beiden Monatsrechnungen (Datum, Zahl der Monate) sind nicht miteinander verbunden, die Sätze des ABGB-Moduls bleiben unberührt. -/
 def verkaufNachWartefrist (f : Wartefrist) (androhung verkauf : Datum) : Bool :=
   match f with
