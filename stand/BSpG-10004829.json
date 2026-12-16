@@ -78,6 +78,30 @@
       "dateien": [
         "AustrianLawLean/BSpG/Begriffe.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSpG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSpG/Zinsen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSpG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSpG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
     }
   ]
 }

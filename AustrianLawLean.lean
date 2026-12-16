@@ -1008,6 +1008,7 @@ import AustrianLawLean.Faelle.Vignette
 import AustrianLawLean.Faelle.Volksbegehren
 import AustrianLawLean.Faelle.Vorsorge
 import AustrianLawLean.Faelle.Waehlerevidenz
+import AustrianLawLean.Faelle.Wahlarztpraxis
 import AustrianLawLean.Faelle.Wallbox
 import AustrianLawLean.Faelle.Wanderblog
 import AustrianLawLean.Faelle.Wasserschaden
@@ -1154,6 +1155,7 @@ import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.Flugabgabe
+import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
@@ -1330,6 +1332,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.Wohnbaufoerderung
@@ -1357,6 +1360,9 @@ import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.FSGGV.Zucker
+import AustrianLawLean.FSVG.Beitrag
+import AustrianLawLean.FSVG.Einkauf
+import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.Eintragung
 import AustrianLawLean.GBG.Rangordnung
 import AustrianLawLean.GebG.Eingaben
@@ -1633,6 +1639,7 @@ import AustrianLawLean.LandesAbg.UmlagenAllaussagen
 import AustrianLawLean.LandesAbg.Verwaltungsabgaben
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.Windkraft
+import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
