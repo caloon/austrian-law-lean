@@ -487,6 +487,7 @@ import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
+import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauRG.Bestellung
 import AustrianLawLean.BauRG.Erloeschen
 import AustrianLawLean.BauRG.Wert
@@ -518,6 +519,7 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
@@ -1179,6 +1181,7 @@ import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
+import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
@@ -1406,6 +1409,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
@@ -2029,6 +2033,7 @@ import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkVAG.Anzeige
@@ -2079,6 +2084,7 @@ import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
@@ -2108,6 +2114,7 @@ import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
 import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
+import AustrianLawLean.UGB.AnhangAngaben
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
@@ -2118,6 +2125,7 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2130,11 +2138,15 @@ import AustrianLawLean.UGB.Gewinnausschuettung
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
+import AustrianLawLean.UGB.JahresabschlussGliederung
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
 import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
+import AustrianLawLean.UGB.KonzernabschlussInhalt
+import AustrianLawLean.UGB.KonzernabschlussPflicht
 import AustrianLawLean.UGB.KonzernanhangAngaben
 import AustrianLawLean.UGB.Konzernlagebericht
+import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
@@ -2228,6 +2240,7 @@ import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgJagdG.Jagdkarte
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt
@@ -2438,11 +2451,14 @@ import AustrianLawLean.ZPO.Kostenentscheidung48
 import AustrianLawLean.ZPO.Kostentragung40
 import AustrianLawLean.ZPO.Kostenzinsen54a
 import AustrianLawLean.ZPO.Nebenintervention
+import AustrianLawLean.ZPO.Parteienvortraege176
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.ZPO.Prozessfaehigkeitsmangel
+import AustrianLawLean.ZPO.Prozessleitung180
 import AustrianLawLean.ZPO.Prozessvertretung
 import AustrianLawLean.ZPO.Prozessvollmacht
 import AustrianLawLean.ZPO.PsychosozialeProzessbegleitung
+import AustrianLawLean.ZPO.RuhenVerfahren168
 import AustrianLawLean.ZPO.SchriftsatzBeleidigung
 import AustrianLawLean.ZPO.SchriftsatzInhalt
 import AustrianLawLean.ZPO.SchriftsatzVerbesserung
@@ -2450,12 +2466,17 @@ import AustrianLawLean.ZPO.Sicherheitsleistung56
 import AustrianLawLean.ZPO.Streitgenossenschaft
 import AustrianLawLean.ZPO.TagsatzungAnberaumung
 import AustrianLawLean.ZPO.TagsatzungErstreckung
+import AustrianLawLean.ZPO.UnterbrechungAnwalt160
 import AustrianLawLean.ZPO.UnterbrechungVerfahren
+import AustrianLawLean.ZPO.UnterbrechungWirkung163
+import AustrianLawLean.ZPO.Verbindung187
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.ZPO.Verfahrenshilfe69
 import AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
 import AustrianLawLean.ZPO.Verfahrenshilfeverlauf62
+import AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171
+import AustrianLawLean.ZPO.VerhandlungsSchluss193
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Zustellungsbevollmaechtigter

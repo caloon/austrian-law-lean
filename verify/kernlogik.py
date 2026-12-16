@@ -16,13 +16,16 @@ auch verschachtelt, sowie Zeichenketten), damit Docstrings wie „früher `Bool 
    (`def x : Wertung := .nein`), denn die steht außerhalb einer `structure` und außerhalb von Klammern.
 
  Regel 4 (RATCHET, Fehler bei Anstieg): Stille Tatsachen-Defaults `: Bool := true` / `: Bool := false` in `structure`-
-   Feldern. Gezählt wird je Datei. Der Bestand steht in verify/bool_defaults.json ({Dateipfad: Anzahl}, erzeugt aus
-   dem Stand vom 11. 12. 2026). Fehler, wenn eine Datei MEHR Treffer hat als gelistet oder wenn eine nicht gelistete
-   Datei einen Treffer hat. Sinkt ein Zähler, meldet das Gate (ohne Fehler) „Bestand kann gesenkt werden“;
-   `python3 verify/kernlogik.py --aktualisieren` schreibt die Liste dann neu (nur Senken, nie Erhöhen).
+   Feldern (`verify/bool_defaults.json`) sowie riskante `Option … := none`-Voreinstellungen in `structure`-Feldern
+   (`verify/option_defaults.json`, Issue #951): `: Option Bool := none` (versteckte dreiwertige Wahrheitswerte) und
+   `*ziel* : Option … := none` (Grundrechts-/Eingriffsziele, bei denen `none` still „kein Ziel genannt“ auslöst, #950).
+   Gezählt wird je Datei. Fehler, wenn eine Datei MEHR Treffer hat als gelistet oder wenn eine nicht gelistete Datei
+   einen Treffer hat. Sinkt ein Zähler, meldet das Gate (ohne Fehler) „Bestand kann gesenkt werden“;
+   `python3 verify/kernlogik.py --aktualisieren` schreibt die Listen dann neu (nur Senken, nie Erhöhen).
    Eine `structure` reicht von ihrer Kopfzeile bis zur nächsten Zeile mit gleicher oder kleinerer Einrückung
    (bei Spalte 0: bis zum nächsten `deriving`, `def`, `theorem`, … ) oder bis zu einer `deriving`-Zeile.
-   Weitere Voreinstellungen anderer Art (`Nat := 0`, `Bool := (a && b)`) zählen nicht.
+   Weitere Voreinstellungen anderer Art (`Nat := 0`, `Bool := (a && b)`, harmlose `Option Datum := none`) sind kein
+   Fehler (alle `Option … := none`-Felder werden nur informativ gezählt).
    Wird eine Datei umbenannt oder verschoben, muss der Eintrag in der Liste von Hand mitgezogen werden.
 
  Warnung (kein Fehler): `def … : Bool`, deren Rumpf eine Wertung mit `== .ja`, `= .ja`, `== .nein`, `= .nein`
@@ -38,10 +41,15 @@ import sys
 from pathlib import Path
 
 BESTAND = Path("verify/bool_defaults.json")
+OPTION_BESTAND = Path("verify/option_defaults.json")
 LEAN_DIR = Path("AustrianLawLean")
 HILFE = (
     "Wertungen haben die Voreinstellung `.offen`, Tatsachen sind Pflichtfelder; Voreinstellungen gehören in eine "
     "ausdrückliche `muster`-/`beispiel`-Definition (AGENTS.md 3.2, Issues #618, #605, #637, #744)."
+)
+OPTION_HILFE = (
+    "`Option Bool := none` (statt `Wertung := .offen` oder Pflichtfeld `Bool`) und `*ziel* : Option … := none` "
+    "(still fehlendes Ziel, #950) gehören als Pflichtfeld oder `Wertung := .offen` modelliert (Issue #951)."
 )
 
 # --- Kommentare und Zeichenketten entfernen (Zeilenzahl und Spalten bleiben erhalten) -------------------------------
@@ -137,6 +145,10 @@ def zeile_von(code: str, pos: int) -> int:
 
 
 BOOL_DEFAULT = re.compile(r":\s*Bool\s*:=\s*(?:true|false)\b")
+# Umbrüche und Leerraum vor/nach `:=` sowie `.none` und `Option.none` zählen mit (kein Umgehen per Schreibweise)
+NONE_WERT = r"(?:Option\s*\.\s*|\.\s*)?none\b"
+OPTION_NONE = re.compile(r"(?P<feld>\w+)\s*:\s*Option\b[^:=]*:=\s*" + NONE_WERT)
+OPTION_BOOL_NONE = re.compile(r":\s*Option\s+\(?\s*Bool\s*\)?\s*:=\s*" + NONE_WERT)
 WERTUNG_STILL = re.compile(
     r":\s*(?:[\w.]*\.)?Wertung\s*:=\s*(?:(?:\.|(?:[\w.]*\.)?Wertung\.)(?:ja|nein)\b|(?:true|false)\b)"
 )
@@ -195,6 +207,16 @@ def pruefe_datei(pfad: Path):
 
     bools = [zeile_pos(m.start()) + 1 for m in BOOL_DEFAULT.finditer(code) if in_structure[zeile_pos(m.start())]]
 
+    option_alle = 0
+    option_risiko: list[int] = []
+    for m in OPTION_NONE.finditer(code):
+        z = zeile_pos(m.start())
+        if not in_structure[z]:
+            continue
+        option_alle += 1
+        if OPTION_BOOL_NONE.search(m.group(0)) or "ziel" in m.group("feld").lower():
+            option_risiko.append(z + 1)
+
     # Klammertiefe an jeder Position (nur Binder-Klammern zählen: ( [ { ⟨ und ihre Gegenstücke)
     harte: list[tuple[int, str]] = []
     tiefe = 0
@@ -223,17 +245,46 @@ def pruefe_datei(pfad: Path):
                 and not ERLAUBT_NAME.search(dm.group(1)):
             proj.append((k + 1, dm.group(1)))
         k = j
-    return bools, harte, proj
+    return bools, harte, proj, option_risiko, option_alle
 
 
-def lies_bestand() -> dict[str, int]:
-    if not BESTAND.is_file():
+def lies_bestand(pfad: Path = BESTAND) -> dict[str, int]:
+    if not pfad.is_file():
         return {}
-    return {k: int(v) for k, v in json.loads(BESTAND.read_text(encoding="utf-8")).items()}
+    return {k: int(v) for k, v in json.loads(pfad.read_text(encoding="utf-8")).items()}
 
 
-def schreibe_bestand(d: dict[str, int]) -> None:
-    BESTAND.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+def schreibe_bestand(d: dict[str, int], pfad: Path = BESTAND) -> None:
+    pfad.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def _pruefe_ratchet(
+    zaehler: dict[str, int],
+    zeilen_je_datei: dict[str, list[int]],
+    bestand: dict[str, int],
+    pfad: Path,
+    art: str,
+    hilfe: str,
+) -> tuple[list[str], dict[str, int]]:
+    fehler: list[str] = []
+    senkbar: dict[str, int] = {}
+    if not bestand and not pfad.is_file():
+        fehler.append(f"{pfad} fehlt (einmalig `python3 verify/kernlogik.py --erzeugen`)")
+    for name, n in sorted(zaehler.items()):
+        alt = bestand.get(name)
+        stellen = ", ".join(str(z) for z in zeilen_je_datei[name][:8]) + (" …" if n > 8 else "")
+        if alt is None:
+            fehler.append(f"{name}: {n} neue stille {art} in structure-Feldern "
+                          f"(Zeilen {stellen}); die Datei steht nicht in {pfad}. {hilfe}")
+        elif n > alt:
+            fehler.append(f"{name}: {n} statt höchstens {alt} stille {art} in "
+                          f"structure-Feldern (Zeilen {stellen}). {hilfe}")
+        elif n < alt:
+            senkbar[name] = n
+    for name, alt in sorted(bestand.items()):
+        if name not in zaehler:
+            senkbar[name] = 0
+    return fehler, senkbar
 
 
 def main(argv: list[str]) -> int:
@@ -243,15 +294,25 @@ def main(argv: list[str]) -> int:
         return 2
     zaehler: dict[str, int] = {}
     zeilen_je_datei: dict[str, list[int]] = {}
+    opt_zaehler: dict[str, int] = {}
+    opt_zeilen_je_datei: dict[str, list[int]] = {}
+    opt_alle_n = 0
+    opt_alle_dateien = 0
     fehler: list[str] = []
     projektionen: list[tuple[str, int, str]] = []
     harte_n = 0
     for f in sorted(LEAN_DIR.rglob("*.lean")):
         name = f.as_posix()
-        bools, harte, proj = pruefe_datei(f)
+        bools, harte, proj, opt_risiko, opt_alle = pruefe_datei(f)
         if bools:
             zaehler[name] = len(bools)
             zeilen_je_datei[name] = bools
+        if opt_risiko:
+            opt_zaehler[name] = len(opt_risiko)
+            opt_zeilen_je_datei[name] = opt_risiko
+        if opt_alle:
+            opt_alle_n += opt_alle
+            opt_alle_dateien += 1
         for z, text in harte:
             fehler.append(f"{name}:{z}: stille Wertung als Voreinstellung ({text}); nur `.offen` ist erlaubt (AGENTS.md 3.2)")
             harte_n += 1
@@ -259,31 +320,32 @@ def main(argv: list[str]) -> int:
             projektionen.append((name, z, n))
 
     if modus == "--erzeugen":
-        if BESTAND.exists():
-            print(f"{BESTAND} gibt es schon; --erzeugen legt nur neu an (Löschen ist ein bewusster Schritt, kein Senken)")
+        erzeugt = False
+        if not BESTAND.exists():
+            schreibe_bestand(zaehler, BESTAND)
+            print(f"{BESTAND} angelegt: {sum(zaehler.values())} Felder in {len(zaehler)} Dateien")
+            erzeugt = True
+        if not OPTION_BESTAND.exists():
+            schreibe_bestand(opt_zaehler, OPTION_BESTAND)
+            print(f"{OPTION_BESTAND} angelegt: {sum(opt_zaehler.values())} Felder in {len(opt_zaehler)} Dateien")
+            erzeugt = True
+        if not erzeugt:
+            print(f"{BESTAND} und {OPTION_BESTAND} gibt es schon; --erzeugen legt nur neu an (Löschen ist ein bewusster Schritt, kein Senken)")
             return 1
-        schreibe_bestand(zaehler)
-        print(f"{BESTAND} angelegt: {sum(zaehler.values())} Felder in {len(zaehler)} Dateien")
         return 0
 
-    bestand = lies_bestand()
-    if not bestand and not BESTAND.is_file():
-        fehler.append(f"{BESTAND} fehlt (einmalig `python3 verify/kernlogik.py --erzeugen`)")
-    senkbar: dict[str, int] = {}
-    for name, n in sorted(zaehler.items()):
-        alt = bestand.get(name)
-        stellen = ", ".join(str(z) for z in zeilen_je_datei[name][:8]) + (" …" if n > 8 else "")
-        if alt is None:
-            fehler.append(f"{name}: {n} neue stille `Bool := true/false`-Voreinstellung(en) in structure-Feldern "
-                          f"(Zeilen {stellen}); die Datei steht nicht in {BESTAND}. {HILFE}")
-        elif n > alt:
-            fehler.append(f"{name}: {n} statt höchstens {alt} stille `Bool := true/false`-Voreinstellungen in "
-                          f"structure-Feldern (Zeilen {stellen}). {HILFE}")
-        elif n < alt:
-            senkbar[name] = n
-    for name, alt in sorted(bestand.items()):
-        if name not in zaehler:
-            senkbar[name] = 0
+    bestand = lies_bestand(BESTAND)
+    opt_bestand = lies_bestand(OPTION_BESTAND)
+
+    b_fehler, senkbar = _pruefe_ratchet(
+        zaehler, zeilen_je_datei, bestand, BESTAND, "`Bool := true/false`-Voreinstellung(en)", HILFE
+    )
+    o_fehler, opt_senkbar = _pruefe_ratchet(
+        opt_zaehler, opt_zeilen_je_datei, opt_bestand, OPTION_BESTAND,
+        "`Option … := none`-Voreinstellung(en) (Option Bool oder *ziel*)", OPTION_HILFE
+    )
+    fehler.extend(b_fehler)
+    fehler.extend(o_fehler)
 
     if modus == "--aktualisieren":
         if fehler:
@@ -291,21 +353,33 @@ def main(argv: list[str]) -> int:
             for z in fehler:
                 print(z)
             return 1
-        neu = {k: v for k, v in bestand.items() if k not in senkbar}
-        neu.update({k: v for k, v in senkbar.items() if v > 0})
-        schreibe_bestand(neu)
-        print(f"{BESTAND} gesenkt: {sum(bestand.values())} -> {sum(neu.values())} Felder, {len(neu)} Dateien")
+        if senkbar:
+            neu = {k: v for k, v in bestand.items() if k not in senkbar}
+            neu.update({k: v for k, v in senkbar.items() if v > 0})
+            schreibe_bestand(neu, BESTAND)
+            print(f"{BESTAND} gesenkt: {sum(bestand.values())} -> {sum(neu.values())} Felder, {len(neu)} Dateien")
+        if opt_senkbar:
+            neu_o = {k: v for k, v in opt_bestand.items() if k not in opt_senkbar}
+            neu_o.update({k: v for k, v in opt_senkbar.items() if v > 0})
+            schreibe_bestand(neu_o, OPTION_BESTAND)
+            print(f"{OPTION_BESTAND} gesenkt: {sum(opt_bestand.values())} -> {sum(neu_o.values())} Felder, {len(neu_o)} Dateien")
+        if not senkbar and not opt_senkbar:
+            print("Kein Bestand zu senken.")
         return 0
 
     for z in fehler:
         print(z)
-    if senkbar and not fehler:
+    if (senkbar or opt_senkbar) and not fehler:
         for name, n in sorted(senkbar.items()):
-            print(f"Bestand kann gesenkt werden: {name} ({bestand[name]} -> {n})")
-        print(f"  Liste neu schreiben: python3 verify/kernlogik.py --aktualisieren  (nur Senken, dann {BESTAND} mitcommitten)")
-    elif senkbar:
+            print(f"Bestand kann gesenkt werden ({BESTAND}): {name} ({bestand[name]} -> {n})")
+        for name, n in sorted(opt_senkbar.items()):
+            print(f"Bestand kann gesenkt werden ({OPTION_BESTAND}): {name} ({opt_bestand[name]} -> {n})")
+        print(f"  Listen neu schreiben: python3 verify/kernlogik.py --aktualisieren  (nur Senken, dann geänderte Bestandsdatei mitcommitten)")
+    elif senkbar or opt_senkbar:
         for name, n in sorted(senkbar.items()):
-            print(f"Bestand kann gesenkt werden: {name} ({bestand[name]} -> {n}) (erst die Fehler beheben)")
+            print(f"Bestand kann gesenkt werden ({BESTAND}): {name} ({bestand[name]} -> {n}) (erst die Fehler beheben)")
+        for name, n in sorted(opt_senkbar.items()):
+            print(f"Bestand kann gesenkt werden ({OPTION_BESTAND}): {name} ({opt_bestand[name]} -> {n}) (erst die Fehler beheben)")
 
     if projektionen:
         dateien = len({p[0] for p in projektionen})
@@ -315,7 +389,10 @@ def main(argv: list[str]) -> int:
         for name, z, n in projektionen[:10]:
             print(f"  {name}:{z}: {n}")
     print(f"Kernlogik: {sum(zaehler.values())} Bool-Voreinstellungen in structure-Feldern in {len(zaehler)} Dateien "
-          f"(Bestand {sum(bestand.values())}), {harte_n} harte Verstöße, {len(projektionen)} Warnungen")
+          f"(Bestand {sum(bestand.values())}), "
+          f"{sum(opt_zaehler.values())} Risiko-Option-none-Felder in {len(opt_zaehler)} Dateien "
+          f"(Bestand {sum(opt_bestand.values())}; gesamt {opt_alle_n} in {opt_alle_dateien} Dateien), "
+          f"{harte_n} harte Verstöße, {len(projektionen)} Warnungen")
     return 1 if fehler else 0
 
 
