@@ -259,7 +259,9 @@ Folgen auslöst, ist nicht geregelt (`none`). (4) **Lesarten zu § 19 EisbBFG (B
 § 6 Abs 3 PFAG und § 18 AStG ordnen Anfangs- und Fortlaufshemmung an; das Modell bildet nur die
 Fortlaufshemmung ab und addiert bei Einbringung und angenommener gehöriger Fortsetzung (`.ja`) die
 Hemmungsdauer in Tagen zum ursprünglichen Fristende (bei `.offen` `.fortsetzungOffen`; ohne
-Kalendersonderregeln wie § 903 ABGB; Anfangshemmung siehe „Nicht modelliert“). (6) **Definitionssätze:**
+Kalendersonderregeln wie § 903 ABGB; Anfangshemmung siehe „Nicht modelliert“). Bei `.nein` ist das Ende **nicht feststehend**: Es liegt zwischen den beiden
+Lesarten (`AStG.Verjaehrungshemmung.Lesart`, Issue #993), `HemmungsErgebnis.fristEndeZwischen`: nach der strengen gab es nie eine Hemmung (ursprüngliches Ende), nach der
+anderen hemmt die Beschwerde bis zum Ende der gehörigen Fortsetzung, höchstens um die ganze Hemmungsdauer. (6) **Definitionssätze:**
 `behinderung_sperrt_ausschluss`, `behindertenklausel_ohne_straferkenntnis_einig`, `apf_braucht_vorbefassung`,
 `sck_verbindlichkeit_nach_bereich`, `keine_verbindlicherklaerung_ohne_empfehlung` und
 `apf_vorrang_vor_auffangstelle` entfalten die Definitionen; die Grenzsätze prüfen alle Schwellen beidseitig.
@@ -708,6 +710,10 @@ theorem astg_ablehnung_drei_wochen_grenze :
 inductive HemmungsErgebnis where
   /-- Feststehendes (ggf. um die Hemmungsdauer verlängertes) Fristende. -/
   | fristEnde (tag : Tag)
+  /-- Die gehörige Fortsetzung ist verneint: Die Lesart des § 18 AStG entscheidet (Issue #993). Das Ende liegt zwischen `streng` (die Beschwerde hat nie
+      gehemmt: ursprüngliches Ende) und höchstens `weit` (die Beschwerde hat bis zum Ende der gehörigen Fortsetzung gehemmt, längstens um die ganze
+      Hemmungsdauer). -/
+  | fristEndeZwischen (streng weit : Tag)
   /-- Beschwerde eingebracht und Hemmungsdauer positiv, aber ob das Verfahren gehörig fortgesetzt wurde, ist
       offen (`Wertung.offen`). -/
   | fortsetzungOffen
@@ -716,34 +722,42 @@ inductive HemmungsErgebnis where
 /-- § 6 Abs 3 PFAG und § 18 AStG: Hemmung des Fortlaufs der Verjährung und sonstiger Fristen durch
     Einbringen der Beschwerde und gehörige Fortsetzung (`gehoerigFortgesetzt : Wertung`; Annahme 5:
     Verlängerung des Fristendes um die Hemmungsdauer in Tagen). Ohne Einbringung oder bei 0 Tagen Hemmung
-    bleibt das ursprüngliche Ende auch bei `.offen` bestimmt. -/
+    bleibt das ursprüngliche Ende auch bei `.offen` bestimmt. Bei `.nein` steht das Ende nicht fest: Nach der strengen Lesart des § 18 AStG
+    (gehörige Fortsetzung und Einbringen zusammen) hat es nie eine Hemmung gegeben, nach der anderen hemmt die Beschwerde bis zum Ende der gehörigen
+    Fortsetzung (`AStG.Verjaehrungshemmung.Lesart`); `fristEndeZwischen` nennt beide Grenzen. -/
 def fristEndeMitHemmung (urspruenglichesEnde : Tag)
     (beschwerdeEingebracht : Bool) (gehoerigFortgesetzt : Wertung)
     (hemmungsDauerTage : Nat) : HemmungsErgebnis :=
   if !beschwerdeEingebracht || hemmungsDauerTage = 0 then .fristEnde urspruenglichesEnde
   else match gehoerigFortgesetzt with
     | .ja => .fristEnde (urspruenglichesEnde + hemmungsDauerTage)
-    | .nein => .fristEnde urspruenglichesEnde
+    | .nein => .fristEndeZwischen urspruenglichesEnde (urspruenglichesEnde + hemmungsDauerTage)
     | .offen => .fortsetzungOffen
 
 /-- Befund (§ 6 Abs 3 PFAG, § 18 AStG): Die Verjährungshemmung verkürzt das ursprüngliche Fristende für
-    keinen feststehenden Ausgang. -/
+    keinen feststehenden Ausgang und für keine der beiden Lesarten (`fristEndeZwischen`). -/
 theorem hemmung_verlaengert_frist (ende dauer : Tag) (eingebracht : Bool) (fortgesetzt : Wertung) :
-    ∀ e, fristEndeMitHemmung ende eingebracht fortgesetzt dauer = .fristEnde e → ende ≤ e := by
-  intro e h
-  unfold fristEndeMitHemmung at h
+    (∀ e, fristEndeMitHemmung ende eingebracht fortgesetzt dauer = .fristEnde e → ende ≤ e) ∧
+    (∀ f s, fristEndeMitHemmung ende eingebracht fortgesetzt dauer = .fristEndeZwischen f s → ende = f ∧ f ≤ s) := by
+  unfold fristEndeMitHemmung
   by_cases h0 : (!eingebracht || decide (dauer = 0)) = true
-  · simp [h0] at h; subst h; exact Nat.le_refl _
-  · simp [h0] at h
-    cases fortgesetzt <;> simp at h <;> subst h <;>
-      first | exact Nat.le_add_right _ _ | exact Nat.le_refl _
+  · simp [h0]
+  · simp only [h0]
+    cases fortgesetzt <;> simp <;> omega
+
+/-- Befund (§ 6 Abs 3 PFAG, § 18 AStG, Issue #993): Bei verneinter gehöriger Fortsetzung steht das Fristende nie fest, wenn die Beschwerde gehemmt haben
+    könnte (eingebracht, Hemmungsdauer größer als null): Es liegt zwischen den beiden Lesarten. -/
+theorem hemmung_nein_nie_feststehend (ende dauer : Tag) (h : 0 < dauer) :
+    fristEndeMitHemmung ende true .nein dauer = .fristEndeZwischen ende (ende + dauer) := by
+  simp [fristEndeMitHemmung, Nat.pos_iff_ne_zero.mp h]
 
 /-- § 6 Abs 3 PFAG, § 18 AStG: Beidseitige Grenzabsicherung der Verjährungshemmung (ursprüngliches Fristende
     Tag 100, 30 Tage Schlichtungsverfahren: mit angenommener gehöriger Fortsetzung `.ja` ergibt sich Fristende
-    Tag 130, ohne gehörige Fortsetzung `.nein` Tag 100, bei offener Wertung `.offen` `.fortsetzungOffen`). -/
+    Tag 130, ohne gehörige Fortsetzung `.nein` zwischen Tag 100 (strenge Lesart) und höchstens Tag 130 (andere Lesart),
+    bei offener Wertung `.offen` `.fortsetzungOffen`). -/
 theorem hemmung_rettet_anspruch_grenze :
     fristEndeMitHemmung 100 true .ja 30 = .fristEnde 130 ∧
-    fristEndeMitHemmung 100 true .nein 30 = .fristEnde 100 ∧
+    fristEndeMitHemmung 100 true .nein 30 = .fristEndeZwischen 100 130 ∧
     fristEndeMitHemmung 100 true .offen 30 = .fortsetzungOffen ∧
     fristEndeMitHemmung 100 false .offen 30 = .fristEnde 100 := by
   decide

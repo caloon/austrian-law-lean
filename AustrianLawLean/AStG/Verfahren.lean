@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
@@ -6,9 +7,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # Alternative-Streitbeilegung-Gesetz (AStG): Fristen und Verfahrensrechte
 
 Quelle: RIS, Alternative-Streitbeilegung-Gesetz (AStG), BGBl. I Nr. 105/2015, Gesetzesnummer 20009242, Fassung vom
-13. Dezember 2026, CC BY 4.0. §§ 6, 12 bis 14, 17 und 18 gelten in dieser Form seit 14. August 2015 und sind seit
+16. Dezember 2026, CC BY 4.0. §§ 6, 12 und 14 gelten in dieser Form seit 14. August 2015 und sind seit
 9. Jänner 2016 anzuwenden (§ 31 Abs 1, `NOR40202323`); § 8 in der Fassung des Materien-Datenschutz-Anpassungsgesetzes 2018
-(BGBl. I Nr. 32/2018) seit 25. Mai 2018 (§ 31 Abs 2).
+(BGBl. I Nr. 32/2018) seit 25. Mai 2018 (§ 31 Abs 2). Die Hemmung der Verjährung (§ 18) steht in `AStG/Verjaehrungshemmung.lean`.
 
 **§ 6 AStG** (`NOR40173787`): Abs 6: „Gesetzlich oder durch Verfahrensregeln kann vorgesehen werden, dass die Bearbeitung einer
 Beschwerde abgelehnt wird, wenn […] 4. der Verbraucher die Beschwerde nicht innerhalb einer in den Verfahrensregeln
@@ -30,18 +31,25 @@ Unternehmer gilt Abs. 2 nur, sofern nicht vertraglich oder gesetzlich etwas ande
 Beschwerde schriftlich oder auf einem anderen dauerhaften Datenträger unter Darlegung der Gründe mitzuteilen.“ Abs 2: „Bei
 hochkomplexen Streitigkeiten kann die AS-Stelle die Frist gemäß Abs. 1 verlängern. Darüber sind die Parteien zu informieren.“
 
-**§ 18 AStG** (`NOR40173799`): „Das Einbringen einer Beschwerde und die gehörige Fortsetzung eines Verfahrens vor einer
-zuständigen AS-Stelle hemmen Anfang und Fortlauf der Verjährung sowie sonstiger Fristen zur Geltendmachung der vom Verfahren
-betroffenen Rechte und Ansprüche.“
-
 ## Rechnung der Fristen (Lesarten)
 
 * **Tagesfrist (Lesart):** „Binnen 90 Tagen nach Eingang“ endet am Tag `Eingang + 90` (`Datum.plusTage`): Nach § 902 Abs 1 ABGB
   (`NOR12018626`: „Eine durch Vertrag oder Gesetz bestimmte Frist ist vorbehaltlich anderer Festsetzung so zu berechnen, daß bei
   einer nach Tagen bestimmten Frist der Tag nicht mitgezählt wird, in welchen das Ereignis fällt, von dem der Fristenlauf
-  beginnt.“) zählt der Eingangstag nicht mit. Das AStG sagt nichts über einen Fristablauf an einem Samstag, Sonntag oder
-  Feiertag; das Modell verschiebt nicht (`ergebnisfristEnde` ist der letzte Tag vor jeder denkbaren Verschiebung, ebenso
-  `TNG/Ruecktritt.lean`).
+  beginnt.“) zählt der Eingangstag nicht mit. Die Frist beginnt mit dem Eingang der **vollständigen** Beschwerde; die Hemmung nach § 18
+  beginnt dagegen schon mit dem Einlangen (`AStG/Verjaehrungshemmung.lean`).
+* **Fristende an einem freien Tag (§ 14 Abs 1, § 6 Abs 7; nicht entschieden):** Das AStG sagt nichts darüber, ob sich ein Ende an einem
+  Samstag, Sonntag oder Feiertag verschiebt. Für eine Verschiebung: § 903 Satz 3 ABGB (`NOR12018627`: „Fällt der für die Abgabe einer
+  Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle,
+  vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“), wenn die Mitteilung der Stelle eine solche Erklärung ist, und Art 5
+  des Europäischen Übereinkommens über die Berechnung von Fristen (auch der Samstag; `Grundlagen/Fristende.lean`), wenn es auf diese Frist
+  anzuwenden ist. Nicht entschieden ist, ob die Mitteilung der Stelle eine „Erklärung“ im Sinn des § 903 Satz 3 ABGB ist und ob Art 5 des
+  Übereinkommens für diese Höchstfrist gilt. (Die Materialien, ErläutRV 697 BlgNR XXV. GP, zu § 14, Punkt 1, sprechen unter Berufung auf Art 8 lit e
+  der ADR-Richtlinie von ‚binnen 90 Kalendertagen‘; das spricht nicht gegen eine Verschiebung, denn Art 5 zählt Samstag und Sonntag mit und
+  verschiebt nur das Ende.) Entscheidung dazu keine. Das Modell rechnet
+  beide Lesarten (`fristende`): bis zum rechnerischen Ende rechtzeitig, nach dem verschobenen verspätet, dazwischen `offen` (wie
+  `UGB/OGGesellschafterpflichten.lean` zu § 113 UGB). Nach § 903 Satz 3 ABGB allein bliebe ein Ende am Samstag stehen, nach Art 5 nicht; auch das liegt
+  in diesem Bereich. `ergebnisfristEnde` und `verstaendigungsfristEnde` nennen den rechnerischen Tag.
 * **Drei Wochen (§ 6 Abs 7, Lesart):** 21 Tage ab dem Eingang der vollständigen Unterlagen, gleich gerechnet.
 * **Einreichfrist (§ 6 Abs 6 Z 4, Lesart):** Eine Frist von `m` Monaten ab dem Vorbringen beim Unternehmer endet nach § 902 Abs 2
   ABGB (gleicher Tag des Zielmonats, fehlender Tag: Monatsletzter, `Datum.plusMonate`). Setzen die Verfahrensregeln eine Frist unter
@@ -53,14 +61,6 @@ betroffenen Rechte und Ansprüche.“
   Mitteilung entspricht (`Datum.plusJahre`); die drei Monate beginnen am Folgetag und enden mit dem entsprechenden Tag des
   dritten Monats (`Datum.plusMonate`). Ob eine frühere Löschung zulässig ist, sagt der Satz nicht; `nochNichtFaellig` heißt nur,
   dass die Pflicht zur Löschung noch nicht fällig ist.
-* **Hemmung (§ 18, Lesart):** Der Wortlaut nennt „Das Einbringen einer Beschwerde und die gehörige Fortsetzung eines Verfahrens“ als
-  Hemmungsgründe für „Anfang und Fortlauf“. Das Modell verlangt beides zusammen: Bleibt die gehörige Fortsetzung offen, bleibt auch die
-  Hemmung offen (`hemmung`). Eine andere Lesart lässt schon das Einbringen den Anfang hemmen und macht nur den Fortlauf von der gehörigen
-  Fortsetzung abhängig (`EisbBFG/Schlichtung.lean` bildet nur die Fortlaufshemmung ab). Die Rechtsprechung zu § 18 AStG fehlt;
-  der Begriff „gehörig fortgesetzt“ stammt aus § 1497 ABGB, dort **RS0034849**: „Eine gehörige Fortsetzung ist nicht anzunehmen, wenn der
-  Kläger eine ungewöhnliche Untätigkeit an den Tag legt und damit zum Ausdruck bringt, dass ihm an der Erreichung seines Prozesszieles
-  nichts gelegen ist.“ Das gilt für die Klage; die Übertragung auf die Schlichtung ist **Analogie**, kein Rechtssatz zu § 18 AStG
-  (Näheres in `ABGB/VerjaehrungHemmung.lean`).
 * **Verlängerung (§ 14 Abs 2, Lesart):** Der Wortlaut lässt die Verlängerung nur bei „hochkomplexen Streitigkeiten“ zu und nennt
   keine Höchstdauer. Ob eine Mitteilung nach Ablauf der 90 Tage bei einer Verlängerung noch rechtzeitig ist, hängt von der
   gewählten, im Gesetz nicht begrenzten Frist ab und bleibt deshalb ein eigener Ausgang (`verlaengerungOhneGrenze`).
@@ -68,26 +68,27 @@ betroffenen Rechte und Ansprüche.“
 ## Rechtsprechung
 
 Nicht gefunden (Abfragen am 13. 12. 2026 und Ergebnis: siehe `AStG/Anwendungsbereich.lean`, Abschnitt Rechtsprechung). Keine
-Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
+Entscheidung zu §§ 6, 8, 12 oder 14 AStG 2015.
 
 ## Befunde
 
-* **Neunzig Tage sind Tage (`ergebnisfristEnde_toTag`, `mitteilung_rechtzeitig_gdw`):** Für jedes Datum ab 2000 liegt das Ende der
-  Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang; eine Mitteilung ist ohne Verlängerung genau dann rechtzeitig, wenn sie spätestens an
-  diesem Tag erfolgt. Das Ende fällt auf den Wochentag, der dem des Eingangs vorangeht (`ergebnisfristEnde_wochentag`).
-* **Ohne Verlängerung ist die Antwort nie offen (`ohne_verlaengerung_nie_offen`):** Hat die AS-Stelle nicht verlängert, ist das
-  Ergebnis für jede Wertung „hochkomplex“ dasselbe wie bei „nein“ und nicht offen (nach der Rechnung des Modells rechtzeitig oder
-  verspätet). Offen ist das Ergebnis genau dann, wenn die Frist abgelaufen ist, die Stelle verlängert hat und „hochkomplex“ offen ist
-  (`ergebnislage_offen_gdw`);
-  `ergebnislage_monoton_exakt` beweist nur, dass das Entscheiden der Wertung das Ergebnis verfeinert und der Offen-Ausgang exakt ist.
+* **Neunzig Tage sind Tage (`ergebnisfristEnde_toTag`, `mitteilung_rechtzeitig_gdw`):** Für jedes Datum ab 2000 liegt das rechnerische Ende
+  der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang; bis dahin ist eine Mitteilung feststehend rechtzeitig, später nie feststehend.
+  Das Ende fällt auf den Wochentag, der dem des Eingangs vorangeht (`ergebnisfristEnde_wochentag`): Ein Eingang am Sonntag oder Montag gibt ein
+  Ende am Samstag oder Sonntag.
+* **Beide Lesarten zum freien Tag (`ergebnislage_lesarten`, `fristende_werktag`):** Das Ergebnis steht genau dann fest, wenn es mit und ohne
+  Verschiebung dasselbe ist. Endet die Frist an einem Werktag (kein Samstag, Sonntag, Feiertag oder Karfreitag), gibt es keinen
+  Unterschied.
+* **Wann die Lage offen ist (`ergebnislage_offen_gdw`):** Wenn die Mitteilung zwischen dem rechnerischen und dem verschobenen Ende liegt, oder wenn sie danach
+  liegt, die Stelle verlängert hat und offen ist, ob die Streitigkeit hochkomplex ist. Ohne Verlängerung spielt „hochkomplex“ keine Rolle
+  (`ohne_verlaengerung_hochkomplex_egal`). Entscheidet man „hochkomplex“, verfeinert sich das Ergebnis (`ergebnislage_monoton`); nach dem verschobenen
+  Ende ist der Offen-Ausgang exakt (`ergebnislage_exakt`).
 * **Ein Jahr ist das Minimum (`einreichfrist_ein_jahr_nie_abgelehnt`, `ablehnbar_mono_monate`):** Für jede zulässige Frist (mindestens
   zwölf Monate) und jedes Vorbringen ab 2000 darf eine Beschwerde, die höchstens ein Jahr nach dem Vorbringen eingeht, nicht wegen
   Fristversäumnis abgelehnt werden; unter den zulässigen Fristen lehnt eine längere nie mehr ab als eine kürzere. Eine Frist unter
   zwölf Monaten trägt nach der Lesart des Modells in keinem Fall eine Ablehnung (`unzulaessige_frist_nie_ablehnbar`; ob eine zu kurze
   Frist der Verfahrensregeln stattdessen als Frist von einem Jahr gilt, sagt der Wortlaut nicht).
 * **Drei Wochen enden am selben Wochentag (`verstaendigungsfrist_wochentag`).**
-* **Hemmung nur bei zuständiger Stelle (`hemmung_feststehend`):** Ohne Beschwerde oder bei unzuständiger Stelle steht fest, dass
-  § 18 nicht hemmt, was immer die Wertung zur „gehörigen Fortsetzung“ ergibt.
 
 ## Nicht modelliert
 
@@ -95,11 +96,9 @@ Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
   (§ 12 Abs 2 Satz 3) sowie Form und Begründung der Verständigung über die Ablehnung (§ 6 Abs 7): Das Modell rechnet nur die Fristen.
 * Was als „vollständige Beschwerde“ gilt (§ 14 Abs 1) und wann Unterlagen „vollständig“ sind (§ 6 Abs 7); die Mitteilung gilt hier als
   Eingabe-Datum.
-* Der Fristablauf an freien Tagen (Sonntag und Feiertag nach § 903 Satz 3 ABGB für die Abgabe einer Erklärung; Samstag, Sonntag, Feiertag nach
-  Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen); das Modell rechnet den Tag vor jeder Verschiebung.
+* Der Fristablauf an freien Tagen bei der Einreichfrist (§ 6 Abs 6 Z 4) und beim Löschzeitraum (§ 8 Abs 2): Dort rechnet das Modell nur den
+  Kalendertag.
 * § 6 Abs 6 letzter Satz (Zugang der Verbraucher nicht erheblich beeinträchtigen) bei der Ablehnung wegen der Einreichfrist.
-* Die Länge der Verjährung selbst und die Wirkung der Hemmung auf einzelne Verjährungsfristen (§ 18; Berechnung nach den
-  allgemeinen Regeln, `ABGB/VerjaehrungHemmung.lean`); das Modell sagt nur, ob § 18 hemmt.
 * §§ 6 Abs 1 bis 6 (übrige Ablehnungsgründe), 6 Abs 5 und 13 (Kostenbeitrag), 7 (Informationspflichten der AS-Stellen), 9 (Tätigkeitsbericht),
   10 (Schlichter), 11 (Kollegialorgane), 12 Abs 1 und 3 bis 6, 15 (Vertraulichkeit), 16 (Lösungsvorschlag), 17 (Beendigung des Verfahrens
   durch Schließung), 20 bis 28 (Zusammenarbeit, Behörden, Berichte).
@@ -107,18 +106,62 @@ Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 8, 12, 14, 18 AStG (keine Rechtsprechung im RIS) | `mitteilung_rechtzeitig_gdw`, `ergebnislage_offen_gdw`, `einreichfrist_ein_jahr_nie_abgelehnt`
+-- Modultabelle: §§ 6, 8, 12, 14 AStG (keine Rechtsprechung im RIS; Fristende an freien Tagen mit beiden Lesarten) | `mitteilung_rechtzeitig_gdw`, `ergebnislage_offen_gdw`, `ergebnislage_lesarten`, `einreichfrist_ein_jahr_nie_abgelehnt`
 
 namespace AustrianLawLean.AStG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
+open AustrianLawLean.AVG.Fristen (Tag)
+
+/-! ## Fristende an einem freien Tag -/
+
+/-- Der letzte Tag, wenn das Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt: nach `Regel.zivilrecht` (Art 5 EuFrÜb; weiter
+    als § 903 Satz 3 ABGB), beim Karfreitag der spätere der beiden möglichen Tage. -/
+def verschobenesEnde (rechnerisch : Datum) : Tag := (Regel.zivilrecht.ende (argKalender .offen) rechnerisch.toTag).spaet
+
+/-- Das Fristende, wenn offen ist, ob es an einem freien Tag auf den nächsten Werktag rückt: der rechnerische Tag oder der verschobene. -/
+def fristende (rechnerisch : Datum) : Ende := Ende.aus rechnerisch.toTag (verschobenesEnde rechnerisch)
+
+/-- Hilfssatz: Das verschobene Ende liegt nie vor dem rechnerischen. -/
+theorem verschobenesEnde_nie_frueher (rechnerisch : Datum) : rechnerisch.toTag ≤ verschobenesEnde rechnerisch :=
+  Nat.le_trans (Fristende.ende_frueh_nie_frueher _ _ _) (Fristende.ende_frueh_le_spaet _ _ _)
+
+/-- **Satz (Rechtzeitigkeit nach beiden Lesarten):** `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+theorem fristende_rechtzeitig (rechnerisch tag : Datum) :
+    (fristende rechnerisch).rechtzeitig tag.toTag =
+      if tag.toTag ≤ rechnerisch.toTag then .ja else if verschobenesEnde rechnerisch < tag.toTag then .nein else .offen := by
+  have h := verschobenesEnde_nie_frueher rechnerisch
+  unfold fristende Ende.aus
+  by_cases hab : rechnerisch.toTag = verschobenesEnde rechnerisch
+  · rw [← hab]
+    by_cases h1 : tag.toTag ≤ rechnerisch.toTag
+    · simp [Ende.rechtzeitig, Wertung.ofBool, h1]
+    · simp [Ende.rechtzeitig, Wertung.ofBool, h1, Nat.lt_of_not_le h1]
+  · simp [hab, Ende.rechtzeitig]
+
+/-- **Satz (Werktag):** Ist das rechnerische Ende kein Samstag, Sonntag, Feiertag oder Karfreitag, steht es fest. -/
+theorem fristende_werktag (rechnerisch : Datum) (h : Regel.zivilrecht.frei (argKalender .offen) true rechnerisch.toTag = false) :
+    fristende rechnerisch = .am rechnerisch.toTag := by
+  have h' : Regel.zivilrecht.frei (argKalender .offen) false rechnerisch.toTag = false := by
+    cases hf : Regel.zivilrecht.frei (argKalender .offen) false rechnerisch.toTag
+    · rfl
+    · rw [Fristende.frei_mono_karfreitag _ _ _ hf] at h; exact h
+  have e1 : Regel.zivilrecht.verschiebe (argKalender .offen) true rechnerisch.toTag = rechnerisch.toTag :=
+    Fristende.verschiebeP_werktag_bleibt _ 13 _ h
+  have e2 : Regel.zivilrecht.verschiebe (argKalender .offen) false rechnerisch.toTag = rechnerisch.toTag :=
+    Fristende.verschiebeP_werktag_bleibt _ 13 _ h'
+  have e3 : verschobenesEnde rechnerisch = rechnerisch.toTag := by
+    show (Ende.aus _ _).spaet = _
+    rw [Fristende.aus_spaet, e1]
+  simp [fristende, e3, Ende.aus]
 
 /-! ## § 14: Frist für das Ergebnis -/
 
-/-- **§ 14 Abs 1 AStG:** Letzter Tag der Frist von 90 Tagen nach dem Eingang der vollständigen Beschwerde (Lesart der Rechnung:
-    Eingangstag nicht mitgezählt, § 902 Abs 1 ABGB; keine Verschiebung über freie Tage). -/
+/-- **§ 14 Abs 1 AStG:** Rechnerisch letzter Tag der Frist von 90 Tagen nach dem Eingang der vollständigen Beschwerde (Eingangstag nicht
+    mitgezählt, § 902 Abs 1 ABGB), vor einer Verschiebung über freie Tage (`fristende`). -/
 def ergebnisfristEnde (eingang : Datum) : Datum := Datum.plusTage eingang 90
 
 /-- Lage der Mitteilung des Ergebnisses (§ 14). `verspaetet` heißt nur, dass die Frist des Abs 1 überschritten ist (das Gesetz
@@ -131,22 +174,50 @@ inductive Ergebnislage where
   | verspaetet
   /-- Nach der Frist, Verlängerung zulässig, Länge nicht geregelt. -/
   | verlaengerungOhneGrenze
-  /-- Es ist offen, ob die Streitigkeit hochkomplex ist. -/
+  /-- Es ist offen, ob die Streitigkeit hochkomplex ist, oder ob das Fristende an einem freien Tag auf den nächsten Werktag rückt. -/
   | offen
   deriving DecidableEq, Repr
 
 instance : Verfeinerbar Ergebnislage := Verfeinerbar.flach Ergebnislage.offen
 
-/-- **§ 14 Abs 1 und 2 AStG:** `eingang` und `mitteilung` sind Tage; `verlaengert`: Die AS-Stelle hat die Frist nach Abs 2
-    verlängert; `hochkomplex`: Wertung zu „hochkomplexe Streitigkeit“ (Abs 2). Spätere Mitteilung ohne Verlängerung ist
-    feststehend verspätet; nur bei Verlängerung entscheidet die Wertung. -/
-def ergebnislage (eingang mitteilung : Datum) (verlaengert : Bool) (hochkomplex : Wertung) : Ergebnislage :=
-  if Datum.toTag mitteilung ≤ Datum.toTag (ergebnisfristEnde eingang) then .rechtzeitig
-  else if verlaengert = false then .verspaetet
+/-- **§ 14 Abs 2 AStG:** Lage einer Mitteilung nach Ablauf der Frist des Abs 1: ohne Verlängerung verspätet; mit Verlängerung entscheidet die
+    Wertung zu „hochkomplexe Streitigkeit“. -/
+def lageNachFrist (verlaengert : Bool) (hochkomplex : Wertung) : Ergebnislage :=
+  if verlaengert = false then .verspaetet
   else match hochkomplex with
     | .ja => .verlaengerungOhneGrenze
     | .nein => .verspaetet
     | .offen => .offen
+
+/-- Die Lage nach einer Lesart, bei der der letzte Tag der Frist feststeht (`ende`). -/
+def ergebnislageBis (ende : Tag) (mitteilung : Datum) (verlaengert : Bool) (hochkomplex : Wertung) : Ergebnislage :=
+  if mitteilung.toTag ≤ ende then .rechtzeitig else lageNachFrist verlaengert hochkomplex
+
+/-- **§ 14 Abs 1 und 2 AStG:** `eingang` und `mitteilung` sind Tage; `verlaengert`: Die AS-Stelle hat die Frist nach Abs 2
+    verlängert; `hochkomplex`: Wertung zu „hochkomplexe Streitigkeit“ (Abs 2). Liegt die Mitteilung zwischen dem rechnerischen und dem
+    verschobenen Ende der Frist, ist die Lage offen (beide Lesarten, siehe Kopf). -/
+def ergebnislage (eingang mitteilung : Datum) (verlaengert : Bool) (hochkomplex : Wertung) : Ergebnislage :=
+  match (fristende (ergebnisfristEnde eingang)).rechtzeitig mitteilung.toTag with
+  | .ja => .rechtzeitig
+  | .nein => lageNachFrist verlaengert hochkomplex
+  | .offen => .offen
+
+/-- **Satz (beide Lesarten):** Die Lage ist die, in der die Rechnung ohne und die mit Verschiebung übereinstimmen; stimmen sie nicht
+    überein, ist sie offen. -/
+theorem ergebnislage_lesarten (eingang mitteilung : Datum) (v : Bool) (w : Wertung) :
+    ergebnislage eingang mitteilung v w =
+      if ergebnislageBis (ergebnisfristEnde eingang).toTag mitteilung v w =
+          ergebnislageBis (verschobenesEnde (ergebnisfristEnde eingang)) mitteilung v w
+      then ergebnislageBis (ergebnisfristEnde eingang).toTag mitteilung v w else .offen := by
+  have h := verschobenesEnde_nie_frueher (ergebnisfristEnde eingang)
+  unfold ergebnislage ergebnislageBis
+  rw [fristende_rechtzeitig]
+  by_cases h1 : mitteilung.toTag ≤ (ergebnisfristEnde eingang).toTag
+  · simp [h1, Nat.le_trans h1 h]
+  · by_cases h2 : verschobenesEnde (ergebnisfristEnde eingang) < mitteilung.toTag
+    · simp [h1, h2, Nat.not_le.mpr h2]
+    · have h3 : mitteilung.toTag ≤ verschobenesEnde (ergebnisfristEnde eingang) := Nat.le_of_not_lt h2
+      cases v <;> cases w <;> simp [h1, h2, h3, lageNachFrist]
 
 /-- **Satz (neunzig Tage; ausgewiesen: Entfaltung der Definition):** Für jedes Datum ab 2000 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
     (Tageszahlen, `Datum.toTag`). -/
@@ -162,77 +233,86 @@ theorem ergebnisfristEnde_wochentag (eingang : Datum) :
   rw [Datum.wochentag_plusTage]
   omega
 
-/-- **Satz (rechtzeitig genau bis zum 90. Tag):** Ohne Verlängerung (für jede Wertung) ist die Mitteilung genau dann rechtzeitig,
-    wenn sie spätestens 90 Tage nach dem Eingang erfolgt. -/
-theorem mitteilung_rechtzeitig_gdw (eingang mitteilung : Datum) (h : Bool) (w : Wertung) :
-    ergebnislage eingang mitteilung h w = .rechtzeitig ↔
+/-- **Satz (feststehend rechtzeitig genau bis zum 90. Tag):** Für jede Wertung und mit oder ohne Verlängerung ist die Mitteilung genau dann
+    feststehend rechtzeitig, wenn sie spätestens 90 Tage nach dem Eingang erfolgt. -/
+theorem mitteilung_rechtzeitig_gdw (eingang mitteilung : Datum) (v : Bool) (w : Wertung) :
+    ergebnislage eingang mitteilung v w = .rechtzeitig ↔
       Datum.toTag mitteilung ≤ Datum.toTag eingang + 90 := by
   unfold ergebnislage
-  rw [ergebnisfristEnde_toTag]
-  by_cases hle : Datum.toTag mitteilung ≤ Datum.toTag eingang + 90
-  · simp [hle]
-  · simp only [hle, ite_false]
-    cases h <;> cases w <;> simp
+  rw [fristende_rechtzeitig, ergebnisfristEnde_toTag]
+  by_cases h1 : mitteilung.toTag ≤ eingang.toTag + 90
+  · simp [h1]
+  · by_cases h2 : verschobenesEnde (ergebnisfristEnde eingang) < mitteilung.toTag
+    · cases v <;> cases w <;> simp [h1, h2, lageNachFrist]
+    · simp [h1, h2]
 
-/-- **Satz (ohne Verlängerung nie offen):** Hat die AS-Stelle nicht verlängert, ist das Ergebnis für jede Wertung zu
-    „hochkomplex“ dasselbe und nicht offen. -/
-theorem ohne_verlaengerung_nie_offen (eingang mitteilung : Datum) (w : Wertung) :
+/-- **Satz (ohne Verlängerung):** Hat die AS-Stelle nicht verlängert, ist die Lage für jede Wertung zu „hochkomplex“ dieselbe; nach dem
+    verschobenen Ende ist sie verspätet, nie offen. -/
+theorem ohne_verlaengerung_hochkomplex_egal (eingang mitteilung : Datum) (w : Wertung) :
     ergebnislage eingang mitteilung false w = ergebnislage eingang mitteilung false .nein ∧
-      ergebnislage eingang mitteilung false w ≠ .offen := by
+      (verschobenesEnde (ergebnisfristEnde eingang) < mitteilung.toTag → ergebnislage eingang mitteilung false w = .verspaetet) := by
+  refine ⟨rfl, fun h2 => ?_⟩
+  have h1 : ¬ mitteilung.toTag ≤ (ergebnisfristEnde eingang).toTag :=
+    Nat.not_le.mpr (Nat.lt_of_le_of_lt (verschobenesEnde_nie_frueher _) h2)
   unfold ergebnislage
-  split <;> simp
+  rw [fristende_rechtzeitig]
+  simp [h1, h2, lageNachFrist]
 
-/-- **Satz (wann offen):** Das Ergebnis ist genau dann offen, wenn die Mitteilung nach dem 90. Tag liegt, die AS-Stelle verlängert
-    hat und offen ist, ob die Streitigkeit hochkomplex ist. -/
+/-- **Satz (wann offen):** Die Lage ist genau dann offen, wenn die Mitteilung nach dem 90. Tag, aber nicht nach dem verschobenen Ende liegt, oder
+    wenn sie danach liegt, die AS-Stelle verlängert hat und offen ist, ob die Streitigkeit hochkomplex ist. -/
 theorem ergebnislage_offen_gdw (eingang mitteilung : Datum) (v : Bool) (w : Wertung) :
     ergebnislage eingang mitteilung v w = .offen ↔
-      Datum.toTag eingang + 90 < Datum.toTag mitteilung ∧ v = true ∧ w = .offen := by
+      (Datum.toTag eingang + 90 < Datum.toTag mitteilung ∧ mitteilung.toTag ≤ verschobenesEnde (ergebnisfristEnde eingang)) ∨
+      (verschobenesEnde (ergebnisfristEnde eingang) < mitteilung.toTag ∧ v = true ∧ w = .offen) := by
+  have h := verschobenesEnde_nie_frueher (ergebnisfristEnde eingang)
+  rw [ergebnisfristEnde_toTag] at h
   unfold ergebnislage
-  rw [ergebnisfristEnde_toTag]
-  by_cases hle : Datum.toTag mitteilung ≤ Datum.toTag eingang + 90
-  · simp only [hle, ite_true]
-    constructor
-    · intro h; cases h
-    · intro h; omega
-  · have hlt : Datum.toTag eingang + 90 < Datum.toTag mitteilung := by omega
-    simp only [hle, ite_false, hlt, true_and]
-    cases v <;> cases w <;> simp
+  rw [fristende_rechtzeitig, ergebnisfristEnde_toTag]
+  by_cases h1 : mitteilung.toTag ≤ eingang.toTag + 90
+  · simp [h1, Nat.not_lt.mpr h1, Nat.not_lt.mpr (Nat.le_trans h1 h)]
+  · by_cases h2 : verschobenesEnde (ergebnisfristEnde eingang) < mitteilung.toTag
+    · cases v <;> cases w <;> simp [h1, h2, Nat.not_le.mpr h2, lageNachFrist]
+    · simp [h1, h2, Nat.lt_of_not_le h1, Nat.le_of_not_lt h2]
 
-/-- **Satz (Monotonie und Exaktheit):** Entscheidet man die Wertung zu „hochkomplex“, verfeinert sich das Ergebnis; ist es offen,
-    gibt es zwei Entscheidungen mit verschiedenen Ergebnissen (`ja`: `verlaengerungOhneGrenze`, `nein`: `verspaetet`). -/
-theorem ergebnislage_monoton_exakt (eingang mitteilung : Datum) (v : Bool) :
-    Monoton (fun w : Wertung => ergebnislage eingang mitteilung v w) ∧
+/-- **Satz (Monotonie):** Entscheidet man die Wertung zu „hochkomplex“, verfeinert sich das Ergebnis. -/
+theorem ergebnislage_monoton (eingang mitteilung : Datum) (v : Bool) :
+    Monoton (fun w : Wertung => ergebnislage eingang mitteilung v w) := by
+  intro a b h
+  show _ = _ ∨ _ = _
+  rcases h with rfl | rfl
+  · dsimp only [ergebnislage]
+    cases (fristende (ergebnisfristEnde eingang)).rechtzeitig mitteilung.toTag
+    · exact Or.inr rfl
+    · cases v
+      · exact Or.inr rfl
+      · exact Or.inl rfl
+    · exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- **Satz (Exaktheit nach dem verschobenen Ende):** Liegt die Mitteilung nach dem verschobenen Ende und ist die Lage offen, gibt es zwei
+    Entscheidungen zu „hochkomplex“ mit verschiedenen Ergebnissen (`ja`: `verlaengerungOhneGrenze`, `nein`: `verspaetet`). Davor liegt das Offene nicht
+    an dieser Wertung, sondern an der Lesart zum freien Tag (`ergebnislage_lesarten`). -/
+theorem ergebnislage_exakt (eingang mitteilung : Datum) (v : Bool)
+    (h2 : verschobenesEnde (ergebnisfristEnde eingang) < mitteilung.toTag) :
     Exakt (fun w : Wertung => ergebnislage eingang mitteilung v w) := by
-  by_cases hle : Datum.toTag mitteilung ≤ Datum.toTag (ergebnisfristEnde eingang)
-  · have e : ∀ w, ergebnislage eingang mitteilung v w = .rechtzeitig := fun w => by simp [ergebnislage, hle]
-    refine ⟨fun a b _ => ?_, fun a ha => ?_⟩
-    · show _ = _ ∨ _ = _
-      right; simp only [e]
-    · exact (ha (by show _ ≠ _; simp only [e]; decide)).elim
-  · cases v
-    · have e : ∀ w, ergebnislage eingang mitteilung false w = .verspaetet := fun w => by simp [ergebnislage, hle]
-      refine ⟨fun a b _ => ?_, fun a ha => ?_⟩
-      · show _ = _ ∨ _ = _
-        right; simp only [e]
-      · exact (ha (by show _ ≠ _; simp only [e]; decide)).elim
-    · have e : ∀ w, ergebnislage eingang mitteilung true w =
-          (match w with | .ja => .verlaengerungOhneGrenze | .nein => .verspaetet | .offen => .offen) :=
-        fun w => by cases w <;> simp [ergebnislage, hle]
-      refine ⟨fun a b h => ?_, fun a ha => ?_⟩
-      · rcases h with rfl | rfl
-        · show _ = _ ∨ _ = _
-          left; simp only [e]
-        · exact Or.inr rfl
-      · cases a
-        · exact (ha (by show _ ≠ _; simp only [e]; decide)).elim
-        · exact (ha (by show _ ≠ _; simp only [e]; decide)).elim
-        · refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩
-          · show _ ≠ _
-            simp only [e]; decide
-          · show _ ≠ _
-            simp only [e]; decide
-          · show ¬ (_ = _ ∨ _ = _)
-            simp only [e]; decide
+  have h1 : ¬ mitteilung.toTag ≤ (ergebnisfristEnde eingang).toTag :=
+    Nat.not_le.mpr (Nat.lt_of_le_of_lt (verschobenesEnde_nie_frueher _) h2)
+  have e : ∀ w, ergebnislage eingang mitteilung v w = lageNachFrist v w := fun w => by
+    unfold ergebnislage; rw [fristende_rechtzeitig]; simp [h1, h2]
+  intro a ha
+  have ha' : ¬ lageNachFrist v a ≠ .offen := by rw [← e]; exact ha
+  cases v
+  · exact (ha' (by cases a <;> decide)).elim
+  · cases a
+    · exact (ha' (by decide)).elim
+    · exact (ha' (by decide)).elim
+    · refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩
+      · show ergebnislage _ _ _ _ ≠ _
+        rw [e]; decide
+      · show ergebnislage _ _ _ _ ≠ _
+        rw [e]; decide
+      · show ¬ (ergebnislage _ _ _ _ = _ ∨ ergebnislage _ _ _ _ = ergebnislage _ _ _ _)
+        rw [e, e]; decide
 
 /-! ## § 6 Abs 6 Z 4 und Abs 7: Ablehnung und Verständigung -/
 
@@ -285,13 +365,31 @@ theorem ablehnbar_mono_monate (vorgebracht eingereicht : Datum) (m m' : Nat)
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hab ⊢
   exact ⟨hz, Nat.lt_of_le_of_lt hm hab.2⟩
 
-/-- **§ 6 Abs 7 AStG:** Letzter Tag der Frist von drei Wochen (21 Tage) ab dem Eingang der vollständigen Unterlagen, innerhalb
-    derer die Parteien von der Ablehnung zu verständigen sind (Lesart der Rechnung wie bei § 14). -/
+/-- **§ 6 Abs 7 AStG:** Rechnerisch letzter Tag der Frist von drei Wochen (21 Tage) ab dem Eingang der vollständigen Unterlagen, innerhalb
+    derer die Parteien von der Ablehnung zu verständigen sind (Rechnung wie bei § 14, vor einer Verschiebung über freie Tage). -/
 def verstaendigungsfristEnde (vollstaendig : Datum) : Datum := Datum.plusTage vollstaendig 21
 
-/-- **§ 6 Abs 7 AStG:** Die Verständigung am Tag `verstaendigt` ist rechtzeitig, wenn sie spätestens am Ende der Frist erfolgt. -/
-def verstaendigungRechtzeitig (vollstaendig verstaendigt : Datum) : Bool :=
-  Datum.toTag verstaendigt ≤ Datum.toTag (verstaendigungsfristEnde vollstaendig)
+/-- **§ 6 Abs 7 AStG:** Ist die Verständigung am Tag `verstaendigt` rechtzeitig? `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen,
+    dazwischen `offen` (beide Lesarten zum freien Tag, siehe Kopf). -/
+def verstaendigungRechtzeitig (vollstaendig verstaendigt : Datum) : Wertung :=
+  (fristende (verstaendigungsfristEnde vollstaendig)).rechtzeitig verstaendigt.toTag
+
+/-- **Satz (einundzwanzig Tage):** Die Verständigung ist genau dann feststehend rechtzeitig, wenn sie spätestens 21 Tage nach dem Eingang der
+    vollständigen Unterlagen erfolgt, und genau dann feststehend verspätet, wenn sie nach dem verschobenen Ende erfolgt. -/
+theorem verstaendigung_gdw (vollstaendig verstaendigt : Datum) :
+    (verstaendigungRechtzeitig vollstaendig verstaendigt = .ja ↔ verstaendigt.toTag ≤ vollstaendig.toTag + 21) ∧
+    (verstaendigungRechtzeitig vollstaendig verstaendigt = .nein ↔
+      verschobenesEnde (verstaendigungsfristEnde vollstaendig) < verstaendigt.toTag) := by
+  have e : (verstaendigungsfristEnde vollstaendig).toTag = vollstaendig.toTag + 21 := Datum.toTag_plusTage vollstaendig 21
+  have h := verschobenesEnde_nie_frueher (verstaendigungsfristEnde vollstaendig)
+  unfold verstaendigungRechtzeitig
+  rw [fristende_rechtzeitig, e]
+  rw [e] at h
+  by_cases h1 : verstaendigt.toTag ≤ vollstaendig.toTag + 21
+  · simp [h1, Nat.not_lt.mpr (Nat.le_trans h1 h)]
+  · by_cases h2 : verschobenesEnde (verstaendigungsfristEnde vollstaendig) < verstaendigt.toTag
+    · simp [h1, h2]
+    · simp [h1, h2]
 
 /-- **Satz (drei Wochen, selber Wochentag):** Die Frist endet am selben Wochentag, an dem die Unterlagen vollständig wurden. -/
 theorem verstaendigungsfrist_wochentag (vollstaendig : Datum) :
@@ -347,27 +445,6 @@ def teilnahmeFrei (p : Partei) (andersVorgesehen : Bool) : Bool :=
     Einschränkung des Abs 7 gilt nur für Unternehmer). -/
 theorem verbraucher_stets_frei (a : Bool) : teilnahmeFrei .verbraucher a = true := rfl
 
-/-! ## § 18: Hemmung -/
-
-/-- **§ 18 AStG:** Hemmt die Beschwerde die Verjährung? Das Einbringen bei einer zuständigen AS-Stelle und die gehörige
-    Fortsetzung (Wertung) sind Voraussetzungen (Lesart: für Anfang und Fortlauf zusammen); fehlt eine feststehende
-    Voraussetzung, ist die Antwort `nein`, nicht offen. -/
-def hemmung (beschwerdeEingebracht zustaendigeStelle : Bool) (gehoerigeFortsetzung : Wertung) : Wertung :=
-  if beschwerdeEingebracht && zustaendigeStelle then gehoerigeFortsetzung else .nein
-
-/-- **Satz (Hemmung, feststehend schlägt offen; ausgewiesen: Entfaltung der Definition):** Ohne Beschwerde oder bei unzuständiger Stelle hemmt § 18 für jede Wertung zur
-    Fortsetzung nicht. -/
-theorem hemmung_feststehend (b z : Bool) (h : b = false ∨ z = false) (w : Wertung) : hemmung b z w = .nein := by
-  rcases h with rfl | rfl <;> simp [hemmung]
-
-/-- **Satz (Monotonie):** Entscheidet man die Wertung zur gehörigen Fortsetzung, verfeinert sich das Ergebnis. -/
-theorem hemmung_monoton (b z : Bool) : Monoton (fun w : Wertung => hemmung b z w) := by
-  intro w w' h
-  unfold hemmung
-  split
-  · exact h
-  · exact Wertung.verfeinert_refl _
-
 /-! ## Beispiele -/
 
 /-- Eingang am Mittwoch, 6. Jänner 2027. -/
@@ -376,9 +453,8 @@ def eingangBsp : Datum := ⟨2027, 1, 6⟩
 /-- Das Beispieldatum ist ein gültiges Datum und ein Mittwoch (Tagesnummer 2 bei Wochentag ab Montag gleich 0). -/
 theorem eingangBsp_gueltig : eingangBsp.gueltig = true ∧ Datum.wochentag eingangBsp = 2 := by decide
 
-/-- Die 90 Tage nach dem 6. Jänner 2027 enden am Dienstag, 6. April 2027 (ein Werktag: die Frage einer Verschiebung über freie
-    Tage stellt sich nicht); am 6. April noch rechtzeitig, am 7. April nicht mehr; mit Verlängerung bei offener Wertung offen, bei
-    `ja` ohne Grenze, bei `nein` verspätet. -/
+/-- **Werktag:** Die 90 Tage nach dem 6. Jänner 2027 enden am Dienstag, 6. April 2027, einem Werktag: am 6. April noch rechtzeitig, am 7. April
+    nicht mehr; mit Verlängerung bei offener Wertung offen, bei `ja` ohne Grenze, bei `nein` verspätet. -/
 theorem ergebnislage_beispiele :
     ergebnisfristEnde eingangBsp = ⟨2027, 4, 6⟩ ∧
     ergebnislage eingangBsp ⟨2027, 4, 6⟩ false .nein = .rechtzeitig ∧
@@ -386,6 +462,31 @@ theorem ergebnislage_beispiele :
     ergebnislage eingangBsp ⟨2027, 4, 7⟩ true .ja = .verlaengerungOhneGrenze ∧
     ergebnislage eingangBsp ⟨2027, 4, 7⟩ true .nein = .verspaetet ∧
     ergebnislage eingangBsp ⟨2027, 4, 7⟩ true .offen = .offen := by decide +kernel
+
+/-- **Samstag:** Eingang am Sonntag, 7. Februar 2027, rechnerisches Ende am Samstag, 8. Mai 2027: am Samstag rechtzeitig, am Montag, 10. Mai, offen
+    (ohne Verschiebung verspätet, mit ihr rechtzeitig), am Dienstag, 11. Mai, verspätet. Offen am Montag auch, wenn verlängert wurde. -/
+theorem ergebnislage_samstag :
+    ergebnisfristEnde ⟨2027, 2, 7⟩ = ⟨2027, 5, 8⟩ ∧ Datum.wochentag ⟨2027, 5, 8⟩ = 5 ∧
+    ergebnislage ⟨2027, 2, 7⟩ ⟨2027, 5, 8⟩ false .nein = .rechtzeitig ∧
+    ergebnislage ⟨2027, 2, 7⟩ ⟨2027, 5, 10⟩ false .nein = .offen ∧
+    ergebnislage ⟨2027, 2, 7⟩ ⟨2027, 5, 10⟩ true .ja = .offen ∧
+    ergebnislageBis (ergebnisfristEnde ⟨2027, 2, 7⟩).toTag ⟨2027, 5, 10⟩ false .nein = .verspaetet ∧
+    ergebnislageBis (verschobenesEnde (ergebnisfristEnde ⟨2027, 2, 7⟩)) ⟨2027, 5, 10⟩ false .nein = .rechtzeitig ∧
+    ergebnislage ⟨2027, 2, 7⟩ ⟨2027, 5, 11⟩ false .nein = .verspaetet := by decide +kernel
+
+/-- **Feiertag:** Eingang am Freitag, 5. Februar 2027, rechnerisches Ende an Christi Himmelfahrt, Donnerstag, 6. Mai 2027: am Donnerstag rechtzeitig, am
+    Freitag, 7. Mai, offen, am Samstag, 8. Mai, verspätet. Karfreitag (26. März 2027, Eingang 26. Dezember 2026): offen bis Dienstag nach Ostern. -/
+theorem ergebnislage_feiertag :
+    ergebnisfristEnde ⟨2027, 2, 5⟩ = ⟨2027, 5, 6⟩ ∧
+    ergebnislage ⟨2027, 2, 5⟩ ⟨2027, 5, 6⟩ false .nein = .rechtzeitig ∧
+    ergebnislage ⟨2027, 2, 5⟩ ⟨2027, 5, 7⟩ false .nein = .offen ∧
+    ergebnislage ⟨2027, 2, 5⟩ ⟨2027, 5, 8⟩ false .nein = .verspaetet ∧
+    ergebnisfristEnde ⟨2026, 12, 26⟩ = ⟨2027, 3, 26⟩ ∧
+    ergebnislage ⟨2026, 12, 26⟩ ⟨2027, 3, 30⟩ false .nein = .offen ∧
+    ergebnislage ⟨2026, 12, 26⟩ ⟨2027, 3, 31⟩ false .nein = .verspaetet := by decide +kernel
+
+/-- Nicht-Leerheit zu `fristende_werktag`: Der 6. April 2027 ist ein Werktag. -/
+example : fristende ⟨2027, 4, 6⟩ = .am (Datum.toTag ⟨2027, 4, 6⟩) := fristende_werktag _ (by decide +kernel)
 
 /-- Einreichfrist: Vorbringen am 31. Jänner 2027, Frist zwölf Monate: letzter Tag 31. Jänner 2028 (nicht ablehnbar), erster
     Tag danach ablehnbar; elf Monate sind unzulässig; Klemmregel: Vorbringen am 29. Februar 2028 endet am 28. Februar 2029. -/
@@ -409,10 +510,21 @@ example : ablehnbarWegenFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ 12 = false ∧
 theorem verstaendigung_beispiel :
     verstaendigungsfristEnde ⟨2027, 1, 4⟩ = ⟨2027, 1, 25⟩ := by decide +kernel
 
-/-- Drei Wochen, beide Seiten der Grenze: am 25. Jänner 2027 noch rechtzeitig, am 26. Jänner nicht mehr. -/
+/-- Drei Wochen, beide Seiten der Grenze. **Werktag:** Ende Montag, 25. Jänner 2027: an diesem Tag rechtzeitig, am 26. nicht mehr. **Samstag:**
+    Unterlagen vollständig am 2. Jänner, Ende Samstag, 23. Jänner 2027: am Samstag rechtzeitig, am Montag, 25., offen, am Dienstag, 26., verspätet.
+    **Feiertag:** Unterlagen vollständig am 16. Dezember 2026, Ende Mittwoch, 6. Jänner 2027 (Heilige Drei Könige): an diesem Tag rechtzeitig, am
+    7. offen, am 8. verspätet. -/
 theorem verstaendigung_grenze :
-    verstaendigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = true ∧
-    verstaendigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = false := by decide +kernel
+    verstaendigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = .ja ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = .nein ∧
+    verstaendigungsfristEnde ⟨2027, 1, 2⟩ = ⟨2027, 1, 23⟩ ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 2⟩ ⟨2027, 1, 23⟩ = .ja ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 2⟩ ⟨2027, 1, 25⟩ = .offen ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 2⟩ ⟨2027, 1, 26⟩ = .nein ∧
+    verstaendigungsfristEnde ⟨2026, 12, 16⟩ = ⟨2027, 1, 6⟩ ∧
+    verstaendigungRechtzeitig ⟨2026, 12, 16⟩ ⟨2027, 1, 6⟩ = .ja ∧
+    verstaendigungRechtzeitig ⟨2026, 12, 16⟩ ⟨2027, 1, 7⟩ = .offen ∧
+    verstaendigungRechtzeitig ⟨2026, 12, 16⟩ ⟨2027, 1, 8⟩ = .nein := by decide +kernel
 
 /-- Löschung: Mitteilung am 15. März 2027; drei Jahre laufen bis 15. März 2030, der Zeitraum von drei Monaten vom 16. März bis
     15. Juni 2030; alle drei Ausgänge an den Grenzen. -/
@@ -431,10 +543,5 @@ theorem loeschlage_klemmregel :
 theorem teilnahme_beispiele :
     teilnahmeFrei .unternehmer false = true ∧ teilnahmeFrei .unternehmer true = false ∧
     teilnahmeFrei .verbraucher true = true := by decide
-
-/-- Hemmung: alle Ausgänge (nein ohne Beschwerde, nein bei unzuständiger Stelle, ja, offen). -/
-theorem hemmung_beispiele :
-    hemmung true true .ja = .ja ∧ hemmung true true .offen = .offen ∧ hemmung true true .nein = .nein ∧
-    hemmung false true .ja = .nein ∧ hemmung true false .offen = .nein := by decide
 
 end AustrianLawLean.AStG.Verfahren
