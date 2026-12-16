@@ -67,7 +67,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 **Modell:** `beteiligter` rechnet zwei Lesarten: nach dem Wortlaut sind Gesellschafter und der kündigende Verwalter Beteiligte und der Interessent `offen`; nach der Rechtsprechung ist auch der Interessent antragsberechtigt (`ja`). `beteiligter_lesarten` zeigt den Unterschied an einem Beispiel. Was für sonstige Personen ohne Interesse gilt, sagt keine der beiden Quellen (`offen`).
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 145 Abs 1 lässt die Liquidation „sofern nicht“ entfallen, wenn eine andere Art der Auseinandersetzung vereinbart oder das Insolvenzverfahren eröffnet ist; Abs 2 sagt, dass die Liquidation in den dort genannten Fällen „nur mit Zustimmung ... unterbleiben“ kann. Ob Abs 2 auch den Entfall durch Insolvenzverfahren über die Gesellschaft erfasst, sagt der Wortlaut nicht; das Modell gibt dort `Liquidationslage.offen` (`liquidationsLage`). § 145 Abs 1 spricht vom „Insolvenzverfahren“, die §§ 141 und 143 vom „Konkursverfahren“; das Modell liest die Eröffnung des Konkursverfahrens (`Insolvenzereignis.konkurseroeffnung`) als Eröffnung des Insolvenzverfahrens, die anderen Formen der § 131 Z 3 (Abänderung, Nichteröffnung, Aufhebung mangels Vermögens) nicht (Satz `liquidation_andere_insolvenzformen`; Wortlautfrage wie bei § 141).
+* § 145 Abs 1 lässt die Liquidation „sofern nicht“ entfallen, wenn eine andere Art der Auseinandersetzung vereinbart oder das Insolvenzverfahren eröffnet ist; Abs 2 sagt, dass die Liquidation in den dort genannten Fällen „nur mit Zustimmung ... unterbleiben“ kann. Ob Abs 2 auch den Entfall durch Insolvenzverfahren über die Gesellschaft erfasst, sagt der Wortlaut nicht; das Modell gibt dort `Liquidationslage.offen` (`liquidationsLage`). § 145 Abs 1 spricht vom „Insolvenzverfahren“, die §§ 141 und 143 vom „Konkursverfahren“; das Modell folgt hier dem weiteren Wortlaut: Die Eröffnung des Konkursverfahrens ist Eröffnung des Insolvenzverfahrens, die Nichteröffnung mangels Vermögens nicht; die Abänderung des Sanierungsverfahrens in ein Konkursverfahren und die Aufhebung mangels Vermögens lässt es `offen` (Satz `liquidation_andere_insolvenzformen`). Anders als bei den §§ 141 und 143 ist hier also keine enge Konkurslesart gewählt.
 * § 146 Abs 2 Satz 1 verlangt „wichtige Gründe“ und einen Antrag; was ein wichtiger Grund ist, ist eine Wertung (RS0060068 nennt die Uneinigkeit der Liquidatoren als einen Fall). Der Satz sagt „kann“ bei wichtigen Gründen und nichts über den Fall ohne wichtigen Grund: Das Modell gibt dann `Deckung.nichtGedeckt` (die Vorschrift trägt die Ernennung nicht), nicht „unzulässig“ (wie bei § 140 Abs 1).
 * § 147 sagt, die Abberufung „kann“ auf Antrag aus wichtigen Gründen auch durch das Gericht erfolgen; ohne Antrag oder wichtigen Grund ist sie von der Vorschrift nicht getragen (`Deckung.nichtGedeckt`), mehr sagt der Satz nicht.
 * § 147 verlangt einen „einstimmigen Beschluß“; ob Enthaltungen oder nicht abgegebene Stimmen schaden, sagt die Vorschrift nicht (`offen`).
@@ -89,7 +89,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 104 Mutanten, 98 gültig, 95 getötet, 3 überlebt, 6 ungültig (Fehler in einer Definition).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 108 Mutanten, 101 gültig, 98 getötet, 3 überlebt, 7 ungültig (Fehler in einer Definition).
 * Überlebende, alle gleichwertig: vertauschte Argumente von `gerichtlicheErnennung`, `abberufungDurchGericht` und `eintragungOhneErbenLiquidator` (die Operanden werden symmetrisch verknüpft).
 * Satz ohne brechenden Mutanten: `gegenstand_wie_137` (Gleichheit über eine Definition ohne gültigen Mutanten; nicht weiter untersucht).
 * Definitionen ohne gültigen automatischen Mutanten: `eintragungsweg`, `gegenstandInLiquidation`; Handmutanten beide getötet.
@@ -121,11 +121,13 @@ structure Aufloesung where
   /-- Der Verwalter oder Masseverwalter stimmt zu, dass die Liquidation unterbleibt. -/
   zustimmungVerwalter : Bool
 
-/-- „Das Insolvenzverfahren eröffnet ist“ (§ 145 Abs 1): die Eröffnung des Konkursverfahrens (`Insolvenzereignis.konkurseroeffnung`, rechtskräftig oder nicht). Wortlautlesart: Abänderung, Nichteröffnung und Aufhebung mangels Vermögens (ebenfalls § 131 Z 3) sind keine Eröffnung (Spannungen, wie bei § 141). -/
-def Aufloesung.insolvenzverfahrenEroeffnet (a : Aufloesung) : Bool :=
+/-- „Das Insolvenzverfahren eröffnet ist“ (§ 145 Abs 1) ist weiter als „Konkursverfahren“: Die Eröffnung des Konkursverfahrens ist `ja`; die Nichteröffnung mangels Vermögens ist `nein` (es wurde kein Verfahren eröffnet); die Abänderung eines Sanierungsverfahrens in ein Konkursverfahren, die Aufhebung mangels Vermögens (das Verfahren war eröffnet, ist es nach dem Präsens des Wortlauts aber noch?) und ein anderes Ereignis sind `offen`; ohne Insolvenzereignis `nein`. -/
+def Aufloesung.insolvenzverfahrenEroeffnet (a : Aufloesung) : Wertung :=
   match a.insolvenz with
-  | some (.konkurseroeffnung _) => true
-  | _ => false
+  | none => .nein
+  | some (.konkurseroeffnung _) => .ja
+  | some (.nichteroeffnungMangelsVermoegen _) => .nein
+  | some _ => .offen
 
 /-- Ob die Liquidation stattfindet. -/
 inductive Liquidationslage where
@@ -143,9 +145,12 @@ inductive Liquidationslage where
     @key p145/abs2 -/
 def liquidationsLage (a : Aufloesung) : Liquidationslage :=
   if a.kuendigungOderKonkursGesellschafter && !a.zustimmungVerwalter then
-    (if a.insolvenzverfahrenEroeffnet then .offen else .liquidation)
-  else if a.insolvenzverfahrenEroeffnet || a.andereArtVereinbart then .unterbleibt
-  else .liquidation
+    (if a.insolvenzverfahrenEroeffnet = .nein then .liquidation else .offen)
+  else if a.andereArtVereinbart then .unterbleibt
+  else match a.insolvenzverfahrenEroeffnet with
+    | .ja => .unterbleibt
+    | .offen => .offen
+    | .nein => .liquidation
 
 /-! ## § 146: Bestellung der Liquidatoren -/
 
@@ -398,11 +403,13 @@ theorem liquidations_beispiele :
     liquidationsLage ⟨false, none, true, true⟩ = .liquidation ∧ liquidationsLage ⟨false, some (.konkurseroeffnung true), true, false⟩ = .offen ∧
     liquidationsLage ⟨false, some (.konkurseroeffnung true), true, true⟩ = .unterbleibt := by decide
 
-/-- § 145 Abs 1 und § 131 Z 3: Die anderen Formen der Z 3 (Abänderung, Nichteröffnung, Aufhebung mangels Vermögens) sind nach dem Wortlaut keine Eröffnung des Insolvenzverfahrens; die Liquidation findet statt. -/
+/-- § 145 Abs 1 und § 131 Z 3: „Insolvenzverfahren eröffnet“ ist weiter als „Konkursverfahren“. Abänderung und Aufhebung mangels Vermögens ergeben `offen`, nicht positiv `liquidation`; die Nichteröffnung mangels Vermögens lässt die Liquidation stattfinden. Mit anderer Vereinbarung unterbleibt sie in jedem Fall. -/
 theorem liquidation_andere_insolvenzformen :
-    liquidationsLage ⟨false, some .abaenderungSanierungInKonkurs, false, false⟩ = .liquidation ∧
+    liquidationsLage ⟨false, some .abaenderungSanierungInKonkurs, false, false⟩ = .offen ∧
     liquidationsLage ⟨false, some (.nichteroeffnungMangelsVermoegen true), false, false⟩ = .liquidation ∧
-    liquidationsLage ⟨false, some (.aufhebungMangelsVermoegen true), false, false⟩ = .liquidation := by decide
+    liquidationsLage ⟨false, some (.aufhebungMangelsVermoegen true), false, false⟩ = .offen ∧
+    liquidationsLage ⟨true, some .abaenderungSanierungInKonkurs, false, false⟩ = .unterbleibt ∧
+    liquidationsLage ⟨false, some .abaenderungSanierungInKonkurs, true, true⟩ = .offen := by decide
 
 /-- § 145 Abs 2: Ohne Zustimmung des Verwalters unterbleibt die Liquidation in den Fällen des Abs 2 nie, es sei denn, der Wortlaut lässt es offen (Insolvenz über die Gesellschaft). -/
 theorem abs2_ohne_zustimmung_nie_unterbleibt (andere : Bool) (insolvenz : Option Insolvenzereignis) :

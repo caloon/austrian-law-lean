@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.LiquidationGesellschaft
+import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 
 /-!
 # Befugnisse der Liquidatoren, Liquidationsbilanz, Verteilung des Gesellschaftsvermögens (§§ 151 bis 156 UGB)
@@ -42,6 +43,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 151 bis
 * § 152 sagt, die Liquidatoren haben den einstimmig beschlossenen Anordnungen „Folge zu leisten“; für nicht einstimmige Anordnungen sagt die Vorschrift nichts (`offen`, nicht „keine Bindung“).
 * § 154 Abs 1: Die Liquidatoren haben bei Beginn und bei Beendigung eine Bilanz aufzustellen; ob zwischendurch (etwa jährlich) eine aufzustellen ist, sagt der Absatz nicht (`offen`).
 * § 155 Abs 1: „Unter Berücksichtigung ihrer Guthaben und Verbindlichkeiten“ nennt nicht die Rechenart. Das Modell rechnet über alle Gesellschafter zwei Lesarten (Rest berichtigt um die Summe der Salden und eigener Saldo, gegen reine Quote); jede verteilt genau den Rest, dazwischen ist das Ergebnis offen (`Verteilung.zwischen`).
+* § 155 Abs 1: Lesart 2 (reine Quote) berücksichtigt die Salden nicht; sie ist nur haltbar, wenn man annimmt, dass die Salden schon im Rest oder in der Schlussbilanz ausgeglichen sind. Der Wortlaut verweist auf Guthaben und Verbindlichkeiten, „wie sie sich aufgrund der Schlussbilanz ergeben“; die Schlussbilanz ist nicht modelliert, die Salden sind Eingaben des Sachverhalts. In Lesart 1 ist ein negativer Betrag eine Einzahlung (Nachschuss), die der Wortlaut des Abs 1 nicht regelt; Abs 4 verteilt einen Ausfall nach den Verbindlichkeiten, nicht nach der Quote (`negative_verteilung_beispiel`).
 * § 155 Abs 2 Satz 1: „entbehrlich“ ist eine Wertung der Liquidatoren; das Modell gibt nur die Obergrenze (`hoechstbetragVorlaeufigeVerteilung`), nicht die Aussage, dass dieser Betrag zu verteilen ist. Ob die Aussetzungspflicht nach Abs 3 auch die vorläufige Verteilung nach Abs 2 erfasst, sagt der Wortlaut nicht (nicht modelliert).
 * § 155 Abs 4 Satz 1: „im Verhältnis ihrer Verbindlichkeiten“: Hat kein übriger Gesellschafter eine Verbindlichkeit, ist das Verhältnis nicht bestimmt; das Modell gibt `none` (`verhaeltnisAnteile`). Satz 2 verteilt den Ausfall „wie ein Verlust“ nach der Beteiligung.
 * § 156: „soweit sich nicht ... aus dem Zwecke der Liquidation ein anderes ergibt“ ist eine Wertung je Vorschrift (`vorschriftAnwendbar`, `vorschriftenAnwendbar`); nach der Beendigung der Liquidation sagt die Vorschrift nichts (`offen`). Welche Vorschriften zum zweiten und dritten Titel gehören, ist hier nicht festgelegt; angeschlossen ist nur der Fall des § 122 Abs 1 (`anderesNachParagraph155`).
@@ -61,7 +63,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 151 bis
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 76 Mutanten, 63 gültig, 62 getötet, 1 überlebt, 13 ungültig (Fehler in einer Definition).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 83 Mutanten, 68 gültig, 67 getötet, 1 überlebt, 15 ungültig (Fehler in einer Definition).
 * Überlebender, gleichwertig: `hoechstbetragVorlaeufigeVerteilung`, vertauschte Argumente von `min` (kommutativ).
 * Sätze ohne brechenden Mutanten: `weisung_gerichtlich_unerheblich`, `liquidator_ergebnis_beispiele`, `summe_linear`, `summe_anteile` (Aussagen über Definitionen, die nur ungültige Mutanten zulassen; nicht weiter untersucht).
 * Definitionen ohne gültigen automatischen Mutanten: `liquidationsergebnisAnteil`, `summeGewichte`, `summeSalden`, `ausfallAnteile`; Handmutanten alle getötet.
@@ -77,6 +79,7 @@ namespace AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter (Quote anteilMalNenner)
+open AustrianLawLean.UGB.OGAnmeldungBeteiligung (Beteiligung)
 
 /-! ## § 151: Unbeschränkbarkeit -/
 
@@ -161,6 +164,13 @@ structure Gesellschafter where
   verbindlichkeit : Nat
   deriving DecidableEq, Repr
 
+/-- Übergang von der Beteiligung nach § 109 (OG-Modul) zu den Gewichten der Gesellschafter: Kapitalanteile geben ihre Zähler, gleiche Teile je Gesellschafter 1; bei `Beteiligung.offen` gibt es keine Gewichte (`none`). -/
+def gewichteVon (b : Beteiligung) : Option (List Nat) :=
+  match b with
+  | .nachKapitalanteilen z _ => some z
+  | .gleicheTeile n => some (List.replicate n 1)
+  | .offen => none
+
 /-- Der Saldo aus Guthaben und Verbindlichkeit (Cent, negativ: Verbindlichkeit überwiegt). -/
 def Gesellschafter.saldo (g : Gesellschafter) : Int := (g.guthaben : Int) - (g.verbindlichkeit : Int)
 
@@ -170,12 +180,13 @@ def summeGewichte (gs : List Gesellschafter) : Nat := (gs.map Gesellschafter.gew
 /-- Die Summe der Salden aller Gesellschafter (Cent). -/
 def summeSalden (gs : List Gesellschafter) : Int := (gs.map Gesellschafter.saldo).sum
 
-/-- Lesart 2 des § 155 Abs 1: Nur die Quote am Rest; jeder Betrag ist mit der Summe der Gewichte multipliziert (Rest mal Gewicht). -/
+/-- Lesart 2 des § 155 Abs 1: Nur die Quote am Rest, ohne Berücksichtigung der Guthaben und Verbindlichkeiten (`Gesellschafter.saldo` wird nicht verwendet); jeder Betrag ist mit der Summe der Gewichte multipliziert (Rest mal Gewicht). -/
 def anspruchNachQuote (rest : Nat) (gs : List Gesellschafter) : List Int :=
   gs.map (fun g => (rest : Int) * g.gewicht)
 
 /-- Lesart 1 des § 155 Abs 1: Der Rest wird um die Summe der Salden aller Gesellschafter berichtigt (der verteilbare Teil ist Rest minus Summe der Salden), darauf entfällt die Quote, dazu kommt der eigene Saldo.
-    Jeder Betrag ist mit der Summe der Gewichte multipliziert: (Rest − Summe der Salden) mal Gewicht plus Saldo mal Summe der Gewichte. Die Beträge aller Gesellschafter ergeben zusammen den Rest (`summe_verrechnung`). -/
+    Jeder Betrag ist mit der Summe der Gewichte multipliziert: (Rest − Summe der Salden) mal Gewicht plus Saldo mal Summe der Gewichte. Die Beträge aller Gesellschafter ergeben zusammen den Rest (`summe_verrechnung`).
+    Einzelne Beträge können negativ sein (Rest kleiner als die Summe der Guthaben, oder eine Verbindlichkeit über dem Anteil): Ein negativer Betrag ist keine Auszahlung, sondern eine Einzahlung des Gesellschafters, also eine Nachschusspflicht, die unter § 155 Abs 4 fällt (`verhaeltnisAnteile`); sie wird hier nicht still verrechnet. -/
 def anspruchMitVerrechnung (rest : Nat) (gs : List Gesellschafter) : List Int :=
   gs.map (fun g => ((rest : Int) - summeSalden gs) * g.gewicht + g.saldo * (summeGewichte gs : Int))
 
@@ -284,6 +295,11 @@ theorem liquidator_ergebnis_beispiele :
 
 /-- Beispiel: Drei gleiche Drittel, Guthaben 300 bei A, sonst nichts. -/
 def beispielDrittel : List Gesellschafter := [⟨1, 300, 0⟩, ⟨1, 0, 0⟩, ⟨1, 0, 0⟩]
+
+/-- § 155 Abs 1, Rest 0 und Guthaben 300 bei A: Lesart 1 gibt A 600 (200 Cent) und B und C je −300 (−100 Cent), also Einzahlungen; reine Quote 0. Das Ergebnis liegt zwischen den Lesarten, der negative Betrag ist als solcher erkennbar. Die Gewichte stammen aus der Beteiligung nach § 109 (`gewichteVon`). -/
+theorem negative_verteilung_beispiel :
+    verteilung 0 beispielDrittel = some [.zwischen 0 600, .zwischen (-300) 0, .zwischen (-300) 0] ∧
+    gewichteVon (.nachKapitalanteilen [1, 1, 1] 3) = some [1, 1, 1] ∧ gewichteVon (.gleicheTeile 3) = some [1, 1, 1] ∧ gewichteVon .offen = none := by decide
 
 /-- § 155 Abs 1 (Rest 900 Cent, drei Drittel, Guthaben 300 bei A): Die Lesart nach reiner Quote gibt jedem 900 (mal 3: 300 Cent), die Verrechnung A 1500 (500 Cent), B und C je 600 (200 Cent); für jeden Gesellschafter liegt das Ergebnis zwischen den Lesarten.
     Ohne Salden stehen die Beträge fest; ohne Gewichte `none`. -/

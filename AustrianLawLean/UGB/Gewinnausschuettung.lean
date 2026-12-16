@@ -41,7 +41,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 167 (0 Tr
 * **Auszahlung (`auszahlungsgrenze`, `gewinn_auszahlung_beispiele`):** Der Kommanditist kann den Gewinn nur bis zur Grenze verlangen, die die Einlage und die ungedeckten Verluste lassen; bei teilweise nicht geleisteter Einlage liegt sie zwischen den beiden Lesarten, bei voll geleisteter Einlage und ohne Verlust ist der ganze Gewinn nicht gesperrt (`voll_geleistet_ohne_verlust`).
 * **Rückzahlung (`rueckzahlungspflicht`):** Spätere Verluste verpflichten nicht zur Rückzahlung des bezogenen Gewinns; für andere Gründe sagt Abs 2 nichts.
 * **Schuldner (`richtetSichGegen`):** Der Entnahmeanspruch richtet sich gegen die Gesellschaft, nicht gegen die Mitgesellschafter.
-* **Ausgleich (`ausgleichspflichtNach137Abs4`):** Hat der Kommanditist die bedungene Einlage voll geleistet, trifft ihn weder die Ausgleichspflicht nach § 137 Abs 4 noch die Pflicht nach § 155 Abs 4; sonst sagt § 169 nichts (`offen`).
+* **Ausgleich (`ausgleichspflichtNach137Abs4`):** Hat der Kommanditist die bedungene Einlage voll geleistet, trifft ihn weder die Ausgleichspflicht nach § 137 Abs 4 noch die Pflicht nach § 155 Abs 4; sonst sagt § 169 nichts (`offen`); bei Teilleistung ist der geleistete Teil befreit (`vonAusgleichBefreit`, `gewinn_ausgleich_teilleistung`).
 
 **Annahmen:**
 * Beträge in ganzen Cent. Die Einlage, die Verluste und der Gewinn werden als Beträge übergeben; negative Beträge gibt es nicht (ein Verlust steht in `Einlage.ungedeckteVerluste`).
@@ -49,7 +49,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 167 (0 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 50 Mutanten, 43 gültig, 43 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Der Mutant der Negation in `restNachParagraph121` überlebte zunächst und wird durch `gewinn_rest_zweifelsregel` (Zweifelsregel gegen Gesetzesverteilung des Verlusts) getötet.
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 51 Mutanten, 44 gültig, 44 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Der Mutant der Negation in `restNachParagraph121` überlebte zunächst und wird durch `gewinn_rest_zweifelsregel` (Zweifelsregel gegen Gesetzesverteilung des Verlusts) getötet.
 * Keine Sätze ohne brechenden Mutanten.
 * Definition ohne gültigen Mutanten: `Auszahlungsgrenze.spanne`; Handmutant getötet.
 
@@ -209,6 +209,9 @@ def richtetSichGegen (g : Gegner) : Wertung :=
 def ausgleichspflichtNach137Abs4 (bedungen geleistet : Nat) : Wertung :=
   if bedungen ≤ geleistet then .nein else .offen
 
+/-- § 169 „soweit“ (Teilleistung, zu `ausgleichspflichtNach137Abs4`): Der geleistete Teil der bedungenen Einlage (höchstens diese) ist von § 137 Abs 4 und § 155 Abs 4 ausgenommen; für den nicht geleisteten Rest sagt § 169 nichts (`offen`). -/
+def vonAusgleichBefreit (bedungen geleistet : Nat) : Nat := min geleistet bedungen
+
 /-! ## Sätze -/
 
 /-- § 167: Gewinn: der angemessene Betrag zuerst (höchstens der Gewinn), der Rest nach § 121; Verlust und Null ganz nach § 121; Vertrag geht vor. -/
@@ -260,6 +263,10 @@ theorem rueckzahlung_und_gegner :
 theorem gewinn_ausgleich_beispiele :
     ausgleichspflichtNach137Abs4 1000 1000 = .nein ∧ ausgleichspflichtNach137Abs4 1000 1200 = .nein ∧ ausgleichspflichtNach137Abs4 1000 999 = .offen ∧
     ausgleichspflichtNach137Abs4 1000 1 = .offen ∧ ausgleichspflichtNach137Abs4 1000 0 = .offen ∧ ausgleichspflichtNach137Abs4 0 0 = .nein := by decide
+
+/-- § 169 „soweit“: Bei Teilleistung (600 von 1000) sind 600 befreit, bei voller Leistung und Überzahlung höchstens die bedungenen 1000, ohne Leistung 0. -/
+theorem gewinn_ausgleich_teilleistung :
+    vonAusgleichBefreit 1000 600 = 600 ∧ vonAusgleichBefreit 1000 1000 = 1000 ∧ vonAusgleichBefreit 1000 1200 = 1000 ∧ vonAusgleichBefreit 1000 0 = 0 := by decide
 
 /-- § 167 Satz 2 mit § 121 (OG-Modul): Der Rest von 700 wird bei gleichem Ausmaß der Mitwirkung nach den Kapitalanteilen 60 und 40 zugewiesen; ein Verlust von 500 mit dem Merkmal „Verlust“ ebenso; ungleiches Ausmaß ohne Abrede `offen`; vertragliche Abweichung `none`. -/
 theorem gewinn_rest_nach_121_beispiele :
