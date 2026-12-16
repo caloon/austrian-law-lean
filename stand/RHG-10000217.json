@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10000217",
+  "indizes": [
+    "10/08 Volksanwaltschaft, Rechnungshof"
+  ],
+  "normen": [
+    {
+      "kurz": "RHG",
+      "gesetzesnummer": "10000217",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40176742",
+      "hash": "sha256:050bd98d5d9f104b84e18590069106a0c0be4040be913f2f0727bf09ce2e404c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Rechnungsabschluesse.lean"
+      ]
+    }
+  ]
+}

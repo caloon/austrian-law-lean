@@ -1,0 +1,20 @@
+{
+  "gesetzesnummer": "10009941",
+  "indizes": [
+    "72/16 Sonstiges Wissenschaft, Hochschulen"
+  ],
+  "normen": [
+    {
+      "kurz": "DUK-G",
+      "gesetzesnummer": "10009941",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12127612",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AkademischeGrade.lean"
+      ],
+      "ausser_kraft": "2005-06-30",
+      "notiz": "Rechtsgrundlage der Gruppe akademische-grade (Fassung bis 2005-06-30; Gesetz ohne geltende Gesamtfassung, daher kein Hash)"
+    }
+  ]
+}

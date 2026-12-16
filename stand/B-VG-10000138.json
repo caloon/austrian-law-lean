@@ -201,7 +201,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BVG/Gesetzgebung.lean"
+        "AustrianLawLean/BVG/Gesetzgebung.lean",
+        "AustrianLawLean/Gruppen/Rechnungsabschluesse.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -1900,7 +1901,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/Rechnungshof.lean"
+        "AustrianLawLean/BVG/Rechnungshof.lean",
+        "AustrianLawLean/Gruppen/Rechnungsabschluesse.lean"
       ]
     },
     {
