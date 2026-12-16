@@ -579,6 +579,44 @@ def kaufkraft_tabelle(art1: str) -> list[tuple[str, int | str]] | None:
     return zeilen or None
 
 
+def kaufkraft_verschmolzen(tabellen: list[list[tuple[str, int | str]] | None]) -> list[list[str]]:
+    """Je Tabelle die Namen, die wohl zwei Dienstorte verschmelzen (nie raten: solche Tabellen gelten als nicht sicher gelesen).
+
+    `kaufkraft_tabelle` liest Wort für Wort: ein Name ohne Wert (oder eine Unterschrift vor der Tabelle) hängt am nächsten Namen
+    („Plassnik Abidjan 25“, „London Rio de Janeiro 5“). Das sieht man erst im Vergleich aller Tabellen: Ein Name, der in genau einer Tabelle
+    steht und sich an einer Wortgrenze so teilen lässt, dass ein Teil als eigener Name in mindestens zwei Tabellen vorkommt, gilt als
+    verschmolzen. Echte Einmal-Orte („Confingnon“, „Mezőberény“) haben keinen solchen Teil und bleiben. Ein Name, der in zwei oder mehr
+    Tabellen steht (auch ein Tippfehler wie „Ammam“), wird nie beanstandet. `None`-Tabellen zählen nicht."""
+    je_name: dict[str, int] = {}
+    for t in tabellen:
+        for n in {o for o, _ in (t or [])}:
+            je_name[n] = je_name.get(n, 0) + 1
+    aus: list[list[str]] = []
+    for t in tabellen:
+        verdaechtig = []
+        for n in dict.fromkeys(o for o, _ in (t or [])):
+            w = n.split(" ")
+            if je_name[n] == 1 and any(je_name.get(" ".join(w[:i]), 0) >= 2 or je_name.get(" ".join(w[i:]), 0) >= 2
+                                       for i in range(1, len(w))):
+                verdaechtig.append(n)
+        aus.append(verdaechtig)
+    return aus
+
+
+def kaufkraft_namen_pruefen(liste: list["Kaufkraft"], offen: list[str]) -> None:
+    """Setzt jede Tabelle (auch Nachträge), die einen verschmolzenen Namen hat (`kaufkraft_verschmolzen`), auf `None` und meldet sie."""
+    tabs = [(k, None) for k in liste] + [(k, n) for k in liste for n in k.nachtraege]
+    for (k, n), namen in zip(tabs, kaufkraft_verschmolzen([(k if n is None else n).zeilen for k, n in tabs])):
+        if not namen:
+            continue
+        if n is None:
+            k.zeilen = None
+        else:
+            n.zeilen = None
+        was = "Tabelle" if n is None else f"Nachtrag für {n.monat}"
+        offen.append(f"{k.gesetzesnummer}: {was} nicht sicher gelesen, Name verschmilzt wohl zwei Dienstorte: " + ", ".join(namen))
+
+
 def kaufkraft_grundlage(kopf: str) -> tuple[str, list[int]] | None:
     """Die Ermächtigung aus dem Ingress („Auf Grund des § 21b Abs. 2 und 3 des Gehaltsgesetzes 1956 …“)."""
     m = KK_GRUNDLAGE.search(kopf)
@@ -669,6 +707,7 @@ def lean_zeilen(z: list[tuple[str, int | str]] | None, nummern: dict[str, int]) 
 
 def kaufkraft_lean(q: Quelle, offen: list[str]) -> str:
     liste = [kaufkraft(q, e, offen) for e in eintraege("kaufkraftausgleichszulagen")]
+    kaufkraft_namen_pruefen(liste, offen)
     liste.sort(key=lambda k: (k.monat is None, k.monat or (0, 0), k.bgbl_jahr, k.nr))
     namen = sorted({o for k in liste for o, _ in (k.zeilen or []) + [x for n in k.nachtraege for x in (n.zeilen or [])]})
     nummern = {o: i for i, o in enumerate(namen)}

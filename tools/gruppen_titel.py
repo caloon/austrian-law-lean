@@ -24,8 +24,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gesetzesgruppen  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-# Gruppe → Suchwort im Titel. Nur Gruppen, bei denen die Grafik etwas aus dem (oft abgeschnittenen) Titelende liest.
-SUCHE = {"kaufkraftausgleichszulagen": "Kaufkraftausgleichszulagen", "strassenverlauf": "Straßenverlaufes"}
+# Gruppe → Suchwörter im Titel (eine Suche je Wort). Nur Gruppen, bei denen die Grafik etwas aus dem (oft abgeschnittenen) Titelende
+# liest. BGBl. II Nr. 343/2022 (September 2022) nennt „Kaufkraftausgleichszulagen“ im Kurztitel nicht; „Hundertsätze“ findet es.
+SUCHE = {"kaufkraftausgleichszulagen": ("Kaufkraftausgleichszulagen", "Hundertsätze"), "strassenverlauf": ("Straßenverlaufes",)}
 DATEI = ROOT / "site" / "gruppen-titel.json"
 
 
@@ -66,13 +67,14 @@ def holen(cache: Path, root: Path = ROOT) -> dict[str, str]:
     for gid, wort in SUCHE.items():
         gesucht = {nr for (kreis, nr), g in zu.items() if g == gid and kreis == "Bund"}
         gefunden: dict[str, str] = {}
-        nr, treffer = 1, 1
-        while (nr - 1) * 100 < treffer:
-            treffer, titel = seite(wort, umfang["stand"], nr, cache)
-            for gnr, t in titel:
-                if gnr in gesucht:
-                    gefunden.setdefault(gnr, t)
-            nr += 1
+        for suchwort in wort:
+            nr, treffer = 1, 1
+            while (nr - 1) * 100 < treffer:
+                treffer, titel = seite(suchwort, umfang["stand"], nr, cache)
+                for gnr, t in titel:
+                    if gnr in gesucht:
+                        gefunden.setdefault(gnr, t)
+                nr += 1
         fehlt = sorted(gesucht - set(gefunden))
         if fehlt:
             print(f"Hinweis: {gid}: kein voller Titel für {len(fehlt)} Einträge ({', '.join(fehlt[:5])}), der gekürzte bleibt", file=sys.stderr)

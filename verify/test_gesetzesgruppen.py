@@ -54,6 +54,26 @@ class Regel(unittest.TestCase):
             gg.zuordnen([eintrag("Errichtung einer Notarstelle")], gruppen)
         self.assertEqual(gg.zuordnen([eintrag("Notariatsordnung")], gruppen), {("Bund", "1"): "a"})
 
+    def test_kaufkraft_regel_trifft_auch_doppeltes_leerzeichen_und_gekuerzten_kurztitel(self) -> None:
+        """Drei Monatsverordnungen entgingen der Regel: Nr. 157/2022 und 178/2023 (doppeltes Leerzeichen nach „von“) und Nr. 343/2022
+        (der Kurztitel lässt „Kaufkraftausgleichszulagen“ aus). Fremdes darf nicht hineinkommen."""
+        g = next(x for x in gg.laden() if x["id"] == "kaufkraftausgleichszulagen")["regel"]
+        pre = "Festsetzung von Hundertsätzen für die Bemessung von"
+        for t in (pre + " Kaufkraftausgleichszulagen für im Ausland verwendete Beamte und Vertragsbedienstete des Bundes",
+                  pre + "  Kaufkraftausgleichszulagen für im Ausland verwe", pre + " für im Ausland verwendete Beamte und Vertragsbed"):
+            self.assertTrue(gg.passt(g, eintrag(t)), t)
+        for t in ("Festsetzung von Hundertsätzen für die Bemessung der Kaufkraft", pre + " Gebühren", "Betragsanpassung der Leistungen"):
+            self.assertFalse(gg.passt(g, eintrag(t)), t)
+        self.assertFalse(gg.passt(g, eintrag(pre + " Kaufkraftausgleichszulagen", typ="BG")))
+        # in site/umfang.json: dieselben Treffer wie die einfache Titelsuche nach „Hundertsätze … Bemessung von“ mit Typ V, Bund
+        treffer = [e["gesetzesnummer"] for e in UMFANG["gesetze"] if gg.passt(g, e)]
+        suche = [e["gesetzesnummer"] for e in UMFANG["gesetze"] if e["kreis"] == "Bund" and e["typ"] == "V"
+                 and gg.glatt(e["titel"] or "").startswith(pre + " ")
+                 and ("Kaufkraftausgleichszulagen" in e["titel"] or "für im Ausland verwendete" in e["titel"])]
+        self.assertEqual(sorted(treffer), sorted(suche))
+        for nr in ("20011887", "20012011", "20012283"):
+            self.assertIn(nr, treffer)
+
     def test_echte_gruppen_ohne_doppel(self) -> None:
         gruppen = gg.laden()
         zu = gg.zuordnen(UMFANG["gesetze"], gruppen)   # bricht bei doppelter Zuordnung ab

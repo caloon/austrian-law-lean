@@ -16,14 +16,16 @@ oder, wo der RIS-Text keinen Wert führt, kein Wert). Die Instanzen stehen in
 Prüffunktionen, damit die Daten sie importieren können.
 
 Fassung: RIS, § 21b GehG (`NOR40274328`, geltende Fassung am 16. Dezember 2026; `NOR40088993`, Fassung am 23. August 2007, dem
-Inkrafttreten der ältesten Verordnung der Gruppe). Bundesgesetzblattgesetz 2004 § 4 (`NOR40263272`).
+Inkrafttreten der ältesten Verordnung der Gruppe). Bundesgesetzblattgesetz 2004 § 4 (`NOR40263272`) und § 11 (`NOR40045914`, Stammfassung
+BGBl. I Nr. 100/2003, ELI bgbl/i/2003/100/P11).
 
 Zitate (Rechtsgrundlage, geltende Fassung):
 * **§ 21b Abs 1 GehG:** „Dem Beamten gebührt, solange für seinen ausländischen Dienstort ein Hundertsatz nach Abs. 2 festgesetzt ist, eine Kaufkraftausgleichszulage im Ausmaß dieses Hundertsatzes seines Monatsbezuges, seiner Sonderzahlung und seiner Auslandsverwendungszulage.“
 * **§ 21b Abs 2 GehG:** „Die Bundesministerin oder der Bundesminister für europäische und internationale Angelegenheiten hat im Einvernehmen mit der Bundeskanzlerin oder dem Bundeskanzler für Dienstorte im Ausland, an denen die Kaufkraft des Euro geringer ist als in Wien, durch Verordnung monatliche Hundertsätze für die Bemessung von Kaufkraftausgleichszulagen festzusetzen.“ und „Der kundgemachte Hundertsatz gilt jeweils für den in der Verordnung festgesetzten Monat.“
-* **§ 21b Abs 3 GehG** (Satz 1): „Zum Zwecke der Festsetzung der monatlichen Hundertsätze nach Abs. 2 sind die Ergebnisse von wirtschaftswissenschaftlichen Kaufkrafterhebungs- und Kaufkraftberechnungsverfahren heranzuziehen, die auf möglichst zeitnahen Wirtschaftsdaten beruhen.“
+* **§ 21b Abs 3 GehG** (Satz 1): „Zum Zwecke der Festsetzung der monatlichen Hundertsätze nach Abs. 2 sind die Ergebnisse von wirtschaftswissenschaftlichen Kaufkrafterhebungs- und Kaufkraftberechnungsverfahren heranzuziehen, die auf möglichst zeitnahen Wirtschaftsdaten beruhen.“ (Satz 2): „Können für einzelne Dienstorte Kaufkrafterhebungen und Kaufkraftberechnungen auf Grund außerordentlicher Ereignisse im Aufenthaltsland nicht oder nur unter Aufbietung unverhältnismäßig hoher Mittel durchgeführt werden, sind für diese Dienstorte mit Bedacht auf die Gegebenheiten des jeweiligen Landes Hundertsätze näherungsweise festzusetzen.“
 * **§ 21b Abs 2 GehG, Fassung ab 2007** (`NOR40088993`, Satz 1, Ressortbezeichnung damals): „Der Bundesminister für europäische und internationale Angelegenheiten hat im Einvernehmen mit dem Bundeskanzler für Dienstorte im Ausland, an denen die Kaufkraft des Euro geringer ist als in Wien, durch Verordnung monatliche Hundertsätze für die Bemessung von Kaufkraftausgleichszulagen festzusetzen.“
 * **§ 4 Abs 1 Z 2 BGBlG 2004** (Auszug): „Das Bundesgesetzblatt II (BGBl. II) ist bestimmt zur Verlautbarung […] der Verordnungen der Bundesregierung und der Bundesminister […]“
+* **§ 11 Abs 1 BGBlG 2004:** „Verlautbarungen im Bundesgesetzblatt mit verbindlichem Inhalt treten, soweit darin oder gesetzlich nicht ausdrücklich anderes bestimmt ist, mit Ablauf des Tages der Freigabe zur Abfrage in Kraft. Jede Nummer des Bundesgesetzblattes hat diesen Tag zu enthalten.“ Das Modell nimmt an, dass das Ausgabedatum des BGBl authentisch (Teil II) dieser Tag ist (Annahme: Ausgabedatum gleich Tag der Freigabe zur Abfrage); `Verordnung.inkraft` ist das Inkrafttretensdatum der RIS-Metadaten.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -36,15 +38,18 @@ Siehe `AustrianLawLean/Gruppen/KaufkraftzulagenPruefung.lean`.
 * Die Höhe der Zulage (das Ausmaß ergibt sich aus Monatsbezug, Sonderzahlung und Auslandsverwendungszulage nach § 21b Abs 1 GehG),
   die Kaufkraftberechnung (§ 21b Abs 3 GehG: ‚wirtschaftswissenschaftliche Verfahren‘) und die Frage, ob ein Hundertsatz sachlich
   richtig ist.
-* Das Inkrafttreten von Verordnungen im Bundesgesetzblatt: Eine Norm, die es für Verordnungen allgemein regelt, ist nicht belegt;
-  das Modell hält nur fest, was die Daten zeigen.
-* Ob eine Verordnung für einen Monat gilt, der vor ihrer Kundmachung begonnen hat (Rückwirkung): § 21b Abs 2 GehG regelt das nicht
-  ausdrücklich; solche Verordnungen sind `offen`, nie ‚verletzt‘.
+* Eine eigene Inkrafttretensbestimmung einer Verordnung (dann ginge sie nach § 11 Abs 1 BGBlG 2004 vor: ‚soweit darin … ausdrücklich
+  anderes bestimmt ist‘) und die Papierausgabe nach § 11 Abs 2 BGBlG 2004 (Fall des § 7 Abs 3): Gelesen wurde keine eigene
+  Inkrafttretensbestimmung der Verordnungen; der Satz prüft nur das Ergebnis (Folgetag der Ausgabe) gegen die RIS-Metadaten.
+* Ob eine Verordnung für einen Monat gilt, der vor ihrer Kundmachung begonnen hat (Rückwirkung): § 21b Abs 2 Satz 2 GehG ordnet den
+  Hundertsatz dem Monat zu; ob das für Tage vor der Kundmachung gilt, ist nicht geklärt. Solche Verordnungen sind `offen`, nie ‚verletzt‘.
+* Vertragsbedienstete: Der Titel der Verordnungen nennt ‚Beamte und Vertragsbedienstete des Bundes‘, § 21b Abs 1 GehG nur ‚dem Beamten‘.
+  Wie die Hundertsätze auf Vertragsbedienstete (Vertragsbedienstetengesetz 1948) wirken, ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Schema der Hundertsätze der Kaufkraftausgleichszulagen (§ 21b Abs 1 bis 3 GehG, § 4 BGBlG 2004) | `Verordnung`, `monatStimmt`, `rueckwirkung`, `nachtragAendert`
+-- Modultabelle: Schema der Hundertsätze der Kaufkraftausgleichszulagen (§ 21b Abs 1 bis 3 GehG, §§ 4, 11 BGBlG 2004) | `Verordnung`, `monatStimmt`, `ohneRueckwirkung`, `nachtragAendert`
 
 namespace AustrianLawLean.Gruppen.Kaufkraftzulagen
 
@@ -69,7 +74,7 @@ def Monat.zaehler (m : Monat) : Nat := m.jahr * 12 + m.monat - 1
 
 /-- Der Wert, den die Tabelle einer Verordnung bei einem Dienstort führt: ein Hundertsatz, ein Strich (so steht es im Wortlaut,
 § 21b Abs 1 GehG gewährt die Zulage nur, ‚solange … ein Hundertsatz … festgesetzt ist‘) oder gar kein Wert (im RIS-Text endet die Zeile
-beim Namen; das ist eine Beobachtung am Text, keine Rechtsfolge). -/
+beim Namen; das ist eine Beobachtung am RIS-Text, keine Rechtsfolge und kein Fehler der Verordnung). -/
 inductive Satz where
   | prozent (n : Nat)
   | strich
@@ -173,16 +178,18 @@ def lage (v : Verordnung) : Option Lage :=
     else some .imMonat
   | _, _ => none
 
-/-- Gilt die Verordnung ohne Rückwirkung, tritt sie also spätestens mit dem ersten Tag des Geltungsmonats in Kraft? `ja`, wenn das
-Inkrafttreten am oder vor dem Monatsersten liegt. Sonst `offen`, nie `nein`: Ob eine Verordnung für einen schon begonnenen Monat gelten
-darf, regelt § 21b Abs 2 GehG nicht ausdrücklich, und eine allgemeine Norm dazu ist nicht belegt. `offen` auch ohne gesicherten Monat. -/
-def rueckwirkung (v : Verordnung) : Wertung :=
+/-- Gilt die Verordnung ohne Rückwirkung, tritt sie also spätestens mit dem ersten Tag des Geltungsmonats in Kraft? `ja` heißt: keine
+Rückwirkung (das Inkrafttreten liegt am oder vor dem Monatsersten). Sonst `offen`, nie `nein`: § 21b Abs 2 Satz 2 GehG ordnet den
+Hundertsatz dem Monat zu (‚Der kundgemachte Hundertsatz gilt jeweils für den in der Verordnung festgesetzten Monat‘); ob das für Tage vor der
+Kundmachung gilt, ist nicht geklärt. `offen` auch ohne gesicherten Monat. -/
+def ohneRueckwirkung (v : Verordnung) : Wertung :=
   match v.monat with
   | some m => if Datum.le v.inkraft m.erster then ja else offen
   | none => offen
 
-/-- Das Inkrafttreten ist der Folgetag der Ausgabe des BGBl (die Verordnungen enthalten keine eigene Inkrafttretensbestimmung);
-`offen`, wenn die Ausgabe nicht bekannt ist. Beobachtung an den Daten, keine belegte Rechtspflicht für Verordnungen. -/
+/-- Das Inkrafttreten ist der Folgetag der Ausgabe des BGBl: der Regelfall des § 11 Abs 1 BGBlG 2004 (‚mit Ablauf des Tages der Freigabe zur
+Abfrage in Kraft‘), wenn weder die Verordnung noch ein Gesetz ausdrücklich anderes bestimmt. Annahme: Das Ausgabedatum des BGBl authentisch ist
+der Tag der Freigabe zur Abfrage. `offen`, wenn die Ausgabe nicht bekannt ist. -/
 def inkraftFolgetagAusgabe (v : Verordnung) : Wertung :=
   match v.ausgabe with
   | some d => ofBool (v.inkraft == Datum.folgetag d)
@@ -216,9 +223,10 @@ def orteEindeutig (v : Verordnung) : Wertung :=
   | some z => ofBool (ohneDoppelte (z.map (·.ort)))
   | none => offen
 
-/-- Jede Zeile der Tabelle führt einen Wert (Hundertsatz oder Strich); `nein`, wo der RIS-Text bei einem Dienstort keinen Wert
-führt, `offen`, wo die Tabelle nicht gelesen ist. -/
-def wertJeOrt (v : Verordnung) : Wertung :=
+/-- Misst einen Defekt des RIS-Textes, keinen der Verordnung: Jede Zeile der gelesenen Tabelle führt im RIS-Text einen Wert (Hundertsatz oder
+Strich). `nein`, wo der RIS-Text bei einem Dienstort keinen Wert führt (BGBl. II Nr. 45/2008, Zürich: im authentischen BGBl steht dort 18),
+`offen`, wo die Tabelle nicht gelesen ist. -/
+def wertJeOrtImRisText (v : Verordnung) : Wertung :=
   match v.zeilen with
   | some z => ofBool (z.all fun a => a.satz != .ohneWert)
   | none => offen
