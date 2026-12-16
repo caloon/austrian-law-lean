@@ -177,6 +177,10 @@ EOF2
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "kernlogik.py: neue Bool := true-Voreinstellung" "neue stille \`Bool := true/false\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
 
+  printf '\nstructure NegativeKontrolle where\n  flag : Option Bool := none\n' >> "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "kernlogik.py: neue Option Bool := none" "neue stille \`Option … := none\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
+
   printf '\n-- zitiert EStR 2000 Rz 9999\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "richtlinien_gate.py: Fundstelle ohne Register" "zitierte Richtlinienstelle EStR 2000 Rz 9999 fehlt in quellen/richtlinien/" "$?" "$TMP/aus.txt"; zurueck
