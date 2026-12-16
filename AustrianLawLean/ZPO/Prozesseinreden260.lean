@@ -56,8 +56,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 **Wortlautfragen:**
 
 * **„abgesonderte Verhandlung“ in RS0125342:** Der Rechtssatz spricht vom „Terminus der abgesonderten Verhandlung“ in § 261 Abs 2 und verlangt für die Absonderung eine ausreichend klare Beschlussform nach § 189. Der geltende Abs 2 handelt dagegen von der mündlichen Verhandlung über die Einrede, die nur anzuberaumen ist, wenn das Gericht es für erforderlich hält; die Absonderung steht nicht mehr im Text. Das Modell folgt dem geltenden Text (`verhandlungAnzuberaumen`) und modelliert den Rechtssatz nicht.
-* **Anfechtung nach Abs 3 und RS0132654:** Abs 3 lässt die Anfechtung des in die Hauptsache-Entscheidung aufgenommenen Ausspruchs nur mit dem Rechtsmittel in der Hauptsache zu; RS0132654 nimmt die Entscheidung über die vorschriftsmäßige Besetzung ganz von der Anfechtung aus (analog § 45 JN). Das Modell gibt dem Rechtssatz den Vorrang für diesen Fall (`rechtsmittelwegGegenAusspruch`, Fall `besetzungsmangel`); für Verstöße gegen die Geschäftsverteilung (RS0130249) folgt es nur der Gleichstellung mit den Prozessvoraussetzungsmängeln, nicht der Unanfechtbarkeit.
-* **Absatz 6 Satz 2, „offenbar unzuständig“:** Der Text ordnet die Stattgabe an, wenn das Gericht das andere Gericht nicht für offenbar unzuständig erachtet; was bei offenbarer Unzuständigkeit gilt, sagt er nicht. Das Modell gibt dafür `nichtGeregelt` (kein Umkehrschluss), die Wertung `anderesGerichtOffenbarUnzustaendig` ist offen, solange sie nicht entschieden ist.
+* **Anfechtung nach Abs 3 und RS0132654:** Abs 3 lässt die Anfechtung des in die Hauptsache-Entscheidung aufgenommenen Ausspruchs nur mit dem Rechtsmittel in der Hauptsache zu; RS0132654 nimmt die Entscheidung über die vorschriftsmäßige Besetzung ganz von der Anfechtung aus (analog § 45 JN, also Rechtsprechung und Analogie, nicht Gesetzestext). Zwischen beiden besteht eine Spannung: Der Wortlaut des Abs 3 kennt diese Ausnahme nicht. Der Ergebnistyp `Rechtsmittelweg` hat keinen Offen-Fall; das Modell gibt dem Rechtssatz den Vorrang für diesen Fall (`rechtsmittelwegGegenAusspruch`, Fall `besetzungsmangel`), und der Leser sieht das im Doc-Kommentar der Definition; für Verstöße gegen die Geschäftsverteilung (RS0130249) folgt es nur der Gleichstellung mit den Prozessvoraussetzungsmängeln, nicht der Unanfechtbarkeit.
+* **Absatz 6 Satz 2, „offenbar unzuständig“:** Der Text ordnet die Stattgabe an, wenn das Gericht das andere Gericht nicht für offenbar unzuständig erachtet; was bei offenbarer Unzuständigkeit gilt, sagt er nicht. Das Modell gibt dafür `nichtGeregelt` (kein Umkehrschluss), die Wertung, ob das andere Gericht offenbar unzuständig ist, ist offen, solange sie nicht entschieden ist.
 * **Absatz 6 Satz 7, „bei dieser Verhandlung“:** Der Text lässt die Einrede der fehlenden Gerichtsbarkeit oder Zuständigkeit nur zu, bevor der Beklagte sich in die Verhandlung einlässt (§ 104 JN) und nicht auf Gründe, die früheren Behauptungen widersprechen. Das Modell macht daraus Bedingungen (`einredeInNeuerVerhandlung`: erfüllt `besteht`, sonst `ausgeschlossen`); die Folgen einer Einlassung nach § 104 JN gehören zur Jurisdiktionsnorm.
 * **Zerlegung des § 265 Abs 1 im RIS:** Der erste Satz endet im RIS-Text bei „zufolge §§.“, die Fortsetzung („208 und 209 in das Verhandlungsprotokoll aufzunehmen sind, …“) steht als zweiter Satz. Das Modell liest beide als einen Satz und trennt die Befugnis des Vorsitzenden (`niederschriftAnordenbar`, Satz 1) von der Durchführung durch die Partei (`niederschriftDurchPartei`, Satz 2).
 * **„der Senat“ in § 265 Abs 3:** Der Text sagt, über die Richtigkeit entscheide der Senat; für den Einzelrichter sagt er nichts. Das Modell gibt dafür `nichtGeregelt` (`richtigkeitEntscheidet`).
@@ -65,7 +65,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Befunde
 
 * **Prozesseinreden (`einredeart_beispiele`, `geschaeftsverteilung_wie_prozessvoraussetzung`, `einlassung_beispiele`, `besetzungsmangel_beispiele`):** Wer die Einrede der Z 1 des § 239 Abs 3 oder den Besetzungsmangel erhebt, darf deshalb die Einlassung in die Verhandlung zur Hauptsache nicht verweigern; ein Besetzungsmangel kann nicht mehr berücksichtigt werden, wenn sich beide Parteien eingelassen haben, ohne ihn geltend zu machen. Verstöße gegen die Geschäftsverteilung gelten wie Prozessvoraussetzungsmängel.
-* **Entscheidung über die Einrede (`form_beispiele`, `aufnahme_beispiele`, `verhandlung_beispiele`, `verhandlung_monoton`, `rechtsmittelweg_beispiele`, `tagsatzung_beispiele`, `amtswegig_beispiele`):** Das Gericht entscheidet mit Beschluss, kann die Entscheidung in die Hauptsache-Entscheidung aufnehmen und eine mündliche Verhandlung über die Einrede nur anberaumen, wenn es das für erforderlich hält; der aufgenommene Ausspruch ist mit dem Rechtsmittel in der Hauptsache anzufechten; nach rechtskräftiger Verwerfung durch abgesonderten Beschluss ist von Amts wegen eine Tagsatzung zur Hauptsache anzuberaumen; dasselbe gilt, wenn das Gericht Prozessvoraussetzungen von Amts wegen erörtert.
+* **Entscheidung über die Einrede (`form_beispiele`, `aufnahme_beispiele`, `verhandlung_beispiele`, `verhandlung_monoton`, `rechtsmittelweg_beispiele`, `tagsatzung_beispiele`, `amtswegig_beispiele`):** Das Gericht entscheidet mit Beschluss, kann die Entscheidung in die Hauptsache-Entscheidung aufnehmen und eine mündliche Verhandlung über die Einrede nur anberaumen, wenn es das für erforderlich hält; der aufgenommene Ausspruch ist mit dem Rechtsmittel in der Hauptsache anzufechten (Abs 3), die Entscheidung über den Besetzungsmangel dagegen nach dem Rechtssatz RS0132654 gar nicht (Vorrang vor Abs 3, Rechtsprechung analog § 45 JN); nach rechtskräftiger Verwerfung durch abgesonderten Beschluss ist von Amts wegen eine Tagsatzung zur Hauptsache anzuberaumen; dasselbe gilt, wenn das Gericht Prozessvoraussetzungen von Amts wegen erörtert.
 * **Überweisung (`antrag_ueberweisung_beispiele`, `stattgabe_beispiele`, `stattgabe_monoton`, `verbindung_beispiele`, `rechtsmittel_ueberweisung_beispiele`, `streitanhaengigkeit_beispiele`, `neue_verhandlung_beispiele`, `einrede_neu_beispiele`, `bindung_beispiele`, `sicherheit_beispiele`):** Bei Rüge der sachlichen oder örtlichen Zuständigkeit oder amtswegiger Prüfung kann der Kläger die Überweisung an ein namhaft gemachtes Gericht beantragen, der das Gericht stattgibt, wenn es das andere Gericht nicht für offenbar unzuständig erachtet; sie ist mit dem Unzuständigkeitsbeschluss zu verbinden, unanfechtbar außer in der Kostenentscheidung, hebt die Streitanhängigkeit nicht auf und bindet das andere Gericht; die neue Verhandlung benützt Protokoll und Akten und beginnt nach § 138.
 * **Schriftliche Feststellungen (`anordnung_beispiele`, `durchfuehrung_beispiele`, `gestattung_beispiele`, `gestattung_monoton`, `sogleich_beispiele`, `sogleich_monoton`, `anlage_beispiele`, `vorlesung_beispiele`, `richtigkeit_beispiele`, `rechtsmittel_protokoll_beispiele`):** Der Vorsitzende kann anordnen, dass Anträge und Erklärungen von der Partei niedergeschrieben und übergeben werden; auf Antrag kann eine kurze Niederschrift gestattet werden; die Niederschrift hat sogleich bei der Verhandlung zu geschehen, wird als Anlage beigefügt, vorgelesen, und über ihre Richtigkeit entscheidet der Senat; Anordnung, Zulassung und die Entscheidung über die Richtigkeit sind nicht anfechtbar.
 
@@ -82,6 +82,8 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze und Sätze der §§ 2
 ## Mutationstest
 
 `tools/mutiere.py`: 65 Mutanten, 63 gültig, 63 getötet, 0 überlebt, 2 ungültig. Sätze ohne brechenden Mutanten (8 von 31): `verhandlung_beispiele`, `verhandlung_monoton`, `stattgabe_monoton`, `rechtsmittel_ueberweisung_beispiele`, `gestattung_monoton`, `sogleich_monoton`, `richtigkeit_beispiele`, `rechtsmittel_protokoll_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (eine Ausgabe oder Wertungszuordnung geändert) und von Sätzen des Moduls gebrochen: `verhandlungAnzuberaumen` (`verhandlung_beispiele`, `verhandlung_monoton`); `sachlichOderOertlich` (`antrag_ueberweisung_beispiele`); `rechtsmittelGegenUeberweisungsbeschluss` (`rechtsmittel_ueberweisung_beispiele`); `richtigkeitEntscheidet` (`richtigkeit_beispiele`); `rechtsmittelGegen265` (`rechtsmittel_protokoll_beispiele`). Die Monotonie- und Unabhängigkeitssätze brechen Handmutanten (der Fall `offen` wird `besteht`, oder ein bisher ungenutzter Parameter wird benutzt): `ueberweisungStattzugeben` (`stattgabe_beispiele`, `stattgabe_monoton`); `gestattungMoeglich` (`gestattung_beispiele`, `gestattung_monoton`); `niederschriftSogleich` (`sogleich_beispiele`, `sogleich_monoton`).
+
+Nach dem Review (Befund 11 c) neu mutiert: `besetzungsmangelBeruecksichtigbar`, `rechtsmittelwegGegenAusspruch` (14 Mutanten des Werkzeugs, alle gültig und getötet). Handmutanten, von `besetzungsmangel_beispiele` gebrochen: Mangel des Klägers ignoriert; Einlassung des Beklagten ignoriert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,10 +123,10 @@ def einredeErfasst : Einredeart → Bool
 def einlassungVerweigerbar (a : Einredeart) : Ausgang :=
   if einredeErfasst a then .ausgeschlossen else .nichtGeregelt
 
-/-- Kann der Besetzungsmangel noch berücksichtigt werden? Nicht mehr (`ausgeschlossen`), wenn sich beide Parteien in die mündliche Streitverhandlung eingelassen haben, ohne ihn geltend zu machen; sonst regelt Abs 2 nichts (`nichtGeregelt`).
+/-- Kann der Besetzungsmangel noch berücksichtigt werden? Nicht mehr (`ausgeschlossen`), wenn sich beide Parteien (Kläger und Beklagter) in die mündliche Streitverhandlung eingelassen haben, ohne ihn geltend zu machen, also keine von ihnen; hat eine Partei den Mangel geltend gemacht oder hat sich eine nicht eingelassen, regelt Abs 2 nichts (`nichtGeregelt`, kein Umkehrschluss). Wann der Mangel ‚geltend gemacht‘ ist (etwa erst nach der Einlassung), sagt der Text nicht und ist Eingabe.
     * @key p260/abs2 -/
-def besetzungsmangelBeruecksichtigbar (beideParteienEingelassen mangelGeltendGemacht : Bool) : Ausgang :=
-  if beideParteienEingelassen && !mangelGeltendGemacht then .ausgeschlossen else .nichtGeregelt
+def besetzungsmangelBeruecksichtigbar (klaegerEingelassen beklagterEingelassen klaegerMangelGeltendGemacht beklagterMangelGeltendGemacht : Bool) : Ausgang :=
+  if klaegerEingelassen && beklagterEingelassen && !klaegerMangelGeltendGemacht && !beklagterMangelGeltendGemacht then .ausgeschlossen else .nichtGeregelt
 
 /-! ## Entscheidung über die Einrede (§ 261 Abs 1 bis 5) -/
 
@@ -160,7 +162,7 @@ inductive Rechtsmittelweg where
   | allgemeineRegeln
   deriving DecidableEq, Repr
 
-/-- Wie ist der Ausspruch über die Einrede anfechtbar? Die Entscheidung über den Besetzungsmangel ist unanfechtbar (OGH RS0132654); ein in die Hauptsache-Entscheidung aufgenommener Ausspruch über eine erfasste Einrede nur mit dem Rechtsmittel in der Hauptsache (Abs 3; OGH RS0036404: gleichzeitiger Rekurs als Teil der Berufung); sonst gelten die allgemeinen Regeln.
+/-- Wie ist der Ausspruch über die Einrede anfechtbar? Hier geht der Rechtssatz RS0132654 (analog § 45 JN, Rechtsprechung, nicht Gesetzestext) dem Abs 3 vor: Die Entscheidung über den Besetzungsmangel ist unanfechtbar, auch wenn sie in die Hauptsache-Entscheidung aufgenommen ist, obwohl der Wortlaut des Abs 3 diese Ausnahme nicht kennt (Spannung, siehe Kopf; `Rechtsmittelweg` hat keinen Offen-Fall). Erst danach gilt Abs 3: Ein in die Hauptsache-Entscheidung aufgenommener Ausspruch über eine andere erfasste Einrede ist nur mit dem Rechtsmittel in der Hauptsache anfechtbar (OGH RS0036404: gleichzeitiger Rekurs als Teil der Berufung); sonst gelten die allgemeinen Regeln.
     * @key p261/abs3 -/
 def rechtsmittelwegGegenAusspruch (a : Einredeart) (inHauptsacheAufgenommen : Bool) : Rechtsmittelweg :=
   if a = .besetzungsmangel then .nichtAnfechtbar
@@ -329,8 +331,11 @@ theorem einlassung_beispiele :
   decide
 
 theorem besetzungsmangel_beispiele :
-    besetzungsmangelBeruecksichtigbar true false = .ausgeschlossen ∧ besetzungsmangelBeruecksichtigbar true true = .nichtGeregelt ∧
-    besetzungsmangelBeruecksichtigbar false false = .nichtGeregelt ∧ besetzungsmangelBeruecksichtigbar false true = .nichtGeregelt := by
+    besetzungsmangelBeruecksichtigbar true true false false = .ausgeschlossen ∧
+    besetzungsmangelBeruecksichtigbar true true true false = .nichtGeregelt ∧ besetzungsmangelBeruecksichtigbar true true false true = .nichtGeregelt ∧
+    besetzungsmangelBeruecksichtigbar true true true true = .nichtGeregelt ∧
+    besetzungsmangelBeruecksichtigbar true false false false = .nichtGeregelt ∧ besetzungsmangelBeruecksichtigbar false true false false = .nichtGeregelt ∧
+    besetzungsmangelBeruecksichtigbar false false false false = .nichtGeregelt := by
   decide
 
 theorem form_beispiele :
@@ -353,6 +358,7 @@ theorem verhandlung_monoton : Monoton verhandlungAnzuberaumen := by
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
   rcases h with h | h <;> subst h <;> (try cases y) <;> simp [verhandlungAnzuberaumen, befugnis]
 
+/-- Der Rechtssatz RS0132654 geht dem Abs 3 vor: Der Besetzungsmangel ist auch dann unanfechtbar, wenn der Ausspruch in die Hauptsache-Entscheidung aufgenommen ist; für andere erfasste Einreden gilt Abs 3. -/
 theorem rechtsmittelweg_beispiele :
     rechtsmittelwegGegenAusspruch .besetzungsmangel true = .nichtAnfechtbar ∧ rechtsmittelwegGegenAusspruch .besetzungsmangel false = .nichtAnfechtbar ∧
     rechtsmittelwegGegenAusspruch (.nach239Abs3Z1 .entschiedeneSache) true = .mitHauptsacherechtsmittel ∧

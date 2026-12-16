@@ -58,7 +58,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlautfragen:**
 
-* **Frist „eine Woche vor der vorbereitenden Tagsatzung“ (§ 257 Abs 3 Satz 1):** Der Text sagt „spätestens eine Woche vor“; die Verschiebung nach § 126 Abs 2 auf den nächsten Tag, der nicht Samstag, Sonntag, Feiertag oder Karfreitag ist, steht nicht im Text, sondern folgt der Entscheidung RWN0000030 (Gericht zweiter Instanz). Das Modell folgt ihr (`schriftsatzFristEnde`, einschließlich dieses Tages) und weist darauf hin, dass dem Gegner dann keine volle Woche bleibt.
+* **Frist „eine Woche vor der vorbereitenden Tagsatzung“ (§ 257 Abs 3 Satz 1):** Der Text sagt „spätestens eine Woche vor“. Zwei Lesarten: Das Ende ist der Tag eine Woche vor der Tagsatzung (rechnerisches Ende), oder, fällt er auf einen Samstag, Sonntag, Feiertag oder Karfreitag, der nächste andere Tag (§ 126 Abs 2). Die Verschiebung steht nicht im Text, sondern folgt der Entscheidung RWN0000030 (Gericht zweiter Instanz); der Baustein `tagesfristEnde` schließt sie dagegen für Rückwärts- und Höchstfristen ausdrücklich aus (`Bevollmaechtigte34`), und dem Gegner bleibt dann keine volle Woche. Das Modell entscheidet das nicht: `schriftsatzFristEnde` führt beide Tage (`tagesfristEndeOffen`), `schriftsatzRechtzeitig` ist bis zum rechnerischen Ende `ja`, danach bis zum verschobenen Ende `offen`, später `nein`.
 * **„mindestens eine Frist von drei Wochen“ (§ 257 Abs 1 Satz 2):** Der Text nennt keine Zählweise. Das Modell lässt von der Zustellung der Ladung an 21 Tage verstreichen (`vorbereitungsfristGewahrt`: Tagsatzung frühestens 21 Tage nach dem Tag der Zustellung).
 * **Zwischenantrag des Beklagten „im Sinne des § 236“ (§ 259 Abs 2):** Der Text verweist auf die Voraussetzungen des § 236 und lässt nur die Zustimmung des Klägers entfallen; das Modell gibt die Voraussetzungen als Eingabe weiter (`Klagsaenderung235.zwischenantragZulaessig`), ohne zu entscheiden, ob alle Merkmale des § 236 Abs 1 für den Beklagten genauso gelten.
 * **Zurückweisung von Schriftsätzen (§ 257 Abs 4 Satz 1):** Der Rechtsmittelausschluss bezieht sich auf „die in dieser Bestimmung vorgesehenen Anordnungen“; nach RS0039046 gehört die Zurückweisung eines vorbereitenden Schriftsatzes dazu, nach RS0039828 nicht die Zurückweisung eines Schriftsatzes mit bestimmendem Charakter. Das Modell folgt beiden Rechtssätzen.
@@ -66,7 +66,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Befunde
 
 * **Anberaumung und Frist (`anberaumung_beispiele`, `vorbereitungsfrist_grenzen`, `anordnungen_beispiele`, `wechsel_beispiele`):** Nach rechtzeitiger Klagebeantwortung oder Einspruch ist die vorbereitende Tagsatzung anzuberaumen, und zwar so, dass ab der Zustellung der Ladung mindestens drei Wochen bleiben; notwendige Anordnungen sind so früh wie möglich zu treffen, der Wechsel der Schriftsätze ist aufzutragen, soweit erforderlich.
-* **Schriftsätze (`schriftsatzfrist_beispiele`, `schriftsatzfrist_verschoben`, `schriftsatzfrist_genau_eine_woche`, `schriftsatz_beispiele`, `antrag229_beispiele`, `anordnung_beispiele`, `rechtsmittel_beispiele`):** Neues Vorbringen und Anträge nach § 229 können durch einen spätestens eine Woche vor der Tagsatzung einlangenden Schriftsatz mitgeteilt werden (das Fristende verschiebt sich bei freien Tagen); nach der Tagsatzung sind nur bestimmende, aufgetragene, sinnvolle und inzidente Schriftsätze zulässig; die Anordnungen und die Zurückweisung vorbereitender Schriftsätze sind nicht anfechtbar.
+* **Schriftsätze (`schriftsatzfrist_beispiele`, `schriftsatzfrist_verschoben`, `schriftsatzfrist_genau_eine_woche`, `schriftsatz_beispiele`, `antrag229_beispiele`, `anordnung_beispiele`, `rechtsmittel_beispiele`):** Neues Vorbringen und Anträge nach § 229 können durch einen spätestens eine Woche vor der Tagsatzung einlangenden Schriftsatz mitgeteilt werden (fällt der Tag auf einen freien Tag, bleibt das Fristende zwischen dem rechnerischen und dem verschobenen Tag offen); nach der Tagsatzung sind nur bestimmende, aufgetragene, sinnvolle und inzidente Schriftsätze zulässig; die Anordnungen und die Zurückweisung vorbereitender Schriftsätze sind nicht anfechtbar.
 * **Vorbereitende Tagsatzung (`gegenstand_beispiele`, `programm_beispiele`, `erorterung_beispiele`, `stellig_beispiele`):** Sie dient der Entscheidung über Prozesseinreden (soweit nicht schon entschieden), dem Vortrag, der Erörterung, dem Vergleichsversuch mit Prozessprogramm und, soweit zweckmäßig, der Einvernahme der Parteien und dem Beweisverfahren; das Prozessprogramm bindet niemanden. Die Parteien haben für die Erörterung zu sorgen und die Partei oder eine informierte Person stellig zu machen.
 * **Streitverhandlung (`verhandlungsteil_beispiele`, `zwischenantrag_beispiele`, `ohne_zustimmung`, `zwischenentscheidung_beispiele`, `amtswegig_beispiele`, `beisatz_beispiele`, `beisatz_monoton`):** Die Verhandlung umfasst auch Erörterung, Beweisaufnahme und Erörterung der Ergebnisse; der Beklagte kann ohne Zustimmung des Klägers einen Zwischenantrag nach § 236 stellen; vor dem Einzelrichter eines Landesgerichts kann der Beisatz zur Gerichtsbarkeit beantragt werden, den der Richter aufnimmt, wenn er ihn für zutreffend hält.
 
@@ -85,6 +85,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 `tools/mutiere.py`: 54 Mutanten, 38 gültig, 37 getötet, 1 überlebt, 16 ungültig. Der Überlebende vertauscht die Argumente von `tagesfristEnde` in `schriftsatzFristEnde`; das Ende hängt nur von der Summe ab, der Mutant ist gleichwertig. Der Mutant „sieben Tage“ zu „acht Tage“ überlebte im ersten Lauf, bis `schriftsatzfrist_genau_eine_woche` (Tagsatzung am Donnerstag, 10. Dezember 2026) ihn tötete; die Zahl gilt für den zweiten Lauf. Sätze ohne brechenden Mutanten (8 von 22): `wechsel_beispiele`, `anordnung_beispiele`, `rechtsmittel_beispiele`, `programm_beispiele`, `erorterung_beispiele`, `verhandlungsteil_beispiele`, `ohne_zustimmung`, `beisatz_monoton`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (eine Ausgabe oder Wertungszuordnung geändert) und von Sätzen des Moduls gebrochen: `wechselAuftragen` (`wechsel_beispiele`); `anordnungOhneAufschub` (`anordnung_beispiele`); `rechtsmittelGegen` (`rechtsmittel_beispiele`); `prozessprogramm` (`programm_beispiele`); `erorterungsPflichtErfuellt` (`erorterung_beispiele`); `verhandlungUmfasst` (`verhandlungsteil_beispiele`). Die Monotonie- und Unabhängigkeitssätze brechen Handmutanten (der Fall `offen` wird `besteht`, oder ein bisher ungenutzter Parameter wird benutzt): `zwischenantragBeklagter` (`ohne_zustimmung`, `zwischenantrag_beispiele`); `beisatzAufzunehmen` (`beisatz_beispiele`, `beisatz_monoton`); `schriftsatzFristEnde` (`schriftsatzfrist_genau_eine_woche`).
 
+Nach dem Review (Befund 3) neu mutiert: `schriftsatzFristEnde`, `schriftsatzRechtzeitig` (8 Mutanten des Werkzeugs, 6 gültig, 5 getötet; der Überlebende vertauscht Ereignistag und Tage in `tagesfristEndeOffen`, die Summe ist gleich: gleichwertig). Handmutanten, von Sätzen gebrochen: `schriftsatzRechtzeitig` (`und` zu `oder`), `schriftsatzFristEnde` (offenes Ende zu verschobenem Ende): `schriftsatzfrist_beispiele`, `schriftsatzfrist_verschoben`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 257, 258, 259 ZPO, OGH RS0039046, RS0039828, RS0128137, RS0039847 | `anberaumung_beispiele`, `vorbereitungsfrist_grenzen`, `schriftsatzfrist_beispiele`, `gegenstand_beispiele`, `zwischenantrag_beispiele`
@@ -94,10 +96,10 @@ namespace AustrianLawLean.ZPO.VorbereitendeTagsatzung257
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEndeOffen)
 
 /-! ## Anberaumung und Vorbereitung (§ 257 Abs 1 und 2) -/
 
@@ -126,15 +128,15 @@ def wechselAuftragen (erforderlich : Wertung) : Ausgang := Ausgang.ausWertung er
 
 /-! ## Schriftsätze bis zur vorbereitenden Tagsatzung (§ 257 Abs 3) -/
 
-/-- Das Ende der Frist für den vorbereitenden Schriftsatz: der Tag eine Woche vor der vorbereitenden Tagsatzung; fällt er auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere Tag der letzte Tag (§ 126 Abs 2; RWN0000030, Gericht zweiter Instanz).
+/-- Das Ende der Frist für den vorbereitenden Schriftsatz: der Tag eine Woche vor der vorbereitenden Tagsatzung. Fällt er auf einen Samstag, Sonntag, Feiertag oder Karfreitag, gehen die Lesarten auseinander: der Text sagt nichts über eine Verschiebung, das Gericht zweiter Instanz verschiebt auf den nächsten anderen Tag (§ 126 Abs 2; RWN0000030), der Baustein `tagesfristEnde` schließt die Verschiebung für Rückwärtsfristen aus. Dann ist das Ende `offen` zwischen dem rechnerischen und dem verschobenen Tag (`tagesfristEndeOffen`); sonst steht es fest.
     * @key p257/abs3/satz1 -/
-def schriftsatzFristEnde (k : Fristkalender) (tagsatzung : Tag) : Tag :=
-  tagesfristEnde k (tagsatzung - 7) 0
+def schriftsatzFristEnde (k : Fristkalender) (tagsatzung : Tag) : Ende :=
+  tagesfristEndeOffen k (tagsatzung - 7) 0
 
-/-- Langt der Schriftsatz rechtzeitig ein? Er muss bei Gericht und beim Gegner spätestens am Ende der Frist (`schriftsatzFristEnde`, einschließlich dieses Tages) einlangen.
+/-- Langt der Schriftsatz rechtzeitig ein? Er muss bei Gericht und beim Gegner spätestens am Ende der Frist (`schriftsatzFristEnde`, einschließlich dieses Tages) einlangen: `ja` bis zum frühesten möglichen Ende, `nein` nach dem spätesten, dazwischen `offen` (Lesart der Frist, siehe Spannungen); bei Gericht und Gegner gilt die Kleene-Konjunktion (`Wertung.und`).
     * @key p257/abs3/satz1 -/
-def schriftsatzRechtzeitig (k : Fristkalender) (tagsatzung einlangenGericht einlangenGegner : Tag) : Bool :=
-  decide (einlangenGericht ≤ schriftsatzFristEnde k tagsatzung ∧ einlangenGegner ≤ schriftsatzFristEnde k tagsatzung)
+def schriftsatzRechtzeitig (k : Fristkalender) (tagsatzung einlangenGericht einlangenGegner : Tag) : Wertung :=
+  Wertung.und ((schriftsatzFristEnde k tagsatzung).rechtzeitig einlangenGericht) ((schriftsatzFristEnde k tagsatzung).rechtzeitig einlangenGegner)
 
 /-- Die Art eines Schriftsatzes nach der vorbereitenden Tagsatzung. -/
 inductive Schriftsatzart where
@@ -332,26 +334,29 @@ theorem wechsel_beispiele :
     wechselAuftragen .ja = .besteht ∧ wechselAuftragen .nein = .nichtGeregelt ∧ wechselAuftragen .offen = .offen := by
   decide
 
-/-- Eine Tagsatzung am Montag, 14. Dezember 2026: Die Frist endet am Montag, 7. Dezember 2026; am 8. Dezember (Feiertag) ist es zu spät. -/
+/-- Eine Tagsatzung am Montag, 14. Dezember 2026: Der Tag eine Woche davor ist Montag, der 7. Dezember 2026, ein Werktag; die Frist endet an ihm, beide Lesarten stimmen überein. Am 8. Dezember (Feiertag) ist es zu spät. -/
 theorem schriftsatzfrist_beispiele :
-    schriftsatzFristEnde kalender2026 (tagNr 2026 12 14) = tagNr 2026 12 7 ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 14) (tagNr 2026 12 7) (tagNr 2026 12 7) = true ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 14) (tagNr 2026 12 8) (tagNr 2026 12 7) = false ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 14) (tagNr 2026 12 7) (tagNr 2026 12 8) = false := by
+    schriftsatzFristEnde kalender2026 (tagNr 2026 12 14) = .am (tagNr 2026 12 7) ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 14) (tagNr 2026 12 7) (tagNr 2026 12 7) = .ja ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 14) (tagNr 2026 12 8) (tagNr 2026 12 7) = .nein ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 14) (tagNr 2026 12 7) (tagNr 2026 12 8) = .nein := by
   decide
 
-/-- Eine Tagsatzung am Montag, 2. November 2026: Der Tag eine Woche davor, der 26. Oktober 2026 (Nationalfeiertag), ist frei; die Frist endet am Dienstag, 27. Oktober 2026 (RWN0000030). -/
+/-- Eine Tagsatzung am Montag, 2. November 2026: Der Tag eine Woche davor, der 26. Oktober 2026 (Nationalfeiertag), ist frei. Rechnerisch endet die Frist am 26. Oktober, nach RWN0000030 am Dienstag, 27. Oktober 2026: Das Ende ist `offen`. Bis zum 26. Oktober ist der Schriftsatz rechtzeitig (`ja`), am 27. Oktober hängt es von der Lesart ab (`offen`), am 28. Oktober ist er verspätet (`nein`). -/
 theorem schriftsatzfrist_verschoben :
-    schriftsatzFristEnde kalender2026 (tagNr 2026 11 2) = tagNr 2026 10 27 ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 10 27) (tagNr 2026 10 27) = true ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 10 28) (tagNr 2026 10 27) = false := by
+    schriftsatzFristEnde kalender2026 (tagNr 2026 11 2) = .offen (tagNr 2026 10 26) (tagNr 2026 10 27) ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 10 26) (tagNr 2026 10 26) = .ja ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 10 27) (tagNr 2026 10 27) = .offen ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 10 27) (tagNr 2026 10 26) = .offen ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 10 28) (tagNr 2026 10 27) = .nein := by
   decide
 
-/-- Eine Tagsatzung am Donnerstag, 10. Dezember 2026: Die Frist endet am Donnerstag, 3. Dezember 2026, genau sieben Tage davor; der Tag davor, der 2. Dezember, ist zu früh. -/
+/-- Eine Tagsatzung am Donnerstag, 10. Dezember 2026: Die Frist endet am Donnerstag, 3. Dezember 2026, genau sieben Tage davor; der Tag davor, der 2. Dezember, ist rechtzeitig, der 4. Dezember nicht. -/
 theorem schriftsatzfrist_genau_eine_woche :
-    schriftsatzFristEnde kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 3 ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 3) (tagNr 2026 12 3) = true ∧
-    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 4) (tagNr 2026 12 3) = false := by
+    schriftsatzFristEnde kalender2026 (tagNr 2026 12 10) = .am (tagNr 2026 12 3) ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 3) (tagNr 2026 12 3) = .ja ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 2) (tagNr 2026 12 2) = .ja ∧
+    schriftsatzRechtzeitig kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 4) (tagNr 2026 12 3) = .nein := by
   decide
 
 theorem schriftsatz_beispiele :

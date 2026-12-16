@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Verfahrensgang
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Strafen220
 
 /-!
@@ -63,7 +64,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlautfragen:**
 
-* **„rechtzeitig“ und die Frist (§ 249 Abs 1):** § 249 nennt die Frist nicht; sie steht in § 246 Z 2 und § 248 Abs 2 (vier Wochen ab Zustellung). Das Modell rechnet die Rechtzeitigkeit mit `Verfahrensgang.rechtzeitig` (Tag der Zustellung zählt nicht mit; Fristende nur an Tagen gezählt, Verschiebung nach § 126 nicht berücksichtigt, wie dort).
+* **„rechtzeitig“ und die Frist (§ 249 Abs 1):** § 249 nennt die Frist nicht; sie steht in § 246 Z 2 und § 248 Abs 2 (vier Wochen ab Zustellung). Das Modell rechnet das Ende mit `tagesfristEnde` (Tag der Zustellung zählt nicht mit, § 125 Abs 1; fällt das rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten anderen Tag, § 126 Abs 2), wie die Namhaftmachungsfrist in `EuropaeischesMahnverfahren252`. Nicht modelliert ist, dass die Zustellung selbst (Zustellmängel, Heilung) strittig sein kann; der Zustellungstag ist Eingabe.
 * **Zurückweisung „zur Gänze“ (§ 245 Abs 3):** Der Text sagt nur, die Klage sei zurückzuweisen; dass das auch bei einem nur teilweise betroffenen Begehren zur Gänze gilt, folgt aus dem Wortlaut („die … Klage“) und aus RKR0000208 (Gericht zweiter Instanz). Das Modell folgt dieser Lesart (`zurueckgewiesenerBetrag`, `unabhaengig_vom_betroffenen_teil`).
 * **Verweis auf § 484 (§ 249 Abs 3):** Der Text verweist auf die „Vorschriften über die Zurücknahme der Berufung“, ohne sie zu wiederholen; § 484 steht nicht in diesem Paket (nicht abgefragt). Das Modell nimmt nur die Wirkung aus RS0126660 (rückwirkende Rechtskraft).
 
@@ -71,7 +72,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 * **Mutwillensstrafe und Zurückstellung (`mutwillensstrafe_beispiele`, `strafbetrag_beispiele`, `zurueckstellung_beispiele`, `zurueckweisung_beispiele`, `zurueckweisung_monoton`, `unabhaengig_vom_betroffenen_teil`, `rechtsmittel_245_beispiele`):** Wer die Erlassung eines bedingten Zahlungsbefehls durch unrichtige oder unvollständige Angaben erschleicht oder zu erschleichen versucht, wird mit mindestens 100 Euro (und nach § 220 höchstens 4 000 Euro) bestraft; bei Vermutung kann die Klage zurückgestellt werden, bei fruchtloser Anweisung ist sie zur Gänze zurückzuweisen, ohne abgesondertes Rechtsmittel.
 * **Inhalt des Zahlungsbefehls (`zahlungsbefehl_beispiele`, `mindestinhalt_gdw`, `zahlungsfristen_grenzen`, `ausserkraft_beispiele`):** Der Zahlungsbefehl braucht die Aufschrift, den Auftrag (14 Tage zahlen oder vier Wochen Einspruch, bei sonstiger Exekution, mehrere Forderungen gesondert), den Beisatz, die Belehrung und den Hinweis; fehlt eines, nennt `fehlend` genau die fehlende Angabe.
-* **Ausfertigung, Rechtsmittel, Einspruch (`ausfertigung_beispiele`, `zustellung_beispiele`, `anfechtung_beispiele`, `kostenrekurs_beispiele`, `einspruch_frist_beispiele`, `einspruch_zurueckweisung_beispiele`, `ausser_kraft_beispiele`, `leerer_einspruch_setzt_ausser_kraft`, `teilrechtskraft_beispiele`, `rechtskraft_beispiele`, `vorgehen_beispiele`):** Der Zahlungsbefehl kann gekürzt ausgefertigt werden und ist mit der Klage zuzustellen; gegen die Erlassung gibt es kein Rechtsmittel, wohl aber gegen die Kostenentscheidung (nicht mehr, wenn der Zahlungsbefehl durch den Einspruch außer Kraft getreten ist). Der rechtzeitige Einspruch setzt ihn außer Kraft (ganz, auch der leere Einspruch, oder nur im ausdrücklich bekämpften Teil), der verspätete wird ohne Verhandlung zurückgewiesen.
+* **Ausfertigung, Rechtsmittel, Einspruch (`ausfertigung_beispiele`, `zustellung_beispiele`, `anfechtung_beispiele`, `kostenrekurs_beispiele`, `einspruch_frist_beispiele`, `einspruch_frist_feiertag`, `einspruch_zurueckweisung_beispiele`, `ausser_kraft_beispiele`, `leerer_einspruch_setzt_ausser_kraft`, `teilrechtskraft_beispiele`, `rechtskraft_beispiele`, `vorgehen_beispiele`):** Der Zahlungsbefehl kann gekürzt ausgefertigt werden und ist mit der Klage zuzustellen; gegen die Erlassung gibt es kein Rechtsmittel, wohl aber gegen die Kostenentscheidung (nicht mehr, wenn der Zahlungsbefehl durch den Einspruch außer Kraft getreten ist). Der Einspruch ist binnen vier Wochen ab Zustellung zu erheben, endet die Frist an einem freien Tag, am nächsten anderen Tag noch rechtzeitig. Der rechtzeitige Einspruch setzt ihn außer Kraft (ganz, auch der leere Einspruch, oder nur im ausdrücklich bekämpften Teil), der verspätete wird ohne Verhandlung zurückgewiesen.
 * **Automation (`automation_beispiele`, `formblatt_beispiele`, `klageersatz_beispiele`, `formblattBeizuschliessen_beispiele`):** Das Mahnverfahren kann automationsunterstützt durchgeführt werden; das Formblatt ist nur Pflicht, wenn der Bundesminister es eingeführt hat; die Zustellung des Zahlungsbefehls ersetzt die Zustellung der Klage, wenn er den Klagsinhalt vollständig wiedergibt oder ihm eine Abschrift der Klage samt Beilagen angeschlossen ist.
 
 **Annahmen:**
@@ -90,6 +91,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 `tools/mutiere.py`: 79 Mutanten, 77 gültig, 77 getötet, 0 überlebt, 2 ungültig. Sätze ohne brechenden Mutanten (6 von 28): `zurueckstellung_beispiele`, `zurueckweisung_monoton`, `unabhaengig_vom_betroffenen_teil`, `mindestinhalt_gdw`, `ausfertigung_beispiele`, `anfechtung_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (eine Ausgabe oder Wertungszuordnung geändert) und von Sätzen des Moduls gebrochen: `klageZurueckstellbar` (`zurueckstellung_beispiele`); `mindestinhalt` (`mindestinhalt_gdw`, `zahlungsbefehl_beispiele`); `ausfertigungMoeglich` (`ausfertigung_beispiele`); `rechtsmittelGegenZahlungsbefehl` (`anfechtung_beispiele`, `kostenrekurs_beispiele`). Die Monotonie- und Unabhängigkeitssätze brechen Handmutanten (der Fall `offen` wird `besteht`, oder ein bisher ungenutzter Parameter wird benutzt): `klageZurueckzuweisen` (`zurueckweisung_beispiele`, `zurueckweisung_monoton`); `zurueckgewiesenerBetrag` (`unabhaengig_vom_betroffenen_teil`, `zurueckweisung_ganze_klage`, `zurueckweisung_monoton`). Nicht mutiert (`--ohne`): `beispielZahlungsbefehl`.
 
+Nach dem Review (Befunde 2, 11 a) neu mutiert: `einspruchFristEnde`, `einspruchRechtzeitig`, `zurueckgewiesenerBetrag` (10 Mutanten des Werkzeugs, 7 gültig, 6 getötet; der Überlebende vertauscht die Argumente von `tagesfristEnde`, das Ende hängt nur von der Summe ab: gleichwertig). Handmutanten, von Sätzen gebrochen: `zurueckgewiesenerBetrag` (`none` zu `some 0`: `zurueckweisung_ganze_klage`), `einspruchRechtzeitig` (`≤` zu `<`, ohne Zustellungsgrenze: `einspruch_frist_beispiele`, `einspruch_frist_feiertag`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 245 bis 251 ZPO, Gericht zweiter Instanz RKR0000208, RW0000374, RS0126660, RS0121468 | `mutwillensstrafe_beispiele`, `zahlungsbefehl_beispiele`, `ausser_kraft_beispiele`, `einspruch_frist_beispiele`
@@ -100,6 +103,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 
 /-! ## Erschleichen eines Zahlungsbefehls (§ 245) -/
 
@@ -129,10 +135,13 @@ def klageZurueckstellbar (vermutetErschleichung : Wertung) : Ausgang := befugnis
 def klageZurueckzuweisen (anweisungErteilt nachteilVorherBekanntgegeben : Bool) (anweisungEntsprochen : Wertung) : Ausgang :=
   if anweisungErteilt && nachteilVorherBekanntgegeben then Ausgang.ausWertung (Wertung.nicht anweisungEntsprochen) else .nichtGeregelt
 
-/-- Der zurückgewiesene Betrag: Wird zurückgewiesen, ist es die ganze Klage, nicht nur der von der Vermutung betroffene Teil (RKR0000208); der betroffene Teil ändert nichts (`unabhaengig_vom_betroffenen_teil`).
+/-- Der zurückgewiesene Betrag: Wird zurückgewiesen (`besteht`), ist es die ganze Klage, nicht nur der von der Vermutung betroffene Teil (RKR0000208); der betroffene Teil ändert nichts (`unabhaengig_vom_betroffenen_teil`). Wird nicht zurückgewiesen (`ausgeschlossen`, `nichtGeregelt`), ist nichts zurückgewiesen (`some 0`); bei offenem Ausgang (`offen`) steht der Betrag nicht fest (`none`).
     * @key p245/abs3 -/
-def zurueckgewiesenerBetrag (klagebetrag _betroffenerTeil : Nat) (a : Ausgang) : Nat :=
-  if a = .besteht then klagebetrag else 0
+def zurueckgewiesenerBetrag (klagebetrag _betroffenerTeil : Nat) (a : Ausgang) : Option Nat :=
+  match a with
+  | .besteht => some klagebetrag
+  | .offen => none
+  | .ausgeschlossen | .nichtGeregelt => some 0
 
 /-- Gibt es ein abgesondertes Rechtsmittel? Gegen die nach Abs 2 ergangenen Beschlüsse nicht (`ausgeschlossen`); gegen andere Beschlüsse regelt Abs 4 nichts (`nichtGeregelt`).
     * @key p245/abs4 -/
@@ -276,9 +285,15 @@ def kostenrekursZulaessig (zahlungsbefehlAusserKraftDurchEinspruch : Bool) : Aus
 
 /-! ## Einspruch (§ 249) -/
 
-/-- Ist der Einspruch rechtzeitig? Er ist innerhalb von vier Wochen ab der Zustellung zu erheben (§ 246 Z 2, § 248 Abs 2; `Verfahrensgang.rechtzeitig`): Am 28. Tag ja, am 29. nein.
+/-- Das Ende der Einspruchsfrist: vier Wochen (28 Tage, `einspruchsfristVorgeschrieben`) ab der Zustellung (§ 246 Z 2, § 248 Abs 2); der Zustellungstag zählt nicht mit, fällt das rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten anderen Tag (`tagesfristEnde`, § 125 Abs 1, § 126 Abs 2).
     * @key p249/abs1/satz1 -/
-def einspruchRechtzeitig (zustellung eingang : Nat) : Bool := Verfahrensgang.rechtzeitig zustellung eingang
+def einspruchFristEnde (k : Fristkalender) (zustellung : Tag) : Tag :=
+  tagesfristEnde k zustellung einspruchsfristVorgeschrieben
+
+/-- Ist der Einspruch rechtzeitig? Er ist bis zum Ende der Frist (`einspruchFristEnde`) einschließlich dieses Tages zu erheben, nicht vor der Zustellung.
+    * @key p249/abs1/satz1 -/
+def einspruchRechtzeitig (k : Fristkalender) (zustellung eingang : Tag) : Bool :=
+  decide (zustellung ≤ eingang ∧ eingang ≤ einspruchFristEnde k zustellung)
 
 /-- Welcher Teil der Klageforderung tritt außer Kraft? Mit dem rechtzeitigen Einspruch der ganze Zahlungsbefehl, soweit er sich nicht ausdrücklich nur gegen einen Teil des Klagebegehrens richtet (dann dieser Teil, höchstens das Klagebegehren); der verspätete Einspruch lässt nichts außer Kraft treten.
     Auch der „leere Einspruch“ (ohne Beschränkung) setzt den ganzen Zahlungsbefehl außer Kraft (RW0000502).
@@ -372,8 +387,8 @@ theorem unabhaengig_vom_betroffenen_teil (k t t' : Nat) (a : Ausgang) :
     zurueckgewiesenerBetrag k t a = zurueckgewiesenerBetrag k t' a := rfl
 
 theorem zurueckweisung_ganze_klage :
-    zurueckgewiesenerBetrag 5000 100 .besteht = 5000 ∧ zurueckgewiesenerBetrag 5000 100 .nichtGeregelt = 0 ∧
-    zurueckgewiesenerBetrag 5000 100 .offen = 0 := by
+    zurueckgewiesenerBetrag 5000 100 .besteht = some 5000 ∧ zurueckgewiesenerBetrag 5000 100 .nichtGeregelt = some 0 ∧
+    zurueckgewiesenerBetrag 5000 100 .ausgeschlossen = some 0 ∧ zurueckgewiesenerBetrag 5000 100 .offen = none := by
   decide
 
 theorem rechtsmittel_245_beispiele :
@@ -438,8 +453,18 @@ theorem kostenrekurs_beispiele :
   decide
 
 theorem einspruch_frist_beispiele :
-    einspruchRechtzeitig 100 128 = true ∧ einspruchRechtzeitig 100 129 = false ∧
-    einspruchRechtzeitig 100 100 = true ∧ einspruchRechtzeitig 100 99 = false := by
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 11 30) = true ∧
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 12 1) = false ∧
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 11 2) = true ∧
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 2) (tagNr 2026 11 1) = false := by
+  decide
+
+/-- Endet die Frist an einem Samstag, Sonntag, Feiertag oder Karfreitag, ist der Einspruch noch am nächsten anderen Tag rechtzeitig: Zustellung am Dienstag, 10. November 2026, rechnerisches Ende Dienstag, 8. Dezember 2026 (Feiertag Mariä Empfängnis), also letzter Tag Mittwoch, 9. Dezember; der Tag danach ist verspätet. Das rechnerische Ende selbst ist ebenfalls noch rechtzeitig. -/
+theorem einspruch_frist_feiertag :
+    einspruchFristEnde kalender2026 (tagNr 2026 11 10) = tagNr 2026 12 9 ∧
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 10) (tagNr 2026 12 8) = true ∧
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 10) (tagNr 2026 12 9) = true ∧
+    einspruchRechtzeitig kalender2026 (tagNr 2026 11 10) (tagNr 2026 12 10) = false := by
   decide
 
 theorem ausser_kraft_beispiele :

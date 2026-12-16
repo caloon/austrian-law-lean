@@ -37,6 +37,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 * **Verweisstand in RS0039711:** Der Rechtssatz nennt „§ 261 (§ 239 Abs 2) ZPO“ als Aufzählung der Prozesshindernisse. Heute steht die Aufzählung der Einreden in § 239 Abs 3 Z 1 (Abs 2 betrifft Anträge nach § 229). Das Modell folgt dem geltenden Text (`einredeAnmeldbar` zu Abs 3 Z 1) und nimmt den Rechtssatz für den Gedanken, dass es weitere Prozessvoraussetzungen gibt.
 * **„Einrede“ und Amtswahrnehmung (Abs 3 Z 1, § 240):** Der Text sagt, die Klagebeantwortung diene zur Anmeldung der Einreden; die Prozessfähigkeit nennt er nicht und der Rechtssatz RS0039711 nimmt ihre Prüfung „in jeder Lage des Verfahrens von Amts wegen“ an. Das Modell trennt Anmeldbarkeit (`einredeAnmeldbar`) und Beachtung von Amts wegen (nicht modelliert).
+* **Rechtzeitigkeit der Wiederaufnahmsklage (Abs 3 Z 1, RS0131482):** Der Rechtssatz sagt nur, ihre Bestreitung zähle nicht zu den Einreden über eine Prozessvoraussetzung im Sinn der Z 1. Ob die Klagebeantwortung sie dennoch aufnehmen darf, sagt er nicht; „dient weiters“ ist nach `dientDerBeantwortung` nicht abschließend. Das Modell gibt `nichtGeregelt`, keinen Ausschluss (`einredeAnmeldbar`); `Prozesseinreden260.einredeErfasst` bleibt davon unberührt (nur `besteht` zählt).
 * **Schiedsvereinbarung (Abs 3 Z 1 und § 240):** Der Text kennt nur die Einrede der sachlichen Unzuständigkeit; nach RS0039817 ist die Schiedsvereinbarung eine verzichtbare sachliche Unzuständigkeit, die nicht von Amts wegen wahrzunehmen ist. Das Modell zählt sie zur sachlichen Zuständigkeit und lässt in `unzustaendigkeitBeruecksichtigbar` offen, ob die Zuständigkeit durch ausdrückliche Vereinbarung herstellbar ist (Eingabe).
 
 ## Befunde
@@ -58,6 +59,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Mutationstest
 
 `tools/mutiere.py`: 24 Mutanten, 19 gültig, 19 getötet, 0 überlebt, 5 ungültig. Sätze ohne brechenden Mutanten (4 von 14): `inhalt_monoton_tatsachen`, `inhalt_monoton_beweismittel`, `zweck_beispiele`, `einrede_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (eine Ausgabe oder Wertungszuordnung geändert) und von Sätzen des Moduls gebrochen: `dientDerBeantwortung` (`zweck_beispiele`); `einredeAnmeldbar` (`einrede_beispiele`). Die Monotonie- und Unabhängigkeitssätze brechen Handmutanten (der Fall `offen` wird `besteht`, oder ein bisher ungenutzter Parameter wird benutzt): `beantwortungInhalt` (`inhalt_beispiele`, `inhalt_monoton_beweismittel`, `inhalt_monoton_tatsachen`, `inhalt_wie_klage`).
+
+Nach dem Review (Befund 4) von Hand mutiert (das Werkzeug hat für `einredeAnmeldbar` keinen gültigen Mutanten): `rechtzeitigkeitWiederaufnahmsklage` gibt `ausgeschlossen`; `einrede_beispiele` bricht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -144,7 +147,7 @@ inductive Einrede where
   deriving DecidableEq, Repr
 
 /-- Dient die Klagebeantwortung der Anmeldung der Einrede? Ja (`besteht`) für die Einreden der Z 1 (Gerichtsbarkeit, Rechtsweg, sachliche und örtliche Zuständigkeit, Streitanhängigkeit, entschiedene Sache), für die Prozessfähigkeit als sonstige Prozessvoraussetzung (OGH RS0039711) und für die Schiedsvereinbarung als sachliche Unzuständigkeit (OGH RS0039817);
-    nicht (`ausgeschlossen`) für die Bestreitung der Rechtzeitigkeit einer Wiederaufnahmsklage (OGH RS0131482: keine Einrede über eine Prozessvoraussetzung im Sinn des Abs 3 Z 1).
+    für die Bestreitung der Rechtzeitigkeit einer Wiederaufnahmsklage regelt Z 1 nach RS0131482 nichts (`nichtGeregelt`): Sie ist keine Einrede über eine Prozessvoraussetzung im Sinn des Abs 3 Z 1; ob die Klagebeantwortung sie trotzdem aufnehmen darf, sagen weder Text noch Rechtssatz („dient weiters“ ist nicht abschließend, `dientDerBeantwortung`).
     * @key p239/abs3/z1 -/
 def einredeAnmeldbar : Einrede → Ausgang
   | .inlaendischeGerichtsbarkeit => .besteht
@@ -155,7 +158,7 @@ def einredeAnmeldbar : Einrede → Ausgang
   | .entschiedeneSache => .besteht
   | .prozessfaehigkeit => .besteht
   | .schiedsvereinbarung => .besteht
-  | .rechtzeitigkeitWiederaufnahmsklage => .ausgeschlossen
+  | .rechtzeitigkeitWiederaufnahmsklage => .nichtGeregelt
 
 /-- Was ein Anerkenntnis anerkennt. -/
 inductive Anerkenntnisgegenstand where
@@ -252,7 +255,7 @@ theorem einrede_beispiele :
     einredeAnmeldbar .sachlicheZustaendigkeit = .besteht ∧ einredeAnmeldbar .oertlicheZustaendigkeit = .besteht ∧
     einredeAnmeldbar .streitanhaengigkeit = .besteht ∧ einredeAnmeldbar .entschiedeneSache = .besteht ∧
     einredeAnmeldbar .prozessfaehigkeit = .besteht ∧ einredeAnmeldbar .schiedsvereinbarung = .besteht ∧
-    einredeAnmeldbar .rechtzeitigkeitWiederaufnahmsklage = .ausgeschlossen := by
+    einredeAnmeldbar .rechtzeitigkeitWiederaufnahmsklage = .nichtGeregelt := by
   decide
 
 theorem anerkenntnis_beispiele :

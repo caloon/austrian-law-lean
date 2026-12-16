@@ -40,8 +40,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlautfragen:**
 
-* **‚Beschluss nach § 283 Abs 2‘ (RS0040373):** Der Rechtssatz sagt nicht, ob er den Beschluss über die Gestattung (Satz 1) oder die Entscheidung über die Benützung der Beweise bei unterbliebener Benachrichtigung (Satz 3) meint. Das Modell ordnet ihn dem Gestattungsbeschluss zu (`rekursGegenBeschluss`, Beschlussart `gestattung`) und lässt das Rechtsmittel gegen die Entscheidung nach Satz 3 offen (`nichtGeregelt`).
-* **„in der Regel“ in § 282:** Der Text verlangt, ein Mitglied des zur Entscheidung berufenen Senates zu beauftragen, „in der Regel“; Gründe für eine Abweichung nennt er nicht. Das Modell gibt für ein anderes Mitglied des Prozessgerichts die Wertung `abweichungGerechtfertigt` weiter (Voreinstellung offen).
+* **‚Beschluss nach § 283 Abs 2‘ (RS0040373):** Der Rechtssatz sagt nicht, ob er den Beschluss über die Gestattung (Satz 1) oder die Entscheidung über die Benützung der Beweise bei unterbliebener Benachrichtigung (Satz 3) meint. Das Modell entscheidet das nicht: Welche der beiden Beschlussarten der Rechtssatz meint, ist eine Wertung als Eingabe (`rekursGegenBeschluss`, Voreinstellung offen); ist sie `ja`, gibt es einen Rekurs (`besteht`), ist sie `nein`, regelt der Rechtssatz für diese Art nichts (`nichtGeregelt`).
+* **„in der Regel“ in § 282:** Der Text verlangt, ein Mitglied des zur Entscheidung berufenen Senates zu beauftragen, „in der Regel“; Gründe für eine Abweichung nennt er nicht. Das Modell gibt für ein anderes Mitglied des Prozessgerichts die Wertung, ob die Abweichung gerechtfertigt ist, als Eingabe weiter (Voreinstellung offen).
 * **‚die im § 279 bezeichneten Rechtsfolgen‘ (§ 283 Abs 3 Satz 2):** Der Text nennt als Folge des fruchtlosen Fristablaufs die Rechtsfolgen des § 279; in § 279 Abs 1 setzt die Fristsetzung einen Antrag voraus, nach RS0040362 gilt das im Fall des § 283 Abs 3 nicht. Das Modell übernimmt dafür die Fortsetzung der Verhandlung auf Begehren (`rechtsfolgenWieNach279`, gleich `Beweisaufnahme276.verhandlungFortgesetzt`).
 * **Zerlegung des § 283 Abs 3 im RIS:** Der erste Satz endet im RIS-Text bei „die im §.“, die Fortsetzung („279 bezeichneten Rechtsfolgen nach sich zieht.“) steht als zweiter Satz. Das Modell liest beide als einen Satz.
 
@@ -63,6 +63,8 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze und Sätze der §§ 2
 ## Mutationstest
 
 `tools/mutiere.py`: 32 Mutanten, 31 gültig, 31 getötet, 0 überlebt, 1 ungültig. Sätze ohne brechenden Mutanten (7 von 21): `beauftragter_beispiele`, `beauftragter_monoton`, `benachrichtigung_monoton`, `benuetzung_monoton`, `rekurs_beispiele`, `weiterersuchen_beispiele`, `weiterersuchen_monoton`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (eine Ausgabe oder Wertungszuordnung geändert) und von Sätzen des Moduls gebrochen: `beauftragterZulaessig` (`beauftragter_beispiele`); `rekursGegenBeschluss` (`rekurs_beispiele`); `tagsatzungZwischenstreit` (`zwischenstreit_beispiele`); `weiterersuchenBefugt` (`weiterersuchen_beispiele`, `weiterersuchen_monoton`). Die Monotonie- und Unabhängigkeitssätze brechen Handmutanten (der Fall `offen` wird `besteht`, oder ein bisher ungenutzter Parameter wird benutzt): `beauftragterZulaessig` (`beauftragter_beispiele`, `beauftragter_monoton`); `benachrichtigungErfuellt` (`benachrichtigung_beispiele`, `benachrichtigung_monoton`); `benuetzungBerechtigt` (`benuetzung_beispiele`, `benuetzung_monoton`).
+
+Nach dem Review (Befunde 10, 11 b) von Hand mutiert (das Werkzeug hat für `beauftragterZulaessig` und `rekursGegenBeschluss` höchstens einen gültigen Mutanten): Ortsprüfung entfernt und `keinMitglied` gibt `nichtGeregelt` (`beauftragter_beispiele`); `rekursGegenBeschluss` mit fester Antwort für die Gestattung (`rekurs_beispiele`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,10 +94,11 @@ inductive Beauftragter where
   | keinMitglied
   deriving DecidableEq, Repr
 
-/-- Darf der Beauftragte beauftragt werden? Ein Mitglied des Entscheidungssenates in der Regel (`besteht`); ein anderes Mitglied des Prozessgerichts nur bei gerechtfertigter Abweichung (Wertung `abweichungGerechtfertigt`: ja `besteht`, nein `ausgeschlossen`, offen `offen`); wer nicht Mitglied des Prozessgerichts ist, nicht (`ausgeschlossen`).
+/-- Darf der Beauftragte beauftragt werden? Nur für Beweisaufnahmen außerhalb der Verhandlungstagsatzung am Ort des Prozessgerichts oder in dessen Nähe (`amOrtOderInDerNaehe`) regelt § 282 etwas; sonst, etwa bei einem außerhalb beauftragten oder ersuchten Richter (§ 276 Abs 2, § 283), ist nichts gesagt (`nichtGeregelt`). Am Ort: Ein Mitglied des Entscheidungssenates in der Regel (`besteht`); ein anderes Mitglied des Prozessgerichts nur bei gerechtfertigter Abweichung (Wertung `abweichungGerechtfertigt`: ja `besteht`, nein `ausgeschlossen`, offen `offen`); wer nicht Mitglied des Prozessgerichts ist, nicht (`ausgeschlossen`).
     * @key p282/t1 -/
-def beauftragterZulaessig (b : Beauftragter) (abweichungGerechtfertigt : Wertung) : Ausgang :=
-  match b with
+def beauftragterZulaessig (b : Beauftragter) (amOrtOderInDerNaehe : Bool) (abweichungGerechtfertigt : Wertung) : Ausgang :=
+  if !amOrtOderInDerNaehe then .nichtGeregelt
+  else match b with
   | .mitgliedDesEntscheidungssenats => .besteht
   | .anderesMitgliedDesProzessgerichts => befugnis abweichungGerechtfertigt
   | .keinMitglied => .ausgeschlossen
@@ -125,11 +128,13 @@ inductive Beschlussart where
   | benuetzungsentscheidung
   deriving DecidableEq, Repr
 
-/-- Ist ein Rekurs gegen den Beschluss zulässig? Gegen den Gestattungsbeschluss ja (`besteht`; OGH RS0040373); gegen die Benützungsentscheidung regelt der Rechtssatz nichts (`nichtGeregelt`, siehe Spannungen).
+/-- Welche Beschlussart der Rechtssatz RS0040373 (»Beschluß nach § 283 Abs 2 ZPO«) meint: je Art eine Wertung (`ja` gemeint, `nein` nicht gemeint, `offen` offen). Der Rechtssatz sagt das nicht (siehe Spannungen); die Voreinstellung ist deshalb für beide Arten `offen`. -/
+def rechtssatzLesartOffen : Beschlussart → Wertung := fun _ => .offen
+
+/-- Ist ein Rekurs gegen den Beschluss zulässig? Der Rechtssatz RS0040373 spricht von einem »Beschluß nach § 283 Abs 2 ZPO« und sagt nicht, ob er die Gestattung (Satz 1) oder die Benützungsentscheidung (Satz 3) meint. Die Lesart (`meintRechtssatz`) ist deshalb Eingabe: Meint er die gefragte Art (`ja`), gibt es einen Rekurs (`besteht`); meint er sie nicht (`nein`), regelt der Rechtssatz für diese Art nichts (`nichtGeregelt`); bleibt die Lesart `offen`, bleibt es der Ausgang.
     * @key p283/abs2/satz1 -/
-def rekursGegenBeschluss : Beschlussart → Ausgang
-  | .gestattung => .besteht
-  | .benuetzungsentscheidung => .nichtGeregelt
+def rekursGegenBeschluss (meintRechtssatz : Beschlussart → Wertung) (art : Beschlussart) : Ausgang :=
+  Ausgang.ausWertung (meintRechtssatz art)
 
 /-- Hat der Beweisführer den Gegner von Ort und Zeit der Beweisaufnahme zu benachrichtigen? Wenn möglich (sonst `nichtGeregelt`) ja: Er muss benachrichtigt haben (sonst `ausgeschlossen`) und so zeitig, dass der Gegner seine Rechte bei der Beweisaufnahme in geeigneter Art wahrnehmen kann (Wertung `zeitigGenug`: ja `besteht`, nein `ausgeschlossen`, offen `offen`).
     * @key p283/abs2/satz2 -/
@@ -197,15 +202,18 @@ theorem beauftragung_beispiele :
   decide
 
 theorem beauftragter_beispiele :
-    beauftragterZulaessig .mitgliedDesEntscheidungssenats .nein = .besteht ∧ beauftragterZulaessig .anderesMitgliedDesProzessgerichts .ja = .besteht ∧
-    beauftragterZulaessig .anderesMitgliedDesProzessgerichts .nein = .ausgeschlossen ∧
-    beauftragterZulaessig .anderesMitgliedDesProzessgerichts .offen = .offen ∧ beauftragterZulaessig .keinMitglied .ja = .ausgeschlossen := by
+    beauftragterZulaessig .mitgliedDesEntscheidungssenats true .nein = .besteht ∧ beauftragterZulaessig .anderesMitgliedDesProzessgerichts true .ja = .besteht ∧
+    beauftragterZulaessig .anderesMitgliedDesProzessgerichts true .nein = .ausgeschlossen ∧
+    beauftragterZulaessig .anderesMitgliedDesProzessgerichts true .offen = .offen ∧ beauftragterZulaessig .keinMitglied true .ja = .ausgeschlossen ∧
+    -- nicht am Ort oder in der Nähe: § 282 regelt nichts
+    beauftragterZulaessig .keinMitglied false .ja = .nichtGeregelt ∧ beauftragterZulaessig .mitgliedDesEntscheidungssenats false .nein = .nichtGeregelt ∧
+    beauftragterZulaessig .anderesMitgliedDesProzessgerichts false .nein = .nichtGeregelt := by
   decide
 
-theorem beauftragter_monoton (b : Beauftragter) : Monoton (fun w => beauftragterZulaessig b w) := by
+theorem beauftragter_monoton (b : Beauftragter) (o : Bool) : Monoton (fun w => beauftragterZulaessig b o w) := by
   intro x y h
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
-  rcases h with h | h <;> subst h <;> cases b <;> (try cases y) <;> simp [beauftragterZulaessig, befugnis]
+  rcases h with h | h <;> subst h <;> cases b <;> cases o <;> (try cases y) <;> simp [beauftragterZulaessig, befugnis]
 
 theorem ersuchschreiben_beispiele :
     ersuchschreibenUebergebbar true true = .besteht ∧ ersuchschreibenUebergebbar true false = .nichtGeregelt ∧
@@ -241,8 +249,13 @@ theorem benuetzung_monoton (b : Bool) : Monoton (fun w => benuetzungBerechtigt b
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
   rcases h with h | h <;> subst h <;> cases b <;> (try cases y) <;> simp [benuetzungBerechtigt, befugnis]
 
+/-- Lesart ‚Gestattung‘: Rekurs gegen sie, für die Benützungsentscheidung regelt der Rechtssatz nichts; Lesart ‚Benützungsentscheidung‘ umgekehrt; ohne Lesart bleibt beides offen. -/
 theorem rekurs_beispiele :
-    rekursGegenBeschluss .gestattung = .besteht ∧ rekursGegenBeschluss .benuetzungsentscheidung = .nichtGeregelt := by
+    rekursGegenBeschluss (fun a => if a = .gestattung then .ja else .nein) .gestattung = .besteht ∧
+    rekursGegenBeschluss (fun a => if a = .gestattung then .ja else .nein) .benuetzungsentscheidung = .nichtGeregelt ∧
+    rekursGegenBeschluss (fun a => if a = .gestattung then .nein else .ja) .gestattung = .nichtGeregelt ∧
+    rekursGegenBeschluss (fun a => if a = .gestattung then .nein else .ja) .benuetzungsentscheidung = .besteht ∧
+    rekursGegenBeschluss rechtssatzLesartOffen .gestattung = .offen ∧ rekursGegenBeschluss rechtssatzLesartOffen .benuetzungsentscheidung = .offen := by
   decide
 
 theorem vorlegung_beispiele :

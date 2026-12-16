@@ -64,8 +64,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlautfragen:**
 
-* **Vorakten und Unmittelbarkeit (§ 276 Abs 1, § 281a):** RS0040310, RS0040317 und RS0040258 stammen aus der Zeit vor der Zivilverfahrens-Novelle 1983 und lehnen die Verwertung von Vorakten und fremden Gutachten als Verstoß gegen die Unmittelbarkeit ab. Seit § 281a darf das Protokoll oder ein schriftliches Gutachten unter dessen Voraussetzungen als Beweismittel verwendet werden. Das Modell wendet die Rechtssätze nur mit dem Vorbehalt des § 281a an (`vorakteVerwendbar`: die Verwendung als Beweis für streitige Tatsachen ist nach den Rechtssätzen ausgeschlossen, soweit die Voraussetzungen des § 281a nicht erfüllt sind).
-* **Verhältnis der Ziffern in § 281a:** Der Text verbindet Z 1 und Z 2 nicht ausdrücklich. Das Modell liest Z 1 für die Parteien, die am früheren Verfahren beteiligt waren (kein ausdrücklicher Gegenantrag oder Beweismittel nicht mehr verfügbar), Z 2 für die nicht beteiligten Parteien (ausdrückliche Zustimmung), beide zusammen (`beweisaufnahmeVerwendbar`).
+* **Vorakten und Unmittelbarkeit (§ 276 Abs 1, § 281a):** RS0040310, RS0040317 und RS0040258 sind Entscheidungen aus den Jahren 1966 bis 1982 (die jüngste Entscheidung ist von 1982; ob sie § 281a schon berücksichtigen konnten, ist hier nicht belegt) und lehnen die Verwertung von Vorakten und fremden Gutachten als Verstoß gegen die Unmittelbarkeit ab. Seit § 281a darf das Protokoll oder ein schriftliches Gutachten unter dessen Voraussetzungen als Beweismittel verwendet werden. Das Modell wendet die Rechtssätze nur mit dem Vorbehalt des § 281a an (`vorakteVerwendbar`: die Verwendung als Beweis für streitige Tatsachen ist nach den Rechtssätzen ausgeschlossen, soweit die Voraussetzungen des § 281a nicht erfüllt sind; bleibt § 281a offen, bleibt es auch die Verwendung).
+* **Verhältnis der Ziffern in § 281a:** Der Text verbindet Z 1 und Z 2 nicht ausdrücklich. Zwei Lesarten sind möglich: Z 1 für die beteiligten und Z 2 für die nicht beteiligten Parteien, beides zugleich (kumulativ), oder Z 1 und Z 2 als Alternativen. Das Modell entscheidet das nicht: Gibt es keine nicht beteiligten Parteien, entscheidet Z 1 allein (Z 2 ist leer erfüllt); gibt es sie, ist das Ergebnis `besteht`, wenn Z 1 und Z 2 erfüllt sind, `ausgeschlossen`, wenn keine erfüllt ist, und `offen`, wenn nur eine erfüllt ist (`beweisaufnahmeVerwendbar`). Ob eine Person ‚Partei‘ des früheren Verfahrens war, folgt aus ihrer Rolle (`alsParteiBeteiligt`, OGH RS0126438).
 * **„Abs 4“ des § 277 in RS0040338:** Der Rechtssatz spricht von der Rechtsmittelbeschränkung des § 277 Abs 4; der geltende § 277 hat nur einen Absatz (Rechtsmittelbeschränkung nicht im geltenden Text). Das Modell übernimmt daraus nichts.
 * **Präklusionsbeschluss außerhalb der Verhandlung (RW0000936):** Das Gericht zweiter Instanz hält ihn für zulässig, wenn der Gegner zuvor Gelegenheit zur Stellungnahme hatte, und nennt als Gegenteil den Rechtssatz RS0036930, der im Zwischenspeicher nicht liegt (nicht gelesen). Das Modell sagt dazu nichts (`fristZuBestimmen` regelt nur die Fristsetzung).
 * **„nach vollständiger Erörterung des Sachverhaltes“ (§ 278 Abs 1):** Der Text nennt das Merkmal, ohne Grenzen für „vollständig“; es ist hier eine Eingabe (Tatsache), keine Wertung des Modells (`anordnungZulaessig`).
@@ -77,7 +77,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * **Reihenfolge und Fortsetzung (`anordnung_beispiele`, `anordnung_monoton`, `wiederaufnahme_beispiele`, `wiederaufnahme_193`, `fortsetzung_beispiele`, `tagsatzung_beispiele`, `bekanntgabe_beispiele`):** Nicht sogleich ausführbare Beweisaufnahmen sind erst nach vollständiger Erörterung anzuordnen; nach ihrer Vollendung ist die Verhandlung von Amts wegen wieder aufzunehmen, wenn nicht der Schluss nach § 193 Abs 3 erfolgte; bei erstreckter Tagsatzung ist sie zugleich zur Fortsetzung zu bestimmen, bei Beweisaufnahme durch einen Richter nach Einlangen der Akten von Amts wegen anzuberaumen.
 * **Befristung (`frist_beispiele`, `fortgesetzt_beispiele`, `benuetzt_beispiele`, `benuetzt_monoton`, `rechtsmittel_frist_beispiele`):** Auf Antrag des Gegners der beweisführenden Partei bestimmt das Gericht bei Hindernissen von ungewisser Dauer, zweifelhafter Ausführbarkeit oder Beweisaufnahme im Ausland eine Frist, nach deren fruchtlosem Ablauf die Verhandlung fortgesetzt wird; der spät aufgenommene Beweis ist nur benützbar, wenn er das Verfahren nicht verzögert; die Fristbestimmung ist nicht anfechtbar.
 * **Stenographen (`aufzeichnung_beispiele`, `eid_beispiele`, `bestellung_beispiele`, `uebertragung_beispiele`, `uebertragung_grenzen`, `kosten_beispiele`):** Die Aufzeichnung der Beweisaufnahme durch beeidete Stenographen kann auf Antrag gestattet werden; sie werden vom Vorsitzenden auf Vorschlag des Antragstellers bestellt, die Übertragung ist binnen 48 Stunden zu übergeben, die Kosten trägt der Antragsteller ohne Ersatzanspruch, sofern nicht beide Parteien sie übereinstimmend beantragen.
-* **Frühere Beweisaufnahmen (`beteiligung_beispiele`, `einverstanden_beispiele`, `nichtbeteiligte_beispiele`, `verwendbar_beispiele`, `bekanntgabe_beispiele`):** Das Protokoll oder ein schriftliches Gutachten aus einem früheren gerichtlichen Verfahren kann als Beweismittel verwendet werden, wenn die beteiligten Parteien nicht ausdrücklich das Gegenteil beantragen oder das Beweismittel nicht mehr verfügbar ist und die nicht beteiligten Parteien ausdrücklich zustimmen; die Bekanntgabe mit Gelegenheit zum Widerspruch ist vorher nötig.
+* **Frühere Beweisaufnahmen (`beteiligung_beispiele`, `einverstanden_beispiele`, `nichtbeteiligte_beispiele`, `beteiligte_parteien_beispiele`, `verwendbar_beispiele`, `vorakte_offen_durchgereicht`, `bekanntgabe_beispiele`):** Das Protokoll oder ein schriftliches Gutachten aus einem früheren gerichtlichen Verfahren kann als Beweismittel verwendet werden, wenn die beteiligten Parteien nicht ausdrücklich das Gegenteil beantragen oder das Beweismittel nicht mehr verfügbar ist und die nicht beteiligten Parteien ausdrücklich zustimmen; sind nur Z 1 oder nur Z 2 erfüllt, bleibt der Ausgang offen (Lesart der Ziffern); die Bekanntgabe mit Gelegenheit zum Widerspruch ist vorher nötig, außer bei schon mittelbar aufgenommenen oder nicht mehr verfügbaren Beweismitteln.
 
 **Annahmen:**
 
@@ -91,6 +91,8 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze, Sätze und Ziffern d
 ## Mutationstest
 
 `tools/mutiere.py`: 99 Mutanten, 80 gültig, 79 getötet, 1 überlebt, 19 ungültig. Der Überlebende vertauscht die Argumente der Disjunktion in `nichtBeteiligteZugestimmt alleParteienBeteiligt ausdruecklicheZustimmung`; `||` ist kommutativ, der Mutant ist gleichwertig. Sätze ohne brechenden Mutanten (6 von 29): `aufnahme_verhandlung_monoton`, `video_monoton`, `anordnung_monoton`, `benuetzt_monoton`, `bestellung_beispiele`, `beteiligung_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (eine Ausgabe oder Wertungszuordnung geändert) und von Sätzen des Moduls gebrochen: `bestellung` (`bestellung_beispiele`); `alsParteiBeteiligt` (`beteiligung_beispiele`). Die Monotonie- und Unabhängigkeitssätze brechen Handmutanten (der Fall `offen` wird `besteht`, oder ein bisher ungenutzter Parameter wird benutzt): `aufnahmeInVerhandlung` (`aufnahme_verhandlung_beispiele`, `aufnahme_verhandlung_monoton`); `unmittelbareAufnahmePerVideo` (`video_beispiele`, `video_monoton`); `anordnungZulaessig` (`anordnung_beispiele`, `anordnung_monoton`); `beweisBenuetzbar` (`benuetzt_beispiele`, `benuetzt_monoton`).
+
+Nach dem Review (Befunde 1, 5, 6) neu mutiert: `beweisaufnahmeVerwendbar`, `vorakteVerwendbar`, `bekanntgabeVorMittelbarerBeweisaufnahme` (21 Mutanten des Werkzeugs, 17 gültig, 16 getötet; der Überlebende vertauscht die Argumente von `nichtBeteiligteZugestimmt` und ist gleichwertig, `||` ist kommutativ). Handmutanten, von Sätzen gebrochen: `vorakteVerwendbar` (`offen` wird `besteht`, `nichtGeregelt` wird `besteht`: `vorakte_beispiele`), `alleParteienBeteiligt` (`all` zu `any`: `beteiligte_parteien_beispiele`), `alsParteiBeteiligt` (`beteiligung_beispiele`), `beweisaufnahmeVerwendbar` (`offen` zu `ausgeschlossen`, `&&` zu `||`: `verwendbar_beispiele`), `bekanntgabeVorMittelbarerBeweisaufnahme` (Parameter weggelassen: `bekanntgabe_beispiele`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,11 +120,15 @@ inductive Vorakteverwendung where
   | feststellungVorgaengeDamaligerVerhandlung
   deriving DecidableEq, Repr
 
-/-- Ist die Verwendung des Vorakts zulässig? Als Beweis für streitige Tatsachen nur unter den Voraussetzungen des § 281a (`besteht`), sonst nicht (`ausgeschlossen`; OGH RS0040310, RS0040317, RS0040258); zur Feststellung der Vorgänge in der damaligen Verhandlung ja (`besteht`).
+/-- Ist die Verwendung des Vorakts zulässig? Als Beweis für streitige Tatsachen nur unter den Voraussetzungen des § 281a: Ausgang von `beweisaufnahmeVerwendbar` `besteht` gibt `besteht`, `offen` gibt `offen` (die Lesart von Z 1 und Z 2 bleibt dann offen), jeder andere Ausgang `ausgeschlossen` (OGH RS0040310, RS0040317, RS0040258); zur Feststellung der Vorgänge in der damaligen Verhandlung ja (`besteht`).
     * @key p276/abs1 -/
-def vorakteVerwendbar (v : Vorakteverwendung) (voraussetzungenNach281aErfuellt : Bool) : Ausgang :=
+def vorakteVerwendbar (v : Vorakteverwendung) (nach281a : Ausgang) : Ausgang :=
   match v with
-  | .beweisFuerStreitigeTatsache => if voraussetzungenNach281aErfuellt then .besteht else .ausgeschlossen
+  | .beweisFuerStreitigeTatsache =>
+    match nach281a with
+    | .besteht => .besteht
+    | .offen => .offen
+    | .ausgeschlossen | .nichtGeregelt => .ausgeschlossen
   | .feststellungVorgaengeDamaligerVerhandlung => .besteht
 
 /-- Hat das Prozessgericht das Erforderliche zu verfügen? Ja (`besteht`), wenn die Aufnahme eines Beweises außerhalb der Verhandlungstagsatzung durch einen beauftragten oder ersuchten Richter notwendig wird; sonst `nichtGeregelt`.
@@ -280,23 +286,32 @@ def alsParteiBeteiligt : Rolle → Ausgang
 def beteiligteParteienEinverstanden (gegenteilAusdruecklichBeantragt beweismittelNichtMehrVerfuegbar : Bool) : Bool :=
   !gegenteilAusdruecklichBeantragt || beweismittelNichtMehrVerfuegbar
 
+/-- Waren alle Parteien des jetzigen Verfahrens am früheren gerichtlichen Verfahren beteiligt? Ja, wenn jede Rolle nach `alsParteiBeteiligt` `besteht` ergibt; eine Rolle `andere` (etwa Zeuge) gilt als nicht beteiligt (Z 1 Satz 1 regelt sie nicht, Z 2 handelt von den „nicht beteiligt gewesenen“ Parteien). Eingabe ist die Liste der Rollen der Parteien im früheren Verfahren.
+    * @key p281a/z1/satz1 -/
+def alleParteienBeteiligt (rollen : List Rolle) : Bool :=
+  rollen.all fun r => decide (alsParteiBeteiligt r = .besteht)
+
 /-- Haben die am früheren Verfahren nicht beteiligten Parteien zugestimmt? Wenn es keine solchen Parteien gibt (alle waren beteiligt) oder sie ausdrücklich zustimmen.
     * @key p281a/z2 -/
 def nichtBeteiligteZugestimmt (alleParteienBeteiligt ausdruecklicheZustimmung : Bool) : Bool :=
   alleParteienBeteiligt || ausdruecklicheZustimmung
 
-/-- Kann das Protokoll oder das schriftliche Sachverständigengutachten als Beweismittel verwendet und von einer neuerlichen Beweisaufnahme Abstand genommen werden? Ja (`besteht`), wenn über streitige Tatsachen bereits in einem gerichtlichen Verfahren Beweis aufgenommen wurde und die Voraussetzungen der Z 1 (`beteiligteParteienEinverstanden`) und der Z 2 (`nichtBeteiligteZugestimmt`) erfüllt sind; fehlt eine, `ausgeschlossen`; ohne frühere Beweisaufnahme regelt § 281a nichts (`nichtGeregelt`).
+/-- Kann das Protokoll oder das schriftliche Sachverständigengutachten als Beweismittel verwendet und von einer neuerlichen Beweisaufnahme Abstand genommen werden? Ohne frühere Beweisaufnahme über streitige Tatsachen regelt § 281a nichts (`nichtGeregelt`). Sonst gilt: Waren alle Parteien beteiligt (`alleParteienBeteiligt`), entscheidet Z 1 (`beteiligteParteienEinverstanden`) allein: `besteht` oder `ausgeschlossen`. Gibt es nicht beteiligte Parteien, hängt es von beiden Ziffern ab: sind Z 1 und Z 2 (`nichtBeteiligteZugestimmt`) erfüllt, `besteht`; ist keine erfüllt, `ausgeschlossen`; ist nur eine erfüllt, `offen`, weil der Text Z 1 und Z 2 nicht verbindet (kumulative oder alternative Lesart, siehe Spannungen). Die Annahme ‚beides zugleich‘ ist damit nicht entschieden.
     * @key p281a/t1/satz1
     * @key p281a/z1/satz1 -/
-def beweisaufnahmeVerwendbar (fruehereBeweisaufnahme alleParteienBeteiligt gegenteilAusdruecklichBeantragt beweismittelNichtMehrVerfuegbar ausdruecklicheZustimmung : Bool) : Ausgang :=
+def beweisaufnahmeVerwendbar (fruehereBeweisaufnahme : Bool) (rollen : List Rolle) (gegenteilAusdruecklichBeantragt beweismittelNichtMehrVerfuegbar ausdruecklicheZustimmung : Bool) : Ausgang :=
+  let z1 := beteiligteParteienEinverstanden gegenteilAusdruecklichBeantragt beweismittelNichtMehrVerfuegbar
+  let z2 := nichtBeteiligteZugestimmt (alleParteienBeteiligt rollen) ausdruecklicheZustimmung
   if !fruehereBeweisaufnahme then .nichtGeregelt
-  else if beteiligteParteienEinverstanden gegenteilAusdruecklichBeantragt beweismittelNichtMehrVerfuegbar && nichtBeteiligteZugestimmt alleParteienBeteiligt ausdruecklicheZustimmung then .besteht
-  else .ausgeschlossen
+  else if alleParteienBeteiligt rollen then (if z1 then .besteht else .ausgeschlossen)
+  else if z1 && z2 then .besteht
+  else if !z1 && !z2 then .ausgeschlossen
+  else .offen
 
-/-- Ist vor der mittelbaren Beweisaufnahme nach § 281a den Parteien Gelegenheit zu geben, sich dagegen auszusprechen? Ja (`besteht`, erfüllt, wenn bekannt gegeben), sonst Verfahrensmangel (`ausgeschlossen`; OGH RS0040334, RS0040356); für schon vom Erstgericht mittelbar aufgenommene Beweise gilt dies nicht (`nichtGeregelt`).
+/-- Ist vor der mittelbaren Beweisaufnahme nach § 281a den Parteien Gelegenheit zu geben, sich dagegen auszusprechen? Ja (`besteht`, erfüllt, wenn bekannt gegeben), sonst Verfahrensmangel (`ausgeschlossen`; OGH RS0040334, RS0040356); für schon vom Erstgericht mittelbar aufgenommene Beweise und für Beweismittel, die nicht mehr zur Verfügung stehen, können die Protokolle jedenfalls verlesen werden (`nichtGeregelt`; OGH RS0040334, zweiter Satz).
     * @key p281a/t1/satz1 -/
-def bekanntgabeVorMittelbarerBeweisaufnahme (bereitsMittelbarVomErstgericht bekanntgegebenMitGelegenheitZumWiderspruch : Bool) : Ausgang :=
-  if bereitsMittelbarVomErstgericht then .nichtGeregelt
+def bekanntgabeVorMittelbarerBeweisaufnahme (bereitsMittelbarVomErstgericht beweismittelNichtMehrVerfuegbar bekanntgegebenMitGelegenheitZumWiderspruch : Bool) : Ausgang :=
+  if bereitsMittelbarVomErstgericht || beweismittelNichtMehrVerfuegbar then .nichtGeregelt
   else if bekanntgegebenMitGelegenheitZumWiderspruch then .besteht else .ausgeschlossen
 
 /-! ## Sätze -/
@@ -316,9 +331,10 @@ theorem verfuegung_beispiele :
   decide
 
 theorem vorakte_beispiele :
-    vorakteVerwendbar .beweisFuerStreitigeTatsache false = .ausgeschlossen ∧ vorakteVerwendbar .beweisFuerStreitigeTatsache true = .besteht ∧
-    vorakteVerwendbar .feststellungVorgaengeDamaligerVerhandlung false = .besteht ∧
-    vorakteVerwendbar .feststellungVorgaengeDamaligerVerhandlung true = .besteht := by
+    vorakteVerwendbar .beweisFuerStreitigeTatsache .ausgeschlossen = .ausgeschlossen ∧ vorakteVerwendbar .beweisFuerStreitigeTatsache .besteht = .besteht ∧
+    vorakteVerwendbar .beweisFuerStreitigeTatsache .offen = .offen ∧ vorakteVerwendbar .beweisFuerStreitigeTatsache .nichtGeregelt = .ausgeschlossen ∧
+    vorakteVerwendbar .feststellungVorgaengeDamaligerVerhandlung .ausgeschlossen = .besteht ∧
+    vorakteVerwendbar .feststellungVorgaengeDamaligerVerhandlung .offen = .besteht := by
   decide
 
 theorem video_beispiele :
@@ -437,14 +453,36 @@ theorem nichtbeteiligte_beispiele :
   decide
 
 theorem verwendbar_beispiele :
-    beweisaufnahmeVerwendbar true true false false false = .besteht ∧ beweisaufnahmeVerwendbar true true true false false = .ausgeschlossen ∧
-    beweisaufnahmeVerwendbar true true true true false = .besteht ∧ beweisaufnahmeVerwendbar true false false false true = .besteht ∧
-    beweisaufnahmeVerwendbar true false false false false = .ausgeschlossen ∧ beweisaufnahmeVerwendbar false true false false false = .nichtGeregelt := by
+    -- alle Parteien beteiligt: Z 1 entscheidet allein
+    beweisaufnahmeVerwendbar true [.partei, .privatbeteiligterKlaeger] false false false = .besteht ∧
+    beweisaufnahmeVerwendbar true [.partei] true false false = .ausgeschlossen ∧
+    beweisaufnahmeVerwendbar true [.partei] true true false = .besteht ∧
+    -- nicht beteiligte Partei: beide Ziffern erfüllt, keine erfüllt, nur eine erfüllt (beidseitig, Grenzfälle `offen`)
+    beweisaufnahmeVerwendbar true [.partei, .andere] false false true = .besteht ∧
+    beweisaufnahmeVerwendbar true [.partei, .andere] true false false = .ausgeschlossen ∧
+    beweisaufnahmeVerwendbar true [.partei, .andere] false false false = .offen ∧
+    beweisaufnahmeVerwendbar true [.partei, .andere] true false true = .offen ∧
+    beweisaufnahmeVerwendbar true [.partei, .andere] true true true = .besteht ∧
+    -- ohne frühere Beweisaufnahme regelt § 281a nichts
+    beweisaufnahmeVerwendbar false [.partei] false false false = .nichtGeregelt := by
+  decide
+
+theorem beteiligte_parteien_beispiele :
+    alleParteienBeteiligt [] = true ∧ alleParteienBeteiligt [.partei, .privatbeteiligterKlaeger] = true ∧
+    alleParteienBeteiligt [.partei, .andere] = false := by
+  decide
+
+/-- Der Ausgang von `beweisaufnahmeVerwendbar` schlägt auf `vorakteVerwendbar` durch: Die Lesart von Z 1 und Z 2 bleibt offen, solange sie es ist. -/
+theorem vorakte_offen_durchgereicht :
+    vorakteVerwendbar .beweisFuerStreitigeTatsache (beweisaufnahmeVerwendbar true [.partei, .andere] false false false) = .offen ∧
+    vorakteVerwendbar .beweisFuerStreitigeTatsache (beweisaufnahmeVerwendbar true [.partei, .andere] true false false) = .ausgeschlossen ∧
+    vorakteVerwendbar .beweisFuerStreitigeTatsache (beweisaufnahmeVerwendbar true [.partei] false false false) = .besteht := by
   decide
 
 theorem bekanntgabe_beispiele :
-    bekanntgabeVorMittelbarerBeweisaufnahme false true = .besteht ∧ bekanntgabeVorMittelbarerBeweisaufnahme false false = .ausgeschlossen ∧
-    bekanntgabeVorMittelbarerBeweisaufnahme true false = .nichtGeregelt ∧ bekanntgabeVorMittelbarerBeweisaufnahme true true = .nichtGeregelt := by
+    bekanntgabeVorMittelbarerBeweisaufnahme false false true = .besteht ∧ bekanntgabeVorMittelbarerBeweisaufnahme false false false = .ausgeschlossen ∧
+    bekanntgabeVorMittelbarerBeweisaufnahme true false false = .nichtGeregelt ∧ bekanntgabeVorMittelbarerBeweisaufnahme true false true = .nichtGeregelt ∧
+    bekanntgabeVorMittelbarerBeweisaufnahme false true false = .nichtGeregelt ∧ bekanntgabeVorMittelbarerBeweisaufnahme false true true = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.ZPO.Beweisaufnahme276
