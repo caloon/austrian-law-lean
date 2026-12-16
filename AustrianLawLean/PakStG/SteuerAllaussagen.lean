@@ -40,6 +40,7 @@ def anzahlBestellungen (pakete : List Nat) : Nat := (pakete.filter (fun n => 0 <
 /-- Zahl der Pakete, die über das erste ihrer Bestellung hinausgehen (je Bestellung `n - 1`, bei `n = 0` null). -/
 def zusatzPakete (pakete : List Nat) : Nat := (pakete.map (fun n => n - 1)).sum
 
+/-- Hilfssatz: Zählen der Bestellungen mit Zustellung am Listenkopf. -/
 theorem anzahl_cons (n : Nat) (l : List Nat) :
     anzahlBestellungen (n :: l) = (if 0 < n then 1 else 0) + anzahlBestellungen l := by
   unfold anzahlBestellungen
@@ -47,6 +48,7 @@ theorem anzahl_cons (n : Nat) (l : List Nat) :
   · simp [h]; omega
   · simp [h]
 
+/-- Hilfssatz: Alle Pakete sind die Bestellungen mit Zustellung plus die Pakete über das erste je Bestellung hinaus. -/
 theorem summe_zerlegt (pakete : List Nat) : pakete.sum = anzahlBestellungen pakete + zusatzPakete pakete := by
   induction pakete with
   | nil => simp [anzahlBestellungen, zusatzPakete]
@@ -74,6 +76,7 @@ theorem steuer_ersparnis (pakete : List Nat) :
 theorem steuer_jeBestellung_le (pakete : List Nat) : steuer .jeBestellung pakete ≤ steuer .jePaket pakete := by
   rw [steuer_ersparnis]; omega
 
+/-- Hilfssatz: Es gibt genau dann keine Zusatzpakete, wenn keine Bestellung mehr als ein Paket umfasst. -/
 theorem zusatz_eq_null_gdw (pakete : List Nat) : zusatzPakete pakete = 0 ↔ ∀ n ∈ pakete, n ≤ 1 := by
   induction pakete with
   | nil => simp [zusatzPakete]
@@ -186,5 +189,36 @@ theorem steuerDerZustellung_eq (m : Nat) (l : Lieferung) (b : Berechnung) (p : L
 example : steuerDerZustellung 202610 beispielLieferung .jeBestellung [3, 1] = 400 ∧
     steuerDerZustellung 202609 beispielLieferung .jeBestellung [3, 1] = 0 ∧
     steuerDerZustellung 202610 { beispielLieferung with imInland := false } .jeBestellung [3, 1] = 0 := by decide
+
+/-! ## Anwendungsbeispiele der Allaussagen -/
+
+/-- `steuer_ersparnis`, `steuer_jeBestellung_le`, `steuer_gleich_gdw`, `steuer_append` und `steuer_null_bestellung` an Bestelllisten. -/
+example : steuer .jePaket [4, 1] = steuer .jeBestellung [4, 1] + 200 * zusatzPakete [4, 1] ∧
+    steuer .jeBestellung [4, 1] ≤ steuer .jePaket [4, 1] ∧
+    steuer .jeBestellung [1, 1] = steuer .jePaket [1, 1] ∧
+    steuer .jeBestellung ([4] ++ [1]) = steuer .jeBestellung [4] + steuer .jeBestellung [1] ∧
+    steuer .jePaket (0 :: [4]) = steuer .jePaket [4] :=
+  ⟨steuer_ersparnis _, steuer_jeBestellung_le _, (steuer_gleich_gdw _).2 (by decide), steuer_append _ _ _,
+    steuer_null_bestellung _ _⟩
+
+/-- `versandhaendler_nur_summe`, `versandhaendler_gdw`, `versandhaendler_kipp`, `anwendbar_gdw`, `anwendbar_mono`, `steuerDerZustellung_le` und `steuerDerZustellung_eq`
+    an Beispielen: 70 Millionen Euro eigene und 30 Millionen Euro und ein Cent unterstützte Umsätze; Zahlung im Jänner 2027. -/
+example : versandhaendler true 7000000000 3000000001 = versandhaendler true 10000000001 0 ∧
+    versandhaendler true 7000000000 3000000001 = true ∧
+    versandhaendler true 7000000000 3000000000 = false ∧
+    anwendbar 202701 = true ∧ anwendbar 202612 = true ∧
+    steuerDerZustellung 202701 beispielLieferung .jePaket [3] ≤ steuer .jePaket [3] ∧
+    steuerDerZustellung 202701 beispielLieferung .jePaket [3] = steuer .jePaket [3] :=
+  ⟨versandhaendler_nur_summe _ _ _, (versandhaendler_gdw _ _ _).2 ⟨rfl, by decide⟩,
+    (versandhaendler_kipp 7000000000 3000000000 (by decide)).1, (anwendbar_gdw _).2 (by decide),
+    anwendbar_mono (by decide : 202610 ≤ 202612) (by decide),
+    steuerDerZustellung_le _ _ _ _, steuerDerZustellung_eq _ _ _ _ (by decide) (by decide)⟩
+
+/-- `anwendbar_vor_oktober` und `steuerDerZustellung_vor_inkrafttreten` an einer Zahlung im August 2026; `steuer_jePaket_eq` und `steuer_jeBestellung_eq` an zwei
+    Bestellungen mit je zwei Paketen. -/
+example : anwendbar 202608 = false ∧ steuerDerZustellung 202608 beispielLieferung .jeBestellung [2, 2] = 0 ∧
+    steuer .jePaket [2, 2] = 200 * [2, 2].sum ∧ steuer .jeBestellung [2, 2] = 200 * anzahlBestellungen [2, 2] :=
+  ⟨anwendbar_vor_oktober _ (by decide), steuerDerZustellung_vor_inkrafttreten _ (by decide) _ _ _,
+    steuer_jePaket_eq _, steuer_jeBestellung_eq _⟩
 
 end AustrianLawLean.PakStG.SteuerAllaussagen

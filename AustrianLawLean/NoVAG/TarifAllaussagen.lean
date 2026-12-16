@@ -24,9 +24,9 @@ können die bis zum 31. Dezember eines Jahres geltenden Werte weiter angewendet 
   von 350 Euro ergeben (`steuerPkw_null_gdw`), unter der Malusgrenze genau bei `Bemessungsgrundlage · Satz < 3 500 100` (`steuerPkw_null_gdw_ohne_malus`); jedes
   weitere g/km über der Malusgrenze kostet mindestens den Malusbetrag, sofern schon Steuer anfällt (`steuerPkw_malus_je_gramm`, Hypothese `0 < Steuer`); die Steuer übersteigt nie Satzbetrag plus Malus
   (`steuerPkw_hoechstens`).
-* **Krafträder mit CO2-Wert:** Satz null genau bis `Abzugsbetrag + 1` (`satzKraftrad_null_gdw`), Höchstsatz 30 % genau ab `Abzugsbetrag + 118` (`satzKraftrad_dreissig_gdw`);
+* **Krafträder mit CO2-Wert:** Satz null genau bis `Abzugsbetrag + 1` (`satzKraftrad_null_gdw`), Höchstsatz 30 % genau ab `Abzugsbetrag + 118` (`satzKraftrad_dreissig_gdw`; beide Schwellen nur in der kaufmännischen Lesart, siehe Befunde);
   jedes g/km über 150 kostet mindestens 20 Euro mehr (`steuerKraftrad_je_gramm`).
-* **Krafträder ohne CO2-Wert:** Satz null genau bis 124 ccm, 30 % genau ab 1 575 ccm, dazwischen nie fallend (`satzKraftradOhneCo2_null_gdw`,
+* **Krafträder ohne CO2-Wert:** Satz null genau bis 124 ccm, 30 % genau ab 1 575 ccm (kaufmännische Lesart), dazwischen nie fallend (`satzKraftradOhneCo2_null_gdw`,
   `satzKraftradOhneCo2_dreissig_gdw`, `satzKraftradOhneCo2_monoton`).
 * **Altwerte (Abs 7 letzter Satz):** Für Vertragsmonate 1 bis 12 und Liefermonate 1 bis 12 sind sie genau dann anwendbar, wenn der Vertrag nicht im Dezember
   geschlossen wurde und die Lieferung im selben Jahr oder bis März des Folgejahres erfolgt (`altwerte_gdw`).
@@ -47,7 +47,7 @@ Modell (Rechnung mit ganzen Zahlen), keine Rechtsprechungssätze.
   höchstens 31 %; das Dach wirkt nur weit über der Malusgrenze. Gilt für die angewendeten Werte des Modells, nicht für Jahre mit anderen Schritten (2022, 2023). Die 31 % sind nur eine Schranke für alle Jahre; tatsächlich erreicht werden sie erst am Rand des Modells (2056, Abzugsbetrag 1); 2026 sind es 13 %. Ab 2057 gilt die Schranke nur, weil die `Nat`-Subtraktion den Abzugsbetrag bei null abschneidet (ohne Abschneiden wären es 2058 schon 32 %).
 * **Die 350 Euro Abzugsposten machen die Steuer bei kleinem Satz zur Schwelle** (`steuerPkw_null_gdw_ohne_malus`): Bei 1 % Satz ist die Steuer null bis zu einer Bemessungsgrundlage von
   35 000,99 Euro und ab 35 001,00 Euro 1 Cent (`steuerPkw_schwelle_beispiel`).
-* **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sofern schon Steuer anfällt (Hypothese `0 < Steuer` des Satzes; bei null Steuer verschwindet der Malus im Abzugsposten, z. B. 155 g/km bei 2 692,30 Euro: Steuer 0, 156 g/km: 79,99 Euro); steigt dabei der
+* **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sofern schon Steuer anfällt (Hypothese `0 < Steuer` des Satzes; bei null Steuer verschwindet der Malus im Abzugsposten, z. B. 155 g/km bei 2 692,30 Euro: Steuer 0, 156 g/km: 79,99 Euro, `steuerPkw_malus_ohne_steuer_gegenbeispiel`); steigt dabei der
   Satz, kommt dessen Anteil hinzu (Beispiel `steuerPkw_malus_beispiel`: 80 Euro Unterschied zwischen 180 und 181 g/km bei 30 000 Euro Bemessungsgrundlage, Satz in beiden Fällen 18 %).
 * **Das Modell hat einen Rand im Jahr 2057** (`abzugPkw_ab_2057_null`): Der Abzugsbetrag sinkt jährlich um 3 (Abs 7), die Subtraktion in `Nat` schneidet bei null ab. Abs 7 nennt kein Ende der
   Absenkung und sagt nicht, was bei null geschieht; das Abschneiden bei null ist eine Annahme des Modells, es ist dort **nicht** als Gesetzesaussage zu lesen.
@@ -292,5 +292,55 @@ theorem abzugKraftrad_zweijahresschritt (k : Nat) (hk : k ≤ 25) :
     abzugKraftrad (2024 + 2 * k + 2) + 2 = abzugKraftrad (2024 + 2 * k) := by
   unfold abzugKraftrad
   constructor <;> (split <;> split <;> omega)
+
+/-! ## Gegenbeispiel und Anwendungsbeispiele der Allaussagen -/
+
+/-- Gegenbeispiel zur Hypothese `0 < Steuer` in `steuerPkw_malus_je_gramm`: 2026, Bemessungsgrundlage 2 692,30 Euro: bei 155 g/km keine Steuer (Satz 13 %, 349,99 Euro gegen den
+    Abzugsposten von 350 Euro), bei 156 g/km 79,99 Euro, also weniger als der Malusbetrag von 80 Euro mehr. Ohne die Hypothese wäre der Satz falsch. -/
+theorem steuerPkw_malus_ohne_steuer_gegenbeispiel :
+    steuerPkw 2026 155 269230 = 0 ∧ steuerPkw 2026 156 269230 = 7999 := by decide
+
+/-- `satzPkw_null_gdw`, `satzPkw_hoechst_gdw` und `satzPkw_unter_malusgrenze` für 2027 (Abzugsbetrag 88): null bis 90 g/km, Höchststeuersatz ab 486 g/km, an der Malusgrenze
+    (155 g/km) höchstens 31 %. -/
+example : satzPkw 2027 90 = 0 ∧ satzPkw 2027 486 = hoechstsatzPkw 2027 ∧ satzPkw 2027 155 ≤ 31 :=
+  ⟨(satzPkw_null_gdw 2027 90).2 (by decide), (satzPkw_hoechst_gdw 2027 486).2 (by decide),
+    (satzPkw_unter_malusgrenze 2027 155 (by decide) (by decide)).1⟩
+
+/-- `steuerPkw_monoton_bmg`, `steuerPkw_null_gdw_ohne_malus`, `steuerPkw_hoechstens` und `steuerPkw_malus_je_gramm` an Fahrzeugen des Jahres 2026. -/
+example : steuerPkw 2026 130 1000000 ≤ steuerPkw 2026 130 2000000 ∧
+    steuerPkw 2026 94 3000000 = 0 ∧
+    steuerPkw 2026 130 1000000 ≤ 1000000 * hoechstsatzPkw 2026 / 100 + 100 * malusbetragPkw 2026 * (130 - malusgrenzePkw 2026) ∧
+    steuerPkw 2026 180 3000000 + 100 * malusbetragPkw 2026 ≤ steuerPkw 2026 181 3000000 :=
+  ⟨steuerPkw_monoton_bmg 2026 130 (by decide), (steuerPkw_null_gdw_ohne_malus 2026 94 3000000 (by decide)).2 (by decide),
+    steuerPkw_hoechstens 2026 130 1000000, steuerPkw_malus_je_gramm 2026 180 3000000 (by decide) (by decide)⟩
+
+/-- `satzKraftrad_null_gdw`, `satzKraftrad_dreissig_gdw`, `steuerKraftrad_je_gramm` und `satzKraftradOhneCo2_monoton` an Beispielen (2024, Abzugsbetrag 53). -/
+example : satzKraftrad 2024 54 = 0 ∧ satzKraftrad 2024 171 = 30 ∧
+    steuerKraftrad 2024 160 1000000 + 2000 ≤ steuerKraftrad 2024 161 1000000 ∧
+    satzKraftradOhneCo2 300 ≤ satzKraftradOhneCo2 800 :=
+  ⟨(satzKraftrad_null_gdw 2024 54).2 (by decide), (satzKraftrad_dreissig_gdw 2024 171).2 (by decide),
+    steuerKraftrad_je_gramm 2024 160 1000000 (by decide), satzKraftradOhneCo2_monoton (by decide)⟩
+
+/-- `altwerte_gdw`, `abzugPkw_schritt`, `abzugPkw_ab_2057_null` und `abzugKraftrad_zweijahresschritt` an Beispielen: Vertrag im Oktober 2025, Lieferung im Februar 2026;
+    Abzugsbetrag 2030 um 3 unter dem von 2029; 2060 null (Rand des Modells); Kraftrad 2026 und 2027 gleich, 2028 um 2 niedriger. -/
+example : altwerteAnwendbar 2025 10 2026 2 = true ∧ abzugPkw 2030 + 3 = abzugPkw 2029 ∧ abzugPkw 2060 = 0 ∧
+    abzugKraftrad 2027 = abzugKraftrad 2026 ∧ abzugKraftrad 2028 + 2 = abzugKraftrad 2026 :=
+  ⟨(altwerte_gdw 2025 10 2026 2 (by decide) (by decide) (by decide) (by decide)).2 (by decide),
+    abzugPkw_schritt 2029 (by decide) (by decide), abzugPkw_ab_2057_null 2060 (by decide),
+    (abzugKraftrad_zweijahresschritt 1 (by decide)).1, (abzugKraftrad_zweijahresschritt 1 (by decide)).2⟩
+
+/-- Die Hilfssätze und übrigen Allaussagen an Beispielen: Höchststeuersatz 2026 mindestens 50, nämlich 80; kaufmännisches Runden monoton (10/5 und 11/5); Satz 2026 bei
+    300 g/km höchstens der Höchststeuersatz und nicht kleiner als bei 200 g/km; Steuer null bei 94 g/km und 30 000 Euro; Kraftrad 2026 bei 200 g/km höchstens 30 % und nicht
+    unter dem Satz bei 100 g/km; ohne CO2-Wert 100 ccm 0 % und 2 000 ccm 30 %. -/
+example : 50 ≤ hoechstsatzPkw 2026 ∧ hoechstsatzPkw 2026 = 80 ∧ gerundet 10 5 ≤ gerundet 11 5 ∧
+    satzPkw 2026 300 ≤ hoechstsatzPkw 2026 ∧ satzPkw 2026 200 ≤ satzPkw 2026 300 ∧
+    steuerPkw 2026 94 3000000 = 0 ∧
+    satzKraftrad 2026 200 ≤ 30 ∧ satzKraftrad 2026 100 ≤ satzKraftrad 2026 200 ∧
+    satzKraftradOhneCo2 100 = 0 ∧ satzKraftradOhneCo2 2000 = 30 :=
+  ⟨hoechstsatzPkw_ab_50 2026, (werte_ab_2024 2026 (by decide)).1, gerundet_monoton 5 (by decide),
+    satzPkw_hoechstens 2026 300, satzPkw_monoton 2026 (by decide),
+    (steuerPkw_null_gdw 2026 94 3000000).2 (by decide),
+    satzKraftrad_hoechstens 2026 200, satzKraftrad_monoton 2026 (by decide),
+    (satzKraftradOhneCo2_null_gdw 100).2 (by decide), (satzKraftradOhneCo2_dreissig_gdw 2000).2 (by decide)⟩
 
 end AustrianLawLean.NoVAG.TarifAllaussagen

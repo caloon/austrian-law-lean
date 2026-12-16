@@ -24,7 +24,7 @@ nicht sagt (etwa die Ersatzwerte des Abs 3 Z 1 bis 8).
 * **Elektrische Krafträder, beide Fassungen im Vergleich (`krad_elektro_vergleich_gdw`):** Die Fassung ab 1. Jänner 2027 ist für ein Fahrzeug genau dann nicht teurer als die bis 31. Dezember 2026, wenn der
   angesetzte kW-Wert mindestens 80 beträgt (Höchstbetrag 40 Euro) oder der angesetzte Gewichtswert höchstens das Zweieinhalbfache des kW-Werts ist (`2 · kg' ≤ 5 · kw'` mit `kw' = max (kW − 5) 4` und `kg' = max (kg − 225) 10`). Der Satz gilt unter der Lesart von `KfzStG.Steuersatz`, dass die Mindestwerte (4 kW, 10 kg) für die verringerten Werte gelten. Wer
   viel wiegt und wenig leistet, zahlt ab 2027 mehr (`krad_elektro_2027_teurer_beispiel`).
-* **Anhänger zahlen bei gleichem Gewicht nie mehr als Zugfahrzeuge (`schwer_anhaenger_nie_teurer`)**, für jedes Gewicht (Höchstbetrag 66 statt 80 Euro).
+* **Anhänger zahlen bei gleichem Gewicht nie mehr als Zugfahrzeuge (`schwer_anhaenger_nie_teurer`)**, für jedes Gewicht der Modelldefinition (Z 4 gilt erst über 3,5 t; Höchstbetrag 66 statt 80 Euro).
 
 ## Rechtsprechung
 
@@ -106,7 +106,7 @@ example :
     pkw_hybrid_monoton 2026 (by decide) (by decide)⟩
 
 /-- Ein Pkw mit denselben Leistungs- und CO2-Werten, dessen Erstzulassung in ein späteres Jahr (ab 2020) fällt, zahlt nie weniger: die Abzugsbeträge sinken
-    (`VersStG.Motorbezogen.abzugKw_formel`, `abzugCo2_formel`). -/
+    (`VersStG.Motorbezogen.abzugKw_formel`, `abzugCo2_formel`). Wiederholung von `VersStG.Motorbezogen.verbrenner_spaeter_nie_billiger` für das KfzStG (gleicher Wortlaut), kein neuer Befund. -/
 theorem pkw_wltp_jahr_monoton {j j' : Nat} (hj : 2020 ≤ j) (h : j ≤ j') (kw co2 : Nat) :
     pkwWltp j kw co2 ≤ pkwWltp j' kw co2 := by
   unfold pkwWltp
@@ -230,5 +230,29 @@ theorem schwer_anhaenger_nie_teurer (kg : Nat) : schwerMonat kg true ≤ schwerM
 
 /-- Beispiel: bei 20 Tonnen zahlen Anhänger und Zugfahrzeug gleich (380 000, der Höchstbetrag greift noch nicht), bei 40 Tonnen der Anhänger 660 000 (Höchstbetrag 66 Euro), das Zugfahrzeug 760 000. -/
 example : schwerMonat 40000 true = 660000 ∧ schwerMonat 40000 false = 760000 ∧ schwerMonat 20000 true = 380000 := by decide
+
+/-! ## Anwendungsbeispiele der Allaussagen -/
+
+/-- `uebrige_stufen_monoton` und `uebrige_monatlich_monoton` an 90 und 110 kW; `uebrige_neu_deckel_gdw` und `uebrige_elektro_deckel_gdw` an 150 kW. -/
+example : uebrigeStufen 24 90 ≤ uebrigeStufen 24 110 ∧
+    (Steuersatz.Uebrige.neu 90).monatlich ≤ (Steuersatz.Uebrige.neu 110).monatlich ∧
+    (Steuersatz.Uebrige.neu 150).monatlich = 800000 ∧ (Steuersatz.Uebrige.elektro 150).monatlich = 800000 :=
+  ⟨uebrige_stufen_monoton 24 (by decide), (uebrige_monatlich_monoton (by decide : 90 ≤ 110)).2.2.2,
+    (uebrige_neu_deckel_gdw 150).2 (by decide), (uebrige_elektro_deckel_gdw 150).2 (by decide)⟩
+
+/-- `krad_elektro_vergleich_gdw`, jeder Zweig einzeln: 100 kW und 1 000 kg (nur der Zweig `80 ≤ kW'` trägt: bis 2026 47,50 Euro, ab 2027 40,00 Euro), 60 kW und 300 kg
+    (nur der Gewichtszweig), 10 kW und 400 kg (keiner, ab 2027 teurer). -/
+example : kradElektro .ab2027 100 1000 ≤ kradElektro .bis2026 100 1000 ∧
+    kradElektro .ab2027 60 300 ≤ kradElektro .bis2026 60 300 ∧
+    ¬ kradElektro .ab2027 10 400 ≤ kradElektro .bis2026 10 400 :=
+  ⟨(krad_elektro_vergleich_gdw 100 1000).2 (Or.inl (by decide)),
+    (krad_elektro_vergleich_gdw 60 300).2 (Or.inr (by decide)),
+    fun h => by have := (krad_elektro_vergleich_gdw 10 400).1 h; revert this; decide⟩
+
+/-- `wohnmobil_alt_nie_billiger`, `uebrige_elektro_nie_billiger_als_neu` an 150 kW und `schwer_anhaenger_nie_teurer` an 30 Tonnen. -/
+example : (Steuersatz.Uebrige.alt 150).monatlich ≤ (Steuersatz.Uebrige.wohnmobilAlt 150).monatlich ∧
+    (Steuersatz.Uebrige.neu 150).monatlich ≤ (Steuersatz.Uebrige.elektro 150).monatlich ∧
+    schwerMonat 30000 true ≤ schwerMonat 30000 false :=
+  ⟨wohnmobil_alt_nie_billiger 150, uebrige_elektro_nie_billiger_als_neu 150, schwer_anhaenger_nie_teurer 30000⟩
 
 end AustrianLawLean.KfzStG.SteuersatzAllaussagen

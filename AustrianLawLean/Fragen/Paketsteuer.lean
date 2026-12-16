@@ -29,7 +29,7 @@ theorem frage_einzelpakete :
     steuer .jeBestellung [1, 2, 1] < steuer .jePaket [1, 2, 1] := by
   decide
 
-/-- **Frage:** Eine Plattform setzte im Vorjahr 40 Millionen Euro mit eigenen Paketen und 60 Millionen Euro mit Paketen anderer Händler um, die sie über ihren Marktplatz vermittelte. Ist sie Versandhändler im Sinn der Paketsteuer?
+/-- **Frage:** Eine Plattform hatte im Vorjahr 40 Millionen Euro eigene Versandhandelsumsätze mit Paketen im Inland und unterstützte über ihren Marktplatz Versandhandelsumsätze anderer Händler mit Paketen im Inland von 60 Millionen Euro. Ist sie Versandhändler im Sinn der Paketsteuer?
     **Antwort:** Nein, im Modell nicht: Zusammen sind es genau 100 Millionen Euro, und die Schwelle muss überschritten sein (§ 2 Abs 4 PakStG). Ein Cent mehr genügt (`versandhaendler_kipp`).
     Für die Schwelle zählt nur die Summe, nicht die Aufteilung zwischen eigenen und unterstützten Umsätzen (`versandhaendler_nur_summe`; Lesart des Moduls `PakStG.Steuer`: Umsätze, die sie durch die Schnittstelle unterstützt,
     gelten nach § 2 Abs 4 Satz 2 als von ihr ausgeführt). -/

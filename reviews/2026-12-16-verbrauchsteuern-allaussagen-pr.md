@@ -96,4 +96,10 @@ Keine Rechtsauskunft. Siehe README.
 
 * 3.1 (NoVAG, fehlende Hypothese `0 < Steuer` in Kopf und Prosa): behoben, Kopf und Befundtext nennen die Hypothese und das Gegenbeispiel.
 * 3.2 (PakStG, Additivität als „Erklärungszeitraum“ verkauft): behoben, Überschrift und Prosa nennen sie eine Folgerung aus der Definition mit Bezug auf § 3 Abs 2 Satz 2.
-* Klasse 4 (Kennzeichnung „ausgewiesen“ im BierStG-Modul, Beispiele für Abrunden/Aufrunden und den Zweig `80 ≤ kW'`, Überschneidung mit `VersStG.Motorbezogen`): zur Kenntnis genommen, keine Änderung; die Aussagen sind richtig und die Überschneidung ist im PR-Text genannt.
+* 3.1 zusätzlich: das Gegenbeispiel steht als Satz `steuerPkw_malus_ohne_steuer_gegenbeispiel` im Modul, der Befund verweist darauf.
+* 4.1: Befund-Überschriften „Wann es im Modell eine Erstattung gibt (ohne Antrag und Fristen des Abs 7)“ und „… als wären sie je unabhängig“; Beispiele für alle Nein-Seiten von `erstattung_gdw` ergänzt. Die übrigen Sätze bleiben ohne Kennzeichnung „ausgewiesen“: Sie gelten für alle Eingaben und verbinden mehrere Definitionen.
+* 4.2: Gegenprobe für das Abrunden als Satz `rundung_abrunden_gegenprobe`; der Befund nennt nur noch das Abrunden (das Aufrunden ist nicht gerechnet).
+* 4.3: Beispiel für den Zweig `80 ≤ kW'` (100 kW, 1 000 kg) ergänzt; der Docstring von `pkw_wltp_jahr_monoton` nennt die Herkunft aus `VersStG.Motorbezogen`; der Kopf sagt zu `schwer_anhaenger_nie_teurer`, dass Z 4 erst über 3,5 t gilt.
+* 4.4: Kopf nennt bei den Kraftrad- und Hubraumschwellen die kaufmännische Lesart.
+* 4.5: Die Plattform-Frage spricht von Versandhandelsumsätzen mit Paketen im Inland; die Hilfssätze haben Docstrings.
+* Außerdem hat jede Allaussage der vier Module (außer den technischen Hilfssätzen zur Listenzählung in `PakStG.SteuerAllaussagen`) jetzt ein Beispiel, das sie auf konkrete Werte anwendet (Abschnitte „Anwendungsbeispiele der Allaussagen“).

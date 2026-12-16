@@ -37,15 +37,15 @@ Entscheidungen betrifft die Beträge, die Staffel oder die Rundung, auf die sich
   Die **Erstattung** dagegen fällt an der ersten Sprungstelle (`erstattung_faellt_an_sprungstelle`, bewiesen nur dort, bei 12 Grad): 1 249 999 l bekommen mehr zurück als 1 250 000 l; die weiteren Sprungstellen sind nicht eigens bewiesen.
 * **Erstattung in geschlossener Form (`erstattung_formel`, **ausgewiesen**):** Die Erstattung ist für jede Brauerei, jede Menge und jeden Grad genau `liter · grad · 2 · (100 − Satz)`
   in Hundertstel Cent; sie ist höchstens 40 vH der vollen Steuer (`erstattung_hoechstens_40_vh`).
-* **Wann es eine Erstattung gibt (`erstattung_gdw`):** Genau dann, wenn eine kleine unabhängige Brauerei (Abs 5) Bier unter Steueraussetzung braut, das kein Lizenzbier ist,
+* **Wann es im Modell eine Erstattung gibt (`erstattung_gdw`, ohne Antrag und Fristen des Abs 7):** Genau dann, wenn eine kleine unabhängige Brauerei (Abs 5) Bier unter Steueraussetzung braut, das kein Lizenzbier ist,
   und Menge und Grad nicht null sind. Folgen: Über 50 000 hl Gesamtjahreserzeugung gibt es nie eine Erstattung (`grosse_brauerei_keine_erstattung`); Lizenzbrauen mit
   mindestens der Hälfte der Erzeugung schließt die Brauerei von der Ermäßigung aus (`lizenz_ab_haelfte_keine_kleine_brauerei`).
 * **Rundung (Annahme 1 von `BierStG.Steuer`, Lesart des Modells):** Das Gesetz sagt nichts zur Rundung (**Lesart**, keine Rechtsprechung). Bei kaufmännischer Rundung (Annahme 1) wirkt die Wahl des Wegs nicht:
   Wird die Erstattung aus den auf ganze Cent gerundeten Beträgen gebildet (volle Steuer minus ermäßigte Steuer) statt aus dem Unterschied der genauen Beträge, kommt
   für jede Menge und jeden Grad derselbe Cent-Betrag heraus (`erstattung_rundung_gleich`; die volle Steuer ist immer ganze Cent, die ermäßigte ein Vielfaches von
-  0,2 Cent, nie genau ein halbes Cent). Bei Abrunden oder Aufrunden gilt das nicht (nicht modelliert); für einen Satz, der kein Vielfaches von 10 vH ist, auch nicht (`rundung_gegenprobe`).
+  0,2 Cent, nie genau ein halbes Cent). Bei Abrunden gilt das nicht (nicht modelliert; Gegenprobe `rundung_abrunden_gegenprobe`); für einen Satz, der kein Vielfaches von 10 vH ist, auch nicht (`rundung_gegenprobe`).
 * **Nachkommastellen ohne Wirkung (`nachkommastelle_ohne_wirkung`, **ausgewiesen**):** Für jede Nachkommastelle von 0 bis 9 zehntel Grad bleibt die Steuer gleich.
-* **Verbundene Brauereien nie besser gestellt als allein (`verbunden_nie_besser`):** Der Staffelsatz für die zusammengefasste Brauerei (Abs 6) ist nie niedriger als
+* **Verbundene Brauereien nie besser gestellt, als wären sie je unabhängig (`verbunden_nie_besser`):** Der Staffelsatz für die zusammengefasste Brauerei (Abs 6) ist nie niedriger als
   der, den jede einzelne bei Unabhängigkeit hätte; die Zusammenfassung kann eine Staffelstufe kosten (`verbunden_kostet_ermaessigung`). Abs 6 gewährt abhängigen Brauereien die Ermäßigung überhaupt erst und nur bis zusammen 50 000 hl; im Modell ist die zusammengefasste Brauerei mit `unabhaengig := true` einzugeben (sonst Erstattung 0, siehe `BierStG.Steuer`).
 * **Abs 4 monoton (`gesamtjahreserzeugung_monoton`, **ausgewiesen**):** Mehr versteuerte, weggebrachte oder verwendete Menge senkt die Gesamtjahreserzeugung nie, mehr zurückgelangte Menge erhöht sie nie.
 * **Modellgrenze (`gesamtjahreserzeugung_ueberschuss_null`, ausgewiesen):** Sind die zurückgelangten Mengen mindestens so groß wie die Summe der anderen, rechnet das Modell
@@ -259,6 +259,10 @@ theorem erstattung_rundung_beispiel :
     beiden Wege verschieden: Differenz 50 hc gerundet 1 Cent, aber 2 Cent minus 2 Cent gleich 0. Reine Rechnung mit `inCent`, kein Satz des Gesetzes. -/
 theorem rundung_gegenprobe : inCent (200 - 150) = 1 ∧ inCent 200 - inCent 150 = 0 := by decide
 
+/-- Gegenprobe zur Lesart: Bei Abrunden statt kaufmännischer Rundung wären die beiden Wege verschieden: 1 l, 1 Grad, 70 vH: die Erstattung von 60 hc ergibt abgerundet 0 Cent,
+    2 Cent minus die abgerundete ermäßigte Steuer (140 hc, 1 Cent) aber 1 Cent. Reine Rechnung mit ganzzahliger Division, kein Satz des Gesetzes. -/
+theorem rundung_abrunden_gegenprobe : (200 - 140) / 100 = 0 ∧ 200 / 100 - 140 / 100 = 1 := by decide
+
 /-! ## Nachkommastellen -/
 
 /-- Nachkommastellen bleiben außer Betracht: Für jede Nachkommastelle `r` (0 bis 9 Zehntelgrad) ist der ganze Grad gleich, damit auch die Steuer. -/
@@ -310,5 +314,41 @@ theorem gesamtjahreserzeugung_ueberschuss_null (v u m z : Nat) (h : v + u + m �
   unfold gesamtjahreserzeugung; omega
 
 example : gesamtjahreserzeugung 100 0 0 150 = 0 ∧ staffelProzent (gesamtjahreserzeugung 100 0 0 150) = 60 := by decide
+
+/-! ## Anwendungsbeispiele der Allaussagen -/
+
+/-- `gesamtsteuer_streng_monoton`, `erstattung_formel`, `erstattung_hoechstens_40_vh` und `erstattung_rundung_gleich` an einer Brauerei mit 20 000 hl (70 vH), 1 000 l zu 12 Grad. -/
+example : gesamtsteuerHc 2000000 12 < gesamtsteuerHc 2000001 12 ∧
+    erstattungHc (brauereiMit 2000000) true false 1000 12 = 1000 * 12 * 2 * 30 ∧
+    5 * erstattungHc (brauereiMit 2000000) true false 1000 12 ≤ 2 * anmeldungHc 1000 12 ∧
+    inCent (erstattungHc (brauereiMit 2000000) true false 1000 12) =
+      inCent (anmeldungHc 1000 12) - inCent (ermaessigtHc (brauereiMit 2000000) true false 1000 12) :=
+  ⟨gesamtsteuer_streng_monoton _ _ _ (by decide) (by decide),
+    (erstattung_formel (brauereiMit 2000000) true false 1000 12).trans (by decide),
+    erstattung_hoechstens_40_vh _ _ _ _ _, erstattung_rundung_gleich _ _ _ _ _⟩
+
+/-- `erstattung_gdw` auf beiden Seiten: Erstattung für die kleine Brauerei; keine ohne Steueraussetzung, für Lizenzbier, ohne Menge oder ohne Grad;
+    `grosse_brauerei_keine_erstattung` bei 60 000 hl. -/
+example : 0 < erstattungHc kleineBrauerei true false 1000 12 ∧
+    erstattungHc kleineBrauerei false false 1000 12 = 0 ∧ erstattungHc kleineBrauerei true true 1000 12 = 0 ∧
+    erstattungHc kleineBrauerei true false 0 12 = 0 ∧ erstattungHc kleineBrauerei true false 1000 0 = 0 ∧
+    erstattungHc (brauereiMit 6000000) true false 1000 12 = 0 :=
+  ⟨(erstattung_gdw _ _ _ _ _).2 ⟨by decide, rfl, rfl, by decide, by decide⟩, by decide, by decide, by decide, by decide,
+    grosse_brauerei_keine_erstattung _ _ _ _ _ (by decide)⟩
+
+/-- `lizenz_ab_haelfte_keine_kleine_brauerei` (Lizenzbier 600 000 von 1 000 000 l), `verbunden_nie_besser` und `verbunden_jede_einzeln_klein` an zwei Brauereien mit
+    10 000 und 30 000 hl, `gesamtjahreserzeugung_monoton` an zwei Jahren mit verschieden großer versteuerter Menge. -/
+example : kleineUnabhaengigeBrauerei { brauereiMit 1000000 with lizenzLiter := 600000, lizenzZumRegelsatzVersteuert := true } = false ∧
+    staffelProzent 1000000 ≤ staffelProzent [1000000, 3000000].sum ∧ (3000000 : Nat) ≤ 5000000 ∧
+    gesamtjahreserzeugung 900000 50000 10000 5000 ≤ gesamtjahreserzeugung 1000000 50000 10000 5000 :=
+  ⟨lizenz_ab_haelfte_keine_kleine_brauerei _ (by decide) (by decide),
+    verbunden_nie_besser _ _ (by decide),
+    verbunden_jede_einzeln_klein [1000000, 3000000] (by decide) 3000000 (by decide),
+    gesamtjahreserzeugung_monoton _ _ _ _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)⟩
+
+/-- `staffel_gdw` (40 000 hl: 90 vH), `inCent_rundung` (12 345 hc) und `nachkommastelle_ohne_wirkung` (12,7 Grad Plato zählen als 12). -/
+example : staffelProzent 4000000 = 90 ∧ 100 * inCent 12345 ≤ 12345 + 50 ∧ ganzeGrad 127 = 12 :=
+  ⟨(staffel_gdw 4000000).2.2.2.1.2 ⟨by decide, by decide⟩, (inCent_rundung 12345).1,
+    (nachkommastelle_ohne_wirkung 12 7 (by decide) 100 1000).1⟩
 
 end AustrianLawLean.BierStG.SteuerAllaussagen
