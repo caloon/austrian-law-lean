@@ -98,20 +98,29 @@ rechtsprechung._INDEX["RGZ0000006"] = {
     "rs": ["RGZ0000006"], "dokumenttyp": "Rechtssatz",
     "text": {"Rechtssatz": "Bei der Bemessung des Schmerzengeldes ist auf die Gesamtheit der Umstände abzustellen."},
 }
-rechtsprechung._INDEX["JJR0001234"] = {
-    "id": "JJR0001234", "rs": [], "dokumenttyp": "Rechtssatz",
+rechtsprechung._INDEX["JJR_20200101_OGH0002_0010OB00001_20A0000_001"] = {
+    "id": "JJR_20200101_OGH0002_0010OB00001_20A0000_001", "rs": [], "dokumenttyp": "Rechtssatz",
     "text": {"Rechtssatz": "Ein Formmangel wird durch die tatsächliche Erfüllung der Hauptleistungspflicht geheilt."},
+}
+rechtsprechung._INDEX["RS0000001"] = {
+    "rs": ["RS0000001"], "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Der Aufwertungsfaktor ist auf sieben Dezimalstellen zu runden."},
+}
+rechtsprechung._INDEX["RS0849998"] = {   # Köder: die Ziffern des Faktors dürfen nicht als RS-Nummer gelten
+    "rs": ["RS0849998"], "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Etwas ganz anderes."},
 }
 probe_weitere = (
     "* **LG Feldkirch RFE0000065**: »Die Nachfristsetzung muss eindeutig erkennen lassen, dass der Rücktritt droht.«\n"
     "* **LG Feldkirch RFE0000065**: »Die Nachfristsetzung ist völlig entbehrlich und nie erforderlich.«\n"
     "* **OLG Graz RGZ0000006**: »Bei der Bemessung des Schmerzengeldes ist auf die Gesamtheit der Umstände abzustellen.«\n"
     "* **OGH 0011273** (ohne RS-Präfix): »Der in § 443 Satz 2 aufgestellte Grundsatz gilt allgemein«\n"
-    "* **RIS JJR0001234**: »Ein Formmangel wird durch die tatsächliche Erfüllung der Hauptleistungspflicht geheilt.«\n"
+    "* **RIS JJR_20200101_OGH0002_0010OB00001_20A0000_001**: »Ein Formmangel wird durch die tatsächliche Erfüllung der Hauptleistungspflicht geheilt.«\n"
+    "* **RS0000001 (Faktor 0,0849998)**: »Der Aufwertungsfaktor ist auf sieben Dezimalstellen zu runden.«\n"
     "* **Betrag 1000000 Euro**: »Dieser Text hat keine Rechtssatznummer davor und bleibt nicht prüfbar.«\n"
 )
 r_w, g_w, n_w = hinweise.rechtssatz_zitate(probe_weitere)
-pruefe(g_w == 5 and n_w == 1, f"weitere Nummern Zählung: geprueft={g_w}, nicht={n_w}")
+pruefe(g_w == 6 and n_w == 1, f"weitere Nummern Zählung: geprueft={g_w}, nicht={n_w}")
 pruefe(len(r_w) == 1 and "RFE0000065" in r_w[0][1], f"weitere Nummern Fehler: {r_w}")
 
 print("OK: hinweise" if fehler == 0 else f"{fehler} Fehler")

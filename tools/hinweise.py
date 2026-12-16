@@ -190,8 +190,8 @@ def umkehrschluss_tautologie_name(src: str) -> list[tuple[int, str, str]]:
 ID = re.compile(
     r"(ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]+|"
     r"\bR[A-Z]{1,3}\d{6,8}\b|"
-    r"\bJ[A-Z]{2}\d{7,}\b|"
-    r"\b0\d{6}\b)"
+    r"\b(?:JJR|JJT|JWR|JWT|JFR|JFT)_[A-Z0-9_]+\b|"   # RIS-Dokumentnummern wie in zitate._JUDIKATUR_ID_RE
+    r"(?<![\d.,])\b0\d{6}\b)"                    # RS-Nummer ohne Präfix, nicht Ziffern eines Faktors „0,0849998“
 )
 
 

@@ -667,7 +667,9 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
                  pause: float = 3.0, ausgabe=print) -> int:
     """Holt die Gesamtfassung neu (kein Zwischenspeicher) und meldet jede Norm, deren Text nicht mehr zum gespeicherten Hash
     passt (GEÄNDERT), mit einem Wortvergleich, wenn der alte Text noch im Zwischenspeicher liegt. Exit 1 bei Änderungen
-    (nur von Hand, nie im Gate)."""
+    (nur von Hand, nie im Gate). Ein „§ 0“ (Gesetzeskopf), den die Gesamtfassung nur ohne Normtext führt, wird
+    übersprungen (ÜBERSPRUNGEN); er wird nur über `ris.py stand` (Wechsel der NOR-Dokumentnummer) überwacht. Fehlt er in
+    der Gesamtfassung ganz, gilt er als GEÄNDERT."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
@@ -690,7 +692,7 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
                 ausgabe(f"UNBEKANNTE HASH-ART {n.get('hash_art')!r}: {name}")
                 continue
             kand = bestimmungen_zu_norm(n["art"], n["nummer"], bestimmungen)
-            if n["nummer"] == "0" and (not kand or all(not norm_text(x) for x in kand)):
+            if n["nummer"] == "0" and kand and all(not norm_text(x) for x in kand):
                 uebersprungen += 1
                 ausgabe(f"ÜBERSPRUNGEN (Gesetzeskopf § 0 ohne Normtext in Gesamtfassung): {name} ({n['dokumentnummer']})")
                 continue
