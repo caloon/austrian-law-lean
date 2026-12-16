@@ -17,7 +17,7 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `LandesAbg/Windkr
 * **Staffel der Altanlagen (Verordnung § 2 Abs 2 und 3):** Sie sinkt mit dem Jahr der Abgabenpflicht nie (`staffel_monoton`), liegt nie über dem Grundbetrag, und sie erreicht ihn genau ab dem fünften Jahr
   (`staffel_scharf`, beide Seiten der Grenze). Ab dem fünften Jahr gilt für Altanlagen für jedes Jahr der Entrichtung dieselbe Abgabe je Megawatt wie für Neuanlagen (`bestand_ab_fuenf_gleich_neu`); davor nie mehr (`bestand_nie_mehr_als_neu`).
 * **Rundung (§ 22e Abs 6 letzter Satz):** Der Betrag je Megawatt nach der Erhöhung ist die abgerundete exakte Rechnung: weniger als einen Cent unter dem exakten Wert, nie darüber (`betrag_abgerundet`),
-  und nie kleiner als der Betrag vor der Erhöhung (`betrag_nicht_unter_grundbetrag`).
+  und nie kleiner als der Betrag vor der Erhöhung (`betrag_nicht_unter_vor_erhoehung`).
 * **Lesart zu Abs 5 (Höchstbetrag):** Jeder gelesene Betrag je Megawatt einer Neuanlage liegt **über** dem Höchstbetrag des Abs 5 (3 000 und 1 400 Euro; `neu_ueber_hoechstbetrag`; das Modell liest den Höchstbetrag als Grenze der Grundabgabe, nicht der erhöhten Beträge; Issue #122, offen).
 * **Wo das Modell einen Wert hat:** Für eine Neuanlage gibt es einen Betrag genau für 2025 (beide Anlagenarten) und für Windkraft zusätzlich 2023 und 2024 (`betrag_gelesen_gdw`); alle anderen Jahre sind eine Lücke, nicht ein Betrag.
 * **Jahresabgabe:** Für ganze Megawatt (Leistung in kW ein Vielfaches von 1 000) ist sie genau das Vielfache des Betrags je Megawatt (`jahresabgabe_ganze_megawatt`); jedes weitere ganze Megawatt kostet genau einen Betrag je Megawatt mehr (`jahresabgabe_je_megawatt`);
@@ -110,7 +110,7 @@ example : centJeMW .wind (.bestand 2) 2025 = .cent 184423 ∧ centJeMW .wind .ne
 
 /-! ## Rundung und Erhöhung (§ 22e Abs 6 letzter Satz, Verordnung § 2 Abs 4 bis 6) -/
 
-/-- **Allgemein:** Ist ein Betrag je Megawatt gelesen, so ist er die abgerundete exakte Rechnung: Betrag vor der Erhöhung mal (1 plus Prozentsatz), weniger als einen Cent darunter, nie darüber.
+/-- **Allgemein (Lesart: der letzte Satz des Abs 6 „Dabei sind Beträge auf zwei Kommastellen abzurunden.“ bezieht sich auch auf den Betrag je Megawatt):** Ist ein Betrag je Megawatt gelesen, so ist er die abgerundete exakte Rechnung: Betrag vor der Erhöhung mal (1 plus Prozentsatz), weniger als einen Cent darunter, nie darüber.
     Die Aussage steht in Hundertstel-Prozent und Cent ohne Division: `10000 * Betrag ≤ vor * (10000 + bp) < 10000 * (Betrag + 1)`. -/
 theorem betrag_abgerundet (a : Anlage) (g : Genehmigung) (jahr c : Nat) (h : centJeMW a g jahr = .cent c) :
     ∃ s bp, vorErhoehungCentJeMW a g = some s ∧ erhoehungBp a jahr = .cent bp ∧
@@ -133,7 +133,7 @@ theorem betrag_abgerundet (a : Anlage) (g : Genehmigung) (jahr c : Nat) (h : cen
 example : 10000 * 191254 ≤ 140000 * (10000 + 3661) ∧ 140000 * (10000 + 3661) < 10000 * (191254 + 1) := by decide
 
 /-- **Allgemein:** Die Erhöhung senkt nie: Der Betrag je Megawatt nach der Erhöhung ist nie kleiner als der Betrag vor der Erhöhung. -/
-theorem betrag_nicht_unter_grundbetrag (a : Anlage) (g : Genehmigung) (jahr c s : Nat)
+theorem betrag_nicht_unter_vor_erhoehung (a : Anlage) (g : Genehmigung) (jahr c s : Nat)
     (h : centJeMW a g jahr = .cent c) (hs : vorErhoehungCentJeMW a g = some s) : s ≤ c := by
   obtain ⟨s', bp, hs', _, h1, _⟩ := betrag_abgerundet a g jahr c h
   rw [hs] at hs'
@@ -171,7 +171,7 @@ theorem erhoehung_gelesen_gdw (a : Anlage) (jahr : Nat) :
     · exact ⟨6228, rfl⟩
     · exact ⟨1941, rfl⟩
 
-/-- **Allgemein (Lesart zu § 22e Abs 5, Issue #122):** Jeder gelesene Betrag je Megawatt einer Neuanlage liegt über dem Höchstbetrag des Abs 5 (3 000 Euro Windkraft, 1 400 Euro Photovoltaik): Das Modell liest den Höchstbetrag als Grenze der Grundabgabe, nicht der erhöhten Beträge. -/
+/-- **Allgemein (Lesart zu § 22e Abs 5, Issue #122):** Jeder gelesene Betrag je Megawatt einer Neuanlage liegt über dem Höchstbetrag des Abs 5 (3 000 Euro Windkraft, 1 400 Euro Photovoltaik): Das ist eine Eigenschaft der Zahlen (Höchstbetrag und Grundbetrag der Verordnung sind gleich, die Prozentsätze positiv), kein Befund über das Recht. Das Modell liest den Höchstbetrag als Grenze der Grundabgabe, nicht der erhöhten Beträge. -/
 theorem neu_ueber_hoechstbetrag (a : Anlage) (jahr c : Nat) (h : centJeMW a .neu jahr = .cent c) :
     grundCentJeMW a < c := by
   unfold centJeMW at h

@@ -14,7 +14,7 @@ open LandesAbg.Windkraft LandesAbg.WindkraftAllaussagen
 
 /-- **Frage:** Zahlt eine ältere Windkraftanlage (schon vor LGBl. Nr. 42/2022 genehmigt und fertiggestellt) je Megawatt jemals mehr als eine neue Anlage?
     **Antwort:** Nein, im Modell nicht: Im selben Jahr der Entrichtung zahlt sie nie mehr, und ab dem fünften Jahr der Abgabenpflicht genau gleich viel (Verordnung § 2 Abs 2 und 3, Staffel von 800 bis 3 000 Euro vor der Erhöhung).
-    Beispiel 2025: zweites Jahr 1 844,23 Euro, achtes Jahr 4 098,30 Euro je Megawatt, die Neuanlage 4 098,30 Euro. -/
+    Beispiel 2025 (Lesarten: Abrunden nach Abs 6 auf den Betrag je Megawatt, Erhöhung auch auf die Staffelbeträge): zweites Jahr 1 844,23 Euro, achtes Jahr 4 098,30 Euro je Megawatt, die Neuanlage 4 098,30 Euro. -/
 theorem frage_altanlage_nie_mehr :
     (∀ (a : Anlage) (j : Nat), 1 ≤ j → ∀ jahr x y, centJeMW a (.bestand j) jahr = .cent x → centJeMW a .neu jahr = .cent y → x ≤ y) ∧
     (∀ (a : Anlage) (j jahr : Nat), 5 ≤ j → centJeMW a (.bestand j) jahr = centJeMW a .neu jahr) ∧
