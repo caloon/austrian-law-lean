@@ -10,7 +10,7 @@ Gesetzesnummer `10000249`): § 0 (`NOR11000250`), Kopfdokument des Gesetzes, mit
 
 Zitate:
 * **§ 0 VersG (Kopfdokument), Titel und Stammfassung:** „Versammlungsgesetz 1953. StF: BGBl. Nr. 98/1953 (WV)“.
-* **§ 0 VersG, Fundstellen der Änderungen (Auswahl, in der Reihenfolge des Kopfes):** „BGBl. Nr. 69/1965 (VfGH)“, „BGBl. Nr. 392/1968“, „BGBl. Nr. 201/1996“, „BGBl. I Nr. 191/1999 (BG) (1. BRBG)“, „BGBl. I Nr. 98/2001“, „BGBl. I Nr. 127/2002“, „BGBl. I Nr. 50/2012“, „BGBl. I Nr. 161/2013“, „BGBl. I Nr. 63/2017“.
+* **§ 0 VersG, Fundstellen der Änderungen (alle neun, in der Reihenfolge des Kopfes):** „BGBl. Nr. 69/1965 (VfGH)“, „BGBl. Nr. 392/1968“, „BGBl. Nr. 201/1996“, „BGBl. I Nr. 191/1999 (BG) (1. BRBG)“, „BGBl. I Nr. 98/2001“, „BGBl. I Nr. 127/2002“, „BGBl. I Nr. 50/2012“, „BGBl. I Nr. 161/2013“, „BGBl. I Nr. 63/2017“.
 * **§ 0 VersG, Erfassungsstichtag:** „Erfassungsstichtag: 1.1.1987“.
 * **§ 3 VersG:** „(Anm.: aufgehoben durch den Verfassungsgerichtshof, BGBl. Nr. 69/1965)“.
 

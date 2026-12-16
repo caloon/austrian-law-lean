@@ -33,10 +33,10 @@ Keine belegt. Die Vollziehungsklausel (§ 20) und die Inkrafttretensbestimmungen
 * **Vollziehung (`organ_*`):** Die Bundesregierung vollzieht nur die Verbindung „§ 6 Abs 2 iVm § 16 Abs 2“; § 19a gehört zum Bundesminister für
   Justiz; alles andere zum Bundesminister für Inneres. Wo die Bundesregierung nach § 16 Abs 2 die zuständige Behörde ist
   (`Untersagung.zustaendigeBehoerde`), ist sie auch das Vollziehungsorgan (`bundesregierung_behoerde_und_organ`).
-* **„iVm.“ (`organ_lesarten_unterscheiden_sich`):** Wortlautlesart: Nur die Verbindung (§ 6 Abs 2 mit der Zuständigkeit nach § 16 Abs 2) gehört
+* **„iVm.“ (`organ_lesarten_unterscheiden_sich`):** Enge Lesart (näher am Wortlaut): Nur die Verbindung (§ 6 Abs 2 mit der Zuständigkeit nach § 16 Abs 2) gehört
   zur Bundesregierung; § 6 Abs 2 allein (Untersagung durch die Behörde nach § 16 Abs 1) fällt unter „im Übrigen“ und damit zum Bundesminister für
   Inneres. Die weitere Lesart, ganz § 6 Abs 2 gehöre zur Bundesregierung, unterscheidet sich vom Wortlaut genau in diesem einen Fall. Das Modell führt
-  den Wortlaut als `organ`, die weitere Lesart als `organLesartWeit`; der Gesetzestext entscheidet nicht, eine Entscheidung dazu wurde nicht gefunden.
+  den Wortlaut als `organ`, die weitere Lesart als `organLesartWeit`; der Gesetzestext entscheidet nicht; in Justiz wurde keine Entscheidung gefunden, VwGH und VfGH sind nicht abgefragt.
 * **§ 21 hat sechs Novellen (`novellen_chronologisch`):** BGBl. Nr. 201/1996 bis BGBl. I Nr. 63/2017, in der Reihenfolge der Absätze auch nach dem Tag
   des Inkrafttretens geordnet. Alle sechs stehen in der Fundstellenliste des Kopfes (`novellen_im_kopf`, siehe `Gesetzeskopf`); BGBl. Nr. 69/1965
   (VfGH-Aufhebung des § 3), BGBl. Nr. 392/1968 und BGBl. I Nr. 191/1999 (1. BRBG) stehen im Kopf, aber in keinem Absatz des § 21.
@@ -90,11 +90,12 @@ inductive Gegenstand where
   | paragraph6Abs2 (mitParagraph16Abs2 : Bool)
   /-- § 19a. -/
   | paragraph19a
-  /-- Jede andere Bestimmung des Gesetzes. -/
+  /-- Jede andere Bestimmung des Gesetzes. § 16 Abs 2 allein fällt hierher: er gilt nur „in den Fällen des § 6 Abs. 2“, die
+      Verbindung mit § 6 Abs 2 ist `paragraph6Abs2 true`. -/
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 20: Die Bundesregierung vollzieht „§§ 6 Abs. 2 iVm. 16 Abs. 2“ (nur die Verbindung, Wortlautlesart), der Bundesminister für Justiz § 19a,
+/-- § 20: Die Bundesregierung vollzieht „§§ 6 Abs. 2 iVm. 16 Abs. 2“ (nur die Verbindung, enge Lesart), der Bundesminister für Justiz § 19a,
     „im Übrigen“ der Bundesminister für Inneres.
     @key p20/t1/satz1, p20/z1, p20/z2, p20/z3, p20/s1 -/
 def organ : Gegenstand → Organ

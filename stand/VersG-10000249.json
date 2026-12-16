@@ -318,7 +318,7 @@
       "hash": "sha256:2812187b65c52a00287093c4b5ff8f69f88056cb5182b647251da09188c6791d",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
-      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11000250 (norm-text-v1, zweite Zeile von `ris.py \"Versammlungsgesetz 1953\" § 0`), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11000250 (norm-text-v1, zweite Zeile von `ris.py \"Versammlungsgesetz 1953\" § 0`); die Gesamtfassung führt § 0 mit leerem Normtext, `--hash-pruefen` meldet ihn deshalb als GEÄNDERT (wie bei ZPO und VfGG)"
     },
     {
       "kurz": "VersG",
@@ -332,7 +332,7 @@
       "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
-      "notiz": "aufgehoben durch den Verfassungsgerichtshof (BGBl. Nr. 69/1965); im RIS nur die Anmerkung, die als RIS-Anmerkung kein Normtext ist, daher der Hash des leeren Textes; nur zitiert, nicht modelliert; die Gesamtfassung führt § 3 nicht, `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+      "notiz": "aufgehoben durch den Verfassungsgerichtshof (BGBl. Nr. 69/1965); im RIS nur die Anmerkung, die als RIS-Anmerkung kein Normtext ist, daher der Hash des leeren Textes; nur zitiert, nicht modelliert; die Gesamtfassung führt § 3 mit leerem Normtext, der Hash stimmt damit überein"
     },
     {
       "kurz": "VersG",
