@@ -200,7 +200,7 @@ theorem rueckverfuegung_gdw (z n h : Bool) :
     Abholfrist bewirkt. Ein nachzusendendes Dokument wird nicht zurückgesendet. -/
 theorem hinterlegt_nicht_abgeholt_bleibt_zugestellt (k : Kalender) (b : Tag) :
     rueckverfuegung true false true = true ∧
-    zustellungHinterlegung k { beginn := b } = .zugestellt b ∧
+    zustellungHinterlegung k { beginn := b, rueckkehr := .keine } = .zugestellt b ∧
     rueckverfuegung false true false = false := by
   exact ⟨rfl, hinterlegung_beginnt_am_ersten_tag k b 14, rfl⟩
 
@@ -313,14 +313,14 @@ theorem abs3_verhalten_zaehlen (v : Verweigernder) (gr : Bool) (g : Vorgang) :
     wie bei einer ordnungsgemäßen Hinterlegung nach § 17 Abs 3 Satz 3 (`zustellungHinterlegung` mit Verständigung). -/
 theorem verweigerung_hinterlegung_wie_17 (k : Kalender) (b : Tag) :
     zustellungNachVerweigerung .empfaenger .annahmeVerweigert false (.hinterlegt b) =
-      zustellungHinterlegung k { beginn := b } := by
+      zustellungHinterlegung k { beginn := b, rueckkehr := .keine } := by
   simp [zustellungNachVerweigerung, Verweigernder.erfasst, Verhalten.giltAlsVerweigerung, zustellungHinterlegung]
 
 /-- Befund (Rechtsprechung, VwGH 2001/02/0078, im Gegensatz zu `hinterlegung_ohne_verstaendigung_wirkungslos`): Bei der
     Hinterlegung nach § 20 ist die Verständigung nicht erforderlich: Die Hinterlegung nach § 17 ohne Verständigung
     ist wirkungslos, die nach § 20 am selben Tag wirksam. -/
 theorem ohne_verstaendigung_unterschied (k : Kalender) (b : Tag) :
-    zustellungHinterlegung k { beginn := b, verstaendigungOk := false } = .nichtZugestellt ∧
+    zustellungHinterlegung k { beginn := b, verstaendigungOk := false, rueckkehr := .keine } = .nichtZugestellt ∧
     zustellungNachVerweigerung .empfaenger .annahmeVerweigert false (.hinterlegt b) = .zugestellt b := by
   refine ⟨?_, ?_⟩
   · exact hinterlegung_ohne_verstaendigung_wirkungslos k _ rfl
@@ -364,7 +364,7 @@ theorem ohne_anordnung_nie (b : Tag) : zustellungOhneVersuch false b = .nichtZug
 /-- Befund (§ 23 Abs 3 und 4 gegen § 17 Abs 2 und 3): Fehlt die schriftliche Verständigung, ist die Hinterlegung
     nach § 17 wirkungslos (VwGH Ra 2026/19/0315), die Hinterlegung nach § 23 aber wirksam. -/
 theorem ohne_verstaendigung_unterschied_23 (k : Kalender) (b : Tag) :
-    zustellungHinterlegung k { beginn := b, verstaendigungOk := false } = .nichtZugestellt ∧
+    zustellungHinterlegung k { beginn := b, verstaendigungOk := false, rueckkehr := .keine } = .nichtZugestellt ∧
     zustellungOhneVersuch true b = .zugestellt b := by
   refine ⟨hinterlegung_ohne_verstaendigung_wirkungslos k _ rfl, rfl⟩
 

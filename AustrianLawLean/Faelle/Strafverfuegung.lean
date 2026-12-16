@@ -75,10 +75,10 @@ set_option maxRecDepth 20000 in
     4. Jänner 2027; bei Rückkehr am 22. Dezember zugestellt am 23. Dezember und Frist bis Donnerstag
     7. Jänner 2027. Am 5. Jänner (bzw. 8. Jänner) wäre der Einspruch verspätet. -/
 theorem mara_einspruchsfrist :
-    zustellungHinterlegung kalender2026 { beginn := hinterlegt } = .zugestellt hinterlegt ∧
+    zustellungHinterlegung kalender2026 { beginn := hinterlegt, rueckkehr := .keine } = .zugestellt hinterlegt ∧
     Strafverfahren.einspruchRechtzeitig kalender2026 hinterlegt (tagNr 2027 1 4) = true ∧
     Strafverfahren.einspruchRechtzeitig kalender2026 hinterlegt (tagNr 2027 1 5) = false ∧
-    zustellungHinterlegung kalender2026 { beginn := hinterlegt, rueckkehr := some (tagNr 2026 12 22) }
+    zustellungHinterlegung kalender2026 { beginn := hinterlegt, rueckkehr := .zurueckAm (tagNr 2026 12 22) }
       = .zugestellt (tagNr 2026 12 23) ∧
     Strafverfahren.einspruchRechtzeitig kalender2026 (tagNr 2026 12 23) (tagNr 2027 1 7) = true ∧
     Strafverfahren.einspruchRechtzeitig kalender2026 (tagNr 2026 12 23) (tagNr 2027 1 8) = false := by

@@ -202,6 +202,13 @@ def mitHeilung (v : Zustellvorgang) : Zustellung :=
       | .nurKopieOderKenntnis => .nichtZugestellt
       | .nichtFestgestellt => .nichtZugestellt
     else .nichtZugestellt
+  | .nochNichtZugestellt =>
+    if v.anRichtigenAdressaten = true ∧ v.uebermittlungZulaessig = true then
+      match v.zukommen with
+      | .originalFestgestellt t => .zugestellt t
+      | .nurKopieOderKenntnis => .nochNichtZugestellt
+      | .nichtFestgestellt => .nochNichtZugestellt
+    else .nochNichtZugestellt
 
 /-- Befund (§ 7): Eine schon wirksame Zustellung ändert die Heilung nicht. -/
 theorem wirksame_bleibt (v : Zustellvorgang) (t : Tag) (h : v.ohneHeilung = .zugestellt t) :
@@ -218,6 +225,15 @@ theorem heilung_nur_bei_original (v : Zustellvorgang) (t : Tag) (h : mitHeilung 
     simp only [mitHeilung, Zustellung.zugestellt.injEq] at h
     exact Or.inl (by simp [h])
   | nichtZugestellt =>
+    right
+    simp only [mitHeilung] at h
+    split at h
+    · cases z with
+      | originalFestgestellt t' => simp only [Zustellung.zugestellt.injEq] at h; simp [h]
+      | nurKopieOderKenntnis => cases h
+      | nichtFestgestellt => cases h
+    · cases h
+  | nochNichtZugestellt =>
     right
     simp only [mitHeilung] at h
     split at h

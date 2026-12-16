@@ -56,7 +56,7 @@ open ABGB.Verjaehrung AVG.Fristen in
     (§ 1486 Z 1 ABGB), hier mit Ablauf des 20. November 2026. Hätte ich am 15. September 2026 eine
     Rate bezahlt (Anerkenntnis, § 1497 ABGB), wäre die Forderung noch nicht verjährt. -/
 theorem frage_handwerker :
-    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩ }
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .keines }
     ausgang v (tagNr 2026 12 5) true false = .verjaehrtUndEingewendet ∧
     ausgang { v with anerkenntnisse := [⟨2026, 9, 15⟩] } (tagNr 2026 12 5) true false
       = .nichtVerjaehrt := by
@@ -68,7 +68,7 @@ open ABGB.Verjaehrung AVG.Fristen in
     **Antwort:** Nein, auf die Verjährung ist ohne Einwendung der Parteien nicht von Amts wegen Bedacht zu
     nehmen (§ 1501 ABGB); die verjährte Forderung wird zugesprochen. -/
 theorem frage_einwendung :
-    ausgang { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩ } (tagNr 2026 12 5) false false
+    ausgang { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .keines } (tagNr 2026 12 5) false false
       = .verjaehrtNichtEingewendet := by
   decide
 

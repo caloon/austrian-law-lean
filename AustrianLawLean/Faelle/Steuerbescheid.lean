@@ -106,7 +106,7 @@ theorem anna_postenlauf :
     nicht dasselbe wie zugestellt: ohne ordnungsgemäße Verständigung läuft keine Frist. -/
 theorem anna_hinterlegung :
     let h : ZustG.Zustellung.Hinterlegung :=
-      { beginn := tagNr 2026 12 3, rueckkehr := some (tagNr 2026 12 12) }
+      { beginn := tagNr 2026 12 3, rueckkehr := .zurueckAm (tagNr 2026 12 12) }
     let zu := ZustG.Zustellung.zustellungHinterlegung kalender2026 h
     let zu0 := ZustG.Zustellung.zustellungHinterlegung kalender2026 { h with verstaendigungOk := false }
     (Fristen.fristbeginnErledigung zu).map (Beschwerde.monatsfristEnde kalender2026 · none)
