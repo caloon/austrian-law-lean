@@ -51,7 +51,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (3 Tre
 * **Verhältnis der doppelten Gerichtsgebühren zur Nachzahlung (§ 69 Satz 2):** Der Text sagt „vorbehaltlich der Nachzahlungspflicht der Partei (§ 68 Abs. 2)“; ob Beträge, die nach § 68 Abs 2 zu entrichten sind, auf die doppelte Gebühr angerechnet werden, sagt er nicht. `doppelteGebuehren` rechnet nur das Doppelte.
 * **Verschiebung der Vierwochenfrist (§ 70 Satz 3):** Der Text sagt nicht, ob § 126 Abs 2 auf diese Frist des Gerichts anzuwenden ist; zwischen dem rechnerischen und dem verschobenen Ende ist das Ergebnis `offen` (`revisor_wochenende`).
 * **Zustellung des Rekurses an den Gegner (§ 72 Abs 2a Satz 1):** Der Vorbehalt „vorbehaltlich des § 65 Abs. 2“ sagt nicht, was gilt, solange dem Gegner die Klage nicht zugestellt ist; das Modell liefert dort `Ausgang.nichtGeregelt` (`zustellung_beispiele`).
-* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner die Notfristen im Rekursverfahren. Ob die Frist zur Rekursbeantwortung nach § 72 Abs 2a Satz 2 eine Notfrist ist und daher gehemmt wird, sagt § 72 nicht; `rekursbeantwortungEnde` rechnet ohne Hemmung, ebenso die Vierwochenfrist des § 70 Satz 3 (keine Rechtsmittelfrist).
+* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner die Notfristen im Rekurs- und Revisionsrekursverfahren, nimmt aber nach Abs 2 Satz 2 Z 7 das Rekurs- und Revisionsrekursverfahren in Verfahrenshilfesachen aus. Für die Frist zur Rekursbeantwortung nach § 72 Abs 2a Satz 2 ist die Hemmung daher durch § 222 Abs 2 Satz 2 Z 7 ausgeschlossen; `rekursbeantwortungEnde` rechnet deshalb ohne Hemmung, ebenso die Vierwochenfrist des § 70 Satz 3 (keine Rechtsmittelfrist).
 * **Rekursrecht des Antragstellers (§ 72 Abs 2 Satz 1):** Der Satz nennt nur „auch dem Gegner sowie dem Revisor“; für den Antragsteller liefert das Modell `Ausgang.nichtGeregelt` (das „auch“ setzt sein Rekursrecht voraus; es folgt aus den allgemeinen Vorschriften).
 
 ## Befunde
@@ -62,12 +62,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (3 Tre
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Beträge in Cent; Zeitpunkte als Tage (`Tag`) oder laufende Nummern.
 * Vier Wochen sind 28 Tage; die Frist beginnt am Tag nach der Rechtskraft (`tagesfristEnde`).
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 58 Mutanten, 54 gültig, 51 getötet, 3 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`und` in `mutwillensstrafeZuVerhaengen` und Ereignis und Tage in `revisorMussBeantragen` und `rekursbeantwortungEnde` (gleiche Summe). `beigebung_aendert_nichts` ist ein Dokumentationssatz (der Parameter wird nicht benutzt) und hat keinen brechenden Mutanten; `festzusetzenderAnwaltsaufwand`, `rekursZu` und `antragNach68Vorbehalten` haben keinen gültigen Mutanten; Handmutanten (Beigebung kürzt auf 0; `.nichtGeregelt` statt `.besteht`) sind getötet.
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 58 Mutanten, 54 gültig, 51 getötet, 3 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`und` in `mutwillensstrafeZuVerhaengen` und Ereignis und Tage in `revisorMussBeantragen` und `rekursbeantwortungEnde` (gleiche Summe). `beigebung_aendert_nichts` ist ein Dokumentationssatz und hat keinen brechenden Mutanten; `festzusetzenderAnwaltsaufwand`, `rekursZu` und `antragNach68Vorbehalten` haben keinen gültigen Mutanten; Handmutanten sind getötet.
 
 ## Nicht modelliert
 

@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Sicherheitsleistung und Kaution des ausländischen Klägers (§§ 56 bis 61 ZPO)
@@ -59,7 +60,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 * § 57, OGH **RS0112091** (`ECLI:AT:OGH0002:1999:RS0112091`, 4Ob10/99w; 7Ob211/00f; 1Ob189/02d; 4Ob54/04a; 7Ob223/06d; 4Ob183/25b; 2026-01-28): »Der Beschluß des Rekursgerichtes, mit dem ein Auftrag zum Erlag einer aktorischen Kaution dem Grunde nach bestätigt und nur - unanfechtbar - der Höhe nach abgeändert wurde, ist jedenfalls unanfechtbar (§ 528 Abs 2 Z 2 und Z 3 ZPO).« Einordnung: Rekursgerichtsbeschluss über die Kaution dem Grunde nach unanfechtbar; Rechtsmittelrecht, nicht modelliert.
 * § 57, OGH **RS0107845** (`ECLI:AT:OGH0002:1997:RS0107845`, 1Ob63/97i; Rkv1/01; 4Ob30/22y; 2022-03-29): »Zum "Verhalten" des anderen Staats gehört vor allem dessen Rechtsprechung. Gerade bei Rechtsordnungen, die - wie das angloamerikanische Recht - stark von Richterrecht geprägt sind, ist daher auch zu beachten, ob nach der Rechtsprechung des anderen Staats eine Vollstreckung überwiegend wahrscheinlich ist.« Einordnung: zu § 57 Abs 3 und Abs 2 Z 1: zum „Verhalten“ des Staates gehört dessen Rechtsprechung; fließt in die Wertung `vollstreckungImAufenthaltsstaat` ein.
 * § 58, OGH **RS0036040** (`ECLI:AT:OGH0002:1982:RS0036040`, 5Ob563/82; 4Ob183/25b; 7Ob31/26y; 2026-04-15): »Der Antrag nach § 58 ZPO muß bei der dem Eintritt des die Kautionspflicht bedingenden objektiven Tatbestandes unmittelbar nachfolgenden Tagsatzung zur mündlichen Verhandlung gestellt werden. Auf den Zeitpunkt der Kenntnis dieses Tatbestandes kommt es dabei nicht an.« Einordnung: zu § 58: der Antrag ist in der unmittelbar folgenden Tagsatzung zu stellen; siehe Spannungen.
-* § 59, OGH **RS0036053** (`ECLI:AT:OGH0002:1952:RS0036053`, 1Ob223/52; 5Ob563/82; 2Ob2388/96g; 4Ob183/25b; 2026-01-28): »Der Antrag auf Sicherheitsleistung für Prozeßkosten kann nach der ersten Tagsatzung auch dann nicht mehr gestellt werden, wenn der Beklagte erst später erfahren hat, daß der Kläger Ausländer ist.« Einordnung: zu § 59 Abs 1: der Antrag nach der ersten Tagsatzung auch dann ausgeschlossen, wenn der Beklagte die Ausländereigenschaft später erfährt (`antragZeitgerecht`).
+* § 59, OGH **RS0036053** (`ECLI:AT:OGH0002:1952:RS0036053`, 1Ob223/52; 5Ob563/82; 2Ob2388/96g; 4Ob183/25b; 2026-01-28): »Der Antrag auf Sicherheitsleistung für Prozeßkosten kann nach der ersten Tagsatzung auch dann nicht mehr gestellt werden, wenn der Beklagte erst später erfahren hat, daß der Kläger Ausländer ist.« Einordnung: zu § 59 Abs 1: der Antrag nach der ersten Tagsatzung auch dann ausgeschlossen, wenn der Beklagte die Ausländereigenschaft später erfährt (`antragNach59`).
 * § 59, OGH **RS0036068** (`ECLI:AT:OGH0002:1934:RS0036068`, 4Ob256/34; 4Ob183/25b; 2026-01-28): »Der Antrag auf Sicherheitsleistung für die Prozeßkosten muß bei der ersten Tagsatzung bei dem zunächst angerufenen Gerichte gestellt werden. Ein erst bei dem nach § 261 Abs 6 ZPO einschreitenden Gericht erhobener diesbezüglicher Antrag ist verspätet.« Einordnung: zu § 59 Abs 1: Antrag in der ersten Tagsatzung beim zunächst angerufenen Gericht; die Verteilung auf Gerichte ist nicht modelliert.
 * § 60, OGH **RS0143697** (`ECLI:AT:OGH0002:2026:RS0143697`, 4Ob183/25b; 2026-01-28): »Die Sanktion der Verfahrensbeendigung zugunsten des Klägers gilt bei Anträgen auf Ergänzung der aktorischen Kaution nicht, stattdessen sieht § 62 Abs 2 letzter Satz ZPO vor, dass der Ergänzungsbeschluss vollstreckt werden kann.« Einordnung: die Folge der Zurücknahme gilt nicht bei Anträgen auf Ergänzung der Kaution (§ 62 Abs 2); außerhalb dieses Moduls.
 * § 60, OGH **RS0116002** (`ECLI:AT:OGH0002:2001:RS0116002`, Rkv1/01; 1Ob189/02d; 2003-02-24): »Die Auferlegung einer aktorischen Kaution kommt nicht einer Rechtsverweigerung gleich, weil sich die Antragsgegnerin von einer allfälligen Verpflichtung zum Kautionserlag durch die Ablegung eines Paupertätseids nach § 60 Abs 2 ZPO befreien könnte, sollte sie außerstande sein, die festgelegte Kaution zu erlegen. Außerdem ist gemäß § 64 Abs 1 Z 2 ZPO eine einstweilige Befreiung von der Sicherheitsleistung für Prozesskosten im Rahmen der Verfahrenshilfe möglich.« Einordnung: die Kaution ist keine Rechtsverweigerung, weil der Eid oder die Verfahrenshilfe offen steht; nicht modelliert.
@@ -77,7 +78,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 
 **Rechtsprechung:** OGH RS0036088: »Dem Kläger steht die Frist zum Erlage der Sicherheit oder zur Anbietung des Armeneides so lange offen, bis nicht über den Antrag des Beklagten ausgesprochen wurde, daß die Klage als zurückgenommen gelte.«
 
-**Modell:** `folgeNachWortlaut` stellt auf das Fristende ab, `folgeNachRechtsprechung` auf den Ausspruch über die Zurücknahme. Wo beide verschieden ausgehen (Erlag nach dem Fristende, aber vor dem Beschluss), ist `folge60` `offen` (`folge60_beispiele`). Erfolgt der Erlag am Tag des Beschlusses selbst, ist unbekannt, ob er davor oder danach lag; auch das ist `offen` (`Folge60.offenGleichtag`), wie bei § 54a am Tag der Vollstreckbarkeit.
+**Modell:** `folgeNachWortlaut` stellt auf das Fristende ab, `folgeNachRechtsprechung` auf den Ausspruch über die Zurücknahme. Wo beide verschieden ausgehen (Erlag nach dem Fristende, aber vor dem Beschluss), ist `folge60` `offen` (`folge60_beispiele`). Erfolgt der Erlag am Tag des Beschlusses selbst, ist unbekannt, ob er davor oder danach lag; auch das ist `offen` (`Folge60.offenGleichtag`), wie bei § 54a am Tag der Vollstreckbarkeit, wenn der Erlag nach dem Fristende liegt; ein Erlag innerhalb der Frist ist nach beiden Lesarten rechtzeitig (`erfuellt`).
 
 ### Zeitpunkt des Antrags im Fall des § 58: Wortlaut gegen RS0036040
 **Art:** Höchstgericht
@@ -86,7 +87,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 
 **Rechtsprechung:** OGH RS0036040: »Der Antrag nach § 58 ZPO muß bei der dem Eintritt des die Kautionspflicht bedingenden objektiven Tatbestandes unmittelbar nachfolgenden Tagsatzung zur mündlichen Verhandlung gestellt werden. Auf den Zeitpunkt der Kenntnis dieses Tatbestandes kommt es dabei nicht an.«
 
-**Modell:** `antragZeitgerecht` folgt dem Wortlaut (in den Fällen des § 58 kein Ausschluss durch § 59 Abs 1). Die Frist der Rechtsprechung für diese Fälle ist nicht modelliert.
+**Modell:** `antragNach59` folgt dem Wortlaut (in den Fällen des § 58 kein Ausschluss durch § 59 Abs 1). Die Frist der Rechtsprechung für diese Fälle ist nicht modelliert.
 
 ### Staatsvertrag und tatsächliche Vollstreckung: RS0143728
 **Art:** Höchstgericht
@@ -106,13 +107,15 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Beträge in Cent; Zeitpunkte als Tage (`Tag`) oder laufende Nummern der Verfahrensschritte.
 * Fristlänge und Zustelltag sind Eingaben; die Frist rechnet mit `tagesfristEnde` (§ 125 Abs 1, § 126 Abs 2), das Ansuchen um die Eidestagsatzung zählt als Erfüllung.
+* Der Beschluss über die Zurücknahme ergeht nach fruchtlosem Ablauf der Frist (§ 60 Abs 3 Satz 1); das Modell prüft das nicht. Ein früherer Beschlusstag zählt nicht, es gilt das Fristende.
 * Deckung, Ermessen, Zahlungsfähigkeit und die Vollstreckbarkeit im Aufenthaltsstaat sind Wertungen (`ja`, `nein`, `offen`).
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 175 Mutanten, 139 gültig, 128 getötet, 11 überlebt, 36 ungültig. Die Überlebenden sind gleichwertig oder Beispieldaten: vertauschte Argumente des Kleene-`und` und `oder` (kommutativ) in `zulaessig56` und `sicherheitZuLeisten`; in `fristEnde60` Ereignis und Tage vertauscht (gleiche Summe; deshalb hat `fristEnde60` keinen Killer); in `folgeNachRechtsprechung` `erfuelltBis s b` statt `erfuelltAm s b` (nach dem ersten Zweig `erfuelltBis s (b - 1)` gleich); im Zweig von `folge60`, in dem Wortlaut und Rechtsprechung übereinstimmen; drei Änderungen des Tages `heute` in der Beispielkonstanten `stand`. `widerklage_unerheblich` hat keinen brechenden Mutanten, `antragNennHoehe`, `entscheidungsform` und `sicherheitssumme` keinen gültigen; Handmutanten (`isNone`; zweiter Konstruktor `verfuegung`; Summe mit den Widerklagekosten) sind getötet. Der Satz `widerklage_unerheblich` ist ein Dokumentationssatz.
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 178 Mutanten, 142 gültig, 131 getötet, 11 überlebt, 36 ungültig. Die Überlebenden sind gleichwertig oder Beispieldaten: vertauschte Argumente des Kleene-`und` und `oder` (kommutativ) in `zulaessig56` (3) und `sicherheitZuLeisten` (2); in `fristEnde60` Ereignis und Tage vertauscht (gleiche Summe; deshalb hat `fristEnde60` keinen Killer); in `folgeNachRechtsprechung` `erfuelltBis s b` statt `erfuelltAm s b` (nach dem Zweig `erfuelltBis s (max (b - 1) (fristEnde60 k s))` gleich); im Zweig von `folge60`, in dem Wortlaut und Rechtsprechung übereinstimmen; drei Änderungen des Tages `heute` in der Beispielkonstanten `stand`. Ohne brechenden Mutanten sind `vereinbarung_geht_vor` und `widerklage_unerheblich` (Dokumentationssatz); `voraussetzungAlsAusgang`, `antragNennHoehe`, `entscheidungsform` und `sicherheitssumme` haben keinen gültigen Mutanten; Handmutanten sind getötet. Der Erlag am letzten Fristtag mit Beschluss am selben Tag (`erfuellt`) ist in `folge60_beispiele` gebunden.
 
 ## Nicht modelliert
 
@@ -125,6 +128,7 @@ namespace AustrianLawLean.ZPO.Sicherheitsleistung56
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 
@@ -166,17 +170,24 @@ structure Lage56 where
   buergenGerichtsstandInland : Bool
   deriving DecidableEq, Repr
 
+/-- Eine Wertung über die Voraussetzungen einer Art der Sicherheit als Ausgang: erfüllt ist `besteht`, nicht erfüllt `ausgeschlossen` (die
+Voraussetzungen sind „nur“-Bedingungen), ungeklärt `offen`. -/
+def voraussetzungAlsAusgang : Wertung → Ausgang
+  | .ja => .besteht
+  | .nein => .ausgeschlossen
+  | .offen => .offen
+
 /-- **§ 56 Abs 1 und 2:** Ist nichts anderes vereinbart: Bargeld und mündelsichere Wertpapiere sind zulässig (Abs 1 Satz 1); andere
 börsennotierte Wertpapiere nur in Ermangelung und bei genügender Deckung nach Ermessen; Einlagebücher nach Ermessen des Gerichts
 (Abs 2 Satz 1); Hypothek und Bürgen nur, wenn eine andere Art nicht oder nur schwer beschaffbar ist, und nach Ermessen (Abs 2 Satz 2).
 Wertpapiere müssen tauglich sein (Abs 1 Satz 2, `Lage56.wertpapiereTauglich`), Bürgen ihren allgemeinen Gerichtsstand im Inland haben
-(`Lage56.buergenGerichtsstandInland`). Haben die Parteien etwas anderes vereinbart, trifft § 56 keine Aussage (`offen`).
+(`Lage56.buergenGerichtsstandInland`). Haben die Parteien etwas anderes vereinbart, trifft § 56 keine Aussage (`nichtGeregelt`). Ergebnis: `besteht` (zulässig), `ausgeschlossen` (eine Voraussetzung fehlt, etwa „nur in Ermangelung“), `offen` (Ermessen oder Wertung ungeklärt).
 @key p56/abs1/satz1
 @key p56/abs2/satz1
 @key p56/abs2/satz2 -/
-def zulaessig56 (a : Art56) (l : Lage56) : Wertung :=
-  if l.vereinbartAnderes then .offen
-  else match a with
+def zulaessig56 (a : Art56) (l : Lage56) : Ausgang :=
+  if l.vereinbartAnderes then .nichtGeregelt
+  else voraussetzungAlsAusgang <| match a with
     | .bargeld => .ja
     | .muendelsichereWertpapiere => Wertung.ofBool l.wertpapiereTauglich
     | .andereBoersennotierteWertpapiere =>
@@ -273,13 +284,15 @@ def verlangenNachAenderung (verlustInlaender befreiungsgrundWeggefallen deckende
 
 /-- **§ 59 Abs 1:** Außer in den Fällen des § 58 muss der Antrag bei sonstigem Ausschluss gestellt werden, bevor der Beklagte zur Sache
 vorbringt oder mündlich verhandelt. Die Zeitpunkte sind laufende Nummern der Verfahrensschritte; „bevor“ heißt streng früher.
-`false`: der Antrag ist ausgeschlossen.
+`some false`: der Antrag ist ausgeschlossen; sonst sagt § 59 Abs 1 nur, dass er nicht nach dieser Bestimmung ausgeschlossen ist (`none`).
 @key p59/abs1/satz1
 @key p59/abs1/satz2 -/
-def antragZeitgerecht (fallParagraph58 : Bool) (antrag : Nat) (vorbringenZurSache muendlicheVerhandlung : Option Nat) : Bool :=
-  fallParagraph58 ||
-    ((match vorbringenZurSache with | some v => decide (antrag < v) | none => true) &&
-     (match muendlicheVerhandlung with | some m => decide (antrag < m) | none => true))
+def antragNach59 (fallParagraph58 : Bool) (antrag : Nat) (vorbringenZurSache muendlicheVerhandlung : Option Nat) : Option Bool :=
+  let zeitgerecht :=
+    fallParagraph58 ||
+      ((match vorbringenZurSache with | some v => decide (antrag < v) | none => true) &&
+       (match muendlicheVerhandlung with | some m => decide (antrag < m) | none => true))
+  if zeitgerecht then none else some false
 
 /-- **§ 59 Abs 2 Satz 1:** In dem Antrag ist stets die Höhe der Sicherheitssumme anzugeben (Cent). -/
 def antragNennHoehe (hoehe : Option Nat) : Bool := hoehe.isSome
@@ -372,7 +385,10 @@ def erfuelltAm (s : Stand60) (t : Tag) : Bool :=
 
 /-- Der Ausgang nach RS0036088: Der Kläger kann bis zum Beschluss über die Zurücknahme noch erlegen oder anbieten (die Frist bleibt
 offen, solange nicht über den Antrag des Beklagten ausgesprochen wurde). Am Tag des Beschlusses selbst ist unbekannt, ob der Erlag davor
-oder danach lag: `offenGleichtag` (wie bei § 54a am Tag der Vollstreckbarkeit). -/
+oder danach lag: `offenGleichtag` (wie bei § 54a am Tag der Vollstreckbarkeit). Das gilt nur für einen Erlag nach dem Fristende: Ein Erlag
+innerhalb der Frist ist nach beiden Lesarten rechtzeitig (`erfuellt`). Annahme: Der Beschluss ergeht nach fruchtlosem Ablauf der Frist
+(§ 60 Abs 3 Satz 1), der Beschlusstag liegt also nach `fristEnde60`; bei früherem Beschlusstag zählt das Fristende (der Beschluss wäre
+unzulässig, das Modell wertet ihn nicht). -/
 def folgeNachRechtsprechung (k : Fristkalender) (s : Stand60) : Folge60 :=
   let rest :=
     if s.heute ≤ fristEnde60 k s then .fristLaeuft
@@ -382,7 +398,7 @@ def folgeNachRechtsprechung (k : Fristkalender) (s : Stand60) : Folge60 :=
     else .klageGiltAlsZurueckgenommen
   match s.beschlussZuruecknahme with
   | some b =>
-    if erfuelltBis s (b - 1) then .erfuellt
+    if erfuelltBis s (max (b - 1) (fristEnde60 k s)) then .erfuellt
     else if erfuelltAm s b then .offenGleichtag
     else rest
   | none => if erfuelltBis s (max s.heute (fristEnde60 k s)) then .erfuellt else rest
@@ -411,9 +427,9 @@ def fortsetzungspflichtBeklagter (antragRechtzeitig entschieden : Bool) : Option
   if antragRechtzeitig && !entschieden then some false else none
 
 /-- **§ 61 Abs 2 Satz 1:** Wird der Antrag abgewiesen, kann das Gericht die Fortsetzung anordnen, ohne die Rechtskraft abzuwarten
-(Ermächtigung, `ja`); ohne Abweisung trifft der Satz keine Aussage (`offen`).
+(Ermächtigung, `ja`); ohne Abweisung trifft der Satz keine Aussage (`nichtGeregelt`).
 @key p61/abs2/satz1 -/
-def fortsetzungAnordenbar (antragAbgewiesen : Bool) : Wertung := if antragAbgewiesen then .ja else .offen
+def fortsetzungAnordenbar (antragAbgewiesen : Bool) : Ausgang := if antragAbgewiesen then .besteht else .nichtGeregelt
 
 /-- **§ 61 Abs 2 Satz 2:** Gegen diese Anordnung findet ein Rekurs nicht statt.
 @key p61/abs2/satz2 -/
@@ -425,30 +441,30 @@ def rekursGegenAnordnung : Bool := false
 def lageBasis : Lage56 := ⟨false, false, .ja, .ja, .nein, .ja, true, true⟩
 
 theorem zulaessig56_abs1_beispiele :
-    zulaessig56 .bargeld lageBasis = .ja ∧ zulaessig56 .muendelsichereWertpapiere lageBasis = .ja ∧
-    zulaessig56 .andereBoersennotierteWertpapiere lageBasis = .nein ∧
-    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true } = .ja ∧
-    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true, deckungGenuegend := .nein } = .nein ∧
+    zulaessig56 .bargeld lageBasis = .besteht ∧ zulaessig56 .muendelsichereWertpapiere lageBasis = .besteht ∧
+    zulaessig56 .andereBoersennotierteWertpapiere lageBasis = .ausgeschlossen ∧
+    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true } = .besteht ∧
+    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true, deckungGenuegend := .nein } = .ausgeschlossen ∧
     zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true, deckungGenuegend := .offen } = .offen ∧
-    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := false, deckungGenuegend := .offen } = .nein := by
+    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := false, deckungGenuegend := .offen } = .ausgeschlossen := by
   decide
 
 /-- § 56 Abs 2: Einlagebuch nach Ermessen; Hypothek und Bürgen nur, wenn eine andere Art schwer beschaffbar ist. -/
 theorem zulaessig56_abs2_beispiele :
-    zulaessig56 .einlagebuch lageBasis = .ja ∧
-    zulaessig56 .muendelsichereWertpapiere { lageBasis with wertpapiereTauglich := false } = .nein ∧
-    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true, wertpapiereTauglich := false } = .nein ∧ zulaessig56 .einlagebuch { lageBasis with ermessenLaesstZu := .nein } = .nein ∧
-    zulaessig56 .hypothek lageBasis = .nein ∧ zulaessig56 .buergen lageBasis = .nein ∧
-    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja, buergenGerichtsstandInland := false } = .nein ∧
-    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧ zulaessig56 .hypothek { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧
+    zulaessig56 .einlagebuch lageBasis = .besteht ∧
+    zulaessig56 .muendelsichereWertpapiere { lageBasis with wertpapiereTauglich := false } = .ausgeschlossen ∧
+    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true, wertpapiereTauglich := false } = .ausgeschlossen ∧ zulaessig56 .einlagebuch { lageBasis with ermessenLaesstZu := .nein } = .ausgeschlossen ∧
+    zulaessig56 .hypothek lageBasis = .ausgeschlossen ∧ zulaessig56 .buergen lageBasis = .ausgeschlossen ∧
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja, buergenGerichtsstandInland := false } = .ausgeschlossen ∧
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja } = .besteht ∧ zulaessig56 .hypothek { lageBasis with andereArtSchwerBeschaffbar := .ja } = .besteht ∧
     zulaessig56 .hypothek { lageBasis with andereArtSchwerBeschaffbar := .offen } = .offen ∧
-    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧
-    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja, buergenZahlungsfaehig := .nein } = .nein ∧
-    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .offen, buergenZahlungsfaehig := .nein } = .nein := by
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja } = .besteht ∧
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja, buergenZahlungsfaehig := .nein } = .ausgeschlossen ∧
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .offen, buergenZahlungsfaehig := .nein } = .ausgeschlossen := by
   decide
 
 /-- § 56 Abs 1: Haben die Parteien etwas anderes vereinbart, sagt § 56 nichts, auch nicht zu Bargeld. -/
-theorem vereinbarung_geht_vor (a : Art56) (l : Lage56) (h : l.vereinbartAnderes = true) : zulaessig56 a l = .offen := by
+theorem vereinbarung_geht_vor (a : Art56) (l : Lage56) (h : l.vereinbartAnderes = true) : zulaessig56 a l = .nichtGeregelt := by
   simp [zulaessig56, h]
 
 /-- § 56 Abs 1 Satz 2 und 3, Abs 3: Papiere tauglich nur bei beiden Voraussetzungen; der Kurs des Erlagstages entscheidet; der Erlag
@@ -490,9 +506,9 @@ theorem aenderung_beispiele :
 /-- § 59 Abs 1, beidseitig: Der Antrag vor dem Vorbringen und der Verhandlung ist zeitgerecht, gleichzeitig oder danach nicht; in den Fällen
 des § 58 gibt es keinen Ausschluss. -/
 theorem antrag_grenzen :
-    antragZeitgerecht false 1 (some 2) (some 3) = true ∧ antragZeitgerecht false 2 (some 2) (some 3) = false ∧
-    antragZeitgerecht false 1 (some 2) (some 1) = false ∧ antragZeitgerecht false 1 none none = true ∧
-    antragZeitgerecht true 9 (some 2) (some 3) = true := by decide
+    antragNach59 false 1 (some 2) (some 3) = none ∧ antragNach59 false 2 (some 2) (some 3) = some false ∧
+    antragNach59 false 1 (some 2) (some 1) = some false ∧ antragNach59 false 1 none none = none ∧
+    antragNach59 true 9 (some 2) (some 3) = none := by decide
 
 theorem antrag_inhalt :
     antragNennHoehe (some 100000) = true ∧ antragNennHoehe none = false ∧ antragFormgerecht (some 5) = some true ∧
@@ -526,6 +542,7 @@ theorem folge60_beispiele :
       .offenGleichtag ∧
     folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 24), beschlussZuruecknahme := some (tagNr 2026 12 23) } =
       .klageGiltAlsZurueckgenommen ∧
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 22), beschlussZuruecknahme := some (tagNr 2026 12 22) } = .erfuellt ∧
     folge60 kalender2026 { stand with beschlussZuruecknahme := some (tagNr 2026 12 23) } = .klageGiltAlsZurueckgenommen ∧
     folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 22), beschlussZuruecknahme := some (tagNr 2026 12 24), heute := tagNr 2026 12 24 } =
       .erfuellt := by decide
@@ -539,7 +556,7 @@ theorem frist_ende_verschoben :
 /-- § 61: Alle Ausgänge. -/
 theorem abs61_beispiele :
     fortsetzungspflichtBeklagter true false = some false ∧ fortsetzungspflichtBeklagter true true = none ∧
-    fortsetzungspflichtBeklagter false false = none ∧ fortsetzungAnordenbar true = .ja ∧ fortsetzungAnordenbar false = .offen ∧
+    fortsetzungspflichtBeklagter false false = none ∧ fortsetzungAnordenbar true = .besteht ∧ fortsetzungAnordenbar false = .nichtGeregelt ∧
     rekursGegenAnordnung = false := by decide
 
 end AustrianLawLean.ZPO.Sicherheitsleistung56

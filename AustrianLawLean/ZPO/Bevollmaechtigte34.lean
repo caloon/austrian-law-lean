@@ -108,6 +108,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 34 (11 Tr
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Zeitpunkte sind Tage seit einem Bezugstag (`AVG.Fristen.Tag`); der Ereignistag zählt nicht mit (§ 125 Abs 1). Feiertage kommen aus dem Beispielkalender `Grundlagen.Fristende.kalender2026` (Jahre 2026 und 2027).
 * Das „insoweit“ in § 34 Satz 2 ist ganz oder gar nicht abgebildet (`wirkung34`).
 * Der letzte Tag der nach § 37 Abs 2 vom Vorsitzenden bestimmten Frist und der Tag des Nachweises im Fall des § 38 Abs 2 sind Eingaben; der Nachweis liegt nicht nach dem Tag der Entscheidung.
@@ -115,7 +116,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 34 (11 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 86 Mutanten, 80 gültig, 77 getötet, 3 überlebt, 6 ungültig. Die Überlebenden sind gleichwertig: (1) `tagesfristEnde` setzt den Karfreitag-Schalter von `Regel.zpo126.verschiebe` auf `true` (er wirkt nur bei Art 5 EuFrÜb, nicht bei § 126 ZPO; `tagesfristEnde_ist_zpo126_ende` beweist, dass das Ende davon unabhängig ist); (2) `endeBefugnisNachKuendigung` vertauscht Ereignis und Tage (die Summe ist gleich); (3) `fristEndeNachVerlaengerung` ändert den Zweig `max`/`min`, der wegen `fristVerlaengerbar37 = false` nie erreicht wird. Ohne brechenden Mutanten sind `zustellung_der_anzeige_wie_paragraph25` und `partei_regel_beispiele`, weil `zustellungDerAnzeige` (eine einzige Konstante) und `parteiregelGiltFuerBevollmaechtigte` keinen gültigen Mutanten haben; Handmutanten (`.nichtGeregelt` statt `.besteht`; `gesetzUnterscheidet` statt `nicht gesetzUnterscheidet`) sind getötet.
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 85 Mutanten, 77 gültig, 74 getötet, 3 überlebt, 8 ungültig. Die Überlebenden sind gleichwertig: (1) `tagesfristEnde` setzt den Karfreitag-Schalter von `Regel.zpo126.verschiebe` auf `true` (er wirkt bei § 126 ZPO nicht; `tagesfristEnde_ist_zpo126_ende` beweist, dass das Ende davon unabhängig ist); (2) `endeBefugnisNachKuendigung` vertauscht Ereignis und Tage (gleiche Summe); (3) `fristEndeNachVerlaengerung` ändert `max` zu `min` in einem Zweig, der wegen `fristVerlaengerbar37 = false` nie erreicht wird. Ohne brechenden Mutanten sind `zustellung_der_anzeige_wie_paragraph25` und `partei_regel_beispiele`, weil `zustellungDerAnzeige` (reiner Verweis, eine Konstante) und `parteiregelGiltFuerBevollmaechtigte` keinen gültigen Mutanten haben; Handmutanten dazu sind getötet. `zulassungMoeglich` und `kostenersatzAnspruchGegner` (jetzt `Ausgang`) sind von den Sätzen `zulassung_moeglich_beispiele` und `abs2_grenzen` gebunden.
 
 ## Nicht modelliert
 
@@ -291,7 +292,8 @@ def wirksamGegenueberGegner (bezirksgerichtlichOhneAnwalt : Bool) (a : Aufhebung
 
 /-- **§ 36 Abs 1 Satz 3 und 4:** „In Bezug auf diese Zustellung gilt die Vorschrift des §. 25.“ (im RIS durch den Punkt nach „§“ in zwei Sätze
 geteilt). Für die Zustellung des Schriftsatzes der Anzeige verfügt der Vorsitzende die Zustellung ohne vorgängige Beschlussfassung des
-Senates (`besteht`), wie § 25 es für die in den §§ 18, 21 und 22 bezeichneten Schriftsätze sagt (`Auktorbenennung.vorsitzenderVerfuegtZustellung`).
+Senates (`besteht`), wie § 25 es für die in den §§ 18, 21 und 22 bezeichneten Schriftsätze sagt (`Auktorbenennung.vorsitzenderVerfuegtZustellung`). Die Anzeige ist keiner der in den §§ 18, 21, 22 bezeichneten Schriftsätze; der Verweis
+erstreckt § 25 auf ihre Zustellung. Die Definition ist eine Konstante ohne Eingabe, weil der Satz nur verweist.
 @key p36/abs1/satz3
 @key p36/abs1/satz4 -/
 def zustellungDerAnzeige : Ausgang := .besteht
@@ -394,11 +396,12 @@ inductive Zulassung where
 
 /-- **§ 38 Abs 1:** Wer ohne Nachweis der Bevollmächtigung für eine Partei dringliche Prozesshandlungen vornehmen will, kann
 einstweilen zugelassen werden, wenn die Bevollmächtigung nicht nachweisbar ist und die Handlung dringlich ist (Wertung des
-Gerichts, unbestimmter Begriff); ob und wie das Gericht zulässt (mit oder ohne Sicherheit für Kosten und Schäden), steht in seinem
+Gerichts, unbestimmter Begriff). Ist die Bevollmächtigung nachweisbar oder die Handlung nicht dringlich, trifft § 38 Abs 1 keine Aussage
+(`nichtGeregelt`; kein Verbot); ob und wie das Gericht zulässt (mit oder ohne Sicherheit für Kosten und Schäden), steht in seinem
 Ermessen (`Zulassung`).
 @key p38/abs1 -/
-def zulassungMoeglich (bevollmaechtigungNachweisbar : Bool) (dringlich : Wertung) : Wertung :=
-  if bevollmaechtigungNachweisbar then .nein else dringlich
+def zulassungMoeglich (bevollmaechtigungNachweisbar : Bool) (dringlich : Wertung) : Ausgang :=
+  if bevollmaechtigungNachweisbar then .nichtGeregelt else Ausgang.ausWertung dringlich
 
 /-- Ob die Zulassung eine Sicherheit für Kosten und Schäden verlangt. -/
 def sicherheitVerlangt : Zulassung → Bool
@@ -421,10 +424,10 @@ def vorzugehenOhneRuecksicht (fristEnde heute : Tag) (nachweisAm : Option Tag) :
   decide (fristEnde < heute) && !nachweisRechtzeitig fristEnde nachweisAm
 
 /-- **§ 38 Abs 2 Satz 2 zweiter Teil:** Der Gegner hat Anspruch auf Ersatz der durch die einstweilige Zulassung verursachten
-Kosten und Schäden. Der Satz knüpft den Anspruch an den fruchtlosen Ablauf (`ja`); für den Fall des rechtzeitigen Nachweises sagt er
-nichts (`offen`), weder dass der Anspruch entfällt noch dass er besteht. -/
-def kostenersatzAnspruchGegner (fristEnde heute : Tag) (nachweisAm : Option Tag) : Wertung :=
-  if vorzugehenOhneRuecksicht fristEnde heute nachweisAm then .ja else .offen
+Kosten und Schäden. Der Satz knüpft den Anspruch an den fruchtlosen Ablauf (`besteht`); für den Fall des rechtzeitigen Nachweises sagt er
+nichts (`nichtGeregelt`), weder dass der Anspruch entfällt noch dass er besteht. -/
+def kostenersatzAnspruchGegner (fristEnde heute : Tag) (nachweisAm : Option Tag) : Ausgang :=
+  if vorzugehenOhneRuecksicht fristEnde heute nachweisAm then .besteht else .nichtGeregelt
 
 /-- Beschlüsse nach § 38. -/
 inductive Beschluss38 where
@@ -560,11 +563,11 @@ theorem frist_nicht_verlaengerbar (u b : Tag) : fristEndeNachVerlaengerung u b =
 /-- § 37 Abs 2 Satz 2: Der Satz ist nicht leer: Wäre die Frist verlängerbar, gäbe es einen späteren Tag. -/
 example : max 14 20 = 20 ∧ fristEndeNachVerlaengerung 14 20 = 14 := by decide
 
-/-- § 38 Abs 1, alle Ausgänge: Ist die Bevollmächtigung nachweisbar, scheidet die einstweilige Zulassung aus; sonst hängt sie von der
+/-- § 38 Abs 1, alle Ausgänge: Ist die Bevollmächtigung nachweisbar, trifft § 38 Abs 1 keine Aussage; sonst hängt sie von der
 Dringlichkeit ab; ist sie offen, bleibt es offen. -/
 theorem zulassung_moeglich_beispiele :
-    zulassungMoeglich true .ja = .nein ∧ zulassungMoeglich false .ja = .ja ∧ zulassungMoeglich false .nein = .nein ∧
-    zulassungMoeglich false .offen = .offen ∧ zulassungMoeglich true .offen = .nein := by decide
+    zulassungMoeglich true .ja = .nichtGeregelt ∧ zulassungMoeglich false .ja = .besteht ∧ zulassungMoeglich false .nein = .nichtGeregelt ∧
+    zulassungMoeglich false .offen = .offen ∧ zulassungMoeglich true .offen = .nichtGeregelt := by decide
 
 theorem sicherheit_je_zulassung :
     sicherheitVerlangt .mitSicherheitsleistung = true ∧ sicherheitVerlangt .ohneSicherheitsleistung = false := by decide
@@ -575,8 +578,8 @@ theorem abs2_grenzen :
     mussInnehalten 14 14 = true ∧ mussInnehalten 14 15 = false ∧
     vorzugehenOhneRuecksicht 14 14 none = false ∧ vorzugehenOhneRuecksicht 14 15 none = true ∧
     vorzugehenOhneRuecksicht 14 15 (some 14) = false ∧ vorzugehenOhneRuecksicht 14 20 (some 15) = true ∧
-    kostenersatzAnspruchGegner 14 15 none = .ja ∧ kostenersatzAnspruchGegner 14 15 (some 14) = .offen ∧
-    kostenersatzAnspruchGegner 14 14 none = .offen := by decide
+    kostenersatzAnspruchGegner 14 15 none = .besteht ∧ kostenersatzAnspruchGegner 14 15 (some 14) = .nichtGeregelt ∧
+    kostenersatzAnspruchGegner 14 14 none = .nichtGeregelt := by decide
 
 /-- § 38 Abs 2: Wer innehalten muss, darf nicht zugleich ohne Rücksicht vorgehen. -/
 theorem innehalten_oder_vorgehen (f h : Tag) (n : Option Tag) :

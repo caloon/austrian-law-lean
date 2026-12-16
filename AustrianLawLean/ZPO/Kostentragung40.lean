@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Kosten
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Prozesskosten: Tragung, Ersatz bei Vertretern, Verspätung, Ehesachen, Streitgenossen, Vergleich (§§ 40, 42, 44, 45a, 46, 47 ZPO)
@@ -63,6 +64,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (38 Tr
 
 **Wortlautfragen:**
 
+* **§ 44 Abs 1 („den Ersatz der Processkosten ganz oder theilweise auferlegen“):** Der Text sagt nicht, ob „ganz“ die gesamten Kosten des Gegners meint oder nur die durch das verspätete Vorbringen verursachten, und ob die eigenen Kosten der obsiegenden Partei bei ihr bleiben. `kostenfolgeNach44` liest „ganzer Ersatz“ als volle Kostenlast (`Kostenfolge.klaegerErsetztAlles` bzw. `Kostenfolge.beklagterErsetztAlles`); „teilweise“ hat in `ZPO.Kosten.Kostenfolge` kein Gegenstück und bleibt `none`. Das ist eine Lesart, nicht entschieden.
 * **Satz 2 des § 40 Abs 1 („gemeinschaftlich zu bestreiten“):** Der Text nennt keinen Maßstab für die Aufteilung; das Modell gibt nur den Kostenträger `Kostentraeger.beideGemeinschaftlich` an (`zunaechstZuBestreiten`).
 * **„Dasselbe“ in § 47 Abs 1 Satz 2:** Ob der Vorbehalt anderer Vereinbarung aus Satz 1 auch für die Kosten des durch Vergleich erledigten Rechtsstreits gilt, sagt der Text nicht; bei einer Vereinbarung ist das Ergebnis `offen` (`rechtsstreitkostenAufgehoben`).
 * **„abhängig“ in § 47 Abs 2:** Der Text sagt nicht, wie die Verpflichtung zum Ersatz der Kosten erfolgloser Vergleichsverhandlungen von der Entscheidung der Hauptsache abhängt; das Modell hält nur die Abhängigkeit fest (`Verhandlungskosten.abhaengigVon`) und rechnet keine Folge.
@@ -80,6 +82,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (38 Tr
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Beträge in ganzen Cent; Teilungen sind abgerundet (`kopfteil`, `anteilNachBeteiligung`, `mehrbetragBarauslagen`), der Rest bleibt unverteilt, weil der Text ihn nicht regelt.
 * § 45a Abs 2 setzt Scheidung nach § 55 EheG und einen Verschuldensausspruch voraus; „schuldig“ in Abs 1 ist eine Tatsachenfeststellung des Urteils (Pflichtfeld).
 * § 42 kennt als Vertreter Rechtsanwälte, Notare und „sonstige“ Bevollmächtigte (Annahme, der Wortlaut nennt nur „nicht dem Rechtsanwalts- oder Notariatsstande angehören“).
@@ -87,7 +90,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (38 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 83 Mutanten, 58 gültig, 56 getötet, 2 überlebt, 25 ungültig. Beide Überlebenden vertauschen die Argumente eines Kleene-`und` oder `oder` (kommutativ) in `ersatzPersoenlichesErscheinen` und `ermaechtigtZurAuferlegung` und sind gleichwertig. `verhandlungskosten_beispiele` hat keinen brechenden Mutanten, weil `verhandlungskosten` keinen gültigen hat; Handmutant `| some _ => .nochOffen` getötet. Der frühere Überlebende am unbenutzten Parameter `obsiegt` entfällt: § 44 ist jetzt mit `kostenfolgeNach44` auf die Kostenfolge der Hauptsache bezogen (`kostenfolge44_beispiele`), `mehrbetragBarauslagen` ohne die überflüssige Fallunterscheidung.
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 82 Mutanten, 53 gültig, 51 getötet, 2 überlebt, 29 ungültig. Beide Überlebenden vertauschen die Argumente eines Kleene-`und` oder `oder` (kommutativ) in `ersatzPersoenlichesErscheinen` und `ermaechtigtZurAuferlegung` und sind gleichwertig. Ohne brechenden Mutanten sind `verhandlungskosten_beispiele` und `bei_anderer_vereinbarung_rechtsstreit_offen`, weil `verhandlungskosten` und `rechtsstreitkostenAufgehoben` keinen gültigen Mutanten haben; Handmutant `| some _ => .nochOffen` getötet. § 44 bezieht sich mit `kostenfolgeNach44` auf die Kostenfolge der Hauptsache (`kostenfolge44_beispiele`, bei fehlender Ermächtigung `none`); `vergleichskostenAufgehoben` liefert `Ausgang`.
 
 ## Nicht modelliert
 
@@ -101,6 +104,7 @@ namespace AustrianLawLean.ZPO.Kostentragung40
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Kosten (Kostenfolge)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 40: Wer die Kosten zunächst bestreitet -/
 
@@ -204,13 +208,14 @@ inductive Partei44 where
 
 /-- **§ 44, Wirkung auf die Kostenfolge der Hauptsache:** Die Ermächtigung überlagert die Kostenfolge der Hauptsache (`ZPO.Kosten.Kostenfolge`),
 „auch wenn sie obsiegt“. Übt das Gericht die Ermächtigung aus und legt der verspätet vorbringenden Partei den ganzen Ersatz auf, trägt sie ihn,
-auch wenn sie nach der Hauptsache obsiegt hätte. Besteht die Ermächtigung nicht (`nein`), ändert § 44 an der Kostenfolge nichts. In den übrigen
-Fällen (Ermächtigung offen; Ermächtigung ohne Auferlegung des ganzen Ersatzes, also Teil oder nichts, Ermessen) sagt das Modell nichts (`none`).
-@key p44/abs1 -/
+auch wenn sie nach der Hauptsache obsiegt hätte. Dass „ganzer Ersatz“ als volle Kostenlast gegenüber dem Gegner gelesen wird, ist eine Lesart
+(siehe Wortlautfragen). Fehlt die Ermächtigung (`nein`), schweigt § 44 (`none`); die Kostenfolge der Hauptsache gilt dann nach §§ 41 ff.,
+nicht nach § 44. In den übrigen Fällen (Ermächtigung offen; Ermächtigung ohne Auferlegung des ganzen Ersatzes, also Teil oder nichts, Ermessen)
+sagt das Modell nichts (`none`). -/
 def kostenfolgeNach44 (hauptsache : Kostenfolge) (verspaetet : Partei44) (ermaechtigt : Wertung) (ganzenErsatzAuferlegt : Bool) :
     Option Kostenfolge :=
   match ermaechtigt with
-  | .nein => some hauptsache
+  | .nein => none
   | .ja =>
     if ganzenErsatzAuferlegt then
       some (match verspaetet with | .klaeger => .klaegerErsetztAlles | .beklagter => .beklagterErsetztAlles)
@@ -274,8 +279,7 @@ def mehrbetragBarauslagen (f : Kostenfolge45a) (gesamt eigene : Nat) : Option Na
   | _ => none
 
 /-- Die Kostenfolge des § 45a als Kostenfolge der Hauptsache (`ZPO.Kosten.Kostenfolge`), soweit sie sich ohne Angabe der Partei abbilden lässt:
-gegeneinander aufgehoben ist `aufgehoben`; wer der schuldige Teil ist, steht nicht in `Kostenfolge45a`, deshalb `none`.
-@key p45a/abs1/satz1 -/
+gegeneinander aufgehoben ist `aufgehoben`; wer der schuldige Teil ist, steht nicht in `Kostenfolge45a`, deshalb `none`. -/
 def alsKostenfolge : Kostenfolge45a → Option Kostenfolge
   | .gegeneinanderAufgehoben => some .aufgehoben
   | _ => none
@@ -338,20 +342,20 @@ inductive Vereinbarung47 where
   deriving DecidableEq, Repr
 
 /-- **§ 47 Abs 1 Satz 1:** Die Kosten eines abgeschlossenen Vergleichs sind, wenn nicht etwas anderes vereinbart wird, gegenseitig
-aufgehoben (`ja`); wurde etwas anderes vereinbart (auch der Vorbehalt der gerichtlichen Kostenentscheidung), sind sie es nach dieser Regel
-nicht (`nein`).
+aufgehoben (`besteht`); wurde etwas anderes vereinbart (auch der Vorbehalt der gerichtlichen Kostenentscheidung), trifft die Regel keine
+Aussage (`nichtGeregelt`).
 @key p47/abs1/satz1 -/
-def vergleichskostenAufgehoben : Vereinbarung47 → Wertung
-  | .keine => .ja
-  | .andereRegelung => .nein
-  | .vorbehaltGerichtlicheEntscheidung => .nein
+def vergleichskostenAufgehoben : Vereinbarung47 → Ausgang
+  | .keine => .besteht
+  | .andereRegelung => .nichtGeregelt
+  | .vorbehaltGerichtlicheEntscheidung => .nichtGeregelt
 
 /-- **§ 47 Abs 1 Satz 2:** Dasselbe gilt für die Kosten des durch Vergleich erledigten Rechtsstreits, soweit ihr Ersatz nicht bereits
 einer Partei rechtskräftig auferlegt ist. Ob der Vorbehalt „wenn nicht etwas anderes vereinbart wird“ aus Satz 1 auch für Satz 2 gilt
 („Dasselbe“), sagt der Text nicht; bei einer Vereinbarung lässt das Modell es offen.
 @key p47/abs1/satz2 -/
-def rechtsstreitkostenAufgehoben : Vereinbarung47 → Wertung
-  | .keine => .ja
+def rechtsstreitkostenAufgehoben : Vereinbarung47 → Ausgang
+  | .keine => .besteht
   | .andereRegelung => .offen
   | .vorbehaltGerichtlicheEntscheidung => .offen
 
@@ -416,11 +420,11 @@ theorem ermaechtigung_beispiele :
     ermaechtigtZurAuferlegung .offen .nein = .nein ∧ ermaechtigtZurAuferlegung .offen .offen = .offen := by decide
 
 /-- § 44, „auch wenn sie obsiegt“: Der obsiegende Kläger, der verspätet vorbringt, trägt bei ausgeübter Ermächtigung die Kosten; ebenso der
-obsiegende Beklagte; ohne Ermächtigung bleibt die Kostenfolge der Hauptsache; offen oder Teilauferlegung: keine Aussage. -/
+obsiegende Beklagte; ohne Ermächtigung schweigt § 44 (`none`); offen oder Teilauferlegung: keine Aussage. -/
 theorem kostenfolge44_beispiele :
     kostenfolgeNach44 .beklagterErsetztAlles .klaeger .ja true = some .klaegerErsetztAlles ∧
     kostenfolgeNach44 .klaegerErsetztAlles .beklagter .ja true = some .beklagterErsetztAlles ∧
-    kostenfolgeNach44 .beklagterErsetztAlles .klaeger .nein true = some .beklagterErsetztAlles ∧
+    kostenfolgeNach44 .beklagterErsetztAlles .klaeger .nein true = none ∧
     kostenfolgeNach44 .aufgehoben .klaeger .ja false = none ∧
     kostenfolgeNach44 .aufgehoben .klaeger .offen true = none := by decide
 
@@ -483,14 +487,14 @@ theorem besondere_handlung_beispiele :
 
 /-- § 47 Abs 1: Alle Ausgänge: Vergleichskosten aufgehoben oder anders vereinbart; Rechtsstreitkosten aufgehoben oder offen. -/
 theorem vergleichskosten_beispiele :
-    vergleichskostenAufgehoben .keine = .ja ∧ vergleichskostenAufgehoben .andereRegelung = .nein ∧
-    vergleichskostenAufgehoben .vorbehaltGerichtlicheEntscheidung = .nein ∧
-    rechtsstreitkostenAufgehoben .keine = .ja ∧ rechtsstreitkostenAufgehoben .andereRegelung = .offen ∧
+    vergleichskostenAufgehoben .keine = .besteht ∧ vergleichskostenAufgehoben .andereRegelung = .nichtGeregelt ∧
+    vergleichskostenAufgehoben .vorbehaltGerichtlicheEntscheidung = .nichtGeregelt ∧
+    rechtsstreitkostenAufgehoben .keine = .besteht ∧ rechtsstreitkostenAufgehoben .andereRegelung = .offen ∧
     rechtsstreitkostenAufgehoben .vorbehaltGerichtlicheEntscheidung = .offen := by decide
 
-/-- § 47 Abs 1: Gilt für den Vergleich nach Satz 1 die Aufhebung nicht, bleibt sie für die Kosten des Rechtsstreits nach Satz 2 offen (nicht `nein`, nicht `ja`). -/
+/-- § 47 Abs 1: Gilt für den Vergleich nach Satz 1 die Aufhebung nicht, bleibt sie für die Kosten des Rechtsstreits nach Satz 2 offen (nicht `ausgeschlossen`, nicht `besteht`). -/
 theorem bei_anderer_vereinbarung_rechtsstreit_offen (v : Vereinbarung47) :
-    vergleichskostenAufgehoben v = .nein → rechtsstreitkostenAufgehoben v = .offen := by
+    vergleichskostenAufgehoben v = .nichtGeregelt → rechtsstreitkostenAufgehoben v = .offen := by
   cases v <;> simp [vergleichskostenAufgehoben, rechtsstreitkostenAufgehoben]
 
 /-- § 47 Abs 1 Satz 2, beidseitig: Das rechtskräftig Auferlegte bleibt, der Rest wird aufgehoben; ist alles auferlegt, ist nichts aufzuheben. -/

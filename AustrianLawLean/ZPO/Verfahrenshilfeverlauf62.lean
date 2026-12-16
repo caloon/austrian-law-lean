@@ -72,10 +72,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 62 (11 Tr
 * § 67, OGH **RS0021742** (`ECLI:AT:OGH0002:1994:RS0021742`, 1Ob587/94; 1994-07-14): »Eine falsche Belehrung einer Partei über die Verfahrenshilfe im Rahmen einer Äußerung des Rechtsanwaltes gemäß § 67 zweiter Satz ZPO bedeutet nur die Verletzung der selbständigen vertraglichen Nebenpflicht des beauftragten Rechtsanwalts, dessen Mandanten richtig zu belehren, hat aber keinesfalls zur Folge, daß die mit der Honorarforderung in Rechnung gestellte Erfüllung seiner Hauptleistungspflicht - die Vertretung der Partei in verschiedenen Verfahren - unbrauchbar und für sie wertlos wäre, sodaß ihm auch das dafür verrechnete Honorar nicht gebührte.« Einordnung: falsche Belehrung durch den Anwalt nach § 67 Satz 2 betrifft nur eine vertragliche Nebenpflicht; nicht modelliert.
 * § 67, OGH **RS0036114** (`ECLI:AT:OGH0002:1968:RS0036114`, 1Ob295/67; 1968-04-04): »Auch der nach § 67 ZPO vom Kammerausschuß bestellte weitere Anwalt einer armen Partei bedarf weder einer Vollmacht noch einer Substitutionsvollmacht. Seine (mit dem Vollmachtserfordernis begründete) Nichtzulassung zur Berufungsverhandlung, für die er vom Kammerausschuß bestellt worden war, begründet Nichtigkeit.« Einordnung: der von der Kammer bestellte weitere Anwalt bedarf keiner Vollmacht; nicht modelliert.
 * § 68, OGH **RS0036229** (`ECLI:AT:OGH0002:1972:RS0036229`, 4Ob557/72; 3Ob126/77; 6Ob707/80; 2Ob504/80; 3Ob136/90; 6Ob106/01h; 9Ob6/12s; 8Ob81/14s; 5Ob263/15k; 2016-03-22): »Mit dem Tod der armen Partei, die dem bestellten Armenanwalt keine Prozessvollmacht erteilt hatte, erlischt dessen Vertretungsbefugnis. In einem solchen Fall bewirkt der Tod die Unterbrechung des Rechtsstreites (ausdrückliche Ablehnung von SZ 19/328!).« Einordnung: Tod der armen Partei ohne Prozessvollmacht beendet die Vertretungsbefugnis; Folge zu § 68 Abs 1 Satz 1 (`erlischtMitTod`), nicht weiter modelliert.
-* § 68, OGH **RS0116897** (`ECLI:AT:OGH0002:2002:RS0116897`, 6Ob230/02w; 7Ob45/04z; 10Ob104/05z; 10Ob54/06y; 4Ob117/15g; 2015-08-11): »Die Berufungsfrist wird durch einen bei der Rechtsanwaltskammer gestellten Antrag des zur Verfahrenshilfe bestellten Rechtsanwalts gemäß § 45 Abs 4 RAO auf Enthebung und Bestellung eines anderen Rechtsanwalts (sogenannte Umbestellung) nicht unterbrochen.« Einordnung: zu § 68 Abs 4: Der Antrag des bestellten Anwalts bei der Rechtsanwaltskammer auf Umbestellung unterbricht die Berufungsfrist nicht; `fristEnde68` kennt nur den Beschluss des Gerichts als Unterbrechungsgrund.
+* § 68, OGH **RS0116897** (`ECLI:AT:OGH0002:2002:RS0116897`, 6Ob230/02w; 7Ob45/04z; 10Ob104/05z; 10Ob54/06y; 4Ob117/15g; 2015-08-11): »Die Berufungsfrist wird durch einen bei der Rechtsanwaltskammer gestellten Antrag des zur Verfahrenshilfe bestellten Rechtsanwalts gemäß § 45 Abs 4 RAO auf Enthebung und Bestellung eines anderen Rechtsanwalts (sogenannte Umbestellung) nicht unterbrochen.« Einordnung: zu § 68 Abs 4: Der Antrag des bestellten Anwalts bei der Rechtsanwaltskammer auf Umbestellung unterbricht die Berufungsfrist nicht; `fristEnde68` führt diesen Antrag als `Antrag68.umbestellungBeiKammer` (keine Unterbrechung); ein anderer Antrag als der Enthebungsantrag bei Gericht (RS0034825).
 * § 68, OGH **RS0129329** (`ECLI:AT:OGH0002:2014:RS0129329`, 6Ob34/14i; 2014-03-13): »Die Bewilligung der Verfahrenshilfe hindert die Partei nicht, einem anderen Rechtsanwalt Prozessvollmacht zu erteilen. Dies gilt auch dann, wenn der Partei auch im Rahmen der Verfahrenshilfe ein Rechtsanwalt beigegeben wurde. Durch die (zusätzliche) Bevollmächtigung eines frei gewählten Vertreters tritt an der wirksamen Beigebung eines Rechtsanwalts mit der ursprünglichen Bewilligung der Verfahrenshilfe keine Änderung ein.« Einordnung: die Bewilligung hindert nicht die Bevollmächtigung eines weiteren, frei gewählten Anwalts; nicht modelliert.
-* § 68, OGH **RS0034825** (`ECLI:AT:OGH0002:1958:RS0034825`, 2Ob683/57; 6Ob191/60 (6Ob233/60); 7Ob683/90; 2Ob529/92; 6Ob230/02w; 5Bkd1/04; 2004-11-15): »Wenn der für das Berufungsverfahren bestellte Armenvertreter innerhalb der Berufungsfrist einen Antrag auf Enthebung stellt, wird die Rechtsmittelfrist bis zur Entscheidung hierüber unterbrochen.« Einordnung: zu § 68 Abs 4: ein Enthebungsantrag des Armenvertreters innerhalb der Berufungsfrist unterbricht die Frist bis zur Entscheidung; nicht modelliert, siehe Spannungen.
-* § 68, OGH **RS0036170** (`ECLI:AT:OGH0002:1990:RS0036170`, 7Ob683/90; 2Ob529/92; 6Ob230/02w; 5Bkd1/04; 2004-11-15): »Dem Antrag des Verfahrenshelfers auf Entziehung der Verfahrenshilfe kommt keine aufschiebende Wirkung im Sinne des §§ 68 Abs 4, 73 Abs 2 ZPO zu (hier: Antrag auf Entziehung der Verfahrenshilfe wegen Aussichtslosigkeit während laufender Rechtsmittelfrist gegen Berufungsurteil).« Einordnung: der Antrag des Verfahrenshelfers auf Entziehung hat keine aufschiebende Wirkung nach § 68 Abs 4; `fristEnde68` kennt nur den Beschluss als Grund.
+* § 68, OGH **RS0034825** (`ECLI:AT:OGH0002:1958:RS0034825`, 2Ob683/57; 6Ob191/60 (6Ob233/60); 7Ob683/90; 2Ob529/92; 6Ob230/02w; 5Bkd1/04; 2004-11-15): »Wenn der für das Berufungsverfahren bestellte Armenvertreter innerhalb der Berufungsfrist einen Antrag auf Enthebung stellt, wird die Rechtsmittelfrist bis zur Entscheidung hierüber unterbrochen.« Einordnung: zu § 68 Abs 4: ein Enthebungsantrag des Armenvertreters innerhalb der Berufungsfrist unterbricht die Frist bis zur Entscheidung; `Antrag68.enthebungBeimGericht`, siehe Spannungen.
+* § 68, OGH **RS0036170** (`ECLI:AT:OGH0002:1990:RS0036170`, 7Ob683/90; 2Ob529/92; 6Ob230/02w; 5Bkd1/04; 2004-11-15): »Dem Antrag des Verfahrenshelfers auf Entziehung der Verfahrenshilfe kommt keine aufschiebende Wirkung im Sinne des §§ 68 Abs 4, 73 Abs 2 ZPO zu (hier: Antrag auf Entziehung der Verfahrenshilfe wegen Aussichtslosigkeit während laufender Rechtsmittelfrist gegen Berufungsurteil).« Einordnung: der Antrag des Verfahrenshelfers auf Entziehung hat keine aufschiebende Wirkung nach § 68 Abs 4; `fristEnde68` führt ihn als `Antrag68.entziehung` (keine Unterbrechung).
 
 ## Spannungen
 
@@ -84,14 +84,14 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 62 (11 Tr
 
 **Wortlaut:** § 68 Abs 4 Satz 2 ZPO: „Die Zustellung des Beschlusses, womit das Gericht die Verfahrenshilfe für erloschen erklärt oder entzieht, an den Rechtsanwalt unterbricht den Lauf der Frist zur Beantwortung der Klage bzw. Erhebung von Rechtsmitteln gegen andere Entscheidungen des Gerichtes bis zum Eintritt der Rechtskraft des genannten Beschlusses.“ (`NOR40243639`)
 
-**Rechtsprechung:** OGH RS0034825: »Wenn der für das Berufungsverfahren bestellte Armenvertreter innerhalb der Berufungsfrist einen Antrag auf Enthebung stellt, wird die Rechtsmittelfrist bis zur Entscheidung hierüber unterbrochen.« Dagegen RS0116897 (Umbestellung bei der Kammer unterbricht nicht) und RS0036170 (Entziehungsantrag des Verfahrenshelfers ohne aufschiebende Wirkung).
+**Rechtsprechung:** OGH RS0034825: »Wenn der für das Berufungsverfahren bestellte Armenvertreter innerhalb der Berufungsfrist einen Antrag auf Enthebung stellt, wird die Rechtsmittelfrist bis zur Entscheidung hierüber unterbrochen.« Der Rechtssatz betrifft nur die Rechtsmittelfrist (Berufung), nicht die Frist zur Klagebeantwortung. RS0116897 und RS0036170 betreffen andere Anträge: die Umbestellung bei der Rechtsanwaltskammer (§ 45 Abs 4 RAO; unterbricht die Berufungsfrist nicht) und den Entziehungsantrag des Verfahrenshelfers (keine aufschiebende Wirkung). Ein Widerspruch zu RS0034825 ist daraus nicht belegt; es sind drei verschiedene Anträge.
 
-**Modell:** `fristEnde68` kennt nur die Zustellung des Beschlusses als Unterbrechungsgrund; RS0034825 geht über den Wortlaut hinaus und ist nicht modelliert, ebenso wenig der Streit zwischen den drei Rechtssätzen.
+**Modell:** `Antrag68` trennt die drei Anträge. Nur der Enthebungsantrag bei Gericht innerhalb der Frist gegen andere Entscheidungen (`Antrag68.enthebungBeimGericht`) lässt nach RS0034825 eine Unterbrechung bis zur Entscheidung zu, die der Wortlaut des Satzes 2 nicht anordnet: `fristEnde68` gibt dafür `Ende68.offenUnterbrechungDurchEnthebungsantrag` (Wortlaut gegen Rechtsprechung). Umbestellung bei der Kammer (`Antrag68.umbestellungBeiKammer`) und Entziehungsantrag (`Antrag68.entziehung`) unterbrechen nach RS0116897 und RS0036170 nicht (`Ende68.am`); für die Klagebeantwortung ist RS0034825 nicht einschlägig.
 
 **Wortlautfragen, nicht entschieden:**
 
 * **Beschluss kommt nach Fristablauf (§ 68 Abs 4 Satz 2):** Der Text sagt, die Zustellung „unterbricht den Lauf“ der Frist; ob eine schon abgelaufene Frist wieder anläuft, sagt er nicht. Das Modell unterbricht nur eine noch laufende Frist (`fristEnde68`).
-* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner die Notfristen im Berufungs-, Revisions- und Rekursverfahren. Die Fristen nach § 68 Abs 4 Satz 2 (Beantwortung der Klage, Rechtsmittel gegen andere Entscheidungen) können Notfristen im Rechtsmittelverfahren sein; `fristEnde68` rechnet ohne Hemmung. Eine Frist, die in einen dieser Zeiträume fällt, endet daher in der Wirklichkeit später als gerechnet.
+* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner die Notfristen im Berufungs- und Revisionsverfahren sowie im Rekurs- und Revisionsrekursverfahren (Satz 2: die Notfrist wird um die Dauer oder den noch übrigen Teil verlängert); Abs 2 nimmt Berufung und Revision gegen Versäumungs- und Anerkenntnisurteile und bestimmte Verfahren (Satz 2 Z 1 bis 10, darunter Z 7 Verfahrenshilfesachen) aus. Nur die Frist zur Erhebung von Rechtsmitteln gegen andere Entscheidungen nach § 68 Abs 4 Satz 2 kann eine gehemmte Notfrist sein; die Frist zur Beantwortung der Klage liegt nicht im Rechtsmittelverfahren und wird nicht gehemmt. `fristEnde68` rechnet ohne Hemmung; fällt die Rechtsmittelfrist in einen dieser Zeiträume und ist § 222 anwendbar, endet sie in der Wirklichkeit später als gerechnet. Ob § 222 Abs 2 Satz 2 Z 7 hier greift, ist eine Frage der Auslegung und nicht entschieden.
 * **Jahr in § 68 Abs 1a:** Ob die Jahresfrist nach § 126 Abs 2 verschoben wird, sagt der Text nicht; zwischen dem rechnerischen und dem verschobenen Tag ist das Ergebnis `offen` (`ueberpruefung_wochenende`).
 * **Voraussetzungen des § 63 bei § 64b:** Der Satz sagt, die Verfahrenshilfe „wird gewährt“, und nennt die Bedürftigkeit nicht; das Modell sagt `some true` ohne Prüfung des § 63 und lässt die Frage offen (`verfahrenshilfeNachbarrecht`).
 
@@ -104,13 +104,14 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 62 (11 Tr
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Beträge in Cent; Tage als `Tag`; Orte, Kammern und Zeitpunkte der Zustellung als Nummern.
 * Die Frist nach § 68 Abs 4 beginnt am Tag der Rechtskraft zu zählen (`tagesfristEnde` mit dem Ereignis Rechtskraft), die Länge ist Eingabe (vier Wochen, 14 Tage oder anderes).
 * Das Jahr in § 68 Abs 1a endet an der gleichen Monat-und-Tag-Stelle des Folgejahres; ein 29. Februar ist nicht gesondert behandelt.
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 108 Mutanten, 105 gültig, 101 getötet, 4 überlebt, 3 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`oder` in `erloschenZuErklaeren`; der Karfreitag-Schalter von `Regel.zpo126.verschiebe` in `ueberpruefungGeboten`; die Länge des Februar im falschen Folgejahr in `ueberpruefungGeboten` (nur im Schaltjahr gibt es einen 29. Februar, im Jahr danach, davor und zwei Jahre danach ist der Februar nicht lang). `umfasst64b_ohne_rechtsanwalt` und `frist68_verschoben` haben keinen brechenden Mutanten in diesem Modul (die Verschiebung selbst liegt in `Bevollmaechtigte34`, deren Mutanten dort laufen); Handmutant mit zusätzlichem `.rechtsanwalt` getötet. `ueberpruefung_schaltjahr` tötet die Mutanten der Schalttagsrechnung (29. 2. 2024).
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 112 Mutanten, 109 gültig, 105 getötet, 4 überlebt, 3 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`oder` in `erloschenZuErklaeren`; der Karfreitag-Schalter von `Regel.zpo126.verschiebe` in `ueberpruefungGeboten`; die Länge des Februar im falschen Jahr (`jahr + 2`, `jahr - 1`): ein 29. 2. als Abschlusstag gibt es nur im Schaltjahr `jahr`, im Jahr davor, danach und zwei Jahre danach hat der Februar nur 28 Tage. `umfasst64b_ohne_rechtsanwalt` und `frist68_verschoben` haben in diesem Modul keinen brechenden Mutanten (die Verschiebung liegt in `Bevollmaechtigte34`); Handmutant mit zusätzlichem `.rechtsanwalt` getötet. `ueberpruefung_schaltjahr` tötet die Mutanten der Schalttagsrechnung; `frist68_beispiele` bindet die drei Anträge von `Antrag68`.
 
 ## Nicht modelliert
 
@@ -138,10 +139,11 @@ def fortzusetzen (erlagOderEidRechtzeitig antragEinerPartei : Bool) : Option Boo
 
 /-- **§ 62 Abs 2 Satz 1:** Reicht die geleistete Sicherheit im Lauf des Rechtsstreits nicht hin, kann der Beklagte die Ergänzung beantragen,
 sofern nicht ein zur Deckung ausreichender Teil des erhobenen Anspruchs unbestritten ist. Ob die Sicherheit „nicht hinreicht“, ist eine
-Wertung.
+Wertung. Ein unbestrittener deckender Teil schließt den Antrag aus (`ausgeschlossen`); reicht die Sicherheit hin, sagt der Satz nichts
+(`nichtGeregelt`).
 @key p62/abs2/satz1 -/
-def ergaenzungBeantragbar (sicherheitHinreichend : Wertung) (deckenderTeilUnbestritten : Bool) : Wertung :=
-  Wertung.und (Wertung.nicht sicherheitHinreichend) (Wertung.ofBool (!deckenderTeilUnbestritten))
+def ergaenzungBeantragbar (sicherheitHinreichend : Wertung) (deckenderTeilUnbestritten : Bool) : Ausgang :=
+  if deckenderTeilUnbestritten then .ausgeschlossen else Ausgang.ausWertung (Wertung.nicht sicherheitHinreichend)
 
 /-- **§ 62 Abs 2 Satz 2 erster Halbsatz:** Dem Antrag kommt aufschiebende Wirkung nicht zu.
 @key p62/abs2/satz2 -/
@@ -239,12 +241,13 @@ im Verfahren vor einer höheren Instanz ergibt (die Instanz, in der die Notwendi
 def entscheidendeInstanz : Instanz := .erste
 
 /-- **§ 65 Abs 2 Satz 2:** Der Beschluss darf dem Gegner frühestens mit der Klage zugestellt werden: nicht vor der Zustellung der Klage; ist
-die Klage noch nicht zugestellt, ist die Zustellung unzulässig. Die Zeitpunkte sind laufende Nummern.
+die Klage noch nicht zugestellt, ist die Zustellung unzulässig (`some false`). „Frühestens“ ist eine Untergrenze: Ab der Zustellung der Klage
+sagt § 65 nur, dass ihm die Zustellung nicht entgegensteht (`none`), nicht, dass sie zulässig ist. Die Zeitpunkte sind laufende Nummern.
 @key p65/abs2/satz2 -/
-def beschlussZustellbarAnGegner (zustellungBeschluss : Nat) (zustellungKlage : Option Nat) : Bool :=
+def zustellungAnGegnerNach65 (zustellungBeschluss : Nat) (zustellungKlage : Option Nat) : Option Bool :=
   match zustellungKlage with
-  | some k => decide (k ≤ zustellungBeschluss)
-  | none => false
+  | some k => if k ≤ zustellungBeschluss then none else some false
+  | none => some false
 
 /-! ## § 67: Bestellung des Rechtsanwalts -/
 
@@ -321,9 +324,9 @@ def einwendungenGegenHoehe : Entscheidungsweg := .rekursverfahren
 
 /-- **§ 68 Abs 3 Satz 1:** Im Zug eines Verfahrens nach Abs 1, 1a und 2 kann das Gericht die Parteien unter Setzung einer angemessenen Frist
 zur Beibringung eines neuen Vermögensbekenntnisses und, soweit zumutbar, von Belegen auffordern (Ermächtigung): in einem solchen
-Verfahren ist die Aufforderung zulässig (`ja`), sonst sagt der Satz nichts (`offen`).
+Verfahren ist die Aufforderung zulässig (`besteht`), sonst sagt der Satz nichts (`nichtGeregelt`).
 @key p68/abs3/satz1 -/
-def aufforderungZulaessig (imVerfahrenNachAbs1Abs1aAbs2 : Bool) : Wertung := if imVerfahrenNachAbs1Abs1aAbs2 then .ja else .offen
+def aufforderungZulaessig (imVerfahrenNachAbs1Abs1aAbs2 : Bool) : Ausgang := if imVerfahrenNachAbs1Abs1aAbs2 then .besteht else .nichtGeregelt
 
 /-- **§ 68 Abs 4 Satz 1:** Erklärt das Gericht die Verfahrenshilfe für erloschen oder entzieht es sie, bleibt der bestellte Rechtsanwalt noch bis
 zum Eintritt der Rechtskraft des Beschlusses berechtigt und verpflichtet, für die Partei zu handeln, soweit dies nötig ist, um sie vor
@@ -342,14 +345,25 @@ inductive Frist68 where
   | andere
   deriving DecidableEq, Repr
 
+/-- Die Anträge des bestellten Rechtsanwalts (mit dem Tag der Antragstellung), die in der Rechtsprechung im Zusammenhang mit § 68 Abs 4 behandelt
+werden. Sie sind verschieden und werden nicht zusammengeworfen. -/
+inductive Antrag68 where
+  /-- Antrag auf Enthebung bei Gericht (RS0034825). -/
+  | enthebungBeimGericht (tag : Tag)
+  /-- Antrag auf Umbestellung bei der Rechtsanwaltskammer nach § 45 Abs 4 RAO (RS0116897). -/
+  | umbestellungBeiKammer (tag : Tag)
+  /-- Antrag des Verfahrenshelfers auf Entziehung der Verfahrenshilfe (RS0036170). -/
+  | entziehung (tag : Tag)
+  deriving DecidableEq, Repr
+
 /-- Das Ende der Frist nach § 68 Abs 4. -/
 inductive Ende68 where
   /-- Die Frist endet an diesem Tag. -/
   | am (tag : Tag)
   /-- Die Frist ist unterbrochen, ein Ende steht noch nicht fest. -/
   | unterbrochen
-  /-- Ob ein Enthebungsantrag des bestellten Rechtsanwalts die Frist unterbricht, ist in der Rechtsprechung streitig (RS0034825 gegen
-  RS0116897 und RS0036170). -/
+  /-- Der Wortlaut ordnet keine Unterbrechung an, RS0034825 nimmt sie für den Enthebungsantrag bei Gericht innerhalb der Rechtsmittelfrist bis
+  zur Entscheidung darüber an: Wortlaut und Rechtsprechung gehen verschieden aus. -/
   | offenUnterbrechungDurchEnthebungsantrag
   /-- Die Frist gehört nicht zu den von Satz 2 erfassten. -/
   | nichtErfasst
@@ -359,12 +373,13 @@ inductive Ende68 where
 oder zur Erhebung von Rechtsmitteln gegen andere Entscheidungen des Gerichts bis zum Eintritt der Rechtskraft; mit der Rechtskraft beginnt die
 volle Frist von neuem. Für andere Fristen sagt der Satz nichts (`nichtErfasst`). `unterbrochen`: ein Ende steht noch nicht fest. Eine schon
 abgelaufene Frist wird nicht unterbrochen (es läuft nichts, das unterbrochen werden könnte). Hat der bestellte Rechtsanwalt innerhalb der Frist
-einen Enthebungsantrag gestellt und liegt noch kein Beschluss zugestellt vor, bleibt offen, ob das die Frist unterbricht
-(`offenUnterbrechungDurchEnthebungsantrag`, siehe Spannungen). Das Ende rechnet nach § 125 Abs 1, § 126 Abs 2; die Hemmung der Notfristen im
+bei Gericht einen Enthebungsantrag gegen die Rechtsmittelfrist gestellt und liegt noch kein Beschluss zugestellt vor, gehen Wortlaut und
+RS0034825 verschieden aus (`offenUnterbrechungDurchEnthebungsantrag`, siehe Spannungen); Umbestellung bei der Kammer und Entziehungsantrag
+unterbrechen nach RS0116897 und RS0036170 nicht, und für die Klagebeantwortung gilt RS0034825 nicht. Das Ende rechnet nach § 125 Abs 1, § 126 Abs 2; die Hemmung der Notfristen im
 Rechtsmittelverfahren nach § 222 ZPO ist nicht eingerechnet (siehe Wortlautfragen).
 @key p68/abs4/satz2
 @key p68/abs4/satz3 -/
-def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) (zustellungBeschluss rechtskraft enthebungsantrag : Option Tag) :
+def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) (zustellungBeschluss rechtskraft : Option Tag) (antrag : Option Antrag68) :
     Ende68 :=
   match art with
   | .andere => .nichtErfasst
@@ -372,9 +387,10 @@ def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) 
     let urspruenglich := tagesfristEnde k beginn tage
     match zustellungBeschluss with
     | none =>
-      match enthebungsantrag with
-      | some a => if a ≤ urspruenglich then .offenUnterbrechungDurchEnthebungsantrag else .am urspruenglich
-      | none => .am urspruenglich
+      match art, antrag with
+      | .rechtsmittelGegenAndereEntscheidung, some (.enthebungBeimGericht a) =>
+        if a ≤ urspruenglich then .offenUnterbrechungDurchEnthebungsantrag else .am urspruenglich
+      | _, _ => .am urspruenglich
     | some z =>
       if urspruenglich < z then .am urspruenglich
       else match rechtskraft with
@@ -391,9 +407,9 @@ theorem abs62_beispiele :
 
 /-- § 62 Abs 2 Satz 1: Ergänzung nur bei nicht hinreichender Sicherheit und ohne unbestrittenen deckenden Teil. -/
 theorem ergaenzung_beispiele :
-    ergaenzungBeantragbar .nein false = .ja ∧ ergaenzungBeantragbar .ja false = .nein ∧
-    ergaenzungBeantragbar .nein true = .nein ∧ ergaenzungBeantragbar .offen false = .offen ∧
-    ergaenzungBeantragbar .offen true = .nein := by decide
+    ergaenzungBeantragbar .nein false = .besteht ∧ ergaenzungBeantragbar .ja false = .nichtGeregelt ∧
+    ergaenzungBeantragbar .nein true = .ausgeschlossen ∧ ergaenzungBeantragbar .offen false = .offen ∧
+    ergaenzungBeantragbar .offen true = .ausgeschlossen := by decide
 
 /-- Ein Antrag nach § 64a. -/
 def antrag : Antrag64a := ⟨true, true, true, [.gebuehrenbefreiung]⟩
@@ -426,8 +442,8 @@ theorem antrag65_beispiele :
 /-- § 65 Abs 2: Das Prozessgericht erster Instanz entscheidet immer; der Beschluss geht dem Gegner nicht vor der Klage zu. -/
 theorem abs65_2_beispiele :
     entscheidendeInstanz = .erste ∧
-    beschlussZustellbarAnGegner 5 (some 5) = true ∧ beschlussZustellbarAnGegner 6 (some 5) = true ∧
-    beschlussZustellbarAnGegner 4 (some 5) = false ∧ beschlussZustellbarAnGegner 4 none = false := by decide
+    zustellungAnGegnerNach65 5 (some 5) = none ∧ zustellungAnGegnerNach65 6 (some 5) = none ∧
+    zustellungAnGegnerNach65 4 (some 5) = some false ∧ zustellungAnGegnerNach65 4 none = some false := by decide
 
 /-- § 67 Satz 1: Die Kammer folgt dem Sitz des Prozessgerichts. -/
 theorem kammer_folgt_sitz (f : Nat → Nat) (sitz : Nat) : zustaendigeKammer true sitz f = some (f sitz) := rfl
@@ -476,12 +492,13 @@ theorem abs68_2_beispiele :
 
 /-- § 68 Abs 3 und 4 Satz 1: Alle Ausgänge. -/
 theorem abs68_3_4_beispiele :
-    aufforderungZulaessig true = .ja ∧ aufforderungZulaessig false = .offen ∧
+    aufforderungZulaessig true = .besteht ∧ aufforderungZulaessig false = .nichtGeregelt ∧
     anwaltBleibtBefugt true false = some true ∧ anwaltBleibtBefugt true true = none ∧ anwaltBleibtBefugt false false = none := by decide
 
 /-- § 68 Abs 4 Satz 2 und 3: Berufungsfrist 4 Wochen (28 Tage) ab Montag, 2. 11. 2026: Ende Montag, 30. 11. Zustellung des Beschlusses am
 10. 11.: Frist unterbrochen, kein Ende; Rechtskraft am 20. 11. (Freitag): neue Frist bis Freitag, 18. 12. (20. 11. + 28). Andere Fristen sind
-nicht erfasst; ein Enthebungsantrag innerhalb der Frist ohne Beschluss lässt die Unterbrechung offen. -/
+nicht erfasst; ein Enthebungsantrag bei Gericht innerhalb der Rechtsmittelfrist ohne Beschluss lässt die Unterbrechung offen, Umbestellung bei
+der Kammer, Entziehungsantrag und Klagebeantwortung unterbrechen nicht. -/
 theorem frist68_beispiele :
     fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none none = .am (tagNr 2026 11 30) ∧
     fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) none none = .unterbrochen ∧
@@ -490,11 +507,17 @@ theorem frist68_beispiele :
     fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 (some (tagNr 2026 11 30)) none none = .unterbrochen ∧
     fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 (some (tagNr 2026 12 1)) none none = .am (tagNr 2026 11 30) ∧
     fristEnde68 kalender2026 .andere (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) none none = .nichtErfasst ∧
-    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (tagNr 2026 11 20)) =
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (.enthebungBeimGericht (tagNr 2026 11 20))) =
       .offenUnterbrechungDurchEnthebungsantrag ∧
-    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (tagNr 2026 11 30)) =
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (.enthebungBeimGericht (tagNr 2026 11 30))) =
       .offenUnterbrechungDurchEnthebungsantrag ∧
-    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (tagNr 2026 12 1)) =
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (.enthebungBeimGericht (tagNr 2026 12 1))) =
+      .am (tagNr 2026 11 30) ∧
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (.umbestellungBeiKammer (tagNr 2026 11 20))) =
+      .am (tagNr 2026 11 30) ∧
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (.entziehung (tagNr 2026 11 20))) =
+      .am (tagNr 2026 11 30) ∧
+    fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 none none (some (.enthebungBeimGericht (tagNr 2026 11 20))) =
       .am (tagNr 2026 11 30) := by decide
 
 /-- § 68 Abs 4 Satz 3: Die volle Frist beginnt neu; ein Ende auf einem Sonntag rückt auf den Montag (Rechtskraft am 22. 11. 2026, 28 Tage
@@ -506,7 +529,7 @@ theorem frist68_verschoben :
 /-- § 68 Abs 4 Satz 3: Läuft die Frist bei der Zustellung noch, beginnt sie mit der Rechtskraft von neuem, unabhängig vom ursprünglichen
 Beginn. -/
 theorem frist68_neubeginn_ab_rechtskraft (k : Fristkalender) (a : Frist68) (ha : a ≠ .andere) (b : Tag) (n : Nat) (z r : Tag)
-    (h : tagesfristEnde k b n ≥ z) (e : Option Tag) :
+    (h : tagesfristEnde k b n ≥ z) (e : Option Antrag68) :
     fristEnde68 k a b n (some z) (some r) e = .am (tagesfristEnde k r n) := by
   have h' : ¬ tagesfristEnde k b n < z := Nat.not_lt.mpr h
   cases a

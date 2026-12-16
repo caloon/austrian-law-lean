@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Verzugszinsen auf Prozesskosten und Anfechtung der Kostenentscheidung (§§ 54a, 55 ZPO)
@@ -41,12 +42,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 54a (6 Tr
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Beträge in Cent; der Zinssatz ist als Promille je Jahr Eingabe, das Jahr hat 365 Tage, Zinsen werden abgerundet.
 * Zeitpunkte sind Tage seit einem Bezugstag; die Tage zählen ab dem Tag der Entscheidung einschließlich (Annahme, in `zinstage` entschieden; der Text sagt „ab dem Datum der Kostenentscheidung“ und lässt offen, ob der Tag selbst zählt).
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 33 Mutanten, 28 gültig, 27 getötet, 1 überlebt, 5 ungültig. Der Überlebende vertauscht `promille` und `tage` in `zinsenBetrag` (das Produkt ist gleich). `zinsbetrag_ohne_kosten` hat keinen brechenden Mutanten; Handmutant `(kosten + 1) * …` getötet.
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 30 Mutanten, 24 gültig, 23 getötet, 1 überlebt, 6 ungültig. Der Überlebende vertauscht `promille` und `tage` in `zinsenBetrag` (das Produkt ist gleich). `zinsbetrag_ohne_kosten` hat keinen brechenden Mutanten; Handmutant `(kosten + 1) * …` getötet. `verzugszinsenGeschuldet` liefert `Ausgang` (Zahlung vor der Vollstreckbarkeit: `nichtGeregelt`), gebunden durch `zinsen_grenzen`.
 
 ## Nicht modelliert
 
@@ -60,18 +62,20 @@ namespace AustrianLawLean.ZPO.Kostenzinsen54a
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 54a: Verzugszinsen auf den Kostenbetrag -/
 
 /-- **§ 54a Abs 1 Satz 1:** Wird der zugesprochene Kostenbetrag nicht vor Eintritt der Vollstreckbarkeit der Entscheidung über die
-Ersatzpflicht gezahlt, schuldet die ersatzpflichtige Partei Verzugszinsen. Wurde vor dem Eintritt gezahlt, entstehen keine (`nein`);
-nach dem Eintritt oder gar nicht, schuldet sie sie (`ja`); am Tag des Eintritts selbst sagt der Text nicht, ob die Zahlung noch „vor“
-Eintritt der Vollstreckbarkeit liegt (`offen`; Tagesgenauigkeit). `zahlung = none`: noch nicht gezahlt.
+Ersatzpflicht gezahlt, schuldet die ersatzpflichtige Partei Verzugszinsen. Nach dem Eintritt oder gar nicht gezahlt: sie schuldet sie
+(`besteht`). Wurde vor dem Eintritt gezahlt, knüpft der Satz keine Rechtsfolge an (`nichtGeregelt`; es ist kein Umkehrschluss auf „keine
+Zinsen“ gezogen); am Tag des Eintritts selbst sagt der Text nicht, ob die Zahlung noch „vor“ Eintritt der Vollstreckbarkeit liegt
+(`offen`; Tagesgenauigkeit). `zahlung = none`: noch nicht gezahlt.
 @key p54a/abs1/satz1 -/
-def verzugszinsenGeschuldet (vollstreckbarAb : Tag) (zahlung : Option Tag) : Wertung :=
+def verzugszinsenGeschuldet (vollstreckbarAb : Tag) (zahlung : Option Tag) : Ausgang :=
   match zahlung with
-  | none => .ja
-  | some z => if z < vollstreckbarAb then .nein else if z = vollstreckbarAb then .offen else .ja
+  | none => .besteht
+  | some z => if z < vollstreckbarAb then .nichtGeregelt else if z = vollstreckbarAb then .offen else .besteht
 
 /-- **§ 54a Abs 1 Satz 1:** Die Zinsen laufen vom Datum der Kostenentscheidung an: Anzahl der Tage von der Kostenentscheidung bis zum
 Zahltag (der Tag der Entscheidung zählt als erster Zinstag; Annahme, der Text sagt nur „ab dem Datum“). -/
@@ -80,10 +84,10 @@ def zinstage (kostenentscheidung zahltag : Tag) : Nat := zahltag + 1 - kostenent
 /-- Der Zinsbetrag in Cent bei einem Satz von `promille` je Jahr (gesetzlicher Satz als Eingabe, ein Jahr zu 365 Tagen, abgerundet). -/
 def zinsbetrag (kosten promille tage : Nat) : Nat := kosten * promille * tage / 365000
 
-/-- Der Zinsbetrag, wenn die Zinsen geschuldet sind (`ja`); sonst keine Zahl (`none`: nicht geschuldet oder offen). -/
+/-- Der Zinsbetrag, wenn die Zinsen geschuldet sind (`besteht`); sonst keine Zahl (`none`: nicht geregelt oder offen). -/
 def zinsenBetrag (vollstreckbarAb kostenentscheidung zahltag : Tag) (kosten promille : Nat) : Option Nat :=
   match verzugszinsenGeschuldet vollstreckbarAb (some zahltag) with
-  | .ja => some (zinsbetrag kosten promille (zinstage kostenentscheidung zahltag))
+  | .besteht => some (zinsbetrag kosten promille (zinstage kostenentscheidung zahltag))
   | _ => none
 
 /-- **§ 54a Abs 1 Satz 2:** Die Zinsen bedürfen keines Ausspruchs in der Kostenentscheidung.
@@ -114,11 +118,11 @@ def anfechtungswegKostenpunkt (urteilErsterInstanzOderBerufungsgericht hauptsach
 
 /-! ## Sätze -/
 
-/-- § 54a Abs 1 Satz 1, beidseitig: Vollstreckbar ab Tag 100: Zahlung am Tag 99 keine Zinsen, am Tag 100 offen, am Tag 101 und ohne Zahlung
+/-- § 54a Abs 1 Satz 1, beidseitig: Vollstreckbar ab Tag 100: Zahlung am Tag 99 nicht geregelt, am Tag 100 offen, am Tag 101 und ohne Zahlung
 Zinsen. -/
 theorem zinsen_grenzen :
-    verzugszinsenGeschuldet 100 (some 99) = .nein ∧ verzugszinsenGeschuldet 100 (some 100) = .offen ∧
-    verzugszinsenGeschuldet 100 (some 101) = .ja ∧ verzugszinsenGeschuldet 100 none = .ja := by decide
+    verzugszinsenGeschuldet 100 (some 99) = .nichtGeregelt ∧ verzugszinsenGeschuldet 100 (some 100) = .offen ∧
+    verzugszinsenGeschuldet 100 (some 101) = .besteht ∧ verzugszinsenGeschuldet 100 none = .besteht := by decide
 
 /-- § 54a Abs 1 Satz 1: Zinsbetrag: 1 000 Euro Kosten, 4 % im Jahr (40 Promille), Entscheidung Tag 10, Zahlung Tag 130 (121 Zinstage):
 1 326 Cent; vor der Vollstreckbarkeit gezahlt oder am Tag des Eintritts (offen): keine Zahl. -/

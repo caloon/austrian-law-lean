@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Kostenentscheidung: Verspätung, Rechtsmittel, Aufhebung, Vorbehalt, Betrag, Kostenverzeichnis (§§ 48, 50 bis 54 ZPO)
@@ -66,7 +67,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 * § 52, OGH **RS0129365** (`ECLI:AT:OGH0002:2014:RS0129365`, 1Ob44/14y; 2Ob33/15i; 1Ob190/15w; 7Ob118/16b; 1Ob137/16b; 1Ob163/16a; 2Ob129/16h; 1Ob110/17h; 1Ob121/17a; 5Ob34/18p; 5Ob79/18f; 5Ob84/18s; 6Ob112/18s; 4Ob175/18s; 6Ob11/19i; 5Ob196/19p; 2Ob120/20s; 5Ob202/20x; 2Ob22/22g; 6Ob46/22s; 6Ob67/22d; 2Ob81/22h; 2Ob47/23k; 1Ob36/23k; 4Ob2/24h; 7Ob25/24p; 8Ob64/23d; 6Ob92/24h; 6Ob148/24v; 2Ob101/24b; 2Ob195/24a; 2Ob179/24y; 10Ob59/24k; 3Ob45/25a; 8Ob141/24d; 5Ob196/24w; 1Ob93/25w; 5Ob72/26p; 2026-10-01): »Der in erster Instanz ausgesprochene Kostenvorbehalt nach § 52 Abs 1 ZPO erfasst nur die vom Prozesserfolg in der Hauptsache abhängigen Kosten und steht der Kostenentscheidung im Zwischenstreit nicht entgegen. Dass sich § 52 Abs 3 ZPO nur auf die mit der Entscheidung in der Sache selbst verknüpften Kostenentscheidungen bezieht, ergibt sich schon aus § 52 Abs 1 letzter Satz ZPO, zu dem die Gesetzesmaterialien (ErläutRV 981 BlgNR 24. GP 81) ausdrücklich ausführen, von der Entscheidung in der Hauptsache unabhängige Kostenentscheidungen sollen (wie bisher) sogleich gefällt werden.« Einordnung: zu § 52 Abs 1 und 3: der Kostenvorbehalt erfasst nur die vom Prozesserfolg abhängigen Kosten und steht der Kostenentscheidung im Zwischenstreit nicht entgegen; nicht modelliert.
 * § 52, OGH **RS0129336** (`ECLI:AT:OGH0002:2014:RS0129336`, 6Ob133/13x; 2Ob35/16k; 2Ob175/17z; 6Ob235/18d; 8Ob55/19z; 10Ob33/20f; 6Ob129/21w; 6Ob67/22d; 8Ob42/22t; 1Ob52/24i; 2Ob47/24m; 5Ob55/24k; 1Ob83/25z; 4Ob75/25w; 9ObA13/26s; 2026-09-30): »Hat das Erstgericht von der ihm zur Verfügung stehenden Möglichkeit eines Kostenvorbehalts keinen Gebrauch gemacht, wohl aber das Berufungsgericht sowohl hinsichtlich der Kosten des Verfahrens erster Instanz als auch hinsichtlich der Kosten des Berufungsverfahrens, ist daran auch der Oberste Gerichtshof gebunden. Nach § 52 Abs 3 ZPO hat das Erstgericht die Kosten des Rechtsmittelverfahrens zu bestimmen.« Einordnung: zu § 52 Abs 3: Bindung des Obersten Gerichtshofs an den Kostenvorbehalt des Berufungsgerichts; nicht modelliert.
 * § 52, OGH **RS0035964** (`ECLI:AT:OGH0002:1980:RS0035964`, 3Ob596/79; 3Ob7/91; 8Ob84/08y; 3Ob207/25z; 3Ob196/25g; 2026-03-25): »Eine Kostenteilung kommt im Falle eines teilweise erfolgreichen einseitigen Rechtsmittels nicht in Betracht, denn der § 43 Abs 1 ZPO findet nur Anwendung, wenn beiden Parteien Kosten aufgelaufen sind und beide teilweise obsiegt haben.« Einordnung: zu § 52/§ 43 Abs 1: keine Kostenteilung bei teilweise erfolgreichem einseitigem Rechtsmittel; nicht modelliert (siehe `Kosten`).
-* § 54, OGH **RS0036034** (`ECLI:AT:OGH0002:1977:RS0036034`, 8Ob121/77; 2Ob88/82; 1Ob575/80; 6Ob256/06z; 1Ob70/07m; 10ObS8/12t; 18ONc1/18v; 3Ob76/26m; 2026-06-02): »Werden die Kosten der Revisionsbeantwortung nicht schon in der Rechtsmittelschrift verzeichnet, können die nicht verzeichneten Kosten - ohne dass eine Revisionsverhandlung stattfindet - nicht nachträglich geltend gemacht werden.« Einordnung: zu § 54 Abs 1: nicht verzeichnete Kosten der Revisionsbeantwortung können ohne Revisionsverhandlung nicht nachträglich geltend gemacht werden (`ersatzanspruchBleibt`).
+* § 54, OGH **RS0036034** (`ECLI:AT:OGH0002:1977:RS0036034`, 8Ob121/77; 2Ob88/82; 1Ob575/80; 6Ob256/06z; 1Ob70/07m; 10ObS8/12t; 18ONc1/18v; 3Ob76/26m; 2026-06-02): »Werden die Kosten der Revisionsbeantwortung nicht schon in der Rechtsmittelschrift verzeichnet, können die nicht verzeichneten Kosten - ohne dass eine Revisionsverhandlung stattfindet - nicht nachträglich geltend gemacht werden.« Einordnung: zu § 54 Abs 1: nicht verzeichnete Kosten der Revisionsbeantwortung können ohne Revisionsverhandlung nicht nachträglich geltend gemacht werden (`ersatzanspruchNach54`).
 * § 54, OGH **RS0036076** (`ECLI:AT:OGH0002:1954:RS0036076`, 1Ob585/52; 1Ob415/54; 4Ob119/54; 3Ob739/54; 2Ob265/56; 4Ob320/66; 4Ob553/68; 4Ob509/79; 8Ob125/79; 4Ob303/81; 4Ob83/85 (4Ob84/85); 4Ob619/88; 8ObA263/97k; 1Ob332/97y; 1Ob190/97s; 10ObS61/02x; 8ObS16/03s; 8Ob66/09b; 8Ob67/13f; 4Ob236/22t; 5Ob8/26a; 2026-03-12): »Ergänzungsanträge nach § 54 Abs 2 ZPO sind ausschließlich von der ersten Instanz zu erledigen.« Einordnung: § 54 Abs 2: Ergänzungsanträge erledigt ausschließlich die erste Instanz (nicht modelliert; `entscheider` bildet nur Abs 2 Satz 4 ab).
 * § 54, OGH **RS0127127** (`ECLI:AT:OGH0002:2011:RS0127127`, 5Ob115/11i; 2Ob56/23h; 2Ob184/25k; 2026-01-20): »§ 54 Abs 1a ZPO ist im außerstreitigen Verfahren nach dem MRG nicht anzuwenden.« Einordnung: § 54 Abs 1a gilt im außerstreitigen Verfahren nach dem MRG nicht; das Modell beschränkt sich auf das Zivilprozessverfahren.
 * § 54, OGH **RS0036070** (`ECLI:AT:OGH0002:1966:RS0036070`, 8Ob299/66; 5Ob66/68; 5Ob110/68; 1Ob274/70 (1Ob275/70); 1Ob184/74; 10Ob49/13y; 6Ob211/16x; 2Ob92/18w; 2Ob153/19t; 2Ob186/21y; 7Ob126/23i; 6Ob178/24f; 2025-06-04): »Vorprozessuale Kosten können nur zuerkannt werden, wenn sie in das Kostenverzeichnis aufgenommen werden, es sei denn, dass die Akzessorietät dieses Anspruches, etwa weil der Hauptanspruch vor Erhebung der Klage befriedigt wurde, nicht gegeben ist.« Einordnung: vorprozessuale Kosten nur, wenn im Kostenverzeichnis (zu § 54 Abs 1); nicht modelliert.
@@ -94,7 +95,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 **Wortlautfragen:**
 
 * **Welche Fristen § 126 Abs 2 ZPO verschiebt:** Die Notfristen des § 54 (14 Tage, vier Wochen) sind Fristen, bis zu deren Ende eine Handlung vorzunehmen ist; das Modell wendet `Regel.zpo126` an (Samstag, Sonntag, Feiertag, Karfreitag; der 24. Dezember zählt nicht). Eine Rückwärts- oder Höchstfrist kommt in diesem Modul nicht vor.
-* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner nur die Notfristen im Berufungs-, Revisions-, Rekurs- und Revisionsrekursverfahren. Die Fristen des § 54 Abs 1a und Abs 2 laufen in der Regel vor dem Gericht, das das Kostenverzeichnis prüft; ob sie im Rechtsmittelverfahren Notfristen im Sinn des § 222 sind, sagt § 54 nicht. Das Modell rechnet ohne Hemmung (`einwendungsfristEnde`, `ergaenzungsfristEnde`).
+* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner nur die Notfristen im Berufungs- und Revisionsverfahren sowie im Rekurs- und Revisionsrekursverfahren (Satz 2: die Notfrist wird um die Dauer oder den noch übrigen Teil verlängert); Abs 2 nimmt Berufung und Revision gegen Versäumungs- und Anerkenntnisurteile (Satz 1) und bestimmte Verfahren (Satz 2 Z 1 bis 10) aus. Die Fristen des § 54 Abs 1a und Abs 2 laufen in der Regel vor dem Gericht, das das Kostenverzeichnis prüft; ob sie im Rechtsmittelverfahren Notfristen im Sinn des § 222 sind, sagt § 54 nicht. Das Modell rechnet ohne Hemmung (`einwendungsfristEnde`, `ergaenzungsfristEnde`).
 * **Wann die Frist des § 54 Abs 2 Satz 3 bei einer Zahlungspflicht beginnt:** Der Wortlaut („wenn … zahlenmäßig bekanntgegeben und wenn sie fällig oder wenn sie vorher gezahlt wird“) lässt sich so lesen: bekanntgegeben und (fällig oder vorher gezahlt); das Modell nimmt den späteren Tag aus der Bekanntgabe und dem früheren von Fälligkeit und Zahlung (`fristbeginn_beispiele`). Die Lesart ist eine eigene; der Text nennt nur die Bedingungen.
 * **Die Zeiten des § 54 Abs 1:** „vor Schluss der … Verhandlung“ lässt offen, ob der Schlusstag selbst noch zählt; das Modell lässt die Übergabe bis einschließlich dieses Tages zu (`uebergabe_grenzen`).
 * **Satz 1 und 2 des § 54 Abs 1 im RIS-Text** sind durch die Abkürzung „§.“ an der Stelle des Verweises auf § 52 künstlich geteilt; beide Sätze gelten für dieselbe Übergabepflicht.
@@ -111,6 +112,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 
 **Annahmen:**
 
+* Kodierung „Norm schweigt“ (einheitlich in diesem Paket): `Option.none` bei `Option`-Ergebnissen, `Ausgang.nichtGeregelt` bei `Ausgang`-Ergebnissen; „nur“-Bedingungen sind notwendig (fehlt die Bedingung: `some false` bzw. `ausgeschlossen`, ist sie erfüllt: `none` bzw. `nichtGeregelt`, kein Umkehrschluss). `Wertung.offen` bedeutet nur eine ungeklärte Wertung oder streitige Lesart, nie Schweigen.
 * Zeitpunkte sind Tage seit einem Bezugstag (`AVG.Fristen.Tag`), Feiertage kommen aus `Grundlagen.Fristende.kalender2026` (2026 und 2027); die Verschiebung nach § 126 Abs 2 ZPO gilt nur für Fristen, bis zu deren Ende etwas vorzunehmen ist.
 * Beträge in ganzen Cent. Die Schätzung nach § 273 ist Eingabe (`schaetzung`).
 * Eine Wertung (Verschulden, Zweckmäßigkeit des Vorbehalts, unverhältnismäßiger Aufwand) ist Eingabe ohne Voreinstellung; die Entscheidung des Gerichts im Ermessen („kann“) ist nicht modelliert, das Ergebnis ist die Ermächtigung.
@@ -118,7 +120,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach der Überarbeitung): 113 Mutanten, 95 gültig, 94 getötet, 1 überlebt, 18 ungültig. Der Überlebende vertauscht in `einwendungsfristEnde` Ereignis und Tage (die Summe ist gleich). `ersatzbetrag_beispiele`, `festgestellter_betrag_geht_vor` und `entstehung_beispiele` haben keinen brechenden Mutanten, weil `ersatzbetrag48`, `betragFestzustellen` und `entstehungstag` keinen gültigen haben; Handmutanten (`schaetzung` statt `b`; `=` statt `≠`; `begruendung` statt `zahlung`) sind getötet. Die Mutation von `sonstigerBeschluss` zu `zahlungsbefehl` in `kostenentscheidung` wird nach den zwei Fällen in `kostenentscheidung_beispiele` getötet.
+`tools/mutiere.py` (Lauf nach der Zweitlesung): 118 Mutanten, 100 gültig, 99 getötet, 1 überlebt, 18 ungültig. Der Überlebende vertauscht in `einwendungsfristEnde` Ereignis und Tage (gleiche Summe). `ersatzbetrag_beispiele`, `festgestellter_betrag_geht_vor` und `entstehung_beispiele` haben keinen brechenden Mutanten, weil `ersatzbetrag48`, `betragFestzustellen` und `entstehungstag` keinen gültigen haben; Handmutanten sind getötet. Die Rückgaben `ersatzanspruchNach54` (`some false` bei Verlust, sonst `none`), `kostenerkenntnisNach52` und `ermaechtigtZuspruch` (`Ausgang`) sind durch ihre Beispielsätze gebunden.
 
 ## Nicht modelliert
 
@@ -132,6 +134,7 @@ namespace AustrianLawLean.ZPO.Kostenentscheidung48
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Kosten (Kostenfolge)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
@@ -150,12 +153,12 @@ inductive Anlass48 where
 
 /-- **§ 48 Abs 1 Satz 1:** Wurden der Partei durch einen der beiden Anlässe Kosten verursacht (`kostenVerursacht`), kann ihr das Gericht
 auf Antrag oder von Amts wegen den Ersatz dieser Kosten unabhängig vom Ausgang des Rechtsstreits zusprechen: Das Ergebnis ist die
-Ermächtigung (`ja`, Ermessen), kein Zwang; für einen anderen Anlass trifft der Satz keine Aussage (`offen`).
+Ermächtigung (`besteht`, Ermessen), kein Zwang; wurden keine Kosten verursacht oder liegt ein anderer Anlass vor, trifft der Satz keine Aussage (`nichtGeregelt`).
 @key p48/abs1/satz1 -/
-def ermaechtigtZuspruch (anlass : Anlass48) (kostenVerursacht : Bool) : Wertung :=
+def ermaechtigtZuspruch (anlass : Anlass48) (kostenVerursacht : Bool) : Ausgang :=
   match anlass with
-  | .sonstiger => .offen
-  | _ => Wertung.ofBool kostenVerursacht
+  | .sonstiger => .nichtGeregelt
+  | _ => if kostenVerursacht then .besteht else .nichtGeregelt
 
 /-- **§ 48 Abs 1 Satz 2:** Ist nicht oder nur mit unverhältnismäßigen Schwierigkeiten festzustellen, welche Kosten verursacht wurden
 oder wie hoch sie sind, bestimmt sich der Ersatzbetrag in sinngemäßer Anwendung des § 273 (freie Überzeugung des Gerichts, `schaetzung`);
@@ -328,7 +331,7 @@ def vorbehaltZulaessig (e : Entscheidung52) : Vorbehalt52 :=
 Ausgang der Hauptsache unabhängig ist: Ist sie abhängig, kann nicht erkannt werden (`some false`); ist sie unabhängig, sagt der Satz nicht,
 dass erkannt werden kann (`none`), ebenso wenig für Entscheidungen, die kein sonstiger Beschluss sind (`none`).
 @key p52/abs1/satz3 -/
-def kannUeberKostenErkennen (sonstigerBeschluss kostenpflichtUnabhaengigVomAusgang : Bool) : Option Bool :=
+def kostenerkenntnisNach52 (sonstigerBeschluss kostenpflichtUnabhaengigVomAusgang : Bool) : Option Bool :=
   if sonstigerBeschluss && !kostenpflichtUnabhaengigVomAusgang then some false else none
 
 /-- Die Kostenentscheidung im Urteil oder erledigenden Beschluss. -/
@@ -426,15 +429,18 @@ inductive Weg54 where
 
 /-- **§ 54 Abs 1:** Das Kostenverzeichnis samt Belegen ist vor Schluss der der Entscheidung unmittelbar vorangehenden Verhandlung,
 bei Beschlussfassung ohne Verhandlung bei der Einvernehmung der Partei oder gleichzeitig mit dem Antrag zu übergeben; bei sonstigem Verlust
-des Ersatzanspruchs (Ergebnis `false`: Verlust). Das Modell lässt die Übergabe bis einschließlich des Schlusstages, des Einvernehmungstages
-oder des Antragstages zu.
+des Ersatzanspruchs: Eine spätere Übergabe führt zum Verlust (`some false`); bei rechtzeitiger Übergabe sagt § 54 nur, dass der Anspruch nicht
+nach § 54 verloren ist, nicht, dass er besteht (`none`). Das Modell rechnet die Übergabe bis einschließlich des Schlusstages, des Einvernehmungstages
+oder des Antragstages als rechtzeitig.
 @key p54/abs1/satz1
 @key p54/abs1/satz2 -/
-def ersatzanspruchBleibt (w : Weg54) (uebergabe : Tag) : Bool :=
-  match w with
-  | .mitVerhandlung s => decide (uebergabe ≤ s)
-  | .ohneVerhandlung (some e) _ => decide (uebergabe ≤ e)
-  | .ohneVerhandlung none a => decide (uebergabe ≤ a)
+def ersatzanspruchNach54 (w : Weg54) (uebergabe : Tag) : Option Bool :=
+  let rechtzeitig :=
+    match w with
+    | .mitVerhandlung s => decide (uebergabe ≤ s)
+    | .ohneVerhandlung (some e) _ => decide (uebergabe ≤ e)
+    | .ohneVerhandlung none a => decide (uebergabe ≤ a)
+  if rechtzeitig then none else some false
 
 /-- **§ 54 Abs 1a Satz 1 und 2:** Das am Schluss der mündlichen Streitverhandlung erster Instanz übergebene Kostenverzeichnis ist
 gleichzeitig dem Gegner auszuhändigen; dieser kann binnen einer Notfrist von 14 Tagen Stellung nehmen. Letzter Tag der Frist nach
@@ -511,12 +517,12 @@ def entscheider (gerichtshof : Bool) : Entscheider54 :=
 
 /-! ## Sätze -/
 
-/-- § 48 Abs 1 Satz 1: Alle Ausgänge: Anlass und Kosten: ja; keine Kosten: nein; sonstiger Anlass: offen. -/
+/-- § 48 Abs 1 Satz 1: Alle Ausgänge: Anlass und Kosten: besteht; keine Kosten oder sonstiger Anlass: nicht geregelt. -/
 theorem ermaechtigt_beispiele :
-    ermaechtigtZuspruch .verspaetetesVorbringenSchuldhaft true = .ja ∧
-    ermaechtigtZuspruch .zwischenfallVerschuldenOderZufallDesGegners true = .ja ∧
-    ermaechtigtZuspruch .zwischenfallVerschuldenOderZufallDesGegners false = .nein ∧
-    ermaechtigtZuspruch .sonstiger true = .offen ∧ ermaechtigtZuspruch .sonstiger false = .offen := by decide
+    ermaechtigtZuspruch .verspaetetesVorbringenSchuldhaft true = .besteht ∧
+    ermaechtigtZuspruch .zwischenfallVerschuldenOderZufallDesGegners true = .besteht ∧
+    ermaechtigtZuspruch .zwischenfallVerschuldenOderZufallDesGegners false = .nichtGeregelt ∧
+    ermaechtigtZuspruch .sonstiger true = .nichtGeregelt ∧ ermaechtigtZuspruch .sonstiger false = .nichtGeregelt := by decide
 
 /-- § 48 Abs 1 Satz 2: Der festgestellte Betrag geht der Schätzung vor. -/
 theorem ersatzbetrag_beispiele :
@@ -591,8 +597,8 @@ theorem kostenentscheidung_beispiele :
     kostenentscheidung ⟨.zahlungsbefehl, true, .ja⟩ true = .jetzt ∧
     kostenentscheidung ⟨.urteil, true, .ja⟩ true ≠ .nichtErfasst ∧
     kostenentscheidung ⟨.sonstigerBeschluss, true, .ja⟩ true = .nichtErfasst ∧
-    kannUeberKostenErkennen true false = some false ∧ kannUeberKostenErkennen true true = none ∧
-    kannUeberKostenErkennen false false = none ∧ kannUeberKostenErkennen false true = none := by decide
+    kostenerkenntnisNach52 true false = some false ∧ kostenerkenntnisNach52 true true = none ∧
+    kostenerkenntnisNach52 false false = none ∧ kostenerkenntnisNach52 false true = none := by decide
 
 /-- § 52 Abs 1 Satz 2, Abs 3, Abs 4 und Abs 5. -/
 theorem abs3_bis_abs5_beispiele :
@@ -613,9 +619,9 @@ theorem betrag_beispiele :
 /-- § 54 Abs 1, beidseitig: Am Schlusstag der Verhandlung ist die Übergabe noch rechtzeitig, am Tag danach nicht; ohne Verhandlung zählt die
 Einvernehmung, sonst der Antrag. -/
 theorem uebergabe_grenzen :
-    ersatzanspruchBleibt (.mitVerhandlung 100) 100 = true ∧ ersatzanspruchBleibt (.mitVerhandlung 100) 101 = false ∧
-    ersatzanspruchBleibt (.ohneVerhandlung (some 90) 95) 90 = true ∧ ersatzanspruchBleibt (.ohneVerhandlung (some 90) 95) 91 = false ∧
-    ersatzanspruchBleibt (.ohneVerhandlung none 95) 95 = true ∧ ersatzanspruchBleibt (.ohneVerhandlung none 95) 96 = false := by decide
+    ersatzanspruchNach54 (.mitVerhandlung 100) 100 = none ∧ ersatzanspruchNach54 (.mitVerhandlung 100) 101 = some false ∧
+    ersatzanspruchNach54 (.ohneVerhandlung (some 90) 95) 90 = none ∧ ersatzanspruchNach54 (.ohneVerhandlung (some 90) 95) 91 = some false ∧
+    ersatzanspruchNach54 (.ohneVerhandlung none 95) 95 = none ∧ ersatzanspruchNach54 (.ohneVerhandlung none 95) 96 = some false := by decide
 
 /-- § 54 Abs 1a Satz 2, beidseitig: Aushändigung am Freitag, 4. 12. 2026: Ende Freitag, 18. 12.; die Stellungnahme am 18. 12. ist rechtzeitig,
 am 19. 12. nicht. Aushändigung am Montag, 7. 12.: Ende Montag, 21. 12. Aushändigung am Donnerstag, 10. 12.: Ende Donnerstag, 24. 12. (der
