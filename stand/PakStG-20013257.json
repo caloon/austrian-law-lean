@@ -29,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/PakStG/Steuer.lean"
+        "AustrianLawLean/PakStG/Steuer.lean",
+        "AustrianLawLean/PakStG/SteuerAllaussagen.lean"
       ],
       "notiz": "Begriffe, Versandhändler (Schwelle 100 Millionen Euro)"
     },
@@ -43,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/PakStG/Steuer.lean"
+        "AustrianLawLean/PakStG/Steuer.lean",
+        "AustrianLawLean/PakStG/SteuerAllaussagen.lean"
       ],
       "notiz": "2 Euro je Paket oder je Bestellung"
     },
@@ -200,7 +202,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Drittlandbestellung.lean",
-        "AustrianLawLean/PakStG/Steuer.lean"
+        "AustrianLawLean/PakStG/Steuer.lean",
+        "AustrianLawLean/PakStG/SteuerAllaussagen.lean"
       ],
       "notiz": "Inkrafttreten 1.10.2026, Anwendung nach Entstehung der Schuld"
     }
