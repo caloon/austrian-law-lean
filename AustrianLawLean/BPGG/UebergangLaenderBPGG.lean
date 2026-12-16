@@ -1,3 +1,5 @@
+import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.BPGG.Uebergang1993BPGG
 import AustrianLawLean.BPGG.UebergangBis1999BPGG
@@ -13,7 +15,7 @@ Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, BPGG (Gesetzesn
 
 Das Modul erfasst die Übergangsbestimmung zur Novelle BGBl. I Nr. 58/2011, mit der die Länder ihre Pflegegeldzuständigkeit zum 1. Jänner 2012 an den Bund abgaben: rechtskräftige Landesentscheidungen gelten als Entscheidungen nach dem BPGG (Abs 1), das zum 31. Dezember 2011 rechtskräftig zuerkannte Landespflegegeld gilt ab 1. Jänner 2012 als Pflegegeld nach dem BPGG in der bisherigen Stufe (Abs 2), das Landesrecht gilt als eingestellt (Abs 3), laufende Verfahren werden nach Landesrecht zu Ende geführt (Abs 4), außerdem Ruhen, stationäre Pflege, Rückforderungs- und Regressansprüche, Vorschüsse und Härtefälle (Abs 5 bis 10). Die Stichtage sind der 31. Dezember 2011 (letzter Tag des Landesrechts) und der 1. Jänner 2012 (Beginn der Bundeszuständigkeit, § 49 Abs 17; siehe `AustrianLawLean.BPGG.InkrafttretenBPGG`).
 
-Die Bausteine kommen aus `AustrianLawLean.BPGG.Uebergang1993BPGG` (`Anordnung`, `Beginn`, `verfahrensstand`), das Verschlechterungsverbot aus `AustrianLawLean.BPGG.UebergangNovellenBPGG`, der Vorschuss aus `AustrianLawLean.BPGG.UebergangBis1999BPGG`. Die Länder sind die Bundesländer aus `AustrianLawLean.Grundlagen.Bundesland`. Verfahrensfristen nach § 24 BPGG kommen nicht vor: Die Stichtage sind Kalendertage des Gesetzes; wie die Landesverfahren ablaufen, bestimmt nach Abs 4 das Landesrecht und wird nicht modelliert.
+Die Bausteine kommen aus `AustrianLawLean.BPGG.Uebergang1993BPGG` (`Anordnung`, `Beginn`, `verfahrensstand`), das Verschlechterungsverbot aus `AustrianLawLean.BPGG.UebergangNovellenBPGG`, der Vorschuss aus `AustrianLawLean.BPGG.UebergangBis1999BPGG`. Die Länder sind die Bundesländer aus `AustrianLawLean.Grundlagen.Bundesland`. Die Stichtage sind Kalendertage des Gesetzes; nur die Antragstellung nach Abs 10 ist mit Parameter `Verfahren` und Kalender auf eine mögliche Fristverschiebung (§ 33 Abs 2 AVG, § 24 BPGG) geprüft; wie die Landesverfahren ablaufen, bestimmt nach Abs 4 das Landesrecht und wird nicht modelliert.
 
 Zitate:
 * **§ 48c BPGG:**
@@ -66,7 +68,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. RS0129038 bestätig
 * **Abschluss am 1. Jänner 2012:** ‚Am 1. Jänner 2012 noch nicht rechtskräftig abgeschlossen‘ lässt die Rechtskraft an diesem Tag offen; das Modell liefert `offen`.
 * **Satz 2 des Abs 4:** ‚Nach rechtskräftiger Erledigung dieser Verfahren sind Abs. 1 bis 3 sinngemäß anzuwenden‘: Das Modell ordnet das nur an, wenn die Erledigung (Abschluss) feststeht und das Verfahren erfasst war.
 * **Ersatz des Aufwands (Abs 4 Satz 5, Abs 8 Satz 2):** Das Modell bildet nur ab, ob die Norm einen Ersatz anordnet, nicht dessen Höhe oder Abwicklung.
-* **Härtefälle (Abs 10):** ‚Bis zu diesem Zeitpunkt gestellt‘ rechnet das Modell einschließlich des 31. Dezember 2011.
+* **Härtefälle (Abs 10):** ‚Bis zu diesem Zeitpunkt gestellt‘ rechnet das Modell einschließlich des 31. Dezember 2011. Der 31. Dezember 2011 war ein Samstag, der 1. Jänner 2012 ein Sonntag: Ist die Antragstellung eine Frist, verschiebt § 33 Abs 2 AVG sie im AVG-Zweig auf Montag, den 2. Jänner 2012; im ASVG-Zweig (§ 24 BPGG) sind die Fristregeln nicht gelesen, ein Antrag nach dem 31. Dezember 2011 ist dort `offen` (`haertefallErfasst`, Parameter `Verfahren` und Kalender). Ob die Norm einen Stichtag oder eine Frist meint, sagt der Wortlaut nicht.
+* **Landesverfahren nach Abs 2 Satz 3:** ‚Sinngemäß‘ lässt offen, ob für Verfahren der Stichtag des § 48b (1. Jänner 2011) oder der 1. Jänner 2012 gilt; `minderungUebergeleitet` liefert für `Bestand.verfahren` deshalb `offen` (bei Rechtsänderung) und trifft nur für rechtskräftig zuerkanntes Pflegegeld eine Aussage.
 * **Tatsachen:** Tag der Rechtskraft, Stufe nach Landesrecht, Bezug im Dezember, Zugehörigkeit zum Personenkreis (§ 3 Abs 1 Z 5 lit c, Z 6 lit c) und Wertungen bringt der Aufrufer mit.
 
 ## Nicht modelliert
@@ -75,7 +78,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. RS0129038 bestätig
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 77 Mutanten, 58 gültig, 58 getötet, 0 überlebt, 19 ungültig (Fehler in einer Definition).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 80 Mutanten, 59 gültig, 59 getötet, 0 überlebt, 21 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: keine (0 von 11). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `nachLandesrechtZuEnde`, `nachErledigungAbs1Bis3`, `erloeschensmonatUebernahme` (Aliase auf Bausteine).
 
 Keine Rechtsauskunft. Siehe README.
@@ -87,6 +90,8 @@ open AustrianLawLean.Grundlagen (Datum Bundesland)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BPGG.Pflegegeld (Stufe)
 open AustrianLawLean.BPGG.Uebergang1993BPGG (Anordnung Beginn Verfahrensstand verfahrensstand)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren)
+open AustrianLawLean.BPGG.Uebergang1993BPGG (beispielKalender antragRechtzeitig)
 open AustrianLawLean.BPGG.UebergangBis1999BPGG (Bestand Zulaessigkeit Vorschusslage vorschuss spaetestensFluessig leistungImErloeschensmonat giltFuerVorschuss)
 open AustrianLawLean.BPGG.UebergangNovellenBPGG (minderung2011)
 
@@ -125,7 +130,9 @@ def giltAlsEntscheidungNachBpgg (rechtskraeftig landesgesetzlich : Bool) (tag : 
 /-- **§ 48c Abs 2 Satz 3:** § 48b Abs 1 bis 4 ist sinngemäß anzuwenden: das Verschlechterungsverbot der Novelle 2011 gilt für das übergeleitete Pflegegeld, auch bei Befristung (RS0129038).
 @key p48c/abs2/satz3 -/
 def minderungUebergeleitet (b : Bestand) (wegenRechtsaenderung : Bool) (wesentlicheVeraenderung : Wertung) : Zulaessigkeit :=
-  minderung2011 b wegenRechtsaenderung wesentlicheVeraenderung
+  match b with
+  | .verfahren _ _ => if wegenRechtsaenderung = false then .nichtErfasst else .offen
+  | _ => minderung2011 b wegenRechtsaenderung wesentlicheVeraenderung
 
 /-- **§ 48c Abs 3:** Das Pflegegeld nach den bisherigen landesgesetzlichen Regelungen gilt mit Ablauf des 31. Dezember 2011 als eingestellt: ab dem 1. Jänner 2012 ist die Einstellung eingetreten.
 @key p48c/abs3 -/
@@ -200,7 +207,7 @@ def vorschussPersonenkreis (personenkreis : Bool) (v : Vorschusslage) : Option N
 
 /-- Der späteste Tag der Zahlbarstellung: 1. Jänner 2012.
 @key p48c/abs9/satz3 -/
-def spaetestensFluessig2012 : Datum := spaetestensFluessig 2011
+def spaetestensFluessigLaender2011 : Datum := spaetestensFluessig 2011
 
 /-- **§ 48c Abs 9 Satz 4:** Alle auf das Pflegegeld anzuwendenden Bestimmungen mit Ausnahme des § 12 gelten auch für die Vorschusszahlung.
 @key p48c/abs9/satz4 -/
@@ -215,13 +222,18 @@ structure Haertefall where
   deriving DecidableEq, Repr
 
 /-- **§ 48c Abs 10:** Auf ein am 31. Dezember 2011 zur Vermeidung einer sozialen Härte geleistetes Pflegegeld und auf Anträge in anhängigen Verfahren, die bis zu diesem Zeitpunkt gestellt werden, sind
-Abs 1 bis 4 sinngemäß anzuwenden; Anträge danach erfasst die Norm nicht.
+Abs 1 bis 4 sinngemäß anzuwenden; Anträge danach erfasst die Norm nicht. Der 31. Dezember 2011 war ein Samstag: Ist die Antragstellung eine Frist, endet sie im AVG-Zweig mit der Verschiebung nach § 33 Abs 2 AVG am
+Montag, dem 2. Jänner 2012; im ASVG-Zweig ist ein Antrag nach dem 31. Dezember 2011 `offen` (§ 24 BPGG).
 @key p48c/abs10 -/
-def haertefallErfasst (h : Haertefall) : Anordnung :=
+def haertefallErfasst (v : Verfahren) (k : AustrianLawLean.AVG.Fristen.Kalender) (h : Haertefall) : Anordnung :=
   if h.geleistetAm31Dezember = true then .angeordnet
   else
     match h.antragAm with
-    | some a => if Datum.le a letzterTagLandesrecht then .angeordnet else .nichtAngeordnet
+    | some a =>
+      match antragRechtzeitig v k letzterTagLandesrecht a with
+      | some true => .angeordnet
+      | some false => .nichtAngeordnet
+      | none => .offen
     | none => .nichtAngeordnet
 
 /-! ## Sätze und Beispiele -/
@@ -244,7 +256,8 @@ theorem fiktion_und_einstellung_grenzen :
 /-- § 48c Abs 2 Satz 3 und RS0129038: Das Verschlechterungsverbot gilt auch für befristetes Pflegegeld, so wie für unbefristetes. -/
 theorem verschlechterungsverbot_auch_befristet :
     minderungUebergeleitet .rechtskraeftigBefristet true .nein = .unzulaessig ∧ minderungUebergeleitet .rechtskraeftigZuerkannt true .nein = .unzulaessig ∧
-    minderungUebergeleitet .rechtskraeftigBefristet true .ja = .bedingungErfuellt := by decide
+    minderungUebergeleitet .rechtskraeftigBefristet true .ja = .bedingungErfuellt ∧
+    minderungUebergeleitet (.verfahren ⟨2011, 6, 1⟩ none) true .nein = .offen ∧ minderungUebergeleitet (.verfahren ⟨2011, 6, 1⟩ none) false .nein = .nichtErfasst := by decide
 
 /-- § 48c Abs 4: Verfahren ohne Abschluss: nach Landesrecht zu Ende zu führen; abgeschlossen vor dem Stichtag: nicht; am Stichtag offen. Nach der Erledigung gelten Abs 1 bis 3 sinngemäß. -/
 theorem laufende_verfahren_grenzen :
@@ -278,11 +291,15 @@ theorem laender_beispiele :
 theorem vorschuss_beispiele :
     erloeschensmonatUebernahme (some 50000) 20000 = 50000 ∧ erloeschensmonatUebernahme none 20000 = 20000 ∧
     vorschussPersonenkreis true ⟨true, true, 50000⟩ = some 50000 ∧ vorschussPersonenkreis false ⟨true, true, 50000⟩ = none ∧
-    spaetestensFluessig2012 = ⟨2012, 1, 1⟩ ∧ giltFuerVorschuss2012 12 = .nichtAngeordnet ∧ giltFuerVorschuss2012 11 = .angeordnet := by decide
+    spaetestensFluessigLaender2011 = ⟨2012, 1, 1⟩ ∧ giltFuerVorschuss2012 12 = .nichtAngeordnet ∧ giltFuerVorschuss2012 11 = .angeordnet := by decide
 
+set_option maxRecDepth 100000 in
 /-- § 48c Abs 10: Härtefall am 31. Dezember 2011 geleistet; Antrag in anhängigem Verfahren bis 31. Dezember 2011; Antrag am 1. Jänner 2012 nicht erfasst. -/
 theorem haertefall_grenzen :
-    haertefallErfasst ⟨true, none⟩ = .angeordnet ∧ haertefallErfasst ⟨false, some ⟨2011, 12, 31⟩⟩ = .angeordnet ∧
-    haertefallErfasst ⟨false, some ⟨2012, 1, 1⟩⟩ = .nichtAngeordnet ∧ haertefallErfasst ⟨false, none⟩ = .nichtAngeordnet := by decide
+    haertefallErfasst .avg beispielKalender ⟨true, none⟩ = .angeordnet ∧ haertefallErfasst .avg beispielKalender ⟨false, some ⟨2011, 12, 31⟩⟩ = .angeordnet ∧
+    haertefallErfasst .avg beispielKalender ⟨false, some ⟨2012, 1, 1⟩⟩ = .angeordnet ∧ haertefallErfasst .avg beispielKalender ⟨false, some ⟨2012, 1, 2⟩⟩ = .angeordnet ∧
+    haertefallErfasst .avg beispielKalender ⟨false, some ⟨2012, 1, 3⟩⟩ = .nichtAngeordnet ∧ haertefallErfasst .avg beispielKalender ⟨false, none⟩ = .nichtAngeordnet ∧
+    haertefallErfasst .asvg beispielKalender ⟨false, some ⟨2011, 12, 31⟩⟩ = .angeordnet ∧ haertefallErfasst .asvg beispielKalender ⟨false, some ⟨2012, 1, 1⟩⟩ = .offen ∧
+    haertefallErfasst .asvg beispielKalender ⟨true, none⟩ = .angeordnet := by decide
 
 end AustrianLawLean.BPGG.UebergangLaenderBPGG

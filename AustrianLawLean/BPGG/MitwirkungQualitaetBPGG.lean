@@ -1,3 +1,4 @@
+import AustrianLawLean.BPGG.InkrafttretenBPGG
 import AustrianLawLean.BPGG.Uebergang1993BPGG
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
@@ -141,7 +142,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 * **Kein ‚nein‘ aus Schweigen (`reisekosten_beispiele`, `mitwirkung_beispiele`):** Fehlt eine Voraussetzung (keine schriftliche Aufforderung, kein begründetes Ersuchen), liefert das Modell `nichtAngeordnet`: Die Norm ordnet dann nichts an, verneint aber auch nichts.
 * **Begleitperson (`reisekosten_beispiele`):** Nur wenn die Aufforderung schriftlich war und die Begleitperson notwendig ist (Wertung, offen bleibt offen).
 * **Zwei Datenkataloge wachsen (`statistik_praefix`):** Die 16 Datenarten des § 33 Abs 2 gelten immer, Z 17 und Z 18 kommen mit der Novelle 2026 dazu und ändern die ersten sechzehn nicht.
-* **Löschfrist am 15. Jahrestag (`loeschfrist_grenzen`):** Der 1. März 2020 gibt den 1. März 2035; am Tag davor besteht keine Löschpflicht, am Jahrestag und danach schon; fehlt die Erforderlichkeit, sofort.
+* **Löschfrist am 15. Jahrestag (`loeschfrist_grenzen`):** Der 1. März 2020 gibt den 1. März 2035, der 29. Februar 2020 den 28. Februar 2035 (kein 29. Februar im Zieljahr); am Tag davor besteht keine Löschpflicht, am Jahrestag und danach schon; fehlt die Erforderlichkeit, sofort.
 * **Zuständigkeit der SVS nur für Z 1, 2 und 5 (`qualitaet_beispiele`):** Für Z 3 und Z 4 ordnet § 33a Abs 5 nichts an (nicht ‚verboten‘).
 * **Weigerung (`folgen_beispiele`):** Die Folgen gelten für die Dauer der Weigerung einschließlich ihres ersten und letzten Tages.
 
@@ -152,7 +153,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 * **Löschfrist (§ 33 Abs 6a):** ‚Spätestens nach 15 Jahren‘ wird als Löschpflicht ab dem Jahrestag der Übermittlung gelesen (`plusJahre`). Ob die Pflicht schon am Jahrestag oder erst am Tag danach eintritt, sagt der Wortlaut nicht; das Modell nimmt den Jahrestag.
 * **‚Auf Verlangen‘ und ‚begründetes Ersuchen‘:** Ob ein Verlangen oder ein begründetes Ersuchen vorliegt, ist eine Tatsache des Aufrufers.
 * **Zweckmäßigkeit (§ 33 Abs 3), Notwendigkeit der Begleitperson (§ 30), Hinweise auf Unterversorgung (§ 33b Abs 2 Satz 2), Möglichkeit der Einbeziehung (§ 33a Abs 1 Satz 3):** Wertungen des Aufrufers.
-* **Datenarten:** Die Listen enthalten Kurzbezeichnungen, nicht den Wortlaut; er steht in den Zitaten.
+* **Datenarten:** Die Listen geben die Datenarten im Wortlaut der Ziffern oder Litera wieder (ohne Satzzeichen am Ende); jedes Element steht in der Doku-Kommentarzeile in ‚…‘ und wird dort von `tools/zitate.py` gegen den RIS-Text geprüft. Die Sätze prüfen Längen, Anfang, Ende und die Fassung je Tag; kein Satz vergleicht jede Liste elementweise ein zweites Mal.
+* **Fassungsstand der Novelle BGBl. I Nr. 32/2026 (§ 49 Abs 40):** Datiert sind nur Z 17 und Z 18 des § 33 Abs 2 und Z 9 des § 33 Abs 6a (`statistikDaten`, `planungsDaten`, über `statistikZ17Z18Gelten`: Tag nach der Kundmachung; ohne Kundmachungstag `none`). Die übrigen von Abs 40 genannten Stellen (§ 32, § 33 Abs 1, 7 und 8, § 33a Abs 3a, 4 und 5) sind nicht datiert: Das Modell gibt dort immer die heutige Fassung wieder. § 33 Abs 2 gilt erst ab dem 1. Juli 2012 (§ 49 Abs 16 Z 4); davor liefert `statistikDaten` die leere Liste.
+* **Löschfrist (§ 33 Abs 6a):** Keine Verfahrensfrist und keine Frist zur Vornahme einer Prozesshandlung, daher keine Verschiebung nach § 33 Abs 2 AVG; die Löschfrist ist eine materielle Frist ab der Übermittlung (`plusJahre`, ohne Fristverschiebung).
 * **Ersatz ‚nach den beim Entscheidungsträger anzuwendenden Bestimmungen‘ (§ 30):** Was dort gilt, steht außerhalb des Gesetzes; das Modell wählt nur zwischen diesen Bestimmungen und dem subsidiären § 37 PG 1965.
 * **Zuständigkeitsziffern:** Die Ziffern des § 22 Abs 1 bringt der Aufrufer als Zahl mit.
 * **Tatsachen:** Alle Tage, Zahlen und Zuständigkeiten bringt der Aufrufer mit.
@@ -166,8 +169,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 126 Mutanten, 124 gültig, 124 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
-* Sätze ohne brechenden Mutanten: `information_beispiele` (prüft `informationspflicht`, `auskunftspflicht`, `zutrittZuGewaehren`; deren Definitionen sind Musterzuordnungen über Konstruktoren oder Aliase auf `ausWertung`, jeder Mutant ist ein Typ- oder Musterfehler). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `beteiligteEinbeziehen`, `informationspflicht`, `auskunftspflicht`, `zutrittZuGewaehren`.
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 152 Mutanten, 143 gültig, 143 getötet, 0 überlebt, 9 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `statistik_praefix` (allgemeiner Beweis `List.prefix_append`) und `information_beispiele` (prüft `informationspflicht`, `auskunftspflicht`, `zutrittZuGewaehren`; deren Definitionen sind Musterzuordnungen über Konstruktoren oder Aliase auf `ausWertung`, jeder Mutant ist ein Typ- oder Musterfehler). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `planungsDatenZ9` (eine Zeichenkette), `beteiligteEinbeziehen`, `informationspflicht`, `auskunftspflicht`, `zutrittZuGewaehren`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -177,13 +180,16 @@ namespace AustrianLawLean.BPGG.MitwirkungQualitaetBPGG
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BPGG.Uebergang1993BPGG (Anordnung ausWertung)
+open AustrianLawLean.BPGG.InkrafttretenBPGG (statistikZ17Z18Gelten)
 
-/-- Eine Befugnis (‚kann‘, ‚ist ermächtigt‘): `eingeraeumt`, wenn die Norm sie ausdrücklich gibt; `nichtEingeraeumt` heißt nur, dass diese Norm sie hier nicht gibt, nicht, dass sie anderswo fehlt. -/
+/-- Eine Befugnis (‚kann‘, ‚ist ermächtigt‘): `eingeraeumt`, wenn die Norm sie ausdrücklich gibt; `nichtEingeraeumt` heißt nur, dass diese Norm sie hier nicht gibt, nicht, dass sie anderswo fehlt; `offen`, wenn eine offene Wertung entscheidet. -/
 inductive Befugnis where
   /-- Die Norm räumt die Befugnis ein. -/
   | eingeraeumt
   /-- Die Norm räumt sie in diesem Fall nicht ein. -/
   | nichtEingeraeumt
+  /-- Ob sie eingeräumt ist, hängt von einer offenen Wertung ab. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-! ## § 30 bis § 32: Reisekosten, Sachverständige, Verarbeitung -/
@@ -222,14 +228,24 @@ def verarbeitungBefugt (traegerOderGericht zweckFeststellung : Bool) : Befugnis 
 @key p33/abs1 -/
 def uebermittlungAufVerlangen (verlangt erforderlich : Bool) : Anordnung := if verlangt = true && erforderlich = true then .angeordnet else .nichtAngeordnet
 
-/-- **§ 33 Abs 2 (Statistikdaten):** Die Datenarten, die die Entscheidungsträger dem Dachverband auf Verlangen übermitteln (Kurzbezeichnungen). Z 17 und Z 18 stammen aus der Novelle BGBl. I Nr. 32/2026; `mitZ17Z18`
-bestimmt, ob sie schon gelten (der Zeitpunkt steht in `AustrianLawLean.BPGG.InkrafttretenBPGG`).
+/-- **§ 33 Abs 2 (Statistikdaten):** Die Datenarten Z 1 bis Z 16, die die Entscheidungsträger dem Dachverband auf Verlangen übermitteln, im Wortlaut der Ziffern: „Versicherungsnummer der Bezieher von Pflegegeld und Ordnungsbegriff des Entscheidungsträgers“; „Geschlecht der Bezieher von Pflegegeld“; „Postleitzahl und Bundesland des Wohnsitzes der Pflegegeldbezieher“; „Art der Grundleistung, zu der das Pflegegeld gewährt wird“; „Stufe des Pflegegeldes“; „Art der Behinderung“; „Art und Höhe der anrechenbaren Geldleistung gemäß § 7“; „Ruhen des Pflegegeldes und Ruhensgrund gemäß § 12“; „Übergang, Übergangsgrund und Höhe der übergehenden Leistung gemäß § 13“; „Höhe des Betrages, mit dem das Pflegegeld gemäß § 20 durch Sachleistungen ersetzt wurde“; „Höhe und Grund der Ausgleichszahlungen gemäß § 44“; „Höhe der Leistungen bei Auslandsaufenthalt gemäß § 46 bzw. § 500 ASVG und Aufenthaltsstaat“; „Auszahlungsbetrag der Pflegegelder“; „Datum und Art der Anträge“; „Datum und Art der Erledigungen“; „Betreuungs- und Hilfsmaßnahmen sowie das Gesamtausmaß des festgestellten Pflegebedarfes“.
 @key p33/abs2 -/
-def statistikDaten (mitZ17Z18 : Bool) : List String :=
-  ["Versicherungsnummer und Ordnungsbegriff", "Geschlecht", "Postleitzahl und Bundesland", "Art der Grundleistung", "Stufe", "Art der Behinderung", "anrechenbare Geldleistung (§ 7)",
-   "Ruhen und Ruhensgrund (§ 12)", "Übergang (§ 13)", "Sachleistungsbetrag (§ 20)", "Ausgleichszahlungen (§ 44)", "Auslandsaufenthalt (§ 46)", "Auszahlungsbetrag", "Datum und Art der Anträge",
-   "Datum und Art der Erledigungen", "Betreuungs- und Hilfsmaßnahmen, Gesamtausmaß"] ++
-  (if mitZ17Z18 = true then ["Kostenersatz nach § 18 Abs 2", "ICD-10-Code"] else [])
+def statistikDaten16 : List String := ["Versicherungsnummer der Bezieher von Pflegegeld und Ordnungsbegriff des Entscheidungsträgers", "Geschlecht der Bezieher von Pflegegeld", "Postleitzahl und Bundesland des Wohnsitzes der Pflegegeldbezieher", "Art der Grundleistung, zu der das Pflegegeld gewährt wird", "Stufe des Pflegegeldes", "Art der Behinderung", "Art und Höhe der anrechenbaren Geldleistung gemäß § 7", "Ruhen des Pflegegeldes und Ruhensgrund gemäß § 12", "Übergang, Übergangsgrund und Höhe der übergehenden Leistung gemäß § 13", "Höhe des Betrages, mit dem das Pflegegeld gemäß § 20 durch Sachleistungen ersetzt wurde", "Höhe und Grund der Ausgleichszahlungen gemäß § 44", "Höhe der Leistungen bei Auslandsaufenthalt gemäß § 46 bzw. § 500 ASVG und Aufenthaltsstaat", "Auszahlungsbetrag der Pflegegelder", "Datum und Art der Anträge", "Datum und Art der Erledigungen", "Betreuungs- und Hilfsmaßnahmen sowie das Gesamtausmaß des festgestellten Pflegebedarfes"]
+
+/-- **§ 33 Abs 2 Z 17 und Z 18** (Novelle BGBl. I Nr. 32/2026, § 49 Abs 40): „Höhe des Betrages, der gemäß § 18 Abs. 2 an den Empfänger des Kostenersatzes ausbezahlt wird“; „ICD 10 Code“.
+@key p33/abs2 -/
+def statistikDatenZ17Z18 : List String := ["Höhe des Betrages, der gemäß § 18 Abs. 2 an den Empfänger des Kostenersatzes ausbezahlt wird", "ICD 10 Code"]
+
+/-- **§ 33 Abs 2:** Die Datenarten je Prüftag. Vor dem 1. Juli 2012 gilt § 33 Abs 2 noch nicht (§ 49 Abs 16 Z 4): leere Liste (keine Übermittlungspflicht nach dieser Norm). Danach Z 1 bis 16, ab dem Wirkungstag des § 49 Abs 40
+auch Z 17 und Z 18 (`statistikZ17Z18Gelten`); ist der Wirkungstag mangels Kundmachungstag nicht bekannt, `none` (offen).
+@key p33/abs2 -/
+def statistikDaten (kundmachung : String → Option Datum) (tag : Datum) : Option (List String) :=
+  if Datum.lt tag ⟨2012, 7, 1⟩ then some []
+  else
+    match statistikZ17Z18Gelten kundmachung tag with
+    | .angeordnet => some (statistikDaten16 ++ statistikDatenZ17Z18)
+    | .nichtAngeordnet => some statistikDaten16
+    | .offen => none
 
 /-- **§ 33 Abs 2 Satz 1:** Übermittlung der Statistikdaten nur auf Verlangen des Dachverbands.
 @key p33/abs2 -/
@@ -264,18 +280,30 @@ gegenüber anderen Entscheidungsträgern ordnet die Norm nichts an. `z` ist die 
 @key p33/abs5 -/
 def ueberlassungspflicht (_stelle : Ueberlasser) (z : Nat) : Anordnung := if z = 3 || z = 5 then .angeordnet else .nichtAngeordnet
 
-/-- **§ 33 Abs 6:** Datenarten für die Länder (Z 1 bis 3; Kurzbezeichnungen).
+/-- **§ 33 Abs 6 (Datenarten für die Länder):** Z 1 bis 3 im Wortlaut: „Pflegegeldstufe, Anweisungsbetrag der Leistung und Anweisungsmonat“; „Beginn der Leistung“; „Datum und Grund der Einstellung des Leistungsbezuges“.
 @key p33/abs6 -/
-def laenderDaten : List String := ["Pflegegeldstufe, Anweisungsbetrag, Anweisungsmonat", "Beginn der Leistung", "Datum und Grund der Einstellung"]
+def laenderDaten : List String := ["Pflegegeldstufe, Anweisungsbetrag der Leistung und Anweisungsmonat", "Beginn der Leistung", "Datum und Grund der Einstellung des Leistungsbezuges"]
 
 /-- **§ 33 Abs 6 Schlussteil:** Die beim Dachverband anfallenden Kosten sind von den Ländern zu ersetzen (`true`: anfragendes Land).
 @key p33/abs6 -/
 def kostenErsatzDurchLand (anfragendesLand : Bool) : Anordnung := if anfragendesLand = true then .angeordnet else .nichtAngeordnet
 
-/-- **§ 33 Abs 6a Satz 1:** Datenarten für die Gesundheit Österreich GmbH und das Ministerium (Z 1 bis 9; Kurzbezeichnungen).
+/-- **§ 33 Abs 6a Z 1 bis 8:** Datenarten für die Gesundheit Österreich GmbH und das Ministerium im Wortlaut: „Pflegegeldstufe“; „Anzahl der Ruhenstage pro Monat sowie der Grund für das Ruhen (§ 12 BPGG)“; „Erschwerniszuschlag“; „Geburtsjahr“; „Geschlecht“; „Bundesland“; „Übergang des Pflegegeldanspruchs nach § 13 BPGG sowie der Grund für den Übergang nach § 13 BPGG“; „Information, dass die Person verstorben ist“.
 @key p33/abs6a -/
-def planungsDaten : List String :=
-  ["Pflegegeldstufe", "Ruhenstage und Ruhensgrund", "Erschwerniszuschlag", "Geburtsjahr", "Geschlecht", "Bundesland", "Übergang und Übergangsgrund", "verstorben", "ICD-10-Code"]
+def planungsDaten8 : List String := ["Pflegegeldstufe", "Anzahl der Ruhenstage pro Monat sowie der Grund für das Ruhen (§ 12 BPGG)", "Erschwerniszuschlag", "Geburtsjahr", "Geschlecht", "Bundesland", "Übergang des Pflegegeldanspruchs nach § 13 BPGG sowie der Grund für den Übergang nach § 13 BPGG", "Information, dass die Person verstorben ist"]
+
+/-- **§ 33 Abs 6a Z 9:** „ICD 10 Code“ (Novelle BGBl. I Nr. 32/2026, § 49 Abs 40).
+@key p33/abs6a -/
+def planungsDatenZ9 : List String := ["ICD 10 Code"]
+
+/-- **§ 33 Abs 6a:** Die Datenarten je Prüftag: Z 1 bis 8, ab dem Wirkungstag des § 49 Abs 40 auch Z 9; ohne bekannten Kundmachungstag `none` (offen). Der Zeitpunkt der übrigen durch BGBl. I Nr. 32/2026 geänderten Teile
+des § 33 und des § 33a ist nicht datiert (siehe Annahmen).
+@key p33/abs6a -/
+def planungsDaten (kundmachung : String → Option Datum) (tag : Datum) : Option (List String) :=
+  match statistikZ17Z18Gelten kundmachung tag with
+  | .angeordnet => some (planungsDaten8 ++ planungsDatenZ9)
+  | .nichtAngeordnet => some planungsDaten8
+  | .offen => none
 
 /-- **§ 33 Abs 6a Satz 1:** Der Dachverband ist ermächtigt, einmal jährlich zu übermitteln; mehr als eine Übermittlung im Jahr deckt die Ermächtigung nicht.
 @key p33/abs6a -/
@@ -315,19 +343,15 @@ def beteiligteEinbeziehen (moeglich : Wertung) : Anordnung := ausWertung moeglic
 def unterstuetzungsgespraech (pflegenderAngehoeriger imHausbesuchBelastungAngegeben : Bool) : Befugnis :=
   if pflegenderAngehoeriger = true && imHausbesuchBelastungAngegeben = true then .eingeraeumt else .nichtEingeraeumt
 
-/-- **§ 33a Abs 3:** Datenarten der Unterstützungsgespräche: pflegebedürftige Person (Z 1, sechs) und Gesprächspartner (Z 2, dreizehn); Kurzbezeichnungen.
+/-- **§ 33a Abs 3:** Datenarten der Unterstützungsgespräche im Wortlaut. Z 1 (pflegebedürftige Person): „Sozialversicherungsnummer“; „Pflegegeldstufe“; „Geburtsdatum“; „Geschlecht“; „Dauer der Pflege durch den Angehörigen“; „Dauer des Pflegegeldbezugs“. Z 2 (Gesprächspartner): „Name“; „Sozialversicherungsnummer“; „Geburtsdatum“; „Geschlecht“; „Adresse (Bundesland)“; „Datum und Ort des Gesprächs“; „angegebene psychische Belastungen“; „Objektressourcen“; „Lebensbedingungen und Umstände“; „persönliche Ressourcen“; „Energieressourcen“; „Ziele zur Entlastung der Situation“; „Empfehlungen durch Berater“.
 @key p33a/abs3 -/
-def datenUnterstuetzung : List String × List String :=
-  (["Sozialversicherungsnummer", "Pflegegeldstufe", "Geburtsdatum", "Geschlecht", "Dauer der Pflege", "Dauer des Pflegegeldbezugs"],
-   ["Name", "Sozialversicherungsnummer", "Geburtsdatum", "Geschlecht", "Adresse (Bundesland)", "Datum und Ort des Gesprächs", "psychische Belastungen", "Objektressourcen",
-    "Lebensbedingungen und Umstände", "persönliche Ressourcen", "Energieressourcen", "Ziele zur Entlastung", "Empfehlungen durch Berater"])
+def datenUnterstuetzung : List String × List String := (["Sozialversicherungsnummer", "Pflegegeldstufe", "Geburtsdatum", "Geschlecht", "Dauer der Pflege durch den Angehörigen", "Dauer des Pflegegeldbezugs"],
+  ["Name", "Sozialversicherungsnummer", "Geburtsdatum", "Geschlecht", "Adresse (Bundesland)", "Datum und Ort des Gesprächs", "angegebene psychische Belastungen", "Objektressourcen", "Lebensbedingungen und Umstände", "persönliche Ressourcen", "Energieressourcen", "Ziele zur Entlastung der Situation", "Empfehlungen durch Berater"])
 
-/-- **§ 33a Abs 3a:** Datenarten der Hausbesuche: pflegebedürftige Person (Z 1, dreizehn) und Hauptbetreuungsperson (Z 2, neun); Kurzbezeichnungen.
+/-- **§ 33a Abs 3a:** Datenarten der Hausbesuche im Wortlaut. Z 1 (pflegebedürftige Person): „Name“; „Sozialversicherungsnummer“; „Pflegegeldstufe“; „Alter“; „Geschlecht“; „Adresse und Telefonnummer“; „Informationen zur Inanspruchnahme von Pflege-, Betreuungs- und Therapieleistungen“; „kognitiver Status sowie Mobilitätsstatus“; „Informationen zur Körperpflege“; „Medizinisch-pflegerische Versorgung“; „Informationen zu Ernährung und Flüssigkeitszufuhr“; „Informationen zu Aktivitäten/Beschäftigung/Sozialleben“; „Wohnsituation inklusive Namen der Personen, die mit der pflegebedürftigen Person im selben Haushalt leben“. Z 2 (Hauptbetreuungsperson): „Name“; „Sozialversicherungsnummer“; „Alter“; „Geschlecht“; „Adresse und Telefonnummer“; „angegebene psychische, körperliche, zeitliche und finanzielle Belastungen“; „Berufstätigkeit“; „freiwillige Pensionsversicherung für pflegende Angehörige“; „Inanspruchnahme eines Hausarztes“.
 @key p33a/abs3a -/
-def datenHausbesuch : List String × List String :=
-  (["Name", "Sozialversicherungsnummer", "Pflegegeldstufe", "Alter", "Geschlecht", "Adresse und Telefonnummer", "Pflege-, Betreuungs- und Therapieleistungen", "kognitiver Status und Mobilität",
-    "Körperpflege", "medizinisch-pflegerische Versorgung", "Ernährung und Flüssigkeitszufuhr", "Aktivitäten, Beschäftigung, Sozialleben", "Wohnsituation"],
-   ["Name", "Sozialversicherungsnummer", "Alter", "Geschlecht", "Adresse und Telefonnummer", "Belastungen", "Berufstätigkeit", "freiwillige Pensionsversicherung", "Hausarzt"])
+def datenHausbesuch : List String × List String := (["Name", "Sozialversicherungsnummer", "Pflegegeldstufe", "Alter", "Geschlecht", "Adresse und Telefonnummer", "Informationen zur Inanspruchnahme von Pflege-, Betreuungs- und Therapieleistungen", "kognitiver Status sowie Mobilitätsstatus", "Informationen zur Körperpflege", "Medizinisch-pflegerische Versorgung", "Informationen zu Ernährung und Flüssigkeitszufuhr", "Informationen zu Aktivitäten/Beschäftigung/Sozialleben", "Wohnsituation inklusive Namen der Personen, die mit der pflegebedürftigen Person im selben Haushalt leben"],
+  ["Name", "Sozialversicherungsnummer", "Alter", "Geschlecht", "Adresse und Telefonnummer", "angegebene psychische, körperliche, zeitliche und finanzielle Belastungen", "Berufstätigkeit", "freiwillige Pensionsversicherung für pflegende Angehörige", "Inanspruchnahme eines Hausarztes"])
 
 /-- **§ 33a Abs 3 Satz 1, Abs 3a Satz 1:** Die SVS ist ermächtigt, die notwendigen Daten für Unterstützungsgespräche und Hausbesuche zu verarbeiten.
 @key p33a/abs3/satz1
@@ -409,14 +433,20 @@ theorem mitwirkung_beispiele :
     mitwirkungspflicht true true .ja = .angeordnet ∧ mitwirkungspflicht true true .nein = .nichtAngeordnet ∧ mitwirkungspflicht true true .offen = .offen ∧
     mitwirkungspflicht false true .ja = .nichtAngeordnet ∧ mitwirkungspflicht true false .ja = .nichtAngeordnet := by decide
 
-/-- § 33 Abs 2: Sechzehn Datenarten, mit Z 17 und Z 18 achtzehn; Übermittlung nur auf Verlangen. -/
+/-- § 33 Abs 2: Sechzehn Datenarten, mit Z 17 und Z 18 achtzehn; Übermittlung nur auf Verlangen. Vor dem 1. Juli 2012 gilt die Norm noch nicht (leere Liste); der Wirkungstag der Novelle 2026 ist der Tag nach der Kundmachung (31. März 2026 angenommen:
+am 31. März 2026 noch 16, am 1. April 2026 18); ohne Kundmachungstag offen. -/
 theorem statistik_beispiele :
-    (statistikDaten false).length = 16 ∧ (statistikDaten true).length = 18 ∧ (statistikDaten true).getLast? = some "ICD-10-Code" ∧
-    (statistikDaten false).getLast? = some "Betreuungs- und Hilfsmaßnahmen, Gesamtausmaß" ∧
+    statistikDaten16.length = 16 ∧ statistikDatenZ17Z18.length = 2 ∧
+    (statistikDaten (fun _ => some ⟨2026, 3, 31⟩) ⟨2026, 4, 1⟩).map List.length = some 18 ∧ (statistikDaten (fun _ => some ⟨2026, 3, 31⟩) ⟨2026, 3, 31⟩).map List.length = some 16 ∧
+    (statistikDaten (fun _ => none) ⟨2026, 4, 1⟩) = none ∧ (statistikDaten (fun _ => none) ⟨2012, 6, 30⟩) = some [] ∧
+    (statistikDaten (fun _ => none) ⟨2012, 7, 1⟩) = none ∧ (statistikDaten (fun _ => some ⟨2026, 3, 31⟩) ⟨2012, 7, 1⟩).map List.length = some 16 ∧
+    statistikDaten16.head? = some "Versicherungsnummer der Bezieher von Pflegegeld und Ordnungsbegriff des Entscheidungsträgers" ∧
+    statistikDaten16.getLast? = some "Betreuungs- und Hilfsmaßnahmen sowie das Gesamtausmaß des festgestellten Pflegebedarfes" ∧
+    statistikDatenZ17Z18.getLast? = some "ICD 10 Code" ∧
     statistikUebermittlung true = .angeordnet ∧ statistikUebermittlung false = .nichtAngeordnet := by decide
 
 /-- Z 17 und Z 18 kommen zu den sechzehn hinzu und ändern die ersten sechzehn nicht. -/
-theorem statistik_praefix : statistikDaten false <+: statistikDaten true := by decide
+theorem statistik_praefix : statistikDaten16 <+: statistikDaten16 ++ statistikDatenZ17Z18 := List.prefix_append _ _
 
 /-- § 33 Abs 4 und 5: Bundesrechenzentrum und Überlassung (nur Z 3 und Z 5). -/
 theorem brz_ueberlassung_beispiele :
@@ -426,7 +456,8 @@ theorem brz_ueberlassung_beispiele :
 
 /-- § 33 Abs 6 und 6a: Datenarten (3 und 9), Kostenersatz, einmal jährlich, Personenbezug. -/
 theorem laender_planung_beispiele :
-    laenderDaten.length = 3 ∧ planungsDaten.length = 9 ∧ kostenErsatzDurchLand true = .angeordnet ∧ kostenErsatzDurchLand false = .nichtAngeordnet ∧
+    laenderDaten.length = 3 ∧ planungsDaten8.length = 8 ∧ planungsDatenZ9.length = 1 ∧ (planungsDaten (fun _ => some ⟨2026, 3, 31⟩) ⟨2026, 4, 1⟩).map List.length = some 9 ∧
+    (planungsDaten (fun _ => some ⟨2026, 3, 31⟩) ⟨2026, 3, 31⟩).map List.length = some 8 ∧ planungsDaten (fun _ => none) ⟨2026, 4, 1⟩ = none ∧ kostenErsatzDurchLand true = .angeordnet ∧ kostenErsatzDurchLand false = .nichtAngeordnet ∧
     planungsUebermittlung 0 = .eingeraeumt ∧ planungsUebermittlung 1 = .eingeraeumt ∧ planungsUebermittlung 2 = .nichtEingeraeumt ∧
     personenbezugZulaessig true = true ∧ personenbezugZulaessig false = false := by decide
 
@@ -435,7 +466,9 @@ theorem loeschfrist_grenzen :
     loeschfrist ⟨2020, 3, 1⟩ = ⟨2035, 3, 1⟩ ∧
     loeschpflicht ⟨2020, 3, 1⟩ ⟨2035, 2, 28⟩ true = .nichtAngeordnet ∧ loeschpflicht ⟨2020, 3, 1⟩ ⟨2035, 3, 1⟩ true = .angeordnet ∧
     loeschpflicht ⟨2020, 3, 1⟩ ⟨2035, 3, 2⟩ true = .angeordnet ∧ loeschpflicht ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ false = .angeordnet ∧
-    loeschpflicht ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ true = .nichtAngeordnet := by decide
+    loeschpflicht ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ true = .nichtAngeordnet ∧
+    loeschfrist ⟨2020, 2, 29⟩ = ⟨2035, 2, 28⟩ ∧ loeschpflicht ⟨2020, 2, 29⟩ ⟨2035, 2, 27⟩ true = .nichtAngeordnet ∧ loeschpflicht ⟨2020, 2, 29⟩ ⟨2035, 2, 28⟩ true = .angeordnet ∧
+    loeschfrist ⟨2024, 2, 29⟩ = ⟨2039, 2, 28⟩ ∧ loeschfrist ⟨2020, 12, 31⟩ = ⟨2035, 12, 31⟩ := by decide
 
 /-- § 33 Abs 7: Übermittlung nur zum Zweck der Vermeidung einer Unterversorgung. -/
 theorem svs_beispiele :
@@ -454,7 +487,8 @@ theorem qualitaet_beispiele :
 /-- § 33a Abs 3 und 3a: Zahl der Datenarten (6 und 13, 13 und 9). -/
 theorem datenarten_beispiele :
     datenUnterstuetzung.1.length = 6 ∧ datenUnterstuetzung.2.length = 13 ∧ datenHausbesuch.1.length = 13 ∧ datenHausbesuch.2.length = 9 ∧
-    datenUnterstuetzung.2.getLast? = some "Empfehlungen durch Berater" ∧ datenHausbesuch.2.getLast? = some "Hausarzt" := by decide
+    datenUnterstuetzung.2.getLast? = some "Empfehlungen durch Berater" ∧ datenHausbesuch.2.getLast? = some "Inanspruchnahme eines Hausarztes" ∧
+    datenHausbesuch.1.getLast? = some "Wohnsituation inklusive Namen der Personen, die mit der pflegebedürftigen Person im selben Haushalt leben" := by decide
 
 /-- § 33b Abs 1 und 2: Information und Auskunft für Berechtigten und Vertreter, nicht für andere; Zutritt nur bei Hinweisen. -/
 theorem information_beispiele :

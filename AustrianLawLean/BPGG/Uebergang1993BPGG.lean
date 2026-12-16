@@ -1,3 +1,5 @@
+import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
@@ -90,6 +92,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (für �
 
 **Annahmen:**
 
+* **Gerichtliche Verfahren (§ 43 Abs 2 Satz 2 und die Übergangsnormen):** Die Funktionen unterscheiden nicht nach der Verfahrensart, weil die Regel für Verwaltungs- und gerichtliche Verfahren gleich lautet; `gerichtlicheVerfahren` zählt nur auf, welche Absätze das Gesetz ausdrücklich auch für gerichtliche Verfahren erstreckt (`none`: nicht geregelt). Die Sätze dazu prüfen die Aufzählung, nicht die Anwendung in den Funktionen.
+* **Antragsfristen (`antragRechtzeitig`):** Die Stichtage der §§ 38 bis 43 (30. Juni 1994, 31. Dezember 1993) fallen auf Werktage; der Baustein für Anträge mit Fristverschiebung (§ 33 Abs 2 AVG, ASVG-Zweig offen, § 24 BPGG) wird von den Modulen zu §§ 48c und 48g verwendet.
+
 * **Rechtskraft am Stichtag (§ 43 Abs 1 und 2):** ‚Am 1. Juli 1993 noch nicht rechtskräftig abgeschlossen‘ lässt offen, ob ein Verfahren, das am 1. Juli selbst rechtskräftig wird, noch erfasst ist. Das Modell entscheidet nicht und liefert `offen` (`rechtskraft_am_stichtag_offen`).
 * **‚Mit 30. Juni 1993 eingestellt‘ (§ 39 Abs 1):** Das Modell liest, dass die Leistung am 30. Juni noch besteht und ab 1. Juli als eingestellt gilt. Der Wortlaut sagt ‚mit 30. Juni‘, § 38 Abs 1 sagt ‚zum 30. Juni 1993 rechtskräftig zuerkannt‘, und RS0061704 spricht von einem Pflegegeld ‚ab 1.7.1993‘ anstelle der eingestellten Leistung.
 * **‚kann ... geleistet werden‘ (§ 40 Abs 1):** Das Modell bestimmt nur den frühestmöglichen Beginn und lässt offen, ob damit ein Ermessen eingeräumt ist; das Ergebnis `Beginn.ab` ist kein Anspruch.
@@ -103,8 +108,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (für �
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 116 Mutanten, 102 gültig, 100 getötet, 2 überlebt, 14 ungültig (Fehler in einer Definition).
-* Sätze ohne brechenden Mutanten: keine (0 von 20). Definitionen ohne Killer: keine. Definition ohne gültigen Mutanten: `ohneNeueUntersuchung` (reiner Umweg über eine Wertung, jeder Mutant ist ein Typfehler).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 129 Mutanten, 114 gültig, 112 getötet, 2 überlebt, 15 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine (0 von 21). Definitionen ohne Killer: keine. Definition ohne gültigen Mutanten: `ohneNeueUntersuchung` (Umweg über eine Wertung, jeder Mutant ist ein Typfehler). Nicht mutiert (`--ohne`): `beispielKalender` (Kalender für die Beispiele).
 * Überlebende (beide gleichwertig): `spaeter` mit `≤` statt `<` liefert bei gleichen Tagen denselben Tag; die Vertauschung der Argumente von `spaeter` in `hoeheresPflegegeldAb` ändert nichts, weil `spaeter` symmetrisch ist.
 
 Keine Rechtsauskunft. Siehe README.
@@ -115,6 +120,7 @@ namespace AustrianLawLean.BPGG.Uebergang1993BPGG
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BPGG.Pflegegeld (Stufe)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)
 
 /-! ## Bausteine für alle Übergangsbestimmungen des BPGG -/
 
@@ -187,6 +193,18 @@ heißt ‚nicht geregelt‘, nicht ‚gilt nicht‘. -/
 def gerichtlicheVerfahren (erfassteAbsaetze : List Nat) (absatz : Nat) : Option Bool :=
   if absatz ∈ erfassteAbsaetze then some true else none
 
+/-- Das Ende einer Frist zur Antragstellung nach dem Verfahrensrecht: im AVG-Zweig verschoben nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag; der Kalender ist Parameter), im ASVG-Zweig `none`
+(offen), solange die Fristregeln der §§ 354, 358 bis 361, 362a bis 367 ASVG nicht gelesen sind (§ 24 BPGG).
+@key p24/t1 -/
+def antragsfristEnde (v : Verfahren) (k : AustrianLawLean.AVG.Fristen.Kalender) (ende : Datum) : Option Datum :=
+  nachVerfahren v (Datum.ofTag (AustrianLawLean.AVG.Fristen.verschiebe k AustrianLawLean.AVG.Fristen.maxVerschiebung (Datum.toTag ende)))
+
+/-- Ob ein Antrag bis zum Stichtag der Norm gestellt ist: am Stichtag selbst oder davor in jedem Verfahrensrecht rechtzeitig (die Verschiebung verlängert nur); danach nur, wenn das Verfahrensrecht die Frist
+verschiebt und der Antrag bis zum verschobenen Ende gestellt ist; sonst `some false`; im ASVG-Zweig ohne gelesene Fristregeln `none` (offen). Ein Antrag nach dem verschobenen Ende ist verspätet.
+@key p24/t1 -/
+def antragRechtzeitig (v : Verfahren) (k : AustrianLawLean.AVG.Fristen.Kalender) (ende antrag : Datum) : Option Bool :=
+  if Datum.le antrag ende then some true else (antragsfristEnde v k ende).map (fun e => Datum.le antrag e)
+
 /-! ## Die Stichtage 1993 -/
 
 /-- Der letzte Tag des bisherigen Rechts: 30. Juni 1993 (§ 38 Abs 1, § 39 Abs 1, § 41, § 42, § 43). -/
@@ -255,8 +273,8 @@ def giltAlsZuerkannt (u : Ueberleitung) : Option Stufe :=
 /-- **§ 38 Abs 1 Satz 3:** Werden bis 30. Juni 1994 Anträge auf Erhöhung dieses Pflegegeldes eingebracht, ist § 25 Abs 2 nicht anzuwenden. Für spätere Anträge sagt der
 Satz nichts (`nichtAngeordnet`; § 25 Abs 2 gilt dann nach seinem eigenen Inhalt).
 @key p38/abs1/satz3 -/
-def abs25Abs2Ausgeschlossen (antrag : Datum) : Anordnung :=
-  if Datum.le antrag ⟨1994, 6, 30⟩ then .angeordnet else .nichtAngeordnet
+def abs25Abs2Ausgeschlossen (erhoehungsantragZumUeberleitetenPflegegeld : Bool) (antrag : Datum) : Anordnung :=
+  if erhoehungsantragZumUeberleitetenPflegegeld = true && Datum.le antrag ⟨1994, 6, 30⟩ then .angeordnet else .nichtAngeordnet
 
 /-! ## § 39: Einstellung der bisherigen Leistungen und Anrechnung -/
 
@@ -339,11 +357,14 @@ ersten erstinstanzlichen Entscheidung einer Verwaltungsbehörde vor dem 1. Juli 
 des BPGG (Satz 2).
 @key p43/abs1/satz1
 @key p43/abs1/satz2 -/
-def verfahrensrecht (abschluss : Option Datum) (ersteEntscheidung : Datum) : Verfahrensrecht :=
+def verfahrensrecht (abschluss : Option Datum) (ersteEntscheidung : Option Datum) : Verfahrensrecht :=
   match verfahrensstand beginnNeuesRecht abschluss with
   | .abgeschlossenVorStichtag => .nichtErfasst
   | .amStichtagOffen => .offen
-  | .nichtAbgeschlossen => if Datum.lt ersteEntscheidung beginnNeuesRecht then .bisherige else .bpgg
+  | .nichtAbgeschlossen =>
+    match ersteEntscheidung with
+    | none => .bpgg
+    | some e => if Datum.lt e beginnNeuesRecht then .bisherige else .bpgg
 
 /-- **§ 43 Abs 2 Satz 1:** Das für den Anspruch maßgebliche materielle Recht für die Zeit bis 30. Juni 1993 bei einem am 1. Juli 1993 noch nicht rechtskräftig
 abgeschlossenen Verfahren (die Normen des § 3 in der bis dahin geltenden Fassung; Satz 2: auch für gerichtliche Verfahren; RS0053092: bis zum Rechtsmittelverfahren).
@@ -384,11 +405,12 @@ theorem rechtskraft_am_stichtag_offen :
 /-- § 43 Abs 1: Erste Entscheidung am 30. Juni 1993 (bisherige), am 1. Juli 1993 und danach (BPGG); abgeschlossene Verfahren sind nicht erfasst, bei Rechtskraft am 1. Juli
 offen. -/
 theorem verfahrensrecht_grenzen :
-    verfahrensrecht none ⟨1993, 6, 30⟩ = .bisherige ∧
-    verfahrensrecht none ⟨1993, 7, 1⟩ = .bpgg ∧
-    verfahrensrecht none ⟨1993, 7, 2⟩ = .bpgg ∧
-    verfahrensrecht (some ⟨1993, 6, 30⟩) ⟨1993, 6, 1⟩ = .nichtErfasst ∧
-    verfahrensrecht (some ⟨1993, 7, 1⟩) ⟨1993, 6, 1⟩ = .offen := by decide
+    verfahrensrecht none (some ⟨1993, 6, 30⟩) = .bisherige ∧
+    verfahrensrecht none (some ⟨1993, 7, 1⟩) = .bpgg ∧
+    verfahrensrecht none (some ⟨1993, 7, 2⟩) = .bpgg ∧
+    verfahrensrecht (some ⟨1993, 6, 30⟩) (some ⟨1993, 6, 1⟩) = .nichtErfasst ∧
+    verfahrensrecht (some ⟨1993, 7, 1⟩) (some ⟨1993, 6, 1⟩) = .offen ∧
+    verfahrensrecht none none = .bpgg ∧ verfahrensrecht (some ⟨1993, 7, 1⟩) none = .offen := by decide
 
 /-- § 38 Abs 1: Überleitung zur Stufe 2 mit Wirkung vom 1. Juli 1993. -/
 theorem ueberleitung_stufe2 :
@@ -408,8 +430,8 @@ theorem gilt_als_zuerkannt :
 
 /-- § 38 Abs 1 Satz 3: Anträge am 30. Juni 1994 sind noch erfasst, am 1. Juli 1994 nicht mehr. -/
 theorem abs25_grenzen :
-    abs25Abs2Ausgeschlossen ⟨1994, 6, 30⟩ = .angeordnet ∧ abs25Abs2Ausgeschlossen ⟨1994, 7, 1⟩ = .nichtAngeordnet ∧
-    abs25Abs2Ausgeschlossen ⟨1993, 7, 1⟩ = .angeordnet := by decide
+    abs25Abs2Ausgeschlossen true ⟨1994, 6, 30⟩ = .angeordnet ∧ abs25Abs2Ausgeschlossen true ⟨1994, 7, 1⟩ = .nichtAngeordnet ∧
+    abs25Abs2Ausgeschlossen true ⟨1993, 7, 1⟩ = .angeordnet ∧ abs25Abs2Ausgeschlossen false ⟨1994, 6, 30⟩ = .nichtAngeordnet := by decide
 
 /-- § 39 Abs 1: Am 30. Juni 1993 besteht die Leistung noch, ab 1. Juli 1993 gilt sie als eingestellt. -/
 theorem einstellung_grenzen :
@@ -466,5 +488,19 @@ theorem spaeter_beispiele :
 
 /-- Eine Wertung wird nicht verkürzt: `offen` bleibt `offen`. -/
 theorem ausWertung_offen_bleibt : ausWertung .offen = .offen ∧ ausWertung .ja ≠ ausWertung .nein := by decide
+
+/-- Ein Kalender für die Beispiele: Neujahr 2024 und 1. Mai 2011 frei (zusätzlich zu Samstag und Sonntag). -/
+def beispielKalender : AustrianLawLean.AVG.Fristen.Kalender where
+  freieTage := [AustrianLawLean.AVG.Fristen.tagNr 2024 1 1]
+
+set_option maxRecDepth 100000 in
+/-- Antragsfrist mit Verschiebung (§ 33 Abs 2 AVG): Der 31. Dezember 2023 war ein Sonntag, der 1. Jänner 2024 ein Feiertag; im AVG-Zweig endet die Frist am Dienstag, dem 2. Jänner 2024. Ein Antrag am 31. Dezember, 1. und 2. Jänner ist
+rechtzeitig, am 3. Jänner nicht. Im ASVG-Zweig ist nur der Antrag bis zum Stichtag sicher rechtzeitig; danach `none`. -/
+theorem antragsfrist_beispiele :
+    antragsfristEnde .avg beispielKalender ⟨2023, 12, 31⟩ = some ⟨2024, 1, 2⟩ ∧ antragsfristEnde .asvg beispielKalender ⟨2023, 12, 31⟩ = none ∧
+    antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2023, 12, 31⟩ = some true ∧ antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 1⟩ = some true ∧
+    antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 2⟩ = some true ∧ antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 3⟩ = some false ∧
+    antragRechtzeitig .asvg beispielKalender ⟨2023, 12, 31⟩ ⟨2023, 12, 31⟩ = some true ∧ antragRechtzeitig .asvg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 1⟩ = none ∧
+    antragRechtzeitig .avg beispielKalender ⟨2023, 12, 29⟩ ⟨2023, 12, 29⟩ = some true ∧ antragRechtzeitig .avg beispielKalender ⟨2023, 12, 29⟩ ⟨2023, 12, 30⟩ = some false := by decide
 
 end AustrianLawLean.BPGG.Uebergang1993BPGG

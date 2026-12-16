@@ -77,6 +77,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. RS0131385 schränkt
 
 ## Befunde
 
+* **Vorschuss nur bei angeordneter Vorschusszahlung zur Pension (`vorschuss47_beispiele`):** § 47 Abs 4 Satz 1 macht den Vorschuss für Dezember 1996 von einer gesetzlich angeordneten Vorschusszahlung zur Pension abhängig (`vorschussParagraph47`); bei § 48b Abs 5, § 48c Abs 9 und § 48d Abs 1 fehlt diese Bedingung.
+* **Altbetrag der Stufe 1 je Jahr (`altbetrag_im_jahr`):** `altbetragImJahr` verbindet die Anordnung (Zuerkennung vor dem 1. Mai 1996, durchgehender Anspruch) mit den festgestellten Beträgen 2020 bis 2026; für 2027 ist noch nichts festgestellt.
 * **Weitergewährung im Ausland endet mit dem Aufenthalt (`weitergewaehrung_beispiele`):** § 46 Abs 1 nennt die Weitergewährung ‚für die Dauer dieses Aufenthaltes‘; das Modell unterscheidet ‚gebührt‘, ‚endet mit dem Aufenthalt‘ und ‚nicht erfasst‘ und gibt nie ein stilles ‚kein Anspruch‘ aus.
 * **Anpassung im Ausland nur vom Vorjahresbetrag aus (`ausland_betrag_beispiele`):** Vor 2002 wird nicht angepasst, danach Jahr für Jahr gerundet; das Modell kennt Faktoren erst ab 2020 (`none`, wenn einer fehlt).
 * **Die festgestellten Beträge der Stufe 1 folgen der Rechnung (`altbetrag_folgt_regel`):** Von 207,20 Euro aus ergeben die Anpassungsfaktoren 2020 bis 2026, Jahr für Jahr gerundet, genau die sieben Beträge der Anmerkung 1 (210,90 bis 271,70 Euro).
@@ -101,9 +103,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. RS0131385 schränkt
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 159 Mutanten, 130 gültig, 130 getötet, 0 überlebt, 29 ungültig (Fehler in einer Definition). Der erste Lauf hatte 2 Überlebende (`altbetragWortlaut` ± 1 Cent, wegen der Rundung auf 10 Cent hinter `altbetrag_folgt_regel` versteckt); `altbetrag_wortlaut_wert` tötet sie.
-* Sätze ohne brechenden Mutanten: `altbetrag_ohne_andere_jahre` (prüft nur `none` außerhalb von 2020 bis 2026; die Tabelle ist `altbetragFestgestellt`, ihre Werte prüft `altbetrag_folgt_regel`), `erloeschensmonat` (Beweis durch `simp` über alle Eingaben), `abs3_wie_paragraph40` (`rfl`), `abs3_beispiele` (die Definition `ohneNeueUntersuchung48` hat keinen gültigen Mutanten), `befristet_wie_unbefristet` (Beweis über alle Eingaben; ein Mutant, der den Fall `rechtskraeftigBefristet` abweichend behandelt, ist ein unvollständiges Muster und damit ungültig).
-* Definitionen ohne gültigen Mutanten: `leistungImErloeschensmonat`, `fassung1996Ausgeschlossen`, `alterTraegerFuehrtZuEnde`, `bisherigesRecht1998`, `ohneNeueUntersuchung48` (Umwege über Wertungen und Konstanten; jeder Mutant ist ein Typfehler).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 169 Mutanten, 133 gültig, 133 getötet, 0 überlebt, 36 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `altbetrag_ohne_andere_jahre` (prüft nur `none` außerhalb von 2020 bis 2026; die Werte prüft `altbetrag_folgt_regel`), `erloeschensmonat` (Beweis durch `simp` über alle Eingaben), `abs3_wie_paragraph40` (`rfl`), `abs3_beispiele` (die Definition `ohneNeueUntersuchung48` hat keinen gültigen Mutanten), `befristet_wie_unbefristet` (Beweis über alle Eingaben; ein Mutant, der den Fall `rechtskraeftigBefristet` abweichend behandelt, ist ein unvollständiges Muster und damit ungültig).
+* Definitionen ohne gültigen Mutanten: `leistungImErloeschensmonat`, `fassung1996Ausgeschlossen`, `altbetragImJahr`, `alterTraegerFuehrtZuEnde`, `bisherigesRecht1998`, `ohneNeueUntersuchung48` (Umwege über Wertungen und Bausteine, jeder Mutant ist ein Typfehler; `altbetragImJahr` wird über `altbetrag_im_jahr` und die Bausteine geprüft).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -190,12 +192,16 @@ structure Vorschusslage where
   deriving DecidableEq, Repr
 
 /-- **Vorschuss in der Höhe des für Dezember ausgezahlten Pflegegeldes** für Personen, die im Dezember Pflegegeld beziehen und deren Anspruch am 31. Dezember aufrecht ist
-(§ 47 Abs 4 Satz 1 für Dezember 1996, § 48b Abs 5 Satz 1 und 3 für 2011, § 48d Abs 1 für 2013). Sonst ordnen die Normen keinen Vorschuss an (`none`).
-@key p47/abs4/satz1
+(§ 47 Abs 4 Satz 1 für Dezember 1996 über `vorschussParagraph47`, § 48b Abs 5 Satz 1 und 3 für 2011, § 48d Abs 1 für 2013). Sonst ordnen die Normen keinen Vorschuss an (`none`).
 @key p47/abs4/satz3 -/
 def vorschuss (v : Vorschusslage) : Option Nat :=
   if v.bezogenImDezember = true && v.aufrechtAm31Dezember = true then some v.dezemberbetrag else none
 
+/-- **§ 47 Abs 4 Satz 1:** Der Vorschuss für Dezember 1996 ist nur zu leisten, wenn in den in Vollziehung der Normen des § 3 anzuwendenden Bestimmungen eine Vorschusszahlung zur Pension (Rente) gesetzlich angeordnet ist
+(Tatsache des Aufrufers); sonst ordnet die Norm keinen Vorschuss an (`none`). Bei § 48b Abs 5, § 48c Abs 9 und § 48d Abs 1 gibt es diese Bedingung nicht (dort `vorschuss` unmittelbar).
+@key p47/abs4/satz1 -/
+def vorschussParagraph47 (vorschussZurPensionAngeordnet : Bool) (v : Vorschusslage) : Option Nat :=
+  if vorschussZurPensionAngeordnet = true then vorschuss v else none
 /-- Der späteste Tag, an dem der Vorschuss flüssig zu machen ist: der 1. Jänner des Folgejahres (‚spätestens am 1. Jänner 1997‘ usw.).
 @key p47/abs4/satz3 -/
 def spaetestensFluessig (dezemberJahr : Nat) : Datum := ⟨dezemberJahr + 1, 1, 1⟩
@@ -332,6 +338,16 @@ def altbetragFestgestellt : Nat → Option Nat
   | 2025 => some 26460
   | 2026 => some 27170
   | _ => none
+
+/-- **§ 47 Abs 1 Satz 3 mit Anmerkung 1:** Der Betrag der Stufe 1 im Jahr `jahr` für jemanden mit Altbetrag: angeordnet (Zuerkennung vor dem 1. Mai 1996, durchgehender Anspruch) und für das Jahr festgestellt (2020 bis 2026), sonst `none`
+(2027 und später: noch nicht festgestellt; vor 2020 nennt die Anmerkung keinen Betrag; ohne Anordnung kein Altbetrag).
+@key p47/abs1/satz3
+@key p47/abs5/satz3 -/
+def altbetragImJahr (zuerkanntRechtskraeftigAm : Datum) (verlauf : Stufe1Verlauf) (jahr : Nat) : Option Nat :=
+  match altbetragStufe1 zuerkanntRechtskraeftigAm verlauf with
+  | .angeordnet => altbetragFestgestellt jahr
+  | .nichtAngeordnet => none
+  | .offen => none
 
 /-- **§ 47 Abs 3:** § 12 Abs 6 und § 13 Abs 1 in der Fassung BGBl. Nr. 201/1996 sind nicht anzuwenden, wenn die Rentenumwandlung, die Unterbringung in einer Anstalt für geistig
 abnorme Rechtsbrecher oder der Anspruchsübergang bereits vor dem 1. Mai 1996 erfolgt sind (`ereignis`: der Tag des Ereignisses).
@@ -475,6 +491,11 @@ theorem vorschuss_beispiele :
     vorschuss ⟨true, true, 45000⟩ = some 45000 ∧ vorschuss ⟨true, false, 45000⟩ = none ∧ vorschuss ⟨false, true, 45000⟩ = none ∧
     vorschuss ⟨false, false, 45000⟩ = none ∧ vorschuss ⟨true, true, 0⟩ = some 0 := by decide
 
+/-- § 47 Abs 4 Satz 1: Ohne gesetzlich angeordnete Vorschusszahlung zur Pension kein Vorschuss; mit ihr wie `vorschuss`. -/
+theorem vorschuss47_beispiele :
+    vorschussParagraph47 true ⟨true, true, 45000⟩ = some 45000 ∧ vorschussParagraph47 false ⟨true, true, 45000⟩ = none ∧
+    vorschussParagraph47 true ⟨true, false, 45000⟩ = none ∧ vorschussParagraph47 true ⟨false, true, 45000⟩ = none := by decide
+
 /-- Der Vorschuss ist spätestens am 1. Jänner 1997 flüssig zu machen: am 1. Jänner noch rechtzeitig, am 2. Jänner nicht. -/
 theorem fluessig_grenzen :
     spaetestensFluessig 1996 = ⟨1997, 1, 1⟩ ∧ rechtzeitigFluessig 1996 ⟨1996, 12, 31⟩ = true ∧ rechtzeitigFluessig 1996 ⟨1997, 1, 1⟩ = true ∧
@@ -550,5 +571,11 @@ theorem art2_abs2_grenzen :
 
 /-- Der Betrag im Wortlaut des § 47 Abs 1 (Anmerkung 1): 207,20 Euro. -/
 theorem altbetrag_wortlaut_wert : altbetragWortlaut = 20720 := by decide
+
+/-- Altbetrag der Stufe 1 im Jahr: mit durchgehendem Anspruch und Zuerkennung am 30. April 1996 die festgestellten Beträge 2020 bis 2026 (2019 und 2027 keiner); bei Zuerkennung am 1. Mai 1996 oder nach zwischenzeitlicher anderer Stufe keiner. -/
+theorem altbetrag_im_jahr :
+    altbetragImJahr ⟨1996, 4, 30⟩ .durchgehend 2020 = some 21090 ∧ altbetragImJahr ⟨1996, 4, 30⟩ .durchgehend 2026 = some 27170 ∧
+    altbetragImJahr ⟨1996, 4, 30⟩ .durchgehend 2027 = none ∧ altbetragImJahr ⟨1996, 4, 30⟩ .durchgehend 2019 = none ∧
+    altbetragImJahr ⟨1996, 5, 1⟩ .durchgehend 2024 = none ∧ altbetragImJahr ⟨1996, 4, 30⟩ .zwischenzeitlichAndereStufe 2024 = none := by decide
 
 end AustrianLawLean.BPGG.UebergangBis1999BPGG

@@ -64,6 +64,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 
 * **Drei Gründe, ein Betrag (`z1_beispiele`, `z2_beispiele`, `z3_beispiele`):** Ein gleich hoher Betrag löst weder Z 1 noch Z 2 aus (1 Cent darunter schon). Wird nach der Anrechnung nichts ausgezahlt, auch bei einer Anrechnung über dem Pflegegeld, gebührt die entfallene Leistung.
 * **Höchstens die bisherige Leistung (`ausgleich_hoechstens_bisherig`):** Der Ausgleich nach Z 1 und 2 übersteigt die bisherige Leistung nie.
+* **Mindestbetrag im Ausgleich (`mindestbetrag_im_ausgleich`):** `ausgleich` und `ausgleichAm` wenden den Mindestbetrag an (1 Cent gebührt nicht, 150 Cent gebühren); `ausgleichVorMindestbetrag` zeigt den Unterschiedsbetrag davor.
 * **Mindestbetrag (`mindestbetrag_grenzen`):** 149 Cent gebühren nicht, 150 Cent gebühren; wie der Mindestbetrag nach Anrechnung von Erhöhungen wirkt, ist eine Lesart (`lesarten_mindestbetrag`).
 * **Rundung (`folgejahr_beispiele`):** 2 % von 100,50 Euro sind 102,51 Euro und werden auf 102,50 Euro gerundet; ab 2020 wird jahresweise vom gerundeten Vorjahr aus gerechnet (`nach_jahren_beispiele`).
 * **Kein Ausgleich ohne Übergangsfall (`nicht_erfasst`):** Landesleistungen und spätere Anlassfälle ergeben keinen Ausgleich nach § 44.
@@ -72,7 +73,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 
 **Annahmen:**
 
-* **Mindestbetrag nach Erhöhungen (Abs 2 Satz 3):** ‚Wenn die Höhe des Ausgleiches 1,50 Euro monatlich nicht erreicht‘ lässt offen, ob das für den Ausgleich bei Beginn oder für den jeweiligen Monatsbetrag nach Anrechnung von Erhöhungen gilt. Das Modell führt beide Lesarten (`Lesart`) und entscheidet nicht; `lesarten_mindestbetrag` zeigt, wo sie auseinandergehen.
+* **Mindestbetrag nach Erhöhungen (Abs 2 Satz 3):** ‚Wenn die Höhe des Ausgleiches 1,50 Euro monatlich nicht erreicht‘ lässt offen, ob das für den Ausgleich bei Beginn oder für den jeweiligen Monatsbetrag nach Anrechnung von Erhöhungen gilt. Bei Beginn des Ausgleichs fallen beide Lesarten zusammen (`ausgleich`); nach Erhöhungen führt das Modell beide Lesarten (`Lesart`) und entscheidet nicht; `lesarten_mindestbetrag` zeigt, wo sie auseinandergehen.
 * **Z 1 und Z 2 zugleich, Z 3 (Abs 1):** Der Schlussteil bildet bei Z 1 und 2 den Unterschiedsbetrag zum ‚gebührenden Pflegegeld‘; das Modell nimmt dafür den ausbezahlten Betrag nach der Anrechnung. Wird nichts ausgezahlt (Z 3), gilt die entfallene Leistung (`entfallenerBetrag`, vom Aufrufer genannt).
 * **RS0106695 gilt für alle Gründe:** Der Rechtssatz nennt Z 1. Das Modell überträgt ihn auf Z 2 und 3, weil § 38 Abs 1 die ‚bisherige pflegebezogene Leistung‘ als Leistung nach den Normen des § 3 einführt und § 44 diesen Begriff verwendet. Das ist eine Folgerung aus dem Wortlaut, kein eigener Rechtssatz.
 * **Abs 5 bis 8:** Die Vorjahresbeträge (‚für das Jahr 2004 gebührende Beträge‘ usw.) bringt der Aufrufer mit; die Faktoren der Jahre 2020 bis 2027 liefert `Anpassung.faktor`, für spätere Jahre gibt es keinen (`none`). Dass der Ausgleich zwischen den genannten Jahren sonst unverändert bleibt, folgt nicht aus einem Satz; das Modell liefert dort `none` (‚keine Erhöhung angeordnet‘) und rechnet den Betrag nicht fort.
@@ -84,9 +85,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 118 Mutanten, 106 gültig, 102 getötet, 4 überlebt, 12 ungültig (Fehler in einer Definition). Der erste Lauf hatte 7 Überlebende; `grund_grenzen` (Anrechnung 0 und 1 Cent) tötet drei davon.
-* Sätze ohne brechenden Mutanten: keine (0 von 17). Definition ohne Killer: `ausgleichFolgejahr` (sein einziger gültiger Mutant ist gleichwertig, s. u.). Nicht mutiert: `muster` (Beispielwert, mit `--ohne`).
-* Überlebende, alle gleichwertig: `erhoehungsfaktor` mit `2 ≤` statt `3 ≤` (Stufe 2 wird im Zweig davor erledigt); mit `2019 ≤` statt `2020 ≤` (`faktor 2019` ist `none`, wie der Zweig danach); die Vertauschung der Argumente von `anpassen` in `ausgleichFolgejahr` und `fortschreibenMit` (`anpassen f c` rechnet `c * f`, die Multiplikation ist vertauschbar).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 119 Mutanten, 106 gültig, 104 getötet, 2 überlebt, 13 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: keine (0 von 21). Definitionen ohne Killer: keine. Definition ohne gültigen Mutanten: `ausgleich` (Verkettung von `gebuehrend` und `ausgleichVorMindestbetrag`, jeder Mutant ist ein Typfehler; die Teile werden einzeln getötet). Nicht mutiert: `muster` (Beispielwert).
+* Überlebende, beide gleichwertig: `erhoehungsfaktor` mit `2 ≤` statt `3 ≤` (Stufe 2 wird im Zweig davor erledigt) und mit `2019 ≤` statt `2020 ≤` (`faktor 2019` ist `none`, wie der Zweig danach).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -148,22 +149,6 @@ def grund (l : Lage) : Grund :=
   else if l.pflegegeldNachParagraph38Oder40 = true && l.pflegegeld < l.bisherigeLeistung then .z1
   else .keiner
 
-/-- **§ 44 Abs 1 Schlussteil:** Der Ausgleich nach Z 1 und 2 ist der Unterschiedsbetrag zwischen dem gebührenden Pflegegeld (dem ausbezahlten Betrag) und den bisherigen
-Geldleistungen, der Ausgleich nach Z 3 ist die entfallene Leistung. Ohne Grund: 0 (kein Ausgleich nach § 44 Abs 1).
-@key p44/abs1/s1 -/
-def ausgleich (l : Lage) : Nat :=
-  match grund l with
-  | .z3 => l.entfallenerBetrag
-  | .z1 | .z2 => l.bisherigeLeistung - ausbezahlt l
-  | .keiner => 0
-
-/-- Der Ausgleich zu einem Tag: vor dem 1. Juli 1993 sagt § 44 Abs 1 nichts (`none`), ab 1. Juli 1993 ist der Ausgleich zu leisten.
-@key p44/abs1/satz1 -/
-def ausgleichAm (tag : Datum) (l : Lage) : Option Nat :=
-  if Datum.lt tag beginnNeuesRecht then none else some (ausgleich l)
-
-/-! ## Abs 2 und 3: Anrechnung von Erhöhungen, Mindestbetrag, Änderung der Sachlage -/
-
 /-- Der Mindestbetrag: **§ 44 Abs 2 Satz 3:** Ausgleiche gebühren nicht, wenn ihre Höhe 1,50 Euro monatlich (150 Cent) nicht erreicht.
 @key p44/abs2/satz3 -/
 def mindestbetrag : Nat := 150
@@ -171,6 +156,29 @@ def mindestbetrag : Nat := 150
 /-- **§ 44 Abs 2 Satz 3:** Der gebührende Ausgleich: unter 150 Cent gebührt nichts.
 @key p44/abs2/satz3 -/
 def gebuehrend (a : Nat) : Nat := if mindestbetrag ≤ a then a else 0
+
+/-- **§ 44 Abs 1 Schlussteil:** Der Ausgleich nach Z 1 und 2 ist der Unterschiedsbetrag zwischen dem gebührenden Pflegegeld (dem ausbezahlten Betrag) und den bisherigen
+Geldleistungen, der Ausgleich nach Z 3 ist die entfallene Leistung. Ohne Grund: 0 (kein Ausgleich nach § 44 Abs 1).
+@key p44/abs1/s1 -/
+def ausgleichVorMindestbetrag (l : Lage) : Nat :=
+  match grund l with
+  | .z3 => l.entfallenerBetrag
+  | .z1 | .z2 => l.bisherigeLeistung - ausbezahlt l
+  | .keiner => 0
+
+/-- **§ 44 Abs 1 und Abs 2 Satz 3:** Der gebührende Ausgleich bei Beginn: der Unterschiedsbetrag oder die entfallene Leistung, wenn er 1,50 Euro monatlich erreicht, sonst 0. Bei Beginn des Ausgleichs führen
+beide Lesarten des Mindestbetrags (`Lesart`) zum selben Ergebnis, weil der Anfangsbetrag der Monatsbetrag ist.
+@key p44/abs1/s1
+@key p44/abs2/satz3 -/
+def ausgleich (l : Lage) : Nat := gebuehrend (ausgleichVorMindestbetrag l)
+
+/-- Der Ausgleich zu einem Tag: vor dem 1. Juli 1993 sagt § 44 Abs 1 nichts (`none`), ab 1. Juli 1993 ist der Ausgleich zu leisten.
+@key p44/abs1/satz1
+@key p44/abs2/satz3 -/
+def ausgleichAm (tag : Datum) (l : Lage) : Option Nat :=
+  if Datum.lt tag beginnNeuesRecht then none else some (ausgleich l)
+
+/-! ## Abs 2 und 3: Anrechnung von Erhöhungen, Mindestbetrag, Änderung der Sachlage -/
 
 /-- **§ 44 Abs 2 Satz 1 und 2:** Auf den Ausgleich sind Erhöhungen des Pflegegeldes auf Grund einer höheren Stufe (Z 1 und 2) bzw. Erhöhungen der anrechenbaren Leistungen auf
 Grund einer höheren Einreihung (Z 3) anzurechnen; der Ausgleich sinkt um die Erhöhung, höchstens auf 0.
@@ -313,14 +321,14 @@ def muster : Lage :=
 theorem z1_beispiele :
     grund muster = .z1 ∧ ausgleich muster = 2000 ∧
     grund { muster with pflegegeld := 30000 } = .keiner ∧ ausgleich { muster with pflegegeld := 30000 } = 0 ∧
-    grund { muster with pflegegeld := 29999 } = .z1 ∧ ausgleich { muster with pflegegeld := 29999 } = 1 ∧
+    grund { muster with pflegegeld := 29999 } = .z1 ∧ ausgleich { muster with pflegegeld := 29999 } = 0 ∧
     grund { muster with pflegegeldNachParagraph38Oder40 := false } = .keiner := by decide
 
 /-- Z 2: Nach der Anrechnung unter der bisherigen Leistung; gleich hoch: kein Ausgleich. -/
 theorem z2_beispiele :
     grund { muster with pflegegeld := 40000, angerechnet := 15000 } = .z2 ∧ ausgleich { muster with pflegegeld := 40000, angerechnet := 15000 } = 5000 ∧
     grund { muster with pflegegeld := 40000, angerechnet := 10000 } = .keiner ∧
-    grund { muster with pflegegeld := 40000, angerechnet := 10001 } = .z2 ∧ ausgleich { muster with pflegegeld := 40000, angerechnet := 10001 } = 1 := by decide
+    grund { muster with pflegegeld := 40000, angerechnet := 10001 } = .z2 ∧ ausgleich { muster with pflegegeld := 40000, angerechnet := 10001 } = 0 ∧ ausgleichVorMindestbetrag { muster with pflegegeld := 40000, angerechnet := 10001 } = 1 := by decide
 
 /-- Z 3: Wird nach der Anrechnung nichts ausgezahlt, gebührt die entfallene Leistung; auch bei einer Anrechnung über dem Pflegegeld. Eine Anrechnung von 1 Cent unter dem Pflegegeld
 ist noch kein Z 3. -/
@@ -336,8 +344,24 @@ theorem nicht_erfasst :
 
 /-- Der Ausgleich nach Z 1 und Z 2 übersteigt die bisherige Leistung nie. -/
 theorem ausgleich_hoechstens_bisherig (l : Lage) (h : grund l ≠ .z3) : ausgleich l ≤ l.bisherigeLeistung := by
-  unfold ausgleich
-  split <;> simp_all <;> omega
+  have h1 : ausgleichVorMindestbetrag l ≤ l.bisherigeLeistung := by
+    unfold ausgleichVorMindestbetrag
+    split <;> simp_all <;> omega
+  unfold ausgleich gebuehrend
+  split <;> omega
+
+/-- Der Mindestbetrag kann den Ausgleich nur streichen, nie erhöhen. -/
+theorem ausgleich_hoechstens_vor_mindestbetrag (l : Lage) : ausgleich l ≤ ausgleichVorMindestbetrag l := by
+  unfold ausgleich gebuehrend
+  split <;> omega
+
+/-- Mindestbetrag beim Beginn des Ausgleichs: 1 Cent und 149 Cent gebühren nicht, 150 Cent gebühren; der Unterschiedsbetrag vor dem Mindestbetrag bleibt sichtbar. -/
+theorem mindestbetrag_im_ausgleich :
+    ausgleichVorMindestbetrag { muster with pflegegeld := 29999 } = 1 ∧ ausgleich { muster with pflegegeld := 29999 } = 0 ∧
+    ausgleich { muster with pflegegeld := 29851 } = 0 ∧ ausgleich { muster with pflegegeld := 29850 } = 150 ∧ ausgleich { muster with pflegegeld := 29849 } = 151 ∧
+    ausgleichAm ⟨1993, 7, 1⟩ { muster with pflegegeld := 29999 } = some 0 ∧ ausgleichAm ⟨1993, 7, 1⟩ { muster with pflegegeld := 29850 } = some 150 ∧
+    ausgleichAm ⟨1993, 6, 30⟩ { muster with pflegegeld := 29850 } = none ∧
+    ausgleich { muster with pflegegeld := 40000, angerechnet := 10001 } = 0 ∧ ausgleich { muster with pflegegeld := 40000, angerechnet := 10150 } = 150 := by decide
 
 /-- Ab dem 1. Juli 1993: am 30. Juni 1993 sagt § 44 nichts, am 1. Juli 1993 ist der Ausgleich zu leisten. -/
 theorem ausgleich_ab_inkrafttreten :
@@ -409,5 +433,13 @@ theorem loeschung_beispiele :
 theorem grund_grenzen :
     grund { muster with pflegegeld := 1, angerechnet := 1 } = .z3 ∧ grund { muster with pflegegeld := 0, angerechnet := 0 } = .z1 ∧
     grund { muster with pflegegeld := 30000, angerechnet := 1 } = .z2 ∧ grund { muster with pflegegeld := 30000, angerechnet := 0 } = .keiner := by decide
+
+/-- Der Einzelschritt `ausgleichFolgejahr` ist die Fortschreibung um ein Jahr: ein Jahr nach `jahr0` mit dem Betrag `b0` ergibt dasselbe wie die Fortschreibung des Jahres `jahr0 + 1`. -/
+theorem folgejahr_ist_ein_schritt (stufe : Stufe) (jahr0 b0 : Nat) : ausgleichNachJahren stufe jahr0 b0 1 = ausgleichFolgejahr stufe (jahr0 + 1) b0 := by
+  simp [ausgleichNachJahren, fortschreibenMit, ausgleichFolgejahr]
+
+/-- Beispiele: 2009 ein Schritt bei Stufe 3 (plus 5 %), zwei Schritte 2009 und 2010 (2010 ordnet keine Erhöhung an: `none`). -/
+theorem folgejahr_schritte :
+    ausgleichNachJahren .s3 2008 10000 1 = some 10500 ∧ ausgleichNachJahren .s3 2008 10000 2 = none ∧ ausgleichNachJahren .s3 2019 10000 1 = some 10180 := by decide
 
 end AustrianLawLean.BPGG.AusgleichBPGG

@@ -85,11 +85,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 37 und 
 
 ## Spannungen
 
-Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine Rechtsprechung abgerufen). Zwei Auffälligkeiten im Wortlaut des § 49 stehen unter den Befunden.
+Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine Rechtsprechung abgerufen). Eine Spannung im Gesetzestext selbst: § 21g erscheint in § 49 Abs 33 (1. Jänner 2023) und in Abs 34 (1. Juli 2023), siehe Befunde. Zwei Auffälligkeiten im Wortlaut des § 49 stehen unter den Befunden.
 
 ## Befunde
 
-* **§ 21g zweimal (`tage_abs_29_bis_40`):** Abs 33 nennt § 21g mit dem Zusatz ‚von der Novelle nicht betroffen‘ und dem 1. Jänner 2023, Abs 34 nennt § 21g samt Überschrift mit dem 1. Juli 2023. Das Modell übernimmt beide Einträge nebeneinander, ohne den Widerspruch aufzulösen; der Zusatz in Abs 33 ist eine Redaktionsanmerkung.
+* **§ 21g zweimal (`paragraph21g_beispiele`):** Abs 33 nennt § 21g mit dem Zusatz ‚von der Novelle nicht betroffen‘ und dem 1. Jänner 2023, Abs 34 nennt § 21g samt Überschrift mit dem 1. Juli 2023. `paragraph21gInKraft` liefert vor dem 1. Jänner 2023 `nichtAngeordnet`, ab dem 1. Juli 2023 `angeordnet` und dazwischen `offen`; das Modell löst den Widerspruch nicht auf (Lesart 1: Abs 33 ist ein Redaktionsversehen und Abs 34 maßgeblich; Lesart 2: Abs 33 maßgeblich). Der Zusatz in Abs 33 ist eine Redaktionsanmerkung.
 * **Kundmachungsabhängige Absätze (`kundmachung_grenzen`):** Abs 29, 30, 31, 37, 39 gelten am Tag nach der Kundmachung, Abs 40 ‚mit Ablauf des Tages der Kundmachung‘, also ebenfalls ab dem Tag danach; beide Formulierungen ergeben denselben Tag. Ohne bekannten Kundmachungstag bleibt das Ergebnis offen.
 * **Ereignisabhängig (`ereignis_beispiele`):** Abs 6 (Aufnahme der Tätigkeit der ÖBB-Dienstleistungs Gesellschaft mbH), Abs 38 (Finanzausgleichsgesetz 2024) und Art 3 Z 5 (§ 479d Abs 3 ASVG) nennen keinen Tag.
 * **Rückwirkung im Art 3 Z 3 (`artikel3_tage`):** Die Änderungen im ASVG und im Bauern-Sozialversicherungsgesetz treten am 1. Jänner 1993 in Kraft, also vor dem Stammgesetz (1. Juli 1993).
@@ -115,9 +115,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 478 Mutanten, 464 gültig, 463 getötet, 1 überlebt, 14 ungültig (Fehler in einer Definition). Der erste Lauf hatte 53 Überlebende, fast alle in der Tabelle (Wirkung, Teil und Art des Zeitpunkts eines Eintrags); `tabelle49_aufbau` und `artikel3_aufbau` töten sie.
-* Sätze ohne brechenden Mutanten: keine (0 von 11). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `keineKundmachung`, `keinEreignis` (Konstanten ohne Wert, den man ändern könnte).
-* Überlebender (gleichwertig): In `statistikZ17Z18Gelten` ersetzt der Mutant `keinEreignis` durch `keineKundmachung`; beide sind die Funktion, die immer `none` liefert.
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 491 Mutanten, 473 gültig, 471 getötet, 2 überlebt, 18 ungültig (Fehler in einer Definition). Der erste Lauf hatte 53 Überlebende, fast alle in der Tabelle (Wirkung, Teil und Art des Zeitpunkts eines Eintrags); `tabelle49_aufbau` und `artikel3_aufbau` töten sie.
+* Sätze ohne brechenden Mutanten: keine (0 von 12). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `keineKundmachung`, `keinEreignis` (Konstanten ohne Wert, den man ändern könnte), `zusammenfassen` (Mutanten ergeben Typfehler; die Fälle prüft `paragraph21g_beispiele`).
+* Überlebende, beide gleichwertig: In `statistikZ17Z18Gelten` ersetzt der Mutant `keinEreignis` durch `keineKundmachung`; beide sind die Funktion, die immer `none` liefert. In `paragraph21gInKraft` ersetzt der Mutant Abs 34 durch Abs 35; beide Absätze nennen den 1. Juli 2023.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -272,6 +272,20 @@ def statistikZ17Z18Gelten (kundmachung : String → Option Datum) (tag : Datum) 
   | none => .offen
   | some e => wirkungEingetreten e kundmachung keinEreignis tag
 
+/-- Fasst die Ergebnisse mehrerer Einträge zu einem zusammen: alle `angeordnet` ergibt `angeordnet`, alle `nichtAngeordnet` ergibt `nichtAngeordnet`, sonst (auseinandergehend oder mit `offen`) `offen`. Die leere Liste ist `offen`.
+@key p49 -/
+def zusammenfassen (l : List Anordnung) : Anordnung :=
+  if l.isEmpty then .offen else if l.all (fun a => a = .angeordnet) then .angeordnet else if l.all (fun a => a = .nichtAngeordnet) then .nichtAngeordnet else .offen
+
+/-- **§ 49 Abs 33 gegen Abs 34 (§ 21g):** § 21g steht in beiden Absätzen: in Abs 33 (mit dem Zusatz ‚von der Novelle nicht betroffen‘) mit dem 1. Jänner 2023, in Abs 34 samt Überschrift mit dem 1. Juli 2023. Ob § 21g am
+Prüftag in Kraft ist: vor dem 1. Jänner 2023 nein, ab dem 1. Juli 2023 ja, dazwischen `offen` (die zwei Lesarten: Abs 33 Redaktionsversehen, dann gilt Abs 34; oder Abs 33 maßgeblich).
+@key p49 -/
+def paragraph21gInKraft (kundmachung ereignis : String → Option Datum) (tag : Datum) : Anordnung :=
+  zusammenfassen ([33, 34].map fun n =>
+    match suche paragraph49 n 0 with
+    | none => .offen
+    | some e => wirkungEingetreten e kundmachung ereignis tag)
+
 /-- **§ 37 Satz 1 erster Teil:** Verordnungen können ab dem der Kundmachung folgenden Tag erlassen werden.
 @key p37/t1 -/
 def verordnungErlassbar (kundmachung tag : Datum) : Bool := Datum.le (Datum.folgetag kundmachung) tag
@@ -374,5 +388,13 @@ theorem artikel3_aufbau :
     artikel3.map (fun e => (e.nummer, e.teil)) = [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] ∧
     artikel3.map (·.wirkung) = [.inKraft, .inKraft, .inKraft, .massnahmen, .ausserKraft] ∧
     (artikel3.map fun e => match e.zeitpunkt with | .fest _ => 0 | .beitragszeitraum _ _ => 1 | .folgetagDerKundmachung _ => 2 | .ereignis _ => 3 | _ => 4) = [0, 1, 0, 2, 3] := by decide
+
+/-- § 21g nach Abs 33 und Abs 34: vor dem 1. Jänner 2023 nicht, vom 1. Jänner bis 30. Juni 2023 `offen` (die Absätze gehen auseinander), ab dem 1. Juli 2023 in Kraft. -/
+theorem paragraph21g_beispiele :
+    paragraph21gInKraft keineKundmachung keinEreignis ⟨2022, 12, 31⟩ = .nichtAngeordnet ∧ paragraph21gInKraft keineKundmachung keinEreignis ⟨2023, 1, 1⟩ = .offen ∧
+    paragraph21gInKraft keineKundmachung keinEreignis ⟨2023, 6, 30⟩ = .offen ∧ paragraph21gInKraft keineKundmachung keinEreignis ⟨2023, 7, 1⟩ = .angeordnet ∧
+    paragraph21gInKraft keineKundmachung keinEreignis ⟨2024, 1, 1⟩ = .angeordnet ∧
+    zusammenfassen [] = .offen ∧ zusammenfassen [.angeordnet, .nichtAngeordnet] = .offen ∧ zusammenfassen [.nichtAngeordnet, .nichtAngeordnet] = .nichtAngeordnet ∧
+    zusammenfassen [.angeordnet, .offen] = .offen := by decide
 
 end AustrianLawLean.BPGG.InkrafttretenBPGG

@@ -58,7 +58,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Befunde
 
-* **Förderung nur bei beiden Wertungen (`foerderung_beispiele`):** Fehlt eine der beiden Wertungen (Pflegevorsorge, überregionale Bedeutung) oder ist sie offen, räumt die Norm die Befugnis nicht ein; ein Rechtsanspruch besteht in keinem Fall (`kein_rechtsanspruch_mittel`).
+* **Förderung nur bei beiden Wertungen (`foerderung_beispiele`):** Steht eine der beiden Wertungen (Pflegevorsorge, überregionale Bedeutung) auf nein, räumt die Norm die Befugnis nicht ein; ist eine offen und keine nein, ist das Ergebnis `offen`; ein Rechtsanspruch besteht in keinem Fall (`kein_rechtsanspruch_mittel`).
 * **Zinsfuß (`zuschuss_beispiele`):** Basiszinssatz plus 300 Basispunkte, auch bei negativem Basiszinssatz (minus 50 Basispunkte ergeben 250).
 * **Dynamischer Verweis (`fassung_beispiele`):** Die zuletzt in Kraft getretene Fassung gilt vom Tag ihres Inkrafttretens; davor die vorige.
 * **Verweisung auf Landespflegegeld (`verweisung_beispiele`):** ab 1. Jänner 2012, am 31. Dezember 2011 noch nicht.
@@ -83,7 +83,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 66 Mutanten, 62 gültig, 62 getötet, 0 überlebt, 4 ungültig (Fehler in einer Definition).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 67 Mutanten, 62 gültig, 62 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: keine (0 von 7). Definitionen ohne Killer: keine. Definition ohne gültigen Mutanten: `eintragungKostenfrei` (Musterzuordnung über Konstruktoren).
 
 Keine Rechtsauskunft. Siehe README.
@@ -117,7 +117,9 @@ def foerderungMoeglich (antragsteller : Antragsteller) (ansuchen : Bool) (pflege
   if antragsteller = .andere || ansuchen = false then .nichtEingeraeumt
   else match pflegevorsorge, ueberregional with
     | .ja, .ja => .eingeraeumt
-    | _, _ => .nichtEingeraeumt
+    | .nein, _ => .nichtEingeraeumt
+    | _, .nein => .nichtEingeraeumt
+    | _, _ => .offen
 
 /-- **§ 33c Abs 1 Satz 2, Z 1 bis 4:** Beispiele förderbarer Projekte (Kurzbezeichnungen): Qualitätssicherung, Öffentlichkeitsarbeit, Herausgabe fachspezifischer Informationen, innovative Projekte.
 @key p33c/abs1/satz2
@@ -230,7 +232,9 @@ theorem foerderung_beispiele :
     foerderungMoeglich .wohlfahrtsorganisation true .ja .ja = .eingeraeumt ∧ foerderungMoeglich .gebietskoerperschaft true .ja .ja = .eingeraeumt ∧
     foerderungMoeglich .sozialhilfeverband true .ja .ja = .eingeraeumt ∧ foerderungMoeglich .andere true .ja .ja = .nichtEingeraeumt ∧
     foerderungMoeglich .sozialhilfeverband false .ja .ja = .nichtEingeraeumt ∧ foerderungMoeglich .sozialhilfeverband true .nein .ja = .nichtEingeraeumt ∧
-    foerderungMoeglich .sozialhilfeverband true .ja .offen = .nichtEingeraeumt ∧ foerderungMoeglich .sozialhilfeverband true .offen .ja = .nichtEingeraeumt ∧
+    foerderungMoeglich .sozialhilfeverband true .ja .offen = .offen ∧ foerderungMoeglich .sozialhilfeverband true .offen .ja = .offen ∧
+    foerderungMoeglich .sozialhilfeverband true .offen .offen = .offen ∧ foerderungMoeglich .sozialhilfeverband true .offen .nein = .nichtEingeraeumt ∧
+    foerderungMoeglich .sozialhilfeverband true .nein .offen = .nichtEingeraeumt ∧ foerderungMoeglich .andere true .offen .offen = .nichtEingeraeumt ∧ foerderungMoeglich .sozialhilfeverband false .offen .offen = .nichtEingeraeumt ∧
     projektbeispiele.length = 4 := by decide
 
 /-- § 33c Abs 2: Kein Rechtsanspruch; Zuschüsse nur im Rahmen der Mittel (an der Grenze noch, einen Cent darüber nicht). -/

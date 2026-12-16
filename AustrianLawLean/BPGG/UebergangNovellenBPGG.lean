@@ -80,6 +80,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 
 **Annahmen:**
 
+* **Gerichtliche Verfahren (§§ 48a, 48b, 48f):** Die Funktionen unterscheiden nicht nach der Verfahrensart; `gerichtlich48a`, `gerichtlich48b` und `gerichtlich48f` zählen nur auf, welche Absätze das Gesetz auch für gerichtliche Verfahren erstreckt. Die Sätze prüfen die Aufzählung, nicht die Anwendung in den Funktionen.
+
 * **Abschluss am Stichtag:** ‚Am Stichtag noch nicht rechtskräftig abgeschlossen‘ lässt die Rechtskraft am Stichtag selbst offen; das Modell liefert dort `offen`.
 * **Ursprünglicher Gewährungszeitpunkt (RL0000197):** Das Modell nimmt den Tag der rechtskräftigen Zuerkennung. Ob der Tag des Bescheids oder der Antragstellung gemeint ist, sagt der Rechtssatz nicht.
 * **Wesentliche Veränderung (§ 48f Abs 2 Satz 2):** Das Modell setzt ‚nach der Rechtslage zum 31. Dezember 2014 zulässig‘ mit ‚Stufe nach der alten Rechtslage liegt unter der bisherigen‘ gleich; die Stufe nach der alten Rechtslage bringt der Aufrufer mit, die Berechnung der Stufe steht in anderen Modulen.
@@ -91,7 +93,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 115 Mutanten, 97 gültig, 95 getötet, 2 überlebt, 18 ungültig (Fehler in einer Definition). Der erste Lauf hatte 4 Überlebende; `gerichtlich48b 2` tötet zwei.
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 115 Mutanten, 97 gültig, 95 getötet, 2 überlebt, 18 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: `abs2_beispiele` (die Definition `ohneNeueUntersuchung48a` hat keinen gültigen Mutanten). Definitionen ohne gültigen Mutanten: `ohneNeueUntersuchung48a`, `bisherigesRecht2008`, `bisherigesRecht2010`, `erloeschensmonat2011`, `giltFuerVorschuss2011`, `erloeschensmonat2013` (Aliase auf Bausteine, jeder Mutant ist ein Typfehler).
 * Überlebende, beide gleichwertig: In `stufeNachVerschlechterungsverbot` ergibt `≤` statt `<` bei gleicher Stufe dieselbe Stufe; `abschnitt3bAnzuwenden` mit `spaetestensFluessig2013` statt `jaenner2014` ist derselbe Tag (1. Jänner 2014).
 

@@ -1,3 +1,6 @@
+import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
+import AustrianLawLean.BPGG.InkrafttretenBPGG
 import AustrianLawLean.BPGG.Uebergang1993BPGG
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
@@ -104,7 +107,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Befunde
 
-* **Rückwirkung nur bei Antrag bis Jahresende 2023 (`abs2_beispiele`):** Das höhere Pflegegeld wegen des höheren Zeitwerts gebührt ab 1. Jänner 2023, wenn der Antrag bis 31. Dezember 2023 gestellt wird; ein Antrag am 1. Jänner 2024 wird von der Norm nicht erfasst (kein Beginn bestimmt, nicht ‚kein Anspruch‘).
+* **Rückwirkung nur bei Antrag bis Jahresende 2023 (`abs2_beispiele`):** Das höhere Pflegegeld wegen des höheren Zeitwerts gebührt ab 1. Jänner 2023, wenn der Antrag bis 31. Dezember 2023 gestellt wird; ein Antrag am 1. oder 2. Jänner 2024 ist im AVG-Zweig wegen der Fristverschiebung (31. Dezember 2023 Sonntag, 1. Jänner Feiertag) noch rechtzeitig, am 3. Jänner 2024 nicht mehr (kein Beginn bestimmt, nicht ‚kein Anspruch‘); im ASVG-Zweig ist er offen.
 * **Angehörigenbonus frühestens ab 1. Juli 2023 (`abs7_beispiele`):** Was davor ‚beginnen‘ würde, wird auf den 1. Juli 2023 gehoben; die Auszahlung rückwirkend hängt von einer Verordnung ab. Der Wortlaut sagt nicht, was ohne Verordnung gilt: Das Modell liefert dann `offen` und nie `nein`.
 * **Vorrang des § 21g (`vorrang_21g`):** Liegen die Voraussetzungen des § 21g vor, ist das Ergebnis § 21g, was auch § 21h sagt; ohne beide gibt die Norm nichts an.
 * **Zweckbindung beidseitig (`zweckbindung_beispiele`):** Die Daten der Auszahlungsstellen und der Steuerdaten nur für den Bestand nach § 21h, die Kontodaten nur für Abwicklung und Auszahlung; jede andere Verwendung ist verboten (ausdrückliches ‚nur‘).
@@ -119,12 +122,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 * **Auszahlung ohne Verordnung (Abs 7 Satz 1 und 2):** ‚Erst möglich, wenn die notwendigen technischen Voraussetzungen vorliegen‘ und ‚der Bundesminister hat das Vorliegen mit Verordnung festzustellen‘ lassen offen, ob die Auszahlung ohne Verordnung ausgeschlossen ist. Das Modell sagt nur `ja` mit Verordnung und sonst `offen` (`auszahlungMoeglich`).
 * **Abschluss am 1. Jänner 2023 (Abs 3 und 5):** ‚Am 1. Jänner 2023 noch nicht rechtskräftig (Abs 3) bzw. abgeschlossen (Abs 5)‘ lässt die Rechtskraft an diesem Tag offen; das Modell liefert `offen`. Abs 5 sagt ‚abgeschlossen‘, Abs 3 ‚rechtskräftig abgeschlossen‘; beide verwenden denselben Abschlusstag.
 * **Zeitwert (Abs 1):** Die Voraussetzungen der höheren Stufe nach der Erhöhung des Zeitwerts sind eine Wertung des Aufrufers; die Berechnung steht in anderen Modulen (Einstufung).
-* **Datenarten:** Die Listen enthalten Kurzbezeichnungen, nicht den Wortlaut. Die Z 2 des § 48h Abs 1 (Einkünfte, Einkommensteuer usw.) ist nur als Regel für das Jahr des Bescheids abgebildet (`letztesJahrMitBescheid`).
+* **Datenarten:** Die Listen geben die Datenarten im Wortlaut der Litera wieder (ohne Satzzeichen am Ende); jedes Element steht im Doku-Kommentar in ‚…‘ und wird dort von `tools/zitate.py` gegen den RIS-Text geprüft; die Sätze prüfen Längen, Anfang, Ende und einzelne Stellen. Die Z 2 des § 48h Abs 1 (Einkünfte, Einkommensteuer usw.) ist nur als Regel für das Jahr des Bescheids abgebildet (`letztesJahrMitBescheid`); die Übermittlung ‚getrennt nach Dienstgebern‘ (Satz 1) und für ‚die folgenden Kalenderjahre, in denen Anspruch besteht‘ (Z 1; Abbildung nur über `uebermittlungsjahre`) ist nicht je Dienstgeber oder je Anspruchsjahr aufgelöst.
+* **Antragsfrist (Abs 2 Satz 2):** ‚Bis zum 31. Dezember 2023‘ wird als Frist behandelt, wenn die Verfahrensordnung Fristen verschiebt (`Verfahren`, Kalender als Parameter); der 31. Dezember 2023 war ein Sonntag. Ob die Norm einen Stichtag ohne Verschiebung meint, sagt der Wortlaut nicht. Die Verordnungsfristen (Abs 7 Satz 3, Abs 13 Satz 2, § 48h Abs 5 Satz 2: ‚bis spätestens 31. Dezember 2023 zu erlassen‘) sind keine Verfahrensfristen an Parteien und werden nicht verschoben.
+* **Abs 4 (Wirksamkeit):** ‚Sinngemäß‘ nach § 9 Abs 5 Z 3 wird als Wirksamkeit mit Beginn des Monats gelesen, in dem die Änderung des § 7 eingetreten ist (1. Jänner 2023, § 49 Abs 33).
+* **Gerichtliche Verfahren (Abs 6):** Die Funktionen unterscheiden nicht nach der Verfahrensart; `gerichtlich48g` zählt nur auf, welche Absätze das Gesetz auch für gerichtliche Verfahren erstreckt.
 * **Tatsachen:** Stichtage, Anträge, Zahlungstage, Verordnungsdaten und Wertungen bringt der Aufrufer mit.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p48g/abs4: Neubemessung des Pflegegeldes von Amts wegen aufgrund der Änderung des § 7, mit sinngemäßer Anwendung des § 9 Abs 5 Z 3 (Wirksamkeit); Zuständigkeits- und Verweisungsvorschrift, die Rechenregel des § 9 Abs 5 steht in einem Modul eines anderen Pakets.
 * @nicht-modelliert p48g/abs13/satz3: Redaktionelle Anmerkung (Verweis auf BGBl. II Nr. 335/2023, die Verordnung nach Abs 13); keine Norm.
 * @nicht-modelliert p48h/abs1/z1/lita: Einzelne Datenarten stehen als Liste `datenLohnzettel` (Kurzbezeichnungen); keine eigene Rechenregel je Datenart.
 * @nicht-modelliert p48h/abs1/z1/litb: wie lit a, Teil der Liste `datenLohnzettel`.
@@ -137,8 +142,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 108 Mutanten, 91 gültig, 90 getötet, 1 überlebt, 17 ungültig (Fehler in einer Definition).
-* Sätze ohne brechenden Mutanten: `weitere_daten` und `kontodaten_beispiele` (sie prüfen Längen und Anfang oder Ende der Datenlisten; der Mutator verändert Zeichenketten und Listeninhalte nicht, und `kontodatenUebermitteln` ist die Identität). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `bisherigesRecht2022`, `abs21dAbs3Anzuwenden`, `datenVerfahren`, `datenAuszahlungsstellen`, `datenLohnzettel`, `kontodatenUebermitteln`.
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 119 Mutanten, 101 gültig, 100 getötet, 1 überlebt, 18 ungültig (Fehler in einer Definition).
+* Sätze ohne brechenden Mutanten: `kontodaten_beispiele` (`kontodatenUebermitteln` ist die Identität, jeder Mutant ist ein Typfehler). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `bisherigesRecht2022`, `abs21dAbs3Anzuwenden`, `kontodatenUebermitteln` (Aliase auf Bausteine). Die Datenlisten selbst sind Zeichenketten und werden vom Mutator nicht verändert; ihr Wortlaut wird von `tools/zitate.py` gegen den RIS-Text geprüft (jedes Element steht in der Doku in ‚…‘).
 * Überlebender (gleichwertig): Die Vertauschung der Argumente von `spaeter` in `fruehesterBeginnAngehoerigenbonus`; `spaeter` ist symmetrisch.
 
 Keine Rechtsauskunft. Siehe README.
@@ -148,7 +153,8 @@ namespace AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.BPGG.Uebergang1993BPGG (Anordnung Beginn Verfahrensstand verfahrensstand bisherigeBestimmungen gerichtlicheVerfahren spaeter)
+open AustrianLawLean.BPGG.Uebergang1993BPGG (Anordnung Beginn Verfahrensstand verfahrensstand bisherigeBestimmungen gerichtlicheVerfahren spaeter antragRechtzeitig beispielKalender)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren)
 
 /-! ## § 48g Abs 1 bis 9: Erschwerniszuschlag, Verfahren, Angehörigenbonus -/
 
@@ -172,15 +178,18 @@ Stufen 5 bis 7 (§ 4 Abs 2) zu beurteilen ist.
 def ohneNeueBegutachtung (zusatzerfordernisZuBeurteilen : Bool) : Anordnung := if zusatzerfordernisZuBeurteilen = true then .nichtAngeordnet else .angeordnet
 
 /-- **§ 48g Abs 2 Satz 2 erster Teil:** Erfolgt die Antragstellung bis 31. Dezember 2023 und liegen die Voraussetzungen für eine höhere Stufe durch die Erhöhung des Zeitwerts vor (Wertung), gebührt
-das höhere Pflegegeld ab 1. Jänner 2023. Spätere Anträge: die Norm bestimmt keinen Beginn.
+das höhere Pflegegeld ab 1. Jänner 2023. Spätere Anträge: die Norm bestimmt keinen Beginn. Der 31. Dezember 2023 war ein Sonntag, der 1. Jänner 2024 ein Feiertag: Ist die Antragstellung eine Frist, endet sie im AVG-Zweig mit der
+Verschiebung nach § 33 Abs 2 AVG am Dienstag, dem 2. Jänner 2024; im ASVG-Zweig (§ 24 BPGG) ist ein Antrag nach dem 31. Dezember 2023 `offen` (`antragRechtzeitig`).
 @key p48g/abs2/satz2 -/
-def hoeheresPflegegeldRueckwirkend (antrag : Datum) (voraussetzungen : Wertung) : Beginn :=
-  if Datum.le antrag ⟨2023, 12, 31⟩ then
+def hoeheresPflegegeldRueckwirkend (v : Verfahren) (k : AustrianLawLean.AVG.Fristen.Kalender) (antrag : Datum) (voraussetzungen : Wertung) : Beginn :=
+  match antragRechtzeitig v k ⟨2023, 12, 31⟩ antrag with
+  | some true =>
     match voraussetzungen with
     | .ja => .ab jaenner2023
     | .nein => .nichtAngeordnet
     | .offen => .offen
-  else .nichtAngeordnet
+  | some false => .nichtAngeordnet
+  | none => .offen
 
 /-- **§ 48g Abs 2 Satz 2 zweiter Teil:** Über die Neubemessung sind Bescheide zu erlassen; § 25 Abs 4 und § 27 Abs 3 sind nicht anzuwenden.
 @key p48g/abs2/satz2 -/
@@ -190,6 +199,15 @@ def abs25Abs4Abs27Abs3Ausgeschlossen (neubemessungNachParagraph48g : Bool) : Ano
 Bestimmungen des Gesetzes und der Einstufungsverordnung zugrunde zu legen.
 @key p48g/abs3 -/
 def bisherigesRecht2022 (abschluss : Option Datum) (zeitpunkt : Datum) : Anordnung := bisherigeBestimmungen jaenner2023 abschluss zeitpunkt
+
+/-- **§ 48g Abs 4 Satz 1:** Die Neubemessung des Pflegegeldes auf Grund der Änderung des § 7 ist von Amts wegen vorzunehmen (`true`: die Neubemessung beruht auf dieser Änderung); sonst ordnet die Norm nichts an.
+@key p48g/abs4 -/
+def neubemessungVonAmtsWegen (beruhtAufAenderungParagraph7 : Bool) : Anordnung := if beruhtAufAenderungParagraph7 = true then .angeordnet else .nichtAngeordnet
+
+/-- **§ 48g Abs 4 Satz 1 zweiter Teil:** § 9 Abs 5 Z 3 ist sinngemäß anzuwenden: Die Neubemessung auf Grund gesetzlicher Änderungen wird mit Beginn des Monats wirksam, in dem die Änderung eingetreten ist. Die Änderung des § 7
+trat am 1. Jänner 2023 in Kraft (§ 49 Abs 33), die Neubemessung wirkt damit ab dem Ersten des Monats der Änderung; `aenderung` ist der Tag, an dem die Änderung eingetreten ist.
+@key p48g/abs4 -/
+def wirksamkeitNeubemessung (aenderung : Datum) : Datum := ⟨aenderung.jahr, aenderung.monat, 1⟩
 
 /-- **§ 48g Abs 5:** § 21d Abs 3 in der Fassung BGBl. I Nr. 129/2022 ist auf alle am 1. Jänner 2023 noch nicht abgeschlossenen Verfahren anzuwenden. Fällt der Abschluss auf den 1. Jänner 2023, ist es offen.
 @key p48g/abs5 -/
@@ -255,22 +273,20 @@ def vorrangigerBonus (voraussetzungen21g voraussetzungen21h : Bool) : Option Bon
 @key p48g/abs10/satz1 -/
 def statistikUebermittlung (verlangt : Bool) : Anordnung := if verlangt = true then .angeordnet else .nichtAngeordnet
 
-/-- **§ 48g Abs 10 Z 1:** Datenarten der pflegebedürftigen Person (sechs; Kurzbezeichnungen).
+/-- **§ 48g Abs 10 Z 1:** Datenarten der pflegebedürftigen Person im Wortlaut der lit a bis f: „Name“; „Sozialversicherungsnummer“; „Geburtsdatum“; „Geschlecht“; „Pflegegeldstufe“; „Adresse“.
 @key p48g/abs10/z1 -/
 def datenPflegebeduerftige : List String := ["Name", "Sozialversicherungsnummer", "Geburtsdatum", "Geschlecht", "Pflegegeldstufe", "Adresse"]
 
-/-- **§ 48g Abs 10 Z 2:** Datenarten des pflegenden nahen Angehörigen (sieben; Kurzbezeichnungen).
+/-- **§ 48g Abs 10 Z 2:** Datenarten des pflegenden nahen Angehörigen im Wortlaut der lit a bis g: „Name“; „Sozialversicherungsnummer“; „Geburtsdatum“; „Geschlecht“; „Adresse“; „Verwandtschaftsverhältnis zur pflegebedürftigen Person“; „Vorliegen eines Angehörigenbonus nach § 21g BPGG“.
 @key p48g/abs10/z2 -/
-def datenAngehoerige : List String :=
-  ["Name", "Sozialversicherungsnummer", "Geburtsdatum", "Geschlecht", "Adresse", "Verwandtschaftsverhältnis", "Vorliegen eines Angehörigenbonus nach § 21g"]
+def datenAngehoerige : List String := ["Name", "Sozialversicherungsnummer", "Geburtsdatum", "Geschlecht", "Adresse", "Verwandtschaftsverhältnis zur pflegebedürftigen Person", "Vorliegen eines Angehörigenbonus nach § 21g BPGG"]
 
-/-- **§ 48g Abs 10 Z 3:** Verfahrensdaten (fünfzehn; Kurzbezeichnungen).
+/-- **§ 48g Abs 10 Z 3:** Verfahrensdaten im Wortlaut der lit a bis o: „Entscheidungsträger“; „Anlassdatum bzw. altes Anlassdatum bei Antragverschiebung“; „Einlangsdatum“; „Anlassart“; „Erledigungsart“; „Erledigungsdatum“; „Ablehnungsgrund“; „Leistungsbeginn“; „Bescheiddatum der Erledigung bzw. Wegfall“; „Leistungsart“; „Wegfallgrund“; „Leistungsende“; „Anweisungsbeginn“; „Anweisungsende“; „Anweisungsbetrag“.
 @key p48g/abs10/z3 -/
 def datenVerfahren : List String :=
-  ["Entscheidungsträger", "Anlassdatum", "Einlangsdatum", "Anlassart", "Erledigungsart", "Erledigungsdatum", "Ablehnungsgrund", "Leistungsbeginn", "Bescheiddatum der Erledigung bzw. Wegfall",
-   "Leistungsart", "Wegfallgrund", "Leistungsende", "Anweisungsbeginn", "Anweisungsende", "Anweisungsbetrag"]
+  ["Entscheidungsträger", "Anlassdatum bzw. altes Anlassdatum bei Antragverschiebung", "Einlangsdatum", "Anlassart", "Erledigungsart", "Erledigungsdatum", "Ablehnungsgrund", "Leistungsbeginn", "Bescheiddatum der Erledigung bzw. Wegfall", "Leistungsart", "Wegfallgrund", "Leistungsende", "Anweisungsbeginn", "Anweisungsende", "Anweisungsbetrag"]
 
-/-- **§ 48g Abs 11 lit a bis i:** Daten der Auszahlungsstellen über Pensionen und gleichwertige Leistungen (neun; Kurzbezeichnungen).
+/-- **§ 48g Abs 11 lit a bis i:** Daten der Auszahlungsstellen im Wortlaut: „die Bruttopension, den Ruhegenuss, den Versorgungsgenuss bzw. gleichwertige Leistungen“; „den darin enthaltenen besonderen Steigerungsbetrag (§ 248 ASVG, § 141 GSVG bzw. § 132 BSVG) bzw. gleichwertige Leistungsbestandteile“; „den Kinderzuschuss bzw. gleichwertige Leistungen“; „die Ausgleichszulage, die Ergänzungszulage bzw. gleichwertige Leistungen“; „den Ausgleichszulagenbonus / Pensionsbonus bzw. gleichwertige Leistungen“; „die Abfertigung der Witwen(Witwer)pension und Abfindung bzw. gleichwertige Leistungen“; „die wiederkehrenden Geldleistungen aus der Arbeitslosenversicherung sowie nach den Bestimmungen über die Arbeitsmarktförderung und die Sonderunterstützung“; „die für die gemeinsame Versteuerung gemäß § 47 Abs. 3 bis 5 EStG zuständige Stelle“; „die auszahlende Stelle einer Leistung, die vom Träger der Sozialversicherung oder der für die Auszahlung gleichwertiger Leistungen nach landesgesetzlichen oder bundesgesetzlichen Regelungen zuständigen Stelle gemäß § 47 Abs. 3 bis 5 EStG gemeinsam versteuert wird“.
 @key p48g/abs11/satz1
 @key p48g/abs11/lita
 @key p48g/abs11/litb
@@ -282,8 +298,7 @@ def datenVerfahren : List String :=
 @key p48g/abs11/lith
 @key p48g/abs11/liti -/
 def datenAuszahlungsstellen : List String :=
-  ["Bruttopension, Ruhegenuss, Versorgungsgenuss", "besonderer Steigerungsbetrag", "Kinderzuschuss", "Ausgleichszulage, Ergänzungszulage", "Ausgleichszulagenbonus, Pensionsbonus",
-   "Abfertigung der Witwen(Witwer)pension und Abfindung", "wiederkehrende Geldleistungen aus der Arbeitslosenversicherung", "Stelle der gemeinsamen Versteuerung", "auszahlende Stelle gemeinsam versteuerter Leistungen"]
+  ["die Bruttopension, den Ruhegenuss, den Versorgungsgenuss bzw. gleichwertige Leistungen", "den darin enthaltenen besonderen Steigerungsbetrag (§ 248 ASVG, § 141 GSVG bzw. § 132 BSVG) bzw. gleichwertige Leistungsbestandteile", "den Kinderzuschuss bzw. gleichwertige Leistungen", "die Ausgleichszulage, die Ergänzungszulage bzw. gleichwertige Leistungen", "den Ausgleichszulagenbonus / Pensionsbonus bzw. gleichwertige Leistungen", "die Abfertigung der Witwen(Witwer)pension und Abfindung bzw. gleichwertige Leistungen", "die wiederkehrenden Geldleistungen aus der Arbeitslosenversicherung sowie nach den Bestimmungen über die Arbeitsmarktförderung und die Sonderunterstützung", "die für die gemeinsame Versteuerung gemäß § 47 Abs. 3 bis 5 EStG zuständige Stelle", "die auszahlende Stelle einer Leistung, die vom Träger der Sozialversicherung oder der für die Auszahlung gleichwertiger Leistungen nach landesgesetzlichen oder bundesgesetzlichen Regelungen zuständigen Stelle gemäß § 47 Abs. 3 bis 5 EStG gemeinsam versteuert wird"]
 
 /-- Die Kalenderjahre, über die die Daten zu übermitteln sind (§ 48g Abs 11 Satz 1, § 48h Abs 1 Z 1): das Kalenderjahr vor der Antragstellung und die folgenden Kalenderjahre, in denen Anspruch besteht
 (bis zum `letztenJahr`; liegt dieses vor der Antragstellung, bleibt das Vorjahr).
@@ -338,11 +353,10 @@ def uebermittlungspflicht (erstmals : Option Datum) (tag : Datum) : Anordnung :=
 @key p48h/abs5/satz2 -/
 def verordnungErlassenRechtzeitig (erlassenAm : Datum) : Bool := Datum.le erlassenAm ⟨2023, 12, 31⟩
 
-/-- **§ 48h Abs 1 Z 1 lit a bis h:** Lohnzettel-Datenarten (acht; Kurzbezeichnungen).
+/-- **§ 48h Abs 1 Z 1 lit a bis h:** Lohnzetteldaten im Wortlaut: „die Art des Lohnzettels“; „die soziale Stellung“; „die Bruttobezüge (gemäß § 25 EStG 1988)“; „die insgesamt für lohnsteuerpflichtige Einkommen einbehaltenen SV-Beiträge, die einbehaltene Kammerumlage, die einbehaltene Wohnbauförderung“; „die einbehaltenen SV-Beiträge für Bezüge gemäß § 67 Abs. 3 bis 8 (ausgen. § 67 Abs. 5 zweiter Teilstrich) sowie § 3 Abs. 1 Z 35, soweit steuerfrei bzw. mit festem Steuersatz versteuert“; „die steuerfreien bzw. mit festen Sätzen versteuerten Bezüge gemäß § 67 Abs. 3 bis 8 (ausgen. § 67 Abs. 5 zweiter Teilstrich), vor Abzug der SV-Beiträge“; „die Lohnsteuer mit festen Sätzen gemäß § 67 Abs. 3 bis 8 (ausgen. § 67 Abs. 5 zweiter Teilstrich)“; „die insgesamt einbehaltene Lohnsteuer“. Die Daten sind „getrennt nach Dienstgebern“ zu übermitteln (Satz 1) und betreffen das Kalenderjahr vor der Antragstellung und die folgenden Kalenderjahre mit Anspruch (`uebermittlungsjahre`).
 @key p48h/abs1/z1 -/
 def datenLohnzettel : List String :=
-  ["Art des Lohnzettels", "soziale Stellung", "Bruttobezüge", "einbehaltene SV-Beiträge, Kammerumlage, Wohnbauförderung", "SV-Beiträge für Bezüge nach § 67 Abs 3 bis 8 und § 3 Abs 1 Z 35",
-   "steuerfreie bzw. mit festen Sätzen versteuerte Bezüge", "Lohnsteuer mit festen Sätzen", "insgesamt einbehaltene Lohnsteuer"]
+  ["die Art des Lohnzettels", "die soziale Stellung", "die Bruttobezüge (gemäß § 25 EStG 1988)", "die insgesamt für lohnsteuerpflichtige Einkommen einbehaltenen SV-Beiträge, die einbehaltene Kammerumlage, die einbehaltene Wohnbauförderung", "die einbehaltenen SV-Beiträge für Bezüge gemäß § 67 Abs. 3 bis 8 (ausgen. § 67 Abs. 5 zweiter Teilstrich) sowie § 3 Abs. 1 Z 35, soweit steuerfrei bzw. mit festem Steuersatz versteuert", "die steuerfreien bzw. mit festen Sätzen versteuerten Bezüge gemäß § 67 Abs. 3 bis 8 (ausgen. § 67 Abs. 5 zweiter Teilstrich), vor Abzug der SV-Beiträge", "die Lohnsteuer mit festen Sätzen gemäß § 67 Abs. 3 bis 8 (ausgen. § 67 Abs. 5 zweiter Teilstrich)", "die insgesamt einbehaltene Lohnsteuer"]
 
 /-- **§ 48h Abs 1 Z 2:** Das letzte Kalenderjahr, für das ein rechtskräftiger Einkommensteuerbescheid vorliegt; `none`, wenn keiner vorliegt.
 @key p48h/abs1/z2 -/
@@ -360,12 +374,15 @@ theorem abs1_beispiele :
     hoehereStufeAb2023 true .ja = .ab ⟨2023, 1, 1⟩ ∧ hoehereStufeAb2023 true .nein = .nichtAngeordnet ∧ hoehereStufeAb2023 true .offen = .offen ∧
     hoehereStufeAb2023 false .ja = .nichtAngeordnet := by decide
 
-/-- § 48g Abs 2: Zusatzerfordernis (Stufen 5 bis 7) zu beurteilen: nicht ohne Begutachtung; sonst ohne. Antrag am 31. Dezember 2023 (noch), am 1. Jänner 2024 (nicht mehr). -/
+set_option maxRecDepth 100000 in
+/-- § 48g Abs 2: Zusatzerfordernis (Stufen 5 bis 7) zu beurteilen: nicht ohne Begutachtung; sonst ohne. Antrag am 31. Dezember 2023 sowie am 1. und 2. Jänner 2024 (AVG-Zweig, Verschiebung nach § 33 Abs 2 AVG) rechtzeitig, am 3. Jänner 2024 nicht; im ASVG-Zweig nach dem 31. Dezember 2023 offen. -/
 theorem abs2_beispiele :
     ohneNeueBegutachtung true = .nichtAngeordnet ∧ ohneNeueBegutachtung false = .angeordnet ∧
-    hoeheresPflegegeldRueckwirkend ⟨2023, 12, 31⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧ hoeheresPflegegeldRueckwirkend ⟨2024, 1, 1⟩ .ja = .nichtAngeordnet ∧
-    hoeheresPflegegeldRueckwirkend ⟨2023, 12, 31⟩ .nein = .nichtAngeordnet ∧ hoeheresPflegegeldRueckwirkend ⟨2023, 12, 31⟩ .offen = .offen ∧
-    hoeheresPflegegeldRueckwirkend ⟨2023, 1, 1⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧
+    hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2023, 12, 31⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧ hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2024, 1, 1⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧
+    hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2024, 1, 2⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧ hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2024, 1, 3⟩ .ja = .nichtAngeordnet ∧
+    hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2023, 12, 31⟩ .nein = .nichtAngeordnet ∧ hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2023, 12, 31⟩ .offen = .offen ∧
+    hoeheresPflegegeldRueckwirkend .avg beispielKalender ⟨2023, 1, 1⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧
+    hoeheresPflegegeldRueckwirkend .asvg beispielKalender ⟨2023, 12, 31⟩ .ja = .ab ⟨2023, 1, 1⟩ ∧ hoeheresPflegegeldRueckwirkend .asvg beispielKalender ⟨2024, 1, 1⟩ .ja = .offen ∧
     abs25Abs4Abs27Abs3Ausgeschlossen true = .angeordnet ∧ abs25Abs4Abs27Abs3Ausgeschlossen false = .nichtAngeordnet := by decide
 
 /-- § 48g Abs 3 und 5: Tag davor, am Tag und danach beim Stichtag 1. Jänner 2023. -/
@@ -374,6 +391,15 @@ theorem stichtag_2023_grenzen :
     bisherigesRecht2022 (some ⟨2022, 12, 31⟩) ⟨2022, 12, 31⟩ = .nichtAngeordnet ∧ bisherigesRecht2022 (some ⟨2023, 1, 1⟩) ⟨2022, 12, 31⟩ = .offen ∧
     abs21dAbs3Anzuwenden none = .angeordnet ∧ abs21dAbs3Anzuwenden (some ⟨2022, 12, 31⟩) = .nichtAngeordnet ∧
     abs21dAbs3Anzuwenden (some ⟨2023, 1, 1⟩) = .offen ∧ abs21dAbs3Anzuwenden (some ⟨2023, 1, 2⟩) = .angeordnet := by decide
+
+/-- § 48g Abs 4: von Amts wegen bei Beruhen auf der Änderung des § 7; die Wirksamkeit am Monatsersten (die Änderung des § 7 am 1. Jänner 2023 wie am 15. Jänner 2023 gleich ab 1. Jänner); der 1. Juli 2023 des Abs 7 ist der Wirkungstag nach § 49 Abs 34. -/
+theorem abs4_beispiele :
+    neubemessungVonAmtsWegen true = .angeordnet ∧ neubemessungVonAmtsWegen false = .nichtAngeordnet ∧
+    wirksamkeitNeubemessung ⟨2023, 1, 1⟩ = ⟨2023, 1, 1⟩ ∧ wirksamkeitNeubemessung ⟨2023, 1, 15⟩ = ⟨2023, 1, 1⟩ ∧ wirksamkeitNeubemessung ⟨2023, 2, 28⟩ = ⟨2023, 2, 1⟩ ∧
+    AustrianLawLean.BPGG.InkrafttretenBPGG.geltungsbeginn AustrianLawLean.BPGG.InkrafttretenBPGG.paragraph49 34 0 AustrianLawLean.BPGG.InkrafttretenBPGG.keineKundmachung
+      AustrianLawLean.BPGG.InkrafttretenBPGG.keinEreignis = some juli2023 ∧
+    AustrianLawLean.BPGG.InkrafttretenBPGG.geltungsbeginn AustrianLawLean.BPGG.InkrafttretenBPGG.paragraph49 33 0 AustrianLawLean.BPGG.InkrafttretenBPGG.keineKundmachung
+      AustrianLawLean.BPGG.InkrafttretenBPGG.keinEreignis = some jaenner2023 := by decide
 
 /-- § 48g Abs 6: Abs 1, 3, 4 und 5 gelten auch für gerichtliche Verfahren; Abs 2 und 7 sind nicht geregelt. -/
 theorem gerichtlich_beispiele :
@@ -407,14 +433,14 @@ theorem vorrang_21g (b : Bool) : vorrangigerBonus true b = some .paragraph21g :=
 /-- § 48g Abs 10: Zahl der Datenarten (6, 7 und 15), Übermittlung nur auf Verlangen. -/
 theorem statistik_daten :
     datenPflegebeduerftige.length = 6 ∧ datenAngehoerige.length = 7 ∧ datenVerfahren.length = 15 ∧
-    datenPflegebeduerftige.head? = some "Name" ∧ datenAngehoerige.getLast? = some "Vorliegen eines Angehörigenbonus nach § 21g" ∧
+    datenPflegebeduerftige.head? = some "Name" ∧ datenAngehoerige.getLast? = some "Vorliegen eines Angehörigenbonus nach § 21g BPGG" ∧
     datenVerfahren.getLast? = some "Anweisungsbetrag" ∧
     statistikUebermittlung true = .angeordnet ∧ statistikUebermittlung false = .nichtAngeordnet := by decide
 
 /-- § 48g Abs 11 und § 48h Abs 1 Z 1: Zahl der Datenarten (9 und 8). -/
 theorem weitere_daten :
-    datenAuszahlungsstellen.length = 9 ∧ datenLohnzettel.length = 8 ∧ datenAuszahlungsstellen.head? = some "Bruttopension, Ruhegenuss, Versorgungsgenuss" ∧
-    datenLohnzettel.getLast? = some "insgesamt einbehaltene Lohnsteuer" := by decide
+    datenAuszahlungsstellen.length = 9 ∧ datenLohnzettel.length = 8 ∧ datenAuszahlungsstellen.head? = some "die Bruttopension, den Ruhegenuss, den Versorgungsgenuss bzw. gleichwertige Leistungen" ∧
+    datenLohnzettel.getLast? = some "die insgesamt einbehaltene Lohnsteuer" ∧ datenVerfahren[1]? = some "Anlassdatum bzw. altes Anlassdatum bei Antragverschiebung" := by decide
 
 /-- Die Übermittlungsjahre: bei Antrag 2024 und Anspruch bis 2026 die Jahre 2023 bis 2026; bei Anspruchsende 2023 nur das Vorjahr 2023; bei Anspruch bis zum Antragsjahr 2024 die Jahre 2023 und 2024. -/
 theorem uebermittlungsjahre_beispiele :
