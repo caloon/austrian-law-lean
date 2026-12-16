@@ -6,13 +6,13 @@ Beitrag eines vertrauten Committers: neues Modul `AustrianLawLean/Bauordnung/Sch
 * **Recht:** Die Schwellen für Becken und Carport in den neun Querschnitten stimmen mit den Texten im Zwischenspeicher überein (Wien § 62a Z 22 und Z 13, NÖ § 17 Z 2, Oö § 25 und § 26, Steiermark §§ 19, 20, 21, Tirol § 28 Abs 2 lit h, Kärnten § 7 Abs 1 lit a Z 6 und 17, Burgenland § 16 Abs 3 Z 2 und 3, Vorarlberg § 19 lit e). Richtung, Verknüpfung und `none` bei Schweigen des Textes sind richtig. Funde der Klassen 1 und 2: keine.
 * **Sätze:** Die Allaussagen beweisen genau „nicht strenger“ (`rang` klein ≤ `rang` groß), die Voraussetzung ist erfüllbar, die Ordnung ist durch `strenger_beispiel_pool_carport` als echt belegt; Axiome nur `propext`, `Classical.choice`, `Quot.sound`.
 * **Klasse 4 (sechs Prosa-Funde), im Review-Commit behoben:** Abstandsflächen-Aussage in `site/befunde.md` auf die Steiermark beschränkt und als Modelllücke gekennzeichnet, leere Länder genannt; Vorarlberger Carport (`none`) im Modulkopf ergänzt; Lücken der Beckenfrage vollständig (Burgenland); Verweis auf `StmkBauG.carport_einfriedung_randfaelle` in der Carport-Frage; überholte Zeile im zweiten Prüfbericht korrigiert.
-* **Review-Commit:** siehe Verlauf des Zweigs `pr-1110` („Review PR 1110“).
+* **Review-Commit:** e160aae3 („Review PR 1110“).
 
 ## Nachfolgearbeit
 * **Klasse 3:** Die Voraussetzung eingehaltener Abstandsflächen gilt für alle neun Länder, ist nach einer Stichprobe an sechs Grenzpaaren (Carport) aber nur in der Steiermark nötig. Ein stärkerer Satz: acht Länder ohne Voraussetzung, Steiermark mit. Nicht nötig für den Merge; das Gartenhaus-Modul hat dieselbe Form.
 
 ## Gate
-Gate: volles Gate grün (wird nach dem Review-Commit vom Maintainer gefahren).
+Gate: volles Gate grün (alle 19 Spalten 0) auf dem Stand mit main vom 16. 12. (nach #1100 und #1107).
 
 ## Nicht geprüft
 * Gate und Webseitenbau (`check_links`) im Review; Namen in Code-Schrift nur von Hand verglichen.
