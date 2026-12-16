@@ -1206,6 +1206,7 @@ import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
+import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
@@ -1573,6 +1574,8 @@ import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
@@ -2140,6 +2143,8 @@ import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TJG.Querschnitt
+import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
@@ -2313,6 +2318,7 @@ import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
+import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

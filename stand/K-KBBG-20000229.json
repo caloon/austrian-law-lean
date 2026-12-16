@@ -1,0 +1,55 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000229",
+  "indizes": [
+    "53 Kindergärten, Horte und Schülerheime"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40020077",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Gruppen.lean"
+      ],
+      "notiz": "Fassung 01.01.2025 bis 31.12.2026; Nachfolgefassung ab 01.01.2027 mit gleichem Staffel-Wortlaut in lit a, c, d (RIS-Abruf des Readers); Dokumentnummer der Fassung ab 01.01.2027: LKT40020078 (RIS-Website, 16.12.2026)",
+      "hash": "sha256:8cecb5e31d5a88ce7cfc547bf2ea7ddd836edb71303e95944580a5237bec2f24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "bekannt": [
+        "LKT40020078"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40017880",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchspflicht.lean"
+      ],
+      "hash": "sha256:24d59bc321b585087151e2514a56675841796016ef74090cebd0bf2a1895cf68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40015033",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchspflicht.lean"
+      ],
+      "hash": "sha256:9495bc3c76a30ea8a716153e3d1ad237efbec31b0e1507438a517c46f5c49942",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16"
+    }
+  ]
+}
