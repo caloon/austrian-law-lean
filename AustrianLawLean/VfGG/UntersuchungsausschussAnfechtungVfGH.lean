@@ -127,6 +127,10 @@ geprüft. Nicht abgefragt: VwGH und VfGH (die Entscheidungen des VfGH zu Untersu
 * Der Tag der Einbringung ist der Tag der Postaufgabe oder der Überreichung (§ 35 Abs 2 VfGG, Postlauf nicht eingerechnet).
 * Die Sollfrist von vier Wochen („tunlichst“) hat keine Rechtsfolge: Der Text nennt keine; das Modell sagt nur, ob die Entscheidung im Ziel liegt.
 
+## Mutationstest
+
+`tools/mutiere.py`: 79 Mutanten, 69 gültig, 67 getötet, 2 überlebt, 10 ungültig. Die beiden Überlebenden vertauschen Argumente in `beschlussRechtswidrig` (`fuerRechtswidrigZuErklaeren zurueckzuweisen abzuweisen`) und `handlungInZwischenzeit` (`handlungErlaubt`); beide Verknüpfungen sind kommutativ, die Mutanten sind gleichwertig (deshalb auch „ohne Killer“ bei `beschlussRechtswidrig`). Ohne gültigen Mutanten sind `beginn56c`, `untersuchungsausschussGiltAlsEingesetzt` und `verlangenWirksam`; Handmutanten (`gaenzlich` mit Beginn des Präsidenten statt Behandlungsbeginn; Ergebnis immer `.ja`; `rechtswidrigFestgestellt` statt `anEntscheidungGeknuepft`) brechen `lesarten_56c_ganz`, `eingesetzt_beispiele` bzw. `verlangenWirksam_beispiele`. Diese zwei Sätze brechen keinen Mutanten des Werkzeugs, wohl aber die Handmutanten.
+
 ## Nicht modelliert
 
 * Die Verfahrensordnung für parlamentarische Untersuchungsausschüsse (Anlage 1 zum Geschäftsordnungsgesetz des Nationalrates): die dort genannten Zeitpunkte
@@ -329,8 +333,9 @@ inductive Ereignis where
   | ablaufFristStrafverfolgung
   deriving DecidableEq, Repr
 
-/-- Das Ereignis, an dem die Frist des Verfahrens anknüpft. Beim Verfahren nach § 56c ist es bei teilweiser Unzulässigkeit die Feststellung des
-    Präsidenten, bei gänzlicher der Behandlungsbeginn (Lesart 1, siehe `beginn56c`). -/
+/-- Das Ereignis, an dem die Frist des Verfahrens anknüpft. Beim Verfahren nach § 56c ist es nur bei teilweiser Unzulässigkeit die Feststellung des
+    Präsidenten; bei gänzlicher Unzulässigkeit ist es nach Lesart 1 der Behandlungsbeginn (siehe `beginn56c`). Hier steht die Feststellung des
+    Präsidenten; die vollständige Rechnung für § 56c leistet `anfechtungRechtzeitig56c`. -/
 def ereignis : Verfahren → Ereignis
   | .anfechtungBeschlussGeschaeftsordnungsausschuss => .feststellungPraesident
   | .beweisbeschlussGrundsaetzlich => .feststellungPraesident
@@ -351,10 +356,15 @@ def beginne (e : Ereignis) (tag : Tag) : Tag × Tag :=
 
 /-- Ist ein Schriftsatz im Verfahren `v`, am Tag `eingebracht` zur Post gegeben oder überreicht, rechtzeitig? Das Ereignis liegt am Tag `tag`.
     `ja`, wenn nach allen Lesarten des Beginns rechtzeitig, `nein`, wenn nach allen verspätet, sonst `offen`.
+    Für das Verfahren nach § 56c hängt der Beginn von der Art der Unzulässigerklärung ab (Satz 2 gegen Satz 3): Dieser Aufruf kann das nicht
+    wissen und liefert dort `offen`; für § 56c gilt `anfechtungRechtzeitig56c`.
     @key p56c/abs1/satz2 -/
 def rechtzeitig (k : Fristkalender) (v : Verfahren) (tag eingebracht : Tag) : Wertung :=
-  let b := beginne (ereignis v) tag
-  wochenfristGewahrtLesarten k b.1 b.2 eingebracht fristWochen
+  match v with
+  | .anfechtungBeschlussGeschaeftsordnungsausschuss => .offen
+  | _ =>
+    let b := beginne (ereignis v) tag
+    wochenfristGewahrtLesarten k b.1 b.2 eingebracht fristWochen
 
 /-- Beschluss des Untersuchungsausschusses am Mittwoch, 4. November 2026: Die Frist endet am Mittwoch, 18. November; am letzten Tag ja, am Tag danach
     nein, am Tag davor ja (§ 56e Abs 4). -/
@@ -392,6 +402,11 @@ theorem beginne_beispiele :
     beginne .veroeffentlichungErgaenzung 10 = (10, 10) ∧ beginne .behandlungsbeginnBericht 10 = (10, 10) := by
   decide
 
+/-- Für das Verfahren nach § 56c liefert `rechtzeitig` keine Aussage, weil der Beginn von der Art der Unzulässigerklärung abhängt;
+    bei gänzlicher Unzulässigkeit sind es zwei Lesarten (`offen` im Zwischenbereich, `lesarten_56c_ganz`). -/
+theorem rechtzeitig_56c_offen (k : Fristkalender) (tag eingebracht : Tag) :
+    rechtzeitig k .anfechtungBeschlussGeschaeftsordnungsausschuss tag eingebracht = .offen := rfl
+
 /-- Wie wird der Beginn der Frist des § 56c bei teilweiser oder gänzlicher Unzulässigkeitserklärung bestimmt? -/
 inductive Unzulaessigerklaerung where
   /-- Das Verlangen ist ganz oder teilweise für unzulässig erklärt worden, aber nicht gänzlich. -/
@@ -408,7 +423,8 @@ def beginn56c (art : Unzulaessigerklaerung) (praesidentZeitpunkt behandlungsbegi
   | .teilweise => (praesidentZeitpunkt, praesidentZeitpunkt)
   | .gaenzlich => (behandlungsbeginn, praesidentZeitpunkt)
 
-/-- Ist die Anfechtung nach § 56c am Tag `eingebracht` rechtzeitig? -/
+/-- Ist die Anfechtung nach § 56c am Tag `eingebracht` rechtzeitig? `offen`, wo die Lesarten von Satz 2 und Satz 3 auseinandergehen.
+    @key p56c/abs1/satz2 -/
 def anfechtungRechtzeitig56c (k : Fristkalender) (art : Unzulaessigerklaerung) (praesidentZeitpunkt behandlungsbeginn eingebracht : Tag) : Wertung :=
   let b := beginn56c art praesidentZeitpunkt behandlungsbeginn
   wochenfristGewahrtLesarten k b.1 b.2 eingebracht fristWochen

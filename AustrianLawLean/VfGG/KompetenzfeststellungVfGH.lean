@@ -71,6 +71,10 @@ ob es Rechtsprechung gibt, die die Bestimmungen anders zitiert, ist damit nicht 
 * Die Rechtsfolge eines fehlenden Bestandteils des Antrags (Verbesserung, Zurückweisung) steht nicht in den §§ 53 bis 55 und ist nicht
   Teil des Modells; `fehlend` meldet nur, was fehlt.
 
+## Mutationstest
+
+`tools/mutiere.py`: 34 Mutanten, 34 gültig, 34 getötet, 0 überlebt. Ohne gültigen Mutanten sind `aufhebungAuszusprechen` (Aufruf von `anEntscheidungGeknuepft`) und `alleRegierungen` (feste Liste); Handmutanten (Ergebnis immer `.ja` bzw. `.land .wien` aus der Liste gestrichen) brechen `aufhebungAuszusprechen_beispiele` bzw. die Sätze zu `alleRegierungen` (Lean-Fehler beim Übersetzen). Der Satz `aufhebungAuszusprechen_beispiele` bricht keinen Mutanten des Werkzeugs, aber den Handmutanten.
+
 ## Nicht modelliert
 
 * Die Einzelheiten der Kompetenzkonflikte nach Art 138 Abs 1 B-VG (§§ 46 bis 50 VfGG) und das Verfahren dazu: andere Pakete.

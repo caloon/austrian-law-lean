@@ -53,6 +53,10 @@ Nicht abgefragt: Dieses Hilfsmodul modelliert keine Norm; die Rechtsprechung ste
 * Bei der Rückwärtsrechnung („spätestens eine Woche vor der Verhandlung“) gibt es keine Verschiebung auf einen Werktag; § 126 Abs 2 ZPO
   spricht vom „Ende einer Frist“, die Rückwärtsfrist hat kein Ende in diesem Sinn.
 
+## Mutationstest
+
+`tools/mutiere.py`: 24 Mutanten, 23 gültig, 20 getötet, 3 überlebt, 1 ungültig. Alle drei Überlebenden sind gleichwertig: `handlungErlaubt` und `fuerRechtswidrigZuErklaeren` mit vertauschten Argumenten von `Wertung.oder` bzw. `Wertung.und` (kommutativ), und `wochenfristEnde` mit `verschiebe k true` statt `false`, weil `Regel.zpo126` das Karfreitags-Kennzeichen nicht auswertet (ausgesprochen in `zpo126_ende_unabhaengig_von_karfreitag`; deshalb bricht auch dieser Satz keinen Mutanten, er belegt gerade die Gleichwertigkeit).
+
 ## Nicht modelliert
 
 * Der Zeitpunkt innerhalb des Tages (Uhrzeit) und die elektronische Einbringung.

@@ -58,6 +58,10 @@ zitiert, ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH.
 * „Ohne Verzug“ und „im Einzelnen“ begründet sind Wertungen; sie stehen als Eingaben mit `offen` als offenem Ausgang.
 * Als beteiligt gelten die Regierungen, die die Eingabe `beteiligte` nennt; wer beteiligt ist, folgt aus der Vereinbarung selbst, nicht aus dem VfGG.
 
+## Mutationstest
+
+`tools/mutiere.py`: 35 Mutanten, 35 gültig, 35 getötet, 0 überlebt. Ohne gültigen Mutanten sind `ladungVollstaendig` und `vertreter`; Handmutanten (`any` statt `all`; `.land .tirol` statt `.land l`) brechen `ladungVollstaendig_beispiele` bzw. `vertreter_land` (Lean-Fehler beim Übersetzen). `vertreter_bund` und `vertreter_land` bricht kein Mutant des Werkzeugs; sie halten die Zuordnung für alle Länder fest.
+
 ## Nicht modelliert
 
 * Die Zuständigkeit und die Antragsberechtigung nach Art 138a B-VG: `BVG.VfGHZustaendigkeit`.
@@ -194,14 +198,16 @@ theorem verhandlungAngeordnet_beispiele :
     verhandlungAngeordnet true false .ja = .nein := by
   decide
 
-/-- Zu laden sind die an der Vereinbarung beteiligten Regierungen (Satz 2).
+/-- Zu der Verhandlung sind die an der Vereinbarung beteiligten Regierungen zu laden (Satz 2): Die Ladung ist vollständig, wenn jede beteiligte Regierung unter den
+    geladenen ist; weitere Geladene schaden nicht.
     @key p56b/abs1/satz2 -/
-def zuLaden (beteiligte : List Regierung) : List Regierung := beteiligte
+def ladungVollstaendig (beteiligte geladen : List Regierung) : Bool := beteiligte.all (fun r => decide (r ∈ geladen))
 
-/-- Jede beteiligte Regierung ist zu laden, eine nicht beteiligte nicht. -/
-theorem zuLaden_beispiele :
-    Regierung.bund ∈ zuLaden [.bund, .land .tirol] ∧ Regierung.land .tirol ∈ zuLaden [.bund, .land .tirol] ∧
-    Regierung.land .wien ∉ zuLaden [.bund, .land .tirol] := by
+/-- Fehlt eine beteiligte Regierung unter den Geladenen, ist die Ladung unvollständig; Zusätzliche schaden nicht; ohne Beteiligte ist sie vollständig. -/
+theorem ladungVollstaendig_beispiele :
+    ladungVollstaendig [.bund, .land .tirol] [.bund, .land .tirol] = true ∧ ladungVollstaendig [.bund, .land .tirol] [.bund] = false ∧
+    ladungVollstaendig [.bund, .land .tirol] [.land .tirol] = false ∧ ladungVollstaendig [.bund] [.bund, .land .wien] = true ∧
+    ladungVollstaendig [] [] = true := by
   decide
 
 /-- Wer vertritt? Die Bundesregierung den Bund, die jeweilige Landesregierung das Land (Satz 3). -/

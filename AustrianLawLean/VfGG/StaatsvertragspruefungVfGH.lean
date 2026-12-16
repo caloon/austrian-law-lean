@@ -48,6 +48,10 @@ anders zitiert, ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH.
 **Annahmen:**
 * Die Regierung nach Z 1 ist die Bundesregierung bei einem vom Bundespräsidenten abgeschlossenen Staatsvertrag, sonst die Landesregierung des abschließenden Landes.
 
+## Mutationstest
+
+`tools/mutiere.py`: 17 Mutanten, 14 gültig, 14 getötet, 0 überlebt, 3 ungültig. Ohne gültigen Mutanten ist `vertretung` (Zuordnung); der Handmutant `.land .tirol` für jedes Land bricht `vertretung_land` (allquantifiziert über alle Länder) und `zustellung_beispiele`.
+
 ## Nicht modelliert
 
 * Der Inhalt des Erkenntnisses in der Sache (Rechtswidrigkeit ganz oder bestimmter Stellen) und die Frist für das Außerkrafttreten (Art 140a Z 1 B-VG): `BVG.VfGHZustaendigkeit.fristHoechstdauer`.
@@ -110,6 +114,9 @@ theorem vertretung_beispiele :
     vertretung .vomBundespraesidenten = Regierung.bund ∧ vertretung (.landNachArt16 .salzburg) = Regierung.land .salzburg ∧
     vertretung (.landNachArt16 .salzburg) ≠ Regierung.land .tirol ∧ vertretung (.landNachArt16 .salzburg) ≠ Regierung.bund := by
   decide
+
+/-- Für jedes Land vertritt dessen eigene Landesregierung. -/
+theorem vertretung_land (l : Bundesland) : vertretung (.landNachArt16 l) = Regierung.land l := rfl
 
 /-- Wer zur Verhandlung zu laden ist. -/
 inductive Ladung where

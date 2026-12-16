@@ -93,7 +93,7 @@ Die Rechtssätze zu § 62a, die dieselbe Innehaltungspflicht betreffen, stehen i
 
 ## Befunde
 
-* **Der Parteiantrag ist in acht Verfahrensarten ausgeschlossen** (`antragUnzulaessig`, `parteiantrag_beispiele`): Rückstellung entführter Kinder, Besitzstörung, Beweissicherung, mittlerweilige Vorkehrungen nach der Notariatsordnung, Unterhaltsvorschuss, Insolvenz,
+* **Der Parteiantrag ist in sieben Verfahrensarten ausgeschlossen** (`antragUnzulaessig`, `parteiantrag_beispiele`): Rückstellung entführter Kinder, Besitzstörung, Beweissicherung, mittlerweilige Vorkehrungen nach der Notariatsordnung, Unterhaltsvorschuss, Insolvenz,
   Exekution samt einstweiligen Verfügungen. Ein feststehender Ausschluss schlägt offene andere Voraussetzungen.
 * **Die Antragsarten haben verschiedenen Pflichtinhalt** (`verlangt`): Der Parteiantrag verlangt über die Erfordernisse des § 57 hinaus Bezeichnung der Entscheidung und des Gerichts, Rechtzeitigkeitsangaben und zwei Beilagen.
 * **Die Ladung** (`zuLaden`): In den Fällen des Art 139 Abs 1 Z 1 und Z 4 B-VG sind auch die Parteien der Rechtssache zu laden, bei Anträgen unmittelbar Betroffener nicht.
@@ -102,6 +102,10 @@ Die Rechtssätze zu § 62a, die dieselbe Innehaltungspflicht betreffen, stehen i
 **Annahmen:**
 * Wertungen: die „außergewöhnlicher Verhältnisse“ des § 60 Satz 1, die Unmöglichkeit der Vorkehrungen innerhalb der Frist (§ 60 Satz 1), die Anwendung der Verordnung und Vorfrage (§ 57 Abs 2) sind Eingaben mit Voreinstellung `offen`.
 * Die Höchstdauer in Monaten nimmt Art 139 Abs 5 B-VG (im RIS am 16. Dezember 2026 gelesen: sechs Monate, bei erforderlichen gesetzlichen Vorkehrungen 18 Monate) und gehört nicht zum VfGG.
+
+## Mutationstest
+
+`tools/mutiere.py`: 117 Mutanten, 117 gültig, 114 getötet, 3 überlebt, 0 ungültig. Alle drei Überlebenden vertauschen Argumente oder klammern um bei `Wertung.und`/`Wertung.oder` (`antragErlaubt`, `handlungInZwischenzeit`, `erstreckungZulaessig`); die Verknüpfungen sind kommutativ und assoziativ, die Mutanten sind gleichwertig. Jeder Satz bricht mindestens einen Mutanten. Die Regeln der §§ 57 bis 61b stehen nur hier und werden hier mutiert; `GesetzespruefungVfGH` verweist darauf.
 
 ## Nicht modelliert
 

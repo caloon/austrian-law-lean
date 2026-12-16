@@ -112,6 +112,10 @@ beide nennen § 62a Abs 5 bzw. Abs 6 ausdrücklich, und dort steht ihr Wortlaut.
 * Wertungen: Prognose, Dringlichkeit, „außergewöhnlicher Verhältnisse“ und die Unmöglichkeit der Vorkehrungen sind Eingaben mit `offen` als offenem Ausgang.
 * Die Höchstdauer von 18 Monaten (Art 140 Abs 5 B-VG, im RIS am 16. Dezember 2026 gelesen) gehört zum B-VG, nicht zum VfGG.
 
+## Mutationstest
+
+`tools/mutiere.py`: 52 Mutanten, 51 gültig, 50 getötet, 1 überlebt, 1 ungültig. Der Überlebende (`erstreckungZulaessig`) klammert `Wertung.und` um und ist gleichwertig (assoziativ). Zwölf Sätze brechen keinen Mutanten des Werkzeugs: Acht betreffen Aliasse (`verlangt62`, `antragErlaubt62`, `handlungInZwischenzeit62`, `zurueckzuziehen62`, `antragUnzulaessig62a`, `parteiantragMoeglich62`, `vertreterAntragGegenWillen62`, `mitteilender62`), die nur die Definition in `VerordnungspruefungVfGH` übernehmen; ein Mutant der Regel ist dort möglich und wird dort getötet (117 Mutanten), hier gäbe es keinen gültigen Mutanten. Der Text von § 57/§ 57a und § 62/§ 62a stimmt bis auf Gesetz/Verordnung und Artikelverweise überein. `vertretung`, `zustellungOrgan` und `schuldner65a` sind echte Zuordnungen ohne gültigen Mutanten des Werkzeugs; Handmutanten (`.land .tirol` bzw. `.landeshauptmann .wien` für jedes Land) brechen `vertretung_land`, `zustellungOrgan_land` und `schuldner65a_land` (allquantifiziert über alle Länder; Lean-Fehler beim Übersetzen).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p63/abs2/satz2: Anmerkung des RIS (Absatz 3 aufgehoben); keine Rechtsnorm.
@@ -295,6 +299,9 @@ theorem vertretung_beispiele :
     vertretung (.landesgesetz .tirol) ≠ Regierung.land .wien ∧ vertretung (.landesgesetz .tirol) ≠ Regierung.bund := by
   decide
 
+/-- Für jedes Land vertritt dessen eigene Landesregierung. -/
+theorem vertretung_land (l : Bundesland) : vertretung (.landesgesetz l) = Regierung.land l := rfl
+
 /-- Zu wem wird geladen? -/
 inductive Ladung where
   /-- Der Antragsteller. -/
@@ -357,6 +364,12 @@ theorem zustellungOrgan_beispiele :
     zustellungOrgan .bundesgesetz = .bundeskanzler ∧ zustellungOrgan (.landesgesetz .wien) = .landeshauptmann .wien ∧
     zustellungOrgan (.landesgesetz .wien) ≠ .landeshauptmann .tirol ∧ zustellungOrgan (.landesgesetz .wien) ≠ .bundeskanzler := by
   decide
+
+/-- Für jedes Land ist der Landeshauptmann dieses Landes das Organ, für den Bund nie ein Landeshauptmann. -/
+theorem zustellungOrgan_land (l : Bundesland) :
+    zustellungOrgan (.landesgesetz l) = .landeshauptmann l ∧ ∀ m, zustellungOrgan .bundesgesetz ≠ .landeshauptmann m := by
+  refine ⟨rfl, fun m h => ?_⟩
+  cases h
 
 /-- Ein Bestandteil des Erkenntnisses oder seiner Zustellung nach § 64. -/
 inductive Erkenntnisteil where
@@ -467,6 +480,12 @@ theorem schuldner65a_beispiele :
     schuldner65a .bundesgesetz = Rechtstraeger.bund ∧ schuldner65a (.landesgesetz .tirol) = Rechtstraeger.land .tirol ∧
     schuldner65a (.landesgesetz .tirol) ≠ Rechtstraeger.land .wien := by
   decide
+
+/-- Für jedes Land ist der Kostenschuldner genau dieses Land, für den Bund nie ein Land. -/
+theorem schuldner65a_land (l : Bundesland) :
+    schuldner65a (.landesgesetz l) = Rechtstraeger.land l ∧ ∀ m, schuldner65a .bundesgesetz ≠ Rechtstraeger.land m := by
+  refine ⟨rfl, fun m h => ?_⟩
+  cases h
 
 /-- Wie wurde das Gesetzesprüfungsverfahren eingeleitet? -/
 inductive Einleitung where

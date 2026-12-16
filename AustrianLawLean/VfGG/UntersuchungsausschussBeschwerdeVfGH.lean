@@ -96,6 +96,10 @@ und VfGH.
 * Kenntnis und Wegfall der Behinderung liegen als Tage vor; als Tag der Beschwerde gilt der Tag der Postaufgabe oder Überreichung (§ 35 Abs 2 VfGG).
 * Die Sollfrist von vier Wochen aus § 56j Abs 5 wird mit `UntersuchungsausschussAnfechtungVfGH.vierWochenZiel` gerechnet (ohne Rechtsfolge).
 
+## Mutationstest
+
+`tools/mutiere.py`: 58 Mutanten, 56 gültig, 54 getötet, 2 überlebt, 2 ungültig. Die beiden Überlebenden vertauschen die Argumente von `fuerRechtswidrigZuErklaeren` in `verhaltenRechtswidrig` und `entscheidungRechtswidrig`; die Verknüpfung ist kommutativ, die Mutanten sind gleichwertig (daher „ohne Killer“ und „ohne brechenden Mutanten“ bei diesen beiden Definitionen und Sätzen). Ohne gültigen Mutanten ist `beginn56i` (Tupel); Handmutanten (`.ja` mit Kenntnis statt Wegfall; `.offen` ohne Wegfall) brechen `beschwerde_lesarten`.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p56i/abs7: „ohne unnötigen Aufschub“ nennt kein Maß; ohne Zahl und ohne Frist gibt es nichts zu rechnen (anders als die Sollfrist von vier Wochen in § 56j Abs 5).
@@ -325,25 +329,39 @@ theorem anfechtung_maengel :
     fehlend anfechtungVerlangt anfechtungVerlangt = [] ∧ anfechtungVerlangt.length = 5 := by
   decide
 
-/-- Der Anfechtung ist eine Ausfertigung, Abschrift oder Kopie der Entscheidung des Präsidenten bzw. Vorsitzenden anzuschließen (Abs 3): Es wird genau eine Unterlage verlangt.
+/-- Der Anfechtung ist eine Ausfertigung, Abschrift oder Kopie der Entscheidung des Präsidenten bzw. Vorsitzenden anzuschließen (Abs 3). Die Anfechtung ist
+    vollständig, wenn kein Bestandteil des Abs 2 fehlt und die Anlage beigefügt ist.
     @key p56j/abs3 -/
-def anlagenAnzahl56j : Nat := 1
+def anfechtungVollstaendig (vorhanden : List Bestandteil) (anlageBeigefuegt : Bool) : Bool :=
+  (fehlend anfechtungVerlangt vorhanden).isEmpty && anlageBeigefuegt
 
-/-- Genau eine Anlage. -/
-theorem anlagenAnzahl56j_wert : anlagenAnzahl56j = 1 := by decide
+/-- Ohne Anlage oder mit einem fehlenden Bestandteil ist die Anfechtung unvollständig. -/
+theorem anfechtungVollstaendig_beispiele :
+    anfechtungVollstaendig anfechtungVerlangt true = true ∧ anfechtungVollstaendig anfechtungVerlangt false = false ∧
+    anfechtungVollstaendig [.bezeichnungEntscheidung, .sachverhalt, .beweise, .rechtzeitigkeit] true = false := by
+  decide
+
+/-- Die Parteien des Verfahrens nach § 56j. -/
+inductive Verfahrenspartei where
+  /-- Der Präsident des Nationalrates. -/
+  | praesidentNationalrat
+  /-- Der Vorsitzende des Bundesrates. -/
+  | vorsitzenderBundesrat
+  /-- Das informationspflichtige Organ. -/
+  | informationspflichtigesOrgan
+  deriving DecidableEq, Repr
 
 /-- Parteien des Verfahrens sind der Präsident des Nationalrates bzw. der Vorsitzende des Bundesrates und das informationspflichtige Organ (Abs 4).
     @key p56j/abs4 -/
-def partei56j (e : Entscheider) : List String :=
+def partei56j (e : Entscheider) : List Verfahrenspartei :=
   match e with
-  | .praesidentNationalrat => ["Präsident des Nationalrates", "informationspflichtiges Organ"]
-  | .vorsitzenderBundesrat => ["Vorsitzender des Bundesrates", "informationspflichtiges Organ"]
+  | .praesidentNationalrat => [.praesidentNationalrat, .informationspflichtigesOrgan]
+  | .vorsitzenderBundesrat => [.vorsitzenderBundesrat, .informationspflichtigesOrgan]
 
 /-- Je zwei Parteien, beide Entscheider verschieden, das informationspflichtige Organ gemeinsam. -/
 theorem partei56j_beispiele :
-    (partei56j .praesidentNationalrat).length = 2 ∧ (partei56j .vorsitzenderBundesrat).length = 2 ∧
-    partei56j .praesidentNationalrat ≠ partei56j .vorsitzenderBundesrat ∧
-    "informationspflichtiges Organ" ∈ partei56j .praesidentNationalrat ∧ "informationspflichtiges Organ" ∈ partei56j .vorsitzenderBundesrat := by
+    partei56j .praesidentNationalrat = [.praesidentNationalrat, .informationspflichtigesOrgan] ∧
+    partei56j .vorsitzenderBundesrat = [.vorsitzenderBundesrat, .informationspflichtigesOrgan] := by
   decide
 
 /-- Die Sollfrist von vier Wochen („tunlichst“) für die Entscheidung, gerechnet ab dem Tag, an dem die Anfechtung vollständig eingebracht wurde (Abs 5).

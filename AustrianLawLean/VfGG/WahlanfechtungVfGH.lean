@@ -20,6 +20,7 @@ Zitate:
   * § 67 Abs 2 Satz 3: „Sieht die Wahlordnung keine derartige Anmeldung von Wahlvorschlägen vor, so richtet sich die Berechtigung zur Anfechtung von Wahlen vor dem Verfassungsgerichtshof nach den besonderen Bestimmungen solcher Wahlordnungen.“
   * § 67 Abs 2 Satz 4: „Eine Wahlanfechtung kann auch der Wahlwerber einbringen, der behauptet, dass ihm die Wählbarkeit im Wahlverfahren rechtswidrig aberkannt wurde.“
   * § 67 Abs 3 Satz 1: „Der Verfassungsgerichtshof hat einer auf die Rechtswidrigkeit eines Bescheides oder einer Entscheidung einer Verwaltungsbehörde oder eines Erkenntnisses oder Beschlusses eines Verwaltungsgerichtes gegründeten Wahlanfechtung auf Antrag der anfechtenden Partei in sinngemäßer Anwendung des § 85 Abs. 2 erster Satz die aufschiebende Wirkung zuzuerkennen.“
+  * § 85 Abs 2 Satz 1 (`NOR40153308`, nur als Maßstab der sinngemäßen Anwendung nach § 67 Abs 3 Satz 1; die Modellierung des § 85 selbst gehört zu Paket 4): „Der Verfassungsgerichtshof hat der Beschwerde auf Antrag des Beschwerdeführers die aufschiebende Wirkung mit Beschluss zuzuerkennen, wenn dem nicht zwingende öffentliche Interessen entgegenstehen und nach Abwägung der berührten öffentlichen Interessen und Interessen anderer Parteien mit dem Vollzug des angefochtenen Erkenntnisses oder mit der Ausübung der durch das angefochtene Erkenntnis eingeräumten Berechtigung für den Beschwerdeführer ein unverhältnismäßiger Nachteil verbunden wäre.“
   * § 67 Abs 3 Satz 2: „§ 85 Abs. 2 zweiter Satz, Abs. 3 und Abs. 4 ist sinngemäß anzuwenden.“
   * § 67 Abs 4: „Auf das Verfahren über die Aufnahme von Personen in Wählerevidenzen und die Streichung von Personen aus Wählerevidenzen sind die Bestimmungen dieses Abschnittes über Wahlanfechtungen, die auf die Rechtswidrigkeit eines Bescheides oder einer Entscheidung einer Verwaltungsbehörde oder eines Erkenntnisses oder Beschlusses eines Verwaltungsgerichtes gegründet werden, sinngemäß anzuwenden.“
 
@@ -49,7 +50,12 @@ ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH (zur Legitimation zur W
 
 **Annahmen:**
 * Die Zahl der Mitglieder des Landtages bzw. Gemeinderates ist Eingabe (sie ist nach Land und Gemeinde verschieden).
-* Die Voraussetzungen der aufschiebenden Wirkung nach § 85 Abs 2 VfGG (zwingende öffentliche Interessen, unverhältnismäßiger Nachteil) sind Wertungen und stehen als Eingaben da; sie werden hier nicht zitiert, weil § 85 nicht zu diesem Paket gehört.
+* Die Voraussetzungen der aufschiebenden Wirkung nach § 85 Abs 2 VfGG (zwingende öffentliche Interessen, unverhältnismäßiger Nachteil) sind Wertungen und stehen als Eingaben da. § 85 Abs 2 Satz 1 ist oben nur als Maßstab zitiert; die Voraussetzungen werden hier nicht ein zweites Mal definiert, die Modellierung des § 85 kommt mit Paket 4. Die Abwägung mit den Interessen anderer Parteien steckt in der Eingabe `unverhaeltnismaessigerNachteil`.
+* **`keineAnmeldung` ist Pflicht des Aufrufers:** Bei Volksbegehren, Volksabstimmung, Volksbefragung und Bürgerinitiative gibt es keine Wahlvorschläge; dort ist `keineAnmeldung := true` zu übergeben (Satz 3, `offen`). Die Funktion leitet das nicht aus dem Gegenstand ab, weil die Wahlordnung (nicht das VfGG) bestimmt, ob eine Anmeldung vorgesehen ist.
+
+## Mutationstest
+
+`tools/mutiere.py`: 42 Mutanten, 41 gültig, 40 getötet, 1 überlebt, 1 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `aufschiebendeWirkungZuzuerkennen`; die Verknüpfung ist kommutativ, der Mutant ist gleichwertig. Jeder Satz bricht mindestens einen Mutanten. Die Mutanten `zehntelErreicht` statt `quorum` (Mindestzahl zwei) sterben an den Fällen mit einem Mitglied bei zehn Mitgliedern.
 
 ## Nicht modelliert
 
@@ -159,6 +165,7 @@ inductive Anfechtender where
 
 /-- Ist der Anfechtende zur Anfechtung berechtigt? Bei der Wahl in die Landesregierung oder den Gemeindevorstand genügt nur das Quorum von Mitgliedern des Landtages bzw. Gemeinderates (`gesamt`: ihre Zahl), bei allen anderen Gegenständen
     die Wählergruppe mit rechtzeitigem Wahlvorschlag durch ihren zustellungsbevollmächtigten Vertreter (Satz 2); sieht die Wahlordnung keine Anmeldung vor (`keineAnmeldung`), richten sich Wählergruppen nach den besonderen Bestimmungen: `offen` (Satz 3).
+    `keineAnmeldung` hat der Aufrufer zu bestimmen (bei Volksbegehren u. Ä. ohne Wahlvorschläge `true`).
     Der Wahlwerber, der die Aberkennung seiner Wählbarkeit behauptet, ist stets berechtigt (Satz 4). Mitglieder bei den übrigen Gegenständen regelt Abs 2 nicht: `offen`.
     @key p67/abs2/satz2, p67/abs2/satz3, p67/abs2/satz4 -/
 def anfechtungsberechtigt (g : Gegenstand) (a : Anfechtender) (gesamt : Nat) (keineAnmeldung : Bool) : Wertung :=
