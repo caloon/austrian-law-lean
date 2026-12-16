@@ -12,6 +12,36 @@
       "kurz": "Statuten eines Schachvereins: elf Pflichtpunkte (VerG), Organe, Schlichtung und OGH-Rechtssätze."
     },
     {
+      "name": "onlineshop-agb",
+      "titel": "Online-Shop-AGB",
+      "nummer": 3,
+      "datei": "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+      "beginn": "ONLINE-SHOP-AGB:",
+      "defs": ["musterAGB", "entwurfGutscheinUndGebuehr", "entwurfGewaehrleistungGekuerzt", "entwurfWeitere"],
+      "berichte": ["Entwurf mit Gutscheinzwang, Bearbeitungsgebühr und Originalverpackung", "Die Muster-AGB", "Verkürzte Gewährleistung und eingeschränktes Wahlrecht", "Weitere Mängel: Belehrung, Kosteninfo, Fristen und Produktinfo-Ausschluss"],
+      "kurz": "Online-Shop-AGB gegenüber Verbrauchern: Rücktrittsrecht, Rückzahlung, Gewährleistung und OGH-Klauseln (FAGG, VGG, KSchG)."
+    },
+    {
+      "name": "wohnungskauf",
+      "titel": "Wohnungskaufvertrag",
+      "nummer": 5,
+      "datei": "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean",
+      "beginn": "WOHNUNGSKAUFVERTRAG:",
+      "defs": ["musterKaufvertrag", "beispielEntwurf", "entwurfWeitereMaengel", "entwurfPreisUnbestimmt", "entwurfNichtInGeld"],
+      "berichte": ["Entwurf ohne Ort/Datum, Beglaubigung und Aufsandung", "Der Muster-Kaufvertrag", "Weitere Grundbuch-Mängel", "Unbestimmter Kaufpreis (Titel ungültig)", "Kaufpreis nicht in Geld (Titel ungültig)"],
+      "kurz": "Kaufvertrag über eine Eigentumswohnung: Titel (ABGB) und Einverleibungsfähigkeit im Grundbuch (GBG, Aufsandung, Beglaubigung)."
+    },
+    {
+      "name": "gesellschaftsvertrag",
+      "titel": "Gesellschaftsvertrag einer GmbH",
+      "nummer": 6,
+      "datei": "AustrianLawLean/Pruefungen/Gesellschaftsvertrag.lean",
+      "beginn": "GESELLSCHAFTSVERTRAG:",
+      "defs": ["musterVertrag", "muster", "beispielEntwurf", "entwurfKapitalMaengel", "entwurfLeer", "entwurfAlleKlauseln"],
+      "berichte": ["Entwurf mit Formmangel und vier unzulässigen Klauseln", "Der Muster-Gesellschaftsvertrag", "Kapital-, Einlagen- und Baranteil-Mängel", "Unvollständiger Entwurf ohne Mindestinhalt", "Alle sechs unzulässigen Klauseln (Stufe 2)"],
+      "kurz": "GmbH-Gesellschaftsvertrag: Mindestinhalt, Kapital, Einlagen, Notariatsakt und zwingende Klauseln (GmbHG)."
+    },
+    {
       "name": "rechnung",
       "titel": "Rechnung",
       "nummer": 7,
@@ -54,6 +84,16 @@
       "defs": ["beispielVertrag", "musterVertrag", "beispielAlt"],
       "berichte": ["Der Beispielvertrag", "Der Mustervertrag", "Derselbe Vertrag, geschlossen am 28. Dezember 2015"],
       "kurz": "Arbeitsvertrag einer Angestellten: Probezeit, Kündigung, Konkurrenzklausel, Ausbildungskosten, Urlaub und Dienstzettel."
+    },
+    {
+      "name": "abgabenliste",
+      "titel": "Abgaben-Aufstellung eines Haushalts",
+      "nummer": 12,
+      "datei": "AustrianLawLean/Pruefungen/Abgabenliste.lean",
+      "beginn": "ABGABENAUFSTELLUNG:",
+      "defs": ["muster", "beispielAufstellung"],
+      "berichte": ["Aufstellung mit allen fünf Befundarten", "Die Muster-Aufstellung (Familie aus Faelle.Abgabenjahr)"],
+      "kurz": "Abgaben-Aufstellung eines Haushalts gegen Abgaben.Lebenslage: fehlende, überzählige, abweichende, doppelte und nicht prüfbare Posten."
     }
   ]
 }

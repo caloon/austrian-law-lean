@@ -293,4 +293,148 @@ theorem gegenbeispiel_mehrere_maengel :
           [.ortUndDatumFehlt, .unterschriftenNichtBeglaubigt, .aufsandungserklaerungFehlt] := by
   decide
 
+/-! ## Prüfbericht als Text (Seite „Ausprobieren“) -/
+
+/-- Text und Norm zu jedem Grund der Ungültigkeit (Stufe 1, ABGB §§ 1053–1055). -/
+def ungueltigBeschreibung : Ungueltig → String × String
+  | .kaufpreisNichtInGeld =>
+      ("§ 1054 Satz 2, § 1055 ABGB (NOR12018783, NOR12018784)",
+       "Der Kaufpreis besteht nicht in barem Geld (kein Kaufvertrag im Sinne des § 1053 ABGB).")
+  | .kaufpreisUnbestimmt =>
+      ("§ 1054 Satz 2 ABGB (NOR12018783)",
+       "Der Kaufpreis ist nicht bestimmt.")
+  | .kaufpreisGesetzwidrig =>
+      ("§ 1054 Satz 2 ABGB (NOR12018783)",
+       "Der Kaufpreis ist gesetzwidrig.")
+  | .sonstigerMangel =>
+      ("§ 1054 Satz 1 ABGB (NOR12018783)",
+       "Allgemeiner Gültigkeitsmangel nach den Regeln über Verträge.")
+
+/-- Text und Norm zu jedem Grundbuch-Mangel (Stufe 2, GBG §§ 26–33). -/
+def gbgMangelBeschreibung : Eintragung.Mangel → String × String
+  | .form =>
+      ("§ 26 Abs 1 GBG (NOR12025542)", "Urkunde liegt nicht in der vorgeschriebenen Form vor.")
+  | .rechtsgrund =>
+      ("§ 26 Abs 2 GBG (NOR12025542)", "Gültiger Rechtsgrund (Titel) fehlt.")
+  | .sichtbareMaengel =>
+      ("§ 27 Abs 1 GBG (NOR40138273)", "Urkunde weist sichtbare Mängel auf, die ihre Glaubwürdigkeit schwächen.")
+  | .nichtLesbar =>
+      ("§ 27 Abs 1 GBG (NOR40138273)", "Urkunde ist nicht einwandfrei lesbar.")
+  | .personenNichtBezeichnet =>
+      ("§ 27 Abs 2 GBG (NOR40138273)", "Vertragsparteien sind nicht ausreichend (inkl. Geburtsdatum) bezeichnet.")
+  | .ortUndDatumFehlt =>
+      ("§ 27 Abs 3 GBG (NOR40138273)", "Angabe von Ort, Tag, Monat und Jahr der Ausfertigung fehlt.")
+  | .unterschriftenNichtBeglaubigt =>
+      ("§ 31 Abs 1 GBG (NOR40204928)", "Unterschriften auf der Privaturkunde sind nicht gerichtlich oder notariell beglaubigt.")
+  | .beglaubigungsvermerkOhneGeburtsdatum =>
+      ("§ 31 Abs 1 GBG (NOR40204928)", "Beglaubigungsvermerk nennt das Geburtsdatum natürlicher Personen nicht.")
+  | .liegenschaftNichtBezeichnet =>
+      ("§ 32 Abs 1 lit a GBG (NOR12025548)", "Liegenschaft (Einlagezahl, Katastralgemeinde, Grundstück) ist nicht genau bezeichnet.")
+  | .aufsandungserklaerungFehlt =>
+      ("§ 32 Abs 1 lit b GBG (NOR12025548; OGH RS0010950, RS0060642)",
+       "Ausdrückliche Aufsandungserklärung (Einwilligung in die Einverleibung) fehlt.")
+
+/-- Erzeugt die lesbare Fassung eines `Entwurf`-Werts direkt aus seinen Feldern. -/
+def formularText (titel : String) (e : Entwurf) : String :=
+  let begStr := match e.beglaubigung with
+    | .keine => "keine"
+    | .notariell => "notariell beglaubigt"
+    | .gerichtlich => "gerichtlich beglaubigt"
+  let artStr := match e.art with
+    | .privat => "Privaturkunde"
+    | .oeffentlich => "öffentliche Urkunde (Notariatsakt)"
+  let euro := e.kaufpreis.cent / 100
+  String.intercalate "\n" [
+    s!"WOHNUNGSKAUFVERTRAG: {titel}",
+    "",
+    s!"Urkundenart: {artStr}; Form gültig: " ++ (if e.formGueltig then "ja" else "NEIN") ++
+      "; ordentlich/lesbar: " ++ (if e.ordentlich then "ja" else "NEIN") ++ ".",
+    "Verkäuferin: bezeichnet=" ++ (if e.verkaeuferin.bezeichnet then "ja" else "NEIN") ++
+      ", Geburtsdatum=" ++ (if e.verkaeuferin.geburtsdatum then "ja" else "NEIN") ++
+      "; Käufer: bezeichnet=" ++ (if e.kaeufer.bezeichnet then "ja" else "NEIN") ++
+      ", Geburtsdatum=" ++ (if e.kaeufer.geburtsdatum then "ja" else "NEIN") ++ ".",
+    s!"Kaufgegenstand genau bezeichnet: " ++ (if e.liegenschaftBezeichnet then "ja" else "NEIN") ++
+      s!"; Kaufpreis: {euro} Euro (in Geld=" ++ (if e.kaufpreis.inGeld then "ja" else "NEIN") ++
+      ", bestimmt=" ++ (if e.kaufpreis.bestimmt then "ja" else "NEIN") ++
+      ", gesetzmäßig=" ++ (if e.kaufpreis.gesetzmaessig then "ja" else "NEIN") ++ ").",
+    "Ort und Datum: " ++ (if e.ortUndDatum then "vorhanden" else "FEHLT") ++
+      "; Aufsandungserklärung: " ++ (if e.aufsandungserklaerung then "vorhanden" else "FEHLT") ++ ".",
+    s!"Beglaubigung: {begStr}; Geburtsdatum im Beglaubigungsvermerk: " ++
+      (if e.vermerkMitGeburtsdatum then "ja" else "NEIN") ++ "."
+  ]
+
+/-- Vollständiger Prüfbericht als Text (Stufe 1 ABGB, Stufe 2 GBG). -/
+def bericht (titel : String) (e : Entwurf) : String :=
+  match pruefe e with
+  | .verbuecherungsfaehig =>
+      String.intercalate "\n" [
+        s!"PRÜFBERICHT: {titel}",
+        "Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG.",
+        "Stufe 2 (Verbücherung, GBG §§ 26–33): 0 Mängel.",
+        "Ergebnis: VERBÜCHERUNGSFÄHIG.",
+        "",
+        "Keine Rechtsauskunft. Gilt nur im Modell."
+      ]
+  | .kaufvertragUngueltig g =>
+      let (norm, text) := ungueltigBeschreibung g
+      String.intercalate "\n" [
+        s!"PRÜFBERICHT: {titel}",
+        "Stufe 1 (Titel, ABGB §§ 1053–1055): UNGÜLTIG.",
+        "Ergebnis: KAUFVERTRAG UNGÜLTIG (keine Verbücherung auf Grund dieses Titels).",
+        "",
+        s!"[1] Stufe 1 (Titel) — {norm}",
+        s!"    {text}",
+        "",
+        "Keine Rechtsauskunft. Gilt nur im Modell."
+      ]
+  | .titelGueltigNichtVerbuecherbar ms =>
+      let bloecke := ms.zipIdx.map fun (m, i) =>
+        let (norm, text) := gbgMangelBeschreibung m
+        s!"[{i + 1}] Stufe 2 (Verbücherung) — {norm}\n    {text}"
+      String.intercalate "\n" ([
+        s!"PRÜFBERICHT: {titel}",
+        "Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG (Anspruch auf Eigentumsverschaffung besteht).",
+        s!"Stufe 2 (Verbücherung, GBG §§ 26–33): {ms.length} Mängel.",
+        "Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR.",
+        ""
+      ] ++ bloecke ++ ["", "Keine Rechtsauskunft. Gilt nur im Modell."])
+
+/-- Beispielentwurf mit drei häufigen Grundbuch-Mängeln: ohne Ort/Datum, ohne Beglaubigung, ohne Aufsandung. -/
+def beispielEntwurf : Entwurf :=
+  { musterKaufvertrag with
+    ortUndDatum := false,
+    beglaubigung := .keine,
+    aufsandungserklaerung := false }
+
+/-- Entwurf mit den übrigen sechs Grundbuch-Mängeln (Form, sichtbare Mängel/Lesbarkeit, Personenbezeichnung,
+    Liegenschaftsbezeichnung, Geburtsdatum im Beglaubigungsvermerk). -/
+def entwurfWeitereMaengel : Entwurf :=
+  { musterKaufvertrag with
+    formGueltig := false,
+    ordentlich := false,
+    kaeufer := ⟨true, false⟩,
+    liegenschaftBezeichnet := false,
+    vermerkMitGeburtsdatum := false }
+
+/-- Entwurf mit unbestimmtem Kaufpreis (Stufe 1 ungültig). -/
+def entwurfPreisUnbestimmt : Entwurf :=
+  { musterKaufvertrag with kaufpreis := ⟨30000000, true, false, true⟩ }
+
+/-- Entwurf mit Tausch statt Geld (Stufe 1 ungültig). -/
+def entwurfNichtInGeld : Entwurf :=
+  { musterKaufvertrag with kaufpreis := ⟨30000000, false, true, true⟩ }
+
+theorem entwurf_weitere_sechs_gbg_maengel :
+    pruefe entwurfWeitereMaengel = .titelGueltigNichtVerbuecherbar
+      [.form, .sichtbareMaengel, .nichtLesbar, .personenNichtBezeichnet,
+       .beglaubigungsvermerkOhneGeburtsdatum, .liegenschaftNichtBezeichnet] := by
+  decide
+
+#eval IO.println (formularText "Eigentumswohnung Top 12, EZ 1234 KG Landstraße (Entwurf mit Mängeln)" beispielEntwurf)
+#eval IO.println (bericht "Entwurf ohne Ort/Datum, ohne Beglaubigung und ohne Aufsandung" beispielEntwurf)
+#eval IO.println (bericht "Muster-Kaufvertrag (verbücherungsfähig)" musterKaufvertrag)
+#eval IO.println (bericht "Weitere Grundbuch-Mängel (Form, Lesbarkeit, Personen, Liegenschaft, Vermerk)" entwurfWeitereMaengel)
+#eval IO.println (bericht "Kaufpreis unbestimmt (Titel ungültig)" entwurfPreisUnbestimmt)
+#eval IO.println (bericht "Kaufpreis nicht in Geld (Titel ungültig)" entwurfNichtInGeld)
+
 end AustrianLawLean.Pruefungen.Wohnungskaufvertrag

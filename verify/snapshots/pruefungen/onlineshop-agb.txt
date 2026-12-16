@@ -1,0 +1,49 @@
+ONLINE-SHOP-AGB: AlpenKlang Elektronik GmbH (Entwurf mit unzulässigen Klauseln)
+
+§ 1 Rücktrittsrecht: Frist 14 Tage; Widerrufsbelehrung: vorhanden; Rücksendekosten-Information: vorhanden.
+§ 2 Rückzahlung: Frist 14 Tage; Erstattung nur als Gutschein: ja; Bearbeitungsgebühr bei Rücktritt: ja; Originalverpackung zwingend: ja.
+§ 3 Gewährleistung: Verkürzung/Ausschluss: nein; Wahlrecht eingeschränkt: nein.
+§ 4 Ausschluss wegen Produktinformationen: nein.
+PRÜFBERICHT: Entwurf mit Gutscheinzwang, Bearbeitungsgebühr und Originalverpackung
+Stufe 1 (Pflichtinhalte): 0 Mängel; Stufe 2 (Rechtskonformität): 3 Mängel.
+Ergebnis: NICHT ZULÄSSIG (3 Mängel).
+
+[1] Stufe 2 (Rechtskonformität) — § 14 Abs 1 Satz 2 FAGG (NOR40245433)
+    Erstattung nur als Gutschein verstößt gegen die Pflicht zur Rückzahlung mit demselben Zahlungsmittel.
+[2] Stufe 2 (Rechtskonformität) — § 14 Abs 1, § 15 Abs 5 FAGG (NOR40245433, NOR40162341)
+    Bearbeitungs- oder Wiedereinlagerungsgebühr bei Rücktritt ist unzulässig.
+[3] Stufe 2 (Rechtskonformität) — § 11, § 15 Abs 4 FAGG (NOR40162337, NOR40162341)
+    Bindung des Rücktrittsrechts an ungeöffnete Originalverpackung ist unzulässig.
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Muster-AGB (AlpenKlang Elektronik GmbH)
+Stufe 1 (Pflichtinhalte): 0 Mängel; Stufe 2 (Rechtskonformität): 0 Mängel.
+Ergebnis: ZULÄSSIG (kein Mangel im Modell).
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Entwurf mit verkürzter Gewährleistung und eingeschränktem Wahlrecht
+Stufe 1 (Pflichtinhalte): 0 Mängel; Stufe 2 (Rechtskonformität): 2 Mängel.
+Ergebnis: NICHT ZULÄSSIG (2 Mängel).
+
+[1] Stufe 2 (Rechtskonformität) — § 3, § 10 Abs 4 VGG; § 9 KSchG (NOR40237864, NOR40279639, NOR40237225)
+    Verkürzung oder Ausschluss der gesetzlichen Gewährleistung gegenüber Verbrauchern ist unzulässig.
+[2] Stufe 2 (Rechtskonformität) — § 12 Abs 2 VGG; § 9 KSchG (NOR40279640, NOR40237225; OGH RS0065562)
+    Einschränkung des Wahlrechts zwischen Verbesserung und Austausch ist unzulässig.
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Weitere Mängel: Belehrung, Kosteninfo, Fristen und Produktinfo-Ausschluss
+Stufe 1 (Pflichtinhalte): 2 Mängel; Stufe 2 (Rechtskonformität): 3 Mängel.
+Ergebnis: NICHT ZULÄSSIG (5 Mängel).
+
+[1] Stufe 1 (Pflichtinhalt) — § 4 Abs 1 Z 8, § 12 Abs 1 FAGG (NOR40162338)
+    Widerrufsbelehrung fehlt: Rücktrittsfrist verlängert sich auf 12 Monate + 14 Tage, Wertersatz entfällt (§ 15 Abs 4 Satz 2 FAGG).
+[2] Stufe 1 (Pflichtinhalt) — § 4 Abs 1 Z 9, § 15 Abs 2 FAGG (NOR40162341)
+    Information über die Tragung der Rücksendekosten fehlt: Verbraucher muss Rücksendekosten nicht tragen.
+[3] Stufe 2 (Rechtskonformität) — § 11 Abs 1 FAGG (NOR40162337)
+    Rücktrittsfrist liegt unter der zwingenden gesetzlichen Frist von 14 Tagen.
+[4] Stufe 2 (Rechtskonformität) — § 14 Abs 1 FAGG (NOR40245433)
+    Rückzahlungsfrist überschreitet die gesetzliche Höchstfrist von 14 Tagen.
+[5] Stufe 2 (Rechtskonformität) — § 11, § 18 FAGG (NOR40162337, NOR40245435; OGH RS0135514)
+    Ausschluss des Rücktrittsrechts wegen ausführlicher Produktbeschreibungen ist unzulässig.
+
+Keine Rechtsauskunft. Gilt nur im Modell.

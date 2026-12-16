@@ -224,4 +224,122 @@ theorem pruefeKlauseln_laenge (e : Entwurf) : (pruefeKlauseln e).length = e.klau
 theorem klauseln_aendern_stufe1_nicht (v : Vertrag) (ks : List Klausel) :
     (pruefe { vertrag := v, klauseln := ks }).1 = (pruefe { vertrag := v }).1 := rfl
 
+/-! ## Prüfbericht als Text (Seite „Ausprobieren“) -/
+
+/-- Text und Norm zu jedem Mangel der Stufe 1 (Mindestinhalt, Kapital, Einlagen, Form). -/
+def gruendungMangelBeschreibung : Mangel → String × String
+  | .firmaFehlt => ("§ 4 Abs 1 Z 1 GmbHG (NOR40208405)", "Firma der Gesellschaft ist nicht bestimmt.")
+  | .sitzFehlt => ("§ 4 Abs 1 Z 1 GmbHG (NOR40208405)", "Sitz der Gesellschaft ist nicht bestimmt.")
+  | .gegenstandFehlt => ("§ 4 Abs 1 Z 2 GmbHG (NOR40208405)", "Gegenstand des Unternehmens ist nicht bestimmt.")
+  | .stammkapitalFehlt => ("§ 4 Abs 1 Z 3 GmbHG (NOR40208405)", "Höhe des Stammkapitals ist nicht bestimmt.")
+  | .stammkapitalZuNiedrig => ("§ 6 Abs 1 Satz 2 GmbHG (NOR40258368)", "Stammkapital liegt unter dem Mindestbetrag von 10 000 Euro.")
+  | .stammeinlageFehlt => ("§ 4 Abs 1 Z 4 GmbHG (NOR40208405)", "Keine Stammeinlage bestimmt.")
+  | .stammeinlageZuGering => ("§ 6 Abs 1 Satz 2 GmbHG (NOR40258368)", "Mindestens eine Stammeinlage liegt unter 70 Euro.")
+  | .summeStimmtNicht => ("§ 6 Abs 1 Satz 2 GmbHG (NOR40258368)", "Summe der Stammeinlagen weicht vom angegebenen Stammkapital ab.")
+  | .barAnteilZuGering => ("§ 6a Abs 1 GmbHG (NOR40098230)", "Weniger als die Hälfte des Stammkapitals ist durch Bareinlagen aufgebracht.")
+  | .einzahlungZuGering => ("§ 10 Abs 1 GmbHG (NOR40258370)", "Mindesteinzahlung (Viertel je Bareinlage und insgesamt 5 000 Euro) nicht erreicht.")
+  | .formfehler => ("§ 4 Abs 3, § 9a GmbHG (NOR40208405, NOR40258369)", "Form des Notariatsakts nicht eingehalten (und vereinfachte Gründung nicht zulässig).")
+
+/-- Text und Norm zu jeder unzulässigen Klausel der Stufe 2. -/
+def klauselBeschreibung : Klausel → String × String
+  | .zinsenAnGesellschafter => ("§ 82 Abs 3 GmbHG (NOR12023081)", "Zinsen von bestimmter Höhe an Gesellschafter zugesagt.")
+  | .stammeinlageRueckforderbar => ("§ 82 Abs 1 GmbHG (NOR12023081)", "Rückforderung der Stammeinlage vorgesehen.")
+  | .abtretungOhneNotariatsakt => ("§ 76 Abs 2 GmbHG (NOR40233217; OGH RS0060256)", "Abtretung von Geschäftsanteilen ohne Notariatsakt vorgesehen.")
+  | .vertretungsbeschraenkungGegenDritte => ("§ 20 Abs 2 GmbHG (NOR12023007)", "Vertretungsbeschränkung soll auch gegenüber Dritten wirken.")
+  | .juristischePersonAlsGeschaeftsfuehrer => ("§ 15 Abs 1 GmbHG (NOR40258362)", "Juristische Person als Geschäftsführerin vorgesehen.")
+  | .gesellschafterOhneStimme => ("§ 39 Abs 2 Satz 2 GmbHG (NOR12040500)", "Gesellschafter ohne jedes Stimmrecht.")
+
+/-- Lesbare Bezeichnung der Rechtsfolge einer Stufe-2-Klausel. -/
+def folgeText : Folge → String
+  | .ohneRechtlicheWirkung => "ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG)"
+  | .nurImInnenverhaeltnis => "gegen Dritte unwirksam, nur im Innenverhältnis verbindlich (§ 20 Abs 2 GmbHG)"
+  | .bestellungNichtMoeglich => "Bestellung nicht möglich (§ 15 Abs 1 GmbHG)"
+
+/-- Erzeugt die lesbare Fassung eines `Entwurf`-Werts direkt aus seinen Feldern. -/
+def formularText (titel : String) (e : Entwurf) : String :=
+  let v := e.vertrag
+  let formStr := match v.form with
+    | .notariatsakt => "Notariatsakt"
+    | .elektronischIdentifiziert => "elektronisch identifiziert (§ 9a GmbHG)"
+    | .anwaltsurkunde => "Anwaltsurkunde (kein Notariatsakt)"
+    | .schriftlich => "nur schriftlich (kein Notariatsakt)"
+    | .muendlich => "mündlich"
+  let kapStr := match v.stammkapitalAngabe with
+    | some c => s!"{c / 100} Euro"
+    | none => "FEHLT"
+  let klauselStr :=
+    if e.klauseln.isEmpty then "keine beanstandeten Klauseln"
+    else String.intercalate "; " (e.klauseln.map fun k => (klauselBeschreibung k).2)
+  String.intercalate "\n" [
+    s!"GESELLSCHAFTSVERTRAG: {titel}",
+    "",
+    "Firma: " ++ (if v.firma then "bestimmt" else "FEHLT") ++
+      "; Sitz: " ++ (if v.sitz then "bestimmt" else "FEHLT") ++
+      "; Gegenstand: " ++ (if v.gegenstand then "bestimmt" else "FEHLT") ++ ".",
+    s!"Stammkapital: {kapStr}; Stammeinlagen: {v.einlagen.length} Posten; Form: {formStr}.",
+    s!"Zusatzklauseln: {klauselStr}."
+  ]
+
+/-- Vollständiger Prüfbericht als Text (Stufe 1 Eintragungshindernisse, Stufe 2 Klausel-Rechtsfolgen). -/
+def bericht (titel : String) (e : Entwurf) : String :=
+  let (st1, st2) := pruefe e
+  let ms1 := match st1 with | .tauglich => [] | .mitMaengeln ms => ms
+  let ergebnis :=
+    if ms1.isEmpty && st2.isEmpty then "TAUGLICH (kein Mangel in Stufe 1 oder Stufe 2)"
+    else if ms1.isEmpty then s!"STUFE 1 TAUGLICH, {st2.length} UNZULÄSSIGE KLAUSEL(N) IN STUFE 2"
+    else s!"EINTRAGUNGSHINDERNIS ({ms1.length} Mängel in Stufe 1, {st2.length} in Stufe 2)"
+  let kopf := [
+    s!"PRÜFBERICHT: {titel}",
+    s!"Stufe 1 (Mindestinhalt/Kapital/Form): {ms1.length} Mängel; Stufe 2 (zwingende Klauseln): {st2.length} Klauseln.",
+    s!"Ergebnis: {ergebnis}."
+  ]
+  let b1 := ms1.zipIdx.map fun (m, i) =>
+    let (norm, text) := gruendungMangelBeschreibung m
+    s!"[{i + 1}] Stufe 1 — {norm}\n    {text}"
+  let b2 := st2.zipIdx.map fun ((k, f), i) =>
+    let (norm, text) := klauselBeschreibung k
+    s!"[{ms1.length + i + 1}] Stufe 2 — {norm}\n    {text}\n    Rechtsfolge: {folgeText f}."
+  let bloecke := b1 ++ b2
+  String.intercalate "\n" (kopf ++ (if bloecke.isEmpty then [] else [""] ++ bloecke) ++
+    ["", "Keine Rechtsauskunft. Gilt nur im Modell."])
+
+/-- Praxis-Entwurf mit Formmangel (nur schriftlich) und vier unzulässigen Klauseln. -/
+def beispielEntwurf : Entwurf :=
+  { vertrag := nurSchriftlich, klauseln := schlechteKlauseln }
+
+/-- Entwurf mit allen Kapital-, Einlagen- und Baranteil-Mängeln. -/
+def entwurfKapitalMaengel : Entwurf :=
+  { vertrag := { musterVertrag with
+      stammkapitalAngabe := some 800000,
+      einlagen := [bareinlage 5000 1000, { bar := 0, sach := 600000, eingezahlt := 0, sachBewirkt := true }] } }
+
+/-- Entwurf ohne Firma, Sitz, Gegenstand, Stammkapital und Stammeinlagen. -/
+def entwurfLeer : Entwurf :=
+  { vertrag := { musterVertrag with
+      firma := false, sitz := false, gegenstand := false,
+      stammkapitalAngabe := none, einlagen := [] } }
+
+/-- Entwurf mit allen sechs unzulässigen Klauseln (Stufe 1 tauglich). -/
+def entwurfAlleKlauseln : Entwurf :=
+  { muster with klauseln :=
+      [.zinsenAnGesellschafter, .stammeinlageRueckforderbar, .abtretungOhneNotariatsakt,
+       .vertretungsbeschraenkungGegenDritte, .juristischePersonAlsGeschaeftsfuehrer,
+       .gesellschafterOhneStimme] }
+
+theorem entwuerfe_alle_mangelarten :
+    (pruefe entwurfKapitalMaengel).1 = .mitMaengeln
+      [.stammkapitalZuNiedrig, .summeStimmtNicht, .stammeinlageZuGering,
+       .barAnteilZuGering, .einzahlungZuGering] ∧
+    (pruefe entwurfLeer).1 = .mitMaengeln
+      [.firmaFehlt, .sitzFehlt, .gegenstandFehlt, .stammkapitalFehlt,
+       .stammeinlageFehlt, .einzahlungZuGering] := by
+  decide
+
+#eval IO.println (formularText "Donaustahl Werkzeuge GmbH (Entwurf mit Formmangel und Klauseln)" beispielEntwurf)
+#eval IO.println (bericht "Entwurf mit Formmangel und vier unzulässigen Klauseln" beispielEntwurf)
+#eval IO.println (bericht "Muster-Gesellschaftsvertrag (Donaustahl Werkzeuge GmbH)" muster)
+#eval IO.println (bericht "Kapital-, Einlagen- und Baranteil-Mängel" entwurfKapitalMaengel)
+#eval IO.println (bericht "Unvollständiger Entwurf ohne Mindestinhalt" entwurfLeer)
+#eval IO.println (bericht "Alle sechs unzulässigen Klauseln (Stufe 2)" entwurfAlleKlauseln)
+
 end AustrianLawLean.Pruefungen.Gesellschaftsvertrag

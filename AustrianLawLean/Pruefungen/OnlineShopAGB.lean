@@ -132,4 +132,101 @@ theorem gegenbeispiel_ohne_kosteninfo_und_spaete_rueckzahlung :
     zulaessig entwurfOhneKosteninfoUndSpaeteRueckzahlung = false := by
   decide
 
+/-! ## Prüfbericht als Text (Seite „Ausprobieren“) -/
+
+/-- Text und Norm zu jedem Mangel der Online-Shop-AGB. -/
+def mangelBeschreibung : AgbMangel → String × String × String
+  | .fehltRuecktrittsbelehrung =>
+      ("Stufe 1 (Pflichtinhalt)", "§ 4 Abs 1 Z 8, § 12 Abs 1 FAGG (NOR40162338)",
+       "Widerrufsbelehrung fehlt: Rücktrittsfrist verlängert sich auf 12 Monate + 14 Tage, Wertersatz entfällt (§ 15 Abs 4 Satz 2 FAGG).")
+  | .fehltRuecksendekostenRegelung =>
+      ("Stufe 1 (Pflichtinhalt)", "§ 4 Abs 1 Z 9, § 15 Abs 2 FAGG (NOR40162341)",
+       "Information über die Tragung der Rücksendekosten fehlt: Verbraucher muss Rücksendekosten nicht tragen.")
+  | .ruecktrittsfristZuKurz =>
+      ("Stufe 2 (Rechtskonformität)", "§ 11 Abs 1 FAGG (NOR40162337)",
+       "Rücktrittsfrist liegt unter der zwingenden gesetzlichen Frist von 14 Tagen.")
+  | .rueckzahlungsfristZuLang =>
+      ("Stufe 2 (Rechtskonformität)", "§ 14 Abs 1 FAGG (NOR40245433)",
+       "Rückzahlungsfrist überschreitet die gesetzliche Höchstfrist von 14 Tagen.")
+  | .gutscheinZwangUnzulaessig =>
+      ("Stufe 2 (Rechtskonformität)", "§ 14 Abs 1 Satz 2 FAGG (NOR40245433)",
+       "Erstattung nur als Gutschein verstößt gegen die Pflicht zur Rückzahlung mit demselben Zahlungsmittel.")
+  | .bearbeitungsgebuehrUnzulaessig =>
+      ("Stufe 2 (Rechtskonformität)", "§ 14 Abs 1, § 15 Abs 5 FAGG (NOR40245433, NOR40162341)",
+       "Bearbeitungs- oder Wiedereinlagerungsgebühr bei Rücktritt ist unzulässig.")
+  | .originalverpackungUnzulaessig =>
+      ("Stufe 2 (Rechtskonformität)", "§ 11, § 15 Abs 4 FAGG (NOR40162337, NOR40162341)",
+       "Bindung des Rücktrittsrechts an ungeöffnete Originalverpackung ist unzulässig.")
+  | .gewaehrleistungUnzulaessigBeschraenkt =>
+      ("Stufe 2 (Rechtskonformität)", "§ 3, § 10 Abs 4 VGG; § 9 KSchG (NOR40237864, NOR40279639, NOR40237225)",
+       "Verkürzung oder Ausschluss der gesetzlichen Gewährleistung gegenüber Verbrauchern ist unzulässig.")
+  | .wahlrechtUnzulaessigEingeschraenkt =>
+      ("Stufe 2 (Rechtskonformität)", "§ 12 Abs 2 VGG; § 9 KSchG (NOR40279640, NOR40237225; OGH RS0065562)",
+       "Einschränkung des Wahlrechts zwischen Verbesserung und Austausch ist unzulässig.")
+  | .ruecktrittAusschlussWegenInfoUnzulaessig =>
+      ("Stufe 2 (Rechtskonformität)", "§ 11, § 18 FAGG (NOR40162337, NOR40245435; OGH RS0135514)",
+       "Ausschluss des Rücktrittsrechts wegen ausführlicher Produktbeschreibungen ist unzulässig.")
+
+/-- Erzeugt die lesbare Fassung eines `OnlineShopAGB`-Werts direkt aus den Feldern (kein Auseinanderlaufen zwischen Text und Wert). -/
+def formularText (titel : String) (a : OnlineShopAGB) : String :=
+  String.intercalate "\n" [
+    s!"ONLINE-SHOP-AGB: {titel}",
+    "",
+    s!"§ 1 Rücktrittsrecht: Frist {a.ruecktrittsfristTage} Tage; Widerrufsbelehrung: " ++
+      (if a.hatRuecktrittsbelehrung then "vorhanden" else "FEHLT") ++
+      "; Rücksendekosten-Information: " ++ (if a.regeltRuecksendekosten then "vorhanden" else "FEHLT") ++ ".",
+    s!"§ 2 Rückzahlung: Frist {a.rueckzahlungsfristTage} Tage; Erstattung nur als Gutschein: " ++
+      (if a.erstattungNurAlsGutschein then "ja" else "nein") ++
+      "; Bearbeitungsgebühr bei Rücktritt: " ++ (if a.bearbeitungsgebuehrBeiRuecktritt then "ja" else "nein") ++
+      "; Originalverpackung zwingend: " ++ (if a.originalverpackungZwingend then "ja" else "nein") ++ ".",
+    "§ 3 Gewährleistung: Verkürzung/Ausschluss: " ++
+      (if a.gewaehrleistungVerkuerztOderAusgeschlossen then "ja" else "nein") ++
+      "; Wahlrecht eingeschränkt: " ++ (if a.wahlrechtEingeschraenkt then "ja" else "nein") ++ ".",
+    "§ 4 Ausschluss wegen Produktinformationen: " ++
+      (if a.ruecktrittWegenProduktinfoAusgeschlossen then "ja" else "nein") ++ "."
+  ]
+
+/-- Ein Mangel als nummerierter Block. -/
+private def mangelBlock (nr : Nat) (m : AgbMangel) : String :=
+  let (stufe, norm, text) := mangelBeschreibung m
+  s!"[{nr}] {stufe} — {norm}\n    {text}"
+
+/-- Vollständiger Prüfbericht als Text (Stufe 1 und Stufe 2). -/
+def bericht (titel : String) (a : OnlineShopAGB) : String :=
+  let p := fehlendePflichtinhalte a
+  let r := rechtsverstoesse a
+  let alle := pruefeAGB a
+  let ergebnis := if alle.isEmpty then "ZULÄSSIG (kein Mangel im Modell)" else s!"NICHT ZULÄSSIG ({alle.length} Mängel)"
+  let kopf := [
+    s!"PRÜFBERICHT: {titel}",
+    s!"Stufe 1 (Pflichtinhalte): {p.length} Mängel; Stufe 2 (Rechtskonformität): {r.length} Mängel.",
+    s!"Ergebnis: {ergebnis}."
+  ]
+  let bloecke := alle.zipIdx.map fun (m, i) => mangelBlock (i + 1) m
+  String.intercalate "\n" (kopf ++ (if bloecke.isEmpty then [] else [""] ++ bloecke) ++
+    ["", "Keine Rechtsauskunft. Gilt nur im Modell."])
+
+/-- Kombinierter Entwurf mit den übrigen fünf Mängeln (fehlende Belehrung, fehlende Kosteninfo,
+    Rücktrittsfrist 7 Tage, Rückzahlungsfrist 30 Tage, Rücktritt wegen Produktinfo ausgeschlossen),
+    damit alle zehn Mangelarten in den Berichten vorkommen. -/
+def entwurfWeitere : OnlineShopAGB :=
+  { musterAGB with
+    hatRuecktrittsbelehrung := false,
+    regeltRuecksendekosten := false,
+    ruecktrittsfristTage := 7,
+    rueckzahlungsfristTage := 30,
+    ruecktrittWegenProduktinfoAusgeschlossen := true }
+
+theorem entwurf_weitere_fuenf_maengel :
+    pruefeAGB entwurfWeitere =
+      [.fehltRuecktrittsbelehrung, .fehltRuecksendekostenRegelung, .ruecktrittsfristZuKurz,
+       .rueckzahlungsfristZuLang, .ruecktrittAusschlussWegenInfoUnzulaessig] := by
+  decide
+
+#eval IO.println (formularText "AlpenKlang Elektronik GmbH (Entwurf mit unzulässigen Klauseln)" entwurfGutscheinUndGebuehr)
+#eval IO.println (bericht "Entwurf mit Gutscheinzwang, Bearbeitungsgebühr und Originalverpackung" entwurfGutscheinUndGebuehr)
+#eval IO.println (bericht "Muster-AGB (AlpenKlang Elektronik GmbH)" musterAGB)
+#eval IO.println (bericht "Entwurf mit verkürzter Gewährleistung und eingeschränktem Wahlrecht" entwurfGewaehrleistungGekuerzt)
+#eval IO.println (bericht "Weitere Mängel: Belehrung, Kosteninfo, Fristen und Produktinfo-Ausschluss" entwurfWeitere)
+
 end AustrianLawLean.Pruefungen.OnlineShopAGB

@@ -1,0 +1,46 @@
+ABGABENAUFSTELLUNG: Haushalt 2026 (Aufstellung mit Fehlern)
+
+- Lohnsteuer (Jahresrechnung): 4877,00 Euro
+- Umsatzsteuer: 461,41 Euro
+- Mineralölsteuer: 18,60 Euro
+- CO2-Bepreisung: 4,99 Euro
+- Versicherungssteuer: 112,00 Euro
+- Motorbezogene Versicherungssteuer: 397,44 Euro
+- Grundsteuer: 0,00 Euro
+- Hundeabgabe: 100,00 Euro
+- Wasserbezugsgebühr: 300,00 Euro
+- Abfallgebühr: 0,00 Euro
+- ORF-Beitrag: 183,60 Euro
+- Parkabgabe: 40,00 Euro
+- Reisedokumentgebühr: 112,00 Euro
+- Elektrizitätsabgabe: 3,50 Euro
+- Einfuhrumsatzsteuer: 20,00 Euro
+- Hundeabgabe: 72,67 Euro
+PRÜFBERICHT: Aufstellung mit allen fünf Befundarten
+Posten in der Aufstellung: 16; Abgaben im Modell: 15.
+Ergebnis: 4 BEFUND(E) (2 nicht prüfbare Posten).
+
+[1] NICHT PRÜFBAR (kein Fehler) — Grundsteuer
+    Das Modell nennt keinen Betrag (Eingabe fehlt (Gemeindesatz/Einheitswert/Verbrauch)).
+[2] ABWEICHEND — Hundeabgabe
+    Aufstellung: 100,00 Euro; Modell: 72,67 Euro.
+[3] NICHT PRÜFBAR (kein Fehler) — Abfallgebühr
+    Das Modell nennt keinen Betrag (Eingabe fehlt (Gemeindesatz/Einheitswert/Verbrauch)).
+[4] FEHLT — Vignette
+    Steht in der Liste des Modells für diese Lebenslage, fehlt aber in der Aufstellung.
+[5] ÜBERZÄHLIG — Einfuhrumsatzsteuer
+    Steht in der Aufstellung, ist aber nach dem Modell für diese Lebenslage nicht einschlägig.
+[6] DOPPELT — Hundeabgabe
+    Mehrfach in der Aufstellung genannt (geprüft wird nur der erste Posten).
+
+Keine Rechtsauskunft. Gilt nur im Rahmen des Modells (`Abgaben.Lebenslage`).
+PRÜFBERICHT: Muster-Aufstellung (Familie aus Faelle.Abgabenjahr)
+Posten in der Aufstellung: 15; Abgaben im Modell: 15.
+Ergebnis: BESTANDEN (0 Abweichungen, 2 nicht prüfbare Posten).
+
+[1] NICHT PRÜFBAR (kein Fehler) — Grundsteuer
+    Das Modell nennt keinen Betrag (Eingabe fehlt (Gemeindesatz/Einheitswert/Verbrauch)).
+[2] NICHT PRÜFBAR (kein Fehler) — Abfallgebühr
+    Das Modell nennt keinen Betrag (Eingabe fehlt (Gemeindesatz/Einheitswert/Verbrauch)).
+
+Keine Rechtsauskunft. Gilt nur im Rahmen des Modells (`Abgaben.Lebenslage`).
