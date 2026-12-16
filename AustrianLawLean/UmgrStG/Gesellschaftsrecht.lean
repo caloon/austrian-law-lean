@@ -69,7 +69,7 @@ Gesellschafterbeschlüsse, nicht die Mehrheit).
 
 **Annahmen:** Zeiten sind ganze Tage. Der Stichtag „höchstens neun Monate vor der Anmeldung“ wird so gerechnet, dass die späteste Anmeldung auf den
 Tag fällt, der dem Stichtag im neunten folgenden Monat entspricht (fehlt der Tag, auf den letzten Tag des Monats; Lesart ohne Rechtsprechungsfund, in
-Anlehnung an § 902 Abs 2 ABGB; ohne Verschiebung, wenn das Fristende auf einen Samstag, Sonntag oder Feiertag fällt: ob § 903 ABGB hier greift, ist offen (Issue #146, teilweise: nach OGH RS0116194 gelten für rückzurechnende materiellrechtliche Fristen §§ 902 bis 904 ABGB, und nach OGH 1 Ob 9/03k ist die Verschiebung bei Rückrechnung im bürgerlichen Recht strittig; eine Entscheidung zu § 220 Abs 3 AktG fehlt), anders als bei der steuerlichen Frist des § 13 UmgrStG nach § 108 BAO). „Abgegebene Stimmen“ sind die Stimmen für und gegen den Beschluss (Enthaltungen zählen nicht; Lesart). Die Beträge der
+Anlehnung an § 902 Abs 2 ABGB; ohne Verschiebung, wenn das Fristende auf einen Samstag, Sonntag oder Feiertag fällt: ob § 903 ABGB hier greift, ist offen (Issue #146, teilweise: nach OGH RS0116194 gelten für rückzurechnende materiellrechtliche Fristen §§ 902 bis 904 ABGB, und die Verschiebung bei Rückrechnung ist im bürgerlichen Recht „strittig“ (OGH 1 Ob 9/03k); eine Entscheidung zu § 220 Abs 3 AktG fehlt), anders als bei der steuerlichen Frist des § 13 UmgrStG nach § 108 BAO). „Abgegebene Stimmen“ sind die Stimmen für und gegen den Beschluss (Enthaltungen zählen nicht; Lesart). Die Beträge der
 Mehrheit sind Anzahl der Stimmen oder Nennbeträge, nicht Geld.
 
 ## Nicht modelliert
