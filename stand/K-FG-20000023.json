@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000023",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40011424",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40016969",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40001754",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40016972",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40001761",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)"
+    }
+  ]
+}

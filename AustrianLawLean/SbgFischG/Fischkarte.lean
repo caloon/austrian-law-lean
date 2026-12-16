@@ -38,6 +38,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   `verlaesslich`, `umlage`) und Alter eingegeben; das Modell prüft nicht, ob sie zutreffen.
 -/
 
+-- Modultabelle: Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteAusstellbar`
+
 namespace AustrianLawLean.SbgFischG
 
 /-- Fischen nach § 15: `begleitet` nach Abs 3 Z 1, `berechtigt` nach Abs 1 (Fischereiausübungsberechtigter, § 2 Z 6),

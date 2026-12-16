@@ -19,6 +19,72 @@
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
       "land": "Wien"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40015034",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LWI40012565",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "LWI40016219",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "28b",
+      "dokumentnummer": "LWI40009797",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40015037",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LWI40013523",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ]
     }
   ]
 }

@@ -36,6 +36,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   Das Modell erfasst nur die Ausstellung der Karte, nicht diese Begleitregel.
 -/
 
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteAusstellbar`
+
 namespace AustrianLawLean.TirFischG
 
 /-- § 16 Abs 2 und § 18 Abs 1: die Tiroler Fischerkarte setzt das vollendete 14. Lebensjahr und fachliche Eignung voraus;

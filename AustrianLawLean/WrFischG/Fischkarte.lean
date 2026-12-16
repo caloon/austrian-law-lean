@@ -34,6 +34,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   (§ 28b) und Schonzeiten (§ 45).
 -/
 
+-- Modultabelle: Wiener Fischereigesetz §§ 27, 30 (Unmündige, Verweigerung) | `unmuendigFischenGestattet`, `karteVerweigert`
+
 namespace AustrianLawLean.WrFischG
 
 /-- § 27 Abs 2: Unmündigen von 6 bis unter 14 Jahren darf das Fischen unter Aufsicht gestattet werden (Lesart

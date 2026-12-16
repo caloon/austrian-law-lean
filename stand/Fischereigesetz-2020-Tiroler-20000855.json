@@ -1,0 +1,77 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000855",
+  "indizes": [
+    "6550 Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40050113",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40046284",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40045324",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40045334",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40045338",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LTI40046288",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur im Wortlaut des § 16 Abs 3 lit a zitiert"
+    }
+  ]
+}

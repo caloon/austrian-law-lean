@@ -35,6 +35,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   ist nicht modelliert.
 -/
 
+-- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Fischerausweis) | `erlaubnisZulaessig`
+
 namespace AustrianLawLean.VbgFischG
 
 /-- § 12 Abs 2 Satz 1 und 3: eine Erlaubnis ist an Personen unter sieben Jahren nie zulässig (Satz 3); eine Erlaubnis

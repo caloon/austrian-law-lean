@@ -19,6 +19,63 @@
         "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40023711",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40023721",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40023722",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40023725",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40023738",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur im Wortlaut des § 16 Abs 3 lit d zitiert"
     }
   ]
 }

@@ -40,6 +40,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   werden als `alter < X` gelesen, wie bei § 27 lit a.
 -/
 
+-- Modultabelle: K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefung`, `aufsichtsFischenZulaessig`
+
 namespace AustrianLawLean.KtnFischG
 
 /-- Ergebnis der Prüfung nach § 27 lit a und b: die Ausstellung ist zu verweigern oder nicht (aus diesem Paragraphen). -/

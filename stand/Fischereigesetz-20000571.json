@@ -1,0 +1,21 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000571",
+  "indizes": [
+    "72 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40007522",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "Gesamtdokument des Gesetzes; Paragraphen im Dokument"
+    }
+  ]
+}
