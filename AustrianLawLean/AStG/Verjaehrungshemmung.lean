@@ -15,23 +15,31 @@ betroffenen Rechte und Ansprüche.“
 **§ 12 Abs 1 AStG** (`NOR40173793`): „Das Verfahren wird mit dem Einlangen der Beschwerde des Verbrauchers bei der zuständigen AS-Stelle
 eingeleitet.“ **§ 17 Abs 2 AStG** (`NOR40173798`): „Mit Mitteilung des Ergebnisses gilt das Verfahren als beendet.“
 
+**§ 22 Abs 1 ZivMediatG** (Zivilrechts-Mediations-Gesetz, BGBl. I Nr. 29/2003, Gesetzesnummer 20002753, § 22: `NOR40041427`, in dieser Form seit 1. Mai 2004;
+Vorbild des § 18 AStG): „Der Beginn und die gehörige Fortsetzung einer Mediation durch einen eingetragenen Mediator hemmen Anfang und Fortlauf der Verjährung sowie
+sonstiger Fristen zur Geltendmachung der von der Mediation betroffenen Rechte und Ansprüche.“ Dieselbe Doppelstruktur wie in § 18 AStG: Beide Vorschriften lassen Beginn
+(dort: Einbringen) und gehörige Fortsetzung zusammen Anfang und Fortlauf hemmen und sagen nicht, was gilt, wenn die Fortsetzung fehlt (zu `Lesart` unten).
+
 ## Materialien
 
 Erläuterungen zur Regierungsvorlage, ErläutRV 697 BlgNR XXV. GP (zu BGBl. I Nr. 105/2015), gelesen am 16. 12. 2026 auf parlament.gv.at
 (`https://www.parlament.gv.at/dokument/XXV/I/697/fnameorig_423840.html`):
 
-* **Zu § 18, Punkt 2:** »Die gegenständliche Regelung knüpft an § 22 ZivilrechtsmediationsG an und etabliert für die vom Verfahren betroffenen
+* **Zu § 18, Punkt 1:** ‚Schon im Rahmen der Verhandlungen der ADR-Richtlinie war es Österreich ein großes Anliegen, sicherzustellen, dass potentielle Parteien eines AS-Verfahrens, das nicht zu einer Lösung führt, in Hinblick auf ein etwaig anschließendes Gerichtsverfahren keine Hindernisse zu gewärtigen haben.‘ Art 12 der ADR-Richtlinie verlange, dass die Parteien nicht gehindert werden, ein Gerichtsverfahren einzuleiten, ‚weil Verjährungsfristen während des Verfahrens abgelaufen sind‘; Modell sei Art 8 der Mediationsrichtlinie 2008/52/EG.
+* **Zu § 18, Punkt 2:** ‚Die gegenständliche Regelung knüpft an § 22 ZivilrechtsmediationsG an und etabliert für die vom Verfahren betroffenen
   Rechte und Ansprüche beider Parteien eine Fortlaufhemmung, die ihren Anfang mit Einbringen der Beschwerde (vgl. dazu die Ausführungen zu
   § 12) bei einer zuständigen AS-Stelle nimmt und bis zur Beendigung des Verfahrens (vgl. dazu § 17) besteht. Die Regelung bezieht sich auf
-  Verjährungsfristen, aber auch auf Ausschluss-(Präklusiv-)Fristen, nicht jedoch auf verfahrensrechtliche Fristen.«
-* **Zu § 12, Punkt 2:** »Die Hemmung der Verjährung (vgl. dazu § 18) tritt allerdings jedenfalls bereits mit dem Einlangen der Beschwerde ein.
-  Unter Umständen fallen der Zeitpunkt des Eintritts der Hemmung und jener, der die 90-tägige Frist auslöst, auseinander.«
-* **Zu § 17:** »Nach § 17 Abs. 2 endet mit der wirksamen Mitteilung des Ergebnisses (vgl. dazu § 14) das Verfahren und damit auch die Hemmung
-  der Rechte und Ansprüche im Sinne des § 18.«
+  Verjährungsfristen, aber auch auf Ausschluss-(Präklusiv-)Fristen, nicht jedoch auf verfahrensrechtliche Fristen.‘
+* **Zu § 12, Punkt 2:** ‚Die Hemmung der Verjährung (vgl. dazu § 18) tritt allerdings jedenfalls bereits mit dem Einlangen der Beschwerde ein.
+  Unter Umständen fallen der Zeitpunkt des Eintritts der Hemmung und jener, der die 90-tägige Frist auslöst, auseinander.‘
+* **Zu § 17:** ‚Nach § 17 Abs. 2 endet mit der wirksamen Mitteilung des Ergebnisses (vgl. dazu § 14) das Verfahren und damit auch die Hemmung
+  der Rechte und Ansprüche im Sinne des § 18.‘
 
 **Was sie belegen:** Die Hemmung beginnt mit dem Einlangen der Beschwerde (nicht erst, wenn sie vollständig ist) und endet mit der Mitteilung des
 Ergebnisses; sie ist eine einheitliche Fortlaufshemmung. **Was sie nicht sagen:** was gilt, wenn das Verfahren nach dem Einbringen nicht gehörig
-fortgesetzt wird. Diese Frage (Issue #993) entscheidet das Modell nicht.
+fortgesetzt wird. Diese Frage (Issue #993) entscheidet das Modell nicht. Das Anliegen aus Punkt 1 (die Parteien sollen nicht durch den Ablauf von
+Verjährungsfristen während des Verfahrens an der Klage gehindert werden, Art 12 ADR-Richtlinie) spricht eher für die weite Lesart (`Lesart.abEinbringen`),
+entscheidet aber nichts: Es sagt nicht, wie die Hemmung bei einem nicht gehörig betriebenen Verfahren zu behandeln ist.
 
 ## Rechtsprechung
 
@@ -43,6 +51,10 @@ Verjährungsrecht:
 * **RS0117534** (zu § 1495 ABGB): »§ 1495 ABGB normiert eine Fortlaufshemmung. Sie hindert also Beginn und Lauf der Verjährung.« Eine
   Fortlaufshemmung hat danach beide Wirkungen, die § 18 nennt: Eine Frist, die noch nicht läuft, beginnt nicht (Anfang), eine laufende steht still
   (Fortlauf). Die Übertragung auf § 18 AStG ist **Analogie**.
+* **RS0017550** (zu § 903 ABGB): »Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von
+  3 Ob 348/58 […])« (so auch `ABGB/VerjaehrungHemmung.lean`). Fällt das Ende der Frist auf einen Sonntag oder anerkannten Feiertag, endet sie am nächsten Werktag;
+  nach der Voreinstellung des Zivilrechts (Art 5 EuFrÜb) gilt dasselbe für den Samstag. Das Modul schiebt das Ende deshalb so wie `ABGB.VerjaehrungHemmung.endeZivil`
+  (`zivilEnde`). Die Übertragung auf die Verjährungs- und Präklusivfristen, die § 18 AStG hemmt, ist **Analogie** (der Rechtssatz nennt Verjährungsfristen, nicht Ausschlussfristen).
 * **RS0034849** (zu § 1497 ABGB): »Eine gehörige Fortsetzung ist nicht anzunehmen, wenn der Kläger eine ungewöhnliche Untätigkeit an den Tag legt
   und damit zum Ausdruck bringt, dass ihm an der Erreichung seines Prozesszieles nichts gelegen ist.« Das gilt für die Klage; für die
   Schlichtung ist es nur **Analogie**, kein Rechtssatz zu § 18 AStG.
@@ -56,8 +68,11 @@ Verjährungsrecht:
   Zeitraums und alle dazwischen; ob der Rest in Tagen zu rechnen ist, regelt das Gesetz nicht).
 * **Zwei Lesarten, wenn die gehörige Fortsetzung fehlt (`Lesart`):** Nach `Lesart.kumulativ` sind Einbringen **und** gehörige Fortsetzung
   Voraussetzung jeder Hemmung (gestützt auf das „und“ im Wortlaut): Fehlt die Fortsetzung, gab es nie eine Hemmung. Nach
-  `Lesart.abEinbringen` tritt die Hemmung mit dem Einlangen ein (»jedenfalls bereits mit dem Einlangen der Beschwerde«, zu § 12) und endet, wenn
+  `Lesart.abEinbringen` tritt die Hemmung mit dem Einlangen ein (‚jedenfalls bereits mit dem Einlangen der Beschwerde‘, zu § 12) und endet, wenn
   das Verfahren nicht mehr gehörig fortgesetzt wird. Das Modell rechnet beide und gibt dazwischen `offen`.
+* **Das Ende an einem freien Tag (`zivilEnde`, `spanne`):** Der rechnerische letzte Tag der Frist (mit der Hemmung) rückt, wenn er auf einen Samstag, Sonntag oder
+  Feiertag fällt, auf den nächsten Werktag, wie in `ABGB.VerjaehrungHemmung` (`endeZivil`, § 903 Satz 3 ABGB nach RS0017550 und Art 5 EuFrÜb). Beim Karfreitag ist das Ende
+  offen (Notifikation, `Ende.offen`). Die Lesarten und die Verschiebung werden zusammen zur Spanne `[frühestes, spätestes Ende]`; innerhalb davon ist die Klage `offen`.
 * **Nicht als Lesart gerechnet:** Dass schon das Einbringen den Anfang hemme und erst die gehörige Fortsetzung den Fortlauf. Die Materialien sprechen
   von einer einzigen Fortlaufhemmung, die mit dem Einbringen beginnt.
 
@@ -75,21 +90,24 @@ Verjährungsrecht:
 ## Nicht modelliert
 
 * Ob das Verfahren im Einzelfall gehörig fortgesetzt wurde (Wertung) und welche Rechte „vom Verfahren betroffen“ sind.
-* Die Hemmung sonstiger Fristen, die nicht in Jahren laufen (§ 18 erfasst sie), und eine Verschiebung des Endes auf den nächsten Werktag
-  (`Grundlagen/Fristende.lean`); gerechnet ist der Kalendertag.
+* Die Hemmung sonstiger Fristen, die nicht in Jahren laufen (§ 18 erfasst sie).
+* **Beschwerde am Tag nach einem freien rechnerischen Ende:** `wirkung` vergleicht den Tag des Einlangens mit dem rechnerischen Ende. Fällt dieses auf einen
+  freien Tag (Beispiel: Frist ab 31. Jänner 2024, rechnerisch Sonntag, 31. Jänner 2027), endet die Frist erst am Montag, und eine Beschwerde an diesem Montag
+  langt noch in der Frist ein und hemmt (`zivilEnde`). Das Modell sagt dort „keine Wirkung“ und das Ende am Montag. Nur die Verschiebung des Endes, nicht die des
+  Einlangens, ist gerechnet.
 * Die gleich lautende Hemmung des § 6 Abs 3 PFAG (`EisbBFG/Schlichtung.lean`, dort nach der strengen Lesart).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 17, 18 AStG (ErläutRV 697 BlgNR XXV. GP; Anfangs- und Fortlaufshemmung, zwei Lesarten), OGH RS0117534, RS0034849 als Analogie | `lesarten_unterscheiden_fortlauf`, `lesarten_geordnet`, `anfangshemmung_ende`, `fortlaufshemmung_ende`
+-- Modultabelle: §§ 12, 17, 18 AStG, § 22 ZivMediatG (ErläutRV 697 BlgNR XXV. GP; Anfangs- und Fortlaufshemmung, zwei Lesarten, Ende an freien Tagen), OGH RS0017550, RS0117534, RS0034849 als Analogie | `lesarten_unterscheiden_fortlauf`, `lesarten_geordnet`, `anfangshemmung_ende`, `fortlaufshemmung_ende`, `hemmung_fortlauf_beispiele`
 
 namespace AustrianLawLean.AStG.Verjaehrungshemmung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
-open AustrianLawLean.Grundlagen.Fristende (Ende aus_frueh aus_spaet rechtzeitig_ja_wenn_le_frueh)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender aus_frueh aus_spaet rechtzeitig_ja_wenn_le_frueh ende_offen ende_mono ende_frueh_le_spaet)
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.ABGB.VerjaehrungHemmung (Hemmung hemmungsEnde)
 
@@ -208,7 +226,27 @@ structure Schlichtung where
 /-- Letzter gehemmter Tag, wenn das Verfahren nicht bis zum Ende gehörig fortgesetzt wurde (Lesart ab Einbringen). -/
 def Schlichtung.letzterGehemmterTag (s : Schlichtung) : Tag := min s.gehoerigBis.toTag s.beendet.toTag
 
-/-- Ende der Verjährungsfrist nach einer Lesart, wenn entschieden ist, ob das Verfahren gehörig fortgesetzt wurde (`gehoerig`). -/
+/-- Das rechnerische Ende der Frist, verschoben nach der Voreinstellung des Zivilrechts: Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag,
+    endet die Frist am nächsten Werktag (`ABGB.VerjaehrungHemmung.endeZivil`: § 903 Satz 3 ABGB, auch für Verjährungsfristen, RS0017550; dazu
+    Art 5 EuFrÜb für den Samstag). Am Karfreitag ist das Ende offen (Notifikation, `Ende.offen`). Kalender: die Feiertage des ARG für jedes Jahr. -/
+def zivilEnde (t : Tag) : Ende := ABGB.VerjaehrungHemmung.endeZivil (argKalender .offen) t
+
+/-- Das Ende der Frist, wenn das rechnerische Ende zwischen `a` und `b` liegt (`a ≤ b`): nach der Verschiebung zwischen dem frühesten Tag, den
+    `a` ergeben kann, und dem spätesten, den `b` ergeben kann. Stimmen beide überein, steht das Ende fest. -/
+def spanne (a b : Tag) : Ende := Ende.aus (zivilEnde a).frueh (zivilEnde b).spaet
+
+/-- Das verschobene Ende steht nie vor dem rechnerischen Ende. -/
+theorem zivilEnde_nie_frueher (t : Tag) : t ≤ (zivilEnde t).frueh :=
+  Grundlagen.Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender .offen) t
+
+/-- **Satz (kein Spielraum):** Steht das rechnerische Ende fest, ist die Spanne das verschobene Ende selbst. -/
+theorem spanne_gleich (t : Tag) : spanne t t = zivilEnde t := by
+  have h : zivilEnde t = Ende.aus (Regel.zivilrecht.verschiebe (argKalender .offen) false t)
+      (Regel.zivilrecht.verschiebe (argKalender .offen) true t) := ende_offen Regel.zivilrecht (argKalender .offen) t rfl
+  simp only [spanne, h, aus_frueh, aus_spaet]
+
+/-- Ende der Verjährungsfrist nach einer Lesart, wenn entschieden ist, ob das Verfahren gehörig fortgesetzt wurde (`gehoerig`), als
+    **rechnerischer** Tag, also ohne Verschiebung auf einen Werktag (`zivilEnde`). -/
 def endeNachLesart (l : Lesart) (gehoerig : Bool) (jahre : Nat) (beginn : Datum) (s : Schlichtung) : Tag :=
   if s.zustaendigeStelle = false then ABGB.Verjaehrung.endeNach jahre beginn
   else if gehoerig then endeMitHemmung jahre beginn s.einlangen.toTag s.beendet.toTag
@@ -216,13 +254,13 @@ def endeNachLesart (l : Lesart) (gehoerig : Bool) (jahre : Nat) (beginn : Datum)
     | .kumulativ => ABGB.Verjaehrung.endeNach jahre beginn
     | .abEinbringen => endeMitHemmung jahre beginn s.einlangen.toTag s.letzterGehemmterTag
 
-/-- **§ 18 AStG:** Das Ende einer Verjährungsfrist von `jahre` Jahren ab `beginn`. Bei gehöriger Fortsetzung steht es fest; ist sie verneint,
-    liegt es zwischen den beiden Lesarten; ist sie offen, zwischen dem Ende ohne jede Hemmung und dem bei voller Hemmung. -/
+/-- **§ 18 AStG:** Das Ende einer Verjährungsfrist von `jahre` Jahren ab `beginn`, verschoben auf einen Werktag (`zivilEnde`). Bei gehöriger Fortsetzung steht
+    es fest; ist sie verneint, liegt es zwischen den beiden Lesarten; ist sie offen, zwischen dem Ende ohne jede Hemmung und dem bei voller Hemmung. -/
 def verjaehrungsende (jahre : Nat) (beginn : Datum) (s : Schlichtung) : Ende :=
   match s.gehoerigeFortsetzung with
-  | .ja => .am (endeNachLesart .kumulativ true jahre beginn s)
-  | .nein => Ende.aus (endeNachLesart .kumulativ false jahre beginn s) (endeNachLesart .abEinbringen false jahre beginn s)
-  | .offen => Ende.aus (endeNachLesart .kumulativ false jahre beginn s) (endeNachLesart .kumulativ true jahre beginn s)
+  | .ja => spanne (endeNachLesart .kumulativ true jahre beginn s) (endeNachLesart .kumulativ true jahre beginn s)
+  | .nein => spanne (endeNachLesart .kumulativ false jahre beginn s) (endeNachLesart .abEinbringen false jahre beginn s)
+  | .offen => spanne (endeNachLesart .kumulativ false jahre beginn s) (endeNachLesart .kumulativ true jahre beginn s)
 
 /-- Ist eine Klage am `tag` noch vor Ablauf der Verjährungsfrist erhoben? -/
 def nichtVerjaehrt (jahre : Nat) (beginn : Datum) (s : Schlichtung) (tag : Datum) : Wertung :=
@@ -232,11 +270,12 @@ def nichtVerjaehrt (jahre : Nat) (beginn : Datum) (s : Schlichtung) (tag : Datum
 theorem lesarten_gleich_bei_gehoeriger_fortsetzung (jahre : Nat) (beginn : Datum) (s : Schlichtung) :
     endeNachLesart .kumulativ true jahre beginn s = endeNachLesart .abEinbringen true jahre beginn s := rfl
 
-/-- **Satz (feststehend schlägt offen):** Bei einer unzuständigen Stelle hemmt § 18 nicht, gleich wie es um die Fortsetzung steht. -/
+/-- **Satz (feststehend schlägt offen):** Bei einer unzuständigen Stelle hemmt § 18 nicht, gleich wie es um die Fortsetzung steht: Die Frist endet
+    am (verschobenen) Ende ohne Hemmung. -/
 theorem unzustaendig_keine_hemmung (jahre : Nat) (beginn : Datum) (s : Schlichtung) (h : s.zustaendigeStelle = false) :
-    verjaehrungsende jahre beginn s = .am (ABGB.Verjaehrung.endeNach jahre beginn) := by
+    verjaehrungsende jahre beginn s = zivilEnde (ABGB.Verjaehrung.endeNach jahre beginn) := by
   unfold verjaehrungsende
-  cases s.gehoerigeFortsetzung <;> simp [endeNachLesart, h, Ende.aus]
+  cases s.gehoerigeFortsetzung <;> simp [endeNachLesart, h, spanne_gleich]
 
 /-- **Satz (wann die Lesarten auseinandergehen):** Wurde das Verfahren nicht gehörig fortgesetzt und langte die Beschwerde bei der zuständigen
     Stelle in der laufenden Frist ein, endet die Frist nach der Lesart ab Einbringen um genau die Tage vom Einlangen bis zum letzten gehemmten
@@ -329,6 +368,27 @@ theorem rechtzeitig_aus (a b tag : Tag) (h : a ≤ b) :
     · simp [Ende.rechtzeitig, Wertung.ofBool, h1, Nat.lt_of_not_le h1]
   · simp [hab, Ende.rechtzeitig]
 
+/-- Hilfssatz: Liegt der Spielraum `[a2, b2]` in `[a1, b1]`, verfeinert die engere Antwort die weitere. -/
+theorem rechtzeitig_aus_verfeinert (a1 b1 a2 b2 tag : Tag) (h1 : a1 ≤ a2) (h2 : a2 ≤ b2) (h3 : b2 ≤ b1) :
+    Wertung.Verfeinert ((Ende.aus a1 b1).rechtzeitig tag) ((Ende.aus a2 b2).rechtzeitig tag) := by
+  rw [rechtzeitig_aus _ _ _ (Nat.le_trans h1 (Nat.le_trans h2 h3)), rechtzeitig_aus _ _ _ h2]
+  by_cases c1 : tag ≤ a1
+  · simp [c1, Nat.le_trans c1 h1, Wertung.Verfeinert]
+  · by_cases c2 : b1 < tag
+    · have d1 : b2 < tag := Nat.lt_of_le_of_lt h3 c2
+      have d2 : ¬ tag ≤ a2 := Nat.not_le.mpr (Nat.lt_of_le_of_lt h2 d1)
+      simp [c1, c2, d1, d2, Wertung.Verfeinert]
+    · simp [c1, c2, Wertung.Verfeinert]
+
+/-- Hilfssatz: Liegt das rechnerische Ende im engeren Spielraum `[a', b']` innerhalb von `[a, b]`, verfeinert die Antwort zur engeren Spanne die zur weiteren. -/
+theorem spanne_verfeinert (a b a' b' tag : Tag) (h1 : a ≤ a') (h2 : a' ≤ b') (h3 : b' ≤ b) :
+    Wertung.Verfeinert ((spanne a b).rechtzeitig tag) ((spanne a' b').rechtzeitig tag) := by
+  have m1 := ende_mono Regel.zivilrecht (argKalender .offen) _ _ h1
+  have m3 := ende_mono Regel.zivilrecht (argKalender .offen) _ _ h3
+  have f := ende_frueh_le_spaet Regel.zivilrecht (argKalender .offen) a'
+  have m2 := ende_mono Regel.zivilrecht (argKalender .offen) _ _ h2
+  exact rechtzeitig_aus_verfeinert _ _ _ _ _ m1.1 (Nat.le_trans f m2.2) m3.2
+
 /-- **Satz (Monotonie):** Entscheidet man, ob das Verfahren gehörig fortgesetzt wurde, verfeinert sich die Antwort, ob die Klage rechtzeitig ist. -/
 theorem nicht_verjaehrt_monoton (jahre : Nat) (beginn : Datum) (s : Schlichtung) (tag : Datum) (hg : beginn.gueltig = true)
     (h0 : 2000 ≤ beginn.jahr) : Monoton (fun w : Wertung => nichtVerjaehrt jahre beginn { s with gehoerigeFortsetzung := w } tag) := by
@@ -340,20 +400,9 @@ theorem nicht_verjaehrt_monoton (jahre : Nat) (beginn : Datum) (s : Schlichtung)
       fun _ _ _ => rfl
     cases w'
     · simp only [nichtVerjaehrt, verjaehrungsende, e]
-      rw [rechtzeitig_aus _ _ _ (Nat.le_trans h1 h2)]
-      by_cases c1 : tag.toTag ≤ endeNachLesart .kumulativ false jahre beginn s
-      · have c2 : tag.toTag ≤ endeNachLesart .kumulativ true jahre beginn s := Nat.le_trans c1 (Nat.le_trans h1 h2)
-        simp [c1, c2, Ende.rechtzeitig, Wertung.ofBool, Wertung.Verfeinert]
-      · by_cases c2 : endeNachLesart .kumulativ true jahre beginn s < tag.toTag
-        · simp [c1, c2, Nat.not_le.mpr c2, Ende.rechtzeitig, Wertung.ofBool, Wertung.Verfeinert]
-        · simp [c1, c2, Wertung.Verfeinert]
+      exact spanne_verfeinert _ _ _ _ _ (Nat.le_trans h1 h2) (Nat.le_refl _) (Nat.le_refl _)
     · simp only [nichtVerjaehrt, verjaehrungsende, e]
-      rw [rechtzeitig_aus _ _ _ (Nat.le_trans h1 h2), rechtzeitig_aus _ _ _ h1]
-      by_cases c1 : tag.toTag ≤ endeNachLesart .kumulativ false jahre beginn s
-      · simp [c1, Wertung.Verfeinert]
-      · by_cases c2 : endeNachLesart .kumulativ true jahre beginn s < tag.toTag
-        · simp [c1, c2, Nat.lt_of_le_of_lt h2 c2, Wertung.Verfeinert]
-        · simp [c1, c2, Wertung.Verfeinert]
+      exact spanne_verfeinert _ _ _ _ _ (Nat.le_refl _) h1 h2
     · exact Wertung.verfeinert_refl _
   · exact Wertung.verfeinert_refl _
 
@@ -371,40 +420,46 @@ theorem hemmung_beispiele :
 def beispielSchlichtung : Schlichtung :=
   { einlangen := ⟨2027, 2, 1⟩, beendet := ⟨2027, 5, 4⟩, zustaendigeStelle := true, gehoerigBis := ⟨2027, 2, 28⟩ }
 
-/-- **Fortlaufshemmung:** Eine Frist von drei Jahren ab 1. März 2024 endet ohne Hemmung am 1. März 2027. Die Beschwerde langt in der laufenden
-    Frist ein. Gehörig fortgesetzt: 93 gehemmte Tage, Ende am 2. Juni 2027. Nicht gehörig fortgesetzt: nach der strengen Lesart 1. März, nach der
-    anderen 28 Tage später, 29. März 2027. Offen: zwischen 1. März und 2. Juni. -/
+/-- **Fortlaufshemmung:** Eine Frist von drei Jahren ab 1. März 2024 endet ohne Hemmung am Montag, 1. März 2027. Die Beschwerde langt in der laufenden
+    Frist ein. Gehörig fortgesetzt: 93 gehemmte Tage, Ende am Mittwoch, 2. Juni 2027. Nicht gehörig fortgesetzt: nach der strengen Lesart 1. März, nach der
+    anderen 28 Tage später, rechnerisch am 29. März 2027; das ist der Ostermontag, die Frist endet erst am Dienstag, 30. März (`zivilEnde`, RS0017550).
+    Offen: zwischen 1. März und 2. Juni. Eine Klage am 30. März ist also nur `offen`, nicht verspätet; am 31. März ist sie es. -/
 theorem hemmung_fortlauf_beispiele :
     wirkung 3 ⟨2024, 3, 1⟩ (tagNr 2027 2 1) (tagNr 2027 5 4) = .fortlauf ∧
     verjaehrungsende 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .ja } = .am (tagNr 2027 6 2) ∧
-    verjaehrungsende 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } = .offen (tagNr 2027 3 1) (tagNr 2027 3 29) ∧
+    verjaehrungsende 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } = .offen (tagNr 2027 3 1) (tagNr 2027 3 30) ∧
     verjaehrungsende 3 ⟨2024, 3, 1⟩ beispielSchlichtung = .offen (tagNr 2027 3 1) (tagNr 2027 6 2) ∧
     nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 1⟩ = .ja ∧
     nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 29⟩ = .offen ∧
-    nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 30⟩ = .nein ∧
+    nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 30⟩ = .offen ∧
+    nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 31⟩ = .nein ∧
     nichtVerjaehrt 3 ⟨2024, 3, 1⟩ beispielSchlichtung ⟨2027, 3, 30⟩ = .offen ∧
     nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .ja } ⟨2027, 6, 2⟩ = .ja ∧
     nichtVerjaehrt 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .ja } ⟨2027, 6, 3⟩ = .nein := by decide +kernel
 
 /-- **Anfangshemmung:** Würde die Frist am 15. März 2027 zu laufen beginnen (während des Verfahrens), beginnt sie bei gehöriger Fortsetzung erst
-    am 4. Mai 2027 und endet am 4. Mai 2030. Endete die gehörige Fortsetzung schon am 28. Februar, also vor dem Fristbeginn, gehen beide Lesarten
-    gleich aus (15. März 2030); endete sie am 31. März, gehen sie auseinander (15. oder 31. März 2030). -/
+    am 4. Mai 2027 und endet rechnerisch am Samstag, 4. Mai 2030; das Ende rückt auf Montag, den 6. Mai 2030. Endete die gehörige Fortsetzung schon am
+    28. Februar, also vor dem Fristbeginn, gehen beide Lesarten gleich aus (Freitag, 15. März 2030); endete sie am 31. März, gehen sie auseinander
+    (15. März oder, weil der 31. März 2030 ein Sonntag ist, 1. April 2030). -/
 theorem hemmung_anfang_beispiele :
     wirkung 3 ⟨2027, 3, 15⟩ (tagNr 2027 2 1) (tagNr 2027 5 4) = .anfang ∧
-    verjaehrungsende 3 ⟨2027, 3, 15⟩ { beispielSchlichtung with gehoerigeFortsetzung := .ja } = .am (tagNr 2030 5 4) ∧
+    verjaehrungsende 3 ⟨2027, 3, 15⟩ { beispielSchlichtung with gehoerigeFortsetzung := .ja } = .am (tagNr 2030 5 6) ∧
     verjaehrungsende 3 ⟨2027, 3, 15⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein } = .am (tagNr 2030 3 15) ∧
     verjaehrungsende 3 ⟨2027, 3, 15⟩ { beispielSchlichtung with gehoerigeFortsetzung := .nein, gehoerigBis := ⟨2027, 3, 31⟩ } =
-      .offen (tagNr 2030 3 15) (tagNr 2030 3 31) := by decide +kernel
+      .offen (tagNr 2030 3 15) (tagNr 2030 4 1) := by decide +kernel
 
-/-- **Keine Wirkung:** Langt die Beschwerde erst nach dem Ende der Frist ein (Beginn 31. Jänner 2024, Ende 31. Jänner 2027, Beschwerde am 1. Februar
-    2027), bleibt es beim Ende; am letzten Tag (Beginn 1. Februar 2024) hemmt sie noch. Bei unzuständiger Stelle nie. Wurde das Verfahren länger
-    gehörig betrieben, als es dauerte, zählt nur die Zeit bis zur Mitteilung. -/
+/-- **Keine Wirkung:** Langt die Beschwerde erst nach dem Ende der Frist ein (Beginn 1. Februar 2024, Ende Montag, 1. Februar 2027, Beschwerde am
+    2. Februar 2027), bleibt es beim Ende; am letzten Tag (Beschwerde am 1. Februar) hemmt sie noch. Bei unzuständiger Stelle nie. Wurde das Verfahren
+    länger gehörig betrieben, als es dauerte, zählt nur die Zeit bis zur Mitteilung. Fiele das rechnerische Ende auf einen freien Tag (Beginn 31. Jänner 2024:
+    Sonntag, 31. Jänner 2027), verschiebt sich das Ende (`zivilEnde`), aber `wirkung` vergleicht den Einlangenstag mit dem rechnerischen Ende (siehe
+    „Nicht modelliert“). -/
 theorem hemmung_grenzen :
-    wirkung 3 ⟨2024, 1, 31⟩ (tagNr 2027 2 1) (tagNr 2027 5 4) = .keine ∧
-    verjaehrungsende 3 ⟨2024, 1, 31⟩ beispielSchlichtung = .am (tagNr 2027 1 31) ∧
+    wirkung 3 ⟨2024, 2, 1⟩ (tagNr 2027 2 2) (tagNr 2027 5 4) = .keine ∧
+    verjaehrungsende 3 ⟨2024, 2, 1⟩ { beispielSchlichtung with einlangen := ⟨2027, 2, 2⟩ } = .am (tagNr 2027 2 1) ∧
     wirkung 3 ⟨2024, 2, 1⟩ (tagNr 2027 2 1) (tagNr 2027 5 4) = .fortlauf ∧
     verjaehrungsende 3 ⟨2024, 2, 1⟩ { beispielSchlichtung with gehoerigeFortsetzung := .ja } = .am (tagNr 2027 5 5) ∧
     verjaehrungsende 3 ⟨2024, 3, 1⟩ { beispielSchlichtung with zustaendigeStelle := false } = .am (tagNr 2027 3 1) ∧
+    verjaehrungsende 3 ⟨2024, 1, 31⟩ { beispielSchlichtung with zustaendigeStelle := false } = .am (tagNr 2027 2 1) ∧
     wirkung 3 ⟨2027, 2, 1⟩ (tagNr 2027 2 1) (tagNr 2027 5 4) = .anfang ∧
     wirkung 3 ⟨2027, 5, 4⟩ (tagNr 2027 2 1) (tagNr 2027 5 4) = .keine ∧
     { beispielSchlichtung with gehoerigBis := ⟨2028, 1, 1⟩ }.letzterGehemmterTag = tagNr 2027 5 4 := by decide +kernel

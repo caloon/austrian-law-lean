@@ -37,8 +37,8 @@ Abs. 1 Z 8 als Auffangschlichtungsstelle zusätzlich zuständig.“
   von Weiter- oder Hochschulbildung“, „nichtwirtschaftliche Dienstleistungen von allgemeinem Interesse“ und „Kaufverträge über unbewegliche Sachen“
   haben in Grenzfällen Spielraum (gemischte Verträge, Gründungsgeschäfte, private Bildungsträger mit öffentlichem Auftrag). Alle
   fünf haben deshalb den Typ `Wertung` mit der Voreinstellung `offen`; Niederlassung, Wohnsitz und Entgeltlichkeit bleiben Tatsachen.
-  Zum Verbraucher sagen die Materialien (ErläutRV 697 BlgNR XXV. GP, zu § 1, Punkt 7): »Die Begriffe des Unternehmers und des
-  Verbrauchers knüpfen an die Definition des § 1 KSchG an.«
+  Zum Verbraucher sagen die Materialien (ErläutRV 697 BlgNR XXV. GP, zu § 1, Punkt 7): ‚Die Begriffe des Unternehmers und des
+  Verbrauchers knüpfen an die Definition des § 1 KSchG an.‘
 * **Feststehend schlägt offen:** Fehlt eine Voraussetzung oder greift eine Ausnahme, gilt das Gesetz nicht, gleich was sonst offen ist.
   Steht dabei nicht fest, welcher Grund zu nennen ist, sagt das der eigene Ausgang `Ergebnis.nichtAnwendbarGrundOffen`; die
   Antwort `anwendbarW` ist auch dann `nein`. Offen ist das Ergebnis nur, wenn nichts ausschließt und ein Merkmal offen ist.

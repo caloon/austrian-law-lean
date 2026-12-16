@@ -104,8 +104,10 @@ theorem frage_hemmung :
 /-- **Frage:** Mein Anspruch verjährt am 1. März 2027. Meine Beschwerde ist am 1. Februar 2027 bei der zuständigen Stelle eingelangt, das Ergebnis kam am
     4. Mai 2027. Bis wann kann ich noch klagen?
     **Antwort:** Wurde das Verfahren gehörig fortgesetzt, bis 2. Juni 2027: Die 93 Tage vom 1. Februar bis zum 4. Mai zählen nicht mit. Haben Sie nach
-    dem 28. Februar ungewöhnlich lange nichts getan und wurde das Verfahren deshalb nicht gehörig fortgesetzt, ist nur der 1. März sicher; bis 29. März ist
-    es offen, danach verjährt. (Verjährungsfrist von drei Jahren ab 1. März 2024, ob der Rest in Tagen zu rechnen ist, regelt das Gesetz nicht.) -/
+    dem 28. Februar ungewöhnlich lange nichts getan und wurde das Verfahren deshalb nicht gehörig fortgesetzt, ist nur der 1. März sicher; die Frist endet
+    dann spätestens 28 Tage später, am 29. März. Das ist der Ostermontag, ein freier Tag: Die Frist endet erst am Dienstag, 30. März 2027 (§ 903 Satz 3 ABGB
+    nach RS0017550). Bis 30. März ist es also offen, ab 31. März verjährt. (Verjährungsfrist von drei Jahren ab 1. März 2024, ob der Rest in Tagen zu rechnen ist,
+    regelt das Gesetz nicht.) -/
 theorem frage_klage_nach_schlichtung :
     Verjaehrungshemmung.nichtVerjaehrt 3 ⟨2024, 3, 1⟩
       { Verjaehrungshemmung.beispielSchlichtung with gehoerigeFortsetzung := .ja } ⟨2027, 6, 2⟩ = .ja ∧
@@ -116,6 +118,8 @@ theorem frage_klage_nach_schlichtung :
     Verjaehrungshemmung.nichtVerjaehrt 3 ⟨2024, 3, 1⟩
       { Verjaehrungshemmung.beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 29⟩ = .offen ∧
     Verjaehrungshemmung.nichtVerjaehrt 3 ⟨2024, 3, 1⟩
-      { Verjaehrungshemmung.beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 30⟩ = .nein := by decide +kernel
+      { Verjaehrungshemmung.beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 30⟩ = .offen ∧
+    Verjaehrungshemmung.nichtVerjaehrt 3 ⟨2024, 3, 1⟩
+      { Verjaehrungshemmung.beispielSchlichtung with gehoerigeFortsetzung := .nein } ⟨2027, 3, 31⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.Streitbeilegung

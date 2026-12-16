@@ -43,8 +43,10 @@ hochkomplexen Streitigkeiten kann die AS-Stelle die Frist gemäß Abs. 1 verlän
   Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle,
   vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“), wenn die Mitteilung der Stelle eine solche Erklärung ist, und Art 5
   des Europäischen Übereinkommens über die Berechnung von Fristen (auch der Samstag; `Grundlagen/Fristende.lean`), wenn es auf diese Frist
-  anzuwenden ist. Dagegen: Beide Fristen binden die Stelle als Höchstdauer zugunsten der Parteien; die Materialien (ErläutRV 697 BlgNR XXV. GP, zu
-  § 14, Punkt 1) sagen unter Berufung auf Art 8 lit e der ADR-Richtlinie, das Ergebnis habe »binnen 90 Kalendertagen festzustehen«. Entscheidung dazu keine. Das Modell rechnet
+  anzuwenden ist. Nicht entschieden ist, ob die Mitteilung der Stelle eine „Erklärung“ im Sinn des § 903 Satz 3 ABGB ist und ob Art 5 des
+  Übereinkommens für diese Höchstfrist gilt. (Die Materialien, ErläutRV 697 BlgNR XXV. GP, zu § 14, Punkt 1, sprechen unter Berufung auf Art 8 lit e
+  der ADR-Richtlinie von ‚binnen 90 Kalendertagen‘; das spricht nicht gegen eine Verschiebung, denn Art 5 zählt Samstag und Sonntag mit und
+  verschiebt nur das Ende.) Entscheidung dazu keine. Das Modell rechnet
   beide Lesarten (`fristende`): bis zum rechnerischen Ende rechtzeitig, nach dem verschobenen verspätet, dazwischen `offen` (wie
   `UGB/OGGesellschafterpflichten.lean` zu § 113 UGB). Nach § 903 Satz 3 ABGB allein bliebe ein Ende am Samstag stehen, nach Art 5 nicht; auch das liegt
   in diesem Bereich. `ergebnisfristEnde` und `verstaendigungsfristEnde` nennen den rechnerischen Tag.
