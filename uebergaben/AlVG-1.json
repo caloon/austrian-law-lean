@@ -1,0 +1,403 @@
+{
+ "paket": "AlVG-1",
+ "basis": "8a5db9a3b088",
+ "normen": [
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "§",
+   "nummer": "1",
+   "dokumentnummer": "NOR40269857",
+   "dateien": [
+    "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
+    "AustrianLawLean/AlVG/Versicherungspflicht.lean",
+    "AustrianLawLean/Faelle/Pflegegeld.lean",
+    "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+   ],
+   "notiz": "Art 1, Abs 1 lit a; NOR40280219 (ab 2027-01-01, BGBl. I Nr. 62/2026): Abs 2 lit e ohne Ausnahme für die Korridorpension und ohne Altersgrenze (Parameter sonstigeAusnahme im Modell); Abs 1, Abs 2 lit d und Abs 4 wörtlich gleich.",
+   "bekannt": [
+    "NOR40280219"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 1 §",
+   "nummer": "1a",
+   "dokumentnummer": "NOR40269866",
+   "hash": "sha256:06d5d13cc69605adb445c9e307062068038c246032fffe7bdbfa1a7996d7c9b9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 1 §",
+   "nummer": "2",
+   "dokumentnummer": "NOR12098164",
+   "hash": "sha256:2e997c8209b5fd450512502e182aa389fb37cd561baaad33bcf9965a69132187",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 1 §",
+   "nummer": "3",
+   "dokumentnummer": "NOR40210694",
+   "hash": "sha256:8058a2e5b98716177e8aae8c4dd5ba11f5ca7b7b8ab309df3a29d08434f9aa6c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 1 §",
+   "nummer": "4",
+   "dokumentnummer": "NOR40269858",
+   "hash": "sha256:7b37b3159bb5053350070555010486d53b0a1da38b9b1d8dcfa6dbe60da5fba3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 1 §",
+   "nummer": "5",
+   "dokumentnummer": "NOR40269859",
+   "hash": "sha256:da541d7265d8abccfcf9e0c30607e5a54b1ec7cf4b16ae931304442c936dcc44",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "6",
+   "dokumentnummer": "NOR40224996",
+   "hash": "sha256:211d668b8d1850e394f37ace82ef6fd941560cbf900b029879b736cf9b49c439",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "7",
+   "dokumentnummer": "NOR40223006",
+   "hash": "sha256:2a74021c764296af15dc1f99c27604683b8ce6a41eda04221b9fb780f007f630",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "8",
+   "dokumentnummer": "NOR40259125",
+   "hash": "sha256:b2a79d2b64cedcd688796fd61b3b8d0f69a739787dcad20b631c41b13d63efb4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "9",
+   "dokumentnummer": "NOR40095431",
+   "hash": "sha256:9eb83a98de193ff50bb955157677833de516e4780d0009c54384e7223777805d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Zumutbarkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "10",
+   "dokumentnummer": "NOR40144543",
+   "hash": "sha256:81edfd08db28cfabe68b66c763ba0794b02799acfc611e440a9b5068e6e0bc37",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Sanktionen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "11",
+   "dokumentnummer": "NOR40095433",
+   "hash": "sha256:b5103866a8560780ffea67586be60de9cdf4377f38f66b8afacdaedbf909384f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Sanktionen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "13",
+   "dokumentnummer": "NOR12098175",
+   "hash": "sha256:1fb0db46b45b29de581fe6e988de9e1dcc651584e12623374c409139b8ad0821",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Sanktionen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "12",
+   "dokumentnummer": "NOR40273685",
+   "hash": "sha256:5c106e4cac6f4e78ff02963c86b7d95d89dec405c5384a967bbaf30041b37659",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Arbeitslosigkeit.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "15",
+   "dokumentnummer": "NOR40210696",
+   "hash": "sha256:df81fd04ed65be7c7818441b59b2ffa45c216bd271194dcc1c823e7d173807a3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Rahmenfristerstreckung.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "19",
+   "dokumentnummer": "NOR40262565",
+   "hash": "sha256:16a5c8242ab8f9b66a7262b4f07b157e4eabbbf7cc6b6f35d16e7a2627e6fbe0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Rahmenfristerstreckung.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "16",
+   "dokumentnummer": "NOR40223008",
+   "hash": "sha256:fd3d4e91c0efdc531d7527749e475af921ce20c0ddcf20b84067c18ffd081be2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Ruhen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "17",
+   "dokumentnummer": "NOR40262563",
+   "hash": "sha256:0a54c8baceb75a2612f68beba79a69e46c07f7476a74357b9b94e18b572577ea",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Ruhen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "20",
+   "dokumentnummer": "NOR40272227",
+   "hash": "sha256:d9ac90428a82d3bcffef84c144db1ed943845b3061ce48bd9132d6854b499004",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Leistungshoehe.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "21a",
+   "dokumentnummer": "NOR40053737",
+   "hash": "sha256:0b69da26af514e2443bd9e4694eae3c39b350f2ec2ac57fadd274db8ab103a6e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Leistungshoehe.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "22",
+   "dokumentnummer": "NOR40144548",
+   "hash": "sha256:66d7f168513ca7707c5071962e2e8e25891a82d4303552934d4ab24bbdf91641",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Pensionsleistungen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "23",
+   "dokumentnummer": "NOR40210700",
+   "hash": "sha256:9394a97a8a602e362dd5b93ddb847e444300ae0d63d56661769138c0c25766e5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Pensionsleistungen.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "24",
+   "dokumentnummer": "NOR40191789",
+   "hash": "sha256:30e486da25f68d16af0f280893dd36dc54d1da7a7f6f094dab7a080c3b3d57bb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Rueckforderung.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "25",
+   "dokumentnummer": "NOR40280222",
+   "hash": "sha256:b5b2bb0aaff17d218fae27a7ab2a423b71311b784469db9726bce9fc28f846ed",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Rueckforderung.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "27",
+   "dokumentnummer": "NOR40280223",
+   "hash": "sha256:e814dd4ceea02a4556edf13172f562cf2d790a7c137091c1cf6dc3c8c32d64cb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Altersteilzeitgeld.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "28",
+   "dokumentnummer": "NOR40270646",
+   "hash": "sha256:6ad7c1d1b42d84deb4252bb881073abd230710c203d9719ffa9d74079fba1833",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Altersteilzeitgeld.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "29",
+   "dokumentnummer": "NOR40254029",
+   "hash": "sha256:68cb1a23881219520c4ee1dc0be0f13a55d0dc8dcdffcce8d26d73ba5ad006a6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+   ]
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
+   "art": "Art. 2 §",
+   "nummer": "30",
+   "dokumentnummer": "NOR40254030",
+   "hash": "sha256:58f65a821dc7071bb4e03d1e99270d3c78959efcc8b0b7615c006b93e3a4feb8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/AlVG/Versicherungspflicht.lean",
+  "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean",
+  "AustrianLawLean/AlVG/Zumutbarkeit.lean",
+  "AustrianLawLean/AlVG/Sanktionen.lean",
+  "AustrianLawLean/AlVG/Arbeitslosigkeit.lean",
+  "AustrianLawLean/AlVG/Rahmenfristerstreckung.lean",
+  "AustrianLawLean/AlVG/Ruhen.lean",
+  "AustrianLawLean/AlVG/Leistungshoehe.lean",
+  "AustrianLawLean/AlVG/Pensionsleistungen.lean",
+  "AustrianLawLean/AlVG/Rueckforderung.lean",
+  "AustrianLawLean/AlVG/Altersteilzeitgeld.lean",
+  "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+ ],
+ "readme": [
+  "| [`AlVG/Versicherungspflicht.lean`](AustrianLawLean/AlVG/Versicherungspflicht.lean) | §§ 1, 1a, 2, 3, 4, 5 AlVG | `versichert_beispiele`, `versichert_braucht_kreis_und_kv`, `feststehende_ausnahme_schlaegt_offen`, `schulpflicht_juli_grenzfall`, `lit_e_stichtag`, `pension_vor_1953_keine_ausnahme` |",
+  "| [`AlVG/Anspruchsvoraussetzungen.lean`](AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean) | §§ 6, 7, 8 AlVG | `versicherungen_tabelle`, `unfall_oder_pension_gibt_krankenversicherung`, `versicherungen_abs3_abs4`, `bereithalten_stunden`, `bereithalten_sonderfaelle`, `aufenthalt_beispiele` |",
+  "| [`AlVG/Zumutbarkeit.lean`](AustrianLawLean/AlVG/Zumutbarkeit.lean) | § 9 AlVG | `zumutbar_beispiele`, `arbeitswillig_beispiele`, `wegzeit_grenzen`, `wegzeit_vollzeit_laenger`, `entlohnung_beispiele`, `berufsschutz_beispiele` |",
+  "| [`AlVG/Sanktionen.lean`](AustrianLawLean/AlVG/Sanktionen.lean) | §§ 10, 11, 13 AlVG | `mindestdauer_beispiele`, `mindestdauer_monoton`, `mindestdauer_sechs_oder_acht`, `verlust_beispiele`, `verlust_mindestens`, `nachsicht_beispiele` |",
+  "| [`AlVG/Arbeitslosigkeit.lean`](AustrianLawLean/AlVG/Arbeitslosigkeit.lean) | § 12 AlVG | `arbeitslos_beispiele`, `ausnahmen_beispiele`, `geringfuegig_vereinbar_grenzen`, `geringfuegig_grenzen`, `geringfuegig_summe_deckt_einzeln`, `ausbildung_ausnahme_beispiele` |",
+  "| [`AlVG/Rahmenfristerstreckung.lean`](AustrianLawLean/AlVG/Rahmenfristerstreckung.lean) | §§ 15, 19 AlVG | `fuenf_jahre_tage`, `inland_hoechstens_fuenf_jahre`, `krankheit_unbegrenzt`, `selbstaendig_mit_und_ohne_vorzeit`, `lesarten_unterscheiden_sich`, `gemeinsam_hoechstens_je_absatz` |",
+  "| [`AlVG/Ruhen.lean`](AustrianLawLean/AlVG/Ruhen.lean) | §§ 16, 17 AlVG | `gruende_einzeln`, `ausnahmen`, `ein_grund_genuegt`, `grund_einzeln_ausland`, `gleichstellung`, `vorschuss_beispiele` |",
+  "| [`AlVG/Leistungshoehe.lean`](AustrianLawLean/AlVG/Leistungshoehe.lean) | §§ 20, 21a AlVG | `tagesbetrag_beispiele`, `kind_beispiele`, `partner_beispiele`, `familienzuschlag_beispiele`, `anpassung_beispiele`, `dauerstufe_beispiele` |",
+  "| [`AlVG/Pensionsleistungen.lean`](AustrianLawLean/AlVG/Pensionsleistungen.lean) | §§ 22, 23 AlVG | `ausschluss_beispiele`, `beendigung_beispiele`, `korridor_beispiele`, `vorlaeufig_beispiele`, `ausland_beispiele`, `angenommen_beispiele` |",
+  "| [`AlVG/Rueckforderung.lean`](AustrianLawLean/AlVG/Rueckforderung.lean) | §§ 24, 25 AlVG | `folge_beispiele`, `begehren_beispiele`, `ausser_kraft_beispiele`, `massnahme_beispiele`, `zulaessig_beispiele`, `zurueck_beispiele` |",
+  "| [`AlVG/Altersteilzeitgeld.lean`](AustrianLawLean/AlVG/Altersteilzeitgeld.lean) | §§ 27, 28 AlVG | `bezugsende_beispiele`, `wochen_beispiele`, `rahmen_beispiele`, `verringert_beispiele`, `durchrechnung_beispiele`, `lohnausgleich_beispiele` |",
+  "| [`AlVG/Pflegekarenzversicherung.lean`](AustrianLawLean/AlVG/Pflegekarenzversicherung.lean) | §§ 29, 30 AlVG | `versichert_beispiele`, `grundlagen_beispiele`, `ruhegenuss_beispiele`, `versorgung_beispiele` |"
+ ]
+}
