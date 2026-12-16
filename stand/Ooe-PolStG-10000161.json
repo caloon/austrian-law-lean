@@ -11,6 +11,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LOO40017867",
+      "hash": "sha256:12414fd6c684bda228483606f2e9a20e17b4d1b15c64984dca2685228967abd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "land": "Oberösterreich",
       "notiz": "nur zitiert (Tatbestand in § 10 Abs 1 lit a)",
       "dateien": [
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "1a",
       "dokumentnummer": "LOO40015452",
+      "hash": "sha256:86d2b255dd7a111e6ecff901318e5f0a743dd8934103337b89a0e894bad7df03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "land": "Oberösterreich",
       "notiz": "Abs 2 (Veranlassen der Bettelei) in § 10 Abs 1 lit c",
       "dateien": [
@@ -35,6 +41,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "LOO40017866",
+      "hash": "sha256:3f12456c168dc61a656ba320cbbc2df54d0781681694222721576f8389ac898c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "land": "Oberösterreich",
       "notiz": "Strafbestimmungen Abs 1 bis 3",
       "dateien": [
