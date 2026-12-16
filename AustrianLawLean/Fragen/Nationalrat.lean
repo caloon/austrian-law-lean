@@ -129,8 +129,8 @@ theorem frage_untersuchungsausschuss_wochentag :
 
 open Grundlagen GOGNR.Fristen GOGNR.SitzungAllaussagen in
 /-- **Frage:** Zwanzig Abgeordnete verlangen am Montag, dem 7. Juni 2027, unter Angabe eines Themas eine Sitzung des Nationalrats (§ 46 Abs 6
-    GOG-NR); in den Tagen danach liegt kein Feiertag. Wann spätestens muss der Nationalrat zusammentreten? **Antwort:** Am Donnerstag, dem
-    17. Juni 2027, dem achten Tag, der weder Samstag noch Sonntag noch Feiertag ist (Lesart: der Tag des Verlangens zählt nicht mit, das Gesetz sagt es
+    GOG-NR); in den Tagen danach liegt kein Feiertag. Reicht es, wenn der Nationalrat am Freitag, dem 18. Juni 2027,
+    zusammentritt? **Antwort:** Nein: Er muss spätestens am Donnerstag, dem 17. Juni 2027, zusammentreten, dem achten Tag, der weder Samstag noch Sonntag noch Feiertag ist (Lesart: der Tag des Verlangens zählt nicht mit, das Gesetz sagt es
     nicht ausdrücklich). Das sind zehn Kalendertage. Bei einem Verlangen am Freitag wären es zwölf, am Samstag elf Kalendertage; ohne Feiertage nie weniger
     als zehn und nie mehr als zwölf, und der letzte Tag ist immer ein Werktag (`sitzung_ohne_feiertage`). -/
 theorem frage_sitzung_acht_tage :
