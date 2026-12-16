@@ -1927,6 +1927,11 @@ PRUEFUNGEN_ORDNER = ROOT / "site" / "pruefungen"
 PRUEFUNG_FELDER = ("name", "titel", "nummer", "datei", "beginn", "defs", "berichte", "kurz")
 ABSCHNITT = re.compile(r"(?m)^<!-- ABSCHNITT ([a-z_0-9]+) -->\n")
 BERICHT_KOPF = re.compile(r"(?m)^(?=PRÜFBERICHT:)")
+# Ausgabe, die nur der Schnappschuss prüft (verify/check_snapshots.sh): ab der ersten Zeile `ZUSATZ-SCHNAPPSCHUSS` steht sie
+# nicht auf der Webseite, die zugehörigen `#eval`-Zeilen beginnen hinter einer Zeile `-- NUR SCHNAPPSCHUSS` in der Lean-Datei
+# (Issue #903: Zweige von `formularText`).
+ZUSATZ_KOPF = re.compile(r"(?m)^ZUSATZ-SCHNAPPSCHUSS")
+NUR_SCHNAPPSCHUSS = "-- NUR SCHNAPPSCHUSS"
 LEAN_MELDUNG = re.compile(r"(?m)^\S+\.lean:\d+:\d+: (?:error|warning)")
 ZAHLWORT = {1: "einen Prüfbericht", 2: "zwei Prüfberichte", 3: "drei Prüfberichte", 4: "vier Prüfberichte",
             5: "fünf Prüfberichte"}
@@ -1957,10 +1962,12 @@ def lean_defs(datei: Path, namen: tuple[str, ...] | list[str]) -> str:
 
 
 def lean_evals(datei: Path) -> str:
-    """Die `#eval`-Befehle einer Lean-Datei samt Fortsetzungszeilen."""
+    """Die `#eval`-Befehle einer Lean-Datei samt Fortsetzungszeilen (bis zu einer Zeile `-- NUR SCHNAPPSCHUSS`)."""
     zeilen = datei.read_text(encoding="utf-8").splitlines()
     aus, drin = [], False
     for z in zeilen:
+        if z.startswith(NUR_SCHNAPPSCHUSS):
+            break
         if z.startswith("#eval"):
             drin = True
         elif not z.startswith(" "):
@@ -2056,7 +2063,7 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
             code[k] = fehlend
     else:
         roh = ausgabe_lesen(ausgaben, f"{s['name']}.txt", s, s["beginn"])
-        teile = BERICHT_KOPF.split(roh)
+        teile = BERICHT_KOPF.split(ZUSATZ_KOPF.split(roh, maxsplit=1)[0])
         formular, berichte = teile[0], teile[1:]
         if len(berichte) != anzahl:
             raise SystemExit(f"Ausprobieren, Seite {s['name']}: {s['name']}.txt hat {len(berichte)} Prüfberichte "

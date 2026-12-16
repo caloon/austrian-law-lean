@@ -15,9 +15,10 @@ Die Hausverwaltung der Eigentümergemeinschaft Mustergasse 12 (erfunden) schickt
 Rücklage und schlägt das Ergebnis an:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird nicht der Text, sondern dieser Wert (`UmlaufEntwurf`). Die Übersetzung vom Text in den Wert ist von Hand gemacht
-und gehört zum Modell; dass beide dasselbe sagen, hält kein Satz fest, die Ausgabe zeigt es. Der Wert hat Anteile, Stimmen, Vertretungen, Anschlag und die Angaben
-der Bekanntmachung. `beispielEntwurf` ist das Muster mit den Fehlern aus dem Text. Der Satz `beispiel_entwurf_maengel` hält
+Geprüft wird dieser Wert (`UmlaufEntwurf`); der Text oben entsteht aus ihm (`formularText`), jedes Feld, das die Prüfung liest,
+kommt darin als Satz vor, und die Vertretungen werden so eingeteilt, wie `Vertretung.wirksam` sie unterscheidet (Sätze
+`Vertretung.art_wirksam` und `Vertretung.art_mem_alle`). Der Text ist so eine Ansicht desselben Werts. Der Wert hat Anteile, Stimmen,
+Vertretungen, Anschlag und die Angaben der Bekanntmachung. `beispielEntwurf` ist das Muster mit den Fehlern aus dem Text. Der Satz `beispiel_entwurf_maengel` hält
 die sechs Mängel fest.
 
 <!-- ABSCHNITT bericht_1 -->
