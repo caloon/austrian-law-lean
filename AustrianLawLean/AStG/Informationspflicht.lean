@@ -49,7 +49,7 @@ Nicht gefunden (Abfragen: siehe `AStG/Anwendungsbereich.lean`, Abschnitt Rechtsp
 ## Befunde
 
 * **Ohne Anwendungsbereich kein Verstoß (`verstoss_feststehend`):** Ist das AStG nach § 1 nicht anwendbar (Voraussetzung fehlt oder
-  Ausnahme), ist `verstossW` für jede Lage `nein`, auch bei offener Wertung zur Darstellung.
+  Ausnahme), ist `verstossW` für jede Lage `nein`, auch bei offener Wertung zur Darstellung oder offenem Grund (`Ergebnis.nichtAnwendbarGrundOffen`).
 * **Wann das Ergebnis offen bleibt (`verstoss_offen_gdw`):** Nur in zwei Lagen: Der Anwendungsbereich ist offen und ein Verstoß
   steht fest oder könnte an der Darstellung hängen, oder das Gesetz ist anwendbar, kein Verstoß steht fest, die Darstellung ist gefragt (`darstellungGefragt`) und
   offen; die Wertung wirkt monoton (`verstoss_monoton`). In allen anderen Lagen steht das
@@ -122,10 +122,7 @@ def darstellungGefragt (l : Lage) : Bool := l.eingebunden && (l.hatWebsite || l.
     `nein`: nicht anwendbar oder alle Pflichten erfüllt; `offen`: nur die Wertung zur Darstellung (Abs 2) oder der Anwendungsbereich
     ist offen. Verschulden und Verfolgung sind nicht geprüft. -/
 def verstossW (l : Lage) : Wertung :=
-  und (match l.anwendung with
-        | .anwendbar => .ja
-        | .offen => .offen
-        | _ => .nein)
+  und l.anwendung.antwort
     (oder (ofBool (festerVerstoss l))
       (if darstellungGefragt l then nicht l.darstellungKlar else .nein))
 
@@ -136,10 +133,9 @@ def hoechststrafeCent : Nat := 75000
 def geldstrafeZulaessig (cent : Nat) : Bool := cent ≤ hoechststrafeCent
 
 /-- **Satz (ohne Anwendungsbereich kein Verstoß; ausgewiesen: Entfaltung der Definition):** Ist das AStG nach § 1 nicht anwendbar, ist der Tatbestand für jede Lage
-    nicht erfüllt, auch bei offener Wertung zur Darstellung. -/
-theorem verstoss_feststehend (l : Lage) (h : l.anwendung = .voraussetzungFehlt ∨ ∃ g, l.anwendung = .ausgenommen g) :
-    verstossW l = .nein := by
-  rcases h with h | ⟨g, h⟩ <;> simp [verstossW, h, und]
+    nicht erfüllt, auch bei offener Wertung zur Darstellung und auch, wenn nur der Grund der Unanwendbarkeit offen ist. -/
+theorem verstoss_feststehend (l : Lage) (h : l.anwendung.antwort = .nein) : verstossW l = .nein := by
+  simp [verstossW, h, und]
 
 /-- **Satz (Monotonie):** Entscheidet man die Wertung zur Darstellung, verfeinert sich das Ergebnis. -/
 theorem verstoss_monoton (l : Lage) :
@@ -165,7 +161,7 @@ theorem verstoss_offen_gdw (l : Lage) :
         (l.anwendung = .anwendbar ∧ festerVerstoss l = false ∧ darstellungGefragt l = true ∧ l.darstellungKlar = .offen)) := by
   unfold verstossW
   cases ha : l.anwendung <;> cases hf : festerVerstoss l <;> cases he : darstellungGefragt l <;>
-    cases hd : l.darstellungKlar <;> simp [und, oder, nicht, ofBool]
+    cases hd : l.darstellungKlar <;> simp [und, oder, nicht, ofBool, Ergebnis.antwort]
 
 /-- **Satz (Höchststrafe beidseitig):** 750 Euro sind zulässig, ein Cent mehr nicht. -/
 theorem geldstrafe_grenze : geldstrafeZulaessig 75000 = true ∧ geldstrafeZulaessig 75001 = false := by decide
@@ -191,6 +187,7 @@ theorem verstoss_beispiele :
     verstossW { beispielKorrekt with darstellungKlar := .nein } = .ja ∧
     verstossW { beispielKorrekt with darstellungKlar := .offen } = .offen ∧
     verstossW { beispielKorrekt with anwendung := .voraussetzungFehlt, aufWebsite := false } = .nein ∧
+    verstossW { beispielKorrekt with anwendung := .nichtAnwendbarGrundOffen, aufWebsite := false } = .nein ∧
     verstossW { beispielKorrekt with anwendung := .offen } = .nein ∧
     verstossW { beispielKorrekt with anwendung := .offen, aufWebsite := false } = .offen := by decide
 

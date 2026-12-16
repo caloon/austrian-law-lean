@@ -267,6 +267,8 @@ inductive Hemmungsgrund where
   | stillstandRechtspflege
   /-- Stundung (RS0017597) und Moratorium (RS0034405, Analogie zu § 1496). -/
   | stundung
+  /-- § 18 AStG: Beschwerde bei einer zuständigen Stelle der alternativen Streitbeilegung (gerechnet in `AStG.Verjaehrungshemmung`). -/
+  | alternativeStreitbeilegung
   deriving DecidableEq, Repr
 
 /-- Ein Hemmungszeitraum: vom Tag `von` bis zum Tag `bis` (beide eingeschlossen). -/

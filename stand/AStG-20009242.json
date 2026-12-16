@@ -100,7 +100,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
@@ -142,7 +142,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AStG/Verfahren.lean"
+        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean"
       ]
     },
     {
@@ -170,6 +171,29 @@
       "dateien": [
         "AustrianLawLean/AStG/Informationspflicht.lean",
         "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40173798",
+      "hash": "sha256:cc8578fcdda88332a38383d2f15afe7fc8b362b6a769917d506432fcf92a667e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AStG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean"
       ]
     }
   ]

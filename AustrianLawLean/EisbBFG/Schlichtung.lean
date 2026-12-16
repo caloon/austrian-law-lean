@@ -259,7 +259,8 @@ Folgen auslöst, ist nicht geregelt (`none`). (4) **Lesarten zu § 19 EisbBFG (B
 § 6 Abs 3 PFAG und § 18 AStG ordnen Anfangs- und Fortlaufshemmung an; das Modell bildet nur die
 Fortlaufshemmung ab und addiert bei Einbringung und angenommener gehöriger Fortsetzung (`.ja`) die
 Hemmungsdauer in Tagen zum ursprünglichen Fristende (bei `.offen` `.fortsetzungOffen`; ohne
-Kalendersonderregeln wie § 903 ABGB; Anfangshemmung siehe „Nicht modelliert“). (6) **Definitionssätze:**
+Kalendersonderregeln wie § 903 ABGB; Anfangshemmung siehe „Nicht modelliert“). Bei `.nein` rechnet es ganz ohne Hemmung; das ist
+die strenge von zwei Lesarten (`AStG.Verjaehrungshemmung.Lesart`, Issue #993), die andere hemmt bis zum Ende der gehörigen Fortsetzung. (6) **Definitionssätze:**
 `behinderung_sperrt_ausschluss`, `behindertenklausel_ohne_straferkenntnis_einig`, `apf_braucht_vorbefassung`,
 `sck_verbindlichkeit_nach_bereich`, `keine_verbindlicherklaerung_ohne_empfehlung` und
 `apf_vorrang_vor_auffangstelle` entfalten die Definitionen; die Grenzsätze prüfen alle Schwellen beidseitig.
