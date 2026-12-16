@@ -119,12 +119,14 @@ SEITEN = [
 ]
 # Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
 # Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
-# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name); es klappt im Kopf seitlich auf und fehlt auf der Startseite.
+# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es klappt im Kopf seitlich auf und fehlt auf der
+# Startseite. Trenner True zieht nach dem Eintrag einen Strich.
 # Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz.
-def gruppen_untermenue() -> list[tuple[str, str]]:
-    """Untermenü „Kleine Vorschriften“: je Gruppe aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), dann „Alle Gruppen“."""
+def gruppen_untermenue() -> list[tuple]:
+    """Untermenü „Kleine Vorschriften“: zuerst „Alle Gruppen“ mit Trennstrich, dann je Gruppe aus `site/gesetzesgruppen.json`
+    (Feld `menuename`, sonst `name`)."""
     gruppen = json.loads((ROOT / "site" / "gesetzesgruppen.json").read_text(encoding="utf-8"))["gruppen"]
-    return [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen] + [("gesetze/gruppen.html", "Alle Gruppen")]
+    return [("gesetze/gruppen.html", "Alle Gruppen", True)] + [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen]
 
 
 MENUE = [
@@ -1766,7 +1768,7 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple]
 def menue_pruefen() -> None:
     """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
     ziele = [e[0] for _, _, eintraege in MENUE for e in eintraege]
-    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, _ in (e[3] if len(e) > 3 else [])]
+    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
@@ -2048,6 +2050,7 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
             "modul_name": modul_name, "modul_seite": f"pruefungen/{datei_slug(datei)}.html",
             "anzahl_berichte": ZAHLWORT.get(anzahl, f"{anzahl} Prüfberichte"),
             "einleitung": abschnitte["einleitung"], "gesetze": abschnitte["gesetze"],
+            "formular_ueberschrift": s.get("formular_ueberschrift", "Das Dokument, wie die Parteien es lesen"),
             "formular_text": abschnitte["formular_text"], "lean_text": abschnitte["lean_text"],
             "nachwort": abschnitte.get("nachwort", ""),
             "berichte": "\n\n".join(f"### {titel}\n\n" + (abschnitte.get(f"bericht_{i}", "") + "\n\n").lstrip()
@@ -2316,7 +2319,8 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     """Daten für den Bau mit Astro (`web/`): Seiten und Menü als JSON. Das Schema steht in `web/src/content.config.ts`."""
     ziel.mkdir(parents=True, exist_ok=True)
     gruppen = [{"titel": g, "eintraege": [{"ziel": e[0], "name": e[1],
-                                                         **({"unter": [{"ziel": z, "name": n} for z, n in e[3]]} if len(e) > 3 else {})}
+                                                         **({"unter": [{"ziel": u[0], "name": u[1], **({"trenner": True} if len(u) > 2 and u[2] else {})}
+                                                                    for u in e[3]]} if len(e) > 3 else {})}
                                                         for e in eintraege]}
                for g, _, eintraege in menue(hat_docs, hat_leanviz)]
     allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen}

@@ -36,6 +36,12 @@ zehn Mängeln ausformuliert; hier kommen die Vertragsparteien, der Kaufgegenstan
 Aufsandungserklärung und die Beglaubigung als Felder des Entwurfs vor. `pruefe` bildet sie auf
 `Eintragung.Urkunde` und `Kauf.Kaufvertrag` ab.
 
+**Neun der zehn Grundbuch-Mängel kann der Prüfer melden, `.rechtsgrund` (§ 26 Abs 2 GBG) nicht:** Der
+Rechtsgrund der Urkunde ist hier der Kaufvertrag selbst; ist er ungültig, bricht der Prüfer schon in
+Stufe 1 ab (`.kaufvertragUngueltig`) und kommt nie zu Stufe 2. Der Satz
+`rechtsgrund_im_pruefer_nie_gemeldet` hält das fest; die Beschreibung von `.rechtsgrund` in
+`gbgMangelBeschreibung` bleibt für vollständige `match`-Ausdrücke stehen, kommt aber in keinem Bericht vor.
+
 ## Rechtskonformität
 
 Der Vertrag selbst ist nach dem Modell an keine Form gebunden; die Form der Urkunde für die
@@ -133,8 +139,8 @@ def Entwurf.urkunde (e : Entwurf) : Eintragung.Urkunde where
 
 /-- Gründe, aus denen der Kaufvertrag selbst ungültig ist (§ 1054). -/
 inductive Ungueltig where
-  /-- Der Kaufpreis besteht nicht in Geld (§ 1054 Satz 2; bei Sachleistung kommt Tausch oder
-      gemischter Vertrag nach § 1055 in Betracht). -/
+  /-- Der Kaufpreis besteht nicht (nur) in Geld (§ 1054 Satz 2). Ob stattdessen ein Tausch oder ein
+      gemischter Vertrag nach § 1055 vorliegt, prüft das Modell nicht. -/
   | kaufpreisNichtInGeld
   /-- Der Kaufpreis ist unbestimmt. -/
   | kaufpreisUnbestimmt
@@ -195,6 +201,26 @@ theorem ohne_aufsandung_nie_verbuecherungsfaehig (e : Entwurf) (h : e.aufsandung
   have := ((verbuecherungsfaehig_gdw e).1 hp).2
   have h2 := (Eintragung.ohne_aufsandung_nicht_einverleibbar e.urkunde (by simpa [Entwurf.urkunde] using h)).1
   simp_all
+
+/-- Befund (GBG § 26 Abs 2): Der Prüfer meldet `.rechtsgrund` nie. Der Rechtsgrund der Urkunde ist der
+    Kaufvertrag; ist er ungültig, endet die Prüfung schon in Stufe 1. -/
+theorem rechtsgrund_im_pruefer_nie_gemeldet (e : Entwurf) (ms : List Eintragung.Mangel)
+    (h : pruefe e = .titelGueltigNichtVerbuecherbar ms) : Eintragung.Mangel.rechtsgrund ∉ ms := by
+  have ht : e.kaufvertrag.titelGueltig = true := by
+    unfold pruefe at h
+    cases hp : pruefeTitel e with
+    | some g => simp [hp] at h
+    | none => exact (pruefeTitel_gdw e).1 hp
+  unfold pruefe at h
+  cases hp : pruefeTitel e with
+  | some g => simp [hp] at h
+  | none =>
+    simp only [hp] at h
+    split at h
+    · simp at h
+    · injection h with h
+      subst h
+      simp [Eintragung.maengel, Entwurf.urkunde, ht]
 
 /-- Das geprüfte Musterdokument. -/
 def musterKaufvertrag : Entwurf where
@@ -267,8 +293,9 @@ theorem gegenbeispiel_kaeufer_ohne_geburtsdatum :
 /-- **Frage:** Gegenbeispiel 5 (Kaufpreis): (a) Im Vertrag steht, der Kaufpreis werde „nach
     Vereinbarung“ festgelegt (unbestimmt). (b) Der Käufer soll statt Geld einen Pkw übergeben.
     **Antwort:** (a) Der Kaufvertrag ist ungültig (`.kaufvertragUngueltig .kaufpreisUnbestimmt`,
-    ABGB § 1054 Satz 2). (b) Kein Kauf; bei teils Geld, teils Sache entscheidet der Wert (§ 1055):
-    `Kauf.gemischt`. Das Modell nennt es `.kaufpreisNichtInGeld`. In beiden Fällen gibt es keine
+    ABGB § 1054 Satz 2). (b) Als Kauf ist der Vertrag nicht gültig; bei teils Geld, teils Sache
+    entscheidet der Wert (§ 1055, `Kauf.gemischt`). Das Modell nennt es `.kaufpreisNichtInGeld` und
+    prüft nicht, ob Tausch oder gemischter Vertrag vorliegt. Als Kauf gibt es in beiden Fällen keine
     Verbücherung auf Grund dieses Titels. -/
 theorem gegenbeispiel_kaufpreis :
     pruefe { musterKaufvertrag with kaufpreis := ⟨30000000, true, false, true⟩ }
@@ -292,5 +319,192 @@ theorem gegenbeispiel_mehrere_maengel :
       = .titelGueltigNichtVerbuecherbar
           [.ortUndDatumFehlt, .unterschriftenNichtBeglaubigt, .aufsandungserklaerungFehlt] := by
   decide
+
+/-! ## Prüfbericht als Text (Seite „Ausprobieren“) -/
+
+/-- Text und Norm zu jedem Grund der Ungültigkeit (Stufe 1, ABGB §§ 1053–1055). -/
+def ungueltigBeschreibung : Ungueltig → String × String
+  | .kaufpreisNichtInGeld =>
+      ("§ 1054 Satz 2, § 1055 ABGB (NOR12018783, NOR12018784)",
+       "Der Kaufpreis besteht nicht (nur) in barem Geld (§ 1054 Satz 2 ABGB); ob Tausch oder gemischter Vertrag (§ 1055) vorliegt, prüft das Modell nicht.")
+  | .kaufpreisUnbestimmt =>
+      ("§ 1054 Satz 2 ABGB (NOR12018783)",
+       "Der Kaufpreis ist nicht bestimmt.")
+  | .kaufpreisGesetzwidrig =>
+      ("§ 1054 Satz 2 ABGB (NOR12018783)",
+       "Der Kaufpreis ist gesetzwidrig.")
+  | .sonstigerMangel =>
+      ("§ 1054 Satz 1 ABGB (NOR12018783)",
+       "Allgemeiner Gültigkeitsmangel nach den Regeln über Verträge.")
+
+/-- Text und Norm zu jedem Grundbuch-Mangel (Stufe 2, GBG §§ 26–33). -/
+def gbgMangelBeschreibung : Eintragung.Mangel → String × String
+  | .form =>
+      ("§ 26 Abs 1 GBG (NOR12025542)", "Urkunde liegt nicht in der vorgeschriebenen Form vor.")
+  | .rechtsgrund =>
+      -- Im Prüfer nicht erreichbar (`rechtsgrund_im_pruefer_nie_gemeldet`), nur für den vollständigen `match`.
+      ("§ 26 Abs 2 GBG (NOR12025542)", "Gültiger Rechtsgrund (Titel) fehlt.")
+  | .sichtbareMaengel =>
+      ("§ 27 Abs 1 GBG (NOR40138273)", "Urkunde weist sichtbare Mängel auf, die ihre Glaubwürdigkeit schwächen.")
+  | .nichtLesbar =>
+      ("§ 27 Abs 1 GBG (NOR40138273)", "Urkunde ist nicht einwandfrei lesbar.")
+  | .personenNichtBezeichnet =>
+      ("§ 27 Abs 2 GBG (NOR40138273)", "Vertragsparteien sind nicht ausreichend (inkl. Geburtsdatum) bezeichnet.")
+  | .ortUndDatumFehlt =>
+      ("§ 27 Abs 3 GBG (NOR40138273)", "Angabe von Ort, Tag, Monat und Jahr der Ausfertigung fehlt.")
+  | .unterschriftenNichtBeglaubigt =>
+      ("§ 31 Abs 1 GBG (NOR40204928)", "Unterschriften auf der Privaturkunde sind nicht gerichtlich oder notariell beglaubigt.")
+  | .beglaubigungsvermerkOhneGeburtsdatum =>
+      ("§ 31 Abs 1 GBG (NOR40204928)", "Beglaubigungsvermerk nennt das Geburtsdatum natürlicher Personen nicht.")
+  | .liegenschaftNichtBezeichnet =>
+      ("§ 32 Abs 1 lit a GBG (NOR12025548)", "Liegenschaft (Einlagezahl, Katastralgemeinde, Grundstück) ist nicht genau bezeichnet.")
+  | .aufsandungserklaerungFehlt =>
+      ("§ 32 Abs 1 lit b GBG (NOR12025548; einschlägig: OGH RS0010950, RS0060642)",
+       "Ausdrückliche Aufsandungserklärung (Einwilligung in die Einverleibung) fehlt.")
+
+/-- Formatiert Cent als Euro-Betrag auf den Cent genau (z. B. `30000000` → `"300000,00 Euro"`). -/
+def centText (c : Nat) : String :=
+  let rest := c % 100
+  s!"{c / 100},{if rest < 10 then "0" else ""}{rest} Euro"
+
+/-- „1 Mangel“, sonst „n Mängel“. -/
+def maengelText (n : Nat) : String := if n == 1 then "1 Mangel" else s!"{n} Mängel"
+
+/-- Erzeugt die Feldübersicht eines `Entwurf`-Werts direkt aus seinen Feldern (jedes Feld kommt vor). -/
+def formularText (titel : String) (e : Entwurf) : String :=
+  let ja := fun (b : Bool) => if b then "ja" else "NEIN"
+  let begStr := match e.beglaubigung with
+    | .keine => "keine"
+    | .notariell => "notariell beglaubigt"
+    | .gerichtlich => "gerichtlich beglaubigt"
+  let vermerkStr := match e.beglaubigung with
+    | .keine => "–"
+    | _ => ja e.vermerkMitGeburtsdatum
+  let artStr := match e.art with
+    | .privat => "Privaturkunde"
+    | .oeffentlich => "öffentliche Urkunde (Notariatsakt)"
+  String.intercalate "\n" [
+    s!"WOHNUNGSKAUFVERTRAG: {titel}",
+    "",
+    s!"Urkundenart: {artStr}; Form gültig: {ja e.formGueltig}; ordentlich/lesbar: {ja e.ordentlich}.",
+    s!"Verkäuferin: bezeichnet={ja e.verkaeuferin.bezeichnet}, Geburtsdatum={ja e.verkaeuferin.geburtsdatum}; " ++
+      s!"Käufer: bezeichnet={ja e.kaeufer.bezeichnet}, Geburtsdatum={ja e.kaeufer.geburtsdatum}.",
+    s!"Kaufgegenstand genau bezeichnet: {ja e.liegenschaftBezeichnet}; Kaufpreis: {centText e.kaufpreis.cent} " ++
+      s!"(in Geld={ja e.kaufpreis.inGeld}, bestimmt={ja e.kaufpreis.bestimmt}, " ++
+      s!"gesetzmäßig={ja e.kaufpreis.gesetzmaessig}).",
+    s!"Allgemeine Gültigkeit des Vertrags (Geschäftsfähigkeit, Einigung, Verkehrsfähigkeit): {ja e.allgemeineGueltigkeit}.",
+    "Ort und Datum: " ++ (if e.ortUndDatum then "vorhanden" else "FEHLT") ++
+      "; Aufsandungserklärung: " ++ (if e.aufsandungserklaerung then "vorhanden" else "FEHLT") ++ ".",
+    s!"Beglaubigung: {begStr}; Geburtsdatum im Beglaubigungsvermerk: {vermerkStr}."
+  ]
+
+/-- Stufe-1-Urteil in der Berichtskopfzeile; ein Kaufpreis ohne Geld macht den Vertrag nur als Kauf ungültig. -/
+def stufe1Urteil : Ungueltig → String
+  | .kaufpreisNichtInGeld => "ALS KAUF NICHT GÜLTIG."
+  | _ => "UNGÜLTIG."
+
+/-- Ergebniszeile bei ungültigem Titel. -/
+def ergebnisUngueltig : Ungueltig → String
+  | .kaufpreisNichtInGeld =>
+      "Ergebnis: ALS KAUF IM MODELL NICHT VERBÜCHERBAR; Tausch und gemischte Verträge nicht geprüft."
+  | _ => "Ergebnis: KAUFVERTRAG UNGÜLTIG im Modell (keine Verbücherung auf Grund dieses Titels)."
+
+/-- Vollständiger Prüfbericht als Text (Stufe 1 ABGB, Stufe 2 GBG). -/
+def bericht (titel : String) (e : Entwurf) : String :=
+  match pruefe e with
+  | .verbuecherungsfaehig =>
+      String.intercalate "\n" [
+        s!"PRÜFBERICHT: {titel}",
+        "Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG.",
+        "Stufe 2 (Verbücherung, GBG §§ 26–33): 0 Mängel.",
+        "Ergebnis: VERBÜCHERUNGSFÄHIG im Modell.",
+        "",
+        "Keine Rechtsauskunft. Gilt nur im Modell."
+      ]
+  | .kaufvertragUngueltig g =>
+      let (norm, text) := ungueltigBeschreibung g
+      String.intercalate "\n" [
+        s!"PRÜFBERICHT: {titel}",
+        s!"Stufe 1 (Titel, ABGB §§ 1053–1055): {stufe1Urteil g}",
+        ergebnisUngueltig g,
+        "",
+        s!"[1] Stufe 1 (Titel) — {norm}",
+        s!"    {text}",
+        "",
+        "Keine Rechtsauskunft. Gilt nur im Modell."
+      ]
+  | .titelGueltigNichtVerbuecherbar ms =>
+      let bloecke := ms.zipIdx.map fun (m, i) =>
+        let (norm, text) := gbgMangelBeschreibung m
+        s!"[{i + 1}] Stufe 2 (Verbücherung) — {norm}\n    {text}"
+      String.intercalate "\n" ([
+        s!"PRÜFBERICHT: {titel}",
+        "Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG (Anspruch auf Eigentumsverschaffung besteht).",
+        s!"Stufe 2 (Verbücherung, GBG §§ 26–33): {maengelText ms.length}.",
+        "Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR im Modell.",
+        ""
+      ] ++ bloecke ++ ["", "Keine Rechtsauskunft. Gilt nur im Modell."])
+
+/-- Beispielentwurf mit drei häufigen Grundbuch-Mängeln: ohne Ort/Datum, ohne Beglaubigung, ohne Aufsandung. -/
+def beispielEntwurf : Entwurf :=
+  { musterKaufvertrag with
+    ortUndDatum := false,
+    beglaubigung := .keine,
+    aufsandungserklaerung := false }
+
+/-- Entwurf mit den übrigen sechs Grundbuch-Mängeln (Form, sichtbare Mängel/Lesbarkeit, Personenbezeichnung,
+    Liegenschaftsbezeichnung, Geburtsdatum im Beglaubigungsvermerk). -/
+def entwurfWeitereMaengel : Entwurf :=
+  { musterKaufvertrag with
+    formGueltig := false,
+    ordentlich := false,
+    kaeufer := ⟨true, false⟩,
+    liegenschaftBezeichnet := false,
+    vermerkMitGeburtsdatum := false }
+
+/-- Entwurf mit unbestimmtem Kaufpreis (Stufe 1 ungültig). -/
+def entwurfPreisUnbestimmt : Entwurf :=
+  { musterKaufvertrag with kaufpreis := ⟨30000000, true, false, true⟩ }
+
+/-- Entwurf mit Kaufpreis nicht in Geld (etwa ein Pkw statt Geld; als Kauf ungültig). -/
+def entwurfNichtInGeld : Entwurf :=
+  { musterKaufvertrag with kaufpreis := ⟨30000000, false, true, true⟩ }
+
+/-- Entwurf mit gesetzwidrigem Kaufpreis (Stufe 1 ungültig). -/
+def entwurfPreisGesetzwidrig : Entwurf :=
+  { musterKaufvertrag with kaufpreis := ⟨30000000, true, true, false⟩ }
+
+/-- Entwurf mit sonstigem Mangel nach den Regeln über Verträge (Stufe 1 ungültig). -/
+def entwurfSonstigerMangel : Entwurf :=
+  { musterKaufvertrag with allgemeineGueltigkeit := false }
+
+theorem entwuerfe_stufe1_alle_gruende :
+    pruefe entwurfPreisUnbestimmt = .kaufvertragUngueltig .kaufpreisUnbestimmt ∧
+    pruefe entwurfNichtInGeld = .kaufvertragUngueltig .kaufpreisNichtInGeld ∧
+    pruefe entwurfPreisGesetzwidrig = .kaufvertragUngueltig .kaufpreisGesetzwidrig ∧
+    pruefe entwurfSonstigerMangel = .kaufvertragUngueltig .sonstigerMangel := by
+  decide
+
+theorem entwurf_weitere_sechs_gbg_maengel :
+    pruefe entwurfWeitereMaengel = .titelGueltigNichtVerbuecherbar
+      [.form, .sichtbareMaengel, .nichtLesbar, .personenNichtBezeichnet,
+       .beglaubigungsvermerkOhneGeburtsdatum, .liegenschaftNichtBezeichnet] := by
+  decide
+
+/-- Befund: `beispielEntwurf` und `entwurfWeitereMaengel` zeigen zusammen neun der zehn Grundbuch-Mängel;
+    nur `.rechtsgrund` fehlt, und der ist im Prüfer nicht erreichbar
+    (`rechtsgrund_im_pruefer_nie_gemeldet`). -/
+theorem entwuerfe_neun_gbg_maengelarten (m : Eintragung.Mangel) (h : m ≠ .rechtsgrund) :
+    m ∈ Eintragung.maengel beispielEntwurf.urkunde ++ Eintragung.maengel entwurfWeitereMaengel.urkunde := by
+  cases m <;> first | exact absurd rfl h | decide
+
+#eval IO.println (formularText "Eigentumswohnung Top 12, EZ 1234 KG Landstraße (Entwurf mit Mängeln)" beispielEntwurf)
+#eval IO.println (bericht "Entwurf ohne Ort/Datum, ohne Beglaubigung und ohne Aufsandung" beispielEntwurf)
+#eval IO.println (bericht "Muster-Kaufvertrag (verbücherungsfähig)" musterKaufvertrag)
+#eval IO.println (bericht "Weitere Grundbuch-Mängel (Form, Lesbarkeit, Personen, Liegenschaft, Vermerk)" entwurfWeitereMaengel)
+#eval IO.println (bericht "Kaufpreis unbestimmt (Titel ungültig)" entwurfPreisUnbestimmt)
+#eval IO.println (bericht "Kaufpreis nicht in Geld (als Kauf nicht gültig)" entwurfNichtInGeld)
+#eval IO.println (bericht "Kaufpreis gesetzwidrig (Titel ungültig)" entwurfPreisGesetzwidrig)
+#eval IO.println (bericht "Sonstiger Vertragsmangel (Titel ungültig)" entwurfSonstigerMangel)
 
 end AustrianLawLean.Pruefungen.Wohnungskaufvertrag

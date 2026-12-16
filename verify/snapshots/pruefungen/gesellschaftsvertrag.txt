@@ -1,0 +1,91 @@
+GESELLSCHAFTSVERTRAG: Donaustahl Werkzeuge GmbH (Entwurf mit Formmangel und Klauseln)
+
+Firma: bestimmt; Sitz: bestimmt; Gegenstand: bestimmt.
+Stammkapital: 20000,00 Euro; Stammeinlagen: 2 Posten; Form: nur schriftlich (kein Notariatsakt).
+Einlage 1: bar 12000,00 Euro, Sacheinlage 0,00 Euro, eingezahlt 6000,00 Euro, Sachleistung sofort bewirkt: nein.
+Einlage 2: bar 8000,00 Euro, Sacheinlage 0,00 Euro, eingezahlt 4000,00 Euro, Sachleistung sofort bewirkt: nein.
+Ausnahme nach § 6a Abs 2 bis 4 GmbHG: nein; Voraussetzungen der vereinfachten Gründung (§ 9a Abs 1): nein.
+Zusatzklauseln: Zinsen von bestimmter Höhe an Gesellschafter zugesagt; Abtretung von Geschäftsanteilen ohne Notariatsakt vorgesehen; Juristische Person als Geschäftsführerin vorgesehen; Vertretungsbeschränkung soll auch gegenüber Dritten wirken.
+PRÜFBERICHT: Entwurf mit Formmangel und vier unzulässigen Klauseln
+Stufe 1 (Mindestinhalt/Kapital/Form): 1 Mangel; Stufe 2 (zwingende Klauseln): 4 Klauseln.
+Ergebnis: EINTRAGUNGSHINDERNIS im Modell (1 Mangel in Stufe 1, 4 in Stufe 2).
+
+[1] Stufe 1 — § 4 Abs 3, § 9a GmbHG (NOR40208405, NOR40258369)
+    Form des Notariatsakts nicht eingehalten (und vereinfachte Gründung nicht zulässig).
+[2] Stufe 2 — § 82 Abs 3 GmbHG (NOR12023081)
+    Zinsen von bestimmter Höhe an Gesellschafter zugesagt.
+    Rechtsfolge: ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG).
+[3] Stufe 2 — § 76 Abs 2 GmbHG (NOR40233217; OGH RS0060256)
+    Abtretung von Geschäftsanteilen ohne Notariatsakt vorgesehen.
+    Rechtsfolge: Übertragung ohne Notariatsakt unwirksam (§ 76 Abs 2 GmbHG; RS0060256); Klausel ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG).
+[4] Stufe 2 — § 15 Abs 1 GmbHG (NOR40258362)
+    Juristische Person als Geschäftsführerin vorgesehen.
+    Rechtsfolge: Bestellung nicht möglich (§ 15 Abs 1 GmbHG).
+[5] Stufe 2 — § 20 Abs 2 GmbHG (NOR12023007)
+    Vertretungsbeschränkung soll auch gegenüber Dritten wirken.
+    Rechtsfolge: gegen Dritte unwirksam, nur im Innenverhältnis verbindlich (§ 20 Abs 2 GmbHG).
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Muster-Gesellschaftsvertrag (Donaustahl Werkzeuge GmbH)
+Stufe 1 (Mindestinhalt/Kapital/Form): 0 Mängel; Stufe 2 (zwingende Klauseln): 0 Klauseln.
+Ergebnis: TAUGLICH im Modell (kein Mangel in Stufe 1 oder Stufe 2).
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Kapital-, Einlagen- und Baranteil-Mängel
+Stufe 1 (Mindestinhalt/Kapital/Form): 5 Mängel; Stufe 2 (zwingende Klauseln): 0 Klauseln.
+Ergebnis: EINTRAGUNGSHINDERNIS im Modell (5 Mängel in Stufe 1, 0 in Stufe 2).
+
+[1] Stufe 1 — § 6 Abs 1 Satz 2 GmbHG (NOR40258368)
+    Stammkapital liegt unter dem Mindestbetrag von 10 000 Euro.
+[2] Stufe 1 — § 6 Abs 1 Satz 2 GmbHG (NOR40258368)
+    Summe der Stammeinlagen weicht vom angegebenen Stammkapital ab.
+[3] Stufe 1 — § 6 Abs 1 Satz 2 GmbHG (NOR40258368)
+    Mindestens eine Stammeinlage liegt unter 70 Euro.
+[4] Stufe 1 — § 6a Abs 1 GmbHG (NOR40098230)
+    Weniger als die Hälfte des Stammkapitals ist durch Bareinlagen aufgebracht.
+[5] Stufe 1 — § 10 Abs 1 GmbHG (NOR40258370)
+    Mindesteinzahlung (Viertel je Bareinlage und insgesamt 5 000 Euro) nicht erreicht.
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Unvollständiger Entwurf ohne Mindestinhalt
+Stufe 1 (Mindestinhalt/Kapital/Form): 6 Mängel; Stufe 2 (zwingende Klauseln): 0 Klauseln.
+Ergebnis: EINTRAGUNGSHINDERNIS im Modell (6 Mängel in Stufe 1, 0 in Stufe 2).
+
+[1] Stufe 1 — § 4 Abs 1 Z 1 GmbHG (NOR40208405)
+    Firma der Gesellschaft ist nicht bestimmt.
+[2] Stufe 1 — § 4 Abs 1 Z 1 GmbHG (NOR40208405)
+    Sitz der Gesellschaft ist nicht bestimmt.
+[3] Stufe 1 — § 4 Abs 1 Z 2 GmbHG (NOR40208405)
+    Gegenstand des Unternehmens ist nicht bestimmt.
+[4] Stufe 1 — § 4 Abs 1 Z 3 GmbHG (NOR40208405)
+    Höhe des Stammkapitals ist nicht bestimmt.
+[5] Stufe 1 — § 4 Abs 1 Z 4 GmbHG (NOR40208405)
+    Keine Stammeinlage bestimmt.
+[6] Stufe 1 — § 10 Abs 1 GmbHG (NOR40258370)
+    Mindesteinzahlung (Viertel je Bareinlage und insgesamt 5 000 Euro) nicht erreicht.
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Alle sechs unzulässigen Klauseln (Stufe 2)
+Stufe 1 (Mindestinhalt/Kapital/Form): 0 Mängel; Stufe 2 (zwingende Klauseln): 6 Klauseln.
+Ergebnis: STUFE 1 TAUGLICH im Modell, 6 Klauseln UNZULÄSSIG IN STUFE 2.
+
+[1] Stufe 2 — § 82 Abs 3 GmbHG (NOR12023081)
+    Zinsen von bestimmter Höhe an Gesellschafter zugesagt.
+    Rechtsfolge: ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG).
+[2] Stufe 2 — § 82 Abs 1 GmbHG (NOR12023081)
+    Rückforderung der Stammeinlage vorgesehen.
+    Rechtsfolge: ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG).
+[3] Stufe 2 — § 76 Abs 2 GmbHG (NOR40233217; OGH RS0060256)
+    Abtretung von Geschäftsanteilen ohne Notariatsakt vorgesehen.
+    Rechtsfolge: Übertragung ohne Notariatsakt unwirksam (§ 76 Abs 2 GmbHG; RS0060256); Klausel ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG).
+[4] Stufe 2 — § 20 Abs 2 GmbHG (NOR12023007)
+    Vertretungsbeschränkung soll auch gegenüber Dritten wirken.
+    Rechtsfolge: gegen Dritte unwirksam, nur im Innenverhältnis verbindlich (§ 20 Abs 2 GmbHG).
+[5] Stufe 2 — § 15 Abs 1 GmbHG (NOR40258362)
+    Juristische Person als Geschäftsführerin vorgesehen.
+    Rechtsfolge: Bestellung nicht möglich (§ 15 Abs 1 GmbHG).
+[6] Stufe 2 — § 39 Abs 2 Satz 2 GmbHG (NOR12040500)
+    Gesellschafter ohne jedes Stimmrecht.
+    Rechtsfolge: ohne rechtliche Wirkung (§ 4 Abs 2 GmbHG).
+
+Keine Rechtsauskunft. Gilt nur im Modell.
