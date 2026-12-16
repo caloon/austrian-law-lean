@@ -13,6 +13,7 @@ Antworten gelten im Modell (siehe Dateikopf der Module), mit den dort genannten 
 namespace AustrianLawLean.Fragen.JagdLaender
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Hoechstdauer (Lauf)
 
 /-! ## Tirol: Berufsjäger mit 17 und Gastkarte -/
 
@@ -44,21 +45,24 @@ open StmkJagdG.Jagdkarte in
     suche für ihn an, und er hat die Ausnahmegenehmigung für den Besitz von Waffen nach dem Waffengesetz. Er hat keine Verurteilung
     und keine gesundheitlichen Einschränkungen. Bekommt er die Jagdkarte?
     **Antwort:** Ja, beide Ausnahmen des § 41 Abs 1 lit b Steiermärkisches Jagdgesetz 1986 liegen vor. Ohne beide wäre die Karte zu
-    verweigern: Nein. Ob eine der beiden Ausnahmen allein genügt, lässt das Gesetz nach seinem Wortlaut („insofern nicht … und
-    sofern nicht …“) offen; das Modell liest sie als Alternativen (Lesart, siehe Modul), diese Frage hängt davon nicht ab. -/
+    verweigern: Nein. Hätte er nur eine der beiden, wäre die Antwort offen: Ob eine Ausnahme allein genügt, lässt das Gesetz nach seinem
+    Wortlaut („insofern nicht … und sofern nicht …“) offen, und das Modell wählt keine Lesart. -/
 theorem frage_stmk_sechzehn_zustimmung :
     ausstellbar { beispiel 16 with zustimmungVertreter := true, waffenAusnahme := true } = ja ∧
+    ausstellbar { beispiel 16 with zustimmungVertreter := true } = offen ∧
     ausstellbar (beispiel 16) = nein := by
   decide
 
 open StmkJagdG.Jagdkarte in
-/-- **Frage:** Ich wurde vor zwei Jahren wegen eines Verbrechens verurteilt, die Strafe ist verbüßt. Die Frist von fünf Jahren
-    läuft noch. Darf ich eine Jagdkarte in der Steiermark bekommen, wenn ich die Jägerprüfung habe und sonst nichts vorliegt?
-    **Antwort:** Nein, solange die Frist nach § 41 lit f Steiermärkisches Jagdgesetz 1986 läuft, ist die Karte zu verweigern. Ob
-    die Frist läuft, ist eine Tatsache, die das Modell nicht selbst berechnet. Nach Fristende wäre es ja. -/
+/-- **Frage:** Ich wurde wegen eines Verbrechens unbedingt verurteilt, die Strafe habe ich vor 24 Monaten verbüßt. Darf ich eine Jagdkarte
+    in der Steiermark bekommen, wenn ich die Jägerprüfung habe und sonst nichts vorliegt? Und wie ist es, wenn die Strafe vor 60 Monaten
+    verbüßt wurde?
+    **Antwort:** Nein, nach 24 Monaten läuft die Frist von fünf Jahren (60 Monate) nach § 41 lit f Steiermärkisches Jagdgesetz 1986 noch, die Karte
+    ist zu verweigern. Nach 60 Monaten wäre es ja. Das Modell rechnet die Frist aus der Zeit seit Verbüßung oder Nachsicht; bei einer nur
+    bedingten Strafe sind es drei Jahre ab Rechtskraft. -/
 theorem frage_stmk_verbrechen_frist :
-    ausstellbar { beispiel 40 with verbrechen := true, verbrechenFristLaeuft := true } = nein ∧
-    ausstellbar { beispiel 40 with verbrechen := true, verbrechenFristLaeuft := false } = ja := by
+    ausstellbar { beispiel 40 with verbrechen := some ⟨false, 24⟩ } = nein ∧
+    ausstellbar { beispiel 40 with verbrechen := some ⟨false, 60⟩ } = ja := by
   decide
 
 /-! ## Vorarlberg: Siebzehnjährige und Gästejagdkarte -/
@@ -78,8 +82,8 @@ open VbgJagdG.Jagdkarte in
     Verurteilung und keine gesundheitlichen Einschränkungen. Darf ich in Vorarlberg eine Gästejagdkarte für eine Woche bekommen?
     **Antwort:** Ja, wenn der Jagdnutzungsberechtigte eine Jagderlaubnis nach § 23 erteilt hat und es nicht schon die vierte
     Gästejagdkarte im Jagdjahr wäre: für die Gästejagdkarte genügt die jagdliche Verlässlichkeit, nicht die Jagdprüfung (§ 24 Abs 3
-    Vorarlberger Jagdgesetz 1988). Die Karte gilt höchstens eine Woche und berechtigt nur zum Jagen in Begleitung. Ohne
-    Jagderlaubnis: Nein. -/
+    Vorarlberger Jagdgesetz 1988). Die Karte gilt höchstens eine Woche und berechtigt nur zum Jagen in Begleitung (nicht
+    modelliert). Ohne Jagderlaubnis: Nein. -/
 theorem frage_vbg_gast_ohne_pruefung :
     gaestejagdkarte { beispiel 30 with eignung := false } = ja ∧
     gaestejagdkarte { beispiel 30 with eignung := false, jagderlaubnis := false } = nein := by
@@ -98,10 +102,27 @@ theorem frage_bgld_fuenfzehn :
 open BgldJagdG.Jagdkarte in
 /-- **Frage:** Ich habe eine gültige Jagdkarte aus Kärnten, bin 30 Jahre alt und habe meine Haftpflichtversicherung
     nachgewiesen. Kann ich im Burgenland eine Jagdgastkarte bekommen?
-    **Antwort:** Ja (dem Grunde nach; ausgefolgt wird sie von der Bezirksverwaltungsbehörde auf Antrag der oder des Jagdausübungsberechtigten, § 62 Abs 2): Jagdgastkarten gibt es an Jagdgäste mit der Jagdkarte eines anderen Bundeslandes, wenn die
-    Haftpflichtversicherung nachgewiesen ist (§ 62 Burgenländisches Jagdgesetz 2017). -/
+    **Antwort:** Dem Grunde nach möglich, mehr sagt das Modell nicht: Jagdgastkarten „können ausgegeben werden“ an Jagdgäste mit der Jagdkarte
+    eines anderen Bundeslandes, wenn die Haftpflichtversicherung nachgewiesen ist (§ 62 Abs 1 Z 1 Burgenländisches Jagdgesetz 2017); ob sie
+    ausgegeben wird, liegt im Ermessen, und ausgefolgt wird sie von der Bezirksverwaltungsbehörde auf Antrag der oder des Jagdausübungsberechtigten
+    (§ 62 Abs 2). -/
 theorem frage_bgld_gast_kaernten :
     gastkarteFestgestellt (beispiel 30) = true := by
+  decide
+
+open BgldJagdG.Jagdkarte in
+/-- **Frage:** Ich bin 30 Jahre alt und wurde vor 18 Monaten nach § 162 Abs 1 Burgenländisches Jagdgesetz 2017 rechtskräftig bestraft. Sonst
+    liegt nichts vor. Bekomme ich im Burgenland eine Jagdkarte?
+    **Antwort:** Das hängt von der Behörde ab, das Gesetz allein entscheidet es nicht: Nach § 64 Abs 1 Z 9 wird die Karte „auf die Dauer von
+    längstens drei Jahren“ verweigert, nach Abs 2 auf mindestens ein Jahr. Das Jahr ist um, die drei Jahre nicht; wie lange die Behörde
+    die Verweigerung ausgesprochen hat, bestimmt das Ergebnis: Ohne bekannte Dauer ist die Antwort offen, bei 24 festgesetzten Monaten Nein, bei
+    18 Monaten Ja. Vor Ablauf eines Jahres wäre es Nein, nach drei Jahren Ja. -/
+theorem frage_bgld_bestraft_z9 :
+    ausstellbar { beispiel 30 with bestraftZ9 := some (Lauf.ohne 18) } = offen ∧
+    ausstellbar { beispiel 30 with bestraftZ9 := some (Lauf.mit 18 24) } = nein ∧
+    ausstellbar { beispiel 30 with bestraftZ9 := some (Lauf.mit 18 18) } = ja ∧
+    ausstellbar { beispiel 30 with bestraftZ9 := some (Lauf.ohne 11) } = nein ∧
+    ausstellbar { beispiel 30 with bestraftZ9 := some (Lauf.ohne 36) } = ja := by
   decide
 
 end AustrianLawLean.Fragen.JagdLaender
