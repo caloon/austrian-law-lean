@@ -122,7 +122,7 @@ theorem wochenfristEnde_ohne_feiertage (k : Kalender) (hk : k.freieTage = []) (b
   rw [hw] at this
   exact this
 
-/-- Der Ausgang `ohneMangelDesVorverfahrens` von `kuendigungAusgesprochen` bei bestehendem Betriebsrat und Verständigung am Tag `v` liegt genau dann vor, wenn der Betriebsrat Stellung genommen hat oder die Kündigung nach dem Ende der Wochenfrist liegt (§ 105 Abs 2 Satz 2 ArbVG). -/
+/-- Der Ausgang `ohneMangelDesVorverfahrens` von `kuendigungAusgesprochen` bei bestehendem Betriebsrat und Verständigung am Tag `v` liegt genau dann vor, wenn der Betriebsrat Stellung genommen hat oder die Kündigung nach dem Ende der Wochenfrist liegt (§ 105 Abs 2 Satz 2 ArbVG). *Ausgewiesen:* folgt unmittelbar aus der Definition von `kuendigungAusgesprochen` (kein Befund über das Recht). -/
 theorem kuendigung_am_gdw (k : Kalender) (v tag : Datum) (st : Bool) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) st tag = .ohneMangelDesVorverfahrens ↔
       (st = true ∨ (wochenfristEnde k v).lt tag = true) := by
@@ -131,7 +131,7 @@ theorem kuendigung_am_gdw (k : Kalender) (v tag : Datum) (st : Bool) :
   · simp only [h, ite_true]; simp at h; simp [h]
   · simp only [h]; simp at h; simp [h]
 
-/-- Der Ausgang `unwirksamVorAblaufDerFrist` liegt genau dann vor, wenn keine Stellungnahme abgegeben wurde und die Kündigung nicht nach dem Ende der Wochenfrist liegt (also am Fristende oder früher). -/
+/-- Der Ausgang `unwirksamVorAblaufDerFrist` liegt genau dann vor, wenn keine Stellungnahme abgegeben wurde und die Kündigung nicht nach dem Ende der Wochenfrist liegt (also am Fristende oder früher). *Ausgewiesen:* folgt unmittelbar aus der Definition von `kuendigungAusgesprochen` (kein Befund über das Recht). -/
 theorem kuendigung_unwirksam_gdw (k : Kalender) (v tag : Datum) (st : Bool) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) st tag = .unwirksamVorAblaufDerFrist ↔
       (st = false ∧ (wochenfristEnde k v).lt tag = false) := by
@@ -194,16 +194,16 @@ theorem kuendigung_spaeter_bleibt_wirksam (k : Kalender) (v t1 t2 : Datum) (st :
   · exact Or.inl h
   · exact Or.inr (Nat.lt_of_lt_of_le h hle)
 
-/-- Hat der Betriebsrat rechtzeitig und eindeutig Stellung genommen (`stellungnahmeAbgegeben`), ist die Kündigung bei jeder Verständigung am Tag `v` und an jedem Kündigungstag nicht wegen des Vorverfahrens unwirksam (§ 105 Abs 2 Satz 2 ArbVG, letzter Halbsatz; RS0132155). -/
+/-- Hat der Betriebsrat rechtzeitig und eindeutig Stellung genommen (`stellungnahmeAbgegeben`), ist die Kündigung bei jeder Verständigung am Tag `v` und an jedem Kündigungstag nicht wegen des Vorverfahrens unwirksam (§ 105 Abs 2 Satz 2 ArbVG, letzter Halbsatz; RS0132155). *Ausgewiesen:* folgt unmittelbar aus der Definition von `kuendigungAusgesprochen` (kein Befund über das Recht). -/
 theorem stellungnahme_genuegt (k : Kalender) (v tag : Datum) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) true tag = .ohneMangelDesVorverfahrens := by
   simp [kuendigungAusgesprochen]
 
-/-- Ohne Verständigung ist die Kündigung bei bestehendem Betriebsrat an jedem Tag und bei jeder Stellungnahme `unwirksamOhneVerstaendigung` (**Lesart** des Moduls `Kuendigungsverfahren`, siehe dort die Annahmen). -/
+/-- Ohne Verständigung ist die Kündigung bei bestehendem Betriebsrat an jedem Tag und bei jeder Stellungnahme `unwirksamOhneVerstaendigung` (**Lesart** des Moduls `Kuendigungsverfahren`, siehe dort die Annahmen). *Ausgewiesen:* folgt unmittelbar aus der Definition von `kuendigungAusgesprochen` (kein Befund über das Recht). -/
 theorem ohne_verstaendigung_unwirksam (k : Kalender) (st : Bool) (tag : Datum) :
     kuendigungAusgesprochen k .betriebsratBesteht .keine st tag = .unwirksamOhneVerstaendigung := rfl
 
-/-- Besteht kein Betriebsrat (mit oder ohne Errichtungspflicht), entfällt das Vorverfahren für jede Verständigung, Stellungnahme, jeden Tag und Kalender (RS0051100 betrifft den Betrieb ohne Betriebsrat trotz Errichtungspflicht; die Anwendung auf Betriebe ohne Errichtungspflicht ist eine Anwendung des Wortlauts von § 105 Abs 1, nicht des Rechtssatzes). -/
+/-- Besteht kein Betriebsrat (mit oder ohne Errichtungspflicht), entfällt das Vorverfahren für jede Verständigung, Stellungnahme, jeden Tag und Kalender (RS0051100 betrifft den Betrieb ohne Betriebsrat trotz Errichtungspflicht; die Anwendung auf Betriebe ohne Errichtungspflicht ist eine Anwendung des Wortlauts von § 105 Abs 1, nicht des Rechtssatzes). *Ausgewiesen:* folgt unmittelbar aus der Definition von `kuendigungAusgesprochen` (kein Befund über das Recht). -/
 theorem ohne_betriebsrat_kein_vorverfahren (k : Kalender) (lage : BrLage) (h : lage = .keinBetriebsratAberZuErrichten ∨ lage = .keineErrichtungspflicht)
     (ver : Verstaendigung) (st : Bool) (tag : Datum) :
     kuendigungAusgesprochen k lage ver st tag = .ohneMangelDesVorverfahrens := by

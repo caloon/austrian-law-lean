@@ -36,7 +36,8 @@ sagt nichts darüber, ob das Gesetz die Frist so zählt.
   (Erlöschen am 31. 3. 2027, Ende am 30. 6. 2027).
 * **Der Schutz hat keine Lücke (`schutz_intervall`):** Wer an einem Tag geschützt ist, ist an jedem Tag zwischen Annahme der Wahl und diesem Tag geschützt.
 * **Zustimmung nach der Kündigung hilft nie, nach der Entlassung nur bei Z 2 und Z 5 (`kuendigung_unwirksam_gdw`, `entlassung_nachtraeglich_gdw`).** Bei den anderen drei Gründen der Entlassung
-  (Irrtum, Untreue oder Vorteile, Geheimnisverrat oder Nebengeschäft) bleibt es bei der Rechtsunwirksamkeit, wenn das Gericht nicht vorher zugestimmt hat.
+  (Irrtum, Untreue oder Vorteile, Geheimnisverrat oder Nebengeschäft) bleibt es bei der Rechtsunwirksamkeit, wenn das Gericht nicht vorher zugestimmt hat. *Ausgewiesen:* Das gibt den
+  Wortlaut von § 120 Abs 1 und § 122 Abs 3 wieder und folgt unmittelbar aus den Definitionen; es ist kein neuer Befund über das Recht.
 * **Feststehend schlägt offen:** Ist die Weiterbeschäftigung nach § 122 Abs 2 zumutbar, steht die Unzulässigkeit der Zustimmung fest, auch wenn kein Entlassungsgrund geklärt ist
   (`zumutbarkeit_schliesst_entlassung_aus`). Ebenso schließt eine entschuldbare Mandatsausübung die Z 3 des § 121 aus, auch wenn die beharrliche Pflichtverletzung und die Unzumutbarkeit offen sind (`klausel_schliesst_z3_aus_auch_bei_offenem_rest`),
   solange Z 1 und Z 2 verneint sind.
@@ -191,14 +192,14 @@ theorem kein_schutz_nach_obergrenze (k : AVG.Fristen.Kalender) (m : BrMandat) (e
   simpa using hn
 
 /-- **Satz (dauernde Einstellung des Betriebes, § 120 Abs 3 letzter Halbsatz):** Ist die Mitgliedschaft erloschen und der Betrieb dauernd eingestellt, ist der Schutz an einem Tag `t` genau dann gegeben,
-    wenn die Annahme der Wahl nicht nach `t` und `t` nicht nach dem Ablauf der Tätigkeitsdauer liegt; das Datum des Erlöschens und der Kalender spielen keine Rolle (die Aussage gilt für jeden Kalender `k`). -/
+    wenn die Annahme der Wahl nicht nach `t` und `t` nicht nach dem Ablauf der Tätigkeitsdauer liegt; das Datum des Erlöschens und der Kalender spielen keine Rolle (die Aussage gilt für jeden Kalender `k`). *Ausgewiesen:* folgt unmittelbar aus der Definition von `brSchutzAm` (kein Befund über das Recht). -/
 theorem schutz_bei_einstellung (k : AVG.Fristen.Kalender) (m : BrMandat) (e t : Datum)
     (h : m.erloschenAm = some e) (hne : m.betriebDauerndEingestellt = true) :
     brSchutzAm k m t = true ↔
       Datum.le m.annahmeDerWahl t = true ∧ Datum.le t m.ablaufTaetigkeitsdauer = true := by
   simp [brSchutzAm, brMandatsschutz, h, hne]
 
-/-- **Satz (laufender Schutz):** Solange die Mitgliedschaft besteht, ist jeder Tag ab der Annahme der Wahl geschützt (kein Ende, kein Kalender nötig). Modellgrenze: Die dauernde Einstellung des Betriebs (§ 120 Abs 3) wird nur bei erloschener Mitgliedschaft berücksichtigt. -/
+/-- **Satz (laufender Schutz):** Solange die Mitgliedschaft besteht, ist jeder Tag ab der Annahme der Wahl geschützt (kein Ende, kein Kalender nötig). Modellgrenze: Die dauernde Einstellung des Betriebs (§ 120 Abs 3) wird nur bei erloschener Mitgliedschaft berücksichtigt. *Ausgewiesen:* folgt unmittelbar aus der Definition von `brSchutzAm` (kein Befund über das Recht). -/
 theorem schutz_laufend (k : AVG.Fristen.Kalender) (m : BrMandat) (t : Datum) (h : m.erloschenAm = none) :
     brSchutzAm k m t = Datum.le m.annahmeDerWahl t := by
   simp [brSchutzAm, brMandatsschutz, h]
@@ -232,37 +233,37 @@ example :
 /-! ## Wirkung der Zustimmung (§ 120 Abs 1, § 122 Abs 3 ArbVG) -/
 
 /-- **Satz (Kündigung):** Die Kündigung eines Betriebsratsmitglieds ist wegen § 120 genau dann rechtsunwirksam, wenn das Mitglied geschützt ist und das Gericht nicht vorher zugestimmt hat
-    (für jede Zustimmungslage). Eine nachträgliche Zustimmung heilt die Kündigung nicht. -/
+    (für jede Zustimmungslage). Eine nachträgliche Zustimmung heilt die Kündigung nicht. *Ausgewiesen:* folgt unmittelbar aus der Definition von `kuendigungWirkung120` (kein Befund über das Recht). -/
 theorem kuendigung_unwirksam_gdw (g : Bool) (z : Zustimmung120) :
     kuendigungWirkung120 g z = .rechtsunwirksam ↔ g = true ∧ z ≠ .vorher := by
   cases g <;> cases z <;> simp [kuendigungWirkung120]
 
 /-- **Satz (nachträgliche Zustimmung zur Entlassung, § 122 Abs 3):** Bei einem geschützten Mitglied wirkt eine nachträglich erteilte Zustimmung genau dann, wenn der Grund Z 2 (Straftat) oder Z 5
-    (Tätlichkeit oder erhebliche Ehrverletzung) ist. -/
+    (Tätlichkeit oder erhebliche Ehrverletzung) ist. *Ausgewiesen:* folgt unmittelbar aus der Definition von `entlassungWirkung120` (kein Befund über das Recht). -/
 theorem entlassung_nachtraeglich_gdw (grund : BrEntlassungsgrund) :
     entlassungWirkung120 true grund .nachtraeglichErteilt = .nichtWegenSchutzUnwirksam ↔
       grund = .straftat ∨ grund = .taetlichkeitOderEhrverletzung := by
   cases grund <;> simp [entlassungWirkung120, nachtraeglichMoeglich]
 
-/-- **Satz (zwei von fünf):** Von den fünf Entlassungsgründen des § 122 Abs 1 lassen genau zwei die nachträgliche Zustimmung zu. -/
+/-- **Satz (zwei von fünf):** Von den fünf Entlassungsgründen des § 122 Abs 1 lassen genau zwei die nachträgliche Zustimmung zu. *Ausgewiesen:* folgt unmittelbar aus der Definition von `Betriebsratsschutz.nachtraeglichMoeglich` (kein Befund über das Recht). -/
 theorem nachtraeglich_zwei_von_fuenf :
     ([BrEntlassungsgrund.irrtum, .straftat, .untreueOderVorteile, .geheimnisverratOderNebengeschaeft,
       .taetlichkeitOderEhrverletzung].filter nachtraeglichMoeglich).length = 2 := by
   decide
 
-/-- **Satz (Wirkung hängt vom Grund nur bei nachträglicher Zustimmung ab):** Außer bei nachträglich erteilter Zustimmung wirkt eine Entlassung bei jedem Grund wie eine Kündigung. -/
+/-- **Satz (Wirkung hängt vom Grund nur bei nachträglicher Zustimmung ab):** Außer bei nachträglich erteilter Zustimmung wirkt eine Entlassung bei jedem Grund wie eine Kündigung. *Ausgewiesen:* folgt unmittelbar aus der Definition von `entlassungWirkung120` (kein Befund über das Recht). -/
 theorem wirkung_nur_bei_nachtraeglich_vom_grund_abhaengig (g : Bool) (grund : BrEntlassungsgrund) (z : Zustimmung120)
     (h : z ≠ .nachtraeglichErteilt) :
     entlassungWirkung120 g grund z = kuendigungWirkung120 g z := by
   cases g <;> cases z <;> simp_all [entlassungWirkung120, kuendigungWirkung120]
 
-/-- **Satz (Entlassung nie strenger als Kündigung):** Wirkt eine Kündigung bei einer Zustimmungslage nicht als rechtsunwirksam, gilt dasselbe für die Entlassung bei jedem Grund. -/
+/-- **Satz (Entlassung nie strenger als Kündigung):** Wirkt eine Kündigung bei einer Zustimmungslage nicht als rechtsunwirksam, gilt dasselbe für die Entlassung bei jedem Grund. *Ausgewiesen:* folgt unmittelbar aus der Definition von `entlassungWirkung120` (kein Befund über das Recht). -/
 theorem entlassung_nie_strenger_als_kuendigung (g : Bool) (grund : BrEntlassungsgrund) (z : Zustimmung120)
     (h : kuendigungWirkung120 g z = .nichtWegenSchutzUnwirksam) :
     entlassungWirkung120 g grund z = .nichtWegenSchutzUnwirksam := by
   cases g <;> cases z <;> simp_all [entlassungWirkung120, kuendigungWirkung120]
 
-/-- **Satz (Entlassung kann milder sein):** Es gibt eine Lage, in der die Kündigung rechtsunwirksam, die Entlassung aber wirksam ist (nachträglich erteilte Zustimmung bei einer Straftat). -/
+/-- **Satz (Entlassung kann milder sein):** Es gibt eine Lage, in der die Kündigung rechtsunwirksam, die Entlassung aber wirksam ist (nachträglich erteilte Zustimmung bei einer Straftat). *Ausgewiesen:* folgt unmittelbar aus der Definition von `entlassungWirkung120` (kein Befund über das Recht). -/
 theorem entlassung_milder_moeglich :
     ∃ (g : Bool) (grund : BrEntlassungsgrund) (z : Zustimmung120),
       kuendigungWirkung120 g z = .rechtsunwirksam ∧ entlassungWirkung120 g grund z = .nichtWegenSchutzUnwirksam :=
@@ -296,7 +297,7 @@ theorem nicht_eq_nein (a : Wertung) : nicht a = nein ↔ a = ja := by
 
 /-- **Satz (§ 121, taxativ nach RS0110651):** Die Voraussetzung der Zustimmung zur Kündigung ist genau dann erfüllt, wenn einer der drei Gründe feststeht: Z 1 (Einstellung oder Einschränkung und
     Nachweis, dass keine Weiterbeschäftigung ohne erheblichen Schaden möglich ist), Z 2 (Unfähigkeit, keine absehbare Wiederherstellung, Weiterbeschäftigung nicht zumutbar) oder Z 3 (beharrliche
-    Pflichtverletzung, Unzumutbarkeit aus Gründen der Arbeitsdisziplin, Mandatsschutzklausel verneint). Ein anderer Grund kommt nicht vor. -/
+    Pflichtverletzung, Unzumutbarkeit aus Gründen der Arbeitsdisziplin, Mandatsschutzklausel verneint). Ein anderer Grund kommt nicht vor. *Ausgewiesen:* folgt unmittelbar aus der Definition von `voraussetzung121` (kein Befund über das Recht). -/
 theorem voraussetzung121_erfuellt_gdw (k : Kuendigung121) :
     voraussetzung121 k = .erfuellt ↔
       (k.einstellungOderEinschraenkung = ja ∧ k.nachweisKeineWeiterbeschaeftigung = ja) ∨
@@ -310,7 +311,7 @@ theorem voraussetzung121_erfuellt_gdw (k : Kuendigung121) :
   rw [this, ← hw]
   simp only [oder_eq_ja, und_eq_ja, nicht_eq_ja]
 
-/-- **Satz (§ 121, Ausschluss):** Die Voraussetzung ist genau dann `nichtErfuellt`, wenn jeder der drei Gründe feststehend ausscheidet (bei jedem Grund steht eine seiner Voraussetzungen als verneint fest). -/
+/-- **Satz (§ 121, Ausschluss):** Die Voraussetzung ist genau dann `nichtErfuellt`, wenn jeder der drei Gründe feststehend ausscheidet (bei jedem Grund steht eine seiner Voraussetzungen als verneint fest). *Ausgewiesen:* folgt unmittelbar aus der Definition von `voraussetzung121` (kein Befund über das Recht). -/
 theorem voraussetzung121_nichtErfuellt_gdw (k : Kuendigung121) :
     voraussetzung121 k = .nichtErfuellt ↔
       (k.einstellungOderEinschraenkung = nein ∨ k.nachweisKeineWeiterbeschaeftigung = nein) ∧
@@ -334,7 +335,7 @@ theorem klausel_schliesst_z3_aus_auch_bei_offenem_rest (k : Kuendigung121)
   exact ⟨Or.inl hz1, Or.inl hz2, Or.inr (Or.inr hk)⟩
 
 /-- **Satz (§ 122 Abs 1 und 2):** Die Voraussetzung der Zustimmung zur Entlassung ist genau dann erfüllt, wenn ein Grund feststeht (Z 1 Irrtum, Z 2 Straftat, Z 3 Untreue ohne Klausel oder Vorteile,
-    Z 4 Geheimnisverrat ohne Klausel oder Nebengeschäft, Z 5 Tätlichkeit ohne Klausel) und die Weiterbeschäftigung nicht zumutbar ist. -/
+    Z 4 Geheimnisverrat ohne Klausel oder Nebengeschäft, Z 5 Tätlichkeit ohne Klausel) und die Weiterbeschäftigung nicht zumutbar ist. *Ausgewiesen:* folgt unmittelbar aus der Definition von `voraussetzung122` (kein Befund über das Recht). -/
 theorem voraussetzung122_erfuellt_gdw (e : Entlassung122) :
     voraussetzung122 e = .erfuellt ↔
       (e.irrtum = ja ∨ e.straftat = ja ∨ (e.untreue = ja ∧ e.mandatsklausel = nein) ∨ e.vorteile = ja ∨
