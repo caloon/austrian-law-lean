@@ -63,9 +63,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (2 Tre
 
 ## Nicht modelliert
 
-* Die Handlungsvollmacht (§§ 54 ff UGB) liegt außerhalb dieses Pakets.
+* Die Handlungsvollmacht (§§ 54 bis 58 UGB) steht im Modul `HandlungsvollmachtLaden`.
 * Die gemischte Gesamtvertretung (`RS0049503`) und die Mitvertretung durch einen Prokuristen im Gesellschaftsvertrag.
-* Widerruf, Erlöschen und Eintragung der Prokura (§§ 52 ff UGB, nicht gelesen).
+* Widerruf, Erlöschen und Eintragung der Prokura stehen in den §§ 50 bis 53 UGB im Modul `ProkuraUmfangWiderruf`, nicht hier.
 
 Keine Rechtsauskunft. Siehe README.
 -/

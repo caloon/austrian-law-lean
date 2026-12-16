@@ -1,0 +1,484 @@
+{
+ "paket": "UGB-2",
+ "basis": "20e7af23304d",
+ "normen": [
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "50",
+   "dokumentnummer": "NOR40069812",
+   "hash": "sha256:fd2065fb3306fb7a12e9356e556ff4e7a2690beb7ddf2c01f8dd699ec8a2bf64",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "51",
+   "dokumentnummer": "NOR40069813",
+   "hash": "sha256:f885b4842676584bc2ffcdccd6d8cadf364008153582e01814f2f12284ed8ef1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "52",
+   "dokumentnummer": "NOR40069814",
+   "hash": "sha256:0c5faa5534b77d866fbd74dc3eba0c455c3d7cb9f8552370fd671bc7801980d6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "53",
+   "dokumentnummer": "NOR40069815",
+   "hash": "sha256:b03b2cbb45a4bbc313a574cd9d571b4e5e515371a9f4e74711587d9dd8edced1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "54",
+   "dokumentnummer": "NOR40069816",
+   "hash": "sha256:e6ac3c8121a3ed5c394c84563f2977195fc3bf7d44e4700b5a50d18cc1926716",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "55",
+   "dokumentnummer": "NOR40069817",
+   "hash": "sha256:7193320ddd7c50d051746a9f818c483106221a14cfc5c65cbf7bfa51bb0fa59f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "56",
+   "dokumentnummer": "NOR40069818",
+   "hash": "sha256:82cce4461c135347bab2c50a11b19cccc4319835ead77f2b9eb1c32ee9617428",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "57",
+   "dokumentnummer": "NOR40069819",
+   "hash": "sha256:8c830ef57f9fdc40050733cafbad05c32a1cb109fb861b8622ae9cc1f0cf4f8e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "58",
+   "dokumentnummer": "NOR40069820",
+   "hash": "sha256:8012758dab10d240ef14b398072323ebe87ea00fb18ebe4e5fd70cefeae71aea",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "106",
+   "dokumentnummer": "NOR40069822",
+   "hash": "sha256:4db407d7b4fe10e079dfb07247e76bcd8796d022426520c23ce34dbf6004266b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "107",
+   "dokumentnummer": "NOR40069823",
+   "hash": "sha256:a86228db8edf152274b75ef1c56d41260fb8c95d45aec1218003c4fa0564fb1d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "108",
+   "dokumentnummer": "NOR40165277",
+   "hash": "sha256:b748d854732dc7e73ebbcc71efe6616b1befcf21fdcfe6984091d0789337b3d5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "109",
+   "dokumentnummer": "NOR40165296",
+   "hash": "sha256:5fdae11b9467cc8c1fa98fde885cc7cdad2a619fa960cb3a762832fee5aef3c7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "119",
+   "dokumentnummer": "NOR40165283",
+   "hash": "sha256:eb11884e48edfc064b001cc1f0637ff5ead71073ceebe205e4092e6d88dac132",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGBeschlussfassung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "110",
+   "dokumentnummer": "NOR40069826",
+   "hash": "sha256:0a87808ea58daa1df1712ff3c7a6009d162c8ac95735156c9e2dc56205d702b6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "111",
+   "dokumentnummer": "NOR40069827",
+   "hash": "sha256:b5b5daf70fdf660c772404d3cc7efdbad8993e91ec6f20ae50d79b3e6ad3f0bb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "112",
+   "dokumentnummer": "NOR40165278",
+   "hash": "sha256:22c7d129c8ed5fa50b3231809372135b9614a55cd5ecae2b5db2516faf709cc6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "113",
+   "dokumentnummer": "NOR40165279",
+   "hash": "sha256:993c2705459c482974e8708c56c3c5c158cf717e5497c8f9c704f1ad173f967f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "114",
+   "dokumentnummer": "NOR40069830",
+   "hash": "sha256:532405ece43bcd64f33b6d9f64c5380c0e873e45e344c0d35858761a43654baf",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "115",
+   "dokumentnummer": "NOR40069831",
+   "hash": "sha256:05406287974071e7a75e8946f42f9467c91943f633ccb0466ec7ef7779c4d7ca",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "116",
+   "dokumentnummer": "NOR40165280",
+   "hash": "sha256:aa6140212ee82585e146b85b67701ac24657ba7765cd1a4d99d988c3e426e91d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "117",
+   "dokumentnummer": "NOR40165281",
+   "hash": "sha256:c3cfb3be98725821b9474fa2b7174e770b0ae4cde00f1dc4dc40bdaed9c9a578",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "118",
+   "dokumentnummer": "NOR40165282",
+   "hash": "sha256:f4dfe0f7214eeb3be916609bee752305e30f643d20d9b995e4e47b980efefc8f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "120",
+   "dokumentnummer": "NOR40069836",
+   "hash": "sha256:648baff687d1ad3d05f59979c99476aa023d31e0e18178c3c8ef749bbb724f97",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "121",
+   "dokumentnummer": "NOR40165284",
+   "hash": "sha256:27c69fd99a04ede5d1f7b9a4044304b6d9deaae312009b247ebdbcd8b9433d83",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "122",
+   "dokumentnummer": "NOR40069838",
+   "hash": "sha256:8a788d3bd127d1f929412d34194ccaecc07485f330a832451dd7eb8fe095a91f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "124",
+   "dokumentnummer": "NOR40069840",
+   "hash": "sha256:f4b73c5248da8bb843e025b626396700f5c9b5b9a977ff879dc4ef583ef41f7f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "126",
+   "dokumentnummer": "NOR40069842",
+   "hash": "sha256:047e12f2c0d1f6cbcb305e3f49197c36f2549d92347ae38114c6ce2046b03a30",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "127",
+   "dokumentnummer": "NOR40165285",
+   "hash": "sha256:e2ec88ec439b54f3601e2c58e8b317336d3752de4d877bb85d5ff414a5b1c3d2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "129",
+   "dokumentnummer": "NOR40165286",
+   "hash": "sha256:5cf3fe1731b56eedbd73024e1974a3b966d25caec04923a137244a32d097771e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGHaftungEinwendungen.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "130",
+   "dokumentnummer": "NOR40069846",
+   "hash": "sha256:9b8746b7a15682201d57e21df5adb8e2e84f63313c6d98fadc8d643ecc830943",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGHaftungEinwendungen.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "131",
+   "dokumentnummer": "NOR40167589",
+   "hash": "sha256:b3465c6e491d6208b1fb134b42d11203dbc648e23d0ba9dca9fbd64d9bcef1c1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAufloesung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "132",
+   "dokumentnummer": "NOR40069848",
+   "hash": "sha256:d78f5bea1e85fbbe846f32a312774dd4bb305aa51c97a79588106b79515d31e7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAufloesung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "133",
+   "dokumentnummer": "NOR40165288",
+   "hash": "sha256:48cb626022a2ca506ff328fc542566d32ba8fb4799f880a10fa6262f140501c0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAufloesung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "134",
+   "dokumentnummer": "NOR40069850",
+   "hash": "sha256:634b1cb315d42f65447c60a6685951ca269adcfeb271f85d5cec015e66b35c81",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/OGAufloesung.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean",
+  "AustrianLawLean/UGB/HandlungsvollmachtLaden.lean",
+  "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean",
+  "AustrianLawLean/UGB/OGBeschlussfassung.lean",
+  "AustrianLawLean/UGB/OGGesellschafterpflichten.lean",
+  "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean",
+  "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+  "AustrianLawLean/UGB/OGHaftungEinwendungen.lean",
+  "AustrianLawLean/UGB/OGAufloesung.lean"
+ ],
+ "readme": [
+  "| [`UGB/ProkuraUmfangWiderruf.lean`](AustrianLawLean/UGB/ProkuraUmfangWiderruf.lean) | §§ 50 bis 53 UGB (Prokura: Unbeschränkbarkeit des Umfangs, Niederlassungsbeschränkung, Zeichnung, Widerruf, Übertragung, Tod, Anmeldung) | `prokura_wirkung_beispiele`, `umfang_nie_wirksam`, `widerruf_unabhaengig_vom_grundverhaeltnis`, `anmeldepflichten_beispiele` |",
+  "| [`UGB/HandlungsvollmachtLaden.lean`](AustrianLawLean/UGB/HandlungsvollmachtLaden.lean) | §§ 54 bis 58 UGB (Handlungsvollmacht: Umfang mit Wertung „gewöhnlich“, vier Ausnahmen, sonstige Beschränkungen, Ladenvollmacht, Zeichnung, Widerruf), OGH RS0019707, RS0126257 | `handlungsvollmacht_ermaechtigung_beispiele`, `schiedsvereinbarung_folgt_hauptgeschaeft`, `laden_spezialfall_von_p54`, `handlungsvollmacht_beschraenkung_beispiele` |",
+  "| [`UGB/OGAnmeldungBeteiligung.lean`](AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean) | §§ 106 bis 109 UGB (offene Gesellschaft: Anmeldung, Gestaltungsfreiheit, Beteiligung, Nachschüsse), OGH RS0111762, RS0022088 | `anmeldung_vollstaendig_beispiele`, `anmeldepflicht_auch_nach_aufloesung`, `og_anmeldung_beteiligung_beispiele`, `arbeitsgesellschafter_ohne_anteil_offen`, `og_anmeldung_nachschuss_beispiele` |",
+  "| [`UGB/OGBeschlussfassung.lean`](AustrianLawLean/UGB/OGBeschlussfassung.lean) | § 119 UGB (Gesellschafterbeschlüsse: Einstimmigkeit, Mehrheit nach Gewicht oder Köpfen, Enthaltungen in zwei Lesarten) | `einstimmig_beispiele`, `og_beschluss_mehrheit_beispiele`, `koepfe_beispiele`, `og_beschluss_beschluss_beispiele` |",
+  "| [`UGB/OGGesellschafterpflichten.lean`](AustrianLawLean/UGB/OGGesellschafterpflichten.lean) | §§ 110 bis 113 UGB (Aufwendungsersatz, Verzinsung, Treuepflicht, Wettbewerbsverbot mit fingierter Einwilligung, kurze Verjährung mit beiden Lesarten des Fristendes), OGH RS0034478 | `aufwendungsersatz_beispiele`, `og_pflichten_zinsen_beispiele`, `wettbewerb_beispiele`, `og_pflichten_verjaehrung_beispiele`, `vertragsstrafe_nicht_p113` |",
+  "| [`UGB/OGGeschaeftsfuehrung.lean`](AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean) | §§ 114 bis 118 UGB (Geschäftsführung: Pflichten, Einzel- und Gesamtführung, Befugnis, Prokura, Entzug, Kündigung, Kontrollrecht), OGH RS0061757 | `og_fuehrung_geschaeftsfuehrer_beispiele`, `og_fuehrung_handlung_beispiele`, `befugnis_beispiele`, `prokura_beispiele`, `og_fuehrung_entzug_beispiele`, `og_fuehrung_kuendigung_beispiele`, `sachverstaendiger_beispiele` |",
+  "| [`UGB/OGGewinnVertretung.lean`](AustrianLawLean/UGB/OGGewinnVertretung.lean) | §§ 120 bis 122, 124, 126, 127 UGB (Ergebnisverteilung, Arbeitsgesellschafter, Auszahlung, Entnahmen, Gesamthandbindung, Vertretungsmacht), OGH RS0061550, RS0123002 | `og_gewinn_verteilung_beispiele`, `zweifelsregel_beispiele`, `arbeitsgesellschafter_beispiele`, `auszahlbar_beispiele`, `og_gewinn_entnahme_beispiele`, `og_gewinn_verfuegung_beispiele`, `og_gewinn_beschraenkung_beispiele` |",
+  "| [`UGB/OGHaftungEinwendungen.lean`](AustrianLawLean/UGB/OGHaftungEinwendungen.lean) | §§ 129, 130 UGB (Einwendungen des Gesellschafters, Haftung des Eintretenden) | `og_haftung_einwendung_beispiele`, `og_haftung_verweigerung_beispiele`, `og_haftung_eintritt_beispiele`, `firma_unerheblich` |",
+  "| [`UGB/OGAufloesung.lean`](AustrianLawLean/UGB/OGAufloesung.lean) | §§ 131 bis 134 UGB (Auflösungsgründe, Kündigung zum Geschäftsjahresschluss mit sechs Monaten, wichtiger Grund, Dauer), OGH RS0061918 | `og_aufloesung_aufloesung_beispiele`, `og_aufloesung_insolvenz_beispiele`, `og_aufloesung_kuendigung_beispiele`, `erschwerung_beispiele`, `wichtiger_grund_beispiele` |"
+ ]
+}
