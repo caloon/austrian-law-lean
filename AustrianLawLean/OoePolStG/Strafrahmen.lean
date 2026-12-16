@@ -8,12 +8,15 @@ Fassung: RIS, Landesrecht Oberösterreich, konsolidierte Fassung vom 15. Dezembe
 2014), § 1 `LOO40017867` (28. Juli 2017). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
-* **§ 10 Abs 1 Oö. PolStG:** Verwaltungsübertretungen gemäß den §§ 1, 1a, § 2 Abs. 2 und § 3 sind von der
-  Bezirksverwaltungsbehörde zu bestrafen, bei Übertretungen nach lit a) den §§ 1 und 3 mit Geldstrafe bis 360 Euro; lit b)
-  „§ 1a Abs. 1, 3 und 4 und § 2 Abs. 2 mit Geldstrafe bis 720 Euro, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu einer Woche“;
-  lit c) „§ 1a Abs. 2 mit Geldstrafe bis 14.500 Euro, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu sechs Wochen“.
-* **§ 10 Abs 2 Oö. PolStG:** „Verstöße gegen die auf Grund des § 4 erlassenen Verordnungen und Verwaltungsübertretungen gemäß den §§ 5 und 6 sind von der Bezirkshauptmannschaft“,
-  in den Städten mit eigenem Statut vom Bürgermeister, mit Geldstrafen bis 360 Euro (§ 4), 1.450 Euro (§ 5) und 3.600 Euro (§ 6).
+* **§ 10 Abs 1 Oö. PolStG (sinngemäß, nicht wörtlich):** Verwaltungsübertretungen nach den §§ 1, 1a, 2 Abs 2 und 3 sind
+  von der Bezirksverwaltungsbehörde zu bestrafen; nach lit a (§§ 1 und 3) mit Geldstrafe bis 360 Euro. Wörtlich sind
+  nur die beiden Strafsätze: lit b „§ 1a Abs. 1, 3 und 4 und § 2 Abs. 2 mit Geldstrafe bis 720 Euro, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu einer Woche“;
+  lit c „§ 1a Abs. 2 mit Geldstrafe bis 14.500 Euro, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu sechs Wochen“.
+  Das Gesetz sagt hier „im Fall der Uneinbringlichkeit mit Freiheitsstrafe“; das Modell liest das als
+  Ersatzfreiheitsstrafe nach § 16 VStG (Haft, wenn die Geldstrafe nicht eingebracht werden kann).
+* **§ 10 Abs 2 Oö. PolStG (sinngemäß, nicht wörtlich):** Verstöße gegen die Verordnungen nach § 4 und Übertretungen der
+  §§ 5 und 6 sind von der Bezirkshauptmannschaft, in den Städten mit eigenem Statut vom Bürgermeister, zu bestrafen,
+  mit Geldstrafen bis 360 Euro (§ 4), 1.450 Euro (§ 5) und 3.600 Euro (§ 6).
 * **§ 10 Abs 3 Oö. PolStG:** „Wer als Bewilligungsinhaber Auflagen gemäß § 6 Abs. 4 zuwiderhandelt oder den
   im § 7 Abs. 3 genannten Organen den Zutritt zu Liegenschaften und Räumen verweigert, ist von den im Abs. 2
   genannten Behörden mit einer Geldstrafe bis zu 360 Euro zu bestrafen.“
@@ -34,7 +37,10 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden. Der einzige Oö-Treff
 * `veranlassen_hoeher`: Die Geldstrafe für das Veranlassen (14.500 Euro) liegt weit über der für die
   Bettelei selbst und das Widersetzen nach § 2 Abs 2 (lit b, 720 Euro); ausgewiesen, Vergleich zweier Zahlen des § 10.
 * `oo_ess_zulaessig`: Kein Strafrahmen übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG);
-  lit c erreicht sie genau.
+  lit c erreicht sie genau. Echt geprüft sind nur lit b und c; die übrigen Zeilen erfüllen es nur unter der Annahme
+  der zwei Wochen nach § 16 Abs 2 Satz 1 VStG.
+* `Tatbestand.alle_vollstaendig`: Die Liste `Tatbestand.alle` enthält jeden Konstruktor; ein neuer, nicht eingetragener
+  Tatbestand lässt den Beweis scheitern und fällt nicht still aus dem Vergleich.
 
 ## Nicht modelliert
 
@@ -72,6 +78,14 @@ Zwangsanwendung; das ist kein Betteln). Der Name `bettelei` bezeichnet die ganze
   | bewilligungsinhaber
   deriving DecidableEq, Repr
 
+/-- Alle Konstruktoren von `Tatbestand` (Vollständigkeit: `Tatbestand.alle_vollstaendig`). -/
+def Tatbestand.alle : List Tatbestand :=
+  [.paragraph1und3, .bettelei, .betteleiVeranlassen, .verordnungNach4, .tiereNach5, .tiereNach6, .bewilligungsinhaber]
+
+/-- Keine Zeile fehlt in `Tatbestand.alle`; ein neuer Konstruktor, der nicht eingetragen wird, lässt den Beweis scheitern. -/
+theorem Tatbestand.alle_vollstaendig : ∀ t : Tatbestand, t ∈ Tatbestand.alle := by
+  intro t; cases t <;> decide
+
 /-- Die Strafrahmen des § 10. Ersatzfreiheitsstrafen nur dort, wo das Gesetz sie nennt
 (lit b: eine Woche, lit c: sechs Wochen); sonst gilt § 16 Abs 2 VStG. -/
 def strafrahmen : Tatbestand → Strafrahmen
@@ -98,7 +112,9 @@ theorem veranlassen_hoeher :
     (strafrahmen .bettelei).geldstrafeEuro < (strafrahmen .betteleiVeranlassen).geldstrafeEuro := by
   decide
 
-/-- Kein Strafrahmen des Oö. PolStG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). -/
+/-- Kein Strafrahmen des Oö. PolStG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). Echt geprüft
+sind nur die Zeilen mit ausdrücklicher Ersatzfreiheitsstrafe (lit b und c); die übrigen Zeilen (`.nichtBestimmt`)
+erfüllen es nur unter der Annahme der zwei Wochen nach § 16 Abs 2 Satz 1 VStG. -/
 theorem oo_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by
   intro t; cases t <;> decide
 

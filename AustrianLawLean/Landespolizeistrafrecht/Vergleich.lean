@@ -9,7 +9,8 @@ Vergleicht die Strafrahmen aus `WLSG/Strafrahmen.lean` (Wien), `StLSG/Strafrahme
 `OoePolStG/Strafrahmen.lean` (Oberösterreich) über alle modellierten Tatbestände. Die Fassungen,
 Dokumentnummern und Zitate stehen in den Modulköpfen; der gemeinsame Rahmen in `Rahmen.lean`.
 
-Die Befunde gelten nur für die modellierten Tatbestände (Strafrahmen-Zeilen). Sie sagen nichts über
+Modelliert sind nur drei Länder (Wien, Steiermark, Oberösterreich); die übrigen sechs Länder sind nicht modelliert, der
+Vergleich sagt nichts über sie. Die Befunde gelten nur für die modellierten Tatbestände (Strafrahmen-Zeilen). Sie sagen nichts über
 Tatbestände, die nicht als Zeile in einem Modul stehen, und nichts über die Strafbemessung im Einzelfall.
 
 Keine Rechtsauskunft. Siehe README.
@@ -21,26 +22,17 @@ namespace AustrianLawLean.Landespolizeistrafrecht.Vergleich
 
 open AustrianLawLean.Landespolizeistrafrecht.Rahmen
 
-/-- Alle modellierten Strafrahmen der drei Gesetze. -/
+/-- Alle modellierten Strafrahmen der drei Gesetze, aus den Listen `Tatbestand.alle` der Module gebaut: ein neuer
+Konstruktor, der dort fehlt, lässt den Vollständigkeitsbeweis des Moduls scheitern und fällt nicht still heraus. -/
 def alleRahmen : List Strafrahmen :=
-  [ AustrianLawLean.WLSG.Strafen.strafrahmen .anstandOderLaerm,
-    AustrianLawLean.WLSG.Strafen.strafrahmen .sexuelleSphaere,
-    AustrianLawLean.WLSG.Strafen.strafrahmen .bettelei,
-    AustrianLawLean.WLSG.Strafen.strafrahmen .wegweisungMissachtet,
-    AustrianLawLean.StLSG.Strafen.strafrahmen .ordnungUndSicherheit,
-    AustrianLawLean.StLSG.Strafen.strafrahmen .verordnungUndWeisung,
-    AustrianLawLean.StLSG.Strafen.strafrahmen .aufzaehlungAbs3,
-    AustrianLawLean.StLSG.Strafen.strafrahmen .jugendlicherOhneLeistung,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .paragraph1und3,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .bettelei,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .betteleiVeranlassen,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .verordnungNach4,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .tiereNach5,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .tiereNach6,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .bewilligungsinhaber ]
+  AustrianLawLean.WLSG.Strafen.Tatbestand.alle.map AustrianLawLean.WLSG.Strafen.strafrahmen
+  ++ AustrianLawLean.StLSG.Strafen.Tatbestand.alle.map AustrianLawLean.StLSG.Strafen.strafrahmen
+  ++ AustrianLawLean.OoePolStG.Strafen.Tatbestand.alle.map AustrianLawLean.OoePolStG.Strafen.strafrahmen
 
 /-- Befund: Kein modellierter Strafrahmen übersteigt die Obergrenze von sechs Wochen des § 16 Abs 2 Satz 2 VStG
-(nur diese Grenze ist geprüft). -/
+(nur diese Grenze ist geprüft). Echt geprüft sind nur die Zeilen mit ausdrücklicher Ersatzfreiheitsstrafe (Wien, Oö.
+lit b und c, Stmk. Jugendliche); die Zeilen ohne eigene Regelung erfüllen es nur unter der Annahme der zwei Wochen nach
+§ 16 Abs 2 Satz 1 VStG. -/
 theorem alle_ess_zulaessig : alleRahmen.all (fun r => r.essZulaessig) = true := by
   decide
 

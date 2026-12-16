@@ -50,6 +50,21 @@
       "dateien": [
         "AustrianLawLean/WLSG/Strafrahmen.lean"
       ]
+    },
+    {
+      "kurz": "WLSG",
+      "gesetzesnummer": "20000160",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40013202",
+      "hash": "sha256:3d48a582893dd4549b676057568dc8f5733f82782493bb612408f80aa047aa39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
+      ],
+      "notiz": "nur Abs 5 (§ 33a VStG nicht anzuwenden) zitiert"
     }
   ]
 }

@@ -49,6 +49,21 @@
       "dateien": [
         "AustrianLawLean/OoePolStG/Strafrahmen.lean"
       ]
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "LOO40026340",
+      "hash": "sha256:e59ef66d7bc0766a79e8226fa326a2346680cf4b66ba2a46d10a53abc982ba97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
+      ],
+      "notiz": "nur Abs 3 Z 3 (Verweis auf § 35 VStG) zitiert"
     }
   ]
 }

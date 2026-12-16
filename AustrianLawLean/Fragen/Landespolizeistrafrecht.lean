@@ -6,7 +6,8 @@ import AustrianLawLean.OoePolStG.Strafrahmen
 # Fragen: Landes-Polizeistrafrecht (Wien, Steiermark, Oberösterreich)
 
 Beispielfragen an die Strafrahmen von AP „Landes-Polizeistrafrecht“. Die Antworten gelten im Modell
-(siehe Dateikopf der Module `WLSG`, `StLSG`, `OoePolStG`) und nur für die dort modellierten Zeilen.
+(siehe Dateikopf der Module `WLSG`, `StLSG`, `OoePolStG`) und nur für die dort modellierten Zeilen; die übrigen
+sechs Länder sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -34,7 +35,7 @@ theorem frage_ooe_veranlassen_sechs_wochen :
 open AustrianLawLean.StLSG.Strafen in
 /-- **Frage:** In der Steiermark hat eine Jugendliche eine Verwaltungsübertretung nach dem Steiermärkischen
 Landes-Sicherheitsgesetz begangen; sie und ihr gesetzlicher Vertreter stimmen der Erbringung einer sozialen
-Leistung (§ 4a Abs 1) nicht zu. Darf gegen sie eine Ersatzfreiheitsstrafe verhängt werden?
+Leistung (§ 4a Abs 1) nicht zu. Darf gegen sie eine Ersatzfreiheitsstrafe (Haft, wenn die Geldstrafe nicht eingebracht werden kann) verhängt werden?
 **Antwort:** Nein, nach § 4a Abs 3 Steiermärkisches Landes-Sicherheitsgesetz darf keine
 Ersatzfreiheitsstrafe verhängt werden; es droht eine Geldstrafe bis zu 218 Euro. -/
 theorem frage_stmk_jugend_keine_ersatzfreiheit :

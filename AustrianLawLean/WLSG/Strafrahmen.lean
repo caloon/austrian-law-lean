@@ -36,7 +36,10 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 
 * `wien_einheitlich`: Alle vier Zeilen haben denselben Strafrahmen (700 Euro, eine Woche); ausgewiesen, folgt
   aus der Definition, die für jede Zeile dasselbe liefert.
-* `wien_ess_zulaessig`: Kein Strafrahmen übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG).
+* `wien_ess_zulaessig`: Kein Strafrahmen übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG); alle vier
+  Zeilen nennen die eine Woche ausdrücklich, die Prüfung hängt hier nicht an der Annahme der zwei Wochen nach Satz 1.
+* `Tatbestand.alle_vollstaendig`: Die Liste `Tatbestand.alle` enthält jeden Konstruktor; ein neuer, nicht eingetragener
+  Tatbestand lässt den Beweis scheitern und fällt nicht still aus dem Vergleich.
 * `bettelei_700`, `bettelei_701`: Die Geldstrafe für Bettelei ist bei 700 Euro noch zulässig, bei 701 nicht.
 * `betteleiVerwaltungsrechtlich_gerichtlich`: Ist die Tat gerichtlich strafbar oder nach dem
   Sammlungsgesetz zu bestrafen, gibt es keine Verwaltungsübertretung (`none`), nie einen Strafrahmen (ausgewiesen,
@@ -74,18 +77,32 @@ inductive Tatbestand where
   | wegweisungMissachtet
   deriving DecidableEq, Repr
 
+/-- Alle Konstruktoren von `Tatbestand` (Vollständigkeit: `Tatbestand.alle_vollstaendig`). -/
+def Tatbestand.alle : List Tatbestand :=
+  [.anstandOderLaerm, .sexuelleSphaere, .bettelei, .wegweisungMissachtet]
+
+/-- Keine Zeile fehlt in `Tatbestand.alle`; ein neuer Konstruktor, der nicht eingetragen wird, lässt den Beweis scheitern. -/
+theorem Tatbestand.alle_vollstaendig : ∀ t : Tatbestand, t ∈ Tatbestand.alle := by
+  intro t; cases t <;> decide
+
 /-- § 1 Abs 1, § 2 Abs 1 und § 3 Abs 4: Geldstrafe bis zu 700 Euro, Ersatzfreiheitsstrafe bis zu einer
-Woche. -/
+Woche. Jede Zeile ist ausgeschrieben, damit ein neuer Konstruktor nicht still denselben Rahmen erbt. -/
 def strafrahmen : Tatbestand → Strafrahmen
-  | _ => ⟨700, .wochen 1⟩
+  | .anstandOderLaerm => ⟨700, .wochen 1⟩
+  | .sexuelleSphaere => ⟨700, .wochen 1⟩
+  | .bettelei => ⟨700, .wochen 1⟩
+  | .wegweisungMissachtet => ⟨700, .wochen 1⟩
 
 /-- § 2 Abs 3: Ausnahme. `ausgenommen` ist die Tatsache, dass die Tat gerichtlich strafbar ist oder nach § 8 des
-Sammlungsgesetzes zu bestrafen ist (Pflichtfeld, keine Voreinstellung). `none` heißt: keine
+Sammlungsgesetzes zu bestrafen ist: feststehend, vom Aufrufer eingetragen (Rechtsfrage; eine Wertung mit „offen“
+wäre ein eigener Schritt, hier nicht modelliert). Pflichtfeld, keine Voreinstellung. `none` heißt: keine
 Verwaltungsübertretung. -/
 def betteleiVerwaltungsrechtlich (ausgenommen : Bool) : Option Strafrahmen :=
   if ausgenommen then none else some (strafrahmen .bettelei)
 
-/-- § 3 Abs 4: Ausnahme, wenn die Tat gerichtlich strafbar ist (Tatsache, Pflichtfeld, keine Voreinstellung). -/
+/-- § 3 Abs 4: Ausnahme, wenn die Tat gerichtlich strafbar ist. `gerichtlichStrafbar` ist feststehend, vom Aufrufer
+eingetragen (Rechtsfrage; eine Wertung mit „offen“ wäre ein eigener Schritt, hier nicht modelliert). Pflichtfeld,
+keine Voreinstellung. -/
 def wegweisungVerwaltungsrechtlich (gerichtlichStrafbar : Bool) : Option Strafrahmen :=
   if gerichtlichStrafbar then none else some (strafrahmen .wegweisungMissachtet)
 
@@ -97,7 +114,9 @@ def geldstrafeZulaessig (t : Tatbestand) (betrag : Nat) : Bool :=
 theorem wien_einheitlich : ∀ t : Tatbestand, strafrahmen t = strafrahmen .bettelei := by
   intro t; cases t <;> rfl
 
-/-- Kein Strafrahmen des WLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). -/
+/-- Kein Strafrahmen des WLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). Alle vier Zeilen
+nennen die Ersatzfreiheitsstrafe ausdrücklich (eine Woche), sind also echt geprüft und hängen nicht an der Annahme der
+zwei Wochen nach § 16 Abs 2 Satz 1 VStG. -/
 theorem wien_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by
   intro t; cases t <;> decide
 
@@ -120,5 +139,8 @@ theorem wegweisungVerwaltungsrechtlich_gerichtlich : wegweisungVerwaltungsrechtl
 
 /-- Beispiel: sonstige Bettelei hat den Strafrahmen. -/
 example : betteleiVerwaltungsrechtlich false = some ⟨700, .wochen 1⟩ := rfl
+
+/-- Beispiel: ein Widersetzen oder eine Rückkehr, die nicht gerichtlich strafbar ist, hat den Strafrahmen. -/
+example : wegweisungVerwaltungsrechtlich false = some ⟨700, .wochen 1⟩ := rfl
 
 end AustrianLawLean.WLSG.Strafen

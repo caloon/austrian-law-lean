@@ -8,9 +8,9 @@ Fassung: RIS, Landesrecht Steiermark, konsolidierte Fassung vom 15. Dezember 202
 § 3a `LST40034593` (13. August 2025). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
-* **§ 4 Abs 1 StLSG:** „Verwaltungsübertretungen nach § 1 Abs. 1, § 2 und § 3a Abs. 1 und 2 sind von den Bezirksverwaltungsbehörden, im Gebiet einer Gemeinde, für das die Landespolizeidirektion zugleich Sicherheitsbehörde ist, von der Landespolizeidirektion, mit Geldstrafe bis zu 5 000 Euro zu bestrafen.“ (Zuständigkeit: Bezirksverwaltungsbehörde oder Landespolizeidirektion.)
+* **§ 4 Abs 1 StLSG:** „Verwaltungsübertretungen nach § 1 Abs. 1, § 2 und § 3 a Abs. 1 und 2 sind von den Bezirksverwaltungsbehörden, im Gebiet einer Gemeinde, für das die Landespolizeidirektion zugleich Sicherheitsbehörde ist, von der Landespolizeidirektion, mit Geldstrafe bis zu 5 000 Euro zu bestrafen.“ (Zuständigkeit: Bezirksverwaltungsbehörde oder Landespolizeidirektion.)
 * **§ 4 Abs 2 StLSG:** „Verwaltungsübertretungen nach § 3 sowie nach den gemäß § 1 Abs. 2 und § 3a Abs. 3 erlassenen Verordnungen sind von den Bezirksverwaltungsbehörden mit Geldstrafe bis zu 5 000 Euro zu bestrafen.“
-* **§ 4 Abs 3 StLSG (Auszug):** „Eine Verwaltungsübertretung begeht auch, wer“, danach unter anderem: „Tiere entgegen den Bestimmungen des § 3b beaufsichtigt oder verwahrt;“, „gefährliche Tiere ohne eine Bewilligung gemäß § 3c Abs.1 hält;“, und „ein Zelt, einen Wohnwagen, ein Wohnmobil oder eine ähnliche bewegliche Unterkunft aufstellt, wo dies durch Verordnung gemäß § 1 Abs. 3 verboten ist.“
+* **§ 4 Abs 3 StLSG (Auszug):** „Eine Verwaltungsübertretung begeht auch, wer“, danach unter anderem: „Tiere entgegen den Bestimmungen des § 3 b beaufsichtigt oder verwahrt;“, „gefährliche Tiere ohne eine Bewilligung gemäß § 3 c Abs.1 hält;“, und „ein Zelt, einen Wohnwagen, ein Wohnmobil oder eine ähnliche bewegliche Unterkunft aufstellt, wo dies durch Verordnung gemäß § 1 Abs. 3 verboten ist.“
 * **§ 4 Abs 4 StLSG:** „Verwaltungsübertretungen gemäß Abs. 3 sind von der Bezirksverwaltungsbehörde mit
   Geldstrafe bis zu 5 000 Euro zu bestrafen.“
 * **§ 4a Abs 3 StLSG:** „Erscheint die Erbringung einer sozialen Leistung nicht wirkungsvoll oder haben
@@ -31,7 +31,10 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
   zugestimmt) bekommt der Jugendliche höchstens 218 Euro und keine Ersatzfreiheitsstrafe (ausgewiesen, gibt § 4a
   Abs 3 wieder).
 * `stmk_ess_zulaessig`: Kein Strafrahmen des StLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2
-  VStG).
+  VStG). Echt geprüft ist nur die Zeile mit ausdrücklicher Ersatzfreiheitsstrafe (das Verbot beim Jugendlichen); die
+  übrigen Zeilen erfüllen es nur unter der Annahme der zwei Wochen nach § 16 Abs 2 Satz 1 VStG.
+* `Tatbestand.alle_vollstaendig`: Die Liste `Tatbestand.alle` enthält jeden Konstruktor; ein neuer, nicht eingetragener
+  Tatbestand lässt den Beweis scheitern und fällt nicht still aus dem Vergleich.
 
 ## Nicht modelliert
 
@@ -64,6 +67,14 @@ inductive Tatbestand where
   | jugendlicherOhneLeistung
   deriving DecidableEq, Repr
 
+/-- Alle Konstruktoren von `Tatbestand` (Vollständigkeit: `Tatbestand.alle_vollstaendig`). -/
+def Tatbestand.alle : List Tatbestand :=
+  [.ordnungUndSicherheit, .verordnungUndWeisung, .aufzaehlungAbs3, .jugendlicherOhneLeistung]
+
+/-- Keine Zeile fehlt in `Tatbestand.alle`; ein neuer Konstruktor, der nicht eingetragen wird, lässt den Beweis scheitern. -/
+theorem Tatbestand.alle_vollstaendig : ∀ t : Tatbestand, t ∈ Tatbestand.alle := by
+  intro t; cases t <;> decide
+
 /-- Strafrahmen nach § 4 Abs 1 bis 4 (5 000 Euro, keine Ersatzfreiheitsstrafe im Landesgesetz) und
 § 4a Abs 3 (218 Euro, keine Ersatzfreiheitsstrafe). -/
 def strafrahmen : Tatbestand → Strafrahmen
@@ -88,7 +99,9 @@ Ersatzfreiheitsstrafe. -/
 theorem stmk_jugend_keine_ersatzfreiheit :
     strafrahmen .jugendlicherOhneLeistung = ⟨218, .verboten⟩ := rfl
 
-/-- Kein Strafrahmen des StLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). -/
+/-- Kein Strafrahmen des StLSG übersteigt die Obergrenze von sechs Wochen (§ 16 Abs 2 Satz 2 VStG). Echt geprüft ist
+nur die Zeile mit ausdrücklicher Ersatzfreiheitsstrafe (hier das Verbot beim Jugendlichen); die Zeilen ohne eigene
+Regelung (`.nichtBestimmt`) sind nur unter der Annahme der zwei Wochen nach § 16 Abs 2 Satz 1 VStG erfüllt. -/
 theorem stmk_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by
   intro t; cases t <;> decide
 
@@ -96,6 +109,16 @@ theorem stmk_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = 
 theorem ordnung_5000 : geldstrafeZulaessig .ordnungUndSicherheit 5000 = true := by decide
 
 theorem ordnung_5001 : geldstrafeZulaessig .ordnungUndSicherheit 5001 = false := by decide
+
+/-- Grenze bei 5 000 Euro für Verordnungen und § 3 (§ 4 Abs 2), beidseitig. -/
+theorem verordnung_5000 : geldstrafeZulaessig .verordnungUndWeisung 5000 = true := by decide
+
+theorem verordnung_5001 : geldstrafeZulaessig .verordnungUndWeisung 5001 = false := by decide
+
+/-- Grenze bei 5 000 Euro für die Aufzählung des § 4 Abs 3, beidseitig. -/
+theorem aufzaehlung_5000 : geldstrafeZulaessig .aufzaehlungAbs3 5000 = true := by decide
+
+theorem aufzaehlung_5001 : geldstrafeZulaessig .aufzaehlungAbs3 5001 = false := by decide
 
 /-- Grenze bei 218 Euro für Jugendliche, beidseitig. -/
 theorem jugend_218 : geldstrafeZulaessig .jugendlicherOhneLeistung 218 = true := by decide

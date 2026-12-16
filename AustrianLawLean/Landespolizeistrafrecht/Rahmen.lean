@@ -13,8 +13,27 @@ Fassung VStG 1991, Gesetzesnummer 10005770, RIS, Stand 15. Dezember 2026, CC BY 
   sechs Wochen ist nicht zulässig.“
 
 Die Aussage, dass ohne angedrohte Freiheitsstrafe zwei Wochen gelten, ist eine Anwendung des § 16 Abs 2 auf
-Landesgesetze. Die Annahme, dass das VStG auf Übertretungen nach Landesrecht anzuwenden ist, ist nicht geprüft:
-VStG § 1 und die Vorschrift, die den Anwendungsbereich für die Landesverwaltung regelt, wurden nicht abgerufen.
+Landesgesetze. Dass das VStG auf Übertretungen nach Landesrecht anzuwenden ist, folgt aus zwei Bundesnormen (RIS,
+abgerufen am 16. Dezember 2026, Fassung 16. Dezember 2026):
+* **Art I Abs 2 Z 2 EGVG 2008** (`NOR40148193`, Gesetzesnummer 20005871, gültig ab 1. Jänner 2014): „Von den
+  Verwaltungsverfahrensgesetzen sind anzuwenden: … 2. das VStG auf das Strafverfahren der Verwaltungsbehörden mit
+  Ausnahme der Finanzstrafbehörden des Bundes;“. Die Verwaltungsbehörden der Länder sind keine Finanzstrafbehörden des
+  Bundes.
+* **§ 10 Abs 1 VStG** (`NOR40095487`, gültig ab 1. Jänner 2008): „Strafart und Strafsatz richten sich nach den
+  Verwaltungsvorschriften, soweit in diesem Bundesgesetz nicht anderes bestimmt ist.“ Das VStG bestimmt anderes,
+  nämlich in § 16 Abs 2 die Ersatzfreiheitsstrafe.
+
+Damit ist die Anwendbarkeit des VStG auf die Landesverwaltungsübertretungen belegt (am Wortlaut dieser beiden Normen);
+Rechtsprechung dazu wurde nicht gesucht. Zwei Landesgesetze verweisen ausdrücklich auf das VStG:
+* **§ 5 Abs 5 WLSG** (`LWI40013202`): „§ 33a Verwaltungsstrafgesetz 1991 – VStG, BGBl. Nr. 52/1991, in der Fassung
+  BGBl. I Nr. 57/2018, findet auf sämtliche Übertretungen nach diesem Gesetz keine Anwendung.“ Das Landesgesetz nimmt
+  damit nur diese eine Bestimmung des VStG aus.
+* **§ 1b Abs 3 Z 3 Oö. PolStG** (`LOO40026340`): „die Festnahme von Personen, die sie bei einer Verwaltungsübertretung
+  nach § 1a auf frischer Tat betreten, sofern die übrigen Voraussetzungen des § 35 des Verwaltungsstrafgesetzes 1991
+  vorliegen, aber kein Organ des öffentlichen Sicherheitsdienstes einschreiten kann.“
+
+Lesart: `essZulaessig` liest § 16 Abs 2 Satz 2 VStG (höchstens sechs Wochen) als auch für Landesgesetze bindend. Ob ein
+Landesgesetz nach Art 11 Abs 2 B-VG davon abweichen dürfte, ist nicht modelliert.
 
 Keine Rechtsprechung zu den Strafbestimmungen gefunden (VwGH, 15. Dezember 2026): Suche
 „Landes-Sicherheitsgesetz“ nur Rechtssätze ohne Treffer; Suche „Polizeistrafgesetz“ nur Rechtssätze: 24 Treffer,
@@ -27,8 +46,12 @@ Rechtsprechung des VfGH und Entscheidungen zu den Tatbeständen (nicht modellier
   § 16 Abs 2 Satz 2 VStG genau dann ein, wenn `n ≤ 6`; sechs Wochen ja, sieben nicht (ausgewiesen, entfaltet die
   Definition). Geprüft wird nur diese Obergrenze, nicht der erste Satz (Höchstmaß einer angedrohten
   Freiheitsstrafe, sonst zwei Wochen, wenn nicht anderes bestimmt ist).
-* `Ersatz.hoechstWochen_nichtBestimmt`: Ohne Regelung im Landesgesetz sind es zwei Wochen (ausgewiesen, unter der Annahme, dass § 16 Abs 2 VStG
-  auf diese Landesverwaltungsübertretungen anzuwenden ist; im Modell nicht geprüft).
+* `Ersatz.hoechstWochen_nichtBestimmt`: Ohne Regelung im Landesgesetz sind es zwei Wochen (ausgewiesen; die Anwendbarkeit
+  des § 16 Abs 2 VStG auf Landesverwaltungsübertretungen ist oben am Wortlaut von Art I Abs 2 Z 2 EGVG und § 10 Abs 1
+  VStG belegt, im Modell aber nicht geprüft).
+* Die Sätze `wien_ess_zulaessig`, `stmk_ess_zulaessig`, `oo_ess_zulaessig` und `alle_ess_zulaessig` sind für Zeilen ohne
+  eigene Regelung nur unter der Annahme der zwei Wochen nach § 16 Abs 2 Satz 1 VStG erfüllt; echt geprüft sind nur die
+  Zeilen mit ausdrücklicher Ersatzfreiheitsstrafe.
 
 ## Nicht modelliert
 
@@ -38,7 +61,7 @@ Rechtsprechung des VfGH und Entscheidungen zu den Tatbeständen (nicht modellier
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 Abs 2 VStG | `essZulaessig_wochen_iff`, `Ersatz.hoechstWochen_nichtBestimmt`
+-- Modultabelle: § 16 Abs 2 VStG, Art I Abs 2 EGVG, § 10 Abs 1 VStG | `essZulaessig_wochen_iff`, `Ersatz.hoechstWochen_nichtBestimmt`
 
 namespace AustrianLawLean.Landespolizeistrafrecht.Rahmen
 
