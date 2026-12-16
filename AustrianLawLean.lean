@@ -1016,6 +1016,14 @@ import AustrianLawLean.VwGG.Einstellung
 import AustrianLawLean.VwGG.Erkenntnisse
 import AustrianLawLean.VwGG.Fristsetzungsantrag
 import AustrianLawLean.VwGG.Verhandlung
+import AustrianLawLean.VwGG.AufwandersatzMehrere
+import AustrianLawLean.VwGG.AufwandersatzSonderfaelle
+import AustrianLawLean.VwGG.AufwandersatzAntrag
+import AustrianLawLean.VwGG.VerfahrenVollstreckung
+import AustrianLawLean.VwGG.FeststellungAmtshaftung
+import AustrianLawLean.VwGG.Kompetenzkonflikt
+import AustrianLawLean.VwGG.ElektronischerRechtsverkehr
+import AustrianLawLean.VwGG.Schlussbestimmungen
 import AustrianLawLean.Faelle.Tourismusabgaben
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
