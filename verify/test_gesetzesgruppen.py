@@ -161,10 +161,18 @@ class Orte(unittest.TestCase):
         self.assertIsNotNone(self.orte.suchen("Krumbach", "Niederösterreich")[0], "eindeutig im Land")
         self.assertIsNone(self.orte.suchen("Schruns", "Niederösterreich")[0])
 
+    def test_ergaenzen(self) -> None:
+        self.assertEqual(self.orte.ergaenzen("Wien-Simm"), "Wien-Simmering")
+        self.assertIsNone(self.orte.ergaenzen("Matz"), "zwei Gemeinden beginnen so")
+        self.assertIsNone(self.orte.ergaenzen("Wien-Si"), "Bruchstück zu kurz")
+        self.assertIsNone(self.orte.ergaenzen("Kla"), "Bruchstück zu kurz")
+
     def test_daten_notare(self) -> None:
         d = {x["id"]: x for x in gg.alle_daten()}["notare"]
         abgeschnitten = [n for n in d["nicht_zugeordnet"] if n["ort"] in ("Matz", "Wien-Simm")]
-        self.assertEqual(len(abgeschnitten), 2, "abgeschnittene Orte werden nicht geraten")
+        self.assertEqual([n["ort"] for n in abgeschnitten], ["Matz"], "mehrdeutig abgeschnittene Orte werden nicht geraten")
+        simmering = [o for z in d["zeilen"] for o in z["orte"] if o["name"] == "Wien-Simmering"]
+        self.assertTrue(simmering and all(o["land"] == "Wien" for o in simmering), "„Wien-Simm“ eindeutig ergänzt")
         for z in d["zeilen"]:
             for o in z["orte"]:
                 if o["land"] == "Wien":
