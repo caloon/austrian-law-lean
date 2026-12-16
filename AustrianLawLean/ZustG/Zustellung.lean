@@ -147,12 +147,28 @@ namespace AustrianLawLean.ZustG.Zustellung
 
 open AustrianLawLean.AVG.Fristen
 
-/-- Ergebnis einer Zustellung. „Nicht zugestellt“ heißt nicht „zugestellt zu einem späteren Zeitpunkt“. -/
+/-- Ergebnis einer Zustellung. „Nicht zugestellt“ heißt nicht „zugestellt zu einem späteren Zeitpunkt“;
+    „noch nicht zugestellt“ heißt: wegen fortdauernder Abwesenheit (§ 17 Abs 3 Satz 4 ZustG) steht noch
+    offen, ob und wann die Zustellung innerhalb der Abholfrist wirksam wird. -/
 inductive Zustellung where
   /-- Zugestellt am genannten Tag. -/
   | zugestellt (tag : Tag)
   /-- Nicht zugestellt (die Zustellung ist, soweit das Modell reicht, neu zu versuchen). -/
   | nichtZugestellt
+  /-- Noch nicht zugestellt / offen (§ 17 Abs 3 Satz 4 ZustG: Abwesenheit dauert noch an,
+      Rückkehrtag liegt noch nicht vor). -/
+  | nochNichtZugestellt
+  deriving DecidableEq, Repr
+
+/-- Abwesenheit von der Abgabestelle bei Hinterlegung (§ 17 Abs 3 Satz 4 ZustG): keine rechtserhebliche
+    Abwesenheit, fortdauernde Abwesenheit (Rückkehrtag noch offen) oder Rückkehr am Tag `t`. -/
+inductive Rueckkehr where
+  /-- Keine Abwesenheit, aufgrund derer der Empfänger nicht rechtzeitig Kenntnis erlangen konnte. -/
+  | keine
+  /-- Die Abwesenheit von der Abgabestelle dauert noch an (Rückkehrtag noch nicht eingetreten/offen). -/
+  | andauernd
+  /-- Der Empfänger ist am Tag `t` an die Abgabestelle zurückgekehrt. -/
+  | zurueckAm (t : Tag)
   deriving DecidableEq, Repr
 
 /-- Die Zustellung durch Hinterlegung (§ 17 ZustG). -/
@@ -163,10 +179,10 @@ structure Hinterlegung where
   verstaendigungOk : Bool := true
   /-- Dauer der Abholfrist in Tagen (mindestens zwei Wochen, Abs 3 Satz 1). -/
   abholfristTage : Nat := 14
-  /-- Abwesenheit von der Abgabestelle, aufgrund derer der Empfänger nicht rechtzeitig Kenntnis
-      erlangen konnte (Abs 3 Satz 4): der Tag der Rückkehr an die Abgabestelle. -/
-  rueckkehr : Option Tag := none
-  deriving Repr
+  /-- Abwesenheit von der Abgabestelle (§ 17 Abs 3 Satz 4): keine, fortdauernd oder Rückkehr am Tag `t`
+      (Pflichtfeld ohne Voreinstellung). -/
+  rueckkehr : Rueckkehr
+  deriving DecidableEq, Repr
 
 /-- Letzter Tag der Abholfrist: Der Lauf beginnt mit dem Tag, an dem das Dokument erstmals bereitgehalten
     wird (§ 17 Abs 3 Satz 2); dieser Tag zählt also mit, die zwei Wochen enden am 14. Tag. Ob das Ende
@@ -179,34 +195,44 @@ structure Hinterlegung where
 def Hinterlegung.abholfristEnde (h : Hinterlegung) : Tag := h.beginn + h.abholfristTage - 1
 
 /-- § 17 Abs 3 ZustG: Tag, an dem die Zustellung durch Hinterlegung wirksam wird. Ohne ordnungsgemäße
-    Verständigung keine Zustellung (Rechtsprechung zu Abs 2). Sonst gilt das Dokument mit dem ersten Tag
-    der Abholfrist als zugestellt; ist der Empfänger abwesend und konnte nicht rechtzeitig Kenntnis
-    erlangen, wird die Zustellung an dem der Rückkehr folgenden Tag innerhalb der Abholfrist wirksam, an
-    dem das Dokument behoben werden könnte (im Modell: kein freier Tag des Kalenders). -/
+    Verständigung keine Zustellung (Rechtsprechung zu Abs 2; feststehend schlägt offen). Sonst gilt das
+    Dokument ohne Abwesenheit mit dem ersten Tag der Abholfrist als zugestellt; dauert die Abwesenheit an,
+    ist noch nicht zugestellt (`Zustellung.nochNichtZugestellt`, offen); bei Rückkehr wird die Zustellung
+    an dem der Rückkehr folgenden Tag innerhalb der Abholfrist wirksam, an dem das Dokument behoben werden
+    könnte (im Modell: kein freier Tag des Kalenders). -/
 def zustellungHinterlegung (k : Kalender) (h : Hinterlegung) : Zustellung :=
   if h.verstaendigungOk = false then .nichtZugestellt
   else match h.rueckkehr with
-    | none => .zugestellt h.beginn
-    | some r =>
+    | .keine => .zugestellt h.beginn
+    | .andauernd => .nochNichtZugestellt
+    | .zurueckAm r =>
       let t := verschiebe k maxVerschiebung (max h.beginn (r + 1))
       if t ≤ h.abholfristEnde then .zugestellt t else .nichtZugestellt
 
 /-- Befund (§ 17 Abs 3 Satz 3): Ohne Abwesenheit gilt die Zustellung mit dem ersten Tag der Abholfrist,
     gleich wann das Dokument behoben wird. -/
 theorem hinterlegung_beginnt_am_ersten_tag (k : Kalender) (b : Tag) (n : Nat) :
-    zustellungHinterlegung k { beginn := b, abholfristTage := n } = .zugestellt b := by
+    zustellungHinterlegung k { beginn := b, abholfristTage := n, rueckkehr := .keine } = .zugestellt b := by
   simp [zustellungHinterlegung]
 
 /-- Befund (Rechtsprechung zu § 17 Abs 2): Ohne ordnungsgemäße Verständigung entfaltet die Hinterlegung
-    keine Wirkung. -/
+    keine Wirkung — auch bei fortdauernder Abwesenheit (`Rueckkehr.andauernd`). -/
 theorem hinterlegung_ohne_verstaendigung_wirkungslos (k : Kalender) (h : Hinterlegung)
     (hv : h.verstaendigungOk = false) : zustellungHinterlegung k h = .nichtZugestellt := by
   simp [zustellungHinterlegung, hv]
 
+/-- Befund (§ 17 Abs 3 Satz 4): Dauert die Abwesenheit an (`Rueckkehr.andauernd`) und liegt eine
+    ordnungsgemäße Verständigung vor, ist noch nicht zugestellt (`Zustellung.nochNichtZugestellt`, nie
+    still am Beginn der Abholfrist zugestellt). -/
+theorem hinterlegung_andauernd_noch_nicht_zugestellt (k : Kalender) (h : Hinterlegung)
+    (hv : h.verstaendigungOk = true) (ha : h.rueckkehr = .andauernd) :
+    zustellungHinterlegung k h = .nochNichtZugestellt := by
+  simp [zustellungHinterlegung, hv, ha]
+
 /-- Befund: Auch nach einer Abwesenheit wirkt die Zustellung nie vor dem Beginn der Abholfrist und nie vor
     dem Tag nach der Rückkehr. -/
 theorem rueckkehr_nie_frueher (k : Kalender) (h : Hinterlegung) (r t : Tag)
-    (hr : h.rueckkehr = some r) (hz : zustellungHinterlegung k h = .zugestellt t) :
+    (hr : h.rueckkehr = .zurueckAm r) (hz : zustellungHinterlegung k h = .zugestellt t) :
     h.beginn ≤ t ∧ r + 1 ≤ t := by
   have hb := verschiebe_nie_frueher k maxVerschiebung (max h.beginn (r + 1))
   unfold zustellungHinterlegung at hz
@@ -221,19 +247,23 @@ theorem rueckkehr_nie_frueher (k : Kalender) (h : Hinterlegung) (r t : Tag)
 
 set_option maxRecDepth 20000 in
 /-- Beispiele: Hinterlegung am Freitag 18. Dezember 2026 (Abholfrist bis 31. Dezember). Ohne Abwesenheit
-    zugestellt am 18. Dezember. Rückkehr am Dienstag 22. Dezember: zugestellt am Mittwoch 23. Dezember.
-    Rückkehr am Donnerstag 24. Dezember (freier Tag): erster behebbarer Tag ist der Montag 28. Dezember.
-    Rückkehr am Samstag 2. Jänner 2027, also nach der Abholfrist: nicht zugestellt. Ohne Verständigung nie. -/
+    zugestellt am 18. Dezember. Bei fortdauernder Abwesenheit noch nicht zugestellt (mit Verständigung)
+    bzw. nicht zugestellt (ohne Verständigung). Rückkehr am Dienstag 22. Dezember: zugestellt am Mittwoch
+    23. Dezember. Rückkehr am Donnerstag 24. Dezember (freier Tag): erster behebbarer Tag ist der Montag
+    28. Dezember. Rückkehr am Samstag 2. Jänner 2027, also nach der Abholfrist: nicht zugestellt. -/
 theorem abwesenheit_beispiele :
     let b := tagNr 2026 12 18
-    zustellungHinterlegung kalender2026 { beginn := b } = .zugestellt b ∧
-    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 22) }
-      = .zugestellt (tagNr 2026 12 23) ∧
-    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 24) }
-      = .zugestellt (tagNr 2026 12 28) ∧
-    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2027 1 2) }
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .keine } = .zugestellt b ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .andauernd } = .nochNichtZugestellt ∧
+    zustellungHinterlegung kalender2026 { beginn := b, verstaendigungOk := false, rueckkehr := .andauernd }
       = .nichtZugestellt ∧
-    zustellungHinterlegung kalender2026 { beginn := b, verstaendigungOk := false }
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .zurueckAm (tagNr 2026 12 22) }
+      = .zugestellt (tagNr 2026 12 23) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .zurueckAm (tagNr 2026 12 24) }
+      = .zugestellt (tagNr 2026 12 28) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .zurueckAm (tagNr 2027 1 2) }
+      = .nichtZugestellt ∧
+    zustellungHinterlegung kalender2026 { beginn := b, verstaendigungOk := false, rueckkehr := .keine }
       = .nichtZugestellt := by
   decide
 
@@ -247,14 +277,14 @@ set_option maxRecDepth 20000 in
     zum Vergleich. -/
 theorem abholfrist_ende_lesarten :
     let b := tagNr 2026 12 18
-    (Hinterlegung.abholfristEnde { beginn := b } = tagNr 2026 12 31) ∧
-    (Hinterlegung.abholfristEnde { beginn := b, abholfristTage := 18 } = tagNr 2027 1 4) ∧
-    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 30) }
+    (Hinterlegung.abholfristEnde { beginn := b, rueckkehr := .keine } = tagNr 2026 12 31) ∧
+    (Hinterlegung.abholfristEnde { beginn := b, abholfristTage := 18, rueckkehr := .keine } = tagNr 2027 1 4) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .zurueckAm (tagNr 2026 12 30) }
       = .zugestellt (tagNr 2026 12 31) ∧
-    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 31) }
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := .zurueckAm (tagNr 2026 12 31) }
       = .nichtZugestellt ∧
     zustellungHinterlegung kalender2026
-      { beginn := b, abholfristTage := 18, rueckkehr := some (tagNr 2026 12 31) }
+      { beginn := b, abholfristTage := 18, rueckkehr := .zurueckAm (tagNr 2026 12 31) }
       = .zugestellt (tagNr 2027 1 4) := by
   decide
 

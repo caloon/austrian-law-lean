@@ -262,6 +262,7 @@ theorem postenlauf_beispiele :
 def fristbeginnErledigung : Zustellung → Option Tag
   | .zugestellt t => some t
   | .nichtZugestellt => none
+  | .nochNichtZugestellt => none
 
 /-- Befund: Ohne Bekanntgabe kein Fristbeginn. -/
 theorem ohne_bekanntgabe_kein_fristbeginn : fristbeginnErledigung .nichtZugestellt = none := rfl
@@ -275,8 +276,8 @@ theorem zustellung_ist_fristbeginn (t : Tag) : fristbeginnErledigung (.zugestell
     am 14. Jänner 2027). Ohne Abwesenheit gilt der 4. Dezember als Zustelltag (Frist bis 4. Jänner). -/
 theorem hinterlegung_mit_abwesenheit_beispiel :
     let h : ZustG.Zustellung.Hinterlegung :=
-      { beginn := tagNr 2026 12 4, rueckkehr := some (tagNr 2026 12 12) }
-    let h0 : ZustG.Zustellung.Hinterlegung := { beginn := tagNr 2026 12 4 }
+      { beginn := tagNr 2026 12 4, rueckkehr := .zurueckAm (tagNr 2026 12 12) }
+    let h0 : ZustG.Zustellung.Hinterlegung := { beginn := tagNr 2026 12 4, rueckkehr := .keine }
     (fristbeginnErledigung (ZustG.Zustellung.zustellungHinterlegung kalender2026 h)).map
         (fun t => fristEnde kalender2026 (.monate 1) (Datum.ofTag t)) = some (tagNr 2027 1 14) ∧
     (fristbeginnErledigung (ZustG.Zustellung.zustellungHinterlegung kalender2026 h0)).map
