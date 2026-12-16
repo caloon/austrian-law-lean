@@ -121,6 +121,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 **Annahmen:**
 
+* **Dauer nach Erhöhung (§ 21c Abs 1 Satz 4):** Die ersten drei Monate je Person gelten für die erste Maßnahme; bei einer neuerlichen Vereinbarung wegen wesentlicher Erhöhung des Pflegebedarfs um mindestens eine Stufe kommen höchstens weitere drei Monate hinzu (`bezugsmonate 1 1 true 5 = 3`), insgesamt höchstens sechs je Person und je pflegebedürftiger Person. Ohne Erhöhung liest das Modell Satz 1 und 2 als drei Monate je Person insgesamt (Lesart; der Wortlaut sagt nicht ausdrücklich, ob eine neuerliche Vereinbarung ohne Erhöhung weitere Monate bis zur Grenze von drei erlaubt; das Modell erlaubt sie, bis die drei Monate verbraucht sind).
+* **Verfahrensrecht:** Über das Pflegekarenzgeld entscheidet das Bundesamt für Soziales und Behindertenwesen, das nicht zu den Sozialversicherungsträgern zählt; vor ihm gilt nach § 24 BPGG das AVG. Die Fristfunktionen dieses Moduls rechnen deshalb nach den AVG-Bausteinen ohne Parameter für das Verfahrensrecht (anders als die Module zu den Sozialversicherungsträgern).
 * **Monatliche Beträge:** Der Wortlaut des § 21c Abs 3a Satz 2 stellt das tägliche Arbeitslosengeld der monatlichen Geringfügigkeitsgrenze gegenüber, ohne eine Umrechnung zu nennen. Das Modell rechnet den Grundbetrag und die Untergrenze als Monatsbeträge in Cent und überlässt die Umrechnung dem Aufrufer.
 * **Rundung des Kinderzuschlags:** § 21c Abs 4 Satz 2 sagt „kaufmännisch gerundet auf einen Cent“; das Modell rundet auf halbe Cent auf (`kinderzuschlagTag`).
 * **Antragsfrist (§ 21d Abs 3):** Zwei Monate nach Beginn der Maßnahme enden am gleichen Tag des zweiten Folgemonats, bei freiem Tag am nächsten Werktag (§ 32 Abs 2 und § 33 Abs 2 AVG, Annahme). Am Endtag ist der Antrag noch rechtzeitig. „Bis zur Beendigung“ der Maßnahme zählt den Tag der Beendigung mit, „vor dem Ende“ in Satz 3 nicht (wörtliche Lesart).
@@ -143,6 +145,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 * @nicht-modelliert p21e/abs5: Mitwirkung der Bundesrechenzentrum GmbH als Auftragsverarbeiter; Organisationsvorschrift.
 * @nicht-modelliert p21e/abs6: Ermächtigung zur Verarbeitung personenbezogener Daten samt Aufzählung der Datenarten; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21e/abs7/satz3: Sinngemäße Anwendung der §§ 10, 11, 15, 18 Abs 4, 21, 24, 26, 27 Abs 5, 32 und 33a; Verweis auf andere Vorschriften des BPGG. Anzeige, Rückersatz und Pfändung stehen in `AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung`.
+
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 101 Mutanten, 100 gültig, 100 getötet, 0 überlebt, 1 ungültig.
+
+* **Überlebende:** Keine.
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** `pflegeteilzeitTagesbetrag` (Listenzugriff): von Hand geprüft, `getLast?` statt `head?` bricht `pflegeteilzeitTagesbetrag_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -174,14 +184,16 @@ structure Anspruchslage where
 @key p21d/abs2/z4 -/
 def gebuehrtDemGrundeNach (a : Anspruchslage) : Bool := a.massnahme && a.vorversichertDreiMonate && a.pflegeUeberwiegendErklaert
 
-/-- **§ 21c Abs 1 Satz 1 bis 4:** Wie viele Monate gebühren noch? Je Person höchstens drei Monate, nach wesentlicher Erhöhung des Pflegebedarfs um mindestens eine Pflegegeldstufe
-höchstens sechs Monate je Person, insgesamt höchstens sechs Monate je zu betreuender pflegebedürftiger Person. `beantragt` ist die Dauer der Maßnahme in Monaten.
+/-- **§ 21c Abs 1 Satz 1 bis 4:** Wie viele Monate gebühren noch? Die erste Maßnahme einer Person gebührt höchstens drei Monate (Satz 1 und 2). Bei einer neuerlichen Vereinbarung wegen einer
+wesentlichen Erhöhung des Pflegebedarfs um mindestens eine Pflegegeldstufe gebühren höchstens weitere drei Monate (Satz 4); ohne Erhöhung bleibt es bei den drei Monaten je Person insgesamt (Lesart,
+siehe Annahmen). Je Person gelten höchstens sechs Monate und je zu betreuender pflegebedürftiger Person insgesamt höchstens sechs Monate (Satz 3 und 4). `beantragt` ist die Dauer der Maßnahme in Monaten.
 @key p21c/abs1/satz1
 @key p21c/abs1/satz2
 @key p21c/abs1/satz3
 @key p21c/abs1/satz4 -/
 def bezugsmonate (bisherDiesePerson bisherInsgesamt : Nat) (erhoehungUmStufe : Bool) (beantragt : Nat) : Nat :=
-  min beantragt (min ((if erhoehungUmStufe then 6 else 3) - bisherDiesePerson) (6 - bisherInsgesamt))
+  let folgezeitraum := if bisherDiesePerson = 0 || erhoehungUmStufe then 3 else 3 - bisherDiesePerson
+  min beantragt (min folgezeitraum (min (6 - bisherDiesePerson) (6 - bisherInsgesamt)))
 
 /-- **§ 21c Abs 3b:** Bei Begleitung von Kindern bei Rehabilitationsaufenthalt gebührt das Pflegekarenzgeld höchstens vier Wochen (28 Tage) je Kalenderjahr.
 @key p21c/abs3b/s1
@@ -191,14 +203,15 @@ def bezugsmonate (bisherDiesePerson bisherInsgesamt : Nat) (erhoehungUmStufe : B
 @key p21c/abs3b/z3 -/
 def rehaBegleitungTage (bisherImKalenderjahr beantragt : Nat) : Nat := min beantragt (28 - bisherImKalenderjahr)
 
-/-- **§ 21c Abs 3:** Bei Familienhospizkarenz gebührt das Pflegekarenzgeld für die Dauer der Familienhospizkarenz; eine Höchstdauer in Monaten nennt der Wortlaut nicht.
+/-- **§ 21c Abs 3:** Bei Familienhospizkarenz gebührt das Pflegekarenzgeld für die Dauer der Familienhospizkarenz; eine Höchstdauer in Monaten nennt der Wortlaut nicht. Die Dauer in Tagen zählt
+Beginn- und Endtag mit (Annahme; endet die Karenz vor ihrem Beginn, ist sie null).
 @key p21c/abs3/satz1
 @key p21c/abs3/z1
 @key p21c/abs3/z2
 @key p21c/abs3/z3
 @key p21c/abs3/z4
 @key p21c/abs3/s1/satz1 -/
-def dauerFamilienhospizkarenz (dauerDerKarenz : Nat) : Nat := dauerDerKarenz
+def dauerFamilienhospizkarenz (beginn ende : Tag) : Nat := if ende < beginn then 0 else ende - beginn + 1
 
 /-! ## Höhe (§ 21c Abs 2, 3a und 4) -/
 
@@ -212,9 +225,9 @@ def grundbetrag (algGrundbetrag geringfuegigkeitsgrenze herabsetzungProzent : Na
   max algGrundbetrag (geringfuegigkeitsgrenze * herabsetzungProzent / 100)
 
 /-- **§ 21c Abs 2 Satz 5:** Das für den ersten Monat der Pflegeteilzeit ermittelte tägliche Pflegekarenzgeld gilt für die gesamte Dauer; spätere Monatswerte ändern nichts
-(Liste der monatlich ermittelten Tagesbeträge, leer: 0).
+(Liste der monatlich ermittelten Tagesbeträge; leer: `none`, kein Wert).
 @key p21c/abs2/satz5 -/
-def pflegeteilzeitTagesbetrag (ermittelteTagesbetraegeJeMonat : List Nat) : Nat := ermittelteTagesbetraegeJeMonat.headD 0
+def pflegeteilzeitTagesbetrag (ermittelteTagesbetraegeJeMonat : List Nat) : Option Nat := ermittelteTagesbetraegeJeMonat.head?
 
 /-- **§ 21c Abs 3a:** Wer sich nach § 32 Abs 1 AlVG vom Bezug abgemeldet hat, bekommt (abweichend von Abs 2 Satz 2 und Abs 4) das Arbeitslosengeld oder die Notstandshilfe, die vor Antritt bezogen
 wurde oder gebühren würde, mindestens die Geringfügigkeitsgrenze (beide Werte in derselben Einheit; der Wortlaut vergleicht ein tägliches mit einem monatlichen Maß, siehe Annahmen).
@@ -307,14 +320,15 @@ def vorzeitigBeendetAm (wegfall : Tag) : Tag := wegfall + 14
 @key p21e/abs3 -/
 def zuViel (ausbezahlt gebuehrend : Nat) : Nat := ausbezahlt - gebuehrend
 
-/-- **§ 21e Abs 7 Satz 1:** Für Zeiträume, in denen Pflegekarenzgeld gebührt, sind Zuwendungen nach § 21a nicht möglich.
+/-- **§ 21e Abs 7 Satz 1:** Für Zeiträume, in denen Pflegekarenzgeld gebührt, sind Zuwendungen nach § 21a nicht möglich. `true` heißt nur: nicht durch diese Vorschrift ausgeschlossen; die übrigen Voraussetzungen
+prüft `AustrianLawLean.BPGG.SachleistungenZuwendungen.zuwendung21a`.
 @key p21e/abs7/satz1 -/
-def zuwendung21aMoeglich (pflegekarenzgeldGebuehrt : Bool) : Bool := !pflegekarenzgeldGebuehrt
+def zuwendung21aNichtAusgeschlossen (pflegekarenzgeldGebuehrt : Bool) : Bool := !pflegekarenzgeldGebuehrt
 
 /-- **§ 21e Abs 7 Satz 2:** Wer Pflegekarenz oder Pflegeteilzeit vereinbart oder in Anspruch genommen hat, bezieht für diese Dauer keine Zuwendung nach § 21b, wenn der
 zu betreuende Angehörige eine 24-Stunden-Betreuung in Anspruch nimmt, für die für denselben Zeitraum eine Förderung nach § 21b gewährt wird.
 @key p21e/abs7/satz2 -/
-def zuwendung21bMoeglich (karenzOderTeilzeit betreuungMitFoerderung : Bool) : Bool := !(karenzOderTeilzeit && betreuungMitFoerderung)
+def zuwendung21bNichtAusgeschlossen (karenzOderTeilzeit betreuungMitFoerderung : Bool) : Bool := !(karenzOderTeilzeit && betreuungMitFoerderung)
 
 /-! ## Auflösung des Arbeitsverhältnisses (§ 21f) -/
 
@@ -355,13 +369,22 @@ theorem gebuehrtDemGrundeNach_beispiele :
 theorem bezugsmonate_beispiele :
     bezugsmonate 0 0 false 3 = 3 ∧ bezugsmonate 0 0 false 5 = 3 ∧ bezugsmonate 3 3 false 2 = 0 ∧
     bezugsmonate 3 3 true 5 = 3 ∧ bezugsmonate 3 3 true 2 = 2 ∧ bezugsmonate 0 4 false 3 = 2 ∧
-    bezugsmonate 0 6 false 3 = 0 ∧ bezugsmonate 3 6 true 3 = 0 ∧ bezugsmonate 2 2 false 3 = 1 := by
+    bezugsmonate 0 6 false 3 = 0 ∧ bezugsmonate 3 6 true 3 = 0 ∧ bezugsmonate 2 2 false 3 = 1 ∧
+    bezugsmonate 1 1 true 5 = 3 ∧ bezugsmonate 0 0 true 6 = 3 ∧ bezugsmonate 1 1 false 5 = 2 ∧ bezugsmonate 4 4 true 5 = 2 ∧ bezugsmonate 5 5 true 3 = 1 ∧
+    bezugsmonate 3 3 true 3 = 3 ∧ bezugsmonate 0 0 true 0 = 0 := by
   decide
+
+/-- Auch nach Erhöhung gebühren in einem Zeitraum höchstens drei weitere Monate. -/
+theorem bezugsmonate_hoechstens_drei (p i : Nat) (e : Bool) (b : Nat) : bezugsmonate p i e b ≤ 3 := by
+  unfold bezugsmonate
+  simp only []
+  split <;> omega
 
 /-- Je Person und je pflegebedürftiger Person nie mehr als sechs Monate (bei bisher höchstens sechs Monaten). -/
 theorem bezugsmonate_hoechstens_sechs (p i : Nat) (e : Bool) (b : Nat) (hp : p ≤ 6) (hi : i ≤ 6) :
     p + bezugsmonate p i e b ≤ 6 ∧ i + bezugsmonate p i e b ≤ 6 := by
   unfold bezugsmonate
+  simp only []
   split <;> omega
 
 /-- Rehabilitationsbegleitung: höchstens 28 Tage je Kalenderjahr. -/
@@ -369,8 +392,9 @@ theorem rehaBegleitungTage_beispiele :
     rehaBegleitungTage 0 10 = 10 ∧ rehaBegleitungTage 0 40 = 28 ∧ rehaBegleitungTage 20 10 = 8 ∧ rehaBegleitungTage 28 1 = 0 := by
   decide
 
-/-- Die Dauer der Familienhospizkarenz ist die Dauer der Karenz selbst. -/
-theorem dauerFamilienhospizkarenz_beispiel : dauerFamilienhospizkarenz 5 = 5 ∧ dauerFamilienhospizkarenz 0 = 0 := by
+/-- Die Dauer der Familienhospizkarenz in Tagen: Beginn- und Endtag zählen mit. -/
+theorem dauerFamilienhospizkarenz_beispiel :
+    dauerFamilienhospizkarenz 10 10 = 1 ∧ dauerFamilienhospizkarenz 10 14 = 5 ∧ dauerFamilienhospizkarenz 10 9 = 0 ∧ dauerFamilienhospizkarenz 0 0 = 1 := by
   decide
 
 /-- Grundbetrag: Liegt das Arbeitslosengeld über der Untergrenze, bleibt es; darunter gilt die Untergrenze (Geringfügigkeitsgrenze, 100 Prozent bei Pflegekarenz); bei Pflegeteilzeit
@@ -380,9 +404,9 @@ theorem grundbetrag_beispiele :
     grundbetrag 20000 55110 50 = 27555 ∧ grundbetrag 0 55110 100 = 55110 ∧ grundbetrag 0 55110 0 = 0 := by
   decide
 
-/-- Nur der erste Monat der Pflegeteilzeit zählt; ohne Monatswerte ist der Betrag null. Abgemeldete bekommen das Arbeitslosengeld, mindestens die Untergrenze. -/
+/-- Nur der erste Monat der Pflegeteilzeit zählt; ohne Monatswerte gibt es keinen Betrag (`none`, nicht null). Abgemeldete bekommen das Arbeitslosengeld, mindestens die Untergrenze. -/
 theorem pflegeteilzeitTagesbetrag_beispiele :
-    pflegeteilzeitTagesbetrag [1500, 1800, 900] = 1500 ∧ pflegeteilzeitTagesbetrag [] = 0 ∧
+    pflegeteilzeitTagesbetrag [1500, 1800, 900] = some 1500 ∧ pflegeteilzeitTagesbetrag [] = none ∧ pflegeteilzeitTagesbetrag [0, 5] = some 0 ∧
     betragAbgemeldet 100000 55110 = 100000 ∧ betragAbgemeldet 30000 55110 = 55110 ∧ betragAbgemeldet 55110 55110 = 55110 := by
   decide
 
@@ -446,9 +470,9 @@ theorem vorzeitigBeendet_beispiele :
 
 /-- Zuwendungen nach § 21a sind für Zeiträume mit Pflegekarenzgeld ausgeschlossen; nach § 21b nur bei Förderung derselben Betreuung. -/
 theorem zuwendungen_ausgeschlossen :
-    zuwendung21aMoeglich true = false ∧ zuwendung21aMoeglich false = true ∧
-    zuwendung21bMoeglich true true = false ∧ zuwendung21bMoeglich true false = true ∧ zuwendung21bMoeglich false true = true ∧
-    zuwendung21bMoeglich false false = true := by
+    zuwendung21aNichtAusgeschlossen true = false ∧ zuwendung21aNichtAusgeschlossen false = true ∧
+    zuwendung21bNichtAusgeschlossen true true = false ∧ zuwendung21bNichtAusgeschlossen true false = true ∧ zuwendung21bNichtAusgeschlossen false true = true ∧
+    zuwendung21bNichtAusgeschlossen false false = true := by
   decide
 
 /-- Auflösung durch den Arbeitgeber: Anspruch bis zum vereinbarten Ende; sonst bis zum Ende des Arbeitsverhältnisses; bei Pflegeteilzeit und Auflösung durch den Arbeitgeber voll. -/

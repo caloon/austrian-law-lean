@@ -57,7 +57,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: § 22 (10 Treffer), § 23 (0), § 24 (0), § 25 (2). Nicht abgefragt: VwGH und VfGH. Übernommen sind die Rechtssätze, die die Zuständigkeit und die Wiederholungsanträge betreffen. Gesichtet und nicht übernommen: sechs Rechtssätze zur Einstufung (Rollstuhl, Paragraf 8 der Einstufungsverordnung; RS0106390, RS0107432, RS0106389), zum Kostenersatz im Gerichtsverfahren (RW0000383), zur Eintrittslegitimation der Sonderrechtsnachfolger (RS0112043, RS0112042) und zur Übergangsregelung der Novelle 1995 (RS0106701); sie betreffen andere Fragen als die modellierten Vorschriften. Rechtssätze im Wortlaut:
 * § 22, OGH **RS0110818** (`ECLI:AT:OGH0002:1998:RS0110818`, 10ObS343/98h; 10ObS321/99z; 10ObS368/99m; 10ObS173/06y; 2006-12-19): »Bezog der Pflegebedürftige zunächst Pflegegeld nach dem Landespflegegeldgesetz (hier: Kläger gehörte dem Personenkreis des § 3 Abs 1 Z 3 lit a WPGG an) und erhielt er danach eine Pension nach dem ASVG (hier: Invaliditätspension), so ist er seither dem anspruchsberechtigten Personenkreis nach § 3 Abs 1 Z 1 lit a BPGG zugehörig, sodaß sich die Anspruchsvoraussetzungen für die Gewährung von Pflegegeld nicht mehr nach dem Landespflegegeldgesetz, sondern ausschließlich nach dem BPGG richten. Der Pflegegeldansprecher hat den Anspruch auf diese Landesleistung - mangels Zugehörigkeit zum anspruchsberechtigten Personenkreis nach dem bisher maßgeblichen Landespflegegeldgesetz und Übertritt zum BPGG - verloren. Beim Anspruch nach dem BPGG handelt es sich um einen durch die Gewährung einer bundesgesetzlichen Grundleistung nach dem ASVG neu entstandenen, selbständigen Anspruch, der vom Sozialversicherungsträger und damit neuen Entscheidungsträger nach § 22 Abs 1 Z 1 BPGG aufgrund des von ihm erhobenen Sachverhaltes und der für ihn maßgeblichen Rechtslage neu zu prüfen und zu beurteilen ist.« Einordnung: Wer nach einer Landesleistung eine Pension nach dem ASVG erhält, gehört zum Personenkreis der Z 1 des § 3 Abs 1; der Anspruch nach dem BPGG ist neu zu prüfen. Das Modell führt den Personenkreis nur als Zuordnung (`Kreis22`, `traeger`) und prüft keinen Übergang von Landes- zu Bundespflegegeld.
-* § 22, OGH **RS0106708** (`ECLI:AT:OGH0002:1996:RS0106708`, 10ObS2207/96y; 1996-08-20): »§ 66 Abs 1 ASGG stellt klar, daß jene Bestimmungen dieses Gesetzes, die sich auf Versicherungsträger beziehen, auch auf alle Entscheidungsträger anzuwenden sind. Für Pflegegelder, die als Annex zu dienstrechtlichen Ruhegenüssen oder Versorgungsgenüssen gebühren, ist nach § 22 Abs 1 Z 3 BPGG in erster Linie das Bundesrechenamt zuständig. Damit wird diesem Entscheidungsträger gleichsam die Parteifähigkeit für das gerichtliche Pflegegeld-Verfahren zuerkannt.« Einordnung: Der Rechtssatz nennt noch das Bundesrechenamt für Ruhe- und Versorgungsgenüsse; § 22 Abs 1 Z 3 nennt heute die Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau (`Traeger.bvaebZ3`). Die Aussage über die Parteifähigkeit aller Entscheidungsträger im gerichtlichen Verfahren ist verfahrensrechtlich und nicht modelliert.
+* § 22, OGH **RS0106708** (`ECLI:AT:OGH0002:1996:RS0106708`, 10ObS2207/96y; 1996-08-20): »§ 66 Abs 1 ASGG stellt klar, daß jene Bestimmungen dieses Gesetzes, die sich auf Versicherungsträger beziehen, auch auf alle Entscheidungsträger anzuwenden sind. Für Pflegegelder, die als Annex zu dienstrechtlichen Ruhegenüssen oder Versorgungsgenüssen gebühren, ist nach § 22 Abs 1 Z 3 BPGG in erster Linie das Bundesrechenamt zuständig. Damit wird diesem Entscheidungsträger gleichsam die Parteifähigkeit für das gerichtliche Pflegegeld-Verfahren zuerkannt.« Einordnung: Der Rechtssatz nennt noch das Bundesrechenamt für Ruhe- und Versorgungsgenüsse; § 22 Abs 1 Z 3 nennt heute die Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau (`Traeger.bvaeb`). Die Aussage über die Parteifähigkeit aller Entscheidungsträger im gerichtlichen Verfahren ist verfahrensrechtlich und nicht modelliert.
 * § 25, OGH **RS0112454** (`ECLI:AT:OGH0002:1999:RS0112454`, 10ObS181/99m; 1999-09-14): »Eine Zurückweisung von Anträgen nach § 25 Abs 2 BPGG hängt von zwei Voraussetzungen ab. Zum einen darf seit der Rechtskraft der letzten Entscheidung noch kein Jahr verstrichen sein. Weiters ist Voraussetzung, daß im Antrag keine wesentliche Änderung der Anspruchsvoraussetzungen glaubhaft bescheinigt wird. Als wesentliche Änderung sind vor allem auch solche Umstände anzusehen, die - bejahendenfalls - die Gewährung einer höheren Pflegegeldstufe erforderlich machten. Es bedarf keiner allmonatlichen (oder gar in noch kürzeren Abständen vorzunehmenden) Neubemessung. Ob eine Änderung des körperlichen und geistigen Zustandes und welche Änderung eingetreten ist, stellt eine von den Tatsacheninstanzen zu beantwortende Tatfrage dar.« Einordnung: Der Rechtssatz nennt noch § 25 Abs 2; die Regel steht heute in Abs 4. Das Modell folgt ihr: zwei Voraussetzungen (weniger als ein Jahr seit Rechtskraft; keine glaubhaft bescheinigte wesentliche Änderung), wobei eine höhere Pflegegeldstufe als wesentliche Änderung zählt (`zurueckzuweisen`).
 
 ## Spannungen
@@ -72,7 +72,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 ## Befunde
 
 * **Zuständigkeit je Personenkreis (`traeger_beispiele`):** Die Allgemeine Unfallversicherungsanstalt entscheidet nach § 22 nicht selbst: Wo sie für die Vollrente zuständig wäre (Z 1 Vollrente, Z 2), entscheidet die Pensionsversicherungsanstalt; der Personenkreis des § 3a gehört wie Z 5, 6, 8 und 10 zur Pensionsversicherungsanstalt.
-* **Z 4 lit j und l (`traeger_beispiele`):** Dieselbe Anstalt wie bei den übrigen Bezügern nach Z 4 und Z 9, aber getrennte Nennung in § 22 Abs 1 Z 3 und Z 4, weil der Kostenersatz anders läuft (§ 23 Abs 3 bis 3d); das Modell trennt sie deshalb (`Traeger.bvaebZ4`).
+* **Z 4 lit j und l (`traeger_beispiele`):** Dieselbe Anstalt wie bei den übrigen Bezügern nach Z 4 und Z 9; § 22 Abs 1 nennt Z 3 und Z 4 getrennt, weil der Kostenersatz anders läuft (§ 23 Abs 3 bis 3d). Das Modell führt sie als einen Entscheidungsträger (`Traeger.bvaeb`) und trennt nur die Personenkreise (`Kreis22.z4aik`, `Kreis22.z4jl`).
 * **Wiederholungsantrag am Jahrestag (`zurueckzuweisen_beispiele`):** Am Tag, der dem Rechtskrafttag nach einem Jahr entspricht, ist das Jahr noch nicht verstrichen; erst am folgenden Tag ist ein neuer Antrag zulässig.
 * **Stille des Gesetzes (`antragsberechtigt_beispiele`):** Familienmitglieder ohne Vollmacht dürfen nur Anträge auf Zuerkennung oder Erhöhung stellen; für andere Anträge sagt § 25 nichts, das Modell liefert `offen`.
 
@@ -100,7 +100,14 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 * @nicht-modelliert p23/abs3d: Kein Anspruch der ÖBB-Holding gegen den Bund; Finanzierung.
 * @nicht-modelliert p23/abs4: Monatliche Bevorschussung des Kostenersatzes durch den Bund nach Kassenlage; Finanzierung.
 * @nicht-modelliert p23/abs5: Kostenersatz an die Pensionsversicherungsanstalt und die Versicherungsanstalt für bestimmte Bezieher und Bevorschussung; Finanzierung.
-* @nicht-modelliert p24/t1: Verweis auf §§ 354, 358 bis 361, 362a bis 367 ASVG und auf das AVG mit Ausnahme von § 45 Abs 3 und § 68 Abs 2; die Verfahrensvorschriften stehen an ihrer Stelle, die Fristrechnung im AVG verwenden die anderen Module als Annahme.
+
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 38 Mutanten, 36 gültig, 36 getötet, 0 überlebt, 2 ungültig.
+
+* **Überlebende:** Keine.
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** Keine.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -140,10 +147,9 @@ inductive Traeger where
   | unfallversicherung
   /-- Die Pensionsversicherungsanstalt (Z 1 und Z 2 im Bereich der Allgemeinen Unfallversicherungsanstalt sowie Z 5). -/
   | pensionsversicherungsanstalt
-  /-- Die Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau (Z 3). -/
-  | bvaebZ3
-  /-- Die Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau (Z 4). -/
-  | bvaebZ4
+  /-- Die Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau (Z 3 und Z 4; beide Ziffern nennen dieselbe Anstalt, sie unterscheiden sich nur im Kostenersatz nach § 23 Abs 3 bis 3d,
+  der nicht modelliert ist). -/
+  | bvaeb
   deriving DecidableEq, Repr
 
 /-- **§ 22 Abs 1:** Der zuständige Entscheidungsträger je Personenkreis.
@@ -159,10 +165,41 @@ def traeger : Kreis22 → Traeger
   | .z1eg => .pensionsversicherungsanstalt
   | .z2z3 false => .unfallversicherung
   | .z2z3 true => .pensionsversicherungsanstalt
-  | .z4aik => .bvaebZ3
-  | .z4jl => .bvaebZ4
+  | .z4aik => .bvaeb
+  | .z4jl => .bvaeb
   | .z5z6z8z10 => .pensionsversicherungsanstalt
   | .p3a => .pensionsversicherungsanstalt
+
+/-! ## Verfahrensrecht (§ 24) -/
+
+/-- Das anzuwendende Verfahrensrecht nach § 24: vor den Sozialversicherungsträgern die genannten Bestimmungen des ASVG, vor den übrigen Entscheidungsträgern das AVG
+(ohne § 45 Abs 3 und § 68 Abs 2 AVG).
+@key p24/t1 -/
+inductive Verfahren where
+  /-- §§ 354, 358 bis 361, 362a bis 367 ASVG. -/
+  | asvg
+  /-- AVG mit Ausnahme von § 45 Abs 3 und § 68 Abs 2. -/
+  | avg
+  deriving DecidableEq, Repr
+
+/-- Die Entscheidungsträger des § 22 Abs 1 sind Sozialversicherungsträger (Leistungsträger, Unfallversicherungsträger, Pensionsversicherungsanstalt, Versicherungsanstalt öffentlich Bediensteter,
+Eisenbahnen und Bergbau); das AVG gilt damit nur vor den übrigen Entscheidungsträgern (Übertragung nach § 22 Abs 3 und das Bundesamt für Soziales und Behindertenwesen in §§ 21d, 21e). -/
+def istSozialversicherungstraeger : Traeger → Bool
+  | .leistungstraeger => true
+  | .unfallversicherung => true
+  | .pensionsversicherungsanstalt => true
+  | .bvaeb => true
+
+/-- **§ 24:** Das Verfahrensrecht je Art des Entscheidungsträgers.
+@key p24/t1 -/
+def verfahrenFuer (sozialversicherungstraeger : Bool) : Verfahren := if sozialversicherungstraeger then .asvg else .avg
+
+/-- Das Ergebnis einer Fristrechnung nach dem Verfahrensrecht: Im AVG-Zweig der Tag nach den Bausteinen von `AustrianLawLean.AVG.Fristen` (§ 32, § 33 Abs 2 AVG); im ASVG-Zweig `none` (offen),
+solange die Fristregeln der §§ 354, 358 bis 361, 362a bis 367 ASVG nicht gelesen sind. -/
+def nachVerfahren {α : Type} (v : Verfahren) (avgErgebnis : α) : Option α :=
+  match v with
+  | .avg => some avgErgebnis
+  | .asvg => none
 
 /-! ## Antragstellung (§ 25 Abs 1 bis 3) -/
 
@@ -260,8 +297,18 @@ Z 4 und 9 die Versicherungsanstalt öffentlich Bediensteter (getrennt nach lit j
 theorem traeger_beispiele :
     traeger (.z1ab false) = .leistungstraeger ∧ traeger (.z1ab true) = .pensionsversicherungsanstalt ∧ traeger .z1eg = .pensionsversicherungsanstalt ∧
     traeger (.z2z3 false) = .unfallversicherung ∧ traeger (.z2z3 true) = .pensionsversicherungsanstalt ∧
-    traeger .z4aik = .bvaebZ3 ∧ traeger .z4jl = .bvaebZ4 ∧ traeger .z5z6z8z10 = .pensionsversicherungsanstalt ∧ traeger .p3a = .pensionsversicherungsanstalt := by
+    traeger .z4aik = .bvaeb ∧ traeger .z4jl = .bvaeb ∧ traeger .z5z6z8z10 = .pensionsversicherungsanstalt ∧ traeger .p3a = .pensionsversicherungsanstalt := by
   decide
+
+/-- Das Verfahrensrecht: vor den Sozialversicherungsträgern ASVG, sonst AVG; jeder Entscheidungsträger des § 22 Abs 1 ist ein Sozialversicherungsträger; AVG-Fristergebnisse gibt es nur im AVG-Zweig. -/
+theorem verfahren_beispiele :
+    verfahrenFuer true = .asvg ∧ verfahrenFuer false = .avg ∧
+    (∀ k, verfahrenFuer (istSozialversicherungstraeger (traeger k)) = .asvg) ∧
+    nachVerfahren .avg 5 = some 5 ∧ nachVerfahren .asvg 5 = none := by
+  refine ⟨rfl, rfl, ?_, rfl, rfl⟩
+  intro k
+  have h : ∀ t, istSozialversicherungstraeger t = true := by intro t; cases t <;> rfl
+  simp [h, verfahrenFuer]
 
 /-- Ohne Antrag nur bei amtswegiger Einleitung durch den Unfallversicherungsträger. -/
 theorem antragNoetig_beispiele : antragNoetig .amtswegigUnfallversicherung = false ∧ antragNoetig .sonstige = true := by

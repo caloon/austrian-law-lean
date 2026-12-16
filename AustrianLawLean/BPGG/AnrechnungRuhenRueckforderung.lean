@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
@@ -107,7 +108,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt. Nach R
 
 **Annahmen:**
 
-* **Fristrechnung (§ 10, § 12 Abs 5):** Das BPGG nennt keine Berechnung. Für die Entscheidungsträger, die kein Sozialversicherungsträger sind, gilt nach § 24 BPGG das AVG; für die Sozialversicherungsträger gelten stattdessen §§ 354, 358 bis 361, 362a bis 367 ASVG, ohne das AVG. Das Modell rechnet nach den AVG-Bausteinen (Wochen: gleicher Wochentag, Monate: gleicher Tag des Monats, danach Verschiebung nach § 33 Abs 2 AVG). Ob die Regeln des ASVG für die Pflichten nach § 10 und die Antragsfrist des § 12 Abs 5 dasselbe ergeben, ist nicht geprüft; die Berechnung gilt hier als Annahme. Der Kalender ist ein Parameter. Die Anzeige gilt als rechtzeitig, wenn sie spätestens am Endtag zur Post gegeben wird oder einlangt (`rechtzeitigMitPostlauf`).
+* **Fristrechnung (§ 10, § 12 Abs 5):** Das BPGG nennt keine Berechnung. Nach § 24 BPGG gilt vor den Sozialversicherungsträgern das ASVG (§§ 354, 358 bis 361, 362a bis 367) und nur vor den übrigen Entscheidungsträgern das AVG. Alle Entscheidungsträger des § 22 Abs 1 sind Sozialversicherungsträger, das ASVG ist also der Regelfall (`Entscheidungstraeger.istSozialversicherungstraeger`). Die Fristfunktionen haben deshalb einen Parameter für das Verfahrensrecht: Im AVG-Zweig rechnen sie nach den AVG-Bausteinen (Wochen: gleicher Wochentag, Monate: gleicher Tag des Monats, danach Verschiebung nach § 33 Abs 2 AVG, Postlaufregel § 33 Abs 3 AVG); im ASVG-Zweig ist das Ergebnis `none` (offen), weil die Fristregeln der ASVG-Normen nicht gelesen sind. Dass die AVG-Rechnung am 24. Dezember (nach § 33 Abs 2 AVG frei) und beim Postlauf vom ASVG-Ergebnis abweichen kann, ist nicht geprüft; ob die Fristen verfahrensrechtlich oder materiell-rechtlich sind, ebenfalls nicht. Der Kalender ist ein Parameter.
 * **Rückersatz (§ 11 Abs 2 Satz 1):** Der Wortlaut beschränkt den Ersatz auf Pflegegelder, die für einen Zeitraum von höchstens drei Jahren vor dem Ersten des Monats der Kenntnis geleistet wurden. Das Modell liest das als rückwärtige Grenze (36 Monate vor dem Monat der Kenntnis); Leistungen für den Monat der Kenntnis und die Zeit danach sind nicht ausgeschlossen.
 * **Stationärer Aufenthalt (§ 12 Abs 1 Z 1 und Abs 3 Z 1):** „Ab dem Tag, der auf die Aufnahme folgt“ ist wörtlich übernommen; der Entlassungstag ist nicht geregelt. Die drei Monate der Weiterleistung zählen als volle Monate des Aufenthalts.
 * **Aliquotierung (§ 12 Abs 4 Satz 1):** Der Monat hat 30 Tage; wie auf den Cent gerundet wird, steht nicht im Gesetz. Das Modell rundet ab (Ganzzahldivision), der Rest bleibt unter einem Cent (`aliquot_rest`).
@@ -117,14 +118,21 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt. Nach R
 ## Nicht modelliert
 
 * @nicht-modelliert p11/abs2/satz2: Verweis auf § 107 Abs 2 ASVG für das Aufrechnungs- und Rückforderungsrecht; die Vorschrift gehört dem ASVG und ist nicht Gegenstand dieses Pakets.
-* @nicht-modelliert p11/abs5: Bewilligung von Raten oder Stundung, wenn die sofortige Hereinbringung nach den wirtschaftlichen Verhältnissen nicht möglich oder unbillig ist, samt Satz 2 (keine Stundungszinsen). Ermessen und Billigkeit ohne Rechenregel; das Ergebnis hängt von der Beurteilung im Einzelfall ab.
+* @nicht-modelliert p11/abs5/satz2: Stundungszinsen sind nicht vorzuschreiben; das Modell kennt keine Zinsberechnung, das Verbot hat deshalb keine Rechenregel.
 * @nicht-modelliert p11/abs6: Absehen von der Hereinbringung bei besonderer Härte oder unverhältnismäßigen Kosten (Ermessen des Entscheidungsträgers).
 * @nicht-modelliert p12/abs2: Meldepflicht der Kranken- und Unfallversicherungsträger, Krankenfürsorgeanstalten und Landesgesundheitsfonds an den Entscheidungsträger; Organisationspflicht Dritter ohne Rechenregel für die Ansprüche.
-* @nicht-modelliert p12/abs3/z2: Weiterleistung in Höhe der Beitragshöhe für die Weiter- oder Selbstversicherung der Pflegeperson; die Beiträge richten sich nach ASVG, GSVG, FSVG und BSVG, nicht nach dem BPGG.
 * @nicht-modelliert p12/abs3/z1/lita: Art der nachgewiesenen pflegebedingten Aufwendungen (Dienstverhältnis nach ASVG); der Modellparameter `nachgewiesen` trägt den Betrag, welche Aufwendungen nachweisfähig sind, ist eine Tatsachenfrage.
 * @nicht-modelliert p12/abs3/z1/litb: Art der nachgewiesenen Aufwendungen (Tatbestand nach § 2 Abs 1 Z 4 GSVG), siehe lit a.
 * @nicht-modelliert p12/abs3/z1/litc: Art der nachgewiesenen Aufwendungen (vertragliches Betreuungsverhältnis nach HBeG oder § 159 GewO 1994), siehe lit a.
 * @nicht-modelliert p13/abs1/s1/satz2: Pflicht der Kostenträger, den Entscheidungsträger von Amts wegen unverzüglich zu verständigen; Pflicht Dritter ohne Rechenregel. Die Verständigung ist als Tatsache der Beginn des Anspruchsübergangs (§ 13 Abs 2, `uebergangBeginnMonat`).
+
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 136 Mutanten, 124 gültig, 120 getötet, 4 überlebt, 12 ungültig.
+
+* **Überlebende:** Vier Überlebende, gleichwertig: Drei Änderungen des Versatzes in `monatNr` (der Monatszähler kommt nur in Differenzen und Vergleichen mit anderen `monatNr`-Werten vor, ein Versatz verschiebt alle Werte gleich) und ein vertauschtes Argument bei `Wertung.und`/`oder` (kommutativ).
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** `ratenZuBewilligen` und `ersatzpflichtNachTod` hat das Werkzeug nicht erreicht (Negation und Vergleich ohne gültigen Mutanten); von Hand geprüft: `ratenZuBewilligen` ohne `nicht` bricht `ratenZuBewilligen_beispiele`, `ersatzpflichtNachTod` mit `le` statt `lt` bricht `ersatzpflichtNachTod_beispiele`. Dort ist `ersatzpflichtNachTod_beispiele` deshalb als Satz ohne brechenden Mutanten gemeldet, aber durch den Handmutanten gedeckt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -132,6 +140,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender fristEndeWochen fristEndeMonate rechtzeitigMitPostlauf kalender2026 tagNr)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)
 open AustrianLawLean.BPGG.Pflegegeld (Betraege Stufe betrag betraege2026)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
@@ -189,12 +198,13 @@ def zuUnrechtVorschuss (gebuehrend vorschuss : Nat) : Nat := vorschuss - gebuehr
 /-! ## Anzeigepflicht (§ 10) -/
 
 /-- **§ 10:** Die Anzeige einer bekannten Veränderung ist binnen vier Wochen fällig; die Frist beginnt mit dem Tag der Kenntnis, endet am gleichen
-Wochentag vier Wochen später und verschiebt sich bei freiem Tag auf den nächsten Werktag (§ 32 Abs 2 und § 33 Abs 2 AVG, Annahme).
+Wochentag vier Wochen später und verschiebt sich bei freiem Tag auf den nächsten Werktag (§ 32 Abs 2 und § 33 Abs 2 AVG) nur im AVG-Zweig des § 24; im ASVG-Zweig ist das Ergebnis offen (`none`).
 @key p10/t1 -/
-def anzeigeEnde (k : Kalender) (kenntnis : Tag) : Tag := fristEndeWochen k kenntnis 4
+def anzeigeEnde (v : Verfahren) (k : Kalender) (kenntnis : Tag) : Option Tag := nachVerfahren v (fristEndeWochen k kenntnis 4)
 
 /-- Die Anzeige ist rechtzeitig, wenn sie spätestens am Endtag zur Post gegeben wird (Annahme: Postlauf nicht eingerechnet). -/
-def anzeigeRechtzeitig (k : Kalender) (kenntnis uebergabe : Tag) : Bool := rechtzeitigMitPostlauf (anzeigeEnde k kenntnis) uebergabe
+def anzeigeRechtzeitig (v : Verfahren) (k : Kalender) (kenntnis uebergabe : Tag) : Option Bool :=
+  (anzeigeEnde v k kenntnis).map fun ende => rechtzeitigMitPostlauf ende uebergabe
 
 /-! ## Ersatz zu Unrecht empfangener Pflegegelder (§ 11) -/
 
@@ -239,24 +249,31 @@ wirtschaftlichen Verhältnisse (Wertung).
 def aufrechnungGrundleistungInBetracht (pflegegeldReicht : Bool) (wirtschaftlicheVerhaeltnisse : Wertung) : Wertung :=
   if pflegegeldReicht = true then .nein else wirtschaftlicheVerhaeltnisse
 
-/-- **§ 11 Abs 4:** Kann keine Aufrechnung stattfinden, sind zu Unrecht empfangene Pflegegelder zurückzufordern: Rückforderung genau dann, wenn
-weder mit dem Pflegegeld noch mit der Grundleistung aufgerechnet werden kann.
+/-- **§ 11 Abs 4:** Kann keine Aufrechnung stattfinden, sind zu Unrecht empfangene Pflegegelder zurückzufordern. Im Modell: Rückforderung nur bei Ersatzpflicht (§ 11 Abs 1) und nur für den Rest,
+der nach der Aufrechnung mit dem Pflegegeld und, soweit nach den wirtschaftlichen Verhältnissen zulässig, mit der Grundleistung (höchstens deren Hälfte) bleibt. Bleibt nach dem Pflegegeld nichts offen, gibt es
+keine Rückforderung („nein“); übersteigt der Rest die halbe Grundleistung, ist der Überschuss jedenfalls zurückzufordern („ja“); sonst entscheiden die wirtschaftlichen Verhältnisse (Wertung).
 @key p11/abs4 -/
-def rueckforderung (pflegegeldReicht : Bool) (wirtschaftlicheVerhaeltnisse : Wertung) : Wertung :=
-  if pflegegeldReicht = true then .nein else Wertung.nicht wirtschaftlicheVerhaeltnisse
+def rueckforderung (ersatzpflicht : Wertung) (ersatz pflegegeld grundleistung : Nat) (wirtschaftlicheVerhaeltnisse : Wertung) : Wertung :=
+  Wertung.und ersatzpflicht
+    (if ersatz ≤ pflegegeld then .nein
+     else if maxAufrechnungGrundleistung grundleistung < ersatz - pflegegeld then .ja
+     else Wertung.nicht (aufrechnungGrundleistungInBetracht false wirtschaftlicheVerhaeltnisse))
 
-/-- Die Tatsachen zum Ersatz nach dem Tod (§ 11 Abs 7). -/
-structure NachTod where
-  /-- Wurde das Pflegegeld für einen Zeitraum nach dem Zeitpunkt des Todes ausgezahlt? -/
-  zeitraumNachTod : Bool
-  /-- Hat der Empfänger in gutem Glauben empfangen? -/
-  guterGlaube : Bool
-  deriving DecidableEq, Repr
+/-- Der Betrag in Cent, der nach der Aufrechnung mit dem Pflegegeld und (wenn `mitGrundleistung`) mit der halben Grundleistung zurückzufordern bleibt.
+@key p11/abs4 -/
+def rueckforderungsbetrag (ersatz pflegegeld grundleistung : Nat) (mitGrundleistung : Bool) : Nat :=
+  ersatz - pflegegeld - (if mitGrundleistung then maxAufrechnungGrundleistung grundleistung else 0)
 
-/-- **§ 11 Abs 7:** Pflegegelder für einen Zeitraum nach dem Tod sind zu ersetzen; guter Glaube kann nicht eingewendet werden.
+/-- **§ 11 Abs 5 Satz 1:** Ist die sofortige Hereinbringung nach den wirtschaftlichen Verhältnissen oder nach der Lage des Falles nicht möglich oder unbillig, ist die Abstattung in Raten zu bewilligen
+(Rechtsanspruch; Wertung der Möglichkeit und Billigkeit). Dass die Forderung auch gestundet werden kann, ist Ermessen und nicht modelliert.
+@key p11/abs5/satz1 -/
+def ratenZuBewilligen (sofortigeHereinbringungMoeglichUndBillig : Wertung) : Wertung := Wertung.nicht sofortigeHereinbringungMoeglichUndBillig
+
+/-- **§ 11 Abs 7:** Pflegegelder für einen Zeitraum, der nach dem Zeitpunkt des Todes liegt (Beginn des Zeitraums nach dem Todestag; Annahme: der Todestag selbst gehört noch nicht dazu), sind zu ersetzen.
+Der Empfang in gutem Glauben kann nicht eingewendet werden: Die Funktion hat deshalb keinen Parameter dafür (kein Einwand, keine Wirkung auf das Ergebnis).
 @key p11/abs7/satz1
 @key p11/abs7/satz2 -/
-def ersatzpflichtNachTod (t : NachTod) : Bool := t.zeitraumNachTod
+def ersatzpflichtNachTod (tod zeitraumBeginn : Datum) : Bool := tod.lt zeitraumBeginn
 
 /-! ## Ruhen (§ 12) -/
 
@@ -318,6 +335,12 @@ def weiterleistungStationaer (antrag : Bool) (monateAufenthalt : Nat) (besondere
 /-- Der weiterzuleistende Betrag in Cent: nachgewiesene pflegebedingte Aufwendungen, höchstens das Pflegegeld. -/
 def weiterleistungsbetrag (pflegegeld nachgewiesen : Nat) : Nat := min pflegegeld nachgewiesen
 
+/-- **§ 12 Abs 3 Z 2:** Auf Antrag wird das Pflegegeld für die Dauer des stationären Aufenthalts im Umfang der Beitragshöhe für die Weiter- oder Selbstversicherung der Pflegeperson weitergeleistet
+(Cent; Lesart: höchstens das Pflegegeld; die Beitragshöhe richtet sich nach ASVG, GSVG, FSVG und BSVG und ist Eingabe).
+@key p12/abs3/z2 -/
+def weiterleistungBeitraege (antrag : Bool) (pflegegeld beitragshoehe : Nat) : Nat :=
+  if antrag then weiterleistungsbetrag pflegegeld beitragshoehe else 0
+
 /-- **§ 12 Abs 3 Z 3:** Während des stationären Aufenthalts wird das Pflegegeld weitergeleistet, wenn und solange auch die Pflegeperson als Begleitperson
 aufgenommen wurde und der Aufenthalt ohne sie nicht möglich oder bei Kindern, unmündigen Minderjährigen oder geistig Behinderten in deren Interesse
 erforderlich ist (Wertung), auf Antrag.
@@ -339,9 +362,9 @@ def aliquot (monatsbetrag tage : Nat) : Nat := monatsbetrag * tage / 30
 
 /-- **§ 12 Abs 5:** Ein Bescheid über das Ruhen oder die Anrechnung ist nur zu erlassen, wenn der Pflegegeldbezieher innerhalb von drei Monaten nach dem
 Wegfall des Ruhensgrundes den Antrag stellt; die Frist endet am gleichen Tag des dritten Folgemonats (§ 32 Abs 2 AVG) und verschiebt sich bei freiem Tag
-(§ 33 Abs 2 AVG, Annahme).
+(§ 33 Abs 2 AVG) nur im AVG-Zweig; im ASVG-Zweig offen (`none`).
 @key p12/abs5 -/
-def bescheidAntragEnde (k : Kalender) (wegfall : Datum) : Tag := fristEndeMonate k wegfall 3
+def bescheidAntragEnde (v : Verfahren) (k : Kalender) (wegfall : Datum) : Option Tag := nachVerfahren v (fristEndeMonate k wegfall 3)
 
 /-- **§ 12 Abs 6:** Pflegegelder, die nicht mehr auszuzahlen waren, werden auf das Taschengeld oder künftiges Pflegegeld angerechnet; der nicht anrechenbare
 Rest wird zurückgefordert (Cent).
@@ -450,25 +473,45 @@ theorem maxAufrechnungGrundleistung_beispiele :
     maxAufrechnungGrundleistung 100000 = 50000 ∧ maxAufrechnungGrundleistung 1001 = 500 ∧ maxAufrechnungGrundleistung 0 = 0 := by
   decide
 
-/-- Aufrechnung und Rückforderung: Reicht das Pflegegeld, bleibt es dabei; sonst entscheiden die wirtschaftlichen Verhältnisse zwischen Aufrechnung mit
-der Grundleistung und Rückforderung. Beide Wege zugleich gibt es nie, offen bleibt offen. -/
-theorem aufrechnung_oder_rueckforderung :
-    aufrechnungGrundleistungInBetracht true .ja = .nein ∧ rueckforderung true .ja = .nein ∧
-    aufrechnungGrundleistungInBetracht false .ja = .ja ∧ rueckforderung false .ja = .nein ∧
-    aufrechnungGrundleistungInBetracht false .nein = .nein ∧ rueckforderung false .nein = .ja ∧
-    aufrechnungGrundleistungInBetracht false .offen = .offen ∧ rueckforderung false .offen = .offen := by
+/-- Aufrechnung mit der Grundleistung: Reicht das Pflegegeld, gibt es sie nicht; sonst entscheiden die wirtschaftlichen Verhältnisse. -/
+theorem aufrechnungGrundleistung_beispiele :
+    aufrechnungGrundleistungInBetracht true .ja = .nein ∧ aufrechnungGrundleistungInBetracht false .ja = .ja ∧
+    aufrechnungGrundleistungInBetracht false .nein = .nein ∧ aufrechnungGrundleistungInBetracht false .offen = .offen := by
   decide
 
-/-- Nach dem Tod ist guter Glaube unerheblich: Mit und ohne ist das Ergebnis gleich. -/
-theorem guter_glaube_unerheblich (z : Bool) :
-    ersatzpflichtNachTod { zeitraumNachTod := z, guterGlaube := true } =
-    ersatzpflichtNachTod { zeitraumNachTod := z, guterGlaube := false } := by
-  rfl
+/-- Rückforderung mit Beträgen (Cent): Ersatz 10 000, Pflegegeld 4 000, Rest 6 000. Reicht die halbe Grundleistung (Grundleistung 20 000, Hälfte 10 000), entscheiden die wirtschaftlichen
+Verhältnisse zwischen Aufrechnung und Rückforderung; reicht sie nicht (Grundleistung 8 000, Hälfte 4 000), bleibt jedenfalls ein Rest zurückzufordern. Reicht das Pflegegeld, gibt es keine
+Rückforderung. Ohne Ersatzpflicht gibt es keine, bei offener Ersatzpflicht bleibt das Ergebnis offen. -/
+theorem rueckforderung_beispiele :
+    rueckforderung .ja 10000 4000 20000 .ja = .nein ∧ rueckforderung .ja 10000 4000 20000 .nein = .ja ∧
+    rueckforderung .ja 10000 4000 20000 .offen = .offen ∧
+    rueckforderung .ja 10000 4000 8000 .ja = .ja ∧ rueckforderung .ja 10000 4000 8000 .nein = .ja ∧
+    rueckforderung .ja 10000 4000 12000 .ja = .nein ∧ rueckforderung .ja 10000 4000 11999 .ja = .ja ∧
+    rueckforderung .ja 4000 4000 20000 .nein = .nein ∧ rueckforderung .ja 3000 4000 0 .nein = .nein ∧
+    rueckforderung .nein 10000 4000 8000 .nein = .nein ∧ rueckforderung .offen 10000 4000 8000 .nein = .offen := by
+  decide
 
-/-- Nur Zeiträume nach dem Tod sind zu ersetzen. -/
+/-- Der Rückforderungsbetrag: Ersatz 10 000, Pflegegeld 4 000, Grundleistung 8 000: mit Aufrechnung der halben Grundleistung bleiben 2 000, ohne 6 000; nie unter null. -/
+theorem rueckforderungsbetrag_beispiele :
+    rueckforderungsbetrag 10000 4000 8000 true = 2000 ∧ rueckforderungsbetrag 10000 4000 8000 false = 6000 ∧
+    rueckforderungsbetrag 10000 4000 20000 true = 0 ∧ rueckforderungsbetrag 3000 4000 0 false = 0 := by
+  decide
+
+/-- Raten sind zu bewilligen, wenn die sofortige Hereinbringung nicht möglich oder unbillig ist; offen bleibt offen. -/
+theorem ratenZuBewilligen_beispiele :
+    ratenZuBewilligen .ja = .nein ∧ ratenZuBewilligen .nein = .ja ∧ ratenZuBewilligen .offen = .offen := by
+  decide
+
+/-- Nur Zeiträume nach dem Tod sind zu ersetzen: Beginn am Tag nach dem Todestag ja, am Todestag oder davor nein. Guter Glaube spielt keine Rolle (kein Parameter). -/
 theorem ersatzpflichtNachTod_beispiele :
-    ersatzpflichtNachTod { zeitraumNachTod := true, guterGlaube := true } = true ∧
-    ersatzpflichtNachTod { zeitraumNachTod := false, guterGlaube := false } = false := by
+    ersatzpflichtNachTod ⟨2026, 3, 10⟩ ⟨2026, 3, 11⟩ = true ∧ ersatzpflichtNachTod ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = false ∧
+    ersatzpflichtNachTod ⟨2026, 3, 10⟩ ⟨2026, 2, 28⟩ = false ∧ ersatzpflichtNachTod ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = true := by
+  decide
+
+/-- Weiterleistung nach Z 2: auf Antrag im Umfang der Beitragshöhe, höchstens das Pflegegeld; ohne Antrag nichts. -/
+theorem weiterleistungBeitraege_beispiele :
+    weiterleistungBeitraege true 59260 20000 = 20000 ∧ weiterleistungBeitraege true 59260 70000 = 59260 ∧
+    weiterleistungBeitraege false 59260 20000 = 0 ∧ weiterleistungBeitraege true 59260 0 = 0 := by
   decide
 
 /-- Beispielaufenthalt: aufgenommen am Tag 10, entlassen am Tag 20, ein Sozialversicherungsträger zahlt überwiegend. -/
@@ -535,17 +578,19 @@ theorem aliquot_beispiele : aliquot 59260 15 = 29630 ∧ aliquot 59260 30 = 5926
 /-- Der Antrag auf Bescheid: Drei Monate nach dem Wegfall am 3. 3. 2026 enden am 3. 6. 2026 (Mittwoch); fällt das Ende auf Christi Himmelfahrt
 (14. 5. 2026) bei Wegfall am 14. 2. 2026, verschiebt es sich auf Freitag, den 15. 5. 2026. -/
 theorem bescheidAntragEnde_beispiele :
-    bescheidAntragEnde kalender2026 ⟨2026, 3, 3⟩ = tagNr 2026 6 3 ∧
-    bescheidAntragEnde kalender2026 ⟨2026, 2, 14⟩ = tagNr 2026 5 15 := by
+    bescheidAntragEnde .avg kalender2026 ⟨2026, 3, 3⟩ = some (tagNr 2026 6 3) ∧
+    bescheidAntragEnde .avg kalender2026 ⟨2026, 2, 14⟩ = some (tagNr 2026 5 15) ∧
+    bescheidAntragEnde .asvg kalender2026 ⟨2026, 3, 3⟩ = none := by
   decide +kernel
 
 /-- Die Anzeige binnen vier Wochen: Kenntnis Mittwoch, 2. 12. 2026, Ende Mittwoch, 30. 12. 2026; Kenntnis Samstag, 2. 5. 2026, rechnerisches Ende Samstag,
 30. 5. 2026, verschoben auf Montag, 1. 6. 2026. Rechtzeitig am Endtag, nicht am Tag danach. -/
 theorem anzeigeEnde_beispiele :
-    anzeigeEnde kalender2026 (tagNr 2026 12 2) = tagNr 2026 12 30 ∧
-    anzeigeEnde kalender2026 (tagNr 2026 5 2) = tagNr 2026 6 1 ∧
-    anzeigeRechtzeitig kalender2026 (tagNr 2026 5 2) (tagNr 2026 6 1) = true ∧
-    anzeigeRechtzeitig kalender2026 (tagNr 2026 5 2) (tagNr 2026 6 2) = false := by
+    anzeigeEnde .avg kalender2026 (tagNr 2026 12 2) = some (tagNr 2026 12 30) ∧
+    anzeigeEnde .avg kalender2026 (tagNr 2026 5 2) = some (tagNr 2026 6 1) ∧
+    anzeigeRechtzeitig .avg kalender2026 (tagNr 2026 5 2) (tagNr 2026 6 1) = some true ∧
+    anzeigeRechtzeitig .avg kalender2026 (tagNr 2026 5 2) (tagNr 2026 6 2) = some false ∧
+    anzeigeEnde .asvg kalender2026 (tagNr 2026 12 2) = none ∧ anzeigeRechtzeitig .asvg kalender2026 (tagNr 2026 5 2) (tagNr 2026 6 1) = none := by
   decide +kernel
 
 /-- Anspruchsübergang: Ohne stationäre Pflege oder ohne Kostenbeteiligung geht nichts über. -/

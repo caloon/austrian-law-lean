@@ -136,7 +136,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 ## Befunde
 
 * **Sachleistung nur, wenn Zweck verfehlt und Deckung möglich (`sachleistungZulaessig_beispiele`):** Beide Voraussetzungen sind Wertungen; ein feststehendes „nein“ einer von beiden macht die Sachleistung unzulässig, auch wenn die andere offen ist. Die Umstellung zurück auf Geld ist genau dann stattzugeben, wenn die Voraussetzungen nicht mehr gegeben sind (`geldleistungStattzugeben_beispiele`).
-* **Zu Unrecht gewährte Sachleistungen werden nicht ersetzt (`rueckersatz_unerheblich`):** Das einbehaltene Pflegegeld ist nachzuzahlen, der Wert der Sachleistung ist ohne Bedeutung.
+* **Zu Unrecht gewährte Sachleistungen werden nicht ersetzt (`nachzuzahlen_ohne_abzug`):** Das einbehaltene Pflegegeld ist nachzuzahlen, der Wert der Sachleistung ist ohne Bedeutung.
 * **Nach einem Jahr, aber nicht am Jahrestag (`antragAufGeldleistungMoeglich_grenze`):** Der Antrag auf Rückkehr zur Geldleistung ist erst nach Ablauf eines Jahres ab Zuerkennung möglich; am Jahrestag selbst noch nicht.
 * **§ 21a:** Die Stufe 3 genügt für alle, die Stufe 1 nur bei demenzieller Erkrankung oder bei Minderjährigen, und bei den Kursen genügt die Stufe 1 (`zuwendung21a_beispiele`).
 * **§ 21b:** Ohne Bedarfsfeststellung, ohne Stufe 3 oder ohne Qualifikation der Betreuungskraft liegen die Voraussetzungen nicht vor; die Qualifikation ist erst ab 1. Jänner 2009 erforderlich (`qualifikationErforderlich_stichtag`).
@@ -160,7 +160,6 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * @nicht-modelliert p21a/abs5: Ermächtigung des Bundesamts für Soziales und Behindertenwesen zur Verarbeitung personenbezogener Daten; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21a/abs6: Aufzählung der zu verarbeitenden Datenarten; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21a/abs7: Ermächtigung zur Abfrage der Datenarten aus der Anwendung Pflegegeldinformation (PFIF); Datenschutzvorschrift ohne Rechenregel.
-* @nicht-modelliert p21b/abs2/z5/s1/satz2: Befristete Ausnahme von der Voraussetzung der Z 4 für längstens sechs Monate ab dem Inkrafttreten der Bestimmung; das Inkrafttreten wurde hier nicht abgefragt, das Modell wendet Z 4 ohne Ausnahme an.
 * @nicht-modelliert p21b/abs3: Möglichkeit, Zuwendungen aus verwaltungsökonomischen Gründen an Gebietskörperschaften, Körperschaften öffentlichen Rechts oder Sozialversicherungsträger auszuzahlen; Verwaltungsvereinbarung ohne Rechenregel.
 * @nicht-modelliert p21b/abs4: Richtlinien über Höhe, berücksichtigungswürdige Umstände, Abwicklung und Qualitätssicherung samt Anhörung und Auflage; die Höhe steht in den Richtlinien, nicht im Gesetz.
 * @nicht-modelliert p21b/abs5: Verweis auf das Bundesbehindertengesetz (§ 24 nicht anwendbar, §§ 25 und 26 sinngemäß); die Vorschriften gehören einem anderen Gesetz.
@@ -172,6 +171,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * @nicht-modelliert p21b/abs9a: Übermittlung an Länder zur Bedarfsplanung samt Sicherheitsmaßnahmen und Löschung binnen eines Jahres; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21b/abs10: Zugriffsberechtigung auf die verarbeiteten Daten; Organisations- und Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21b/abs11: Löschungspflicht, wenn die Daten für die gesetzlichen Aufgaben nicht mehr erforderlich sind; Datenschutzvorschrift ohne Rechenregel.
+
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 65 Mutanten, 64 gültig, 60 getötet, 4 überlebt, 1 ungültig.
+
+* **Überlebende:** Vier Überlebende, alle gleichwertig: vertauschte Argumente von `Wertung.und` in `sachleistungZulaessig`, `geldleistungStattzugeben`, `zuwendung21a` und `zuwendung21b` (kommutativ).
+* **Sätze ohne brechenden Mutanten:** `nachzahlung_beispiel` und `nachzuzahlen_ohne_abzug`: `nachzuzahlen` ist eine Feldprojektion, das Werkzeug findet keinen gültigen Mutanten. Von Hand geprüft: `einbehaltenesPflegegeld - wertSachleistungen` bricht beide Sätze.
+* **Definitionen ohne gültigen Mutanten:** `nachzuzahlen` (siehe oben). `geldleistungStattzugeben` gilt als Definition ohne Killer, weil nur das gleichwertige Vertauschen gültig war; von Hand geprüft: Weglassen der Negation bricht `geldleistungStattzugeben_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -205,13 +212,10 @@ structure ZuUnrechtSachleistung where
   deriving DecidableEq, Repr
 
 /-- **§ 20 Abs 2:** Wurden Sachleistungen zu Unrecht gewährt, findet kein Rückersatz statt und das einbehaltene Pflegegeld ist nachzuzahlen. Nachzuzahlen ist das
-einbehaltene Pflegegeld in Cent.
+einbehaltene Pflegegeld in Cent, ohne Abzug des Werts der Sachleistungen (der Wert fließt nicht ein: das Verbot des Rückersatzes ist damit die Eigenschaft, dass kein Betrag
+gegengerechnet wird, siehe `nachzuzahlen_ohne_abzug`).
 @key p20/abs2 -/
 def nachzuzahlen (z : ZuUnrechtSachleistung) : Nat := z.einbehaltenesPflegegeld
-
-/-- Der Rückersatz für zu Unrecht gewährte Sachleistungen ist null (Cent).
-@key p20/abs2 -/
-def rueckersatz (z : ZuUnrechtSachleistung) : Nat := z.wertSachleistungen * 0
 
 /-- **§ 20 Abs 3:** Ein Antrag auf Geldleistung an Stelle der Sachleistungen ist erst nach Ablauf eines Jahres ab Zuerkennung möglich: frühestens am Tag nach dem Jahrestag.
 @key p20/abs3 -/
@@ -292,7 +296,18 @@ structure Betreuung24 where
   befugnisGukgOderAerzteg : Bool
   /-- Stehen Mittel zur Verfügung? (Wertung.) -/
   mittelVorhanden : Wertung := .offen
+  /-- Sieht die Behörde von der Voraussetzung der Z 4 ab (Z 5 Schlussteil Satz 2, „kann“)? -/
+  absehenVonZ4 : Bool
+  /-- Das Inkrafttreten der Bestimmung für die befristete Ausnahme (Parameter; § 49 nennt es für § 21b in der Fassung BGBl. I Nr. 34/2007 mit 1. Juli 2007, ob die Ausnahme dieser
+  Fassung angehört, ist nicht festgestellt). -/
+  inkrafttretenAusnahme : Datum
   deriving DecidableEq, Repr
+
+/-- **§ 21b Abs 2 Z 5 Schlussteil Satz 2:** Von der Voraussetzung der Z 4 kann auf längstens sechs Monate ab dem Inkrafttreten abgesehen werden: Das ist bis zu dem Tag vor dem Tag möglich,
+der sechs Monate nach dem Inkrafttreten liegt.
+@key p21b/abs2/z5/s1/satz2 -/
+def absehenVonZ4Moeglich (inkrafttreten stichtag : Datum) : Bool :=
+  Datum.le inkrafttreten stichtag && Datum.lt stichtag (Datum.plusMonate inkrafttreten 6)
 
 /-- Eine der Qualifikationen der Z 5 genügt.
 @key p21b/abs2/z5/lita
@@ -315,7 +330,7 @@ anderer Gebietskörperschaften, Qualifikation ab dem Stichtag) und Mittel. Eine 
 def zuwendung21b (b : Betreuung24) (stichtag : Datum) : Wertung :=
   if b.betreuungNachHbeg = false || b.bedarfFestgestellt = false || decide (b.stufeNr < 3) then .nein
   else if qualifikationErforderlich stichtag = true && qualifiziert b = false then .nein
-  else Wertung.und b.beteiligungGebietskoerperschaften b.mittelVorhanden
+  else Wertung.und (if b.absehenVonZ4 && absehenVonZ4Moeglich b.inkrafttretenAusnahme stichtag then .ja else b.beteiligungGebietskoerperschaften) b.mittelVorhanden
 
 /-! ## Sätze -/
 
@@ -331,17 +346,17 @@ theorem ruhtWegenWeigerung_beispiele :
     ruhtWegenWeigerung false .offen = .offen := by
   decide
 
-/-- Zu Unrecht gewährte Sachleistungen: Nachzahlung des einbehaltenen Pflegegeldes, kein Rückersatz. -/
+/-- Zu Unrecht gewährte Sachleistungen: Nachzahlung des einbehaltenen Pflegegeldes in voller Höhe. -/
 theorem nachzahlung_beispiel :
     nachzuzahlen { einbehaltenesPflegegeld := 59260, wertSachleistungen := 40000 } = 59260 ∧
-    rueckersatz { einbehaltenesPflegegeld := 59260, wertSachleistungen := 40000 } = 0 := by
+    nachzuzahlen { einbehaltenesPflegegeld := 0, wertSachleistungen := 40000 } = 0 := by
   decide
 
-/-- Der Wert der Sachleistungen ist für Nachzahlung und Rückersatz ohne Bedeutung. -/
-theorem rueckersatz_unerheblich (e w v : Nat) :
+/-- Kein Rückersatz: Der Wert der Sachleistungen mindert die Nachzahlung nicht; sie ist nie kleiner als das einbehaltene Pflegegeld. -/
+theorem nachzuzahlen_ohne_abzug (e w v : Nat) :
     nachzuzahlen { einbehaltenesPflegegeld := e, wertSachleistungen := w } = nachzuzahlen { einbehaltenesPflegegeld := e, wertSachleistungen := v } ∧
-    rueckersatz { einbehaltenesPflegegeld := e, wertSachleistungen := w } = 0 := by
-  unfold nachzuzahlen rueckersatz
+    e ≤ nachzuzahlen { einbehaltenesPflegegeld := e, wertSachleistungen := w } := by
+  unfold nachzuzahlen
   simp
 
 /-- Der Antrag auf Geldleistung: Zuerkennung am 15. 3. 2026; am Jahrestag (15. 3. 2027) noch nicht, am Tag danach ja; vorher nicht. -/
@@ -398,7 +413,16 @@ theorem zuwendung21a_beispiele :
 /-- Beispiel für § 21b: Voraussetzungen der Z 1 bis 5 erfüllt, Qualifikation durch sechsmonatige Betreuung. -/
 def beispiel21b : Betreuung24 :=
   { betreuungNachHbeg := true, bedarfFestgestellt := true, stufeNr := 3, beteiligungGebietskoerperschaften := .ja, ausbildungHeimhelfer := false,
-    sechsMonateBetreuung := true, befugnisGukgOderAerzteg := false, mittelVorhanden := .ja }
+    sechsMonateBetreuung := true, befugnisGukgOderAerzteg := false, mittelVorhanden := .ja, absehenVonZ4 := false, inkrafttretenAusnahme := ⟨2008, 7, 1⟩ }
+
+/-- Absehen von Z 4: nur ab dem Inkrafttreten und innerhalb von sechs Monaten (Inkrafttreten 1. 7. 2008: bis 31. 12. 2008); ohne Absehen oder danach bleibt die Beteiligung nötig. -/
+theorem absehenVonZ4_beispiele :
+    absehenVonZ4Moeglich ⟨2008, 7, 1⟩ ⟨2008, 12, 31⟩ = true ∧ absehenVonZ4Moeglich ⟨2008, 7, 1⟩ ⟨2009, 1, 1⟩ = false ∧
+    absehenVonZ4Moeglich ⟨2008, 7, 1⟩ ⟨2008, 6, 30⟩ = false ∧ absehenVonZ4Moeglich ⟨2008, 7, 1⟩ ⟨2008, 7, 1⟩ = true ∧
+    zuwendung21b { beispiel21b with beteiligungGebietskoerperschaften := .nein, absehenVonZ4 := true } ⟨2008, 12, 31⟩ = .ja ∧
+    zuwendung21b { beispiel21b with beteiligungGebietskoerperschaften := .nein, absehenVonZ4 := true } ⟨2009, 1, 1⟩ = .nein ∧
+    zuwendung21b { beispiel21b with beteiligungGebietskoerperschaften := .nein, absehenVonZ4 := false } ⟨2008, 12, 31⟩ = .nein := by
+  decide
 
 /-- Die Qualifikation ist erst ab 1. Jänner 2009 erforderlich: am 31. 12. 2008 nicht, am 1. 1. 2009 ja. -/
 theorem qualifikationErforderlich_stichtag :

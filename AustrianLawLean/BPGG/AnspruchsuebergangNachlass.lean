@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -87,11 +88,11 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 **Annahmen:**
 
-* **Fristrechnung:** Die Fristen der §§ 14a, 16, 18a und 19 rechnen nach den AVG-Bausteinen (Wochen: gleicher Wochentag, Monate: gleicher Tag des Monats, danach Verschiebung nach § 33 Abs 2 AVG). § 24 BPGG erklärt das AVG nur für die Entscheidungsträger anwendbar, die keine Sozialversicherungsträger sind; ob die ASVG-Regeln des § 24 BPGG dasselbe ergeben, ist nicht geprüft. Der Kalender ist ein Parameter.
+* **Fristrechnung:** § 24 BPGG erklärt vor den Sozialversicherungsträgern das ASVG (§§ 354, 358 bis 361, 362a bis 367) und nur vor den übrigen Entscheidungsträgern das AVG für anwendbar. Alle Entscheidungsträger des § 22 Abs 1 sind Sozialversicherungsträger, das ASVG ist also der Regelfall. Die Fristfunktionen der §§ 14a, 16, 18a und 19 haben deshalb einen Parameter `Verfahren` (`Entscheidungstraeger.Verfahren`): Im AVG-Zweig rechnen sie nach den AVG-Bausteinen (Wochen: gleicher Wochentag, Monate: gleicher Tag des Monats, danach Verschiebung nach § 33 Abs 2 AVG); im ASVG-Zweig ist das Ergebnis `none` (offen), weil die ASVG-Fristregeln nicht gelesen sind. Ob die Fristen verfahrens- oder materiell-rechtlich sind, ist nicht geprüft. Der Kalender ist ein Parameter.
 * **§ 16 Abs 4:** Der Wortlaut nennt keinen Beginn der Vierwochenfrist; das Modell lässt sie mit dem Verlangen des Entscheidungsträgers beginnen.
 * **§ 16 Abs 2:** Der Wortlaut nennt keine Obergrenze der Anrechnung; das Modell begrenzt sie mit dem übergegangenen Betrag, damit der übergegangene Ersatzanspruch nicht negativ wird.
 * **§ 18a Abs 3 Satz 1 und 2 (Lesart):** Der Wortlaut sagt, ein rechtskräftig zuerkanntes Pflegegeld und die anrechenbaren Geldleistungen seien bei der Berechnung des Vorschusses zu berücksichtigen, nicht wie. Das Modell rechnet den Vorschuss als Unterschied zwischen dem Mindestbetrag (Stufe 3, bei bereits zuerkanntem Pflegegeld mindestens der Stufe 3 die Stufe 4) und dem Betrag, den die Person schon aus zuerkanntem Pflegegeld und anrechenbaren Leistungen bezieht (nie unter null). Eine andere Lesart ist möglich.
-* **§ 19 Abs 1:** Wer überwiegend gepflegt hat oder für die Pflege überwiegend aufgekommen ist, ist eine Tatsache, die der Aufrufer liefert; liegt kein Überwiegen vor, teilen die an Pflege oder Kosten Beteiligten zu gleichen Teilen. Wie verteilt wird, wenn nur ein Teil der Berechtigten den Antrag stellt, sagt das Gesetz nicht; das Modell nennt die Antragsteller.
+* **§ 19 Abs 1:** Wer überwiegend gepflegt hat oder für die Pflege überwiegend aufgekommen ist, ist eine Tatsache, die der Aufrufer liefert; liegt kein Überwiegen vor, teilen die an Pflege oder Kosten Beteiligten zu gleichen Teilen. Wie verteilt wird, wenn nur ein Teil der Berechtigten den Antrag stellt, sagt das Gesetz nicht; das Modell nennt die Antragsteller. Stellt dagegen nur eine nachrangige Person (Z 2 oder Beteiligte) den Antrag und die vorrangige nicht, sagt § 19 nichts darüber, ob der Nachrang berechtigt wird; das Ergebnis ist `offen` (`Berechtigte.offen`).
 * Beträge und Jahr sind Parameter (`Betraege`); die Beispiele rechnen mit 2026.
 
 ## Nicht modelliert
@@ -104,11 +105,20 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * @nicht-modelliert p18a/abs2/satz1: Pflicht, die Inanspruchnahme der Familienhospizkarenz zu bescheinigen; Nachweispflicht ohne Rechenregel. Sie ist als Tatsache `familienhospizkarenz` Eingabe.
 * @nicht-modelliert p18a/abs5: Verweis auf § 19 mit der Maßgabe des Vorrangs der in Abs 1 genannten Personen und Ausschluss von § 47 Abs 4 und § 48c Abs 8; die Rangordnung nach dem Tod ist in § 19 modelliert, der Vorrang der Hospizkarenz-Personen hier nicht (die Eingabe `Person` enthält keine Karenzdaten).
 
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 61 Mutanten, 52 gültig, 51 getötet, 1 überlebt, 9 ungültig.
+
+* **Überlebende:** Ein Überlebender, gleichwertig: das vertauschte Argument von `min` in `restUebergegangenerAnspruch` (die Funktion `min` ist kommutativ).
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** Keine (`berechtigte` ist durch `berechtigte_beispiele` mit mehr als zehn Fällen gedeckt, die Verknüpfung in der Offen-Bedingung mit je einem Fall für Z 2 und Beteiligte).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.BPGG.AnspruchsuebergangNachlass
 
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)
 open AustrianLawLean.AVG.Fristen (Tag Kalender fristEndeWochen fristEndeMonate kalender2026 tagNr)
 open AustrianLawLean.BPGG.Pflegegeld (Betraege Stufe betrag betraege2026)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -125,11 +135,12 @@ def uebergang14a (geltendGemacht : Bool) (minderung nachzuzahlen : Nat) : Nat :=
 /-- **§ 14a Abs 2 Satz 2:** Der Entscheidungsträger macht den Übergang dem Grunde nach binnen vier Wochen nach Einlangen der Verständigung geltend; die Frist
 endet am gleichen Wochentag, bei freiem Tag am nächsten Werktag (§ 32 Abs 2, § 33 Abs 2 AVG, Annahme).
 @key p14a/abs2/satz2 -/
-def geltendmachungEnde (k : Kalender) (einlangenVerstaendigung : Tag) : Tag := fristEndeWochen k einlangenVerstaendigung 4
+def geltendmachungEnde (v : Verfahren) (k : Kalender) (einlangenVerstaendigung : Tag) : Option Tag :=
+  nachVerfahren v (fristEndeWochen k einlangenVerstaendigung 4)
 
 /-- Die Geltendmachung ist rechtzeitig, wenn sie spätestens am Endtag erfolgt. -/
-def geltendmachungRechtzeitig (k : Kalender) (einlangenVerstaendigung geltendgemachtAm : Tag) : Bool :=
-  decide (geltendgemachtAm ≤ geltendmachungEnde k einlangenVerstaendigung)
+def geltendmachungRechtzeitig (v : Verfahren) (k : Kalender) (einlangenVerstaendigung geltendgemachtAm : Tag) : Option Bool :=
+  (geltendmachungEnde v k einlangenVerstaendigung).map fun ende => decide (geltendgemachtAm ≤ ende)
 
 /-! ## Übergang von Schadenersatzansprüchen (§ 16) -/
 
@@ -151,7 +162,7 @@ def restUebergegangenerAnspruch (ersatzInUnkenntnis uebergegangen : Nat) : Nat :
 
 /-- **§ 16 Abs 4:** Auskunft binnen vier Wochen (Beginn mit dem Verlangen des Entscheidungsträgers: Annahme).
 @key p16/abs4 -/
-def auskunftEnde (k : Kalender) (verlangen : Tag) : Tag := fristEndeWochen k verlangen 4
+def auskunftEnde (v : Verfahren) (k : Kalender) (verlangen : Tag) : Option Tag := nachVerfahren v (fristEndeWochen k verlangen 4)
 
 /-! ## Auszahlung (§ 17) -/
 
@@ -245,7 +256,8 @@ def restNachVorschuss (gebuehrend vorschuss : Nat) : Nat := gebuehrend - vorschu
 
 /-- **§ 18a Abs 4:** Ein Bescheid über die Änderung der Auszahlung oder die Vorschüsse ergeht nur, wenn ihn der Pflegebedürftige binnen vier Wochen verlangt.
 @key p18a/abs4 -/
-def bescheidVerlangenEnde (k : Kalender) (zustellungMitteilung : Tag) : Tag := fristEndeWochen k zustellungMitteilung 4
+def bescheidVerlangenEnde (v : Verfahren) (k : Kalender) (zustellungMitteilung : Tag) : Option Tag :=
+  nachVerfahren v (fristEndeWochen k zustellungMitteilung 4)
 
 /-! ## Tod des Anspruchsberechtigten (§ 19) -/
 
@@ -270,6 +282,8 @@ bzw. die Verlassenschaft oder die Erben (bei der Fortsetzung des Verfahrens). -/
 inductive Berechtigte where
   /-- Die Personen mit diesen Kennzahlen (bei mehreren zu gleichen Teilen). -/
   | personen (ids : List Nat)
+  /-- Das Gesetz sagt nichts: Niemand der Rangordnung hat den Antrag gestellt, wohl aber eine nachrangige Person (Z 2 oder Beteiligte). -/
+  | offen
   /-- Nachlass bzw. Verlassenschaft oder Erben. -/
   | nachlass
   deriving DecidableEq, Repr
@@ -287,20 +301,21 @@ def bezugsberechtigte (ps : List Person) : List Person :=
   | _, _ => ps.filter (fun p => p.beteiligt)
 
 /-- **§ 19 Abs 1 und 2:** Auf Antrag sind die Bezugsberechtigten berechtigt; stellt keiner von ihnen binnen sechs Monaten den Antrag oder gibt es keine, fällt die
-Leistung in den Nachlass. Auch bei der Fortsetzung des Verfahrens (Abs 3) berechtigt, wer in der Rangordnung steht, sonst die Verlassenschaft oder die Erben.
+Leistung in den Nachlass; hat aber eine nachrangige Person (Z 2 oder Beteiligte) den Antrag gestellt, während die vorrangige keinen stellte, sagt § 19 nichts (`offen`). Auch bei der Fortsetzung des Verfahrens (Abs 3) berechtigt, wer in der Rangordnung steht, sonst die Verlassenschaft oder die Erben.
 @key p19/abs1
 @key p19/abs2
 @key p19/abs3 -/
 def berechtigte (ps : List Person) : Berechtigte :=
   match (bezugsberechtigte ps).filter (fun p => p.antragBinnenSechsMonaten) with
-  | [] => .nachlass
+  | [] =>
+    if ps.any (fun p => p.antragBinnenSechsMonaten && (p.kamUeberwiegendAuf || p.beteiligt)) then .offen else .nachlass
   | qs => .personen (qs.map (fun p => p.id))
 
 /-- Das Ende der Frist von sechs Monaten nach dem Tod (§ 19 Abs 2 und 3): gleicher Tag des sechsten Folgemonats, bei freiem Tag der nächste Werktag
 (Annahme zur Fristrechnung).
 @key p19/abs2
 @key p19/abs3 -/
-def antragEnde (k : Kalender) (tod : AustrianLawLean.AVG.Fristen.Datum) : Tag := fristEndeMonate k tod 6
+def antragEnde (v : Verfahren) (k : Kalender) (tod : AustrianLawLean.AVG.Fristen.Datum) : Option Tag := nachVerfahren v (fristEndeMonate k tod 6)
 
 /-! ## Sätze -/
 
@@ -313,10 +328,12 @@ theorem uebergang14a_beispiele :
 /-- Die Geltendmachung binnen vier Wochen: Einlangen Mittwoch, 2. 12. 2026, Ende Mittwoch, 30. 12. 2026 (rechtzeitig am Endtag, nicht danach); Einlangen Samstag, 2. 5. 2026,
 Ende verschoben auf Montag, 1. 6. 2026. -/
 theorem geltendmachungEnde_beispiele :
-    geltendmachungEnde kalender2026 (tagNr 2026 12 2) = tagNr 2026 12 30 ∧
-    geltendmachungEnde kalender2026 (tagNr 2026 5 2) = tagNr 2026 6 1 ∧
-    geltendmachungRechtzeitig kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 30) = true ∧
-    geltendmachungRechtzeitig kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 31) = false := by
+    geltendmachungEnde .avg kalender2026 (tagNr 2026 12 2) = some (tagNr 2026 12 30) ∧
+    geltendmachungEnde .avg kalender2026 (tagNr 2026 5 2) = some (tagNr 2026 6 1) ∧
+    geltendmachungRechtzeitig .avg kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 30) = some true ∧
+    geltendmachungRechtzeitig .avg kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 31) = some false ∧
+    geltendmachungEnde .asvg kalender2026 (tagNr 2026 12 2) = none ∧
+    geltendmachungRechtzeitig .asvg kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 30) = none := by
   decide +kernel
 
 /-- § 16: Schmerzengeld geht nie über (der Aufrufer rechnet es vorher heraus); der Rest nur bis zum Pflegegeld aus dem Anlass; angerechnete Ersatzbeträge lassen den
@@ -333,7 +350,8 @@ theorem anrechnung_und_rest (e u : Nat) : angerechneterErsatz e u + restUebergeg
   omega
 
 /-- Auskunft binnen vier Wochen ab Verlangen am Montag, 2. 11. 2026: Montag, 30. 11. 2026. -/
-theorem auskunftEnde_beispiel : auskunftEnde kalender2026 (tagNr 2026 11 2) = tagNr 2026 11 30 := by
+theorem auskunftEnde_beispiel :
+    auskunftEnde .avg kalender2026 (tagNr 2026 11 2) = some (tagNr 2026 11 30) ∧ auskunftEnde .asvg kalender2026 (tagNr 2026 11 2) = none := by
   decide +kernel
 
 /-- § 17: Bundesbahn im Nachhinein; fünf Gruppen am Ersten des Folgemonats; alle anderen nach den Regeln des Trägers. -/
@@ -380,7 +398,8 @@ theorem restNachVorschuss_beispiele : restNachVorschuss 59260 20000 = 39260 ∧ 
   decide
 
 /-- Der Bescheid binnen vier Wochen: Zustellung Freitag, 4. 12. 2026, Ende Freitag, 1. 1. 2027 ist Neujahr; die Frist verschiebt sich auf Montag, 4. 1. 2027. -/
-theorem bescheidVerlangenEnde_beispiel : bescheidVerlangenEnde kalender2026 (tagNr 2026 12 4) = tagNr 2027 1 4 := by
+theorem bescheidVerlangenEnde_beispiel :
+    bescheidVerlangenEnde .avg kalender2026 (tagNr 2026 12 4) = some (tagNr 2027 1 4) ∧ bescheidVerlangenEnde .asvg kalender2026 (tagNr 2026 12 4) = none := by
   decide +kernel
 
 /-- Beispielperson (Hilfsdefinition). -/
@@ -393,7 +412,10 @@ Personen Nachlass. -/
 theorem berechtigte_beispiele :
     berechtigte [] = .nachlass ∧
     berechtigte [person 1 true true false true true, person 2 true false true true true] = .personen [1] ∧
-    berechtigte [person 1 true true false true false, person 2 true false true true true] = .nachlass ∧
+    berechtigte [person 1 true true false true false, person 2 true false true true true] = .offen ∧
+    berechtigte [person 1 true true false true false, person 2 true false true true false] = .nachlass ∧
+    berechtigte [person 1 true true false true false, person 2 true false true false true] = .offen ∧
+    berechtigte [person 1 true true false true false, person 2 true false false true true] = .offen ∧
     berechtigte [person 1 false true false true true, person 2 false false true true true] = .personen [2] ∧
     berechtigte [person 1 true false true true true] = .personen [1] ∧
     berechtigte [person 1 true true false true true, person 2 true true false true true] = .personen [1, 2] ∧
@@ -404,7 +426,8 @@ theorem berechtigte_beispiele :
 /-- Die Frist von sechs Monaten nach dem Tod am 15. 3. 2026 endet am 15. 9. 2026 (Dienstag); der Tod am 14. 11. 2025 ergibt den 14. 5. 2026 (Christi Himmelfahrt), verschoben
 auf Freitag, den 15. 5. 2026. -/
 theorem antragEnde_beispiele :
-    antragEnde kalender2026 ⟨2026, 3, 15⟩ = tagNr 2026 9 15 ∧ antragEnde kalender2026 ⟨2025, 11, 14⟩ = tagNr 2026 5 15 := by
+    antragEnde .avg kalender2026 ⟨2026, 3, 15⟩ = some (tagNr 2026 9 15) ∧ antragEnde .avg kalender2026 ⟨2025, 11, 14⟩ = some (tagNr 2026 5 15) ∧
+    antragEnde .asvg kalender2026 ⟨2026, 3, 15⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.BPGG.AnspruchsuebergangNachlass

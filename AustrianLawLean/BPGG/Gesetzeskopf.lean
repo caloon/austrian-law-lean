@@ -40,6 +40,14 @@ darüber, welche Fassung des Gesetzes an diesem Tag galt. Die Inkrafttretensbest
   jüngste Novelle, Anzeigedatum); das Inhaltsverzeichnis, die einzelnen Novellen mit Fundstellen im Nationalrat und Bundesrat
   und die CELEX-Nummern sind nur zitiert, nicht als Daten geführt.
 
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 16 Mutanten, 16 gültig, 16 getötet, 0 überlebt.
+
+* **Überlebende:** Keine.
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** Keine.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -56,9 +64,13 @@ def juengsteNovelle : Nat × Nat := (213, 2022)
 /-- Das im Kopfdokument angezeigte Datum („01.07.2023“). -/
 def anzeigedatum : Datum := ⟨2023, 7, 1⟩
 
-/-- Befund (§ 0): Die jüngste genannte Novelle stammt aus einem früheren Jahr als das Anzeigedatum. -/
+/-- Der früheste Beginn des Angehörigenbonus nach dem Gesetzestext (§ 21g Abs 2 Satz 1: frühestens ab 1. Juli 2023).  -/
+def angehoerigenbonusFruehestens : Datum := ⟨2023, 7, 1⟩
+
+/-- Befund (§ 0): Der Gesetzestext enthält den Angehörigenbonus ab 1. Juli 2023 (`angehoerigenbonusFruehestens`), die im Kopf genannte jüngste Novelle ist aber von 2022 und liegt vor diesem
+Tag; das Kopfdokument nennt also nicht alle Änderungen, die der Gesetzestext schon enthält. Das Anzeigedatum des Kopfes fällt mit dem Beginn des Angehörigenbonus zusammen. -/
 theorem jungsteNovelle_vor_anzeigedatum :
-    juengsteNovelle.2 < anzeigedatum.jahr ∧ stammfassungBgbl.2 < juengsteNovelle.2 := by decide
+    juengsteNovelle.2 < angehoerigenbonusFruehestens.jahr ∧ anzeigedatum = angehoerigenbonusFruehestens ∧ stammfassungBgbl.2 < juengsteNovelle.2 := by decide
 
 /-- Das Anzeigedatum ist der 1. Juli 2023. -/
 theorem anzeigedatum_tag : anzeigedatum.jahr = 2023 ∧ anzeigedatum.monat = 7 ∧ anzeigedatum.tag = 1 := by decide

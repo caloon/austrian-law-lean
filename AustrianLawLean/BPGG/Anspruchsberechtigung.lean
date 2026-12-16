@@ -146,6 +146,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt. Zu den
 * @nicht-modelliert p3/abs5: Voraussetzung für den Erlass einer Verordnung nach Abs 3 oder 4 (vergleichbarer Finanzierungsbeitrag); richtet sich an den Verordnungsgeber, nicht an den Einzelfall.
 * @nicht-modelliert p3/abs6: Pflicht des Verordnungsgebers, in der Verordnung den Entscheidungsträger zu bezeichnen; richtet sich an den Verordnungsgeber.
 
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 56 Mutanten, 53 gültig, 48 getötet, 5 überlebt, 3 ungültig.
+
+* **Überlebende:** Fünf Überlebende, alle gleichwertig: Das Vertauschen der Argumente von `Wertung.und` und `Wertung.oder` (`zugehoerig`, `aufenthaltVoraussetzung`, `anspruch3`, `anspruch3a`, `anspruchGesamt`) ändert nichts, weil die Kleene-Verknüpfungen kommutativ sind.
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** Keine.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

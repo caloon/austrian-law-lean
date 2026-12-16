@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -74,7 +75,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 
 **Annahmen:**
 
-* **Fristrechnung:** Die Entscheidungsfrist des § 28 Abs 1 wird nach § 32 Abs 2 und § 33 Abs 2 AVG gerechnet (Monatsfrist, Verschiebung auf den nächsten Werktag). Für Sozialversicherungsträger gelten nach § 24 stattdessen die §§ 354, 358 bis 361, 362a bis 367 ASVG; ob sie zum selben Ergebnis führen, wurde nicht geprüft. Dass die Verschiebung nach § 33 Abs 2 AVG auch für Entscheidungsfristen der Behörde gilt, ist eine Annahme.
+* **Fristrechnung:** Nach § 24 BPGG gilt vor den Sozialversicherungsträgern das ASVG (§§ 354, 358 bis 361, 362a bis 367) und nur vor den übrigen Entscheidungsträgern das AVG. Alle Entscheidungsträger des § 22 Abs 1 sind Sozialversicherungsträger, das ASVG ist also der Regelfall. Die Entscheidungsfrist des § 28 Abs 1 hat deshalb einen Parameter für das Verfahrensrecht: Im AVG-Zweig rechnet sie nach § 32 Abs 2 und § 33 Abs 2 AVG (Monatsfrist, Verschiebung auf den nächsten Werktag); im ASVG-Zweig ist das Ergebnis `none` (offen), weil die ASVG-Fristregeln nicht gelesen sind. Dass die Verschiebung nach § 33 Abs 2 AVG auch für Entscheidungsfristen der Behörde gilt, ist eine Annahme.
 * **Aussetzung:** Die Dauer der Aussetzung nach § 38 zweiter Satz AVG liefert der Aufrufer als Zahl von Kalendertagen; sie wird zum rechnerischen Fristende hinzugezählt, danach wird verschoben.
 * **Mitwirkung:** Ob die Untersuchung unerlässlich ist und ob ein triftiger Grund vorliegt, sind Wertungen mit Voreinstellung offen. „Solange“ in § 26 Abs 1 Satz 1 ist als Dauer des Verhaltens gelesen (`dauertAn`): Fällt das Verhalten weg, endet die Möglichkeit der Maßnahme.
 * **Rechtsfolge fehlender Belehrung:** § 27 Abs 2 nennt nur den Inhalt der Belehrung, keine Rechtsfolge; das Modell prüft nur die Vollständigkeit.
@@ -88,12 +89,21 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 * @nicht-modelliert p25a/abs4: Einholung von Informationen der Betreuungskräfte, Auskunftspflicht ohne Kostenersatz; Ermittlungsvorschrift ohne Rechenregel.
 * @nicht-modelliert p25a/abs5: Aufbau und Betrieb einer Akademie für ärztliche und pflegerische Begutachtung durch die Pensionsversicherungsträger; Organisationsvorschrift.
 
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 41 Mutanten, 40 gültig, 39 getötet, 1 überlebt, 1 ungültig.
+
+* **Überlebende:** Ein Überlebender, gleichwertig: das vertauschte Argument von `Wertung.und` in `massnahmeMoeglich` (kommutativ).
+* **Sätze ohne brechenden Mutanten:** Keine.
+* **Definitionen ohne gültigen Mutanten:** Keine.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.BPGG.BegutachtungBescheid
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender verschiebe maxVerschiebung plusMonate kalender2026 tagNr)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Mitwirkungspflicht (§ 26) -/
@@ -234,11 +244,11 @@ def berichtigung (f : Fehler) (auswirkung : Datum) : Berichtigung :=
 /-! ## Entscheidungsfrist (§ 28) -/
 
 /-- **§ 28 Abs 1:** Das Ende der Entscheidungsfrist: sechs Monate nach dem Einlangen, um die Tage der Aussetzung nach § 38 zweiter Satz AVG verlängert, danach Verschiebung nach § 33 Abs 2 AVG
-(Annahme zur Fristrechnung, siehe oben).
+im AVG-Zweig des § 24; im ASVG-Zweig ist das Ergebnis offen (`none`, siehe Annahmen).
 @key p28/abs1/satz1
 @key p28/abs1/satz2 -/
-def entscheidungsfristEnde (k : Kalender) (einlangen : Datum) (ausgesetzteTage : Nat) : Tag :=
-  verschiebe k maxVerschiebung ((plusMonate einlangen 6).toTag + ausgesetzteTage)
+def entscheidungsfristEnde (v : Verfahren) (k : Kalender) (einlangen : Datum) (ausgesetzteTage : Nat) : Option Tag :=
+  nachVerfahren v (verschiebe k maxVerschiebung ((plusMonate einlangen 6).toTag + ausgesetzteTage))
 
 /-- **§ 28 Abs 2:** Kann der Bescheid innerhalb der Frist nicht erlassen werden, weil der Sachverhalt noch nicht genügend geklärt ist, ist ein Vorschuss zu leisten, wenn die Leistungspflicht dem Grunde nach
 feststeht (Wertung; § 8 Abs 2 und 3 gelten). Vor Fristablauf oder bei geklärtem Sachverhalt gilt Abs 2 nicht.
@@ -313,9 +323,10 @@ theorem berichtigung_beispiele (d : Datum) :
 /-- Die Entscheidungsfrist: Einlangen 30. 6. 2026 endet am 30. 12. 2026; mit 10 Tagen Aussetzung am 9. 1. 2027 (Samstag): verschoben auf Montag, 11. 1. 2027; Einlangen 31. 8. 2026: 28. 2. 2027 ist ein Sonntag,
 also Montag, 1. 3. 2027. -/
 theorem entscheidungsfristEnde_beispiele :
-    entscheidungsfristEnde kalender2026 ⟨2026, 6, 30⟩ 0 = tagNr 2026 12 30 ∧
-    entscheidungsfristEnde kalender2026 ⟨2026, 6, 30⟩ 10 = tagNr 2027 1 11 ∧
-    entscheidungsfristEnde kalender2026 ⟨2026, 8, 31⟩ 0 = tagNr 2027 3 1 := by
+    entscheidungsfristEnde .avg kalender2026 ⟨2026, 6, 30⟩ 0 = some (tagNr 2026 12 30) ∧
+    entscheidungsfristEnde .avg kalender2026 ⟨2026, 6, 30⟩ 10 = some (tagNr 2027 1 11) ∧
+    entscheidungsfristEnde .avg kalender2026 ⟨2026, 8, 31⟩ 0 = some (tagNr 2027 3 1) ∧
+    entscheidungsfristEnde .asvg kalender2026 ⟨2026, 6, 30⟩ 0 = none := by
   decide +kernel
 
 /-- Vorschuss nur nach Fristablauf bei ungeklärtem Sachverhalt, dann nach der Wertung zur Leistungspflicht. -/

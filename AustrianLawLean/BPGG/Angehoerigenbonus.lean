@@ -1,5 +1,7 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.BPGG.Anpassung
+import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -114,14 +116,14 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 21g (0 Tr
 
 **Rechtsprechung:** OGH 10 ObS 132/25x, 9. 12. 2025 (RS0142813): »§ 21h Abs 1 Satz 1 BPGG ist nicht dahin auszulegen, dass die Pflege im Sinn dieser Bestimmung noch im Zeitpunkt der Antragstellung aufrecht sein muss.«
 
-**Modell:** Das Modell folgt dem Rechtssatz: Die Voraussetzungen werden je Monat des Bezugs geprüft (`anspruch21hImMonat`), nicht zum Zeitpunkt des Antrags; der Antrag begrenzt nur den Beginn (`erstenMonatH`). Der Satz `pflege_beim_antrag_unerheblich` zeigt, dass der Zeitpunkt der Antragstellung die Prüfung eines Monats nicht ändert.
+**Modell:** Das Modell folgt dem Rechtssatz: Die Voraussetzungen werden je Monat des Bezugs geprüft (`anspruch21hImMonat`), nicht zum Zeitpunkt des Antrags; der Antrag begrenzt nur den Beginn (`erstenMonatH`). Der Satz `pflege_beim_antrag_unerheblich` zeigt, dass der Antragszeitpunkt die Prüfung eines Monats ab dem ersten Bezugsmonat nicht ändert (`anspruchFuerMonat`); nach Abs 3 gewährt `bezugsbeginn` nur, wenn die Voraussetzungen am Monatsersten nach dem Antrag noch vorliegen.
 
 ## Befunde
 
 * **Betrag nach Regel (`bonusBetrag_2025_2026`):** 125 Euro, ab 2025 mit dem Anpassungsfaktor vervielfacht und auf volle 10 Cent gerundet: 130,80 Euro für 2025 und 134,30 Euro für 2026; beide Werte stimmen mit der Anmerkung des Gesetzes überein.
-* **Selbstversicherung geht vor (`zustaendig21g_beispiele`):** Liegen Selbst- und Weiterversicherung vor, gebührt der Bonus nur einmal und die Zuständigkeit richtet sich nach der Selbstversicherung.
+* **Selbstversicherung geht vor (`zustaendig21g_beispiele`):** Liegen Selbst- und Weiterversicherung vor, gebührt der Bonus nur einmal und die Zuständigkeit richtet sich nach der Selbstversicherung, außer diese wurde erst später erworben (dann bleibt es bei der Weiterversicherung).
 * **Einkommensgrenze beidseitig (`einkommensgrenze_beispiele`):** Das monatliche Netto-Jahresdurchschnittseinkommen darf die Grenze nicht übersteigen; liegt es genau auf der Grenze, besteht der Anspruch.
-* **Ende zum Monatsletzten (`endeKalendermonat_beispiele`):** Der Anspruch endet mit dem Ende des Kalendermonats, in dem der Endgrund eintritt, auch im Schaltjahr.
+* **Ende zum Monatsletzten (`endeAnspruch21g_beispiele`, `endeAnspruch21h_beispiele`):** Der Anspruch endet mit dem Ende des Kalendermonats, in dem der Endgrund eintritt (Schaltjahr eingeschlossen); bei § 21h Abs 9a Z 1 und 2 mit dem Ende des Monats vor dem Beginn des Anspruchs nach § 21g, im Jänner mit dem 31. Dezember des Vorjahres; das erste Ereignis zählt.
 * **Rückwirkung höchstens ein Jahr, frühestens ab Juli 2023 (`erstenMonatH_beispiele`).**
 
 **Annahmen:**
@@ -129,18 +131,19 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 21g (0 Tr
 * **Betrag für spätere Jahre:** Die Regel gibt den Betrag nur bis zu dem Jahr, für das ein Anpassungsfaktor in `AustrianLawLean.BPGG.Anpassung.faktor` steht; für andere Jahre ist das Ergebnis `none`. Die tatsächlichen Beträge stellt jedes Jahr eine Verordnung fest (§ 21g Abs 9 Satz 3), das Modell rechnet nur die Regel und prüft sie an den im Gesetz genannten Werten.
 * **Einkommensgrenze:** Die Werte 1 594,50 Euro für 2025 und 1 710,90 Euro für 2026 stammen aus der Anmerkung zu § 21h Abs 11; ihre Berechnung aus der Aufwertungszahl wird nicht nachgerechnet (Parameter).
 * **Rückwirkung bei § 21g (Abs 2):** Der Wortlaut sagt nicht, von welchem Zeitpunkt aus höchstens ein Jahr rückwirkend zu zählen ist; das Modell zählt vom Monat der Zuerkennung (`erstenMonatG`, Parameter `entscheidungsMonat`).
-* Überwiegende Pflege (§ 21h Abs 1 und Abs 2 Z 1) ist eine Wertung mit Voreinstellung offen; die Einkommensbestandteile (Brutto, Sozialversicherungsbeiträge, Kammerumlage, Wohnbauförderung, Steuer) liefert der Aufrufer in Cent.
+* **Verfahrensrecht (§ 24):** Die Meldefrist des § 21h Abs 9 rechnet im AVG-Zweig nach den AVG-Bausteinen, im ASVG-Zweig ist das Ergebnis offen (`none`), siehe `AustrianLawLean.BPGG.Entscheidungstraeger` und `AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung`; zuständig sind nach § 21g die Sozialversicherungsträger, nach § 21h der Entscheidungsträger des Pflegegeldes.
+* **Zeitpunkt der Selbstversicherung:** Ob die Selbstversicherung nach der Begründung der Zuständigkeit erworben wurde, ist eine Eingabe (`selbstversicherungSpaeterErworben`).
+* Überwiegende Pflege (§ 21h Abs 1 und Abs 2 Z 1) und das Bestehen von Stufe 4 im Jahreszeitraum sind Wertungen mit Voreinstellung offen; die Einkommensbestandteile (Brutto, Sozialversicherungsbeiträge, Kammerumlage, Wohnbauförderung, Steuer) liefert der Aufrufer in Cent.
 * Monate werden als Monatszähler (Jahr mal zwölf plus Monat minus eins) geführt.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p21g/abs3/satz1: Der jeweils zuständige Entscheidungsträger entscheidet über Gewährung oder Entziehung mittels Bescheid; Zuständigkeits- und Formvorschrift.
-* @nicht-modelliert p21g/abs3/satz3: Die Zuständigkeit wird durch eine später erworbene zusätzliche Selbstversicherung nicht berührt; sie hängt vom Zeitpunkt des Erwerbs ab, im Modell gilt die Selbstversicherung zum Zeitpunkt der Prüfung (`zustaendig21g`).
 * @nicht-modelliert p21g/abs4: Ermächtigung der Entscheidungsträger zur Verarbeitung personenbezogener Daten; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21g/abs5: Aufzählung der Datenarten; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21g/abs6: Ermächtigung zur Abfrage der Datenarten aus der Anwendung PFIF; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21g/abs7: Der Bonus gilt nicht als Einkommen und ist unpfändbar und unverpfändbar; Rechtsfolge außerhalb des BPGG-Modells (Einkommensbegriffe und Exekutionsordnung).
-* @nicht-modelliert p21g/abs8: Sinngemäße Anwendung von § 9 Abs 3 erster Satz, § 10 (auch iVm § 39 ASVG, § 19 GSVG, § 17 BSVG), § 11, § 17 Abs 2, § 18 Abs 4, §§ 21, 23, 24, 26, 27 Abs 5; Verweis auf andere Vorschriften, die an ihrer Stelle stehen.
+* @nicht-modelliert p21g/abs8: Sinngemäße Anwendung von § 9 Abs 3 erster Satz, § 10 (auch iVm § 39 ASVG, § 19 GSVG, § 17 BSVG), § 11, § 17 Abs 2, § 18 Abs 4, §§ 21, 23, 24, 26, 27 Abs 5; Sinngemäße Anwendung anderer Vorschriften des BPGG und der Sozialversicherungsgesetze auf den Bonus; welche Teile (Anzeigepflicht, Rückersatz, Auszahlung, Ruhen, Verfahren) im Einzelnen passen, sagt das Gesetz nicht. Die Regeln der §§ 10 und 11 stehen in `AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung` für das Pflegegeld; ihre Übertragung auf den Bonus ist eine nicht belegte Lesart und deshalb nicht modelliert (nur die Meldefrist des § 21h Abs 9 ist eigens geregelt und modelliert).
 * @nicht-modelliert p21g/abs9/satz3: Der Bundesminister stellt den Betrag jährlich durch Verordnung fest; Zuständigkeit ohne Rechenregel (die Rechenregel steht in Satz 1 und 2).
 * @nicht-modelliert p21g/abs9/satz4: Die Verordnung kann rückwirkend in Kraft gesetzt werden; Ermächtigung ohne Rechenregel.
 * @nicht-modelliert p21g/abs9/satz5: Anmerkung mit den festgestellten Beträgen (2025: 130,80 Euro, 2026: 134,30 Euro); die Werte sind als Prüfsätze in `bonusBetrag_2025_2026` verwendet, keine eigene Vorschrift.
@@ -150,10 +153,18 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 21g (0 Tr
 * @nicht-modelliert p21h/abs6: Aufzählung der Datenarten; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21h/abs7: Ermächtigung zur Abfrage der Datenarten aus der Anwendung PFIF und anderen Datenbanken des Dachverbands; Datenschutzvorschrift ohne Rechenregel.
 * @nicht-modelliert p21h/abs8: Der Bonus gilt nicht als Einkommen und ist unpfändbar und unverpfändbar; Rechtsfolge außerhalb des BPGG-Modells.
-* @nicht-modelliert p21h/abs10: Sinngemäße Anwendung von § 9 Abs 3 erster Satz, §§ 10, 11, 17 Abs 2, 18 Abs 4, 21, 23, 24, 25 Abs 1, 26 und 27 Abs 5; Verweis auf andere Vorschriften des BPGG.
+* @nicht-modelliert p21h/abs10: Sinngemäße Anwendung von § 9 Abs 3 erster Satz, §§ 10, 11, 17 Abs 2, 18 Abs 4, 21, 23, 24, 25 Abs 1, 26 und 27 Abs 5; Sinngemäße Anwendung anderer Vorschriften des BPGG auf den Bonus; welche Teile von §§ 10 und 11 (Anzeige, Rückersatz) und der übrigen Verweise passen, sagt das Gesetz nicht; ihre Übertragung ist eine nicht belegte Lesart und nicht modelliert (siehe `AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung` für das Pflegegeld).
 * @nicht-modelliert p21h/abs11/satz3: Der Bundesminister stellt die Beträge jährlich durch Verordnung fest; Zuständigkeit ohne Rechenregel.
 * @nicht-modelliert p21h/abs11/satz5: Anmerkung mit den festgestellten Beträgen und der Einkommensgrenze für 2025 und 2026; die Werte sind als Prüfsätze in `bonusBetrag_2025_2026` und `einkommensgrenze_jahre` verwendet, keine eigene Vorschrift.
 * @nicht-modelliert p21h/abs11/satz4: Die Verordnung kann rückwirkend in Kraft gesetzt werden; Ermächtigung ohne Rechenregel.
+
+## Mutationstest
+
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 146 Mutanten, 137 gültig, 130 getötet, 7 überlebt, 9 ungültig.
+
+* **Überlebende:** Sieben Überlebende, alle gleichwertig: das Datum `2023-07-01` mit Tag 2 in `erstenMonatG` und `erstenMonatH` (der Monatszähler ignoriert den Tag); zwei Änderungen des Tages im Aufruf von `endeKalendermonat` in `endeVormonat` (die Funktion ignoriert den Tag); `Datum.lt` statt `Datum.le` in `frueher` (bei gleichen Daten gleiches Ergebnis); zwei vertauschte Argumente bei einer kommutativen Verknüpfung (`anpassen` mit Faktor und Betrag, `Wertung.und` in `anspruch21hImMonat`).
+* **Sätze ohne brechenden Mutanten:** `endeKalendermonat_beispiele` und `endeKalendermonat_gleicher_monat`: `endeKalendermonat` hat für das Werkzeug keinen gültigen Mutanten. Von Hand geprüft: `⟨d.jahr, d.monat, d.tag⟩` statt der Zahl der Tage bricht beide Sätze und `endeAnspruch21g_beispiele`.
+* **Definitionen ohne gültigen Mutanten:** `endeKalendermonat` (siehe oben) und `fruehestes` (Rekursion über eine Liste); von Hand geprüft: das Verdrehen von früher und später in `fruehestes` bricht `endeAnspruch21g_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -162,12 +173,11 @@ namespace AustrianLawLean.BPGG.Angehoerigenbonus
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender fristEndeWochen kalender2026 tagNr)
 open AustrianLawLean.BPGG.Anpassung (anpassen faktor)
+open AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung (monatNr)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Betrag (§ 21g Abs 1 und 9, § 21h Abs 1 und 11) -/
-
-/-- Der Monatszähler eines Datums (Jahr mal zwölf plus Monat minus eins). -/
-def monatNr (d : Datum) : Nat := d.jahr * 12 + d.monat - 1
 
 /-- Der Bonus nach `n` jährlichen Anpassungen seit 2024 in Cent: 125 Euro im Jahr 2024, danach je Jahr vervielfacht mit dem Anpassungsfaktor (Tausendstel) und auf volle 10 Cent
 gerundet (Rundung und Faktoren von `AustrianLawLean.BPGG.Anpassung`; `none`, wenn für ein Jahr kein Faktor bekannt ist). Der Vervielfachung liegt der für das jeweils vorangegangene
@@ -229,13 +239,16 @@ inductive Traeger where
   | keiner
   deriving DecidableEq, Repr
 
-/-- **§ 21g Abs 2 Satz 2 und Abs 3 Satz 2:** Liegen Selbst- und Weiterversicherung vor, gebührt der Bonus nur einmal und die Zuständigkeit richtet sich nach der Selbstversicherung.
+/-- **§ 21g Abs 2 Satz 2, Abs 3 Satz 2 und 3:** Liegen Selbst- und Weiterversicherung vor, gebührt der Bonus nur einmal und die Zuständigkeit richtet sich nach der Selbstversicherung. Die Zuständigkeit
+wird aber durch eine später erworbene zusätzliche Selbstversicherung nicht berührt: Besteht schon die Weiterversicherung, bleibt der Träger der Weiterversicherung zuständig, wenn die Selbstversicherung erst
+danach erworben wurde (`selbstversicherungSpaeterErworben`, Zeitpunkt nach der Begründung der Zuständigkeit).
 @key p21g/abs2/satz1
 @key p21g/abs2/satz2
-@key p21g/abs3/satz2 -/
-def zustaendig21g (v : Pflegeverhaeltnis) : Traeger :=
+@key p21g/abs3/satz2
+@key p21g/abs3/satz3 -/
+def zustaendig21g (v : Pflegeverhaeltnis) (selbstversicherungSpaeterErworben : Bool) : Traeger :=
   if anspruch21g v = false then .keiner
-  else if v.selbstversichert = true then .selbstversicherung
+  else if v.selbstversichert = true && !(v.weiterversichert = true && selbstversicherungSpaeterErworben = true) then .selbstversicherung
   else .weiterversicherung
 
 /-- Der erste Monat, für den der Bonus nach § 21g von Amts wegen gewährt wird: höchstens ein Jahr (zwölf Monate) vor dem Monat der Zuerkennung, nicht vor dem Beginn der
@@ -244,22 +257,41 @@ Voraussetzungen und frühestens im Juli 2023 (Monatszähler).
 def erstenMonatG (entscheidungsMonat anspruchsbeginnMonat : Nat) : Nat :=
   max (max anspruchsbeginnMonat (entscheidungsMonat - 12)) (monatNr ⟨2023, 7, 1⟩)
 
-/-- Das Ende des Kalendermonats des Datums (letzter Tag des Monats).
+/-- Das Ende des Kalendermonats des Datums (letzter Tag des Monats). -/
+def endeKalendermonat (d : Datum) : Datum := ⟨d.jahr, d.monat, AustrianLawLean.AVG.Fristen.tageImMonat d.jahr d.monat⟩
+
+/-- Das Ende des Kalendermonats, der vor dem Monat des Datums liegt (Monatsletzter des Vormonats; im Jänner der 31. Dezember des Vorjahres). -/
+def endeVormonat (d : Datum) : Datum :=
+  if d.monat ≤ 1 then ⟨d.jahr - 1, 12, 31⟩ else endeKalendermonat ⟨d.jahr, d.monat - 1, 1⟩
+
+/-- Der frühere von zwei Terminen. -/
+def frueher (a b : Datum) : Datum := if AustrianLawLean.Grundlagen.Datum.le a b = true then a else b
+
+/-- Das früheste Datum einer Liste, `none` bei leerer Liste. -/
+def fruehestes : List Datum → Option Datum
+  | [] => none
+  | d :: ds => some ((fruehestes ds).elim d (frueher d))
+
+/-- Die Ereignisse, die den Anspruch nach § 21g beenden (jeweils der Tag des Ereignisses, `none`, wenn es nicht eintritt). -/
+structure Ereignisse21g where
+  /-- Z 1: Die Selbst- oder Weiterversicherung für die Pflege endet. -/
+  versicherungEndet : Option Datum := none
+  /-- Z 2: Der Anspruch der gepflegten Person auf Pflegegeld ab Stufe 4 endet. -/
+  pflegegeldEndet : Option Datum := none
+  /-- Z 3: Die sonstigen Voraussetzungen des Abs 1 fallen weg. -/
+  voraussetzungWegfall : Option Datum := none
+  /-- Z 4: Die pflegebedürftige Person verstirbt. -/
+  tod : Option Datum := none
+  deriving DecidableEq, Repr
+
+/-- **§ 21g Abs 3a:** Der Anspruch endet mit dem Ende des Kalendermonats, in dem das erste der Ereignisse (Z 1 bis 4) eintritt; `none`, wenn keines eintritt.
 @key p21g/abs3a/satz1
 @key p21g/abs3a/z1
 @key p21g/abs3a/z2
 @key p21g/abs3a/z3
-@key p21g/abs3a/z4
-@key p21h/abs9a/satz1
-@key p21h/abs9a/z1
-@key p21h/abs9a/z2
-@key p21h/abs9a/z3
-@key p21h/abs9a/z4
-@key p21h/abs9a/z5
-@key p21h/abs9a/z6
-@key p21h/abs9a/z7
-@key p21h/abs9a/z8 -/
-def endeKalendermonat (d : Datum) : Datum := ⟨d.jahr, d.monat, AustrianLawLean.AVG.Fristen.tageImMonat d.jahr d.monat⟩
+@key p21g/abs3a/z4 -/
+def endeAnspruch21g (e : Ereignisse21g) : Option Datum :=
+  fruehestes ([e.versicherungEndet, e.pflegegeldEndet, e.voraussetzungWegfall, e.tod].filterMap (fun o => o.map endeKalendermonat))
 
 /-! ## Anspruch nach § 21h -/
 
@@ -273,6 +305,8 @@ structure Lage21h where
   haeuslicheUmgebung : Bool
   /-- Wird (seit mindestens einem Jahr) überwiegend gepflegt? (Wertung, Abs 1 Satz 1 und Abs 2 Z 1.) -/
   ueberwiegendSeitEinemJahr : Wertung := .offen
+  /-- Bestand im Jahreszeitraum vor dem Beginn des Anspruchs durchgehend ein Anspruch auf Pflegegeld mindestens der Stufe 4? (Wertung, Abs 2 Z 1.) -/
+  stufe4ImJahreszeitraum : Wertung := .offen
   /-- Besteht ein (vorrangiger) Anspruch auf den Bonus nach § 21g? -/
   anspruch21gBesteht : Bool
   /-- Wird der Bonus für denselben Pflegefall schon einem anderen nahen Angehörigen zuerkannt? (Abs 1 Satz 2) -/
@@ -298,7 +332,7 @@ def einkommensgrenzeEingehalten (jahresnetto grenzeMonat : Nat) : Bool := decide
 
 /-- **§ 21h Abs 1 und 2:** Anspruch im Monat: Pflege eines nahen Angehörigen mit mindestens Stufe 4 in häuslicher Umgebung seit mindestens einem Jahr überwiegend (Wertung), kein Anspruch
 nach § 21g, nicht schon ein anderer Angehöriger für denselben Fall und nicht schon ein anderer Fall für diesen Angehörigen, und die Einkommensgrenze. Ein feststehendes „nein“ schlägt die
-offene Wertung. Der Zeitpunkt der Antragstellung geht nicht ein (Spannung).
+offene Wertung. Der Zeitpunkt der Antragstellung geht nicht ein (Spannung). Nach Abs 2 Z 1 muss außerdem im Jahreszeitraum mindestens Stufe 4 bestanden haben (`stufe4ImJahreszeitraum`).
 @key p21h/abs1/satz1
 @key p21h/abs1/satz2
 @key p21h/abs1/satz3
@@ -309,7 +343,7 @@ def anspruch21hImMonat (l : Lage21h) : Wertung :=
   if l.naherAngehoeriger = false || decide (l.stufeNr < 4) || l.haeuslicheUmgebung = false || l.anspruch21gBesteht = true ||
       l.anderePersonFuerPflegefall = true || l.anderenPflegefallMitBonus = true ||
       einkommensgrenzeEingehalten l.jahresnetto l.grenzeMonat = false then .nein
-  else l.ueberwiegendSeitEinemJahr
+  else Wertung.und l.ueberwiegendSeitEinemJahr l.stufe4ImJahreszeitraum
 
 /-- **§ 21h Abs 3 und RS0142813:** Der erste Monat, für den der Bonus gewährt wird: höchstens ein Jahr rückwirkend, gerechnet ab dem auf die Antragstellung folgenden Monat, nicht vor dem Beginn
 der Voraussetzungen und frühestens im Juli 2023 (Monatszähler).
@@ -317,10 +351,67 @@ der Voraussetzungen und frühestens im Juli 2023 (Monatszähler).
 def erstenMonatH (antragMonat anspruchsbeginnMonat : Nat) : Nat :=
   max (max anspruchsbeginnMonat (antragMonat + 1 - 12)) (monatNr ⟨2023, 7, 1⟩)
 
-/-- **§ 21h Abs 9:** Der Wegfall der Voraussetzungen ist dem Entscheidungsträger binnen vier Wochen zu melden (Frist wie bei Wochenfristen; Annahme zur Fristrechnung wie in
+/-- Der Beginn des Bezugs nach Abs 3: ob der Bonus gewährt wird und ab welchem Monat. -/
+structure Bezugsbeginn where
+  /-- Gewährt? -/
+  gewaehrt : Wertung
+  /-- Der erste Monat (Monatszähler), wenn gewährt wird. -/
+  ersterMonat : Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 21h Abs 3:** Der Bonus wird nur gewährt, wenn die Voraussetzungen der Abs 1 und 2 auch am auf die Antragstellung folgenden Monatsersten noch vorliegen (Wertung); dann ab dem
+ersten Monat nach `erstenMonatH`.
+@key p21h/abs3 -/
+def bezugsbeginn (antragMonat anspruchsbeginnMonat : Nat) (voraussetzungenAmMonatsersten : Wertung) : Bezugsbeginn :=
+  ⟨voraussetzungenAmMonatsersten, erstenMonatH antragMonat anspruchsbeginnMonat⟩
+
+/-- Der Anspruch für einen Monat bei einem Antrag: Liegt der Monat vor dem ersten Bezugsmonat, gebührt nichts; sonst gilt die Prüfung des Monats (`anspruch21hImMonat`),
+unabhängig davon, ob die Pflege beim Antrag noch aufrecht ist (RS0142813).
+@key p21h/abs3 -/
+def anspruchFuerMonat (l : Lage21h) (monat antragMonat anspruchsbeginnMonat : Nat) : Wertung :=
+  if monat < erstenMonatH antragMonat anspruchsbeginnMonat then .nein else anspruch21hImMonat l
+
+/-- Die Ereignisse, die den Anspruch nach § 21h beenden (jeweils der Tag des Ereignisses; bei Z 1 und 2 der Beginn des vorrangigen Anspruchs nach § 21g; `none`, wenn es nicht eintritt). -/
+structure Ereignisse21h where
+  /-- Z 1: Beginn des Anspruchs der pflegenden Person auf den Bonus nach § 21g. -/
+  beginn21gPflegende : Option Datum := none
+  /-- Z 2: Beginn des vorrangigen Anspruchs nach § 21g für die pflegebedürftige Person. -/
+  beginn21gVorrangig : Option Datum := none
+  /-- Z 3: Der Anspruch auf Pflegegeld ab Stufe 4 endet. -/
+  pflegegeldEndet : Option Datum := none
+  /-- Z 4: Die Pflege in häuslicher Umgebung endet. -/
+  haeuslichePflegeEndet : Option Datum := none
+  /-- Z 5: Die überwiegende Pflege endet. -/
+  ueberwiegendePflegeEndet : Option Datum := none
+  /-- Z 6: Eine der sonstigen Voraussetzungen der Abs 1 und 2 Z 1 fällt weg. -/
+  voraussetzungWegfall : Option Datum := none
+  /-- Z 7: Es wird nach der Gewährung festgestellt, dass die Einkommensgrenze in einem vorangegangenen Kalenderjahr überschritten wurde (Tag der Feststellung). -/
+  einkommensgrenzeUeberschritten : Option Datum := none
+  /-- Z 8: Die pflegebedürftige Person verstirbt. -/
+  tod : Option Datum := none
+  deriving DecidableEq, Repr
+
+/-- **§ 21h Abs 9a:** Der Anspruch endet mit dem Ende des Kalendermonats, in dem das erste Ereignis eintritt; bei Z 1 und 2 mit dem Ende des Kalendermonats, der vor dem Beginn des Anspruchs nach § 21g liegt;
+`none`, wenn keines eintritt.
+@key p21h/abs9a/satz1
+@key p21h/abs9a/z1
+@key p21h/abs9a/z2
+@key p21h/abs9a/z3
+@key p21h/abs9a/z4
+@key p21h/abs9a/z5
+@key p21h/abs9a/z6
+@key p21h/abs9a/z7
+@key p21h/abs9a/z8 -/
+def endeAnspruch21h (e : Ereignisse21h) : Option Datum :=
+  fruehestes
+    ([e.beginn21gPflegende, e.beginn21gVorrangig].filterMap (fun o => o.map endeVormonat) ++
+     [e.pflegegeldEndet, e.haeuslichePflegeEndet, e.ueberwiegendePflegeEndet, e.voraussetzungWegfall, e.einkommensgrenzeUeberschritten, e.tod].filterMap
+       (fun o => o.map endeKalendermonat))
+
+/-- **§ 21h Abs 9:** Der Wegfall der Voraussetzungen ist dem Entscheidungsträger binnen vier Wochen zu melden (Frist wie bei Wochenfristen; im AVG-Zweig mit Verschiebung nach § 33 Abs 2 AVG, im ASVG-Zweig `none`, siehe
 `AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung`).
 @key p21h/abs9 -/
-def meldungEnde (k : Kalender) (wegfall : Tag) : Tag := fristEndeWochen k wegfall 4
+def meldungEnde (v : Verfahren) (k : Kalender) (wegfall : Tag) : Option Tag := nachVerfahren v (fristEndeWochen k wegfall 4)
 
 /-! ## Sätze -/
 
@@ -353,11 +444,15 @@ theorem anspruch21g_beispiele :
     anspruch21g { beispielG with selbstversichert := false, weiterversichert := true } = true := by
   decide
 
-/-- Zuständigkeit: bei Selbstversicherung diese, auch wenn zugleich Weiterversicherung besteht; sonst die Weiterversicherung; ohne Anspruch keine. -/
+/-- Zuständigkeit: bei Selbstversicherung diese, auch wenn zugleich Weiterversicherung besteht, außer die Selbstversicherung wurde erst später erworben (Abs 3 Satz 3); sonst die Weiterversicherung; ohne Anspruch keine. -/
 theorem zustaendig21g_beispiele :
-    zustaendig21g beispielG = .selbstversicherung ∧ zustaendig21g { beispielG with weiterversichert := true } = .selbstversicherung ∧
-    zustaendig21g { beispielG with selbstversichert := false, weiterversichert := true } = .weiterversicherung ∧
-    zustaendig21g { beispielG with selbstversichert := false } = .keiner := by
+    zustaendig21g beispielG false = .selbstversicherung ∧ zustaendig21g { beispielG with weiterversichert := true } false = .selbstversicherung ∧
+    zustaendig21g { beispielG with selbstversichert := false, weiterversichert := true } false = .weiterversicherung ∧
+    zustaendig21g { beispielG with selbstversichert := false } false = .keiner ∧
+    zustaendig21g { beispielG with weiterversichert := true } true = .weiterversicherung ∧
+    zustaendig21g beispielG true = .selbstversicherung ∧
+    zustaendig21g { beispielG with selbstversichert := false, weiterversichert := true } true = .weiterversicherung ∧
+    zustaendig21g { beispielG with stufeNr := 3, weiterversichert := true } true = .keiner := by
   decide
 
 /-- Rückwirkung bei § 21g: Zuerkennung im Mai 2025: ein Jahr zurück ist Mai 2024; war der Anspruch später, gilt dessen Beginn; vor Juli 2023 nie. -/
@@ -372,6 +467,37 @@ theorem erstenMonatG_beispiele :
 theorem endeKalendermonat_beispiele :
     endeKalendermonat ⟨2024, 2, 10⟩ = ⟨2024, 2, 29⟩ ∧ endeKalendermonat ⟨2025, 2, 10⟩ = ⟨2025, 2, 28⟩ ∧
     endeKalendermonat ⟨2026, 12, 1⟩ = ⟨2026, 12, 31⟩ ∧ endeKalendermonat ⟨2026, 4, 30⟩ = ⟨2026, 4, 30⟩ := by
+  decide
+
+/-- Die Endegründe nach § 21g Abs 3a: Das erste Ereignis zählt; der Anspruch endet am Monatsletzten dieses Ereignisses; ohne Ereignis kein Ende. -/
+theorem endeAnspruch21g_beispiele :
+    endeAnspruch21g {} = none ∧
+    endeAnspruch21g { tod := some ⟨2026, 5, 10⟩ } = some ⟨2026, 5, 31⟩ ∧
+    endeAnspruch21g { versicherungEndet := some ⟨2026, 2, 3⟩ } = some ⟨2026, 2, 28⟩ ∧
+    endeAnspruch21g { pflegegeldEndet := some ⟨2024, 2, 3⟩ } = some ⟨2024, 2, 29⟩ ∧
+    endeAnspruch21g { voraussetzungWegfall := some ⟨2026, 12, 31⟩ } = some ⟨2026, 12, 31⟩ ∧
+    endeAnspruch21g { tod := some ⟨2026, 5, 10⟩, pflegegeldEndet := some ⟨2026, 4, 20⟩, versicherungEndet := some ⟨2026, 8, 1⟩ } = some ⟨2026, 4, 30⟩ ∧
+    endeAnspruch21g { tod := some ⟨2026, 5, 10⟩, voraussetzungWegfall := some ⟨2026, 3, 20⟩ } = some ⟨2026, 3, 31⟩ := by
+  decide
+
+/-- Die Endegründe nach § 21h Abs 9a: Z 1 und 2 enden mit dem Vormonat des Beginns nach § 21g (im Jänner mit dem 31. Dezember des Vorjahres), die übrigen Gründe mit dem Monat des Ereignisses;
+das erste Ereignis zählt. -/
+theorem endeAnspruch21h_beispiele :
+    endeAnspruch21h {} = none ∧
+    endeAnspruch21h { beginn21gPflegende := some ⟨2026, 5, 10⟩ } = some ⟨2026, 4, 30⟩ ∧
+    endeAnspruch21h { beginn21gVorrangig := some ⟨2026, 1, 15⟩ } = some ⟨2025, 12, 31⟩ ∧
+    endeAnspruch21h { beginn21gPflegende := some ⟨2026, 2, 10⟩ } = some ⟨2026, 1, 31⟩ ∧
+    endeAnspruch21h { beginn21gPflegende := some ⟨2026, 3, 10⟩ } = some ⟨2026, 2, 28⟩ ∧
+    endeAnspruch21h { beginn21gPflegende := some ⟨2026, 12, 10⟩ } = some ⟨2026, 11, 30⟩ ∧
+    endeAnspruch21h { beginn21gPflegende := some ⟨2024, 3, 10⟩ } = some ⟨2024, 2, 29⟩ ∧
+    endeAnspruch21h { pflegegeldEndet := some ⟨2026, 5, 10⟩ } = some ⟨2026, 5, 31⟩ ∧
+    endeAnspruch21h { haeuslichePflegeEndet := some ⟨2026, 6, 10⟩ } = some ⟨2026, 6, 30⟩ ∧
+    endeAnspruch21h { ueberwiegendePflegeEndet := some ⟨2026, 7, 10⟩ } = some ⟨2026, 7, 31⟩ ∧
+    endeAnspruch21h { voraussetzungWegfall := some ⟨2026, 8, 10⟩ } = some ⟨2026, 8, 31⟩ ∧
+    endeAnspruch21h { einkommensgrenzeUeberschritten := some ⟨2026, 9, 10⟩ } = some ⟨2026, 9, 30⟩ ∧
+    endeAnspruch21h { tod := some ⟨2026, 10, 10⟩ } = some ⟨2026, 10, 31⟩ ∧
+    endeAnspruch21h { tod := some ⟨2026, 10, 10⟩, beginn21gPflegende := some ⟨2026, 11, 1⟩ } = some ⟨2026, 10, 31⟩ ∧
+    endeAnspruch21h { tod := some ⟨2026, 10, 10⟩, einkommensgrenzeUeberschritten := some ⟨2026, 3, 1⟩ } = some ⟨2026, 3, 31⟩ := by
   decide
 
 /-- Das Ende des Kalendermonats liegt im selben Jahr und Monat; der Tag ist die Zahl der Tage des Monats. -/
@@ -393,7 +519,7 @@ theorem einkommensgrenze_beispiele :
 /-- Beispiel für § 21h (Monat 2026): Stufe 4, häuslich, seit einem Jahr überwiegend, kein Anspruch nach § 21g, Einkommen unter der Grenze. -/
 def beispielH : Lage21h :=
   { naherAngehoeriger := true, stufeNr := 4, haeuslicheUmgebung := true, ueberwiegendSeitEinemJahr := .ja, anspruch21gBesteht := false,
-    anderePersonFuerPflegefall := false, anderenPflegefallMitBonus := false, jahresnetto := 1200000, grenzeMonat := 171090 }
+    anderePersonFuerPflegefall := false, anderenPflegefallMitBonus := false, jahresnetto := 1200000, grenzeMonat := 171090, stufe4ImJahreszeitraum := .ja }
 
 /-- Anspruch nach § 21h: alle Voraussetzungen ja; jede fehlende nein; ein feststehendes „nein“ schlägt die offene Wertung; die offene Wertung bleibt offen. -/
 theorem anspruch21hImMonat_beispiele :
@@ -409,15 +535,41 @@ theorem anspruch21hImMonat_beispiele :
     anspruch21hImMonat { beispielH with jahresnetto := 12 * 171090 } = .ja ∧
     anspruch21hImMonat { beispielH with ueberwiegendSeitEinemJahr := .nein } = .nein ∧
     anspruch21hImMonat { beispielH with ueberwiegendSeitEinemJahr := .offen } = .offen ∧
-    anspruch21hImMonat { beispielH with ueberwiegendSeitEinemJahr := .offen, stufeNr := 2 } = .nein := by
+    anspruch21hImMonat { beispielH with ueberwiegendSeitEinemJahr := .offen, stufeNr := 2 } = .nein ∧
+    anspruch21hImMonat { beispielH with stufe4ImJahreszeitraum := .nein } = .nein ∧
+    anspruch21hImMonat { beispielH with stufe4ImJahreszeitraum := .nein, stufeNr := 5 } = .nein ∧
+    anspruch21hImMonat { beispielH with stufe4ImJahreszeitraum := .offen } = .offen ∧
+    anspruch21hImMonat { beispielH with stufe4ImJahreszeitraum := .ja } = .ja := by
   decide
 
-/-- Die Prüfung eines Monats hängt nicht vom Zeitpunkt der Antragstellung ab (RS0142813): Das Ergebnis ist eine Funktion der Tatsachen des Monats allein; ein Antrag begrenzt nur den
-ersten Bezugsmonat. -/
-theorem pflege_beim_antrag_unerheblich (l : Lage21h) (antragMonat1 antragMonat2 beginn : Nat) :
-    anspruch21hImMonat l = anspruch21hImMonat l ∧ erstenMonatH antragMonat1 beginn ≥ beginn ∧ erstenMonatH antragMonat2 beginn ≥ beginn := by
-  unfold erstenMonatH
-  refine ⟨rfl, ?_, ?_⟩ <;> omega
+/-- Die Pflege muss beim Antrag nicht mehr aufrecht sein (RS0142813): Für jeden Monat ab dem ersten Bezugsmonat hängt der Anspruch nur von den Tatsachen des Monats ab, nicht vom Antragszeitpunkt;
+zwei Anträge mit verschiedenem Antragsmonat führen für Monate ab beiden ersten Bezugsmonaten zum selben Ergebnis, und vor dem ersten Bezugsmonat gebührt nichts. -/
+theorem pflege_beim_antrag_unerheblich (l : Lage21h) (monat antrag1 antrag2 beginn : Nat)
+    (h1 : erstenMonatH antrag1 beginn ≤ monat) (h2 : erstenMonatH antrag2 beginn ≤ monat) :
+    anspruchFuerMonat l monat antrag1 beginn = anspruchFuerMonat l monat antrag2 beginn ∧
+    anspruchFuerMonat l monat antrag1 beginn = anspruch21hImMonat l ∧
+    (monat < erstenMonatH antrag1 beginn → anspruchFuerMonat l monat antrag1 beginn = .nein) := by
+  unfold anspruchFuerMonat
+  have n1 : ¬ monat < erstenMonatH antrag1 beginn := by omega
+  have n2 : ¬ monat < erstenMonatH antrag2 beginn := by omega
+  refine ⟨?_, ?_, ?_⟩
+  · simp [n1, n2]
+  · simp [n1]
+  · intro h; simp [h]
+
+/-- Der Bezugsbeginn nach Abs 3: Der erste Monat nach der Rückwirkung; gewährt wird nur, wenn die Voraussetzungen am Monatsersten nach dem Antrag noch vorliegen (Wertung). -/
+theorem bezugsbeginn_beispiele :
+    bezugsbeginn (monatNr ⟨2025, 5, 20⟩) (monatNr ⟨2020, 1, 1⟩) .ja = ⟨.ja, monatNr ⟨2024, 6, 1⟩⟩ ∧
+    (bezugsbeginn (monatNr ⟨2025, 5, 20⟩) (monatNr ⟨2020, 1, 1⟩) .nein).gewaehrt = .nein ∧
+    (bezugsbeginn (monatNr ⟨2025, 5, 20⟩) (monatNr ⟨2020, 1, 1⟩) .offen).gewaehrt = .offen := by
+  decide
+
+/-- Anspruch für einen Monat bei Antrag im Mai 2025 und früherem Beginn: der Monat vor dem ersten Bezugsmonat (Mai 2024) nicht, der erste (Juni 2024) und spätere schon. -/
+theorem anspruchFuerMonat_beispiele :
+    anspruchFuerMonat beispielH (monatNr ⟨2024, 5, 1⟩) (monatNr ⟨2025, 5, 20⟩) (monatNr ⟨2020, 1, 1⟩) = .nein ∧
+    anspruchFuerMonat beispielH (monatNr ⟨2024, 6, 1⟩) (monatNr ⟨2025, 5, 20⟩) (monatNr ⟨2020, 1, 1⟩) = .ja ∧
+    anspruchFuerMonat beispielH (monatNr ⟨2025, 6, 1⟩) (monatNr ⟨2025, 5, 20⟩) (monatNr ⟨2020, 1, 1⟩) = .ja := by
+  decide
 
 /-- Rückwirkung bei § 21h: Antrag im Mai 2025: ein Jahr ab dem Folgemonat Juni 2025 zurück ist Juni 2024; frühestens Juli 2023; nicht vor Beginn der Voraussetzungen. -/
 theorem erstenMonatH_beispiele :
@@ -430,7 +582,8 @@ theorem erstenMonatH_beispiele :
 
 /-- Die Meldung binnen vier Wochen: Wegfall Mittwoch, 2. 12. 2026, Ende Mittwoch, 30. 12. 2026; Wegfall Samstag, 2. 5. 2026: Ende verschoben auf Montag, 1. 6. 2026. -/
 theorem meldungEnde_beispiele :
-    meldungEnde kalender2026 (tagNr 2026 12 2) = tagNr 2026 12 30 ∧ meldungEnde kalender2026 (tagNr 2026 5 2) = tagNr 2026 6 1 := by
+    meldungEnde .avg kalender2026 (tagNr 2026 12 2) = some (tagNr 2026 12 30) ∧ meldungEnde .avg kalender2026 (tagNr 2026 5 2) = some (tagNr 2026 6 1) ∧
+    meldungEnde .asvg kalender2026 (tagNr 2026 12 2) = none := by
   decide +kernel
 
 end AustrianLawLean.BPGG.Angehoerigenbonus
