@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -122,7 +123,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 **Annahmen:**
 
 * **Dauer nach Erhöhung (§ 21c Abs 1 Satz 4):** Die ersten drei Monate je Person gelten für die erste Maßnahme; bei einer neuerlichen Vereinbarung wegen wesentlicher Erhöhung des Pflegebedarfs um mindestens eine Stufe kommen höchstens weitere drei Monate hinzu (`bezugsmonate 1 1 true 5 = 3`), insgesamt höchstens sechs je Person und je pflegebedürftiger Person. Ohne Erhöhung liest das Modell Satz 1 und 2 als drei Monate je Person insgesamt (Lesart; der Wortlaut sagt nicht ausdrücklich, ob eine neuerliche Vereinbarung ohne Erhöhung weitere Monate bis zur Grenze von drei erlaubt; das Modell erlaubt sie, bis die drei Monate verbraucht sind).
-* **Verfahrensrecht:** Über das Pflegekarenzgeld entscheidet das Bundesamt für Soziales und Behindertenwesen, das nicht zu den Sozialversicherungsträgern zählt; vor ihm gilt nach § 24 BPGG das AVG. Die Fristfunktionen dieses Moduls rechnen deshalb nach den AVG-Bausteinen ohne Parameter für das Verfahrensrecht (anders als die Module zu den Sozialversicherungsträgern).
+* **Verfahrensrecht:** Die Zuwendungsentscheidung nach § 21d trifft das Bundesamt für Soziales und Behindertenwesen, das nicht zu den Sozialversicherungsträgern zählt; dort gilt nach § 24 BPGG das AVG, deshalb rechnet `bescheidVerlangenEnde` (§ 21d) ohne Parameter nach den AVG-Bausteinen. Die Frist des § 21e Abs 1 knüpft dagegen an den Entscheidungsträger nach § 22 an, also einen Sozialversicherungsträger; `abschlussEnde` hat deshalb den Parameter `Verfahren` (AVG-Zweig wie bisher, ASVG-Zweig `none`, weil die ASVG-Fristregeln nicht gelesen sind), wie in den anderen Modulen.
 * **Monatliche Beträge:** Der Wortlaut des § 21c Abs 3a Satz 2 stellt das tägliche Arbeitslosengeld der monatlichen Geringfügigkeitsgrenze gegenüber, ohne eine Umrechnung zu nennen. Das Modell rechnet den Grundbetrag und die Untergrenze als Monatsbeträge in Cent und überlässt die Umrechnung dem Aufrufer.
 * **Rundung des Kinderzuschlags:** § 21c Abs 4 Satz 2 sagt „kaufmännisch gerundet auf einen Cent“; das Modell rundet auf halbe Cent auf (`kinderzuschlagTag`).
 * **Antragsfrist (§ 21d Abs 3):** Zwei Monate nach Beginn der Maßnahme enden am gleichen Tag des zweiten Folgemonats, bei freiem Tag am nächsten Werktag (§ 32 Abs 2 und § 33 Abs 2 AVG, Annahme). Am Endtag ist der Antrag noch rechtzeitig. „Bis zur Beendigung“ der Maßnahme zählt den Tag der Beendigung mit, „vor dem Ende“ in Satz 3 nicht (wörtliche Lesart).
@@ -148,7 +149,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 
 ## Mutationstest
 
-Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 101 Mutanten, 100 gültig, 100 getötet, 0 überlebt, 1 ungültig.
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 101 Mutanten, 99 gültig, 99 getötet, 0 überlebt, 2 ungültig.
 
 * **Überlebende:** Keine.
 * **Sätze ohne brechenden Mutanten:** Keine.
@@ -160,6 +161,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.BPGG.Pflegekarenzgeld
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender fristEndeWochen fristEndeMonate kalender2026 tagNr)
+open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Anspruch und Dauer (§ 21c Abs 1 und 3b) -/
@@ -192,6 +194,7 @@ siehe Annahmen). Je Person gelten höchstens sechs Monate und je zu betreuender 
 @key p21c/abs1/satz3
 @key p21c/abs1/satz4 -/
 def bezugsmonate (bisherDiesePerson bisherInsgesamt : Nat) (erhoehungUmStufe : Bool) (beantragt : Nat) : Nat :=
+  -- Die Grenze „6 − bisherDiesePerson“ ist wegen der Grenze je pflegebedürftiger Person (6 − bisherInsgesamt) nur dann überflüssig, wenn bisherDiesePerson ≤ bisherInsgesamt gilt; sie bleibt als eigene Wortlautgrenze (Satz 3 und 4: je Person) stehen.
   let folgezeitraum := if bisherDiesePerson = 0 || erhoehungUmStufe then 3 else 3 - bisherDiesePerson
   min beantragt (min folgezeitraum (min (6 - bisherDiesePerson) (6 - bisherInsgesamt)))
 
@@ -310,7 +313,7 @@ def antragsausgang (k : Kalender) (beginn : Datum) (massnahmeEnde antrag : Tag) 
 /-- **§ 21e Abs 1:** Ist ein Verfahren auf Gewährung oder Erhöhung des Pflegegeldes noch nicht abgeschlossen, schließt der Entscheidungsträger es grundsätzlich binnen zwei Wochen
 ab Einlangen der Erklärung ab.
 @key p21e/abs1 -/
-def abschlussEnde (k : Kalender) (einlangenErklaerung : Tag) : Tag := fristEndeWochen k einlangenErklaerung 2
+def abschlussEnde (v : Verfahren) (k : Kalender) (einlangenErklaerung : Tag) : Option Tag := nachVerfahren v (fristEndeWochen k einlangenErklaerung 2)
 
 /-- **§ 21e Abs 3:** Die Maßnahme gilt als vorzeitig beendet 14 Tage nach Wegfall des Grundes.
 @key p21e/abs3 -/
@@ -459,8 +462,8 @@ theorem antragsausgang_ende_vor_frist :
 
 /-- Das Verfahren ist binnen zwei Wochen abzuschließen: Einlangen Mittwoch, 2. 12. 2026, Ende Mittwoch, 16. 12. 2026; Einlangen Montag, 30. 11. 2026, Ende Montag, 14. 12. 2026. -/
 theorem abschlussEnde_beispiele :
-    abschlussEnde kalender2026 (tagNr 2026 12 2) = tagNr 2026 12 16 ∧ abschlussEnde kalender2026 (tagNr 2026 11 30) = tagNr 2026 12 14 ∧
-    abschlussEnde kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 := by
+    abschlussEnde .avg kalender2026 (tagNr 2026 12 2) = some (tagNr 2026 12 16) ∧ abschlussEnde .avg kalender2026 (tagNr 2026 11 30) = some (tagNr 2026 12 14) ∧
+    abschlussEnde .avg kalender2026 (tagNr 2026 12 11) = some (tagNr 2026 12 28) ∧ abschlussEnde .asvg kalender2026 (tagNr 2026 12 2) = none := by
   decide +kernel
 
 /-- Vorzeitiges Ende 14 Tage nach Wegfall des Grundes; zu viel Gezahltes wird zurückgezahlt, nie negativ. -/

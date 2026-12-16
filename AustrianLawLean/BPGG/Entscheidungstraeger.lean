@@ -78,6 +78,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 
 **Annahmen:**
 
+* **Alle Entscheidungsträger sind Sozialversicherungsträger:** Das gilt nur für die in § 22 Abs 1 Z 1 bis 5 genannten Träger (`istSozialversicherungstraeger`). § 22 Abs 3 ermächtigt den Bundesminister, die Durchführung durch Verordnung einem anderen Entscheidungsträger zu übertragen; ein solcher kann kein Sozialversicherungsträger sein, dann gilt vor ihm das AVG (`Verfahren.avg`). Eine solche Verordnung ist nicht erfasst, das Modell kennt `Traeger` nur für Abs 1.
 * **Jahresfrist des Abs 4:** Das Jahr ist verstrichen, sobald der Tag nach dem Jahrestag der Rechtskraft erreicht ist (siehe Spannungen).
 * **Rechtskrafttag und Antragstag** sind Kalendertage; eine Verzögerung durch Postlauf ist nicht berücksichtigt.
 * **Zuständigkeit je Personenkreis:** `Kreis22` fasst die Ziffern und Buchstaben des § 3 Abs 1 so zusammen, wie § 22 Abs 1 sie nennt; ob eine Person zu einem Personenkreis gehört, prüft `AustrianLawLean.BPGG.Anspruchsberechtigung`.
