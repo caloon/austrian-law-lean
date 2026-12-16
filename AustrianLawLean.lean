@@ -2112,6 +2112,7 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UGB.AnhangAngaben
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
@@ -2121,6 +2122,7 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2133,7 +2135,11 @@ import AustrianLawLean.UGB.Gewinnausschuettung
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
+import AustrianLawLean.UGB.JahresabschlussGliederung
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
+import AustrianLawLean.UGB.KonzernabschlussInhalt
+import AustrianLawLean.UGB.KonzernabschlussPflicht
+import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OGAnmeldungBeteiligung
