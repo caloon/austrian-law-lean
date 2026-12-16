@@ -44,8 +44,8 @@ Bewilligung; `none` zählt als größter Wert) und keine Aussage eines Gesetzes.
   `none`, hier ist die Lage auf beiden Seiten dieselbe).
 * Eine Änderung der Lage mit der Größe (etwa ein größeres Becken, das den Nachbarabstand verändert): `Lage` ist
   auf beiden Seiten des Satzes dieselbe.
-* Einfriedung und Photovoltaik: Dort gibt es keine allgemeine Größenordnung (Einfriedung: Höhe, Sockel,
-  mauerartig; Photovoltaik: Leistung, Höhe, Dachparallelität); nicht untersucht.
+* Einfriedung und Photovoltaik: `Bauordnung.EinfriedungPhotovoltaikMonoton` (Ordnung nur nach Höhe und Sockel bzw.
+  Leistung und Höhe, bei gleicher Bauart und Anbringung).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -99,7 +99,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/GOGNR/Fristen.lean",
-        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean",
+        "AustrianLawLean/GOGNR/SitzungAllaussagen.lean"
       ]
     },
     {
