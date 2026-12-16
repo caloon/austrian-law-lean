@@ -389,6 +389,15 @@ import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.BPGG.Anpassung
 import AustrianLawLean.BPGG.Einstufung
+import AustrianLawLean.BPGG.Uebergang1993BPGG
+import AustrianLawLean.BPGG.AusgleichBPGG
+import AustrianLawLean.BPGG.UebergangBis1999BPGG
+import AustrianLawLean.BPGG.UebergangNovellenBPGG
+import AustrianLawLean.BPGG.UebergangLaenderBPGG
+import AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
+import AustrianLawLean.BPGG.MitwirkungQualitaetBPGG
+import AustrianLawLean.BPGG.ProjekteVerweisungenBPGG
+import AustrianLawLean.BPGG.InkrafttretenBPGG
 import AustrianLawLean.Faelle.Pflegegeld
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.ABGB.HaftungDritte
