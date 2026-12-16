@@ -33,6 +33,25 @@ Voraussetzungen, die der Satz trägt:
 * **§ 5 Abs 2** (`frist5_kuerzerer_vorlauf`; gültiges Datum ab 2000): Ein vom Gericht verkürzter Vorlauf (drei bis zwölf
   Monate) lässt die Frist nie später enden als ein längerer, auch als der volle von zwölf Monaten.
 
+## Rechtsprechung
+
+Keine eigene. Die Abfrage (RIS, Justiz, 12. 12. 2026) und die gelesenen Entscheidungen stehen im Kopf von
+`TEG/Verschollenheit.lean`; die Sätze dieses Moduls sind Aussagen über die Rechnung des Modells, keine
+Rechtsprechungssätze.
+
+## Befunde
+
+Alle Befunde gelten für die Rechnung des Grundmoduls (Lesarten oben), nicht für das tagesgenaue Gesetz.
+
+* **Die Frist des § 3 hängt nur an Kalenderjahren:** Vor dem 1. Jänner des Jahres `y + 6` ist sie nie abgelaufen, auch
+  nicht für einen Verschollenen über 80 (`frist3_nie_vor_sechs_jahren`); ab dem 1. Jänner des Jahres `y + 11` ist sie
+  für jede Geburt abgelaufen, sobald das Jahr des 25. Geburtstags vorbei ist (`frist3_spaetestens_nach_elf_jahren`).
+* **Die Jahresfrist nach § 4 Abs 2 ist nie später abgelaufen als die nach Abs 1**, wenn der Verschollene nicht nach dem
+  Jahr der Beendigung vermisst wurde (`frist4_abs2_nie_spaeter`); ohne diese Voraussetzung kann sie später enden
+  (`frist4_abs2_ohne_hv`).
+* **Ein verkürzter Vorlauf nach § 5 Abs 2 lässt die Frist nie später enden als ein längerer**
+  (`frist5_kuerzerer_vorlauf`).
+
 ## Nicht modelliert
 
 * Alles, was im Grundmodul „Nicht modelliert“ steht (Verschollenheit nach § 1, Umstände der §§ 4 bis 7, Verfahren).
