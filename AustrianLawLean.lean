@@ -410,6 +410,7 @@ import AustrianLawLean.AStG.Anwendungsbereich
 import AustrianLawLean.AStG.Beispielfall
 import AustrianLawLean.AStG.Informationspflicht
 import AustrianLawLean.AStG.Verfahren
+import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BemessungKrankengeld
