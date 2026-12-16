@@ -54,6 +54,8 @@ Beweislast, Lösungserklärung nach dem Zustimmungsurteil. Neu hier nicht hinzug
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 120, 121, 122, 169 ArbVG (Ergänzung zu `ArbVG/Betriebsratsschutz.lean`; Rechtsprechung dort) | `schutzende_untergrenze`, `schutzende_obergrenze`, `schutz_intervall`, `entlassung_nachtraeglich_gdw`, `voraussetzung121_erfuellt_gdw`, `zumutbarkeit_schliesst_entlassung_aus`, `voraussetzung121_monoton`
+
 namespace AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 
 open AustrianLawLean.Grundlagen

@@ -46,6 +46,8 @@ Montag bis Freitag; beliebige Betriebskalender und ein zu kleiner Fuel von `naec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 105, 106, 107, 169 ArbVG: Wochenfrist, Vorverfahren, Anfechtungsfristen und Beratungsfrist für alle Tage und Kalender | `wochenfrist_grenzen`, `kuendigung_bis_sieben_tage`, `kuendigung_ohne_feiertage_scharf`, `anfechtung_zugang_mono`, `dritterArbeitstag_montagBisFreitag`
+
 namespace AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
 
 open AustrianLawLean.Grundlagen

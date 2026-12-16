@@ -36,6 +36,8 @@ Wie in `Betriebsrat`; insbesondere keine Rechtsprechung zur Berechnung der Bruch
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 50, 117 ArbVG (Allaussagen zu `ArbVG/Betriebsrat.lean`) | `mitgliederzahl_schritt`, `mitgliederzahl_sprung_gdw`, `freistellung_pos_iff`, `freistellung_mono`, `freistellung_le_mitgliederzahl`, `freistellung_getrennt_unvergleichbar`, `mitgliederzahl_gruppen_unvergleichbar`
+
 namespace AustrianLawLean.ArbVG.Betriebsrat
 
 /-- § 50 Abs 1: Ein Arbeitnehmer mehr erhöht die Mitgliederzahl um höchstens ein Mitglied und senkt sie nie. -/
