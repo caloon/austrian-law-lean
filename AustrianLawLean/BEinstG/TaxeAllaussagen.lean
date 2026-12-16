@@ -40,7 +40,7 @@ Zitate (Wortlaut wie im Modul `BEinstG.Beschaeftigungspflicht`):
 * **Jede Stufe ist teurer, jedes Jahr ist teurer (`satz_stufen_steigen`, `satz_jahre_steigen`):** In
   jedem der Jahre 2024 bis 2027 sind die drei Beträge echt aufsteigend, und jeder Betrag ist in jedem
   späteren dieser Jahre höher.
-* **Ohne beschäftigte behinderte Personen wächst die Taxe mit der Betriebsgröße
+* **Ohne beschäftigte behinderte Personen sinkt die Taxe mit der Betriebsgröße nie
   (`taxe_ohne_behinderte_form`, `taxe_ohne_behinderte_monoton`):** Ein Betrieb mit `g` Dienstnehmern
   ohne beschäftigte behinderte Personen (leere Liste `behinderte`) zahlt monatlich `100 · Satz(Stufe) · (g / 25)` Cent; mit mehr
   Dienstnehmern zahlt er in 2024 bis 2027 nie weniger, auch nicht an den Stufengrenzen.
