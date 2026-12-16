@@ -486,6 +486,7 @@ import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.Bauordnung
+import AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
 import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauRG.Bestellung
@@ -1089,6 +1090,7 @@ import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.Fragen.BankenEinlagen
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.Fragen.Bauen
+import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.Fragen.Baurecht
@@ -1143,6 +1145,7 @@ import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
+import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
@@ -1308,6 +1311,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
@@ -1325,6 +1329,7 @@ import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Gutachten
 import AustrianLawLean.FSG.Klassen
+import AustrianLawLean.FSG.KlassenAllaussagen
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
@@ -1391,6 +1396,7 @@ import AustrianLawLean.GOGNR.FristenAllaussagen
 import AustrianLawLean.GOGNR.Gesetzgebungsverfahren
 import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Ordnungsruf
+import AustrianLawLean.GOGNR.SitzungAllaussagen
 import AustrianLawLean.GRBG.Beschwerde
 import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.GrEStG.Steuer
@@ -2384,6 +2390,7 @@ import AustrianLawLean.WMG.Anrechnung
 import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
+import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz

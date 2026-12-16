@@ -17,7 +17,8 @@
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Anrechnung.lean",
         "AustrianLawLean/WMG/Gesamtleistung.lean",
-        "AustrianLawLean/WMG/Mindeststandards.lean"
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/MindeststandardsAllaussagen.lean"
       ]
     },
     {
@@ -34,6 +35,7 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/MindeststandardsAllaussagen.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Sozialhilfe.lean"
       ],

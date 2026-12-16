@@ -43,6 +43,8 @@ Keine: Die Sätze sind Rechnung aus der Tabelle des Abs 3 und den Klassendefinit
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 1 und 3 FSG (Allaussagen zum Besitz einer einzelnen Klasse, Ergänzung zu `FSG/Klassen.lean`) | `deckt_a1_gdw`, `deckt_a2_gdw`, `deckt_a_gdw`, `a2_abgeleitet_nur_ueber_a1`, `a2_besitz_grenze`, `kette_a1_a2_a`, `c1_nie_ueber_7500`
+
 namespace AustrianLawLean.FSG.KlassenAllaussagen
 
 open AustrianLawLean.FSG.Klassen

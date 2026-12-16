@@ -55,6 +55,8 @@ Keine. Abfragen und Ergebnis stehen im Kopf von `GOGNR/Fristen.lean` (VfGH, 0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 46 Abs 6 und 7 GOG-NR (Ergänzung zu `GOGNR/Fristen.lean`; keine Rechtsprechung) | `zaehlung`, `endtag_werktag`, `wachstum`, `sitzung_ohne_feiertage`, `begrenzt_wenn_keine_drei`, `rueckfall_beispiel`
+
 namespace AustrianLawLean.GOGNR.SitzungAllaussagen
 
 open Grundlagen Fristen

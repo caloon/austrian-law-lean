@@ -51,6 +51,8 @@ größter Wert) und keine Aussage eines Gesetzes.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Einfriedung und Photovoltaik in allen neun Bauordnungen (Querschnitte, kein neuer Gesetzestext) | `einfriedung_niedriger_nie_strenger`, `photovoltaik_kleiner_nie_strenger`, `abstandsflaechen_voraussetzung_zaun_pv`
+
 namespace AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
 
 open Grundlagen Grundlagen.Bauen

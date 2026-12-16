@@ -52,6 +52,8 @@ offen sein (`WMG.Gesamtleistung.offen_gdw`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 2, § 8 Abs 2 WMG, WMG-VO 2026 | `monatsleistung_pos_gdw`, `monatsleistung_klippe`, `gesamteinkommen_sprung_an_der_klippe`, `rund_scharf`, `vo2026_monoton_im_promillesatz`
+
 namespace AustrianLawLean.WMG.MindeststandardsAllaussagen
 
 open AustrianLawLean.WMG.Mindeststandards
