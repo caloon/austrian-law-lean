@@ -1000,6 +1000,15 @@ import AustrianLawLean.Praxisfaelle.VerwaltungsabgabeFeldstuecke
 import AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.VfGG.Eingabengebuehr
+import AustrianLawLean.VfGG.GrundbausteineVfGH
+import AustrianLawLean.VfGG.KompetenzfeststellungVfGH
+import AustrianLawLean.VfGG.VereinbarungsfeststellungVfGH
+import AustrianLawLean.VfGG.UntersuchungsausschussAnfechtungVfGH
+import AustrianLawLean.VfGG.UntersuchungsausschussBeschwerdeVfGH
+import AustrianLawLean.VfGG.VerordnungspruefungVfGH
+import AustrianLawLean.VfGG.GesetzespruefungVfGH
+import AustrianLawLean.VfGG.StaatsvertragspruefungVfGH
+import AustrianLawLean.VfGG.WahlanfechtungVfGH
 import AustrianLawLean.VwGG.Eingabengebuehr
 import AustrianLawLean.VwGG.AufschiebendeWirkung
 import AustrianLawLean.VwGG.Aufwandersatz
