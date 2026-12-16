@@ -39,6 +39,12 @@ BEISPIEL_XHTML = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 class TestCellarOffline(unittest.TestCase):
+    def setUp(self) -> None:
+        # Hermetisch: weder `.ris-cache` im Haupt-Checkout noch RIS_CACHE_DIRS dürfen den Test beeinflussen.
+        p = mock.patch.object(cellar.zwischenspeicher, "finde", return_value=None)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_normalisiere_und_hash_stabilitaet(self) -> None:
         t1 = cellar.normalisiere(BEISPIEL_XHTML)
         self.assertNotIn("ignoreMe", t1)
@@ -119,8 +125,60 @@ class TestCellarOffline(unittest.TestCase):
             self.assertIn("Fahrpreisentschädigung", daten["text"])
 
     def test_ungueltige_celex_abgelehnt(self) -> None:
-        with self.assertRaises(ValueError):
-            cellar.validiere_celex("../etc/passwd")
+        for falsch in ("../etc/passwd", "x..y.z", "3202R0782", "32021r0782", "32021R0782/x"):
+            with self.assertRaises(ValueError, msg=falsch):
+                cellar.validiere_celex(falsch)
+        for richtig in ("32021R0782", "32016R0679", "32003L0088", "62019CJ0311", "32016R0679R(01)"):
+            self.assertEqual(cellar.validiere_celex(richtig), richtig)
+
+    def test_sprache_validiert_kein_pfad_ausserhalb(self) -> None:
+        self.assertEqual(cellar.validiere_sprache(" ENG "), "eng")
+        self.assertEqual(cellar.validiere_sprache(""), "deu")
+        for falsch in ("/../../../escaped", "../x", "de/en", "deutsch", "d", "d e"):
+            with self.assertRaises(ValueError, msg=falsch):
+                cellar.validiere_sprache(falsch)
+        with tempfile.TemporaryDirectory() as tmp:
+            basis = Path(tmp) / "cache"
+            with mock.patch.object(cellar, "_http_get", return_value=BEISPIEL_XHTML.encode("utf-8")) as http:
+                with self.assertRaises(ValueError):
+                    cellar.hole_html("32021R0782", sprache="/../../../escaped", cache_dir=basis)
+                http.assert_not_called()
+            self.assertEqual(list(Path(tmp).rglob("*.html")), [])
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = cellar.main(["32021R0782", "--sprache", "../x"])
+            self.assertEqual(rc, 1)
+            self.assertIn("Ungültige Sprache", err.getvalue())
+
+    def test_unplausible_antwort_nicht_gecacht(self) -> None:
+        for body in (b"", b"<html><body><p>Fehler 500</p></body></html>", b"\xff\xfe Artikel"):
+            with tempfile.TemporaryDirectory() as tmp:
+                cache = Path(tmp)
+                with mock.patch.object(cellar, "_http_get", return_value=body):
+                    with self.assertRaises(ValueError, msg=body):
+                        cellar.hole_html("32021R0782", cache_dir=cache)
+                self.assertEqual(list(cache.iterdir()), [])
+
+    def test_schreiben_atomar_ohne_tmp_reste(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "neu"
+            with mock.patch.object(cellar, "_http_get", return_value=BEISPIEL_XHTML.encode("utf-8")):
+                cellar.hole_html("32021R0782", cache_dir=cache)
+            self.assertEqual([p.name for p in cache.iterdir()], ["32021R0782_deu.html"])
+            with mock.patch.object(cellar.os, "replace", side_effect=OSError("kaputt")):
+                with self.assertRaises(OSError):
+                    cellar._schreibe_atomar(cache / "x.html", "inhalt")
+            self.assertEqual([p.name for p in cache.iterdir()], ["32021R0782_deu.html"])
+
+    def test_cli_oserror_ohne_traceback(self) -> None:
+        err = io.StringIO()
+        with (
+            mock.patch.object(cellar, "hole_html", side_effect=PermissionError("kein Zugriff")),
+            contextlib.redirect_stderr(err),
+        ):
+            rc = cellar.main(["32021R0782"])
+        self.assertEqual(rc, 1)
+        self.assertIn("kein Zugriff", err.getvalue())
 
 
 if __name__ == "__main__":

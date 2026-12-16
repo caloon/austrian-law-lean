@@ -19,12 +19,15 @@ lokalen Zwischenspeicher `.ris-cache/cellar/` abgelegt (nicht im Repo; im Worktr
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime
 import hashlib
 import html
 import json
+import os
 import re
 import sys
+import tempfile
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
@@ -35,7 +38,12 @@ import zwischenspeicher  # noqa: E402
 
 CELLAR_BASIS = "https://publications.europa.eu/resource/celex/"
 HASH_ART = "eu-text-v1"
-CELEX_RE = re.compile(r"^[0-9A-Za-z()_.-]{5,40}$")
+# CELEX: Sektor und Jahr (5 Ziffern), Art (1-2 Großbuchstaben), laufende Nummer (4 Ziffern),
+# optional Berichtigung `R(01)` bzw. Fassung `(01)`; z. B. 32021R0782, 32003L0088, 62019CJ0311.
+CELEX_RE = re.compile(r"^[0-9]{5}[A-Z]{1,2}[0-9]{4}(?:R?\([0-9]{2}\))?$")
+SPRACHE_RE = re.compile(r"^[a-z]{2,3}$")
+# Ein abgerufener Rechtstext muss mindestens ein Artikelwort enthalten, sonst wird er nicht zwischengespeichert.
+PLAUSIBEL_RE = re.compile(r"\b(?:Artikel|Article)\b", re.I)
 SPRACHE_HEADER = {
     "deu": "de,deu;q=0.9",
     "de": "de,deu;q=0.9",
@@ -87,6 +95,14 @@ def validiere_celex(celex: str) -> str:
     wert = celex.strip()
     if not CELEX_RE.match(wert):
         raise ValueError(f"Ungültige CELEX-Nummer: {celex!r}")
+    return wert
+
+
+def validiere_sprache(sprache: str) -> str:
+    """Gibt den Sprachcode (klein, 2-3 Buchstaben) zurück; alles andere (auch Pfadzeichen) ist ein ValueError."""
+    wert = sprache.strip().lower() or "deu"
+    if wert not in SPRACHE_HEADER and not SPRACHE_RE.match(wert):
+        raise ValueError(f"Ungültige Sprache: {sprache!r} (erwartet z. B. deu, eng, fra)")
     return wert
 
 
@@ -143,7 +159,7 @@ def hole_html(
     """
     norm_celex = validiere_celex(celex)
     url = cellar_url(norm_celex)
-    spr = sprache.strip().lower() or "deu"
+    spr = validiere_sprache(sprache)
     lang_header = SPRACHE_HEADER.get(spr, spr)
     basis = cache_dir if cache_dir is not None else CACHE_DIR
     dateiname = f"{re.sub(r'[^A-Za-z0-9._-]', '_', norm_celex)}_{spr}.html"
@@ -170,10 +186,30 @@ def hole_html(
             {"Accept": "text/html", "Accept-Language": lang_header},
         )
 
-    inhalt = daten.decode("utf-8", errors="replace")
-    ziel.parent.mkdir(parents=True, exist_ok=True)
-    ziel.write_text(inhalt, encoding="utf-8")
+    try:
+        inhalt = daten.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"Antwort von {url} ist kein gültiges UTF-8 ({exc}); nicht zwischengespeichert") from exc
+    if not PLAUSIBEL_RE.search(normalisiere(inhalt)):
+        raise ValueError(
+            f"Antwort von {url} enthält keinen Rechtstext (leer oder ohne \"Artikel\"); nicht zwischengespeichert"
+        )
+    _schreibe_atomar(ziel, inhalt)
     return inhalt, url, False
+
+
+def _schreibe_atomar(ziel: Path, inhalt: str) -> None:
+    """Schreibt über eine temporäre Datei im selben Ordner und `os.replace` (nie eine halbe Datei im Cache)."""
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=ziel.parent, prefix=ziel.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(inhalt)
+        os.replace(tmp, ziel)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
 
 
 _ARTIKEL_KOPF_RE = re.compile(r"^(?:Artikel|Article)\s+([0-9]+[a-zA-Z]*)\b", re.I)
@@ -234,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             sprache=args.sprache,
             ohne_cache=args.ohne_cache,
         )
-    except (ValueError, hoeflich.AbrufFehler, hoeflich.AbfragelimitFehler) as exc:
+    except (ValueError, OSError, hoeflich.AbrufFehler, hoeflich.AbfragelimitFehler) as exc:
         print(f"Fehler: {exc}", file=sys.stderr)
         return 1
 
