@@ -15,6 +15,8 @@ weitere dreitausend Arbeitnehmer ein weiteres Mitglied des Betriebsrates von der
 „In Betrieben, in denen getrennte Betriebsräte der Arbeiter und der Angestellten zu wählen sind, gelten die in Abs. 1 angeführten Zahlen für die betreffenden
 Arbeitnehmergruppen.“
 
+**Anwendung auf Gruppen (Lesart):** Der Wortlaut nennt den Vierhunderterschritt („in Betrieben mit mehr als tausend Arbeitnehmern für je weitere vierhundert“) nur für Betriebe, nicht für Arbeitnehmergruppen. Das Modell (`mitgliederzahl`) wendet für eine Arbeitnehmergruppe dieselbe Rechnung einschließlich des Vierhunderterschritts über 1000 an (Anwendung je Gruppe, vgl. `mitgliederzahl_gruppen_getrennt_mehr`); ob das dem Gesetz entspricht, ist offen (keine Rechtsprechung dazu gelesen).
+
 ## Befunde
 
 * **Die Mitgliederzahl wächst in Einerschritten** (`mitgliederzahl_schritt`): Ein Arbeitnehmer mehr erhöht sie um höchstens ein Mitglied und senkt sie nie.

@@ -13,7 +13,7 @@ Zitate (Wortlaut wie im Dateikopf von `Kuendigungsverfahren`):
 * **§ 105 Abs 2 Satz 2 ArbVG:** „Eine vor Ablauf dieser Frist ausgesprochene Kündigung ist rechtsunwirksam, es sei denn, dass der Betriebsrat eine Stellungnahme bereits abgegeben hat.“
 * **§ 105 Abs 4 ArbVG** (Auszug): „Der Betriebsrat kann auf Verlangen des gekündigten Arbeitnehmers binnen einer Woche nach Verständigung vom Ausspruch der Kündigung diese beim Gericht anfechten, wenn er der Kündigungsabsicht ausdrücklich widersprochen hat. Kommt der Betriebsrat dem Verlangen des Arbeitnehmers nicht nach, so kann dieser innerhalb von zwei Wochen nach Ablauf der für den Betriebsrat geltenden Frist die Kündigung selbst beim Gericht anfechten.“
 * **§ 106 Abs 1 ArbVG:** „Der Betriebsinhaber hat den Betriebsrat von jeder Entlassung eines Arbeitnehmers unverzüglich zu verständigen und innerhalb von drei Arbeitstagen nach erfolgter Verständigung auf Verlangen des Betriebsrates mit diesem die Entlassung zu beraten.“
-* **§ 107 ArbVG:** „In Betrieben, in denen Betriebsräte zu errichten sind, solche aber nicht bestehen, kann der betroffene Arbeitnehmer binnen zwei Wochen nach Zugang der Kündigung oder der Entlassung diese beim Gericht anfechten.“
+* **§ 107 ArbVG** (Auszug, Satz 1): „In Betrieben, in denen Betriebsräte zu errichten sind, solche aber nicht bestehen, kann der betroffene Arbeitnehmer binnen zwei Wochen nach Zugang der Kündigung oder der Entlassung diese beim Gericht anfechten.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -28,8 +28,8 @@ Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach �
 * **Die Wochenfrist ist sieben bis 21 Tage lang, die Zwei-Wochen-Frist 14 bis 28** (`wochenfrist_grenzen`, `zweiWochenEnde_grenzen`, jeder Kalender): Nach unten wegen § 32 Abs 2 AVG scharf; die obere Zahl ist die Modellgrenze `maxVerschiebung = 14`
   (mehr als 14 freie Tage in Folge sieht das Modell nicht vor), keine Aussage des Gesetzes. **Scharf ohne Feiertage** (nur Samstag und Sonntag frei): sieben, acht oder neun Tage (`wochenfristEnde_ohne_feiertage`), bei zwei Wochen 14, 15 oder 16 Tage
   (`zweiWochenEnde_ohne_feiertage`), je nachdem, ob der Beginn ein Montag bis Freitag, ein Sonntag oder ein Samstag ist. Mit Feiertagen kommt bis zu ein Tag je freiem Tag in Folge hinzu (Beispiel: Zugang am 23. 12. 2026, `anfechtungsfrist_verschiebung`).
-* **Das Vorverfahren (§ 105 Abs 2 Satz 2) für alle Tage:** Ohne Stellungnahme ist eine Kündigung bis zum 7. Tag nach der Verständigung in jedem Kalender unwirksam (`kuendigung_bis_sieben_tage`) und nach dem 21. Tag in jedem Kalender nicht mehr wegen
-  des Vorverfahrens (`kuendigung_nach_einundzwanzig_tagen`); ohne Feiertage ist die Grenze scharf der siebte, achte oder neunte Tag (`kuendigung_ohne_feiertage_scharf`). Wer später kündigt, steht nie schlechter da (`kuendigung_spaeter_bleibt_wirksam`).
+* **Das Vorverfahren (§ 105 Abs 2 Satz 2) für alle Tage:** Ohne Stellungnahme ist eine Kündigung bis zum 7. Tag nach der Verständigung in jedem Kalender unwirksam (`kuendigung_bis_sieben_tage`) und nach dem 21. Tag in jedem Kalender nach dem Modell nicht mehr wegen
+  des Vorverfahrens (`kuendigung_nach_einundzwanzig_tagen`; Vorbehalt zum zeitlichen Zusammenhang siehe unten); ohne Feiertage ist die Grenze scharf der siebte, achte oder neunte Tag (`kuendigung_ohne_feiertage_scharf`). Wer später kündigt, steht im Modell nie schlechter da (`kuendigung_spaeter_bleibt_wirksam`; **Vorbehalt:** Das Modell kennt keine zeitliche Obergrenze zwischen Vorverfahren und Kündigung, der OGH geht aber von einem erforderlichen zeitlichen und sachlichen Zusammenhang zwischen Vorverfahren und Kündigung aus, RS0051590, ECLI:AT:OGH0002:1990:RS0051590; eine Kündigung lange nach der Verständigung gilt nach dem Modell als nicht mehr wegen des Vorverfahrens unwirksam, ohne dass das Recht das so entscheidet).
   Bei bestehendem Betriebsrat und Verständigung genügt eine abgegebene Stellungnahme an jedem Tag (`stellungnahme_genuegt`); ohne Verständigung ist die Kündigung bei bestehendem Betriebsrat (Lesart) an jedem Tag unwirksam (`ohne_verstaendigung_unwirksam`; bei zweifelhafter Verständigung bleibt der Ausgang offen), ohne Betriebsrat entfällt das Vorverfahren (`ohne_betriebsrat_kein_vorverfahren`).
   **Grenze:** Das Modell behandelt einen Kündigungstag vor dem Tag der Verständigung wie einen Tag innerhalb der Frist (`unwirksamVorAblaufDerFrist`) und nicht als `unwirksamOhneVerstaendigung`; die Eingabe `Verstaendigung.am v` setzt eine Verständigung vor der Kündigung voraus.
 * **Die Anfechtungsfristen für alle Zugangstage:** Der Arbeitnehmer hat ohne Widerspruch des Betriebsrats und ohne Betriebsrat mit Errichtungspflicht ein Fristende von mindestens 14 Tagen nach dem Zugang (`anfechtung_zwei_wochen`); der Betriebsrat hat nur nach Widerspruch auf Verlangen
@@ -40,7 +40,7 @@ Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach �
 
 ## Nicht modelliert
 
-Was in `Kuendigungsverfahren` nicht modelliert ist (Inhalt von Verständigung und Stellungnahme, Anfechtungsgründe und ihr Erfolg, § 105 Abs 4a, Klagsrücknahme, Postlauf nach § 33 Abs 3 AVG), bleibt es. Für die Entlassung gibt es nur den Satz zum Betriebskalender
+Das Modell kennt keine zeitliche Obergrenze zwischen der Verständigung (Vorverfahren) und der Kündigung: Eine Kündigung nach dem 7. bis 9. Tag gilt dort an jedem späteren Tag als nicht wegen des Vorverfahrens unwirksam. Nach RS0051590 (OGH 9 ObA 255/90, 10. 10. 1990, ECLI:AT:OGH0002:1990:RS0051590) geht es um einen erforderlichen zeitlichen und sachlichen Zusammenhang zwischen Vorverfahren und Kündigung („Der erforderliche zeitliche und sachliche Zusammenhang zwischen Vorverfahren und Kündigung geht durch den Hinweis auf den vor der Kündigung beabsichtigten Einigungsversuch nicht verloren.“, im Fall eines angekündigten Einigungsversuchs); wie lang der Abstand sein darf, sagt der Rechtssatz nicht, und das Modell bildet den Zusammenhang nicht ab (`kuendigung_nach_einundzwanzig_tagen`, `kuendigung_spaeter_bleibt_wirksam` sind Sätze über das Modell). Was in `Kuendigungsverfahren` nicht modelliert ist (Inhalt von Verständigung und Stellungnahme, Anfechtungsgründe und ihr Erfolg, § 105 Abs 4a, Klagsrücknahme, Postlauf nach § 33 Abs 3 AVG), bleibt es. Für die Entlassung gibt es nur den Satz zum Betriebskalender
 Montag bis Freitag; beliebige Betriebskalender und ein zu kleiner Fuel von `naechsterArbeitstag` (im Modell 366) sind nicht behandelt. Keine Aussage über die Auslegung durch Gerichte.
 
 Keine Rechtsauskunft. Siehe README.
@@ -162,7 +162,7 @@ theorem kuendigung_bis_sieben_tage (k : Kalender) (v tag : Datum)
   · have := (lt_iff_toTag _ _ g ht j ht2).1 hl
     omega
 
-/-- **Nach dem 21. Tag nach der Verständigung ist das Vorverfahren in jedem Kalender erledigt:** Der Ausgang ist `ohneMangelDesVorverfahrens` (andere Unwirksamkeitsgründe bleiben offen). Zwischen dem 8. und dem 21. Tag hängt es vom Kalender ab (Wochenende, Feiertage); die 21 ist die Obergrenze des Modells (`wochenfrist_grenzen`). -/
+/-- **Nach dem 21. Tag nach der Verständigung ist das Vorverfahren im Modell in jedem Kalender erledigt:** Der Ausgang ist `ohneMangelDesVorverfahrens` (andere Unwirksamkeitsgründe bleiben offen). **Vorbehalt:** Das Modell kennt keine zeitliche Obergrenze zwischen Verständigung und Kündigung; RS0051590 (ECLI:AT:OGH0002:1990:RS0051590) geht von einem erforderlichen zeitlichen und sachlichen Zusammenhang zwischen Vorverfahren und Kündigung aus (nicht modelliert). Zwischen dem 8. und dem 21. Tag hängt es vom Kalender ab (Wochenende, Feiertage); die 21 ist die Obergrenze des Modells (`wochenfrist_grenzen`). -/
 theorem kuendigung_nach_einundzwanzig_tagen (k : Kalender) (v tag : Datum)
     (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) (st : Bool) (h : v.toTag + 21 < tag.toTag) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) st tag = .ohneMangelDesVorverfahrens := by
@@ -182,7 +182,7 @@ theorem kuendigung_ohne_feiertage_scharf (k : Kalender) (hk : k.freieTage = []) 
   rw [lt_iff_toTag _ _ g ht j ht2, wochenfristEnde_ohne_feiertage k hk]
   simp
 
-/-- **Wer später kündigt, steht nie schlechter da:** Ist die Kündigung an einem Tag nicht wegen des Vorverfahrens unwirksam, ist sie es an jedem späteren Tag auch nicht (gleiche Verständigung, gleiche Stellungnahme, gleicher Kalender). -/
+/-- **Wer später kündigt, steht im Modell nie schlechter da:** Ist die Kündigung an einem Tag nicht wegen des Vorverfahrens unwirksam, ist sie es an jedem späteren Tag auch nicht (gleiche Verständigung, gleiche Stellungnahme, gleicher Kalender). **Vorbehalt:** Eine Aussage über das Modell, nicht über das Recht: Es kennt keine zeitliche Obergrenze zwischen Verständigung und Kündigung, RS0051590 (ECLI:AT:OGH0002:1990:RS0051590) geht aber von einem erforderlichen zeitlichen und sachlichen Zusammenhang aus. Eine Kündigung lange nach der Verständigung kann daher unwirksam sein, was das Modell nicht abbildet. -/
 theorem kuendigung_spaeter_bleibt_wirksam (k : Kalender) (v t1 t2 : Datum) (st : Bool)
     (h1 : t1.gueltig = true) (h12 : 2000 ≤ t1.jahr) (h2 : t2.gueltig = true) (h22 : 2000 ≤ t2.jahr)
     (hle : t1.toTag ≤ t2.toTag)
@@ -284,7 +284,7 @@ theorem arbeitnehmer_nach_widerspruch (k : Kalender) (vom z : Datum) :
   refine ⟨wochenfristEnde k vom, Datum.ofTag (AVG.Fristen.fristEndeWochen k (wochenfristEnde k vom).toTag 2), by simp [anfechtungsfrist], by simp [anfechtungsfrist], (wochenfrist_grenzen k vom).1, ?_⟩
   exact zweiWochenEnde_grenzen k _
 
-/-- **Wer später zugestellt bekommt, hat nie ein früheres Fristende** (Arbeitnehmer bei bestehendem Betriebsrat ohne Widerspruch und ohne Stellungnahme; für Zustimmung und für einen fehlenden Betriebsrat mit Errichtungspflicht gilt dieselbe Rechnung, ist hier aber nicht eigens bewiesen; nicht streng: mehrere Zugangstage können dasselbe Fristende haben, siehe das Beispiel zu Samstag und Neujahr). -/
+/-- **Wer später zugestellt bekommt, hat nie ein früheres Fristende** (Arbeitnehmer bei bestehendem Betriebsrat ohne Widerspruch und ohne Stellungnahme; für Zustimmung und für einen fehlenden Betriebsrat mit Errichtungspflicht gilt dieselbe Rechnung, ist hier aber nicht eigens bewiesen; nicht streng: mehrere Zugangstage können dasselbe Fristende haben, siehe das Beispiel zu Freitag, 18., Samstag, 19. und Montag, 21. 12. 2026). -/
 theorem anfechtung_zugang_mono (k : Kalender) (z z' vom : Datum) (hz : z.toTag ≤ z'.toTag) (e e' : Datum)
     (h : anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false vom z = .bis e)
     (h' : anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false vom z' = .bis e') :
@@ -592,7 +592,7 @@ example : rechtzeitigAm (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 16⟩ = .innerhalbD
     have := (rechtzeitig_gdw _ _ (by decide) (by decide) (by decide) (by decide)).1 h
     revert this; decide
 
-/-- Beispiel zu `dritterArbeitstag_montagBisFreitag`: Verständigung am Samstag, 5. 12. 2026 (4 Tage: Mittwoch, 9. 12.), am Sonntag, 6. 12. (3 Tage: Mittwoch, 9. 12.), am Montag, 7. 12. (3 Tage: Donnerstag, 10. 12.), am Freitag, 4. 12. (5 Tage: Mittwoch, 9. 12.). -/
+/-- Beispiel zu `dritterArbeitstag_montagBisFreitag` (**Betriebskalender Montag bis Freitag ohne Feiertage:** Der 8. 12. 2026 ist Feiertag, zählt hier aber als Arbeitstag, obwohl RS0111403 nur Tage mit betrieblicher Tätigkeit zählt; mit dem Kalender `montagBisFreitagOhneAchtenDezember` verschiebt sich das Ergebnis, siehe `Kuendigungsverfahren`): Verständigung am Samstag, 5. 12. 2026 (4 Tage: Mittwoch, 9. 12.), am Sonntag, 6. 12. (3 Tage: Mittwoch, 9. 12.), am Montag, 7. 12. (3 Tage: Donnerstag, 10. 12.), am Freitag, 4. 12. (5 Tage: Mittwoch, 9. 12.). -/
 example : dritterArbeitstag montagBisFreitag ⟨2026, 12, 5⟩ = ⟨2026, 12, 9⟩ ∧ dritterArbeitstag montagBisFreitag ⟨2026, 12, 6⟩ = ⟨2026, 12, 9⟩ ∧
     dritterArbeitstag montagBisFreitag ⟨2026, 12, 7⟩ = ⟨2026, 12, 10⟩ ∧ dritterArbeitstag montagBisFreitag ⟨2026, 12, 4⟩ = ⟨2026, 12, 9⟩ ∧
     (dritterArbeitstag montagBisFreitag ⟨2026, 12, 5⟩).toTag = Datum.toTag ⟨2026, 12, 5⟩ + 4 ∧

@@ -14,14 +14,14 @@ Aussagen für **alle** Eingaben:
 * **Schutzdauer (§ 120 Abs 3, mit § 169 ArbVG und §§ 32, 33 AVG; alle Sätze für gültige Daten ab dem Jahr 2000, für jeden Kalender):** `schutzende_nach_erloeschen`
   (die Tageszahl des Endes, `fristEndeMonate`), `schutzende_untergrenze` und `schutzende_obergrenze` (der Schutz endet frühestens 89 Tage und spätestens 92 Tage plus
   Verschiebung nach dem Erlöschen; die Schranken 89 und 92 folgen aus `Grundlagen.Datum.monate_laenge`), `schutz_am_erloeschenstag`, `schutz_mindestens_89_tage`,
-  `kein_schutz_nach_obergrenze`, `schutz_bei_einstellung` (bei dauernder Einstellung zählt nur der Ablauf der Tätigkeitsdauer), `schutz_laufend` und `schutz_intervall` (der
-  Schutz hat keine Lücke zwischen Annahme der Wahl und Ende).
+  `kein_schutz_nach_obergrenze`, `schutz_bei_einstellung` (bei dauernder Einstellung zählt nur der Ablauf der Tätigkeitsdauer), `schutz_laufend` und `schutz_intervall` (für ein einzelnes Mandat
+  hat der Schutz keine Lücke zwischen Annahme der Wahl und Ende; *ausgewiesen*, folgt aus den Definitionen, kein Befund über das Recht).
 * **Wirkung der Zustimmung (§ 120 Abs 1, § 122 Abs 3):** `kuendigung_unwirksam_gdw`, `entlassung_nachtraeglich_gdw` (nachträgliche Zustimmung wirkt genau bei Z 2 und Z 5),
   `nachtraeglich_zwei_von_fuenf`, `wirkung_nur_bei_nachtraeglich_vom_grund_abhaengig`, `entlassung_nie_strenger_als_kuendigung`, `entlassung_milder_moeglich`.
 * **Voraussetzungen (§ 121, § 122; Kleene-Verknüpfung der Wertungen):** `voraussetzung121_erfuellt_gdw` (genau die drei Gründe, taxativ nach RS0110651),
   `voraussetzung121_nichtErfuellt_gdw`, `klausel_schliesst_z3_aus_auch_bei_offenem_rest` (feststehend schlägt offen), `voraussetzung122_erfuellt_gdw`, `voraussetzung122_kein_grund`,
-  `zumutbarkeit_schliesst_entlassung_aus` (Abs 2 schließt aus, auch bei offenen Gründen), `klausel_beruehrt_straftat_nicht`, `klausel_beruehrt_irrtum_nicht`, `klausel_beruehrt_vorteile_nebengeschaeft_nicht`, `klausel_wirkt_bei_z3_z4_z5` (die Mandatsschutzklausel gilt für Z 3 erster
-  Satzteil, Z 4 erster Satzteil und Z 5, nicht für Z 1 und Z 2).
+  `zumutbarkeit_schliesst_entlassung_aus` (Abs 2 schließt aus, auch bei offenen Gründen), `klausel_beruehrt_straftat_nicht`, `klausel_beruehrt_irrtum_nicht`, `klausel_beruehrt_vorteile_nebengeschaeft_nicht`, `klausel_wirkt_bei_z3_z4_z5` (zur Entlassung nach **§ 122 Abs 1**: Die Mandatsschutzklausel des § 120 Abs 1 Satz 3 gilt für Z 3 erster
+  Satzteil, Z 4 erster Satzteil und Z 5 des § 122 Abs 1, nicht für Z 1 und Z 2; für die Kündigung nach § 121 Z 3 gilt `klausel_schliesst_z3_aus_auch_bei_offenem_rest`).
 * **Monotonie (Schnittstelle `Grundlagen.WertungSchnittstelle`):** `voraussetzung121_monoton` und `voraussetzung122_monoton`: Wer eine offene Wertung entscheidet, verändert
   nichts Entschiedenes (`voraussetzung121_bestimmt_bleibt`, `voraussetzung122_bestimmt_bleibt`).
 
@@ -34,14 +34,14 @@ sagt nichts darüber, ob das Gesetz die Frist so zählt.
   Länge von drei Monaten ist 89 bis 92 Tage (Klemmregel, `Grundlagen.Datum.monate_laenge`); dazu kommt die Verschiebung über freie Tage nach § 33 Abs 2 AVG. Das Modell begrenzt
   sie durch `AVG.Fristen.maxVerschiebung` (14 Tage, eine Grenze für den Beweis der Termination, kein Satz des Gesetzes). Ein Beispiel für `kalender2026` steht in `ArbVG.Betriebsratsschutz.mandatsschutz_grenzen`
   (Erlöschen am 31. 3. 2027, Ende am 30. 6. 2027).
-* **Der Schutz hat keine Lücke (`schutz_intervall`):** Wer an einem Tag geschützt ist, ist an jedem Tag zwischen Annahme der Wahl und diesem Tag geschützt.
+* **Für ein einzelnes Mandat hat der Schutz keine Lücke (`schutz_intervall`):** Wer an einem Tag geschützt ist, ist an jedem Tag zwischen Annahme der Wahl und diesem Tag geschützt. *Ausgewiesen:* folgt aus den Definitionen von `brSchutzAm` und `brMandatsschutz` (kein Befund über das Recht). Aussagen über mehrere Mandate derselben Person (Wiederwahl, Ersatzmitglied, neue Annahme nach einer Unterbrechung) trifft der Satz nicht; er sagt auch nicht, dass das Gesetz den Schutz so zählt.
 * **Zustimmung nach der Kündigung hilft nie, nach der Entlassung nur bei Z 2 und Z 5 (`kuendigung_unwirksam_gdw`, `entlassung_nachtraeglich_gdw`).** Bei den anderen drei Gründen der Entlassung
   (Irrtum, Untreue oder Vorteile, Geheimnisverrat oder Nebengeschäft) bleibt es bei der Rechtsunwirksamkeit, wenn das Gericht nicht vorher zugestimmt hat. *Ausgewiesen:* Das gibt den
   Wortlaut von § 120 Abs 1 und § 122 Abs 3 wieder und folgt unmittelbar aus den Definitionen; es ist kein neuer Befund über das Recht.
 * **Feststehend schlägt offen:** Ist die Weiterbeschäftigung nach § 122 Abs 2 zumutbar, steht die Unzulässigkeit der Zustimmung fest, auch wenn kein Entlassungsgrund geklärt ist
   (`zumutbarkeit_schliesst_entlassung_aus`). Ebenso schließt eine entschuldbare Mandatsausübung die Z 3 des § 121 aus, auch wenn die beharrliche Pflichtverletzung und die Unzumutbarkeit offen sind (`klausel_schliesst_z3_aus_auch_bei_offenem_rest`),
   solange Z 1 und Z 2 verneint sind.
-* **Die Klausel des § 120 Abs 1 Satz 3 trifft nur Z 3 und Z 4 je im ersten Satzteil und Z 5 (`klausel_beruehrt_straftat_nicht`, `klausel_beruehrt_irrtum_nicht`, `klausel_beruehrt_vorteile_nebengeschaeft_nicht`, `klausel_wirkt_bei_z3_z4_z5`):** Bei einer Straftat nach Z 2 und bei Irrtum nach Z 1 ändert sie nichts;
+* **Die Klausel des § 120 Abs 1 Satz 3 trifft nur Z 3 und Z 4 je im ersten Satzteil und Z 5 des § 122 Abs 1 (neben § 121 Z 3; `klausel_beruehrt_straftat_nicht`, `klausel_beruehrt_irrtum_nicht`, `klausel_beruehrt_vorteile_nebengeschaeft_nicht`, `klausel_wirkt_bei_z3_z4_z5`):** Bei einer Straftat nach Z 2 und bei Irrtum nach Z 1 ändert sie nichts;
   das folgt aus dem Wortlaut (die Klausel nennt „Z 3 erster Satzteil, Z 4 erster Satzteil und Z 5“), keine Rechtsprechung dazu gelesen.
 
 **Nicht bewiesen:** Exaktheit des Offen-Ausgangs (`WertungSchnittstelle.Exakt`) von `voraussetzung121` und `voraussetzung122`. Bei § 121 kommt jede Wertung nur einmal vor (read-once); der
@@ -204,7 +204,7 @@ theorem schutz_laufend (k : AVG.Fristen.Kalender) (m : BrMandat) (t : Datum) (h 
     brSchutzAm k m t = Datum.le m.annahmeDerWahl t := by
   simp [brSchutzAm, brMandatsschutz, h]
 
-/-- **Satz (keine Lücke im Schutz):** Ist das Mitglied an einem Tag `t` geschützt, ist es an jedem Tag `s` geschützt, der nicht vor der Annahme der Wahl und nicht nach `t` liegt (für jeden Kalender, jedes Mandat, beliebige Werte). -/
+/-- **Satz (keine Lücke im Schutz eines einzelnen Mandats):** *Ausgewiesen* (folgt aus den Definitionen, kein Befund über das Recht). Ist das Mitglied an einem Tag `t` geschützt, ist es an jedem Tag `s` geschützt, der nicht vor der Annahme der Wahl und nicht nach `t` liegt (für jeden Kalender, jedes Mandat, beliebige Werte). -/
 theorem schutz_intervall (k : AVG.Fristen.Kalender) (m : BrMandat) (s t : Datum)
     (ht : brSchutzAm k m t = true) (hs1 : Datum.le m.annahmeDerWahl s = true) (hs2 : Datum.le s t = true) :
     brSchutzAm k m s = true := by
@@ -385,7 +385,7 @@ theorem klausel_beruehrt_vorteile_nebengeschaeft_nicht (e : Entlassung122)
   · exact ⟨Or.inr (Or.inr (Or.inr (Or.inl h))), hz⟩
   · exact ⟨Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))), hz⟩
 
-/-- **Satz (Mandatsschutzklausel wirkt):** Bei Untreue (Z 3 erster Satzteil), Geheimnisverrat (Z 4 erster Satzteil) und Tätlichkeit (Z 5) allein, ohne anderen Grund, schließt die feststehende Klausel die Voraussetzung aus. -/
+/-- **Satz (Mandatsschutzklausel wirkt, § 122 Abs 1):** Bei Untreue (Z 3 erster Satzteil), Geheimnisverrat (Z 4 erster Satzteil) und Tätlichkeit (Z 5) allein, ohne anderen Grund, schließt die feststehende Klausel die Voraussetzung aus. -/
 theorem klausel_wirkt_bei_z3_z4_z5 (e : Entlassung122) (hk : e.mandatsklausel = ja)
     (h1 : e.irrtum = nein) (h2 : e.straftat = nein) (h4 : e.vorteile = nein) (h6 : e.nebengeschaeft = nein) :
     voraussetzung122 e = .nichtErfuellt := by

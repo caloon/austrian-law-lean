@@ -23,7 +23,7 @@ theorem frage_schutz_nach_erloeschen :
   decide +kernel
 
 open AustrianLawLean.ArbVG.Betriebsratsschutz AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen in
-/-- **Frage:** Der Arbeitgeber hat ein Betriebsratsmitglied entlassen, weil es ihm untreu gewesen sei (§ 122 Abs 1 Z 3), und danach beim Gericht um Zustimmung geklagt. Das Gericht stimmt der Entlassung nachträglich zu. Ist die
+/-- **Frage:** Der Arbeitgeber hat ein Betriebsratsmitglied ohne vorherige Zustimmung des Gerichts entlassen, weil es ihm untreu gewesen sei (§ 122 Abs 1 Z 3), und klagt danach auf nachträgliche Zustimmung (bei Z 3 sieht § 122 Abs 3 das nicht vor). Angenommen, das Gericht stimmt der Entlassung nachträglich zu: Ist die
     Entlassung jetzt wegen § 120 nicht mehr rechtsunwirksam? Und wenn es um eine Straftat (Z 2) gegangen wäre?
     **Antwort:** Nein bei der Untreue, ja bei der Straftat (nach dem Modell; es zeigt nur, ob § 120 die Entlassung unwirksam macht, nicht andere Mängel). Entlassen darf man ein Mitglied „nur nach vorheriger Zustimmung des Gerichts“ (§ 120 Abs 1); nur „in den Fällen des Abs. 1 Z 2 und 5“ kann die Entlassung
     „gegen nachträgliche Einholung der Zustimmung“ ausgesprochen werden (§ 122 Abs 3). Bei den anderen drei Gründen bleibt es ohne vorherige Zustimmung bei der Rechtsunwirksamkeit
