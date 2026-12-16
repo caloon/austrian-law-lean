@@ -136,6 +136,23 @@ const grundrechte = defineCollection({
 // und Verordnungen je Gruppe in einer Tabelle, bei räumlichem Bezug mit Karte (Geodaten: site/gruppen-geo.json, Statistik Austria).
 const ortZ = z.object({ name: z.string().nullable(), gemeinde: z.string().nullable(), land: z.string().nullable(),
                         x: z.number().nullable(), y: z.number().nullable() });
+const grafikZeilen = z.array(z.number().int().nonnegative());
+const grafikOhne = z.array(z.object({ zeile: z.number().int().nonnegative(), grund: z.string() }));
+const grafik = z.object({
+  art: z.enum(['raster', 'leiste', 'balken']), titel: z.string(), was: z.string(), text: z.array(z.string()),
+  raster: z.object({
+    spalten: z.array(z.string()).length(12), monate: z.array(z.string()).length(12), ohne: grafikOhne,
+    zeilen: z.array(z.object({ label: z.string(), zellen: z.array(z.object({
+      n: z.number().int().nonnegative(), zeilen: grafikZeilen, status: z.enum(['da', 'luecke', 'aussen']) })).length(12) })),
+  }).nullable(),
+  leiste: z.object({
+    ohne: grafikOhne, punkte: z.array(z.object({ label: z.string(), n: z.number().int().nonnegative(), zeilen: grafikZeilen })),
+  }).nullable(),
+  tafeln: z.array(z.object({
+    titel: z.string(), hinweis: z.string(), ohne: grafikOhne,
+    eintraege: z.array(z.object({ label: z.string(), n: z.number().int().positive(), zeilen: grafikZeilen })),
+  })),
+});
 const gruppen = defineCollection({
   loader: glob({ pattern: '*.json', base: '.daten/gruppen' }),
   schema: z.object({
@@ -144,7 +161,9 @@ const gruppen = defineCollection({
     einheit: z.tuple([z.string(), z.string()]), beschreibung: z.string(), regel: z.string(),
     n: z.number().int().positive(), dokumente: z.number().int().positive(), im_modell: z.number().int().nonnegative(),
     kreise: z.array(z.string()), rechtsgrundlagen: z.array(z.object({ titel: z.string(), href: z.url() })),
-    art: z.enum(['notare', 'gemeinden']).nullable(),
+    art: z.enum(['notare', 'gemeinden', 'strassen']).nullable(),
+    spalte_art: z.string().nullable(),  // Kopf der Spalte „art“ in der Tabelle (z. B. „Art“, „Straße“)
+    grafik: grafik.nullable(),  // Raster, Leiste oder Balken aus den Titeln (tools/gesetzesgruppen.py, `grafik`)
     zeilen: z.array(z.object({
       titel: z.string(), href: z.url(), kreis: z.string(), typ: z.string(), nr: z.string(), dokumente: z.number().int().positive(),
       gekuerzt: z.boolean(), modell: z.boolean(), art: z.string().nullable(), orte: z.array(ortZ),

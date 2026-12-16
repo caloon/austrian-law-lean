@@ -15,6 +15,12 @@ eindeutig ist, wird nicht geraten, sondern als „nicht zugeordnet“ aufgeführ
     python3 tools/gesetzesgruppen.py              # Übersicht: Gruppen, Einträge, Dokumente, nicht zugeordnete Orte
     python3 tools/gesetzesgruppen.py --daten DIR  # schreibt DIR/gruppen/<id>.json (das macht `site/build.py --daten`)
 
+Grafiken (`grafik` in `site/gesetzesgruppen.json`): Wo eine Darstellung etwas zeigt, liest eine Funktion aus den Titeln der Gruppe
+etwas Eindeutiges (Monat, Jahr, Straße, Nennwert, Art) und zählt: ein Raster Jahr × Monat, eine Jahresleiste oder Balken. Was sich
+nicht eindeutig lesen lässt, steht in „ohne“ und wird nie geraten. Die Grafiken zählen Titel im RIS-Datensatz; sie sagen nichts
+darüber, was heute gilt. Bei Gruppen, deren Titel `site/umfang.json` abschneidet, gibt `site/gruppen-titel.json` den vollen Kurztitel
+(`tools/gruppen_titel.py`).
+
 Nur Standardbibliothek.
 """
 from __future__ import annotations
@@ -55,6 +61,8 @@ def laden(root: Path = ROOT) -> list[dict]:
         raise ValueError(f"Gruppen-IDs müssen eindeutig sein und aus a-z, 0-9, - bestehen: {ids}")
     for g in gruppen:
         re.compile(g["regel"].get("titel", ""))
+        if g.get("grafik") and g["grafik"] not in GRAFIKEN:
+            raise ValueError(f"Gruppe {g['id']}: unbekannte Grafik {g['grafik']!r} (bekannt: {', '.join(GRAFIKEN)})")
     return gruppen
 
 
@@ -178,6 +186,245 @@ class Orte:
         return treffer[0] if len(treffer) == 1 else None
 
 
+# --- Grafiken aus Titeln --------------------------------------------------------------------------------------------------
+
+MONATE = {"Januar": 1, "Jänner": 1, "Februar": 2, "März": 3, "April": 4, "Mai": 5, "Juni": 6, "Juli": 7, "August": 8,
+          "September": 9, "Oktober": 10, "November": 11, "Dezember": 12}
+MONAT_KURZ = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+MONAT_LANG = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+_MONAT = re.compile(r"\s[–-]\s(" + "|".join(MONATE) + r")\s+((?:19|20)\d{2})$")
+_JAHR_RA = re.compile(r"^Genehmigung des Bundesrechnungsabschlusses für das Jahr ((?:19|20)\d{2})$")
+_JAHR = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
+_STRASSE = re.compile(r"(?<![\w])([ABLS])\s?(\d{1,3})(?:\s?([a-z]))?(?![\w])")
+_BEREICH = re.compile(r"\bim Bereich (?:der|des) (?:Stadtgemeinden|Stadtgemeinde|Marktgemeinden|Marktgemeinde|Gemeinden|Gemeinde|"
+                      r"Statutarstadt|Landeshauptstadt|Freistadt|Städte|Stadt) (.+)$")
+_GRAD = re.compile(r"^Akademischer Grad(?: und Universitätslehrgang)? [„\"]([^“”\"„]+?)(?:[“”\"]|\s+\(|$)")
+_NENNWERT = re.compile(r"^Ausgabe von Scheidemünzen zu (\d+) (Schilling|Groschen)\b")
+STRASSEN_KLASSE = {"A": "Autobahn", "S": "Schnellstraße", "B": "Bundesstraße", "L": "Landesstraße"}
+
+
+def glatt(titel: str) -> str:
+    """Titel ohne doppelte Leerzeichen (das RIS setzt sie teils im Kurztitel)."""
+    return " ".join(titel.split())
+
+
+def kaufkraft_monat(titel: str) -> tuple[int, int] | None:
+    """(Jahr, Monat) am Ende des Titels „… Kaufkraftausgleichszulagen … – April 2010“; sonst None."""
+    m = _MONAT.search(glatt(titel))
+    return (int(m.group(2)), MONATE[m.group(1)]) if m else None
+
+
+def rechnungsabschluss_jahr(titel: str) -> int | None:
+    """Das Jahr in „Genehmigung des Bundesrechnungsabschlusses für das Jahr 1993“; sonst None."""
+    m = _JAHR_RA.match(glatt(titel))
+    return int(m.group(1)) if m else None
+
+
+def jahr_im_titel(titel: str) -> int | None:
+    """Die Jahreszahl im Titel, wenn genau eine (19xx oder 20xx) darin steht; bei keiner oder mehreren None."""
+    jahre = set(_JAHR.findall(glatt(titel)))
+    return int(next(iter(jahre))) if len(jahre) == 1 else None
+
+
+def strassen_im_titel(titel: str) -> list[str]:
+    """Die Straßen, die der Titel nennt, einheitlich geschrieben: „A 2“, „S 33“, „B 70b“, „L 209“ (in der Reihenfolge des Titels)."""
+    aus = [f"{k} {n}{s}" for k, n, s in _STRASSE.findall(glatt(titel))]
+    return list(dict.fromkeys(aus))
+
+
+def strassen_schluessel(name: str) -> tuple[int, int, str]:
+    """Sortierung: Autobahnen, Schnellstraßen, Bundesstraßen, Landesstraßen; dann nach Nummer."""
+    m = re.fullmatch(r"([ASBL]) (\d+)([a-z]?)", name)
+    return ("ASBL".index(m.group(1)), int(m.group(2)), m.group(3)) if m else (9, 0, name)
+
+
+def strassen_orte(titel: str) -> tuple[list[str], bool]:
+    """Die Gemeinden, die der Titel einer Straßenverlaufs-Verordnung nennt („… im Bereich der Gemeinden A, B und C“), und ob der
+    letzte Name wegen eines abgeschnittenen Titels unsicher ist. Nennt der Titel keinen Bereich, ist die Liste leer."""
+    gekuerzt = len(titel) >= TITEL_MAX
+    m = _BEREICH.search(glatt(titel))
+    if not m:
+        return [], False
+    namen = [n.strip() for n in re.split(r",\s*|\s+und\s+", m.group(1)) if n.strip()]
+    return list(dict.fromkeys(ort_normal(n) for n in namen)), gekuerzt
+
+
+def grad_art(titel: str) -> str | None:
+    """Der Grad im Titel „Akademischer Grad „Master of Science (Finance)“, …“ ohne den Zusatz in Klammern: „Master of Science“."""
+    m = _GRAD.match(glatt(titel))
+    return re.sub(r"\s*\([^)]*\)\s*$", "", m.group(1)).strip() if m else None
+
+
+def nennwert(titel: str) -> tuple[str, int] | None:
+    """(Einheit, Wert) in „Ausgabe von Scheidemünzen zu 500 Schilling …“; sonst None."""
+    m = _NENNWERT.match(glatt(titel))
+    return (m.group(2), int(m.group(1))) if m else None
+
+
+def vfgh_art(titel: str) -> str:
+    """Art der Kundmachung nach dem Titelanfang: Aufhebung, Ausspruch, Feststellung (einer Verfassungs- oder Gesetzwidrigkeit),
+    Kompetenzfeststellung; sonst „andere“. Die Wörter stehen so im Titel; ob sie rechtlich dasselbe meinen, wertet die Grafik nicht."""
+    t = glatt(titel)
+    if t.startswith("Kompetenzfeststellung durch den VfGH"):
+        return "Kompetenzfeststellung"
+    m = re.match(r"VfGH\s*[-–]\s*(Aufhebung|Ausspruch|Feststellung)\b", t)
+    return m.group(1) if m else "andere"
+
+
+def vfgh_wortlaut(titel: str) -> str:
+    """Bei einem Ausspruch oder einer Feststellung: ob der Titel „verfassungswidrig“, „gesetzwidrig“ (auch als „…widrigkeit“), beides
+    oder keines davon nennt."""
+    t = glatt(titel).casefold()
+    v, g = "verfassungswidrig" in t, "gesetzwidrig" in t
+    return "verfassungswidrig und gesetzwidrig" if v and g else "verfassungswidrig" if v else "gesetzwidrig" if g else "nicht im Titel"
+
+
+def _eintraege(zeilen: list[dict], schluessel, ohne_label: str, ordnung=None) -> tuple[list[dict], list[dict]]:
+    """Zählt Zeilen nach `schluessel(titel)` (ein Wort, eine Liste von Wörtern oder None). Ergebnis: Einträge {label, n, zeilen} in der
+    Reihenfolge von `ordnung` (Funktion label → Schlüssel; sonst nach Zahl, dann Name) und die Einträge ohne Wert."""
+    je: dict[str, list[int]] = {}
+    for i, z in enumerate(zeilen):
+        w = schluessel(z["titel"])
+        for label in ([w] if isinstance(w, str) else (w or [])):
+            je.setdefault(label, []).append(i)
+    ein = [{"label": k, "n": len(v), "zeilen": v} for k, v in je.items()]
+    ein.sort(key=(lambda e: ordnung(e["label"])) if ordnung else (lambda e: (-e["n"], e["label"])))
+    ohne = [{"zeile": i, "grund": ohne_label} for i, z in enumerate(zeilen) if not schluessel(z["titel"])]
+    return ein, ohne
+
+
+def _tafel(titel: str, zeilen: list[dict], schluessel, ohne_label: str, ordnung=None, hinweis: str = "") -> dict:
+    ein, ohne = _eintraege(zeilen, schluessel, ohne_label, ordnung)
+    return {"titel": titel, "eintraege": ein, "ohne": ohne, "hinweis": hinweis}
+
+
+def _balken(titel: str, was: str, tafeln: list[dict]) -> dict:
+    return {"art": "balken", "titel": titel, "was": was, "tafeln": tafeln, "raster": None, "leiste": None, "text": []}
+
+
+def grafik_kaufkraft(zeilen: list[dict]) -> dict:
+    """Raster Jahr × Monat: welche Monatsverordnungen es gibt und wo zwischen dem ersten und dem letzten Monat eine Lücke ist."""
+    je: dict[tuple[int, int], list[int]] = {}
+    ohne = []
+    for i, z in enumerate(zeilen):
+        jm = kaufkraft_monat(z["titel"])
+        if jm:
+            je.setdefault(jm, []).append(i)
+        else:
+            ohne.append({"zeile": i, "grund": "kein Monat und Jahr am Ende des Titels"})
+    ersten, letzten = min(je), max(je)
+    reihen, luecken, mehrfach = [], [], 0
+    for jahr in range(ersten[0], letzten[0] + 1):
+        zellen = []
+        for monat in range(1, 13):
+            z = je.get((jahr, monat), [])
+            innen = ersten <= (jahr, monat) <= letzten
+            status = "da" if z else ("luecke" if innen else "aussen")
+            if len(z) > 1:
+                mehrfach += 1
+            if status == "luecke":
+                luecken.append((jahr, monat))
+            zellen.append({"n": len(z), "zeilen": z, "status": status})
+        reihen.append({"label": str(jahr), "zellen": zellen})
+    monate_innen = (letzten[0] - ersten[0]) * 12 + letzten[1] - ersten[1] + 1
+    text = [f"{len(je)} verschiedene Monate von {MONAT_LANG[ersten[1] - 1]} {ersten[0]} bis {MONAT_LANG[letzten[1] - 1]} {letzten[0]}"
+            f" ({monate_innen} Monate im Zeitraum), {len(luecken)} davon ohne Eintrag."]
+    if mehrfach:
+        text.append(f"{mehrfach} {'Monat hat' if mehrfach == 1 else 'Monate haben'} mehr als einen Eintrag.")
+    return {"art": "raster", "titel": "Monate der Verordnungen",
+            "was": "je Monat die Verordnung, deren Titel diesen Monat nennt. Ein Feld mit Zahl ist ein Monat mit Eintrag (die Zahl ist die "
+                   "Zahl der Einträge), ein gestricheltes Feld ein Monat zwischen dem ersten und dem letzten, zu dem es keinen Eintrag gibt. "
+                   "Eine Lücke heißt nur: Der Datensatz hat dazu keinen Eintrag, etwa weil die Verordnung nie ergangen, in dieser Form "
+                   "schon aufgehoben oder anders betitelt ist; mehr sagt die Grafik nicht.",
+            "raster": {"spalten": MONAT_KURZ, "monate": MONAT_LANG, "zeilen": reihen, "ohne": ohne}, "leiste": None, "tafeln": [],
+            "text": text}
+
+
+def grafik_rechnungsabschluesse(zeilen: list[dict]) -> dict:
+    """Jahresleiste: die Jahre, für die ein Gesetz den Bundesrechnungsabschluss genehmigt, und die Jahre dazwischen ohne Eintrag."""
+    je: dict[int, list[int]] = {}
+    ohne = []
+    for i, z in enumerate(zeilen):
+        j = rechnungsabschluss_jahr(z["titel"])
+        if j:
+            je.setdefault(j, []).append(i)
+        else:
+            ohne.append({"zeile": i, "grund": "kein Jahr im erwarteten Wortlaut des Titels"})
+    ersten, letzten = min(je), max(je)
+    punkte = [{"label": str(j), "n": len(je.get(j, [])), "zeilen": je.get(j, [])} for j in range(ersten, letzten + 1)]
+    luecken = [p["label"] for p in punkte if p["n"] == 0]
+    text = [f"{len(je)} Jahre von {ersten} bis {letzten}; ohne Eintrag: " + (", ".join(luecken) if luecken else "keines") + "."]
+    return {"art": "leiste", "titel": "Genehmigte Jahre",
+            "was": "je Jahr das Gesetz, das den Bundesrechnungsabschluss dieses Jahres genehmigt. Ein ausgefülltes Feld ist ein Jahr mit "
+                   "Eintrag, ein gestricheltes ein Jahr zwischen dem ersten und dem letzten, zu dem es keinen Eintrag gibt. Eine Lücke heißt "
+                   "nur: Der Datensatz hat dazu keinen Eintrag (ein Gesetz kann aufgehoben, anders betitelt oder zusammengefasst sein).",
+            "raster": None, "leiste": {"punkte": punkte, "ohne": ohne}, "tafeln": [], "text": text}
+
+
+def grafik_section_control(zeilen: list[dict]) -> dict:
+    ohne_s = "keine Straßennummer im Titel (benannt nach Tunnel, Brücke oder Ort)"
+    return _balken(
+        "Messstrecken nach Straße und Jahr",
+        "wie viele dieser Verordnungen im Titel eine Autobahn oder Schnellstraße nennen und wie viele eine Jahreszahl. Eine Karte gibt es "
+        "nicht: Die meisten Titel nennen einen Tunnel, eine Brücke oder einen Knoten, keine Gemeinde, und nur wenige Ortsnamen sind eindeutig "
+        "einer Gemeinde zuzuordnen. Raten würde die Karte falsch machen.",
+        [_tafel("Straße im Titel", zeilen, lambda t: strassen_im_titel(t), ohne_s, lambda l: strassen_schluessel(l),
+                "Straßen, die ein Titel nennt; die meisten Titel nennen keine."),
+         _tafel("Jahreszahl im Titel", zeilen, lambda t: str(jahr_im_titel(t)) if jahr_im_titel(t) else None,
+                "keine oder mehrere Jahreszahlen im Titel", lambda l: int(l),
+                "Die Jahreszahl steht im Titel (meist das Jahr der Verordnung); das ist nicht das Datum des Inkrafttretens.")])
+
+
+def grafik_strassenverlauf(zeilen: list[dict]) -> dict:
+    def klasse(*buchstaben: str):
+        return lambda t: [s for s in strassen_im_titel(t) if s[0] in buchstaben]
+    ohne_s = "keine Straße im Titel erkennbar"
+    tafeln = [_tafel("Autobahnen und Schnellstraßen", zeilen, klasse("A", "S"), ohne_s, strassen_schluessel),
+              _tafel("Bundes- und Landesstraßen", zeilen, klasse("B", "L"), ohne_s, strassen_schluessel)]
+    ohne = [{"zeile": i, "grund": ohne_s} for i, z in enumerate(zeilen) if not strassen_im_titel(z["titel"])]
+    tafeln[0]["ohne"], tafeln[1]["ohne"] = ohne, []  # „ohne“ gilt für beide Tafeln zusammen: Titel ganz ohne Straße
+    return _balken(
+        "Straßenverläufe nach Straße",
+        "wie viele Verordnungen den Verlauf der jeweiligen Straße bestimmen (eine Verordnung zählt bei jeder Straße, die ihr Titel nennt). "
+        "Die Karte darüber zählt die Gemeinden, die der Titel nennt.", tafeln)
+
+
+def grafik_grade(zeilen: list[dict]) -> dict:
+    return _balken("Akademische Grade nach Art",
+                   "wie oft welcher akademische Grad im Titel steht (ohne den Zusatz in Klammern, etwa das Fach). Es sind die Grade der "
+                   "Verordnungen, nicht der Absolventen.",
+                   [_tafel("Grad im Titel", zeilen, grad_art, "Grad im Titel nicht erkennbar")])
+
+
+def grafik_muenzen(zeilen: list[dict]) -> dict:
+    def ordnung(label: str) -> tuple[int, int]:
+        wert, einheit = label.split(" ")
+        return (0 if einheit == "Groschen" else 1, int(wert))
+    return _balken("Scheidemünzen nach Nennwert",
+                   "wie viele Bundesgesetze eine Scheidemünze mit diesem Nennwert ausgeben, von den Groschen zu den Schilling. Es zählt die Zahl "
+                   "der Gesetze, nicht die der geprägten Münzen.",
+                   [_tafel("Nennwert", zeilen, lambda t: " ".join(map(str, reversed(nennwert(t)))) if nennwert(t) else None,
+                           "kein Nennwert im Titel", ordnung)])
+
+
+def grafik_vfgh(zeilen: list[dict]) -> dict:
+    nur_ausspruch = lambda t: vfgh_wortlaut(t) if vfgh_art(t) in ("Ausspruch", "Feststellung") else None
+    ordn = {"Aufhebung": 0, "Ausspruch": 1, "Feststellung": 2, "Kompetenzfeststellung": 3, "andere": 4}
+    tafel2 = _tafel("Bei „Ausspruch“ und „Feststellung“: was der Titel nennt", zeilen, nur_ausspruch, "weder Ausspruch noch Feststellung",
+                    hinweis="Nur Kundmachungen, die als „Ausspruch“ oder „Feststellung“ betitelt sind; „nicht im Titel“ heißt: Der (oft "
+                            "gekürzte) Titel nennt weder „verfassungswidrig“ noch „gesetzwidrig“.")
+    tafel2["ohne"] = []  # die übrigen sind keine Aussprüche
+    return _balken("VfGH-Kundmachungen nach Art",
+                   "wie viele Kundmachungen mit „Aufhebung“, „Ausspruch“, „Feststellung“ oder „Kompetenzfeststellung“ beginnen (nach dem Wort „VfGH“). Ob die Kundmachung "
+                   "Bundes- oder Landesrecht betrifft, steht im Titel nicht eindeutig; darum fehlt diese Teilung.",
+                   [_tafel("Art nach dem Titelanfang", zeilen, vfgh_art, "", lambda l: ordn[l]), tafel2])
+
+
+GRAFIKEN = {"kaufkraft": grafik_kaufkraft, "rechnungsabschluesse": grafik_rechnungsabschluesse,
+            "section-control": grafik_section_control, "strassenverlauf": grafik_strassenverlauf, "grade": grafik_grade,
+            "muenzen": grafik_muenzen, "vfgh": grafik_vfgh}
+
+
 # --- Daten der Seiten -----------------------------------------------------------------------------------------------------
 
 
@@ -241,13 +488,16 @@ def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], 
     nicht_zugeordnet = []
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
         z = {"titel": e["titel"], "href": ris_link(e), "kreis": e["kreis"], "typ": e["typ"], "nr": e["gesetzesnummer"],
-             "dokumente": e["dokumente"], "gekuerzt": len(e["titel"]) >= TITEL_MAX,
+             "dokumente": e["dokumente"], "gekuerzt": e.get("gekuerzt", len(e["titel"]) >= TITEL_MAX),
              "modell": (e["kreis"], e["gesetzesnummer"]) in modell, "art": None, "orte": []}
-        if g["karte"] == "notare":
-            z["art"] = notar_art(e["titel"])
-            namen, gekuerzt = notar_orte(e["titel"])
+        if g["karte"] in ("notare", "strassen"):
+            strassen = g["karte"] == "strassen"
+            z["art"] = ", ".join(strassen_im_titel(e["titel"])) or "–" if strassen else notar_art(e["titel"])
+            namen, gekuerzt = strassen_orte(e["titel"]) if strassen else notar_orte(e["titel"])
+            gekuerzt = gekuerzt and z["gekuerzt"]
             if not namen:
-                nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None, "grund": "nennt keinen Ort (Verfahren oder Sprengel)"})
+                nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None, "grund": "nennt keine Gemeinde im Titel" if strassen
+                                         else "nennt keinen Ort (Verfahren oder Sprengel)"})
             for k, name in enumerate(namen):
                 if gekuerzt and k == len(namen) - 1:
                     voll = orte.ergaenzen(name) if orte else None
@@ -277,10 +527,26 @@ def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], 
              "beschreibung": g["beschreibung"], "regel": g["regel_text"], "n": len(zeilen),
              "dokumente": sum(z["dokumente"] for z in zeilen), "im_modell": sum(z["modell"] for z in zeilen),
              "kreise": sorted({z["kreis"] for z in zeilen}), "rechtsgrundlagen": rechtsgrundlagen,
-             "art": g["karte"], "zeilen": zeilen, "nicht_zugeordnet": nicht_zugeordnet, "karte": None}
+             "art": g["karte"], "spalte_art": {"notare": "Art", "strassen": "Straße"}.get(g["karte"]), "zeilen": zeilen,
+             "nicht_zugeordnet": nicht_zugeordnet, "karte": None, "grafik": None}
     if g["karte"] and orte is not None:
         daten["karte"] = karte_daten(orte.geo, zeilen)
+    if g.get("grafik"):
+        daten["grafik"] = GRAFIKEN[g["grafik"]](zeilen)
     return daten
+
+
+def volle_titel(root: Path = ROOT) -> dict[str, str]:
+    """„Rechtskreis|Gesetzesnummer“ → voller Kurztitel (`site/gruppen-titel.json`, `tools/gruppen_titel.py`); leer, wenn die Datei fehlt."""
+    datei = root / "site" / "gruppen-titel.json"
+    return json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
+
+
+def titel_voll(e: dict, voll: dict[str, str]) -> dict:
+    """Der Eintrag mit dem vollen Kurztitel, wenn `site/gruppen-titel.json` ihn kennt; sonst unverändert (und gekürzt, wenn der Titel
+    in `site/umfang.json` die Höchstlänge erreicht)."""
+    t = voll.get(f"{e['kreis']}|{e['gesetzesnummer']}")
+    return {**e, "titel": glatt(t), "gekuerzt": False} if t else e
 
 
 def _stand(root: Path) -> dict:
@@ -302,9 +568,10 @@ def alle_daten(root: Path = ROOT) -> list[dict]:
     umfang = {(e["kreis"], e["gesetzesnummer"]): e for e in umfang_liste}
     geo_datei = root / "site" / "gruppen-geo.json"
     orte = Orte(json.loads(geo_datei.read_text(encoding="utf-8"))) if geo_datei.exists() else None
+    voll = volle_titel(root)
     aus = []
     for g in gruppen:
-        mitglieder = [e for e in umfang_liste if zu.get((e["kreis"], e["gesetzesnummer"])) == g["id"]]
+        mitglieder = [titel_voll(e, voll) for e in umfang_liste if zu.get((e["kreis"], e["gesetzesnummer"])) == g["id"]]
         if not mitglieder:
             raise ValueError(f"Gruppe {g['id']} (site/gesetzesgruppen.json) hat keinen Eintrag in site/umfang.json")
         aus.append({**gruppe_daten(g, mitglieder, modell, umfang, orte), "stand": umfang_datei["stand"]})
