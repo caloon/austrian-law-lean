@@ -204,6 +204,11 @@ die Fragen.
   Bedingungen (etwa „nur mit Dreiviertelmehrheit im Vertrag“) gehören hinein.
 * **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab;
   oft hat der VwGH oder OGH die Frage schon entschieden.
+* **Lesart im Code entschieden.** Wo der Text oder die Rechtsprechung offen ist, gibt das Modell `.offen` oder
+  „nicht geregelt“, oder die Lesart wird eine Eingabe (Voreinstellung `.offen`); nie still eine Seite wählen
+  (AGENTS.md 3.2, „Offene Lesarten nicht im Code entscheiden“).
+* **Frist von Hand gerechnet.** Fristenden nur über `Grundlagen/Fristende.lean` und die vorhandenen Bausteine mit
+  Kalender; ein Beispiel mit Fristende auf einem Feiertag (etwa 8. Dezember) gehört dazu.
 * **Selbst hochgerechnete Beträge.** Einen valorisierten Betrag (Grenze mal Aufwertungszahl) nicht
   ableiten, sondern in der Kundmachung des Jahres suchen; fehlt er dort, ist die Aufwertung vielleicht
   ausgesetzt (AP 17: Geringfügigkeitsgrenze 2026). Gesetzesnummern nie aus dem Gedächtnis, sondern mit

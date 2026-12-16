@@ -146,6 +146,16 @@ prüfbar und aussagekräftig** ist:
        `MarkSchG.hatVerbotsrecht`, `NAeG.Namensaenderung.bewilligtW`, `VbVG.Verantwortlichkeit.verantwortlichW`). Eine Tatfrage (aus
        den Eingaben berechenbar) und eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in
        getrennten Feldern oder Schritten geführt.
+     * **Offene Lesarten nicht im Code entscheiden** (Review von ZPO Paket 7, 16. 12. 2026). Lässt der Wortlaut oder die
+       Rechtsprechung eine Frage offen (zwei Lesarten, Spannung zwischen Rechtssätzen, Rechtssatz ohne Fall im Text), dann gibt das
+       Modell dort `.offen` bzw. „nicht geregelt“, oder es führt die Lesart als Eingabe mit der Voreinstellung `.offen`. Eine fest
+       verdrahtete Lesart ist nur zulässig, wenn der Doc-Kommentar sie als Lesart nennt und ein Satz den Unterschied an einem Beispiel
+       zeigt. Ein Rechtssatz, der nur sagt, was etwas *nicht* ist, macht daraus kein „ausgeschlossen“.
+     * **Fristen nie von Hand rechnen.** Ein Fristende entsteht immer über die Bausteine mit Kalender
+       (`Grundlagen/Fristende.lean`: Feiertage, Karfreitag, 24. Dezember, Regel des Verfahrens; Tagesfristen der ZPO:
+       `ZPO.Bevollmaechtigte34.tagesfristEnde`/`tagesfristEndeOffen`), nie als `Tag + n` mit eigenem Vergleich. Ein Grenzfall mit
+       Fristende auf einem Feiertag gehört zu den Beispielen. Hängt das Ende an einer offenen Frage (etwa Karfreitag), ist es ein
+       `Ende` zwischen zwei Tagen, kein einzelner Tag.
      * **Keine stille Projektion einer Wertung auf `Bool`.** Eine `Wertung` wird nie über `== .ja`, `= .nein`, `| .ja => true` o. ä.
        in ein `Bool` gepresst, wenn `.offen` ein anderes Ergebnis verlangt als `.nein` (#752, #629); dort bleibt der dreiwertige
        Ergebnistyp. Ausgenommen sind Funktionen, die ausdrücklich `…Festgestellt`, `…Feststehend` oder `…Entschieden` heißen.

@@ -96,6 +96,10 @@ Die verbindlichen Regeln stehen in [`AGENTS.md`](AGENTS.md), Abschnitt 3. Das Wi
   kennzeichnen.
 - **Lesarten kennzeichnen:** Wo das Gesetz eine Rechnung (etwa eine Frist) nicht selbst anordnet, ist das Modell
   eine Lesart und muss so heißen. Sätze, die nur eine Definition entfalten, als solche ausweisen.
+- **Offenes offen lassen:** Lässt der Wortlaut oder die Rechtsprechung eine Frage offen, ist das Ergebnis dort „offen“
+  oder die Lesart eine Eingabe; nie still eine Seite im Code wählen.
+- **Fristen nur mit Kalender:** Fristenden über die Bausteine in `Grundlagen/Fristende.lean` (Feiertage, Karfreitag,
+  24. Dezember), nie von Hand.
 - **Ehrliche Ergebnistypen:** „nicht geregelt“ oder „nicht modelliert“ ist nie „erlaubt“.
 - **Fälle sind fiktiv**, ohne echte Personen und ohne selbst vergebene Fallnummer. Fragen beginnen mit Ja, Nein
   oder Offen.
