@@ -16,8 +16,37 @@ tocStellen(); platz.addEventListener('change', tocStellen);
 // Menügruppen im Kopf schließen sich bei Klick daneben und mit Escape
 const zu = () => menue.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((d) => { d.open = false; });
 const alsKopf = () => breit.matches;
+// Untermenü (dritte Ebene): Knopf klappt auf und zu (aria-expanded); im Kopf öffnet es auch beim Überfahren und bei Tastaturfokus (CSS),
+// Escape schließt es und gibt den Fokus an den Knopf zurück. Ohne JavaScript steht es mobil immer offen, im Kopf öffnet es per Maus/Fokus.
+menue.classList.add('js');
+menue.querySelectorAll<HTMLElement>('.mit-unter').forEach((m) => {
+  const knopf = m.querySelector<HTMLButtonElement>('.unter-knopf')!;
+  const anzeigen = () => {
+    const offen = m.classList.contains('offen')
+      || (breit.matches && !m.classList.contains('geschlossen') && (m.matches(':hover') || m.matches(':focus-within')));
+    knopf.setAttribute('aria-expanded', String(offen));
+  };
+  knopf.addEventListener('click', () => { m.classList.remove('geschlossen'); m.classList.toggle('offen'); anzeigen(); });
+  m.addEventListener('mouseenter', anzeigen);
+  m.addEventListener('mouseleave', () => { m.classList.remove('geschlossen'); anzeigen(); });
+  m.addEventListener('focusin', anzeigen);
+  m.addEventListener('focusout', () => setTimeout(() => { if (!m.matches(':focus-within')) m.classList.remove('geschlossen'); anzeigen(); }));
+  m.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !(m.classList.contains('offen') || knopf.getAttribute('aria-expanded') === 'true')) return;
+    m.classList.remove('offen'); m.classList.add('geschlossen'); anzeigen();
+    if (m.querySelector('.unter')!.contains(document.activeElement)) knopf.focus();
+    e.stopPropagation();
+  });
+  breit.addEventListener('change', () => { m.classList.remove('offen', 'geschlossen'); anzeigen(); });
+});
 document.addEventListener('click', (e) => { if (alsKopf() && !(e.target as Element).closest('#menue details')) zu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && alsKopf()) zu(); });
+document.addEventListener('click', (e) => {
+  if (!alsKopf()) return;
+  menue.querySelectorAll('.mit-unter.offen').forEach((m) => {
+    if (!m.contains(e.target as Node)) { m.classList.remove('offen'); m.querySelector('.unter-knopf')!.setAttribute('aria-expanded', 'false'); }
+  });
+});
 
 // Hell, Dunkel oder wie das System: Sonne oder Mond zeigt, was gerade gilt
 const sonne = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>';

@@ -401,6 +401,8 @@ prüfbar und aussagekräftig** ist:
    **3c. Aufbau und Gestaltung der Webseite (seit 14. 12. 2026, Haralds Vorgaben):**
    * **Menü:** `MENUE` in `site/build.py` ist die einzige Quelle für das Menü im Kopf und die Übersicht der Startseite. Jede Hauptseite steht
      dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
+     Ein Eintrag kann als vierten Teil ein Untermenü (dritte Ebene) tragen; es klappt im Kopf seitlich auf, mobil per Knopf, und fehlt auf der
+     Startseite. „Kleine Vorschriften“ bezieht seines aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), nicht von Hand.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
    * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `web/src/scripts/tabelle.ts` (als Komponente
