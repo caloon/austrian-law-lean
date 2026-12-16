@@ -373,6 +373,15 @@ import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.BPGG.Anpassung
 import AustrianLawLean.BPGG.Einstufung
+import AustrianLawLean.BPGG.Gesetzeskopf
+import AustrianLawLean.BPGG.Anspruchsberechtigung
+import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
+import AustrianLawLean.BPGG.AnspruchsuebergangNachlass
+import AustrianLawLean.BPGG.SachleistungenZuwendungen
+import AustrianLawLean.BPGG.Pflegekarenzgeld
+import AustrianLawLean.BPGG.Angehoerigenbonus
+import AustrianLawLean.BPGG.Entscheidungstraeger
+import AustrianLawLean.BPGG.BegutachtungBescheid
 import AustrianLawLean.Faelle.Pflegegeld
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.ABGB.HaftungDritte
