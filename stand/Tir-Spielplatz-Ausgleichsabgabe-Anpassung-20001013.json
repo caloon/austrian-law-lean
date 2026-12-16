@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20001013",
+  "indizes": [
+    "3715 Anliegerbeitrag, Kanalabgabe, Umweltabgabe"
+  ],
   "normen": [
     {
       "kurz": "Tir. Spielplatz-Ausgleichsabgabe-Anpassung",

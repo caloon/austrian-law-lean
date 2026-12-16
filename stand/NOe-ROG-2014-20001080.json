@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001080",
+  "indizes": [
+    "80 Raumordnung"
+  ],
   "normen": [
     {
       "kurz": "NÖ ROG 2014",

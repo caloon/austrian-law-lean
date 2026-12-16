@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20001037",
+  "indizes": [
+    "8000 Raumordnung"
+  ],
   "normen": [
     {
       "kurz": "Tir. Höchstbeträge Freizeitwohnsitzabgabe",

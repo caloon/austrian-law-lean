@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000619",
+  "indizes": [
+    "93 Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "Oö. Einheitssatz-Verordnung 2011",

@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000118",
+  "indizes": [
+    "61 Natur- und Tierschutz"
+  ],
   "normen": [
     {
       "kurz": "K-NSG 2002",

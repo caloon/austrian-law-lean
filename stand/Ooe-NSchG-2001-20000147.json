@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000147",
+  "indizes": [
+    "60 Naturschutz"
+  ],
   "normen": [
     {
       "kurz": "Oö. NSchG 2001",

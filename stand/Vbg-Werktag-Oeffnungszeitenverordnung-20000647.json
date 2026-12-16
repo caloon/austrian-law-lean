@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000647",
+  "indizes": [
+    "85 Gewerbe"
+  ],
   "normen": [
     {
       "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",

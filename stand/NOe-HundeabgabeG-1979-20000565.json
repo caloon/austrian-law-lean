@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000565",
+  "indizes": [
+    "37 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "NÖ HundeabgabeG 1979",

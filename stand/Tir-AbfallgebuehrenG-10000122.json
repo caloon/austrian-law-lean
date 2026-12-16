@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000122",
+  "indizes": [
+    "8240 Abfall, Müll"
+  ],
   "normen": [
     {
       "kurz": "Tir. AbfallgebührenG",

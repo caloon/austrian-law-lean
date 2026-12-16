@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000475",
+  "indizes": [
+    "3715 Anliegerbeitrag, Kanalabgabe, Umweltabgabe"
+  ],
   "normen": [
     {
       "kurz": "Tir. VAAG",

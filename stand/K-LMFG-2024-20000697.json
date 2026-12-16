@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000697",
+  "indizes": [
+    "35 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-LMFG 2024",

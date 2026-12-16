@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001538",
+  "indizes": [
+    "6550 Fischerei"
+  ],
   "normen": [
     {
       "kurz": "Burgenländische Fischereikartenabgabenverordnung 2026",

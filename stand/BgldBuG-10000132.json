@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000132",
+  "indizes": [
+    "7045 Buschenschank"
+  ],
   "normen": [
     {
       "kurz": "BgldBuG",

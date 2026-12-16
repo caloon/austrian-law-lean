@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000595",
+  "indizes": [
+    "00 Landesverfassung"
+  ],
   "normen": [
     {
       "kurz": "Oö. L-VG",

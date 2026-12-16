@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000387",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
   "normen": [
     {
       "kurz": "Vbg. BestG",

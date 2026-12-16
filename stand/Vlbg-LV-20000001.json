@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000001",
+  "indizes": [
+    "00 Landesverfassung"
+  ],
   "normen": [
     {
       "kurz": "Vlbg. LV",

@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000047",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
   "normen": [
     {
       "kurz": "K-JAG",

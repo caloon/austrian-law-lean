@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000605",
+  "indizes": [
+    "0010 Landtagsgeschäftsordnung"
+  ],
   "normen": [
     {
       "kurz": "Tiroler Landtag Geschäftsordnung 2015",

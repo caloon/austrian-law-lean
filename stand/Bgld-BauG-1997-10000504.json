@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000504",
+  "indizes": [
+    "8200 Bauordnung"
+  ],
   "normen": [
     {
       "kurz": "Bgld. BauG 1997",

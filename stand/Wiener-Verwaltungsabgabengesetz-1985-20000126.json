@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000126",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/10 Abgaben, Gebühren, Beiträge"
+  ],
   "normen": [
     {
       "kurz": "Wiener Verwaltungsabgabengesetz 1985",

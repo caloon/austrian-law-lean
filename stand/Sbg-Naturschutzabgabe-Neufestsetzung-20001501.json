@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001501",
+  "indizes": [
+    "8 Natur- und Tierschutz"
+  ],
   "normen": [
     {
       "kurz": "Sbg. Naturschutzabgabe-Neufestsetzung",

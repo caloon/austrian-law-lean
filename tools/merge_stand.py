@@ -357,8 +357,20 @@ def _reihenfolge(b: list, o: list, t: list, werte: dict) -> list:
     return folge
 
 
+KOPFFELDER_DATEI = ("land", "gesetzesnummer", "indizes")   # wie in tools/stand_daten.py (Kopf einer Gesetzesdatei)
+
+
+def kopf_zuerst(daten):
+    """Kopffelder einer Gesetzesdatei vorn in fester Reihenfolge (wie `stand_daten.kopf_zuerst`): Ein Merge kann `indizes`
+    sonst hinter `abdeckung` setzen, und `stand_daten.py pruefen` meldet das dann als „nicht im Format“."""
+    if not (isinstance(daten, dict) and "gesetzesnummer" in daten):
+        return daten
+    kopf = {k: daten[k] for k in KOPFFELDER_DATEI if k in daten}
+    return {**kopf, **{k: v for k, v in daten.items() if k not in kopf}}
+
+
 def formatieren(daten) -> str:
-    return json.dumps(daten, indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(kopf_zuerst(daten), indent=2, ensure_ascii=False) + "\n"
 
 
 def _ersetzen(x, nach_marke: dict):

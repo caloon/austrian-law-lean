@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000113",
+  "indizes": [
+    "44 Verwaltungsabgaben, Gebühren"
+  ],
   "normen": [
     {
       "kurz": "Oö. Verwaltungsabgabengesetz 1974",

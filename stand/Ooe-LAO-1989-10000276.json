@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000276",
+  "indizes": [
+    "77 Land- und Forstarbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "Oö. LAO 1989",

@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000643",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
   "normen": [
     {
       "kurz": "LGVAG 1968",

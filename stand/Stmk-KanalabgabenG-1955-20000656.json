@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000656",
+  "indizes": [
+    "3715 Kanalabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. KanalabgabenG 1955",

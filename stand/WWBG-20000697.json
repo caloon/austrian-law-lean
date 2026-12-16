@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000697",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/30 Wohnbauförderung, Wohnungswesen"
+  ],
   "normen": [
     {
       "kurz": "WWBG",

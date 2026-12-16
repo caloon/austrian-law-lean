@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000626",
+  "indizes": [
+    "4600 Jugendschutz, Jugendförderung"
+  ],
   "normen": [
     {
       "kurz": "StJG",

@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001480",
+  "indizes": [
+    "38 Verwaltungsabgaben und Gebühren"
+  ],
   "normen": [
     {
       "kurz": "NÖ Landes-Verwaltungsabgabentarif 2026",

@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000163",
+  "indizes": [
+    "7400 Fremdenverkehr, Tourismus"
+  ],
   "normen": [
     {
       "kurz": "Tiroler TourismusG 2006",

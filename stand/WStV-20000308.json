@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000308",
+  "indizes": [
+    "70 Verfassungs- und Organisationsrecht (V)",
+    "70/10 Verfassungs-, Organisations- und Gebietsrecht"
+  ],
   "normen": [
     {
       "kurz": "WStV",

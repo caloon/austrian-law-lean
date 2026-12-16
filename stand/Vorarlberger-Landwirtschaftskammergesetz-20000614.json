@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000614",
+  "indizes": [
+    "77 Landwirtschaftskammer"
+  ],
   "normen": [
     {
       "kurz": "Vorarlberger Landwirtschaftskammergesetz",

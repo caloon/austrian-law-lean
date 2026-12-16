@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001123",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
   "normen": [
     {
       "kurz": "Sbg. L-VG 1999",

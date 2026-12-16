@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000297",
+  "indizes": [
+    "3706 Kurzparkzonenabgabe, Parkabgabe"
+  ],
   "normen": [
     {
       "kurz": "Bgld. KPZGG",

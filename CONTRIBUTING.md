@@ -99,7 +99,10 @@ Die verbindlichen Regeln stehen in [`AGENTS.md`](AGENTS.md), Abschnitt 3. Das Wi
 - **Ehrliche Ergebnistypen:** „nicht geregelt“ oder „nicht modelliert“ ist nie „erlaubt“.
 - **Fälle sind fiktiv**, ohne echte Personen und ohne selbst vergebene Fallnummer. Fragen beginnen mit Ja, Nein
   oder Offen.
-- **Jede zitierte RIS-Fassung** steht im Rechtsstand in `stand/` (eine Datei je Gesetz).
+- **Jede zitierte RIS-Fassung** steht im Rechtsstand in `stand/` (eine Datei je Gesetz). Legt ein Beitrag ein neues Gesetz an
+  (`tools/integrieren.py`, `tools/ris.py stand --hash-nachtragen`), holen die Werkzeuge dessen RIS-Indizes (Kopffeld `indizes`)
+  mit; ohne Netz später `python3 tools/ris.py indizes --speichern` (fehlendes Feld ist nur ein Hinweis, die Webseite ordnet das
+  Gesetz dann unter „Ohne Zuordnung“ ein). Einzelheiten: AGENTS.md, „Rechtsstand je Gesetz“.
 - Lean 4 ohne Mathlib, kein `sorry`, kein `axiom`, kein `native_decide`.
 
 ## Prüfen vor dem PR

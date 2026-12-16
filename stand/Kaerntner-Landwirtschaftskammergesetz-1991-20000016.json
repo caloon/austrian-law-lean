@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000016",
+  "indizes": [
+    "71 Landwirtschaftskammer"
+  ],
   "normen": [
     {
       "kurz": "Kärntner Landwirtschaftskammergesetz 1991",
