@@ -229,5 +229,13 @@ python3 verify/test_module_erzeugen.py || fail=1
 #     Parameter im Rumpf verwendet, `#eval` mit Wert); parameterlose Altfälle nur in ALT_BESTAND, das nur schrumpfen darf (sonst Ausgang 1).
 python3 verify/pruefungen_formular_gate.py || fail=1
 python3 verify/test_pruefungen_formular.py || fail=1
+# 17. Kleine Vorschriften formal (tools/gruppen_formal.py): die erzeugten Instanzen `AustrianLawLean/Gruppen/*Daten.lean` stimmen mit dem überein,
+#     was der Erzeuger offline aus dem Zwischenspeicher erzeugt. Ohne Zwischenspeicher (z. B. in der CI) nur die Offline-Tests.
+python3 verify/test_gruppen_formal.py || fail=1
+if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
+  python3 tools/gruppen_formal.py --pruefen > /dev/null || { python3 tools/gruppen_formal.py --pruefen; fail=1; }
+else
+  echo "gruppen_formal --pruefen übersprungen (kein Zwischenspeicher)"
+fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"
