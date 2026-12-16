@@ -496,7 +496,7 @@ def beispielKalender : AustrianLawLean.AVG.Fristen.Kalender where
 set_option maxRecDepth 100000 in
 /-- Antragsfrist mit Verschiebung (§ 33 Abs 2 AVG): Der 31. Dezember 2023 war ein Sonntag, der 1. Jänner 2024 ein Feiertag; im AVG-Zweig endet die Frist am Dienstag, dem 2. Jänner 2024. Ein Antrag am 31. Dezember, 1. und 2. Jänner ist
 rechtzeitig, am 3. Jänner nicht. Im ASVG-Zweig ist nur der Antrag bis zum Stichtag sicher rechtzeitig; danach `none`. -/
-theorem antragsfrist_beispiele :
+theorem bpgg_antragsfrist_beispiele :
     antragsfristEnde .avg beispielKalender ⟨2023, 12, 31⟩ = some ⟨2024, 1, 2⟩ ∧ antragsfristEnde .asvg beispielKalender ⟨2023, 12, 31⟩ = none ∧
     antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2023, 12, 31⟩ = some true ∧ antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 1⟩ = some true ∧
     antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 2⟩ = some true ∧ antragRechtzeitig .avg beispielKalender ⟨2023, 12, 31⟩ ⟨2024, 1, 3⟩ = some false ∧
