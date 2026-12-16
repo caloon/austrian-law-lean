@@ -5,8 +5,8 @@ import AustrianLawLean.ArbVG.Betriebsrat
 /-!
 # Betriebsratswahl und Tätigkeitsdauer: Wahlrecht, Wahlvorschläge, Ende (§§ 52, 53, 55, 61, 62 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 52 (`NOR40229115`),
-§ 53 (`NOR40123091`), § 55 (`NOR40123092`), § 61 (`NOR40188837`), § 62 (`NOR12097030`).
+Fassung: RIS, geltende Fassung am 10. Dezember 2026 (BRWO 1974: 16. Dezember 2026). Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 52 (`NOR40229115`),
+§ 53 (`NOR40123091`), § 55 (`NOR40123092`), § 61 (`NOR40188837`), § 62 (`NOR12097030`); Betriebsrats-Wahlordnung 1974 (BRWO 1974), Gesetzesnummer 10008330: § 20 (`NOR40234303`).
 
 Zitate:
 * **§ 52 Abs 1 ArbVG:** „Wahlberechtigt sind alle Arbeitnehmer ohne Unterschied der Staatsbürgerschaft, die am Tage der
@@ -29,6 +29,12 @@ Zitate:
   für je weitere 400 Arbeitnehmer je eine weitere Unterschrift erforderlich. Unterschriften von Wahlwerbern werden auf die erforderliche
   Zahl von Unterstützungsunterschriften nur bis zur Hälfte dieser Zahl angerechnet. Ist diese Hälftezahl keine ganze Zahl, so ist die
   nächstniedrigere ganze Zahl heranzuziehen.“
+* **§ 20 Abs 2 BRWO 1974:** „Der Wahlvorschlag muß in Betrieben mit weniger als 101 Arbeitnehmern von mindestens doppelt so vielen
+  wahlberechtigten Arbeitnehmern unterschrieben sein, wie Betriebsratsmitglieder zu wählen sind. In Betrieben ab 101 Arbeitnehmern ist
+  für je weitere 100 Arbeitnehmer, in Betrieben ab 1001 Arbeitnehmern für je weitere 400 Arbeitnehmer eine weitere Unterschrift
+  erforderlich. Bruchteile von 100 und 400 werden für voll gerechnet. Unterschriften von Wahlwerbern werden nur bis zur Hälfte der Zahl
+  der erforderlichen Unterstützungsunterschriften angerechnet. Ist diese Hälftezahl keine ganze Zahl, so werden Unterschriften von
+  Wahlwerbern bis zur nächstniedrigeren ganzen Zahl angerechnet.“
 * **§ 61 Abs 1 ArbVG:** „Die Tätigkeitsdauer des Betriebsrates beträgt fünf Jahre. Sie beginnt mit dem Tage der Konstituierung oder mit
   Ablauf der Tätigkeitsdauer des früheren Betriebsrates, wenn die Konstituierung vor diesem Zeitpunkt erfolgte.“
 * **§ 62 ArbVG:** „Vor Ablauf des im § 61 Abs. 1 bezeichneten Zeitraumes endet die Tätigkeitsdauer des Betriebsrates, wenn 1. der Betrieb
@@ -77,8 +83,11 @@ von Ersatzmitgliedern, § 64, nicht modelliert).
   neuerrichteten Betrieb oder Saisonbetrieb (Abs 5); ob ein Betrieb neuerrichtet oder Saisonbetrieb ist, ist eine Wertung ohne Voreinstellung
   (`wahlbar_neuer_betrieb_offen`).
 * **Nicht wählbar (`wahlbar_nahe_angehoerige`):** Nahe Angehörige des Betriebsinhabers oder der Organmitglieder und Heimarbeiter (Abs 3).
-* **Unterstützungsunterschriften (`unterschriften_grenzen`, `wahlvorschlag_wahlwerber_haelfte`):** In Betrieben mit weniger als 101
-  Arbeitnehmern doppelt so viele Unterschriften wie Betriebsratsmitglieder; Wahlwerber werden nur bis zur Hälfte angerechnet.
+* **Unterstützungsunterschriften (`unterschriften_grenzen`, `unterschriften_ab_51_gleich_vier_plus_mitglieder`, `wahlvorschlag_wahlwerber_haelfte`, `wahlvorschlag_wahlwerber_ungerade`):** In Betrieben mit weniger als 101
+  Arbeitnehmern doppelt so viele Unterschriften wie Betriebsratsmitglieder; ab 101 Arbeitnehmern je eine weitere Unterschrift für je weitere
+  100 (ab 1001 für je weitere 400) Arbeitnehmer, wobei § 20 Abs 2 Satz 3 BRWO 1974 Bruchteile von 100 und 400 für voll rechnet. Ab 51
+  Arbeitnehmern sind es stets genau `4 + mitgliederzahl n` Unterschriften. Wahlwerber werden nur bis zur (abgerundeten) Hälfte angerechnet;
+  die Abrundung greift erstmals ab 101 Arbeitnehmern (9 Unterschriften → höchstens 4 Wahlwerber).
 * **Tätigkeitsdauer fünf Jahre (`taetigkeitsdauer_jahre`)** und **Beendigungsgründe taxativ (`arbeitnehmerzahl_unter_fuenf_beendet_nicht`):** Sinkt die
   Zahl der Arbeitnehmer unter fünf, endet die Tätigkeitsdauer deshalb nicht (RS0120847).
 
@@ -91,14 +100,13 @@ seit sechs Monaten erfüllt, am 14. Juli noch nicht (Annahme; § 169 ArbVG verwe
 ## Nicht modelliert
 
 * Wahlverfahren im Übrigen (§§ 54, 56 bis 60), Wahlanfechtung (§ 59), Gruppenzugehörigkeit bei getrennten Betriebsräten (§ 52 Abs 2, § 53 Abs 2), Fortführung nach gerichtlicher Ungültigkeitserklärung (§ 61 Abs 2 bis 3),
-  Ersatzmitglieder (§ 64), Zusammensetzung nach § 53 Abs 4 (Vertreter der Berufsvereinigung), Unterschriftenzahl ab 101 Arbeitnehmern (§ 55
-  Abs 4: der Wortlaut lässt offen, ob bei 101 schon eine weitere Unterschrift verlangt wird; `unterschriftenNoetig` gibt dort `none`), Beginn und
+  Ersatzmitglieder (§ 64), Zusammensetzung nach § 53 Abs 4 (Vertreter der Berufsvereinigung), Beginn und
   Ende der Tätigkeitsdauer als Datum (§ 61 Abs 1: Zählung des Tages der Konstituierung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 53, 55, 61, 62 ArbVG | `aktivWahlberechtigt_grenzen`, `wahlbar_sechs_monate`, `wahlbar_sechs_monate_klemmregel`, `unterschriften_grenzen`, `funktionsunfaehigkeitsIndiz_nie_nein`
+-- Modultabelle: §§ 52, 53, 55, 61, 62 ArbVG; § 20 Abs 2 BRWO 1974 | `aktivWahlberechtigt_grenzen`, `wahlbar_sechs_monate`, `wahlbar_sechs_monate_klemmregel`, `unterschriften_grenzen`, `unterschriften_ab_51_gleich_vier_plus_mitglieder`, `funktionsunfaehigkeitsIndiz_nie_nein`
 
 namespace AustrianLawLean.ArbVG.Wahlrecht
 
@@ -148,14 +156,19 @@ def wahlbar (k : Kandidat) : Wertung :=
   und (ofBool (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter))
     (und k.arbeitnehmer (oder (ofBool (sechsMonateBeschaeftigt k)) k.neuerrichtetOderSaisonbetrieb))
 
-/-- Wahlvorschläge: Zahl der nötigen Unterstützungsunterschriften (§ 55 Abs 4) in Betrieben (Gruppen) mit weniger als 101 Arbeitnehmern; ab 101 `none`. -/
+/-- Wahlvorschläge: Zahl der nötigen Unterstützungsunterschriften (§ 55 Abs 4 ArbVG iVm § 20 Abs 2 BRWO 1974).
+    Unter 5 Arbeitnehmern kein Betriebsrat (`none`); bis 100 Arbeitnehmer doppelt so viele wie Betriebsratsmitglieder;
+    ab 101 für je weitere 100 (ab 1001 für je weitere 400) je eine weitere Unterschrift, Bruchteile von 100 und 400 für voll
+    gerechnet (§ 20 Abs 2 Satz 3 BRWO 1974). -/
 def unterschriftenNoetig (arbeitnehmer : Nat) : Option Nat :=
   if arbeitnehmer < 5 then none
   else if arbeitnehmer < 101 then some (2 * mitgliederzahl arbeitnehmer)
-  else none
+  else if arbeitnehmer ≤ 1000 then some (8 + (arbeitnehmer - 1) / 100)
+  else some (17 + (arbeitnehmer - 601) / 400)
 
-/-- **Gültig eingebracht (§ 55 Abs 4 ArbVG)** im Betrieb mit weniger als 101 Arbeitnehmern: Unterschriften anderer wahlberechtigter Arbeitnehmer plus
-Wahlwerber-Unterschriften, diese nur bis zur (abgerundeten) Hälfte der nötigen Zahl. `none` heißt: nicht modelliert (ab 101 Arbeitnehmern). -/
+/-- **Gültig eingebracht (§ 55 Abs 4 ArbVG, § 20 Abs 2 BRWO 1974):** Unterschriften anderer wahlberechtigter Arbeitnehmer plus
+    Wahlwerber-Unterschriften, diese nur bis zur (abgerundeten) Hälfte der nötigen Zahl. `none` heißt: unter 5 Arbeitnehmern
+    (kein Betriebsrat). -/
 def wahlvorschlagGueltig (arbeitnehmer unterstuetzer wahlwerberUnterschriften : Nat) : Option Bool :=
   match unterschriftenNoetig arbeitnehmer with
   | none => none
@@ -239,20 +252,40 @@ theorem wahlbar_nahe_angehoerige :
     wahlbar { beispielKandidat with heimarbeiter := true } = nein := by
   decide
 
-/-- **Satz (Unterschriften, Grenzen, § 55 Abs 4):** 5 bis 9 Arbeitnehmer: 2 Unterschriften (ein Mitglied), 10: 4, 20: 6, 51: 8, 100: 8, 101: nicht
-modelliert, 4: kein Betriebsrat. -/
+/-- **Satz (Unterschriften, Grenzen beidseitig, § 55 Abs 4 ArbVG, § 20 Abs 2 BRWO 1974):**
+    4: kein Betriebsrat (`none`), 5–9: 2, 10–19: 4, 20–50: 6, 51–100: 8, 101–200: 9, 201–300: 10, …, 901–1000: 17,
+    1001–1400: 18, 1401–1800: 19. -/
 theorem unterschriften_grenzen :
     unterschriftenNoetig 4 = none ∧ unterschriftenNoetig 5 = some 2 ∧ unterschriftenNoetig 9 = some 2 ∧
     unterschriftenNoetig 10 = some 4 ∧ unterschriftenNoetig 19 = some 4 ∧ unterschriftenNoetig 20 = some 6 ∧
     unterschriftenNoetig 50 = some 6 ∧ unterschriftenNoetig 51 = some 8 ∧ unterschriftenNoetig 100 = some 8 ∧
-    unterschriftenNoetig 101 = none := by
+    unterschriftenNoetig 101 = some 9 ∧ unterschriftenNoetig 200 = some 9 ∧ unterschriftenNoetig 201 = some 10 ∧
+    unterschriftenNoetig 900 = some 16 ∧ unterschriftenNoetig 901 = some 17 ∧ unterschriftenNoetig 1000 = some 17 ∧
+    unterschriftenNoetig 1001 = some 18 ∧ unterschriftenNoetig 1400 = some 18 ∧ unterschriftenNoetig 1401 = some 19 := by
   decide
 
+/-- **Befund (§ 55 Abs 4 ArbVG und § 20 Abs 2 BRWO 1974 im Verhältnis zu § 50 Abs 1 ArbVG):** Ab 51 Arbeitnehmern ist die Zahl der
+    erforderlichen Unterstützungsunterschriften für jede Betriebsgröße genau vier mehr als die Zahl der zu wählenden
+    Betriebsratsmitglieder (`4 + mitgliederzahl n`). Grund: Beide Staffeln wachsen ab 101 in denselben 100er- und ab 1001 in
+    denselben 400er-Schritten mit Bruchteilen für voll. -/
+theorem unterschriften_ab_51_gleich_vier_plus_mitglieder (n : Nat) (h : 51 ≤ n) :
+    unterschriftenNoetig n = some (4 + mitgliederzahl n) := by
+  unfold unterschriftenNoetig mitgliederzahl
+  repeat' split
+  all_goals first | rfl | omega | (congr 1; omega)
+
 /-- **Satz (Wahlwerber nur bis zur Hälfte, § 55 Abs 4):** Bei 20 Arbeitnehmern (3 Mitglieder, 6 Unterschriften) genügen 3 Unterstützer und 3
-Wahlwerber, nicht aber 2 Unterstützer und 4 Wahlwerber (nur 3 werden angerechnet) oder 2 und 3. -/
+    Wahlwerber, nicht aber 2 Unterstützer und 4 Wahlwerber (nur 3 werden angerechnet) oder 2 und 3. -/
 theorem wahlvorschlag_wahlwerber_haelfte :
     wahlvorschlagGueltig 20 3 3 = some true ∧ wahlvorschlagGueltig 20 2 4 = some false ∧ wahlvorschlagGueltig 20 2 3 = some false ∧
     wahlvorschlagGueltig 20 6 0 = some true ∧ wahlvorschlagGueltig 20 0 6 = some false := by
+  decide
+
+/-- **Satz (Abrundung der Hälftezahl bei ungerader Unterschriftenzahl, § 55 Abs 4 Satz 5 ArbVG, § 20 Abs 2 Satz 5 BRWO 1974):**
+    Bei 101 Arbeitnehmern sind 9 Unterschriften nötig; die Hälftezahl 4,5 wird auf 4 abgerundet. 5 Unterstützer und 4 Wahlwerber
+    genügen, 4 Unterstützer und 5 Wahlwerber nicht (nur 4 Wahlwerber werden angerechnet). -/
+theorem wahlvorschlag_wahlwerber_ungerade :
+    wahlvorschlagGueltig 101 5 4 = some true ∧ wahlvorschlagGueltig 101 4 5 = some false := by
   decide
 
 /-- **Satz (Tätigkeitsdauer, § 61 Abs 1):** fünf Jahre. -/
