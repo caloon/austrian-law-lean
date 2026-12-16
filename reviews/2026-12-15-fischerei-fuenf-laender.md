@@ -103,3 +103,7 @@ Keine Funde.
 ---
 
 Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 5, Klasse 4: 7
+
+## Erledigung
+
+Jeder Fund wurde gegen den RIS-Text geprüft; behoben sind die Funde zu Vorarlberg § 12 Abs 2 Satz 3 (unter sieben keine Erlaubnis), Kärnten § 25 Abs 2 und 2a (Aufsichtsperson), Salzburg § 2 Z 6 und § 16 Abs 3 lit c und d, Tirol § 18 Abs 1 (Versagungsgründe als Tatsache) sowie Wien § 27 Abs 1 und die Nennung der Fundstellen; dazu Sätze für alle Altersgrenzen. Der Fund zur Dauer „zwei Wochen“ (Bool statt Tage) bleibt: die Grenze ist als Tatsache eingegeben.

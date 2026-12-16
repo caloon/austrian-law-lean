@@ -47,8 +47,8 @@ theorem frage_salzburg_dreizehn_begleitet :
 open AustrianLawLean.SbgFischG in
 /-- **Frage:** Ich bin 14 Jahre alt, habe keine Fischerkarte und fische in Salzburg allein. Ist das erlaubt?
 **Antwort:** Nein. Ohne Karte ist das Fischen nach § 15 Abs 1 nur erlaubt, wenn ein Begleitfall nach § 15 Abs 3 Z 1
-vorliegt (bis zum vollendeten 15. Lebensjahr und begleitet); allein fischt er nicht. Die Ausnahmen Z 2 und Z 3 sind
-nicht modelliert. -/
+vorliegt (bis zum vollendeten 15. Lebensjahr und begleitet); allein fischt er nicht. Auch die Ausnahmen Z 2 (Behinderung) und Z 3 (Unterricht) setzen die Anwesenheit eines
+Fischereiausübungsberechtigten voraus, sind aber nicht modelliert. -/
 theorem frage_salzburg_vierzehn_allein :
     fischenSbg 14 false false = .nichtErlaubt := by
   decide
@@ -64,8 +64,8 @@ theorem frage_tirol_dreizehn_keine_karte :
 
 open AustrianLawLean.TirFischG in
 /-- **Frage:** Ich habe mein 14. Lebensjahr vollendet und die fachliche Eignung durch eine Prüfung nachgewiesen.
-Bekomme ich die Tiroler Fischerkarte? **Antwort:** Ja, nach § 16 Abs 2 und 3 lit a, sofern kein Versagungsgrund nach
-§ 18 Abs 1 vorliegt (das Modell setzt keinen an). -/
+Bekomme ich die Tiroler Fischerkarte? **Antwort:** Ja, die Voraussetzungen von § 16 Abs 2 sind erfüllt und kein Versagungsgrund
+nach § 18 Abs 1 liegt vor (das Modell setzt keinen an); Zuständigkeit, Antrag und Vorlage des Nachweises (§ 16 Abs 1, 3) sind nicht geprüft. -/
 theorem frage_tirol_vierzehn_mit_eignung :
     tirolKarteAusstellbar 14 true false = true := by
   decide
@@ -74,16 +74,16 @@ theorem frage_tirol_vierzehn_mit_eignung :
 
 open AustrianLawLean.VbgFischG in
 /-- **Frage:** Ich möchte in Vorarlberg für drei Wochen eine Fischereierlaubnis bekommen, habe aber keinen
-Fischerausweis. Ist das möglich? **Antwort:** Nein. Eine Erlaubnis für länger als zwei Wochen verlangt nach § 12 Abs 2
-den Fischerausweis (§ 14). -/
+Fischerausweis (ich bin nicht behindert). Ist das möglich? **Antwort:** Nein. Eine Erlaubnis für länger als zwei Wochen verlangt nach
+§ 12 Abs 2 Satz 1 den Fischerausweis (§ 14); die Ausnahme für Personen mit Behinderung (Satz 2) ist nicht modelliert. -/
 theorem frage_vorarlberg_drei_wochen_ohne_ausweis :
     erlaubnisZulaessig 30 true false = false := by
   decide
 
 open AustrianLawLean.VbgFischG in
-/-- **Frage:** Ich möchte in Vorarlberg eine Erlaubnis für zwei Wochen, ohne Fischerausweis. Ist das möglich?
+/-- **Frage:** Ich möchte in Vorarlberg eine Erlaubnis für zwei Wochen, ohne Fischerausweis. Ich bin 30 Jahre alt. Ist das möglich?
 **Antwort:** Ja, nach § 12 Abs 2 Satz 1: eine Erlaubnis, die nicht länger als zwei Wochen gilt, verlangt
-keinen Ausweis. Ab sieben Jahren (§ 12 Abs 2 Satz 3). -/
+keinen Ausweis; ab sieben Jahren (§ 12 Abs 2 Satz 3) steht auch das Alter nicht entgegen. -/
 theorem frage_vorarlberg_zwei_wochen_ohne_ausweis :
     erlaubnisZulaessig 30 false false = true := by
   decide

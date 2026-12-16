@@ -37,7 +37,9 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   Aufsichtsperson muss nur voll handlungsfähig sein). Unter 7 regelt das Gesetz nichts (`none`); ab 14 greift
   § 25 Abs 1 (eigene Karte), das Modell gibt dafür `none` zurück.
   **Lesart:** Das Gesetz sagt „bis zum vollendeten 10. Lebensjahr“ nicht ausdrücklich; die Altersgrenzen 7, 10, 14
-  werden als `alter < X` gelesen, wie bei § 27 lit a.
+  werden als `alter < X` gelesen, wie bei § 27 lit a. Offen ist vor allem die Obergrenze von § 27 lit b („bis zum
+  vollendeten 14. Lebensjahr“): Das Modell verweigert ab 14 nicht mehr (`kartePruefung 14 false = .nichtVerweigert`); bei
+  einer Lesart „bis zum 15. Geburtstag“ wäre ein 14-Jähriger ohne Zustimmung zu verweigern.
 
 ## Nicht modelliert
 
@@ -58,7 +60,7 @@ inductive KarteAusstellung where
   deriving DecidableEq, Repr
 
 /-- § 27 lit a und b: unter 10 Jahren wird die Karte verweigert (lit a); von 10 bis unter 14 wird sie verweigert,
-wenn ohne Zustimmung des gesetzlichen Vertreters beantragt (lit b). Ab 14 greift § 27 nicht.
+wenn ohne Zustimmung des gesetzlichen Vertreters beantragt (lit b). Ab 14 verweigern lit a und b nicht (lit c und d sind nicht modelliert).
 `alter` in vollendeten Jahren; `zustimmung` ist eine Tatsache (Pflichtfeld, keine Voreinstellung). -/
 def kartePruefung (alter : Nat) (zustimmung : Bool) : KarteAusstellung :=
   if alter < 10 then .verweigert
@@ -82,7 +84,7 @@ theorem kartePruefung_zehn_bis_13_mit_zustimmung (alter : Nat) (h1 : 10 ≤ alte
   have h3 : ¬ alter < 10 := by omega
   simp [kartePruefung, h3, h2]
 
-/-- § 27: ab 14 Jahren verweigert dieser Paragraph nie. -/
+/-- § 27 lit a und b: ab 14 Jahren verweigern diese beiden Ziffern nie (lit c und d sind nicht modelliert). -/
 theorem kartePruefung_ab_vierzehn (alter : Nat) (zustimmung : Bool) (h : 14 ≤ alter) :
     kartePruefung alter zustimmung = .nichtVerweigert := by
   have h3 : ¬ alter < 10 := by omega
@@ -93,6 +95,8 @@ example : kartePruefung 9 true = .verweigert := by decide
 example : kartePruefung 12 true = .nichtVerweigert := by decide
 example : kartePruefung 12 false = .verweigert := by decide
 example : kartePruefung 15 false = .nichtVerweigert := by decide
+example : kartePruefung 13 false = .verweigert := by decide
+example : kartePruefung 14 false = .nichtVerweigert := by decide
 
 /-- Aufsichtsfischen nach § 25 Abs 2 (7 bis unter 10, ohne eigene Karte) und Abs 2a (10 bis unter 14, mit eigener Karte).
 `erlaubnisschein`, `aufsichtsperson` (Karte und Erlaubnisschein, nur Abs 2), `aufsichtHandlungsfaehig` (voll
@@ -130,5 +134,7 @@ example : aufsichtsFischenZulaessig 8 true true false false = some false := by d
 example : aufsichtsFischenZulaessig 12 true true true false = some false := by decide
 example : aufsichtsFischenZulaessig 12 true true true true = some true := by decide
 example : aufsichtsFischenZulaessig 5 true true true true = none := by decide
+example : aufsichtsFischenZulaessig 14 true true true true = none := by decide
+example : aufsichtsFischenZulaessig 13 true true true true = some true := by decide
 
 end AustrianLawLean.KtnFischG

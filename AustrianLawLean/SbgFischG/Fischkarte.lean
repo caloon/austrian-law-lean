@@ -25,9 +25,9 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 ## Befunde
 
 * **Kinder bis 15 fischen begleitet (`fischenSbg_begleitet`):** Bis zum vollendeten 15. Lebensjahr ist das Fischen
-  ohne Karte erlaubt, wenn ein volljähriger Fischereiausübungsberechtigter begleitet. Das gilt unabhängig davon,
-  ob das Kind eine Karte hat.
-* **Ab 15 ohne Karte nicht erlaubt (`fischenSbg_ab_fuenfzehn`):** Ab dem 15. Geburtstag gibt es im Modell keinen
+  ohne Karte erlaubt, wenn ein volljähriger Fischereiausübungsberechtigter begleitet. Das Modell setzt dafür `begleitet` als Tatsache (volljährig und entscheidungsfähig) und gilt unabhängig davon,
+  ob das Kind berechtigt (Karte und Erlaubnis) ist.
+* **Ab 15 ohne Karte nicht erlaubt (`fischenSbg_ab_fuenfzehn_ohne_berechtigung`; `fischenSbg_ab_fuenfzehn` zeigt nur, dass kein Begleitfall vorliegt):** Ab dem 15. Geburtstag gibt es im Modell keinen
   Begleitfall; ohne eigene Karte ist das Fischen nicht erlaubt, soweit die übrigen Ausnahmen des § 15 Abs 3
   (Z 2 und Z 3) nicht modelliert sind.
 * **Karte ab 12 (`jahresKarteAusstellbar_unter_zwoelf`):** Die Jahresfischerkarte gibt es nach § 16 Abs 3 lit a erst
@@ -89,7 +89,8 @@ example : fischenSbg 13 true false = .begleitet := by decide
 example : fischenSbg 16 false true = .berechtigt := by decide
 example : fischenSbg 16 false false = .nichtErlaubt := by decide
 
-/-- § 16 Abs 3 lit a bis d: Jahresfischerkarte nur ab vollendetem 12. Lebensjahr, mit fachlicher Eignung, nach bisherigem
+/-- § 16 Abs 3 lit a bis d (notwendige Bedingungen, „darf nur ausgestellt werden“): `true` heißt, dass die hier geprüften
+Voraussetzungen vorliegen, nicht, dass die Karte ausgestellt wird. Jahresfischerkarte nur ab vollendetem 12. Lebensjahr, mit fachlicher Eignung, nach bisherigem
 Verhalten ordnungsgemäß und mit eingezahlter Fischereiumlage. Die drei letzten Parameter sind Tatsachen ohne Voreinstellung. -/
 def jahresKarteAusstellbar (alter : Nat) (geeignet verlaesslich umlage : Bool) : Bool :=
   decide (12 ≤ alter) && geeignet && verlaesslich && umlage
@@ -100,7 +101,8 @@ theorem jahresKarteAusstellbar_unter_zwoelf (alter : Nat) (g v u : Bool) (h : al
   have h3 : ¬ 12 ≤ alter := by omega
   simp [jahresKarteAusstellbar, h3]
 
-/-- § 16 Abs 3 lit a: ab 12 mit allen übrigen Voraussetzungen wird die Karte ausgestellt. -/
+/-- § 16 Abs 3 lit a bis d: ab 12 mit allen drei übrigen Tatsachen liegen die hier geprüften Voraussetzungen vor (Zuständigkeit,
+Antrag und Nachweis nach § 17 sind nicht geprüft). -/
 theorem jahresKarteAusstellbar_ab_zwoelf (alter : Nat) (h : 12 ≤ alter) :
     jahresKarteAusstellbar alter true true true = true := by
   simp [jahresKarteAusstellbar, h]
