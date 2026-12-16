@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000941",
+  "indizes": [
+    "90 Landarbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ Landarbeiterkammergesetz",

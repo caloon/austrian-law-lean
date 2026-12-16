@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000032",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
   "normen": [
     {
       "kurz": "Salzburger Landwirtschaftskammergesetz 2000",

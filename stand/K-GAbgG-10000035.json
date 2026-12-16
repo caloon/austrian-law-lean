@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000035",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-GAbgG",

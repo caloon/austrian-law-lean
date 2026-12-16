@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20001211",
+  "indizes": [
+    "38 Punzierung"
+  ],
   "normen": [
     {
       "kurz": "PunzG 2000",

@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000953",
+  "indizes": [
+    "83 Tourismus"
+  ],
   "normen": [
     {
       "kurz": "Oö. TourismusG 2018",

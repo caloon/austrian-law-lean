@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000464",
+  "indizes": [
+    "3703 Lustbarkeitsabgabe, Vergnügungssteuer, Videoabgabe"
+  ],
   "normen": [
     {
       "kurz": "Tiroler ZuschlagsabgabeG",

@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001038",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ KAG",

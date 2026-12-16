@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001122",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
   "normen": [
     {
       "kurz": "S.JG",

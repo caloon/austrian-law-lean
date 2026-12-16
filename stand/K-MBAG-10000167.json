@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000167",
+  "indizes": [
+    "35 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-MBAG",

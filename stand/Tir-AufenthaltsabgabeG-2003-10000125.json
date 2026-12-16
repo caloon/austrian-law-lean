@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000125",
+  "indizes": [
+    "3730 Aufenthaltsabgabe, Nächtigungstaxe, Ortstaxe"
+  ],
   "normen": [
     {
       "kurz": "Tir. AufenthaltsabgabeG 2003",

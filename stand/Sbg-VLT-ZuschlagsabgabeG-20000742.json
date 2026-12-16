@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000742",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg VLT-ZuschlagsabgabeG",

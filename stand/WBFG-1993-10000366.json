@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000366",
+  "indizes": [
+    "47 Wohnbauförderung"
+  ],
   "normen": [
     {
       "kurz": "WBFG 1993",

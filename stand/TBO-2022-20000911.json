@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000911",
+  "indizes": [
+    "8200 Bauordnung"
+  ],
   "normen": [
     {
       "kurz": "TBO 2022",

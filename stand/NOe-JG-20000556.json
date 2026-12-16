@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000556",
+  "indizes": [
+    "46 Jugendschutz, Tierschutz und Sammlungswesen"
+  ],
   "normen": [
     {
       "kurz": "NÖ JG",

@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000870",
+  "indizes": [
+    "6550 Fischerei"
+  ],
   "normen": [
     {
       "kurz": "Steiermärkisches Fischereigesetz 2000",

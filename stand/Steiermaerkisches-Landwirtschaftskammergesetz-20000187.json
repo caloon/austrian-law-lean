@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000187",
+  "indizes": [
+    "6000 Landwirtschaftskammer"
+  ],
   "normen": [
     {
       "kurz": "Steiermärkisches Landwirtschaftskammergesetz",

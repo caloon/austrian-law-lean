@@ -486,6 +486,7 @@ import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.Bauordnung
+import AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
 import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauRG.Bestellung
@@ -507,6 +508,7 @@ import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
+import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
 import AustrianLawLean.BezugeG.Anfall
@@ -1090,6 +1092,7 @@ import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.Fragen.BankenEinlagen
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.Fragen.Bauen
+import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.Fragen.Baurecht
@@ -1144,6 +1147,7 @@ import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
+import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
@@ -1310,6 +1314,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
@@ -1327,6 +1332,7 @@ import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Gutachten
 import AustrianLawLean.FSG.Klassen
+import AustrianLawLean.FSG.KlassenAllaussagen
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
@@ -1393,6 +1399,7 @@ import AustrianLawLean.GOGNR.FristenAllaussagen
 import AustrianLawLean.GOGNR.Gesetzgebungsverfahren
 import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Ordnungsruf
+import AustrianLawLean.GOGNR.SitzungAllaussagen
 import AustrianLawLean.GRBG.Beschwerde
 import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.GrEStG.Steuer
@@ -2112,10 +2119,13 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
+import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
 import AustrianLawLean.UGB.AnhangAngaben
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
+import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.BewertungGrundsaetze
@@ -2137,11 +2147,16 @@ import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
+import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
+import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
 import AustrianLawLean.UGB.KonzernabschlussPflicht
+import AustrianLawLean.UGB.KonzernanhangAngaben
+import AustrianLawLean.UGB.Konzernlagebericht
 import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
+import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.UGB.OGBeschlussfassung
@@ -2153,7 +2168,9 @@ import AustrianLawLean.UGB.PassivpostenWertansaetze
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.UGB.ProkuraErteilungUmfang
 import AustrianLawLean.UGB.ProkuraUmfangWiderruf
+import AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung
 import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.StilleGesellschaft
@@ -2396,6 +2413,7 @@ import AustrianLawLean.WMG.Anrechnung
 import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
+import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz

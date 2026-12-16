@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000046",
+  "indizes": [
+    "6930 Wasserversorgung"
+  ],
   "normen": [
     {
       "kurz": "Bgld. WasserleitungsabgabeG",

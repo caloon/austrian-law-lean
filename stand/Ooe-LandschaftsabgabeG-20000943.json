@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000943",
+  "indizes": [
+    "42 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "Oö. LandschaftsabgabeG",

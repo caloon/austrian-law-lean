@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20001078",
+  "indizes": [
+    "72 Jagd, Fischerei"
+  ],
   "normen": [
     {
       "kurz": "Oö. Fischereigesetz 2020",

@@ -42,8 +42,17 @@ HASH_ART = "eu-text-v1"
 # optional Berichtigung `R(01)` bzw. Fassung `(01)`; z. B. 32021R0782, 32003L0088, 62019CJ0311.
 CELEX_RE = re.compile(r"^[0-9]{5}[A-Z]{1,2}[0-9]{4}(?:R?\([0-9]{2}\))?$")
 SPRACHE_RE = re.compile(r"^[a-z]{2,3}$")
-# Ein abgerufener Rechtstext muss mindestens ein Artikelwort enthalten, sonst wird er nicht zwischengespeichert.
+# Ein abgerufener Rechtstext muss ein typisches Strukturwort enthalten, sonst wird er nicht zwischengespeichert:
+# Rechtsakte (CELEX-Sektor 1–5, 7–9) ein Artikelwort, Rechtsprechung (Sektor 6, z. B. 62019CJ0311) ein Wort aus dem
+# Entscheidungskopf. Getrennt, damit etwa „in order to“ auf einer Fehlerseite nie als Rechtsakt durchgeht.
 PLAUSIBEL_RE = re.compile(r"\b(?:Artikel|Article)\b", re.I)
+PLAUSIBEL_RECHTSPRECHUNG_RE = re.compile(r"\b(?:Urteil|Beschluss|Gerichtshof|Judgment|Order|Court)\b", re.I)
+
+
+def plausibel(celex: str, text: str) -> bool:
+    """True, wenn `text` nach seinem CELEX-Sektor wie ein Rechtstext aussieht."""
+    muster = PLAUSIBEL_RECHTSPRECHUNG_RE if celex.startswith("6") else PLAUSIBEL_RE
+    return bool(muster.search(text))
 SPRACHE_HEADER = {
     "deu": "de,deu;q=0.9",
     "de": "de,deu;q=0.9",
@@ -155,7 +164,7 @@ def hole_html(
     """Lädt XHTML/HTML zu einer CELEX-Nummer (mit lokalem Zwischenspeicher).
 
     Gibt `(roh_html, url, aus_cache)` zurück. Versucht zuerst `Accept: application/xhtml+xml`
-    und fällt bei HTTP 406 auf `Accept: text/html` zurück.
+    und fällt bei HTTP 404 oder 406 auf `Accept: text/html` zurück (ältere Rechtsakte liefern kein XHTML).
     """
     norm_celex = validiere_celex(celex)
     url = cellar_url(norm_celex)
@@ -179,7 +188,7 @@ def hole_html(
             {"Accept": "application/xhtml+xml", "Accept-Language": lang_header},
         )
     except hoeflich.AbrufFehler as exc:
-        if exc.status != 406:
+        if exc.status not in (404, 406):
             raise
         daten = _http_get(
             url,
@@ -190,9 +199,9 @@ def hole_html(
         inhalt = daten.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise ValueError(f"Antwort von {url} ist kein gültiges UTF-8 ({exc}); nicht zwischengespeichert") from exc
-    if not PLAUSIBEL_RE.search(normalisiere(inhalt)):
+    if not plausibel(norm_celex, normalisiere(inhalt)):
         raise ValueError(
-            f"Antwort von {url} enthält keinen Rechtstext (leer oder ohne \"Artikel\"); nicht zwischengespeichert"
+            f"Antwort von {url} enthält keinen Rechtstext (leer oder ohne typisches Strukturwort); nicht zwischengespeichert"
         )
     _schreibe_atomar(ziel, inhalt)
     return inhalt, url, False

@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000174",
+  "indizes": [
+    "4600 Jugendförderung, Jugendschutz"
+  ],
   "normen": [
     {
       "kurz": "TJG",

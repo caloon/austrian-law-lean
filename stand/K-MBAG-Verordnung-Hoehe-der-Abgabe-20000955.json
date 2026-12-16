@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000955",
+  "indizes": [
+    "35 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-MBAG Verordnung Höhe der Abgabe",

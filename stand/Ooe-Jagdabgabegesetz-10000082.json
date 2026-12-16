@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000082",
+  "indizes": [
+    "42 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "Oö. Jagdabgabegesetz",

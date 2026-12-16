@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000995",
+  "indizes": [
+    "40 Bundespolizei"
+  ],
   "normen": [
     {
       "kurz": "NÖ Hundehaltegesetz",

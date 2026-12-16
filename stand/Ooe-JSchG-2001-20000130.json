@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000130",
+  "indizes": [
+    "22 Jugendschutz"
+  ],
   "normen": [
     {
       "kurz": "Oö. JSchG 2001",

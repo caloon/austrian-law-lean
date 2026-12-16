@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000610",
+  "indizes": [
+    "80 Wirtschafts- und Verkehrsrecht (W)",
+    "80/20 Gewerberechtliche und sonstige wirtschaftsrechtliche Vorschriften"
+  ],
   "normen": [
     {
       "kurz": "LBO Wien",

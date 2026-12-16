@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001312",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
   "normen": [
     {
       "kurz": "Landes-Verwaltungsabgabenverordnung 2016",

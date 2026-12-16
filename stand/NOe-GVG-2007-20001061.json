@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001061",
+  "indizes": [
+    "68 Grundverkehr und Forstrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ GVG 2007",

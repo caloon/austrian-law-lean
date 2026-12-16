@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000740",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
   "normen": [
     {
       "kurz": "WMG-VO 2026",
@@ -13,6 +17,7 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/MindeststandardsAllaussagen.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Verordnung Mindestsicherung in Wien (WMG-VO 2026); Abs 1, 5, 12, 13 zitiert"

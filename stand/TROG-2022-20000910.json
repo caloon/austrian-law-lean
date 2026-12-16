@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000910",
+  "indizes": [
+    "8000 Raumordnung"
+  ],
   "normen": [
     {
       "kurz": "TROG 2022",

@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000128",
+  "indizes": [
+    "30/10 Abgaben, Gebühren, Beiträge"
+  ],
   "normen": [
     {
       "kurz": "Wr. SportförderungsbeitragsG 2012",

@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20001021",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
   "normen": [
     {
       "kurz": "GVAV",

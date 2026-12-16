@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000200",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-PStG",

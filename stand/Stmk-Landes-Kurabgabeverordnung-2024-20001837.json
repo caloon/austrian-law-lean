@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001837",
+  "indizes": [
+    "3740 Kurabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. Landes-Kurabgabeverordnung 2024",

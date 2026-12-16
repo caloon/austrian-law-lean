@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000540",
+  "indizes": [
+    "64 Kanalisation"
+  ],
   "normen": [
     {
       "kurz": "Vbg. KanalisationsG",

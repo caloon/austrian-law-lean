@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10000929",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
   "normen": [
     {
       "kurz": "Sbg. LAO 1995",
