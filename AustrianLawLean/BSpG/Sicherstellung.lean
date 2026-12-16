@@ -1,7 +1,9 @@
-/-!
-# Bausparkassengesetz: Beleihungsgrenze, Ersatzsicherheiten, Trägheitsreserve und Fonds (§ 8 Abs 2 und 4, § 10 BSpG)
+import AustrianLawLean.Grundlagen.Wertung
 
-Fassung: RIS, geltende Fassung am 13. Dezember 2026 (Bausparkassengesetz, BGBl. Nr. 532/1993). § 8 BSpG (`NOR40137553`, in
+/-!
+# Bausparkassengesetz: Beleihungsgrenze, Ersatzsicherheiten, Zuteilungsmasse, Trägheitsreserve und Fonds (§ 8 Abs 1, 2 und 4, § 10 BSpG)
+
+Fassung: RIS, geltende Fassung am 16. Dezember 2026 (Bausparkassengesetz, BGBl. Nr. 532/1993). § 8 BSpG (`NOR40137553`, in
 Kraft seit 1. April 2012), § 10 BSpG (`NOR40068129`, in Kraft seit 1. September 2005).
 
 Zitate:
@@ -23,6 +25,10 @@ Zitate:
   § 2 Abs. 1 Z 5 nicht übersteigen. Der Anteil von Darlehen und Garantien gemäß § 2 Abs. 1 Z 5, bei denen von einer
   Besicherung nach Abs. 4 Z 2 abgesehen wird, darf jedenfalls nicht mehr als 20 vH des Gesamtbestandes der
   Darlehensforderungen gemäß § 2 Abs. 1 Z 1 und Z 2 lit. a und b zuzüglich der Garantien gemäß § 2 Abs. 1 Z 5 betragen.“
+* **§ 8 Abs 1 BSpG:** „Die Spar- und Tilgungszahlungen der Bausparer sind für das Bauspargeschäft, vor allem zur angemessenen Verkürzung der
+  Wartezeit, einzusetzen. Sie bilden mit verfügbaren Eigen- und Fremdmitteln sowie mit den wartenden Bausparern gutgeschriebenen kapitalisierten
+  Zinsen die Zuteilungsmasse. Für künftige Auszahlungsverpflichtungen müssen zu Lasten der Zuteilungsmasse notwendige Vorsorgen in einem durch die
+  kaufmännische Sorgfaltspflicht und die besonderen bauspartechnischen Liquiditätserfordernisse gebotenen Ausmaß getroffen werden.“
 * **§ 8 Abs 2 BSpG:** „Von den bereits zugeteilten, aber von Bausparern noch nicht in Anspruch genommenen Mitteln
   (Trägheitsreserve) dürfen bis zu 60 vH zur vorübergehenden Anlage in Zwischendarlehen verwendet werden.“
 * **§ 8 Abs 4 BSpG:** „Soweit Bauspareinlagen die Bauspardarlehen übersteigen, sind sie im Sinne der Absätze 2 und 3 zu
@@ -32,10 +38,13 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-## Rechtsprechung
+## Rechtsprechung und Materialien
 
-Abgefragt: `ris.py judikatur "BSpG"`, `"BSpG §7"` und `"Bausparkassengesetz"`, Gericht `Justiz`: kein Rechtssatz zu § 8 oder
-§ 10 BSpG. Das Modul enthält deshalb keinen Rechtsprechungssatz; die Vorschriften sind Aufsichtsrecht und berühren den
+Abgefragt am 16. 12. 2026: `ris.py judikatur "BSpG §8"` und `"BSpG §10"` (Justiz): je 0 Treffer; Suchworte `Zuteilungsmasse`,
+`Bausparkasse Beleihung Verkehrswert` und `Bausparkassengesetz` (Justiz, VwGH, VfGH): 0; BVwG 9 Treffer, keine Fundstelle zu § 8 oder § 10. ErläutRV 1130 BlgNR XVIII. GP
+(Stammfassung, Regierungsvorlage zum BWG mit dem BSpG als Artikel III; gelesen am 16. 12. 2026 im gescannten Original, Textebene der Digitalisierung, `https://www.parlament.gv.at/dokument/XVIII/I/1130/imfname_262366.pdf`,
+Erläuterungen zu § 8 und § 10 auf S. 165 f. d. B.): zu § 10 steht, dass ‚die maximale Beleihung mit 80 vH des Verkehrswertes begrenzt ist‘, ohne Aussage zu vorrangigen Pfandrechten; zu § 8 nennt sie Zweck
+und Verwendung des Fonds (Manövriermasse, Regelung der Bedingungen durch Verordnung), nicht aber, ob 70 vH eine Mindest- oder eine feste Quote sind. Das Modul enthält deshalb keinen Rechtsprechungssatz; die Vorschriften sind Aufsichtsrecht und berühren den
 einzelnen Bausparer nur mittelbar.
 
 ## Befunde
@@ -56,22 +65,32 @@ einzelnen Bausparer nur mittelbar.
   `zufuehrung_erfuellbar`): Das Gesetz regelt die Rundung nicht. Das Modell liest „zu 70 vH“ als den auf einen Cent auf- oder
   abgerundeten Betrag (Lesart); so ist die Pflicht für jeden Mehrertrag erfüllbar (`zufuehrung_gerundet`, `zufuehrung_gerundet_oben`:
   Mehrertrag 1,01 und 1,09 Euro, jeweils beide Rundungsrichtungen).
-* **Vorbehalt zur Zuführung:** `zufuehrungKorrekt = false` heißt ‚entspricht nicht den 70 vH, auf einen Cent genau‘, nicht ‚verboten‘. Ob
-  eine höhere Zuführung als 70 vH zulässig ist, sagt § 8 Abs 4 Satz 2 nicht ausdrücklich („ist zu 70 vH … zuzuführen“); das Modell
-  entscheidet das nicht.
+* **Vorrangige Pfandrechte verbrauchen den Spielraum** (`beleihungMitVorlasten`, `vorlasten_grenze`, `vorlasten_abzug`): Rechnet man sie ein, bleibt für das neue
+  Darlehen nur, was die 80 vH nach Abzug der Vorlasten übrig lassen: bei 300 000 Euro Verkehrswert und 100 000 Euro Vorlast 140 000 Euro, kein Cent mehr.
+* **70 vH: weniger nie, mehr offen** (`zufuehrung_unter_nein`, `zufuehrung_lesarten_unterscheiden_gdw`): „ist … zuzuführen“ ist eine Pflicht; wer weniger zuführt, erfüllt sie
+  nach keiner Lesart. Eine bloße Höchstgrenze (bis zu 70 vH, weniger erlaubt) trägt der Wortlaut nach unserer Lesart nicht (*Wortlautargument, eigene Folgerung*): dafür schreibt das Gesetz sonst „bis zu“ (§ 8 Abs 2)
+  oder „höchstens“ (§ 10 Abs 1). Ob mehr zugeführt werden darf, bleibt `offen`.
+* **Zuteilungsmasse** (`Zuteilungsmasse.summe`, `verfuegbar`): Summe der vier in § 8 Abs 1 Satz 2 genannten Gruppen; Vorsorgen gehen zu ihren Lasten.
+
+## Offene Auslegungsfragen
+
+* **Zählen vorrangige Pfandrechte zur „Beleihung“?** § 10 Abs 1 Satz 2 sagt es nicht ausdrücklich. „Die Beleihung“ im Verhältnis zum Verkehrswert legt die Summe
+  aller Belastungen nahe, die dem neuen Pfandrecht vorgehen; eine Quelle dafür wurde nicht gefunden. `beleihung` rechnet deshalb mit und ohne Vorlasten und ist dazwischen
+  `offen` (`beleihung_offen_gdw`).
+* **70 vH als Mindestquote oder als feste Quote?** (`ZufuehrungLesart`) § 8 Abs 4 Satz 2 lässt beides zu. Ohne Festlegung rechnet `zufuehrung`. Die Lesart als bloße Höchstgrenze (weniger erlaubt) ist nicht modelliert.
 
 ## Nicht modelliert
 
-* Ob vorrangige Pfandrechte auf derselben Liegenschaft in die „Beleihung“ einzurechnen sind: `beleihungErlaubt` vergleicht
-  nur den Betrag des Darlehens mit dem Verkehrswert.
+* Wie hoch ein vorrangiges Pfandrecht anzusetzen ist (Höchstbetrag, eingetragenes Kapital oder offene Schuld, Nebengebühren): `vorlasten` ist eine Eingabe.
+* Wie viel Vorsorge nach § 8 Abs 1 Satz 3 „geboten“ ist und welche Mittel „verfügbar“ sind: Die Beträge sind Eingaben.
 * Die Prüfung, ob ein Pfandrecht tatsächlich einverleibt ist, die Bewertung des Verkehrswertes und der „Beleihungswert“
-  (§ 3 Abs 2 Z 4); die Eigenmittelgrenze des § 2 Abs 1 Z 2 lit. b, die Regelung des § 8 Abs 1 und 3 (Anlageformen,
-  Vorsorge) sowie die Verordnungsermächtigung des § 11 (Höchstbeträge, Großbausparverträge).
+  (§ 3 Abs 2 Z 4); die Eigenmittelgrenze des § 2 Abs 1 Z 2 lit. b, die Regelung des § 8 Abs 3 (Anlageformen
+  der Vorsorge) sowie die Verordnungsermächtigung des § 11 (Höchstbeträge, Großbausparverträge).
 * Was „gering“ in Abs 4 Z 2 heißt (die Grenze setzt die FMA durch Verordnung nach § 11 Abs 2 Z 5; hier nicht abgefragt).
 * Rundung bei Prozentwerten: Das Gesetz regelt sie nicht. Die Grenzen (80 vH, 60 vH, 40 vH, 20 vH, 3 vH) vergleicht das Modell
   ganzzahlig ohne Rundung; nur bei der Zuführung von 70 vH (§ 8 Abs 4 Satz 2) liest es „zu 70 vH“ als auf einen Cent genau
   (Lesart, siehe `zufuehrungKorrekt`).
-* Die Zusammensetzung der Zuteilungsmasse (§ 8 Abs 1), die Berechnung des „Mehrertrags“ „im Vergleich zu Bauspardarlehen“ (§ 8 Abs 4
+* Die Berechnung des „Mehrertrags“ „im Vergleich zu Bauspardarlehen“ (§ 8 Abs 4
   Satz 2) und der „Bilanzstichtag“ in § 8 Abs 4 Satz 3: Mehrertrag, Fonds, Bauspareinlagen und Entnahme sind Eingaben, der Zeitpunkt
   der Messung ist nicht Teil des Modells.
 * Die Rechtsfolgen eines Verstoßes (Aufsichtsmaßnahmen der FMA, Strafbestimmung des § 15).
@@ -79,9 +98,11 @@ einzelnen Bausparer nur mittelbar.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Abs 2 und 4, § 10 BSpG | `beleihung_grenze`, `ersatz_rest_nach_deckel`, `entnahme_grenze`
+-- Modultabelle: § 8 Abs 1, 2 und 4, § 10 BSpG | `vorlasten_grenze`, `beleihung_offen_gdw`, `zufuehrung_lesarten_unterscheiden_gdw`
 
 namespace AustrianLawLean.BSpG.Sicherstellung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## § 10 Abs 1: Beleihungsgrenze -/
 
@@ -107,6 +128,62 @@ theorem beleihung_wert_null (d : Nat) : beleihungErlaubt d 0 = true ↔ d = 0 :=
   unfold beleihungErlaubt
   simp only [decide_eq_true_eq]
   omega
+
+/-! ### Vorrangige Pfandrechte -/
+
+/-- **§ 10 Abs 1 Satz 2 BSpG mit vorrangigen Pfandrechten (Lesart):** Vorlasten und neues Darlehen zusammen höchstens 80 vH des Verkehrswertes. Cent,
+    ohne Rundung. Die Vorlasten sind eine Pflichtangabe. -/
+def beleihungMitVorlasten (darlehen vorlasten verkehrswert : Nat) : Bool :=
+  beleihungErlaubt (darlehen + vorlasten) verkehrswert
+
+/-- Grenze beidseitig: Verkehrswert 300 000 Euro, Vorlast 100 000 Euro. Ein Darlehen von 140 000 Euro passt noch, ein Cent mehr nicht. -/
+theorem vorlasten_grenze :
+    beleihungMitVorlasten 14000000 10000000 30000000 = true ∧ beleihungMitVorlasten 14000001 10000000 30000000 = false := by decide
+
+/-- Grenze beidseitig an der Vorlast: Bei 240 000 Euro Vorlast passt nur noch das Darlehen null, bei einem Cent mehr Vorlast nicht einmal dieses. -/
+theorem vorlasten_grenze_ausgeschoepft :
+    beleihungMitVorlasten 0 24000000 30000000 = true ∧ beleihungMitVorlasten 1 24000000 30000000 = false ∧
+    beleihungMitVorlasten 0 24000001 30000000 = false := by decide
+
+/-- **Abzug der Vorlasten:** Das Darlehen passt genau dann, wenn es (mal 100) höchstens so groß ist wie 80 mal der Verkehrswert abzüglich 100 mal die
+    Vorlasten, vorausgesetzt, die Vorlasten allein halten die Grenze ein. -/
+theorem vorlasten_abzug (d v w : Nat) (hv : beleihungErlaubt v w = true) :
+    beleihungMitVorlasten d v w = true ↔ d * 100 ≤ w * 80 - v * 100 := by
+  unfold beleihungMitVorlasten beleihungErlaubt at *
+  simp only [decide_eq_true_eq] at *
+  omega
+
+/-- Ohne Vorlasten ist es die einfache Grenze. -/
+theorem ohne_vorlasten (d w : Nat) : beleihungMitVorlasten d 0 w = beleihungErlaubt d w := rfl
+
+/-- Was mit Vorlasten erlaubt ist, ist es auch ohne: Die Einrechnung ist nie günstiger. -/
+theorem vorlasten_strenger {d v w : Nat} (h : beleihungMitVorlasten d v w = true) : beleihungErlaubt d w = true :=
+  beleihung_monoton (Nat.le_add_right d v) h
+
+/-- **§ 10 Abs 1 Satz 2 BSpG, ohne sich festzulegen, ob Vorlasten zählen:** `ja`, wenn die Grenze auch mit Vorlasten hält; `nein`, wenn schon das
+    Darlehen allein sie überschreitet; dazwischen `offen`. -/
+def beleihung (darlehen vorlasten verkehrswert : Nat) : Wertung :=
+  if beleihungMitVorlasten darlehen vorlasten verkehrswert then .ja
+  else if beleihungErlaubt darlehen verkehrswert then .offen
+  else .nein
+
+/-- **Wann die Frage zählt:** genau dann, wenn das Darlehen allein die Grenze einhält, mit den Vorlasten aber nicht. -/
+theorem beleihung_offen_gdw (d v w : Nat) :
+    beleihung d v w = .offen ↔ (beleihungErlaubt d w = true ∧ beleihungMitVorlasten d v w = false) := by
+  unfold beleihung
+  cases beleihungMitVorlasten d v w <;> cases beleihungErlaubt d w <;> simp
+
+/-- Ohne Vorlasten ist das Ergebnis nie offen. -/
+theorem beleihung_ohne_vorlasten (d w : Nat) : beleihung d 0 w = Wertung.ofBool (beleihungErlaubt d w) := by
+  unfold beleihung
+  rw [ohne_vorlasten]
+  cases beleihungErlaubt d w <;> rfl
+
+/-- Grenzfälle der drei Ausgänge, Verkehrswert 300 000 Euro, Vorlast 100 000 Euro: bis 140 000 Euro `ja`, ab einem Cent mehr `offen` bis 240 000 Euro,
+    ein Cent darüber `nein`. -/
+theorem beleihung_grenzen :
+    beleihung 14000000 10000000 30000000 = .ja ∧ beleihung 14000001 10000000 30000000 = .offen ∧
+    beleihung 24000000 10000000 30000000 = .offen ∧ beleihung 24000001 10000000 30000000 = .nein := by decide
 
 /-! ## § 10 Abs 3 und 5: Ersatzsicherheiten und Quote -/
 
@@ -198,6 +275,41 @@ theorem gesamtquote_grenze :
 /-- Beispiel zu `ersatz_rest_nach_deckel`: 20 vH ohne Besicherung, 21 vH mit Ersatz verletzen Satz 1 (zusammen 41 vH). -/
 example : quoteOk ⟨100000000, 21000000, 20000000⟩ = false := by decide
 
+/-! ## § 8 Abs 1: Zuteilungsmasse -/
+
+/-- **§ 8 Abs 1 Satz 2 BSpG:** Die Bestandteile der Zuteilungsmasse, alle in Cent und alle Pflichtangaben. -/
+structure Zuteilungsmasse where
+  /-- „Spar- und Tilgungszahlungen der Bausparer“: Sparzahlungen. -/
+  sparzahlungen : Nat
+  /-- „Spar- und Tilgungszahlungen der Bausparer“: Tilgungszahlungen. -/
+  tilgungszahlungen : Nat
+  /-- „verfügbare“ Eigen- und Fremdmittel. -/
+  verfuegbareMittel : Nat
+  /-- „den wartenden Bausparern gutgeschriebene“ kapitalisierte Zinsen. -/
+  kapitalisierteZinsen : Nat
+
+/-- Die Zuteilungsmasse als Summe ihrer Bestandteile. -/
+def Zuteilungsmasse.summe (z : Zuteilungsmasse) : Nat :=
+  z.sparzahlungen + z.tilgungszahlungen + z.verfuegbareMittel + z.kapitalisierteZinsen
+
+/-- **§ 8 Abs 1 Satz 3 BSpG:** Was nach den „zu Lasten der Zuteilungsmasse“ getroffenen Vorsorgen übrig bleibt; `none`, wenn die Vorsorgen die Masse
+    übersteigen (hier heißt `none` also ‚Vorsorge übersteigt die Masse‘, nicht ‚unbekannt‘). -/
+def Zuteilungsmasse.verfuegbar (z : Zuteilungsmasse) (vorsorge : Nat) : Option Nat :=
+  if vorsorge ≤ z.summe then some (z.summe - vorsorge) else none
+
+/-- Vorsorge und Rest ergeben zusammen wieder die Zuteilungsmasse. -/
+theorem verfuegbar_gdw (z : Zuteilungsmasse) (v r : Nat) : z.verfuegbar v = some r ↔ r + v = z.summe := by
+  unfold Zuteilungsmasse.verfuegbar
+  split <;> simp <;> omega
+
+/-- Beispiel: 6 000 000 Euro Sparzahlungen, 3 000 000 Euro Tilgungen, 800 000 Euro verfügbare Mittel, 200 000 Euro Zinsen: 10 000 000 Euro Masse. Vorsorge in voller
+    Höhe lässt null übrig, ein Cent mehr ist nicht gedeckt. -/
+theorem zuteilungsmasse_beispiel :
+    (Zuteilungsmasse.mk 600000000 300000000 80000000 20000000).summe = 1000000000 ∧
+    (Zuteilungsmasse.mk 600000000 300000000 80000000 20000000).verfuegbar 150000000 = some 850000000 ∧
+    (Zuteilungsmasse.mk 600000000 300000000 80000000 20000000).verfuegbar 1000000000 = some 0 ∧
+    (Zuteilungsmasse.mk 600000000 300000000 80000000 20000000).verfuegbar 1000000001 = none := by decide
+
 /-! ## § 8 Abs 2 und 4: Trägheitsreserve und Fonds -/
 
 /-- **§ 8 Abs 2 BSpG:** Von der Trägheitsreserve dürfen bis zu 60 vH in Zwischendarlehen angelegt werden (Cent, ohne Rundung). -/
@@ -212,7 +324,7 @@ theorem zwischendarlehen_grenze :
     Cent genau: Der zugeführte Betrag weicht um weniger als einen Cent von 70 vH des Mehrertrags ab (also der auf- oder
     abgerundete Betrag). Das Gesetz regelt die Rundung nicht; die Lesart schließt weder die eine noch die andere Rundung aus.
     **Vorbehalt:** `false` heißt ‚entspricht nicht den 70 vH‘, nicht ‚verboten‘: Ob mehr als 70 vH zugeführt werden dürfen, sagt der
-    Wortlaut nicht ausdrücklich, das Modell entscheidet es nicht. -/
+    Wortlaut nicht ausdrücklich; dafür siehe `zufuehrung`. -/
 def zufuehrungKorrekt (mehrertrag zufuehrung : Nat) : Bool :=
   zufuehrung * 100 ≤ mehrertrag * 70 + 99 && mehrertrag * 70 ≤ zufuehrung * 100 + 99
 
@@ -242,6 +354,45 @@ theorem zufuehrung_erfuellbar (m : Nat) : zufuehrungKorrekt m (m * 70 / 100) = t
     Zuführung „genau“ 70 vH. -/
 theorem zufuehrung_genau_nur_bei_zehntel (m z : Nat) (h : z * 100 = m * 70) : m % 10 = 0 := by
   omega
+
+/-- Was „ist zu 70 vH … zuzuführen“ (§ 8 Abs 4 Satz 2 BSpG) für eine höhere Zuführung bedeutet. -/
+inductive ZufuehrungLesart where
+  /-- Feste Quote: Mindest- und Höchstpflicht zugleich (so `zufuehrungKorrekt`). -/
+  | genau
+  /-- Mindestquote: Mehr als 70 vH sind erlaubt. -/
+  | mindestens
+  deriving DecidableEq, Repr
+
+/-- Die Zuführung unter einer gewählten Lesart; die Rundung auf einen Cent wie in `zufuehrungKorrekt`. -/
+def zufuehrungLesart : ZufuehrungLesart → Nat → Nat → Bool
+  | .genau, m, z => zufuehrungKorrekt m z
+  | .mindestens, m, z => m * 70 ≤ z * 100 + 99
+
+/-- **§ 8 Abs 4 Satz 2 BSpG, ohne sich auf eine Lesart festzulegen:** das gemeinsame Ergebnis beider Lesarten, sonst `offen`. -/
+def zufuehrung (mehrertrag betrag : Nat) : Wertung :=
+  if zufuehrungLesart .genau mehrertrag betrag then .ja
+  else if zufuehrungLesart .mindestens mehrertrag betrag then .offen
+  else .nein
+
+/-- **Wann die Lesarten auseinandergehen:** genau dann, wenn mehr zugeführt wird als 70 vH, aufgerundet auf den nächsten Cent. -/
+theorem zufuehrung_lesarten_unterscheiden_gdw (m z : Nat) :
+    zufuehrungLesart .genau m z ≠ zufuehrungLesart .mindestens m z ↔ m * 70 + 99 < z * 100 := by
+  unfold zufuehrungLesart zufuehrungKorrekt
+  by_cases h1 : z * 100 ≤ m * 70 + 99 <;> by_cases h2 : m * 70 ≤ z * 100 + 99 <;> simp [h1, h2] <;> omega
+
+/-- `offen` ist das Ergebnis genau in diesem Bereich. -/
+theorem zufuehrung_offen_gdw (m z : Nat) : zufuehrung m z = .offen ↔ m * 70 + 99 < z * 100 := by
+  unfold zufuehrung zufuehrungLesart zufuehrungKorrekt
+  by_cases h1 : z * 100 ≤ m * 70 + 99 <;> by_cases h2 : m * 70 ≤ z * 100 + 99 <;> simp [h1, h2] <;> omega
+
+/-- **Weniger als 70 vH (um einen Cent oder mehr) erfüllt die Pflicht nach keiner Lesart.** -/
+theorem zufuehrung_unter_nein (m z : Nat) (h : z * 100 + 99 < m * 70) : zufuehrung m z = .nein := by
+  have h2 : ¬ m * 70 ≤ z * 100 + 99 := by omega
+  simp [zufuehrung, zufuehrungLesart, zufuehrungKorrekt, h2]
+
+/-- Grenzfälle bei 1 000 Euro Mehrertrag: 699,99 Euro `nein`, 700 Euro `ja`, 700,01 Euro `offen`. -/
+theorem zufuehrung_drei_ausgaenge :
+    zufuehrung 100000 69999 = .nein ∧ zufuehrung 100000 70000 = .ja ∧ zufuehrung 100000 70001 = .offen := by decide
 
 /-- **§ 8 Abs 4 Satz 3 BSpG:** Entnommen werden können „Beträge, die zum Bilanzstichtag 3 vH der Bauspareinlagen übersteigen“.
     **Lesart:** Der Betrag `entnahme` darf höchstens so groß sein, dass der Fonds danach noch mindestens 3 vH der Bauspareinlagen

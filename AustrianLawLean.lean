@@ -2187,6 +2187,10 @@ import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
+import AustrianLawLean.UGB.KommissionHaftungForderungen
+import AustrianLawLean.UGB.KommissionProvisionPfandrecht
+import AustrianLawLean.UGB.KommissionSelbsteintritt
+import AustrianLawLean.UGB.Kommissionsgeschaeft
 import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
@@ -2214,6 +2218,10 @@ import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
+import AustrianLawLean.UGB.RuegeAliudAufbewahrung
+import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
+import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
+import AustrianLawLean.UGB.Speditionsgeschaeft
 import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
