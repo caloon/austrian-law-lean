@@ -16,21 +16,23 @@ namespace AustrianLawLean.Fragen.Kinderbildung
 
 open AustrianLawLean.TKBG.Gruppen in
 /-- **Frage:** Darf eine Kindergartengruppe in Tirol mit 21 Kindern geführt werden?
-    **Antwort:** Nein, nach der Grundregel des § 10 Abs 1 lit b ist die Obergrenze 20; die vorübergehende
-    Überschreitung nach Abs 4 ist hier nicht modelliert. -/
+    **Antwort:** Nach der Grundregel Nein: die Obergrenze des § 10 Abs 1 lit b ist 20. Ausnahmen können das ändern: Abs 4
+    erlaubt eine vorübergehende Überschreitung um bis zu zwei Kinder, Abs 5 und 6 regeln Anzeige, Fristen und Genehmigungsfiktion
+    dazu; sie sind nicht modelliert. -/
 theorem frage_tirol_kindergarten_21 : grundregelZulaessig .kindergarten 21 = false := by
   decide
 
 open AustrianLawLean.TKBG.Gruppen in
 /-- **Frage:** Darf eine Kinderkrippengruppe in Tirol mit sechs Kindern geführt werden, wenn drei Kinder unter neun
-    Monaten sind?
-    **Antwort:** Offen. Die Obergrenze 6 der Ausnahme in § 10 Abs 1 lit a ist eingehalten. Bleibt die Untergrenze
-    „mindestens acht“ stehen (Lesart des Moduls), ist die Gruppe zu klein, und die Ausnahme auf sechs könnte nie greifen;
-    ersetzt „abweichend davon“ die ganze Spanne (Gegenlesart), ist sie zulässig. Der Wortlaut entscheidet das nicht,
-    eine Entscheidung ist nicht gefunden (siehe Kopf des Moduls `TKBG/Gruppen`). Eine Genehmigung nach § 10 Abs 7
-    (Kleinkinderkrippengruppe mit fünf bis sieben Kindern) ist nicht modelliert. -/
+    Monaten sind (die zugleich drei Kinder unter eineinhalb Jahren sind)?
+    **Antwort:** Offen, es hängt von der Lesart ab. Die Obergrenze 6 der Ausnahme in § 10 Abs 1 lit a ist eingehalten. Bleibt die
+    Untergrenze „mindestens acht“ stehen (Lesart „nur die Obergrenze“, Lesart des Moduls), ist die Gruppe zu klein und nicht
+    zulässig; ersetzt „abweichend davon“ die ganze Spanne (Lesart „ganze Spanne“), ist sie zulässig. Beide Ausgänge sind
+    bewiesen. Der Wortlaut entscheidet das nicht, eine Entscheidung ist nicht gefunden (siehe Kopf des Moduls
+    `TKBG/Gruppen`). Eine Genehmigung nach § 10 Abs 7 (Kleinkinderkrippengruppe mit fünf bis sieben Kindern) ist nicht
+    modelliert. -/
 theorem frage_tirol_krippe_sechs_kinder :
-    6 ≤ krippeObergrenze 3 3 false ∧ ¬ (untergrenze .krippe ≤ 6) := by
+    krippeZulaessig .nurObergrenze 3 3 false 6 = false ∧ krippeZulaessig .ganzeSpanne 3 3 false 6 = true := by
   decide
 
 /-! ## Tirol: Besuchspflicht und Entgelt -/
@@ -44,10 +46,10 @@ theorem frage_tirol_besuchspflicht_ja : besuchspflichtig ⟨true, true, true⟩ 
   decide
 
 open AustrianLawLean.TKBG.Besuchspflicht in
-/-- **Frage:** Ist der Kindergartenbesuch in Tirol für ein Kind entgeltfrei, das am 31. August vor dem
+/-- **Frage:** Folgt aus § 40 Abs 1 TKBG, dass der Kindergartenbesuch für ein Kind entgeltfrei ist, das am 31. August vor dem
     Kindergartenjahr drei Jahre alt ist?
-    **Antwort:** Nein, nach § 40 Abs 1 ist der Besuch entgeltfrei erst, wenn das vierte Lebensjahr am 31. August
-    vollendet ist; dann nur im Ausmaß der Besuchspflicht. Ob sonst ein Entgelt verlangt werden darf, sagt § 40 Abs 1 nicht. -/
+    **Antwort:** Nein, § 40 Abs 1 gilt erst ab dem vollendeten vierten Lebensjahr am 31. August, und dann nur im Ausmaß der
+    Besuchspflicht. Ob sonst ein Entgelt verlangt werden darf, sagt die Bestimmung nicht. -/
 theorem frage_tirol_entgelt_drei_jahre : entgeltfreiImAusmass 3 = false := by
   decide
 
@@ -56,10 +58,12 @@ theorem frage_tirol_entgelt_drei_jahre : entgeltfreiImAusmass 3 = false := by
 open AustrianLawLean.KKBBG.Gruppen in
 /-- **Frage:** Darf in Kärnten eine allgemeine Kindergartengruppe im Kindergartenjahr 2029/30 mit 22 Kindern geführt
     werden?
-    **Antwort:** Nein, nach § 10 Abs 2 lit a Z 4 in der Fassung ab 1. Januar 2027 (LKT40020078; in der Fassung bis 31. Dezember 2026 steht dieselbe Staffel) ist die Obergrenze für 2029/30 21;
-    im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Nach der Grundregel ist das Nein; eine Erhöhung um höchstens zwei Kinder auf Antrag (Abs 4) ist nicht modelliert und könnte 22 Kinder zulassen. Die Staffel steht in beiden Fassungen (LKT40020077 bis 31. Dezember 2026, Nachfolgefassung ab 1. Januar 2027) (siehe Kopf des
+    **Antwort:** Nach der Grundregel Nein: Nach § 10 Abs 2 lit a Z 4 in der Fassung ab 1. Januar 2027 (LKT40020078; in der Fassung bis 31. Dezember 2026 steht dieselbe Staffel) ist die Obergrenze für 2029/30 21;
+    im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Ausnahmen können das ändern und sind nicht modelliert: Abs 4
+    (Erhöhung um höchstens zwei Kinder auf Antrag, könnte 22 Kinder zulassen), Abs 5 (Genehmigung einer Gruppengröße von 27
+    Kindern im Einzelfall) und Abs 6 (weitere Kinder während der Hauptferien). Die Staffel steht in beiden Fassungen (LKT40020077 bis 31. Dezember 2026, Nachfolgefassung ab 1. Januar 2027) (siehe Kopf des
     Moduls `KKBBG/Gruppen`). -/
-theorem frage_kaernten_kindergarten_22_2029 : zulaessig 2029 .allgemeinerKindergarten 22 = false := by
+theorem frage_kaernten_kindergarten_22_2029 : zulaessig 2029 .allgemeinerKindergarten 22 = some false := by
   decide
 
 open AustrianLawLean.KKBBG.Besuchspflicht in
@@ -84,7 +88,8 @@ open AustrianLawLean.KKBBG.Besuchspflicht in
     20 Stunden in der Woche im Kindergarten ist?
     **Antwort:** Nein, nach der Lesart des Moduls (siehe Kopf von `KKBBG/Besuchspflicht`): 20 Wochenstunden bleiben
     nach § 21 Abs 5 beitragsfrei; nur für die fünf Stunden darüber schließt die Bestimmung einen Elternbeitrag nicht
-    aus. Entgelte für Mahlzeiten, Spezialangebote, Ferienbetreuung und Material schließt Abs 5 Satz 2 ohnehin nicht aus. -/
+    aus (Gegenlesart: Die 20 Stunden sind Bedingung der Freiheit, wer mehr besucht, verliert sie ganz; dazu keine
+    Entscheidung gefunden). Entgelte für Mahlzeiten, Spezialangebote, Ferienbetreuung und Material schließt Abs 5 Satz 2 ohnehin nicht aus. -/
 theorem frage_kaernten_beitrag_25_stunden : beitragsfreieStunden true 25 = 20 := by
   decide
 

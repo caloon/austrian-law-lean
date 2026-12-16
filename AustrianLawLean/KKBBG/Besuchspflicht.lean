@@ -48,7 +48,7 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
 * **Drei Tatsachen, ein Pflichtjahr.** § 21 Abs 1 knüpft die Pflicht an das Kindergartenjahr vor der Schulpflicht, nicht
   an ein Lebensalter; das Modell hat deshalb kein Altersfeld, sondern die drei Tatsachen Hauptwohnsitz, Pflichtjahr und
   Ausnahme (`pflichtig`). Fehlt eine Voraussetzung oder liegt eine Ausnahme vor, ist das Kind nicht pflichtig; bewiesen
-  ist das für drei Einzelfälle (`pflicht_nur_ohne_ausnahme`).
+  ist das für jedes Kind bewiesen (`pflicht_nur_ohne_ausnahme`).
 * **Wer die Pflicht erfüllt, hat 20 beitragsfreie Stunden.** Die Pflicht verlangt mindestens 20 Stunden (Lesart
   Mindestmaß, siehe oben), beitragsfrei sind im Pflichtjahr höchstens 20; für jedes Kind, das den Umfang erfüllt, sind
   es genau 20 (`pflichtumfang_beitragsfrei`). Beide Grenzen sind an der Schwelle geprüft (`umfang_grenze`,
@@ -60,7 +60,7 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
 * § 21 Abs 1 Satz 2 und § 21 Abs 4: Beginn der Pflicht am zweiten Montag im September, Ende mit den Hauptferien; Wahl
   des Kindergartens und Platzzuweisung nach § 19a.
 * § 21 Abs 2 lit b bis d: Ausnahmen wegen Behinderung, medizinischer Gründe und Entfernung (nur als Tatsache
-  „Ausnahme vorliegend“).
+  ‚Ausnahme vorliegend‘).
 * § 23 Abs 2 und 3: Schulfreie Tage, Fernbleiben und gerechtfertigte Verhinderung.
 * § 23 Abs 1 Satz 2: Festsetzung der Zeiten in der Kindergartenordnung.
 
@@ -139,8 +139,17 @@ example : umfangErfuellt 25 5 = true ∧ beitragsfreieStunden true 25 = 20 := by
 /-- Beispiel: Kind mit Hauptwohnsitz in Kärnten, im Kindergartenjahr vor der Schulpflicht, ohne Ausnahme: pflichtig. -/
 example : pflichtig ⟨true, true, false⟩ = true := by decide
 
-/-- § 21 Abs 1 und Abs 2: Fehlt eine der Tatsachen, oder liegt eine Ausnahme vor, besteht keine Pflicht. -/
-theorem pflicht_nur_ohne_ausnahme :
+/-- § 21 Abs 1 und Abs 2: Für jedes Kind besteht die Pflicht genau dann, wenn der Hauptwohnsitz in Kärnten liegt, das
+Kindergartenjahr vor der Schulpflicht liegt und keine Ausnahme nach Abs 2 vorliegt. Fehlt eine Tatsache oder liegt eine
+Ausnahme vor, besteht keine Pflicht nach dieser Bestimmung. -/
+theorem pflicht_nur_ohne_ausnahme (k : Kind) :
+    pflichtig k = true ↔
+      (k.hauptwohnsitzKaernten = true ∧ k.kindergartenjahrVorSchulpflicht = true ∧ k.ausnahmeNachAbs2 = false) := by
+  unfold pflichtig
+  cases k.hauptwohnsitzKaernten <;> cases k.kindergartenjahrVorSchulpflicht <;> cases k.ausnahmeNachAbs2 <;> decide
+
+/-- Beispiel zum Satz: Fehlt je eine Tatsache oder liegt eine Ausnahme vor, besteht keine Pflicht. -/
+example :
     pflichtig ⟨false, true, false⟩ = false ∧ pflichtig ⟨true, false, false⟩ = false ∧
       pflichtig ⟨true, true, true⟩ = false := by
   decide

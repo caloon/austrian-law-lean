@@ -103,9 +103,22 @@ theorem umfang_grenze :
 Folgejahr schulpflichtig wird, ist besuchspflichtig. -/
 example : besuchspflichtig ⟨true, true, true⟩ = true := by decide
 
-/-- § 26 Abs 1: Fehlt eine der drei Tatsachen, besteht keine Besuchspflicht. Jede der drei Tatsachen für sich ist
-hinreichend für ein „nein“, wenn die anderen zutreffen. -/
-theorem besuchspflicht_nur_mit_allen_tatsachen :
+/-- § 26 Abs 1: Für jedes Kind gilt: Die Besuchspflicht nach § 26 Abs 1 besteht genau dann, wenn alle drei Tatsachen
+zutreffen (Hauptwohnsitz in Tirol, fünftes Lebensjahr vor dem 1. September vollendet, Schulpflicht im Folgejahr).
+Fehlt eine, besteht keine Pflicht nach dieser Bestimmung (Ausnahmen nach Abs 4 sind nicht berücksichtigt). -/
+theorem besuchspflicht_nur_mit_allen_tatsachen (k : Kind) :
+    besuchspflichtig k = true ↔
+      (k.hauptwohnsitzTirol = true ∧ k.fuenfJahreVor1September = true ∧ k.schulpflichtImFolgejahr = true) := by
+  unfold besuchspflichtig
+  simp only [Bool.and_eq_true]
+  constructor
+  · rintro ⟨⟨h1, h2⟩, h3⟩
+    exact ⟨h1, h2, h3⟩
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨⟨h1, h2⟩, h3⟩
+
+/-- Beispiel zum Satz: Fehlt je eine der drei Tatsachen, besteht keine Pflicht. -/
+example :
     besuchspflichtig ⟨false, true, true⟩ = false ∧ besuchspflichtig ⟨true, false, true⟩ = false ∧
       besuchspflichtig ⟨true, true, false⟩ = false := by
   decide

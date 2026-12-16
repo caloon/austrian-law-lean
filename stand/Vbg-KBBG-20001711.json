@@ -49,6 +49,21 @@
       "hash": "sha256:38a9228fe53abc94df7b2112c0457fc5a64b230cc20b7d106bf3710a92b5a7f0",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40043023",
+      "hash": "sha256:622fd1673fb3cb66ed3b29843051735efcacba84108ca7d87aa64a78484301bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "RIS-Abkürzung des Gesetzes: KBBG; nur im Zitat (Gruppengröße per Verordnung), nicht modelliert"
     }
   ]
 }

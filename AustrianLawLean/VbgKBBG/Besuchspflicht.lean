@@ -24,6 +24,9 @@ nach dem Pflichtschulzeitgesetz im Ausmaß von 20 Stunden an mindestens vier Wer
 für Kinder, die am 31. August vor Beginn des Betreuungsjahres (§ 22 Abs. 1) ihr fünftes Lebensjahr vollendet haben,
 im Ausmaß der Besuchspflicht (§ 26 Abs. 2), jedenfalls aber vormittags bis 12.30 Uhr entgeltfrei.“
 
+§ 21 Abs 5 Satz 1, Dokumentnummer LVB40043023 (Auszug): „Die Art und das Ausmaß des Personaleinsatzes in den einzelnen Gruppen
+sowie die Anzahl der in einer Gruppe betreuten Kinder hat die Landesregierung mit Verordnung festzulegen; […]“
+
 § 22 Abs 1, Dokumentnummer LVB40043024: „Das Betreuungsjahr in der Kinderbildungs- und -betreuungseinrichtung
 beginnt jeweils am zweiten Montag im September und dauert bis zum Beginn des nächsten Betreuungsjahres.“
 
@@ -37,6 +40,12 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
 * **Stichtag 31. August.** Die Vorarlberger Regel nennt den 31. August vor dem Betreuungsjahr; dieser Tag liegt
   immer vor dem zweiten Montag im September. Die Tirol-Regel nennt den 1. September; beide Stichtage sind hier als
   gleichwertig gelesen (vollendet vor dem 1. September = vollendet am 31. August).
+* **Lit b ohne Altersobergrenze.** § 26 Abs 1 lit b verlangt, dass das Kind „ihr viertes Lebensjahr vollendet“ hat; das Modell
+  liest das nach dem Wortlaut als *mindestens vier* vollendete Jahre (`besuchspflichtig`). Eine Obergrenze steht im
+  Wortlaut nicht. Dass die Bestimmung erkennbar für Kinder vor dem Schuleintritt gedacht ist, ist keine Aussage des
+  Wortlauts; das Modell prüft das Alter nach oben nicht und würde etwa ein siebenjähriges Kind mit Sprachförderbedarf
+  als besuchspflichtig ausgeben (`lit_b_ohne_obergrenze` fixiert dieses Verhalten). Eingaben sind sinnvoll nur für Kinder
+  vor dem Schuleintritt. Eine Entscheidung zur Frage ist nicht gefunden (Abfrage oben).
 * **Tatsachen statt Berechnung.** Rechtsträger, Vollendung der Lebensjahre, Schulpflicht und ein Sprachförderbedarf sind
   Tatsachen; sie sind Pflichtfelder der Struktur `Kind`, ohne Voreinstellung.
 
@@ -45,11 +54,12 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
 * **Vorarlberg verlangt die Besuchspflicht auch mit vier Jahren**, wenn ein Sprachförderbedarf festgestellt ist (Abs 1 lit b).
   In § 26 Abs 1 TKBG (Modul `AustrianLawLean.TKBG.Besuchspflicht`) steht dieser Weg nicht: dort gilt die
   Besuchspflicht erst ab fünf vollendeten Jahren. Modelliert in `besuchspflichtig` (`vier_mit_sprachbedarf`).
-* **Entgeltfreiheit nur bei Gebietskörperschaften und erst ab fünf Jahren.** Anders als Tirol (ab vier Jahren, jeder
-  Rechtsträger) gilt § 27 Abs 1 nur für Einrichtungen einer Gebietskörperschaft und erst für Kinder mit fünf
-  vollendeten Lebensjahren am 31. August (`entgeltfrei_grenze`, `vergleich_tirol_entgeltfrei`).
+* **Entgeltfreiheit nach § 27 Abs 1 gilt nur für Gebietskörperschaften und erst ab fünf Jahren.** Anders als Tirol (ab vier
+  Jahren, jeder Rechtsträger) ordnet § 27 Abs 1 die Entgeltfreiheit nur für Einrichtungen einer Gebietskörperschaft und
+  erst für Kinder mit fünf vollendeten Lebensjahren am 31. August an (`entgeltfrei_grenze`, `vergleich_tirol_entgeltfrei`).
+  Ob sonst ein Entgelt verlangt werden darf, sagt die Bestimmung nicht.
 * **Vorzeitige Schule befreit.** Nach dem Wortlaut („sofern sie nicht vorzeitig die Schule besuchen“) besteht die
-  Besuchspflicht für Kinder, die vorzeitig die Schule besuchen, nicht (`vorzeitig_befreit`).
+  Besuchspflicht für jedes Kind, das vorzeitig die Schule besucht, nicht (`vorzeitig_befreit`).
 * **Gruppengröße nicht im Gesetz.** § 21 Abs 5 überlässt Anzahl der Kinder und Personaleinsatz einer Verordnung der
   Landesregierung; das Modell bildet sie nicht ab.
 
@@ -69,7 +79,7 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26, 27 Vbg. KBBG: Besuchspflicht auch mit vier Jahren und Sprachbedarf, vorzeitige Schule befreit, Entgelt nur bei Gebietskörperschaften | `besuchspflichtig`, `vorzeitig_befreit`, `entgeltfrei_grenze`
+-- Modultabelle: §§ 26, 27 Vbg. KBBG: Besuchspflicht auch mit vier Jahren und Sprachbedarf, vorzeitige Schule befreit, Entgeltfreiheit nach § 27 Abs 1 nur für Einrichtungen von Gebietskörperschaften und ab fünf Jahren | `besuchspflichtig`, `vorzeitig_befreit`, `entgeltfrei_grenze`
 
 namespace AustrianLawLean.VbgKBBG.Besuchspflicht
 
@@ -77,7 +87,7 @@ namespace AustrianLawLean.VbgKBBG.Besuchspflicht
 Voreinstellung. -/
 structure Kind where
   /-- Zahl der am 31. August vor Beginn des Betreuungsjahres vollendeten Lebensjahre (§ 26 Abs 1 lit a: mindestens fünf;
-  lit b: mindestens vier). -/
+  lit b: mindestens vier, ohne Obergrenze, siehe Lesart im Kopf). -/
   vollendeteJahre : Nat
   /-- Im Folgejahr schulpflichtig (§ 26 Abs 1 lit a). -/
   schulpflichtImFolgejahr : Bool
@@ -127,16 +137,36 @@ theorem vier_mit_sprachbedarf :
       besuchspflichtig ⟨4, false, false, false⟩ = false := by
   decide
 
-/-- Der Sprachförderbedarf allein genügt nicht: ohne vier vollendete Jahre entsteht keine Pflicht nach lit b. -/
-theorem sprachbedarf_allein_genuegt_nicht : besuchspflichtig ⟨3, false, true, false⟩ = false := by
+/-- Der Sprachförderbedarf allein genügt nicht: Für jedes Kind mit weniger als vier vollendeten Jahren entsteht keine
+Pflicht nach lit a oder lit b, auch nicht mit festgestelltem Sprachförderbedarf. -/
+theorem sprachbedarf_allein_genuegt_nicht (k : Kind) (h : k.vollendeteJahre < 4) : besuchspflichtig k = false := by
+  unfold besuchspflichtig
+  have h5 : ¬ (5 ≤ k.vollendeteJahre) := by omega
+  have h4 : ¬ (4 ≤ k.vollendeteJahre) := by omega
+  simp [h5, h4]
+
+/-- § 26 Abs 1 („sofern sie nicht vorzeitig die Schule besuchen“): Ein Kind, das vorzeitig die Schule besucht, ist nie
+besuchspflichtig, auch nicht mit fünf Jahren und Schulpflicht im Folgejahr oder mit vier Jahren und Sprachförderbedarf. -/
+theorem vorzeitig_befreit (k : Kind) (h : k.vorzeitigSchule = true) : besuchspflichtig k = false := by
+  unfold besuchspflichtig
+  simp [h]
+
+example :
+    besuchspflichtig ⟨5, true, false, true⟩ = false ∧ besuchspflichtig ⟨4, false, true, true⟩ = false := by
   decide
 
-/-- § 26 Abs 1 („sofern sie nicht vorzeitig die Schule besuchen“): Ein Kind, das vorzeitig die Schule besucht, ist auch
-dann nicht besuchspflichtig, wenn es fünf Jahre alt ist und im Folgejahr schulpflichtig würde. Beispiel: fünf Jahre,
-Schulpflicht im Folgejahr, vorzeitiger Schulbesuch: nicht besuchspflichtig. -/
-theorem vorzeitig_befreit :
-    besuchspflichtig ⟨5, true, false, true⟩ = false ∧
-      besuchspflichtig ⟨4, false, true, true⟩ = false := by
+/-- § 26 Abs 1: Gegenbeispiele zu lit a und lit b. Ein vierjähriges, im Folgejahr schulpflichtiges Kind ohne
+Sprachförderbedarf ist nicht besuchspflichtig (lit a verlangt fünf Jahre, lit b den Sprachförderbedarf). Ein fünfjähriges
+Kind ohne Schulpflicht im Folgejahr und ohne Sprachförderbedarf ist ebenfalls nicht besuchspflichtig. -/
+theorem lit_a_gegenbeispiele :
+    besuchspflichtig ⟨4, true, false, false⟩ = false ∧ besuchspflichtig ⟨5, false, false, false⟩ = false := by
+  decide
+
+/-- § 26 Abs 1 lit b, Lesart „mindestens vier“ (siehe Kopf): Der Wortlaut nennt keine Altersobergrenze, das Modell prüft
+sie nicht. Ein siebenjähriges Kind mit Sprachförderbedarf ist deshalb im Modell besuchspflichtig. Der Satz fixiert dieses
+Verhalten und ist kein Befund über das Recht; die Bestimmung ist erkennbar für Kinder vor dem Schuleintritt gedacht. -/
+theorem lit_b_ohne_obergrenze :
+    besuchspflichtig ⟨7, false, true, false⟩ = true ∧ besuchspflichtig ⟨5, false, true, false⟩ = true := by
   decide
 
 /-! ## Vergleich mit Tirol -/

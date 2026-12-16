@@ -29,7 +29,9 @@ Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wort
 ## Lesart
 
 * **Kindergartenjahr als Zahl.** Das Modell nennt ein Kindergartenjahr nach seinem Beginnjahr (2026 für 2026/27). Die
-  Staffel beginnt im Gesetz mit 2023/24; für frühere Jahre ist das Modell nicht gedacht.
+  Staffel beginnt im Gesetz mit 2023/24; für frühere Jahre ist nichts geregelt, das Modell gibt dort `none`
+  („nicht geregelt“, kein erfundener Wert; `vor_2023_nicht_geregelt`). Die übrigen Grenzen (lit b, c, e, f, g) sind nur in
+  der Fassung ab 2025 gelesen und gelten im Modell ebenfalls erst ab dem Kindergartenjahr 2023/24 (Beginn der Staffel).
 * **Keine Untergrenze.** § 10 Abs 2 nennt nur Obergrenzen („darf … nicht überschreiten“); eine Mindestzahl ist nicht
   geregelt. Das Modell prüft deshalb nur die Obergrenze.
 * **Ausnahmen nach Abs 4 nicht berücksichtigt.** Die Genehmigung einer Erhöhung um höchstens zwei Kinder ist eine
@@ -38,10 +40,14 @@ Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wort
 ## Befunde
 
 * **Die Obergrenze steigt von Kindergartenjahr zu Kindergartenjahr nie** (`kindergarten_staffel_fallend`, für alle
-  Jahre). Von 2026/27 (24) bis 2030/31 (20) sinkt sie um vier (Beispiel unter dem Satz); dass die Staffel in beiden
+  Jahre ab 2023/24). Von 2026/27 (24) bis 2030/31 (20) sinkt sie um vier (Beispiel unter dem Satz); dass die Staffel in beiden
   Fassungen (bis 2026 und ab 2027) gleich ist, ist aus dem Wortlaut abgelesen, nicht als Satz bewiesen.
-* **Dieselbe Gruppe ist in zwei Jahren verschieden zulässig.** Eine Gruppe mit 22 Kindern ist im Kindergartenjahr 2028/29
-  zulässig, im Kindergartenjahr 2029/30 nicht mehr (`zweiundzwanzig_nur_bis_2028`).
+* **Dieselbe Gruppe ist in zwei Jahren verschieden zulässig.** Eine Gruppe mit 22 Kindern ist nach der Grundregel in jedem
+  Kindergartenjahr von 2023/24 bis 2028/29 zulässig und ab 2029/30 nicht mehr (`zweiundzwanzig_nur_bis_2028`,
+  für alle Jahre ab 2023/24; die Ausnahmen der Abs 4 bis 6 sind nicht modelliert).
+* **Alle Grenzen sind in einer Tabelle geprüft.** Für jede Gruppenart und jedes Kindergartenjahr 2023/24 bis 2031/32 ist die
+  Obergrenze zulässig und die nächste Zahl nicht (`staffel_tabelle` für lit a und d, `feste_grenzen_tabelle` für lit b, c,
+  e, f, g). Die Tabelle gibt die Grenzen als Zahlen des Wortlauts an, nicht aus `hoechstzahl` abgeleitet.
 * **Kleinkinder sind gesondert begrenzt.** In einer alterserweiterten Gruppe nach lit c dürfen höchstens sieben Kinder sein, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; das ist eine zweite Grenze neben der Gesamtzahl 20 (`kleinkind_grenzen`).
 
 ## Nicht modelliert
@@ -71,29 +77,35 @@ inductive Gruppenart where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 2 lit a und lit d, Obergrenze nach Kindergartenjahr (Beginnjahr `jahr`, also 2026 für 2026/27):
-24 bis 2026/27, 23 im Jahr 2027, 22 im Jahr 2028, 21 im Jahr 2029, 20 ab dem Kindergartenjahr 2030/31. -/
-def kindergartenHoechstzahl (jahr : Nat) : Nat :=
-  if jahr ≤ 2026 then 24
-  else if jahr = 2027 then 23
-  else if jahr = 2028 then 22
-  else if jahr = 2029 then 21
-  else 20
+24 von 2023/24 bis 2026/27, 23 im Jahr 2027, 22 im Jahr 2028, 21 im Jahr 2029, 20 ab dem Kindergartenjahr 2030/31. Vor
+2023/24 nennt das Gesetz keine Staffel: `none` heißt „nicht geregelt“, nicht „unbegrenzt“ und nicht 24. -/
+def kindergartenHoechstzahl (jahr : Nat) : Option Nat :=
+  if jahr < 2023 then none
+  else if jahr ≤ 2026 then some 24
+  else if jahr = 2027 then some 23
+  else if jahr = 2028 then some 22
+  else if jahr = 2029 then some 21
+  else some 20
 
-/-- § 10 Abs 2: die Obergrenze der Gruppenart im Kindergartenjahr `jahr`. -/
-def hoechstzahl (jahr : Nat) : Gruppenart → Nat
+/-- § 10 Abs 2: die Obergrenze der Gruppenart im Kindergartenjahr `jahr`; `none` für Jahre vor dem Kindergartenjahr
+2023/24 (nicht geregelt, siehe Kopf). -/
+def hoechstzahl (jahr : Nat) (g : Gruppenart) : Option Nat :=
+  if jahr < 2023 then none
+  else match g with
   | .allgemeinerKindergarten => kindergartenHoechstzahl jahr
-  | .foerderkindergarten => 10
-  | .alterserweitertKleinkinder => 20
+  | .foerderkindergarten => some 10
+  | .alterserweitertKleinkinder => some 20
   | .alterserweitertKinder => kindergartenHoechstzahl jahr
-  | .allgemeinerHort => 20
-  | .foerderhort => 10
-  | .kindertagesstaette => 15
+  | .allgemeinerHort => some 20
+  | .foerderhort => some 10
+  | .kindertagesstaette => some 15
 
-/-- § 10 Abs 2 als Prüfung der Gesamtzahl: Liegt `n` unter der Obergrenze der Art `g` im Kindergartenjahr `jahr`? Die
-Teilgrenze der alterserweiterten Gruppe nach lit c prüft nur `kleinkindZulaessig`; die neun schulpflichtigen Kinder der
-lit d sind nicht modelliert. -/
-def zulaessig (jahr : Nat) (g : Gruppenart) (n : Nat) : Bool :=
-  decide (n ≤ hoechstzahl jahr g)
+/-- § 10 Abs 2 als Prüfung der Gesamtzahl: Liegt `n` unter der Obergrenze der Art `g` im Kindergartenjahr `jahr`?
+`some true` zulässig, `some false` nach der Grundregel nicht (Abs 4 bis 6 sind nicht modelliert), `none` für Jahre vor
+2023/24 (nicht geregelt, nie als „zulässig“ gelesen). Die Teilgrenze der alterserweiterten Gruppe nach lit c prüft nur
+`kleinkindZulaessig`; die neun schulpflichtigen Kinder der lit d sind nicht modelliert. -/
+def zulaessig (jahr : Nat) (g : Gruppenart) (n : Nat) : Option Bool :=
+  (hoechstzahl jahr g).map (fun h => decide (n ≤ h))
 
 /-- § 10 Abs 2 lit c: In einer alterserweiterten Kleinkindgruppe dürfen höchstens sieben Kinder aufgenommen werden, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; die Gesamtzahl ist 20. `u3` zählt diese Kinder. -/
 def kleinkindZulaessig (n u3 : Nat) : Bool :=
@@ -101,12 +113,41 @@ def kleinkindZulaessig (n u3 : Nat) : Bool :=
 
 /-! ## Grenzen (beidseitig) -/
 
-/-- § 10 Abs 2 lit a, Kindergartenjahr 2026/27: 24 Kinder zulässig, 25 nicht. Kindergartenjahr 2030/31: 20 zulässig, 21
-nicht. -/
+/-- § 10 Abs 2 lit a, Kindergartenjahr 2026/27: 24 Kinder zulässig, 25 nach der Grundregel nicht. Kindergartenjahr
+2030/31: 20 zulässig, 21 nach der Grundregel nicht. -/
 theorem kindergarten_grenzen :
-    zulaessig 2026 .allgemeinerKindergarten 24 = true ∧ zulaessig 2026 .allgemeinerKindergarten 25 = false ∧
-      zulaessig 2030 .allgemeinerKindergarten 20 = true ∧ zulaessig 2030 .allgemeinerKindergarten 21 = false := by
+    zulaessig 2026 .allgemeinerKindergarten 24 = some true ∧ zulaessig 2026 .allgemeinerKindergarten 25 = some false ∧
+      zulaessig 2030 .allgemeinerKindergarten 20 = some true ∧ zulaessig 2030 .allgemeinerKindergarten 21 = some false := by
   decide
+
+/-- § 10 Abs 2 lit a und d: Tabelle der Staffel (Kindergartenjahr, Obergrenze) für 2023/24 bis 2031/32, jede Zeile beidseitig
+geprüft (die Obergrenze zulässig, die nächste Zahl nach der Grundregel nicht), für den allgemeinen Kindergarten (lit a) und
+die alterserweiterte Gruppe ab drei Jahren (lit d): 24, 24, 24, 24, 23, 22, 21, 20, 20. Die Zahlen stehen hier als Wortlaut
+des Gesetzes, nicht aus `hoechstzahl` abgeleitet. -/
+theorem staffel_tabelle :
+    [(2023, 24), (2024, 24), (2025, 24), (2026, 24), (2027, 23), (2028, 22), (2029, 21), (2030, 20), (2031, 20)].all
+      (fun (j, h) =>
+        zulaessig j .allgemeinerKindergarten h == some true && zulaessig j .allgemeinerKindergarten (h + 1) == some false &&
+        zulaessig j .alterserweitertKinder h == some true && zulaessig j .alterserweitertKinder (h + 1) == some false) =
+      true := by
+  decide
+
+/-- § 10 Abs 2 lit b, c, e, f, g: Förderkindergarten 10, alterserweiterte Kleinkindgruppe 20, allgemeiner Hort 20,
+Förderhort 10, Kindertagesstätte 15; jede Grenze im Kindergartenjahr 2023/24 bis 2031/32 beidseitig geprüft. -/
+theorem feste_grenzen_tabelle :
+    [(Gruppenart.foerderkindergarten, 10), (.alterserweitertKleinkinder, 20), (.allgemeinerHort, 20),
+      (.foerderhort, 10), (.kindertagesstaette, 15)].all
+      (fun (g, h) => (List.range' 2023 9).all
+        (fun j => zulaessig j g h == some true && zulaessig j g (h + 1) == some false)) = true := by
+  decide
+
+/-- Vor dem Kindergartenjahr 2023/24 ist die Gruppengröße im Modell nicht geregelt: `none`, nie „zulässig“. -/
+theorem vor_2023_nicht_geregelt :
+    kindergartenHoechstzahl 2022 = none ∧ hoechstzahl 2022 .foerderhort = none ∧
+      zulaessig 2022 .allgemeinerKindergarten 24 = none := by
+  decide
+
+example : zulaessig 2023 .allgemeinerKindergarten 24 = some true := by decide
 
 /-- § 10 Abs 2 lit c: Kleinkindgruppe, 20 Kinder insgesamt zulässig, 21 nicht; sieben Kinder unter drei Jahren zulässig,
 acht nicht. -/
@@ -117,25 +158,42 @@ theorem kleinkind_grenzen :
 /-! ## Staffel und Zeitabhängigkeit -/
 
 /-- § 10 Abs 2 lit a: Die Obergrenze der allgemeinen Kindergartengruppe steigt mit dem Kindergartenjahr nie; sie sinkt
-oder bleibt gleich. Beispiel: von 2026/27 (24) bis 2030/31 (20) sinkt sie um vier. -/
-theorem kindergarten_staffel_fallend (a b : Nat) (h : a ≤ b) :
-    kindergartenHoechstzahl b ≤ kindergartenHoechstzahl a := by
+oder bleibt gleich. Gilt für alle Kindergartenjahre ab 2023/24 (davor ist nichts geregelt, `none`). Beispiel: von
+2026/27 (24) bis 2030/31 (20) sinkt sie um vier. -/
+theorem kindergarten_staffel_fallend (a b x y : Nat) (ha : 2023 ≤ a) (h : a ≤ b)
+    (hx : kindergartenHoechstzahl a = some x) (hy : kindergartenHoechstzahl b = some y) : y ≤ x := by
+  unfold kindergartenHoechstzahl at hx hy
+  repeat' split at hx
+  all_goals repeat' split at hy
+  all_goals simp_all
+  all_goals omega
+
+example : kindergartenHoechstzahl 2030 = some 20 ∧ kindergartenHoechstzahl 2026 = some 24 := by decide
+
+/-- Für jedes Kindergartenjahr ab 2023/24 nennt das Modell eine Obergrenze (nicht `none`). -/
+theorem kindergarten_staffel_definiert (j : Nat) (hj : 2023 ≤ j) : ∃ x, kindergartenHoechstzahl j = some x := by
   unfold kindergartenHoechstzahl
   repeat' split
-  all_goals first | omega | simp_all
+  all_goals first | omega | exact ⟨_, rfl⟩
 
-example : kindergartenHoechstzahl 2030 + 4 = kindergartenHoechstzahl 2026 := by decide
+/-- Eine Gruppe mit 22 Kindern ist im allgemeinen Kindergarten für jedes Kindergartenjahr ab 2023/24 nach der Grundregel
+genau dann zulässig, wenn das Kindergartenjahr höchstens 2028/29 ist; in den Jahren 2029/30 und danach nicht mehr. -/
+theorem zweiundzwanzig_nur_bis_2028 (j : Nat) (hj : 2023 ≤ j) :
+    zulaessig j .allgemeinerKindergarten 22 = some (decide (j ≤ 2028)) := by
+  unfold zulaessig hoechstzahl kindergartenHoechstzahl
+  repeat' split
+  all_goals simp_all
+  all_goals omega
 
-/-- Eine Gruppe mit 22 Kindern ist im Kindergartenjahr 2028/29 zulässig, im Kindergartenjahr 2029/30 nicht mehr. -/
-theorem zweiundzwanzig_nur_bis_2028 :
-    zulaessig 2028 .allgemeinerKindergarten 22 = true ∧ zulaessig 2029 .allgemeinerKindergarten 22 = false := by
+example : zulaessig 2028 .allgemeinerKindergarten 22 = some true ∧ zulaessig 2029 .allgemeinerKindergarten 22 = some false := by
   decide
 
-/-- Nicht-Leerheit der Förder- und Hortgrenzen: eine Förderhortgruppe mit zehn Kindern ist zulässig, mit elf nicht;
-eine allgemeine Hortgruppe mit zwanzig Kindern ist zulässig. -/
+/-- Grenzen der Förderhort- und Hortgruppen: eine Förderhortgruppe mit zehn Kindern ist zulässig, mit elf nach der
+Grundregel nicht; eine allgemeine Hortgruppe mit zwanzig Kindern ist zulässig, mit 21 nicht (Kindergartenjahr 2026/27;
+alle Arten und Jahre stehen in `feste_grenzen_tabelle`). -/
 theorem foerder_und_hort_grenzen :
-    zulaessig 2026 .foerderhort 10 = true ∧ zulaessig 2026 .foerderhort 11 = false ∧
-      zulaessig 2026 .allgemeinerHort 20 = true := by
+    zulaessig 2026 .foerderhort 10 = some true ∧ zulaessig 2026 .foerderhort 11 = some false ∧
+      zulaessig 2026 .allgemeinerHort 20 = some true ∧ zulaessig 2026 .allgemeinerHort 21 = some false := by
   decide
 
 end AustrianLawLean.KKBBG.Gruppen
